@@ -1,63 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ddIid-0002O0-EL
-	for mharc-grub-devel@gnu.org; Thu, 03 Aug 2017 12:11:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45531)
+	id 1ddJ5j-0006gZ-GA
+	for mharc-grub-devel@gnu.org; Thu, 03 Aug 2017 12:35:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49114)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pete@akeo.ie>) id 1ddIib-0002MR-KC
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 12:11:26 -0400
+	(envelope-from <phcoder@gmail.com>) id 1ddJ5f-0006e9-9N
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 12:35:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pete@akeo.ie>) id 1ddIia-0006P5-En
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 12:11:25 -0400
-Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:38054)
+	(envelope-from <phcoder@gmail.com>) id 1ddJ5d-0005Cb-QC
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 12:35:15 -0400
+Received: from mail-yw0-x244.google.com ([2607:f8b0:4002:c05::244]:34447)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <pete@akeo.ie>) id 1ddIia-0006NB-4f
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 12:11:24 -0400
-Received: by mail-wm0-x234.google.com with SMTP id m85so19572481wma.1
-	for <grub-devel@gnu.org>; Thu, 03 Aug 2017 09:11:24 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=akeo-ie.20150623.gappssmtp.com; s=20150623;
-	h=to:from:subject:message-id:date:user-agent:mime-version
-	:content-language;
-	bh=rBbCd7TKIkYXH966W1KiD/vsS0YSCqqGZgkfK3ggX5A=;
-	b=Z94mclQk42zFCU9mdZ1jEsq5zz3/f3KHrmd5g2mBCVoZKNMbHdfsnJlOdkRkQMPm0F
-	RpZNydiJcfO7Fg3MREsK8mqQl7+yOt4yPQZmMQLyX20AsjaRu3R+8mT6Sz01Sb4U0Aut
-	koGuQIK7mpD9oyUsUn56F6aejoCKKBbIexMD6BGsUw29fUPstx6Y2UzooHAkqsYY9O4b
-	SHLQBmKvlkkX02h0BXeoVB6q+yBwC4mR1KAbcEF2GmjRQ6/XmWNJbLCBxI0p97m4iY9B
-	BQg8Pw9SE3QAfdcQbrpXY5rfv3a9bYKkR9vEeQBvE34aJvVK147iiEWmvPNlYI3K9klz
-	8mNg==
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ddJ5d-0005Bl-Kd
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 12:35:13 -0400
+Received: by mail-yw0-x244.google.com with SMTP id t139so1143615ywg.1
+	for <grub-devel@gnu.org>; Thu, 03 Aug 2017 09:35:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=5744va95TzeQOEl+ck1AJW751ZP6Jv2kzhgDF9ju9bA=;
+	b=G/PfSDvihDiCwTTMI2bE5uAm3l1rThd1hVTkgegJrO06O9aJdj7h2+UBdMaAIwvZsz
+	k20G3vIe0CODzvm4Z//ypx6CLAR+EaB9P2DbGhRnvrFhnTCabH7s9Yg08XkrZ6nFu0Io
+	m80fYVpCVEJEPQiGxcxm8+uVl/jWXj8Hz/nkllaqTixCWb/xhOQ1zXdgyVsUjvTIeWlC
+	rMt2i+0NzRenpOoWDXv2JW3PTOTnHKf8YrSQvYiO4unX3F8jzXKryXpq7RO+ZAmUgay7
+	Jc+Tt+pLuYE6DxWgIhwXn74TIw6dW2TjHWNDX+6zhBTWx6IB54cH+VDPeP7LSovvqsH0
+	Vl/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:to:from:subject:message-id:date:user-agent
-	:mime-version:content-language;
-	bh=rBbCd7TKIkYXH966W1KiD/vsS0YSCqqGZgkfK3ggX5A=;
-	b=rO5Ktz9zZOUA3egxlH9ChOYxYgD15fHSDqVGJycPl+9uC+7WapTFJPCgO6X8MW7tlf
-	Mx+MXjcafxEcLjVWjQMeLd7BUNMKdrORc0zpOm3jwyBuheKxEgVKC2+1AXImP+6VBuh6
-	ar06MFnsU5TbgYUDNLVtIR/rNRvD2baM1/Uqzs970tB14X6AALj7DdvR1Z7S0TLu8wWm
-	DvCoXotGrN4bNqSrA203E5GNEtDk1sZPKxBHCzco8141ZdmJOSAshRWT/AhEBTM1bPUN
-	NogWjWBUhtYYkbwEYY9/emXXKn3fsTnwNCMWfXr4C1S5adzIrhxFZwZcNwFG4vmI2V8F
-	ofmg==
-X-Gm-Message-State: AIVw111OPENCC0VJ/qRcg7pTuia6sOv2PqKzNeWXYsMIs8ZaRPd4qatN
-	87mgE5XmFkkRwdmu24Mslw==
-X-Received: by 10.80.167.65 with SMTP id h59mr2356714edc.142.1501776682994;
-	Thu, 03 Aug 2017 09:11:22 -0700 (PDT)
-Received: from [10.0.0.101] ([84.203.49.69])
-	by smtp.googlemail.com with ESMTPSA id
-	h28sm1224698ede.56.2017.08.03.09.11.22 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 03 Aug 2017 09:11:22 -0700 (PDT)
-To: grub-devel@gnu.org
-From: Pete Batard <pete@akeo.ie>
-Subject: [PATCH 3/3] io: add a GZ prefix to gzio specific defines
-Message-ID: <c17e6c33-ca28-de38-8832-c5c46a728bb8@akeo.ie>
-Date: Thu, 3 Aug 2017 17:11:21 +0100
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:52.0) Gecko/20100101
-	Thunderbird/52.2.1
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=5744va95TzeQOEl+ck1AJW751ZP6Jv2kzhgDF9ju9bA=;
+	b=NPR2fsw+EXz88TE+wtfApFWEUUxPrC7Pt0lK/s6tgyE9Koryuri8LgfBPe/VB224lJ
+	M5Q/LG7P2gcx4ub1ANTR98GpK4aSTPod8pcf94WWoK+UCS47UPtWlEEve2ZXhcZ6czul
+	RDoUvEdDbY2MjPuw9MWvA2bL0hewkJJbq1ex8xLCMpJDvZj5SHnMizYWtSyVR3CkUyh4
+	7m23WcJxQhXN+kvyzpLY2Y1YcNo2jNvuR+S+Ncutc2wtdDlYOuijamwPvhIzItVmbUAb
+	LaZVkY5fqeEw2YKPnfTEnrhPD+j9mHToATZIfcgegujuNlkt5oiEGXIumP+tNoOVK/zx
+	Z1EA==
+X-Gm-Message-State: AIVw110jBJLQVvD/llH5fJ4M47GQUO4ekdyvL+vNs5TUaLpcdRuwKwYB
+	pqjZYlR/S2bw9T5xdmJM2bZ3WZKIoLyd
+X-Received: by 10.37.175.195 with SMTP id d3mr1670622ybj.196.1501778112563;
+	Thu, 03 Aug 2017 09:35:12 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="------------C995A85C3E8ED944101D2D4E"
-Content-Language: en-GB
+References: <20170803100432.29913-1-leif.lindholm@linaro.org>
+	<20170803100432.29913-8-leif.lindholm@linaro.org>
+In-Reply-To: <20170803100432.29913-8-leif.lindholm@linaro.org>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Thu, 03 Aug 2017 16:35:02 +0000
+Message-ID: <CAEaD8JMts3kGKgTx1EMtmg1RoOm_xUf5qzbWAS0NzK1HmhLReg@mail.gmail.com>
+Subject: Re: [PATCH v2 07/14] efi: Add GRUB_PE32_MAGIC definition
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <dkiper@net-space.pl>
+Content-Type: multipart/alternative; boundary="089e0823d888ee636d0555dbf6d4"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::234
+X-Received-From: 2607:f8b0:4002:c05::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,87 +63,159 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Aug 2017 16:11:26 -0000
+X-List-Received-Date: Thu, 03 Aug 2017 16:35:17 -0000
 
-This is a multi-part message in MIME format.
---------------C995A85C3E8ED944101D2D4E
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
+--089e0823d888ee636d0555dbf6d4
+Content-Type: text/plain; charset="UTF-8"
 
-Regards,
+LGTM
 
-/Pete
+On Thu, Aug 3, 2017, 12:09 Leif Lindholm <leif.lindholm@linaro.org> wrote:
 
---------------C995A85C3E8ED944101D2D4E
-Content-Type: text/plain; charset=UTF-8;
- name="0003-io-add-a-GZ-prefix-to-gzio-specific-defines.patch"
-Content-Transfer-Encoding: base64
-Content-Disposition: inline;
- filename="0003-io-add-a-GZ-prefix-to-gzio-specific-defines.patch"
+> Add a generic GRUB_PE32_MAGIC definition for the PE 'MZ' tag and delete
+> the existing one in arm64/linux.h.
+>
+> Update arm64 Linux loader to use this new definition.
+>
+> Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
+> ---
+>  grub-core/loader/arm64/linux.c | 2 +-
+>  include/grub/arm64/linux.h     | 2 --
+>  include/grub/efi/pe32.h        | 2 ++
+>  3 files changed, 3 insertions(+), 3 deletions(-)
+>
+> diff --git a/grub-core/loader/arm64/linux.c
+> b/grub-core/loader/arm64/linux.c
+> index cac94d53d..57ee43fac 100644
+> --- a/grub-core/loader/arm64/linux.c
+> +++ b/grub-core/loader/arm64/linux.c
+> @@ -53,7 +53,7 @@ grub_arm64_uefi_check_image (struct
+> grub_arm64_linux_kernel_header * lh)
+>    if (lh->magic != GRUB_ARM64_LINUX_MAGIC)
+>      return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
+>
+> -  if ((lh->code0 & 0xffff) != GRUB_EFI_PE_MAGIC)
+> +  if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
+>      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+>                        N_("plain image kernel not supported - rebuild with
+> CONFIG_(U)EFI_STUB enabled"));
+>
+> diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
+> index 1ea23696e..a981df5d1 100644
+> --- a/include/grub/arm64/linux.h
+> +++ b/include/grub/arm64/linux.h
+> @@ -23,8 +23,6 @@
+>
+>  #define GRUB_ARM64_LINUX_MAGIC 0x644d5241 /* 'ARM\x64' */
+>
+> -#define GRUB_EFI_PE_MAGIC      0x5A4D
+> -
+>  /* From linux/Documentation/arm64/booting.txt */
+>  struct grub_arm64_linux_kernel_header
+>  {
+> diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
+> index f79c36c02..7d44732d2 100644
+> --- a/include/grub/efi/pe32.h
+> +++ b/include/grub/efi/pe32.h
+> @@ -45,6 +45,8 @@
+>
+>  #define GRUB_PE32_MSDOS_STUB_SIZE      0x80
+>
+> +#define GRUB_PE32_MAGIC                        0x5a4d
+> +
+>  /* According to the spec, the minimal alignment is 512 bytes...
+>     But some examples (such as EFI drivers in the Intel
+>     Sample Implementation) use 32 bytes (0x20) instead, and it seems
+> --
+> 2.11.0
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-RnJvbSAzMzFlYzNmNzU2N2YzZjg2ZTRkNGQ3OGZkMTczMDc5ZDM5ZDRlYjhkIE1vbiBTZXAg
-MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBQZXRlIEJhdGFyZCA8cGV0ZUBha2VvLmllPgpEYXRl
-OiBUaHUsIDMgQXVnIDIwMTcgMTY6MjA6MzEgKzAxMDAKU3ViamVjdDogW1BBVENIIDMvM10g
-aW86IGFkZCBhIEdaIHByZWZpeCB0byBnemlvIHNwZWNpZmljIGRlZmluZXMKCiogVGhpcyBp
-cyBkb25lIHRvIGF2b2lkIGEgY29uZmxpY3Qgd2l0aCBhIFBBQ0tFRCBkZWZpbmUgaW4gdGhl
-IEVESzIKLS0tCiBncnViLWNvcmUvaW8vZ3ppby5jIHwgNDAgKysrKysrKysrKysrKysrKysr
-KystLS0tLS0tLS0tLS0tLS0tLS0tLQogMSBmaWxlIGNoYW5nZWQsIDIwIGluc2VydGlvbnMo
-KyksIDIwIGRlbGV0aW9ucygtKQoKZGlmZiAtLWdpdCBhL2dydWItY29yZS9pby9nemlvLmMg
-Yi9ncnViLWNvcmUvaW8vZ3ppby5jCmluZGV4IDBmMmVhNmIuLjE1MGUyNTAgMTAwNjQ0Ci0t
-LSBhL2dydWItY29yZS9pby9nemlvLmMKKysrIGIvZ3J1Yi1jb3JlL2lvL2d6aW8uYwpAQCAt
-MTQwLDI0ICsxNDAsMjQgQEAgZWF0X2ZpZWxkIChncnViX2ZpbGVfdCBmaWxlLCBpbnQgbGVu
-KQogI2RlZmluZSBPTERfR1pJUF9NQUdJQwlncnViX2xlX3RvX2NwdTE2ICgweDlFMUYpCiAK
-IC8qIENvbXByZXNzaW9uIG1ldGhvZHMgKHNlZSBhbGdvcml0aG0uZG9jKSAqLwotI2RlZmlu
-ZSBTVE9SRUQgICAgICAwCi0jZGVmaW5lIENPTVBSRVNTRUQgIDEKLSNkZWZpbmUgUEFDS0VE
-ICAgICAgMgotI2RlZmluZSBMWkhFRCAgICAgICAzCisjZGVmaW5lIEdaX1NUT1JFRCAgICAg
-IDAKKyNkZWZpbmUgR1pfQ09NUFJFU1NFRCAgMQorI2RlZmluZSBHWl9QQUNLRUQgICAgICAy
-CisjZGVmaW5lIEdaX0xaSEVEICAgICAgIDMKIC8qIG1ldGhvZHMgNCB0byA3IHJlc2VydmVk
-ICovCi0jZGVmaW5lIERFRkxBVEVEICAgIDgKLSNkZWZpbmUgTUFYX01FVEhPRFMgOQorI2Rl
-ZmluZSBHWl9ERUZMQVRFRCAgICA4CisjZGVmaW5lIEdaX01BWF9NRVRIT0RTIDkKIAogLyog
-Z3ppcCBmbGFnIGJ5dGUgKi8KLSNkZWZpbmUgQVNDSUlfRkxBRyAgIDB4MDEJLyogYml0IDAg
-c2V0OiBmaWxlIHByb2JhYmx5IGFzY2lpIHRleHQgKi8KLSNkZWZpbmUgQ09OVElOVUFUSU9O
-IDB4MDIJLyogYml0IDEgc2V0OiBjb250aW51YXRpb24gb2YgbXVsdGktcGFydCBnemlwIGZp
-bGUgKi8KLSNkZWZpbmUgRVhUUkFfRklFTEQgIDB4MDQJLyogYml0IDIgc2V0OiBleHRyYSBm
-aWVsZCBwcmVzZW50ICovCi0jZGVmaW5lIE9SSUdfTkFNRSAgICAweDA4CS8qIGJpdCAzIHNl
-dDogb3JpZ2luYWwgZmlsZSBuYW1lIHByZXNlbnQgKi8KLSNkZWZpbmUgQ09NTUVOVCAgICAg
-IDB4MTAJLyogYml0IDQgc2V0OiBmaWxlIGNvbW1lbnQgcHJlc2VudCAqLwotI2RlZmluZSBF
-TkNSWVBURUQgICAgMHgyMAkvKiBiaXQgNSBzZXQ6IGZpbGUgaXMgZW5jcnlwdGVkICovCi0j
-ZGVmaW5lIFJFU0VSVkVEICAgICAweEMwCS8qIGJpdCA2LDc6ICAgcmVzZXJ2ZWQgKi8KKyNk
-ZWZpbmUgR1pfQVNDSUlfRkxBRyAgIDB4MDEJLyogYml0IDAgc2V0OiBmaWxlIHByb2JhYmx5
-IGFzY2lpIHRleHQgKi8KKyNkZWZpbmUgR1pfQ09OVElOVUFUSU9OIDB4MDIJLyogYml0IDEg
-c2V0OiBjb250aW51YXRpb24gb2YgbXVsdGktcGFydCBnemlwIGZpbGUgKi8KKyNkZWZpbmUg
-R1pfRVhUUkFfRklFTEQgIDB4MDQJLyogYml0IDIgc2V0OiBleHRyYSBmaWVsZCBwcmVzZW50
-ICovCisjZGVmaW5lIEdaX09SSUdfTkFNRSAgICAweDA4CS8qIGJpdCAzIHNldDogb3JpZ2lu
-YWwgZmlsZSBuYW1lIHByZXNlbnQgKi8KKyNkZWZpbmUgR1pfQ09NTUVOVCAgICAgIDB4MTAJ
-LyogYml0IDQgc2V0OiBmaWxlIGNvbW1lbnQgcHJlc2VudCAqLworI2RlZmluZSBHWl9FTkNS
-WVBURUQgICAgMHgyMAkvKiBiaXQgNSBzZXQ6IGZpbGUgaXMgZW5jcnlwdGVkICovCisjZGVm
-aW5lIEdaX1JFU0VSVkVEICAgICAweEMwCS8qIGJpdCA2LDc6ICAgcmVzZXJ2ZWQgKi8KIAot
-I2RlZmluZSBVTlNVUFBPUlRFRF9GTEFHUwkoQ09OVElOVUFUSU9OIHwgRU5DUllQVEVEIHwg
-UkVTRVJWRUQpCisjZGVmaW5lIEdaX1VOU1VQUE9SVEVEX0ZMQUdTCShHWl9DT05USU5VQVRJ
-T04gfCBHWl9FTkNSWVBURUQgfCBHWl9SRVNFUlZFRCkKIAogLyogaW5mbGF0ZSBibG9jayBj
-b2RlcyAqLwogI2RlZmluZSBJTkZMQVRFX1NUT1JFRAkwCkBAIC0yMDEsMTQgKzIwMSwxNCBA
-QCB0ZXN0X2d6aXBfaGVhZGVyIChncnViX2ZpbGVfdCBmaWxlKQogICAgKiAgcHJvYmxlbSBv
-Y2N1cnMgZnJvbSBoZXJlIG9uLCB0aGVuIHdlIGhhdmUgY29ycnVwdCBvciBvdGhlcndpc2UK
-ICAgICogIGJhZCBkYXRhLCBhbmQgdGhlIGVycm9yIHNob3VsZCBiZSByZXBvcnRlZCB0byB0
-aGUgdXNlci4KICAgICovCi0gIGlmIChoZHIubWV0aG9kICE9IERFRkxBVEVECi0gICAgICB8
-fCAoaGRyLmZsYWdzICYgVU5TVVBQT1JURURfRkxBR1MpCi0gICAgICB8fCAoKGhkci5mbGFn
-cyAmIEVYVFJBX0ZJRUxEKQorICBpZiAoaGRyLm1ldGhvZCAhPSBHWl9ERUZMQVRFRAorICAg
-ICAgfHwgKGhkci5mbGFncyAmIEdaX1VOU1VQUE9SVEVEX0ZMQUdTKQorICAgICAgfHwgKCho
-ZHIuZmxhZ3MgJiBHWl9FWFRSQV9GSUVMRCkKIAkgICYmIChncnViX2ZpbGVfcmVhZCAoZ3pp
-by0+ZmlsZSwgJmV4dHJhX2xlbiwgMikgIT0gMgogCSAgICAgIHx8IGVhdF9maWVsZCAoZ3pp
-by0+ZmlsZSwKIAkJCSAgICBncnViX2xlX3RvX2NwdTE2IChleHRyYV9sZW4pKSkpCi0gICAg
-ICB8fCAoKGhkci5mbGFncyAmIE9SSUdfTkFNRSkgJiYgZWF0X2ZpZWxkIChnemlvLT5maWxl
-LCAtMSkpCi0gICAgICB8fCAoKGhkci5mbGFncyAmIENPTU1FTlQpICYmIGVhdF9maWVsZCAo
-Z3ppby0+ZmlsZSwgLTEpKSkKKyAgICAgIHx8ICgoaGRyLmZsYWdzICYgR1pfT1JJR19OQU1F
-KSAmJiBlYXRfZmllbGQgKGd6aW8tPmZpbGUsIC0xKSkKKyAgICAgIHx8ICgoaGRyLmZsYWdz
-ICYgR1pfQ09NTUVOVCkgJiYgZWF0X2ZpZWxkIChnemlvLT5maWxlLCAtMSkpKQogICAgIHJl
-dHVybiAwOwogCiAgIGd6aW8tPmRhdGFfb2Zmc2V0ID0gZ3J1Yl9maWxlX3RlbGwgKGd6aW8t
-PmZpbGUpOwpAQCAtMTE4Myw3ICsxMTgzLDcgQEAgdGVzdF96bGliX2hlYWRlciAoZ3J1Yl9n
-emlvX3QgZ3ppbykKICAgZmxnID0gZ2V0X2J5dGUgKGd6aW8pOwogCiAgIC8qIENoZWNrIHRo
-YXQgY29tcHJlc3Npb24gbWV0aG9kIGlzIERFRkxBVEUuICAqLwotICBpZiAoKGNtZiAmIDB4
-ZikgIT0gREVGTEFURUQpCisgIGlmICgoY21mICYgMHhmKSAhPSBHWl9ERUZMQVRFRCkKICAg
-ICB7CiAgICAgICAvKiBUUkFOU0xBVE9SUzogSXQncyBhYm91dCBnaXZlbiBmaWxlIGhhdmlu
-ZyBzb21lIHN0cmFuZ2UgZm9ybWF0LCBub3QKIAkgY29tcGxldGUgbGFjayBvZiBnemlwIHN1
-cHBvcnQuICAqLwotLSAKMi45LjMud2luZG93cy4yCgo=
---------------C995A85C3E8ED944101D2D4E--
+--089e0823d888ee636d0555dbf6d4
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+LGTM<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Thu, Aug 3, 2017=
+, 12:09 Leif Lindholm &lt;<a href=3D"mailto:leif.lindholm@linaro.org">leif.=
+lindholm@linaro.org</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quot=
+e" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">=
+Add a generic GRUB_PE32_MAGIC definition for the PE &#39;MZ&#39; tag and de=
+lete<br>
+the existing one in arm64/linux.h.<br>
+<br>
+Update arm64 Linux loader to use this new definition.<br>
+<br>
+Signed-off-by: Leif Lindholm &lt;<a href=3D"mailto:leif.lindholm@linaro.org=
+" target=3D"_blank">leif.lindholm@linaro.org</a>&gt;<br>
+---<br>
+=C2=A0grub-core/loader/arm64/linux.c | 2 +-<br>
+=C2=A0include/grub/arm64/linux.h=C2=A0 =C2=A0 =C2=A0| 2 --<br>
+=C2=A0include/grub/efi/pe32.h=C2=A0 =C2=A0 =C2=A0 =C2=A0 | 2 ++<br>
+=C2=A03 files changed, 3 insertions(+), 3 deletions(-)<br>
+<br>
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.=
+c<br>
+index cac94d53d..57ee43fac 100644<br>
+--- a/grub-core/loader/arm64/linux.c<br>
++++ b/grub-core/loader/arm64/linux.c<br>
+@@ -53,7 +53,7 @@ grub_arm64_uefi_check_image (struct grub_arm64_linux_kern=
+el_header * lh)<br>
+=C2=A0 =C2=A0if (lh-&gt;magic !=3D GRUB_ARM64_LINUX_MAGIC)<br>
+=C2=A0 =C2=A0 =C2=A0return grub_error(GRUB_ERR_BAD_OS, &quot;invalid magic =
+number&quot;);<br>
+<br>
+-=C2=A0 if ((lh-&gt;code0 &amp; 0xffff) !=3D GRUB_EFI_PE_MAGIC)<br>
++=C2=A0 if ((lh-&gt;code0 &amp; 0xffff) !=3D GRUB_PE32_MAGIC)<br>
+=C2=A0 =C2=A0 =C2=A0return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0N_(&quot;plain image kernel not supported - rebuild with CONFIG_(=
+U)EFI_STUB enabled&quot;));<br>
+<br>
+diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h<br>
+index 1ea23696e..a981df5d1 100644<br>
+--- a/include/grub/arm64/linux.h<br>
++++ b/include/grub/arm64/linux.h<br>
+@@ -23,8 +23,6 @@<br>
+<br>
+=C2=A0#define GRUB_ARM64_LINUX_MAGIC 0x644d5241 /* &#39;ARM\x64&#39; */<br>
+<br>
+-#define GRUB_EFI_PE_MAGIC=C2=A0 =C2=A0 =C2=A0 0x5A4D<br>
+-<br>
+=C2=A0/* From linux/Documentation/arm64/booting.txt */<br>
+=C2=A0struct grub_arm64_linux_kernel_header<br>
+=C2=A0{<br>
+diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h<br>
+index f79c36c02..7d44732d2 100644<br>
+--- a/include/grub/efi/pe32.h<br>
++++ b/include/grub/efi/pe32.h<br>
+@@ -45,6 +45,8 @@<br>
+<br>
+=C2=A0#define GRUB_PE32_MSDOS_STUB_SIZE=C2=A0 =C2=A0 =C2=A0 0x80<br>
+<br>
++#define GRUB_PE32_MAGIC=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 0x5a4d<br>
++<br>
+=C2=A0/* According to the spec, the minimal alignment is 512 bytes...<br>
+=C2=A0 =C2=A0 But some examples (such as EFI drivers in the Intel<br>
+=C2=A0 =C2=A0 Sample Implementation) use 32 bytes (0x20) instead, and it se=
+ems<br>
+--<br>
+2.11.0<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
+
+--089e0823d888ee636d0555dbf6d4--
 
