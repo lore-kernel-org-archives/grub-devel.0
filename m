@@ -1,57 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ddIDR-0008TK-IP
-	for mharc-grub-devel@gnu.org; Thu, 03 Aug 2017 11:39:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55009)
+	id 1ddIiQ-0002Ck-Sq
+	for mharc-grub-devel@gnu.org; Thu, 03 Aug 2017 12:11:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45212)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ddIDO-0008RZ-9S
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 11:39:11 -0400
+	(envelope-from <pete@akeo.ie>) id 1ddIiO-0002B9-Ao
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 12:11:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ddIDM-00089X-OY
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 11:39:10 -0400
-Received: from mail-yw0-x241.google.com ([2607:f8b0:4002:c05::241]:36601)
+	(envelope-from <pete@akeo.ie>) id 1ddIiK-000665-9m
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 12:11:12 -0400
+Received: from mail-wm0-x22c.google.com ([2a00:1450:400c:c09::22c]:36363)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ddIDM-00089D-IU
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 11:39:08 -0400
-Received: by mail-yw0-x241.google.com with SMTP id n83so1044719ywn.3
-	for <grub-devel@gnu.org>; Thu, 03 Aug 2017 08:39:08 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=IqKCUImeU1zwbM7GKkZ2F0Q3NPV+35Ry2M48DU8tm8E=;
-	b=AOaUxovBRn3EMijUycmJatOqYNavqdQYLWaw7AXTvZ5lJFSGijLm1rIWhZfqgPVg3N
-	Vo0AoIYgxljPzU70XNMLWPd52qxzwkjxO5URdGapUxs7ul/vLfPUHpfmuT0wIzwtenxJ
-	gUsXfXISu5ytTZqlM2JPU4BaccOXV+n6NH8LPMXKKB8YEqJ4bsipxzbMZvZw7Al/YWoQ
-	I3f+mQuOUWYdyVfSz686Aoo2F93QfU40zufcFu7t48tNERsX3mFD20KsM3f6JiTM17qM
-	9vj+Rq9zG/6pbcqJB6aQzeSj+CAUEhbRX+ehIhFZpFq8Lr9YapE0nCe14xP0aIgLPZ11
-	6/zg==
+	(Exim 4.71) (envelope-from <pete@akeo.ie>) id 1ddIiK-00061p-16
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 12:11:08 -0400
+Received: by mail-wm0-x22c.google.com with SMTP id t201so19459152wmt.1
+	for <grub-devel@gnu.org>; Thu, 03 Aug 2017 09:11:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=akeo-ie.20150623.gappssmtp.com; s=20150623;
+	h=from:subject:to:message-id:date:user-agent:mime-version
+	:content-language:content-transfer-encoding;
+	bh=93H1E1hOh6LEPcuEwcPphcVjAkxv+VS8VDL13PhL2sI=;
+	b=edYDZ8Vv06vPZ/c2xhV5g+fDw+xpLGoNOwyZMSo7QvWgxfobuCj5hNExndXp2APsSA
+	819kJWjWuw5PXk+gFN1N3SGoGq/96rltDvYl/8l4BtYZPpLtfsx80n++kp5BXZmXgtLI
+	8eLp3eE/TgxCfN72Cyz9W27FFs3ct/XLreKHOTXmVopx/Bva3EqEIPFY1Q+DasLo7ep6
+	UoJT3ZZKCuWJLdcCPWKbC+OtdpOrZGyJcVWRXmrVdZgk8VPRSdsNYfZ3zei6YfoNrJdA
+	D8qfZvJ5NNS0JMbGnhsZ4X2YhaXKLm7h8FAIVMjRJSGZhoma4yZJ+9efyxvxdJkkuYJo
+	u2JQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=IqKCUImeU1zwbM7GKkZ2F0Q3NPV+35Ry2M48DU8tm8E=;
-	b=BJTDlLMBa5kDOUyFCrpEv0SVgFewugEzCy0UGTyT1yELJFb7GcYuX8TV8uvyt6WHGe
-	DCx8Tt1QEqJi6eYyVaaZjDU+qMi7tWyPO2EMoeEfGz0PO0t9t3kXXE4IElTtJxHO9pgu
-	XDyWYoryEMQGF+Y2DuMD2e62De0RpeBgJOf9t5Cuz54U5LH3+OGCthDQrOr4/crYeb9E
-	KX9vUBM2UN9dKn7L3jJgC7ePGBUefgQyj7zZiPtd1+wlKnRzQi3pMw2ewpVzyAt4LLR2
-	rtUQE0dB3nDWQ8oC3xTh2Xhp7+ASXD0asKIwSy+vKevMn2bYuaPloWtp1oBRlxIp+YNP
-	47gg==
-X-Gm-Message-State: AIVw113ubntPIpKPym3D2TuzqE/fvAUCx8FvpKgRyDM3cKyKupPdVQlo
-	V/QniKzWH6U9sZ6OqwaZmPvqCE+BdC/g
-X-Received: by 10.129.201.2 with SMTP id o2mr1480371ywi.98.1501774747468; Thu,
-	03 Aug 2017 08:39:07 -0700 (PDT)
+	h=x-gm-message-state:from:subject:to:message-id:date:user-agent
+	:mime-version:content-language:content-transfer-encoding;
+	bh=93H1E1hOh6LEPcuEwcPphcVjAkxv+VS8VDL13PhL2sI=;
+	b=dIMxPKDySc5kUnLNMFs2oguaSCOsgwqKTKK6D9F5tZjvdtpvt3mtQY9dIVN489GyaA
+	uTLpMx2L7qrCOmcpP/zP1XcvBYCoEbu+yo/iPqw2FO8RSB7J3FX5Uhdpkw2+eWuwe/SV
+	e6YrHQg07uda8PU8AQJrI42rAcw8UUUSaxhz3w4jqAviyJPfwj6xUfpnsESBZ5fsu4pb
+	oy1nh4BlMiHnvPJibSNhcLzk74Xbahl8nG+JH6/k2hlofLug4PfuKS+AeRfB+LUldk/x
+	wNRwrmvYnvaVG5ohSYeNY95jtXoZoDlCyPwhqJUzAsVUvOIKj15wlcmQeniSH+QexuHK
+	gD6Q==
+X-Gm-Message-State: AIVw110kT2CDFsP5iMKDzxcJcxoQdDn0BM16DZUjmcd7+yK5vowmHwAp
+	60pFNlXCqpB80hSoDMxgRA==
+X-Received: by 10.80.188.21 with SMTP id j21mr2387068edh.139.1501776664808;
+	Thu, 03 Aug 2017 09:11:04 -0700 (PDT)
+Received: from [10.0.0.101] ([84.203.49.69])
+	by smtp.googlemail.com with ESMTPSA id
+	h64sm1072711edc.55.2017.08.03.09.11.03 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 03 Aug 2017 09:11:04 -0700 (PDT)
+From: Pete Batard <pete@akeo.ie>
+Subject: [PATCH 0/3] misc changes to improve toolchain compatibility
+To: grub-devel@gnu.org
+Message-ID: <6c0432b9-b8f2-d9b8-b35f-57477490dd0e@akeo.ie>
+Date: Thu, 3 Aug 2017 17:11:03 +0100
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:52.0) Gecko/20100101
+	Thunderbird/52.2.1
 MIME-Version: 1.0
-References: <20170803100432.29913-1-leif.lindholm@linaro.org>
-	<20170803100432.29913-7-leif.lindholm@linaro.org>
-In-Reply-To: <20170803100432.29913-7-leif.lindholm@linaro.org>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Thu, 03 Aug 2017 15:38:57 +0000
-Message-ID: <CAEaD8JMmYbMJPi_jqvme_EWBZgGnbZH8jaWsir+xX-a4N+pJ-Q@mail.gmail.com>
-Subject: Re: [PATCH v2 06/14] efi: move fdt helper library
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <dkiper@net-space.pl>
-Content-Type: multipart/alternative; boundary="089e0821ead85b24f00555db2e5e"
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-GB
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4002:c05::241
+X-Received-From: 2a00:1450:400c:c09::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -63,227 +70,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Aug 2017 15:39:12 -0000
+X-List-Received-Date: Thu, 03 Aug 2017 16:11:13 -0000
 
---089e0821ead85b24f00555db2e5e
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Hi,
 
-LGTM
+The following is a series of 3 small changes that aim at making the GRUB 
+codebase more palatable to toolchains such as the EDK2. The main aim is 
+to enable the use the EDK2 and the GRUB fs code to compile read-only EFI 
+file system drivers (such as the ones from my efifs project [1]).
 
-Le Thu, Aug 3, 2017 =C3=A0 12:10 PM, Leif Lindholm <leif.lindholm@linaro.or=
-g> a
-=C3=A9crit :
+It needs to be stressed out that none of these changes have any impact 
+on the code logic, as they simply boil down to redefining/renaming elements.
 
-> There is nothing ARM64 (or even ARM) specific about the efi fdt helper
-> library, which is used for locating or overriding a firmware-provided
-> devicetree in a UEFI system - so move it to loader/efi for reuse.
->
-> Move the fdtload.h include file to grub/efi and update path to
-> efi/fdtload.h in source code referring to it.
->
-> Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
-> ---
->  grub-core/Makefile.core.def           | 2 +-
->  grub-core/loader/arm64/linux.c        | 2 +-
->  grub-core/loader/arm64/xen_boot.c     | 2 +-
->  grub-core/loader/{arm64 =3D> efi}/fdt.c | 2 +-
->  include/grub/{arm64 =3D> efi}/fdtload.h | 0
->  5 files changed, 4 insertions(+), 4 deletions(-)
->  rename grub-core/loader/{arm64 =3D> efi}/fdt.c (99%)
->  rename include/grub/{arm64 =3D> efi}/fdtload.h (100%)
->
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 1d86bd22e..a65c27f7f 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -1707,7 +1707,7 @@ module =3D {
->
->  module =3D {
->    name =3D fdt;
-> -  arm64 =3D loader/arm64/fdt.c;
-> +  arm64 =3D loader/efi/fdt.c;
->    common =3D lib/fdt.c;
->    enable =3D fdt;
->  };
-> diff --git a/grub-core/loader/arm64/linux.c
-> b/grub-core/loader/arm64/linux.c
-> index 1960d18b5..cac94d53d 100644
-> --- a/grub-core/loader/arm64/linux.c
-> +++ b/grub-core/loader/arm64/linux.c
-> @@ -26,8 +26,8 @@
->  #include <grub/mm.h>
->  #include <grub/types.h>
->  #include <grub/cpu/linux.h>
-> -#include <grub/cpu/fdtload.h>
->  #include <grub/efi/efi.h>
-> +#include <grub/efi/fdtload.h>
->  #include <grub/efi/memory.h>
->  #include <grub/efi/pe32.h>
->  #include <grub/i18n.h>
-> diff --git a/grub-core/loader/arm64/xen_boot.c
-> b/grub-core/loader/arm64/xen_boot.c
-> index b7a5b17c9..d092a53ed 100644
-> --- a/grub-core/loader/arm64/xen_boot.c
-> +++ b/grub-core/loader/arm64/xen_boot.c
-> @@ -27,9 +27,9 @@
->  #include <grub/misc.h>
->  #include <grub/mm.h>
->  #include <grub/types.h>
-> -#include <grub/cpu/fdtload.h>
->  #include <grub/cpu/linux.h>
->  #include <grub/efi/efi.h>
-> +#include <grub/efi/fdtload.h>
->  #include <grub/efi/memory.h>
->  #include <grub/efi/pe32.h>     /* required by struct
-> xen_hypervisor_header */
->  #include <grub/i18n.h>
-> diff --git a/grub-core/loader/arm64/fdt.c b/grub-core/loader/efi/fdt.c
-> similarity index 99%
-> rename from grub-core/loader/arm64/fdt.c
-> rename to grub-core/loader/efi/fdt.c
-> index bdc3a0c1f..9715afee0 100644
-> --- a/grub-core/loader/arm64/fdt.c
-> +++ b/grub-core/loader/efi/fdt.c
-> @@ -18,12 +18,12 @@
->
->  #include <grub/fdt.h>
->  #include <grub/mm.h>
-> -#include <grub/cpu/fdtload.h>
->  #include <grub/err.h>
->  #include <grub/dl.h>
->  #include <grub/command.h>
->  #include <grub/file.h>
->  #include <grub/efi/efi.h>
-> +#include <grub/efi/fdtload.h>
->  #include <grub/efi/memory.h>
->
->  static void *loaded_fdt;
-> diff --git a/include/grub/arm64/fdtload.h b/include/grub/efi/fdtload.h
-> similarity index 100%
-> rename from include/grub/arm64/fdtload.h
-> rename to include/grub/efi/fdtload.h
-> --
-> 2.11.0
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+* PATCH 1/3 deals with removing the 'size_t' typedef from zfs_lz4.c and 
+using 'grub_size_t' instead, which is what the typedef is set to in the 
+first place. This is required to avoid a size_t redef error when using 
+the EKD2 toolchain.
 
---089e0821ead85b24f00555db2e5e
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+* PATCH 2/3 replaces the nonstandard use of the '\e' C escape sequence 
+with its 0x1B hex equivalent. While '\e' is generally understood by 
+gcc/Clang compilers, others (MSVC) will produce an error. As per 
+Wikipedia [2], '\e' is not part of any C standard and therefore better 
+avoided.
 
-<div dir=3D"ltr">LGTM</div><br><div class=3D"gmail_quote"><div dir=3D"ltr">=
-Le=C2=A0Thu, Aug 3, 2017 =C3=A0=C2=A012:10 PM, Leif Lindholm &lt;<a href=3D=
-"mailto:leif.lindholm@linaro.org">leif.lindholm@linaro.org</a>&gt; a =C3=A9=
-crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 =
-0 .8ex;border-left:1px #ccc solid;padding-left:1ex">There is nothing ARM64 =
-(or even ARM) specific about the efi fdt helper<br>
-library, which is used for locating or overriding a firmware-provided<br>
-devicetree in a UEFI system - so move it to loader/efi for reuse.<br>
-<br>
-Move the fdtload.h include file to grub/efi and update path to<br>
-efi/fdtload.h in source code referring to it.<br>
-<br>
-Signed-off-by: Leif Lindholm &lt;<a href=3D"mailto:leif.lindholm@linaro.org=
-" target=3D"_blank">leif.lindholm@linaro.org</a>&gt;<br>
----<br>
-=C2=A0grub-core/Makefile.core.def=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0|=
- 2 +-<br>
-=C2=A0grub-core/loader/arm64/linux.c=C2=A0 =C2=A0 =C2=A0 =C2=A0 | 2 +-<br>
-=C2=A0grub-core/loader/arm64/xen_boot.c=C2=A0 =C2=A0 =C2=A0| 2 +-<br>
-=C2=A0grub-core/loader/{arm64 =3D&gt; efi}/fdt.c | 2 +-<br>
-=C2=A0include/grub/{arm64 =3D&gt; efi}/fdtload.h | 0<br>
-=C2=A05 files changed, 4 insertions(+), 4 deletions(-)<br>
-=C2=A0rename grub-core/loader/{arm64 =3D&gt; efi}/fdt.c (99%)<br>
-=C2=A0rename include/grub/{arm64 =3D&gt; efi}/fdtload.h (100%)<br>
-<br>
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def<br>
-index 1d86bd22e..a65c27f7f 100644<br>
---- a/grub-core/Makefile.core.def<br>
-+++ b/grub-core/Makefile.core.def<br>
-@@ -1707,7 +1707,7 @@ module =3D {<br>
-<br>
-=C2=A0module =3D {<br>
-=C2=A0 =C2=A0name =3D fdt;<br>
--=C2=A0 arm64 =3D loader/arm64/fdt.c;<br>
-+=C2=A0 arm64 =3D loader/efi/fdt.c;<br>
-=C2=A0 =C2=A0common =3D lib/fdt.c;<br>
-=C2=A0 =C2=A0enable =3D fdt;<br>
-=C2=A0};<br>
-diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.=
-c<br>
-index 1960d18b5..cac94d53d 100644<br>
---- a/grub-core/loader/arm64/linux.c<br>
-+++ b/grub-core/loader/arm64/linux.c<br>
-@@ -26,8 +26,8 @@<br>
-=C2=A0#include &lt;grub/mm.h&gt;<br>
-=C2=A0#include &lt;grub/types.h&gt;<br>
-=C2=A0#include &lt;grub/cpu/linux.h&gt;<br>
--#include &lt;grub/cpu/fdtload.h&gt;<br>
-=C2=A0#include &lt;grub/efi/efi.h&gt;<br>
-+#include &lt;grub/efi/fdtload.h&gt;<br>
-=C2=A0#include &lt;grub/efi/memory.h&gt;<br>
-=C2=A0#include &lt;grub/efi/pe32.h&gt;<br>
-=C2=A0#include &lt;grub/i18n.h&gt;<br>
-diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen=
-_boot.c<br>
-index b7a5b17c9..d092a53ed 100644<br>
---- a/grub-core/loader/arm64/xen_boot.c<br>
-+++ b/grub-core/loader/arm64/xen_boot.c<br>
-@@ -27,9 +27,9 @@<br>
-=C2=A0#include &lt;grub/misc.h&gt;<br>
-=C2=A0#include &lt;grub/mm.h&gt;<br>
-=C2=A0#include &lt;grub/types.h&gt;<br>
--#include &lt;grub/cpu/fdtload.h&gt;<br>
-=C2=A0#include &lt;grub/cpu/linux.h&gt;<br>
-=C2=A0#include &lt;grub/efi/efi.h&gt;<br>
-+#include &lt;grub/efi/fdtload.h&gt;<br>
-=C2=A0#include &lt;grub/efi/memory.h&gt;<br>
-=C2=A0#include &lt;grub/efi/pe32.h&gt;=C2=A0 =C2=A0 =C2=A0/* required by st=
-ruct xen_hypervisor_header */<br>
-=C2=A0#include &lt;grub/i18n.h&gt;<br>
-diff --git a/grub-core/loader/arm64/fdt.c b/grub-core/loader/efi/fdt.c<br>
-similarity index 99%<br>
-rename from grub-core/loader/arm64/fdt.c<br>
-rename to grub-core/loader/efi/fdt.c<br>
-index bdc3a0c1f..9715afee0 100644<br>
---- a/grub-core/loader/arm64/fdt.c<br>
-+++ b/grub-core/loader/efi/fdt.c<br>
-@@ -18,12 +18,12 @@<br>
-<br>
-=C2=A0#include &lt;grub/fdt.h&gt;<br>
-=C2=A0#include &lt;grub/mm.h&gt;<br>
--#include &lt;grub/cpu/fdtload.h&gt;<br>
-=C2=A0#include &lt;grub/err.h&gt;<br>
-=C2=A0#include &lt;grub/dl.h&gt;<br>
-=C2=A0#include &lt;grub/command.h&gt;<br>
-=C2=A0#include &lt;grub/file.h&gt;<br>
-=C2=A0#include &lt;grub/efi/efi.h&gt;<br>
-+#include &lt;grub/efi/fdtload.h&gt;<br>
-=C2=A0#include &lt;grub/efi/memory.h&gt;<br>
-<br>
-=C2=A0static void *loaded_fdt;<br>
-diff --git a/include/grub/arm64/fdtload.h b/include/grub/efi/fdtload.h<br>
-similarity index 100%<br>
-rename from include/grub/arm64/fdtload.h<br>
-rename to include/grub/efi/fdtload.h<br>
---<br>
-2.11.0<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
+* PATCH 3/3 prefixes the gzio defines with 'GZ_'. This is done to avoid 
+a conflict with a PACKED define in the EDK2. Note that there were 3 
+possibilities here:
+1. Remove the #define PACKED line altogether, since it's not used 
+anywhere. We decided not to go with this so that in case PACKED is ever 
+implemented as well as to help people understanding what constant 2 is 
+for, in case they are ever faced with it.
+2. Add a conditional #ifdef PACKED #undef PACKED, which we also decided 
+against, in case the use of a toolchain's PACKED becomes warranted in 
+the same code section.
+3. Prefix all the constants with GZ_, which is what we decided to go 
+with. The reasoning is that "#define COMPRESSED" and "#define COMMENT" 
+are probably a bit too generic and may also conflict with other defines, 
+so it's probably a good idea to make all the GZ specific constants 
+unlikely to create conflicts.
 
---089e0821ead85b24f00555db2e5e--
+Finally, since I've also been carrying this patch for a while in my 
+repo, and I have recently had positive reports from people using the EFI 
+version against a real file system, could the F2FS proposal *please* be 
+integrated into GRUB at long last? I believe this proposal has been 
+submitted a few times already (last one was on May 4th), and I don't 
+recall seeing any objections. The reason I ask is that I have been been 
+carrying the GRUB F2FS patch in efifs for some time, and I sure wouldn't 
+mind if I could reduce the number of patches users need to apply, before 
+they can use the GRUB submodule.
+
+Regards,
+
+/Pete
+
+[1] https://github.com/pbatard/efifs
+[2] 
+https://en.wikipedia.org/wiki/Escape_sequences_in_C#Non-standard_escape_sequences
+
+
+
 
