@@ -1,59 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ddD1t-0000TJ-LH
-	for mharc-grub-devel@gnu.org; Thu, 03 Aug 2017 06:06:57 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45965)
+	id 1ddFTk-00049j-0u
+	for mharc-grub-devel@gnu.org; Thu, 03 Aug 2017 08:43:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45479)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ddD1n-0000PA-C6
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 06:06:52 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1ddFTi-00049P-6h
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 08:43:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ddD1m-0004JK-H0
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 06:06:51 -0400
-Received: from mail-wm0-x230.google.com ([2a00:1450:400c:c09::230]:36189)
+	(envelope-from <cjwatson@ubuntu.com>) id 1ddFTe-00022k-Et
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 08:43:50 -0400
+Received: from b-painless.mh.aa.net.uk ([81.187.30.52]:59259)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1ddD1m-0004IH-Bs
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 06:06:50 -0400
-Received: by mail-wm0-x230.google.com with SMTP id t201so10871732wmt.1
-	for <grub-devel@gnu.org>; Thu, 03 Aug 2017 03:06:50 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=I5tj2kQAvU41T9Ncnsrrj6Z+w7qjyOkZ/cOVaRrBs5o=;
-	b=K/omtFhyHcZGMLFAmBT6dmomt5vgcY8MIcWZez5AqYSZ3DkiRc9gkKjq+lrf2FLBZN
-	Fe78IdhzqN8L0cBwPsZ6d5eyPHWtghVtd2UhwJEkdH1IoQzlawxElb4ALVlSEFqT2nQ3
-	YjLLg4a+tQ6ShX3zUZFLhDx8Rv7c0H0li0Z7Q=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=I5tj2kQAvU41T9Ncnsrrj6Z+w7qjyOkZ/cOVaRrBs5o=;
-	b=e2Y7kUydsi4NunsjoM7uBULMAbN2EHHd4/GyOdI8+P14czAT97a4c8IO/SBgowtiq9
-	rnijzCzH/DSNlCI5zTYCfgDSoUdtOOj86cue/uV9/bMb6vSSbD+8/hOw+NBoadsuFqRp
-	oUQOQ+YkeMdr7snWBbrRoO5m1sDNCDFoFFqRAxMTXJfFaf4UuzSRaPBc/fQZH5vZH+Cy
-	7vWzz5+GU69TFTrFc/7KFKs00eSVqAJofpp5Uz844Wl7+p6JB/QiKjSTAeAMnKZMqfXt
-	9FZoQED4jc2hE6z1urp3Y3gIeAK58tN3BPI5+d48IA5gGeSXY2KjvKwO5KFX4bPLzdx8
-	ZdTA==
-X-Gm-Message-State: AIVw110XXsSeNc2kpglvymqQM+QepMN58sS2uuOy0WU5A2DKauvZHByN
-	qGULnrF/vbdUaXWG1YmVtw==
-X-Received: by 10.28.138.194 with SMTP id m185mr761945wmd.116.1501754809134;
-	Thu, 03 Aug 2017 03:06:49 -0700 (PDT)
-Received: from vanye.hemma.eciton.net
-	(cpc92316-cmbg19-2-0-cust118.5-4.cable.virginm.net. [82.12.0.119])
-	by smtp.gmail.com with ESMTPSA id e5sm2274543wre.24.2017.08.03.03.06.48
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 03 Aug 2017 03:06:48 -0700 (PDT)
-From: Leif Lindholm <leif.lindholm@linaro.org>
+	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1ddFTe-00021J-9E
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 08:43:46 -0400
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by b-painless.mh.aa.net.uk with esmtps
+	(TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256) (Exim 4.84_2)
+	(envelope-from <cjwatson@ubuntu.com>) id 1ddFTd-0004B7-7e
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 13:43:45 +0100
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
+	(envelope-from <cjwatson@ubuntu.com>) id 1ddFTY-0003pR-6v
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 13:43:40 +0100
+Date: Thu, 3 Aug 2017 13:43:40 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH v2 14/14] efi: change heap allocation type to
-	GRUB_EFI_LOADER_CODE
-Date: Thu,  3 Aug 2017 11:04:32 +0100
-Message-Id: <20170803100432.29913-15-leif.lindholm@linaro.org>
-X-Mailer: git-send-email 2.11.0
-In-Reply-To: <20170803100432.29913-1-leif.lindholm@linaro.org>
-References: <20170803100432.29913-1-leif.lindholm@linaro.org>
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c09::230
+Subject: Re: grub installer question
+Message-ID: <20170803124340.nv7hqfqhx3b3ln2o@riva.ucam.org>
+References: <CAHc9PUSCUrWi2OTa1YFRq4nFkATHcMfoGeP8rvvugHUYseTbug@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAHc9PUSCUrWi2OTa1YFRq4nFkATHcMfoGeP8rvvugHUYseTbug@mail.gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 81.187.30.52
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,36 +48,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Aug 2017 10:06:52 -0000
+X-List-Received-Date: Thu, 03 Aug 2017 12:43:51 -0000
 
-With upcoming changes to EDK2, allocations of type EFI_LOADER_DATA may
-not return regions with execute ability. Since modules are loaded onto
-the heap, change the heap allocation type to GRUB_EFI_LOADER_CODE in
-order to permit execution on systems with this feature enabled.
+On Tue, Aug 01, 2017 at 04:45:12PM +0430, faezeh dehghan wrote:
+> I am a newie in grub and kernel development. I want to change the grub
+> package (grub-installer(1.117+deb8u1))
 
-Closes: 50420
+grub-installer is part of the Debian installer, and is not part of GRUB.
+Note that it is not the same as the grub-install program, which is part
+of GRUB.
 
-Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
----
- grub-core/kern/efi/mm.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> and source so that it install modules like LVM instead of making
+> modules and load them in grub shell after install. Is there any way of
+> doing this ?
 
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index c8fffe902..f1424f2e4 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -448,7 +448,9 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
- 	  pages = required_pages;
- 	}
- 
--      addr = grub_efi_allocate_pages (start, pages);
-+      addr = grub_efi_allocate_pages_real (start, pages,
-+					   GRUB_EFI_ALLOCATE_ADDRESS,
-+					   GRUB_EFI_LOADER_CODE);
-       if (! addr)
- 	grub_fatal ("cannot allocate conventional memory %p with %u pages",
- 		    (void *) ((grub_addr_t) start),
+I think you first need to explain clearly exactly what your situation
+is.
+
+The intention of grub-install is that it generally works out which
+modules GRUB needs to read files from /boot/grub/ and builds those into
+the image automatically; further modules can then be loaded from
+/boot/grub/ at run-time.  While it is possible to change this using the
+--modules option to grub-install, you ought to first establish why you
+need to do this, as it should generally be unnecessary.
+
 -- 
-2.11.0
-
+Colin Watson                                       [cjwatson@ubuntu.com]
 
