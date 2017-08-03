@@ -1,58 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ddD1j-0000Kh-66
+	id 1ddD1j-0000Kw-Dx
 	for mharc-grub-devel@gnu.org; Thu, 03 Aug 2017 06:06:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45706)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45733)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ddD1e-0000Fb-RF
+	(envelope-from <leif.lindholm@linaro.org>) id 1ddD1f-0000Fw-NT
 	for grub-devel@gnu.org; Thu, 03 Aug 2017 06:06:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ddD1d-00049O-0C
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 06:06:42 -0400
-Received: from mail-wr0-x233.google.com ([2a00:1450:400c:c0c::233]:38099)
+	(envelope-from <leif.lindholm@linaro.org>) id 1ddD1e-0004B3-Go
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 06:06:43 -0400
+Received: from mail-wr0-x234.google.com ([2a00:1450:400c:c0c::234]:38104)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1ddD1c-00047g-HR
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 06:06:40 -0400
-Received: by mail-wr0-x233.google.com with SMTP id f21so3672193wrf.5
-	for <grub-devel@gnu.org>; Thu, 03 Aug 2017 03:06:40 -0700 (PDT)
+	id 1ddD1e-00049u-6n
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 06:06:42 -0400
+Received: by mail-wr0-x234.google.com with SMTP id f21so3672497wrf.5
+	for <grub-devel@gnu.org>; Thu, 03 Aug 2017 03:06:42 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
 	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=wn+A0nQJ8FBf7rAkB9bwDeKM6oqavvFm8rPFncyeqMU=;
-	b=Dqkt0Ifi6qwg4wj0q8Nj+4w3WRAe5DXZXok1QX/GSW2cYR2ek87mGX+AyfELcdy4IE
-	Ncg3hxAq3F5zx5HOl/3+YWOgxdmUiLxc+pRvf7qGiTzuLWXUJIFKSvNxXOm1GGz2vl/B
-	FxQNp71gZ0yXtvtR7cVd7nRbEenNZmjguTmls=
+	bh=CR11G9RTvme4c2Zf6y1HZTKvjrS3Hybar674t0v+DX0=;
+	b=cLLpde98Mv70onaA9rCCuEhSDHq6a/Hi7sUY8W4b85eIUfqqAWwohJHUwjW3wrWLst
+	BOeviCU3IkF81bONl2HbnfkaJ20LfBjXDQ/Y9P7Cv5ieQmwzf9tWeR1c0DsbSQYeyRCw
+	5AzAbMxaM517UpbYR8ZI+5Np8eVu884svxMow=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
 	:references;
-	bh=wn+A0nQJ8FBf7rAkB9bwDeKM6oqavvFm8rPFncyeqMU=;
-	b=NmZuh5IY19Dz5m/tj1qdXR4hYKb2/IcUWsjbhNGSAtaR+UU4MZ47X2bhszKvCvKTLE
-	WCao6dwIAatfgBV0FuhJl405h5fVMVpWWQf2MKNFlBgfmBuGgMAxiL4otKGQdw4KDs/Z
-	+OXHPof88L7MzdtlKDRuHzX49O9aQ7UrZJws0Ar7tTCVS+PRuqc2JKObV86NKYUBlUeO
-	77uptqYy+xTJvKY9KuFk7a9HuFkbK4dBwrnIQKiZ9qjxF3wfJ2SVNO41LvcYocya7Wfg
-	WFWrsFTDL/Gw0x0pE5FnFXCfLOCxQU9aetzXvHgMB/XgzRzh2Xaj6yUvjNAKMrNK4PAs
-	8iIw==
-X-Gm-Message-State: AIVw111KLOd4fWH5H5GoxIOeXNd3OOAwmRqLY8QyfSohV2qe4t57TT3j
-	Qvctrsj+m0yXbrCKObDGoA==
-X-Received: by 10.223.154.203 with SMTP id a69mr894883wrc.139.1501754799341;
-	Thu, 03 Aug 2017 03:06:39 -0700 (PDT)
+	bh=CR11G9RTvme4c2Zf6y1HZTKvjrS3Hybar674t0v+DX0=;
+	b=mFd23Fv/blSyU9zDvNYSuXI5V2bM0SnlBUTRzfhd/xHIYRw/ITHm/OY0J0u9gQ/D/U
+	tU4kKZXykzaY7o2b+mtHstnulkskxVMEI14Y7211G6tjqZiQ7juiOTca4kkaSLV+cMR6
+	+iQVs8IeqyqQ3nmWqwqE12HGx2uuD99ZUtwnPftjVsFJ77m34ubm2aL3rjCCI56nK5bB
+	ZdgVh6YJMS1T6yPaIf4gCNy95LIBd2y6tmQkgM4QTPAr1JOG6VwUTPFZIKtuF96oy7xX
+	xgkdrjTWOPHUlGEeZz5kWm98VBUMJtJEtk6PBn+7MJkgYKbDHum5ym9dFFcN1b6uxBZo
+	TC3g==
+X-Gm-Message-State: AIVw110za7bQnVFQLOfPbD+HxiPnW1ukYiqtcWsg+LW1EMPEm4EF1liX
+	Wn9X7fqFFrSpeydqIUe9uA==
+X-Received: by 10.223.176.247 with SMTP id j52mr859509wra.192.1501754801037;
+	Thu, 03 Aug 2017 03:06:41 -0700 (PDT)
 Received: from vanye.hemma.eciton.net
 	(cpc92316-cmbg19-2-0-cust118.5-4.cable.virginm.net. [82.12.0.119])
-	by smtp.gmail.com with ESMTPSA id e5sm2274543wre.24.2017.08.03.03.06.38
+	by smtp.gmail.com with ESMTPSA id e5sm2274543wre.24.2017.08.03.03.06.40
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 03 Aug 2017 03:06:38 -0700 (PDT)
+	Thu, 03 Aug 2017 03:06:40 -0700 (PDT)
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH v2 05/14] efi: refactor grub_efi_allocate_pages
-Date: Thu,  3 Aug 2017 11:04:23 +0100
-Message-Id: <20170803100432.29913-6-leif.lindholm@linaro.org>
+Subject: [PATCH v2 07/14] efi: Add GRUB_PE32_MAGIC definition
+Date: Thu,  3 Aug 2017 11:04:25 +0100
+Message-Id: <20170803100432.29913-8-leif.lindholm@linaro.org>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20170803100432.29913-1-leif.lindholm@linaro.org>
 References: <20170803100432.29913-1-leif.lindholm@linaro.org>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c0c::233
+X-Received-From: 2a00:1450:400c:c0c::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,118 +66,57 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 03 Aug 2017 10:06:44 -0000
 
-Expose a new function, grub_efi_allocate_pages_real(), making it possible
-to specify allocation type and memory type as supported by the UEFI
-AllocatePages boot service.
+Add a generic GRUB_PE32_MAGIC definition for the PE 'MZ' tag and delete
+the existing one in arm64/linux.h.
 
-Make grub_efi_allocate_pages() a consumer of the new function,
-maintaining its old functionality.
-
-Also delete some left-around #if 1/#else blocks in the affected
-functions.
+Update arm64 Linux loader to use this new definition.
 
 Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
 ---
- grub-core/kern/efi/mm.c | 46 ++++++++++++++++++++++++----------------------
- include/grub/efi/efi.h  |  5 +++++
- 2 files changed, 29 insertions(+), 22 deletions(-)
+ grub-core/loader/arm64/linux.c | 2 +-
+ include/grub/arm64/linux.h     | 2 --
+ include/grub/efi/pe32.h        | 2 ++
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index 8413c19e5..1e62eff8f 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -51,36 +51,20 @@ int grub_efi_is_finished = 0;
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+index cac94d53d..57ee43fac 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/arm64/linux.c
+@@ -53,7 +53,7 @@ grub_arm64_uefi_check_image (struct grub_arm64_linux_kernel_header * lh)
+   if (lh->magic != GRUB_ARM64_LINUX_MAGIC)
+     return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
  
- /* Allocate pages. Return the pointer to the first of allocated pages.  */
- void *
--grub_efi_allocate_pages (grub_efi_physical_address_t address,
--			 grub_efi_uintn_t pages)
-+grub_efi_allocate_pages_real (grub_efi_physical_address_t address,
-+			      grub_efi_uintn_t pages,
-+			      grub_efi_allocate_type_t alloctype,
-+			      grub_efi_memory_type_t memtype)
- {
--  grub_efi_allocate_type_t type;
-   grub_efi_status_t status;
-   grub_efi_boot_services_t *b;
+-  if ((lh->code0 & 0xffff) != GRUB_EFI_PE_MAGIC)
++  if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
+     return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+ 		       N_("plain image kernel not supported - rebuild with CONFIG_(U)EFI_STUB enabled"));
  
--#if 1
-   /* Limit the memory access to less than 4GB for 32-bit platforms.  */
-   if (address > GRUB_EFI_MAX_USABLE_ADDRESS)
-     return 0;
--#endif
+diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
+index 1ea23696e..a981df5d1 100644
+--- a/include/grub/arm64/linux.h
++++ b/include/grub/arm64/linux.h
+@@ -23,8 +23,6 @@
+ 
+ #define GRUB_ARM64_LINUX_MAGIC 0x644d5241 /* 'ARM\x64' */
+ 
+-#define GRUB_EFI_PE_MAGIC	0x5A4D
 -
--#if 1
--  if (address == 0)
--    {
--      type = GRUB_EFI_ALLOCATE_MAX_ADDRESS;
--      address = GRUB_EFI_MAX_USABLE_ADDRESS;
--    }
--  else
--    type = GRUB_EFI_ALLOCATE_ADDRESS;
--#else
--  if (address == 0)
--    type = GRUB_EFI_ALLOCATE_ANY_PAGES;
--  else
--    type = GRUB_EFI_ALLOCATE_ADDRESS;
--#endif
+ /* From linux/Documentation/arm64/booting.txt */
+ struct grub_arm64_linux_kernel_header
+ {
+diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
+index f79c36c02..7d44732d2 100644
+--- a/include/grub/efi/pe32.h
++++ b/include/grub/efi/pe32.h
+@@ -45,6 +45,8 @@
  
-   b = grub_efi_system_table->boot_services;
--  status = efi_call_4 (b->allocate_pages, type, GRUB_EFI_LOADER_DATA, pages, &address);
-+  status = efi_call_4 (b->allocate_pages, alloctype, memtype, pages, &address);
-   if (status != GRUB_EFI_SUCCESS)
-     return 0;
+ #define GRUB_PE32_MSDOS_STUB_SIZE	0x80
  
-@@ -89,7 +73,7 @@ grub_efi_allocate_pages (grub_efi_physical_address_t address,
-       /* Uggh, the address 0 was allocated... This is too annoying,
- 	 so reallocate another one.  */
-       address = GRUB_EFI_MAX_USABLE_ADDRESS;
--      status = efi_call_4 (b->allocate_pages, type, GRUB_EFI_LOADER_DATA, pages, &address);
-+      status = efi_call_4 (b->allocate_pages, alloctype, memtype, pages, &address);
-       grub_efi_free_pages (0, pages);
-       if (status != GRUB_EFI_SUCCESS)
- 	return 0;
-@@ -98,6 +82,24 @@ grub_efi_allocate_pages (grub_efi_physical_address_t address,
-   return (void *) ((grub_addr_t) address);
- }
- 
-+void *
-+grub_efi_allocate_pages (grub_efi_physical_address_t address,
-+			 grub_efi_uintn_t pages)
-+{
-+  grub_efi_allocate_type_t alloctype;
++#define GRUB_PE32_MAGIC			0x5a4d
 +
-+  if (address == 0)
-+    {
-+      alloctype = GRUB_EFI_ALLOCATE_MAX_ADDRESS;
-+      address = GRUB_EFI_MAX_USABLE_ADDRESS;
-+    }
-+  else
-+    alloctype = GRUB_EFI_ALLOCATE_ADDRESS;
-+
-+  return grub_efi_allocate_pages_real (address, pages, alloctype,
-+				       GRUB_EFI_LOADER_DATA);
-+}
-+
- /* Free pages starting from ADDRESS.  */
- void
- grub_efi_free_pages (grub_efi_physical_address_t address,
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 80ab56795..a58774efc 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -38,6 +38,11 @@ void *EXPORT_FUNC(grub_efi_open_protocol) (grub_efi_handle_t handle,
- int EXPORT_FUNC(grub_efi_set_text_mode) (int on);
- void EXPORT_FUNC(grub_efi_stall) (grub_efi_uintn_t microseconds);
- void *
-+EXPORT_FUNC(grub_efi_allocate_pages_real) (grub_efi_physical_address_t address,
-+				           grub_efi_uintn_t pages,
-+					   grub_efi_allocate_type_t alloctype,
-+					   grub_efi_memory_type_t memtype);
-+void *
- EXPORT_FUNC(grub_efi_allocate_pages) (grub_efi_physical_address_t address,
- 				      grub_efi_uintn_t pages);
- void EXPORT_FUNC(grub_efi_free_pages) (grub_efi_physical_address_t address,
+ /* According to the spec, the minimal alignment is 512 bytes...
+    But some examples (such as EFI drivers in the Intel
+    Sample Implementation) use 32 bytes (0x20) instead, and it seems
 -- 
 2.11.0
 
