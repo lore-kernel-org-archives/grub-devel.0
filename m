@@ -1,58 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ddHvB-0006O2-3n
-	for mharc-grub-devel@gnu.org; Thu, 03 Aug 2017 11:20:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56261)
+	id 1ddI5Q-0004CL-Uy
+	for mharc-grub-devel@gnu.org; Thu, 03 Aug 2017 11:30:56 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43982)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ddHv6-0006MB-EY
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 11:20:18 -0400
+	(envelope-from <phcoder@gmail.com>) id 1ddI5O-0004AV-1N
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 11:30:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ddHv4-0003Lr-Ox
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 11:20:16 -0400
-Received: from mail-yw0-x241.google.com ([2607:f8b0:4002:c05::241]:35328)
+	(envelope-from <phcoder@gmail.com>) id 1ddI5M-00086z-Hg
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 11:30:54 -0400
+Received: from mail-yw0-x242.google.com ([2607:f8b0:4002:c05::242]:33193)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ddHv4-0003LW-J3
-	for grub-devel@gnu.org; Thu, 03 Aug 2017 11:20:14 -0400
-Received: by mail-yw0-x241.google.com with SMTP id l82so1011245ywc.2
-	for <grub-devel@gnu.org>; Thu, 03 Aug 2017 08:20:14 -0700 (PDT)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ddI5M-00086F-2w
+	for grub-devel@gnu.org; Thu, 03 Aug 2017 11:30:52 -0400
+Received: by mail-yw0-x242.google.com with SMTP id u207so1034996ywc.0
+	for <grub-devel@gnu.org>; Thu, 03 Aug 2017 08:30:52 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=zNN8Lhic0mg8kExqTn9qYH+Y9NH2zoeYfYxvTAbDmqk=;
-	b=TXVhnDN5BqGfdPYscz5PSOqlu4Pl+x1ufVFkZe4mqTT+rJI8FFGP71TPM6MfmYTIaO
-	hO+w6awSCLSqNdeJu+QUPDKdqk2cbPHE5xsLVIQHAsqwhOy3Kq3thU5gvlT6y0QEwSjc
-	DFtqYZUguoPJfBy4SJ6CLNqkyneGcDLKHPzXplWh/iijmDqeEeUtNM9Edgng8FFuphlO
-	eJVQcxD1KSaT9HIckm/ivZ7kx0WqDDdaH+xW6+4CC/wvHEFyu+k9iGjyoUHGjZfdoB5K
-	4m/edd6E1+Mi8JDnNTSsbQlt1ruDupJr2fPHG2+vulIr92VKwYFKSHD3hRUUHqsrsxxX
-	Se8Q==
+	:cc; bh=m8JXv9mNXuQDJIPlInQunKccwc0PJVhOpu6Pwam3EBw=;
+	b=N4RHFiBWiDT9bZi/MrPf+2GyGR+EBG4sWD9+GoY3OuC6GTwY4pBx/O5ACXpE4JK9Xn
+	hn2GtUracE2uYzu/RNrXUAPJr8RHjkJFlJDMA0I7otYZ0J9LaKERlzF6m+5/i2ZdYs4N
+	cPdP1ZroFaBsUBru6Hy0/JH1WYc+6OCSCmZ8vrqJJXMqqxd23eIQ5soHQMI5rehXGL5I
+	RLuN7OVEX0/2JSUAVCpnUtnONMEZGaEAX84Au5iiEkSDoLOC70GOZfNFjce64QdQz8pP
+	KZ0ZUgKT7jCEEY1ko6vMv5xWUhsQsLOJD11AsvInQJAp00c7nQ8Rx5mMB1O5/I7ISYPF
+	Ncgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to:cc;
-	bh=zNN8Lhic0mg8kExqTn9qYH+Y9NH2zoeYfYxvTAbDmqk=;
-	b=e2SEsBC2sahvM5cYeUhpQTKZRVMZ3nqjMqOYUllGVQJQDvyzyhotN57wa/9qNAWICF
-	jsxg82L5t+GLuV6KW5Hbx6+KiKHncWOJfQpJhoIgJcbhv/jYOiApkdd1x1NP6ILK5ASq
-	9FpnTdDDIE0n3vEC8s+GEDegUSSY0qjeZFKntf5iNvRt1OASEkRtSX/mzWBOWmbBDKbm
-	u2zCreYgWfEm9bEgl4cXpCNLvkr92OiVSyWhnk14cw7+Ozs36wH2rSKknO+Yg3c5O2G1
-	9uVc1qPwc3YCqXcRdFcNrIhCNqexrz1Uae7fIiOKueXn/5YW8e+HfL2T1z1hf/s+BhrW
-	JPZA==
-X-Gm-Message-State: AIVw1134Y63ETivL/2iUYZ3GYpVUYZyxM7T52456Ky4XgYpZm/4MduHE
-	o6fGDIW30y84o5xuke7knUyntJa0Geli
-X-Received: by 10.13.216.85 with SMTP id a82mr1478129ywe.122.1501773613664;
-	Thu, 03 Aug 2017 08:20:13 -0700 (PDT)
+	bh=m8JXv9mNXuQDJIPlInQunKccwc0PJVhOpu6Pwam3EBw=;
+	b=SL27paiQlv2gDx4q7kL1fS5rVBZ6Qn97ZYDwo0wwHm4R+oiLOmt7pYBgNdaL73vyg0
+	niphoQCeJMxKXyOR7eOMcqfrOpzPnp/eISMHI+LOFK4P89ZVj+IZp9o1j+ccIezk7k8c
+	2LxjE9EzzXQY/0J5xqTsd+vXfRYsDmXhcGA0uhMI50q5XPgJI6I6lp7RA8JI5Adm4Ba5
+	pIDDHSCIioTLqFLHyZvF9mNqGTbtCRWoCinfApPOBJBVvwtJj6Zj6FRoG4lcM9QNB9+4
+	m7W1hprHq6hvup/Ja2CqnxqnNGndFvaqb5hVZt6zwuM5ZhAE0XwjujG7egVfd75+rQEo
+	QUNA==
+X-Gm-Message-State: AIVw110GaJVbD1qJ/k8YebvndeFMY2v20usDhhnz2K6xGSJYJqzSny+T
+	whisMQpA+iIHVHppjEQxP/deLZ601bxF
+X-Received: by 10.129.78.137 with SMTP id c131mr1454857ywb.464.1501774251086; 
+	Thu, 03 Aug 2017 08:30:51 -0700 (PDT)
 MIME-Version: 1.0
 References: <20170803100432.29913-1-leif.lindholm@linaro.org>
-	<20170803100432.29913-4-leif.lindholm@linaro.org>
-In-Reply-To: <20170803100432.29913-4-leif.lindholm@linaro.org>
+	<20170803100432.29913-5-leif.lindholm@linaro.org>
+In-Reply-To: <20170803100432.29913-5-leif.lindholm@linaro.org>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Thu, 03 Aug 2017 15:20:03 +0000
-Message-ID: <CAEaD8JPtOrO-9j9RhVxDCmjr+Q9GxjSK6RK5TyHYwNvjgd4Gjg@mail.gmail.com>
-Subject: Re: [PATCH v2 03/14] loader: drop local implementations of
-	find_efi_mmap_size
+Date: Thu, 03 Aug 2017 15:30:40 +0000
+Message-ID: <CAEaD8JOs1EmpYKkiDex+TgX=mxLkeDUpXhNdMhvsuhM48+vfpg@mail.gmail.com>
+Subject: Re: [PATCH v2 04/14] efi: add grub_efi_get_ram_base() function for
+	arm*
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Daniel Kiper <dkiper@net-space.pl>
-Content-Type: multipart/alternative; boundary="001a114e3d8ac6b2e80555daeafa"
+Content-Type: multipart/alternative; boundary="001a114dc0eec4e4fc0555db1004"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4002:c05::241
+X-Received-From: 2607:f8b0:4002:c05::242
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -64,160 +64,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Aug 2017 15:20:18 -0000
+X-List-Received-Date: Thu, 03 Aug 2017 15:30:55 -0000
 
---001a114e3d8ac6b2e80555daeafa
+--001a114dc0eec4e4fc0555db1004
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-LGTM
+Any reason to use plain error numbers without grub_error?
 
-Le Thu, Aug 3, 2017 =C3=A0 12:07 PM, Leif Lindholm <leif.lindholm@linaro.or=
+Le Thu, Aug 3, 2017 =C3=A0 12:09 PM, Leif Lindholm <leif.lindholm@linaro.or=
 g> a
 =C3=A9crit :
 
-> Now we have a grub_efi_find_mmap_size, replace near-identical
-> implementations
-> in i386/linux and mbi2 loaders with calls to that one.
+> Since ARM platforms do not have a common memory map, add a helper
+> function that finds the lowest address region with the EFI_MEMORY_WB
+> attribute set in the UEFI memory map.
+>
+> Required for the arm/arm64 linux loader to restrict the initrd
+> location to where it will be accessible by the kernel at runtime.
 >
 > Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
 > ---
->  grub-core/loader/i386/linux.c     | 51
-> +--------------------------------------
->  grub-core/loader/multiboot_mbi2.c | 38 +----------------------------
->  2 files changed, 2 insertions(+), 87 deletions(-)
+>  grub-core/kern/efi/mm.c | 36 ++++++++++++++++++++++++++++++++++++
+>  include/grub/efi/efi.h  |  3 +++
+>  2 files changed, 39 insertions(+)
 >
-> diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.=
-c
-> index 083f9417c..dfd50472f 100644
-> --- a/grub-core/loader/i386/linux.c
-> +++ b/grub-core/loader/i386/linux.c
-> @@ -101,55 +101,6 @@ page_align (grub_size_t size)
->    return (size + (1 << 12) - 1) & (~((1 << 12) - 1));
+> diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+> index 31ca703ec..8413c19e5 100644
+> --- a/grub-core/kern/efi/mm.c
+> +++ b/grub-core/kern/efi/mm.c
+> @@ -569,3 +569,39 @@ grub_efi_mm_init (void)
+>    grub_efi_free_pages ((grub_addr_t) memory_map,
+>                        2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
 >  }
->
-> -#ifdef GRUB_MACHINE_EFI
-> -/* Find the optimal number of pages for the memory map. Is it better to
-> -   move this code to efi/mm.c?  */
-> -static grub_efi_uintn_t
-> -find_efi_mmap_size (void)
-> -{
-> -  static grub_efi_uintn_t mmap_size =3D 0;
-> -
-> -  if (mmap_size !=3D 0)
-> -    return mmap_size;
-> -
-> -  mmap_size =3D (1 << 12);
-> -  while (1)
-> -    {
-> -      int ret;
-> -      grub_efi_memory_descriptor_t *mmap;
-> -      grub_efi_uintn_t desc_size;
-> -      grub_efi_uintn_t cur_mmap_size =3D mmap_size;
-> -
-> -      mmap =3D grub_malloc (cur_mmap_size);
-> -      if (! mmap)
-> -       return 0;
-> -
-> -      ret =3D grub_efi_get_memory_map (&cur_mmap_size, mmap, 0, &desc_si=
-ze,
-> 0);
-> -      grub_free (mmap);
-> -
-> -      if (ret < 0)
-> -       {
-> -         grub_error (GRUB_ERR_IO, "cannot get memory map");
-> -         return 0;
-> -       }
-> -      else if (ret > 0)
-> -       break;
-> -
-> -      if (mmap_size < cur_mmap_size)
-> -       mmap_size =3D cur_mmap_size;
-> -      mmap_size +=3D (1 << 12);
-> -    }
-> -
-> -  /* Increase the size a bit for safety, because GRUB allocates more on
-> -     later, and EFI itself may allocate more.  */
-> -  mmap_size +=3D (3 << 12);
-> -
-> -  mmap_size =3D page_align (mmap_size);
-> -  return mmap_size;
-> -}
-> -
-> -#endif
-> -
->  /* Helper for find_mmap_size.  */
->  static int
->  count_hook (grub_uint64_t addr __attribute__ ((unused)),
-> @@ -560,7 +511,7 @@ grub_linux_boot (void)
->    ctx.real_size =3D ALIGN_UP (cl_offset + maximal_cmdline_size, 4096);
->
->  #ifdef GRUB_MACHINE_EFI
-> -  efi_mmap_size =3D find_efi_mmap_size ();
-> +  efi_mmap_size =3D grub_efi_find_mmap_size ();
->    if (efi_mmap_size =3D=3D 0)
->      return grub_errno;
+> +
+> +#if defined (__aarch64__)
+> +grub_err_t
+> +grub_efi_get_ram_base(grub_addr_t *base_addr)
+> +{
+> +  grub_efi_memory_descriptor_t *memory_map;
+> +  grub_efi_memory_descriptor_t *desc;
+> +  grub_efi_uintn_t mmap_size;
+> +  grub_efi_uintn_t desc_size;
+> +  int ret;
+> +
+> +  mmap_size =3D grub_efi_find_mmap_size();
+> +
+> +  memory_map =3D grub_malloc (mmap_size);
+> +  if (! memory_map)
+> +    return GRUB_ERR_OUT_OF_MEMORY;
+> +  ret =3D grub_efi_get_memory_map (&mmap_size, memory_map, NULL,
+> +                                &desc_size, NULL);
+> +
+> +  if (ret < 1)
+> +    return GRUB_ERR_BUG;
+> +
+> +  for (desc =3D memory_map, *base_addr =3D GRUB_UINT_MAX;
+> +       (grub_addr_t) desc < ((grub_addr_t) memory_map + mmap_size);
+> +       desc =3D NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
+> +    {
+> +      if (desc->attribute & GRUB_EFI_MEMORY_WB)
+> +       if (desc->physical_start < *base_addr)
+> +         *base_addr =3D desc->physical_start;
+> +    }
+> +
+> +  grub_free(memory_map);
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +#endif
+> diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+> index 3984de083..80ab56795 100644
+> --- a/include/grub/efi/efi.h
+> +++ b/include/grub/efi/efi.h
+> @@ -85,6 +85,9 @@ extern void (*EXPORT_VAR(grub_efi_net_config))
+> (grub_efi_handle_t hnd,
+>  #if defined(__arm__) || defined(__aarch64__)
+>  void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
 >  #endif
-> diff --git a/grub-core/loader/multiboot_mbi2.c
-> b/grub-core/loader/multiboot_mbi2.c
-> index b0679a9f6..b5f961494 100644
-> --- a/grub-core/loader/multiboot_mbi2.c
-> +++ b/grub-core/loader/multiboot_mbi2.c
-> @@ -407,42 +407,6 @@ acpiv2_size (void)
+> +#if defined(__aarch64__)
+> +grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
+> +#endif
 >
->  static grub_efi_uintn_t efi_mmap_size =3D 0;
+>  grub_addr_t grub_efi_modules_addr (void);
 >
-> -/* Find the optimal number of pages for the memory map. Is it better to
-> -   move this code to efi/mm.c?  */
-> -static void
-> -find_efi_mmap_size (void)
-> -{
-> -  efi_mmap_size =3D (1 << 12);
-> -  while (1)
-> -    {
-> -      int ret;
-> -      grub_efi_memory_descriptor_t *mmap;
-> -      grub_efi_uintn_t desc_size;
-> -      grub_efi_uintn_t cur_mmap_size =3D efi_mmap_size;
-> -
-> -      mmap =3D grub_malloc (cur_mmap_size);
-> -      if (! mmap)
-> -       return;
-> -
-> -      ret =3D grub_efi_get_memory_map (&cur_mmap_size, mmap, 0, &desc_si=
-ze,
-> 0);
-> -      grub_free (mmap);
-> -
-> -      if (ret < 0)
-> -       return;
-> -      else if (ret > 0)
-> -       break;
-> -
-> -      if (efi_mmap_size < cur_mmap_size)
-> -       efi_mmap_size =3D cur_mmap_size;
-> -      efi_mmap_size +=3D (1 << 12);
-> -    }
-> -
-> -  /* Increase the size a bit for safety, because GRUB allocates more on
-> -     later, and EFI itself may allocate more.  */
-> -  efi_mmap_size +=3D (3 << 12);
-> -
-> -  efi_mmap_size =3D ALIGN_UP (efi_mmap_size, 4096);
-> -}
->  #endif
->
->  static grub_size_t
-> @@ -463,7 +427,7 @@ grub_multiboot_get_mbi_size (void)
->  {
->  #ifdef GRUB_MACHINE_EFI
->    if (!keep_bs && !efi_mmap_size)
-> -    find_efi_mmap_size ();
-> +    efi_mmap_size =3D grub_efi_find_mmap_size ();
->  #endif
->    return 2 * sizeof (grub_uint32_t) + sizeof (struct multiboot_tag)
->      + sizeof (struct multiboot_tag)
 > --
 > 2.11.0
 >
@@ -228,164 +158,96 @@ ze,
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---001a114e3d8ac6b2e80555daeafa
+--001a114dc0eec4e4fc0555db1004
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">LGTM</div><br><div class=3D"gmail_quote"><div dir=3D"ltr">=
-Le=C2=A0Thu, Aug 3, 2017 =C3=A0=C2=A012:07 PM, Leif Lindholm &lt;<a href=3D=
-"mailto:leif.lindholm@linaro.org">leif.lindholm@linaro.org</a>&gt; a =C3=A9=
-crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 =
-0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Now we have a grub_efi_=
-find_mmap_size, replace near-identical implementations<br>
-in i386/linux and mbi2 loaders with calls to that one.<br>
+<div dir=3D"ltr">Any reason to use plain error numbers without grub_error?<=
+/div><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=A0Thu, Aug 3, 20=
+17 =C3=A0=C2=A012:09 PM, Leif Lindholm &lt;<a href=3D"mailto:leif.lindholm@=
+linaro.org">leif.lindholm@linaro.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><=
+blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px=
+ #ccc solid;padding-left:1ex">Since ARM platforms do not have a common memo=
+ry map, add a helper<br>
+function that finds the lowest address region with the EFI_MEMORY_WB<br>
+attribute set in the UEFI memory map.<br>
+<br>
+Required for the arm/arm64 linux loader to restrict the initrd<br>
+location to where it will be accessible by the kernel at runtime.<br>
 <br>
 Signed-off-by: Leif Lindholm &lt;<a href=3D"mailto:leif.lindholm@linaro.org=
 " target=3D"_blank">leif.lindholm@linaro.org</a>&gt;<br>
 ---<br>
-=C2=A0grub-core/loader/i386/linux.c=C2=A0 =C2=A0 =C2=A0| 51 +--------------=
-------------------------<br>
-=C2=A0grub-core/loader/multiboot_mbi2.c | 38 +----------------------------<=
-br>
-=C2=A02 files changed, 2 insertions(+), 87 deletions(-)<br>
+=C2=A0grub-core/kern/efi/mm.c | 36 ++++++++++++++++++++++++++++++++++++<br>
+=C2=A0include/grub/efi/efi.h=C2=A0 |=C2=A0 3 +++<br>
+=C2=A02 files changed, 39 insertions(+)<br>
 <br>
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c<=
-br>
-index 083f9417c..dfd50472f 100644<br>
---- a/grub-core/loader/i386/linux.c<br>
-+++ b/grub-core/loader/i386/linux.c<br>
-@@ -101,55 +101,6 @@ page_align (grub_size_t size)<br>
-=C2=A0 =C2=A0return (size + (1 &lt;&lt; 12) - 1) &amp; (~((1 &lt;&lt; 12) -=
- 1));<br>
+diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c<br>
+index 31ca703ec..8413c19e5 100644<br>
+--- a/grub-core/kern/efi/mm.c<br>
++++ b/grub-core/kern/efi/mm.c<br>
+@@ -569,3 +569,39 @@ grub_efi_mm_init (void)<br>
+=C2=A0 =C2=A0grub_efi_free_pages ((grub_addr_t) memory_map,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A02 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));<br>
 =C2=A0}<br>
-<br>
--#ifdef GRUB_MACHINE_EFI<br>
--/* Find the optimal number of pages for the memory map. Is it better to<br=
++<br>
++#if defined (__aarch64__)<br>
++grub_err_t<br>
++grub_efi_get_ram_base(grub_addr_t *base_addr)<br>
++{<br>
++=C2=A0 grub_efi_memory_descriptor_t *memory_map;<br>
++=C2=A0 grub_efi_memory_descriptor_t *desc;<br>
++=C2=A0 grub_efi_uintn_t mmap_size;<br>
++=C2=A0 grub_efi_uintn_t desc_size;<br>
++=C2=A0 int ret;<br>
++<br>
++=C2=A0 mmap_size =3D grub_efi_find_mmap_size();<br>
++<br>
++=C2=A0 memory_map =3D grub_malloc (mmap_size);<br>
++=C2=A0 if (! memory_map)<br>
++=C2=A0 =C2=A0 return GRUB_ERR_OUT_OF_MEMORY;<br>
++=C2=A0 ret =3D grub_efi_get_memory_map (&amp;mmap_size, memory_map, NULL,<=
+br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &amp;desc_size, NULL);<br>
++<br>
++=C2=A0 if (ret &lt; 1)<br>
++=C2=A0 =C2=A0 return GRUB_ERR_BUG;<br>
++<br>
++=C2=A0 for (desc =3D memory_map, *base_addr =3D GRUB_UINT_MAX;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0(grub_addr_t) desc &lt; ((grub_addr_t) memory_m=
+ap + mmap_size);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0desc =3D NEXT_MEMORY_DESCRIPTOR (desc, desc_siz=
+e))<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 if (desc-&gt;attribute &amp; GRUB_EFI_MEMORY_WB)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0if (desc-&gt;physical_start &lt; *base_addr)<br=
 >
--=C2=A0 =C2=A0move this code to efi/mm.c?=C2=A0 */<br>
--static grub_efi_uintn_t<br>
--find_efi_mmap_size (void)<br>
--{<br>
--=C2=A0 static grub_efi_uintn_t mmap_size =3D 0;<br>
--<br>
--=C2=A0 if (mmap_size !=3D 0)<br>
--=C2=A0 =C2=A0 return mmap_size;<br>
--<br>
--=C2=A0 mmap_size =3D (1 &lt;&lt; 12);<br>
--=C2=A0 while (1)<br>
--=C2=A0 =C2=A0 {<br>
--=C2=A0 =C2=A0 =C2=A0 int ret;<br>
--=C2=A0 =C2=A0 =C2=A0 grub_efi_memory_descriptor_t *mmap;<br>
--=C2=A0 =C2=A0 =C2=A0 grub_efi_uintn_t desc_size;<br>
--=C2=A0 =C2=A0 =C2=A0 grub_efi_uintn_t cur_mmap_size =3D mmap_size;<br>
--<br>
--=C2=A0 =C2=A0 =C2=A0 mmap =3D grub_malloc (cur_mmap_size);<br>
--=C2=A0 =C2=A0 =C2=A0 if (! mmap)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
--<br>
--=C2=A0 =C2=A0 =C2=A0 ret =3D grub_efi_get_memory_map (&amp;cur_mmap_size, =
-mmap, 0, &amp;desc_size, 0);<br>
--=C2=A0 =C2=A0 =C2=A0 grub_free (mmap);<br>
--<br>
--=C2=A0 =C2=A0 =C2=A0 if (ret &lt; 0)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0{<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_error (GRUB_ERR_IO, &quot;cannot ge=
-t memory map&quot;);<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return 0;<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
--=C2=A0 =C2=A0 =C2=A0 else if (ret &gt; 0)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
--<br>
--=C2=A0 =C2=A0 =C2=A0 if (mmap_size &lt; cur_mmap_size)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0mmap_size =3D cur_mmap_size;<br>
--=C2=A0 =C2=A0 =C2=A0 mmap_size +=3D (1 &lt;&lt; 12);<br>
--=C2=A0 =C2=A0 }<br>
--<br>
--=C2=A0 /* Increase the size a bit for safety, because GRUB allocates more =
-on<br>
--=C2=A0 =C2=A0 =C2=A0later, and EFI itself may allocate more.=C2=A0 */<br>
--=C2=A0 mmap_size +=3D (3 &lt;&lt; 12);<br>
--<br>
--=C2=A0 mmap_size =3D page_align (mmap_size);<br>
--=C2=A0 return mmap_size;<br>
--}<br>
--<br>
--#endif<br>
--<br>
-=C2=A0/* Helper for find_mmap_size.=C2=A0 */<br>
-=C2=A0static int<br>
-=C2=A0count_hook (grub_uint64_t addr __attribute__ ((unused)),<br>
-@@ -560,7 +511,7 @@ grub_linux_boot (void)<br>
-=C2=A0 =C2=A0ctx.real_size =3D ALIGN_UP (cl_offset + maximal_cmdline_size, =
-4096);<br>
-<br>
-=C2=A0#ifdef GRUB_MACHINE_EFI<br>
--=C2=A0 efi_mmap_size =3D find_efi_mmap_size ();<br>
-+=C2=A0 efi_mmap_size =3D grub_efi_find_mmap_size ();<br>
-=C2=A0 =C2=A0if (efi_mmap_size =3D=3D 0)<br>
-=C2=A0 =C2=A0 =C2=A0return grub_errno;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0*base_addr =3D desc-&gt;physical_start;<=
+br>
++=C2=A0 =C2=A0 }<br>
++<br>
++=C2=A0 grub_free(memory_map);<br>
++<br>
++=C2=A0 return GRUB_ERR_NONE;<br>
++}<br>
++#endif<br>
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h<br>
+index 3984de083..80ab56795 100644<br>
+--- a/include/grub/efi/efi.h<br>
++++ b/include/grub/efi/efi.h<br>
+@@ -85,6 +85,9 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_=
+handle_t hnd,<br>
+=C2=A0#if defined(__arm__) || defined(__aarch64__)<br>
+=C2=A0void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);<br>
 =C2=A0#endif<br>
-diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot=
-_mbi2.c<br>
-index b0679a9f6..b5f961494 100644<br>
---- a/grub-core/loader/multiboot_mbi2.c<br>
-+++ b/grub-core/loader/multiboot_mbi2.c<br>
-@@ -407,42 +407,6 @@ acpiv2_size (void)<br>
++#if defined(__aarch64__)<br>
++grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);<br>
++#endif<br>
 <br>
-=C2=A0static grub_efi_uintn_t efi_mmap_size =3D 0;<br>
+=C2=A0grub_addr_t grub_efi_modules_addr (void);<br>
 <br>
--/* Find the optimal number of pages for the memory map. Is it better to<br=
->
--=C2=A0 =C2=A0move this code to efi/mm.c?=C2=A0 */<br>
--static void<br>
--find_efi_mmap_size (void)<br>
--{<br>
--=C2=A0 efi_mmap_size =3D (1 &lt;&lt; 12);<br>
--=C2=A0 while (1)<br>
--=C2=A0 =C2=A0 {<br>
--=C2=A0 =C2=A0 =C2=A0 int ret;<br>
--=C2=A0 =C2=A0 =C2=A0 grub_efi_memory_descriptor_t *mmap;<br>
--=C2=A0 =C2=A0 =C2=A0 grub_efi_uintn_t desc_size;<br>
--=C2=A0 =C2=A0 =C2=A0 grub_efi_uintn_t cur_mmap_size =3D efi_mmap_size;<br>
--<br>
--=C2=A0 =C2=A0 =C2=A0 mmap =3D grub_malloc (cur_mmap_size);<br>
--=C2=A0 =C2=A0 =C2=A0 if (! mmap)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0return;<br>
--<br>
--=C2=A0 =C2=A0 =C2=A0 ret =3D grub_efi_get_memory_map (&amp;cur_mmap_size, =
-mmap, 0, &amp;desc_size, 0);<br>
--=C2=A0 =C2=A0 =C2=A0 grub_free (mmap);<br>
--<br>
--=C2=A0 =C2=A0 =C2=A0 if (ret &lt; 0)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0return;<br>
--=C2=A0 =C2=A0 =C2=A0 else if (ret &gt; 0)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
--<br>
--=C2=A0 =C2=A0 =C2=A0 if (efi_mmap_size &lt; cur_mmap_size)<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0efi_mmap_size =3D cur_mmap_size;<br>
--=C2=A0 =C2=A0 =C2=A0 efi_mmap_size +=3D (1 &lt;&lt; 12);<br>
--=C2=A0 =C2=A0 }<br>
--<br>
--=C2=A0 /* Increase the size a bit for safety, because GRUB allocates more =
-on<br>
--=C2=A0 =C2=A0 =C2=A0later, and EFI itself may allocate more.=C2=A0 */<br>
--=C2=A0 efi_mmap_size +=3D (3 &lt;&lt; 12);<br>
--<br>
--=C2=A0 efi_mmap_size =3D ALIGN_UP (efi_mmap_size, 4096);<br>
--}<br>
-=C2=A0#endif<br>
-<br>
-=C2=A0static grub_size_t<br>
-@@ -463,7 +427,7 @@ grub_multiboot_get_mbi_size (void)<br>
-=C2=A0{<br>
-=C2=A0#ifdef GRUB_MACHINE_EFI<br>
-=C2=A0 =C2=A0if (!keep_bs &amp;&amp; !efi_mmap_size)<br>
--=C2=A0 =C2=A0 find_efi_mmap_size ();<br>
-+=C2=A0 =C2=A0 efi_mmap_size =3D grub_efi_find_mmap_size ();<br>
-=C2=A0#endif<br>
-=C2=A0 =C2=A0return 2 * sizeof (grub_uint32_t) + sizeof (struct multiboot_t=
-ag)<br>
-=C2=A0 =C2=A0 =C2=A0+ sizeof (struct multiboot_tag)<br>
 --<br>
 2.11.0<br>
 <br>
@@ -399,5 +261,5 @@ rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
 a><br>
 </blockquote></div>
 
---001a114e3d8ac6b2e80555daeafa--
+--001a114dc0eec4e4fc0555db1004--
 
