@@ -1,55 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1deizP-0006xM-Ml
-	for mharc-grub-devel@gnu.org; Mon, 07 Aug 2017 10:26:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39401)
+	id 1deize-00078I-OP
+	for mharc-grub-devel@gnu.org; Mon, 07 Aug 2017 10:26:54 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39480)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1deizN-0006w6-JN
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:26:38 -0400
+	(envelope-from <phcoder@gmail.com>) id 1deizb-00075r-HT
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:26:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1deizI-0008CO-I4
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:26:37 -0400
-Received: from mail-yw0-x235.google.com ([2607:f8b0:4002:c05::235]:34170)
+	(envelope-from <phcoder@gmail.com>) id 1deizW-0008HV-JP
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:26:51 -0400
+Received: from mail-yw0-x22a.google.com ([2607:f8b0:4002:c05::22a]:36013)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1deizI-0008CB-D3
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:26:32 -0400
-Received: by mail-yw0-x235.google.com with SMTP id s143so3682619ywg.1
-	for <grub-devel@gnu.org>; Mon, 07 Aug 2017 07:26:32 -0700 (PDT)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1deizW-0008HM-Et
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:26:46 -0400
+Received: by mail-yw0-x22a.google.com with SMTP id u207so3642499ywc.3
+	for <grub-devel@gnu.org>; Mon, 07 Aug 2017 07:26:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=TJxyObsl0GgZftnWoNVbbREN5UYMLyxc9w3VGAFBlxk=;
-	b=hC+YPZLqZ7I5BhKA3mRO1npfLIMYbLM9CP0Pr7I0Ke+Myq9lYr4+A49dpgvb3olq7R
-	buLJereIdE1YVxHwmPTuAWe/GQLtmE/AzBaHggy8kdHfnOdb763W5Ff2qN5RjPTauzgF
-	34sEOXnOMnADG5+YUVSRHM/oVT9Pd2UNXia9Qflacj64ZJIxgVDYo6nUPJoLZ2gJROs7
-	Kj27jBc47bh75L11qyB4vwIqkB5ks/5dWlY4B4MG+jajr4sUPTUB55/57UYPe7uO7wzH
-	w7n+Kjzzt63G2Izerk4RksbQ2YmYuuPLywQOt4KaHckwgMuaKLA00O45aBVPMFj3CsX3
-	Jz0A==
+	bh=ahWu8BA/apRy15m4x1ypYAxhubIQZUoAc9hLW6dV7DE=;
+	b=SxCH7QQZsJmCY7dIDHaF085LmPjdSCl+XjYg4aMhVcBzU6fHQM6IsFUJtUIS4gztA3
+	oHgqLTpbxWWnVlLhbawTA+KtbcgK1J/GIT7Yy7wwjEGbP28PdpkQMynKTigyBPyYYXjd
+	p9q0BpmVRGagUzIr1MjeliJM0ksEQcF9AfYLxE+SIDEOaXtCUY8GK228HvMRBXkBkLGX
+	eNBOg8X/RhyUNcuQtlmwaIs2BpouAo94XpxJhqD9jnugG3NL0qQDR9iTbq40ApfvUIjC
+	5YnXe9JrTInh9XzI2O/yeyPwcoDSnAU4kVTBLBG3VSu/hPsLcUFZgWif1WroK+V0OPvB
+	aGnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to;
-	bh=TJxyObsl0GgZftnWoNVbbREN5UYMLyxc9w3VGAFBlxk=;
-	b=mbt8OGWhlcRlxbHVxdAit79ISwCwwoTY4CoNRTRl10R9gU05Yd4xXd2jahj0/hC/eQ
-	rt7wn8910OkSN3Jev+TvL+Z1v8weQ2S90dc+NvSkfN259tennutFWoE+fk2jGw57VDLy
-	hIpF1xStULIbFCzvT8J4fOoJvxQWYgQF9loxcplel6i9srCRpw1kgA6kosHeIPLProCw
-	yvDunaSCM1vtVQhlalNu2OMuYqUwvsEYQYmuLdZXDWOcJ7lGS2BWqcJwXxFq/KU/LUzM
-	4Iit5uhAVFTjVucuJXrEgHZNntt0/Ra4R0955vh/FH9b+/bFc4CiaIQXE79M/XDoNrBA
-	o//w==
-X-Gm-Message-State: AHYfb5i5EuycCYDZItfufB/vujmqqClN7eQTGo7yHHU/Es+g8PR8DILk
-	yDJ34dSUf1Oa4TLeFm8sfp2BQDAzo+xJ
-X-Received: by 10.37.221.135 with SMTP id u129mr579109ybg.185.1502115991511;
-	Mon, 07 Aug 2017 07:26:31 -0700 (PDT)
+	bh=ahWu8BA/apRy15m4x1ypYAxhubIQZUoAc9hLW6dV7DE=;
+	b=NUHoJXoa7Sqmhp3RBVqDPMb5ED8qJt9aCBbP+265S1sAQoDQ1DkcsyYnXa1Gr/BH2t
+	4GbfWYlpxkWJz3aS+cr9+iLNFONZACs04nQPeE+mPv8gX8DqbK6zxul9c8+RhUMw8O1c
+	Ao7CPXwnDETFhNL+L61WX0xAqqwV60u12YsxufCFiwMIV5dDi5ACHLOpTVjGq0Ebnr4z
+	1YMbb8kqQSl+AWk36xdKfUECWT0zaR3niLVttYnOLbskV3ZZVEvJlUe6lBCM9XJgktTJ
+	WqtVvP9iPYmmaQwAyUnwaV16aiHH7LVrAPJmCUUppxRA8kv/fgQd/8nED7pkBUJnb2Vr
+	UmZQ==
+X-Gm-Message-State: AHYfb5jX8e03/yzTsy9ndvgVXX/ujDG2INVq6Di8IXi45+0zeazRQ/AL
+	IcpFMORNFTZojTWmUP/HuBsTXi1dfXYP
+X-Received: by 10.37.175.139 with SMTP id g11mr638913ybh.93.1502116005703;
+	Mon, 07 Aug 2017 07:26:45 -0700 (PDT)
 MIME-Version: 1.0
-References: <c17e6c33-ca28-de38-8832-c5c46a728bb8@akeo.ie>
-In-Reply-To: <c17e6c33-ca28-de38-8832-c5c46a728bb8@akeo.ie>
+References: <b0c77d12-f330-2a68-d52c-ed204191c907@akeo.ie>
+In-Reply-To: <b0c77d12-f330-2a68-d52c-ed204191c907@akeo.ie>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 07 Aug 2017 14:26:21 +0000
-Message-ID: <CAEaD8JNuP3ffwpMT=Mci5f8DLuHOcpan7kfZYNOPiB+NmxYByg@mail.gmail.com>
-Subject: Re: [PATCH 3/3] io: add a GZ prefix to gzio specific defines
+Date: Mon, 07 Aug 2017 14:26:35 +0000
+Message-ID: <CAEaD8JPQ35ceXNFCEeRLaAuZc9trG=DnB3oWTXGieQbBy7ifrA@mail.gmail.com>
+Subject: Re: [PATCH 1/3] zfs: remove size_t typedef and use grub_size_t instead
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="001a114bc9d615ecee05562aa226"
+Content-Type: multipart/alternative; boundary="089e082401e0ee774605562aa2a9"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4002:c05::235
+X-Received-From: 2607:f8b0:4002:c05::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,16 +61,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Aug 2017 14:26:39 -0000
+X-List-Received-Date: Mon, 07 Aug 2017 14:26:52 -0000
 
---001a114bc9d615ecee05562aa226
+--089e082401e0ee774605562aa2a9
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-If you're already changing it could you used GRUB_GZ_ rather than GZ_
-prefix?
+Committed, thanks
 
-Le Thu, Aug 3, 2017 =C3=A0 6:13 PM, Pete Batard <pete@akeo.ie> a =C3=A9crit=
+Le Thu, Aug 3, 2017 =C3=A0 6:12 PM, Pete Batard <pete@akeo.ie> a =C3=A9crit=
  :
 
 > Regards,
@@ -82,16 +81,15 @@ Le Thu, Aug 3, 2017 =C3=A0 6:13 PM, Pete Batard <pete@akeo.ie> a =C3=A9crit=
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---001a114bc9d615ecee05562aa226
+--089e082401e0ee774605562aa2a9
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">If you&#39;re already changing it could you used GRUB_GZ_ =
-rather than GZ_ prefix?</div><br><div class=3D"gmail_quote"><div dir=3D"ltr=
-">Le=C2=A0Thu, Aug 3, 2017 =C3=A0=C2=A06:13 PM, Pete Batard &lt;<a href=3D"=
-mailto:pete@akeo.ie">pete@akeo.ie</a>&gt; a =C3=A9crit=C2=A0:<br></div><blo=
-ckquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #c=
-cc solid;padding-left:1ex">Regards,<br>
+<div dir=3D"ltr">Committed, thanks</div><br><div class=3D"gmail_quote"><div=
+ dir=3D"ltr">Le=C2=A0Thu, Aug 3, 2017 =C3=A0=C2=A06:12 PM, Pete Batard &lt;=
+<a href=3D"mailto:pete@akeo.ie">pete@akeo.ie</a>&gt; a =C3=A9crit=C2=A0:<br=
+></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-=
+left:1px #ccc solid;padding-left:1ex">Regards,<br>
 <br>
 /Pete<br>
 _______________________________________________<br>
@@ -103,5 +101,5 @@ rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
 a><br>
 </blockquote></div>
 
---001a114bc9d615ecee05562aa226--
+--089e082401e0ee774605562aa2a9--
 
