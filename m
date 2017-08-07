@@ -1,58 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1deikm-0008FM-TD
-	for mharc-grub-devel@gnu.org; Mon, 07 Aug 2017 10:11:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60946)
+	id 1deinO-0000Je-SE
+	for mharc-grub-devel@gnu.org; Mon, 07 Aug 2017 10:14:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33769)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1deikj-0008Ej-NJ
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:11:31 -0400
+	(envelope-from <phcoder@gmail.com>) id 1deinL-0000Iy-Og
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:14:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1deiki-0000UA-CU
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:11:29 -0400
-Received: from mail-yw0-x22e.google.com ([2607:f8b0:4002:c05::22e]:36429)
+	(envelope-from <phcoder@gmail.com>) id 1deinK-0001vR-BG
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:14:11 -0400
+Received: from mail-yw0-x22b.google.com ([2607:f8b0:4002:c05::22b]:33235)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1deiki-0000TY-88
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:11:28 -0400
-Received: by mail-yw0-x22e.google.com with SMTP id u207so3353785ywc.3
-	for <grub-devel@gnu.org>; Mon, 07 Aug 2017 07:11:28 -0700 (PDT)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1deinK-0001vK-6Q
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:14:10 -0400
+Received: by mail-yw0-x22b.google.com with SMTP id p68so3493161ywg.0
+	for <grub-devel@gnu.org>; Mon, 07 Aug 2017 07:14:10 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=qDleiokuBsuzsbk1opkfUw2ydKLkKCC+UJfrurk0hjQ=;
-	b=FakS3bD06LHvjtYOAEfobQkcuOc5klvlJVOlne7FPNZYUl88ZNJV6ClEddPmdKIB5O
-	XuCXTK7JWY1sdr18w9X3JpMgNgD1jwyA09q340qjaU6fJXzlaNK4i4onW9ZhE8DXCZHB
-	+SwZZgA1QoYqk7ZT8ZyiMDtiXdfG30O22Q93w7I3DMGEdTo6slcRe7HJvSPV6D2/d8j9
-	g6+pSIA+j5fF68bJt/cg68QcVBcxomvHecWjaQF9lE0mGLgjCsN1gtD9MiyS8XZLhjOk
-	NTuTb9gKqx/GEXg3Y0FLwhkVSxv8WX+gi+F5B2QN0tsc+jU0zCQBD6mC/DDDFKjtVHXE
-	50UA==
+	:cc; bh=PT1LjsFfEah/qPBgM+xSKQDc5ANJrjadY7b1ecLuKt8=;
+	b=VIYAFvrMJaTVGgWbZCr8ZJ1ULa9qbXHG94lgFns/97Z8ekBNmKfpfKl7ewZB5ebKEP
+	nzxeX8wI5FzXhJvd6SbtU27HBQdvHvpV8AQQ7EqkTOM2H5/RzX3FvxK4th+EowZr4z1K
+	3dQ1EY2N0p8ULsQnpM17ZqWJn0OO99HCF3JaFakiM6nex3IGha/n8D++uzB4GEhDXXtB
+	D3pUJ1TwcjMbi8y91bkYC2p29ucZlnIT9o430NRUrVzXRJlvVRhmuyL1WUBJ/bBcevhC
+	HcSfJfndJg3Iov5uA3z0qvJ11HI777IJ8UrD0NgmdMpyAK4J8iCHaciZtK8Y/qopgHC6
+	t6tQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to:cc;
-	bh=qDleiokuBsuzsbk1opkfUw2ydKLkKCC+UJfrurk0hjQ=;
-	b=hFd42kBkhMzjdGgYUW0ToefEY8Cv5dDeRtn55U5E9ab+UlszIV9F6dzRrOeWXZcIe8
-	PunrZf4JS21OoyfeqGWrz7nPyl7YOXgIBYnsVidzX91iFMqyPMRjqAuAzFRug+Rq40YO
-	ifr8N0iAxh4NBGnY8Fui5ZRbAFRs5KAibu4I0CJVRd+MYuaAH+QHE+KE3P43Yyjzfd45
-	XDGTKGruSW79o5szRcMzuTFQOnezD7xsvXk0GNAu9fb7VP+vtMJTtpI2N26aZ2xJgxv+
-	1SBH/M92kiBdpm/RGJ/DHOu9umudtky49bbhkRCkrexnJgJ7xNrx4VSZ2F4C8yR2/YOi
-	LKIw==
-X-Gm-Message-State: AHYfb5jCHtvyXOAp8vDSwbIo3a2QS/vmsbVujgW3L5LrV7QabV+nJ2Xm
-	2LtdeLIlcRYZzbYEhIefG98wd5IfstXS
-X-Received: by 10.37.196.130 with SMTP id u124mr538449ybf.135.1502115087233;
-	Mon, 07 Aug 2017 07:11:27 -0700 (PDT)
+	bh=PT1LjsFfEah/qPBgM+xSKQDc5ANJrjadY7b1ecLuKt8=;
+	b=sfW+vF7QVnU3cvnUFYZ5SqsTS1PwLTpLbybsTX0XgsFpv9WnEwE+i9xY1CXkK03+WO
+	8W/J1LC/lYOdl+v1xRpCx0V03wvBp8ElbMu2Tfz/Z+Nge0wex2J915TDrkghmdTwvDi3
+	RO5x7q18HwFnv15tRJcM6cFBz3SrQMCItvZIb3jqsRQgr9Iy0wUVHwbJI2cpFoQUh8N3
+	yVy/W5gIB90Iqoi6ZD6DeJkIx5KpXIXjZUF0mzYaxt4zGfxFroHztqm0ruxFRjafW7kJ
+	XEXK1OXiwC+h34Ad7pJigxZabIMB3XpVdGV1qzMJocnGneZKUloM/Z6GVubC1vUtcYrm
+	fVoQ==
+X-Gm-Message-State: AHYfb5hWAEZyVsW5U/Dk04MrL4KlHYtMsaW6XLdW5w82eF+bCRZD5Sno
+	xbABJN8xNspxZx+gVPOO3/NUVmSUXY/K
+X-Received: by 10.13.216.85 with SMTP id a82mr610644ywe.122.1502115249258;
+	Mon, 07 Aug 2017 07:14:09 -0700 (PDT)
 MIME-Version: 1.0
-References: <20170803100432.29913-1-leif.lindholm@linaro.org>
-	<20170803100432.29913-15-leif.lindholm@linaro.org>
-In-Reply-To: <20170803100432.29913-15-leif.lindholm@linaro.org>
+References: <20170630123349.24if2itj43sw7wpr@riva.ucam.org>
+	<CAEaD8JPFj-CwM9MxVgqvBpdMw-_LxRr6v9KFH7fqUTmpq2y9_A@mail.gmail.com>
+	<20170630125002.tmmx77tzcdtng5xs@riva.ucam.org>
+In-Reply-To: <20170630125002.tmmx77tzcdtng5xs@riva.ucam.org>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 07 Aug 2017 14:11:16 +0000
-Message-ID: <CAEaD8JMV8fcDy=RdAJ-R-zMW6=n2O2Hw+frPa-na8HRwkc4kMQ@mail.gmail.com>
-Subject: Re: [PATCH v2 14/14] efi: change heap allocation type to
-	GRUB_EFI_LOADER_CODE
+Date: Mon, 07 Aug 2017 14:13:58 +0000
+Message-ID: <CAEaD8JPmxjW3uiHW=PfzCGP8RZEc+1GazaTeM4JpNYNO2=HFgQ@mail.gmail.com>
+Subject: Re: [tuellmann@kit.edu: Bug#866603: grub-common: enabling
+	metadata_csum_seed feature on ext4 renders system unbootable]
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <dkiper@net-space.pl>
-Content-Type: multipart/alternative; boundary="94eb2c0541f02fc68305562a6c98"
+Cc: 866603-forwarded@bugs.debian.org,
+	=?UTF-8?Q?Thorsten_T=C3=BCllmann?= <tuellmann@kit.edu>
+Content-Type: multipart/alternative; boundary="001a114e3d8ad84fef05562a751b"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4002:c05::22e
+X-Received-From: 2607:f8b0:4002:c05::22b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -64,50 +66,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Aug 2017 14:11:31 -0000
+X-List-Received-Date: Mon, 07 Aug 2017 14:14:13 -0000
 
---94eb2c0541f02fc68305562a6c98
+--001a114e3d8ad84fef05562a751b
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-LGTM
+Makes sense. Go ahead with ignoring this flag
 
-Le Thu, Aug 3, 2017 =C3=A0 12:09 PM, Leif Lindholm <leif.lindholm@linaro.or=
-g> a
+Le Fri, Jun 30, 2017 =C3=A0 2:50 PM, Colin Watson <cjwatson@debian.org> a =
 =C3=A9crit :
 
-> With upcoming changes to EDK2, allocations of type EFI_LOADER_DATA may
-> not return regions with execute ability. Since modules are loaded onto
-> the heap, change the heap allocation type to GRUB_EFI_LOADER_CODE in
-> order to permit execution on systems with this feature enabled.
+> On Fri, Jun 30, 2017 at 12:43:02PM +0000, Vladimir 'phcoder' Serbinenko
+> wrote:
+> > =D0=BF=D1=82, 30 =D0=B8=D1=8E=D0=BD. 2017 =D0=B3., 14:38 Colin Watson <=
+cjwatson@debian.org>:
+> > > Could we possibly just ignore this feature for GRUB?  For better or
+> > > worse we don't implement metadata checksumming, and we're only doing
+> > > read-only access, so I think it would be reasonably safe to ignore
+> > > metadata_csum_seed since we wouldn't do anything with it anyway.
+> >
+> > Is it incompat rather than ro_compat? If so, why?
 >
-> Closes: 50420
+> It's incompat, and I don't know.  Maybe it's incompat but only if you
+> implement metadata_csum (which would make sense).
 >
-> Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
-> ---
->  grub-core/kern/efi/mm.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-> index c8fffe902..f1424f2e4 100644
-> --- a/grub-core/kern/efi/mm.c
-> +++ b/grub-core/kern/efi/mm.c
-> @@ -448,7 +448,9 @@ add_memory_regions (grub_efi_memory_descriptor_t
-> *memory_map,
->           pages =3D required_pages;
->         }
->
-> -      addr =3D grub_efi_allocate_pages (start, pages);
-> +      addr =3D grub_efi_allocate_pages_real (start, pages,
-> +                                          GRUB_EFI_ALLOCATE_ADDRESS,
-> +                                          GRUB_EFI_LOADER_CODE);
->        if (! addr)
->         grub_fatal ("cannot allocate conventional memory %p with %u pages=
-",
->                     (void *) ((grub_addr_t) start),
 > --
-> 2.11.0
->
+> Colin Watson                                       [cjwatson@debian.org]
 >
 > _______________________________________________
 > Grub-devel mailing list
@@ -115,54 +100,40 @@ g> a
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---94eb2c0541f02fc68305562a6c98
+--001a114e3d8ad84fef05562a751b
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">LGTM</div><br><div class=3D"gmail_quote"><div dir=3D"ltr">=
-Le=C2=A0Thu, Aug 3, 2017 =C3=A0=C2=A012:09 PM, Leif Lindholm &lt;<a href=3D=
-"mailto:leif.lindholm@linaro.org">leif.lindholm@linaro.org</a>&gt; a =C3=A9=
-crit=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 =
-0 .8ex;border-left:1px #ccc solid;padding-left:1ex">With upcoming changes t=
-o EDK2, allocations of type EFI_LOADER_DATA may<br>
-not return regions with execute ability. Since modules are loaded onto<br>
-the heap, change the heap allocation type to GRUB_EFI_LOADER_CODE in<br>
-order to permit execution on systems with this feature enabled.<br>
+<div dir=3D"ltr">Makes sense. Go ahead with ignoring this flag</div><br><di=
+v class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=A0Fri, Jun 30, 2017 =C3=A0=
+=C2=A02:50 PM, Colin Watson &lt;<a href=3D"mailto:cjwatson@debian.org">cjwa=
+tson@debian.org</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"g=
+mail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-l=
+eft:1ex">On Fri, Jun 30, 2017 at 12:43:02PM +0000, Vladimir &#39;phcoder&#3=
+9; Serbinenko wrote:<br>
+&gt; =D0=BF=D1=82, 30 =D0=B8=D1=8E=D0=BD. 2017 =D0=B3., 14:38 Colin Watson =
+&lt;<a href=3D"mailto:cjwatson@debian.org" target=3D"_blank">cjwatson@debia=
+n.org</a>&gt;:<br>
+&gt; &gt; Could we possibly just ignore this feature for GRUB?=C2=A0 For be=
+tter or<br>
+&gt; &gt; worse we don&#39;t implement metadata checksumming, and we&#39;re=
+ only doing<br>
+&gt; &gt; read-only access, so I think it would be reasonably safe to ignor=
+e<br>
+&gt; &gt; metadata_csum_seed since we wouldn&#39;t do anything with it anyw=
+ay.<br>
+&gt;<br>
+&gt; Is it incompat rather than ro_compat? If so, why?<br>
 <br>
-Closes: 50420<br>
+It&#39;s incompat, and I don&#39;t know.=C2=A0 Maybe it&#39;s incompat but =
+only if you<br>
+implement metadata_csum (which would make sense).<br>
 <br>
-Signed-off-by: Leif Lindholm &lt;<a href=3D"mailto:leif.lindholm@linaro.org=
-" target=3D"_blank">leif.lindholm@linaro.org</a>&gt;<br>
----<br>
-=C2=A0grub-core/kern/efi/mm.c | 4 +++-<br>
-=C2=A01 file changed, 3 insertions(+), 1 deletion(-)<br>
-<br>
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c<br>
-index c8fffe902..f1424f2e4 100644<br>
---- a/grub-core/kern/efi/mm.c<br>
-+++ b/grub-core/kern/efi/mm.c<br>
-@@ -448,7 +448,9 @@ add_memory_regions (grub_efi_memory_descriptor_t *memor=
-y_map,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 pages =3D required_pages;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-<br>
--=C2=A0 =C2=A0 =C2=A0 addr =3D grub_efi_allocate_pages (start, pages);<br>
-+=C2=A0 =C2=A0 =C2=A0 addr =3D grub_efi_allocate_pages_real (start, pages,<=
-br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 G=
-RUB_EFI_ALLOCATE_ADDRESS,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 G=
-RUB_EFI_LOADER_CODE);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0if (! addr)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_fatal (&quot;cannot allocate conventional =
-memory %p with %u pages&quot;,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (void=
- *) ((grub_addr_t) start),<br>
 --<br>
-2.11.0<br>
-<br>
+Colin Watson=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0[<a href=3D"mailto:cjwatson@debian.org" target=3D"_blank">cjwatson@debia=
+n.org</a>]<br>
 <br>
 _______________________________________________<br>
 Grub-devel mailing list<br>
@@ -173,5 +144,5 @@ rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
 a><br>
 </blockquote></div>
 
---94eb2c0541f02fc68305562a6c98--
+--001a114e3d8ad84fef05562a751b--
 
