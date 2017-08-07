@@ -1,55 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dejCh-0003eo-4d
-	for mharc-grub-devel@gnu.org; Mon, 07 Aug 2017 10:40:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45462)
+	id 1dejGY-0005w8-SJ
+	for mharc-grub-devel@gnu.org; Mon, 07 Aug 2017 10:44:22 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47171)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1dejCa-0003Yl-13
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:40:21 -0400
+	(envelope-from <pete@akeo.ie>) id 1dejGT-0005vZ-1l
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:44:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1dejCU-0006xe-Qo
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:40:16 -0400
-Received: from mail-yw0-x244.google.com ([2607:f8b0:4002:c05::244]:32800)
+	(envelope-from <pete@akeo.ie>) id 1dejGO-0001Qc-4b
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:44:17 -0400
+Received: from mail-wm0-x22d.google.com ([2a00:1450:400c:c09::22d]:38865)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1dejCU-0006wF-Kw
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:40:10 -0400
-Received: by mail-yw0-x244.google.com with SMTP id u207so411656ywc.0
-	for <grub-devel@gnu.org>; Mon, 07 Aug 2017 07:40:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=NfBU14D+FzaezCOe922y6M7lNM8YHLbpVyBB8wFEASo=;
-	b=rkhQBYKhlOyl+Xd7+GWHeGx2Gi54wAHB18Yg8MjlB3YpG9Hd7qSkqIJknHT8gd9ATn
-	FbyfsdWM/VMH8niVJoWByfFk3sESiUe9p/Iyc7sctjEUUARW+Teq0/oqA6TK9s1/pDGN
-	tJsz7NcnUE8qObjO2hYAy21MuP/VRd71rUiEBUxHVXN0VyyGdqKowenpPgziksxigCza
-	neTTwIgMwTDGzGh5EmFZPT/V8H5e8x+vBCeNBSylGTXdrY8UE4W0sDMHJkqeMEpUgMpb
-	KlftkoI0tGTSXr9XpPw7gLvzV0Rpu7nSwXKwLLeHgL3uKVMm3Sj10fXqN1vPydBMGbba
-	fUIQ==
+	(Exim 4.71) (envelope-from <pete@akeo.ie>) id 1dejGN-0001NE-Qa
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 10:44:12 -0400
+Received: by mail-wm0-x22d.google.com with SMTP id m85so8859646wma.1
+	for <grub-devel@gnu.org>; Mon, 07 Aug 2017 07:44:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=akeo-ie.20150623.gappssmtp.com; s=20150623;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-language:content-transfer-encoding;
+	bh=FykDo0qYPwQt2tL5cxZAUwYicEwpmITgBAKzmDDPftI=;
+	b=YNr4oMEc5xOgtiRAc4+gWWuIwMKj6I6X2lVUXkM9y9XZ4ARqc13bmk6SsK5AGRb3lR
+	g1NdC9vxLDyuB1nJGJSIuwmDOHHpIPHfFNigDdEtipI9aBEJ6mBjug4P3opnbaco0m+z
+	eq7ncknBuVJ9nppvmZqwYtFH14ngFKom3T2zf0DgoVdV4fSEP8O3pzNU5TI50r8Qxbsz
+	NChYoEu8B3/Iil7E6p2Vt9r8mxqvvAWu8sup5/dLVs7db//uEhHi3At6YdbrPOkxNASj
+	gDVqJsR0D72h0dK6Vm7nx6S2v7XkV0vjeQA+2vwm2qdeLIUBNLcoSB9RfezuzD8q8TgF
+	jyZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=NfBU14D+FzaezCOe922y6M7lNM8YHLbpVyBB8wFEASo=;
-	b=RjPp+aSj5fims2do3f/hVkWH4Q3jAWRvySAjNZ9O6Rt2H7ZM0KqqiIFRZCFzKlDghL
-	RdYhTOyIXRLJZyBLAjXgLx0kXSJ6hNbEBh8/oaW66RnaYmzIHD3OLICxDytGBoce7sBa
-	meJhbNu8nwjnlSGCGUGktBA3BB8fbMQC/KjYAPLyye6Tftbm1C4F9zwJs2qBtH+AMcky
-	aCI9wT0impcEakUfjzME55KYeBoSXag9td1Bi5gRJog6nf9lR3sCFxEvVpFet64qkGNZ
-	3FuGOlTg8HiUpeV1Vqp2tQYw1JzRVTWpbBdUVTN2PbSNCA7Y+IaKMm0er6Vgp3uEjlpV
-	Dhzg==
-X-Gm-Message-State: AHYfb5hBRVSNyMz84JB5xuzwOAjfOSJNrYK6lKBsLss4M3//u01qNm7r
-	YDL913lLi4l6L9ViVdBSrJzgZOQAj+Yp
-X-Received: by 10.129.201.2 with SMTP id o2mr675045ywi.98.1502116809805; Mon,
-	07 Aug 2017 07:40:09 -0700 (PDT)
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-language
+	:content-transfer-encoding;
+	bh=FykDo0qYPwQt2tL5cxZAUwYicEwpmITgBAKzmDDPftI=;
+	b=mNijuavIjwXl43KhFogdgI5MZEtXKxyDY3K0oqwx6KX3LZtGdEoMnnx9P19rMR8+Ev
+	QvyxVYD6spLl6X83IaosBbphYUrxZ++8CnP1/3ORFnkgeW1PxyJGZoNheKQ2DyyJTMzZ
+	Z79PGUB+qyBGU6//rqiWxyoQ28SphYT7t0hxq4CXSiMDtgQdgNBLn+oks9Uz3UqxV2HR
+	1Nz962ulMH4hu86ANV7ki17LdWJi6JPApw/QCIVjRck9ZbOZtI4lUdRsNzMBnctQRH18
+	5v91MO42gnMpIxKskGf+plKMs2gguFUx1BSAvGj7D0iSPGhLHGf68WVsgHJBsL/YUlKV
+	jv7Q==
+X-Gm-Message-State: AHYfb5jGjDJhemKfMRhBhjp2KAXwezqfoqZqvdGH876Sdp1L1E/OuuVE
+	h8Z/9dlI7ENGRAU/DNGvrw==
+X-Received: by 10.80.226.67 with SMTP id o3mr1176054edl.65.1502117048839;
+	Mon, 07 Aug 2017 07:44:08 -0700 (PDT)
+Received: from [10.0.0.101] ([84.203.43.41])
+	by smtp.googlemail.com with ESMTPSA id
+	g44sm1286043edc.27.2017.08.07.07.44.08 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 07 Aug 2017 07:44:08 -0700 (PDT)
+Subject: Re: [PATCH 1/3] zfs: remove size_t typedef and use grub_size_t instead
+To: grub-devel@gnu.org
+References: <b0c77d12-f330-2a68-d52c-ed204191c907@akeo.ie>
+	<CAEaD8JPQ35ceXNFCEeRLaAuZc9trG=DnB3oWTXGieQbBy7ifrA@mail.gmail.com>
+From: Pete Batard <pete@akeo.ie>
+Message-ID: <e6ddc5a5-34c4-5950-3a02-de7a5c16182b@akeo.ie>
+Date: Mon, 7 Aug 2017 15:44:07 +0100
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:52.0) Gecko/20100101
+	Thunderbird/52.2.1
 MIME-Version: 1.0
-References: <20170613065106.GA29780@linux-9gqx.suse.de>
-In-Reply-To: <20170613065106.GA29780@linux-9gqx.suse.de>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 07 Aug 2017 14:39:59 +0000
-Message-ID: <CAEaD8JNmCcbgDP7qcFjPLuYtBq=0W8O7jLSwajDvJjnJP3jRcA@mail.gmail.com>
-Subject: Re: [PATCH] ehci: fix build error of print format specifier
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="089e0821ead8dc1e0f05562ad2f4"
+In-Reply-To: <CAEaD8JPQ35ceXNFCEeRLaAuZc9trG=DnB3oWTXGieQbBy7ifrA@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-GB
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4002:c05::244
+X-Received-From: 2a00:1450:400c:c09::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,120 +74,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Aug 2017 14:40:21 -0000
+X-List-Received-Date: Mon, 07 Aug 2017 14:44:22 -0000
 
---089e0821ead8dc1e0f05562ad2f4
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Thanks. I'll submit a v2 for 2 & 3 shortly, as per your comments.
 
-Fixed in 284afab081ef7ed7db2c59151853aa3c92d988f2
+Regards,
 
-Le Tue, Jun 13, 2017 =C3=A0 8:52 AM, Michael Chang <mchang@suse.com> a =C3=
-=A9crit :
+/Pete
 
-> It is introduced by commit e058df7b5a9cc7aaa9872eaa916b715544a8f9840, use
-> PRIxGRUB_ADDR as format specfier to fix the portability problem.
-> ---
->  grub-core/bus/usb/ehci.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/grub-core/bus/usb/ehci.c b/grub-core/bus/usb/ehci.c
-> index c772e76..bdd77b5 100644
-> --- a/grub-core/bus/usb/ehci.c
-> +++ b/grub-core/bus/usb/ehci.c
-> @@ -504,7 +504,7 @@ grub_ehci_init_device (volatile void *regs)
->  #endif
->
->    grub_dprintf ("ehci",
-> -               "EHCI grub_ehci_pci_iter: iobase of oper. regs: %08x\n",
-> +               "EHCI grub_ehci_pci_iter: iobase of oper. regs: %08"
-> PRIxGRUB_ADDR "\n",
->                 (grub_addr_t) e->iobase_ehcc + caplen);
->    grub_dprintf ("ehci", "EHCI grub_ehci_pci_iter: COMMAND: %08x\n",
->                 grub_ehci_oper_read32 (e, GRUB_EHCI_COMMAND));
-> @@ -696,7 +696,7 @@ grub_ehci_init_device (volatile void *regs)
->    grub_dprintf ("ehci", "EHCI grub_ehci_pci_iter: OK at all\n");
->
->    grub_dprintf ("ehci",
-> -               "EHCI grub_ehci_pci_iter: iobase of oper. regs: %08x\n",
-> +               "EHCI grub_ehci_pci_iter: iobase of oper. regs: %08"
-> PRIxGRUB_ADDR "\n",
->                 (grub_addr_t) regs);
->    grub_dprintf ("ehci", "EHCI grub_ehci_pci_iter: COMMAND: %08x\n",
->                 grub_ehci_oper_read32 (e, GRUB_EHCI_COMMAND));
-> --
-> 2.6.2
->
->
+On 2017.08.07 15:26, Vladimir 'phcoder' Serbinenko wrote:
+> Committed, thanks
+> 
+> Le Thu, Aug 3, 2017 à 6:12 PM, Pete Batard <pete@akeo.ie 
+> <mailto:pete@akeo.ie>> a écrit :
+> 
+>     Regards,
+> 
+>     /Pete
+>     _______________________________________________
+>     Grub-devel mailing list
+>     Grub-devel@gnu.org <mailto:Grub-devel@gnu.org>
+>     https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+> 
+> 
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
->
+> 
 
---089e0821ead8dc1e0f05562ad2f4
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr">Fixed in=C2=A0284afab081ef7ed7db2c59151853aa3c92d988f2</di=
-v><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=A0Tue, Jun 13, 2017=
- =C3=A0=C2=A08:52 AM, Michael Chang &lt;<a href=3D"mailto:mchang@suse.com">=
-mchang@suse.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"g=
-mail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-l=
-eft:1ex">It is introduced by commit e058df7b5a9cc7aaa9872eaa916b715544a8f98=
-40, use<br>
-PRIxGRUB_ADDR as format specfier to fix the portability problem.<br>
----<br>
-=C2=A0grub-core/bus/usb/ehci.c | 4 ++--<br>
-=C2=A01 file changed, 2 insertions(+), 2 deletions(-)<br>
-<br>
-diff --git a/grub-core/bus/usb/ehci.c b/grub-core/bus/usb/ehci.c<br>
-index c772e76..bdd77b5 100644<br>
---- a/grub-core/bus/usb/ehci.c<br>
-+++ b/grub-core/bus/usb/ehci.c<br>
-@@ -504,7 +504,7 @@ grub_ehci_init_device (volatile void *regs)<br>
-=C2=A0#endif<br>
-<br>
-=C2=A0 =C2=A0grub_dprintf (&quot;ehci&quot;,<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;EHCI grub_ehc=
-i_pci_iter: iobase of oper. regs: %08x\n&quot;,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;EHCI grub_ehc=
-i_pci_iter: iobase of oper. regs: %08&quot; PRIxGRUB_ADDR &quot;\n&quot;,<b=
-r>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (grub_addr_t) e-&gt=
-;iobase_ehcc + caplen);<br>
-=C2=A0 =C2=A0grub_dprintf (&quot;ehci&quot;, &quot;EHCI grub_ehci_pci_iter:=
- COMMAND: %08x\n&quot;,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_ehci_oper_read=
-32 (e, GRUB_EHCI_COMMAND));<br>
-@@ -696,7 +696,7 @@ grub_ehci_init_device (volatile void *regs)<br>
-=C2=A0 =C2=A0grub_dprintf (&quot;ehci&quot;, &quot;EHCI grub_ehci_pci_iter:=
- OK at all\n&quot;);<br>
-<br>
-=C2=A0 =C2=A0grub_dprintf (&quot;ehci&quot;,<br>
--=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;EHCI grub_ehc=
-i_pci_iter: iobase of oper. regs: %08x\n&quot;,<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&quot;EHCI grub_ehc=
-i_pci_iter: iobase of oper. regs: %08&quot; PRIxGRUB_ADDR &quot;\n&quot;,<b=
-r>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 (grub_addr_t) regs)=
-;<br>
-=C2=A0 =C2=A0grub_dprintf (&quot;ehci&quot;, &quot;EHCI grub_ehci_pci_iter:=
- COMMAND: %08x\n&quot;,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_ehci_oper_read=
-32 (e, GRUB_EHCI_COMMAND));<br>
---<br>
-2.6.2<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
-
---089e0821ead8dc1e0f05562ad2f4--
 
