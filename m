@@ -1,66 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1deknL-0004qU-Gm
-	for mharc-grub-devel@gnu.org; Mon, 07 Aug 2017 12:22:19 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45462)
+	id 1deknn-00059l-M4
+	for mharc-grub-devel@gnu.org; Mon, 07 Aug 2017 12:22:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45621)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pete@akeo.ie>) id 1deknF-0004lw-Bb
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 12:22:18 -0400
+	(envelope-from <phcoder@gmail.com>) id 1deknh-000555-Dg
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 12:22:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pete@akeo.ie>) id 1deknA-0006ub-BL
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 12:22:13 -0400
-Received: from mail-wm0-x22f.google.com ([2a00:1450:400c:c09::22f]:36053)
+	(envelope-from <phcoder@gmail.com>) id 1deknc-000766-31
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 12:22:41 -0400
+Received: from mail-yw0-x235.google.com ([2607:f8b0:4002:c05::235]:33965)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <pete@akeo.ie>) id 1deknA-0006uF-1f
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 12:22:08 -0400
-Received: by mail-wm0-x22f.google.com with SMTP id t201so11258880wmt.1
-	for <grub-devel@gnu.org>; Mon, 07 Aug 2017 09:22:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=akeo-ie.20150623.gappssmtp.com; s=20150623;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-language;
-	bh=M4FjPoRlzjzsWdgkgyr1JaEAQYYspcMtwKhbq/IaZFE=;
-	b=ArVFkNnWqYm83Vy2d+gatUF8pyR+jGrBltvj9Iszcbuqz/+9bp1W1XGI+ZNpBJxpFt
-	Lf11NfuO4KR5UuZpAtbgSUOdy4gajcb28urOeuPinKyET/moOqHWpYZB9BbfszCrz8eV
-	JcDWbjQjjc6Uz7EAkCzkfI3j6OWKDm4uaakMx3jFlhFTCF5BNh8t6qIA3Tp6oQEIMgP1
-	0jabs+OeFNntsZDh1mAel8Tjmtcx5SAbwR/Nge7DE/+Za0zDR324TDBlqBWYbW510Tp5
-	Ld58Su5ZzgwKsPQJNrQK4gS7lgU9tbXuQml+1+Bc55D4Av78nrZAqyYgtCy397KXuLrE
-	9DcA==
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1deknb-00075e-Ry
+	for grub-devel@gnu.org; Mon, 07 Aug 2017 12:22:36 -0400
+Received: by mail-yw0-x235.google.com with SMTP id s143so5799459ywg.1
+	for <grub-devel@gnu.org>; Mon, 07 Aug 2017 09:22:35 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=dNuWKuiCl+XmAXW0bjo6R+RwlWW0HclwgUudanxAdQ4=;
+	b=CIOVsV8eSdhS3PclmTNNzmicCBOgFxuCUFmUD7/Go9EaN5MxVt7Iv5ERJ2F6jfR3MK
+	juSg5rBvQO9eaR2ai2btKKFtUBFK9VxDwnq6Nwopquq2M0AuY2AqmLyjz3svARmPJQ8B
+	VbHI8vRIrSU7W8adGRuwaZIValQ6GcN/k7Sj/gF41zpP6ucheX6QY2R8Ebpj+a8ulKGU
+	KyHYEdfizsDj2X6JjbHMEutYCssfH/9rB8Ij1QbCoUWYx3OvF4jbZsyF++lnmcQdjRml
+	aLAaHE7ppm7M0+SPAirj1eDbR7fL1SCWW8ciq6EdL/aZREmoPvIvphzIjxo5Jk4048tf
+	Z0PQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-language;
-	bh=M4FjPoRlzjzsWdgkgyr1JaEAQYYspcMtwKhbq/IaZFE=;
-	b=edS56oNGQP1ZDHOCjrWny5PflYWDrBVZz8FdUlmMK34fPIlbqQySZKdEJzI72sR4nS
-	I2wy1Hsht9ibAKwOc4qDfVzq6lgz/uypKnL7vPRpRjm0zdJMaf6saVUQcjhGJm82UllJ
-	G3EYq9jy0KSe7AIEbclsHYxB+JMdAst2Aw69Wz8U+YHMJPn2HNHekFVSev6Jlzed919V
-	yykEYMR/QN/+gU6YV9e0fzk5tM8+UoNCdL6LErZNy83A247z8xaqTGsq4rydUk2Rs4kT
-	I/L8/NPgHkLsI3SEoIEiFA/asz66pmurHHyKsYVggqgY0p+44k77hJsxX7QDJ/Z1ILq+
-	g2gg==
-X-Gm-Message-State: AHYfb5j+72DOzUICrUMjzxgAG4z//l+1Yc3jlZYP6DistzJz21eAJtK8
-	N43Zmu/Sm8BPVYWxuiFzHg==
-X-Received: by 10.80.167.65 with SMTP id h59mr1450646edc.142.1502122926906;
-	Mon, 07 Aug 2017 09:22:06 -0700 (PDT)
-Received: from [10.0.0.101] ([84.203.43.41])
-	by smtp.googlemail.com with ESMTPSA id
-	r19sm6240779edb.45.2017.08.07.09.22.05 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 07 Aug 2017 09:22:06 -0700 (PDT)
-Subject: Re: [PATCHv2 3/3] io: add a GRUB_GZ prefix to gzio specific defines
-To: grub-devel@gnu.org
-References: <c17e6c33-ca28-de38-8832-c5c46a728bb8@akeo.ie>
-	<CAEaD8JNuP3ffwpMT=Mci5f8DLuHOcpan7kfZYNOPiB+NmxYByg@mail.gmail.com>
-From: Pete Batard <pete@akeo.ie>
-Message-ID: <8f56659d-5e0e-cc9e-dccd-6cd9b166e415@akeo.ie>
-Date: Mon, 7 Aug 2017 17:22:05 +0100
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:52.0) Gecko/20100101
-	Thunderbird/52.2.1
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=dNuWKuiCl+XmAXW0bjo6R+RwlWW0HclwgUudanxAdQ4=;
+	b=sT6ISLcforFRVnRb9AbLvE9ZDaeQHsU4ozlvRd0p2U7z5duazW2Oxad1doVsNgY8jh
+	hySOh1zrUeVF9Ky6mWTsLzAtQTc25qCeaQpHWy9vQd73U7fKZgahUhZpD6DVneE89ii9
+	pxAlZacXK7kPHQWvzBZbXEyI8uRKbhY/YJDH04T8Gzu6n1JYemtA/wEqglVuZGoKCmHM
+	JbgpxeaxTCrY1XV+t006+tCs2FIKRZepOr7cCblfvJIO8ovith13V4m/TvSvkItUF6oY
+	GvCZ036dFqX+yRw2mad5VXPFDXyoBN3Iw/0TF/vw6YHxsniKjJHtdeZwFA215NRvpIVV
+	vkpA==
+X-Gm-Message-State: AHYfb5hozzuhUb/9t6+R9HUhGIStFnv5wr5oULWZRyh1OGz4uFj4J2Wf
+	QKnwbR1/y/U2f0bWYxnbBqK2JZJZ4zMW
+X-Received: by 10.37.197.211 with SMTP id v202mr915411ybe.268.1502122954915;
+	Mon, 07 Aug 2017 09:22:34 -0700 (PDT)
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JNuP3ffwpMT=Mci5f8DLuHOcpan7kfZYNOPiB+NmxYByg@mail.gmail.com>
-Content-Type: multipart/mixed; boundary="------------2CD2456451CCA1842490AAF1"
-Content-Language: en-GB
+References: <20170803100432.29913-1-leif.lindholm@linaro.org>
+	<20170803100432.29913-15-leif.lindholm@linaro.org>
+	<CAEaD8JMV8fcDy=RdAJ-R-zMW6=n2O2Hw+frPa-na8HRwkc4kMQ@mail.gmail.com>
+	<20170807161841.GS29262@char.us.oracle.com>
+In-Reply-To: <20170807161841.GS29262@char.us.oracle.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Mon, 07 Aug 2017 16:22:24 +0000
+Message-ID: <CAEaD8JPKH3Xdj-2b7XOhXkqEGj+Z0GLHds2pao=xc73bLkzsQA@mail.gmail.com>
+Subject: Re: [PATCH v2 14/14] efi: change heap allocation type to
+	GRUB_EFI_LOADER_CODE
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <dkiper@net-space.pl>
+Content-Type: multipart/alternative; boundary="94eb2c1471aa230d0005562c41ea"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::22f
+X-Received-From: 2607:f8b0:4002:c05::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,92 +66,180 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Aug 2017 16:22:18 -0000
+X-List-Received-Date: Mon, 07 Aug 2017 16:22:46 -0000
 
-This is a multi-part message in MIME format.
---------------2CD2456451CCA1842490AAF1
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
+--94eb2c1471aa230d0005562c41ea
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-As requested, this new proposal uses GRUB_GZ_ instead of GZ_ as the new 
-prefix.
+It means that the patch is fine but something else stops it from being
+committed. In this case I wanted to go through the whole stack first
 
-Regards,
+Le Mon, Aug 7, 2017 =C3=A0 6:19 PM, Konrad Rzeszutek Wilk <konrad.wilk@orac=
+le.com>
+a =C3=A9crit :
 
-/Pete
+> On Mon, Aug 07, 2017 at 02:11:16PM +0000, Vladimir 'phcoder' Serbinenko
+> wrote:
+> > LGTM
+>
+> Is LGTM equivalant to Acked-by?
+>
+> >
+> > Le Thu, Aug 3, 2017 =C3=A0 12:09 PM, Leif Lindholm <leif.lindholm@linar=
+o.org>
+> a
+> > =C3=A9crit :
+> >
+> > > With upcoming changes to EDK2, allocations of type EFI_LOADER_DATA ma=
+y
+> > > not return regions with execute ability. Since modules are loaded ont=
+o
+> > > the heap, change the heap allocation type to GRUB_EFI_LOADER_CODE in
+> > > order to permit execution on systems with this feature enabled.
+> > >
+> > > Closes: 50420
+> > >
+> > > Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
+> > > ---
+> > >  grub-core/kern/efi/mm.c | 4 +++-
+> > >  1 file changed, 3 insertions(+), 1 deletion(-)
+> > >
+> > > diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+> > > index c8fffe902..f1424f2e4 100644
+> > > --- a/grub-core/kern/efi/mm.c
+> > > +++ b/grub-core/kern/efi/mm.c
+> > > @@ -448,7 +448,9 @@ add_memory_regions (grub_efi_memory_descriptor_t
+> > > *memory_map,
+> > >           pages =3D required_pages;
+> > >         }
+> > >
+> > > -      addr =3D grub_efi_allocate_pages (start, pages);
+> > > +      addr =3D grub_efi_allocate_pages_real (start, pages,
+> > > +                                          GRUB_EFI_ALLOCATE_ADDRESS,
+> > > +                                          GRUB_EFI_LOADER_CODE);
+> > >        if (! addr)
+> > >         grub_fatal ("cannot allocate conventional memory %p with %u
+> pages",
+> > >                     (void *) ((grub_addr_t) start),
+> > > --
+> > > 2.11.0
+> > >
+> > >
+> > > _______________________________________________
+> > > Grub-devel mailing list
+> > > Grub-devel@gnu.org
+> > > https://lists.gnu.org/mailman/listinfo/grub-devel
+> > >
+>
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
---------------2CD2456451CCA1842490AAF1
-Content-Type: text/plain; charset=UTF-8;
- name="0003-io-add-a-GRUB_GZ-prefix-to-gzio-specific-defines.patch"
-Content-Transfer-Encoding: base64
-Content-Disposition: inline;
- filename*0="0003-io-add-a-GRUB_GZ-prefix-to-gzio-specific-defines.patch"
+--94eb2c1471aa230d0005562c41ea
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-RnJvbSBkZTNmNjk5MGM3NzA1ZGQ2NmI2MDg2ODQwNjZiMzVjZTNmMDYyOGU0IE1vbiBTZXAg
-MTcgMDA6MDA6MDAgMjAwMQpGcm9tOiBQZXRlIEJhdGFyZCA8cGV0ZUBha2VvLmllPgpEYXRl
-OiBNb24sIDcgQXVnIDIwMTcgMTY6MjM6MTIgKzAxMDAKU3ViamVjdDogW1BBVENIIDMvM10g
-aW86IGFkZCBhIEdSVUJfR1ogcHJlZml4IHRvIGd6aW8gc3BlY2lmaWMgZGVmaW5lcwoKKiBU
-aGlzIGlzIGRvbmUgdG8gYXZvaWQgYSBjb25mbGljdCB3aXRoIGEgUEFDS0VEIGRlZmluZSBp
-biB0aGUgRURLMgotLS0KIGdydWItY29yZS9pby9nemlvLmMgfCA0MCArKysrKysrKysrKysr
-KysrKysrKy0tLS0tLS0tLS0tLS0tLS0tLS0tCiAxIGZpbGUgY2hhbmdlZCwgMjAgaW5zZXJ0
-aW9ucygrKSwgMjAgZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2lvL2d6
-aW8uYyBiL2dydWItY29yZS9pby9nemlvLmMKaW5kZXggMGYyZWE2Yi4uYThlMzMwMyAxMDA2
-NDQKLS0tIGEvZ3J1Yi1jb3JlL2lvL2d6aW8uYworKysgYi9ncnViLWNvcmUvaW8vZ3ppby5j
-CkBAIC0xNDAsMjQgKzE0MCwyNCBAQCBlYXRfZmllbGQgKGdydWJfZmlsZV90IGZpbGUsIGlu
-dCBsZW4pCiAjZGVmaW5lIE9MRF9HWklQX01BR0lDCWdydWJfbGVfdG9fY3B1MTYgKDB4OUUx
-RikKIAogLyogQ29tcHJlc3Npb24gbWV0aG9kcyAoc2VlIGFsZ29yaXRobS5kb2MpICovCi0j
-ZGVmaW5lIFNUT1JFRCAgICAgIDAKLSNkZWZpbmUgQ09NUFJFU1NFRCAgMQotI2RlZmluZSBQ
-QUNLRUQgICAgICAyCi0jZGVmaW5lIExaSEVEICAgICAgIDMKKyNkZWZpbmUgR1JVQl9HWl9T
-VE9SRUQgICAgICAwCisjZGVmaW5lIEdSVUJfR1pfQ09NUFJFU1NFRCAgMQorI2RlZmluZSBH
-UlVCX0daX1BBQ0tFRCAgICAgIDIKKyNkZWZpbmUgR1JVQl9HWl9MWkhFRCAgICAgICAzCiAv
-KiBtZXRob2RzIDQgdG8gNyByZXNlcnZlZCAqLwotI2RlZmluZSBERUZMQVRFRCAgICA4Ci0j
-ZGVmaW5lIE1BWF9NRVRIT0RTIDkKKyNkZWZpbmUgR1JVQl9HWl9ERUZMQVRFRCAgICA4Cisj
-ZGVmaW5lIEdSVUJfR1pfTUFYX01FVEhPRFMgOQogCiAvKiBnemlwIGZsYWcgYnl0ZSAqLwot
-I2RlZmluZSBBU0NJSV9GTEFHICAgMHgwMQkvKiBiaXQgMCBzZXQ6IGZpbGUgcHJvYmFibHkg
-YXNjaWkgdGV4dCAqLwotI2RlZmluZSBDT05USU5VQVRJT04gMHgwMgkvKiBiaXQgMSBzZXQ6
-IGNvbnRpbnVhdGlvbiBvZiBtdWx0aS1wYXJ0IGd6aXAgZmlsZSAqLwotI2RlZmluZSBFWFRS
-QV9GSUVMRCAgMHgwNAkvKiBiaXQgMiBzZXQ6IGV4dHJhIGZpZWxkIHByZXNlbnQgKi8KLSNk
-ZWZpbmUgT1JJR19OQU1FICAgIDB4MDgJLyogYml0IDMgc2V0OiBvcmlnaW5hbCBmaWxlIG5h
-bWUgcHJlc2VudCAqLwotI2RlZmluZSBDT01NRU5UICAgICAgMHgxMAkvKiBiaXQgNCBzZXQ6
-IGZpbGUgY29tbWVudCBwcmVzZW50ICovCi0jZGVmaW5lIEVOQ1JZUFRFRCAgICAweDIwCS8q
-IGJpdCA1IHNldDogZmlsZSBpcyBlbmNyeXB0ZWQgKi8KLSNkZWZpbmUgUkVTRVJWRUQgICAg
-IDB4QzAJLyogYml0IDYsNzogICByZXNlcnZlZCAqLworI2RlZmluZSBHUlVCX0daX0FTQ0lJ
-X0ZMQUcgICAweDAxCS8qIGJpdCAwIHNldDogZmlsZSBwcm9iYWJseSBhc2NpaSB0ZXh0ICov
-CisjZGVmaW5lIEdSVUJfR1pfQ09OVElOVUFUSU9OIDB4MDIJLyogYml0IDEgc2V0OiBjb250
-aW51YXRpb24gb2YgbXVsdGktcGFydCBnemlwIGZpbGUgKi8KKyNkZWZpbmUgR1JVQl9HWl9F
-WFRSQV9GSUVMRCAgMHgwNAkvKiBiaXQgMiBzZXQ6IGV4dHJhIGZpZWxkIHByZXNlbnQgKi8K
-KyNkZWZpbmUgR1JVQl9HWl9PUklHX05BTUUgICAgMHgwOAkvKiBiaXQgMyBzZXQ6IG9yaWdp
-bmFsIGZpbGUgbmFtZSBwcmVzZW50ICovCisjZGVmaW5lIEdSVUJfR1pfQ09NTUVOVCAgICAg
-IDB4MTAJLyogYml0IDQgc2V0OiBmaWxlIGNvbW1lbnQgcHJlc2VudCAqLworI2RlZmluZSBH
-UlVCX0daX0VOQ1JZUFRFRCAgICAweDIwCS8qIGJpdCA1IHNldDogZmlsZSBpcyBlbmNyeXB0
-ZWQgKi8KKyNkZWZpbmUgR1JVQl9HWl9SRVNFUlZFRCAgICAgMHhDMAkvKiBiaXQgNiw3OiAg
-IHJlc2VydmVkICovCiAKLSNkZWZpbmUgVU5TVVBQT1JURURfRkxBR1MJKENPTlRJTlVBVElP
-TiB8IEVOQ1JZUFRFRCB8IFJFU0VSVkVEKQorI2RlZmluZSBHUlVCX0daX1VOU1VQUE9SVEVE
-X0ZMQUdTCShHUlVCX0daX0NPTlRJTlVBVElPTiB8IEdSVUJfR1pfRU5DUllQVEVEIHwgR1JV
-Ql9HWl9SRVNFUlZFRCkKIAogLyogaW5mbGF0ZSBibG9jayBjb2RlcyAqLwogI2RlZmluZSBJ
-TkZMQVRFX1NUT1JFRAkwCkBAIC0yMDEsMTQgKzIwMSwxNCBAQCB0ZXN0X2d6aXBfaGVhZGVy
-IChncnViX2ZpbGVfdCBmaWxlKQogICAgKiAgcHJvYmxlbSBvY2N1cnMgZnJvbSBoZXJlIG9u
-LCB0aGVuIHdlIGhhdmUgY29ycnVwdCBvciBvdGhlcndpc2UKICAgICogIGJhZCBkYXRhLCBh
-bmQgdGhlIGVycm9yIHNob3VsZCBiZSByZXBvcnRlZCB0byB0aGUgdXNlci4KICAgICovCi0g
-IGlmIChoZHIubWV0aG9kICE9IERFRkxBVEVECi0gICAgICB8fCAoaGRyLmZsYWdzICYgVU5T
-VVBQT1JURURfRkxBR1MpCi0gICAgICB8fCAoKGhkci5mbGFncyAmIEVYVFJBX0ZJRUxEKQor
-ICBpZiAoaGRyLm1ldGhvZCAhPSBHUlVCX0daX0RFRkxBVEVECisgICAgICB8fCAoaGRyLmZs
-YWdzICYgR1JVQl9HWl9VTlNVUFBPUlRFRF9GTEFHUykKKyAgICAgIHx8ICgoaGRyLmZsYWdz
-ICYgR1JVQl9HWl9FWFRSQV9GSUVMRCkKIAkgICYmIChncnViX2ZpbGVfcmVhZCAoZ3ppby0+
-ZmlsZSwgJmV4dHJhX2xlbiwgMikgIT0gMgogCSAgICAgIHx8IGVhdF9maWVsZCAoZ3ppby0+
-ZmlsZSwKIAkJCSAgICBncnViX2xlX3RvX2NwdTE2IChleHRyYV9sZW4pKSkpCi0gICAgICB8
-fCAoKGhkci5mbGFncyAmIE9SSUdfTkFNRSkgJiYgZWF0X2ZpZWxkIChnemlvLT5maWxlLCAt
-MSkpCi0gICAgICB8fCAoKGhkci5mbGFncyAmIENPTU1FTlQpICYmIGVhdF9maWVsZCAoZ3pp
-by0+ZmlsZSwgLTEpKSkKKyAgICAgIHx8ICgoaGRyLmZsYWdzICYgR1JVQl9HWl9PUklHX05B
-TUUpICYmIGVhdF9maWVsZCAoZ3ppby0+ZmlsZSwgLTEpKQorICAgICAgfHwgKChoZHIuZmxh
-Z3MgJiBHUlVCX0daX0NPTU1FTlQpICYmIGVhdF9maWVsZCAoZ3ppby0+ZmlsZSwgLTEpKSkK
-ICAgICByZXR1cm4gMDsKIAogICBnemlvLT5kYXRhX29mZnNldCA9IGdydWJfZmlsZV90ZWxs
-IChnemlvLT5maWxlKTsKQEAgLTExODMsNyArMTE4Myw3IEBAIHRlc3RfemxpYl9oZWFkZXIg
-KGdydWJfZ3ppb190IGd6aW8pCiAgIGZsZyA9IGdldF9ieXRlIChnemlvKTsKIAogICAvKiBD
-aGVjayB0aGF0IGNvbXByZXNzaW9uIG1ldGhvZCBpcyBERUZMQVRFLiAgKi8KLSAgaWYgKChj
-bWYgJiAweGYpICE9IERFRkxBVEVEKQorICBpZiAoKGNtZiAmIDB4ZikgIT0gR1JVQl9HWl9E
-RUZMQVRFRCkKICAgICB7CiAgICAgICAvKiBUUkFOU0xBVE9SUzogSXQncyBhYm91dCBnaXZl
-biBmaWxlIGhhdmluZyBzb21lIHN0cmFuZ2UgZm9ybWF0LCBub3QKIAkgY29tcGxldGUgbGFj
-ayBvZiBnemlwIHN1cHBvcnQuICAqLwotLSAKMi45LjMud2luZG93cy4yCgo=
---------------2CD2456451CCA1842490AAF1--
+<div dir=3D"ltr">It means that the patch is fine but something else stops i=
+t from being committed. In this case I wanted to go through the whole stack=
+ first</div><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le=C2=A0Mon, Au=
+g 7, 2017 =C3=A0=C2=A06:19 PM, Konrad Rzeszutek Wilk &lt;<a href=3D"mailto:=
+konrad.wilk@oracle.com">konrad.wilk@oracle.com</a>&gt; a =C3=A9crit=C2=A0:<=
+br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;borde=
+r-left:1px #ccc solid;padding-left:1ex">On Mon, Aug 07, 2017 at 02:11:16PM =
++0000, Vladimir &#39;phcoder&#39; Serbinenko wrote:<br>
+&gt; LGTM<br>
+<br>
+Is LGTM equivalant to Acked-by?<br>
+<br>
+&gt;<br>
+&gt; Le Thu, Aug 3, 2017 =C3=A0 12:09 PM, Leif Lindholm &lt;<a href=3D"mail=
+to:leif.lindholm@linaro.org" target=3D"_blank">leif.lindholm@linaro.org</a>=
+&gt; a<br>
+&gt; =C3=A9crit :<br>
+&gt;<br>
+&gt; &gt; With upcoming changes to EDK2, allocations of type EFI_LOADER_DAT=
+A may<br>
+&gt; &gt; not return regions with execute ability. Since modules are loaded=
+ onto<br>
+&gt; &gt; the heap, change the heap allocation type to GRUB_EFI_LOADER_CODE=
+ in<br>
+&gt; &gt; order to permit execution on systems with this feature enabled.<b=
+r>
+&gt; &gt;<br>
+&gt; &gt; Closes: 50420<br>
+&gt; &gt;<br>
+&gt; &gt; Signed-off-by: Leif Lindholm &lt;<a href=3D"mailto:leif.lindholm@=
+linaro.org" target=3D"_blank">leif.lindholm@linaro.org</a>&gt;<br>
+&gt; &gt; ---<br>
+&gt; &gt;=C2=A0 grub-core/kern/efi/mm.c | 4 +++-<br>
+&gt; &gt;=C2=A0 1 file changed, 3 insertions(+), 1 deletion(-)<br>
+&gt; &gt;<br>
+&gt; &gt; diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c<br=
+>
+&gt; &gt; index c8fffe902..f1424f2e4 100644<br>
+&gt; &gt; --- a/grub-core/kern/efi/mm.c<br>
+&gt; &gt; +++ b/grub-core/kern/efi/mm.c<br>
+&gt; &gt; @@ -448,7 +448,9 @@ add_memory_regions (grub_efi_memory_descripto=
+r_t<br>
+&gt; &gt; *memory_map,<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0pages =3D required_pages;=
+<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+&gt; &gt;<br>
+&gt; &gt; -=C2=A0 =C2=A0 =C2=A0 addr =3D grub_efi_allocate_pages (start, pa=
+ges);<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 addr =3D grub_efi_allocate_pages_real (star=
+t, pages,<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 GRUB_EFI_ALLOCATE_ADDRESS,<br>
+&gt; &gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 GRUB_EFI_LOADER_CODE);<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 if (! addr)<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0grub_fatal (&quot;cannot allocat=
+e conventional memory %p with %u pages&quot;,<br>
+&gt; &gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0(void *) ((grub_addr_t) start),<br>
+&gt; &gt; --<br>
+&gt; &gt; 2.11.0<br>
+&gt; &gt;<br>
+&gt; &gt;<br>
+&gt; &gt; _______________________________________________<br>
+&gt; &gt; Grub-devel mailing list<br>
+&gt; &gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-deve=
+l@gnu.org</a><br>
+&gt; &gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=
+=3D"noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/gr=
+ub-devel</a><br>
+&gt; &gt;<br>
+<br>
+&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu=
+.org</a><br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
+oreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-de=
+vel</a><br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
+
+--94eb2c1471aa230d0005562c41ea--
 
