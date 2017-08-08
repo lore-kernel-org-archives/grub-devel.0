@@ -1,71 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1depk3-0004Ms-IV
-	for mharc-grub-devel@gnu.org; Mon, 07 Aug 2017 17:39:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47292)
+	id 1dewFU-0007US-IB
+	for mharc-grub-devel@gnu.org; Tue, 08 Aug 2017 00:36:08 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47910)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pete@akeo.ie>) id 1depjx-0004MP-Vh
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 17:39:14 -0400
+	(envelope-from <chris@colorremedies.com>) id 1dewFN-0007Tj-Fe
+	for grub-devel@gnu.org; Tue, 08 Aug 2017 00:36:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pete@akeo.ie>) id 1depjt-0005bA-9p
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 17:39:10 -0400
-Received: from mail-wm0-x22e.google.com ([2a00:1450:400c:c09::22e]:38262)
+	(envelope-from <chris@colorremedies.com>) id 1dewFI-0001yD-Bj
+	for grub-devel@gnu.org; Tue, 08 Aug 2017 00:36:01 -0400
+Received: from mail-wm0-x233.google.com ([2a00:1450:400c:c09::233]:37142)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <pete@akeo.ie>) id 1depjt-0005a9-1N
-	for grub-devel@gnu.org; Mon, 07 Aug 2017 17:39:05 -0400
-Received: by mail-wm0-x22e.google.com with SMTP id m85so16572754wma.1
-	for <grub-devel@gnu.org>; Mon, 07 Aug 2017 14:39:04 -0700 (PDT)
+	(Exim 4.71) (envelope-from <chris@colorremedies.com>)
+	id 1dewFI-0001xY-4p
+	for grub-devel@gnu.org; Tue, 08 Aug 2017 00:35:56 -0400
+Received: by mail-wm0-x233.google.com with SMTP id t201so21034126wmt.0
+	for <grub-devel@gnu.org>; Mon, 07 Aug 2017 21:35:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=akeo-ie.20150623.gappssmtp.com; s=20150623;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-language:content-transfer-encoding;
-	bh=yo6z8HKbjX6jGinF6ffXWcAmxtnEnfwQPvwQEWLgWWI=;
-	b=gWJ31pORlcxWEnYt9Ur9huy5lmbDbj1782kb4SlEt9eMWXGWltPKj9Le6A4xuNMqs8
-	nUZrD0k87CEB8Kw3VlGOa+wPh+SszO9FtknULbKFrsZITqpGQS4LfrW/PEqFg7hq2Pfi
-	IWYLjuNO4OkWbJ9BZfIPQVtYGu8GdU4lrJxdQZA9bsHq47xEqg4PG37ruey6zyOHQq5B
-	cQGPcClNaxuYmN6lHnOdohY5LhS8NJo4I7ozcdOOne+ipHaMaPsGOEP4HhDoNqHkT19d
-	xwDKwalQlU3/DmMzGdF2Wcs1xatrNT2VgE9ptP4FVmOcXI/p4w3Br7xPLsdebXcAO9ns
-	40yw==
+	d=colorremedies-com.20150623.gappssmtp.com; s=20150623;
+	h=mime-version:sender:in-reply-to:references:from:date:message-id
+	:subject:to:cc;
+	bh=4IG1fyaIijU0H0EoOmi1iRgG8+pG4F7gUYc+OqcZgR8=;
+	b=usbM8HVhlNkg7fn6OBbBHSRFx/wQqLwAMxgmlNy7xCnkg5sKOrhCK+45j7xxtv+QzT
+	/d1vz3KqgIuuQQ2Ge4jVb4fxMQBwY4tIS3aSBhOnPArtd8KXPECYnmt5vGQDI1ELMCOb
+	QH8MEQrIQQu9PNDpBXg1TaajnWI0IiW3fka02W/PTkt0l1UlfQuEZq+PWE7o04jXDutZ
+	s6RC/ud+bH3jmKw+3DTgyxn6woODz/bA/nqOnJnGiS2+x6xd+Ar4DZLHZWrTpNjTdh5/
+	Bg/aH8h4J8XIqxPMO024TBr3fwVpfEb+YXguCieEkTOW/QRHWdU6kwzvU0rXswTT+Gsz
+	SJVw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-language
-	:content-transfer-encoding;
-	bh=yo6z8HKbjX6jGinF6ffXWcAmxtnEnfwQPvwQEWLgWWI=;
-	b=XWHP3tlTnXszgNzgkHaT7l2d3rcHSkSuomnLHnTfnPw71+ViGiGwP6/agyYIt4+wTh
-	z+wt7D9b8DTxQeiJ33nyz2ibOFpgPll4dz7pSqs/xF23DjZRMyBsSKowy7cYErqHSbNQ
-	Lt92R5fGw+Xxta0f9VwsQQDbsZhQ+XUBJYDOsaG5ko5RabnA0epdsgRbXE0hkxZvXIcI
-	0WGtcIo2camBGbtqqJ0GOWvVC+JcY7RLl80507UZtWbR9FBoMsIyWIp5R0Ybdvz+P08Y
-	4rVEZIH+pBueYPY3zQKo9SEW4TccMdbRtVKTCTMOH26PmI4QK58eF6wl3S06ESmZ7jC7
-	sgLQ==
-X-Gm-Message-State: AHYfb5jkElZQRBhcv/1pfPw/fUpQc47ASPuFd0JSyosiO5x0vNNnD5OQ
-	lpLBIpUkiAt75QRZEDCzPQ==
-X-Received: by 10.80.241.8 with SMTP id w8mr2170838edl.245.1502141943403;
-	Mon, 07 Aug 2017 14:39:03 -0700 (PDT)
-Received: from [10.0.0.101] ([84.203.43.41])
-	by smtp.googlemail.com with ESMTPSA id
-	g52sm41538edg.34.2017.08.07.14.39.01 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 07 Aug 2017 14:39:02 -0700 (PDT)
-Subject: Re: [PATCHv2 2/3] core: use GRUB_TERM_ definitions when handling term
-	characters
-To: grub-devel@gnu.org
-References: <8547b92e-8df0-63a5-25bb-29a85921f418@akeo.ie>
-	<CAEaD8JMNcTotU=W5CUohuQt6oSR4yxpoVUs65fJmkeMkE0q1_w@mail.gmail.com>
-	<76c07312-6053-0b9c-e456-c8fa4e457e47@akeo.ie>
-	<CAEaD8JNgLOKrWehiwSHnAC6zY8iDUFtE9kW5NYb0+knJhk573Q@mail.gmail.com>
-From: Pete Batard <pete@akeo.ie>
-Message-ID: <beff1e44-8e33-15f4-9500-2d5c453b6dfd@akeo.ie>
-Date: Mon, 7 Aug 2017 22:38:58 +0100
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:52.0) Gecko/20100101
-	Thunderbird/52.2.1
+	h=x-gm-message-state:mime-version:sender:in-reply-to:references:from
+	:date:message-id:subject:to:cc;
+	bh=4IG1fyaIijU0H0EoOmi1iRgG8+pG4F7gUYc+OqcZgR8=;
+	b=WVwhSNB9zFH1fSbQTMbznDnw7VZPtTLblRWAmjxizMfS+BIMVrXOEFR4NMMPfVRDRZ
+	aMgyfuOctcaG0HnwUEFNXKl34UVCC0PIIQfmzKcG4IywLs2A34FiCXLOI0T+/u3H3y0d
+	lamgYXnjH27qWOQpyoV3ymV7h3q3m8toI2jZv7Tued1xreaFSt3WiU+esPXPFosKtDlY
+	oEVQERkvB7NG1GZ0eIhVrWWa0aWH9bjUXqsmSUNJa02Xe0LvrmO3tEywIXg+jodO1GFJ
+	ieo/oWprFPnfY4VM84mugg6+idILiEChOM9vZhHSLR3HtqK+I5DoL5pF2BaDqHEGg7ti
+	p2pw==
+X-Gm-Message-State: AHYfb5ie/dnW1yEBVmA9bjyqeUgBttovhggjb+cqFntgt3sZ+kvmhefg
+	/4rS0fRG0zBByCkIj37iorTut4ueMy7i
+X-Received: by 10.80.180.196 with SMTP id x4mr2965280edd.117.1502166954903;
+	Mon, 07 Aug 2017 21:35:54 -0700 (PDT)
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JNgLOKrWehiwSHnAC6zY8iDUFtE9kW5NYb0+knJhk573Q@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-GB
-Content-Transfer-Encoding: 7bit
+Sender: chris@colorremedies.com
+Received: by 10.80.168.196 with HTTP; Mon, 7 Aug 2017 21:35:54 -0700 (PDT)
+X-Originating-IP: [69.7.113.30]
+In-Reply-To: <CAEaD8JPebA6dVe1AbRmzc=3ciPoZN+TGxf=H56M-nnLqx4NH8w@mail.gmail.com>
+References: <CAJCQCtS7rY0FKvKFh-R6=s88O7G-TVTe8Bda6OW8fWJ+ghP-Wg@mail.gmail.com>
+	<CAJCQCtRKEZUwyHZ2CwvMz7bEfPdzry=UT1v2gNBm9_AU5PymmA@mail.gmail.com>
+	<CAEaD8JPebA6dVe1AbRmzc=3ciPoZN+TGxf=H56M-nnLqx4NH8w@mail.gmail.com>
+From: Chris Murphy <lists@colorremedies.com>
+Date: Mon, 7 Aug 2017 22:35:54 -0600
+X-Google-Sender-Auth: HEVLD5HaXi1hDtpZExYS36nsYP8
+Message-ID: <CAJCQCtTP-4=Qy1QSjW7Fo9pEEaLi5004HUShM8LExh9bHJVVYg@mail.gmail.com>
+Subject: Re: grub2-probe confused by double bind mount?
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Chris Murphy <lists@colorremedies.com>
+Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::22e
+X-Received-From: 2a00:1450:400c:c09::233
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -77,13 +72,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Aug 2017 21:39:14 -0000
+X-List-Received-Date: Tue, 08 Aug 2017 04:36:06 -0000
 
-On 2017.08.07 18:29, Vladimir 'phcoder' Serbinenko wrote:
-> In several places it was misused. I've thrown them away and committed 
-> the rest
+On Mon, Aug 7, 2017 at 9:09 AM, Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+> Upstream doesn't use grub2 prefix. Please try with latest upstream and make
+> sure it's compiled with libdevmapper
 
-Looks good. Thanks.
 
-/Pete
+Same result with current git as of today.
+
+[chris@f26wnuc grub]$ ./configure --build=x86_64 --host=x86_64
+--with-platform=efi
+
+
+GRUB2 will be compiled with following components:
+Platform: x86_64-efi
+With devmapper support: Yes
+
+And in the chroot:
+
+[root@localhost /]# /usr/local/sbin/grub-probe -V
+/usr/local/sbin/grub-probe (GRUB) 2.03
+[root@localhost /]# /usr/local/sbin/grub-probe -v /
+/usr/local/sbin/grub-probe: info: cannot open `/boot/grub/device.map':
+No such file or directory.
+/usr/local/sbin/grub-probe: info: changing current directory to /dev.
+/usr/local/sbin/grub-probe: info: changing current directory to v4l.
+/usr/local/sbin/grub-probe: info: changing current directory to by-path.
+/usr/local/sbin/grub-probe: info: changing current directory to by-id.
+/usr/local/sbin/grub-probe: info: changing current directory to dri.
+/usr/local/sbin/grub-probe: info: changing current directory to by-path.
+/usr/local/sbin/grub-probe: info: changing current directory to snd.
+/usr/local/sbin/grub-probe: info: changing current directory to by-path.
+/usr/local/sbin/grub-probe: info: changing current directory to vfio.
+/usr/local/sbin/grub-probe: info: changing current directory to mqueue.
+/usr/local/sbin/grub-probe: info: changing current directory to hugepages.
+/usr/local/sbin/grub-probe: info: changing current directory to disk.
+/usr/local/sbin/grub-probe: info: changing current directory to by-uuid.
+/usr/local/sbin/grub-probe: info: changing current directory to by-partuuid.
+/usr/local/sbin/grub-probe: info: changing current directory to by-partlabel.
+/usr/local/sbin/grub-probe: info: changing current directory to by-label.
+/usr/local/sbin/grub-probe: info: changing current directory to by-path.
+/usr/local/sbin/grub-probe: info: changing current directory to by-id.
+/usr/local/sbin/grub-probe: info: changing current directory to block.
+/usr/local/sbin/grub-probe: info: changing current directory to usb.
+/usr/local/sbin/grub-probe: info: changing current directory to char.
+/usr/local/sbin/grub-probe: info: changing current directory to net.
+/usr/local/sbin/grub-probe: info: changing current directory to pts.
+/usr/local/sbin/grub-probe: info: changing current directory to shm.
+/usr/local/sbin/grub-probe: info: changing current directory to bsg.
+/usr/local/sbin/grub-probe: info: changing current directory to mapper.
+/usr/local/sbin/grub-probe: info: changing current directory to input.
+/usr/local/sbin/grub-probe: info: changing current directory to by-path.
+/usr/local/sbin/grub-probe: info: changing current directory to by-id.
+/usr/local/sbin/grub-probe: info: changing current directory to bus.
+/usr/local/sbin/grub-probe: info: changing current directory to usb.
+/usr/local/sbin/grub-probe: info: changing current directory to 004.
+/usr/local/sbin/grub-probe: info: changing current directory to 003.
+/usr/local/sbin/grub-probe: info: changing current directory to 002.
+/usr/local/sbin/grub-probe: info: changing current directory to 001.
+/usr/local/sbin/grub-probe: info: changing current directory to raw.
+/usr/local/sbin/grub-probe: info: changing current directory to cpu.
+/usr/local/sbin/grub-probe: info: changing current directory to 7.
+/usr/local/sbin/grub-probe: info: changing current directory to 6.
+/usr/local/sbin/grub-probe: info: changing current directory to 5.
+/usr/local/sbin/grub-probe: info: changing current directory to 4.
+/usr/local/sbin/grub-probe: info: changing current directory to 3.
+/usr/local/sbin/grub-probe: info: changing current directory to 2.
+/usr/local/sbin/grub-probe: info: changing current directory to 1.
+/usr/local/sbin/grub-probe: info: changing current directory to 0.
+/usr/local/sbin/grub-probe: error: cannot find a device for / (is /dev
+mounted?).
+[root@localhost /]#
+
+
+
+
+
+
+-- 
+Chris Murphy
 
