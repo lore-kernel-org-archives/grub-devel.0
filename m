@@ -1,59 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dezV5-0003c9-A8
-	for mharc-grub-devel@gnu.org; Tue, 08 Aug 2017 04:04:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54205)
+	id 1df6rp-000283-W1
+	for mharc-grub-devel@gnu.org; Tue, 08 Aug 2017 11:56:26 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45894)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1dezV1-0003bk-R6
-	for grub-devel@gnu.org; Tue, 08 Aug 2017 04:04:25 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1df6rm-00027S-Um
+	for grub-devel@gnu.org; Tue, 08 Aug 2017 11:56:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1dezUz-0005LE-Us
-	for grub-devel@gnu.org; Tue, 08 Aug 2017 04:04:23 -0400
-Received: from mail-yw0-x22b.google.com ([2607:f8b0:4002:c05::22b]:35551)
+	(envelope-from <leif.lindholm@linaro.org>) id 1df6rl-0006Mp-Jo
+	for grub-devel@gnu.org; Tue, 08 Aug 2017 11:56:23 -0400
+Received: from mail-wr0-x235.google.com ([2a00:1450:400c:c0c::235]:37490)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1dezUz-0005L4-PF
-	for grub-devel@gnu.org; Tue, 08 Aug 2017 04:04:21 -0400
-Received: by mail-yw0-x22b.google.com with SMTP id l82so16624386ywc.2
-	for <grub-devel@gnu.org>; Tue, 08 Aug 2017 01:04:21 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=1c5S9vo/APbX0i48G8bHgaSOrI9Y1XhG6bZDMkA3Qmo=;
-	b=eLFOnyfthmPFyHRrbFZVVAIDFFmeRiy8VfnJ+58mPiXfQndFDURVGqFSBP6HNShTg7
-	6CiYx7LZAKdI9WbTNHRYrLFZEiGjz3SHUrQVqd9ioHeQNT1ABe43vYgU8iES8gvqfsKj
-	hZcorupQvDgnxOOvzF46ki7lzLQxC3zULzHrCFQBWA1DJxeJ1pA8RvLrDcVQxLN2AiOV
-	Z/x8pSmWcqxyFAxLYwJVelZ8IovZrzeILrJMNXdJKXq4etKbunGsYkqdI33GFzV1Tzeq
-	/5TGfDzvd6yZxy8znGPQkuPrRo2fzJdEsuqgQ/9XtumcifCp/xASfcscftOF7EZ9P4TA
-	hUTg==
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1df6rl-0006MH-AH
+	for grub-devel@gnu.org; Tue, 08 Aug 2017 11:56:21 -0400
+Received: by mail-wr0-x235.google.com with SMTP id 33so14570241wrz.4
+	for <grub-devel@gnu.org>; Tue, 08 Aug 2017 08:56:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:content-transfer-encoding:in-reply-to
+	:user-agent; bh=a1kx+GBxCpXuLk3yibJNYTI+AdL+h+2uW7RruPKHlOI=;
+	b=eVgZCgiQEC43QMiNvW98Kcue98e4vtKpT5+Nfobmd70hdfUS5wlo6mSyZ1mKMiJIDT
+	gbWxT0wyAuGNEwMrSmp2vQnrvGAN9wa1VAPTESU16d/6C8V2ZCaps17/daV9eMNdSvKa
+	+5vlAfTnob/kpy1KozPHp7VlfADUYcIYLClPc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=1c5S9vo/APbX0i48G8bHgaSOrI9Y1XhG6bZDMkA3Qmo=;
-	b=IdS7mGD6maQ5JYYVY/r/LY+mPDYe1StzkaWp8HS5eNOSkM0B87EeIE8Wv5jwDr67LA
-	nVoyp7yaI5RxGPLxLcqgFjeh739HAxYLqM/hdQ3VSL68bWIv17Uid84e2pMGZ73MjkYk
-	RIZ/2dAnJTib5AGzmQv+FGpyFmnNTQ9Ccl6C03/DQMexwemn2PC49naaBt7NTcLh3+Aq
-	R+ww7u833alftQPux9Glq4Dnf/EjNzbp4oPzhQOR9ctj9PshWFHRUJf25mKEIOcpBC8u
-	nXubH1GhLCg9dMpXD6wTJqFCNFQ2AU8PHmWEhAg1DbNkuGWwLzv4Y7yj9koG4jEguAmi
-	AosQ==
-X-Gm-Message-State: AHYfb5h7sq/c8Z+lvFh8G/UvE2s9iGNKd37uktXljbVpLlUD0winJkpS
-	yYm9dJn/xJ3Ru9ylIBcO5sxTak1SVw==
-X-Received: by 10.37.197.211 with SMTP id v202mr2626756ybe.268.1502179460984; 
-	Tue, 08 Aug 2017 01:04:20 -0700 (PDT)
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:content-transfer-encoding
+	:in-reply-to:user-agent;
+	bh=a1kx+GBxCpXuLk3yibJNYTI+AdL+h+2uW7RruPKHlOI=;
+	b=mTw/0je5p/ZOwT8KTH8rMSeKbExpNPM8Ybpdun4S7ma/czLx2ON8zDzaxFjL/BBe3e
+	p7HepYjneUckhxZK3Z7q0riPXs3hdiyuQb1/9RUu5nmFkTkRRJKzG2maqgkRmpnhpTs9
+	wbwDrocyUpnjQiNrCFGY/xQ9DbmLJDAk30mLfYGbfJBW7hXNs5zeJ5w+24v1Erp/94f+
+	I+dtGUM6n9cEtBONkZzrM+lhzKXLaYJsEcxVpcvI3DZfaZO+2oEducjgSVnepb55ilgl
+	Zg+iF7H6CXFaIe0/DRT8USB5CyEWKO1RrTkI5Ed8yH+qrMvvXnsv9oh+ZlgnGtpowFr+
+	xXcw==
+X-Gm-Message-State: AHYfb5jOp7WemBAM7crefYJagR3br0PPCMthTgIeKj7fLWSPquJEKs4s
+	mnxu72IjVli78uSYF0hnbA==
+X-Received: by 10.223.184.50 with SMTP id h47mr3208685wrf.163.1502207779418;
+	Tue, 08 Aug 2017 08:56:19 -0700 (PDT)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	e27sm2170484wra.25.2017.08.08.08.56.18
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Tue, 08 Aug 2017 08:56:18 -0700 (PDT)
+Date: Tue, 8 Aug 2017 16:56:16 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v2 02/14] efi: add central copy of grub_efi_find_mmap_size
+Message-ID: <20170808155616.fuda7teskbxhrllj@bivouac.eciton.net>
+References: <20170803100432.29913-1-leif.lindholm@linaro.org>
+	<20170803100432.29913-3-leif.lindholm@linaro.org>
+	<CAEaD8JNOjaz_iOwLPNL-jvZwgJpDQ7XkLWc9oc2=atOe3zNa9A@mail.gmail.com>
 MIME-Version: 1.0
-References: <CAJCQCtS7rY0FKvKFh-R6=s88O7G-TVTe8Bda6OW8fWJ+ghP-Wg@mail.gmail.com>
-	<CAJCQCtRKEZUwyHZ2CwvMz7bEfPdzry=UT1v2gNBm9_AU5PymmA@mail.gmail.com>
-	<CAEaD8JPebA6dVe1AbRmzc=3ciPoZN+TGxf=H56M-nnLqx4NH8w@mail.gmail.com>
-	<CAJCQCtTP-4=Qy1QSjW7Fo9pEEaLi5004HUShM8LExh9bHJVVYg@mail.gmail.com>
-In-Reply-To: <CAJCQCtTP-4=Qy1QSjW7Fo9pEEaLi5004HUShM8LExh9bHJVVYg@mail.gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 08 Aug 2017 08:04:10 +0000
-Message-ID: <CAEaD8JOvG0=8UT0botAEYureHMOJQWgZVkgEYZnzDNN4ohVH8Q@mail.gmail.com>
-Subject: Re: grub2-probe confused by double bind mount?
-To: Chris Murphy <lists@colorremedies.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="94eb2c1471aa2938f205563969a7"
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAEaD8JNOjaz_iOwLPNL-jvZwgJpDQ7XkLWc9oc2=atOe3zNa9A@mail.gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4002:c05::22b
+X-Received-From: 2a00:1450:400c:c0c::235
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,201 +72,118 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Aug 2017 08:04:25 -0000
+X-List-Received-Date: Tue, 08 Aug 2017 15:56:24 -0000
 
---94eb2c1471aa2938f205563969a7
-Content-Type: text/plain; charset="UTF-8"
+On Thu, Aug 03, 2017 at 03:19:25PM +0000, Vladimir 'phcoder' Serbinenko wrote:
+> Looks good. But out of context the name is not descriptive enough. Can we
+> add a comment near declaration to clarify what this functions is for?
 
-Did you mount /proc ? What is the contents of /proc/self/mountinfo ?
+Sure - will do.
 
-On Tue, Aug 8, 2017, 06:35 Chris Murphy <lists@colorremedies.com> wrote:
+/
+    Leif
 
-> On Mon, Aug 7, 2017 at 9:09 AM, Vladimir 'phcoder' Serbinenko
-> <phcoder@gmail.com> wrote:
-> > Upstream doesn't use grub2 prefix. Please try with latest upstream and
-> make
-> > sure it's compiled with libdevmapper
->
->
-> Same result with current git as of today.
->
-> [chris@f26wnuc grub]$ ./configure --build=x86_64 --host=x86_64
-> --with-platform=efi
->
->
-> GRUB2 will be compiled with following components:
-> Platform: x86_64-efi
-> With devmapper support: Yes
->
-> And in the chroot:
->
-> [root@localhost /]# /usr/local/sbin/grub-probe -V
-> /usr/local/sbin/grub-probe (GRUB) 2.03
-> [root@localhost /]# /usr/local/sbin/grub-probe -v /
-> /usr/local/sbin/grub-probe: info: cannot open `/boot/grub/device.map':
-> No such file or directory.
-> /usr/local/sbin/grub-probe: info: changing current directory to /dev.
-> /usr/local/sbin/grub-probe: info: changing current directory to v4l.
-> /usr/local/sbin/grub-probe: info: changing current directory to by-path.
-> /usr/local/sbin/grub-probe: info: changing current directory to by-id.
-> /usr/local/sbin/grub-probe: info: changing current directory to dri.
-> /usr/local/sbin/grub-probe: info: changing current directory to by-path.
-> /usr/local/sbin/grub-probe: info: changing current directory to snd.
-> /usr/local/sbin/grub-probe: info: changing current directory to by-path.
-> /usr/local/sbin/grub-probe: info: changing current directory to vfio.
-> /usr/local/sbin/grub-probe: info: changing current directory to mqueue.
-> /usr/local/sbin/grub-probe: info: changing current directory to hugepages.
-> /usr/local/sbin/grub-probe: info: changing current directory to disk.
-> /usr/local/sbin/grub-probe: info: changing current directory to by-uuid.
-> /usr/local/sbin/grub-probe: info: changing current directory to
-> by-partuuid.
-> /usr/local/sbin/grub-probe: info: changing current directory to
-> by-partlabel.
-> /usr/local/sbin/grub-probe: info: changing current directory to by-label.
-> /usr/local/sbin/grub-probe: info: changing current directory to by-path.
-> /usr/local/sbin/grub-probe: info: changing current directory to by-id.
-> /usr/local/sbin/grub-probe: info: changing current directory to block.
-> /usr/local/sbin/grub-probe: info: changing current directory to usb.
-> /usr/local/sbin/grub-probe: info: changing current directory to char.
-> /usr/local/sbin/grub-probe: info: changing current directory to net.
-> /usr/local/sbin/grub-probe: info: changing current directory to pts.
-> /usr/local/sbin/grub-probe: info: changing current directory to shm.
-> /usr/local/sbin/grub-probe: info: changing current directory to bsg.
-> /usr/local/sbin/grub-probe: info: changing current directory to mapper.
-> /usr/local/sbin/grub-probe: info: changing current directory to input.
-> /usr/local/sbin/grub-probe: info: changing current directory to by-path.
-> /usr/local/sbin/grub-probe: info: changing current directory to by-id.
-> /usr/local/sbin/grub-probe: info: changing current directory to bus.
-> /usr/local/sbin/grub-probe: info: changing current directory to usb.
-> /usr/local/sbin/grub-probe: info: changing current directory to 004.
-> /usr/local/sbin/grub-probe: info: changing current directory to 003.
-> /usr/local/sbin/grub-probe: info: changing current directory to 002.
-> /usr/local/sbin/grub-probe: info: changing current directory to 001.
-> /usr/local/sbin/grub-probe: info: changing current directory to raw.
-> /usr/local/sbin/grub-probe: info: changing current directory to cpu.
-> /usr/local/sbin/grub-probe: info: changing current directory to 7.
-> /usr/local/sbin/grub-probe: info: changing current directory to 6.
-> /usr/local/sbin/grub-probe: info: changing current directory to 5.
-> /usr/local/sbin/grub-probe: info: changing current directory to 4.
-> /usr/local/sbin/grub-probe: info: changing current directory to 3.
-> /usr/local/sbin/grub-probe: info: changing current directory to 2.
-> /usr/local/sbin/grub-probe: info: changing current directory to 1.
-> /usr/local/sbin/grub-probe: info: changing current directory to 0.
-> /usr/local/sbin/grub-probe: error: cannot find a device for / (is /dev
-> mounted?).
-> [root@localhost /]#
->
->
->
->
->
->
-> --
-> Chris Murphy
->
+> Le Thu, Aug 3, 2017 à 12:07 PM, Leif Lindholm <leif.lindholm@linaro.org> a
+> écrit :
+> 
+> > There are several implementations of this function in the tree.
+> > Add a central version in grub-core/efi/mm.c.
+> >
+> > Taken from grub-core/loader/i386/linux.c, changing some hard-coded
+> > constants
+> > to use macros from efi/memory.h.
+> >
+> > Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
+> > ---
+> >  grub-core/kern/efi/mm.c | 44 ++++++++++++++++++++++++++++++++++++++++++++
+> >  include/grub/efi/efi.h  |  1 +
+> >  2 files changed, 45 insertions(+)
+> >
+> > diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+> > index 20a47aaf5..31ca703ec 100644
+> > --- a/grub-core/kern/efi/mm.c
+> > +++ b/grub-core/kern/efi/mm.c
+> > @@ -217,6 +217,50 @@ grub_efi_finish_boot_services (grub_efi_uintn_t
+> > *outbuf_size, void *outbuf,
+> >    return GRUB_ERR_NONE;
+> >  }
+> >
+> > +grub_efi_uintn_t
+> > +grub_efi_find_mmap_size (void)
+> > +{
+> > +  static grub_efi_uintn_t mmap_size = 0;
+> > +
+> > +  if (mmap_size != 0)
+> > +    return mmap_size;
+> > +
+> > +  mmap_size = 1 * GRUB_EFI_PAGE_SIZE;
+> > +  while (1)
+> > +    {
+> > +      int ret;
+> > +      grub_efi_memory_descriptor_t *mmap;
+> > +      grub_efi_uintn_t desc_size;
+> > +      grub_efi_uintn_t cur_mmap_size = mmap_size;
+> > +
+> > +      mmap = grub_malloc (cur_mmap_size);
+> > +      if (! mmap)
+> > +       return 0;
+> > +
+> > +      ret = grub_efi_get_memory_map (&cur_mmap_size, mmap, 0, &desc_size,
+> > 0);
+> > +      grub_free (mmap);
+> > +
+> > +      if (ret < 0)
+> > +       {
+> > +         grub_error (GRUB_ERR_IO, "cannot get memory map");
+> > +         return 0;
+> > +       }
+> > +      else if (ret > 0)
+> > +       break;
+> > +
+> > +      if (mmap_size < cur_mmap_size)
+> > +       mmap_size = cur_mmap_size;
+> > +      mmap_size += GRUB_EFI_PAGE_SIZE;
+> > +    }
+> > +
+> > +  /* Increase the size a bit for safety, because GRUB allocates more on
+> > +     later, and EFI itself may allocate more.  */
+> > +  mmap_size += 3 * GRUB_EFI_PAGE_SIZE;
+> > +
+> > +  mmap_size = ALIGN_UP (mmap_size, GRUB_EFI_PAGE_SIZE);
+> > +  return mmap_size;
+> > +}
+> > +
+> >  /* Get the memory map as defined in the EFI spec. Return 1 if successful,
+> >     return 0 if partial, or return -1 if an error occurs.  */
+> >  int
+> > diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+> > index e9c601f34..3984de083 100644
+> > --- a/include/grub/efi/efi.h
+> > +++ b/include/grub/efi/efi.h
+> > @@ -42,6 +42,7 @@ EXPORT_FUNC(grub_efi_allocate_pages)
+> > (grub_efi_physical_address_t address,
+> >                                       grub_efi_uintn_t pages);
+> >  void EXPORT_FUNC(grub_efi_free_pages) (grub_efi_physical_address_t
+> > address,
+> >                                        grub_efi_uintn_t pages);
+> > +grub_efi_uintn_t EXPORT_FUNC(grub_efi_find_mmap_size) (void);
+> >  int
+> >  EXPORT_FUNC(grub_efi_get_memory_map) (grub_efi_uintn_t *memory_map_size,
+> >                                       grub_efi_memory_descriptor_t
+> > *memory_map,
+> > --
+> > 2.11.0
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
 
---94eb2c1471aa2938f205563969a7
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-Did you mount /proc ? What is the contents of /proc/self/mountinfo ?<br><br=
-><div class=3D"gmail_quote"><div dir=3D"ltr">On Tue, Aug 8, 2017, 06:35 Chr=
-is Murphy &lt;<a href=3D"mailto:lists@colorremedies.com">lists@colorremedie=
-s.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"ma=
-rgin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On Mon, Aug 7,=
- 2017 at 9:09 AM, Vladimir &#39;phcoder&#39; Serbinenko<br>
-&lt;<a href=3D"mailto:phcoder@gmail.com" target=3D"_blank">phcoder@gmail.co=
-m</a>&gt; wrote:<br>
-&gt; Upstream doesn&#39;t use grub2 prefix. Please try with latest upstream=
- and make<br>
-&gt; sure it&#39;s compiled with libdevmapper<br>
-<br>
-<br>
-Same result with current git as of today.<br>
-<br>
-[chris@f26wnuc grub]$ ./configure --build=3Dx86_64 --host=3Dx86_64<br>
---with-platform=3Defi<br>
-<br>
-<br>
-GRUB2 will be compiled with following components:<br>
-Platform: x86_64-efi<br>
-With devmapper support: Yes<br>
-<br>
-And in the chroot:<br>
-<br>
-[root@localhost /]# /usr/local/sbin/grub-probe -V<br>
-/usr/local/sbin/grub-probe (GRUB) 2.03<br>
-[root@localhost /]# /usr/local/sbin/grub-probe -v /<br>
-/usr/local/sbin/grub-probe: info: cannot open `/boot/grub/device.map&#39;:<=
-br>
-No such file or directory.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to /dev.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to v4l.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to by-path.<br=
->
-/usr/local/sbin/grub-probe: info: changing current directory to by-id.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to dri.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to by-path.<br=
->
-/usr/local/sbin/grub-probe: info: changing current directory to snd.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to by-path.<br=
->
-/usr/local/sbin/grub-probe: info: changing current directory to vfio.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to mqueue.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to hugepages.<=
-br>
-/usr/local/sbin/grub-probe: info: changing current directory to disk.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to by-uuid.<br=
->
-/usr/local/sbin/grub-probe: info: changing current directory to by-partuuid=
-.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to by-partlabe=
-l.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to by-label.<b=
-r>
-/usr/local/sbin/grub-probe: info: changing current directory to by-path.<br=
->
-/usr/local/sbin/grub-probe: info: changing current directory to by-id.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to block.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to usb.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to char.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to net.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to pts.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to shm.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to bsg.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to mapper.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to input.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to by-path.<br=
->
-/usr/local/sbin/grub-probe: info: changing current directory to by-id.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to bus.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to usb.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 004.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 003.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 002.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 001.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to raw.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to cpu.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 7.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 6.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 5.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 4.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 3.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 2.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 1.<br>
-/usr/local/sbin/grub-probe: info: changing current directory to 0.<br>
-/usr/local/sbin/grub-probe: error: cannot find a device for / (is /dev<br>
-mounted?).<br>
-[root@localhost /]#<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
---<br>
-Chris Murphy<br>
-</blockquote></div>
-
---94eb2c1471aa2938f205563969a7--
 
