@@ -1,66 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dewFU-0007US-IB
-	for mharc-grub-devel@gnu.org; Tue, 08 Aug 2017 00:36:08 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47910)
+	id 1deymV-0007KX-6l
+	for mharc-grub-devel@gnu.org; Tue, 08 Aug 2017 03:18:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40784)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1dewFN-0007Tj-Fe
-	for grub-devel@gnu.org; Tue, 08 Aug 2017 00:36:06 -0400
+	(envelope-from <pali.rohar@gmail.com>) id 1deymO-0007Ju-Je
+	for grub-devel@gnu.org; Tue, 08 Aug 2017 03:18:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1dewFI-0001yD-Bj
-	for grub-devel@gnu.org; Tue, 08 Aug 2017 00:36:01 -0400
-Received: from mail-wm0-x233.google.com ([2a00:1450:400c:c09::233]:37142)
+	(envelope-from <pali.rohar@gmail.com>) id 1deymJ-0000Dh-Hr
+	for grub-devel@gnu.org; Tue, 08 Aug 2017 03:18:16 -0400
+Received: from mail-wr0-x229.google.com ([2a00:1450:400c:c0c::229]:35145)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <chris@colorremedies.com>)
-	id 1dewFI-0001xY-4p
-	for grub-devel@gnu.org; Tue, 08 Aug 2017 00:35:56 -0400
-Received: by mail-wm0-x233.google.com with SMTP id t201so21034126wmt.0
-	for <grub-devel@gnu.org>; Mon, 07 Aug 2017 21:35:55 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=colorremedies-com.20150623.gappssmtp.com; s=20150623;
-	h=mime-version:sender:in-reply-to:references:from:date:message-id
-	:subject:to:cc;
-	bh=4IG1fyaIijU0H0EoOmi1iRgG8+pG4F7gUYc+OqcZgR8=;
-	b=usbM8HVhlNkg7fn6OBbBHSRFx/wQqLwAMxgmlNy7xCnkg5sKOrhCK+45j7xxtv+QzT
-	/d1vz3KqgIuuQQ2Ge4jVb4fxMQBwY4tIS3aSBhOnPArtd8KXPECYnmt5vGQDI1ELMCOb
-	QH8MEQrIQQu9PNDpBXg1TaajnWI0IiW3fka02W/PTkt0l1UlfQuEZq+PWE7o04jXDutZ
-	s6RC/ud+bH3jmKw+3DTgyxn6woODz/bA/nqOnJnGiS2+x6xd+Ar4DZLHZWrTpNjTdh5/
-	Bg/aH8h4J8XIqxPMO024TBr3fwVpfEb+YXguCieEkTOW/QRHWdU6kwzvU0rXswTT+Gsz
-	SJVw==
+	(Exim 4.71) (envelope-from <pali.rohar@gmail.com>)
+	id 1deymJ-0000DJ-A8
+	for grub-devel@gnu.org; Tue, 08 Aug 2017 03:18:11 -0400
+Received: by mail-wr0-x229.google.com with SMTP id k71so9424316wrc.2
+	for <grub-devel@gnu.org>; Tue, 08 Aug 2017 00:18:11 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:content-transfer-encoding:in-reply-to
+	:user-agent; bh=ndBuX0PG9IAzX5NctTc7MkJIK+jw99XFtdEzgK/TDLo=;
+	b=m6aD+AbL9628Y58nI3PdJMnNXqRtrXvlOD7acEljaDkmqHAmFAQdxj5qZ+2WQHyjy5
+	Fq2HGQyVmSJAwH0mtF7dZx862hrXt/BlnyLvELiPC/Zejzp7RV03KbP6EIpYBZZa4h48
+	RES3z1HEf7IAH25xVRXVDpx9XyEpHhwpDmJWEEFdiNfRnWwHdgc4jN8tt02x/i5VThOu
+	4sjPR2ppJaKlHQN8M0EYGkGY+lRbw/YktFrIlYfY1O/LwhLWGl7GJlTcK+wUj3GbMIxS
+	tNPncC77xI9WlIwI/Xekk0XlRK+bDJdF7LAUN3PHTn0KYqb+dwd7HEG45WLhhr+m5TQY
+	x7FQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:sender:in-reply-to:references:from
-	:date:message-id:subject:to:cc;
-	bh=4IG1fyaIijU0H0EoOmi1iRgG8+pG4F7gUYc+OqcZgR8=;
-	b=WVwhSNB9zFH1fSbQTMbznDnw7VZPtTLblRWAmjxizMfS+BIMVrXOEFR4NMMPfVRDRZ
-	aMgyfuOctcaG0HnwUEFNXKl34UVCC0PIIQfmzKcG4IywLs2A34FiCXLOI0T+/u3H3y0d
-	lamgYXnjH27qWOQpyoV3ymV7h3q3m8toI2jZv7Tued1xreaFSt3WiU+esPXPFosKtDlY
-	oEVQERkvB7NG1GZ0eIhVrWWa0aWH9bjUXqsmSUNJa02Xe0LvrmO3tEywIXg+jodO1GFJ
-	ieo/oWprFPnfY4VM84mugg6+idILiEChOM9vZhHSLR3HtqK+I5DoL5pF2BaDqHEGg7ti
-	p2pw==
-X-Gm-Message-State: AHYfb5ie/dnW1yEBVmA9bjyqeUgBttovhggjb+cqFntgt3sZ+kvmhefg
-	/4rS0fRG0zBByCkIj37iorTut4ueMy7i
-X-Received: by 10.80.180.196 with SMTP id x4mr2965280edd.117.1502166954903;
-	Mon, 07 Aug 2017 21:35:54 -0700 (PDT)
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:content-transfer-encoding
+	:in-reply-to:user-agent;
+	bh=ndBuX0PG9IAzX5NctTc7MkJIK+jw99XFtdEzgK/TDLo=;
+	b=QrDIxaOBgdPJmHerlEj5wWJ3tXS7564bE1UvB3VizuhMhRK4KmagfhLKbg97kXuhSL
+	wpROjknBhtv81YW6CNGsbGibOE2qBJEoe81D+IVYLeiIQHUXc5qqYMmcsGH+GCpIuYqD
+	XMF1URf5r1Gvwuubr9trLonnwv0rCgbYurh+MhTx8BYdfSgzCN7xUYCisBOLO4L4SV5K
+	lgBBJSdqgiQfkr7A1We5bxPcrZdLnU3WhnVqGZIAwM3e6ZLujRiMSvII/lob8QnXNn8E
+	xKmXxVld/uNzzS3w9cfWjRlyEvNTBNVfuJIZflKhcC1zUVLMlpXItOQ8uDfupGB7jpKV
+	vqEQ==
+X-Gm-Message-State: AHYfb5izhMxDN6pHIqOWsbm9ls9m7kND+/M42VdKpUfAI0mM+aEVrXGl
+	hIUBkvQIQG/pIPaT
+X-Received: by 10.223.139.219 with SMTP id w27mr1994968wra.146.1502176690049; 
+	Tue, 08 Aug 2017 00:18:10 -0700 (PDT)
+Received: from pali (atrey.karlin.mff.cuni.cz. [195.113.26.193])
+	by smtp.gmail.com with ESMTPSA id
+	r195sm1221336wmg.40.2017.08.08.00.18.08
+	(version=TLS1_2 cipher=AES128-SHA bits=128/128);
+	Tue, 08 Aug 2017 00:18:09 -0700 (PDT)
+Date: Tue, 8 Aug 2017 09:18:08 +0200
+From: Pali =?utf-8?B?Um9ow6Fy?= <pali.rohar@gmail.com>
+To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] * grub-core/fs/udf.c: Fix reading label, lvd.ident is
+	dstring
+Message-ID: <20170808071808.GK1095@pali>
+References: <1498134797-11903-1-git-send-email-pali.rohar@gmail.com>
+	<CAEaD8JOGOjrH01Ci7Ls9sgpY7o-0+2YVzW1VQT0LkCiA4Yg=QA@mail.gmail.com>
 MIME-Version: 1.0
-Sender: chris@colorremedies.com
-Received: by 10.80.168.196 with HTTP; Mon, 7 Aug 2017 21:35:54 -0700 (PDT)
-X-Originating-IP: [69.7.113.30]
-In-Reply-To: <CAEaD8JPebA6dVe1AbRmzc=3ciPoZN+TGxf=H56M-nnLqx4NH8w@mail.gmail.com>
-References: <CAJCQCtS7rY0FKvKFh-R6=s88O7G-TVTe8Bda6OW8fWJ+ghP-Wg@mail.gmail.com>
-	<CAJCQCtRKEZUwyHZ2CwvMz7bEfPdzry=UT1v2gNBm9_AU5PymmA@mail.gmail.com>
-	<CAEaD8JPebA6dVe1AbRmzc=3ciPoZN+TGxf=H56M-nnLqx4NH8w@mail.gmail.com>
-From: Chris Murphy <lists@colorremedies.com>
-Date: Mon, 7 Aug 2017 22:35:54 -0600
-X-Google-Sender-Auth: HEVLD5HaXi1hDtpZExYS36nsYP8
-Message-ID: <CAJCQCtTP-4=Qy1QSjW7Fo9pEEaLi5004HUShM8LExh9bHJVVYg@mail.gmail.com>
-Subject: Re: grub2-probe confused by double bind mount?
-To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Chris Murphy <lists@colorremedies.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAEaD8JOGOjrH01Ci7Ls9sgpY7o-0+2YVzW1VQT0LkCiA4Yg=QA@mail.gmail.com>
+User-Agent: Mutt/1.5.23.1 (2014-03-12)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::233
+X-Received-From: 2a00:1450:400c:c0c::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,85 +75,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Aug 2017 04:36:06 -0000
+X-List-Received-Date: Tue, 08 Aug 2017 07:18:21 -0000
 
-On Mon, Aug 7, 2017 at 9:09 AM, Vladimir 'phcoder' Serbinenko
-<phcoder@gmail.com> wrote:
-> Upstream doesn't use grub2 prefix. Please try with latest upstream and make
-> sure it's compiled with libdevmapper
+Thanks a lot!
 
-
-Same result with current git as of today.
-
-[chris@f26wnuc grub]$ ./configure --build=x86_64 --host=x86_64
---with-platform=efi
-
-
-GRUB2 will be compiled with following components:
-Platform: x86_64-efi
-With devmapper support: Yes
-
-And in the chroot:
-
-[root@localhost /]# /usr/local/sbin/grub-probe -V
-/usr/local/sbin/grub-probe (GRUB) 2.03
-[root@localhost /]# /usr/local/sbin/grub-probe -v /
-/usr/local/sbin/grub-probe: info: cannot open `/boot/grub/device.map':
-No such file or directory.
-/usr/local/sbin/grub-probe: info: changing current directory to /dev.
-/usr/local/sbin/grub-probe: info: changing current directory to v4l.
-/usr/local/sbin/grub-probe: info: changing current directory to by-path.
-/usr/local/sbin/grub-probe: info: changing current directory to by-id.
-/usr/local/sbin/grub-probe: info: changing current directory to dri.
-/usr/local/sbin/grub-probe: info: changing current directory to by-path.
-/usr/local/sbin/grub-probe: info: changing current directory to snd.
-/usr/local/sbin/grub-probe: info: changing current directory to by-path.
-/usr/local/sbin/grub-probe: info: changing current directory to vfio.
-/usr/local/sbin/grub-probe: info: changing current directory to mqueue.
-/usr/local/sbin/grub-probe: info: changing current directory to hugepages.
-/usr/local/sbin/grub-probe: info: changing current directory to disk.
-/usr/local/sbin/grub-probe: info: changing current directory to by-uuid.
-/usr/local/sbin/grub-probe: info: changing current directory to by-partuuid.
-/usr/local/sbin/grub-probe: info: changing current directory to by-partlabel.
-/usr/local/sbin/grub-probe: info: changing current directory to by-label.
-/usr/local/sbin/grub-probe: info: changing current directory to by-path.
-/usr/local/sbin/grub-probe: info: changing current directory to by-id.
-/usr/local/sbin/grub-probe: info: changing current directory to block.
-/usr/local/sbin/grub-probe: info: changing current directory to usb.
-/usr/local/sbin/grub-probe: info: changing current directory to char.
-/usr/local/sbin/grub-probe: info: changing current directory to net.
-/usr/local/sbin/grub-probe: info: changing current directory to pts.
-/usr/local/sbin/grub-probe: info: changing current directory to shm.
-/usr/local/sbin/grub-probe: info: changing current directory to bsg.
-/usr/local/sbin/grub-probe: info: changing current directory to mapper.
-/usr/local/sbin/grub-probe: info: changing current directory to input.
-/usr/local/sbin/grub-probe: info: changing current directory to by-path.
-/usr/local/sbin/grub-probe: info: changing current directory to by-id.
-/usr/local/sbin/grub-probe: info: changing current directory to bus.
-/usr/local/sbin/grub-probe: info: changing current directory to usb.
-/usr/local/sbin/grub-probe: info: changing current directory to 004.
-/usr/local/sbin/grub-probe: info: changing current directory to 003.
-/usr/local/sbin/grub-probe: info: changing current directory to 002.
-/usr/local/sbin/grub-probe: info: changing current directory to 001.
-/usr/local/sbin/grub-probe: info: changing current directory to raw.
-/usr/local/sbin/grub-probe: info: changing current directory to cpu.
-/usr/local/sbin/grub-probe: info: changing current directory to 7.
-/usr/local/sbin/grub-probe: info: changing current directory to 6.
-/usr/local/sbin/grub-probe: info: changing current directory to 5.
-/usr/local/sbin/grub-probe: info: changing current directory to 4.
-/usr/local/sbin/grub-probe: info: changing current directory to 3.
-/usr/local/sbin/grub-probe: info: changing current directory to 2.
-/usr/local/sbin/grub-probe: info: changing current directory to 1.
-/usr/local/sbin/grub-probe: info: changing current directory to 0.
-/usr/local/sbin/grub-probe: error: cannot find a device for / (is /dev
-mounted?).
-[root@localhost /]#
-
-
-
-
-
+On Monday 07 August 2017 15:40:15 Vladimir 'phcoder' Serbinenko wrote:
+> Committed with fixes and simplifications. The biggest problem was lack of
+> check whether grub_malloc succeeded
+> 
+> Le Thu, Jun 22, 2017 à 2:34 PM, Pali Rohár <pali.rohar@gmail.com> a écrit :
+> 
+> > UDF dstring has stored length in the last byte of buffer. Therefore last
+> > byte is not part of recorded characters. And empty string in dstring is
+> > encoded as empty buffer, including first byte (compression id).
+> > ---
+> > I'm not sure how Grub2 should handle empty label. Current patch set
+> > empty buffer for empty label. But it is possible to ignore and do not
+> > set label in this case at all.
+> > ---
+> >  grub-core/fs/udf.c |   21 ++++++++++++++++++++-
+> >  1 file changed, 20 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/grub-core/fs/udf.c b/grub-core/fs/udf.c
+> > index 839bff8..e7a4d4e 100644
+> > --- a/grub-core/fs/udf.c
+> > +++ b/grub-core/fs/udf.c
+> > @@ -860,6 +860,25 @@ read_string (const grub_uint8_t *raw, grub_size_t sz,
+> > char *outbuf)
+> >    return outbuf;
+> >  }
+> >
+> > +static char *
+> > +read_dstring (const grub_uint8_t *raw, grub_size_t sz, char *outbuf)
+> > +{
+> > +  grub_size_t len;
+> > +
+> > +  if (raw[0] == 0)
+> > +    {
+> > +      if (!outbuf)
+> > +        outbuf = grub_malloc (1);
+> > +      outbuf[0] = 0;
+> > +      return outbuf;
+> > +    }
+> > +
+> > +  len = raw[sz - 1];
+> > +  if (len > sz - 1)
+> > +    len = sz - 1;
+> > +  return read_string (raw, len, outbuf);
+> > +}
+> > +
+> >  static int
+> >  grub_udf_iterate_dir (grub_fshelp_node_t dir,
+> >                       grub_fshelp_iterate_dir_hook_t hook, void *hook_data)
+> > @@ -1197,7 +1216,7 @@ grub_udf_label (grub_device_t device, char **label)
+> >
+> >    if (data)
+> >      {
+> > -      *label = read_string (data->lvd.ident, sizeof (data->lvd.ident), 0);
+> > +      *label = read_dstring (data->lvd.ident, sizeof (data->lvd.ident),
+> > 0);
+> >        grub_free (data);
+> >      }
+> >    else
+> > --
+> > 1.7.9.5
+> >
+> >
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+> >
 
 -- 
-Chris Murphy
+Pali Rohár
+pali.rohar@gmail.com
 
