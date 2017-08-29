@@ -1,34 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dmmA5-0007NC-CF
-	for mharc-grub-devel@gnu.org; Tue, 29 Aug 2017 15:26:57 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33758)
+	id 1dmnJx-0008VY-BZ
+	for mharc-grub-devel@gnu.org; Tue, 29 Aug 2017 16:41:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48276)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1dmmA2-0007Le-49
-	for grub-devel@gnu.org; Tue, 29 Aug 2017 15:26:55 -0400
+	(envelope-from <konrad.wilk@oracle.com>) id 1dmnJv-0008Ug-AG
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 16:41:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1dmm9z-0000UD-3i
-	for grub-devel@gnu.org; Tue, 29 Aug 2017 15:26:54 -0400
-Received: from mx2.suse.de ([195.135.220.15]:51107 helo=mx1.suse.de)
+	(envelope-from <konrad.wilk@oracle.com>) id 1dmnJs-0007Zz-7t
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 16:41:11 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:26876)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1dmm9y-0000T1-QV
-	for grub-devel@gnu.org; Tue, 29 Aug 2017 15:26:51 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 55EDAAE8D;
-	Tue, 29 Aug 2017 19:26:49 +0000 (UTC)
-From: Alexander Graf <agraf@suse.de>
-To: grub-devel@gnu.org
-Cc: elliott@hpe.com, mchang@suse.com, Daniel Kiper <dkiper@net-space.pl>,
-	phcoder@gmail.com, Leif Lindholm <leif.lindholm@linaro.org>
-Subject: [PATCH v5 1/2] efi: Move grub_reboot() into kernel
-Date: Tue, 29 Aug 2017 21:26:47 +0200
-Message-Id: <20170829192648.55830-2-agraf@suse.de>
-X-Mailer: git-send-email 2.12.3
-In-Reply-To: <20170829192648.55830-1-agraf@suse.de>
-References: <20170829192648.55830-1-agraf@suse.de>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 195.135.220.15
+	(Exim 4.71) (envelope-from <konrad.wilk@oracle.com>)
+	id 1dmnJr-0007YZ-Ud
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 16:41:08 -0400
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id v7TKf5Oj009829
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 29 Aug 2017 20:41:05 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id v7TKf4ho018669
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Tue, 29 Aug 2017 20:41:05 GMT
+Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id v7TKf3O8019460;
+	Tue, 29 Aug 2017 20:41:04 GMT
+Received: from osstest.dumpdata.com (/209.6.200.48)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 29 Aug 2017 13:41:03 -0700
+From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+To: daniel.kiper@oracle.com, xen-devel@lists.xenproject.org, grub-devel@gnu.org
+Subject: [PATCH v2] Fix ARM multiboot2 breaking Fedora.
+Date: Tue, 29 Aug 2017 16:40:51 -0400
+Message-Id: <1504039253-3742-1-git-send-email-konrad.wilk@oracle.com>
+X-Mailer: git-send-email 2.1.4
+X-Source-IP: aserv0021.oracle.com [141.146.126.233]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 141.146.126.69
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -40,124 +49,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Aug 2017 19:26:55 -0000
+X-List-Received-Date: Tue, 29 Aug 2017 20:41:12 -0000
 
-The reboot function calls machine_fini() and then reboots the system.
-Currently it lives in lib/ which means it gets compiled into the
-reboot module which lives on the heap.
+Since v1 [http://lists.gnu.org/archive/html/grub-devel/2017-08/msg00073.html]
+ - Fixed up patch with failing invocation,
+ - Redid patch #2 per Daniel's instructions.
 
-In a following patch, I want to free the heap on machine_fini()
-though, so we would free the memory that the code is running in. That
-obviously breaks with smarter UEFI implementations.
 
-So this patch moves it into the core. That way we ensure that all
-code running after machine_fini() in the UEFI case is running from
-memory that got allocated (and gets deallocated) by the UEFI core.
+Hey,
 
-Signed-off-by: Alexander Graf <agraf@suse.de>
+The first patch:
+ [PATCH 1/2] Fix util/grub.d/20_linux_xen.in: Add xen_boot command
 
----
+is a fix discovered on Fedora rawhide where I was surprised to see that
+grub2-mkconfig would not create a configuration file anymore.
 
-v3 -> v4:
+The second patch has been posted in the past
+(https://lists.xen.org/archives/html/xen-devel/2017-03/txtCeHTNmz1hZ.txt)
 
-  - Move grub_reboot to kern/efi/efi.c
----
- grub-core/Makefile.core.def |  4 ----
- grub-core/kern/efi/efi.c    |  9 +++++++++
- grub-core/lib/efi/reboot.c  | 33 ---------------------------------
- include/grub/misc.h         |  3 ++-
- 4 files changed, 11 insertions(+), 38 deletions(-)
- delete mode 100644 grub-core/lib/efi/reboot.c
+ [PATCH 2/2] Use grub-file to figure out whether multiboot2 should be
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index a65c27f7f..1cc4ce374 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -872,10 +872,6 @@ module = {
-   name = reboot;
-   i386 = lib/i386/reboot.c;
-   i386 = lib/i386/reboot_trampoline.S;
--  ia64_efi = lib/efi/reboot.c;
--  x86_64_efi = lib/efi/reboot.c;
--  arm_efi = lib/efi/reboot.c;
--  arm64_efi = lib/efi/reboot.c;
-   powerpc_ieee1275 = lib/ieee1275/reboot.c;
-   sparc64_ieee1275 = lib/ieee1275/reboot.c;
-   mips_arc = lib/mips/arc/reboot.c;
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index d467785fc..708581fcb 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -155,6 +155,15 @@ grub_efi_get_loaded_image (grub_efi_handle_t image_handle)
- }
- 
- void
-+grub_reboot (void)
-+{
-+  grub_machine_fini (GRUB_LOADER_FLAG_NORETURN);
-+  efi_call_4 (grub_efi_system_table->runtime_services->reset_system,
-+              GRUB_EFI_RESET_COLD, GRUB_EFI_SUCCESS, 0, NULL);
-+  for (;;) ;
-+}
-+
-+void
- grub_exit (void)
- {
-   grub_machine_fini (GRUB_LOADER_FLAG_NORETURN);
-diff --git a/grub-core/lib/efi/reboot.c b/grub-core/lib/efi/reboot.c
-deleted file mode 100644
-index 7de8bcb5d..000000000
---- a/grub-core/lib/efi/reboot.c
-+++ /dev/null
-@@ -1,33 +0,0 @@
--/*
-- *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2011  Free Software Foundation, Inc.
-- *
-- *  GRUB is free software: you can redistribute it and/or modify
-- *  it under the terms of the GNU General Public License as published by
-- *  the Free Software Foundation, either version 3 of the License, or
-- *  (at your option) any later version.
-- *
-- *  GRUB is distributed in the hope that it will be useful,
-- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-- *  GNU General Public License for more details.
-- *
-- *  You should have received a copy of the GNU General Public License
-- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-- */
--
--#include <grub/efi/api.h>
--#include <grub/efi/efi.h>
--#include <grub/mm.h>
--#include <grub/misc.h>
--#include <grub/kernel.h>
--#include <grub/loader.h>
--
--void
--grub_reboot (void)
--{
--  grub_machine_fini (GRUB_LOADER_FLAG_NORETURN);
--  efi_call_4 (grub_efi_system_table->runtime_services->reset_system,
--              GRUB_EFI_RESET_COLD, GRUB_EFI_SUCCESS, 0, NULL);
--  for (;;) ;
--}
-diff --git a/include/grub/misc.h b/include/grub/misc.h
-index 2a9f87cc2..372f009e8 100644
---- a/include/grub/misc.h
-+++ b/include/grub/misc.h
-@@ -396,7 +396,8 @@ grub_abs (int x)
- }
- 
- /* Reboot the machine.  */
--#if defined (GRUB_MACHINE_EMU) || defined (GRUB_MACHINE_QEMU_MIPS)
-+#if defined (GRUB_MACHINE_EMU) || defined (GRUB_MACHINE_QEMU_MIPS) || \
-+    defined (GRUB_MACHINE_EFI)
- void EXPORT_FUNC(grub_reboot) (void) __attribute__ ((noreturn));
- #else
- void grub_reboot (void) __attribute__ ((noreturn));
--- 
-2.12.3
+and just allows us to multiboot2 instead of multiboot if the binary
+supports it.
+
+
+ util/grub.d/20_linux_xen.in | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+
+Konrad Rzeszutek Wilk (2):
+      Fix util/grub.d/20_linux_xen.in: Add xen_boot command support for aarch64
+      Use grub-file to figure out whether multiboot2 should be used for Xen.gz
 
 
