@@ -1,47 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dmPE5-00083p-2O
-	for mharc-grub-devel@gnu.org; Mon, 28 Aug 2017 14:57:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47864)
-	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <ps@pks.im>)
-	id 1dmPE2-000826-GY
-	for grub-devel@gnu.org; Mon, 28 Aug 2017 14:57:31 -0400
+	id 1dmahu-0003H8-8K
+	for mharc-grub-devel@gnu.org; Tue, 29 Aug 2017 03:13:06 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46090)
+	by lists.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <fu.wei@linaro.org>) id 1dmahr-0003FL-Aq
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 03:13:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ps@pks.im>) id 1dmPDx-0003O8-Kd
-	for grub-devel@gnu.org; Mon, 28 Aug 2017 14:57:30 -0400
-Received: from out2-smtp.messagingengine.com ([66.111.4.26]:46765)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <ps@pks.im>) id 1dmPDx-0003Nj-FW
-	for grub-devel@gnu.org; Mon, 28 Aug 2017 14:57:25 -0400
-Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
-	by mailout.nyi.internal (Postfix) with ESMTP id 0CB3F21544;
-	Mon, 28 Aug 2017 14:57:25 -0400 (EDT)
-Received: from frontend1 ([10.202.2.160])
-	by compute1.internal (MEProxy); Mon, 28 Aug 2017 14:57:25 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:date:from:message-id:subject:to
-	:x-me-sender:x-me-sender:x-sasl-enc:x-sasl-enc; s=fm1; bh=iYNNjB
-	YTgBMp39vHp4YY73W7H30hRsoorxfOIIOjq7E=; b=YleXLcaCv7IpJMRd929tlq
-	RkFHWrfsEn9Zj07aGW+4bp52NqsscGQu30jnxkxabH+nFTxJtgvNoS0wN0DiJFlv
-	2TKf1uRhYPah5ecfEJBQIv51OMOSi9bNr9kLSpHwkItwJzh++vFMaCvNKu0kw3N0
-	65GvfvXR+WHgf2cJHAzyq6dpFi81W+snqWd17hjQYTTPmuOGnRbnrP6QLKjm3qPn
-	HpZW3OYXkDHqZTvXpqAse4yvcYU3eR5tHKY70WHjoogWL6lViqhUFA8f7jQ/g2CI
-	8T9ONm7hCJXURHPaelNXsWCQB9asyKI444kptk1Z25nU24mNnNstm9f4S3qC3fSg
-	==
-X-ME-Sender: <xms:lWekWZzLZE1MLA93q75AhWblktF7_DVUUBF9g72dhnG0l_j0V8KEUQ>
-X-Sasl-enc: xV83kzUjntvXWP/337kZ6AcMSLMjSl3dZ9pDdsqNPEMq 1503946644
-Received: from localhost (x4e34960a.dyn.telefonica.de [78.52.150.10])
-	by mail.messagingengine.com (Postfix) with ESMTPA id 8EBF37FA1C;
-	Mon, 28 Aug 2017 14:57:24 -0400 (EDT)
-From: Patrick Steinhardt <ps@pks.im>
-To: grub-devel@gnu.org
-Cc: Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH] unix exec: avoid atexit handlers when child exits
-Date: Mon, 28 Aug 2017 20:57:19 +0200
-Message-Id: <9c10e081472221f2481eba2f627cb778790b6a9b.1503946610.git.ps@pks.im>
-X-Mailer: git-send-email 2.14.1
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 66.111.4.26
+	(envelope-from <fu.wei@linaro.org>) id 1dmahq-00016S-5P
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 03:13:03 -0400
+Received: from mail-oi0-x234.google.com ([2607:f8b0:4003:c06::234]:34061)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <fu.wei@linaro.org>) id 1dmahq-00015v-0f
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 03:13:02 -0400
+Received: by mail-oi0-x234.google.com with SMTP id w10so21112137oie.1
+	for <grub-devel@gnu.org>; Tue, 29 Aug 2017 00:13:00 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=mime-version:in-reply-to:references:from:date:message-id:subject:to
+	:cc; bh=6IRmMMhjVp4FhyGn0wVlnkU6eV9YmH7llmNT4kOONFw=;
+	b=eLHx04oUpXUmCw7lk6YQTV93+HTUm1pauxu8CT7Brsx0HcP6zBxKOSdO6vxQHi2LIW
+	zKxpq+a+6fAV+2SErJFur5W+g8xOhqNdCawfNQNQ2K4cw2allu0fz5Vz4CQEofINumEG
+	39eDajQbV5H6XWzg++xsBvVgPYuxJv805R62E=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
+	:message-id:subject:to:cc;
+	bh=6IRmMMhjVp4FhyGn0wVlnkU6eV9YmH7llmNT4kOONFw=;
+	b=AAkpZhZa7AkoUBvbUDVesTmSQbu+mQRiMq3Gv5tAG7T3W+eSgGXpT41ox9TL0DDyMv
+	MaBe4s/N2lRxCw/NJ1oCiYOjjNmnZhwEJniQA8D/yiAiohZ7zMmJhsfKMNCBrll2HfL6
+	OAuIogaycuUtVFyo+bdnyi65Q2rmNZaTk6ywek3QwsGXQFowAne0iVPWZplPQYos1BMq
+	JSNY9KXHkDWf4bx7lygmIhCBCB8tj8vDK5mIYcTVTTNVRZpzPIlHKy2BfmAa7qIo+cng
+	KeVvUE6NOeDJgpm2rLuub964A67lHIgjGYIhIybXfbmNYzgi9DTfJOVWdIDygCf1IY44
+	aO+w==
+X-Gm-Message-State: AHYfb5jR0JBqjzbwNCuK125lW+8h+udfbCNuyPUGBJBSDbkGCIMjxyR+
+	YY+1+zljtdMTdDKH6B33lUny99+Roa4q
+X-Received: by 10.202.85.19 with SMTP id j19mr3191512oib.193.1503990779912;
+	Tue, 29 Aug 2017 00:12:59 -0700 (PDT)
+MIME-Version: 1.0
+Received: by 10.74.5.129 with HTTP; Tue, 29 Aug 2017 00:12:59 -0700 (PDT)
+In-Reply-To: <1503945615-1720-2-git-send-email-konrad.wilk@oracle.com>
+References: <1503945615-1720-1-git-send-email-konrad.wilk@oracle.com>
+	<1503945615-1720-2-git-send-email-konrad.wilk@oracle.com>
+From: Fu Wei Fu <fu.wei@linaro.org>
+Date: Tue, 29 Aug 2017 15:12:59 +0800
+Message-ID: <CADyBb7sm7mEYSTodFoJxHgaYkR0uz0BkqAdg7kwnOiYVvFp9xg@mail.gmail.com>
+Subject: Re: [PATCH 1/2] Fix util/grub.d/20_linux_xen.in: Add xen_boot command
+	support for aarch64
+To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+Cc: daniel.kiper@oracle.com, xen-devel@lists.xenproject.org, 
+	The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4003:c06::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -53,74 +63,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Aug 2017 18:57:31 -0000
+X-List-Received-Date: Tue, 29 Aug 2017 07:13:04 -0000
 
-The `grub_util_exec_redirect_all` helper function can be used to
-spawn an executable and redirect its output to some files. After calling
-`fork()`, the parent will wait for the child to terminate with
-`waitpid()` while the child prepares its file descriptors, environment
-and finally calls `execvp()`. If something in the children's setup
-fails, it will stop by calling `exit(127)`.
+Hi  Konrad,
 
-Calling `exit()` will cause any function registered via `atexit()` to be
-executed, which is usually the wrong thing to do in a child. And
-actually, one can easily observe faulty behaviour on musl-based systems
-without modprobe(8) installed: executing `grub-install --help` will call
-`grub_util_exec_redirect_all` with "modprobe", which obviously fails if
-modprobe(8) is not installed. Due to the child now exiting and invoking
-the `atexit()` handlers, it will clean up some data structures of the
-parent and cause it to be deadlocked in the `waitpid()` syscall.
+Thanks for your feedback.
 
-The issue can easily be fixed by calling `_exit(127)` instead, which is
-especially designed to be called when the atexit-handlers should not be
-executed.
+On 29 August 2017 at 02:40, Konrad Rzeszutek Wilk
+<konrad.wilk@oracle.com> wrote:
+> Commit d33045ce7ffcb7c1e4a60c14d5ca64b36e3c5abe introduced
+> the support for this, but it does not work under x86 (as it stops
+> 20_linux_xen from running).
+>
+> The 20_linux_xen is run under a shell and any exits from within it:
+>
 
-Signed-off-by: Patrick Steinhardt <ps@pks.im>
----
- grub-core/osdep/unix/exec.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+For your example
 
-diff --git a/grub-core/osdep/unix/exec.c b/grub-core/osdep/unix/exec.c
-index 935ff120e..db3259f65 100644
---- a/grub-core/osdep/unix/exec.c
-+++ b/grub-core/osdep/unix/exec.c
-@@ -99,7 +99,7 @@ grub_util_exec_redirect_all (const char *const *argv, const char *stdin_file,
- 	{
- 	  fd = open (stdin_file, O_RDONLY);
- 	  if (fd < 0)
--	    exit (127);
-+	    _exit (127);
- 	  dup2 (fd, STDIN_FILENO);
- 	  close (fd);
- 	}
-@@ -108,7 +108,7 @@ grub_util_exec_redirect_all (const char *const *argv, const char *stdin_file,
- 	{
- 	  fd = open (stdout_file, O_WRONLY | O_CREAT, 0700);
- 	  if (fd < 0)
--	    exit (127);
-+	    _exit (127);
- 	  dup2 (fd, STDOUT_FILENO);
- 	  close (fd);
- 	}
-@@ -117,7 +117,7 @@ grub_util_exec_redirect_all (const char *const *argv, const char *stdin_file,
- 	{
- 	  fd = open (stderr_file, O_WRONLY | O_CREAT, 0700);
- 	  if (fd < 0)
--	    exit (127);
-+	    _exit (127);
- 	  dup2 (fd, STDERR_FILENO);
- 	  close (fd);
- 	}
-@@ -126,7 +126,7 @@ grub_util_exec_redirect_all (const char *const *argv, const char *stdin_file,
-       setenv ("LC_ALL", "C", 1);
- 
-       execvp ((char *) argv[0], (char **) argv);
--      exit (127);
-+      _exit (127);
-     }
-   waitpid (pid, &status, 0);
-   if (!WIFEXITED (status))
+> (For example on x86):
+> + /usr/bin/grub2-file --is-arm64-efi /boot/xen-4.9.0.gz
+> [root@tst063 grub]# echo $?
+> 1
+
+I guess that is right behavior, then
+      xen_loader="multiboot"
+       module_loader="module"
+
+ /boot/xen-4.9.0.gz is a xen binary for x86, right?
+
+>
+> will result in 20_linux_xen exciting without continuing
+> and also causing grub2-mkconfig to stop processing.
+
+maybe we are using different shell?  are you using ash?
+
+>
+> As in:
+>
+> [root@tst063 ~]#
+>
+> And no more.
+>
+> This patch wraps the invocation of grub-file to be a in subshell
+> and to process the return value in a conditional. That fixes
+> the issue.
+>
+> RH-BZ 1486002: grub2-mkconfig does not work if xen.gz is installed.
+> CC: Fu Wei <fu.wei@linaro.org>
+> Signed-off-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+> ---
+>  util/grub.d/20_linux_xen.in | 9 ++++-----
+>  1 file changed, 4 insertions(+), 5 deletions(-)
+>
+> diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+> index c002fc9..083bcef 100644
+> --- a/util/grub.d/20_linux_xen.in
+> +++ b/util/grub.d/20_linux_xen.in
+> @@ -206,13 +206,12 @@ while [ "x${xen_list}" != "x" ] ; do
+>      if [ "x$is_top_level" != xtrue ]; then
+>         echo "  submenu '$(gettext_printf "Xen hypervisor, version %s" "${xen_version}" | grub_quote)' \$menuentry_id_option 'xen-hypervisor-$xen_version-$boot_device_id' {"
+>      fi
+> -    $grub_file --is-arm64-efi $current_xen
+> -    if [ $? -ne 0 ]; then
+> -       xen_loader="multiboot"
+> -       module_loader="module"
+> -    else
+> +    if ($grub_file --is-arm64-efi $current_xen); then
+>         xen_loader="xen_hypervisor"
+>         module_loader="xen_module"
+> +    else
+> +       xen_loader="multiboot"
+> +       module_loader="module"
+>      fi
+>      while [ "x$list" != "x" ] ; do
+>         linux=`version_find_latest $list`
+> --
+> 2.1.4
+>
+
+
+
 -- 
-2.14.1
+Best regards,
 
+Fu Wei
+Software Engineer
+Red Hat
 
