@@ -1,34 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dmlfq-0006Ak-O8
-	for mharc-grub-devel@gnu.org; Tue, 29 Aug 2017 14:55:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53519)
+	id 1dmlin-0007HZ-EY
+	for mharc-grub-devel@gnu.org; Tue, 29 Aug 2017 14:58:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54222)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1dmlfm-00063z-DR
-	for grub-devel@gnu.org; Tue, 29 Aug 2017 14:55:39 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1dmlil-0007HL-6S
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 14:58:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1dmlfj-00022z-Ax
-	for grub-devel@gnu.org; Tue, 29 Aug 2017 14:55:38 -0400
-Received: from mx2.suse.de ([195.135.220.15]:48902 helo=mx1.suse.de)
+	(envelope-from <daniel.kiper@oracle.com>) id 1dmlii-0004B0-5E
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 14:58:43 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:39855)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1dmlfi-000223-Oq
-	for grub-devel@gnu.org; Tue, 29 Aug 2017 14:55:35 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 3AFFBAF4F;
-	Tue, 29 Aug 2017 18:55:33 +0000 (UTC)
-From: Alexander Graf <agraf@suse.de>
-To: grub-devel@gnu.org
-Cc: elliott@hpe.com, mchang@suse.com, Daniel Kiper <dkiper@net-space.pl>,
-	phcoder@gmail.com, Leif Lindholm <leif.lindholm@linaro.org>
-Subject: [PATCH v4 1/2] efi: Move grub_reboot() into kernel
-Date: Tue, 29 Aug 2017 20:55:31 +0200
-Message-Id: <20170829185532.48943-2-agraf@suse.de>
-X-Mailer: git-send-email 2.12.3
-In-Reply-To: <20170829185532.48943-1-agraf@suse.de>
-References: <20170829185532.48943-1-agraf@suse.de>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 195.135.220.15
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1dmlih-00049h-SS
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 14:58:40 -0400
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id v7TIwat5013508
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 29 Aug 2017 18:58:37 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id v7TIwaPq008696
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Tue, 29 Aug 2017 18:58:36 GMT
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id v7TIwZhf028473;
+	Tue, 29 Aug 2017 18:58:35 GMT
+Received: from olila.local.net-space.pl (/10.175.188.240)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 29 Aug 2017 11:58:35 -0700
+Date: Tue, 29 Aug 2017 20:58:24 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+Cc: xen-devel@lists.xenproject.org, grub-devel@gnu.org,
+	Fu Wei <fu.wei@linaro.org>
+Subject: Re: [PATCH 1/2] Fix util/grub.d/20_linux_xen.in: Add xen_boot
+	command support for aarch64
+Message-ID: <20170829185824.GC4452@olila.local.net-space.pl>
+References: <1503945615-1720-1-git-send-email-konrad.wilk@oracle.com>
+	<1503945615-1720-2-git-send-email-konrad.wilk@oracle.com>
+	<20170828184218.GA28293@char.us.oracle.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20170828184218.GA28293@char.us.oracle.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: userv0021.oracle.com [156.151.31.71]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 141.146.126.69
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -40,124 +59,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Aug 2017 18:55:39 -0000
+X-List-Received-Date: Tue, 29 Aug 2017 18:58:44 -0000
 
-The reboot function calls machine_fini() and then reboots the system.
-Currently it lives in lib/ which means it gets compiled into the
-reboot module which lives on the heap.
+On Mon, Aug 28, 2017 at 02:42:18PM -0400, Konrad Rzeszutek Wilk wrote:
+> On Mon, Aug 28, 2017 at 02:40:14PM -0400, Konrad Rzeszutek Wilk wrote:
+> > Commit d33045ce7ffcb7c1e4a60c14d5ca64b36e3c5abe introduced
+> > the support for this, but it does not work under x86 (as it stops
+> > 20_linux_xen from running).
+> >
+> > The 20_linux_xen is run under a shell and any exits from within it:
+> >
+> > (For example on x86):
+> > + /usr/bin/grub2-file --is-arm64-efi /boot/xen-4.9.0.gz
+> > [root@tst063 grub]# echo $?
+> > 1
+> >
+> > will result in 20_linux_xen exciting without continuing
 
-In a following patch, I want to free the heap on machine_fini()
-though, so we would free the memory that the code is running in. That
-obviously breaks with smarter UEFI implementations.
+s/exciting/exiting/?
 
-So this patch moves it into the core. That way we ensure that all
-code running after machine_fini() in the UEFI case is running from
-memory that got allocated (and gets deallocated) by the UEFI core.
+> > and also causing grub2-mkconfig to stop processing.
+> >
+> > As in:
+>
+> git format-patch decided to eat this relevant part:
+>
+> [root@tst063 grub]# ./grub-mkconfig | tail
+> Generating grub configuration file ...
+> Found linux image: /boot/vmlinuz-4.13.0-0.rc5.git1.1.fc27.x86_64
+> Found initrd image: /boot/initramfs-4.13.0-0.rc5.git1.1.fc27.x86_64.img
+> Found linux image: /boot/vmlinuz-0-rescue-ec082ee24aea41b9b16aca52a6d10cc2
+> Found initrd image: /boot/initramfs-0-rescue-ec082ee24aea41b9b16aca52a6d10cc2.img
+> 		echo	'Loading Linux 0-rescue-ec082ee24aea41b9b16aca52a6d10cc2 ...'
+> 		linux	/vmlinuz-0-rescue-ec082ee24aea41b9b16aca52a6d10cc2 root=/dev/mapper/fedora_tst063-root ro single
+> 		echo	'Loading initial ramdisk ...'
+> 		initrd	/initramfs-0-rescue-ec082ee24aea41b9b16aca52a6d10cc2.img
+> 	}
+> }
+>
+> ### END /usr/local/etc/grub.d/10_linux ###
+>
+> ### BEGIN /usr/local/etc/grub.d/20_linux_xen ###
+>
+> root@tst063 grub]#
 
-Signed-off-by: Alexander Graf <agraf@suse.de>
+In general LGTM. Though please repost this patch with full commit message?
 
----
-
-v3 -> v4:
-
-  - Move grub_reboot to kern/efi/efi.c
----
- grub-core/Makefile.core.def |  4 ----
- grub-core/kern/efi/efi.c    |  9 +++++++++
- grub-core/lib/efi/reboot.c  | 33 ---------------------------------
- include/grub/misc.h         |  3 ++-
- 4 files changed, 11 insertions(+), 38 deletions(-)
- delete mode 100644 grub-core/lib/efi/reboot.c
-
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index a65c27f7f..1cc4ce374 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -872,10 +872,6 @@ module = {
-   name = reboot;
-   i386 = lib/i386/reboot.c;
-   i386 = lib/i386/reboot_trampoline.S;
--  ia64_efi = lib/efi/reboot.c;
--  x86_64_efi = lib/efi/reboot.c;
--  arm_efi = lib/efi/reboot.c;
--  arm64_efi = lib/efi/reboot.c;
-   powerpc_ieee1275 = lib/ieee1275/reboot.c;
-   sparc64_ieee1275 = lib/ieee1275/reboot.c;
-   mips_arc = lib/mips/arc/reboot.c;
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index d467785fc..708581fcb 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -155,6 +155,15 @@ grub_efi_get_loaded_image (grub_efi_handle_t image_handle)
- }
- 
- void
-+grub_reboot (void)
-+{
-+  grub_machine_fini (GRUB_LOADER_FLAG_NORETURN);
-+  efi_call_4 (grub_efi_system_table->runtime_services->reset_system,
-+              GRUB_EFI_RESET_COLD, GRUB_EFI_SUCCESS, 0, NULL);
-+  for (;;) ;
-+}
-+
-+void
- grub_exit (void)
- {
-   grub_machine_fini (GRUB_LOADER_FLAG_NORETURN);
-diff --git a/grub-core/lib/efi/reboot.c b/grub-core/lib/efi/reboot.c
-deleted file mode 100644
-index 7de8bcb5d..000000000
---- a/grub-core/lib/efi/reboot.c
-+++ /dev/null
-@@ -1,33 +0,0 @@
--/*
-- *  GRUB  --  GRand Unified Bootloader
-- *  Copyright (C) 2011  Free Software Foundation, Inc.
-- *
-- *  GRUB is free software: you can redistribute it and/or modify
-- *  it under the terms of the GNU General Public License as published by
-- *  the Free Software Foundation, either version 3 of the License, or
-- *  (at your option) any later version.
-- *
-- *  GRUB is distributed in the hope that it will be useful,
-- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-- *  GNU General Public License for more details.
-- *
-- *  You should have received a copy of the GNU General Public License
-- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-- */
--
--#include <grub/efi/api.h>
--#include <grub/efi/efi.h>
--#include <grub/mm.h>
--#include <grub/misc.h>
--#include <grub/kernel.h>
--#include <grub/loader.h>
--
--void
--grub_reboot (void)
--{
--  grub_machine_fini (GRUB_LOADER_FLAG_NORETURN);
--  efi_call_4 (grub_efi_system_table->runtime_services->reset_system,
--              GRUB_EFI_RESET_COLD, GRUB_EFI_SUCCESS, 0, NULL);
--  for (;;) ;
--}
-diff --git a/include/grub/misc.h b/include/grub/misc.h
-index 2a9f87cc2..372f009e8 100644
---- a/include/grub/misc.h
-+++ b/include/grub/misc.h
-@@ -396,7 +396,8 @@ grub_abs (int x)
- }
- 
- /* Reboot the machine.  */
--#if defined (GRUB_MACHINE_EMU) || defined (GRUB_MACHINE_QEMU_MIPS)
-+#if defined (GRUB_MACHINE_EMU) || defined (GRUB_MACHINE_QEMU_MIPS) || \
-+    defined (GRUB_MACHINE_EFI)
- void EXPORT_FUNC(grub_reboot) (void) __attribute__ ((noreturn));
- #else
- void grub_reboot (void) __attribute__ ((noreturn));
--- 
-2.12.3
-
+Daniel
 
