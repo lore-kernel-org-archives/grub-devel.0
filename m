@@ -1,34 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dmiwf-0004Lm-Fb
-	for mharc-grub-devel@gnu.org; Tue, 29 Aug 2017 12:00:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57477)
+	id 1dmj9W-0006zt-U8
+	for mharc-grub-devel@gnu.org; Tue, 29 Aug 2017 12:14:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35028)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1dmiwX-0004Et-Hv
-	for grub-devel@gnu.org; Tue, 29 Aug 2017 12:00:51 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1dmj9U-0006xf-9Q
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 12:14:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1dmiwR-0007lI-2a
-	for grub-devel@gnu.org; Tue, 29 Aug 2017 12:00:45 -0400
-Received: from mx2.suse.de ([195.135.220.15]:60431 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1dmiwQ-0007jt-On
-	for grub-devel@gnu.org; Tue, 29 Aug 2017 12:00:39 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 425FEAEA4;
-	Tue, 29 Aug 2017 16:00:36 +0000 (UTC)
-From: Alexander Graf <agraf@suse.de>
-To: grub-devel@gnu.org
-Cc: elliott@hpe.com, mchang@suse.com, Daniel Kiper <dkiper@net-space.pl>,
-	phcoder@gmail.com
-Subject: [PATCH v3 2/2] efi: Free malloc regions on exit
-Date: Tue, 29 Aug 2017 18:00:35 +0200
-Message-Id: <20170829160035.11987-3-agraf@suse.de>
-X-Mailer: git-send-email 2.12.3
-In-Reply-To: <20170829160035.11987-1-agraf@suse.de>
+	(envelope-from <leif.lindholm@linaro.org>) id 1dmj9T-0007LO-08
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 12:14:08 -0400
+Received: from mail-wm0-x236.google.com ([2a00:1450:400c:c09::236]:33425)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1dmj9S-0007Js-Pp
+	for grub-devel@gnu.org; Tue, 29 Aug 2017 12:14:06 -0400
+Received: by mail-wm0-x236.google.com with SMTP id b14so21173005wme.0
+	for <grub-devel@gnu.org>; Tue, 29 Aug 2017 09:14:05 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=gyiOinvoOOWgcpyhJ7zPRTptKB1lspySfxbVAnWHs3U=;
+	b=GDU5Q+cbOvGPGzSWS0zmDl4erMSnVdjMJDxaEWus+M+HHXzXKM1Y0eehjhQ1u61RxT
+	UJvQUIjpP0egmWxzbrP2k9tNsjk8xPENB7rlwSQjAy/vJwvBfaAF95CP3Zef48uf1+IM
+	CXUb9KG0c2hXNGAmUN46zQbBmNfWF7MU/Cqdo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=gyiOinvoOOWgcpyhJ7zPRTptKB1lspySfxbVAnWHs3U=;
+	b=DtZml75RvBmioqcyfSBdV6Z0qJGuPm+Q644mWiHkAtW8zFB9OY6tE0/VaPtctgqDFf
+	XkbF9ba4xgt+9IFLkPnBDpJi3yjlySfNbH9pGkBRdeScqb6BTPE3Gki2HHS0Kx5WF8g2
+	ZYb2OBqhPl5/xDhzEaUogMB3kHzgq84F1lr3fExKNP4G6vR+f70PY+BU58ATvUQN/gt9
+	dcM2pffeDq99SURzbDc3OLzLiMuayY1pBKYK1yhm5yJ2c+T7RGBMMCuNDsJhRA90eqi5
+	VNkEYQnfBSvrN++soAgOSv/IDseGTpQVTSAERmp6PzInBQy1dz8ioChzGyKeGrOjq8sF
+	uKGg==
+X-Gm-Message-State: AHYfb5iW6o1SV+qcnOVLNUFCH6km7+ovU4YXohUc9QAprqq/zvKSwvQR
+	mnZQYmrU0NMxUFQJnWCk9A==
+X-Received: by 10.28.229.206 with SMTP id c197mr9283wmh.193.1504023244038;
+	Tue, 29 Aug 2017 09:14:04 -0700 (PDT)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	p36sm2969006wrc.79.2017.08.29.09.14.02
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Tue, 29 Aug 2017 09:14:03 -0700 (PDT)
+Date: Tue, 29 Aug 2017 17:14:01 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: phcoder@gmail.com, mchang@suse.com, Daniel Kiper <dkiper@net-space.pl>,
+	elliott@hpe.com
+Subject: Re: [PATCH v3 1/2] efi: Move grub_reboot() into kernel
+Message-ID: <20170829161401.vfubemmyipqmhfpr@bivouac.eciton.net>
 References: <20170829160035.11987-1-agraf@suse.de>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 195.135.220.15
+	<20170829160035.11987-2-agraf@suse.de>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20170829160035.11987-2-agraf@suse.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c09::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -40,156 +70,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Aug 2017 16:00:51 -0000
+X-List-Received-Date: Tue, 29 Aug 2017 16:14:09 -0000
 
-When we exit grub, we don't free all the memory that we allocated earlier
-for our heap region. This can cause problems with setups where you try
-to descend the boot order using "exit" entries, such as PXE -> HD boot
-scenarios.
+On Tue, Aug 29, 2017 at 06:00:34PM +0200, Alexander Graf wrote:
+> The reboot function calls machine_fini() and then reboots the system.
+> Currently it lives in lib/ which means it gets compiled into the
+> reboot module which lives on the heap.
+> 
+> In a following patch, I want to free the heap on machine_fini()
+> though, so we would free the memory that the code is running in. That
+> obviously breaks with smarter UEFI implementations.
+> 
+> So this patch moves it into the core. That way we ensure that all
+> code running after machine_fini() in the UEFI case is running from
+> memory that got allocated (and gets deallocated) by the UEFI core.
+> 
+> Signed-off-by: Alexander Graf <agraf@suse.de>
+> ---
+>  grub-core/Makefile.core.def | 9 +++++----
+>  include/grub/misc.h         | 3 ++-
+>  2 files changed, 7 insertions(+), 5 deletions(-)
+> 
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index a65c27f7f..d01654b12 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -235,6 +235,11 @@ kernel = {
+>    arm64_efi = kern/arm64/efi/init.c;
+>    arm64_efi = kern/efi/fdt.c;
+>  
+> +  ia64_efi = lib/efi/reboot.c;
+> +  x86_64_efi = lib/efi/reboot.c;
+> +  arm_efi = lib/efi/reboot.c;
+> +  arm64_efi = lib/efi/reboot.c;
+> +
 
-Signed-off-by: Alexander Graf <agraf@suse.de>
+Actually, if we're moving these (which I am all for), can we squash
+this down to a single "efi =" line?
 
----
+And as I am already in bikeshedding mode: if we move it into the
+kernel image, should we also move the source file to
+grub-core/kern/efi/?
 
-v1 -> v2:
+/
+    Leif
 
-  - add comment explaining the number of regions
-  - move nr of regions into a define
-  - add warning if we exceed the number of freeable regions
-  - reset region counter to 0 on fini
-
-v2 -> v3:
-
-  - use dynamic list instead of static array at runtime
-  - use allocate_pool for list, so we are not bound by heap or random numbers
----
- grub-core/kern/efi/init.c |  1 +
- grub-core/kern/efi/mm.c   | 59 +++++++++++++++++++++++++++++++++++++++++++++++
- include/grub/efi/efi.h    |  1 +
- 3 files changed, 61 insertions(+)
-
-diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
-index 2c31847bf..3dfdf2d22 100644
---- a/grub-core/kern/efi/init.c
-+++ b/grub-core/kern/efi/init.c
-@@ -80,4 +80,5 @@ grub_efi_fini (void)
- {
-   grub_efidisk_fini ();
-   grub_console_fini ();
-+  grub_efi_memory_fini ();
- }
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index ac2a4c556..3455076e3 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -49,6 +49,18 @@ static grub_efi_uintn_t finish_desc_size;
- static grub_efi_uint32_t finish_desc_version;
- int grub_efi_is_finished = 0;
- 
-+/*
-+ * We need to roll back EFI allocations on exit. Remember allocations that
-+ * we'll free on exit. In most cases only one will be used.
-+ */
-+struct efi_allocation;
-+struct efi_allocation {
-+	struct efi_allocation *next;
-+	grub_efi_physical_address_t start_addr;
-+	grub_efi_uint64_t pages;
-+};
-+static struct efi_allocation *efi_allocated_memory;
-+
- /* Allocate pages. Return the pointer to the first of allocated pages.  */
- void *
- grub_efi_allocate_pages_real (grub_efi_physical_address_t address,
-@@ -386,14 +398,19 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
- 		    grub_efi_uint64_t required_pages)
- {
-   grub_efi_memory_descriptor_t *desc;
-+  grub_efi_boot_services_t *b;
-+
-+  b = grub_efi_system_table->boot_services;
- 
-   for (desc = memory_map;
-        desc < memory_map_end;
-        desc = NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
-     {
-+      struct efi_allocation *alloc;
-       grub_efi_uint64_t pages;
-       grub_efi_physical_address_t start;
-       void *addr;
-+      grub_efi_status_t status;
- 
-       start = desc->physical_start;
-       pages = desc->num_pages;
-@@ -411,6 +428,19 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
- 		    (void *) ((grub_addr_t) start),
- 		    (unsigned) pages);
- 
-+      status = efi_call_3 (b->allocate_pool, GRUB_EFI_LOADER_DATA,
-+                           sizeof(*alloc), (void**)&alloc);
-+      if (status == GRUB_EFI_SUCCESS)
-+        {
-+          alloc->next = efi_allocated_memory;
-+          alloc->start_addr = start;
-+          alloc->pages = pages;
-+          efi_allocated_memory = alloc;
-+        }
-+      else
-+          grub_printf ("Could not malloc memory to remember EFI allocation. "
-+                       "Exiting grub2 won't free all memory.\n");
-+
-       grub_mm_init_region (addr, PAGES_TO_BYTES (pages));
- 
-       required_pages -= pages;
-@@ -422,6 +452,35 @@ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
-     grub_fatal ("too little memory");
- }
- 
-+void
-+grub_efi_memory_fini (void)
-+{
-+  struct efi_allocation *alloc;
-+  grub_efi_boot_services_t *b;
-+
-+  b = grub_efi_system_table->boot_services;
-+
-+  for (alloc = efi_allocated_memory; alloc;)
-+    {
-+      struct efi_allocation *next;
-+
-+      /* Free the allocation */
-+      grub_efi_free_pages (alloc->start_addr,
-+                           alloc->pages);
-+
-+      /* Remember the next entry */
-+      next = alloc->next;
-+
-+      /* Free the current list entry */
-+      efi_call_1 (b->free_pool, alloc);
-+
-+      /* And move on to the next */
-+      alloc = next;
-+    }
-+
-+  efi_allocated_memory = NULL;
-+}
-+
- #if 0
- /* Print the memory map.  */
- static void
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 3fa082816..c996913e5 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -55,6 +55,7 @@ EXPORT_FUNC(grub_efi_get_memory_map) (grub_efi_uintn_t *memory_map_size,
- 				      grub_efi_uintn_t *map_key,
- 				      grub_efi_uintn_t *descriptor_size,
- 				      grub_efi_uint32_t *descriptor_version);
-+void grub_efi_memory_fini (void);
- grub_efi_loaded_image_t *EXPORT_FUNC(grub_efi_get_loaded_image) (grub_efi_handle_t image_handle);
- void EXPORT_FUNC(grub_efi_print_device_path) (grub_efi_device_path_t *dp);
- char *EXPORT_FUNC(grub_efi_get_filename) (grub_efi_device_path_t *dp);
--- 
-2.12.3
-
+>    i386_pc = kern/i386/pc/init.c;
+>    i386_pc = kern/i386/pc/mmap.c;
+>    i386_pc = term/i386/pc/console.c;
+> @@ -872,10 +877,6 @@ module = {
+>    name = reboot;
+>    i386 = lib/i386/reboot.c;
+>    i386 = lib/i386/reboot_trampoline.S;
+> -  ia64_efi = lib/efi/reboot.c;
+> -  x86_64_efi = lib/efi/reboot.c;
+> -  arm_efi = lib/efi/reboot.c;
+> -  arm64_efi = lib/efi/reboot.c;
+>    powerpc_ieee1275 = lib/ieee1275/reboot.c;
+>    sparc64_ieee1275 = lib/ieee1275/reboot.c;
+>    mips_arc = lib/mips/arc/reboot.c;
+> diff --git a/include/grub/misc.h b/include/grub/misc.h
+> index 2a9f87cc2..372f009e8 100644
+> --- a/include/grub/misc.h
+> +++ b/include/grub/misc.h
+> @@ -396,7 +396,8 @@ grub_abs (int x)
+>  }
+>  
+>  /* Reboot the machine.  */
+> -#if defined (GRUB_MACHINE_EMU) || defined (GRUB_MACHINE_QEMU_MIPS)
+> +#if defined (GRUB_MACHINE_EMU) || defined (GRUB_MACHINE_QEMU_MIPS) || \
+> +    defined (GRUB_MACHINE_EFI)
+>  void EXPORT_FUNC(grub_reboot) (void) __attribute__ ((noreturn));
+>  #else
+>  void grub_reboot (void) __attribute__ ((noreturn));
+> -- 
+> 2.12.3
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
