@@ -1,31 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dnXIa-0001NX-Cw
-	for mharc-grub-devel@gnu.org; Thu, 31 Aug 2017 17:46:52 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55246)
+	id 1dnXgk-0007Vc-8l
+	for mharc-grub-devel@gnu.org; Thu, 31 Aug 2017 18:11:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59951)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1dnXIW-0001LG-3A
-	for grub-devel@gnu.org; Thu, 31 Aug 2017 17:46:49 -0400
+	(envelope-from <agraf@suse.de>) id 1dnXgh-0007TM-E2
+	for grub-devel@gnu.org; Thu, 31 Aug 2017 18:11:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1dnXIR-0003bg-Ao
-	for grub-devel@gnu.org; Thu, 31 Aug 2017 17:46:48 -0400
-Received: from mx2.suse.de ([195.135.220.15]:48943 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1dnXgd-0007Le-G8
+	for grub-devel@gnu.org; Thu, 31 Aug 2017 18:11:47 -0400
+Received: from mx2.suse.de ([195.135.220.15]:51181 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1dnXIR-0003bG-0z
-	for grub-devel@gnu.org; Thu, 31 Aug 2017 17:46:43 -0400
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1dnXgd-0007Ko-6H
+	for grub-devel@gnu.org; Thu, 31 Aug 2017 18:11:43 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 66E14AF51;
-	Thu, 31 Aug 2017 21:46:41 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id E0B5DAF51;
+	Thu, 31 Aug 2017 22:11:41 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
 Cc: elliott@hpe.com, mchang@suse.com, Daniel Kiper <dkiper@net-space.pl>,
 	phcoder@gmail.com, Leif Lindholm <leif.lindholm@linaro.org>
-Subject: [PATCH v7 1/2] efi: Move grub_reboot() into kernel
-Date: Thu, 31 Aug 2017 16:40:18 +0200
-Message-Id: <20170831144019.65588-2-agraf@suse.de>
+Subject: [PATCH v6 1/2] efi: Move grub_reboot() into kernel
+Date: Thu, 31 Aug 2017 15:54:50 +0200
+Message-Id: <20170831135451.55703-2-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
-In-Reply-To: <20170831144019.65588-1-agraf@suse.de>
-References: <20170831144019.65588-1-agraf@suse.de>
+In-Reply-To: <20170831135451.55703-1-agraf@suse.de>
+References: <20170831135451.55703-1-agraf@suse.de>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic] [fuzzy]
 X-Received-From: 195.135.220.15
@@ -40,7 +40,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Aug 2017 21:46:49 -0000
+X-List-Received-Date: Thu, 31 Aug 2017 22:11:48 -0000
 
 The reboot function calls machine_fini() and then reboots the system.
 Currently it lives in lib/ which means it gets compiled into the
