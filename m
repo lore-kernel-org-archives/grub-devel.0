@@ -1,56 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dnmmK-0004Nu-Ek
-	for mharc-grub-devel@gnu.org; Fri, 01 Sep 2017 10:18:36 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59624)
+	id 1dnzyP-000080-E5
+	for mharc-grub-devel@gnu.org; Sat, 02 Sep 2017 00:23:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49373)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <p.a.lagerweij@gmail.com>) id 1dnkAn-000159-Tk
-	for grub-devel@gnu.org; Fri, 01 Sep 2017 07:31:46 -0400
+	(envelope-from <arindamkhan2003@gmail.com>) id 1dnzyM-00007h-VT
+	for grub-devel@gnu.org; Sat, 02 Sep 2017 00:23:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <p.a.lagerweij@gmail.com>) id 1dnkAf-0006o0-OB
-	for grub-devel@gnu.org; Fri, 01 Sep 2017 07:31:41 -0400
-Received: from mail-lf0-x236.google.com ([2a00:1450:4010:c07::236]:33412)
+	(envelope-from <arindamkhan2003@gmail.com>) id 1dnzyJ-0007wa-QW
+	for grub-devel@gnu.org; Sat, 02 Sep 2017 00:23:54 -0400
+Received: from mail-pg0-x230.google.com ([2607:f8b0:400e:c05::230]:34623)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <p.a.lagerweij@gmail.com>)
-	id 1dnkAf-0006mI-Bm
-	for grub-devel@gnu.org; Fri, 01 Sep 2017 07:31:33 -0400
-Received: by mail-lf0-x236.google.com with SMTP id a126so8212351lfa.0
-	for <grub-devel@gnu.org>; Fri, 01 Sep 2017 04:31:31 -0700 (PDT)
+	(Exim 4.71) (envelope-from <arindamkhan2003@gmail.com>)
+	id 1dnzyJ-0007vu-HU
+	for grub-devel@gnu.org; Sat, 02 Sep 2017 00:23:51 -0400
+Received: by mail-pg0-x230.google.com with SMTP id t193so5531922pgc.1
+	for <grub-devel@gnu.org>; Fri, 01 Sep 2017 21:23:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=f34QC8yjqvxaVYp8x36rfVdnoIsIGFkmMdND5FZxu38=;
-	b=VcgdlplH+egDxAA7Os9DN4tlkYbhuuwDDt9BBSdHBVF+MK+uP9uUVHF6Z0aX/E/eWF
-	L/9zgSRM5azpHtOz8Qo4ZEePQg4/VI63cjHgxapfF3MUH4968X5rjG4JDuUFHWJo9MMu
-	lvfhPYiYGI/YqSvf3vO5xG7j7CoSzXJZSM7Xel9cY8oZ2pgcOWYpsTnht6fFMovNOB4w
-	/mVreTMV7CdST7UJ3Y6i9k4fFobPfRQr4iUQ8+/sdm9wKv+uTNJrmlz8b+Mih4K04lWQ
-	Figt5FKzQXjtew2gpuP68QWyB1hSC9JCUHxlMb4s0nzO/wI30gKCsgUNykf383QicfIe
-	B3wA==
+	h=from:mime-version:subject:message-id:references:to:date;
+	bh=UhChJyLYZWuaVhFHcGwy3vw9SQmmw1XM5wfRH5yA6lQ=;
+	b=dULZmCH9JJz6fF/S9/p316BSfvv2Kive8jXLphCw6tD2P+jfnjtWL4uSXebgW0wr8t
+	Qrg1Ff/SUJZN3D9N8sxLtjUmNeXGLul7MVCrNqSla1mEt2ChqSQe3d0fe+3d+T7lQTeE
+	eTuFFVFcYtZ7hT5Ec9Px6r8ZHLbmJ8fE0f740ZwlMwRTkMdaJT//i0WkigpXxQsEp+MT
+	i/IkW9v1bl/QrfF/Uox6xEeu0lXLHOd2olpkgZkDik4C7ra/wAdTXQoEO+vgk0iycYDC
+	DjddRXugx6EOIg9IsXweZt+xWA18S1QhYv+m2Xm2MNWPaxqqrI+u2hJz2BlSm7TIJJ5P
+	d9Mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=f34QC8yjqvxaVYp8x36rfVdnoIsIGFkmMdND5FZxu38=;
-	b=LP/Y5fOvRYxz2lqT3eKZ6FvjgPd0/Hy7gjLi35hm849gdwUGyHiI6wzHBEHU6/pysn
-	gFfDU2tV/DxX/kp7aw+joOr4GXidoGu5jXF/ZFimG37nHVWEZ1trCwPqpOMj54TLF5Ch
-	oAOlcT51McdsWnFIHO0OWvvQr2G58Dg8b5y3WBWWFZrKYEShR2W73AT2DkAuUfVzVEGY
-	TcPdsxFeLrrEdqGcelavcvmVQZ9in4MbR+VIZcxHP07JU18Gy2UYmix8TEAhVQBkzKH7
-	WOwo/WJ9s/46lDkveDmcwZ77jszKjuHdsspUJNLegYR3F0WSnYqts+RU2kJxhjf4kZrR
-	Vq7A==
-X-Gm-Message-State: AHPjjUhC1aa0YeauWywIAwItX6gHqdUSXAiUP2bw5fCO2RGM2b/qc7O2
-	CQiYs+V8+PPXjiF8kYMBxrAXTQ+IZ65X
-X-Google-Smtp-Source: ADKCNb6BLKCPA8HsmS2Ln9nfypj3uvqgCoYNx08TpJiJFneZZVtmcBUHU9yEAaxYWMYfMKMp/iVP20hz/L8LwxVoPxA=
-X-Received: by 10.25.204.210 with SMTP id c201mr783254lfg.198.1504265489796;
-	Fri, 01 Sep 2017 04:31:29 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.25.152.142 with HTTP; Fri, 1 Sep 2017 04:31:28 -0700 (PDT)
-From: Paul Lagerweij <p.a.lagerweij@gmail.com>
-Date: Fri, 1 Sep 2017 13:31:28 +0200
-Message-ID: <CALysVxs9WP0O17DVWKdPDdmDDyc3UhoyU9YFQgevE96XT2Lkbw@mail.gmail.com>
-Subject: ZFS boot environment patch
+	h=x-gm-message-state:from:mime-version:subject:message-id:references
+	:to:date;
+	bh=UhChJyLYZWuaVhFHcGwy3vw9SQmmw1XM5wfRH5yA6lQ=;
+	b=AwefZdAODI29JWVLJ2sFpxsEOqcOxhJurpceccHrH1BpUcxzFeVg29txhsAGF1LwPM
+	ilnt1Y8RQXMXR43NwqzpOq7R/BFwZVh1OLWwHRr+Go7DGvPIpWOkanNpghgPTR70bBH0
+	pDV5Vvx5/TRAAG1pDHgfM+qr8qdn0GFCQ8OvXr4cqzuFjug8oKw8WHXB33FFnls4k6lk
+	ZDbLs2q1Da6vfsszMXPyxY/qKMTE4TZqoQ6/xSkVWVsLEMXrOux0OkZxL+k1CHVVN7/v
+	rsbEWwyySnUnLVXg5ppjC0nqcqDe3XCiIDQYxli8OkABGueasCMQPJOu5CIabcSP7lEy
+	7YdQ==
+X-Gm-Message-State: AHPjjUjEwuwyFbkC6rJ8mWNg1FFJGVOEqv9lo8oPc68peDyPcAeqTPoS
+	vAvpMjwwKUgrFKm5ZNM=
+X-Google-Smtp-Source: ADKCNb7zJ+E61Qcw29EJfxAu50+9KnMFMN7QX8EKnCzJuq4l760SEbszlRnVIBXHBTHBwWcuwPa2/g==
+X-Received: by 10.98.9.89 with SMTP id e86mr4537989pfd.303.1504326230457;
+	Fri, 01 Sep 2017 21:23:50 -0700 (PDT)
+Received: from [192.168.0.103] ([103.221.71.83])
+	by smtp.gmail.com with ESMTPSA id
+	i72sm2160295pfi.124.2017.09.01.21.23.49 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 01 Sep 2017 21:23:50 -0700 (PDT)
+From: Arindam Khan <arindamkhan2003@gmail.com>
+Content-Type: multipart/alternative;
+	boundary="Apple-Mail=_32A8F100-0B6B-497B-AE84-1F3C86D976BA"
+Mime-Version: 1.0 (Mac OS X Mail 10.3 \(3273\))
+Subject: Fwd: PCIe communication at linux command in
+	grub-core/loader/i386/linux.c
+Message-Id: <75176022-5C82-41E4-A764-043739BDCA26@gmail.com>
+References: <DD367C21-CCFD-46BF-85CE-388268A2CFD9@gmail.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="94eb2c1a09842aea6b05581f1acf"
+Date: Sat, 2 Sep 2017 09:53:46 +0530
+X-Mailer: Apple Mail (2.3273)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4010:c07::236
-X-Mailman-Approved-At: Fri, 01 Sep 2017 10:18:35 -0400
+X-Received-From: 2607:f8b0:400e:c05::230
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -62,124 +70,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Sep 2017 11:31:46 -0000
+X-List-Received-Date: Sat, 02 Sep 2017 04:23:56 -0000
 
---94eb2c1a09842aea6b05581f1acf
-Content-Type: multipart/alternative; boundary="94eb2c1a09842aea6605581f1acd"
 
---94eb2c1a09842aea6605581f1acd
-Content-Type: text/plain; charset="UTF-8"
-
-Hello,
-
-I've created a patch for util/grub.d/10_linux.in for dynamic ZFS boot
-environment entries. I've only tested the patch in Ubuntu 16.04.2 with GRUB
-2.02~beta2, ZFS on Linux 0.6.5.6, Linux 4.4.0-83 and 4.4.0-81, but the
-patch should work with any root ZFS configuration, because it only changes
-the 10_linux shell script. It is designed to work with FreeBSD's beadm
-tool, for which I'm currently making a Debian package, but isn't dependent
-on beadm. I added the patch as an attachment and would like to request a
-review.
-
-Thanks.
-
---94eb2c1a09842aea6605581f1acd
-Content-Type: text/html; charset="UTF-8"
+--Apple-Mail=_32A8F100-0B6B-497B-AE84-1F3C86D976BA
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=utf-8
 
-<div dir=3D"ltr">Hello,<br><br>I&#39;ve created a patch for util/grub.d/<a =
-href=3D"http://10_linux.in" rel=3D"noreferrer" target=3D"_blank">10_linux.i=
-n</a> for dynamic ZFS boot environment entries. I&#39;ve only tested the pa=
-tch in Ubuntu 16.04.2 with GRUB 2.02~beta2, ZFS on Linux 0.6.5.6, Linux 4.4=
-.0-83 and 4.4.0-81, but the patch should work with any root ZFS configurati=
-on, because it only changes the 10_linux shell script. It is designed to wo=
-rk with FreeBSD&#39;s beadm tool, for which I&#39;m currently making a Debi=
-an package, but isn&#39;t dependent on beadm. I added the patch as an attac=
-hment and would like to request a review.<br><br>Thanks.<br>
-</div>
 
---94eb2c1a09842aea6605581f1acd--
---94eb2c1a09842aea6b05581f1acf
-Content-Type: text/x-patch; charset="US-ASCII"; name="zfs-be-entries.patch"
-Content-Disposition: attachment; filename="zfs-be-entries.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_j71stgmb0
 
-ZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi5kLzEwX2xpbnV4LmluIGIvdXRpbC9ncnViLmQvMTBfbGlu
-dXguaW4KaW5kZXggZGU5MDQ0Yy4uYzlhMzE4ZSAxMDA2NDQKLS0tIGEvdXRpbC9ncnViLmQvMTBf
-bGludXguaW4KKysrIGIvdXRpbC9ncnViLmQvMTBfbGludXguaW4KQEAgLTIwLDYgKzIwLDcgQEAg
-c2V0IC1lCiBwcmVmaXg9IkBwcmVmaXhAIgogZXhlY19wcmVmaXg9IkBleGVjX3ByZWZpeEAiCiBk
-YXRhcm9vdGRpcj0iQGRhdGFyb290ZGlyQCIKK3pmc19iZT0iMCIKIAogLiAiJHBrZ2RhdGFkaXIv
-Z3J1Yi1ta2NvbmZpZ19saWIiCiAKQEAgLTYyLDkgKzYzLDE1IEBAIGNhc2UgeCIkR1JVQl9GUyIg
-aW4KIAlmaTs7CiAgICAgeHpmcykKIAlycG9vbD1gJHtncnViX3Byb2JlfSAtLWRldmljZSAke0dS
-VUJfREVWSUNFfSAtLXRhcmdldD1mc19sYWJlbCAyPi9kZXYvbnVsbCB8fCB0cnVlYAotCWJvb3Rm
-cz0iYG1ha2Vfc3lzdGVtX3BhdGhfcmVsYXRpdmVfdG9faXRzX3Jvb3QgLyB8IHNlZCAtZSAicyxA
-JCwsImAiCi0JTElOVVhfUk9PVF9ERVZJQ0U9IlpGUz0ke3Jwb29sfSR7Ym9vdGZzfSIKLQk7Owor
-CXpmc19hY3RpdmVfYm9vdGZzPSJgenBvb2wgbGlzdCAtSCAtbyBib290ZnMgJHtycG9vbH0gfHwg
-dHJ1ZWAiCisJaWYgWyAtbiAiJHt6ZnNfYWN0aXZlX2Jvb3Rmc30iIF0gJiYgWyAiJHt6ZnNfYWN0
-aXZlX2Jvb3Rmc30iICE9ICItIiBdICYmIFwKKwkgICBbIGBlY2hvICR7emZzX2FjdGl2ZV9ib290
-ZnN9IHwgZ3JlcCAtbyAnLycgfCB3YyAtbGAgLWd0IDEgXTsgdGhlbgorCSAgICB6ZnNfYmU9IjEi
-CisJICAgIExJTlVYX1JPT1RfREVWSUNFPSJaRlM9JHt6ZnNfYWN0aXZlX2Jvb3Rmc30iCisJZWxz
-ZQorCSAgICBib290ZnM9ImBtYWtlX3N5c3RlbV9wYXRoX3JlbGF0aXZlX3RvX2l0c19yb290IC8g
-fCBzZWQgLWUgInMsQCQsLCJgIgorCSAgICBMSU5VWF9ST09UX0RFVklDRT0iWkZTPSR7cnBvb2x9
-JHtib290ZnN9IgorCWZpOzsKIGVzYWMKIAogdGl0bGVfY29ycmVjdGlvbl9jb2RlPQpAQCAtMTc3
-LDYgKzE4NCwxNiBAQCB0aXRsZV9jb3JyZWN0aW9uX2NvZGU9CiAjIHlldCwgc28gaXQncyBlbXB0
-eS4gSW4gYSBzdWJtZW51IGl0IHdpbGwgYmUgZXF1YWwgdG8gJ1x0JyAob25lIHRhYikuCiBzdWJt
-ZW51X2luZGVudGF0aW9uPSIiCiAKK2lmIFsgIiR7emZzX2JlfSIgPSAxIF07IHRoZW4KKyAgd2hp
-bGUgcmVhZCBaRlNfQkVfTkFNRSBaRlNfT1JJR0lOOyBkbworICAgIGlmIFsgIiR7WkZTX09SSUdJ
-Tn0iICE9ICItIiBdOyB0aGVuCisgICAgICB6ZnNfYmVfbGlzdD0iJHt6ZnNfYmVfbGlzdH0gJHta
-RlNfQkVfTkFNRX0iCisgICAgZmkKKyAgZG9uZSA8PCBFT0YKK2B6ZnMgbGlzdCAtSCAtdCBmaWxl
-c3lzdGVtIC1TIGNyZWF0aW9uIC1vIG5hbWUsb3JpZ2luIC1kIDEgJHt6ZnNfYWN0aXZlX2Jvb3Rm
-cyUvKn0gfHwgdHJ1ZWAKK0VPRgorZmkKKwogaXNfdG9wX2xldmVsPXRydWUKIHdoaWxlIFsgIngk
-bGlzdCIgIT0gIngiIF0gOyBkbwogICBsaW51eD1gdmVyc2lvbl9maW5kX2xhdGVzdCAkbGlzdGAK
-QEAgLTE4NCw2ICsyMDEsMTAgQEAgd2hpbGUgWyAieCRsaXN0IiAhPSAieCIgXSA7IGRvCiAgIGJh
-c2VuYW1lPWBiYXNlbmFtZSAkbGludXhgCiAgIGRpcm5hbWU9YGRpcm5hbWUgJGxpbnV4YAogICBy
-ZWxfZGlybmFtZT1gbWFrZV9zeXN0ZW1fcGF0aF9yZWxhdGl2ZV90b19pdHNfcm9vdCAkZGlybmFt
-ZWAKKyAgIyBJZiBaRlMgQkUgc3VwcG9ydCBhbmQgL2Jvb3QgaXMgaW4gWkZTLgorICBpZiBbICIk
-e3pmc19iZX0iID0gMSBdICYmIFsgLW4gIiR7cmVsX2Rpcm5hbWV9IiBdOyB0aGVuCisgICAgcmVs
-X2Rpcm5hbWU9Ii8iIiR7emZzX2FjdGl2ZV9ib290ZnMjKi99IiJAL2Jvb3QiCisgIGZpCiAgIHZl
-cnNpb249YGVjaG8gJGJhc2VuYW1lIHwgc2VkIC1lICJzLF5bXjAtOV0qLSwsZyJgCiAgIGFsdF92
-ZXJzaW9uPWBlY2hvICR2ZXJzaW9uIHwgc2VkIC1lICJzLFwub2xkJCwsZyJgCiAgIGxpbnV4X3Jv
-b3RfZGV2aWNlX3RoaXN2ZXJzaW9uPSIke0xJTlVYX1JPT1RfREVWSUNFfSIKQEAgLTIzOCwxMiAr
-MjU5LDUzIEBAIHdoaWxlIFsgIngkbGlzdCIgIT0gIngiIF0gOyBkbwogICAgIGlzX3RvcF9sZXZl
-bD1mYWxzZQogICBmaQogCi0gIGxpbnV4X2VudHJ5ICIke09TfSIgIiR7dmVyc2lvbn0iIGFkdmFu
-Y2VkIFwKLSAgICAgICAgICAgICAgIiR7R1JVQl9DTURMSU5FX0xJTlVYfSAke0dSVUJfQ01ETElO
-RV9MSU5VWF9ERUZBVUxUfSIKLSAgaWYgWyAieCR7R1JVQl9ESVNBQkxFX1JFQ09WRVJZfSIgIT0g
-Inh0cnVlIiBdOyB0aGVuCi0gICAgbGludXhfZW50cnkgIiR7T1N9IiAiJHt2ZXJzaW9ufSIgcmVj
-b3ZlcnkgXAotICAgICAgICAgICAgICAgICJzaW5nbGUgJHtHUlVCX0NNRExJTkVfTElOVVh9Igot
-ICBmaQorICBmb3IgbWVudV9lbnRyaWVzX2dyb3VwIGluIGRlZmF1bHQgJHt6ZnNfYmVfbGlzdH07
-IGRvCisgICAgZm91bmRfZW50cnk9IjAiCisgICAgaWYgWyAiJHttZW51X2VudHJpZXNfZ3JvdXB9
-IiA9ICJkZWZhdWx0IiBdOyB0aGVuCisgICAgICBmb3VuZF9lbnRyeT0iMSIKKyAgICAgIG9zX3Rp
-dGxlPSIke09TfSIKKyAgICBlbHNlCisgICAgICBmb3VuZF96ZnNfYmU9IjAiCisgICAgICB6ZnNf
-YmVfbmFtZT0ke21lbnVfZW50cmllc19ncm91cH0KKyAgICAgICMgSWYgL2Jvb3QgaXMgbm90IGlu
-IFpGUy4KKyAgICAgIGlmIFsgLXogIiR7cmVsX2Rpcm5hbWV9IiBdOyB0aGVuCisgICAgICAgIGZv
-dW5kX3pmc19iZT0iMSIKKyAgICAgIGVsc2UKKyAgICAgICAgemZzX2JlX21vdW50ZWQ9ImB6ZnMg
-bGlzdCAtSCAtbyBtb3VudGVkICR7emZzX2JlX25hbWV9YCIKKyAgICAgICAgaWYgWyAiJHt6ZnNf
-YmVfbW91bnRlZH0iID0gInllcyIgXTsgdGhlbgorICAgICAgICAgIFpGU01OVD1gbW91bnQgfCBn
-cmVwIC1tIDEgIl4ke3pmc19iZV9uYW1lfSAiIHwgY3V0IC1kJyAnIC1mMylgCisgICAgICAgIGVs
-c2UKKyAgICAgICAgICBaRlNNTlQ9YG1rdGVtcCAtZCAiL3RtcC8kKGVjaG8gJHt6ZnNfYmVfbmFt
-ZX0gfCBzZWQgJ3NeL14tXmcnKS5YWFgiIHx8IHRydWVgCisgICAgICAgICAgemZzIHNldCBtb3Vu
-dHBvaW50PWxlZ2FjeSAke3pmc19iZV9uYW1lfSB8fCB0cnVlCisgICAgICAgICAgbW91bnQgLXQg
-emZzIC1vIHJvICR7emZzX2JlX25hbWV9ICR7WkZTTU5UfSB8fCB0cnVlCisgICAgICAgIGZpCisg
-ICAgICAgIGlmIFsgLW4gIiR7WkZTTU5UfSIgXSAmJiBbIC1mICIke1pGU01OVH0vYm9vdC92bWxp
-bnV6LSR7dmVyc2lvbn0iIF07IHRoZW4KKyAgICAgICAgICBmb3VuZF96ZnNfYmU9IjEiCisgICAg
-ICAgICAgcmVsX2Rpcm5hbWU9Ii8iIiR7emZzX2JlX25hbWUjKi99IiJAL2Jvb3QiCisgICAgICAg
-IGZpCisgICAgICAgIGlmIFsgIiR7emZzX2JlX21vdW50ZWR9IiAhPSAieWVzIiBdOyB0aGVuCisg
-ICAgICAgICAgdW1vdW50ICR7WkZTTU5UfSAmJiBybSAtcmYgJHtaRlNNTlR9IHx8IHRydWUKKyAg
-ICAgICAgICB6ZnMgc2V0IG1vdW50cG9pbnQ9LyAke3pmc19iZV9uYW1lfSB8fCB0cnVlCisgICAg
-ICAgIGZpCisgICAgICBmaQorCisgICAgICBpZiBbICIke2ZvdW5kX3pmc19iZX0iID0gMSBdOyB0
-aGVuCisgICAgICAgIGZvdW5kX2VudHJ5PSIxIgorICAgICAgICBvc190aXRsZT0iJHtPU30gKCR7
-emZzX2JlX25hbWUjIyovfSBCRSkiCisgICAgICAgIGdldHRleHRfcHJpbnRmICJGb3VuZCBaRlMg
-Ym9vdCBlbnZpcm9ubWVudDogKCVzIEJFKSAlc1xuIiAiJHt6ZnNfYmVfbmFtZSMjKi99IiAiJGxp
-bnV4IiA+JjIKKyAgICAgICAgbGludXhfcm9vdF9kZXZpY2VfdGhpc3ZlcnNpb249IlpGUz0ke3pm
-c19iZV9uYW1lfSIKKyAgICAgIGZpCisgICAgZmkKKworICAgIGlmIFsgIiR7Zm91bmRfZW50cnl9
-IiA9IDEgXTsgdGhlbgorICAgICAgbGludXhfZW50cnkgIiR7b3NfdGl0bGV9IiAiJHt2ZXJzaW9u
-fSIgYWR2YW5jZWQgXAorICAgICAgICAgICAgICAgICAgIiR7R1JVQl9DTURMSU5FX0xJTlVYfSAk
-e0dSVUJfQ01ETElORV9MSU5VWF9ERUZBVUxUfSIKKyAgICAgIGlmIFsgIngke0dSVUJfRElTQUJM
-RV9SRUNPVkVSWX0iICE9ICJ4dHJ1ZSIgXTsgdGhlbgorICAgICAgICBsaW51eF9lbnRyeSAiJHtv
-c190aXRsZX0iICIke3ZlcnNpb259IiByZWNvdmVyeSBcCisgICAgICAgICAgICAgICAgICAgICJz
-aW5nbGUgJHtHUlVCX0NNRExJTkVfTElOVVh9IgorICAgICAgZmkKKyAgICBmaQorICBkb25lCiAK
-ICAgbGlzdD1gZWNobyAkbGlzdCB8IHRyICcgJyAnXG4nIHwgZmdyZXAgLXZ4ICIkbGludXgiIHwg
-dHIgJ1xuJyAnICdgCiBkb25lCg==
---94eb2c1a09842aea6b05581f1acf--
+> Begin forwarded message:
+>=20
+> From: Arindam Khan <arindamkhan2003@gmail.com>
+> Subject: PCIe communication at linux command in =
+grub-core/loader/i386/linux.c
+> Date: 2 September 2017 at 09:48:40 IST
+> To: grub-devel@gnu.org
+>=20
+> Hi,
+>=20
+>   I have a PCIe 4x card in PCIe slots, which does a communication to =
+card, before =E2=80=9Clinux=E2=80=9D command is loaded. I had an =
+implementation of PCIe communication which perfectly works for BIOS =
+based system. However, when i configure he GRUB2 for EFI system and =
+install it, the same communication to PCIe board does not occur. It is =
+not able to read/write BAR2 address and giving communication error.
+>=20
+>=20
+> I have following questions in this regard -=20
+> a) Is any changes in GRUB2 for UEFi system for PCIe communication
+> b) TLP packet generated for PCIe communication uses 32-bit or 64-bit =
+address?. Because BIOS uses 32-bit address only for PCIe TLP.
+>=20
+> with regards,
+> Arindam
+
+
+--Apple-Mail=_32A8F100-0B6B-497B-AE84-1F3C86D976BA
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html;
+	charset=utf-8
+
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html =
+charset=3Dutf-8"></head><body style=3D"word-wrap: break-word; =
+-webkit-nbsp-mode: space; -webkit-line-break: after-white-space;" =
+class=3D""><br class=3D""><div><br class=3D""><blockquote type=3D"cite" =
+class=3D""><div class=3D"">Begin forwarded message:</div><br =
+class=3D"Apple-interchange-newline"><div style=3D"margin-top: 0px; =
+margin-right: 0px; margin-bottom: 0px; margin-left: 0px;" class=3D""><span=
+ style=3D"font-family: -webkit-system-font, Helvetica Neue, Helvetica, =
+sans-serif; color:rgba(0, 0, 0, 1.0);" class=3D""><b class=3D"">From: =
+</b></span><span style=3D"font-family: -webkit-system-font, Helvetica =
+Neue, Helvetica, sans-serif;" class=3D"">Arindam Khan &lt;<a =
+href=3D"mailto:arindamkhan2003@gmail.com" =
+class=3D"">arindamkhan2003@gmail.com</a>&gt;<br =
+class=3D""></span></div><div style=3D"margin-top: 0px; margin-right: =
+0px; margin-bottom: 0px; margin-left: 0px;" class=3D""><span =
+style=3D"font-family: -webkit-system-font, Helvetica Neue, Helvetica, =
+sans-serif; color:rgba(0, 0, 0, 1.0);" class=3D""><b class=3D"">Subject: =
+</b></span><span style=3D"font-family: -webkit-system-font, Helvetica =
+Neue, Helvetica, sans-serif;" class=3D""><b class=3D"">PCIe =
+communication at linux command in grub-core/loader/i386/linux.c</b><br =
+class=3D""></span></div><div style=3D"margin-top: 0px; margin-right: =
+0px; margin-bottom: 0px; margin-left: 0px;" class=3D""><span =
+style=3D"font-family: -webkit-system-font, Helvetica Neue, Helvetica, =
+sans-serif; color:rgba(0, 0, 0, 1.0);" class=3D""><b class=3D"">Date: =
+</b></span><span style=3D"font-family: -webkit-system-font, Helvetica =
+Neue, Helvetica, sans-serif;" class=3D"">2 September 2017 at 09:48:40 =
+IST<br class=3D""></span></div><div style=3D"margin-top: 0px; =
+margin-right: 0px; margin-bottom: 0px; margin-left: 0px;" class=3D""><span=
+ style=3D"font-family: -webkit-system-font, Helvetica Neue, Helvetica, =
+sans-serif; color:rgba(0, 0, 0, 1.0);" class=3D""><b class=3D"">To: =
+</b></span><span style=3D"font-family: -webkit-system-font, Helvetica =
+Neue, Helvetica, sans-serif;" class=3D""><a =
+href=3D"mailto:grub-devel@gnu.org" class=3D"">grub-devel@gnu.org</a><br =
+class=3D""></span></div><br class=3D""><div class=3D""><div =
+class=3D"">Hi,<br class=3D""><br class=3D""> &nbsp;&nbsp;I have a PCIe =
+4x card in PCIe slots, which does a communication to card, before =
+=E2=80=9Clinux=E2=80=9D command is loaded. I had an implementation of =
+PCIe communication which perfectly works for BIOS based system. However, =
+when i configure he GRUB2 for EFI system and install it, the same =
+communication to PCIe board does not occur. It is not able to read/write =
+BAR2 address and giving communication error.<br class=3D""><br =
+class=3D""><br class=3D"">I have following questions in this regard - =
+<br class=3D"">a) Is any changes in GRUB2 for UEFi system for PCIe =
+communication<br class=3D"">b) TLP packet generated for PCIe =
+communication uses 32-bit or 64-bit address?. Because BIOS uses 32-bit =
+address only for PCIe TLP.<br class=3D""><br class=3D"">with regards,<br =
+class=3D"">Arindam </div></div></blockquote></div><br =
+class=3D""></body></html>=
+
+--Apple-Mail=_32A8F100-0B6B-497B-AE84-1F3C86D976BA--
 
