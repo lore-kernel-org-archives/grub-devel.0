@@ -1,68 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dosNa-0001me-56
-	for mharc-grub-devel@gnu.org; Mon, 04 Sep 2017 10:29:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57959)
+	id 1dosPS-0002pj-7P
+	for mharc-grub-devel@gnu.org; Mon, 04 Sep 2017 10:31:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58739)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dosNS-0001iV-Rr
-	for grub-devel@gnu.org; Mon, 04 Sep 2017 10:29:32 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1dosPK-0002mE-VP
+	for grub-devel@gnu.org; Mon, 04 Sep 2017 10:31:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dosNN-00059Y-M6
-	for grub-devel@gnu.org; Mon, 04 Sep 2017 10:29:26 -0400
-Received: from mail-wm0-x231.google.com ([2a00:1450:400c:c09::231]:36996)
+	(envelope-from <leif.lindholm@linaro.org>) id 1dosPE-0006uS-Sc
+	for grub-devel@gnu.org; Mon, 04 Sep 2017 10:31:21 -0400
+Received: from mail-wm0-x229.google.com ([2a00:1450:400c:c09::229]:38881)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1dosNN-00055F-9s
-	for grub-devel@gnu.org; Mon, 04 Sep 2017 10:29:21 -0400
-Received: by mail-wm0-x231.google.com with SMTP id u26so4451514wma.0
-	for <grub-devel@gnu.org>; Mon, 04 Sep 2017 07:29:20 -0700 (PDT)
+	id 1dosPE-0006tl-MR
+	for grub-devel@gnu.org; Mon, 04 Sep 2017 10:31:16 -0400
+Received: by mail-wm0-x229.google.com with SMTP id 187so4422504wmn.1
+	for <grub-devel@gnu.org>; Mon, 04 Sep 2017 07:31:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
 	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=IfNjzBUtPmNlZwguXTYocSzj6IcRjJHMN6QMk1/QJBQ=;
-	b=DeB7DGwUO6raMFwbq96z3Df4UTUNCOdqrXMFINzMNu0nyvSQPlGn43gi4uQfMmWqdU
-	rG7cum2iHjwBMnzcFODFf2hBAgLy/6gLi1+SrsSitP8kxIjJB7F1/+0iKp316VaU6nk6
-	zzURiiYNdymLeHLbB/yka/wUHc83Z5Y99TLIQ=
+	:content-disposition:content-transfer-encoding:in-reply-to
+	:user-agent; bh=NArjYibK7YF+y2y7KYnedyHcofBg8N+uGlWgD+ARTz4=;
+	b=Ujhl64rmEyZkw1RrT3ZldkbI/H0wQsBiebZJCwMxokkWjhJug4h+PGmZUo39jG4MWT
+	I9vlfCmAL60tHVd5Vv6WjJR74myoGkdM9oFOPIN6drdrgPkmA533/cQBvGuBmDzEZzEg
+	AipAdu/C/Q/outJliZXmokecLtSrQt8ImaUY0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=IfNjzBUtPmNlZwguXTYocSzj6IcRjJHMN6QMk1/QJBQ=;
-	b=rBadTiV0ELsX5D3HyeBX1wlgf7QHkxvY7uCdtYTyv0y5wzTIhIyThb8X4EtXCj+4RT
-	wMTz3fPES9UbTC/HK/uo2KCGZC04QwRE2orDVwdj4/8yhaviadBUVKGK8ii1XaCUcXuQ
-	xIN8OA+GoIWA/jAh+yem0If18i69G+UUBX8wOdmJIlsnsSwA1iZ7y33X4NaxhklXF4j1
-	f1tE0yOmqztPQ683XkC3VWRESyB9/5cXOyd+XgxfJ8JqYaD2WhWuvDkjNo/tbqd86PE9
-	Mq1GqH6wkj+25jjvY8LYr4s/JTOpM3m8Ux25Vgpmor9/dWdWDInwXfEsjOOctvzFtywi
-	DHlg==
-X-Gm-Message-State: AHPjjUgXsqM4BxmdCuw16acgfN6eFMxxIkWyzHJVQlTyc/hKLQfLoErs
-	paUwBt4tPe4neIaxVLSB3A==
-X-Google-Smtp-Source: ADKCNb7VUc8Ia4N984llJTOhU+iIcGkexCznJg0tJwTzWkyIBLh6yxBh0ZmbIBFf41nMs3034PHrSg==
-X-Received: by 10.28.56.3 with SMTP id f3mr689473wma.16.1504535358587;
-	Mon, 04 Sep 2017 07:29:18 -0700 (PDT)
+	:mime-version:content-disposition:content-transfer-encoding
+	:in-reply-to:user-agent;
+	bh=NArjYibK7YF+y2y7KYnedyHcofBg8N+uGlWgD+ARTz4=;
+	b=UfBLM6qfmPAbBN3HSWDd29qQLB3LxiJlcSBRbdcrOklpjUCM6MluiTq5cNIiCyyTdb
+	kNsiSi+AzCyAWomBsVJqSAMpH2hi4dllPlWfLsGdhPkD/VLuUb+L8QJQPWF7IU47qD6V
+	PRptr3BGeL15Zh0y8IKCQrIuUn9goKDtjC/55SSoOZVaeNP6UrIU2GaYt92R903N5GW3
+	/Qr0oMyLd8qX0dts4F8UZj8OuOLD0NvB36Mnef0R4brB+Deqy2bw8G3/81wlB68accop
+	HBXVSti+Zap1IIJ3GFNUEPzk6PeW3HdT/210JUqP5JGx6dokBAC2XfwG3Ipt5aWgecqJ
+	pEIA==
+X-Gm-Message-State: AHPjjUhq53tDcAzJ+LNUvPVtAqW4j39t93jgrVB5mbjMdsuMQoKC6eKl
+	m6Hjy2Zz1u1DUFASDfILmA==
+X-Google-Smtp-Source: ADKCNb7jRObCXc0m3JmIrgn796gRWFVjAULP8K/fA9jN6u4wqRV01T0a9s7cvE7seu+pvfYMrEZmnA==
+X-Received: by 10.28.155.11 with SMTP id d11mr650981wme.4.1504535475303;
+	Mon, 04 Sep 2017 07:31:15 -0700 (PDT)
 Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	u127sm642982wmd.27.2017.09.04.07.29.16
+	[2a00:1098:0:86:1000:23:0:2])
+	by smtp.gmail.com with ESMTPSA id 1sm674302wml.31.2017.09.04.07.31.14
 	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Mon, 04 Sep 2017 07:29:16 -0700 (PDT)
-Date: Mon, 4 Sep 2017 15:29:15 +0100
+	Mon, 04 Sep 2017 07:31:14 -0700 (PDT)
+Date: Mon, 4 Sep 2017 15:31:12 +0100
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Daniel Kiper <dkiper@net-space.pl>,
 	Vladimir =?utf-8?Q?'=CF=86-coder=2Fphcoder'?= Serbinenko
 	<phcoder@gmail.com>
-Subject: Re: [PATCH v2 09/14] arm64 linux loader: rename functions and macros
-	and move to common headers
-Message-ID: <20170904142915.efht5twsjkylcpmh@bivouac.eciton.net>
+Subject: Re: [PATCH v2 10/14] loader: switch arm/linux to
+	grub_linux_kernel_header struct
+Message-ID: <20170904143112.757ohoxxpugoruhi@bivouac.eciton.net>
 References: <20170803100432.29913-1-leif.lindholm@linaro.org>
-	<20170803100432.29913-10-leif.lindholm@linaro.org>
-	<CAEaD8JPtg-aFp8sX51eT5jtbKEWphg6+5GgU9T_fFY87Z_PoHg@mail.gmail.com>
+	<20170803100432.29913-11-leif.lindholm@linaro.org>
+	<CAEaD8JN6SLMwaGMMZuNiB+A+8ZhBCNGOFDkSiP8RAkd_8ugyGQ@mail.gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <CAEaD8JPtg-aFp8sX51eT5jtbKEWphg6+5GgU9T_fFY87Z_PoHg@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAEaD8JN6SLMwaGMMZuNiB+A+8ZhBCNGOFDkSiP8RAkd_8ugyGQ@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::231
+X-Received-From: 2a00:1450:400c:c09::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -74,187 +76,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Sep 2017 14:29:32 -0000
+X-List-Received-Date: Mon, 04 Sep 2017 14:31:29 -0000
 
-On Thu, Aug 03, 2017 at 04:44:28PM +0000, Vladimir 'phcoder' Serbinenko wrote:
-> On Thu, Aug 3, 2017, 12:14 Leif Lindholm <leif.lindholm@linaro.org> wrote:
+On Mon, Aug 07, 2017 at 02:07:19PM +0000, Vladimir 'phcoder' Serbinenko wrote:
+> Le Thu, Aug 3, 2017 à 12:15 PM, Leif Lindholm <leif.lindholm@linaro.org> a
+> écrit :
 > 
-> > In preparation for using the linux loader for 32-bit and 64-bit platforms,
-> > rename
-> > grub_arm64*/GRUB_ARM64* to grub_efi*/GRUB_EFI*.
-> >
-> > Move prototypes for now-common functions to efi/efi.h.
+> > Use kernel header struct and generic magic definition to align with
+> > arm64/linux loader.
 > >
 > > Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
 > > ---
-> >  grub-core/loader/arm64/linux.c    | 14 +++++++-------
-> >  grub-core/loader/arm64/xen_boot.c | 12 ++++++------
-> >  include/grub/arm64/linux.h        | 11 ++---------
-> >  include/grub/efi/efi.h            |  4 ++++
-> >  4 files changed, 19 insertions(+), 22 deletions(-)
+> >  grub-core/loader/arm/linux.c | 11 +++++------
+> >  include/grub/arm/linux.h     | 15 ++++++++++++---
+> >  2 files changed, 17 insertions(+), 9 deletions(-)
 > >
-> > diff --git a/grub-core/loader/arm64/linux.c
-> > b/grub-core/loader/arm64/linux.c
-> > index c60469e53..8cd44230d 100644
-> > --- a/grub-core/loader/arm64/linux.c
-> > +++ b/grub-core/loader/arm64/linux.c
-> > @@ -48,9 +48,9 @@ static grub_addr_t initrd_start;
-> >  static grub_addr_t initrd_end;
+> > diff --git a/grub-core/loader/arm/linux.c b/grub-core/loader/arm/linux.c
+> > index e64c79a95..067f69894 100644
+> > --- a/grub-core/loader/arm/linux.c
+> > +++ b/grub-core/loader/arm/linux.c
+> > @@ -46,9 +46,6 @@ static const void *current_fdt;
 > >
-> >  grub_err_t
-> > -grub_arm64_uefi_check_image (struct grub_arm64_linux_kernel_header * lh)
-> > +grub_efi_linux_check_image (struct grub_linux_kernel_header * lh)
-> >  {
-> > -  if (lh->magic != GRUB_ARM64_LINUX_MAGIC)
-> > +  if (lh->magic != GRUB_LINUX_MAGIC_SIGNATURE)
-> >      return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
+> >  typedef void (*kernel_entry_t) (int, unsigned long, void *);
 > >
-> >    if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
-> > @@ -109,7 +109,7 @@ failure:
-> >  }
-> >
-> >  grub_err_t
-> > -grub_arm64_uefi_boot_image (grub_addr_t addr, grub_size_t size, char
-> > *args)
-> > +grub_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
-> >  {
-> >    grub_efi_memory_mapped_device_path_t *mempath;
-> >    grub_efi_handle_t image_handle;
-> > @@ -173,8 +173,8 @@ grub_linux_boot (void)
-> >    if (finalize_params_linux () != GRUB_ERR_NONE)
-> >      return grub_errno;
-> >
-> > -  return (grub_arm64_uefi_boot_image((grub_addr_t)kernel_addr,
-> > -                                     kernel_size, linux_args));
-> > +  return (grub_efi_linux_boot_image((grub_addr_t)kernel_addr,
-> > +                                    kernel_size, linux_args));
-> >  }
-> >
+> > -#define LINUX_ZIMAGE_OFFSET    0x24
+> > -#define LINUX_ZIMAGE_MAGIC     0x016f2818
+> > -
+> >  #define LINUX_PHYS_OFFSET        (0x00008000)
+> >  #define LINUX_INITRD_PHYS_OFFSET (LINUX_PHYS_OFFSET + 0x02000000)
+> >  #define LINUX_FDT_PHYS_OFFSET    (LINUX_INITRD_PHYS_OFFSET - 0x10000)
+> > @@ -315,6 +312,7 @@ linux_boot (void)
 > >  static grub_err_t
-> > @@ -250,7 +250,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__
-> > ((unused)),
-> >                 int argc, char *argv[])
+> >  linux_load (const char *filename, grub_file_t file)
 > >  {
-> >    grub_file_t file = 0;
-> > -  struct grub_arm64_linux_kernel_header lh;
-> > +  struct grub_linux_kernel_header lh;
+> > +  struct grub_linux_kernel_header *lh;
+> >    int size;
 > >
-> >    grub_dl_ref (my_mod);
+> >    size = grub_file_size (file);
+> > @@ -337,9 +335,10 @@ linux_load (const char *filename, grub_file_t file)
+> >        return grub_errno;
+> >      }
 > >
-> > @@ -269,7 +269,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__
-> > ((unused)),
-> >    if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
-> >      return grub_errno;
-> >
-> > -  if (grub_arm64_uefi_check_image (&lh) != GRUB_ERR_NONE)
-> > +  if (grub_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
-> >      goto fail;
-> >
-> >    grub_loader_unset();
-> > diff --git a/grub-core/loader/arm64/xen_boot.c
-> > b/grub-core/loader/arm64/xen_boot.c
-> > index d092a53ed..e8720584b 100644
-> > --- a/grub-core/loader/arm64/xen_boot.c
-> > +++ b/grub-core/loader/arm64/xen_boot.c
-> > @@ -67,7 +67,7 @@ typedef enum module_type module_type_t;
-> >
-> >  struct xen_hypervisor_header
-> >  {
-> > -  struct grub_arm64_linux_kernel_header efi_head;
-> > +  struct grub_linux_kernel_header efi_head;
-> >
-> >    /* This is always PE\0\0.  */
-> >    grub_uint8_t signature[GRUB_PE32_SIGNATURE_SIZE];
-> > @@ -254,9 +254,9 @@ xen_boot (void)
-> >    if (err)
-> >      return err;
-> >
-> > -  return grub_arm64_uefi_boot_image (xen_hypervisor->start,
-> > -                                    xen_hypervisor->size,
-> > -                                    xen_hypervisor->cmdline);
-> > +  return grub_efi_linux_boot_image (xen_hypervisor->start,
-> > +                                   xen_hypervisor->size,
-> > +                                   xen_hypervisor->cmdline);
-> >  }
-> >
-> >  static void
-> > @@ -458,8 +458,8 @@ grub_cmd_xen_hypervisor (grub_command_t cmd
-> > __attribute__ ((unused)),
-> >
-> >    if (grub_file_read (file, &sh, sizeof (sh)) != (long) sizeof (sh))
-> >      goto fail;
-> > -  if (grub_arm64_uefi_check_image
-> > -      ((struct grub_arm64_linux_kernel_header *) &sh) != GRUB_ERR_NONE)
-> > +  if (grub_efi_linux_check_image
-> > +      ((struct grub_linux_kernel_header *) &sh) != GRUB_ERR_NONE)
-> >      goto fail;
-> >    grub_file_seek (file, 0);
-> >
-> > diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
-> > index a981df5d1..e53be83b1 100644
-> > --- a/include/grub/arm64/linux.h
-> > +++ b/include/grub/arm64/linux.h
-> > @@ -19,12 +19,10 @@
+> > -  if (size > LINUX_ZIMAGE_OFFSET + 4
+> > -      && *(grub_uint32_t *) (linux_addr + LINUX_ZIMAGE_OFFSET)
+> > -      == LINUX_ZIMAGE_MAGIC)
+> > +  lh = (void *) linux_addr;
+> > +
+> > +  if ((grub_size_t) size > sizeof (*lh) &&
+> > +      lh->magic == GRUB_LINUX_MAGIC_SIGNATURE)
+> >      ;
+> >    else if (size > 0x8000 && *(grub_uint32_t *) (linux_addr) == 0xea000006
+> >            && machine_type == GRUB_ARM_MACHINE_TYPE_RASPBERRY_PI)
+> > diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
+> > index f217f8281..802090239 100644
+> > --- a/include/grub/arm/linux.h
+> > +++ b/include/grub/arm/linux.h
+> > @@ -20,11 +20,20 @@
 > >  #ifndef GRUB_LINUX_CPU_HEADER
 > >  #define GRUB_LINUX_CPU_HEADER 1
 > >
-> > -#include <grub/efi/efi.h>
+> > -#define LINUX_ZIMAGE_OFFSET 0x24
+> > -#define LINUX_ZIMAGE_MAGIC  0x016f2818
 > > -
-> > -#define GRUB_ARM64_LINUX_MAGIC 0x644d5241 /* 'ARM\x64' */
-> > +#define GRUB_LINUX_MAGIC_SIGNATURE 0x644d5241 /* 'ARM\x64' */
+> >  #include "system.h"
 > >
-> This doesn't sound arm64-independent.
-
-No more then the x86 versions are?
-The intent was to reuse a common name across architectures, with
-architecture-specific content.
-
-That was my interpretation of the i386 definition.
-Are you suggesting that that too should be renamed?
-
+> > +#define GRUB_LINUX_MAGIC_SIGNATURE 0x016f2818
+> > +
+> > +struct grub_linux_kernel_header {
 > >
-> >  /* From linux/Documentation/arm64/booting.txt */
-> > -struct grub_arm64_linux_kernel_header
-> > +struct grub_linux_kernel_header
-> >  {
-> >
-> This makes it confusing with x86 counterpart.
+> This maz clash with other architectures preventing including several
+> architecture files in the same file. We need it to create tools like
+> grub-file .
 
-If it is meant to be an x86-specific struct, why does it have an
-architecture-independent sounding name?
+Right, then I do need to inject some patches renaming this struct and
+signature on x86 too.
 
 /
     Leif
 
-> >    grub_uint32_t code0;         /* Executable code */
-> >    grub_uint32_t code1;         /* Executable code */
-> > @@ -38,9 +36,4 @@ struct grub_arm64_linux_kernel_header
-> >    grub_uint32_t hdr_offset;    /* Offset of PE/COFF header */
-> >  };
-> >
-> > -grub_err_t grub_arm64_uefi_check_image (struct
-> > grub_arm64_linux_kernel_header
-> > -                                        *lh);
-> > -grub_err_t grub_arm64_uefi_boot_image (grub_addr_t addr, grub_size_t size,
-> > -                                       char *args);
-> > -
-> >  #endif /* ! GRUB_LINUX_CPU_HEADER */
-> > diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-> > index a58774efc..149969941 100644
-> > --- a/include/grub/efi/efi.h
-> > +++ b/include/grub/efi/efi.h
-> > @@ -92,6 +92,10 @@ void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
-> >  #endif
-> >  #if defined(__aarch64__)
-> >  grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
-> > +#include <grub/cpu/linux.h>
-> > +grub_err_t grub_efi_linux_check_image(struct grub_linux_kernel_header
-> > *lh);
-> > +grub_err_t grub_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-> > +                                    char *args);
-> >  #endif
-> >
-> >  grub_addr_t grub_efi_modules_addr (void);
+> > +  grub_uint32_t code0;
+> > +  grub_uint32_t reserved1[8];
+> > +  grub_uint32_t magic;
+> > +  grub_uint32_t start; /* _start */
+> > +  grub_uint32_t end;   /* _edata */
+> > +  grub_uint32_t reserved2[4];
+> > +  grub_uint32_t hdr_offset;
+> > +};
+> > +
+> >  #if defined GRUB_MACHINE_UBOOT
+> >  # include <grub/uboot/uboot.h>
+> >  # define LINUX_ADDRESS        (start_of_ram + 0x8000)
 > > --
 > > 2.11.0
 > >
