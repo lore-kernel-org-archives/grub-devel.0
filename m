@@ -1,61 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dpKf8-00076B-3A
-	for mharc-grub-devel@gnu.org; Tue, 05 Sep 2017 16:41:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43657)
+	id 1dpKf9-00077N-7M
+	for mharc-grub-devel@gnu.org; Tue, 05 Sep 2017 16:41:35 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43649)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dpKf1-00073D-4n
+	(envelope-from <leif.lindholm@linaro.org>) id 1dpKf0-00073C-78
 	for grub-devel@gnu.org; Tue, 05 Sep 2017 16:41:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dpKew-0003Fo-Ci
-	for grub-devel@gnu.org; Tue, 05 Sep 2017 16:41:27 -0400
-Received: from mail-wr0-x22b.google.com ([2a00:1450:400c:c0c::22b]:34289)
+	(envelope-from <leif.lindholm@linaro.org>) id 1dpKev-0003FT-Ja
+	for grub-devel@gnu.org; Tue, 05 Sep 2017 16:41:26 -0400
+Received: from mail-wr0-x22d.google.com ([2a00:1450:400c:c0c::22d]:38599)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1dpKew-0003FM-6f
-	for grub-devel@gnu.org; Tue, 05 Sep 2017 16:41:22 -0400
-Received: by mail-wr0-x22b.google.com with SMTP id a47so9041528wra.1
-	for <grub-devel@gnu.org>; Tue, 05 Sep 2017 13:41:22 -0700 (PDT)
+	id 1dpKev-0003Ew-Cn
+	for grub-devel@gnu.org; Tue, 05 Sep 2017 16:41:21 -0400
+Received: by mail-wr0-x22d.google.com with SMTP id 108so10715052wra.5
+	for <grub-devel@gnu.org>; Tue, 05 Sep 2017 13:41:21 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
 	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=BZ9Px02dTLL9ncj4JBS6kvzCHiLbj6l7QNDhSw7fMLg=;
-	b=DjhjRKgKnWOMF8ha5miPIASL9KLvmfW111FVOE4mIUGO0qTI/FVz39dgFYrqVhMZTU
-	DMwYuJEWIP2VI5MntILH96GkZqlcxoh3AbY7oT2+bzenUgYe631Fa/H9yxGuq37bcnW3
-	L7pIOcSbd478R/6vP7PjMP+fBNGsvoXfvtrkw=
+	bh=W3zGMxru4hKhOgiDHuzvUMgXvu50HHmV/9UmxE2lOxc=;
+	b=eT2sLmP5Z66TsouiVDGz8rum8bMWv6HcH0cSLmC268Gtd0zOnw2/Umpib6sNHOytHo
+	qw9eF2aXPR5j5ScAxTriCda2/lBbXURx1rhrXFIEsLe5BEIGJep0djIp9VMWiUUo4vj4
+	RALS4yqhVFtqDIlx2PeNSU6PJEW9OdfHlyxRE=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
 	:references;
-	bh=BZ9Px02dTLL9ncj4JBS6kvzCHiLbj6l7QNDhSw7fMLg=;
-	b=dRcPjNbZ1pQfAr8kN/RzdBg880PRjdGH9Bk3HBCZAPiREtUnuVPO1esY7bgdCc+kvf
-	gq6FF+Rg8AQVnXaX/ukVuPDc8BKLz4E3X6h+mkzcML4wm1BUIKOtQKlJ2Mxl9Mlg6b+L
-	oCbFAfSMXOj/hjv84EI47talxs5a2Y6DJZ+IuNDz9xoReJsjnVcB+2giWkiKiU45t1uO
-	IJxvXkveGanMq0jtwGow0dTP4Yz78LppeVS7b1pN0dKOw+j/t6z5LzYsxk7XPseptnp+
-	coQuAYJQwAa67QG9jgmZSDJLWIGAA8EpCsB4KWegLs4UlP52v/3k10LbnipyOi83IvHU
-	VtFA==
-X-Gm-Message-State: AHPjjUiBVVGj284tvQFYmGyQlca2Mro5rpuAtB884MldbZ4xHEIEelpW
-	8fEyRiWytwLdhgmEj9O6mw==
-X-Google-Smtp-Source: ADKCNb699eC03BzKPYm0pLNEA2hMdPL5hy+l31QXNva6JfMh8sq8wMX0z6kyWlY2Mh4OjcbXOC/2Dg==
-X-Received: by 10.223.165.137 with SMTP id g9mr171972wrc.269.1504644080885;
+	bh=W3zGMxru4hKhOgiDHuzvUMgXvu50HHmV/9UmxE2lOxc=;
+	b=LC5uYE6krHkeIE6WHauP9I7i11PHX1DrgiQMifH4i7km7IMCmbKJB119K1AAip8e/f
+	6P9yAA+7lLwAw5C9XptPaP5mwHZ6/4h3wO7fLUefmFpVV8HbIKe387qmXxzBm4JWhxH+
+	ttBU/ZJtZscAR9ePR0hrKMCqoj3O8wvs4VRK8IEJ+Oiqe5H3rqw1HZl2t/8KwoZvzm6t
+	s8N6KMAA2YeaGT1Ljz3mEILoMZxz1pAHOfIdWEcesF79aBEpJfx2pZpsBqfUdWj7s1uy
+	dTkw0G98AT6hVsta0jtoGZdXMW8jBDW/4bLEmOa9x5pEo7gwcGxsHme7l8/uyCCnu4IT
+	nqgw==
+X-Gm-Message-State: AHPjjUjgE8g6ZEZOGER/sMoIoM0IynkR2Yp0MzPPZR/sITGe8W+wrzHD
+	k1m762/hRPX0j9eZmgi6ug==
+X-Google-Smtp-Source: ADKCNb74YB+6e5VOeg9TzJ34BhInoIbqew5pzvlOVU5cG0laE1RQPKPlrZw5WMGyL78LA4UaW4qAKw==
+X-Received: by 10.223.167.4 with SMTP id c4mr173059wrd.88.1504644080049;
 	Tue, 05 Sep 2017 13:41:20 -0700 (PDT)
 Received: from vanye.hemma.eciton.net
 	(cpc92316-cmbg19-2-0-cust118.5-4.cable.virginm.net. [82.12.0.119])
 	by smtp.gmail.com with ESMTPSA id
-	k52sm2291077wrf.62.2017.09.05.13.41.20
+	k52sm2291077wrf.62.2017.09.05.13.41.18
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 05 Sep 2017 13:41:20 -0700 (PDT)
+	Tue, 05 Sep 2017 13:41:19 -0700 (PDT)
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
 Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
 	Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH 3/4] efi: add central copy of grub_efi_find_mmap_size
-Date: Tue,  5 Sep 2017 21:41:13 +0100
-Message-Id: <20170905204114.9462-4-leif.lindholm@linaro.org>
+Subject: [PATCH 2/4] arm64/efi: move EFI_PAGE definitions to efi/memory.h
+Date: Tue,  5 Sep 2017 21:41:12 +0100
+Message-Id: <20170905204114.9462-3-leif.lindholm@linaro.org>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20170905204114.9462-1-leif.lindholm@linaro.org>
 References: <20170905204114.9462-1-leif.lindholm@linaro.org>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c0c::22b
+X-Received-From: 2a00:1450:400c:c0c::22d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -67,90 +67,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Sep 2017 20:41:32 -0000
+X-List-Received-Date: Tue, 05 Sep 2017 20:41:31 -0000
 
-There are several implementations of this function in the tree.
-Add a central version in grub-core/efi/mm.c.
+The EFI page definitions and macros are generic and should not be confined
+to arm64 headers - so move to efi/memory.h.
+Also add EFI_PAGE_SIZE macro.
 
-Taken from grub-core/loader/i386/linux.c, changing some hard-coded constants
-to use macros from efi/memory.h.
+Update loader sources to reflect new header location.
 
 Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
 ---
- grub-core/kern/efi/mm.c | 47 +++++++++++++++++++++++++++++++++++++++++++++++
- include/grub/efi/efi.h  |  1 +
- 2 files changed, 48 insertions(+)
+ grub-core/loader/arm64/linux.c    | 1 +
+ grub-core/loader/arm64/xen_boot.c | 1 +
+ grub-core/loader/efi/fdt.c        | 1 +
+ include/grub/efi/fdtload.h        | 3 ---
+ include/grub/efi/memory.h         | 7 +++++++
+ 5 files changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index ac2a4c556..8795aa1e0 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -218,6 +218,53 @@ grub_efi_finish_boot_services (grub_efi_uintn_t *outbuf_size, void *outbuf,
-   return GRUB_ERR_NONE;
- }
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+index 746edd104..ca01a2349 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/arm64/linux.c
+@@ -28,6 +28,7 @@
+ #include <grub/cpu/linux.h>
+ #include <grub/efi/efi.h>
+ #include <grub/efi/fdtload.h>
++#include <grub/efi/memory.h>
+ #include <grub/efi/pe32.h>
+ #include <grub/i18n.h>
+ #include <grub/lib/cmdline.h>
+diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
+index c95d6c5a8..67ada136b 100644
+--- a/grub-core/loader/arm64/xen_boot.c
++++ b/grub-core/loader/arm64/xen_boot.c
+@@ -30,6 +30,7 @@
+ #include <grub/cpu/linux.h>
+ #include <grub/efi/efi.h>
+ #include <grub/efi/fdtload.h>
++#include <grub/efi/memory.h>
+ #include <grub/efi/pe32.h>	/* required by struct xen_hypervisor_header */
+ #include <grub/i18n.h>
+ #include <grub/lib/cmdline.h>
+diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
+index 17212c38d..c0c6800f7 100644
+--- a/grub-core/loader/efi/fdt.c
++++ b/grub-core/loader/efi/fdt.c
+@@ -24,6 +24,7 @@
+ #include <grub/file.h>
+ #include <grub/efi/efi.h>
+ #include <grub/efi/fdtload.h>
++#include <grub/efi/memory.h>
  
-+/* To obtain the UEFI memory map, we must pass a buffer of sufficient size
-+   to hold the entire map. This function returns a sane start value for
-+   buffer size.  */
-+grub_efi_uintn_t
-+grub_efi_find_mmap_size (void)
-+{
-+  static grub_efi_uintn_t mmap_size = 0;
+ static void *loaded_fdt;
+ static void *fdt;
+diff --git a/include/grub/efi/fdtload.h b/include/grub/efi/fdtload.h
+index 7b9ddba91..713c9424d 100644
+--- a/include/grub/efi/fdtload.h
++++ b/include/grub/efi/fdtload.h
+@@ -29,7 +29,4 @@ grub_fdt_unload (void);
+ grub_err_t
+ grub_fdt_install (void);
+ 
+-#define GRUB_EFI_PAGE_SHIFT	12
+-#define GRUB_EFI_BYTES_TO_PAGES(bytes)   (((bytes) + 0xfff) >> GRUB_EFI_PAGE_SHIFT)
+-
+ #endif
+diff --git a/include/grub/efi/memory.h b/include/grub/efi/memory.h
+index 20526b146..08fe62277 100644
+--- a/include/grub/efi/memory.h
++++ b/include/grub/efi/memory.h
+@@ -22,6 +22,13 @@
+ #include <grub/err.h>
+ #include <grub/types.h>
+ 
++/* The term "page" in UEFI refers only to a 4 KiB-aligned 4 KiB size region of
++   memory. It is not concerned with underlying translation management concepts,
++   but only used as the granule for memory allocations. */
++#define GRUB_EFI_PAGE_SHIFT             12
++#define GRUB_EFI_PAGE_SIZE              (1 << GRUB_EFI_PAGE_SHIFT)
++#define GRUB_EFI_BYTES_TO_PAGES(bytes)  (((bytes) + 0xfff) >> GRUB_EFI_PAGE_SHIFT)
 +
-+  if (mmap_size != 0)
-+    return mmap_size;
-+
-+  mmap_size = 1 * GRUB_EFI_PAGE_SIZE;
-+  while (1)
-+    {
-+      int ret;
-+      grub_efi_memory_descriptor_t *mmap;
-+      grub_efi_uintn_t desc_size;
-+      grub_efi_uintn_t cur_mmap_size = mmap_size;
-+
-+      mmap = grub_malloc (cur_mmap_size);
-+      if (! mmap)
-+	return 0;
-+
-+      ret = grub_efi_get_memory_map (&cur_mmap_size, mmap, 0, &desc_size, 0);
-+      grub_free (mmap);
-+
-+      if (ret < 0)
-+	{
-+	  grub_error (GRUB_ERR_IO, "cannot get memory map");
-+	  return 0;
-+	}
-+      else if (ret > 0)
-+	break;
-+
-+      if (mmap_size < cur_mmap_size)
-+	mmap_size = cur_mmap_size;
-+      mmap_size += GRUB_EFI_PAGE_SIZE;
-+    }
-+
-+  /* Increase the size a bit for safety, because GRUB allocates more on
-+     later, and EFI itself may allocate more.  */
-+  mmap_size += 3 * GRUB_EFI_PAGE_SIZE;
-+
-+  mmap_size = ALIGN_UP (mmap_size, GRUB_EFI_PAGE_SIZE);
-+  return mmap_size;
-+}
-+
- /* Get the memory map as defined in the EFI spec. Return 1 if successful,
-    return 0 if partial, or return -1 if an error occurs.  */
- int
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 3fa082816..8f1f36c8c 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -49,6 +49,7 @@ void *
- EXPORT_FUNC(grub_efi_allocate_any_pages) (grub_efi_uintn_t pages);
- void EXPORT_FUNC(grub_efi_free_pages) (grub_efi_physical_address_t address,
- 				       grub_efi_uintn_t pages);
-+grub_efi_uintn_t EXPORT_FUNC(grub_efi_find_mmap_size) (void);
- int
- EXPORT_FUNC(grub_efi_get_memory_map) (grub_efi_uintn_t *memory_map_size,
- 				      grub_efi_memory_descriptor_t *memory_map,
+ #define GRUB_MMAP_REGISTER_BY_FIRMWARE  1
+ 
+ grub_err_t grub_machine_mmap_register (grub_uint64_t start, grub_uint64_t size,
 -- 
 2.11.0
 
