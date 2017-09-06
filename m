@@ -1,61 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dpKf9-00077X-Dd
-	for mharc-grub-devel@gnu.org; Tue, 05 Sep 2017 16:41:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43677)
+	id 1dpacI-0006t8-6W
+	for mharc-grub-devel@gnu.org; Wed, 06 Sep 2017 09:43:42 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43542)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dpKf2-00073J-UY
-	for grub-devel@gnu.org; Tue, 05 Sep 2017 16:41:33 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1dpac7-0006lC-T6
+	for grub-devel@gnu.org; Wed, 06 Sep 2017 09:43:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dpKex-0003Gf-R5
-	for grub-devel@gnu.org; Tue, 05 Sep 2017 16:41:28 -0400
-Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:32777)
+	(envelope-from <leif.lindholm@linaro.org>) id 1dpac0-0006Ox-BR
+	for grub-devel@gnu.org; Wed, 06 Sep 2017 09:43:31 -0400
+Received: from mail-wm0-x229.google.com ([2a00:1450:400c:c09::229]:35890)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1dpKex-0003GL-Jz
-	for grub-devel@gnu.org; Tue, 05 Sep 2017 16:41:23 -0400
-Received: by mail-wm0-x234.google.com with SMTP id f145so13226969wme.0
-	for <grub-devel@gnu.org>; Tue, 05 Sep 2017 13:41:23 -0700 (PDT)
+	id 1dpac0-0006Ob-23
+	for grub-devel@gnu.org; Wed, 06 Sep 2017 09:43:24 -0400
+Received: by mail-wm0-x229.google.com with SMTP id i145so29689990wmf.1
+	for <grub-devel@gnu.org>; Wed, 06 Sep 2017 06:43:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=coIcfRNf2R3ZjZIyS1vdbO6GMCOCMFkkwy4kmuqDMU8=;
-	b=cMDfLIS3KhsBOmJXkcb+fUrNw3kgoik76OqI5dBneDO034urcWfKnZt8ujW0y+CCFi
-	h8VsjP72HvqqkROlDpUehwa15AEIQJPYpRFtwxsSVu4M84R5w1IridgsSEX4Sv7gysVT
-	TFJtJU2UkIYzhxiEviB9VmYLRYjvkz6OU0c60=
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:content-transfer-encoding:in-reply-to
+	:user-agent; bh=fy6WL5UTs6oZvvlYuyj0Z+unq+b3eNQSLrvPNPYJONk=;
+	b=Q09ivFhKOvy/UrXYzoc4DxjnBbTmU8NDWi5B8H7drhYiQiRHPHb79X1iAibosCTTnd
+	D3i/K0lr1t/05SPLHMHwF6dHnv7pXYvuUSyorCwZVx6a5Djl2JLsxg/1XxB7co4E21ql
+	0uvrntjnLJddB1giv70Qw4gYQt0oNThAK3ikw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=coIcfRNf2R3ZjZIyS1vdbO6GMCOCMFkkwy4kmuqDMU8=;
-	b=TAx+XLnTGt8WD2ir6ryKJN1WTBZfmhEgxW3UdB28tvTEWy/bW3sczVtKS40xhgWg3u
-	eIYx3E2sQVnC63fLoPdEORsr45V5rzGXjptvaTe8YUCk7MQnrlnQ98zOX3wtDY4dngzJ
-	b0iqaLMjXXbl8+1wyHxyylryuKI3TSNnqRIoKMq4uexE7xMssJm+U6ytDISwWWYlD+7l
-	bmbnaHDKr2JOhZdoycxL927/uzyX8kMsc8ZP9Ox5qnFidUQooGjuQ/byBqutbE6sNwnr
-	1KVc5GtxqNC2xxUh71RSWiYmOw3JSoKTCn4fVCZejbYEe7EAyGZIIZNxkyeP2KOfM9sE
-	GfXg==
-X-Gm-Message-State: AHPjjUi6q8/mDNTR/v6R44eEjtDXwGtjHBDY+A4y7DXkh8eyBdahQRmw
-	ngzwQDW6+vx0J8ODKHZ7YQ==
-X-Google-Smtp-Source: ADKCNb6k8OmHwrGB9BZ9M6HivvlG/sss9NOg+jmiyoGVAzZHJeEqKMbOO6Y/7TjkJw4P34WHo+HDgw==
-X-Received: by 10.28.46.145 with SMTP id u139mr142640wmu.178.1504644082226;
-	Tue, 05 Sep 2017 13:41:22 -0700 (PDT)
-Received: from vanye.hemma.eciton.net
-	(cpc92316-cmbg19-2-0-cust118.5-4.cable.virginm.net. [82.12.0.119])
-	by smtp.gmail.com with ESMTPSA id
-	k52sm2291077wrf.62.2017.09.05.13.41.20
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 05 Sep 2017 13:41:21 -0700 (PDT)
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:content-transfer-encoding
+	:in-reply-to:user-agent;
+	bh=fy6WL5UTs6oZvvlYuyj0Z+unq+b3eNQSLrvPNPYJONk=;
+	b=AqFlhLqHYqA9WJa2RW1tuZmu7eXx0ZCIA/NE+K7iOFJDG7EfYr6CW60cG+d0De8cKN
+	bbvFppOtQjAw/aFeZjOL+T+84DDsqCN565JK5E6TxcHiT6FdOQa81rcIaV1h5cjv69Ym
+	1sz50opdP+W3MFHRs4a85ZMMxxXU5+Qvi74LfXMcpoIeFx+uCaffQ7oqy1Msga+PO7vS
+	aJ4a52qd056EZxtuEreJ2A0pTojAtaToCxlCvoPKEZR246S/vlWthS258qvN4witvL4k
+	7xz4vyTZS7/3F8Njw9KNFn5VtHjyDimfSlQ4xnxGhGMRNVzngqtNnZU90hNB9duNw+75
+	1bYA==
+X-Gm-Message-State: AHPjjUjr8hzewc1hamh1giaGm2X0soFDcjL+WhISPtWrX/dOvvcw2yvS
+	t58oDLJF0RYW+vsa
+X-Google-Smtp-Source: ADKCNb4i1IROiM1AOU5LJTn2J3kj5kCzruGAKrcLtuxFUNPSQE3AhMdvi6SlOcQSB/mAu/kYcduRLA==
+X-Received: by 10.28.211.66 with SMTP id k63mr51281wmg.85.1504705402809;
+	Wed, 06 Sep 2017 06:43:22 -0700 (PDT)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	g20sm1319524wmc.12.2017.09.06.06.43.21
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Wed, 06 Sep 2017 06:43:21 -0700 (PDT)
+Date: Wed, 6 Sep 2017 14:43:20 +0100
 From: Leif Lindholm <leif.lindholm@linaro.org>
-To: grub-devel@gnu.org
-Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
-	Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH 4/4] loader: drop local implementations of find_efi_mmap_size
-Date: Tue,  5 Sep 2017 21:41:14 +0100
-Message-Id: <20170905204114.9462-5-leif.lindholm@linaro.org>
-X-Mailer: git-send-email 2.11.0
-In-Reply-To: <20170905204114.9462-1-leif.lindholm@linaro.org>
-References: <20170905204114.9462-1-leif.lindholm@linaro.org>
+To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: master broken?
+Message-ID: <20170906134320.o3myylwodej2hieo@bivouac.eciton.net>
+References: <20170905191100.sx4czyfcck6p4m6m@bivouac.eciton.net>
+	<CAEaD8JNU7ZbizKWVLOyRnFDeRydmUzptQJ83RUtoU92fPZkH_g@mail.gmail.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAEaD8JNU7ZbizKWVLOyRnFDeRydmUzptQJ83RUtoU92fPZkH_g@mail.gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::234
+X-Received-From: 2a00:1450:400c:c09::229
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -67,143 +72,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Sep 2017 20:41:34 -0000
+X-List-Received-Date: Wed, 06 Sep 2017 13:43:41 -0000
 
-Now we have a grub_efi_find_mmap_size, replace near-identical implementations
-in i386/linux and mbi2 loaders with calls to that one.
+This seems to have fixed the "bios" build.
+But the efi variant (--with-efi) still breaks with
 
-Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
----
- grub-core/loader/i386/linux.c     | 51 +--------------------------------------
- grub-core/loader/multiboot_mbi2.c | 38 +----------------------------
- 2 files changed, 2 insertions(+), 87 deletions(-)
+loader/multiboot.c: In function ‘efi_boot’:
+loader/multiboot.c:142:47: error: ‘MULTIBOOT2_EFI_INITIAL_STATE’ undeclared (first use in this function)
+    struct grub_relocator_efi_state state_efi = MULTIBOOT2_EFI_INITIAL_STATE;
+                                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+loader/multiboot.c:142:47: note: each undeclared identifier is reported only once for each function it appears in
+loader/multiboot.c:146:44: error: ‘grub_multiboot_payload_eip’ undeclared (first use in this function)
+    state_efi.MULTIBOOT_EFI_ENTRY_REGISTER = grub_multiboot_payload_eip;                                                                                                                                  ^~~~~~~~~~~~~~~~~~~~~~~~~~
 
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index 44301e126..ab02add53 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -101,55 +101,6 @@ page_align (grub_size_t size)
-   return (size + (1 << 12) - 1) & (~((1 << 12) - 1));
- }
- 
--#ifdef GRUB_MACHINE_EFI
--/* Find the optimal number of pages for the memory map. Is it better to
--   move this code to efi/mm.c?  */
--static grub_efi_uintn_t
--find_efi_mmap_size (void)
--{
--  static grub_efi_uintn_t mmap_size = 0;
--
--  if (mmap_size != 0)
--    return mmap_size;
--
--  mmap_size = (1 << 12);
--  while (1)
--    {
--      int ret;
--      grub_efi_memory_descriptor_t *mmap;
--      grub_efi_uintn_t desc_size;
--      grub_efi_uintn_t cur_mmap_size = mmap_size;
--
--      mmap = grub_malloc (cur_mmap_size);
--      if (! mmap)
--	return 0;
--
--      ret = grub_efi_get_memory_map (&cur_mmap_size, mmap, 0, &desc_size, 0);
--      grub_free (mmap);
--
--      if (ret < 0)
--	{
--	  grub_error (GRUB_ERR_IO, "cannot get memory map");
--	  return 0;
--	}
--      else if (ret > 0)
--	break;
--
--      if (mmap_size < cur_mmap_size)
--	mmap_size = cur_mmap_size;
--      mmap_size += (1 << 12);
--    }
--
--  /* Increase the size a bit for safety, because GRUB allocates more on
--     later, and EFI itself may allocate more.  */
--  mmap_size += (3 << 12);
--
--  mmap_size = page_align (mmap_size);
--  return mmap_size;
--}
--
--#endif
--
- /* Helper for find_mmap_size.  */
- static int
- count_hook (grub_uint64_t addr __attribute__ ((unused)),
-@@ -560,7 +511,7 @@ grub_linux_boot (void)
-   ctx.real_size = ALIGN_UP (cl_offset + maximal_cmdline_size, 4096);
- 
- #ifdef GRUB_MACHINE_EFI
--  efi_mmap_size = find_efi_mmap_size ();
-+  efi_mmap_size = grub_efi_find_mmap_size ();
-   if (efi_mmap_size == 0)
-     return grub_errno;
- #endif
-diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
-index b0679a9f6..b5f961494 100644
---- a/grub-core/loader/multiboot_mbi2.c
-+++ b/grub-core/loader/multiboot_mbi2.c
-@@ -407,42 +407,6 @@ acpiv2_size (void)
- 
- static grub_efi_uintn_t efi_mmap_size = 0;
- 
--/* Find the optimal number of pages for the memory map. Is it better to
--   move this code to efi/mm.c?  */
--static void
--find_efi_mmap_size (void)
--{
--  efi_mmap_size = (1 << 12);
--  while (1)
--    {
--      int ret;
--      grub_efi_memory_descriptor_t *mmap;
--      grub_efi_uintn_t desc_size;
--      grub_efi_uintn_t cur_mmap_size = efi_mmap_size;
--
--      mmap = grub_malloc (cur_mmap_size);
--      if (! mmap)
--	return;
--
--      ret = grub_efi_get_memory_map (&cur_mmap_size, mmap, 0, &desc_size, 0);
--      grub_free (mmap);
--
--      if (ret < 0)
--	return;
--      else if (ret > 0)
--	break;
--
--      if (efi_mmap_size < cur_mmap_size)
--	efi_mmap_size = cur_mmap_size;
--      efi_mmap_size += (1 << 12);
--    }
--
--  /* Increase the size a bit for safety, because GRUB allocates more on
--     later, and EFI itself may allocate more.  */
--  efi_mmap_size += (3 << 12);
--
--  efi_mmap_size = ALIGN_UP (efi_mmap_size, 4096);
--}
- #endif
- 
- static grub_size_t
-@@ -463,7 +427,7 @@ grub_multiboot_get_mbi_size (void)
- {
- #ifdef GRUB_MACHINE_EFI
-   if (!keep_bs && !efi_mmap_size)
--    find_efi_mmap_size ();    
-+    efi_mmap_size = grub_efi_find_mmap_size ();
- #endif
-   return 2 * sizeof (grub_uint32_t) + sizeof (struct multiboot_tag)
-     + sizeof (struct multiboot_tag)
--- 
-2.11.0
+/
+    Leif
 
+On Tue, Sep 05, 2017 at 07:11:32PM +0000, Vladimir 'phcoder' Serbinenko wrote:
+> Repairing
+> 
+> On Tue, Sep 5, 2017, 21:11 Leif Lindholm <leif.lindholm@linaro.org> wrote:
+> 
+> > Hi,
+> >
+> > Preparing a new prerequisite set for the ARM* EFI changes, I find
+> > myself to test build any of the x86 targets after
+> >
+> > 21e4a6fa0 multiboot: disentangle multiboot and multiboot2
+> >
+> > Build fails with
+> > loader/multiboot_mbi2.c:25:29: fatal error: grub/multiboot2.h: No such
+> > file or directory  #include <grub/multiboot2.h>
+> >
+> > For now, I will submit the set rebased to the commit before that.
+> >
+> > /
+> >     Leif
+> >
 
