@@ -1,68 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dpcR9-0007NI-0t
-	for mharc-grub-devel@gnu.org; Wed, 06 Sep 2017 11:40:19 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33275)
+	id 1dpe0N-0005hs-9O
+	for mharc-grub-devel@gnu.org; Wed, 06 Sep 2017 13:20:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35290)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dpcR5-0007Kr-Oq
-	for grub-devel@gnu.org; Wed, 06 Sep 2017 11:40:16 -0400
+	(envelope-from <joe.konno@linux.intel.com>) id 1dpe0K-0005gI-Ld
+	for grub-devel@gnu.org; Wed, 06 Sep 2017 13:20:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1dpcR4-0004QZ-Ie
-	for grub-devel@gnu.org; Wed, 06 Sep 2017 11:40:15 -0400
-Received: from mail-wm0-x231.google.com ([2a00:1450:400c:c09::231]:37440)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1dpcR4-0004Pk-A7
-	for grub-devel@gnu.org; Wed, 06 Sep 2017 11:40:14 -0400
-Received: by mail-wm0-x231.google.com with SMTP id u26so32626031wma.0
-	for <grub-devel@gnu.org>; Wed, 06 Sep 2017 08:40:14 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:content-transfer-encoding:in-reply-to
-	:user-agent; bh=1c/TdXDo4qb+/ZrfaAcaYQU0VLyTS4kbMrDjx3wlyVE=;
-	b=Abj8Z9AlN0K97zX9maqB3ozQeVkDlNGr8wPCJLM1iGJjWkd+lz+cWFqzFw6xEnHiBP
-	O1c0A8c88xjfI2q/kmV6HDNUV3HrhoGqt53FtEdUKStD6IPsT8zgu9dqakopvMhu9abp
-	60T0+8bTxYLRIbX6Q3wcXwf1Pw7CjUGowaziE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:content-transfer-encoding
-	:in-reply-to:user-agent;
-	bh=1c/TdXDo4qb+/ZrfaAcaYQU0VLyTS4kbMrDjx3wlyVE=;
-	b=WJ2AexDtMjAc/Me59JSau+vi2gxzbONwBa91QbmoeePKrPMin0UpXhVEyrcQOKkTLu
-	gxNmoENBkGDTKWY4Oy/CeW/iNU81eAxMf1qRs1pZ96vQfkldl+gncdLxf1tTZpF3oVum
-	q7hQja2B0nxCPgD0OfhKPuH6HV7v20LjfELuZufs/0pDY9BUBylXplh+AdVqHxIzkSWq
-	l3bavyN9r7kRSiKsifLxZh5bz+YAh9mwPX4U3kgWvhDUr4gX9ZzTvZNfr8OUzBCvgTFO
-	Pyzq80FK/+7fBpdzbIZR/GV4sFYVQMDacgHg4N7Te5vKun05M67UccN3BgjTU1xhShQr
-	1J2g==
-X-Gm-Message-State: AHPjjUgRbdZa6JQd2hKFfHWH2eBBojLheptqGENRwda/Mqk81ZdfO4aW
-	wez8B4tUhHfKL59W
-X-Google-Smtp-Source: ADKCNb6eGEvw9xxaos0KDjUoCFmeyXHQ9NR4lYds2IiEAgoM+A6Ee6k/Do3vg96m2Xl/V8lwA6Sw9Q==
-X-Received: by 10.28.238.73 with SMTP id m70mr114989wmh.112.1504712413076;
-	Wed, 06 Sep 2017 08:40:13 -0700 (PDT)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2])
-	by smtp.gmail.com with ESMTPSA id f19sm83875wrf.85.2017.09.06.08.40.12
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Wed, 06 Sep 2017 08:40:12 -0700 (PDT)
-Date: Wed, 6 Sep 2017 16:40:10 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Cc: grub-devel@gnu.org
-Subject: Re: master broken?
-Message-ID: <20170906154010.a3avv5dpjpz42hvp@bivouac.eciton.net>
-References: <20170905191100.sx4czyfcck6p4m6m@bivouac.eciton.net>
-	<CAEaD8JNU7ZbizKWVLOyRnFDeRydmUzptQJ83RUtoU92fPZkH_g@mail.gmail.com>
-	<20170906134320.o3myylwodej2hieo@bivouac.eciton.net>
-	<CAEaD8JOq02tpnD454fcL65M7DS+iQLkJDDbpRwUdwZTiguvo3g@mail.gmail.com>
+	(envelope-from <joe.konno@linux.intel.com>) id 1dpe0G-0007sA-LZ
+	for grub-devel@gnu.org; Wed, 06 Sep 2017 13:20:44 -0400
+Received: from mga14.intel.com ([192.55.52.115]:20643)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <joe.konno@linux.intel.com>)
+	id 1dpe0G-0007rR-Cy
+	for grub-devel@gnu.org; Wed, 06 Sep 2017 13:20:40 -0400
+Received: from fmsmga006.fm.intel.com ([10.253.24.20])
+	by fmsmga103.fm.intel.com with ESMTP/TLS/DHE-RSA-AES256-GCM-SHA384;
+	06 Sep 2017 10:20:38 -0700
+Message-Id: <c91458$4duri1@fmsmga006.fm.intel.com>
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="5.42,354,1500966000"; d="scan'208";a="148860481"
+Received: from jbkonno-tarlowe.jf.intel.com ([10.54.75.23])
+	by fmsmga006.fm.intel.com with ESMTP; 06 Sep 2017 10:20:38 -0700
+Date: Wed, 6 Sep 2017 10:20:31 -0700
+From: Joe Konno <joe.konno@linux.intel.com>
+To: grub-devel@gnu.org
+Subject: loader/multiboot.c: unable to compile due to undefined symbols
+Organization: Intel Corporation
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAEaD8JOq02tpnD454fcL65M7DS+iQLkJDDbpRwUdwZTiguvo3g@mail.gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	boundary="Sig_/hAgJwbcauAg4l0tfxlr0D3N";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::231
+X-Received-From: 192.55.52.115
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -74,72 +44,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Sep 2017 15:40:17 -0000
+X-List-Received-Date: Wed, 06 Sep 2017 17:20:45 -0000
 
-On Wed, Sep 06, 2017 at 03:13:36PM +0000, Vladimir 'phcoder' Serbinenko wrote:
-> On Wed, Sep 6, 2017, 15:43 Leif Lindholm <leif.lindholm@linaro.org> wrote:
-> 
-> > This seems to have fixed the "bios" build.
-> > But the efi variant (--with-efi) still breaks with
-> >
-> I tried x86_64-efi and it seems to work. And --with-efi doesn't seem to be
-> one of our options. Which exact platform fails?
+--Sig_/hAgJwbcauAg4l0tfxlr0D3N
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-Sorry, typo - I meant --with-platform=efi
+Hey gang,
 
-On my amd64 (Debian Stretch), running
-git clean -fdx && ./autogen.sh && ./configure --with-platform=efi && make -j40
+=46rom latest grub sources (HEAD):
+    1b18d6b0d348 Add a file missing in multiboot2 commit.
 
-On commit 1b18d6b0d34872ced6b3dbfc3e7957c80efbcb7a.
+After configuring like this:
 
-There is no definition of MULTIBOOT2_EFI_INITIAL_STATE in my tree, but
-there is MULTIBOOT_EFI_INITIAL_STATE.
+    ./configure --enable-boot-time --enable-cache-stats --target=3Dx86_64 -=
+-with-platform=3Defi
 
-/
-    Leif
+I am unable to compile grub from source due to the following undefined symb=
+ol
+errors.
 
-> >
-> > loader/multiboot.c: In function ‘efi_boot’:
-> > loader/multiboot.c:142:47: error: ‘MULTIBOOT2_EFI_INITIAL_STATE’
-> > undeclared (first use in this function)
-> >     struct grub_relocator_efi_state state_efi =
-> > MULTIBOOT2_EFI_INITIAL_STATE;
-> >
-> > ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
-> > loader/multiboot.c:142:47: note: each undeclared identifier is reported
-> > only once for each function it appears in
-> > loader/multiboot.c:146:44: error: ‘grub_multiboot_payload_eip’ undeclared
-> > (first use in this function)
-> >     state_efi.MULTIBOOT_EFI_ENTRY_REGISTER = grub_multiboot_payload_eip;
-> >
-> >
-> > ^~~~~~~~~~~~~~~~~~~~~~~~~~
-> >
-> > /
-> >     Leif
-> >
-> > On Tue, Sep 05, 2017 at 07:11:32PM +0000, Vladimir 'phcoder' Serbinenko
-> > wrote:
-> > > Repairing
-> > >
-> > > On Tue, Sep 5, 2017, 21:11 Leif Lindholm <leif.lindholm@linaro.org>
-> > wrote:
-> > >
-> > > > Hi,
-> > > >
-> > > > Preparing a new prerequisite set for the ARM* EFI changes, I find
-> > > > myself to test build any of the x86 targets after
-> > > >
-> > > > 21e4a6fa0 multiboot: disentangle multiboot and multiboot2
-> > > >
-> > > > Build fails with
-> > > > loader/multiboot_mbi2.c:25:29: fatal error: grub/multiboot2.h: No such
-> > > > file or directory  #include <grub/multiboot2.h>
-> > > >
-> > > > For now, I will submit the set rebased to the commit before that.
-> > > >
-> > > > /
-> > > >     Leif
-> > > >
-> >
+(I'm coming in to the grub-devel community cold, so if you'd like me to drop
+this into the bug tracker, let me know how best to do so.)
+
+"""
+loader/multiboot.c: In function =E2=80=98efi_boot=E2=80=99:
+loader/multiboot.c:142:47: error: =E2=80=98MULTIBOOT2_EFI_INITIAL_STATE=E2=
+=80=99 undeclared (first use in this function); did you mean =E2=80=98MULTI=
+BOOT_EFI_INITIAL_STATE=E2=80=99?
+   struct grub_relocator_efi_state state_efi =3D MULTIBOOT2_EFI_INITIAL_STA=
+TE;
+                                               ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+                                               MULTIBOOT_EFI_INITIAL_STATE
+loader/multiboot.c:142:47: note: each undeclared identifier is reported onl=
+y once for each function it appears in
+loader/multiboot.c:146:44: error: =E2=80=98grub_multiboot_payload_eip=E2=80=
+=99 undeclared (first use in this function); did you mean =E2=80=98grub_mul=
+tiboot2_payload_eip=E2=80=99?
+   state_efi.MULTIBOOT_EFI_ENTRY_REGISTER =3D grub_multiboot_payload_eip;
+                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~
+                                            grub_multiboot2_payload_eip
+make[3]: *** [Makefile:35921: loader/multiboot2_module-multiboot.o] Error 1
+"""
+
+For build environment, Fedora 26 for x86_64 (using Fedora 26's gcc, captured
+when querying glibc):
+
+$ /lib64/libc.so.6=20
+GNU C Library (GNU libc) stable release version 2.25, by Roland McGrath et =
+al.
+Copyright (C) 2017 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.
+There is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE.
+Compiled by GNU CC version 7.1.1 20170622 (Red Hat 7.1.1-3).
+Available extensions:
+	crypt add-on version 2.1 by Michael Glad and others
+	GNU Libidn by Simon Josefsson
+	Native POSIX Threads Library by Ulrich Drepper et al
+	BIND-8.2.3-T5B
+libc ABIs: UNIQUE IFUNC
+
+
+Cheers, hope that helps
+
+--Sig_/hAgJwbcauAg4l0tfxlr0D3N
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEkQ//qyfF7ERwiWhKjYhH1S9KqmYFAlmwLl8ACgkQjYhH1S9K
+qmawyQ/+NDaaWoPSalypPp3F5YbTrm3trQKiR5EU3fiIzKwN/ZA8T648N2YbNp4l
+18x0uL6Uhn++RZZLcUkKyAN01MeLZqwHhw+/ljBzxHGBR/5u4bXmlj7drr5NwuRy
+zKy/rxip94jsqXbmjg4p/XrVr2v9xxqWMFsP0XwdiajoS6CIaVS8/ygflFB+Flul
+knSAb1ZqYTX5Uj+B5L+Wi+o9OEaA9bU081s/W/atBh6dfHQfZj2rxiXkoGCKxSJi
+Pk0m8RsRMFe4d43UWdeZuPVCkMID7hlZnglflJ6OrF2KnfOyE9VIKohVyOacTpDr
+50TYR/WkAx47dTRgoLya6/dgFyKvInhxRETsCOFBZS3/W60/R0temIux6n332ybd
+5zN6xuHoImABGGEZNdUYNx8KtCyBLTXCa449iyp2OaV4wWvlComks6H3zOSOhzHf
+u5DBSOQ8+v1VFWHLfBAubmP4Nn1TmgOy9Mc5xy7dFY7kjX1Vwbn8RmSXT9iM9UGX
+GMfz/PXSpWjak/p0Sxm1Q1YRHLxL70GxWOMzVdFifIbObY8nH8L+1VbIZvPW36qM
+7IJw3EP3pjl7US5ANu3oEa794lzQ3/JmV/43+O96IIkQDz2EobSN7L/E8E0N3qP3
+HotWLnOWKLw80rsAgTafeZmn89uEezmdeq9AtZmj+plrhSE0FvA=
+=woJf
+-----END PGP SIGNATURE-----
+
+--Sig_/hAgJwbcauAg4l0tfxlr0D3N--
 
