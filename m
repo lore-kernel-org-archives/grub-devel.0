@@ -1,41 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dphNn-0004el-JQ
-	for mharc-grub-devel@gnu.org; Wed, 06 Sep 2017 16:57:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59219)
+	id 1dq0OH-0001d0-88
+	for mharc-grub-devel@gnu.org; Thu, 07 Sep 2017 13:14:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40326)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <joe.konno@linux.intel.com>) id 1dphNl-0004cD-7M
-	for grub-devel@gnu.org; Wed, 06 Sep 2017 16:57:10 -0400
+	(envelope-from <konrad.wilk@oracle.com>) id 1dq0OB-0001cV-M2
+	for grub-devel@gnu.org; Thu, 07 Sep 2017 13:14:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <joe.konno@linux.intel.com>) id 1dphNh-0000wd-BK
-	for grub-devel@gnu.org; Wed, 06 Sep 2017 16:57:09 -0400
-Received: from mga05.intel.com ([192.55.52.43]:24177)
+	(envelope-from <konrad.wilk@oracle.com>) id 1dq0O7-0001uN-6C
+	for grub-devel@gnu.org; Thu, 07 Sep 2017 13:14:51 -0400
+Received: from aserp1040.oracle.com ([141.146.126.69]:22160)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <joe.konno@linux.intel.com>)
-	id 1dphNh-0000wB-0W
-	for grub-devel@gnu.org; Wed, 06 Sep 2017 16:57:05 -0400
-Received: from orsmga002.jf.intel.com ([10.7.209.21])
-	by fmsmga105.fm.intel.com with ESMTP; 06 Sep 2017 13:57:03 -0700
-Message-Id: <7327ef$3ubqpm@orsmga002.jf.intel.com>
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="5.42,355,1500966000"; d="scan'208";a="132508472"
-Received: from jbkonno-tarlowe.jf.intel.com ([10.54.75.23])
-	by orsmga002.jf.intel.com with ESMTP; 06 Sep 2017 13:57:03 -0700
-Date: Wed, 6 Sep 2017 13:56:57 -0700
-From: Joe Konno <joe.konno@linux.intel.com>
-To: grub-devel@gnu.org
-Cc: david.e.box@intel.com
-Subject: Re: [PATCH] tsc: Change default tsc calibration method to EFI on
-	EFI systems
-In-Reply-To: <20170906202054.2214-1-david.e.box@linux.intel.com>
-References: <20170906202054.2214-1-david.e.box@linux.intel.com>
-Organization: Intel Corporation
+	(Exim 4.71) (envelope-from <konrad.wilk@oracle.com>)
+	id 1dq0O6-0001sN-TG
+	for grub-devel@gnu.org; Thu, 07 Sep 2017 13:14:47 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id v87HEhkC021614
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 7 Sep 2017 17:14:44 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id v87HEhRp027341
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Thu, 7 Sep 2017 17:14:43 GMT
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id v87HEfkf028993;
+	Thu, 7 Sep 2017 17:14:42 GMT
+Received: from localhost.localdomain (/209.6.200.48)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 07 Sep 2017 10:14:41 -0700
+Date: Thu, 7 Sep 2017 13:14:34 -0400
+From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+To: grub-devel@gnu.org, phcoder@google.com
+Subject: Commits in origin/master that haven't been posted on grub-devel?
+Message-ID: <20170907171434.GA8197@localhost.localdomain>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	boundary="Sig_/J/N9H0ZQ8IAV3VBI9dvq40d";
-	protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 192.55.52.43
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.8.3 (2017-05-23)
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 141.146.126.69
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,72 +52,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Sep 2017 20:57:10 -0000
+X-List-Received-Date: Thu, 07 Sep 2017 17:14:56 -0000
 
---Sig_/J/N9H0ZQ8IAV3VBI9dvq40d
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Hey,
 
-On Wed,  6 Sep 2017 13:20:54 -0700
-"David E. Box" <david.e.box@linux.intel.com> wrote:
+As I was checking on 'origin/master' hoping to see two of my patches
+checked in I noticed these:
 
-> On efi systems, make efi based tsc calibration the default, followed by
-> the pmtimer before using the pit. This prevents Grub boot failure on
-> newer x86 systems that power gate the pit.
->=20
-> Signed-off-by: David E. Box <david.e.box@linux.intel.com>
-> ---
->  grub-core/kern/i386/tsc.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
-> index 2e85289d8..de4057ddb 100644
-> --- a/grub-core/kern/i386/tsc.c
-> +++ b/grub-core/kern/i386/tsc.c
-> @@ -68,7 +68,7 @@ grub_tsc_init (void)
->  #ifdef GRUB_MACHINE_XEN
->    (void) (grub_tsc_calibrate_from_xen () || calibrate_tsc_hardcode());
->  #elif defined (GRUB_MACHINE_EFI)
-> -  (void) (grub_tsc_calibrate_from_pit () || grub_tsc_calibrate_from_pmti=
-mer () || grub_tsc_calibrate_from_efi() || calibrate_tsc_hardcode());
-> +  (void) (grub_tsc_calibrate_from_efi () || grub_tsc_calibrate_from_pmti=
-mer () || grub_tsc_calibrate_from_pit () || calibrate_tsc_hardcode());
->  #elif defined (GRUB_MACHINE_COREBOOT)
->    (void) (grub_tsc_calibrate_from_pmtimer () || grub_tsc_calibrate_from_=
-pit () || calibrate_tsc_hardcode());
->  #else
+commit 78d2b81bd1af0a3a84d0c23c9ff4af3caa2df23b (origin/master, origin/HEAD)
+Author: Vladimir Serbinenko <phcoder@gmail.com>
+Date:   Thu Sep 7 13:55:22 2017 +0200
 
-Good catch!
+    Fix compilation for x86_64-efi.
 
-Noted the baked-in, minor style cleanup:
-  grub_tsc_calibrate_from_efi() -> grub_tsc_calibrate_from_efi ()
+commit 1b18d6b0d34872ced6b3dbfc3e7957c80efbcb7a
+Author: Vladimir Serbinenko <phcoder@gmail.com>
+Date:   Tue Sep 5 23:13:55 2017 +0200
 
-You have my:
-  Reviewed-by: Joe Konno <joe.konno@intel.com>
+    Add a file missing in multiboot2 commit.
+
+commit 95acd4cbdac495c088fc3401fa365455f7039151
+Author: Vladimir Serbinenko <phcoder@google.com>
+Date:   Wed Aug 30 20:46:14 2017 +0200
+
+    gzio: fix unaligned access
 
 
-Cheers
+Could you please start posting your patches on grub-devel as the
+norm that happens on lkml, xen-devel, qemu-devel, libvirt-devel,
+and probably most of the open source projects?
 
---Sig_/J/N9H0ZQ8IAV3VBI9dvq40d
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCAAdFiEEkQ//qyfF7ERwiWhKjYhH1S9KqmYFAlmwYRkACgkQjYhH1S9K
-qmZSgg//fYKo7cLb9QX9NL0yHpLRUslz1qgXZCpWTJzWmV/MZDzdFu39GLV6zcI5
-ffGwlT5eBICpe6e8Sr/HGvyNCMI3/96YTOVxLENtOQJSgV7SMazV9kQ0PwEX413I
-B0aSAu+QUvB0doOU+5kpxXs+0NvQsJgEdhuGXIYrGxCukiQNEOPPXfuXl8cu5tq2
-642/MVta9tR7Joh/6lj0adHj4g2q2o2i0KPtf3AyJB0hHKObScGet18F3hJYfbqF
-xs2mw7QI5aIZOu+SGPXX9OJWQ0xZuJktFYw4fxBwky48U6eJ3oZz0titZ6sFYmMD
-Zn/k4C09vj1NeTGE8XovhvalYAT80StuE8TfbBkM+RCTzSL/NmKJ/UV/nh3AdzsZ
-s+EufNTXUt8/0EIWvLH9V2pJzEdHXw2aZX107MuTfx43fgvW2Ng6O2hBYgL3cUt7
-pZBbnRT3sGp0z+vW3020SJ2TKt/fkMr+snD4AGoPS5QvcvI6r8xyNnl5VvI3toWc
-XYP5i/r7mhRzANF0TAuzVqnXRD/8BKkUYtydqHQ62q1vaZ/XG34OPICUk7KB47AO
-naypVylG4Ze1dQE1IK/CSfUs/ge/5o+9L5+ck2/yYJNNbuCO2mNazUx3z4MPigzR
-Lc8g4732McEAiw6lVPP7+exBAu8v6E/g954qFLlizKq72lr5so4=
-=r3ny
------END PGP SIGNATURE-----
-
---Sig_/J/N9H0ZQ8IAV3VBI9dvq40d--
+Thank you.
 
