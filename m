@@ -1,50 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dq4eE-0007z2-Ld
-	for mharc-grub-devel@gnu.org; Thu, 07 Sep 2017 17:47:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56551)
+	id 1dq4fH-0000DB-J9
+	for mharc-grub-devel@gnu.org; Thu, 07 Sep 2017 17:48:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56967)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1dq4e9-0007vl-BP
-	for grub-devel@gnu.org; Thu, 07 Sep 2017 17:47:42 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1dq4fC-00009q-7T
+	for grub-devel@gnu.org; Thu, 07 Sep 2017 17:48:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1dq4e4-0002Ph-7N
-	for grub-devel@gnu.org; Thu, 07 Sep 2017 17:47:37 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:27003)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1dq4e3-0002P5-UY
-	for grub-devel@gnu.org; Thu, 07 Sep 2017 17:47:32 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id v87LlTrw016973
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 7 Sep 2017 21:47:30 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id v87LlSiw008484
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Thu, 7 Sep 2017 21:47:29 GMT
-Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id v87LlSYb014312;
-	Thu, 7 Sep 2017 21:47:28 GMT
-Received: from olila.local.net-space.pl (/10.175.246.123)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 07 Sep 2017 14:47:27 -0700
-Date: Thu, 7 Sep 2017 23:47:24 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Cc: xen-devel@lists.xenproject.org, grub-devel@gnu.org
-Subject: Re: [PATCH v2] Fix ARM multiboot2 breaking Fedora.
-Message-ID: <20170907214724.GG4452@olila.local.net-space.pl>
-References: <1504039253-3742-1-git-send-email-konrad.wilk@oracle.com>
-	<20170830102628.GI4452@olila.local.net-space.pl>
-MIME-Version: 1.0
+	(envelope-from <dkiper@net-space.pl>) id 1dq4f7-0002tn-PK
+	for grub-devel@gnu.org; Thu, 07 Sep 2017 17:48:42 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:58994)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1dq4f7-0002se-Dd
+	for grub-devel@gnu.org; Thu, 07 Sep 2017 17:48:37 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1805408AbdIGVsd (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 7 Sep 2017 23:48:33 +0200
+Date: Thu, 7 Sep 2017 23:48:33 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Alexander Graf <agraf@suse.de>, grub-devel@gnu.org,
+	elliott@hpe.com, mchang@suse.com, phcoder@gmail.com,
+	Leif Lindholm <leif.lindholm@linaro.org>
+Subject: Re: [PATCH v7 0/2] efi: Free memory on exit
+Message-ID: <20170907214833.GA24652@router-fw-old.local.net-space.pl>
+References: <20170831144019.65588-1-agraf@suse.de>
+	<20170904134437.GA18174@router-fw-old.local.net-space.pl>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20170830102628.GI4452@olila.local.net-space.pl>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+In-Reply-To: <20170904134437.GA18174@router-fw-old.local.net-space.pl>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 156.151.31.81
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,32 +45,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Sep 2017 21:47:42 -0000
+X-List-Received-Date: Thu, 07 Sep 2017 21:48:46 -0000
 
-On Wed, Aug 30, 2017 at 12:26:28PM +0200, Daniel Kiper wrote:
-> On Tue, Aug 29, 2017 at 04:40:51PM -0400, Konrad Rzeszutek Wilk wrote:
-> > Since v1 [http://lists.gnu.org/archive/html/grub-devel/2017-08/msg00073.html]
-> >  - Fixed up patch with failing invocation,
-> >  - Redid patch #2 per Daniel's instructions.
+On Mon, Sep 04, 2017 at 03:44:37PM +0200, Daniel Kiper wrote:
+> On Thu, Aug 31, 2017 at 04:40:17PM +0200, Alexander Graf wrote:
+> > When exiting grub, we currently leave the heap allocated. This means that if we
+> > exit and rerun grub, after a few iterations we can run into memory shortage.
 > >
-> >
-> > Hey,
-> >
-> > The first patch:
-> >  [PATCH 1/2] Fix util/grub.d/20_linux_xen.in: Add xen_boot command
-> >
-> > is a fix discovered on Fedora rawhide where I was surprised to see that
-> > grub2-mkconfig would not create a configuration file anymore.
-> >
-> > The second patch has been posted in the past
-> > (https://lists.xen.org/archives/html/xen-devel/2017-03/txtCeHTNmz1hZ.txt)
-> >
-> >  [PATCH 2/2] Use grub-file to figure out whether multiboot2 should be
-> >
-> > and just allows us to multiboot2 instead of multiboot if the binary
-> > supports it.
+> > This patch set frees the heap on exit. That way we can rerun grub many times
+> > without much problem.
 >
-> LGMT. If there are no objections in a week or so I will apply both of them.
+> Whole patchset LGTM. If there are no objections then I will apply it by
+> the end of this week.
 
 Applied!
 
