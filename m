@@ -1,41 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1drfLI-0004Df-QP
-	for mharc-grub-devel@gnu.org; Tue, 12 Sep 2017 03:10:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38320)
+	id 1drg89-00048Q-5C
+	for mharc-grub-devel@gnu.org; Tue, 12 Sep 2017 04:01:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50531)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1drfLG-0004DU-If
-	for grub-devel@gnu.org; Tue, 12 Sep 2017 03:10:43 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1drg7x-00044R-Ux
+	for grub-devel@gnu.org; Tue, 12 Sep 2017 04:01:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1drfLF-0005Tg-Gh
-	for grub-devel@gnu.org; Tue, 12 Sep 2017 03:10:42 -0400
-Received: from mail.gw90.de ([2a01:4f8:140:71f5::3]:45242)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1drfLF-0005Sh-4l
-	for grub-devel@gnu.org; Tue, 12 Sep 2017 03:10:41 -0400
-Received: from [2a02:8109:8a80:2472:e39a:b8c3:6d51:df10] (helo=mattotaupa)
-	by mail.gw90.de with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.84_2) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1drfLB-00043U-Eg; Tue, 12 Sep 2017 07:10:37 +0000
-Message-ID: <1505200231.12343.126.camel@users.sourceforge.net>
-Subject: Re: [PATCH] tsc: Change default tsc calibration method to EFI on
-	EFI systems
-From: Paul Menzel <paulepanter@users.sourceforge.net>
-To: "David E. Box" <david.e.box@linux.intel.com>
-Cc: grub-devel@gnu.org
-Date: Tue, 12 Sep 2017 09:10:31 +0200
-In-Reply-To: <20170906202054.2214-1-david.e.box@linux.intel.com>
-References: <20170906202054.2214-1-david.e.box@linux.intel.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature"; 
-	boundary="=-A/pE81U6QUcCHtuA/7kq"
-X-Mailer: Evolution 3.26.0-1 
-Mime-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a01:4f8:140:71f5::3
+	(envelope-from <scdbackup@gmx.net>) id 1drg7r-0001Ja-Si
+	for grub-devel@gnu.org; Tue, 12 Sep 2017 04:01:02 -0400
+Received: from mout.gmx.net ([212.227.17.20]:49356)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1drg7r-0001I7-I0
+	for grub-devel@gnu.org; Tue, 12 Sep 2017 04:00:55 -0400
+Received: from scdbackup.webframe.org ([91.8.166.25]) by mail.gmx.com
+	(mrgmx101 [212.227.17.168]) with ESMTPSA (Nemesis) id
+	0MJngW-1dqZf630fk-001AdF for <grub-devel@gnu.org>;
+	Tue, 12 Sep 2017 10:00:52 +0200
+Date: Tue, 12 Sep 2017 10:01:01 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: What GPL requirements are implied by publishing an ISO with GRUB
+	binaries ?
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+References: <608D971D-176D-4830-A0FA-4BFEA9AC8F2F@gmail.com>
+In-Reply-To: <608D971D-176D-4830-A0FA-4BFEA9AC8F2F@gmail.com>
+Message-Id: <18270756203265610368@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:UYoEFDAHxicoBA6r2sp5peOAFA/is30PLEezEcLUf6TFcSxQtOf
+	wog1Oqd6LWbp0+tm2bD1r1UJUmpdvxSc/PaSEw2bPUKuF5dV6Al7fmGjG97Cx8FrAyj29BU
+	THob3aim7/sleNQUSIi/NNk4fbKpbAwN3oE1TnTvWgHT+h7akZUGzcvd03feZ3yoj9bR8JJ
+	3lGax+TZrGrKQsX/dyutg==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:P37/zy5IK7c=:2+bGjjs5wl8BtCuTI0Qrip
+	aafX9zZSmzu3xHAD2MIft81+UNNmCBahSU6+r83ddVir0KDbBeUk+7AXbeu3+JpPWVAUwQOIH
+	tSaQPffyv3NIIbWebSaWCKbrTtLrpV1LH+SJ3u818AEZ6LE+zFybq42tJNaoB0AJK3Y58wURg
+	8cHcFjVnWHRxaMxxTiABFZC++54arkrLIL2IPXsnPhfqC062vNs2hYmdVWVlOxDfS24bj0ruU
+	83kOU6rxQMB9EUQUWPhuB/3XZPSff5HJWvT56PxToHrXjnVUiFS/lDW8UZPmMYEJb4UuIfV38
+	pozNrA0frCUdKg65UdYUld9hkoduRpqPT3MxzRKIhPGB6+hCsaZiQuNjqUyMc9BeqTKnWm57O
+	31mC5RqOWX0ky6z1SGxOb3vjY1L4gjHfpsLdPNubobW7lG6DNMU6yB3Y7fwr2P8dtd7gY8jYP
+	cv5qNqRA2wctM7SVjiGZG3MVfUGNnwkiJO9Qs9BB5ymD/4fGOv0N/Ti22N4lFBGrXOzz2u360
+	SjoJzNNwhBg9FDg4D0svxjjDNwENZP9dGf+10JPxgae/esDu0tjORin4G5+QXoLIRYoEAD6Ym
+	rgHXk08HEBKUnsRUu+qRSZR44rrUrTJJt/R04elmnvrvOR7LYOBmthN5uInvfdP8VbJv7MAF6
+	NV69cKMAbdKhn0WuV1J4nM8w07dTmIv/SMApoXjMUIsadGOOri1LTTzQy/sQvqFAPiqAzatCR
+	kD9ucImcRZzjb3yj8Cxc9b0XXDOwvdiG1mI3XPMuxU5QD5cBx+7x/IsNjnrimOSIOmY0Bm0gQ
+	eb7eMevYmCNn+CpZ0hjnlyRN5eBMHT9xniZW07fqLF2pT6BWcM=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 212.227.17.20
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,66 +57,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Sep 2017 07:10:43 -0000
+X-List-Received-Date: Tue, 12 Sep 2017 08:01:11 -0000
+
+Hi,
+
+Tom Davies wrote:
+> This might not be the best place to ask about legal issues for edge-case
+> scenarios.
+
+At least it would be the place to discuss what should be written in the docs.
+
+The problem is quite specific to grub-mkrescue or people who equip computers
+with GRUB and then pass them on to other people.
+If i had general questions about GPL, then i would ask fellow GNU maintainers
+in general.
+
+My own GNU sub project would not invite the question because it does not
+need to spread software in order to do its job. It spreads ISOs instead.
 
 
---=-A/pE81U6QUcCHtuA/7kq
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+An illustration of the special constraints with GRUB equipped media is
+this statement which is obviously intended for a person or organisation which
+permanently offers GPL'ed software:
 
-Dear David,
+> https://www.gnu.org/licenses/gpl-faq.html#SourceAndBinaryOnDifferentSites
 
+"you must take care to make sure that the source remains available for as
+ long as you distribute the object code."
 
-Am Mittwoch, den 06.09.2017, 13:20 -0700 schrieb David E. Box:
-> On efi systems, make efi based tsc calibration the default, followed by
-> the pmtimer before using the pit. This prevents Grub boot failure on
-> newer x86 systems that power gate the pit.
-
-Could you please be specific, what =E2=80=9Cnewer x86 systems=E2=80=9D are?=
- Also, what
-is the =E2=80=9CGRUB boot failure=E2=80=9D? A hang?
-
-What about older EFI x86 systems? Is there a chance, that they hang
-now?
-
-> Signed-off-by: David E. Box <david.e.box@linux.intel.com>
-> ---
->  grub-core/kern/i386/tsc.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
-> index 2e85289d8..de4057ddb 100644
-> --- a/grub-core/kern/i386/tsc.c
-> +++ b/grub-core/kern/i386/tsc.c
-> @@ -68,7 +68,7 @@ grub_tsc_init (void)
->  #ifdef GRUB_MACHINE_XEN
->    (void) (grub_tsc_calibrate_from_xen () || calibrate_tsc_hardcode());
->  #elif defined (GRUB_MACHINE_EFI)
-> -  (void) (grub_tsc_calibrate_from_pit () || grub_tsc_calibrate_from_pmti=
-mer () || grub_tsc_calibrate_from_efi() || calibrate_tsc_hardcode());
-> +  (void) (grub_tsc_calibrate_from_efi () || grub_tsc_calibrate_from_pmti=
-mer () || grub_tsc_calibrate_from_pit () || calibrate_tsc_hardcode());
->  #elif defined (GRUB_MACHINE_COREBOOT)
->    (void) (grub_tsc_calibrate_from_pmtimer () || grub_tsc_calibrate_from_=
-pit () || calibrate_tsc_hardcode());
->  #else
+If i take this literally, then i can hand a GRUB equipped DVD to a friend,
+offer for the durance of the handover to provide the sources, and would then
+be free of further obligations.
+(I do not have to ask Richard Stallman about his opinion to that theory.
+ The answer is easy to guess.)
 
 
-Thanks,
+As said, the normal way to fulfill GPL, if you do not modify the original code
+but only distribute binaries, is to simply tell the public source from where
+you got it and to show due dilligence with verifying that this source still
+exists as long as you offer the binary.
 
-Paul
---=-A/pE81U6QUcCHtuA/7kq
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
+The problem is how to properly point to GRUB sources when redistributing
+GRUB binaries on bootable media. Especially when there is no official GRUB
+release to which one could point. (E.g. caused by the long release gap which
+ended not very long ago.)
 
------BEGIN PGP SIGNATURE-----
 
-iF0EABECAB0WIQQ8+w9d414FAVARIpk9fVorbA4dWAUCWbeIZwAKCRA9fVorbA4d
-WB1XAJ4wWkwXVySczRdpv+emw6yeJPZvTgCcDIZRxrPbcQ+O7OpKgsYcnRNzGYs=
-=qIMv
------END PGP SIGNATURE-----
+> Note that the licence is not intended to make things difficult!
 
---=-A/pE81U6QUcCHtuA/7kq--
+The FSF will not contradict if i state that ease of use is not the first
+priority of GPL, but that it is rather about rigidly ensuring the Four
+Essential Freedoms (https://www.gnu.org/philosophy/free-sw.en.html).
+
+Just look at the situation with GPLv2-only (without "+") and LGPLv3.
+( https://www.gnu.org/licenses/license-list.en.html#GPLv2 )
+The official answer is: Urge the license givers of the GPLv2-only software
+to expand their license to GPLv2+, or else do not combine it with LGPLv3.
+No grandfather clause is offered by LGPLv3 for GPLv2-only despite the fact
+that LGPLv3 is compatible with many non-free licenses.
+
+
+> https://www.gnu.org/licenses/gpl-howto.html
+
+Urm. The headline is "How to use GNU licenses for your own software".
+Not the situation i am asking about.
+
+It gives advise for the normal situation, though:
+
+  "(Optionally) make the program display a startup notice."
+
+If the version id in the notice was significant enough to find the source
+version in GRUB's git, then there would be no problem with fulfilling GPL
+for binaries from unmodified source code.
+
+
+Have a nice day :)
+
+Thomas
 
 
