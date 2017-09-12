@@ -1,51 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1drg89-00048Q-5C
-	for mharc-grub-devel@gnu.org; Tue, 12 Sep 2017 04:01:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50531)
+	id 1drpcg-0001LG-7M
+	for mharc-grub-devel@gnu.org; Tue, 12 Sep 2017 14:09:22 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41401)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1drg7x-00044R-Ux
-	for grub-devel@gnu.org; Tue, 12 Sep 2017 04:01:11 -0400
+	(envelope-from <Golden_Miller83@protonmail.ch>) id 1drpce-0001Io-Gb
+	for grub-devel@gnu.org; Tue, 12 Sep 2017 14:09:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1drg7r-0001Ja-Si
-	for grub-devel@gnu.org; Tue, 12 Sep 2017 04:01:02 -0400
-Received: from mout.gmx.net ([212.227.17.20]:49356)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1drg7r-0001I7-I0
-	for grub-devel@gnu.org; Tue, 12 Sep 2017 04:00:55 -0400
-Received: from scdbackup.webframe.org ([91.8.166.25]) by mail.gmx.com
-	(mrgmx101 [212.227.17.168]) with ESMTPSA (Nemesis) id
-	0MJngW-1dqZf630fk-001AdF for <grub-devel@gnu.org>;
-	Tue, 12 Sep 2017 10:00:52 +0200
-Date: Tue, 12 Sep 2017 10:01:01 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: What GPL requirements are implied by publishing an ISO with GRUB
-	binaries ?
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-References: <608D971D-176D-4830-A0FA-4BFEA9AC8F2F@gmail.com>
-In-Reply-To: <608D971D-176D-4830-A0FA-4BFEA9AC8F2F@gmail.com>
-Message-Id: <18270756203265610368@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:UYoEFDAHxicoBA6r2sp5peOAFA/is30PLEezEcLUf6TFcSxQtOf
-	wog1Oqd6LWbp0+tm2bD1r1UJUmpdvxSc/PaSEw2bPUKuF5dV6Al7fmGjG97Cx8FrAyj29BU
-	THob3aim7/sleNQUSIi/NNk4fbKpbAwN3oE1TnTvWgHT+h7akZUGzcvd03feZ3yoj9bR8JJ
-	3lGax+TZrGrKQsX/dyutg==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:P37/zy5IK7c=:2+bGjjs5wl8BtCuTI0Qrip
-	aafX9zZSmzu3xHAD2MIft81+UNNmCBahSU6+r83ddVir0KDbBeUk+7AXbeu3+JpPWVAUwQOIH
-	tSaQPffyv3NIIbWebSaWCKbrTtLrpV1LH+SJ3u818AEZ6LE+zFybq42tJNaoB0AJK3Y58wURg
-	8cHcFjVnWHRxaMxxTiABFZC++54arkrLIL2IPXsnPhfqC062vNs2hYmdVWVlOxDfS24bj0ruU
-	83kOU6rxQMB9EUQUWPhuB/3XZPSff5HJWvT56PxToHrXjnVUiFS/lDW8UZPmMYEJb4UuIfV38
-	pozNrA0frCUdKg65UdYUld9hkoduRpqPT3MxzRKIhPGB6+hCsaZiQuNjqUyMc9BeqTKnWm57O
-	31mC5RqOWX0ky6z1SGxOb3vjY1L4gjHfpsLdPNubobW7lG6DNMU6yB3Y7fwr2P8dtd7gY8jYP
-	cv5qNqRA2wctM7SVjiGZG3MVfUGNnwkiJO9Qs9BB5ymD/4fGOv0N/Ti22N4lFBGrXOzz2u360
-	SjoJzNNwhBg9FDg4D0svxjjDNwENZP9dGf+10JPxgae/esDu0tjORin4G5+QXoLIRYoEAD6Ym
-	rgHXk08HEBKUnsRUu+qRSZR44rrUrTJJt/R04elmnvrvOR7LYOBmthN5uInvfdP8VbJv7MAF6
-	NV69cKMAbdKhn0WuV1J4nM8w07dTmIv/SMApoXjMUIsadGOOri1LTTzQy/sQvqFAPiqAzatCR
-	kD9ucImcRZzjb3yj8Cxc9b0XXDOwvdiG1mI3XPMuxU5QD5cBx+7x/IsNjnrimOSIOmY0Bm0gQ
-	eb7eMevYmCNn+CpZ0hjnlyRN5eBMHT9xniZW07fqLF2pT6BWcM=
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 212.227.17.20
+	(envelope-from <Golden_Miller83@protonmail.ch>) id 1drpcb-0004Ns-B7
+	for grub-devel@gnu.org; Tue, 12 Sep 2017 14:09:20 -0400
+Received: from mail3.protonmail.ch ([185.70.40.25]:20981)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <Golden_Miller83@protonmail.ch>)
+	id 1drpca-0004MG-Ua
+	for grub-devel@gnu.org; Tue, 12 Sep 2017 14:09:17 -0400
+Date: Tue, 12 Sep 2017 14:09:03 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.ch;
+	s=default; t=1505239752;
+	bh=88XIuYoR2S0QTWdiXmljGz2J3mwMsul/deqk6RS2JtU=;
+	h=To:From:Reply-To:Subject:Feedback-ID:From;
+	b=hh5qZZetw6g05pziRjnBb+i+Gza1WT3CXvv7j/rVtd8if77oiLAP4hoN4xZWrgMf/
+	xEubMirx62iS/XvBh7/pk2r1Qjwto3T9x8y0803udrFK/dMTGQX5qkSCWPY2VyMkuH
+	pNJtRqGbbWvTibsoB0rEhXe+R3TAGbnl3kLnNreQ=
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+From: Jordan Glover <Golden_Miller83@protonmail.ch>
+Reply-To: Jordan Glover <Golden_Miller83@protonmail.ch>
+Subject: [PATCH] Fix grub-mkconfig detecting .sig files as system images
+Message-ID: <txjakh08qtEA_TlwqMEUYLZgCOayU9Bdw72EdMMUXbnIEFnuiNhXxJGk_s8RaMWaF4Ceius1d_TEzJejZx39kEV6xN0kXdR9cY-MEL11uHM=@protonmail.ch>
+Feedback-ID: QEdvdaLhFJaqnofhWA-dldGwsuoeDdDw7vz0UPs8r8sanA3bIt8zJdf4aDqYKSy4gJuZ0WvFYJtvq21y6ge_uQ==:Ext:ProtonMail
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="b1_fe82637727c0547808b74ff0b255d685"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 185.70.40.25
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,82 +42,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Sep 2017 08:01:11 -0000
+X-List-Received-Date: Tue, 12 Sep 2017 18:09:21 -0000
 
-Hi,
+This is a multi-part message in MIME format.
 
-Tom Davies wrote:
-> This might not be the best place to ask about legal issues for edge-case
-> scenarios.
+--b1_fe82637727c0547808b74ff0b255d685
+Content-Type: multipart/alternative;
+	boundary="b2_fe82637727c0547808b74ff0b255d685"
 
-At least it would be the place to discuss what should be written in the docs.
+--b2_fe82637727c0547808b74ff0b255d685
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
 
-The problem is quite specific to grub-mkrescue or people who equip computers
-with GRUB and then pass them on to other people.
-If i had general questions about GPL, then i would ask fellow GNU maintainers
-in general.
-
-My own GNU sub project would not invite the question because it does not
-need to spread software in order to do its job. It spreads ISOs instead.
-
-
-An illustration of the special constraints with GRUB equipped media is
-this statement which is obviously intended for a person or organisation which
-permanently offers GPL'ed software:
-
-> https://www.gnu.org/licenses/gpl-faq.html#SourceAndBinaryOnDifferentSites
-
-"you must take care to make sure that the source remains available for as
- long as you distribute the object code."
-
-If i take this literally, then i can hand a GRUB equipped DVD to a friend,
-offer for the durance of the handover to provide the sources, and would then
-be free of further obligations.
-(I do not have to ask Richard Stallman about his opinion to that theory.
- The answer is easy to guess.)
+VGhpcyBwYXRjaCBzb2x2ZXMgaHR0cHM6Ly9zYXZhbm5haC5nbnUub3JnL2J1Z3MvaW5kZXgucGhw
+PzUyMDAyCgotLS0gYS91dGlsL2dydWItbWtjb25maWdfbGliLmluCisrKyBiL3V0aWwvZ3J1Yi1t
+a2NvbmZpZ19saWIuaW4KQEAgLTE4OCw2ICsxODgsNyBAQAogICAgICAgKi5kcGtnLSopIHJldHVy
+biAxIDs7ICMgZGViaWFuIGRwa2cKICAgICAgICoucnBtc2F2ZXwqLnJwbW5ldykgcmV0dXJuIDEg
+OzsKICAgICAgIFJFQURNRSp8Ki9SRUFETUUqKSAgcmV0dXJuIDEgOzsgIyBkb2N1bWVudGF0aW9u
+CisgICAgICAqLnNpZykgcmV0dXJuIDEgOzsgIyBzaWduYXR1cmVzCiAgICAgZXNhYwogICBlbHNl
+CiAgICAgcmV0dXJuIDE=
 
 
-As said, the normal way to fulfill GPL, if you do not modify the original code
-but only distribute binaries, is to simply tell the public source from where
-you got it and to show due dilligence with verifying that this source still
-exists as long as you offer the binary.
+--b2_fe82637727c0547808b74ff0b255d685
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: base64
 
-The problem is how to properly point to GRUB sources when redistributing
-GRUB binaries on bootable media. Especially when there is no official GRUB
-release to which one could point. (E.g. caused by the long release gap which
-ended not very long ago.)
-
-
-> Note that the licence is not intended to make things difficult!
-
-The FSF will not contradict if i state that ease of use is not the first
-priority of GPL, but that it is rather about rigidly ensuring the Four
-Essential Freedoms (https://www.gnu.org/philosophy/free-sw.en.html).
-
-Just look at the situation with GPLv2-only (without "+") and LGPLv3.
-( https://www.gnu.org/licenses/license-list.en.html#GPLv2 )
-The official answer is: Urge the license givers of the GPLv2-only software
-to expand their license to GPLv2+, or else do not combine it with LGPLv3.
-No grandfather clause is offered by LGPLv3 for GPLv2-only despite the fact
-that LGPLv3 is compatible with many non-free licenses.
+PGRpdj5UaGlzIHBhdGNoIHNvbHZlcyBodHRwczovL3NhdmFubmFoLmdudS5vcmcvYnVncy9pbmRl
+eC5waHA/NTIwMDI8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdiBjbGFzcz0icHJvdG9ubWFp
+bF9zaWduYXR1cmVfYmxvY2sgIj48ZGl2IGNsYXNzPSJwcm90b25tYWlsX3NpZ25hdHVyZV9ibG9j
+ay11c2VyIHByb3Rvbm1haWxfc2lnbmF0dXJlX2Jsb2NrLWVtcHR5Ij48YnI+PC9kaXY+PC9kaXY+
+PGRpdj48cHJlPi0tLSBhL3V0aWwvZ3J1Yi1ta2NvbmZpZ19saWIuaW4KKysrIGIvdXRpbC9ncnVi
+LW1rY29uZmlnX2xpYi5pbgpAQCAtMTg4LDYgKzE4OCw3IEBACiAgICAgICAqLmRwa2ctKikgcmV0
+dXJuIDEgOzsgIyBkZWJpYW4gZHBrZwogICAgICAgKi5ycG1zYXZlfCoucnBtbmV3KSByZXR1cm4g
+MSA7OwogICAgICAgUkVBRE1FKnwqL1JFQURNRSopICByZXR1cm4gMSA7OyAjIGRvY3VtZW50YXRp
+b24KKyAgICAgICouc2lnKSByZXR1cm4gMSA7OyAjIHNpZ25hdHVyZXMKICAgICBlc2FjCiAgIGVs
+c2UKICAgICByZXR1cm4gMTwvcHJlPjwvZGl2Pg==
 
 
-> https://www.gnu.org/licenses/gpl-howto.html
 
-Urm. The headline is "How to use GNU licenses for your own software".
-Not the situation i am asking about.
+--b2_fe82637727c0547808b74ff0b255d685--
 
-It gives advise for the normal situation, though:
+--b1_fe82637727c0547808b74ff0b255d685
+Content-Type: text/x-diff; name="grub-mkconfig.patch"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=grub-mkconfig.patch
 
-  "(Optionally) make the program display a startup notice."
+LS0tIGEvdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbgorKysgYi91dGlsL2dydWItbWtjb25maWdf
+bGliLmluCkBAIC0xODgsNiArMTg4LDcgQEAKICAgICAgICouZHBrZy0qKSByZXR1cm4gMSA7OyAj
+IGRlYmlhbiBkcGtnCiAgICAgICAqLnJwbXNhdmV8Ki5ycG1uZXcpIHJldHVybiAxIDs7CiAgICAg
+ICBSRUFETUUqfCovUkVBRE1FKikgIHJldHVybiAxIDs7ICMgZG9jdW1lbnRhdGlvbgorICAgICAg
+Ki5zaWcpIHJldHVybiAxIDs7ICMgc2lnbmF0dXJlcwogICAgIGVzYWMKICAgZWxzZQogICAgIHJl
+dHVybiAxCg==
 
-If the version id in the notice was significant enough to find the source
-version in GRUB's git, then there would be no problem with fulfilling GPL
-for binaries from unmodified source code.
 
-
-Have a nice day :)
-
-Thomas
+--b1_fe82637727c0547808b74ff0b255d685--
 
 
