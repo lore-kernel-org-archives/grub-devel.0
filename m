@@ -1,51 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dsaHu-0003ta-4z
-	for mharc-grub-devel@gnu.org; Thu, 14 Sep 2017 15:59:02 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45062)
+	id 1dse0z-0000OK-UN
+	for mharc-grub-devel@gnu.org; Thu, 14 Sep 2017 19:57:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44507)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1dsaHr-0003t1-Fe
-	for grub-devel@gnu.org; Thu, 14 Sep 2017 15:59:00 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1dse0y-0000Nt-8w
+	for grub-devel@gnu.org; Thu, 14 Sep 2017 19:57:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1dsaHm-0004ep-GN
-	for grub-devel@gnu.org; Thu, 14 Sep 2017 15:58:59 -0400
-Received: from aserp1040.oracle.com ([141.146.126.69]:45996)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <konrad.wilk@oracle.com>)
-	id 1dsaHm-0004az-8C
-	for grub-devel@gnu.org; Thu, 14 Sep 2017 15:58:54 -0400
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id v8EJwogB030358
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 14 Sep 2017 19:58:51 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id v8EJwoMe000559
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Thu, 14 Sep 2017 19:58:50 GMT
-Received: from ubhmp0002.oracle.com (ubhmp0002.oracle.com [156.151.24.55])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id v8EJwobc023717;
-	Thu, 14 Sep 2017 19:58:50 GMT
-Received: from char.us.oracle.com (/10.137.176.158)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 14 Sep 2017 19:58:50 +0000
-Received: by char.us.oracle.com (Postfix, from userid 1000)
-	id 362726A0764; Thu, 14 Sep 2017 15:58:49 -0400 (EDT)
-Date: Thu, 14 Sep 2017 15:58:49 -0400
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+	(envelope-from <cjwatson@ubuntu.com>) id 1dse0v-0005nZ-7J
+	for grub-devel@gnu.org; Thu, 14 Sep 2017 19:57:48 -0400
+Received: from b-painless.mh.aa.net.uk ([81.187.30.52]:53387)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1dse0v-0005nE-0Z
+	for grub-devel@gnu.org; Thu, 14 Sep 2017 19:57:45 -0400
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by b-painless.mh.aa.net.uk with esmtps
+	(TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256) (Exim 4.89)
+	(envelope-from <cjwatson@ubuntu.com>) id 1dse0t-0000mg-UI
+	for grub-devel@gnu.org; Fri, 15 Sep 2017 00:57:44 +0100
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
+	(envelope-from <cjwatson@ubuntu.com>) id 1dse0p-00027o-6o
+	for grub-devel@gnu.org; Fri, 15 Sep 2017 00:57:39 +0100
+Date: Fri, 15 Sep 2017 00:57:39 +0100
+From: Colin Watson <cjwatson@ubuntu.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: xen-devel@lists.xenproject.org
-Subject: Re: GRUB documentation updated
-Message-ID: <20170914195849.GE8503@char.us.oracle.com>
-References: <20170907191233.GE4452@olila.local.net-space.pl>
+Subject: Re: ZFS boot environment patch
+Message-ID: <20170914235739.lwvcahiy6qjevljg@riva.ucam.org>
+References: <CALysVxuHzba_hgEKtAY1cZ28Ax+V13O+xBvpQ7w6cJEFcdr=Bw@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20170907191233.GE4452@olila.local.net-space.pl>
-User-Agent: Mutt/1.8.3 (2017-05-23)
-X-Source-IP: userv0021.oracle.com [156.151.31.71]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+In-Reply-To: <CALysVxuHzba_hgEKtAY1cZ28Ax+V13O+xBvpQ7w6cJEFcdr=Bw@mail.gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 141.146.126.69
+X-Received-From: 81.187.30.52
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,25 +48,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Sep 2017 19:59:00 -0000
+X-List-Received-Date: Thu, 14 Sep 2017 23:57:49 -0000
 
-On Thu, Sep 07, 2017 at 09:12:33PM +0200, Daniel Kiper wrote:
-> Hey,
+On Thu, Sep 14, 2017 at 09:22:01PM +0200, Paul Lagerweij wrote:
+> On Wed, 13 Sep 2017 at 09:17:42PM +0100, Colin Watson wrote:
+> > > On Wed, Sep 13, 2017 at 11:02:48AM -0400, Konrad Rzeszutek Wilk wrote:
+> > > > @@ -62,9 +63,15 @@ case x"$GRUB_FS" in
+> > > > +   zfs_active_bootfs="`zpool list -H -o bootfs ${rpool} || true`"
+> > >
+> > > Is zpool usually in /sbin or such? Perhaps a full path?
+> >
+> > Full paths are brittle when they refer to something installed by a
+> > different package.  If you need to do that kind of thing then it's
+> > usually better to temporarily extend $PATH instead.
 > 
-> Some people asked me about Multiboot2 Specification and other GRUB doc stuff.
-> So, I have put latest things at
->   https://www.gnu.org/software/grub/grub-documentation.html
+> Do you mean that grub-mkconfig has its own $PATH and that I should
+> temporarily change it to the user's $PATH? If so, can the 10_linux script
+> see the user's $PATH?
 
-Yeey! Thank you for doing that!
-> 
-> I hope that helps. If you have any questions please drop me a line.
-> 
-> Thanks,
-> 
-> Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+No, that's not what we mean.  Konrad's point is that /sbin (and
+/usr/sbin) may not be in $PATH when grub-mkconfig is invoked.  (I'm not
+sure I agree that this is likely because grub-mkconfig is normally
+invoked as root and root's $PATH normally includes /sbin, but Konrad
+seems to think it's a possibility worth worrying about.)
+
+A reasonable solution to this kind of thing is to set
+PATH="$PATH:/sbin:/usr/sbin" to ensure that utilities there are
+available.
+
+-- 
+Colin Watson                                       [cjwatson@ubuntu.com]
 
