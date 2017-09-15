@@ -1,55 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dsnnP-0006NJ-Bx
-	for mharc-grub-devel@gnu.org; Fri, 15 Sep 2017 06:24:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41151)
+	id 1dsnwU-0001Vy-Et
+	for mharc-grub-devel@gnu.org; Fri, 15 Sep 2017 06:33:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43550)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <p.a.lagerweij@gmail.com>) id 1dsnnN-0006N6-4x
-	for grub-devel@gnu.org; Fri, 15 Sep 2017 06:24:26 -0400
+	(envelope-from <phcoder@gmail.com>) id 1dsnwR-0001Vj-G9
+	for grub-devel@gnu.org; Fri, 15 Sep 2017 06:33:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <p.a.lagerweij@gmail.com>) id 1dsnnL-0006hI-WA
-	for grub-devel@gnu.org; Fri, 15 Sep 2017 06:24:25 -0400
-Received: from mail-lf0-x244.google.com ([2a00:1450:4010:c07::244]:33595)
+	(envelope-from <phcoder@gmail.com>) id 1dsnwQ-0000MI-Bw
+	for grub-devel@gnu.org; Fri, 15 Sep 2017 06:33:47 -0400
+Received: from mail-io0-x234.google.com ([2607:f8b0:4001:c06::234]:54119)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <p.a.lagerweij@gmail.com>)
-	id 1dsnnL-0006g5-Ir
-	for grub-devel@gnu.org; Fri, 15 Sep 2017 06:24:23 -0400
-Received: by mail-lf0-x244.google.com with SMTP id y15so976424lfd.0
-	for <grub-devel@gnu.org>; Fri, 15 Sep 2017 03:24:23 -0700 (PDT)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1dsnwQ-0000Kw-6X
+	for grub-devel@gnu.org; Fri, 15 Sep 2017 06:33:46 -0400
+Received: by mail-io0-x234.google.com with SMTP id q11so7265295ioe.10
+	for <grub-devel@gnu.org>; Fri, 15 Sep 2017 03:33:44 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=evr5b5uKSZZCnk/+xlZxVbjdn49bayRKJuLVGytPuUQ=;
-	b=lKF/Y5Mj3HimePa3AusRN8AIjHlj4W7phy5VQnoRzGoQh07YpORv2JUEnrK7fSYD+X
-	Il1HczjEL364osBzQLuwgSuXTPnVoeM2TvttThZ5S24Wh8stc3E30/PVnjLBjaFmy/CW
-	Um1EEgkUo825TGf07v/bztwZNGM92L5sqUvMEB+E7Vf2Po8rHLSzKrC9bA7jXZOBG7mm
-	PsO9jjQbilOndGnW9Ucl9FTjPu2UjgWkWViOTcavxfR2D3QsiR8LtUoj7xT3jEQe6GA4
-	cJyUYKm8W/CPzzk0miscph4hFCdcruGT4KyHdu2FZINUg7apCZ62peyQK8m0/FL+aVdO
-	cfdw==
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=ZhCxODL/3R71xwS2UyrsYnTYpnxHZFj6C+SJ40QkUUc=;
+	b=qYjlEzBoWustRfdTw48MnUwO2Yp5X/wIEGbQ+XewRcbKnKiVrYLjcZMZyR4d/eXWjK
+	H5UUz8MG1EFPd2sSiVY6ev+lhpXYnMihc3LcjtISaZWSryF8QjcMPfU/m23/UJ25ZCyM
+	SMre2Kri45taLCpKD3PppcjmQLPLFHj2mA6lBWPXHfk14cfbX8SzdYyCHGaVUR5m+6yX
+	L5QId6HXrS7hDFJJqoW3clGX8EhzkjAAmTRbUCLvaZFYbC+0npY8IDyvUw+SllNzNMgv
+	DIw2o2AVzLDl8t1DIZ5/IXkJjrCZDb/L5yH5xu8yWZxOnkiqrsfxuLNwz6/dvyEPksXP
+	gg4Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=evr5b5uKSZZCnk/+xlZxVbjdn49bayRKJuLVGytPuUQ=;
-	b=VpU/XzIxSKADrRVMNC4XHYhcRy9fgiO/FaYS9no8VemKSz+Rdk4o2EYTQOWsaX2KM2
-	Wg/AlVBR7NEFWXy6SwlVSzLnIuNR5eoz8kMSFHVhaj0mAOfLnMBtUr8v8M3ZdRnsFe4H
-	sIcRbrRs0U/h/PkWUsP9Lbyw6eohvOFnto+2DZxF32Um8a3FmbKvRZ2N+OQdUhxZOc9n
-	CFYGqsN25rZEt68RINtzfY4wmNwfQOPSEAJQ8IJQoSba7nbhjByfW892JSi8RKs19FtG
-	Wb8kP3X8AAIgjdvZ0ELbk8nKmRJfGxn+Uh52cobiNPvFGjGwYQeCW1LE1cysawulTJUB
-	hiGw==
-X-Gm-Message-State: AHPjjUhjPFxS67EnH0wWpN6lDOAeYqOiMdNek6gFxCtzWsJ3lc5K69JL
-	mIF4iA5LrLhO1Ea224YqY+SZaW2U81oIxIgtif0Kwg==
-X-Google-Smtp-Source: ADKCNb4gVNYHvMe4NPLjXsSoD4TtEt2XR3KsmP3sR5ZGShWytPp7Ng2DspqN5/n/GUD3HLu9COvQes0LGBd1JWywb48=
-X-Received: by 10.46.68.197 with SMTP id b66mr6995162ljf.118.1505471061934;
-	Fri, 15 Sep 2017 03:24:21 -0700 (PDT)
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=ZhCxODL/3R71xwS2UyrsYnTYpnxHZFj6C+SJ40QkUUc=;
+	b=sCOk4AQ/99tzN7hjlCxtX7RLhEOqVWOf3G6mZXCaRYk61Cz1d2uH1UE6jNIgiIGAbP
+	pjlhc38GnJ8uyTgmFikq5RkMumkbmmEuKR2lBi08/FNwWB30uPV9EtYiv2KPX77rVCU2
+	RwkuFLuyE++0PWTG6vXSrwabA5cAgiMfCNRoyZYDTh6uIBDnlcmr5kKf8dAXCYL0Kjer
+	5B0ZXSdwgfvEqXa7et8+JwznHA0J43VZ/utFTIzrfvb1PlU3rHNLMhf26Jf1m/cXw5mJ
+	xgaDRIG3Tvmj/uqxdijRozcAk5MPPUTX1j3Y3sgfWfr1MFoHB8ttVyIEkcN26RZd1c1L
+	nI2Q==
+X-Gm-Message-State: AHPjjUjWYBan5VuyZSC+kEjYVGkIuX5oQdJ511D1hZ6iQ/ytZegA8TM7
+	n0KicND0o+Spgj34MeIHaidsOqEBTPi6hVlP3Puwqg==
+X-Google-Smtp-Source: AOwi7QB+o8AcmkLLXjw24e4GzV+pZen9gSmB0PXuYGRD3Df90tvjT1xts1WZf7WhBs2yWh8ik6cU3oYXlqxCMmO4f7c=
+X-Received: by 10.202.187.194 with SMTP id l185mr25252414oif.207.1505471623917;
+	Fri, 15 Sep 2017 03:33:43 -0700 (PDT)
 MIME-Version: 1.0
-Received: by 10.25.152.142 with HTTP; Fri, 15 Sep 2017 03:24:20 -0700 (PDT)
-From: Paul Lagerweij <p.a.lagerweij@gmail.com>
-Date: Fri, 15 Sep 2017 12:24:20 +0200
-Message-ID: <CALysVxu+tgYFT=Ru-m2Faxti5ocifRzAODyc_fLSOEiazzyS4A@mail.gmail.com>
+References: <CALysVxuHzba_hgEKtAY1cZ28Ax+V13O+xBvpQ7w6cJEFcdr=Bw@mail.gmail.com>
+	<20170914235739.lwvcahiy6qjevljg@riva.ucam.org>
+In-Reply-To: <20170914235739.lwvcahiy6qjevljg@riva.ucam.org>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Fri, 15 Sep 2017 10:33:33 +0000
+Message-ID: <CAEaD8JOfk40TwNFfTsYBAqn0Op5RsLCQ_qJTGFm-k8y6mdNcxw@mail.gmail.com>
 Subject: Re: ZFS boot environment patch
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="94eb2c1cddfcdddd87055937cba4"
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="001a113cf1f65cf66c055937ed76"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4010:c07::244
+X-Received-From: 2607:f8b0:4001:c06::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,123 +63,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Sep 2017 10:24:26 -0000
+X-List-Received-Date: Fri, 15 Sep 2017 10:33:49 -0000
 
---94eb2c1cddfcdddd87055937cba4
-Content-Type: multipart/alternative; boundary="94eb2c1cddfcdddd83055937cba2"
-
---94eb2c1cddfcdddd83055937cba2
+--001a113cf1f65cf66c055937ed76
 Content-Type: text/plain; charset="UTF-8"
 
-On Fri, 15 Sep 2017 at 00:57:39AM +0100, Colin Watson wrote:
+On Fri, Sep 15, 2017, 01:58 Colin Watson <cjwatson@ubuntu.com> wrote:
+
+> On Thu, Sep 14, 2017 at 09:22:01PM +0200, Paul Lagerweij wrote:
+> > On Wed, 13 Sep 2017 at 09:17:42PM +0100, Colin Watson wrote:
+> > > > On Wed, Sep 13, 2017 at 11:02:48AM -0400, Konrad Rzeszutek Wilk
+> wrote:
+> > > > > @@ -62,9 +63,15 @@ case x"$GRUB_FS" in
+> > > > > +   zfs_active_bootfs="`zpool list -H -o bootfs ${rpool} || true`"
+> > > >
+> > > > Is zpool usually in /sbin or such? Perhaps a full path?
+> > >
+> > > Full paths are brittle when they refer to something installed by a
+> > > different package.  If you need to do that kind of thing then it's
+> > > usually better to temporarily extend $PATH instead.
+> >
+> > Do you mean that grub-mkconfig has its own $PATH and that I should
+> > temporarily change it to the user's $PATH? If so, can the 10_linux script
+> > see the user's $PATH?
+>
+> No, that's not what we mean.  Konrad's point is that /sbin (and
+> /usr/sbin) may not be in $PATH when grub-mkconfig is invoked.  (I'm not
+> sure I agree that this is likely because grub-mkconfig is normally
+> invoked as root and root's $PATH normally includes /sbin, but Konrad
+> seems to think it's a possibility worth worrying about.)
+>
 > A reasonable solution to this kind of thing is to set
 > PATH="$PATH:/sbin:/usr/sbin" to ensure that utilities there are
 > available.
+>
+If the user is not root mkconfig doesn't produce a useful output, so
+manually extending path with sbin is unnecessary
 
-I edited the patch and tested it. Now everywhere where I use the zpool or
-zfs commands I temporarily extend $PATH with PATH="$PATH:/sbin:/usr/sbin".
+>
+> --
+> Colin Watson                                       [cjwatson@ubuntu.com]
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-Signed-off-by: Paul Lagerweij <p.a.lagerweij@gmail.com>
-
---94eb2c1cddfcdddd83055937cba2
+--001a113cf1f65cf66c055937ed76
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">On Fri, 15 Sep 2017 at 00:57:39AM +0100, Colin Watson wrot=
-e:<br>&gt; A reasonable solution to this kind of thing is to set<br>&gt; PA=
-TH=3D&quot;$PATH:/sbin:/usr/sbin&quot; to ensure that utilities there are<b=
-r>&gt; available.<br><br>I edited the patch and tested it. Now everywhere w=
-here I use the zpool or zfs commands I temporarily extend $PATH with PATH=
-=3D&quot;$PATH:/sbin:/usr/sbin&quot;.<br><br>Signed-off-by: Paul Lagerweij =
-&lt;<a href=3D"mailto:p.a.lagerweij@gmail.com">p.a.lagerweij@gmail.com</a>&=
-gt;<br></div>
+<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Fri, Sep 15, 2017, 0=
+1:58 Colin Watson &lt;<a href=3D"mailto:cjwatson@ubuntu.com">cjwatson@ubunt=
+u.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"ma=
+rgin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On Thu, Sep 14=
+, 2017 at 09:22:01PM +0200, Paul Lagerweij wrote:<br>
+&gt; On Wed, 13 Sep 2017 at 09:17:42PM +0100, Colin Watson wrote:<br>
+&gt; &gt; &gt; On Wed, Sep 13, 2017 at 11:02:48AM -0400, Konrad Rzeszutek W=
+ilk wrote:<br>
+&gt; &gt; &gt; &gt; @@ -62,9 +63,15 @@ case x&quot;$GRUB_FS&quot; in<br>
+&gt; &gt; &gt; &gt; +=C2=A0 =C2=A0zfs_active_bootfs=3D&quot;`zpool list -H =
+-o bootfs ${rpool} || true`&quot;<br>
+&gt; &gt; &gt;<br>
+&gt; &gt; &gt; Is zpool usually in /sbin or such? Perhaps a full path?<br>
+&gt; &gt;<br>
+&gt; &gt; Full paths are brittle when they refer to something installed by =
+a<br>
+&gt; &gt; different package.=C2=A0 If you need to do that kind of thing the=
+n it&#39;s<br>
+&gt; &gt; usually better to temporarily extend $PATH instead.<br>
+&gt;<br>
+&gt; Do you mean that grub-mkconfig has its own $PATH and that I should<br>
+&gt; temporarily change it to the user&#39;s $PATH? If so, can the 10_linux=
+ script<br>
+&gt; see the user&#39;s $PATH?<br>
+<br>
+No, that&#39;s not what we mean.=C2=A0 Konrad&#39;s point is that /sbin (an=
+d<br>
+/usr/sbin) may not be in $PATH when grub-mkconfig is invoked.=C2=A0 (I&#39;=
+m not<br>
+sure I agree that this is likely because grub-mkconfig is normally<br>
+invoked as root and root&#39;s $PATH normally includes /sbin, but Konrad<br=
+>
+seems to think it&#39;s a possibility worth worrying about.)<br>
+<br>
+A reasonable solution to this kind of thing is to set<br>
+PATH=3D&quot;$PATH:/sbin:/usr/sbin&quot; to ensure that utilities there are=
+<br>
+available.<br></blockquote></div><div>If the user is not root mkconfig does=
+n&#39;t produce a useful output, so manually extending path with sbin is un=
+necessary</div><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote"=
+ style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
+<br>
+--<br>
+Colin Watson=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0[<a href=3D"mailto:cjwatson@ubuntu.com" target=3D"_blank">cjwatson@ubunt=
+u.com</a>]<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
 
---94eb2c1cddfcdddd83055937cba2--
---94eb2c1cddfcdddd87055937cba4
-Content-Type: text/x-patch; charset="US-ASCII"; name="zfs-be-entries-with-path.patch"
-Content-Disposition: attachment; filename="zfs-be-entries-with-path.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_j7lql62l0
-
-ZGlmZiAtLWdpdCBhL3V0aWwvZ3J1Yi5kLzEwX2xpbnV4LmluIGIvdXRpbC9ncnViLmQvMTBfbGlu
-dXguaW4KaW5kZXggZGU5MDQ0Yy4uOGJlMGFjYiAxMDA2NDQKLS0tIGEvdXRpbC9ncnViLmQvMTBf
-bGludXguaW4KKysrIGIvdXRpbC9ncnViLmQvMTBfbGludXguaW4KQEAgLTIwLDYgKzIwLDcgQEAg
-c2V0IC1lCiBwcmVmaXg9IkBwcmVmaXhAIgogZXhlY19wcmVmaXg9IkBleGVjX3ByZWZpeEAiCiBk
-YXRhcm9vdGRpcj0iQGRhdGFyb290ZGlyQCIKK3pmc19iZT0iMCIKIAogLiAiJHBrZ2RhdGFkaXIv
-Z3J1Yi1ta2NvbmZpZ19saWIiCiAKQEAgLTYyLDkgKzYzLDE4IEBAIGNhc2UgeCIkR1JVQl9GUyIg
-aW4KIAlmaTs7CiAgICAgeHpmcykKIAlycG9vbD1gJHtncnViX3Byb2JlfSAtLWRldmljZSAke0dS
-VUJfREVWSUNFfSAtLXRhcmdldD1mc19sYWJlbCAyPi9kZXYvbnVsbCB8fCB0cnVlYAotCWJvb3Rm
-cz0iYG1ha2Vfc3lzdGVtX3BhdGhfcmVsYXRpdmVfdG9faXRzX3Jvb3QgLyB8IHNlZCAtZSAicyxA
-JCwsImAiCi0JTElOVVhfUk9PVF9ERVZJQ0U9IlpGUz0ke3Jwb29sfSR7Ym9vdGZzfSIKLQk7Owor
-CW9sZF9wYXRoPSIkUEFUSCIKKwlQQVRIPSIkUEFUSDovc2JpbjovdXNyL3NiaW4iCisJemZzX2Fj
-dGl2ZV9ib290ZnM9ImB6cG9vbCBsaXN0IC1IIC1vIGJvb3RmcyAke3Jwb29sfSB8fCB0cnVlYCIK
-KwlQQVRIPSIkb2xkX3BhdGgiCisJaWYgWyAtbiAiJHt6ZnNfYWN0aXZlX2Jvb3Rmc30iIF0gJiYg
-WyAiJHt6ZnNfYWN0aXZlX2Jvb3Rmc30iICE9ICItIiBdICYmIFwKKwkgICBbIGBlY2hvICR7emZz
-X2FjdGl2ZV9ib290ZnN9IHwgZ3JlcCAtbyAnLycgfCB3YyAtbGAgLWd0IDEgXTsgdGhlbgorCSAg
-ICB6ZnNfYmU9IjEiCisJICAgIExJTlVYX1JPT1RfREVWSUNFPSJaRlM9JHt6ZnNfYWN0aXZlX2Jv
-b3Rmc30iCisJZWxzZQorCSAgICBib290ZnM9ImBtYWtlX3N5c3RlbV9wYXRoX3JlbGF0aXZlX3Rv
-X2l0c19yb290IC8gfCBzZWQgLWUgInMsQCQsLCJgIgorCSAgICBMSU5VWF9ST09UX0RFVklDRT0i
-WkZTPSR7cnBvb2x9JHtib290ZnN9IgorCWZpOzsKIGVzYWMKIAogdGl0bGVfY29ycmVjdGlvbl9j
-b2RlPQpAQCAtMTc3LDYgKzE4NywxOSBAQCB0aXRsZV9jb3JyZWN0aW9uX2NvZGU9CiAjIHlldCwg
-c28gaXQncyBlbXB0eS4gSW4gYSBzdWJtZW51IGl0IHdpbGwgYmUgZXF1YWwgdG8gJ1x0JyAob25l
-IHRhYikuCiBzdWJtZW51X2luZGVudGF0aW9uPSIiCiAKK2lmIFsgIiR7emZzX2JlfSIgPSAxIF07
-IHRoZW4KKyAgb2xkX3BhdGg9IiRQQVRIIgorICBQQVRIPSIkUEFUSDovc2JpbjovdXNyL3NiaW4i
-CisgIHdoaWxlIHJlYWQgWkZTX0JFX05BTUUgWkZTX09SSUdJTjsgZG8KKyAgICBpZiBbICIke1pG
-U19PUklHSU59IiAhPSAiLSIgXTsgdGhlbgorICAgICAgemZzX2JlX2xpc3Q9IiR7emZzX2JlX2xp
-c3R9ICR7WkZTX0JFX05BTUV9IgorICAgIGZpCisgIGRvbmUgPDwgRU9GCitgemZzIGxpc3QgLUgg
-LXQgZmlsZXN5c3RlbSAtUyBjcmVhdGlvbiAtbyBuYW1lLG9yaWdpbiAtZCAxICR7emZzX2FjdGl2
-ZV9ib290ZnMlLyp9IHx8IHRydWVgCitFT0YKKyAgUEFUSD0iJG9sZF9wYXRoIgorZmkKKwogaXNf
-dG9wX2xldmVsPXRydWUKIHdoaWxlIFsgIngkbGlzdCIgIT0gIngiIF0gOyBkbwogICBsaW51eD1g
-dmVyc2lvbl9maW5kX2xhdGVzdCAkbGlzdGAKQEAgLTE4NCw2ICsyMDcsMTAgQEAgd2hpbGUgWyAi
-eCRsaXN0IiAhPSAieCIgXSA7IGRvCiAgIGJhc2VuYW1lPWBiYXNlbmFtZSAkbGludXhgCiAgIGRp
-cm5hbWU9YGRpcm5hbWUgJGxpbnV4YAogICByZWxfZGlybmFtZT1gbWFrZV9zeXN0ZW1fcGF0aF9y
-ZWxhdGl2ZV90b19pdHNfcm9vdCAkZGlybmFtZWAKKyAgIyBJZiBaRlMgQkUgc3VwcG9ydCBhbmQg
-L2Jvb3QgaXMgaW4gWkZTLgorICBpZiBbICIke3pmc19iZX0iID0gMSBdICYmIFsgLW4gIiR7cmVs
-X2Rpcm5hbWV9IiBdOyB0aGVuCisgICAgcmVsX2Rpcm5hbWU9Ii8iIiR7emZzX2FjdGl2ZV9ib290
-ZnMjKi99IiJAL2Jvb3QiCisgIGZpCiAgIHZlcnNpb249YGVjaG8gJGJhc2VuYW1lIHwgc2VkIC1l
-ICJzLF5bXjAtOV0qLSwsZyJgCiAgIGFsdF92ZXJzaW9uPWBlY2hvICR2ZXJzaW9uIHwgc2VkIC1l
-ICJzLFwub2xkJCwsZyJgCiAgIGxpbnV4X3Jvb3RfZGV2aWNlX3RoaXN2ZXJzaW9uPSIke0xJTlVY
-X1JPT1RfREVWSUNFfSIKQEAgLTIzOCwxMiArMjY1LDU2IEBAIHdoaWxlIFsgIngkbGlzdCIgIT0g
-IngiIF0gOyBkbwogICAgIGlzX3RvcF9sZXZlbD1mYWxzZQogICBmaQogCi0gIGxpbnV4X2VudHJ5
-ICIke09TfSIgIiR7dmVyc2lvbn0iIGFkdmFuY2VkIFwKLSAgICAgICAgICAgICAgIiR7R1JVQl9D
-TURMSU5FX0xJTlVYfSAke0dSVUJfQ01ETElORV9MSU5VWF9ERUZBVUxUfSIKLSAgaWYgWyAieCR7
-R1JVQl9ESVNBQkxFX1JFQ09WRVJZfSIgIT0gInh0cnVlIiBdOyB0aGVuCi0gICAgbGludXhfZW50
-cnkgIiR7T1N9IiAiJHt2ZXJzaW9ufSIgcmVjb3ZlcnkgXAotICAgICAgICAgICAgICAgICJzaW5n
-bGUgJHtHUlVCX0NNRExJTkVfTElOVVh9IgotICBmaQorICBmb3IgbWVudV9lbnRyaWVzX2dyb3Vw
-IGluIGRlZmF1bHQgJHt6ZnNfYmVfbGlzdH07IGRvCisgICAgZm91bmRfZW50cnk9IjAiCisgICAg
-aWYgWyAiJHttZW51X2VudHJpZXNfZ3JvdXB9IiA9ICJkZWZhdWx0IiBdOyB0aGVuCisgICAgICBm
-b3VuZF9lbnRyeT0iMSIKKyAgICAgIG9zX3RpdGxlPSIke09TfSIKKyAgICBlbHNlCisgICAgICBm
-b3VuZF96ZnNfYmU9IjAiCisgICAgICB6ZnNfYmVfbmFtZT0ke21lbnVfZW50cmllc19ncm91cH0K
-KyAgICAgICMgSWYgL2Jvb3QgaXMgbm90IGluIFpGUy4KKyAgICAgIGlmIFsgLXogIiR7cmVsX2Rp
-cm5hbWV9IiBdOyB0aGVuCisgICAgICAgIGZvdW5kX3pmc19iZT0iMSIKKyAgICAgIGVsc2UKKyAg
-ICAgICAgb2xkX3BhdGg9IiRQQVRIIgorICAgICAgICBQQVRIPSIkUEFUSDovc2JpbjovdXNyL3Ni
-aW4iCisgICAgICAgIHpmc19iZV9tb3VudGVkPSJgemZzIGxpc3QgLUggLW8gbW91bnRlZCAke3pm
-c19iZV9uYW1lfWAiCisgICAgICAgIGlmIFsgIiR7emZzX2JlX21vdW50ZWR9IiA9ICJ5ZXMiIF07
-IHRoZW4KKyAgICAgICAgICBaRlNNTlQ9YG1vdW50IHwgZ3JlcCAtbSAxICJeJHt6ZnNfYmVfbmFt
-ZX0gIiB8IGN1dCAtZCcgJyAtZjMpYAorICAgICAgICBlbHNlCisgICAgICAgICAgWkZTTU5UPWBt
-a3RlbXAgLWQgIi90bXAvJChlY2hvICR7emZzX2JlX25hbWV9IHwgc2VkICdzXi9eLV5nJykuWFhY
-IiB8fCB0cnVlYAorICAgICAgICAgIHpmcyBzZXQgbW91bnRwb2ludD1sZWdhY3kgJHt6ZnNfYmVf
-bmFtZX0gfHwgdHJ1ZQorICAgICAgICAgIG1vdW50IC10IHpmcyAtbyBybyAke3pmc19iZV9uYW1l
-fSAke1pGU01OVH0gfHwgdHJ1ZQorICAgICAgICBmaQorICAgICAgICBpZiBbIC1uICIke1pGU01O
-VH0iIF0gJiYgWyAtZiAiJHtaRlNNTlR9L2Jvb3Qvdm1saW51ei0ke3ZlcnNpb259IiBdOyB0aGVu
-CisgICAgICAgICAgZm91bmRfemZzX2JlPSIxIgorICAgICAgICAgIHJlbF9kaXJuYW1lPSIvIiIk
-e3pmc19iZV9uYW1lIyovfSIiQC9ib290IgorICAgICAgICBmaQorICAgICAgICBpZiBbICIke3pm
-c19iZV9tb3VudGVkfSIgIT0gInllcyIgXTsgdGhlbgorICAgICAgICAgIHVtb3VudCAke1pGU01O
-VH0gJiYgcm0gLXJmICR7WkZTTU5UfSB8fCB0cnVlCisgICAgICAgICAgemZzIHNldCBtb3VudHBv
-aW50PS8gJHt6ZnNfYmVfbmFtZX0gfHwgdHJ1ZQorICAgICAgICBmaQorICAgICAgICBQQVRIPSIk
-b2xkX3BhdGgiCisgICAgICBmaQorCisgICAgICBpZiBbICIke2ZvdW5kX3pmc19iZX0iID0gMSBd
-OyB0aGVuCisgICAgICAgIGZvdW5kX2VudHJ5PSIxIgorICAgICAgICBvc190aXRsZT0iJHtPU30g
-KCR7emZzX2JlX25hbWUjIyovfSBCRSkiCisgICAgICAgIGdldHRleHRfcHJpbnRmICJGb3VuZCBa
-RlMgYm9vdCBlbnZpcm9ubWVudDogKCVzIEJFKSAlc1xuIiAiJHt6ZnNfYmVfbmFtZSMjKi99IiAi
-JGxpbnV4IiA+JjIKKyAgICAgICAgbGludXhfcm9vdF9kZXZpY2VfdGhpc3ZlcnNpb249IlpGUz0k
-e3pmc19iZV9uYW1lfSIKKyAgICAgIGZpCisgICAgZmkKKworICAgIGlmIFsgIiR7Zm91bmRfZW50
-cnl9IiA9IDEgXTsgdGhlbgorICAgICAgbGludXhfZW50cnkgIiR7b3NfdGl0bGV9IiAiJHt2ZXJz
-aW9ufSIgYWR2YW5jZWQgXAorICAgICAgICAgICAgICAgICAgIiR7R1JVQl9DTURMSU5FX0xJTlVY
-fSAke0dSVUJfQ01ETElORV9MSU5VWF9ERUZBVUxUfSIKKyAgICAgIGlmIFsgIngke0dSVUJfRElT
-QUJMRV9SRUNPVkVSWX0iICE9ICJ4dHJ1ZSIgXTsgdGhlbgorICAgICAgICBsaW51eF9lbnRyeSAi
-JHtvc190aXRsZX0iICIke3ZlcnNpb259IiByZWNvdmVyeSBcCisgICAgICAgICAgICAgICAgICAg
-ICJzaW5nbGUgJHtHUlVCX0NNRExJTkVfTElOVVh9IgorICAgICAgZmkKKyAgICBmaQorICBkb25l
-CiAKICAgbGlzdD1gZWNobyAkbGlzdCB8IHRyICcgJyAnXG4nIHwgZmdyZXAgLXZ4ICIkbGludXgi
-IHwgdHIgJ1xuJyAnICdgCiBkb25lCg==
---94eb2c1cddfcdddd87055937cba4--
+--001a113cf1f65cf66c055937ed76--
 
