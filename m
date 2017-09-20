@@ -1,38 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dszEZ-0000QO-Nn
-	for mharc-grub-devel@gnu.org; Fri, 15 Sep 2017 18:37:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42569)
+	id 1duf4V-0005JZ-Mm
+	for mharc-grub-devel@gnu.org; Wed, 20 Sep 2017 09:29:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38206)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <david.e.box@linux.intel.com>) id 1dszEW-0000OQ-En
-	for grub-devel@gnu.org; Fri, 15 Sep 2017 18:37:13 -0400
+	(envelope-from <inisider@gmail.com>) id 1duf4T-0005HF-45
+	for grub-devel@gnu.org; Wed, 20 Sep 2017 09:29:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <david.e.box@linux.intel.com>) id 1dszES-0006sr-I8
-	for grub-devel@gnu.org; Fri, 15 Sep 2017 18:37:12 -0400
-Received: from mga01.intel.com ([192.55.52.88]:21143)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <david.e.box@linux.intel.com>)
-	id 1dszES-0006sQ-AL
-	for grub-devel@gnu.org; Fri, 15 Sep 2017 18:37:08 -0400
-Received: from orsmga002.jf.intel.com ([10.7.209.21])
-	by fmsmga101.fm.intel.com with ESMTP/TLS/DHE-RSA-AES256-GCM-SHA384;
-	15 Sep 2017 15:37:06 -0700
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="5.42,399,1500966000"; d="scan'208";a="135895746"
-Received: from linux.intel.com ([10.54.29.200])
-	by orsmga002.jf.intel.com with ESMTP; 15 Sep 2017 15:37:06 -0700
-Received: from debox1-dev.jf.intel.com (debox1-dev.jf.intel.com [10.54.75.155])
-	by linux.intel.com (Postfix) with ESMTP id 003FB580392
-	for <grub-devel@gnu.org>; Fri, 15 Sep 2017 15:37:05 -0700 (PDT)
-From: "David E. Box" <david.e.box@linux.intel.com>
+	(envelope-from <inisider@gmail.com>) id 1duf4S-0005sR-F9
+	for grub-devel@gnu.org; Wed, 20 Sep 2017 09:29:45 -0400
+Received: from mail-io0-x232.google.com ([2607:f8b0:4001:c06::232]:46063)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <inisider@gmail.com>) id 1duf4S-0005pK-Be
+	for grub-devel@gnu.org; Wed, 20 Sep 2017 09:29:44 -0400
+Received: by mail-io0-x232.google.com with SMTP id g32so4091041ioj.2
+	for <grub-devel@gnu.org>; Wed, 20 Sep 2017 06:29:41 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=01bwcRhTJz5g6k1SAmUaoIMkHofC6ONgPeAc2Ol1Ctc=;
+	b=bWRxhAwk9vwqD0MPuxAduQkmM9qAIXj/BXTAP2cFd1RYkQ00/PVjliggjE+9aZX9YN
+	Ho3fMe8ZqGKxhi95o/WcNwCA1RfflAmKLOW9UO1r+96KJUzzm+0ZLVw4O/PD68FiI7z5
+	Y7pd33Oy1ACVjji1VnuvFaysJbl/bgybSDVoMWso6pRxUZv6HrBPlSPEFeqVlSmVF9Ax
+	LwCt7XsPBV0hTsmwhkdTyOKfvwAIe9Vt+iYc4DL/HfsQRx3nHYRdqbZoZ3tBNmT8uXml
+	soHpAPAnjhiimRlIYmCjAmUyzfs8cZpImBLAGYqiWQHDJUxw7lYhY/Zf2iSJEIl+EsL5
+	s9jQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=01bwcRhTJz5g6k1SAmUaoIMkHofC6ONgPeAc2Ol1Ctc=;
+	b=JdCqaqgntM6777LJXrBcTMvLVpoyn9imThnhk4uZjYlQU9TT5JgmDrEi/k5nHE/PVx
+	gWQxaEdGMFV9hNN+NEYC0h8kqB0TfqjPCvn0CTzEb1Y8AKPXEx/yDYxavqnsFetHeznZ
+	fKbnWID3qyOq3tmLjY6g5nr6STI3z0m462Us0J88Q9RsQarNm09iRF7AL4Uh9nMbva5J
+	vHwyr2oTeFFmDGBryyBqwT+bmCMqWMXqnce8SFDRG9l0M+dsk9WZMPxN2rpRSRnTvdD/
+	mvpqEI47BGqG2od1WsELPc+CGAK0Ous3zhVXGIvBsFs2LjACTgHOMcelaAnP8C8+NPWw
+	KEmQ==
+X-Gm-Message-State: AHPjjUi3o+fEvLESvCkXkv1G0AZeNVx6QMHJF43TqBcDOn0L0NjcKiXk
+	Ga8tYTGg+bMpK+/i6YFrYpSP7n9WQyS0FgSWxCbMDUn+
+X-Google-Smtp-Source: AOwi7QCs8+CO8Xrs6tYkNY7NlGaT1DpNMb8RGoNBCjsAnog1fLQSbOSZcELoUVrW7ZF9K/NYM53TO9xPxRmCWYWcR6E=
+X-Received: by 10.107.139.215 with SMTP id n206mr6891899iod.155.1505910065474; 
+	Wed, 20 Sep 2017 05:21:05 -0700 (PDT)
+MIME-Version: 1.0
+From: Oleksii Kurochko <inisider@gmail.com>
+Date: Wed, 20 Sep 2017 12:20:54 +0000
+Message-ID: <CAFgOghK3qPz0O4ijAKcXRVci+_GekzZrrPpwfBY-NF+VFw2CMQ@mail.gmail.com>
+Subject: Boot 2 Linux simultineously
 To: grub-devel@gnu.org
-Subject: [PATCH v2] tsc: Change default tsc calibration method to pmtimer on
-	EFI systems
-Date: Fri, 15 Sep 2017 15:37:05 -0700
-Message-Id: <20170915223705.20758-1-david.e.box@linux.intel.com>
-X-Mailer: git-send-email 2.13.5
+Content-Type: multipart/alternative; boundary="94eb2c0550828432a405599e020c"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 192.55.52.88
+X-Received-From: 2607:f8b0:4001:c06::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -44,37 +59,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Sep 2017 22:37:13 -0000
+X-List-Received-Date: Wed, 20 Sep 2017 13:29:46 -0000
 
-On efi systems, make pmtimer based tsc calibration the default over the
-pit. This prevents Grub from hanging on Intel SoC systems that power gate
-the pit.
+--94eb2c0550828432a405599e020c
+Content-Type: text/plain; charset="UTF-8"
 
-Signed-off-by: David E. Box <david.e.box@linux.intel.com>
----
-ChangeLog:
+Hello.
 
-v2: Make pmtimer the default. Keep the rest in the original order.
+I want to boot on each processor ( 2 CPUs ) Linux kernel.
 
-v1: Make efi timer the default followed by the pmtimer.
+By fast looking on it I did not see any SMP patches.
+Is it some SMP support in the GRUB?
 
- grub-core/kern/i386/tsc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+With best regards,
+ inisider
 
-diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
-index 2e85289d8..5b9da7c86 100644
---- a/grub-core/kern/i386/tsc.c
-+++ b/grub-core/kern/i386/tsc.c
-@@ -68,7 +68,7 @@ grub_tsc_init (void)
- #ifdef GRUB_MACHINE_XEN
-   (void) (grub_tsc_calibrate_from_xen () || calibrate_tsc_hardcode());
- #elif defined (GRUB_MACHINE_EFI)
--  (void) (grub_tsc_calibrate_from_pit () || grub_tsc_calibrate_from_pmtimer () || grub_tsc_calibrate_from_efi() || calibrate_tsc_hardcode());
-+  (void) (grub_tsc_calibrate_from_pmtimer () || grub_tsc_calibrate_from_pit () || grub_tsc_calibrate_from_efi() || calibrate_tsc_hardcode());
- #elif defined (GRUB_MACHINE_COREBOOT)
-   (void) (grub_tsc_calibrate_from_pmtimer () || grub_tsc_calibrate_from_pit () || calibrate_tsc_hardcode());
- #else
--- 
-2.13.5
+--94eb2c0550828432a405599e020c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+<div dir=3D"ltr"><div><div><div><div><div>Hello.<br><br></div>I want to boo=
+t on each processor ( 2 CPUs ) Linux kernel.<br></div><div><br></div><div>B=
+y fast looking on it I did not see any SMP patches.</div>Is it some SMP sup=
+port in the GRUB?<br></div><br></div>With best regards,<br></div>=C2=A0inis=
+ider<br></div>
+
+--94eb2c0550828432a405599e020c--
 
