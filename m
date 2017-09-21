@@ -1,43 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dv4s2-00050L-B3
-	for mharc-grub-devel@gnu.org; Thu, 21 Sep 2017 13:02:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39160)
+	id 1dv7jn-0007jC-Lj
+	for mharc-grub-devel@gnu.org; Thu, 21 Sep 2017 16:06:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37893)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1dv4ru-0004ru-K7
-	for grub-devel@gnu.org; Thu, 21 Sep 2017 13:02:36 -0400
+	(envelope-from <dkg@fifthhorseman.net>) id 1dv7jm-0007i5-1u
+	for grub-devel@gnu.org; Thu, 21 Sep 2017 16:06:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1dv4rq-0001XW-K0
-	for grub-devel@gnu.org; Thu, 21 Sep 2017 13:02:30 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:58475)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <lsorense@csclub.uwaterloo.ca>)
-	id 1dv4rq-0001Wv-EM
-	for grub-devel@gnu.org; Thu, 21 Sep 2017 13:02:26 -0400
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id 50805C1578; Thu, 21 Sep 2017 13:02:24 -0400 (EDT)
-Date: Thu, 21 Sep 2017 13:02:24 -0400
+	(envelope-from <dkg@fifthhorseman.net>) id 1dv7ji-0005ob-9c
+	for grub-devel@gnu.org; Thu, 21 Sep 2017 16:06:18 -0400
+Received: from che.mayfirst.org ([162.247.75.118]:50055)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <dkg@fifthhorseman.net>) id 1dv7ji-0005nz-5p
+	for grub-devel@gnu.org; Thu, 21 Sep 2017 16:06:14 -0400
+Received: from fifthhorseman.net (unknown [38.109.115.130])
+	by che.mayfirst.org (Postfix) with ESMTPSA id 00BEEF99D;
+	Thu, 21 Sep 2017 16:06:11 -0400 (EDT)
+Received: by fifthhorseman.net (Postfix, from userid 1000)
+	id 93BBF2073E; Thu, 21 Sep 2017 14:54:01 -0400 (EDT)
+From: Daniel Kahn Gillmor <dkg@fifthhorseman.net>
 To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: Frank Scheiner <frank.scheiner@web.de>,
-	Daniel Kahn Gillmor <dkg@fifthhorseman.net>,
-	Mathieu Malaterre <malat@debian.org>,
+Cc: Mathieu Malaterre <malat@debian.org>,
 	Milan Kupcevic <milan@physics.harvard.edu>,
-	debian-powerpc@lists.debian.org, grub-devel@gnu.org
+	664128@bugs.debian.org, debian-powerpc@lists.debian.org, grub-devel@gnu.org
 Subject: Re: debian-installer: please default to grub-ieee1275 on powerpc
 	instead of yaboot
-Message-ID: <20170921170224.2zzguz5o2ktcz4u5@csclub.uwaterloo.ca>
+In-Reply-To: <87vakc2fti.fsf@fifthhorseman.net>
 References: <0d352447-65f2-c54f-271d-25ed339f6011@physik.fu-berlin.de>
-	<28fb6bdb-b429-3cc0-de2a-150861e43ccd@web.de>
-	<20170921143237.ukfdr57u5ypxixtq@csclub.uwaterloo.ca>
-	<75c02437-dba0-8a99-e1dd-d2409fea9caa@physik.fu-berlin.de>
+	<87lgl83z7j.fsf@fifthhorseman.net>
+	<87vakc2fti.fsf@fifthhorseman.net>
+Date: Thu, 21 Sep 2017 14:54:01 -0400
+Message-ID: <87efqz3mt2.fsf@fifthhorseman.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <75c02437-dba0-8a99-e1dd-d2409fea9caa@physik.fu-berlin.de>
-User-Agent: NeoMutt/20170113 (1.7.2)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
+Content-Type: text/plain
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 129.97.134.17
+X-Received-From: 162.247.75.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -49,77 +46,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Sep 2017 17:02:36 -0000
+X-List-Received-Date: Thu, 21 Sep 2017 20:06:19 -0000
 
-On Thu, Sep 21, 2017 at 06:26:10PM +0200, John Paul Adrian Glaubitz wrote:
-> Ok, good to know. What about GPT partition tables? On ppc64el, i.e. POWER8
-> and newer, the default labels are all GPT. Any idea which is the earliest
-> POWER5+ machine which supports GPT or should we just assume MS-DOS
-> partition tabels for all POWER machines?
+On Thu 2017-09-21 12:10:17 -0400, Daniel Kahn Gillmor wrote:
+> I should mention: i currently run (and have run in the past) many
+> powerpc systems (old Mac hardware, mainly, running an OpenFirmware forth
+> shell from the mainboard), all of which i either directly installed with
+> grub (via debootstrap from debirf) or converted from yaboot to grub.
+> I've yet to find one (even a really old blue clamshell iBook with 64MiB
+> of RAM) that grub didn't work for me on in the end.  So for the machines
+> i've dealt with, the question is more about d-i integration than about
+> whether grub will work or not.
 
-I unfortunately never tried GPT on any IBM power machines and I no longer
-have access to them.
+One more note: iirc, all of these systems were using an apple-style
+partition table (parted creates this type with "mklabel mac").
 
-I found this:
-
-http://download.boulder.ibm.com/ibmdl/pub/software/server/firmware/AH-Firmware-Hist.html
-
-So it claims that on power7 the firmware upgrade in 2013 added support
-for booting from a GPT disk.  So to me that means a lot of power7 systems
-out there won't be able to (since not everyone has updated the firmware).
-It doesn't say what you have to create as a boot partition when using
-GPT though, so no idea how one would use it.  It might support FAT32
-filesystem and accessing the grub file the way UEFI systems do, and
-similar to what I think PowerMac machines do.
-
-I can't find anything to suggest any power6 or power5 system ever had
-an update to allow it.
-
-I would expect all power8 machines had GPT support from the start,
-and hence defaulting to that makes sense.
-
-> > The grub modules stay in whatever /boot is on, and the grub image
-> > generated contains enough of grub to read filesystems and is loaded
-> > by the firmware from the prep boot partition (it litterally reads that
-> > partition into ram as raw data, and executes it). 
-> 
-> Interesting. Do you know whether the mechanism is the same? My worries
-> are that users on older PowerPC hardware, especially Apple Macintosh
-> would have to go through extra lengths to get this working.
-
-On a powermac is is certainly different.  You would have an apple
-partition table instead, along with whatever else a mac requires boot wise
-(which I don't know off hand).
-
-> It seems that openSUSE for ppc and ppc64 always seems to default to
-> GRUB.
-
-Makes sense, since it is a nice boot loader.
-
-> Could someone with both 32-bit and 64-bit Macs maybe perform test
-> installations of openSUSE on their machines?
-> 
-> > http://download.opensuse.org/ports/ppc/tumbleweed/iso/
-> 
-> The latest release for 32-bit powerpc seems to be 11.1:
-> 
-> > http://mirrors.vbi.vt.edu/linux/opensuse/discontinued/distribution/11.1/iso/
-> 
-> You can also test other distributions like Fedora, for example. Latest
-> version with ppc32 support seems to be 12:
-> 
-> > https://archives.fedoraproject.org/pub/archive/fedora/linux/releases/12/Fedora/ppc/iso/
-> 
-> The more test results we have, the better. If it turns out that GRUB will
-> even work properly on 32-bit PowerPC machines, I think it would be the
-> best option to make GRUB default for "powerpc" as well.
-> 
-> Of course, we can still keep yaboot on the FTP archives. It will not
-> be a potential source of issues anymore, however.
-
-i386 offered lilo as an alternative to grub for quite a while in the
-installer.
-
--- 
-Len Sorensen
+          --dkg
 
