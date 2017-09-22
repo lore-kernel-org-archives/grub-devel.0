@@ -1,46 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dv8o9-0000gY-BF
-	for mharc-grub-devel@gnu.org; Thu, 21 Sep 2017 17:14:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33148)
+	id 1dvHUJ-00088g-5C
+	for mharc-grub-devel@gnu.org; Fri, 22 Sep 2017 02:30:59 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49291)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1dv8o7-0000gE-0v
-	for grub-devel@gnu.org; Thu, 21 Sep 2017 17:14:51 -0400
+	(envelope-from <mathieu.malaterre@gmail.com>) id 1dvHDh-0005mt-Rs
+	for grub-devel@gnu.org; Fri, 22 Sep 2017 02:13:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1dv8o5-0001jp-Ry
-	for grub-devel@gnu.org; Thu, 21 Sep 2017 17:14:51 -0400
-Received: from caffeine.csclub.uwaterloo.ca
-	([2620:101:f000:4901:c5c:0:caff:e12e]:60279)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <lsorense@csclub.uwaterloo.ca>)
-	id 1dv8o5-0001ja-NA
-	for grub-devel@gnu.org; Thu, 21 Sep 2017 17:14:49 -0400
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id E2A12C1578; Thu, 21 Sep 2017 17:14:48 -0400 (EDT)
-Date: Thu, 21 Sep 2017 17:14:48 -0400
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: Frank Scheiner <frank.scheiner@web.de>,
-	Daniel Kahn Gillmor <dkg@fifthhorseman.net>,
-	Mathieu Malaterre <malat@debian.org>,
-	Milan Kupcevic <milan@physics.harvard.edu>,
-	debian-powerpc@lists.debian.org, grub-devel@gnu.org
+	(envelope-from <mathieu.malaterre@gmail.com>) id 1dvHDg-0001MV-QL
+	for grub-devel@gnu.org; Fri, 22 Sep 2017 02:13:49 -0400
+Received: from mail-vk0-x243.google.com ([2607:f8b0:400c:c05::243]:33737)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <mathieu.malaterre@gmail.com>)
+	id 1dvHDg-0001Lv-Ma
+	for grub-devel@gnu.org; Fri, 22 Sep 2017 02:13:48 -0400
+Received: by mail-vk0-x243.google.com with SMTP id j189so38500vka.0
+	for <grub-devel@gnu.org>; Thu, 21 Sep 2017 23:13:47 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:sender:in-reply-to:references:from:date:message-id
+	:subject:to:cc;
+	bh=wgAVz0mXUJYbDUA72TYFJXRU3gCKp6XMfmikavpFJno=;
+	b=tAQyJcIUEspStlqhE/VuhNJtgaxAwz1KiqY7Cigo8ywRvIBHDuAKeJN6pBqlOVBCir
+	G8qxSKEN11wHfa+lrNm7BSUwbwg6WGhBNA2sDwIjSAzsbWEuv/Ox5FsscqSeWQkTDnVf
+	XE6H8G2aSpaaufDEOzG6zzkcL6HdPw5LtJcYWSMwu65SU4ISQpRlSf83qK0Lw1BgYc4h
+	/3Tg7JDYn13NFeQ76J71C1i0FDAmVMVKZromxovt0aJcL4evfvrKCrCI6fWbS2+W8Ulo
+	59zU4L+YFtO/tMW4BQyB5o4atPEBVXGWAjp9yCa4gfXV0wP4Fug8e9qyORJN32/lBeQD
+	PP5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:sender:in-reply-to:references:from
+	:date:message-id:subject:to:cc;
+	bh=wgAVz0mXUJYbDUA72TYFJXRU3gCKp6XMfmikavpFJno=;
+	b=Ne4NlD/I7/Fcnhzt+gPJ+Cd2O3yaDbyXk3adV3WoDF97Jjqxh5is9KIaLAXr0KYCTf
+	KsOPhwy6gIHzcoOeY4YnP8+g8bTd2IZUmew9DxO4J1pNiQ9t4Uuxio73O7FFZ6N3aD6d
+	Hn+I8QN+3Zph9uPn6FVzTE0YTRk13JJYW3ucRzrT9+gyMEJPkTDne7Wg+NaxXVwoXMq+
+	z5xlXv+meQaR2zgcKt5RkWa/FYWjvOpq01Y4m/CNSU2fbJAz06YXRQjgpn7t/rTj60eg
+	bS/4Mz+qezRMPA3v22wsiRe3Kq8IegM189/unW2TuLMxATYzlMDXsz8pvdom/pitGufp
+	SasA==
+X-Gm-Message-State: AHPjjUi3RF6wRJ3QuyGv73c+0dNiumMI7+1YNLFOMqgxeRIWO/hG8eYF
+	9mjDlJAcoK0mA21iygC8OnI7X+9ToqsI+0Lzp7M=
+X-Google-Smtp-Source: AOwi7QCjOFJuw/o7kAd6avDqx2sgtalajS7Q/vnr1WpJwi4qbvEIChq1Cv9vsJTTqGC6OqWT6H8sfpso95miEfuVsCc=
+X-Received: by 10.31.21.131 with SMTP id 125mr3972744vkv.97.1506060826491;
+	Thu, 21 Sep 2017 23:13:46 -0700 (PDT)
+MIME-Version: 1.0
+Sender: mathieu.malaterre@gmail.com
+Received: by 10.176.95.81 with HTTP; Thu, 21 Sep 2017 23:13:25 -0700 (PDT)
+In-Reply-To: <0d352447-65f2-c54f-271d-25ed339f6011@physik.fu-berlin.de>
+References: <0d352447-65f2-c54f-271d-25ed339f6011@physik.fu-berlin.de>
+From: Mathieu Malaterre <malat@debian.org>
+Date: Fri, 22 Sep 2017 08:13:25 +0200
+X-Google-Sender-Auth: ILxjm3efIggKTg39PeiuPK1ZAG8
+Message-ID: <CA+7wUszCOQGHHrhOvKi58sWe36apOYdPxG_GqcGzj1gzRrcDSQ@mail.gmail.com>
 Subject: Re: debian-installer: please default to grub-ieee1275 on powerpc
 	instead of yaboot
-Message-ID: <20170921211448.e4m7txg4ye2c4g5t@csclub.uwaterloo.ca>
-References: <0d352447-65f2-c54f-271d-25ed339f6011@physik.fu-berlin.de>
-	<28fb6bdb-b429-3cc0-de2a-150861e43ccd@web.de>
-	<20170921143237.ukfdr57u5ypxixtq@csclub.uwaterloo.ca>
-	<75c02437-dba0-8a99-e1dd-d2409fea9caa@physik.fu-berlin.de>
-	<20170921170224.2zzguz5o2ktcz4u5@csclub.uwaterloo.ca>
-	<462ce670-a0df-279d-5db1-eee75feca2da@physik.fu-berlin.de>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <462ce670-a0df-279d-5db1-eee75feca2da@physik.fu-berlin.de>
-User-Agent: NeoMutt/20170113 (1.7.2)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: Daniel Kahn Gillmor <dkg@fifthhorseman.net>,
+	Milan Kupcevic <milan@physics.harvard.edu>, 664128@bugs.debian.org,
+	PowerPC List Debian <debian-powerpc@lists.debian.org>, grub-devel@gnu.org
+Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2620:101:f000:4901:c5c:0:caff:e12e
+X-Received-From: 2607:f8b0:400c:c05::243
+X-Mailman-Approved-At: Fri, 22 Sep 2017 02:30:57 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -52,54 +72,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Sep 2017 21:14:52 -0000
+X-List-Received-Date: Fri, 22 Sep 2017 06:13:51 -0000
 
-On Thu, Sep 21, 2017 at 10:37:43PM +0200, John Paul Adrian Glaubitz wrote:
-> I have one POWER7 machine that has been provided to me by IBM for testing
-> purposes and to host one of our buildds. I have performed a test installation
-> of openSUSE Tumbleweed on it.
-> 
-> Here's the partitioning scheme that is being used:
-> 
-> (parted) p
-> Model: Virtio Block Device (virtblk)
-> Disk /dev/vda: 42.9GB
-> Sector size (logical/physical): 512B/512B
-> Partition Table: msdos
-> Disk Flags:
-> 
-> Number  Start   End     Size    Type     File system     Flags
->  1      1049kB  2097kB  1049kB  primary                  boot, prep, type=41
->  2      2097kB  2163MB  2161MB  primary  linux-swap(v1)  type=82
->  3      2163MB  18.9GB  16.7GB  primary  btrfs           type=83
->  4      18.9GB  42.9GB  24.0GB  primary  xfs             type=83
-> 
-> (parted)
-> 
-> Interestingly, /boot is part of the btrfs filesystem:
-> 
-> linux-mfl2:~ # mount | grep boot
-> /dev/vda3 on /boot/grub2/powerpc-ieee1275 type btrfs (rw,relatime,space_cache,subvolid=261,subvol=/@/boot/grub2/powerpc-ieee1275)
-> linux-mfl2:~ #
+Hi Adrian,
 
-Well as long as grub can read that, then no problem.  So as long as
-grub-install is including btrfs support in the grub image placed in the
-prep boot partition, then /boot can be on btrfs.  That is almost certainly
-the case.
+On Thu, Sep 21, 2017 at 2:21 PM, John Paul Adrian Glaubitz
+<glaubitz@physik.fu-berlin.de> wrote:
+> Hi!
+>
+> I would help with this transition to use GRUB on powerpc as well
+> as on ppc64 which we are now providing unofficial installation
+> for in Debian Ports [1].
 
-> Ok, so I guess we can basically rule out GPT for the default label even
-> on POWER systems. I would therefore then vote for using MS-DOS partition
-> tables on POWER systems, i.e. what is already used now.
+Missing link '1'.
 
-For powerpc/ppc64 I would agree.  For ppc64el GPT should be fine, and
-I believe someone said that is in fact what they have done since it is
-power8+ only.
+> I do have commit access to debian-installer and its components
+> as well as access to an IBM POWER7 instance which can be used
+> to test both powerpc as well as ppc64 installation images.
+>
+> I would like to get rid of yaboot because it is no longer maintained
+> upstream and switching to GRUB also helps reduce the maintenance
+> burden in debian-installer.
+>
+> What we need are people who are willing to extensively test d-i
+> images with GRUB on powerpc and ppc64 and report back. Also, I'm
+> not yet sure whether I have understood how exactly GRUB is properly
+> configured and used on powerpc and ppc64.
 
-> So, MS-DOS partition tables will not work at all on a Mac, correct?
+Sure ! I still have a PowerMac G4 & Mac Mini to test. Both work
+booting d-i from a USB key.
 
-Not as far as I know.  And given the apple partition table is better
-anyhow, why would you want to?
-
--- 
-Len Sorensen
+Thanks for your work
+-M
 
