@@ -1,59 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dvdm0-0000tB-9p
-	for mharc-grub-devel@gnu.org; Sat, 23 Sep 2017 02:18:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43321)
+	id 1dvjVZ-0005IR-7g
+	for mharc-grub-devel@gnu.org; Sat, 23 Sep 2017 08:26:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39548)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1dvdly-0000t3-NN
-	for grub-devel@gnu.org; Sat, 23 Sep 2017 02:18:43 -0400
+	(envelope-from <frank.scheiner@web.de>) id 1dvjVW-0005I9-Af
+	for grub-devel@gnu.org; Sat, 23 Sep 2017 08:26:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1dvdlv-0005I0-Ik
-	for grub-devel@gnu.org; Sat, 23 Sep 2017 02:18:42 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:58292)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1dvdlv-0005HV-BU
-	for grub-devel@gnu.org; Sat, 23 Sep 2017 02:18:39 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1dvdlr-002viG-Pn>; Sat, 23 Sep 2017 08:18:35 +0200
-Received: from p57a9bbac.dip0.t-ipconnect.de ([87.169.187.172]
-	helo=[192.168.178.65]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1dvdlr-002t9R-ID>; Sat, 23 Sep 2017 08:18:35 +0200
+	(envelope-from <frank.scheiner@web.de>) id 1dvjVS-0007A7-8I
+	for grub-devel@gnu.org; Sat, 23 Sep 2017 08:26:06 -0400
+Received: from mout.web.de ([217.72.192.78]:64746)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <frank.scheiner@web.de>)
+	id 1dvjVR-00077h-Kw
+	for grub-devel@gnu.org; Sat, 23 Sep 2017 08:26:01 -0400
+Received: from [172.16.1.1] ([94.216.164.72]) by smtp.web.de (mrweb101
+	[213.165.67.124]) with ESMTPSA (Nemesis) id 0M1X0v-1d7UOM2XUH-00tWsm;
+	Sat, 23 Sep 2017 14:25:35 +0200
 Subject: Re: debian-installer: please default to grub-ieee1275 on powerpc
 	instead of yaboot
-To: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
-Cc: Frank Scheiner <frank.scheiner@web.de>,
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>,
 	Daniel Kahn Gillmor <dkg@fifthhorseman.net>,
 	Mathieu Malaterre <malat@debian.org>,
 	Milan Kupcevic <milan@physics.harvard.edu>,
-	debian-powerpc@lists.debian.org, grub-devel@gnu.org
+	debian-powerpc@lists.debian.org, grub-devel@gnu.org, matorola@gmail.com
 References: <0d352447-65f2-c54f-271d-25ed339f6011@physik.fu-berlin.de>
 	<28fb6bdb-b429-3cc0-de2a-150861e43ccd@web.de>
 	<20170921143237.ukfdr57u5ypxixtq@csclub.uwaterloo.ca>
 	<75c02437-dba0-8a99-e1dd-d2409fea9caa@physik.fu-berlin.de>
 	<20170921170224.2zzguz5o2ktcz4u5@csclub.uwaterloo.ca>
 	<462ce670-a0df-279d-5db1-eee75feca2da@physik.fu-berlin.de>
-	<20170921211448.e4m7txg4ye2c4g5t@csclub.uwaterloo.ca>
-	<a0ea63ba-fd01-ae27-e610-898e57324d07@physik.fu-berlin.de>
-	<20170922184146.ytyjcqohy43p7w3f@csclub.uwaterloo.ca>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <5b45f0cd-3cce-afba-90ee-5190941814a3@physik.fu-berlin.de>
-Date: Sat, 23 Sep 2017 08:18:35 +0200
+From: Frank Scheiner <frank.scheiner@web.de>
+Message-ID: <d83c7c80-8936-f512-eaed-aed9f74fbb2b@web.de>
+Date: Sat, 23 Sep 2017 14:25:32 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.3.0
 MIME-Version: 1.0
-In-Reply-To: <20170922184146.ytyjcqohy43p7w3f@csclub.uwaterloo.ca>
-Content-Type: text/plain; charset=utf-8
+In-Reply-To: <462ce670-a0df-279d-5db1-eee75feca2da@physik.fu-berlin.de>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-X-Originating-IP: 87.169.187.172
+X-Provags-ID: V03:K0:lDTf25z9Rk06QDNSwaDtpIjqsiKww1RknlxjT90LZsPp9/Nj+iD
+	MxiqtTFxyouDfEM+WWI9wXYQGEDjCv53942dvIpu3Mk3m+OW2HaiHNFu3igAXwoqI2j+qMv
+	o9NQ7fUhYrBdMRK9uamAoDoNrJCD2fDkVmp3Ha3DsIzTrHv5ROKEXDGefLeti1WzvN1zENr
+	NZ2cOYIVZ/0lG30oCczQQ==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:e1sovZiSTco=:2m6cW2XbFoywp2j/QhlADZ
+	9IOmjY6a817mx8xErH6cMsCiP1P37qo+ebGdoY5fj5LL3Xj6g9+UWERC/h1Gde6BX5C3idhtn
+	GV4eKZDWDtoBok9w6HqB6g5Uuju55i6jjsM0tShQ2z2A2VlUQqZnZx73ad/90OdksvIU/zpJi
+	Q2LFrIQ31qMIdTjBG597euBWDT4+fsFVOQuIT6zf4+ZqKQbHj1fAvJQwsn33gKmxoUIQXPAMn
+	59Bwy/8ON82aVdrCEPxuYt0bgQjmPw0vvi+S86HFpMJwgh42fqUOK+hOZIJBi6K23pDr+Hfoz
+	4CBO26lEcw5HvuYU7uG61VCLWqx4yIbPw56js5M4j9NGff4YJNCms/0/uiJ1FuQkNJwp6kQ74
+	y+7lOq9+D+Qvsuh3ppcA0EoDW+70IhZDoXU4EH3lfZP6wM8UR0YpDCqBnRD2qg3Ldggee6yrl
+	QkRU+zRbA5Dst0Q0A09+IthdjzVzQ0l95J33f/ig3TcC7/EadhEprC1f7JYEK3dHPBgwzFBHN
+	Re/FfY/zuuSMIUVVoeBAonJdbmAb8Q51cHp20mfqNQzvPwfCOxEgkReTwdVeWbWOOw4Tmh9h8
+	KVciesB1dUX03L81upIaNs1+Ln1/HhTi8g700RO1qV/91wm7ZT1n+rgODeYf/qdzbCzy6RGzg
+	+ah9qe8wN7htFB7TXhLyX//9BJRBoyb0VOULTWPvhn1/BKQnrs+8z79hcBZjS2CofDmZ3qhgv
+	67WTVKJpUFnAd+5hVB+vHgDX3kDToJpvX3KWEat6oIdppq2QX2aA8mBVoma11ODLtr9pjNfrE
+	k+Vu8f3PaM/VqtPlObdtIgZR59L1ceol50BzFazflu8mGM63SM=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 130.133.4.66
+X-Received-From: 217.72.192.78
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,36 +71,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Sep 2017 06:18:43 -0000
+X-List-Received-Date: Sat, 23 Sep 2017 12:26:07 -0000
 
-On 09/22/2017 08:41 PM, Lennart Sorensen wrote:
-> On Fri, Sep 22, 2017 at 11:49:38AM +0200, John Paul Adrian Glaubitz wrote:
->> I was just wondering whether it makes sense for GRUB to use MS-DOS partition
->> on a Mac, thinking it may be better than Mac partition tables, I was
->> basically just thinking aloud. If it's not necessary for GRUB to work
->> properly, then we can stick with the current partition scheme, of course.
+On 09/21/2017 10:37 PM, John Paul Adrian Glaubitz wrote:
+> [...]
+> I have one POWER7 machine that has been provided to me by IBM for testing
+> purposes and to host one of our buildds. I have performed a test installation
+> of openSUSE Tumbleweed on it.
 > 
-> Well it doesn't sound better, and would certainly be unfriendly do dual
-> booting with MacOS.
-
-As I said, I was thinking aloud, that's all.
-
->> FWIW, I made this change [1] to partman-partitioning now which will result
->> to debian-installer using the same disk labels on ppc64 for the various
->> sub-architectures as on powerpc. There are, of course, no 64-Bit OldWorld
->> Macs, Cell CPUs and so on, but I guess my change is more elegant than duplicating
->> the case statement for ppc64 and removing all the unsupported subarchitectures.
+> Here's the partitioning scheme that is being used:
 > 
-> I would have thought the firmware on the mac would insist on an apple
-> partition table to boot.
+> (parted) p
+> Model: Virtio Block Device (virtblk)
+> Disk /dev/vda: 42.9GB
+> Sector size (logical/physical): 512B/512B
+> Partition Table: msdos
+> Disk Flags:
+> 
+> Number  Start   End     Size    Type     File system     Flags
+>   1      1049kB  2097kB  1049kB  primary                  boot, prep, type=41
+>   2      2097kB  2163MB  2161MB  primary  linux-swap(v1)  type=82
+>   3      2163MB  18.9GB  16.7GB  primary  btrfs           type=83
+>   4      18.9GB  42.9GB  24.0GB  primary  xfs             type=83
+> 
+> (parted)
+> 
+> Interestingly, /boot is part of the btrfs filesystem:
+> 
+> linux-mfl2:~ # mount | grep boot
+> /dev/vda3 on /boot/grub2/powerpc-ieee1275 type btrfs (rw,relatime,space_cache,subvolid=261,subvol=/@/boot/grub2/powerpc-ieee1275)
+> linux-mfl2:~ #
 
-And I already made the change above to use Mac partitions on Apple hardware.
+Do we have information about how it looks (e.g. is it Grub by default 
+and then, where is it installed?) for a POWER8 machine with Debian 
+Stretch (ppc64le) installed from an installer image?
 
-Adrian
+If also working for ppc64 and powerpc architecture machines that way it 
+could be straight-forward to use the same method (with respective 
+partitioning schemes for Apple and IBM machines) there, too.
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+****
+
+I'm currently updating my Xserve G4 from Wheezy over Jessie to Sid. From 
+where I will install Grub. I thought it would be useful to first check 
+if what I described in [1] for ppc64 will also work for powerpc with the 
+"latest" Grub.
+
+[1]: https://lists.debian.org/debian-powerpc/2017/09/msg00034.html
 
