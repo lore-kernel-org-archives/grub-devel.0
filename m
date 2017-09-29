@@ -1,51 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dxyw4-0003lc-QC
-	for mharc-grub-devel@gnu.org; Fri, 29 Sep 2017 13:18:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53852)
+	id 1dy1kY-0003cd-29
+	for mharc-grub-devel@gnu.org; Fri, 29 Sep 2017 16:19:06 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54113)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1dxyw2-0003iz-2Z
-	for grub-devel@gnu.org; Fri, 29 Sep 2017 13:18:46 -0400
+	(envelope-from <prvs=438b3a663=roger.pau@citrix.com>)
+	id 1dxx9x-0008C7-EH
+	for grub-devel@gnu.org; Fri, 29 Sep 2017 11:25:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1dxyvw-000511-Vk
-	for grub-devel@gnu.org; Fri, 29 Sep 2017 13:18:46 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:35003)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1dxyvw-0004x0-Q9
-	for grub-devel@gnu.org; Fri, 29 Sep 2017 13:18:40 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1dxyvr-003J6r-Fe>; Fri, 29 Sep 2017 19:18:35 +0200
-Received: from p57a9bbac.dip0.t-ipconnect.de ([87.169.187.172]
-	helo=[192.168.178.65]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1dxyvr-000j5b-8I>; Fri, 29 Sep 2017 19:18:35 +0200
-Subject: Re: State of the SPARC patches for GRUB
-To: Daniel Kiper <daniel.kiper@oracle.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	debian-sparc <debian-sparc@lists.debian.org>
-References: <86437299-ef04-916e-01f6-9e95299768ca@physik.fu-berlin.de>
-	<20170928204631.GA7201@router-fw-old.local.net-space.pl>
-	<D6591904-4F85-44DA-A423-D4F7F97DB3B3@oracle.com>
-	<20170929170601.GK733@olila.local.net-space.pl>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <c0f8a804-4d00-c7c4-6d87-d685907abe5f@physik.fu-berlin.de>
-Date: Fri, 29 Sep 2017 19:18:35 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.3.0
+	(envelope-from <prvs=438b3a663=roger.pau@citrix.com>)
+	id 1dxx9u-0000IQ-CP
+	for grub-devel@gnu.org; Fri, 29 Sep 2017 11:25:01 -0400
+Received: from smtp.eu.citrix.com ([185.25.65.24]:15738)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_ARCFOUR_SHA1:16) (Exim 4.71)
+	(envelope-from <prvs=438b3a663=roger.pau@citrix.com>)
+	id 1dxx9u-0000HP-3A
+	for grub-devel@gnu.org; Fri, 29 Sep 2017 11:24:58 -0400
+X-IronPort-AV: E=Sophos;i="5.42,453,1500940800"; d="scan'208";a="53724040"
+Date: Fri, 29 Sep 2017 16:24:39 +0100
+From: Roger Pau =?iso-8859-1?Q?Monn=E9?= <roger.pau@citrix.com>
+To: Juergen Gross <jgross@suse.com>
+CC: The development of GNU GRUB <grub-devel@gnu.org>, xen-devel
+	<xen-devel@lists.xenproject.org>, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [Xen-devel] Xen PVH support in grub2
+Message-ID: <20170929152439.iibhzqtwfmqi4yx2@dhcp-3-128.uk.xensource.com>
+References: <11dda1ae-5b70-41fe-a592-39750a74e5d7@suse.com>
 MIME-Version: 1.0
-In-Reply-To: <20170929170601.GK733@olila.local.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 87.169.187.172
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 130.133.4.66
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <11dda1ae-5b70-41fe-a592-39750a74e5d7@suse.com>
+User-Agent: NeoMutt/20170912 (1.9.0)
+X-ClientProxiedBy: AMSPEX02CAS01.citrite.net (10.69.22.112) To
+	AMSPEX02CL02.citrite.net (10.69.22.126)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 185.25.65.24
+X-Mailman-Approved-At: Fri, 29 Sep 2017 16:19:04 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,27 +46,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Sep 2017 17:18:47 -0000
+X-List-Received-Date: Fri, 29 Sep 2017 15:25:07 -0000
 
-Hi Daniel and Eric!
-
-On 09/29/2017 07:06 PM, Daniel Kiper wrote:
->> How about starting where things left off with the two patches above?
+On Fri, Sep 29, 2017 at 02:46:53PM +0000, Juergen Gross wrote:
+> I'm thinking about to add support for Xen PVH guests to grub2.
 > 
-> I am OK with that. I will take a look at it next week.
+> Basically I see two options how to do it:
+> 
+> a) add PVH support to current grub.xen (both, 32- and 64-bit), in
+>    order to use the same grub binary for either pv-domains or
+>    pvh-domains
+> b) create a new variant grub.xenpvh capable only to boot pvh-domains
+> 
+> Are there any preferences which way to go?
 
-I cannot stress enough how much we appreciate your efforts in Debian, I
-am so much looking forward to replacing SILO \o/.
+IMHO, it should be possible to create a grub binary that can be loaded
+in PVH mode but that's not tied to a specific bitness. Let's avoid
+having a grub32 and grub64, that's not needed at all for PVH.
 
-> Have a nice weekend,
+Then, I also wonder whether it would make sense for this grub to load
+the kernel using the PVH entry point or the native entry point. Would
+it be possible to boot a Linux kernel up to the point where cpuid can
+be used inside of a PVH container?
 
-Have a nice weekend :-).
-
-Adrian
-
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Thanks, Roger.
 
