@@ -1,51 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1e0Taa-0002YD-Ct
-	for mharc-grub-devel@gnu.org; Fri, 06 Oct 2017 10:26:56 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54680)
+	id 1e0Tuj-000289-Ib
+	for mharc-grub-devel@gnu.org; Fri, 06 Oct 2017 10:47:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59727)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1e0TaX-0002Wi-BL
-	for grub-devel@gnu.org; Fri, 06 Oct 2017 10:26:54 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1e0Tuh-00026s-6i
+	for grub-devel@gnu.org; Fri, 06 Oct 2017 10:47:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1e0TaT-0002tY-CW
-	for grub-devel@gnu.org; Fri, 06 Oct 2017 10:26:53 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:25892)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <eric.snowberg@oracle.com>)
-	id 1e0TaT-0002oG-3J
-	for grub-devel@gnu.org; Fri, 06 Oct 2017 10:26:49 -0400
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id v96EQgWT030588
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 6 Oct 2017 14:26:42 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id v96EQfnd009816
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Fri, 6 Oct 2017 14:26:41 GMT
-Received: from abhmp0003.oracle.com (abhmp0003.oracle.com [141.146.116.9])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id v96EQfkd028802;
-	Fri, 6 Oct 2017 14:26:41 GMT
-Received: from dhcp-amer-vpn-adc-anyconnect-10-154-145-151.vpn.oracle.com
-	(/10.154.145.151) by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 06 Oct 2017 07:26:41 -0700
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 9.3 \(3124\))
-Subject: Re: [PATCH v2] sparc64: Add blocklist GPT support for SPARC
-From: Eric Snowberg <eric.snowberg@oracle.com>
-In-Reply-To: <20171006140421.GA2075@router-fw-old.local.net-space.pl>
-Date: Fri, 6 Oct 2017 08:26:40 -0600
-Cc: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>,
-	Daniel Kiper <dkiper@net-space.pl>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <A4258DAC-7AAD-4E5E-936F-248899334E39@oracle.com>
-References: <1494552324-191766-1-git-send-email-eric.snowberg@oracle.com>
-	<20171006140421.GA2075@router-fw-old.local.net-space.pl>
+	(envelope-from <dkiper@net-space.pl>) id 1e0Tue-0000WT-2d
+	for grub-devel@gnu.org; Fri, 06 Oct 2017 10:47:43 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:33410)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1e0Tud-0000Tk-MR
+	for grub-devel@gnu.org; Fri, 06 Oct 2017 10:47:40 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1809865AbdJFOrf (ORCPT <rfc822;grub-devel@gnu.org>);
+	Fri, 6 Oct 2017 16:47:35 +0200
+Date: Fri, 6 Oct 2017 16:47:35 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.3124)
-X-Source-IP: aserv0021.oracle.com [141.146.126.233]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+Cc: phcoder@gmail.com, daniel.kiper@oracle.com,
+	eric.snowberg@oracle.com
+Subject: Re: [PATCH] parser: Remove escape from the state transitions
+Message-ID: <20171006144735.GB2075@router-fw-old.local.net-space.pl>
+References: <1496182072-146693-1-git-send-email-eric.snowberg@oracle.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1496182072-146693-1-git-send-email-eric.snowberg@oracle.com>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 156.151.31.81
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,55 +43,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Oct 2017 14:26:54 -0000
+X-List-Received-Date: Fri, 06 Oct 2017 14:47:44 -0000
 
+On Tue, May 30, 2017 at 04:07:52PM -0600, Eric Snowberg wrote:
+> Remove GRUB_PARSER_STATE_ESC with state GRUB_PARSER_STATE_TEXT from
+> the list of not allowed characters.
 
-> On Oct 6, 2017, at 8:04 AM, Daniel Kiper <dkiper@net-space.pl> wrote:
->=20
-> On Thu, May 11, 2017 at 06:25:24PM -0700, Eric Snowberg wrote:
->> Add block-list GPT support for SPARC.  The OBP "load" and "boot" =
-methods
->> are partition aware and neither command can see the partition table. =
-Also
->> neither command can address the entire physical disk. When the =
-install
->> happens, grub generates the block-list entries based on the beginning =
-of the
->> physical disk, not the beginning of the parition. This patch fixes =
-the
->> block-list entries so they match what OBP expects during boot for a =
-GPT
->> disk.
->>=20
->> T5 and above now supports GPT as well as VTOC.
->>=20
->> This patch has been tested on T5-2 and newer SPARC systems.
->>=20
->> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
->> ---
->> Changes in v2:
->>  Do all GPT offset calculations in setup
->> ---
->> util/setup.c |   26 +++++++++++++++++++++++---
->> 1 files changed, 23 insertions(+), 3 deletions(-)
->>=20
->> diff --git a/util/setup.c b/util/setup.c
->> index 8aa5a39..8036307 100644
->> --- a/util/setup.c
->> +++ b/util/setup.c
->> @@ -138,6 +138,9 @@ struct blocklists
->> #ifdef GRUB_SETUP_BIOS
->>   grub_uint16_t current_segment;
->> #endif
->> +#ifdef GRUB_SETUP_SPARC64
->> +  grub_uint64_t gpt_offset;
->> +#endif
->=20
-> This does not seem to be used below=E2=80=A6
->=20
+Once again, NACK for this patch. I explained why earlier but...
 
-I think that is left over from V1, I=E2=80=99ll remove it and send out a =
-new patch.
+> This fixes a problem where a properly escaped comma is in the disk path.
+>
+> For example: /pci@306/pci@1/LSI,mrsas@0/disk@0:a
+>
+> During grub install, the search.fs_uuid is correctly stored in the
+> core.img.
+>
+> As seen here:
+>
+>  001e380: 7365 6172 6368 2e66 735f 7575 6964 2039  search.fs_uuid 9
+>  001e390: 6462 6137 6333 362d 6431 6432 2d34 6163  dba7c36-d1d2-4ac
+>  001e3a0: 642d 6135 3037 2d30 3634 6132 3462 3538  d-a507-064a24b58
+>  001e3b0: 3666 3420 726f 6f74 2069 6565 6531 3237  6f4 root ieee127
+>  001e3c0: 352f 2f70 6369 4033 3036 2f70 6369 4031  5//pci@306/pci@1
+>  001e3d0: 2f4c 5349 5c2c 6d72 7361 7340 302f 6469  /LSI\,mrsas@0/di
+>  001e3e0: 736b 4030 3a61 200a 7365 7420 7072 6566  sk@0:a .set pref
+>  001e3f0: 6978 3d28 2472 6f6f 7429 272f 6772 7562  ix=($root)'/grub
+>  001e400: 3227 0a00 0000 0000 0000 0003 0000 0010  2'..............
+>  001e410: 2f67 7275 6232 0000                      /grub2..
+>
+> Before this change the following args would be sent to
+> grub_cmd_do_search:
+>
+> key: 9dba7c36-d1d2-4acd-a507-064a24b586f4
+> var: root
+> hint: ieee1275//pci@306/pci@1/LSI,mrsas@0/disk@0:a
 
+...because hint should be quoted in core.img using double quotes or even single quotes...
+Or every control char should be escaped. Normal shell rules apply here.
 
+Daniel
 
