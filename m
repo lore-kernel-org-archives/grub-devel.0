@@ -1,71 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1dzs3L-0002qo-6F
-	for mharc-grub-devel@gnu.org; Wed, 04 Oct 2017 18:22:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37441)
+	id 1e0TEv-00051A-0R
+	for mharc-grub-devel@gnu.org; Fri, 06 Oct 2017 10:04:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47989)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paubert@iram.es>) id 1dzobJ-0007m7-A6
-	for grub-devel@gnu.org; Wed, 04 Oct 2017 14:40:58 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1e0TEr-0004y9-Hp
+	for grub-devel@gnu.org; Fri, 06 Oct 2017 10:04:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <paubert@iram.es>) id 1dzobF-00088L-5L
-	for grub-devel@gnu.org; Wed, 04 Oct 2017 14:40:57 -0400
-Received: from ci-l1mail2-out05a.puc.rediris.es ([2001:720:418:ca02::23]:61610
-	helo=cica-lavadora-l1mail2.puc.rediris.es)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_ARCFOUR_SHA1:16) (Exim 4.71)
-	(envelope-from <paubert@iram.es>) id 1dzobE-0007pC-Nj
-	for grub-devel@gnu.org; Wed, 04 Oct 2017 14:40:53 -0400
-X-IPAS-Result: =?us-ascii?q?A2A+AAB5I9VZly0YzoJcGQEBAQEBAQEBAQEBBwEBAQEBhS+?=
-	=?us-ascii?q?PNI5+gXaYPgqFOwKEW1cBAgEBAQEBAhMBAQEBAQgWBleFGQECAzo/EAsYCSUPS?=
-	=?us-ascii?q?AaKQgGoQos2AQEBAQYBAQEBAQEigy2CAoM7gyiKeAWhMpRYkxaVVIE3AoFlMiE?=
-	=?us-ascii?q?IMoVgAxAMgWmKOAEBAQ?=
-X-IronPort-AV: E=Sophos;i="5.42,478,1500933600"; d="scan'208";a="121813714"
-Received: from mta-out03.sim.rediris.es ([130.206.24.45])
-	by smtpout.puc.rediris.es with ESMTP/TLS/DHE-RSA-AES256-GCM-SHA384;
-	04 Oct 2017 20:10:47 +0200
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mta-out03.sim.rediris.es (Postfix) with ESMTP id D881699D4D;
-	Wed,  4 Oct 2017 20:10:45 +0200 (CEST)
-Received: from mta-out03.sim.rediris.es ([127.0.0.1])
-	by localhost (mta-out03.sim.rediris.es [127.0.0.1]) (amavisd-new,
-	port 10032)
-	with ESMTP id Ud75B2ChmJd4; Wed,  4 Oct 2017 20:10:45 +0200 (CEST)
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mta-out03.sim.rediris.es (Postfix) with ESMTP id 9397699D7E;
-	Wed,  4 Oct 2017 20:10:45 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at 
-Received: from mta-out03.sim.rediris.es ([127.0.0.1])
-	by localhost (mta-out03.sim.rediris.es [127.0.0.1]) (amavisd-new,
-	port 10026)
-	with ESMTP id R7y6qbDMY36S; Wed,  4 Oct 2017 20:10:45 +0200 (CEST)
-Received: from lt-gp.iram.es (unknown [150.214.224.87])
-	by mta-out03.sim.rediris.es (Postfix) with ESMTPA id 22E0D99D4D;
-	Wed,  4 Oct 2017 20:10:45 +0200 (CEST)
-Date: Wed, 4 Oct 2017 20:10:41 +0200
-From: Gabriel Paubert <paubert@iram.es>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>,
-	Frank Scheiner <frank.scheiner@web.de>, grub-devel@gnu.org,
-	"debian-powerpc@lists.debian.org" <debian-powerpc@lists.debian.org>
-Subject: Re: Maturity of GRUB on powerpc/ppc64?
-Message-ID: <20171004181041.4qhyri7hzlvhri6y@lt-gp.iram.es>
-References: <d902f1d1-5d7f-f6e0-0b94-3ce6a61b6721@web.de>
-	<7c1e733c-e054-c30b-53de-97de9cf070c8@web.de>
-	<b80d282d-ee61-53f7-48b2-4923db201c7e@physik.fu-berlin.de>
-	<50dba79c-670a-25fb-3c62-764557384428@web.de>
-	<98c75f8c-b825-4c1e-6c3f-012b98186b90@physik.fu-berlin.de>
-	<25ebb223-0db4-c8a1-5e2e-3186b2a54338@physik.fu-berlin.de>
-	<02fecbaa-bfd4-bd86-3610-5c1506702444@web.de>
-	<6ce73d98-33fc-1cb9-e9ff-1d7f3b77a0a7@physik.fu-berlin.de>
-	<20171004162315.rkv36tpe46zznaoo@csclub.uwaterloo.ca>
-	<5643489a-d5d7-e508-c7a3-5a85deb4dbf1@physik.fu-berlin.de>
-MIME-Version: 1.0
+	(envelope-from <dkiper@net-space.pl>) id 1e0TEo-0002qI-Do
+	for grub-devel@gnu.org; Fri, 06 Oct 2017 10:04:29 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:33212)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1e0TEo-0002nz-2A
+	for grub-devel@gnu.org; Fri, 06 Oct 2017 10:04:26 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1809899AbdJFOEV (ORCPT <rfc822;grub-devel@gnu.org>);
+	Fri, 6 Oct 2017 16:04:21 +0200
+Date: Fri, 6 Oct 2017 16:04:21 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: phcoder@gmail.com, Eric Snowberg <eric.snowberg@oracle.com>
+Subject: Re: [PATCH v2] sparc64: Add blocklist GPT support for SPARC
+Message-ID: <20171006140421.GA2075@router-fw-old.local.net-space.pl>
+References: <1494552324-191766-1-git-send-email-eric.snowberg@oracle.com>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5643489a-d5d7-e508-c7a3-5a85deb4dbf1@physik.fu-berlin.de>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2001:720:418:ca02::23
-X-Mailman-Approved-At: Wed, 04 Oct 2017 18:22:05 -0400
+In-Reply-To: <1494552324-191766-1-git-send-email-eric.snowberg@oracle.com>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -77,53 +42,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Oct 2017 18:40:58 -0000
+X-List-Received-Date: Fri, 06 Oct 2017 14:04:31 -0000
 
-On Wed, Oct 04, 2017 at 06:36:33PM +0200, John Paul Adrian Glaubitz wrote:
-> On 10/04/2017 06:23 PM, Lennart Sorensen wrote:
-> > It is not a flag, it is a partition type.  PPC PReP Boot is partition
-> > type 0x41.  Similar to how Linux is type 0x83 and Linux swap is type 0x82.
-> > 
-> > I don't remember if it wants the boot flag set on it or not.
-> 
-> Are you sure? The parted manual seems to say otherwise:
+On Thu, May 11, 2017 at 06:25:24PM -0700, Eric Snowberg wrote:
+> Add block-list GPT support for SPARC.  The OBP "load" and "boot" methods
+> are partition aware and neither command can see the partition table. Also
+> neither command can address the entire physical disk. When the install
+> happens, grub generates the block-list entries based on the beginning of the
+> physical disk, not the beginning of the parition. This patch fixes the
+> block-list entries so they match what OBP expects during boot for a GPT
+> disk.
+>
+> T5 and above now supports GPT as well as VTOC.
+>
+> This patch has been tested on T5-2 and newer SPARC systems.
+>
+> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+> ---
+> Changes in v2:
+>   Do all GPT offset calculations in setup
+> ---
+>  util/setup.c |   26 +++++++++++++++++++++++---
+>  1 files changed, 23 insertions(+), 3 deletions(-)
+>
+> diff --git a/util/setup.c b/util/setup.c
+> index 8aa5a39..8036307 100644
+> --- a/util/setup.c
+> +++ b/util/setup.c
+> @@ -138,6 +138,9 @@ struct blocklists
+>  #ifdef GRUB_SETUP_BIOS
+>    grub_uint16_t current_segment;
+>  #endif
+> +#ifdef GRUB_SETUP_SPARC64
+> +  grub_uint64_t gpt_offset;
+> +#endif
 
-Of what? That it is partition type 0x41, 100%.
+This does not seem to be used below...
 
-sudo fdisk -l (trimmed) on my machine:
+Daniel
 
-
-Disk /dev/sdb: 931.5 GiB, 1000204886016 bytes, 1953525168 sectors
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-I/O size (minimum/optimal): 512 bytes / 512 bytes
-Disklabel type: dos
-Disk identifier: 0x75609d99
-
-Device     Boot      Start        End    Sectors   Size Id Type
-/dev/sdb1  *          2048      18431      16384     8M 41 PPC PReP Boot
-/dev/sdb2            18432   40978431   40960000  19.5G fd Linux raid autodetect
-/dev/sdb3         40978432 1925138431 1884160000 898.4G fd Linux raid autodetect
-/dev/sdb4       1925138432 1953523711   28385280  13.5G 82 Linux swap / Solaris
-
-
-Disk /dev/sda: 931.5 GiB, 1000204886016 bytes, 1953525168 sectors
-Units: sectors of 1 * 512 = 512 bytes
-Sector size (logical/physical): 512 bytes / 512 bytes
-I/O size (minimum/optimal): 512 bytes / 512 bytes
-Disklabel type: dos
-Disk identifier: 0x1aa95e8f
-
-Device     Boot      Start        End    Sectors   Size Id Type
-/dev/sda1  *          2048      18431      16384     8M 41 PPC PReP Boot
-/dev/sda2            18432   40978431   40960000  19.5G fd Linux raid autodetect
-/dev/sda3         40978432 1925138431 1884160000 898.4G fd Linux raid autodetect
-/dev/sda4       1925138432 1953523711   28385280  13.5G 82 Linux swap / Solaris
-
-(Both disks are in a RAID1 setup). 
-
-I believe it needs the boot flag, but some firmwares might decide to not
-care about it.
-
-	Gabriel
+>    grub_uint16_t last_length;
+>    grub_disk_addr_t first_sector;
+>  };
+> @@ -151,6 +154,10 @@ save_blocklists (grub_disk_addr_t sector, unsigned offset, unsigned length,
+>    struct grub_boot_blocklist *prev = bl->block + 1;
+>    grub_uint64_t seclen;
+>
+> +#ifdef GRUB_SETUP_SPARC64
+> +  sector -= bl->gpt_offset;
+> +#endif
+> +
+>    grub_util_info ("saving <%"  GRUB_HOST_PRIuLONG_LONG ",%u,%u>",
+>  		  (unsigned long long) sector, offset, length);
+>
+> @@ -662,6 +669,16 @@ unable_to_embed:
+>
+>    bl.block = bl.first_block;
+>
+> +#ifdef GRUB_SETUP_SPARC64
+> +  {
+> +    grub_partition_t container = root_dev->disk->partition;
+> +    bl.gpt_offset = 0;
+> +
+> +    if (grub_strstr (container->partmap->name, "gpt"))
+> +      bl.gpt_offset = grub_partition_get_start (container);
+> +  }
+> +#endif
+> +
+>    grub_install_get_blocklist (root_dev, core_path, core_img, core_size,
+>  			      save_blocklists, &bl);
+>
+> @@ -721,15 +738,18 @@ unable_to_embed:
+>    {
+>      char *buf, *ptr = core_img;
+>      size_t len = core_size;
+> -    grub_uint64_t blk;
+> +    grub_uint64_t blk, offset = 0;
+>      grub_partition_t container = core_dev->disk->partition;
+>      grub_err_t err;
+>
+>      core_dev->disk->partition = 0;
+> +#ifdef GRUB_SETUP_SPARC64
+> +    offset = bl.gpt_offset;
+> +#endif
+>
+>      buf = xmalloc (core_size);
+>      blk = bl.first_sector;
+> -    err = grub_disk_read (core_dev->disk, blk, 0, GRUB_DISK_SECTOR_SIZE, buf);
+> +    err = grub_disk_read (core_dev->disk, blk + offset, 0, GRUB_DISK_SECTOR_SIZE, buf);
+>      if (err)
+>        grub_util_error (_("cannot read `%s': %s"), core_dev->disk->name,
+>  		       grub_errmsg);
+> @@ -748,7 +768,7 @@ unable_to_embed:
+>  	if (cur > len)
+>  	  cur = len;
+>
+> -	err = grub_disk_read (core_dev->disk, blk, 0, cur, buf);
+> +	err = grub_disk_read (core_dev->disk, blk + offset, 0, cur, buf);
+>  	if (err)
+>  	  grub_util_error (_("cannot read `%s': %s"), core_dev->disk->name,
+>  			   grub_errmsg);
+> --
+> 1.7.1
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
