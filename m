@@ -1,109 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1e2t6k-0002p9-Rm
-	for mharc-grub-devel@gnu.org; Fri, 13 Oct 2017 02:06:06 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55117)
+	id 1e2wP4-0004ks-8A
+	for mharc-grub-devel@gnu.org; Fri, 13 Oct 2017 05:37:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45835)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Dennis.Chen@arm.com>) id 1e2pYu-0004Jk-DZ
-	for grub-devel@gnu.org; Thu, 12 Oct 2017 22:18:57 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1e2wP1-0004kj-CM
+	for grub-devel@gnu.org; Fri, 13 Oct 2017 05:37:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Dennis.Chen@arm.com>) id 1e2pYp-0002wI-FJ
-	for grub-devel@gnu.org; Thu, 12 Oct 2017 22:18:56 -0400
-Received: from mail-db5eur01on0074.outbound.protection.outlook.com
-	([104.47.2.74]:39392
-	helo=EUR01-DB5-obe.outbound.protection.outlook.com)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <Dennis.Chen@arm.com>) id 1e2pYp-0002vX-18
-	for grub-devel@gnu.org; Thu, 12 Oct 2017 22:18:51 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=armh.onmicrosoft.com; 
-	s=selector1-arm-com;
-	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version;
-	bh=ld+fUdGAGK19SnK04CxeVmVCp0nmCwepke+rSvy01X8=;
-	b=jje22LSj0jalMdqVvDLQUola6kVKPV18ieVLuTRfTdZmZYMn2ThJdTXwZ6VqRUYE8wLNai0X/hZzvIqXxnO5d/Hhf7dvf8FAJhR1Y2+oJIu0QU13jZCPsdTmYdL65P80338eht9GNVZzyjO/rrHDbsz2FZsJIp15nJxZYv50jp8=
-Received: from HE1PR0802CA0019.eurprd08.prod.outlook.com (2603:10a6:3:bd::29)
-	by DB5PR0801MB1525.eurprd08.prod.outlook.com (2603:10a6:0:3a::19)
-	with Microsoft SMTP Server (version=TLS1_2,
-	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384_P256) id 15.20.77.7;
-	Fri, 13 Oct 2017 02:18:47 +0000
-Received: from DB5EUR03FT017.eop-EUR03.prod.protection.outlook.com
-	(2a01:111:f400:7e0a::201) by HE1PR0802CA0019.outlook.office365.com
-	(2603:10a6:3:bd::29) with Microsoft SMTP Server (version=TLS1_2,
-	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id 15.20.56.11 via
-	Frontend Transport; Fri, 13 Oct 2017 02:18:47 +0000
-Authentication-Results: spf=pass (sender IP is 217.140.96.140)
-	smtp.mailfrom=arm.com; gnu.org; dkim=none (message not signed)
-	header.d=none; gnu.org;
-	dmarc=bestguesspass action=none header.from=arm.com; 
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
-	217.140.96.140 as permitted sender) receiver=protection.outlook.com;
-	client-ip=217.140.96.140; helo=nebula.arm.com;
-Received: from nebula.arm.com (217.140.96.140) by
-	DB5EUR03FT017.mail.protection.outlook.com (10.152.20.114) with
-	Microsoft SMTP Server (version=TLS1_0,
-	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA_P384) id
-	15.20.77.10 via Frontend Transport; Fri, 13 Oct 2017 02:18:46 +0000
-Received: from dennis-ws.shanghai.arm.com (10.1.2.79) by mail.arm.com
-	(10.1.105.66) with Microsoft SMTP Server id 14.3.294.0; Fri, 13 Oct 2017
-	03:18:22 +0100
-From: Dennis Chen <dennis.chen@arm.com>
-To: <grub-devel@gnu.org>
-CC: <nd@arm.com>, Dennis Chen <dennis.chen@arm.com>
-Subject: [PATCH] video: Allow to set pure 'text' mode in case of EFI
-Date: Fri, 13 Oct 2017 10:18:17 +0800
-Message-ID: <1507861097-16783-1-git-send-email-dennis.chen@arm.com>
-X-Mailer: git-send-email 2.7.4
+	(envelope-from <daniel.kiper@oracle.com>) id 1e2wOx-00014Z-6p
+	for grub-devel@gnu.org; Fri, 13 Oct 2017 05:37:11 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:25909)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1e2wOw-00013s-RB
+	for grub-devel@gnu.org; Fri, 13 Oct 2017 05:37:07 -0400
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id v9D9b2Ql006605
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 13 Oct 2017 09:37:02 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id v9D9b29S007677
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Fri, 13 Oct 2017 09:37:02 GMT
+Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id v9D9b1hA030761;
+	Fri, 13 Oct 2017 09:37:02 GMT
+Received: from olila.local.net-space.pl (/10.175.171.148)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 13 Oct 2017 02:37:01 -0700
+Date: Fri, 13 Oct 2017 11:36:57 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Subject: Re: [PATCH] parser: Remove escape from the state transitions
+Message-ID: <20171013093657.GC7593@olila.local.net-space.pl>
+References: <1496182072-146693-1-git-send-email-eric.snowberg@oracle.com>
+	<20171006144735.GB2075@router-fw-old.local.net-space.pl>
+	<2118C79B-07C9-4C38-9BEF-99A9AFDF68DB@oracle.com>
+	<20171009114819.GL4307@olila.local.net-space.pl>
+	<28709149-26A7-47D9-AE0E-B7AA728E77FC@oracle.com>
+	<20171012114334.GT7593@olila.local.net-space.pl>
+	<3ADCC89C-9FE6-47E3-BD78-2EEDC96454C8@oracle.com>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-Office365-Filtering-HT: Tenant
-X-Forefront-Antispam-Report: CIP:217.140.96.140; IPV:CAL; SCL:-1; CTRY:GB;
-	EFV:NLI; SFV:NSPM;
-	SFS:(10009020)(6009001)(39860400002)(346002)(376002)(2980300002)(438002)(199003)(189002)(50466002)(106466001)(5003940100001)(478600001)(50986999)(33646002)(2351001)(246002)(36756003)(77096006)(104016004)(356003)(6666003)(4326008)(189998001)(48376002)(86362001)(8936002)(47776003)(106002)(72206003)(305945005)(5660300001)(316002)(50226002)(26826003)(54906003)(8676002)(2906002)(6916009)(16586007);
-	DIR:OUT; SFP:1101; SCL:1; SRVR:DB5PR0801MB1525; H:nebula.arm.com;
-	FPR:; SPF:Pass; PTR:fw-tnat.cambridge.arm.com; A:1; MX:1;
-	LANG:en; 
-X-Microsoft-Exchange-Diagnostics: 1; DB5EUR03FT017;
-	1:XzXoH6Dm+QtRf0KWZKO0qBl67odhdKLqbOV97UgssVIA18keBZPKO9Ry29WB59RH0TWOqHyIFaHb888mf4KeXyw/zC5JXzvf9fRr3kImqOXtLcACC4oMO0/ujwbwJ6N0
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: b8488c78-53df-438b-0cf1-08d511e0bbfb
-X-Microsoft-Antispam: UriScan:; BCL:0; PCL:0;
-	RULEID:(22001)(2017030254152)(8251501002)(2017052603199)(201703131423075)(201703031133081)(201702281549075);
-	SRVR:DB5PR0801MB1525; 
-X-Microsoft-Exchange-Diagnostics: 1; DB5PR0801MB1525;
-	3:evXOk93oS5VhBCt93/lx0PmoMUuEssTJbkB4t3MFvG2Q6tCzzIVtMIzfBtUO//eYj7AHdvKiH0ryrihsA2XK0xmTixfOjnJLBSXbpSx9xSmQbsOMwIgxOpho1vx1hMPX+CqSe4TPyKzNqPbuN4YZs//pwF+RfMRZZfOXmeoHH8Ov0VOls+rgS1Yat5fJrIcs9ro9XE3orf+4bhFyh/KHt3RIhfDG11v65jbPa12KWANjYQGiTL0KLCYoYOyc6CXf1gESzJ7/1704KFNEtsN9V8tUiWc+6H0B4c/MPa2FJcE0YyTid956KRn06JZy9LIxGejy6Qhl//Majkl3XWyECFApe04eLUTvw/6jkAFWEJY=;
-	25:x0kt23aVwSi8XcCGC0ZAnDjysaQjEFrQSsCOVPlGdN6YWhUUwhfIeX3n0wvVDc0X/zG2OOBWpgaVUUHIvk6zM1eW4p8Dpfuylja0++jt7DwyIFbb8OeHf+c/e6KgEOkfXxduE/NqG1HTAEJPjtjKhpUFjg32QzN3rg1GrSr0QqqZKZjALuYQp/h7+aeDjm6NkT9dWH0kVSI0nc9MeTX9mJ+QOqFlWu3zPKYwQ5Hcn/bq82ec7lwW2/ydtqeVmmJVZqsnOhh2KdwEKc1Zrn2V6SMxYyqGlzZZbCUSQbxzv2lQtDuev3ZmsfOeijsyk7kAnNnTXWuQW8zToIk0+qIC4A==
-X-MS-TrafficTypeDiagnostic: DB5PR0801MB1525:
-X-Microsoft-Exchange-Diagnostics: 1; DB5PR0801MB1525;
-	31:QLnMpyty6dHbYiv+i2h0E4xSGvrF6NXAvTN8djrlutPPa9gJp1plf1k8U4+9VECQ/kV09CnpDFjSa6FLFFj5InI59Xw5D9rOOW6U2+DJM7Tku4XAC4qI3Caii85Aeg3eMhk05WZDAUn4uzpRvqGCfWhamfzU0zB/c5wzsGCHbbXFEH8CQqWngPk5jqhtWi2udlzA+FLXnRYj4mIqsL84d/HxRgin6Gs/o8Uq+KcqHwE=;
-	20:rCVpW8BtXDGn9VrEJqWo7mna8QsZ/KrpJEc3WH8Ggr3/NFNHN31gZN3GNMmN6LVd0ogapSdHtik7NeViqQiYd79/83JvYxBX725hnsdtosBHqbWuS5sjp1GErdtqOvZXXCK8mQNGi7j2ZmtMmt7XZkKwA46u72LOuj+uxkVCJASF4wr4Y4RIqkq9/hstyZhiRkGiTYzviegaJPgET2CJ60dUZHvsm5pUCaTpU/GtgmtjP8ky76zUnA6BwL/psY1B;
-	4:CDtolC4o6PLtY8cvo8V3rsXnvy5cc0K+Gy/U+rRe+tYbdUGhF8Cr918ZM/Bni5MmKNIZIEuEAn8lUrnemhULJfPZBzddMfOLQXU4XjVKNqlRkg/apH259YJQdgyfXo7AFNLn5H8FTe+3fF5HdYFNtZRl/8YpoMwVHEN7mQ5WCgRF0+Lr1kMcXOtgmRbiV4Qb/U9WK17JHW9aRsm/TPd9LKvP2/JgZ/B+wue7339h7S+ghtWxWguTKkPMOD5zGTy+/0eCPGba4OxO7+WDKvsANiGGlrwXz9ibZF2oEhBQFzY=
-NoDisclaimer: True
-X-Exchange-Antispam-Report-Test: UriScan:(180628864354917);
-X-Microsoft-Antispam-PRVS: <DB5PR0801MB1525ABEF9D4018808E14471EFE480@DB5PR0801MB1525.eurprd08.prod.outlook.com>
-X-Exchange-Antispam-Report-CFA-Test: BCL:0; PCL:0;
-	RULEID:(100000700101)(100105000095)(100000701101)(100105300095)(100000702101)(100105100095)(6040450)(2401047)(8121501046)(5005006)(10201501046)(3002001)(100000703101)(100105400095)(93006095)(93004095)(6055026)(6041248)(20161123564025)(20161123558100)(20161123560025)(201703131423075)(201702281528075)(201703061421075)(201703061406153)(20161123562025)(20161123555025)(6072148)(201708071742011)(100000704101)(100105200095)(100000705101)(100105500095);
-	SRVR:DB5PR0801MB1525; BCL:0; PCL:0;
-	RULEID:(100000800101)(100110000095)(100000801101)(100110300095)(100000802101)(100110100095)(100000803101)(100110400095)(100000804101)(100110200095)(100000805101)(100110500095);
-	SRVR:DB5PR0801MB1525; 
-X-Forefront-PRVS: 04599F3534
-X-Microsoft-Exchange-Diagnostics: 1; DB5PR0801MB1525;
-	23:lOLWUIRQvAbY/y/HnWbBMUgY/YdKuOQI8Sf+WKHBkE1vms7ax2HDRTUyqsry4CN/5jWGpyi+8+zeM7PhfO2aBQa5ta6IxuBKsmhcecJAvd3Bb0BS2Vgql3RHB1v+0oOvGEwYFE/URA83fpiplCBk8+boXtEcsyGHN5/O3oRGlw7N+Ty9sPnopvuLlk9WaQjxP+Z/GSYOfWnNpP34Ezbtkg30gdBhmZXUpH2XHE2rJmoyq/64Xb8brJ9my0esiV542H8Ps5Ul52nwZd7e/qurGCmUpmIlPmHSDqz8zgZlpLyWNzRXvgpaHZpV21tUtGkOB1XOg0pVaWqQlQ8OOGXWtYt1QQI2uthTRr2mHdd4REqWoLkyhXi+iORtPEu6cEZ5P97o3zlgFtB7Du3soYVBncuIwQnr5MtMq8vC8aJN48izx/sgyu9WGVTd20ztbuq7l5P0/SoYt3D6JRmYavqWih86oSNqZJUauAvlVS5By2ZnQpr+uQJR83Xwc/TKOlMnzTPdgsV4Kvp0x1K9C09Yf9QG6TEHg5nu+k8s6cEPyX9m6Odca/Y0FHog/kIwYMzSk7H9F4dqd0kSoSzyRutdFOIyiad0+A70SGKHIywXr5Fe7yD48WNMGP67d4+PFfGXzFHo8pXNyVOQie1QKjIFcoTCT7jBWxm3nPhJUTwaW0yNrefoXRSWa6cHXy5xB3Mkz1FtRfrhyiFBE6ZKYjRbffLPXDymdxe7jVacTZRYghzZDublryRop5/EtalPBXL8n4kQbKbeBVcwVygejbngZj5xPSYdHZD3WXCByjPBqj36lVt2W0oKP2Glsga0/VvxT6xPyTeITQ9yWfBlnScln/s0myvYCPFt7kg582H2ArM2ZG4w0bSJUni+oIrCrhM5ZmyvL1M+hODeNypkBDktG+Su62m4FpXDA8KXj3vxKGM=
-X-Microsoft-Exchange-Diagnostics: 1; DB5PR0801MB1525;
-	6:4cmdJk4SAwqD4dJW5exfLhgzsSigwaS1JlzkB+3f0rukfRJLTHn6mV5Ab6uoWkyLcsYeJ+yVAhlbXAB372sqJLkNi+BWpoX3sRkotMzbN2W2YtM4JIev7EQ56Mywjft6kj9rkj/26v0eFUXLIV5iRb2WPFM34DD/Yv0zHvkvovT1wVHJKDt4Q52cxBJWIpFqudNiIL3K88SfG4ciRpokIKVQDHJBjRcMy3ZCPJD4cnQHuGfTy08votTYDR4XL8TgJyPVM9VkTRTq4uru/NpSXVV/h8fa+EidlGoc/iIianJXst3cKlPxflncgyiKsc+4agGVC+346htTvVna8qKrnA==;
-	5:DDGgFW9IhI5Xby1kmRr/UiauBDR191Jyx9JRmo/Gl2cJ+iOF5zubfNQcTU3uD8qqd4F46oDXaFZeK/21JSBl/8MEctXHSfsIjjnvjxDM6gdLvx9r8CrGm5lbUfBjOP1cSeIJcm0nvb4mnzuaiTfCeA==;
-	24:X0w90A1jY8FSpcFd7FXLlxLwMLejq/5xjR4BRLZDb+x4UJrlQoKj7MmFjWuTseaeSlWTCAkY7aN1g8myRn7LiJzbeVBJFjb0Ta/QkPZkASE=;
-	7:7XXRGoMLE0xJhqUbEjJJm6K4hG2AvA8HvDg81OzlSYe7NwxbbC9w6VX/uuKQl1giCWD57Y8HNlw7XmFYmJizW95ab+X6EYhC4f2WH8S4Piun1+ZqyYcC89BBTdQmFYTKPonnWxYilYIfq7wkY1sh22CmEj1q6Mz+cRz5mPVcWLpbrsiI6I5jUBEKuAOIClPuoacFrUMjjIAIm8ZSIMya8UTmrfhpa0y7kCpkbU2t1Ns=
-SpamDiagnosticOutput: 1:99
-SpamDiagnosticMetadata: NSPM
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 13 Oct 2017 02:18:46.4588 (UTC)
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;
-	Ip=[217.140.96.140]; Helo=[nebula.arm.com]
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB5PR0801MB1525
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 104.47.2.74
-X-Mailman-Approved-At: Fri, 13 Oct 2017 02:06:05 -0400
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <3ADCC89C-9FE6-47E3-BD78-2EEDC96454C8@oracle.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: userv0021.oracle.com [156.151.31.71]
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by userp1040.oracle.com id
+	v9D9b2Ql006605
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -115,38 +65,155 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Oct 2017 02:18:57 -0000
+X-List-Received-Date: Fri, 13 Oct 2017 09:37:13 -0000
 
-Current code doesn't accept a pure text mode when booting
-from UEFI firmware on i386 platform, this will result in
-below error message even we already have 'set gfxpayload=text'
-configured: "no suitable video mode found". This often happens
-when we boot a VM which UEFI firmware doesn't include 'suitable'
-video modes.
+On Thu, Oct 12, 2017 at 08:38:51AM -0600, Eric Snowberg wrote:
+> > On Oct 12, 2017, at 5:43 AM, Daniel Kiper <daniel.kiper@oracle.com> w=
+rote:
+> > On Mon, Oct 09, 2017 at 09:23:44AM -0600, Eric Snowberg wrote:
+> >>> On Oct 9, 2017, at 5:48 AM, Daniel Kiper <daniel.kiper@oracle.com> =
+wrote:
+> >>> On Fri, Oct 06, 2017 at 09:37:54AM -0600, Eric Snowberg wrote:
+> >>>>> On Oct 6, 2017, at 8:47 AM, Daniel Kiper <dkiper@net-space.pl> wr=
+ote:
+> >>>>> On Tue, May 30, 2017 at 04:07:52PM -0600, Eric Snowberg wrote:
+> >>>>>> Remove GRUB_PARSER_STATE_ESC with state GRUB_PARSER_STATE_TEXT f=
+rom
+> >>>>>> the list of not allowed characters.
+> >>>>>
+> >>>>> Once again, NACK for this patch. I explained why earlier but...
+> >>>>>
+> >>>>>> This fixes a problem where a properly escaped comma is in the di=
+sk path.
+> >>>>>>
+> >>>>>> For example: /pci@306/pci@1/LSI,mrsas@0/disk@0:a
+> >>>>>>
+> >>>>>> During grub install, the search.fs_uuid is correctly stored in t=
+he
+> >>>>>> core.img.
+> >>>>>>
+> >>>>>> As seen here:
+> >>>>>>
+> >>>>>> 001e380: 7365 6172 6368 2e66 735f 7575 6964 2039  search.fs_uuid=
+ 9
+> >>>>>> 001e390: 6462 6137 6333 362d 6431 6432 2d34 6163  dba7c36-d1d2-4=
+ac
+> >>>>>> 001e3a0: 642d 6135 3037 2d30 3634 6132 3462 3538  d-a507-064a24b=
+58
+> >>>>>> 001e3b0: 3666 3420 726f 6f74 2069 6565 6531 3237  6f4 root ieee1=
+27
+> >>>>>> 001e3c0: 352f 2f70 6369 4033 3036 2f70 6369 4031  5//pci@306/pci=
+@1
+> >>>>>> 001e3d0: 2f4c 5349 5c2c 6d72 7361 7340 302f 6469  /LSI\,mrsas@0/=
+di
+> >>>>>> 001e3e0: 736b 4030 3a61 200a 7365 7420 7072 6566  sk@0:a .set pr=
+ef
+> >>>>>> 001e3f0: 6978 3d28 2472 6f6f 7429 272f 6772 7562  ix=3D($root)'/=
+grub
+> >>>>>> 001e400: 3227 0a00 0000 0000 0000 0003 0000 0010  2'............=
+..
+> >>>>>> 001e410: 2f67 7275 6232 0000                      /grub2..
+> >>>>>>
+> >>>>>> Before this change the following args would be sent to
+> >>>>>> grub_cmd_do_search:
+> >>>>>>
+> >>>>>> key: 9dba7c36-d1d2-4acd-a507-064a24b586f4
+> >>>>>> var: root
+> >>>>>> hint: ieee1275//pci@306/pci@1/LSI,mrsas@0/disk@0:a
+> >>>>>
+> >>>>> ...because hint should be quoted in core.img using double quotes =
+or even single quotes...
+> >>>>> Or every control char should be escaped. Normal shell rules apply=
+ here.
+> >>>>
+> >>>> Hints are written during the install into the core.img. Once the s=
+ystem
+> >>>> boots, the parser is used to retrieve information from the core.im=
+g.
+> >>>> Currently the parser will strip double quotes, single quotes and e=
+scapes.
+> >>>> So I don=E2=80=99t understand how you recommend fixing this then.
+> >>>
+> >>> Could you send me or point a script which creates embedded config f=
+or you?
+> >>
+> >> There is no script.
+> >>
+> >> As I explained in the patch.  If your boot device name has a comma, =
+which
+> >> it does with a Megaraid, you can not boot GRUB.
+> >>
+> >> Install as follows:
+> >>
+> >> $ grub-install =E2=80=94force /dev/sda1
+> >>
+> >> By default it creates a core.img with what I provided in the git com=
+ment:
+> >>
+> >> 001e380: 7365 6172 6368 2e66 735f 7575 6964 2039  search.fs_uuid 9
+> >> 001e390: 6462 6137 6333 362d 6431 6432 2d34 6163  dba7c36-d1d2-4ac
+> >> 001e3a0: 642d 6135 3037 2d30 3634 6132 3462 3538  d-a507-064a24b58
+> >> 001e3b0: 3666 3420 726f 6f74 2069 6565 6531 3237  6f4 root ieee127
+> >> 001e3c0: 352f 2f70 6369 4033 3036 2f70 6369 4031  5//pci@306/pci@1
+> >> 001e3d0: 2f4c 5349 5c2c 6d72 7361 7340 302f 6469  /LSI\,mrsas@0/di
+> >> 001e3e0: 736b 4030 3a61 200a 7365 7420 7072 6566  sk@0:a .set pref
+> >> 001e3f0: 6978 3d28 2472 6f6f 7429 272f 6772 7562  ix=3D($root)'/grub
+> >> 001e400: 3227 0a00 0000 0000 0000 0003 0000 0010  2'..............
+> >> 001e410: 2f67 7275 6232 0000                      /grub2..
+> >>
+> >> As you can see, everything is escaped as GRUB expects.
+> >>
+> >> Now during boot, the parser is used.  Without my patch, it will stri=
+p the \,.
+> >
+> > AIUI you mean it strips '\'. If yes then it is correct behavior. And =
+it
+> > should stay as is. If you wish to leave '\' you have to quote hint.
+> > Hence probably you have to fiddle with grub-install code or whatever
+> > creates the hint.Or the hint consumer code to properly consume ',' al=
+one.
+> >
+> >> So it changes the hint from:
+> >>
+> >> ieee1275//pci@306/pci@1/LSI,mrsas@0/disk@0:a
+> >> to
+> >> ieee1275//pci@306/pci@1/LSI\,mrsas@0/disk@0:a
+> >>
+> >> Later on, when it tries to use this disk, it incorrectly truncates
+> >> the device name since the comma isn=E2=80=99t escaped and tries to d=
+o the
+> >> grub_disk_open with ieee1275//pci@306/pci@1/LSI.
+> >
+> > I am not sure who strips everything after the ','. Whoever it is it i=
+s
+> > not the parser for sure. There is a chance that you should look for
+> > problem here.
+>
+> As I pointed out in the past, this is what strips everything after the
+> =E2=80=98,=E2=80=99 during boot. This is called after the parser has st=
+ripped the =E2=80=98\=E2=80=99.
+>
+> grub-core/kern/disk.c
+>
+> /* Return the location of the first ',', if any, which is not
+>   escaped by a '\'.  */
+> static const char *
+> find_part_sep (const char *name)
+>
+> Changing this would impact every platform. Also, it was my understandin=
+g
+> that disks were to follow this encoding style for commas.  Since it is
+> an easy way to find the disk partition. Your recommending this be chang=
+ed now?
+> And you would approve such a patch?
 
-UEFI spec doesn't tell it will not support pure text mode explicitly,
-if GRUB2 strictly forbid this mode that means UEFI has to provide
-a so-called 'suitable video mode'.
+Nope, I told you that you should check where it happens. And if it is don=
+e by
+purpose then you should not touch it. And it looks that it is. So, as I t=
+old
+you earlier you have to quote the hint. Otherwise, '\' will be always str=
+ipped
+by the parser. This is its normal behavior if string is not quoted.
 
-Signed-off-by: Dennis Chen <dennis.chen@arm.com>
----
- grub-core/loader/i386/linux.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index 5fdfea3..8cf1086 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -49,7 +49,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
- #include <grub/efi/efi.h>
- #define HAS_VGA_TEXT 0
- #define DEFAULT_VIDEO_MODE "auto"
--#define ACCEPTS_PURE_TEXT 0
-+#define ACCEPTS_PURE_TEXT 1
- #elif defined (GRUB_MACHINE_IEEE1275)
- #include <grub/ieee1275/ieee1275.h>
- #define HAS_VGA_TEXT 0
--- 
-2.7.4
-
+Daniel
 
