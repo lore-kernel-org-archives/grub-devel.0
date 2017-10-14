@@ -1,68 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1e3TMp-00047B-KF
-	for mharc-grub-devel@gnu.org; Sat, 14 Oct 2017 16:49:08 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50411)
+	id 1e3TeV-0006Fp-9L
+	for mharc-grub-devel@gnu.org; Sat, 14 Oct 2017 17:07:25 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52255)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lawmanukdc@gmail.com>) id 1e3Qix-0008F5-Ve
-	for grub-devel@gnu.org; Sat, 14 Oct 2017 13:59:48 -0400
+	(envelope-from <ingegneriaforense@alice.it>) id 1e3TeS-0006Fh-Mr
+	for grub-devel@gnu.org; Sat, 14 Oct 2017 17:07:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lawmanukdc@gmail.com>) id 1e3Qiu-00067P-Ti
-	for grub-devel@gnu.org; Sat, 14 Oct 2017 13:59:48 -0400
-Received: from mail-wr0-x236.google.com ([2a00:1450:400c:c0c::236]:43668)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <lawmanukdc@gmail.com>)
-	id 1e3Qiu-00066S-Ma
-	for grub-devel@gnu.org; Sat, 14 Oct 2017 13:59:44 -0400
-Received: by mail-wr0-x236.google.com with SMTP id p46so2893372wrb.0
-	for <grub-devel@gnu.org>; Sat, 14 Oct 2017 10:59:43 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=to:from:subject:message-id:disposition-notification-to:date
-	:user-agent:mime-version:content-language:content-transfer-encoding;
-	bh=OSOMxFPW8UTw0jsoXYU1wgKOMCNpqZmywcrkh7IcMX0=;
-	b=JLgVnCeDHxJLghWwAa1+Nf/FshuKqfSqFJeP1idzrSj33vp6WAUWDa3TC8eP4/Kpnt
-	jkeNYVwrCaY0UrBVH24khtWfQcmIDMv20WwmBWGpzj8sIT1jHpkPUC10dFySvMssP3wp
-	hY7lV6FmlPAOwYP+LboMQBM1YoOJDk4JjQHA68to5yWPVAzt2gdbRkBn8g/Dcnn/YzyB
-	lk2fS75EngTsr0GkUMXjlAaby8bsbu7+wE5KIJMPSfE9qbBw+9j7wLTHFzIHnJyhPh68
-	sarfKSvmC2UEb2TZy2/1fh6bQh/w0v1TUfzKOGS7J6sAfQ2fOhfCO3qmclUTsL1Qtuax
-	rPoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:to:from:subject:message-id
-	:disposition-notification-to:date:user-agent:mime-version
-	:content-language:content-transfer-encoding;
-	bh=OSOMxFPW8UTw0jsoXYU1wgKOMCNpqZmywcrkh7IcMX0=;
-	b=uVnG7YTaKUPxDuUc2QIDJqaqvKt7jPLThBgJPt0vo+x5zbkJ5+cPF73zWv0JTXP5f1
-	MbvrTbhaVev29ffiF16UxCZrhLEkzsx5eqMrT6IUyKxYAMZFLsXjTUjJplRGuTPeIfgC
-	ItUH3ey4ywycmnDILKV1jNc5Ir1clvFtOXioGCej46/TWAhqsxfcmdzSl8yWw9wkcA3i
-	TqbP8fl+BHUmg0CJiLJd8F0989nm8esG8LkYz9nxBUut8I/Xx8RkL19vJcZUkYhirOFm
-	tgO5kOIBjJ0DVFy3BcHXbtX3/Bsc8MIlRcfMUlLSQMFk9eQUfkwHljAGVXNoagY8x5KU
-	gtGg==
-X-Gm-Message-State: AMCzsaWsQsSsqNFLA68eXEySEKBMvK+uw+iH+whvb09/8XR03N+quV7V
-	Jpn9lFjDKsfIdJjXKLAUm9iMvCuX
-X-Google-Smtp-Source: AOwi7QBSNvuFmbXwaqPg1Wka8Ooa2eU1c6GZQ2Dbu4eEkPyfHBS5LqmR1sKJLL/mCP/hcGp6qtfSUg==
-X-Received: by 10.223.135.143 with SMTP id b15mr4745095wrb.24.1508003981888;
-	Sat, 14 Oct 2017 10:59:41 -0700 (PDT)
-Received: from [192.168.0.89] (cpc1-finc16-2-0-cust6749.4-2.cable.virginm.net.
-	[86.23.26.94])
-	by smtp.gmail.com with ESMTPSA id l80sm4786331wmb.2.2017.10.14.10.59.40
-	for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 14 Oct 2017 10:59:40 -0700 (PDT)
-To: grub-devel@gnu.org
-From: DC <lawmanukdc@gmail.com>
-Subject: development mailing list
-Message-ID: <bb8ea0ba-58be-1149-8f5b-ed5cee3d42c3@gmail.com>
-Date: Sat, 14 Oct 2017 18:59:39 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.3.0
-MIME-Version: 1.0
-Content-Type: text/html; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
+	(envelope-from <ingegneriaforense@alice.it>) id 1e3TeN-00038T-N9
+	for grub-devel@gnu.org; Sat, 14 Oct 2017 17:07:20 -0400
+Received: from smtp302.alice.it ([82.57.200.118]:25344)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <ingegneriaforense@alice.it>) id 1e3TeN-00035C-BK
+	for grub-devel@gnu.org; Sat, 14 Oct 2017 17:07:15 -0400
+Received: from feu6-alice (82.57.204.61) by smtp302.alice.it (8.6.060.43)
+	id 59C3C0FD00CFD6D4 for grub-devel@gnu.org;
+	Sat, 14 Oct 2017 23:07:10 +0200
+Received: from (151.45.156.63) by webmail6b.pc.tim.it;
+	Sat, 14 Oct 2017 23:07:10 +0200
+Message-ID: <15f1cb64efc.ingegneriaforense@alice.it>
+Date: Sat, 14 Oct 2017 23:07:10 +0200 (CEST)
+From: "ingegneriaforense@alice.it" <ingegneriaforense@alice.it>
+Reply-To: "ingegneriaforense@alice.it" <ingegneriaforense@alice.it>
+To: <grub-devel@gnu.org>
+Subject: R: development mailing list
+Mime-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_62932_14274065.1508015230721"
+X-Originating-IP: 151.45.156.63:65285
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c0c::236
-X-Mailman-Approved-At: Sat, 14 Oct 2017 16:49:06 -0400
+X-Received-From: 82.57.200.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -74,14 +41,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Oct 2017 17:59:48 -0000
+X-List-Received-Date: Sat, 14 Oct 2017 21:07:21 -0000
 
-<html>
-  <head>
+------=_Part_62932_14274065.1508015230721
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-    <meta http-equiv="content-type" content="text/html; charset=utf-8">
-  </head>
-  <body text="#000000" bgcolor="#FFFFFF">
+Hello,
+pls, can you tell me about which topic i contacted the grub-development mailing list ? Because the grub is currently object of my interest, please, can you tell me when i contacted you.
+I apologize in advance if i forgot something.
+I hope to hear you soon
+Best Regards.
+Vincenzo.
+
+Forensic Consultant
+Tribunale di Lecce
+
+Studio: Strada di Garibaldi - Contrada Paradisi
+73010 Lequile (LE)
+
+cell: 339.7968555
+skype: vincenzo.di_salvo
+
+
+
+
+
+----Messaggio originale----
+
+Da: lawmanukdc@gmail.com
+
+Data: 14-ott-2017 19.59
+
+A: <grub-devel@gnu.org>
+
+Ogg: development mailing list
+
+
+
+
+  
+  
+    
+pls add me to the
+        development mailing list, if this is the only way to have a
+        forum discussion to request a feature
+    
+
+
+      
+    
+thanks
+    
+
+
+    
+  
+
+
+
+
+
+
+
+------=_Part_62932_14274065.1508015230721
+Content-Type: text/html;charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,<div><br></div><div>pls, can you tell me about which topic i contacted the grub-development mailing list ?&nbsp;</div><div>Because the grub is currently object of my interest, please, can you tell me when i contacted you.</div><div><br></div><div>I apologize in advance if i forgot something.</div><div><br></div><div>I hope to hear you soon</div><div><br></div><div>Best Regards.</div><div><br></div><div>Vincenzo.<br><br>Forensic Consultant<br>Tribunale di Lecce<br><br>Studio: Strada di Garibaldi - Contrada Paradisi<br>73010 Lequile (LE)<br><br>cell: 339.7968555<br>skype: vincenzo.di_salvo<br><br>
+<br>
+<blockquote>
+----Messaggio originale----<br>
+Da: lawmanukdc@gmail.com<br>
+Data: 14-ott-2017 19.59<br>
+A: &lt;grub-devel@gnu.org&gt;<br>
+Ogg: development mailing list<br>
+<br>
+
+  <!--
+
+    
+  -->
+  
     <p><font face="Helvetica, Arial, sans-serif">pls add me to the
         development mailing list, if this is the only way to have a
         forum discussion to request a feature</font></p>
@@ -90,6 +131,12 @@ X-List-Received-Date: Sat, 14 Oct 2017 17:59:48 -0000
     <p><font face="Helvetica, Arial, sans-serif">thanks</font></p>
     <p><font face="Helvetica, Arial, sans-serif"></font><br>
     </p>
-  </body>
-</html>
+  
+
+
+<br>
+</blockquote><br>
+</div>
+------=_Part_62932_14274065.1508015230721--
+
 
