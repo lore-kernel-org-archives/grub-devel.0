@@ -1,59 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1e4RNm-0006aC-K5
-	for mharc-grub-devel@gnu.org; Tue, 17 Oct 2017 08:54:06 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49041)
+	id 1e4RpV-0005ku-HX
+	for mharc-grub-devel@gnu.org; Tue, 17 Oct 2017 09:22:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38523)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1e4RNe-0006Y8-VW
-	for grub-devel@gnu.org; Tue, 17 Oct 2017 08:54:04 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1e4RpO-0005gF-CG
+	for grub-devel@gnu.org; Tue, 17 Oct 2017 09:22:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1e4RNb-0001i2-UX
-	for grub-devel@gnu.org; Tue, 17 Oct 2017 08:53:59 -0400
-Received: from userp1040.oracle.com ([156.151.31.81]:46219)
+	(envelope-from <daniel.kiper@oracle.com>) id 1e4RpI-00056d-Fr
+	for grub-devel@gnu.org; Tue, 17 Oct 2017 09:22:38 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:30096)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1e4RNb-0001hH-Mq
-	for grub-devel@gnu.org; Tue, 17 Oct 2017 08:53:55 -0400
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	id 1e4RpI-00054d-6g
+	for grub-devel@gnu.org; Tue, 17 Oct 2017 09:22:32 -0400
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
 	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id v9HCrqGx028501
+	ESMTP id v9HDMTdn002875
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 17 Oct 2017 12:53:52 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id v9HCrqIL017504
+	Tue, 17 Oct 2017 13:22:29 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id v9HDMTFC019343
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Tue, 17 Oct 2017 12:53:52 GMT
-Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id v9HCrpcs030711;
-	Tue, 17 Oct 2017 12:53:51 GMT
+	verify=OK); Tue, 17 Oct 2017 13:22:29 GMT
+Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
+	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id v9HDMSJ4028377;
+	Tue, 17 Oct 2017 13:22:28 GMT
 Received: from olila.local.net-space.pl (/10.175.205.25)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 17 Oct 2017 05:53:51 -0700
-Date: Tue, 17 Oct 2017 14:53:45 +0200
+	with ESMTP ; Tue, 17 Oct 2017 06:22:28 -0700
+Date: Tue, 17 Oct 2017 15:22:24 +0200
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: Eric Snowberg <eric.snowberg@oracle.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Subject: Re: [PATCH] parser: Remove escape from the state transitions
-Message-ID: <20171017125345.GS7593@olila.local.net-space.pl>
-References: <20171006144735.GB2075@router-fw-old.local.net-space.pl>
-	<2118C79B-07C9-4C38-9BEF-99A9AFDF68DB@oracle.com>
-	<20171009114819.GL4307@olila.local.net-space.pl>
-	<28709149-26A7-47D9-AE0E-B7AA728E77FC@oracle.com>
-	<20171012114334.GT7593@olila.local.net-space.pl>
-	<3ADCC89C-9FE6-47E3-BD78-2EEDC96454C8@oracle.com>
-	<20171013093657.GC7593@olila.local.net-space.pl>
-	<7A17621E-0B35-44B4-A71F-1522848AE445@oracle.com>
-	<20171016084422.GL7593@olila.local.net-space.pl>
-	<2A38D0B1-B549-41BE-B657-D7EEE9F85C20@oracle.com>
+Cc: grub-devel@gnu.org, phcoder@gmail.com
+Subject: Re: [PATCH] ls: prevent double open
+Message-ID: <20171017132224.GU7593@olila.local.net-space.pl>
+References: <1508184672-164532-1-git-send-email-eric.snowberg@oracle.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2A38D0B1-B549-41BE-B657-D7EEE9F85C20@oracle.com>
+In-Reply-To: <1508184672-164532-1-git-send-email-eric.snowberg@oracle.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by userp1040.oracle.com id
-	v9HCrqGx028501
+X-Source-IP: aserv0022.oracle.com [141.146.126.234]
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
 	[fuzzy]
 X-Received-From: 156.151.31.81
@@ -68,39 +55,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Oct 2017 12:54:05 -0000
+X-List-Received-Date: Tue, 17 Oct 2017 13:22:44 -0000
 
-On Mon, Oct 16, 2017 at 02:04:17PM -0600, Eric Snowberg wrote:
-> > On Oct 16, 2017, at 2:44 AM, Daniel Kiper <daniel.kiper@oracle.com> w=
-rote:
-
-[...]
-
-> > I am a bit surprised that you are not able to quote a string but I wi=
-ll
-> > give you some examples:
-> >
-> > "/pci@306/pci@1/LSI\,mrsas@0/disk@0\,0"
-> > '/pci@306/pci@1/LSI\,mrsas@0/disk@0\,0=E2=80=99
-> > /pci@306/pci@1/LSI\\,mrsas@0/disk@0\\,0
+On Mon, Oct 16, 2017 at 01:11:12PM -0700, Eric Snowberg wrote:
+> Prevent a double open.  This can cause problems with some ieee1275
+> devices, causing the system to hang.  The double open can occur
+> as follows:
 >
-> I just tried all three combinations above, none of which worked.
-> All failed within the disk open during boot.
+> grub_ls_list_files (char *dirname, int longlist, int all, int human)
+>        dev = grub_device_open (device_name);
+>        dev remains open while:
+>        grub_normal_print_device_info (device_name);
+>                 dev = grub_device_open (name);
+>
+> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
 
-Really??? Have you tried __EXACTLY__ those listed above? At least
-one should work. Try them with echo command. In all cases you should
-see on the console: /pci@306/pci@1/LSI\,mrsas@0/disk@0\,0
-No more no less.
+In general LGTM. One nitpick...
 
-> I=E2=80=99m moving on with my other patches now. If I get time in the f=
-uture
-> I=E2=80=99ll look at solving this a different way.  But for the moment,=
- trying
-> to boot with search.fs_uuid does not work if a disk contains a comma.
+> ---
+>  grub-core/commands/ls.c |    2 ++
+>  1 files changed, 2 insertions(+), 0 deletions(-)
+>
+> diff --git a/grub-core/commands/ls.c b/grub-core/commands/ls.c
+> index 0eaf836..a7318ab 100644
+> --- a/grub-core/commands/ls.c
+> +++ b/grub-core/commands/ls.c
+> @@ -201,6 +201,8 @@ grub_ls_list_files (char *dirname, int longlist, int all, int human)
+>        if (grub_errno == GRUB_ERR_UNKNOWN_FS)
+>  	grub_errno = GRUB_ERR_NONE;
+>
+> +      grub_device_close (dev);
+> +      dev = NULL;
 
-If you __REALLY__ tried strings listed above they should work. If they do
-not then it means that search.fs_uuid further process hint somehow. Then
-probably it is a bug and should be fixed.
+I would put a comment before why it is needed.
+
+Thanks,
 
 Daniel
 
