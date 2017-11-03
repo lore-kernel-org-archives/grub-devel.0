@@ -1,39 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1e9yg7-0003Oc-LA
-	for mharc-grub-devel@gnu.org; Wed, 01 Nov 2017 15:27:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60855)
+	id 1eAaeo-0001Am-CR
+	for mharc-grub-devel@gnu.org; Fri, 03 Nov 2017 08:01:06 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36071)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <Golden_Miller83@protonmail.ch>) id 1e9yg5-0003Kq-Eb
-	for grub-devel@gnu.org; Wed, 01 Nov 2017 15:27:54 -0400
+	(envelope-from <jgross@suse.com>) id 1eAaeg-00014G-Fj
+	for grub-devel@gnu.org; Fri, 03 Nov 2017 08:01:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <Golden_Miller83@protonmail.ch>) id 1e9yg1-0007is-9a
-	for grub-devel@gnu.org; Wed, 01 Nov 2017 15:27:53 -0400
-Received: from mail4.protonmail.ch ([185.70.40.27]:20081)
+	(envelope-from <jgross@suse.com>) id 1eAaea-00085r-5W
+	for grub-devel@gnu.org; Fri, 03 Nov 2017 08:00:58 -0400
+Received: from mx2.suse.de ([195.135.220.15]:57177)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <Golden_Miller83@protonmail.ch>)
-	id 1e9yg0-0007hY-Rr
-	for grub-devel@gnu.org; Wed, 01 Nov 2017 15:27:49 -0400
-Date: Wed, 01 Nov 2017 15:27:20 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.ch;
-	s=default; t=1509564447;
-	bh=bmBayPOP4DSf3gn+fi9a54Y7CZSs9M/a861Mf5iu45g=;
-	h=Date:To:From:Reply-To:Subject:In-Reply-To:References:Feedback-ID:
-	From;
-	b=RA/ORaXXajB25AtwkhIQ8riTw4WlvrLhoUq/dTEG1jaoYDTGu0ceii5vN8FRQVwR5
-	WL0s0ZLpLv2Kw2YbbAqBhin3zGN8Ur/6Ujs3hITYwyU92Kjl7AZNpY7emEtovRmihE
-	/InE7/byTnRDhAMy903zd8jsn1wRrzYbcnSA+Qhw=
-To: The development of GNU GRUB <grub-devel@gnu.org>
-From: Jordan Glover <Golden_Miller83@protonmail.ch>
-Reply-To: Jordan Glover <Golden_Miller83@protonmail.ch>
-Subject: Re: [PATCH] Fix grub-mkconfig detecting .sig files as system images
-Message-ID: <sJLnFRjIw_jrjO9UU776R_8sUpupzFZUoaE4Uh3GOvpl7lZV9JdSUemBQ5ilFeSKNgumqtUkleVGtlQjkwSvcVDH864uYdlBNbbGZo26e6E=@protonmail.ch>
-In-Reply-To: <txjakh08qtEA_TlwqMEUYLZgCOayU9Bdw72EdMMUXbnIEFnuiNhXxJGk_s8RaMWaF4Ceius1d_TEzJejZx39kEV6xN0kXdR9cY-MEL11uHM=@protonmail.ch>
-References: <txjakh08qtEA_TlwqMEUYLZgCOayU9Bdw72EdMMUXbnIEFnuiNhXxJGk_s8RaMWaF4Ceius1d_TEzJejZx39kEV6xN0kXdR9cY-MEL11uHM=@protonmail.ch>
-Feedback-ID: QEdvdaLhFJaqnofhWA-dldGwsuoeDdDw7vz0UPs8r8sanA3bIt8zJdf4aDqYKSy4gJuZ0WvFYJtvq21y6ge_uQ==:Ext:ProtonMail
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1eAaeZ-00083P-V7
+	for grub-devel@gnu.org; Fri, 03 Nov 2017 08:00:52 -0400
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id 11A84ADE4;
+	Fri,  3 Nov 2017 12:00:47 +0000 (UTC)
+Subject: Re: [Xen-devel] Xen PVH support in grub2
+To: =?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	xen-devel <xen-devel@lists.xenproject.org>,
+	Daniel Kiper <daniel.kiper@oracle.com>
+References: <11dda1ae-5b70-41fe-a592-39750a74e5d7@suse.com>
+	<20170929152439.iibhzqtwfmqi4yx2@dhcp-3-128.uk.xensource.com>
+	<230ef18e-6739-58c6-1f95-b04e7245beaf@suse.com>
+	<20170929155104.45wv3c7civz6uif6@dhcp-3-128.uk.xensource.com>
+From: Juergen Gross <jgross@suse.com>
+Message-ID: <fd4dc0be-57a3-6548-b111-7d3b324f39d3@suse.com>
+Date: Fri, 3 Nov 2017 13:00:46 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.4.0
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="b1_75f4cb365f1821b8dd20dd0891d35a05"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 185.70.40.27
+In-Reply-To: <20170929155104.45wv3c7civz6uif6@dhcp-3-128.uk.xensource.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: de-DE
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic] [fuzzy]
+X-Received-From: 195.135.220.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,118 +49,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Nov 2017 19:27:54 -0000
+X-List-Received-Date: Fri, 03 Nov 2017 12:01:04 -0000
 
-This is a multi-part message in MIME format.
+On 29/09/17 17:51, Roger Pau Monn=C3=A9 wrote:
+> On Fri, Sep 29, 2017 at 03:33:58PM +0000, Juergen Gross wrote:
+>> On 29/09/17 17:24, Roger Pau Monn=C3=A9 wrote:
+>>> On Fri, Sep 29, 2017 at 02:46:53PM +0000, Juergen Gross wrote:
+>>> Then, I also wonder whether it would make sense for this grub to load
+>>> the kernel using the PVH entry point or the native entry point. Would
+>>> it be possible to boot a Linux kernel up to the point where cpuid can
+>>> be used inside of a PVH container?
+>>
+>> I don't think today's Linux allows that. This has been discussed
+>> very thoroughly at the time Boris added PVH V2 support to the kernel.
+>=20
+> OK, I'm not going to insist on that, but my plans for FreeBSD is to
+> make the native entry point capable of booting inside of a PVH
+> container up to the point where cpuid (or whatever method) can be used
+> to detect the environment.
 
---b1_75f4cb365f1821b8dd20dd0891d35a05
-Content-Type: multipart/alternative;
-	boundary="b2_75f4cb365f1821b8dd20dd0891d35a05"
-
---b2_75f4cb365f1821b8dd20dd0891d35a05
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
-
-SSdtIHJlLXNlbmRpbmcgdGhpcyBwYXRjaCBhbmQgaSB0cnkgdG8gbWFrZSBpdCBjbGVhcmVyIHRo
-aXMgdGltZS4KCldoZW4geW91IGluc3RhbGwgZ3J1YiB3aXRoIGdydWItaW5zdGFsbCAtLXB1Ymtl
-eSBvcHRpb24gYW5kIHNldCAiY2hlY2tfc2lnbmF0dXJlcyIgaW4gZ3J1Yi5jZmcsCnlvdSBjYW4g
-c2lnbiBhbmQgdmVyaWZ5IGtlcm5lbCBpbWFnZXMgbG9hZGVkIGJ5IGdydWIuIFVuZm9ydHVuYXRl
-bHkgZ3J1Yi1ta2NvbmZpZyBkZXRlY3RzCmRldGFjaGVkIHNpZ25hdHVyZXMgd2l0aCAiLnNpZyIg
-ZXh0ZW5zaW9uIGFzIHZhbGlkIGtlcm5lbCBpbWFnZXMgYW5kIGFkZHMgdGhlbSB0byBtZW51ZW50
-cnkKaW4gZ3J1Yi5jZmcuCgpJdCBtZWFucyBmb3IgZXZlcnkgc2lnbmVkIGtlcm5lbCBpbWFnZSBn
-cnViIGFkZHMgdHdvIGVudHJpZXMgaW4gbWVudSBhbmQgb25lIG9mCnRoZW0gaXMgb2J2aW91c2x5
-IGludmFsaWQuIEJlbG93IGFyZSB0d28gZXhhbXBsZSBmaWxlcyB3aGljaCB3aWxsIGJlIGRldGVj
-dGVkIGFzIHR3byBrZXJuZWwKaW1hZ2VzIGluc3RlYWQgb2Ygb25lOgoKL2Jvb3Qvdm1saW51ei00
-LjkteDg2XzY0Ci9ib290L3ZtbGludXotNC45LXg4Nl82NC5zaWcKCk15IHBhdGNoIGZpeGVzIHRo
-aXMgYmVoYXZpb3IgYnkgYWRkaW5nICIuc2lnIiBmaWxlbmFtZSBleHRlbnNpb24gdG8gYWxyZWFk
-eSBleGl0aW5nIGJsYWNrbGlzdC4KCkpvcmRhbgotLS0tLS0tLS0tLS0tLS0tLS0KCmdydWItbWtj
-b25maWcgZGV0ZWN0cyBkZXRhY2hlZCBSU0Egc2lnbmF0dXJlcyBmb3Iga2VybmVsIGltYWdlcyB1
-c2VkIGZvciBzaWduYXR1cmUgY2hlY2tpbmcgYXMgdmFsaWQgaW1hZ2VzIGFuZCBhZGRzIHRoZW0g
-dG8gZ3J1Yi5jZmcKYXMgc2VwYXJldGUgbWVudWVudHJpZXMuIFRoaXMgcGF0Y2ggYWRkcyAuc2ln
-IGV4dGVuc2lvbiB0byBjb21tb24gYmxhY2tsaXN0LgoKU2lnbmVkLW9mZi1ieTogSm9yZGFuIEds
-b3ZlciA8R29sZGVuX01pbGxlcjgzQHByb3Rvbm1haWwuY2g+Ci0tLQogdXRpbC9ncnViLW1rY29u
-ZmlnX2xpYi5pbiB8IDEgKwogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCspCgpkaWZmIC0t
-Z2l0IGEvdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbiBiL3V0aWwvZ3J1Yi1ta2NvbmZpZ19saWIu
-aW4KaW5kZXggNjBiMzFjYS4uMGY4MDFjYSAxMDA2NDQKLS0tIGEvdXRpbC9ncnViLW1rY29uZmln
-X2xpYi5pbgorKysgYi91dGlsL2dydWItbWtjb25maWdfbGliLmluCkBAIC0xODgsNiArMTg4LDcg
-QEAgZ3J1Yl9maWxlX2lzX25vdF9nYXJiYWdlICgpCiAgICAgICAqLmRwa2ctKikgcmV0dXJuIDEg
-OzsgIyBkZWJpYW4gZHBrZwogICAgICAgKi5ycG1zYXZlfCoucnBtbmV3KSByZXR1cm4gMSA7Owog
-ICAgICAgUkVBRE1FKnwqL1JFQURNRSopICByZXR1cm4gMSA7OyAjIGRvY3VtZW50YXRpb24KKyAg
-ICAgICouc2lnKSByZXR1cm4gMSA7OyAjIHNpZ25hdHVyZXMKICAgICBlc2FjCiAgIGVsc2UKICAg
-ICByZXR1cm4gMQotLQoyLjE1LjA=
+Looking more thoroughly into the Linux boot code I think this could
+work for Linux, too. But only if we can tell PVH from HVM in the guest.
+How would you do that in FreeBSD? Via flags in the boot params? This
+would the have to be done in the boot loader (e.g. grub or OVMF).
 
 
---b2_75f4cb365f1821b8dd20dd0891d35a05
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: base64
-
-PGRpdj5JJ20gcmUtc2VuZGluZyB0aGlzIHBhdGNoIGFuZCBpIHRyeSB0byBtYWtlIGl0IGNsZWFy
-ZXIgdGhpcyB0aW1lLjxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PldoZW4geW91IGluc3Rh
-bGwgZ3J1YiB3aXRoIGdydWItaW5zdGFsbCAtLXB1YmtleSBvcHRpb24gYW5kIHNldCAiY2hlY2tf
-c2lnbmF0dXJlcyIgaW4gZ3J1Yi5jZmcsIDxicj48L2Rpdj48ZGl2PnlvdSBjYW4gc2lnbiBhbmQg
-dmVyaWZ5IGtlcm5lbCBpbWFnZXMgbG9hZGVkIGJ5IGdydWIuIFVuZm9ydHVuYXRlbHkgZ3J1Yi1t
-a2NvbmZpZyBkZXRlY3RzIDxicj48L2Rpdj48ZGl2PmRldGFjaGVkIHNpZ25hdHVyZXMgd2l0aCAi
-LnNpZyIgZXh0ZW5zaW9uIGFzIHZhbGlkIGtlcm5lbCBpbWFnZXMgYW5kIGFkZHMgdGhlbSB0byBt
-ZW51ZW50cnk8YnI+PC9kaXY+PGRpdj5pbiBncnViLmNmZy48YnI+PC9kaXY+PGRpdj48YnI+PC9k
-aXY+PGRpdj5JdCBtZWFucyBmb3IgZXZlcnkgc2lnbmVkIGtlcm5lbCBpbWFnZSBncnViIGFkZHMg
-dHdvIGVudHJpZXMgaW4gbWVudSBhbmQgb25lIG9mIDxicj48L2Rpdj48ZGl2PnRoZW0gaXMgb2J2
-aW91c2x5IGludmFsaWQuIEJlbG93IGFyZSB0d28gZXhhbXBsZSBmaWxlcyB3aGljaCB3aWxsIGJl
-IGRldGVjdGVkIGFzIHR3byBrZXJuZWw8YnI+PC9kaXY+PGRpdj4gaW1hZ2VzIGluc3RlYWQgb2Yg
-b25lOjxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2Pi9ib290L3ZtbGludXotNC45LXg4Nl82
-NDxicj48L2Rpdj48ZGl2Pi9ib290L3ZtbGludXotNC45LXg4Nl82NC5zaWc8YnI+PC9kaXY+PGRp
-dj4gPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+TXkgcGF0Y2ggZml4ZXMgdGhpcyBiZWhh
-dmlvciBieSBhZGRpbmcgIi5zaWciIGZpbGVuYW1lIGV4dGVuc2lvbiB0byBhbHJlYWR5IGV4aXRp
-bmcgYmxhY2tsaXN0Ljxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PkpvcmRhbjxicj48L2Rp
-dj48ZGl2Pi0tLS0tLS0tLS0tLS0tLS0tLTxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2Pmdy
-dWItbWtjb25maWcgZGV0ZWN0cyBkZXRhY2hlZCBSU0Egc2lnbmF0dXJlcyBmb3Iga2VybmVsIGlt
-YWdlcyB1c2VkIGZvciBzaWduYXR1cmUgY2hlY2tpbmcgYXMgdmFsaWQgaW1hZ2VzIGFuZCBhZGRz
-IHRoZW0gdG8gZ3J1Yi5jZmc8YnI+YXMgc2VwYXJldGUgbWVudWVudHJpZXMuIFRoaXMgcGF0Y2gg
-YWRkcyAuc2lnIGV4dGVuc2lvbiB0byBjb21tb24gYmxhY2tsaXN0Ljxicj48YnI+U2lnbmVkLW9m
-Zi1ieTogSm9yZGFuIEdsb3ZlciAmbHQ7R29sZGVuX01pbGxlcjgzQHByb3Rvbm1haWwuY2gmZ3Q7
-PGJyPi0tLTxicj4mbmJzcDt1dGlsL2dydWItbWtjb25maWdfbGliLmluIHwgMSArPGJyPiZuYnNw
-OzEgZmlsZSBjaGFuZ2VkLCAxIGluc2VydGlvbigrKTxicj48YnI+ZGlmZiAtLWdpdCBhL3V0aWwv
-Z3J1Yi1ta2NvbmZpZ19saWIuaW4gYi91dGlsL2dydWItbWtjb25maWdfbGliLmluPGJyPmluZGV4
-IDYwYjMxY2EuLjBmODAxY2EgMTAwNjQ0PGJyPi0tLSBhL3V0aWwvZ3J1Yi1ta2NvbmZpZ19saWIu
-aW48YnI+KysrIGIvdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbjxicj5AQCAtMTg4LDYgKzE4OCw3
-IEBAIGdydWJfZmlsZV9pc19ub3RfZ2FyYmFnZSAoKTxicj4mbmJzcDsmbmJzcDsmbmJzcDsmbmJz
-cDsmbmJzcDsmbmJzcDsgKi5kcGtnLSopIHJldHVybiAxIDs7ICMgZGViaWFuIGRwa2c8YnI+Jm5i
-c3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7ICoucnBtc2F2ZXwqLnJwbW5ldykgcmV0
-dXJuIDEgOzs8YnI+Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7Jm5ic3A7IFJFQURNRSp8
-Ki9SRUFETUUqKSZuYnNwOyByZXR1cm4gMSA7OyAjIGRvY3VtZW50YXRpb248YnI+KyZuYnNwOyZu
-YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyAqLnNpZykgcmV0dXJuIDEgOzsgIyBzaWduYXR1cmVzPGJy
-PiZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyBlc2FjPGJyPiZuYnNwOyZuYnNwOyBlbHNlPGJyPiZu
-YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyByZXR1cm4gMTxicj4tLSA8YnI+Mi4xNS4wPGJyPjwvZGl2
-PjxkaXY+PGJyPjwvZGl2Pg==
-
-
-
---b2_75f4cb365f1821b8dd20dd0891d35a05--
-
---b1_75f4cb365f1821b8dd20dd0891d35a05
-Content-Type: text/x-patch; name="grub-mkconfig-add-.sig-files-to-garbage-blacklist.patch"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename=grub-mkconfig-add-.sig-files-to-garbage-blacklist.patch
-
-RnJvbSBjYmI5ZDE0ZGQ1MzI4ZDI5ZGVjYWEyYjA1N2NiYTE1OTM3NDJiNmIyIE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBKb3JkYW4gR2xvdmVyIDxHb2xkZW5fTWlsbGVyODNAcHJvdG9u
-bWFpbC5jaD4KRGF0ZTogV2VkLCAxIE5vdiAyMDE3IDE5OjQ1OjUyICswMTAwClN1YmplY3Q6IFtQ
-QVRDSF0gZ3J1Yi1ta2NvbmZpZzogYWRkIC5zaWcgZmlsZXMgdG8gZ2FyYmFnZSBibGFja2xpc3QK
-CmdydWItbWtjb25maWcgZGV0ZWN0cyBkZXRhY2hlZCBSU0Egc2lnbmF0dXJlcyBmb3Iga2VybmVs
-IGltYWdlcyB1c2VkIGZvciBzaWduYXR1cmUgY2hlY2tpbmcgYXMgdmFsaWQgaW1hZ2VzIGFuZCBh
-ZGRzIHRoZW0gdG8gZ3J1Yi5jZmcKYXMgc2VwYXJldGUgbWVudWVudHJpZXMuIFRoaXMgcGF0Y2gg
-YWRkcyAuc2lnIGV4dGVuc2lvbiB0byBjb21tb24gYmxhY2tsaXN0LgoKU2lnbmVkLW9mZi1ieTog
-Sm9yZGFuIEdsb3ZlciA8R29sZGVuX01pbGxlcjgzQHByb3Rvbm1haWwuY2g+Ci0tLQogdXRpbC9n
-cnViLW1rY29uZmlnX2xpYi5pbiB8IDEgKwogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCsp
-CgpkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLW1rY29uZmlnX2xpYi5pbiBiL3V0aWwvZ3J1Yi1ta2Nv
-bmZpZ19saWIuaW4KaW5kZXggNjBiMzFjYS4uMGY4MDFjYSAxMDA2NDQKLS0tIGEvdXRpbC9ncnVi
-LW1rY29uZmlnX2xpYi5pbgorKysgYi91dGlsL2dydWItbWtjb25maWdfbGliLmluCkBAIC0xODgs
-NiArMTg4LDcgQEAgZ3J1Yl9maWxlX2lzX25vdF9nYXJiYWdlICgpCiAgICAgICAqLmRwa2ctKikg
-cmV0dXJuIDEgOzsgIyBkZWJpYW4gZHBrZwogICAgICAgKi5ycG1zYXZlfCoucnBtbmV3KSByZXR1
-cm4gMSA7OwogICAgICAgUkVBRE1FKnwqL1JFQURNRSopICByZXR1cm4gMSA7OyAjIGRvY3VtZW50
-YXRpb24KKyAgICAgICouc2lnKSByZXR1cm4gMSA7OyAjIHNpZ25hdHVyZXMKICAgICBlc2FjCiAg
-IGVsc2UKICAgICByZXR1cm4gMQotLSAKMi4xNS4wCgo=
-
-
---b1_75f4cb365f1821b8dd20dd0891d35a05--
-
+Juergen
 
