@@ -1,27 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eAgdK-0006yW-GJ
-	for mharc-grub-devel@gnu.org; Fri, 03 Nov 2017 14:23:58 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52033)
+	id 1eAgnB-0001Pz-Kz
+	for mharc-grub-devel@gnu.org; Fri, 03 Nov 2017 14:34:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53756)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eAgdH-0006yL-Vv
-	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:23:56 -0400
+	(envelope-from <boris.ostrovsky@oracle.com>) id 1eAgnA-0001Pf-1N
+	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:34:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eAgdE-0005qS-Q6
-	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:23:55 -0400
-Received: from mx2.suse.de ([195.135.220.15]:45595)
+	(envelope-from <boris.ostrovsky@oracle.com>) id 1eAgn6-0003a5-RE
+	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:34:08 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:38488)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1eAgdE-0005oy-JY
-	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:23:52 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 4A0FDADDA;
-	Fri,  3 Nov 2017 18:23:51 +0000 (UTC)
+	(Exim 4.71) (envelope-from <boris.ostrovsky@oracle.com>)
+	id 1eAgn6-0003ZS-IF
+	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:34:04 -0400
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id vA3IXx0m025274
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 3 Nov 2017 18:33:59 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id vA3IXwtK001217
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Fri, 3 Nov 2017 18:33:59 GMT
+Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
+	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id vA3IXv68008755;
+	Fri, 3 Nov 2017 18:33:58 GMT
+Received: from dhcp-burlington7-2nd-B-east-10-152-55-162.usdhcp.oraclecorp.com
+	(/10.152.32.65) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 03 Nov 2017 11:33:57 -0700
 Subject: Re: [Xen-devel] Xen PVH support in grub2
-To: Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	=?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <daniel.kiper@oracle.com>,
-	xen-devel <xen-devel@lists.xenproject.org>
+To: Juergen Gross <jgross@suse.com>, =?UTF-8?Q?Roger_Pau_Monn=c3=a9?=
+	<roger.pau@citrix.com>
 References: <11dda1ae-5b70-41fe-a592-39750a74e5d7@suse.com>
 	<20170929152439.iibhzqtwfmqi4yx2@dhcp-3-128.uk.xensource.com>
 	<230ef18e-6739-58c6-1f95-b04e7245beaf@suse.com>
@@ -37,19 +46,23 @@ References: <11dda1ae-5b70-41fe-a592-39750a74e5d7@suse.com>
 	<82a3aa2a-dc63-01c0-737c-8c0529850d6d@suse.com>
 	<3c916549-7f0c-b676-4bbe-08be68534afe@suse.com>
 	<85903a23-a8eb-09cf-7858-f0b8a73bc2f9@oracle.com>
-From: Juergen Gross <jgross@suse.com>
-Message-ID: <fceea314-cbed-6a6e-ffe4-34410793e20c@suse.com>
-Date: Fri, 3 Nov 2017 19:23:50 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.4.0
+	<fceea314-cbed-6a6e-ffe4-34410793e20c@suse.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <daniel.kiper@oracle.com>,
+	xen-devel <xen-devel@lists.xenproject.org>
+From: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Message-ID: <cbbd82aa-a412-4115-9f60-59b62beb306c@oracle.com>
+Date: Fri, 3 Nov 2017 14:35:29 -0400
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.8.0
 MIME-Version: 1.0
-In-Reply-To: <85903a23-a8eb-09cf-7858-f0b8a73bc2f9@oracle.com>
+In-Reply-To: <fceea314-cbed-6a6e-ffe4-34410793e20c@suse.com>
 Content-Type: text/plain; charset=utf-8
-Content-Language: de-DE
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 195.135.220.15
+X-Source-IP: userv0022.oracle.com [156.151.31.74]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,31 +74,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Nov 2017 18:23:57 -0000
+X-List-Received-Date: Fri, 03 Nov 2017 18:34:09 -0000
 
-On 03/11/17 19:19, Boris Ostrovsky wrote:
-> On 11/03/2017 02:05 PM, Juergen Gross wrote:
+On 11/03/2017 02:23 PM, Juergen Gross wrote:
+> On 03/11/17 19:19, Boris Ostrovsky wrote:
+>> On 11/03/2017 02:05 PM, Juergen Gross wrote:
+>>> So again the question: how to tell whether we are PVH or HVM in
+>>> init_hypervisor_platform()? ACPi tables are scanned way later...
+>> Can we make grub/OVMF append a boot option?
 >>
->> So again the question: how to tell whether we are PVH or HVM in
->> init_hypervisor_platform()? ACPi tables are scanned way later...
-> 
-> Can we make grub/OVMF append a boot option?
-> 
-> Or set setup_header.hardware_subarch to something? We already have
-> X86_SUBARCH_XEN but it is only used by PV.  Or we might be able to use
-> hardware_subarch_data (will need to get a buy-in from x86 maintainers, I
-> think).
+>> Or set setup_header.hardware_subarch to something? We already have
+>> X86_SUBARCH_XEN but it is only used by PV.  Or we might be able to use
+>> hardware_subarch_data (will need to get a buy-in from x86 maintainers, I
+>> think).
+> But wouldn't this break the idea to reuse the native boot paths in
+> grub/OVMF without further modifications?
 
-But wouldn't this break the idea to reuse the native boot paths in
-grub/OVMF without further modifications?
+WDYM? We will have to have some sort of a plugin in either one to build
+the zeropage anyway. So we'd set hardware_subarch there, in addition to
+other things like setting memory and such.
 
-I'd rather have a way to ask the hypervisor whether we are in PVH mode
-(e.g. via CPUID or a hypercall to test for a devicemodel having itself
-registered).
+-boris
 
-In case we need to set an indicator in zeropage I'd opt for reusing
-X86_SUBARCH_XEN.
+>
+> I'd rather have a way to ask the hypervisor whether we are in PVH mode
+> (e.g. via CPUID or a hypercall to test for a devicemodel having itself
+> registered).
+>
+> In case we need to set an indicator in zeropage I'd opt for reusing
+> X86_SUBARCH_XEN.
+>
+>
+> Juergen
 
-
-Juergen
 
