@@ -1,28 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eAgzw-0007jH-09
-	for mharc-grub-devel@gnu.org; Fri, 03 Nov 2017 14:47:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57212)
+	id 1eAhBf-0004ZG-AX
+	for mharc-grub-devel@gnu.org; Fri, 03 Nov 2017 14:59:27 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60444)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eAgzt-0007hc-Bv
-	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:47:18 -0400
+	(envelope-from <boris.ostrovsky@oracle.com>) id 1eAhBc-0004Yw-EG
+	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:59:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eAgzq-0005T7-AT
-	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:47:17 -0400
-Received: from mx2.suse.de ([195.135.220.15]:47797)
+	(envelope-from <boris.ostrovsky@oracle.com>) id 1eAhBX-00089c-Jy
+	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:59:24 -0400
+Received: from userp1040.oracle.com ([156.151.31.81]:49623)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1eAgzq-0005RM-3B
-	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:47:14 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id C3600ABB1;
-	Fri,  3 Nov 2017 18:47:12 +0000 (UTC)
+	(Exim 4.71) (envelope-from <boris.ostrovsky@oracle.com>)
+	id 1eAhBX-000898-An
+	for grub-devel@gnu.org; Fri, 03 Nov 2017 14:59:19 -0400
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id vA3IxFVT018496
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 3 Nov 2017 18:59:15 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id vA3IxFa0032317
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Fri, 3 Nov 2017 18:59:15 GMT
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id vA3IxEQZ006424;
+	Fri, 3 Nov 2017 18:59:14 GMT
+Received: from dhcp-burlington7-2nd-B-east-10-152-55-162.usdhcp.oraclecorp.com
+	(/10.152.32.65) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 03 Nov 2017 11:59:14 -0700
 Subject: Re: [Xen-devel] Xen PVH support in grub2
-To: =?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
-Cc: Boris Ostrovsky <boris.ostrovsky@oracle.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <daniel.kiper@oracle.com>,
-	xen-devel <xen-devel@lists.xenproject.org>
-References: <7d4ea582-e936-35bf-fadb-58e11b1315ee@suse.com>
+To: Juergen Gross <jgross@suse.com>, =?UTF-8?Q?Roger_Pau_Monn=c3=a9?=
+	<roger.pau@citrix.com>
+References: <11dda1ae-5b70-41fe-a592-39750a74e5d7@suse.com>
+	<20170929152439.iibhzqtwfmqi4yx2@dhcp-3-128.uk.xensource.com>
+	<230ef18e-6739-58c6-1f95-b04e7245beaf@suse.com>
+	<20170929155104.45wv3c7civz6uif6@dhcp-3-128.uk.xensource.com>
+	<fd4dc0be-57a3-6548-b111-7d3b324f39d3@suse.com>
+	<20171103121750.jztbuimjjt34efk6@dhcp-3-128.uk.xensource.com>
+	<7d4ea582-e936-35bf-fadb-58e11b1315ee@suse.com>
 	<20171103140722.lrlokgese4mttojs@dhcp-3-128.uk.xensource.com>
 	<ce48c908-2dfc-828e-7074-d1dbdff44688@suse.com>
 	<e7160afa-36d5-cb23-c54e-613ea167c52d@oracle.com>
@@ -32,20 +47,24 @@ References: <7d4ea582-e936-35bf-fadb-58e11b1315ee@suse.com>
 	<3c916549-7f0c-b676-4bbe-08be68534afe@suse.com>
 	<85903a23-a8eb-09cf-7858-f0b8a73bc2f9@oracle.com>
 	<fceea314-cbed-6a6e-ffe4-34410793e20c@suse.com>
-	<20171103183738.ball4ynnnu6ijq65@dhcp-3-128.uk.xensource.com>
-From: Juergen Gross <jgross@suse.com>
-Message-ID: <227a6bc2-75e0-0615-56e5-ea47222c1a21@suse.com>
-Date: Fri, 3 Nov 2017 19:47:12 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.4.0
+	<cbbd82aa-a412-4115-9f60-59b62beb306c@oracle.com>
+	<8b518988-dc93-1a82-5055-c3effaf3355a@suse.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <daniel.kiper@oracle.com>,
+	xen-devel <xen-devel@lists.xenproject.org>
+From: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Message-ID: <f5214118-8977-861a-9426-13f4ec12d57e@oracle.com>
+Date: Fri, 3 Nov 2017 15:00:41 -0400
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.8.0
 MIME-Version: 1.0
-In-Reply-To: <20171103183738.ball4ynnnu6ijq65@dhcp-3-128.uk.xensource.com>
+In-Reply-To: <8b518988-dc93-1a82-5055-c3effaf3355a@suse.com>
 Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 195.135.220.15
+Content-Transfer-Encoding: 7bit
+X-Source-IP: userv0021.oracle.com [156.151.31.71]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,52 +76,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Nov 2017 18:47:18 -0000
+X-List-Received-Date: Fri, 03 Nov 2017 18:59:25 -0000
 
-On 03/11/17 19:37, Roger Pau Monn=C3=A9 wrote:
-> On Fri, Nov 03, 2017 at 07:23:50PM +0100, Juergen Gross wrote:
->> On 03/11/17 19:19, Boris Ostrovsky wrote:
->>> On 11/03/2017 02:05 PM, Juergen Gross wrote:
+On 11/03/2017 02:40 PM, Juergen Gross wrote:
+> On 03/11/17 19:35, Boris Ostrovsky wrote:
+>> On 11/03/2017 02:23 PM, Juergen Gross wrote:
+>>> On 03/11/17 19:19, Boris Ostrovsky wrote:
+>>>> On 11/03/2017 02:05 PM, Juergen Gross wrote:
+>>>>> So again the question: how to tell whether we are PVH or HVM in
+>>>>> init_hypervisor_platform()? ACPi tables are scanned way later...
+>>>> Can we make grub/OVMF append a boot option?
 >>>>
->>>> So again the question: how to tell whether we are PVH or HVM in
->>>> init_hypervisor_platform()? ACPi tables are scanned way later...
->>>
->>> Can we make grub/OVMF append a boot option?
->>>
->>> Or set setup_header.hardware_subarch to something? We already have
->>> X86_SUBARCH_XEN but it is only used by PV.  Or we might be able to us=
-e
->>> hardware_subarch_data (will need to get a buy-in from x86 maintainers=
-, I
->>> think).
->>
->> But wouldn't this break the idea to reuse the native boot paths in
->> grub/OVMF without further modifications?
->>
->> I'd rather have a way to ask the hypervisor whether we are in PVH mode
->> (e.g. via CPUID or a hypercall to test for a devicemodel having itself
->> registered).
->=20
-> Keep in mind that from Xen's PoV PVH is just a HVM guest. Xen
-> currently keeps a bitmap of the emulated devices that are available to
-> a guest, but that's so far an internal field. We could consider
-> exporting this on a cpuid leaf, but then we need to make it a fixed
-> ABI.
->=20
-> Maybe we can make a list of platform devices that are not available on
-> PVH and that Linux assumes to be present?
+>>>> Or set setup_header.hardware_subarch to something? We already have
+>>>> X86_SUBARCH_XEN but it is only used by PV.  Or we might be able to use
+>>>> hardware_subarch_data (will need to get a buy-in from x86 maintainers, I
+>>>> think).
+>>> But wouldn't this break the idea to reuse the native boot paths in
+>>> grub/OVMF without further modifications?
+>> WDYM? We will have to have some sort of a plugin in either one to build
+>> the zeropage anyway. So we'd set hardware_subarch there, in addition to
+>> other things like setting memory and such.
+> But isn't the zeropage already being built? I admit that setting subarch
+> isn't a big deal, but using another entry with a passed-through pvh
+> start struct isn't either...
 
-The main problem in Linux is that we have to know whether we are a HVM
-or a PVH guest. Okay, we could scan for the Xen PCI-device to make the
-distinction, but this is again rather late in the boot process.
+I don't follow, sorry. My understanding is that zeropage will be built
+by PVH-enlightened grub so part of this process would be setting the
+subarch bit.
 
-Using implicit assumptions is normally a bad way to make such a
-decision. I'd rather be either told by the boot loader I'm running as
-PVH guest (and the boot loader does know it), or I want to ask the
-hypervisor (which right now doesn't know), or I need another clear
-distinction like the existence of the Xen PCI-device (which might be
-a problem in the future for a PVH dom0 in a nested Xen environment).
-
-
-Juergen
+-boris
 
