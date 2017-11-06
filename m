@@ -1,45 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eBfhj-0000jY-Oo
-	for mharc-grub-devel@gnu.org; Mon, 06 Nov 2017 06:36:35 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35855)
+	id 1eBic1-0006rW-HR
+	for mharc-grub-devel@gnu.org; Mon, 06 Nov 2017 09:42:53 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37706)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eBfhh-0000jI-67
-	for grub-devel@gnu.org; Mon, 06 Nov 2017 06:36:34 -0500
+	(envelope-from <ronak3shah1@gmail.com>) id 1eBhDD-0003QS-9s
+	for grub-devel@gnu.org; Mon, 06 Nov 2017 08:13:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eBfhd-0000Y1-WB
-	for grub-devel@gnu.org; Mon, 06 Nov 2017 06:36:33 -0500
-Received: from mx2.suse.de ([195.135.220.15]:35776)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1eBfhd-0000Xf-PE
-	for grub-devel@gnu.org; Mon, 06 Nov 2017 06:36:29 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 5F89FABFA;
-	Mon,  6 Nov 2017 11:36:28 +0000 (UTC)
-Subject: Re: [Xen-devel] Xen PVH support in grub2
-To: =?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <daniel.kiper@oracle.com>,
-	xen-devel <xen-devel@lists.xenproject.org>
-References: <11dda1ae-5b70-41fe-a592-39750a74e5d7@suse.com>
-	<20170929152439.iibhzqtwfmqi4yx2@dhcp-3-128.uk.xensource.com>
-	<230ef18e-6739-58c6-1f95-b04e7245beaf@suse.com>
-	<20170929155104.45wv3c7civz6uif6@dhcp-3-128.uk.xensource.com>
-	<fd4dc0be-57a3-6548-b111-7d3b324f39d3@suse.com>
-	<20171103121750.jztbuimjjt34efk6@dhcp-3-128.uk.xensource.com>
-From: Juergen Gross <jgross@suse.com>
-Message-ID: <d3bd920e-7d3d-c26e-5813-8cd871479596@suse.com>
-Date: Mon, 6 Nov 2017 12:36:26 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.4.0
+	(envelope-from <ronak3shah1@gmail.com>) id 1eBhD9-0006Xk-4e
+	for grub-devel@gnu.org; Mon, 06 Nov 2017 08:13:11 -0500
+Received: from mail-qk0-x233.google.com ([2607:f8b0:400d:c09::233]:48114)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <ronak3shah1@gmail.com>)
+	id 1eBhD8-0006Wx-Vu
+	for grub-devel@gnu.org; Mon, 06 Nov 2017 08:13:07 -0500
+Received: by mail-qk0-x233.google.com with SMTP id m189so10807397qke.4
+	for <grub-devel@gnu.org>; Mon, 06 Nov 2017 05:13:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=ywEzBf8POs32TxSpZfyIPXatvfRNx1MbMJSFh6fUlBo=;
+	b=M6LUau5MA9W1I4+YDOGsxCjt50zQliU3VppX33Wf6E+SdkxHnqKMjMP+4vnol5eKO+
+	zvRUzHvSkIFGAG6ZnfRL3fei+C/ueKoGlw1wc4r5WyEEY91lCfomJib6S71JTXQFW2jH
+	uMMmbmphhVyUgAAFHAGlVok9ODBgQ8D3JIze0By25GqjQPJuuJUuXzbg8m6Penhh2hkJ
+	yzo73VeIqEF86/Tl6RoMYau6p8QUz0lNdS0fLCwgYkfzcXWE6pG2MmDL9CcAhAhrr3/7
+	QgiV1ESt3TEBgwPC/yWg+bV1ERFZelJxiYt8HzC8E3JhnyCvUngVBZ7/TCTfepgkhOKu
+	8Ppg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=ywEzBf8POs32TxSpZfyIPXatvfRNx1MbMJSFh6fUlBo=;
+	b=LcUXVw193EncspWxL7iG8TtI+YcuJ2nC6u2igWvgnEzcqJy9RUUnHTpdihSrPlIDgq
+	QmCCin9ahyqqxXVXMoXQUTQIApYumwbYFi+gSy00wXODFj0UqYunYyXXqFahv2fl3qQK
+	yG2ggS9eyyCkGvHSlCY7ZlEOXnBl4wHc9KEHWmRH8UFyV5apHSr1CW5AI53DooBSFIUy
+	GU/Oq1//HMKNKUlB9jm0hevhn/JgMsUEOFUm9MMwUfnED/F073iHELXGUvy2ICrEuTx7
+	LV4d6+6b9dA7zR7Hl1LBKWTiQ6oVsTgcjs6xl6H3ikeypxKytQHrnyI0VoGYWWcdG2zz
+	9zCQ==
+X-Gm-Message-State: AMCzsaXzsNtgV5goabX3G4ySzxYCgJ/aUaxDWxmY6PwdqmKD87umWzyI
+	ACIudWv0B1uWVxs7oSGZVN9EEAiN+1G3UsZm2N3CNw==
+X-Google-Smtp-Source: ABhQp+ShKYEmyaHPz/gaCfgNYOHwIHS0VdCJ2NtFwHM7+9fDJTKRATVkK34q3Vul95fZnrlvsFQ5mi8uxYzbSo5+DVk=
+X-Received: by 10.55.71.72 with SMTP id u69mr21840278qka.289.1509973985442;
+	Mon, 06 Nov 2017 05:13:05 -0800 (PST)
 MIME-Version: 1.0
-In-Reply-To: <20171103121750.jztbuimjjt34efk6@dhcp-3-128.uk.xensource.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: de-DE
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 195.135.220.15
+Received: by 10.200.24.249 with HTTP; Mon, 6 Nov 2017 05:13:05 -0800 (PST)
+From: Ronak Shah <ronak3shah1@gmail.com>
+Date: Mon, 6 Nov 2017 18:43:05 +0530
+Message-ID: <CABSPGUxtTMWSH_=4iS97WKDgbxZ+2DxEYauDLBVgjnW=-TUqEw@mail.gmail.com>
+Subject: SOURCE CODE
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="001a114a754a05c147055d5037e6"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:400d:c09::233
+X-Mailman-Approved-At: Mon, 06 Nov 2017 09:42:52 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -51,60 +62,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Nov 2017 11:36:34 -0000
+X-List-Received-Date: Mon, 06 Nov 2017 13:13:12 -0000
 
-On 03/11/17 13:17, Roger Pau Monn=C3=A9 wrote:
-> On Fri, Nov 03, 2017 at 01:00:46PM +0100, Juergen Gross wrote:
->> On 29/09/17 17:51, Roger Pau Monn=C3=A9 wrote:
->>> On Fri, Sep 29, 2017 at 03:33:58PM +0000, Juergen Gross wrote:
->>>> On 29/09/17 17:24, Roger Pau Monn=C3=A9 wrote:
->>>>> On Fri, Sep 29, 2017 at 02:46:53PM +0000, Juergen Gross wrote:
->>>>> Then, I also wonder whether it would make sense for this grub to lo=
-ad
->>>>> the kernel using the PVH entry point or the native entry point. Wou=
-ld
->>>>> it be possible to boot a Linux kernel up to the point where cpuid c=
-an
->>>>> be used inside of a PVH container?
->>>>
->>>> I don't think today's Linux allows that. This has been discussed
->>>> very thoroughly at the time Boris added PVH V2 support to the kernel=
-.
->>>
->>> OK, I'm not going to insist on that, but my plans for FreeBSD is to
->>> make the native entry point capable of booting inside of a PVH
->>> container up to the point where cpuid (or whatever method) can be use=
-d
->>> to detect the environment.
->>
->> Looking more thoroughly into the Linux boot code I think this could
->> work for Linux, too. But only if we can tell PVH from HVM in the guest=
-.
->> How would you do that in FreeBSD? Via flags in the boot params? This
->> would the have to be done in the boot loader (e.g. grub or OVMF).
->=20
-> My plan was not to differentiate between HVM and PVH, but rather to
-> make use of the ACPI information in order to decide which devices are
-> available and which are not inside of a PVH guest.
->=20
-> For example in the FADT "IA-PC Boot Architecture Flags" field for PVH
-> we already set "VGA Not Present" and "CMOS RTC Not Present". There
-> might be other flags/fields that must be set, but I would like to
-> avoid having a CPUID bit or similar saying "PVH", because then Xen
-> will be tied to always providing the same set of devices in PVH
-> containers.
+--001a114a754a05c147055d5037e6
+Content-Type: text/plain; charset="UTF-8"
 
-I looked through the xen_pvh_domain() use cases in the Linux kernel
-again.
+Hello to the great developers of the most used bootloaders. It's really
+great and prestigious writing to you people.
+First of all, I would like to thank you guys for the development of GRUB,
+which makes our life comfortable(at least for me :D ).
+I wanted to have the complete source code of GRUB bootloader.
+Can I know if I could get the source code and could you help me with it?
+Actually couldn't get the clear picture of what is there in those GitHub
+repositories, so wanted to contact you directly.
 
-Maybe we can really manage to not need differentiating PVH from HVM
-until ACPI table scan. We'd need another hook for Xen, but this should
-be easy as KVM already has a hook where we'd need one. So this can be
-made more general and we are fine.
+Thank You
 
-I even think we can drop some of the PVH tests, as the PVH-specific
-handling (e.g. for grant table initialization) should work for HVM, too.
+-Ronak Shah
+(+91) 9590036801
 
+--001a114a754a05c147055d5037e6
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Juergen
+<div dir=3D"ltr">Hello to the great developers of the most used bootloaders=
+. It&#39;s really great and prestigious writing to you people.<div>First of=
+ all, I would like to thank you guys for the development of GRUB, which mak=
+es our life comfortable(at least for me :D ).</div><div>I wanted to have th=
+e complete source code of GRUB bootloader.</div><div>Can I know if I could =
+get the source code and could you help me with it?</div><div>Actually could=
+n&#39;t get the clear picture of what is there in those GitHub repositories=
+, so wanted to contact you directly.</div><div><br></div><div>Thank You</di=
+v><div><br clear=3D"all"><div><div class=3D"gmail_signature" data-smartmail=
+=3D"gmail_signature"><div dir=3D"ltr"><div><div dir=3D"ltr">-Ronak Shah</di=
+v><div>(+91) 9590036801</div></div></div></div></div>
+</div></div>
+
+--001a114a754a05c147055d5037e6--
 
