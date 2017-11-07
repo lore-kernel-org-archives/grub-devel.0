@@ -1,72 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eC6R4-0000rV-3m
-	for mharc-grub-devel@gnu.org; Tue, 07 Nov 2017 11:09:10 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55367)
+	id 1eCBFk-0005GM-CF
+	for mharc-grub-devel@gnu.org; Tue, 07 Nov 2017 16:17:48 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40742)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <boris.ostrovsky@oracle.com>) id 1eC6R1-0000rJ-Q6
-	for grub-devel@gnu.org; Tue, 07 Nov 2017 11:09:09 -0500
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1eCBFh-0005FZ-1L
+	for grub-devel@gnu.org; Tue, 07 Nov 2017 16:17:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <boris.ostrovsky@oracle.com>) id 1eC6Qy-0002o6-EZ
-	for grub-devel@gnu.org; Tue, 07 Nov 2017 11:09:07 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:38076)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1eCBFb-0003D3-Ff
+	for grub-devel@gnu.org; Tue, 07 Nov 2017 16:17:44 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:56473)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <boris.ostrovsky@oracle.com>)
-	id 1eC6Qy-0002mf-4j
-	for grub-devel@gnu.org; Tue, 07 Nov 2017 11:09:04 -0500
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id vA7G8x4P029237
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 7 Nov 2017 16:09:00 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id vA7G8xtF016599
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Tue, 7 Nov 2017 16:08:59 GMT
-Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id vA7G8w1g017441;
-	Tue, 7 Nov 2017 16:08:58 GMT
-Received: from dhcp-burlington7-2nd-B-east-10-152-55-162.usdhcp.oraclecorp.com
-	(/10.152.32.65) by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 07 Nov 2017 08:08:58 -0800
-Subject: Re: [Xen-devel] Xen PVH support in grub2
-To: Juergen Gross <jgross@suse.com>, =?UTF-8?Q?Roger_Pau_Monn=c3=a9?=
-	<roger.pau@citrix.com>
-References: <11dda1ae-5b70-41fe-a592-39750a74e5d7@suse.com>
-	<7d4ea582-e936-35bf-fadb-58e11b1315ee@suse.com>
-	<20171103140722.lrlokgese4mttojs@dhcp-3-128.uk.xensource.com>
-	<ce48c908-2dfc-828e-7074-d1dbdff44688@suse.com>
-	<e7160afa-36d5-cb23-c54e-613ea167c52d@oracle.com>
-	<25996301-31b8-a9d9-90d0-5221292801c4@suse.com>
-	<92edc5f4-3ab0-1010-0a7d-b27b78f8eb6b@oracle.com>
-	<82a3aa2a-dc63-01c0-737c-8c0529850d6d@suse.com>
-	<3c916549-7f0c-b676-4bbe-08be68534afe@suse.com>
-	<85903a23-a8eb-09cf-7858-f0b8a73bc2f9@oracle.com>
-	<fceea314-cbed-6a6e-ffe4-34410793e20c@suse.com>
-	<cbbd82aa-a412-4115-9f60-59b62beb306c@oracle.com>
-	<8b518988-dc93-1a82-5055-c3effaf3355a@suse.com>
-	<f5214118-8977-861a-9426-13f4ec12d57e@oracle.com>
-	<04a4c318-552c-da75-a372-15fc64fd395d@suse.com>
-	<073e6470-f844-d22f-22ab-4d47500fdfb5@oracle.com>
-	<6bb6959e-403c-9abd-e8e7-27090ee6aa02@suse.com>
-	<09a7d748-a5ac-afb0-1158-a5e49b30edac@oracle.com>
-	<d934a043-2c61-f16c-8b97-bc3952a978b8@suse.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <daniel.kiper@oracle.com>,
-	xen-devel <xen-devel@lists.xenproject.org>,
-	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-From: Boris Ostrovsky <boris.ostrovsky@oracle.com>
-Message-ID: <f35cbf85-1d03-89b1-46de-60a881327dd2@oracle.com>
-Date: Tue, 7 Nov 2017 11:10:29 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
-	Thunderbird/45.8.0
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1eCBFb-0003C7-8g
+	for grub-devel@gnu.org; Tue, 07 Nov 2017 16:17:39 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1eCBFW-000vTv-CP>; Tue, 07 Nov 2017 22:17:34 +0100
+Received: from p5dc1506d.dip0.t-ipconnect.de ([93.193.80.109]
+	helo=[192.168.178.71]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1eCBFW-000c3d-4w>; Tue, 07 Nov 2017 22:17:34 +0100
+Subject: Re: [PATCH] ls: prevent double open
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>
+Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
+	Daniel Kiper <daniel.kiper@oracle.com>
+References: <1508184672-164532-1-git-send-email-eric.snowberg@oracle.com>
+	<CAEaD8JMmtoVXdVhooWv6DFkZxxeODyjE=-D1yRmscqgq=hakmw@mail.gmail.com>
+	<CF489EC2-C22E-4964-B31F-6D849A7B53C1@oracle.com>
+	<CAEaD8JO8jOK5O+XaFSVKBKs4VTyGb7gxptfsb-CuZ4t7Zp4w0w@mail.gmail.com>
+	<F667102D-C83C-4BF4-9584-570B15B89899@oracle.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <4ccce9c6-adb6-5711-519f-dc258e492ea9@physik.fu-berlin.de>
+Date: Tue, 7 Nov 2017 22:17:34 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.4.0
 MIME-Version: 1.0
-In-Reply-To: <d934a043-2c61-f16c-8b97-bc3952a978b8@suse.com>
+In-Reply-To: <F667102D-C83C-4BF4-9584-570B15B89899@oracle.com>
 Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+X-Originating-IP: 93.193.80.109
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 156.151.31.81
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -78,69 +58,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Nov 2017 16:09:09 -0000
+X-List-Received-Date: Tue, 07 Nov 2017 21:17:47 -0000
 
-On 11/07/2017 02:42 AM, Juergen Gross wrote:
-> On 06/11/17 17:42, Boris Ostrovsky wrote:
->> On 11/06/2017 10:05 AM, Juergen Gross wrote:
->>> On 06/11/17 15:51, Boris Ostrovsky wrote:
->>>> On 11/06/2017 02:16 AM, Juergen Gross wrote:
->>>>> On 03/11/17 20:00, Boris Ostrovsky wrote:
->>>>>> On 11/03/2017 02:40 PM, Juergen Gross wrote:
->>>>>>> On 03/11/17 19:35, Boris Ostrovsky wrote:
->>>>>>>> On 11/03/2017 02:23 PM, Juergen Gross wrote:
->>>>>>>>> On 03/11/17 19:19, Boris Ostrovsky wrote:
->>>>>>>>>> On 11/03/2017 02:05 PM, Juergen Gross wrote:
->>>>>>>>>>> So again the question: how to tell whether we are PVH or HVM in
->>>>>>>>>>> init_hypervisor_platform()? ACPi tables are scanned way later...
->>>>>>>>>> Can we make grub/OVMF append a boot option?
->>>>>>>>>>
->>>>>>>>>> Or set setup_header.hardware_subarch to something? We already have
->>>>>>>>>> X86_SUBARCH_XEN but it is only used by PV.  Or we might be able to use
->>>>>>>>>> hardware_subarch_data (will need to get a buy-in from x86 maintainers, I
->>>>>>>>>> think).
->>>>>>>>> But wouldn't this break the idea to reuse the native boot paths in
->>>>>>>>> grub/OVMF without further modifications?
->>>>>>>> WDYM? We will have to have some sort of a plugin in either one to build
->>>>>>>> the zeropage anyway. So we'd set hardware_subarch there, in addition to
->>>>>>>> other things like setting memory and such.
->>>>>>> But isn't the zeropage already being built? I admit that setting subarch
->>>>>>> isn't a big deal, but using another entry with a passed-through pvh
->>>>>>> start struct isn't either...
->>>>>> I don't follow, sorry. My understanding is that zeropage will be built
->>>>>> by PVH-enlightened grub so part of this process would be setting the
->>>>>> subarch bit.
->>>>> My reasoning was based on Roger's remark:
->>>>>
->>>>> "OTOH if Linux is capable of booting from the native entry point inside
->>>>> of a PVH container, we would only have to port OVMF and grub in order
->>>>> to work inside of a PVH container, leaving the rest of the logic
->>>>> untouched."
->>>> Right, and in my mind porting OVMF/grub includes creating proper zeropage.
->>> Aah, okay. I reasoned on the assumption to just enable OVMF/grub to run
->>> in PVH environment without touching the parts setting up anything for
->>> the new kernel.
->> Someone needs to do what xen_prepare_pvh() does.
-> As the loader is filling in the memory map information 
+Hi Daniel and Eric!
 
-That's the thing that I thought may need to be done by us (setting
-commandline too) . But I haven't looked at Xen support in grub so maybe
-it's already there.
+Is there any progress on these patches?
 
-> the only thing
-> remaining would be setting xen_pvh. And this could be delayed as my test
-> have shown, so we only need to detect the PVH case from inside the
-> kernel. One possibility would be the flags in the ACPI FADT table as
-> Roger mentioned, another idea would be a flag in zeropage set by the
-> loader.
->
->> And, for 64-bit, we also may need to build early pagetables since
->> startup_64() (unlike startup_32()) expects paging to be on. (I don't
->> know whether this is already part of standard FW codepath)
-> This would be done the same way as for a native kernel.
+May I suggest that we continue with the remaining SPARC patches first if
+there is still disagreement on the patches that have been posted so far?
 
-This is done by Linux trampoline code. AFAIK grub loads kernel in realmode.
+I fear that this will fall into oblivion again and we continue to be stuck
+with SILO :(.
 
+Please be assured that the Debian sparc64 porters are very happy to help
+with any issues that might arise with the patches, be it in the form of
+testing or helping to fix potential bugs.
 
--boris
+Your work is highly appreciated and much anticipated :).
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
