@@ -1,47 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eC5CL-0007cZ-GD
-	for mharc-grub-devel@gnu.org; Tue, 07 Nov 2017 09:49:53 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57767)
+	id 1eC6R4-0000rV-3m
+	for mharc-grub-devel@gnu.org; Tue, 07 Nov 2017 11:09:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55367)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lists@pfupf.net>) id 1eC5CJ-0007cG-5Z
-	for grub-devel@gnu.org; Tue, 07 Nov 2017 09:49:52 -0500
+	(envelope-from <boris.ostrovsky@oracle.com>) id 1eC6R1-0000rJ-Q6
+	for grub-devel@gnu.org; Tue, 07 Nov 2017 11:09:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lists@pfupf.net>) id 1eC5C9-0007zR-Nn
-	for grub-devel@gnu.org; Tue, 07 Nov 2017 09:49:51 -0500
-Received: from mx2.suse.de ([195.135.220.15]:40099)
+	(envelope-from <boris.ostrovsky@oracle.com>) id 1eC6Qy-0002o6-EZ
+	for grub-devel@gnu.org; Tue, 07 Nov 2017 11:09:07 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:38076)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <lists@pfupf.net>) id 1eC5C9-0007w0-DR
-	for grub-devel@gnu.org; Tue, 07 Nov 2017 09:49:41 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 7829FAAAD;
-	Tue,  7 Nov 2017 14:49:33 +0000 (UTC)
+	(Exim 4.71) (envelope-from <boris.ostrovsky@oracle.com>)
+	id 1eC6Qy-0002mf-4j
+	for grub-devel@gnu.org; Tue, 07 Nov 2017 11:09:04 -0500
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id vA7G8x4P029237
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 7 Nov 2017 16:09:00 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id vA7G8xtF016599
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Tue, 7 Nov 2017 16:08:59 GMT
+Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
+	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id vA7G8w1g017441;
+	Tue, 7 Nov 2017 16:08:58 GMT
+Received: from dhcp-burlington7-2nd-B-east-10-152-55-162.usdhcp.oraclecorp.com
+	(/10.152.32.65) by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 07 Nov 2017 08:08:58 -0800
 Subject: Re: [Xen-devel] Xen PVH support in grub2
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Juergen Gross <jgross@suse.com>, =?UTF-8?Q?Roger_Pau_Monn=c3=a9?=
+To: Juergen Gross <jgross@suse.com>, =?UTF-8?Q?Roger_Pau_Monn=c3=a9?=
 	<roger.pau@citrix.com>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
-	xen-devel <xen-devel@lists.xenproject.org>
 References: <11dda1ae-5b70-41fe-a592-39750a74e5d7@suse.com>
-	<20170929152439.iibhzqtwfmqi4yx2@dhcp-3-128.uk.xensource.com>
-	<230ef18e-6739-58c6-1f95-b04e7245beaf@suse.com>
-	<20170929155104.45wv3c7civz6uif6@dhcp-3-128.uk.xensource.com>
-	<fd4dc0be-57a3-6548-b111-7d3b324f39d3@suse.com>
-	<20171103121750.jztbuimjjt34efk6@dhcp-3-128.uk.xensource.com>
-	<d3bd920e-7d3d-c26e-5813-8cd871479596@suse.com>
-From: Juergen Gross <lists@pfupf.net>
-Message-ID: <ab24b192-afaf-67c6-1415-7c60f0792a7c@pfupf.net>
-Date: Tue, 7 Nov 2017 15:49:31 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.4.0
+	<7d4ea582-e936-35bf-fadb-58e11b1315ee@suse.com>
+	<20171103140722.lrlokgese4mttojs@dhcp-3-128.uk.xensource.com>
+	<ce48c908-2dfc-828e-7074-d1dbdff44688@suse.com>
+	<e7160afa-36d5-cb23-c54e-613ea167c52d@oracle.com>
+	<25996301-31b8-a9d9-90d0-5221292801c4@suse.com>
+	<92edc5f4-3ab0-1010-0a7d-b27b78f8eb6b@oracle.com>
+	<82a3aa2a-dc63-01c0-737c-8c0529850d6d@suse.com>
+	<3c916549-7f0c-b676-4bbe-08be68534afe@suse.com>
+	<85903a23-a8eb-09cf-7858-f0b8a73bc2f9@oracle.com>
+	<fceea314-cbed-6a6e-ffe4-34410793e20c@suse.com>
+	<cbbd82aa-a412-4115-9f60-59b62beb306c@oracle.com>
+	<8b518988-dc93-1a82-5055-c3effaf3355a@suse.com>
+	<f5214118-8977-861a-9426-13f4ec12d57e@oracle.com>
+	<04a4c318-552c-da75-a372-15fc64fd395d@suse.com>
+	<073e6470-f844-d22f-22ab-4d47500fdfb5@oracle.com>
+	<6bb6959e-403c-9abd-e8e7-27090ee6aa02@suse.com>
+	<09a7d748-a5ac-afb0-1158-a5e49b30edac@oracle.com>
+	<d934a043-2c61-f16c-8b97-bc3952a978b8@suse.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <daniel.kiper@oracle.com>,
+	xen-devel <xen-devel@lists.xenproject.org>,
+	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+From: Boris Ostrovsky <boris.ostrovsky@oracle.com>
+Message-ID: <f35cbf85-1d03-89b1-46de-60a881327dd2@oracle.com>
+Date: Tue, 7 Nov 2017 11:10:29 -0500
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:45.0) Gecko/20100101
+	Thunderbird/45.8.0
 MIME-Version: 1.0
-In-Reply-To: <d3bd920e-7d3d-c26e-5813-8cd871479596@suse.com>
+In-Reply-To: <d934a043-2c61-f16c-8b97-bc3952a978b8@suse.com>
 Content-Type: text/plain; charset=utf-8
-Content-Language: de-DE
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 195.135.220.15
+Content-Transfer-Encoding: 7bit
+X-Source-IP: userv0022.oracle.com [156.151.31.74]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -53,71 +78,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Nov 2017 14:49:52 -0000
+X-List-Received-Date: Tue, 07 Nov 2017 16:09:09 -0000
 
-On 06/11/17 12:36, Juergen Gross wrote:
-> On 03/11/17 13:17, Roger Pau Monn=C3=A9 wrote:
->> On Fri, Nov 03, 2017 at 01:00:46PM +0100, Juergen Gross wrote:
->>> On 29/09/17 17:51, Roger Pau Monn=C3=A9 wrote:
->>>> On Fri, Sep 29, 2017 at 03:33:58PM +0000, Juergen Gross wrote:
->>>>> On 29/09/17 17:24, Roger Pau Monn=C3=A9 wrote:
->>>>>> On Fri, Sep 29, 2017 at 02:46:53PM +0000, Juergen Gross wrote:
->>>>>> Then, I also wonder whether it would make sense for this grub to l=
-oad
->>>>>> the kernel using the PVH entry point or the native entry point. Wo=
-uld
->>>>>> it be possible to boot a Linux kernel up to the point where cpuid =
-can
->>>>>> be used inside of a PVH container?
+On 11/07/2017 02:42 AM, Juergen Gross wrote:
+> On 06/11/17 17:42, Boris Ostrovsky wrote:
+>> On 11/06/2017 10:05 AM, Juergen Gross wrote:
+>>> On 06/11/17 15:51, Boris Ostrovsky wrote:
+>>>> On 11/06/2017 02:16 AM, Juergen Gross wrote:
+>>>>> On 03/11/17 20:00, Boris Ostrovsky wrote:
+>>>>>> On 11/03/2017 02:40 PM, Juergen Gross wrote:
+>>>>>>> On 03/11/17 19:35, Boris Ostrovsky wrote:
+>>>>>>>> On 11/03/2017 02:23 PM, Juergen Gross wrote:
+>>>>>>>>> On 03/11/17 19:19, Boris Ostrovsky wrote:
+>>>>>>>>>> On 11/03/2017 02:05 PM, Juergen Gross wrote:
+>>>>>>>>>>> So again the question: how to tell whether we are PVH or HVM in
+>>>>>>>>>>> init_hypervisor_platform()? ACPi tables are scanned way later...
+>>>>>>>>>> Can we make grub/OVMF append a boot option?
+>>>>>>>>>>
+>>>>>>>>>> Or set setup_header.hardware_subarch to something? We already have
+>>>>>>>>>> X86_SUBARCH_XEN but it is only used by PV.  Or we might be able to use
+>>>>>>>>>> hardware_subarch_data (will need to get a buy-in from x86 maintainers, I
+>>>>>>>>>> think).
+>>>>>>>>> But wouldn't this break the idea to reuse the native boot paths in
+>>>>>>>>> grub/OVMF without further modifications?
+>>>>>>>> WDYM? We will have to have some sort of a plugin in either one to build
+>>>>>>>> the zeropage anyway. So we'd set hardware_subarch there, in addition to
+>>>>>>>> other things like setting memory and such.
+>>>>>>> But isn't the zeropage already being built? I admit that setting subarch
+>>>>>>> isn't a big deal, but using another entry with a passed-through pvh
+>>>>>>> start struct isn't either...
+>>>>>> I don't follow, sorry. My understanding is that zeropage will be built
+>>>>>> by PVH-enlightened grub so part of this process would be setting the
+>>>>>> subarch bit.
+>>>>> My reasoning was based on Roger's remark:
 >>>>>
->>>>> I don't think today's Linux allows that. This has been discussed
->>>>> very thoroughly at the time Boris added PVH V2 support to the kerne=
-l.
->>>>
->>>> OK, I'm not going to insist on that, but my plans for FreeBSD is to
->>>> make the native entry point capable of booting inside of a PVH
->>>> container up to the point where cpuid (or whatever method) can be us=
-ed
->>>> to detect the environment.
->>>
->>> Looking more thoroughly into the Linux boot code I think this could
->>> work for Linux, too. But only if we can tell PVH from HVM in the gues=
-t.
->>> How would you do that in FreeBSD? Via flags in the boot params? This
->>> would the have to be done in the boot loader (e.g. grub or OVMF).
->>
->> My plan was not to differentiate between HVM and PVH, but rather to
->> make use of the ACPI information in order to decide which devices are
->> available and which are not inside of a PVH guest.
->>
->> For example in the FADT "IA-PC Boot Architecture Flags" field for PVH
->> we already set "VGA Not Present" and "CMOS RTC Not Present". There
->> might be other flags/fields that must be set, but I would like to
->> avoid having a CPUID bit or similar saying "PVH", because then Xen
->> will be tied to always providing the same set of devices in PVH
->> containers.
->=20
-> I looked through the xen_pvh_domain() use cases in the Linux kernel
-> again.
->=20
-> Maybe we can really manage to not need differentiating PVH from HVM
-> until ACPI table scan. We'd need another hook for Xen, but this should
-> be easy as KVM already has a hook where we'd need one. So this can be
-> made more general and we are fine.
->=20
-> I even think we can drop some of the PVH tests, as the PVH-specific
-> handling (e.g. for grant table initialization) should work for HVM, too=
-.
+>>>>> "OTOH if Linux is capable of booting from the native entry point inside
+>>>>> of a PVH container, we would only have to port OVMF and grub in order
+>>>>> to work inside of a PVH container, leaving the rest of the logic
+>>>>> untouched."
+>>>> Right, and in my mind porting OVMF/grub includes creating proper zeropage.
+>>> Aah, okay. I reasoned on the assumption to just enable OVMF/grub to run
+>>> in PVH environment without touching the parts setting up anything for
+>>> the new kernel.
+>> Someone needs to do what xen_prepare_pvh() does.
+> As the loader is filling in the memory map information 
 
-So I did a little test now: with some small patches added I've managed
-to boot a PVH Linux kernel without any special handling in the early
-PVH paths of the kernel (only setting up initial page tables and faking
-a memory map similar to the one grub would deliver). PVH detection is
-done via ACPI table ("VGA Not Present" and "CMOS RTC Not Present" in a
-HVM domain will result in PVH assumed).
+That's the thing that I thought may need to be done by us (setting
+commandline too) . But I haven't looked at Xen support in grub so maybe
+it's already there.
 
-If nobody objects to this handling I'll send patches soon.
+> the only thing
+> remaining would be setting xen_pvh. And this could be delayed as my test
+> have shown, so we only need to detect the PVH case from inside the
+> kernel. One possibility would be the flags in the ACPI FADT table as
+> Roger mentioned, another idea would be a flag in zeropage set by the
+> loader.
+>
+>> And, for 64-bit, we also may need to build early pagetables since
+>> startup_64() (unlike startup_32()) expects paging to be on. (I don't
+>> know whether this is already part of standard FW codepath)
+> This would be done the same way as for a native kernel.
+
+This is done by Linux trampoline code. AFAIK grub loads kernel in realmode.
 
 
-Juergen
+-boris
 
