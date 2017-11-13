@@ -1,55 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eDGxp-00048J-99
-	for mharc-grub-devel@gnu.org; Fri, 10 Nov 2017 16:35:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39068)
+	id 1eEHKy-0002ph-4E
+	for mharc-grub-devel@gnu.org; Mon, 13 Nov 2017 11:11:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57489)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1eDGxn-00048C-Ss
-	for grub-devel@gnu.org; Fri, 10 Nov 2017 16:35:48 -0500
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1eEHKu-0002kO-ES
+	for grub-devel@gnu.org; Mon, 13 Nov 2017 11:11:49 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1eDGxk-0006Rw-PF
-	for grub-devel@gnu.org; Fri, 10 Nov 2017 16:35:47 -0500
-Received: from userp1040.oracle.com ([156.151.31.81]:38111)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1eEHKp-00061d-D1
+	for grub-devel@gnu.org; Mon, 13 Nov 2017 11:11:48 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:35027)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1eDGxk-0006Q9-Gt
-	for grub-devel@gnu.org; Fri, 10 Nov 2017 16:35:44 -0500
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id vAALZZNQ022634
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 10 Nov 2017 21:35:35 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id vAALZYef013938
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Fri, 10 Nov 2017 21:35:35 GMT
-Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id vAALZYRC010815;
-	Fri, 10 Nov 2017 21:35:34 GMT
-Received: from olila.local.net-space.pl (/10.175.242.8)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 10 Nov 2017 13:35:34 -0800
-Date: Fri, 10 Nov 2017 22:35:30 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Eric Snowberg <eric.snowberg@oracle.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1eEHKp-0005xn-5o
+	for grub-devel@gnu.org; Mon, 13 Nov 2017 11:11:43 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1eEHKl-000o74-3v>; Mon, 13 Nov 2017 17:11:39 +0100
+Received: from z6.physik.fu-berlin.de ([160.45.32.137])
+	by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1eEHKk-001wr2-U9>; Mon, 13 Nov 2017 17:11:39 +0100
 Subject: Re: [PATCH] ls: prevent double open
-Message-ID: <20171110213530.GQ12877@olila.local.net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <daniel.kiper@oracle.com>,
+	Eric Snowberg <eric.snowberg@oracle.com>
+Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
 References: <1508184672-164532-1-git-send-email-eric.snowberg@oracle.com>
 	<20171017132224.GU7593@olila.local.net-space.pl>
 	<D7488F39-7B24-4D25-A8EE-D6B381FA9E2B@oracle.com>
+	<20171110213530.GQ12877@olila.local.net-space.pl>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <5c94393f-35a8-163c-25a3-a2993243b936@physik.fu-berlin.de>
+Date: Mon, 13 Nov 2017 17:11:38 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.4.0
 MIME-Version: 1.0
+In-Reply-To: <20171110213530.GQ12877@olila.local.net-space.pl>
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <D7488F39-7B24-4D25-A8EE-D6B381FA9E2B@oracle.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by userp1040.oracle.com id
-	vAALZZNQ022634
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-Originating-IP: 160.45.32.137
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 156.151.31.81
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,49 +57,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 Nov 2017 21:35:48 -0000
+X-List-Received-Date: Mon, 13 Nov 2017 16:11:49 -0000
 
-On Wed, Oct 18, 2017 at 10:30:37AM -0600, Eric Snowberg wrote:
-> > On Oct 17, 2017, at 7:22 AM, Daniel Kiper <daniel.kiper@oracle.com> w=
-rote:
-> > On Mon, Oct 16, 2017 at 01:11:12PM -0700, Eric Snowberg wrote:
-> >> Prevent a double open.  This can cause problems with some ieee1275
-> >> devices, causing the system to hang.  The double open can occur
-> >> as follows:
-> >>
-> >> grub_ls_list_files (char *dirname, int longlist, int all, int human)
-> >>       dev =3D grub_device_open (device_name);
-> >>       dev remains open while:
-> >>       grub_normal_print_device_info (device_name);
-> >>                dev =3D grub_device_open (name);
-> >>
-> >> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
-> >
-> > In general LGTM. One nitpick...
-> >
-> >> ---
-> >> grub-core/commands/ls.c |    2 ++
-> >> 1 files changed, 2 insertions(+), 0 deletions(-)
-> >>
-> >> diff --git a/grub-core/commands/ls.c b/grub-core/commands/ls.c
-> >> index 0eaf836..a7318ab 100644
-> >> --- a/grub-core/commands/ls.c
-> >> +++ b/grub-core/commands/ls.c
-> >> @@ -201,6 +201,8 @@ grub_ls_list_files (char *dirname, int longlist,=
- int all, int human)
-> >>       if (grub_errno =3D=3D GRUB_ERR_UNKNOWN_FS)
-> >> 	grub_errno =3D GRUB_ERR_NONE;
-> >>
-> >> +      grub_device_close (dev);
-> >> +      dev =3D NULL;
-> >
-> > I would put a comment before why it is needed.
-> >
->
-> Ok, I=E2=80=99ll add a comment and submit a V2.
+On 11/10/2017 10:35 PM, Daniel Kiper wrote:
+>> Ok, I’ll add a comment and submit a V2.
+> 
+> I was going to apply this today but have not found v2... :-(((
+> If you post it I will apply it immediately.
 
-I was going to apply this today but have not found v2... :-(((
-If you post it I will apply it immediately.
+I think Eric didn't send a V2 patch yet. But since the only difference
+would be adding an additional explanatory comment, why not apply his
+patch and then add the comment in another commit?
 
-Daniel
+Or just apply his patch, add a comment and then commit it?
+
+@Eric: What's your opinion?
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
