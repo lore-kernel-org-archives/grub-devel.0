@@ -1,29 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eK2hg-00033E-Om
-	for mharc-grub-devel@gnu.org; Wed, 29 Nov 2017 08:47:08 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51293)
+	id 1eK2hi-00034m-L0
+	for mharc-grub-devel@gnu.org; Wed, 29 Nov 2017 08:47:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51287)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eK2hY-0002wr-SG
-	for grub-devel@gnu.org; Wed, 29 Nov 2017 08:47:07 -0500
+	(envelope-from <jgross@suse.com>) id 1eK2hY-0002wm-R1
+	for grub-devel@gnu.org; Wed, 29 Nov 2017 08:47:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eK2hV-0006x0-P9
+	(envelope-from <jgross@suse.com>) id 1eK2hW-0006xm-Rg
 	for grub-devel@gnu.org; Wed, 29 Nov 2017 08:47:00 -0500
-Received: from mx2.suse.de ([195.135.220.15]:40353)
+Received: from mx2.suse.de ([195.135.220.15]:40381)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1eK2hV-0006uy-FP
-	for grub-devel@gnu.org; Wed, 29 Nov 2017 08:46:57 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1eK2hW-0006x5-ID
+	for grub-devel@gnu.org; Wed, 29 Nov 2017 08:46:58 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 696F6AC6E;
+Received: from relay2.suse.de (charybdis-ext.suse.de [195.135.220.254])
+	by mx2.suse.de (Postfix) with ESMTP id BB14EADE4;
 	Wed, 29 Nov 2017 13:46:54 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	Juergen Gross <jgross@suse.com>
-Subject: [PATCH 0/8] xen: add pvh guest support
-Date: Wed, 29 Nov 2017 14:46:42 +0100
-Message-Id: <20171129134650.20102-1-jgross@suse.com>
+Subject: [PATCH 5/8] xenpvh: add build runes for grub-core
+Date: Wed, 29 Nov 2017 14:46:47 +0100
+Message-Id: <20171129134650.20102-6-jgross@suse.com>
 X-Mailer: git-send-email 2.12.3
+In-Reply-To: <20171129134650.20102-1-jgross@suse.com>
+References: <20171129134650.20102-1-jgross@suse.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic] [fuzzy]
 X-Received-From: 195.135.220.15
@@ -38,84 +40,242 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Nov 2017 13:47:07 -0000
+X-List-Received-Date: Wed, 29 Nov 2017 13:47:05 -0000
 
-This patch series adds support for booting Linux as PVH guest.
+Add the modifications to the build system needed to build a xenpvh
+grub.
 
-Similar to i386/xen and x86_64/xen platforms the new i386/xenpvh
-platform grub is booted as a standalone image directly by Xen.
+Signed-off-by: Juergen Gross <jgross@suse.com>
+---
+ gentpl.py                   |  4 ++--
+ grub-core/Makefile.am       | 12 ++++++++++++
+ grub-core/Makefile.core.def | 35 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 49 insertions(+), 2 deletions(-)
 
-For booting Linux kernel it is using the standard linux kernel
-loader. The only modification of the linux loader is to pass the
-ACPI RSDP address via boot parameters to the kernel, as that table
-might not be located at the usual physical address just below 1MB.
-
-As the related Linux kernel patches are not yet accepted please
-wait for this to happen before applying the series.
-
-Juergen Gross (8):
-  xen: add some xen headers
-  loader/linux: support passing rsdp address via boot params
-  xen: carve out grant tab initialization into dedicated function
-  xen: add xen pvh guest support to grub-core
-  xenpvh: add build runes for grub-core
-  xenpvh: support building a standalone image
-  xenpvh: support grub-install for xenpvh
-  xenpvh: add support to configure
-
- configure.ac                          |   3 +
- gentpl.py                             |   4 +-
- grub-core/Makefile.am                 |  12 +
- grub-core/Makefile.core.def           |  35 ++
- grub-core/kern/i386/tsc.c             |   2 +-
- grub-core/kern/i386/xen/pvh.c         | 344 ++++++++++++++++++
- grub-core/kern/i386/xen/startup_pvh.S |  80 ++++
- grub-core/kern/xen/init.c             | 101 ++++--
- grub-core/loader/i386/linux.c         |   6 +
- include/grub/i386/linux.h             |   4 +-
- include/grub/i386/pc/int.h            |   3 +
- include/grub/i386/tsc.h               |   2 +-
- include/grub/i386/xen/hypercall.h     |   5 +-
- include/grub/i386/xenpvh/boot.h       |   1 +
- include/grub/i386/xenpvh/console.h    |   1 +
- include/grub/i386/xenpvh/int.h        |   1 +
- include/grub/i386/xenpvh/kernel.h     |  30 ++
- include/grub/i386/xenpvh/memory.h     |  54 +++
- include/grub/i386/xenpvh/time.h       |   1 +
- include/grub/kernel.h                 |   4 +-
- include/grub/offsets.h                |   3 +
- include/grub/util/install.h           |   1 +
- include/grub/util/mkimage.h           |   3 +-
- include/grub/xen.h                    |   6 +
- include/xen/hvm/hvm_op.h              | 296 +++++++++++++++
- include/xen/hvm/params.h              | 284 +++++++++++++++
- include/xen/hvm/start_info.h          |  98 +++++
- include/xen/memory.h                  | 665 ++++++++++++++++++++++++++++++++++
- include/xen/physdev.h                 | 387 ++++++++++++++++++++
- include/xen/trace.h                   | 339 +++++++++++++++++
- include/xen/xen.h                     | 104 ++++--
- util/grub-install-common.c            |   1 +
- util/grub-install.c                   |   7 +
- util/grub-mkimage32.c                 |   1 +
- util/grub-mkimage64.c                 |   1 +
- util/grub-mkimagexx.c                 |  44 ++-
- util/mkimage.c                        |  23 +-
- 37 files changed, 2872 insertions(+), 84 deletions(-)
- create mode 100644 grub-core/kern/i386/xen/pvh.c
- create mode 100644 grub-core/kern/i386/xen/startup_pvh.S
- create mode 100644 include/grub/i386/xenpvh/boot.h
- create mode 100644 include/grub/i386/xenpvh/console.h
- create mode 100644 include/grub/i386/xenpvh/int.h
- create mode 100644 include/grub/i386/xenpvh/kernel.h
- create mode 100644 include/grub/i386/xenpvh/memory.h
- create mode 100644 include/grub/i386/xenpvh/time.h
- create mode 100644 include/xen/hvm/hvm_op.h
- create mode 100644 include/xen/hvm/params.h
- create mode 100644 include/xen/hvm/start_info.h
- create mode 100644 include/xen/memory.h
- create mode 100644 include/xen/physdev.h
- create mode 100644 include/xen/trace.h
-
+diff --git a/gentpl.py b/gentpl.py
+index da67965a4..9732b4aee 100644
+--- a/gentpl.py
++++ b/gentpl.py
+@@ -28,7 +28,7 @@ import re
+ 
+ GRUB_PLATFORMS = [ "emu", "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot",
+                    "i386_multiboot", "i386_ieee1275", "x86_64_efi",
+-                   "i386_xen", "x86_64_xen",
++                   "i386_xen", "x86_64_xen", "i386_xenpvh",
+                    "mips_loongson", "sparc64_ieee1275",
+                    "powerpc_ieee1275", "mips_arc", "ia64_efi",
+                    "mips_qemu_mips", "arm_uboot", "arm_efi", "arm64_efi",
+@@ -71,7 +71,7 @@ GROUPS["videomodules"]   = GRUB_PLATFORMS[:];
+ for i in GROUPS["videoinkernel"]: GROUPS["videomodules"].remove(i)
+ 
+ # Similar for terminfo
+-GROUPS["terminfoinkernel"] = [ "emu", "mips_loongson", "mips_arc", "mips_qemu_mips" ] + GROUPS["xen"] + GROUPS["ieee1275"] + GROUPS["uboot"];
++GROUPS["terminfoinkernel"] = [ "emu", "mips_loongson", "mips_arc", "mips_qemu_mips", "i386_xenpvh" ] + GROUPS["xen"] + GROUPS["ieee1275"] + GROUPS["uboot"];
+ GROUPS["terminfomodule"]   = GRUB_PLATFORMS[:];
+ for i in GROUPS["terminfoinkernel"]: GROUPS["terminfomodule"].remove(i)
+ 
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index 104513847..38c9a0485 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -101,6 +101,18 @@ KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/int.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
+ endif
+ 
++if COND_i386_xenpvh
++KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/kernel.h
++KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/int.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/terminfo.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/extcmd.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/loader.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/lib/arg.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/xen.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/xen/hypercall.h
++endif
++
+ if COND_i386_efi
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 2c1d62cee..68bf59de4 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -79,6 +79,8 @@ kernel = {
+   i386_xen_ldflags         = '$(TARGET_IMG_BASE_LDOPT),0';
+   x86_64_xen_ldflags       = '$(TARGET_IMG_LDFLAGS)';
+   x86_64_xen_ldflags       = '$(TARGET_IMG_BASE_LDOPT),0';
++  i386_xenpvh_ldflags      = '$(TARGET_IMG_LDFLAGS)';
++  i386_xenpvh_ldflags      = '$(TARGET_IMG_BASE_LDOPT),0x100000';
+ 
+   mips_loongson_ldflags    = '-Wl,-Ttext,0x80200000';
+   powerpc_ieee1275_ldflags = '-Wl,-Ttext,0x200000';
+@@ -100,6 +102,7 @@ kernel = {
+   x86_64_efi_startup = kern/x86_64/efi/startup.S;
+   i386_xen_startup = kern/i386/xen/startup.S;
+   x86_64_xen_startup = kern/x86_64/xen/startup.S;
++  i386_xenpvh_startup = kern/i386/xen/startup_pvh.S;
+   i386_qemu_startup = kern/i386/qemu/startup.S;
+   i386_ieee1275_startup = kern/i386/ieee1275/startup.S;
+   i386_coreboot_startup = kern/i386/coreboot/startup.S;
+@@ -177,6 +180,7 @@ kernel = {
+ 
+   i386 = kern/i386/dl.c;
+   i386_xen = kern/i386/dl.c;
++  i386_xenpvh = kern/i386/dl.c;
+ 
+   i386_coreboot = kern/i386/coreboot/init.c;
+   i386_multiboot = kern/i386/coreboot/init.c;
+@@ -222,6 +226,14 @@ kernel = {
+   xen = disk/xen/xendisk.c;
+   xen = commands/boot.c;
+ 
++  i386_xenpvh = kern/i386/tsc.c;
++  i386_xenpvh = kern/i386/xen/tsc.c;
++  i386_xenpvh = commands/boot.c;
++  i386_xenpvh = kern/xen/init.c;
++  i386_xenpvh = kern/i386/xen/pvh.c;
++  i386_xenpvh = term/xen/console.c;
++  i386_xenpvh = disk/xen/xendisk.c;
++
+   ia64_efi = kern/ia64/efi/startup.S;
+   ia64_efi = kern/ia64/efi/init.c;
+   ia64_efi = kern/ia64/dl.c;
+@@ -802,6 +814,7 @@ module = {
+   name = cpuid;
+   common = commands/i386/cpuid.c;
+   enable = x86;
++  enable = i386_xenpvh;
+   enable = i386_xen;
+   enable = x86_64_xen;
+ };
+@@ -861,6 +874,7 @@ module = {
+   i386_coreboot = lib/i386/halt.c;
+   i386_qemu = lib/i386/halt.c;
+   xen = lib/xen/halt.c;
++  i386_xenpvh = lib/xen/halt.c;
+   efi = lib/efi/halt.c;
+   ieee1275 = lib/ieee1275/halt.c;
+   emu = lib/emu/halt.c;
+@@ -878,6 +892,7 @@ module = {
+   mips_loongson = lib/mips/loongson/reboot.c;
+   mips_qemu_mips = lib/mips/qemu_mips/reboot.c;
+   xen = lib/xen/reboot.c;
++  i386_xenpvh = lib/xen/reboot.c;
+   uboot = lib/uboot/reboot.c;
+   arm_coreboot = lib/dummy/reboot.c;
+   common = commands/reboot.c;
+@@ -1541,12 +1556,18 @@ module = {
+   x86 = lib/i386/relocator16.S;
+   x86 = lib/i386/relocator32.S;
+   x86 = lib/i386/relocator64.S;
++  i386_xenpvh = lib/i386/relocator16.S;
++  i386_xenpvh = lib/i386/relocator32.S;
++  i386_xenpvh = lib/i386/relocator64.S;
+   i386 = lib/i386/relocator_asm.S;
++  i386_xenpvh = lib/i386/relocator_asm.S;
+   x86_64 = lib/x86_64/relocator_asm.S;
+   i386_xen = lib/i386/relocator_asm.S;
+   x86_64_xen = lib/x86_64/relocator_asm.S;
+   x86 = lib/i386/relocator.c;
+   x86 = lib/i386/relocator_common_c.c;
++  i386_xenpvh = lib/i386/relocator.c;
++  i386_xenpvh = lib/i386/relocator_common_c.c;
+   ieee1275 = lib/ieee1275/relocator.c;
+   efi = lib/efi/relocator.c;
+   mips = lib/mips/relocator_asm.S;
+@@ -1565,6 +1586,7 @@ module = {
+   enable = mips;
+   enable = powerpc;
+   enable = x86;
++  enable = i386_xenpvh;
+   enable = xen;
+ };
+ 
+@@ -1579,6 +1601,7 @@ module = {
+   sparc64_ieee1275 = lib/ieee1275/cmos.c;
+   powerpc_ieee1275 = lib/ieee1275/cmos.c;
+   xen = lib/xen/datetime.c;
++  i386_xenpvh = lib/xen/datetime.c;
+ 
+   mips_arc = lib/arc/datetime.c;
+   enable = noemu;
+@@ -1662,6 +1685,7 @@ module = {
+   common = loader/multiboot.c;
+   common = loader/multiboot_mbi2.c;
+   enable = x86;
++  enable = i386_xenpvh;
+   enable = mips;
+ };
+ 
+@@ -1669,8 +1693,10 @@ module = {
+   name = multiboot;
+   common = loader/multiboot.c;
+   x86 = loader/i386/multiboot_mbi.c;
++  i386_xenpvh = loader/i386/multiboot_mbi.c;
+   extra_dist = loader/multiboot_elfxx.c;
+   enable = x86;
++  enable = i386_xenpvh;
+ };
+ 
+ module = {
+@@ -1682,8 +1708,10 @@ module = {
+ module = {
+   name = linux;
+   x86 = loader/i386/linux.c;
++  i386_xenpvh = loader/i386/linux.c;
+   xen = loader/i386/xen.c;
+   i386_pc = lib/i386/pc/vesa_modes_table.c;
++  i386_xenpvh = lib/i386/pc/vesa_modes_table.c;
+   mips = loader/mips/linux.c;
+   powerpc_ieee1275 = loader/powerpc/ieee1275/linux.c;
+   sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
+@@ -1769,6 +1797,8 @@ module = {
+   common = mmap/mmap.c;
+   x86 = mmap/i386/uppermem.c;
+   x86 = mmap/i386/mmap.c;
++  i386_xenpvh = mmap/i386/uppermem.c;
++  i386_xenpvh = mmap/i386/mmap.c;
+ 
+   i386_pc = mmap/i386/pc/mmap.c;
+   i386_pc = mmap/i386/pc/mmap_helper.S;
+@@ -1778,6 +1808,7 @@ module = {
+   mips = mmap/mips/uppermem.c;
+ 
+   enable = x86;
++  enable = i386_xenpvh;
+   enable = ia64_efi;
+   enable = arm_efi;
+   enable = arm64_efi;
+@@ -2017,6 +2048,7 @@ module = {
+   name = legacy_password_test;
+   common = tests/legacy_password_test.c;
+   enable = i386_pc;
++  enable = i386_xenpvh;
+   enable = i386_efi;
+   enable = x86_64_efi;
+   enable = emu;
+@@ -2215,6 +2247,7 @@ module = {
+   xen = lib/i386/pc/vesa_modes_table.c;
+ 
+   enable = i386_pc;
++  enable = i386_xenpvh;
+   enable = i386_efi;
+   enable = x86_64_efi;
+   enable = emu;
+@@ -2258,10 +2291,12 @@ module = {
+ module = {
+   name = backtrace;
+   x86 = lib/i386/backtrace.c;
++  i386_xenpvh = lib/i386/backtrace.c;
+   i386_xen = lib/i386/backtrace.c;
+   x86_64_xen = lib/i386/backtrace.c;
+   common = lib/backtrace.c;
+   enable = x86;
++  enable = i386_xenpvh;
+   enable = i386_xen;
+   enable = x86_64_xen;
+ };
 -- 
 2.12.3
 
