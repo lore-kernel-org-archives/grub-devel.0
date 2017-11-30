@@ -1,58 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eK5qT-0003NX-RW
-	for mharc-grub-devel@gnu.org; Wed, 29 Nov 2017 12:08:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42890)
+	id 1eKOKL-0005d1-WB
+	for mharc-grub-devel@gnu.org; Thu, 30 Nov 2017 07:52:30 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52240)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <julien.grall@linaro.org>) id 1eK5qR-0003NJ-MV
-	for grub-devel@gnu.org; Wed, 29 Nov 2017 12:08:24 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1eKOKK-0005bz-7y
+	for grub-devel@gnu.org; Thu, 30 Nov 2017 07:52:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <julien.grall@linaro.org>) id 1eK5qQ-0005lZ-MP
-	for grub-devel@gnu.org; Wed, 29 Nov 2017 12:08:23 -0500
-Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:40692)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <julien.grall@linaro.org>)
-	id 1eK5qQ-0005iw-GN
-	for grub-devel@gnu.org; Wed, 29 Nov 2017 12:08:22 -0500
-Received: by mail-wm0-x244.google.com with SMTP id v19so7377508wmh.5
-	for <grub-devel@gnu.org>; Wed, 29 Nov 2017 09:08:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id;
-	bh=e48GvRwpaptWAhYrV4uai8/t5H0VBu6YRyTIznb2z8g=;
-	b=SmyjxxrJGhctcl6EoXsNDvKLD2Fr9YGL3wn8iwRa7TDmSl5KOR4bpFEsmpK9pAzy7z
-	9UOZoGaKQRdTQ3kxrSuB4q4FnSqF/1lYwpNJx7oVhNSzkZ1QiaCx/Rj52yU7+A+G3DB+
-	EWWPp7WvBHkArnrQ7mXRq/A09Uz34yrdffSA8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=e48GvRwpaptWAhYrV4uai8/t5H0VBu6YRyTIznb2z8g=;
-	b=dWjW45Wt0WsyXYWw02R7E067evIwDUc9N+Hi/ipkVPzjhTIgo5qL8Q2QbVjCNpLizD
-	ae1q2s7qt+5+gpgbMqvGAuMSvydUkMHZL0jfUwT6XFCysxdMvxviZE4GKVKNBiVgPO5I
-	/UqhQZHhAh0zT8UKo8LC7gQZS1ccmC18+Lq6RYCINA2HGpHrEx21Ab7gA4ngwyX5N3nn
-	9hrxioG9Gn0JhKuIGP8ly5v+hify+TdMCpM/gbC0sBQ/ayuHalpa3TclM/5NiaHUPPWM
-	QrRyw825YWZV1BtpJ1tdyN/sS+tQVRHVCQ2OyCTQK2bw2voJiPNL4fKA6cuC2I9k1ky7
-	M+bg==
-X-Gm-Message-State: AJaThX6daS3sfR0+Pkfq2CfSrHDqBj0V7Yry1VUWeADvfEZq3pOiyJaH
-	RMaT8LKK52/7JxF1RW7soWFkEY+3vh0=
-X-Google-Smtp-Source: AGs4zMZGs9KfjDZ2hcAv4cgdrJWkesQOzFkJxhvxoO59LojRE31Ci0HH4EAsaSYLl7ioTu2qIVCFzA==
-X-Received: by 10.28.65.65 with SMTP id o62mr2785196wma.112.1511975299803;
-	Wed, 29 Nov 2017 09:08:19 -0800 (PST)
-Received: from e108454-lin.cambridge.arm.com ([2001:41d0:1:6c23::1])
-	by smtp.gmail.com with ESMTPSA id
-	l16sm6310946wma.19.2017.11.29.09.08.18
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 29 Nov 2017 09:08:19 -0800 (PST)
-From: Julien Grall <julien.grall@linaro.org>
-To: grub-devel@gnu.org
-Cc: xen-devel@lists.xen.org, daniel.kiper@oracle.com, fu.wei@linaro.org,
-	Julien Grall <julien.grall@linaro.org>
-Subject: [PATCH] arm64/xen: Add missing #address-cells and #size-cells
-	properties
-Date: Wed, 29 Nov 2017 17:08:12 +0000
-Message-Id: <20171129170812.31951-1-julien.grall@linaro.org>
-X-Mailer: git-send-email 2.11.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c09::244
+	(envelope-from <daniel.kiper@oracle.com>) id 1eKOKH-0008Tj-6L
+	for grub-devel@gnu.org; Thu, 30 Nov 2017 07:52:28 -0500
+Received: from userp1040.oracle.com ([156.151.31.81]:25892)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1eKOKG-0008K6-U2
+	for grub-devel@gnu.org; Thu, 30 Nov 2017 07:52:25 -0500
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by userp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id vAUCqLkD013875
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Thu, 30 Nov 2017 12:52:22 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id vAUCqLgo007806
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK) for <grub-devel@gnu.org>; Thu, 30 Nov 2017 12:52:21 GMT
+Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id vAUCqLOx006438
+	for <grub-devel@gnu.org>; Thu, 30 Nov 2017 12:52:21 GMT
+Received: from olila.local.net-space.pl (/10.175.181.104)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 30 Nov 2017 04:52:20 -0800
+Date: Thu, 30 Nov 2017 13:52:17 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH resend] ieee1275: fix segfault in grub-ofpathname
+Message-ID: <20171130125217.GY12877@olila.local.net-space.pl>
+References: <1511898699-20545-1-git-send-email-eric.snowberg@oracle.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1511898699-20545-1-git-send-email-eric.snowberg@oracle.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: userv0021.oracle.com [156.151.31.71]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 156.151.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -64,47 +55,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Nov 2017 17:08:24 -0000
+X-List-Received-Date: Thu, 30 Nov 2017 12:52:29 -0000
 
-The properties #address-cells and #size-cells are used to know the
-number of cells for ranges provided by "regs". If they don't exist, the
-value are resp. 2 and 1.
+On Tue, Nov 28, 2017 at 11:51:39AM -0800, Eric Snowberg wrote:
+> fix segfault in grub-ofpathname
+>
+> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
 
-Currently, when multiboot nodes are created it is assumed that #address-cells
-and #size-cells are exactly 2. However, they are never set by GRUB and
-will result to later failure when the device-tree is generated by GRUB
-or contain different values.
+LGTM, I will apply this next week.
 
-To prevent this failure, create the both properties in the chosen nodes.
+Thanks,
 
-Signed-off-by: Julien Grall <julien.grall@linaro.org>
----
- grub-core/loader/arm64/xen_boot.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-index c95d6c5a8..6780b1f0c 100644
---- a/grub-core/loader/arm64/xen_boot.c
-+++ b/grub-core/loader/arm64/xen_boot.c
-@@ -115,6 +115,17 @@ prepare_xen_hypervisor_params (void *xen_boot_fdt)
-   if (chosen_node < 1)
-     return grub_error (GRUB_ERR_IO, "failed to get chosen node in FDT");
- 
-+  /*
-+   * The address and size are always written using 64-bits value. Set
-+   * #address-cells and #size-cells accordingly.
-+   */
-+  retval = grub_fdt_set_prop32 (xen_boot_fdt, chosen_node, "#address-cells", 2);
-+  if (retval)
-+    return grub_error (GRUB_ERR_IO, "failed to set #address-cells");
-+  retval = grub_fdt_set_prop32 (xen_boot_fdt, chosen_node, "#size-cells", 2);
-+  if (retval)
-+    return grub_error (GRUB_ERR_IO, "failed to set #size-cells");
-+
-   grub_dprintf ("xen_loader",
- 		"Xen Hypervisor cmdline : %s @ %p size:%d\n",
- 		xen_hypervisor->cmdline, xen_hypervisor->cmdline,
--- 
-2.11.0
-
+Daniel
 
