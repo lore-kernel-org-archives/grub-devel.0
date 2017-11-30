@@ -1,39 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eKo7N-0001lN-Mu
-	for mharc-grub-devel@gnu.org; Fri, 01 Dec 2017 11:24:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41433)
+	id 1eKoH0-0002zT-4S
+	for mharc-grub-devel@gnu.org; Fri, 01 Dec 2017 11:34:46 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52335)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eKo6p-0001KH-5m
-	for grub-devel@gnu.org; Fri, 01 Dec 2017 11:24:48 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1eKoGw-0002wU-Vc
+	for grub-devel@gnu.org; Fri, 01 Dec 2017 11:34:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eKo6I-0008AI-D2
-	for grub-devel@gnu.org; Fri, 01 Dec 2017 11:24:15 -0500
-Received: from mx2.suse.de ([195.135.220.15]:59585)
+	(envelope-from <daniel.kiper@oracle.com>) id 1eKoGr-0001AP-Sj
+	for grub-devel@gnu.org; Fri, 01 Dec 2017 11:34:42 -0500
+Received: from aserp1050.oracle.com ([141.146.126.70]:46257)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1eKo6H-00086t-Pp
-	for grub-devel@gnu.org; Fri, 01 Dec 2017 11:23:42 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 4AC76ACD3;
-	Fri,  1 Dec 2017 05:37:39 +0000 (UTC)
-Subject: Re: [PATCH 0/8] xen: add pvh guest support
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com
-References: <20171129134650.20102-1-jgross@suse.com>
-	<20171130210309.GC16962@olila.local.net-space.pl>
-From: Juergen Gross <jgross@suse.com>
-Message-ID: <48481317-be7a-f91b-8e88-d8270eeee1eb@suse.com>
-Date: Fri, 1 Dec 2017 06:37:37 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.4.0
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1eKoGr-00019O-HJ
+	for grub-devel@gnu.org; Fri, 01 Dec 2017 11:34:37 -0500
+Received: from aserp1040.oracle.com (aserp1040.oracle.com [141.146.126.69])
+	by aserp1050.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id vAULN7SG019184
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Thu, 30 Nov 2017 21:23:07 GMT
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
+	ESMTP id vAULN2eq017228
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 30 Nov 2017 21:23:02 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id vAULN2Vl028463
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Thu, 30 Nov 2017 21:23:02 GMT
+Received: from abhmp0001.oracle.com (abhmp0001.oracle.com [141.146.116.7])
+	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id vAULN10i003985;
+	Thu, 30 Nov 2017 21:23:01 GMT
+Received: from olila.local.net-space.pl (/10.175.181.104)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 30 Nov 2017 13:23:01 -0800
+Date: Thu, 30 Nov 2017 22:22:57 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Julien Grall <julien.grall@linaro.org>
+Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, fu.wei@linaro.org
+Subject: Re: [PATCH] arm64/xen: Add missing #address-cells and #size-cells
+	properties
+Message-ID: <20171130212257.GD16962@olila.local.net-space.pl>
+References: <20171129170812.31951-1-julien.grall@linaro.org>
+	<20171130130609.GA12877@olila.local.net-space.pl>
+	<4ca4323f-54a3-b788-fef2-f764adb03ca8@linaro.org>
 MIME-Version: 1.0
-In-Reply-To: <20171130210309.GC16962@olila.local.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: de-DE
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 195.135.220.15
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4ca4323f-54a3-b788-fef2-f764adb03ca8@linaro.org>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Source-IP: aserp1040.oracle.com [141.146.126.69]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
+	[fuzzy]
+X-Received-From: 141.146.126.70
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,38 +63,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Dec 2017 16:24:48 -0000
+X-List-Received-Date: Fri, 01 Dec 2017 16:34:44 -0000
 
-On 30/11/17 22:03, Daniel Kiper wrote:
-> On Wed, Nov 29, 2017 at 02:46:42PM +0100, Juergen Gross wrote:
->> This patch series adds support for booting Linux as PVH guest.
->>
->> Similar to i386/xen and x86_64/xen platforms the new i386/xenpvh
->> platform grub is booted as a standalone image directly by Xen.
->>
->> For booting Linux kernel it is using the standard linux kernel
->> loader. The only modification of the linux loader is to pass the
->> ACPI RSDP address via boot parameters to the kernel, as that table
->> might not be located at the usual physical address just below 1MB.
->>
->> As the related Linux kernel patches are not yet accepted please
->> wait for this to happen before applying the series.
-> 
-> So, may I review the patches or should I hold on? And could you
-> provide a link to the "Linux kernel patches" mentioned above?
+On Thu, Nov 30, 2017 at 01:22:37PM +0000, Julien Grall wrote:
+> Hi Daniel,
+>
+> On 30/11/17 13:06, Daniel Kiper wrote:
+> >On Wed, Nov 29, 2017 at 05:08:12PM +0000, Julien Grall wrote:
+> >>The properties #address-cells and #size-cells are used to know the
+> >>number of cells for ranges provided by "regs". If they don't exist, the
+> >>value are resp. 2 and 1.
+> >>
+> >>Currently, when multiboot nodes are created it is assumed that #address-cells
+> >
+> >IIRC ARM boot protocol is not related to Multiboot protocol in any way.
+> >So, calling it in that way is very confusing. Could you invent a better
+> >not confusion name. Or at least provide a spec. I am happy to see it
+> >in GRUB2 tree.
+>
+> That's the name of the node see the MODULE_CUSTOM_COMPATIBLE in the
+> code... But this it not the Linux Arm boot protocol, it is an
+> extension currently only used by Xen. See [1].
 
-Please review!
+Oh, boy! It is unfortunate. Sadly it looks that we have to live with
+this right now... Too late for change... I would just add the comment
+to this file that this is not related to the Multiboot protocol family
+in any way.
 
-The Linux patches are available at:
+> >>and #size-cells are exactly 2. However, they are never set by GRUB and
+> >>will result to later failure when the device-tree is generated by GRUB
+> >>or contain different values.
+> >>
+> >>To prevent this failure, create the both properties in the chosen nodes.
+> >>
+> >>Signed-off-by: Julien Grall <julien.grall@linaro.org>
+> >>---
+> >>  grub-core/loader/arm64/xen_boot.c | 11 +++++++++++
+> >>  1 file changed, 11 insertions(+)
+> >>
+> >>diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
+> >>index c95d6c5a8..6780b1f0c 100644
+> >>--- a/grub-core/loader/arm64/xen_boot.c
+> >>+++ b/grub-core/loader/arm64/xen_boot.c
+> >>@@ -115,6 +115,17 @@ prepare_xen_hypervisor_params (void *xen_boot_fdt)
+> >>    if (chosen_node < 1)
+> >>      return grub_error (GRUB_ERR_IO, "failed to get chosen node in FDT");
+> >>
+> >>+  /*
+> >>+   * The address and size are always written using 64-bits value. Set
+> >
+> >Here you say "64-bits value"...
+> >
+> >>+   * #address-cells and #size-cells accordingly.
+> >>+   */
+> >>+  retval = grub_fdt_set_prop32 (xen_boot_fdt, chosen_node, "#address-cells", 2);
+> >
+> >...and then call grub_fdt_set_prop32(). I am confused...
+>
+> #address-cells and #size-cells are property to know the number of
+> cells per address/size.
+>
+> The address and size are 64-bit (i.e 2 cells) as you can see the
+> call to grub_fdt_set_reg64 in the prepare_xen_module_params.
 
-https://lists.xen.org/archives/html/xen-devel/2017-11/msg01681.html
+Understood! I will apply this patch next week.
 
-With the additional Xen patch
-
-https://lists.xen.org/archives/html/xen-devel/2017-11/msg01807.html
-
-the complete setup can be tested.
-
-
-Juergen
+Daniel
 
