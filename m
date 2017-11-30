@@ -1,50 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eKOXw-0001Z0-54
-	for mharc-grub-devel@gnu.org; Thu, 30 Nov 2017 08:06:32 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57890)
+	id 1eKOnf-0007zQ-Cx
+	for mharc-grub-devel@gnu.org; Thu, 30 Nov 2017 08:22:47 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35258)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1eKOXn-0001UM-M0
-	for grub-devel@gnu.org; Thu, 30 Nov 2017 08:06:30 -0500
+	(envelope-from <julien.grall@linaro.org>) id 1eKOnc-0007z4-AZ
+	for grub-devel@gnu.org; Thu, 30 Nov 2017 08:22:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1eKOXh-0001wO-Ln
-	for grub-devel@gnu.org; Thu, 30 Nov 2017 08:06:23 -0500
-Received: from aserp1040.oracle.com ([141.146.126.69]:18752)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1eKOXh-0001w9-EY
-	for grub-devel@gnu.org; Thu, 30 Nov 2017 08:06:17 -0500
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by aserp1040.oracle.com (Sentrion-MTA-4.3.2/Sentrion-MTA-4.3.2) with
-	ESMTP id vAUD6FPY023053
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 30 Nov 2017 13:06:15 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id vAUD6EEs003994
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Thu, 30 Nov 2017 13:06:14 GMT
-Received: from abhmp0015.oracle.com (abhmp0015.oracle.com [141.146.116.21])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id vAUD6E7G026741;
-	Thu, 30 Nov 2017 13:06:14 GMT
-Received: from olila.local.net-space.pl (/10.175.181.104)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 30 Nov 2017 05:06:13 -0800
-Date: Thu, 30 Nov 2017 14:06:09 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Julien Grall <julien.grall@linaro.org>
-Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, fu.wei@linaro.org
+	(envelope-from <julien.grall@linaro.org>) id 1eKOnY-00022I-2m
+	for grub-devel@gnu.org; Thu, 30 Nov 2017 08:22:44 -0500
+Received: from mail-wr0-x242.google.com ([2a00:1450:400c:c0c::242]:42049)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <julien.grall@linaro.org>)
+	id 1eKOnX-000214-RS
+	for grub-devel@gnu.org; Thu, 30 Nov 2017 08:22:39 -0500
+Received: by mail-wr0-x242.google.com with SMTP id s66so6553978wrc.9
+	for <grub-devel@gnu.org>; Thu, 30 Nov 2017 05:22:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=subject:to:cc:references:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-language:content-transfer-encoding;
+	bh=BCrc/Vwzku25rdeTRblWmNLiHKC9LY1oZauJClOk3cQ=;
+	b=ZoAQ9SBOVuQTKQPoHGPyN9uO2kcoH7Jb8V+iUQi/VKAdfPe1D3ONhmQpDY6JVgBGv6
+	8kLRTo8R5LOrt5KRQ4bnt7kzyzrK/6f6+SuqU8DTasfOZepWuraJND0SsgoSLiM0tfJt
+	g3wIrlbnL0kqTAUJ8uJ5u2NqnoLBLAm14jeYw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-language
+	:content-transfer-encoding;
+	bh=BCrc/Vwzku25rdeTRblWmNLiHKC9LY1oZauJClOk3cQ=;
+	b=HsgOYBIX38EQDbFi92MktHzIMmTyh5wQiijx5XlQVs4XOs0Xgrkeib0CpAXGdg5OIW
+	2adbe0GLIn+wS0RjyuyZA5yDuJb3QKjrWRGYpvgquTdNuJ6ip3C/aHzSvTlmidUiMVjy
+	/gtM5R1fdKv6vVhSmDgdw9u2/90fXBueLmcNMvZWh/rhfdLZj2yJWkZQCWhHUgSkhhTj
+	zPDWZePPTa3QaeiuinWYRKBsLXBJCYRMI2yhObNMneCZ3p55kwBhHEfP1V67B/LqKFez
+	cziBklwGpP+olNl6HzWcxZM/Tu6fUbDWkfhVxR/WsbkHiE/SbatLoFjLdyP8aVHoW4Mz
+	Ygrg==
+X-Gm-Message-State: AJaThX7Rq0f30cfoYKxLPX8m4nPutBuA3lFxEWiP/bkuJA4L9dF8JWc7
+	ERFPpugFWhsQEdfdsZsrQLJiag==
+X-Google-Smtp-Source: AGs4zMY/Qosbcvtpwq+arOxqQZ6JvQYNvlrbjsF/YrCWsGAVjH3UGu3n0Q44Ik9wDHZXNOC5c9BVDw==
+X-Received: by 10.223.176.8 with SMTP id f8mr2076888wra.80.1512048158798;
+	Thu, 30 Nov 2017 05:22:38 -0800 (PST)
+Received: from ?IPv6:::1? ([2001:41d0:1:6c23::1])
+	by smtp.gmail.com with ESMTPSA id
+	l16sm11409718wma.19.2017.11.30.05.22.37
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 30 Nov 2017 05:22:38 -0800 (PST)
 Subject: Re: [PATCH] arm64/xen: Add missing #address-cells and #size-cells
 	properties
-Message-ID: <20171130130609.GA12877@olila.local.net-space.pl>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, fu.wei@linaro.org
 References: <20171129170812.31951-1-julien.grall@linaro.org>
+	<20171130130609.GA12877@olila.local.net-space.pl>
+From: Julien Grall <julien.grall@linaro.org>
+Message-ID: <4ca4323f-54a3-b788-fef2-f764adb03ca8@linaro.org>
+Date: Thu, 30 Nov 2017 13:22:37 +0000
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.3.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20171129170812.31951-1-julien.grall@linaro.org>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Source-IP: userv0022.oracle.com [156.151.31.74]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x-2.6.x [generic]
-	[fuzzy]
-X-Received-From: 141.146.126.69
+In-Reply-To: <20171130130609.GA12877@olila.local.net-space.pl>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c0c::242
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,55 +74,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Nov 2017 13:06:31 -0000
+X-List-Received-Date: Thu, 30 Nov 2017 13:22:46 -0000
 
-On Wed, Nov 29, 2017 at 05:08:12PM +0000, Julien Grall wrote:
-> The properties #address-cells and #size-cells are used to know the
-> number of cells for ranges provided by "regs". If they don't exist, the
-> value are resp. 2 and 1.
->
-> Currently, when multiboot nodes are created it is assumed that #address-cells
+Hi Daniel,
 
-IIRC ARM boot protocol is not related to Multiboot protocol in any way.
-So, calling it in that way is very confusing. Could you invent a better
-not confusion name. Or at least provide a spec. I am happy to see it
-in GRUB2 tree.
+On 30/11/17 13:06, Daniel Kiper wrote:
+> On Wed, Nov 29, 2017 at 05:08:12PM +0000, Julien Grall wrote:
+>> The properties #address-cells and #size-cells are used to know the
+>> number of cells for ranges provided by "regs". If they don't exist, the
+>> value are resp. 2 and 1.
+>>
+>> Currently, when multiboot nodes are created it is assumed that #address-cells
+> 
+> IIRC ARM boot protocol is not related to Multiboot protocol in any way.
+> So, calling it in that way is very confusing. Could you invent a better
+> not confusion name. Or at least provide a spec. I am happy to see it
+> in GRUB2 tree.
 
-> and #size-cells are exactly 2. However, they are never set by GRUB and
-> will result to later failure when the device-tree is generated by GRUB
-> or contain different values.
->
-> To prevent this failure, create the both properties in the chosen nodes.
->
-> Signed-off-by: Julien Grall <julien.grall@linaro.org>
-> ---
->  grub-core/loader/arm64/xen_boot.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
->
-> diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-> index c95d6c5a8..6780b1f0c 100644
-> --- a/grub-core/loader/arm64/xen_boot.c
-> +++ b/grub-core/loader/arm64/xen_boot.c
-> @@ -115,6 +115,17 @@ prepare_xen_hypervisor_params (void *xen_boot_fdt)
->    if (chosen_node < 1)
->      return grub_error (GRUB_ERR_IO, "failed to get chosen node in FDT");
->
-> +  /*
-> +   * The address and size are always written using 64-bits value. Set
+That's the name of the node see the MODULE_CUSTOM_COMPATIBLE in the 
+code... But this it not the Linux Arm boot protocol, it is an extension 
+currently only used by Xen. See [1].
 
-Here you say "64-bits value"...
+> 
+>> and #size-cells are exactly 2. However, they are never set by GRUB and
+>> will result to later failure when the device-tree is generated by GRUB
+>> or contain different values.
+>>
+>> To prevent this failure, create the both properties in the chosen nodes.
+>>
+>> Signed-off-by: Julien Grall <julien.grall@linaro.org>
+>> ---
+>>   grub-core/loader/arm64/xen_boot.c | 11 +++++++++++
+>>   1 file changed, 11 insertions(+)
+>>
+>> diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
+>> index c95d6c5a8..6780b1f0c 100644
+>> --- a/grub-core/loader/arm64/xen_boot.c
+>> +++ b/grub-core/loader/arm64/xen_boot.c
+>> @@ -115,6 +115,17 @@ prepare_xen_hypervisor_params (void *xen_boot_fdt)
+>>     if (chosen_node < 1)
+>>       return grub_error (GRUB_ERR_IO, "failed to get chosen node in FDT");
+>>
+>> +  /*
+>> +   * The address and size are always written using 64-bits value. Set
+> 
+> Here you say "64-bits value"...
+> 
+>> +   * #address-cells and #size-cells accordingly.
+>> +   */
+>> +  retval = grub_fdt_set_prop32 (xen_boot_fdt, chosen_node, "#address-cells", 2);
+> 
+> ...and then call grub_fdt_set_prop32(). I am confused...
 
-> +   * #address-cells and #size-cells accordingly.
-> +   */
-> +  retval = grub_fdt_set_prop32 (xen_boot_fdt, chosen_node, "#address-cells", 2);
+#address-cells and #size-cells are property to know the number of cells 
+per address/size.
 
-...and then call grub_fdt_set_prop32(). I am confused...
+The address and size are 64-bit (i.e 2 cells) as you can see the call to 
+grub_fdt_set_reg64 in the prepare_xen_module_params.
 
-> +  if (retval)
-> +    return grub_error (GRUB_ERR_IO, "failed to set #address-cells");
-> +  retval = grub_fdt_set_prop32 (xen_boot_fdt, chosen_node, "#size-cells", 2);
+> 
+>> +  if (retval)
+>> +    return grub_error (GRUB_ERR_IO, "failed to set #address-cells");
+>> +  retval = grub_fdt_set_prop32 (xen_boot_fdt, chosen_node, "#size-cells", 2);
+> 
+> Ditto.
 
-Ditto.
+Cheers,
 
-Daniel
+[1] 
+https://xenbits.xen.org/gitweb/?p=xen.git;a=blob;f=docs/misc/arm/device-tree/booting.txt
+
+-- 
+Julien Grall
 
