@@ -1,61 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ePBoG-0003h0-1D
-	for mharc-grub-devel@gnu.org; Wed, 13 Dec 2017 13:31:12 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33771)
+	id 1ePRYi-00007z-9x
+	for mharc-grub-devel@gnu.org; Thu, 14 Dec 2017 06:20:12 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41847)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <carlo.caione@gmail.com>) id 1ePBnr-0003Pe-Um
-	for grub-devel@gnu.org; Wed, 13 Dec 2017 13:31:10 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1ePRYc-0008VR-1s
+	for grub-devel@gnu.org; Thu, 14 Dec 2017 06:20:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <carlo.caione@gmail.com>) id 1ePBnF-0006Sr-FV
-	for grub-devel@gnu.org; Wed, 13 Dec 2017 13:30:47 -0500
-Received: from mail-wm0-x243.google.com ([2a00:1450:400c:c09::243]:45364)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <carlo.caione@gmail.com>)
-	id 1ePBnE-0006PW-Sa
-	for grub-devel@gnu.org; Wed, 13 Dec 2017 13:30:09 -0500
-Received: by mail-wm0-x243.google.com with SMTP id 9so6837001wme.4
-	for <grub-devel@gnu.org>; Wed, 13 Dec 2017 10:30:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=sender:from:to:cc:subject:date:message-id;
-	bh=32NDaXB/jq/n7aC5ZDC0FbW7l3hGrn9g/Se0HvcAqSo=;
-	b=BitfnQ+eVLmg6Y5uDNhiQv8OpzL0mql37wS6EEoI+UYL55lqGc76z8U2mvwCOkAxy0
-	Dz5o4R5QHo5XG5j9PEe542pKQYv2K2rft/nLkwDdzsD4tEEDyCQ2lnoCmj+N8iYY4mDK
-	iJwJXY4GTun79sCI+jfGOso5Gi9k1nGWiiLrosKwA/NIyze+Zymno0VRTm2Xh+A2Knaf
-	d6nkZW5KJnRBBpeufvXdqQUVH8zm5zNi19hVQ+KDrR00yYgYRzyy9zFJoT07wj4ZkHOt
-	Ha40gC6neSViHajTt5SlUx/dlW2Zhc7MEWUPdz0p2WRmCUPBK+y/z6X6hOVeSg0r+BJX
-	aKMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:sender:from:to:cc:subject:date:message-id;
-	bh=32NDaXB/jq/n7aC5ZDC0FbW7l3hGrn9g/Se0HvcAqSo=;
-	b=QpHHc4DPvgr+GW/ZKhA+pNFGm6pDgJhab4lmqMbG27NeEb162zFs15bLhqI0QXv+fa
-	87pQmj+uPfhJ55tz+jut+yXO2xwl3xiMZs/jYWnG4uDUCNZXQkLszO/SKZpUbXApPm8g
-	sKlHC6CDw0XZUm1RhCykgePPi818gf5yTgszb4yHWmGFjUf9RIKwZAEAvRRkLaejAA4B
-	nsn7NsEfhaZ0MS/uNOq1zntzkWYC+vGFjJPnUrSob7EFVFOUzfvwllxTQDGisBdb5AL1
-	l1RW3GxxtXOijoaVJ+hzdSbUiD3rX3T5eC2YnHBgjNAl7xfHfN/iLqDjN2JvZUGgeBUg
-	68MA==
-X-Gm-Message-State: AKGB3mI4MLb9JhS72DLviwrBZmQfXP5iIg3dc5Y6NfOYeKsG1fj64BOT
-	FffUK9oQLw5eGn14bfdtqev7l3cQ
-X-Google-Smtp-Source: ACJfBotnyqxeYTThnn4PfZiPHK7zDHqWgSs2s0Me9aW7+IM9Y4u+4BURWB5jYAYaIOODIDBQgyl89g==
-X-Received: by 10.28.59.69 with SMTP id i66mr2839314wma.130.1513189806946;
-	Wed, 13 Dec 2017 10:30:06 -0800 (PST)
-Received: from satan.home (host86-156-173-72.range86-156.btcentralplus.com.
-	[86.156.173.72]) by smtp.gmail.com with ESMTPSA id
-	n74sm19061604wmi.1.2017.12.13.10.30.05
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 13 Dec 2017 10:30:05 -0800 (PST)
-Sender: Carlo Caione <carlo.caione@gmail.com>
-From: Carlo Caione <carlo@caione.org>
-To: grub-devel@gnu.org,
-	linux@endlessm.com
-Cc: Carlo Caione <carlo@endlessm.com>
-Subject: [PATCH v2] grub-core/commands/probe.c: Add bootable parameter
-Date: Wed, 13 Dec 2017 18:30:00 +0000
-Message-Id: <20171213183000.27157-1-carlo@caione.org>
-X-Mailer: git-send-email 2.14.1
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c09::243
+	(envelope-from <daniel.kiper@oracle.com>) id 1ePRYZ-0004NU-CZ
+	for grub-devel@gnu.org; Thu, 14 Dec 2017 06:20:06 -0500
+Received: from aserp2120.oracle.com ([141.146.126.78]:42588)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1ePRYZ-0004Ls-5L
+	for grub-devel@gnu.org; Thu, 14 Dec 2017 06:20:03 -0500
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+	by aserp2120.oracle.com (8.16.0.21/8.16.0.21) with SMTP id
+	vBEBCtFG182287; Thu, 14 Dec 2017 11:19:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	in-reply-to; s=corp-2017-10-26;
+	bh=VpxDBXbqiaux0vSMNyh7pzQ0Bj/q6M/fJLSRD4Gzj+U=;
+	b=YxwfWMdYWV2CHKW2O5mHGd/8jK+yKvewm7w/8gs5cRS1W2Bi3Qs2GUj/qZo803nz2/el
+	OBe/siJXgftKQUwh4Es+3LqTMuxoavkazHmHZOep8QJIHAmmFykp8clA80ZfBAEQvcs1
+	xFdBepQrG5NvvXH/tRQGT3225Z3ZiBeO+mqdMqwjzWbEGhGfJ2G9PMFsa+4ZzZGugtfC
+	76fzygmo7lmFnN31AL3/voj/VgIEzB9kNBS6G8pX1hbpUUPPWUFig9fHLXOkWGf81hmG
+	7QE9S3oCIVtnSxLzF96VvxmydxwDn77ztILIjJqR0y8Rr20CRjsmUTYTWYEFukoBh3Fs
+	CQ== 
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	by aserp2120.oracle.com with ESMTP id 2euqp505fn-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 14 Dec 2017 11:19:59 +0000
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id vBEBJvHX013486
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Thu, 14 Dec 2017 11:19:58 GMT
+Received: from abhmp0010.oracle.com (abhmp0010.oracle.com [141.146.116.16])
+	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id vBEBJu6S032742;
+	Thu, 14 Dec 2017 11:19:56 GMT
+Received: from olila.local.net-space.pl (/10.175.190.18)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 14 Dec 2017 03:19:56 -0800
+Date: Thu, 14 Dec 2017 12:19:52 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Juergen Gross <jgross@suse.com>
+Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com
+Subject: Re: [PATCH 0/8] xen: add pvh guest support
+Message-ID: <20171214111952.GH4531@olila.local.net-space.pl>
+References: <20171129134650.20102-1-jgross@suse.com>
+	<20171130210309.GC16962@olila.local.net-space.pl>
+	<48481317-be7a-f91b-8e88-d8270eeee1eb@suse.com>
+	<20171201111250.GF16962@olila.local.net-space.pl>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20171201111250.GF16962@olila.local.net-space.pl>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8744
+	signatures=668646
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1711220000 definitions=main-1712140158
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 141.146.126.78
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -67,71 +76,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Dec 2017 18:31:11 -0000
+X-List-Received-Date: Thu, 14 Dec 2017 11:20:11 -0000
 
-From: Carlo Caione <carlo@endlessm.com>
+On Fri, Dec 01, 2017 at 12:12:50PM +0100, Daniel Kiper wrote:
+> On Fri, Dec 01, 2017 at 06:37:37AM +0100, Juergen Gross wrote:
+> > On 30/11/17 22:03, Daniel Kiper wrote:
+> > > On Wed, Nov 29, 2017 at 02:46:42PM +0100, Juergen Gross wrote:
+> > >> This patch series adds support for booting Linux as PVH guest.
+> > >>
+> > >> Similar to i386/xen and x86_64/xen platforms the new i386/xenpvh
+> > >> platform grub is booted as a standalone image directly by Xen.
+> > >>
+> > >> For booting Linux kernel it is using the standard linux kernel
+> > >> loader. The only modification of the linux loader is to pass the
+> > >> ACPI RSDP address via boot parameters to the kernel, as that table
+> > >> might not be located at the usual physical address just below 1MB.
+> > >>
+> > >> As the related Linux kernel patches are not yet accepted please
+> > >> wait for this to happen before applying the series.
+> > >
+> > > So, may I review the patches or should I hold on? And could you
+> > > provide a link to the "Linux kernel patches" mentioned above?
+> >
+> > Please review!
+>
+> Will do in a week or so.
 
-Sometimes we are interested in checking whether an msdos partition has
-the boot flag set. Introduce a new parameter to the probe command to
-check this.
+Swamped by some urgent internal work. I will try to review this before
+Xmas but if it do not happen then I will do it in the first halt of
+January. Sorry for delays.
 
-Signed-off-by: Carlo Caione <carlo@endlessm.com>
----
- grub-core/commands/probe.c | 26 ++++++++++++++++++++++++++
- 1 file changed, 26 insertions(+)
-
-diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
-index cf2793e1d..f7a5563bf 100644
---- a/grub-core/commands/probe.c
-+++ b/grub-core/commands/probe.c
-@@ -31,6 +31,7 @@
- #include <grub/env.h>
- #include <grub/extcmd.h>
- #include <grub/i18n.h>
-+#include <grub/msdos_partition.h>
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
-@@ -45,6 +46,7 @@ static const struct grub_arg_option options[] =
-     {"fs",		'f', 0, N_("Determine filesystem type."), 0, 0},
-     {"fs-uuid",		'u', 0, N_("Determine filesystem UUID."), 0, 0},
-     {"label",		'l', 0, N_("Determine filesystem label."), 0, 0},
-+    {"bootable",	'b', 0, N_("Determine if bootable / active flag is set."), 0, 0},
-     {0, 0, 0, 0, 0, 0}
-   };
- 
-@@ -154,6 +156,30 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, char **args)
-       grub_device_close (dev);
-       return GRUB_ERR_NONE;
-     }
-+  if (state[6].set)
-+    {
-+      const char *val = "none";
-+      if (dev->disk && dev->disk->partition &&
-+          grub_strcmp (dev->disk->partition->partmap->name, "msdos") == 0)
-+        {
-+          struct grub_msdos_partition_mbr mbr;
-+          int index = dev->disk->partition->index;
-+          grub_partition_t part = dev->disk->partition;
-+          dev->disk->partition = part->parent;
-+          if (!grub_disk_read (dev->disk, 0, 0, sizeof (mbr), &mbr))
-+            {
-+              if (mbr.entries[index].type != GRUB_PC_PARTITION_TYPE_GPT_DISK &&
-+                  mbr.entries[index].flag & 0x80)
-+                val = "bootable";
-+            }
-+        }
-+      if (state[0].set)
-+        grub_env_set (state[0].arg, val);
-+      else
-+        grub_printf ("%s", val);
-+      grub_device_close (dev);
-+      return GRUB_ERR_NONE;
-+    }
-   grub_device_close (dev);
-   return grub_error (GRUB_ERR_BAD_ARGUMENT, "unrecognised target");
- }
--- 
-2.14.1
-
+Daniel
 
