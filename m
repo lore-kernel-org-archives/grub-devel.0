@@ -1,60 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ePSg6-0001V4-Px
-	for mharc-grub-devel@gnu.org; Thu, 14 Dec 2017 07:31:54 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55578)
+	id 1ePhFq-0007iw-3i
+	for mharc-grub-devel@gnu.org; Thu, 14 Dec 2017 23:05:46 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56390)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <carlo.caione@gmail.com>) id 1ePSg4-0001Uw-LO
-	for grub-devel@gnu.org; Thu, 14 Dec 2017 07:31:53 -0500
+	(envelope-from <luizluca@gmail.com>) id 1ePhFo-0007hY-4b
+	for grub-devel@gnu.org; Thu, 14 Dec 2017 23:05:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <carlo.caione@gmail.com>) id 1ePSg1-0000ao-GP
-	for grub-devel@gnu.org; Thu, 14 Dec 2017 07:31:52 -0500
-Received: from mail-wr0-x235.google.com ([2a00:1450:400c:c0c::235]:35236)
+	(envelope-from <luizluca@gmail.com>) id 1ePhFn-0003bS-3U
+	for grub-devel@gnu.org; Thu, 14 Dec 2017 23:05:44 -0500
+Received: from mail-it0-x22a.google.com ([2607:f8b0:4001:c0b::22a]:37626)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <carlo.caione@gmail.com>)
-	id 1ePSg1-0000a4-9o
-	for grub-devel@gnu.org; Thu, 14 Dec 2017 07:31:49 -0500
-Received: by mail-wr0-x235.google.com with SMTP id g53so5026746wra.2
-	for <grub-devel@gnu.org>; Thu, 14 Dec 2017 04:31:49 -0800 (PST)
+	(Exim 4.71) (envelope-from <luizluca@gmail.com>) id 1ePhFm-0003Zw-Uo
+	for grub-devel@gnu.org; Thu, 14 Dec 2017 23:05:43 -0500
+Received: by mail-it0-x22a.google.com with SMTP id d137so16029333itc.2
+	for <grub-devel@gnu.org>; Thu, 14 Dec 2017 20:05:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=sender:from:to:cc:subject:date:message-id;
-	bh=cAWmq9GNaI4C57yTafwqn9XP3FWPX0uU0bjiYe1UdP8=;
-	b=WXaRpbs+gClkrNk/epMswwMuRbm99B3M9hCqMjKOrdMzNWNAQHsttksy5RnX6wo4n/
-	xjuIT+PXpe0rkjktCj1Td69SeKVYdoBKXeE3DQT8zaO584x5mmbxZw2eTKJtYWmPXGOx
-	P2+G4WjDgUaDc6ymWojw62yyG8AUwAkh9UF6OJYPFOEyH8sVEs7xv2WOt+Se46H/qzY/
-	ne/8MV6T3KJE0DKAlo9RpPNOFuNDVaM1C/1J1fxmjFK9D1K6bbSCD1FkUyUHjFz0j73j
-	uPPA/UIqH+ngTywPW8bUePVZzZjtjOSTN1TNe//tj5J3xzfrJl8srUsM0Tcq5qUAD7Z+
-	Rkyw==
+	h=mime-version:from:date:message-id:subject:to;
+	bh=rf8U2Uznturqi66FdX4jp+BV3vU5z4REJRSVNhDfAvk=;
+	b=U8JUZC2rCUtkfNf8x75E+0JDnZU22dA2tfu8SUDWKgAwejqqbeF3Z3i5GWApIimOox
+	tGrEEQVX0B8w0lWPUYvHYu40GHpArjJd7MbkaUw1onPA2bW6ikS5lG1Yu7gERX1CKXgP
+	99hYF8p8Ayn9Gg8vwAtfT+t3eoSWJOOvH+JH3Ie0hEPxjv1VJjK5WgCAsn9ZBpWbf/Et
+	7SFq+RZjq+ton5v3Ln7H5ShCOvj6BMJy+ZQzrnVt3nz+JbTwBjYJ44Cps36wBJup1NKp
+	QI6dLfTVujPXmIYd4QSE/Acw3V2JN3Ls8+4xsIG5MN43AD0iDcALw0qwNUnE1RMdvtJK
+	Nk1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:sender:from:to:cc:subject:date:message-id;
-	bh=cAWmq9GNaI4C57yTafwqn9XP3FWPX0uU0bjiYe1UdP8=;
-	b=aq5qBMbniEWTPLjLnCkCi/2+uvLSg83CxcNFn5n00EWFfInIBHBXjPOt4yGQGyf17h
-	dRc9bQHrThcYKcnDjpEtGg8Huf7iHK7/1Kb+fQSK+Z0tAOkyum/DpWxFvXtHQhYBJrU6
-	/JnZX+3Ngvd2Uun+H1ptEN+GeOWrUWk5aqW/wDMrREQdB5y3DO2+1sbuCvmgKPbKcVeB
-	c0CNDb9/oKeNDg7PkRvIPr9CXaEjLQ9sUWc5jarvupsxp+xuMERnuxbmeZMjtPbKO1Xu
-	wS77RyYp6cX8ov1dFyE0h0OhTowKeH6IIcAsmcS1BVsEEbqvly42JMy4TtAAlGFfmR9o
-	GgYA==
-X-Gm-Message-State: AKGB3mI9v3MUt2am5Pll5jfsZpBlPxtutUPZdysvDJ1ZskMyqupxeHWT
-	DF7/HhG576JQfwuAph/aJe9zRY+o
-X-Google-Smtp-Source: ACJfBovITuXq/mn0MKuiGvyErNZxv6E1d2JywNnh15QkMIqXYnTVaFukD1oz36ta23AMKDh8wh0hmg==
-X-Received: by 10.223.186.20 with SMTP id o20mr5857040wrg.75.1513254707892;
-	Thu, 14 Dec 2017 04:31:47 -0800 (PST)
-Received: from localhost.localdomain ([109.231.236.7])
-	by smtp.gmail.com with ESMTPSA id k5sm6022356wmg.21.2017.12.14.04.31.46
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 14 Dec 2017 04:31:47 -0800 (PST)
-Sender: Carlo Caione <carlo.caione@gmail.com>
-From: Carlo Caione <carlo@caione.org>
-To: grub-devel@gnu.org,
-	linux@endlessm.com
-Cc: Daniel Drake <drake@endlessm.com>
-Subject: [PATCH] search: add optional --quiet parameter
-Date: Thu, 14 Dec 2017 12:31:23 +0000
-Message-Id: <20171214123123.11620-1-carlo@caione.org>
-X-Mailer: git-send-email 2.14.1
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=rf8U2Uznturqi66FdX4jp+BV3vU5z4REJRSVNhDfAvk=;
+	b=P3M94v/2F6a6+/okeIi0PdflcHaOgSww/QQWECT5wgus2y5ombUa6qwjtdj+wU1K0A
+	GwkeiCx/622aEi4Ly3QC5VliIDsDo2h61shoCwaReykazfMQJfl7inWMMjFrFZQwVV1g
+	SuVrHvAHovW6nZSBkK5iLOwMZrEMEQ/ySEgl4Ek+1ZtScF6Q0zuJj491MzyLQTLqMPtX
+	orBotG1KP4ccB92Zx6UgT5FgucxN6WlOexjPX7EOw/8vrLGirliqUVh6vZtZ8HIpKReh
+	ia4uXoOrs0eMN48pvqV/Gd2EZRvAbuQxkYhfFGfvYaK3QlLle5cirZMlShz5+Ay1h9Ou
+	x22g==
+X-Gm-Message-State: AKGB3mJG9/RAGtOGrVYH2Rm4uCsrLkf+WQI7xoHMKjHpQqHzahcmQ9XN
+	XVDq52FfGeVcqu387iuteVNeCqA2aX1g2Se3g6U=
+X-Google-Smtp-Source: ACJfBovyeZejNg1eikDrKrUrth+mpDSIutWi+UM5ID2cdcnRXBh6sB4VpOZ18qjHGUa45RIIhhqEMDGWtfhpXa47p2g=
+X-Received: by 10.107.198.76 with SMTP id w73mr10735399iof.216.1513310741733; 
+	Thu, 14 Dec 2017 20:05:41 -0800 (PST)
+MIME-Version: 1.0
+From: Luiz Angelo Daros de Luca <luizluca@gmail.com>
+Date: Fri, 15 Dec 2017 04:05:30 +0000
+Message-ID: <CAJq09z7eFgLhfhCkm4OgXmTtexz74X4LskTeR9psM42e4uxQbw@mail.gmail.com>
+Subject: Why not environment block in a dedicated disk block?
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="94eb2c03362a32259d0560591de5"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c0c::235
+X-Received-From: 2607:f8b0:4001:c0b::22a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,108 +59,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Dec 2017 12:31:53 -0000
+X-List-Received-Date: Fri, 15 Dec 2017 04:05:45 -0000
 
-From: Daniel Drake <drake@endlessm.com>
+--94eb2c03362a32259d0560591de5
+Content-Type: text/plain; charset="UTF-8"
 
-Currently when you search for a file, if no result is found it prints
-an error message.
+Hi,
 
-That's not ideal when the file is optional, so add a --quiet arg
-to silence this.
----
- grub-core/commands/search.c      | 6 +++---
- grub-core/commands/search_wrap.c | 8 +++++---
- include/grub/search.h            | 6 +++---
- 3 files changed, 11 insertions(+), 9 deletions(-)
+I see frequently blames about the lack of support for environment block in
+common installation setups, like LVM, Btrfs, etc. I know that it is
+complicated to write into those FS. So, why not have a dedicated 1k space
+in disk?
 
-diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
-index 7dd32e445..73d69b1d1 100644
---- a/grub-core/commands/search.c
-+++ b/grub-core/commands/search.c
-@@ -261,7 +261,7 @@ try (struct search_ctx *ctx)
- }
- 
- void
--FUNC_NAME (const char *key, const char *var, int no_floppy,
-+FUNC_NAME (const char *key, const char *var, int no_floppy, int quiet,
- 	   char **hints, unsigned nhints)
- {
-   struct search_ctx ctx = {
-@@ -292,7 +292,7 @@ FUNC_NAME (const char *key, const char *var, int no_floppy,
-   else
-     try (&ctx);
- 
--  if (grub_errno == GRUB_ERR_NONE && ctx.count == 0)
-+  if (!quiet && grub_errno == GRUB_ERR_NONE && ctx.count == 0)
-     grub_error (GRUB_ERR_FILE_NOT_FOUND, "no such device: %s", key);
- }
- 
-@@ -303,7 +303,7 @@ grub_cmd_do_search (grub_command_t cmd __attribute__ ((unused)), int argc,
-   if (argc == 0)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
- 
--  FUNC_NAME (args[0], argc == 1 ? 0 : args[1], 0, (args + 2),
-+  FUNC_NAME (args[0], argc == 1 ? 0 : args[1], 0, 0, (args + 2),
- 	     argc > 2 ? argc - 2 : 0);
- 
-   return grub_errno;
-diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
-index d7fd26b94..c921cc8a7 100644
---- a/grub-core/commands/search_wrap.c
-+++ b/grub-core/commands/search_wrap.c
-@@ -40,6 +40,7 @@ static const struct grub_arg_option options[] =
-      N_("Set a variable to the first device found."), N_("VARNAME"),
-      ARG_TYPE_STRING},
-     {"no-floppy",	'n', 0, N_("Do not probe any floppy drive."), 0, 0},
-+    {"quiet",		'q', 0, N_("Don't print error if no match."), 0, 0},
-     {"hint",	        'h', GRUB_ARG_OPTION_REPEATABLE,
-      N_("First try the device HINT. If HINT ends in comma, "
- 	"also try subpartitions"), N_("HINT"), ARG_TYPE_STRING},
-@@ -73,6 +74,7 @@ enum options
-     SEARCH_FS_UUID,
-     SEARCH_SET,
-     SEARCH_NO_FLOPPY,
-+    SEARCH_QUIET,
-     SEARCH_HINT,
-     SEARCH_HINT_IEEE1275,
-     SEARCH_HINT_BIOS,
-@@ -182,13 +184,13 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
- 
-   if (state[SEARCH_LABEL].set)
-     grub_search_label (id, var, state[SEARCH_NO_FLOPPY].set, 
--		       hints, nhints);
-+		       state[SEARCH_QUIET].set, hints, nhints);
-   else if (state[SEARCH_FS_UUID].set)
-     grub_search_fs_uuid (id, var, state[SEARCH_NO_FLOPPY].set,
--			 hints, nhints);
-+			 state[SEARCH_QUIET].set, hints, nhints);
-   else if (state[SEARCH_FILE].set)
-     grub_search_fs_file (id, var, state[SEARCH_NO_FLOPPY].set, 
--			 hints, nhints);
-+			 state[SEARCH_QUIET].set, hints, nhints);
-   else
-     grub_error (GRUB_ERR_INVALID_COMMAND, "unspecified search type");
- 
-diff --git a/include/grub/search.h b/include/grub/search.h
-index d80347df3..4c645a2b0 100644
---- a/include/grub/search.h
-+++ b/include/grub/search.h
-@@ -20,10 +20,10 @@
- #define GRUB_SEARCH_HEADER 1
- 
- void grub_search_fs_file (const char *key, const char *var, int no_floppy,
--			  char **hints, unsigned nhints);
-+			  int quiet, char **hints, unsigned nhints);
- void grub_search_fs_uuid (const char *key, const char *var, int no_floppy,
--			  char **hints, unsigned nhints);
-+			  int quiet, char **hints, unsigned nhints);
- void grub_search_label (const char *key, const char *var, int no_floppy,
--			char **hints, unsigned nhints);
-+			int quiet, char **hints, unsigned nhints);
- 
- #endif
+I know that I can configure a dedicated /boot partition using a supported
+FS. However, it is too much because of a single 1k. /boot also can goes
+full if kernel images piles up.
+
+Grub already needs an extra space for stage1.5 on MBR or BIOS partition.
+Couldn't we reserve the first 1k (or the immediate space after stage 1.5)
+for environment block? I know that sometimes even 1k is too much in the
+first 64 sectors, but today we normally have plenty of space. If there is
+no space, ask user to start the first partition further (I guess it already
+need 2048 for btrfs support) or give a bigger bios partition (it will
+really never happen).
+
+I guess it might not be a too big chance. Environment block could be after
+grub stage1.
+load_env would need to to change in order to optionally check for
+this environment block. grub2-setenv will now need to write directly to a
+disk block, just like grub-install does.
+
+I don't hope that a solution like this will solve all different config.
+This is an alternative solution that needed to be selected either at
+grub-install stage or maybe writting specific grub.cfg that uses an
+alternative load_env call.
+
+Regards,
 -- 
-2.14.1
 
+Luiz Angelo Daros de Luca
+luizluca@gmail.com
+
+--94eb2c03362a32259d0560591de5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hi,<div><br></div><div>I see frequently blames about the l=
+ack of support for=C2=A0environment block in common installation setups, li=
+ke LVM, Btrfs, etc. I know that it is complicated to write into those FS. S=
+o, why not have a dedicated 1k space in disk?</div><div><br></div><div>I kn=
+ow that I can configure a dedicated /boot partition using a supported FS. H=
+owever, it is too much because of a single 1k. /boot also can goes full if =
+kernel images piles up.<br></div><div><br></div><div>Grub already needs an =
+extra space for stage1.5 on MBR or BIOS partition. Couldn&#39;t we reserve =
+the first 1k (or the immediate space after stage 1.5) for=C2=A0environment =
+block? I know that sometimes even 1k is too much in the first 64 sectors, b=
+ut today we normally have plenty of space. If there is no space, ask user t=
+o start the first partition further (I guess it already need 2048 for btrfs=
+ support) or give a bigger bios partition (it will really never happen).</d=
+iv><div><br></div><div>I guess it might not be a too big chance. Environmen=
+t block could be after grub stage1.</div><div>load_env would need to to cha=
+nge in order to optionally check for this=C2=A0environment block. grub2-set=
+env will now need to write directly to a disk block, just like grub-install=
+ does.</div><div><br></div><div>I don&#39;t hope that a solution like this =
+will solve all different config. This is an alternative solution that neede=
+d to be selected either at grub-install stage or maybe writting specific gr=
+ub.cfg that uses an alternative load_env call.</div><div><br></div><div>Reg=
+ards,</div></div><div dir=3D"ltr">-- <br></div><div class=3D"gmail_signatur=
+e" data-smartmail=3D"gmail_signature"><div dir=3D"ltr"><p dir=3D"ltr">Luiz =
+Angelo Daros de Luca<br>
+<a href=3D"mailto:luizluca@gmail.com">luizluca@gmail.com</a></p>
+</div></div>
+
+--94eb2c03362a32259d0560591de5--
 
