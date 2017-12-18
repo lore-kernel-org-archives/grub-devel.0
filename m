@@ -1,69 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eR306-0003HC-J9
-	for mharc-grub-devel@gnu.org; Mon, 18 Dec 2017 16:31:06 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38691)
+	id 1eR47m-0000i9-Bz
+	for mharc-grub-devel@gnu.org; Mon, 18 Dec 2017 17:43:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58366)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1eR304-0003Fj-4T
-	for grub-devel@gnu.org; Mon, 18 Dec 2017 16:31:05 -0500
+	(envelope-from <phcoder@gmail.com>) id 1eR47j-0000fV-8x
+	for grub-devel@gnu.org; Mon, 18 Dec 2017 17:43:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1eR301-0001qn-4O
-	for grub-devel@gnu.org; Mon, 18 Dec 2017 16:31:04 -0500
-Received: from userp2130.oracle.com ([156.151.31.86]:41551)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <eric.snowberg@oracle.com>)
-	id 1eR300-0001oQ-R4
-	for grub-devel@gnu.org; Mon, 18 Dec 2017 16:31:01 -0500
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
-	by userp2130.oracle.com (8.16.0.21/8.16.0.21) with SMTP id
-	vBILR0mf053647
-	for <grub-devel@gnu.org>; Mon, 18 Dec 2017 21:30:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=content-type :
-	mime-version : subject : from : in-reply-to : date : cc :
-	content-transfer-encoding : message-id : references : to;
-	s=corp-2017-10-26; bh=H6E1PJ7jO+3EMMdPf1WqBdh4l0b5iDeE1Aq+03/loec=;
-	b=gNDACGY/v41yuTUAHnGDhW3JkITrFKfI0ktWIgS+82vpb87Jlm10Zpf/W4D6Dv4hDzpd
-	x+YoRU7qJkq9K1wJ8EEr0HySQ8ORXsdHkm0PyuPlYBJbTufWUqF5QJr+bTo59o5JW4h3
-	R78yoPLgxXNU4wNYhPAkdb9G9T0/hE0JXXCquM58/udjX2u6cuYAvbBYvYT4N9PB7FxY
-	WGws4Ryc1xKD0y8L9GFG0ZMxK7bWSQ0TEu+9+jr4voXINznpM+xht/0cV3uKTVqAHrxL
-	scJykNnMfCezCiCuMbgcZerLT8M9TNLYr/BF1VeQmRSH/YQFywtkJcBhfdMIIfV5WLYt
-	bg== 
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp2130.oracle.com with ESMTP id 2exn4vg9ne-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Mon, 18 Dec 2017 21:30:54 +0000
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id vBILUsxY012387
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=FAIL) for <grub-devel@gnu.org>; Mon, 18 Dec 2017 21:30:54 GMT
-Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id vBILUr1e008553
-	for <grub-devel@gnu.org>; Mon, 18 Dec 2017 21:30:53 GMT
-Received: from [10.39.255.77] (/10.39.255.77)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 18 Dec 2017 13:30:53 -0800
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 9.3 \(3124\))
-Subject: Re: [PATCH] sparc64: fix OF path names for sun4v systems
-From: Eric Snowberg <eric.snowberg@oracle.com>
-In-Reply-To: <20171218152225.GY4531@olila.local.net-space.pl>
-Date: Mon, 18 Dec 2017 14:30:51 -0700
-Cc: Daniel Kiper <daniel.kiper@oracle.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <66985316-E572-4572-AB22-5DB1617D7B3E@oracle.com>
-References: <1512604410-69771-1-git-send-email-eric.snowberg@oracle.com>
-	<20171218152225.GY4531@olila.local.net-space.pl>
+	(envelope-from <phcoder@gmail.com>) id 1eR47h-0006DS-LQ
+	for grub-devel@gnu.org; Mon, 18 Dec 2017 17:43:03 -0500
+Received: from mail-ot0-x244.google.com ([2607:f8b0:4003:c0f::244]:36651)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1eR47h-0006Cz-ER
+	for grub-devel@gnu.org; Mon, 18 Dec 2017 17:43:01 -0500
+Received: by mail-ot0-x244.google.com with SMTP id d5so14774475oti.3
+	for <grub-devel@gnu.org>; Mon, 18 Dec 2017 14:43:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=ejQtJ0CJCmETLRHqNplqhfxJV9swX4bLA0sEk9px0J4=;
+	b=uDV56uhZd/5VBpKhXnpSGpaCBQ6Jxcn6fkTwYUY7JjxpNnchXdJ9fsVWc0StYHQ4al
+	m0JqaRiXujAinZgLyR4HRrgW833QLUye5rGNydrQsX57ezxiItwxHV/W3aruqZK9D091
+	j0scEFbTyAXor5/HyWOUB2EWLIS9GGXIFbGQpbgYGBwQtgFUDQPn61qoy9wscNBywZzb
+	2VddqhIyAClMNna24fm/s0viBiCBquuIrZ7rYyhiLC0+xGysU7PTncxIaOqFV879qiHM
+	9Pl8fQ3vnNCb7UpLMJ4twm6nCEUAL/EzyF3aINOnXfUz6t7yOI4Bs4bl9ovYAmTflygy
+	3csA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=ejQtJ0CJCmETLRHqNplqhfxJV9swX4bLA0sEk9px0J4=;
+	b=ieIhEJa9lzfRId32mlf4d1m1SNsfYmKdmT3BsIeGP/WV9oDsIPXDBlquGyTzpj5mDV
+	asgJwrdexxmy9LwUc+Sxu/m3UOOnBvhsyfShVOrqXDrakGlhIi+LgdjWihaPwcs4SFeV
+	5uhd82AaRntobXXDkoPgFol3eX9O+xAveGY8HmOpDxorkeXTdCeuj+Q+Hx+SeCeDv8O/
+	FpTbtLM3a8gNsWMl/85hUvH0oDpwS3MFEpHzUZtkcp5x4YhXSFeirEvr8YNQGCxPkVkH
+	/GMFsWfGgWIiGDkiQzmKy1VwCosxVB6BFTXUQpG6DLs4hXIodqBTzcG9mGw+2BqNbeJn
+	q7Gg==
+X-Gm-Message-State: AKGB3mKnYYwHaWOruyHPxyN/5fndaOE+8TyiE/v96vf9yHOa/yayQGRn
+	5D1FZ1ebQ3AuQCTZZB7vCq17gwdHikoKh9crv+9vZw==
+X-Google-Smtp-Source: ACJfBouDgVvblZdtQBDK82FkIkZ4i4xStJBFlgiey0G9e5SBT2SYFqC59bYzzFjsatQVV2FO9p4fE1FnAMatzogw16s=
+X-Received: by 10.157.74.54 with SMTP id h51mr938394otf.321.1513636979962;
+	Mon, 18 Dec 2017 14:42:59 -0800 (PST)
+MIME-Version: 1.0
+References: <20171214115908.11207-1-carlo@caione.org>
+In-Reply-To: <20171214115908.11207-1-carlo@caione.org>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Mon, 18 Dec 2017 22:42:49 +0000
+Message-ID: <CAEaD8JNSACyw=7i0KAWST7Uv21dcV2F2cUan=sEJg43-GJ1Hxw@mail.gmail.com>
+Subject: Re: [PATCH] hexdump: Add parameter to save output to variable
 To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.3124)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8749
-	signatures=668649
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=2
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1711220000 definitions=main-1712180285
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 156.151.31.86
+Cc: Carlo Caione <carlo@endlessm.com>, linux@endlessm.com
+Content-Type: multipart/alternative; boundary="001a114f34c682766f0560a512f1"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4003:c0f::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -75,313 +63,294 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Dec 2017 21:31:05 -0000
+X-List-Received-Date: Mon, 18 Dec 2017 22:43:05 -0000
 
+--001a114f34c682766f0560a512f1
+Content-Type: text/plain; charset="UTF-8"
 
-> On Dec 18, 2017, at 8:22 AM, Daniel Kiper <daniel.kiper@oracle.com> =
-wrote:
->=20
-> On Wed, Dec 06, 2017 at 03:53:30PM -0800, Eric Snowberg wrote:
->> Fix the Open Firmware (OF) path property for sun4v SPARC systems.
->> These platforms do not have a /sas/ within their path.  Over time
->> different OF addressing schemes have been supported. There
->> is no generic addressing scheme that works across every HBA.
->>=20
->> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
->> ---
->> grub-core/osdep/linux/ofpath.c | 147 =
-++++++++++++++++++++++++++++++++++++++++-
->> 1 file changed, 144 insertions(+), 3 deletions(-)
->>=20
->> diff --git a/grub-core/osdep/linux/ofpath.c =
-b/grub-core/osdep/linux/ofpath.c
->> index 3a8bc95a9..525a42ae6 100644
->> --- a/grub-core/osdep/linux/ofpath.c
->> +++ b/grub-core/osdep/linux/ofpath.c
->> @@ -38,6 +38,44 @@
->> #include <errno.h>
->> #include <ctype.h>
->>=20
->> +#ifdef __sparc__
->=20
-> This is not good. It will not work if you cross compile.
+On Thu, Dec 14, 2017, 07:00 Carlo Caione <carlo@caione.org> wrote:
 
-What error do you see on a cross compile?  I see __sparc__ used =
-throughout the code.
+> From: Carlo Caione <carlo@endlessm.com>
+>
+> In endless we are using hexdump to read into the hiberfil.sys windows
+> file to detect if windows is hybernated or not.
+>
+> With this patch we introduce a new parameter to hexdump to enable the
+> possibility to save the output to a variable.
+>
+Why not use the hibercheck command for this?
 
->=20
->> +typedef enum
->> +  {
->> +    GRUB_OFPATH_SPARC_WWN_ADDR =3D 1,
->> +    GRUB_OFPATH_SPARC_TGT_LUN,
->> +  } ofpath_sparc_addressing;
->> +
->> +struct ofpath_sparc_hba
->> +{
->> +  grub_uint32_t device_id;
->> +  ofpath_sparc_addressing addressing;
->> +};
->> +
->> +static struct ofpath_sparc_hba sparc_lsi_hba[] =3D {
->> +  /* Rhea, Jasper 320, LSI53C1020/1030.  */
->=20
-> Extra space after ".=E2=80=9D.
+>
+> Signed-off-by: Carlo Caione <carlo@endlessm.com>
+> ---
+>  grub-core/commands/hexdump.c | 42
+> ++++++++++++++++++++++++++++++++++++++++--
+>  1 file changed, 40 insertions(+), 2 deletions(-)
+>
+> diff --git a/grub-core/commands/hexdump.c b/grub-core/commands/hexdump.c
+> index 4c884b3a1..e6517ad57 100644
+> --- a/grub-core/commands/hexdump.c
+> +++ b/grub-core/commands/hexdump.c
+> @@ -24,6 +24,7 @@
+>  #include <grub/lib/hexdump.h>
+>  #include <grub/extcmd.h>
+>  #include <grub/i18n.h>
+> +#include <grub/env.h>
+>
+>  GRUB_MOD_LICENSE ("GPLv3+");
+>
+> @@ -31,6 +32,8 @@ static const struct grub_arg_option options[] = {
+>    {"skip", 's', 0, N_("Skip offset bytes from the beginning of file."), 0,
+>     ARG_TYPE_INT},
+>    {"length", 'n', 0, N_("Read only LENGTH bytes."), 0, ARG_TYPE_INT},
+> +  {"set", 't', 0, N_("Set a variable to return value."), N_("VARNAME"),
+> +   ARG_TYPE_STRING},
+>    {0, 0, 0, 0, 0, 0}
+>  };
+>
+> @@ -42,6 +45,8 @@ grub_cmd_hexdump (grub_extcmd_context_t ctxt, int argc,
+> char **args)
+>    grub_ssize_t size, length;
+>    grub_disk_addr_t skip;
+>    int namelen;
+> +  char *var_buf = NULL;
+> +  char *var_p = NULL;
+>
+>    if (argc != 1)
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+> @@ -50,6 +55,14 @@ grub_cmd_hexdump (grub_extcmd_context_t ctxt, int argc,
+> char **args)
+>    skip = (state[0].set) ? grub_strtoull (state[0].arg, 0, 0) : 0;
+>    length = (state[1].set) ? grub_strtoul (state[1].arg, 0, 0) : 256;
+>
+> +  if (state[2].set)
+> +    {
+> +      var_buf = grub_malloc (length + 1);
+> +      if (! var_buf)
+> +        return grub_errno;
+> +      var_p = var_buf;
+> +    }
+> +
+>    if (!grub_strcmp (args[0], "(mem)"))
+>      hexdump (skip, (char *) (grub_addr_t) skip, length);
+>    else if ((args[0][0] == '(') && (args[0][namelen - 1] == ')'))
+> @@ -76,7 +89,13 @@ grub_cmd_hexdump (grub_extcmd_context_t ctxt, int argc,
+> char **args)
+>            if (grub_disk_read (disk, sector, ofs, len, buf))
+>              break;
+>
+> -          hexdump (skip, buf, len);
+> +          if (state[2].set)
+> +            {
+> +              grub_memcpy (var_p, buf, len);
+> +              var_p += len;
+> +            }
+> +          else
+> +            hexdump (skip, buf, len);
+>
+>            ofs = 0;
+>            skip += len;
+> @@ -101,7 +120,15 @@ grub_cmd_hexdump (grub_extcmd_context_t ctxt, int
+> argc, char **args)
+>           unsigned long len;
+>
+>           len = ((length) && (size > length)) ? length : size;
+> -         hexdump (skip, buf, len);
+> +
+> +          if (state[2].set)
+> +            {
+> +              grub_memcpy (var_p, buf, len);
+> +              var_p += len;
+> +            }
+> +          else
+> +            hexdump (skip, buf, len);
+> +
+>           skip += len;
+>           if (length)
+>             {
+> @@ -114,6 +141,17 @@ grub_cmd_hexdump (grub_extcmd_context_t ctxt, int
+> argc, char **args)
+>        grub_file_close (file);
+>      }
+>
+> +  if (state[2].set)
+> +    {
+> +      grub_ssize_t i;
+> +
+> +      *var_p = 0;
+> +      for (i = 0; i < length - 1; i++)
+> +        var_buf[i] = ((var_buf[i] >= 32) && (var_buf[i] < 127)) ?
+> var_buf[i] : '.';
+> +
+> +      grub_env_set(state[2].arg, var_buf);
+> +    }
+> +
+>    return 0;
+>  }
+>
+> --
+> 2.14.1
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-I=E2=80=99ll take care of all the extra space changes in V2.
+--001a114f34c682766f0560a512f1
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
->=20
->> +  {0x30, GRUB_OFPATH_SPARC_TGT_LUN},
->> +  /* SAS-1068E.  */
->=20
-> Ditto and below...
->=20
->> +  {0x50, GRUB_OFPATH_SPARC_TGT_LUN},
->> +  /* SAS-1064E.  */
->> +  {0x56, GRUB_OFPATH_SPARC_TGT_LUN},
->> +  /* Pandora SAS-1068E.  */
->> +  {0x58, GRUB_OFPATH_SPARC_TGT_LUN},
->> +  /* Aspen, Invader, LSI SAS-3108.  */
->> +  {0x5d, GRUB_OFPATH_SPARC_TGT_LUN},
->> +  /* Niwot, SAS 2108.  */
->> +  {0x79, GRUB_OFPATH_SPARC_TGT_LUN},
->> +  /* Erie, Falcon, LSI SAS 2008.  */
->> +  {0x72, GRUB_OFPATH_SPARC_WWN_ADDR},
->> +  /* LSI WarpDrive 6203.  */
->> +  {0x7e, GRUB_OFPATH_SPARC_WWN_ADDR},
->> +  /* LSI SAS 2308.  */
->> +  {0x87, GRUB_OFPATH_SPARC_WWN_ADDR},
->> +  /* LSI SAS 3008.  */
->> +  {0x97, GRUB_OFPATH_SPARC_WWN_ADDR},
->> +  {0, 0}
->> +};
->> +#endif
->> +
->> #ifdef OFPATH_STANDALONE
->> #define xmalloc malloc
->> void
->> @@ -337,6 +375,66 @@ vendor_is_ATA(const char *path)
->>   return (memcmp(bufcont, "ATA", 3) =3D=3D 0);
->> }
->>=20
->> +#ifdef __sparc__
->=20
-> Ditto.
->=20
->> +static void
->> +check_hba_identifiers (const char *sysfs_path, int *vendor, int =
-*device_id)
->> +{
->> +  char *ed =3D strstr (sysfs_path, "host");
->> +  size_t path_size;
->> +  char *p =3D NULL, *path =3D NULL;
->=20
-> I think that you do not need to initialize *p here.
+<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Thu, Dec 14, 2017, 0=
+7:00 Carlo Caione &lt;<a href=3D"mailto:carlo@caione.org">carlo@caione.org<=
+/a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0=
+ 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">From: Carlo Caione &=
+lt;<a href=3D"mailto:carlo@endlessm.com" target=3D"_blank">carlo@endlessm.c=
+om</a>&gt;<br>
+<br>
+In endless we are using hexdump to read into the hiberfil.sys windows<br>
+file to detect if windows is hybernated or not.<br>
+<br>
+With this patch we introduce a new parameter to hexdump to enable the<br>
+possibility to save the output to a variable.<br></blockquote></div><div>Wh=
+y not use the hibercheck command for this?</div><div class=3D"gmail_quote">=
+<blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1p=
+x #ccc solid;padding-left:1ex">
+<br>
+Signed-off-by: Carlo Caione &lt;<a href=3D"mailto:carlo@endlessm.com" targe=
+t=3D"_blank">carlo@endlessm.com</a>&gt;<br>
+---<br>
+=C2=A0grub-core/commands/hexdump.c | 42 +++++++++++++++++++++++++++++++++++=
++++++--<br>
+=C2=A01 file changed, 40 insertions(+), 2 deletions(-)<br>
+<br>
+diff --git a/grub-core/commands/hexdump.c b/grub-core/commands/hexdump.c<br=
+>
+index 4c884b3a1..e6517ad57 100644<br>
+--- a/grub-core/commands/hexdump.c<br>
++++ b/grub-core/commands/hexdump.c<br>
+@@ -24,6 +24,7 @@<br>
+=C2=A0#include &lt;grub/lib/hexdump.h&gt;<br>
+=C2=A0#include &lt;grub/extcmd.h&gt;<br>
+=C2=A0#include &lt;grub/i18n.h&gt;<br>
++#include &lt;grub/env.h&gt;<br>
+<br>
+=C2=A0GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
+<br>
+@@ -31,6 +32,8 @@ static const struct grub_arg_option options[] =3D {<br>
+=C2=A0 =C2=A0{&quot;skip&quot;, &#39;s&#39;, 0, N_(&quot;Skip offset bytes =
+from the beginning of file.&quot;), 0,<br>
+=C2=A0 =C2=A0 ARG_TYPE_INT},<br>
+=C2=A0 =C2=A0{&quot;length&quot;, &#39;n&#39;, 0, N_(&quot;Read only LENGTH=
+ bytes.&quot;), 0, ARG_TYPE_INT},<br>
++=C2=A0 {&quot;set&quot;, &#39;t&#39;, 0, N_(&quot;Set a variable to return=
+ value.&quot;), N_(&quot;VARNAME&quot;),<br>
++=C2=A0 =C2=A0ARG_TYPE_STRING},<br>
+=C2=A0 =C2=A0{0, 0, 0, 0, 0, 0}<br>
+=C2=A0};<br>
+<br>
+@@ -42,6 +45,8 @@ grub_cmd_hexdump (grub_extcmd_context_t ctxt, int argc, c=
+har **args)<br>
+=C2=A0 =C2=A0grub_ssize_t size, length;<br>
+=C2=A0 =C2=A0grub_disk_addr_t skip;<br>
+=C2=A0 =C2=A0int namelen;<br>
++=C2=A0 char *var_buf =3D NULL;<br>
++=C2=A0 char *var_p =3D NULL;<br>
+<br>
+=C2=A0 =C2=A0if (argc !=3D 1)<br>
+=C2=A0 =C2=A0 =C2=A0return grub_error (GRUB_ERR_BAD_ARGUMENT, N_(&quot;file=
+name expected&quot;));<br>
+@@ -50,6 +55,14 @@ grub_cmd_hexdump (grub_extcmd_context_t ctxt, int argc, =
+char **args)<br>
+=C2=A0 =C2=A0skip =3D (state[0].set) ? grub_strtoull (state[0].arg, 0, 0) :=
+ 0;<br>
+=C2=A0 =C2=A0length =3D (state[1].set) ? grub_strtoul (state[1].arg, 0, 0) =
+: 256;<br>
+<br>
++=C2=A0 if (state[2].set)<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 var_buf =3D grub_malloc (length + 1);<br>
++=C2=A0 =C2=A0 =C2=A0 if (! var_buf)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 return grub_errno;<br>
++=C2=A0 =C2=A0 =C2=A0 var_p =3D var_buf;<br>
++=C2=A0 =C2=A0 }<br>
++<br>
+=C2=A0 =C2=A0if (!grub_strcmp (args[0], &quot;(mem)&quot;))<br>
+=C2=A0 =C2=A0 =C2=A0hexdump (skip, (char *) (grub_addr_t) skip, length);<br=
+>
+=C2=A0 =C2=A0else if ((args[0][0] =3D=3D &#39;(&#39;) &amp;&amp; (args[0][n=
+amelen - 1] =3D=3D &#39;)&#39;))<br>
+@@ -76,7 +89,13 @@ grub_cmd_hexdump (grub_extcmd_context_t ctxt, int argc, =
+char **args)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (grub_disk_read (disk, sector, =
+ofs, len, buf))<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0break;<br>
+<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 hexdump (skip, buf, len);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (state[2].set)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_memcpy (var_p, buf, =
+len);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 var_p +=3D len;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 hexdump (skip, buf, len);<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0ofs =3D 0;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0skip +=3D len;<br>
+@@ -101,7 +120,15 @@ grub_cmd_hexdump (grub_extcmd_context_t ctxt, int argc=
+, char **args)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 unsigned long len;<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 len =3D ((length) &amp;&amp; (size &gt; =
+length)) ? length : size;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0hexdump (skip, buf, len);<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (state[2].set)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_memcpy (var_p, buf, =
+len);<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 var_p +=3D len;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 hexdump (skip, buf, len);<br>
++<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 skip +=3D len;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (length)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
+@@ -114,6 +141,17 @@ grub_cmd_hexdump (grub_extcmd_context_t ctxt, int argc=
+, char **args)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_file_close (file);<br>
+=C2=A0 =C2=A0 =C2=A0}<br>
+<br>
++=C2=A0 if (state[2].set)<br>
++=C2=A0 =C2=A0 {<br>
++=C2=A0 =C2=A0 =C2=A0 grub_ssize_t i;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 *var_p =3D 0;<br>
++=C2=A0 =C2=A0 =C2=A0 for (i =3D 0; i &lt; length - 1; i++)<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 var_buf[i] =3D ((var_buf[i] &gt;=3D 32) &amp;&=
+amp; (var_buf[i] &lt; 127)) ? var_buf[i] : &#39;.&#39;;<br>
++<br>
++=C2=A0 =C2=A0 =C2=A0 grub_env_set(state[2].arg, var_buf);<br>
++=C2=A0 =C2=A0 }<br>
++<br>
+=C2=A0 =C2=A0return 0;<br>
+=C2=A0}<br>
+<br>
+--<br>
+2.14.1<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
+/a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
+a><br>
+</blockquote></div>
 
-I=E2=80=99ll remove the initialization.=20
-
->=20
->> +  char buf[8];
->> +  int fd;
->> +
->> +  if (!ed)
->> +    return;
->> +
->> +  p =3D xstrdup (sysfs_path);
->=20
-> Why do you need to duplicate sysfs_path?
-> I do not think it is needed. Just p =3D sysfs_path?
-
-This is duplicated since the result of p is modified ...
-
->=20
->> +  ed =3D strstr (p, "host");
->> +
->> +  if (!ed)
->> +    goto out;
->> +
->> +  *ed =3D '\0=E2=80=99;
-
-right here.  If I didn=E2=80=99t duplicate the string, it would corrupt =
-the sysfs_path. Also, sysfs_path is defined as const char *.
-
->> +
->> +  path_size =3D (strlen (p) + sizeof ("vendor"));
->> +  path =3D xmalloc (path_size);
->> +
->> +  if (!path)
->> +    goto out;
->> +
->> +  snprintf (path, path_size, "%svendor", p);
->> +  fd =3D open (path, O_RDONLY);
->> +
->> +  if (fd < 0)
->> +    goto out;
->> +
->> +  memset (buf, 0, sizeof (buf));
->> +
->> +  if (read (fd, buf, sizeof (buf) - 1) < 0)
->> +    goto out;
->> +
->> +  close (fd);
->> +  sscanf (buf, "%x", vendor);
->=20
-> Please add empty line here.
->=20
->> +  snprintf (path, path_size, "%sdevice", p);
->=20
-> I have a feeling that p should be changed somehow here
-> or to be precise a bit earlier... Should not it?
-
-It is being changed above?  *ed is a pointer within it.
-
->=20
->> +  fd =3D open (path, O_RDONLY);
->> +
->> +  if (fd < 0)
->> +    goto out;
->> +
->> +  memset (buf, 0, sizeof (buf));
->> +
->> +  if (read (fd, buf, sizeof (buf) - 1) < 0)
->> +    goto out;
->> +
->> +  close (fd);
->> +  sscanf (buf, "%x", device_id);
->> +
->> +out:
->=20
-> err:? And please add one extra space before the label.
->=20
->> +  free (path);
->> +  free (p);
->> +}
->> +#endif
->> +
->> static void
->> check_sas (const char *sysfs_path, int *tgt, unsigned long int =
-*sas_address)
->> {
->> @@ -398,7 +496,7 @@ of_path_of_scsi(const char *sys_devname =
-__attribute__((unused)), const char *dev
->> {
->>   const char *p, *digit_string, *disk_name;
->>   int host, bus, tgt, lun;
->> -  unsigned long int sas_address;
->> +  unsigned long int sas_address =3D 0;
->>   char *sysfs_path, disk[MAX_DISK_CAT - sizeof ("/fp@0,0")];
->>   char *of_path;
->>=20
->> @@ -415,9 +513,11 @@ of_path_of_scsi(const char *sys_devname =
-__attribute__((unused)), const char *dev
->>     }
->>=20
->>   of_path =3D find_obppath(sysfs_path);
->> -  free (sysfs_path);
->>   if (!of_path)
->> -    return NULL;
->=20
-> goto err:
->=20
->> +    {
->> +      free (sysfs_path);
->> +      return NULL;
->> +    }
->=20
-> Drop this change.
->=20
->>=20
->>   if (strstr (of_path, "qlc"))
->>     strcat (of_path, "/fp@0,0");
->> @@ -446,6 +546,45 @@ of_path_of_scsi(const char *sys_devname =
-__attribute__((unused)), const char *dev
->>     }
->>   else
->>     {
->> +#ifdef __sparc__
->=20
-> Ditto.
->=20
->> +      ofpath_sparc_addressing addressing =3D =
-GRUB_OFPATH_SPARC_TGT_LUN;
->> +      int vendor =3D 0, device_id =3D 0;
->> +      char *optr =3D disk;
->> +
->> +      check_hba_identifiers (sysfs_path, &vendor, &device_id);
->> +
->> +      /* LSI Logic Vendor ID */
->> +      if (vendor =3D=3D 0x1000)
->=20
-> Could you define a constant?
->=20
->> +        {
->> +          struct ofpath_sparc_hba *lsi_hba;
->> +
->> +          /* Over time different OF addressing schemes have been =
-supported.
->> +             There is no generic addressing scheme that works across
->> +             every HBA. */
->> +          for (lsi_hba =3D sparc_lsi_hba; lsi_hba->device_id; =
-lsi_hba++)
->> +            if (lsi_hba->device_id =3D=3D device_id)
->> +              {
->> +                addressing =3D lsi_hba->addressing;
->> +                break;
->> +              }
->> +        }
->> +
->> +      if (addressing =3D=3D GRUB_OFPATH_SPARC_WWN_ADDR)
->> +        optr +=3D snprintf (disk, sizeof (disk), "/%s@w%lx,%x", =
-disk_name,
->> +                          sas_address, lun);
->> +      else
->> +        optr +=3D snprintf (disk, sizeof (disk), "/%s@%x,%x", =
-disk_name, tgt,
->> +                          lun);
->> +
->> +      if (*digit_string !=3D '\0')
->> +        {
->> +          int part;
->> +
->> +          sscanf (digit_string, "%d", &part);
->> +          snprintf (optr, sizeof (disk) - (optr - disk - 1), ":%c", =
-'a'
->> +                    + (part - 1));
->> +        }
->> +#else
->>       if (lun =3D=3D 0)
->>         {
->>           int sas_id =3D 0;
->> @@ -493,7 +632,9 @@ of_path_of_scsi(const char *sys_devname =
-__attribute__((unused)), const char *dev
->>             }
->> 	  free (lunstr);
->>         }
->> +#endif
->>     }
->> +  free (sysfs_path);
->=20
-> Drop this change.
->=20
->>   strcat(of_path, disk);
->=20
-> err:
->  free (sysfs_path);
-
-I=E2=80=99ll make these goto changes.
-
->=20
->>   return of_path;
->> }
->=20
-> In general I am not happy with sscanf() usage as a string to number
-> converter. Especially without any error checking. However, as I can
-> see, it is common here. So, I will accept fixed patch with sscanf()
-> eventually but I would be happy if you replace it everywhere with
-> something more robust in separate patch.
->=20
-
-I could look at doing that in the future. I always try to follow the =
-coding style within the file.
-
-
+--001a114f34c682766f0560a512f1--
 
