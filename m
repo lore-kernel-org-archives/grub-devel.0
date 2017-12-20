@@ -1,74 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eRPZP-0003Tu-Ae
-	for mharc-grub-devel@gnu.org; Tue, 19 Dec 2017 16:37:03 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60813)
+	id 1eRcft-00056g-78
+	for mharc-grub-devel@gnu.org; Wed, 20 Dec 2017 06:36:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46566)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1eRPZL-0003T8-Ti
-	for grub-devel@gnu.org; Tue, 19 Dec 2017 16:37:02 -0500
+	(envelope-from <scdbackup@gmx.net>) id 1eRcfq-00055g-AV
+	for grub-devel@gnu.org; Wed, 20 Dec 2017 06:36:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1eRPZI-0000VK-71
-	for grub-devel@gnu.org; Tue, 19 Dec 2017 16:36:59 -0500
-Received: from userp2120.oracle.com ([156.151.31.85]:59558)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1eRPZH-0000UT-Hi
-	for grub-devel@gnu.org; Tue, 19 Dec 2017 16:36:55 -0500
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
-	by userp2120.oracle.com (8.16.0.21/8.16.0.21) with SMTP id
-	vBJLVTSA082489; Tue, 19 Dec 2017 21:36:52 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	content-transfer-encoding : in-reply-to; s=corp-2017-10-26;
-	bh=+i8FerzhR5lyqB/nEQQStFkGGYC5zxIoD1wKOgRyj9Q=;
-	b=WUuWYg3i+oErlu1Ox/gUuvovlQfOhqqtvGMv4UDLy1UrTs+1vL+q+cqTzvu/hP2rn2xQ
-	A6+ohRcsr0hLm3JMeoQCRhLPBqBYZzXAB1tf1MdXvibHbP0iu9FEQCdgiXNE/67ThFot
-	rXruNo/+aI01kANVHH5QwLSYAZgYmYJ9gTOimk6W8jraE2aIsRjHulbb5BKgEmimmIN0
-	98uGXZFXImJ59LewQWxETBf/PoG6/8HHNxq9TA/ldgCJ0TTC/4I95d2sjia4kVgeiHhO
-	wmWiN01LZ9kjMBHyExAWLzoEFFAVWg/LZkzwO/lsVSFy13qlU5bKZLX4IRpHbkMOQ8eP
-	EA== 
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by userp2120.oracle.com with ESMTP id 2eyanmgprd-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 19 Dec 2017 21:36:51 +0000
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id vBJLaoSL010613
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=FAIL); Tue, 19 Dec 2017 21:36:51 GMT
-Received: from abhmp0004.oracle.com (abhmp0004.oracle.com [141.146.116.10])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id vBJLan1d032505;
-	Tue, 19 Dec 2017 21:36:49 GMT
-Received: from olila.local.net-space.pl (/10.175.173.126)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 19 Dec 2017 13:36:48 -0800
-Date: Tue, 19 Dec 2017 22:36:45 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>
-Subject: Re: [PATCH] sparc64: fix OF path names for sun4v systems
-Message-ID: <20171219213645.GL4531@olila.local.net-space.pl>
-References: <1512604410-69771-1-git-send-email-eric.snowberg@oracle.com>
-	<20171218152225.GY4531@olila.local.net-space.pl>
-	<66985316-E572-4572-AB22-5DB1617D7B3E@oracle.com>
-	<c7edcdc1-f42a-6135-f980-275b4b3f4850@physik.fu-berlin.de>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <c7edcdc1-f42a-6135-f980-275b4b3f4850@physik.fu-berlin.de>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8750
-	signatures=668650
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=726
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1711220000 definitions=main-1712190304
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by userp2120.oracle.com id
-	vBJLVTSA082489
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 156.151.31.85
+	(envelope-from <scdbackup@gmx.net>) id 1eRcfl-000367-Es
+	for grub-devel@gnu.org; Wed, 20 Dec 2017 06:36:34 -0500
+Received: from mout.gmx.net ([212.227.15.19]:62048)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1eRcfl-00032T-6R
+	for grub-devel@gnu.org; Wed, 20 Dec 2017 06:36:29 -0500
+Received: from scdbackup.webframe.org ([91.8.170.164]) by mail.gmx.com
+	(mrgmx001 [212.227.17.190]) with ESMTPSA (Nemesis) id
+	0M09BU-1fHNuY2sbE-00uImW for <grub-devel@gnu.org>;
+	Wed, 20 Dec 2017 12:36:26 +0100
+Date: Wed, 20 Dec 2017 12:35:20 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: A thread on grub-bug could need attention
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <23836782197188415519@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:Ht8WiqUaCco6KoS8avZL8w1Kk2ws2hsapkcQIZath9yZcaYcNUK
+	wWn9zejWj/wRTu+87H1fjFZg50DYuwnoQg7OwbcT8FmkuDErSfr9A8/QI6B24jY9fSG097t
+	+rH4C4l4cwZo0DeqogbWa+7oPcbg3XsCVAEPN4fcg5FMaf1nP5aaSqyCqfkO6hvknguqXcx
+	T69CdQvGuC4cHvR602ZpA==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:1Twdsfpy4kk=:NTywegRQfZLX3SN+SjEPaN
+	6nQKGfXbKD2UHEClWq/anG5kPLBlHbOkgvdm1mZoOhv6kJK+FMSAV26U9p8/HHtBoBGkAXM2l
+	vUOqLU3r1NVg66R0rR95zSpvpHQLQWk08wN7kGtEJ01TkCdAgBzKE3w6Esa1dGdiBzTyqzK74
+	yNs/1lq0diyeUlwda7ahB56RXbhj/xM3R2SIM8P/KQsku0RfvF9vw3Cn+d6rp1j9WXZdss6Va
+	0VlPX+rhaaaPZVtNeizCZrSGvQI44mD6nHpChENZYhtWxMVgNHlt/VN5v8Pp3uB/Qf9Gyv2ov
+	Tgq751NawOnb+uzolbBb/M2lCj8eWC0zQg+u5itYlU5dkj0c86xCTCCSxjzhIxnYtRkCztOwV
+	hXG2sSOOOQe5EtBLWSfmTZDm/1F5WIplh63l82Y0+vOgcaU9IvXQF4LhA9zzdmWYGI12xBL15
+	ocB40OjFl/6nuaOd5gamwEbfM3K7IgZI+e1hWJoqDCAKuD0b5Mb+R7ziXNhWwAoSAsR+pYzv4
+	cJW2tJfnFBHEUI8Ows9S8+QgbCPTWNEPLVSZkJiFY/J/TKYM1ryT4uAaNeV0Cp8CvU0Dmdxh2
+	CtQYMlUNFDxjKt0/TwnHOy5M3fLRvOJF/QTcJ4GUbOvISdsCKeSqwTWtoJ4ghVTnk7RmRHONE
+	lFX8kldj36VCSTkGJGTcLU/fMjBQL7wsVUVlgWJlxBh+g6nPvhw4DJSLR6ZTEPlUf7n/iB02X
+	7wCLbMcWnwsMMggj5C0+J+7jiDF0yJq8uGyGT/7dY4eoE6XNCHwsEytI5PI3LlEz+vRibrInU
+	2r5nWmROWRGCM5XoYmpPK30gQ2skzw/GBEULCdikq39QGdGcHI=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 212.227.15.19
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -80,32 +54,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Dec 2017 21:37:02 -0000
+X-List-Received-Date: Wed, 20 Dec 2017 11:36:35 -0000
 
-On Mon, Dec 18, 2017 at 11:58:02PM +0100, John Paul Adrian Glaubitz wrote=
-:
-> On 12/18/2017 10:30 PM, Eric Snowberg wrote:
+Hi,
 
-[...]
+i am unhappy about the state of the thread
 
-> >>> +static void
-> >>> +check_hba_identifiers (const char *sysfs_path, int *vendor, int *d=
-evice_id)
-> >>> +{
-> >>> +  char *ed =3D strstr (sysfs_path, "host");
-> >>> +  size_t path_size;
-> >>> +  char *p =3D NULL, *path =3D NULL;
-> >>
-> >> I think that you do not need to initialize *p here.
-> >
-> > I=E2=80=99ll remove the initialization.
->
-> I think that change was suggested by me as the code wouldn't build with
-> -Werror without the initialization. -Werror is the default when buildin=
-g
-> GRUB, if I remember correctly.
+  http://lists.gnu.org/archive/html/bug-grub/2017-12/msg00010.html
+  "HP ProBook x360 11 G1 EE incompatible with grub"
 
-Eric, if it is true please leave the initialization otherwise drop it.
+which is about an EFI implementation which SYSLINUX for EFI can operate
+from USB stick whereas GRUB from USB stick ends up with black screen.
 
-Daniel
+An allergy of the firmware towards ISO 9660 hybrid images on USB stick
+can surely be ruled out by
+  http://lists.gnu.org/archive/html/bug-grub/2017-12/msg00022.html
+  (The only known production ISO with SYSLINUX for EFI does work)
+  http://lists.gnu.org/archive/html/bug-grub/2017-12/msg00024.html
+  (A normal distro installation works after replacing GRUB by SYSLINUX)
+
+The bug reporter, Michel Bouissou, seems well apt enough to do experiments.
+But i am not apt enough to propose any beyond ISO 9660.
+Could people from this list please give Michel some hints about how to
+retrieve more information about the problem between GRUB and this
+peculiar EFI ?
+
+
+Have a nice day :)
+
+Thomas
+
 
