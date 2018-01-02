@@ -1,48 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eRcft-00056g-78
-	for mharc-grub-devel@gnu.org; Wed, 20 Dec 2017 06:36:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46566)
+	id 1eWJRI-0002yb-FK
+	for mharc-grub-devel@gnu.org; Tue, 02 Jan 2018 05:04:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35145)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1eRcfq-00055g-AV
-	for grub-devel@gnu.org; Wed, 20 Dec 2017 06:36:35 -0500
+	(envelope-from <sf@sfritsch.de>) id 1eWJRF-0002vG-Lb
+	for grub-devel@gnu.org; Tue, 02 Jan 2018 05:04:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1eRcfl-000367-Es
-	for grub-devel@gnu.org; Wed, 20 Dec 2017 06:36:34 -0500
-Received: from mout.gmx.net ([212.227.15.19]:62048)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1eRcfl-00032T-6R
-	for grub-devel@gnu.org; Wed, 20 Dec 2017 06:36:29 -0500
-Received: from scdbackup.webframe.org ([91.8.170.164]) by mail.gmx.com
-	(mrgmx001 [212.227.17.190]) with ESMTPSA (Nemesis) id
-	0M09BU-1fHNuY2sbE-00uImW for <grub-devel@gnu.org>;
-	Wed, 20 Dec 2017 12:36:26 +0100
-Date: Wed, 20 Dec 2017 12:35:20 +0100
-From: "Thomas Schmitt" <scdbackup@gmx.net>
+	(envelope-from <sf@sfritsch.de>) id 1eWJRE-0008K2-Ht
+	for grub-devel@gnu.org; Tue, 02 Jan 2018 05:04:53 -0500
+Received: from manul.sfritsch.de ([2a01:4f8:172:195f:112::2]:58836)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <sf@sfritsch.de>) id 1eWJRE-0008JQ-BA
+	for grub-devel@gnu.org; Tue, 02 Jan 2018 05:04:52 -0500
+Date: Tue, 2 Jan 2018 11:04:49 +0100 (CET)
+From: Stefan Fritsch <sf@sfritsch.de>
 To: grub-devel@gnu.org
-Subject: A thread on grub-bug could need attention
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <23836782197188415519@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:Ht8WiqUaCco6KoS8avZL8w1Kk2ws2hsapkcQIZath9yZcaYcNUK
-	wWn9zejWj/wRTu+87H1fjFZg50DYuwnoQg7OwbcT8FmkuDErSfr9A8/QI6B24jY9fSG097t
-	+rH4C4l4cwZo0DeqogbWa+7oPcbg3XsCVAEPN4fcg5FMaf1nP5aaSqyCqfkO6hvknguqXcx
-	T69CdQvGuC4cHvR602ZpA==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:1Twdsfpy4kk=:NTywegRQfZLX3SN+SjEPaN
-	6nQKGfXbKD2UHEClWq/anG5kPLBlHbOkgvdm1mZoOhv6kJK+FMSAV26U9p8/HHtBoBGkAXM2l
-	vUOqLU3r1NVg66R0rR95zSpvpHQLQWk08wN7kGtEJ01TkCdAgBzKE3w6Esa1dGdiBzTyqzK74
-	yNs/1lq0diyeUlwda7ahB56RXbhj/xM3R2SIM8P/KQsku0RfvF9vw3Cn+d6rp1j9WXZdss6Va
-	0VlPX+rhaaaPZVtNeizCZrSGvQI44mD6nHpChENZYhtWxMVgNHlt/VN5v8Pp3uB/Qf9Gyv2ov
-	Tgq751NawOnb+uzolbBb/M2lCj8eWC0zQg+u5itYlU5dkj0c86xCTCCSxjzhIxnYtRkCztOwV
-	hXG2sSOOOQe5EtBLWSfmTZDm/1F5WIplh63l82Y0+vOgcaU9IvXQF4LhA9zzdmWYGI12xBL15
-	ocB40OjFl/6nuaOd5gamwEbfM3K7IgZI+e1hWJoqDCAKuD0b5Mb+R7ziXNhWwAoSAsR+pYzv4
-	cJW2tJfnFBHEUI8Ows9S8+QgbCPTWNEPLVSZkJiFY/J/TKYM1ryT4uAaNeV0Cp8CvU0Dmdxh2
-	CtQYMlUNFDxjKt0/TwnHOy5M3fLRvOJF/QTcJ4GUbOvISdsCKeSqwTWtoJ4ghVTnk7RmRHONE
-	lFX8kldj36VCSTkGJGTcLU/fMjBQL7wsVUVlgWJlxBh+g6nPvhw4DJSLR6ZTEPlUf7n/iB02X
-	7wCLbMcWnwsMMggj5C0+J+7jiDF0yJq8uGyGT/7dY4eoE6XNCHwsEytI5PI3LlEz+vRibrInU
-	2r5nWmROWRGCM5XoYmpPK30gQ2skzw/GBEULCdikq39QGdGcHI=
+Subject: [PATCH] Better ahci error handling
+Message-ID: <alpine.DEB.2.11.1801021056460.16418@manul.sfritsch.de>
+User-Agent: Alpine 2.11 (DEB 23 2013-08-11)
+MIME-Version: 1.0
+Content-Type: MULTIPART/MIXED; BOUNDARY="279736320-592212861-1514887489=:16418"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 212.227.15.19
+X-Received-From: 2a01:4f8:172:195f:112::2
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -54,34 +33,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Dec 2017 11:36:35 -0000
+X-List-Received-Date: Tue, 02 Jan 2018 10:04:54 -0000
+
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
+
+--279736320-592212861-1514887489=:16418
+Content-Type: TEXT/PLAIN; charset=ISO-8859-7
+Content-Transfer-Encoding: 8BIT
 
 Hi,
 
-i am unhappy about the state of the thread
+on a Fujitsu E744 laptop we have a problem that sometimes there is a
+very long delay (up to several minutes) when booting from hard disk.
+It seems accessing the DVD drive (which has no disk inserted)
+sometimes fails with some errors that are not correctly handled by
+grub, which leads to each access being stalled until the 20s timeout
+triggers. This seems to happen when grub is trying to read
+filesystem/partition data.
 
-  http://lists.gnu.org/archive/html/bug-grub/2017-12/msg00010.html
-  "HP ProBook x360 11 G1 EE incompatible with grub"
+Example debug output:
 
-which is about an EFI implementation which SYSLINUX for EFI can operate
-from USB stick whereas GRUB from USB stick ends up with black screen.
+disk/ahci.c:1020: AHCI command scheduled
+disk/ahci.c:1022: AHCI tfd = 50
+disk/ahci.c:1024: AHCI inten = 7dc000ff
+disk/ahci.c:1026: AHCI intstatus = 3
+disk/ahci.c:1031: AHCI inten = 7dc000ff
+disk/ahci.c:1033: AHCI tfd = 50
+disk/ahci.c:1036: AHCI sig = eb140101
+disk/ahci.c:1038: AHCI tfd = 2051
+disk/ahci.c:1049: AHCI status <1 1 40000001 2051>
+disk/ahci.c:926: AHCI tfd = 2051
+disk/ahci.c:932: AHCI tfd = 2051
+disk/ahci.c:936: AHCI tfd = 2051
+disk/ahci.c:942: grub_ahci_read (size=0, cmdsize = 0)
+disk/ahci.c:957: AHCI tfd = 2051, CL=0xda455000
+disk/ahci.c:968: AHCI tfd = 2051
+disk/ahci.c:980: AHCI tfd = 2051
+disk/ahci.c:987: AHCI tfd = 2051
+disk/ahci.c:998: cfis: 27 80 08 00 00 00 00 00
+disk/ahci.c:1003: cfis: 00 00 00 00 00 00 00 00
+disk/ahci.c:1015: PRDT = da453000, 0, ffffffff (128)
 
-An allergy of the firmware towards ISO 9660 hybrid images on USB stick
-can surely be ruled out by
-  http://lists.gnu.org/archive/html/bug-grub/2017-12/msg00022.html
-  (The only known production ISO with SYSLINUX for EFI does work)
-  http://lists.gnu.org/archive/html/bug-grub/2017-12/msg00024.html
-  (A normal distro installation works after replacing GRUB by SYSLINUX)
+The problem is that the command_issue bit that is checked in the loop
+is only reset if the "HBA receives a FIS which clears the BSY, DRQ, and
+ERR bits for the command", but the ERR bit is never cleared.
 
-The bug reporter, Michel Bouissou, seems well apt enough to do experiments.
-But i am not apt enough to propose any beyond ISO 9660.
-Could people from this list please give Michel some hints about how to
-retrieve more information about the problem between GRUB and this
-peculiar EFI ?
+The patch below seems to fix the issue by checking the error bits in
+the interrupt status register. According to the AHCI 1.2 spec,
+"Interrupt sources that are disabled (¡0¢) are still reflected in the
+status registers.", so this should work even though grub uses polling.
+The relevant bit in our case is the Task File Error Status (TFES),
+which is equivalent to the ERR bit 0 in tfd. But the patch below also
+checks the other error bits except for the "Interface non-fatal error
+status" bit.
 
+Cheers,
+Stefan
 
-Have a nice day :)
-
-Thomas
-
+diff --git a/grub-core/disk/ahci.c b/grub-core/disk/ahci.c
+--- a/grub-core/disk/ahci.c
++++ b/grub-core/disk/ahci.c
+@@ -82,6 +82,19 @@ enum grub_ahci_hba_port_command
+     GRUB_AHCI_HBA_PORT_CMD_FR = 0x4000,
+   };
+ 
++enum grub_ahci_hba_port_int_status
++  {
++	  GRUB_AHCI_HBA_PORT_IS_IFS  = (1UL << 27),
++	  GRUB_AHCI_HBA_PORT_IS_HBDS = (1UL << 28),
++	  GRUB_AHCI_HBA_PORT_IS_HBFS = (1UL << 29),
++	  GRUB_AHCI_HBA_PORT_IS_TFES = (1UL << 30),
++  };
++#define IS_FATAL_ERROR (\
++	GRUB_AHCI_HBA_PORT_IS_IFS| \
++	GRUB_AHCI_HBA_PORT_IS_HBDS|\
++	GRUB_AHCI_HBA_PORT_IS_HBFS|\
++	GRUB_AHCI_HBA_PORT_IS_TFES)
++
+ struct grub_ahci_hba
+ {
+   grub_uint32_t cap;
+@@ -1026,7 +1039,8 @@ grub_ahci_readwrite_real (struct grub_ahci_device *dev,
+ 
+   endtime = grub_get_time_ms () + (spinup ? 20000 : 20000);
+   while ((dev->hba->ports[dev->port].command_issue & 1))
+-    if (grub_get_time_ms () > endtime)
++    if (grub_get_time_ms () > endtime ||
++	(dev->hba->ports[dev->port].intstatus & IS_FATAL_ERROR))
+       {
+ 	grub_dprintf ("ahci", "AHCI status <%x %x %x %x>\n",
+ 		      dev->hba->ports[dev->port].command_issue,
+@@ -1034,7 +1048,10 @@ grub_ahci_readwrite_real (struct grub_ahci_device *dev,
+ 		      dev->hba->ports[dev->port].intstatus,
+ 		      dev->hba->ports[dev->port].task_file_data);
+ 	dev->hba->ports[dev->port].command_issue = 0;
+-	err = grub_error (GRUB_ERR_IO, "AHCI transfer timed out");
++	if (dev->hba->ports[dev->port].intstatus & IS_FATAL_ERROR)
++	  err = grub_error (GRUB_ERR_IO, "AHCI transfer error");
++	else
++	  err = grub_error (GRUB_ERR_IO, "AHCI transfer timed out");
+ 	if (!reset)
+ 	  grub_ahci_reset_port (dev, 1);
+ 	break;
+--279736320-592212861-1514887489=:16418--
 
