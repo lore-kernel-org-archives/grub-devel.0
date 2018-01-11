@@ -1,40 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eYaDY-0004qM-Aa
-	for mharc-grub-devel@gnu.org; Mon, 08 Jan 2018 11:24:08 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54871)
+	id 1eZecy-0005mi-6V
+	for mharc-grub-devel@gnu.org; Thu, 11 Jan 2018 10:18:48 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43554)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <michel@bouissou.net>) id 1eYa42-0004Ma-EJ
-	for grub-devel@gnu.org; Mon, 08 Jan 2018 11:14:22 -0500
+	(envelope-from <jparmele@bruno>) id 1eZeQM-0000i2-OQ
+	for grub-devel@gnu.org; Thu, 11 Jan 2018 10:05:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <michel@bouissou.net>) id 1eYa3y-0004SA-CD
-	for grub-devel@gnu.org; Mon, 08 Jan 2018 11:14:18 -0500
-Received: from relay3-d.mail.gandi.net ([2001:4b98:c:538::195]:35453)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <michel@bouissou.net>) id 1eYa3y-0004Qn-6i
-	for grub-devel@gnu.org; Mon, 08 Jan 2018 11:14:14 -0500
-X-Originating-IP: 90.85.188.1
-Received: from [10.0.2.15] (unknown [90.85.188.1])
-	(Authenticated sender: michel@bouissou.net)
-	by relay3-d.mail.gandi.net (Postfix) with ESMTPSA id 72F2BA80F5;
-	Mon,  8 Jan 2018 17:14:11 +0100 (CET)
-Subject: Re: A thread on grub-bug could need attention
-To: Daniel Kiper <dkiper@net-space.pl>, scdbackup@gmx.net
-Cc: grub-devel@gnu.org
-References: <23836782197188415519@scdbackup.webframe.org>
-	<20180108124842.GB21935@router-fw-old.local.net-space.pl>
-From: Michel Bouissou <michel@bouissou.net>
-Message-ID: <b8df70f6-45f0-d1e3-315a-4ae720b7dc39@bouissou.net>
-Date: Mon, 8 Jan 2018 17:14:05 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.5.2
+	(envelope-from <jparmele@bruno>) id 1eZeQJ-00077l-Fo
+	for grub-devel@gnu.org; Thu, 11 Jan 2018 10:05:46 -0500
+Received: from [201.203.221.117] (port=58532 helo=bruno.wildbear.com)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <jparmele@bruno>) id 1eZeQJ-00075M-97
+	for grub-devel@gnu.org; Thu, 11 Jan 2018 10:05:43 -0500
+Received: by bruno.wildbear.com (Postfix, from userid 503)
+	id 28C961BE14C6; Thu, 11 Jan 2018 08:29:42 -0600 (CST)
+Received: from localhost (localhost [127.0.0.1])
+	by bruno.wildbear.com (Postfix) with ESMTP id D52A31BE02C4
+	for <grub-devel@gnu.org>; Thu, 11 Jan 2018 08:29:42 -0600 (CST)
+Date: Thu, 11 Jan 2018 08:29:42 -0600 (CST)
+From: Joseph Parmelee <jparmele@bruno>
+To: grub-devel@gnu.org
+Subject: Can't read md0 with grub
+Message-ID: <alpine.LNX.2.20.1801110817070.501@bruno>
+User-Agent: Alpine 2.20 (LNX 67 2015-01-07)
 MIME-Version: 1.0
-In-Reply-To: <20180108124842.GB21935@router-fw-old.local.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Content-Language: fr-FR
+Content-Type: text/plain; format=flowed; charset=US-ASCII
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2001:4b98:c:538::195
-X-Mailman-Approved-At: Mon, 08 Jan 2018 11:24:07 -0500
+	[fuzzy]
+X-Received-From: 201.203.221.117
+X-Mailman-Approved-At: Thu, 11 Jan 2018 10:18:47 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,68 +40,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Jan 2018 16:14:22 -0000
+X-List-Received-Date: Thu, 11 Jan 2018 15:05:47 -0000
 
-Hello,
+Good morning:
 
-Le 08/01/2018 =C3=A0 13:48, Daniel Kiper a =C3=A9crit=C2=A0:
-> On Wed, Dec 20, 2017 at 12:35:20PM +0100, Thomas Schmitt wrote:
->> Hi,
->>
->> i am unhappy about the state of the thread
->>
->>   http://lists.gnu.org/archive/html/bug-grub/2017-12/msg00010.html
->>   "HP ProBook x360 11 G1 EE incompatible with grub"
->>
->> which is about an EFI implementation which SYSLINUX for EFI can operat=
-e
->> from USB stick whereas GRUB from USB stick ends up with black screen.
->>
->> An allergy of the firmware towards ISO 9660 hybrid images on USB stick=
+I have been using a raid1 array (version 09) with grub for several years. 
+My grub.cfg file loads module mdraid09.mod which seems to work.  Suddenly 
+grub cannot see /boot/vmlimuz-4.14.11 or /boot/vmlinuz-4.14.12 and always 
+loads /boot/vmlinuz-4.14.10 at boot even though /boot/vmlinuz is a soft 
+link to newer kernels.  What is wrong.  Thanks in advance for any help.
 
->> can surely be ruled out by
-And I believe it has been. I have made a complete Linux install on an
-USB stick of the latest Manjaro, so the stick is =C2=AB setup like a hard=
+Yours,
 
-disk =C2=BB. It will boot on other UEFI machines but will not boot on the=
-
-ProBook x360 11 G1 EE.
-
->> The bug reporter, Michel Bouissou, seems well apt enough to do experim=
-ents.
->> But i am not apt enough to propose any beyond ISO 9660.
->> Could people from this list please give Michel some hints about how to=
-
->> retrieve more information about the problem between GRUB and this
->> peculiar EFI ?
-As a side note, this is my son's student machine, he needs it daily in
-college and also often needs it at home, so I don't have it available
-all day and I cannot do experiments that would break the installed
-Windows (alas).
-
-I have also been on travel between XMas and january 1st, my son at
-another place with his machine, and I will be in travel again all februar=
-y.
-
-So I volunteer to perform all necessary tests to understand this issue
-better, however for the reasons above it may take some time before I can
-both have the machine at hand and time to work on the issue. But I will
-try my best to perform all proposed tests - and already did quite a
-number of them...
-
-So far my understanding of the issue is : as soon as the computer loads
-grub, it freezes, independantly of the distro, used, whether be it from
-an ISO image or a "normally" installed distro, and whether grub was
-directly loaded from UEFI, or chained from rEFINd.
-
-rEFInd works, Syslinux loads and boots ; grub hangs.
-
-Best regards.
-
-=E0=A5=90
-
---=20
-Michel Bouissou <michel@bouissou.net> OpenPGP ID 0xEB04D09C
-
+Joseph W. Parmelee
+jparmele@wildbear.com
 
 
