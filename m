@@ -1,59 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eZtp0-0007lh-D2
-	for mharc-grub-devel@gnu.org; Fri, 12 Jan 2018 02:32:14 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36904)
+	id 1ebVn2-0005ba-6F
+	for mharc-grub-devel@gnu.org; Tue, 16 Jan 2018 13:16:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55522)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <michel.hermier@gmail.com>) id 1eZtox-0007jv-LT
-	for grub-devel@gnu.org; Fri, 12 Jan 2018 02:32:12 -0500
+	(envelope-from <pjones@redhat.com>) id 1ebVmy-0005WE-NX
+	for grub-devel@gnu.org; Tue, 16 Jan 2018 13:16:49 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <michel.hermier@gmail.com>) id 1eZtow-0002My-Hv
-	for grub-devel@gnu.org; Fri, 12 Jan 2018 02:32:11 -0500
-Received: from mail-io0-x235.google.com ([2607:f8b0:4001:c06::235]:33426)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <michel.hermier@gmail.com>)
-	id 1eZtow-0002Mg-CO
-	for grub-devel@gnu.org; Fri, 12 Jan 2018 02:32:10 -0500
-Received: by mail-io0-x235.google.com with SMTP id t63so4853947iod.0
-	for <grub-devel@gnu.org>; Thu, 11 Jan 2018 23:32:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:in-reply-to:references:from:date:message-id:subject:to; 
-	bh=8/UCn4OKltytUOrk4nhHWRrG7kIufThxGlNseRSyRMo=;
-	b=k/TSG/Y7/gvZCyW/9gJFfrOGh7HESLmDt/FC0O7YiGrQdh0C0kcdrdMHPlXX1ADtm1
-	y8U68yzwt6bu5iorpH38X8iduzz6e006l41Zj6FCXLQE9gZgE3cY6z21fAfnS+KkbcRD
-	1LsPiDJuZqstg2cyDBKcJoxQia3mnl7SthFguwkkAw0/oKDS6EC9io6ykvvv+N2ufQV1
-	Pg2qBlSFX6AqzvW5oZlfGwIBBPDGHLfpESq7C8fj3GnEaGUwedK57NfsaerzrEiP6FQP
-	yU68RdewWdq6LFJI4HLfNURzo+eu16uPf2K5Sh6T3iH2dqOCoR6gRW2jBj2tVUr/t20p
-	qaGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to;
-	bh=8/UCn4OKltytUOrk4nhHWRrG7kIufThxGlNseRSyRMo=;
-	b=QpGQDoYaw6mhKlewgP/MOILxaNYU9NVRpBg9lRwhsvzxuq/lZAOwqk/IkdQyzH4ekG
-	B1nBbvfI0RIDlcUZAEQTBrYUF77nE0Av7YYzcUUYPdmVcgTr9lRiV93xwlMdPYGzjvBt
-	nMQq+3KI9VloPYZINRYv+UpzPs5PScdD1IaWq/NAM9clL5rHlffoJPD/QYE43coWDWg+
-	bxrkq7yxBCjMSUIv/q5ktQthtHH8Z6YOMl2laKjSnDDI82708GTQy8ZBn+5WzTaNZDIk
-	fsOto4L4xD4izrN/Da1Hn7DTqaOIqYUF61XKqZtz6a7Z72tfUU/16TYHBjsYiG7nHsaX
-	xuRQ==
-X-Gm-Message-State: AKwxytfaSCfa8n/vU2a5lznpnbLQN8+CUoBjgPhkMyfw+sZrGHo3FtpB
-	bOEr6y8udtkBo7Sk1B1DfmY7beCoaeHpY4z6Oq8=
-X-Google-Smtp-Source: ACJfBovVeOLmnfNg75Yv+r+yyNYlhqc749u1oxCXvcVl4zpcKCDXIeSOwCxB5toCmK+l96mPDTMoUFRxQoQXULjhCmI=
-X-Received: by 10.107.162.78 with SMTP id l75mr7688416ioe.275.1515742328888;
-	Thu, 11 Jan 2018 23:32:08 -0800 (PST)
-MIME-Version: 1.0
-Received: by 10.2.35.14 with HTTP; Thu, 11 Jan 2018 23:32:08 -0800 (PST)
-Received: by 10.2.35.14 with HTTP; Thu, 11 Jan 2018 23:32:08 -0800 (PST)
-In-Reply-To: <alpine.LNX.2.20.1801110817070.501@bruno>
-References: <alpine.LNX.2.20.1801110817070.501@bruno>
-From: Michel Hermier <michel.hermier@gmail.com>
-Date: Fri, 12 Jan 2018 08:32:08 +0100
-Message-ID: <CAAZ5spB9kpybKVeUovzH4+78WUFKs5Bi7nc3ORhSG+rEPHsBzg@mail.gmail.com>
-Subject: Re: Can't read md0 with grub
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="001a11c01a7415a19105628f4324"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4001:c06::235
+	(envelope-from <pjones@redhat.com>) id 1ebVmt-0002vc-Vs
+	for grub-devel@gnu.org; Tue, 16 Jan 2018 13:16:47 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:34224)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <pjones@redhat.com>) id 1ebVmt-0002td-PJ
+	for grub-devel@gnu.org; Tue, 16 Jan 2018 13:16:43 -0500
+Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.phx2.redhat.com
+	[10.5.11.16])
+	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mx1.redhat.com (Postfix) with ESMTPS id AB3BB6AAE7;
+	Tue, 16 Jan 2018 18:16:31 +0000 (UTC)
+Received: from trillian.uncooperative.org.com (dhcp-10-20-1-221.bss.redhat.com
+	[10.20.1.221])
+	by smtp.corp.redhat.com (Postfix) with ESMTP id 6ABCF5C3FA;
+	Tue, 16 Jan 2018 18:16:25 +0000 (UTC)
+From: Peter Jones <pjones@redhat.com>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+	"David E . Box" <david.e.box@linux.intel.com>,
+	Peter Jones <pjones@redhat.com>
+Subject: [PATCH] Make pmtimer tsc calibration not take 51 seconds to fail.
+Date: Tue, 16 Jan 2018 13:16:17 -0500
+Message-Id: <20180116181617.2748-1-pjones@redhat.com>
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.16
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
+	(mx1.redhat.com [10.5.110.26]);
+	Tue, 16 Jan 2018 18:16:36 +0000 (UTC)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,69 +48,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Jan 2018 07:32:12 -0000
+X-List-Received-Date: Tue, 16 Jan 2018 18:16:50 -0000
 
---001a11c01a7415a19105628f4324
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On my laptop running at 2.4GHz, if I run a VM where tsc calibration
+using pmtimer will fail presuming a broken pmtimer, it takes ~51 seconds
+to do so (as measured with the stopwatch on my phone), with a tsc delta
+of 0x1cd1c85300, or around 125 billion cycles.
 
-First idea check that your grub.cfg was updated. Pointing to older kernel
-really looks like it was not updated.
+If instead of trying to wait for 5-200ms to show up on the pmtimer, we try
+to wait for 5-200us, it decides it's broken in ~0x7998f9e TSCs, aka ~2
+million cycles, or more or less instantly.
 
-Le 11 janv. 2018 4:18 PM, "Joseph Parmelee" <jparmele@bruno> a =C3=A9crit :
+Additionally, this reading the pmtimer was returning 0xffffffff anyway,
+and that's obviously an invalid return.  I've added a check for that and
+0 so we don't bother waiting for the test if what we're seeing is dead
+pins with no response at all.
 
-Good morning:
+Signed-off-by: Peter Jones <pjones@redhat.com>
+---
+ grub-core/kern/i386/tsc_pmtimer.c | 43 ++++++++++++++++++++++++++++++---------
+ 1 file changed, 33 insertions(+), 10 deletions(-)
 
-I have been using a raid1 array (version 09) with grub for several years.
-My grub.cfg file loads module mdraid09.mod which seems to work.  Suddenly
-grub cannot see /boot/vmlimuz-4.14.11 or /boot/vmlinuz-4.14.12 and always
-loads /boot/vmlinuz-4.14.10 at boot even though /boot/vmlinuz is a soft
-link to newer kernels.  What is wrong.  Thanks in advance for any help.
+diff --git a/grub-core/kern/i386/tsc_pmtimer.c b/grub-core/kern/i386/tsc_pmtimer.c
+index c9c36169978..609402b8376 100644
+--- a/grub-core/kern/i386/tsc_pmtimer.c
++++ b/grub-core/kern/i386/tsc_pmtimer.c
+@@ -38,30 +38,53 @@ grub_pmtimer_wait_count_tsc (grub_port_t pmtimer,
+   grub_uint64_t start_tsc;
+   grub_uint64_t end_tsc;
+   int num_iter = 0;
++  int bad_reads = 0;
+ 
+-  start = grub_inl (pmtimer) & 0xffffff;
++  start = grub_inl (pmtimer) & 0x3fff;
+   last = start;
+   end = start + num_pm_ticks;
+   start_tsc = grub_get_tsc ();
+   while (1)
+     {
+-      cur = grub_inl (pmtimer) & 0xffffff;
++      cur = grub_inl (pmtimer);
++
++      /* If we get 10 reads in a row that are obviously dead pins, there's no
++	 reason to do this thousands of times.
++       */
++      if (cur == 0xffffffff || cur == 0)
++	{
++	  bad_reads++;
++	  grub_dprintf ("pmtimer", "cur: 0x%08x bad_reads: %d\n", cur, bad_reads);
++
++	  if (bad_reads == 10)
++	    return 0;
++	}
++      else if (bad_reads)
++	bad_reads = 0;
++
++      cur &= 0x3fff;
++
+       if (cur < last)
+-	cur |= 0x1000000;
++	cur |= 0x4000;
+       num_iter++;
+       if (cur >= end)
+ 	{
+ 	  end_tsc = grub_get_tsc ();
++	  grub_dprintf ("pmtimer", "tsc delta is 0x%016lx\n",
++			end_tsc - start_tsc);
+ 	  return end_tsc - start_tsc;
+ 	}
+-      /* Check for broken PM timer.
+-	 50000000 TSCs is between 5 ms (10GHz) and 200 ms (250 MHz)
+-	 if after this time we still don't have 1 ms on pmtimer, then
+-	 pmtimer is broken.
++      /* Check for broken PM timer.  5000 TSCs is between 5us (10GHz) and
++	 200us (250 MHz).  If after this time we still don't have 1us on
++	 pmtimer, then pmtimer is broken.
+        */
+-      if ((num_iter & 0xffffff) == 0 && grub_get_tsc () - start_tsc > 5000000) {
+-	return 0;
+-      }
++      end_tsc = grub_get_tsc();
++      if ((num_iter & 0x3fff) == 0 && end_tsc - start_tsc > 5000)
++	{
++	  grub_dprintf ("pmtimer", "tsc delta is 0x%016lx\n",
++			end_tsc - start_tsc);
++	  return 0;
++	}
+     }
+ }
+ 
+-- 
+2.15.0
 
-Yours,
-
-Joseph W. Parmelee
-jparmele@wildbear.com
-
-
-_______________________________________________
-Grub-devel mailing list
-Grub-devel@gnu.org
-https://lists.gnu.org/mailman/listinfo/grub-devel
-
---001a11c01a7415a19105628f4324
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto"><div>First idea check that your grub.cfg was updated. Poi=
-nting to older kernel really looks like it was not updated.<br><div class=
-=3D"gmail_extra"><br><div class=3D"gmail_quote">Le=C2=A011 janv. 2018 4:18 =
-PM, &quot;Joseph Parmelee&quot; &lt;jparmele@bruno&gt; a =C3=A9crit=C2=A0:<=
-br type=3D"attribution"><blockquote class=3D"quote" style=3D"margin:0 0 0 .=
-8ex;border-left:1px #ccc solid;padding-left:1ex">Good morning:<br>
-<br>
-I have been using a raid1 array (version 09) with grub for several years. M=
-y grub.cfg file loads module mdraid09.mod which seems to work.=C2=A0 Sudden=
-ly grub cannot see /boot/vmlimuz-4.14.11 or /boot/vmlinuz-4.14.12 and alway=
-s loads /boot/vmlinuz-4.14.10 at boot even though /boot/vmlinuz is a soft l=
-ink to newer kernels.=C2=A0 What is wrong.=C2=A0 Thanks in advance for any =
-help.<br>
-<br>
-Yours,<br>
-<br>
-Joseph W. Parmelee<br>
-<a href=3D"mailto:jparmele@wildbear.com" target=3D"_blank">jparmele@wildbea=
-r.com</a><br>
-<br>
-<br>
-______________________________<wbr>_________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/<wbr>listinfo/grub-de=
-vel</a><br>
-</blockquote></div><br></div></div></div>
-
---001a11c01a7415a19105628f4324--
 
