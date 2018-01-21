@@ -1,41 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ed6F3-0000M5-1A
-	for mharc-grub-devel@gnu.org; Sat, 20 Jan 2018 22:24:21 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42446)
+	id 1edH8b-0001fF-77
+	for mharc-grub-devel@gnu.org; Sun, 21 Jan 2018 10:02:25 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40193)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andy@strugglers.net>) id 1ed6F0-0000LN-0j
-	for grub-devel@gnu.org; Sat, 20 Jan 2018 22:24:19 -0500
+	(envelope-from <pushbx@38.de>) id 1edH8U-0001e5-EV
+	for grub-devel@gnu.org; Sun, 21 Jan 2018 10:02:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <andy@strugglers.net>) id 1ed6Ey-0005il-NO
-	for grub-devel@gnu.org; Sat, 20 Jan 2018 22:24:17 -0500
-Received: from mail.bitfolk.com ([2001:ba8:1f1:f019::25]:42586)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <andy@strugglers.net>) id 1ed6Ey-0005dS-CJ
-	for grub-devel@gnu.org; Sat, 20 Jan 2018 22:24:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitfolk.com;
-	s=alpha; 
-	h=Content-Type:MIME-Version:Message-ID:Subject:To:From:Date;
-	bh=fWBy+/IOucFMeEyAk9j2veZci1Cliu05Gg9q+PLvbDM=; 
-	b=AvF39EhkEwyg+/sEJiFxnyxXGZu8pVYdh752sYiwUtU66CuK2/FwZiUQOCXIfAPDAkuJvfwHDR2RXfLt+EgBnrT06qLgRY8BtoTQVMseZcyk88YK3CJ1jZ4gYj+ZiD7o4/weidZwwfzYeSmDpsk6Fc+MWLdp3v9HPPmoA1j63gQKPKKAe6M7J3Eu6BZo/g0kcmYpo31HdmBaO75TNik9AOeeIAP4S5TzSsr9h5Rxmpmw7YlU2gpA9HaGJebEcvXB5+liAL/jxzO7QUCrGUyth1qZF8dhOiwqFqXykf7P5MzvJXrdc8JgVKWmlQORc5qgSizb7iTQ9ebMsJ4U1CynRA==;
-Received: from andy by mail.bitfolk.com with local (Exim 4.84_2)
-	(envelope-from <andy@strugglers.net>) id 1ed6Er-0002dU-E6
-	for grub-devel@gnu.org; Sun, 21 Jan 2018 03:24:09 +0000
-Date: Sun, 21 Jan 2018 03:24:09 +0000
-From: Andy Smith <andy@strugglers.net>
+	(envelope-from <pushbx@38.de>) id 1edH8R-0003Yv-SE
+	for grub-devel@gnu.org; Sun, 21 Jan 2018 10:02:18 -0500
+Received: from mail.38.de ([81.209.249.38]:41540)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <pushbx@38.de>) id 1edH8R-0003Xx-J3
+	for grub-devel@gnu.org; Sun, 21 Jan 2018 10:02:15 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=38.de;
+	s=mail; 
+	h=Content-Transfer-Encoding:Content-Type:MIME-Version:Date:Message-ID:Subject:From:To;
+	bh=vPbgTdLUEnWizf9/k30yNrOWslPmkPu14+qCu5r9sFE=; 
+	b=XLrqRLneYCiwMIdR31t0NeYrOp7U+slKfz1RDj4NoNm9DkJhoAzhMw+bhGyy+Dm5kWyu1u+cyKplVaTMOerfPYjoOvCdQ0ZLN07eo7/EfOTG2H7vO2FDT3ISOVOV1r4QaRtrvKi+u5pRyiwyM2J1xWshTyp2CDjSPFkXLpaNdEw=;
+Received: from x59cc990d.dyn.telefonica.de ([89.204.153.13] helo=[192.168.1.3])
+	by mail.38.de with esmtpsa (TLSv1:DHE-RSA-AES128-SHA:128)
+	(Exim 4.80.1) (envelope-from <pushbx@38.de>) id 1edH8O-0002rw-Fd
+	for grub-devel@gnu.org; Sun, 21 Jan 2018 16:02:12 +0100
 To: grub-devel@gnu.org
-Subject: i386 target crashes under xen when booted with >= 3,928MiB memory
-Message-ID: <20180121032409.GJ29360@bitfolk.com>
+From: "C. Masloch" <pushbx@38.de>
+Subject: [PATCH] chainloader: Fix wrong break condition (must be AND not OR)
+Message-ID: <1b69cd91-2263-e834-dbba-0af3de3ff0be@38.de>
+Date: Sun, 21 Jan 2018 16:02:10 +0100
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-OpenPGP: id=BF15490B; url=http://strugglers.net/~andy/pubkey.asc
-X-URL: http://strugglers.net/wiki/User:Andy
-User-Agent: Mutt/1.5.23 (2014-03-12)
-X-SA-Exim-Connect-IP: <locally generated>
-X-SA-Exim-Mail-From: andy@strugglers.net
-X-SA-Exim-Scanned: No (on mail.bitfolk.com); SAEximRunCond expanded to false
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2001:ba8:1f1:f019::25
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-GB
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x [fuzzy]
+X-Received-From: 81.209.249.38
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,83 +43,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Jan 2018 03:24:19 -0000
+X-List-Received-Date: Sun, 21 Jan 2018 15:02:19 -0000
 
-Hi,
+The definition of bpb's num_total_sectors_16 and num_total_sectors_32
+is that either the 16-bit field is non-zero and is used (in which case
+eg mkfs.fat sets the 32-bit field to zero), or it is zero and the
+32-bit field is used. Therefore, a BPB is invalid only if *both*
+fields are zero; having one field as zero and the other as non-zero is
+the case to be expected.
 
-I have a pvgrub image of grub (tip of
-https://git.savannah.gnu.org/git/grub.git) configured and built as
-follows:
+This affects all users of grub_chainloader_patch_bpb which are in
+chainloader.c, freedos.c, and ntldr.c
 
-./configure --prefix=/opt/grub --target=i386 --with-platform=xen && \
-make && \
-sudo make install && \
-sudo /opt/grub/bin/grub-mkimage -O i386-xen \
-    -c /opt/grub/etc/grub-bootstrap.cfg \
-    -m /opt/grub/share/memdisk.tar \
-    -o /opt/grub/lib/grub-i386-xen.bin \
-    -p /boot/grub -v /opt/grub/lib/grub/i386-xen/*.mod
+Tested with lDebug booted in qemu via grub2's
+FreeDOS direct loading support, refer to
+https://bitbucket.org/ecm/ldosboot + https://bitbucket.org/ecm/ldebug
+---
+ grub-core/loader/i386/pc/chainloader.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-When booted as a Xen PV guest from a 64-bit Debian jessie host (xen
-4.8.1), this works fine as long as memory of the guest is set to
-3,927MiB or less. At 3,928MiB or above the grub image immediately
-crashes with the following text from "xl dmesg":
+diff --git a/grub-core/loader/i386/pc/chainloader.c
+b/grub-core/loader/i386/pc/chainloader.c
+index c79c4fe0f..18220b7aa 100644
+--- a/grub-core/loader/i386/pc/chainloader.c
++++ b/grub-core/loader/i386/pc/chainloader.c
+@@ -117,7 +117,7 @@ grub_chainloader_patch_bpb (void *bs, grub_device_t
+dev, grub_uint8_t dl)
 
-(XEN) d21v0: unhandled page fault (ec=0003)
-(XEN) Pagetable walk from 00000000f580203a:
-(XEN)  L4[0x000] = 0000001f4ae4c027 00000000000f504c
-(XEN)  L3[0x003] = 0000001f4ae50027 00000000000f5050
-(XEN)  L2[0x1ac] = 000000401e4000a1 ffffffffffffffff (PSE)
-(XEN) domain_crash_sync called from entry.S: fault at ffff82d080235368 entry.o#compat_create_bounce_frame+0xd9/0xf1
-(XEN) Domain 21 (vcpu#0) crashed on cpu#12:
-(XEN) ----[ Xen-4.8.1  x86_64  debug=n   Not tainted ]----
-(XEN) CPU:    12
-(XEN) RIP:    e019:[<00000000000071be>]
-(XEN) RFLAGS: 0000000000000203   EM: 1   CONTEXT: pv guest (d21v0)
-(XEN) rax: 00000000f580202b   rbx: 0000000000000000   rcx: 000000000000000f
-(XEN) rdx: 000000000040bdf0   rsi: 0000000000000010   rdi: 000000000040bdf0
-(XEN) rbp: 000000000040bda8   rsp: 000000000040bd90   r8:  ffff83400e397d48
-(XEN) r9:  ffff82d080196c63   r10: ffff83229c470b80   r11: 0000000000000246
-(XEN) r12: ffff83400e39a140   r13: ffff82d08031ab40   r14: ffff82d080304e80
-(XEN) r15: 0002bcb7963ee3bb   cr0: 000000008005003b   cr4: 00000000003526e0
-(XEN) cr3: 00000022eaf15000   cr2: 00000000f580203a
-(XEN) ds: e021   es: e021   fs: e021   gs: e021   ss: e021   cs: e019
-(XEN) Guest stack trace from esp=0040bd90:
-(XEN)   00000003 000071be 0001e019 00010003 00000010 00000010 0040bdd8 00000379
-(XEN)   00000001 00000000 00000000 00000030 0f433629 00000000 0040bdf0 0000000b
-(XEN)   00008d37 0000143d 0040be18 0000069e 0c564f96 00000757 000f4240 0040be2c
-(XEN)   00000001 00000000 00000000 0000000b f489f000 00000000 0040be28 f4336420
-(XEN)   f489f000 00000000 0040be38 00001f1e 756e6547 756e6547 0040be38 00000000
-(XEN)   00000000 f4336420 0040bfb8 000010fc 00000000 00000024 bf740000 0000001e
-(XEN)   f5800000 0000001e 12d92007 f5801000 000f5051 00000000 000f5a00 00000000
-(XEN)   000f5804 00000000 000f5051 00000000 f5802000 0000001e f5803000 00000000
-(XEN)   0000094d 00000000 000007ad 00000000 000f504c 00000000 000f5a00 00000000
-(XEN)   0000094d 00000000 00000942 00569000 00000000 00000000 00000000 00000001
-(XEN)   00007ff0 00000001 00000000 0040d000 000007ad 00000000 00000004 00000000
-(XEN)   00000001 00000000 00000000 00000002 01f4ae4c 00000000 00000005 01f4ae4c
-(XEN)   00000000 00000004 01ebf742 00000000 4a9ff001 0000001f 00000940 00000000
-(XEN)   bf740001 0000001e 000f57ff 00000000 4a9fe001 0000001f 00000941 00000000
-(XEN)   bf741001 0000001e 000f57fe 00000000 00000000 00000000 00000000 00000000
-(XEN)   00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
-(XEN)   00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
-(XEN)   0093f000 00000000 0040bff8 00006d87 00000000 00000000 00000000 00000000
-(XEN)   00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
-(XEN)   0093f000 00000000 00000000 00000011 d4f4eb20 00d8418c 00000000 00000000
+       if (bpb->num_reserved_sectors == 0)
+ 	break;
+-      if (bpb->num_total_sectors_16 == 0 || bpb->num_total_sectors_32 == 0)
++      if (bpb->num_total_sectors_16 == 0 && bpb->num_total_sectors_32 == 0)
+ 	break;
 
-Is it expected that a guest with this much memory cannot be booted
-with 32-bit grub?
-
-64-bit guests can be booted regardless of memory amount with a
-grub-x86_64-xen.bin built as above but s/i386/x86_64/g.
-
-If I try to boot a 32-bit guest with this 64-bit grub, it does
-manage to start and read guest's grub.cfg but then as soon as the
-guest's 32-bit PAE kernel is selected it fails to boot with
-"Incompatible architecture: 2". So it seems I do need both 32- and
-64-bit grub images depending on which architecture of kernel the
-guest will have. But is it expected that the 32-bit grub crashes
-with >= 3,928MiB memory?
-
-Thanks,
-Andy
+       if (bpb->num_fats == 0)
+-- 
+2.11.0
 
