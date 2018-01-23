@@ -1,37 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1edH8b-0001fF-77
-	for mharc-grub-devel@gnu.org; Sun, 21 Jan 2018 10:02:25 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40193)
+	id 1edsqz-000263-JV
+	for mharc-grub-devel@gnu.org; Tue, 23 Jan 2018 02:18:45 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46577)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pushbx@38.de>) id 1edH8U-0001e5-EV
-	for grub-devel@gnu.org; Sun, 21 Jan 2018 10:02:19 -0500
+	(envelope-from <andy@strugglers.net>) id 1edsqw-00025P-Tz
+	for grub-devel@gnu.org; Tue, 23 Jan 2018 02:18:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pushbx@38.de>) id 1edH8R-0003Yv-SE
-	for grub-devel@gnu.org; Sun, 21 Jan 2018 10:02:18 -0500
-Received: from mail.38.de ([81.209.249.38]:41540)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pushbx@38.de>) id 1edH8R-0003Xx-J3
-	for grub-devel@gnu.org; Sun, 21 Jan 2018 10:02:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=38.de;
-	s=mail; 
-	h=Content-Transfer-Encoding:Content-Type:MIME-Version:Date:Message-ID:Subject:From:To;
-	bh=vPbgTdLUEnWizf9/k30yNrOWslPmkPu14+qCu5r9sFE=; 
-	b=XLrqRLneYCiwMIdR31t0NeYrOp7U+slKfz1RDj4NoNm9DkJhoAzhMw+bhGyy+Dm5kWyu1u+cyKplVaTMOerfPYjoOvCdQ0ZLN07eo7/EfOTG2H7vO2FDT3ISOVOV1r4QaRtrvKi+u5pRyiwyM2J1xWshTyp2CDjSPFkXLpaNdEw=;
-Received: from x59cc990d.dyn.telefonica.de ([89.204.153.13] helo=[192.168.1.3])
-	by mail.38.de with esmtpsa (TLSv1:DHE-RSA-AES128-SHA:128)
-	(Exim 4.80.1) (envelope-from <pushbx@38.de>) id 1edH8O-0002rw-Fd
-	for grub-devel@gnu.org; Sun, 21 Jan 2018 16:02:12 +0100
-To: grub-devel@gnu.org
-From: "C. Masloch" <pushbx@38.de>
-Subject: [PATCH] chainloader: Fix wrong break condition (must be AND not OR)
-Message-ID: <1b69cd91-2263-e834-dbba-0af3de3ff0be@38.de>
-Date: Sun, 21 Jan 2018 16:02:10 +0100
+	(envelope-from <andy@strugglers.net>) id 1edsqv-0004CZ-Qy
+	for grub-devel@gnu.org; Tue, 23 Jan 2018 02:18:42 -0500
+Received: from mail.bitfolk.com ([2001:ba8:1f1:f019::25]:52245)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <andy@strugglers.net>) id 1edsqv-00048x-Gy
+	for grub-devel@gnu.org; Tue, 23 Jan 2018 02:18:41 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitfolk.com;
+	s=alpha; 
+	h=Content-Type:MIME-Version:Message-ID:Subject:Cc:To:From:Date;
+	bh=i3RGVBL7kYgZhMbt6+Zd499VS4wCMyXxWhjuBYVglCQ=; 
+	b=kEPH/DMr0cV1dnN8uqW2eo5VbS0VhnaWPhAVXE5vXvbRKQe9df4gP4g6dvtmI0BI9COTodgT0Ia6Y64Cxk423US8NV9MvJw7lLXL6s1cVOiY81ToTy0dPVkMYj9NDA3aNB7hdLlVNvfpVir3aXxaYQ23V7vyU9WGAXWPIGqvXL1u35ALhGj0kNHYEu9DDPJbDvR/CcuUImKCh9ywFdpcK+PfsU6LZof5tQpbGDVmBA2HlDmlkAcMjIs7q4FCxyEnAX2YVx27s6WZszh44cRn7T0bUDbBPplYKFlmuQLpHXnVH41tboD/oH4wlIJOp/lBKQbi4bMJVVdhRX+fFzxFNA==;
+Received: from andy by mail.bitfolk.com with local (Exim 4.84_2)
+	(envelope-from <andy@strugglers.net>)
+	id 1edsqn-0007hS-8k; Tue, 23 Jan 2018 07:18:33 +0000
+Date: Tue, 23 Jan 2018 07:18:33 +0000
+From: Andy Smith <andy@strugglers.net>
+To: jgross@suse.com
+Cc: grub-devel@gnu.org
+Subject: grub PVHv2 booting patch series - no block devices available in guest
+Message-ID: <20180123071833.GW29360@bitfolk.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-GB
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x [fuzzy]
-X-Received-From: 81.209.249.38
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+OpenPGP: id=BF15490B; url=http://strugglers.net/~andy/pubkey.asc
+X-URL: http://strugglers.net/wiki/User:Andy
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-SA-Exim-Connect-IP: <locally generated>
+X-SA-Exim-Mail-From: andy@strugglers.net
+X-SA-Exim-Scanned: No (on mail.bitfolk.com); SAEximRunCond expanded to false
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2001:ba8:1f1:f019::25
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,40 +48,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 21 Jan 2018 15:02:19 -0000
+X-List-Received-Date: Tue, 23 Jan 2018 07:18:44 -0000
 
-The definition of bpb's num_total_sectors_16 and num_total_sectors_32
-is that either the 16-bit field is non-zero and is used (in which case
-eg mkfs.fat sets the 32-bit field to zero), or it is zero and the
-32-bit field is used. Therefore, a BPB is invalid only if *both*
-fields are zero; having one field as zero and the other as non-zero is
-the case to be expected.
+Hi Juergen,
 
-This affects all users of grub_chainloader_patch_bpb which are in
-chainloader.c, freedos.c, and ntldr.c
+I am trying out your grub PVHv2 guest support patch series as found
+at <https://lists.gnu.org/archive/html/grub-devel/2017-11/msg00054.html>
 
-Tested with lDebug booted in qemu via grub2's
-FreeDOS direct loading support, refer to
-https://bitbucket.org/ecm/ldosboot + https://bitbucket.org/ecm/ldebug
----
- grub-core/loader/i386/pc/chainloader.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I have a Xen 4.10.0 host on which I've cloned
+https://git.savannah.gnu.org/git/grub.git and applied your patch
+series.
 
-diff --git a/grub-core/loader/i386/pc/chainloader.c
-b/grub-core/loader/i386/pc/chainloader.c
-index c79c4fe0f..18220b7aa 100644
---- a/grub-core/loader/i386/pc/chainloader.c
-+++ b/grub-core/loader/i386/pc/chainloader.c
-@@ -117,7 +117,7 @@ grub_chainloader_patch_bpb (void *bs, grub_device_t
-dev, grub_uint8_t dl)
+When the guest is booted as type = "pvh" and using the generated pvh
+grub image as kernel, it does boot grub which does successfully find
+/boot/grub/grub.cfg within the guest. The selected kernel and
+initramfs are read and it does boot that but there do not appear to
+be any block devices so it ultimately fails to find root filesystem.
 
-       if (bpb->num_reserved_sectors == 0)
- 	break;
--      if (bpb->num_total_sectors_16 == 0 || bpb->num_total_sectors_32 == 0)
-+      if (bpb->num_total_sectors_16 == 0 && bpb->num_total_sectors_32 == 0)
- 	break;
+Doing PVHv2 direct kernel boot does seem to boot normally.
 
-       if (bpb->num_fats == 0)
--- 
-2.11.0
+It also works under PV with pvgrub image or direct kernel boot.
+
+Here is guest config file which results in a boot with no block
+devices:
+
+name       = "debtest1"
+type       = "pvh"
+memory     = 2048
+vcpus      = 2
+vif        = [ "mac=00:16:5e:00:02:39, ip=192.168.82.225, vifname=v-debtest1" ]
+kernel     = "/opt/grub/lib/pvhgrub.bin"
+disk       = [ "phy:/dev/vg0/domu_debtest1_xvda,xvda,w",
+               "phy:/dev/vg0/domu_debtest1_xvdb,xvdb,w" ]
+
+It ends up dumped at busybox prompt since there is no root
+filesystem. cat /proc/partitions at that time shows no block devices
+at all.
+
+Here is guest config file which boots okay as PVHv2 guest:
+
+name       = "debtest1"
+type       = "pvh"
+memory     = 2048
+vcpus      = 2
+vif        = [ "mac=00:16:5e:00:02:39, ip=192.168.82.225, vifname=v-debtest1" ]
+# kernel and initramfs manually extracted from out of guest
+kernel     = "/var/tmp/vmlinuz-4.13.0-31-generic"
+ramdisk    = "/var/tmp/initrd.img-4.13.0-31-generic"
+cmdline    = "root=/dev/xvda1 ro console=hvc0"
+disk       = [ "phy:/dev/vg0/domu_debtest1_xvda,xvda,w",
+               "phy:/dev/vg0/domu_debtest1_xvdb,xvdb,w" ]
+
+And previous situation of being booted as PV guest also is fine:
+
+name       = "debtest1"
+memory     = 2048
+vcpus      = 2
+vif        = [ "mac=00:16:5e:00:02:39, ip=192.168.82.225, vifname=v-debtest1" ]
+kernel     = "/opt/grub/lib/grub-x86_64-xen.bin"
+disk       = [ "phy:/dev/vg0/domu_debtest1_xvda,xvda,w",
+               "phy:/dev/vg0/domu_debtest1_xvdb,xvdb,w" ]
+
+Build process for my /opt/grub/lib/pvhgrub.bin:
+
+./autogen.sh && \
+sudo tar -C /opt/grub/share/memdisk -cvf /opt/grub/share/memdisk.tar grub.cfg && \
+./configure --prefix=/opt/grub --with-platform=xenpvh && \
+make && \
+sudo make install && \
+sudo /opt/grub/bin/grub-mkimage \
+    -O i386-xenpvh \
+    -c /opt/grub/etc/grub-bootstrap.cfg \
+    -m /opt/grub/share/memdisk.tar \
+    -o /opt/grub/lib/pvhgrub.bin \
+    -p /boot/grub \
+    -v /opt/grub/lib/grub/i386-xenpvh/*.mod
+
+/opt/grub/share/memdisk/grub.cfg just looks for /boot/grub/grub.cfg
+in guest and uses that. This part is working as it does display the
+menu, allow selection of the boot entry and then boots it.
+
+Any ideas what is wrong there?
+
+Thanks,
+Andy
 
