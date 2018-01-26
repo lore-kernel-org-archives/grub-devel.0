@@ -1,43 +1,85 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eei1p-0006Ms-72
-	for mharc-grub-devel@gnu.org; Thu, 25 Jan 2018 08:57:21 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39345)
+	id 1eexKq-0007a4-MS
+	for mharc-grub-devel@gnu.org; Fri, 26 Jan 2018 01:18:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42392)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <tomli@tomli.me>) id 1eei1n-0006J6-2H
-	for grub-devel@gnu.org; Thu, 25 Jan 2018 08:57:20 -0500
+	(envelope-from <wangziheng@outlook.com>) id 1eeuSH-0006x9-R2
+	for grub-devel@gnu.org; Thu, 25 Jan 2018 22:13:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <tomli@tomli.me>) id 1eei1i-0004uj-G1
-	for grub-devel@gnu.org; Thu, 25 Jan 2018 08:57:19 -0500
-Received: from tomli.me ([2a00:1a28:1157:199::5a76]:45990)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <tomli@tomli.me>) id 1eei1i-0004q4-4O
-	for grub-devel@gnu.org; Thu, 25 Jan 2018 08:57:14 -0500
-Received: from tomli.me (localhost [127.0.0.1])
-	by tomli.me (OpenSMTPD) with ESMTP id 1ebfb8a9;
-	Thu, 25 Jan 2018 13:57:08 +0000 (UTC)
-X-HELO: x220
-Authentication-Results: tomli.me; auth=pass (login) smtp.auth=tomli; iprev=fail
-Received: from solidresearchbase.com (HELO x220) (163.172.209.4)
-	by tomli.me (qpsmtpd/0.95) with ESMTPSA (DHE-RSA-CHACHA20-POLY1305
-	encrypted); Thu, 25 Jan 2018 13:57:08 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed; d=tomli.me;
-	h=date:from:to:cc:subject:message-id:mime-version:content-type;
-	s=1490979754; bh=IJaVQdb/3sxUf+wXyPwxAe3Qm/bioyZPt3fa/BbxdEE=;
-	b=SNR0XCmGZeJyMO/4j7MFzpuy1/+AKLHdv8ncSy1v1eJgVzwHMIPzZmXzRWTmvQS3kR/Gi0JssBBRhlRRVuWiO+gg4nfhpf65yP02Xezfgye7YLj2PyVqauYrF1R43Gx/JE4b+m0D+fy+3VpqCzCdJUNNH8vkynF3WSTJlQMxwqkfKrvD2CwxAodmI1Q4TiO5sxRmq48mC0/RhqtK3GOXjVNkwTR4exedkMo5PXh6GginVSwEtdO0bfcj6HZr7GNUzL9/1tsp6F81j0I5W/06yWIz5wxW7GiigmXr8Ldotr2H9xuQ54K2NOzucueu7vJUqhIJnfM7bwpUvTrwfHrhag==
-Date: Thu, 25 Jan 2018 21:56:55 +0800
-From: tomli@tomli.me
-To: grub-devel@gnu.org
-Cc: phcoder@gmail.com
-Subject: [HELP] cryptomount is slow, what is the proper way to [PATCH]
-	libgcrypt-grub?
-Message-ID: <20180125135655.GA45678@x220>
+	(envelope-from <wangziheng@outlook.com>) id 1eeuSD-0001R5-PF
+	for grub-devel@gnu.org; Thu, 25 Jan 2018 22:13:29 -0500
+Received: from mail-oln040092010059.outbound.protection.outlook.com
+	([40.92.10.59]:38435
+	helo=NAM04-CO1-obe.outbound.protection.outlook.com)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <wangziheng@outlook.com>)
+	id 1eeuSD-0001QY-Dn
+	for grub-devel@gnu.org; Thu, 25 Jan 2018 22:13:25 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+	s=selector1; h=From:Date:Subject:Message-ID:Content-Type:MIME-Version; 
+	bh=zWgI+nCfEXgzt5N1gxmVooVHoYliJsocF/E3zflQJiY=;
+	b=s+Qwfkc9P/tTdYhr7yMxtu/+SnzTqG41RAFju71jt7Wuh6B0JwensBbcMKJ93JFpvNrcuNryus5UMQ8nznixuAR3clKLJEodmV1tzqapf0/AYM77b7miRqZrfv6dYlMZRHytMzd9AkYU/zWTxsKsAZBxf1uc+pR4EQyhGLzdaQzo9sioITh8MznGR6ewx9Qp84+lIwTa+y1tpd9SUIHh4tHX2gVPjD2l2Ffq7m7c7KY41VZ/KwtrM7gGCs4V0qi8NH+dcdKiKBFMB85JEa25Os9FOjthSTXjVlpVLusbOWEGy4zoYrIr9q4l8Y3tGFCCU7BbbR0AWCdiMM5ZAynDBg==
+Received: from SN1NAM04FT021.eop-NAM04.prod.protection.outlook.com
+	(10.152.88.52) by SN1NAM04HT213.eop-NAM04.prod.protection.outlook.com
+	(10.152.88.226) with Microsoft SMTP Server (version=TLS1_2,
+	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384_P384) id 15.20.428.12;
+	Fri, 26 Jan 2018 03:13:23 +0000
+Received: from MWHPR02MB2463.namprd02.prod.outlook.com (10.152.88.52) by
+	SN1NAM04FT021.mail.protection.outlook.com (10.152.88.149) with
+	Microsoft SMTP Server (version=TLS1_2,
+	cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
+	15.20.444.13 via Frontend Transport; Fri, 26 Jan 2018 03:13:23 +0000
+Received: from MWHPR02MB2463.namprd02.prod.outlook.com ([10.168.204.145]) by
+	MWHPR02MB2463.namprd02.prod.outlook.com ([10.168.204.145]) with mapi id
+	15.20.0444.016; Fri, 26 Jan 2018 03:13:23 +0000
+From: microsoft gaofei <wangziheng@outlook.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: GRUB countdown in VirtualBox
+Thread-Topic: GRUB countdown in VirtualBox
+Thread-Index: AQHTllNI8TKvOY9aAECYLBhZ7q+jqg==
+Date: Fri, 26 Jan 2018 03:13:23 +0000
+Message-ID: <MWHPR02MB24631DC8570D8220EC03A621D4E00@MWHPR02MB2463.namprd02.prod.outlook.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-incomingtopheadermarker: OriginalChecksum:FE3C4213CD75BC12A435EB1B882309DDF3DB2AC2585F6807A65B8F612D3EF07D;
+	UpperCasedChecksum:BBC5119D6D1CD101A51513F633710BCC4896A94A432A150A4DCB4CF87D61A738;
+	SizeAsReceived:6795; Count:43
+x-tmn: [B4MwzE4oMBD2t5BhUYHDPsq+dZle3gPZ]
+x-ms-publictraffictype: Email
+x-microsoft-exchange-diagnostics: 1; SN1NAM04HT213;
+	6:8OChJ9gzFh6ZJIVcEv5wIjk8AJ8QVnMQrzycgbuZd9qnEkZ76jpoUaC/n4A5PMuaXoTCgL8MumKxFxZ5pk7VIg1rqGlLVAl/+y9ZtXWCI+SqVge0pWrwJeQeDUddtZwBx+eEpuFHbRpYV6qTHHsQdbg7rZ0NK6v3hyJi8FCa64ymOVKSfXc3Q90i9l8WnopOmQKZLINi59V4oYv/cUy/yjgfjFUeiFhwoi3uKc67S6A4jptzhVdcZa9RFUkPfgs/FkZSSrqa66wd0U/umM0Xfm8EB1heHHuE4b4MJUeOrUpuJOqn8eGU7ACgqBs9nYxWudKHXVnRroEOyjhxFpiuj9bFVRWssgLSrQr+RP/TSgk=;
+	5:xTxXB8hcDWFQMdxY2c0T7DCuAm+XLTDzNvQG+R5e4wnxW6PVaOlkXYC9IPdxj0aROUGBFVXCa2QlyrExWyAal/LHOXPZhyuj2klIneuujneMWeCh2IoUECKETCpOIQBDU1WcIZ5TOpQF/2vtcQktLVhk+gATR7zdg+1a94qop9U=;
+	24:wPckvSCWeO/NQNOm5X8DAgtpOGVJB/bdyYliguYwHqxZBj+UQDZXrV9dpwlXjICyQWNIr1vkjNOzb1Hoh4lWF5AJzWEm3nmaZ5+yllXDn5Y=;
+	7:OQREQUZ1shaGWdFDHlk/WWdmuCComL1qkNrN+v2dzZi8kref7HaNumdaDqAtf9s49d0G/uocX64A2eapJ0VnYmmKQRkd1d2oXUkKpkZz5oU6sRukyG5mjnWM+zCsE/dXcuk/cRWU+KPXOhYWLitiWdfrrY+GByC0elD/AvxoAkOV5FBVKHoJsZmyJoJILjBKrw523OY8VOYumjZ2TZuF67m30VdmhiLhwiN0MFSpDZU+FrmTrGp9M/N12ifJxL9r
+x-incomingheadercount: 43
+x-eopattributedmessage: 0
+x-microsoft-antispam: UriScan:; BCL:0; PCL:0;
+	RULEID:(7020095)(201702061074)(5061506573)(5061507331)(1603103135)(2017031320274)(2017031324274)(2017031323274)(2017031322404)(1603101448)(1601125374)(1701031045);
+	SRVR:SN1NAM04HT213; 
+x-ms-traffictypediagnostic: SN1NAM04HT213:
+x-ms-office365-filtering-correlation-id: 0207f3be-c48b-449b-31aa-08d5646ac2b9
+x-exchange-antispam-report-cfa-test: BCL:0; PCL:0; RULEID:(444000031);
+	SRVR:SN1NAM04HT213; BCL:0; PCL:0; RULEID:; SRVR:SN1NAM04HT213; 
+x-forefront-prvs: 05641FD966
+x-forefront-antispam-report: SFV:NSPM; SFS:(7070007)(98901004); DIR:OUT;
+	SFP:1901; SCL:1; SRVR:SN1NAM04HT213;
+	H:MWHPR02MB2463.namprd02.prod.outlook.com; FPR:; SPF:None; LANG:;
+spamdiagnosticoutput: 1:99
+spamdiagnosticmetadata: NSPM
+Content-Type: multipart/alternative;
+	boundary="_000_MWHPR02MB24631DC8570D8220EC03A621D4E00MWHPR02MB2463namp_"
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.9.1 (2017-09-22)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1a28:1157:199::5a76
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0207f3be-c48b-449b-31aa-08d5646ac2b9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 26 Jan 2018 03:13:23.7927 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Internet
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN1NAM04HT213
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 40.92.10.59
+X-Mailman-Approved-At: Fri, 26 Jan 2018 01:17:59 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -49,52 +91,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Jan 2018 13:57:20 -0000
+X-List-Received-Date: Fri, 26 Jan 2018 03:13:30 -0000
 
-phcoder and everyone else on the list, hello.
+--_000_MWHPR02MB24631DC8570D8220EC03A621D4E00MWHPR02MB2463namp_
+Content-Type: text/plain; charset="gb2312"
+Content-Transfer-Encoding: base64
 
-As many of you know, the builtin LUKS decryption in GRUB is a major feature
-that enables many advanced setups, such as coreboot-based Full Disk Encryption.
+aHR0cHM6Ly93d3cudmlydHVhbGJveC5vcmcvdGlja2V0LzE3NDczICAgICAuIERvZXMgR1JVQiBo
+YXZlIHN1Y2ggYSBidWcgd2hpY2ggY2F1c2VzIHNvbWUgc2VudGVuY2VzIG1pc3Npbmcgb3IgaW52
+aXNpYmxlID8gSWYgeW91IGFuc3dlciBtZSB5ZXMgLHRoZW4gdGhlIGJ1ZyB0aWNrZXQgaXMgaW52
+YWxpZCAuIElmIHlvdSBhbnN3ZXIgbWUgbm8gLHRoZW4gVmlydHVhbEJveCBkZXZlbG9wZXJzIHNo
+b3VsZCBmaXggdGhlIGJ1ZyAuDQo=
 
-However, it has been reported [1] the speed of cryptomount is extremely slow.
-On my box, if a large number of iterations is used (by default), GNU/Linux takes
-2 seconds to derive the LUKS master key, while on GRUB, it takes about 40 seconds. 
+--_000_MWHPR02MB24631DC8570D8220EC03A621D4E00MWHPR02MB2463namp_
+Content-Type: text/html; charset="gb2312"
+Content-Transfer-Encoding: quoted-printable
 
-It strongly affects the usability of LUKS on GRUB. On one hand, if user chooses
-a large number of iterations, GRUB will take at least 40 seconds to unlock an
-encrypted partition. If a typo is made while entering the passphrase, it will
-be even slower. It forces many users to choose a smaller number of iterations, but
-it makes the passphrase more vulnerable to brute-force attacks from modern CPUs
-and GPUs with their ever-increasing computational power, and thus discouraged by
-LUKS developers. The performance issue must be solved.
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dgb2312">
+<style type=3D"text/css" style=3D"display:none;"><!-- P {margin-top:0;margi=
+n-bottom:0;} --></style>
+</head>
+<body dir=3D"ltr">
+<div id=3D"divtagdefaultwrapper" style=3D"font-size:12pt;color:#000000;font=
+-family:Calibri,Helvetica,sans-serif;" dir=3D"ltr">
+<p style=3D"margin-top:0;margin-bottom:0"><a href=3D"https://www.virtualbox=
+.org/ticket/17473" class=3D"OWAAutoLink" id=3D"LPlnk936686" previewremoved=
+=3D"true">https://www.virtualbox.org/ticket/17473</a>&nbsp;&nbsp;&nbsp;&nbs=
+p; . Does GRUB have such a bug which causes some sentences missing
+ or invisible ? If you answer me yes ,then the bug ticket is invalid . If y=
+ou answer me no ,then VirtualBox developers should fix the bug .<br>
+</p>
+</div>
+</body>
+</html>
 
-I've investigated the cause of the issue, and I found the culprit is the
-C-implementation of SHA-512 hash function, which is essential for a 256-bit
-encryption setup. Since SHA-512 manipulates 64-bit integers, its performance is
-very poor on x86.
-
-Now, I'm working on some GRUB hacking to integrate a SSE2-optimized version of
-SHA512 hash function for GRUB on x86. It would boost the performance of key
-derivation by 400%. I've already added the implementation to libgcrypt-grub, and
-it would be automatically selected based on CPUID, in the same way as libgcrypt
-does it in the upstream.
-
-The problem is, when I has finished these improvements, and tried to compile
-GRUB, I realized the libgcrypt in GRUB is somehow automatically imported from
-the upstream, and preprocessed by import_gcry.py. I've read import_gcry.py and
-found it was complicated, it generates new code, compiler flags, etc, and pack
-different algorithms to loadable modules.
-
-I have no idea about how to integrate my changes. For example, how to link .c
-and .S assembly together in the same GRUB module by changing import_gcry.py?
-I can't understand. From some comments, modifications of libgcrypt itself is not
-allowed at all, and import_gcry.py should do all the additional fixups?
-
-So what is the proper way to add new code and optimizations to libgcrypt-grub,
-and integrate it to GRUB?
-
-Happy Hacking,
-Tom Li
-
-[1] http://lists.gnu.org/archive/html/grub-devel/2016-10/msg00018.html
+--_000_MWHPR02MB24631DC8570D8220EC03A621D4E00MWHPR02MB2463namp_--
 
