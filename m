@@ -1,46 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eg9ZP-0002ay-94
-	for mharc-grub-devel@gnu.org; Mon, 29 Jan 2018 08:33:59 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:32947)
+	id 1egA4r-0005bN-N8
+	for mharc-grub-devel@gnu.org; Mon, 29 Jan 2018 09:06:29 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39983)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eg9ZK-0002ZI-Qh
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 08:33:55 -0500
+	(envelope-from <steve@einval.com>) id 1egA4k-0005YD-AH
+	for grub-devel@gnu.org; Mon, 29 Jan 2018 09:06:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1eg9ZG-0008Dq-1K
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 08:33:54 -0500
-Received: from mx2.suse.de ([195.135.220.15]:46356)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1eg9ZF-0008D0-Nm
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 08:33:49 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (charybdis-ext.suse.de [195.135.220.254])
-	by mx2.suse.de (Postfix) with ESMTP id 8CB9BAAB5;
-	Mon, 29 Jan 2018 13:33:47 +0000 (UTC)
-Subject: Re: [PATCH 0/8] xen: add pvh guest support
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com
-References: <20171129134650.20102-1-jgross@suse.com>
-	<20171130210309.GC16962@olila.local.net-space.pl>
-	<48481317-be7a-f91b-8e88-d8270eeee1eb@suse.com>
-	<20171201111250.GF16962@olila.local.net-space.pl>
-	<20171214111952.GH4531@olila.local.net-space.pl>
-	<3e5282dd-c819-5963-52a9-77bc18832ea5@suse.com>
-	<20171214113237.GJ4531@olila.local.net-space.pl>
-	<f18b85e9-5bfd-8e6a-f939-46f20cf25d95@suse.com>
-	<20180129121549.GG16863@olila.local.net-space.pl>
-From: Juergen Gross <jgross@suse.com>
-Message-ID: <956e1493-f8cb-8587-0a03-6e4346579593@suse.com>
-Date: Mon, 29 Jan 2018 14:33:46 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.5.2
-MIME-Version: 1.0
-In-Reply-To: <20180129121549.GG16863@olila.local.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 195.135.220.15
+	(envelope-from <steve@einval.com>) id 1egA4g-0000dU-0x
+	for grub-devel@gnu.org; Mon, 29 Jan 2018 09:06:22 -0500
+Received: from cheddar.halon.org.uk ([93.93.131.118]:56654)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <steve@einval.com>) id 1egA4f-0000cd-QL
+	for grub-devel@gnu.org; Mon, 29 Jan 2018 09:06:17 -0500
+Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
+	(envelope-from <steve@einval.com>)
+	id 1egA4Z-0005bR-TQ; Mon, 29 Jan 2018 14:06:11 +0000
+Received: from steve by tack.local with local (Exim 4.89)
+	(envelope-from <steve@einval.com>)
+	id 1egA3u-00057t-EB; Mon, 29 Jan 2018 14:05:30 +0000
+From: Steve McIntyre <steve@einval.com>
+To: grub-devel@gnu.org
+Cc: Steve McIntyre <steve@einval.com>,
+	Steve McIntyre <93sam@debian.org>
+Subject: [PATCH] Make grub-install check for errors from efibootmgr
+Date: Mon, 29 Jan 2018 14:04:54 +0000
+Message-Id: <20180129140454.19096-1-steve@einval.com>
+X-Mailer: git-send-email 2.11.0
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 93.93.131.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -52,75 +40,180 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Jan 2018 13:33:56 -0000
+X-List-Received-Date: Mon, 29 Jan 2018 14:06:28 -0000
 
-On 29/01/18 13:15, Daniel Kiper wrote:
-> On Thu, Dec 14, 2017 at 12:44:36PM +0100, Juergen Gross wrote:
->> On 14/12/17 12:32, Daniel Kiper wrote:
->>> On Thu, Dec 14, 2017 at 12:26:02PM +0100, Juergen Gross wrote:
->>>> On 14/12/17 12:19, Daniel Kiper wrote:
->>>>> On Fri, Dec 01, 2017 at 12:12:50PM +0100, Daniel Kiper wrote:
->>>>>> On Fri, Dec 01, 2017 at 06:37:37AM +0100, Juergen Gross wrote:
->>>>>>> On 30/11/17 22:03, Daniel Kiper wrote:
->>>>>>>> On Wed, Nov 29, 2017 at 02:46:42PM +0100, Juergen Gross wrote:
->>>>>>>>> This patch series adds support for booting Linux as PVH guest.
->>>>>>>>>
->>>>>>>>> Similar to i386/xen and x86_64/xen platforms the new i386/xenpvh
->>>>>>>>> platform grub is booted as a standalone image directly by Xen.
->>>>>>>>>
->>>>>>>>> For booting Linux kernel it is using the standard linux kernel
->>>>>>>>> loader. The only modification of the linux loader is to pass the
->>>>>>>>> ACPI RSDP address via boot parameters to the kernel, as that table
->>>>>>>>> might not be located at the usual physical address just below 1MB.
->>>>>>>>>
->>>>>>>>> As the related Linux kernel patches are not yet accepted please
->>>>>>>>> wait for this to happen before applying the series.
->>>>>>>>
->>>>>>>> So, may I review the patches or should I hold on? And could you
->>>>>>>> provide a link to the "Linux kernel patches" mentioned above?
->>>>>>>
->>>>>>> Please review!
->>>>>>
->>>>>> Will do in a week or so.
->>>>>
->>>>> Swamped by some urgent internal work. I will try to review this before
->>>>> Xmas but if it do not happen then I will do it in the first halt of
->>>>> January. Sorry for delays.
->>>>
->>>> Thanks.
->>>>
->>>> BTW: the Linux kernel patches have been accepted by the x86 maintainers.
->>>
->>> Perfect! Could you send me their commit ids?
->>
->> Right now they are in the tip tree in the x86/boot branch:
->>
->> git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git x86/boot
->>
->> Commit-Ids are:
->> 2f74cbf947f45fa082dda8eac1a1f1299a372f49
->> 0c89cf36424f7c1177de8a5712514d7cc2eb369f
->> 88750a6c33f813b815516990f01fb5ee488c477e
->> 930ba49b2ce7b09a5eddc21385fd944ba6b4e829
-> 
-> My schedule was completely destroyed by many unexpected work and family
-> issues. It looks that I am recovering slowly. I am going to take a look
-> at the patches in a week or two. Should I review these ones or are you
-> going to post something new?
+Code is currently ignoring errors from efibootmgr, giving users
+clearly bogus output like:
 
-There is only one issue which has to be fixed: passing on the RSDP
-address to the kernel will require some more work, as extending struct
-linux_kernel_header won't be so easy (multiple distros seem to have
-shipped a grub2 with some patches clobbering the data directly after
-that struct in the kernel). So patch 2 will be a little bit more
-complicated due to the need to pass the interface version known by
-grub2 back to the kernel.
+        Setting up grub-efi-amd64 (2.02~beta3-4) ...
+        Installing for x86_64-efi platform.
+        Could not delete variable: No space left on device
+        Could not prepare Boot variable: No space left on device
+        Installation finished. No error reported.
 
-I'm not sure when I'll be able to do that work, as Meltdown has led
-to quite some work on my side. :-(
+and then potentially unbootable systems. If efibootmgr fails,
+grub-install should know that and report it!
 
-For all other patches I'm not aware of any modifications needed.
+We've been using this patch in Debian now for some time, with no ill
+effects.
 
+Signed-off-by: Steve McIntyre <93sam@debian.org>
+---
+ grub-core/osdep/unix/platform.c | 24 +++++++++++++++---------
+ include/grub/util/install.h     |  2 +-
+ util/grub-install.c             | 14 +++++++++++---
+ 3 files changed, 27 insertions(+), 13 deletions(-)
 
-Juergen
+diff --git a/grub-core/osdep/unix/platform.c b/grub-core/osdep/unix/platform.c
+index a3fcfcaca..fdd57a027 100644
+--- a/grub-core/osdep/unix/platform.c
++++ b/grub-core/osdep/unix/platform.c
+@@ -78,19 +78,20 @@ get_ofpathname (const char *dev)
+ 		   dev);
+ }
+ 
+-static void
++static int
+ grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
+ {
+   int fd;
+   pid_t pid = grub_util_exec_pipe ((const char * []){ "efibootmgr", NULL }, &fd);
+   char *line = NULL;
+   size_t len = 0;
++  int error = 0;
+ 
+   if (!pid)
+     {
+       grub_util_warn (_("Unable to open stream from %s: %s"),
+ 		      "efibootmgr", strerror (errno));
+-      return;
++      return errno;
+     }
+ 
+   FILE *fp = fdopen (fd, "r");
+@@ -98,7 +99,7 @@ grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
+     {
+       grub_util_warn (_("Unable to open stream from %s: %s"),
+ 		      "efibootmgr", strerror (errno));
+-      return;
++      return errno;
+     }
+ 
+   line = xmalloc (80);
+@@ -119,23 +120,25 @@ grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
+       bootnum = line + sizeof ("Boot") - 1;
+       bootnum[4] = '\0';
+       if (!verbosity)
+-	grub_util_exec ((const char * []){ "efibootmgr", "-q",
++	error = grub_util_exec ((const char * []){ "efibootmgr", "-q",
+ 	      "-b", bootnum,  "-B", NULL });
+       else
+-	grub_util_exec ((const char * []){ "efibootmgr",
++	error = grub_util_exec ((const char * []){ "efibootmgr",
+ 	      "-b", bootnum, "-B", NULL });
+     }
+ 
+   free (line);
++  return error;
+ }
+ 
+-void
++int
+ grub_install_register_efi (grub_device_t efidir_grub_dev,
+ 			   const char *efifile_path,
+ 			   const char *efi_distributor)
+ {
+   const char * efidir_disk;
+   int efidir_part;
++  int error = 0;
+   efidir_disk = grub_util_biosdisk_get_osdev (efidir_grub_dev->disk);
+   efidir_part = efidir_grub_dev->disk->partition ? efidir_grub_dev->disk->partition->number + 1 : 1;
+ 
+@@ -151,23 +154,26 @@ grub_install_register_efi (grub_device_t efidir_grub_dev,
+   grub_util_exec ((const char * []){ "modprobe", "-q", "efivars", NULL });
+ #endif
+   /* Delete old entries from the same distributor.  */
+-  grub_install_remove_efi_entries_by_distributor (efi_distributor);
++  error = grub_install_remove_efi_entries_by_distributor (efi_distributor);
++  if (error)
++    return error;
+ 
+   char *efidir_part_str = xasprintf ("%d", efidir_part);
+ 
+   if (!verbosity)
+-    grub_util_exec ((const char * []){ "efibootmgr", "-q",
++    error = grub_util_exec ((const char * []){ "efibootmgr", "-q",
+ 	  "-c", "-d", efidir_disk,
+ 	  "-p", efidir_part_str, "-w",
+ 	  "-L", efi_distributor, "-l", 
+ 	  efifile_path, NULL });
+   else
+-    grub_util_exec ((const char * []){ "efibootmgr",
++    error = grub_util_exec ((const char * []){ "efibootmgr",
+ 	  "-c", "-d", efidir_disk,
+ 	  "-p", efidir_part_str, "-w",
+ 	  "-L", efi_distributor, "-l", 
+ 	  efifile_path, NULL });
+   free (efidir_part_str);
++  return error;
+ }
+ 
+ void
+diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+index 5910b0c09..0dba8b67f 100644
+--- a/include/grub/util/install.h
++++ b/include/grub/util/install.h
+@@ -210,7 +210,7 @@ grub_install_create_envblk_file (const char *name);
+ const char *
+ grub_install_get_default_x86_platform (void);
+ 
+-void
++int
+ grub_install_register_efi (grub_device_t efidir_grub_dev,
+ 			   const char *efifile_path,
+ 			   const char *efi_distributor);
+diff --git a/util/grub-install.c b/util/grub-install.c
+index 5e4cdfd2b..e783824ba 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -1848,9 +1848,13 @@ main (int argc, char *argv[])
+ 	  if (!removable && update_nvram)
+ 	    {
+ 	      /* Try to make this image bootable using the EFI Boot Manager, if available.  */
+-	      grub_install_register_efi (efidir_grub_dev,
++	      int error = 0;
++	      error = grub_install_register_efi (efidir_grub_dev,
+ 					 "\\System\\Library\\CoreServices",
+ 					 efi_distributor);
++	      if (error)
++	        grub_util_error (_("efibootmgr failed to register the boot entry: %s"),
++				 strerror (error));
+ 	    }
+ 
+ 	  grub_device_close (ins_dev);
+@@ -1871,6 +1875,7 @@ main (int argc, char *argv[])
+ 	{
+ 	  char * efifile_path;
+ 	  char * part;
++	  int error = 0;
+ 
+ 	  /* Try to make this image bootable using the EFI Boot Manager, if available.  */
+ 	  if (!efi_distributor || efi_distributor[0] == '\0')
+@@ -1887,8 +1892,11 @@ main (int argc, char *argv[])
+ 			  efidir_grub_dev->disk->name,
+ 			  (part ? ",": ""), (part ? : ""));
+ 	  grub_free (part);
+-	  grub_install_register_efi (efidir_grub_dev,
+-				     efifile_path, efi_distributor);
++	  error = grub_install_register_efi (efidir_grub_dev,
++					     efifile_path, efi_distributor);
++	  if (error)
++	    grub_util_error (_("efibootmgr failed to register the boot entry: %s"),
++			     strerror (error));
+ 	}
+       break;
+ 
+-- 
+2.11.0
+
 
