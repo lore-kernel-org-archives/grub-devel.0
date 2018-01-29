@@ -1,43 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1egE2k-0003jC-Rj
-	for mharc-grub-devel@gnu.org; Mon, 29 Jan 2018 13:20:34 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60927)
+	id 1egEaG-00086E-VO
+	for mharc-grub-devel@gnu.org; Mon, 29 Jan 2018 13:55:12 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42392)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <michel@bouissou.net>) id 1egE2i-0003hZ-9g
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:20:32 -0500
+	(envelope-from <scdbackup@gmx.net>) id 1egEaE-00084i-JM
+	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:55:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <michel@bouissou.net>) id 1egE2f-0003u5-4m
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:20:32 -0500
-Received: from relay2-d.mail.gandi.net ([2001:4b98:c:538::194]:42538)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <michel@bouissou.net>) id 1egE2e-0003tH-TJ
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:20:29 -0500
-X-Originating-IP: 88.191.131.7
-Received: from [192.168.1.133] (unknown [88.191.131.7])
-	(Authenticated sender: michel@bouissou.net)
-	by relay2-d.mail.gandi.net (Postfix) with ESMTPSA id 98CF5C5A7E;
-	Mon, 29 Jan 2018 19:20:26 +0100 (CET)
+	(envelope-from <scdbackup@gmx.net>) id 1egEaA-00009f-GW
+	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:55:10 -0500
+Received: from mout.gmx.net ([212.227.15.18]:55018)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1egEaA-00008C-7b
+	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:55:06 -0500
+Received: from scdbackup.webframe.org ([79.222.38.208]) by mail.gmx.com
+	(mrgmx001 [212.227.17.190]) with ESMTPSA (Nemesis) id
+	0MGj8j-1ebXlO1nUn-00Dac6; Mon, 29 Jan 2018 19:55:03 +0100
+Date: Mon, 29 Jan 2018 19:53:54 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
 Subject: Re: A thread on grub-bug could need attention
-From: Michel Bouissou <michel@bouissou.net>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: scdbackup@gmx.net, grub-devel@gnu.org
-References: <23836782197188415519@scdbackup.webframe.org>
-	<20180108124842.GB21935@router-fw-old.local.net-space.pl>
-	<b8df70f6-45f0-d1e3-315a-4ae720b7dc39@bouissou.net>
-	<20180129124929.GD30244@router-fw-old.local.net-space.pl>
-	<391abee1-f1e2-9079-d790-f2956090ff47@bouissou.net>
-Organization: Me, Myself and I
-Message-ID: <c32f8145-4cd9-4c7d-869e-d67ed0f87b6b@bouissou.net>
-Date: Mon, 29 Jan 2018 19:20:25 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.5.2
-MIME-Version: 1.0
-In-Reply-To: <391abee1-f1e2-9079-d790-f2956090ff47@bouissou.net>
-Content-Type: text/plain; charset=utf-8
-Content-Language: fr-FR
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Cc: michel@bouissou.net
+References: <c32f8145-4cd9-4c7d-869e-d67ed0f87b6b@bouissou.net>
+In-Reply-To: <c32f8145-4cd9-4c7d-869e-d67ed0f87b6b@bouissou.net>
+Message-Id: <21287785008382606210@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:j7dK57n4487RZuZ0cvayHyWRjGY5pceedgxFB1LqjBmVeO+kXRf
+	ira2IeGl3r0KtOFW7cMaV+Fhh8Ni+MfGdLVInIZVVJ3So/uLNBqx03JHaPAUsFGucDX6KJe
+	B/y+RAv81OP21PhxRNOQ+nedpJl9JH6af6gnZtVb4jRQU7WQZ4YL9Vj0D8TSbZHSAQPYX/f
+	uIxHZ1S2Toq3z6tJTALKg==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:RT3L5Fz9E8A=:7wuvHrVEc4zPio7NCo7s35
+	RuSZ0hdvatKaIXYFD2cnHLCmlPTBY/4p4aYU+k62kDHxlEIzCUx3m2hW6zbYIXn23NV7m4C5o
+	ezKFecqeswJNPcD9coZ0hxRu+/EOhczGS0cICSFETlbNSk3uCKAtzwUExcQHs+uGANdy64wjC
+	plFgFlA+kL/Q6U7o8xO4ur+yRvju9JfrMcS3UPdlYysrU4s6qf23CiJbC+KP2ncXAoRmVqAvf
+	NeEKgR47UjT41jxGNTAIxBD3oCwyIdocrrd0NyVManbwuJvbqR1JvYFRS/WdVJ/duGUW3M3Mr
+	SOzn4GkJ3Ov8crL+k7K8FDmbO+Qw4l2eHf5fBYdn03eL3Wp1ef1rKGmi3kJL4c/WNq9YmZJ6h
+	DUR93a0/r13KhckYnvrRnskqO7IQSO2Lq4voG6A+tJRkZSdtQWV8x2+NcvH/VETrVdcU8z6NV
+	ZpFb7UXlZ+DUP4ZoRjtvbkl7uZ+TNni/ABHYyp07SjiIrU9LllMPiTS0KmSw70DpyC1iJTmhV
+	KB1wGoTSBR4nZHqrNRRVMoMO+PPTOpodd4fIYih3IscXF9LFp7DlFbnDEqEgVc2cE5s2VuGKT
+	av1n8umAiKwRZSr4m/Kk0PyRpGCaXvVoWpDnSG4KZ11qUZ4TAWL5Em8CkvUbqnnAtco1PgD8Y
+	cdQ/gANs2C35mt/ecqSNjyJHQv72HWuBItBatw2XMQK91qN05U6I442L8k7MfBrs4poV+tYNj
+	f5C/c/+L3UX37VIcgjx533oaiAPNq/qRX/xFK44QTuvVDvS8beUx6m+osmzAqiwyiOBiSWi2V
+	dunhFAIuS3u031zapuTzgnwzIfugoF1G6cr1QwZmd7zNM2eyFg=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2001:4b98:c:538::194
+	[fuzzy]
+X-Received-From: 212.227.15.18
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -49,26 +56,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Jan 2018 18:20:33 -0000
+X-List-Received-Date: Mon, 29 Jan 2018 18:55:11 -0000
 
-Hi again,
+Hi,
 
-Le 29/01/2018 à 16:29, Michel Bouissou a écrit :
-> I created the USB stick per your instructions. I will try to give it a
-> shot tonight on my son's machine.
+Daniel Kiper wrote:
+> > 2) Create EFI System Partition (code EF00) using gdisk. 256.0 MiB will
+> > suffice.
+> > 3) Format EFI System Partition
+> >   # mkdosfs /dev/sdb1
+> >
+> >4) Create GRUB2 EFI bootable image
+> >   # mount /dev/sdb1 /mnt
+> >   # mkdir /mnt/efi/boot
+> >   # grub-mkstandalone -O x86_64-efi -o /mnt/efi/boot/bootx64.efi
 
-I tested the USB stick on my son's machine, and I do get a grub prompt.
+Michel Bouissou wrote:
+> I tested the USB stick on my son's machine, and I do get a grub prompt.
 
-From there, if I type "help", I get a list of grub shell commands.
+Does this mean that the decisive trick is to use GPT with EFI partition
+instead of a MBR partition of type 0xEF ?
 
-And if I type "reboot", the machine reboots.
+Or is there something missing in the FAT filesystem images of e.g.
+Debian installation ISOs like
+  https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-9.3.0-amd64-netinst.iso 
+?
 
-So tha'ts a progress.
+Michel: Does a simple ISO "output.iso" work, when made by
 
-Thanks for the suggestion.
+  mkdir ./minimal
+  echo dummy >./minimal/dummy
+  grub-mkrescue -o output.iso ./minimal
 
-ॐ
+and then copied onto the plain USB stick device (e.g. /dev/sdc) ?
+grub-mkrescue produces valid GPT in ISO 9660.
 
--- 
-Michel Bouissou <michel@bouissou.net> OpenPGP ID 0xEB04D09C
+
+Have a nice day :)
+
+Thomas
+
 
