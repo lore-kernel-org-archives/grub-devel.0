@@ -1,40 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1egDzb-0001Hf-Un
-	for mharc-grub-devel@gnu.org; Mon, 29 Jan 2018 13:17:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59913)
+	id 1egE2k-0003jC-Rj
+	for mharc-grub-devel@gnu.org; Mon, 29 Jan 2018 13:20:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60927)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <steve@einval.com>) id 1egDzZ-0001FP-Ob
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:17:18 -0500
+	(envelope-from <michel@bouissou.net>) id 1egE2i-0003hZ-9g
+	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:20:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <steve@einval.com>) id 1egDzW-0001PW-Ha
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:17:17 -0500
-Received: from cheddar.halon.org.uk ([93.93.131.118]:50374)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <steve@einval.com>) id 1egDzW-0001NY-Am
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:17:14 -0500
-Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
-	(envelope-from <steve@einval.com>)
-	id 1egDzT-0003i0-0D; Mon, 29 Jan 2018 18:17:11 +0000
-Received: from steve by tack.local with local (Exim 4.89)
-	(envelope-from <steve@einval.com>)
-	id 1egDyu-0004Hj-D4; Mon, 29 Jan 2018 18:16:36 +0000
-Date: Mon, 29 Jan 2018 18:16:36 +0000
-From: Steve McIntyre <steve@einval.com>
+	(envelope-from <michel@bouissou.net>) id 1egE2f-0003u5-4m
+	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:20:32 -0500
+Received: from relay2-d.mail.gandi.net ([2001:4b98:c:538::194]:42538)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <michel@bouissou.net>) id 1egE2e-0003tH-TJ
+	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:20:29 -0500
+X-Originating-IP: 88.191.131.7
+Received: from [192.168.1.133] (unknown [88.191.131.7])
+	(Authenticated sender: michel@bouissou.net)
+	by relay2-d.mail.gandi.net (Postfix) with ESMTPSA id 98CF5C5A7E;
+	Mon, 29 Jan 2018 19:20:26 +0100 (CET)
+Subject: Re: A thread on grub-bug could need attention
+From: Michel Bouissou <michel@bouissou.net>
 To: Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Make grub-install check for errors from efibootmgr
-Message-ID: <20180129181626.eaprvd3pfbevjwvq@tack.einval.com>
-References: <20180129140454.19096-1-steve@einval.com>
-	<20180129175751.GG30244@router-fw-old.local.net-space.pl>
+Cc: scdbackup@gmx.net, grub-devel@gnu.org
+References: <23836782197188415519@scdbackup.webframe.org>
+	<20180108124842.GB21935@router-fw-old.local.net-space.pl>
+	<b8df70f6-45f0-d1e3-315a-4ae720b7dc39@bouissou.net>
+	<20180129124929.GD30244@router-fw-old.local.net-space.pl>
+	<391abee1-f1e2-9079-d790-f2956090ff47@bouissou.net>
+Organization: Me, Myself and I
+Message-ID: <c32f8145-4cd9-4c7d-869e-d67ed0f87b6b@bouissou.net>
+Date: Mon, 29 Jan 2018 19:20:25 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.5.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180129175751.GG30244@router-fw-old.local.net-space.pl>
-X-attached: none
-User-Agent: NeoMutt/20170113 (1.7.2)
+In-Reply-To: <391abee1-f1e2-9079-d790-f2956090ff47@bouissou.net>
+Content-Type: text/plain; charset=utf-8
+Content-Language: fr-FR
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 93.93.131.118
+X-Received-From: 2001:4b98:c:538::194
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,69 +49,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Jan 2018 18:17:18 -0000
+X-List-Received-Date: Mon, 29 Jan 2018 18:20:33 -0000
 
-On Mon, Jan 29, 2018 at 06:57:51PM +0100, Daniel Kiper wrote:
->On Mon, Jan 29, 2018 at 02:04:54PM +0000, Steve McIntyre wrote:
->>
->> diff --git a/grub-core/osdep/unix/platform.c b/grub-core/osdep/unix/platform.c
->> index a3fcfcaca..fdd57a027 100644
->> --- a/grub-core/osdep/unix/platform.c
->> +++ b/grub-core/osdep/unix/platform.c
->> @@ -78,19 +78,20 @@ get_ofpathname (const char *dev)
->>  		   dev);
->>  }
->>
->> -static void
->> +static int
->>  grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
->>  {
->>    int fd;
->>    pid_t pid = grub_util_exec_pipe ((const char * []){ "efibootmgr", NULL }, &fd);
->>    char *line = NULL;
->>    size_t len = 0;
->> +  int error = 0;
->
->s/error/ret/ or s/error/rc/ or s/error/rv/ here and below please...
->In that order of preference...
+Hi again,
 
-ACK.
+Le 29/01/2018 à 16:29, Michel Bouissou a écrit :
+> I created the USB stick per your instructions. I will try to give it a
+> shot tonight on my son's machine.
 
-...
+I tested the USB stick on my son's machine, and I do get a grub prompt.
 
->> diff --git a/include/grub/util/install.h b/include/grub/util/install.h
->> index 5910b0c09..0dba8b67f 100644
->> --- a/include/grub/util/install.h
->> +++ b/include/grub/util/install.h
->> @@ -210,7 +210,7 @@ grub_install_create_envblk_file (const char *name);
->>  const char *
->>  grub_install_get_default_x86_platform (void);
->>
->> -void
->> +int
->>  grub_install_register_efi (grub_device_t efidir_grub_dev,
->>  			   const char *efifile_path,
->>  			   const char *efi_distributor);
->> diff --git a/util/grub-install.c b/util/grub-install.c
->> index 5e4cdfd2b..e783824ba 100644
->> --- a/util/grub-install.c
->> +++ b/util/grub-install.c
->> @@ -1848,9 +1848,13 @@ main (int argc, char *argv[])
->>  	  if (!removable && update_nvram)
->>  	    {
->>  	      /* Try to make this image bootable using the EFI Boot Manager, if available.  */
->> -	      grub_install_register_efi (efidir_grub_dev,
->> +	      int error = 0;
->
->I think that you do not need this initialization.
+From there, if I type "help", I get a list of grub shell commands.
 
-ACK. Updated patch coming shortly.
+And if I type "reboot", the machine reboots.
+
+So tha'ts a progress.
+
+Thanks for the suggestion.
+
+ॐ
 
 -- 
-Steve McIntyre, Cambridge, UK.                                steve@einval.com
-The two hard things in computing:
- * naming things
- * cache invalidation
- * off-by-one errors                  -- Stig Sandbeck Mathisen
-
+Michel Bouissou <michel@bouissou.net> OpenPGP ID 0xEB04D09C
 
