@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1egEaR-0008JC-4H
-	for mharc-grub-devel@gnu.org; Mon, 29 Jan 2018 13:55:23 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42484)
+	id 1egXgj-0002Cu-Bj
+	for mharc-grub-devel@gnu.org; Tue, 30 Jan 2018 10:19:09 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54136)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <steve@einval.com>) id 1egEaO-0008GE-1t
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:55:21 -0500
+	(envelope-from <michel@bouissou.net>) id 1egXgd-0002C3-3b
+	for grub-devel@gnu.org; Tue, 30 Jan 2018 10:19:07 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <steve@einval.com>) id 1egEaK-0000G7-2Z
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:55:20 -0500
-Received: from cheddar.halon.org.uk ([93.93.131.118]:53004)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <steve@einval.com>) id 1egEaJ-0000DR-SD
-	for grub-devel@gnu.org; Mon, 29 Jan 2018 13:55:15 -0500
-Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
-	(envelope-from <steve@einval.com>)
-	id 1egEaF-0006UO-2Y; Mon, 29 Jan 2018 18:55:11 +0000
-Received: from steve by tack.local with local (Exim 4.89)
-	(envelope-from <steve@einval.com>)
-	id 1egEZm-0007uJ-Rg; Mon, 29 Jan 2018 18:54:42 +0000
-From: Steve McIntyre <steve@einval.com>
-To: Daniel Kiper <dkiper@net-space.pl>,
-	The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Steve McIntyre <steve@einval.com>,
-	Steve McIntyre <93sam@debian.org>
-Subject: [PATCH] Make grub-install check for errors from efibootmgr
-Date: Mon, 29 Jan 2018 18:54:23 +0000
-Message-Id: <20180129185423.29681-1-steve@einval.com>
-X-Mailer: git-send-email 2.11.0
-In-Reply-To: <20180129181626.eaprvd3pfbevjwvq@tack.einval.com>
-References: <20180129181626.eaprvd3pfbevjwvq@tack.einval.com>
+	(envelope-from <michel@bouissou.net>) id 1egXgY-0006Ux-6Z
+	for grub-devel@gnu.org; Tue, 30 Jan 2018 10:19:03 -0500
+Received: from relay3-d.mail.gandi.net ([2001:4b98:c:538::195]:46739)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <michel@bouissou.net>) id 1egXgX-0006UW-VT
+	for grub-devel@gnu.org; Tue, 30 Jan 2018 10:18:58 -0500
+X-Originating-IP: 90.85.188.1
+Received: from [10.0.2.15] (unknown [90.85.188.1])
+	(Authenticated sender: michel@bouissou.net)
+	by relay3-d.mail.gandi.net (Postfix) with ESMTPSA id 0482EA80E5;
+	Tue, 30 Jan 2018 16:18:55 +0100 (CET)
+Subject: Re: A thread on grub-bug could need attention
+To: Thomas Schmitt <scdbackup@gmx.net>, grub-devel@gnu.org
+References: <c32f8145-4cd9-4c7d-869e-d67ed0f87b6b@bouissou.net>
+	<21287785008382606210@scdbackup.webframe.org>
+From: Michel Bouissou <michel@bouissou.net>
+Message-ID: <aebd5255-473e-2087-18c2-cf4c391e4ad5@bouissou.net>
+Date: Tue, 30 Jan 2018 16:18:55 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.5.2
+MIME-Version: 1.0
+In-Reply-To: <21287785008382606210@scdbackup.webframe.org>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Content-Language: fr-FR
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 93.93.131.118
+X-Received-From: 2001:4b98:c:538::195
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,189 +44,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Jan 2018 18:55:21 -0000
+X-List-Received-Date: Tue, 30 Jan 2018 15:19:08 -0000
 
-Code is currently ignoring errors from efibootmgr, giving users
-clearly bogus output like:
+Hi there,
 
-        Setting up grub-efi-amd64 (2.02~beta3-4) ...
-        Installing for x86_64-efi platform.
-        Could not delete variable: No space left on device
-        Could not prepare Boot variable: No space left on device
-        Installation finished. No error reported.
+Le 29/01/2018 =C3=A0 19:53, Thomas Schmitt a =C3=A9crit=C2=A0:
+>
+> Does this mean that the decisive trick is to use GPT with EFI partition=
 
-and then potentially unbootable systems. If efibootmgr fails,
-grub-install should know that and report it!
+> instead of a MBR partition of type 0xEF ?
+>
+> Or is there something missing in the FAT filesystem images of e.g.
+> Debian installation ISOs like
+>   https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-9.3.=
+0-amd64-netinst.iso=20
+> ?
+It's probably not related to any specific images, as I could boot no
+standard Linux USB install stick made from an ISO image on this machine,
+besides Knoppix or Tails.
 
-We've been using this patch in Debian now for some time, with no ill
-effects.
+I have installed a Manjaro with grub onto a blank USB stick, in EFI
+mode, and it would boot perfectly on other machines, but not on affected
+machine.
 
-Signed-off-by: Steve McIntyre <93sam@debian.org>
----
- grub-core/osdep/unix/platform.c | 25 +++++++++++++++----------
- include/grub/util/install.h     |  2 +-
- util/grub-install.c             | 18 +++++++++++++-----
- 3 files changed, 29 insertions(+), 16 deletions(-)
+But AFAIR the USB partition table was DOS, not GPT.
 
-diff --git a/grub-core/osdep/unix/platform.c b/grub-core/osdep/unix/platform.c
-index a3fcfcaca..b3a617e44 100644
---- a/grub-core/osdep/unix/platform.c
-+++ b/grub-core/osdep/unix/platform.c
-@@ -78,19 +78,20 @@ get_ofpathname (const char *dev)
- 		   dev);
- }
- 
--static void
-+static int
- grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
- {
-   int fd;
-   pid_t pid = grub_util_exec_pipe ((const char * []){ "efibootmgr", NULL }, &fd);
-   char *line = NULL;
-   size_t len = 0;
-+  int ret;
- 
-   if (!pid)
-     {
-       grub_util_warn (_("Unable to open stream from %s: %s"),
- 		      "efibootmgr", strerror (errno));
--      return;
-+      return errno;
-     }
- 
-   FILE *fp = fdopen (fd, "r");
-@@ -98,14 +99,13 @@ grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
-     {
-       grub_util_warn (_("Unable to open stream from %s: %s"),
- 		      "efibootmgr", strerror (errno));
--      return;
-+      return errno;
-     }
- 
-   line = xmalloc (80);
-   len = 80;
-   while (1)
-     {
--      int ret;
-       char *bootnum;
-       ret = getline (&line, &len, fp);
-       if (ret == -1)
-@@ -119,23 +119,25 @@ grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
-       bootnum = line + sizeof ("Boot") - 1;
-       bootnum[4] = '\0';
-       if (!verbosity)
--	grub_util_exec ((const char * []){ "efibootmgr", "-q",
-+	ret = grub_util_exec ((const char * []){ "efibootmgr", "-q",
- 	      "-b", bootnum,  "-B", NULL });
-       else
--	grub_util_exec ((const char * []){ "efibootmgr",
-+	ret = grub_util_exec ((const char * []){ "efibootmgr",
- 	      "-b", bootnum, "-B", NULL });
-     }
- 
-   free (line);
-+  return ret;
- }
- 
--void
-+int
- grub_install_register_efi (grub_device_t efidir_grub_dev,
- 			   const char *efifile_path,
- 			   const char *efi_distributor)
- {
-   const char * efidir_disk;
-   int efidir_part;
-+  int ret;
-   efidir_disk = grub_util_biosdisk_get_osdev (efidir_grub_dev->disk);
-   efidir_part = efidir_grub_dev->disk->partition ? efidir_grub_dev->disk->partition->number + 1 : 1;
- 
-@@ -151,23 +153,26 @@ grub_install_register_efi (grub_device_t efidir_grub_dev,
-   grub_util_exec ((const char * []){ "modprobe", "-q", "efivars", NULL });
- #endif
-   /* Delete old entries from the same distributor.  */
--  grub_install_remove_efi_entries_by_distributor (efi_distributor);
-+  ret = grub_install_remove_efi_entries_by_distributor (efi_distributor);
-+  if (ret)
-+    return ret;
- 
-   char *efidir_part_str = xasprintf ("%d", efidir_part);
- 
-   if (!verbosity)
--    grub_util_exec ((const char * []){ "efibootmgr", "-q",
-+    ret = grub_util_exec ((const char * []){ "efibootmgr", "-q",
- 	  "-c", "-d", efidir_disk,
- 	  "-p", efidir_part_str, "-w",
- 	  "-L", efi_distributor, "-l", 
- 	  efifile_path, NULL });
-   else
--    grub_util_exec ((const char * []){ "efibootmgr",
-+    ret = grub_util_exec ((const char * []){ "efibootmgr",
- 	  "-c", "-d", efidir_disk,
- 	  "-p", efidir_part_str, "-w",
- 	  "-L", efi_distributor, "-l", 
- 	  efifile_path, NULL });
-   free (efidir_part_str);
-+  return ret;
- }
- 
- void
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index 5910b0c09..0dba8b67f 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -210,7 +210,7 @@ grub_install_create_envblk_file (const char *name);
- const char *
- grub_install_get_default_x86_platform (void);
- 
--void
-+int
- grub_install_register_efi (grub_device_t efidir_grub_dev,
- 			   const char *efifile_path,
- 			   const char *efi_distributor);
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 5e4cdfd2b..690f180c5 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -1848,9 +1848,13 @@ main (int argc, char *argv[])
- 	  if (!removable && update_nvram)
- 	    {
- 	      /* Try to make this image bootable using the EFI Boot Manager, if available.  */
--	      grub_install_register_efi (efidir_grub_dev,
--					 "\\System\\Library\\CoreServices",
--					 efi_distributor);
-+	      int ret;
-+	      ret = grub_install_register_efi (efidir_grub_dev,
-+					       "\\System\\Library\\CoreServices",
-+					       efi_distributor);
-+	      if (ret)
-+	        grub_util_error (_("efibootmgr failed to register the boot entry: %s"),
-+				 strerror (ret));
- 	    }
- 
- 	  grub_device_close (ins_dev);
-@@ -1871,6 +1875,7 @@ main (int argc, char *argv[])
- 	{
- 	  char * efifile_path;
- 	  char * part;
-+	  int ret;
- 
- 	  /* Try to make this image bootable using the EFI Boot Manager, if available.  */
- 	  if (!efi_distributor || efi_distributor[0] == '\0')
-@@ -1887,8 +1892,11 @@ main (int argc, char *argv[])
- 			  efidir_grub_dev->disk->name,
- 			  (part ? ",": ""), (part ? : ""));
- 	  grub_free (part);
--	  grub_install_register_efi (efidir_grub_dev,
--				     efifile_path, efi_distributor);
-+	  ret = grub_install_register_efi (efidir_grub_dev,
-+					   efifile_path, efi_distributor);
-+	  if (ret)
-+	    grub_util_error (_("efibootmgr failed to register the boot entry: %s"),
-+			     strerror (ret));
- 	}
-       break;
- 
--- 
-2.11.0
+So might this machine boot only from GPT disks ? Well, then it would'tn
+boot a Knoppix ISO image stick. But it does...
+> Michel: Does a simple ISO "output.iso" work, when made by
+>
+>   mkdir ./minimal
+>   echo dummy >./minimal/dummy
+>   grub-mkrescue -o output.iso ./minimal
+>
+> and then copied onto the plain USB stick device (e.g. /dev/sdc) ?
+> grub-mkrescue produces valid GPT in ISO 9660.
+>
+I've produced an USB stick per your instructions above and tested it OK
+on another machine. I will try to test it tonight on the affected
+machine and let you know.
+
+Thanks for your help.
+
+Kind regards.
+
+=E0=A5=90
+
+--=20
+Michel Bouissou <michel@bouissou.net> OpenPGP ID 0xEB04D09C
+
 
 
