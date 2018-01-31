@@ -1,45 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ege2c-0003BG-Bm
-	for mharc-grub-devel@gnu.org; Tue, 30 Jan 2018 17:06:10 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:33825)
+	id 1egkLk-00039s-LA
+	for mharc-grub-devel@gnu.org; Tue, 30 Jan 2018 23:50:20 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53508)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1ege1P-0002p3-OI
-	for grub-devel@gnu.org; Tue, 30 Jan 2018 17:06:08 -0500
+	(envelope-from <eric.snowberg@oracle.com>) id 1egkLi-00035K-FR
+	for grub-devel@gnu.org; Tue, 30 Jan 2018 23:50:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1egdvc-0007x0-R7
-	for grub-devel@gnu.org; Tue, 30 Jan 2018 16:59:55 -0500
-Received: from b-painless.mh.aa.net.uk ([81.187.30.52]:36927)
+	(envelope-from <eric.snowberg@oracle.com>) id 1egkLf-00023d-8L
+	for grub-devel@gnu.org; Tue, 30 Jan 2018 23:50:18 -0500
+Received: from aserp2120.oracle.com ([141.146.126.78]:57744)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1egdvb-0007vU-Pi
-	for grub-devel@gnu.org; Tue, 30 Jan 2018 16:58:56 -0500
-Received: from
-	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
-	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
-	by b-painless.mh.aa.net.uk with esmtps
-	(TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256) (Exim 4.89)
-	(envelope-from <cjwatson@ubuntu.com>) id 1egdva-0003UK-FT
-	for grub-devel@gnu.org; Tue, 30 Jan 2018 21:58:54 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
-	(envelope-from <cjwatson@ubuntu.com>) id 1egdvZ-0005mC-I3
-	for grub-devel@gnu.org; Tue, 30 Jan 2018 21:58:53 +0000
-Date: Tue, 30 Jan 2018 21:58:53 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
+	(Exim 4.71) (envelope-from <eric.snowberg@oracle.com>)
+	id 1egkLe-00023N-W9
+	for grub-devel@gnu.org; Tue, 30 Jan 2018 23:50:15 -0500
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+	by aserp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w0V4l7g5100388; Wed, 31 Jan 2018 04:50:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=from : to : cc :
+	subject : date : message-id; s=corp-2017-10-26;
+	bh=SdSYNsDrEbZkhQ9SCJHk5NuDNTuzf15Y70JDKmsAubQ=;
+	b=kabTQZClm1ijVFxCYC1suvFXlELAMclFqcDX1vRy9iCYMBCcQdsH+mYXX1dlTGNGhJ4d
+	7s1vbHPs3cVXisU88CRV+CjFEewJgyao7Uv5pzrGAO9YpkXvO3X+jDwllsfnpjcCxB+g
+	YVYH7zok3fUCc7krbQcIdaz7hwjmcYTBmxrwEafDPX5Q9WYmdStLZ/3TTz9WcteWT6RC
+	X2WfuzN2UaW3ngXbp+sP4JxViowAVxwkoKe/KJ6ZVsEIVZ3m9qou4YJgXe/n5+Mjlms9
+	6tPafLfKl7VXAM3ljBSgnkuR86CA8ZAAd5m1zyYtapO/27j82aerIr1CuFkU71VIbfiJ
+	WQ== 
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by aserp2120.oracle.com with ESMTP id 2fu57j08j5-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 31 Jan 2018 04:50:10 +0000
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w0V4o8FM017805
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=FAIL); Wed, 31 Jan 2018 04:50:10 GMT
+Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w0V4o624016971;
+	Wed, 31 Jan 2018 04:50:07 GMT
+Received: from ca-qasparc20.us.oracle.com (/10.147.24.73)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 30 Jan 2018 20:50:06 -0800
+From: Eric Snowberg <eric.snowberg@oracle.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v2 1/2] build: Capitalise *freetype_* variables
-Message-ID: <20180130215853.bbqrcpvfgkzp4s7f@riva.ucam.org>
-Mail-Followup-To: grub-devel@gnu.org
-References: <20180125122358.vw56kntowh4b37if@riva.ucam.org>
-	<20180129173511.GF30244@router-fw-old.local.net-space.pl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20180129173511.GF30244@router-fw-old.local.net-space.pl>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 81.187.30.52
+Cc: daniel.kiper@oracle.com, glaubitz@physik.fu-berlin.de,
+	Eric Snowberg <eric.snowberg@oracle.com>
+Subject: [PATCH V2] sparc64: fix OF path names for sun4v systems
+Date: Tue, 30 Jan 2018 20:49:48 -0800
+Message-Id: <1517374188-175569-1-git-send-email-eric.snowberg@oracle.com>
+X-Mailer: git-send-email 1.7.1
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8790
+	signatures=668657
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=3
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1711220000 definitions=main-1801310062
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 141.146.126.78
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -51,157 +68,219 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Jan 2018 22:06:08 -0000
+X-List-Received-Date: Wed, 31 Jan 2018 04:50:19 -0000
 
-Using FREETYPE_CFLAGS and FREETYPE_LIBS is more in line with the naming
-scheme used by pkg-config macros.
+Fix the Open Firmware (OF) path property for sun4v SPARC systems.
+These platforms do not have a /sas/ within their path.  Over time
+different OF addressing schemes have been supported. There
+is no generic addressing scheme that works across every HBA.
+
+Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
 ---
- Makefile.am       |  6 +++---
- Makefile.util.def |  4 ++--
- configure.ac      | 24 ++++++++++++------------
- 3 files changed, 17 insertions(+), 17 deletions(-)
+V2:
+  - Requested coding style changes
+---
+ grub-core/osdep/linux/ofpath.c |  148 +++++++++++++++++++++++++++++++++++++++-
+ 1 files changed, 145 insertions(+), 3 deletions(-)
 
-diff --git a/Makefile.am b/Makefile.am
-index 7795bae..a52a998 100644
---- a/Makefile.am
-+++ b/Makefile.am
-@@ -71,7 +71,7 @@ endif
- starfield_theme_files =3D $(srcdir)/themes/starfield/blob_w.png $(srcdir)/=
-themes/starfield/boot_menu_c.png $(srcdir)/themes/starfield/boot_menu_e.png=
- $(srcdir)/themes/starfield/boot_menu_ne.png $(srcdir)/themes/starfield/boo=
-t_menu_n.png $(srcdir)/themes/starfield/boot_menu_nw.png $(srcdir)/themes/s=
-tarfield/boot_menu_se.png $(srcdir)/themes/starfield/boot_menu_s.png $(srcd=
-ir)/themes/starfield/boot_menu_sw.png $(srcdir)/themes/starfield/boot_menu_=
-w.png $(srcdir)/themes/starfield/slider_c.png $(srcdir)/themes/starfield/sl=
-ider_n.png $(srcdir)/themes/starfield/slider_s.png $(srcdir)/themes/starfie=
-ld/starfield.png $(srcdir)/themes/starfield/terminal_box_c.png $(srcdir)/th=
-emes/starfield/terminal_box_e.png $(srcdir)/themes/starfield/terminal_box_n=
-e.png $(srcdir)/themes/starfield/terminal_box_n.png $(srcdir)/themes/starfi=
-eld/terminal_box_nw.png $(srcdir)/themes/starfield/terminal_box_se.png $(sr=
-cdir)/themes/starfield/terminal_box_s.png $(srcdir)/themes/starfield/termin=
-al_box_sw.png $(srcdir)/themes/starfield/terminal_box_w.png $(srcdir)/theme=
-s/starfield/theme.txt $(srcdir)/themes/starfield/README $(srcdir)/themes/st=
-arfield/COPYING.CC-BY-SA-3.0
-=20
- build-grub-mkfont$(BUILD_EXEEXT): util/grub-mkfont.c grub-core/unidata.c g=
-rub-core/kern/emu/misc.c util/misc.c
--	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFLAG=
-S) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 -DGR=
-UB_BUILD_PROGRAM_NAME=3D\"build-grub-mkfont\" $^ $(build_freetype_cflags) $=
-(build_freetype_libs)
-+	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFLAG=
-S) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 -DGR=
-UB_BUILD_PROGRAM_NAME=3D\"build-grub-mkfont\" $^ $(BUILD_FREETYPE_CFLAGS) $=
-(BUILD_FREETYPE_LIBS)
- CLEANFILES +=3D build-grub-mkfont$(BUILD_EXEEXT)
-=20
- garbage-gen$(BUILD_EXEEXT): util/garbage-gen.c
-@@ -80,11 +80,11 @@ CLEANFILES +=3D garbage-gen$(BUILD_EXEEXT)
- EXTRA_DIST +=3D util/garbage-gen.c
-=20
- build-grub-gen-asciih$(BUILD_EXEEXT): util/grub-gen-asciih.c
--	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFLAG=
-S) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 $^ $=
-(build_freetype_cflags) $(build_freetype_libs) -Wall -Werror
-+	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFLAG=
-S) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 $^ $=
-(BUILD_FREETYPE_CFLAGS) $(BUILD_FREETYPE_LIBS) -Wall -Werror
- CLEANFILES +=3D build-grub-gen-asciih$(BUILD_EXEEXT)
-=20
- build-grub-gen-widthspec$(BUILD_EXEEXT): util/grub-gen-widthspec.c
--	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFLAG=
-S) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 $^ $=
-(build_freetype_cflags) $(build_freetype_libs) -Wall -Werror
-+	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFLAG=
-S) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 $^ $=
-(BUILD_FREETYPE_CFLAGS) $(BUILD_FREETYPE_LIBS) -Wall -Werror
- CLEANFILES +=3D build-grub-gen-widthspec$(BUILD_EXEEXT)
-=20
- if COND_STARFIELD
-diff --git a/Makefile.util.def b/Makefile.util.def
-index f9caccb..aac14b7 100644
---- a/Makefile.util.def
-+++ b/Makefile.util.def
-@@ -302,14 +302,14 @@ program =3D {
-   common =3D grub-core/kern/emu/argp_common.c;
-   common =3D grub-core/osdep/init.c;
-=20
--  cflags =3D '$(freetype_cflags)';
-+  cflags =3D '$(FREETYPE_CFLAGS)';
-   cppflags =3D '-DGRUB_MKFONT=3D1';
-=20
-   ldadd =3D libgrubmods.a;
-   ldadd =3D libgrubgcry.a;
-   ldadd =3D libgrubkern.a;
-   ldadd =3D grub-core/gnulib/libgnu.a;
--  ldadd =3D '$(freetype_libs)';
-+  ldadd =3D '$(FREETYPE_LIBS)';
-   ldadd =3D '$(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
-   condition =3D COND_GRUB_MKFONT;
- };
-diff --git a/configure.ac b/configure.ac
-index c7888e4..095b0de 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1520,12 +1520,12 @@ unset ac_cv_header_ft2build_h
-=20
- if test x"$grub_mkfont_excuse" =3D x ; then
-   # Check for freetype libraries.
--  freetype_cflags=3D`$FREETYPE --cflags`
--  freetype_libs=3D`$FREETYPE --libs`
-+  FREETYPE_CFLAGS=3D`$FREETYPE --cflags`
-+  FREETYPE_LIBS=3D`$FREETYPE --libs`
-   SAVED_CPPFLAGS=3D"$CPPFLAGS"
-   SAVED_LIBS=3D"$LIBS"
--  CPPFLAGS=3D"$CPPFLAGS $freetype_cflags"
--  LIBS=3D"$LIBS $freetype_libs"
-+  CPPFLAGS=3D"$CPPFLAGS $FREETYPE_CFLAGS"
-+  LIBS=3D"$LIBS $FREETYPE_LIBS"
-   AC_CHECK_HEADERS([ft2build.h], [],
-   	[grub_mkfont_excuse=3D["need freetype2 headers"]])
-   AC_LINK_IFELSE([AC_LANG_CALL([], [FT_Load_Glyph])], [], [grub_mkfont_exc=
-use=3D["freetype2 library unusable"]])
-@@ -1542,8 +1542,8 @@ else
- enable_grub_mkfont=3Dno
- fi
- AC_SUBST([enable_grub_mkfont])
--AC_SUBST([freetype_cflags])
--AC_SUBST([freetype_libs])
-+AC_SUBST([FREETYPE_CFLAGS])
-+AC_SUBST([FREETYPE_LIBS])
-=20
- SAVED_CC=3D"$CC"
- SAVED_CPP=3D"$CPP"
-@@ -1581,12 +1581,12 @@ fi
-=20
- if test x"$grub_build_mkfont_excuse" =3D x ; then
-   # Check for freetype libraries.
--  build_freetype_cflags=3D`$BUILD_FREETYPE --cflags`
--  build_freetype_libs=3D`$BUILD_FREETYPE --libs`
-+  BUILD_FREETYPE_CFLAGS=3D`$BUILD_FREETYPE --cflags`
-+  BUILD_FREETYPE_LIBS=3D`$BUILD_FREETYPE --libs`
-   SAVED_CPPFLAGS_2=3D"$CPPFLAGS"
-   SAVED_LIBS=3D"$LIBS"
--  CPPFLAGS=3D"$CPPFLAGS $build_freetype_cflags"
--  LIBS=3D"$LIBS $build_freetype_libs"
-+  CPPFLAGS=3D"$CPPFLAGS $BUILD_FREETYPE_CFLAGS"
-+  LIBS=3D"$LIBS $BUILD_FREETYPE_LIBS"
-   AC_CHECK_HEADERS([ft2build.h], [],
-   	[grub_build_mkfont_excuse=3D["need freetype2 headers"]])
-   AC_LINK_IFELSE([AC_LANG_CALL([], [FT_Load_Glyph])], [], [grub_build_mkfo=
-nt_excuse=3D["freetype2 library unusable"]])
-@@ -1610,8 +1610,8 @@ if test x"$enable_build_grub_mkfont" =3D xno && ( tes=
-t "x$platform" =3D xqemu || tes
-   fi
- fi
-=20
--AC_SUBST([build_freetype_cflags])
--AC_SUBST([build_freetype_libs])
-+AC_SUBST([BUILD_FREETYPE_CFLAGS])
-+AC_SUBST([BUILD_FREETYPE_LIBS])
-=20
- CC=3D"$SAVED_CC"
- CPP=3D"$SAVED_CPP"
---=20
-2.7.4
+diff --git a/grub-core/osdep/linux/ofpath.c b/grub-core/osdep/linux/ofpath.c
+index dce4e59..5369508 100644
+--- a/grub-core/osdep/linux/ofpath.c
++++ b/grub-core/osdep/linux/ofpath.c
+@@ -38,6 +38,46 @@
+ #include <errno.h>
+ #include <ctype.h>
+ 
++#ifdef __sparc__
++typedef enum
++  {
++    GRUB_OFPATH_SPARC_WWN_ADDR = 1,
++    GRUB_OFPATH_SPARC_TGT_LUN,
++  } ofpath_sparc_addressing;
++
++struct ofpath_sparc_hba
++{
++  grub_uint32_t device_id;
++  ofpath_sparc_addressing addressing;
++};
++
++static struct ofpath_sparc_hba sparc_lsi_hba[] = {
++  /* Rhea, Jasper 320, LSI53C1020/1030. */
++  {0x30, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* SAS-1068E. */
++  {0x50, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* SAS-1064E. */
++  {0x56, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* Pandora SAS-1068E. */
++  {0x58, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* Aspen, Invader, LSI SAS-3108. */
++  {0x5d, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* Niwot, SAS 2108. */
++  {0x79, GRUB_OFPATH_SPARC_TGT_LUN},
++  /* Erie, Falcon, LSI SAS 2008. */
++  {0x72, GRUB_OFPATH_SPARC_WWN_ADDR},
++  /* LSI WarpDrive 6203. */
++  {0x7e, GRUB_OFPATH_SPARC_WWN_ADDR},
++  /* LSI SAS 2308. */
++  {0x87, GRUB_OFPATH_SPARC_WWN_ADDR},
++  /* LSI SAS 3008. */
++  {0x97, GRUB_OFPATH_SPARC_WWN_ADDR},
++  {0, 0}
++};
++
++static const int LSI_VENDOR_ID = 0x1000;
++#endif
++
+ #ifdef OFPATH_STANDALONE
+ #define xmalloc malloc
+ void
+@@ -338,6 +378,67 @@ vendor_is_ATA(const char *path)
+   return (memcmp(bufcont, "ATA", 3) == 0);
+ }
+ 
++#ifdef __sparc__
++static void
++check_hba_identifiers (const char *sysfs_path, int *vendor, int *device_id)
++{
++  char *ed = strstr (sysfs_path, "host");
++  size_t path_size;
++  char *p, *path;
++  char buf[8];
++  int fd;
++
++  if (!ed)
++    return;
++
++  p = xstrdup (sysfs_path);
++  ed = strstr (p, "host");
++
++  if (!ed)
++    goto out;
++
++  *ed = '\0';
++
++  path_size = (strlen (p) + sizeof ("vendor"));
++  path = xmalloc (path_size);
++
++  if (!path)
++    goto out;
++
++  snprintf (path, path_size, "%svendor", p);
++  fd = open (path, O_RDONLY);
++
++  if (fd < 0)
++    goto out;
++
++  memset (buf, 0, sizeof (buf));
++
++  if (read (fd, buf, sizeof (buf) - 1) < 0)
++    goto out;
++
++  close (fd);
++  sscanf (buf, "%x", vendor);
++
++  snprintf (path, path_size, "%sdevice", p);
++  fd = open (path, O_RDONLY);
++
++  if (fd < 0)
++    goto out;
++
++  memset (buf, 0, sizeof (buf));
++
++  if (read (fd, buf, sizeof (buf) - 1) < 0)
++    goto out;
++
++  close (fd);
++  sscanf (buf, "%x", device_id);
++
++ out:
++  free (path);
++  free (p);
++}
++#endif
++
+ static void
+ check_sas (const char *sysfs_path, int *tgt, unsigned long int *sas_address)
+ {
+@@ -399,7 +500,7 @@ of_path_of_scsi(const char *sys_devname __attribute__((unused)), const char *dev
+ {
+   const char *p, *digit_string, *disk_name;
+   int host, bus, tgt, lun;
+-  unsigned long int sas_address;
++  unsigned long int sas_address = 0;
+   char *sysfs_path, disk[MAX_DISK_CAT - sizeof ("/fp@0,0")];
+   char *of_path;
+ 
+@@ -416,9 +517,8 @@ of_path_of_scsi(const char *sys_devname __attribute__((unused)), const char *dev
+     }
+ 
+   of_path = find_obppath(sysfs_path);
+-  free (sysfs_path);
+   if (!of_path)
+-    return NULL;
++    goto out;
+ 
+   if (strstr (of_path, "qlc"))
+     strcat (of_path, "/fp@0,0");
+@@ -447,6 +547,44 @@ of_path_of_scsi(const char *sys_devname __attribute__((unused)), const char *dev
+     }
+   else
+     {
++#ifdef __sparc__
++      ofpath_sparc_addressing addressing = GRUB_OFPATH_SPARC_TGT_LUN;
++      int vendor = 0, device_id = 0;
++      char *optr = disk;
++
++      check_hba_identifiers (sysfs_path, &vendor, &device_id);
++
++      if (vendor == LSI_VENDOR_ID)
++        {
++          struct ofpath_sparc_hba *lsi_hba;
++
++          /* Over time different OF addressing schemes have been supported.
++             There is no generic addressing scheme that works across
++             every HBA. */
++          for (lsi_hba = sparc_lsi_hba; lsi_hba->device_id; lsi_hba++)
++            if (lsi_hba->device_id == device_id)
++              {
++                addressing = lsi_hba->addressing;
++                break;
++              }
++        }
++
++      if (addressing == GRUB_OFPATH_SPARC_WWN_ADDR)
++        optr += snprintf (disk, sizeof (disk), "/%s@w%lx,%x", disk_name,
++                          sas_address, lun);
++      else
++        optr += snprintf (disk, sizeof (disk), "/%s@%x,%x", disk_name, tgt,
++                          lun);
++
++      if (*digit_string != '\0')
++        {
++          int part;
++
++          sscanf (digit_string, "%d", &part);
++          snprintf (optr, sizeof (disk) - (optr - disk - 1), ":%c", 'a'
++                    + (part - 1));
++        }
++#else
+       if (lun == 0)
+         {
+           int sas_id = 0;
+@@ -494,8 +632,12 @@ of_path_of_scsi(const char *sys_devname __attribute__((unused)), const char *dev
+             }
+ 	  free (lunstr);
+         }
++#endif
+     }
+   strcat(of_path, disk);
++
++ out:
++  free (sysfs_path);
+   return of_path;
+ }
+ 
+-- 
+1.7.1
+
 
