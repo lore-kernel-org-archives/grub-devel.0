@@ -1,42 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1egvEP-0006ij-G4
-	for mharc-grub-devel@gnu.org; Wed, 31 Jan 2018 11:27:29 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49150)
+	id 1eh063-00021g-QW
+	for mharc-grub-devel@gnu.org; Wed, 31 Jan 2018 16:39:11 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51648)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1egvEI-0006cF-3a
-	for grub-devel@gnu.org; Wed, 31 Jan 2018 11:27:28 -0500
+	(envelope-from <scdbackup@gmx.net>) id 1eh062-00021S-3v
+	for grub-devel@gnu.org; Wed, 31 Jan 2018 16:39:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1egvEH-00055N-De
-	for grub-devel@gnu.org; Wed, 31 Jan 2018 11:27:22 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:54090)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pjones@redhat.com>) id 1egvEH-00054w-7A
-	for grub-devel@gnu.org; Wed, 31 Jan 2018 11:27:21 -0500
-Received: from smtp.corp.redhat.com (int-mx03.intmail.prod.int.phx2.redhat.com
-	[10.5.11.13])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx1.redhat.com (Postfix) with ESMTPS id 81416C05FEC2
-	for <grub-devel@gnu.org>; Wed, 31 Jan 2018 16:27:20 +0000 (UTC)
-Received: from trillian.uncooperative.org.com (dhcp-10-20-1-221.bss.redhat.com
-	[10.20.1.221])
-	by smtp.corp.redhat.com (Postfix) with ESMTP id 6590260BF4;
-	Wed, 31 Jan 2018 16:27:16 +0000 (UTC)
-From: Peter Jones <pjones@redhat.com>
+	(envelope-from <scdbackup@gmx.net>) id 1eh05x-00068I-7c
+	for grub-devel@gnu.org; Wed, 31 Jan 2018 16:39:10 -0500
+Received: from mout.gmx.net ([212.227.17.20]:63505)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1eh05w-00067o-Ty
+	for grub-devel@gnu.org; Wed, 31 Jan 2018 16:39:05 -0500
+Received: from scdbackup.webframe.org ([79.222.38.208]) by mail.gmx.com
+	(mrgmx103 [212.227.17.168]) with ESMTPSA (Nemesis) id
+	0MarAM-1eR7uB3sIk-00KPf6; Wed, 31 Jan 2018 22:39:02 +0100
+Date: Wed, 31 Jan 2018 22:37:59 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Subject: [PATCH 2/2] .mod files: Strip annobin annotations and .eh_frame,
-	and their relocations
-Date: Wed, 31 Jan 2018 11:27:00 -0500
-Message-Id: <20180131162700.21473-2-pjones@redhat.com>
-In-Reply-To: <20180131162700.21473-1-pjones@redhat.com>
-References: <20180131162700.21473-1-pjones@redhat.com>
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.13
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
-	(mx1.redhat.com [10.5.110.31]);
-	Wed, 31 Jan 2018 16:27:20 +0000 (UTC)
+Subject: Re: A thread on grub-bug could need attention
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Cc: michel@bouissou.net
+References: <1655785697419791611@scdbackup.webframe.org>
+In-Reply-To: <1655785697419791611@scdbackup.webframe.org>
+Message-Id: <30153785849355277707@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:GpgHUziFyXr1LmOi8Iu1XsvpJu3+8bWojHQQcoWS/VZpf0Vnu86
+	PUihsAHOF3UMM5xBEQsv7/Knwouv+LcezzGs3hPNvGXv4GdYWOiMMiImhRbBoc0sNK/F5Tj
+	UWWD3WYa5LXlgVAef4VW11UiLCEsDhmxj2TyTJhH+6TOurWT+ip2XCfXvPEFT2Fn/jWC0cv
+	/1RPmsu/FVNwDE/jv3lTA==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:GWmDfwxMhkk=:kiO/x/3a2qG5KOrwWkwhcq
+	IGzjRMjONYjOOcTwrBrum4v5PPrxZF8GcCAzl5yY8KzE/tHUsRjaGiIozbA3wQjPwSjiPudYQ
+	/I4CLPOgjHsMRwDZ2myY5nN3GkAddhiuKeOb7FzQ9W+0Rk0qSnVIwLTmOp+yxehi1W69Z3Kix
+	B5QEbpZYBt/VgTj3eu2GAOZ6M4766sD7wPwaPhI6TdFj33lhP3nmLbGIBFqnkFVqQi2ngqZyQ
+	zcMXcCl+bxt3el+45C2Y+GkJ6r/5h8hnbuuEg5wBRNnhFM+EJC0NzG3bkznHJF55ORoen7mfX
+	yUEW90bb4MSkqUl2YfESz4GGrptw/x78UiCRiVkhQC42eu2xlIxOIYefnrn172O5xbBNaDHS3
+	AbxUQOctDuwS09VDNq0kRTQwv91Z5NVqXwJVKCx2250zMfIElssdywOI2KjKkck2meYP1dmaj
+	LISfEB1a5IWuprR4Yn+AkibfalGcbQMNXhNMsbY4lfrqWQZ6uW/s3GhSxK0TgkyS9KG8Nj+qk
+	Ks7+Rm96PWsWPk1iqbgmKcdvKdIMGQPoEXMeDOFZFOmE9Z11jpPk3Nit6uSOFM/TOSfpK5B23
+	VKV0IiBDX4vXGi47riS6xGu6L1rUoJjnjxDdx25v1o4q4MSXsAS7/B2MbSiSPWlKP5l/dPfNT
+	2dmTEYAqQY1uzruyK5uFA5refWjirv9+C5edczy+7jwe/g7hrvreIXTw7+Cj8Uwf9KIdoQBsW
+	+xrU42SVIj+kBrPmZlHwNhwvZUDfLTVhMFghUIZbnJJp63+vgPTvv5Qb6O8LuNwlpza6yXqrd
+	/akBiFI8Mw5GRREp1Ww7kP5/Yoqgpn3b3hzrVEwrYfElietnu4=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 209.132.183.28
+X-Received-From: 212.227.17.20
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,34 +56,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 31 Jan 2018 16:27:28 -0000
+X-List-Received-Date: Wed, 31 Jan 2018 21:39:11 -0000
 
-This way debuginfo built from the .module will still include this
-information, but the final result won't have the data we don't actually
-need in the modules, either on-disk, loaded at runtime, or in prebuilt
-images.
+Hi,
 
-Signed-off-by: Peter Jones <pjones@redhat.com>
----
- grub-core/genmod.sh.in | 4 ++++
- 1 file changed, 4 insertions(+)
+it comes to me that possibly Michel's grub-mkrescue run was BIOS-only.
+So Michel, take much care to come back in good shape. We have experiments
+to do. :))
 
-diff --git a/grub-core/genmod.sh.in b/grub-core/genmod.sh.in
-index 3de06ee018f..1250589b3f5 100644
---- a/grub-core/genmod.sh.in
-+++ b/grub-core/genmod.sh.in
-@@ -58,6 +58,10 @@ if test x@TARGET_APPLE_LINKER@ != x1; then
- 		-K grub_mod_init -K grub_mod_fini \
- 		-K _grub_mod_init -K _grub_mod_fini \
- 		-R .note.gnu.gold-version -R .note.GNU-stack \
-+		-R .gnu.build.attributes \
-+		-R .rel.gnu.build.attributes \
-+		-R .rela.gnu.build.attributes \
-+		-R .eh_frame -R .rela.eh_frame -R .rel.eh_frame \
- 		-R .note -R .comment -R .ARM.exidx $tmpfile || exit 1
- 	fi
- 	if ! test -z "${TARGET_OBJ2ELF}"; then
--- 
-2.15.0
+-----------------------------------------------------------------------
+
+At least on Debian the boot equipment prepared by grub-mkrescue depends
+on which grub-* Debian packages are installed.
+
+"grub-pc" enables BIOS equipment. In the case of an USB stick, it's the
+MBR x86 boot code which comes into effect. It knows the block address of
+the El Torito boot image. So i assume it loads and executes that binary.
+
+"grub-efi-amd64" causes grub-mkrescue to prepare an EFI System Partition
+with binary /efi/boot/bootx64.efi . 
+
+"grub-efi-ia32" causes an EFI System Partition with binary
+/efi/boot/bootia32.efi .
+
+All three can be combined.
+
+So after a vanilla run with grub-mkrescue, it is essential to inspect
+the partition tables and El Torito boot equipment by
+
+  xorriso -indev output.iso \
+          -report_el_torito plain -report_system_area plain
+
+If no lines like
+  GPT disk GUID      :      04a5adf35d1adb4382bf8300bebe08a1
+  ...
+  GPT start and size :   4  34132  600
+are reported, then the ISO has no EFI System Partition.
+
+In this case a run with grub-mkrescue-sed.sh will not make much sense.
+First one will have to configure GRUB to enable at least one of the EFI
+variants. I dimly remember that the machine was 64 bit, i.e. should run
+bootx64.efi.
+
+
+Have a nice day :)
+
+Thomas
 
 
