@@ -1,39 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1egub4-0002Ag-G6
-	for mharc-grub-devel@gnu.org; Wed, 31 Jan 2018 10:46:50 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38215)
+	id 1egvEO-0006hO-2f
+	for mharc-grub-devel@gnu.org; Wed, 31 Jan 2018 11:27:28 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49136)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1egub1-0002AD-QQ
-	for grub-devel@gnu.org; Wed, 31 Jan 2018 10:46:48 -0500
+	(envelope-from <pjones@redhat.com>) id 1egvEG-0006ao-C6
+	for grub-devel@gnu.org; Wed, 31 Jan 2018 11:27:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1eguav-0001bW-T5
-	for grub-devel@gnu.org; Wed, 31 Jan 2018 10:46:47 -0500
-Received: from boksu.net-space.pl ([185.15.1.105]:56428)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1eguav-0001aT-HX
-	for grub-devel@gnu.org; Wed, 31 Jan 2018 10:46:41 -0500
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1825461AbeAaPqd (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 31 Jan 2018 16:46:33 +0100
-Date: Wed, 31 Jan 2018 16:46:33 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Michel Bouissou <michel@bouissou.net>
-Cc: Thomas Schmitt <scdbackup@gmx.net>, grub-devel@gnu.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: A thread on grub-bug could need attention
-Message-ID: <20180131154633.GA20836@router-fw-old.local.net-space.pl>
-References: <20180130180025.GB11729@router-fw-old.local.net-space.pl>
-	<29547785772298108721@scdbackup.webframe.org>
-	<0036d2c3-10a3-578e-ec23-cb9d0cd5796d@bouissou.net>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0036d2c3-10a3-578e-ec23-cb9d0cd5796d@bouissou.net>
-User-Agent: Mutt/1.3.28i
+	(envelope-from <pjones@redhat.com>) id 1egvEB-00053g-0T
+	for grub-devel@gnu.org; Wed, 31 Jan 2018 11:27:20 -0500
+Received: from mx1.redhat.com ([209.132.183.28]:48086)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <pjones@redhat.com>) id 1egvEA-00053C-PG
+	for grub-devel@gnu.org; Wed, 31 Jan 2018 11:27:14 -0500
+Received: from smtp.corp.redhat.com (int-mx03.intmail.prod.int.phx2.redhat.com
+	[10.5.11.13])
+	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mx1.redhat.com (Postfix) with ESMTPS id 559F2356DD
+	for <grub-devel@gnu.org>; Wed, 31 Jan 2018 16:27:13 +0000 (UTC)
+Received: from trillian.uncooperative.org.com (dhcp-10-20-1-221.bss.redhat.com
+	[10.20.1.221])
+	by smtp.corp.redhat.com (Postfix) with ESMTP id 4C8B960C80;
+	Wed, 31 Jan 2018 16:27:08 +0000 (UTC)
+From: Peter Jones <pjones@redhat.com>
+To: grub-devel@gnu.org
+Subject: [PATCH 1/2] mkimage: avoid copying relocations for sections that
+	won't be copied.
+Date: Wed, 31 Jan 2018 11:26:59 -0500
+Message-Id: <20180131162700.21473-1-pjones@redhat.com>
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.13
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
+	(mx1.redhat.com [10.5.110.30]);
+	Wed, 31 Jan 2018 16:27:13 +0000 (UTC)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 185.15.1.105
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,63 +46,163 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 31 Jan 2018 15:46:49 -0000
+X-List-Received-Date: Wed, 31 Jan 2018 16:27:26 -0000
 
-On Wed, Jan 31, 2018 at 10:38:03AM +0100, Michel Bouissou wrote:
-> Hello,
->
-> Le 30/01/2018 ?? 20:15, Thomas Schmitt a ??crit??:
-> > It also does not work when booting the ISO images which shall install
-> > the systems.
-> > E.g. debian-9.3.0-amd64-netinst.iso :
-> Yes. AFAIR I had tested all the latest (in december) standard
-> installation media for at least :
-> - Manjaro Cinnamon x64 (created either with dd or unetbootin)
-> - Mint Cinnamon x64 (created either with dd or unetbootin)
-> - Ubuntu 17.10
-> - Debian live
-> - Parted Magic (created with dd)
-> (and maybe a few more, see my first mails...)
->
-> - Manjaro Cinnamon after it being "normally" installed on a USB key
-> instead of an HD on another machine - and tested working.
->
-> None of them booted, all showed the same behaviour :
-> - The machine's UEFI BIOS displays the USB Key as ?? Windows bootloader ??
-> (and the true on-HD Windows bootloader bears the same label)
-> - Selecting is causes the screen to go black with a cursor on the top
-> left and nothing else ever happens.
->
-> Now what works :
-> - rEFInd USB key (made with dd)
-> - Knoppix USB key (made with dd from DVD image)
-> - Tails USB key (both made with dd or from the Tails installer)
-> - Manjaro install key created with unetbootin THEN manually doctored to
-> remove grub and install syslinux instead.
->
-> - Plus the grub test keys you asked me to create and test in your
-> previous mails.
->
-> Interestingly, for "working" keys, the machines UEFI?? displays the USB
-> key brand / model instead of ?? Windows bootloader ??
+Some versions of gcc include a plugin called "annobin", and in some
+build systems this is enabled by default.  This plugin creates special
+ELF note sections to track which ABI-breaking features are used by a
+binary, as well as a series of relocations to annotate where.
 
-Could you check partitioning type used on each of above mentioned devices?
-Is it MBR or GPT? Please remember that GPT have to be always protected by
-something called "protective MBR". So, you will see MBR everywhere but in
-case of GPT it should contain one entry with 0xee (GPT) type.
+If grub is compiled with this feature, then when grub-mkimage translates
+the binary to another file format which does not strongly associate
+relocation data with sections (i.e. when platform is *-efi), these
+relocations appear to be against the .text section rather than the
+original note section.  When the binary is loaded by the PE runtime
+loader, hilarity ensues.
 
-> Even more interesting, keys that do NOT work do not work either when
-> chained to from rEFInd (inserting both keys, booting on rEFInd then
-> chaining to the other key), with the same symptoms - where keys that
-> work, also work when performing the same test.
->
-> As I side note I'm currently packing for a trip to India and will be
-> unable to perform any further tests from next week to the end of
-> february (and will have very little time left for doing so before leaving)
->
-> Have a nice day :)
+This issue is not necessarily limited to the annobin, but could arise
+any time there are relocations in sections that are not represented in
+grub-mkimage's output.
 
-Have a nice vacation! Drop us a line when you are back.
+This patch seeks to avoid this issue by only including relocations that
+refer to sections which will be included in the final binary.
 
-Daniel
+As an aside, this should also obviate the need to avoid -funwind-tables,
+-fasynchronous-unwind-tables, and any sections similar to .eh_frame in
+the future.  I've tested it on x86-64-efi with the following gcc command
+line options (as recorded by -grecord-gcc-flags), but I still need to
+test the result on some other platforms that have been problematic in
+the past (especially ARM Aarch64) before I feel comfortable making
+changes to the configure.ac bits:
+
+GNU C11 7.2.1 20180116 (Red Hat 7.2.1-7) -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow -msoft-float -mno-stack-arg-probe -mcmodel=large -mno-red-zone -m64 -mtune=generic -march=x86-64 -g3 -Os -freg-struct-return -fno-stack-protector -ffreestanding -funwind-tables -fasynchronous-unwind-tables -fno-strict-aliasing -fstack-clash-protection -fno-ident -fplugin=annobin
+
+Signed-off-by: Peter Jones <pjones@redhat.com>
+---
+ util/grub-mkimagexx.c | 81 ++++++++++++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 73 insertions(+), 8 deletions(-)
+
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+index a2bb05439f0..b016b061c8c 100644
+--- a/util/grub-mkimagexx.c
++++ b/util/grub-mkimagexx.c
+@@ -708,6 +708,13 @@ arm_get_trampoline_size (Elf_Ehdr *e,
+ }
+ #endif
+ 
++static int
++SUFFIX (is_kept_section) (Elf_Shdr *s, const struct grub_install_image_target_desc *image_target);
++static int
++SUFFIX (is_kept_reloc_section) (Elf_Shdr *s, const struct grub_install_image_target_desc *image_target,
++				Elf_Shdr *sections, Elf_Half section_entsize, Elf_Half num_sections,
++				const char *strtab);
++
+ /* Deal with relocation information. This function relocates addresses
+    within the virtual address space starting from 0. So only relative
+    addresses can be fully resolved. Absolute addresses must be relocated
+@@ -747,6 +754,14 @@ SUFFIX (relocate_addresses) (Elf_Ehdr *e, Elf_Shdr *sections,
+ 	Elf_Shdr *target_section;
+ 	Elf_Word j;
+ 
++	if (!SUFFIX (is_kept_section) (s, image_target) &&
++	    !SUFFIX (is_kept_reloc_section) (s, image_target, sections, section_entsize, num_sections, strtab))
++	  {
++	    grub_util_info ("not translating relocations for omitted section %s",
++			strtab + grub_le_to_cpu32 (s->sh_name));
++	    continue;
++	  }
++
+ 	symtab_section = (Elf_Shdr *) ((char *) sections
+ 					 + (grub_target_to_host32 (s->sh_link)
+ 					    * section_entsize));
+@@ -1656,6 +1671,13 @@ make_reloc_section (Elf_Ehdr *e, struct grub_mkimage_layout *layout,
+ 	Elf_Addr section_address;
+ 	Elf_Word j;
+ 
++	if (!SUFFIX (is_kept_reloc_section) (s, image_target, sections, section_entsize, num_sections, strtab))
++	  {
++	    grub_util_info ("not translating the skipped relocation section %s",
++			    strtab + grub_le_to_cpu32 (s->sh_name));
++	    continue;
++	  }
++
+ 	grub_util_info ("translating the relocation section %s",
+ 			strtab + grub_le_to_cpu32 (s->sh_name));
+ 
+@@ -1731,6 +1753,56 @@ SUFFIX (is_bss_section) (Elf_Shdr *s, const struct grub_install_image_target_des
+ 	  == SHF_ALLOC) && (grub_target_to_host32 (s->sh_type) == SHT_NOBITS);
+ }
+ 
++/* Determine if a section is going to be in the final output */
++static int
++SUFFIX (is_kept_section) (Elf_Shdr *s, const struct grub_install_image_target_desc *image_target)
++{
++  /* We keep .text and .data */
++  if (SUFFIX (is_text_section) (s, image_target)
++      || SUFFIX (is_data_section) (s, image_target))
++    return 1;
++
++  /* And we keep .bss if we're producing PE binaries  or the target doesn't
++   * have a relocating loader.  Platforms other than EFI and U-boot shouldn't
++   * have .bss in their binaries as we build with -Wl,-Ttext.
++   */
++  if (SUFFIX (is_bss_section) (s, image_target)
++      && (image_target->id == IMAGE_EFI || !is_relocatable (image_target)))
++    return 1;
++
++  /* Otherwise this is not a section we're keeping in the final output. */
++  return 0;
++}
++
++static int
++SUFFIX (is_kept_reloc_section) (Elf_Shdr *s, const struct grub_install_image_target_desc *image_target,
++				Elf_Shdr *sections, Elf_Half section_entsize, Elf_Half num_sections,
++				const char *strtab)
++{
++  int i;
++  int r = 0;
++  const char *name = strtab + grub_host_to_target32 (s->sh_name);
++
++  if (!strncmp (name, ".rela.", 6))
++    name += 5;
++  else if (!strncmp (name, ".rel.", 5))
++    name += 4;
++  else
++    return 1;
++
++  for (i = 0, s = sections; i < num_sections;
++       i++, s = (Elf_Shdr *) ((char *) s + section_entsize))
++    {
++      const char *sname = strtab + grub_host_to_target32 (s->sh_name);
++      if (strcmp (sname, name))
++	continue;
++
++      return SUFFIX (is_kept_section) (s, image_target);
++    }
++
++  return r;
++}
++
+ /* Return if the ELF header is valid.  */
+ static int
+ SUFFIX (check_elf_header) (Elf_Ehdr *e, size_t size, const struct grub_install_image_target_desc *image_target)
+@@ -2087,14 +2159,7 @@ SUFFIX (grub_mkimage_load_image) (const char *kernel_path,
+   for (i = 0, s = sections;
+        i < num_sections;
+        i++, s = (Elf_Shdr *) ((char *) s + section_entsize))
+-    if (SUFFIX (is_data_section) (s, image_target)
+-	/* Explicitly initialize BSS
+-	   when producing PE32 to avoid a bug in EFI implementations.
+-	   Platforms other than EFI and U-boot shouldn't have .bss in
+-	   their binaries as we build with -Wl,-Ttext.
+-	*/
+-	|| (SUFFIX (is_bss_section) (s, image_target) && (image_target->id == IMAGE_EFI || !is_relocatable (image_target)))
+-	|| SUFFIX (is_text_section) (s, image_target))
++    if (SUFFIX (is_kept_section) (s, image_target))
+       {
+ 	if (grub_target_to_host32 (s->sh_type) == SHT_NOBITS)
+ 	  memset (out_img + section_addresses[i], 0,
+-- 
+2.15.0
+
 
