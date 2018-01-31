@@ -1,50 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eh063-00021g-QW
-	for mharc-grub-devel@gnu.org; Wed, 31 Jan 2018 16:39:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51648)
+	id 1eh0Ft-0005JZ-Gv
+	for mharc-grub-devel@gnu.org; Wed, 31 Jan 2018 16:49:21 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53645)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1eh062-00021S-3v
-	for grub-devel@gnu.org; Wed, 31 Jan 2018 16:39:11 -0500
+	(envelope-from <steve@einval.com>) id 1eh0Fq-0005Ib-Fp
+	for grub-devel@gnu.org; Wed, 31 Jan 2018 16:49:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1eh05x-00068I-7c
-	for grub-devel@gnu.org; Wed, 31 Jan 2018 16:39:10 -0500
-Received: from mout.gmx.net ([212.227.17.20]:63505)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1eh05w-00067o-Ty
-	for grub-devel@gnu.org; Wed, 31 Jan 2018 16:39:05 -0500
-Received: from scdbackup.webframe.org ([79.222.38.208]) by mail.gmx.com
-	(mrgmx103 [212.227.17.168]) with ESMTPSA (Nemesis) id
-	0MarAM-1eR7uB3sIk-00KPf6; Wed, 31 Jan 2018 22:39:02 +0100
-Date: Wed, 31 Jan 2018 22:37:59 +0100
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: A thread on grub-bug could need attention
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Cc: michel@bouissou.net
-References: <1655785697419791611@scdbackup.webframe.org>
-In-Reply-To: <1655785697419791611@scdbackup.webframe.org>
-Message-Id: <30153785849355277707@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:GpgHUziFyXr1LmOi8Iu1XsvpJu3+8bWojHQQcoWS/VZpf0Vnu86
-	PUihsAHOF3UMM5xBEQsv7/Knwouv+LcezzGs3hPNvGXv4GdYWOiMMiImhRbBoc0sNK/F5Tj
-	UWWD3WYa5LXlgVAef4VW11UiLCEsDhmxj2TyTJhH+6TOurWT+ip2XCfXvPEFT2Fn/jWC0cv
-	/1RPmsu/FVNwDE/jv3lTA==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:GWmDfwxMhkk=:kiO/x/3a2qG5KOrwWkwhcq
-	IGzjRMjONYjOOcTwrBrum4v5PPrxZF8GcCAzl5yY8KzE/tHUsRjaGiIozbA3wQjPwSjiPudYQ
-	/I4CLPOgjHsMRwDZ2myY5nN3GkAddhiuKeOb7FzQ9W+0Rk0qSnVIwLTmOp+yxehi1W69Z3Kix
-	B5QEbpZYBt/VgTj3eu2GAOZ6M4766sD7wPwaPhI6TdFj33lhP3nmLbGIBFqnkFVqQi2ngqZyQ
-	zcMXcCl+bxt3el+45C2Y+GkJ6r/5h8hnbuuEg5wBRNnhFM+EJC0NzG3bkznHJF55ORoen7mfX
-	yUEW90bb4MSkqUl2YfESz4GGrptw/x78UiCRiVkhQC42eu2xlIxOIYefnrn172O5xbBNaDHS3
-	AbxUQOctDuwS09VDNq0kRTQwv91Z5NVqXwJVKCx2250zMfIElssdywOI2KjKkck2meYP1dmaj
-	LISfEB1a5IWuprR4Yn+AkibfalGcbQMNXhNMsbY4lfrqWQZ6uW/s3GhSxK0TgkyS9KG8Nj+qk
-	Ks7+Rm96PWsWPk1iqbgmKcdvKdIMGQPoEXMeDOFZFOmE9Z11jpPk3Nit6uSOFM/TOSfpK5B23
-	VKV0IiBDX4vXGi47riS6xGu6L1rUoJjnjxDdx25v1o4q4MSXsAS7/B2MbSiSPWlKP5l/dPfNT
-	2dmTEYAqQY1uzruyK5uFA5refWjirv9+C5edczy+7jwe/g7hrvreIXTw7+Cj8Uwf9KIdoQBsW
-	+xrU42SVIj+kBrPmZlHwNhwvZUDfLTVhMFghUIZbnJJp63+vgPTvv5Qb6O8LuNwlpza6yXqrd
-	/akBiFI8Mw5GRREp1Ww7kP5/Yoqgpn3b3hzrVEwrYfElietnu4=
+	(envelope-from <steve@einval.com>) id 1eh0Fl-0002YS-CP
+	for grub-devel@gnu.org; Wed, 31 Jan 2018 16:49:18 -0500
+Received: from cheddar.halon.org.uk ([93.93.131.118]:47170)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <steve@einval.com>) id 1eh0Fl-0002Wd-4N
+	for grub-devel@gnu.org; Wed, 31 Jan 2018 16:49:13 -0500
+Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
+	(envelope-from <steve@einval.com>)
+	id 1eh0Fi-0002nm-GB; Wed, 31 Jan 2018 21:49:10 +0000
+Received: from steve by tack.mossbank.org.uk with local (Exim 4.89)
+	(envelope-from <steve@einval.com>)
+	id 1eh0FD-000554-NI; Wed, 31 Jan 2018 21:48:39 +0000
+Date: Wed, 31 Jan 2018 21:48:39 +0000
+From: Steve McIntyre <steve@einval.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] Make grub-install check for errors from efibootmgr
+Message-ID: <20180131214830.ybmfmummnrb7ovm5@tack.einval.com>
+References: <20180129181626.eaprvd3pfbevjwvq@tack.einval.com>
+	<20180129185423.29681-1-steve@einval.com>
+	<20180130174405.GA11729@router-fw-old.local.net-space.pl>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20180130174405.GA11729@router-fw-old.local.net-space.pl>
+X-attached: none
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 212.227.17.20
+X-Received-From: 93.93.131.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,51 +47,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 31 Jan 2018 21:39:11 -0000
+X-List-Received-Date: Wed, 31 Jan 2018 21:49:19 -0000
 
-Hi,
+On Tue, Jan 30, 2018 at 06:44:05PM +0100, Daniel Kiper wrote:
+>On Mon, Jan 29, 2018 at 06:54:23PM +0000, Steve McIntyre wrote:
+>>
+>> diff --git a/grub-core/osdep/unix/platform.c b/grub-core/osdep/unix/platform.c
+>> index a3fcfcaca..b3a617e44 100644
+>> --- a/grub-core/osdep/unix/platform.c
+>> +++ b/grub-core/osdep/unix/platform.c
+>> @@ -78,19 +78,20 @@ get_ofpathname (const char *dev)
+>>  		   dev);
+>>  }
+>>
+>> -static void
+>> +static int
+>>  grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
+>>  {
+>>    int fd;
+>>    pid_t pid = grub_util_exec_pipe ((const char * []){ "efibootmgr", NULL }, &fd);
+>>    char *line = NULL;
+>>    size_t len = 0;
+>> +  int ret;
+>>
+>>    if (!pid)
+>>      {
+>>        grub_util_warn (_("Unable to open stream from %s: %s"),
+>>  		      "efibootmgr", strerror (errno));
+>> -      return;
+>> +      return errno;
+>>      }
+>>
+>>    FILE *fp = fdopen (fd, "r");
+>> @@ -98,14 +99,13 @@ grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
+>>      {
+>>        grub_util_warn (_("Unable to open stream from %s: %s"),
+>>  		      "efibootmgr", strerror (errno));
+>> -      return;
+>> +      return errno;
+>>      }
+>>
+>>    line = xmalloc (80);
+>>    len = 80;
+>>    while (1)
+>>      {
+>> -      int ret;
+>
+>Oh, no, please do not do that here. If my first proposal conflicts with
+>existing variables use second one. If second is bad please choose third.
+>The rest of the patch LGTM.
 
-it comes to me that possibly Michel's grub-mkrescue run was BIOS-only.
-So Michel, take much care to come back in good shape. We have experiments
-to do. :))
+OK, no problem. New version on its way in a sec.
 
------------------------------------------------------------------------
-
-At least on Debian the boot equipment prepared by grub-mkrescue depends
-on which grub-* Debian packages are installed.
-
-"grub-pc" enables BIOS equipment. In the case of an USB stick, it's the
-MBR x86 boot code which comes into effect. It knows the block address of
-the El Torito boot image. So i assume it loads and executes that binary.
-
-"grub-efi-amd64" causes grub-mkrescue to prepare an EFI System Partition
-with binary /efi/boot/bootx64.efi . 
-
-"grub-efi-ia32" causes an EFI System Partition with binary
-/efi/boot/bootia32.efi .
-
-All three can be combined.
-
-So after a vanilla run with grub-mkrescue, it is essential to inspect
-the partition tables and El Torito boot equipment by
-
-  xorriso -indev output.iso \
-          -report_el_torito plain -report_system_area plain
-
-If no lines like
-  GPT disk GUID      :      04a5adf35d1adb4382bf8300bebe08a1
-  ...
-  GPT start and size :   4  34132  600
-are reported, then the ISO has no EFI System Partition.
-
-In this case a run with grub-mkrescue-sed.sh will not make much sense.
-First one will have to configure GRUB to enable at least one of the EFI
-variants. I dimly remember that the machine was 64 bit, i.e. should run
-bootx64.efi.
-
-
-Have a nice day :)
-
-Thomas
+-- 
+Steve McIntyre, Cambridge, UK.                                steve@einval.com
+You raise the blade, you make the change... You re-arrange me 'til I'm sane...
 
 
