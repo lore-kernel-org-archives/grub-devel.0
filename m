@@ -1,56 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ehJS1-0003nl-UM
-	for mharc-grub-devel@gnu.org; Thu, 01 Feb 2018 13:19:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55385)
+	id 1ehJS6-0003pK-3f
+	for mharc-grub-devel@gnu.org; Thu, 01 Feb 2018 13:19:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55386)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ehJRz-0003mB-KJ
+	(envelope-from <leif.lindholm@linaro.org>) id 1ehJRz-0003mD-KN
 	for grub-devel@gnu.org; Thu, 01 Feb 2018 13:19:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ehJRu-00037o-LD
+	(envelope-from <leif.lindholm@linaro.org>) id 1ehJRw-0003Af-1R
 	for grub-devel@gnu.org; Thu, 01 Feb 2018 13:19:07 -0500
-Received: from mail-wm0-x241.google.com ([2a00:1450:400c:c09::241]:51862)
+Received: from mail-wr0-x244.google.com ([2a00:1450:400c:c0c::244]:42982)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1ehJRu-00034l-Da
-	for grub-devel@gnu.org; Thu, 01 Feb 2018 13:19:02 -0500
-Received: by mail-wm0-x241.google.com with SMTP id r71so7807377wmd.1
-	for <grub-devel@gnu.org>; Thu, 01 Feb 2018 10:19:01 -0800 (PST)
+	id 1ehJRv-000390-Qi
+	for grub-devel@gnu.org; Thu, 01 Feb 2018 13:19:03 -0500
+Received: by mail-wr0-x244.google.com with SMTP id 41so18625213wrc.9
+	for <grub-devel@gnu.org>; Thu, 01 Feb 2018 10:19:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id;
-	bh=RnhG+4ZYlkQifV9aPamrksPyR7XI7LPU6cgINNmgwCA=;
-	b=P4QCKzDocJBeboQFIHp8oDfH4EHhEi+nArhZAstKDlCRJRRtSAbBeDIPVPLbwKQPKg
-	rOFh/G/KS4rgSV6NkqkSYxxhDI5anDEt39iAT3O++Zq8opnMliC72r1j7X960eXV2SHd
-	M8pnP5gN4NMFlC7iGZUf9ky2IqJVCqWNQMBgU=
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=c+P6XR6FHtjjXn8KX6k3ISFOn8qGbbo1e+rGs2MR4ig=;
+	b=VV7uyUQfXEZybAuLWCe8FAkWOvJ87NSs/YWGlSVXKJLxeuBERKk7ldBhP1RVhwZxfz
+	mWT2PBNKQRhMGjtsycvENIeXYs77pXYaIO2hBXyrsa2ymhnene9+1iu1DdPfXmOw9nMb
+	oVeSNy83UXcaw0pwJpaxRgTZx8XkN+Sfoufx4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=RnhG+4ZYlkQifV9aPamrksPyR7XI7LPU6cgINNmgwCA=;
-	b=NC4MeYacZqBahm1yb8Pl/6xkr9x7iiqUYA4T2cv+Dt24tQ3lkNwzGtwKUN8naFiqS2
-	p1kxD/6Ss7rxH5tiKxOYa83KzVZrdExZugaHSFwiovNi60EAqAupBC4iYzPzRxxpEc1t
-	2JrZ++19Gk0S6uVuzoqdg0w61ebuXcvESokd5wWnYOexGYwSnKUtfe+K/oKAdEgQukWN
-	W7PDivruaWNc9OPzKNdTRGy1boDyqn8KB4v9psHG/jkcNptJJgczgBc+JR4+0D37IyL2
-	A13tOybaD+TD0tXW3kx+MPZ/Mwl+yMdzcU6mG+9QaeKJxmlV3hX+SBksRyxphEqML60s
-	T+Qg==
-X-Gm-Message-State: AKwxytePmdey36OX1Nfj2BInDnYfsCV5UkHUBjE1MJtQKg6NmnUFX1W3
-	3/VXFgaVbfq0cyRIyMfPPd0uJ5+Ei/Q=
-X-Google-Smtp-Source: AH8x226aElW1Km8CxiQEHTGQKGNahurdzDxQ7KOK8dL2U+CStA3+sEGKYOVwYLWp5+Wa/x2Qh+A8RA==
-X-Received: by 10.28.211.130 with SMTP id k124mr19291834wmg.62.1517509140447; 
-	Thu, 01 Feb 2018 10:19:00 -0800 (PST)
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=c+P6XR6FHtjjXn8KX6k3ISFOn8qGbbo1e+rGs2MR4ig=;
+	b=s5UoQwDsXgAiIw8DAM+rj67J+uEcYq3uAi4qYbv5E3Gd70zw05z6s4+NIEe/o4JSu2
+	FFrBQFxue91iW2d+J2nc7De2r58KVS027Ez14nLg10JzCQOHf+cRu4xMt+UIbiJUh/VE
+	v84dZvS8tZUkm4hUNTOTfiiF0yyj5nyom/yyJbp34G6BmW/i7atC4BRVz2mq/H5kshal
+	/h00HfHUe6nfh1Xq/nJFtT7RuicETVmwVN2jFku+FGboTqXzFjMr3RUPhRIYsr1KbPiq
+	yy7/L96jp7bSACact+lnVxSG/g4XCa6XSqIap4dHKFLKruh8VJQz4v5k9vHDX2QjoplN
+	k1aw==
+X-Gm-Message-State: AKwxytcGuN7VpHcU3qUxa9XS0G2lBmoziznoAbsOz/xWc5O6gbmfIt1w
+	yCeZ36nXKysJ4pCILLvgGQBG9G3Jtrw=
+X-Google-Smtp-Source: AH8x226JsAak4LLaW82Nm3C2RPycOudKfKFRphVkDzktGchOFC0nmE0hS0eUvj0Ah2CNs4v8RNYgHA==
+X-Received: by 10.223.163.195 with SMTP id m3mr11395299wrb.90.1517509142567;
+	Thu, 01 Feb 2018 10:19:02 -0800 (PST)
 Received: from vanye.hemma.eciton.net
 	(cpc92316-cmbg19-2-0-cust118.5-4.cable.virginm.net. [82.12.0.119])
-	by smtp.gmail.com with ESMTPSA id b11sm163911wrf.23.2018.02.01.10.18.59
+	by smtp.gmail.com with ESMTPSA id b11sm163911wrf.23.2018.02.01.10.19.00
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 01 Feb 2018 10:18:59 -0800 (PST)
+	Thu, 01 Feb 2018 10:19:00 -0800 (PST)
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH 00/10] various cleanup
-Date: Thu,  1 Feb 2018 18:18:48 +0000
-Message-Id: <20180201181858.1472-1-leif.lindholm@linaro.org>
+Subject: [PATCH 01/10] arm64/efi: move EFI_PAGE definitions to efi/memory.h
+Date: Thu,  1 Feb 2018 18:18:49 +0000
+Message-Id: <20180201181858.1472-2-leif.lindholm@linaro.org>
 X-Mailer: git-send-email 2.11.0
+In-Reply-To: <20180201181858.1472-1-leif.lindholm@linaro.org>
+References: <20180201181858.1472-1-leif.lindholm@linaro.org>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::241
+X-Received-From: 2a00:1450:400c:c0c::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -62,49 +65,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Feb 2018 18:19:08 -0000
+X-List-Received-Date: Thu, 01 Feb 2018 18:19:09 -0000
 
-So, sorry I dropped the ball on this last year.
+The EFI page definitions and macros are generic and should not be confined
+to arm64 headers - so move to efi/memory.h.
+Also add EFI_PAGE_SIZE macro.
 
-This series contains what I would hope to be non-contentious
-cleanup in preparation for the functional changes (/fixes) for
-the arm64 linux loader and its reuse in the arm-efi port.
+Update loader sources to reflect new header location.
 
-   1/10 Simply moves the EFI_PAGE definition to <grub/efi/memory.h>.
- 2-7/10 Cleans up and aligns the macro and struct naming for 
-        <grub/cpu/linux.h>.
-   8/10 Makes it possible to include <grub/arm/linux.h> in a non-native
-        command or utility.
-9-10/10 Switches to use the arm/arm64 kernel header structs in the
-        "file" command".
+Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
+---
+ grub-core/loader/arm64/linux.c    | 1 +
+ grub-core/loader/arm64/xen_boot.c | 1 +
+ grub-core/loader/efi/fdt.c        | 1 +
+ include/grub/efi/fdtload.h        | 3 ---
+ include/grub/efi/memory.h         | 7 +++++++
+ 5 files changed, 10 insertions(+), 3 deletions(-)
 
-Leif Lindholm (10):
-  arm64/efi: move EFI_PAGE definitions to efi/memory.h
-  Make arch-specific linux.h include guards architecture unique
-  make GRUB_LINUX_MAGIC_SIGNATURE architecture-specific
-  i386: make struct linux_kernel_header architecture specific
-  arm64: align linux kernel header struct naming with i386
-  arm64: align linux kernel magic macro naming with i386
-  arm: switch linux loader to linux_arm_kernel_header struct
-  arm: make linux.h safe to include for non-native builds
-  commands/file: use definitions from arm/linux.h
-  commands/file: use definitions from arm64/linux.h
-
- grub-core/commands/file.c         | 31 +++++++++++++++----------------
- grub-core/loader/arm/linux.c      | 11 +++++------
- grub-core/loader/arm64/linux.c    |  7 ++++---
- grub-core/loader/arm64/xen_boot.c |  5 +++--
- grub-core/loader/efi/fdt.c        |  1 +
- grub-core/loader/i386/linux.c     |  4 ++--
- grub-core/loader/i386/pc/linux.c  | 12 ++++++------
- grub-core/loader/i386/xen_file.c  |  4 ++--
- include/grub/arm/linux.h          | 25 +++++++++++++++++--------
- include/grub/arm64/linux.h        | 13 ++++++-------
- include/grub/efi/fdtload.h        |  3 ---
- include/grub/efi/memory.h         |  7 +++++++
- include/grub/i386/linux.h         | 10 +++++-----
- 13 files changed, 73 insertions(+), 60 deletions(-)
-
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+index 746edd104..ca01a2349 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/arm64/linux.c
+@@ -28,6 +28,7 @@
+ #include <grub/cpu/linux.h>
+ #include <grub/efi/efi.h>
+ #include <grub/efi/fdtload.h>
++#include <grub/efi/memory.h>
+ #include <grub/efi/pe32.h>
+ #include <grub/i18n.h>
+ #include <grub/lib/cmdline.h>
+diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
+index 6780b1f0c..0a40e16be 100644
+--- a/grub-core/loader/arm64/xen_boot.c
++++ b/grub-core/loader/arm64/xen_boot.c
+@@ -30,6 +30,7 @@
+ #include <grub/cpu/linux.h>
+ #include <grub/efi/efi.h>
+ #include <grub/efi/fdtload.h>
++#include <grub/efi/memory.h>
+ #include <grub/efi/pe32.h>	/* required by struct xen_hypervisor_header */
+ #include <grub/i18n.h>
+ #include <grub/lib/cmdline.h>
+diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
+index 17212c38d..c0c6800f7 100644
+--- a/grub-core/loader/efi/fdt.c
++++ b/grub-core/loader/efi/fdt.c
+@@ -24,6 +24,7 @@
+ #include <grub/file.h>
+ #include <grub/efi/efi.h>
+ #include <grub/efi/fdtload.h>
++#include <grub/efi/memory.h>
+ 
+ static void *loaded_fdt;
+ static void *fdt;
+diff --git a/include/grub/efi/fdtload.h b/include/grub/efi/fdtload.h
+index 7b9ddba91..713c9424d 100644
+--- a/include/grub/efi/fdtload.h
++++ b/include/grub/efi/fdtload.h
+@@ -29,7 +29,4 @@ grub_fdt_unload (void);
+ grub_err_t
+ grub_fdt_install (void);
+ 
+-#define GRUB_EFI_PAGE_SHIFT	12
+-#define GRUB_EFI_BYTES_TO_PAGES(bytes)   (((bytes) + 0xfff) >> GRUB_EFI_PAGE_SHIFT)
+-
+ #endif
+diff --git a/include/grub/efi/memory.h b/include/grub/efi/memory.h
+index 20526b146..08fe62277 100644
+--- a/include/grub/efi/memory.h
++++ b/include/grub/efi/memory.h
+@@ -22,6 +22,13 @@
+ #include <grub/err.h>
+ #include <grub/types.h>
+ 
++/* The term "page" in UEFI refers only to a 4 KiB-aligned 4 KiB size region of
++   memory. It is not concerned with underlying translation management concepts,
++   but only used as the granule for memory allocations. */
++#define GRUB_EFI_PAGE_SHIFT             12
++#define GRUB_EFI_PAGE_SIZE              (1 << GRUB_EFI_PAGE_SHIFT)
++#define GRUB_EFI_BYTES_TO_PAGES(bytes)  (((bytes) + 0xfff) >> GRUB_EFI_PAGE_SHIFT)
++
+ #define GRUB_MMAP_REGISTER_BY_FIRMWARE  1
+ 
+ grub_err_t grub_machine_mmap_register (grub_uint64_t start, grub_uint64_t size,
 -- 
 2.11.0
 
