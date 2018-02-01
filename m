@@ -1,37 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ehGDe-0000Nf-Qi
-	for mharc-grub-devel@gnu.org; Thu, 01 Feb 2018 09:52:06 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54346)
+	id 1ehJS1-0003nl-UM
+	for mharc-grub-devel@gnu.org; Thu, 01 Feb 2018 13:19:09 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55385)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pushbx@38.de>) id 1ehGDb-0000Kw-SD
-	for grub-devel@gnu.org; Thu, 01 Feb 2018 09:52:05 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1ehJRz-0003mB-KJ
+	for grub-devel@gnu.org; Thu, 01 Feb 2018 13:19:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pushbx@38.de>) id 1ehGDY-0008KQ-PK
-	for grub-devel@gnu.org; Thu, 01 Feb 2018 09:52:03 -0500
-Received: from mail.38.de ([81.209.249.38]:50974)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pushbx@38.de>) id 1ehGDY-0008JK-Ag
-	for grub-devel@gnu.org; Thu, 01 Feb 2018 09:52:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=38.de;
-	s=mail; 
-	h=Content-Transfer-Encoding:Content-Type:MIME-Version:Date:Message-ID:Subject:From:To;
-	bh=GXxIPQaGKByKbEsZX2vgiBahtv4xYB+MzZZv0TAlJzk=; 
-	b=MN8K4/wAcv4L10yeOA3tsE1zzznRo4hvUUyE6/qNn4/E0HCiSjEtQfGDGGrI31G67puh5ZPZlBHLvCVpTKTHWmoVvW+dciU5TwWutFOSvmTVVsoKIozLUBQVylRTXsBQR71wvaBRUXDcuh0nAUgD6e1qnL7LCeJpkxsX2Iv+N7g=;
-Received: from x59cc9908.dyn.telefonica.de ([89.204.153.8] helo=[192.168.1.2])
-	by mail.38.de with esmtpsa (TLSv1:DHE-RSA-AES128-SHA:128)
-	(Exim 4.80.1) (envelope-from <pushbx@38.de>) id 1ehGDV-0002J6-9G
-	for grub-devel@gnu.org; Thu, 01 Feb 2018 15:51:57 +0100
+	(envelope-from <leif.lindholm@linaro.org>) id 1ehJRu-00037o-LD
+	for grub-devel@gnu.org; Thu, 01 Feb 2018 13:19:07 -0500
+Received: from mail-wm0-x241.google.com ([2a00:1450:400c:c09::241]:51862)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1ehJRu-00034l-Da
+	for grub-devel@gnu.org; Thu, 01 Feb 2018 13:19:02 -0500
+Received: by mail-wm0-x241.google.com with SMTP id r71so7807377wmd.1
+	for <grub-devel@gnu.org>; Thu, 01 Feb 2018 10:19:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=from:to:cc:subject:date:message-id;
+	bh=RnhG+4ZYlkQifV9aPamrksPyR7XI7LPU6cgINNmgwCA=;
+	b=P4QCKzDocJBeboQFIHp8oDfH4EHhEi+nArhZAstKDlCRJRRtSAbBeDIPVPLbwKQPKg
+	rOFh/G/KS4rgSV6NkqkSYxxhDI5anDEt39iAT3O++Zq8opnMliC72r1j7X960eXV2SHd
+	M8pnP5gN4NMFlC7iGZUf9ky2IqJVCqWNQMBgU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:from:to:cc:subject:date:message-id;
+	bh=RnhG+4ZYlkQifV9aPamrksPyR7XI7LPU6cgINNmgwCA=;
+	b=NC4MeYacZqBahm1yb8Pl/6xkr9x7iiqUYA4T2cv+Dt24tQ3lkNwzGtwKUN8naFiqS2
+	p1kxD/6Ss7rxH5tiKxOYa83KzVZrdExZugaHSFwiovNi60EAqAupBC4iYzPzRxxpEc1t
+	2JrZ++19Gk0S6uVuzoqdg0w61ebuXcvESokd5wWnYOexGYwSnKUtfe+K/oKAdEgQukWN
+	W7PDivruaWNc9OPzKNdTRGy1boDyqn8KB4v9psHG/jkcNptJJgczgBc+JR4+0D37IyL2
+	A13tOybaD+TD0tXW3kx+MPZ/Mwl+yMdzcU6mG+9QaeKJxmlV3hX+SBksRyxphEqML60s
+	T+Qg==
+X-Gm-Message-State: AKwxytePmdey36OX1Nfj2BInDnYfsCV5UkHUBjE1MJtQKg6NmnUFX1W3
+	3/VXFgaVbfq0cyRIyMfPPd0uJ5+Ei/Q=
+X-Google-Smtp-Source: AH8x226aElW1Km8CxiQEHTGQKGNahurdzDxQ7KOK8dL2U+CStA3+sEGKYOVwYLWp5+Wa/x2Qh+A8RA==
+X-Received: by 10.28.211.130 with SMTP id k124mr19291834wmg.62.1517509140447; 
+	Thu, 01 Feb 2018 10:19:00 -0800 (PST)
+Received: from vanye.hemma.eciton.net
+	(cpc92316-cmbg19-2-0-cust118.5-4.cable.virginm.net. [82.12.0.119])
+	by smtp.gmail.com with ESMTPSA id b11sm163911wrf.23.2018.02.01.10.18.59
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 01 Feb 2018 10:18:59 -0800 (PST)
+From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
-From: "C. Masloch" <pushbx@38.de>
-Subject: [PATCH] chainloader: patch in BPB's sectors_per_track and num_heads
-Message-ID: <6708981a-8de3-8b88-d3e9-e75f75f5849e@38.de>
-Date: Thu, 1 Feb 2018 15:51:55 +0100
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-GB
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x [fuzzy]
-X-Received-From: 81.209.249.38
+Cc: Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH 00/10] various cleanup
+Date: Thu,  1 Feb 2018 18:18:48 +0000
+Message-Id: <20180201181858.1472-1-leif.lindholm@linaro.org>
+X-Mailer: git-send-email 2.11.0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c09::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,80 +62,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Feb 2018 14:52:05 -0000
+X-List-Received-Date: Thu, 01 Feb 2018 18:19:08 -0000
 
+So, sorry I dropped the ball on this last year.
 
-These fields must reflect the ROM-BIOS's geometry for CHS-based
-loaders to correctly load their next stage. Most loaders do not
-query the ROM-BIOS (Int13.08), relying on the BPB fields to hold
-the correct values already.
+This series contains what I would hope to be non-contentious
+cleanup in preparation for the functional changes (/fixes) for
+the arm64 linux loader and its reuse in the arm-efi port.
 
-Tested with lDebug booted in qemu via grub2's
-FreeDOS direct loading support, refer to
-https://bitbucket.org/ecm/ldosboot + https://bitbucket.org/ecm/ldebug
-(For this test, lDebug's iniload.asm must be assembled with
--D_QUERY_GEOMETRY=0 to leave the BPB values provided by grub.)
+   1/10 Simply moves the EFI_PAGE definition to <grub/efi/memory.h>.
+ 2-7/10 Cleans up and aligns the macro and struct naming for 
+        <grub/cpu/linux.h>.
+   8/10 Makes it possible to include <grub/arm/linux.h> in a non-native
+        command or utility.
+9-10/10 Switches to use the arm/arm64 kernel header structs in the
+        "file" command".
 
-Signed-off-by: C. Masloch <pushbx@38.de>
----
- grub-core/loader/i386/pc/chainloader.c | 20 ++++++++++++++++++--
- 1 file changed, 18 insertions(+), 2 deletions(-)
+Leif Lindholm (10):
+  arm64/efi: move EFI_PAGE definitions to efi/memory.h
+  Make arch-specific linux.h include guards architecture unique
+  make GRUB_LINUX_MAGIC_SIGNATURE architecture-specific
+  i386: make struct linux_kernel_header architecture specific
+  arm64: align linux kernel header struct naming with i386
+  arm64: align linux kernel magic macro naming with i386
+  arm: switch linux loader to linux_arm_kernel_header struct
+  arm: make linux.h safe to include for non-native builds
+  commands/file: use definitions from arm/linux.h
+  commands/file: use definitions from arm64/linux.h
 
-diff --git a/grub-core/loader/i386/pc/chainloader.c
-b/grub-core/loader/i386/pc/chainloader.c
-index 18220b7aa..ef3a322b7 100644
---- a/grub-core/loader/i386/pc/chainloader.c
-+++ b/grub-core/loader/i386/pc/chainloader.c
-@@ -19,6 +19,7 @@
+ grub-core/commands/file.c         | 31 +++++++++++++++----------------
+ grub-core/loader/arm/linux.c      | 11 +++++------
+ grub-core/loader/arm64/linux.c    |  7 ++++---
+ grub-core/loader/arm64/xen_boot.c |  5 +++--
+ grub-core/loader/efi/fdt.c        |  1 +
+ grub-core/loader/i386/linux.c     |  4 ++--
+ grub-core/loader/i386/pc/linux.c  | 12 ++++++------
+ grub-core/loader/i386/xen_file.c  |  4 ++--
+ include/grub/arm/linux.h          | 25 +++++++++++++++++--------
+ include/grub/arm64/linux.h        | 13 ++++++-------
+ include/grub/efi/fdtload.h        |  3 ---
+ include/grub/efi/memory.h         |  7 +++++++
+ include/grub/i386/linux.h         | 10 +++++-----
+ 13 files changed, 73 insertions(+), 60 deletions(-)
 
- #include <grub/loader.h>
- #include <grub/machine/chainloader.h>
-+#include <grub/machine/biosdisk.h>
- #include <grub/machine/memory.h>
- #include <grub/file.h>
- #include <grub/err.h>
-@@ -86,9 +87,16 @@ grub_chainloader_unload (void)
- void
- grub_chainloader_patch_bpb (void *bs, grub_device_t dev, grub_uint8_t dl)
- {
--  grub_uint32_t part_start = 0;
-+  grub_uint32_t part_start = 0, heads = 0, sectors = 0;
-   if (dev && dev->disk)
--    part_start = grub_partition_get_start (dev->disk->partition);
-+    {
-+      part_start = grub_partition_get_start (dev->disk->partition);
-+      if (dev->disk->data)
-+        {
-+          heads = ((struct grub_biosdisk_data *)(dev->disk->data))->heads;
-+          sectors = ((struct grub_biosdisk_data
-*)(dev->disk->data))->sectors;
-+        }
-+    }
-   if (grub_memcmp ((char *) &((struct grub_ntfs_bpb *) bs)->oem_name,
- 		   "NTFS", 4) == 0)
-     {
-@@ -127,12 +135,20 @@ grub_chainloader_patch_bpb (void *bs,
-grub_device_t dev, grub_uint8_t dl)
- 	{
- 	  bpb->num_hidden_sectors = grub_cpu_to_le32 (part_start);
- 	  bpb->version_specific.fat12_or_fat16.num_ph_drive = dl;
-+          if (sectors)
-+            bpb->sectors_per_track = grub_cpu_to_le16 (sectors);
-+          if (heads)
-+            bpb->num_heads = grub_cpu_to_le16 (heads);
- 	  return;
- 	}
-       if (bpb->version_specific.fat32.sectors_per_fat_32)
- 	{
- 	  bpb->num_hidden_sectors = grub_cpu_to_le32 (part_start);
- 	  bpb->version_specific.fat32.num_ph_drive = dl;
-+          if (sectors)
-+            bpb->sectors_per_track = grub_cpu_to_le16 (sectors);
-+          if (heads)
-+            bpb->num_heads = grub_cpu_to_le16 (heads);
- 	  return;
- 	}
-       break;
 -- 
 2.11.0
+
 
