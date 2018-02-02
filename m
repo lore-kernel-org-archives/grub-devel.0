@@ -1,43 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ehchf-0008D1-Gc
-	for mharc-grub-devel@gnu.org; Fri, 02 Feb 2018 09:52:35 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47122)
+	id 1ehcpL-0006vi-1s
+	for mharc-grub-devel@gnu.org; Fri, 02 Feb 2018 10:00:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53080)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <michel@bouissou.net>) id 1ehchd-0008BO-Hq
-	for grub-devel@gnu.org; Fri, 02 Feb 2018 09:52:34 -0500
+	(envelope-from <scdbackup@gmx.net>) id 1ehcpI-0006tY-GR
+	for grub-devel@gnu.org; Fri, 02 Feb 2018 10:00:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <michel@bouissou.net>) id 1ehchZ-0007lR-Cz
-	for grub-devel@gnu.org; Fri, 02 Feb 2018 09:52:33 -0500
-Received: from slow1-d.mail.gandi.net ([217.70.178.86]:50483)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <michel@bouissou.net>) id 1ehchZ-0007jV-5O
-	for grub-devel@gnu.org; Fri, 02 Feb 2018 09:52:29 -0500
-Received: from relay2-d.mail.gandi.net (relay2-d.mail.gandi.net
-	[217.70.183.194])
-	by slow1-d.mail.gandi.net (Postfix) with ESMTP id 5AC58486B72
-	for <grub-devel@gnu.org>; Fri,  2 Feb 2018 11:28:14 +0100 (CET)
-X-Originating-IP: 90.85.188.1
-Received: from [10.0.2.15] (unknown [90.85.188.1])
-	(Authenticated sender: michel@bouissou.net)
-	by relay2-d.mail.gandi.net (Postfix) with ESMTPSA id BE636C5AC3;
-	Fri,  2 Feb 2018 11:28:13 +0100 (CET)
+	(envelope-from <scdbackup@gmx.net>) id 1ehcpE-0003dl-ML
+	for grub-devel@gnu.org; Fri, 02 Feb 2018 10:00:28 -0500
+Received: from mout.gmx.net ([212.227.15.19]:61170)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1ehcpE-0003dA-2O
+	for grub-devel@gnu.org; Fri, 02 Feb 2018 10:00:24 -0500
+Received: from scdbackup.webframe.org ([79.222.38.208]) by mail.gmx.com
+	(mrgmx003 [212.227.17.190]) with ESMTPSA (Nemesis) id
+	0M54L0-1ewVXz2LAk-00zFtW; Fri, 02 Feb 2018 11:51:05 +0100
+Date: Fri, 02 Feb 2018 11:50:06 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
 Subject: Re: A thread on grub-bug could need attention
-To: Thomas Schmitt <scdbackup@gmx.net>, grub-devel@gnu.org
-References: <4cc95338-8da7-e953-ff55-175b554771b8@bouissou.net>
-	<28716785462546254838@scdbackup.webframe.org>
-From: Michel Bouissou <michel@bouissou.net>
-Message-ID: <ab6995b3-3186-ef0e-ef35-78297a041782@bouissou.net>
-Date: Fri, 2 Feb 2018 11:28:08 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.6.0
-MIME-Version: 1.0
-In-Reply-To: <28716785462546254838@scdbackup.webframe.org>
-Content-Type: text/plain; charset=utf-8
-Content-Language: fr-FR
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Cc: michel@bouissou.net
+References: <ab6995b3-3186-ef0e-ef35-78297a041782@bouissou.net>
+In-Reply-To: <ab6995b3-3186-ef0e-ef35-78297a041782@bouissou.net>
+Message-Id: <27047785475938769953@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:9CMOTRTMcck7t7wj4ENvmopU0Jna5tpROkCybp/d7dZv0y4NsAA
+	vY//vVJYSDllhbJUc191xjq4THCdaYEB973QBNiNkOYJSpUM+N89f0Tcs6nh2eHmeWA04Ve
+	UK37riFzYV/Xd3rxqV7xNzTU776T0vP89axSxsH5+ine0YWGMQAYcxWzNb5dSaOnlw5VTpb
+	ca0ICcL8ZDBNAenC4qJFA==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:ILzJpS04X/4=:yV9MitoyuJ2PVGCwghbmWw
+	zW+ChDURjGmSRXR6C0MqvMiTclyVRYM8Bq3QLEmOF9sZwDUF+dY3owc+UmHIlSCcysIR6vgdv
+	lGHVvHfa/4boVH8nA4k+W2EcBM5JhvgSu0ebfy5iu6p560dSKrp5o/vhk8qfGdGU8Yy4uV90Q
+	wedXHejGyYH4LXGNdmaGjJ5zsza8sUhUpoyOOag7TCld3gAAvXfKM9pB8kfOwDMDoF6jKVlJ9
+	5rzmr8AoZFdODy0pEFaMyQAKjW6cE3A/sX4wHGLt8xf03Re0jnGVeEL8qYwLxyHaMS99XIDAz
+	aems3CqMh6VXuF5oOY8nTtq+lxpJxhKcqkG3y9aJ1Y9+y+PugTbbp5NJrHoUxj/tJbDiehhle
+	DmGpWwWQLTUwOKm0PLKxmAH3eKxT5P+LHvBM503Ib4Mi4bN1BiGDaqn6MsyGrKoWNYfoGq32h
+	/u6SEK3wY7a0AFs27wZPhFYaMTOyJmmGQXv2EMXy6eMovwdWo0ngFbcChfW6WKJsJqvn5UELK
+	nLW4/5AJ8im/tibAiKf56xFqvb2G+bgsNpe7MfAwBLbKIj6pR3w7xc075EHD9BTxAZcMbEDdR
+	T+VAAl47PUAZJWlDsMip3QwSl9gh4syrLMj/7fZlu0ACGIuhoAJchgHig0Zh68VSOZV/WeFlb
+	4QVO44SYejePtyPQbK2b0bRE6MyvsObEjIyGXU9s1iHkweCA54JrMskBqfqeNmLXUMYDLDFSz
+	cLp96YN+H5L4yO96JvSkn3sHTEayIdw5wPWSfbvAeAq4jrDP50xucPfnDCp0o+WQh/DfX4rAx
+	iNDpLXmkfYQaewhB40Z3aVVXyVAlyIM7rNJ2nkSZ03zwZ36uoM=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 217.70.178.86
+X-Received-From: 212.227.15.19
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -49,25 +56,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Feb 2018 14:52:34 -0000
+X-List-Received-Date: Fri, 02 Feb 2018 15:00:29 -0000
 
-Hi Thomas,
+Hi,
+
+Michel Bouissou wrote:
+> So I'm afraid we'll have to wait for season 2 by early march to see the
+> continuation of the story ;-)
+
+A classical cliff hanger. :))
 
 
-Le 02/02/2018 =C3=A0 09:15, Thomas Schmitt a =C3=A9crit=C2=A0:
-> So the next experiment would be to remove it, i.e. zeroize its slot in
-> the MBR.
-Well, my son left this morning for the week-end with the machine, and I
-will fly to India myself before I get a chance to do any further testing.
+> Kind regards and thanks again for all your help and suggestions.
 
-So I'm afraid we'll have to wait for season 2 by early march to see the
-continuation of the story ;-)
+Thanks to you for being a very endurant bug reporter.
+And thanks to your son for letting his dad play with the computer.
+Mine would have met more resistence.
 
-Kind regards and thanks again for all your help and suggestions.
+-----------------------------------------------------------------------
 
-=E0=A5=90
+(I only got one copy of this mail. Probably the Cc: for me.
+ The list seems not to work for me as receiver or for the archive
+   http://lists.gnu.org/archive/html/grub-devel/2018-02/threads.html
+  Michel obviously got my mail from 09:15:42 +0100.
+)
 
---=20
-Michel Bouissou <michel@bouissou.net> OpenPGP ID 0xEB04D09C
+
+Have a nice day :)
+
+Thomas
 
 
