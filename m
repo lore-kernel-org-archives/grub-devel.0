@@ -1,50 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ehcpL-0006vi-1s
-	for mharc-grub-devel@gnu.org; Fri, 02 Feb 2018 10:00:31 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53080)
+	id 1ehfQs-0002f0-9G
+	for mharc-grub-devel@gnu.org; Fri, 02 Feb 2018 12:47:26 -0500
+Received: from eggs.gnu.org ([208.118.235.92]:39227)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1ehcpI-0006tY-GR
-	for grub-devel@gnu.org; Fri, 02 Feb 2018 10:00:29 -0500
+	(envelope-from <scdbackup@gmx.net>) id 1ehfPm-0001kF-R3
+	for grub-devel@gnu.org; Fri, 02 Feb 2018 12:47:24 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1ehcpE-0003dl-ML
-	for grub-devel@gnu.org; Fri, 02 Feb 2018 10:00:28 -0500
-Received: from mout.gmx.net ([212.227.15.19]:61170)
+	(envelope-from <scdbackup@gmx.net>) id 1ehfOi-0004Vb-QK
+	for grub-devel@gnu.org; Fri, 02 Feb 2018 12:46:18 -0500
+Received: from mout.gmx.net ([212.227.17.20]:42917)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1ehcpE-0003dA-2O
-	for grub-devel@gnu.org; Fri, 02 Feb 2018 10:00:24 -0500
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1ehfOi-0004Rk-0z
+	for grub-devel@gnu.org; Fri, 02 Feb 2018 12:45:12 -0500
 Received: from scdbackup.webframe.org ([79.222.38.208]) by mail.gmx.com
-	(mrgmx003 [212.227.17.190]) with ESMTPSA (Nemesis) id
-	0M54L0-1ewVXz2LAk-00zFtW; Fri, 02 Feb 2018 11:51:05 +0100
-Date: Fri, 02 Feb 2018 11:50:06 +0100
+	(mrgmx101 [212.227.17.168]) with ESMTPSA (Nemesis) id
+	0MIzGn-1ejzUm1NZx-002XMx; Fri, 02 Feb 2018 09:16:41 +0100
+Date: Fri, 02 Feb 2018 09:15:42 +0100
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
 Subject: Re: A thread on grub-bug could need attention
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 Cc: michel@bouissou.net
-References: <ab6995b3-3186-ef0e-ef35-78297a041782@bouissou.net>
-In-Reply-To: <ab6995b3-3186-ef0e-ef35-78297a041782@bouissou.net>
-Message-Id: <27047785475938769953@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:9CMOTRTMcck7t7wj4ENvmopU0Jna5tpROkCybp/d7dZv0y4NsAA
-	vY//vVJYSDllhbJUc191xjq4THCdaYEB973QBNiNkOYJSpUM+N89f0Tcs6nh2eHmeWA04Ve
-	UK37riFzYV/Xd3rxqV7xNzTU776T0vP89axSxsH5+ine0YWGMQAYcxWzNb5dSaOnlw5VTpb
-	ca0ICcL8ZDBNAenC4qJFA==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:ILzJpS04X/4=:yV9MitoyuJ2PVGCwghbmWw
-	zW+ChDURjGmSRXR6C0MqvMiTclyVRYM8Bq3QLEmOF9sZwDUF+dY3owc+UmHIlSCcysIR6vgdv
-	lGHVvHfa/4boVH8nA4k+W2EcBM5JhvgSu0ebfy5iu6p560dSKrp5o/vhk8qfGdGU8Yy4uV90Q
-	wedXHejGyYH4LXGNdmaGjJ5zsza8sUhUpoyOOag7TCld3gAAvXfKM9pB8kfOwDMDoF6jKVlJ9
-	5rzmr8AoZFdODy0pEFaMyQAKjW6cE3A/sX4wHGLt8xf03Re0jnGVeEL8qYwLxyHaMS99XIDAz
-	aems3CqMh6VXuF5oOY8nTtq+lxpJxhKcqkG3y9aJ1Y9+y+PugTbbp5NJrHoUxj/tJbDiehhle
-	DmGpWwWQLTUwOKm0PLKxmAH3eKxT5P+LHvBM503Ib4Mi4bN1BiGDaqn6MsyGrKoWNYfoGq32h
-	/u6SEK3wY7a0AFs27wZPhFYaMTOyJmmGQXv2EMXy6eMovwdWo0ngFbcChfW6WKJsJqvn5UELK
-	nLW4/5AJ8im/tibAiKf56xFqvb2G+bgsNpe7MfAwBLbKIj6pR3w7xc075EHD9BTxAZcMbEDdR
-	T+VAAl47PUAZJWlDsMip3QwSl9gh4syrLMj/7fZlu0ACGIuhoAJchgHig0Zh68VSOZV/WeFlb
-	4QVO44SYejePtyPQbK2b0bRE6MyvsObEjIyGXU9s1iHkweCA54JrMskBqfqeNmLXUMYDLDFSz
-	cLp96YN+H5L4yO96JvSkn3sHTEayIdw5wPWSfbvAeAq4jrDP50xucPfnDCp0o+WQh/DfX4rAx
-	iNDpLXmkfYQaewhB40Z3aVVXyVAlyIM7rNJ2nkSZ03zwZ36uoM=
+References: <4cc95338-8da7-e953-ff55-175b554771b8@bouissou.net>
+In-Reply-To: <4cc95338-8da7-e953-ff55-175b554771b8@bouissou.net>
+Message-Id: <28716785462546254838@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:3wQryHjx8LL2I7ORGStkvgFchT3/ciQCmeL00KZr2WX2HS74kVG
+	OP+cgKyCiqNiMsZkNvJY62Myt0aR7vVsiJz0vyb3uxwsykSNoTjLIByY6CI3xKuDUnwwodU
+	b35pB93S2HaLuapSzxN4Ri8DgpErklvPvjd0/BRisG3PzFy93gF4JCenRF0qyaPfkNKMqph
+	7zvCijImfT7VoskxXLBzg==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:Yq1UUAHYOBU=:9U+7YCM8+Wppymh/u36OY/
+	jiejj+tuNaYp1yjgSXs2jQ2dz2xOBkO7+0j4g03OHQdNFfdFROyjmGnVZ/OlwCFQziDEXWDET
+	H1USks9lAbj2d6x1hBWToSv/vcMAd8Qpw5gHkixgWZsdEtEnpK5qggU+OaoH1OtuJlqXtBLA2
+	Gt2xpLwYYLQ++mzMjtEjwS1PMXs68ttYJqdXZl6mmnIHrNS7VrlQGM3Bn66XYQtxw6avndMbt
+	4hu0N8/35QuN4ii+QfntQVirn8FpJ7Cx9y9jXoSX3M1naRAuerX1QMhUgKKYppMYTRkR839WS
+	drzSy/Kl3VfyOGDiEpPdlWdE5yi1bEYg1D7dFSfAmdgdb+PEGT1J2jhFbxX5iUTDqvgqaHknH
+	3x8h0po/Bnc+DPSvKwYOs4ES1V2/t4lEkf9aKyRgwXOOvqXP1SVcqbXIo8C2fNNsZJiq1+KLC
+	+Lypf5QZxGcvcdVKp1JJefhXvZy7cie7Z/hOWKP73/dDiit6me46dApvBy6rhrzSdM8D+AgM1
+	4+fMf8AhrjPbBtHN6xk1pLV6VT/rLsHhfZXQaWAI1yZ2+9C8iqDylMPbabxKj776o2oVDR+vT
+	WrOEct9176o6yGBssQ0Hy16mYEdW9+WIeDl8rE9eCF6FFElKmzWkPRPjufdATeXBG5sO6ZE4b
+	STFCEruxi65dJhNuazPVVEogGj37hbQ2mGH2SJvSjLyD/Z6Y/tJ09iXfbbMO/TRAn98fDg+Lg
+	vMs+NkiHjASZsRcoGfR9Tl0LfyQHWB2MddL5tZoe3wR7hRPLYcOHtkNJZ10ku/ZZc6SAiOgDH
+	Em42RPW7PGXJoAJMN5FJECEpznm7m5RcbB7Yl9S6oQIv6arTC0=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 212.227.15.19
+X-Received-From: 212.227.17.20
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,30 +56,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Feb 2018 15:00:29 -0000
+X-List-Received-Date: Fri, 02 Feb 2018 17:47:25 -0000
 
 Hi,
 
+i wrote:
+> > zeroize 512-byte block 1 of the
+> > Debian Live ISO and then try to boot it from USB stick
+
 Michel Bouissou wrote:
-> So I'm afraid we'll have to wait for season 2 by early march to see the
-> continuation of the story ;-)
+> I made it (with latest debian-gnome 9.3 live),i
 
-A classical cliff hanger. :))
+Now we have no surplus GPT any more. The EFI system partition is only
+marked by the MBR partition 2 (and by the El Torito catalog which should
+be ignored when found on USB stick).
 
 
-> Kind regards and thanks again for all your help and suggestions.
+> and tested it OK on *another* machine.
+> But on the machine where the problem is, it does *NOT* boot.
 
-Thanks to you for being a very endurant bug reporter.
-And thanks to your son for letting his dad play with the computer.
-Mine would have met more resistence.
+Normally i would now again exclude the theory that the partitions inside
+the ISO are to blame. (We still have to explain why the GRUB installations
+on hard-disk-like partitioned USB sticks failed too.)
 
------------------------------------------------------------------------
 
-(I only got one copy of this mail. Probably the Cc: for me.
- The list seems not to work for me as receiver or for the archive
-   http://lists.gnu.org/archive/html/grub-devel/2018-02/threads.html
-  Michel obviously got my mail from 09:15:42 +0100.
-)
+> It does display the key brand/model (instead of "Windows boot manager")
+
+But this slight change in firmware behavior could be significant.
+
+Under the theory that it's the partition layout and not the EFI partition
+image content or its way to hop on the ISO, there remains the nested
+partition situation as main suspect:
+
+  $ /sbin/fdisk -l debian-live-9.3.0-amd64-xfce.iso
+  ...
+  Device                            Boot Start     End Sectors  Size Id Type
+  debian-live-9.3.0-amd64-xfce.iso1 *        0 3803903 3803904  1.8G  0 Empty
+  debian-live-9.3.0-amd64-xfce.iso2       1548    2379     832  416K ef EFI
+
+The block range of partition 2 is inside partition 1.
+Normally the type 0 ("Empty") of partition 1 is enough to let firmwares
+tolerate this.
+
+Partition 1 is not needed for the boot process. It just protects the ISO
+from partition editors and provides a mountable partition to operating
+systems.
+
+So the next experiment would be to remove it, i.e. zeroize its slot in
+the MBR.
+
+One can do it in the ISO file
+  img=debian-live-9.3.0-amd64-xfce.iso
+or directly on the USB stick where it was copied
+  img=/dev/sdc
+
+Either by:
+  /sbin/fdisk "$img" <<+
+  d
+  1
+  w
+  +
+
+Or by:
+  dd if=/dev/zero bs=1 seek=446 count=16 conv=notrunc of="$img"
+
+
+The result should then be
+  $ /sbin/fdisk -l "$img"
+  ...
+  Device                            Boot Start     End Sectors  Size Id Type
+  debian-live-9.3.0-amd64-xfce.iso2       1548    2379     832  416K ef EFI 
 
 
 Have a nice day :)
