@@ -1,62 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eiQGo-0007jt-AA
-	for mharc-grub-devel@gnu.org; Sun, 04 Feb 2018 14:48:10 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46995)
+	id 1eiYsP-00019B-N4
+	for mharc-grub-devel@gnu.org; Sun, 04 Feb 2018 23:59:33 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50605)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1eiQGk-0007gt-Rz
-	for grub-devel@gnu.org; Sun, 04 Feb 2018 14:48:07 -0500
+	(envelope-from <koleygr@gmail.com>) id 1eiWNa-0007pd-6U
+	for grub-devel@gnu.org; Sun, 04 Feb 2018 21:19:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1eiQGj-0001Cx-Qv
-	for grub-devel@gnu.org; Sun, 04 Feb 2018 14:48:06 -0500
-Received: from mail-pl0-x241.google.com ([2607:f8b0:400e:c01::241]:42533)
+	(envelope-from <koleygr@gmail.com>) id 1eiWNZ-00016e-15
+	for grub-devel@gnu.org; Sun, 04 Feb 2018 21:19:34 -0500
+Received: from mail-pl0-x22e.google.com ([2607:f8b0:400e:c01::22e]:35596)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <nvinson234@gmail.com>)
-	id 1eiQGj-0001Bv-Ko
-	for grub-devel@gnu.org; Sun, 04 Feb 2018 14:48:05 -0500
-Received: by mail-pl0-x241.google.com with SMTP id 11so10337792plc.9
-	for <grub-devel@gnu.org>; Sun, 04 Feb 2018 11:48:05 -0800 (PST)
+	(Exim 4.71) (envelope-from <koleygr@gmail.com>) id 1eiWNY-00016H-Pc
+	for grub-devel@gnu.org; Sun, 04 Feb 2018 21:19:32 -0500
+Received: by mail-pl0-x22e.google.com with SMTP id j19so10798103pll.2
+	for <grub-devel@gnu.org>; Sun, 04 Feb 2018 18:19:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:subject:date:message-id:in-reply-to:references;
-	bh=7NIgOk2ikENUcV7PL2yC/J2Y0F1+qH4gDbnqDwhx5ug=;
-	b=nli7wfMu17X9B6N9EQ2CI/4UfE17ly/ZaOUUa/t10X76NwP4wZnBZCxbtkl+1uLDyc
-	hVD959JqxpegKNgNl8LH3VpGneyyrIUYqIN4xEQMcTRbltVzRX9bNUXAUhoulZFJiKgl
-	Q7k6tFI/I/Byowv/WZ/ve9FFY+Gml0TYRV40AvskzGUMByhcavs+hLJroyXwDOJ12/ur
-	2aY7lLZpdwHFx4K9DiDy5D+rSwv7k6GAWj4p/E92fOrRMZCiVPlkafMbl6UWlbpv2/SP
-	dHpy7b4u2+tVrolqW86E+o0j1NtaUlKBSdf12P1o9i78LmcExh4G5R3aaJ+c8vDksdHZ
-	iiww==
+	h=mime-version:from:date:message-id:subject:to;
+	bh=uPFOUrlMI9meu9zupDfg33FYNxfYIbMCtNkcdvOjp84=;
+	b=iQ/mG2Fk3jdy83nhz2mqbcVYD9DSdQcdqCtFeyOagBrmupoQfLUmuSPD/iCIcRrv/k
+	kB39shdMab5Hx93nX6P806UlRHGd4WG6bFTavhxEA2YlpBLsy9EGhN2TapNsZ+I99nF2
+	bz+5OkQMRNd1HPocPswHxq4osH69HiIZbM8YsRAPInUCDsgnL2xNt1WzkCCxmwHnOkvW
+	J/f4NABlq1fBw2BvDzmjsmPE6Gp+BFNdUzvs+v34xY0u+hvf8hI3LjbXpgzpN/wWF8Cz
+	qRLLth2GCENGvnrrBsZmr3xluzVlq7hLKlVJksb1TH2Mvm65QBXi7SFHiwu/Q++Mqd9M
+	olPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:subject:date:message-id:in-reply-to
-	:references;
-	bh=7NIgOk2ikENUcV7PL2yC/J2Y0F1+qH4gDbnqDwhx5ug=;
-	b=g8jmyM4hvgJxczRRjmEldiGRBkgOzqOPZuvnelfLHLO3mzQo5IGGw48O60uxJ/iNTL
-	h56VvmIG0HVaJ0tXu62I4JgJW8RaNA4nJ5o5DVIIrQmwOo6Pl4jcbUgWcX8fCaFDjpSl
-	CHehWZORmMYrBjuL+KW4nqIfQmG6BlbyJkzzUwoVRLp0UTZMOiyOLaWwAd3OGlDvIjg+
-	h1SOWIiRtsn8wcoBDTncisKuzJdgPdNGARhDenLkW/6+x3NbKZLvEg5qjz8005GvVpQ2
-	yvl2IuNIbxrOuLdZjnSLlVAErP/h3e/ncDarPHRhOEVxWK3LV+ew8VzRUaWff1mjQl+b
-	3L9g==
-X-Gm-Message-State: AKwxytfE2KsJMh17N6ydIWs6SUEtBKG0UzxzG5wECd35tcdWL04P3nnT
-	RP3ubZijzSr+6mXRWgOJQzSyDw==
-X-Google-Smtp-Source: AH8x226a9HnW7hLdownk7MpG3ZwGo88HxwJttQR9hdd/LEwqT2AnpHgYO++bwyChcRAf3Qn9ZaG0RA==
-X-Received: by 2002:a17:902:128c:: with SMTP id
-	g12-v6mr12465959pla.417.1517773684311; 
-	Sun, 04 Feb 2018 11:48:04 -0800 (PST)
-Received: from localhost.localdomain ([2601:602:9c01:e86a:2ec2:3a19:cd81:76ab])
-	by smtp.googlemail.com with ESMTPSA id
-	v20sm13565736pfe.176.2018.02.04.11.48.02 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 04 Feb 2018 11:48:03 -0800 (PST)
-From: Nicholas Vinson <nvinson234@gmail.com>
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=uPFOUrlMI9meu9zupDfg33FYNxfYIbMCtNkcdvOjp84=;
+	b=gtHE79arQxgPltnuYhgjiNr99ou5Hos5yCGAQu21sdU2vPA7a2tdm6l8QIhWI3Dq3w
+	LgjJDyBjIzsiZGC0o/dSYNinV5unFzxvaRJ+C3j6aD3/Z6R2vEkNZZKpYoNh83G9sbwp
+	LZIMvjlpt20fS30vv2N+9DPDYc79G0Fq3oHkp4czfgoI94gTh0Cp3N2Kp3dvSyhW5hwC
+	sUkVS/ZOsJV4gQMhRVl+L7I6r9Mdk3LyswjoPJrTuWNV8PNKBWjrOssz24eTGCFPD34i
+	BUb1RPhs+/OnLJGchn8ogx3/Kls8nGi9DDaL4aYgk3UqNIT2YrDGcedqICG0V35dMtbZ
+	mG/w==
+X-Gm-Message-State: AKwxytfrnJdHB1cA16DdYENygenFGPthD6mdtXWh3ommX2z0xVx+dO85
+	qyneNw70h/3FmT+KjfNO6mEgdrJOJ/McBUcbTycw2Q==
+X-Google-Smtp-Source: AH8x224Nh8dk202PrJ5HE1Q0tZC40t9MIlc0CNdvu18MJtG2RDHZyvSVMtqzkeFIAssJIsPImj6WZb9H/SDUjmUOjsM=
+X-Received: by 2002:a17:902:9005:: with SMTP id
+	a5-v6mr41930827plp.251.1517797170879; 
+	Sun, 04 Feb 2018 18:19:30 -0800 (PST)
+MIME-Version: 1.0
+Received: by 10.236.140.20 with HTTP; Sun, 4 Feb 2018 18:19:00 -0800 (PST)
+From: Kostis Leledakis <koleygr@gmail.com>
+Date: Mon, 5 Feb 2018 04:19:00 +0200
+Message-ID: <CAE4Op1rUPN+TkZcq9khhfYPC-97EidAKxQ8+8w2cV1TFSkVpuQ@mail.gmail.com>
+Subject: Idea for improving grub (Recognize more "same distros" without
+	showing the same entry names)
 To: grub-devel@gnu.org
-Subject: [GRUB PARTUUID PATCH V5 3/3] Update grub script template files
-Date: Sun,  4 Feb 2018 11:47:37 -0800
-Message-Id: <20180204194737.22662-4-nvinson234@gmail.com>
-X-Mailer: git-send-email 2.16.1
-In-Reply-To: <20180204194737.22662-1-nvinson234@gmail.com>
-References: <20180204194737.22662-1-nvinson234@gmail.com>
+Content-Type: multipart/alternative; boundary="0000000000003623ec05646db14a"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:400e:c01::241
+X-Received-From: 2607:f8b0:400e:c01::22e
+X-Mailman-Approved-At: Sun, 04 Feb 2018 23:59:32 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,91 +63,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 04 Feb 2018 19:48:08 -0000
+X-List-Received-Date: Mon, 05 Feb 2018 02:19:35 -0000
 
-Update grub-mkconfig.in and 10_linux.in to support grub-probe's new
-partuuid target.  Update grub.texi documenation.
----
- docs/grub.texi          |  9 +++++++++
- util/grub-mkconfig.in   |  3 +++
- util/grub.d/10_linux.in | 12 +++++++++---
- 3 files changed, 21 insertions(+), 3 deletions(-)
+--0000000000003623ec05646db14a
+Content-Type: text/plain; charset="UTF-8"
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 137b894fa..cb6e62a93 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -1405,6 +1405,15 @@ the Linux kernel, using a @samp{root=UUID=...} kernel parameter.  This is
- usually more reliable, but in some cases it may not be appropriate.  To
- disable the use of UUIDs, set this option to @samp{true}.
- 
-+@item GRUB_ENABLE_LINUX_PARTUUID
-+Setting this option to @samp{true} changes the behavior of
-+@command{grub-mkconfig} so that it identifies the device containing the root
-+filesystem by the partition UUID via the @samp{root=PARTUUID=...} kernel
-+parameter.  This is desirable for Linux systems where identifying the root
-+filesystem by its filesystem UUID or device name is imappropriate.  However,
-+this option is only supported in Linux kernel versions least 2.6.37 (3.10 for
-+systems using the MSDOS partition scheme) or newer.
-+
- @item GRUB_DISABLE_RECOVERY
- If this option is set to @samp{true}, disable the generation of recovery
- mode menu entries.
-diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index f8496d28b..30ead59e1 100644
---- a/util/grub-mkconfig.in
-+++ b/util/grub-mkconfig.in
-@@ -134,6 +134,7 @@ fi
- # Device containing our userland.  Typically used for root= parameter.
- GRUB_DEVICE="`${grub_probe} --target=device /`"
- GRUB_DEVICE_UUID="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_uuid 2> /dev/null`" || true
-+GRUB_DEVICE_PARTUUID="`${grub_probe} --device ${GRUB_DEVICE} --target=partuuid 2> /dev/null`" || true
- 
- # Device containing our /boot partition.  Usually the same as GRUB_DEVICE.
- GRUB_DEVICE_BOOT="`${grub_probe} --target=device /boot`"
-@@ -182,6 +183,7 @@ if [ "x${GRUB_ACTUAL_DEFAULT}" = "xsaved" ] ; then GRUB_ACTUAL_DEFAULT="`"${grub
- # override them.
- export GRUB_DEVICE \
-   GRUB_DEVICE_UUID \
-+  GRUB_DEVICE_PARTUUID \
-   GRUB_DEVICE_BOOT \
-   GRUB_DEVICE_BOOT_UUID \
-   GRUB_FS \
-@@ -215,6 +217,7 @@ export GRUB_DEFAULT \
-   GRUB_TERMINAL_OUTPUT \
-   GRUB_SERIAL_COMMAND \
-   GRUB_DISABLE_LINUX_UUID \
-+  GRUB_ENABLE_LINUX_PARTUUID \
-   GRUB_DISABLE_RECOVERY \
-   GRUB_VIDEO_BACKEND \
-   GRUB_GFXMODE \
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index de9044c7f..d4ee4ac69 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -45,12 +45,18 @@ esac
- 
- # btrfs may reside on multiple devices. We cannot pass them as value of root= parameter
- # and mounting btrfs requires user space scanning, so force UUID in this case.
--if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
--    || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
-+if [ "x${GRUB_DEVICE_UUID}" = "x" ] && [ "x${GRUB_DEVICE_PARTUUID}" = "x" ] \
-+    || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
-+    || ( ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
-+        && ! test -e "/dev/disk/by-partuuid/${GRUB_DEVICE_PARTUUID}" ) \
-     || ( test -e "${GRUB_DEVICE}" && uses_abstraction "${GRUB_DEVICE}" lvm ); then
-   LINUX_ROOT_DEVICE=${GRUB_DEVICE}
--else
-+elif [ "x${GRUB_ENABLE_LINUX_PARTUUID}" != "xtrue" ] \
-+    || [ "x${GRUB_DEVICE_PARTUUID}" = "x" ] \
-+    || ! test -e "/dev/disk/by-partuuid/${GRUB_DEVICE_PARTUUID}"; then
-   LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
-+else
-+  LINUX_ROOT_DEVICE=PARTUUID=${GRUB_DEVICE_PARTUUID}
- fi
- 
- case x"$GRUB_FS" in
--- 
-2.15.1
+I had problem with multiple debian distros but many people has similar
+problems with multiple ubuntu or similar.
 
+I decided to use my partition labels in the name of the menuentries.
+
+The whole idea is here: https://unix.stackexchange.com/a/408540/237337
+
+I added a variable :
+
+PTLABEL="`echo $(blkid -po udev  ${DEVICE} |grep LABEL_ENC| sed 's/^.*=//')`"
+
+that is been used in my entries.
+
+An easy fix for the developers is to add such a variable and use it if
+the $OS variable
+
+is common with a previous entry.
+
+--0000000000003623ec05646db14a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div><div><div>I had problem with multiple debian distros =
+but many people has similar problems with multiple ubuntu or similar.<br><b=
+r></div>I decided to use my partition labels in the name of the menuentries=
+.<br><br></div>The whole idea is here: <a href=3D"https://unix.stackexchang=
+e.com/a/408540/237337">https://unix.stackexchange.com/a/408540/237337</a><b=
+r><br></div>I added a variable : <br><pre><font size=3D"4"><code>PTLABEL=3D=
+&quot;`echo $(blkid -po udev  ${DEVICE} |grep LABEL_ENC| sed &#39;s/^.*=3D/=
+/&#39;)`&quot;<br></code></font><code><font size=3D"2"><br><font size=3D"4"=
+><span style=3D"font-family:arial,helvetica,sans-serif">that is been used i=
+n my entries.<br><br></span></font></font></code></pre><pre><code><font siz=
+e=3D"2"><font size=3D"4"><span style=3D"font-family:arial,helvetica,sans-se=
+rif">An easy fix for the developers is to add such a variable and use it if=
+ the $OS variable <br></span></font></font></code></pre><pre><code><font si=
+ze=3D"2"><font size=3D"4"><span style=3D"font-family:arial,helvetica,sans-s=
+erif">is common with a previous entry.<br></span></font></font></code></pre=
+></div>
+
+--0000000000003623ec05646db14a--
 
