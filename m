@@ -1,49 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ejUPk-0007M2-67
-	for mharc-grub-devel@gnu.org; Wed, 07 Feb 2018 13:25:48 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35532)
+	id 1ejnrf-0002lf-Hd
+	for mharc-grub-devel@gnu.org; Thu, 08 Feb 2018 10:11:55 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46988)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1ejUPg-0007Ia-FM
-	for grub-devel@gnu.org; Wed, 07 Feb 2018 13:25:45 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1ejnrd-0002iT-5G
+	for grub-devel@gnu.org; Thu, 08 Feb 2018 10:11:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1ejUPd-0001M7-B1
-	for grub-devel@gnu.org; Wed, 07 Feb 2018 13:25:44 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:54300)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1ejUPd-0001KP-1y
-	for grub-devel@gnu.org; Wed, 07 Feb 2018 13:25:41 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1ejUPZ-000lPi-EX>; Wed, 07 Feb 2018 19:25:37 +0100
-Received: from p5dc15542.dip0.t-ipconnect.de ([93.193.85.66]
-	helo=[192.168.178.74]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1ejUPZ-001BrS-6y>; Wed, 07 Feb 2018 19:25:37 +0100
+	(envelope-from <daniel.kiper@oracle.com>) id 1ejnrT-0008GP-EP
+	for grub-devel@gnu.org; Thu, 08 Feb 2018 10:11:53 -0500
+Received: from aserp2120.oracle.com ([141.146.126.78]:41730)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1ejnrT-0008FV-66
+	for grub-devel@gnu.org; Thu, 08 Feb 2018 10:11:43 -0500
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+	by aserp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w18FB4Q0056318; Thu, 8 Feb 2018 15:11:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	content-transfer-encoding : in-reply-to; s=corp-2017-10-26;
+	bh=y5OqpvhsG7R9ilTaQwVD+MwVNBHfxHy+4QTqobEay6o=;
+	b=ELsd5CK8mXuSsH5QJAx4rfqTnipCYWfI6PJf74w1Q/k7eHy6QWRDR4XacCErgZIDVT9m
+	a+lyupR95Es02a8/wBDHI6jO1xE/in5Zm1+oHE1wiUnbCmF0M+gAC1zawxfhGkfJnva8
+	Axw9nlEl4GXzKFGa6eW7a29xoM53tfTi6Q6Q3xpuCTFrcUknvJVABx2tdz/hUkDDZZZ3
+	wReHhd2ZKJKzMEkZkaugwKufklM+gf/DUXUmOeTOE1eL7bVrkJfFwmW8o85NKpzF1GW0
+	eeYyG3mruGAhHJ+UtZK1oCwnEFFWb6PMw+SUzpLmoMkNrpl011Bu2uNMKtJ1te5BKA/B
+	/g== 
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by aserp2120.oracle.com with ESMTP id 2g0r2x8b89-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 08 Feb 2018 15:11:40 +0000
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w18FBdZB028673
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=FAIL); Thu, 8 Feb 2018 15:11:39 GMT
+Received: from abhmp0013.oracle.com (abhmp0013.oracle.com [141.146.116.19])
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w18FBcbs026258;
+	Thu, 8 Feb 2018 15:11:39 GMT
+Received: from olila.local.net-space.pl (/10.175.209.103)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 08 Feb 2018 07:11:38 -0800
+Date: Thu, 8 Feb 2018 16:11:34 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Subject: Re: [PATCH V2] sparc64: fix OF path names for sun4v systems
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>
+Message-ID: <20180208151134.GW31868@olila.local.net-space.pl>
 References: <1517374188-175569-1-git-send-email-eric.snowberg@oracle.com>
 	<20180207115313.GB31868@olila.local.net-space.pl>
 	<8E3B6E60-0D25-45AB-8CDC-0EB149FCB95D@oracle.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <b07a0eef-daa8-ef66-31c2-c3192a9fbf93@physik.fu-berlin.de>
-Date: Wed, 7 Feb 2018 19:25:36 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.6.0
 MIME-Version: 1.0
-In-Reply-To: <8E3B6E60-0D25-45AB-8CDC-0EB149FCB95D@oracle.com>
 Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 93.193.85.66
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 130.133.4.66
+Content-Disposition: inline
+In-Reply-To: <8E3B6E60-0D25-45AB-8CDC-0EB149FCB95D@oracle.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8798
+	signatures=668663
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1711220000 definitions=main-1802080178
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by aserp2120.oracle.com id
+	w18FB4Q0056318
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 141.146.126.78
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -55,40 +79,151 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Feb 2018 18:25:45 -0000
+X-List-Received-Date: Thu, 08 Feb 2018 15:11:55 -0000
 
-On 02/07/2018 06:39 PM, Eric Snowberg wrote:
+On Wed, Feb 07, 2018 at 10:39:00AM -0700, Eric Snowberg wrote:
+> > On Feb 7, 2018, at 4:53 AM, Daniel Kiper <daniel.kiper@oracle.com> wr=
+ote:
+> > On Tue, Jan 30, 2018 at 08:49:48PM -0800, Eric Snowberg wrote:
+> >> Fix the Open Firmware (OF) path property for sun4v SPARC systems.
+> >> These platforms do not have a /sas/ within their path.  Over time
+> >> different OF addressing schemes have been supported. There
+> >> is no generic addressing scheme that works across every HBA.
+> >>
+> >> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+> >
+> > In general Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+> >
+> > Just a few comments below...
+> >
+> >> ---
+> >> V2:
+> >>  - Requested coding style changes
+> >> ---
+> >> grub-core/osdep/linux/ofpath.c |  148 ++++++++++++++++++++++++++++++=
++++++++++-
+> >> 1 files changed, 145 insertions(+), 3 deletions(-)
+> >>
+> >> diff --git a/grub-core/osdep/linux/ofpath.c b/grub-core/osdep/linux/=
+ofpath.c
+> >> index dce4e59..5369508 100644
+> >> --- a/grub-core/osdep/linux/ofpath.c
+> >> +++ b/grub-core/osdep/linux/ofpath.c
+> >> @@ -38,6 +38,46 @@
+> >> #include <errno.h>
+> >> #include <ctype.h>
+> >>
+> >> +#ifdef __sparc__
+> >
+> > I have discussed this with Vladimir. It looks that this will not
+> > work if you try to cross-install SPARC GRUB2 binary using e.g.
+> > x86 grub-install. By default it should work. However, we will also
+> > have other issues here, like lack of access to OF firmware/paths,
+> > which make such configs unusable anyway. So, I would leave this patch
+> > as is for time being. If somebody cares then he/she should fix it.
+> >
+> > Anyway, I will add something like that into the commit message before=
+ committing.
+>
+> That is fine with me.
+
+Great! Thanks!
+
+> >> +typedef enum
+> >> +  {
+> >> +    GRUB_OFPATH_SPARC_WWN_ADDR =3D 1,
+> >> +    GRUB_OFPATH_SPARC_TGT_LUN,
+> >> +  } ofpath_sparc_addressing;
+> >> +
+> >> +struct ofpath_sparc_hba
+> >> +{
+> >> +  grub_uint32_t device_id;
+> >> +  ofpath_sparc_addressing addressing;
+> >> +};
+> >> +
+> >> +static struct ofpath_sparc_hba sparc_lsi_hba[] =3D {
+> >> +  /* Rhea, Jasper 320, LSI53C1020/1030. */
+> >> +  {0x30, GRUB_OFPATH_SPARC_TGT_LUN},
+> >> +  /* SAS-1068E. */
+> >> +  {0x50, GRUB_OFPATH_SPARC_TGT_LUN},
+> >> +  /* SAS-1064E. */
+> >> +  {0x56, GRUB_OFPATH_SPARC_TGT_LUN},
+> >> +  /* Pandora SAS-1068E. */
+> >> +  {0x58, GRUB_OFPATH_SPARC_TGT_LUN},
+> >> +  /* Aspen, Invader, LSI SAS-3108. */
+> >> +  {0x5d, GRUB_OFPATH_SPARC_TGT_LUN},
+> >> +  /* Niwot, SAS 2108. */
+> >> +  {0x79, GRUB_OFPATH_SPARC_TGT_LUN},
+> >> +  /* Erie, Falcon, LSI SAS 2008. */
+> >> +  {0x72, GRUB_OFPATH_SPARC_WWN_ADDR},
+> >> +  /* LSI WarpDrive 6203. */
+> >> +  {0x7e, GRUB_OFPATH_SPARC_WWN_ADDR},
+> >> +  /* LSI SAS 2308. */
+> >> +  {0x87, GRUB_OFPATH_SPARC_WWN_ADDR},
+> >> +  /* LSI SAS 3008. */
+> >> +  {0x97, GRUB_OFPATH_SPARC_WWN_ADDR},
+> >> +  {0, 0}
+> >> +};
+> >> +
+> >> +static const int LSI_VENDOR_ID =3D 0x1000;
+> >> +#endif
+> >> +
+> >> #ifdef OFPATH_STANDALONE
+> >> #define xmalloc malloc
+> >> void
+> >> @@ -338,6 +378,67 @@ vendor_is_ATA(const char *path)
+> >>   return (memcmp(bufcont, "ATA", 3) =3D=3D 0);
+> >> }
+> >>
+> >> +#ifdef __sparc__
+> >> +static void
+> >> +check_hba_identifiers (const char *sysfs_path, int *vendor, int *de=
+vice_id)
+> >> +{
+> >> +  char *ed =3D strstr (sysfs_path, "host");
+> >> +  size_t path_size;
+> >> +  char *p, *path;
+> >> +  char buf[8];
+> >> +  int fd;
+> >> +
+> >> +  if (!ed)
+> >> +    return;
+> >> +
+> >> +  p =3D xstrdup (sysfs_path);
+> >> +  ed =3D strstr (p, "host");
+> >> +
+> >> +  if (!ed)
+> >> +    goto out;
+> >
+> > In normal circumstances this will never ever fail.
+> > If you are OK I will drop this "if" before committing.
+>
+> I put that in for the case if the xstrdup above can not allocate memory.
+> Then p will be null, the strstr will fail and then we should jump to ou=
+t.
+
+If this would be the case then you should check p for NULL before
+strstr() call. AIUI its behavior is not well defined if one of
+arguments is NULL. Anyway, xstrdup() does not return if it fails.
+So, we do not have such problem here.
+
+> > If there are no objections I will commit this patch in a week or so.
+>
+> Thanks=E2=80=A6
+>
 > Is there some reason this patch is being held up too?
-> 
+>
 > http://lists.gnu.org/archive/html/grub-devel/2017-05/msg00045.html
-> 
+>
 > This is where things last left off:
-> 
+>
 > http://lists.gnu.org/archive/html/grub-devel/2017-10/msg00046.html
-> 
-> We really need minimal GPT support in there for many of the follow on patches in my queue.
+>
+> We really need minimal GPT support in there for many of the follow on p=
+atches in my queue.
 
-FWIW, we have received lots of positive feedback from Debian users on
-sparc64 with Eric's patches applied to the Debian GRUB package:
+Oh, sorry, I have simply forgotten about that patch. I will commit
+it with this one.
 
-> https://lists.debian.org/debian-sparc/2018/02/msg00015.html
-> https://lists.debian.org/debian-sparc/2017/12/msg00027.html
-> https://lists.debian.org/debian-sparc/2017/12/msg00050.html
-> https://lists.debian.org/debian-sparc/2017/12/msg00053.html
-> https://lists.debian.org/debian-sparc/2017/12/msg00074.html
-
-Even machines reported as old as the Ultra10 are reported to
-work fine.
-
-I am mentioning this because I talked to Vladimir and Daniel
-at FOSDEM and there was concern whether this patch series would
-break GRUB on old SPARC machines.
-
-Adrian
-
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Daniel
 
