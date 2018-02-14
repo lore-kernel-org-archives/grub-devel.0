@@ -1,75 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1em1Ly-0004sN-8c
-	for mharc-grub-devel@gnu.org; Wed, 14 Feb 2018 13:00:22 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52005)
+	id 1em1Ob-0005x8-S8
+	for mharc-grub-devel@gnu.org; Wed, 14 Feb 2018 13:03:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53132)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1em1Lr-0004rM-DP
-	for grub-devel@gnu.org; Wed, 14 Feb 2018 13:00:21 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1em1OY-0005vn-Ot
+	for grub-devel@gnu.org; Wed, 14 Feb 2018 13:03:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1em1Lm-0004N0-DN
-	for grub-devel@gnu.org; Wed, 14 Feb 2018 13:00:15 -0500
-Received: from userp2120.oracle.com ([156.151.31.85]:40944)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1em1Lm-0004MO-4P
-	for grub-devel@gnu.org; Wed, 14 Feb 2018 13:00:10 -0500
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
-	by userp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w1EHv4LY115940; Wed, 14 Feb 2018 18:00:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2017-10-26;
-	bh=2KR0isdTNDn0mriQV0lJe21JWM5SMpoPK/BclJ46DZg=;
-	b=iLnDmjlzRrYa5nBwSUmWh9DIr5QOUZ2EJtGfjufZKJbrErXGS56Ejy7CgiRYPhJ/l17y
-	4IVzEUTzR/tqZLgcjaKZ78nmLUJ3Ihu2oBjiSoQoaSD5xj/wF0zRnzv5K9UDaRS+Td4d
-	gEeEupS5ey7X6/htUzcelCLnpESfRJh+XyZHqx4fWt0xoSHPxD57BPmb2zNBLMZVDVVR
-	ZVEup27lYdM/f4uI1eXa1rkUtxrEBr3ZHlTgSESLOfIGnb+ZccLBITJpRAXkkGjSv816
-	1mE/HaX8VSKA/112oVTcS5o0UWeTt28AjQ1hhFRBxXDroPQF+igw9dKAKDXiZ0bUF1dF
-	Wg== 
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp2120.oracle.com with ESMTP id 2g4pqc1c4w-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 14 Feb 2018 18:00:04 +0000
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w1EHt0h0009369
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=FAIL); Wed, 14 Feb 2018 17:55:00 GMT
-Received: from abhmp0013.oracle.com (abhmp0013.oracle.com [141.146.116.19])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w1EHsxJm000713;
-	Wed, 14 Feb 2018 17:54:59 GMT
-Received: from olila.local.net-space.pl (/10.175.183.161)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 14 Feb 2018 09:54:59 -0800
-Date: Wed, 14 Feb 2018 18:54:55 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>
-Subject: Re: [PATCH V2] sparc64: fix OF path names for sun4v systems
-Message-ID: <20180214175455.GC19041@olila.local.net-space.pl>
-References: <1517374188-175569-1-git-send-email-eric.snowberg@oracle.com>
-	<20180207115313.GB31868@olila.local.net-space.pl>
-	<8E3B6E60-0D25-45AB-8CDC-0EB149FCB95D@oracle.com>
-	<20180208151134.GW31868@olila.local.net-space.pl>
-	<C6ADE67F-92BC-4542-9FCE-D0E08E0EA6F4@oracle.com>
-	<20180209110456.GC31868@olila.local.net-space.pl>
-	<49698f66-602e-10c3-6120-7e836b734a80@physik.fu-berlin.de>
-	<20180209123352.GF31868@olila.local.net-space.pl>
-MIME-Version: 1.0
+	(envelope-from <dkiper@net-space.pl>) id 1em1OT-0006Ib-PW
+	for grub-devel@gnu.org; Wed, 14 Feb 2018 13:03:02 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:60683)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1em1OT-0006GI-Dp
+	for grub-devel@gnu.org; Wed, 14 Feb 2018 13:02:57 -0500
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1820496AbeBNRyT (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 14 Feb 2018 18:54:19 +0100
+Date: Wed, 14 Feb 2018 18:54:19 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Steve McIntyre <93sam@debian.org>,
+	Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH] Make grub-install check for errors from efibootmgr
+Message-ID: <20180214175419.GA30373@router-fw-old.local.net-space.pl>
+References: <20180130174405.GA11729@router-fw-old.local.net-space.pl>
+	<20180131214936.19655-1-steve@einval.com>
+	<20180206152923.GA15664@router-fw-old.local.net-space.pl>
+	<20180214153042.qfrv4wiedz6k2rz5@tack.einval.com>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180209123352.GF31868@olila.local.net-space.pl>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8805
-	signatures=668671
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=612
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1711220000 definitions=main-1802140212
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 156.151.31.85
+In-Reply-To: <20180214153042.qfrv4wiedz6k2rz5@tack.einval.com>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -81,21 +46,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Feb 2018 18:00:21 -0000
+X-List-Received-Date: Wed, 14 Feb 2018 18:03:05 -0000
 
-On Fri, Feb 09, 2018 at 01:33:52PM +0100, Daniel Kiper wrote:
-> On Fri, Feb 09, 2018 at 01:10:45PM +0100, John Paul Adrian Glaubitz wrote:
-> > On 02/09/2018 12:04 PM, Daniel Kiper wrote:
-> > >>Ok, do you want to remove it?  Or should I send out an updated patch?
-> > >
-> > >I will remove it before commit.
-> >
-> > Is it going in today? ;-)
+On Wed, Feb 14, 2018 at 03:30:48PM +0000, Steve McIntyre wrote:
+> Apologies for the delayed response - just found this in the archives
+> but for some reason I never got it in my inbox. Weird... :-/
 >
-> Sadly no. I am busy with other stuff. I will apply this and
-> other outstanding patches next week.
+> On Tue, Feb 06, 2018 at 04:29:23PM +0100, Daniel Kiper wrote:
+> >On Wed, Jan 31, 2018 at 09:49:36PM +0000, Steve McIntyre wrote:
+> >> Code is currently ignoring errors from efibootmgr, giving users
+> >> clearly bogus output like:
+> >>
+> >>         Setting up grub-efi-amd64 (2.02~beta3-4) ...
+> >>         Installing for x86_64-efi platform.
+> >>         Could not delete variable: No space left on device
+> >>         Could not prepare Boot variable: No space left on device
+> >>         Installation finished. No error reported.
+> >>
+> >> and then potentially unbootable systems. If efibootmgr fails,
+> >> grub-install should know that and report it!
+> >>
+> >> We've been using this patch in Debian now for some time, with no ill
+> >
+> >s/this/similar/? If you are OK I will change that during commit.
+>
+> Yup, perfect. :-)
+>
+> >If there are no objections I will commit this in a week or so.
+>
+> Please...
 
-Done!
+Applied!
+
+> --
+> Steve McIntyre, Cambridge, UK.                                steve@einval.com
+> We don't need no education.
+> We don't need no thought control.
+
+Ha! :-)))
 
 Daniel
 
