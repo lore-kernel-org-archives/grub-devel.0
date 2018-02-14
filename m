@@ -1,46 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1elXPw-0000x8-F9
-	for mharc-grub-devel@gnu.org; Tue, 13 Feb 2018 05:02:28 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58422)
+	id 1elzLy-0003mM-R8
+	for mharc-grub-devel@gnu.org; Wed, 14 Feb 2018 10:52:14 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33833)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1elXPp-0000uo-UE
-	for grub-devel@gnu.org; Tue, 13 Feb 2018 05:02:27 -0500
+	(envelope-from <steve@einval.com>) id 1elzLw-0003jP-Uo
+	for grub-devel@gnu.org; Wed, 14 Feb 2018 10:52:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1elXPl-0001v5-2x
-	for grub-devel@gnu.org; Tue, 13 Feb 2018 05:02:21 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:44603)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1elXPk-0001tE-RH
-	for grub-devel@gnu.org; Tue, 13 Feb 2018 05:02:16 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1elXPg-0027UU-W8>; Tue, 13 Feb 2018 11:02:13 +0100
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1elXPg-0014F9-N1>; Tue, 13 Feb 2018 11:02:12 +0100
-Subject: Re: LiMux GRUB-Patches
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Max Harmathy <max.harmathy@web.de>, phcoder@gmail.com
-References: <0fe1f5fe-01b2-7db8-7f64-143880dcaefb@in.tum.de>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <6c65d608-53d3-73e6-a6dc-a110de409ee2@physik.fu-berlin.de>
-Date: Tue, 13 Feb 2018 11:02:12 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.6.0
+	(envelope-from <steve@einval.com>) id 1elzLs-0006ay-3g
+	for grub-devel@gnu.org; Wed, 14 Feb 2018 10:52:13 -0500
+Received: from cheddar.halon.org.uk ([93.93.131.118]:40102)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <steve@einval.com>) id 1elz1e-0003xu-4Q
+	for grub-devel@gnu.org; Wed, 14 Feb 2018 10:31:14 -0500
+Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
+	(envelope-from <steve@einval.com>)
+	id 1elz1a-0001yJ-K7; Wed, 14 Feb 2018 15:31:10 +0000
+Received: from steve by tack.mossbank.org.uk with local (Exim 4.89)
+	(envelope-from <steve@einval.com>)
+	id 1elz1E-00077U-SL; Wed, 14 Feb 2018 15:30:48 +0000
+Date: Wed, 14 Feb 2018 15:30:48 +0000
+From: Steve McIntyre <steve@einval.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Steve McIntyre <93sam@debian.org>, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH] Make grub-install check for errors from efibootmgr
+Message-ID: <20180214153042.qfrv4wiedz6k2rz5@tack.einval.com>
+References: <20180130174405.GA11729@router-fw-old.local.net-space.pl>
+	<20180131214936.19655-1-steve@einval.com>
+	<20180206152923.GA15664@router-fw-old.local.net-space.pl>
 MIME-Version: 1.0
-In-Reply-To: <0fe1f5fe-01b2-7db8-7f64-143880dcaefb@in.tum.de>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20180206152923.GA15664@router-fw-old.local.net-space.pl>
+X-attached: none
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 130.133.4.66
+X-Received-From: 93.93.131.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -52,57 +47,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Feb 2018 10:02:28 -0000
+X-List-Received-Date: Wed, 14 Feb 2018 15:52:13 -0000
 
-Hi Max!
+Apologies for the delayed response - just found this in the archives
+but for some reason I never got it in my inbox. Weird... :-/
 
-On 02/13/2018 10:49 AM, Max Harmathy wrote:
-> The main reason why we have a patched version is to restrict the
-> fallback options using a password provided by the administrators (see
-> attachment). The fallback options basically provide the possibility to
-> drop to a root shell, which is not what you want on client systems in a
-> large enterprise environment.
+On Tue, Feb 06, 2018 at 04:29:23PM +0100, Daniel Kiper wrote:
+>On Wed, Jan 31, 2018 at 09:49:36PM +0000, Steve McIntyre wrote:
+>> Code is currently ignoring errors from efibootmgr, giving users
+>> clearly bogus output like:
+>>
+>>         Setting up grub-efi-amd64 (2.02~beta3-4) ...
+>>         Installing for x86_64-efi platform.
+>>         Could not delete variable: No space left on device
+>>         Could not prepare Boot variable: No space left on device
+>>         Installation finished. No error reported.
+>>
+>> and then potentially unbootable systems. If efibootmgr fails,
+>> grub-install should know that and report it!
+>>
+>> We've been using this patch in Debian now for some time, with no ill
+>
+>s/this/similar/? If you are OK I will change that during commit.
 
-I'm pretty sure it also works with the default GRUB package.
+Yup, perfect. :-)
 
-> There is a way to set a password in the Ubuntu package. I haven't looked
-> up in which way that mechanism comes from upstream grub or is added by
-> debian/ubuntu. Anyway it lets you set a password for all the entries or
-> for none. Thus we use the debian debconf mechanism to set a password for
-> the fallback options only.
+>If there are no objections I will commit this in a week or so.
 
-No, that's not what the password mechanism does, at least not the one
-in the Debian package - I'm not sure whether this was patched in Debian
-since I didn't check - but I am very confident that the password protection
-in GRUB2 does exactly that: It allows booting the default entry but not
-anything else.
-
-We've been using it here at the physics department at FU Berlin (I'm
-the SUSE guy you met who has his office here).
-
-> We very much appreciate the proposal for adding a simple configuration
-> interface as presented at FOSDEM. Please keep our use case in mind while
-> developing. I guess every desktop distribution would benefit from it,
-> since most of them have such fallback options.
-
-Did you actually try setting a password without patch GRUB2? We
-just added the following to /etc/grub.d/40_custom:
-
-#!/bin/sh
-exec tail -n +3 $0
-# This file provides an easy way to add custom menu entries.  Simply type the
-# menu entries you want to add after this comment.  Be careful not to change
-# the 'exec tail' line above.
-
-#Password Protection
-set superusers="root"
-password_pbkdf2 root grub.pbkdf2.sha512.10000.<password hash>
-
-Adrian
+Please...
 
 -- 
-  .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-   `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Steve McIntyre, Cambridge, UK.                                steve@einval.com
+We don't need no education.
+We don't need no thought control.
+
 
