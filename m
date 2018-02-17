@@ -1,58 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1emRdI-0004UR-Ix
-	for mharc-grub-devel@gnu.org; Thu, 15 Feb 2018 17:04:00 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54747)
+	id 1en51z-0001EQ-Ma
+	for mharc-grub-devel@gnu.org; Sat, 17 Feb 2018 11:08:07 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54679)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1emRdE-0004SE-8k
-	for grub-devel@gnu.org; Thu, 15 Feb 2018 17:03:59 -0500
+	(envelope-from <hjl.tools@gmail.com>) id 1en3m4-0000cA-Q0
+	for grub-devel@gnu.org; Sat, 17 Feb 2018 09:47:40 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1emRdD-0007gi-1e
-	for grub-devel@gnu.org; Thu, 15 Feb 2018 17:03:56 -0500
-Received: from mail-oi0-x241.google.com ([2607:f8b0:4003:c06::241]:44952)
+	(envelope-from <hjl.tools@gmail.com>) id 1en3lz-0006XM-Te
+	for grub-devel@gnu.org; Sat, 17 Feb 2018 09:47:36 -0500
+Received: from mail-pl0-x243.google.com ([2607:f8b0:400e:c01::243]:42844)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1emRdC-0007gG-S6
-	for grub-devel@gnu.org; Thu, 15 Feb 2018 17:03:54 -0500
-Received: by mail-oi0-x241.google.com with SMTP id b3so955109oib.11
-	for <grub-devel@gnu.org>; Thu, 15 Feb 2018 14:03:54 -0800 (PST)
+	(Exim 4.71) (envelope-from <hjl.tools@gmail.com>) id 1en3lz-0006XD-Nc
+	for grub-devel@gnu.org; Sat, 17 Feb 2018 09:47:31 -0500
+Received: by mail-pl0-x243.google.com with SMTP id 31so3253587ple.9
+	for <grub-devel@gnu.org>; Sat, 17 Feb 2018 06:47:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=eHIS5dmqJrMK8StH7mgzdrX0K4jCI2B0gWC+gbIe1dY=;
-	b=D8R27qVxZTJbo4WO+ND5bq7FmfzcfET8blNDAkiAgjCJI6uonQ1oDtW78EHZpEdt57
-	JCe9lwJpj8dyp5DeDxMcs+wZZHjOeb4un8K9j70UqthiiSGuyZOxSInmQ7gJufRFSftG
-	Kq8gA31f2GW9AGpO8yRpTzcrWC9P9fxA1rgRo6C/HVKtHu4eRBKWfLSJ0myIsBxD3BBH
-	OSDt3C/S0MB/lIMHV0iUDyzlAEk0C/9B2tNlmpM+sOObzsZ92TYnscDTF1UIwY+89yIp
-	KFcQ80blJG8Fp0LduV5Iat6T4Dv4xaiND2tOQP6+oONNP5Z2qnga0N9mc4g1+ybRDQ+q
-	1XKA==
+	h=date:from:to:subject:message-id:mime-version:content-disposition
+	:user-agent; bh=PPfdKmxmhLWDE9sm4asnbqOMJuYOIMtuNUHKTh6OGvo=;
+	b=P7LNX3v/cBmM/Os+komIgPdA3fDvz+4YOd5rBnA4Du9GKqONOSvU8QfZrueTsX49BO
+	qlco4UwJxJFG+gc4GWeyhp/AilGbvzHBhfgUhMwZbna2OEFY32PLTEmjbRPZewSN7cRX
+	TDqySKEAEFL+FY44eGyTVtANMbPvMpfsOwuKyt4n9dISOeaEvDlGUnMWO7sJir9C2kAl
+	OS9CXgWKlq7lw1oAW612BbQTM5tSTyCw2sue9JsIUiX78OYYvrp4gIntHUuDzSmOGWv1
+	oH0bk+Yxgwg5qxF6TxP/h2fWabdb82eZlMP80iGaaE7N/YP9ySILKoEZZkyjlbGE9tej
+	N/sg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=eHIS5dmqJrMK8StH7mgzdrX0K4jCI2B0gWC+gbIe1dY=;
-	b=UYhKTio9OGkerIsYmgKKH4XlLYjFfTmNDpjNvIbCt777I1yyJ5A+RIH+KMsWXIKeP4
-	Y23iViyLToOXyT+F46AQuOKFPotR6qvHTIbp8lIpHAl877ZB1GoGfs3r6qeepdEi1/na
-	tt/xuzNY9PK+fF69XvfwWqznffUFJToIi2WZnSVvsBruTTqfEoBU5Ey1PJm2rFqOcJx9
-	HiO8SQY5A7oz5wXOe/jbqIxqSnxBg3X5OO+dgmCqU/5OM1UJho1wEka7Q0SEnmfvaLSX
-	uIkL3RtjhrteAWxfNl0sBfBgOUqWjJO7X5PVzKstSn1zHrXT466W2IpSdXIL0xpIfOv5
-	t35w==
-X-Gm-Message-State: APf1xPA7vfl4LhvAsCGR8nGmGyYLAsTh4GJBYLwo5PXJ9uzmB8vImwcX
-	hjfcmn1mJNdh7EyXUk8HnZtIiDI3LNRwvY6I3dWYJQ==
-X-Google-Smtp-Source: AH8x224TJDokqNIdNBwL2aIktfwoJQeAIWsIMOD2h1cR/ZHip1tp7WND7Nwi4vJ/yBSjYs9dud8775lQl5gJkhQPERc=
-X-Received: by 10.202.216.69 with SMTP id p66mr3139071oig.100.1518732233766;
-	Thu, 15 Feb 2018 14:03:53 -0800 (PST)
+	h=x-gm-message-state:date:from:to:subject:message-id:mime-version
+	:content-disposition:user-agent;
+	bh=PPfdKmxmhLWDE9sm4asnbqOMJuYOIMtuNUHKTh6OGvo=;
+	b=C2wrqet2wglrWks4On8KBqToHCHC7xtcey0fAAp5XE4PjyC2sSPoGIQe0diQlpm9UQ
+	1DQ1aTHZtL3xdcVXNVos3X/VR3w0FbXZqafHmjtroEyptz7JYHekOqzvB2sTdIGjvtJg
+	N/yExAXF3r54iFPyY8aDpmPL1Qr/T9pl4QlNTgcjNbS7CYbK80HYURSUykCCO9FIN+yD
+	dkCkd+zcHCM2KOF5aaF8u00Asl0Io9d6KcMt2m0sYaqa2to08a97xNfSTIv/1Yxi6J8b
+	4laF7KBmSATR1uA0D4fmXaeNfx+VWg4PVRFF4mNdseWMbC7BekNTo8wls8g4YnrTvAY5
+	VhXw==
+X-Gm-Message-State: APf1xPAOfJK5ojk7MflFRBrLcaEgZMeiGe3BrHvZNJ/CR4Q0Qe8T6PQz
+	rcmRasB8cfrhA3SL6BmYldUCyQ==
+X-Google-Smtp-Source: AH8x227HpkVMFKM3DTrYUVE6kPj4oh6xGWmygmbwscOqCRLE8M6fuQlqifQJEBvUPsrRGN8lnNPdxg==
+X-Received: by 2002:a17:902:34a:: with SMTP id
+	68-v6mr9166659pld.276.1518878850206; 
+	Sat, 17 Feb 2018 06:47:30 -0800 (PST)
+Received: from gnu-tools-1.localdomain (c-73-93-86-59.hsd1.ca.comcast.net.
+	[73.93.86.59]) by smtp.gmail.com with ESMTPSA id
+	g17sm57052105pfh.134.2018.02.17.06.47.29 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Sat, 17 Feb 2018 06:47:29 -0800 (PST)
+Received: by gnu-tools-1.localdomain (Postfix, from userid 1000)
+	id 8894B21E38; Sat, 17 Feb 2018 06:47:28 -0800 (PST)
+Date: Sat, 17 Feb 2018 06:47:28 -0800
+From: "H.J. Lu" <hjl.tools@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] x86-64: Treat R_X86_64_PLT32 as R_X86_64_PC32
+Message-ID: <20180217144728.GA8637@gmail.com>
 MIME-Version: 1.0
-References: <20180131162700.21473-1-pjones@redhat.com>
-	<20180131162700.21473-2-pjones@redhat.com>
-In-Reply-To: <20180131162700.21473-2-pjones@redhat.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Thu, 15 Feb 2018 22:03:43 +0000
-Message-ID: <CAEaD8JP=xDr+jmFZ0i5+PrOjYKNjw-J1964Y6MEuLT-rKV0rvw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] .mod files: Strip annobin annotations and .eh_frame, 
-	and their relocations
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="001a113d362e4d7cb605654767f7"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.9.2 (2017-12-15)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4003:c06::241
+X-Received-From: 2607:f8b0:400e:c01::243
+X-Mailman-Approved-At: Sat, 17 Feb 2018 11:08:06 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -64,113 +71,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Feb 2018 22:03:59 -0000
+X-List-Received-Date: Sat, 17 Feb 2018 14:47:40 -0000
 
---001a113d362e4d7cb605654767f7
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Starting from binutils commit bd7ab16b4537788ad53521c45469a1bdae84ad4a:
 
-LGTM
+https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=bd7ab16b4537788ad53521c45469a1bdae84ad4a
 
-Le mer. 31 janv. 2018 =C3=A0 17:28, Peter Jones <pjones@redhat.com> a =C3=
-=A9crit :
+x86-64 assembler generates R_X86_64_PLT32, instead of R_X86_64_PC32, for
+32-bit PC-relative branches.  Grub2 should treat R_X86_64_PLT32 as
+R_X86_64_PC32.
 
-> This way debuginfo built from the .module will still include this
-> information, but the final result won't have the data we don't actually
-> need in the modules, either on-disk, loaded at runtime, or in prebuilt
-> images.
->
-> Signed-off-by: Peter Jones <pjones@redhat.com>
-> ---
->  grub-core/genmod.sh.in | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/grub-core/genmod.sh.in b/grub-core/genmod.sh.in
-> index 3de06ee018f..1250589b3f5 100644
-> --- a/grub-core/genmod.sh.in
-> +++ b/grub-core/genmod.sh.in
-> @@ -58,6 +58,10 @@ if test x@TARGET_APPLE_LINKER@ !=3D x1; then
->                 -K grub_mod_init -K grub_mod_fini \
->                 -K _grub_mod_init -K _grub_mod_fini \
->                 -R .note.gnu.gold-version -R .note.GNU-stack \
-> +               -R .gnu.build.attributes \
-> +               -R .rel.gnu.build.attributes \
-> +               -R .rela.gnu.build.attributes \
-> +               -R .eh_frame -R .rela.eh_frame -R .rel.eh_frame \
->                 -R .note -R .comment -R .ARM.exidx $tmpfile || exit 1
->         fi
->         if ! test -z "${TARGET_OBJ2ELF}"; then
-> --
-> 2.15.0
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Signed-off-by: H.J. Lu <hjl.tools@gmail.com>
+---
+ grub-core/efiemu/i386/loadcore64.c | 1 +
+ grub-core/kern/x86_64/dl.c         | 1 +
+ util/grub-mkimagexx.c              | 1 +
+ util/grub-module-verifier.c        | 1 +
+ 4 files changed, 4 insertions(+)
 
---001a113d362e4d7cb605654767f7
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+diff --git a/grub-core/efiemu/i386/loadcore64.c b/grub-core/efiemu/i386/loadcore64.c
+index e49d0b6ff..18facf47f 100644
+--- a/grub-core/efiemu/i386/loadcore64.c
++++ b/grub-core/efiemu/i386/loadcore64.c
+@@ -98,6 +98,7 @@ grub_arch_efiemu_relocate_symbols64 (grub_efiemu_segment_t segs,
+ 		    break;
+ 
+ 		  case R_X86_64_PC32:
++		  case R_X86_64_PLT32:
+ 		    err = grub_efiemu_write_value (addr,
+ 						   *addr32 + rel->r_addend
+ 						   + sym.off
+diff --git a/grub-core/kern/x86_64/dl.c b/grub-core/kern/x86_64/dl.c
+index 440690673..3a73e6e6c 100644
+--- a/grub-core/kern/x86_64/dl.c
++++ b/grub-core/kern/x86_64/dl.c
+@@ -70,6 +70,7 @@ grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
+ 	  break;
+ 
+ 	case R_X86_64_PC32:
++	case R_X86_64_PLT32:
+ 	  {
+ 	    grub_int64_t value;
+ 	    value = ((grub_int32_t) *addr32) + rel->r_addend + sym->st_value -
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+index a2bb05439..39d7efb91 100644
+--- a/util/grub-mkimagexx.c
++++ b/util/grub-mkimagexx.c
+@@ -841,6 +841,7 @@ SUFFIX (relocate_addresses) (Elf_Ehdr *e, Elf_Shdr *sections,
+ 		  break;
+ 
+ 		case R_X86_64_PC32:
++		case R_X86_64_PLT32:
+ 		  {
+ 		    grub_uint32_t *t32 = (grub_uint32_t *) target;
+ 		    *t32 = grub_host_to_target64 (grub_target_to_host32 (*t32)
+diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
+index 9179285a5..a79271f66 100644
+--- a/util/grub-module-verifier.c
++++ b/util/grub-module-verifier.c
+@@ -19,6 +19,7 @@ struct grub_module_verifier_arch archs[] = {
+       -1
+     }, (int[]){
+       R_X86_64_PC32,
++      R_X86_64_PLT32,
+       -1
+     }
+   },
+-- 
+2.14.3
 
-LGTM<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">Le mer. 31 janv. 20=
-18 =C3=A0 17:28, Peter Jones &lt;<a href=3D"mailto:pjones@redhat.com">pjone=
-s@redhat.com</a>&gt; a =C3=A9crit=C2=A0:<br></div><blockquote class=3D"gmai=
-l_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left=
-:1ex">This way debuginfo built from the .module will still include this<br>
-information, but the final result won&#39;t have the data we don&#39;t actu=
-ally<br>
-need in the modules, either on-disk, loaded at runtime, or in prebuilt<br>
-images.<br>
-<br>
-Signed-off-by: Peter Jones &lt;<a href=3D"mailto:pjones@redhat.com" target=
-=3D"_blank">pjones@redhat.com</a>&gt;<br>
----<br>
-=C2=A0grub-core/<a href=3D"http://genmod.sh.in" rel=3D"noreferrer" target=
-=3D"_blank">genmod.sh.in</a> | 4 ++++<br>
-=C2=A01 file changed, 4 insertions(+)<br>
-<br>
-diff --git a/grub-core/<a href=3D"http://genmod.sh.in" rel=3D"noreferrer" t=
-arget=3D"_blank">genmod.sh.in</a> b/grub-core/<a href=3D"http://genmod.sh.i=
-n" rel=3D"noreferrer" target=3D"_blank">genmod.sh.in</a><br>
-index 3de06ee018f..1250589b3f5 100644<br>
---- a/grub-core/<a href=3D"http://genmod.sh.in" rel=3D"noreferrer" target=
-=3D"_blank">genmod.sh.in</a><br>
-+++ b/grub-core/<a href=3D"http://genmod.sh.in" rel=3D"noreferrer" target=
-=3D"_blank">genmod.sh.in</a><br>
-@@ -58,6 +58,10 @@ if test x@TARGET_APPLE_LINKER@ !=3D x1; then<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 -K grub_mod_init -K=
- grub_mod_fini \<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 -K _grub_mod_init -=
-K _grub_mod_fini \<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 -R .note.gnu.gold-v=
-ersion -R .note.GNU-stack \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0-R .gnu.build.attri=
-butes \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0-R .rel.gnu.build.a=
-ttributes \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0-R .rela.gnu.build.=
-attributes \<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0-R .eh_frame -R .re=
-la.eh_frame -R .rel.eh_frame \<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 -R .note -R .commen=
-t -R .ARM.exidx $tmpfile || exit 1<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 fi<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 if ! test -z &quot;${TARGET_OBJ2ELF}&quot;; the=
-n<br>
---<br>
-2.15.0<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
-
---001a113d362e4d7cb605654767f7--
 
