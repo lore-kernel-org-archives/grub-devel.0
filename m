@@ -1,39 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1enmP1-0003YL-8z
-	for mharc-grub-devel@gnu.org; Mon, 19 Feb 2018 09:26:47 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34343)
+	id 1enu4e-0005yz-AV
+	for mharc-grub-devel@gnu.org; Mon, 19 Feb 2018 17:38:16 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47084)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pushbx@38.de>) id 1enmOw-0003Xp-2E
-	for grub-devel@gnu.org; Mon, 19 Feb 2018 09:26:46 -0500
+	(envelope-from <pjones@redhat.com>) id 1enu4c-0005vO-8c
+	for grub-devel@gnu.org; Mon, 19 Feb 2018 17:38:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pushbx@38.de>) id 1enmOs-00042P-Sw
-	for grub-devel@gnu.org; Mon, 19 Feb 2018 09:26:42 -0500
-Received: from mail.38.de ([81.209.249.38]:43567)
+	(envelope-from <pjones@redhat.com>) id 1enu4Z-0003vk-1m
+	for grub-devel@gnu.org; Mon, 19 Feb 2018 17:38:14 -0500
+Received: from mx3-rdu2.redhat.com ([66.187.233.73]:57176 helo=mx1.redhat.com)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pushbx@38.de>) id 1enmOs-00041f-Fl
-	for grub-devel@gnu.org; Mon, 19 Feb 2018 09:26:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=38.de;
-	s=mail; 
-	h=Content-Transfer-Encoding:Content-Type:MIME-Version:Date:Message-ID:Subject:From:To;
-	bh=+0wbEGQfd5CgOez5UUIaODyTJvTPusEM72inFxpwGpE=; 
-	b=GpyGdgfB8dIIjaCT/t0pajjiVnc82XwyC4Jjrdhmvil9DsDlJ3bajNRGiaRyJNTZF6Ia/us+UkF2M1UlpzBRtTqOVfIOTdggdFrPlFe2BxN3B5SMj7TdgPmdi1H/B1+1aWu1HcKOMGGbwEcB9LvtCWamrbBcQ+KiR2SEs9YONPs=;
-Received: from x59cc9b82.dyn.telefonica.de ([89.204.155.130]
-	helo=[192.168.1.3])
-	by mail.38.de with esmtpsa (TLSv1:DHE-RSA-AES128-SHA:128)
-	(Exim 4.80.1) (envelope-from <pushbx@38.de>) id 1enmOq-0004l8-5s
-	for grub-devel@gnu.org; Mon, 19 Feb 2018 15:26:36 +0100
+	(Exim 4.71) (envelope-from <pjones@redhat.com>) id 1enu4Y-0003vF-RD
+	for grub-devel@gnu.org; Mon, 19 Feb 2018 17:38:10 -0500
+Received: from smtp.corp.redhat.com (int-mx04.intmail.prod.int.rdu2.redhat.com
+	[10.11.54.4])
+	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mx1.redhat.com (Postfix) with ESMTPS id 7E40FEB6F0;
+	Mon, 19 Feb 2018 22:37:59 +0000 (UTC)
+Received: from trillian.uncooperative.org.com (dhcp-10-20-1-221.bss.redhat.com
+	[10.20.1.221])
+	by smtp.corp.redhat.com (Postfix) with ESMTP id 54FE02024CA6;
+	Mon, 19 Feb 2018 22:37:59 +0000 (UTC)
+From: Peter Jones <pjones@redhat.com>
 To: grub-devel@gnu.org
-From: "C. Masloch" <pushbx@38.de>
-Subject: [PATCH v2] chainloader: Fix wrong break condition (must be AND not,
-	OR)
-Message-ID: <988affe0-639c-de2c-67be-0d3f5cff7509@38.de>
-Date: Mon, 19 Feb 2018 15:26:35 +0100
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-GB
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x [fuzzy]
-X-Received-From: 81.209.249.38
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+	Peter Jones <pjones@redhat.com>
+Subject: [PATCH] Make pmtimer tsc calibration not take 51 seconds to fail.
+Date: Mon, 19 Feb 2018 17:37:56 -0500
+Message-Id: <20180219223756.23113-1-pjones@redhat.com>
+In-Reply-To: <20180129164226.GH16863@olila.local.net-space.pl>
+References: <20180129164226.GH16863@olila.local.net-space.pl>
+X-Scanned-By: MIMEDefang 2.78 on 10.11.54.4
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
+	(mx1.redhat.com [10.11.55.1]);
+	Mon, 19 Feb 2018 22:37:59 +0000 (UTC)
+X-Greylist: inspected by milter-greylist-4.5.16 (mx1.redhat.com [10.11.55.1]);
+	Mon, 19 Feb 2018 22:37:59 +0000 (UTC) for IP:'10.11.54.4'
+	DOMAIN:'int-mx04.intmail.prod.int.rdu2.redhat.com'
+	HELO:'smtp.corp.redhat.com' FROM:'pjones@redhat.com' RCPT:''
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 66.187.233.73
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,130 +53,215 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Feb 2018 14:26:46 -0000
+X-List-Received-Date: Mon, 19 Feb 2018 22:38:15 -0000
 
-The definition of bpb's num_total_sectors_16 and num_total_sectors_32
-is that either the 16-bit field is non-zero and is used (in which case
-eg mkfs.fat sets the 32-bit field to zero), or it is zero and the
-32-bit field is used. Therefore, a BPB is invalid only if *both*
-fields are zero; having one field as zero and the other as non-zero is
-the case to be expected. (Indeed, according to Microsoft's specification
-one of the fields *must* be zero, and the other non-zero.)
+On my laptop running at 2.4GHz, if I run a VM where tsc calibration
+using pmtimer will fail presuming a broken pmtimer, it takes ~51 seconds
+to do so (as measured with the stopwatch on my phone), with a tsc delta
+of 0x1cd1c85300, or around 125 billion cycles.
 
-This affects all users of grub_chainloader_patch_bpb which are in
-chainloader.c, freedos.c, and ntldr.c
+If instead of trying to wait for 5-200ms to show up on the pmtimer, we try
+to wait for 5-200us, it decides it's broken in ~0x2626aa0 TSCs, aka ~2.4
+million cycles, or more or less instantly.
 
-Some descriptions of the semantics of these two fields:
+Additionally, this reading the pmtimer was returning 0xffffffff anyway,
+and that's obviously an invalid return.  I've added a check for that and
+0 so we don't bother waiting for the test if what we're seeing is dead
+pins with no response at all.
 
-https://www.win.tue.nl/~aeb/linux/fs/fat/fat-1.html
+If "debug" is includes "pmtimer", you will see one of the following
+three outcomes.  If pmtimer gives all 0 or all 1 bits, you will see:
 
-> The old 2-byte fields "total number of sectors" and "number of
-> sectors per FAT" are now zero; this information is now found in
-> the new 4-byte fields.
+kern/i386/tsc_pmtimer.c:77: pmtimer: 0xffffff bad_reads: 1
+kern/i386/tsc_pmtimer.c:77: pmtimer: 0xffffff bad_reads: 2
+kern/i386/tsc_pmtimer.c:77: pmtimer: 0xffffff bad_reads: 3
+kern/i386/tsc_pmtimer.c:77: pmtimer: 0xffffff bad_reads: 4
+kern/i386/tsc_pmtimer.c:77: pmtimer: 0xffffff bad_reads: 5
+kern/i386/tsc_pmtimer.c:77: pmtimer: 0xffffff bad_reads: 6
+kern/i386/tsc_pmtimer.c:77: pmtimer: 0xffffff bad_reads: 7
+kern/i386/tsc_pmtimer.c:77: pmtimer: 0xffffff bad_reads: 8
+kern/i386/tsc_pmtimer.c:77: pmtimer: 0xffffff bad_reads: 9
+kern/i386/tsc_pmtimer.c:77: pmtimer: 0xffffff bad_reads: 10
+kern/i386/tsc_pmtimer.c:78: timer is broken; giving up.
 
-(Here given in the FAT32 EBPB section but the total sectors 16/32 bit
-fields semantic is true of FAT12 and FAT16 too.)
+This outcome was tested using qemu+kvm with UEFI (OVMF) firmware and
+these options: -machine pc-q35-2.10 -cpu Broadwell-noTSX
 
-https://wiki.osdev.org/FAT#BPB_.28BIOS_Parameter_Block.29
+If pmtimer gives any other bit patterns but is not actually marching
+forward fast enough to use for clock calibration, you will see:
 
-> 19 | 2 | The total sectors in the logical volume. If this value is 0,
-> it means there are more than 65535 sectors in the volume, and the actual
-> count is stored in "Large Sectors (bytes 32-35).
+kern/i386/tsc_pmtimer.c:121: pmtimer delta is 0x0 (1904 iterations)
+kern/i386/tsc_pmtimer.c:124: tsc delta is implausible: 0x2626aa0
 
-> 32 | 4 | Large amount of sector on media. This field is set if there
-> are more than 65535 sectors in the volume.
+This outcome was tested using grub compiled with GRUB_PMTIMER_IGNORE_BAD_READS
+defined (so as not to trip the bad read test) using qemu+kvm with UEFI
+(OVMF) firmware, and these options: -machine pc-q35-2.10 -cpu Broadwell-noTSX
 
-(Doesn't specify what the "large" field is set to when unused, but as
-mentioned mkfs.fat sets it to zero then.)
+If pmtimer actually works, you'll see something like:
 
-https://technet.microsoft.com/en-us/library/cc976796.aspx
+kern/i386/tsc_pmtimer.c:121: pmtimer delta is 0x0 (1904 iterations)
+kern/i386/tsc_pmtimer.c:124: tsc delta is implausible: 0x2626aa0
 
-> 0x13 | WORD | 0x0000 |
-> Small Sectors . The number of sectors on the volume represented in 16
-> bits (< 65,536). For volumes larger than 65,536 sectors, this field
-> has a value of zero and the Large Sectors field is used instead.
+This outcome was tested using qemu+kvm with UEFI (OVMF) firmware, and
+these options: -machine pc-i440fx-2.4 -cpu Broadwell-noTSX
 
-> 0x20 | DWORD | 0x01F03E00 |
-> Large Sectors . If the value of the Small Sectors field is zero, this
-> field contains the total number of sectors in the FAT16 volume. If the
-> value of the Small Sectors field is not zero, the value of this field
-> is zero.
+I've also tested this outcome on a real Intel Xeon E3-1275v3 on an Intel
+Server Board S1200V3RPS using the SDV.RP.B8 "Release" build here:
+https://firmware.intel.com/sites/default/files/UEFIDevKit_S1200RP_vB8.zip
 
-https://staff.washington.edu/dittrich/misc/fatgen103.pdf page 10
-
-> BPB_TotSec16 | 19 | 2 |
-> This field is the old 16-bit total count of sectors on the volume.
-> This count includes the count of all sectors in all four regions of the
-> volume. This field can be 0; if it is 0, then BPB_TotSec32 must be
-> non-zero. For FAT32 volumes, this field must be 0. For FAT12 and
-> FAT16 volumes, this field contains the sector count, and
-> BPB_TotSec32 is 0 if the total sector count “fits” (is less than
-> 0x10000).
-
-> BPB_TotSec32 | 32 | 4 |
-> This field is the new 32-bit total count of sectors on the volume.
-> This count includes the count of all sectors in all four regions of the
-> volume. This field can be 0; if it is 0, then BPB_TotSec16 must be
-> non-zero. For FAT32 volumes, this field must be non-zero. For
-> FAT12/FAT16 volumes, this field contains the sector count if
-> BPB_TotSec16 is 0 (count is greater than or equal to 0x10000).
-
-(This specifies that an unused BPB_TotSec32 field is set to zero.)
-
-Tested with lDebug booted in qemu via grub2's
-FreeDOS direct loading support, refer to
-https://bitbucket.org/ecm/ldosboot + https://bitbucket.org/ecm/ldebug
-
-Signed-off-by: C. Masloch <pushbx@38.de>
+Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
- grub-core/loader/i386/pc/chainloader.c |  2 +-
- include/grub/fat.h                     | 17 ++++++-----------
- 2 files changed, 7 insertions(+), 12 deletions(-)
+ grub-core/kern/i386/tsc_pmtimer.c | 109 +++++++++++++++++++++++++++++++-------
+ 1 file changed, 89 insertions(+), 20 deletions(-)
 
-diff --git a/grub-core/loader/i386/pc/chainloader.c b/grub-core/loader/i386/pc/chainloader.c
-index c79c4fe0f..18220b7aa 100644
---- a/grub-core/loader/i386/pc/chainloader.c
-+++ b/grub-core/loader/i386/pc/chainloader.c
-@@ -117,7 +117,7 @@ grub_chainloader_patch_bpb (void *bs, grub_device_t dev, grub_uint8_t dl)
+diff --git a/grub-core/kern/i386/tsc_pmtimer.c b/grub-core/kern/i386/tsc_pmtimer.c
+index c9c36169978..ca15c3aacd7 100644
+--- a/grub-core/kern/i386/tsc_pmtimer.c
++++ b/grub-core/kern/i386/tsc_pmtimer.c
+@@ -28,40 +28,101 @@
+ #include <grub/acpi.h>
+ #include <grub/cpu/io.h>
  
-       if (bpb->num_reserved_sectors == 0)
- 	break;
--      if (bpb->num_total_sectors_16 == 0 || bpb->num_total_sectors_32 == 0)
-+      if (bpb->num_total_sectors_16 == 0 && bpb->num_total_sectors_32 == 0)
- 	break;
++/*
++ * Define GRUB_PMTIMER_IGNORE_BAD_READS if you're trying to test a timer that's
++ * present but doesn't keep time well.
++ */
++// #define GRUB_PMTIMER_IGNORE_BAD_READS
++
+ grub_uint64_t
+ grub_pmtimer_wait_count_tsc (grub_port_t pmtimer,
+ 			     grub_uint16_t num_pm_ticks)
+ {
+   grub_uint32_t start;
+-  grub_uint32_t last;
+-  grub_uint32_t cur, end;
++  grub_uint64_t cur, end;
+   grub_uint64_t start_tsc;
+   grub_uint64_t end_tsc;
+-  int num_iter = 0;
++  unsigned int num_iter = 0;
++#ifndef GRUB_PMTIMER_IGNORE_BAD_READS
++  int bad_reads = 0;
++#endif
  
-       if (bpb->num_fats == 0)
-diff --git a/include/grub/fat.h b/include/grub/fat.h
-index 4a5aab793..8d7e4a1e5 100644
---- a/include/grub/fat.h
-+++ b/include/grub/fat.h
-@@ -28,20 +28,15 @@ struct grub_fat_bpb
-   grub_uint16_t bytes_per_sector;
-   grub_uint8_t sectors_per_cluster;
-   grub_uint16_t num_reserved_sectors;
--  grub_uint8_t num_fats;
--  /* 0x10 */
-+  grub_uint8_t num_fats;		/* 0x10 */
-   grub_uint16_t num_root_entries;
-   grub_uint16_t num_total_sectors_16;
--  grub_uint8_t media;
--  /*0 x15 */
-+  grub_uint8_t media;			/* 0x15 */
-   grub_uint16_t sectors_per_fat_16;
--  grub_uint16_t sectors_per_track;
--  /*0 x19 */
--  grub_uint16_t num_heads;
--  /*0 x1b */
--  grub_uint32_t num_hidden_sectors;
--  /* 0x1f */
--  grub_uint32_t num_total_sectors_32;
-+  grub_uint16_t sectors_per_track;	/* 0x18 */
-+  grub_uint16_t num_heads;		/* 0x1A */
-+  grub_uint32_t num_hidden_sectors;	/* 0x1C */
-+  grub_uint32_t num_total_sectors_32;	/* 0x20 */
-   union
-   {
-     struct
+-  start = grub_inl (pmtimer) & 0xffffff;
+-  last = start;
++  /*
++   * Some timers are 24-bit and some are 32-bit, but it doesn't make much
++   * difference to us.  Caring which one we have isn't really worth it since
++   * the low-order digits will give us enough data to calibrate TSC.  So just
++   * mask the top-order byte off.
++   */
++  cur = start = grub_inl (pmtimer) & 0xffffffUL;
+   end = start + num_pm_ticks;
+   start_tsc = grub_get_tsc ();
+   while (1)
+     {
+-      cur = grub_inl (pmtimer) & 0xffffff;
+-      if (cur < last)
+-	cur |= 0x1000000;
+-      num_iter++;
++      cur &= 0xffffffffff000000ULL;
++      cur |= grub_inl (pmtimer) & 0xffffffUL;
++
++      end_tsc = grub_get_tsc();
++
++#ifndef GRUB_PMTIMER_IGNORE_BAD_READS
++      /*
++       * If we get 10 reads in a row that are obviously dead pins, there's no
++       * reason to do this thousands of times.
++       */
++      if (cur == 0xffffffUL || cur == 0)
++	{
++	  bad_reads++;
++	  grub_dprintf ("pmtimer",
++			"pmtimer: 0x%"PRIxGRUB_UINT64_T" bad_reads: %d\n",
++			cur, bad_reads);
++	  grub_dprintf ("pmtimer", "timer is broken; giving up.\n");
++
++	  if (bad_reads == 10)
++	    return 0;
++	}
++#endif
++
++      if (cur < start)
++	cur += 0x1000000;
++
+       if (cur >= end)
+ 	{
+-	  end_tsc = grub_get_tsc ();
++	  grub_dprintf ("pmtimer", "pmtimer delta is 0x%"PRIxGRUB_UINT64_T"\n",
++			cur - start);
++	  grub_dprintf ("pmtimer", "tsc delta is 0x%"PRIxGRUB_UINT64_T"\n",
++			end_tsc - start_tsc);
+ 	  return end_tsc - start_tsc;
+ 	}
+-      /* Check for broken PM timer.
+-	 50000000 TSCs is between 5 ms (10GHz) and 200 ms (250 MHz)
+-	 if after this time we still don't have 1 ms on pmtimer, then
+-	 pmtimer is broken.
++
++      /*
++       * Check for broken PM timer.  1ms at 10GHz should be 1E+7 TSCs; at
++       * 250MHz it should be 2.5E6.  So if after 4E+7 TSCs on a 10GHz machine,
++       * we should have seen pmtimer show 4ms of change (i.e. cur =~
++       * start+14320); on a 250MHz machine that should be 16ms (start+57280).
++       * If after this a time we still don't have 1ms on pmtimer, then pmtimer
++       * is broken.
++       *
++       * Likewise, if our code is perfectly efficient and introduces no delays
++       * whatsoever, on a 10GHz system we should see a TSC delta of 3580 in
++       * ~3580 iterations.  On a 250MHz machine that should be ~900 iterations.
++       *
++       * With those factors in mind, there are two limits here.  There's a hard
++       * limit here at 8x our desired pm timer delta, picked as an arbitrarily
++       * large value that's still not a lot of time to humans, because if we
++       * get that far this is either an implausibly fast machine or the pmtimer
++       * is not running.  And there's another limit on 4x our 10GHz tsc delta
++       * without seeing cur converge on our target value.
+        */
+-      if ((num_iter & 0xffffff) == 0 && grub_get_tsc () - start_tsc > 5000000) {
+-	return 0;
+-      }
++      if ((++num_iter > (grub_uint32_t)num_pm_ticks << 3UL) ||
++	  end_tsc - start_tsc > 40000000)
++	{
++	  grub_dprintf ("pmtimer",
++			"pmtimer delta is 0x%"PRIxGRUB_UINT64_T" (%u iterations)\n",
++			cur - start, num_iter);
++	  grub_dprintf ("pmtimer",
++			"tsc delta is implausible: 0x%"PRIxGRUB_UINT64_T"\n",
++			end_tsc - start_tsc);
++	  return 0;
++	}
+     }
+ }
+ 
+@@ -74,12 +135,20 @@ grub_tsc_calibrate_from_pmtimer (void)
+ 
+   fadt = grub_acpi_find_fadt ();
+   if (!fadt)
+-    return 0;
++    {
++      grub_dprintf ("pmtimer", "No FADT found; not using pmtimer.\n");
++      return 0;
++    }
+   pmtimer = fadt->pmtimer;
+   if (!pmtimer)
+-    return 0;
++    {
++      grub_dprintf ("pmtimer", "FADT does not specify pmtimer; skipping.\n");
++      return 0;
++    }
+ 
+-  /* It's 3.579545 MHz clock. Wait 1 ms.  */
++  /*
++   * It's 3.579545 MHz clock. Wait 1 ms.
++   */
+   tsc_diff = grub_pmtimer_wait_count_tsc (pmtimer, 3580);
+   if (tsc_diff == 0)
+     return 0;
 -- 
-2.11.0
+2.15.0
+
 
