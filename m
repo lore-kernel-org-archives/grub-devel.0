@@ -1,32 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eoBWc-0000Mr-Ho
-	for mharc-grub-devel@gnu.org; Tue, 20 Feb 2018 12:16:18 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38539)
+	id 1eoBdY-0002Qs-Cx
+	for mharc-grub-devel@gnu.org; Tue, 20 Feb 2018 12:23:28 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40638)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1eoBWV-0000Ll-KF
-	for grub-devel@gnu.org; Tue, 20 Feb 2018 12:16:17 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1eoBdX-0002Qm-1U
+	for grub-devel@gnu.org; Tue, 20 Feb 2018 12:23:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1eoBWR-0008G1-B8
-	for grub-devel@gnu.org; Tue, 20 Feb 2018 12:16:11 -0500
-Received: from boksu.net-space.pl ([185.15.1.105]:42242)
+	(envelope-from <dkiper@net-space.pl>) id 1eoBdT-00057Z-2z
+	for grub-devel@gnu.org; Tue, 20 Feb 2018 12:23:27 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:42264)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1eoBWQ-0008Eb-W5
-	for grub-devel@gnu.org; Tue, 20 Feb 2018 12:16:07 -0500
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1eoBdS-000560-Mq
+	for grub-devel@gnu.org; Tue, 20 Feb 2018 12:23:23 -0500
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1828136AbeBTRQD (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 20 Feb 2018 18:16:03 +0100
-Date: Tue, 20 Feb 2018 18:16:03 +0100
+	id S1828082AbeBTRUR (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 20 Feb 2018 18:20:17 +0100
+Date: Tue, 20 Feb 2018 18:20:17 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: hjl.tools@gmail.com
+To: cjwatson@ubuntu.com
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] x86-64: Treat R_X86_64_PLT32 as R_X86_64_PC32
-Message-ID: <20180220171603.GD29532@router-fw-old.local.net-space.pl>
-References: <20180217144728.GA8637@gmail.com>
+Subject: Re: [PATCH] libgcrypt: Import replacement CRC operations
+Message-ID: <20180220172017.GE29532@router-fw-old.local.net-space.pl>
+References: <20180211001812.iznus6iw7hxs423r@riva.ucam.org>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180217144728.GA8637@gmail.com>
+In-Reply-To: <20180211001812.iznus6iw7hxs423r@riva.ucam.org>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -42,18 +42,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Feb 2018 17:16:17 -0000
+X-List-Received-Date: Tue, 20 Feb 2018 17:23:28 -0000
 
-On Sat, Feb 17, 2018 at 06:47:28AM -0800, H.J. Lu wrote:
-> Starting from binutils commit bd7ab16b4537788ad53521c45469a1bdae84ad4a:
+On Sun, Feb 11, 2018 at 12:18:12AM +0000, Colin Watson wrote:
+> The CRC implementation imported from libgcrypt 1.5.3 is arguably
+> non-free, due to being encumbered by the restrictive Internet Society
+> licence on RFCs (see e.g. https://wiki.debian.org/NonFreeIETFDocuments).
+> Fortunately, libgcrypt has since replaced it with a version that is both
+> reportedly better-optimised and doesn't suffer from this encumbrance.
 >
-> https://sourceware.org/git/?p=binutils-gdb.git;a=commit;h=bd7ab16b4537788ad53521c45469a1bdae84ad4a
+> The ideal solution would be to update to a new version of libgcrypt, and
+> I spent some time trying to do that.  However, util/import_gcry.py
+> requires complex modifications to cope with the new version, and I
+> stalled part-way through; furthermore, GRUB's libgcrypt tree already
+> contains some backports of upstream changes.  Rather than allowing the
+> perfect to be the enemy of the good, I think it's best to backport this
+> single change to at least sort out the licensing situation.  Doing so
+> won't make things any harder for a future wholesale upgrade.
 >
-> x86-64 assembler generates R_X86_64_PLT32, instead of R_X86_64_PC32, for
-> 32-bit PC-relative branches.  Grub2 should treat R_X86_64_PLT32 as
-> R_X86_64_PC32.
+> This commit is mostly a straightforward backport of
+> https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgcrypt.git;a=commitdiff;h=06e122baa3321483a47bbf82fd2a4540becfa0c9,
+> but I also imported bufhelp.h from libgcrypt 1.7.0 (newer versions
+> required further changes elsewhere).
 >
-> Signed-off-by: H.J. Lu <hjl.tools@gmail.com>
+> I've tested that "hashsum -h crc32" still produces correct output for a
+> variety of files on both i386-pc and x86_64-emu targets.
+>
+> Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
