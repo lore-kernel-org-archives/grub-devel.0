@@ -1,54 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eo9my-0005Ud-Px
-	for mharc-grub-devel@gnu.org; Tue, 20 Feb 2018 10:25:04 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40674)
+	id 1eoBIT-0000NZ-TW
+	for mharc-grub-devel@gnu.org; Tue, 20 Feb 2018 12:01:41 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34780)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <max.harmathy@web.de>) id 1eo9mx-0005UJ-Ak
-	for grub-devel@gnu.org; Tue, 20 Feb 2018 10:25:04 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1eoBIL-0000JT-48
+	for grub-devel@gnu.org; Tue, 20 Feb 2018 12:01:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <max.harmathy@web.de>) id 1eo9mt-00073c-Cl
-	for grub-devel@gnu.org; Tue, 20 Feb 2018 10:25:03 -0500
-Received: from mout.web.de ([212.227.15.14]:44459)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <max.harmathy@web.de>) id 1eo9mt-00073J-2a
-	for grub-devel@gnu.org; Tue, 20 Feb 2018 10:24:59 -0500
-Received: from [172.16.1.30] ([194.113.41.246]) by smtp.web.de (mrweb003
-	[213.165.67.108]) with ESMTPSA (Nemesis) id 0Lcxw8-1eNrSa11NI-00iEJN
-	for <grub-devel@gnu.org>; Tue, 20 Feb 2018 16:24:56 +0100
-Subject: Re: LiMux GRUB-Patches
-To: grub-devel@gnu.org
-References: <0fe1f5fe-01b2-7db8-7f64-143880dcaefb@in.tum.de>
-	<6c65d608-53d3-73e6-a6dc-a110de409ee2@physik.fu-berlin.de>
-From: Max Harmathy <max.harmathy@web.de>
-Message-ID: <93293770-b101-3c86-ade4-a8700601c56a@web.de>
-Date: Tue, 20 Feb 2018 16:23:37 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.6.0
-MIME-Version: 1.0
-In-Reply-To: <6c65d608-53d3-73e6-a6dc-a110de409ee2@physik.fu-berlin.de>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-GB
-Content-Transfer-Encoding: 8bit
-X-Provags-ID: V03:K0:CdFgvvujtYjC9g3WeqgvoeTHmTkPbo99gL7XaTKJqUcf4RUaUdU
-	wE9jd4r1aaaAiR7J9AkW6KK05WE6uCrBvgFX5f9eiUAkmUEykB0Uy7D7a3bu5jNLyyyyBYy
-	cJjVGDCsF4KsngxHiFOedRv3nzyBrTYidySqcm52cxs41x6yKcJ9AK4962pFd3T9ekYDAVO
-	rsTbwuK7rPqm5/cs7Bieg==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:Kwt50I9e/PI=:vUkkMLwdMq8GDxUK0hLXTJ
-	YaEbpeSC0Rz8Gpn4ub/mMBgRQgh/QqsZ6QHkdivD2ITtS0q6ky+ferWpNo3fgoOXPLvDn2Y+b
-	mGQqB38pQd+juMoeyhWhox1dDfTSdK+asoBkXeGIjSBUxGkkqXm5o1TAMQ676EByQfBBaaLiQ
-	szMs6eGJinoXeDp7kkurrLUnpMPayIf1kCwKvNV+B/jhmrgCBzj1xlNu/juoKbyg1BsqbihiO
-	4ieotpb6aNomHtIqmhtOsXehX5FSdlWSsDIL1FLGOqUA1+b7GaUzoz4uVjM1O/EoeFwMj7KnL
-	CGYCwRH/Y+oSikBR61cwdW6uEsNKxdZ4k5MzkjP3hKGdD4ab220Oxevh29/wH06yFFiLksYq4
-	ONdwbaL+Nq7o5i0WdiG9fGRJ28h+yJ06NwFKQy3b9DfDqGqtyiniXTzHzVjEsVGp05pqOYmV9
-	VDyGiyjRl3rj+b0aS6ZTarnouGE8eUCxmExXwSZwc6KxzLqSHnTN4CKyo82EJmAXfFYWR2k1M
-	LWMmj/sUtnLn42qfwEunpbJPd9QDUOGFsHyFNasvAfq8aq7P551E/Qi1WFDu02HQPELujpo0H
-	gocZryZDgnQF3knyD+pyt4JFQA193cRwCn+mfHgs8JUe3hEDrfYCQjPa+pcVnelnat3FsLD5b
-	M3YARHzDlLN2WJhESjsz1Fs0Q9J3RqwjL7+w0ySos+awEa//aV7/yRgmTjYoWkTrHuUv7hGvx
-	pHoQV3cgsBPQVO0g7fWO4Jzt7c+e1juv1IDQyeaEGD7czVcbII/GFlMOAm837MWD90prosuvb
-	Y6dkOjGAhfCPpXRfuzjklXy30X/Fj2QuL5bHXY/IhdT8DZisEQ=
+	(envelope-from <dkiper@net-space.pl>) id 1eoBID-00088Q-4G
+	for grub-devel@gnu.org; Tue, 20 Feb 2018 12:01:33 -0500
+Received: from boksu.net-space.pl ([185.15.1.105]:42226)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1eoBIC-00087E-OF
+	for grub-devel@gnu.org; Tue, 20 Feb 2018 12:01:25 -0500
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1828130AbeBTRBT (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 20 Feb 2018 18:01:19 +0100
+Date: Tue, 20 Feb 2018 18:01:19 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: pushbx@38.de
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v2] chainloader: Fix wrong break condition (must be AND
+	not, OR)
+Message-ID: <20180220170119.GC29532@router-fw-old.local.net-space.pl>
+References: <988affe0-639c-de2c-67be-0d3f5cff7509@38.de>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <988affe0-639c-de2c-67be-0d3f5cff7509@38.de>
+User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 212.227.15.14
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -60,34 +43,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Feb 2018 15:25:04 -0000
+X-List-Received-Date: Tue, 20 Feb 2018 17:01:39 -0000
 
-Hi Adrian!
+On Mon, Feb 19, 2018 at 03:26:35PM +0100, C. Masloch wrote:
+> The definition of bpb's num_total_sectors_16 and num_total_sectors_32
+> is that either the 16-bit field is non-zero and is used (in which case
+> eg mkfs.fat sets the 32-bit field to zero), or it is zero and the
+> 32-bit field is used. Therefore, a BPB is invalid only if *both*
+> fields are zero; having one field as zero and the other as non-zero is
+> the case to be expected. (Indeed, according to Microsoft's specification
+> one of the fields *must* be zero, and the other non-zero.)
+>
+> This affects all users of grub_chainloader_patch_bpb which are in
+> chainloader.c, freedos.c, and ntldr.c
+>
+> Some descriptions of the semantics of these two fields:
+>
+> https://www.win.tue.nl/~aeb/linux/fs/fat/fat-1.html
+>
+> > The old 2-byte fields "total number of sectors" and "number of
+> > sectors per FAT" are now zero; this information is now found in
+> > the new 4-byte fields.
+>
+> (Here given in the FAT32 EBPB section but the total sectors 16/32 bit
+> fields semantic is true of FAT12 and FAT16 too.)
+>
+> https://wiki.osdev.org/FAT#BPB_.28BIOS_Parameter_Block.29
+>
+> > 19 | 2 | The total sectors in the logical volume. If this value is 0,
+> > it means there are more than 65535 sectors in the volume, and the actual
+> > count is stored in "Large Sectors (bytes 32-35).
+>
+> > 32 | 4 | Large amount of sector on media. This field is set if there
+> > are more than 65535 sectors in the volume.
+>
+> (Doesn't specify what the "large" field is set to when unused, but as
+> mentioned mkfs.fat sets it to zero then.)
+>
+> https://technet.microsoft.com/en-us/library/cc976796.aspx
+>
+> > 0x13 | WORD | 0x0000 |
+> > Small Sectors . The number of sectors on the volume represented in 16
+> > bits (< 65,536). For volumes larger than 65,536 sectors, this field
+> > has a value of zero and the Large Sectors field is used instead.
+>
+> > 0x20 | DWORD | 0x01F03E00 |
+> > Large Sectors . If the value of the Small Sectors field is zero, this
+> > field contains the total number of sectors in the FAT16 volume. If the
+> > value of the Small Sectors field is not zero, the value of this field
+> > is zero.
+>
+> https://staff.washington.edu/dittrich/misc/fatgen103.pdf page 10
+>
+> > BPB_TotSec16 | 19 | 2 |
+> > This field is the old 16-bit total count of sectors on the volume.
+> > This count includes the count of all sectors in all four regions of the
+> > volume. This field can be 0; if it is 0, then BPB_TotSec32 must be
+> > non-zero. For FAT32 volumes, this field must be 0. For FAT12 and
+> > FAT16 volumes, this field contains the sector count, and
+> > BPB_TotSec32 is 0 if the total sector count ???fits??? (is less than
+> > 0x10000).
+>
+> > BPB_TotSec32 | 32 | 4 |
+> > This field is the new 32-bit total count of sectors on the volume.
+> > This count includes the count of all sectors in all four regions of the
+> > volume. This field can be 0; if it is 0, then BPB_TotSec16 must be
+> > non-zero. For FAT32 volumes, this field must be non-zero. For
+> > FAT12/FAT16 volumes, this field contains the sector count if
+> > BPB_TotSec16 is 0 (count is greater than or equal to 0x10000).
+>
+> (This specifies that an unused BPB_TotSec32 field is set to zero.)
+>
+> Tested with lDebug booted in qemu via grub2's
+> FreeDOS direct loading support, refer to
+> https://bitbucket.org/ecm/ldosboot + https://bitbucket.org/ecm/ldebug
+>
+> Signed-off-by: C. Masloch <pushbx@38.de>
 
-Thank you for the reply!
+I will add to the commit message that by the way you are fixing comments in include/grub/fat.h.
 
-Am 13.02.2018 um 11:02 schrieb John Paul Adrian Glaubitz:
-> Did you actually try setting a password without patch GRUB2? We
-> just added the following to /etc/grub.d/40_custom:
-> 
-> #!/bin/sh
-> exec tail -n +3 $0
-> # This file provides an easy way to add custom menu entries.  Simply
-> type the
-> # menu entries you want to add after this comment.  Be careful not to
-> change
-> # the 'exec tail' line above.
-> 
-> #Password Protection
-> set superusers="root"
-> password_pbkdf2 root grub.pbkdf2.sha512.10000.<password hash>
+Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-This works like a charm!
-Another upstream package we can use as is.
- Thank you!
-
-Probably we would have been able to go without patching in the first place.
-
-
-Max
+Daniel
 
