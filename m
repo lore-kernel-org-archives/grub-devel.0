@@ -1,37 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eo9JW-0004dH-UB
-	for mharc-grub-devel@gnu.org; Tue, 20 Feb 2018 09:54:38 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60954)
+	id 1eo9my-0005Ud-Px
+	for mharc-grub-devel@gnu.org; Tue, 20 Feb 2018 10:25:04 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40674)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1eo9JQ-0004at-Iq
-	for grub-devel@gnu.org; Tue, 20 Feb 2018 09:54:33 -0500
+	(envelope-from <max.harmathy@web.de>) id 1eo9mx-0005UJ-Ak
+	for grub-devel@gnu.org; Tue, 20 Feb 2018 10:25:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1eo9JN-0002M2-Hn
-	for grub-devel@gnu.org; Tue, 20 Feb 2018 09:54:32 -0500
-Received: from boksu.net-space.pl ([185.15.1.105]:42042)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1eo9JN-0002HN-5W
-	for grub-devel@gnu.org; Tue, 20 Feb 2018 09:54:29 -0500
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1828112AbeBTOso (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 20 Feb 2018 15:48:44 +0100
-Date: Tue, 20 Feb 2018 15:48:44 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: pjones@redhat.com
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 1/2] mkimage: avoid copying relocations for sections that
-	won't be copied.
-Message-ID: <20180220144844.GA29532@router-fw-old.local.net-space.pl>
-References: <20180131162700.21473-1-pjones@redhat.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180131162700.21473-1-pjones@redhat.com>
-User-Agent: Mutt/1.3.28i
+	(envelope-from <max.harmathy@web.de>) id 1eo9mt-00073c-Cl
+	for grub-devel@gnu.org; Tue, 20 Feb 2018 10:25:03 -0500
+Received: from mout.web.de ([212.227.15.14]:44459)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <max.harmathy@web.de>) id 1eo9mt-00073J-2a
+	for grub-devel@gnu.org; Tue, 20 Feb 2018 10:24:59 -0500
+Received: from [172.16.1.30] ([194.113.41.246]) by smtp.web.de (mrweb003
+	[213.165.67.108]) with ESMTPSA (Nemesis) id 0Lcxw8-1eNrSa11NI-00iEJN
+	for <grub-devel@gnu.org>; Tue, 20 Feb 2018 16:24:56 +0100
+Subject: Re: LiMux GRUB-Patches
+To: grub-devel@gnu.org
+References: <0fe1f5fe-01b2-7db8-7f64-143880dcaefb@in.tum.de>
+	<6c65d608-53d3-73e6-a6dc-a110de409ee2@physik.fu-berlin.de>
+From: Max Harmathy <max.harmathy@web.de>
+Message-ID: <93293770-b101-3c86-ade4-a8700601c56a@web.de>
+Date: Tue, 20 Feb 2018 16:23:37 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.6.0
+MIME-Version: 1.0
+In-Reply-To: <6c65d608-53d3-73e6-a6dc-a110de409ee2@physik.fu-berlin.de>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-GB
+Content-Transfer-Encoding: 8bit
+X-Provags-ID: V03:K0:CdFgvvujtYjC9g3WeqgvoeTHmTkPbo99gL7XaTKJqUcf4RUaUdU
+	wE9jd4r1aaaAiR7J9AkW6KK05WE6uCrBvgFX5f9eiUAkmUEykB0Uy7D7a3bu5jNLyyyyBYy
+	cJjVGDCsF4KsngxHiFOedRv3nzyBrTYidySqcm52cxs41x6yKcJ9AK4962pFd3T9ekYDAVO
+	rsTbwuK7rPqm5/cs7Bieg==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:Kwt50I9e/PI=:vUkkMLwdMq8GDxUK0hLXTJ
+	YaEbpeSC0Rz8Gpn4ub/mMBgRQgh/QqsZ6QHkdivD2ITtS0q6ky+ferWpNo3fgoOXPLvDn2Y+b
+	mGQqB38pQd+juMoeyhWhox1dDfTSdK+asoBkXeGIjSBUxGkkqXm5o1TAMQ676EByQfBBaaLiQ
+	szMs6eGJinoXeDp7kkurrLUnpMPayIf1kCwKvNV+B/jhmrgCBzj1xlNu/juoKbyg1BsqbihiO
+	4ieotpb6aNomHtIqmhtOsXehX5FSdlWSsDIL1FLGOqUA1+b7GaUzoz4uVjM1O/EoeFwMj7KnL
+	CGYCwRH/Y+oSikBR61cwdW6uEsNKxdZ4k5MzkjP3hKGdD4ab220Oxevh29/wH06yFFiLksYq4
+	ONdwbaL+Nq7o5i0WdiG9fGRJ28h+yJ06NwFKQy3b9DfDqGqtyiniXTzHzVjEsVGp05pqOYmV9
+	VDyGiyjRl3rj+b0aS6ZTarnouGE8eUCxmExXwSZwc6KxzLqSHnTN4CKyo82EJmAXfFYWR2k1M
+	LWMmj/sUtnLn42qfwEunpbJPd9QDUOGFsHyFNasvAfq8aq7P551E/Qi1WFDu02HQPELujpo0H
+	gocZryZDgnQF3knyD+pyt4JFQA193cRwCn+mfHgs8JUe3hEDrfYCQjPa+pcVnelnat3FsLD5b
+	M3YARHzDlLN2WJhESjsz1Fs0Q9J3RqwjL7+w0ySos+awEa//aV7/yRgmTjYoWkTrHuUv7hGvx
+	pHoQV3cgsBPQVO0g7fWO4Jzt7c+e1juv1IDQyeaEGD7czVcbII/GFlMOAm837MWD90prosuvb
+	Y6dkOjGAhfCPpXRfuzjklXy30X/Fj2QuL5bHXY/IhdT8DZisEQ=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 185.15.1.105
+X-Received-From: 212.227.15.14
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,64 +60,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Feb 2018 14:54:33 -0000
+X-List-Received-Date: Tue, 20 Feb 2018 15:25:04 -0000
 
-On Wed, Jan 31, 2018 at 11:26:59AM -0500, Peter Jones wrote:
-> Some versions of gcc include a plugin called "annobin", and in some
-> build systems this is enabled by default.  This plugin creates special
-> ELF note sections to track which ABI-breaking features are used by a
-> binary, as well as a series of relocations to annotate where.
->
-> If grub is compiled with this feature, then when grub-mkimage translates
-> the binary to another file format which does not strongly associate
-> relocation data with sections (i.e. when platform is *-efi), these
-> relocations appear to be against the .text section rather than the
-> original note section.  When the binary is loaded by the PE runtime
-> loader, hilarity ensues.
->
-> This issue is not necessarily limited to the annobin, but could arise
-> any time there are relocations in sections that are not represented in
-> grub-mkimage's output.
->
-> This patch seeks to avoid this issue by only including relocations that
-> refer to sections which will be included in the final binary.
->
-> As an aside, this should also obviate the need to avoid -funwind-tables,
-> -fasynchronous-unwind-tables, and any sections similar to .eh_frame in
-> the future.  I've tested it on x86-64-efi with the following gcc command
-> line options (as recorded by -grecord-gcc-flags), but I still need to
-> test the result on some other platforms that have been problematic in
-> the past (especially ARM Aarch64) before I feel comfortable making
-> changes to the configure.ac bits:
->
-> GNU C11 7.2.1 20180116 (Red Hat 7.2.1-7) -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow -msoft-float -mno-stack-arg-probe -mcmodel=large -mno-red-zone -m64 -mtune=generic -march=x86-64 -g3 -Os -freg-struct-return -fno-stack-protector -ffreestanding -funwind-tables -fasynchronous-unwind-tables -fno-strict-aliasing -fstack-clash-protection -fno-ident -fplugin=annobin
->
-> Signed-off-by: Peter Jones <pjones@redhat.com>
+Hi Adrian!
 
-In general I am OK with the idea but...
+Thank you for the reply!
 
-> ---
->  util/grub-mkimagexx.c | 81 ++++++++++++++++++++++++++++++++++++++++++++++-----
->  1 file changed, 73 insertions(+), 8 deletions(-)
->
-> diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-> index a2bb05439f0..b016b061c8c 100644
-> --- a/util/grub-mkimagexx.c
-> +++ b/util/grub-mkimagexx.c
-> @@ -708,6 +708,13 @@ arm_get_trampoline_size (Elf_Ehdr *e,
->  }
->  #endif
->
-> +static int
-> +SUFFIX (is_kept_section) (Elf_Shdr *s, const struct grub_install_image_target_desc *image_target);
-> +static int
-> +SUFFIX (is_kept_reloc_section) (Elf_Shdr *s, const struct grub_install_image_target_desc *image_target,
-> +				Elf_Shdr *sections, Elf_Half section_entsize, Elf_Half num_sections,
-> +				const char *strtab);
+Am 13.02.2018 um 11:02 schrieb John Paul Adrian Glaubitz:
+> Did you actually try setting a password without patch GRUB2? We
+> just added the following to /etc/grub.d/40_custom:
+> 
+> #!/bin/sh
+> exec tail -n +3 $0
+> # This file provides an easy way to add custom menu entries.  Simply
+> type the
+> # menu entries you want to add after this comment.  Be careful not to
+> change
+> # the 'exec tail' line above.
+> 
+> #Password Protection
+> set superusers="root"
+> password_pbkdf2 root grub.pbkdf2.sha512.10000.<password hash>
 
-Ugh... Could not you create a struct and pass the pointer to it here?
+This works like a charm!
+Another upstream package we can use as is.
+ Thank you!
 
-Daniel
+Probably we would have been able to go without patching in the first place.
 
-PS Please CC me on the patches next time.
+
+Max
 
