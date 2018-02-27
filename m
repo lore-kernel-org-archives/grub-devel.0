@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eqUAl-0004lN-U3
-	for mharc-grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:15 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37078)
+	id 1eqUAo-0004oM-Rd
+	for mharc-grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:18 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37094)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1eqUAh-0004i2-KT
-	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:14 -0500
+	(envelope-from <eric.snowberg@oracle.com>) id 1eqUAl-0004lO-UN
+	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1eqUAe-0008GC-Gn
-	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:11 -0500
-Received: from userp2120.oracle.com ([156.151.31.85]:55322)
+	(envelope-from <eric.snowberg@oracle.com>) id 1eqUAi-0008KT-Ph
+	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:15 -0500
+Received: from aserp2120.oracle.com ([141.146.126.78]:60804)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <eric.snowberg@oracle.com>)
-	id 1eqUAe-0008Fu-6k
-	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:08 -0500
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
-	by userp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w1R1W7Bm004731; Tue, 27 Feb 2018 01:35:07 GMT
+	id 1eqUAi-0008Iv-7R
+	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:12 -0500
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+	by aserp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w1R1WNeK083047; Tue, 27 Feb 2018 01:35:11 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
 	h=from : to : cc :
 	subject : date : message-id : in-reply-to : references : in-reply-to :
 	references; s=corp-2017-10-26;
-	bh=F8ivdBzpWwO/HiOA+ctIs/g3lXZaaqNJbiAo2mP4uaE=;
-	b=tP6PXNP6XayM24LY+uIFhcc5UuFKOwTM46pzJwmyuDnnLtMfQPw6i19c78OhfYSCzhYj
-	ybA4UrNnt3YaLtiWFGemqPqewe9LYKx2vMfHPfaty9imM4S0AkwINMnu9XwEjRNJWJ2N
-	7aGniJ5xxQlWSc1UcyOqVmG18LD8nuXN6Mg+Y5GJAf/yIE3O3f59HeMQsmM78pvp8v9Q
-	hqgn9LjbjfoDxVRlSE4yLwj4h79pZwmkFTIUI/aQmbK0M28e6ZzQgWNw7vgByKoVE5jR
-	7E+an/dKRPQCGZSh03xMsdTI4SqcdX73tjJFAfV2f/8nfhSxdvzrmQwmLIgc4qmx5dZm
-	Lw== 
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp2120.oracle.com with ESMTP id 2gcwe5r1s4-1
+	bh=wu5fglIIClQNupEVl3h6N1dmawk0PoQy7NgWkGeHVKU=;
+	b=hBg0uXHOK+wa57yZ9YDxji5eZWgox06ZWoPkVfk4ycI7Y3makiao9jDNDjcfdN7VpTCq
+	l3D2psnEszDoR0gpPxuA6/nyLK5bl2/mZ0mGzQW1G+6bZYafdDjOsleJdKaEyRFc+g/Z
+	72ciGtDc+vxWRwyQ7x/27/hrBDw6ANh2ahws+HlrwLEw0C93T3CUa5g2/IreXl/Nmzr3
+	sp4yq6JmSvB3pg4KNUotKcnc4/rEZXAZygvTJtClQHxpTz6s/n/3VI9lwyDg86h8xbXF
+	GZa7hd6rYDRuGzZ78T2e2xt81LosjZtCGScicnbbk01lE0C2ICBYptVCsUYznbZuRPhq
+	EQ== 
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by aserp2120.oracle.com with ESMTP id 2gcw7n83e4-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 27 Feb 2018 01:35:07 +0000
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w1R1Z6bl010614
+	Tue, 27 Feb 2018 01:35:11 +0000
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w1R1ZAVD008817
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=FAIL); Tue, 27 Feb 2018 01:35:06 GMT
+	verify=FAIL); Tue, 27 Feb 2018 01:35:11 GMT
 Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w1R1Z6O9001278;
-	Tue, 27 Feb 2018 01:35:06 GMT
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w1R1ZA1o031219;
+	Tue, 27 Feb 2018 01:35:10 GMT
 Received: from ca-qasparc20.us.oracle.com (/10.147.24.73)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 26 Feb 2018 17:35:06 -0800
+	with ESMTP ; Mon, 26 Feb 2018 17:35:10 -0800
 From: Eric Snowberg <eric.snowberg@oracle.com>
 To: grub-devel@gnu.org
 Cc: daniel.kiper@oracle.com, glaubitz@physik.fu-berlin.de,
 	Eric Snowberg <eric.snowberg@oracle.com>
-Subject: [PATCH 2/7] ieee1275: encode-unit command for 4 addr cell devs
-Date: Mon, 26 Feb 2018 17:34:15 -0800
-Message-Id: <f5128618661ac31a3068ce3384e0688cfb627de5.1519694571.git.eric.snowberg@oracle.com>
+Subject: [PATCH 3/7] ieee1275: set-address bus specific method
+Date: Mon, 26 Feb 2018 17:34:16 -0800
+Message-Id: <c6e4080a1c60c69a68e66779bd41f9a05e74ee1b.1519694571.git.eric.snowberg@oracle.com>
 X-Mailer: git-send-email 1.7.1
 In-Reply-To: <cover.1519694571.git.eric.snowberg@oracle.com>
 References: <cover.1519694571.git.eric.snowberg@oracle.com>
@@ -57,11 +57,11 @@ X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8816
 	signatures=668680
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=1
 	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=815
 	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
 	engine=8.0.1-1711220000 definitions=main-1802270014
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 156.151.31.85
+X-Received-From: 141.146.126.78
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -73,106 +73,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Feb 2018 01:35:14 -0000
+X-List-Received-Date: Tue, 27 Feb 2018 01:35:17 -0000
 
-Convert physical address to text unit-string.
+IEEE 1275-1994 Standard for Boot (Initialization Configuration)
+Firmware: Core Requirements and Practices
+E.3.2.2 Bus-specific methods for bus nodes
 
-Convert phys.lo ... phys-high, the numerical representation, to unit-string,
-the text string representation of a physical address within the address
-space defined by this device node. The number of cells in the list
-phys.lo ... phys.hi is determined by the value of the #address-cells property
-of this node.
+A package implementing the scsi-2 device type shall implement the
+following bus-specific method:
 
-This function is for devices with #address-cells == 4
+ set-address ( unit# target# -- )
+   Sets the SCSI target number (0x0..0xf) and unit number (0..7) to which
+   subsequent commands apply.
+
+This function is for devices with #address-cells == 2
 
 Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
 ---
- grub-core/kern/ieee1275/ieee1275.c |   46 ++++++++++++++++++++++++++++++++++++
- include/grub/ieee1275/ieee1275.h   |    7 +++++
- 2 files changed, 53 insertions(+), 0 deletions(-)
+ grub-core/kern/ieee1275/ieee1275.c |   38 ++++++++++++++++++++++++++++++++++++
+ include/grub/ieee1275/ieee1275.h   |    4 +++
+ 2 files changed, 42 insertions(+), 0 deletions(-)
 
 diff --git a/grub-core/kern/ieee1275/ieee1275.c b/grub-core/kern/ieee1275/ieee1275.c
-index 4617b36..7aef624 100644
+index 7aef624..7de87ac 100644
 --- a/grub-core/kern/ieee1275/ieee1275.c
 +++ b/grub-core/kern/ieee1275/ieee1275.c
-@@ -19,6 +19,7 @@
- 
- #include <grub/ieee1275/ieee1275.h>
- #include <grub/types.h>
-+#include <grub/misc.h>
- 
- #define IEEE1275_PHANDLE_INVALID  ((grub_ieee1275_cell_t) -1)
- #define IEEE1275_IHANDLE_INVALID  ((grub_ieee1275_cell_t) 0)
-@@ -523,6 +524,51 @@ grub_ieee1275_decode_unit4 (grub_ieee1275_ihandle_t ihandle,
+@@ -695,3 +695,41 @@ grub_ieee1275_milliseconds (grub_uint32_t *msecs)
+   *msecs = args.msecs;
    return 0;
  }
- 
-+char *
-+grub_ieee1275_encode_uint4 (grub_ieee1275_ihandle_t ihandle,
-+                            grub_uint32_t phy_lo, grub_uint32_t phy_hi,
-+                            grub_uint32_t lun_lo, grub_uint32_t lun_hi,
-+                            grub_size_t *size)
++
++int
++grub_ieee1275_set_address (grub_ieee1275_ihandle_t ihandle,
++                           grub_uint32_t target, grub_uint32_t lun)
 +{
-+  char *addr;
-+  struct encode_args
++  struct set_address
 +  {
 +    struct grub_ieee1275_common_hdr common;
 +    grub_ieee1275_cell_t method;
 +    grub_ieee1275_cell_t ihandle;
-+    grub_ieee1275_cell_t tgt_h;
-+    grub_ieee1275_cell_t tgt_l;
-+    grub_ieee1275_cell_t lun_h;
-+    grub_ieee1275_cell_t lun_l;
++    grub_ieee1275_cell_t tgt;
++    grub_ieee1275_cell_t lun;
 +    grub_ieee1275_cell_t catch_result;
-+    grub_ieee1275_cell_t size;
-+    grub_ieee1275_cell_t addr;
 +  }
 +  args;
 +
-+  INIT_IEEE1275_COMMON (&args.common, "call-method", 6, 3);
-+  args.method = (grub_ieee1275_cell_t) "encode-unit";
++  INIT_IEEE1275_COMMON (&args.common, "call-method", 4, 1);
++
++  /* IEEE 1275-1994 Standard for Boot (Initialization Configuration)
++     Firmware: Core Requirements and Practices
++     E.3.2.2 Bus-specific methods for bus nodes
++
++     A package implementing the scsi-2 device type shall implement the
++     following bus-specific method:
++
++     set-address ( unit# target# -- )
++     Sets the SCSI target number (0x0..0xf) and unit number (0..7) to which
++     subsequent commands apply. */
++  args.method = (grub_ieee1275_cell_t) "set-address";
 +  args.ihandle = ihandle;
++  args.tgt = target;
++  args.lun = lun;
 +
-+  args.tgt_l = phy_lo;
-+  args.tgt_h = phy_hi;
-+  args.lun_l = lun_lo;
-+  args.lun_h = lun_hi;
-+  args.catch_result = 1;
++  if (IEEE1275_CALL_ENTRY_FN (&args) == -1)
++    return -1;
 +
-+  if ((IEEE1275_CALL_ENTRY_FN (&args) == -1) || (args.catch_result))
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, "encode-unit failed\n");
-+      return 0;
-+    }
-+
-+  addr = (void *)args.addr;
-+  *size = args.size;
-+  addr = grub_strdup ((char *)args.addr);
-+  return addr;
++  return args.catch_result;
 +}
-+
-+
- 
- int
- grub_ieee1275_claim (grub_addr_t addr, grub_size_t size, unsigned int align,
 diff --git a/include/grub/ieee1275/ieee1275.h b/include/grub/ieee1275/ieee1275.h
-index b1940c2..5404ed6 100644
+index 5404ed6..1ba9f27 100644
 --- a/include/grub/ieee1275/ieee1275.h
 +++ b/include/grub/ieee1275/ieee1275.h
-@@ -218,6 +218,13 @@ int EXPORT_FUNC(grub_ieee1275_decode_unit4) (grub_ieee1275_ihandle_t ihandle,
-                                              grub_uint32_t *lun_lo,
-                                              grub_uint32_t *lun_hi);
+@@ -211,6 +211,10 @@ int EXPORT_FUNC(grub_ieee1275_set_color) (grub_ieee1275_ihandle_t ihandle,
+ 					  int index, int r, int g, int b);
+ int EXPORT_FUNC(grub_ieee1275_milliseconds) (grub_uint32_t *msecs);
  
-+char *EXPORT_FUNC(grub_ieee1275_encode_uint4) (grub_ieee1275_ihandle_t ihandle,
-+                                             grub_uint32_t phy_lo,
-+                                             grub_uint32_t phy_hi,
-+                                             grub_uint32_t lun_lo,
-+                                             grub_uint32_t lun_hi,
-+                                             grub_size_t *size);
++int EXPORT_FUNC(grub_ieee1275_set_address) (grub_ieee1275_ihandle_t ihandle,
++                                            grub_uint32_t target,
++                                            grub_uint32_t lun);
 +
- 
- 
- grub_err_t EXPORT_FUNC(grub_claimmap) (grub_addr_t addr, grub_size_t size);
+ int EXPORT_FUNC(grub_ieee1275_decode_unit4) (grub_ieee1275_ihandle_t ihandle,
+                                              void *addr, grub_size_t size,
+                                              grub_uint32_t *phy_lo,
 -- 
 1.7.1
 
