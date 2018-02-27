@@ -1,47 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eqanN-00067o-4v
-	for mharc-grub-devel@gnu.org; Tue, 27 Feb 2018 03:39:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52809)
+	id 1eqe6s-0004ne-3D
+	for mharc-grub-devel@gnu.org; Tue, 27 Feb 2018 07:11:54 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48747)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1eqanK-00064i-FJ
-	for grub-devel@gnu.org; Tue, 27 Feb 2018 03:39:31 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1eqe6p-0004nN-Ll
+	for grub-devel@gnu.org; Tue, 27 Feb 2018 07:11:52 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1eqanI-0001wQ-Kd
-	for grub-devel@gnu.org; Tue, 27 Feb 2018 03:39:30 -0500
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::1]:15416)
+	(envelope-from <daniel.kiper@oracle.com>) id 1eqe6k-0007Gn-LT
+	for grub-devel@gnu.org; Tue, 27 Feb 2018 07:11:51 -0500
+Received: from aserp2120.oracle.com ([141.146.126.78]:46372)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1eqanI-0001tQ-4p
-	for grub-devel@gnu.org; Tue, 27 Feb 2018 03:39:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1519720764;
-	s=strato-dkim-0002; d=aepfle.de;
-	h=Content-Transfer-Encoding:Message-Id:Date:Subject:Cc:To:From:
-	X-RZG-CLASS-ID:X-RZG-AUTH:From:Subject:Sender;
-	bh=I8Suvr2gAo9Ndsrt9B44GT8Sr2F68AfYOqKbeVBHx6o=;
-	b=Q9QTPhjsEWZt/sJKwsGsRd1X23KwEZozcdwL5L6HRqdYsERzTqI8TmPbVePq5N7XLR
-	I5tOh2AiC1kl75OYYys3WEJfdAj+Gfa6/JQ2D2jVD1OnYJsJgyqgONgaXZuqDUmvjDw0
-	P6i4wYRtoG2Pxq61kBgKLuVMKXmjUmJPE813r5/JehxH0OCo8miuV7BPDf0SiPkeseYq
-	uwlgDo9LuQ5rU2Wgl7TnubqH10J6NCeWbGmUDjBZlBcswnzHAnf1km+aoBc7zOj1OweK
-	ePVDRw2GhwuL8vrC1mzgn+pQAvT9DxoowCoWXsII+89Q0tRvR76pmbirtdR9uW35gGQv
-	aBpg==
-X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QXkBR9MXjAuzpIG0mv9coXAgc1+lb4Esstf6UEufFpy8L/NK2kKUAyDFSMDbcP
-X-RZG-CLASS-ID: mo00
-Received: from sender ([2001:a62:816:91ff:a572:884d:f51d:1a86])
-	by smtp.strato.de (RZmta 42.19 AUTH) with ESMTPSA id L0854au1R8dOMet
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve secp521r1
-	with 521 ECDH bits, eq. 15360 bits RSA))
-	(Client did not present a certificate);
-	Tue, 27 Feb 2018 09:39:24 +0100 (CET)
-From: Olaf Hering <olaf@aepfle.de>
-To: grub-devel@gnu.org
-Cc: Olaf Hering <olaf@aepfle.de>
-Subject: [PATCH] grub-install: locale depends on nls
-Date: Tue, 27 Feb 2018 09:39:20 +0100
-Message-Id: <20180227083920.24703-1-olaf@aepfle.de>
-X-Mailer: git-send-email 2.16.2
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1eqe6k-0007GN-3p
+	for grub-devel@gnu.org; Tue, 27 Feb 2018 07:11:46 -0500
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+	by aserp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w1RC6XYO131610; Tue, 27 Feb 2018 12:11:45 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	in-reply-to; s=corp-2017-10-26;
+	bh=T7bYcbrPaQE/rX8TXlvibB4wQD/ZUu9I9El7DJWGyeM=;
+	b=csTHnO/+psgAATRkByowNg5fUyi5L1hsLAlvJAWhP+vZKHDOqwnSZVbRBE49fSBaNLJN
+	335oZcbxn7SvEwTbYXFKRmStIPOWX6L6SzsT65M08C/GM95dLFvdCOXJePHEVsGp+j3i
+	WcdWBJRkpOByrcLSL+gBednE/iQUf4jNLJ+Ds7pGUd3WMQiT5hHCBYajmy4muc85bu4x
+	hSg7VMNx1cE+456xAHZ7wuS4E795h132kjCG5me6n2OApSX3vly5sT+mo1T0LEEhYMa0
+	wLy1VVirQ+K0FR/LDz1fVVzsJgC2OtRHjqjUxDMDPLfNt70ErIIgMmRLxyix/VxS/i9v
+	qw== 
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by aserp2120.oracle.com with ESMTP id 2gd659r8uh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 27 Feb 2018 12:11:45 +0000
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w1RCBi3v027659
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=FAIL); Tue, 27 Feb 2018 12:11:45 GMT
+Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
+	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w1RCBiKr025375;
+	Tue, 27 Feb 2018 12:11:44 GMT
+Received: from olila.local.net-space.pl (/10.175.161.185)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 27 Feb 2018 04:11:44 -0800
+Date: Tue, 27 Feb 2018 13:11:40 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Leif Lindholm <leif.lindholm@linaro.org>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 00/10] various cleanup
+Message-ID: <20180227121140.GS20614@olila.local.net-space.pl>
+References: <20180201181858.1472-1-leif.lindholm@linaro.org>
+	<20180215103418.GR19041@olila.local.net-space.pl>
+	<20180223221108.GI20614@olila.local.net-space.pl>
+	<20180226131548.4fvpyjrpgwogo7da@bivouac.eciton.net>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 2a01:238:20a:202:5300::1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20180226131548.4fvpyjrpgwogo7da@bivouac.eciton.net>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8816
+	signatures=668680
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1711220000 definitions=main-1802270152
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 141.146.126.78
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -53,162 +76,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Feb 2018 08:39:32 -0000
+X-List-Received-Date: Tue, 27 Feb 2018 12:11:52 -0000
 
-With --disable-nls no locales exist.
-Avoid runtime error by wrapping install logic inside ENABLE_NLS.
+On Mon, Feb 26, 2018 at 01:15:49PM +0000, Leif Lindholm wrote:
+> On Fri, Feb 23, 2018 at 11:11:08PM +0100, Daniel Kiper wrote:
+> > > > 9-10/10 Switches to use the arm/arm64 kernel header structs in the
+> > > >         "file" command".
+> > >
+> > > I am OK, excluding patch 9, with this patch series. If there are no
+> > > objections I will apply patches 1-8 and 10 next week.
+> >
+> > Due to conflicts in patch 10 I have just applied patches 1-8.
+> > Please repost patches 9 and 10.
+>
+> I could re-post them, but they would look identical.
+> I'm a bit confused as to what the conflict is, since I can rebase the
+> two commits onto current master without issues, and cherry-pick them
+> cleanly.
+>
+> Could you try cherry-picking them from
+> https://git.linaro.org/people/leif.lindholm/grub.git/log/?h=linux-cleanup
+> ?
+>
+> If you still have issues, can you show me the conflict?
 
-Signed-off-by: Olaf Hering <olaf@aepfle.de>
----
- util/grub-install-common.c | 108 +++++++++++++++++++++++++--------------------
- 1 file changed, 59 insertions(+), 49 deletions(-)
+It looks that I was not clear enough. Sorry about that. I had some comments for
+patch 9. So, I decided to skip it and apply patch 10 after 8. Sadly it looks that
+patch 10 depends on some changes in patch 9, so, I was not able to apply it. Hence,
+please fix patch 9, as I ask for, and repost both patch 9 and 10.
 
---- a/util/grub-install-common.c
-+++ b/util/grub-install-common.c
-@@ -725,13 +725,69 @@ grub_install_get_platform_platform (enum grub_install_plat platid)
-   return platforms[platid].platform;
- }
- 
-+static void
-+grub_install_copy_nls(const char *src, const char *dst)
-+{
-+#if (defined (GRUB_UTIL) && defined(ENABLE_NLS) && ENABLE_NLS)
-+  char *dst_locale;
-+
-+  dst_locale = grub_util_path_concat (2, dst, "locale");
-+  grub_install_mkdir_p (dst_locale);
-+  clean_grub_dir (dst_locale);
-+
-+  if (install_locales.is_default)
-+    {
-+      char *srcd = grub_util_path_concat (2, src, "po");
-+      copy_by_ext (srcd, dst_locale, ".mo", 0);
-+      copy_locales (dst_locale);
-+      free (srcd);
-+    }
-+  else
-+    {
-+      const char *locale_dir = get_localedir ();
-+
-+      for (i = 0; i < install_locales.n_entries; i++)
-+	{
-+	  char *srcf = grub_util_path_concat_ext (3, src,
-+						"po",
-+						install_locales.entries[i],
-+						".mo");
-+	  char *dstf = grub_util_path_concat_ext (2, dst_locale,
-+						install_locales.entries[i],
-+						".mo");
-+	  if (grub_install_compress_file (srcf, dstf, 0))
-+	    {
-+	      free (srcf);
-+	      free (dstf);
-+	      continue;
-+	    }
-+	  free (srcf);
-+	  srcf = grub_util_path_concat_ext (4,
-+						 locale_dir,
-+						 install_locales.entries[i],
-+						 "LC_MESSAGES",
-+						 PACKAGE,
-+						 ".mo");
-+	  if (grub_install_compress_file (srcf, dstf, 0))
-+	    {
-+	      free (srcf);
-+	      free (dstf);
-+	      continue;
-+	    }
-+	  grub_util_error (_("cannot find locale `%s'"),
-+			   install_locales.entries[i]);
-+	}
-+    }
-+  free (dst_locale);
-+#endif
-+}
- 
- void
- grub_install_copy_files (const char *src,
- 			 const char *dst,
- 			 enum grub_install_plat platid)
- {
--  char *dst_platform, *dst_locale, *dst_fonts;
-+  char *dst_platform, *dst_fonts;
-   const char *pkgdatadir = grub_util_get_pkgdatadir ();
-   char *themes_dir;
- 
-@@ -742,13 +798,12 @@ grub_install_copy_files (const char *src,
-     dst_platform = grub_util_path_concat (2, dst, platform);
-     free (platform);
-   }
--  dst_locale = grub_util_path_concat (2, dst, "locale");
-   dst_fonts = grub_util_path_concat (2, dst, "fonts");
-   grub_install_mkdir_p (dst_platform);
--  grub_install_mkdir_p (dst_locale);
-   clean_grub_dir (dst);
-   clean_grub_dir (dst_platform);
--  clean_grub_dir (dst_locale);
-+
-+  grub_install_copy_nls(src, dst);
- 
-   if (install_modules.is_default)
-     copy_by_ext (src, dst_platform, ".mod", 1);
-@@ -797,50 +852,6 @@ grub_install_copy_files (const char *src,
-       free (dstf);
-     }
- 
--  if (install_locales.is_default)
--    {
--      char *srcd = grub_util_path_concat (2, src, "po");
--      copy_by_ext (srcd, dst_locale, ".mo", 0);
--      copy_locales (dst_locale);
--      free (srcd);
--    }
--  else
--    {
--      const char *locale_dir = get_localedir ();
--
--      for (i = 0; i < install_locales.n_entries; i++)
--	{
--	  char *srcf = grub_util_path_concat_ext (3, src,
--						"po",
--						install_locales.entries[i],
--						".mo");
--	  char *dstf = grub_util_path_concat_ext (2, dst_locale,
--						install_locales.entries[i],
--						".mo");
--	  if (grub_install_compress_file (srcf, dstf, 0))
--	    {
--	      free (srcf);
--	      free (dstf);
--	      continue;
--	    }
--	  free (srcf);
--	  srcf = grub_util_path_concat_ext (4,
--						 locale_dir,
--						 install_locales.entries[i],
--						 "LC_MESSAGES",
--						 PACKAGE,
--						 ".mo");
--	  if (grub_install_compress_file (srcf, dstf, 0))
--	    {
--	      free (srcf);
--	      free (dstf);
--	      continue;
--	    }
--	  grub_util_error (_("cannot find locale `%s'"),
--			   install_locales.entries[i]);
--	}
--    }
--
-   if (install_themes.is_default)
-     {
-       install_themes.is_default = 0;
-@@ -903,7 +914,6 @@ grub_install_copy_files (const char *src,
-     }
- 
-   free (dst_platform);
--  free (dst_locale);
-   free (dst_fonts);
- }
- 
+I hope that helps.
+
+Daniel
 
