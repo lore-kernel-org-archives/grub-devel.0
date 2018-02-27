@@ -1,65 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eqIdI-0001JA-D0
-	for mharc-grub-devel@gnu.org; Mon, 26 Feb 2018 08:15:56 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59717)
+	id 1eqUAb-0004dO-Md
+	for mharc-grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37043)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1eqIdH-0001Iy-1T
-	for grub-devel@gnu.org; Mon, 26 Feb 2018 08:15:55 -0500
+	(envelope-from <eric.snowberg@oracle.com>) id 1eqUAY-0004cz-TL
+	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1eqIdG-0006iJ-3P
-	for grub-devel@gnu.org; Mon, 26 Feb 2018 08:15:55 -0500
-Received: from mail-wr0-x22a.google.com ([2a00:1450:400c:c0c::22a]:44791)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1eqIdF-0006hf-Qu
-	for grub-devel@gnu.org; Mon, 26 Feb 2018 08:15:54 -0500
-Received: by mail-wr0-x22a.google.com with SMTP id v65so21132290wrc.11
-	for <grub-devel@gnu.org>; Mon, 26 Feb 2018 05:15:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=k3X7hhlDENkKIbh2s7D38W1aaT/CD2S5w6lm1y9Fht4=;
-	b=f9WWDYnAA1/Lnr0OgzWDJBiksGbaquz/lbAiZcsV7MyjWmskmGF0rysLcgPNoLGah8
-	cS6vh8GddzV1fnZ+Q9bUCpynVvPJ5iuO1DoxNlHArQSZOEsZkOp3BuaG6UNTQFqmLvHF
-	mymXrIjIY1JQkta98zO8Y3SQ0+CInhS3wvkwA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=k3X7hhlDENkKIbh2s7D38W1aaT/CD2S5w6lm1y9Fht4=;
-	b=Id9crnrzuKkGLLAzaQe4lA6DTeUEhr8SkUqhX2WQppU+Q4B6ciR0s2DGKEJGBWN9ft
-	a6Wyz8cVxjhA6ShbwW6P2zyr/Da4JpPiLSJyA1kvunnITnDQNEZ4CSTcqxWoNmhKw3Zg
-	YnTwN98NhFoBbD32k/38I7ZtPgbJE4cJjBpuuB82yV6ka2Q2Cq08oSRi0V9mwy3Vt1ya
-	xQFETfXlItLWok9xXKfZDHC58WTn4ZMqOfGFfpaxt/K0LoEf+o0jtXvb7p1UW+BAcx85
-	HRRkHFwlSe7zZZEze7uffQOY22yPnNaJUXLnwT/ESj5o8lytxHDoyA0NkEK8HYTsEBW+
-	EGOA==
-X-Gm-Message-State: APf1xPAafYzEioQ1DgOHO+esXJnj+lp0TL3ShXJeyj6oKwR4mdPvxQ6Q
-	rONDs0vF/3+vDoCAg8tLCXD1OA==
-X-Google-Smtp-Source: AG47ELv+RTTwqtVCIkX3npOtQC8ITwmQe8XEwtbvv0EgJ6QH0mbcA7bZTonI3GR1xciUSwEoFSASeA==
-X-Received: by 10.223.144.35 with SMTP id h32mr1456927wrh.2.1519650952417;
-	Mon, 26 Feb 2018 05:15:52 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	g96sm8723699wrd.73.2018.02.26.05.15.50
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Mon, 26 Feb 2018 05:15:51 -0800 (PST)
-Date: Mon, 26 Feb 2018 13:15:49 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 00/10] various cleanup
-Message-ID: <20180226131548.4fvpyjrpgwogo7da@bivouac.eciton.net>
-References: <20180201181858.1472-1-leif.lindholm@linaro.org>
-	<20180215103418.GR19041@olila.local.net-space.pl>
-	<20180223221108.GI20614@olila.local.net-space.pl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180223221108.GI20614@olila.local.net-space.pl>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c0c::22a
+	(envelope-from <eric.snowberg@oracle.com>) id 1eqUAV-00087u-PH
+	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:02 -0500
+Received: from userp2120.oracle.com ([156.151.31.85]:55132)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <eric.snowberg@oracle.com>)
+	id 1eqUAV-00083m-Gg
+	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:34:59 -0500
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+	by userp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w1R1WWBn005154; Tue, 27 Feb 2018 01:34:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=from : to : cc :
+	subject : date : message-id; s=corp-2017-10-26;
+	bh=rnth3hbI6GeJMrew+u2bUebwDMEInzU5ejI/IGhbVwE=;
+	b=PBBVel5mHupoE/Nt5Fk7QoT4Jy50GWonghEaKpiopg7U1pxKS4Lol1XkAcTwFUMqowjr
+	zVf56UZDv36sXOZd6YjOJ6Ss6VUWCdUNEjgAiHelE4Dg3668V3UhvcyjoIsu50JaLEpC
+	4rfA9qOkqr+bkMtkOsHeL2V3K9oddGBB1CXxbK/96eS2yoF20Sk/Q1gejEm+PrGVK3X9
+	fDmpoS2r3bAnBiwlbGfW7hbQu6NRy1WqsI6H6IAs0Mq5CkT3EHiFIiaH2IPY6gkYSSq4
+	bfglTPnk7/k6h3HZTgLFvXfDNabf5at9DCKfBqseHeXPtG1zm700EB5xLOy+u6SOY8ma
+	7Q== 
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by userp2120.oracle.com with ESMTP id 2gcwe5r1rq-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 27 Feb 2018 01:34:55 +0000
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w1R1Yr8Z007919
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=FAIL); Tue, 27 Feb 2018 01:34:54 GMT
+Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w1R1YqBh009392;
+	Tue, 27 Feb 2018 01:34:52 GMT
+Received: from ca-qasparc20.us.oracle.com (/10.147.24.73)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Mon, 26 Feb 2018 17:34:51 -0800
+From: Eric Snowberg <eric.snowberg@oracle.com>
+To: grub-devel@gnu.org
+Cc: daniel.kiper@oracle.com, glaubitz@physik.fu-berlin.de,
+	Eric Snowberg <eric.snowberg@oracle.com>
+Subject: [PATCH 0/7] Add additional IEEE1275 methods
+Date: Mon, 26 Feb 2018 17:34:13 -0800
+Message-Id: <cover.1519694571.git.eric.snowberg@oracle.com>
+X-Mailer: git-send-email 1.7.1
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8816
+	signatures=668680
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=1
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=553
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1711220000 definitions=main-1802270014
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 156.151.31.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,30 +68,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Feb 2018 13:15:56 -0000
+X-List-Received-Date: Tue, 27 Feb 2018 01:35:04 -0000
 
-On Fri, Feb 23, 2018 at 11:11:08PM +0100, Daniel Kiper wrote:
-> > > 9-10/10 Switches to use the arm/arm64 kernel header structs in the
-> > >         "file" command".
-> >
-> > I am OK, excluding patch 9, with this patch series. If there are no
-> > objections I will apply patches 1-8 and 10 next week.
-> 
-> Due to conflicts in patch 10 I have just applied patches 1-8.
-> Please repost patches 9 and 10.
+Add additional IEEE1275 methods.  This is in preparation for a follow on patch
+that will make use of all of them.
 
-I could re-post them, but they would look identical.
-I'm a bit confused as to what the conflict is, since I can rebase the
-two commits onto current master without issues, and cherry-pick them
-cleanly.
+Eric Snowberg (7):
+  ieee1275: decode-unit command for 4 addr cell devs
+  ieee1275: encode-unit command for 4 addr cell devs
+  ieee1275: set-address bus specific method
+  ieee1275: no-data-command bus specific method
+  ieee1275: block-size deblocker support method
+  sparc64: #blocks disk node method
+  sparc64: #blocks64 disk node method
 
-Could you try cherry-picking them from
-https://git.linaro.org/people/leif.lindholm/grub.git/log/?h=linux-cleanup
-?
+ grub-core/kern/ieee1275/ieee1275.c         |  198 ++++++++++++++++++++++++++++
+ grub-core/kern/sparc64/ieee1275/ieee1275.c |   53 ++++++++
+ include/grub/ieee1275/ieee1275.h           |   24 ++++
+ include/grub/sparc64/ieee1275/ieee1275.h   |    2 +
+ 4 files changed, 277 insertions(+), 0 deletions(-)
 
-If you still have issues, can you show me the conflict?
-
-Best Regards,
-
-Leif
 
