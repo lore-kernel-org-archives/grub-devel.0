@@ -1,67 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1eqUB4-00054Z-A1
-	for mharc-grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:34 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37164)
+	id 1eqanN-00067o-4v
+	for mharc-grub-devel@gnu.org; Tue, 27 Feb 2018 03:39:33 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52809)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1eqUAz-000513-MJ
-	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:32 -0500
+	(envelope-from <olaf@aepfle.de>) id 1eqanK-00064i-FJ
+	for grub-devel@gnu.org; Tue, 27 Feb 2018 03:39:31 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1eqUAw-00005s-FC
-	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:29 -0500
-Received: from aserp2130.oracle.com ([141.146.126.79]:52494)
+	(envelope-from <olaf@aepfle.de>) id 1eqanI-0001wQ-Kd
+	for grub-devel@gnu.org; Tue, 27 Feb 2018 03:39:30 -0500
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::1]:15416)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <eric.snowberg@oracle.com>)
-	id 1eqUAw-00005C-1M
-	for grub-devel@gnu.org; Mon, 26 Feb 2018 20:35:26 -0500
-Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
-	by aserp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w1R1WAQU115658; Tue, 27 Feb 2018 01:35:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=from : to : cc :
-	subject : date : message-id : in-reply-to : references : in-reply-to :
-	references; s=corp-2017-10-26;
-	bh=f+jAuNpl5wh7sffOzm+G4x/YZs39/tRtdUqbw+C03W8=;
-	b=eHZzN7Py4IKVYkyYUr7A/+ni3773A9rbmHO2hkbxlc7o3u0f2ky6P5AdNZ6ldLa2wTIf
-	Z5s1ewYwogEjYcx/A3WGKEHykXVnSGl4l1Xge0Zq4AJbpT6Ttk28w5rAPiKINHGDEl8Z
-	rXq1S6aEGUwY4MH6pphVZOV9YV7YdC+3H6LSwAafOanP+HE5mXIg+SFNlZIoloPBeauB
-	akpdXAQGv0ZhsWwmKVzl8KHAxSRbgCskPWD4GW9QefTQ3EYU3BXC2xenS9tw0OStmQQE
-	2WCQBtAdrJbpA1LcB3b5GtvgNWr13HBTmYvQkv9vn5YwKeGlA0i4YprSYaYMsETBSTUz
-	1g== 
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by aserp2130.oracle.com with ESMTP id 2gcw4u03wb-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 27 Feb 2018 01:35:25 +0000
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w1R1ZNAb024669
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=FAIL); Tue, 27 Feb 2018 01:35:24 GMT
-Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w1R1ZNmt005864;
-	Tue, 27 Feb 2018 01:35:23 GMT
-Received: from ca-qasparc20.us.oracle.com (/10.147.24.73)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 26 Feb 2018 17:35:23 -0800
-From: Eric Snowberg <eric.snowberg@oracle.com>
+	(Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1eqanI-0001tQ-4p
+	for grub-devel@gnu.org; Tue, 27 Feb 2018 03:39:28 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1519720764;
+	s=strato-dkim-0002; d=aepfle.de;
+	h=Content-Transfer-Encoding:Message-Id:Date:Subject:Cc:To:From:
+	X-RZG-CLASS-ID:X-RZG-AUTH:From:Subject:Sender;
+	bh=I8Suvr2gAo9Ndsrt9B44GT8Sr2F68AfYOqKbeVBHx6o=;
+	b=Q9QTPhjsEWZt/sJKwsGsRd1X23KwEZozcdwL5L6HRqdYsERzTqI8TmPbVePq5N7XLR
+	I5tOh2AiC1kl75OYYys3WEJfdAj+Gfa6/JQ2D2jVD1OnYJsJgyqgONgaXZuqDUmvjDw0
+	P6i4wYRtoG2Pxq61kBgKLuVMKXmjUmJPE813r5/JehxH0OCo8miuV7BPDf0SiPkeseYq
+	uwlgDo9LuQ5rU2Wgl7TnubqH10J6NCeWbGmUDjBZlBcswnzHAnf1km+aoBc7zOj1OweK
+	ePVDRw2GhwuL8vrC1mzgn+pQAvT9DxoowCoWXsII+89Q0tRvR76pmbirtdR9uW35gGQv
+	aBpg==
+X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QXkBR9MXjAuzpIG0mv9coXAgc1+lb4Esstf6UEufFpy8L/NK2kKUAyDFSMDbcP
+X-RZG-CLASS-ID: mo00
+Received: from sender ([2001:a62:816:91ff:a572:884d:f51d:1a86])
+	by smtp.strato.de (RZmta 42.19 AUTH) with ESMTPSA id L0854au1R8dOMet
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve secp521r1
+	with 521 ECDH bits, eq. 15360 bits RSA))
+	(Client did not present a certificate);
+	Tue, 27 Feb 2018 09:39:24 +0100 (CET)
+From: Olaf Hering <olaf@aepfle.de>
 To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, glaubitz@physik.fu-berlin.de,
-	Eric Snowberg <eric.snowberg@oracle.com>
-Subject: [PATCH 7/7] sparc64: #blocks64 disk node method
-Date: Mon, 26 Feb 2018 17:34:20 -0800
-Message-Id: <96ab83b43437dd8c00ff66f651019ad072840d6b.1519694571.git.eric.snowberg@oracle.com>
-X-Mailer: git-send-email 1.7.1
-In-Reply-To: <cover.1519694571.git.eric.snowberg@oracle.com>
-References: <cover.1519694571.git.eric.snowberg@oracle.com>
-In-Reply-To: <cover.1519694571.git.eric.snowberg@oracle.com>
-References: <cover.1519694571.git.eric.snowberg@oracle.com>
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8816
-	signatures=668680
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=1
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1711220000 definitions=main-1802270014
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 141.146.126.79
+Cc: Olaf Hering <olaf@aepfle.de>
+Subject: [PATCH] grub-install: locale depends on nls
+Date: Tue, 27 Feb 2018 09:39:20 +0100
+Message-Id: <20180227083920.24703-1-olaf@aepfle.de>
+X-Mailer: git-send-email 2.16.2
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 2a01:238:20a:202:5300::1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -73,64 +53,162 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Feb 2018 01:35:33 -0000
+X-List-Received-Date: Tue, 27 Feb 2018 08:39:32 -0000
 
-Return the 64bit number of blocks of storage associated with the device or
-instance. Where a "block" is a unit of storage consisting of the number of
-bytes returned by the package's "block-size" method. If the size cannot be
-determined, or if the number of blocks exceeds the range return -1.
+With --disable-nls no locales exist.
+Avoid runtime error by wrapping install logic inside ENABLE_NLS.
 
-Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
+Signed-off-by: Olaf Hering <olaf@aepfle.de>
 ---
- grub-core/kern/sparc64/ieee1275/ieee1275.c |   24 ++++++++++++++++++++++++
- include/grub/sparc64/ieee1275/ieee1275.h   |    1 +
- 2 files changed, 25 insertions(+), 0 deletions(-)
+ util/grub-install-common.c | 108 +++++++++++++++++++++++++--------------------
+ 1 file changed, 59 insertions(+), 49 deletions(-)
 
-diff --git a/grub-core/kern/sparc64/ieee1275/ieee1275.c b/grub-core/kern/sparc64/ieee1275/ieee1275.c
-index ed68d61..6e5b90a 100644
---- a/grub-core/kern/sparc64/ieee1275/ieee1275.c
-+++ b/grub-core/kern/sparc64/ieee1275/ieee1275.c
-@@ -118,3 +118,27 @@ grub_ieee1275_num_blocks (grub_ieee1275_ihandle_t ihandle)
- 
-   return args.blocks;
+--- a/util/grub-install-common.c
++++ b/util/grub-install-common.c
+@@ -725,13 +725,69 @@ grub_install_get_platform_platform (enum grub_install_plat platid)
+   return platforms[platid].platform;
  }
-+grub_uint64_t
-+grub_ieee1275_num_blocks64 (grub_ieee1275_ihandle_t ihandle)
+ 
++static void
++grub_install_copy_nls(const char *src, const char *dst)
 +{
-+  struct nblocks_args_ieee1275
-+  {
-+    struct grub_ieee1275_common_hdr common;
-+    grub_ieee1275_cell_t method;
-+    grub_ieee1275_cell_t ihandle;
-+    grub_ieee1275_cell_t catch_result;
-+    grub_ieee1275_cell_t hi_blocks;
-+    grub_ieee1275_cell_t lo_blocks;
-+  }
-+  args;
++#if (defined (GRUB_UTIL) && defined(ENABLE_NLS) && ENABLE_NLS)
++  char *dst_locale;
 +
-+  INIT_IEEE1275_COMMON (&args.common, "call-method", 2, 3);
-+  args.method = (grub_ieee1275_cell_t) "#blocks64";
-+  args.ihandle = ihandle;
-+  args.catch_result = 1;
++  dst_locale = grub_util_path_concat (2, dst, "locale");
++  grub_install_mkdir_p (dst_locale);
++  clean_grub_dir (dst_locale);
 +
-+  if ((IEEE1275_CALL_ENTRY_FN (&args) == -1) || (args.catch_result != 0))
-+    return -1;
++  if (install_locales.is_default)
++    {
++      char *srcd = grub_util_path_concat (2, src, "po");
++      copy_by_ext (srcd, dst_locale, ".mo", 0);
++      copy_locales (dst_locale);
++      free (srcd);
++    }
++  else
++    {
++      const char *locale_dir = get_localedir ();
 +
-+  return ((args.hi_blocks << 32) | (args.lo_blocks));
++      for (i = 0; i < install_locales.n_entries; i++)
++	{
++	  char *srcf = grub_util_path_concat_ext (3, src,
++						"po",
++						install_locales.entries[i],
++						".mo");
++	  char *dstf = grub_util_path_concat_ext (2, dst_locale,
++						install_locales.entries[i],
++						".mo");
++	  if (grub_install_compress_file (srcf, dstf, 0))
++	    {
++	      free (srcf);
++	      free (dstf);
++	      continue;
++	    }
++	  free (srcf);
++	  srcf = grub_util_path_concat_ext (4,
++						 locale_dir,
++						 install_locales.entries[i],
++						 "LC_MESSAGES",
++						 PACKAGE,
++						 ".mo");
++	  if (grub_install_compress_file (srcf, dstf, 0))
++	    {
++	      free (srcf);
++	      free (dstf);
++	      continue;
++	    }
++	  grub_util_error (_("cannot find locale `%s'"),
++			   install_locales.entries[i]);
++	}
++    }
++  free (dst_locale);
++#endif
 +}
-diff --git a/include/grub/sparc64/ieee1275/ieee1275.h b/include/grub/sparc64/ieee1275/ieee1275.h
-index 2ddf44d..4b18468 100644
---- a/include/grub/sparc64/ieee1275/ieee1275.h
-+++ b/include/grub/sparc64/ieee1275/ieee1275.h
-@@ -43,6 +43,7 @@ extern int EXPORT_FUNC(grub_ieee1275_alloc_physmem) (grub_addr_t *paddr,
- 						     grub_size_t size,
- 						     grub_uint32_t align);
- extern grub_uint64_t EXPORT_FUNC(grub_ieee1275_num_blocks) (grub_uint32_t ihandle);
-+extern grub_uint64_t EXPORT_FUNC(grub_ieee1275_num_blocks64) (grub_uint32_t ihandle);
  
- extern grub_addr_t EXPORT_VAR (grub_ieee1275_original_stack);
+ void
+ grub_install_copy_files (const char *src,
+ 			 const char *dst,
+ 			 enum grub_install_plat platid)
+ {
+-  char *dst_platform, *dst_locale, *dst_fonts;
++  char *dst_platform, *dst_fonts;
+   const char *pkgdatadir = grub_util_get_pkgdatadir ();
+   char *themes_dir;
  
--- 
-1.7.1
-
+@@ -742,13 +798,12 @@ grub_install_copy_files (const char *src,
+     dst_platform = grub_util_path_concat (2, dst, platform);
+     free (platform);
+   }
+-  dst_locale = grub_util_path_concat (2, dst, "locale");
+   dst_fonts = grub_util_path_concat (2, dst, "fonts");
+   grub_install_mkdir_p (dst_platform);
+-  grub_install_mkdir_p (dst_locale);
+   clean_grub_dir (dst);
+   clean_grub_dir (dst_platform);
+-  clean_grub_dir (dst_locale);
++
++  grub_install_copy_nls(src, dst);
+ 
+   if (install_modules.is_default)
+     copy_by_ext (src, dst_platform, ".mod", 1);
+@@ -797,50 +852,6 @@ grub_install_copy_files (const char *src,
+       free (dstf);
+     }
+ 
+-  if (install_locales.is_default)
+-    {
+-      char *srcd = grub_util_path_concat (2, src, "po");
+-      copy_by_ext (srcd, dst_locale, ".mo", 0);
+-      copy_locales (dst_locale);
+-      free (srcd);
+-    }
+-  else
+-    {
+-      const char *locale_dir = get_localedir ();
+-
+-      for (i = 0; i < install_locales.n_entries; i++)
+-	{
+-	  char *srcf = grub_util_path_concat_ext (3, src,
+-						"po",
+-						install_locales.entries[i],
+-						".mo");
+-	  char *dstf = grub_util_path_concat_ext (2, dst_locale,
+-						install_locales.entries[i],
+-						".mo");
+-	  if (grub_install_compress_file (srcf, dstf, 0))
+-	    {
+-	      free (srcf);
+-	      free (dstf);
+-	      continue;
+-	    }
+-	  free (srcf);
+-	  srcf = grub_util_path_concat_ext (4,
+-						 locale_dir,
+-						 install_locales.entries[i],
+-						 "LC_MESSAGES",
+-						 PACKAGE,
+-						 ".mo");
+-	  if (grub_install_compress_file (srcf, dstf, 0))
+-	    {
+-	      free (srcf);
+-	      free (dstf);
+-	      continue;
+-	    }
+-	  grub_util_error (_("cannot find locale `%s'"),
+-			   install_locales.entries[i]);
+-	}
+-    }
+-
+   if (install_themes.is_default)
+     {
+       install_themes.is_default = 0;
+@@ -903,7 +914,6 @@ grub_install_copy_files (const char *src,
+     }
+ 
+   free (dst_platform);
+-  free (dst_locale);
+   free (dst_fonts);
+ }
+ 
 
