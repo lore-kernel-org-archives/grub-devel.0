@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1erPhM-0003WV-9k
-	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2018 10:00:44 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41500)
+	id 1erPnQ-0005wj-CC
+	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2018 10:07:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43050)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1erPhH-0003Tq-7Y
-	for grub-devel@gnu.org; Thu, 01 Mar 2018 10:00:43 -0500
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1erPnO-0005wZ-TI
+	for grub-devel@gnu.org; Thu, 01 Mar 2018 10:06:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1erPhD-0000yH-7t
-	for grub-devel@gnu.org; Thu, 01 Mar 2018 10:00:39 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:48981)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1erPnK-0004XZ-RC
+	for grub-devel@gnu.org; Thu, 01 Mar 2018 10:06:58 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:35832)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1erPhC-0000w4-Vt
-	for grub-devel@gnu.org; Thu, 01 Mar 2018 10:00:35 -0500
+	id 1erPnK-0004XB-JT
+	for grub-devel@gnu.org; Thu, 01 Mar 2018 10:06:54 -0500
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
 	by outpost.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1erPhA-001Hgj-Fn>; Thu, 01 Mar 2018 16:00:32 +0100
+	id <1erPnI-001KWw-PS>; Thu, 01 Mar 2018 16:06:52 +0100
 Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
 	by inpost2.zedat.fu-berlin.de (Exim 4.85)
 	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1erPhA-000Nc9-7T>; Thu, 01 Mar 2018 16:00:32 +0100
+	id <1erPnI-000O7f-Hl>; Thu, 01 Mar 2018 16:06:52 +0100
 Subject: Re: Bug#891773: Related bug #871229 (but it didn't break my system))
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: Diederik de Haas <didi.debian@cknow.org>
@@ -34,15 +34,16 @@ References: <2977502.WqScPzveZc@bagend>
 	<6d7e30e7-f2ec-9248-a287-0272caed6d75@physik.fu-berlin.de>
 	<2507110.GBoe0yDkvN@bagend>
 	<9b3fa8fd-4648-e064-f09b-0bda6c9ba8f5@physik.fu-berlin.de>
-Message-ID: <6d7a5543-eee6-76db-c969-1389a974b901@physik.fu-berlin.de>
-Date: Thu, 1 Mar 2018 16:00:32 +0100
+	<6d7a5543-eee6-76db-c969-1389a974b901@physik.fu-berlin.de>
+Message-ID: <f0a70299-3d11-110e-b9c0-7d9daea5166e@physik.fu-berlin.de>
+Date: Thu, 1 Mar 2018 16:06:52 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.6.0
 MIME-Version: 1.0
-In-Reply-To: <9b3fa8fd-4648-e064-f09b-0bda6c9ba8f5@physik.fu-berlin.de>
+In-Reply-To: <6d7a5543-eee6-76db-c969-1389a974b901@physik.fu-berlin.de>
 Content-Type: text/plain; charset=windows-1252; format=flowed
 Content-Language: en-US
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Originating-IP: 160.45.32.140
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -58,24 +59,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Mar 2018 15:00:43 -0000
+X-List-Received-Date: Thu, 01 Mar 2018 15:06:59 -0000
 
-On 03/01/2018 03:30 PM, John Paul Adrian Glaubitz wrote:
-> On 03/01/2018 03:22 PM, Diederik de Haas wrote:
->> #2  of_path_of_nvme (sys_devname=0x55973f55efd0 "/dev/nvme0n1", devnode=0x55973f55d950 "/dev/nvme0n", devicenode=0x55973f55df10 "nvme0n", device=<optimized out>)
->>      at ../../grub-core/osdep/linux/ofpath.c:388
-> 
-> It crashes in of_path_of_nvme() which Eric added in [1]. I need to
-> find a machine with NVME here so I can debug it myself.
+Looking at the code in grub-core/osdep/linux/ofpath.c, the issue is
+most likely that the buffer that of_path is pointing to of_path_of_nvme()
+is not large enough to hold both the contents of *of_path and disk[MAX_DISK_CAT].
 
-Found a machine with an NVME disk. It's an upstream bug and I can reproduce
-it with GRUB compiled from git master:
-
-root@trlin:..glaubitz/grub> ./grub-probe --device /dev/nvme0n1 --target=hints_string
-Segmentation fault
-root@trlin:..glaubitz/grub>
-
-It only crashes when passing "--target=hints_string". Trying to debug it now.
+Let me test a patch.
 
 Adrian
 
