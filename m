@@ -1,48 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1erQSW-0001Sg-5H
-	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2018 10:49:28 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56250)
+	id 1erQdQ-0004cN-Ja
+	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2018 11:00:44 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60188)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1erQST-0001QO-Ld
-	for grub-devel@gnu.org; Thu, 01 Mar 2018 10:49:26 -0500
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1erQdO-0004aL-21
+	for grub-devel@gnu.org; Thu, 01 Mar 2018 11:00:43 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1erQSO-0006Zl-PC
-	for grub-devel@gnu.org; Thu, 01 Mar 2018 10:49:25 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:57629)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1erQdK-00049D-7t
+	for grub-devel@gnu.org; Thu, 01 Mar 2018 11:00:42 -0500
+Received: from outpost5.zedat.fu-berlin.de ([130.133.4.89]:60632)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1erQSO-0006Y1-H5
-	for grub-devel@gnu.org; Thu, 01 Mar 2018 10:49:20 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	id 1erQdK-00048d-0Y
+	for grub-devel@gnu.org; Thu, 01 Mar 2018 11:00:38 -0500
+Received: from relay1.zedat.fu-berlin.de ([130.133.4.67])
 	by outpost.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1erQSK-001cfX-RW>; Thu, 01 Mar 2018 16:49:16 +0100
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
+	id <1erQdI-001hI5-6D>; Thu, 01 Mar 2018 17:00:36 +0100
+Received: from z6.physik.fu-berlin.de ([160.45.32.137] helo=z6)
+	by relay1.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1erQSK-000SC3-L3>; Thu, 01 Mar 2018 16:49:16 +0100
-Subject: Re: [PATCH] ieee1275: Fix crash in of_path_of_nvme when of_path is
-	empty
+	id <1erQdI-002E5h-35>; Thu, 01 Mar 2018 17:00:36 +0100
+Received: from glaubitz by z6 with local (Exim 4.90_1)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1erQdD-0003n7-HG; Thu, 01 Mar 2018 17:00:31 +0100
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: grub-devel@gnu.org
-Cc: eric.snowberg@oracle.com, 891773@bugs.debian.org
-Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20180301154709.12412-1-glaubitz@physik.fu-berlin.de>
-Message-ID: <e18d3ee1-b25e-d05a-ab4e-f60d1d78f024@physik.fu-berlin.de>
-Date: Thu, 1 Mar 2018 16:49:16 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.6.0
-MIME-Version: 1.0
-In-Reply-To: <20180301154709.12412-1-glaubitz@physik.fu-berlin.de>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
+Cc: eric.snowberg@oracle.com,
+	891773@bugs.debian.org
+Subject: [PATCH v2] ieee1275: Fix crash in of_path_of_nvme when of_path is
+	empty
+Date: Thu,  1 Mar 2018 17:00:27 +0100
+Message-Id: <20180301160028.13057-1-glaubitz@physik.fu-berlin.de>
+X-Mailer: git-send-email 2.16.2
+X-Originating-IP: 160.45.32.137
+X-ZEDAT-Hint: R
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 130.133.4.66
+X-Received-From: 130.133.4.89
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -54,23 +51,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Mar 2018 15:49:26 -0000
+X-List-Received-Date: Thu, 01 Mar 2018 16:00:43 -0000
 
-On 03/01/2018 04:47 PM, John Paul Adrian Glaubitz wrote:
-> We have recently backported the upstream changes to Debian's grub2 package
-> to support modern SPARC hardware for Debian's sparc64 port.
-> 
-> One of the changes introduced a regression on systems with NVME devices
-> but not
+Hi!
 
-Sorry, that message was accidentally sent incompletely. I will re-send the
-patch with a proper message. Please don't merge.
+We have recently backported the upstream changes to Debian's grub2 package
+to support modern SPARC hardware for Debian's sparc64 port.
 
+One of the changes introduced a regression on systems with NVME devices which
+are not based on Open Firmware. On these systems, find_obppath returns an
+empty string and trying to append the disk name to that empty name results
+in a crash in of_path_of_nvme.
+
+Fix that by making sure of_path isn't empty and if it is, just return
+the disk name in of_path_of_nvme.
+
+Debian bug: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=891773
+
+Thanks,
 Adrian
 
--- 
-  .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-   `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
