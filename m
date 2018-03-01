@@ -1,67 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1erP0c-0000Av-05
-	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2018 09:16:34 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57388)
+	id 1erPDv-0005tx-Dc
+	for mharc-grub-devel@gnu.org; Thu, 01 Mar 2018 09:30:19 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33411)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1erP0a-00009p-I5
-	for grub-devel@gnu.org; Thu, 01 Mar 2018 09:16:33 -0500
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1erPDp-0005rj-Ch
+	for grub-devel@gnu.org; Thu, 01 Mar 2018 09:30:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1erP0W-0001NZ-H9
-	for grub-devel@gnu.org; Thu, 01 Mar 2018 09:16:32 -0500
-Received: from aserp2120.oracle.com ([141.146.126.78]:53256)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1erP0W-0001N0-8Z
-	for grub-devel@gnu.org; Thu, 01 Mar 2018 09:16:28 -0500
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
-	by aserp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w21EBTVO031091; Thu, 1 Mar 2018 14:16:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2017-10-26;
-	bh=2y+FuMCp5x40A36vYYmZqrV19RpfvGSLc4Pm6fRZjCE=;
-	b=VjjqzEpv8zm1graeZUlojlWr8kGhr+iNh35Smllf8B8OE5Ld7K8QYoaOxORcSha/Y5YT
-	E7wkddEfqxtSXh8/YrFAM6DoHDTab56R8W6vczuKOT9vMnErBjbczI8XNbxnFrwy9JvI
-	UQ53IiWB6GUggyQCgwvBxnGtyXnkWVmH0Eysl62qD7ulotGWuijIJWLGKrJJXYpxdgh7
-	3F9A5W5XBNtFJBbfwRHwaBpdsOM+RG5Umm4/9OB3WYu7l53fTuiBXV4NeSuVMlMCfHsK
-	AWoCY5zZLh9SQ418xmsnaaAYFARm3JmHfqPZc9oecRE2/Bfiv/u5FmIOpey67nHDtyJf
-	yA== 
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp2120.oracle.com with ESMTP id 2gejrp845k-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 01 Mar 2018 14:16:25 +0000
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w21EGNev031937
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=FAIL); Thu, 1 Mar 2018 14:16:25 GMT
-Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w21EGNrc002347;
-	Thu, 1 Mar 2018 14:16:23 GMT
-Received: from olila.local.net-space.pl (/10.175.222.53)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 01 Mar 2018 06:16:22 -0800
-Date: Thu, 1 Mar 2018 15:16:18 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Eric Snowberg <eric.snowberg@oracle.com>
-Cc: grub-devel@gnu.org, glaubitz@physik.fu-berlin.de
-Subject: Re: [PATCH 0/7] Add additional IEEE1275 methods
-Message-ID: <20180301141618.GG20614@olila.local.net-space.pl>
-References: <cover.1519694571.git.eric.snowberg@oracle.com>
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1erPDj-0007m0-NO
+	for grub-devel@gnu.org; Thu, 01 Mar 2018 09:30:13 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:36142)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1erPDj-0007kF-Fr
+	for grub-devel@gnu.org; Thu, 01 Mar 2018 09:30:07 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1erPDd-0014gQ-WA>; Thu, 01 Mar 2018 15:30:02 +0100
+Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
+	by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1erPDd-000KqF-MZ>; Thu, 01 Mar 2018 15:30:01 +0100
+Subject: Re: Bug#891773: Related bug #871229 (but it didn't break my system))
+To: Diederik de Haas <didi.debian@cknow.org>
+Cc: Colin Watson <cjwatson@debian.org>, 891773@bugs.debian.org,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+References: <2977502.WqScPzveZc@bagend>
+	<196b630f-5e4d-68c3-10f0-535cf13bf226@physik.fu-berlin.de>
+	<6d7e30e7-f2ec-9248-a287-0272caed6d75@physik.fu-berlin.de>
+	<2507110.GBoe0yDkvN@bagend>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <9b3fa8fd-4648-e064-f09b-0bda6c9ba8f5@physik.fu-berlin.de>
+Date: Thu, 1 Mar 2018 15:30:01 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.6.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1519694571.git.eric.snowberg@oracle.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8818
-	signatures=668682
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=695
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1711220000 definitions=main-1803010180
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 141.146.126.78
+In-Reply-To: <2507110.GBoe0yDkvN@bagend>
+Content-Type: text/plain; charset=windows-1252; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 160.45.32.140
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -73,15 +57,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Mar 2018 14:16:33 -0000
+X-List-Received-Date: Thu, 01 Mar 2018 14:30:19 -0000
 
-On Mon, Feb 26, 2018 at 05:34:13PM -0800, Eric Snowberg wrote:
-> Add additional IEEE1275 methods.  This is in preparation for a follow on patch
-> that will make use of all of them.
+Adding GRUB upstream.
 
-In general Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> +/- some
-nit picks which I fix during commit. I will do that in a week or so if
-there are no objections.
+On 03/01/2018 03:22 PM, Diederik de Haas wrote:
+> #2  of_path_of_nvme (sys_devname=0x55973f55efd0 "/dev/nvme0n1", devnode=0x55973f55d950 "/dev/nvme0n", devicenode=0x55973f55df10 "nvme0n", device=<optimized out>)
+>      at ../../grub-core/osdep/linux/ofpath.c:388
 
-Daniel
+It crashes in of_path_of_nvme() which Eric added in [1]. I need to
+find a machine with NVME here so I can debug it myself.
+
+Sending GDB commands over mail will be a bit slow ...
+
+Adrian
+
+> [1] http://git.savannah.gnu.org/cgit/grub.git/commit/?id=2391d579094cfab65a0fd89a3c617cb3a33fb715
+
+-- 
+  .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+   `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
