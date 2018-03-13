@@ -1,42 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ev835-0007OF-Kv
-	for mharc-grub-devel@gnu.org; Sun, 11 Mar 2018 16:58:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36356)
+	id 1evjaa-0007C0-Rj
+	for mharc-grub-devel@gnu.org; Tue, 13 Mar 2018 09:03:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35012)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1ev833-0007Nz-HN
-	for grub-devel@gnu.org; Sun, 11 Mar 2018 16:58:30 -0400
+	(envelope-from <zator@yandex.ru>) id 1evjaW-00079N-1E
+	for grub-devel@gnu.org; Tue, 13 Mar 2018 09:03:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <samuel.thibault@ens-lyon.org>) id 1ev82y-0005bU-NF
-	for grub-devel@gnu.org; Sun, 11 Mar 2018 16:58:29 -0400
-Received: from hera.aquilenet.fr ([185.233.100.1]:49456)
+	(envelope-from <zator@yandex.ru>) id 1evjaM-0004I0-BM
+	for grub-devel@gnu.org; Tue, 13 Mar 2018 09:03:32 -0400
+Received: from forward104j.mail.yandex.net ([5.45.198.247]:57112)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <samuel.thibault@ens-lyon.org>)
-	id 1ev82y-0005bB-Gb
-	for grub-devel@gnu.org; Sun, 11 Mar 2018 16:58:24 -0400
-Received: from localhost (localhost [127.0.0.1])
-	by hera.aquilenet.fr (Postfix) with ESMTP id 6FA57121FB;
-	Sun, 11 Mar 2018 21:58:23 +0100 (CET)
-X-Virus-Scanned: Debian amavisd-new at aquilenet.fr
-Received: from hera.aquilenet.fr ([127.0.0.1])
-	by localhost (hera.aquilenet.fr [127.0.0.1]) (amavisd-new, port 10024)
-	with ESMTP id HGwQWVWV7vYA; Sun, 11 Mar 2018 21:58:22 +0100 (CET)
-Received: from var.youpi.perso.aquilenet.fr
-	(static-176-158-111-12.ftth.abo.bbox.fr [176.158.111.12])
-	by hera.aquilenet.fr (Postfix) with ESMTPSA id A641B1204C;
-	Sun, 11 Mar 2018 21:58:22 +0100 (CET)
-Received: from samy by var.youpi.perso.aquilenet.fr with local (Exim 4.90_1)
-	(envelope-from <samuel.thibault@ens-lyon.org>)
-	id 1ev82w-0001eY-3c; Sun, 11 Mar 2018 21:58:22 +0100
-From: Samuel Thibault <samuel.thibault@ens-lyon.org>
+	(Exim 4.71) (envelope-from <zator@yandex.ru>) id 1evjaL-0004F9-Rc
+	for grub-devel@gnu.org; Tue, 13 Mar 2018 09:03:22 -0400
+Received: from mxback11j.mail.yandex.net (mxback11j.mail.yandex.net
+	[IPv6:2a02:6b8:0:1619::84])
+	by forward104j.mail.yandex.net (Yandex) with ESMTP id C16FB40E76
+	for <grub-devel@gnu.org>; Tue, 13 Mar 2018 16:03:18 +0300 (MSK)
+Received: from localhost (localhost [::1])
+	by mxback11j.mail.yandex.net (nwsmtp/Yandex) with ESMTP id
+	qO9lDEoYOT-3HfGpcuA; Tue, 13 Mar 2018 16:03:17 +0300
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1520946197; bh=ojakPlKkHg0DTaDsmNqDAAjfgx1Bn3meQPQ5FMI9fnY=;
+	h=From:To:Subject:Message-Id:Date;
+	b=vJ/G8ah8owa/9ArXU6PdnYCzoaIHY8hpGG0tbfJilSH17JC3Qj1X+PSyk/c/3pa/z
+	jBOaZ2/J16di3qtiM66wWsBWPtiHNnsl9RfDjD19XrI3WjJ1uTqSQCLtgC1MBMBbpo
+	n45wnXga43Jv4U77GZ6/NSDKOUjXCa5eRQo5ZB+A=
+Authentication-Results: mxback11j.mail.yandex.net;
+	dkim=pass header.i=@yandex.ru
+Received: by web29o.yandex.ru with HTTP;
+	Tue, 13 Mar 2018 16:03:17 +0300
+From: Ruslan R. Laishev <zator@yandex.ru>
 To: grub-devel@gnu.org
-Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
-Subject: [PATCH] os-prober: Fix translating device to mach format
-Date: Sun, 11 Mar 2018 21:58:20 +0100
-Message-Id: <20180311205820.6314-1-samuel.thibault@ens-lyon.org>
-X-Mailer: git-send-email 2.16.1
+Subject: Developing a custom module
+MIME-Version: 1.0
+Message-Id: <5313421520946197@web29o.yandex.ru>
+X-Mailer: Yamail [ http://yandex.ru ] 5.0
+Date: Tue, 13 Mar 2018 16:03:17 +0300
+Content-Transfer-Encoding: base64
+Content-Type: text/html; charset=utf-8
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 185.233.100.1
+X-Received-From: 5.45.198.247
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,33 +52,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 11 Mar 2018 20:58:30 -0000
+X-List-Received-Date: Tue, 13 Mar 2018 13:03:36 -0000
 
-grub-probe would currently would currently print e.g.
-"hostdisk//dev/sda,msdos1", i.e. not something we can translate.  We can
-instead use compatibility_hint which have more well-defined format.
-
-Signed-off-by: Samuel Thibault <samuel.thibault@ens-lyon.org>
----
- util/grub.d/30_os-prober.in | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/util/grub.d/30_os-prober.in b/util/grub.d/30_os-prober.in
-index 515a68c7a..38444fe65 100644
---- a/util/grub.d/30_os-prober.in
-+++ b/util/grub.d/30_os-prober.in
-@@ -297,8 +297,8 @@ menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' --class hurd --class gnu -
- EOF
-       save_default_entry | grub_add_tab
-       prepare_grub_to_access_device ${DEVICE} | grub_add_tab
--      grub_device="`${grub_probe} --device ${DEVICE} --target=drive`"
--      mach_device="`echo "${grub_device}" | sed -e 's/(\(hd.*\),msdos\(.*\))/\1s\2/'`"
-+      grub_device="`${grub_probe} --device ${DEVICE} --target=compatibility_hint`"
-+      mach_device="`echo "${grub_device}" | sed -e 's/\(hd.*\),msdos\(.*\)/\1s\2/'`"
-       grub_fs="`${grub_probe} --device ${DEVICE} --target=fs`"
-       case "${grub_fs}" in
- 	*fs)	hurd_fs="${grub_fs}" ;;
--- 
-2.16.1
-
+PGRpdj48c3BhbiBzdHlsZT0iZm9udC1mYW1pbHk6Y291cmllciBuZXcsbW9ub3NwYWNlOyI+SGkg
+VGhlcmUhPC9zcGFuPjwvZGl2PjxkaXY+wqA8L2Rpdj48ZGl2PjxzcGFuIHN0eWxlPSJmb250LWZh
+bWlseTpjb3VyaWVyIG5ldyxtb25vc3BhY2U7Ij5JIGRldmVsb3BpbmcgYSBteSBvd24gY3VzdG9t
+IG1vZHVsZSB0byBiZSB1c2VkIGluIHRoZSBHUlVCMiAuLi48L3NwYW4+PC9kaXY+PGRpdj48c3Bh
+biBzdHlsZT0iZm9udC1mYW1pbHk6Y291cmllciBuZXcsbW9ub3NwYWNlOyI+VGhpcyBtb2R1bGUg
+aXMgdXNlIFVEUCB0byB0YWxrIHdpdGggYSByZW1vdGUgc2VydmVyLiA8L3NwYW4+PC9kaXY+PGRp
+dj48c3BhbiBzdHlsZT0iZm9udC1mYW1pbHk6Y291cmllciBuZXcsbW9ub3NwYWNlOyI+U28gSSBo
+YXZlIGNoZWNrZWQgZ3J1Yi1jb3JlL25ldCBhbmQgdHJ5IHRvIHVzZSBhIG5leHQgaW5pdGlhbGl6
+YXRpb24gc2VxdWVuY2UgOjwvc3Bhbj48L2Rpdj48ZGl2PsKgPC9kaXY+PGRpdj48c3BhbiBzdHls
+ZT0iZm9udC1mYW1pbHk6Y291cmllciBuZXcsbW9ub3NwYWNlOyI+Li4uPC9zcGFuPjwvZGl2Pjxk
+aXY+PGRpdj48c3BhbiBzdHlsZT0iZm9udC1mYW1pbHk6Y291cmllciBuZXcsbW9ub3NwYWNlOyI+
+wqDCoMKgIC8qKi88L3NwYW4+PC9kaXY+PGRpdj48c3BhbiBzdHlsZT0iZm9udC1mYW1pbHk6Y291
+cmllciBuZXcsbW9ub3NwYWNlOyI+wqDCoCDCoGlmICggc3RhdHVzID0gZ3J1Yl9uZXRfcmVzb2x2
+ZV9hZGRyZXNzKCIxNzIuMTYuMS4xIiwgJmFtcDtrZGVwb19pcCkgKTwvc3Bhbj48L2Rpdj48ZGl2
+PjxzcGFuIHN0eWxlPSJmb250LWZhbWlseTpjb3VyaWVyIG5ldyxtb25vc3BhY2U7Ij7CoMKgIMKg
+wqDCoCDCoHJldHVybsKgwqAgwqBncnViX2Vycm9yKGdydWJfZXJybm8sICJncnViX25ldF9yZXNv
+bHZlX2FkZHJlc3MoKSAtJmd0OyAlZCwgZXJybm8gPSAlZCIsIHN0YXR1cywgZ3J1Yl9lcnJubyk7
+PC9zcGFuPjwvZGl2PjxkaXY+wqA8L2Rpdj48ZGl2PjxzcGFuIHN0eWxlPSJmb250LWZhbWlseTpj
+b3VyaWVyIG5ldyxtb25vc3BhY2U7Ij7CoMKgIMKgLyogQ3JlYXRlIFVEUCdzIGNvbnRleHQgKi88
+L3NwYW4+PC9kaXY+PGRpdj48c3BhbiBzdHlsZT0iZm9udC1mYW1pbHk6Y291cmllciBuZXcsbW9u
+b3NwYWNlOyI+wqDCoCDCoGlmICggIShuY3R4LnNkID0gZ3J1Yl9uZXRfdWRwX29wZW4gKGtkZXBv
+X2lwLCA1MTIsIGhvb2tfcmVjdiwgJmFtcDtuY3R4KSkgKTwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFu
+IHN0eWxlPSJmb250LWZhbWlseTpjb3VyaWVyIG5ldyxtb25vc3BhY2U7Ij7CoMKgIMKgwqDCoCDC
+oHJldHVybsKgwqAgwqBncnViX2Vycm9yKGdydWJfZXJybm8sICJncnViX25ldF91ZHBfb3Blbigp
+LCBlcnJubyA9ICVkIiwgZ3J1Yl9lcnJubyk7PC9zcGFuPjwvZGl2PjwvZGl2PjxkaXY+PHNwYW4g
+c3R5bGU9ImZvbnQtZmFtaWx5OmNvdXJpZXIgbmV3LG1vbm9zcGFjZTsiPi4uLjwvc3Bhbj48L2Rp
+dj48ZGl2PsKgPC9kaXY+PGRpdj48c3BhbiBzdHlsZT0iZm9udC1mYW1pbHk6Y291cmllciBuZXcs
+bW9ub3NwYWNlOyI+VGVzdCBydW4gc2hvdyBtZSA8L3NwYW4+PC9kaXY+PGRpdj48c3BhbiBzdHls
+ZT0iZm9udC1mYW1pbHk6Y291cmllciBuZXcsbW9ub3NwYWNlOyI+Z3J1Yl9uZXRfdWRwX29wZW4o
+KSwgZXJybm8gPSAzNDwvc3Bhbj48L2Rpdj48ZGl2PsKgPC9kaXY+PGRpdj5JcyB0aGVyZSBzb21l
+IHN0ZXBzIEknbSBuZWVkIHRvIHBlcmZvcm1zIGFkZGl0aW9uYWx5IHRvIGdldCBhY2Nlc3MgdG8g
+bmV0d3JvayBzdHVmZiA/PC9kaXY+PGRpdj7CoDwvZGl2PjxkaXY+wqA8L2Rpdj48ZGl2PsKgPC9k
+aXY+PGRpdj7CoDwvZGl2PjxkaXY+PHNwYW4gc3R5bGU9ImZvbnQtZmFtaWx5OmNvdXJpZXIgbmV3
+LG1vbm9zcGFjZTsiPi0twqA8L3NwYW4+PC9kaXY+PGRpdj48c3BhbiBzdHlsZT0iZm9udC1mYW1p
+bHk6Y291cmllciBuZXcsbW9ub3NwYWNlOyI+0KEg0YPQstCw0LbQtdC90LjQtdC8LDxiciAvPlJ1
+c2xhbiBSLiBMYWlzaGV2PC9zcGFuPjwvZGl2PjxkaXY+PHNwYW4gc3R5bGU9ImZvbnQtZmFtaWx5
+OmNvdXJpZXIgbmV3LG1vbm9zcGFjZTsiPk9wZW5WTVMgYmlnb3QsIG5hdHVyYWwgYm9ybiBzeXN0
+ZW0vbmV0d29yayBwcm9nZ2VyLMKgQyBjb250cmFjdG9yLjwvc3Bhbj48L2Rpdj48ZGl2PjxzcGFu
+IHN0eWxlPSJmb250LWZhbWlseTpjb3VyaWVyIG5ldyxtb25vc3BhY2U7Ij4rNzkwMTMxNjMyMjI8
+L3NwYW4+PC9kaXY+PGRpdj48c3BhbiBzdHlsZT0iZm9udC1mYW1pbHk6Y291cmllciBuZXcsbW9u
+b3NwYWNlOyI+Kzc5OTEwMDA5OTIyPC9zcGFuPjwvZGl2PjxkaXY+wqA8L2Rpdj4=
 
