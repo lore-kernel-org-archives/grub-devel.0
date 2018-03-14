@@ -1,32 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ew5oZ-0007qK-Bt
-	for mharc-grub-devel@gnu.org; Wed, 14 Mar 2018 08:47:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53733)
+	id 1ew5zj-0002rD-C5
+	for mharc-grub-devel@gnu.org; Wed, 14 Mar 2018 08:59:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56820)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1ew5oX-0007px-Eh
-	for grub-devel@gnu.org; Wed, 14 Mar 2018 08:47:30 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1ew5zg-0002oy-Q0
+	for grub-devel@gnu.org; Wed, 14 Mar 2018 08:59:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1ew5oS-0008V5-Ev
-	for grub-devel@gnu.org; Wed, 14 Mar 2018 08:47:29 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:37687)
+	(envelope-from <dkiper@net-space.pl>) id 1ew5zd-0004X4-OB
+	for grub-devel@gnu.org; Wed, 14 Mar 2018 08:59:00 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:37709)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>)
-	id 1ew5oS-0008UC-47; Wed, 14 Mar 2018 08:47:24 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1ew5zd-0004We-Bj
+	for grub-devel@gnu.org; Wed, 14 Mar 2018 08:58:57 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1831709AbeCNMrU (ORCPT <rfc822;grub-devel@gnu.org> + 1 other);
-	Wed, 14 Mar 2018 13:47:20 +0100
-Date: Wed, 14 Mar 2018 13:47:20 +0100
+	id S1831702AbeCNM6v (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 14 Mar 2018 13:58:51 +0100
+Date: Wed, 14 Mar 2018 13:58:51 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: samuel.thibault@gnu.org
-Cc: grub-devel@gnu.org
-Subject: Re: Grub website issues
-Message-ID: <20180314124720.GA21143@router-fw-old.local.net-space.pl>
-References: <20180311205657.mylofgtljeb4im54@var.youpi.perso.aquilenet.fr>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
+Subject: Re: [PATCH] os-prober: Fix translating device to mach format
+Message-ID: <20180314125851.GB21143@router-fw-old.local.net-space.pl>
+References: <20180311205820.6314-1-samuel.thibault@ens-lyon.org>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180311205657.mylofgtljeb4im54@var.youpi.perso.aquilenet.fr>
+In-Reply-To: <20180311205820.6314-1-samuel.thibault@ens-lyon.org>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -42,29 +42,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Mar 2018 12:47:30 -0000
+X-List-Received-Date: Wed, 14 Mar 2018 12:59:01 -0000
 
-Hi Samuel,
+On Sun, Mar 11, 2018 at 09:58:20PM +0100, Samuel Thibault wrote:
+> grub-probe would currently would currently print e.g.
 
-On Sun, Mar 11, 2018 at 09:56:57PM +0100, Samuel Thibault wrote:
-> Hello,
->
-> There are a few issues on the grub website on
-> https://www.gnu.org/software/grub/grub-development.html
->
-> The page says it is maintained by Bruce Dubbs <bruce.dubbs@gmail.com>
-> but he told me he doesn't have access to the site any more.
->
-> The page tells to subscribe to the developers' mailing list, but doesn't
-> provide an actually link to do so, only the list mail address itself, it
-> should point to https://lists.gnu.org/mailman/listinfo/grub-devel
-> instead.
->
-> The "Bug Reports" link on the left
-> (https://www.gnu.org/software/grub/grub-bugs.html) currently leads to an
-> empty page.
+s/would currently would currently/would currently/?
 
-Thanks for pointing this out. I will take care about that next week.
+> "hostdisk//dev/sda,msdos1", i.e. not something we can translate.  We can
+
+Are you sure that this happens upstream? On which arch? Could you
+provide more details in the commit message?
 
 Daniel
 
