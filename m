@@ -1,42 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ew2ss-0006uV-N9
-	for mharc-grub-devel@gnu.org; Wed, 14 Mar 2018 05:39:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:32981)
+	id 1ew2yO-0001Af-0A
+	for mharc-grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35515)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1ew2sq-0006u8-I3
-	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:39:45 -0400
+	(envelope-from <grub@jelmail.com>) id 1ew2yL-0001AB-6j
+	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1ew2sn-0006nn-GG
-	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:39:44 -0400
-Received: from avasout06.plus.net ([212.159.14.18]:46969)
+	(envelope-from <grub@jelmail.com>) id 1ew2yH-0001sU-Vk
+	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:25 -0400
+Received: from johnlane.plus.com ([212.159.104.145]:58320
+	helo=sodium.amajohn.co.uk)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <grub@jelmail.com>) id 1ew2sn-0006mA-9M
-	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:39:41 -0400
-Received: from [10.0.200.1] ([212.159.104.145]) by smtp with ESMTP
-	id w2shepikqy3jiw2siePEUE; Wed, 14 Mar 2018 09:39:36 +0000
-X-CM-Score: 0.00
-X-CNFS-Analysis: v=2.3 cv=fL8XI6Se c=1 sm=1 tr=0
-	a=LmiDhuzNXzDmzyv3sIr6Rw==:117 a=LmiDhuzNXzDmzyv3sIr6Rw==:17
-	a=IkcTkHD0fZMA:10 a=I-XFVNcYuyfZMQUPk-wA:9 a=QEXdDO2ut3YA:10
+	(Exim 4.71) (envelope-from <grub@jelmail.com>) id 1ew2yH-0001rJ-JB
+	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:21 -0400
+Received: by sodium.amajohn.co.uk (Postfix, from userid 1000)
+	id B1F82AD4; Wed, 14 Mar 2018 09:45:08 +0000 (GMT)
+Received: from hydrogen.lan (hydrogen.amajohn.co.uk [10.0.200.1])
+	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id 04881AD8;
+	Wed, 14 Mar 2018 09:45:06 +0000 (GMT)
 From: John Lane <grub@jelmail.com>
-Subject: Re: Support for detached LUKS header
 To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl
-References: <20180307213530.GB19421@router-fw-old.local.net-space.pl>
-Message-ID: <9394f88d-8237-b2b7-130c-073a8eaf1b7c@jelmail.com>
-Date: Wed, 14 Mar 2018 09:39:35 +0000
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.6.0
-MIME-Version: 1.0
-In-Reply-To: <20180307213530.GB19421@router-fw-old.local.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-GB
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4wfIxIdSvwI749ud/Q/uOA+iQAjGMpoVmarlzUPqr7S4BjmtuNvxvXW38c623TjiNopkIkjI9owJDHnAI3qjuBsLb7IfsXVWBd/S8kGbIwFggO/nK8m4L3
-	mvieT3+aMp7xtZRu4D/NYwhKGnnKwlZpIRVK/MZl1LNneM3wsFNO3dis
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 212.159.14.18
+Cc: John Lane <john@lane.uk.net>
+Subject: [PATCH 5/7] Cryptomount support for hyphens in UUID
+Date: Wed, 14 Mar 2018 09:45:02 +0000
+Message-Id: <20180314094504.6177-5-grub@jelmail.com>
+X-Mailer: git-send-email 2.16.2
+In-Reply-To: <20180314094504.6177-1-grub@jelmail.com>
+References: <20180314094504.6177-1-grub@jelmail.com>
+X-Outbound-Checked: Yes
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 212.159.104.145
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,30 +41,125 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Mar 2018 09:39:45 -0000
+X-List-Received-Date: Wed, 14 Mar 2018 09:45:26 -0000
 
+From: John Lane <john@lane.uk.net>
 
-> Could anyone give their approval for merging?
+---
+ grub-core/disk/cryptodisk.c | 20 +++++++++++++++++---
+ grub-core/disk/luks.c       | 26 ++++++++------------------
+ include/grub/cryptodisk.h   |  2 ++
+ 3 files changed, 27 insertions(+), 21 deletions(-)
 
-> May I ask you or the original author to rebase the patches
-> on the latest master? Then I will take a look. And please
-> do not forget to CC me.
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index 7f656f75c..c442d3a34 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -114,6 +114,20 @@ gf_mul_be (grub_uint8_t *o, const grub_uint8_t *a, const grub_uint8_t *b)
+     }
+ }
+ 
++int
++grub_cryptodisk_uuidcmp(char *uuid_a, char *uuid_b)
++{
++  while ((*uuid_a != '\0') && (*uuid_b != '\0'))
++    {
++      while (*uuid_a == '-') uuid_a++;
++      while (*uuid_b == '-') uuid_b++;
++      if (grub_toupper(*uuid_a) != grub_toupper(*uuid_b)) break;
++      uuid_a++;
++      uuid_b++;
++    }
++  return (*uuid_a == '\0') && (*uuid_b == '\0');
++}
++
+ static gcry_err_code_t
+ grub_crypto_pcbc_decrypt (grub_crypto_cipher_handle_t cipher,
+ 			 void *out, void *in, grub_size_t size,
+@@ -509,8 +523,8 @@ grub_cryptodisk_open (const char *name, grub_disk_t disk)
+   if (grub_memcmp (name, "cryptouuid/", sizeof ("cryptouuid/") - 1) == 0)
+     {
+       for (dev = cryptodisk_list; dev != NULL; dev = dev->next)
+-	if (grub_strcasecmp (name + sizeof ("cryptouuid/") - 1, dev->uuid) == 0)
+-	  break;
++        if (grub_cryptodisk_uuidcmp(name + sizeof ("cryptouuid/") - 1, dev->uuid))
++          break;
+     }
+   else
+     {
+@@ -742,7 +756,7 @@ grub_cryptodisk_get_by_uuid (const char *uuid)
+ {
+   grub_cryptodisk_t dev;
+   for (dev = cryptodisk_list; dev != NULL; dev = dev->next)
+-    if (grub_strcasecmp (dev->uuid, uuid) == 0)
++    if (grub_cryptodisk_uuidcmp(dev->uuid, uuid))
+       return dev;
+   return NULL;
+ }
+diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
+index 4ebe21b4e..80a760670 100644
+--- a/grub-core/disk/luks.c
++++ b/grub-core/disk/luks.c
+@@ -68,9 +68,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+ 		   int check_boot, grub_file_t hdr)
+ {
+   grub_cryptodisk_t newdev;
+-  const char *iptr;
+   struct grub_luks_phdr header;
+-  char *optr;
+   char uuid[sizeof (header.uuid) + 1];
+   char ciphername[sizeof (header.cipherName) + 1];
+   char ciphermode[sizeof (header.cipherMode) + 1];
+@@ -104,22 +102,6 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+       || grub_be_to_cpu16 (header.version) != 1)
+     return NULL;
+ 
+-  optr = uuid;
+-  for (iptr = header.uuid; iptr < &header.uuid[ARRAY_SIZE (header.uuid)];
+-       iptr++)
+-    {
+-      if (*iptr != '-')
+-        *optr++ = *iptr;
+-    }
+-  *optr = 0;
+-
+-  if (check_uuid && grub_strcasecmp (check_uuid, uuid) != 0)
+-    {
+-      grub_dprintf ("luks", "%s != %s\n", uuid, check_uuid);
+-      return NULL;
+-    }
+-
+-
+   /* Make sure that strings are null terminated.  */
+   grub_memcpy (ciphername, header.cipherName, sizeof (header.cipherName));
+   ciphername[sizeof (header.cipherName)] = 0;
+@@ -127,6 +109,14 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+   ciphermode[sizeof (header.cipherMode)] = 0;
+   grub_memcpy (hashspec, header.hashSpec, sizeof (header.hashSpec));
+   hashspec[sizeof (header.hashSpec)] = 0;
++  grub_memcpy (uuid, header.uuid, sizeof (header.uuid));
++  uuid[sizeof (header.uuid)] = 0;
++
++  if ( check_uuid && ! grub_cryptodisk_uuidcmp(check_uuid, uuid))
++    {
++      grub_dprintf ("luks", "%s != %s\n", uuid, check_uuid);
++      return NULL;
++    }
+ 
+   newdev = grub_cryptodisk_create (disk, uuid, ciphername, ciphermode, hashspec);
+ 
+diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+index bb25ab730..01c02696e 100644
+--- a/include/grub/cryptodisk.h
++++ b/include/grub/cryptodisk.h
+@@ -168,4 +168,6 @@ grub_cryptodisk_t grub_cryptodisk_get_by_source_disk (grub_disk_t disk);
+ grub_cryptodisk_t grub_cryptodisk_create (grub_disk_t disk, char *uuid,
+ 				   char *ciphername, char *ciphermode, char *digest);
+ 
++int
++grub_cryptodisk_uuidcmp(char *uuid_a, char *uuid_b);
+ #endif
+-- 
+2.16.2
 
-> Daniel
-
-Daniel I am the original author of the aforementioned patches.
-
-I have reapplied my patches to the current master head
-(28b0d19061d66e3633148ac8e44decda914bf266).
-
-I had to make a slight tweak to patch 4 to change one line of context
-surrounding one hunk of the patch, but I didn't need to change any of
-the patch code.
-
-There are also two new patches with changes received from contributors'
-pull requests.
-
-I will forward the patches shortly.
-
-My patches apply cleanly to the current head.
 
