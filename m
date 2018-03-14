@@ -1,29 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ew2yP-0001Cc-I4
-	for mharc-grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:29 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35551)
+	id 1ew2yS-0001F8-8O
+	for mharc-grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35587)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1ew2yM-0001AQ-M2
-	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:28 -0400
+	(envelope-from <grub@jelmail.com>) id 1ew2yP-0001Ch-Jv
+	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1ew2yH-0001s1-FE
-	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:26 -0400
-Received: from johnlane.plus.com ([212.159.104.145]:58319
+	(envelope-from <grub@jelmail.com>) id 1ew2yO-0001yU-LA
+	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:29 -0400
+Received: from johnlane.plus.com ([212.159.104.145]:58321
 	helo=sodium.amajohn.co.uk)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <grub@jelmail.com>) id 1ew2yG-0001qg-MX
-	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:21 -0400
+	(Exim 4.71) (envelope-from <grub@jelmail.com>) id 1ew2yO-0001vQ-Ay
+	for grub-devel@gnu.org; Wed, 14 Mar 2018 05:45:28 -0400
 Received: by sodium.amajohn.co.uk (Postfix, from userid 1000)
-	id 28F73AA2; Wed, 14 Mar 2018 09:45:08 +0000 (GMT)
+	id 84C40AF9; Wed, 14 Mar 2018 09:45:09 +0000 (GMT)
 Received: from hydrogen.lan (hydrogen.amajohn.co.uk [10.0.200.1])
-	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id CFB36AD4;
-	Wed, 14 Mar 2018 09:45:05 +0000 (GMT)
+	by sodium.amajohn.co.uk (Postfix) with ESMTPSA id 2E39FADE;
+	Wed, 14 Mar 2018 09:45:06 +0000 (GMT)
 From: John Lane <grub@jelmail.com>
 To: grub-devel@gnu.org
-Cc: John Lane <john@lane.uk.net>
-Subject: [PATCH 3/7] cryptomount luks allow multiple passphrase attempts
-Date: Wed, 14 Mar 2018 09:45:00 +0000
-Message-Id: <20180314094504.6177-3-grub@jelmail.com>
+Cc: Paul Gideon Dann <pdgiddie@gmail.com>
+Subject: [PATCH 7/7] Add support for using a whole device as a keyfile
+Date: Wed, 14 Mar 2018 09:45:04 +0000
+Message-Id: <20180314094504.6177-7-grub@jelmail.com>
 X-Mailer: git-send-email 2.16.2
 In-Reply-To: <20180314094504.6177-1-grub@jelmail.com>
 References: <20180314094504.6177-1-grub@jelmail.com>
@@ -41,331 +41,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Mar 2018 09:45:28 -0000
+X-List-Received-Date: Wed, 14 Mar 2018 09:45:30 -0000
 
-From: John Lane <john@lane.uk.net>
+From: Paul Gideon Dann <pdgiddie@gmail.com>
 
 ---
- grub-core/disk/luks.c | 278 ++++++++++++++++++++++++++------------------------
- 1 file changed, 143 insertions(+), 135 deletions(-)
+ grub-core/disk/cryptodisk.c | 86 +++++++++++++++++++++++++++++++++++----------
+ 1 file changed, 68 insertions(+), 18 deletions(-)
 
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 588236888..11e437edb 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -321,10 +321,10 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
- 
- static grub_err_t
- luks_recover_key (grub_disk_t source,
--		  grub_cryptodisk_t dev,
--		  grub_file_t hdr,
--		  grub_uint8_t *keyfile_bytes,
--		  grub_size_t keyfile_bytes_size)
-+                  grub_cryptodisk_t dev,
-+                  grub_file_t hdr,
-+                  grub_uint8_t *keyfile_bytes,
-+                  grub_size_t keyfile_bytes_size)
- {
-   struct grub_luks_phdr header;
-   grub_size_t keysize;
-@@ -339,6 +339,7 @@ luks_recover_key (grub_disk_t source,
-   grub_size_t max_stripes = 1;
-   char *tmp;
-   grub_uint32_t sector;
-+  unsigned attempts = 2;
- 
-   err = GRUB_ERR_NONE;
- 
-@@ -361,151 +362,158 @@ luks_recover_key (grub_disk_t source,
- 
-   for (i = 0; i < ARRAY_SIZE (header.keyblock); i++)
-     if (grub_be_to_cpu32 (header.keyblock[i].active) == LUKS_KEY_ENABLED
--	&& grub_be_to_cpu32 (header.keyblock[i].stripes) > max_stripes)
-+        && grub_be_to_cpu32 (header.keyblock[i].stripes) > max_stripes)
-       max_stripes = grub_be_to_cpu32 (header.keyblock[i].stripes);
- 
-   split_key = grub_malloc (keysize * max_stripes);
-   if (!split_key)
-     return grub_errno;
- 
--  if (keyfile_bytes)
-+  while (attempts)
-     {
--      /* Use bytestring from key file as passphrase */
--      passphrase = keyfile_bytes;
--      passphrase_length = keyfile_bytes_size;
--    }
--  else
--    {
--      /* Get the passphrase from the user.  */
--      tmp = NULL;
--      if (source->partition)
--        tmp = grub_partition_get_name (source->partition);
--      grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
--		    source->partition ? "," : "", tmp ? : "", dev->uuid);
--      grub_free (tmp);
--      if (!grub_password_get (interactive_passphrase, MAX_PASSPHRASE))
-+      if (keyfile_bytes)
-         {
--          grub_free (split_key);
--          return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
--        }
--
--      passphrase = (grub_uint8_t *)interactive_passphrase;
--      passphrase_length = grub_strlen (interactive_passphrase);
--
--    }
--
--  /* Try to recover master key from each active keyslot.  */
--  for (i = 0; i < ARRAY_SIZE (header.keyblock); i++)
--    {
--      gcry_err_code_t gcry_err;
--      grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
--      grub_uint8_t digest[GRUB_CRYPTODISK_MAX_KEYLEN];
--
--      /* Check if keyslot is enabled.  */
--      if (grub_be_to_cpu32 (header.keyblock[i].active) != LUKS_KEY_ENABLED)
--	continue;
--
--      grub_dprintf ("luks", "Trying keyslot %d\n", i);
--
--      /* Calculate the PBKDF2 of the user supplied passphrase.  */
--      gcry_err = grub_crypto_pbkdf2 (dev->hash, (grub_uint8_t *) passphrase,
--				     passphrase_length,
--				     header.keyblock[i].passwordSalt,
--				     sizeof (header.keyblock[i].passwordSalt),
--				     grub_be_to_cpu32 (header.keyblock[i].
--						       passwordIterations),
--				     digest, keysize);
--
--      if (gcry_err)
--	{
--	  grub_free (split_key);
--	  return grub_crypto_gcry_error (gcry_err);
--	}
--
--      grub_dprintf ("luks", "PBKDF2 done\n");
--
--      gcry_err = grub_cryptodisk_setkey (dev, digest, keysize); 
--      if (gcry_err)
--	{
--	  grub_free (split_key);
--	  return grub_crypto_gcry_error (gcry_err);
--	}
--
--      sector = grub_be_to_cpu32 (header.keyblock[i].keyMaterialOffset);
--      length = (keysize * grub_be_to_cpu32 (header.keyblock[i].stripes));
--
--      /* Read and decrypt the key material from the disk.  */
--      if (hdr)
--        {
--	  grub_file_seek (hdr, sector * 512);
--          if (grub_file_read (hdr, split_key, length) != (grub_ssize_t)length)
--            err = GRUB_ERR_READ_ERROR;
-+          /* Use bytestring from key file as passphrase */
-+          passphrase = keyfile_bytes;
-+          passphrase_length = keyfile_bytes_size;
-+	  keyfile_bytes = NULL; /* use it only once */
-         }
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index 6fc2c23aa..a8937e5e3 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -1032,26 +1032,76 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
        else
--        err = grub_disk_read (source, sector, 0, length, split_key);
--      if (err)
--	{
--	  grub_free (split_key);
--	  return err;
--	}
+         {
+           keyfile_offset = state[5].set ? grub_strtoul (state[5].arg, 0, 0) : 0;
+-          keyfile_size = requested_keyfile_size ? requested_keyfile_size : \
+-		                             GRUB_CRYPTODISK_MAX_KEYFILE_SIZE;
 -
--      gcry_err = grub_cryptodisk_decrypt (dev, split_key, length, 0);
--      if (gcry_err)
--	{
--	  grub_free (split_key);
--	  return grub_crypto_gcry_error (gcry_err);
--	}
--
--      /* Merge the decrypted key material to get the candidate master key.  */
--      gcry_err = AF_merge (dev->hash, split_key, candidate_key, keysize,
--			   grub_be_to_cpu32 (header.keyblock[i].stripes));
--      if (gcry_err)
--	{
--	  grub_free (split_key);
--	  return grub_crypto_gcry_error (gcry_err);
--	}
--
--      grub_dprintf ("luks", "candidate key recovered\n");
--
--      /* Calculate the PBKDF2 of the candidate master key.  */
--      gcry_err = grub_crypto_pbkdf2 (dev->hash, candidate_key,
--				     grub_be_to_cpu32 (header.keyBytes),
--				     header.mkDigestSalt,
--				     sizeof (header.mkDigestSalt),
--				     grub_be_to_cpu32
--				     (header.mkDigestIterations),
--				     candidate_digest,
--				     sizeof (candidate_digest));
--      if (gcry_err)
--	{
--	  grub_free (split_key);
--	  return grub_crypto_gcry_error (gcry_err);
--	}
--
--      /* Compare the calculated PBKDF2 to the digest stored
--         in the header to see if it's correct.  */
--      if (grub_memcmp (candidate_digest, header.mkDigest,
--		       sizeof (header.mkDigest)) != 0)
--	{
--	  grub_dprintf ("luks", "bad digest\n");
--	  continue;
--	}
-+        {
-+          /* Get the passphrase from the user.  */
-+          tmp = NULL;
-+          if (source->partition)
-+            tmp = grub_partition_get_name (source->partition);
-+          grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
-+                              source->partition ? "," : "", tmp ? : "", dev->uuid);
-+          grub_free (tmp);
-+          if (!grub_password_get (interactive_passphrase, MAX_PASSPHRASE))
-+            {
-+              grub_free (split_key);
-+              return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
-+            }
+-          keyfile = grub_file_open (state[4].arg);
+-          if (!keyfile)
+-            grub_printf (N_("Unable to open key file %s\n"), state[4].arg);
+-          else if (grub_file_seek (keyfile, keyfile_offset) == (grub_off_t)-1)
+-            grub_printf (N_("Unable to seek to offset %d in key file\n"), keyfile_offset);
+-          else
 +
-+          passphrase = (grub_uint8_t *)interactive_passphrase;
-+          passphrase_length = grub_strlen (interactive_passphrase);
- 
--      /* TRANSLATORS: It's a cryptographic key slot: one element of an array
--	 where each element is either empty or holds a key.  */
--      grub_printf_ (N_("Slot %d opened\n"), i);
-+        }
- 
--      /* Set the master key.  */
--      gcry_err = grub_cryptodisk_setkey (dev, candidate_key, keysize); 
--      if (gcry_err)
--	{
--	  grub_free (split_key);
--	  return grub_crypto_gcry_error (gcry_err);
--	}
-+      /* Try to recover master key from each active keyslot.  */
-+      for (i = 0; i < ARRAY_SIZE (header.keyblock); i++)
-+        {
-+          gcry_err_code_t gcry_err;
-+          grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
-+          grub_uint8_t digest[GRUB_CRYPTODISK_MAX_KEYLEN];
-+
-+          /* Check if keyslot is enabled.  */
-+          if (grub_be_to_cpu32 (header.keyblock[i].active) != LUKS_KEY_ENABLED)
-+            continue;
-+
-+          grub_dprintf ("luks", "Trying keyslot %d\n", i);
-+
-+          /* Calculate the PBKDF2 of the user supplied passphrase.  */
-+          gcry_err = grub_crypto_pbkdf2 (dev->hash, (grub_uint8_t *) passphrase,
-+                                         passphrase_length,
-+                                         header.keyblock[i].passwordSalt,
-+                                         sizeof (header.keyblock[i].passwordSalt),
-+                                         grub_be_to_cpu32 (header.keyblock[i].
-+                                         passwordIterations),
-+                                         digest, keysize);
-+
-+          if (gcry_err)
-+            {
-+              grub_free (split_key);
-+              return grub_crypto_gcry_error (gcry_err);
-+            }
-+
-+          grub_dprintf ("luks", "PBKDF2 done\n");
-+
-+          gcry_err = grub_cryptodisk_setkey (dev, digest, keysize);
-+          if (gcry_err)
-+            {
-+              grub_free (split_key);
-+              return grub_crypto_gcry_error (gcry_err);
-+            }
-+
-+          sector = grub_be_to_cpu32 (header.keyblock[i].keyMaterialOffset);
-+          length = (keysize * grub_be_to_cpu32 (header.keyblock[i].stripes));
-+
-+          /* Read and decrypt the key material from the disk.  */
-+          if (hdr)
-+            {
-+              grub_file_seek (hdr, sector * 512);
-+              if (grub_file_read (hdr, split_key, length) != (grub_ssize_t)length)
-+                err = GRUB_ERR_READ_ERROR;
++          if (grub_strchr (state[4].arg, '/'))
+             {
+-              keyfile_size = grub_file_read (keyfile, keyfile_buffer, keyfile_size);
+-              if (keyfile_size == (grub_size_t)-1)
+-                 grub_printf (N_("Error reading key file\n"));
+-	      else if (requested_keyfile_size && (keyfile_size != requested_keyfile_size))
+-                 grub_printf (N_("Cannot read %llu bytes for key file (read %llu bytes)\n"),
+-                                                (unsigned long long) requested_keyfile_size,
+-						(unsigned long long) keyfile_size);
++              keyfile_size = requested_keyfile_size ? requested_keyfile_size : \
++                                                 GRUB_CRYPTODISK_MAX_KEYFILE_SIZE;
++              keyfile = grub_file_open (state[4].arg);
++              if (!keyfile)
++                grub_printf (N_("Unable to open key file %s\n"), state[4].arg);
++              else if (grub_file_seek (keyfile, keyfile_offset) == (grub_off_t)-1)
++                grub_printf (N_("Unable to seek to offset %d in key file\n"), keyfile_offset);
+               else
+-                key = keyfile_buffer;
+-	    }
++                {
++                  keyfile_size = grub_file_read (keyfile, keyfile_buffer, keyfile_size);
++                  if (keyfile_size == (grub_size_t)-1)
++                     grub_printf (N_("Error reading key file\n"));
++                  else if (requested_keyfile_size && (keyfile_size != requested_keyfile_size))
++                     grub_printf (N_("Cannot read %llu bytes for key file (read %llu bytes)\n"),
++                                                    (unsigned long long) requested_keyfile_size,
++                                                    (unsigned long long) keyfile_size);
++                  else
++                    key = keyfile_buffer;
++                }
 +            }
 +          else
-+            err = grub_disk_read (source, sector, 0, length, split_key);
-+          if (err)
 +            {
-+              grub_free (split_key);
-+              return err;
++              grub_disk_t keydisk;
++              char* keydisk_name;
++              grub_err_t err;
++              grub_uint64_t total_sectors;
++
++              keydisk_name = grub_file_get_device_name(state[4].arg);
++              keydisk = grub_disk_open (keydisk_name);
++              if (!keydisk)
++                {
++                  grub_printf (N_("Unable to open disk %s\n"), keydisk_name);
++                  goto cleanup_keydisk_name;
++                }
++
++              total_sectors = grub_disk_get_size (keydisk);
++              if (total_sectors == GRUB_DISK_SIZE_UNKNOWN)
++                {
++                  grub_printf (N_("Unable to determine size of disk %s\n"), keydisk_name);
++                  goto cleanup_keydisk;
++                }
++
++              keyfile_size = (total_sectors << GRUB_DISK_SECTOR_BITS);
++              if (requested_keyfile_size > 0 && requested_keyfile_size < keyfile_size)
++                keyfile_size = requested_keyfile_size;
++              if (keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
++                {
++                  grub_printf (N_("Key file size exceeds maximum (%llu)\n"), \
++                               (unsigned long long) GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
++                  goto cleanup_keydisk;
++                }
++
++              err = grub_disk_read (keydisk, 0, keyfile_offset, keyfile_size, keyfile_buffer);
++              if (err != GRUB_ERR_NONE)
++                {
++                  grub_printf (N_("Failed to read from disk %s\n"), keydisk_name);
++                  keyfile_size = 0;
++                  goto cleanup_keydisk;
++                }
++
++              key = keyfile_buffer;
++
++              cleanup_keydisk:
++              grub_disk_close (keydisk);
++              cleanup_keydisk_name:
++              grub_free (keydisk_name);
 +            }
-+
-+          gcry_err = grub_cryptodisk_decrypt (dev, split_key, length, 0);
-+          if (gcry_err)
-+            {
-+              grub_free (split_key);
-+              return grub_crypto_gcry_error (gcry_err);
-+            }
-+
-+          /* Merge the decrypted key material to get the candidate master key.  */
-+          gcry_err = AF_merge (dev->hash, split_key, candidate_key, keysize,
-+                               grub_be_to_cpu32 (header.keyblock[i].stripes));
-+          if (gcry_err)
-+            {
-+              grub_free (split_key);
-+              return grub_crypto_gcry_error (gcry_err);
-+            }
-+
-+          grub_dprintf ("luks", "candidate key recovered\n");
-+
-+          /* Calculate the PBKDF2 of the candidate master key.  */
-+          gcry_err = grub_crypto_pbkdf2 (dev->hash, candidate_key,
-+                                     grub_be_to_cpu32 (header.keyBytes),
-+                                     header.mkDigestSalt,
-+                                     sizeof (header.mkDigestSalt),
-+                                     grub_be_to_cpu32
-+                                     (header.mkDigestIterations),
-+                                     candidate_digest,
-+                                     sizeof (candidate_digest));
-+          if (gcry_err)
-+            {
-+              grub_free (split_key);
-+              return grub_crypto_gcry_error (gcry_err);
-+            }
-+
-+          /* Compare the calculated PBKDF2 to the digest stored
-+             in the header to see if it's correct.  */
-+          if (grub_memcmp (candidate_digest, header.mkDigest,
-+                                             sizeof (header.mkDigest)) != 0)
-+            {
-+              grub_dprintf ("luks", "bad digest\n");
-+              continue;
-+            }
-+
-+          /* TRANSLATORS: It's a cryptographic key slot: one element of an array
-+             where each element is either empty or holds a key.  */
-+          grub_printf_ (N_("Slot %d opened\n"), i);
-+
-+          /* Set the master key.  */
-+          gcry_err = grub_cryptodisk_setkey (dev, candidate_key, keysize);
-+          if (gcry_err)
-+            {
-+              grub_free (split_key);
-+              return grub_crypto_gcry_error (gcry_err);
-+            }
- 
--      grub_free (split_key);
-+          grub_free (split_key);
- 
--      return GRUB_ERR_NONE;
-+          return GRUB_ERR_NONE;
-+        }
-+      grub_printf_ (N_("Failed to decrypt master key.\n"));
-+      if (--attempts) grub_printf_ (N_("%u attempt%s remaining.\n"), attempts,
-+		                    (attempts==1) ? "" : "s");
+         }
      }
  
-   grub_free (split_key);
 -- 
 2.16.2
 
