@@ -1,43 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1exewf-0007KW-2p
-	for mharc-grub-devel@gnu.org; Sun, 18 Mar 2018 16:30:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46052)
+	id 1exf5v-0000tk-Az
+	for mharc-grub-devel@gnu.org; Sun, 18 Mar 2018 16:39:55 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48092)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1exewa-0007GE-Bd
-	for grub-devel@gnu.org; Sun, 18 Mar 2018 16:30:19 -0400
+	(envelope-from <pete@akeo.ie>) id 1exf5s-0000sE-QE
+	for grub-devel@gnu.org; Sun, 18 Mar 2018 16:39:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub@jelmail.com>) id 1exewY-0004Z9-Vl
-	for grub-devel@gnu.org; Sun, 18 Mar 2018 16:30:15 -0400
-Received: from avasout05.plus.net ([84.93.230.250]:58934)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <grub@jelmail.com>) id 1exewY-0003zz-Hu
-	for grub-devel@gnu.org; Sun, 18 Mar 2018 16:30:14 -0400
-Received: from [10.0.200.1] ([212.159.104.145]) by smtp with ESMTP
-	id xewXe1btT1fhExewYesue0; Sun, 18 Mar 2018 20:30:14 +0000
-X-CM-Score: 0.00
-X-CNFS-Analysis: v=2.3 cv=J9KEEjvS c=1 sm=1 tr=0
-	a=LmiDhuzNXzDmzyv3sIr6Rw==:117 a=LmiDhuzNXzDmzyv3sIr6Rw==:17
-	a=IkcTkHD0fZMA:10 a=roRGj-gwrmZi4ctyYycA:9 a=QEXdDO2ut3YA:10
-Subject: Re: [PATCH 3/7] cryptomount luks allow multiple passphrase attempts
-To: TJ <grub-devel@iam.tj>, The development of GNU GRUB <grub-devel@gnu.org>
-References: <20180314094504.6177-1-grub@jelmail.com>
-	<20180314094504.6177-3-grub@jelmail.com>
-	<f11adf3d-6025-9b87-b766-5351cbe16554@iam.tj>
-From: John Lane <grub@jelmail.com>
-Message-ID: <0ed80698-0cf2-143c-c30a-b0ad0c5f5d96@jelmail.com>
-Date: Sun, 18 Mar 2018 20:30:13 +0000
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	(envelope-from <pete@akeo.ie>) id 1exf5o-0006FO-Q2
+	for grub-devel@gnu.org; Sun, 18 Mar 2018 16:39:52 -0400
+Received: from mail-wm0-x234.google.com ([2a00:1450:400c:c09::234]:52310)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <pete@akeo.ie>) id 1exf5o-0006El-EE
+	for grub-devel@gnu.org; Sun, 18 Mar 2018 16:39:48 -0400
+Received: by mail-wm0-x234.google.com with SMTP id l9so2596934wmh.2
+	for <grub-devel@gnu.org>; Sun, 18 Mar 2018 13:39:48 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=akeo-ie.20150623.gappssmtp.com; s=20150623;
+	h=subject:to:references:from:message-id:date:user-agent:mime-version
+	:in-reply-to:content-language:content-transfer-encoding;
+	bh=3ZnItUUDBfHxbJaOfjTxXnucTI5fHjWF7UAJJWFm/mU=;
+	b=IeIrzNHkHrCU5QmRP7doj72OnFKhjHMcsmQEpC99tYTsE93ylA39dZTWVdlvPgU6cq
+	qJaSCasC4H9PHXrg0XXrk8kKKjFazI7rz6IRe9Sb4/ImHK7V7ujMgXIxFGCnKjG2y8CI
+	k/W+1YxE5AnJcHOe/sKnDSEbBmp4H81+CeAAl+Y+tQlnN6bhjzjVyfUU5kR/sI2swSsB
+	fE9yT1E9vG0fCScn0RztOtXFZpRGH/Ozp8AIcxE0geqkNfnUWIBYFhg2i2BGXa/mvJlL
+	iUoFf5/lfyp2W16mBS+SrppezibJ7n9D4Ab+Rt3bAIH8V/wpDeFxwcEDLXJQgGQ+Ux2K
+	v1uw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:subject:to:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-language
+	:content-transfer-encoding;
+	bh=3ZnItUUDBfHxbJaOfjTxXnucTI5fHjWF7UAJJWFm/mU=;
+	b=Z0YWxahvcd0v2b+ced5pU2Ls6K6gSNPduqvfth9NmmqZEs24e7mv3AmrrMXUqARuQv
+	yMEHdHpcxOzK4yBuMeLW2jeuMjRbk2IqQE8VZvz1cYFx6sCOWPtCwzxkyHkgHEHVDZJG
+	s8Jz3jN6CCFNQCQ7bKneIXbOE9ThoAZ/Jv3RBA6ZouD6ll+6vgBFRG/qru4tcbLz0FaK
+	F7gkVXwRwM4WwsS8v/iHqylXyDIcnUymJBzLsAdVlpEEixIiSBQDRKCyHoy1sGVAdXUu
+	agWlx6EeyyT4hgb57gRbM6LDqmBjEheFox/N4skuJG/7TwJlrx76CNVtRUwkt9MT9c7e
+	xNTQ==
+X-Gm-Message-State: AElRT7HCMCG7w1IoIgd9PEpUdeZBFiEml2Fv3WBMgbvuuSnHMfojceMA
+	gpIkzpEivE1VShtr8K+V4naqOZLPWZM=
+X-Google-Smtp-Source: AG47ELuXreOjbb0uuxSZHBEaASoMeTYhXTr7fewM8LRBO3aYohE/ragLcvZF4rjEHBQHXhzT4lBnGw==
+X-Received: by 10.80.174.249 with SMTP id f54mr10781244edd.72.1521405586815;
+	Sun, 18 Mar 2018 13:39:46 -0700 (PDT)
+Received: from [10.0.0.101] ([84.203.44.166])
+	by smtp.googlemail.com with ESMTPSA id
+	i34sm6925593edd.33.2018.03.18.13.39.45 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sun, 18 Mar 2018 13:39:45 -0700 (PDT)
+Subject: Re: [PATCH] F2FS support
+To: grub-devel@gnu.org
+References: <5123759.DvuYhMxLoT@lin-buo-ren-ssd480>
+From: Pete Batard <pete@akeo.ie>
+Message-ID: <51fc06be-e7d5-a8f1-3dc0-81173bf5578a@akeo.ie>
+Date: Sun, 18 Mar 2018 20:39:45 +0000
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:52.0) Gecko/20100101
 	Thunderbird/52.6.0
 MIME-Version: 1.0
-In-Reply-To: <f11adf3d-6025-9b87-b766-5351cbe16554@iam.tj>
-Content-Type: text/plain; charset=utf-8
+In-Reply-To: <5123759.DvuYhMxLoT@lin-buo-ren-ssd480>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-GB
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4wfEvxaGMUFgCXyM8vfJMXMkrnf0Jwyz4HHIWyFPskQdKKJ2e1t0AQFhOqVO3D3qnfSbkvA6HvMRidDMBRDISMZDhx89gr/0549m56EE+ibAANmliNhfzq
-	p7ODlZub7a4yUY2qHmP3WKGgjwyluim9wVvIUluWfevYrLh7Kt7RGi/R
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 84.93.230.250
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c09::234
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -49,54 +74,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 18 Mar 2018 20:30:19 -0000
+X-List-Received-Date: Sun, 18 Mar 2018 20:39:53 -0000
 
-On 17/03/18 11:10, TJ wrote:
-> On 14/03/18 09:45, John Lane wrote:
->> --- a/grub-core/disk/luks.c
->> +++ b/grub-core/disk/luks.c
->> @@ -321,10 +321,10 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
->>  
->>  static grub_err_t
->>  luks_recover_key (grub_disk_t source,
->> -		  grub_cryptodisk_t dev,
->> -		  grub_file_t hdr,
->> -		  grub_uint8_t *keyfile_bytes,
->> -		  grub_size_t keyfile_bytes_size)
->> +                  grub_cryptodisk_t dev,
->> +                  grub_file_t hdr,
->> +                  grub_uint8_t *keyfile_bytes,
->> +                  grub_size_t keyfile_bytes_size)
++1 for F2FS integration, which I also requested a few months back and 
+which I know has also been requested by other people before that.
+
+While I understand that the GRUB project's priorities might be 
+elsewhere, I'm just going to point out that I am growing a bit tired of 
+having had to keep and maintain an additional patch for F2FS in my GRUB 
+derived UEFI file system driver project 
+(https://github.com/pbatard/efifs), for the past few years now, so I 
+really hope F2FS support can be integrated soon.
+
+Thank you,
+
+/Pete
+
+On 2018.03.17 09:08, 林博仁 wrote:
+>> "F2FS (Flash-Friendly File System) is flash-friendly file system which was
+>> merged into Linux kernel v3.8 in 2013.
+>> <stripped>
 > 
-> ---8-<--- snip
+> Any update on this patch?  F2FS really help much on my system's performance on
+> a dirt-cheap flash storage key.
 > 
-> Much of this patch is moving existing code around, could it be
-> refactored to avoid that so as to make the new code stand out?
+> 林博仁(Buo-ren, Lin)
+> Buo.Ren.Lin@gmail.com
 > 
-
-The code that was moved was just indented into a while loop.
-Most of it pre-existed prior to my patches (#357-464), a small part was
-added by patch#2. I'm not sure how I would refactor it - any change
-would result in 100-ish lines changing position and/or indent and would
-lead to a similarly sized patch.
-
-The way the patch presents the changes is confusing but I am not sure
-how to control that.
-
-If it helps, all this patch did was add a while loop around the
-passphrase reading code to allow the user 3 attempts. i.e
-
-  while (attempts)
-    {
-
-      <existing code which returns if successful>
-
-      grub_printf_ (N_("Failed to decrypt master key.\n"));
-      if (--attempts) grub_printf_ (N_("%u attempt%s remaining.\n"),
-attempts,
-		                    (attempts==1) ? "" : "s");
-    }
-
-    <existing code returns access denied>
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
 
