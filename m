@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f0TPz-0005pH-4X
-	for mharc-grub-devel@gnu.org; Mon, 26 Mar 2018 10:48:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48619)
+	id 1f0TVK-00029Q-Sw
+	for mharc-grub-devel@gnu.org; Mon, 26 Mar 2018 10:53:46 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49909)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1f0TPu-0005kq-Mi
-	for grub-devel@gnu.org; Mon, 26 Mar 2018 10:48:14 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1f0TVI-00026d-BC
+	for grub-devel@gnu.org; Mon, 26 Mar 2018 10:53:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1f0TPr-0004xz-EM
-	for grub-devel@gnu.org; Mon, 26 Mar 2018 10:48:10 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:35719)
+	(envelope-from <dkiper@net-space.pl>) id 1f0TVH-0000hr-CQ
+	for grub-devel@gnu.org; Mon, 26 Mar 2018 10:53:44 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:35732)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1f0TPr-0004x4-1f
-	for grub-devel@gnu.org; Mon, 26 Mar 2018 10:48:07 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>)
+	id 1f0TVD-0000ec-8G; Mon, 26 Mar 2018 10:53:39 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1829786AbeCZOpn (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 26 Mar 2018 16:45:43 +0200
-Date: Mon, 26 Mar 2018 16:45:43 +0200
+	id S1831129AbeCZOxh (ORCPT <rfc822;samuel.thibault@gnu.org>
+	+ 1 other); Mon, 26 Mar 2018 16:53:37 +0200
+Date: Mon, 26 Mar 2018 16:53:37 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: samuel.thibault@ens-lyon.org, grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCHv2] os-prober: Fix translating device to mach format
-Message-ID: <20180326144543.GD13283@router-fw-old.local.net-space.pl>
-References: <20180314131408.20945-1-samuel.thibault@ens-lyon.org>
-	<20180322141646.GG7226@router-fw-old.local.net-space.pl>
-	<20180322191450.hzekh2q6bsiewf23@var.youpi.perso.aquilenet.fr>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: samuel.thibault@gnu.org
+Subject: Re: Grub website issues
+Message-ID: <20180326145337.GE13283@router-fw-old.local.net-space.pl>
+References: <20180311205657.mylofgtljeb4im54@var.youpi.perso.aquilenet.fr>
+	<20180314124720.GA21143@router-fw-old.local.net-space.pl>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180322191450.hzekh2q6bsiewf23@var.youpi.perso.aquilenet.fr>
+In-Reply-To: <20180314124720.GA21143@router-fw-old.local.net-space.pl>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -44,26 +43,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Mar 2018 14:48:14 -0000
+X-List-Received-Date: Mon, 26 Mar 2018 14:53:45 -0000
 
-On Thu, Mar 22, 2018 at 08:14:50PM +0100, Samuel Thibault wrote:
-> Daniel Kiper, on jeu. 22 mars 2018 15:16:46 +0100, wrote:
-> > On Wed, Mar 14, 2018 at 02:14:08PM +0100, Samuel Thibault wrote:
-> > > @@ -297,8 +297,8 @@ menuentry '$(echo "${LONGNAME} $onstr" | grub_quote)' --class hurd --class gnu -
-> > >  EOF
-> > >        save_default_entry | grub_add_tab
-> > >        prepare_grub_to_access_device ${DEVICE} | grub_add_tab
-> > > -      grub_device="`${grub_probe} --device ${DEVICE} --target=drive`"
-> > > -      mach_device="`echo "${grub_device}" | sed -e 's/(\(hd.*\),msdos\(.*\))/\1s\2/'`"
-> > > +      grub_device="`${grub_probe} --device ${DEVICE} --target=compatibility_hint`"
-> > > +      mach_device="`echo "${grub_device}" | sed -e 's/\(hd.*\),msdos\(.*\)/\1s\2/'`"
-> >
-> > Why do you drop parentheses here?
+On Wed, Mar 14, 2018 at 01:47:20PM +0100, Daniel Kiper wrote:
+> Hi Samuel,
 >
-> Well, because there are none in the compatibility_hint output :)
+> On Sun, Mar 11, 2018 at 09:56:57PM +0100, Samuel Thibault wrote:
+> > Hello,
+> >
+> > There are a few issues on the grub website on
+> > https://www.gnu.org/software/grub/grub-development.html
+> >
+> > The page says it is maintained by Bruce Dubbs <bruce.dubbs@gmail.com>
+> > but he told me he doesn't have access to the site any more.
+> >
+> > The page tells to subscribe to the developers' mailing list, but doesn't
+> > provide an actually link to do so, only the list mail address itself, it
+> > should point to https://lists.gnu.org/mailman/listinfo/grub-devel
+> > instead.
+> >
+> > The "Bug Reports" link on the left
+> > (https://www.gnu.org/software/grub/grub-bugs.html) currently leads to an
+> > empty page.
+>
+> Thanks for pointing this out. I will take care about that next week.
 
-This is more or less what I expected. Anyway, please take a look
-at grub-probe and tell me is possible to fix there or not.
+Fixed! Please take a look.
 
 Daniel
 
