@@ -1,67 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f1Cn8-0002j2-RG
-	for mharc-grub-devel@gnu.org; Wed, 28 Mar 2018 11:15:10 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51042)
+	id 1f1D4Y-0003Ac-Rs
+	for mharc-grub-devel@gnu.org; Wed, 28 Mar 2018 11:33:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56517)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1f1Cn6-0002f1-JH
-	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:15:09 -0400
+	(envelope-from <nvinson234@gmail.com>) id 1f1D4V-00037x-3c
+	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:33:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1f1Cn0-0006SV-O7
-	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:15:08 -0400
-Received: from aserp2120.oracle.com ([141.146.126.78]:60834)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1f1Cn0-0006P2-EL
-	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:15:02 -0400
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
-	by aserp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w2SF3vUk003253; Wed, 28 Mar 2018 15:14:54 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2017-10-26;
-	bh=nhBlPZKRc6LoIWJ+TVVlRSKAUhquIvxLrXjHrWiAFDA=;
-	b=Q4S4FBfJosJfOYJAOF3cmeHnbxRpC4kunD0WDYXiBcajpr5/N01PMtlqErGKTxzPi0xA
-	cNTyNv3G8IKG5k37AloTB2TxjspC0VymmsQ+vPqeb+CoxMkpiyicDekwsIQ68D/yyVO6
-	+SzKywGq6/B6X/l6mUmA82vptuBwudfJuEMdxVsDPF/QHR8kGf0FtLgZTkZgDB4wBtjl
-	oQYmyEm8s66wcm5QjYm63iCFmcRFMYA7a2HjP0ZhncStSG/+i8t0knqF4xNv4//vki3D
-	FX4bBUnvNgsEkBrXhEk9/uCImRmoFuBT78OJknzg87PYdfZWnYAXJC50XE6UqkBFFBzT
-	QQ== 
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by aserp2120.oracle.com with ESMTP id 2h0d3jr7c1-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 28 Mar 2018 15:14:54 +0000
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w2SF4skl005735
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Wed, 28 Mar 2018 15:04:54 GMT
-Received: from abhmp0015.oracle.com (abhmp0015.oracle.com [141.146.116.21])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w2SF4sHw029631;
-	Wed, 28 Mar 2018 15:04:54 GMT
-Received: from olila.local.net-space.pl (/10.175.201.229)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 28 Mar 2018 08:04:53 -0700
-Date: Wed, 28 Mar 2018 17:04:50 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Hans de Goede <hdegoede@redhat.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/4] Make hidden menu really hidden
-Message-ID: <20180328150450.GH26100@olila.local.net-space.pl>
-References: <20180328145028.21555-1-hdegoede@redhat.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180328145028.21555-1-hdegoede@redhat.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8845
-	signatures=668695
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1711220000 definitions=main-1803280160
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 141.146.126.78
+	(envelope-from <nvinson234@gmail.com>) id 1f1D4T-0007Zq-SW
+	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:33:07 -0400
+Received: from mail-pg0-x244.google.com ([2607:f8b0:400e:c05::244]:35546)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <nvinson234@gmail.com>)
+	id 1f1D4T-0007Z7-Lz
+	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:33:05 -0400
+Received: by mail-pg0-x244.google.com with SMTP id j3so1066447pgf.2
+	for <grub-devel@gnu.org>; Wed, 28 Mar 2018 08:33:05 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=from:to:subject:date:message-id:in-reply-to:references:in-reply-to
+	:references; bh=GFoc/TyhG2AGjYrEY9A51Vq67XJvH6/2eUEXD8rsuJM=;
+	b=jDpvjkKyKMeUccqK72Ai2OJ0qC7qQxGnZUkrypz1WP4PqT3euE4TKr0l2KDQvjBh/M
+	VjKBhtnEkWDzhl4tDtKr5CRvZbQuK2mXJCm6qDp0ld7ktSI1FlZiIwhPe0e780yxrKL9
+	IEuXxKCNs2She3hyMe2TsZognbkbLoBSauA+P9LtNhx51XBq/hya+V+gRHhqo+C7Hk6i
+	cQoWX1TFxChuQXC3Li2PafLzDi6Jl4choiVVvh5otPT6CFin/sJjFMehBUqHZb5Z1FiR
+	Dpe+gM1OoYn8EgyysrFCzy5AcKeXlrRldL7yvlDTi6u0JAPpKLN8jz1AVNH40BJabUSj
+	odXw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:from:to:subject:date:message-id:in-reply-to
+	:references:in-reply-to:references;
+	bh=GFoc/TyhG2AGjYrEY9A51Vq67XJvH6/2eUEXD8rsuJM=;
+	b=q5CdcTWxkGSXXFmMZ086/5Hxbe5pqPEdW+y4hNP2EeGIZ7rGaTq0sFrnvWVPVP/n23
+	BMYwDz1DeGCMChmTUKwFojmcQP5H2UrLP74/pDM4cmHVAM3dqg3xpEGVpkfl2JkKu7vi
+	alNFm7QP+rbkN2ZdKevD2IZ0B8tFdppdalfJjPmx4GumuoY/+gMhsyhWiSWBGRhMml6W
+	28JxI0nP3oJieLpRCff76EbO5Bj1l2x1JJ3sStCnAJCww9Y1dYraemEepWhPPoHjHRoT
+	JIs0E1Jw7w7HzPIvo2Bp3vP5Yu6XpxGA7Yk9qA252HCQm5PXaxxZksiP473cE051L5hG
+	719A==
+X-Gm-Message-State: AElRT7HycXu/QjjivM28hjXErpq/JklvKtnIrOcERm27c26yDF9DxZ+z
+	sxz79qgfdT6Vq4QNUEoBADKxSw==
+X-Google-Smtp-Source: AIpwx48M6QfMblx2F2h6S0QBcTwSuGFVY06wjjuaSAmMbzaNt+8NgmNr8wiLPyN+JuT4xA+MtbFHnA==
+X-Received: by 10.99.124.92 with SMTP id l28mr2875717pgn.51.1522251184354;
+	Wed, 28 Mar 2018 08:33:04 -0700 (PDT)
+Received: from localhost.localdomain ([2601:602:9c01:e86a:2ec2:3a19:cd81:76ab])
+	by smtp.googlemail.com with ESMTPSA id
+	m185sm3887624pfc.88.2018.03.28.08.33.02 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 28 Mar 2018 08:33:03 -0700 (PDT)
+From: Nicholas Vinson <nvinson234@gmail.com>
+To: grub-devel@gnu.org
+Subject: [GRUB PARTUUID PATCH V8 1/4] Centralize guid prints
+Date: Wed, 28 Mar 2018 08:32:51 -0700
+Message-Id: <17b87951ca252bbaacbdca856c7539a7c9197d53.1522249571.git.nvinson234@gmail.com>
+X-Mailer: git-send-email 2.16.3
+In-Reply-To: <cover.1522249571.git.nvinson234@gmail.com>
+References: <cover.1522249571.git.nvinson234@gmail.com>
+In-Reply-To: <cover.1522249571.git.nvinson234@gmail.com>
+References: <cover.1522249571.git.nvinson234@gmail.com>
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:400e:c05::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -73,58 +69,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Mar 2018 15:15:09 -0000
+X-List-Received-Date: Wed, 28 Mar 2018 15:33:08 -0000
 
-Hi Hans,
+Define print_gpt_guid(), so there is a central function for printing
+GUID strings.  This change is a precursor for later patches which rely
+on this logic.
 
-On Wed, Mar 28, 2018 at 04:50:24PM +0200, Hans de Goede wrote:
-> Hi All,
->
-> Let me start with a quick self-intro:
->
-> I'm a FOSS enthusiast / developer working for Red Hat, my latest project
-> at Red Hat is chasing what has over the years become the magical unicorn
-> of desktop Linux distros: a smooth graphical boot where the machine goes
-> from the BIOS screen to the graphical login manager in one smooth flow,
-> without any (80x25) text mode messages or black-screens in between.
->
-> These 4 patches modify grub so that when timeout_style=hidden is used,
-> and the user does not press a key to show the menu the EFI display is never
-> switched to text mode and the vendor logo stays in place on the monitor.
->
-> The first patch adds a new "version" command, this is not really related
-> to the other 3 patches, but when I started working on grub I wanted to
-> verify I was running my own build and I was surprised there was no such
-> command, so I added one.
->
-> The second patch is also only somewhat related, if the menu-timeout is
-> short, one way to still make sure you get the grub menu is to start
-> pressing the ESC key before grub is loaded, but on some systems ESC is
-> the hotkey to enter the firmware setup, so this commit also adds support
-> for pressing F8 to ge the menu. F8 is used by the Windows boot menu, so
-> almost all x86 firmwares don't use this key for their own purposes. This
-> will also make it easier for users coming from Windows to get the menu
-> (if they know that F8 is used for the boot menu Windows).
->
-> The third patch makes changes which a lot of distros have been carrying
-> as distro patches since 2013 at least, these changes make grub be quiet
-> during boot, except for the menu. These changes were not universally liked
-> in the past, because they may make debugging boot problems harder in some
-> cases, so they have never been merged.
->
-> This version of these changes makes the quiet behavior configurable
-> through a ./configure option which defaults to the old verbose behavior,
-> which should hopefully make everyone happy. This patch is a mix of Fedora
-> and Ubuntu patches for this, picking the best of both.
->
-> The fourth patch modifies the EFI terminal code to not switch the EFI
-> display to textmode until the first text is output. Note that for this
-> patch to actually make a difference, no text must be output, so we need
-> the "quiet" patch to be enabled and timeout_style=hidden. If any error
-> (or other output happens) grub will immediately switch to text mode and
-> show the message to the user.
+Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-I will take a look at the patches in a week or so. Please be patient.
+---
+ util/grub-probe.c | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
-Daniel
+diff --git a/util/grub-probe.c b/util/grub-probe.c
+index 8ac527d2f..21cb80fbe 100644
+--- a/util/grub-probe.c
++++ b/util/grub-probe.c
+@@ -129,6 +129,20 @@ get_targets_string (void)
+   return str;
+ }
+ 
++static int
++print_gpt_guid (grub_gpt_part_guid_t guid)
++{
++  guid.data1 = grub_le_to_cpu32 (guid.data1);
++  guid.data2 = grub_le_to_cpu16 (guid.data2);
++  guid.data3 = grub_le_to_cpu16 (guid.data3);
++
++  return grub_printf ("%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
++		      guid.data1, guid.data2, guid.data3, guid.data4[0],
++		      guid.data4[1], guid.data4[2], guid.data4[3],
++		      guid.data4[4], guid.data4[5], guid.data4[6],
++		      guid.data4[7]);
++}
++
+ static void
+ do_print (const char *x, void *data)
+ {
+@@ -641,21 +655,7 @@ probe (const char *path, char **device_names, char delim)
+ 
+               if (grub_disk_read (dev->disk, p->offset, p->index,
+                                   sizeof (gptdata), &gptdata) == 0)
+-                {
+-                  grub_gpt_part_type_t gpttype;
+-                  gpttype.data1 = grub_le_to_cpu32 (gptdata.type.data1);
+-                  gpttype.data2 = grub_le_to_cpu16 (gptdata.type.data2);
+-                  gpttype.data3 = grub_le_to_cpu16 (gptdata.type.data3);
+-                  grub_memcpy (gpttype.data4, gptdata.type.data4, 8);
+-
+-                  grub_printf ("%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
+-                               gpttype.data1, gpttype.data2,
+-                               gpttype.data3, gpttype.data4[0], 
+-                               gpttype.data4[1], gpttype.data4[2],
+-                               gpttype.data4[3], gpttype.data4[4],
+-                               gpttype.data4[5], gpttype.data4[6],
+-                               gpttype.data4[7]);
+-                }
++		print_gpt_guid(gptdata.type);
+               dev->disk->partition = p;
+             }
+           putchar (delim);
+-- 
+2.16.3
+
 
