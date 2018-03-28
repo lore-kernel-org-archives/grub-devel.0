@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f1CPR-0000Cj-3O
+	id 1f1CPR-0000D2-95
 	for mharc-grub-devel@gnu.org; Wed, 28 Mar 2018 10:50:41 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45713)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45714)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hdegoede@redhat.com>) id 1f1CPO-0000C4-Kc
+	(envelope-from <hdegoede@redhat.com>) id 1f1CPO-0000C5-Kp
 	for grub-devel@gnu.org; Wed, 28 Mar 2018 10:50:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <hdegoede@redhat.com>) id 1f1CPK-0007dG-JU
+	(envelope-from <hdegoede@redhat.com>) id 1f1CPM-0007eD-Pd
 	for grub-devel@gnu.org; Wed, 28 Mar 2018 10:50:38 -0400
-Received: from mx3-rdu2.redhat.com ([66.187.233.73]:39678 helo=mx1.redhat.com)
+Received: from mx3-rdu2.redhat.com ([66.187.233.73]:57888 helo=mx1.redhat.com)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <hdegoede@redhat.com>) id 1f1CPK-0007ct-5X
-	for grub-devel@gnu.org; Wed, 28 Mar 2018 10:50:34 -0400
+	(Exim 4.71) (envelope-from <hdegoede@redhat.com>) id 1f1CPM-0007cs-Kq
+	for grub-devel@gnu.org; Wed, 28 Mar 2018 10:50:36 -0400
 Received: from smtp.corp.redhat.com (int-mx04.intmail.prod.int.rdu2.redhat.com
 	[10.11.54.4])
 	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
 	(No client certificate requested)
-	by mx1.redhat.com (Postfix) with ESMTPS id EB30042BDF0E;
-	Wed, 28 Mar 2018 14:50:29 +0000 (UTC)
+	by mx1.redhat.com (Postfix) with ESMTPS id BD333F7FA2;
+	Wed, 28 Mar 2018 14:50:30 +0000 (UTC)
 Received: from shalem.localdomain.com (ovpn-117-140.ams2.redhat.com
 	[10.36.117.140])
-	by smtp.corp.redhat.com (Postfix) with ESMTP id 5AC152026DFD;
-	Wed, 28 Mar 2018 14:50:29 +0000 (UTC)
+	by smtp.corp.redhat.com (Postfix) with ESMTP id 2A5152026DFD;
+	Wed, 28 Mar 2018 14:50:30 +0000 (UTC)
 From: Hans de Goede <hdegoede@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <daniel.kiper@oracle.com>, Hans de Goede <hdegoede@redhat.com>
-Subject: [PATCH 1/4] Add new "version" command
-Date: Wed, 28 Mar 2018 16:50:25 +0200
-Message-Id: <20180328145028.21555-2-hdegoede@redhat.com>
+Subject: [PATCH 2/4] Accept Both ESC and F8 as user interrupt keys
+Date: Wed, 28 Mar 2018 16:50:26 +0200
+Message-Id: <20180328145028.21555-3-hdegoede@redhat.com>
 In-Reply-To: <20180328145028.21555-1-hdegoede@redhat.com>
 References: <20180328145028.21555-1-hdegoede@redhat.com>
 X-Scanned-By: MIMEDefang 2.78 on 10.11.54.4
 X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
-	(mx1.redhat.com [10.11.55.7]);
-	Wed, 28 Mar 2018 14:50:29 +0000 (UTC)
-X-Greylist: inspected by milter-greylist-4.5.16 (mx1.redhat.com [10.11.55.7]);
-	Wed, 28 Mar 2018 14:50:29 +0000 (UTC) for IP:'10.11.54.4'
+	(mx1.redhat.com [10.11.55.1]);
+	Wed, 28 Mar 2018 14:50:30 +0000 (UTC)
+X-Greylist: inspected by milter-greylist-4.5.16 (mx1.redhat.com [10.11.55.1]);
+	Wed, 28 Mar 2018 14:50:30 +0000 (UTC) for IP:'10.11.54.4'
 	DOMAIN:'int-mx04.intmail.prod.int.rdu2.redhat.com'
 	HELO:'smtp.corp.redhat.com' FROM:'hdegoede@redhat.com' RCPT:''
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
@@ -54,42 +54,72 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 28 Mar 2018 14:50:39 -0000
 
-Add a new "version" command which prints the grub PACKAGE_STRING +
-build time and date. This is useful to check if the expected version is
-running, for e.g. trouble-shooting purposes.
+On most Bay Trail, Cherry Trail and Apollo Lake devices the ESC key is
+the hotkey to enter the BIOS/EFI setup screen.
+
+This makes it hard for the user to show the grub-menu when it is hidden
+and a short timeout is used, because pressing ESC too early leads to the
+user entering the BIOS/EFI setup screen.
+
+F8 is (almost?) always free (on X86/PC platforms) as Windows uses this for
+its boot menu, so also accept F8 as interrupt/show-menu key. As an added
+advantage this is also more discoverable / easier for users coming from
+Windows.
 
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 ---
- grub-core/kern/corecmd.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ grub-core/commands/sleep.c | 8 ++++++--
+ grub-core/normal/menu.c    | 7 ++++---
+ 2 files changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/grub-core/kern/corecmd.c b/grub-core/kern/corecmd.c
-index d9412a316..43273b901 100644
---- a/grub-core/kern/corecmd.c
-+++ b/grub-core/kern/corecmd.c
-@@ -170,6 +170,15 @@ grub_core_cmd_ls (struct grub_command *cmd __attribute__ ((unused)),
-   return grub_errno;
- }
- 
-+/* version */
-+static grub_err_t
-+grub_core_cmd_version (struct grub_command *cmd __attribute__ ((unused)),
-+		       int argc, char *argv[])
-+{
-+  grub_printf ("%s, build %s %s\n", PACKAGE_STRING, __DATE__, __TIME__);
-+  return 0;
-+}
-+
- void
- grub_register_core_commands (void)
+diff --git a/grub-core/commands/sleep.c b/grub-core/commands/sleep.c
+index e77e7900f..9f16956e0 100644
+--- a/grub-core/commands/sleep.c
++++ b/grub-core/commands/sleep.c
+@@ -51,12 +51,16 @@ static int
+ grub_interruptible_millisleep (grub_uint32_t ms)
  {
-@@ -186,4 +195,6 @@ grub_register_core_commands (void)
- 			 N_("[ARG]"), N_("List devices or files."));
-   grub_register_command ("insmod", grub_core_cmd_insmod,
- 			 N_("MODULE"), N_("Insert a module."));
-+  grub_register_command ("version", grub_core_cmd_version, 0,
-+			 N_("Print grub version and build time."));
+   grub_uint64_t start;
++  int key;
+ 
+   start = grub_get_time_ms ();
+ 
+-  while (grub_get_time_ms () - start < ms)
+-    if (grub_getkey_noblock () == GRUB_TERM_ESC)
++  while (grub_get_time_ms () - start < ms) {
++    key = grub_getkey_noblock ();
++    /* ESC sometimes is the BIOS setup hotkey, also allow F8 as intr. */
++    if (key == GRUB_TERM_ESC || key == GRUB_TERM_KEY_F8)
+       return 1;
++  }
+ 
+   return 0;
  }
+diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
+index e7a83c2d6..d813fade1 100644
+--- a/grub-core/normal/menu.c
++++ b/grub-core/normal/menu.c
+@@ -610,8 +610,8 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
+ 	  print_countdown (pos, timeout);
+ 	}
+ 
+-      /* Enter interruptible sleep until Escape or a menu hotkey is pressed,
+-         or the timeout expires.  */
++      /* Sleep until a menu hotkey is pressed, we are interrupted by an ESC/F8
++         keypress, or the timeout expires. */
+       saved_time = grub_get_time_ms ();
+       while (1)
+ 	{
+@@ -624,7 +624,8 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
+ 	      if (entry >= 0)
+ 		break;
+ 	    }
+-	  if (key == GRUB_TERM_ESC)
++	  /* ESC sometimes is the BIOS setup hotkey, also allow F8 as intr. */
++	  if (key == GRUB_TERM_ESC || key == GRUB_TERM_KEY_F8)
+ 	    {
+ 	      timeout = -1;
+ 	      break;
 -- 
 2.17.0.rc1
 
