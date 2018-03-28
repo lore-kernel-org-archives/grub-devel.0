@@ -1,63 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f1D4c-0003DJ-3h
-	for mharc-grub-devel@gnu.org; Wed, 28 Mar 2018 11:33:14 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56605)
+	id 1f1DSy-0006ZI-BY
+	for mharc-grub-devel@gnu.org; Wed, 28 Mar 2018 11:58:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33940)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1f1D4Z-0003Af-I8
-	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:33:12 -0400
+	(envelope-from <hdegoede@redhat.com>) id 1f1DSw-0006Xt-Mv
+	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:58:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1f1D4Y-0007eS-Cr
-	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:33:11 -0400
-Received: from mail-pf0-x244.google.com ([2607:f8b0:400e:c00::244]:36539)
+	(envelope-from <hdegoede@redhat.com>) id 1f1DSt-0002jE-KX
+	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:58:22 -0400
+Received: from mail-wr0-f178.google.com ([209.85.128.178]:39471)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <nvinson234@gmail.com>)
-	id 1f1D4Y-0007du-6i
-	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:33:10 -0400
-Received: by mail-pf0-x244.google.com with SMTP id g14so1113272pfh.3
-	for <grub-devel@gnu.org>; Wed, 28 Mar 2018 08:33:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:subject:date:message-id:in-reply-to:references:in-reply-to
-	:references; bh=+jzqlHocfv41Oc3DtElYf9hOoUaTldEgAQu+jXpTqIo=;
-	b=rZVV+2VBN4EXbAy+Ic5mYjn7YeMSAXT8LxvGmOJuDzD09NBWBL1G2fhDgew2hzLK09
-	RLARwu350wWVnuDNxOYrRe2ersxoChYG4+974/Qt/Spp0nl5dc71+DoaDUgoQr+AMq1h
-	BwKTx+iQzujhi4LLmaMqeBwgX7K0drv8feCfkWR5kcdOpP9X7R3+oWeYr+Fls3nKy1GW
-	kFfNZBtTvc9piRURi48+q3XlhGwSG44CCZrIxAmdaaAVOzTqyIexrPgJVYAcrrzYUMmv
-	5qkTKjxYqkoOMQOWLJl+T/HlO68d3D090BhxvLDeRxpBj8ZYhwyKNmZdei65YQoehqa5
-	JINA==
+	(Exim 4.71) (envelope-from <hdegoede@redhat.com>) id 1f1DSt-0002iq-E8
+	for grub-devel@gnu.org; Wed, 28 Mar 2018 11:58:19 -0400
+Received: by mail-wr0-f178.google.com with SMTP id c24so2732512wrc.6
+	for <grub-devel@gnu.org>; Wed, 28 Mar 2018 08:58:19 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:subject:date:message-id:in-reply-to
-	:references:in-reply-to:references;
-	bh=+jzqlHocfv41Oc3DtElYf9hOoUaTldEgAQu+jXpTqIo=;
-	b=CfkZ/X0r+yr0D+De4ovBMK/WlrbC0CFHrA7aFbhlyNiZONmfkP18pGluxDhQH46D/O
-	XlFjShTjhh8YWj57Xg1udONvBbST2xhi2Ld2g0Yj4wQLUpqEvcqAjeKtnDIPNnjmRZeD
-	cl3GRGV5nptsUV6raO6WGmf1HJqFgIi+mpVe5xaMp7iXKoQMFoUEMP/CDh+QiQjSro6K
-	+BhbbCJ1w7/URbvpbrOsCkNjQ0SfU4CbooE3AyYkmW9gqB1MVQOFI3Se4OIQMvY7PZnt
-	Ftw0XUWEGtOmW0ADvABHJMSPfZ9vjuz6uMNGDjuv2NXff0Y0hDPcL0KoOtZctWJlaMvr
-	a7yQ==
-X-Gm-Message-State: AElRT7GsQ98Y7600NrzGXKHcq9Db8F5dm5O4QDEN2B2PGFL2XlnUxUj6
-	PFQ7QqOrSYV9q3c4xcv/yGbWrg==
-X-Google-Smtp-Source: AIpwx49YGCtBVmxt69DsCU1UDnwg6A3bne+9tokO12qMzLCZjZQF0oKDR/ORtwjZyTFCC9pZ1xa8/A==
-X-Received: by 10.99.147.82 with SMTP id w18mr2840405pgm.181.1522251188757;
-	Wed, 28 Mar 2018 08:33:08 -0700 (PDT)
-Received: from localhost.localdomain ([2601:602:9c01:e86a:2ec2:3a19:cd81:76ab])
-	by smtp.googlemail.com with ESMTPSA id
-	m185sm3887624pfc.88.2018.03.28.08.33.07 for <grub-devel@gnu.org>
+	h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-language
+	:content-transfer-encoding;
+	bh=t5CMhRE0WnxfiShYeXv6mBpKSE/kADcDm3OWwmVWzXA=;
+	b=oF6pOE4eMcghjcINJODfRC+cS3OzT5GCEeAG3zivIymd9mL0YWWvSmd0E6j+JgNt0X
+	hpzG4cOt5x2VUkvnf5wWOwN+oz08ZmYwZdGb35Sr54jJrF/RXHXBgbfrLGeba+aMEJhK
+	oGK4nDb4X2bnurktSKPg0dU9z3cloHzOZwpewocb0Wn1xVv0maG22VmNQ2c9Hu2e4vcZ
+	MBmnrzSnRQhkDMTV83cwzTF5IUFqoNvvR7bufY3coDTUnfhXKaUQ1ElENW6z2+pgyYo1
+	ffV0TCtz6G91XrQ47d/f5arV5Jj1IkUuRZYeij6otaEa4oxjh7Y2utSjRdB+R8BUu7Cj
+	EFHA==
+X-Gm-Message-State: AElRT7FzKNbuPv7iUIi09ffjJt68EwLEjJEelkRKg7Df1Z/AKzdAAIVk
+	lWK+TNkSf41ZsFS9LzUJx9WXFA==
+X-Google-Smtp-Source: AIpwx4+i7E2QkoZg9AP8kkRlWWbDjtc+6rx2Q87BSVI4lV8SMTQ94tbwVpQ8PQSRjLZI0o1JTKyuSg==
+X-Received: by 10.223.188.135 with SMTP id g7mr3659672wrh.69.1522252698169;
+	Wed, 28 Mar 2018 08:58:18 -0700 (PDT)
+Received: from shalem.localdomain (546A5441.cm-12-3b.dynamic.ziggo.nl.
+	[84.106.84.65])
+	by smtp.gmail.com with ESMTPSA id k1sm5457800wrf.66.2018.03.28.08.58.17
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 28 Mar 2018 08:33:07 -0700 (PDT)
-From: Nicholas Vinson <nvinson234@gmail.com>
-To: grub-devel@gnu.org
-Subject: [GRUB PARTUUID PATCH V8 4/4] Update grub script template files
-Date: Wed, 28 Mar 2018 08:32:54 -0700
-Message-Id: <b5e7ff73a69b92b77c3b1ee10ac48f4303827ba9.1522249571.git.nvinson234@gmail.com>
-X-Mailer: git-send-email 2.16.3
-In-Reply-To: <cover.1522249571.git.nvinson234@gmail.com>
-References: <cover.1522249571.git.nvinson234@gmail.com>
-In-Reply-To: <cover.1522249571.git.nvinson234@gmail.com>
-References: <cover.1522249571.git.nvinson234@gmail.com>
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:400e:c00::244
+	Wed, 28 Mar 2018 08:58:17 -0700 (PDT)
+Subject: Re: [PATCH 2/4] Accept Both ESC and F8 as user interrupt keys
+To: Lennart Sorensen <lsorense@csclub.uwaterloo.ca>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <daniel.kiper@oracle.com>
+References: <20180328145028.21555-1-hdegoede@redhat.com>
+	<20180328145028.21555-3-hdegoede@redhat.com>
+	<20180328145631.7rqxej4yrn5keydr@csclub.uwaterloo.ca>
+	<551a4dfe-9ed6-ef5e-196a-b8e3fc0d3f54@redhat.com>
+	<20180328151152.iat3ti3hxiehrreb@csclub.uwaterloo.ca>
+From: Hans de Goede <hdegoede@redhat.com>
+Message-ID: <af2ee04f-be47-252b-9ab7-4b4a196e19b5@redhat.com>
+Date: Wed, 28 Mar 2018 17:58:16 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.6.0
+MIME-Version: 1.0
+In-Reply-To: <20180328151152.iat3ti3hxiehrreb@csclub.uwaterloo.ca>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.85.128.178
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,93 +69,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Mar 2018 15:33:12 -0000
+X-List-Received-Date: Wed, 28 Mar 2018 15:58:24 -0000
 
-Update grub-mkconfig.in and 10_linux.in to support grub-probe's new
-partuuid target.  Update grub.texi documenation.
+Hi,
 
-Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
----
- docs/grub.texi          |  9 +++++++++
- util/grub-mkconfig.in   |  3 +++
- util/grub.d/10_linux.in | 12 +++++++++---
- 3 files changed, 21 insertions(+), 3 deletions(-)
+On 28-03-18 17:11, Lennart Sorensen wrote:
+> On Wed, Mar 28, 2018 at 05:06:53PM +0200, Hans de Goede wrote:
+>> Hmm, well people will still be able to use ESC to get the grub boot
+>> menu, rather then the firmware boot-menu on those.
+>>
+>> The problem is that our current check for ESC only approach is problematic
+>> because it conflicts with the enter firmware-setup key on almost all Bay Trail,
+>> Cherry Trail and Apollo Lake devices. You need to try hard to find a device
+>> in one of those 3 categories which does not use ESC for this. Note I'm
+>> aware some devices exist, but using ESC for this is really really common
+>> among these devices.
+>>
+>> I'm open to other suggestions, but I think we really need to add another
+>> key to avoid the pressing ESC at boot already has another meaning problem
+>> and F8 seems like an ok choice.
+>>
+>> Either way thank you for the input on this.
+> 
+> I don't disagree about having another key, I just disagree that F8 is
+> a good choice.
+> 
+> Looking at https://kb.wisc.edu/page.php?id=58779#here it appears no one
+> uses F4 for anything.  That would seem like a better choice than F8
+> at least.  F6 also seems to be free but F4 seems nicer on desktop
+> keyboards.
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 65b4bbeda..019ce5d03 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -1424,6 +1424,15 @@ the Linux kernel, using a @samp{root=UUID=...} kernel parameter.  This is
- usually more reliable, but in some cases it may not be appropriate.  To
- disable the use of UUIDs, set this option to @samp{true}.
- 
-+@item GRUB_ENABLE_LINUX_PARTUUID
-+Setting this option to @samp{true} changes the behavior of
-+@command{grub-mkconfig} so that it identifies the device containing the root
-+filesystem by the partition UUID via the @samp{root=PARTUUID=...} kernel
-+parameter.  This is desirable for Linux systems where identifying the root
-+filesystem by its filesystem UUID or device name is inappropriate.  However,
-+this option is only supported in Linux kernel versions 2.6.37 (3.10 for systems
-+using the MSDOS partition scheme) or newer.
-+
- @item GRUB_DISABLE_RECOVERY
- If this option is set to @samp{true}, disable the generation of recovery
- mode menu entries.
-diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index 35ef583b0..9a1f92bdf 100644
---- a/util/grub-mkconfig.in
-+++ b/util/grub-mkconfig.in
-@@ -134,6 +134,7 @@ fi
- # Device containing our userland.  Typically used for root= parameter.
- GRUB_DEVICE="`${grub_probe} --target=device /`"
- GRUB_DEVICE_UUID="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_uuid 2> /dev/null`" || true
-+GRUB_DEVICE_PARTUUID="`${grub_probe} --device ${GRUB_DEVICE} --target=partuuid 2> /dev/null`" || true
- 
- # Device containing our /boot partition.  Usually the same as GRUB_DEVICE.
- GRUB_DEVICE_BOOT="`${grub_probe} --target=device /boot`"
-@@ -188,6 +189,7 @@ if [ "x${GRUB_ACTUAL_DEFAULT}" = "xsaved" ] ; then GRUB_ACTUAL_DEFAULT="`"${grub
- # override them.
- export GRUB_DEVICE \
-   GRUB_DEVICE_UUID \
-+  GRUB_DEVICE_PARTUUID \
-   GRUB_DEVICE_BOOT \
-   GRUB_DEVICE_BOOT_UUID \
-   GRUB_FS \
-@@ -223,6 +225,7 @@ export GRUB_DEFAULT \
-   GRUB_TERMINAL_OUTPUT \
-   GRUB_SERIAL_COMMAND \
-   GRUB_DISABLE_LINUX_UUID \
-+  GRUB_ENABLE_LINUX_PARTUUID \
-   GRUB_DISABLE_RECOVERY \
-   GRUB_VIDEO_BACKEND \
-   GRUB_GFXMODE \
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index faedf74e1..53de33bea 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -45,12 +45,18 @@ esac
- 
- # btrfs may reside on multiple devices. We cannot pass them as value of root= parameter
- # and mounting btrfs requires user space scanning, so force UUID in this case.
--if [ "x${GRUB_DEVICE_UUID}" = "x" ] || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
--    || ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
-+if [ "x${GRUB_DEVICE_UUID}" = "x" ] && [ "x${GRUB_DEVICE_PARTUUID}" = "x" ] \
-+    || [ "x${GRUB_DISABLE_LINUX_UUID}" = "xtrue" ] \
-+    || ( ! test -e "/dev/disk/by-uuid/${GRUB_DEVICE_UUID}" \
-+        && ! test -e "/dev/disk/by-partuuid/${GRUB_DEVICE_PARTUUID}" ) \
-     || ( test -e "${GRUB_DEVICE}" && uses_abstraction "${GRUB_DEVICE}" lvm ); then
-   LINUX_ROOT_DEVICE=${GRUB_DEVICE}
--else
-+elif [ "x${GRUB_ENABLE_LINUX_PARTUUID}" != "xtrue" ] \
-+    || [ "x${GRUB_DEVICE_PARTUUID}" = "x" ] \
-+    || ! test -e "/dev/disk/by-partuuid/${GRUB_DEVICE_PARTUUID}"; then
-   LINUX_ROOT_DEVICE=UUID=${GRUB_DEVICE_UUID}
-+else
-+  LINUX_ROOT_DEVICE=PARTUUID=${GRUB_DEVICE_PARTUUID}
- fi
- 
- case x"$GRUB_FS" in
--- 
-2.16.3
+Looking at that table I have to agree that F4 seems like the best second
+key to use. Actually looking at that table ESC seems like a poor choice,
+but I guess it makes sense for serial-terminals as well as from a general
+UI pov (and we're stuck with it now anyways).
+
+I'm going to wait for Daniel's review of the other patches before I do
+a v2 of this patch-set. I will switch to F4 for v2.
+
+Regards,
+
+Hans
 
 
