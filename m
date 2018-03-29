@@ -1,35 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f1EF8-0004ez-P8
-	for mharc-grub-devel@gnu.org; Wed, 28 Mar 2018 12:48:10 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46257)
+	id 1f1SN8-0000HH-NC
+	for mharc-grub-devel@gnu.org; Thu, 29 Mar 2018 03:53:22 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46410)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mike.travis@hpe.com>) id 1f1EF5-0004es-IT
-	for grub-devel@gnu.org; Wed, 28 Mar 2018 12:48:09 -0400
+	(envelope-from <olaf@aepfle.de>) id 1f1SN5-0000ES-Dt
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 03:53:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mike.travis@hpe.com>) id 1f1EEz-00060b-Qe
-	for grub-devel@gnu.org; Wed, 28 Mar 2018 12:48:07 -0400
-Received: from relay3.sgi.com ([192.48.152.1]:36059 helo=relay.sgi.com)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mike.travis@hpe.com>) id 1f1EEz-0005z4-IG
-	for grub-devel@gnu.org; Wed, 28 Mar 2018 12:48:01 -0400
-Received: from stormcage.americas.sgi.com (stormcage.americas.sgi.com
-	[128.162.236.70])
-	by relay3.corp.sgi.com (Postfix) with ESMTP id 7D4B7AC001;
-	Wed, 28 Mar 2018 09:47:53 -0700 (PDT)
-Received: by stormcage.americas.sgi.com (Postfix, from userid 5508)
-	id 13E31200FB792; Wed, 28 Mar 2018 11:47:53 -0500 (CDT)
-Message-Id: <20180328164217.181868854@stormcage.americas.sgi.com>
-References: <20180328164217.055369533@stormcage.americas.sgi.com>
-User-Agent: quilt/0.46-1
-Date: Wed, 28 Mar 2018 11:42:18 -0500
-From: <mike.travis@hpe.com>
-To: grub-devel <grub-devel@gnu.org>, Daniel Kiper <dkiper@net-space.pl>,
-	Michael Chang <mchang@suse.com>, Tony Ernst <tony.ernst@hpe.com>
-Subject: [PATCH 1/1] Fix PCIe LER when GRUB2 accesses non-enabled MMIO data
-	from VGA
-Content-Disposition: inline; filename=skip-non-vga-devices
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.6.x [fuzzy]
-X-Received-From: 192.48.152.1
+	(envelope-from <olaf@aepfle.de>) id 1f1SN4-0001da-Of
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 03:53:19 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::9]:13251)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1f1SN4-0001cn-67
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 03:53:18 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1522309994;
+	s=strato-dkim-0002; d=aepfle.de;
+	h=In-Reply-To:Content-Type:References:Message-ID:Subject:Cc:To:From:
+	Date:X-RZG-CLASS-ID:X-RZG-AUTH:From:Subject:Sender;
+	bh=qhMfmN/L0lBRDIJvVVONAhYFEZJEzspXXQFLLI2FJ68=;
+	b=n6DAVZaDYfmz9abl0KSfNDQeys5ww/bUYjW1FYVFGy1pDkBi7ADWJM3eTs0UyomzKD
+	h+vrzF8apFgiv6Jx2j8fOWP7V+wEtcbrjrFMbOXzZemgpejihezyDs+en+EhH8tt51BF
+	bINdUvr+W6styN0QaxXQKaCPouxUHTtlHhIRUtwIPUdipFN2KIupTQNm/+tOPttdj5uU
+	lPwNtqaxQlb+iGWPT0Jc69jh2sk+kFomqXyuWo6rd+d7qoflyCxQmZxjHa0KBURgHEu0
+	qdlk+M8lVRSQjTORAA1LBlYMty+Mdr2lggQw6ZY/mmAr8K5V5Jv3OgqwoGJ7Vj/ZTntK
+	lCbw==
+X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QDiZbDmui9LcK/RdXt7GAQpV1nK0bLmERffOisLwbL3W8cCsJd32rlBJr0xQUK3OiHrPM=
+X-RZG-CLASS-ID: mo00
+Received: from aepfle.de ([2001:a62:816:91ff:a572:884d:f51d:1a86])
+	by smtp.strato.de (RZmta 42.25 AUTH) with ESMTPSA id e0677au2T7r43mv
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve secp521r1
+	with 521 ECDH bits, eq. 15360 bits RSA))
+	(Client did not present a certificate);
+	Thu, 29 Mar 2018 09:53:04 +0200 (CEST)
+Date: Thu, 29 Mar 2018 09:53:02 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Hans de Goede <hdegoede@redhat.com>, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH 1/4] Add new "version" command
+Message-ID: <20180329075302.GB28579@aepfle.de>
+References: <20180328145028.21555-1-hdegoede@redhat.com>
+	<20180328145028.21555-2-hdegoede@redhat.com>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha1;
+	protocol="application/pgp-signature"; boundary="hHWLQfXTYDoKhP50"
+Content-Disposition: inline
+In-Reply-To: <20180328145028.21555-2-hdegoede@redhat.com>
+User-Agent: Mutt/1.9.3 (20180221.338019b3)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 2a01:238:20a:202:5300::9
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -41,51 +58,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Mar 2018 16:48:10 -0000
+X-List-Received-Date: Thu, 29 Mar 2018 07:53:20 -0000
 
-A GPU inserted into a PCIe I/O slot disappears during system startup.
-The problem centers around GRUB and a specific VGA init function in
-efi_uga.c.  This causes an LER (link error recorvery) because the MMIO
-memory has not been enabled before attempting access.
 
-The fix is to add the same coding used in other VGA drivers, specifically
-to add a check to insure that it is indeed a VGA controller.  And then
-enable the MMIO address space with the specific bits.
+--hHWLQfXTYDoKhP50
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 
-Signed-off-by: Mike Travis <mike.travis@hpe.com>
-Reviewed-by: Michael Chang <mchang@suse.com>
-Reviewed-by: Daniel Kiper <dkiper@net-space.pl>
----
-v1:change class to subclass, remove parens around "enable mem" code
----
- grub-2.02/grub-core/video/efi_uga.c |   15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+On Wed, Mar 28, Hans de Goede wrote:
 
-Index: grub-2.02/grub-core/video/efi_uga.c
-===================================================================
---- grub-2.02.orig/grub-core/video/efi_uga.c
-+++ grub-2.02/grub-core/video/efi_uga.c
-@@ -95,9 +95,18 @@ find_card (grub_pci_device_t dev, grub_p
- {
-   struct find_framebuf_ctx *ctx = data;
-   grub_pci_address_t addr;
-+  grub_pci_address_t rcaddr;
-+  grub_uint32_t subclass;
- 
-   addr = grub_pci_make_address (dev, GRUB_PCI_REG_CLASS);
--  if (grub_pci_read (addr) >> 24 == 0x3)
-+  subclass = (grub_pci_read (addr) >> 16) & 0xffff;
-+  if (subclass != GRUB_PCI_CLASS_SUBCLASS_VGA)
-+    return 0;
-+
-+  /* Enable MEM address spaces */
-+  rcaddr = grub_pci_make_address (dev, GRUB_PCI_REG_COMMAND);
-+  grub_pci_write_word (rcaddr, grub_pci_read_word (rcaddr) | GRUB_PCI_COMMAND_MEM_ENABLED);
-+
-     {
-       int i;
- 
+> +  grub_printf ("%s, build %s %s\n", PACKAGE_STRING, __DATE__, __TIME__);
 
--- 
+NACK.
 
+Debian sells something what they call "reproducible build". Check their
+website why usage of __DATE__ and __TIME__ is a bad thing.
+SUSE does not want to republish an otherwise unchanged grub2 package
+just because there was a need to rebuild the package.
+
+Olaf
+
+--hHWLQfXTYDoKhP50
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EARECAB0WIQSkRyP6Rn//f03pRUBdQqD6ppg2fgUCWrybWwAKCRBdQqD6ppg2
+fh0FAKC+wvpqdFToBQpaB8DUTnqsMz3e4gCgzn/ipHBGgJZqN0yGKMw4wLfRyIQ=
+=TzM6
+-----END PGP SIGNATURE-----
+
+--hHWLQfXTYDoKhP50--
 
