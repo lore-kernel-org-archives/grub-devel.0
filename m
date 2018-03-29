@@ -1,50 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f1T61-0004ol-E2
-	for mharc-grub-devel@gnu.org; Thu, 29 Mar 2018 04:39:45 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55214)
+	id 1f1TSa-0006di-JT
+	for mharc-grub-devel@gnu.org; Thu, 29 Mar 2018 05:03:04 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60110)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1f1T5z-0004nf-1M
-	for grub-devel@gnu.org; Thu, 29 Mar 2018 04:39:44 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1f1TSV-0006bh-17
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 05:03:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1f1T5v-0002Tt-Up
-	for grub-devel@gnu.org; Thu, 29 Mar 2018 04:39:43 -0400
-Received: from mout.gmx.net ([212.227.17.22]:42673)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1f1T5v-0002Sz-LI
-	for grub-devel@gnu.org; Thu, 29 Mar 2018 04:39:39 -0400
-Received: from scdbackup.webframe.org ([91.8.164.220]) by mail.gmx.com
-	(mrgmx102 [212.227.17.168]) with ESMTPSA (Nemesis) id
-	0Meutp-1fCq0u02cT-00OYds; Thu, 29 Mar 2018 10:39:29 +0200
-Date: Thu, 29 Mar 2018 10:37:57 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: [PATCH 1/4] Add new "version" command
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Cc: hdegoede@redhat.com,daniel.kiper@oracle.com,olaf@aepfle.de
-References: <20180329075302.GB28579@aepfle.de>
-In-Reply-To: <20180329075302.GB28579@aepfle.de>
-Message-Id: <136837734269051042930@scdbackup.webframe.org>
-X-Provags-ID: V03:K0:DPps8Lk26SXrQDM4Kf8NMhktLQo57B/Zsydfkd0PyVHLFfEujak
-	rsG+W3lETV/XVLMDpnXopkMuFw3QauLXt2QNmNaTpXY0MVF5Yf66l3uSL5A1k2a4uSHArNm
-	REci/2pVxFW49bfg88tqoiVTyT5bzd/0R7iV/8J7mbhTLC2MBmrh3AiKQa356so1+Z4a2e3
-	dfpL1JSXwhLHx25fqPYLg==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:DukHhvVK8iQ=:Y7bcmK3uPwe+sz0hESjjER
-	Qj9bcS4XFxNXk+D7bV6seJ0HLVs5+PigvYsYeeB2BwESqpBP0SLruu+0ln2t+EiJLip178dI/
-	oGwBJc784iKMZwZeKrfajC1MLAwc/beeQUeMoD0Z794Ws8x4OxL2kW11agz8xHdXDRn7Nu3Ey
-	c/SS0YM6MTgUstYxY4M7mbbMDnLy8x/854NcHzrOVF1ORFV5+CFwuRcZrZQ43xwFuoPsWQHmZ
-	cr9TF/fcjYXtqYqEtqrWL4SJLLjk0Edm9XbDvZ2z+KHvktU2GJHGrYGjAhWht62pAwxY0x3sj
-	48PRd7jSxx5sMoBpuXihOchIDSu4DYL8GwrHOVWBv5YDjTTOi3m27dGnhSkwgH6gHppZAmX/9
-	43QD6iBA8tB7p3HtOik3ZnJa1lSU5/g1BlyKg5sMDWfXsIekYnajY1IbPu8QCbU+Qg5qN57XP
-	p7kZBk0K8yVic/dWHKtnasAVhuNkn0wr7o+OY5O3RFq1gjbMJwtGkcz8xePEYa8M0WQktMhXG
-	Vj3kfzUHy2pZzPf1Slwla8TLyu3DcuBN8mI24AX3OKvXv2AXNl9CwwW8DsS95Iu/qLoJ8MxxF
-	JSzdKsFjYxspQCx8Qf4KtrnPaWd6it4eh1VuxtYI7aqOjwlVuAVYkEjp5tHJZHDp7VHYAdZoK
-	osDofvq85UdOC9LMN9JsYci1dG58wYOqx/a6KdRc/YYSkARd9ElViUAHgDcxZi4oIOb3tEM67
-	hRfwKyPffjbAuUYpQgmI63pyyGhF9+UkR8UrjjvfW3bM9lTUFyTfeWrEYJRG4ibHbZrl37MUh
-	zYkqwRObH8+Ee7u/JR7uR2Zta2LlMpyM+512SA+1RRPP0rhN2o=
+	(envelope-from <dkiper@net-space.pl>) id 1f1TSQ-0003Ah-RS
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 05:02:58 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:41990)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1f1TSQ-000394-Fw
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 05:02:54 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1834181AbeC2JCv (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 29 Mar 2018 11:02:51 +0200
+Date: Thu, 29 Mar 2018 11:02:51 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: mike.travis@hpe.com
+Cc: grub-devel <grub-devel@gnu.org>, Daniel Kiper <dkiper@net-space.pl>,
+	Michael Chang <mchang@suse.com>, Tony Ernst <tony.ernst@hpe.com>
+Subject: Re: [PATCH 1/1] Fix PCIe LER when GRUB2 accesses non-enabled MMIO
+	data from VGA
+Message-ID: <20180329090251.GA8512@router-fw-old.local.net-space.pl>
+References: <20180328164217.055369533@stormcage.americas.sgi.com>
+	<20180328164217.181868854@stormcage.americas.sgi.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20180328164217.181868854@stormcage.americas.sgi.com>
+User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 212.227.17.22
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,43 +45,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Mar 2018 08:39:44 -0000
+X-List-Received-Date: Thu, 29 Mar 2018 09:03:03 -0000
 
-Hi,
+On Wed, Mar 28, 2018 at 11:42:18AM -0500, mike.travis@hpe.com wrote:
+> A GPU inserted into a PCIe I/O slot disappears during system startup.
+> The problem centers around GRUB and a specific VGA init function in
+> efi_uga.c.  This causes an LER (link error recorvery) because the MMIO
+> memory has not been enabled before attempting access.
+>
+> The fix is to add the same coding used in other VGA drivers, specifically
+> to add a check to insure that it is indeed a VGA controller.  And then
+> enable the MMIO address space with the specific bits.
+>
+> Signed-off-by: Mike Travis <mike.travis@hpe.com>
+> Reviewed-by: Michael Chang <mchang@suse.com>
+> Reviewed-by: Daniel Kiper <dkiper@net-space.pl>
 
-Hans de Goede wrote:
-> > +  grub_printf ("%s, build %s %s\n", PACKAGE_STRING, __DATE__, __TIME__);
+Well, please do not add somebody RB tag if he/she did not explicitly
+asked you to do that. And even in that case I was not able to look at
+this patch in advance. So, my RB should not be here. Additionally, in
+this situation I would like to ask if Michael approved his RB?
 
-Olaf Hering wrote:
-> Debian sells something what they call "reproducible build".
+Anyway, patch LGTM except one nitpick. I will apply the patch, in a week or
+so, with Michael's RB if I get confirmation that he approved it earlier.
 
-It's not actually a Debian thing, although some Debian Developers seem to
-have initiated it and urge people to make binary production deterministic
-and reproducible.
-  https://reproducible-builds.org/
+> ---
+> v1:change class to subclass, remove parens around "enable mem" code
+> ---
+>  grub-2.02/grub-core/video/efi_uga.c |   15 ++++++++++++---
+>  1 file changed, 12 insertions(+), 3 deletions(-)
+>
+> Index: grub-2.02/grub-core/video/efi_uga.c
+> ===================================================================
+> --- grub-2.02.orig/grub-core/video/efi_uga.c
+> +++ grub-2.02/grub-core/video/efi_uga.c
+> @@ -95,9 +95,18 @@ find_card (grub_pci_device_t dev, grub_p
+>  {
+>    struct find_framebuf_ctx *ctx = data;
+>    grub_pci_address_t addr;
+> +  grub_pci_address_t rcaddr;
 
+This line should be together with the addr. I will fix it before
+committing the patch.
 
-> Check their website why usage of __DATE__ and __TIME__ is a bad thing.
+Thank you for doing the work.
 
-They offer a solution for the problem of timestamps by the definition
-of an environment variable SOURCE_DATE_EPOCH, which shall override the
-current time.
-  https://reproducible-builds.org/docs/timestamps/
-
-In the libraries underneath xorriso i based all timestamps and pseudo-random
-data fields on this user-set timestamp, if it is present.
-So if you set the variable SOURCE_DATE_EPOCH to the same value before runs
-of grub-mkrescue, and if all GRUB tools underneath grub-mkrescue build
-reproducible binaries and xorriso options, and if the other input files
-are still the same (*), then the resulting ISO images of two runs will be
-identical. (Needs xorriso-1.4.6 or younger.)
-
-(*) Some attributes of input files do not matter in this case.
-    A good tar copy of the input tree should be sufficiently similar.
-
-
-Have a nice day :)
-
-Thomas
-
+Daniel
 
