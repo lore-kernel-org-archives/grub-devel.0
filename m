@@ -1,55 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f1Z4c-0008PL-H5
-	for mharc-grub-devel@gnu.org; Thu, 29 Mar 2018 11:02:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42591)
+	id 1f1Z89-0001e4-7S
+	for mharc-grub-devel@gnu.org; Thu, 29 Mar 2018 11:06:21 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45148)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1f1Z4a-0008Oq-Cq
-	for grub-devel@gnu.org; Thu, 29 Mar 2018 11:02:41 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1f1Z85-0001dJ-4E
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 11:06:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1f1Z4Z-00066h-IT
-	for grub-devel@gnu.org; Thu, 29 Mar 2018 11:02:40 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::8]:31151)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1f1Z4Z-00062S-0s
-	for grub-devel@gnu.org; Thu, 29 Mar 2018 11:02:39 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1522335756;
-	s=strato-dkim-0002; d=aepfle.de;
-	h=In-Reply-To:Content-Type:References:Message-ID:Subject:Cc:To:From:
-	Date:X-RZG-CLASS-ID:X-RZG-AUTH:From:Subject:Sender;
-	bh=NO5nntRvDSiIvEWbFElYOsGC4p2SeDZ8myDaiN8OV2o=;
-	b=rXabQ1HcZa50aGEkTl12vuIWzvBmJuAP1FMtzQyFGnJjbq65Gb9fo3ln1hpUB/nJ72
-	xf2eKAzbV5zA4CPPkxuYRwePo1auDs/TfQOp38Jjc+mTg7lvVH3zSGJLBW3rEsm4p5AU
-	GTwcwIXQj/6hUvpKpezkTEFCF8++QlMtVEtwWwZhv4y3tgkZa8JRN7D7XDT0IyCet9I/
-	tjcWbo33VXRRR8UNWnhjq57K9eD66NFw93yTXkvk5TIK3+NpgQYZuChePSjcYo0I/W1G
-	anMdUe1P5t6pCMs8csKk/DWZzZ0xKDPTE7fBe6RtygqCTXeIMj/mjd44CaBPt3bAirdj
-	X74g==
-X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QDiZbDmui9LcK/RdXt7GAQpV1nK0bLmERffOisLwbL3W8cCsJd32rlBJr0xQUK3OiHrPM=
-X-RZG-CLASS-ID: mo00
-Received: from aepfle.de ([2001:a62:816:91ff:a572:884d:f51d:1a86])
-	by smtp.strato.de (RZmta 43.1 AUTH) with ESMTPSA id K08137u2TF2U2Nq
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve secp521r1
-	with 521 ECDH bits, eq. 15360 bits RSA))
-	(Client did not present a certificate);
-	Thu, 29 Mar 2018 17:02:30 +0200 (CEST)
-Date: Thu, 29 Mar 2018 17:02:29 +0200
-From: Olaf Hering <olaf@aepfle.de>
+	(envelope-from <dkiper@net-space.pl>) id 1f1Z80-00034S-CM
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 11:06:17 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:42977)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1f1Z80-0002y8-1M
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 11:06:12 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1834258AbeC2PGK (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 29 Mar 2018 17:06:10 +0200
+Date: Thu, 29 Mar 2018 17:06:10 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
 To: Hans de Goede <hdegoede@redhat.com>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 1/4] Add new "version" command
-Message-ID: <20180329150229.GQ30726@aepfle.de>
-References: <20180328145028.21555-1-hdegoede@redhat.com>
-	<20180328145028.21555-2-hdegoede@redhat.com>
-	<20180329075302.GB28579@aepfle.de>
-	<9c6f5546-9513-8e77-403f-1e306398c8bc@redhat.com>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="mzmkN2k+aDjaU9Rr"
+	Mike Travis <mike.travis@hpe.com>, Daniel Kiper <dkiper@net-space.pl>,
+	Tony Ernst <tony.ernst@hpe.com>
+Subject: Re: [PATCH 1/1] Fix PCIe LER when GRUB2 accesses non-enabled MMIO
+	data from VGA
+Message-ID: <20180329150610.GA11495@router-fw-old.local.net-space.pl>
+References: <20180328164217.055369533@stormcage.americas.sgi.com>
+	<20180328164217.181868854@stormcage.americas.sgi.com>
+	<20180329090251.GA8512@router-fw-old.local.net-space.pl>
+	<20180329092901.4epfxvesctcwnizp@mazu>
+	<20180329093657.GA8913@router-fw-old.local.net-space.pl>
+	<980198ab-0245-ac25-31ee-41ffcfbf0f58@hpe.com>
+	<66da37fd-f861-1d2c-7de3-bde87fa2ae1d@redhat.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <9c6f5546-9513-8e77-403f-1e306398c8bc@redhat.com>
-User-Agent: Mutt/1.9.3 (20180221.338019b3)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 2a01:238:20a:202:5300::8
+In-Reply-To: <66da37fd-f861-1d2c-7de3-bde87fa2ae1d@redhat.com>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,33 +51,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Mar 2018 15:02:41 -0000
+X-List-Received-Date: Thu, 29 Mar 2018 15:06:20 -0000
 
+On Thu, Mar 29, 2018 at 05:00:56PM +0200, Hans de Goede wrote:
+> Hi,
+>
+> On 29-03-18 16:27, Mike Travis wrote:
+> >
+> >
+> >On 3/29/2018 2:36 AM, Daniel Kiper wrote:
+> >>On Thu, Mar 29, 2018 at 05:29:01PM +0800, Michael Chang wrote:
+> >>>On Thu, Mar 29, 2018 at 11:02:51AM +0200, Daniel Kiper wrote:
+> >>>>On Wed, Mar 28, 2018 at 11:42:18AM -0500, mike.travis@hpe.com wrote:
+> >>>>>A GPU inserted into a PCIe I/O slot disappears during system startup.
+> >>>>>The problem centers around GRUB and a specific VGA init function in
+> >>>>>efi_uga.c.?? This causes an LER (link error recorvery) because the MMIO
+> >>>>>memory has not been enabled before attempting access.
+> >>>>>
+> >>>>>The fix is to add the same coding used in other VGA drivers,
+> >>>>>specifically
+> >>>>>to add a check to insure that it is indeed a VGA controller.?? And then
+> >>>>>enable the MMIO address space with the specific bits.
+> >>>>>
+> >>>>>Signed-off-by: Mike Travis <mike.travis@hpe.com>
+> >>>>>Reviewed-by: Michael Chang <mchang@suse.com>
+> >>>>>Reviewed-by: Daniel Kiper <dkiper@net-space.pl>
+> >>>>
+> >>>>Well, please do not add somebody RB tag if he/she did not explicitly
+> >>>>asked you to do that. And even in that case I was not able to look at
+> >>>>this patch in advance. So, my RB should not be here. Additionally, in
+> >>>>this situation I would like to ask if Michael approved his RB?
+> >>>
+> >>>We did have discussion about the patch before it was submitted upstream
+> >>>but I
+> >>>did not ask for RB as well.
+> >>>
+> >>>>Anyway, patch LGTM except one nitpick. I will apply the patch, in a
+> >>>>week or
+> >>>>so, with Michael's RB if I get confirmation that he approved it earlier.
+> >>>
+> >>>As I did not ask for it, it has to be removed.
+> >>
+> >>OK, I will commit this patch without your RB.
+> >>
+> >>Daniel
+> >>
+> >
+> >Sorry, I was not aware of this custom.?? I thought that if someone
+> >reviewed the code then that was an indication that it should be noted. I
+> >am aware of the more restrictive Acked-by which is normally sent by the
+> >"acker" to the submitter.?? I will be more mindful of this in the
+> >future.?? (This is my first posting to any of the GNU mail lists).
 
---mzmkN2k+aDjaU9Rr
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+No problem.
 
-On Thu, Mar 29, Hans de Goede wrote:
+> Reviewed-by actually is stronger then Acked-by at least that is
+> what I believe, I've always interpreted these 2 as:
+>
+> Acked-by: foo:     Foo took a quick glance at the proposed changes and
+> thinks this is a sensible change
+> Reviewed-by: foo:  Foo did a detailed review of the code and did not find
+> any issues
 
-> I don't think there is much value in it and I don't feel
-> like spending time on this to come up with another solution.
+I think that you can take look at Documentation/process/submitting-patches.rst
+in Linux kernel source. Most of us more or less adhere to this. Well, I think
+that I should put something similar into GRUB2 tree.
 
-Not sure what you are trying to fix. At least for me the version is
-shown all the time at the top. And the buildtime does not add any value.
-Unclear why gcc still supports these two tags these days.
-
-Olaf
-
---mzmkN2k+aDjaU9Rr
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iF0EARECAB0WIQSkRyP6Rn//f03pRUBdQqD6ppg2fgUCWr0ABQAKCRBdQqD6ppg2
-frb4AJ9ce4oHhJcMZzzQr/Me7Z3daGzxvACgjEhY8S/q0SFFERY0D/+21oXfRwQ=
-=Z7Es
------END PGP SIGNATURE-----
-
---mzmkN2k+aDjaU9Rr--
+Daniel
 
