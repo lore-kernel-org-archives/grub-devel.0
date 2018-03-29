@@ -1,52 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f1SN8-0000HH-NC
-	for mharc-grub-devel@gnu.org; Thu, 29 Mar 2018 03:53:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46410)
+	id 1f1T61-0004ol-E2
+	for mharc-grub-devel@gnu.org; Thu, 29 Mar 2018 04:39:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55214)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1f1SN5-0000ES-Dt
-	for grub-devel@gnu.org; Thu, 29 Mar 2018 03:53:20 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1f1T5z-0004nf-1M
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 04:39:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <olaf@aepfle.de>) id 1f1SN4-0001da-Of
-	for grub-devel@gnu.org; Thu, 29 Mar 2018 03:53:19 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::9]:13251)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1f1SN4-0001cn-67
-	for grub-devel@gnu.org; Thu, 29 Mar 2018 03:53:18 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1522309994;
-	s=strato-dkim-0002; d=aepfle.de;
-	h=In-Reply-To:Content-Type:References:Message-ID:Subject:Cc:To:From:
-	Date:X-RZG-CLASS-ID:X-RZG-AUTH:From:Subject:Sender;
-	bh=qhMfmN/L0lBRDIJvVVONAhYFEZJEzspXXQFLLI2FJ68=;
-	b=n6DAVZaDYfmz9abl0KSfNDQeys5ww/bUYjW1FYVFGy1pDkBi7ADWJM3eTs0UyomzKD
-	h+vrzF8apFgiv6Jx2j8fOWP7V+wEtcbrjrFMbOXzZemgpejihezyDs+en+EhH8tt51BF
-	bINdUvr+W6styN0QaxXQKaCPouxUHTtlHhIRUtwIPUdipFN2KIupTQNm/+tOPttdj5uU
-	lPwNtqaxQlb+iGWPT0Jc69jh2sk+kFomqXyuWo6rd+d7qoflyCxQmZxjHa0KBURgHEu0
-	qdlk+M8lVRSQjTORAA1LBlYMty+Mdr2lggQw6ZY/mmAr8K5V5Jv3OgqwoGJ7Vj/ZTntK
-	lCbw==
-X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QDiZbDmui9LcK/RdXt7GAQpV1nK0bLmERffOisLwbL3W8cCsJd32rlBJr0xQUK3OiHrPM=
-X-RZG-CLASS-ID: mo00
-Received: from aepfle.de ([2001:a62:816:91ff:a572:884d:f51d:1a86])
-	by smtp.strato.de (RZmta 42.25 AUTH) with ESMTPSA id e0677au2T7r43mv
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve secp521r1
-	with 521 ECDH bits, eq. 15360 bits RSA))
-	(Client did not present a certificate);
-	Thu, 29 Mar 2018 09:53:04 +0200 (CEST)
-Date: Thu, 29 Mar 2018 09:53:02 +0200
-From: Olaf Hering <olaf@aepfle.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Hans de Goede <hdegoede@redhat.com>, Daniel Kiper <daniel.kiper@oracle.com>
+	(envelope-from <scdbackup@gmx.net>) id 1f1T5v-0002Tt-Up
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 04:39:43 -0400
+Received: from mout.gmx.net ([212.227.17.22]:42673)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1f1T5v-0002Sz-LI
+	for grub-devel@gnu.org; Thu, 29 Mar 2018 04:39:39 -0400
+Received: from scdbackup.webframe.org ([91.8.164.220]) by mail.gmx.com
+	(mrgmx102 [212.227.17.168]) with ESMTPSA (Nemesis) id
+	0Meutp-1fCq0u02cT-00OYds; Thu, 29 Mar 2018 10:39:29 +0200
+Date: Thu, 29 Mar 2018 10:37:57 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
 Subject: Re: [PATCH 1/4] Add new "version" command
-Message-ID: <20180329075302.GB28579@aepfle.de>
-References: <20180328145028.21555-1-hdegoede@redhat.com>
-	<20180328145028.21555-2-hdegoede@redhat.com>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha1;
-	protocol="application/pgp-signature"; boundary="hHWLQfXTYDoKhP50"
-Content-Disposition: inline
-In-Reply-To: <20180328145028.21555-2-hdegoede@redhat.com>
-User-Agent: Mutt/1.9.3 (20180221.338019b3)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 2a01:238:20a:202:5300::9
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Cc: hdegoede@redhat.com,daniel.kiper@oracle.com,olaf@aepfle.de
+References: <20180329075302.GB28579@aepfle.de>
+In-Reply-To: <20180329075302.GB28579@aepfle.de>
+Message-Id: <136837734269051042930@scdbackup.webframe.org>
+X-Provags-ID: V03:K0:DPps8Lk26SXrQDM4Kf8NMhktLQo57B/Zsydfkd0PyVHLFfEujak
+	rsG+W3lETV/XVLMDpnXopkMuFw3QauLXt2QNmNaTpXY0MVF5Yf66l3uSL5A1k2a4uSHArNm
+	REci/2pVxFW49bfg88tqoiVTyT5bzd/0R7iV/8J7mbhTLC2MBmrh3AiKQa356so1+Z4a2e3
+	dfpL1JSXwhLHx25fqPYLg==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:DukHhvVK8iQ=:Y7bcmK3uPwe+sz0hESjjER
+	Qj9bcS4XFxNXk+D7bV6seJ0HLVs5+PigvYsYeeB2BwESqpBP0SLruu+0ln2t+EiJLip178dI/
+	oGwBJc784iKMZwZeKrfajC1MLAwc/beeQUeMoD0Z794Ws8x4OxL2kW11agz8xHdXDRn7Nu3Ey
+	c/SS0YM6MTgUstYxY4M7mbbMDnLy8x/854NcHzrOVF1ORFV5+CFwuRcZrZQ43xwFuoPsWQHmZ
+	cr9TF/fcjYXtqYqEtqrWL4SJLLjk0Edm9XbDvZ2z+KHvktU2GJHGrYGjAhWht62pAwxY0x3sj
+	48PRd7jSxx5sMoBpuXihOchIDSu4DYL8GwrHOVWBv5YDjTTOi3m27dGnhSkwgH6gHppZAmX/9
+	43QD6iBA8tB7p3HtOik3ZnJa1lSU5/g1BlyKg5sMDWfXsIekYnajY1IbPu8QCbU+Qg5qN57XP
+	p7kZBk0K8yVic/dWHKtnasAVhuNkn0wr7o+OY5O3RFq1gjbMJwtGkcz8xePEYa8M0WQktMhXG
+	Vj3kfzUHy2pZzPf1Slwla8TLyu3DcuBN8mI24AX3OKvXv2AXNl9CwwW8DsS95Iu/qLoJ8MxxF
+	JSzdKsFjYxspQCx8Qf4KtrnPaWd6it4eh1VuxtYI7aqOjwlVuAVYkEjp5tHJZHDp7VHYAdZoK
+	osDofvq85UdOC9LMN9JsYci1dG58wYOqx/a6KdRc/YYSkARd9ElViUAHgDcxZi4oIOb3tEM67
+	hRfwKyPffjbAuUYpQgmI63pyyGhF9+UkR8UrjjvfW3bM9lTUFyTfeWrEYJRG4ibHbZrl37MUh
+	zYkqwRObH8+Ee7u/JR7uR2Zta2LlMpyM+512SA+1RRPP0rhN2o=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 212.227.17.22
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -58,35 +56,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Mar 2018 07:53:20 -0000
+X-List-Received-Date: Thu, 29 Mar 2018 08:39:44 -0000
+
+Hi,
+
+Hans de Goede wrote:
+> > +  grub_printf ("%s, build %s %s\n", PACKAGE_STRING, __DATE__, __TIME__);
+
+Olaf Hering wrote:
+> Debian sells something what they call "reproducible build".
+
+It's not actually a Debian thing, although some Debian Developers seem to
+have initiated it and urge people to make binary production deterministic
+and reproducible.
+  https://reproducible-builds.org/
 
 
---hHWLQfXTYDoKhP50
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+> Check their website why usage of __DATE__ and __TIME__ is a bad thing.
 
-On Wed, Mar 28, Hans de Goede wrote:
+They offer a solution for the problem of timestamps by the definition
+of an environment variable SOURCE_DATE_EPOCH, which shall override the
+current time.
+  https://reproducible-builds.org/docs/timestamps/
 
-> +  grub_printf ("%s, build %s %s\n", PACKAGE_STRING, __DATE__, __TIME__);
+In the libraries underneath xorriso i based all timestamps and pseudo-random
+data fields on this user-set timestamp, if it is present.
+So if you set the variable SOURCE_DATE_EPOCH to the same value before runs
+of grub-mkrescue, and if all GRUB tools underneath grub-mkrescue build
+reproducible binaries and xorriso options, and if the other input files
+are still the same (*), then the resulting ISO images of two runs will be
+identical. (Needs xorriso-1.4.6 or younger.)
 
-NACK.
+(*) Some attributes of input files do not matter in this case.
+    A good tar copy of the input tree should be sufficiently similar.
 
-Debian sells something what they call "reproducible build". Check their
-website why usage of __DATE__ and __TIME__ is a bad thing.
-SUSE does not want to republish an otherwise unchanged grub2 package
-just because there was a need to rebuild the package.
 
-Olaf
+Have a nice day :)
 
---hHWLQfXTYDoKhP50
-Content-Type: application/pgp-signature; name="signature.asc"
+Thomas
 
------BEGIN PGP SIGNATURE-----
-
-iF0EARECAB0WIQSkRyP6Rn//f03pRUBdQqD6ppg2fgUCWrybWwAKCRBdQqD6ppg2
-fh0FAKC+wvpqdFToBQpaB8DUTnqsMz3e4gCgzn/ipHBGgJZqN0yGKMw4wLfRyIQ=
-=TzM6
------END PGP SIGNATURE-----
-
---hHWLQfXTYDoKhP50--
 
