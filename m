@@ -1,40 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f2NHK-0007Ty-2x
-	for mharc-grub-devel@gnu.org; Sat, 31 Mar 2018 16:39:10 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49437)
+	id 1f2NPa-0002Eo-L0
+	for mharc-grub-devel@gnu.org; Sat, 31 Mar 2018 16:47:42 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50922)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1f2NHH-0007TT-CA
-	for grub-devel@gnu.org; Sat, 31 Mar 2018 16:39:08 -0400
+	id 1f2NPX-0002EK-6o
+	for grub-devel@gnu.org; Sat, 31 Mar 2018 16:47:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1f2NHG-0001Ex-8K
-	for grub-devel@gnu.org; Sat, 31 Mar 2018 16:39:07 -0400
-Received: from mail.gw90.de ([2a01:4f8:140:71f5::3]:36896)
+	id 1f2NPW-0000Sc-Fq
+	for grub-devel@gnu.org; Sat, 31 Mar 2018 16:47:39 -0400
+Received: from mail.gw90.de ([2a01:4f8:140:71f5::3]:36904)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1f2NHG-00017e-11
-	for grub-devel@gnu.org; Sat, 31 Mar 2018 16:39:06 -0400
+	id 1f2NPW-0000SK-9P
+	for grub-devel@gnu.org; Sat, 31 Mar 2018 16:47:38 -0400
 Received: from [2a02:8109:b5bf:f806:2d1f:41f7:fba1:a29f] (helo=mattotaupa)
 	by mail.gw90.de with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
 	(Exim 4.84_2) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1f2NH8-0005Di-JD
-	for grub-devel@gnu.org; Sat, 31 Mar 2018 20:38:58 +0000
-Message-ID: <4bd57307cd937b4b6146b7202935b6d2e6b313fe.camel@users.sourceforge.net>
-Subject: Re: [PATCH] Fix packed-not-aligned error on GCC 8
+	id 1f2NPU-0005GE-NV
+	for grub-devel@gnu.org; Sat, 31 Mar 2018 20:47:36 +0000
+Message-ID: <7b880435b17b172ac3d562203a0a5ceddeebb726.camel@users.sourceforge.net>
+Subject: Re: [PATCH] F2FS support
 From: Paul Menzel <paulepanter@users.sourceforge.net>
 To: grub-devel@gnu.org
-Date: Sat, 31 Mar 2018 22:38:31 +0200
-In-Reply-To: <20180328045935.x4qqdjho5tk472mh@mazu>
-References: <1521617508.7171.729.camel@users.sourceforge.net>
-	<20180321094447.5tvd3b2rhhaujuza@mazu>
-	<20180322140905.GF7226@router-fw-old.local.net-space.pl>
-	<20180326085234.c5fzrs7vrpy335dv@mazu>
-	<20180326142820.GA13283@router-fw-old.local.net-space.pl>
-	<20180328045935.x4qqdjho5tk472mh@mazu>
+Date: Sat, 31 Mar 2018 22:47:29 +0200
+In-Reply-To: <a9f0a1a6-4dc2-bed2-0bd3-b613e1c0a857@akeo.ie>
+References: <76ef281d-68e7-6e0f-5607-ea6eb82c5949@akeo.ie>
+	<20180328120452.GB31516@router-fw-old.local.net-space.pl>
+	<a9f0a1a6-4dc2-bed2-0bd3-b613e1c0a857@akeo.ie>
 Content-Type: multipart/signed; micalg="pgp-sha1";
 	protocol="application/pgp-signature"; 
-	boundary="=-Uma0Ljo2UpBDUMw13AyZ"
+	boundary="=-biC2OzEjGWTvOHuzFX7O"
 X-Mailer: Evolution 3.28.0-3 
 Mime-Version: 1.0
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
@@ -51,75 +48,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 31 Mar 2018 20:39:08 -0000
+X-List-Received-Date: Sat, 31 Mar 2018 20:47:41 -0000
 
 
---=-Uma0Ljo2UpBDUMw13AyZ
+--=-biC2OzEjGWTvOHuzFX7O
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Dear Michael, dear Daniel,
+Dear Pete,
 
 
-Thank you for the fix.
+Am Donnerstag, den 29.03.2018, 17:08 +0100 schrieb Pete Batard:
+> Thanks for reviewing the patch.
+> Here's a v2 that takes your comments into account.
 
-Am Mittwoch, den 28.03.2018, 12:59 +0800 schrieb Michael Chang:
-> On Mon, Mar 26, 2018 at 04:28:20PM +0200, Daniel Kiper wrote:
-> > On Mon, Mar 26, 2018 at 04:52:34PM +0800, Michael Chang wrote:
-> > > When building with GCC 8, there are several errors regarding packed-n=
-ot-aligned.
-> > >=20
-> > > ./include/grub/gpt_partition.h:79:1: error: alignment 1 of ???struct =
-grub_gpt_partentry??? is less than 8 [-Werror=3Dpacked-not-aligned]
-> > >=20
-> > > This patch tries to fix the build error by cleaning up the ambiguity =
-of placing
-> >=20
-> > s/tries to fix/fixes/?
->=20
-> Yes. I think the patch is adequate to say so. =20
+Could you please make the commit message title a statement by adding a
+verb?
 
-I also think, *fixes* sounds better. Maybe Daniel can amend that.
+> Add F2FS support
 
-> > > aligned structure in a packed one. In "struct grub_btrfs_time" and "s=
-truct
-> > > grub_gpt_part_type", the aligned attribute seems to be superfluous, a=
-nd also
-> > > has to be packed, to ensure the structure is bit-to-bit mapped to the=
- format
-> > > laid on disk. I think we could blame to copy and paste error here for=
- the
-> > > mistake. In "struct efi_variable", we have to use grub_efi_packed_gui=
-d_t, as
-> > > the name suggests. :)
-> > >=20
-> > > Signed-off-by: Michael Chang <mchang@suse.com>
-> > > Tested-by: Michael Chang <mchang@suse.com>
-> >=20
-> > Otherwise, Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-> >=20
-> > If there are no objections I will apply this in a week or so.
->=20
-> Thank you very much. :)
-
-Tested-by: Paul Menzel <paulepanter@users.sourceforge.net>
+Could you additionally add an example to the commit message, how to
+test the support with QEMU? That would help me, test your patch.
 
 
 Thanks,
 
 Paul
---=-Uma0Ljo2UpBDUMw13AyZ
+--=-biC2OzEjGWTvOHuzFX7O
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: This is a digitally signed message part
 Content-Transfer-Encoding: 7bit
 
 -----BEGIN PGP SIGNATURE-----
 
-iF0EABECAB0WIQQ8+w9d414FAVARIpk9fVorbA4dWAUCWr/xzgAKCRA9fVorbA4d
-WNjKAJ0TyhySdfJPSi5mofLwQ0slgc/z8ACdEKwpOZ1pIUmDGOOZrstpiNceoKI=
-=7o3c
+iF0EABECAB0WIQQ8+w9d414FAVARIpk9fVorbA4dWAUCWr/z4gAKCRA9fVorbA4d
+WFIRAJ48K0AgFg63y1poLydSwT44+JUV+gCfaciB3ykkA3az4T6xv6OpKOSmpaU=
+=nT6o
 -----END PGP SIGNATURE-----
 
---=-Uma0Ljo2UpBDUMw13AyZ--
+--=-biC2OzEjGWTvOHuzFX7O--
 
 
