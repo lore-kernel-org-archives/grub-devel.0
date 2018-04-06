@@ -1,60 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f4Pkb-0001si-DO
-	for mharc-grub-devel@gnu.org; Fri, 06 Apr 2018 07:41:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50171)
+	id 1f4Pmy-0003dx-7F
+	for mharc-grub-devel@gnu.org; Fri, 06 Apr 2018 07:44:16 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51498)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1f4PkY-0001pC-JJ
-	for grub-devel@gnu.org; Fri, 06 Apr 2018 07:41:47 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1f4Pmv-0003dR-NO
+	for grub-devel@gnu.org; Fri, 06 Apr 2018 07:44:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1f4PkT-00059I-Iw
-	for grub-devel@gnu.org; Fri, 06 Apr 2018 07:41:46 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:59216)
+	(envelope-from <daniel.kiper@oracle.com>) id 1f4Pmq-0006AX-NL
+	for grub-devel@gnu.org; Fri, 06 Apr 2018 07:44:13 -0400
+Received: from userp2130.oracle.com ([156.151.31.86]:60858)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1f4PkT-00058x-A8
-	for grub-devel@gnu.org; Fri, 06 Apr 2018 07:41:41 -0400
+	id 1f4Pmq-00069Q-Ee
+	for grub-devel@gnu.org; Fri, 06 Apr 2018 07:44:08 -0400
 Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
 	by userp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w36B3uPQ106125; Fri, 6 Apr 2018 11:41:39 GMT
+	w36B49kP106269; Fri, 6 Apr 2018 11:44:06 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
 	h=date : from : to : cc
 	: subject : message-id : references : mime-version : content-type :
 	in-reply-to; s=corp-2017-10-26;
-	bh=gcbc9WWSa7sRO5XNSgGqI2LhQw0ZluEAEuu0TN4OPEw=;
-	b=DlSfSzQfTT68XAvRqldzsJPoIrrnLNfS6yhE0SVWDCKF6kiPBPglsW8L/ZgMC1Lx5s8X
-	GVybTnRVG74WGXThWDYdDgORnaRCmFLQgj2Ivv3oHxXdIJE/QNUOSiATpa3RAdd2lyYE
-	Bu2/b8rwFeZycKjaWL1P7NhlO/1zuvb3OYmb734a0kyAjCjm0TmeejAB1xoAtbXbQ2kR
-	0+6FVok6juyhN1PRSa4TADxhulWimOiWECXL0b+EASSTRdzmhKJQM8zI6W4Jm5237zYr
-	7Nz62befR1sJLpjD0IneVumX34rohFggtXtqun02BwEXPHQAhUyplIhxg8H19bwPMscA
-	SA== 
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp2130.oracle.com with ESMTP id 2h5k57vp6k-1
+	bh=K+62bKwUwCvdwtNtaFWvzlR452QR+Je+/67im10bkjQ=;
+	b=m0u+3PPzSfRIyt4Sk/Bu5hcF4/Sx+R16x4tUILVEQAxLPt9Xk373DwZQIGnBgP+Y4b0P
+	nRrad4e9loTMCL4BaAKqUMKz5Du8PnaBriRiX91uLFIoV914JRC6e7bjcMuZEYKoU1I8
+	DqjHmLEBptlHhgh2dfsvyO/8zEmnvJ7K9A/X7vulsVocDmZAxc2i5X4q5NexkWmwkvSd
+	O8M+4n4tM3coPKBxR26aeQizANfOwXuId4qQrZY/nXSz7ll2Ywt78xgRkGNgUcGJRB11
+	sVlVgQiTbPVZlZYJqb2AlnEkcoK6YdEsbL4Zws4KOfkjIzwHP7ESwrLDOYLRE0KlT0Mu
+	ng== 
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by userp2130.oracle.com with ESMTP id 2h5k57vpcu-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 06 Apr 2018 11:41:39 +0000
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w36BfcgC027014
+	Fri, 06 Apr 2018 11:44:06 +0000
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w36Bi54Z014590
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Fri, 6 Apr 2018 11:41:39 GMT
-Received: from abhmp0011.oracle.com (abhmp0011.oracle.com [141.146.116.17])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w36BfcuR013338;
-	Fri, 6 Apr 2018 11:41:38 GMT
+	verify=OK); Fri, 6 Apr 2018 11:44:05 GMT
+Received: from abhmp0015.oracle.com (abhmp0015.oracle.com [141.146.116.21])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w36Bi5MI011479;
+	Fri, 6 Apr 2018 11:44:05 GMT
 Received: from olila.local.net-space.pl (/10.175.209.68)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 06 Apr 2018 04:41:37 -0700
-Date: Fri, 6 Apr 2018 13:41:34 +0200
+	with ESMTP ; Fri, 06 Apr 2018 04:44:04 -0700
+Date: Fri, 6 Apr 2018 13:44:01 +0200
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: Hans de Goede <hdegoede@redhat.com>
-Cc: grub-devel@gnu.org, Colin Watson <cjwatson@ubuntu.com>
-Subject: Re: [PATCH 3/4] Optionally print less messages at boot
-Message-ID: <20180406114134.GW26100@olila.local.net-space.pl>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 4/4] EFI: Do not set text-mode until we actually need it
+Message-ID: <20180406114401.GX26100@olila.local.net-space.pl>
 References: <20180328145028.21555-1-hdegoede@redhat.com>
-	<20180328145028.21555-4-hdegoede@redhat.com>
-	<20180405121257.GT26100@olila.local.net-space.pl>
-	<de7f1bde-bf63-a695-7270-ea53fe2657ce@redhat.com>
+	<20180328145028.21555-5-hdegoede@redhat.com>
+	<20180405123401.GU26100@olila.local.net-space.pl>
+	<c378ec5a-9ff7-179d-a8e6-2661dbde96f2@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <de7f1bde-bf63-a695-7270-ea53fe2657ce@redhat.com>
+In-Reply-To: <c378ec5a-9ff7-179d-a8e6-2661dbde96f2@redhat.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
 X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8854
 	signatures=668697
@@ -76,64 +76,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Apr 2018 11:41:47 -0000
+X-List-Received-Date: Fri, 06 Apr 2018 11:44:15 -0000
 
-On Thu, Apr 05, 2018 at 07:53:23PM +0200, Hans de Goede wrote:
+On Thu, Apr 05, 2018 at 08:05:47PM +0200, Hans de Goede wrote:
 > Hi,
 >
-> On 05-04-18 14:12, Daniel Kiper wrote:
-> >On Wed, Mar 28, 2018 at 04:50:27PM +0200, Hans de Goede wrote:
-> >>The patch optionally makes grub not show any text (be fully quiet) when
-> >>timeout_style=hidden is set and the user does not interrupt the boot.
+> On 05-04-18 14:34, Daniel Kiper wrote:
+> >On Wed, Mar 28, 2018 at 04:50:28PM +0200, Hans de Goede wrote:
+> >>If we're running with a hidden menu we may never need text mode, so do not
+> >>change the video-mode to text until we actually need it.
 > >>
-> >>Combined with a later patch in this series which makes grub not touch
-> >>the EFI console unless it actually has some text to print, this will keep
-> >>the vendor logo which EFI put on the display in place until the kernel
-> >>touches the display. Leading to a more smooth / seamless boot experience.
+> >>Signed-off-by: Hans de Goede <hdegoede@redhat.com>
+> >>---
+> >>  grub-core/term/efi/console.c | 72 +++++++++++++++++++++++-------------
+> >>  1 file changed, 47 insertions(+), 25 deletions(-)
 > >>
-> >>At least Fedora/RHEL/CentOS and Ubuntu have been carrying patches for this
-> >>for a long time now (since 2013). There have been several attempts to
-> >>upstream these patches in the past already, which have been rejected
-> >>because not everyone likes the quiet behavior.
+> >>diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
+> >>index 02f64ea74..d9fd7cf48 100644
+> >>--- a/grub-core/term/efi/console.c
+> >>+++ b/grub-core/term/efi/console.c
+> >>@@ -24,6 +24,11 @@
+> >>  #include <grub/efi/api.h>
+> >>  #include <grub/efi/console.h>
+> >>
+> >>+static grub_err_t grub_prepare_for_text_output(struct grub_term_output *term);
 > >
-> >May I ask you to provide links to the relevant conversations?
+> >Please drop this forward declaration and put the function definition before the callers.
 >
-> Sure you may ask, but I cannot really help with that because I was not
-> involved in grub development back then.
+> I did not do that initially because that requires also moving
+> grub_console_setcolorstate() and grub_console_setcursor() to
+> higher in the file (or do a forward declaration for those).
 >
-> I've done a quick search of the mailinglist archives, but
-> I'm afraid I could not find anything that way.
+> I'll add a preparation patch to v2 of the series moving just
+> those 2 up to higher in the file.
 
-OK, let's leave it.
+Great!
 
-> >>This patch makes the quiet behavior optional and defaults to off, so
-> >>unless grub is compiled with the new --enable-quiet-boot configure option
-> >>this patch changes nothing.
+> >>+static int text_mode_available = -1;
 > >
-> >I am not sure why this should be build time option. I would see this as
-> >a runtime option, e.g. boot_quiet shell variable or even timeout_style=quiet.
-> >Hmmm... Latter is probably preferred.
+> >Could you use bool type here? If yes please define grub_bool_t as stdbool.h
+> >does (grub/bool.h?) and replace its usage in grub-core/term/tparm.c as separate
+> >patch. If not bool please use enum here.
 >
-> The problem is that grub already prints various things before reading
-> its environment or config file.
->
-> What I've understood from the history of this patches, removing those
-> earlier prints (see e.g. the grub-core/boot/i386/pc/boot.S change in
-> this patch) was objected against because that provides info that at
-> least the first stage (for a classic PC BIOS boot setup) has successfully
-> loaded.
->
-> The menu code itself is already quiet when using timeout_style=hidden,
-> the problem is the messages printed before (and after) the menu code.
->
-> If you're happy with killing the messages shown before the config file
-> is loaded (as most distros already do), then the rest could be made runtime
-> configurable.
+> There are 3 states, so a bool is not going to work I will
+> switch to an enum for v2.
 
-If they are printed deliberately I am not happy with killing them blindly.
-However, I think that it can be done in other way. Could we add an option
-to grub-mkimage (and other tools if it is needed) which disables printing
-of these messages?
+Perfect!
+
+> >>+static int text_colorstate = -1;
+>
+> There already is a grub_term_color_state enum for this, which
+> defines values 0-2, I want to know if setcolorstate has been
+> called and text_colorstate contains a valid value, so I made
+> this an int and use -1 to mean not set / invalid.
+>
+> I can see a number of solutions here:
+>
+> 1) Leave as is
+> 2) Use:
+>
+> static grub_term_color_state text_colorstate = -1;
+>
+> Assuming the compiler will not warn about putting -1 in there.
+>
+> 3) Extend the grub_term_color_state like this:
+>
+> typedef enum
+>   {
+>     /* Used for uninitialized grub_term_color_state variables */
+>     GRUB_TERM_COLOR_UNDEFINED = -1,
+>     /* The color used to display all text that does not use the
+>        user defined colors below.  */
+>     GRUB_TERM_COLOR_STANDARD = 0,
+>     /* The user defined colors for normal text.  */
+>     GRUB_TERM_COLOR_NORMAL,
+>     /* The user defined colors for highlighted text.  */
+>     GRUB_TERM_COLOR_HIGHLIGHT
+>   }
+> grub_term_color_state;
+>
+> Which solution would you prefer?
+
+3rd, enum please.
+
+Thanks,
 
 Daniel
 
