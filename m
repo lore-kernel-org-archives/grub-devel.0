@@ -1,60 +1,93 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f49Gm-0004lU-6s
-	for mharc-grub-devel@gnu.org; Thu, 05 Apr 2018 14:05:56 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43514)
+	id 1f4Nch-0004BL-N2
+	for mharc-grub-devel@gnu.org; Fri, 06 Apr 2018 05:25:31 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57077)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <hdegoede@redhat.com>) id 1f49Gk-0004lD-0h
-	for grub-devel@gnu.org; Thu, 05 Apr 2018 14:05:55 -0400
+	(envelope-from <kristian.amlie@northern.tech>) id 1f4Ncf-0004Am-JC
+	for grub-devel@gnu.org; Fri, 06 Apr 2018 05:25:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <hdegoede@redhat.com>) id 1f49Gg-0000Bz-Lx
-	for grub-devel@gnu.org; Thu, 05 Apr 2018 14:05:53 -0400
-Received: from mail-wm0-f66.google.com ([74.125.82.66]:54931)
+	(envelope-from <kristian.amlie@northern.tech>) id 1f4Ncb-0006c6-M5
+	for grub-devel@gnu.org; Fri, 06 Apr 2018 05:25:29 -0400
+Received: from mail-wr0-x232.google.com ([2a00:1450:400c:c0c::232]:34995)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <hdegoede@redhat.com>) id 1f49Gg-0000AH-FG
-	for grub-devel@gnu.org; Thu, 05 Apr 2018 14:05:50 -0400
-Received: by mail-wm0-f66.google.com with SMTP id r191so7907763wmg.4
-	for <grub-devel@gnu.org>; Thu, 05 Apr 2018 11:05:50 -0700 (PDT)
+	(Exim 4.71) (envelope-from <kristian.amlie@northern.tech>)
+	id 1f4Ncb-0006ay-2Q
+	for grub-devel@gnu.org; Fri, 06 Apr 2018 05:25:25 -0400
+Received: by mail-wr0-x232.google.com with SMTP id 80so914364wrb.2
+	for <grub-devel@gnu.org>; Fri, 06 Apr 2018 02:25:24 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=northern.tech; s=google;
+	h=to:from:subject:openpgp:autocrypt:message-id:date:user-agent
+	:mime-version:content-language:content-transfer-encoding;
+	bh=YpVYz6BdbtROwl9u/N1AreQ/1hginxerXPNGs5i6MHU=;
+	b=EJwTLNYKC7zdVs78iqyIqJxMTLub8i5gFbr6mBkxIJT16slX5KjlmHnLJQfLVC3F27
+	9M/xZ/S1lVjpVEKj69UQEeAXtU7MvFSwxretvtbPCEz5eU8pvsZDKUA0NQQzzs6U6aVt
+	v8fQtOpxC3A+08OIsW4cPIcbxgSulofUWKxO7yWWPVDj/uGDaoRnhwe5romrpl849L/f
+	Y7NBUPUP7iCsMMJVhd9WlVbGdJt433X09Bd52g+IDoty6kO06VESrDtAkIj/EBCzQWKD
+	Vj3T6G0ljtdmajAari6XAFBFOG55Tw+MDvOarYWwNkpKKfBHY3ZUb7e30kD1g3ku+J8A
+	udKQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:cc:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-language
+	h=x-gm-message-state:to:from:subject:openpgp:autocrypt:message-id
+	:date:user-agent:mime-version:content-language
 	:content-transfer-encoding;
-	bh=HRJ+hQJQH+dhEiBF/jHr9/cVK5chpgmFdRx6Ua0Taa0=;
-	b=GbjmrLXQgmfKd9d25DcS2Ksjcj0/wNytrsT/bCeNU7/CtiJI7e7/GR/Y6v5xQOOqH+
-	2niGC7FWJY+MCHhdWDTmOrJ3HRQQREqI7JuKqij6j9MLDRNj1UBOPHEii/L+LFG1lUfk
-	VvSSKW0SCgOoltivuFkOyWrMhxYAxRjOpvlIHA594VqA1wsZkqj0541wlxnUMIMNjZ4s
-	cWHpspmwB8huXYxaVxLxN48IZWVbl/oTuH5UHkpf3jfF7TDzY8C8vOf2ANm0JeanMkFw
-	KAWbmqwaLOGnWIfv/TKGBbmQnYxh8dvfLC4Wiiq71JWf9uNgothLf0+ScBEClnoxkX5v
-	R7cw==
-X-Gm-Message-State: ALQs6tARo4cf/arb3PWpabI2yt4xEnP2JTZygH1a/iind8JNj17/UWKQ
-	8aaL8f90t6Q1FARY9AZpoiPpsvaq5OU=
-X-Google-Smtp-Source: AIpwx4/sdbTP7/aNdgH46mwzkEOMPWhvcf4aeuRAQfI1bAPcd8Gbyt20Jhl9PA7UTdtnVU7NcVszLg==
-X-Received: by 10.80.190.66 with SMTP id b2mr3664510edi.161.1522951548988;
-	Thu, 05 Apr 2018 11:05:48 -0700 (PDT)
-Received: from shalem.localdomain (546A5441.cm-12-3b.dynamic.ziggo.nl.
-	[84.106.84.65]) by smtp.gmail.com with ESMTPSA id
-	g55sm5219544eda.15.2018.04.05.11.05.48
+	bh=YpVYz6BdbtROwl9u/N1AreQ/1hginxerXPNGs5i6MHU=;
+	b=kgpGpK01KZgoB1/vm8eF4IK/981BB1SBaHqTmAe/bYh/IT0jGUb45TtOv5oDHwQyhM
+	aFmU4ddlz3SdGSQSWTZ4Cz0/k0FeQ/WFOVE+MIestcZn7E9vXgW6U2meXJ48h5Fu4eXC
+	/VmUoSdqykxEJi8SHxLaHCkrS5SzrvkEvdxfh+uC4lREbZl30D2+bYkp8DUCC4wb7lP7
+	qNcNC7prU2cfiNAjle43q5eK3IRfsS2t+pC+pNA1QVTueWeLNL+U8IcMrFJIMhN5WMUP
+	Um6lMY8hZN3UvA3zHyrp5jkuwFVtLfy/M8fov1gQ6zNcZLL0WadaiTnIK7b77k0wL5HN
+	rL9Q==
+X-Gm-Message-State: ALQs6tBAhRsEjDtjqgPFARJtTSlvR1ccmINx/Cg/IRTmelzq7SbeB18a
+	Z7UNedUmLEOIxpabJnm7EZjZzg==
+X-Google-Smtp-Source: AIpwx4/jMJlhiwkykxnfUfbHj6KgAS46XwdQyzuEQQFekEcOKjj8gUUDLugCecpH0t2c3gN5JvnLqA==
+X-Received: by 2002:a19:dd89:: with SMTP id
+	w9-v6mr16096800lfi.82.1523006723699; 
+	Fri, 06 Apr 2018 02:25:23 -0700 (PDT)
+Received: from [10.20.33.225] ([195.159.234.190])
+	by smtp.googlemail.com with ESMTPSA id
+	d4-v6sm1985529lfg.65.2018.04.06.02.25.22
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 05 Apr 2018 11:05:48 -0700 (PDT)
-Subject: Re: [PATCH 4/4] EFI: Do not set text-mode until we actually need it
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org
-References: <20180328145028.21555-1-hdegoede@redhat.com>
-	<20180328145028.21555-5-hdegoede@redhat.com>
-	<20180405123401.GU26100@olila.local.net-space.pl>
-From: Hans de Goede <hdegoede@redhat.com>
-Message-ID: <c378ec5a-9ff7-179d-a8e6-2661dbde96f2@redhat.com>
-Date: Thu, 5 Apr 2018 20:05:47 +0200
+	Fri, 06 Apr 2018 02:25:23 -0700 (PDT)
+To: grub-devel@gnu.org
+From: Kristian Amlie <kristian.amlie@northern.tech>
+Subject: Checksummed environments
+Openpgp: preference=signencrypt
+Autocrypt: addr=kristian.amlie@northern.tech; keydata=
+	xsBNBFO1KB4BCADPoBKVUtAQJWjK6xQ7LaQsbDyhvF1cNsa0Le2JmBD5HbPVjr1M+5nOIDFa
+	cYV48JjElddEEB4kGT47RSYNxqJCnsi5rlpDnu4BoDvKYfm84lSXalvCcQLVe2ZWYx4fFOHG
+	sf67Mm0igQHX50Rav0XaRzigPrZN+kokEjrtQ6LIEZ9JAxBt2/aDhBZQRzKPzR/WntfkYZz/
+	i0Bxg4K+kzffKQX+6xagGEhBLNr0Z4WnGMTuBtXTumoG3WTZW56QCelrIy39sPlLizfrk87W
+	LjWtH5pR2ZMP4vRdLQgGZHFyzy+vrqyTa7lyTXwNP+EySkYvRh+Z0J/tFBM68+OLT8onABEB
+	AAHNLUtyaXN0aWFuIEFtbGllIDxrcmlzdGlhbi5hbWxpZUBub3J0aGVybi50ZWNoPsLAgAQT
+	AQgAKgIbAwULCQgHAgYVCAkKCwIEFgIDAQIeAQIXgAUJB/YYJwUCWrisXwIZAQAKCRD0ZEB8
+	mWrwPyKACACS3BmkFQPJGCzh6zZHPg4OY4PD5975f0AEsCelumWr6utc5Fv/FAA8LxmfTMlp
+	cCgCWRIJYz2ed3Wlv0ij5gJGV+P+paxJo7OnHRXuE0j4R7/EqOaVbb4/ugIJBjCpbDw9NHQf
+	a+pE7CMQTiteLhrcR/CvkCMKPwS3YqrcPgiHQhl3+bdkhS+EtgaoYsl7takvoJj79zyVEmD+
+	ongc5mQCl/bWPw9r4O74uByAoIBAfptlZIy12RIiQrwqKoSxeG3LG9IlU8E5Kt0QljK0zn39
+	6rwtyOIZkyBnp9luba2qMxJAAk3xhSBvYSw5B++oYH096MSOIrYaGV4CzCVm0BeIzsBNBFO1
+	KB4BCADesp6XBc9c5FJ232qIDZQa/4ySJ8xTikMt3PcKIamqag1llMHxD5yZ9XU1ljpRNFTJ
+	w+ZQ0LGwpe8TAPa0cbvCmlMUCVgjSLzPCdR2GeTCKNY1O/H7MfIzJ8PU0cZfSQc9WuXsExUt
+	d6UuaOTdI1yobZpebC9LkjTJGxqMLa5Oih5paAvxchw6dv0ZBUq27lo++fsO8Cm7c1N+0+yk
+	o//BdFOq8W4ekfKFpQGtfOojgXEQHnwSQ6bj5S+lKHtTgXlR1t6tqbAGD9O+qNCgULdL15vj
+	yfSNDlt7qFZKdy+xlfU1K5e3AXCtur7Z/CmYjzuInAciJJe6MBpRFRR8uUxpABEBAAHCwGUE
+	GAECAA8CGwwFAlq4rCYFCQf2GAgACgkQ9GRAfJlq8D9jdQf/WY5NHcCY88jB6CWT1o4qpqF6
+	qxlDgFqMn/X5Q+IG6fjCmmUQw303PynPW9q+Qqaj8gA5yuOP4rdE3vpCMuIpSIqM9BgFlD1A
+	P35TyZER9qgPSmiyjqLWJcBNu91Zrd1etYQeaPtI40H+8x7vy+RHN3Gln8yz5gUkr0Xeh8Hn
+	zaqP5wMlWn6mKZ8dq1iC8XqS9iR0JUwRJUoMj0OfaP1tGuDcv8OrY2LKgfsXOq3hv1JaJU4O
+	K2jkPsiqjF4v8528DSlWqThAsQtR5G0Mwr3HWtauW46Ne0fcDaC/++MVw5/QO6TVIY07zm4V
+	6hiVosSQLqAS/nqT9/20uQaNj41w9Q==
+Message-ID: <cd6d150e-784a-9b7b-9e7d-0aec04212a50@northern.tech>
+Date: Fri, 6 Apr 2018 11:25:22 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.7.0
+	Thunderbird/52.6.0
 MIME-Version: 1.0
-In-Reply-To: <20180405123401.GU26100@olila.local.net-space.pl>
-Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 74.125.82.66
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c0c::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,83 +99,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Apr 2018 18:05:55 -0000
+X-List-Received-Date: Fri, 06 Apr 2018 09:25:30 -0000
 
-Hi,
+Hey, I work for Northern.tech, developing update software for embedded
+Linux devices.
 
-On 05-04-18 14:34, Daniel Kiper wrote:
-> On Wed, Mar 28, 2018 at 04:50:28PM +0200, Hans de Goede wrote:
->> If we're running with a hidden menu we may never need text mode, so do not
->> change the video-mode to text until we actually need it.
->>
->> Signed-off-by: Hans de Goede <hdegoede@redhat.com>
->> ---
->>   grub-core/term/efi/console.c | 72 +++++++++++++++++++++++-------------
->>   1 file changed, 47 insertions(+), 25 deletions(-)
->>
->> diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
->> index 02f64ea74..d9fd7cf48 100644
->> --- a/grub-core/term/efi/console.c
->> +++ b/grub-core/term/efi/console.c
->> @@ -24,6 +24,11 @@
->>   #include <grub/efi/api.h>
->>   #include <grub/efi/console.h>
->>
->> +static grub_err_t grub_prepare_for_text_output(struct grub_term_output *term);
-> 
-> Please drop this forward declaration and put the function definition before the callers.
+I have a question about GRUB's environment block: This block is not
+checksummed, and hence I reckon it can become corrupt if power is lost
+in the middle of a write.
 
-I did not do that initially because that requires also moving
-grub_console_setcolorstate() and grub_console_setcursor() to
-higher in the file (or do a forward declaration for those).
+This is an important safety criterion for us, so we've been thinking of
+developing environment block checksumming as an extension to the
+existing save_env and load_env commands. The most likely approach will
+be to grab X amount of bytes at the end of the block and use these for
+the checksum.
 
-I'll add a preparation patch to v2 of the series moving just
-those 2 up to higher in the file.
+This would also allow us to fall back to an earlier environment file if
+the current one is corrupt, hence implementing redundancy.
 
->> +static int text_mode_available = -1;
-> 
-> Could you use bool type here? If yes please define grub_bool_t as stdbool.h
-> does (grub/bool.h?) and replace its usage in grub-core/term/tparm.c as separate
-> patch. If not bool please use enum here.
+Is this something that the GRUB project would be interested in? We want
+to upstream this if possible, since we think many people may benefit
+from this.
 
-There are 3 states, so a bool is not going to work I will
-switch to an enum for v2.
-
->> +static int text_colorstate = -1;
-
-There already is a grub_term_color_state enum for this, which
-defines values 0-2, I want to know if setcolorstate has been
-called and text_colorstate contains a valid value, so I made
-this an int and use -1 to mean not set / invalid.
-
-I can see a number of solutions here:
-
-1) Leave as is
-2) Use:
-
-static grub_term_color_state text_colorstate = -1;
-
-Assuming the compiler will not warn about putting -1 in there.
-
-3) Extend the grub_term_color_state like this:
-
-typedef enum
-   {
-     /* Used for uninitialized grub_term_color_state variables */
-     GRUB_TERM_COLOR_UNDEFINED = -1,
-     /* The color used to display all text that does not use the
-        user defined colors below.  */
-     GRUB_TERM_COLOR_STANDARD = 0,
-     /* The user defined colors for normal text.  */
-     GRUB_TERM_COLOR_NORMAL,
-     /* The user defined colors for highlighted text.  */
-     GRUB_TERM_COLOR_HIGHLIGHT
-   }
-grub_term_color_state;
-
-Which solution would you prefer?
-
-Regards,
-
-Hans
+-- 
+Kristian
 
