@@ -1,56 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f4xG2-0006EY-Te
-	for mharc-grub-devel@gnu.org; Sat, 07 Apr 2018 19:28:30 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40274)
+	id 1f4xG4-0006FV-13
+	for mharc-grub-devel@gnu.org; Sat, 07 Apr 2018 19:28:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40295)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1f4xG0-0006DP-Fn
-	for grub-devel@gnu.org; Sat, 07 Apr 2018 19:28:29 -0400
+	(envelope-from <nvinson234@gmail.com>) id 1f4xG1-0006Dl-NC
+	for grub-devel@gnu.org; Sat, 07 Apr 2018 19:28:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1f4xFz-0003Mj-F3
-	for grub-devel@gnu.org; Sat, 07 Apr 2018 19:28:28 -0400
-Received: from mail-pl0-x241.google.com ([2607:f8b0:400e:c01::241]:37657)
+	(envelope-from <nvinson234@gmail.com>) id 1f4xG0-0003NJ-QK
+	for grub-devel@gnu.org; Sat, 07 Apr 2018 19:28:29 -0400
+Received: from mail-pl0-x242.google.com ([2607:f8b0:400e:c01::242]:46325)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <nvinson234@gmail.com>)
-	id 1f4xFz-0003MX-8e
-	for grub-devel@gnu.org; Sat, 07 Apr 2018 19:28:27 -0400
-Received: by mail-pl0-x241.google.com with SMTP id v5-v6so2844669plo.4
-	for <grub-devel@gnu.org>; Sat, 07 Apr 2018 16:28:27 -0700 (PDT)
+	id 1f4xG0-0003N0-Jz
+	for grub-devel@gnu.org; Sat, 07 Apr 2018 19:28:28 -0400
+Received: by mail-pl0-x242.google.com with SMTP id 59-v6so2847618plc.13
+	for <grub-devel@gnu.org>; Sat, 07 Apr 2018 16:28:28 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=from:to:subject:date:message-id:in-reply-to:references:in-reply-to
-	:references; bh=GFoc/TyhG2AGjYrEY9A51Vq67XJvH6/2eUEXD8rsuJM=;
-	b=n5pyojkXXrvWsSm8zNXTz7rW5+oJ00ZdUjuUON1crUlswlcjzLECabHvTirgzgAwhJ
-	FLkDYAcpWJuaPh91/TD6RbzPEhdu+YZOvHKq623bEOIMzzd1WOK6UEjKSJECfgKa6vCR
-	ZqCnBghGmNHD8ZmksABXA7knXpY81tHu7LnLEU7GXIG9C8R41lMb58kSFHBNVEgKxIGS
-	AWdUE1tIXTqD82RVEho14lDlOp6oxpK1GRMw42H/AUmDsE42enyX1xlj4bJj5BNbBAS0
-	nMzoo7t2G5SEvFdiXYnnQHzEIOaCe4sObZDYjEsxM5fs76EVLcM5LJ4nSi08my7EcUKk
-	L/NA==
+	:references; bh=E0kprdVSldMa58bRBingkTIE/wFw7oNyFUY54FN3u24=;
+	b=cyM7WHIPuRuPwQO+Rua/7bnc2/t/F9RMEJsRrw8TqH1IeS9zzJU96owYNGKVB3nzpX
+	4Ql5dZtT7FzUZoyS1cKjany6QEtAOzDg6JdFOgZ82wieoLMwpXpkXrl/EgR6oo+kQJ08
+	TX8VqAz2SsHcV3FihDkdC47jfE1QaKDrhdZMuzHD7gV629q4X9Dqi7bt0F0XauODlW73
+	HhuL/PO5TDLMbhRWUbSjp6H7+cBkaSOvE1CYZ32FFlfaNHxQb9thAeczwTNbyFfhiZk1
+	leCCFJfjK+6Y9mMkdlurQQhNunNzRo7fwJ64Aut82k04jZYH+k4Ri8BIYnmdJttIpsRc
+	R3Og==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:from:to:subject:date:message-id:in-reply-to
 	:references:in-reply-to:references;
-	bh=GFoc/TyhG2AGjYrEY9A51Vq67XJvH6/2eUEXD8rsuJM=;
-	b=KS1SzAEEOo5Uke/Or+qamMIh1WXJyNggJAUSAsQ8cFxnyVV/eDNbqGc9JY+2DWaJJv
-	gbVtwVS+63HtjbbRMVxhtvH1etZzUf4dD6M5tutbs8iGhUAAz7VJTozxbQMTRtRFCvnW
-	n2vxNdjOzpB0HYtSW9eVU4ZsF1LvT1YtNOB36HtdHLjNQxeUm4NqFmXSM2fzcS4p+g3t
-	1GzSRkB1FXByP4JsVv6W/ObjWfrh7Q3sW7i2yOLBTwvD/GtzlinRp9DJP8dptWNzyPk2
-	+aWteHkDUdPoky91aSzffVLWJKTz0Os1ZVvVuQNuXunih7GQEs78tLW/zWAg4olzLAml
-	Yi7A==
-X-Gm-Message-State: AElRT7GOe+s9jWmX7jhwxiAfifbvv3naMGy6NbaL5wmVUQ2qdZCRS3Wr
-	yF2v03mxTUfL+pe8T9UbHEQK0A==
-X-Google-Smtp-Source: AIpwx4/jSYFSzZcFj8aLuiHS7O8gfaortEMYAuvlGcfmV+++XDtfO3PUHH+YEZkbZWLwggfZqrzuYA==
-X-Received: by 2002:a17:902:76c3:: with SMTP id
-	j3-v6mr27402641plt.257.1523143705994; 
-	Sat, 07 Apr 2018 16:28:25 -0700 (PDT)
+	bh=E0kprdVSldMa58bRBingkTIE/wFw7oNyFUY54FN3u24=;
+	b=tprWp07Wdd87j71gEEYoKI6p8IJKMgzJ8A96wh+PbHCgMccaskoYdyuZ9wsfghWhgK
+	lxq+cCR5jJhg4+B/ktNnBwOCoAr5PAFMOKVKyn0SmUR7R3gHyNc+foefnIeoUZHZFmon
+	cVoVDzQmbSHNlVuu7P3eK1lLQ/KId14jMIOrJHznlaUNdO0SYM6Vp/GgVPagNQJAiXax
+	yQ+MbyqZH9zgMg8HHQTHmWay1MGaQuq2xnOLkRnkUQ/eB5fGeJA+LAco2gVMpMWENydW
+	q/Qz5kxjTIeDmRdOkY7E7khXsZCgQk3rt4CXjUAJ4OWJacSXepNnCatK6RKQs+OffL+V
+	7/xg==
+X-Gm-Message-State: AElRT7HNfhU0YfUYFFmGZwTnVjrG4oMLzn92QxDket7ymZd9sLlpuaFF
+	02Z9V6jkPlsHYhfSqDGoC8ZVVQ==
+X-Google-Smtp-Source: AIpwx4/dsOWobnMDcG9pDPzxj2VTU20Lq1hOAxBKM4t6G2l2HWTGQdJRLS2dolgRCKehQ21QkyiWow==
+X-Received: by 2002:a17:902:2e43:: with SMTP id
+	q61-v6mr32364866plb.404.1523143707298; 
+	Sat, 07 Apr 2018 16:28:27 -0700 (PDT)
 Received: from localhost.localdomain ([2601:602:9c01:e86a:2ec2:3a19:cd81:76ab])
 	by smtp.googlemail.com with ESMTPSA id
-	85sm26092944pfz.155.2018.04.07.16.28.24 for <grub-devel@gnu.org>
+	85sm26092944pfz.155.2018.04.07.16.28.26 for <grub-devel@gnu.org>
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 07 Apr 2018 16:28:24 -0700 (PDT)
+	Sat, 07 Apr 2018 16:28:26 -0700 (PDT)
 From: Nicholas Vinson <nvinson234@gmail.com>
 To: grub-devel@gnu.org
-Subject: [GRUB PARTUUID PATCH V9 1/5] Centralize guid prints
-Date: Sat,  7 Apr 2018 16:28:10 -0700
-Message-Id: <284de397a106cb4d7a08c623ed35f807e6a7d019.1523131110.git.nvinson234@gmail.com>
+Subject: [GRUB PARTUUID PATCH V9 2/5] Update grub_gpt_partentry
+Date: Sat,  7 Apr 2018 16:28:11 -0700
+Message-Id: <477c5c8d56c7b06ee4e9ad6472f35b265a832315.1523131110.git.nvinson234@gmail.com>
 X-Mailer: git-send-email 2.17.0
 In-Reply-To: <cover.1523131110.git.nvinson234@gmail.com>
 References: <cover.1523131110.git.nvinson234@gmail.com>
@@ -58,7 +58,7 @@ In-Reply-To: <cover.1523131110.git.nvinson234@gmail.com>
 References: <cover.1523131110.git.nvinson234@gmail.com>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:400e:c01::241
+X-Received-From: 2607:f8b0:400e:c01::242
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -70,67 +70,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Apr 2018 23:28:29 -0000
+X-List-Received-Date: Sat, 07 Apr 2018 23:28:30 -0000
 
-Define print_gpt_guid(), so there is a central function for printing
-GUID strings.  This change is a precursor for later patches which rely
-on this logic.
+Rename grub_gpt_part_type to grub_gpt_part_guid and update
+grub_gpt_partentry to use this type for both the partition type GUID
+string and the partition GUID string entries.  This change ensures that
+the two GUID fields are handled more consistently and helps to simplify
+the changes needed to add Linux partition GUID support.
 
 Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 ---
- util/grub-probe.c | 30 +++++++++++++++---------------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+ grub-core/disk/ldm.c         | 2 +-
+ grub-core/partmap/gpt.c      | 4 ++--
+ include/grub/gpt_partition.h | 8 ++++----
+ util/grub-install.c          | 2 +-
+ 4 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/util/grub-probe.c b/util/grub-probe.c
-index 8ac527d2f..21cb80fbe 100644
---- a/util/grub-probe.c
-+++ b/util/grub-probe.c
-@@ -129,6 +129,20 @@ get_targets_string (void)
-   return str;
+diff --git a/grub-core/disk/ldm.c b/grub-core/disk/ldm.c
+index 0f978ad05..2a22d2d6c 100644
+--- a/grub-core/disk/ldm.c
++++ b/grub-core/disk/ldm.c
+@@ -135,7 +135,7 @@ msdos_has_ldm_partition (grub_disk_t dsk)
+   return has_ldm;
  }
  
-+static int
-+print_gpt_guid (grub_gpt_part_guid_t guid)
-+{
-+  guid.data1 = grub_le_to_cpu32 (guid.data1);
-+  guid.data2 = grub_le_to_cpu16 (guid.data2);
-+  guid.data3 = grub_le_to_cpu16 (guid.data3);
-+
-+  return grub_printf ("%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
-+		      guid.data1, guid.data2, guid.data3, guid.data4[0],
-+		      guid.data4[1], guid.data4[2], guid.data4[3],
-+		      guid.data4[4], guid.data4[5], guid.data4[6],
-+		      guid.data4[7]);
-+}
-+
- static void
- do_print (const char *x, void *data)
- {
-@@ -641,21 +655,7 @@ probe (const char *path, char **device_names, char delim)
+-static const grub_gpt_part_type_t ldm_type = GRUB_GPT_PARTITION_TYPE_LDM;
++static const grub_gpt_part_guid_t ldm_type = GRUB_GPT_PARTITION_TYPE_LDM;
  
-               if (grub_disk_read (dev->disk, p->offset, p->index,
-                                   sizeof (gptdata), &gptdata) == 0)
--                {
--                  grub_gpt_part_type_t gpttype;
--                  gpttype.data1 = grub_le_to_cpu32 (gptdata.type.data1);
--                  gpttype.data2 = grub_le_to_cpu16 (gptdata.type.data2);
--                  gpttype.data3 = grub_le_to_cpu16 (gptdata.type.data3);
--                  grub_memcpy (gpttype.data4, gptdata.type.data4, 8);
--
--                  grub_printf ("%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
--                               gpttype.data1, gpttype.data2,
--                               gpttype.data3, gpttype.data4[0], 
--                               gpttype.data4[1], gpttype.data4[2],
--                               gpttype.data4[3], gpttype.data4[4],
--                               gpttype.data4[5], gpttype.data4[6],
--                               gpttype.data4[7]);
--                }
-+		print_gpt_guid(gptdata.type);
-               dev->disk->partition = p;
-             }
-           putchar (delim);
+ /* Helper for gpt_ldm_sector.  */
+ static int
+diff --git a/grub-core/partmap/gpt.c b/grub-core/partmap/gpt.c
+index 83bcba779..103f6796f 100644
+--- a/grub-core/partmap/gpt.c
++++ b/grub-core/partmap/gpt.c
+@@ -33,10 +33,10 @@ static grub_uint8_t grub_gpt_magic[8] =
+     0x45, 0x46, 0x49, 0x20, 0x50, 0x41, 0x52, 0x54
+   };
+ 
+-static const grub_gpt_part_type_t grub_gpt_partition_type_empty = GRUB_GPT_PARTITION_TYPE_EMPTY;
++static const grub_gpt_part_guid_t grub_gpt_partition_type_empty = GRUB_GPT_PARTITION_TYPE_EMPTY;
+ 
+ #ifdef GRUB_UTIL
+-static const grub_gpt_part_type_t grub_gpt_partition_type_bios_boot = GRUB_GPT_PARTITION_TYPE_BIOS_BOOT;
++static const grub_gpt_part_guid_t grub_gpt_partition_type_bios_boot = GRUB_GPT_PARTITION_TYPE_BIOS_BOOT;
+ #endif
+ 
+ /* 512 << 7 = 65536 byte sectors.  */
+diff --git a/include/grub/gpt_partition.h b/include/grub/gpt_partition.h
+index 9668a68c3..7a93f4329 100644
+--- a/include/grub/gpt_partition.h
++++ b/include/grub/gpt_partition.h
+@@ -22,14 +22,14 @@
+ #include <grub/types.h>
+ #include <grub/partition.h>
+ 
+-struct grub_gpt_part_type
++struct grub_gpt_part_guid
+ {
+   grub_uint32_t data1;
+   grub_uint16_t data2;
+   grub_uint16_t data3;
+   grub_uint8_t data4[8];
+ } GRUB_PACKED;
+-typedef struct grub_gpt_part_type grub_gpt_part_type_t;
++typedef struct grub_gpt_part_guid grub_gpt_part_guid_t;
+ 
+ #define GRUB_GPT_PARTITION_TYPE_EMPTY \
+   { 0x0, 0x0, 0x0, \
+@@ -70,8 +70,8 @@ struct grub_gpt_header
+ 
+ struct grub_gpt_partentry
+ {
+-  grub_gpt_part_type_t type;
+-  grub_uint8_t guid[16];
++  grub_gpt_part_guid_t type;
++  grub_gpt_part_guid_t guid;
+   grub_uint64_t start;
+   grub_uint64_t end;
+   grub_uint64_t attrib;
+diff --git a/util/grub-install.c b/util/grub-install.c
+index 690f180c5..78d0138cb 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -714,7 +714,7 @@ is_prep_partition (grub_device_t dev)
+       if (grub_disk_read (dev->disk, p->offset, p->index,
+ 			  sizeof (gptdata), &gptdata) == 0)
+ 	{
+-	  const grub_gpt_part_type_t template = {
++	  const grub_gpt_part_guid_t template = {
+ 	    grub_cpu_to_le32_compile_time (0x9e1a2d38),
+ 	    grub_cpu_to_le16_compile_time (0xc612),
+ 	    grub_cpu_to_le16_compile_time (0x4316),
 -- 
 2.16.3
 
