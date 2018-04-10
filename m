@@ -1,40 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f5S8M-0005Rr-M0
-	for mharc-grub-devel@gnu.org; Mon, 09 Apr 2018 04:26:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38952)
+	id 1f5zpj-0000Qo-3G
+	for mharc-grub-devel@gnu.org; Tue, 10 Apr 2018 16:25:39 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48812)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1f5S8J-0005Pq-0s
-	for grub-devel@gnu.org; Mon, 09 Apr 2018 04:26:35 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1f5zpg-0000Ph-TE
+	for grub-devel@gnu.org; Tue, 10 Apr 2018 16:25:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1f5S8F-000717-Ro
-	for grub-devel@gnu.org; Mon, 09 Apr 2018 04:26:35 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:34305)
+	(envelope-from <dkiper@net-space.pl>) id 1f5zpd-0004qO-PH
+	for grub-devel@gnu.org; Tue, 10 Apr 2018 16:25:36 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:37858)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1f5S8F-0006xu-FD
-	for grub-devel@gnu.org; Mon, 09 Apr 2018 04:26:31 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1f5zpd-0004mH-Bi
+	for grub-devel@gnu.org; Tue, 10 Apr 2018 16:25:33 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1835256AbeDII02 (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 9 Apr 2018 10:26:28 +0200
-Date: Mon, 9 Apr 2018 10:26:28 +0200
+	id S1835570AbeDJUZN (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 10 Apr 2018 22:25:13 +0200
+Date: Tue, 10 Apr 2018 22:25:13 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Matthew Garrett <mjg59@srcf.ucam.org>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Javier Martinez Canillas <javierm@redhat.com>,
-	leif.lindholm@linaro.org, keng-yu.lin@hpe.com,
-	Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: Add TPM measured boot support
-Message-ID: <20180409082628.GA15770@router-fw-old.local.net-space.pl>
-References: <20170705211957.116885-1-mjg59@google.com>
-	<20170720224111.GA5619@srcf.ucam.org>
-	<20170721143216.GA861@router-fw-old.local.net-space.pl>
-	<a26e90ca-430a-ad96-81fe-d78b2a638352@redhat.com>
-	<20180123114514.GA6684@router-fw-old.local.net-space.pl>
-	<20180407003628.GA24458@srcf.ucam.org>
+To: caoj.fnst@cn.fujitsu.com
+Cc: grub-devel@gnu.org
+Subject: Re: stale comment in diskboot.S ?
+Message-ID: <20180410202513.GA25917@router-fw-old.local.net-space.pl>
+References: <6c344dd6-426b-84f7-0e97-da6cc81d6d9c@cn.fujitsu.com>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180407003628.GA24458@srcf.ucam.org>
+In-Reply-To: <6c344dd6-426b-84f7-0e97-da6cc81d6d9c@cn.fujitsu.com>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -50,27 +42,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Apr 2018 08:26:35 -0000
+X-List-Received-Date: Tue, 10 Apr 2018 20:25:37 -0000
 
-Hi Matthew,
+On Wed, Mar 28, 2018 at 04:09:00PM +0800, Cao jin wrote:
+> Hi,
+>
+> I was reading the code, and I want to confirm is following comment is stale?
+>
+> 	/*
+> 	 * _start is loaded at 0x2000 and is jumped to with
+> 	 * CS:IP 0:0x2000 in kernel.
+> 	 */
+>
+> As I understand, it is loaded at 0x8000 and is jumped to with 0:0x8000.
 
-On Sat, Apr 07, 2018 at 01:36:28AM +0100, Matthew Garrett wrote:
-> On Tue, Jan 23, 2018 at 12:45:14PM +0100, Daniel Kiper wrote:
->
-> > Sadly yes. Sorry about that. However, this is still on my radar. I hope that
-> > I come back to work on this in a few weeks.
->
-> Hi Daniel,
->
-> Any news on this front? Thanks!
-
-Good news is that my plans has not changed. Bad news is that
-everything moves much slower than I expected. However, this
-task is the second one on my TODO list. Right now I have to
-post some Xen secure boot patches (this is also delayed a few
-months) which depend on this work to some extent too. So,
-I expect that I will take a stab at it in May or June. Anyway,
-sorry for delays.
+It looks that you are right. Could you fix that comment?
+I am happy to take a patch for it.
 
 Daniel
 
