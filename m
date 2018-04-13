@@ -1,53 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f6fji-0001yM-Ik
-	for mharc-grub-devel@gnu.org; Thu, 12 Apr 2018 13:10:14 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54877)
+	id 1f76NT-0007P2-U9
+	for mharc-grub-devel@gnu.org; Fri, 13 Apr 2018 17:37:03 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44933)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lukasz.zemczak@canonical.com>) id 1f6fja-0001rh-Jg
-	for grub-devel@gnu.org; Thu, 12 Apr 2018 13:10:13 -0400
+	(envelope-from <olaf@aepfle.de>) id 1f76NR-0007OG-6z
+	for grub-devel@gnu.org; Fri, 13 Apr 2018 17:37:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lukasz.zemczak@canonical.com>) id 1f6fjV-0004Fz-9U
-	for grub-devel@gnu.org; Thu, 12 Apr 2018 13:10:06 -0400
-Received: from youngberry.canonical.com ([91.189.89.112]:51389)
+	(envelope-from <olaf@aepfle.de>) id 1f76NP-0005XU-R4
+	for grub-devel@gnu.org; Fri, 13 Apr 2018 17:37:01 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::11]:15951)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <lukasz.zemczak@canonical.com>)
-	id 1f6fjU-0004F2-TX
-	for grub-devel@gnu.org; Thu, 12 Apr 2018 13:10:01 -0400
-Received: from mail-wr0-f200.google.com ([209.85.128.200])
-	by youngberry.canonical.com with esmtps
-	(TLS1.0:RSA_AES_128_CBC_SHA1:16) (Exim 4.76)
-	(envelope-from <lukasz.zemczak@canonical.com>) id 1f6fjT-0007PF-Hg
-	for grub-devel@gnu.org; Thu, 12 Apr 2018 17:09:59 +0000
-Received: by mail-wr0-f200.google.com with SMTP id j47so3340890wre.11
-	for <grub-devel@gnu.org>; Thu, 12 Apr 2018 10:09:59 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=aB/+f/2MhxUWa5OEUiZ2q1w5lIAtQD40x5OlQ+FfQd8=;
-	b=WV8AGBFNYCpD/CW+IcYLj12nQN6c0VL64iuQP/hfyYs+vnY5moCHzyra+lhkp32pCq
-	AzllMQJw+QmngWg1j3EmVjrN3Gm4A1nny7wxW0x1ig7GCoWaz3dPGgpW0SYHnl8ysl3g
-	YVg5vFOs+IqjdPeYeFcnjxj2ZbFkkEiiYFRYgd2LaL93mvdF8U6upJzChij6HklKxZc0
-	8NhsHn0/WhTfjAxmrBFC3mnD8gZb6OxnxFMAtERga+GnxJW5hAE37H97ipeS5qB28qYv
-	QY6OfAMyQu1auFq4QnJNHTFwJkcGug3tPueVej/p/lY1pO64OQQ+RcwVJVegU62gBsix
-	eyAA==
-X-Gm-Message-State: ALQs6tCKtShCZwoWDnPVhMg0jfPaKEVrm5X+Yv70Sv3RkWWdIFlcSUG4
-	cIpAmGac0rytAugfkY1oFWTpZjqJvZt2+mzBfkqBbsQGkHNOgiinOUk7jLiZMpHT4t1Q5ndxukN
-	CBejmgfcwDR10aw1VKu75dnlcVHhFsIb/VGap58E6N7Ap
-X-Received: by 10.223.176.119 with SMTP id g52mr1467358wra.21.1523552999192;
-	Thu, 12 Apr 2018 10:09:59 -0700 (PDT)
-X-Google-Smtp-Source: AIpwx4/vK4cyaQ6TqhIUdd+WtGYCNwp67L+q9MlSLIk8Kp3LrrocKhRlHRSd4wjTa4ZoH556QJoytmgnU4XFgHEB33A=
-X-Received: by 10.223.176.119 with SMTP id g52mr1467341wra.21.1523552998843;
-	Thu, 12 Apr 2018 10:09:58 -0700 (PDT)
-MIME-Version: 1.0
-Received: by 10.223.182.130 with HTTP; Thu, 12 Apr 2018 10:09:58 -0700 (PDT)
-From: Lukasz Zemczak <lukasz.zemczak@canonical.com>
-Date: Thu, 12 Apr 2018 19:09:58 +0200
-Message-ID: <CADH+4gbHbQRCzM2UCqU54eHPfDJfjiuhk6Ah+F_ZczyDiCEU8A@mail.gmail.com>
-Subject: [PATCH RFC] Proposition of a --auto-nvram option for grub-install
+	(Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1f76NP-0005Vv-9p
+	for grub-devel@gnu.org; Fri, 13 Apr 2018 17:36:59 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1523655415;
+	s=strato-dkim-0002; d=aepfle.de;
+	h=Content-Transfer-Encoding:Message-Id:Date:Subject:Cc:To:From:
+	X-RZG-CLASS-ID:X-RZG-AUTH:From:Subject:Sender;
+	bh=8oJi+kLjxXwS+c3OnYUXQoVE/VDl0iNq9+acy4MfLCo=;
+	b=foTQw65hBjyYECjSu/1teFgM/2TXpYoGSSvGklb8UmUGA/bQXafnDfLPCeQ2/dthuH
+	wPvmHw/IDLI8+vdug/I3jK7sVpkH1979lTLzQb6DQvnaEQi4Gf/KsN3PXzh8SjDLNliu
+	yOcxIT3Hwx9yHkZ/Fx18l/kA8vDoR31VmHqnHkC9JVXwffO3QlvBX6VR+zYkvYnQke56
+	pNfPoVvlEAIYpwOGnCVn29Tdt8xiQXYac2o+VsnALkZOlGh7cagNbxuBmmYosUM8ag2D
+	BMoZfQHAARHtBffgXZSgWubph8cEvhxOG5YmE12hlEl5LG+c6HJIn2m5eseblHvXYP1C
+	5ZWQ==
+X-RZG-AUTH: :P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QXkBR9MXjAuzpIG0mv9coXAgc1+lb4Esstf6UEufFpy8L/NK2kKUAyDFSMDbcP
+X-RZG-CLASS-ID: mo00
+Received: from sender by smtp.strato.de (RZmta 43.2 AUTH)
+	with ESMTPSA id g0a90cu3DLaq6yC
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (curve secp521r1
+	with 521 ECDH bits, eq. 15360 bits RSA))
+	(Client did not present a certificate);
+	Fri, 13 Apr 2018 23:36:52 +0200 (CEST)
+From: Olaf Hering <olaf@aepfle.de>
 To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="001a113cae764b338b0569a9d3f1"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 91.189.89.112
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+	Olaf Hering <olaf@aepfle.de>
+Subject: [PATCH v3] grub-install: locale depends on nls
+Date: Fri, 13 Apr 2018 23:36:49 +0200
+Message-Id: <20180413213649.5608-1-olaf@aepfle.de>
+X-Mailer: git-send-email 2.16.3
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 2a01:238:20a:202:5300::11
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -59,199 +54,179 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Apr 2018 17:10:13 -0000
+X-List-Received-Date: Fri, 13 Apr 2018 21:37:02 -0000
 
---001a113cae764b338b0569a9d3f1
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+With --disable-nls no locales exist.
 
-Hello everyone,
+Avoid runtime error by moving code that copies locales into its own
+function. Return early in case nls was disabled. That way the compiler
+will throw away unreachable code, no need to put preprocessor
+conditionals everywhere to avoid warnings about unused code.
 
-I'm writing to this list since I would like to get some feedback on an
-additional option to the grub-install tool we would find very
-convenient to have. The diff is attached to the e-mail (also available
-as a pastebin [1]).
+Fix memleak by freeing dstf.
+Convert tabs to spaces in moved code.
 
-The idea of the --auto-nvram (the name is just a proposition) flag is
-a bit similar to what --no-nvram does. After providing the option
-during grub-install, the tool will attempt to guess if there is access
-to NVRAM variables for EFI and/or IEEE1275 and, if yes, perform the
-usual variable updates. If no access to the NVRAM is available the
-whole thing is handled somewhat similar to --no-nvram + a warning
-message displayed. Rationale:
+Signed-off-by: Olaf Hering <olaf@aepfle.de>
+---
+ util/grub-install-common.c | 108 +++++++++++++++++++++++++--------------------
+ 1 file changed, 59 insertions(+), 49 deletions(-)
 
-We would like to use this in Ubuntu for cases of dual BIOS/EFI
-bootloaders installed (at the same time), helpful for the situation of
-calling grub-install --target=3Dx86_64-efi from the shim-efi package on
-a BIOS legacy-mode booted machine. For this legacy-mode case when
-running on a EFI-enabled device, currently this causes grub-install to
-fail as obviously there is no access to the NVRAM and no --no-nvram is
-given. We don't want to unconditionally append --no-nvram as this is
-not what we want to happen for the case of a system that is actually
-booted in EFI-mode. With this flag, we would be simply performing a
-grub-install --target=3Dx86_64-efi --auto-nvram unconditionally which
-would do the right thing in both cases, allowing for a much simpler
-handling of this dual-bootloader case in Ubuntu. Having it being done
-inside grub-installer makes everything much cleaner.
-
-This is of course just a proposition about which I wanted to get some
-feedback from people that know the codebase the most. It's my first
-time working on the grub project so apologies for any flukes or
-silliness in the code or the idea itself.
-
-Thank you!
-
-Best regards,
-
-[1] http://paste.ubuntu.com/p/cWR3k3NZgF/
-
---=20
-=C5=81ukasz 'sil2100' Zemczak
- Foundations Team
- lukasz.zemczak@canonical.com
- www.canonical.com
-
---001a113cae764b338b0569a9d3f1
-Content-Type: text/x-patch; charset="US-ASCII"; name="auto-nvram.patch"
-Content-Disposition: attachment; filename="auto-nvram.patch"
-Content-Transfer-Encoding: base64
-X-Attachment-Id: f_jfwrv51e0
-
-ZGlmZiAtLWdpdCBhL2dydWItY29yZS9vc2RlcC9iYXNpYy9ub19wbGF0Zm9ybS5jIGIvZ3J1Yi1j
-b3JlL29zZGVwL2Jhc2ljL25vX3BsYXRmb3JtLmMKaW5kZXggZDc2YzM0YzE0Li5iMzllOTdmNDgg
-MTAwNjQ0Ci0tLSBhL2dydWItY29yZS9vc2RlcC9iYXNpYy9ub19wbGF0Zm9ybS5jCisrKyBiL2dy
-dWItY29yZS9vc2RlcC9iYXNpYy9ub19wbGF0Zm9ybS5jCkBAIC0yNSw3ICsyNSw3IEBACiAKIHZv
-aWQKIGdydWJfaW5zdGFsbF9yZWdpc3Rlcl9pZWVlMTI3NSAoaW50IGlzX3ByZXAsIGNvbnN0IGNo
-YXIgKmluc3RhbGxfZGV2aWNlLAotCQkJCWludCBwYXJ0bm8sIGNvbnN0IGNoYXIgKnJlbHBhdGgp
-CisJCQkJaW50IHBhcnRubywgY29uc3QgY2hhciAqcmVscGF0aCwgaW50IGRldGVjdF9udnJhbSkK
-IHsKICAgZ3J1Yl91dGlsX2Vycm9yICgiJXMiLCBfKCJubyBJRUVFMTI3NSByb3V0aW5lcyBhcmUg
-YXZhaWxhYmxlIGZvciB5b3VyIHBsYXRmb3JtIikpOwogfQpAQCAtMzMsNyArMzMsOCBAQCBncnVi
-X2luc3RhbGxfcmVnaXN0ZXJfaWVlZTEyNzUgKGludCBpc19wcmVwLCBjb25zdCBjaGFyICppbnN0
-YWxsX2RldmljZSwKIHZvaWQKIGdydWJfaW5zdGFsbF9yZWdpc3Rlcl9lZmkgKGdydWJfZGV2aWNl
-X3QgZWZpZGlyX2dydWJfZGV2LAogCQkJICAgY29uc3QgY2hhciAqZWZpZmlsZV9wYXRoLAotCQkJ
-ICAgY29uc3QgY2hhciAqZWZpX2Rpc3RyaWJ1dG9yKQorCQkJICAgY29uc3QgY2hhciAqZWZpX2Rp
-c3RyaWJ1dG9yLAorCQkJICAgaW50IGRldGVjdF9udnJhbSkKIHsKICAgZ3J1Yl91dGlsX2Vycm9y
-ICgiJXMiLCBfKCJubyBFRkkgcm91dGluZXMgYXJlIGF2YWlsYWJsZSBmb3IgeW91ciBwbGF0Zm9y
-bSIpKTsKIH0KZGlmZiAtLWdpdCBhL2dydWItY29yZS9vc2RlcC91bml4L3BsYXRmb3JtLmMgYi9n
-cnViLWNvcmUvb3NkZXAvdW5peC9wbGF0Zm9ybS5jCmluZGV4IGNhNDQ4YmMxMS4uNGViMmMxMWM5
-IDEwMDY0NAotLS0gYS9ncnViLWNvcmUvb3NkZXAvdW5peC9wbGF0Zm9ybS5jCisrKyBiL2dydWIt
-Y29yZS9vc2RlcC91bml4L3BsYXRmb3JtLmMKQEAgLTEzNCw3ICsxMzQsOCBAQCBncnViX2luc3Rh
-bGxfcmVtb3ZlX2VmaV9lbnRyaWVzX2J5X2Rpc3RyaWJ1dG9yIChjb25zdCBjaGFyICplZmlfZGlz
-dHJpYnV0b3IpCiBpbnQKIGdydWJfaW5zdGFsbF9yZWdpc3Rlcl9lZmkgKGdydWJfZGV2aWNlX3Qg
-ZWZpZGlyX2dydWJfZGV2LAogCQkJICAgY29uc3QgY2hhciAqZWZpZmlsZV9wYXRoLAotCQkJICAg
-Y29uc3QgY2hhciAqZWZpX2Rpc3RyaWJ1dG9yKQorCQkJICAgY29uc3QgY2hhciAqZWZpX2Rpc3Ry
-aWJ1dG9yLAorCQkJICAgaW50IGRldGVjdF9udnJhbSkKIHsKICAgY29uc3QgY2hhciAqIGVmaWRp
-cl9kaXNrOwogICBpbnQgZWZpZGlyX3BhcnQ7CkBAIC0xNTMsNiArMTU0LDIxIEBAIGdydWJfaW5z
-dGFsbF9yZWdpc3Rlcl9lZmkgKGdydWJfZGV2aWNlX3QgZWZpZGlyX2dydWJfZGV2LAogI2lmZGVm
-IF9fbGludXhfXwogICBncnViX3V0aWxfZXhlYyAoKGNvbnN0IGNoYXIgKiBbXSl7ICJtb2Rwcm9i
-ZSIsICItcSIsICJlZml2YXJzIiwgTlVMTCB9KTsKICNlbmRpZgorCisgIC8qIElmIHJlcXVlc3Rl
-ZCwgd2UgdHJ5IHRvIGRldGVjdCBpZiBOVlJBTSBhY2Nlc3MgaXMgYXZhaWxhYmxlIGFuZCBpZiBu
-b3QsCisgICAgIHdhcm4gdGhlIHVzZXIgYW5kIHJlc3VtZSBub3JtYWwgb3BlcmF0aW9uLiAgKi8K
-KyAgaWYgKGRldGVjdF9udnJhbSkKKyAgICB7CisgICAgICBlcnJvciA9IGdydWJfdXRpbF9leGVj
-X3JlZGlyZWN0X251bGwgKChjb25zdCBjaGFyICogW10peyAiZWZpYm9vdG1nciIsIE5VTEwgfSk7
-CisgICAgICBpZiAoZXJyb3IgPT0gMikKKwl7CisJICBncnViX3V0aWxfd2FybiAoIiVzIiwgXygi
-QXV0by1OVlJBTSBzZWxlY3RlZCBhbmQgbm8gRUZJIHZhcmlhYmxlIHN1cHBvcnQgZGV0ZWN0ZWQg
-b24gdGhlIHN5c3RlbS4iKSk7CisJICByZXR1cm4gMDsKKwl9CisgICAgICBlbHNlIGlmIChlcnJv
-cikKKwlyZXR1cm4gZXJyb3I7CisgICAgfQorCiAgIC8qIERlbGV0ZSBvbGQgZW50cmllcyBmcm9t
-IHRoZSBzYW1lIGRpc3RyaWJ1dG9yLiAgKi8KICAgcmV0ID0gZ3J1Yl9pbnN0YWxsX3JlbW92ZV9l
-ZmlfZW50cmllc19ieV9kaXN0cmlidXRvciAoZWZpX2Rpc3RyaWJ1dG9yKTsKICAgaWYgKHJldCkK
-QEAgLTE3OCw3ICsxOTQsNyBAQCBncnViX2luc3RhbGxfcmVnaXN0ZXJfZWZpIChncnViX2Rldmlj
-ZV90IGVmaWRpcl9ncnViX2RldiwKIAogdm9pZAogZ3J1Yl9pbnN0YWxsX3JlZ2lzdGVyX2llZWUx
-Mjc1IChpbnQgaXNfcHJlcCwgY29uc3QgY2hhciAqaW5zdGFsbF9kZXZpY2UsCi0JCQkJaW50IHBh
-cnRubywgY29uc3QgY2hhciAqcmVscGF0aCkKKwkJCQlpbnQgcGFydG5vLCBjb25zdCBjaGFyICpy
-ZWxwYXRoLCBpbnQgZGV0ZWN0X252cmFtKQogewogICBjaGFyICpib290X2RldmljZTsKIApAQCAt
-MTg5LDYgKzIwNSwxNCBAQCBncnViX2luc3RhbGxfcmVnaXN0ZXJfaWVlZTEyNzUgKGludCBpc19w
-cmVwLCBjb25zdCBjaGFyICppbnN0YWxsX2RldmljZSwKICAgICAgIGdydWJfdXRpbF9lcnJvciAo
-XygiJXM6IG5vdCBmb3VuZCIpLCAib2ZwYXRobmFtZSIpOwogICAgIH0KIAorICAvKiBJZiByZXF1
-ZXN0ZWQsIHdlIHRyeSB0byBkZXRlY3QgaWYgTlZSQU0gYWNjZXNzIGlzIGF2YWlsYWJsZSBhbmQg
-aWYgbm90LAorICAgICB3YXJuIHRoZSB1c2VyIGFuZCByZXN1bWUgbm9ybWFsIG9wZXJhdGlvbi4g
-ICovCisgIGlmIChkZXRlY3RfbnZyYW0gJiYgZ3J1Yl91dGlsX2V4ZWNfcmVkaXJlY3RfbnVsbCAo
-KGNvbnN0IGNoYXIgKiBbXSl7ICJudnJhbSIsIE5VTEwgfSkpCisgICAgeworICAgICAgZ3J1Yl91
-dGlsX3dhcm4gKCIlcyIsIF8oIkF1dG8tTlZSQU0gc2VsZWN0ZWQgYW5kIG5vIElFRUUxMjc1IHZh
-cmlhYmxlIHN1cHBvcnQgZGV0ZWN0ZWQgb24gdGhlIHN5c3RlbS4iKSk7CisgICAgICByZXR1cm47
-CisgICAgfQorCiAgIC8qIEdldCB0aGUgT3BlbiBGaXJtd2FyZSBkZXZpY2UgdHJlZSBwYXRoIHRy
-YW5zbGF0aW9uLiAgKi8KICAgaWYgKCFpc19wcmVwKQogICAgIHsKZGlmZiAtLWdpdCBhL2dydWIt
-Y29yZS9vc2RlcC93aW5kb3dzL3BsYXRmb3JtLmMgYi9ncnViLWNvcmUvb3NkZXAvd2luZG93cy9w
-bGF0Zm9ybS5jCmluZGV4IDkxMjI2OTE5MS4uZjRjNWJkNDdiIDEwMDY0NAotLS0gYS9ncnViLWNv
-cmUvb3NkZXAvd2luZG93cy9wbGF0Zm9ybS5jCisrKyBiL2dydWItY29yZS9vc2RlcC93aW5kb3dz
-L3BsYXRmb3JtLmMKQEAgLTIwNCw3ICsyMDQsOCBAQCBzZXRfZWZpX3ZhcmlhYmxlX2Jvb3RuIChn
-cnViX3VpbnQxNl90IG4sIHZvaWQgKmluLCBncnViX3NpemVfdCBsZW4pCiB2b2lkCiBncnViX2lu
-c3RhbGxfcmVnaXN0ZXJfZWZpIChncnViX2RldmljZV90IGVmaWRpcl9ncnViX2RldiwKIAkJCSAg
-IGNvbnN0IGNoYXIgKmVmaWZpbGVfcGF0aCwKLQkJCSAgIGNvbnN0IGNoYXIgKmVmaV9kaXN0cmli
-dXRvcikKKwkJCSAgIGNvbnN0IGNoYXIgKmVmaV9kaXN0cmlidXRvciwKKwkJCSAgIGludCBkZXRl
-Y3RfbnZyYW0pCiB7CiAgIGdydWJfdWludDE2X3QgKmJvb3Rfb3JkZXIsICpuZXdfYm9vdF9vcmRl
-cjsKICAgZ3J1Yl91aW50MTZfdCAqZGlzdHJpYnV0b3IxNjsKQEAgLTQxMSw3ICs0MTIsNyBAQCBn
-cnViX2luc3RhbGxfcmVnaXN0ZXJfZWZpIChncnViX2RldmljZV90IGVmaWRpcl9ncnViX2RldiwK
-IAogdm9pZAogZ3J1Yl9pbnN0YWxsX3JlZ2lzdGVyX2llZWUxMjc1IChpbnQgaXNfcHJlcCwgY29u
-c3QgY2hhciAqaW5zdGFsbF9kZXZpY2UsCi0JCQkJaW50IHBhcnRubywgY29uc3QgY2hhciAqcmVs
-cGF0aCkKKwkJCQlpbnQgcGFydG5vLCBjb25zdCBjaGFyICpyZWxwYXRoLCBpbnQgZGV0ZWN0X252
-cmFtKQogewogICBncnViX3V0aWxfZXJyb3IgKCIlcyIsIF8oIm5vIElFRUUxMjc1IHJvdXRpbmVz
-IGFyZSBhdmFpbGFibGUgZm9yIHlvdXIgcGxhdGZvcm0iKSk7CiB9CmRpZmYgLS1naXQgYS9pbmNs
-dWRlL2dydWIvdXRpbC9pbnN0YWxsLmggYi9pbmNsdWRlL2dydWIvdXRpbC9pbnN0YWxsLmgKaW5k
-ZXggMGRiYThiNjdmLi5iYTUxNDBiNWEgMTAwNjQ0Ci0tLSBhL2luY2x1ZGUvZ3J1Yi91dGlsL2lu
-c3RhbGwuaAorKysgYi9pbmNsdWRlL2dydWIvdXRpbC9pbnN0YWxsLmgKQEAgLTIxMywxMSArMjEz
-LDEyIEBAIGdydWJfaW5zdGFsbF9nZXRfZGVmYXVsdF94ODZfcGxhdGZvcm0gKHZvaWQpOwogaW50
-CiBncnViX2luc3RhbGxfcmVnaXN0ZXJfZWZpIChncnViX2RldmljZV90IGVmaWRpcl9ncnViX2Rl
-diwKIAkJCSAgIGNvbnN0IGNoYXIgKmVmaWZpbGVfcGF0aCwKLQkJCSAgIGNvbnN0IGNoYXIgKmVm
-aV9kaXN0cmlidXRvcik7CisJCQkgICBjb25zdCBjaGFyICplZmlfZGlzdHJpYnV0b3IsCisJCQkg
-ICBpbnQgZGV0ZWN0X252cmFtKTsKIAogdm9pZAogZ3J1Yl9pbnN0YWxsX3JlZ2lzdGVyX2llZWUx
-Mjc1IChpbnQgaXNfcHJlcCwgY29uc3QgY2hhciAqaW5zdGFsbF9kZXZpY2UsCi0JCQkJaW50IHBh
-cnRubywgY29uc3QgY2hhciAqcmVscGF0aCk7CisJCQkJaW50IHBhcnRubywgY29uc3QgY2hhciAq
-cmVscGF0aCwgaW50IGRldGVjdF9udnJhbSk7CiAKIHZvaWQKIGdydWJfaW5zdGFsbF9zZ2lfc2V0
-dXAgKGNvbnN0IGNoYXIgKmluc3RhbGxfZGV2aWNlLApkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLWlu
-c3RhbGwuYyBiL3V0aWwvZ3J1Yi1pbnN0YWxsLmMKaW5kZXggNjkwZjE4MGM1Li5mOTYzZTcyY2Ig
-MTAwNjQ0Ci0tLSBhL3V0aWwvZ3J1Yi1pbnN0YWxsLmMKKysrIGIvdXRpbC9ncnViLWluc3RhbGwu
-YwpAQCAtNTcsNiArNTcsNyBAQCBzdGF0aWMgY2hhciAqdGFyZ2V0Owogc3RhdGljIGludCByZW1v
-dmFibGUgPSAwOwogc3RhdGljIGludCByZWNoZWNrID0gMDsKIHN0YXRpYyBpbnQgdXBkYXRlX252
-cmFtID0gMTsKK3N0YXRpYyBpbnQgYXV0b19udnJhbSA9IDA7CiBzdGF0aWMgY2hhciAqaW5zdGFs
-bF9kZXZpY2UgPSBOVUxMOwogc3RhdGljIGNoYXIgKmRlYnVnX2ltYWdlID0gTlVMTDsKIHN0YXRp
-YyBjaGFyICpyb290ZGlyID0gTlVMTDsKQEAgLTEwOSw3ICsxMTAsOCBAQCBlbnVtCiAgICAgT1BU
-SU9OX0xBQkVMX0ZPTlQsCiAgICAgT1BUSU9OX0xBQkVMX0NPTE9SLAogICAgIE9QVElPTl9MQUJF
-TF9CR0NPTE9SLAotICAgIE9QVElPTl9QUk9EVUNUX1ZFUlNJT04KKyAgICBPUFRJT05fUFJPRFVD
-VF9WRVJTSU9OLAorICAgIE9QVElPTl9BVVRPX05WUkFNCiAgIH07CiAKIHN0YXRpYyBpbnQgZnNf
-cHJvYmUgPSAxOwpAQCAtMjAwLDYgKzIwMiwxMCBAQCBhcmdwX3BhcnNlciAoaW50IGtleSwgY2hh
-ciAqYXJnLCBzdHJ1Y3QgYXJncF9zdGF0ZSAqc3RhdGUpCiAgICAgICB1cGRhdGVfbnZyYW0gPSAw
-OwogICAgICAgcmV0dXJuIDA7CiAKKyAgICBjYXNlIE9QVElPTl9BVVRPX05WUkFNOgorICAgICAg
-YXV0b19udnJhbSA9IDE7CisgICAgICByZXR1cm4gMDsKKwogICAgIGNhc2UgT1BUSU9OX0ZPUkNF
-OgogICAgICAgZm9yY2UgPSAxOwogICAgICAgcmV0dXJuIDA7CkBAIC0yNzgsNiArMjg0LDkgQEAg
-c3RhdGljIHN0cnVjdCBhcmdwX29wdGlvbiBvcHRpb25zW10gPSB7CiAgIHsibm8tbnZyYW0iLCBP
-UFRJT05fTk9fTlZSQU0sIDAsIDAsCiAgICBOXygiZG9uJ3QgdXBkYXRlIHRoZSBgYm9vdC1kZXZp
-Y2UnL2BCb290KicgTlZSQU0gdmFyaWFibGVzLiAiCiAgICAgICAiVGhpcyBvcHRpb24gaXMgb25s
-eSBhdmFpbGFibGUgb24gRUZJIGFuZCBJRUVFMTI3NSB0YXJnZXRzLiIpLCAyfSwKKyAgeyJhdXRv
-LW52cmFtIiwgT1BUSU9OX0FVVE9fTlZSQU0sIDAsIDAsCisgICBOXygib25seSB1cGRhdGUgTlZS
-QU0gdmFyaWFibGVzIGlmIHBvc3NpYmxlLiAiCisgICAgICAiVGhpcyBvcHRpb24gaXMgb25seSBh
-dmFpbGFibGUgb24gRUZJIGFuZCBJRUVFMTI3NSB0YXJnZXRzLiIpLCAyfSwKICAgeyJza2lwLWZz
-LXByb2JlIiwncycsMCwgICAgICAwLAogICAgTl8oImRvIG5vdCBwcm9iZSBmb3IgZmlsZXN5c3Rl
-bXMgaW4gREVWSUNFIiksIDB9LAogICB7Im5vLWJvb3RzZWN0b3IiLCBPUFRJT05fTk9fQk9PVFNF
-Q1RPUiwgMCwgMCwKQEAgLTE3NTUsNyArMTc2NCw3IEBAIG1haW4gKGludCBhcmdjLCBjaGFyICph
-cmd2W10pCiAJCT8gaW5zX2Rldi0+ZGlzay0+cGFydGl0aW9uLT5udW1iZXIgKyAxIDogMDsKIAkg
-ICAgICBkZXYgPSBncnViX3V0aWxfZ2V0X29zX2Rpc2sgKGluc3RhbGxfZGV2aWNlKTsKIAkgICAg
-ICBncnViX2luc3RhbGxfcmVnaXN0ZXJfaWVlZTEyNzUgKDAsIGRldiwgcGFydG5vLAotCQkJCQkg
-ICAgICAiXFxcXEJvb3RYIik7CisJCQkJCSAgICAgICJcXFxcQm9vdFgiLCBhdXRvX252cmFtKTsK
-IAkgICAgfQogCSAgZ3J1Yl9kZXZpY2VfY2xvc2UgKGluc19kZXYpOwogICAJICBmcmVlIChncnVi
-X2VsZik7CkBAIC0xNzg3LDcgKzE3OTYsNyBAQCBtYWluIChpbnQgYXJnYywgY2hhciAqYXJndltd
-KQogCSAgZ3J1Yl9kZXZpY2VfY2xvc2UgKGluc19kZXYpOwogCSAgaWYgKHVwZGF0ZV9udnJhbSkK
-IAkgICAgZ3J1Yl9pbnN0YWxsX3JlZ2lzdGVyX2llZWUxMjc1ICgxLCBncnViX3V0aWxfZ2V0X29z
-X2Rpc2sgKGluc3RhbGxfZGV2aWNlKSwKLQkJCQkJICAgIDAsIE5VTEwpOworCQkJCQkgICAgMCwg
-TlVMTCwgYXV0b19udnJhbSk7CiAJICBicmVhazsKICAgICAgIH0KICAgICAgIC8qIGZhbGx0aHJv
-dWdoLiAgKi8KQEAgLTE4MDIsNyArMTgxMSw3IEBAIG1haW4gKGludCBhcmdjLCBjaGFyICphcmd2
-W10pCiAJICAgID8gZ3J1Yl9kZXYtPmRpc2stPnBhcnRpdGlvbi0+bnVtYmVyICsgMSA6IDA7CiAJ
-ICBkZXYgPSBncnViX3V0aWxfZ2V0X29zX2Rpc2sgKGdydWJfZGV2aWNlc1swXSk7CiAJICBncnVi
-X2luc3RhbGxfcmVnaXN0ZXJfaWVlZTEyNzUgKDAsIGRldiwKLQkJCQkJICBwYXJ0bm8sIHJlbHBh
-dGgpOworCQkJCQkgIHBhcnRubywgcmVscGF0aCwgYXV0b19udnJhbSk7CiAJfQogICAgICAgYnJl
-YWs7CiAgICAgY2FzZSBHUlVCX0lOU1RBTExfUExBVEZPUk1fTUlQU19BUkM6CkBAIC0xODUxLDcg
-KzE4NjAsNyBAQCBtYWluIChpbnQgYXJnYywgY2hhciAqYXJndltdKQogCSAgICAgIGludCByZXQ7
-CiAJICAgICAgcmV0ID0gZ3J1Yl9pbnN0YWxsX3JlZ2lzdGVyX2VmaSAoZWZpZGlyX2dydWJfZGV2
-LAogCQkJCQkgICAgICAgIlxcU3lzdGVtXFxMaWJyYXJ5XFxDb3JlU2VydmljZXMiLAotCQkJCQkg
-ICAgICAgZWZpX2Rpc3RyaWJ1dG9yKTsKKwkJCQkJICAgICAgIGVmaV9kaXN0cmlidXRvciwgYXV0
-b19udnJhbSk7CiAJICAgICAgaWYgKHJldCkKIAkgICAgICAgIGdydWJfdXRpbF9lcnJvciAoXygi
-ZWZpYm9vdG1nciBmYWlsZWQgdG8gcmVnaXN0ZXIgdGhlIGJvb3QgZW50cnk6ICVzIiksCiAJCQkJ
-IHN0cmVycm9yIChyZXQpKTsKQEAgLTE4OTMsNyArMTkwMiw3IEBAIG1haW4gKGludCBhcmdjLCBj
-aGFyICphcmd2W10pCiAJCQkgIChwYXJ0ID8gIiwiOiAiIiksIChwYXJ0ID8gOiAiIikpOwogCSAg
-Z3J1Yl9mcmVlIChwYXJ0KTsKIAkgIHJldCA9IGdydWJfaW5zdGFsbF9yZWdpc3Rlcl9lZmkgKGVm
-aWRpcl9ncnViX2RldiwKLQkJCQkJICAgZWZpZmlsZV9wYXRoLCBlZmlfZGlzdHJpYnV0b3IpOwor
-CQkJCQkgICBlZmlmaWxlX3BhdGgsIGVmaV9kaXN0cmlidXRvciwgYXV0b19udnJhbSk7CiAJICBp
-ZiAocmV0KQogCSAgICBncnViX3V0aWxfZXJyb3IgKF8oImVmaWJvb3RtZ3IgZmFpbGVkIHRvIHJl
-Z2lzdGVyIHRoZSBib290IGVudHJ5OiAlcyIpLAogCQkJICAgICBzdHJlcnJvciAocmV0KSk7Cg==
---001a113cae764b338b0569a9d3f1--
+diff --git a/util/grub-install-common.c b/util/grub-install-common.c
+index 9e3e358c9..746d5be6b 100644
+--- a/util/grub-install-common.c
++++ b/util/grub-install-common.c
+@@ -592,6 +592,7 @@ copy_all (const char *srcd,
+   grub_util_fd_closedir (d);
+ }
+ 
++#if !(defined (GRUB_UTIL) && defined(ENABLE_NLS) && ENABLE_NLS)
+ static const char *
+ get_localedir (void)
+ {
+@@ -646,6 +647,61 @@ copy_locales (const char *dstd)
+     }
+   grub_util_fd_closedir (d);
+ }
++#endif
++
++static void
++grub_install_copy_nls(const char *src __attribute__ ((unused)),
++                      const char *dst __attribute__ ((unused)))
++{
++#if !(defined (GRUB_UTIL) && defined(ENABLE_NLS) && ENABLE_NLS)
++  char *dst_locale;
++
++  dst_locale = grub_util_path_concat (2, dst, "locale");
++  grub_install_mkdir_p (dst_locale);
++  clean_grub_dir (dst_locale);
++
++  if (install_locales.is_default)
++    {
++      char *srcd = grub_util_path_concat (2, src, "po");
++      copy_by_ext (srcd, dst_locale, ".mo", 0);
++      copy_locales (dst_locale);
++      free (srcd);
++    }
++  else
++    {
++      size_t i;
++      const char *locale_dir = get_localedir ();
++
++      for (i = 0; i < install_locales.n_entries; i++)
++      {
++        char *srcf = grub_util_path_concat_ext (3, src, "po",
++                                                install_locales.entries[i],
++                                                ".mo");
++        char *dstf = grub_util_path_concat_ext (2, dst_locale,
++                                                install_locales.entries[i],
++                                                ".mo");
++        if (grub_install_compress_file (srcf, dstf, 0))
++          {
++            free (srcf);
++            free (dstf);
++            continue;
++          }
++        free (srcf);
++        srcf = grub_util_path_concat_ext (4, locale_dir,
++                                          install_locales.entries[i],
++                                          "LC_MESSAGES", PACKAGE, ".mo");
++        if (grub_install_compress_file (srcf, dstf, 0) == 0)
++          {
++            grub_util_error (_("cannot find locale `%s'"),
++                             install_locales.entries[i]);
++          }
++        free (srcf);
++        free (dstf);
++      }
++    }
++  free (dst_locale);
++#endif
++}
+ 
+ static struct
+ {
+@@ -731,7 +787,7 @@ grub_install_copy_files (const char *src,
+ 			 const char *dst,
+ 			 enum grub_install_plat platid)
+ {
+-  char *dst_platform, *dst_locale, *dst_fonts;
++  char *dst_platform, *dst_fonts;
+   const char *pkgdatadir = grub_util_get_pkgdatadir ();
+   char *themes_dir;
+ 
+@@ -742,13 +798,12 @@ grub_install_copy_files (const char *src,
+     dst_platform = grub_util_path_concat (2, dst, platform);
+     free (platform);
+   }
+-  dst_locale = grub_util_path_concat (2, dst, "locale");
+   dst_fonts = grub_util_path_concat (2, dst, "fonts");
+   grub_install_mkdir_p (dst_platform);
+-  grub_install_mkdir_p (dst_locale);
+   clean_grub_dir (dst);
+   clean_grub_dir (dst_platform);
+-  clean_grub_dir (dst_locale);
++
++  grub_install_copy_nls(src, dst);
+ 
+   if (install_modules.is_default)
+     copy_by_ext (src, dst_platform, ".mod", 1);
+@@ -797,50 +852,6 @@ grub_install_copy_files (const char *src,
+       free (dstf);
+     }
+ 
+-  if (install_locales.is_default)
+-    {
+-      char *srcd = grub_util_path_concat (2, src, "po");
+-      copy_by_ext (srcd, dst_locale, ".mo", 0);
+-      copy_locales (dst_locale);
+-      free (srcd);
+-    }
+-  else
+-    {
+-      const char *locale_dir = get_localedir ();
+-
+-      for (i = 0; i < install_locales.n_entries; i++)
+-	{
+-	  char *srcf = grub_util_path_concat_ext (3, src,
+-						"po",
+-						install_locales.entries[i],
+-						".mo");
+-	  char *dstf = grub_util_path_concat_ext (2, dst_locale,
+-						install_locales.entries[i],
+-						".mo");
+-	  if (grub_install_compress_file (srcf, dstf, 0))
+-	    {
+-	      free (srcf);
+-	      free (dstf);
+-	      continue;
+-	    }
+-	  free (srcf);
+-	  srcf = grub_util_path_concat_ext (4,
+-						 locale_dir,
+-						 install_locales.entries[i],
+-						 "LC_MESSAGES",
+-						 PACKAGE,
+-						 ".mo");
+-	  if (grub_install_compress_file (srcf, dstf, 0))
+-	    {
+-	      free (srcf);
+-	      free (dstf);
+-	      continue;
+-	    }
+-	  grub_util_error (_("cannot find locale `%s'"),
+-			   install_locales.entries[i]);
+-	}
+-    }
+-
+   if (install_themes.is_default)
+     {
+       install_themes.is_default = 0;
+@@ -903,7 +914,6 @@ grub_install_copy_files (const char *src,
+     }
+ 
+   free (dst_platform);
+-  free (dst_locale);
+   free (dst_fonts);
+ }
+ 
 
