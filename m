@@ -1,66 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1f8Wjg-0003by-Cn
-	for mharc-grub-devel@gnu.org; Tue, 17 Apr 2018 15:57:52 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57807)
+	id 1f8hBo-0005VO-22
+	for mharc-grub-devel@gnu.org; Wed, 18 Apr 2018 03:07:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59230)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1f8Wjd-0003aC-VU
-	for Grub-devel@gnu.org; Tue, 17 Apr 2018 15:57:51 -0400
+	(envelope-from <mchang@suse.com>) id 1f8hBm-0005Uq-0K
+	for grub-devel@gnu.org; Wed, 18 Apr 2018 03:07:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1f8WjZ-0003si-29
-	for Grub-devel@gnu.org; Tue, 17 Apr 2018 15:57:50 -0400
-Received: from mail-wr0-x231.google.com ([2a00:1450:400c:c0c::231]:44293)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1f8WjY-0003m6-Ou
-	for Grub-devel@gnu.org; Tue, 17 Apr 2018 15:57:44 -0400
-Received: by mail-wr0-x231.google.com with SMTP id o15so7753583wro.11
-	for <Grub-devel@gnu.org>; Tue, 17 Apr 2018 12:57:44 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=to:reply-to:from:subject:cc:message-id:date:user-agent:mime-version
-	:content-language:content-transfer-encoding;
-	bh=k1/wvcirrp9IE1S3M/ld79JrxkLBEiBsHgtaILHLAuw=;
-	b=iT193jib61xaOJKL4sQhqbWXcXIN1pEDGr4aPanqUq+yN8ZXVJLYQhAAPyDrBPHsXX
-	M6FWTEp2PszDPceilvpckZf1JFYSDLcLoOkA3CGjK/NxOQlSHPe2Q+DROMi7JN/wK9OG
-	V1yikCfrO9yQ084Qrg55H+9tRdkqWqu/rMRjxPAw1+LuYnTNyZja938Fghhk3hPhBWym
-	dPyuNxVgmq27+9i0zx0qOcs1c91x/Sawliwv6QRZbh7u3F6M33pz4YR/jKbCjUT1BTjP
-	j+mzZ/SXjiwXUkDQC7s1tm/3ZTaS8faPlwlrB+s/9i6K0iSCI8YY+VKzrfBktlGjTVM7
-	Iv4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:to:reply-to:from:subject:cc:message-id:date
-	:user-agent:mime-version:content-language:content-transfer-encoding;
-	bh=k1/wvcirrp9IE1S3M/ld79JrxkLBEiBsHgtaILHLAuw=;
-	b=Mq3pPDBJqLFVqVHrxVwCm3DLU2a1pQT2fWJW6xtqnm9hU4peIHXkxzd98bR2WimRkG
-	kpCIX98tT07yrUDEmEN3PEP4aNWsd20kiBX1dN6MwdQd7W93bqpEAohsGLTz207I5TyR
-	qG23CQ15Yxm8yrR2eQbBrVuKfj6gnU9ESuprG6/bdJSMEZLKP1VhNlbtljVCoGxdgsdV
-	SCur+qUBkxmNDyWvSR4s0o0p4xrURB0CM21cycNZLBJwQfMPlwbfbXc0PffGdI/qKnJc
-	ePYxveKaODzCw3DheT9Toxy27e4vOfIwiEQWahLLlGdMk2N1w5Dtf8G7/WFPYY1Jen7Q
-	FVIg==
-X-Gm-Message-State: ALQs6tB9QOz0tpLtRBoSGuztwW+jVwkr2lB7f2KhNm39PcwjTxDdDU5N
-	9NH7I/evwhjueI1dM4CKV9f3Ug==
-X-Google-Smtp-Source: AIpwx4/tJwgkKlUFnfvkycug8TAvKOTkV9376/clJkTcs8tcHSsDXlGz5I1HSAz4XUp6YHwHz0BIDw==
-X-Received: by 10.223.152.83 with SMTP id v77mr2580141wrb.225.1523995063158;
-	Tue, 17 Apr 2018 12:57:43 -0700 (PDT)
-Received: from venice.bhome (94-38-4-71.adsl-ull.clienti.tiscali.it.
-	[94.38.4.71]) by smtp.googlemail.com with ESMTPSA id
-	y51sm13737278wrc.38.2018.04.17.12.57.42
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 17 Apr 2018 12:57:42 -0700 (PDT)
-To: Grub-devel@gnu.org
-Reply-To: kreijack@inwind.it
-From: Goffredo Baroncelli <kreijack@gmail.com>
-Subject: [RFC] Add support for BTRFS raid5/6 to GRUB
-Cc: linux-btrfs <linux-btrfs@vger.kernel.org>
-Message-ID: <2708f56e-1dac-481e-af8a-d81066df8b42@gmail.com>
-Date: Tue, 17 Apr 2018 21:57:40 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.7.0
+	(envelope-from <mchang@suse.com>) id 1f8hBi-000542-RJ
+	for grub-devel@gnu.org; Wed, 18 Apr 2018 03:07:33 -0400
+Received: from victor.provo.novell.com ([137.65.250.26]:59273
+	helo=prv3-mh.provo.novell.com)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1f8hBi-00052L-Hi
+	for grub-devel@gnu.org; Wed, 18 Apr 2018 03:07:30 -0400
+Received: from mazu (prv-ext-foundry1int.gns.novell.com [137.65.251.240])
+	by prv3-mh.provo.novell.com with ESMTP (TLS encrypted);
+	Wed, 18 Apr 2018 01:07:19 -0600
+Date: Wed, 18 Apr 2018 15:07:15 +0800
+From: Michael Chang <mchang@suse.com>
+To: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
+Cc: phcoder@gmail.com
+Subject: Re: [PATCH] pass kernel command line as verbatim
+Message-ID: <20180418070715.xrkhl5v3fgnaxgyk@mazu>
+Mail-Followup-To: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
+	phcoder@gmail.com
+References: <20180411085854.vjhgkax6ue7ecius@mazu>
+	<20180411091703.z3eypksfbwvdtsrj@mazu>
+	<20180417163706.GC21283@router-fw-old.local.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c0c::231
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20180417163706.GC21283@router-fw-old.local.net-space.pl>
+User-Agent: NeoMutt/20170421 (1.8.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 137.65.250.26
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,81 +45,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Apr 2018 19:57:51 -0000
+X-List-Received-Date: Wed, 18 Apr 2018 07:07:35 -0000
 
-Hi All,
+On Tue, Apr 17, 2018 at 06:37:06PM +0200, Daniel Kiper wrote:
+> On Wed, Apr 11, 2018 at 05:17:03PM +0800, Michael Chang wrote:
+> > And this bug report seems relevant ..
+> >
+> > https://savannah.gnu.org/bugs/?49937
+> >
+> > On Wed, Apr 11, 2018 at 04:58:54PM +0800, Michael Chang wrote:
+> > > The command line has been processed by grub shell, then the result is expected
+> > > to be passed to kernel command line as verbatim according to the grub manual
+> > > [1][2].
+> > >
+> > > This patch removes extra escape character added as it helps nothing but only
+> > > creates trouble as you want them to be literal. Besides the surrounding
+> > > double-quotes added is kept as it used to protect space.
+> 
+> CC-ing Vladmir.
+> 
+> Hmmm... Have you tested this patch on all platforms supported by GRUB2?
 
-Below you can find a patch to add support for accessing files from grub in a RAID5/6 btrfs filesystem. This is a RFC because it is missing the support for recovery (i.e. if some devices are missed). In the next days (weeks ?) I will extend this patch to support also this case.
+AFAICS, it affects boot protocols of which grub supports in commands like
+linux, multiboot, xen_hypervisor and so on. Non of them will intepret escape
+sequence and are pretty straightforward in composition -- In general, use space
+to delimit options and quote the options by double quotes once they contain any
+space.
 
-Comments are welcome.
+> I understand that current behavior is not accepted on some but I have
+> a feeling that somebody make it work in that way due to some reason.
+> Sadly I cannot find anything about that in git log. So, I have to think
+> how to cope with that. Or...
 
-BR
-G.Baroncelli
+As a side note, we had a down stream bug report that udev generates symlink
+names containing '\' character, and with the current grub command processing
+it's never possible to use those symlinks as kernel command line option, as the
+character is either stripped or doubled.
 
+Thanks,
+Michael
 
----
-
-commit 8c80a1b7c913faf50f95c5c76b4666ed17685666
-Author: Goffredo Baroncelli <kreijack@inwind.it>
-Date:   Tue Apr 17 21:40:31 2018 +0200
-
-    Add initial support for btrfs raid5/6 chunk
-
-diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index be195448d..4c5632acb 100644
---- a/grub-core/fs/btrfs.c
-+++ b/grub-core/fs/btrfs.c
-@@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
- #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
- #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
- #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
-+#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
-+#define GRUB_BTRFS_CHUNK_TYPE_RAID6        0x100
-   grub_uint8_t dummy2[0xc];
-   grub_uint16_t nstripes;
-   grub_uint16_t nsubstripes;
-@@ -764,6 +766,39 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 	      stripe_offset = low + chunk_stripe_length
- 		* high;
- 	      csize = chunk_stripe_length - low;
-+	      break;
-+	    }
-+	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
-+	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
-+	    {
-+	      grub_uint64_t nparities;
-+	      grub_uint64_t parity_pos;
-+	      grub_uint64_t stripe_nr, high;
-+	      grub_uint64_t low;
-+
-+	      redundancy = 1;	/* no redundancy for now */
-+
-+	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
-+		{
-+		  grub_dprintf ("btrfs", "RAID5\n");
-+		  nparities = 1;
-+		}
-+	      else
-+		{
-+		  grub_dprintf ("btrfs", "RAID6\n");
-+		  nparities = 2;
-+		}
-+
-+	      stripe_nr = grub_divmod64 (off, chunk_stripe_length, &low);
-+
-+	      high = grub_divmod64 (stripe_nr, nstripes - nparities, &stripen);
-+	      grub_divmod64 (high+nstripes-nparities, nstripes, &parity_pos);
-+	      grub_divmod64 (parity_pos+nparities+stripen, nstripes, &stripen);
-+
-+	      stripe_offset = low + chunk_stripe_length * high;
-+	      csize = chunk_stripe_length - low;
-+
- 	      break;
- 	    }
- 	  default:
-
-
--- 
-gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
-Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
+> 
+> Vladmir, do you know why command line is processed in that way?
+> 
+> Daniel
 
