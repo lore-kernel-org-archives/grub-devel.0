@@ -1,32 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fAZzh-00028K-Px
-	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2018 07:50:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59934)
+	id 1fAaB7-0005tZ-HB
+	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2018 08:02:43 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38616)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fAZzf-00027i-8j
-	for grub-devel@gnu.org; Mon, 23 Apr 2018 07:50:52 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fAaAz-0005rw-VP
+	for grub-devel@gnu.org; Mon, 23 Apr 2018 08:02:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fAZzc-0005Qh-1V
-	for grub-devel@gnu.org; Mon, 23 Apr 2018 07:50:51 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:35551)
+	(envelope-from <dkiper@net-space.pl>) id 1fAaAu-00079X-3J
+	for grub-devel@gnu.org; Mon, 23 Apr 2018 08:02:33 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:35575)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fAZzb-0005Nb-LP
-	for grub-devel@gnu.org; Mon, 23 Apr 2018 07:50:47 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fAaAt-00078X-Or
+	for grub-devel@gnu.org; Mon, 23 Apr 2018 08:02:28 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1837282AbeDWLun (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 23 Apr 2018 13:50:43 +0200
-Date: Mon, 23 Apr 2018 13:50:43 +0200
+	id S1837273AbeDWMCW (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 23 Apr 2018 14:02:22 +0200
+Date: Mon, 23 Apr 2018 14:02:22 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: kreijack@gmail.com
-Cc: grub-devel@gnu.org, linux-btrfs@vger.kernel.org
-Subject: Re: [RFC] Add support for BTRFS raid5/6 to GRUB
-Message-ID: <20180423115043.GA4061@router-fw-old.local.net-space.pl>
-References: <2708f56e-1dac-481e-af8a-d81066df8b42@gmail.com>
+To: lukasz.zemczak@canonical.com
+Cc: dkiper@net-space.pl, grub-devel@gnu.org
+Subject: Re: [PATCH RFC] Proposition of a --auto-nvram option for grub-install
+Message-ID: <20180423120222.GB4061@router-fw-old.local.net-space.pl>
+References: <CADH+4gbHbQRCzM2UCqU54eHPfDJfjiuhk6Ah+F_ZczyDiCEU8A@mail.gmail.com>
+	<20180417182345.GG21283@router-fw-old.local.net-space.pl>
+	<CADH+4gbWnhZs1R4COeKEhnqwb1mhSk1xktO5XqdJ8rx9LQjrLQ@mail.gmail.com>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <2708f56e-1dac-481e-af8a-d81066df8b42@gmail.com>
+In-Reply-To: <CADH+4gbWnhZs1R4COeKEhnqwb1mhSk1xktO5XqdJ8rx9LQjrLQ@mail.gmail.com>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -42,81 +44,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Apr 2018 11:50:52 -0000
+X-List-Received-Date: Mon, 23 Apr 2018 12:02:39 -0000
 
-On Tue, Apr 17, 2018 at 09:57:40PM +0200, Goffredo Baroncelli wrote:
-> Hi All,
->
-> Below you can find a patch to add support for accessing files from
-> grub in a RAID5/6 btrfs filesystem. This is a RFC because it is
-> missing the support for recovery (i.e. if some devices are missed). In
-> the next days (weeks ?) I will extend this patch to support also this
-> case.
->
-> Comments are welcome.
+Hey Lukasz,
 
-More or less LGTM. Just a nitpick below... I am happy to take full blown
-patch into GRUB if it is ready.
+On Thu, Apr 19, 2018 at 11:29:28AM +0200, Lukasz Zemczak wrote:
+> Hey Daniel!
+>
+> Thank you for your feedback! I can drop the warning message, sure, I
+> added it only for verbosity anyway so there's no real reason for
+> keeping it around.
 
-> BR
-> G.Baroncelli
->
->
-> ---
->
-> commit 8c80a1b7c913faf50f95c5c76b4666ed17685666
-> Author: Goffredo Baroncelli <kreijack@inwind.it>
-> Date:   Tue Apr 17 21:40:31 2018 +0200
->
->     Add initial support for btrfs raid5/6 chunk
->
-> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> index be195448d..4c5632acb 100644
-> --- a/grub-core/fs/btrfs.c
-> +++ b/grub-core/fs/btrfs.c
-> @@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
->  #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
->  #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
->  #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
-> +#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
-> +#define GRUB_BTRFS_CHUNK_TYPE_RAID6        0x100
->    grub_uint8_t dummy2[0xc];
->    grub_uint16_t nstripes;
->    grub_uint16_t nsubstripes;
-> @@ -764,6 +766,39 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
->  	      stripe_offset = low + chunk_stripe_length
->  		* high;
->  	      csize = chunk_stripe_length - low;
-> +	      break;
-> +	    }
-> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
-> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
-> +	    {
-> +	      grub_uint64_t nparities;
-> +	      grub_uint64_t parity_pos;
-> +	      grub_uint64_t stripe_nr, high;
-> +	      grub_uint64_t low;
-> +
-> +	      redundancy = 1;	/* no redundancy for now */
-> +
-> +	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
-> +		{
-> +		  grub_dprintf ("btrfs", "RAID5\n");
-> +		  nparities = 1;
-> +		}
-> +	      else
-> +		{
-> +		  grub_dprintf ("btrfs", "RAID6\n");
-> +		  nparities = 2;
-> +		}
-> +
-> +	      stripe_nr = grub_divmod64 (off, chunk_stripe_length, &low);
-> +
-> +	      high = grub_divmod64 (stripe_nr, nstripes - nparities, &stripen);
-> +	      grub_divmod64 (high+nstripes-nparities, nstripes, &parity_pos);
-> +	      grub_divmod64 (parity_pos+nparities+stripen, nstripes, &stripen);
+Thanks!
 
-Missing spaces around "+" and "-".
+> As for your second comment: generally this is what I want to achieve
+> by checking the return value of the efibootmgr command. Whenever
+> efibootmgr exits with an error code of 2 this basically means "EFI
+> variables are not supported on this system." - i.e. that the system
+> we're running on has no NVRAM (at least in efibootmgr's mind). In all
+> other cases, if there is any other error returned by efiboomgr, fail
+> the grub_install_register_efi() as we did before. Therefore if
+> something fails on a platform with NVRAM, we fail hard as previously.
+
+What will happen if efibootmgr is not installed? I think that grub-install
+should do nothing silently if --auto-nvram is passed. And should not you
+check if /sys/firmware/efi exits instead of blindly trying efibootmgr?
+Additionally, please do not forget to update docs: man, grub.texi, --help
+for grub-install, etc.
 
 Daniel
 
