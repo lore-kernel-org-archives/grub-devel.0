@@ -1,36 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fAbyI-00069S-79
-	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2018 09:57:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53377)
+	id 1fAgS1-0001nc-5z
+	for mharc-grub-devel@gnu.org; Mon, 23 Apr 2018 14:44:33 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50518)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fAbyF-00067h-HU
-	for grub-devel@gnu.org; Mon, 23 Apr 2018 09:57:32 -0400
+	(envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fAgRy-0001nW-VV
+	for grub-devel@gnu.org; Mon, 23 Apr 2018 14:44:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fAbyA-0007OY-NH
-	for grub-devel@gnu.org; Mon, 23 Apr 2018 09:57:31 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:35738)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fAbyA-0007Mx-By
-	for grub-devel@gnu.org; Mon, 23 Apr 2018 09:57:26 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1837315AbeDWN5W (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 23 Apr 2018 15:57:22 +0200
-Date: Mon, 23 Apr 2018 15:57:22 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: mchang@suse.com, Daniel Kiper <dkiper@net-space.pl>
+	(envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fAgRu-0001g9-8u
+	for grub-devel@gnu.org; Mon, 23 Apr 2018 14:44:31 -0400
+Received: from genode.genode-labs.com ([94.130.141.228]:32878)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fAgRt-0001fd-UH
+	for grub-devel@gnu.org; Mon, 23 Apr 2018 14:44:26 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=genode-labs.com; s=2018-03; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:MIME-Version:Date:Message-ID:From:References:Cc:To:Subject:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=ubq0o51VqMmACuAz9Ikfjvnx0PagpqZlkLyw9SuQ544=;
+	b=TSvQf13ujGsxzmGYe5cGpQXxb3
+	EoTYqdH8+abJ+kltwvAopm4OBZxVU1WEzQQmtUAwCBH/buz3fs0qbPZb1J9aF+WbxaSgvIX+Y7afm
+	r5GnZbYDvEX8ZYhAHW6DkgxcB/r0fxgPID/UjmofaO64WoxbDBxK40RaH9/idz+vc7s69tSUbU3/x
+	SLDFEpjWIzyURSQHo5VHXYfcqavUprrdbiBrb55HGtyozxyfnGpBmYC1PmQF/k2NaKrzTbTLUoDpz
+	jkulQSRV5GgpJNFVD2k1CeafTpzCqqeeV2F7iuRiMG4TEOV2wb9Qqvx6rqMqBg5m+iwoGnnPnw8nx
+	nWWTaccg==;
+Received: by genode.genode-labs.com (Exim 4.89) with esmtpsa
+	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+	(envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fAgAi-0002ut-RW ; Mon, 23 Apr 2018 20:26:41 +0200
+Subject: Re: Multiboot ELF segment handling patch
+To: Daniel Kiper <dkiper@net-space.pl>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] bufio: round up block size to power of 2
-Message-ID: <20180423135722.GC4061@router-fw-old.local.net-space.pl>
-References: <20180420072130.qm3lyhwwtc46znph@mazu>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180420072130.qm3lyhwwtc46znph@mazu>
-User-Agent: Mutt/1.3.28i
+References: <bff37177-f1b5-d1b2-aef4-622634d9d7fc@genode-labs.com>
+	<20180406122809.GA22814@router-fw-old.local.net-space.pl>
+	<a2b0cff0-df48-20cc-7349-16e579f798b8@genode-labs.com>
+	<20180417194011.GI21283@router-fw-old.local.net-space.pl>
+From: Alexander Boettcher <alexander.boettcher@genode-labs.com>
+Message-ID: <ab777b5a-3c79-b08b-0b6b-a3692183ff2b@genode-labs.com>
+Date: Mon, 23 Apr 2018 20:26:34 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.7.0
+MIME-Version: 1.0
+In-Reply-To: <20180417194011.GI21283@router-fw-old.local.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-Spam_score: 0.0
+X-Spam_score_int: 0
+X-Spam_bar: /
+X-Spam_report: NO_RELAYS=-0.001,URIBL_BLOCKED=0.001
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 185.15.1.105
+X-Received-From: 94.130.141.228
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -42,39 +67,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Apr 2018 13:57:32 -0000
+X-List-Received-Date: Mon, 23 Apr 2018 18:44:32 -0000
 
-On Fri, Apr 20, 2018 at 03:21:30PM +0800, Michael Chang wrote:
-> Rounding up the bufio->block_size to meet power of 2 to facilitate next_buf
-> calcuation in grub_bufio_read.
->
-> Signed-off-by: Michael Chang <mchang@suse.com>
-> ---
->  grub-core/io/bufio.c | 8 ++++++++
->  1 file changed, 8 insertions(+)
->
-> diff --git a/grub-core/io/bufio.c b/grub-core/io/bufio.c
-> index 22438277d..4d66b65a3 100644
-> --- a/grub-core/io/bufio.c
-> +++ b/grub-core/io/bufio.c
-> @@ -61,6 +61,14 @@ grub_bufio_open (grub_file_t io, int size)
->      size = ((io->size > GRUB_BUFIO_MAX_SIZE) ? GRUB_BUFIO_MAX_SIZE :
->              io->size);
->
-> +  /* round up size to power of 2 */
+Hello,
 
-May I ask you to say why here?
+On 17.04.2018 21:40, Daniel Kiper wrote
+>> The overriden memory may contain device memory (vga text mode e.g.), which
+>> leads to strange boot behaviour.
+> 
+> Have you been able to take a look at memory allocator/relocator code why
+> this happened?
 
-> +  if (size & (size - 1))
-> +    {
-> +      int round_up;
-> +      for (round_up = 1; round_up < size; round_up <<= 1);
-> +      size = round_up;
-> +    }
+for me it looks like, that either already
+grub_relocator_alloc_chunk_addr or at latest
+grub_relocator_prepare_relocs should bail out with an error, if the
+memory range of the VGA memory (0xa0000 ++) is covered.
 
-Please use this (stolen from linux/drivers/md/raid5.c):
-  while (size & (size - 1))
-    size = (size | (size - 1)) + 1;
+What I don't know, respectively didn't found in the code, how and where
+this information about this VGA text memory area is excluded/reserved
+from the allocator/reallocator. Maybe you can give me a hint ?
 
-Daniel
+Cheers,
+
+-- 
+Alexander Boettcher
+Genode Labs
+
+http://www.genode-labs.com - http://www.genode.org
+
+Genode Labs GmbH - Amtsgericht Dresden - HRB 28424 - Sitz Dresden
+Geschäftsführer: Dr.-Ing. Norman Feske, Christian Helmuth
 
