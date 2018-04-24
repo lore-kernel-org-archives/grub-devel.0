@@ -1,36 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fAxVI-0004vx-9r
-	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2018 08:57:04 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33278)
+	id 1fB3NZ-0001rK-0q
+	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:29 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54040)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fAxVE-0004tJ-To
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 08:57:02 -0400
+	(envelope-from <kreijack@gmail.com>) id 1fB3NW-0001qs-N1
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fAxVB-0004FJ-Q7
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 08:57:01 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:37851)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fAxVB-00042r-Ev
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 08:56:57 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1837486AbeDXM4y (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 24 Apr 2018 14:56:54 +0200
-Date: Tue, 24 Apr 2018 14:56:54 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: ajeddelo@redhat.com, andrew.jeddeloh@redhat.com
-Cc: grub-devel@gnu.org, dkiper@net-space.pl
-Subject: Re: What is this grub_disk_read doing in the i386 linux loader?
-Message-ID: <20180424125654.GD13459@router-fw-old.local.net-space.pl>
-References: <CAK=WzwcneSkrgmOGG2LayQU2+B1dW+k=Gk_mdzXfgJKNuhOPRw@mail.gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAK=WzwcneSkrgmOGG2LayQU2+B1dW+k=Gk_mdzXfgJKNuhOPRw@mail.gmail.com>
-User-Agent: Mutt/1.3.28i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 185.15.1.105
+	(envelope-from <kreijack@gmail.com>) id 1fB3NV-0005pW-CI
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:26 -0400
+Received: from mail-wr0-x243.google.com ([2a00:1450:400c:c0c::243]:46106)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fB3NV-0005pG-5Z
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:25 -0400
+Received: by mail-wr0-x243.google.com with SMTP id d1-v6so50988059wrj.13
+	for <grub-devel@gnu.org>; Tue, 24 Apr 2018 12:13:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=ip0HphDGHUZGJ5rhapmreTmwFkolaACpHPth6cPa5NM=;
+	b=kUiWPbvbVmF4EkSlhS0iwjWXP3ZyIWmXCNFD8jqMNP9JkiDV/LrUv6WVHZd2wz5Dmg
+	1B4qwgmHAZt2GW2u7rUu26mJ2xhFxOA72VgGduoGv7fnCStNibS333AfW0SHnxw4gE2I
+	6TJSKogjPD11E1VhNZK2vt1mGs4YJlyg4rsWvsAqju/p99c05E9KmUYG21Z/7ObZLDKQ
+	DimKCcA/8Qt6Wkub9ZNi26CpjRGhy1zveLWJodc9PvWAy6cKgIO7Za07VCOjkMqA75OA
+	0kAlB5xUcsqMqYYo9u6YdrogDwlO0QGs6/El0r7YeqjBl+Gjx+wZKU6SIT29+HxHEDyW
+	TKnA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=ip0HphDGHUZGJ5rhapmreTmwFkolaACpHPth6cPa5NM=;
+	b=DRzlJnrhxXUCdRu4oervvAER9KIav9l6TkkAp/acVvBtilt9Iaaxl3lMg8t1TMHw93
+	pyTkWiLzta/8SaGLSWFoCN1myt9ffLj17f2n4fOx0cUkp6+jAxqdSzcVPsLPUNiHfMcs
+	QtSRnOft7CCj/Q+fJ95fXHxBuc5qiUexkDtmyCZyOzH2gINoS66fjKsBRbmiHv3vr7EA
+	txCx584FJKNMSx+/gcOCa6OnKiEkQsp8wCLZpPiEwhgwpPAR7X4Pe+/tjNQyuptDTCZY
+	A6Cv9YBCej3nNx2X/cdmriKUnZOTcDlr0amNjdgidT0iecbiwhXgaH3xT2d75YDgyPxh
+	XcrQ==
+X-Gm-Message-State: ALQs6tChkg/u+biDfUyJF2DkNLiUvJx5MaR9sZU9ERSAmQ1v1YvdIyUt
+	v/qI6onzC45TQkGRAY+655Jf2Q==
+X-Google-Smtp-Source: AIpwx49rC/Sa2AETqnUilp6RKrZ+MlspJmiVrTyZxx7OLmBszUBOR5B2Wsf+YAYPbvrQ1XnEDzHxeg==
+X-Received: by 2002:adf:ea4f:: with SMTP id
+	j15-v6mr18917073wrn.4.1524597203930; 
+	Tue, 24 Apr 2018 12:13:23 -0700 (PDT)
+Received: from venice.bhome (94-38-18-113.adsl-ull.clienti.tiscali.it.
+	[94.38.18.113]) by smtp.gmail.com with ESMTPSA id
+	w186sm11049733wmw.27.2018.04.24.12.13.21
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 24 Apr 2018 12:13:23 -0700 (PDT)
+From: Goffredo Baroncelli <kreijack@gmail.com>
+X-Google-Original-From: Goffredo Baroncelli <kreijack@inwind.it>
+To: grub-devel@gnu.org
+Cc: Goffredo Baroncelli <kreijack@inwind.it>
+Subject: [PATCH 1/7] Add support for reading a filesystem with a raid5 or
+	raid6 profile.
+Date: Tue, 24 Apr 2018 21:13:10 +0200
+Message-Id: <20180424191316.11031-2-kreijack@inwind.it>
+X-Mailer: git-send-email 2.17.0
+In-Reply-To: <20180424191316.11031-1-kreijack@inwind.it>
+References: <20180424191316.11031-1-kreijack@inwind.it>
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c0c::243
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -42,39 +70,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Apr 2018 12:57:02 -0000
+X-List-Received-Date: Tue, 24 Apr 2018 19:13:27 -0000
 
-On Thu, Apr 19, 2018 at 03:22:55PM -0700, Andrew Jeddeloh wrote:
-> While solving a bug in the coreos fork of grub I came across this disk
-> read in the i386 linux loader [1]. It looks like its reading whatever
-> is after the boot param header in the kernel file (defined by the
-> linux x86 boot protocol [2]) into the rest of the `linux_params`
-> struct. In practice this means overwriting part of the padding and the
-> e820 map. As far as I can tell, this is not necessary or a useful
-> thing to do. Am I missing something?
->
-> The bug we were hitting on our fork was miscalculating
-> (char*)&linux_params + sizeoh(lh) as &linux_params + sizeof(lh), which
-> (in addition to corrupting memory) means the contents wasn't being
-> written to (char*)&linux_params + sizeof(lh). However the machines
-> seem to boot just fine when the memory corruption didn't cause
-> problems. If I nop out the call to read that chunk into
-> (char*)linux_params + sizeof(lh) it also seems to boot fine.
->
-> Is this intended? If so what is it doing? It dates back to the
-> original i386 linux loader support [3], but I can't figure out why
-> this would be intended.
+Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+---
+ grub-core/fs/btrfs.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-This is intended. Look at [2], 32-bit BOOT PROTOCOL paragraph. However,
-at least since commit 2001169 math is wrong. I think that len should be
-calculated according to Linux boot protocol spec. The destination for
-read should be &linux_params.setup_sects.
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+index be195448d..b0032ea46 100644
+--- a/grub-core/fs/btrfs.c
++++ b/grub-core/fs/btrfs.c
+@@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
+ #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
+ #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
+ #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
++#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
++#define GRUB_BTRFS_CHUNK_TYPE_RAID6        0x100
+   grub_uint8_t dummy2[0xc];
+   grub_uint16_t nstripes;
+   grub_uint16_t nsubstripes;
+@@ -764,6 +766,36 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 	      stripe_offset = low + chunk_stripe_length
+ 		* high;
+ 	      csize = chunk_stripe_length - low;
++	      break;
++	    }
++	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
++	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
++	    {
++	      grub_uint64_t nparities;
++	      grub_uint64_t stripe_nr, high;
++	      grub_uint64_t low;
++
++	      redundancy = 1;	/* no redundancy for now */
++
++	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
++		{
++		  grub_dprintf ("btrfs", "RAID5\n");
++		  nparities = 1;
++		}
++	      else
++		{
++		  grub_dprintf ("btrfs", "RAID6\n");
++		  nparities = 2;
++		}
++
++	      stripe_nr = grub_divmod64 (off, chunk_stripe_length, &low);
++
++	      high = grub_divmod64 (stripe_nr, nstripes - nparities, &stripen);
++	      grub_divmod64 (high + stripen, nstripes, &stripen);
++
++	      stripe_offset = low + chunk_stripe_length * high;
++	      csize = chunk_stripe_length - low;
++
+ 	      break;
+ 	    }
+ 	  default:
+-- 
+2.17.0
 
-May I ask you to provide relevant patch for upstream?
-
-Daniel
-
-[1] http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/loader/i386/linux.c#n809
-[2] https://www.kernel.org/doc/Documentation/x86/boot.txt
-[3] http://git.savannah.gnu.org/cgit/grub.git/commit/grub-core/loader/i386/linux.c?id=8c411768822a75c8c15108872191a05e84befa6e
 
