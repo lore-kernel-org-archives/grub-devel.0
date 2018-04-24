@@ -1,37 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fAv3X-0007u1-Kq
-	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2018 06:20:15 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46269)
+	id 1fAvPh-0003tD-6c
+	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2018 06:43:09 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52461)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fAv3U-0007qq-82
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:20:13 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fAvPe-0003rl-TK
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:43:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fAv3R-0002Ms-3K
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:20:12 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:37311)
+	(envelope-from <dkiper@net-space.pl>) id 1fAvPa-0002IQ-1p
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:43:06 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:37351)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fAv3Q-0002Lg-NK
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:20:09 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fAvPZ-0002HN-Nh
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:43:01 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1837472AbeDXKUG (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 24 Apr 2018 12:20:06 +0200
-Date: Tue, 24 Apr 2018 12:20:06 +0200
+	id S1837475AbeDXKm5 (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 24 Apr 2018 12:42:57 +0200
+Date: Tue, 24 Apr 2018 12:42:57 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: paulepanter@users.sourceforge.net
-Cc: grub-devel@gnu.org, dkiper@net-space.pl
-Subject: Re: [PATCH v2] Makefile.am: Add `all_video` to `default_payload.elf`
-Message-ID: <20180424102006.GB13459@router-fw-old.local.net-space.pl>
-References: <1492251954.3639.117.camel@users.sourceforge.net>
-	<fc8e835b-b518-4d9c-711e-bc9a4a862722@gmail.com>
-	<1492371090.2561.114.camel@users.sourceforge.net>
-	<1492379105.2561.128.camel@users.sourceforge.net>
-	<1521620881.7171.736.camel@users.sourceforge.net>
-	<6015a3c54b12e48c50387beb335e4b5c06ed1df0.camel@users.sourceforge.net>
+To: alexander.boettcher@genode-labs.com
+Cc: dkiper@net-space.pl, grub-devel@gnu.org
+Subject: Re: Multiboot ELF segment handling patch
+Message-ID: <20180424104257.GC13459@router-fw-old.local.net-space.pl>
+References: <bff37177-f1b5-d1b2-aef4-622634d9d7fc@genode-labs.com>
+	<20180406122809.GA22814@router-fw-old.local.net-space.pl>
+	<a2b0cff0-df48-20cc-7349-16e579f798b8@genode-labs.com>
+	<20180417194011.GI21283@router-fw-old.local.net-space.pl>
+	<ab777b5a-3c79-b08b-0b6b-a3692183ff2b@genode-labs.com>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <6015a3c54b12e48c50387beb335e4b5c06ed1df0.camel@users.sourceforge.net>
+In-Reply-To: <ab777b5a-3c79-b08b-0b6b-a3692183ff2b@genode-labs.com>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -47,48 +46,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Apr 2018 10:20:13 -0000
+X-List-Received-Date: Tue, 24 Apr 2018 10:43:07 -0000
 
-On Mon, Apr 23, 2018 at 09:45:02PM +0200, Paul Menzel wrote:
-> Dear GRUB folks,
+On Mon, Apr 23, 2018 at 08:26:34PM +0200, Alexander Boettcher wrote:
+> Hello,
 >
+> On 17.04.2018 21:40, Daniel Kiper wrote
+> >> The overriden memory may contain device memory (vga text mode e.g.), which
+> >> leads to strange boot behaviour.
+> >
+> > Have you been able to take a look at memory allocator/relocator code why
+> > this happened?
 >
-> Am Mittwoch, den 21.03.2018, 09:28 +0100 schrieb Paul Menzel:
-> > From a199bc1f64e33aa942b23fe6d16670cc6002bb6c Mon Sep 17 00:00:00 2001
-> > From: Paul Menzel <paulepanter@users.sourceforge.net>
-> > Date: Sun, 16 Apr 2017 21:02:58 +0200
-> > Subject: [PATCH] Makefile.am: Add `all_video` to default_payload.elf
-> >
-> > The module `all_video` is used in `util/grub.d/00_header.in`, and
-> > included for grub-pc by default.
-> >
-> > To make it easier to load such a GRUB configuration from disk with a GRUB
-> > coreboot payload, add this module also to `default_payload.elf` by
-> > default. That avoids a missing module error by GRUB, forcing the user to
-> > hit enter during the start process.
-> > ---
-> > v2: Resend and fix typo in commit message.
-> >
-> >  Makefile.am | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/Makefile.am b/Makefile.am
-> > index 7795baeb6..80a787e57 100644
-> > --- a/Makefile.am
-> > +++ b/Makefile.am
-> > @@ -424,7 +424,7 @@ bootcheck: $(BOOTCHECKS)
-> >  if COND_i386_coreboot
-> >  default_payload.elf: grub-mkstandalone grub-mkimage FORCE
-> >  	test -f $@ && rm $@ || true
-> > -	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu $(shell cat grub-core/fs.lst) password_pbkdf2 $(EXTRA_PAYLOAD_MODULES)' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
-> > +	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu all_video $(shell cat grub-core/fs.lst) password_pbkdf2 $(EXTRA_PAYLOAD_MODULES)' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
-> >  endif
-> >
-> >  endif
->
-> Can you please commit this to the master branch?
+> for me it looks like, that either already
+> grub_relocator_alloc_chunk_addr or at latest
+> grub_relocator_prepare_relocs should bail out with an error, if the
+> memory range of the VGA memory (0xa0000 ++) is covered.
 
-LGTM. Could you rebase and repost it?
+Exactly!
+
+> What I don't know, respectively didn't found in the code, how and where
+> this information about this VGA text memory area is excluded/reserved
+> from the allocator/reallocator. Maybe you can give me a hint ?
+
+I have skimmed through the code and I think that you should take
+a look at grub-core/kern/i386/pc/init.c, grub-core/kern/mm.c and
+grub-core/lib/relocator.c. At first sight it looks that
+grub-core/kern/i386/pc/init.c:grub_machine_init() is the
+most interesting thing.
+
+I hope that helps. If you have further questions drop me a line.
+
+Thank you for taking a stab at this.
 
 Daniel
 
