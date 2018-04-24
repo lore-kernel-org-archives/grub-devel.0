@@ -1,59 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fB3NZ-0001rY-65
-	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:29 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54039)
+	id 1fB3Na-0001sl-Kg
+	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54059)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fB3NW-0001qr-Mg
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:27 -0400
+	(envelope-from <kreijack@gmail.com>) id 1fB3NY-0001r1-Gz
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fB3NS-0005oF-M7
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:26 -0400
-Received: from mail-wr0-x232.google.com ([2a00:1450:400c:c0c::232]:41700)
+	(envelope-from <kreijack@gmail.com>) id 1fB3NX-0005qV-IH
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:28 -0400
+Received: from mail-wr0-x243.google.com ([2a00:1450:400c:c0c::243]:39746)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fB3NS-0005nv-FT
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:22 -0400
-Received: by mail-wr0-x232.google.com with SMTP id g21-v6so23540851wrb.8
-	for <grub-devel@gnu.org>; Tue, 24 Apr 2018 12:13:22 -0700 (PDT)
+	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fB3NX-0005q8-Bc
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 15:13:27 -0400
+Received: by mail-wr0-x243.google.com with SMTP id q3-v6so41023085wrj.6
+	for <grub-devel@gnu.org>; Tue, 24 Apr 2018 12:13:27 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:subject:date:message-id;
-	bh=vpV8oc22TBKmmV9iqV8zlikei56F/nqG0yovCPR8tTs=;
-	b=ZaWLYEs4ps7lumHauU0YZLjJyVG0XpA6WLt/jZWnMVur6mn9DyHCyHYWqcmU5btlei
-	FhJNXNSk4o9SktuqyEyTzAgDZX2s77Fk3U+O8AkT/M0GIZeaEXgQ0MCqHwmjDA6pxMe4
-	7BMfabv1PMCX7lvy8g5/RqFihA8BMfzfIs6DwIOONS3JPbk9lALkNPdUErz+c1dQJAHQ
-	Ek6WmaDFUxiQ2i7nQhVp4r7N8CXsmKCTHUuBGmd343SGOakwME1Owi8lU805CQWMMDSJ
-	CpEf4tLGskv5fkfsfDIQ04Nglm2RXhDzgsYRd3D6Y3qZ5ysK7SEiFtGmM3f1DJZ0vMO0
-	MT+Q==
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=G2C09F6zPMSWzXAVi/fniU+etvaI6fRvNFSxMqvlFdU=;
+	b=eLWytZ/euV4gyCv2UN1chVoi16PdaZFsulbwzFCrqxgPugosuAUyV/N4s3XYcZ+Rlh
+	bQiMLIvD1KL8wS0bSQ1einIos5jwqkE5AIXPLTnwH/wp2cBCjv/iFowpwgruNdtvteCi
+	m4lSLMwCwaRSdyhZugj9hCB5mG3AOagZzMv/PF3Xt1s9qsWSwZNMhXvYqL6VDX8ypTQO
+	fvDKxE70KopWJW0oo9SGjXAj9//lRMuOwBKzpKUJ5OaA9pc7dpqHTnGESG90sPVLc66Z
+	eHl6zHsKSdGhu2tqCZvIwaOkIeg9gSJCmAidBWkmPBJCl1AZSxbBH2OVInpROqKwGTuG
+	dlDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:subject:date:message-id;
-	bh=vpV8oc22TBKmmV9iqV8zlikei56F/nqG0yovCPR8tTs=;
-	b=umpg05Iv5Wy7qOiLGcSYfZRseLVLNdRJ+HxTQIRFuAgZr4azAjZ7CxBouJLBPWdZQR
-	v6aT4h6W3bQNNGThMk0mkesaAX5Os74gsYVP9RI/w+PubMkfryIP/GvAlgWAvjo/vbxg
-	ASiVLhKsbvjQULB7ZiFmjhPnJXzvPFTbOALDk2eVWMxVI4haw4yaHhK0QIgYhD8TM0VR
-	DD3zlIE3dw6kURslPfsuccURe+iH2/96HPL/o13vUYcBiVzjbzXRwLZFdmpzbpnsIGzL
-	RdLHJK5kCpq620P9baGSrbFFNB1deCfMGzIZgBn1bBmykTYMZbgOZ6PxP+xnfz9rBxvz
-	7/yQ==
-X-Gm-Message-State: ALQs6tA/6CmtQisD1f3I1UlSzbj2dPI3vKMJXJM+fj1bWQRROQYAXE0C
-	V2MrOERwgvDO3P+BEQuPkIWFZg==
-X-Google-Smtp-Source: AIpwx49JkIWBDUdcmq81zbb9dFSkLAo6xhDc1Yy+/vL4Jkg6q9HAtnsr+riegAxh4AJdkEbnu7FNUw==
-X-Received: by 2002:adf:86b2:: with SMTP id
-	47-v6mr21975037wrx.256.1524597201151; 
-	Tue, 24 Apr 2018 12:13:21 -0700 (PDT)
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=G2C09F6zPMSWzXAVi/fniU+etvaI6fRvNFSxMqvlFdU=;
+	b=ATk2RtR7UcfvgrGBlhy3OKi0Ot31Tx6QrW3JN5ndkfrC2s68q5y6BznccXnmZYGdkJ
+	10ZLXFTmQfT4lRA6X2AtAu5VNXO0n2KKaGxrKerqNzQ16vwSwLM+uREKj8jT6Wm4dN6F
+	k0RpbwZXP5QDjkeLjD/+0IyoK67IoP4umcV4x4KABBKVYB1wQVy48732KDiiJcKNW5Sw
+	Gw3bFMWHdDVDgAAPeXuSMHfradPWJa7TKVjNpvCZwGwZZAmqFTsVeR3T6qr/dPUao7bL
+	kTbTz4m6KTS5U0O2AyV1kkemIz7qHGKV4b5CdIqlfLFWmspB1pNl+uZJAsquQN9iDvft
+	43nw==
+X-Gm-Message-State: ALQs6tDw0VTfrDpLjx6ijrhaIC0pStG0hyGP96dF8ExVcCp47+O5f4fH
+	irFiqdqRMUJWwjYwMrUE24r42w==
+X-Google-Smtp-Source: AIpwx48n4OLFJmfBt7OyD1ZleAPfiKQ72oF2qTn+UHCapM4DVe+ZrBgZ8I2/SrTbpy9UY5/YPw3UYQ==
+X-Received: by 2002:adf:9142:: with SMTP id
+	j60-v6mr21393920wrj.222.1524597206083; 
+	Tue, 24 Apr 2018 12:13:26 -0700 (PDT)
 Received: from venice.bhome (94-38-18-113.adsl-ull.clienti.tiscali.it.
 	[94.38.18.113]) by smtp.gmail.com with ESMTPSA id
-	w186sm11049733wmw.27.2018.04.24.12.13.19
+	w186sm11049733wmw.27.2018.04.24.12.13.23
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 24 Apr 2018 12:13:20 -0700 (PDT)
+	Tue, 24 Apr 2018 12:13:25 -0700 (PDT)
 From: Goffredo Baroncelli <kreijack@gmail.com>
 X-Google-Original-From: Goffredo Baroncelli <kreijack@inwind.it>
 To: grub-devel@gnu.org
-Subject: [PATCH V2] Add support for BTRFS raid5/6 to GRUB
-Date: Tue, 24 Apr 2018 21:13:09 +0200
-Message-Id: <20180424191316.11031-1-kreijack@inwind.it>
+Cc: Goffredo Baroncelli <kreijack@inwind.it>
+Subject: [PATCH 2/7] Add helper to check the btrfs header.
+Date: Tue, 24 Apr 2018 21:13:11 +0200
+Message-Id: <20180424191316.11031-3-kreijack@inwind.it>
 X-Mailer: git-send-email 2.17.0
+In-Reply-To: <20180424191316.11031-1-kreijack@inwind.it>
+References: <20180424191316.11031-1-kreijack@inwind.it>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c0c::232
+X-Received-From: 2a00:1450:400c:c0c::243
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,45 +69,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Apr 2018 19:13:27 -0000
+X-List-Received-Date: Tue, 24 Apr 2018 19:13:29 -0000
 
+This helper was used in few places to help the debugging. As conservative
+approach, in case of error it is only logged.
 
-Hi All,
+Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+---
+ grub-core/fs/btrfs.c | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
 
-the aim of this patches set is to provide support for a BTRFS raid5/6
- filesystem in GRUB.
-
-The first patch, implements the basic support for raid5/6. I.e this works when
- all the disks
-are present.
-
-The next 4 patches, are preparatory ones.
-
-The last two implements the support for raid5/6 recovery. It allow to read
-from the filesystem even when 1 or 2 (for raid 6) disk(s) are missing.
-
-The last one is the more controversial. The code for the raid6 recovery is
-copied from the GRUB file reaid6_recovery.c . I preferred this approach,
-because the original code assumes that the read is GRUB_DISK_SECTOR_SIZE
-bytes based (512 bytes). Instead the GRUB BTRFS implementation need to
-read the disk with a granularity of the byte.
-I tried to update the code (and the function which the code calls), but
-the change was quite invasive. So for now I preferred to duplicating the
-code, to get some feedback.
-
-I tested the code in grub-emu, and it works (for me) both with all the disks,
- and with some disks missing. I checked the sh1sums calculated from grub and
-from linux and these matched.
-
-Comments are welcome.
-
-BR
-G.Baroncelli
-
-
---
-gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
-Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
-
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+index b0032ea46..01a1fc7a1 100644
+--- a/grub-core/fs/btrfs.c
++++ b/grub-core/fs/btrfs.c
+@@ -77,7 +77,8 @@ struct btrfs_header
+ {
+   grub_btrfs_checksum_t checksum;
+   grub_btrfs_uuid_t uuid;
+-  grub_uint8_t dummy[0x30];
++  grub_uint64_t bytenr;
++  grub_uint8_t dummy[0x28];
+   grub_uint32_t nitems;
+   grub_uint8_t level;
+ } GRUB_PACKED;
+@@ -286,6 +287,23 @@ free_iterator (struct grub_btrfs_leaf_descriptor *desc)
+   grub_free (desc->data);
+ }
+ 
++static grub_err_t
++check_btrfs_header (struct grub_btrfs_data *data, struct btrfs_header *header,
++                    grub_disk_addr_t addr)
++{
++  if (grub_le_to_cpu64 (header->bytenr) != addr)
++    {
++      grub_dprintf ("btrfs", "btrfs_header.bytenr is not addr\n");
++      return grub_error (GRUB_ERR_BAD_FS, "header bytenr is not addr");
++    }
++  if (grub_memcmp (data->sblock.uuid, header->uuid, sizeof(grub_btrfs_uuid_t)))
++    {
++      grub_dprintf ("btrfs", "btrfs_header.uuid doesn't match\n");
++      return grub_error (GRUB_ERR_BAD_FS, "header uuid doesn't match");
++    }
++  return GRUB_ERR_NONE;
++}
++
+ static grub_err_t
+ save_ref (struct grub_btrfs_leaf_descriptor *desc,
+ 	  grub_disk_addr_t addr, unsigned i, unsigned m, int l)
+@@ -341,6 +359,7 @@ next (struct grub_btrfs_data *data,
+ 
+       err = grub_btrfs_read_logical (data, grub_le_to_cpu64 (node.addr),
+ 				     &head, sizeof (head), 0);
++      check_btrfs_header (data, &head, grub_le_to_cpu64 (node.addr));
+       if (err)
+ 	return -err;
+ 
+@@ -402,6 +421,7 @@ lower_bound (struct grub_btrfs_data *data,
+       /* FIXME: preread few nodes into buffer. */
+       err = grub_btrfs_read_logical (data, addr, &head, sizeof (head),
+ 				     recursion_depth + 1);
++      check_btrfs_header (data, &head, addr);
+       if (err)
+ 	return err;
+       addr += sizeof (head);
+-- 
+2.17.0
 
 
