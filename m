@@ -1,35 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fAuy6-0006fX-4H
-	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2018 06:14:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44980)
+	id 1fAv3X-0007u1-Kq
+	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2018 06:20:15 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46269)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fAuy4-0006fQ-FB
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:14:37 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fAv3U-0007qq-82
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:20:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fAuy1-0007Om-0b
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:14:36 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:37287)
+	(envelope-from <dkiper@net-space.pl>) id 1fAv3R-0002Ms-3K
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:20:12 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:37311)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fAuy0-0007Nb-Jt
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:14:32 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fAv3Q-0002Lg-NK
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 06:20:09 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1837442AbeDXKDV (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 24 Apr 2018 12:03:21 +0200
-Date: Tue, 24 Apr 2018 12:03:21 +0200
+	id S1837472AbeDXKUG (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 24 Apr 2018 12:20:06 +0200
+Date: Tue, 24 Apr 2018 12:20:06 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: mchang@suse.com
-Cc: dkiper@net-space.pl, grub-devel@gnu.org, phcoder@gmail.com
-Subject: Re: [PATCH] pass kernel command line as verbatim
-Message-ID: <20180424100321.GA13459@router-fw-old.local.net-space.pl>
-References: <20180411085854.vjhgkax6ue7ecius@mazu>
-	<20180411091703.z3eypksfbwvdtsrj@mazu>
-	<20180417163706.GC21283@router-fw-old.local.net-space.pl>
-	<20180418070715.xrkhl5v3fgnaxgyk@mazu>
+To: paulepanter@users.sourceforge.net
+Cc: grub-devel@gnu.org, dkiper@net-space.pl
+Subject: Re: [PATCH v2] Makefile.am: Add `all_video` to `default_payload.elf`
+Message-ID: <20180424102006.GB13459@router-fw-old.local.net-space.pl>
+References: <1492251954.3639.117.camel@users.sourceforge.net>
+	<fc8e835b-b518-4d9c-711e-bc9a4a862722@gmail.com>
+	<1492371090.2561.114.camel@users.sourceforge.net>
+	<1492379105.2561.128.camel@users.sourceforge.net>
+	<1521620881.7171.736.camel@users.sourceforge.net>
+	<6015a3c54b12e48c50387beb335e4b5c06ed1df0.camel@users.sourceforge.net>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180418070715.xrkhl5v3fgnaxgyk@mazu>
+In-Reply-To: <6015a3c54b12e48c50387beb335e4b5c06ed1df0.camel@users.sourceforge.net>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -45,54 +47,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Apr 2018 10:14:37 -0000
+X-List-Received-Date: Tue, 24 Apr 2018 10:20:13 -0000
 
-On Wed, Apr 18, 2018 at 03:07:15PM +0800, Michael Chang wrote:
-> On Tue, Apr 17, 2018 at 06:37:06PM +0200, Daniel Kiper wrote:
-> > On Wed, Apr 11, 2018 at 05:17:03PM +0800, Michael Chang wrote:
-> > > And this bug report seems relevant ..
-> > >
-> > > https://savannah.gnu.org/bugs/?49937
-> > >
-> > > On Wed, Apr 11, 2018 at 04:58:54PM +0800, Michael Chang wrote:
-> > > > The command line has been processed by grub shell, then the result is expected
-> > > > to be passed to kernel command line as verbatim according to the grub manual
-> > > > [1][2].
-> > > >
-> > > > This patch removes extra escape character added as it helps nothing but only
-> > > > creates trouble as you want them to be literal. Besides the surrounding
-> > > > double-quotes added is kept as it used to protect space.
+On Mon, Apr 23, 2018 at 09:45:02PM +0200, Paul Menzel wrote:
+> Dear GRUB folks,
+>
+>
+> Am Mittwoch, den 21.03.2018, 09:28 +0100 schrieb Paul Menzel:
+> > From a199bc1f64e33aa942b23fe6d16670cc6002bb6c Mon Sep 17 00:00:00 2001
+> > From: Paul Menzel <paulepanter@users.sourceforge.net>
+> > Date: Sun, 16 Apr 2017 21:02:58 +0200
+> > Subject: [PATCH] Makefile.am: Add `all_video` to default_payload.elf
 > >
-> > CC-ing Vladmir.
+> > The module `all_video` is used in `util/grub.d/00_header.in`, and
+> > included for grub-pc by default.
 > >
-> > Hmmm... Have you tested this patch on all platforms supported by GRUB2?
+> > To make it easier to load such a GRUB configuration from disk with a GRUB
+> > coreboot payload, add this module also to `default_payload.elf` by
+> > default. That avoids a missing module error by GRUB, forcing the user to
+> > hit enter during the start process.
+> > ---
+> > v2: Resend and fix typo in commit message.
+> >
+> >  Makefile.am | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/Makefile.am b/Makefile.am
+> > index 7795baeb6..80a787e57 100644
+> > --- a/Makefile.am
+> > +++ b/Makefile.am
+> > @@ -424,7 +424,7 @@ bootcheck: $(BOOTCHECKS)
+> >  if COND_i386_coreboot
+> >  default_payload.elf: grub-mkstandalone grub-mkimage FORCE
+> >  	test -f $@ && rm $@ || true
+> > -	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu $(shell cat grub-core/fs.lst) password_pbkdf2 $(EXTRA_PAYLOAD_MODULES)' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
+> > +	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu all_video $(shell cat grub-core/fs.lst) password_pbkdf2 $(EXTRA_PAYLOAD_MODULES)' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
+> >  endif
+> >
+> >  endif
 >
-> AFAICS, it affects boot protocols of which grub supports in commands like
-> linux, multiboot, xen_hypervisor and so on. Non of them will intepret escape
-> sequence and are pretty straightforward in composition -- In general, use space
-> to delimit options and quote the options by double quotes once they contain any
-> space.
->
-> > I understand that current behavior is not accepted on some but I have
-> > a feeling that somebody make it work in that way due to some reason.
-> > Sadly I cannot find anything about that in git log. So, I have to think
-> > how to cope with that. Or...
->
-> As a side note, we had a down stream bug report that udev generates symlink
-> names containing '\' character, and with the current grub command processing
-> it's never possible to use those symlinks as kernel command line option, as the
-> character is either stripped or doubled.
+> Can you please commit this to the master branch?
 
-I understand your problem but I am afraid about compatibility. I would
-agree if you change the behavior here and introduce a shell variable to
-disable that change. If nobody will complain for some time then we can
-drop that variable a leave new desired behavior. Does it make sense?
-
-And I have a question about space (what about tab?): why it is quoted
-if, AIUI, kernel command line should not be processed at this point?
-Should not it be created earlier properly? I mean with required quotes.
-
-Hmmm... What about modules command lines?
+LGTM. Could you rebase and repost it?
 
 Daniel
 
