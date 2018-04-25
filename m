@@ -1,51 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fB73Y-0005h2-Ky
-	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2018 19:09:04 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51339)
+	id 1fBATa-0007OR-Ur
+	for mharc-grub-devel@gnu.org; Tue, 24 Apr 2018 22:48:10 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40795)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ajeddelo@redhat.com>) id 1fB73W-0005go-7P
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 19:09:03 -0400
+	(envelope-from <chris@colorremedies.com>) id 1fBATZ-0007OG-6k
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 22:48:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ajeddelo@redhat.com>) id 1fB73S-0001PL-VC
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 19:09:02 -0400
-Received: from mail-qt0-f195.google.com ([209.85.216.195]:37510)
+	(envelope-from <chris@colorremedies.com>) id 1fBATY-0006Rm-2A
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 22:48:09 -0400
+Received: from mail-ot0-x22c.google.com ([2607:f8b0:4003:c0f::22c]:44754)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <ajeddelo@redhat.com>) id 1fB73S-0001OX-Qw
-	for grub-devel@gnu.org; Tue, 24 Apr 2018 19:08:58 -0400
-Received: by mail-qt0-f195.google.com with SMTP id w12-v6so24500739qti.4
-	for <grub-devel@gnu.org>; Tue, 24 Apr 2018 16:08:58 -0700 (PDT)
+	(Exim 4.71) (envelope-from <chris@colorremedies.com>)
+	id 1fBATX-0006RS-Ri
+	for grub-devel@gnu.org; Tue, 24 Apr 2018 22:48:07 -0400
+Received: by mail-ot0-x22c.google.com with SMTP id g7-v6so14462402otj.11
+	for <grub-devel@gnu.org>; Tue, 24 Apr 2018 19:48:07 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=colorremedies-com.20150623.gappssmtp.com; s=20150623;
+	h=mime-version:sender:from:date:message-id:subject:to;
+	bh=060AJxLBlqtEDz2QdkhOdVN5nB0+Pn8/FK7DyATsdDU=;
+	b=PSDP/JvKYT6Jsz6fpGp4SzVO4rbBjbIx37eL72LyHLMMFf+GJiRykuTMAav9wJFjHj
+	bX33T/911R8SA2x9caPCb+By1bYkdZ4dh19IqjyNd4QuBqNgFXk23cl6gFm8IejtBhvm
+	61PmoySmdF3C+CeP7gMwTF2npw6qxd5cqzRXeFwCOKMA7CMybGblj2TGtvINju3ENVNx
+	K2h/UVvwqteyMJPCq9MB3tb2VCMs9SPB/OO4O+hK9RQZbc18gjnrKQo5Hb3EAAhs8LD/
+	jN3c0iniBw4YuW0I+OtxW0oVJtquwePOUTLv3rAPgJ/BxnV00BHar8GOHRmmm4/WbAZa
+	xzcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:in-reply-to:references:from:date
-	:message-id:subject:to:cc;
-	bh=AlBDpm/ZiSzPYfgDqlu1KDyQn5YT+2Hh0XjjcvU7Q9w=;
-	b=RldcC6xcKRTF0kkCEmkMehGqks081effzpu2ila4bhkF4kbUpyKb059hd/46ztffDS
-	yNGZNvbqZ9ch/xKo/4OLUAG1iUQ2mPU/+kTvjgUcOWImfo1SEXIlE72mGJsfN8DjJAKg
-	ANdhT78ZQP2WCRtrKacv5dqE6IF9FqL9IakrsPSLsD2Wx/hW9FYnDIVKnH8U4sIRbtBL
-	eETeoxV5Rp8KYfoIaGeD37Sz3eJaKTDcT2z4CRIQv9DQrruh/y/VfdRkAxYonQBojAgP
-	j0uogDULQXp4AuNkdFdGXWZvzoa0cQx13MTBm2CXKF9Bk2HlA/0U1FVUxyxyQanFvMKX
-	zGzw==
-X-Gm-Message-State: ALQs6tA69raft5sBff4kK9DijHxIGaFRsSpGhl4J7qqrl17dVAiuPiGH
-	VS8BExmiW0bUeJ+VrL1216QXRqm+cNxdlCwqonDbAAb1
-X-Google-Smtp-Source: AB8JxZppdBcMOyTCIPT/RhIbyAp8+bTfbewPs3SbxErXcggW/HKZXWdrXHojnFrUryHm3OSSHMokLQ5Gu9E/FUqgFcg=
-X-Received: by 2002:ac8:6753:: with SMTP id
-	n19-v6mr25269499qtp.68.1524611337666; 
-	Tue, 24 Apr 2018 16:08:57 -0700 (PDT)
+	h=x-gm-message-state:mime-version:sender:from:date:message-id:subject
+	:to; bh=060AJxLBlqtEDz2QdkhOdVN5nB0+Pn8/FK7DyATsdDU=;
+	b=JaelBgwToDTTmrP4BTVYPom0qISzlV1l5YR7NCpLGre6FipHPpZuV/cgDHM0OcGh7e
+	CzIVafuRI8VuUBx3hylO7oBZlGhWeNd1kfPHH9XsZEdvXxFG5eMijfY539V5jMq9XabP
+	kYhOtCcn0L7bEP1mtU5v1gjd5GzWs/ELaHZiTO0vtcx9HyVs5+SATFClptw1b0W7JCw/
+	/Kz51lkgFrlChPSexvnu+tV4t6Az8KuUvVKCFAosxArIJPx2p67XlaPJMseZj0m00LEn
+	Q+owtHAmHz1rG0s3LfJgcxO5O+jkEJtay6XtQ48Rg+WT2aHd3NBh2RQEruqb+gXRuQWi
+	6IOw==
+X-Gm-Message-State: ALQs6tDWYiShEEoObHUo2/ZPUwauecV3oLZmuzK9osNQKGfsn3No4ViT
+	0lY5d0gcybxIkozls5b8kexzvU0kiQzmd9SUA4dv2ZPq2N8=
+X-Google-Smtp-Source: AB8JxZpeCIdvyc9rDYxkW5ykvEGc89rizfTvxwfIg4vInqhIySQA8ubbKMdUGW+WRFtZglwBpQaQrpVei0rDJFsOOVg=
+X-Received: by 2002:a9d:2687:: with SMTP id
+	l7-v6mr14213221otb.97.1524624486290; 
+	Tue, 24 Apr 2018 19:48:06 -0700 (PDT)
 MIME-Version: 1.0
-Received: by 10.12.173.185 with HTTP; Tue, 24 Apr 2018 16:08:57 -0700 (PDT)
-In-Reply-To: <20180424125654.GD13459@router-fw-old.local.net-space.pl>
-References: <CAK=WzwcneSkrgmOGG2LayQU2+B1dW+k=Gk_mdzXfgJKNuhOPRw@mail.gmail.com>
-	<20180424125654.GD13459@router-fw-old.local.net-space.pl>
-From: Andrew Jeddeloh <andrew.jeddeloh@redhat.com>
-Date: Tue, 24 Apr 2018 16:08:57 -0700
-Message-ID: <CAK=WzwfhaLEFnwGK6KnmJ9V7GXRG_6UbidFnTpetTFmkks88VQ@mail.gmail.com>
-Subject: Re: What is this grub_disk_read doing in the i386 linux loader?
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Content-Type: text/plain; charset="UTF-8"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.85.216.195
+Sender: chris@colorremedies.com
+Received: by 2002:a9d:769:0:0:0:0:0 with HTTP;
+	Tue, 24 Apr 2018 19:48:05 -0700 (PDT)
+X-Originating-IP: [2601:282:700:8c78::117f]
+From: Chris Murphy <lists@colorremedies.com>
+Date: Tue, 24 Apr 2018 20:48:05 -0600
+X-Google-Sender-Auth: 0cNqwp45uReStZOj8dfu7OEL9Q4
+Message-ID: <CAJCQCtS9vaFy6DmnGZQ8V6G4zMtnOAfzqLuwwjy_=9FcLyYa2A@mail.gmail.com>
+Subject: grub-mkconfig does not fsync() or sync() - can result in boot failure
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="000000000000ebe9a1056aa34c66"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4003:c0f::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,76 +67,93 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Apr 2018 23:09:03 -0000
+X-List-Received-Date: Wed, 25 Apr 2018 02:48:10 -0000
 
-Thanks for the reply.
+--000000000000ebe9a1056aa34c66
+Content-Type: text/plain; charset="UTF-8"
 
-I'm not sure I follow. Looking over the 32 bit boot spec, it looks
-like the process is:
+Hi,
 
-1) zero out linux_params
- - grub does this
-2) copy the linux boot params (from 0x1f1) into linux params
- - grub does this by reading from 0x0 until the end of lh, then
-copying lh+0x1f1 til the end of lh into linux_headers [4][5]
-3) Do the read/write/modify operations that would happen for a 16 bit boot
-4) calculate the end of the the setup header
- - grub does not do this and I think assumes its just the end of the
-linux_params struct
-5) fill out the rest of the setup header things from the zero page doc [6]
- - AFAICT this isn't meant to be read from the kernel image, but
-instead filled out by bootloader or left as zero
-   - It looks like the current code is trying to do this but is just
-assuming the end is at the end of linux_params.
- - Looking over the items in the zero page doc, there doesn't seem to
-be anything that the kernel could supply a useful "default" value.
+I've done a 'strace -ff -o stracegrub.out grub-mkconfig' and there is no
+fsync() or sync() at all, so this does not seem crash safe for either
+non-journaled or journaled file systems.
 
-As I understand it, the read is not harmful (as it just gets
-overwritten by the bootloader later) but also not needed. Is this your
-understanding?
+The most typical result is the grub.cfg is stale, the grub.cfg.new is
+truncated. This isn't in a state a lot of users will even understand, it's
+going to be a silent failure by booting an older kernel. And many distros
+hide the menu by default so a user would not know unless they go looking
+for a problem.
 
-I'll definitely submit a patch upstream once I figure out what should
-be going on.
+Note that fsync() is not adequate for journaled file systems, changes might
+only be in the journal which GRUB does not read, so it can still see stale
+data until kernel code does log replay and fixes up the file system for
+GRUB to read at the next reboot.
 
-Thanks
- - Andrew
+And there's a further adorable aspect of XFS where sync() behaves the same
+way, only log replay makes the file system consistent. ext4 and Btrfs
+appear to flush everything on sync().
 
-[4] http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/loader/i386/linux.c#n702
-[5] http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/loader/i386/linux.c#n802
-[6] https://www.kernel.org/doc/Documentation/x86/zero-page.txt
+XFS devs have insisted this is correct behavior, that the file system
+metadata is all on disk, and it's not their problem GRUB can't do log
+replay, if GRUB requires the log flushed, then it needs to call
+FIFREEZE/FITHAW. No joke.
 
-On Tue, Apr 24, 2018 at 5:56 AM, Daniel Kiper <dkiper@net-space.pl> wrote:
-> On Thu, Apr 19, 2018 at 03:22:55PM -0700, Andrew Jeddeloh wrote:
->> While solving a bug in the coreos fork of grub I came across this disk
->> read in the i386 linux loader [1]. It looks like its reading whatever
->> is after the boot param header in the kernel file (defined by the
->> linux x86 boot protocol [2]) into the rest of the `linux_params`
->> struct. In practice this means overwriting part of the padding and the
->> e820 map. As far as I can tell, this is not necessary or a useful
->> thing to do. Am I missing something?
->>
->> The bug we were hitting on our fork was miscalculating
->> (char*)&linux_params + sizeoh(lh) as &linux_params + sizeof(lh), which
->> (in addition to corrupting memory) means the contents wasn't being
->> written to (char*)&linux_params + sizeof(lh). However the machines
->> seem to boot just fine when the memory corruption didn't cause
->> problems. If I nop out the call to read that chunk into
->> (char*)linux_params + sizeof(lh) it also seems to boot fine.
->>
->> Is this intended? If so what is it doing? It dates back to the
->> original i386 linux loader support [3], but I can't figure out why
->> this would be intended.
->
-> This is intended. Look at [2], 32-bit BOOT PROTOCOL paragraph. However,
-> at least since commit 2001169 math is wrong. I think that len should be
-> calculated according to Linux boot protocol spec. The destination for
-> read should be &linux_params.setup_sects.
->
-> May I ask you to provide relevant patch for upstream?
->
-> Daniel
->
-> [1] http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/loader/i386/linux.c#n809
-> [2] https://www.kernel.org/doc/Documentation/x86/boot.txt
-> [3] http://git.savannah.gnu.org/cgit/grub.git/commit/grub-core/loader/i386/linux.c?id=8c411768822a75c8c15108872191a05e84befa6e
+Hence I filed this bug a few months ago.
+https://savannah.gnu.org/bugs/index.php?52657
+
+Anyway, in my limited testing, just adding sync on the 3rd to last line of
+grub-mkconfig, right above
+
+gettext "done" >&2
+
+fixes this problem on all file systems except XFS, which is a lot better
+than nothing. I really don't think it's ok for grub-mkconfig to assume
+something else is going to properly sync, unmount, or remount-ro whatever
+file system the grub.cfg is being written to. grub-mkconfig needs to take
+responsibility for its own action, and ensure complete and full commit of
+its changes before exit.
+
+Thanks,
+
+-- 
+Chris Murphy
+
+--000000000000ebe9a1056aa34c66
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div><div><div><div>Hi,<br><br></div>I&#39;ve done a &#39;=
+strace -ff -o stracegrub.out grub-mkconfig&#39; and there is no fsync() or =
+sync() at all, so this does not seem crash safe for either non-journaled or=
+ journaled file systems.<br><br></div>The most typical result is the grub.c=
+fg is stale, the grub.cfg.new is truncated. This isn&#39;t in a state a lot=
+ of users will even understand, it&#39;s going to be a silent failure by bo=
+oting an older kernel. And many distros hide the menu by default so a user =
+would not know unless they go looking for a problem.<br><br></div><div>Note=
+ that fsync() is not adequate for journaled file systems, changes might onl=
+y be in the journal which GRUB does not read, so it can still see stale dat=
+a until kernel code does log replay and fixes up the file system for GRUB t=
+o read at the next reboot.<br><br></div><div>And there&#39;s a further ador=
+able aspect of XFS where sync() behaves the same way, only log replay makes=
+ the file system consistent. ext4 and Btrfs appear to flush everything on s=
+ync().<br><br></div><div>XFS devs have insisted this is correct behavior, t=
+hat the file system metadata is all on disk, and it&#39;s not their problem=
+ GRUB can&#39;t do log replay, if GRUB requires the log flushed, then it ne=
+eds to call FIFREEZE/FITHAW. No joke.<br><br></div><div>Hence I filed this =
+bug a few months ago.<br><a href=3D"https://savannah.gnu.org/bugs/index.php=
+?52657">https://savannah.gnu.org/bugs/index.php?52657</a><br><br></div><div=
+>Anyway, in my limited testing, just adding sync on the 3rd to last line of=
+ grub-mkconfig, right above<br><br>gettext &quot;done&quot; &gt;&amp;2<br><=
+br></div><div>fixes this problem on all file systems except XFS, which is a=
+ lot better than nothing. I really don&#39;t think it&#39;s ok for grub-mkc=
+onfig to assume something else is going to properly sync, unmount, or remou=
+nt-ro whatever file system the grub.cfg is being written to. grub-mkconfig =
+needs to take responsibility for its own action, and ensure complete and fu=
+ll commit of its changes before exit.<br></div><div><br></div><div>Thanks,<=
+br clear=3D"all"></div></div><div><div><div><div><div><div><br>-- <br><div =
+class=3D"gmail_signature">Chris Murphy</div>
+
+</div></div></div></div></div></div></div>
+
+--000000000000ebe9a1056aa34c66--
 
