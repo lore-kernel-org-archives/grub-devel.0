@@ -1,43 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fBcUb-0000fY-7t
-	for mharc-grub-devel@gnu.org; Thu, 26 Apr 2018 04:43:05 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41907)
+	id 1fBhkb-00049r-K5
+	for mharc-grub-devel@gnu.org; Thu, 26 Apr 2018 10:19:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59971)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1fBcUY-0000ev-FQ
-	for grub-devel@gnu.org; Thu, 26 Apr 2018 04:43:03 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fBhkW-00049a-3o
+	for grub-devel@gnu.org; Thu, 26 Apr 2018 10:19:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1fBcUT-0000zj-ET
-	for grub-devel@gnu.org; Thu, 26 Apr 2018 04:43:02 -0400
-Received: from smtp.nue.novell.com ([195.135.221.5]:54155)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1fBcUT-0000yt-4A
-	for grub-devel@gnu.org; Thu, 26 Apr 2018 04:42:57 -0400
-Received: from emea4-mta.ukb.novell.com ([10.120.13.87])
-	by smtp.nue.novell.com with ESMTP (TLS encrypted);
-	Thu, 26 Apr 2018 10:42:53 +0200
-Received: from mazu (nwb-a10-snat.microfocus.com [10.120.13.201])
-	by emea4-mta.ukb.novell.com with ESMTP (TLS encrypted);
-	Thu, 26 Apr 2018 09:42:34 +0100
-Date: Thu, 26 Apr 2018 16:42:30 +0800
-From: Michael Chang <mchang@suse.com>
-To: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
-Cc: phcoder@gmail.com
-Subject: Re: [PATCH] pass kernel command line as verbatim
-Message-ID: <20180426084103.ri7vf6tkm5wijabe@mazu>
-Mail-Followup-To: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
-	phcoder@gmail.com
-References: <20180411085854.vjhgkax6ue7ecius@mazu>
-	<20180411091703.z3eypksfbwvdtsrj@mazu>
-	<20180417163706.GC21283@router-fw-old.local.net-space.pl>
-	<20180418070715.xrkhl5v3fgnaxgyk@mazu>
-	<20180424100321.GA13459@router-fw-old.local.net-space.pl>
-MIME-Version: 1.0
+	(envelope-from <dkiper@net-space.pl>) id 1fBhkS-0001Pt-U7
+	for grub-devel@gnu.org; Thu, 26 Apr 2018 10:19:52 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:48747)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fBhkS-0001Oj-IZ
+	for grub-devel@gnu.org; Thu, 26 Apr 2018 10:19:48 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1837766AbeDZOTp (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 26 Apr 2018 16:19:45 +0200
+Date: Thu, 26 Apr 2018 16:19:45 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Andrew Jeddeloh <andrew.jeddeloh@redhat.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>, mchang@suse.com,
+	grub-devel@gnu.org
+Subject: Re: What is this grub_disk_read doing in the i386 linux loader?
+Message-ID: <20180426141945.GA2406@router-fw-old.local.net-space.pl>
+References: <CAK=WzwcneSkrgmOGG2LayQU2+B1dW+k=Gk_mdzXfgJKNuhOPRw@mail.gmail.com>
+	<20180424125654.GD13459@router-fw-old.local.net-space.pl>
+	<CAK=WzwfhaLEFnwGK6KnmJ9V7GXRG_6UbidFnTpetTFmkks88VQ@mail.gmail.com>
+	<20180425085950.GA23202@router-fw-old.local.net-space.pl>
+	<CAK=Wzwf5+tSKC9O92E4jndNb4PM5csuGEaRdyMy2N17RW-pYBA@mail.gmail.com>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180424100321.GA13459@router-fw-old.local.net-space.pl>
-User-Agent: NeoMutt/20170421 (1.8.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 195.135.221.5
+In-Reply-To: <CAK=Wzwf5+tSKC9O92E4jndNb4PM5csuGEaRdyMy2N17RW-pYBA@mail.gmail.com>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -49,94 +47,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Apr 2018 08:43:03 -0000
+X-List-Received-Date: Thu, 26 Apr 2018 14:19:56 -0000
 
-On Tue, Apr 24, 2018 at 12:03:21PM +0200, Daniel Kiper wrote:
-> On Wed, Apr 18, 2018 at 03:07:15PM +0800, Michael Chang wrote:
-> > On Tue, Apr 17, 2018 at 06:37:06PM +0200, Daniel Kiper wrote:
-> > > On Wed, Apr 11, 2018 at 05:17:03PM +0800, Michael Chang wrote:
-> > > > And this bug report seems relevant ..
-> > > >
-> > > > https://savannah.gnu.org/bugs/?49937
-> > > >
-> > > > On Wed, Apr 11, 2018 at 04:58:54PM +0800, Michael Chang wrote:
-> > > > > The command line has been processed by grub shell, then the result is expected
-> > > > > to be passed to kernel command line as verbatim according to the grub manual
-> > > > > [1][2].
-> > > > >
-> > > > > This patch removes extra escape character added as it helps nothing but only
-> > > > > creates trouble as you want them to be literal. Besides the surrounding
-> > > > > double-quotes added is kept as it used to protect space.
-> > >
-> > > CC-ing Vladmir.
-> > >
-> > > Hmmm... Have you tested this patch on all platforms supported by GRUB2?
-> >
-> > AFAICS, it affects boot protocols of which grub supports in commands like
-> > linux, multiboot, xen_hypervisor and so on. Non of them will intepret escape
-> > sequence and are pretty straightforward in composition -- In general, use space
-> > to delimit options and quote the options by double quotes once they contain any
-> > space.
-> >
-> > > I understand that current behavior is not accepted on some but I have
-> > > a feeling that somebody make it work in that way due to some reason.
-> > > Sadly I cannot find anything about that in git log. So, I have to think
-> > > how to cope with that. Or...
-> >
-> > As a side note, we had a down stream bug report that udev generates symlink
-> > names containing '\' character, and with the current grub command processing
-> > it's never possible to use those symlinks as kernel command line option, as the
-> > character is either stripped or doubled.
-> 
-> I understand your problem but I am afraid about compatibility. I would
-> agree if you change the behavior here and introduce a shell variable to
-> disable that change. If nobody will complain for some time then we can
-> drop that variable a leave new desired behavior. Does it make sense?
+On Wed, Apr 25, 2018 at 12:45:15PM -0700, Andrew Jeddeloh wrote:
+> > As Michael said, "0x0202 + byte value at offset 0x0201" is your friend.
+>
+> I think Michael's message got lost; I think he replied to just you? I
+> didn't receive it and I don't see it in the archives.
+>
+> > AIUI it is. Please look above.
+>
+> I don't know what you're refering to here by "above".
 
-Yes, it makes sense. But here I have another idea that can be helpful if we
-want to have one grub.cfg working on all versions. With the shell variable is
-not possible as the result is either breaking in one way or not.
+I am referring to the math above and in general to 32-bit BOOT PROTOCOL
+paragraph from https://www.kernel.org/doc/Documentation/x86/boot.txt
 
-It borrows the same idea of using feature variable to determine what current
-build can support at run time, and thus allow to use another set of settings
-like GRUB_CMDLINE_LINUX_V2 to override cmdline for the new sytax. It is fine to
-not specify GRUB_CMDLINE_LINUX_V2, in that we will use GRUB_CMDLINE_LINUX.
+> > This is wrong due to grub_e820_mmap.
+>
+> My understanding is wrong or grub's behavior is wrong? Can you elaborate please?
 
-> 
-> And I have a question about space (what about tab?): why it is quoted
-> if, AIUI, kernel command line should not be processed at this point?
-> Should not it be created earlier properly? I mean with required quotes.
+GRUB behavior is wrong due to grub_e820_mmap.
 
-The command line arguments will be processed by grub shell before passing them
-to kernel command line. They will evaluate quotes (among other things) and
-extract string from them. As a helper, the result can be observed by "echo"
-command.
+> > This read is needed
+>
+> I don't understand why. Again, looking at the zero page documentation,
+> there's nothing after the 16 bit boot params that the linux image
 
-  grub> echo abc="foo bar"
-  abc=foo bar
+I am not sure what do you mean by "16 bit boot params". Anyway, again 32-bit
+BOOT PROTOCOL paragraph is pretty clear: ... Then the setup header from
+offset 0x01f1 of kernel image on should be loaded into struct boot_params
+and examined. The end of setup header can be calculated as follow:
+0x0202 + byte value at offset 0x0201 ...
 
-As you can see, we have to add the quotes back here then it can be passed to
-kernel command line as one option.
+> could know ahead of time. Is your concern that future fields could be
+> added that do need to be read?
 
-  "abc=foo bar"
+Exactly.
 
-There could have other cases needs additional processing, but as a rule of
-thumb I think we should avoid them as much as possible unless strickly
-necessary. We need a "preditable" result that stays the same by means of echo
-command's output.
+> Regardless, we can't calculate then length then blindly use it reading
+> into a struct. If the length grows larger than the size of the struct
+> we'll start corrupting memory when doing the read. Assuming the read
 
-For the question of tab, I did not investigate. I think it will be the same
-with other characters unless it possessed special meaning to grub's shell
-syntax...
+Yep, the end of linux_params.pad2 is the limit. We should not go
+over it. So, just simply check that we are not going to read more
+than that. Otherwise fail and print an error message.
 
-> 
-> Hmmm... What about modules command lines?
+> is needed, we'll need to malloc the amount that still needs to be read
+> then probably copy that into a struct to modify (and ignore the bits
+> we don't understand in the case of a new Linux release adding fields
+> grub doesn't have yet).
+>
+> Sorry for all the questions, I want to ensure that I understand what's
 
-I think it in common with others, Why is it special ?
+No problem.
 
-Thanks,
-Michael
+> supposed to be happening first.
 
-> 
-> Daniel
+That is good way to go.
+
+Daniel
 
