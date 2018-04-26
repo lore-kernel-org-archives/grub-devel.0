@@ -1,37 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fBi9P-0007mY-2q
-	for mharc-grub-devel@gnu.org; Thu, 26 Apr 2018 10:45:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39651)
+	id 1fBorZ-0007WE-Pl
+	for mharc-grub-devel@gnu.org; Thu, 26 Apr 2018 17:55:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50082)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fBi9M-0007m3-Dr
-	for grub-devel@gnu.org; Thu, 26 Apr 2018 10:45:34 -0400
+	(envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fBorX-0007W1-Ak
+	for grub-devel@gnu.org; Thu, 26 Apr 2018 17:55:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fBi92-0008Ke-3t
-	for grub-devel@gnu.org; Thu, 26 Apr 2018 10:45:32 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:48791)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fBi91-0008I8-Of
-	for grub-devel@gnu.org; Thu, 26 Apr 2018 10:45:12 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1837827AbeDZOpG (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 26 Apr 2018 16:45:06 +0200
-Date: Thu, 26 Apr 2018 16:45:06 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: lists@colorremedies.com
-Cc: grub-devel@gnu.org, dkiper@net-space.pl
-Subject: Re: grub-mkconfig does not fsync() or sync() - can result in boot
-	failure
-Message-ID: <20180426144506.GD2406@router-fw-old.local.net-space.pl>
-References: <CAJCQCtS9vaFy6DmnGZQ8V6G4zMtnOAfzqLuwwjy_=9FcLyYa2A@mail.gmail.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJCQCtS9vaFy6DmnGZQ8V6G4zMtnOAfzqLuwwjy_=9FcLyYa2A@mail.gmail.com>
-User-Agent: Mutt/1.3.28i
+	(envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fBorU-0002uf-9C
+	for grub-devel@gnu.org; Thu, 26 Apr 2018 17:55:35 -0400
+Received: from genode.genode-labs.com ([94.130.141.228]:47770)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fBorT-0002uI-VD
+	for grub-devel@gnu.org; Thu, 26 Apr 2018 17:55:32 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=genode-labs.com; s=2018-03; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:MIME-Version:Date:Message-ID:From:References:Cc:To:Subject:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=/g36fLxgBEHbXUDap6YnOQW/m8UP7MnAw2E5v6kcBcs=;
+	b=nkLd0sNBvKm+H+zAeryw1SKk9J
+	9jIALZMyWvcJeuOxjSnAp4nc2Ot92/9Q5Igd9vFNDMpwKBooOi7k46rUqc9Vvw8shMP2SA0sioIxI
+	It2VR3ex8O4ZEU6Rcx9ylEaSQnZOPCjNketPzdGS9pLn9Vte5Zyv/H6BiGI2kh9t1Sb/n+PRpUWMi
+	Gavp6u1VLOBYulAIR8fqiP4BNj0MrH+utxe0ZA4N3cokzUaYXUZHBOJgqy9oLWcEeX+0J7x40BNtJ
+	pirFxvTzkAVAa/JNrEjjSRA8ZHaYNuwGrdzI/GRa/lShNAV7Xvs0asaftTytqVHG8SGWTB/E14bni
+	Ykk8SRcw==;
+Received: by genode.genode-labs.com (Exim 4.89) with esmtpsa
+	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+	(envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fBorP-000399-K6 ; Thu, 26 Apr 2018 23:55:28 +0200
+Subject: Re: Multiboot ELF segment handling patch
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+References: <bff37177-f1b5-d1b2-aef4-622634d9d7fc@genode-labs.com>
+	<20180406122809.GA22814@router-fw-old.local.net-space.pl>
+	<a2b0cff0-df48-20cc-7349-16e579f798b8@genode-labs.com>
+	<20180417194011.GI21283@router-fw-old.local.net-space.pl>
+	<ab777b5a-3c79-b08b-0b6b-a3692183ff2b@genode-labs.com>
+	<20180424104257.GC13459@router-fw-old.local.net-space.pl>
+From: Alexander Boettcher <alexander.boettcher@genode-labs.com>
+Message-ID: <ad0c869e-ac97-eaab-7413-166a487adb41@genode-labs.com>
+Date: Thu, 26 Apr 2018 23:55:22 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.7.0
+MIME-Version: 1.0
+In-Reply-To: <20180424104257.GC13459@router-fw-old.local.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-Spam_score: 0.0
+X-Spam_score_int: 0
+X-Spam_bar: /
+X-Spam_report: NO_RELAYS=-0.001,URIBL_BLOCKED=0.001
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 185.15.1.105
+X-Received-From: 94.130.141.228
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,52 +69,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Apr 2018 14:45:34 -0000
+X-List-Received-Date: Thu, 26 Apr 2018 21:55:36 -0000
 
-On Tue, Apr 24, 2018 at 08:48:05PM -0600, Chris Murphy wrote:
-> Hi,
->
-> I've done a 'UB's docs then it would be perfect. -ff -o stracegrub.out grub-mkconfig' and there is no
-> fsync() or sync() at all, so this does not seem crash safe for either
-> non-journaled or journaled file systems.
->
-> The most typical result is the grub.cfg is stale, the grub.cfg.new is
-> truncated. This isn't in a state a lot of users will even understand, it's
-> going to be a silent failure by booting an older kernel. And many distros
-> hide the menu by default so a user would not know unless they go looking
-> for a problem.
->
-> Note that fsync() is not adequate for journaled file systems, changes might
-> only be in the journal which GRUB does not read, so it can still see stale
-> data until kernel code does log replay and fixes up the file system for
-> GRUB to read at the next reboot.
->
-> And there's a further adorable aspect of XFS where sync() behaves the same
-> way, only log replay makes the file system consistent. ext4 and Btrfs
-> appear to flush everything on sync().
->
-> XFS devs have insisted this is correct behavior, that the file system
-> metadata is all on disk, and it's not their problem GRUB can't do log
-> replay, if GRUB requires the log flushed, then it needs to call
-> FIFREEZE/FITHAW. No joke.
->
-> Hence I filed this bug a few months ago.
-> https://savannah.gnu.org/bugs/index.php?52657
->
-> Anyway, in my limited testing, just adding sync on the 3rd to last line of
-> grub-mkconfig, right above
->
-> gettext "done" >&2
->
-> fixes this problem on all file systems except XFS, which is a lot better
-> than nothing. I really don't think it's ok for grub-mkconfig to assume
-> something else is going to properly sync, unmount, or remount-ro whatever
-> file system the grub.cfg is being written to. grub-mkconfig needs to take
-> responsibility for its own action, and ensure complete and full commit of
-> its changes before exit.
+On 24.04.2018 12:42, Daniel Kiper wrote:
+> On Mon, Apr 23, 2018 at 08:26:34PM +0200, Alexander Boettcher wrote:
+>> On 17.04.2018 21:40, Daniel Kiper wrote
+>>>> The overriden memory may contain device memory (vga text mode e.g.), which
+>>>> leads to strange boot behaviour.
+>>>
+>>> Have you been able to take a look at memory allocator/relocator code why
+>>> this happened?
+>>
+>> for me it looks like, that either already
+>> grub_relocator_alloc_chunk_addr or at latest
+>> grub_relocator_prepare_relocs should bail out with an error, if the
+>> memory range of the VGA memory (0xa0000 ++) is covered.
+> 
+> Exactly!
+> 
+>> What I don't know, respectively didn't found in the code, how and where
+>> this information about this VGA text memory area is excluded/reserved
+>> from the allocator/reallocator. Maybe you can give me a hint ?
+> 
+> I have skimmed through the code and I think that you should take
+> a look at grub-core/kern/i386/pc/init.c, grub-core/kern/mm.c and
+> grub-core/lib/relocator.c. At first sight it looks that
+> grub-core/kern/i386/pc/init.c:grub_machine_init() is the
+> most interesting thing.
+> 
+> I hope that helps. If you have further questions drop me a line.
+> 
+> Thank you for taking a stab at this.
 
-May I ask you to post a patch here? If you could add this nice description
-into GRUB's docs then it would be perfect.
+The whole lower 1M physical memory is reserved and not available for use
+(done by grub-core/kern/i386/pc/init.c), but effectively ignored by
+grub_relocator_alloc_chunk_addr for the non relocatable case during
+multiboot segment load.
 
-Daniel
+The adjust_limits call in grub_relocator_alloc_chunk_addr mainly sets
+the min_addr to 0 and max_addr to end of physical memory. So
+grub_relocator_alloc_chunk_addr will ever find a piece of (higher)
+memory, mainly ignoring the target address (which is reserved, e.g.
+below 1M).
+
+The showcase code snippet below catches the case now. I don't know
+whether it is correct nor do I like it ...
+
+What do you think ?
+
+
+Alex
+
+
+--- a/grub-core/lib/relocator.c
++++ b/grub-core/lib/relocator.c
+@@ -1226,7 +1237,7 @@ adjust_limits (struct grub_relocator *rel,
+ grub_err_t
+ grub_relocator_alloc_chunk_addr (struct grub_relocator *rel,
+ 				 grub_relocator_chunk_t *out,
+-				 grub_phys_addr_t target, grub_size_t size)
++				 grub_phys_addr_t target, grub_size_t size, int relocatable)
+ {
+   struct grub_relocator_chunk *chunk;
+   grub_phys_addr_t min_addr = 0, max_addr;
+@@ -1250,6 +1263,10 @@ grub_relocator_alloc_chunk_addr (struct
+grub_relocator *rel,
+ 		(unsigned long long) min_addr, (unsigned long long) max_addr,
+ 		(unsigned long long) target);
+
++  if (!relocatable &&
++      !malloc_in_range (rel, target, target + size, 1, size, chunk, 0, 1))
++    return grub_error (GRUB_ERR_BUG, "target memory not available");
++
+   do
+     {
+       /* A trick to improve Linux allocation.  */
+
+-- 
+Alexander Boettcher
+Genode Labs
+
+http://www.genode-labs.com - http://www.genode.org
+
+Genode Labs GmbH - Amtsgericht Dresden - HRB 28424 - Sitz Dresden
+Geschäftsführer: Dr.-Ing. Norman Feske, Christian Helmuth
 
