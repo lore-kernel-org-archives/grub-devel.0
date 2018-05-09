@@ -1,52 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fGVr9-0003FC-NY
-	for mharc-grub-devel@gnu.org; Wed, 09 May 2018 16:38:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53319)
+	id 1fGVrB-0003H3-KI
+	for mharc-grub-devel@gnu.org; Wed, 09 May 2018 16:38:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52553)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@inwind.it>) id 1fGUxO-0001tu-MC
-	for grub-devel@gnu.org; Wed, 09 May 2018 15:41:00 -0400
+	(envelope-from <kreijack@inwind.it>) id 1fGUtg-000666-Vh
+	for grub-devel@gnu.org; Wed, 09 May 2018 15:37:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@inwind.it>) id 1fGUxL-0003Rf-G9
-	for grub-devel@gnu.org; Wed, 09 May 2018 15:40:58 -0400
-Received: from smtp-36-i6.italiaonline.it ([213.209.14.36]:43182
+	(envelope-from <kreijack@inwind.it>) id 1fGUtf-00028t-63
+	for grub-devel@gnu.org; Wed, 09 May 2018 15:37:08 -0400
+Received: from smtp-36-i6.italiaonline.it ([213.209.14.36]:36883
 	helo=libero.it)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <kreijack@inwind.it>) id 1fGUxL-0003RR-4B
-	for grub-devel@gnu.org; Wed, 09 May 2018 15:40:55 -0400
+	(Exim 4.71) (envelope-from <kreijack@inwind.it>) id 1fGUte-00027H-Sb
+	for grub-devel@gnu.org; Wed, 09 May 2018 15:37:07 -0400
 Received: from venice.bhome ([84.223.216.156]) by smtp-36.iol.local with SMTP
-	id GUxJfOHAUxK79GUxJf6W7n; Wed, 09 May 2018 21:40:53 +0200
+	id GUtefOEs0xK79GUtef6VIq; Wed, 09 May 2018 21:37:06 +0200
 x-libjamoibt: 1601
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=inwind.it; s=s2014;
-	t=1525894853; bh=0WrajTGyZwmsvI8ojJhrl6v+V0yaVxcRlKSubqAJInY=;
-	h=Reply-To:Subject:To:References:From:Date:In-Reply-To;
-	b=fRdT2dq6r/eLxsz9tjO+MhmLhga2NdOf8rqkMjpKA+z3FBITBamVBr6AOIjRevRGe
-	yYmYEigfxVzhIw/6MgMAa6peBGThnF0aS52P5UNqivvJDgAK7QL8C+414A+ePnWqkC
-	XWzuvvV1ziPf+EIUXFZVuDTCM/9SqZabGKZW3pY/qgj5o/M6vW2MBmd1x4/zKNr9+p
-	XgJN4XB7jJqU52YMCz2WnY6FkuxWD4R4vwsgNOnmYpOm910Dojrvudmq6kTx2ZVpDI
-	nAKaLR/JDKgkn/r6ZRZHVBoz6B/NCAFRHfRT17q8VxHEWm5BciP5OX+eCahfKamGnj
-	hCwV0Ih79AkBg==
+	t=1525894626; bh=xyr+en5bW56HkTkyTJwAHJGVZMX7YacRQXtGVMBDjW8=;
+	h=Reply-To:Subject:To:References:From:Cc:Date:In-Reply-To;
+	b=dtuzAg60in0kajUB/qDwLcWNU18gb1s7Px8Y0cOgP7XWfRM9TsJnjQZw7RkRcndzh
+	wWwhBUMfpksAySIO6cVx/paFndQ8xdRwc7NjEPHqpvvTXHmuKGI1xr7JwpgvRRdiML
+	HWzVkXEw8JhvhfWYJYwAvE4wbQY+Fw9t0dGcgkJ/npHAbE/akVkZZcWz6xyF8sSx0C
+	5M+I+zcIAUlE4XAWMpaVJvVMn4tbef1lw+fOLCxomCCLAGYiwOY/XPyq//AGfOF3Ke
+	tO+bosZJUe6C5vB1aDOXrppI4dKCNPrgMoYSUCi28oSiS+TYwf+iaJDb6BIWg0bF3m
+	Rnbh+WbzBbyDQ==
 X-CNFS-Analysis: v=2.2 cv=WJIPZjkR c=1 sm=1 tr=0
 	a=aJCR3EiSKf4gI6xYJITVbg==:117 a=aJCR3EiSKf4gI6xYJITVbg==:17
-	a=IkcTkHD0fZMA:10 a=y4var56W6aEAlv5SNEEA:9 a=QEXdDO2ut3YA:10
+	a=IkcTkHD0fZMA:10 a=xfQKHaE16hmAYtcBtbcA:9 a=hm-2nwfnNe_oKp26:21
+	a=X8QDJT-2OaSWqFlv:21 a=QEXdDO2ut3YA:10
 Reply-To: kreijack@inwind.it
-Subject: Re: [PATCH 7/7] Add raid6 recovery.
-To: Daniel Kiper <dkiper@net-space.pl>,
-	The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 5/7] Refactor the code of read from disk
+To: Daniel Kiper <dkiper@net-space.pl>
 References: <20180424191316.11031-1-kreijack@inwind.it>
-	<20180424191316.11031-8-kreijack@inwind.it>
-	<20180509165814.GH25320@router-fw-old.local.net-space.pl>
+	<20180424191316.11031-6-kreijack@inwind.it>
+	<20180509142633.GF25320@router-fw-old.local.net-space.pl>
 From: Goffredo Baroncelli <kreijack@inwind.it>
-Message-ID: <7d7da3eb-ae48-280c-29a7-a221553d2dbb@inwind.it>
-Date: Wed, 9 May 2018 21:40:53 +0200
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <4c7a3634-a280-82cc-1f22-c7bd4ba063f7@inwind.it>
+Date: Wed, 9 May 2018 21:37:05 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.7.0
 MIME-Version: 1.0
-In-Reply-To: <20180509165814.GH25320@router-fw-old.local.net-space.pl>
+In-Reply-To: <20180509142633.GF25320@router-fw-old.local.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4wfOThsBiJukDyQVc+MwHvCotoFoToR75nFj+QnxBSFtX6pP+q82rOu75KOunPBSq4Q8p1bEh9g6zkLOOOHWy/eFK1zEEERN0jcOWOtHdMdGvftDXVj4+T
-	3dfLTUWeKdxCJOA+uZ5Tm1E5OSJ6myewzFkSxWQT0td0sF+kchpZrJUlYrRfVKX1m9w2Pmv4k8O1EW9BQLoDReHK4QZ2kTR3cSs=
+X-CMAE-Envelope: MS4wfAhfE5LUFtirGVuIetDK82FQ6ogMQ1udowjzTCWJnvDPrYSL+jowDrPUSD4Lcx96pfCxl9ypLo9FRQbRcIG3bpCycOETWOv9dMsNsGdFOLNFzI3RkR24
+	kvjIK9m2PTzqMxgaQWUv4Hq9rqAL44hMSL0FoV8ehdiRhHmIXSp2ilWtLzUGcMDPByR8tLqBXr5u02yYTLXKi7/2EBVkRuH7e4E=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
 X-Received-From: 213.209.14.36
 X-Mailman-Approved-At: Wed, 09 May 2018 16:38:30 -0400
@@ -61,279 +62,177 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 May 2018 19:41:00 -0000
+X-List-Received-Date: Wed, 09 May 2018 19:37:10 -0000
 
-On 05/09/2018 06:58 PM, Daniel Kiper wrote:
-> On Tue, Apr 24, 2018 at 09:13:16PM +0200, Goffredo Baroncelli wrote:
->> The code origins from "raid6_recovery.c". The code was changed because the
->> original one assumed that both the disk address and size are multiple of
->> GRUB_DISK_SECTOR_SIZE. This is not true for grub btrfs driver.
->>
->> The code was made more generalized using a function pointer for reading
->> the data from the memory or disk.
->>
+On 05/09/2018 04:26 PM, Daniel Kiper wrote:
+> On Tue, Apr 24, 2018 at 09:13:14PM +0200, Goffredo Baroncelli wrote:
+>> This is a preparatory patch, to help the adding of the raid5/6 recovery code
+> 
+> OK, but please tell us why this patch is needed?
+
+I will put this commit message:
+
+  Refactor the code that read from disk
+
+  This is a preparatory patch, to help the adding of the raid5/6 recovery code.
+  In case of availability of all disks, this code is good for all the RAID
+  profiles. However in case of failure, the error handling is quite different.
+  Refactoring this code increases the general readability.
+
+> 
 >> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
 >> ---
->>  grub-core/fs/btrfs.c | 211 +++++++++++++++++++++++++++++++++++++++++--
->>  1 file changed, 204 insertions(+), 7 deletions(-)
+>>  grub-core/fs/btrfs.c | 111 ++++++++++++++++++++++++-------------------
+>>  1 file changed, 62 insertions(+), 49 deletions(-)
 >>
 >> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
->> index 5c76a68f3..195313a31 100644
+>> index d6c3adbe4..697322125 100644
 >> --- a/grub-core/fs/btrfs.c
 >> +++ b/grub-core/fs/btrfs.c
->> @@ -30,6 +30,7 @@
->>  #include <grub/i18n.h>
->>  #include <grub/btrfs.h>
->>  #include <grub/crypto.h>
->> +#include <grub/diskfilter.h>
->>
->>  GRUB_MOD_LICENSE ("GPLv3+");
->>
->> @@ -695,19 +696,215 @@ rebuild_raid5 (struct raid56_buffer *buffers, grub_uint64_t nstripes,
->>                         csize);
+>> @@ -623,6 +623,47 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id)
+>>    return ctx.dev_found;
 >>  }
 >>
->> +
->> +/* copied from raid6_recover */
->> +/* x**y.  */
->> +static grub_uint8_t powx[255 * 2];
->> +/* Such an s that x**s = y */
->> +static unsigned powx_inv[256];
->> +static const grub_uint8_t poly = 0x1d;
-> 
-> Could you define this as a constant?
-In the original code from raid6_recover.c is the same. I prefer to not diverge too much.
-> 
->> +static void
->> +grub_raid_block_mulx (unsigned mul, char *buf, grub_size_t size)
->> +{
->> +  grub_size_t i;
->> +  grub_uint8_t *p;
->> +
->> +  p = (grub_uint8_t *) buf;
->> +  for (i = 0; i < size; i++, p++)
->> +    if (*p)
->> +      *p = powx[mul + powx_inv[*p]];
->> +}
->> +
->> +static void
->> +grub_raid6_init_table (void)
->> +{
->> +  unsigned i;
->> +
->> +  grub_uint8_t cur = 1;
->> +  for (i = 0; i < 255; i++)
->> +    {
->> +      powx[i] = cur;
->> +      powx[i + 255] = cur;
->> +      powx_inv[cur] = i;
->> +      if (cur & 0x80)
->> +	cur = (cur << 1) ^ poly;
->> +      else
->> +	cur <<= 1;
->> +    }
->> +}
-> 
-> Could not we do this as a static? It is initialized only once.
-Ditto
-
-> 
->> +static unsigned
->> +mod_255 (unsigned x)
->> +{
->> +  while (x > 0xff)
->> +    x = (x >> 8) + (x & 0xff);
->> +  if (x == 0xff)
->> +    return 0;
->> +  return x;
->> +}
->> +
->> +typedef grub_err_t (* raid_recover_read_t)(void *data, int disk_nr,
->> +					   grub_uint64_t addr, void *dest,
->> +					   grub_size_t size);
->> +#if 0
->> +/*
->> + * code example to be used in raid6_recover.
->> + */
 >> +static grub_err_t
->> +raid_recover_read_diskfilter_array (void *data, int disk_nr,
->> +				    grub_uint64_t sector,
->> +				    void *buf, grub_size_t size)
+>> +btrfs_read_from_chunk (struct grub_btrfs_data *data,
+>> +		       struct grub_btrfs_chunk_item *chunk,
+>> +		       grub_uint64_t stripen, grub_uint64_t stripe_offset,
+>> +		       int redundancy, grub_uint64_t csize,
+>> +		       void *buf)
 >> +{
->> +    struct grub_diskfilter_segment *array = data;
->> +    return grub_diskfilter_read_node (&array->nodes[disk_nr],
->> +				      (grub_disk_addr_t)sector,
->> +				      size >> GRUB_DISK_SECTOR_BITS, buf);
->> +}
->> +#endif
-> 
-> Please drop this.
-See below
-
-> 
 >> +
->> +static grub_err_t
->> +raid_recover_read_raid56_buffer (void *data, int disk_nr, grub_uint64_t addr,
->> +                                 void *dest, grub_size_t size)
->> +{
->> +    struct raid56_buffer *buffers = data;
+>> +    struct grub_btrfs_chunk_stripe *stripe;
+>> +    grub_disk_addr_t paddr;
+>> +    grub_device_t dev;
+>> +    grub_err_t err;
 >> +
->> +    (void)addr;
-> 
-> "grub_uint64_t addr __attribute__ ((unused))" in prototype definition?
-It is ugly ! :-)
-> 
->> +    grub_memcpy(dest, buffers[disk_nr].buf, size);
+>> +    stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1);
+>> +    /* Right now the redundancy handling is easy.
+>> +       With RAID5-like it will be more difficult.  */
+>> +    stripe += stripen + redundancy;
 >> +
->> +    grub_errno = buffers[disk_nr].ok ? GRUB_ERR_NONE : GRUB_ERR_READ_ERROR;
->> +    return grub_errno;
->> +}
+>> +    paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
 >> +
->> +static grub_err_t
->> +grub_raid6_recover (void *data, grub_uint64_t nstripes, int disknr, int p,
->> +                    char *buf, grub_uint64_t sector, grub_size_t size,
->> +		    raid_recover_read_t read_func, int layout)
->> +{
->> +  int i, q, pos;
->> +  int bad1 = -1, bad2 = -1;
->> +  char *pbuf = 0, *qbuf = 0;
->> +  static int table_initializated = 0;
+>> +    grub_dprintf ("btrfs", "stripe %" PRIxGRUB_UINT64_T
+>> +		  " maps to 0x%" PRIxGRUB_UINT64_T "\n",
+>> +		  stripen, stripe->offset);
+>> +    grub_dprintf ("btrfs", "reading paddr 0x%" PRIxGRUB_UINT64_T "\n", paddr);
 >> +
->> +  if (!table_initializated)
->> +    {
->> +      grub_raid6_init_table();
->> +      table_initializated = 1;
->> +    }
+>> +    dev = find_device (data, stripe->device_id);
+>> +    if (!dev)
+>> +      {
+>> +	grub_dprintf ("btrfs",
+>> +		      "couldn't find a necessary member device "
+>> +		      "of multi-device filesystem\n");
+>> +	grub_errno = GRUB_ERR_NONE;
+>> +	return GRUB_ERR_READ_ERROR;
+>> +      }
 >> +
->> +  pbuf = grub_zalloc (size);
->> +  if (!pbuf)
->> +    goto quit;
->> +
->> +  qbuf = grub_zalloc (size);
->> +  if (!qbuf)
->> +    goto quit;
->> +
->> +  q = p + 1;
->> +  if (q == (int) nstripes)
->> +    q = 0;
->> +
->> +  pos = q + 1;
->> +  if (pos == (int) nstripes)
->> +    pos = 0;
->> +
->> +  for (i = 0; i < (int) nstripes - 2; i++)
->> +    {
->> +      int c;
->> +      if (layout & GRUB_RAID_LAYOUT_MUL_FROM_POS)
->> +	c = pos;
->> +      else
->> +	c = i;
->> +      if (pos == disknr)
->> +        bad1 = c;
->> +      else
->> +        {
->> +	  if (!read_func(data, pos, sector, buf, size))
->> +            {
->> +              grub_crypto_xor (pbuf, pbuf, buf, size);
->> +              grub_raid_block_mulx (c, buf, size);
->> +              grub_crypto_xor (qbuf, qbuf, buf, size);
->> +            }
->> +          else
->> +            {
->> +              /* Too many bad devices */
->> +              if (bad2 >= 0)
->> +                goto quit;
->> +
->> +              bad2 = c;
->> +              grub_errno = GRUB_ERR_NONE;
->> +            }
->> +        }
->> +
->> +      pos++;
->> +      if (pos == (int) nstripes)
->> +        pos = 0;
->> +    }
->> +
->> +  /* Invalid disknr or p */
->> +  if (bad1 < 0)
->> +    goto quit;
->> +
->> +  if (bad2 < 0)
->> +    {
->> +      /* One bad device */
->> +      if (!read_func(data, p, sector, buf, size))
->> +        {
->> +          grub_crypto_xor (buf, buf, pbuf, size);
->> +          goto quit;
->> +        }
->> +
->> +      grub_errno = GRUB_ERR_NONE;
->> +      if (read_func(data, q, sector, buf, size))
->> +        goto quit;
->> +
->> +      grub_crypto_xor (buf, buf, qbuf, size);
->> +      grub_raid_block_mulx (255 - bad1, buf,
->> +                           size);
->> +    }
->> +  else
->> +    {
->> +      /* Two bad devices */
->> +      unsigned c;
->> +
->> +      if (read_func(data, p, sector, buf, size))
->> +        goto quit;
->> +
->> +      grub_crypto_xor (pbuf, pbuf, buf, size);
->> +
->> +      if (read_func(data, q, sector, buf, size))
->> +        goto quit;
->> +
->> +      grub_crypto_xor (qbuf, qbuf, buf, size);
->> +
->> +      c = mod_255((255 ^ bad1)
->> +		  + (255 ^ powx_inv[(powx[bad2 + (bad1 ^ 255)] ^ 1)]));
->> +      grub_raid_block_mulx (c, qbuf, size);
->> +
->> +      c = mod_255((unsigned) bad2 + c);
->> +      grub_raid_block_mulx (c, pbuf, size);
->> +
->> +      grub_crypto_xor (pbuf, pbuf, qbuf, size);
->> +      grub_memcpy (buf, pbuf, size);
->> +    }
->> +
->> +quit:
-> 
-> One space before the label please?
-ok
-> 
->> +  grub_free (pbuf);
->> +  grub_free (qbuf);
->> +
->> +  return grub_errno;
+>> +    err = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
+>> +			  paddr & (GRUB_DISK_SECTOR_SIZE - 1),
+>> +			  csize, buf);
+>> +    return err;
 >> +}
 >> +
->> +/* end copy */
->>  static void
->>  rebuild_raid6 (struct raid56_buffer *buffers, grub_uint64_t nstripes,
->>                 grub_uint64_t csize, grub_uint64_t parities_pos, void *dest,
->>                 grub_uint64_t stripen)
+>>  static grub_err_t
+>>  grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>>  			 void *buf, grub_size_t size, int recursion_depth)
+>> @@ -636,7 +677,6 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>>        grub_err_t err = 0;
+>>        struct grub_btrfs_key key_out;
+>>        int challoc = 0;
+>> -      grub_device_t dev;
+>>        struct grub_btrfs_key key_in;
+>>        grub_size_t chsize;
+>>        grub_disk_addr_t chaddr;
+>> @@ -825,55 +865,28 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>>  	if (csize > (grub_uint64_t) size)
+>>  	  csize = size;
 >>
->>  {
->> -  (void)buffers;
->> -  (void)nstripes;
->> -  (void)csize;
->> -  (void)parities_pos;
->> -  (void)dest;
->> -  (void)stripen;
->> -  grub_dprintf ("btrfs", "called rebuild_raid6(), NOT IMPLEMENTED\n");
->> +  grub_raid6_recover (buffers, nstripes, stripen, parities_pos,
->> +		      dest, 0, csize,
->> +		      raid_recover_read_raid56_buffer, 0);
+>> -	for (j = 0; j < 2; j++)
+>> +	err = GRUB_ERR_NONE + 1;
+>> +
+>> +	for (j = 0; j < 2 && err != GRUB_ERR_NONE; j++)
+>>  	  {
+>> -	    for (i = 0; i < redundancy; i++)
+>> -	      {
+>> -		struct grub_btrfs_chunk_stripe *stripe;
+>> -		grub_disk_addr_t paddr;
+>> -
+>> -		stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1);
+>> -		/* Right now the redundancy handling is easy.
+>> -		   With RAID5-like it will be more difficult.  */
+>> -		stripe += stripen + i;
+>> -
+>> -		paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
+>> -
+>> -		grub_dprintf ("btrfs", "chunk 0x%" PRIxGRUB_UINT64_T
+>> -			      "+0x%" PRIxGRUB_UINT64_T
+>> -			      " (%d stripes (%d substripes) of %"
+>> -			      PRIxGRUB_UINT64_T ") stripe %" PRIxGRUB_UINT64_T
+>> -			      " maps to 0x%" PRIxGRUB_UINT64_T "\n",
+>> -			      grub_le_to_cpu64 (key->offset),
+>> -			      grub_le_to_cpu64 (chunk->size),
+>> -			      grub_le_to_cpu16 (chunk->nstripes),
+>> -			      grub_le_to_cpu16 (chunk->nsubstripes),
+>> -			      grub_le_to_cpu64 (chunk->stripe_length),
+>> -			      stripen, stripe->offset);
+>> -		grub_dprintf ("btrfs", "reading paddr 0x%" PRIxGRUB_UINT64_T
+>> -			      " for laddr 0x%" PRIxGRUB_UINT64_T "\n", paddr,
+>> -			      addr);
+>> -
+>> -		dev = find_device (data, stripe->device_id);
+>> -		if (!dev)
+>> -		  {
+>> -		    grub_dprintf ("btrfs",
+>> -				  "couldn't find a necessary member device "
+>> -				  "of multi-device filesystem\n");
+>> -		    err = grub_errno;
+>> -		    grub_errno = GRUB_ERR_NONE;
+>> -		    continue;
+>> -		  }
+>> -
+>> -		err = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
+>> -				      paddr & (GRUB_DISK_SECTOR_SIZE - 1),
+>> -				      csize, buf);
+>> -		if (!err)
+>> -		  break;
+>> -		grub_errno = GRUB_ERR_NONE;
+>> -	      }
+>> -	    if (i != redundancy)
+>> -	      break;
+>> +	    grub_dprintf ("btrfs", "chunk 0x%" PRIxGRUB_UINT64_T
+>> +			  "+0x%" PRIxGRUB_UINT64_T
+>> +			  " (%d stripes (%d substripes) of %"
+>> +			  PRIxGRUB_UINT64_T ") \n",
+>> +			  grub_le_to_cpu64 (key->offset),
+>> +			  grub_le_to_cpu64 (chunk->size),
+>> +			  grub_le_to_cpu16 (chunk->nstripes),
+>> +			  grub_le_to_cpu16 (chunk->nsubstripes),
+>> +			  grub_le_to_cpu64 (chunk->stripe_length));
+>> +	    grub_dprintf ("btrfs", "reading laddr 0x%" PRIxGRUB_UINT64_T "\n",
+>> +			  addr);
+>> +
+>> +	    err = GRUB_ERR_NONE + 1;
+>> +	    for (i = 0; i < redundancy && err != GRUB_ERR_NONE; i++)
+>> +		 err = btrfs_read_from_chunk (data, chunk, stripen,
+>> +					      stripe_offset,
+>> +					      i,     /* redundancy */
+>> +					      csize, buf);
 > 
-> grub_raid6_recover() should be called directly from right place.
+> It seems to me that this patch does more than it is told in commit message.
+> At least it plays some games with debug messages? Could you split this
+> patch into logical parts or if it is not possible could you say in the
+> commit message why are you doing this and that?
 
-replacing raid_recover_read_raid56_buffer() with raid_recover_read_diskfilter_array(), could allow to use grub_raid6_recover() even in the grub-core/disk/raid6_recover.c. This is the reason of "double call".
+I had some trouble in understanding the original code, because the mixing of
+the "retry" logic and the "reading logic". So I refactored the "reading logic",
+which helped also to implement the retry logic for the RAID5/6.
 
+The log is the same, however the caller and the called doesn't have the
+same information (the caller has access to the "key" variable, and the
+called has access to the "stripe" variable). So I split the log depending
+by the information available.
 
 > 
 > Daniel
