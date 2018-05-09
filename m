@@ -1,33 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fGPWh-0008K3-0K
-	for mharc-grub-devel@gnu.org; Wed, 09 May 2018 09:53:03 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41813)
+	id 1fGPeD-0002F4-8e
+	for mharc-grub-devel@gnu.org; Wed, 09 May 2018 10:00:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43571)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fGPWe-0008Jx-Dm
-	for grub-devel@gnu.org; Wed, 09 May 2018 09:53:01 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fGPeB-0002Dt-2n
+	for grub-devel@gnu.org; Wed, 09 May 2018 10:00:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fGPWb-0004sL-CD
-	for grub-devel@gnu.org; Wed, 09 May 2018 09:53:00 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:45006)
+	(envelope-from <dkiper@net-space.pl>) id 1fGPe7-0001Dp-Tf
+	for grub-devel@gnu.org; Wed, 09 May 2018 10:00:47 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:45023)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fGPWb-0004qn-26
-	for grub-devel@gnu.org; Wed, 09 May 2018 09:52:57 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fGPe7-0001Ab-JK
+	for grub-devel@gnu.org; Wed, 09 May 2018 10:00:43 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1838986AbeEINwz (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 9 May 2018 15:52:55 +0200
-Date: Wed, 9 May 2018 15:52:55 +0200
+	id S1838981AbeEIOAl (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 9 May 2018 16:00:41 +0200
+Date: Wed, 9 May 2018 16:00:41 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Goffredo Baroncelli <kreijack@inwind.it>
-Subject: Re: [PATCH 2/7] Add helper to check the btrfs header.
-Message-ID: <20180509135255.GC25320@router-fw-old.local.net-space.pl>
+Subject: Re: [PATCH 3/7] Move from the find_device the error logging logic to
+	the callee.
+Message-ID: <20180509140041.GD25320@router-fw-old.local.net-space.pl>
 References: <20180424191316.11031-1-kreijack@inwind.it>
-	<20180424191316.11031-3-kreijack@inwind.it>
+	<20180424191316.11031-4-kreijack@inwind.it>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180424191316.11031-3-kreijack@inwind.it>
+In-Reply-To: <20180424191316.11031-4-kreijack@inwind.it>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -43,55 +44,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 May 2018 13:53:01 -0000
+X-List-Received-Date: Wed, 09 May 2018 14:00:48 -0000
 
-On Tue, Apr 24, 2018 at 09:13:11PM +0200, Goffredo Baroncelli wrote:
-> This helper was used in few places to help the debugging. As conservative
-> approach, in case of error it is only logged.
-
-Could you explain in the commit message why we are so conservative here?
-
+On Tue, Apr 24, 2018 at 09:13:12PM +0200, Goffredo Baroncelli wrote:
 > Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
 > ---
->  grub-core/fs/btrfs.c | 22 +++++++++++++++++++++-
->  1 file changed, 21 insertions(+), 1 deletion(-)
+>  grub-core/fs/btrfs.c | 6 +++---
+>  1 file changed, 3 insertions(+), 3 deletions(-)
 >
 > diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> index b0032ea46..01a1fc7a1 100644
+> index 01a1fc7a1..745bb854e 100644
 > --- a/grub-core/fs/btrfs.c
 > +++ b/grub-core/fs/btrfs.c
-> @@ -77,7 +77,8 @@ struct btrfs_header
->  {
->    grub_btrfs_checksum_t checksum;
->    grub_btrfs_uuid_t uuid;
-> -  grub_uint8_t dummy[0x30];
-> +  grub_uint64_t bytenr;
-> +  grub_uint8_t dummy[0x28];
->    grub_uint32_t nitems;
->    grub_uint8_t level;
->  } GRUB_PACKED;
-> @@ -286,6 +287,23 @@ free_iterator (struct grub_btrfs_leaf_descriptor *desc)
->    grub_free (desc->data);
->  }
->
-> +static grub_err_t
-> +check_btrfs_header (struct grub_btrfs_data *data, struct btrfs_header *header,
-> +                    grub_disk_addr_t addr)
-> +{
-> +  if (grub_le_to_cpu64 (header->bytenr) != addr)
-> +    {
-> +      grub_dprintf ("btrfs", "btrfs_header.bytenr is not addr\n");
-> +      return grub_error (GRUB_ERR_BAD_FS, "header bytenr is not addr");
+> @@ -602,9 +602,6 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
+>      grub_device_iterate (find_device_iter, &ctx);
+>    if (!ctx.dev_found)
+>      {
+> -      grub_error (GRUB_ERR_BAD_FS,
+> -		  N_("couldn't find a necessary member device "
+> -		     "of multi-device filesystem"));
+>        return NULL;
+>      }
+>    data->n_devices_attached++;
+> @@ -862,6 +859,9 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>  		dev = find_device (data, stripe->device_id, j);
+>  		if (!dev)
+>  		  {
+> +		    grub_dprintf ("btrfs",
+> +				  "couldn't find a necessary member device "
+> +				  "of multi-device filesystem\n");
 
-s/is not addr/is not equal node addr/?
-
-> +    }
-> +  if (grub_memcmp (data->sblock.uuid, header->uuid, sizeof(grub_btrfs_uuid_t)))
-> +    {
-> +      grub_dprintf ("btrfs", "btrfs_header.uuid doesn't match\n");
-> +      return grub_error (GRUB_ERR_BAD_FS, "header uuid doesn't match");
-
-s/doesn't match/doesn't match sblock uuid/?
+May I ask you to explain in the commit message why are you doing that?
 
 Daniel
 
