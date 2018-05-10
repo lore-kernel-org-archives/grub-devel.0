@@ -1,55 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fGVrB-0003HQ-Rk
-	for mharc-grub-devel@gnu.org; Wed, 09 May 2018 16:38:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52724)
+	id 1fGmA2-0005QR-S9
+	for mharc-grub-devel@gnu.org; Thu, 10 May 2018 10:03:10 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48810)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@inwind.it>) id 1fGUtx-0006N0-7c
-	for grub-devel@gnu.org; Wed, 09 May 2018 15:37:26 -0400
+	(envelope-from <mcpain@basealt.ru>) id 1fGlgc-0004wz-Cn
+	for grub-devel@gnu.org; Thu, 10 May 2018 09:32:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@inwind.it>) id 1fGUtu-0002E0-4g
-	for grub-devel@gnu.org; Wed, 09 May 2018 15:37:25 -0400
-Received: from smtp-36-i6.italiaonline.it ([213.209.14.36]:36883
-	helo=libero.it)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <kreijack@inwind.it>) id 1fGUtt-00027H-Tw
-	for grub-devel@gnu.org; Wed, 09 May 2018 15:37:22 -0400
-Received: from venice.bhome ([84.223.216.156]) by smtp-36.iol.local with SMTP
-	id GUttfOEzexK79GUttf6VMf; Wed, 09 May 2018 21:37:21 +0200
-x-libjamoibt: 1601
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=inwind.it; s=s2014;
-	t=1525894641; bh=ytaesgwHbzP7WxNFlwg5GIv4CD/TfZf6DksDlHArLyI=;
-	h=Reply-To:Subject:To:References:From:Cc:Date:In-Reply-To;
-	b=NZhNp5Wyd9USyIudZWsTV1ZfqJAwn7OlnAKCNNJ608ZjqHTeifQfw09FvWOo5lot/
-	jjP1vziXI8NOAmx8Vz0LsN52DY5lY20tJXK4S2Qm1ZGRS4a7W0gLCkqvqOHhzzCtOA
-	S+9cJiTWDrfGyiHXfWd1Z1m7pQY2+Zk2l6kaIH0G2gXjBVoIGKTEk/NxwnW0i43US+
-	tfQV+TR/c4joeYz4Suu/Z2aA7YUidFPYbLP7HRSefCwJVE1HNgbHGsoyUtYOhPsz8J
-	hoW1JZa7clmFRk3zYGRhkxlENxyNgcOfZQowm+UTNGWzflaTBJcVgr9/05CLrWDy/o
-	TJYZHJT8gZpRA==
-X-CNFS-Analysis: v=2.2 cv=WJIPZjkR c=1 sm=1 tr=0
-	a=aJCR3EiSKf4gI6xYJITVbg==:117 a=aJCR3EiSKf4gI6xYJITVbg==:17
-	a=IkcTkHD0fZMA:10 a=UZ1G41gz5IOPNkMH3jYA:9 a=QEXdDO2ut3YA:10
-Reply-To: kreijack@inwind.it
-Subject: Re: [PATCH 4/7] Avoiding scanning for an already not found device.
-To: Daniel Kiper <dkiper@net-space.pl>
-References: <20180424191316.11031-1-kreijack@inwind.it>
-	<20180424191316.11031-5-kreijack@inwind.it>
-	<20180509140747.GE25320@router-fw-old.local.net-space.pl>
-From: Goffredo Baroncelli <kreijack@inwind.it>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <6e959451-fb72-e1cf-09cf-c1bf73f9b242@inwind.it>
-Date: Wed, 9 May 2018 21:37:18 +0200
+	(envelope-from <mcpain@basealt.ru>) id 1fGlgX-0005Ra-GQ
+	for grub-devel@gnu.org; Thu, 10 May 2018 09:32:46 -0400
+Received: from air.basealt.ru ([194.107.17.39]:57110)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <mcpain@basealt.ru>) id 1fGlgX-0005Qy-40
+	for grub-devel@gnu.org; Thu, 10 May 2018 09:32:41 -0400
+Received: by air.basealt.ru (Postfix, from userid 490)
+	id D93AB589EA0; Thu, 10 May 2018 13:32:38 +0000 (UTC)
+Received: from Work-PC.localdomain (obninsk.basealt.ru [217.15.195.17])
+	by air.basealt.ru (Postfix) with ESMTPSA id 9A5C6589AA4
+	for <grub-devel@gnu.org>; Thu, 10 May 2018 13:32:36 +0000 (UTC)
+From: Oleg Solovyov <mcpain@basealt.ru>
+Subject: [PATCH] Enable /dev/mapper/dm-[0-9]-* scanning
+To: grub-devel@gnu.org
+Message-ID: <6ef0e108-9b3c-0bb8-bf28-7fa013f01963@basealt.ru>
+Date: Thu, 10 May 2018 16:32:46 +0300
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.7.0
 MIME-Version: 1.0
-In-Reply-To: <20180509140747.GE25320@router-fw-old.local.net-space.pl>
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/alternative;
+	boundary="------------314C013A7EF07FC04EBEB4A0"
 Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4wfB81WmEoYuKkWDclmZAAZsY7tb0kmYKrQtclaSkGPkBkpWCTmYV+BmHH9T9PHPKdtsReGAtXh4U1O+WPLPjv5igRwcscGXwanBt++BMU9eLQD9pQT64v
-	ay/Wip2ycSf4NTIKlHkBoWAMVPwmOMnBnre2cAz8d7FLqVDOMuhRSARZML/aZK3J2Zud0STcckTX19tf6nspypnnQap1GhtBrbs=
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 213.209.14.36
-X-Mailman-Approved-At: Wed, 09 May 2018 16:38:30 -0400
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic] [fuzzy]
+X-Received-From: 194.107.17.39
+X-Mailman-Approved-At: Thu, 10 May 2018 10:03:09 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,30 +43,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 May 2018 19:37:26 -0000
+X-List-Received-Date: Thu, 10 May 2018 13:32:47 -0000
 
-On 05/09/2018 04:07 PM, Daniel Kiper wrote:
-> On Tue, Apr 24, 2018 at 09:13:13PM +0200, Goffredo Baroncelli wrote:
->> If a device is missing, create the entry in data->devices_attached[] array.
-> 
-> What kind of entry? Invalid one? Please clarify this.
-> 
->> This avoid un-necessary devices rescan.
->>
->> Signed-off-by: Goffredo Baroncelli <kreikack@inwind.it>
-> 
-> Otherwise LGTM.
-> 
-> Daniel
-> 
+This is a multi-part message in MIME format.
+--------------314C013A7EF07FC04EBEB4A0
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-Avoiding a rescan for a device which was already not founded.
+This code was modified because the original code skips any device with=20
+basename starts with /dm-[0-9]/
+e.g. if the root device path is //dev/mapper/dm-0-luks/ it won't be=20
+detected by grub-probe and "root=3D" parameter in grub.cfg will be empty=20
+and the system will be unbootable unless you manually edit grub.cfg
 
-If a device is not found, record this failure storing NULL in
-data->devices_attached[]. This avoid un-necessary devices rescan, 
-speeding the reading in case of a degraded array.
+BUG: https://savannah.gnu.org/bugs/?53697
 
--- 
-gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
-Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
+> diff --git a/grub/grub-core/osdep/unix/getroot.c=20
+> b/grub/grub-core/osdep/unix/getroot.c
+> index 4bf37b0..2964dcd 100644
+> --- a/grub/grub-core/osdep/unix/getroot.c
+> +++ b/grub/grub-core/osdep/unix/getroot.c
+> @@ -433,7 +433,8 @@ grub_find_device (const char *dir, dev_t dev)
+> =C2=A0=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent->d_name[1] =
+=3D=3D 'm' &&
+> =C2=A0=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent->d_name[2] =
+=3D=3D '-' &&
+> =C2=A0=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent->d_name[3] =
+>=3D '0' &&
+> -=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent->d_name[3] <=3D =
+'9')
+> +=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent->d_name[3] <=3D =
+'9' &&
+> +=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent->d_name[4] =3D=3D=
+ '\0')
+> =C2=A0=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0 continue;
+> =C2=A0#endif
+>
+PS
+I don't know what to do in case of //dev/dm-[0-9]+$/ yet
+
+--------------314C013A7EF07FC04EBEB4A0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+  <head>
+
+    <meta http-equiv=3D"content-type" content=3D"text/html; charset=3Dutf=
+-8">
+  </head>
+  <body text=3D"#000000" bgcolor=3D"#FFFFFF">
+    This code was modified because the original code skips any device
+    with basename starts with <i>dm-[0-9]</i><br>
+    e.g. if the root device path is <i>/dev/mapper/dm-0-luks</i> it
+    won't be detected by grub-probe and "root=3D" parameter in grub.cfg
+    will be empty and the system will be unbootable unless you manually
+    edit grub.cfg<br>
+    <br>
+    BUG: <a class=3D"moz-txt-link-freetext" href=3D"https://savannah.gnu.=
+org/bugs/?53697">https://savannah.gnu.org/bugs/?53697</a><br>
+    <br>
+    <blockquote type=3D"cite">diff --git
+      a/grub/grub-core/osdep/unix/getroot.c
+      b/grub/grub-core/osdep/unix/getroot.c<br>
+      index 4bf37b0..2964dcd 100644<br>
+      --- a/grub/grub-core/osdep/unix/getroot.c<br>
+      +++ b/grub/grub-core/osdep/unix/getroot.c<br>
+      @@ -433,7 +433,8 @@ grub_find_device (const char *dir, dev_t dev)<b=
+r>
+      =C2=A0=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent-&gt;d_n=
+ame[1] =3D=3D 'm' &amp;&amp;<br>
+      =C2=A0=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent-&gt;d_n=
+ame[2] =3D=3D '-' &amp;&amp;<br>
+      =C2=A0=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent-&gt;d_n=
+ame[3] &gt;=3D '0' &amp;&amp;<br>
+      -=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent-&gt;d_name[3=
+] &lt;=3D '9')<br>
+      +=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent-&gt;d_name[3=
+] &lt;=3D '9' &amp;&amp;<br>
+      +=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 ent-&gt;d_name[4=
+] =3D=3D '\0')<br>
+      =C2=A0=C2=A0=C2=A0=C2=A0 =C2=A0=C2=A0=C2=A0 continue;<br>
+      =C2=A0#endif<br>
+      =C2=A0
+      <br>
+    </blockquote>
+    PS<br>
+    I don't know what to do in case of <i>/dev/dm-[0-9]+$</i> yet<br>
+  </body>
+</html>
+
+--------------314C013A7EF07FC04EBEB4A0--
 
