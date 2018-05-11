@@ -1,42 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fGri8-00006R-DV
-	for mharc-grub-devel@gnu.org; Thu, 10 May 2018 15:58:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48381)
+	id 1fH23b-0007WT-KU
+	for mharc-grub-devel@gnu.org; Fri, 11 May 2018 03:01:35 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49571)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fGri5-00004w-Vw
-	for grub-devel@gnu.org; Thu, 10 May 2018 15:58:43 -0400
+	(envelope-from <mchang@suse.com>) id 1fH23V-0007WE-Sh
+	for grub-devel@gnu.org; Fri, 11 May 2018 03:01:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fGri2-00076s-3G
-	for grub-devel@gnu.org; Thu, 10 May 2018 15:58:42 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:47782)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fGri1-00075x-NI
-	for grub-devel@gnu.org; Thu, 10 May 2018 15:58:38 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1835510AbeEJT6c (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 10 May 2018 21:58:32 +0200
-Date: Thu, 10 May 2018 21:58:32 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: alexander.boettcher@genode-labs.com
-Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
-Subject: Re: Multiboot ELF segment handling patch
-Message-ID: <20180510195832.GM25320@router-fw-old.local.net-space.pl>
-References: <bff37177-f1b5-d1b2-aef4-622634d9d7fc@genode-labs.com>
-	<20180406122809.GA22814@router-fw-old.local.net-space.pl>
-	<a2b0cff0-df48-20cc-7349-16e579f798b8@genode-labs.com>
-	<20180417194011.GI21283@router-fw-old.local.net-space.pl>
-	<ab777b5a-3c79-b08b-0b6b-a3692183ff2b@genode-labs.com>
-	<20180424104257.GC13459@router-fw-old.local.net-space.pl>
-	<ad0c869e-ac97-eaab-7413-166a487adb41@genode-labs.com>
-Mime-Version: 1.0
+	(envelope-from <mchang@suse.com>) id 1fH23P-0002Ne-Ql
+	for grub-devel@gnu.org; Fri, 11 May 2018 03:01:30 -0400
+Received: from prv3-mh.provo.novell.com ([137.65.250.26]:56138)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1fH23P-0002Mi-HY
+	for grub-devel@gnu.org; Fri, 11 May 2018 03:01:23 -0400
+Received: from mazu (prv-ext-foundry1int.gns.novell.com [137.65.251.240])
+	by prv3-mh.provo.novell.com with ESMTP (TLS encrypted);
+	Fri, 11 May 2018 01:01:07 -0600
+Date: Fri, 11 May 2018 15:01:03 +0800
+From: Michael Chang <mchang@suse.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, phcoder@gmail.com
+Subject: Re: [PATCH] pass kernel command line as verbatim
+Message-ID: <20180511065512.zvwuwzg234tqlzi3@mazu>
+Mail-Followup-To: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
+	phcoder@gmail.com
+References: <20180411085854.vjhgkax6ue7ecius@mazu>
+	<20180411091703.z3eypksfbwvdtsrj@mazu>
+	<20180417163706.GC21283@router-fw-old.local.net-space.pl>
+	<20180418070715.xrkhl5v3fgnaxgyk@mazu>
+	<20180424100321.GA13459@router-fw-old.local.net-space.pl>
+	<20180426084103.ri7vf6tkm5wijabe@mazu>
+	<20180509132356.GA25320@router-fw-old.local.net-space.pl>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ad0c869e-ac97-eaab-7413-166a487adb41@genode-labs.com>
-User-Agent: Mutt/1.3.28i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 185.15.1.105
+In-Reply-To: <20180509132356.GA25320@router-fw-old.local.net-space.pl>
+User-Agent: NeoMutt/20170421 (1.8.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 137.65.250.26
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,103 +48,153 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 May 2018 19:58:43 -0000
+X-List-Received-Date: Fri, 11 May 2018 07:01:34 -0000
 
-On Thu, Apr 26, 2018 at 11:55:22PM +0200, Alexander Boettcher wrote:
-> On 24.04.2018 12:42, Daniel Kiper wrote:
-> > On Mon, Apr 23, 2018 at 08:26:34PM +0200, Alexander Boettcher wrote:
-> >> On 17.04.2018 21:40, Daniel Kiper wrote
-> >>>> The overriden memory may contain device memory (vga text mode e.g.), which
-> >>>> leads to strange boot behaviour.
-> >>>
-> >>> Have you been able to take a look at memory allocator/relocator code why
-> >>> this happened?
-> >>
-> >> for me it looks like, that either already
-> >> grub_relocator_alloc_chunk_addr or at latest
-> >> grub_relocator_prepare_relocs should bail out with an error, if the
-> >> memory range of the VGA memory (0xa0000 ++) is covered.
+On Wed, May 09, 2018 at 03:23:56PM +0200, Daniel Kiper wrote:
+> On Thu, Apr 26, 2018 at 04:42:30PM +0800, Michael Chang wrote:
+> > On Tue, Apr 24, 2018 at 12:03:21PM +0200, Daniel Kiper wrote:
+> > > On Wed, Apr 18, 2018 at 03:07:15PM +0800, Michael Chang wrote:
+> > > > On Tue, Apr 17, 2018 at 06:37:06PM +0200, Daniel Kiper wrote:
+> > > > > On Wed, Apr 11, 2018 at 05:17:03PM +0800, Michael Chang wrote:
+> > > > > > And this bug report seems relevant ..
+> > > > > >
+> > > > > > https://savannah.gnu.org/bugs/?49937
+> > > > > >
+> > > > > > On Wed, Apr 11, 2018 at 04:58:54PM +0800, Michael Chang wrote:
+> > > > > > > The command line has been processed by grub shell, then the result is expected
+> > > > > > > to be passed to kernel command line as verbatim according to the grub manual
+> > > > > > > [1][2].
+> > > > > > >
+> > > > > > > This patch removes extra escape character added as it helps nothing but only
+> > > > > > > creates trouble as you want them to be literal. Besides the surrounding
+> > > > > > > double-quotes added is kept as it used to protect space.
+> > > > >
+> > > > > CC-ing Vladmir.
+> > > > >
+> > > > > Hmmm... Have you tested this patch on all platforms supported by GRUB2?
+> > > >
+> > > > AFAICS, it affects boot protocols of which grub supports in commands like
+> > > > linux, multiboot, xen_hypervisor and so on. Non of them will intepret escape
+> > > > sequence and are pretty straightforward in composition -- In general, use space
+> > > > to delimit options and quote the options by double quotes once they contain any
+> > > > space.
+> > > >
+> > > > > I understand that current behavior is not accepted on some but I have
+> > > > > a feeling that somebody make it work in that way due to some reason.
+> > > > > Sadly I cannot find anything about that in git log. So, I have to think
+> > > > > how to cope with that. Or...
+> > > >
+> > > > As a side note, we had a down stream bug report that udev generates symlink
+> > > > names containing '\' character, and with the current grub command processing
+> > > > it's never possible to use those symlinks as kernel command line option, as the
+> > > > character is either stripped or doubled.
+> > >
+> > > I understand your problem but I am afraid about compatibility. I would
+> > > agree if you change the behavior here and introduce a shell variable to
+> > > disable that change. If nobody will complain for some time then we can
+> > > drop that variable a leave new desired behavior. Does it make sense?
 > >
-> > Exactly!
+> > Yes, it makes sense. But here I have another idea that can be helpful if we
+> > want to have one grub.cfg working on all versions. With the shell variable is
+> > not possible as the result is either breaking in one way or not.
 > >
-> >> What I don't know, respectively didn't found in the code, how and where
-> >> this information about this VGA text memory area is excluded/reserved
-> >> from the allocator/reallocator. Maybe you can give me a hint ?
-> >
-> > I have skimmed through the code and I think that you should take
-> > a look at grub-core/kern/i386/pc/init.c, grub-core/kern/mm.c and
-> > grub-core/lib/relocator.c. At first sight it looks that
-> > grub-core/kern/i386/pc/init.c:grub_machine_init() is the
-> > most interesting thing.
-> >
-> > I hope that helps. If you have further questions drop me a line.
-> >
-> > Thank you for taking a stab at this.
->
-> The whole lower 1M physical memory is reserved and not available for use
-> (done by grub-core/kern/i386/pc/init.c), but effectively ignored by
-> grub_relocator_alloc_chunk_addr for the non relocatable case during
-> multiboot segment load.
->
-> The adjust_limits call in grub_relocator_alloc_chunk_addr mainly sets
-> the min_addr to 0 and max_addr to end of physical memory. So
-> grub_relocator_alloc_chunk_addr will ever find a piece of (higher)
-> memory, mainly ignoring the target address (which is reserved, e.g.
-> below 1M).
->
-> The showcase code snippet below catches the case now. I don't know
-> whether it is correct nor do I like it ...
->
-> What do you think ?
->
->
-> Alex
->
->
-> --- a/grub-core/lib/relocator.c
-> +++ b/grub-core/lib/relocator.c
-> @@ -1226,7 +1237,7 @@ adjust_limits (struct grub_relocator *rel,
->  grub_err_t
->  grub_relocator_alloc_chunk_addr (struct grub_relocator *rel,
->  				 grub_relocator_chunk_t *out,
-> -				 grub_phys_addr_t target, grub_size_t size)
-> +				 grub_phys_addr_t target, grub_size_t size, int relocatable)
->  {
->    struct grub_relocator_chunk *chunk;
->    grub_phys_addr_t min_addr = 0, max_addr;
-> @@ -1250,6 +1263,10 @@ grub_relocator_alloc_chunk_addr (struct
-> grub_relocator *rel,
->  		(unsigned long long) min_addr, (unsigned long long) max_addr,
->  		(unsigned long long) target);
->
-> +  if (!relocatable &&
-> +      !malloc_in_range (rel, target, target + size, 1, size, chunk, 0, 1))
-> +    return grub_error (GRUB_ERR_BUG, "target memory not available");
-> +
->    do
->      {
->        /* A trick to improve Linux allocation.  */
+> > It borrows the same idea of using feature variable to determine what current
+> > build can support at run time, and thus allow to use another set of settings
+> > like GRUB_CMDLINE_LINUX_V2 to override cmdline for the new sytax. It is fine to
+> > not specify GRUB_CMDLINE_LINUX_V2, in that we will use GRUB_CMDLINE_LINUX.
+> 
+> I prefer something which is common for all boot protocols instead of
+> something specific for a given one, in this case Linux one.
 
-AIUI grub_relocator_alloc_chunk_addr() should allocate memory region
-with exact properties, i.e, target and size. So, I think that relocatable
-argument does not make sense here. However, I have a feeling that this
-piece of code is a problem:
+I think the same idea can extend to other protocol family's GRUB_CMDLINE_*
+simple config settings, say GRUB_CMDLINE_XEN, GRUB_CMDLINE_NETBSD and so on,
+here Linux is used as an example.
 
-1255          /* A trick to improve Linux allocation.  */
-1256    #if defined (__i386__) || defined (__x86_64__)
-1257          if (target < 0x100000)
-1258            if (malloc_in_range (rel, rel->highestnonpostaddr, ~(grub_addr_t)0, 1,
-1259                                 size, chunk, 0, 1))
-1260              {
-1261                if (rel->postchunks > chunk->src)
-1262                  rel->postchunks = chunk->src;
-1263                break;
-1264              }
-1265    #endif
+We probably need to consider whereas the grub.cfg could be sourced with
+different versions of grub by which the flag is not intepreted.
 
-There is a chance that if you comment it out then Multiboot/Multiboot2
-will work as expected. If it is true then we have to think how to
-fix it and do not break Linux boot.
+> 
+> > > And I have a question about space (what about tab?): why it is quoted
+> > > if, AIUI, kernel command line should not be processed at this point?
+> > > Should not it be created earlier properly? I mean with required quotes.
+> >
+> > The command line arguments will be processed by grub shell before passing them
+> > to kernel command line. They will evaluate quotes (among other things) and
+> > extract string from them. As a helper, the result can be observed by "echo"
+> > command.
+> >
+> >   grub> echo abc="foo bar"
+> >   abc=foo bar
+> 
+> Sure thing. So, I think that you have to escape all special characters
+> for GRUB shell before putting a given command line into grub.cfg.
+> I understand that it can be difficult in current shell based config
+> generator but you should try...
 
-Daniel
+Yes, we can accept it this way because we know what's happening. But for most
+other people don't expect this to be true especially when the document is also
+misleading. Also linux(bash) shell processing has added more complexity making
+more confuse.
+
+Simpl put, The abc="foo bar" (compared to abc=\"foo bar\") has been in
+wildspread use as it's quite common in specifying command lines, changing it
+here would likely introduce more impact for what has been deployed and in use
+..
+
+> 
+> > As you can see, we have to add the quotes back here then it can be passed to
+> > kernel command line as one option.
+> >
+> >   "abc=foo bar"
+> 
+> "abc=foo bar" != abc="foo bar". This behavior can potentially create
+> issues on systems which use measurement/signing to protect the configs,
+> etc. So, I think that command lines should be properly escaped before
+> putting them into grub.cfg and GRUB should not be allowed to do anything
+> with them including quoting.
+
+Good catch. I think it is suffice to overwhelmed me on the attempt trying to
+get less people impacted through keeping the behavior of automatic quoting
+strings with space. 
+
+> 
+> > There could have other cases needs additional processing, but as a rule of
+> > thumb I think we should avoid them as much as possible unless strickly
+> > necessary. We need a "preditable" result that stays the same by means of echo
+> > command's output.
+> 
+> Exactly!
+
+Please note there's "as much as possible unless strictly necessary " in above
+sentense but we may agree to have no exception here. :)
+
+> 
+> > For the question of tab, I did not investigate. I think it will be the same
+> > with other characters unless it possessed special meaning to grub's shell
+> > syntax...
+> 
+> Probably requires the same escaping/quoting as space. Of course before
+> putting it into grub.cfg. Please look above for more details.
+
+Yes.
+
+> 
+> > > Hmmm... What about modules command lines?
+> >
+> > I think it in common with others, Why is it special ?
+> 
+> I am asking because some boot protocols, e.g. Multiboot family, allows
+> passing some arguments to modules too. So, these arguments should be
+> treated in the same way as the kernel arguments are treated.
+
+Yes, use Xen as an example, the module(xen kernel) shares the same
+GRUB_CMDLINE_LINUX with linux kernel unless you're overriding them with
+GRUB_CMDLINE_LINUX_XEN_REPLACE. There could have been other modules doing it
+differently but I am not aware of ...
+
+Thanks,
+Michael
+
+> 
+> Daniel
 
