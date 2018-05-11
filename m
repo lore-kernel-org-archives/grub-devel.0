@@ -1,62 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fHDfB-0008Ki-0t
-	for mharc-grub-devel@gnu.org; Fri, 11 May 2018 15:25:09 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38390)
+	id 1fHEw2-0006tF-Gg
+	for mharc-grub-devel@gnu.org; Fri, 11 May 2018 16:46:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43132)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fHDf7-00088y-Tt
-	for grub-devel@gnu.org; Fri, 11 May 2018 15:25:07 -0400
+	(envelope-from <kreijack@libero.it>) id 1fHEAA-0005nE-PB
+	for grub-devel@gnu.org; Fri, 11 May 2018 15:57:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fHDf6-0001x3-QK
-	for grub-devel@gnu.org; Fri, 11 May 2018 15:25:05 -0400
-Received: from mail-wr0-x241.google.com ([2a00:1450:400c:c0c::241]:46786)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fHDf6-0001wp-Js
-	for grub-devel@gnu.org; Fri, 11 May 2018 15:25:04 -0400
-Received: by mail-wr0-x241.google.com with SMTP id a12-v6so6321301wrn.13
-	for <grub-devel@gnu.org>; Fri, 11 May 2018 12:25:04 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=7tFmHQ3cMg9l8FpS5JmUU5YnRlSnrEubPFbOJqMyjtk=;
-	b=gJqUAbZqZXJ7fbRZsD5e7AcMPLoaaeATYt2uqUGWvDtTCMHDP2Up1wTulKiTIm861f
-	Agg+4nxJRBwu9kKOud0nRHaAfaSkI4cz6J6kWwmu4nUJBiBF39Q9CgmHAmguEqMVnlL9
-	51t7B2SPDycZGcGXIZ1JOmmeUBNEMiAq0EjZ4R9n3yzXnkRitb2VvS8IvJl9hKHzVMnP
-	SMcAuHzHyHHOc56Tr8RPoqk38GtAP9Hx5+jKPRAcl325MNyZiMRuyGN+b+7jqXg+ZfY6
-	fn8DR/NK4BlXo7qfcuY2dENT33HEqktGj0mYBY8IcPDZkT13zLsOt/QIntM3Si/CSa2m
-	nHiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=7tFmHQ3cMg9l8FpS5JmUU5YnRlSnrEubPFbOJqMyjtk=;
-	b=M0XIJ+kyWrOq4vAsffU+FmQzs2eRMwQqlWAlQCKLIdOIxGF0MnKRSDXpF/+CzWVIwZ
-	TwWNEyucMltK7iVKJF7I7XkLgaDs0AtdWWOfgPcEfRfjNyNsn50/lA2n0g2sDOenlCz1
-	AFjS6Bg2q3NZ7xDp+0FWQ6RV25EJAooWPfo7cJdd39jYhIk33EF4TdDeRcJb5UF0b2ZB
-	0QyBvF07FkxNxjVk/iQXuQrKVBXcYNTMzd/f7ELwKNwyrM5ocHuxBg6slN2xaJSR4NQm
-	OHjiW3+WgALR70XSTAIxtYeiCiXuMtT9ScORF57mw2Np9ZC3qPEe8qI2KXUyI0mZcgJz
-	CJMQ==
-X-Gm-Message-State: ALKqPweliSG7Ris7GRCLnWKA8541JfcavW3dbqYM5RJ5fLKFQL6Q6Ui1
-	qv8HPoMbztx87s+Z0r8wqsqHcQ==
-X-Google-Smtp-Source: AB8JxZqRzM6egvF3k+YnkvHl+7/v9hHRmWFbm0pYoUiiaW80pm5Qa8LmU6Y+Fq+EL/Q2PMK4qJQdww==
-X-Received: by 2002:adf:8248:: with SMTP id 66-v6mr205041wrb.127.1526066703373;
-	Fri, 11 May 2018 12:25:03 -0700 (PDT)
-Received: from venice.bhome (94-38-18-100.adsl-ull.clienti.tiscali.it.
-	[94.38.18.100]) by smtp.gmail.com with ESMTPSA id
-	m134-v6sm3495664wmg.13.2018.05.11.12.25.02
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 11 May 2018 12:25:02 -0700 (PDT)
-From: Goffredo Baroncelli <kreijack@gmail.com>
-X-Google-Original-From: Goffredo Baroncelli <kreijack@inwind.it>
-To: grub-devel@gnu.org
-Cc: Goffredo Baroncelli <kreijack@inwind.it>
-Subject: [PATCH 8/8] Add raid6 recovery for a btrfs filesystem.
-Date: Fri, 11 May 2018 21:24:46 +0200
-Message-Id: <20180511192446.15942-9-kreijack@inwind.it>
-X-Mailer: git-send-email 2.17.0
-In-Reply-To: <20180511192446.15942-1-kreijack@inwind.it>
+	(envelope-from <kreijack@libero.it>) id 1fHEA7-0000yS-Mj
+	for grub-devel@gnu.org; Fri, 11 May 2018 15:57:10 -0400
+Received: from smtp-33-i6.italiaonline.it ([213.209.14.33]:60368
+	helo=libero.it)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1fHEA7-0000y5-Ep
+	for grub-devel@gnu.org; Fri, 11 May 2018 15:57:07 -0400
+Received: from venice.bhome ([94.38.18.100]) by smtp-33.iol.local with SMTP
+	id HEA3fFXFTgMjOHEA4f5LTE; Fri, 11 May 2018 21:57:04 +0200
+x-libjamoibt: 1601
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2014;
+	t=1526068624; bh=EBtJnbWeFay1/tsNjgyljMbS8z0k9DhpEhHXWWlqGo4=;
+	h=Reply-To:Subject:To:References:From:Date:In-Reply-To;
+	b=mkqSdm1HLVACPQUioLyjj3DUQb8DS3OdyGg4gjP5uxDWnZ1AO7e2cCVUmxK1vKub7
+	PKx0sZmfU2ejdzKQNcfq1kfLMR025bgp9FeXtD0uVPyjSJikKqXEC8XKlBQxBYt4Ny
+	1YK7WY0UguPsmDl5w3eKuU2msLIJmELzd3CnQhTZgH/gUlGS0A9kKlK0bkN3bgT2Qf
+	DKOoxHtnTtYdeIzy43FXc+7lTyc+WXpmDYDP1RRCuqv4BefL/IQtELwgqBoiOkjQ/0
+	UruYZdOHJJsqBlYghtzNGjxq1V8WOgNLerNaJsYkjF/Eehwv4+9wwCxnWiHUdwBWZZ
+	c1NG+7oAwBjAg==
+X-CNFS-Analysis: v=2.2 cv=LflM0nXi c=1 sm=1 tr=0
+	a=4LoCrcBMRqL4odG3ybmcaQ==:117 a=4LoCrcBMRqL4odG3ybmcaQ==:17
+	a=IkcTkHD0fZMA:10 a=jXwKZe5OvfTQcHNxxy8A:9 a=QEXdDO2ut3YA:10
+Reply-To: kreijack@inwind.it
+Subject: [PATCH V3] Add support for BTRFS raid5/6 to GRUB
+To: Goffredo Baroncelli <kreijack@gmail.com>, grub-devel@gnu.org
 References: <20180511192446.15942-1-kreijack@inwind.it>
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c0c::241
+From: Goffredo Baroncelli <kreijack@libero.it>
+Message-ID: <2a89b749-9cb1-d8a3-77a8-7e072b336070@libero.it>
+Date: Fri, 11 May 2018 21:57:03 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.7.0
+MIME-Version: 1.0
+In-Reply-To: <20180511192446.15942-1-kreijack@inwind.it>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4wfGLVK8KAjeLzCtVHpjdw5BcNJXu/TvsHqrT+szrW4lzbw/iBEEhsX7WQYp8ZNk7Set6J7XDPG2GSnJcgKBZlptvUeE4W+/7uBalo4JX8O3ohDMM2HI53
+	k7XTOTZZrBZIJdngjAoWUHdNNbeCaVuvoEyDj5urtLB82xfiuja4AI7uoXV9MkOiY61ZjXTrlgFOEw==
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 213.209.14.33
+X-Mailman-Approved-At: Fri, 11 May 2018 16:46:37 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,111 +58,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 May 2018 19:25:07 -0000
+X-List-Received-Date: Fri, 11 May 2018 19:57:11 -0000
 
-Add the raid6 recovery, in order to use a raid6 filesystem even if some
-disks (up to two) are missing.
-This code use the old md raid6 code already present in grub.
+I was wrong this is the V3 patches set ; the subject is wrong. Sorry for the inconvenient.
 
-Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
----
- grub-core/fs/btrfs.c | 43 +++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 39 insertions(+), 4 deletions(-)
+On 05/11/2018 09:24 PM, Goffredo Baroncelli wrote:
+> Hi All,
+> 
+> the aim of this patches set is to provide support for a BTRFS raid5/6
+> filesystem in GRUB.
+> 
+> The first patch, implements the basic support for raid5/6. I.e this works when
+> all the disks are present.
+> 
+> The next 4 patches, are preparatory ones.
+> 
+> The 6th patch implements the raid5 recovery for btrfs (i.e. handling the
+> disappearing of 1 disk).
+> The 7th patch makes the code for handling the raid6 recovery more generic.
+> The last one implements the raid6 recovery for btrfs (i.e. handling the
+> disappearing up to two disks).
+> 
+> I tested the code in grub-emu, and it works (for me) both with all the disks,
+> and with some disks missing. I checked the crc32 calculated from grub and
+> from linux and these matched. Finally I checked if the support for md raid6 
+> still works properly, and it does (with all the drives and with up to 2 drives
+> missing)
+> 
+> Comments are welcome.
+> 
+> Changelog
+> v1: initial support for btrfs raid5/6. No recovery allowed
+> v2: full support for btrfs raid5/6. Recovery allowed
+> v3: some minor cleanup suggested by Daniel Kiper; reusing the
+>     original raid6 recovery code of grub
+> 
+> 
+> BR
+> G.Baroncelli
+> 
+> 
 
-diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index 8d72607d1..07e9db910 100644
---- a/grub-core/fs/btrfs.c
-+++ b/grub-core/fs/btrfs.c
-@@ -30,6 +30,7 @@
- #include <grub/i18n.h>
- #include <grub/btrfs.h>
- #include <grub/crypto.h>
-+#include <grub/diskfilter.h>
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
-@@ -696,11 +697,36 @@ rebuild_raid5 (struct raid56_buffer *buffers, grub_uint64_t nstripes,
-                        csize);
- }
- 
-+static grub_err_t
-+raid_recover_read_raid56_buffer (void *data, int disk_nr, grub_uint64_t addr,
-+                                 void *dest, grub_size_t size)
-+{
-+    struct raid56_buffer *buffers = data;
-+
-+    (void)addr;
-+    grub_memcpy(dest, buffers[disk_nr].buf, size);
-+
-+    grub_errno = buffers[disk_nr].data_is_valid ? GRUB_ERR_NONE : 
-+		 GRUB_ERR_READ_ERROR;
-+    return grub_errno;
-+}
-+
-+static void
-+rebuild_raid6 (struct raid56_buffer *buffers, grub_uint64_t nstripes,
-+               grub_uint64_t csize, grub_uint64_t parities_pos, void *dest,
-+               grub_uint64_t stripen)
-+
-+{
-+  grub_raid6_recover_generic (buffers, nstripes, stripen, parities_pos,
-+                              dest, 0, csize,
-+                              raid_recover_read_raid56_buffer, 0);
-+}
-+
- static grub_err_t
- raid56_read_retry (struct grub_btrfs_data *data,
- 		   struct grub_btrfs_chunk_item *chunk,
- 		   grub_uint64_t stripe_offset, grub_uint64_t stripen,
--		   grub_uint64_t csize, void *buf)
-+		   grub_uint64_t csize, void *buf, grub_uint64_t parities_pos)
- {
- 
-   struct raid56_buffer *buffers = NULL;
-@@ -782,6 +808,15 @@ raid56_read_retry (struct grub_btrfs_data *data,
-       ret = GRUB_ERR_READ_ERROR;
-       goto cleanup;
-     }
-+  else if (failed_devices > 2 && (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID6))
-+    {
-+      grub_dprintf ("btrfs",
-+		    "not enough disks for raid6: total %" PRIuGRUB_UINT64_T
-+		    ", missing %" PRIuGRUB_UINT64_T "\n",
-+		    nstripes, failed_devices);
-+      ret = GRUB_ERR_READ_ERROR;
-+      goto cleanup;
-+    }
-   else
-     {
-       grub_dprintf ("btrfs",
-@@ -798,7 +833,7 @@ raid56_read_retry (struct grub_btrfs_data *data,
-     }
-   else
-     {
--      grub_dprintf ("btrfs", "called rebuild_raid6(), NOT IMPLEMENTED\n");
-+      rebuild_raid6 (buffers, nstripes, csize, parities_pos, buf, stripen);
-     }
- 
- cleanup:
-@@ -895,7 +930,7 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 	grub_uint64_t parities_pos = 0;
- 
-         is_raid56 = !!(grub_le_to_cpu64 (chunk->type) &
--		    GRUB_BTRFS_CHUNK_TYPE_RAID5);
-+		    (GRUB_BTRFS_CHUNK_TYPE_RAID5|GRUB_BTRFS_CHUNK_TYPE_RAID6));
- 
- 	if (grub_le_to_cpu64 (chunk->size) <= off)
- 	  {
-@@ -1084,7 +1119,7 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 					     csize, buf);
- 		if (err != GRUB_ERR_NONE)
- 		  err = raid56_read_retry (data, chunk, stripe_offset,
--					   stripen, csize, buf);
-+					   stripen, csize, buf, parities_pos);
- 	      }
- 
- 	    if (err == GRUB_ERR_NONE)
+
 -- 
-2.17.0
-
+gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
+Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
 
