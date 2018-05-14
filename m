@@ -1,33 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fIInr-00008F-Gc
-	for mharc-grub-devel@gnu.org; Mon, 14 May 2018 15:06:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47852)
+	id 1fIIox-0000Sw-58
+	for mharc-grub-devel@gnu.org; Mon, 14 May 2018 15:07:43 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48320)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fIIno-00007k-37
-	for grub-devel@gnu.org; Mon, 14 May 2018 15:06:33 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fIIov-0000Sb-4r
+	for grub-devel@gnu.org; Mon, 14 May 2018 15:07:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fIInj-0008Q6-TQ
-	for grub-devel@gnu.org; Mon, 14 May 2018 15:06:32 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:53440)
+	(envelope-from <dkiper@net-space.pl>) id 1fIIor-0001iI-2k
+	for grub-devel@gnu.org; Mon, 14 May 2018 15:07:41 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:53445)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fIInj-0008NI-IK
-	for grub-devel@gnu.org; Mon, 14 May 2018 15:06:27 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fIIoq-0001gd-Mu
+	for grub-devel@gnu.org; Mon, 14 May 2018 15:07:36 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1839488AbeENTGZ (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 14 May 2018 21:06:25 +0200
-Date: Mon, 14 May 2018 21:06:25 +0200
+	id S1839486AbeENTHf (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 14 May 2018 21:07:35 +0200
+Date: Mon, 14 May 2018 21:07:35 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Goffredo Baroncelli <kreijack@inwind.it>, dkiper@net-space.pl
-Subject: Re: [PATCH 8/8] Add raid6 recovery for a btrfs filesystem.
-Message-ID: <20180514190625.GI8760@router-fw-old.local.net-space.pl>
+Subject: Re: [PATCH 7/8] Make more generic the code for raid6 rebuilding
+Message-ID: <20180514190735.GJ8760@router-fw-old.local.net-space.pl>
 References: <20180511192446.15942-1-kreijack@inwind.it>
-	<20180511192446.15942-9-kreijack@inwind.it>
+	<20180511192446.15942-8-kreijack@inwind.it>
+	<20180514185710.GH8760@router-fw-old.local.net-space.pl>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180511192446.15942-9-kreijack@inwind.it>
+In-Reply-To: <20180514185710.GH8760@router-fw-old.local.net-space.pl>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -43,79 +44,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 May 2018 19:06:33 -0000
+X-List-Received-Date: Mon, 14 May 2018 19:07:42 -0000
 
-On Fri, May 11, 2018 at 09:24:46PM +0200, Goffredo Baroncelli wrote:
-> Add the raid6 recovery, in order to use a raid6 filesystem even if some
-> disks (up to two) are missing.
-> This code use the old md raid6 code already present in grub.
-
-Please fix the commit message formating.
-
-> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
-> ---
->  grub-core/fs/btrfs.c | 43 +++++++++++++++++++++++++++++++++++++++----
->  1 file changed, 39 insertions(+), 4 deletions(-)
+On Mon, May 14, 2018 at 08:57:10PM +0200, Daniel Kiper wrote:
+> On Fri, May 11, 2018 at 09:24:45PM +0200, Goffredo Baroncelli wrote:
+> > The original grub code which handles the recovery of a raid6 disks array
+> > assumes that all the read are multiple of 1 << GRUB_DISK_SECTOR_BITS and
 >
-> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> index 8d72607d1..07e9db910 100644
-> --- a/grub-core/fs/btrfs.c
-> +++ b/grub-core/fs/btrfs.c
-> @@ -30,6 +30,7 @@
->  #include <grub/i18n.h>
->  #include <grub/btrfs.h>
->  #include <grub/crypto.h>
-> +#include <grub/diskfilter.h>
+> s/the read/reads/
 >
->  GRUB_MOD_LICENSE ("GPLv3+");
+> > it also assumes that all the I/O is done via the struct
+> > grub_diskfilter_segment.
+> > This is not true for the btrfs code. In order to reuse the native
+> > grub_raid6_recover() code, it is modified to not call
+> > grub_diskfilter_read_node directly, but to call an handler passed
+> > as argument.
 >
-> @@ -696,11 +697,36 @@ rebuild_raid5 (struct raid56_buffer *buffers, grub_uint64_t nstripes,
->                         csize);
->  }
+> Could you fix the formating? Currently it is difficult to read.
 >
-> +static grub_err_t
-> +raid_recover_read_raid56_buffer (void *data, int disk_nr, grub_uint64_t addr,
-> +                                 void *dest, grub_size_t size)
+> > Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+> > ---
+> >  grub-core/disk/raid6_recover.c | 52 ++++++++++++++++++++++------------
+> >  include/grub/diskfilter.h      |  9 ++++++
+> >  2 files changed, 43 insertions(+), 18 deletions(-)
+> >
+> > diff --git a/grub-core/disk/raid6_recover.c b/grub-core/disk/raid6_recover.c
+> > index aa674f6ca..1b37d0552 100644
+> > --- a/grub-core/disk/raid6_recover.c
+> > +++ b/grub-core/disk/raid6_recover.c
+> > @@ -74,14 +74,25 @@ mod_255 (unsigned x)
+> >  }
+> >
+> >  static grub_err_t
+> > -grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
+> > -                    char *buf, grub_disk_addr_t sector, grub_size_t size)
+> > +raid_recover_read_diskfilter_array (void *data, int disk_nr,
+>
+> s/raid_recover_read_diskfilter_array/raid6_read_node_gen/
 
-s/raid_recover_read_raid56_buffer/raid6_recover_read_node/
-
-> +{
-> +    struct raid56_buffer *buffers = data;
-> +
-> +    (void)addr;
-
-I do not like this. grub_uint64_t addr __attribute__ ((unused))" in
-prototype definition please.
-
-> +    grub_memcpy(dest, buffers[disk_nr].buf, size);
-> +
-> +    grub_errno = buffers[disk_nr].data_is_valid ? GRUB_ERR_NONE :
-> +		 GRUB_ERR_READ_ERROR;
-> +    return grub_errno;
-> +}
-> +
-> +static void
-> +rebuild_raid6 (struct raid56_buffer *buffers, grub_uint64_t nstripes,
-> +               grub_uint64_t csize, grub_uint64_t parities_pos, void *dest,
-> +               grub_uint64_t stripen)
-
-struct as a argument?
-
-> +
-> +{
-> +  grub_raid6_recover_generic (buffers, nstripes, stripen, parities_pos,
-> +                              dest, 0, csize,
-> +                              raid_recover_read_raid56_buffer, 0);
-> +}
-> +
->  static grub_err_t
->  raid56_read_retry (struct grub_btrfs_data *data,
->  		   struct grub_btrfs_chunk_item *chunk,
->  		   grub_uint64_t stripe_offset, grub_uint64_t stripen,
-> -		   grub_uint64_t csize, void *buf)
-> +		   grub_uint64_t csize, void *buf, grub_uint64_t parities_pos)
-
-struct as a argument?
+s/raid_recover_read_diskfilter_array/raid6_recover_read_node_gen/
 
 Daniel
 
