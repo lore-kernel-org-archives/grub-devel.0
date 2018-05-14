@@ -1,38 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fIIox-0000Sw-58
-	for mharc-grub-devel@gnu.org; Mon, 14 May 2018 15:07:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48320)
+	id 1fIItg-0001EE-Mu
+	for mharc-grub-devel@gnu.org; Mon, 14 May 2018 15:12:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49015)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fIIov-0000Sb-4r
-	for grub-devel@gnu.org; Mon, 14 May 2018 15:07:42 -0400
+	(envelope-from <chris@colorremedies.com>) id 1fIIte-0001Dn-NH
+	for grub-devel@gnu.org; Mon, 14 May 2018 15:12:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fIIor-0001iI-2k
-	for grub-devel@gnu.org; Mon, 14 May 2018 15:07:41 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:53445)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fIIoq-0001gd-Mu
-	for grub-devel@gnu.org; Mon, 14 May 2018 15:07:36 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1839486AbeENTHf (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 14 May 2018 21:07:35 +0200
-Date: Mon, 14 May 2018 21:07:35 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
+	(envelope-from <chris@colorremedies.com>) id 1fIIta-00019P-Jb
+	for grub-devel@gnu.org; Mon, 14 May 2018 15:12:34 -0400
+Received: from mail-ot0-x22f.google.com ([2607:f8b0:4003:c0f::22f]:46175)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <chris@colorremedies.com>)
+	id 1fIIta-00016I-BI
+	for grub-devel@gnu.org; Mon, 14 May 2018 15:12:30 -0400
+Received: by mail-ot0-x22f.google.com with SMTP id t1-v6so15575932ott.13
+	for <grub-devel@gnu.org>; Mon, 14 May 2018 12:12:28 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=colorremedies-com.20150623.gappssmtp.com; s=20150623;
+	h=mime-version:sender:from:date:message-id:subject:to;
+	bh=bFK88KUpVg5tgWC6KTJ8ohnzSo903ttW3GrcoJop/RA=;
+	b=y+CXTDsrZNhCXu2YA7l3bK6jVfBoBAUxLw+zKVHKi3az5VY3HklnuRG9SvUpgb23vC
+	xUL7pVvRQKQFRsOo9eBhDfp0e1ug343vK2aQiZfIg9ck+CsfsP9dSv6Ndwr6/1O+x3Ay
+	S4PoxOSYpDvJkmkjToxIFu7m10WoCM0deNW6zDasEzqI7sAMPNaJl4FPOFPJkdWUhdBl
+	EsUTHTv/EWpfSnHv/OobOiIrNpjBFyPlBCmO0ljBmjcNP70leicyaSardnOmEo46ofs1
+	zTFTIT3OZItU9WVRZUlH2BTdx5AACsP/QHs5pJwtXxyikKdBQEq6qRBAqPYVIlGKsaZK
+	ovVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:sender:from:date:message-id:subject
+	:to; bh=bFK88KUpVg5tgWC6KTJ8ohnzSo903ttW3GrcoJop/RA=;
+	b=OQ9TN1USNpQaZzgmhSRWID7Ejz/020QfXDju2r0Nda7UBYiIjFdrK3uq/3J+wyg14F
+	hXh4e5Hx5f/wo85kS9G2Zy5fVBxkyxlDL/nQCF3hibGV5yESSW4Jf3NMGJX1MjV4+Cap
+	yNe88KLneQezcxI8NdU07kaUYOohjNH781NJCzc0JoNoXxVWiq2vqsjJk7toddkjKjKE
+	OpsCQjgn7AUoXVC5OXXMm4dpjA3cHI56dgk+yjVdFJUQR75QkQE7wZv1f96SYX5Kyg1C
+	qmAjcZJHvL/2K3e6jUnhuCFK/dTN7+Nojkt607x2BJoAbPzzk7Zi6hKaXX5Kk8Uhkw5C
+	YKkg==
+X-Gm-Message-State: ALKqPweN6pi3KFI4gKrWnM8O3k7EoYuNGoYCqZ45r1DWlDEDErun9JH2
+	Yc6PertvE/k4WImzUosG45EiuH2Q+R2oVGG8006btOngEfk=
+X-Google-Smtp-Source: AB8JxZoBzqWP+gdj6B3ANRBma3+jFGegkuXgHmRD7ftyFLXdPivGQOUDgnbhN/F0QOM4M3pl0sQsw6vwaEd1brXnAJU=
+X-Received: by 2002:a9d:2687:: with SMTP id l7-v6mr7886135otb.97.1526325147988;
+	Mon, 14 May 2018 12:12:27 -0700 (PDT)
+MIME-Version: 1.0
+Sender: chris@colorremedies.com
+Received: by 2002:a9d:3784:0:0:0:0:0 with HTTP; Mon, 14 May 2018 12:12:27
+	-0700 (PDT)
+X-Originating-IP: [69.7.113.20]
+From: Chris Murphy <lists@colorremedies.com>
+Date: Mon, 14 May 2018 13:12:27 -0600
+X-Google-Sender-Auth: 1ZkDUsJwBNMtpOdCcUgBawOjAc4
+Message-ID: <CAJCQCtQVdBXPi-xPeZnCLxZ4phKjcCEBQy4Yd2mGKVobELyjvA@mail.gmail.com>
+Subject: xfsprogs 4.16.0 format change, GRUB error unknown filesystem
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Goffredo Baroncelli <kreijack@inwind.it>, dkiper@net-space.pl
-Subject: Re: [PATCH 7/8] Make more generic the code for raid6 rebuilding
-Message-ID: <20180514190735.GJ8760@router-fw-old.local.net-space.pl>
-References: <20180511192446.15942-1-kreijack@inwind.it>
-	<20180511192446.15942-8-kreijack@inwind.it>
-	<20180514185710.GH8760@router-fw-old.local.net-space.pl>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180514185710.GH8760@router-fw-old.local.net-space.pl>
-User-Agent: Mutt/1.3.28i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 185.15.1.105
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4003:c0f::22f
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -44,45 +66,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 May 2018 19:07:42 -0000
+X-List-Received-Date: Mon, 14 May 2018 19:12:35 -0000
 
-On Mon, May 14, 2018 at 08:57:10PM +0200, Daniel Kiper wrote:
-> On Fri, May 11, 2018 at 09:24:45PM +0200, Goffredo Baroncelli wrote:
-> > The original grub code which handles the recovery of a raid6 disks array
-> > assumes that all the read are multiple of 1 << GRUB_DISK_SECTOR_BITS and
->
-> s/the read/reads/
->
-> > it also assumes that all the I/O is done via the struct
-> > grub_diskfilter_segment.
-> > This is not true for the btrfs code. In order to reuse the native
-> > grub_raid6_recover() code, it is modified to not call
-> > grub_diskfilter_read_node directly, but to call an handler passed
-> > as argument.
->
-> Could you fix the formating? Currently it is difficult to read.
->
-> > Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
-> > ---
-> >  grub-core/disk/raid6_recover.c | 52 ++++++++++++++++++++++------------
-> >  include/grub/diskfilter.h      |  9 ++++++
-> >  2 files changed, 43 insertions(+), 18 deletions(-)
-> >
-> > diff --git a/grub-core/disk/raid6_recover.c b/grub-core/disk/raid6_recover.c
-> > index aa674f6ca..1b37d0552 100644
-> > --- a/grub-core/disk/raid6_recover.c
-> > +++ b/grub-core/disk/raid6_recover.c
-> > @@ -74,14 +74,25 @@ mod_255 (unsigned x)
-> >  }
-> >
-> >  static grub_err_t
-> > -grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
-> > -                    char *buf, grub_disk_addr_t sector, grub_size_t size)
-> > +raid_recover_read_diskfilter_array (void *data, int disk_nr,
->
-> s/raid_recover_read_diskfilter_array/raid6_read_node_gen/
+Hi,
 
-s/raid_recover_read_diskfilter_array/raid6_recover_read_node_gen/
+xfsprogs 4.16.0 defaults to enabling "sparse inode" which is not
+compatible with GRUB.
 
-Daniel
+Downstream bug in Fedora, grub-probe fails so grub-install can't work;
+and on systems with an already properly installed core.img with XFS
+support, it can't read an XFS file system with this feature set.
+https://bugzilla.redhat.com/show_bug.cgi?id=1575797
+
+Make them default
+https://www.spinics.net/lists/linux-xfs/msg16598.html
+
+Change description, page 48
+https://mirrors.edge.kernel.org/pub/linux/utils/fs/xfs/docs/xfs_filesystem_structure.pdf
+
+It'd be helpful to know the approximate time frame for getting this
+fixed, to know whether for Fedora 29 /boot on XFS should be inhibited
+until a proper tested patch for GRUB exists.
+
+Thanks,
+
+
+-- 
+Chris Murphy
 
