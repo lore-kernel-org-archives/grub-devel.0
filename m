@@ -1,71 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fIdfi-0005jY-JK
-	for mharc-grub-devel@gnu.org; Tue, 15 May 2018 13:23:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44188)
+	id 1fIfLl-0006qb-8A
+	for mharc-grub-devel@gnu.org; Tue, 15 May 2018 15:11:05 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36917)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fIdff-0005ip-Ij
-	for grub-devel@gnu.org; Tue, 15 May 2018 13:23:33 -0400
+	(envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fIfLi-0006qR-Iz
+	for grub-devel@gnu.org; Tue, 15 May 2018 15:11:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fIdfa-0002fs-K1
-	for grub-devel@gnu.org; Tue, 15 May 2018 13:23:31 -0400
-Received: from mail-wr0-x242.google.com ([2a00:1450:400c:c0c::242]:36774)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fIdfa-0002fO-By
-	for grub-devel@gnu.org; Tue, 15 May 2018 13:23:26 -0400
-Received: by mail-wr0-x242.google.com with SMTP id p4-v6so979420wrh.3
-	for <grub-devel@gnu.org>; Tue, 15 May 2018 10:23:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=reply-to:subject:to:references:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-language:content-transfer-encoding;
-	bh=nHZyzhUEaNNN2nRDgKWWP0RmfzwCVfas6f8KXRihQOM=;
-	b=j7QYd9hH1Xj6kZiJ6CVxo7oo9a5m+vUny9/3UGrm2hdA32YY7RU88GW2r5ecsX7fw0
-	uPOtbuvFbdQ0EiwgU1/nKDqHZTTiWWxdpOvDpbAQoPhppMsW8IIr4RdI3iiVfOl0EdRG
-	7QsnKx/h0JOORSKuLmeXqoFAev4y64qesx2QYq5C/T3tmCGgFLfbmWZht4djf8Z2IkpJ
-	bTIdeqhghqbqY0aINN7e+dW2X+jqfy6LA5cXCDOA4F9m4RK2wiWfEdCl5HbJVsBJ01j7
-	O6+x8RAsuXWMHJCc2USnhJGZ8jvWY74ILR8Z/ioWLQo6i3shgSU7lrY2Z43e6izYolTQ
-	sxSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:reply-to:subject:to:references:from:message-id
-	:date:user-agent:mime-version:in-reply-to:content-language
-	:content-transfer-encoding;
-	bh=nHZyzhUEaNNN2nRDgKWWP0RmfzwCVfas6f8KXRihQOM=;
-	b=qnTcZOYxgYCFhPDf3Xb9en3L83WC64Eqg9qG1McjSxSOtj7HqFvscs+W4Q4lB0RbY/
-	ahjKWv2fGlfD67oxKXY5yJR24XilI/bdtGG6cqh7O4Q7DseZnw5IWpdfUqGwPvRLLqnj
-	b/cHygU6+Ld7Tids8e+NhxbIU1T/rKSdid8l2+YX5bsggYa4GtBCG/Bxx4o4nsR9dT8S
-	kCby5RXHA8oBxWaRdDL/3tnyG6/E3nMockIMAS5FJN9Wbkr1BevIQYFCpHVb8NgoYwXV
-	sfjqZzC+F5NT/xVsXdncSANTbyIGrYawVIXbGoeNyhjXdWRvF9lpEWo6G+1uDRpcXWko
-	e2KQ==
-X-Gm-Message-State: ALKqPwd+9ByMnC8YKlUtjm0yXPdRfOIrFbrPo3NoAYXC/vSppx449Ho1
-	N4msabzXl0+jTQ2HRMFBnuPT6g==
-X-Google-Smtp-Source: AB8JxZq26YIvBxe5d5HVAMvx+mjhfaXHYBrp45c1k53oVX/amBWu2rRNsimGoPmdgN5idj/6CSIPDw==
-X-Received: by 2002:adf:dd03:: with SMTP id a3-v6mr12360100wrm.0.1526405004572;
-	Tue, 15 May 2018 10:23:24 -0700 (PDT)
-Received: from venice.bhome (94-38-2-55.adsl-ull.clienti.tiscali.it.
-	[94.38.2.55]) by smtp.googlemail.com with ESMTPSA id
-	44-v6sm849482wrv.47.2018.05.15.10.23.21 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 15 May 2018 10:23:21 -0700 (PDT)
-Reply-To: kreijack@inwind.it
-Subject: Re: [PATCH 7/8] Make more generic the code for raid6 rebuilding
-To: grub-devel@gnu.org
-References: <20180511192446.15942-1-kreijack@inwind.it>
-	<20180511192446.15942-8-kreijack@inwind.it>
-	<20180514185710.GH8760@router-fw-old.local.net-space.pl>
-	<20180514190735.GJ8760@router-fw-old.local.net-space.pl>
-From: Goffredo Baroncelli <kreijack@gmail.com>
-Message-ID: <1e45dfad-263e-6096-818a-2121328e0b3a@gmail.com>
-Date: Tue, 15 May 2018 19:23:19 +0200
+	(envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fIfLe-0003ZM-9Q
+	for grub-devel@gnu.org; Tue, 15 May 2018 15:11:02 -0400
+Received: from genode.genode-labs.com ([94.130.141.228]:48108)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fIfLd-0003YU-R8
+	for grub-devel@gnu.org; Tue, 15 May 2018 15:10:58 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=genode-labs.com; s=2018-03; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:MIME-Version:Date:Message-ID:From:References:To:Subject:Sender:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=mOdeBdcju7tEuRrLCgHedcwr7jJofAgOt1GQBAaJKbE=;
+	b=P/mJTQwXkIGRWdApf8QmvS72JR
+	pYwOIo8yCXCPgeyRg1kCYObyx2RyzpMXNA9fVPmBDPOgdtFgiCoR/ESeK4dDpWgB4ybDBuJ9FIaU6
+	cUs+nZuZKrpRKUiBqmi7/i4nmvUE6VR4f4MS9m9AL9WcwxIqmWzheqtORolhknp+w3zz8gSfvjz6n
+	xinSG5lbW+AMI+ljkWVUO0x2CcIv8j3RNFVPM1k0ZLSmh1jxJDYnvrRpQtJqL4aW8W+OUexWUM9Y1
+	gjKoYaQXNUE+L8bmEBjw5c/6JlyEZaZA+zxYgLF1r08C30rcJ9sLRlzjtQDSbTbHtMBjmMDXKfQG9
+	DFsQqRkA==;
+Received: by genode.genode-labs.com (Exim 4.89) with esmtpsa
+	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+	(envelope-from <alexander.boettcher@genode-labs.com>)
+	id 1fIfLa-0003lA-EC ; Tue, 15 May 2018 21:10:55 +0200
+Subject: Re: [PATCH] mbi: use per segment a separate relocator chunk
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <dkiper@net-space.pl>
+References: <c87ae20e-de95-160b-006e-1eb449954a36@genode-labs.com>
+	<20180515134229.GC16845@router-fw-old.local.net-space.pl>
+From: Alexander Boettcher <alexander.boettcher@genode-labs.com>
+Message-ID: <bfc23ccf-4fbb-d4f5-f4dd-560cd43be6f0@genode-labs.com>
+Date: Tue, 15 May 2018 21:10:48 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.7.0
 MIME-Version: 1.0
-In-Reply-To: <20180514190735.GJ8760@router-fw-old.local.net-space.pl>
-Content-Type: text/plain; charset=utf-8
+In-Reply-To: <20180515134229.GC16845@router-fw-old.local.net-space.pl>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c0c::242
+Content-Transfer-Encoding: 8bit
+X-Spam_score: 0.0
+X-Spam_score_int: 0
+X-Spam_bar: /
+X-Spam_report: NO_RELAYS=-0.001,URIBL_BLOCKED=0.001
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 94.130.141.228
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -77,24 +65,178 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 May 2018 17:23:34 -0000
+X-List-Received-Date: Tue, 15 May 2018 19:11:04 -0000
 
-On 05/14/2018 09:07 PM, Daniel Kiper wrote:
-> On Mon, May 14, 2018 at 08:57:10PM +0200, Daniel Kiper wrote:
->> On Fri, May 11, 2018 at 09:24:45PM +0200, Goffredo Baroncelli wrote:
-[...]
->>>  static grub_err_t
->>> -grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
->>> -                    char *buf, grub_disk_addr_t sector, grub_size_t size)
->>> +raid_recover_read_diskfilter_array (void *data, int disk_nr,
+On 15.05.2018 15:42, Daniel Kiper wrote:
+> On Mon, May 14, 2018 at 09:02:00PM +0200, Alexander Boettcher wrote:
+>> >From 8a0296d040a42950cd64e733f7997203975bc184 Mon Sep 17 00:00:00 2001
+>> From: Alexander Boettcher <alexander.boettcher@genode-labs.com>
+>> Date: Fri, 13 Apr 2018 23:37:01 +0200
+>> Subject: [PATCH] mbi: use per segment a separate relocator chunk
 >>
->> s/raid_recover_read_diskfilter_array/raid6_read_node_gen/
+>> if elf is non relocatable.
 > 
-> s/raid_recover_read_diskfilter_array/raid6_recover_read_node_gen/
+> s/elf/ELF file/
+> 
+>> If the segments are not dense packed, the original code set up a huge
+>> relocator chunk comprising all segments.
+>>
+>> During the final relocation in grub_relocator_prepare_relocs, the chunk
+>> is moved to its desired place and overrides memory which are actually not
+>> covered/touched by the specified segments.
+>>
+>> The overriden memory may contain device memory (vga text mode e.g.), which
+>> leads to strange boot behaviour.
+> 
+> I assume that a given ELF PHDR address/size does not cover VGA memory or
+> anything like that, 
 
-I am not sure about the "_gen" postfix. This is an handler for a specific case
-(using the struct grub_diskfilter_segment).
+No.
 
+> so, I am not sure what exactly overwrites this region.
+> grub_memset() in current line 161 at some point?
+
+No. During grub_relocator_prepare_reloc the overwrite happens, if i'm 
+not wrong.
+
+An (artificial) example, imagine two ELF PHDRs, e.g.
+
+  [0x8000-0x9000) and
+  [0x2000000-0x2100000).
+
+Without this patch grub calculates one relocator chunk of size 0x20f8000 
+(0x2100000 - 0x8000) and places it at some higher memory, e.g. 
+[0x3000000 - 0x30f8000). During the invocation of 
+grub_relocator_prepare_reloc the memory gets copied from
+
+[0x3000000-0x30f8000) to [0x8000-0x2100000)
+
+and now the VGA memory area got overwritten and you have a lot of 
+blinking symbols on the screen.
+
+> 
+>> Signed-off-by: Alexander Boettcher <alexander.boettcher@genode-labs.com>
+>> ---
+>>   grub-core/loader/multiboot_elfxx.c | 57 +++++++++++++++++++++++---------------
+>>   1 file changed, 35 insertions(+), 22 deletions(-)
+>>
+>> diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
+>> index 67daf59..539c94a 100644
+>> --- a/grub-core/loader/multiboot_elfxx.c
+>> +++ b/grub-core/loader/multiboot_elfxx.c
+>> @@ -57,9 +57,9 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>>     char *phdr_base;
+>>     grub_err_t err;
+>>     grub_relocator_chunk_t ch;
+>> -  grub_uint32_t load_offset, load_size;
+>> +  grub_uint32_t load_offset = 0, load_size;
+>>     int i;
+>> -  void *source;
+>> +  void *source = NULL;
+> 
+> It seems to me that this change is not needed.
+> I am thinking about "void *source = NULL;".
+> 
+>>     if (ehdr->e_ident[EI_MAG0] != ELFMAG0
+>>         || ehdr->e_ident[EI_MAG1] != ELFMAG1
+>> @@ -83,6 +83,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>>   #define phdr(i)			((Elf_Phdr *) (phdr_base + (i) * ehdr->e_phentsize))
+>>
+>>     mld->link_base_addr = ~0;
+>> +  mld->load_base_addr = ~0;
+>>
+>>     /* Calculate lowest and highest load address.  */
+>>     for (i = 0; i < ehdr->e_phnum; i++)
+>> @@ -97,10 +98,14 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>>       return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
+>>   #endif
+>>
+>> -  load_size = highest_load - mld->link_base_addr;
+>> +  grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, load_base_addr=0x%x, "
+>> +		"relocatable=%d\n", mld->link_base_addr,
+>> +		mld->load_base_addr, mld->relocatable);
+> 
+> mld->load_base_addr is always ~0 here, so, it does not make sense
+> to display it here. Though I think that mld->link_base_addr and
+> mld->relocatable should be shown here. Maybe other values from mld
+> which are know here, i.e. align, preference, avoid_efi_boot_services
+> too...
+> 
+>>     if (mld->relocatable)
+>>       {
+>> +      load_size = highest_load - mld->link_base_addr;
+>> +
+>>         if (load_size > mld->max_addr || mld->min_addr > mld->max_addr - load_size)
+>>   	return grub_error (GRUB_ERR_BAD_OS, "invalid min/max address and/or load size");
+>>
+>> @@ -108,27 +113,19 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>>   					      mld->min_addr, mld->max_addr - load_size,
+>>   					      load_size, mld->align ? mld->align : 1,
+>>   					      mld->preference, mld->avoid_efi_boot_services);
+>> -    }
+>> -  else
+>> -    err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
+>> -					   mld->link_base_addr, load_size);
+>>
+>> -  if (err)
+>> -    {
+>> -      grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
+>> -      return err;
+>> -    }
+>> -
+>> -  mld->load_base_addr = get_physical_target_address (ch);
+>> -  source = get_virtual_current_address (ch);
+>> +      if (err)
+>> +        {
+>> +          grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
+>> +          return err;
+>> +        }
+>>
+>> -  grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, load_base_addr=0x%x, "
+>> -		"load_size=0x%x, relocatable=%d\n", mld->link_base_addr,
+>> -		mld->load_base_addr, load_size, mld->relocatable);
+>> +      mld->load_base_addr = get_physical_target_address (ch);
+>> +      source = get_virtual_current_address (ch);
+>>
+>> -  if (mld->relocatable)
+>> -    grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, avoid_efi_boot_services=%d\n",
+>> -		  (long) mld->align, mld->preference, mld->avoid_efi_boot_services);
+>> +      grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, avoid_efi_boot_services=%d\n",
+>> +		     (long) mld->align, mld->preference, mld->avoid_efi_boot_services);
+>> +    }
+> 
+> I think that this grub_dprintf() should be moved...
+> 
+>>     /* Load every loadable segment in memory.  */
+>>     for (i = 0; i < ehdr->e_phnum; i++)
+>> @@ -139,7 +136,23 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>>   	  grub_dprintf ("multiboot_loader", "segment %d: paddr=0x%lx, memsz=0x%lx, vaddr=0x%lx\n",
+>>   			i, (long) phdr(i)->p_paddr, (long) phdr(i)->p_memsz, (long) phdr(i)->p_vaddr);
+>>
+>> -	  load_offset = phdr(i)->p_paddr - mld->link_base_addr;
+>> +	  if (mld->relocatable)
+>> +	    load_offset = phdr(i)->p_paddr - mld->link_base_addr;
+>> +	  else
+>> +	    {
+>> +	      err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
+>> +	                                             phdr(i)->p_paddr, phdr(i)->p_memsz);
+>> +
+>> +	      if (err)
+>> +		{
+>> +		  grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
+>> +		  return err;
+>> +		}
+>> +
+>> +	      mld->load_base_addr = grub_min (mld->load_base_addr, get_physical_target_address (ch));
+>> +
+>> +	      source = get_virtual_current_address (ch);
+>> +	    }
+>>
+>>   	  if (phdr(i)->p_filesz != 0)
+>>   	    {
+> 
+> ... further below, just behind this loop. And mld->load_base_addr should be
+> shown here too.
 > 
 > Daniel
 > 
@@ -104,8 +246,12 @@ I am not sure about the "_gen" postfix. This is an handler for a specific case
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 > 
 
-
 -- 
-gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
-Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
+Alexander Boettcher
+Genode Labs
+
+http://www.genode-labs.com - http://www.genode.org
+
+Genode Labs GmbH - Amtsgericht Dresden - HRB 28424 - Sitz Dresden
+Geschäftsführer: Dr.-Ing. Norman Feske, Christian Helmuth
 
