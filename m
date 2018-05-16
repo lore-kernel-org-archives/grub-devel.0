@@ -1,71 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fJ1Tj-0000Mr-1l
-	for mharc-grub-devel@gnu.org; Wed, 16 May 2018 14:48:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52611)
+	id 1fJ1Tt-0000Tm-7o
+	for mharc-grub-devel@gnu.org; Wed, 16 May 2018 14:48:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52667)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fJ1Th-0000L1-2a
-	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:46 -0400
+	(envelope-from <kreijack@inwind.it>) id 1fJ1To-0000Rb-1F
+	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fJ1Tg-00070r-3d
-	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:45 -0400
-Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:38443)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fJ1Tf-00070U-Sk
-	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:44 -0400
-Received: by mail-wm0-x244.google.com with SMTP id m129-v6so4206540wmb.3
-	for <grub-devel@gnu.org>; Wed, 16 May 2018 11:48:43 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=reply-to:subject:to:references:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-language:content-transfer-encoding;
-	bh=uB5kR4lAfwi39LKPfhorvZY+voQsic4p3h9Kp2/V20I=;
-	b=qswN7b37YXYT3YtiUibWMFS/4FmarigT0Dd1ECyh33QC5GR1n4sarom1dBcXfGsxtB
-	q+qi2RSL7ynXepaV/iO7SYeopbsyPy6gHNui05zr4u9/+3hQ5RerxKc6+cY56TTj2TfZ
-	IHF0HZWeYEAVyk1oPqs3K8A9Wcq3XMK/hkZ7XAzZz6NbJIp9694IGcO45t2oBp6iIjtX
-	6YiYyNTlsqTBlhxH8N51ywY3rGR6La8BsxjJPBRBdO1Wsu0DZ9Jy9O0FwdwJoTJHjoYF
-	q0hKQDvTQTOK+bGLoctiVnZ3bX7AgkEou1iUi5+EDVTMANGGQIEQArzEuPvLgTHAl5Ie
-	lDWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:reply-to:subject:to:references:from:message-id
-	:date:user-agent:mime-version:in-reply-to:content-language
-	:content-transfer-encoding;
-	bh=uB5kR4lAfwi39LKPfhorvZY+voQsic4p3h9Kp2/V20I=;
-	b=Bhe83v1lbBmb774dAbjBGMT+YW+VCLDLjQI1UIfem1W5VNUFa+XA/PDZE6BGTzyWiz
-	vqkf4davUSwDn3rXtAFY6Zac2puWhBRQk45VIlY2t09O1B63pbbDpvuglwVjLeAQsYhk
-	iK2TB4ZeYBqhl4xKUwnNXPgYPV/8fhEO2qhyhYpzaYPtdq3DwXOunL6qAGTQXhIQEWdB
-	lDj1t+evGfEwsPg+oDpjyKqHIMQFuQJTmg5hC6fhGwZD87Y3csf1P5BgPlB+gcLjnGGT
-	/ZL9d6BopngFkzowwYdEOI0IYEal3DmABiXqxZJ3k6bssIycGC7kUJzeecLqZIoUivUd
-	HMIg==
-X-Gm-Message-State: ALKqPwcLqscOjJkksoBcdhRoPYPlGxZonuPsMaSBHTmhCU1ksLaZqjKA
-	opK4zxl3kw3OGQgnhmAu8wTrEQ==
-X-Google-Smtp-Source: AB8JxZqxlmg8274Yn04viCaexcW5MLXjKbtNkzXwyTqP+wbAQbeAE23fwbdSI9olsRQ5P8se/CpSfQ==
-X-Received: by 2002:a1c:c6ca:: with SMTP id
-	w193-v6mr1431218wmf.68.1526496522466; 
-	Wed, 16 May 2018 11:48:42 -0700 (PDT)
-Received: from venice.bhome (94-38-2-55.adsl-ull.clienti.tiscali.it.
-	[94.38.2.55]) by smtp.googlemail.com with ESMTPSA id
-	h67-v6sm2779302wmg.41.2018.05.16.11.48.41 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 16 May 2018 11:48:42 -0700 (PDT)
+	(envelope-from <kreijack@inwind.it>) id 1fJ1Tk-000722-5V
+	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:52 -0400
+Received: from smtp-16-i6.italiaonline.it ([213.209.14.16]:35962
+	helo=libero.it)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <kreijack@inwind.it>) id 1fJ1Tj-00071G-PA
+	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:48 -0400
+Received: from venice.bhome ([94.38.2.55]) by smtp-16.iol.local with SMTP
+	id J1TffDNva6w6IJ1TffWTv2; Wed, 16 May 2018 20:48:45 +0200
+x-libjamoibt: 1601
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=inwind.it; s=s2014;
+	t=1526496525; bh=oJyDdzacNrYSzwU60SFMb8LkOspJckxCxMH9OPsafeQ=;
+	h=From:Subject:Reply-To:To:References:Date:In-Reply-To;
+	b=Wz7eXdTvJay6IDlXFlbFJ50dMDl1CIaBykt3HNuGOXMjDwupEDIAiCLayL+a3SuKI
+	IEOU+dMhW5+nbLqfMd39lmFeesjDhVGR8Av4OoacMTyGnJPc5UA6Alv3UqPETLR038
+	l52YZTOHjqDD90DbRAOL+Y6cAApuv/Xl94vo8vzNTI4i4v4jyrhF9WR2RMYnONTd2s
+	rfm4wQ099Sqs3K6WX8VUQbSt94RJGPOT2W4TuDGyrb3qKCXQ04Yy7d2e8hehl4Uhi7
+	yb7h+sT1pk8copeR1p72HCenUbXWvBS4Ka9+cTtJtVSjVy1yXN/H/X+7fnAY3Xcdwl
+	dkwf7pDecL55A==
+X-CNFS-Analysis: v=2.2 cv=Ieb3YSia c=1 sm=1 tr=0
+	a=W6h5QhORSY/upP30OekgWg==:117 a=W6h5QhORSY/upP30OekgWg==:17
+	a=IkcTkHD0fZMA:10 a=0chNRXxo4hr3pvbDWUkA:9 a=Y7LlGANV8pW3TAeh:21
+	a=uvU8zczswlvqLPrW:21 a=QEXdDO2ut3YA:10
+From: Goffredo Baroncelli <kreijack@inwind.it>
+Subject: Re: [PATCH 1/8] Add support for reading a filesystem with a raid5 or
+	raid6 profile.
 Reply-To: kreijack@inwind.it
-Subject: Re: [PATCH 8/8] Add raid6 recovery for a btrfs filesystem.
-To: grub-devel@gnu.org
+To: Daniel Kiper <dkiper@net-space.pl>,
+	The development of GNU GRUB <grub-devel@gnu.org>
 References: <20180511192446.15942-1-kreijack@inwind.it>
-	<20180511192446.15942-9-kreijack@inwind.it>
-	<20180514190625.GI8760@router-fw-old.local.net-space.pl>
-From: Goffredo Baroncelli <kreijack@gmail.com>
-Message-ID: <408c8a94-686a-481d-1177-eaafb873e9ef@gmail.com>
-Date: Wed, 16 May 2018 20:48:39 +0200
+	<20180511192446.15942-2-kreijack@inwind.it>
+	<20180514175246.GB8760@router-fw-old.local.net-space.pl>
+Message-ID: <d36c75a4-c761-1cff-849d-01d5b1ffb1b4@inwind.it>
+Date: Wed, 16 May 2018 20:48:43 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.7.0
 MIME-Version: 1.0
-In-Reply-To: <20180514190625.GI8760@router-fw-old.local.net-space.pl>
+In-Reply-To: <20180514175246.GB8760@router-fw-old.local.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c09::244
+Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4wfP/jPF+Jh0X9cigj2KohBAU6NXXZTwO1a/kzXQTnrWxmtS30UbO9XZZtIzPaEKugdS+q2sqU0zzuw3K3QO+fIc2vdiEa4lLNNh3hj4NO29ECAFak0T7d
+	uZZCt0BBtFv7jNmm1/Eh9g9UrA2xEMl/xZVcQFmqBfp0B0Y+Kqu6eUw3C4s7VPyd+BJOWr517SAJiQ==
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 213.209.14.16
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -77,95 +62,137 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 May 2018 18:48:46 -0000
+X-List-Received-Date: Wed, 16 May 2018 18:48:56 -0000
 
-On 05/14/2018 09:06 PM, Daniel Kiper wrote:
-> On Fri, May 11, 2018 at 09:24:46PM +0200, Goffredo Baroncelli wrote:
->> Add the raid6 recovery, in order to use a raid6 filesystem even if some
->> disks (up to two) are missing.
->> This code use the old md raid6 code already present in grub.
-> 
-> Please fix the commit message formating.
-> 
+On 05/14/2018 07:52 PM, Daniel Kiper wrote:
+> On Fri, May 11, 2018 at 09:24:39PM +0200, Goffredo Baroncelli wrote:
 >> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
 >> ---
->>  grub-core/fs/btrfs.c | 43 +++++++++++++++++++++++++++++++++++++++----
->>  1 file changed, 39 insertions(+), 4 deletions(-)
+>>  grub-core/fs/btrfs.c | 61 ++++++++++++++++++++++++++++++++++++++++++++
+>>  1 file changed, 61 insertions(+)
 >>
 >> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
->> index 8d72607d1..07e9db910 100644
+>> index be195448d..7e287d0ec 100644
 >> --- a/grub-core/fs/btrfs.c
 >> +++ b/grub-core/fs/btrfs.c
->> @@ -30,6 +30,7 @@
->>  #include <grub/i18n.h>
->>  #include <grub/btrfs.h>
->>  #include <grub/crypto.h>
->> +#include <grub/diskfilter.h>
->>
->>  GRUB_MOD_LICENSE ("GPLv3+");
->>
->> @@ -696,11 +697,36 @@ rebuild_raid5 (struct raid56_buffer *buffers, grub_uint64_t nstripes,
->>                         csize);
->>  }
->>
->> +static grub_err_t
->> +raid_recover_read_raid56_buffer (void *data, int disk_nr, grub_uint64_t addr,
->> +                                 void *dest, grub_size_t size)
+>> @@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
+>>  #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
+>>  #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
+>>  #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
+>> +#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
+>> +#define GRUB_BTRFS_CHUNK_TYPE_RAID6         0x100
+>>    grub_uint8_t dummy2[0xc];
+>>    grub_uint16_t nstripes;
+>>    grub_uint16_t nsubstripes;
+>> @@ -764,6 +766,65 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>>  	      stripe_offset = low + chunk_stripe_length
+>>  		* high;
+>>  	      csize = chunk_stripe_length - low;
+>> +	      break;
+>> +	    }
+>> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
+>> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
+>> +	    {
+>> +	      grub_uint64_t nparities, stripe_nr, high, low;
+>> +
+>> +	      redundancy = 1;	/* no redundancy for now */
+>> +
+>> +	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
+>> +		{
+>> +		  grub_dprintf ("btrfs", "RAID5\n");
+>> +		  nparities = 1;
+>> +		}
+>> +	      else
+>> +		{
+>> +		  grub_dprintf ("btrfs", "RAID6\n");
+>> +		  nparities = 2;
+>> +		}
+>> +
+>> +	      /*
+>> +	       * A raid 6 layout consists in several stripes spread
 > 
-> s/raid_recover_read_raid56_buffer/raid6_recover_read_node/
-I renamed this as raid6_recover_read_buffer
-It is not a node, because it is different handler than the one of patch #7
+> This line is confusing if you compare it with both cases a few lines above.
+> I think that you should explain somewhere why this math works for RAID 5
+> and RAID 6.
+> 
+>> +	       * on the disks, following a layout like the one below
+>> +	       *
+>> +	       *   Disk1  Disk2  Disk3  Ddisk4
+>> +	       *
+>> +	       *    A1     B1     P1     Q1
+>> +	       *    Q2     A2     B2     P2
+>> +	       *    P3     Q3     A3     B3
+>> +	       *  [...]
+>> +	       *
+>> +	       *  Note that the placement of the parities depends by the row
+> 
+> s/by the/on/?
+> 
+>> +	       *  index;
+>> +	       *  In the code below:
+>> +	       *  stripe_nr -> is the stripe number not considering the parities
+>> +	       *               (A1=0, B1=1, A2 = 2, B2 = 3, ...)
+>> +	       *  high -> is the row number (0 for A1...Q1, 1 for Q2..P2, ...)
+>> +	       *  stripen -> is the column number (or number of disk)
+> 
+> s/number of disk/number of disk in row/?
+> 
+>> +	       *  off -> logical address to read (from teh beginning of the
+> 
+> What is "teh"? nth? And it seems to me that off is the offset from the
+> beginning of the array.
+> 
+>> +	       *         chunk space)
+> 
+> I am not sure what you mean by "chunk space" here.
+
+In BTRFS the logical space where are stored the data and the metadata is 
+divided in chunks (or block group). Each chunk maps its "logical space" to the
+disk(s) space; how this "logical space" is arranged on the disk(s) depends by
+the chunk profile. Eg:
+- RAID1: the logical space is mapped on two disks, where each disk is the mirror
+  of the other.
+- RAID5: the logical space is mapped on (n-1) disks, and the Nth disk is used
+  as parity (where n is the number of available disks).
+
+Each chunks maps a logical space that has a size of few GB. This means that
+a btrfs filesystem has several chunks. And each chunks may have different profiles.
+So it is possible that inside a btrfs filesystem there are area where a RAID1 
+profile is applied, other where a RAID5 is applied and so on...
 
 
 > 
->> +{
->> +    struct raid56_buffer *buffers = data;
->> +
->> +    (void)addr;
+>> +	       *  chunk_stripe_length -> size of a stripe (typically 64k)
 > 
-> I do not like this. grub_uint64_t addr __attribute__ ((unused))" in
-> prototype definition please.
-> 
->> +    grub_memcpy(dest, buffers[disk_nr].buf, size);
->> +
->> +    grub_errno = buffers[disk_nr].data_is_valid ? GRUB_ERR_NONE :
->> +		 GRUB_ERR_READ_ERROR;
->> +    return grub_errno;
->> +}
->> +
->> +static void
->> +rebuild_raid6 (struct raid56_buffer *buffers, grub_uint64_t nstripes,
->> +               grub_uint64_t csize, grub_uint64_t parities_pos, void *dest,
->> +               grub_uint64_t stripen)
-> 
-> struct as a argument?
+> I assume that stripe does not cover P1 and Q1 (parity disks)?
 
-I thought a bit about that; however I think that the there too few place where 
-grub_raid6_recover_gen() is called, so my feeling is that the effort is more
-than the gain.
+a stripe is a slice of a "row" (e.g. A1, B2, Q3...)
 > 
->> +
->> +{
->> +  grub_raid6_recover_generic (buffers, nstripes, stripen, parities_pos,
->> +                              dest, 0, csize,
->> +                              raid_recover_read_raid56_buffer, 0);
->> +}
->> +
->>  static grub_err_t
->>  raid56_read_retry (struct grub_btrfs_data *data,
->>  		   struct grub_btrfs_chunk_item *chunk,
->>  		   grub_uint64_t stripe_offset, grub_uint64_t stripen,
->> -		   grub_uint64_t csize, void *buf)
->> +		   grub_uint64_t csize, void *buf, grub_uint64_t parities_pos)
+>> +	       *  nstripes -> number of disks
+>> +	       *
+>> +	       */
+>> +	      stripe_nr = grub_divmod64 (off, chunk_stripe_length, &low);
 > 
-> struct as a argument?
+> What is the low?
+
+"low", is the offset where the data is placed inside a "stripe"
+
+
+> 
+>> +	      high = grub_divmod64 (stripe_nr, nstripes - nparities, &stripen);
+>> +
+>> +	      /*
+>> +	       * until now stripen is evaluated without the parities (0 for A1,
+>> +	       * A2, A3... 1 for B1, B2...); now consider also the parities (0
+>> +	       * for A1, 1 for A2, 2 for A3....); the math is done "modulo"
+>> +	       * number of disk
+> 
+> May I ask you to use proper English sentences in the comments?
+
+I rearranged the comments; see V4 patches set.
+
 > 
 > Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 > 
 
 
