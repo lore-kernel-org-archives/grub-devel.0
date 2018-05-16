@@ -1,40 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fItbv-0001Lg-Lp
-	for mharc-grub-devel@gnu.org; Wed, 16 May 2018 06:24:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41765)
+	id 1fJ1TX-000095-B1
+	for mharc-grub-devel@gnu.org; Wed, 16 May 2018 14:48:35 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52458)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fItbt-0001LI-OZ
-	for grub-devel@gnu.org; Wed, 16 May 2018 06:24:42 -0400
+	(envelope-from <kreijack@gmail.com>) id 1fJ1TT-00007f-SG
+	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fItbq-0002LC-GZ
-	for grub-devel@gnu.org; Wed, 16 May 2018 06:24:41 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:56460)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fItbq-0002HS-4R
-	for grub-devel@gnu.org; Wed, 16 May 2018 06:24:38 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1839718AbeEPKWi (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 16 May 2018 12:22:38 +0200
-Date: Wed, 16 May 2018 12:22:38 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Alexander Boettcher <alexander.boettcher@genode-labs.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH] mbi: use per segment a separate relocator chunk
-Message-ID: <20180516102238.GC24959@router-fw-old.local.net-space.pl>
-References: <c87ae20e-de95-160b-006e-1eb449954a36@genode-labs.com>
-	<20180515134229.GC16845@router-fw-old.local.net-space.pl>
-	<bfc23ccf-4fbb-d4f5-f4dd-560cd43be6f0@genode-labs.com>
-	<a5ab4886-41ec-7bf6-faa7-271e22289a83@genode-labs.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <a5ab4886-41ec-7bf6-faa7-271e22289a83@genode-labs.com>
-User-Agent: Mutt/1.3.28i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 185.15.1.105
+	(envelope-from <kreijack@gmail.com>) id 1fJ1TP-0006tV-Qr
+	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:31 -0400
+Received: from mail-wm0-x243.google.com ([2a00:1450:400c:c09::243]:35358)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fJ1TP-0006t9-Jg
+	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:27 -0400
+Received: by mail-wm0-x243.google.com with SMTP id o78-v6so4277177wmg.0
+	for <grub-devel@gnu.org>; Wed, 16 May 2018 11:48:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=6AVpdHy/VprWAwETMALDBpDWq6r6k52lr1+prsLRBGE=;
+	b=d2Hb+CDcy3GgFyn2Zdf+74ZBwvEQXhIyxvgQUOI84FP8URLl/K0zjRmzK9vc2Dp59S
+	IEdMdaMcWLdmFHZ//m7Ev9isrzQz1YlcXOoTAZAVc465xfD9eshhcvLvKEiUp4z9Awvf
+	ZeGtDXgBj9xONeh3mHQEXcfb6ztGdYadL4iUogKsX2VtEb0XT0YTCg6ylCWfj/yuS25D
+	SSDmr7inDXauI7VoxOItW+5TrVW+vit1o3wXnIg4AfZgntCryBcN9vwWB5QDAAIwgER4
+	1UwNa9DS5ct4cleSn6vEL/v28QjKPOuZHIY4ojmUi8Yr36Mjf8DwgF4zsD+gMDBfJjEk
+	B0Rw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=6AVpdHy/VprWAwETMALDBpDWq6r6k52lr1+prsLRBGE=;
+	b=l3/Q2VgoM0hFsz5dU39Z+8Xia4ItoroS1+e29JxOrpXQOdIPpNOdP1u6HUQfSlhfHp
+	LHpa77wVmCSTcoyILY0dWc+BoQnll9ejuMo6jg/syPNkvxw8r1REKTKA/iunAMJac9m2
+	M8DMnFZoIZfWBaEInvme+N1EArSoemVnAzsasj410jToLIC9Aw3VSx9EznmHiC6QmbSW
+	YGWwPEWUnTvZSUI+Ya0RG908wzgGX5VfNILxwpRoRe9GXR2XmkjdiIwB6pwzbZmZtcxg
+	aQebV0bZCZaS1Bu0NY54PottBU7MeF0xEMmGBkqKgWNafpGVBtoCK/Q+9YI0CKEhMtPV
+	/9KA==
+X-Gm-Message-State: ALKqPwc4K9gDjgQm/MVEkBGz8NJHLcYSrhDXYvcqIT+SgSWEQUkarKGE
+	iokHsH61IB7cnTMs4vLQEam71Q==
+X-Google-Smtp-Source: AB8JxZr1f44MrrDFA8yljKMHM3nBPfw+EyigXESdtd89et9uRuOO4xTX9nAHKBOE4JuPmks6vYfLjA==
+X-Received: by 2002:a1c:4ad9:: with SMTP id n86-v6mr1679322wmi.0.1526496506093;
+	Wed, 16 May 2018 11:48:26 -0700 (PDT)
+Received: from venice.bhome (94-38-2-55.adsl-ull.clienti.tiscali.it.
+	[94.38.2.55]) by smtp.gmail.com with ESMTPSA id
+	d17-v6sm3797129wrc.0.2018.05.16.11.48.25
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 16 May 2018 11:48:25 -0700 (PDT)
+From: Goffredo Baroncelli <kreijack@gmail.com>
+X-Google-Original-From: Goffredo Baroncelli <kreijack@inwind.it>
+To: grub-devel@gnu.org
+Cc: Goffredo Baroncelli <kreijack@inwind.it>
+Subject: [PATCH 1/9] btrfs: add support for reading a filesystem with a RAID 5
+	or RAID 6 profile.
+Date: Wed, 16 May 2018 20:48:11 +0200
+Message-Id: <20180516184819.23736-2-kreijack@inwind.it>
+X-Mailer: git-send-email 2.17.0
+In-Reply-To: <20180516184819.23736-1-kreijack@inwind.it>
+References: <20180516184819.23736-1-kreijack@inwind.it>
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c09::243
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,43 +69,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 16 May 2018 10:24:42 -0000
+X-List-Received-Date: Wed, 16 May 2018 18:48:33 -0000
 
-On Tue, May 15, 2018 at 09:18:18PM +0200, Alexander Boettcher wrote:
-> On 15.05.2018 21:10, Alexander Boettcher wrote:
-> >>I assume that a given ELF PHDR address/size does not cover VGA memory or
-> >>anything like that,
-> >
-> >No.
-> >
-> >>so, I am not sure what exactly overwrites this region.
-> >>grub_memset() in current line 161 at some point?
-> >
-> >No. During grub_relocator_prepare_reloc the overwrite happens, if i'm
-> >not wrong.
-> >
-> >An (artificial) example, imagine two ELF PHDRs, e.g.
-> >
-> > ??[0x8000-0x9000) and
-> > ??[0x2000000-0x2100000).
-> >
-> >Without this patch grub calculates one relocator chunk of size 0x20f8000
-> >(0x2100000 - 0x8000) and places it at some higher memory, e.g.
-> >[0x3000000 - 0x30f8000). During the invocation of
->
-> Must be [0x3000000-0x50f8000)
->
-> >grub_relocator_prepare_reloc the memory gets copied from
-> >
-> >[0x3000000-0x30f8000) to [0x8000-0x2100000)
->
-> Must be [0x3000000-0x50f8000) to [0x8000-0x2100000)
+Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+---
+ grub-core/fs/btrfs.c | 68 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 68 insertions(+)
 
-It seems to me that it happens a bit later. AIUI grub_relocator_prepare_reloc()
-prepare movers which are executed when main GRUB code is left,
-e.g relst() call from grub_relocator32_boot(). And the movers
-do bad job. Well, they were told to do so... Anyway, I think
-that the comment should be a bit more clear about it.
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+index be195448d..394611cbb 100644
+--- a/grub-core/fs/btrfs.c
++++ b/grub-core/fs/btrfs.c
+@@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
+ #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
+ #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
+ #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
++#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
++#define GRUB_BTRFS_CHUNK_TYPE_RAID6         0x100
+   grub_uint8_t dummy2[0xc];
+   grub_uint16_t nstripes;
+   grub_uint16_t nsubstripes;
+@@ -764,6 +766,72 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 	      stripe_offset = low + chunk_stripe_length
+ 		* high;
+ 	      csize = chunk_stripe_length - low;
++	      break;
++	    }
++	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
++	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
++	    {
++	      grub_uint64_t nparities, stripe_nr, high, low;
++
++	      redundancy = 1;	/* no redundancy for now */
++
++	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
++		{
++		  grub_dprintf ("btrfs", "RAID5\n");
++		  nparities = 1;
++		}
++	      else
++		{
++		  grub_dprintf ("btrfs", "RAID6\n");
++		  nparities = 2;
++		}
++
++	      /*
++	       * Below an example of a RAID6 layout and the meaning of the
++	       * variables. The same apply to RAID5. The only differences is that
++	       * there is only one parity instead of two.
++	       *
++	       * A RAID6 6 layout consists in several stripes spread
++	       * on the disks, following a layout like the one below
++	       *
++	       *   Disk1  Disk2  Disk3  Ddisk4
++	       *
++	       *    A1     B1     P1     Q1
++	       *    Q2     A2     B2     P2  
++	       *    P3     Q3     A3     B3
++	       *  [...]
++	       *
++	       *  Note that the placement of the parities depends on row index;
++	       *  In the code below:
++	       *  stripe_nr -> is the stripe number not considering the parities
++	       *               (A1=0, B1=1, A2 = 2, B2 = 3, ...)
++	       *  high -> is the row number (0 for A1...Q1, 1 for Q2..P2, ...)
++	       *  stripen -> is the column number (or disk number)
++	       *  off -> logical address to read (from the beginning of the
++	       *         chunk space)
++	       *  chunk_stripe_length -> size of a stripe (typically 64k)
++	       *  nstripes -> number of disks
++	       *  low -> offset of the data inside a stripe
++	       * 
++	       */
++	      stripe_nr = grub_divmod64 (off, chunk_stripe_length, &low);
++
++	      /*
++	       * In the line below stripen is evaluated without considering
++	       * the parities (0 for A1, A2, A3... 1 for B1, B2...);
++	       */
++	      high = grub_divmod64 (stripe_nr, nstripes - nparities, &stripen);
++
++	      /*
++	       * In the line below stripen, now consider also the parities (0
++	       * for A1, 1 for A2, 2 for A3....); the math is done "modulo"
++	       * number of disks
++	       */
++	      grub_divmod64 (high + stripen, nstripes, &stripen);
++
++	      stripe_offset = low + chunk_stripe_length * high;
++	      csize = chunk_stripe_length - low;
++
+ 	      break;
+ 	    }
+ 	  default:
+-- 
+2.17.0
 
-Daniel
 
