@@ -1,59 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fJ1TZ-0000Bo-Ap
+	id 1fJ1TZ-0000CG-Hl
 	for mharc-grub-devel@gnu.org; Wed, 16 May 2018 14:48:37 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52461)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52460)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fJ1TT-00007i-SD
+	(envelope-from <kreijack@gmail.com>) id 1fJ1TT-00007h-SC
 	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fJ1TP-0006tG-5b
+	(envelope-from <kreijack@gmail.com>) id 1fJ1TR-0006uC-Vz
 	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:31 -0400
-Received: from mail-wm0-x235.google.com ([2a00:1450:400c:c09::235]:55986)
+Received: from mail-wm0-x241.google.com ([2a00:1450:400c:c09::241]:53652)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fJ1TO-0006ss-Un
-	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:27 -0400
-Received: by mail-wm0-x235.google.com with SMTP id a8-v6so3826929wmg.5
-	for <grub-devel@gnu.org>; Wed, 16 May 2018 11:48:26 -0700 (PDT)
+	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fJ1TR-0006tv-PI
+	for grub-devel@gnu.org; Wed, 16 May 2018 14:48:29 -0400
+Received: by mail-wm0-x241.google.com with SMTP id a67-v6so3815672wmf.3
+	for <grub-devel@gnu.org>; Wed, 16 May 2018 11:48:29 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:subject:date:message-id;
-	bh=j7sFJdSICp/+KObhNpDaT8YMlb7Yd0SmZAF7Xgasi/A=;
-	b=pPzJwS/aXFJIDy3sbKZ3w/4aicIXzPN2S8aRCvdqMFmmVCQZYNu4ubUPdTRASOcDvF
-	kH5SiAxDrEeQ4fBX4M3Rcfu/DEujHFDXwdM86aCs1MLgnCQUyuqKLITLvmJepnSwCCfb
-	+VtpkYr15hXtEZO+lNGL9Hb0vXkeDz9XsgCBDgfwf38fXIf2wsoLitgfe6CqVv3XVO9B
-	s0bXnsxbeCvsKYe/f5hB1N3A92GEM43Ov+MXXFWbTEe5jPYfAizgLLIFNKCUh+2/WL+o
-	5f0bRuENavSbhGTwKeYIexWEJeAdxAxhSBjoQnZkKmiam0eCsCEGSbm09RP96ofIbtA8
-	ro3Q==
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=vDI8Af1tP9S7bXFEfkN0FF0pi2/f0K9h+AeXeVzKrq8=;
+	b=I7imKrvJ+/ukkZgd0/foDdCtR2LVZzt1BcC51YEodbwMD0Yij1HDcRyIQPHpE1KFVd
+	COoD/8ct+9p9BJBDux5lQIrDx0aKSbuqBDqrJ/BAVTMVSFcwCKv1EOWbux2L+ncPrZHI
+	KtMXGmp2odndc6thbzAJ4HTV3K4PtHcaoNCEu2dmxuFdbn5p44uVXsMVTo51TYmAbBZc
+	nk9lGNJa+jgBwSqnQqnRj4hMwovvuMa41bqlWJI3CMotawCZ8dddHXBmdpEg1yq2RKw5
+	xNN/Cb2pETfVDewfC1kIfRAeVfmLvsbsQ3YUBYmczvbBiK04tWOC+vl/jDm0rnzT0UZr
+	rKXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:subject:date:message-id;
-	bh=j7sFJdSICp/+KObhNpDaT8YMlb7Yd0SmZAF7Xgasi/A=;
-	b=IUCW7uZdKoaIMj9tfUVzS4RJIhiwrSsUkA7CG3RJ1xRFFnYVyzKAzFDUSUvcuv8uoh
-	5m4WBNSEkC4GVAoDxHnrjMIEcepUfax6SSs8270UqvVD0uZAOlJUw8hFoYdI86uyv6PR
-	ejzMjnx0o3Da+rAbIxLZZn7Bi6yD0SvbKDSV5NWdlFdn4faHaTOE5ZAkaBCq8NrLeW8H
-	tdIWq5j2QydaEr/QSwFeSS6twAjcXkHdglw5UaXhvE+wYXhNE8ffFkz09z6YHaM7HEfd
-	t8gOHv15cgWAdIyzDHKOJxQmgP02rMVRghRX+JsZy5KPTykhU+VCVKsayuwcw516RdGZ
-	heug==
-X-Gm-Message-State: ALKqPwdiLlMPuMf9fivn1DwCXT54ZjKU23lHooMlSx4ik8m8pRjYUclh
-	zSNqSLgnCOHR2x8i7Y76P5ctPw==
-X-Google-Smtp-Source: AB8JxZojuHtLyt149UYC+ozXSJNE8Iy08O6nci7Ye4X+RGnyqfDpy/9iuN249Peyhuebj9Qn20jJnQ==
-X-Received: by 2002:a1c:e384:: with SMTP id
-	a126-v6mr1631755wmh.93.1526496504943; 
-	Wed, 16 May 2018 11:48:24 -0700 (PDT)
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=vDI8Af1tP9S7bXFEfkN0FF0pi2/f0K9h+AeXeVzKrq8=;
+	b=eRQ/zuOK3hWgWi/+oJ0IqJgZ3yB0H1AHcQEHVOBbrQxRbZ3NmlQpvBrhq0NiO2hKzf
+	9W4HnVqSM6raPbTxJSVDVeD05bENhwOEor4wPffSE2cy+wcIETN4lLa0TpCIpXMOO0j3
+	hem/EweYfdoNzP6q+/Cs3/LXEZtdizAr2EofT1XPMIGVHlW4YB321ZMmSpIiXhCem3Ev
+	tfCgGBffKPtp+qWzykvFHv928lSuSc3p/j2Gv3WmeedOPbP1Pb88slBwK+HCLyJsBd3j
+	6hKbBnjFuD0HSW7dwgCXAq0ysJv3RM8sT64xNG5xQDtqv/xveP2EKtKdvelaANDdOAXZ
+	HOvw==
+X-Gm-Message-State: ALKqPwd57czLgC32RnHXbQuZDAlwCsKsKlwLuSO5bd1x+FWKi6kybn1l
+	nOLdjzw5eCnnD9VvxV8rcIjXAw==
+X-Google-Smtp-Source: AB8JxZr8130AzcG+aGDKKb0sQR8byYQEYIjyh6Pz+4RxN3YWU66Hl1dbq8EVTZrwovaW0efYbix/iQ==
+X-Received: by 2002:a1c:7f0a:: with SMTP id
+	a10-v6mr1590461wmd.97.1526496508379; 
+	Wed, 16 May 2018 11:48:28 -0700 (PDT)
 Received: from venice.bhome (94-38-2-55.adsl-ull.clienti.tiscali.it.
 	[94.38.2.55]) by smtp.gmail.com with ESMTPSA id
-	d17-v6sm3797129wrc.0.2018.05.16.11.48.23 for <grub-devel@gnu.org>
+	d17-v6sm3797129wrc.0.2018.05.16.11.48.27
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 16 May 2018 11:48:23 -0700 (PDT)
+	Wed, 16 May 2018 11:48:27 -0700 (PDT)
 From: Goffredo Baroncelli <kreijack@gmail.com>
 X-Google-Original-From: Goffredo Baroncelli <kreijack@inwind.it>
 To: grub-devel@gnu.org
-Subject: [PATCH V4] Add support for BTRFS raid5/6 to GRUB
-Date: Wed, 16 May 2018 20:48:10 +0200
-Message-Id: <20180516184819.23736-1-kreijack@inwind.it>
+Cc: Goffredo Baroncelli <kreijack@inwind.it>
+Subject: [PATCH 3/9] btrfs: move the error logging from find_device() to its
+	callee.
+Date: Wed, 16 May 2018 20:48:13 +0200
+Message-Id: <20180516184819.23736-4-kreijack@inwind.it>
 X-Mailer: git-send-email 2.17.0
+In-Reply-To: <20180516184819.23736-1-kreijack@inwind.it>
+References: <20180516184819.23736-1-kreijack@inwind.it>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::235
+X-Received-From: 2a00:1450:400c:c09::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -67,45 +72,40 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 16 May 2018 18:48:33 -0000
 
-
-Hi All,
-
-the aim of this patches set is to provide support for a BTRFS raid5/6
-filesystem in GRUB.
-
-The first patch, implements the basic support for raid5/6. I.e this works when
-all the disks are present.
-
-The next 5 patches, are preparatory ones.
-
-The 7th patch implements the raid5 recovery for btrfs (i.e. handling the
-disappearing of 1 disk).
-The 8th patch makes the code for handling the raid6 recovery more generic.
-The last one implements the raid6 recovery for btrfs (i.e. handling the
-disappearing up to two disks).
-
-I tested the code in grub-emu, and it works (for me) both with all the disks,
-and with some disks missing. I checked the crc32 calculated from grub and
-from linux and these matched. Finally I checked if the support for md raid6
-still works properly, and it does (with all the drives and with up to 2 drives
-missing)
-
-Comments are welcome.
-
-Changelog
-v1: initial support for btrfs raid5/6. No recovery allowed
-v2: full support for btrfs raid5/6. Recovery allowed
-v3: some minor cleanup suggested by Daniel Kiper; reusing the
-    original raid6 recovery code of grub
-v4: Several spell fix; better description of the RAID layout
-    in btrfs, and the variables which describes the stripe
-    positioning; split the patch #5 in two (#5 and #6)
+This is a preparatory patch. The callee knows better if this
+error is fatal or not, i.e. another available disk.
 
 
-BR
-G.Baroncelli--
-gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
-Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
+Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+---
+ grub-core/fs/btrfs.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+index 123bfbfc1..fd4225d11 100644
+--- a/grub-core/fs/btrfs.c
++++ b/grub-core/fs/btrfs.c
+@@ -604,9 +604,6 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
+     grub_device_iterate (find_device_iter, &ctx);
+   if (!ctx.dev_found)
+     {
+-      grub_error (GRUB_ERR_BAD_FS,
+-		  N_("couldn't find a necessary member device "
+-		     "of multi-device filesystem"));
+       return NULL;
+     }
+   data->n_devices_attached++;
+@@ -900,6 +897,9 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 		dev = find_device (data, stripe->device_id, j);
+ 		if (!dev)
+ 		  {
++		    grub_dprintf ("btrfs",
++				  "couldn't find a necessary member device "
++				  "of multi-device filesystem\n");
+ 		    err = grub_errno;
+ 		    grub_errno = GRUB_ERR_NONE;
+ 		    continue;
+-- 
+2.17.0
 
 
