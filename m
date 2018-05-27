@@ -1,39 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fMRe0-0005ZU-J1
-	for mharc-grub-devel@gnu.org; Sat, 26 May 2018 01:21:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35386)
+	id 1fMtKb-0002t0-97
+	for mharc-grub-devel@gnu.org; Sun, 27 May 2018 06:55:21 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35057)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <grub@gustad.com>) id 1fMRdy-0005ZJ-NR
-	for grub-devel@gnu.org; Sat, 26 May 2018 01:21:31 -0400
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1fMtKY-0002qO-Vh
+	for grub-devel@gnu.org; Sun, 27 May 2018 06:55:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <grub@gustad.com>) id 1fMRdv-0002xj-IN
-	for grub-devel@gnu.org; Sat, 26 May 2018 01:21:30 -0400
-Received: from gustad.com ([94.23.222.9]:40677)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <grub@gustad.com>) id 1fMRdv-0002wG-Ao
-	for grub-devel@gnu.org; Sat, 26 May 2018 01:21:27 -0400
-Received: from filestore.home.gustad.com (unknown [81.191.150.10])
-	by gustad.com (Postfix) with ESMTPA id 33D735801E3;
-	Sat, 26 May 2018 07:20:17 +0200 (CEST)
-Received: from localhost (filestore.home.gustad.com [172.30.30.252])
-	by filestore.home.gustad.com (Postfix) with ESMTP id C84D211A0001;
-	Sat, 26 May 2018 07:21:24 +0200 (CEST)
-Date: Sat, 26 May 2018 07:21:24 +0200 (CEST)
-Message-Id: <20180526.072124.1040471540849972102.petter@gustad.com>
-To: grub-devel@gnu.org, amworsley@gmail.com
-Cc: dkiper@net-space.pl
-Subject: Re: FTDI serial console support?
-From: Petter Gustad <grub@gustad.com>
-In-Reply-To: <CA+Y=x3=DYRZUcqpcp=O8nt-b4CdE8ytyNVLg+Pp1y-bmgQ-sRA@mail.gmail.com>
-References: <20180518115555.GB13069@router-fw-old.local.net-space.pl>
-	<20180518.163239.1042395263713665873.petter@gustad.com>
-	<CA+Y=x3=DYRZUcqpcp=O8nt-b4CdE8ytyNVLg+Pp1y-bmgQ-sRA@mail.gmail.com>
-X-Mailer: Mew version 6.5 on Emacs 24.4 / Mule 6.0 (HANACHIRUSATO)
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1fMtKX-0000pS-R4
+	for grub-devel@gnu.org; Sun, 27 May 2018 06:55:18 -0400
+Received: from mail.gw90.de ([2a01:4f8:140:71f5::3]:44904)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1fMtKX-0000fS-Ky
+	for grub-devel@gnu.org; Sun, 27 May 2018 06:55:17 -0400
+Received: from [2a02:8109:b5bf:b134:9e03:102e:8532:3c63] (helo=mattotaupa)
+	by mail.gw90.de with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.84_2) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1fMtKO-0001G9-TU
+	for grub-devel@gnu.org; Sun, 27 May 2018 10:55:08 +0000
+Message-ID: <35510ea198bd80dd251201514c4aabacb811531d.camel@users.sourceforge.net>
+Subject: Re: Making TODO first
+From: Paul Menzel <paulepanter@users.sourceforge.net>
+To: grub-devel@gnu.org
+Date: Sun, 27 May 2018 12:54:55 +0200
+In-Reply-To: <CAOwpLqj6REz0bUd5p7TqHo3fXhUndthUWVWRU4uZGG49dnTdqQ@mail.gmail.com>
+References: <CAOwpLqj6REz0bUd5p7TqHo3fXhUndthUWVWRU4uZGG49dnTdqQ@mail.gmail.com>
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-Gqric2zqEFywklsByN0v"
+X-Mailer: Evolution 3.28.2-1 
 Mime-Version: 1.0
-Content-Type: Text/Plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 94.23.222.9
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a01:4f8:140:71f5::3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,69 +46,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 26 May 2018 05:21:31 -0000
+X-List-Received-Date: Sun, 27 May 2018 10:55:20 -0000
 
-From: Andrew Worsley <amworsley@gmail.com>
-Subject: Re: FTDI serial console support?
-Date: Sat, 19 May 2018 23:12:42 +1000
 
-> On 19 May 2018 at 00:32, Petter Gustad <grub@gustad.com> wrote:
->> From: Daniel Kiper <dkiper@net-space.pl>
->> Subject: Re: FTDI serial console support?
->> Date: Fri, 18 May 2018 13:55:55 +0200
->>
->>> On Fri, May 18, 2018 at 01:01:41PM +0200, Petter Gustad wrote:
->>>> From: Daniel Kiper <dkiper@net-space.pl>
->>>> Subject: Re: FTDI serial console support?
->>>> Date: Wed, 16 May 2018 11:32:19 +0200
->>>>
->>>> > On Wed, May 16, 2018 at 06:21:17AM +0200, Petter Gustad wrote:
->>>> >> From: Daniel Kiper <dkiper@net-space.pl>
->>>> >> Subject: Re: FTDI serial console support?
->>>> >> Date: Tue, 15 May 2018 22:00:06 +0200
->>>> >>
->>>> >> > On Fri, May 11, 2018 at 03:55:36PM +0200, Petter Gustad wrote:
->>>> >> >>
->>>> >> >> Is there a way to specify a FTDI based serial console using
->>>> >> >> GRUB_TERMINAL, GRUB_SERIAL_COMMAND, or some other variable? If yes,
->>>> >> >> what is the syntax?
->>>> >> >>
->>>> >> >> BTW my serial port adapter matches the vendor id and device id given
->>>> >> >> in grub-core/bus/usb/serial/ftdi.c:
->>>> >> >>
-> ....
->>> Could you just do "insmod usbserial_ftdi"? There is a chance that it
->>> will pull in all needed dependencies without breaking disk access.
->>
->> Thanks. Only "insmod usbserial_ftdi" does work in the sense that it
->> will not break disk access. I also managed to load grub using PXE/tftp
->> where I was not dependend upon disk access.
->>
->> But in both cases it does not work like in the coreboot URL above.
->> After do insmod on usbserial_ftdi and usbserial_usbdebug the
->> terminal_output command will only return console as its active output
->> terminal. It will list serial_* as available output terminals, but I
->> can't select usb0, usb1, etc as argument to the serial command.
-> 
-> I think GRUB relies on the BIOS/UEIF to provide drivers and typically
-> USB  was only
-> used to emulated old hardware like keyboard/mouse  and CD-ROMs.
-> 
-> Coreboot - is a BIOS/UEIF replacement and so it can do anything they
-> care to implement - but then it has to be
-> customised for each individual hardware case where as GRUB can rely on
-> the standardised routines.
-> 
-> But perhaps things have moved on - it would be great if UEIF provided
-> some standard USB drivers for serial.
+--=-Gqric2zqEFywklsByN0v
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you Andrew and Daniel for information and suggestions. Seems
-like I have to figure out what drivers are provided with UEIF. Or
-simply just get another motherboard with a 8250/16550 compatible
-serial port.
+Dear Inzo,
 
-Best regards
-//Petter
 
+Am Dienstag, den 15.05.2018, 05:10 +0600 schrieb Inzo Abe:
+
+> I am trying to improve grub.
+> Could you pls help me.
+
+Thank you for your offer. I guess the best thing to get started is to
+review patches and to look at the bug tracker [1].
+
+Otherwise, just pick an item that interests you.
+
+=46rom a coreboot perspective, in my opinion it=E2=80=99d be great to get GRU=
+B to
+write time stamps into CBMEM area in memory.
+
+
+Kind regards,
+
+Paul
+
+
+[1] https://savannah.gnu.org/bugs/
+--=-Gqric2zqEFywklsByN0v
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQQ8+w9d414FAVARIpk9fVorbA4dWAUCWwqOgQAKCRA9fVorbA4d
+WHvRAJ4iN8rlQRWe2F9JlqTUagkdLXbamQCfYjGZmgUJx6yP12keHEAfNgMGYcQ=
+=hf4B
+-----END PGP SIGNATURE-----
+
+--=-Gqric2zqEFywklsByN0v--
 
 
