@@ -1,40 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fMtKb-0002t0-97
-	for mharc-grub-devel@gnu.org; Sun, 27 May 2018 06:55:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35057)
+	id 1fNPMH-0003ic-QB
+	for mharc-grub-devel@gnu.org; Mon, 28 May 2018 17:07:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37847)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1fMtKY-0002qO-Vh
-	for grub-devel@gnu.org; Sun, 27 May 2018 06:55:19 -0400
+	(envelope-from <amit94@protonmail.com>) id 1fNPLb-0003c6-EV
+	for grub-devel@gnu.org; Mon, 28 May 2018 17:06:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <paulepanter@users.sourceforge.net>)
-	id 1fMtKX-0000pS-R4
-	for grub-devel@gnu.org; Sun, 27 May 2018 06:55:18 -0400
-Received: from mail.gw90.de ([2a01:4f8:140:71f5::3]:44904)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1fMtKX-0000fS-Ky
-	for grub-devel@gnu.org; Sun, 27 May 2018 06:55:17 -0400
-Received: from [2a02:8109:b5bf:b134:9e03:102e:8532:3c63] (helo=mattotaupa)
-	by mail.gw90.de with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
-	(Exim 4.84_2) (envelope-from <paulepanter@users.sourceforge.net>)
-	id 1fMtKO-0001G9-TU
-	for grub-devel@gnu.org; Sun, 27 May 2018 10:55:08 +0000
-Message-ID: <35510ea198bd80dd251201514c4aabacb811531d.camel@users.sourceforge.net>
-Subject: Re: Making TODO first
-From: Paul Menzel <paulepanter@users.sourceforge.net>
-To: grub-devel@gnu.org
-Date: Sun, 27 May 2018 12:54:55 +0200
-In-Reply-To: <CAOwpLqj6REz0bUd5p7TqHo3fXhUndthUWVWRU4uZGG49dnTdqQ@mail.gmail.com>
-References: <CAOwpLqj6REz0bUd5p7TqHo3fXhUndthUWVWRU4uZGG49dnTdqQ@mail.gmail.com>
-Content-Type: multipart/signed; micalg="pgp-sha1";
-	protocol="application/pgp-signature"; 
-	boundary="=-Gqric2zqEFywklsByN0v"
-X-Mailer: Evolution 3.28.2-1 
-Mime-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a01:4f8:140:71f5::3
+	(envelope-from <amit94@protonmail.com>) id 1fNPLX-0004m5-AX
+	for grub-devel@gnu.org; Mon, 28 May 2018 17:06:31 -0400
+Received: from mail5.protonmail.ch ([185.70.40.28]:55118)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <amit94@protonmail.com>)
+	id 1fNPLX-0004eP-0A
+	for grub-devel@gnu.org; Mon, 28 May 2018 17:06:27 -0400
+Date: Mon, 28 May 2018 17:06:04 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=default; t=1527541565;
+	bh=/nKxngzyYk30Dn1k1fgN+pMI7v21jmYL9YFWMeQQW4A=;
+	h=Date:To:From:Reply-To:Subject:Feedback-ID:From;
+	b=fe6VF0aJVRgwCzafYXYvRVUmKHFVvI1a2VtAUSgm3e8pKH1KgD8m0tFJ7pLSd16jt
+	rDRuN2SYSg2UhjdzPhx/PQ5YU0xnjEgGKeuNNhoa3WHBaBu8oZCzwn1HsFSbGeSqWO
+	pRnMHHTbaIjdSugnGIl4YrB/MFK5/vEOa/zjVS4w=
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+From: amit94 <amit94@protonmail.com>
+Reply-To: amit94 <amit94@protonmail.com>
+Subject: Additional Relocations (R_ARM_THM_MOVT_ABS) support in mkimage.
+Message-ID: <WW-TiuTI7AJ07DO2J7s_2h48MUtg_gj9McnTlFis38gOAKwdMbshMHTbe341XPCXEjAqTTdYVlBMe_c1O7PJwvYHY4koOT12NK0BeZAJjbE=@protonmail.com>
+Feedback-ID: Dei0yBXgm1YyjZMDCngaOS4_nmTKDjGxkipKWG7QCaIppsnrXHGym7pJVIw0T0wppubafmJUCdoZtFW248ntnA==:Ext:ProtonMail
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="b1_6bb5bc27edd4cf5b7b9d5518d5b6df46"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 185.70.40.28
+X-Mailman-Approved-At: Mon, 28 May 2018 17:07:12 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,49 +44,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 27 May 2018 10:55:20 -0000
+X-List-Received-Date: Mon, 28 May 2018 21:06:32 -0000
+
+This is a multi-part message in MIME format.
+
+--b1_6bb5bc27edd4cf5b7b9d5518d5b6df46
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+SGksCgpJJ20gdHJ5aW5nIHRvIGNyb3NzIGNvbXBpbGUgZ3J1YiBmb3IgYXJtdjcsIGFuZCBJIGdl
+dCB0aGVzZSBlcnJvcnMgb24gcnVubmluZyBgZ3J1Yi1ta3N0YW5kYWxvbmVgCj4gZ3J1Yi1ta3N0
+YW5kYWxvbmU6IGVycm9yOiByZWxvY2F0aW9uIDB4MmYgaXMgbm90IGltcGxlbWVudGVkIHlldC4K
+ClRoZSBpc3N1ZSBzZWVtcyB0byBiZSB0aGF0IHRoZSBSX0FSTV9USE1fTU9WVF9BQlNfTkMgaXMg
+bm90IHN1cHBvcnRlZCBpbiB0aGUgdXRpbC9ncnViLW1raW1hZ2V4eC5jIGZpbGUuIEkgc2VhcmNo
+ZWQgYSBiaXQgYW5kIGZvdW5kIHRoYXQgc3VwcG9ydCBmb3IgdGhpcyB3YXMgYWRkZWQgdG8gZ3J1
+Yi1jb3JlL2tlcm4vYXJtL2RsLmMgaW4gY29tbWl0IGMwZjUyOWVhNjc5YmRmNDhjYmUxYzRiM2Rk
+OTJmYjU1MjQ1NmExZmUgYnkgTGVpZiBMaW5kaG9sbS4KCklzIGl0IHBvc3NpYmxlIHRvIGltcGxl
+bWVudCB0aGlzIGhlcmU/CgpUaGFua3MsCkFtaXQu
 
 
---=-Gqric2zqEFywklsByN0v
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+--b1_6bb5bc27edd4cf5b7b9d5518d5b6df46
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: base64
 
-Dear Inzo,
-
-
-Am Dienstag, den 15.05.2018, 05:10 +0600 schrieb Inzo Abe:
-
-> I am trying to improve grub.
-> Could you pls help me.
-
-Thank you for your offer. I guess the best thing to get started is to
-review patches and to look at the bug tracker [1].
-
-Otherwise, just pick an item that interests you.
-
-=46rom a coreboot perspective, in my opinion it=E2=80=99d be great to get GRU=
-B to
-write time stamps into CBMEM area in memory.
+PGRpdj5IaSw8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5JJ20gdHJ5aW5nIHRvIGNyb3Nz
+IGNvbXBpbGUgZ3J1YiBmb3IgYXJtdjcsIGFuZCBJIGdldCB0aGVzZSBlcnJvcnMgb24gcnVubmlu
+ZyBgZ3J1Yi1ta3N0YW5kYWxvbmVgPGJyPjwvZGl2PjxkaXY+Jmd0OyBncnViLW1rc3RhbmRhbG9u
+ZTogZXJyb3I6IHJlbG9jYXRpb24gMHgyZiBpcyBub3QgaW1wbGVtZW50ZWQgeWV0Ljxicj48L2Rp
+dj48ZGl2Pjxicj48L2Rpdj48ZGl2PlRoZSBpc3N1ZSBzZWVtcyB0byBiZSB0aGF0IHRoZSBSX0FS
+TV9USE1fTU9WVF9BQlNfTkMgaXMgbm90IHN1cHBvcnRlZCBpbiB0aGUgdXRpbC9ncnViLW1raW1h
+Z2V4eC5jIGZpbGUuIEkgc2VhcmNoZWQgYSBiaXQgYW5kIGZvdW5kIHRoYXQgc3VwcG9ydCBmb3Ig
+dGhpcyB3YXMgYWRkZWQgdG8gZ3J1Yi1jb3JlL2tlcm4vYXJtL2RsLmMgaW4gY29tbWl0IGMwZjUy
+OWVhNjc5YmRmNDhjYmUxYzRiM2RkOTJmYjU1MjQ1NmExZmUgYnkgTGVpZiBMaW5kaG9sbS48YnI+
+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5JcyBpdCBwb3NzaWJsZSB0byBpbXBsZW1lbnQgdGhp
+cyBoZXJlPzxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PlRoYW5rcyw8YnI+PC9kaXY+PGRp
+dj5BbWl0Ljxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj4=
 
 
-Kind regards,
 
-Paul
-
-
-[1] https://savannah.gnu.org/bugs/
---=-Gqric2zqEFywklsByN0v
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-
-iF0EABECAB0WIQQ8+w9d414FAVARIpk9fVorbA4dWAUCWwqOgQAKCRA9fVorbA4d
-WHvRAJ4iN8rlQRWe2F9JlqTUagkdLXbamQCfYjGZmgUJx6yP12keHEAfNgMGYcQ=
-=hf4B
------END PGP SIGNATURE-----
-
---=-Gqric2zqEFywklsByN0v--
+--b1_6bb5bc27edd4cf5b7b9d5518d5b6df46--
 
 
