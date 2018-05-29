@@ -1,57 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fNR5e-0003DU-5m
-	for mharc-grub-devel@gnu.org; Mon, 28 May 2018 18:58:10 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57649)
+	id 1fNbtF-0005ai-QN
+	for mharc-grub-devel@gnu.org; Tue, 29 May 2018 06:30:05 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:32859)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1fNR5c-0003DO-BK
-	for grub-devel@gnu.org; Mon, 28 May 2018 18:58:09 -0400
+	(envelope-from <amit94@protonmail.com>) id 1fNbtD-0005aR-7Z
+	for grub-devel@gnu.org; Tue, 29 May 2018 06:30:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1fNR5b-0003c6-6b
-	for grub-devel@gnu.org; Mon, 28 May 2018 18:58:08 -0400
-Received: from mail-wm0-x22f.google.com ([2a00:1450:400c:c09::22f]:54594)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1fNR5b-0003bc-05
-	for grub-devel@gnu.org; Mon, 28 May 2018 18:58:07 -0400
-Received: by mail-wm0-x22f.google.com with SMTP id f6-v6so35449964wmc.4
-	for <grub-devel@gnu.org>; Mon, 28 May 2018 15:58:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=EyzAGDbybZ7krF/oCMDmGZCRqtXJqoYjxacmx7f0ELQ=;
-	b=Plv+8hRAqzbmtErwWoyQKsNIbd0/La0Uzux4Sx9nXt9m/cwffMccMVIewKcCxsEnhn
-	RfU8s/TrlFIajQ8pDfZbzqs0Fk9hfKL/uxGbsEdB2imHaMeptjhihh5wBiOJIuIYVvFF
-	uazNVsdgaxN4pVaoRf4vqQdF80mI8qfUZtDszjzI1ZDjjdB9NzJzUY50au8Buy5cLieB
-	GG1GECz8x+OpI11ydEeNcxRHEXlTfY6j8XwNZg6qdihBh7/OBOvhLek7R1Px7baZat5H
-	OCHKgcrced97X1dJaQ/8H0FCLLiD+9Pol1fT8CSp8drppcJ0wPH5KTh98cTZPeB0Ocku
-	CuZA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=EyzAGDbybZ7krF/oCMDmGZCRqtXJqoYjxacmx7f0ELQ=;
-	b=WsvY8ZruAvZh5zgM9vo1nBSKT2cEuFfowkEWLS/QBGVht7gtzY3lfA9b+yHw+P3XOS
-	i7PrWAu6mv4L9wbO4pw084zCmsgDA8+Gu+HZorthiNT8E5WRMCyKo0j1mCCho1Ahl0yh
-	hzY1rGtKAjElm2F8nbzN201e77CSq6PuFK8No4Vg8Db9N+PtnLyRd/8ZItXVAQblo4Lt
-	LqtVzTMub7hBSg5/mF5QfpIabwdZ0E5DIxfcZoPGS3W8E914I2un6NJFQdIgnGP7583S
-	DWvaTc8Wq2rogvjzH1wXJjKxdHzIGwRln14nlny3J+aHih1zwxqMZ5T+o2QPr21p5F67
-	NLow==
-X-Gm-Message-State: ALKqPwcEf/vZi+vQGEFSly3pncbzR/GRn96Pq81YaKly2DoqFRhgFmst
-	ubaOPHWUYnVIJ1Ai+KXVQDj/7BV7gCUXyLnR+U45qw==
-X-Google-Smtp-Source: AB8JxZrSkS/94iIE+zH1Qb1ZrKjCgrc9QAkSY5gNJWmffNHhG2J4CAGIBi2ef6yi6ts/quYZzfHBFKs8m4gMDsF1+g8=
-X-Received: by 2002:a50:94ce:: with SMTP id
-	t14-v6mr16564604eda.146.1527548284883; 
-	Mon, 28 May 2018 15:58:04 -0700 (PDT)
-MIME-Version: 1.0
-References: <WW-TiuTI7AJ07DO2J7s_2h48MUtg_gj9McnTlFis38gOAKwdMbshMHTbe341XPCXEjAqTTdYVlBMe_c1O7PJwvYHY4koOT12NK0BeZAJjbE=@protonmail.com>
-In-Reply-To: <WW-TiuTI7AJ07DO2J7s_2h48MUtg_gj9McnTlFis38gOAKwdMbshMHTbe341XPCXEjAqTTdYVlBMe_c1O7PJwvYHY4koOT12NK0BeZAJjbE=@protonmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 29 May 2018 00:57:52 +0200
-Message-ID: <CAEaD8JPV_46+CExFB2BuH+vBiq2j9gO9Pi11fMwvL-oOBufPsg@mail.gmail.com>
-Subject: Re: Additional Relocations (R_ARM_THM_MOVT_ABS) support in mkimage.
+	(envelope-from <amit94@protonmail.com>) id 1fNbtA-0007SB-3K
+	for grub-devel@gnu.org; Tue, 29 May 2018 06:30:03 -0400
+Received: from mail5.protonmail.ch ([185.70.40.28]:25913)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <amit94@protonmail.com>)
+	id 1fNbt9-0007Rh-MA
+	for grub-devel@gnu.org; Tue, 29 May 2018 06:30:00 -0400
+Date: Tue, 29 May 2018 06:29:33 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=default; t=1527589778;
+	bh=DW9hrgiTy25zEipVMoMmm+S7ahGDhx9sKXov4W7aBKs=;
+	h=Date:To:From:Reply-To:Subject:In-Reply-To:References:Feedback-ID:
+	From;
+	b=J/3tzEh2NUQCwfjiZMsP6oqAT2BF0yj2CNWDCr8t7abyqR9xJoA4/EaUbOE7V83RR
+	w2Qz+d9idjSeXmuD9SUlfzd0b1Lubm1shn/uWJIMRrlwM/rAoRkYyQUcq9B7TtwJ0F
+	xWGdypsCO6Rvhmf0dcEJVLEyWvB77ljVnWIKWeHM=
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000e5d5b7056d4c0c5d"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c09::22f
+From: amit94 <amit94@protonmail.com>
+Reply-To: amit94 <amit94@protonmail.com>
+Subject: Re: Additional Relocations (R_ARM_THM_MOVT_ABS) support in mkimage.
+Message-ID: <9DGi3ZWSFaTlgKD50fwaYG9l0EUZCMYneiHnHU-Iz4_RpMZiC6ut3N_Q9BahpDgBaPJ_sDCPSd80SFLBPx1Kul3piXndmsiByhWFV_40qtQ=@protonmail.com>
+In-Reply-To: <CAEaD8JPV_46+CExFB2BuH+vBiq2j9gO9Pi11fMwvL-oOBufPsg@mail.gmail.com>
+References: <WW-TiuTI7AJ07DO2J7s_2h48MUtg_gj9McnTlFis38gOAKwdMbshMHTbe341XPCXEjAqTTdYVlBMe_c1O7PJwvYHY4koOT12NK0BeZAJjbE=@protonmail.com>
+	<CAEaD8JPV_46+CExFB2BuH+vBiq2j9gO9Pi11fMwvL-oOBufPsg@mail.gmail.com>
+Feedback-ID: Dei0yBXgm1YyjZMDCngaOS4_nmTKDjGxkipKWG7QCaIppsnrXHGym7pJVIw0T0wppubafmJUCdoZtFW248ntnA==:Ext:ProtonMail
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="b1_026cdbf359e8e7e0a6a427e98bec7fb0"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 185.70.40.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -63,68 +47,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 May 2018 22:58:09 -0000
+X-List-Received-Date: Tue, 29 May 2018 10:30:04 -0000
 
---000000000000e5d5b7056d4c0c5d
-Content-Type: text/plain; charset="UTF-8"
+This is a multi-part message in MIME format.
 
-On Mon, 28 May 2018, 23:08 amit94, <amit94@protonmail.com> wrote:
+--b1_026cdbf359e8e7e0a6a427e98bec7fb0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
 
-> Hi,
->
-> I'm trying to cross compile grub for armv7, and I get these errors on
-> running `grub-mkstandalone`
-> > grub-mkstandalone: error: relocation 0x2f is not implemented yet.
->
-> The issue seems to be that the R_ARM_THM_MOVT_ABS_NC is not supported in
-> the util/grub-mkimagexx.c file. I searched a bit and found that support for
-> this was added to grub-core/kern/arm/dl.c in commit
-> c0f529ea679bdf48cbe1c4b3dd92fb552456a1fe by Leif Lindholm.
->
-> Is it possible to implement this here?
->
-Not easily because PE format used by EFI doesn't have an equivalent. My
-recommendation is to remove -mthumb if you have this problem
+PiBOb3QgZWFzaWx5IGJlY2F1c2UgUEUgZm9ybWF0IHVzZWQgYnkgRUZJIGRvZXNuJ3QgaGF2ZSBh
+biBlcXVpdmFsZW50LiBNeSByZWNvbW1lbmRhdGlvbiBpcyB0byByZW1vdmUgLW10aHVtYiBpZiB5
+b3UgaGF2ZSB0aGlzIHByb2JsZW0KCklmIEkgcmVtb3ZlIC1tdGh1bWIsIEkgZmFjZSB0aGlzIGJ1
+ZzogaHR0cHM6Ly9saXN0cy5nbnUub3JnL2FyY2hpdmUvaHRtbC9idWctZ3J1Yi8yMDE2LTAzL21z
+ZzAwMTk4Lmh0bWwKCk15IHRhcmdldCBwcm9jZXNzb3IgaXMgImFybXY3bCIsIHdpbGwgbWVzc2lu
+ZyB3aXRoIHRoZSAtbWFyY2ggaGVscCBvciBpcyB0aGlzIHVuZml4YWJsZT8KCuKAkOKAkOKAkOKA
+kOKAkOKAkOKAkCBPcmlnaW5hbCBNZXNzYWdlIOKAkOKAkOKAkOKAkOKAkOKAkOKAkApPbiBNYXkg
+MjksIDIwMTggNDoyNyBBTSwgVmxhZGltaXIgJ3BoY29kZXInIFNlcmJpbmVua28gPHBoY29kZXJA
+Z21haWwuY29tPiB3cm90ZToKCj4gT24gTW9uLCAyOCBNYXkgMjAxOCwgMjM6MDggYW1pdDk0LCA8
+YW1pdDk0QHByb3Rvbm1haWwuY29tPiB3cm90ZToKPgo+PiBIaSwKPj4KPj4gSSdtIHRyeWluZyB0
+byBjcm9zcyBjb21waWxlIGdydWIgZm9yIGFybXY3LCBhbmQgSSBnZXQgdGhlc2UgZXJyb3JzIG9u
+IHJ1bm5pbmcgYGdydWItbWtzdGFuZGFsb25lYAo+Pj4gZ3J1Yi1ta3N0YW5kYWxvbmU6IGVycm9y
+OiByZWxvY2F0aW9uIDB4MmYgaXMgbm90IGltcGxlbWVudGVkIHlldC4KPj4KPj4gVGhlIGlzc3Vl
+IHNlZW1zIHRvIGJlIHRoYXQgdGhlIFJfQVJNX1RITV9NT1ZUX0FCU19OQyBpcyBub3Qgc3VwcG9y
+dGVkIGluIHRoZSB1dGlsL2dydWItbWtpbWFnZXh4LmMgZmlsZS4gSSBzZWFyY2hlZCBhIGJpdCBh
+bmQgZm91bmQgdGhhdCBzdXBwb3J0IGZvciB0aGlzIHdhcyBhZGRlZCB0byBncnViLWNvcmUva2Vy
+bi9hcm0vZGwuYyBpbiBjb21taXQgYzBmNTI5ZWE2NzliZGY0OGNiZTFjNGIzZGQ5MmZiNTUyNDU2
+YTFmZSBieSBMZWlmIExpbmRob2xtLgo+Pgo+PiBJcyBpdCBwb3NzaWJsZSB0byBpbXBsZW1lbnQg
+dGhpcyBoZXJlPwo+Cj4gTm90IGVhc2lseSBiZWNhdXNlIFBFIGZvcm1hdCB1c2VkIGJ5IEVGSSBk
+b2Vzbid0IGhhdmUgYW4gZXF1aXZhbGVudC4gTXkgcmVjb21tZW5kYXRpb24gaXMgdG8gcmVtb3Zl
+IC1tdGh1bWIgaWYgeW91IGhhdmUgdGhpcyBwcm9ibGVtCj4KPj4gVGhhbmtzLAo+PiBBbWl0Lgo+
+Pgo+PiBfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwo+PiBH
+cnViLWRldmVsIG1haWxpbmcgbGlzdAo+PiBHcnViLWRldmVsQGdudS5vcmcKPj4gaHR0cHM6Ly9s
+aXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbA==
 
->
-> Thanks,
-> Amit.
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
---000000000000e5d5b7056d4c0c5d
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+--b1_026cdbf359e8e7e0a6a427e98bec7fb0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: base64
 
-<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Mon, 28 May 2018, 23=
-:08 amit94, &lt;<a href=3D"mailto:amit94@protonmail.com">amit94@protonmail.=
-com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"marg=
-in:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex"><div>Hi,<br></di=
-v><div><br></div><div>I&#39;m trying to cross compile grub for armv7, and I=
- get these errors on running `grub-mkstandalone`<br></div><div>&gt; grub-mk=
-standalone: error: relocation 0x2f is not implemented yet.<br></div><div><b=
-r></div><div>The issue seems to be that the R_ARM_THM_MOVT_ABS_NC is not su=
-pported in the util/grub-mkimagexx.c file. I searched a bit and found that =
-support for this was added to grub-core/kern/arm/dl.c in commit c0f529ea679=
-bdf48cbe1c4b3dd92fb552456a1fe by Leif Lindholm.<br></div><div><br></div><di=
-v>Is it possible to implement this here?<br></div></blockquote></div><div>N=
-ot easily because PE format used by EFI doesn&#39;t have an equivalent. My =
-recommendation is to remove -mthumb if you have this problem</div><div clas=
-s=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .=
-8ex;border-left:1px #ccc solid;padding-left:1ex"><div></div><div><br></div>=
-<div>Thanks,<br></div><div>Amit.<br></div><div><br></div>__________________=
-_____________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
+PGRpdj4mZ3Q7IE5vdCBlYXNpbHkgYmVjYXVzZSBQRSBmb3JtYXQgdXNlZCBieSBFRkkgZG9lc24n
+dCBoYXZlIGFuIA0KZXF1aXZhbGVudC4gTXkgcmVjb21tZW5kYXRpb24gaXMgdG8gcmVtb3ZlIC1t
+dGh1bWIgaWYgeW91IGhhdmUgdGhpcyANCnByb2JsZW08YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+
+PGRpdj5JZiBJIHJlbW92ZSAtbXRodW1iLCBJIGZhY2UgdGhpcyBidWc6IDxhIGhyZWY9Imh0dHBz
+Oi8vbGlzdHMuZ251Lm9yZy9hcmNoaXZlL2h0bWwvYnVnLWdydWIvMjAxNi0wMy9tc2cwMDE5OC5o
+dG1sIj5odHRwczovL2xpc3RzLmdudS5vcmcvYXJjaGl2ZS9odG1sL2J1Zy1ncnViLzIwMTYtMDMv
+bXNnMDAxOTguaHRtbDwvYT48YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5NeSB0YXJnZXQg
+cHJvY2Vzc29yIGlzICJhcm12N2wiLCB3aWxsIG1lc3Npbmcgd2l0aCB0aGUgLW1hcmNoIGhlbHAg
+b3IgaXMgdGhpcyB1bmZpeGFibGU/PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+4oCQ4oCQ
+4oCQ4oCQ4oCQ4oCQ4oCQIE9yaWdpbmFsIE1lc3NhZ2Ug4oCQ4oCQ4oCQ4oCQ4oCQ4oCQ4oCQPGJy
+PjwvZGl2PjxkaXY+IE9uIE1heSAyOSwgMjAxOCA0OjI3IEFNLCBWbGFkaW1pciAncGhjb2Rlcicg
+U2VyYmluZW5rbyAmbHQ7cGhjb2RlckBnbWFpbC5jb20mZ3Q7IHdyb3RlOjxicj48L2Rpdj48ZGl2
+PiA8YnI+PC9kaXY+PGJsb2NrcXVvdGUgY2xhc3M9InByb3Rvbm1haWxfcXVvdGUiIHR5cGU9ImNp
+dGUiPjxkaXY+PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXYgY2xhc3M9ImdtYWlsX3F1b3Rl
+Ij48ZGl2IGRpcj0ibHRyIj5PbiBNb24sIDI4IE1heSAyMDE4LCAyMzowOCBhbWl0OTQsICZsdDs8
+YSBocmVmPSJtYWlsdG86YW1pdDk0QHByb3Rvbm1haWwuY29tIj5hbWl0OTRAcHJvdG9ubWFpbC5j
+b208L2E+Jmd0OyB3cm90ZTo8YnI+PC9kaXY+PGJsb2NrcXVvdGUgc3R5bGU9Im1hcmdpbjowIDAg
+MCAuOGV4O2JvcmRlci1sZWZ0OjFweCAjY2NjIHNvbGlkO3BhZGRpbmctbGVmdDoxZXgiIGNsYXNz
+PSJnbWFpbF9xdW90ZSI+PGRpdj5IaSw8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5JJ20g
+dHJ5aW5nIHRvIGNyb3NzIGNvbXBpbGUgZ3J1YiBmb3IgYXJtdjcsIGFuZCBJIGdldCB0aGVzZSBl
+cnJvcnMgb24gcnVubmluZyBgZ3J1Yi1ta3N0YW5kYWxvbmVgPGJyPjwvZGl2PjxkaXY+Jmd0OyBn
+cnViLW1rc3RhbmRhbG9uZTogZXJyb3I6IHJlbG9jYXRpb24gMHgyZiBpcyBub3QgaW1wbGVtZW50
+ZWQgeWV0Ljxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PlRoZSBpc3N1ZSBzZWVtcyB0byBi
+ZSB0aGF0IHRoZSBSX0FSTV9USE1fTU9WVF9BQlNfTkMgaXMgbm90IHN1cHBvcnRlZCBpbiB0aGUg
+dXRpbC9ncnViLW1raW1hZ2V4eC5jIGZpbGUuIEkgc2VhcmNoZWQgYSBiaXQgYW5kIGZvdW5kIHRo
+YXQgc3VwcG9ydCBmb3IgdGhpcyB3YXMgYWRkZWQgdG8gZ3J1Yi1jb3JlL2tlcm4vYXJtL2RsLmMg
+aW4gY29tbWl0IGMwZjUyOWVhNjc5YmRmNDhjYmUxYzRiM2RkOTJmYjU1MjQ1NmExZmUgYnkgTGVp
+ZiBMaW5kaG9sbS48YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5JcyBpdCBwb3NzaWJsZSB0
+byBpbXBsZW1lbnQgdGhpcyBoZXJlPzxicj48L2Rpdj48L2Jsb2NrcXVvdGU+PC9kaXY+PGRpdj5O
+b3QgZWFzaWx5IGJlY2F1c2UgUEUgZm9ybWF0IHVzZWQgYnkgRUZJIGRvZXNuJ3QgaGF2ZSBhbiBl
+cXVpdmFsZW50LiBNeSByZWNvbW1lbmRhdGlvbiBpcyB0byByZW1vdmUgLW10aHVtYiBpZiB5b3Ug
+aGF2ZSB0aGlzIHByb2JsZW08YnI+PC9kaXY+PGRpdiBjbGFzcz0iZ21haWxfcXVvdGUiPjxibG9j
+a3F1b3RlIHN0eWxlPSJtYXJnaW46MCAwIDAgLjhleDtib3JkZXItbGVmdDoxcHggI2NjYyBzb2xp
+ZDtwYWRkaW5nLWxlZnQ6MWV4IiBjbGFzcz0iZ21haWxfcXVvdGUiPjxkaXY+PGJyPjwvZGl2Pjxk
+aXY+PGJyPjwvZGl2PjxkaXY+VGhhbmtzLDxicj48L2Rpdj48ZGl2PkFtaXQuPGJyPjwvZGl2Pjxk
+aXY+PGJyPjwvZGl2PjxkaXY+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX188YnI+PC9kaXY+PGRpdj4gR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3Q8YnI+PC9kaXY+
+PGRpdj4gPGEgdGFyZ2V0PSJfYmxhbmsiIGhyZWY9Im1haWx0bzpHcnViLWRldmVsQGdudS5vcmci
+PkdydWItZGV2ZWxAZ251Lm9yZzwvYT48YnI+PC9kaXY+PGRpdj4gPGEgdGFyZ2V0PSJfYmxhbmsi
+IHJlbD0ibm9yZWZlcnJlciIgaHJlZj0iaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
+dGluZm8vZ3J1Yi1kZXZlbCI+aHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8v
+Z3J1Yi1kZXZlbDwvYT48YnI+PC9kaXY+PC9ibG9ja3F1b3RlPjwvZGl2PjwvYmxvY2txdW90ZT48
+ZGl2Pjxicj48L2Rpdj4=
 
---000000000000e5d5b7056d4c0c5d--
+
+
+--b1_026cdbf359e8e7e0a6a427e98bec7fb0--
+
 
