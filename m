@@ -1,41 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fNbtF-0005ai-QN
-	for mharc-grub-devel@gnu.org; Tue, 29 May 2018 06:30:05 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:32859)
+	id 1fNdG3-0002y3-CB
+	for mharc-grub-devel@gnu.org; Tue, 29 May 2018 07:57:43 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54806)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amit94@protonmail.com>) id 1fNbtD-0005aR-7Z
-	for grub-devel@gnu.org; Tue, 29 May 2018 06:30:04 -0400
+	(envelope-from <mcpain@basealt.ru>) id 1fNdG1-0002xC-Py
+	for grub-devel@gnu.org; Tue, 29 May 2018 07:57:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <amit94@protonmail.com>) id 1fNbtA-0007SB-3K
-	for grub-devel@gnu.org; Tue, 29 May 2018 06:30:03 -0400
-Received: from mail5.protonmail.ch ([185.70.40.28]:25913)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <amit94@protonmail.com>)
-	id 1fNbt9-0007Rh-MA
-	for grub-devel@gnu.org; Tue, 29 May 2018 06:30:00 -0400
-Date: Tue, 29 May 2018 06:29:33 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=default; t=1527589778;
-	bh=DW9hrgiTy25zEipVMoMmm+S7ahGDhx9sKXov4W7aBKs=;
-	h=Date:To:From:Reply-To:Subject:In-Reply-To:References:Feedback-ID:
-	From;
-	b=J/3tzEh2NUQCwfjiZMsP6oqAT2BF0yj2CNWDCr8t7abyqR9xJoA4/EaUbOE7V83RR
-	w2Qz+d9idjSeXmuD9SUlfzd0b1Lubm1shn/uWJIMRrlwM/rAoRkYyQUcq9B7TtwJ0F
-	xWGdypsCO6Rvhmf0dcEJVLEyWvB77ljVnWIKWeHM=
-To: The development of GNU GRUB <grub-devel@gnu.org>
-From: amit94 <amit94@protonmail.com>
-Reply-To: amit94 <amit94@protonmail.com>
-Subject: Re: Additional Relocations (R_ARM_THM_MOVT_ABS) support in mkimage.
-Message-ID: <9DGi3ZWSFaTlgKD50fwaYG9l0EUZCMYneiHnHU-Iz4_RpMZiC6ut3N_Q9BahpDgBaPJ_sDCPSd80SFLBPx1Kul3piXndmsiByhWFV_40qtQ=@protonmail.com>
-In-Reply-To: <CAEaD8JPV_46+CExFB2BuH+vBiq2j9gO9Pi11fMwvL-oOBufPsg@mail.gmail.com>
-References: <WW-TiuTI7AJ07DO2J7s_2h48MUtg_gj9McnTlFis38gOAKwdMbshMHTbe341XPCXEjAqTTdYVlBMe_c1O7PJwvYHY4koOT12NK0BeZAJjbE=@protonmail.com>
-	<CAEaD8JPV_46+CExFB2BuH+vBiq2j9gO9Pi11fMwvL-oOBufPsg@mail.gmail.com>
-Feedback-ID: Dei0yBXgm1YyjZMDCngaOS4_nmTKDjGxkipKWG7QCaIppsnrXHGym7pJVIw0T0wppubafmJUCdoZtFW248ntnA==:Ext:ProtonMail
+	(envelope-from <mcpain@basealt.ru>) id 1fNdFx-0006Wa-2W
+	for grub-devel@gnu.org; Tue, 29 May 2018 07:57:41 -0400
+Received: from air.basealt.ru ([194.107.17.39]:57284)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <mcpain@basealt.ru>) id 1fNdFw-0006VA-N0
+	for grub-devel@gnu.org; Tue, 29 May 2018 07:57:37 -0400
+Received: by air.basealt.ru (Postfix, from userid 490)
+	id 25708589595; Tue, 29 May 2018 11:57:34 +0000 (UTC)
+Received: from Work-PC.localdomain (obninsk.basealt.ru [217.15.195.17])
+	by air.basealt.ru (Postfix) with ESMTPSA id 9E653589ED9
+	for <grub-devel@gnu.org>; Tue, 29 May 2018 11:57:31 +0000 (UTC)
+Subject: Re: [PATCH] Enable /dev/mapper/dm-[0-9]-* scanning
+To: grub-devel@gnu.org
+References: <6ef0e108-9b3c-0bb8-bf28-7fa013f01963@basealt.ru>
+	<20180510193551.GL25320@router-fw-old.local.net-space.pl>
+	<37013391-18cb-f1f7-6b7a-c6960f77c84b@basealt.ru>
+	<20180514171303.GA8760@router-fw-old.local.net-space.pl>
+From: Oleg Solovyov <mcpain@basealt.ru>
+Openpgp: preference=signencrypt
+Message-ID: <348aa32f-a9bc-fe4d-0df5-d4c9982de3ef@basealt.ru>
+Date: Tue, 29 May 2018 14:57:28 +0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.8.0
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="b1_026cdbf359e8e7e0a6a427e98bec7fb0"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 185.70.40.28
+In-Reply-To: <20180514171303.GA8760@router-fw-old.local.net-space.pl>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	protocol="application/pgp-signature";
+	boundary="hTyPuNYgg8apZNrpwHd4NoUoFFHiWqoPi"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic] [fuzzy]
+X-Received-From: 194.107.17.39
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,90 +48,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 May 2018 10:30:04 -0000
+X-List-Received-Date: Tue, 29 May 2018 11:57:42 -0000
 
-This is a multi-part message in MIME format.
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--hTyPuNYgg8apZNrpwHd4NoUoFFHiWqoPi
+Content-Type: multipart/mixed; boundary="gmwcumBXQJ4HnIMYQul2F4DCcu0pMKg4g";
+ protected-headers="v1"
+From: Oleg Solovyov <mcpain@basealt.ru>
+To: grub-devel@gnu.org
+Message-ID: <348aa32f-a9bc-fe4d-0df5-d4c9982de3ef@basealt.ru>
+Subject: Re: [PATCH] Enable /dev/mapper/dm-[0-9]-* scanning
+References: <6ef0e108-9b3c-0bb8-bf28-7fa013f01963@basealt.ru>
+ <20180510193551.GL25320@router-fw-old.local.net-space.pl>
+ <37013391-18cb-f1f7-6b7a-c6960f77c84b@basealt.ru>
+ <20180514171303.GA8760@router-fw-old.local.net-space.pl>
+In-Reply-To: <20180514171303.GA8760@router-fw-old.local.net-space.pl>
 
---b1_026cdbf359e8e7e0a6a427e98bec7fb0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
+--gmwcumBXQJ4HnIMYQul2F4DCcu0pMKg4g
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Content-Language: en-US
 
-PiBOb3QgZWFzaWx5IGJlY2F1c2UgUEUgZm9ybWF0IHVzZWQgYnkgRUZJIGRvZXNuJ3QgaGF2ZSBh
-biBlcXVpdmFsZW50LiBNeSByZWNvbW1lbmRhdGlvbiBpcyB0byByZW1vdmUgLW10aHVtYiBpZiB5
-b3UgaGF2ZSB0aGlzIHByb2JsZW0KCklmIEkgcmVtb3ZlIC1tdGh1bWIsIEkgZmFjZSB0aGlzIGJ1
-ZzogaHR0cHM6Ly9saXN0cy5nbnUub3JnL2FyY2hpdmUvaHRtbC9idWctZ3J1Yi8yMDE2LTAzL21z
-ZzAwMTk4Lmh0bWwKCk15IHRhcmdldCBwcm9jZXNzb3IgaXMgImFybXY3bCIsIHdpbGwgbWVzc2lu
-ZyB3aXRoIHRoZSAtbWFyY2ggaGVscCBvciBpcyB0aGlzIHVuZml4YWJsZT8KCuKAkOKAkOKAkOKA
-kOKAkOKAkOKAkCBPcmlnaW5hbCBNZXNzYWdlIOKAkOKAkOKAkOKAkOKAkOKAkOKAkApPbiBNYXkg
-MjksIDIwMTggNDoyNyBBTSwgVmxhZGltaXIgJ3BoY29kZXInIFNlcmJpbmVua28gPHBoY29kZXJA
-Z21haWwuY29tPiB3cm90ZToKCj4gT24gTW9uLCAyOCBNYXkgMjAxOCwgMjM6MDggYW1pdDk0LCA8
-YW1pdDk0QHByb3Rvbm1haWwuY29tPiB3cm90ZToKPgo+PiBIaSwKPj4KPj4gSSdtIHRyeWluZyB0
-byBjcm9zcyBjb21waWxlIGdydWIgZm9yIGFybXY3LCBhbmQgSSBnZXQgdGhlc2UgZXJyb3JzIG9u
-IHJ1bm5pbmcgYGdydWItbWtzdGFuZGFsb25lYAo+Pj4gZ3J1Yi1ta3N0YW5kYWxvbmU6IGVycm9y
-OiByZWxvY2F0aW9uIDB4MmYgaXMgbm90IGltcGxlbWVudGVkIHlldC4KPj4KPj4gVGhlIGlzc3Vl
-IHNlZW1zIHRvIGJlIHRoYXQgdGhlIFJfQVJNX1RITV9NT1ZUX0FCU19OQyBpcyBub3Qgc3VwcG9y
-dGVkIGluIHRoZSB1dGlsL2dydWItbWtpbWFnZXh4LmMgZmlsZS4gSSBzZWFyY2hlZCBhIGJpdCBh
-bmQgZm91bmQgdGhhdCBzdXBwb3J0IGZvciB0aGlzIHdhcyBhZGRlZCB0byBncnViLWNvcmUva2Vy
-bi9hcm0vZGwuYyBpbiBjb21taXQgYzBmNTI5ZWE2NzliZGY0OGNiZTFjNGIzZGQ5MmZiNTUyNDU2
-YTFmZSBieSBMZWlmIExpbmRob2xtLgo+Pgo+PiBJcyBpdCBwb3NzaWJsZSB0byBpbXBsZW1lbnQg
-dGhpcyBoZXJlPwo+Cj4gTm90IGVhc2lseSBiZWNhdXNlIFBFIGZvcm1hdCB1c2VkIGJ5IEVGSSBk
-b2Vzbid0IGhhdmUgYW4gZXF1aXZhbGVudC4gTXkgcmVjb21tZW5kYXRpb24gaXMgdG8gcmVtb3Zl
-IC1tdGh1bWIgaWYgeW91IGhhdmUgdGhpcyBwcm9ibGVtCj4KPj4gVGhhbmtzLAo+PiBBbWl0Lgo+
-Pgo+PiBfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwo+PiBH
-cnViLWRldmVsIG1haWxpbmcgbGlzdAo+PiBHcnViLWRldmVsQGdudS5vcmcKPj4gaHR0cHM6Ly9s
-aXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8vZ3J1Yi1kZXZlbA==
+Anybody?
 
 
---b1_026cdbf359e8e7e0a6a427e98bec7fb0
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: base64
+14.05.2018 20:13, Daniel Kiper =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
+> On Fri, May 11, 2018 at 02:32:48PM +0300, Oleg Solovyov wrote:
+>> Thanks for review
+>> New version is attached
+>>
+>> From 19e3f13632a20a0b1be12b6d6ff4c52ba4f3b4d6 Mon Sep 17 00:00:00 2001=
 
-PGRpdj4mZ3Q7IE5vdCBlYXNpbHkgYmVjYXVzZSBQRSBmb3JtYXQgdXNlZCBieSBFRkkgZG9lc24n
-dCBoYXZlIGFuIA0KZXF1aXZhbGVudC4gTXkgcmVjb21tZW5kYXRpb24gaXMgdG8gcmVtb3ZlIC1t
-dGh1bWIgaWYgeW91IGhhdmUgdGhpcyANCnByb2JsZW08YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+
-PGRpdj5JZiBJIHJlbW92ZSAtbXRodW1iLCBJIGZhY2UgdGhpcyBidWc6IDxhIGhyZWY9Imh0dHBz
-Oi8vbGlzdHMuZ251Lm9yZy9hcmNoaXZlL2h0bWwvYnVnLWdydWIvMjAxNi0wMy9tc2cwMDE5OC5o
-dG1sIj5odHRwczovL2xpc3RzLmdudS5vcmcvYXJjaGl2ZS9odG1sL2J1Zy1ncnViLzIwMTYtMDMv
-bXNnMDAxOTguaHRtbDwvYT48YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5NeSB0YXJnZXQg
-cHJvY2Vzc29yIGlzICJhcm12N2wiLCB3aWxsIG1lc3Npbmcgd2l0aCB0aGUgLW1hcmNoIGhlbHAg
-b3IgaXMgdGhpcyB1bmZpeGFibGU/PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+4oCQ4oCQ
-4oCQ4oCQ4oCQ4oCQ4oCQIE9yaWdpbmFsIE1lc3NhZ2Ug4oCQ4oCQ4oCQ4oCQ4oCQ4oCQ4oCQPGJy
-PjwvZGl2PjxkaXY+IE9uIE1heSAyOSwgMjAxOCA0OjI3IEFNLCBWbGFkaW1pciAncGhjb2Rlcicg
-U2VyYmluZW5rbyAmbHQ7cGhjb2RlckBnbWFpbC5jb20mZ3Q7IHdyb3RlOjxicj48L2Rpdj48ZGl2
-PiA8YnI+PC9kaXY+PGJsb2NrcXVvdGUgY2xhc3M9InByb3Rvbm1haWxfcXVvdGUiIHR5cGU9ImNp
-dGUiPjxkaXY+PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXYgY2xhc3M9ImdtYWlsX3F1b3Rl
-Ij48ZGl2IGRpcj0ibHRyIj5PbiBNb24sIDI4IE1heSAyMDE4LCAyMzowOCBhbWl0OTQsICZsdDs8
-YSBocmVmPSJtYWlsdG86YW1pdDk0QHByb3Rvbm1haWwuY29tIj5hbWl0OTRAcHJvdG9ubWFpbC5j
-b208L2E+Jmd0OyB3cm90ZTo8YnI+PC9kaXY+PGJsb2NrcXVvdGUgc3R5bGU9Im1hcmdpbjowIDAg
-MCAuOGV4O2JvcmRlci1sZWZ0OjFweCAjY2NjIHNvbGlkO3BhZGRpbmctbGVmdDoxZXgiIGNsYXNz
-PSJnbWFpbF9xdW90ZSI+PGRpdj5IaSw8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5JJ20g
-dHJ5aW5nIHRvIGNyb3NzIGNvbXBpbGUgZ3J1YiBmb3IgYXJtdjcsIGFuZCBJIGdldCB0aGVzZSBl
-cnJvcnMgb24gcnVubmluZyBgZ3J1Yi1ta3N0YW5kYWxvbmVgPGJyPjwvZGl2PjxkaXY+Jmd0OyBn
-cnViLW1rc3RhbmRhbG9uZTogZXJyb3I6IHJlbG9jYXRpb24gMHgyZiBpcyBub3QgaW1wbGVtZW50
-ZWQgeWV0Ljxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PlRoZSBpc3N1ZSBzZWVtcyB0byBi
-ZSB0aGF0IHRoZSBSX0FSTV9USE1fTU9WVF9BQlNfTkMgaXMgbm90IHN1cHBvcnRlZCBpbiB0aGUg
-dXRpbC9ncnViLW1raW1hZ2V4eC5jIGZpbGUuIEkgc2VhcmNoZWQgYSBiaXQgYW5kIGZvdW5kIHRo
-YXQgc3VwcG9ydCBmb3IgdGhpcyB3YXMgYWRkZWQgdG8gZ3J1Yi1jb3JlL2tlcm4vYXJtL2RsLmMg
-aW4gY29tbWl0IGMwZjUyOWVhNjc5YmRmNDhjYmUxYzRiM2RkOTJmYjU1MjQ1NmExZmUgYnkgTGVp
-ZiBMaW5kaG9sbS48YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5JcyBpdCBwb3NzaWJsZSB0
-byBpbXBsZW1lbnQgdGhpcyBoZXJlPzxicj48L2Rpdj48L2Jsb2NrcXVvdGU+PC9kaXY+PGRpdj5O
-b3QgZWFzaWx5IGJlY2F1c2UgUEUgZm9ybWF0IHVzZWQgYnkgRUZJIGRvZXNuJ3QgaGF2ZSBhbiBl
-cXVpdmFsZW50LiBNeSByZWNvbW1lbmRhdGlvbiBpcyB0byByZW1vdmUgLW10aHVtYiBpZiB5b3Ug
-aGF2ZSB0aGlzIHByb2JsZW08YnI+PC9kaXY+PGRpdiBjbGFzcz0iZ21haWxfcXVvdGUiPjxibG9j
-a3F1b3RlIHN0eWxlPSJtYXJnaW46MCAwIDAgLjhleDtib3JkZXItbGVmdDoxcHggI2NjYyBzb2xp
-ZDtwYWRkaW5nLWxlZnQ6MWV4IiBjbGFzcz0iZ21haWxfcXVvdGUiPjxkaXY+PGJyPjwvZGl2Pjxk
-aXY+PGJyPjwvZGl2PjxkaXY+VGhhbmtzLDxicj48L2Rpdj48ZGl2PkFtaXQuPGJyPjwvZGl2Pjxk
-aXY+PGJyPjwvZGl2PjxkaXY+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX188YnI+PC9kaXY+PGRpdj4gR3J1Yi1kZXZlbCBtYWlsaW5nIGxpc3Q8YnI+PC9kaXY+
-PGRpdj4gPGEgdGFyZ2V0PSJfYmxhbmsiIGhyZWY9Im1haWx0bzpHcnViLWRldmVsQGdudS5vcmci
-PkdydWItZGV2ZWxAZ251Lm9yZzwvYT48YnI+PC9kaXY+PGRpdj4gPGEgdGFyZ2V0PSJfYmxhbmsi
-IHJlbD0ibm9yZWZlcnJlciIgaHJlZj0iaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlz
-dGluZm8vZ3J1Yi1kZXZlbCI+aHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4vbGlzdGluZm8v
-Z3J1Yi1kZXZlbDwvYT48YnI+PC9kaXY+PC9ibG9ja3F1b3RlPjwvZGl2PjwvYmxvY2txdW90ZT48
-ZGl2Pjxicj48L2Rpdj4=
+>> From: Oleg Solovyov <mcpain@altlinux.org>
+>> Date: Fri, 11 May 2018 13:55:46 +0300
+>> Subject: [PATCH] Don't skip /dev/mapper/dm-* devices
+>>
+>> This patch ensures that grub-probe will find the root device placed in=
+
+>> /dev/mapper/dm-[0-9]+-.*
+>> e.g. device named /dev/mapper/dm-0-luks will be found and grub.cfg wil=
+l
+>> be updated properly, enabling the system to boot.
+>>
+>> Signed-off-by: Oleg Solovyov <mcpain@altlinux.org>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+>
+> If there are no objections I will apply this patch in a week or so.
+>
+> Next time please use "git send-email" to send the patches.
+>
+> Daniel
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 
---b1_026cdbf359e8e7e0a6a427e98bec7fb0--
+--gmwcumBXQJ4HnIMYQul2F4DCcu0pMKg4g--
 
+--hTyPuNYgg8apZNrpwHd4NoUoFFHiWqoPi
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIyBAEBCAAdFiEEohvh0wuxXF+pZkbSK/jbzM/lrU8FAlsNQDAACgkQK/jbzM/l
+rU9wGg/45COeNVnMx0kYgeovKE6N5uO7yGGqY+L8/3vDTCBJgB0+3pr17UkQF2ZI
+VloU+FzRumQzMJQohgqBDkJVLPr8MGTAu5Ly5MRwVQeAcAWvi2v3Vjh1OuxDRhI2
+oz3gOTWat8Oq185QvHl+AU3y0MPqu7FID4PTBFyZtY8caVOsA3tdG5q+6Eqenvhu
+l95qmzcIz8aYRAQQInQa3+rRWttAXFIRtDN5b/Qsi3dzimxGT6WbU5wPPlnwdWO5
+ydk/wQG/9TyJ/Ed9uEnrp54Fz1ow5T6BYqTmW25H+cQLgL5+Sa4FgyB6ItexmKwy
+oC3EOcEXcM2dkcwfCqZ2ZXJAIM7dknVGobdJEEtKsk7Z7LsnDkiM8IsBTzzASYpg
+S6+978dix/LQC14jNG/oGd3XbYfMF7xfFIrsx5uPiBwkz0ILm3RqeILsS1nd0ngp
+200O4eA1PSt8+OTOHKHJInSrQHc8VeRIwAgKlmLAOw+9b/sm+oMCtiou3+peEZo8
+11r6HxeMqdUuEHJwRdWXdy1w9DOM+IwGHHqUSGpTXr/ftJ70FTzWQZM7SzooHya2
+7HY6/0uT7cLmw4+MAVaStitoIRW6ScvrK3hrKwGqUBqZ4IQpjxvDwQFQJoECiEnN
+pFYRbGzgJPu3GtlT1L3sbThtE00UWw97LbG2PRV0eeBBSbtkzQ==
+=5rd6
+-----END PGP SIGNATURE-----
+
+--hTyPuNYgg8apZNrpwHd4NoUoFFHiWqoPi--
 
