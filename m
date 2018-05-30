@@ -1,64 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fNjk5-0003QY-29
-	for mharc-grub-devel@gnu.org; Tue, 29 May 2018 14:53:09 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54707)
+	id 1fNy0u-0005Br-UO
+	for mharc-grub-devel@gnu.org; Wed, 30 May 2018 06:07:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46014)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pgwipeout@gmail.com>) id 1fNjk3-0003QO-J4
-	for grub-devel@gnu.org; Tue, 29 May 2018 14:53:08 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fNy0q-00056i-La
+	for grub-devel@gnu.org; Wed, 30 May 2018 06:07:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pgwipeout@gmail.com>) id 1fNjk0-0006Py-HI
-	for grub-devel@gnu.org; Tue, 29 May 2018 14:53:07 -0400
-Received: from mail-qt0-x22b.google.com ([2607:f8b0:400d:c0d::22b]:46727)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <pgwipeout@gmail.com>) id 1fNjk0-0006Po-Co
-	for grub-devel@gnu.org; Tue, 29 May 2018 14:53:04 -0400
-Received: by mail-qt0-x22b.google.com with SMTP id h5-v6so12001953qtm.13
-	for <grub-devel@gnu.org>; Tue, 29 May 2018 11:53:04 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=to:from:subject:message-id:date:user-agent:mime-version
-	:content-language:content-transfer-encoding;
-	bh=U3mkQ4Wj/G/IqNh4b9N2V+j7++lTxialEM2uh3Kwhns=;
-	b=kIDtdN5eBGlCeQ2lBBtCAZrGEb9dSMX42dy6SWTAK6XJUcoJkOYa9lc6oAgXjZL7u0
-	YeYs3hezUcVPOt1e84bxxs1SxGbcQ4iMGU1Py2Yr8scZ8QzD7QTY7LPS0trMeAso9zvc
-	Iyfd2FJo+wcoFgD/H1jAsajH4xDJO28pqwPKOZ30wYS+nvD+ehOAekquqvI8lFLsFPFP
-	J3eYy4YO1sFHtZgQMmZdm9mhuj26WZ5QUhQotqvu3wQ347wTzEMNlohnqDNvmVTVwuuz
-	Psh06500o1U4yxbLUEicCvt5K1ecOD6H76b1PZVmm8AEMyw/CQrp0u79g+1QqEnaeSyg
-	C6RQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:to:from:subject:message-id:date:user-agent
-	:mime-version:content-language:content-transfer-encoding;
-	bh=U3mkQ4Wj/G/IqNh4b9N2V+j7++lTxialEM2uh3Kwhns=;
-	b=XG2ZSdCwXGoWwbsY6SnHKa54Tg0rqCfG/D7Mo21aTJRTVRfWggYadMYi0/fY3+SR2n
-	uWTK+Whocf+GG+CR4uJTSgjnfRL6pEtWrtPfHRP3uktEj3lU7iq35IjBINwJ2kPJOdGY
-	98lmjXnY4EzVVkogoxkRE7922NeWynFy+VHKdtmrwEy6aK2AhjXAk+vspi8UC8hcqwzO
-	E2LLT/X5bDWAetxWaJhVyBDvcMKbOnkEqbwlAkO7TvdWEKjdCejtE78HsBq0QYmxffQm
-	qNy13WoRWNoTWfAmRItt08XcKaxKXA0t5u0syuoCphmBXH+sNGWowqu8YACddAb2DYW1
-	laAw==
-X-Gm-Message-State: ALKqPwfzs9rUPqM46c56W7LEGy4+WlE5QBU/jO/0oaV5JmJxBrj5NNRY
-	wKMdbzdXlEkFSh+X1AKGyz3kdZSi
-X-Google-Smtp-Source: ADUXVKJ48yU0U32cSTuW7WfuksFBQ+QRUrrFelzcAnfbTMNEPvOdTgBc9y9mnKBg/uxiiB6jMUT41w==
-X-Received: by 2002:ac8:855:: with SMTP id x21-v6mr7663105qth.42.1527619983171;
-	Tue, 29 May 2018 11:53:03 -0700 (PDT)
-Received: from [192.168.44.96] (3.sub-174-226-16.myvzw.com. [174.226.16.3])
-	by smtp.gmail.com with ESMTPSA id
-	t14-v6sm4970923qtp.65.2018.05.29.11.53.02 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 29 May 2018 11:53:02 -0700 (PDT)
-To: grub-devel@gnu.org
-From: Peter Geis <pgwipeout@gmail.com>
-Subject: Grub U-boot: Build a device tree into Grub.
-Message-ID: <6ca879ba-dd91-4582-f902-11ae2e262373@gmail.com>
-Date: Tue, 29 May 2018 14:53:00 -0400
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.8.0
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:400d:c0d::22b
+	(envelope-from <dkiper@net-space.pl>) id 1fNy0n-0006OU-FV
+	for grub-devel@gnu.org; Wed, 30 May 2018 06:07:24 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:42883)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fNy0n-0006Kd-3Y
+	for grub-devel@gnu.org; Wed, 30 May 2018 06:07:21 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1841719AbeE3KHS (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 30 May 2018 12:07:18 +0200
+Date: Wed, 30 May 2018 12:07:18 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Goffredo Baroncelli <kreijack@inwind.it>
+Subject: Re: [PATCH 1/9] btrfs: add support for reading a filesystem with a
+	RAID 5 or RAID 6 profile.
+Message-ID: <20180530100718.GA27874@router-fw-old.local.net-space.pl>
+References: <20180516184819.23736-1-kreijack@inwind.it>
+	<20180516184819.23736-2-kreijack@inwind.it>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20180516184819.23736-2-kreijack@inwind.it>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -70,19 +44,143 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 May 2018 18:53:08 -0000
+X-List-Received-Date: Wed, 30 May 2018 10:07:26 -0000
 
-Good Afternoon,
+On Wed, May 16, 2018 at 08:48:11PM +0200, Goffredo Baroncelli wrote:
+> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+> ---
+>  grub-core/fs/btrfs.c | 68 ++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 68 insertions(+)
+>
+> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+> index be195448d..394611cbb 100644
+> --- a/grub-core/fs/btrfs.c
+> +++ b/grub-core/fs/btrfs.c
+> @@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
+>  #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
+>  #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
+>  #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
+> +#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
+> +#define GRUB_BTRFS_CHUNK_TYPE_RAID6         0x100
+>    grub_uint8_t dummy2[0xc];
+>    grub_uint16_t nstripes;
+>    grub_uint16_t nsubstripes;
+> @@ -764,6 +766,72 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>  	      stripe_offset = low + chunk_stripe_length
+>  		* high;
+>  	      csize = chunk_stripe_length - low;
+> +	      break;
+> +	    }
+> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
+> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
+> +	    {
+> +	      grub_uint64_t nparities, stripe_nr, high, low;
+> +
+> +	      redundancy = 1;	/* no redundancy for now */
+> +
+> +	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
+> +		{
+> +		  grub_dprintf ("btrfs", "RAID5\n");
+> +		  nparities = 1;
+> +		}
+> +	      else
+> +		{
+> +		  grub_dprintf ("btrfs", "RAID6\n");
+> +		  nparities = 2;
+> +		}
+> +
+> +	      /*
+> +	       * Below an example of a RAID6 layout and the meaning of the
 
-I am working on bringing linux-4.x to the old Ouya android game console.
-I am currently using the Ouya Safeboot project to boot my kernel, but it 
-has many limitations.
+s/an example of a RAID6/is an example of a RAID 6/
 
-I know that Grub U-boot uses the device tree passed from U-boot, but I 
-was wondering if there is a way to build a device tree into GRUB.
+> +	       * variables. The same apply to RAID5. The only differences is that
 
-This would greatly assist my project, as well as other similar projects 
-working to get mainline linux running on previously Android based devices.
+s/The same apply to RAID5/The same applies to RAID 5/
 
-Is it at all possible without a massive rewrite of Grub?
+> +	       * there is only one parity instead of two.
+
+s/parity/parity disk/
+
+> +	       *
+> +	       * A RAID6 6 layout consists in several stripes spread
+
+s/RAID6 6/RAID 6/
+s/consists in/consists of/
+
+> +	       * on the disks, following a layout like the one below
+
+s/on the disks/over the disks/
+
+> +	       *
+> +	       *   Disk1  Disk2  Disk3  Ddisk4
+> +	       *
+> +	       *    A1     B1     P1     Q1
+> +	       *    Q2     A2     B2     P2
+> +	       *    P3     Q3     A3     B3
+> +	       *  [...]
+> +	       *
+> +	       *  Note that the placement of the parities depends on row index;
+
+Please, please, please, do not abuse ";". Full stop is preffered at the
+end of sentence. Please fix this in all patches.
+
+> +	       *  In the code below:
+> +	       *  stripe_nr -> is the stripe number not considering the parities
+> +	       *               (A1=0, B1=1, A2 = 2, B2 = 3, ...)
+
+May I ask you to do this like that.
+
+The variables below have following meaning:
+  - stripe_nr is the stripe number not considering the parities
+    (A1 = 0, B1 = 1, A2 = 2, B2 = 3, ...),
+  - high is the row number (0 for A1...Q1, 1 for Q2...P2, ...),
+    ...
+  - low is the offset of the data inside a stripe.
+
+> +	       *  high -> is the row number (0 for A1...Q1, 1 for Q2..P2, ...)
+> +	       *  stripen -> is the column number (or disk number)
+> +	       *  off -> logical address to read (from the beginning of the
+> +	       *         chunk space)
+
+What do you mean by "chunk"? Is it e.g. A1 + B1 region? Please make it
+clear what do you mean by "chunk".
+
+> +	       *  chunk_stripe_length -> size of a stripe (typically 64k)
+> +	       *  nstripes -> number of disks
+> +	       *  low -> offset of the data inside a stripe
+
+It looks that stripe_offset and csize explanation is missing here.
+
+> +	       *
+> +	       */
+> +	      stripe_nr = grub_divmod64 (off, chunk_stripe_length, &low);
+> +
+> +	      /*
+> +	       * In the line below stripen is evaluated without considering
+
+s/In the line below //
+
+> +	       * the parities (0 for A1, A2, A3... 1 for B1, B2...);
+
+s/;/./
+
+> +	       */
+> +	      high = grub_divmod64 (stripe_nr, nstripes - nparities, &stripen);
+> +
+> +	      /*
+> +	       * In the line below stripen, now consider also the parities (0
+
+s/In the line below stripen, now/Now/
+
+> +	       * for A1, 1 for A2, 2 for A3....); the math is done "modulo"
+
+s/; the/. The/
+s/"modulo"/modulo/
+
+> +	       * number of disks
+
+Full stop at the end of sentence please.
+
+Daniel
 
