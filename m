@@ -1,35 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fO1Xr-0002zj-HQ
-	for mharc-grub-devel@gnu.org; Wed, 30 May 2018 09:53:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54847)
+	id 1fO2Hh-0003ME-Cs
+	for mharc-grub-devel@gnu.org; Wed, 30 May 2018 10:41:05 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38030)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fO1Xp-0002xb-6c
-	for grub-devel@gnu.org; Wed, 30 May 2018 09:53:42 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fO2He-0003K9-Cc
+	for grub-devel@gnu.org; Wed, 30 May 2018 10:41:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fO1Xl-0003HF-9j
-	for grub-devel@gnu.org; Wed, 30 May 2018 09:53:41 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:43239)
+	(envelope-from <dkiper@net-space.pl>) id 1fO2Ha-00079U-GI
+	for grub-devel@gnu.org; Wed, 30 May 2018 10:41:02 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:43303)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fO1Xk-0003GQ-Ub
-	for grub-devel@gnu.org; Wed, 30 May 2018 09:53:37 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fO2Ha-00077r-40
+	for grub-devel@gnu.org; Wed, 30 May 2018 10:40:58 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1841712AbeE3Nxe (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 30 May 2018 15:53:34 +0200
-Date: Wed, 30 May 2018 15:53:34 +0200
+	id S1841793AbeE3Oky (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 30 May 2018 16:40:54 +0200
+Date: Wed, 30 May 2018 16:40:54 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Petter Gustad <grub@gustad.com>
-Cc: grub-devel@gnu.org, amworsley@gmail.com, dkiper@net-space.pl
-Subject: Re: FTDI serial console support?
-Message-ID: <20180530135334.GK27874@router-fw-old.local.net-space.pl>
-References: <20180518115555.GB13069@router-fw-old.local.net-space.pl>
-	<20180518.163239.1042395263713665873.petter@gustad.com>
-	<CA+Y=x3=DYRZUcqpcp=O8nt-b4CdE8ytyNVLg+Pp1y-bmgQ-sRA@mail.gmail.com>
-	<20180526.072124.1040471540849972102.petter@gustad.com>
+To: Andrew Jeddeloh <andrew.jeddeloh@redhat.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
+Subject: Re: [PATCH] loader/i386/linux: calculate the size of the setup header
+Message-ID: <20180530144054.GL27874@router-fw-old.local.net-space.pl>
+References: <CAK=WzweAuG_ygdHjJNB9uxfX-T3WvLDjxnkAaBdzsoKriGXa6g@mail.gmail.com>
+	<20180510171133.GK25320@router-fw-old.local.net-space.pl>
+	<CAK=WzwcAa5kjyT+Tupr5jedX+XiW1i4hDjknLZHEst1EGLOmtg@mail.gmail.com>
+	<20180518115301.GA13069@router-fw-old.local.net-space.pl>
+	<CAK=Wzwdo1mMvT7OMKrqxEPF7_bR_5QC07+S_ma26cq9ZP0F0pw@mail.gmail.com>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180526.072124.1040471540849972102.petter@gustad.com>
+In-Reply-To: <CAK=Wzwdo1mMvT7OMKrqxEPF7_bR_5QC07+S_ma26cq9ZP0F0pw@mail.gmail.com>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -45,73 +46,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 May 2018 13:53:42 -0000
+X-List-Received-Date: Wed, 30 May 2018 14:41:03 -0000
 
-On Sat, May 26, 2018 at 07:21:24AM +0200, Petter Gustad wrote:
-> From: Andrew Worsley <amworsley@gmail.com>
-> Subject: Re: FTDI serial console support?
-> Date: Sat, 19 May 2018 23:12:42 +1000
+On Fri, May 25, 2018 at 12:02:03PM -0700, Andrew Jeddeloh wrote:
+> Oops, my bad, didn't mean to drop the ML.
+
+No problem. Sometimes it happens.
+
+> So you're saying the setup header could expand to include some of pad7
+> in the future, but we error if it goes beyond that (into the e820
+
+Yep!
+
+> map)? Looking at bootparam.h it looks like the _most_ correct thing
+> would be to stop at edd_mbr_sig_buffer, but grub doesn't have a
+
+Exactly!
+
+> corresponding field so e820_map seems good enough. Thanks for working
+
+I would suggest to add edd_mbr_sig_buffer[] to linux_kernel_params.
+It does not cost a lot.
+
+> through this.
 >
-> > On 19 May 2018 at 00:32, Petter Gustad <grub@gustad.com> wrote:
-> >> From: Daniel Kiper <dkiper@net-space.pl>
-> >> Subject: Re: FTDI serial console support?
-> >> Date: Fri, 18 May 2018 13:55:55 +0200
-> >>
-> >>> On Fri, May 18, 2018 at 01:01:41PM +0200, Petter Gustad wrote:
-> >>>> From: Daniel Kiper <dkiper@net-space.pl>
-> >>>> Subject: Re: FTDI serial console support?
-> >>>> Date: Wed, 16 May 2018 11:32:19 +0200
-> >>>>
-> >>>> > On Wed, May 16, 2018 at 06:21:17AM +0200, Petter Gustad wrote:
-> >>>> >> From: Daniel Kiper <dkiper@net-space.pl>
-> >>>> >> Subject: Re: FTDI serial console support?
-> >>>> >> Date: Tue, 15 May 2018 22:00:06 +0200
-> >>>> >>
-> >>>> >> > On Fri, May 11, 2018 at 03:55:36PM +0200, Petter Gustad wrote:
-> >>>> >> >>
-> >>>> >> >> Is there a way to specify a FTDI based serial console using
-> >>>> >> >> GRUB_TERMINAL, GRUB_SERIAL_COMMAND, or some other variable? If yes,
-> >>>> >> >> what is the syntax?
-> >>>> >> >>
-> >>>> >> >> BTW my serial port adapter matches the vendor id and device id given
-> >>>> >> >> in grub-core/bus/usb/serial/ftdi.c:
-> >>>> >> >>
-> > ....
-> >>> Could you just do "insmod usbserial_ftdi"? There is a chance that it
-> >>> will pull in all needed dependencies without breaking disk access.
-> >>
-> >> Thanks. Only "insmod usbserial_ftdi" does work in the sense that it
-> >> will not break disk access. I also managed to load grub using PXE/tftp
-> >> where I was not dependend upon disk access.
-> >>
-> >> But in both cases it does not work like in the coreboot URL above.
-> >> After do insmod on usbserial_ftdi and usbserial_usbdebug the
-> >> terminal_output command will only return console as its active output
-> >> terminal. It will list serial_* as available output terminals, but I
-> >> can't select usb0, usb1, etc as argument to the serial command.
-> >
-> > I think GRUB relies on the BIOS/UEIF to provide drivers and typically
-> > USB  was only
-> > used to emulated old hardware like keyboard/mouse  and CD-ROMs.
-> >
-> > Coreboot - is a BIOS/UEIF replacement and so it can do anything they
-> > care to implement - but then it has to be
-> > customised for each individual hardware case where as GRUB can rely on
-> > the standardised routines.
-> >
-> > But perhaps things have moved on - it would be great if UEIF provided
-> > some standard USB drivers for serial.
+> Here's the revised patch
+
+Next time please post the patch in separate email.
+
+> >From d46c75b4a9151c10e7f7809637f9f42a2c393c25 Mon Sep 17 00:00:00 2001
+> From: Andrew Jeddeloh <andrew.jeddeloh@coreos.com>
+> Date: Tue, 8 May 2018 14:39:01 -0700
+> Subject: [PATCH] loader/i386/linux: calculate setup header length
 >
-> Thank you Andrew and Daniel for information and suggestions. Seems
+> Previously the length was just assumed to be the size of the
+> linux_params struct. The linux x86 32 bit boot protocol says the size of
+> the setup header is 0x202 + the byte at 0x201 in the boot params.
+> Calculate the size of the header, rather than assume it is the size of
+> the linux_params struct.
+>
+> Signed-off-by: Andrew Jeddeloh <andrew.jeddeloh@coreos.com>
+> ---
+>  grub-core/loader/i386/linux.c | 14 +++++++++++++-
+>  1 file changed, 13 insertions(+), 1 deletion(-)
+>
+> diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+> index 44301e126..b5b65ea36 100644
+> --- a/grub-core/loader/i386/linux.c
+> +++ b/grub-core/loader/i386/linux.c
+> @@ -805,7 +805,19 @@ grub_cmd_linux (grub_command_t cmd __attribute__
+> ((unused)),
+>    linux_params.kernel_alignment = (1 << align);
+>    linux_params.ps_mouse = linux_params.padding10 =  0;
+>
+> -  len = sizeof (linux_params) - sizeof (lh);
+> +  /* The Linux 32 bit boot protocol defines the setup header size to
+> be 0x202 + the byte value
+> +   * at 0x201. */
+> +  len = *((char *)&linux_params.jump + 1) + 0x202;
 
-You are welcome!
+Let's be in line with the comment:
+  len = 0x202 + *((char *) &linux_params.jump + 1);
 
-> like I have to figure out what drivers are provided with UEIF. Or
-> simply just get another motherboard with a 8250/16550 compatible
-> serial port.
+> +  /* Verify the struct is big enough so we do not write past the end */
+> +  if (len > (char *)&linux_params.e820_map - (char *)&linux_params) {
 
-I think that this is the simplest solution at this point. Anyway,
-I will try to take a look at this issue when I less busy.
+Lack of space between "(char *)" and "&".
+
+> +    grub_error (GRUB_ERR_BAD_OS, "boot params setup header too big");
+> +    goto fail;
+> +  }
+> +
+> +  /* We've already read lh so there is no need to read it second time. */
+> +  len -= sizeof(lh);
+> +
+>    if (grub_file_read (file, (char *) &linux_params + sizeof (lh), len) != len)
+>      {
+>        if (!grub_errno)
+
+Otherwise, +/- edd_mbr_sig_buffer[], the patch LGTM.
 
 Daniel
 
