@@ -1,33 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fNywm-0008W9-7A
-	for mharc-grub-devel@gnu.org; Wed, 30 May 2018 07:07:16 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37413)
+	id 1fNzJc-0001qx-QS
+	for mharc-grub-devel@gnu.org; Wed, 30 May 2018 07:30:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43236)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fNywg-0008Sd-Ub
-	for grub-devel@gnu.org; Wed, 30 May 2018 07:07:13 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fNzJa-0001qj-3G
+	for grub-devel@gnu.org; Wed, 30 May 2018 07:30:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fNywd-00020z-Ov
-	for grub-devel@gnu.org; Wed, 30 May 2018 07:07:10 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:42991)
+	(envelope-from <dkiper@net-space.pl>) id 1fNzJW-0004zm-1H
+	for grub-devel@gnu.org; Wed, 30 May 2018 07:30:50 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:43032)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fNywd-00020I-DU
-	for grub-devel@gnu.org; Wed, 30 May 2018 07:07:07 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fNzJV-0004zI-Hu
+	for grub-devel@gnu.org; Wed, 30 May 2018 07:30:45 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1841749AbeE3LHF (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 30 May 2018 13:07:05 +0200
-Date: Wed, 30 May 2018 13:07:05 +0200
+	id S1841749AbeE3Lan (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 30 May 2018 13:30:43 +0200
+Date: Wed, 30 May 2018 13:30:43 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Goffredo Baroncelli <kreijack@inwind.it>
-Subject: Re: [PATCH 6/9] btrfs: refactor the code that read from disk
-Message-ID: <20180530110705.GF27874@router-fw-old.local.net-space.pl>
+Subject: Re: [PATCH 7/9] btrfs: add support for recovery for a RAID 5 btrfs
+	profiles.
+Message-ID: <20180530113043.GG27874@router-fw-old.local.net-space.pl>
 References: <20180516184819.23736-1-kreijack@inwind.it>
-	<20180516184819.23736-7-kreijack@inwind.it>
+	<20180516184819.23736-8-kreijack@inwind.it>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180516184819.23736-7-kreijack@inwind.it>
+In-Reply-To: <20180516184819.23736-8-kreijack@inwind.it>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -43,143 +44,274 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 30 May 2018 11:07:13 -0000
+X-List-Received-Date: Wed, 30 May 2018 11:30:51 -0000
 
-On Wed, May 16, 2018 at 08:48:16PM +0200, Goffredo Baroncelli wrote:
-> This is a preparatory patch, to help the adding of the RAID 5/6 recovery
-
-Please move "This is a preparatory patch" sentence below...
-
-> code. In case of availability of all disks, this code is good for all the
-> RAID profiles. However in case of failure, the error handling is quite
-> different. Refactoring this code increases the general readability.
-
-s/readability/readability too/?
-
-You can put "This is a preparatory patch" in separate line here.
-Same for the other patches.
-
+On Wed, May 16, 2018 at 08:48:17PM +0200, Goffredo Baroncelli wrote:
 > Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
 > ---
->  grub-core/fs/btrfs.c | 85 +++++++++++++++++++++++++-------------------
->  1 file changed, 49 insertions(+), 36 deletions(-)
+>  grub-core/fs/btrfs.c | 174 ++++++++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 170 insertions(+), 4 deletions(-)
 >
 > diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> index 51f300829..63651928b 100644
+> index 63651928b..5fcaad86f 100644
 > --- a/grub-core/fs/btrfs.c
 > +++ b/grub-core/fs/btrfs.c
-> @@ -625,6 +625,47 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id)
->    return ctx.dev_found;
+> @@ -29,6 +29,7 @@
+>  #include <minilzo.h>
+>  #include <grub/i18n.h>
+>  #include <grub/btrfs.h>
+> +#include <grub/crypto.h>
+>
+>  GRUB_MOD_LICENSE ("GPLv3+");
+>
+> @@ -666,6 +667,150 @@ btrfs_read_from_chunk (struct grub_btrfs_data *data,
+>      return err;
 >  }
 >
+> +struct raid56_buffer {
+> +  void *buf;
+> +  int  data_is_valid;
+> +};
+> +
+> +static void
+> +rebuild_raid5 (struct raid56_buffer *buffers, grub_uint64_t nstripes,
+> +               grub_uint64_t csize)
+> +{
+> +  grub_uint64_t target = 0, i;
+> +
+> +  while (buffers[target].data_is_valid && target < nstripes)
+> +    ++target;
+> +
+> +  if (target == nstripes)
+> +    {
+> +      grub_dprintf ("btrfs", "called rebuild_raid5(), but all disks are OK\n");
+> +      return;
+> +    }
+> +
+> +  grub_dprintf ("btrfs", "rebuilding raid5 stripe #%" PRIuGRUB_UINT64_T "\n",
+> +	        target);
+> +  for (i = 0; i < nstripes; i++)
+> +    if (i != target)
+> +      grub_crypto_xor (buffers[target].buf, buffers[target].buf, buffers[i].buf,
+> +                       csize);
+> +}
+> +
 > +static grub_err_t
-> +btrfs_read_from_chunk (struct grub_btrfs_data *data,
-> +		       struct grub_btrfs_chunk_item *chunk,
-> +		       grub_uint64_t stripen, grub_uint64_t stripe_offset,
-> +		       int redundancy, grub_uint64_t csize,
-> +		       void *buf)
+> +raid56_read_retry (struct grub_btrfs_data *data,
+> +		   struct grub_btrfs_chunk_item *chunk,
+> +		   grub_uint64_t stripe_offset, grub_uint64_t stripen,
+> +		   grub_uint64_t csize, void *buf)
 > +{
 > +
-> +    struct grub_btrfs_chunk_stripe *stripe;
-> +    grub_disk_addr_t paddr;
-> +    grub_device_t dev;
-> +    grub_err_t err;
+> +  struct raid56_buffer *buffers = NULL;
+> +  grub_uint64_t nstripes = grub_le_to_cpu16 (chunk->nstripes);
+> +  grub_uint64_t chunk_type = grub_le_to_cpu64 (chunk->type);
+> +  grub_err_t ret = GRUB_ERR_NONE;
+> +  grub_uint64_t i, failed_devices;
 > +
-> +    stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1);
-> +    /* Right now the redundancy handling is easy.
-> +       With RAID5-like it will be more difficult.  */
-> +    stripe += stripen + redundancy;
+> +  buffers = grub_zalloc (sizeof(*buffers) * nstripes);
+> +  if (!buffers)
+> +    {
+> +      ret = GRUB_ERR_OUT_OF_MEMORY;
+> +      goto cleanup;
+> +    }
 > +
-> +    paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
+> +  for (i = 0; i < nstripes; i++)
+> +    {
+> +      buffers[i].buf = grub_zalloc (csize);
+> +      if (!buffers[i].buf)
+> +	{
+> +	  ret = GRUB_ERR_OUT_OF_MEMORY;
+> +	  goto cleanup;
+> +	}
+> +    }
 > +
-> +    grub_dprintf ("btrfs", "stripe %" PRIxGRUB_UINT64_T
-> +		  " maps to 0x%" PRIxGRUB_UINT64_T "\n",
-> +		  stripen, stripe->offset);
-> +    grub_dprintf ("btrfs", "reading paddr 0x%" PRIxGRUB_UINT64_T "\n", paddr);
+> +  for (i = 0; i < nstripes; i++)
+> +    {
+> +      struct grub_btrfs_chunk_stripe *stripe;
+> +      grub_disk_addr_t paddr;
+> +      grub_device_t dev;
+> +      grub_err_t err2;
 > +
-> +    dev = find_device (data, stripe->device_id);
-> +    if (!dev)
-> +      {
-> +	grub_dprintf ("btrfs",
-> +		      "couldn't find a necessary member device "
-> +		      "of multi-device filesystem\n");
-> +	grub_errno = GRUB_ERR_NONE;
-> +	return GRUB_ERR_READ_ERROR;
-> +      }
+> +      stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1);
+> +      stripe += i;
 > +
-> +    err = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
-> +			  paddr & (GRUB_DISK_SECTOR_SIZE - 1),
-> +			  csize, buf);
-> +    return err;
+> +      paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
+> +      grub_dprintf ("btrfs", "reading paddr %" PRIxGRUB_UINT64_T
+> +                    " from stripe ID %" PRIxGRUB_UINT64_T "\n", paddr,
+> +                    stripe->device_id);
+> +
+> +      dev = find_device (data, stripe->device_id);
+> +      if (!dev)
+> +	{
+> +	  buffers[i].data_is_valid = 0;
+> +	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " FAILED (dev ID %"
+> +			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
+> +	  continue;
+
+What will happen if more than one stripe is broken?
+
+> +	}
+> +
+> +      err2 = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
+> +			     paddr & (GRUB_DISK_SECTOR_SIZE - 1),
+> +			     csize, buffers[i].buf);
+> +      if (err2 == GRUB_ERR_NONE)
+> +	{
+> +	  buffers[i].data_is_valid = 1;
+> +	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " Ok (dev ID %"
+> +			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
+> +	}
+> +      else
+> +	{
+> +	  buffers[i].data_is_valid = 0;
+> +	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T
+> +			" FAILED (dev ID %" PRIxGRUB_UINT64_T ")\n", i,
+> +			stripe->device_id);
+
+Ditto?
+
+> +	}
+> +    }
+> +
+> +  failed_devices = 0;
+> +  for (i = 0; i < nstripes; i++)
+> +    if (!buffers[i].data_is_valid)
+> +      ++failed_devices;
+> +  if (failed_devices > 1 && (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID5))
+> +    {
+> +      grub_dprintf ("btrfs",
+> +		    "not enough disks for raid5: total %" PRIuGRUB_UINT64_T
+
+s/raid5/RAID5/ Please fix this and the rest of messages in the other patches.
+
+> +		    ", missing %" PRIuGRUB_UINT64_T "\n",
+> +		    nstripes, failed_devices);
+> +      ret = GRUB_ERR_READ_ERROR;
+> +      goto cleanup;
+
+Ahhh... Here it is! Perfect!
+
+> +    }
+> +  else
+> +    {
+> +      grub_dprintf ("btrfs",
+> +                    "enough disks for raid5/6 rebuilding: total %"
+
+s#raid5/6#RAID5# This is the patch for RAID 5. Right?
+Please do not mix RAID 5 changes with RAID 6 changes.
+
+> +		    PRIuGRUB_UINT64_T ", missing %" PRIuGRUB_UINT64_T "\n",
+> +                    nstripes, failed_devices);
+> +    }
+> +
+> +  /* if these are enough, try to rebuild the data */
+> +  if (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID5)
+> +    {
+> +      rebuild_raid5 (buffers, nstripes, csize);
+> +      grub_memcpy (buf, buffers[stripen].buf, csize);
+
+Hmmm... Do we need this grub_memcpy()? Why rebuild_raid5() could
+not fill buf directly? If it is not possible then I think that
+grub_memcpy() should be called from rebuild_raid5().
+
+> +    }
+> +  else
+> +    {
+> +      grub_dprintf ("btrfs", "called rebuild_raid6(), NOT IMPLEMENTED\n");
+> +    }
+
+Please drop this curly brackets.
+
+> +
+> +cleanup:
+
+Space before the label please.
+
+> +  if (buffers)
+> +    {
+> +      for (i = 0; i < nstripes; i++)
+> +	if (buffers[i].buf)
+> +	  grub_free(buffers[i].buf);
+> +      grub_free(buffers);
+> +    }
+> +
+> +  return ret;
 > +}
 > +
 >  static grub_err_t
 >  grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
 >  			 void *buf, grub_size_t size, int recursion_depth)
-> @@ -638,7 +679,6 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
->        grub_err_t err = 0;
->        struct grub_btrfs_key key_out;
->        int challoc = 0;
-> -      grub_device_t dev;
->        struct grub_btrfs_key key_in;
->        grub_size_t chsize;
->        grub_disk_addr_t chaddr;
-> @@ -879,42 +919,15 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+> @@ -743,6 +888,11 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>  	grub_uint16_t nstripes;
+>  	unsigned redundancy = 1;
+>  	unsigned i, j;
+> +	int is_raid56;
+> +	grub_uint64_t parities_pos = 0;
+> +
+> +	is_raid56 = !!(grub_le_to_cpu64 (chunk->type) &
+> +		       GRUB_BTRFS_CHUNK_TYPE_RAID5);
+
+OK, I would leave this as is. However, I would mention
+in the commit message that this patch also do some minor
+preparatory work for RAID 6 support.
+
 >
->  	    for (i = 0; i < redundancy; i++)
+>  	if (grub_le_to_cpu64 (chunk->size) <= off)
+>  	  {
+> @@ -885,6 +1035,8 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>  	       * number of disks
+>  	       */
+>  	      grub_divmod64 (high + stripen, nstripes, &stripen);
+> +	      grub_divmod64 (high + nstripes - nparities, nstripes,
+> +			     &parities_pos);
+>
+>  	      stripe_offset = low + chunk_stripe_length * high;
+>  	      csize = chunk_stripe_length - low;
+> @@ -917,15 +1069,29 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>  	    grub_dprintf ("btrfs", "reading laddr 0x%" PRIxGRUB_UINT64_T "\n",
+>  			  addr);
+>
+> -	    for (i = 0; i < redundancy; i++)
+> +	    if (!is_raid56)
+> +	      {
+> +		for (i = 0; i < redundancy; i++)
+> +		  {
+> +		    err = btrfs_read_from_chunk (data, chunk, stripen,
+> +						 stripe_offset,
+> +						 i,     /* redundancy */
+> +						 csize, buf);
+> +		    if (err == GRUB_ERR_NONE)
+> +			break;
+> +		  }
+> +	      }
+> +	    else
 >  	      {
-> -		struct grub_btrfs_chunk_stripe *stripe;
-> -		grub_disk_addr_t paddr;
-> -
-> -		stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1);
-> -		/* Right now the redundancy handling is easy.
-> -		   With RAID5-like it will be more difficult.  */
-> -		stripe += stripen + i;
-> -
-> -		paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
-> -
-> -		grub_dprintf ("btrfs", "stripe %" PRIxGRUB_UINT64_T
-> -			      " maps to 0x%" PRIxGRUB_UINT64_T "\n",
-> -			      stripen, stripe->offset);
-> -		grub_dprintf ("btrfs", "reading paddr 0x%" PRIxGRUB_UINT64_T
-> -			      "\n", paddr);
-> -
-> -		dev = find_device (data, stripe->device_id);
-> -		if (!dev)
-> -		  {
-> -		    grub_dprintf ("btrfs",
-> -				  "couldn't find a necessary member device "
-> -				  "of multi-device filesystem\n");
-> -		    err = grub_errno;
-> -		    grub_errno = GRUB_ERR_NONE;
-> -		    continue;
-> -		  }
-> -
-> -		err = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
-> -				      paddr & (GRUB_DISK_SECTOR_SIZE - 1),
-> -				      csize, buf);
-> -		if (!err)
-> -		  break;
-> -		grub_errno = GRUB_ERR_NONE;
+>  		err = btrfs_read_from_chunk (data, chunk, stripen,
+>  					     stripe_offset,
+> -					     i,     /* redundancy */
+> +					     0,     /* no mirror */
+>  					     csize, buf);
 
-If you drop this line then you change behavior of this function.
-I have a feeling that this should stay as is. At least for now.
-If you need this change then probably it should be a part of the
-other patch.
+I do not understand this change... Why?
 
-> +		err = btrfs_read_from_chunk (data, chunk, stripen,
-> +					     stripe_offset,
-> +					     i,     /* redundancy */
-> +					     csize, buf);
-> +		if (err == GRUB_ERR_NONE)
-> +		    break;
+> -		if (err == GRUB_ERR_NONE)
+> -		    break;
+> +		if (err != GRUB_ERR_NONE)
+> +		  err = raid56_read_retry (data, chunk, stripe_offset,
+> +					   stripen, csize, buf);
+
+I have a feeling that this change is somehow related to my comment
+for patch #6.
+
 >  	      }
-> -	    if (i != redundancy)
-> -	      break;
-> +	    if (err == GRUB_ERR_NONE)
-> +		break;
+> +
 
-Ditto.
+Drop this change please.
+
+>  	    if (err == GRUB_ERR_NONE)
+>  		break;
+>  	  }
 
 Daniel
 
