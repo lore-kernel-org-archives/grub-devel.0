@@ -1,62 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fPY8h-0004ET-5I
+	id 1fPY8h-0004FD-MA
 	for mharc-grub-devel@gnu.org; Sun, 03 Jun 2018 14:54:03 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35243)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35192)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fPY8e-0004C7-OU
-	for grub-devel@gnu.org; Sun, 03 Jun 2018 14:54:01 -0400
-Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fPY8d-00005n-P1
-	for grub-devel@gnu.org; Sun, 03 Jun 2018 14:54:00 -0400
-Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:35619)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fPY8d-00005A-I5
+	(envelope-from <kreijack@gmail.com>) id 1fPY8c-0004AV-7C
 	for grub-devel@gnu.org; Sun, 03 Jun 2018 14:53:59 -0400
-Received: by mail-wm0-x244.google.com with SMTP id j15-v6so10705217wme.0
-	for <grub-devel@gnu.org>; Sun, 03 Jun 2018 11:53:59 -0700 (PDT)
+Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
+	(envelope-from <kreijack@gmail.com>) id 1fPY8Y-0008T8-7f
+	for grub-devel@gnu.org; Sun, 03 Jun 2018 14:53:58 -0400
+Received: from mail-wm0-x231.google.com ([2a00:1450:400c:c09::231]:55486)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fPY8Y-0008SZ-0o
+	for grub-devel@gnu.org; Sun, 03 Jun 2018 14:53:54 -0400
+Received: by mail-wm0-x231.google.com with SMTP id v16-v6so4919502wmh.5
+	for <grub-devel@gnu.org>; Sun, 03 Jun 2018 11:53:53 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=g4TvGwb8gFFEzBREygPGd/6KNeAzyU1PekE/D1yMNXo=;
-	b=GizQuRBAMGXV0nHcGkT/NM8+1Lu4F7GunmOSXEASLWxrQb5kaNksJnesJzfpnDO/OP
-	cTeB3QSXQ5pCSzPzP0dLqkoaKz6ddscrGau0fZloV9689UYpVJbWiRyPyB+ObxPBfxyM
-	jZf4GFzEM73IBTtc3EO/YUTLjlSLgwNYE9UmW2sHKYI8Xex82GSplSBn035dS092wdkX
-	Ff28vYyZnlIGZl+q1woXdglotHeoxp4ugiOPiUJWGsVNhse5Y990MYfAxnXsJ+QB/EvB
-	L2SsewrU8tM2v8pjp2Q//UOObVwCG7/AeyUJgcMKiWVNXw8BOIsxahxpVaRP+bMbRiHa
-	nKhw==
+	h=from:to:subject:date:message-id;
+	bh=DQDPe2eJhy0PPAyQSt1JBz18Onb22CoN/LGA6hWK8S0=;
+	b=k9a7uFw7GqMskSVseaAcv5BaYjYctaGkFM4+itMtW3DjDogob/TZbpyb/MMaLjVIkD
+	k+czVtxVYv3bZG1Tmgw+hZpVd9pemoS+4lO8osx5UsqGfPrAmQJeHOFy7eH0rnFQsmBY
+	0hWh6IpZks/O/XrwnJxbphtOQCquIG0QW+xs1G/Rx3HYgZlhpZ6x5dLiP/cydQZD/c/S
+	1/OnuSPxxiiPO9qEExvZbd8EZz8/Rh+TeJO1ISv0igfLLO7Kv/L5l3A1E3bYfg2P7VOO
+	pgb1VUCiWaejtn417kDUftrcKXdFgpm6VZ7xduxFi3XLRZal5XV25WewrXQ9yS76W5+5
+	n18w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=g4TvGwb8gFFEzBREygPGd/6KNeAzyU1PekE/D1yMNXo=;
-	b=cCnQBhrAF0r30Xaduk8hqFrNE9VQn+eQFpfVezeuN/vlrgfwQcYfG6WsZoK/+0vy/x
-	5X/szX14aadDzjOyrhwnNa9BoKX71ZOl1tpOb4fl8abVIQ4fI32DHcPL+Fj8QhT+aHDI
-	uUA/8f4Zwxt97ZQQfUUSnYBjtx0U+/J8eY+9hK0Vavfo/Rl1Puei2Tht7y+mzYBJnnoe
-	8Sgqan24c5bUKOWDFFAAuA6E7T6fn6ikTWTZyEgvoQ7//N0lzts4D4paWdgV47snkWYJ
-	DfuNHQS6jKPUzyxF4dd1cRHpYd7PJGJAXNE7yI8EJmqXa2iGS1w62GL4vKVrHQ41VJbO
-	J5+g==
-X-Gm-Message-State: ALKqPweG5WVK7JJAZIglAyoM7TERinJQ4f9xopYuGc6SPDDFMEUdcjY3
-	PGXIc0XbrYCrF2YNHjf9ihDXIA==
-X-Google-Smtp-Source: ADUXVKLsta7C+CdLCkTpgPlwwPCU1UePfBGNeXtbKfbc/gVje9c9PblkO1CNRRfAEQ1nYYLRbHW9Dw==
-X-Received: by 2002:a1c:256:: with SMTP id 83-v6mr7988805wmc.41.1528052038242; 
-	Sun, 03 Jun 2018 11:53:58 -0700 (PDT)
+	h=x-gm-message-state:from:to:subject:date:message-id;
+	bh=DQDPe2eJhy0PPAyQSt1JBz18Onb22CoN/LGA6hWK8S0=;
+	b=VdKj1q88Bdg0Ebkm5JG0fwwtrW6tKEPhyXoot9p0Nr6ngcc2t3usq7yC6yDVnmQoU8
+	v3wG91c4YfzbI5YOi5wdex/O8umMhQnNBs/pmm6S1Q4XFbjtrPsalXlXXrmTvGcfuK91
+	lT7BvkcKOd9U0SjMbMCzOP/Tu7Ef0k2++RdY1kScMEtFEW/2M3Q94KWi1BalUzRVm4rK
+	uRHX4nAL86uzwbylB0UJrScH9CclUF7w27Bv3lhHH2zHa++x+feNa9nikAKkDICMdwbB
+	U4S3Mu9dZ/0O2gl0EXiRHXsYbcUmHcjTszbB/kvigGslzHdMA3mgfFUx9u1UOpPQaOyb
+	mw8A==
+X-Gm-Message-State: APt69E1+epz5oLO6z3SN0L2XRBa2oTxqWY+X9sXEy1czny++fU7Sp4kv
+	ChC5r/5EoI7qnmQVZWMeMQ0uow==
+X-Google-Smtp-Source: ADUXVKKBOCj+hkvcK8sUTphx7EcnvuIbA0R60Gqfa6mzbgKVNmbf6szwAE53GhrWQ64JwlLpA3uWmA==
+X-Received: by 2002:a1c:903:: with SMTP id 3-v6mr1365196wmj.130.1528052032398; 
+	Sun, 03 Jun 2018 11:53:52 -0700 (PDT)
 Received: from venice.bhome (84-223-211-96.adsl-wholesale.clienti.tiscali.it.
 	[84.223.211.96]) by smtp.gmail.com with ESMTPSA id
-	b124-v6sm1279940wmf.11.2018.06.03.11.53.57
+	b124-v6sm1279940wmf.11.2018.06.03.11.53.51 for <grub-devel@gnu.org>
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 03 Jun 2018 11:53:57 -0700 (PDT)
+	Sun, 03 Jun 2018 11:53:51 -0700 (PDT)
 From: Goffredo Baroncelli <kreijack@gmail.com>
 X-Google-Original-From: Goffredo Baroncelli <kreijack@inwind.it>
 To: grub-devel@gnu.org
-Cc: Goffredo Baroncelli <kreijack@inwind.it>
-Subject: [PATCH 6/9] btrfs: Refactor the code that read from disk
-Date: Sun,  3 Jun 2018 20:53:45 +0200
-Message-Id: <20180603185348.1780-7-kreijack@inwind.it>
+Subject: [PATCH V5] Add support for BTRFS raid5/6 to GRUB
+Date: Sun,  3 Jun 2018 20:53:39 +0200
+Message-Id: <20180603185348.1780-1-kreijack@inwind.it>
 X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20180603185348.1780-1-kreijack@inwind.it>
-References: <20180603185348.1780-1-kreijack@inwind.it>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::244
+X-Received-From: 2a00:1450:400c:c09::231
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,123 +64,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 03 Jun 2018 18:54:02 -0000
+X-List-Received-Date: Sun, 03 Jun 2018 18:53:59 -0000
 
-Move the code in charge to read the data from disk in a separate
-function. This helps to separate the error handling logic (which depend by
-the different raid profiles) from the read from disk logic.
-Refactoring this code increases the general readability too.
 
-This is a preparatory patch, to help the adding of the RAID 5/6 recovery
-code.
+Hi All,
 
-Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
----
- grub-core/fs/btrfs.c | 76 ++++++++++++++++++++++++++------------------
- 1 file changed, 45 insertions(+), 31 deletions(-)
+the aim of this patches set is to provide support for a BTRFS raid5/6
+filesystem in GRUB.
 
-diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index e2baed665..9cdbfe792 100644
---- a/grub-core/fs/btrfs.c
-+++ b/grub-core/fs/btrfs.c
-@@ -625,6 +625,47 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id)
-   return ctx.dev_found;
- }
- 
-+static grub_err_t
-+btrfs_read_from_chunk (struct grub_btrfs_data *data,
-+		       struct grub_btrfs_chunk_item *chunk,
-+		       grub_uint64_t stripen, grub_uint64_t stripe_offset,
-+		       int redundancy, grub_uint64_t csize,
-+		       void *buf)
-+{
-+
-+    struct grub_btrfs_chunk_stripe *stripe;
-+    grub_disk_addr_t paddr;
-+    grub_device_t dev;
-+    grub_err_t err;
-+
-+    stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1);
-+    /* Right now the redundancy handling is easy.
-+       With RAID5-like it will be more difficult.  */
-+    stripe += stripen + redundancy;
-+
-+    paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
-+
-+    grub_dprintf ("btrfs", "stripe %" PRIxGRUB_UINT64_T
-+		  " maps to 0x%" PRIxGRUB_UINT64_T "\n",
-+		  stripen, stripe->offset);
-+    grub_dprintf ("btrfs", "reading paddr 0x%" PRIxGRUB_UINT64_T "\n", paddr);
-+
-+    dev = find_device (data, stripe->device_id);
-+    if (!dev)
-+      {
-+	grub_dprintf ("btrfs",
-+		      "couldn't find a necessary member device "
-+		      "of multi-device filesystem\n");
-+	grub_errno = GRUB_ERR_NONE;
-+	return GRUB_ERR_READ_ERROR;
-+      }
-+
-+    err = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
-+			  paddr & (GRUB_DISK_SECTOR_SIZE - 1),
-+			  csize, buf);
-+    return err;
-+}
-+
- static grub_err_t
- grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 			 void *buf, grub_size_t size, int recursion_depth)
-@@ -638,7 +679,6 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
-       grub_err_t err = 0;
-       struct grub_btrfs_key key_out;
-       int challoc = 0;
--      grub_device_t dev;
-       struct grub_btrfs_key key_in;
-       grub_size_t chsize;
-       grub_disk_addr_t chaddr;
-@@ -881,36 +921,10 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 
- 	    for (i = 0; i < redundancy; i++)
- 	      {
--		struct grub_btrfs_chunk_stripe *stripe;
--		grub_disk_addr_t paddr;
--
--		stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1);
--		/* Right now the redundancy handling is easy.
--		   With RAID5-like it will be more difficult.  */
--		stripe += stripen + i;
--
--		paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
--
--		grub_dprintf ("btrfs", "stripe %" PRIxGRUB_UINT64_T
--			      " maps to 0x%" PRIxGRUB_UINT64_T "\n",
--			      stripen, stripe->offset);
--		grub_dprintf ("btrfs", "reading paddr 0x%" PRIxGRUB_UINT64_T
--			      "\n", paddr);
--
--		dev = find_device (data, stripe->device_id);
--		if (!dev)
--		  {
--		    grub_dprintf ("btrfs",
--				  "couldn't find a necessary member device "
--				  "of multi-device filesystem\n");
--		    err = grub_errno;
--		    grub_errno = GRUB_ERR_NONE;
--		    continue;
--		  }
--
--		err = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
--				      paddr & (GRUB_DISK_SECTOR_SIZE - 1),
--				      csize, buf);
-+		err = btrfs_read_from_chunk (data, chunk, stripen,
-+					     stripe_offset,
-+					     i,     /* redundancy */
-+					     csize, buf);
- 		if (!err)
- 		  break;
- 		grub_errno = GRUB_ERR_NONE;
--- 
-2.17.1
+The first patch, implements the basic support for raid5/6. I.e this works when
+all the disks are present.
+
+The next 5 patches, are preparatory ones.
+
+The 7th patch implements the raid5 recovery for btrfs (i.e. handling the
+disappearing of 1 disk).
+The 8th patch makes the code for handling the raid6 recovery more generic.
+The last one implements the raid6 recovery for btrfs (i.e. handling the
+disappearing up to two disks).
+
+I tested the code in grub-emu, and it works both with all the disks,
+and with some disks missing. I checked the crc32 calculated from grub and
+from linux and these matched. Finally I checked if the support for md raid6
+still works properly, and it does (with all drives and with up to 2 drives
+missing)
+
+Comments are welcome.
+
+Changelog
+v1: initial support for btrfs raid5/6. No recovery allowed
+v2: full support for btrfs raid5/6. Recovery allowed
+v3: some minor cleanup suggested by Daniel Kiper; reusing the
+    original raid6 recovery code of grub
+v4: Several spell fix; better description of the RAID layout
+    in btrfs, and the variables which describes the stripe
+    positioning; split the patch #5 in two (#5 and #6)
+v5: Several spell fix; improved code comment in patch #1, small
+    clean up in the code
+
+
+BR
+G.Baroncelli
+--
+gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
+Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
 
 
