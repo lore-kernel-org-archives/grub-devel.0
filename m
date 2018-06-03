@@ -1,63 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fPY8e-0004Bo-GK
+	id 1fPY8e-0004C6-OH
 	for mharc-grub-devel@gnu.org; Sun, 03 Jun 2018 14:54:00 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35191)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35190)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fPY8c-0004AU-7C
+	(envelope-from <kreijack@gmail.com>) id 1fPY8c-0004AT-7B
 	for grub-devel@gnu.org; Sun, 03 Jun 2018 14:53:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fPY8Y-0008Tb-Uq
+	(envelope-from <kreijack@gmail.com>) id 1fPY8Z-0008UA-PY
 	for grub-devel@gnu.org; Sun, 03 Jun 2018 14:53:58 -0400
-Received: from mail-wm0-x243.google.com ([2a00:1450:400c:c09::243]:51285)
+Received: from mail-wm0-x232.google.com ([2a00:1450:400c:c09::232]:35830)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fPY8Y-0008T0-OZ
-	for grub-devel@gnu.org; Sun, 03 Jun 2018 14:53:54 -0400
-Received: by mail-wm0-x243.google.com with SMTP id r15-v6so11434668wmc.1
-	for <grub-devel@gnu.org>; Sun, 03 Jun 2018 11:53:54 -0700 (PDT)
+	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fPY8Z-0008Td-Ja
+	for grub-devel@gnu.org; Sun, 03 Jun 2018 14:53:55 -0400
+Received: by mail-wm0-x232.google.com with SMTP id j15-v6so10705070wme.0
+	for <grub-devel@gnu.org>; Sun, 03 Jun 2018 11:53:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=+dABGy39YEWMMHyamEVrm38doUvaQoY9e3F2Jbx3rDs=;
-	b=ntT9SMeOOhu/Gbqyp0OjtVeI0bluyHIs9iTG14Gr84LawKmY8oZkzMZcUWFUWyBllQ
-	nFep3V2KAQJzV9GO09F7DFnb5HrfTdf9BVktwnmhLSd5UP0F1o2laz2LnRCN7N9DCkRj
-	03oYOkKEtpbUErSSNWjizRSFSKJ7B5EUy2/ofNjzl0OxVTICe9NvAapR3TXrO/J7GJb+
-	OrLW26aFYucYqhpK0gCj25PgKm7FnO7yypqrApD1gxc0O0Iz2SK4fvzj5KJwlSfChUwO
-	n6PhkQHpHDWgboa1726A4C5NhPU8yVawPUFh2U3STV0IQCR9/MGPBcuSet4eU/fNUtc/
-	Ls/A==
+	bh=A0QbvI7TUHpd8lK4w6zJRZhrpKLWFPfi1AU2htasAeo=;
+	b=DUI58LtUc1HMknNQJnl4+i00OP+RZvsqIjf3OTEbQE6LalTFBgtcbY6ellqTCqUXvg
+	wrVpjyIX/wRWF6hbRnP6D2YNzDzkFagtHzdBbZHluP0/ZuCFneeSGOMhAgP6Gnvksjvr
+	dzaMWRniXZhsOIihzmKeBdt4X4XIJ3KZzPh41/WSIlRLLP0y9j1rmzXe/zN30TteXhv4
+	FSt+gGdnz+/ys6dgsbwEtMIHbbPg/8ooH36bl7dY6/HVpIGZdrPmISi2K6cL+yGB4YR1
+	gzVsfEfZ4Fz27XhfFIMKQGyvNitW1YMU9EpgnMxrhITH9oQ8r90G06r5SewMfIN4ur1P
+	0kSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
 	:references;
-	bh=+dABGy39YEWMMHyamEVrm38doUvaQoY9e3F2Jbx3rDs=;
-	b=uVaxyA1XGQS/nD6W/I6cAIwU6O8cGNy3ZhS2/HbaBVIUc5j+XMHinGeJwbKpctW3HP
-	6zBZbTSAr1YapYfkhiNpPEtZjQ4g3h7iu6KHAZPwhozqw3bTmmz1QViwwmsTwniSTp0k
-	todOZuIa+NWGHcVIlPRu0FWNSYJpEWZu44f2UOdVt4IrF+AjBJnLRIUBP96VxdZhQuOV
-	+UHx7kp0BM1a0u+eKPl325I2Qp5JDypdnXVKeF6p8nNLTGiMXEJgfKUghCI6h78ZzcLM
-	xlsY09S0jflCjNhY2vpyQCjcmXvZb6cZcF260GeATEiav6iTndAu3IPxdkzNLHEE/oar
-	oKLw==
-X-Gm-Message-State: APt69E1mwsRxmb02zg58/f/EJhSNeYId8H2TZ8aCA6gq3nFIeJkyi9zc
-	iCrwazJw9raVZ772no9IjsxNDg==
-X-Google-Smtp-Source: ADUXVKLQLWt6G90UJn2JR55b3rH6r3gJ9lKQXi8JmHQ8ldJNabAbaXYAGuLNSXVjpbGgNi1rmxTCzA==
-X-Received: by 2002:a1c:78b:: with SMTP id 133-v6mr3868708wmh.59.1528052033374;
-	Sun, 03 Jun 2018 11:53:53 -0700 (PDT)
+	bh=A0QbvI7TUHpd8lK4w6zJRZhrpKLWFPfi1AU2htasAeo=;
+	b=J8ZHaY2Xe160SiVh8r98zriNkhqyMufyN8+f9UY89du3B2WFGgfpc3sg/nOwx+k+9r
+	rbTrZqw+Gqy8098PQkfOPe0+5Wk15LofZ2fLs0RSGfJ4R+M8ukVi2xKM6lSu2/4UPu5u
+	3A5SmgW6KUkCmE3UoWIDhiw1qHG/Jdj3tJXv9xm+lGGVMIypIyhByaWheL+R8YRdM2/0
+	RKB4najavn6k0qLJZ/lnsr79jfj99lrMIro17IG5jlLexRHnJgN3p5iDKulHFfSJCKEj
+	W1pp/Y3N+ZtGTiGCcSNDN0RLK8ZUO973ipOOzUKEtgFoC5UihmjDdhsug/8PP222o7m9
+	nNXA==
+X-Gm-Message-State: APt69E0D5pVjf1JcJOjEBZBm8/bxqaKwu6DzxExkWQkfxQn7Oh9rAhGN
+	8EanKoW4XnHBe41Jv2J2AO0egg==
+X-Google-Smtp-Source: ADUXVKIZFKRX7hppJxM5wmolum5y771RIlJ0Bh6HanJocM2j9zNEPaFOQOvccOY5a5VzBJX2kWo2NQ==
+X-Received: by 2002:a1c:5f82:: with SMTP id
+	t124-v6mr7305313wmb.124.1528052034282; 
+	Sun, 03 Jun 2018 11:53:54 -0700 (PDT)
 Received: from venice.bhome (84-223-211-96.adsl-wholesale.clienti.tiscali.it.
 	[84.223.211.96]) by smtp.gmail.com with ESMTPSA id
-	b124-v6sm1279940wmf.11.2018.06.03.11.53.52
+	b124-v6sm1279940wmf.11.2018.06.03.11.53.53
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sun, 03 Jun 2018 11:53:52 -0700 (PDT)
+	Sun, 03 Jun 2018 11:53:53 -0700 (PDT)
 From: Goffredo Baroncelli <kreijack@gmail.com>
 X-Google-Original-From: Goffredo Baroncelli <kreijack@inwind.it>
 To: grub-devel@gnu.org
 Cc: Goffredo Baroncelli <kreijack@inwind.it>
-Subject: [PATCH 1/9] btrfs: Add support for reading a filesystem with a RAID 5
-	or RAID 6 profile.
-Date: Sun,  3 Jun 2018 20:53:40 +0200
-Message-Id: <20180603185348.1780-2-kreijack@inwind.it>
+Subject: [PATCH 2/9] btrfs: Add helper to check the btrfs header.
+Date: Sun,  3 Jun 2018 20:53:41 +0200
+Message-Id: <20180603185348.1780-3-kreijack@inwind.it>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20180603185348.1780-1-kreijack@inwind.it>
 References: <20180603185348.1780-1-kreijack@inwind.it>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::243
+X-Received-From: 2a00:1450:400c:c09::232
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,99 +71,72 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Sun, 03 Jun 2018 18:53:59 -0000
 
+This helper will be used in a few places to help the debugging. As
+conservative approach, in case of error it is only logged. This is
+because I am not sure if this can change something in the error
+handling of the currently existing code.
+
 Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
 ---
- grub-core/fs/btrfs.c | 70 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
+ grub-core/fs/btrfs.c | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
 diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index be195448d..4d418859b 100644
+index 4d418859b..669c49301 100644
 --- a/grub-core/fs/btrfs.c
 +++ b/grub-core/fs/btrfs.c
-@@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
- #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
- #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
- #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
-+#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
-+#define GRUB_BTRFS_CHUNK_TYPE_RAID6         0x100
-   grub_uint8_t dummy2[0xc];
-   grub_uint16_t nstripes;
-   grub_uint16_t nsubstripes;
-@@ -764,6 +766,74 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 	      stripe_offset = low + chunk_stripe_length
- 		* high;
- 	      csize = chunk_stripe_length - low;
-+	      break;
-+	    }
-+	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
-+	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
-+	    {
-+	      grub_uint64_t nparities, stripe_nr, high, low;
+@@ -77,7 +77,8 @@ struct btrfs_header
+ {
+   grub_btrfs_checksum_t checksum;
+   grub_btrfs_uuid_t uuid;
+-  grub_uint8_t dummy[0x30];
++  grub_uint64_t bytenr;
++  grub_uint8_t dummy[0x28];
+   grub_uint32_t nitems;
+   grub_uint8_t level;
+ } GRUB_PACKED;
+@@ -286,6 +287,25 @@ free_iterator (struct grub_btrfs_leaf_descriptor *desc)
+   grub_free (desc->data);
+ }
+ 
++static grub_err_t
++check_btrfs_header (struct grub_btrfs_data *data, struct btrfs_header *header,
++                    grub_disk_addr_t addr)
++{
++  if (grub_le_to_cpu64 (header->bytenr) != addr)
++    {
++      grub_dprintf ("btrfs", "btrfs_header.bytenr is not equal node addr\n");
++      return grub_error (GRUB_ERR_BAD_FS,
++			 "header bytenr is not equal node addr");
++    }
++  if (grub_memcmp (data->sblock.uuid, header->uuid, sizeof(grub_btrfs_uuid_t)))
++    {
++      grub_dprintf ("btrfs", "btrfs_header.uuid doesn't match sblock uuid\n");
++      return grub_error (GRUB_ERR_BAD_FS,
++			 "header uuid doesn't match sblock uuid");
++    }
++  return GRUB_ERR_NONE;
++}
 +
-+	      redundancy = 1;	/* no redundancy for now */
-+
-+	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
-+		{
-+		  grub_dprintf ("btrfs", "RAID5\n");
-+		  nparities = 1;
-+		}
-+	      else
-+		{
-+		  grub_dprintf ("btrfs", "RAID6\n");
-+		  nparities = 2;
-+		}
-+
-+	      /*
-+	       * Below is an example of a RAID 6 layout and the meaning of the
-+	       * variables. The same applies to RAID 5. The only differences is
-+	       * that there is only one parity disk instead of two.
-+	       *
-+	       * A RAID 6 layout consists of several stripes spread
-+	       * on the disks, following a layout like the one below
-+	       *
-+	       *   Disk1  Disk2  Disk3  Ddisk4
-+	       *
-+	       *    A1     B1     P1     Q1
-+	       *    Q2     A2     B2     P2  
-+	       *    P3     Q3     A3     B3
-+	       *  [...]
-+	       *
-+	       *  Note that the placement of the parities depends on row index.
-+	       *  In the code below:
-+	       *  - stripe_nr is the stripe number not considering the parities
-+	       *    (A1=0, B1=1, A2 = 2, B2 = 3, ...),
-+	       *  - high is the row number (0 for A1...Q1, 1 for Q2..P2, ...),
-+	       *  - stripen is the column number (or disk number),
-+	       *  - off is the logical address to read (from the beginning of
-+	       *    the chunk space),
-+	       *  - chunk_stripe_length is the size of a stripe (typically 64k),
-+	       *  - nstripes is the number of disks,
-+	       *  - low is the offset of the data inside a stripe,
-+	       *  - stripe_offset is the offset from the beginning of the chunk
-+	       *    disks physical address,
-+	       *  - csize is the "potential" data to read. It will be reduced to
-+	       *    size if the latter is smaller.
-+	       */
-+	      stripe_nr = grub_divmod64 (off, chunk_stripe_length, &low);
-+
-+	      /*
-+	       * stripen is evaluated without considering
-+	       * the parities (0 for A1, A2, A3... 1 for B1, B2...).
-+	       */
-+	      high = grub_divmod64 (stripe_nr, nstripes - nparities, &stripen);
-+
-+	      /*
-+	       * stripen now considers also the parities (0 for A1, 1 for A2,
-+	       * 2 for A3....). The math is performed modulo number of disks.
-+	       */
-+	      grub_divmod64 (high + stripen, nstripes, &stripen);
-+
-+	      stripe_offset = low + chunk_stripe_length * high;
-+	      csize = chunk_stripe_length - low;
-+
- 	      break;
- 	    }
- 	  default:
+ static grub_err_t
+ save_ref (struct grub_btrfs_leaf_descriptor *desc,
+ 	  grub_disk_addr_t addr, unsigned i, unsigned m, int l)
+@@ -341,6 +361,7 @@ next (struct grub_btrfs_data *data,
+ 
+       err = grub_btrfs_read_logical (data, grub_le_to_cpu64 (node.addr),
+ 				     &head, sizeof (head), 0);
++      check_btrfs_header (data, &head, grub_le_to_cpu64 (node.addr));
+       if (err)
+ 	return -err;
+ 
+@@ -402,6 +423,7 @@ lower_bound (struct grub_btrfs_data *data,
+       /* FIXME: preread few nodes into buffer. */
+       err = grub_btrfs_read_logical (data, addr, &head, sizeof (head),
+ 				     recursion_depth + 1);
++      check_btrfs_header (data, &head, addr);
+       if (err)
+ 	return err;
+       addr += sizeof (head);
 -- 
 2.17.1
 
