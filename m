@@ -1,61 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fSPd1-0004sM-VF
-	for mharc-grub-devel@gnu.org; Mon, 11 Jun 2018 12:25:11 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39012)
+	id 1fST7u-0005Vo-Bi
+	for mharc-grub-devel@gnu.org; Mon, 11 Jun 2018 16:09:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35268)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1fSPcy-0004mb-C8
-	for grub-devel@gnu.org; Mon, 11 Jun 2018 12:25:09 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fST7s-0005Vc-2g
+	for grub-devel@gnu.org; Mon, 11 Jun 2018 16:09:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1fSPcx-0007py-B3
-	for grub-devel@gnu.org; Mon, 11 Jun 2018 12:25:08 -0400
-Received: from mail-wm0-x241.google.com ([2a00:1450:400c:c09::241]:35530)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1fSPcx-0007oT-4k
-	for grub-devel@gnu.org; Mon, 11 Jun 2018 12:25:07 -0400
-Received: by mail-wm0-x241.google.com with SMTP id j15-v6so17770718wme.0
-	for <grub-devel@gnu.org>; Mon, 11 Jun 2018 09:25:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=/YwM2Z09XUQVu/6R87lc86GC7IeE3aIH8FxE1PaAFzo=;
-	b=ajOPLPxoQU54JEtcko0frmzsbtRJo67glMWnzgzlvSWG2bpvIzSJAXl63l1BMlJxf/
-	oGmJy2F+bBucyz6zfM1kmBDiurZlLxY8Kg8tLmx9sh3b5Sjn+GYD0VmzdU8GdX7T3EWL
-	t7vQKYhPNGJjHdwEC3idOm2wl+1UeQMz0VZI4=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=/YwM2Z09XUQVu/6R87lc86GC7IeE3aIH8FxE1PaAFzo=;
-	b=gyKalppELF+dtpQqVye7XNskHO2QqVKuIH7wJEapSsDHW1lMvPwXvhl+h5GD68Az2N
-	2UwRkiYMUmu3O1iwXiNFvkqT9XQydRXwQFELlxfVLXNpm0Ha3j2vL0BJQ+Zi2VfGi0ft
-	8hmJdPldpz3OxSGRgOExC+CjR+5ENXAL8UWZAzGeNVxFo86g3hNWrpuYRswCNkTF8XGl
-	/vpA4t1rMQM37NuaxwGZ3q9ihyt6+tzwLHJ+MLMzM41g8MA9a3l2n8vSvbARtNq2vFQq
-	TXT+8H2GC3/XpWjQ6l6Ygv36IfIgH9560c9ATVcmvaCtN6/2qqy4VpNI/IJx/AfKB0nZ
-	Ktcg==
-X-Gm-Message-State: APt69E3Tso66yMo1EFt+7SGQ5As4FPYi3rG83mZ16B/TGRoC61PM1tit
-	NN8mNiESYa0Fu2k8ocGr40EaHwnYB3g=
-X-Google-Smtp-Source: ADUXVKKXtI3ZxERi3/X6znhGAZxRjxF3PtvUFigEcgRyUBF8O9XAt7/KWZ14xFvlft1Go4uQ2RwQAA==
-X-Received: by 2002:a1c:454f:: with SMTP id
-	s76-v6mr8357650wma.16.1528734305895; 
-	Mon, 11 Jun 2018 09:25:05 -0700 (PDT)
-Received: from vanye.hemma.eciton.net
-	(cpc92302-cmbg19-2-0-cust304.5-4.cable.virginm.net. [82.1.209.49])
-	by smtp.gmail.com with ESMTPSA id
-	s191-v6sm16460925wmd.27.2018.06.11.09.25.04
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 11 Jun 2018 09:25:04 -0700 (PDT)
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH 2/2] efi/fdt: set address/size cells to 2 for empty tree
-Date: Mon, 11 Jun 2018 17:24:59 +0100
-Message-Id: <20180611162459.9178-3-leif.lindholm@linaro.org>
-X-Mailer: git-send-email 2.11.0
-In-Reply-To: <20180611162459.9178-1-leif.lindholm@linaro.org>
-References: <20180611162459.9178-1-leif.lindholm@linaro.org>
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c09::241
+	(envelope-from <dkiper@net-space.pl>) id 1fST7o-0005AF-Sl
+	for grub-devel@gnu.org; Mon, 11 Jun 2018 16:09:16 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:33395)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fST7o-00059d-Bt
+	for grub-devel@gnu.org; Mon, 11 Jun 2018 16:09:12 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1844254AbeFKUJG (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 11 Jun 2018 22:09:06 +0200
+Date: Mon, 11 Jun 2018 22:09:06 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: alexander.boettcher@genode-labs.com
+Cc: grub-devel@gnu.org, dkiper@net-space.pl
+Subject: Re: [PATCH v2] mbi: use per segment a separate relocator chunk
+Message-ID: <20180611200906.GA10682@router-fw-old.local.net-space.pl>
+References: <cfad8237-2275-3125-751b-8b7b7068f805@genode-labs.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cfad8237-2275-3125-751b-8b7b7068f805@genode-labs.com>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -67,71 +42,157 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 11 Jun 2018 16:25:09 -0000
+X-List-Received-Date: Mon, 11 Jun 2018 20:09:17 -0000
 
-When booting an arm* system on UEFI with an empty device tree (currently
-only when hardware description comes from ACPI), we don't currently set
-default to 1 cell (32 bits).
+On Tue, Jun 05, 2018 at 10:14:49PM +0200, Alexander Boettcher wrote:
+> Instead of setting up a all comprising relocator chunk for all segments,
+> use per segment a separate relocator chunk.
+>
+> If the ELF is non-relocatable, a single relocator chunk will comprise memory
+> (between the segments) which gets overridden by the relst() invocation of the
+> movers code in grub_relocator16/32/64_boot().
+>
+> The overridden memory may contain reserved ranges like VGA memory or ACPI
+> tables, which leads to strange boot behaviour.
+>
+> Signed-off-by: Alexander Boettcher <alexander.boettcher@genode-labs.com>
+> ---
+>  grub-core/loader/multiboot_elfxx.c | 60 +++++++++++++++++++++++---------------
+>  1 file changed, 37 insertions(+), 23 deletions(-)
+>
+> diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
+> index 67daf59..6565b50 100644
+> --- a/grub-core/loader/multiboot_elfxx.c
+> +++ b/grub-core/loader/multiboot_elfxx.c
+> @@ -57,9 +57,9 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>    char *phdr_base;
+>    grub_err_t err;
+>    grub_relocator_chunk_t ch;
+> -  grub_uint32_t load_offset, load_size;
+> +  grub_uint32_t load_offset = 0, load_size;
+>    int i;
+> -  void *source;
+> +  void *source = NULL;
+>
+>    if (ehdr->e_ident[EI_MAG0] != ELFMAG0
+>        || ehdr->e_ident[EI_MAG1] != ELFMAG1
+> @@ -83,6 +83,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>  #define phdr(i)			((Elf_Phdr *) (phdr_base + (i) * ehdr->e_phentsize))
+>
+>    mld->link_base_addr = ~0;
+> +  mld->load_base_addr = ~0;
 
-Set both of these properties, to 2 cells (64 bits), to resolve issues
-with kexec on some platforms.
+We do not need it. Please look below.
 
-This change corresponds with linux kernel commit ae8a442dfdc4
-("efi/libstub/arm*: Set default address and size cells values for an empty dtb")
-and ensures booting through grub does not behave differently from booting
-the stub loader directly.
+>    /* Calculate lowest and highest load address.  */
+>    for (i = 0; i < ehdr->e_phnum; i++)
+> @@ -97,10 +98,15 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>      return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
+>  #endif
+>
+> -  load_size = highest_load - mld->link_base_addr;
+> +  grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, relocatable=%d, "
+> +		"align=0x%lx, preference=0x%x, avoid_efi_boot_services=%d\n",
+> +		mld->link_base_addr, mld->relocatable, (long) mld->align,
+> +		mld->preference, mld->avoid_efi_boot_services);
 
-See also https://patchwork.kernel.org/patch/9561201/
+I have just realized that it does not make sense to print align,
+preference and avoid_efi_boot_services if mld->relocatable is not
+set. Please take a look at grub-core/loader/multiboot_mbi2.c for
+more details. Sorry about that. In this case you can probably drop
+this grub_dprintf() and...
 
-Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
----
- grub-core/loader/efi/fdt.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+>    if (mld->relocatable)
+>      {
+> +      load_size = highest_load - mld->link_base_addr;
+> +
+>        if (load_size > mld->max_addr || mld->min_addr > mld->max_addr - load_size)
+>  	return grub_error (GRUB_ERR_BAD_OS, "invalid min/max address and/or load size");
+>
+> @@ -108,27 +114,16 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>  					      mld->min_addr, mld->max_addr - load_size,
+>  					      load_size, mld->align ? mld->align : 1,
+>  					      mld->preference, mld->avoid_efi_boot_services);
+> -    }
+> -  else
 
-diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
-index c0c6800f7..477ef7485 100644
---- a/grub-core/loader/efi/fdt.c
-+++ b/grub-core/loader/efi/fdt.c
-@@ -29,6 +29,12 @@
- static void *loaded_fdt;
- static void *fdt;
- 
-+#define FDT_ADDR_CELLS_STRING "#address-cells"
-+#define FDT_SIZE_CELLS_STRING "#size-cells"
-+#define FDT_ADDR_SIZE_EXTRA ((2 * grub_fdt_prop_entry_size (sizeof(grub_uint32_t))) + \
-+                             sizeof (FDT_ADDR_CELLS_STRING) + \
-+                             sizeof (FDT_SIZE_CELLS_STRING))
-+
- void *
- grub_fdt_load (grub_size_t additional_size)
- {
-@@ -46,8 +52,14 @@ grub_fdt_load (grub_size_t additional_size)
-   else
-     raw_fdt = grub_efi_get_firmware_fdt();
- 
--  size =
--    raw_fdt ? grub_fdt_get_totalsize (raw_fdt) : GRUB_FDT_EMPTY_TREE_SZ;
-+  if (raw_fdt)
-+    {
-+      size = grub_fdt_get_totalsize (raw_fdt);
-+    }
-+  else
-+    {
-+      size =  GRUB_FDT_EMPTY_TREE_SZ + FDT_ADDR_SIZE_EXTRA;
-+    }
-   size += additional_size;
- 
-   grub_dprintf ("linux", "allocating %d bytes for fdt\n", size);
-@@ -63,6 +75,8 @@ grub_fdt_load (grub_size_t additional_size)
-   else
-     {
-       grub_fdt_create_empty_tree (fdt, size);
-+      grub_fdt_set_prop32 (fdt, 0, FDT_ADDR_CELLS_STRING, 2);
-+      grub_fdt_set_prop32 (fdt, 0, FDT_SIZE_CELLS_STRING, 2);
-     }
-   return fdt;
- }
--- 
-2.11.0
+Please do not drop this else. You can put this here:
+  mld->load_base_addr = mld->link_base_addr;
 
+load_base_addr == link_base_addr in non relocatable case.
+Am I right?
+
+> -    err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
+> -					   mld->link_base_addr, load_size);
+> -
+> -  if (err)
+> -    {
+> -      grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
+> -      return err;
+> -    }
+>
+> -  mld->load_base_addr = get_physical_target_address (ch);
+> -  source = get_virtual_current_address (ch);
+> -
+> -  grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, load_base_addr=0x%x, "
+> -		"load_size=0x%x, relocatable=%d\n", mld->link_base_addr,
+> -		mld->load_base_addr, load_size, mld->relocatable);
+
+...you can leave this excluding load_size and...
+
+> +      if (err)
+> +        {
+> +          grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
+> +          return err;
+> +        }
+>
+> -  if (mld->relocatable)
+> -    grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, avoid_efi_boot_services=%d\n",
+> -		  (long) mld->align, mld->preference, mld->avoid_efi_boot_services);
+
+...you can leave this grub_dprintf() and move load_size from above.
+You can put it after preference.
+
+> +      mld->load_base_addr = get_physical_target_address (ch);
+> +      source = get_virtual_current_address (ch);
+> +    }
+>
+>    /* Load every loadable segment in memory.  */
+>    for (i = 0; i < ehdr->e_phnum; i++)
+> @@ -139,7 +134,26 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+>  	  grub_dprintf ("multiboot_loader", "segment %d: paddr=0x%lx, memsz=0x%lx, vaddr=0x%lx\n",
+>  			i, (long) phdr(i)->p_paddr, (long) phdr(i)->p_memsz, (long) phdr(i)->p_vaddr);
+>
+> -	  load_offset = phdr(i)->p_paddr - mld->link_base_addr;
+> +	  if (mld->relocatable)
+> +	    load_offset = phdr(i)->p_paddr - mld->link_base_addr;
+
+Please add this here:
+  grub_dprintf ("multiboot_loader", "segment %d: load_offset=0x%x\n", i, load_offset);
+
+> +	  else
+> +	    {
+> +	      err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
+> +	                                             phdr(i)->p_paddr, phdr(i)->p_memsz);
+> +
+> +	      if (err)
+> +		{
+> +		  grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
+> +		  return err;
+> +		}
+> +
+> +	      mld->load_base_addr = grub_min (mld->load_base_addr, get_physical_target_address (ch));
+
+You can drop this. Please look above.
+
+> +
+> +	      source = get_virtual_current_address (ch);
+> +	    }
+> +
+> +	  grub_dprintf ("multiboot_loader", "segment %d: load_base_addr=0x%x, "
+> +			"load_offset=0x%x\n", i, mld->load_base_addr, load_offset);
+
+Please drop this grub_dprintf().
+
+Daniel
 
