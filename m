@@ -1,43 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fSo94-0002i4-VJ
-	for mharc-grub-devel@gnu.org; Tue, 12 Jun 2018 14:35:54 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:57150)
+	id 1fSo96-0002jA-La
+	for mharc-grub-devel@gnu.org; Tue, 12 Jun 2018 14:35:56 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57149)
 	by lists.gnu.org with esmtp (Exim 4.71)
 	(envelope-from <alexander.boettcher@genode-labs.com>)
-	id 1fSo91-0002h7-5i
+	id 1fSo91-0002h6-5T
 	for grub-devel@gnu.org; Tue, 12 Jun 2018 14:35:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from <alexander.boettcher@genode-labs.com>)
-	id 1fSo8y-0007lc-G4
+	id 1fSo8x-0007kk-7B
 	for grub-devel@gnu.org; Tue, 12 Jun 2018 14:35:51 -0400
-Received: from genode.genode-labs.com ([94.130.141.228]:51112)
+Received: from genode.genode-labs.com ([94.130.141.228]:51110)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <alexander.boettcher@genode-labs.com>)
-	id 1fSo8y-0007kz-5S
-	for grub-devel@gnu.org; Tue, 12 Jun 2018 14:35:48 -0400
+	id 1fSo8w-0007fu-MQ
+	for grub-devel@gnu.org; Tue, 12 Jun 2018 14:35:47 -0400
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=genode-labs.com; s=2018-03; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:MIME-Version:Date:Message-ID:From:References:To:Subject:Sender:
-	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=c0BxWxxT1aLPE/P3Y/Qh3ZCRbAYVoaQiJL6osIGxoxw=;
-	b=3uOFiOJL0enl5MG+yxHFrt8nWJ
-	HJRFXOkD2KQ02Zt05TbC1tawGnnsVTCVoZUBieNBy7lk9O8+uKHuBXq/rJ0fZF6FeKqam7U+SUaCM
-	Q5fDDCGGzLGzcXikvZjxV7XYRevqX7ri/agJQs2FqwJ8uZd9S30vUnQuzWeqiihBSzv6i5fBIgp6X
-	QoqnvBZLu6EI2pt+jhSMLVrjbvs505mlGKY+fPRlUTQhr/BpYWDvgoxrVRQ/UL55DiW+Scsw+NXy0
-	qzW5aazO6ruTXJMiOXxJOLWlSfJDuWNAbFRTjUhMDHQBYLP/7LOhO1d433AWQkqa7JnxrUDX/oUxU
-	9/H/6vEg==;
+	d=genode-labs.com; s=2018-03;
+	h=Content-Type:MIME-Version:Date:Message-ID:
+	Subject:From:To:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=6FYy/B4I5ZLVNX5knBLEnbiOlFXSZdle3k8pYzuF8eI=;
+	b=Yqi8klH5ip6x8TdHNyY68e3yI6
+	qKdiERJgB72Jg2oOnfmQeUFEwvgWSVqL41qSh+Ft7PbPDNc6q59rGgmX0HVzmGH1NDhaBwnKl+pF/
+	NlLekMojBjcvky8iunWL7wDgy8l9WDFXye5V9gVcZcU+53s0OC3e3AYdAw8/FDt3y3iLKOWR/URoj
+	6rhyZSlYjgW109KwVo/RUi060MPLwEWkfy8+AXuJeTxrBq/H6VnGBDGEJY+Riv44sX0RpVAXxrNql
+	lULyctDoBC+qy46BHUjtHMXlFWqY/DUgRdEwH3oGX/0M5ly1bCNDJsBw7jkMOvElexwc+VULbwFXL
+	ZTCE5UuA==;
 Received: by genode.genode-labs.com (Exim 4.89) with esmtpsa
 	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
 	(envelope-from <alexander.boettcher@genode-labs.com>)
-	id 1fSns8-00011v-E7 ; Tue, 12 Jun 2018 20:18:25 +0200
-Subject: Re: [PATCH v2] mbi: use per segment a separate relocator chunk
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <dkiper@net-space.pl>
-References: <cfad8237-2275-3125-751b-8b7b7068f805@genode-labs.com>
-	<20180611200906.GA10682@router-fw-old.local.net-space.pl>
+	id 1fSntI-000124-FK for grub-devel@gnu.org;
+	Tue, 12 Jun 2018 20:19:37 +0200
+To: The development of GNU GRUB <grub-devel@gnu.org>
 From: Alexander Boettcher <alexander.boettcher@genode-labs.com>
+Subject: [PATCH v3] mbi: use per segment a separate relocator chunk
 Openpgp: preference=signencrypt
 Autocrypt: addr=alexander.boettcher@genode-labs.com; prefer-encrypt=mutual;
 	keydata=
@@ -73,15 +72,13 @@ Autocrypt: addr=alexander.boettcher@genode-labs.com; prefer-encrypt=mutual;
 	KW4gqLGKy8RwDCHmeIMeh/GfmIo8Rq3l4x9gWhv4fa8LIv1HlA8zVqZVSAzQ0F2qHE2I3sJJ
 	BBgRAgAJBQJDYeseAhsMAAoJEKo0SvSmMyWzFlkAoNfdUebMy9AS4blEKD7mZEb5EldKAKC5
 	39vTrz5Hkd3EiFhGX4kig6tL3w==
-Message-ID: <7beeb2fe-dce7-83e0-4ad7-d26f1fc9ab67@genode-labs.com>
-Date: Tue, 12 Jun 2018 20:18:19 +0200
+Message-ID: <6ea5706c-4003-c0d2-eab2-1d7da704182c@genode-labs.com>
+Date: Tue, 12 Jun 2018 20:19:35 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.8.0
 MIME-Version: 1.0
-In-Reply-To: <20180611200906.GA10682@router-fw-old.local.net-space.pl>
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/mixed; boundary="------------5A946630B4A4CC8BB6F4BC2C"
 Content-Language: en-US
-Content-Transfer-Encoding: 8bit
 X-Spam_score: 0.0
 X-Spam_score_int: 0
 X-Spam_bar: /
@@ -102,166 +99,11 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 12 Jun 2018 18:35:54 -0000
 
-Agree, resend it as v3 patch.
+This is a multi-part message in MIME format.
+--------------5A946630B4A4CC8BB6F4BC2C
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On 11.06.2018 22:09, Daniel Kiper wrote:
-> On Tue, Jun 05, 2018 at 10:14:49PM +0200, Alexander Boettcher wrote:
->> Instead of setting up a all comprising relocator chunk for all segments,
->> use per segment a separate relocator chunk.
->>
->> If the ELF is non-relocatable, a single relocator chunk will comprise memory
->> (between the segments) which gets overridden by the relst() invocation of the
->> movers code in grub_relocator16/32/64_boot().
->>
->> The overridden memory may contain reserved ranges like VGA memory or ACPI
->> tables, which leads to strange boot behaviour.
->>
->> Signed-off-by: Alexander Boettcher <alexander.boettcher@genode-labs.com>
->> ---
->>  grub-core/loader/multiboot_elfxx.c | 60 +++++++++++++++++++++++---------------
->>  1 file changed, 37 insertions(+), 23 deletions(-)
->>
->> diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
->> index 67daf59..6565b50 100644
->> --- a/grub-core/loader/multiboot_elfxx.c
->> +++ b/grub-core/loader/multiboot_elfxx.c
->> @@ -57,9 +57,9 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->>    char *phdr_base;
->>    grub_err_t err;
->>    grub_relocator_chunk_t ch;
->> -  grub_uint32_t load_offset, load_size;
->> +  grub_uint32_t load_offset = 0, load_size;
->>    int i;
->> -  void *source;
->> +  void *source = NULL;
->>
->>    if (ehdr->e_ident[EI_MAG0] != ELFMAG0
->>        || ehdr->e_ident[EI_MAG1] != ELFMAG1
->> @@ -83,6 +83,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->>  #define phdr(i)			((Elf_Phdr *) (phdr_base + (i) * ehdr->e_phentsize))
->>
->>    mld->link_base_addr = ~0;
->> +  mld->load_base_addr = ~0;
-> 
-> We do not need it. Please look below.
-> 
->>    /* Calculate lowest and highest load address.  */
->>    for (i = 0; i < ehdr->e_phnum; i++)
->> @@ -97,10 +98,15 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->>      return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
->>  #endif
->>
->> -  load_size = highest_load - mld->link_base_addr;
->> +  grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, relocatable=%d, "
->> +		"align=0x%lx, preference=0x%x, avoid_efi_boot_services=%d\n",
->> +		mld->link_base_addr, mld->relocatable, (long) mld->align,
->> +		mld->preference, mld->avoid_efi_boot_services);
-> 
-> I have just realized that it does not make sense to print align,
-> preference and avoid_efi_boot_services if mld->relocatable is not
-> set. Please take a look at grub-core/loader/multiboot_mbi2.c for
-> more details. Sorry about that. In this case you can probably drop
-> this grub_dprintf() and...
-> 
->>    if (mld->relocatable)
->>      {
->> +      load_size = highest_load - mld->link_base_addr;
->> +
->>        if (load_size > mld->max_addr || mld->min_addr > mld->max_addr - load_size)
->>  	return grub_error (GRUB_ERR_BAD_OS, "invalid min/max address and/or load size");
->>
->> @@ -108,27 +114,16 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->>  					      mld->min_addr, mld->max_addr - load_size,
->>  					      load_size, mld->align ? mld->align : 1,
->>  					      mld->preference, mld->avoid_efi_boot_services);
->> -    }
->> -  else
-> 
-> Please do not drop this else. You can put this here:
->   mld->load_base_addr = mld->link_base_addr;
-> 
-> load_base_addr == link_base_addr in non relocatable case.
-> Am I right?
-> 
->> -    err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
->> -					   mld->link_base_addr, load_size);
->> -
->> -  if (err)
->> -    {
->> -      grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
->> -      return err;
->> -    }
->>
->> -  mld->load_base_addr = get_physical_target_address (ch);
->> -  source = get_virtual_current_address (ch);
->> -
->> -  grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, load_base_addr=0x%x, "
->> -		"load_size=0x%x, relocatable=%d\n", mld->link_base_addr,
->> -		mld->load_base_addr, load_size, mld->relocatable);
-> 
-> ...you can leave this excluding load_size and...
-> 
->> +      if (err)
->> +        {
->> +          grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
->> +          return err;
->> +        }
->>
->> -  if (mld->relocatable)
->> -    grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, avoid_efi_boot_services=%d\n",
->> -		  (long) mld->align, mld->preference, mld->avoid_efi_boot_services);
-> 
-> ...you can leave this grub_dprintf() and move load_size from above.
-> You can put it after preference.
-> 
->> +      mld->load_base_addr = get_physical_target_address (ch);
->> +      source = get_virtual_current_address (ch);
->> +    }
->>
->>    /* Load every loadable segment in memory.  */
->>    for (i = 0; i < ehdr->e_phnum; i++)
->> @@ -139,7 +134,26 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->>  	  grub_dprintf ("multiboot_loader", "segment %d: paddr=0x%lx, memsz=0x%lx, vaddr=0x%lx\n",
->>  			i, (long) phdr(i)->p_paddr, (long) phdr(i)->p_memsz, (long) phdr(i)->p_vaddr);
->>
->> -	  load_offset = phdr(i)->p_paddr - mld->link_base_addr;
->> +	  if (mld->relocatable)
->> +	    load_offset = phdr(i)->p_paddr - mld->link_base_addr;
-> 
-> Please add this here:
->   grub_dprintf ("multiboot_loader", "segment %d: load_offset=0x%x\n", i, load_offset);
-> 
->> +	  else
->> +	    {
->> +	      err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
->> +	                                             phdr(i)->p_paddr, phdr(i)->p_memsz);
->> +
->> +	      if (err)
->> +		{
->> +		  grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
->> +		  return err;
->> +		}
->> +
->> +	      mld->load_base_addr = grub_min (mld->load_base_addr, get_physical_target_address (ch));
-> 
-> You can drop this. Please look above.
-> 
->> +
->> +	      source = get_virtual_current_address (ch);
->> +	    }
->> +
->> +	  grub_dprintf ("multiboot_loader", "segment %d: load_base_addr=0x%x, "
->> +			"load_offset=0x%x\n", i, mld->load_base_addr, load_offset);
-> 
-> Please drop this grub_dprintf().
-> 
-> Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
 
 -- 
 Alexander Boettcher
@@ -271,4 +113,134 @@ http://www.genode-labs.com - http://www.genode.org
 
 Genode Labs GmbH - Amtsgericht Dresden - HRB 28424 - Sitz Dresden
 Geschäftsführer: Dr.-Ing. Norman Feske, Christian Helmuth
+
+--------------5A946630B4A4CC8BB6F4BC2C
+Content-Type: text/x-patch;
+ name="0001-mbi-use-per-segment-a-separate-relocator-chunk.patch"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename*0="0001-mbi-use-per-segment-a-separate-relocator-chunk.patch"
+
+From 6a2dbd050ef71ce6cc72e57c0ca18c1ffce88d41 Mon Sep 17 00:00:00 2001
+From: Alexander Boettcher <alexander.boettcher@genode-labs.com>
+Date: Tue, 12 Jun 2018 20:04:09 +0200
+Subject: [PATCH] mbi: use per segment a separate relocator chunk
+
+Instead of setting up a all comprising relocator chunk for all segments,
+use per segment a separate relocator chunk.
+
+If the ELF is non-relocatable, a single relocator chunk will comprise memory
+(between the segments) which gets overridden by the relst() invocation of the
+movers code in grub_relocator16/32/64_boot().
+
+The overridden memory may contain reserved ranges like VGA memory or ACPI
+tables, which leads to strange boot behaviour.
+
+Signed-off-by: Alexander Boettcher <alexander.boettcher@genode-labs.com>
+---
+ grub-core/loader/multiboot_elfxx.c | 58 +++++++++++++++++++++++---------------
+ 1 file changed, 36 insertions(+), 22 deletions(-)
+
+diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
+index 67daf59..f493b0a 100644
+--- a/grub-core/loader/multiboot_elfxx.c
++++ b/grub-core/loader/multiboot_elfxx.c
+@@ -57,9 +57,9 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+   char *phdr_base;
+   grub_err_t err;
+   grub_relocator_chunk_t ch;
+-  grub_uint32_t load_offset, load_size;
++  grub_uint32_t load_offset = 0, load_size;
+   int i;
+-  void *source;
++  void *source = NULL;
+ 
+   if (ehdr->e_ident[EI_MAG0] != ELFMAG0
+       || ehdr->e_ident[EI_MAG1] != ELFMAG1
+@@ -97,10 +97,13 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+     return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
+ #endif
+ 
+-  load_size = highest_load - mld->link_base_addr;
+-
+   if (mld->relocatable)
+     {
++      load_size = highest_load - mld->link_base_addr;
++
++      grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, load_size=0x%x avoid_efi_boot_services=%d\n",
++		    (long) mld->align, mld->preference, load_size, mld->avoid_efi_boot_services);
++
+       if (load_size > mld->max_addr || mld->min_addr > mld->max_addr - load_size)
+ 	return grub_error (GRUB_ERR_BAD_OS, "invalid min/max address and/or load size");
+ 
+@@ -108,27 +111,21 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 					      mld->min_addr, mld->max_addr - load_size,
+ 					      load_size, mld->align ? mld->align : 1,
+ 					      mld->preference, mld->avoid_efi_boot_services);
+-    }
+-  else
+-    err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
+-					   mld->link_base_addr, load_size);
+ 
+-  if (err)
+-    {
+-      grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
+-      return err;
+-    }
++      if (err)
++        {
++          grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
++          return err;
++        }
+ 
+-  mld->load_base_addr = get_physical_target_address (ch);
+-  source = get_virtual_current_address (ch);
++      mld->load_base_addr = get_physical_target_address (ch);
++      source = get_virtual_current_address (ch);
++    }
++  else
++    mld->load_base_addr = mld->link_base_addr;
+ 
+   grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, load_base_addr=0x%x, "
+-		"load_size=0x%x, relocatable=%d\n", mld->link_base_addr,
+-		mld->load_base_addr, load_size, mld->relocatable);
+-
+-  if (mld->relocatable)
+-    grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, avoid_efi_boot_services=%d\n",
+-		  (long) mld->align, mld->preference, mld->avoid_efi_boot_services);
++		"relocatable=%d\n", mld->link_base_addr, mld->load_base_addr, mld->relocatable);
+ 
+   /* Load every loadable segment in memory.  */
+   for (i = 0; i < ehdr->e_phnum; i++)
+@@ -139,7 +136,24 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+ 	  grub_dprintf ("multiboot_loader", "segment %d: paddr=0x%lx, memsz=0x%lx, vaddr=0x%lx\n",
+ 			i, (long) phdr(i)->p_paddr, (long) phdr(i)->p_memsz, (long) phdr(i)->p_vaddr);
+ 
+-	  load_offset = phdr(i)->p_paddr - mld->link_base_addr;
++	  if (mld->relocatable)
++	    {
++	      load_offset = phdr(i)->p_paddr - mld->link_base_addr;
++	      grub_dprintf ("multiboot_loader", "segment %d: load_offset=0x%x\n", i, load_offset);
++	    }
++	  else
++	    {
++	      err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
++	                                             phdr(i)->p_paddr, phdr(i)->p_memsz);
++
++	      if (err)
++		{
++		  grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
++		  return err;
++		}
++
++	      source = get_virtual_current_address (ch);
++	    }
+ 
+ 	  if (phdr(i)->p_filesz != 0)
+ 	    {
+-- 
+2.7.4
+
+
+--------------5A946630B4A4CC8BB6F4BC2C--
 
