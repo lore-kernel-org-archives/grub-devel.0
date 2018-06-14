@@ -1,32 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fTSCN-0001IG-44
-	for mharc-grub-devel@gnu.org; Thu, 14 Jun 2018 09:21:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44031)
+	id 1fTSSG-0004PU-2r
+	for mharc-grub-devel@gnu.org; Thu, 14 Jun 2018 09:38:24 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48961)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fTSCL-0001H1-Ab
-	for grub-devel@gnu.org; Thu, 14 Jun 2018 09:21:58 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fTSSD-0004O3-Mp
+	for grub-devel@gnu.org; Thu, 14 Jun 2018 09:38:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fTSCG-0003ci-A8
-	for grub-devel@gnu.org; Thu, 14 Jun 2018 09:21:57 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:38084)
+	(envelope-from <dkiper@net-space.pl>) id 1fTSS8-0001NX-SZ
+	for grub-devel@gnu.org; Thu, 14 Jun 2018 09:38:21 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:38106)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fTSCF-0003bg-UZ
-	for grub-devel@gnu.org; Thu, 14 Jun 2018 09:21:52 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fTSS8-0001NK-Gn
+	for grub-devel@gnu.org; Thu, 14 Jun 2018 09:38:16 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1844840AbeFNNVs (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 14 Jun 2018 15:21:48 +0200
-Date: Thu, 14 Jun 2018 15:21:48 +0200
+	id S1844848AbeFNNiN (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 14 Jun 2018 15:38:13 +0200
+Date: Thu, 14 Jun 2018 15:38:13 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: kreijack@inwind.it
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH V5] Add support for BTRFS raid5/6 to GRUB
-Message-ID: <20180614132148.GI6436@router-fw-old.local.net-space.pl>
-References: <20180603185348.1780-1-kreijack@inwind.it>
+To: leif.lindholm@linaro.org
+Cc: daniel.kiper@oracle.com, grub-devel@gnu.org
+Subject: Re: [PATCH 0/2] efi/fdt: set #address-cells/#size-cells on empty tree
+Message-ID: <20180614133813.GJ6436@router-fw-old.local.net-space.pl>
+References: <20180611162459.9178-1-leif.lindholm@linaro.org>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180603185348.1780-1-kreijack@inwind.it>
+In-Reply-To: <20180611162459.9178-1-leif.lindholm@linaro.org>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -42,45 +42,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Jun 2018 13:21:58 -0000
+X-List-Received-Date: Thu, 14 Jun 2018 13:38:22 -0000
 
-Hi Goffredo,
+On Mon, Jun 11, 2018 at 05:24:57PM +0100, Leif Lindholm wrote:
+> Set #address-cells and #size-cells properties (to 2) for ARM*/UEFI
+> systems when creating an empty DT at boot time. This resolves an issue
+> seen in the wild with kexec on certain 64-bit ARM systems.
+>
+> First part is moving out the prop_entry_size macro from lib/fdt.c
+> and make it available in <grub/fdt.h> (with the required name
+> change).
+>
+> Second part is adding the two properties to the empty tree.
 
-On Sun, Jun 03, 2018 at 08:53:39PM +0200, Goffredo Baroncelli wrote:
->
-> Hi All,
->
-> the aim of this patches set is to provide support for a BTRFS raid5/6
-> filesystem in GRUB.
->
-> The first patch, implements the basic support for raid5/6. I.e this works when
-> all the disks are present.
->
-> The next 5 patches, are preparatory ones.
->
-> The 7th patch implements the raid5 recovery for btrfs (i.e. handling the
-> disappearing of 1 disk).
-> The 8th patch makes the code for handling the raid6 recovery more generic.
-> The last one implements the raid6 recovery for btrfs (i.e. handling the
-> disappearing up to two disks).
->
-> I tested the code in grub-emu, and it works both with all the disks,
-> and with some disks missing. I checked the crc32 calculated from grub and
-> from linux and these matched. Finally I checked if the support for md raid6
-> still works properly, and it does (with all drives and with up to 2 drives
-> missing)
->
-> Comments are welcome.
-
-In general I am happy that you are doing this work. However, I have just
-realized that in some cases you are agreeing with my comments and then
-you do not incorporate the changes which I was asking for. So, I would
-be more happy if you instead of saying OK just do requested changes.
-Otherwise you lose your and my time. Hence, I would like ask you to
-check carefully all my comments for v4 and v5 (at least), apply all
-requested changes with which you agree and then post v6.
-
-Sorry for being blunt.
+In general LGTM. Though I would prefer "?" instead of "if" in patch #2.
+Or at least drop curly braces. Anyway, if you are OK with proposed
+changes I can incorporate them before push.
 
 Daniel
 
