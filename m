@@ -1,91 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fTWzy-0001ee-S3
-	for mharc-grub-devel@gnu.org; Thu, 14 Jun 2018 14:29:30 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34895)
+	id 1fTXOp-0002Z1-MV
+	for mharc-grub-devel@gnu.org; Thu, 14 Jun 2018 14:55:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41499)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <alexander.boettcher@genode-labs.com>)
-	id 1fTWzv-0001eU-Vz
-	for grub-devel@gnu.org; Thu, 14 Jun 2018 14:29:29 -0400
+	(envelope-from <kreijack@gmail.com>) id 1fTXOm-0002Uy-SW
+	for grub-devel@gnu.org; Thu, 14 Jun 2018 14:55:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <alexander.boettcher@genode-labs.com>)
-	id 1fTWzr-00047W-5R
-	for grub-devel@gnu.org; Thu, 14 Jun 2018 14:29:27 -0400
-Received: from genode.genode-labs.com ([94.130.141.228]:52992)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <alexander.boettcher@genode-labs.com>)
-	id 1fTWzq-00046W-L0
-	for grub-devel@gnu.org; Thu, 14 Jun 2018 14:29:23 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=genode-labs.com; s=2018-03;
-	h=Content-Type:MIME-Version:Date:Message-ID:
-	Subject:From:To:Sender:Reply-To:Cc:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
-	List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=U7kB4yEI3coHrbWtA3q/tNNN6W7ZHyx8+qlvfQDljWo=;
-	b=nR/nWCLhp2NtMuJdD8z3Xxfj/4
-	p/kepYnEUEZxrkUIppc2y/EGDU7uc69XqdYSqq3rTAce848yDtl7ccS75DGRi3ir6VOUavuI3SUNM
-	7osprpXGwaIQ5BbQ3JUT9JQcs5EL+zz5+46geaxbn6KejGQWZXZyy5jXw8JAce72RG6iK77O55fzQ
-	KZkdCjN5wS8anSHmZFkNwtpKJGdsmoAfsKnPUASHpb0G3PTVOlnmE/IjjJIyY0XvHhFMjj1aTb9vr
-	F1nShG46MvC5dP/t5f9t/bsS5UcQApQeBmA+jAASqCdEkKBPUf+/5TqnmoAUNr1zBH/9FoFpMcDip
-	1048ymoQ==;
-Received: by genode.genode-labs.com (Exim 4.89) with esmtpsa
-	(TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
-	(envelope-from <alexander.boettcher@genode-labs.com>)
-	id 1fTWzn-0004OQ-0R for grub-devel@gnu.org;
-	Thu, 14 Jun 2018 20:29:19 +0200
-To: The development of GNU GRUB <grub-devel@gnu.org>
-From: Alexander Boettcher <alexander.boettcher@genode-labs.com>
-Subject: [PATCH v4] mbi: use per segment a separate relocator chunk
-Openpgp: preference=signencrypt
-Autocrypt: addr=alexander.boettcher@genode-labs.com; prefer-encrypt=mutual;
-	keydata=
-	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
-	39vTrz5Hkd3EiFhGX4kig6tL3w==
-Message-ID: <586325ce-6906-0c85-4f9d-5aac41531575@genode-labs.com>
-Date: Thu, 14 Jun 2018 20:29:14 +0200
+	(envelope-from <kreijack@gmail.com>) id 1fTXOj-00058Q-MP
+	for grub-devel@gnu.org; Thu, 14 Jun 2018 14:55:08 -0400
+Received: from mail-wr0-x242.google.com ([2a00:1450:400c:c0c::242]:46742)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fTXOj-00056E-8v
+	for grub-devel@gnu.org; Thu, 14 Jun 2018 14:55:05 -0400
+Received: by mail-wr0-x242.google.com with SMTP id v13-v6so7480940wrp.13
+	for <grub-devel@gnu.org>; Thu, 14 Jun 2018 11:55:04 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=reply-to:subject:to:references:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-language:content-transfer-encoding;
+	bh=vM4X7eBNMbmK6iP5fyc7wqEyCVMmzP8cVEDPALQWeSM=;
+	b=iY2DJAyprf5cU6eT+MmLVGBPSiBkvvgMFCmPMjr2PhRv+c1L0K90pgTKEn8l8GumrQ
+	Y6gUDRpzuHzFKwjkbiDpNVGglqC6ggx5BUeWxFhiFkypI1fGLDYvy+8FlljUACO+l0Ip
+	R+uSAjASctLiuoGzDY7aszIzuxgpKuOAFpcGAJjG7K5iMKzplwKgKg7WL6VoxnLT2nwV
+	zN2FPy3GVrPnRQv4/5DquVw1i6JhNyaH6JJ/yJHX2hQkISjlmZ440Pas96Hma2zP9Ao6
+	NamN88f3UcehGZk0xH90DkgGrOATRiw3ldAMAX2dwA9LfcwFpT53nVpWgFMrj+zO7w4I
+	gWdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:reply-to:subject:to:references:from:message-id
+	:date:user-agent:mime-version:in-reply-to:content-language
+	:content-transfer-encoding;
+	bh=vM4X7eBNMbmK6iP5fyc7wqEyCVMmzP8cVEDPALQWeSM=;
+	b=YW+SSR42KBVTKmkdN3b25e01LMTKlLf/+d0YBrs3Ofylnf7thmambHQrOK17sQvyU+
+	p5j6nGFSETZlpp9go6xpRJhUgA6JiajmsanHr9yZ6taKu3gjtoIZHhiQYRUVg3Qe+uR2
+	hm4sRSdg5Azfdo3jlJvOQto/+sUeU+Ed22rcgt0kDuvx7Lr9zXpYcvwIKkSjYvoUcBFd
+	4xCs4A7jldJ55MQAjouQx5fEpoMpobOat9YxAcv5XDaBlCzLWjCjeXd8nSnEavuEfUhb
+	d1LHkSC8uS90E49TWH8mROTtgn/ehCJ4MTp/zzeL7EF6Z6mtZrWDKAM0898NFVzyfeRg
+	Q3qA==
+X-Gm-Message-State: APt69E06ZDbUCoKgxlUipt6c1aHqwsLJZeSYGs7OquKoY0aPUVIOrGoS
+	Xxwh2K/SUUZyUC47HkENfnBiLw==
+X-Google-Smtp-Source: ADUXVKJJtw09+i2jI+FU/qgf4jea7Y0RYd5b9AFxReRGyrilLxlQ1hi7tHrhvMiwXz+nIhyfGhZQjQ==
+X-Received: by 2002:adf:91e5:: with SMTP id
+	92-v6mr3397467wri.124.1529002503433; 
+	Thu, 14 Jun 2018 11:55:03 -0700 (PDT)
+Received: from venice.bhome (84-223-211-60.adsl-wholesale.clienti.tiscali.it.
+	[84.223.211.60]) by smtp.googlemail.com with ESMTPSA id
+	l67-v6sm6611311wmb.22.2018.06.14.11.55.01 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 14 Jun 2018 11:55:02 -0700 (PDT)
+Reply-To: kreijack@inwind.it
+Subject: Re: [PATCH 1/9] btrfs: Add support for reading a filesystem with a
+	RAID 5 or RAID 6 profile.
+To: grub-devel@gnu.org
+References: <20180603185348.1780-1-kreijack@inwind.it>
+	<20180603185348.1780-2-kreijack@inwind.it>
+	<20180614111753.GA6436@router-fw-old.local.net-space.pl>
+From: Goffredo Baroncelli <kreijack@gmail.com>
+Message-ID: <680f897a-c0d1-f61e-65a3-78e1483e15a8@gmail.com>
+Date: Thu, 14 Jun 2018 20:55:00 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.8.0
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="------------0EC80532E903770D23120E7C"
+In-Reply-To: <20180614111753.GA6436@router-fw-old.local.net-space.pl>
+Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-X-Spam_score: 0.0
-X-Spam_score_int: 0
-X-Spam_bar: /
-X-Spam_report: NO_RELAYS=-0.001,URIBL_BLOCKED=0.001
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 94.130.141.228
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c0c::242
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -97,153 +78,143 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Jun 2018 18:29:29 -0000
+X-List-Received-Date: Thu, 14 Jun 2018 18:55:10 -0000
 
-This is a multi-part message in MIME format.
---------------0EC80532E903770D23120E7C
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+On 06/14/2018 01:17 PM, Daniel Kiper wrote:
+> On Sun, Jun 03, 2018 at 08:53:40PM +0200, Goffredo Baroncelli wrote:
+>> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+>> ---
+>>  grub-core/fs/btrfs.c | 70 ++++++++++++++++++++++++++++++++++++++++++++
+>>  1 file changed, 70 insertions(+)
+>>
+>> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+>> index be195448d..4d418859b 100644
+>> --- a/grub-core/fs/btrfs.c
+>> +++ b/grub-core/fs/btrfs.c
+>> @@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
+>>  #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
+>>  #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
+>>  #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
+>> +#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
+>> +#define GRUB_BTRFS_CHUNK_TYPE_RAID6         0x100
+>>    grub_uint8_t dummy2[0xc];
+>>    grub_uint16_t nstripes;
+>>    grub_uint16_t nsubstripes;
+>> @@ -764,6 +766,74 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>>  	      stripe_offset = low + chunk_stripe_length
+>>  		* high;
+>>  	      csize = chunk_stripe_length - low;
+>> +	      break;
+>> +	    }
+>> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
+>> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
+>> +	    {
+>> +	      grub_uint64_t nparities, stripe_nr, high, low;
+>> +
+>> +	      redundancy = 1;	/* no redundancy for now */
+>> +
+>> +	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
+>> +		{
+>> +		  grub_dprintf ("btrfs", "RAID5\n");
+>> +		  nparities = 1;
+>> +		}
+>> +	      else
+>> +		{
+>> +		  grub_dprintf ("btrfs", "RAID6\n");
+>> +		  nparities = 2;
+>> +		}
+>> +
+>> +	      /*
+>> +	       * Below is an example of a RAID 6 layout and the meaning of the
+>> +	       * variables. The same applies to RAID 5. The only differences is
+>> +	       * that there is only one parity disk instead of two.
+>> +	       *
+>> +	       * A RAID 6 layout consists of several stripes spread
+>> +	       * on the disks, following a layout like the one below
+>> +	       *
+>> +	       *   Disk1  Disk2  Disk3  Ddisk4
+> 
+> Numbering seems confusing to me. I think that it should be
+>                    Disk0  Disk1  Disk2  Disk3
+> 
+>> +	       *
+>> +	       *    A1     B1     P1     Q1
+>> +	       *    Q2     A2     B2     P2
+>> +	       *    P3     Q3     A3     B3
+>> +	       *  [...]
+>> +	       *
+>> +	       *  Note that the placement of the parities depends on row index.
+>> +	       *  In the code below:
+>> +	       *  - stripe_nr is the stripe number not considering the parities
+>> +	       *    (A1=0, B1=1, A2 = 2, B2 = 3, ...),
+> 
+> Please be consistent. A1 = 0, B1 = 1, A2 = 2, B2 = 3, ...
+> 
+>> +	       *  - high is the row number (0 for A1...Q1, 1 for Q2..P2, ...),
+> 
+> Ditto. Please always use "..." not "..".
+> 
+>> +	       *  - stripen is the column number (or disk number),
+> 
+> AIUI starting from 0. Right? If yes then I think that
+> drawing above requires disks/columns renumbering.
+right
+> 
+>> +	       *  - off is the logical address to read (from the beginning of
+>> +	       *    the chunk space),
+> 
+> s/chunk space/chunk/?
+> 
+>> +	       *  - chunk_stripe_length is the size of a stripe (typically 64k),
+>> +	       *  - nstripes is the number of disks,
+>> +	       *  - low is the offset of the data inside a stripe,
+>> +	       *  - stripe_offset is the offset from the beginning of the chunk
+>> +	       *    disks physical address,
+> 
+> I am not sure that I understand. Could clarify this?
+- stripe_offset is the offset (in bytes) from the beginning of the chunk portion 
+  stored on disk.
+
+You can think "stripe_offset" as the "row" in the drawing, but measured in bytes.
+
+> 
+>> +	       *  - csize is the "potential" data to read. It will be reduced to
+>> +	       *    size if the latter is smaller.
+>> +	       */
+>> +	      stripe_nr = grub_divmod64 (off, chunk_stripe_length, &low);
+> 
+> OK.
+> 
+>> +	      /*
+>> +	       * stripen is evaluated without considering
+>> +	       * the parities (0 for A1, A2, A3... 1 for B1, B2...).
+>> +	       */
+>> +	      high = grub_divmod64 (stripe_nr, nstripes - nparities, &stripen);
+> 
+> OK.
+> 
+>> +	      /*
+>> +	       * stripen now considers also the parities (0 for A1, 1 for A2,
+>> +	       * 2 for A3....). The math is performed modulo number of disks.
+>> +	       */
+>> +	      grub_divmod64 (high + stripen, nstripes, &stripen);
+> 
+> OK.
+> 
+>> +	      stripe_offset = low + chunk_stripe_length * high;
+> 
+> Hmmm... I am confused. What does it mean?
+> 
+> Daniel
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
+
 
 -- 
-Alexander Boettcher
-Genode Labs
-
-http://www.genode-labs.com - http://www.genode.org
-
-Genode Labs GmbH - Amtsgericht Dresden - HRB 28424 - Sitz Dresden
-Geschäftsführer: Dr.-Ing. Norman Feske, Christian Helmuth
-
---------------0EC80532E903770D23120E7C
-Content-Type: text/x-patch;
- name="0001-mbi-use-per-segment-a-separate-relocator-chunk.patch"
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename*0="0001-mbi-use-per-segment-a-separate-relocator-chunk.patch"
-
-From b63e9760de70f83e4d8dd2e06d766e2de0135ff9 Mon Sep 17 00:00:00 2001
-From: Alexander Boettcher <alexander.boettcher@genode-labs.com>
-Date: Tue, 12 Jun 2018 20:04:09 +0200
-Subject: [PATCH] mbi: use per segment a separate relocator chunk
-
-Instead of setting up a all comprising relocator chunk for all segments,
-use per segment a separate relocator chunk.
-
-Currently, if the ELF is non-relocatable, a single relocator chunk will
-comprise memory (between the segments) which gets overridden by the relst()
-invocation of the movers code in grub_relocator16/32/64_boot().
-
-The overridden memory may contain reserved ranges like VGA memory or ACPI
-tables, which may lead to crashes or at least to strange boot behaviour.
-
-Signed-off-by: Alexander Boettcher <alexander.boettcher@genode-labs.com>
----
- grub-core/loader/multiboot_elfxx.c | 63 ++++++++++++++++++++++++--------------
- 1 file changed, 40 insertions(+), 23 deletions(-)
-
-diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
-index 67daf59..ae36d9d 100644
---- a/grub-core/loader/multiboot_elfxx.c
-+++ b/grub-core/loader/multiboot_elfxx.c
-@@ -57,9 +57,9 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
-   char *phdr_base;
-   grub_err_t err;
-   grub_relocator_chunk_t ch;
--  grub_uint32_t load_offset, load_size;
-+  grub_uint32_t load_offset = 0, load_size;
-   int i;
--  void *source;
-+  void *source = NULL;
- 
-   if (ehdr->e_ident[EI_MAG0] != ELFMAG0
-       || ehdr->e_ident[EI_MAG1] != ELFMAG1
-@@ -97,10 +97,15 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
-     return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
- #endif
- 
--  load_size = highest_load - mld->link_base_addr;
--
-   if (mld->relocatable)
-     {
-+      load_size = highest_load - mld->link_base_addr;
-+
-+      grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, "
-+		    "load_size=0x%x, avoid_efi_boot_services=%d\n",
-+		    (long) mld->align, mld->preference, load_size,
-+		    mld->avoid_efi_boot_services);
-+
-       if (load_size > mld->max_addr || mld->min_addr > mld->max_addr - load_size)
- 	return grub_error (GRUB_ERR_BAD_OS, "invalid min/max address and/or load size");
- 
-@@ -108,27 +113,22 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 					      mld->min_addr, mld->max_addr - load_size,
- 					      load_size, mld->align ? mld->align : 1,
- 					      mld->preference, mld->avoid_efi_boot_services);
--    }
--  else
--    err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
--					   mld->link_base_addr, load_size);
- 
--  if (err)
--    {
--      grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
--      return err;
--    }
--
--  mld->load_base_addr = get_physical_target_address (ch);
--  source = get_virtual_current_address (ch);
-+      if (err)
-+        {
-+          grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
-+          return err;
-+        }
- 
--  grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, load_base_addr=0x%x, "
--		"load_size=0x%x, relocatable=%d\n", mld->link_base_addr,
--		mld->load_base_addr, load_size, mld->relocatable);
-+      mld->load_base_addr = get_physical_target_address (ch);
-+      source = get_virtual_current_address (ch);
-+    }
-+  else
-+    mld->load_base_addr = mld->link_base_addr;
- 
--  if (mld->relocatable)
--    grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, avoid_efi_boot_services=%d\n",
--		  (long) mld->align, mld->preference, mld->avoid_efi_boot_services);
-+  grub_dprintf ("multiboot_loader", "relocatable=%d, link_base_addr=0x%x, "
-+		"load_base_addr=0x%x\n", relocatable,
-+		mld->link_base_addr, mld->load_base_addr);
- 
-   /* Load every loadable segment in memory.  */
-   for (i = 0; i < ehdr->e_phnum; i++)
-@@ -139,7 +139,24 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
- 	  grub_dprintf ("multiboot_loader", "segment %d: paddr=0x%lx, memsz=0x%lx, vaddr=0x%lx\n",
- 			i, (long) phdr(i)->p_paddr, (long) phdr(i)->p_memsz, (long) phdr(i)->p_vaddr);
- 
--	  load_offset = phdr(i)->p_paddr - mld->link_base_addr;
-+	  if (mld->relocatable)
-+	    {
-+	      load_offset = phdr(i)->p_paddr - mld->link_base_addr;
-+	      grub_dprintf ("multiboot_loader", "segment %d: load_offset=0x%x\n", i, load_offset);
-+	    }
-+	  else
-+	    {
-+	      err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
-+	                                             phdr(i)->p_paddr, phdr(i)->p_memsz);
-+
-+	      if (err)
-+		{
-+		  grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
-+		  return err;
-+		}
-+
-+	      source = get_virtual_current_address (ch);
-+	    }
- 
- 	  if (phdr(i)->p_filesz != 0)
- 	    {
--- 
-2.7.4
-
-
---------------0EC80532E903770D23120E7C--
+gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
+Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
 
