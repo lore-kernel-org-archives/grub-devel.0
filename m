@@ -1,32 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fT73G-0002y1-1l
-	for mharc-grub-devel@gnu.org; Wed, 13 Jun 2018 10:47:10 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52193)
+	id 1fTQGQ-0005UE-Ql
+	for mharc-grub-devel@gnu.org; Thu, 14 Jun 2018 07:18:02 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44661)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fT73B-0002ua-TY
-	for grub-devel@gnu.org; Wed, 13 Jun 2018 10:47:08 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fTQGO-0005U2-8p
+	for grub-devel@gnu.org; Thu, 14 Jun 2018 07:18:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fT738-0004V5-Ho
-	for grub-devel@gnu.org; Wed, 13 Jun 2018 10:47:05 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:36385)
+	(envelope-from <dkiper@net-space.pl>) id 1fTQGL-00034K-3Y
+	for grub-devel@gnu.org; Thu, 14 Jun 2018 07:18:00 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:37776)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fT737-0004By-Jl
-	for grub-devel@gnu.org; Wed, 13 Jun 2018 10:47:02 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fTQGK-00034B-K7
+	for grub-devel@gnu.org; Thu, 14 Jun 2018 07:17:57 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1844563AbeFMObn (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 13 Jun 2018 16:31:43 +0200
-Date: Wed, 13 Jun 2018 16:31:43 +0200
+	id S1844141AbeFNLRx (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 14 Jun 2018 13:17:53 +0200
+Date: Thu, 14 Jun 2018 13:17:53 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: alexander.boettcher@genode-labs.com
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v3] mbi: use per segment a separate relocator chunk
-Message-ID: <20180613143143.GA31422@router-fw-old.local.net-space.pl>
-References: <6ea5706c-4003-c0d2-eab2-1d7da704182c@genode-labs.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Goffredo Baroncelli <kreijack@inwind.it>
+Subject: Re: [PATCH 1/9] btrfs: Add support for reading a filesystem with a
+	RAID 5 or RAID 6 profile.
+Message-ID: <20180614111753.GA6436@router-fw-old.local.net-space.pl>
+References: <20180603185348.1780-1-kreijack@inwind.it>
+	<20180603185348.1780-2-kreijack@inwind.it>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <6ea5706c-4003-c0d2-eab2-1d7da704182c@genode-labs.com>
+In-Reply-To: <20180603185348.1780-2-kreijack@inwind.it>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -42,117 +44,125 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Jun 2018 14:47:08 -0000
+X-List-Received-Date: Thu, 14 Jun 2018 11:18:01 -0000
 
-On Tue, Jun 12, 2018 at 08:19:35PM +0200, Alexander Boettcher wrote:
-> Instead of setting up a all comprising relocator chunk for all segments,
-> use per segment a separate relocator chunk.
->
-> If the ELF is non-relocatable, a single relocator chunk will comprise memory
-
-s/If/Currently, if/
-
-> (between the segments) which gets overridden by the relst() invocation of the
-> movers code in grub_relocator16/32/64_boot().
->
-
-Please drop this empty line and start next sentence immediately behind previous one.
-
-> The overridden memory may contain reserved ranges like VGA memory or ACPI
-> tables, which leads to strange boot behaviour.
-
-s/leads/may lead to crashes or at least/
-
-> Signed-off-by: Alexander Boettcher <alexander.boettcher@genode-labs.com>
+On Sun, Jun 03, 2018 at 08:53:40PM +0200, Goffredo Baroncelli wrote:
+> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
 > ---
->  grub-core/loader/multiboot_elfxx.c | 58 +++++++++++++++++++++++---------------
->  1 file changed, 36 insertions(+), 22 deletions(-)
+>  grub-core/fs/btrfs.c | 70 ++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 70 insertions(+)
 >
-> diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
-> index 67daf59..f493b0a 100644
-> --- a/grub-core/loader/multiboot_elfxx.c
-> +++ b/grub-core/loader/multiboot_elfxx.c
-> @@ -57,9 +57,9 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->    char *phdr_base;
->    grub_err_t err;
->    grub_relocator_chunk_t ch;
-> -  grub_uint32_t load_offset, load_size;
-> +  grub_uint32_t load_offset = 0, load_size;
->    int i;
-> -  void *source;
-> +  void *source = NULL;
->
->    if (ehdr->e_ident[EI_MAG0] != ELFMAG0
->        || ehdr->e_ident[EI_MAG1] != ELFMAG1
-> @@ -97,10 +97,13 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->      return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
->  #endif
->
-> -  load_size = highest_load - mld->link_base_addr;
-> -
->    if (mld->relocatable)
->      {
-> +      load_size = highest_load - mld->link_base_addr;
+> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+> index be195448d..4d418859b 100644
+> --- a/grub-core/fs/btrfs.c
+> +++ b/grub-core/fs/btrfs.c
+> @@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
+>  #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
+>  #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
+>  #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
+> +#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
+> +#define GRUB_BTRFS_CHUNK_TYPE_RAID6         0x100
+>    grub_uint8_t dummy2[0xc];
+>    grub_uint16_t nstripes;
+>    grub_uint16_t nsubstripes;
+> @@ -764,6 +766,74 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>  	      stripe_offset = low + chunk_stripe_length
+>  		* high;
+>  	      csize = chunk_stripe_length - low;
+> +	      break;
+> +	    }
+> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
+> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
+> +	    {
+> +	      grub_uint64_t nparities, stripe_nr, high, low;
 > +
-> +      grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, load_size=0x%x avoid_efi_boot_services=%d\n",
-> +		    (long) mld->align, mld->preference, load_size, mld->avoid_efi_boot_services);
+> +	      redundancy = 1;	/* no redundancy for now */
+> +
+> +	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
+> +		{
+> +		  grub_dprintf ("btrfs", "RAID5\n");
+> +		  nparities = 1;
+> +		}
+> +	      else
+> +		{
+> +		  grub_dprintf ("btrfs", "RAID6\n");
+> +		  nparities = 2;
+> +		}
+> +
+> +	      /*
+> +	       * Below is an example of a RAID 6 layout and the meaning of the
+> +	       * variables. The same applies to RAID 5. The only differences is
+> +	       * that there is only one parity disk instead of two.
+> +	       *
+> +	       * A RAID 6 layout consists of several stripes spread
+> +	       * on the disks, following a layout like the one below
+> +	       *
+> +	       *   Disk1  Disk2  Disk3  Ddisk4
 
-Too long line and lack of ",". I would like to see this:
+Numbering seems confusing to me. I think that it should be
+                   Disk0  Disk1  Disk2  Disk3
 
-         grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, "
-                       "load_size=0x%x, avoid_efi_boot_services=%d\n",
-                       (long) mld->align, mld->preference, load_size,
-                       mld->avoid_efi_boot_services);
+> +	       *
+> +	       *    A1     B1     P1     Q1
+> +	       *    Q2     A2     B2     P2
+> +	       *    P3     Q3     A3     B3
+> +	       *  [...]
+> +	       *
+> +	       *  Note that the placement of the parities depends on row index.
+> +	       *  In the code below:
+> +	       *  - stripe_nr is the stripe number not considering the parities
+> +	       *    (A1=0, B1=1, A2 = 2, B2 = 3, ...),
 
->        if (load_size > mld->max_addr || mld->min_addr > mld->max_addr - load_size)
->  	return grub_error (GRUB_ERR_BAD_OS, "invalid min/max address and/or load size");
->
-> @@ -108,27 +111,21 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
->  					      mld->min_addr, mld->max_addr - load_size,
->  					      load_size, mld->align ? mld->align : 1,
->  					      mld->preference, mld->avoid_efi_boot_services);
-> -    }
-> -  else
-> -    err = grub_relocator_alloc_chunk_addr (GRUB_MULTIBOOT (relocator), &ch,
-> -					   mld->link_base_addr, load_size);
->
-> -  if (err)
-> -    {
-> -      grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
-> -      return err;
-> -    }
-> +      if (err)
-> +        {
-> +          grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS image\n");
-> +          return err;
-> +        }
->
-> -  mld->load_base_addr = get_physical_target_address (ch);
-> -  source = get_virtual_current_address (ch);
-> +      mld->load_base_addr = get_physical_target_address (ch);
-> +      source = get_virtual_current_address (ch);
-> +    }
-> +  else
-> +    mld->load_base_addr = mld->link_base_addr;
->
->    grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, load_base_addr=0x%x, "
-> -		"load_size=0x%x, relocatable=%d\n", mld->link_base_addr,
-> -		mld->load_base_addr, load_size, mld->relocatable);
-> -
-> -  if (mld->relocatable)
-> -    grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, avoid_efi_boot_services=%d\n",
-> -		  (long) mld->align, mld->preference, mld->avoid_efi_boot_services);
-> +		"relocatable=%d\n", mld->link_base_addr, mld->load_base_addr, mld->relocatable);
+Please be consistent. A1 = 0, B1 = 1, A2 = 2, B2 = 3, ...
 
-I think that this would be much better:
-       grub_dprintf ("multiboot_loader", "relocatable=%d, link_base_addr=0x%x, "
-                     "load_base_addr=0x%x\n", mld->relocatable,
-		     mld->link_base_addr, mld->load_base_addr);
+> +	       *  - high is the row number (0 for A1...Q1, 1 for Q2..P2, ...),
 
-As I you can see mostly nitpicks. So, I think that after next
-iteration everything will be OK.
+Ditto. Please always use "..." not "..".
 
-Thank you for doing the work.
+> +	       *  - stripen is the column number (or disk number),
+
+AIUI starting from 0. Right? If yes then I think that
+drawing above requires disks/columns renumbering.
+
+> +	       *  - off is the logical address to read (from the beginning of
+> +	       *    the chunk space),
+
+s/chunk space/chunk/?
+
+> +	       *  - chunk_stripe_length is the size of a stripe (typically 64k),
+> +	       *  - nstripes is the number of disks,
+> +	       *  - low is the offset of the data inside a stripe,
+> +	       *  - stripe_offset is the offset from the beginning of the chunk
+> +	       *    disks physical address,
+
+I am not sure that I understand. Could clarify this?
+
+> +	       *  - csize is the "potential" data to read. It will be reduced to
+> +	       *    size if the latter is smaller.
+> +	       */
+> +	      stripe_nr = grub_divmod64 (off, chunk_stripe_length, &low);
+
+OK.
+
+> +	      /*
+> +	       * stripen is evaluated without considering
+> +	       * the parities (0 for A1, A2, A3... 1 for B1, B2...).
+> +	       */
+> +	      high = grub_divmod64 (stripe_nr, nstripes - nparities, &stripen);
+
+OK.
+
+> +	      /*
+> +	       * stripen now considers also the parities (0 for A1, 1 for A2,
+> +	       * 2 for A3....). The math is performed modulo number of disks.
+> +	       */
+> +	      grub_divmod64 (high + stripen, nstripes, &stripen);
+
+OK.
+
+> +	      stripe_offset = low + chunk_stripe_length * high;
+
+Hmmm... I am confused. What does it mean?
 
 Daniel
 
