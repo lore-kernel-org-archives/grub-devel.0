@@ -1,48 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fTnU9-0004oR-KZ
-	for mharc-grub-devel@gnu.org; Fri, 15 Jun 2018 08:05:45 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56124)
+	id 1fTnW9-0005gZ-26
+	for mharc-grub-devel@gnu.org; Fri, 15 Jun 2018 08:07:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56526)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fTnU4-0004nu-DY
-	for grub-devel@gnu.org; Fri, 15 Jun 2018 08:05:43 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fTnW6-0005d9-9s
+	for grub-devel@gnu.org; Fri, 15 Jun 2018 08:07:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fTnU1-00050b-4T
-	for grub-devel@gnu.org; Fri, 15 Jun 2018 08:05:40 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:36904)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1fTnU0-0004zy-SW
-	for grub-devel@gnu.org; Fri, 15 Jun 2018 08:05:37 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1fTnTx-0004mb-Km>; Fri, 15 Jun 2018 14:05:33 +0200
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1fTnTx-001Eyy-Dl>; Fri, 15 Jun 2018 14:05:33 +0200
-Subject: Re: [PATCH v2] ieee1275: obdisk driver
-To: Daniel Kiper <daniel.kiper@oracle.com>,
-	Eric Snowberg <eric.snowberg@oracle.com>
+	(envelope-from <dkiper@net-space.pl>) id 1fTnW2-0005sx-TJ
+	for grub-devel@gnu.org; Fri, 15 Jun 2018 08:07:46 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:39972)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fTnW2-0005rt-Fx
+	for grub-devel@gnu.org; Fri, 15 Jun 2018 08:07:42 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1845083AbeFOMHh (ORCPT <rfc822;grub-devel@gnu.org>);
+	Fri, 15 Jun 2018 14:07:37 +0200
+Date: Fri, 15 Jun 2018 14:07:37 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: jame88fane@gmx.de
 Cc: grub-devel@gnu.org
-References: <1527724522-32305-1-git-send-email-eric.snowberg@oracle.com>
-	<20180615120218.GO20016@olila.local.net-space.pl>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <1cec6d2c-38cf-7e8f-5e72-fe5e74b2a061@physik.fu-berlin.de>
-Date: Fri, 15 Jun 2018 14:05:32 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.8.0
-MIME-Version: 1.0
-In-Reply-To: <20180615120218.GO20016@olila.local.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
+Subject: Re: Grub2 EFI: compatibility with wimboot
+Message-ID: <20180615120737.GA17811@router-fw-old.local.net-space.pl>
+References: <001001d3fcfa$a3abb880$eb032980$@gmx.de>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <001001d3fcfa$a3abb880$eb032980$@gmx.de>
+User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 130.133.4.66
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -54,26 +42,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Jun 2018 12:05:43 -0000
+X-List-Received-Date: Fri, 15 Jun 2018 12:07:47 -0000
 
-On 06/15/2018 02:02 PM, Daniel Kiper wrote:
->> +static int disks_enumerated = 0;
->> +static struct disk_dev *disk_devs = NULL;
->> +static struct parent_dev *parent_devs = NULL;
-> 
-> I would drop all these 0/NULL initializations.
-> Compiler will do work for you. I asked about
-> that in earlier comments.
+Hi,
 
-Not sure about that though. I seem to remember that newer gcc versions
-were quite nitpicky about that when building with -Werror and I had
-to add a NULL initialization to get it to build.
+On Tue, Jun 05, 2018 at 08:25:53PM +0200, jame88fane@gmx.de wrote:
+> Hello,
+>
+> I wanted to ask if it would be possible to make the compatibility with
+> wimboot in Grub2 EFI? currently only legacy works.
+>
+> http://ipxe.org/wimboot
+>
+> that would be really nice.
 
-Adrian
+We are happy to help but first of all we need more info
+about your legacy BIOS and UEFI usage. Could you send us
+your config files, error messages, etc.?
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Daniel
 
