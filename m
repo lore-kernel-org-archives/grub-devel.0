@@ -1,63 +1,116 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fVKcA-0001Do-Gl
-	for mharc-grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48505)
+	id 1fVLGy-0002pf-5U
+	for mharc-grub-devel@gnu.org; Tue, 19 Jun 2018 14:22:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40310)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fVKc6-0001A7-VN
-	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:20 -0400
+	(envelope-from <kreijack@gmail.com>) id 1fVLGv-0002nI-Bt
+	for grub-devel@gnu.org; Tue, 19 Jun 2018 14:22:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fVKc5-0007de-CZ
-	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:18 -0400
-Received: from mail-wm0-x242.google.com ([2a00:1450:400c:c09::242]:54903)
+	(envelope-from <kreijack@gmail.com>) id 1fVLGq-0003MJ-Dp
+	for grub-devel@gnu.org; Tue, 19 Jun 2018 14:22:29 -0400
+Received: from mail-wr0-x241.google.com ([2a00:1450:400c:c0c::241]:38337)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fVKc4-0007dE-Vc
-	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:17 -0400
-Received: by mail-wm0-x242.google.com with SMTP id o13-v6so1698378wmf.4
-	for <grub-devel@gnu.org>; Tue, 19 Jun 2018 10:40:16 -0700 (PDT)
+	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fVLGq-0003Lb-17
+	for grub-devel@gnu.org; Tue, 19 Jun 2018 14:22:24 -0400
+Received: by mail-wr0-x241.google.com with SMTP id e18-v6so626889wrs.5
+	for <grub-devel@gnu.org>; Tue, 19 Jun 2018 11:22:23 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=MEytLLT4MMWRaxM2WLEexISIW2r5fwDBEbkZRBlk0Do=;
-	b=dQzO77z0rlqaJ3DXRpDoWX98gEKqauZX2hs+XoyQMC6vJbz4bVaYSJ51PJEtpzgK7H
-	p8b2NKOFu8waG/EK0/zVQZ956MBI6griWxjg1XT46RT//raEWn+4RcylixD2kOqL4u0n
-	DgY0itTrNB/CL6Ja28Xm/4F4mnjl6LrgUlh6LtY9h3EwpKHO4VaS7ZpnNKRA08jdLZ/R
-	yIm5+E6f1yjMntdTizGFf67yaKJP4ZEX12VnIFW84XK279EPGNJFF5qGp17eIzvnCSxW
-	AQwoRjSjBWWczVWBijyXZP0aftROt+X2VR+ix1QJVZHoHWcyMnnt85s5NidHe9zWAjk1
-	//ZA==
+	h=from:subject:to:cc:references:reply-to:openpgp:autocrypt:message-id
+	:date:user-agent:mime-version:in-reply-to:content-language
+	:content-transfer-encoding;
+	bh=/HGqFFUPIMOEqi6dntw8Yu6XYNvQe6qTONqx7WluvuY=;
+	b=HMKIu0BXbHNoibesU+8knDqV6ec6yDfriA68qEnyuUCueuK7rct4tiV+2B9jeW4BFD
+	gfU/UkpFnADlIAvDZV+31HgqXkImYJtHAc5vvAWJPGjhobEf46D5zYHRPVJe66XDkyN6
+	0CLx8yQCV+mP5NavahbPpL9gYk0hXTUD//HKtBIgbpeRa/6PbCybQqtbcZIkQfIvO7lP
+	BdDlZPDy/r54Np5qv023hcXjriZ0zJhaFjMVHKs5PAufq8DT4DNXaFP08RmD12d6Hhwj
+	FchpSz1oQlsRjSDZEY/O095RCMhVPX6+n/brIyHG+HeT9daPKWceZlHKfVdh2ARoPrfF
+	uMbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=MEytLLT4MMWRaxM2WLEexISIW2r5fwDBEbkZRBlk0Do=;
-	b=s+efN/CVLgrXZ6TllG+xcFxAqJqIkJicDpJsBOS727nn5yn6ajfjLGbe2g2KnC2NdM
-	0QlDiFACz+pN4DfKFGd3lELuM/iz/uUnakWlLje6fxaciBUcOk9a8F8/oqRw6GmztxUw
-	4bQa3oHDrj6KrOOG68Ax3k9nc9nusT3vhGJJAXU3YzOL6exbcrfNPwjKHIYKQKc7q7LL
-	LiPNzpk7ssmM+miMhGv2am69snzsdmsrAuJVEEf4a2FS/gJqa9Zsxek1GkSnkdU+lpbi
-	XyIolMg6n+9L+8a5fp2uF9NpoenMm+TZI1tL1afENRnodpZdX2ygYTiR2eC70k9PdRpz
-	bv6g==
-X-Gm-Message-State: APt69E0whPojubXdZFw4HefU5OrXXgsHi6DvoQ3ujokGHBSJGtqaiuJF
-	VSzUiTaQ/INpnpbtNZIBM5FZnw==
-X-Google-Smtp-Source: ADUXVKKNkPC95FBaKzai8HEBZyOBSvw0HyQvA3d7M6kFlH1kgi7GODZ3tnnZo6FMMJmp+QucM0io3A==
-X-Received: by 2002:a1c:852:: with SMTP id
-	79-v6mr12349096wmi.115.1529430015691; 
-	Tue, 19 Jun 2018 10:40:15 -0700 (PDT)
+	h=x-gm-message-state:from:subject:to:cc:references:reply-to:openpgp
+	:autocrypt:message-id:date:user-agent:mime-version:in-reply-to
+	:content-language:content-transfer-encoding;
+	bh=/HGqFFUPIMOEqi6dntw8Yu6XYNvQe6qTONqx7WluvuY=;
+	b=fyIyapGDlBpOa0e3ZLavX4Jes/364a65GFhcd5VZJLmXBBf9q8KNBdscPTB8krLXPk
+	RC7YfbIq4hCTvCjksV4EfD9kOAK0qP+KPp6KIQkJWNef0AM5bULHBTrrRCEJ2pSf7dxq
+	SHlTGJSa6vfcQ8bAunBBVDmWRubdRv0hUqcIIq942pcoCyz9Fw5LTb+CBVS8xmpG53gD
+	9K92mDB5UKeV5asDpdvGmj6EBzvnSiUBJ4jv+NlKMwileA9ZBM3Aj9sx7SAnbhV9BcCE
+	jM8EF9ZS4va/6KAzzvOQ2tvMawP5h0BYH7Nr4zbAnCP3H3v+hah0S4EYex4fqyDbkjvN
+	N2Cw==
+X-Gm-Message-State: APt69E1sBO07yfOwYerHr8pFCalFcdTvLVbJ3N/FpH6hGE+wAk2eNyFS
+	8nX17mqriHaHHbo3LoDEkXM=
+X-Google-Smtp-Source: ADUXVKKEJ7YkQ6gNYq5eZBlKsmGnAJhjcUovXTsZTppZR/iC6IhswN6gozR7FAiLCtg97FYc5l4dhA==
+X-Received: by 2002:adf:b310:: with SMTP id
+	j16-v6mr14530413wrd.207.1529432542895; 
+	Tue, 19 Jun 2018 11:22:22 -0700 (PDT)
 Received: from venice.bhome (84-223-210-152.adsl-wholesale.clienti.tiscali.it.
-	[84.223.210.152]) by smtp.gmail.com with ESMTPSA id
-	i4-v6sm291776wrq.28.2018.06.19.10.40.14
+	[84.223.210.152]) by smtp.googlemail.com with ESMTPSA id
+	r9-v6sm421500wrs.63.2018.06.19.11.22.21
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 19 Jun 2018 10:40:15 -0700 (PDT)
+	Tue, 19 Jun 2018 11:22:22 -0700 (PDT)
 From: Goffredo Baroncelli <kreijack@gmail.com>
-X-Google-Original-From: Goffredo Baroncelli <kreijack@inwind.it>
+Subject: [PATCH 4/9] btrfs: Avoid a rescan for a device which was already not
+	found.
 To: grub-devel@gnu.org
-Cc: Goffredo Baroncelli <kreijack@inwind.it>
-Subject: [PATCH 8/9] btrfs: Make more generic the code for RAID 6 rebuilding
-Date: Tue, 19 Jun 2018 19:39:55 +0200
-Message-Id: <20180619173956.7356-9-kreijack@inwind.it>
-X-Mailer: git-send-email 2.18.0.rc2
-In-Reply-To: <20180619173956.7356-1-kreijack@inwind.it>
+Cc: Daniel Kiper <dkiper@net-space.pl>
 References: <20180619173956.7356-1-kreijack@inwind.it>
+Reply-To: kreijack@inwind.it
+Openpgp: preference=signencrypt
+Autocrypt: addr=kreijack@gmail.com; prefer-encrypt=mutual; keydata=
+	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
+Message-ID: <72ce5fd6-c2ec-d5fb-f59d-5523e3805913@gmail.com>
+Date: Tue, 19 Jun 2018 20:22:19 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.8.0
+MIME-Version: 1.0
+In-Reply-To: <20180619173956.7356-1-kreijack@inwind.it>
+Content-Type: text/plain; charset=windows-1252
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c09::242
+X-Received-From: 2a00:1450:400c:c0c::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,170 +122,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jun 2018 17:40:20 -0000
+X-List-Received-Date: Tue, 19 Jun 2018 18:22:30 -0000
 
-The original code which handles the recovery of a RAID 6 disks array
-assumes that all reads are multiple of 1 << GRUB_DISK_SECTOR_BITS and it
-assumes that all the I/O is done via the struct grub_diskfilter_segment.
-This is not true for the btrfs code. In order to reuse the native
-grub_raid6_recover() code, it is modified to not call
-grub_diskfilter_read_node() directly, but to call an handler passed
-as an argument.
+Forward because this patch still doesn't reach the mailing list
+--------------------------------------
 
-Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+If a device is not found, record this failure by storing NULL in
+data->devices_attached[]. This way we avoid unnecessary devices rescan,
+and speedup the reads in case of a degraded array.
+
+Signed-off-by: Goffredo Baroncelli <kreikack@inwind.it>
 ---
- grub-core/disk/raid6_recover.c | 52 ++++++++++++++++++++++------------
- include/grub/diskfilter.h      |  9 ++++++
- 2 files changed, 43 insertions(+), 18 deletions(-)
+ grub-core/fs/btrfs.c | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-diff --git a/grub-core/disk/raid6_recover.c b/grub-core/disk/raid6_recover.c
-index aa674f6ca..0cf691ddf 100644
---- a/grub-core/disk/raid6_recover.c
-+++ b/grub-core/disk/raid6_recover.c
-@@ -74,14 +74,26 @@ mod_255 (unsigned x)
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+index 8d07e2d72..70bcb0fdc 100644
+--- a/grub-core/fs/btrfs.c
++++ b/grub-core/fs/btrfs.c
+@@ -588,7 +588,7 @@ find_device_iter (const char *name, void *data)
  }
  
- static grub_err_t
--grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
--                    char *buf, grub_disk_addr_t sector, grub_size_t size)
-+raid6_recover_read_node (void *data, int disknr,
-+				    grub_uint64_t sector,
-+				    void *buf, grub_size_t size)
-+{
-+    struct grub_diskfilter_segment *array = data;
-+
-+    return grub_diskfilter_read_node (&array->nodes[disknr],
-+				      (grub_disk_addr_t)sector,
-+				      size >> GRUB_DISK_SECTOR_BITS, buf);
-+}
-+
-+grub_err_t
-+grub_raid6_recover_gen (void *data, grub_uint64_t nstripes, int disknr, int p,
-+			    char *buf, grub_uint64_t sector, grub_size_t size,
-+			    int layout, raid_recover_read_t read_func)
+ static grub_device_t
+-find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
++find_device (struct grub_btrfs_data *data, grub_uint64_t id)
  {
-   int i, q, pos;
-   int bad1 = -1, bad2 = -1;
-   char *pbuf = 0, *qbuf = 0;
- 
--  size <<= GRUB_DISK_SECTOR_BITS;
-   pbuf = grub_zalloc (size);
-   if (!pbuf)
-     goto quit;
-@@ -91,17 +103,17 @@ grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
-     goto quit;
- 
-   q = p + 1;
--  if (q == (int) array->node_count)
-+  if (q == (int) nstripes)
-     q = 0;
- 
-   pos = q + 1;
--  if (pos == (int) array->node_count)
-+  if (pos == (int) nstripes)
-     pos = 0;
- 
--  for (i = 0; i < (int) array->node_count - 2; i++)
-+  for (i = 0; i < (int) nstripes - 2; i++)
+   struct find_device_ctx ctx = {
+     .data = data,
+@@ -600,12 +600,9 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
+   for (i = 0; i < data->n_devices_attached; i++)
+     if (id == data->devices_attached[i].id)
+       return data->devices_attached[i].dev;
+-  if (do_rescan)
+-    grub_device_iterate (find_device_iter, &ctx);
+-  if (!ctx.dev_found)
+-    {
+-      return NULL;
+-    }
++
++  grub_device_iterate (find_device_iter, &ctx);
++
+   data->n_devices_attached++;
+   if (data->n_devices_attached > data->n_devices_allocated)
      {
-       int c;
--      if (array->layout & GRUB_RAID_LAYOUT_MUL_FROM_POS)
-+      if (layout & GRUB_RAID_LAYOUT_MUL_FROM_POS)
- 	c = pos;
-       else
- 	c = i;
-@@ -109,8 +121,7 @@ grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
-         bad1 = c;
-       else
-         {
--          if (! grub_diskfilter_read_node (&array->nodes[pos], sector,
--					   size >> GRUB_DISK_SECTOR_BITS, buf))
-+	  if (!read_func(data, pos, sector, buf, size))
-             {
-               grub_crypto_xor (pbuf, pbuf, buf, size);
-               grub_raid_block_mulx (c, buf, size);
-@@ -128,7 +139,7 @@ grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
-         }
+@@ -617,7 +614,8 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
+ 			* sizeof (data->devices_attached[0]));
+       if (!data->devices_attached)
+ 	{
+-	  grub_device_close (ctx.dev_found);
++	  if (ctx.dev_found)
++	    grub_device_close (ctx.dev_found);
+ 	  data->devices_attached = tmp;
+ 	  return NULL;
+ 	}
+@@ -896,7 +894,7 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 			      " for laddr 0x%" PRIxGRUB_UINT64_T "\n", paddr,
+ 			      addr);
  
-       pos++;
--      if (pos == (int) array->node_count)
-+      if (pos == (int) nstripes)
-         pos = 0;
-     }
- 
-@@ -139,16 +150,14 @@ grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
-   if (bad2 < 0)
-     {
-       /* One bad device */
--      if ((! grub_diskfilter_read_node (&array->nodes[p], sector,
--					size >> GRUB_DISK_SECTOR_BITS, buf)))
-+      if (!read_func(data, p, sector, buf, size))
-         {
-           grub_crypto_xor (buf, buf, pbuf, size);
-           goto quit;
-         }
- 
-       grub_errno = GRUB_ERR_NONE;
--      if (grub_diskfilter_read_node (&array->nodes[q], sector,
--				     size >> GRUB_DISK_SECTOR_BITS, buf))
-+      if (read_func(data, q, sector, buf, size))
-         goto quit;
- 
-       grub_crypto_xor (buf, buf, qbuf, size);
-@@ -160,14 +169,12 @@ grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
-       /* Two bad devices */
-       unsigned c;
- 
--      if (grub_diskfilter_read_node (&array->nodes[p], sector,
--				     size >> GRUB_DISK_SECTOR_BITS, buf))
-+      if (read_func(data, p, sector, buf, size))
-         goto quit;
- 
-       grub_crypto_xor (pbuf, pbuf, buf, size);
- 
--      if (grub_diskfilter_read_node (&array->nodes[q], sector,
--				     size >> GRUB_DISK_SECTOR_BITS, buf))
-+      if (read_func(data, q, sector, buf, size))
-         goto quit;
- 
-       grub_crypto_xor (qbuf, qbuf, buf, size);
-@@ -190,6 +197,15 @@ quit:
-   return grub_errno;
- }
- 
-+static grub_err_t
-+grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
-+                    char *buf, grub_disk_addr_t sector, grub_size_t size)
-+{
-+  return grub_raid6_recover_gen (array, array->node_count, disknr, p, buf,
-+				     sector, size << GRUB_DISK_SECTOR_BITS,
-+				     array->layout, raid6_recover_read_node);
-+}
-+
- GRUB_MOD_INIT(raid6rec)
- {
-   grub_raid6_init_table ();
-diff --git a/include/grub/diskfilter.h b/include/grub/diskfilter.h
-index d89273c1b..8deb1a8c3 100644
---- a/include/grub/diskfilter.h
-+++ b/include/grub/diskfilter.h
-@@ -189,6 +189,15 @@ typedef grub_err_t (*grub_raid6_recover_func_t) (struct grub_diskfilter_segment
- extern grub_raid5_recover_func_t grub_raid5_recover_func;
- extern grub_raid6_recover_func_t grub_raid6_recover_func;
- 
-+typedef grub_err_t (* raid_recover_read_t)(void *data, int disk_nr,
-+					   grub_uint64_t addr, void *dest,
-+					   grub_size_t size);
-+
-+extern grub_err_t
-+grub_raid6_recover_gen (void *data, grub_uint64_t nstripes, int disknr, int p,
-+			    char *buf, grub_uint64_t sector, grub_size_t size,
-+			    int layout, raid_recover_read_t read_func);
-+
- grub_err_t grub_diskfilter_vg_register (struct grub_diskfilter_vg *vg);
- 
- grub_err_t
+-		dev = find_device (data, stripe->device_id, j);
++		dev = find_device (data, stripe->device_id);
+ 		if (!dev)
+ 		  {
+ 		    grub_dprintf ("btrfs",
+@@ -973,7 +971,8 @@ grub_btrfs_unmount (struct grub_btrfs_data *data)
+   unsigned i;
+   /* The device 0 is closed one layer upper.  */
+   for (i = 1; i < data->n_devices_attached; i++)
+-    grub_device_close (data->devices_attached[i].dev);
++    if (data->devices_attached[i].dev)
++        grub_device_close (data->devices_attached[i].dev);
+   grub_free (data->devices_attached);
+   grub_free (data->extent);
+   grub_free (data);
 -- 
 2.18.0.rc2
+
 
 
