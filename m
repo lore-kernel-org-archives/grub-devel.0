@@ -1,100 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fVKT6-000381-Qa
-	for mharc-grub-devel@gnu.org; Tue, 19 Jun 2018 13:31:00 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44838)
+	id 1fVKbz-00010U-HF
+	for mharc-grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:11 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48358)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@inwind.it>) id 1fVKT5-00037H-Df
-	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:31:00 -0400
+	(envelope-from <kreijack@gmail.com>) id 1fVKbx-0000xB-It
+	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@inwind.it>) id 1fVKT1-0002v5-Cx
-	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:30:59 -0400
-Received: from smtp-18-i6.italiaonline.it ([213.209.14.18]:34838
-	helo=libero.it)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <kreijack@inwind.it>) id 1fVKT1-0002td-0X
-	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:30:55 -0400
-Received: from venice.bhome ([84.223.210.152]) by smtp-18.iol.local with SMTP
-	id VKSyflJ4QZymYVKSyf7Tih; Tue, 19 Jun 2018 19:30:53 +0200
-x-libjamoibt: 1601
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=inwind.it; s=s2014;
-	t=1529429453; bh=R7ZmjU2Eaqn/oXGvXUnPj0z2vVqnWHJq7bR1CgLZF64=;
-	h=Reply-To:Subject:To:References:From:Date:In-Reply-To;
-	b=B7iP6vuZBDMKdrflqUsBT7xwcEj0P7GzgVy/AtgIm+eZCq1B5XdEROzc7LZzVpdjm
-	dXOBIV9AOjqfNZejB4hP2Ps6mO2SF5X7NIhl9v5DzqoiNJ9No+ObAOs/4/b0aah5Fg
-	3/bML18Hu4xsZiX/n9jqRebbcY441YjVlCAdsNhrQMLJ52kqD81PxaskS6D6annN6s
-	qHl6Aa+cg4Fd0MGRXm0W9ljPs3mhZGcSNwbH/5b/GQqI2Ab/fOH7fRv8ICj9r1lK8t
-	NQg1OftAFlYW0K/7Qsf1gljQwe6zFZUXu6vYCbJmwmyo6/S7M2w8qzCKQlM6zMbE/z
-	TGjUC6znMwzeA==
-X-CNFS-Analysis: v=2.2 cv=Y82IilWN c=1 sm=1 tr=0
-	a=p1t8FCKInPb0sxTYc854Ig==:117 a=p1t8FCKInPb0sxTYc854Ig==:17
-	a=IkcTkHD0fZMA:10 a=-pcKOjY2c1cuC-_gSU0A:9 a=0F0Oxdngq25R1dq4:21
-	a=tm7a4XPha_waXyEO:21 a=QEXdDO2ut3YA:10
-Reply-To: kreijack@inwind.it
-Subject: Re: [PATCH 1/9] btrfs: Add support for reading a filesystem with a
-	RAID 5 or RAID 6 profile.
+	(envelope-from <kreijack@gmail.com>) id 1fVKbu-0007Uh-BX
+	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:09 -0400
+Received: from mail-wm0-x242.google.com ([2a00:1450:400c:c09::242]:52722)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fVKbu-0007UF-40
+	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:06 -0400
+Received: by mail-wm0-x242.google.com with SMTP id p126-v6so1738421wmb.2
+	for <grub-devel@gnu.org>; Tue, 19 Jun 2018 10:40:05 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=from:to:subject:date:message-id;
+	bh=XP/ej8DvWnwPNuPkEbb7/XuokZNmNZuKrKe5jAQ5Yp0=;
+	b=gu3qi+3R+TCD/hOfmkHC8z7COCSiHOaOTkytq2CaLij8UIxOdF54KZakoqOxbyJJvl
+	sXuBCq+szJWBlrKZB9FceY98ja8MOXwevLQuo1pWf9avu/V+UgfFTZlIfgv5g3KF9G6i
+	uEnJryC0ABua3GV+9s/JEdHxIvv4VhIP15n/XJE2nX00lqvU4pdgoMpM5NXKlFGRqsU1
+	9jwkSL3KGlQO9qjX6XQzt6PuNQz/eOriuQ75e7eDaqENAETAls1qUsZDzNz2tJ/EmcLF
+	j1HvrJfcdhml0whI1g9wbCjfDTkw85Lai5fLdOps/585GZmsZ4LMaQEMRcXrHc4oY8ax
+	ofmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:from:to:subject:date:message-id;
+	bh=XP/ej8DvWnwPNuPkEbb7/XuokZNmNZuKrKe5jAQ5Yp0=;
+	b=i2V21HpAO4Na2q5dW2KSnZIifxYScOQr9pANa5O0oL+vMm80d0jhsqzxF+KDGbDmh5
+	bFctUYGMbBvOIps7z8GduPkduhyO7oGWZKPiJpSmXfSbRIa4cEdLMGdCU/uytqCdG93x
+	XNrDUO/Otnf4WMDYQvtJyaYC8jG/mSCbT+E5y6nIQUf9kdrxrdvZcbgHhHEt1dp0M8EX
+	ryf0WeEcZqD5OfqFPE5BTQtFW8THVuhAOnnxa7RdhvzJRwOY3LKRHUmJNYRIveB4w97q
+	ranS/jIPDtJpZmxBCmMI9EqzfuyE6qGRnjqxiC3PN1uK+Y7MvugZvEiSI/mlxGJiEuw9
+	Fv1g==
+X-Gm-Message-State: APt69E10HCRADSx217GAzwSx/N3ui2dm0loa9D6P0SlwvsFMRAaG0YFz
+	TQFjz63h9vgt+Tn3Yt/vKtQVxg==
+X-Google-Smtp-Source: ADUXVKJyUYY+T6XCQpY6qnzKYBrjnLFMpdk1YNt6S7GQM7MvLZNE7/MyRNZd8ZoyLaI7pEsGEokkyw==
+X-Received: by 2002:a1c:688:: with SMTP id
+	130-v6mr13291398wmg.82.1529430004550; 
+	Tue, 19 Jun 2018 10:40:04 -0700 (PDT)
+Received: from venice.bhome (84-223-210-152.adsl-wholesale.clienti.tiscali.it.
+	[84.223.210.152]) by smtp.gmail.com with ESMTPSA id
+	i4-v6sm291776wrq.28.2018.06.19.10.40.03 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 19 Jun 2018 10:40:03 -0700 (PDT)
+From: Goffredo Baroncelli <kreijack@gmail.com>
+X-Google-Original-From: Goffredo Baroncelli <kreijack@inwind.it>
 To: grub-devel@gnu.org
-References: <20180603185348.1780-1-kreijack@inwind.it>
-	<20180603185348.1780-2-kreijack@inwind.it>
-	<20180614111753.GA6436@router-fw-old.local.net-space.pl>
-	<680f897a-c0d1-f61e-65a3-78e1483e15a8@gmail.com>
-From: Goffredo Baroncelli <kreijack@inwind.it>
-Openpgp: preference=signencrypt
-Autocrypt: addr=kreijack@inwind.it; prefer-encrypt=mutual; keydata=
-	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
-Message-ID: <5bd3feee-5969-3c4e-5d00-220c9a4cd790@inwind.it>
-Date: Tue, 19 Jun 2018 19:30:52 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.8.0
-MIME-Version: 1.0
-In-Reply-To: <680f897a-c0d1-f61e-65a3-78e1483e15a8@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-CMAE-Envelope: MS4wfK3ER9EXZ0XA9oQBqyAzsMX5QaeGdmI1yKZ9chngMZwGiOfnVhm/lljYx++R8mjuRxbY9pew3/s8cJxlQwnnQTwYQCi8pNepfqz2PRrCLh7lFUSt5jIg
-	6dhxihLkzHqt5qYQCn+CLPpA4DamTAF/gTqBJwd9CW3/2tlUXOGT54M3
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 213.209.14.18
+Subject: [PATCH V6] Add support for BTRFS raid5/6 to GRUB
+Date: Tue, 19 Jun 2018 19:39:47 +0200
+Message-Id: <20180619173956.7356-1-kreijack@inwind.it>
+X-Mailer: git-send-email 2.18.0.rc2
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c09::242
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -106,26 +65,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Jun 2018 17:31:00 -0000
+X-List-Received-Date: Tue, 19 Jun 2018 17:40:10 -0000
 
-On 06/14/2018 08:55 PM, Goffredo Baroncelli wrote:
->>> +	       *  - stripe_offset is the offset from the beginning of the chunk
->>> +	       *    disks physical address,
->> I am not sure that I understand. Could clarify this?
-> - stripe_offset is the offset (in bytes) from the beginning of the chunk portion 
->   stored on disk.
-> 
-> You can think "stripe_offset" as the "row" in the drawing, but measured in bytes.
-> 
 
-After some thoughts, I will update this description as:
 
--              *  - stripe_offset is the offset from the beginning of the chunk
--              *    disks physical address,
-+              *  - stripe_offset is the disk offset from the beginning
-+              *    of the disk chunk mapping start,
+Hi All,
 
--- 
-gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
-Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
+the aim of this patches set is to provide support for a BTRFS raid5/6
+filesystem in GRUB.
+
+The first patch, implements the basic support for raid5/6. I.e this works when
+all the disks are present.
+
+The next 5 patches, are preparatory ones.
+
+The 7th patch implements the raid5 recovery for btrfs (i.e. handling the
+disappearing of 1 disk).
+The 8th patch makes the code for handling the raid6 recovery more generic.
+The last one implements the raid6 recovery for btrfs (i.e. handling the
+disappearing up to two disks).
+
+I tested the code in grub-emu, and it works both with all the disks,
+and with some disks missing. I checked the crc32 calculated from grub and
+from linux and these matched. Finally I checked if the support for md raid6
+still works properly, and it does (with all drives and with up to 2 drives
+missing)
+
+Comments are welcome.
+
+Changelog
+v1: initial support for btrfs raid5/6. No recovery allowed
+v2: full support for btrfs raid5/6. Recovery allowed
+v3: some minor cleanup suggested by Daniel Kiper; reusing the
+    original raid6 recovery code of grub
+v4: Several spell fix; better description of the RAID layout
+    in btrfs, and the variables which describes the stripe
+    positioning; split the patch #5 in two (#5 and #6)
+v5: Several spell fix; improved code comment in patch #1, small
+    clean up in the code
+v6: Small cleanup; improved the wording in the RAID6 layout
+    description; in the function raid6_recover_read_buffer() avoid
+    a unnecessary memcpy in case of invalid data;
+
 
