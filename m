@@ -1,64 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fVKcA-0001DQ-7K
+	id 1fVKcA-0001Do-Gl
 	for mharc-grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48502)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48505)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fVKc6-0001A3-UT
+	(envelope-from <kreijack@gmail.com>) id 1fVKc6-0001A7-VN
 	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@gmail.com>) id 1fVKc4-0007d4-0t
+	(envelope-from <kreijack@gmail.com>) id 1fVKc5-0007de-CZ
 	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:18 -0400
-Received: from mail-wr0-x244.google.com ([2a00:1450:400c:c0c::244]:41663)
+Received: from mail-wm0-x242.google.com ([2a00:1450:400c:c09::242]:54903)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fVKc3-0007cd-IE
-	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:15 -0400
-Received: by mail-wr0-x244.google.com with SMTP id h10-v6so495755wrq.8
-	for <grub-devel@gnu.org>; Tue, 19 Jun 2018 10:40:15 -0700 (PDT)
+	(Exim 4.71) (envelope-from <kreijack@gmail.com>) id 1fVKc4-0007dE-Vc
+	for grub-devel@gnu.org; Tue, 19 Jun 2018 13:40:17 -0400
+Received: by mail-wm0-x242.google.com with SMTP id o13-v6so1698378wmf.4
+	for <grub-devel@gnu.org>; Tue, 19 Jun 2018 10:40:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=83KmDsldXI20iZRta7vE8h+Uar6VCSd77Svu6adrssE=;
-	b=HRe4QfZszZxIsRt3QidT/oBRqn7ZlMa5gPsTJqF/JwVeGN2bGFIUZMoekfdl90b7IH
-	dA3rOKuvk3R7XBGDdD3NIMnVHFkXyRnzobu/Z2ppF3TkXNtNRnKjt/e5S5HS9CwFuMQk
-	BI7qblK5fejovN1zSjS8sBC8VDAPAEpiBGHTeavdReBdG78xUzAv2VD6cT3WrjMkl61A
-	/mnvA22uEm2HuJb17YVb6GUPVZO4R4hnfc4y522FWk/oK+TcQKC7EFV+lm/4xrSWNsC8
-	iB+sDx13wLrGeJBerMMvdabP9+Dadm8OWNmX52XzmjFIyqN6jd7r85RAuX1SkMN3/sMl
-	eVig==
+	bh=MEytLLT4MMWRaxM2WLEexISIW2r5fwDBEbkZRBlk0Do=;
+	b=dQzO77z0rlqaJ3DXRpDoWX98gEKqauZX2hs+XoyQMC6vJbz4bVaYSJ51PJEtpzgK7H
+	p8b2NKOFu8waG/EK0/zVQZ956MBI6griWxjg1XT46RT//raEWn+4RcylixD2kOqL4u0n
+	DgY0itTrNB/CL6Ja28Xm/4F4mnjl6LrgUlh6LtY9h3EwpKHO4VaS7ZpnNKRA08jdLZ/R
+	yIm5+E6f1yjMntdTizGFf67yaKJP4ZEX12VnIFW84XK279EPGNJFF5qGp17eIzvnCSxW
+	AQwoRjSjBWWczVWBijyXZP0aftROt+X2VR+ix1QJVZHoHWcyMnnt85s5NidHe9zWAjk1
+	//ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
 	:references;
-	bh=83KmDsldXI20iZRta7vE8h+Uar6VCSd77Svu6adrssE=;
-	b=k/4j+XdJwwC6ViUSNRfACh4EPYoRu6ifdz7DR+qBzTavKfBSGIh8/KCKfHxgdbsPxo
-	C1E62Uuuk3ewLn7fDbsgoBdIgAb6go34eMNtgIPCTbcxQ8IiLvk7ty8ZO6smxO0gw2TO
-	q9eSZ7D/vTq4i4QZfg5ro5T3r7oN/AIKZpgCzshtpmVz6nLflQwYt9t77ee9BB+K9z7v
-	VdbJl8HSws/8Tf02q96c7vWBj9EFDBx2jE3qnRROLLkOUktVoNqoeNy/Tmndot6B8zwe
-	4l8O9cHGjaEFHXmjI3uvWY8fwfsqzG1dPRrwtroBCTr4+fqE119chSDUhwrKb3upuwSk
-	Z8Eg==
-X-Gm-Message-State: APt69E3H5BEC++DY3oKCvaYcJQP0Z10CcCFA42tmECqCfwOR8LKrqxLY
-	Tf14gziXvidOYWvBToa790KifQ==
-X-Google-Smtp-Source: ADUXVKLcGFXs6uMegnwCBZ+M8Spz/F2ajBQUSUew4Xu0p1YODi4detPALvj9piWCi7hTY2UzC743Aw==
-X-Received: by 2002:adf:d250:: with SMTP id
-	o16-v6mr14425403wri.59.1529430014180; 
-	Tue, 19 Jun 2018 10:40:14 -0700 (PDT)
+	bh=MEytLLT4MMWRaxM2WLEexISIW2r5fwDBEbkZRBlk0Do=;
+	b=s+efN/CVLgrXZ6TllG+xcFxAqJqIkJicDpJsBOS727nn5yn6ajfjLGbe2g2KnC2NdM
+	0QlDiFACz+pN4DfKFGd3lELuM/iz/uUnakWlLje6fxaciBUcOk9a8F8/oqRw6GmztxUw
+	4bQa3oHDrj6KrOOG68Ax3k9nc9nusT3vhGJJAXU3YzOL6exbcrfNPwjKHIYKQKc7q7LL
+	LiPNzpk7ssmM+miMhGv2am69snzsdmsrAuJVEEf4a2FS/gJqa9Zsxek1GkSnkdU+lpbi
+	XyIolMg6n+9L+8a5fp2uF9NpoenMm+TZI1tL1afENRnodpZdX2ygYTiR2eC70k9PdRpz
+	bv6g==
+X-Gm-Message-State: APt69E0whPojubXdZFw4HefU5OrXXgsHi6DvoQ3ujokGHBSJGtqaiuJF
+	VSzUiTaQ/INpnpbtNZIBM5FZnw==
+X-Google-Smtp-Source: ADUXVKKNkPC95FBaKzai8HEBZyOBSvw0HyQvA3d7M6kFlH1kgi7GODZ3tnnZo6FMMJmp+QucM0io3A==
+X-Received: by 2002:a1c:852:: with SMTP id
+	79-v6mr12349096wmi.115.1529430015691; 
+	Tue, 19 Jun 2018 10:40:15 -0700 (PDT)
 Received: from venice.bhome (84-223-210-152.adsl-wholesale.clienti.tiscali.it.
 	[84.223.210.152]) by smtp.gmail.com with ESMTPSA id
-	i4-v6sm291776wrq.28.2018.06.19.10.40.12
+	i4-v6sm291776wrq.28.2018.06.19.10.40.14
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 19 Jun 2018 10:40:13 -0700 (PDT)
+	Tue, 19 Jun 2018 10:40:15 -0700 (PDT)
 From: Goffredo Baroncelli <kreijack@gmail.com>
 X-Google-Original-From: Goffredo Baroncelli <kreijack@inwind.it>
 To: grub-devel@gnu.org
 Cc: Goffredo Baroncelli <kreijack@inwind.it>
-Subject: [PATCH 7/9] btrfs: Add support for recovery for a RAID 5 btrfs
-	profiles.
-Date: Tue, 19 Jun 2018 19:39:54 +0200
-Message-Id: <20180619173956.7356-8-kreijack@inwind.it>
+Subject: [PATCH 8/9] btrfs: Make more generic the code for RAID 6 rebuilding
+Date: Tue, 19 Jun 2018 19:39:55 +0200
+Message-Id: <20180619173956.7356-9-kreijack@inwind.it>
 X-Mailer: git-send-email 2.18.0.rc2
 In-Reply-To: <20180619173956.7356-1-kreijack@inwind.it>
 References: <20180619173956.7356-1-kreijack@inwind.it>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c0c::244
+X-Received-From: 2a00:1450:400c:c09::242
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,229 +71,167 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 19 Jun 2018 17:40:20 -0000
 
-Add support for recovery for a RAID 5 btrfs profile. In addition
-it is added some code as preparatory work for RAID 6 recovery code.
+The original code which handles the recovery of a RAID 6 disks array
+assumes that all reads are multiple of 1 << GRUB_DISK_SECTOR_BITS and it
+assumes that all the I/O is done via the struct grub_diskfilter_segment.
+This is not true for the btrfs code. In order to reuse the native
+grub_raid6_recover() code, it is modified to not call
+grub_diskfilter_read_node() directly, but to call an handler passed
+as an argument.
 
 Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
 ---
- grub-core/fs/btrfs.c | 177 +++++++++++++++++++++++++++++++++++++++++--
- 1 file changed, 172 insertions(+), 5 deletions(-)
+ grub-core/disk/raid6_recover.c | 52 ++++++++++++++++++++++------------
+ include/grub/diskfilter.h      |  9 ++++++
+ 2 files changed, 43 insertions(+), 18 deletions(-)
 
-diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index fa5bf56e0..7f01e447a 100644
---- a/grub-core/fs/btrfs.c
-+++ b/grub-core/fs/btrfs.c
-@@ -29,6 +29,7 @@
- #include <minilzo.h>
- #include <grub/i18n.h>
- #include <grub/btrfs.h>
-+#include <grub/crypto.h>
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
-@@ -665,6 +666,154 @@ btrfs_read_from_chunk (struct grub_btrfs_data *data,
-     return err;
+diff --git a/grub-core/disk/raid6_recover.c b/grub-core/disk/raid6_recover.c
+index aa674f6ca..0cf691ddf 100644
+--- a/grub-core/disk/raid6_recover.c
++++ b/grub-core/disk/raid6_recover.c
+@@ -74,14 +74,26 @@ mod_255 (unsigned x)
  }
  
-+struct raid56_buffer {
-+  void *buf;
-+  int  data_is_valid;
-+};
-+
-+static void
-+rebuild_raid5 (char *dest, struct raid56_buffer *buffers,
-+	       grub_uint64_t nstripes, grub_uint64_t csize)
-+{
-+  grub_uint64_t i;
-+  int first;
-+
-+  i = 0;
-+  while (buffers[i].data_is_valid && i < nstripes)
-+    ++i;
-+
-+  if (i == nstripes)
-+    {
-+      grub_dprintf ("btrfs", "called rebuild_raid5(), but all disks are OK\n");
-+      return;
-+    }
-+
-+  grub_dprintf ("btrfs", "rebuilding RAID 5 stripe #%" PRIuGRUB_UINT64_T "\n",
-+	        i);
-+  first = 1;
-+  for (i = 0; i < nstripes; i++)
-+    {
-+      if (!buffers[i].data_is_valid)
-+	continue;
-+
-+      if (first)
-+	grub_memcpy(dest, buffers[i].buf, csize);
-+      else
-+	grub_crypto_xor (dest, dest, buffers[i].buf, csize);
-+
-+      first = 0;
-+    }
-+}
-+
-+static grub_err_t
-+raid56_read_retry (struct grub_btrfs_data *data,
-+		   struct grub_btrfs_chunk_item *chunk,
-+		   grub_uint64_t stripe_offset,
-+		   grub_uint64_t csize, void *buf)
-+{
-+  struct raid56_buffer *buffers = NULL;
-+  grub_uint64_t nstripes = grub_le_to_cpu16 (chunk->nstripes);
-+  grub_uint64_t chunk_type = grub_le_to_cpu64 (chunk->type);
-+  grub_err_t ret = GRUB_ERR_NONE;
-+  grub_uint64_t i, failed_devices;
-+
-+  buffers = grub_zalloc (sizeof(*buffers) * nstripes);
-+  if (!buffers)
-+    {
-+      ret = GRUB_ERR_OUT_OF_MEMORY;
-+      goto cleanup;
-+    }
-+
-+  for (i = 0; i < nstripes; i++)
-+    {
-+      buffers[i].buf = grub_zalloc (csize);
-+      if (!buffers[i].buf)
-+	{
-+	  ret = GRUB_ERR_OUT_OF_MEMORY;
-+	  goto cleanup;
-+	}
-+    }
-+
-+  for (i = 0; i < nstripes; i++)
-+    {
-+      struct grub_btrfs_chunk_stripe *stripe;
-+      grub_disk_addr_t paddr;
-+      grub_device_t dev;
-+      grub_err_t err2;
-+
-+      stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1);
-+      stripe += i;
-+
-+      paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
-+      grub_dprintf ("btrfs", "reading paddr %" PRIxGRUB_UINT64_T
-+                    " from stripe ID %" PRIxGRUB_UINT64_T "\n", paddr,
-+                    stripe->device_id);
-+
-+      dev = find_device (data, stripe->device_id);
-+      if (!dev)
-+	{
-+	  buffers[i].data_is_valid = 0;
-+	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " FAILED (dev ID %"
-+			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
-+	  continue;
-+	}
-+
-+      err2 = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
-+			     paddr & (GRUB_DISK_SECTOR_SIZE - 1),
-+			     csize, buffers[i].buf);
-+      if (err2 == GRUB_ERR_NONE)
-+	{
-+	  buffers[i].data_is_valid = 1;
-+	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " Ok (dev ID %"
-+			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
-+	}
-+      else
-+	{
-+	  buffers[i].data_is_valid = 0;
-+	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T
-+			" FAILED (dev ID %" PRIxGRUB_UINT64_T ")\n", i,
-+			stripe->device_id);
-+	}
-+    }
-+
-+  for (failed_devices = i = 0; i < nstripes; i++)
-+    if (!buffers[i].data_is_valid)
-+      ++failed_devices;
-+  if (failed_devices > 1 && (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID5))
-+    {
-+      grub_dprintf ("btrfs",
-+		    "not enough disks for RAID 5: total %" PRIuGRUB_UINT64_T
-+		    ", missing %" PRIuGRUB_UINT64_T "\n",
-+		    nstripes, failed_devices);
-+      ret = GRUB_ERR_READ_ERROR;
-+      goto cleanup;
-+    }
-+  else
-+    {
-+      grub_dprintf ("btrfs",
-+		    "enough disks for RAID 5 rebuilding: total %"
-+		    PRIuGRUB_UINT64_T ", missing %" PRIuGRUB_UINT64_T "\n",
-+		    nstripes, failed_devices);
-+    }
-+
-+  /* if these are enough, try to rebuild the data */
-+  if (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID5)
-+    rebuild_raid5 (buf, buffers, nstripes, csize);
-+  else
-+    grub_dprintf ("btrfs", "called rebuild_raid6(), NOT IMPLEMENTED\n");
-+
-+ cleanup:
-+  if (buffers)
-+    {
-+      for (i = 0; i < nstripes; i++)
-+	if (buffers[i].buf)
-+	  grub_free(buffers[i].buf);
-+      grub_free(buffers);
-+    }
-+
-+  return ret;
-+}
-+
  static grub_err_t
- grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 			 void *buf, grub_size_t size, int recursion_depth)
-@@ -742,6 +891,10 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 	grub_uint16_t nstripes;
- 	unsigned redundancy = 1;
- 	unsigned i, j;
-+	int is_raid56;
+-grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
+-                    char *buf, grub_disk_addr_t sector, grub_size_t size)
++raid6_recover_read_node (void *data, int disknr,
++				    grub_uint64_t sector,
++				    void *buf, grub_size_t size)
++{
++    struct grub_diskfilter_segment *array = data;
 +
-+	is_raid56 = !!(grub_le_to_cpu64 (chunk->type) &
-+		       GRUB_BTRFS_CHUNK_TYPE_RAID5);
++    return grub_diskfilter_read_node (&array->nodes[disknr],
++				      (grub_disk_addr_t)sector,
++				      size >> GRUB_DISK_SECTOR_BITS, buf);
++}
++
++grub_err_t
++grub_raid6_recover_gen (void *data, grub_uint64_t nstripes, int disknr, int p,
++			    char *buf, grub_uint64_t sector, grub_size_t size,
++			    int layout, raid_recover_read_t read_func)
+ {
+   int i, q, pos;
+   int bad1 = -1, bad2 = -1;
+   char *pbuf = 0, *qbuf = 0;
  
- 	if (grub_le_to_cpu64 (chunk->size) <= off)
- 	  {
-@@ -918,17 +1071,31 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 	    grub_dprintf ("btrfs", "reading laddr 0x%" PRIxGRUB_UINT64_T "\n",
- 			  addr);
+-  size <<= GRUB_DISK_SECTOR_BITS;
+   pbuf = grub_zalloc (size);
+   if (!pbuf)
+     goto quit;
+@@ -91,17 +103,17 @@ grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
+     goto quit;
  
--	    for (i = 0; i < redundancy; i++)
-+	    if (!is_raid56)
-+	      {
-+		for (i = 0; i < redundancy; i++)
-+		  {
-+		    err = btrfs_read_from_chunk (data, chunk, stripen,
-+						 stripe_offset,
-+						 i,     /* redundancy */
-+						 csize, buf);
-+		    if (!err)
-+		      break;
-+		    grub_errno = GRUB_ERR_NONE;
-+		  }
-+	      }
-+	    else
- 	      {
- 		err = btrfs_read_from_chunk (data, chunk, stripen,
- 					     stripe_offset,
--					     i,     /* redundancy */
-+					     0,     /* no mirror */
- 					     csize, buf);
--		if (!err)
--		  break;
- 		grub_errno = GRUB_ERR_NONE;
-+		if (err != GRUB_ERR_NONE)
-+		  err = raid56_read_retry (data, chunk, stripe_offset,
-+					   csize, buf);
- 	      }
--	    if (i != redundancy)
-+	    if (err == GRUB_ERR_NONE)
- 	      break;
- 	  }
- 	if (err)
+   q = p + 1;
+-  if (q == (int) array->node_count)
++  if (q == (int) nstripes)
+     q = 0;
+ 
+   pos = q + 1;
+-  if (pos == (int) array->node_count)
++  if (pos == (int) nstripes)
+     pos = 0;
+ 
+-  for (i = 0; i < (int) array->node_count - 2; i++)
++  for (i = 0; i < (int) nstripes - 2; i++)
+     {
+       int c;
+-      if (array->layout & GRUB_RAID_LAYOUT_MUL_FROM_POS)
++      if (layout & GRUB_RAID_LAYOUT_MUL_FROM_POS)
+ 	c = pos;
+       else
+ 	c = i;
+@@ -109,8 +121,7 @@ grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
+         bad1 = c;
+       else
+         {
+-          if (! grub_diskfilter_read_node (&array->nodes[pos], sector,
+-					   size >> GRUB_DISK_SECTOR_BITS, buf))
++	  if (!read_func(data, pos, sector, buf, size))
+             {
+               grub_crypto_xor (pbuf, pbuf, buf, size);
+               grub_raid_block_mulx (c, buf, size);
+@@ -128,7 +139,7 @@ grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
+         }
+ 
+       pos++;
+-      if (pos == (int) array->node_count)
++      if (pos == (int) nstripes)
+         pos = 0;
+     }
+ 
+@@ -139,16 +150,14 @@ grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
+   if (bad2 < 0)
+     {
+       /* One bad device */
+-      if ((! grub_diskfilter_read_node (&array->nodes[p], sector,
+-					size >> GRUB_DISK_SECTOR_BITS, buf)))
++      if (!read_func(data, p, sector, buf, size))
+         {
+           grub_crypto_xor (buf, buf, pbuf, size);
+           goto quit;
+         }
+ 
+       grub_errno = GRUB_ERR_NONE;
+-      if (grub_diskfilter_read_node (&array->nodes[q], sector,
+-				     size >> GRUB_DISK_SECTOR_BITS, buf))
++      if (read_func(data, q, sector, buf, size))
+         goto quit;
+ 
+       grub_crypto_xor (buf, buf, qbuf, size);
+@@ -160,14 +169,12 @@ grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
+       /* Two bad devices */
+       unsigned c;
+ 
+-      if (grub_diskfilter_read_node (&array->nodes[p], sector,
+-				     size >> GRUB_DISK_SECTOR_BITS, buf))
++      if (read_func(data, p, sector, buf, size))
+         goto quit;
+ 
+       grub_crypto_xor (pbuf, pbuf, buf, size);
+ 
+-      if (grub_diskfilter_read_node (&array->nodes[q], sector,
+-				     size >> GRUB_DISK_SECTOR_BITS, buf))
++      if (read_func(data, q, sector, buf, size))
+         goto quit;
+ 
+       grub_crypto_xor (qbuf, qbuf, buf, size);
+@@ -190,6 +197,15 @@ quit:
+   return grub_errno;
+ }
+ 
++static grub_err_t
++grub_raid6_recover (struct grub_diskfilter_segment *array, int disknr, int p,
++                    char *buf, grub_disk_addr_t sector, grub_size_t size)
++{
++  return grub_raid6_recover_gen (array, array->node_count, disknr, p, buf,
++				     sector, size << GRUB_DISK_SECTOR_BITS,
++				     array->layout, raid6_recover_read_node);
++}
++
+ GRUB_MOD_INIT(raid6rec)
+ {
+   grub_raid6_init_table ();
+diff --git a/include/grub/diskfilter.h b/include/grub/diskfilter.h
+index d89273c1b..8deb1a8c3 100644
+--- a/include/grub/diskfilter.h
++++ b/include/grub/diskfilter.h
+@@ -189,6 +189,15 @@ typedef grub_err_t (*grub_raid6_recover_func_t) (struct grub_diskfilter_segment
+ extern grub_raid5_recover_func_t grub_raid5_recover_func;
+ extern grub_raid6_recover_func_t grub_raid6_recover_func;
+ 
++typedef grub_err_t (* raid_recover_read_t)(void *data, int disk_nr,
++					   grub_uint64_t addr, void *dest,
++					   grub_size_t size);
++
++extern grub_err_t
++grub_raid6_recover_gen (void *data, grub_uint64_t nstripes, int disknr, int p,
++			    char *buf, grub_uint64_t sector, grub_size_t size,
++			    int layout, raid_recover_read_t read_func);
++
+ grub_err_t grub_diskfilter_vg_register (struct grub_diskfilter_vg *vg);
+ 
+ grub_err_t
 -- 
 2.18.0.rc2
 
