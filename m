@@ -1,62 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fVb5n-0007VU-3i
-	for mharc-grub-devel@gnu.org; Wed, 20 Jun 2018 07:16:03 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50859)
+	id 1fVf1E-0000bb-93
+	for mharc-grub-devel@gnu.org; Wed, 20 Jun 2018 11:27:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58813)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <thompson@endlessm.com>) id 1fVb5k-0007TA-4j
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 07:16:01 -0400
+	(envelope-from <jame88fane@gmx.de>) id 1fVf19-0000ZD-MB
+	for grub-devel@gnu.org; Wed, 20 Jun 2018 11:27:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <thompson@endlessm.com>) id 1fVb5j-000562-55
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 07:16:00 -0400
-Received: from mail-wm0-x242.google.com ([2a00:1450:400c:c09::242]:34986)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <thompson@endlessm.com>)
-	id 1fVb5i-00053b-SE
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 07:15:59 -0400
-Received: by mail-wm0-x242.google.com with SMTP id j15-v6so6192707wme.0
-	for <grub-devel@gnu.org>; Wed, 20 Jun 2018 04:15:58 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=endlessm-com.20150623.gappssmtp.com; s=20150623;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=N/33iMxN01R1Cd4+MoGsSoQeZFaCcBlfPxXIhck34jQ=;
-	b=SP/iST0fWK8wnRC76JPxBoz0EGKvH2wBAcKuYc2mMoDAEai9jKX9hvw9AtUyIIlcMd
-	MJhcEPA42j2h3500pGDey0NWMMLhigthsJb+6++KUey1Cpq22XZtpwcbFzmEP2LxeUvx
-	Vo4Ie/yFlk6rVe/QIuI4jQPUzWXna9PEMDtnkAK8KV7QWxC1zONE8Lq0b3TdZxcixcVj
-	D0GAgYAxC06Px8U+S1ElHTnW9vF6ep8oszxjXVUksmyy02LS97xawZqWncM5NVkUSqgt
-	iIgOfVTIEDf/7No+0xMsg8LeHpBxcWDEBF+awylNh89u2nd6fR3/hvWUKdChxcB5O8l5
-	VrZw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=N/33iMxN01R1Cd4+MoGsSoQeZFaCcBlfPxXIhck34jQ=;
-	b=ipSXmLovLUJ/JaPpUH1pcwSnGRb6tkdBDqcwRenJLxjdfsXYBSmX9qW6o4hCHV46Lh
-	wU1jcsJhpTGkd+7Ys0gqOMwyWhy+DrG8SrxWM8EKTicuGvngQ+EJVR7u2B9ptWxLkwuD
-	QO90PgH5bP6LFX2GRWRqvyDrl1EUcby3C/LsGKKqjDZcsdtgcmIRsNo05VphIL+zKhxY
-	2mYco/ji8hNOqAZc5rNNmvXnju2YUs8f+XbbJTZyA3sKTVfveU1RYsEbWlxS4DSIzq4H
-	iEs6/X5/4+oIXd0+IidqCiZdbnhXRvxHcfthhkoUq99/tBWj34cPRwpzWCafr/VsrRZS
-	OIqg==
-X-Gm-Message-State: APt69E0ntkYpXdfhZcxfvf0uPOePT5MPGMuPkHOrKygEBIDG3YNn+zVJ
-	adTZdjr8xIZ0iT4raLIn/cJ9UrpHKcg+K+0YxZbdVtME
-X-Google-Smtp-Source: ADUXVKJInlcwwvcbsLbAPeTLCVw99wlSEVpg8Y3vPHbhx3QgXOn+BZfbnBYoFHpbgxDlaDNofuwPyO9VwH0CN3GtiVI=
-X-Received: by 2002:a1c:eacd:: with SMTP id
-	g74-v6mr1286391wmi.103.1529493357258; 
-	Wed, 20 Jun 2018 04:15:57 -0700 (PDT)
+	(envelope-from <jame88fane@gmx.de>) id 1fVf15-00069l-8m
+	for grub-devel@gnu.org; Wed, 20 Jun 2018 11:27:31 -0400
+Received: from mout.gmx.net ([212.227.15.15]:39609)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <jame88fane@gmx.de>) id 1fVf14-000697-W1
+	for grub-devel@gnu.org; Wed, 20 Jun 2018 11:27:27 -0400
+Received: from BlackEye ([91.43.48.148]) by mail.gmx.com (mrgmx002
+	[212.227.17.190]) with ESMTPSA (Nemesis) id 0MRWzQ-1fcAJn3jS4-00SiUT;
+	Wed, 20 Jun 2018 17:27:23 +0200
+From: <jame88fane@gmx.de>
+To: "'Daniel Kiper'" <dkiper@net-space.pl>
+Cc: <grub-devel@gnu.org>
+References: <001001d3fcfa$a3abb880$eb032980$@gmx.de>
+	<20180615120737.GA17811@router-fw-old.local.net-space.pl>
+	<005101d404cc$5284c760$f78e5620$@gmx.de>
+	<20180620104135.GC4455@router-fw-old.local.net-space.pl>
+In-Reply-To: <20180620104135.GC4455@router-fw-old.local.net-space.pl>
+Subject: AW: Grub2 EFI: compatibility with wimboot
+Date: Wed, 20 Jun 2018 17:27:23 +0200
+Message-ID: <000101d408ab$3052f580$90f8e080$@gmx.de>
 MIME-Version: 1.0
-References: <20180615173404.8994-1-wjt@endlessm.com>
-	<20180615173404.8994-2-wjt@endlessm.com>
-	<20180620093356.GA4455@router-fw-old.local.net-space.pl>
-In-Reply-To: <20180620093356.GA4455@router-fw-old.local.net-space.pl>
-From: Will Thompson <wjt@endlessm.com>
-Date: Wed, 20 Jun 2018 12:15:46 +0100
-Message-ID: <CA+CRSwMHRPWexzafSQQBvuXcCgd-mL-nJ8Nbf=Uh5zHsZ-fD1w@mail.gmail.com>
-Subject: Re: [PATCH 1/1] grub-fs-tester: fix losetup race
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="0000000000003efb96056f10ec0c"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c09::242
+Content-Type: text/plain;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQME53eGOkl71xcH+nk3vGjWcSi8+QE1CBXUAi1EJvgCexR47aHYhRlQ
+Content-Language: de
+X-Provags-ID: V03:K1:BnYWKstG0e1cB+FL4deKx4I88RpfUww+nDY3Bzv5k/uTysS7tVl
+	16Po8PZSp7xD/U3Et7AOzzzlzN+F4/vAaP8B1kWs0gXLzzTIOih97s+26B2YXrOxtmdP1iG
+	dQm5zXBQo3rstWzl32NQ8pMouwO5ieboxfi3rHTcajk9oFoRFwE8lIbilVcWsl27KRtbw55
+	rzUvJ8nvQ+RLgYQDj0dBQ==
+X-UI-Out-Filterresults: notjunk:1;V01:K0:J42E9zMDu1w=:g27cdIIWdpnUkMHqLIKPfi
+	l6aZzS8IcEZcGo7cf1BDcQyPVJJ+lij3Q0FYBELlhKKJ5VfPmEjbVznmXyAWlMedQVFwP6jtY
+	2AeELhnBsRLJjPRz3Av4h3ShG7K5Z1QxVc3KzfE7I12yIa1k61X71C09wGF5xQ8UpG8rLzvcU
+	MW0+4puTvOI4djA+WjR/KZLuqBzUeMOqCht1TPaM5Uh6f1HCGjjgNvDYDCfMFMKlI8irJ10zB
+	KroALiSXIZxtsLNTvbYjujBSJoVGnvuZNfdbaiYUEGE89DcPcMg+vFGzKdazcrwnO/P6/GPtH
+	K+QiZ2GzyQVXcLF5AXnRs9NJMB66OJVqbo/iv7SFX8RRGvxNW09P0POK6uqW0nadoK8IaJN8k
+	/qNWG/vU/7WN1cPTGXGyGYVDMCUT0VahDndGE5AkbQITdne78MnrhIgKre3qZsZpPoMI/Iedo
+	p4M1GIwk3VU5KINSY4ccje/MvPvnwCozbD42YFD6lw11toGRso72hmNNjcZ2f7Orz4K7pFrlV
+	vap3MbG3J9vZ+Ju1XombJ4Mqf+v4iteBEVykg1IIaU+Y7zBj+lCJn6eKa5UCFXvpweXrmgeyu
+	n3fnrbLTncKlxDyuXuYWmHK1z1Y+GhszFVACp+4UqgNPDyDS5Dw7evZ4Mwe+Zh/0Extjoku9K
+	bNsrkSFHhEQ5TxoilZHq7zc/+ncVRtpucrxGZTPm7GbGmZnRdbi767TSG/WYaYF6I3YX4hYVF
+	dphvUaxgC/61f2WNN/bc0BvDMl0vCu9BE1Z5fklw3nWV9tqKYcGRbB+pWuTELtHkuu9Givfrg
+	cchkaoP
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 212.227.15.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,52 +64,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jun 2018 11:16:01 -0000
+X-List-Received-Date: Wed, 20 Jun 2018 15:27:34 -0000
 
---0000000000003efb96056f10ec0c
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+No it is windows UEFI 64bit on a UEFI 64bit platform
+it doesn't matter anyway because even if I try to boot only Wimboot EFI =
+from
+Grub2 EFI without parameters I also get a blackscreen.
 
-On Wed, 20 Jun 2018 at 10:33 Daniel Kiper <dkiper@net-space.pl> wrote:
+I mean:
 
-> On Fri, Jun 15, 2018 at 06:34:04PM +0100, Will Thompson wrote:
-> > If something else on the system is using loopback devices, then the
-> > device that's free at the call to `losetup -f` may not be free in the
-> > following call to try to use it. Instead, find and use the first free
-> > loopback device in a single call to losetup.
+menuentry "Windows 7" {
+linux /boot/wimboot/wimboot
+ }
+
+I can't get linux16 to work in EFI, can I?
+
+-----Urspr=FCngliche Nachricht-----
+Von: Daniel Kiper <dkiper@net-space.pl>=20
+Gesendet: Mittwoch, 20. Juni 2018 12:42
+An: jame88fane@gmx.de
+Cc: 'Daniel Kiper' <dkiper@net-space.pl>; grub-devel@gnu.org
+Betreff: Re: Grub2 EFI: compatibility with wimboot
+
+On Fri, Jun 15, 2018 at 07:14:29PM +0200, jame88fane@gmx.de wrote:
+> Okay,
+> wimboot works in Grub2 Legacy for example:
 >
-> In general LGTM except lack of SOB. I can add it (Signed-off-by: Will
-> Thompson <wjt@endlessm.com>) before committing if you are OK with that.
-> Next time please do not forget about that.
+> # Successfully boots
+> menuentry "Windows 7" {
+> 	set ISOpath=3D"/img/windows_7.iso"
+> 	loopback loop $ ISOpath
+> 	linux16 /boot/wimboot/wimboot
+> 	initrd16 \
+> 		newc:bootmgr:(loop)/bootmgr \
+> 		newc:bcd:(loop)/boot/bcd \
+> 		newc:boot.sdi:(loop)/boot/boot.sdi \
+> 		newc:boot.wim:(loop)/sources/boot.wim
+> }
 >
-
-That's fine by me =E2=80=93 I'll include it in the submitted patch in futur=
-e.
-Thanks!
-
---0000000000003efb96056f10ec0c
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div class=3D"gmail_quote"><div dir=3D"ltr">On Wed, 20 Jun=
- 2018 at 10:33 Daniel Kiper &lt;<a href=3D"mailto:dkiper@net-space.pl">dkip=
-er@net-space.pl</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" s=
-tyle=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">On F=
-ri, Jun 15, 2018 at 06:34:04PM +0100, Will Thompson wrote:<br>
-&gt; If something else on the system is using loopback devices, then the<br=
+> Because I can not use linux16 in Grub2 EFI, I use only linux but this=20
+> creates a blackscreen (with the chaining it does not work either).
 >
-&gt; device that&#39;s free at the call to `losetup -f` may not be free in =
-the<br>
-&gt; following call to try to use it. Instead, find and use the first free<=
-br>
-&gt; loopback device in a single call to losetup.<br>
-<br>
-In general LGTM except lack of SOB. I can add it (Signed-off-by: Will<br>
-Thompson &lt;<a href=3D"mailto:wjt@endlessm.com" target=3D"_blank">wjt@endl=
-essm.com</a>&gt;) before committing if you are OK with that.<br>
-Next time please do not forget about that.<br></blockquote><div><br></div><=
-div>That&#39;s fine by me =E2=80=93 I&#39;ll include it in the submitted pa=
-tch in future. Thanks!</div></div></div>
+> I also asked the developers of wimboot they said grub2 could not load=20
+> EFI binarys directly.
+> So I ask, is that the case?
+>
+> P.S.
+> I found this maybe this helps:
+> https://superuser.com/questions/1093986/boot-with-wimboot-a-windows-x6
+> 4-imag
+> e-on-uefi-32-bits
 
---0000000000003efb96056f10ec0c--
+Wait, are you trying to run Windows UEFI x64 on UEFI x32 (to be precise
+ia32) platform? It seems to me that such configs are not supported.
+Additionally, paths above show that you are trying to use legacy BIOS =
+stuff.
+It will not run on UEFI platforms. I think that you should use more or =
+less
+something like that (+/- /amd64 part):
+  - /amd64/boot/boot.sdi,
+  - /amd64/efi/microsoft/boot/bcd,
+  - /amd64/efi/boot/bootx64.efi
+  - /amd64/winpe.wim.
+
+So, more or less there is a chance that the issue is not related to =
+GRUB2.
+
+Daniel
+
 
