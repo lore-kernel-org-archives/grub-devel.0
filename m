@@ -1,32 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fVaMF-0007L5-Vl
-	for mharc-grub-devel@gnu.org; Wed, 20 Jun 2018 06:29:00 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37515)
+	id 1fVaYc-0005ow-Cq
+	for mharc-grub-devel@gnu.org; Wed, 20 Jun 2018 06:41:46 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41499)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fVaMC-0007JC-Um
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 06:28:58 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fVaYZ-0005mO-HY
+	for grub-devel@gnu.org; Wed, 20 Jun 2018 06:41:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fVaM8-00035C-0q
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 06:28:56 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:33545)
+	(envelope-from <dkiper@net-space.pl>) id 1fVaYV-000157-L3
+	for grub-devel@gnu.org; Wed, 20 Jun 2018 06:41:43 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:33561)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fVaM7-00033H-IY
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 06:28:51 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fVaYV-00014H-9T
+	for grub-devel@gnu.org; Wed, 20 Jun 2018 06:41:39 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1845454AbeFTK2q (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 20 Jun 2018 12:28:46 +0200
-Date: Wed, 20 Jun 2018 12:28:46 +0200
+	id S1845458AbeFTKlf (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 20 Jun 2018 12:41:35 +0200
+Date: Wed, 20 Jun 2018 12:41:35 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: alexander.boettcher@genode-labs.com
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4] mbi: use per segment a separate relocator chunk
-Message-ID: <20180620102846.GB4455@router-fw-old.local.net-space.pl>
-References: <586325ce-6906-0c85-4f9d-5aac41531575@genode-labs.com>
+To: jame88fane@gmx.de
+Cc: 'Daniel Kiper' <dkiper@net-space.pl>, grub-devel@gnu.org
+Subject: Re: Grub2 EFI: compatibility with wimboot
+Message-ID: <20180620104135.GC4455@router-fw-old.local.net-space.pl>
+References: <001001d3fcfa$a3abb880$eb032980$@gmx.de>
+	<20180615120737.GA17811@router-fw-old.local.net-space.pl>
+	<005101d404cc$5284c760$f78e5620$@gmx.de>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <586325ce-6906-0c85-4f9d-5aac41531575@genode-labs.com>
+In-Reply-To: <005101d404cc$5284c760$f78e5620$@gmx.de>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -42,24 +44,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jun 2018 10:28:58 -0000
+X-List-Received-Date: Wed, 20 Jun 2018 10:41:44 -0000
 
-On Thu, Jun 14, 2018 at 08:29:14PM +0200, Alexander Boettcher wrote:
-> Instead of setting up a all comprising relocator chunk for all segments,
-> use per segment a separate relocator chunk.
+On Fri, Jun 15, 2018 at 07:14:29PM +0200, jame88fane@gmx.de wrote:
+> Okay,
+> wimboot works in Grub2 Legacy for example:
 >
-> Currently, if the ELF is non-relocatable, a single relocator chunk will
-> comprise memory (between the segments) which gets overridden by the relst()
-> invocation of the movers code in grub_relocator16/32/64_boot().
+> # Successfully boots
+> menuentry "Windows 7" {
+> 	set ISOpath="/img/windows_7.iso"
+> 	loopback loop $ ISOpath
+> 	linux16 /boot/wimboot/wimboot
+> 	initrd16 \
+> 		newc:bootmgr:(loop)/bootmgr \
+> 		newc:bcd:(loop)/boot/bcd \
+> 		newc:boot.sdi:(loop)/boot/boot.sdi \
+> 		newc:boot.wim:(loop)/sources/boot.wim
+> }
 >
-> The overridden memory may contain reserved ranges like VGA memory or ACPI
-> tables, which may lead to crashes or at least to strange boot behaviour.
+> Because I can not use linux16 in Grub2 EFI, I use only linux but this
+> creates a blackscreen (with the chaining it does not work either).
 >
-> Signed-off-by: Alexander Boettcher <alexander.boettcher@genode-labs.com>
+> I also asked the developers of wimboot they said grub2 could not load EFI
+> binarys directly.
+> So I ask, is that the case?
+>
+> P.S.
+> I found this maybe this helps:
+> https://superuser.com/questions/1093986/boot-with-wimboot-a-windows-x64-imag
+> e-on-uefi-32-bits
 
-LGTM. If there are no objections I will apply this patch by the end of this week.
+Wait, are you trying to run Windows UEFI x64 on UEFI x32 (to be precise
+ia32) platform? It seems to me that such configs are not supported.
+Additionally, paths above show that you are trying to use legacy
+BIOS stuff. It will not run on UEFI platforms. I think that you
+should use more or less something like that (+/- /amd64 part):
+  - /amd64/boot/boot.sdi,
+  - /amd64/efi/microsoft/boot/bcd,
+  - /amd64/efi/boot/bootx64.efi
+  - /amd64/winpe.wim.
 
-Thank you for doing the work.
+So, more or less there is a chance that the issue is not related to GRUB2.
 
 Daniel
 
