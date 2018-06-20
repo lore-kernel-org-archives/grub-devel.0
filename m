@@ -1,65 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fVfBq-00065b-Eh
-	for mharc-grub-devel@gnu.org; Wed, 20 Jun 2018 11:38:34 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33193)
+	id 1fVh5A-00050i-Kd
+	for mharc-grub-devel@gnu.org; Wed, 20 Jun 2018 13:39:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44735)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <wjt@endlessm.com>) id 1fVfBl-00063g-A3
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 11:38:33 -0400
+	(envelope-from <fernandogaifen@pcclinic.pt>) id 1fVh58-0004zb-L3
+	for grub-devel@gnu.org; Wed, 20 Jun 2018 13:39:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <wjt@endlessm.com>) id 1fVfBj-000362-Dm
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 11:38:29 -0400
-Received: from mail-wm0-x242.google.com ([2a00:1450:400c:c09::242]:54602)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <wjt@endlessm.com>) id 1fVfBj-00034a-3g
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 11:38:27 -0400
-Received: by mail-wm0-x242.google.com with SMTP id o13-v6so255830wmf.4
-	for <grub-devel@gnu.org>; Wed, 20 Jun 2018 08:38:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=endlessm-com.20150623.gappssmtp.com; s=20150623;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=0efWJenFJvCrItchNfbKxiL0qFkcEux+ysIm7cD88rU=;
-	b=B62J6cbtU1a2V0vFBV7OP+8KdCb5m9fmoeb4BcMS35YVLvBD3dQuJUFwDADVwumomZ
-	oD0nmsmT+lWiKkpEZiRFeunGDvcl9N8cPPQgzIyaAwBBCG2UgAtlMNS7CpHeLdjYvjV/
-	8HmqZ8l1p0i+82O2UtgwtoxvM4wFmfRkDafWcL0cCKx+NAbQ58gipSLSSmfma6yaTLlm
-	Cv4BopqMfVeeKL3wXe06mOLIg5jyISw4kK6bMKvYavcrSyPFHFpg3/p0SNhu0Mx5gvHA
-	oG1qleVLhwgl4VBhALc4m1m2ffUvLHS021LoN/JmvGqdHFFOxtzk2n0wvAnCvSdectW+
-	j/UQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=0efWJenFJvCrItchNfbKxiL0qFkcEux+ysIm7cD88rU=;
-	b=l3AC9u7Z5W+hoLcg+B4ow11z0oqsJn0C1JyKpEMTJ9JdEZ/zwgfkXd++SDKWI3iNiP
-	2qrB5pKogoBXc0o+bw6QmuJvNqVs9Gvih5C412v2Bz202qz4cn7iaHeQ+QpnJKleotxx
-	IV7s33Su7URLrIDLuiQnL46y8T1EeNe+XSoIeIiYI1vzjp7+mPEaqgh2RAaX2O9EjGom
-	w3q73OuH30nAnuTKqEE45Ku/XFDARYlmqjJB4zLWGvGV4QJTE9IsTJjHhB0VNprd55B7
-	/TmvvMLIJUagZNmkCNc2uUoUsCD2YnA07Nk4m+zUK61P73JaH8KKGUDMEIXou8N/on+F
-	0oYA==
-X-Gm-Message-State: APt69E3ShDJPADkDrFOtFvR/Qyy0bIqPVHQW29ZD6xgfrdm1sIWqjWNN
-	SUhXdF1kqgPxnL3QYA7RqAX+aP1bOVE=
-X-Google-Smtp-Source: ADUXVKLILWVVaPzlw2OJ19PV+2SFY9O6m7MVTwKRdl6unlxXBYeMIJd119YijOwvDI10LOKcGonA2A==
-X-Received: by 2002:a1c:6584:: with SMTP id
-	z126-v6mr2317236wmb.112.1529509105718; 
-	Wed, 20 Jun 2018 08:38:25 -0700 (PDT)
-Received: from localhost.localdomain ([217.138.93.36])
-	by smtp.gmail.com with ESMTPSA id
-	b16-v6sm3950321wrm.15.2018.06.20.08.38.24
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Wed, 20 Jun 2018 08:38:24 -0700 (PDT)
-From: Will Thompson <wjt@endlessm.com>
-To: grub-devel <grub-devel@gnu.org>,
-	linux@endlessm.com
-Cc: Carlo Caione <carlo@endlessm.com>,
-	Will Thompson <wjt@endlessm.com>
-Subject: [PATCH 1/1] search: Add search by GPT partition type
-Date: Wed, 20 Jun 2018 16:38:08 +0100
-Message-Id: <20180620153808.6543-2-wjt@endlessm.com>
-X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20180620153808.6543-1-wjt@endlessm.com>
-References: <20180620153808.6543-1-wjt@endlessm.com>
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c09::242
+	(envelope-from <fernandogaifen@pcclinic.pt>) id 1fVh54-00019o-1d
+	for grub-devel@gnu.org; Wed, 20 Jun 2018 13:39:46 -0400
+Received: from sv01.pcclinic.pt ([109.71.41.162]:41356)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <fernandogaifen@pcclinic.pt>)
+	id 1fVh53-000164-MS
+	for grub-devel@gnu.org; Wed, 20 Jun 2018 13:39:41 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=pcclinic.pt
+	; s=default;
+	h=Content-Transfer-Encoding:Content-Type:MIME-Version:To:From:
+	References:Message-ID:Subject:Date:Sender:Reply-To:Cc:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:In-Reply-To:List-Id:List-Help:List-Unsubscribe:
+	List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=HppgzLHnCZp74hA1Ri6TH42lj03+IyvkSnuP5A0Uk0k=;
+	b=oE+X0TFYhMavIJpRdZLzEe4yUh
+	ef00Gr23inhxGLuO9zb1H1M+UTtewBXXzydGHuB9OAEaCalLiSnEWFmQbUrEC3mTbH3HTby/1gMyy
+	TfrPUFd4yA6Hip9Ni5opKjjfOUUTh7oGmVaE/nKLYnB6YUwCB041W7mfpXdTng3A79ZM=; 
+Received: from [83.223.226.60] (port=30825 helo=[10.4.29.27])
+	by sv01.pcclinic.pt with esmtpa (Exim 4.91)
+	(envelope-from <fernandogaifen@pcclinic.pt>)
+	id 1fVh4x-0000VO-2x; Wed, 20 Jun 2018 18:39:35 +0100
+Date: Wed, 20 Jun 2018 18:39:33 +0100
+Subject: Re.: Grub2 EFI: compatibility with wimboot
+X-Priority: 3
+Message-ID: <-cbat8o-epyfnhnhsfy5hwmpyul38zb97lwq1-ro68ko-7nx1si3dkfhz-53aoty-xxkgrovf733w-ug6eb0-upxx3y3go3hs-ie8orlpuv7ramgpd-iipw7t5cvpre-iumte1-2aosz8-1e17rdnilog9.1529516373889@email.android.com>
+References: <001001d3fcfa$a3abb880$eb032980$@gmx.de>
+	<20180615120737.GA17811@router-fw-old.local.net-space.pl>
+	<005101d404cc$5284c760$f78e5620$@gmx.de>
+	<20180620104135.GC4455@router-fw-old.local.net-space.pl>
+	<000101d408ab$3052f580$90f8e080$@gmx.de>
+From: "fernandogaifen@pcclinic.pt" <fernandogaifen@pcclinic.pt>
+To: The development of GNU GRUB <grub-devel@gnu.org>, 'Daniel Kiper'
+	<dkiper@net-space.pl>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - sv01.pcclinic.pt
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - pcclinic.pt
+X-Get-Message-Sender-Via: sv01.pcclinic.pt: authenticated_id:
+	fernandogaifen@pcclinic.pt
+X-Authenticated-Sender: sv01.pcclinic.pt: fernandogaifen@pcclinic.pt
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 109.71.41.162
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,347 +68,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jun 2018 15:38:33 -0000
+X-List-Received-Date: Wed, 20 Jun 2018 17:39:47 -0000
 
-From: Carlo Caione <carlo@endlessm.com>
-
-Add a new search.fs_type tool to search by GPT partition type UUID.
-
-Signed-off-by: Carlo Caione <carlo@endlessm.com>
-Signed-off-by: Will Thompson <wjt@endlessm.com>
----
- docs/grub.texi                   | 14 ++++---
- grub-core/Makefile.core.def      |  5 +++
- grub-core/commands/search.c      | 69 +++++++++++++++++++++++++++++++-
- grub-core/commands/search_type.c |  5 +++
- grub-core/commands/search_wrap.c | 12 ++++--
- grub-core/partmap/gpt.c          |  9 +++++
- include/grub/gpt_partition.h     |  9 -----
- include/grub/partition.h         | 12 ++++++
- include/grub/search.h            |  2 +
- 9 files changed, 118 insertions(+), 19 deletions(-)
- create mode 100644 grub-core/commands/search_type.c
-
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 2adfa97be..17b3ff55c 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -4849,11 +4849,12 @@ unbootable. @xref{Using digital signatures}, for more information.
- @subsection search
- 
- @deffn Command search @
-- [@option{--file}|@option{--label}|@option{--fs-uuid}] @
-+ [@option{--file}|@option{--label}|@option{--fs-uuid}|@option{--fs-type}] @
-  [@option{--set} [var]] [@option{--no-floppy}] name
- Search devices by file (@option{-f}, @option{--file}), filesystem label
--(@option{-l}, @option{--label}), or filesystem UUID (@option{-u},
--@option{--fs-uuid}).
-+(@option{-l}, @option{--label}), filesystem UUID (@option{-u},
-+@option{--fs-uuid}), or filesystem type UUID (@option{-t},
-+@option{--fs-type}).
- 
- If the @option{--set} option is used, the first device found is set as the
- value of environment variable @var{var}.  The default variable is
-@@ -4862,9 +4863,10 @@ value of environment variable @var{var}.  The default variable is
- The @option{--no-floppy} option prevents searching floppy devices, which can
- be slow.
- 
--The @samp{search.file}, @samp{search.fs_label}, and @samp{search.fs_uuid}
--commands are aliases for @samp{search --file}, @samp{search --label}, and
--@samp{search --fs-uuid} respectively.
-+The @samp{search.file}, @samp{search.fs_label}, @samp{search.fs_uuid}, and
-+@samp{search.fs_type} commands are aliases for @samp{search --file},
-+@samp{search --label}, @samp{search --fs-type} and @samp{search --fs-uuid}
-+respectively.
- @end deffn
- 
- 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index fc4767f19..b6c760bc1 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1017,6 +1017,11 @@ module = {
-   common = commands/search_uuid.c;
- };
- 
-+module = {
-+  name = search_fs_type;
-+  common = commands/search_type.c;
-+};
-+
- module = {
-   name = search_label;
-   common = commands/search_label.c;
-diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
-index 7dd32e445..22820ec47 100644
---- a/grub-core/commands/search.c
-+++ b/grub-core/commands/search.c
-@@ -52,8 +52,48 @@ struct search_ctx
-   unsigned nhints;
-   int count;
-   int is_cache;
-+#ifdef DO_SEARCH_FS_TYPE
-+  char *part;
-+#endif
- };
- 
-+#ifdef DO_SEARCH_FS_TYPE
-+static int
-+type_part_hook (grub_disk_t disk, const grub_partition_t partition, void *data)
-+{
-+  struct search_ctx *ctx = data;
-+  char *partition_name, *guid, *dev_name;
-+  int found = 0;
-+
-+  partition_name = grub_partition_get_name (partition);
-+  if (!partition_name)
-+    return 0;
-+
-+  dev_name = grub_xasprintf ("%s,%s", disk->name, partition_name);
-+  grub_free (partition_name);
-+
-+  guid = grub_xasprintf ("%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
-+                         grub_le_to_cpu32(partition->gpttype.data1),
-+                         grub_le_to_cpu16(partition->gpttype.data2),
-+                         grub_le_to_cpu16(partition->gpttype.data3),
-+                         (partition->gpttype.data4[0]), (partition->gpttype.data4[1]),
-+                         (partition->gpttype.data4[2]), (partition->gpttype.data4[3]),
-+                         (partition->gpttype.data4[4]), (partition->gpttype.data4[5]),
-+                         (partition->gpttype.data4[6]), (partition->gpttype.data4[7]));
-+
-+  if (grub_strcasecmp (guid, ctx->key) == 0)
-+    {
-+      ctx->part = dev_name;
-+      found = 1;
-+    }
-+  else
-+    grub_free (dev_name);
-+
-+  grub_free (guid);
-+  return found;
-+}
-+#endif
-+
- /* Helper for FUNC_NAME.  */
- static int
- iterate_device (const char *name, void *data)
-@@ -66,12 +106,27 @@ iterate_device (const char *name, void *data)
-       name[0] == 'f' && name[1] == 'd' && name[2] >= '0' && name[2] <= '9')
-     return 1;
- 
--#ifdef DO_SEARCH_FS_UUID
-+#if defined(DO_SEARCH_FS_UUID) || defined(DO_SEARCH_FS_TYPE)
- #define compare_fn grub_strcasecmp
- #else
- #define compare_fn grub_strcmp
- #endif
- 
-+#ifdef DO_SEARCH_FS_TYPE
-+    {
-+      grub_device_t dev;
-+
-+      dev = grub_device_open (name);
-+      if (dev)
-+        {
-+          if (dev->disk)
-+            {
-+              found = grub_partition_iterate (dev->disk, type_part_hook, ctx);
-+            }
-+          grub_device_close (dev);
-+        }
-+    }
-+#else
- #ifdef DO_SEARCH_FILE
-     {
-       char *buf;
-@@ -124,6 +179,7 @@ iterate_device (const char *name, void *data)
- 	  grub_device_close (dev);
- 	}
-     }
-+#endif
- #endif
- 
-   if (!ctx->is_cache && found && ctx->count == 0)
-@@ -153,11 +209,18 @@ iterate_device (const char *name, void *data)
- 
-   if (found)
-     {
-+#ifdef DO_SEARCH_FS_TYPE
-+      name = ctx->part;
-+#endif
-       ctx->count++;
-       if (ctx->var)
- 	grub_env_set (ctx->var, name);
-       else
- 	grub_printf (" %s", name);
-+
-+#ifdef DO_SEARCH_FS_TYPE
-+      grub_free (ctx->part);
-+#endif
-     }
- 
-   grub_errno = GRUB_ERR_NONE;
-@@ -315,6 +378,8 @@ static grub_command_t cmd;
- GRUB_MOD_INIT(search_fs_file)
- #elif defined (DO_SEARCH_FS_UUID)
- GRUB_MOD_INIT(search_fs_uuid)
-+#elif defined (DO_SEARCH_FS_TYPE)
-+GRUB_MOD_INIT(search_fs_type)
- #else
- GRUB_MOD_INIT(search_label)
- #endif
-@@ -329,6 +394,8 @@ GRUB_MOD_INIT(search_label)
- GRUB_MOD_FINI(search_fs_file)
- #elif defined (DO_SEARCH_FS_UUID)
- GRUB_MOD_FINI(search_fs_uuid)
-+#elif defined (DO_SEARCH_FS_TYPE)
-+GRUB_MOD_FINI(search_fs_type)
- #else
- GRUB_MOD_FINI(search_label)
- #endif
-diff --git a/grub-core/commands/search_type.c b/grub-core/commands/search_type.c
-new file mode 100644
-index 000000000..437a55b33
---- /dev/null
-+++ b/grub-core/commands/search_type.c
-@@ -0,0 +1,5 @@
-+#define DO_SEARCH_FS_TYPE 1
-+#define FUNC_NAME grub_search_fs_type
-+#define COMMAND_NAME "search.fs_type"
-+#define HELP_MESSAGE N_("Search devices by filesystem type. If VARIABLE is specified, the first device found is set to a variable.")
-+#include "search.c"
-diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
-index d7fd26b94..ea9c98e65 100644
---- a/grub-core/commands/search_wrap.c
-+++ b/grub-core/commands/search_wrap.c
-@@ -36,6 +36,8 @@ static const struct grub_arg_option options[] =
-      0, 0},
-     {"fs-uuid",		'u', 0, N_("Search devices by a filesystem UUID."),
-      0, 0},
-+    {"fs-type",		't', 0, N_("Search devices by a filesystem type."),
-+     0, 0},
-     {"set",		's', GRUB_ARG_OPTION_OPTIONAL,
-      N_("Set a variable to the first device found."), N_("VARNAME"),
-      ARG_TYPE_STRING},
-@@ -71,6 +73,7 @@ enum options
-     SEARCH_FILE,
-     SEARCH_LABEL,
-     SEARCH_FS_UUID,
-+    SEARCH_FS_TYPE,
-     SEARCH_SET,
-     SEARCH_NO_FLOPPY,
-     SEARCH_HINT,
-@@ -186,6 +189,9 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
-   else if (state[SEARCH_FS_UUID].set)
-     grub_search_fs_uuid (id, var, state[SEARCH_NO_FLOPPY].set,
- 			 hints, nhints);
-+  else if (state[SEARCH_FS_TYPE].set)
-+    grub_search_fs_type (id, var, state[SEARCH_NO_FLOPPY].set,
-+			 hints, nhints);
-   else if (state[SEARCH_FILE].set)
-     grub_search_fs_file (id, var, state[SEARCH_NO_FLOPPY].set, 
- 			 hints, nhints);
-@@ -204,10 +210,10 @@ GRUB_MOD_INIT(search)
-   cmd =
-     grub_register_extcmd ("search", grub_cmd_search,
- 			  GRUB_COMMAND_FLAG_EXTRACTOR | GRUB_COMMAND_ACCEPT_DASH,
--			  N_("[-f|-l|-u|-s|-n] [--hint HINT [--hint HINT] ...]"
-+			  N_("[-f|-l|-u|-t|-s|-n] [--hint HINT [--hint HINT] ...]"
- 			     " NAME"),
--			  N_("Search devices by file, filesystem label"
--			     " or filesystem UUID."
-+			  N_("Search devices by file, filesystem label,"
-+			     " filesystem UUID or filesystem type."
- 			     " If --set is specified, the first device found is"
- 			     " set to a variable. If no variable name is"
- 			     " specified, `root' is used."),
-diff --git a/grub-core/partmap/gpt.c b/grub-core/partmap/gpt.c
-index 103f6796f..3b575afad 100644
---- a/grub-core/partmap/gpt.c
-+++ b/grub-core/partmap/gpt.c
-@@ -109,9 +109,18 @@ grub_gpt_partition_map_iterate (grub_disk_t disk,
- 	  part.partmap = &grub_gpt_partition_map;
- 	  part.parent = disk->partition;
- 
-+	  grub_memcpy(&part.gpttype, &entry.type, sizeof (grub_gpt_part_guid_t));
-+
- 	  grub_dprintf ("gpt", "GPT entry %d: start=%lld, length=%lld\n", i,
- 			(unsigned long long) part.start,
- 			(unsigned long long) part.len);
-+	  grub_dprintf ("gpt", "  partition type GUID=%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x\n",
-+			grub_le_to_cpu32(entry.type.data1), grub_le_to_cpu16(entry.type.data2),
-+			grub_le_to_cpu16(entry.type.data3),
-+			(entry.type.data4[0]), (entry.type.data4[1]),
-+			(entry.type.data4[2]), (entry.type.data4[3]),
-+			(entry.type.data4[4]), (entry.type.data4[5]),
-+			(entry.type.data4[6]), (entry.type.data4[7]));
- 
- 	  if (hook (disk, &part, hook_data))
- 	    return grub_errno;
-diff --git a/include/grub/gpt_partition.h b/include/grub/gpt_partition.h
-index 7a93f4329..75504f3e0 100644
---- a/include/grub/gpt_partition.h
-+++ b/include/grub/gpt_partition.h
-@@ -22,15 +22,6 @@
- #include <grub/types.h>
- #include <grub/partition.h>
- 
--struct grub_gpt_part_guid
--{
--  grub_uint32_t data1;
--  grub_uint16_t data2;
--  grub_uint16_t data3;
--  grub_uint8_t data4[8];
--} GRUB_PACKED;
--typedef struct grub_gpt_part_guid grub_gpt_part_guid_t;
--
- #define GRUB_GPT_PARTITION_TYPE_EMPTY \
-   { 0x0, 0x0, 0x0, \
-     { 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0 } \
-diff --git a/include/grub/partition.h b/include/grub/partition.h
-index 7adb7ec6e..a5783fdc6 100644
---- a/include/grub/partition.h
-+++ b/include/grub/partition.h
-@@ -60,6 +60,15 @@ struct grub_partition_map
- };
- typedef struct grub_partition_map *grub_partition_map_t;
- 
-+struct grub_gpt_part_guid
-+{
-+  grub_uint32_t data1;
-+  grub_uint16_t data2;
-+  grub_uint16_t data3;
-+  grub_uint8_t data4[8];
-+} GRUB_PACKED;
-+typedef struct grub_gpt_part_guid grub_gpt_part_guid_t;
-+
- /* Partition description.  */
- struct grub_partition
- {
-@@ -87,6 +96,9 @@ struct grub_partition
-   /* The type of partition whne it's on MSDOS.
-      Used for embedding detection.  */
-   grub_uint8_t msdostype;
-+
-+  /* The type of partition when it's on GPT. */
-+  grub_gpt_part_guid_t gpttype;
- };
- 
- grub_partition_t EXPORT_FUNC(grub_partition_probe) (struct grub_disk *disk,
-diff --git a/include/grub/search.h b/include/grub/search.h
-index d80347df3..4845a1901 100644
---- a/include/grub/search.h
-+++ b/include/grub/search.h
-@@ -23,6 +23,8 @@ void grub_search_fs_file (const char *key, const char *var, int no_floppy,
- 			  char **hints, unsigned nhints);
- void grub_search_fs_uuid (const char *key, const char *var, int no_floppy,
- 			  char **hints, unsigned nhints);
-+void grub_search_fs_type (const char *key, const char *var, int no_floppy,
-+			  char **hints, unsigned nhints);
- void grub_search_label (const char *key, const char *var, int no_floppy,
- 			char **hints, unsigned nhints);
- 
--- 
-2.17.1
+SGF2ZSB5b3UgdHJpZWQgd2l0aCB3aW4gMTA/IFdpbiA3IGhhcyBwcm9ibGVtcyB3aXRoIHJlYWwg
+dWVmaSAoZnJvbSB3aW4gOCkuIDxicj48YnI+PGRpdiBjbGFzcz0icXVvdGUiIHN0eWxlPSJsaW5l
+LWhlaWdodDogMS41Ij48YnI+PGJyPi0tLS0tLS0tIE1lbnNhZ2VtIG9yaWdpbmFsIC0tLS0tLS0t
+PGJyPkFzc3VudG86IEFXOiBHcnViMiBFRkk6IGNvbXBhdGliaWxpdHkgd2l0aCB3aW1ib290PGJy
+PkRlOiBqYW1lODhmYW5lQGdteC5kZTxicj5QYXJhOiAnRGFuaWVsIEtpcGVyJyA8ZGtpcGVyQG5l
+dC1zcGFjZS5wbD48YnI+Q0M6IGdydWItZGV2ZWxAZ251Lm9yZzxicj48YnI+PGJyIHR5cGU9ImF0
+dHJpYnV0aW9uIj48YmxvY2txdW90ZSBjbGFzcz0icXVvdGUiIHN0eWxlPSJtYXJnaW46MCAwIDAg
+LjhleDtib3JkZXItbGVmdDoxcHggI2NjYyBzb2xpZDtwYWRkaW5nLWxlZnQ6MWV4Ij5ObyBpdCBp
+cyB3aW5kb3dzIFVFRkkgNjRiaXQgb24gYSBVRUZJIDY0Yml0IHBsYXRmb3JtPGJyPml0IGRvZXNu
+J3QgbWF0dGVyIGFueXdheSBiZWNhdXNlIGV2ZW4gaWYgSSB0cnkgdG8gYm9vdCBvbmx5IFdpbWJv
+b3QgRUZJIGZyb208YnI+R3J1YjIgRUZJIHdpdGhvdXQgcGFyYW1ldGVycyBJIGFsc28gZ2V0IGEg
+YmxhY2tzY3JlZW4uPGJyPjxicj5JIG1lYW46PGJyPjxicj5tZW51ZW50cnkgIldpbmRvd3MgNyIg
+ezxicj5saW51eCAvYm9vdC93aW1ib290L3dpbWJvb3Q8YnI+IH08YnI+PGJyPkkgY2FuJ3QgZ2V0
+IGxpbnV4MTYgdG8gd29yayBpbiBFRkksIGNhbiBJPzxicj48YnI+LS0tLS1VcnNwcsO8bmdsaWNo
+ZSBOYWNocmljaHQtLS0tLTxicj5Wb246IERhbmllbCBLaXBlciA8ZGtpcGVyQG5ldC1zcGFjZS5w
+bD4gPGJyPkdlc2VuZGV0OiBNaXR0d29jaCwgMjAuIEp1bmkgMjAxOCAxMjo0Mjxicj5BbjogamFt
+ZTg4ZmFuZUBnbXguZGU8YnI+Q2M6ICdEYW5pZWwgS2lwZXInIDxka2lwZXJAbmV0LXNwYWNlLnBs
+PjsgZ3J1Yi1kZXZlbEBnbnUub3JnPGJyPkJldHJlZmY6IFJlOiBHcnViMiBFRkk6IGNvbXBhdGli
+aWxpdHkgd2l0aCB3aW1ib290PGJyPjxicj5PbiBGcmksIEp1biAxNSwgMjAxOCBhdCAwNzoxNDoy
+OVBNICswMjAwLCBqYW1lODhmYW5lQGdteC5kZSB3cm90ZTo8YnI+PiBPa2F5LDxicj4+IHdpbWJv
+b3Qgd29ya3MgaW4gR3J1YjIgTGVnYWN5IGZvciBleGFtcGxlOjxicj4+PGJyPj4gIyBTdWNjZXNz
+ZnVsbHkgYm9vdHM8YnI+PiBtZW51ZW50cnkgIldpbmRvd3MgNyIgezxicj4+IAlzZXQgSVNPcGF0
+aD0iL2ltZy93aW5kb3dzXzcuaXNvIjxicj4+IAlsb29wYmFjayBsb29wICQgSVNPcGF0aDxicj4+
+IAlsaW51eDE2IC9ib290L3dpbWJvb3Qvd2ltYm9vdDxicj4+IAlpbml0cmQxNiBcPGJyPj4gCQlu
+ZXdjOmJvb3RtZ3I6KGxvb3ApL2Jvb3RtZ3IgXDxicj4+IAkJbmV3YzpiY2Q6KGxvb3ApL2Jvb3Qv
+YmNkIFw8YnI+PiAJCW5ld2M6Ym9vdC5zZGk6KGxvb3ApL2Jvb3QvYm9vdC5zZGkgXDxicj4+IAkJ
+bmV3Yzpib290LndpbToobG9vcCkvc291cmNlcy9ib290LndpbTxicj4+IH08YnI+Pjxicj4+IEJl
+Y2F1c2UgSSBjYW4gbm90IHVzZSBsaW51eDE2IGluIEdydWIyIEVGSSwgSSB1c2Ugb25seSBsaW51
+eCBidXQgdGhpcyA8YnI+PiBjcmVhdGVzIGEgYmxhY2tzY3JlZW4gKHdpdGggdGhlIGNoYWluaW5n
+IGl0IGRvZXMgbm90IHdvcmsgZWl0aGVyKS48YnI+Pjxicj4+IEkgYWxzbyBhc2tlZCB0aGUgZGV2
+ZWxvcGVycyBvZiB3aW1ib290IHRoZXkgc2FpZCBncnViMiBjb3VsZCBub3QgbG9hZCA8YnI+PiBF
+RkkgYmluYXJ5cyBkaXJlY3RseS48YnI+PiBTbyBJIGFzaywgaXMgdGhhdCB0aGUgY2FzZT88YnI+
+Pjxicj4+IFAuUy48YnI+PiBJIGZvdW5kIHRoaXMgbWF5YmUgdGhpcyBoZWxwczo8YnI+PiBodHRw
+czovL3N1cGVydXNlci5jb20vcXVlc3Rpb25zLzEwOTM5ODYvYm9vdC13aXRoLXdpbWJvb3QtYS13
+aW5kb3dzLXg2PGJyPj4gNC1pbWFnPGJyPj4gZS1vbi11ZWZpLTMyLWJpdHM8YnI+PGJyPldhaXQs
+IGFyZSB5b3UgdHJ5aW5nIHRvIHJ1biBXaW5kb3dzIFVFRkkgeDY0IG9uIFVFRkkgeDMyICh0byBi
+ZSBwcmVjaXNlPGJyPmlhMzIpIHBsYXRmb3JtPyBJdCBzZWVtcyB0byBtZSB0aGF0IHN1Y2ggY29u
+ZmlncyBhcmUgbm90IHN1cHBvcnRlZC48YnI+QWRkaXRpb25hbGx5LCBwYXRocyBhYm92ZSBzaG93
+IHRoYXQgeW91IGFyZSB0cnlpbmcgdG8gdXNlIGxlZ2FjeSBCSU9TIHN0dWZmLjxicj5JdCB3aWxs
+IG5vdCBydW4gb24gVUVGSSBwbGF0Zm9ybXMuIEkgdGhpbmsgdGhhdCB5b3Ugc2hvdWxkIHVzZSBt
+b3JlIG9yIGxlc3M8YnI+c29tZXRoaW5nIGxpa2UgdGhhdCAoKy8tIC9hbWQ2NCBwYXJ0KTo8YnI+
+ICAtIC9hbWQ2NC9ib290L2Jvb3Quc2RpLDxicj4gIC0gL2FtZDY0L2VmaS9taWNyb3NvZnQvYm9v
+dC9iY2QsPGJyPiAgLSAvYW1kNjQvZWZpL2Jvb3QvYm9vdHg2NC5lZmk8YnI+ICAtIC9hbWQ2NC93
+aW5wZS53aW0uPGJyPjxicj5TbywgbW9yZSBvciBsZXNzIHRoZXJlIGlzIGEgY2hhbmNlIHRoYXQg
+dGhlIGlzc3VlIGlzIG5vdCByZWxhdGVkIHRvIEdSVUIyLjxicj48YnI+RGFuaWVsPGJyPjxicj48
+YnI+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX188YnI+R3J1
+Yi1kZXZlbCBtYWlsaW5nIGxpc3Q8YnI+R3J1Yi1kZXZlbEBnbnUub3JnPGJyPmh0dHBzOi8vbGlz
+dHMuZ251Lm9yZy9tYWlsbWFuL2xpc3RpbmZvL2dydWItZGV2ZWw8YnI+PC9ibG9ja3F1b3RlPjwv
+ZGl2Pg==
 
 
