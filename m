@@ -1,54 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fVjZW-00069t-Hg
-	for mharc-grub-devel@gnu.org; Wed, 20 Jun 2018 16:19:18 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49193)
+	id 1fW0kC-0001BK-Ro
+	for mharc-grub-devel@gnu.org; Thu, 21 Jun 2018 10:39:28 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34629)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matshch@gmail.com>) id 1fVj4j-00045c-Cl
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 15:47:30 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fW0k9-0001At-UD
+	for grub-devel@gnu.org; Thu, 21 Jun 2018 10:39:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <matshch@gmail.com>) id 1fVj4i-0005qi-Ns
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 15:47:29 -0400
-Received: from mail-wr0-x234.google.com ([2a00:1450:400c:c0c::234]:47002)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <matshch@gmail.com>) id 1fVj4i-0005qO-HF
-	for grub-devel@gnu.org; Wed, 20 Jun 2018 15:47:28 -0400
-Received: by mail-wr0-x234.google.com with SMTP id v13-v6so667753wrp.13
-	for <grub-devel@gnu.org>; Wed, 20 Jun 2018 12:47:28 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=eXBboPaqsUQ5+UxH3T4AM+7ltJfSx5sWjEWbJWakcV8=;
-	b=qy8wsRVTtF/4nkT3BQZbnw03jYxkma1ZBW7EukjL6MDlPNWpLWXwojkj5w0DK9zs3m
-	yID4oAS50txHiwvgyX0o03MAc8uXa1w0HJtIAuJtmy3zqT8gXCy7BK11b069F0TeqqtY
-	U+tB4GsQZ9JG/MAfIxyWwybYcbnddUlyTMFiEwmfECWbhteoGVZo1/5gitFE9JwV+DVO
-	gzrGCT5tJ0VyYZvO010POjanpjwFMXucXwxj4aICkMDXWtcqLGQF3W1ixt8ZqkwzQF7m
-	e7kWyqa27fcF2ldBWPdSD/PK7ODQBTMK4boOlB9oIN2Mdpm1WSpsczGLVF+2qCx+V5bM
-	VTiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=eXBboPaqsUQ5+UxH3T4AM+7ltJfSx5sWjEWbJWakcV8=;
-	b=cjZyeyrHp4hYcro82/u0I+/L0Tso2FqxQhH0dEWiT28wMnj0YUKqnRNtvTesm2lIYW
-	mrx61KaGJKpg6+92AGeXFcnOChSnxjjlLZJApReR11e48heUfecFtRl5RQjyzgdLfBAy
-	Rp1kH8qa7YR3kdc1K/E9TkGhsTesI014SFV0cg/vXvnGiOEwjC3BpbLqQ/vCbIanUrQJ
-	Ng2+kDaODI/szTnK4ml4Pp4iwV0xTp8Xb8Qd9r+p1rti7GvFhAy5y4IGEWknhGScn5yz
-	VaA80LS/ngd/g8KfwpFJCgyujpjjAyZfwR5QA2PhnneH9fpg5+nokj3AQgSXs9NbC03a
-	g2SA==
-X-Gm-Message-State: APt69E0u3WyEA9E185yfciq/XwTHL/4ENuubWQJPkkyHZ1GutcqVtU6h
-	3KWKbla826DwhnxgcOADd2vzK1QhU86IuzqTKum+anv4
-X-Google-Smtp-Source: ADUXVKImABnvK21FcLxdzCtGztoUjgdOrYIj7FzkCaKydIlKay5zFBeSqSctA/SqzyMmaj51OP0qrANcRaqnH2UO5lA=
-X-Received: by 2002:adf:b1c2:: with SMTP id r2-v6mr154554wra.221.1529524046727;
-	Wed, 20 Jun 2018 12:47:26 -0700 (PDT)
-MIME-Version: 1.0
-From: Artem Leshchev <matshch@gmail.com>
-Date: Wed, 20 Jun 2018 22:47:15 +0300
-Message-ID: <CAC9-yw9HOQho30056AFFFquwNPfVT6Tb1DB-K35S5fwsXKQexw@mail.gmail.com>
-Subject: Generation of checksums.h in tests
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset="UTF-8"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:400c:c0c::234
-X-Mailman-Approved-At: Wed, 20 Jun 2018 16:19:17 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fW0k6-0004sP-PJ
+	for grub-devel@gnu.org; Thu, 21 Jun 2018 10:39:25 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:35461)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fW0k6-0004rp-EB
+	for grub-devel@gnu.org; Thu, 21 Jun 2018 10:39:22 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1845609AbeFUOjR (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 21 Jun 2018 16:39:17 +0200
+Date: Thu, 21 Jun 2018 16:39:17 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: jame88fane@gmx.de
+Cc: 'Daniel Kiper' <dkiper@net-space.pl>, grub-devel@gnu.org
+Subject: Re: Grub2 EFI: compatibility with wimboot
+Message-ID: <20180621143917.GD4455@router-fw-old.local.net-space.pl>
+References: <001001d3fcfa$a3abb880$eb032980$@gmx.de>
+	<20180615120737.GA17811@router-fw-old.local.net-space.pl>
+	<005101d404cc$5284c760$f78e5620$@gmx.de>
+	<20180620104135.GC4455@router-fw-old.local.net-space.pl>
+	<000101d408ab$3052f580$90f8e080$@gmx.de>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <000101d408ab$3052f580$90f8e080$@gmx.de>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -60,21 +46,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Jun 2018 19:47:30 -0000
+X-List-Received-Date: Thu, 21 Jun 2018 14:39:27 -0000
 
-Hello.
-I'm trying to get grub_func_test PASS and have found, that it depends
-on some pregenerated checksums (saved in grub-core/tests/checksums.h),
-which itself depends on unifont. In my environment something differs
-and checksums doesn't match.
+On Wed, Jun 20, 2018 at 05:27:23PM +0200, jame88fane@gmx.de wrote:
+> No it is windows UEFI 64bit on a UEFI 64bit platform
 
-I've found in git log that this file sometimes regenerated for new
-versions of GRUB and unifont. I wonder if there is some script to do
-this. Looks like there is should be established process for generating
-this stuff.
+Great!
 
-Other interesting question is "golden screenshots" checksums based on.
-Are they published somewhere? Can they be generated from checksums.h?
+> it doesn't matter anyway because even if I try to boot only Wimboot EFI from
+> Grub2 EFI without parameters I also get a blackscreen.
+>
+> I mean:
+>
+> menuentry "Windows 7" {
+> linux /boot/wimboot/wimboot
+>  }
+>
+> I can't get linux16 to work in EFI, can I?
 
-Looking forward for answers.
+As I can see this command is enabled on UEFI x64 platforms. However,
+there is a pretty good chance that it does not work and probably it
+should be disabled in the future on UEFI compatible platforms. Anyway,
+I have managed to boot Windows using wimboot with chainloader. It
+required some experiments and wimboot code reading.
+
+First of all you have to have an EFI System Partition (ESP) on a disk
+(probably other FAT formated partitions will work too; however, I have
+not tested that). Then you have to copy wimboot, bcd, boot.sdi and
+boot.wim to the ESP root directory. Please use UEFI x64 binaries. After
+that boot GRUB and execute following commands from its command line:
+
+  set root=(hd0,1) # This have to be an ESP.
+  chainloader /wimboot rawbcd rawwim
+  boot
+
+By the way, wimboot command line processing is very crude. It is sad
+that it does not accept paths to required files. I hope that it will
+be fixed at some point.
+
+There is also another option. Copy follwing files to an ESP:
+  - /amd64/efi/boot/bootx64.efi -> ESP:/efi/microsoft/boot/bootx64.efi
+    (do not use /amd64/bootmgr.efi; it is designated for ISO images;
+    it will not work; additionally, destination does no matter in this
+    case; directory and file name can be arbitrary one),
+  - /amd64/boot/boot.sdi -> ESP:/boot/boot.sdi
+  - /amd64/efi/microsoft/boot/bcd -> ESP:/efi/microsoft/boot/bcd
+  - /amd64/winpe.wim -> ESP:/sources/boot.wim
+
+After that boot GRUB and execute follwing commands from its
+command line:
+
+  set root=(hd0,1) # This have to be an ESP.
+  chainloader /efi/microsoft/boot/bootx64.efi
+  boot
+
+You are done! Have a fun!
+
+WRT GRUB linux command. I think that there is a bug or lack of support
+in GRUB and/or wimboot for something. Probably this is small thing.
+Sadly I do not have time to investigate it further. If somebody would
+like to take a look at the issue and prepare the patches then I am happy
+to review them.
+
+FYI, I have tested that with GRUB upstream.
+
+By the way, I think that it is worth putting this doc at iPXE webpage
+and/or GRUB doc. Any volunteers?
+
+Daniel
 
