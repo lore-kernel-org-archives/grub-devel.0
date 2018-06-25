@@ -1,61 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fXUry-0002pE-JU
-	for mharc-grub-devel@gnu.org; Mon, 25 Jun 2018 13:01:38 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40056)
+	id 1fXUrz-0002qS-GJ
+	for mharc-grub-devel@gnu.org; Mon, 25 Jun 2018 13:01:39 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40055)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1fXUrw-0002nL-RZ
+	(envelope-from <leif.lindholm@linaro.org>) id 1fXUrw-0002nK-RX
 	for grub-devel@gnu.org; Mon, 25 Jun 2018 13:01:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1fXUru-00009q-W9
+	(envelope-from <leif.lindholm@linaro.org>) id 1fXUru-00009Z-9A
 	for grub-devel@gnu.org; Mon, 25 Jun 2018 13:01:36 -0400
-Received: from mail-wr0-x22d.google.com ([2a00:1450:400c:c0c::22d]:41978)
+Received: from mail-wm0-x244.google.com ([2a00:1450:400c:c09::244]:33468)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1fXUru-00009Q-Ok
+	id 1fXUru-00008v-2Q
 	for grub-devel@gnu.org; Mon, 25 Jun 2018 13:01:34 -0400
-Received: by mail-wr0-x22d.google.com with SMTP id h10-v6so14404035wrq.8
-	for <grub-devel@gnu.org>; Mon, 25 Jun 2018 10:01:34 -0700 (PDT)
+Received: by mail-wm0-x244.google.com with SMTP id z6-v6so13066244wma.0
+	for <grub-devel@gnu.org>; Mon, 25 Jun 2018 10:01:33 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=mkotTZ4KCtIRGED59CqXREq9kOxkR2zKzSgPtFOo+E4=;
-	b=QdI5LoEVZUOH/qb14ErUZ+nApLrsJsaElv8j1j6QXJjXhFkUH6DccOkTZW31V9vVmA
-	Lpb2hsUYm+MBP6yt2b9Xx1OJAsMRYXeuPCuep4ab61GZWsu4nsT2t9VZOI/mm2Q6oK26
-	GuNhlsoQFPKDwDMv+HIh3U081cTNa4IJQKIsg=
+	h=from:to:cc:subject:date:message-id;
+	bh=fpLi/86O3XEP0Dk3cplLUn8XBp25mlxbauxIwHELcnk=;
+	b=MDzUNCz8C1HzFF7+V+OO6JtmnYYq0iLd9Kswnii2HWTlm3674c8Azg/LrBMcLUq7MP
+	FcNuEGQTodlvhhVQ9763MKbcirau83A3uZBg2gpJGZQde13RPugu2JpDC9h2+QGlH5P6
+	wFvJa47Z9XTU1NNWsHpwzSiru3ENv86CJX4xg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=mkotTZ4KCtIRGED59CqXREq9kOxkR2zKzSgPtFOo+E4=;
-	b=BgJwLsWxoM82giFMUPscOuGXcpOpNkXchXT6MeX8biSXjYVmv7JtUg+K+W9G1ZKk0z
-	pjAm/TSSFs40j7GN+PYjgrTt+X1y0PUjeACg75ZKR6LG4l+fppjfJkrZldrEE/nnC3SE
-	4NOsDm44oi0r8lXyntq7wMcIlmYy5EtQBydyQQPWse44XdoMaEwqievMbEeQqXbyctAv
-	i4930TmSb/SyCCZV7N4QKHbCEvtLOFr/YjOGDlmTHgRiwFseQSpL0hlNKvcpQVvt0m3j
-	u6KRwrZXKi2sOjsATWeZ+QO6c8UWD2ucsewKzzqoySD8cSHIc/emOZFToK0E4i9nk6Wy
-	NdBw==
-X-Gm-Message-State: APt69E2Ld1weGLANSYWnUzyWgzi8+ePyzXXSRjL8aishuF6Wj0fB0i2V
-	q02uniSEohuPZQ+vdYOsnvMPrjcrdDU=
-X-Google-Smtp-Source: AAOMgpd8HypG+l1wn74mV/LCJ7rsNH2x2UbSzu+8YMbSj50FeuRTS0gIi0hGeAMi6meCEHRMPpTcgA==
-X-Received: by 2002:adf:af27:: with SMTP id
-	z36-v6mr2319288wrc.59.1529946093272; 
-	Mon, 25 Jun 2018 10:01:33 -0700 (PDT)
+	h=x-gm-message-state:from:to:cc:subject:date:message-id;
+	bh=fpLi/86O3XEP0Dk3cplLUn8XBp25mlxbauxIwHELcnk=;
+	b=eaWmyPq72EESwGehvDa4szKcaVkr2pmqaqGy9tTdwIPy0F8k9WZb3Vix1RNQWqYW1G
+	I0GJr+kWX7K5SgH6pNivWvkynOw4LX36E4HP1DcnyC4mjJ8tDMKNKB1+qjf1Wnyjk4mY
+	jukMQp4zSWJUa43IJCKeI0YWu5ZWABiRnODQw8Ag/ybrMDc8G+L1g2zSb4brjVSWxC1I
+	vCjwVI4b8sCB8TUQdwHqG9iGMljNmEJHToir5X9BQ3tSJsx4K1ntNU8pZSnS1HfN7BfF
+	bJ57/WRH6/o4sWYkjcrAdJhwYHHyumDVsPzhCm4MykCadf6ST80RmS1opBFpou6s9Xhq
+	LZ7A==
+X-Gm-Message-State: APt69E3JSwPgxgnHcPeeeqxQLg4HIZsr+noAQcxIyBPbchRvGiaVl7GX
+	o0ADTsu1yRG9xAkEtF3R4RSqit5moaU=
+X-Google-Smtp-Source: ADUXVKIs7Wm7qMS1xg4cHoXcfKFznIHr46TQUBFIKnlpp2LHaXecqikk2yYlE6ZHDhYtlE6eDErO7g==
+X-Received: by 2002:a1c:8893:: with SMTP id
+	k141-v6mr1625034wmd.133.1529946091686; 
+	Mon, 25 Jun 2018 10:01:31 -0700 (PDT)
 Received: from vanye.hemma.eciton.net
 	(cpc92302-cmbg19-2-0-cust304.5-4.cable.virginm.net. [82.1.209.49])
 	by smtp.gmail.com with ESMTPSA id
-	m58-v6sm23881459wrf.61.2018.06.25.10.01.31
+	m58-v6sm23881459wrf.61.2018.06.25.10.01.30
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 25 Jun 2018 10:01:32 -0700 (PDT)
+	Mon, 25 Jun 2018 10:01:30 -0700 (PDT)
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH 1/2] commands/file: use definitions from arm/linux.h
-Date: Mon, 25 Jun 2018 18:01:28 +0100
-Message-Id: <20180625170129.23106-2-leif.lindholm@linaro.org>
+Subject: [PATCH 0/2] use arm*/linux.h for file command
+Date: Mon, 25 Jun 2018 18:01:27 +0100
+Message-Id: <20180625170129.23106-1-leif.lindholm@linaro.org>
 X-Mailer: git-send-email 2.11.0
-In-Reply-To: <20180625170129.23106-1-leif.lindholm@linaro.org>
-References: <20180625170129.23106-1-leif.lindholm@linaro.org>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:400c:c0c::22d
+X-Received-From: 2a00:1450:400c:c09::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -67,56 +64,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Jun 2018 17:01:38 -0000
+X-List-Received-Date: Mon, 25 Jun 2018 17:01:37 -0000
 
-Clean up code for matching IS_ARM slightly by making use of struct
-linux_arm_kernel_header and GRUB_LINUX_ARM_MAGIC_SIGNATURE.
+We now have pretty, architecture-safe, structs and macros for
+kernel image headers and magic values. Use this to get rid of
+some hardcoding in the "file" command.
 
-Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
----
- grub-core/commands/file.c | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+Leif Lindholm (2):
+  commands/file: use definitions from arm/linux.h
+  commands/file: use definitions from arm64/linux.h
 
-diff --git a/grub-core/commands/file.c b/grub-core/commands/file.c
-index 63c84499b..b0fb524b3 100644
---- a/grub-core/commands/file.c
-+++ b/grub-core/commands/file.c
-@@ -27,6 +27,7 @@
- #include <grub/elf.h>
- #include <grub/xen_file.h>
- #include <grub/efi/pe32.h>
-+#include <grub/arm/linux.h>
- #include <grub/i386/linux.h>
- #include <grub/xnu.h>
- #include <grub/machoload.h>
-@@ -383,21 +384,18 @@ grub_cmd_file (grub_extcmd_context_t ctxt, int argc, char **args)
-       }
-     case IS_ARM_LINUX:
-       {
--	grub_uint32_t sig, sig_pi;
--	if (grub_file_read (file, &sig_pi, 4) != 4)
-+	struct linux_arm_kernel_header lh;
-+	if (grub_file_read (file, &lh, sizeof (lh)) != sizeof (lh))
- 	  break;
--	/* Raspberry pi.  */
--	if (sig_pi == grub_cpu_to_le32_compile_time (0xea000006))
-+	/* Short forward branch in A32 state (for Raspberry pi kernels).  */
-+	if (lh.code0 == grub_cpu_to_le32_compile_time (0xea000006))
- 	  {
- 	    ret = 1;
- 	    break;
- 	  }
- 
--	if (grub_file_seek (file, 0x24) == (grub_size_t) -1)
--	  break;
--	if (grub_file_read (file, &sig, 4) != 4)
--	  break;
--	if (sig == grub_cpu_to_le32_compile_time (0x016f2818))
-+	if (lh.magic ==
-+	    grub_cpu_to_le32_compile_time (GRUB_LINUX_ARM_MAGIC_SIGNATURE))
- 	  {
- 	    ret = 1;
- 	    break;
+ grub-core/commands/file.c | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
+
 -- 
 2.11.0
 
