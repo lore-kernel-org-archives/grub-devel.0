@@ -1,34 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fZxzv-00073r-Un
-	for mharc-grub-devel@gnu.org; Mon, 02 Jul 2018 08:32:03 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58687)
+	id 1fZy9C-0002Y1-0k
+	for mharc-grub-devel@gnu.org; Mon, 02 Jul 2018 08:41:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60436)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fZxzs-00073b-Ty
-	for grub-devel@gnu.org; Mon, 02 Jul 2018 08:32:02 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fZy9A-0002Wt-1V
+	for grub-devel@gnu.org; Mon, 02 Jul 2018 08:41:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fZxzn-0006tC-Vz
-	for grub-devel@gnu.org; Mon, 02 Jul 2018 08:32:00 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:38133)
+	(envelope-from <dkiper@net-space.pl>) id 1fZy96-0002vP-24
+	for grub-devel@gnu.org; Mon, 02 Jul 2018 08:41:36 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:38158)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fZxzn-0006qg-JG
-	for grub-devel@gnu.org; Mon, 02 Jul 2018 08:31:55 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fZy95-0002uv-ML
+	for grub-devel@gnu.org; Mon, 02 Jul 2018 08:41:31 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1848188AbeGBMbt (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 2 Jul 2018 14:31:49 +0200
-Date: Mon, 2 Jul 2018 14:31:49 +0200
+	id S1848192AbeGBMlV (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 2 Jul 2018 14:41:21 +0200
+Date: Mon, 2 Jul 2018 14:41:21 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: alexander.boettcher@genode-labs.com, GNUtoo@no-log.org,
-	ignat@cloudflare.com, yanvasilij@gmail.com
-Cc: grub-devel@gnu.org
-Subject: Re: GRUB multiboot_elfxx.c issue
-Message-ID: <20180702123149.GA1111@router-fw-old.local.net-space.pl>
-References: <CAATv5WbNhYWf6kGLwBOfo1QD9ifqttCAN1y0drn_EUURGb4Z+w@mail.gmail.com>
-	<20180702133932.332897a8@second-laptop.localdomain>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: "phcoder@gmail.com" <phcoder@gmail.com>,
+	"Nath, Arindam" <Arindam.Nath@amd.com>
+Subject: Re: [PATCH] i386/linux: add support for ext_lfb_base
+Message-ID: <20180702124121.GB1111@router-fw-old.local.net-space.pl>
+References: <20180627145541.3652-1-arindam.nath@amd.com>
+	<MWHPR12MB151856BE5AE4D70ACAD82A639C4E0@MWHPR12MB1518.namprd12.prod.outlook.com>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180702133932.332897a8@second-laptop.localdomain>
+In-Reply-To: <MWHPR12MB151856BE5AE4D70ACAD82A639C4E0@MWHPR12MB1518.namprd12.prod.outlook.com>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -44,33 +44,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 02 Jul 2018 12:32:02 -0000
+X-List-Received-Date: Mon, 02 Jul 2018 12:41:37 -0000
 
-On Mon, Jul 02, 2018 at 01:39:32PM +0200, Denis 'GNUtoo' Carikli wrote:
-> On Mon, 2 Jul 2018 15:21:05 +0500
-> yanvasilij yan <yanvasilij@gmail.com> wrote:
->
-> > Hello!
-> Hi,
->
-> > I suppose there is error
-> > in ./grub-core/loader/multiboot_elfxx.c in 130 line. Becose of it I
-> > get a error:
+On Fri, Jun 29, 2018 at 12:18:29PM +0000, Nath, Arindam wrote:
+> > -----Original Message-----
+> > From: Arindam Nath <anath.amd@gmail.com> On Behalf Of Arindam Nath
+> > Sent: Wednesday, June 27, 2018 8:26 PM
+> > To: grub-devel@gnu.org
+> > Cc: Nath, Arindam <Arindam.Nath@amd.com>
+> > Subject: [PATCH] i386/linux: add support for ext_lfb_base
 > >
-> > loader/multiboot_elfxx.c: In function ???grub_multiboot_load_elf64???:
-> > loader/multiboot_elfxx.c:130:28: error: ???relocatable??? undeclared
-> > (first use in this function)
-> >    "load_base_addr=0x%x\n", relocatable,
-> You the patch I just sent for fixing that:
-> https://lists.gnu.org/archive/html/grub-devel/2018-06/msg00102.html
+> > The EFI Graphics Output Protocol can return a 64-bit
+> > linear frame buffer address in some firmware/BIOS
+> > implementations. We currently only store the lower
+> > 32-bits in the lfb_base. This will eventually be
+> > passed to Linux kernel and the efifb driver will
+> > incorrectly interpret the framebuffer address as
+> > 32-bit address.
+> >
+> > The Linux kernel has already added support to handle
+> > 64-bit linear framebuffer address in the efifb driver
+> > since quite some time now.
+> >
+> > This patch adds the support for 64-bit linear frame
+> > buffer address in GRUB to address the above mentioned
+> > scenario.
+> >
+> > Signed-off-by: Arindam Nath <arindam.nath@amd.com>
+> > ---
+> >  grub-core/loader/i386/linux.c | 2 ++
+> >  include/grub/i386/linux.h     | 5 ++++-
+> >  2 files changed, 6 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+> > index 083f9417c..1644e8132 100644
+> > --- a/grub-core/loader/i386/linux.c
+> > +++ b/grub-core/loader/i386/linux.c
+> > @@ -306,6 +306,8 @@ grub_linux_setup_video (struct linux_kernel_params
+> > *params)
+> >    params->lfb_line_len = mode_info.pitch;
+> >
+> >    params->lfb_base = (grub_size_t) framebuffer;
+> > +  params->ext_lfb_base = (grub_size_t) (((grub_uint64_t)(grub_size_t)
+> > framebuffer) >> 32);
+> > +  params->capabilities |= VIDEO_CAPABILITY_64BIT_BASE;
+> >    params->lfb_size = ALIGN_UP (params->lfb_line_len * params->lfb_height,
+> > 65536);
+> >
+> >    params->red_mask_size = mode_info.red_mask_size;
+> > diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
+> > index da0ca3b83..e3f91e7c0 100644
+> > --- a/include/grub/i386/linux.h
+> > +++ b/include/grub/i386/linux.h
+> > @@ -188,8 +188,11 @@ struct linux_kernel_params
+> >    grub_uint16_t lfb_pages;		/* 32 */
+> >    grub_uint16_t vesa_attrib;		/* 34 */
+> >    grub_uint32_t capabilities;		/* 36 */
+> > +#define VIDEO_CAPABILITY_SKIP_QUIRKS	(1 << 0)
+> > +#define VIDEO_CAPABILITY_64BIT_BASE	(1 << 1)	/* Frame buffer base
+> > is 64-bit */
+> > +  grub_uint32_t ext_lfb_base;		/* 3a */
+> >
+> > -  grub_uint8_t padding3[0x40 - 0x3a];
+> > +  grub_uint8_t padding3[0x40 - 0x3e];
+> >
+> >    grub_uint16_t apm_version;		/* 40 */
+> >    grub_uint16_t apm_code_segment;	/* 42 */
+> > --
+> > 2.17.1
 >
-> As I didn't have any comments on it yet, I don't know if it's the
-> proper way to fix it though.
+> Could you help review the changes?
 
-This is the proper way. Thanks for doing that. Patch pushed and build tested.
-Starting from now I will push only at least build tested patches.
+I have just come back from the vacation. So, I will take a look
+at this probably this week after clearing my backlog.
 
-Alex, next time please do full testing of your patches.
+By the way, please remember that the reviewers are also busy with
+other stuff and they may not be able to review the patches on day
+to day basis. So, please give them a week or two to do that. If this
+does not happen in that timeframe then just bump the thread but
+not earlier please.
 
 Daniel
 
