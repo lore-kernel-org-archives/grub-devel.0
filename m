@@ -1,68 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fajJC-0004PB-Th
-	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2018 11:03:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48831)
+	id 1falH9-0000wh-Sy
+	for mharc-grub-devel@gnu.org; Wed, 04 Jul 2018 13:09:07 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53265)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1fajJA-0004Np-GM
-	for grub-devel@gnu.org; Wed, 04 Jul 2018 11:03:05 -0400
+	(envelope-from <awilliam@redhat.com>) id 1falH3-0000w8-Ls
+	for grub-devel@gnu.org; Wed, 04 Jul 2018 13:09:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1fajJ7-0000kD-DS
-	for grub-devel@gnu.org; Wed, 04 Jul 2018 11:03:04 -0400
-Received: from userp2120.oracle.com ([156.151.31.85]:53610)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1fajJ7-0000jq-2u
-	for grub-devel@gnu.org; Wed, 04 Jul 2018 11:03:01 -0400
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
-	by userp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w64EwvF1079880; Wed, 4 Jul 2018 15:02:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2017-10-26;
-	bh=70mPSn7WZsFToUtmEXr2pJOUDEqBAVR2o4n5whLNUp4=;
-	b=cTKlDOXnd2N5CYSz7xmssqLJLGpFq9TdooQiKsLbmhpoKZjIDIxGZwELfj8ex4pcO3Yv
-	Rr4xM3bNfymGQ7MIDD9FRmutfWL6ZI2K6OddphbjpkaE51+ivHsVv8TcjNR6I9QHFQqx
-	pap8YKZHGFkoCTexrDmEBUXYPDwKsw8oDTjCt/4RtDH4Vhy42fJzjsEJyG+jKQi4rRZ6
-	BJ54Y3LsBIj6YSf/aLkY3s1cdE7cxnmrz6mWWOKyB91eh29yz44e0YPyy98T7VhO7X0c
-	m7fqQut0uYJC5sGf6rzegq2HDoSSLNlFOmAnc91dB+OZ0rfAdQjuCHikypd1yhCTjB6Y
-	mg== 
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp2120.oracle.com with ESMTP id 2k0dnjk3yb-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 04 Jul 2018 15:02:59 +0000
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w64F2wTn016119
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Wed, 4 Jul 2018 15:02:58 GMT
-Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w64F2veh014116;
-	Wed, 4 Jul 2018 15:02:58 GMT
-Received: from olila.local.net-space.pl (/10.175.166.148)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 04 Jul 2018 08:02:57 -0700
-Date: Wed, 4 Jul 2018 17:02:53 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Hans de Goede <hdegoede@redhat.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] EFI: console: Fix the "enter" key not working on X86
-	tablets
-Message-ID: <20180704150253.GE26572@olila.local.net-space.pl>
-References: <20180626181501.20755-1-hdegoede@redhat.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180626181501.20755-1-hdegoede@redhat.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8943
-	signatures=668704
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=716
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1806210000 definitions=main-1807040172
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 156.151.31.85
+	(envelope-from <awilliam@redhat.com>) id 1falGz-0005ZT-Cd
+	for grub-devel@gnu.org; Wed, 04 Jul 2018 13:09:01 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:57526)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <awilliam@redhat.com>) id 1falGz-0005YT-3G
+	for grub-devel@gnu.org; Wed, 04 Jul 2018 13:08:57 -0400
+Received: from smtp.corp.redhat.com (int-mx06.intmail.prod.int.phx2.redhat.com
+	[10.5.11.16])
+	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mx1.redhat.com (Postfix) with ESMTPS id 6B24E5F73A
+	for <grub-devel@gnu.org>; Wed,  4 Jul 2018 17:08:55 +0000 (UTC)
+Received: from mail.happyassassin.net (ovpn-116-110.phx2.redhat.com
+	[10.3.116.110])
+	by smtp.corp.redhat.com (Postfix) with ESMTPS id AD12617245;
+	Wed,  4 Jul 2018 17:08:54 +0000 (UTC)
+Message-ID: <e112a05b8254cbe1305e7715378ce1b0cf8f4344.camel@redhat.com>
+Authentication-Results: mail.happyassassin.net;
+	dmarc=none (p=none dis=none) header.from=redhat.com
+Subject: Patch: allow the 'python' used to run gentpl.py to be configured
+From: Adam Williamson <awilliam@redhat.com>
+To: grub-devel@gnu.org, pjones@redhat.com
+Date: Wed, 04 Jul 2018 10:08:53 -0700
+Organization: Red Hat
+Content-Type: multipart/mixed; boundary="=-E7KtJ+BqMRwExrhO96nP"
+User-Agent: Evolution 3.29.3 (3.29.3-1.fc29) 
+Mime-Version: 1.0
+X-Scanned-By: MIMEDefang 2.79 on 10.5.11.16
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
+	(mx1.redhat.com [10.5.110.39]);
+	Wed, 04 Jul 2018 17:08:55 +0000 (UTC)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -74,32 +51,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Jul 2018 15:03:05 -0000
+X-List-Received-Date: Wed, 04 Jul 2018 17:09:06 -0000
 
-On Tue, Jun 26, 2018 at 08:15:01PM +0200, Hans de Goede wrote:
-> Most 8" or 7" x86 Windows 10 tablets come with volume up/down buttons and
-> a power-button. In their UEFI these are almost always mapped to arrow
-> up/down and enter.
->
-> Pressing the volume buttons (sometimes by accident) will stop the
-> menu countdown, but the power-button / "enter" key was not being recognized
-> as enter, so the user would be stuck at the grub menu.
->
-> The problem is that these tablets send scan_code 13 or 0x0d for the
-> power-button, which officialy maps to the F3 key. They also set
-> unicode_char to 0x0d.
->
-> This commit recognizes the special case of both scan_code and unicode_char
-> being set to 0x0d and treats this as an enter key press.
->
-> This fixes things getting stuck at the grub-menu and allows the user
-> to choice a grub-menu entry using the buttons on the tablet.
->
-> Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+--=-E7KtJ+BqMRwExrhO96nP
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
 
-If there are no objections I will apply this in a week or so.
+A patch from Jonathan McCune back in 2015 allowed build-time
+configuration of the python interpreter used in autogen.sh. However,
+this doesn't cover the whole build process, as we still have use of
+'python' hardcoded into Makefile.common when running gentpl.py (the
+script's own shebang is ignored). This patch allows you to set the make
+variable 'PYTHONBIN' to change the interpreter used to run gentpl.py.
+With this, it's possible to build grub on Fedora with 'PYTHON=python3
+autogen.sh' and 'make PYTHONBIN=python3', without python2 installed at
+all, and the build succeeds.
+-- 
+Adam Williamson
+Fedora QA Community Monkey
+IRC: adamw | Twitter: AdamW_Fedora | XMPP: adamw AT happyassassin . net
+http://www.happyassassin.net
+--=-E7KtJ+BqMRwExrhO96nP
+Content-Disposition: attachment;
+	filename*0=0001-Make-python-interpreter-used-to-run-gentpl.py-config.pat;
+	filename*1=ch
+Content-Type: text/x-patch;
+	name="0001-Make-python-interpreter-used-to-run-gentpl.py-config.patch";
+	charset="UTF-8"
+Content-Transfer-Encoding: base64
 
-Daniel
+RnJvbSAxMTFlOWQ1NGMxYzViZDU3ZDY1ZDA5NTQ5ODMxY2I2YzRhMzdmNTMwIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBBZGFtIFdpbGxpYW1zb24gPGF3aWxsaWFtQHJlZGhhdC5jb20+
+CkRhdGU6IFdlZCwgNCBKdWwgMjAxOCAwOTo1NTo1MiAtMDcwMApTdWJqZWN0OiBbUEFUQ0hdIE1h
+a2UgcHl0aG9uIGludGVycHJldGVyIHVzZWQgdG8gcnVuIGdlbnRwbC5weSBjb25maWd1cmFibGUK
+CmdlbnRwbC5weSBpcyBweXRob24yLzMtYWdub3N0aWMsIGJ1dCB0aGVyZSdzIG5vIHdheSB0byBj
+YXVzZSBpdAp0byBiZSBydW4gd2l0aCBhbnkgaW50ZXJwcmV0ZXIgb3RoZXIgdGhhbiAncHl0aG9u
+JywgaXQncyBqdXN0CmhhcmQtY29kZWQgaW50byBNYWtlZmlsZS5jb21tb24gdGhhdCB3YXkuIEFk
+anVzdCB0aGF0IHRvIGFsbG93CmEgbWFrZSB2YXJpYWJsZSBQWVRIT05CSU4gdG8gYmUgc2V0IHRv
+IHRoZSBkZXNpcmVkIGludGVycHJldGVyLgpUaGlzIHdpbGwgbWFrZSBpdCBlYXNpZXIgaW4gc2l0
+dWF0aW9ucyB3aGVyZSB3ZSBzcGVjaWZpY2FsbHkKd2FudCB0byBidWlsZCB3aXRoICdweXRob24y
+JyBvciAncHl0aG9uMycgb3Igd2hhdGV2ZXIuCgpTaWduZWQtb2ZmLWJ5OiBBZGFtIFdpbGxpYW1z
+b24gPGF3aWxsaWFtQHJlZGhhdC5jb20+Ci0tLQogY29uZi9NYWtlZmlsZS5jb21tb24gfCA3ICsr
+KysrLS0KIDEgZmlsZSBjaGFuZ2VkLCA1IGluc2VydGlvbnMoKyksIDIgZGVsZXRpb25zKC0pCgpk
+aWZmIC0tZ2l0IGEvY29uZi9NYWtlZmlsZS5jb21tb24gYi9jb25mL01ha2VmaWxlLmNvbW1vbgpp
+bmRleCAzMTFkYTYxYzYuLmE2ZTA1Y2Q5MSAxMDA2NDQKLS0tIGEvY29uZi9NYWtlZmlsZS5jb21t
+b24KKysrIGIvY29uZi9NYWtlZmlsZS5jb21tb24KQEAgLTUsNiArNSw5IEBAIENGTEFHU19QTEFU
+Rk9STT0KIGV4cG9ydCBMQ19DT0xMQVRFIDo9IEMKIHVuZXhwb3J0IExDX0FMTAogCisjIGRlZmF1
+bHQgcHl0aG9uIGlzICdweXRob24nLCBjYW4gYmUgb3ZlcnJpZGRlbgorUFlUSE9OQklOID0gcHl0
+aG9uCisKICMgUGxhdGZvcm0gc3BlY2lmaWMgb3B0aW9ucwogaWYgQ09ORF9zcGFyYzY0X2llZWUx
+Mjc1CiAgIExERkxBR1NfUExBVEZPUk0gPSAtV2wsLW1lbGY2NF9zcGFyYwpAQCAtMTI4LDExICsx
+MzEsMTEgQEAgQlVJTFRfU09VUkNFUyA9CiAKIC5QUkVDSU9VUzogJCh0b3Bfc3JjZGlyKS9NYWtl
+ZmlsZS51dGlsLmFtCiAkKHRvcF9zcmNkaXIpL01ha2VmaWxlLnV0aWwuYW06ICQodG9wX3NyY2Rp
+cikvZ2VudHBsLnB5ICQodG9wX3NyY2RpcikvTWFrZWZpbGUudXRpbC5kZWYgJCh0b3Bfc3JjZGly
+KS9NYWtlZmlsZS51dGlsZ2NyeS5kZWYKLQlweXRob24gJF4gPiAkQC5uZXcgfHwgKHJtIC1mICRA
+Lm5ldzsgZXhpdCAxKQorCSQoUFlUSE9OQklOKSAkXiA+ICRALm5ldyB8fCAocm0gLWYgJEAubmV3
+OyBleGl0IDEpCiAJbXYgJEAubmV3ICRACiAKIC5QUkVDSU9VUzogJCh0b3Bfc3JjZGlyKS9ncnVi
+LWNvcmUvTWFrZWZpbGUuY29yZS5hbQogJCh0b3Bfc3JjZGlyKS9ncnViLWNvcmUvTWFrZWZpbGUu
+Y29yZS5hbTogJCh0b3Bfc3JjZGlyKS9nZW50cGwucHkgJCh0b3Bfc3JjZGlyKS9ncnViLWNvcmUv
+TWFrZWZpbGUuY29yZS5kZWYgJCh0b3Bfc3JjZGlyKS9ncnViLWNvcmUvTWFrZWZpbGUuZ2NyeS5k
+ZWYKIAlpZiBbICJ4JCRHUlVCX0NPTlRSSUIiICE9IHggXTsgdGhlbiBlY2hvICJZb3UgbmVlZCB0
+byBydW4gLi9hdXRvZ2VuLnNoIG1hbnVhbGx5LiIgPiYyOyBleGl0IDE7IGZpCi0JcHl0aG9uICRe
+ID4gJEAubmV3IHx8IChybSAtZiAkQC5uZXc7IGV4aXQgMSkKKwkkKFBZVEhPTkJJTikgJF4gPiAk
+QC5uZXcgfHwgKHJtIC1mICRALm5ldzsgZXhpdCAxKQogCW12ICRALm5ldyAkQAotLSAKMi4xOC4w
+LnJjMgoK
+
+
+--=-E7KtJ+BqMRwExrhO96nP--
+
 
