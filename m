@@ -1,61 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fca2H-0000LM-BN
+	id 1fca2H-0000LY-Hz
 	for mharc-grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44240)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44239)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1fca2D-0000H6-QW
+	(envelope-from <leif.lindholm@linaro.org>) id 1fca2D-0000H5-QV
 	for grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1fca2B-0002fl-Pu
+	(envelope-from <leif.lindholm@linaro.org>) id 1fca29-0002fE-R8
 	for grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:13 -0400
-Received: from mail-wr1-x441.google.com ([2a00:1450:4864:20::441]:45227)
+Received: from mail-wr1-x443.google.com ([2a00:1450:4864:20::443]:45228)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1fca2B-0002fW-JW
-	for grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:11 -0400
-Received: by mail-wr1-x441.google.com with SMTP id u7-v6so11824195wrn.12
-	for <grub-devel@gnu.org>; Mon, 09 Jul 2018 10:33:11 -0700 (PDT)
+	id 1fca29-0002eh-Dw
+	for grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:09 -0400
+Received: by mail-wr1-x443.google.com with SMTP id u7-v6so11824072wrn.12
+	for <grub-devel@gnu.org>; Mon, 09 Jul 2018 10:33:08 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=KVajlpE5s632frBnorjrIL41ZuT3aGtJVGETvBOrfBk=;
-	b=hh0pKU/uWK9V/F5npy24IMIBIOpxk1ya/DWMuUjYZ9fMoh952yIVwZwlPm3sJbttG4
-	+dH029R+RGUHnsUJ3lHbpQ8+wYvU9kg7B9sTOEJiO626kJ1altNQTQ9LyTFHtvi0WHCH
-	0Z0jnJ1b3ki7CPYcvWlpObKHqCnKv2m/mM2Jk=
+	h=from:to:cc:subject:date:message-id;
+	bh=DBPBZUKCPvYkyenaC4+EawWRcT4Ddez9CtMdw9okrxU=;
+	b=gxbrs/q0e+mRbaZOC/TIhcz+Leu1Qe5TQy/r2r2JQKxqxTMR/nOC9eGn5Knb1mR5ds
+	DUMS5hCr+Zi1ufdnZbjEngHHXhFO5ZhuNUUHt3G/RrsG6NtroxvS8X/5qloVFn+w+oiA
+	xtqp/ea1OPSQyWIFUAvjYt1YvKJRPYeEhtfac=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=KVajlpE5s632frBnorjrIL41ZuT3aGtJVGETvBOrfBk=;
-	b=GPfmqqCcpdz3quTORdB4UgmLVhngiirfH+FiNljVgcTBjmmAXLwoa/S4OksCqM9+Tp
-	tlW5sCKVynVB9Ap1rj88TrbkUfC1DXtw4VLIyXnHZXAT2+NoB62dtPnH59FwegqXPz0q
-	nRe9VwkiOiJ7R8cTRLJYWIeLUirzfvfdjeL1znhI1fLoKppwafj4ikkPpPOMBt52F/vl
-	xkobBri4Wy/2yuVf0wMcwqm9CiFoCWuucYwzJayf+rCkD+mqXOfI6jiZYSAutF2PBEeY
-	rXFqxX6Hbj3RvRhnBX54lOupVj/YpT4iDDZbeqp4cZ0XhJIrhNLm6ClpOxUGh601iKzO
-	CUGw==
-X-Gm-Message-State: APt69E1HFbgrv8Mc3z4bYhrKtbgu6r4BtgLE11qYeHupQ0CnjVFOnuv/
-	+Yxc8OLJx5G50rOqU8SEpSKSdxLf2j4=
-X-Google-Smtp-Source: AAOMgpcvUD9PClNiUIQv24X7BfFsccTMHluq39a7pawCCwhXCXCGne4lUGW12SSye+ZwXBRkeNtRSQ==
-X-Received: by 2002:a5d:4e49:: with SMTP id
-	r9-v6mr14272545wrt.27.1531157590323; 
-	Mon, 09 Jul 2018 10:33:10 -0700 (PDT)
+	h=x-gm-message-state:from:to:cc:subject:date:message-id;
+	bh=DBPBZUKCPvYkyenaC4+EawWRcT4Ddez9CtMdw9okrxU=;
+	b=h0J3/AClx1CLo28k6nxNeRz+3GVZeTHQMXigDVh806kuVj1kBOpZvcNpDD78Ao4exl
+	inr14ZdInmVLut3/1bu7pa06UBuGPG9BjXunBai9cRpGz6mUT+YbL5b0H2F347cjjWuU
+	3cEqvxGKRLO2p1Z8sEN0Gv0z2uNHGi/wvDGnPtceu/iJ5J3igOO9PqR5IZSoCouJekWZ
+	pX6SHHEPf9wkJZVYM3/Z3IVktyEXeDKCOtlGULZVKh3zayTZmMeODj0rXvaTrqwQLr1/
+	B1W4dHEJI8yzQpBjx4zxHJT+AEl9m8jEnd8cWSBQb6L4ZqT2Gs6F6cC4SGpXyXxlgcpU
+	Gd8g==
+X-Gm-Message-State: APt69E2JSJlU+9Sfafy22ya82vQNYrdKCNkTXNh8gZz6IdRQsbtv9mxe
+	XXXeVFuI68+Zgc3ERXLvETL1L/ZDgDo=
+X-Google-Smtp-Source: AAOMgpdzaTIxRXd8H7HUotY9i+xUgLdFaD4n9KjVSHcpXvPdnOABLl/L+kenYq7RTWT/UhSdIIZOvA==
+X-Received: by 2002:adf:fc45:: with SMTP id
+	e5-v6mr10298968wrs.157.1531157587351; 
+	Mon, 09 Jul 2018 10:33:07 -0700 (PDT)
 Received: from vanye.hemma.eciton.net
 	(cpc92302-cmbg19-2-0-cust304.5-4.cable.virginm.net. [82.1.209.49])
 	by smtp.gmail.com with ESMTPSA id
-	p3-v6sm27742988wrg.47.2018.07.09.10.33.08
+	p3-v6sm27742988wrg.47.2018.07.09.10.33.06
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 09 Jul 2018 10:33:09 -0700 (PDT)
+	Mon, 09 Jul 2018 10:33:06 -0700 (PDT)
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v4 2/6] efi: add grub_efi_get_ram_base() function for arm64
-Date: Mon,  9 Jul 2018 18:33:01 +0100
-Message-Id: <20180709173305.17588-3-leif.lindholm@linaro.org>
+Subject: [PATCH v4 0/6] efi: arm linux loader unification and correctness
+Date: Mon,  9 Jul 2018 18:32:59 +0100
+Message-Id: <20180709173305.17588-1-leif.lindholm@linaro.org>
 X-Mailer: git-send-email 2.11.0
-In-Reply-To: <20180709173305.17588-1-leif.lindholm@linaro.org>
-References: <20180709173305.17588-1-leif.lindholm@linaro.org>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::441
+X-Received-From: 2a00:1450:4864:20::443
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,72 +66,57 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 09 Jul 2018 17:33:14 -0000
 
-Since ARM platforms do not have a common memory map, add a helper
-function that finds the lowest address region with the EFI_MEMORY_WB
-attribute set in the UEFI memory map.
+The existing linux loader for 32-bit ARM is really only a piggy-back
+on the U-Boot loader, and for UEFI it's entirely possible to reuse
+the same loader across multiple architectures.
 
-Required for the arm64 efi linux loader to restrict the initrd
-location to where it will be accessible by the kernel at runtime.
+This set will stop the ability to boot non-efistub kernels on arm-efi,
+but that has really only ever worked by luck.
 
-Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
----
- grub-core/kern/efi/mm.c | 31 +++++++++++++++++++++++++++++++
- include/grub/efi/efi.h  |  3 +++
- 2 files changed, 34 insertions(+)
+Also, both arm and arm64 have certain requirements with regards to
+placement of the initrd, which weren't honored by the existing loader -
+leading to theoretical issues on arm and some very observable ones on
+arm64 systems with large amounts of RAM or large holes in the memory
+map. So ensure the unified loader respects these requirements.
 
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index fd39d23b4..b7cf144e5 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -629,3 +629,34 @@ grub_efi_mm_init (void)
-   grub_efi_free_pages ((grub_addr_t) memory_map,
- 		       2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
- }
-+
-+#if defined (__aarch64__)
-+grub_err_t
-+grub_efi_get_ram_base(grub_addr_t *base_addr)
-+{
-+  grub_efi_memory_descriptor_t *memory_map, *desc;
-+  grub_efi_uintn_t memory_map_size, desc_size;
-+  int ret;
-+
-+  memory_map_size = grub_efi_find_mmap_size();
-+
-+  memory_map = grub_malloc (memory_map_size);
-+  if (! memory_map)
-+    return GRUB_ERR_OUT_OF_MEMORY;
-+  ret = grub_efi_get_memory_map (&memory_map_size, memory_map, NULL,
-+				 &desc_size, NULL);
-+
-+  if (ret < 1)
-+    return GRUB_ERR_BUG;
-+
-+  for (desc = memory_map, *base_addr = GRUB_UINT_MAX;
-+       (grub_addr_t) desc < ((grub_addr_t) memory_map + memory_map_size);
-+       desc = NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
-+    if (desc->attribute & GRUB_EFI_MEMORY_WB)
-+      *base_addr = grub_min (*base_addr, desc->physical_start);
-+
-+  grub_free(memory_map);
-+
-+  return GRUB_ERR_NONE;
-+}
-+#endif
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 1021273c1..57db74b57 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -93,6 +93,9 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
- #if defined(__arm__) || defined(__aarch64__)
- void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
- #endif
-+#if defined(__aarch64__)
-+grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
-+#endif
- 
- grub_addr_t grub_efi_modules_addr (void);
- 
+Changes since v3:
+- Reformatted grub_efi_get_ram_base() based on feedback.
+- Renamed grub_efi_linux_* functions grub_armxx_efi_linux_*, and
+  made the Linux magic macro naming match x86.
+- Clarified commit message for 4/6.
+- Relocated the comment and macros for initrd allocation function.
+
+Changes since v2:
+It would be difficult to provide a linear history of this set, but the
+main change since v2 is the renaming/refactoring of linux headers to
+be included for multiple architectures in a single source file
+(which was actually submitted as a separate set), and the follow-on
+changes this required for the unified apis.
+
+Leif Lindholm (6):
+  efi: add central copy of grub_efi_find_mmap_size
+  efi: add grub_efi_get_ram_base() function for arm64
+  arm64 linux loader: rename functions and macros and move to common
+    headers
+  arm/efi: switch to arm64 linux loader
+  arm: delete unused efi support from loader/arm
+  efi: restrict arm/arm64 linux loader initrd placement
+
+ grub-core/Makefile.am             |   1 -
+ grub-core/Makefile.core.def       |   7 +-
+ grub-core/kern/arm/efi/misc.c     | 202 --------------------------------------
+ grub-core/kern/efi/mm.c           |  51 ++++++++++
+ grub-core/loader/arm/linux.c      |  28 ------
+ grub-core/loader/arm64/linux.c    |  53 ++++++++--
+ grub-core/loader/arm64/xen_boot.c |  10 +-
+ include/grub/arm/efi/loader.h     |  26 -----
+ include/grub/arm/linux.h          |  21 +---
+ include/grub/arm64/linux.h        |   9 +-
+ include/grub/efi/efi.h            |   6 ++
+ 11 files changed, 120 insertions(+), 294 deletions(-)
+ delete mode 100644 grub-core/kern/arm/efi/misc.c
+ delete mode 100644 include/grub/arm/efi/loader.h
+
 -- 
 2.11.0
 
