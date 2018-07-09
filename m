@@ -1,62 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fca2H-0000Lw-P4
-	for mharc-grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44270)
+	id 1fca2I-0000ML-0Z
+	for mharc-grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:18 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44281)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1fca2E-0000I9-Gm
-	for grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:15 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1fca2F-0000Js-PJ
+	for grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1fca2D-0002gO-EU
-	for grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:14 -0400
-Received: from mail-wr1-x444.google.com ([2a00:1450:4864:20::444]:34950)
+	(envelope-from <leif.lindholm@linaro.org>) id 1fca2E-0002hC-Ow
+	for grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:15 -0400
+Received: from mail-wm0-x236.google.com ([2a00:1450:400c:c09::236]:39044)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1fca2D-0002fy-5W
-	for grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:13 -0400
-Received: by mail-wr1-x444.google.com with SMTP id a3-v6so2591010wrt.2
-	for <grub-devel@gnu.org>; Mon, 09 Jul 2018 10:33:13 -0700 (PDT)
+	id 1fca2E-0002gq-Ij
+	for grub-devel@gnu.org; Mon, 09 Jul 2018 13:33:14 -0400
+Received: by mail-wm0-x236.google.com with SMTP id h20-v6so5691396wmb.4
+	for <grub-devel@gnu.org>; Mon, 09 Jul 2018 10:33:14 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
 	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=0E35Ed+bLDcoVv3jWhX8CibdX5rV2j7zVhQfj075eio=;
-	b=dA+Y/G6p5SUCzvDHYl9hoN0/8oKb1CvhLepXVPvzUoKasvSK+u6nSKEAY85/1PfuSL
-	M0hjsSQfPDqkWI812ehZE+nQyosn5S6vWicjfn+tSa/GOEJTC4GF7CF1PPWWQfCTbxcT
-	1q7WKg1cc0NxmnDbq56eTnP7V0+ZTsxDmvP8A=
+	bh=xDGlRpSaOOQ50Q0B5HRZ7Qljf02tkbpV7Dbe7rz6rh4=;
+	b=OEnv/rk1XdrVARTvbbO6QtTPjTfa4YfpKjHTEAxqW2Oy8MLC18n4398G+AA4IVY09M
+	0EXs8rH0y8mMrP54B18086mndRso4butn9zCQN/NYIsu40oFp1uMxW0nAqPG+utsdCBN
+	EedwOPZ4c6jmFoSwY4+BGMRZmMfNnyathrbIQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
 	:references;
-	bh=0E35Ed+bLDcoVv3jWhX8CibdX5rV2j7zVhQfj075eio=;
-	b=sSnQd341YDCD8+hB+9QNpDrEhiMnrx3y4bnGEQUgJoc4hasfDV/nAVOeRIP4k5CZQq
-	vs/X/bY5TxsPL4ToQtz21xKL/QhwrtnMK1xxZELdxxpdWWkM9NSJ06XbbSxezbXtpxZw
-	mEyqJz7asU4UklDGckBiXPsZtjLfzQlzfEjaPmiLEj3eRjqNdpHpVvOO8q7fNE6t0f8X
-	4Nfy3kOSfb3q4n9igmKdawAWL8qZ8865LAL0jTz2upBMvmO69Su48WfYvQ1kRF0ZKAa1
-	/LxgxO2RJlJvLzNU8drPGQcmScTCErhSOh6BNclQQJRmAWmmiKYBjZ/K2teBzqzMvf8w
-	v9gQ==
-X-Gm-Message-State: APt69E1Ke3dnJ7DZ1+/7+RJ2suo13DnSg4e8CWeu+0RYpZcoqxwj0pik
-	2Z2WXraJMdWhDUz+x+QKzmsrWFJrBQA=
-X-Google-Smtp-Source: AAOMgpcs5n174jTPLHxhFZJDqfIG/5xx7ssBUZXyaQ5uWPa9CIkrAy7o+MdOeJmUltinXM7nQE0yZQ==
-X-Received: by 2002:adf:d4c4:: with SMTP id
-	w4-v6mr14708514wrk.185.1531157591868; 
-	Mon, 09 Jul 2018 10:33:11 -0700 (PDT)
+	bh=xDGlRpSaOOQ50Q0B5HRZ7Qljf02tkbpV7Dbe7rz6rh4=;
+	b=osLuVlMsYDdtuv48PrZffGaYl3RPnA17nmgcoaZsi8psZp3sjuqjLYIGVscwVgm74y
+	9AI/a/nbz2MVwncJaLrzR+GC3yLhEQ4RrotizaPqIcWOvYqyBGH+I5Cse7uomDiTED/G
+	6xUNkIBnaozGHtn29vEHYqzc1pIPaW77ncYWucPchPh0/ylaQdbLSDCgPhtAmIM7uMkQ
+	mohV9WH5lMl0zv4gPJ+FHNfX4+gj2Bl3vSlUue/GMEWYuAn+sFElBGWSzHI/o8sdbXWe
+	F4Ywzwk76upIS33WnlD+LKsAomFZFdUFm7cgUJ/PAPflQLZxAQtuXwApdJ6fCRj4Vxbm
+	LK8A==
+X-Gm-Message-State: APt69E04sZG2r3OpDuH/38f/TbwxwTuKPkCsOdmOO4C4i/2vOoGyTHrD
+	d73zzK3V2GPi9/ZdUPAVE0dnGlI3rJY=
+X-Google-Smtp-Source: AAOMgpej1Gd67fTg5w2lq1qQdxmbJF9MpC9iTgn1o/0Pzld5eTQbCHOWtZfIRAWHVnzc0tCJe7N00Q==
+X-Received: by 2002:a1c:3282:: with SMTP id
+	y124-v6mr12331594wmy.11.1531157593281; 
+	Mon, 09 Jul 2018 10:33:13 -0700 (PDT)
 Received: from vanye.hemma.eciton.net
 	(cpc92302-cmbg19-2-0-cust304.5-4.cable.virginm.net. [82.1.209.49])
 	by smtp.gmail.com with ESMTPSA id
-	p3-v6sm27742988wrg.47.2018.07.09.10.33.10
+	p3-v6sm27742988wrg.47.2018.07.09.10.33.11
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 09 Jul 2018 10:33:10 -0700 (PDT)
+	Mon, 09 Jul 2018 10:33:12 -0700 (PDT)
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v4 3/6] arm64 linux loader: rename functions and macros and
-	move to common headers
-Date: Mon,  9 Jul 2018 18:33:02 +0100
-Message-Id: <20180709173305.17588-4-leif.lindholm@linaro.org>
+Subject: [PATCH v4 4/6] arm/efi: switch to arm64 linux loader
+Date: Mon,  9 Jul 2018 18:33:03 +0100
+Message-Id: <20180709173305.17588-5-leif.lindholm@linaro.org>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20180709173305.17588-1-leif.lindholm@linaro.org>
 References: <20180709173305.17588-1-leif.lindholm@linaro.org>
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::444
+X-Received-From: 2a00:1450:400c:c09::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,144 +67,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 09 Jul 2018 17:33:15 -0000
+X-List-Received-Date: Mon, 09 Jul 2018 17:33:16 -0000
 
-In preparation for using the linux loader for 32-bit and 64-bit platforms,
-rename grub_arm64*/GRUB_ARM64* to grub_armxx*/GRUB_ARMXX*.
+The arm64 and arm linux kernel EFI-stub support presents pretty much
+identical interfaces, so the same linux loader source can be used for
+both architectures.
 
-Move prototypes for now-common functions to efi/efi.h.
+Switch 32-bit ARM UEFI platforms over to the existing EFI-stub aware
+loader initially developed for arm64.
+
+This *WILL* stop non-efistub Linux kernels from booting on arm-efi.
 
 Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
 ---
- grub-core/loader/arm64/linux.c    | 14 +++++++-------
- grub-core/loader/arm64/xen_boot.c | 10 +++++-----
- include/grub/arm64/linux.h        |  9 ++++-----
- include/grub/efi/efi.h            |  4 ++++
- 4 files changed, 20 insertions(+), 17 deletions(-)
+ grub-core/Makefile.core.def | 7 ++++---
+ grub-core/kern/efi/mm.c     | 2 +-
+ include/grub/arm/linux.h    | 5 +++++
+ include/grub/efi/efi.h      | 2 --
+ 4 files changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-index ebe1e730d..f90c5f926 100644
---- a/grub-core/loader/arm64/linux.c
-+++ b/grub-core/loader/arm64/linux.c
-@@ -48,9 +48,9 @@ static grub_addr_t initrd_start;
- static grub_addr_t initrd_end;
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index fc4767f19..9590e87d9 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -229,7 +229,6 @@ kernel = {
+   ia64_efi = kern/ia64/cache.c;
  
+   arm_efi = kern/arm/efi/init.c;
+-  arm_efi = kern/arm/efi/misc.c;
+   arm_efi = kern/efi/fdt.c;
+ 
+   arm64_efi = kern/arm64/efi/init.c;
+@@ -1693,7 +1692,9 @@ module = {
+   powerpc_ieee1275 = loader/powerpc/ieee1275/linux.c;
+   sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
+   ia64_efi = loader/ia64/efi/linux.c;
+-  arm = loader/arm/linux.c;
++  arm_coreboot = loader/arm/linux.c;
++  arm_efi = loader/arm64/linux.c;
++  arm_uboot = loader/arm/linux.c;
+   arm64 = loader/arm64/linux.c;
+   common = loader/linux.c;
+   common = lib/cmdline.c;
+@@ -1702,7 +1703,7 @@ module = {
+ 
+ module = {
+   name = fdt;
+-  arm64 = loader/efi/fdt.c;
++  efi = loader/efi/fdt.c;
+   common = lib/fdt.c;
+   enable = fdt;
+ };
+diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+index b7cf144e5..f443b8955 100644
+--- a/grub-core/kern/efi/mm.c
++++ b/grub-core/kern/efi/mm.c
+@@ -630,7 +630,7 @@ grub_efi_mm_init (void)
+ 		       2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
+ }
+ 
+-#if defined (__aarch64__)
++#if defined (__aarch64__) || defined (__arm__)
  grub_err_t
--grub_arm64_uefi_check_image (struct linux_arm64_kernel_header * lh)
-+grub_armxx_efi_linux_check_image (struct linux_armxx_kernel_header * lh)
+ grub_efi_get_ram_base(grub_addr_t *base_addr)
  {
--  if (lh->magic != GRUB_LINUX_ARM64_MAGIC_SIGNATURE)
-+  if (lh->magic != GRUB_LINUX_ARMXX_MAGIC_SIGNATURE)
-     return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
- 
-   if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
-@@ -109,7 +109,7 @@ failure:
- }
- 
- grub_err_t
--grub_arm64_uefi_boot_image (grub_addr_t addr, grub_size_t size, char *args)
-+grub_armxx_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
- {
-   grub_efi_memory_mapped_device_path_t *mempath;
-   grub_efi_handle_t image_handle;
-@@ -172,8 +172,8 @@ grub_linux_boot (void)
-   if (finalize_params_linux () != GRUB_ERR_NONE)
-     return grub_errno;
- 
--  return (grub_arm64_uefi_boot_image((grub_addr_t)kernel_addr,
--                                     kernel_size, linux_args));
-+  return (grub_armxx_efi_linux_boot_image((grub_addr_t)kernel_addr,
-+                                          kernel_size, linux_args));
- }
- 
- static grub_err_t
-@@ -249,7 +249,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- 		int argc, char *argv[])
- {
-   grub_file_t file = 0;
--  struct linux_arm64_kernel_header lh;
-+  struct linux_armxx_kernel_header lh;
- 
-   grub_dl_ref (my_mod);
- 
-@@ -268,7 +268,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
-     return grub_errno;
- 
--  if (grub_arm64_uefi_check_image (&lh) != GRUB_ERR_NONE)
-+  if (grub_armxx_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
-     goto fail;
- 
-   grub_loader_unset();
-diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-index 258264c79..1003a0b99 100644
---- a/grub-core/loader/arm64/xen_boot.c
-+++ b/grub-core/loader/arm64/xen_boot.c
-@@ -265,9 +265,9 @@ xen_boot (void)
-   if (err)
-     return err;
- 
--  return grub_arm64_uefi_boot_image (xen_hypervisor->start,
--				     xen_hypervisor->size,
--				     xen_hypervisor->cmdline);
-+  return grub_armxx_efi_linux_boot_image (xen_hypervisor->start,
-+					  xen_hypervisor->size,
-+					  xen_hypervisor->cmdline);
- }
- 
- static void
-@@ -468,8 +468,8 @@ grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
- 
-   if (grub_file_read (file, &sh, sizeof (sh)) != (long) sizeof (sh))
-     goto fail;
--  if (grub_arm64_uefi_check_image
--      ((struct linux_arm64_kernel_header *) &sh) != GRUB_ERR_NONE)
-+  if (grub_armxx_efi_linux_check_image
-+      ((struct linux_armxx_kernel_header *) &sh) != GRUB_ERR_NONE)
-     goto fail;
-   grub_file_seek (file, 0);
- 
-diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
-index b06347624..8655067e0 100644
---- a/include/grub/arm64/linux.h
-+++ b/include/grub/arm64/linux.h
-@@ -19,8 +19,6 @@
- #ifndef GRUB_ARM64_LINUX_HEADER
- #define GRUB_ARM64_LINUX_HEADER 1
- 
--#include <grub/efi/efi.h>
--
- #define GRUB_LINUX_ARM64_MAGIC_SIGNATURE 0x644d5241 /* 'ARM\x64' */
- 
- /* From linux/Documentation/arm64/booting.txt */
-@@ -38,8 +36,9 @@ struct linux_arm64_kernel_header
-   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
+diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
+index cceb9c4a9..3d0d15eb4 100644
+--- a/include/grub/arm/linux.h
++++ b/include/grub/arm/linux.h
+@@ -34,6 +34,11 @@ struct linux_arm_kernel_header {
+   grub_uint32_t hdr_offset;
  };
  
--grub_err_t grub_arm64_uefi_check_image (struct linux_arm64_kernel_header *lh);
--grub_err_t grub_arm64_uefi_boot_image (grub_addr_t addr, grub_size_t size,
--                                       char *args);
-+#if defined(__aarch64__)
-+# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNATURE
-+# define linux_armxx_kernel_header linux_arm64_kernel_header
++#if defined(__arm__)
++# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
++# define linux_armxx_kernel_header linux_arm_kernel_header
 +#endif
- 
- #endif /* ! GRUB_ARM64_LINUX_HEADER */
++
+ #if defined GRUB_MACHINE_UBOOT
+ # include <grub/uboot/uboot.h>
+ # define LINUX_ADDRESS        (start_of_ram + 0x8000)
 diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 57db74b57..1deaa3c8f 100644
+index 1deaa3c8f..2c6648d46 100644
 --- a/include/grub/efi/efi.h
 +++ b/include/grub/efi/efi.h
-@@ -95,6 +95,10 @@ void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
- #endif
- #if defined(__aarch64__)
- grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
-+#include <grub/cpu/linux.h>
-+grub_err_t grub_armxx_efi_linux_check_image(struct linux_armxx_kernel_header *lh);
-+grub_err_t grub_armxx_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-+                                           char *args);
- #endif
+@@ -92,8 +92,6 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
  
- grub_addr_t grub_efi_modules_addr (void);
+ #if defined(__arm__) || defined(__aarch64__)
+ void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
+-#endif
+-#if defined(__aarch64__)
+ grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
+ #include <grub/cpu/linux.h>
+ grub_err_t grub_armxx_efi_linux_check_image(struct linux_armxx_kernel_header *lh);
 -- 
 2.11.0
 
