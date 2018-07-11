@@ -1,65 +1,96 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fdDgD-0007wD-VP
-	for mharc-grub-devel@gnu.org; Wed, 11 Jul 2018 07:53:09 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34064)
+	id 1fdDrL-0002zg-2f
+	for mharc-grub-devel@gnu.org; Wed, 11 Jul 2018 08:04:39 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37509)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1fdDgB-0007w4-BC
-	for grub-devel@gnu.org; Wed, 11 Jul 2018 07:53:08 -0400
+	(envelope-from <nguyentu.me@outlook.com>) id 1fdDrJ-0002te-4P
+	for grub-devel@gnu.org; Wed, 11 Jul 2018 08:04:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1fdDgA-0008DI-KO
-	for grub-devel@gnu.org; Wed, 11 Jul 2018 07:53:07 -0400
-Received: from mail-wr1-x443.google.com ([2a00:1450:4864:20::443]:37297)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1fdDgA-0008Cn-Ch
-	for grub-devel@gnu.org; Wed, 11 Jul 2018 07:53:06 -0400
-Received: by mail-wr1-x443.google.com with SMTP id q10-v6so17869749wrd.4
-	for <grub-devel@gnu.org>; Wed, 11 Jul 2018 04:53:05 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=K9/nij4IJJa9yBMOoE8I65TVMRrSIRDg2uNvz9jorkE=;
-	b=VEY5QXhUtrv7YpiugXGmEi3u5ETV1KXxWjGjl4016dDVEygbaeCZ6WFK6bTeGnt5iu
-	XRlXNZH6fmpaOn+EqdqDCSUTCEAhvJq8zyk8gsUzMQA7cxTFvM+RT2/VoAg8/ZwO/fRP
-	QLGGkftTT+RGiCY84H507gaHml4ybbtVwMGwQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=K9/nij4IJJa9yBMOoE8I65TVMRrSIRDg2uNvz9jorkE=;
-	b=IZR8nG0IHFHj4zL7D+IZYVnlcjYYJAP95Iekp0Rpozpl2akGxI9DQ28A3ajtRPvKV2
-	YNoNrvFkl9PY3nviIC93eeUDYjAbuIK1BwfOIB9AcYcKJd5nVTeYvaH0xeN3lEKehXU4
-	ygGZZChr4c4/N19lz0DEHGP2CQ8iPJdf757O0OLq+a/V8jtFoIRM2duhjOYkPH2dP/7v
-	6rYd0aKGoxKGK5HZmhGLaixi6Qfw6z3dLVFuUReYptdax/fIgGlO8ub2fT4xmOdcbI8V
-	TohaGXUeOvmWERoFqYymo19Pwh7CRmuWm3BS0IQQa/ZeDziN46bFRyRJZQ437PUUYcy2
-	IYHA==
-X-Gm-Message-State: AOUpUlH3VgGDgWXrllvzbTZGmNnHBISz2KCn8ciYKyXovdeng3NNfVne
-	nGXcR0+MGhE9AXZ3KYutkSWceA==
-X-Google-Smtp-Source: AAOMgpcX8giiV2bRDBoVkvIm12Jz/VxB/yxOES/s4j5l45L0GTLQ9E9EuQrzgNQkblUbrss4KG+tsQ==
-X-Received: by 2002:adf:eec9:: with SMTP id
-	a9-v6mr10376233wrp.21.1531309984491; 
-	Wed, 11 Jul 2018 04:53:04 -0700 (PDT)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	s13-v6sm20586325wra.22.2018.07.11.04.53.02
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Wed, 11 Jul 2018 04:53:02 -0700 (PDT)
-Date: Wed, 11 Jul 2018 12:53:01 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, Alexander Graf <agraf@suse.de>
-Subject: Re: [RFC PATCH] i386: don't include lib/i386/reset.c in EFI builds
-Message-ID: <20180711115300.5qlc4ufyeskyj272@bivouac.eciton.net>
-References: <20180709184906.27831-1-leif.lindholm@linaro.org>
-	<20180711110312.GG26572@olila.local.net-space.pl>
+	(envelope-from <nguyentu.me@outlook.com>) id 1fdDrF-0004LA-5w
+	for grub-devel@gnu.org; Wed, 11 Jul 2018 08:04:37 -0400
+Received: from mail-oln040092253017.outbound.protection.outlook.com
+	([40.92.253.17]:44140
+	helo=APC01-SG2-obe.outbound.protection.outlook.com)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <nguyentu.me@outlook.com>)
+	id 1fdDrE-0004K6-Ep
+	for grub-devel@gnu.org; Wed, 11 Jul 2018 08:04:33 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+	s=selector1;
+	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+	bh=fj+YXJVH5Yc9Vq0bJ/FeR2dJULBffbRoQAweOIpaoRQ=;
+	b=RROxrdKFhbwtHWJhk0otMORsGnLtO/IW8q3XObqZH4bt1C5in42RjjOlf85pPekVvqanztTjPBDrsXOlyGaQiZYgnrubXiV0L7Ie+4+b3FyBn7qimt3JWnZNZYbqvMTMWTa1QcFXoTqlMO8rWxM7wGcGbNBEasajwIv2qaVQQsJ4WPxS1lIwqeS86409SQQVRYFdkcTFWBjS15maiHR/vqTkAzpF+xL5aKx0/TyDZ/SZg8moyofg4JCj1fHi0NLQwArUlBV+UMQMGcNyPNcWN7ddMC6Z4fQlHH3DzYaArTO5D4NbY/ZeMGn3rzdwDlAz03HQyfncx1mj59JXJlPF2w==
+Received: from HK2APC01FT003.eop-APC01.prod.protection.outlook.com
+	(10.152.248.60) by HK2APC01HT114.eop-APC01.prod.protection.outlook.com
+	(10.152.248.252) with Microsoft SMTP Server (version=TLS1_2,
+	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384_P384) id 15.20.952.17;
+	Wed, 11 Jul 2018 12:04:27 +0000
+Received: from PS1PR01MB1035.apcprd01.prod.exchangelabs.com (10.152.248.57) by
+	HK2APC01FT003.mail.protection.outlook.com (10.152.248.173) with
+	Microsoft SMTP Server (version=TLS1_2,
+	cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id 15.20.952.17 via
+	Frontend Transport; Wed, 11 Jul 2018 12:04:27 +0000
+Received: from PS1PR01MB1035.apcprd01.prod.exchangelabs.com
+	([fe80::4cd0:796c:55ee:6fad]) by
+	PS1PR01MB1035.apcprd01.prod.exchangelabs.com
+	([fe80::4cd0:796c:55ee:6fad%3]) with mapi id 15.20.0952.017;
+	Wed, 11 Jul 2018 12:04:27 +0000
+From: =?utf-8?B?Tmd1eeG7hW4gVOG7qQ==?= <nguyentu.me@outlook.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: V/v: V/v: Compatibility with Bootmgr
+Thread-Topic: V/v: Compatibility with Bootmgr
+Thread-Index: AQHUFQV6mirRYCSnVEGhaMCPPwMu+KSCdBoAgAUzz2qAAAKZoIAAluwAgAFf4b6AAFDeaQ==
+Date: Wed, 11 Jul 2018 12:04:27 +0000
+Message-ID: <PS1PR01MB1035B5D5A5EE2B3FCC0D5845FA5A0@PS1PR01MB1035.apcprd01.prod.exchangelabs.com>
+References: <PS1PR01MB1035F00D1D973BAFEF8BBC08FA5B0@PS1PR01MB1035.apcprd01.prod.exchangelabs.com>
+	<PS1PR01MB1035386DA4268CBDC3C3EFE5FA5B0@PS1PR01MB1035.apcprd01.prod.exchangelabs.com>,
+	<20180710100658.GA16871@router-fw-old.local.net-space.pl>,
+	<PS1PR01MB1035E2514B9BB6BD02DF9770FA5A0@PS1PR01MB1035.apcprd01.prod.exchangelabs.com>
+In-Reply-To: <PS1PR01MB1035E2514B9BB6BD02DF9770FA5A0@PS1PR01MB1035.apcprd01.prod.exchangelabs.com>
+Accept-Language: vi-VN, en-US
+Content-Language: vi-VN
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-incomingtopheadermarker: OriginalChecksum:5F89E999D9BAEF36496FF114D1A73B54E312EF22F146326189DD8D09956A918D;
+	UpperCasedChecksum:E0D870053F2CDE3B0DC9CB2CE6F760F611CA34A117EA7AAB673B745B22E1F2E8;
+	SizeAsReceived:7423; Count:46
+x-ms-exchange-messagesentrepresentingtype: 1
+x-tmn: [hFvi1WqSldxiVcAqqzOalOlxzdCykJTio55Qqk5jcWA=]
+x-ms-publictraffictype: Email
+x-microsoft-exchange-diagnostics: 1; HK2APC01HT114;
+	7:iZqQyLiV+n9GTx+aPZR0wTTcgHLG3M05Zgx6T/c73JnO5lEGLmBbek3vHtK0vURFxluX+uJAfWrWfYYL4bjmO4AAu8H27uJLoZiRaDEQQHr6Kg1R0xLFuOlBabOPuYO+42YFollwt3PZUObuQBljv1Ynls8i1/njiJ1D4Z85bhWKI91EEvx8AZeOkxLXDcUfY8uWw2CP00M+CV+keieowKbCmv9EB5pfKaHSFU0kZ+hyg8gwrNbZyPgWQZR1Eal+
+x-incomingheadercount: 46
+x-eopattributedmessage: 0
+x-microsoft-antispam: UriScan:; BCL:0; PCL:0;
+	RULEID:(7020095)(201702061078)(5061506573)(5061507331)(1603103135)(2017031320274)(2017031324274)(2017031323274)(2017031322404)(1601125500)(1603101448)(1701031045);
+	SRVR:HK2APC01HT114; 
+x-ms-traffictypediagnostic: HK2APC01HT114:
+x-exchange-antispam-report-cfa-test: BCL:0; PCL:0; RULEID:(82015058);
+	SRVR:HK2APC01HT114; BCL:0; PCL:0; RULEID:; SRVR:HK2APC01HT114; 
+x-forefront-prvs: 0730093765
+x-forefront-antispam-report: SFV:NSPM;
+	SFS:(7070007)(189003)(199004)(5250100002)(76176011)(5660300001)(7696005)(19627405001)(33656002)(966005)(45080400002)(87572001)(68736007)(606006)(2940100002)(14454004)(104016004)(6436002)(99286004)(93886005)(20460500001)(6506007)(85182001)(74316002)(102836004)(6346003)(26005)(8676002)(81156014)(8936002)(55016002)(2900100001)(256004)(97736004)(9686003)(54896002)(6306002)(236005)(486006)(476003)(446003)(11346002)(6916009)(86362001)(6606003)(106356001)(85202003)(25786009)(82202002)(105586002);
+	DIR:OUT; SFP:1901; SCL:1; SRVR:HK2APC01HT114;
+	H:PS1PR01MB1035.apcprd01.prod.exchangelabs.com; FPR:; SPF:None;
+	PTR:InfoNoRecords; MX:1; A:1; LANG:; 
+received-spf: None (protection.outlook.com: outlook.com does not designate
+	permitted sender hosts)
+authentication-results: spf=none (sender IP is )
+	smtp.mailfrom=nguyentu.me@outlook.com; 
+x-microsoft-antispam-message-info: tLnBlm8riu9Y3DP+FN8+RVw4CX2henB00fT8uwt1spF5C6wzZypuMiF/bNsepYjkUCFtOaIA+7IgdWIlU5IhZu1XevkOh0QFwdn+O35NwhEZHCz0i0WhqQQilY6uZ+HjoTX3j/nxYaGc+ZOYI1vGi8jY40HG4LjblOEczVuKaJDJgcsGPP+TqCsvlAQggyGB0RlYnLD4XfDcdN6aZpHb+FlIp9ERpbnQSZ8w++MByzQ=
+Content-Type: multipart/alternative;
+	boundary="_000_PS1PR01MB1035B5D5A5EE2B3FCC0D5845FA5A0PS1PR01MB1035apcp_"
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180711110312.GG26572@olila.local.net-space.pl>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::443
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: d4d70346-2c10-4f39-8c00-e767963926d9
+X-MS-Exchange-CrossTenant-Network-Message-Id: ab40745e-83a0-428a-d8c0-08d5e7267342
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: d4d70346-2c10-4f39-8c00-e767963926d9
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Jul 2018 12:04:27.0326 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Internet
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: HK2APC01HT114
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 40.92.253.17
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,47 +102,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Jul 2018 11:53:09 -0000
+X-List-Received-Date: Wed, 11 Jul 2018 12:04:38 -0000
 
-On Wed, Jul 11, 2018 at 01:03:12PM +0200, Daniel Kiper wrote:
-> On Mon, Jul 09, 2018 at 07:49:06PM +0100, Leif Lindholm wrote:
-> > Commit 0ba90a7f0178 ("efi: Move grub_reboot() into kernel") broke
-> > the build on i386-efi - genmoddep.awk bails out with message
-> >   grub_reboot in reboot is duplicated in kernel
-> > This is because both lib/i386/reset.c and kern/efi/efi.c now provide
-> > this function.
-> >
-> > Rather than explicitly list each i386 platform variant in
-> > Makefile.core.def, include the contents of lib/i386/reset.c only when
-> > GRUB_MACHINE_EFI is not set.
-> 
-> Could you try the patch below? It seems better to me.
-> 
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index fc4767f..820ddc3 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -870,8 +870,8 @@ module = {
-> 
->  module = {
->    name = reboot;
-> -  i386 = lib/i386/reboot.c;
-> -  i386 = lib/i386/reboot_trampoline.S;
-> +  i386_pc = lib/i386/reboot.c;
-> +  i386_pc = lib/i386/reboot_trampoline.S;
->    powerpc_ieee1275 = lib/ieee1275/reboot.c;
->    sparc64_ieee1275 = lib/ieee1275/reboot.c;
->    mips_arc = lib/mips/arc/reboot.c;
+--_000_PS1PR01MB1035B5D5A5EE2B3FCC0D5845FA5A0PS1PR01MB1035apcp_
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 
-I agree this looks a lot nicer, but I don't know enough to say whether
-that's valid for i386_coreboot, i386_multiboot and i386_qemu, which
-don't seem to have any other grub_reset() implementations.
-I also don't know how to test those beyond just compiling.
+T2ggSSdtIHNvcnJ5LCB0aGlzIGlzIGkzODYtZWZpLCBub3QgeDg2XzY0LWVmaS4gSSBoYXZlIGFw
+cGxpZWQgeW91ciBwYXRjaCBhbmQgbm93IGl0IHdvcmtzLiBUaGFua3MNCg0KX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX18NClTGsMyAOiBHcnViLWRldmVsIDxncnViLWRldmVsLWJvdW5j
+ZXMrbmd1eWVudHUubWU9b3V0bG9vay5jb21AZ251Lm9yZz4gdGhheSBt4bq3dCBjaG8gTmd1eeG7
+hW4gVOG7qSA8bmd1eWVudHUubWVAb3V0bG9vay5jb20+DQrEkGHMgyBnxrDMiWk6IDExIFRoYcyB
+bmcgQmHMiXkgMjAxOCAyOjEyIENIDQrEkMOqzIFuOiBUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdS
+VUINCkNo4bunIMSR4buBOiBWL3Y6IFYvdjogQ29tcGF0aWJpbGl0eSB3aXRoIEJvb3RtZ3INCg0K
+SSB0cmllZCB0aGUgbGF0ZXN0IGZyb20gdGhlIEdpdCByZXBvc2l0b3J5IGFuZCBub3cgaXQgd29y
+a3MuDQpCdXQgaSBjYW4gb25seSBjb21waWxlIGZvciBpMzg2LXBjLg0KVGhpcyBlcnJvciBpcyBn
+aXZlbiB3aGVuIGNvbXBpbGluZyB4ODZfNjQtZWZpOg0KDQpncnViX3JlYm9vdCBpbiByZWJvb3Qg
+aXMgZHVwbGljYXRlZCBpbiBrZXJuZWwNCg0KaHR0cHM6Ly9zYXZhbm5haC5nbnUub3JnL2J1Z3Mv
+PzUzNTE3DQpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXw0KVMawzIA6IEdydWItZGV2
+ZWwgPGdydWItZGV2ZWwtYm91bmNlcytuZ3V5ZW50dS5tZT1vdXRsb29rLmNvbUBnbnUub3JnPiB0
+aGF5IG3hurd0IGNobyBEYW5pZWwgS2lwZXIgPGRraXBlckBuZXQtc3BhY2UucGw+DQrEkGHMgyBn
+xrDMiWk6IDEwIFRoYcyBbmcgQmHMiXkgMjAxOCA1OjA2OjU4IENIDQrEkMOqzIFuOiBOZ3V5Pz8/
+biBUPz8/DQpDYzogVGhlIGRldmVsb3BtZW50IG9mIEdOVSBHUlVCOyBEYW5pZWwgS2lwZXINCkNo
+4bunIMSR4buBOiBSZTogVi92OiBDb21wYXRpYmlsaXR5IHdpdGggQm9vdG1ncg0KDQpPbiBUdWUs
+IEp1bCAxMCwgMjAxOCBhdCAwMTowOToyM0FNICswMDAwLCBOZ3V5Pz8/biBUPz8/IHdyb3RlOg0K
+PiBTb3JyeSwNCj4NCj4gR3J1YjIgY29uZmlnZmlsZToNCj4NCj4gbnRsZHIgL2Jvb3RtZ3INCg0K
+V2hhdCBraW5kIG9mIFdpbmRvd3MgZG8geW91IHVzZT8gV2hpY2ggR1JVQjIgdmVyc2lvbiBkbyB5
+b3UgdXNlPw0KQ291bGQgeW91IHRyeSB0aGUgbGF0ZXN0IG9uZSBmcm9tIHRoZSBnaXQgdHJlZT8N
+Cg0KRGFuaWVsDQoNCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fDQpHcnViLWRldmVsIG1haWxpbmcgbGlzdA0KR3J1Yi1kZXZlbEBnbnUub3JnDQpodHRwczov
+L2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0aW5mby9ncnViLWRldmVsDQo=
 
-(i386_)ieee1275 implements its own grub_reboot(), so that should be
-fine. (This does mean that i386_ieee1275 may currently be unable to
-load the reboot module on master.)
+--_000_PS1PR01MB1035B5D5A5EE2B3FCC0D5845FA5A0PS1PR01MB1035apcp_
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
 
-/
-    Leif
+PGh0bWw+DQo8aGVhZD4NCjxtZXRhIGh0dHAtZXF1aXY9IkNvbnRlbnQtVHlwZSIgY29udGVudD0i
+dGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04Ij4NCjxzdHlsZSB0eXBlPSJ0ZXh0L2NzcyIgc3R5bGU9
+ImRpc3BsYXk6bm9uZTsiPjwhLS0gUCB7bWFyZ2luLXRvcDowO21hcmdpbi1ib3R0b206MDt9IC0t
+Pjwvc3R5bGU+DQo8L2hlYWQ+DQo8Ym9keSBkaXI9Imx0ciI+DQo8ZGl2IGlkPSJkaXZ0YWdkZWZh
+dWx0d3JhcHBlciIgc3R5bGU9ImZvbnQtc2l6ZToxMnB0O2NvbG9yOiMwMDAwMDA7Zm9udC1mYW1p
+bHk6Q2FsaWJyaSxIZWx2ZXRpY2Esc2Fucy1zZXJpZjsiIGRpcj0ibHRyIj4NCjxkaXYgaWQ9ImRp
+dnRhZ2RlZmF1bHR3cmFwcGVyIiBzdHlsZT0iZm9udC1zaXplOiAxMnB0OyBjb2xvcjogcmdiKDAs
+IDAsIDApOyBmb250LWZhbWlseTogQ2FsaWJyaSwgSGVsdmV0aWNhLCBzYW5zLXNlcmlmLCBFbW9q
+aUZvbnQsICZxdW90O0FwcGxlIENvbG9yIEVtb2ppJnF1b3Q7LCAmcXVvdDtTZWdvZSBVSSBFbW9q
+aSZxdW90OywgTm90b0NvbG9yRW1vamksICZxdW90O1NlZ29lIFVJIFN5bWJvbCZxdW90OywgJnF1
+b3Q7QW5kcm9pZCBFbW9qaSZxdW90OywgRW1vamlTeW1ib2xzOyIgZGlyPSJsdHIiPg0KPHAgc3R5
+bGU9Im1hcmdpbi10b3A6MDttYXJnaW4tYm90dG9tOjAiPjwvcD4NCjxzcGFuPjxzcGFuPk9oIEkn
+bSBzb3JyeSwgdGhpcyBpcyBpMzg2LWVmaSwgbm90IHg4Nl82NC1lZmkuIEkgaGF2ZSBhcHBsaWVk
+IHlvdXIgcGF0Y2ggYW5kIG5vdyBpdCB3b3Jrcy4gVGhhbmtzPC9zcGFuPjwvc3Bhbj48L2Rpdj4N
+CjxkaXYgaWQ9ImRpdnRhZ2RlZmF1bHR3cmFwcGVyIiBzdHlsZT0iZm9udC1zaXplOiAxMnB0OyBj
+b2xvcjogcmdiKDAsIDAsIDApOyBmb250LWZhbWlseTogQ2FsaWJyaSwgSGVsdmV0aWNhLCBzYW5z
+LXNlcmlmLCBFbW9qaUZvbnQsICZxdW90O0FwcGxlIENvbG9yIEVtb2ppJnF1b3Q7LCAmcXVvdDtT
+ZWdvZSBVSSBFbW9qaSZxdW90OywgTm90b0NvbG9yRW1vamksICZxdW90O1NlZ29lIFVJIFN5bWJv
+bCZxdW90OywgJnF1b3Q7QW5kcm9pZCBFbW9qaSZxdW90OywgRW1vamlTeW1ib2xzOyIgZGlyPSJs
+dHIiPg0KPGJyPg0KPGRpdiBzdHlsZT0iY29sb3I6IHJnYigwLCAwLCAwKTsiPg0KPGhyIHN0eWxl
+PSJkaXNwbGF5OmlubGluZS1ibG9jazt3aWR0aDo5OCUiIHRhYmluZGV4PSItMSI+DQo8ZGl2IGlk
+PSJkaXZScGx5RndkTXNnIiBkaXI9Imx0ciI+PGZvbnQgZmFjZT0iQ2FsaWJyaSwgc2Fucy1zZXJp
+ZiIgc3R5bGU9ImZvbnQtc2l6ZToxMXB0IiBjb2xvcj0iIzAwMDAwMCI+PGI+VMawzIA6PC9iPiBH
+cnViLWRldmVsICZsdDtncnViLWRldmVsLWJvdW5jZXMmIzQzO25ndXllbnR1Lm1lPW91dGxvb2su
+Y29tQGdudS5vcmcmZ3Q7IHRoYXkgbeG6t3QgY2hvIE5ndXnhu4VuIFThu6kgJmx0O25ndXllbnR1
+Lm1lQG91dGxvb2suY29tJmd0Ozxicj4NCjxiPsSQYcyDIGfGsMyJaTo8L2I+IDExIFRoYcyBbmcg
+QmHMiXkgMjAxOCAyOjEyIENIPGJyPg0KPGI+xJDDqsyBbjo8L2I+IFRoZSBkZXZlbG9wbWVudCBv
+ZiBHTlUgR1JVQjxicj4NCjxiPkNo4bunIMSR4buBOjwvYj4gVi92OiBWL3Y6IENvbXBhdGliaWxp
+dHkgd2l0aCBCb290bWdyPC9mb250Pg0KPGRpdj4mbmJzcDs8L2Rpdj4NCjwvZGl2Pg0KPG1ldGEg
+Y29udGVudD0idGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04Ij4NCjxkaXYgZGlyPSJsdHIiPg0KPGRp
+diBpZD0ieF9kaXZ0YWdkZWZhdWx0d3JhcHBlciIgZGlyPSJsdHIiIHN0eWxlPSJmb250LXNpemU6
+IDEycHQ7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGZvbnQtZmFtaWx5OiBDYWxpYnJpLCBIZWx2ZXRp
+Y2EsIHNhbnMtc2VyaWYsIEVtb2ppRm9udCwgJnF1b3Q7QXBwbGUgQ29sb3IgRW1vamkmcXVvdDss
+ICZxdW90O1NlZ29lIFVJIEVtb2ppJnF1b3Q7LCBOb3RvQ29sb3JFbW9qaSwgJnF1b3Q7U2Vnb2Ug
+VUkgU3ltYm9sJnF1b3Q7LCAmcXVvdDtBbmRyb2lkIEVtb2ppJnF1b3Q7LCBFbW9qaVN5bWJvbHM7
+Ij4NCjxkaXYgaWQ9InhfZ3QtcmVzLWNvbnRlbnQiPg0KPGRpdiBpZD0ieF9ndC1yZXMtZGlyLWN0
+ciIgZGlyPSJsdHIiIGNsYXNzPSJ4X3RyYW5zLXZlcmlmaWVkLWJ1dHRvbi1zbWFsbCI+PHNwYW4g
+aWQ9InhfcmVzdWx0X2JveCIgY2xhc3M9IiIgbGFuZz0iZW4iPjxzcGFuPkkgdHJpZWQgdGhlIGxh
+dGVzdCBmcm9tIHRoZSBHaXQgcmVwb3NpdG9yeSBhbmQgbm93IGl0IHdvcmtzLjwvc3Bhbj48L3Nw
+YW4+PC9kaXY+DQo8L2Rpdj4NCjxkaXYgaWQ9InhfZ3QtcmVzLWNvbnRlbnQiPg0KPGRpdiBpZD0i
+eF9ndC1yZXMtZGlyLWN0ciIgZGlyPSJsdHIiIGNsYXNzPSJ4X3RyYW5zLXZlcmlmaWVkLWJ1dHRv
+bi1zbWFsbCI+PHNwYW4gaWQ9InhfcmVzdWx0X2JveCIgY2xhc3M9IiIgbGFuZz0iZW4iPjxzcGFu
+PkJ1dCBpIGNhbiBvbmx5IGNvbXBpbGUgZm9yIGkzODYtcGMuPGJyPg0KVGhpcyBlcnJvciBpcyBn
+aXZlbiB3aGVuIGNvbXBpbGluZyB4ODZfNjQtZWZpOjxicj4NCjxicj4NCjxkaXY+Z3J1Yl9yZWJv
+b3QgaW4gcmVib290IGlzIGR1cGxpY2F0ZWQgaW4ga2VybmVsIDxicj4NCjwvZGl2Pg0KPC9zcGFu
+Pjwvc3Bhbj48L2Rpdj4NCjwvZGl2Pg0KPGJyPg0KPGEgaHJlZj0iaHR0cHM6Ly9zYXZhbm5haC5n
+bnUub3JnL2J1Z3MvPzUzNTE3IiBjbGFzcz0ieF9PV0FBdXRvTGluayIgaWQ9IkxQbG5rOTk2OTY4
+IiBwcmV2aWV3cmVtb3ZlZD0idHJ1ZSI+aHR0cHM6Ly9zYXZhbm5haC5nbnUub3JnL2J1Z3MvPzUz
+NTE3PC9hPjxicj4NCjwvZGl2Pg0KPGhyIHRhYmluZGV4PSItMSIgc3R5bGU9ImRpc3BsYXk6aW5s
+aW5lLWJsb2NrOyB3aWR0aDo5OCUiPg0KPGRpdiBpZD0ieF9kaXZScGx5RndkTXNnIiBkaXI9Imx0
+ciI+PGZvbnQgZmFjZT0iQ2FsaWJyaSwgc2Fucy1zZXJpZiIgY29sb3I9IiMwMDAwMDAiIHN0eWxl
+PSJmb250LXNpemU6MTFwdCI+PGI+VMawzIA6PC9iPiBHcnViLWRldmVsICZsdDtncnViLWRldmVs
+LWJvdW5jZXMmIzQzO25ndXllbnR1Lm1lPW91dGxvb2suY29tQGdudS5vcmcmZ3Q7IHRoYXkgbeG6
+t3QgY2hvIERhbmllbCBLaXBlciAmbHQ7ZGtpcGVyQG5ldC1zcGFjZS5wbCZndDs8YnI+DQo8Yj7E
+kGHMgyBnxrDMiWk6PC9iPiAxMCBUaGHMgW5nIEJhzIl5IDIwMTggNTowNjo1OCBDSDxicj4NCjxi
+PsSQw6rMgW46PC9iPiBOZ3V5Pz8/biBUPz8/PGJyPg0KPGI+Q2M6PC9iPiBUaGUgZGV2ZWxvcG1l
+bnQgb2YgR05VIEdSVUI7IERhbmllbCBLaXBlcjxicj4NCjxiPkNo4bunIMSR4buBOjwvYj4gUmU6
+IFYvdjogQ29tcGF0aWJpbGl0eSB3aXRoIEJvb3RtZ3I8L2ZvbnQ+DQo8ZGl2PiZuYnNwOzwvZGl2
+Pg0KPC9kaXY+DQo8ZGl2IGNsYXNzPSJ4X0JvZHlGcmFnbWVudCI+PGZvbnQgc2l6ZT0iMiI+PHNw
+YW4gc3R5bGU9ImZvbnQtc2l6ZToxMXB0Ij4NCjxkaXYgY2xhc3M9InhfUGxhaW5UZXh0Ij5PbiBU
+dWUsIEp1bCAxMCwgMjAxOCBhdCAwMTowOToyM0FNICYjNDM7MDAwMCwgTmd1eT8/P24gVD8/PyB3
+cm90ZTo8YnI+DQomZ3Q7IFNvcnJ5LDxicj4NCiZndDs8YnI+DQomZ3Q7IEdydWIyIGNvbmZpZ2Zp
+bGU6PGJyPg0KJmd0Ozxicj4NCiZndDsgbnRsZHIgL2Jvb3RtZ3I8YnI+DQo8YnI+DQpXaGF0IGtp
+bmQgb2YgV2luZG93cyBkbyB5b3UgdXNlPyBXaGljaCBHUlVCMiB2ZXJzaW9uIGRvIHlvdSB1c2U/
+PGJyPg0KQ291bGQgeW91IHRyeSB0aGUgbGF0ZXN0IG9uZSBmcm9tIHRoZSBnaXQgdHJlZT88YnI+
+DQo8YnI+DQpEYW5pZWw8YnI+DQo8YnI+DQpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fXzxicj4NCkdydWItZGV2ZWwgbWFpbGluZyBsaXN0PGJyPg0KR3J1Yi1k
+ZXZlbEBnbnUub3JnPGJyPg0KPGEgaHJlZj0iaHR0cHM6Ly9saXN0cy5nbnUub3JnL21haWxtYW4v
+bGlzdGluZm8vZ3J1Yi1kZXZlbCIgaWQ9IkxQbG5rNTcyMjU1IiBjbGFzcz0iT1dBQXV0b0xpbmsi
+IHByZXZpZXdyZW1vdmVkPSJ0cnVlIj5odHRwczovL2xpc3RzLmdudS5vcmcvbWFpbG1hbi9saXN0
+aW5mby9ncnViLWRldmVsPC9hPjxicj4NCjwvZGl2Pg0KPC9zcGFuPjwvZm9udD48L2Rpdj4NCjwv
+ZGl2Pg0KPC9kaXY+DQo8L2Rpdj4NCjwvZGl2Pg0KPC9ib2R5Pg0KPC9odG1sPg0K
+
+--_000_PS1PR01MB1035B5D5A5EE2B3FCC0D5845FA5A0PS1PR01MB1035apcp_--
 
