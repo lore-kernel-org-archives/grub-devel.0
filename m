@@ -1,69 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fda1l-0005ir-6g
-	for mharc-grub-devel@gnu.org; Thu, 12 Jul 2018 07:44:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56301)
+	id 1fda9Z-00088Q-5R
+	for mharc-grub-devel@gnu.org; Thu, 12 Jul 2018 07:52:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57865)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1fda1i-0005iP-JV
-	for grub-devel@gnu.org; Thu, 12 Jul 2018 07:44:51 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1fda9X-00087i-0i
+	for grub-devel@gnu.org; Thu, 12 Jul 2018 07:52:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1fda1e-0003gV-Fl
-	for grub-devel@gnu.org; Thu, 12 Jul 2018 07:44:50 -0400
-Received: from aserp2130.oracle.com ([141.146.126.79]:43654)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1fda1e-0003bt-5a
-	for grub-devel@gnu.org; Thu, 12 Jul 2018 07:44:46 -0400
-Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
-	by aserp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w6CBctmP167642; Thu, 12 Jul 2018 11:44:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=sI8NYiL1drw74woHxBl8gG5UhCyK8/XaCddguVdYukU=;
-	b=BOxPa9FcRppyWMzqCxxhKHo35LekK1Y2zScWAwwU678jVAca767W49k120txOKA+2adt
-	pyyBcp/uvsgSDLOPZgJdYp+h3/JrGaEZ2B4MMSnzXPpGjzKsWak3O8GCSx+aGeuFssrd
-	npSYEPXTkYBqdqea9tkxtFD1QZft3azBViYVdc/Bqfk9ESWbBKkX7drDBu2cTnu8DpY/
-	rSOspVsl7lV47+IWkxRKK4QzMpmYE8GK5GPXJFnEBhYxkg9rkX8W9LT/l9vvNinaHkj+
-	fMjIyDS8Oyg0dHCXwfoBT4sBDB1iWve5Xojzlu89yuzvsRf+i6+4X4/HZeW2hZMeUIhz
-	Mg== 
-Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
-	by aserp2130.oracle.com with ESMTP id 2k2p7639c9-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 12 Jul 2018 11:44:42 +0000
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w6CBif7C001163
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Thu, 12 Jul 2018 11:44:41 GMT
-Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w6CBiekK019565;
-	Thu, 12 Jul 2018 11:44:40 GMT
-Received: from olila.local.net-space.pl (/10.175.220.28)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 12 Jul 2018 04:44:39 -0700
-Date: Thu, 12 Jul 2018 13:44:36 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Leif Lindholm <leif.lindholm@linaro.org>
+	(envelope-from <leif.lindholm@linaro.org>) id 1fda9W-0000We-2B
+	for grub-devel@gnu.org; Thu, 12 Jul 2018 07:52:55 -0400
+Received: from mail-wm0-x241.google.com ([2a00:1450:400c:c09::241]:35371)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1fda9V-0000WH-Pu
+	for grub-devel@gnu.org; Thu, 12 Jul 2018 07:52:53 -0400
+Received: by mail-wm0-x241.google.com with SMTP id v3-v6so5755144wmh.0
+	for <grub-devel@gnu.org>; Thu, 12 Jul 2018 04:52:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=2vyyzYYh/HdikmTuDev+HJbY+4Q85GlVII65P9xUJdw=;
+	b=QkN6s7U3f/MN+inlcEcab9WImYHp6iuUzmEybNaCXkiDxHgmW3tbUITWjULWuhOMlc
+	NiDKVkAq1IFL8DdREs1yBu8WDecyErE2c/Hl+311E4JPSEHD2nBJ/BksB/TEKaPlZOUy
+	wvwCeNGPdzrbrLMqtkBHruq4MyzoPtw+PMn80=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=2vyyzYYh/HdikmTuDev+HJbY+4Q85GlVII65P9xUJdw=;
+	b=Q6RBvwxGiIy1K2UnjELTXMk/WPQ5Taie9rOEAAGYuqzhZcjIy4odb1dktUlE4JhCuy
+	8lZzKPRLui2DwMITX+egQSeIqToMY8Og83yUJIHBMv64L/E7eQItIK4g248RGyKuuEpx
+	omJ0Qso2S0370PVnfPtiqSmBD8qYy7jOO4bWTjptIPLetQ3yu0/yHxykUxX35G3DkMd0
+	UFo3MUQJ3rgzEcOkFbmaKYYjlFtpHUCMsPAPTB5nCs5500ZqjKk3+h2upQzrEOTuavYi
+	0qnp8yEQAsRMqdVCRyMSBxQjvniH5G5N69xHULfOqV8i/26Srek02EpO7bkQIIiwIVg4
+	Cl4Q==
+X-Gm-Message-State: AOUpUlG0Bq7AGs9JbiStxOHe+mFeiBZ2GKvK/XKO2IPyH9yuqwa0Ru4z
+	92zr2kRq3MuUds1tgwJJHraHDA==
+X-Google-Smtp-Source: AAOMgpcBubLPRWTCo7QZx0dT+Cu6GXC1ePTirOL/NTLoB3dyLcAeq88/FfN4WzzWeqYTC7oeJAxvog==
+X-Received: by 2002:a1c:c14:: with SMTP id 20-v6mr1264863wmm.117.1531396372537;
+	Thu, 12 Jul 2018 04:52:52 -0700 (PDT)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	a184-v6sm3337670wmf.30.2018.07.12.04.52.51
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Thu, 12 Jul 2018 04:52:51 -0700 (PDT)
+Date: Thu, 12 Jul 2018 12:52:49 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Daniel Kiper <daniel.kiper@oracle.com>
 Cc: grub-devel@gnu.org, Alexander Graf <agraf@suse.de>
 Subject: Re: [RFC PATCH] i386: don't include lib/i386/reset.c in EFI builds
-Message-ID: <20180712114436.GU26572@olila.local.net-space.pl>
+Message-ID: <20180712115249.4pm6m2orcyv4htcg@bivouac.eciton.net>
 References: <20180709184906.27831-1-leif.lindholm@linaro.org>
 	<20180711110312.GG26572@olila.local.net-space.pl>
 	<20180711115300.5qlc4ufyeskyj272@bivouac.eciton.net>
+	<20180712114436.GU26572@olila.local.net-space.pl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180711115300.5qlc4ufyeskyj272@bivouac.eciton.net>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8951
-	signatures=668706
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1806210000 definitions=main-1807120124
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 141.146.126.79
+In-Reply-To: <20180712114436.GU26572@olila.local.net-space.pl>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:400c:c09::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -75,53 +72,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Jul 2018 11:44:51 -0000
+X-List-Received-Date: Thu, 12 Jul 2018 11:52:56 -0000
 
-On Wed, Jul 11, 2018 at 12:53:01PM +0100, Leif Lindholm wrote:
-> On Wed, Jul 11, 2018 at 01:03:12PM +0200, Daniel Kiper wrote:
-> > On Mon, Jul 09, 2018 at 07:49:06PM +0100, Leif Lindholm wrote:
-> > > Commit 0ba90a7f0178 ("efi: Move grub_reboot() into kernel") broke
-> > > the build on i386-efi - genmoddep.awk bails out with message
-> > >   grub_reboot in reboot is duplicated in kernel
-> > > This is because both lib/i386/reset.c and kern/efi/efi.c now provide
-> > > this function.
+On Thu, Jul 12, 2018 at 01:44:36PM +0200, Daniel Kiper wrote:
+> On Wed, Jul 11, 2018 at 12:53:01PM +0100, Leif Lindholm wrote:
+> > On Wed, Jul 11, 2018 at 01:03:12PM +0200, Daniel Kiper wrote:
+> > > On Mon, Jul 09, 2018 at 07:49:06PM +0100, Leif Lindholm wrote:
+> > > > Commit 0ba90a7f0178 ("efi: Move grub_reboot() into kernel") broke
+> > > > the build on i386-efi - genmoddep.awk bails out with message
+> > > >   grub_reboot in reboot is duplicated in kernel
+> > > > This is because both lib/i386/reset.c and kern/efi/efi.c now provide
+> > > > this function.
+> > > >
+> > > > Rather than explicitly list each i386 platform variant in
+> > > > Makefile.core.def, include the contents of lib/i386/reset.c only when
+> > > > GRUB_MACHINE_EFI is not set.
 > > >
-> > > Rather than explicitly list each i386 platform variant in
-> > > Makefile.core.def, include the contents of lib/i386/reset.c only when
-> > > GRUB_MACHINE_EFI is not set.
+> > > Could you try the patch below? It seems better to me.
+> > >
+> > > diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> > > index fc4767f..820ddc3 100644
+> > > --- a/grub-core/Makefile.core.def
+> > > +++ b/grub-core/Makefile.core.def
+> > > @@ -870,8 +870,8 @@ module = {
+> > >
+> > >  module = {
+> > >    name = reboot;
+> > > -  i386 = lib/i386/reboot.c;
+> > > -  i386 = lib/i386/reboot_trampoline.S;
+> > > +  i386_pc = lib/i386/reboot.c;
+> > > +  i386_pc = lib/i386/reboot_trampoline.S;
+> > >    powerpc_ieee1275 = lib/ieee1275/reboot.c;
+> > >    sparc64_ieee1275 = lib/ieee1275/reboot.c;
+> > >    mips_arc = lib/mips/arc/reboot.c;
 > >
-> > Could you try the patch below? It seems better to me.
+> > I agree this looks a lot nicer, but I don't know enough to say whether
+> > that's valid for i386_coreboot, i386_multiboot and i386_qemu, which
+> > don't seem to have any other grub_reset() implementations.
+> > I also don't know how to test those beyond just compiling.
 > >
-> > diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> > index fc4767f..820ddc3 100644
-> > --- a/grub-core/Makefile.core.def
-> > +++ b/grub-core/Makefile.core.def
-> > @@ -870,8 +870,8 @@ module = {
-> >
-> >  module = {
-> >    name = reboot;
-> > -  i386 = lib/i386/reboot.c;
-> > -  i386 = lib/i386/reboot_trampoline.S;
-> > +  i386_pc = lib/i386/reboot.c;
-> > +  i386_pc = lib/i386/reboot_trampoline.S;
-> >    powerpc_ieee1275 = lib/ieee1275/reboot.c;
-> >    sparc64_ieee1275 = lib/ieee1275/reboot.c;
-> >    mips_arc = lib/mips/arc/reboot.c;
->
-> I agree this looks a lot nicer, but I don't know enough to say whether
-> that's valid for i386_coreboot, i386_multiboot and i386_qemu, which
-> don't seem to have any other grub_reset() implementations.
-> I also don't know how to test those beyond just compiling.
->
-> (i386_)ieee1275 implements its own grub_reboot(), so that should be
-> fine. (This does mean that i386_ieee1275 may currently be unable to
-> load the reboot module on master.)
+> > (i386_)ieee1275 implements its own grub_reboot(), so that should be
+> > fine. (This does mean that i386_ieee1275 may currently be unable to
+> > load the reboot module on master.)
+> 
+> Hmmm... So, it looks that your solution is safer. Then
+> 
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> 
+> If there are no objections I will apply this in a week or so.
 
-Hmmm... So, it looks that your solution is safer. Then
+In that case, I think it may be worth extending the test to
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+#if !defined (GRUB_MACHINE_EFI) && !defined (GRUB_MACHINE_IEEE1275)
 
-If there are no objections I will apply this in a week or so.
+I had not noticed that bit when I sent the original patch.
 
-Daniel
+But this is theorising based on looking at source code without
+testing.
+
+/
+    Leif
 
