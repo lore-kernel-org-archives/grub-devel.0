@@ -1,65 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fdbif-0005xb-Cf
-	for mharc-grub-devel@gnu.org; Thu, 12 Jul 2018 09:33:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59728)
+	id 1fdbvK-0002Fy-5h
+	for mharc-grub-devel@gnu.org; Thu, 12 Jul 2018 09:46:22 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35448)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <anath.amd@gmail.com>) id 1fdbiX-0005sC-Uj
-	for grub-devel@gnu.org; Thu, 12 Jul 2018 09:33:15 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fdbvH-0002Bi-J6
+	for grub-devel@gnu.org; Thu, 12 Jul 2018 09:46:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <anath.amd@gmail.com>) id 1fdbiU-0000uI-Qq
-	for grub-devel@gnu.org; Thu, 12 Jul 2018 09:33:09 -0400
-Received: from mail-pg1-x544.google.com ([2607:f8b0:4864:20::544]:41310)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <anath.amd@gmail.com>) id 1fdbiU-0000t6-K5
-	for grub-devel@gnu.org; Thu, 12 Jul 2018 09:33:06 -0400
-Received: by mail-pg1-x544.google.com with SMTP id z8-v6so2433931pgu.8
-	for <grub-devel@gnu.org>; Thu, 12 Jul 2018 06:33:06 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=sender:from:to:cc:subject:date:message-id:in-reply-to:references
-	:reply-to; bh=lP2glRs0q1iL3WDaNCWr1bGyf09Qvbj1JddI60LSenc=;
-	b=uq9RFwBMFeGy7nnKJbAtdOEv/HFTHeUNiRmU94RZ14Zgs8T0F7Z1OLVGx5/LSytROG
-	Ee/JHKRAf1esJBGr3nej5WQiS+Sv6QBlJ/CKy/L0UHulGuU1f17jTv7CvfcKUZSIJ3U+
-	2z6ilxVmxkl863SZgr+pKiboKCS3uTWSbWUzV+M1mh/Zr/FO1+OONXShvEwRs48nPBc3
-	DVHyd/K0u1Zfqdu7ZEVs5x+ZVMoscmZcN/SucReHJCha/te35EreWaE+q8Dcfqnz2A7Y
-	36NnEDC4M9WK0pXCtt53px/rIF4N94elmJVsu0IpCLIi1gxBUbNvO6CPGlN+upuQu3i+
-	hOYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:sender:from:to:cc:subject:date:message-id
-	:in-reply-to:references:reply-to;
-	bh=lP2glRs0q1iL3WDaNCWr1bGyf09Qvbj1JddI60LSenc=;
-	b=QzxOxgr+90JLO/y27Bmuxe+GzfzItBceAm5H9HKyM6NPs5KcM+1kzFbQ6Z7deEEain
-	Q/JZ1a3aD64V1L1V2DJqya1WPeYIy8QVkrv3OIC//9OGHcPzdFu8QzLqnA7ObqRnoBry
-	8M5yW9sKh10gpwxrUm3weF6/SpBmifuDmmJcxNFP+FbBcgs5NckOq69HVww3VL3Vwu97
-	xfrzyWtti2oIh5dzO5pgDgbeaK4G8ISw7ll/52DoMAkEoXCA9m9pVSRc/PWq5m283LVK
-	io4kn3F5PxqwRAJhCz8noKOveY2pTxDakDxQVoU75ng8SdlN7VPArcoxdGtT6aVxtWTu
-	hS2Q==
-X-Gm-Message-State: AOUpUlGqApsMW+r6zr9O7nfHNNip2geL/SEPNEgMTSZ3Cy3tpqfnoIh9
-	U7L6T+TLbRKJmQ/BYtYhaTAeXY+y
-X-Google-Smtp-Source: AAOMgpc/a3MAqEdble1vfGtZAViPsjE0la0IwqPTc3yHOOeYOiCN6ajukIPFtX4gae1kOEMCOdqbAQ==
-X-Received: by 2002:a63:2359:: with SMTP id
-	u25-v6mr2189294pgm.220.1531402385282; 
-	Thu, 12 Jul 2018 06:33:05 -0700 (PDT)
-Received: from emb-Wallaby.amd.com ([202.56.249.162])
-	by smtp.gmail.com with ESMTPSA id
-	n9-v6sm31447192pfg.21.2018.07.12.06.33.03
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 12 Jul 2018 06:33:04 -0700 (PDT)
-Sender: Arindam Nath <anath.amd@gmail.com>
-From: Arindam Nath <arindam.nath@amd.com>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>, Arindam Nath <arindam.nath@amd.com>,
-	Arindam Nath <anath.amd@gmail.com>
-Subject: [PATCH v3] i386/linux: add support for ext_lfb_base
-Date: Thu, 12 Jul 2018 19:02:49 +0530
-Message-Id: <20180712133249.21381-1-arindam.nath@amd.com>
-X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20180712115419.GA6526@router-fw-old.local.net-space.pl>
-References: <20180712115419.GA6526@router-fw-old.local.net-space.pl>
-Reply-To: Arindam Nath <arindam.nath@amd.com>
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4864:20::544
+	(envelope-from <dkiper@net-space.pl>) id 1fdbvC-0006YT-Lm
+	for grub-devel@gnu.org; Thu, 12 Jul 2018 09:46:19 -0400
+Received: from boksu.net-space.pl ([185.15.1.105]:54980)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fdbvC-0006VK-9E
+	for grub-devel@gnu.org; Thu, 12 Jul 2018 09:46:14 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
+	id S1851088AbeGLNqI (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 12 Jul 2018 15:46:08 +0200
+Date: Thu, 12 Jul 2018 15:46:08 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Goffredo Baroncelli <kreijack@inwind.it>
+Subject: Re: [PATCH 1/9] btrfs: Add support for reading a filesystem with a
+	RAID 5 or RAID 6 profile.
+Message-ID: <20180712134608.GA7005@router-fw-old.local.net-space.pl>
+References: <20180619173956.7356-1-kreijack@inwind.it>
+	<20180619173956.7356-2-kreijack@inwind.it>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20180619173956.7356-2-kreijack@inwind.it>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 185.15.1.105
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,90 +44,117 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Jul 2018 13:33:15 -0000
+X-List-Received-Date: Thu, 12 Jul 2018 13:46:20 -0000
 
-From: Arindam Nath <anath.amd@gmail.com>
+On Tue, Jun 19, 2018 at 07:39:48PM +0200, Goffredo Baroncelli wrote:
+> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+> ---
+>  grub-core/fs/btrfs.c | 70 ++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 70 insertions(+)
+>
+> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+> index be195448d..fbabaebbe 100644
+> --- a/grub-core/fs/btrfs.c
+> +++ b/grub-core/fs/btrfs.c
+> @@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
+>  #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
+>  #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
+>  #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
+> +#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
+> +#define GRUB_BTRFS_CHUNK_TYPE_RAID6         0x100
+>    grub_uint8_t dummy2[0xc];
+>    grub_uint16_t nstripes;
+>    grub_uint16_t nsubstripes;
+> @@ -764,6 +766,74 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>  	      stripe_offset = low + chunk_stripe_length
+>  		* high;
+>  	      csize = chunk_stripe_length - low;
+> +	      break;
+> +	    }
+> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
+> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
+> +	    {
+> +	      grub_uint64_t nparities, stripe_nr, high, low;
+> +
+> +	      redundancy = 1;	/* no redundancy for now */
+> +
+> +	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
+> +		{
+> +		  grub_dprintf ("btrfs", "RAID5\n");
+> +		  nparities = 1;
+> +		}
+> +	      else
+> +		{
+> +		  grub_dprintf ("btrfs", "RAID6\n");
+> +		  nparities = 2;
+> +		}
+> +
+> +	      /*
+> +	       * Below is an example of a RAID 6 layout and the meaning of the
+> +	       * variables. The same applies to RAID 5. The only differences is
+> +	       * that there is only one parity disk instead of two.
+> +	       *
+> +	       * A RAID 6 layout consists of several stripes spread
+> +	       * on the disks, following a layout like the one below
+> +	       *
+> +	       *   Disk0  Disk1  Disk2  Ddisk3
 
-Signed-off-by: Arindam Nath <arindam.nath@amd.com>
----
-Cc: Daniel Kiper <dkiper@net-space.pl>
----
-v1:
+s/Ddisk3/Disk3/
 
-The EFI Graphics Output Protocol can return a 64-bit
-linear frame buffer address in some firmware/BIOS
-implementations. We currently only store the lower
-32-bits in the lfb_base. This will eventually be
-passed to Linux kernel and the efifb driver will
-incorrectly interpret the framebuffer address as
-32-bit address.
+> +	       *
+> +	       *    A1     B1     P1     Q1
+> +	       *    Q2     A2     B2     P2
+> +	       *    P3     Q3     A3     B3
+> +	       *  [...]
+> +	       *
+> +	       *  Note that the placement of the parities depends on row index.
+> +	       *  In the code below:
+> +	       *  - stripe_nr is the stripe number not considering the parities
+> +	       *    (A1 = 0, B1 = 1, A2 = 2, B2 = 3, ...),
+> +	       *  - high is the row number (0 for A1...Q1, 1 for Q2...P2, ...),
+> +	       *  - stripen is the column number (or disk number),
+> +	       *  - off is the logical address to read (from the beginning of
+> +	       *    the chunk space),
 
-The Linux kernel has already added support to handle
-64-bit linear framebuffer address in the efifb driver
-since quite some time now.
+What do you mean by chunk?
 
-This patch adds the support for 64-bit linear frame
-buffer address in GRUB to address the above mentioned
-scenario.
+> +	       *  - chunk_stripe_length is the size of a stripe (typically 64k),
+> +	       *  - nstripes is the number of disks,
+> +	       *  - low is the offset of the data inside a stripe,
+> +	       *  - stripe_offset is the disk offset from the beginning
+> +	       *    of the disk chunk mapping start,
 
-v2: changes suggested by Daniel
+Err... I am confused here...
 
-  - added #if defined (GRUB_MACHINE_EFI) && defined (__x86_64__)
-  - moved constant definitions to the beginning of header file
+> +	       *  - csize is the "potential" data to read. It will be reduced to
+> +	       *    size if the latter is smaller.
+> +	       */
+> +	      stripe_nr = grub_divmod64 (off, chunk_stripe_length, &low);
 
-v3: changes suggested by Daniel
+Here it seems to me that off is from the beginning of RAID volume space.
+So, it does not agree with the comment above...
 
-  - moved patch version info below SOB
-  - added empty lines above and below the modified lines
-  - removed unnecessary #if and #endif from header file
----
- grub-core/loader/i386/linux.c | 6 ++++++
- include/grub/i386/linux.h     | 6 +++++-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+> +	      /*
+> +	       * stripen is evaluated without considering
+> +	       * the parities (0 for A1, A2, A3... 1 for B1, B2...).
+> +	       */
+> +	      high = grub_divmod64 (stripe_nr, nstripes - nparities, &stripen);
 
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index 083f9417c..e66164bac 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -306,6 +306,12 @@ grub_linux_setup_video (struct linux_kernel_params *params)
-   params->lfb_line_len = mode_info.pitch;
- 
-   params->lfb_base = (grub_size_t) framebuffer;
-+
-+#if defined (GRUB_MACHINE_EFI) && defined (__x86_64__)
-+  params->ext_lfb_base = (grub_size_t) (((grub_uint64_t)(grub_size_t) framebuffer) >> 32);
-+  params->capabilities |= VIDEO_CAPABILITY_64BIT_BASE;
-+#endif
-+
-   params->lfb_size = ALIGN_UP (params->lfb_line_len * params->lfb_height, 65536);
- 
-   params->red_mask_size = mode_info.red_mask_size;
-diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
-index da0ca3b83..ebac95e41 100644
---- a/include/grub/i386/linux.h
-+++ b/include/grub/i386/linux.h
-@@ -43,6 +43,9 @@
- 
- #define GRUB_LINUX_CL_MAGIC		0xA33F
- 
-+#define VIDEO_CAPABILITY_SKIP_QUIRKS	(1 << 0)
-+#define VIDEO_CAPABILITY_64BIT_BASE	(1 << 1)	/* Frame buffer base is 64-bit */
-+
- #ifdef __x86_64__
- 
- #define GRUB_LINUX_EFI_SIGNATURE	\
-@@ -188,8 +191,9 @@ struct linux_kernel_params
-   grub_uint16_t lfb_pages;		/* 32 */
-   grub_uint16_t vesa_attrib;		/* 34 */
-   grub_uint32_t capabilities;		/* 36 */
-+  grub_uint32_t ext_lfb_base;		/* 3a */
- 
--  grub_uint8_t padding3[0x40 - 0x3a];
-+  grub_uint8_t padding3[0x40 - 0x3e];
- 
-   grub_uint16_t apm_version;		/* 40 */
-   grub_uint16_t apm_code_segment;	/* 42 */
--- 
-2.17.1
+This looks good.
 
+> +	      /*
+> +	       * stripen now considers also the parities (0 for A1, 1 for A2,
+> +	       * 2 for A3....). The math is performed modulo number of disks.
+> +	       */
+> +	      grub_divmod64 (high + stripen, nstripes, &stripen);
+
+Ditto.
+
+> +	      stripe_offset = low + chunk_stripe_length * high;
+
+And here I am confused. Why "* high"? If chunk_stripe_length is stripe
+length then stripe_offset leads to nowhere. Am I missing something?
+I have a feeling that comments does not agree with the code somehow.
+
+Daniel
 
