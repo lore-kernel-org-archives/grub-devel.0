@@ -1,37 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fdct5-0007oB-Iz
-	for mharc-grub-devel@gnu.org; Thu, 12 Jul 2018 10:48:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54149)
+	id 1fdwEN-0002VF-83
+	for mharc-grub-devel@gnu.org; Fri, 13 Jul 2018 07:27:23 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46338)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fdct2-0007nh-JW
-	for grub-devel@gnu.org; Thu, 12 Jul 2018 10:48:05 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1fdwEK-0002V7-R8
+	for grub-devel@gnu.org; Fri, 13 Jul 2018 07:27:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fdcsx-00022V-NF
-	for grub-devel@gnu.org; Thu, 12 Jul 2018 10:48:04 -0400
-Received: from boksu.net-space.pl ([185.15.1.105]:55101)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fdcsx-0001zP-Bh
-	for grub-devel@gnu.org; Thu, 12 Jul 2018 10:47:59 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@boksu.net-space.pl)) by router-fw-old.local.net-space.pl
-	id S1851158AbeGLOr5 (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 12 Jul 2018 16:47:57 +0200
-Date: Thu, 12 Jul 2018 16:47:57 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Goffredo Baroncelli <kreijack@inwind.it>
-Subject: Re: [PATCH 9/9] btrfs: Add RAID 6 recovery for a btrfs filesystem.
-Message-ID: <20180712144757.GI7005@router-fw-old.local.net-space.pl>
-References: <20180619173956.7356-1-kreijack@inwind.it>
-	<20180619173956.7356-10-kreijack@inwind.it>
-Mime-Version: 1.0
+	(envelope-from <daniel.kiper@oracle.com>) id 1fdwEG-0006Ui-T1
+	for grub-devel@gnu.org; Fri, 13 Jul 2018 07:27:20 -0400
+Received: from userp2130.oracle.com ([156.151.31.86]:53810)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1fdwEG-0006U5-It
+	for grub-devel@gnu.org; Fri, 13 Jul 2018 07:27:16 -0400
+Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
+	by userp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w6DB4pqQ142693; Fri, 13 Jul 2018 11:27:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	in-reply-to; s=corp-2018-07-02;
+	bh=INgx3ICjXR8zzCiJ3b1DsRC5SsfaspULpUmw6Zt4Bjo=;
+	b=ZzWc2887g2qDGNzAD3rH8BQ/gaqfSvlJZQ585q/L/JQKJ4JjX6h5QezFzKkm+PkP852R
+	QCINuMqH9pXc/Y4/V/su0YcuPcIpbIKrlsWEVXnQ+ia1XDrs6/8DIe5HE3mEa8MC95jA
+	XUnMGgGrOzf4C6Y0dEera43N6oPtNI1vZ39qlEwjPEhk7PJJ2zoQZJNFQjtwMVW21vIF
+	4ydGOKJgoflTENVpzSeFma7dQFaeAXe/8VlIChcKIDih7rlezv4hkkVCt2EdHwvfyGAV
+	djTeSsHPyZw65i1ucOO86zRryUqnunxTGDVtKqXwgZPMPQjAtPQn3ZQnncO6v0Mkcg7S
+	bw== 
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by userp2130.oracle.com with ESMTP id 2k2p76fegh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 13 Jul 2018 11:27:15 +0000
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w6DBRDkM020117
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Fri, 13 Jul 2018 11:27:14 GMT
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w6DBRCO6028234;
+	Fri, 13 Jul 2018 11:27:13 GMT
+Received: from olila.local.net-space.pl (/10.175.213.3)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 13 Jul 2018 04:27:12 -0700
+Date: Fri, 13 Jul 2018 13:27:08 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Leif Lindholm <leif.lindholm@linaro.org>
+Cc: grub-devel@gnu.org, Alexander Graf <agraf@suse.de>
+Subject: Re: [RFC PATCH] i386: don't include lib/i386/reset.c in EFI builds
+Message-ID: <20180713112708.GY26572@olila.local.net-space.pl>
+References: <20180709184906.27831-1-leif.lindholm@linaro.org>
+	<20180711110312.GG26572@olila.local.net-space.pl>
+	<20180711115300.5qlc4ufyeskyj272@bivouac.eciton.net>
+	<20180712114436.GU26572@olila.local.net-space.pl>
+	<20180712115249.4pm6m2orcyv4htcg@bivouac.eciton.net>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180619173956.7356-10-kreijack@inwind.it>
-User-Agent: Mutt/1.3.28i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 185.15.1.105
+In-Reply-To: <20180712115249.4pm6m2orcyv4htcg@bivouac.eciton.net>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8952
+	signatures=668706
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1806210000 definitions=main-1807130089
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 156.151.31.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,117 +77,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Jul 2018 14:48:05 -0000
+X-List-Received-Date: Fri, 13 Jul 2018 11:27:22 -0000
 
-On Tue, Jun 19, 2018 at 07:39:56PM +0200, Goffredo Baroncelli wrote:
-> Add the RAID 6 recovery, in order to use a RAID 6 filesystem even if some
-> disks (up to two) are missing. This code use the md RAID 6 code already
-> present in grub.
+On Thu, Jul 12, 2018 at 12:52:49PM +0100, Leif Lindholm wrote:
+> On Thu, Jul 12, 2018 at 01:44:36PM +0200, Daniel Kiper wrote:
+> > On Wed, Jul 11, 2018 at 12:53:01PM +0100, Leif Lindholm wrote:
+> > > On Wed, Jul 11, 2018 at 01:03:12PM +0200, Daniel Kiper wrote:
+> > > > On Mon, Jul 09, 2018 at 07:49:06PM +0100, Leif Lindholm wrote:
+> > > > > Commit 0ba90a7f0178 ("efi: Move grub_reboot() into kernel") broke
+> > > > > the build on i386-efi - genmoddep.awk bails out with message
+> > > > >   grub_reboot in reboot is duplicated in kernel
+> > > > > This is because both lib/i386/reset.c and kern/efi/efi.c now provide
+> > > > > this function.
+> > > > >
+> > > > > Rather than explicitly list each i386 platform variant in
+> > > > > Makefile.core.def, include the contents of lib/i386/reset.c only when
+> > > > > GRUB_MACHINE_EFI is not set.
+> > > >
+> > > > Could you try the patch below? It seems better to me.
+> > > >
+> > > > diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> > > > index fc4767f..820ddc3 100644
+> > > > --- a/grub-core/Makefile.core.def
+> > > > +++ b/grub-core/Makefile.core.def
+> > > > @@ -870,8 +870,8 @@ module = {
+> > > >
+> > > >  module = {
+> > > >    name = reboot;
+> > > > -  i386 = lib/i386/reboot.c;
+> > > > -  i386 = lib/i386/reboot_trampoline.S;
+> > > > +  i386_pc = lib/i386/reboot.c;
+> > > > +  i386_pc = lib/i386/reboot_trampoline.S;
+> > > >    powerpc_ieee1275 = lib/ieee1275/reboot.c;
+> > > >    sparc64_ieee1275 = lib/ieee1275/reboot.c;
+> > > >    mips_arc = lib/mips/arc/reboot.c;
+> > >
+> > > I agree this looks a lot nicer, but I don't know enough to say whether
+> > > that's valid for i386_coreboot, i386_multiboot and i386_qemu, which
+> > > don't seem to have any other grub_reset() implementations.
+> > > I also don't know how to test those beyond just compiling.
+> > >
+> > > (i386_)ieee1275 implements its own grub_reboot(), so that should be
+> > > fine. (This does mean that i386_ieee1275 may currently be unable to
+> > > load the reboot module on master.)
+> >
+> > Hmmm... So, it looks that your solution is safer. Then
+> >
+> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> >
+> > If there are no objections I will apply this in a week or so.
 >
-> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
-> ---
->  grub-core/fs/btrfs.c | 51 ++++++++++++++++++++++++++++++++++++++------
->  1 file changed, 45 insertions(+), 6 deletions(-)
+> In that case, I think it may be worth extending the test to
 >
-> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> index 7f01e447a..13777c868 100644
-> --- a/grub-core/fs/btrfs.c
-> +++ b/grub-core/fs/btrfs.c
-> @@ -30,6 +30,7 @@
->  #include <grub/i18n.h>
->  #include <grub/btrfs.h>
->  #include <grub/crypto.h>
-> +#include <grub/diskfilter.h>
+> #if !defined (GRUB_MACHINE_EFI) && !defined (GRUB_MACHINE_IEEE1275)
 >
->  GRUB_MOD_LICENSE ("GPLv3+");
+> I had not noticed that bit when I sent the original patch.
 >
-> @@ -705,11 +706,36 @@ rebuild_raid5 (char *dest, struct raid56_buffer *buffers,
->      }
->  }
->
-> +static grub_err_t
-> +raid6_recover_read_buffer (void *data, int disk_nr,
-> +			   grub_uint64_t addr __attribute__ ((unused)),
-> +			   void *dest, grub_size_t size)
-> +{
-> +    struct raid56_buffer *buffers = data;
-> +
-> +    if (!buffers[disk_nr].data_is_valid)
-> +	return grub_errno = GRUB_ERR_READ_ERROR;
-> +
-> +    grub_memcpy(dest, buffers[disk_nr].buf, size);
-> +
-> +    return grub_errno = GRUB_ERR_NONE;
-> +}
-> +
-> +static void
-> +rebuild_raid6 (struct raid56_buffer *buffers, grub_uint64_t nstripes,
-> +               grub_uint64_t csize, grub_uint64_t parities_pos, void *dest,
-> +               grub_uint64_t stripen)
-> +
-> +{
-> +  grub_raid6_recover_gen (buffers, nstripes, stripen, parities_pos,
-> +                          dest, 0, csize, 0, raid6_recover_read_buffer);
-> +}
-> +
->  static grub_err_t
->  raid56_read_retry (struct grub_btrfs_data *data,
->  		   struct grub_btrfs_chunk_item *chunk,
-> -		   grub_uint64_t stripe_offset,
-> -		   grub_uint64_t csize, void *buf)
-> +		   grub_uint64_t stripe_offset, grub_uint64_t stripen,
-> +		   grub_uint64_t csize, void *buf, grub_uint64_t parities_pos)
->  {
->    struct raid56_buffer *buffers = NULL;
->    grub_uint64_t nstripes = grub_le_to_cpu16 (chunk->nstripes);
-> @@ -788,6 +814,15 @@ raid56_read_retry (struct grub_btrfs_data *data,
->        ret = GRUB_ERR_READ_ERROR;
->        goto cleanup;
->      }
-> +  else if (failed_devices > 2 && (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID6))
-> +    {
-> +      grub_dprintf ("btrfs",
-> +		    "not enough disks for raid6: total %" PRIuGRUB_UINT64_T
-> +		    ", missing %" PRIuGRUB_UINT64_T "\n",
-> +		    nstripes, failed_devices);
-> +      ret = GRUB_ERR_READ_ERROR;
-> +      goto cleanup;
-> +    }
->    else
->      {
->        grub_dprintf ("btrfs",
-> @@ -800,7 +835,7 @@ raid56_read_retry (struct grub_btrfs_data *data,
->    if (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID5)
->      rebuild_raid5 (buf, buffers, nstripes, csize);
->    else
-> -    grub_dprintf ("btrfs", "called rebuild_raid6(), NOT IMPLEMENTED\n");
-> +    rebuild_raid6 (buffers, nstripes, csize, parities_pos, buf, stripen);
->
->   cleanup:
->    if (buffers)
-> @@ -892,9 +927,11 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
->  	unsigned redundancy = 1;
->  	unsigned i, j;
->  	int is_raid56;
-> +	grub_uint64_t parities_pos = 0;
->
-> -	is_raid56 = !!(grub_le_to_cpu64 (chunk->type) &
-> -		       GRUB_BTRFS_CHUNK_TYPE_RAID5);
-> +        is_raid56 = !!(grub_le_to_cpu64 (chunk->type) &
-> +		       (GRUB_BTRFS_CHUNK_TYPE_RAID5 |
-> +		        GRUB_BTRFS_CHUNK_TYPE_RAID6));
->
->  	if (grub_le_to_cpu64 (chunk->size) <= off)
->  	  {
-> @@ -1039,6 +1076,8 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
->  	       * 2 for A3....). The math is performed modulo number of disks.
->  	       */
->  	      grub_divmod64 (high + stripen, nstripes, &stripen);
-> +	      grub_divmod64 (high + nstripes - nparities, nstripes,
-> +			     &parities_pos);
+> But this is theorising based on looking at source code without
+> testing.
 
-This change suggest that this line does not belong to patch #1.
-And you have to add parities_pos to the comment above too.
+Do you think about lib/ieee1275/reboot.c? It is used on PowerPC and SPARC only.
+So, It seems to me that we do not need "!defined (GRUB_MACHINE_IEEE1275)" here.
 
 Daniel
 
