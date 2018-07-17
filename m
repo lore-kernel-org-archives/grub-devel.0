@@ -1,52 +1,98 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ffWLZ-0007Z9-GV
-	for mharc-grub-devel@gnu.org; Tue, 17 Jul 2018 16:13:22 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33595)
+	id 1ffZcS-0003L7-0K
+	for mharc-grub-devel@gnu.org; Tue, 17 Jul 2018 19:43:00 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60899)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <philip.b.tricca@intel.com>) id 1ffTXW-0006Tm-Ap
-	for grub-devel@gnu.org; Tue, 17 Jul 2018 13:13:31 -0400
+	(envelope-from <bfinn@nutanix.com>) id 1ffZcP-0003Kv-WA
+	for grub-devel@gnu.org; Tue, 17 Jul 2018 19:42:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <philip.b.tricca@intel.com>) id 1ffTXS-0005nP-9m
-	for grub-devel@gnu.org; Tue, 17 Jul 2018 13:13:30 -0400
-Received: from mga01.intel.com ([192.55.52.88]:36994)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <philip.b.tricca@intel.com>)
-	id 1ffTXR-0005mf-VI
-	for grub-devel@gnu.org; Tue, 17 Jul 2018 13:13:26 -0400
-X-Amp-Result: UNKNOWN
-X-Amp-Original-Verdict: FILE UNKNOWN
-X-Amp-File-Uploaded: False
-Received: from fmsmga001.fm.intel.com ([10.253.24.23])
-	by fmsmga101.fm.intel.com with ESMTP/TLS/DHE-RSA-AES256-GCM-SHA384;
-	17 Jul 2018 10:13:24 -0700
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="5.51,366,1526367600"; d="scan'208";a="73119295"
-Received: from jake.sc.intel.com (HELO intel.com) ([10.3.66.72])
-	by fmsmga001.fm.intel.com with ESMTP; 17 Jul 2018 10:13:24 -0700
-Date: Tue, 17 Jul 2018 10:22:01 -0700
-From: Philip Tricca <philip.b.tricca@intel.com>
-To: "Daniel P. Smith" <dpsmith.dev@gmail.com>
-Cc: Daniel Kiper <dkiper@net-space.pl>, daniel.kiper@oracle.com,
-	eric.snowberg@oracle.com, javierm@redhat.com, jonmccune@google.com,
-	kanth.ghatraju@oracle.com, keng-yu.lin@hpe.com,
-	konrad.wilk@oracle.com, leif.lindholm@linaro.org,
-	mjg59@srcf.ucam.org, phcoder@gmail.com, ross.philipson@oracle.com,
-	grub-devel@gnu.org
-Subject: Re: TPM support within Grub2
-Message-ID: <20180717172201.GB19516@intel.com>
-References: <f359d274-d2a8-7706-4e4d-b4a1b536e4f6@gmail.com>
-	<20180702163508.GC1111@router-fw-old.local.net-space.pl>
-	<20180716120612.GA12081@router-fw-old.local.net-space.pl>
-	<671c05e8-b260-82a0-b54f-6da84f3d403b@gmail.com>
+	(envelope-from <bfinn@nutanix.com>) id 1ffZcM-0006CK-T1
+	for grub-devel@gnu.org; Tue, 17 Jul 2018 19:42:58 -0400
+Received: from mx0b-002c1b01.pphosted.com ([148.163.155.12]:45922)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <bfinn@nutanix.com>) id 1ffZcM-0006BK-II
+	for grub-devel@gnu.org; Tue, 17 Jul 2018 19:42:54 -0400
+Received: from pps.filterd (m0127841.ppops.net [127.0.0.1])
+	by mx0b-002c1b01.pphosted.com (8.16.0.22/8.16.0.22) with SMTP id
+	w6HNeLqZ009080
+	for <grub-devel@gnu.org>; Tue, 17 Jul 2018 16:42:51 -0700
+Received: from nam04-co1-obe.outbound.protection.outlook.com
+	(mail-co1nam04lp0055.outbound.protection.outlook.com [216.32.181.55])
+	by mx0b-002c1b01.pphosted.com with ESMTP id 2k9r41g81p-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NOT)
+	for <grub-devel@gnu.org>; Tue, 17 Jul 2018 16:42:51 -0700
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
+	s=selector1;
+	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+	bh=/JMYe9dolz2lPXQt3SpkSlR2F5xrKYjEkf8DvSIEzR8=;
+	b=q9PPRZyAznpH8VW09vnRAy5Xg51hm2UbHd2QQ8TH6QoZQbsMoQkWRQOqDDm53mly/wpdzxgeqcOwt4lGKwFOWTx+b5GLveeh1zkcrE1Nds8UQeR6wknL/XY7HGwdPTxLB8C+wDONrDsmuOcEYp12NOsXkhi5SyToNZ3NDUpq0+U=
+Received: from BYAPR02MB4024.namprd02.prod.outlook.com (20.176.248.150) by
+	BYAPR02MB5349.namprd02.prod.outlook.com (20.177.124.94) with Microsoft
+	SMTP
+	Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+	15.20.952.21; Tue, 17 Jul 2018 23:42:49 +0000
+Received: from BYAPR02MB4024.namprd02.prod.outlook.com
+	([fe80::d537:e45b:f157:5e4a]) by
+	BYAPR02MB4024.namprd02.prod.outlook.com
+	([fe80::d537:e45b:f157:5e4a%2]) with mapi id 15.20.0952.021;
+	Tue, 17 Jul 2018 23:42:49 +0000
+From: Brian Finn <bfinn@nutanix.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Signing keys for releases on ftp.gnu.org
+Thread-Topic: Signing keys for releases on ftp.gnu.org
+Thread-Index: AQHUHieHBfDJLQ6M1ESQ5NrkV0n/VA==
+Date: Tue, 17 Jul 2018 23:42:49 +0000
+Message-ID: <BYAPR02MB40244BDE8C64114F357AD3B3A95C0@BYAPR02MB4024.namprd02.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [173.165.135.246]
+x-ms-publictraffictype: Email
+x-microsoft-exchange-diagnostics: 1; BYAPR02MB5349;
+	7:fJVGsbPFswyfLYpVB1Zpsj6xN9ELvtWePVToQ0oFffdBpZb2Wze7qSnM9RgoK5Rr0c0b9WKtWWmQfcLHwWR56JG3gve31xpifdv2qjzdtSCgpBzr8WqYjBuZZisLXSXstDOJKYAw+ZSbVSR5O7YKwmvrimTn4OHe++cx2zExOIhF5Qw+ieYtKbMa/KmiLcX4w2I+v8wpBP2WyDxstQoUObvphbrTL1Ea9VTV7NSdvcflarIsHJA2kGKmL+oRTdij
+x-ms-exchange-antispam-srfa-diagnostics: SOS;
+x-ms-office365-filtering-correlation-id: 130f3479-aa27-4097-015c-08d5ec3f01c0
+x-microsoft-antispam: UriScan:; BCL:0; PCL:0;
+	RULEID:(7020095)(4652040)(8989117)(5600053)(711020)(4534165)(4627221)(201703031133081)(201702281549075)(8990107)(2017052603328)(7153060)(7193020);
+	SRVR:BYAPR02MB5349; 
+x-ms-traffictypediagnostic: BYAPR02MB5349:
+x-microsoft-antispam-prvs: <BYAPR02MB5349AE8C2D2F0C51FB4DAA4FA95C0@BYAPR02MB5349.namprd02.prod.outlook.com>
+x-exchange-antispam-report-test: UriScan:(22074186197030);
+x-ms-exchange-senderadcheck: 1
+x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
+	RULEID:(6040522)(2401047)(8121501046)(5005006)(10201501046)(93006095)(93001095)(3231311)(944501410)(52105095)(3002001)(149027)(150027)(6041310)(20161123558120)(20161123562045)(20161123560045)(201703131423095)(201702281528075)(20161123555045)(201703061421075)(201703061406153)(20161123564045)(6072148)(201708071742011)(7699016);
+	SRVR:BYAPR02MB5349; BCL:0; PCL:0; RULEID:; SRVR:BYAPR02MB5349; 
+x-forefront-prvs: 073631BD3D
+x-forefront-antispam-report: SFV:NSPM;
+	SFS:(10019020)(39860400002)(366004)(136003)(396003)(346002)(376002)(189003)(199004)(7736002)(5640700003)(8676002)(256004)(102836004)(2351001)(6436002)(6116002)(3846002)(81156014)(81166006)(7696005)(26005)(186003)(2906002)(66066001)(6506007)(86362001)(68736007)(478600001)(14454004)(53936002)(105586002)(558084003)(33656002)(6606003)(316002)(5660300001)(99286004)(2501003)(97736004)(6916009)(25786009)(54896002)(476003)(9686003)(8936002)(55016002)(486006)(236005)(2900100001)(5250100002)(106356001)(19627405001)(74316002)(64030200001);
+	DIR:OUT; SFP:1102; SCL:1; SRVR:BYAPR02MB5349;
+	H:BYAPR02MB4024.namprd02.prod.outlook.com; FPR:; SPF:None;
+	LANG:en; PTR:InfoNoRecords; MX:1; A:1; 
+received-spf: None (protection.outlook.com: nutanix.com does not designate
+	permitted sender hosts)
+x-microsoft-antispam-message-info: GejBcKV5Q7g6BAGr38OJK2729QDw48FY1ppy+zfEESTvBuW6ZMqmjAKOzVa0G4wkvtKNzpnZo/bdxN5nFTlKsSI8SJ5jEvst+FWLxnA0vareSQ0GrDNg8e9reA6ipJT1PSepQSqrk9O+JV+uiCyDL6WOsbom/D/ZI7m44zT44KFalfKHyG/W4ZKG0MuqjKIWZC0lSLTJ5YdlTp1EwDwj25a6zVCJEAYCqO6HqD5iLaJNSSKJabzj6eOvYre1TiNOzZhG3/xdk+9ms0NiSWf13gygDLlBO7+ZV43dzejy1miVKbzeD1YWBK3D18UZrPpfWOIj9QgYwHmaYR/qJcAQCzJpz8wmJh1NzqW9AnPjjbs=
+spamdiagnosticoutput: 1:99
+spamdiagnosticmetadata: NSPM
+Content-Type: multipart/alternative;
+	boundary="_000_BYAPR02MB40244BDE8C64114F357AD3B3A95C0BYAPR02MB4024namp_"
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <671c05e8-b260-82a0-b54f-6da84f3d403b@gmail.com>
-User-Agent: Mutt/1.5.23 (2014-03-12)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 192.55.52.88
-X-Mailman-Approved-At: Tue, 17 Jul 2018 16:13:19 -0400
+X-OriginatorOrg: nutanix.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 130f3479-aa27-4097-015c-08d5ec3f01c0
+X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Jul 2018 23:42:49.7176 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: bb047546-786f-4de1-bd75-24e5b6f79043
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BYAPR02MB5349
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
+	definitions=2018-07-17_07:, , signatures=0
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+	priorityscore=1501
+	malwarescore=0 suspectscore=0 phishscore=0 bulkscore=0 spamscore=0
+	clxscore=1011 lowpriorityscore=0 mlxscore=0 impostorscore=0
+	mlxlogscore=999 adultscore=0 classifier=spam adjust=0 reason=mlx
+	scancount=1 engine=8.0.1-1806210000 definitions=main-1807170246
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 148.163.155.12
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -58,80 +104,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jul 2018 17:13:31 -0000
+X-List-Received-Date: Tue, 17 Jul 2018 23:42:58 -0000
 
-On Mon, Jul 16, 2018 at 12:33:42PM -0400, Daniel P. Smith wrote:
-> On 07/16/2018 08:06 AM, Daniel Kiper wrote:
-> > On Mon, Jul 02, 2018 at 06:35:08PM +0200, Daniel Kiper wrote:
-> >> Hi Daniel,
-> >>
-> >> On Sun, Jul 01, 2018 at 07:09:30PM -0400, Daniel P. Smith wrote:
-> >>> Greetings,
-> >>>
-> >>> I have a measured boot implementation I have been working on that
-> >>> introduces a DRTM relocator that I would like to eventually upstream.
-> >>> This work does rely on the ability to access a TPM 1.2 chip from within
-> >>> Grub2. I am aware of Matthew Garrett's pending patch to add core TPM
-> >>> support[1] but that is limited to UEFI environments. My target
-> >>> environment uses Coreboot with the TCG BIOS payload to launch the
-> >>> environment. For TPM support I am using code picked out of the
-> >>> TrustedGRUB2 fork[2]. As a precursor to upstreaming my DRTM relocator, I
-> >>> would like to see if I could find a way to generically introduce TPM
-> >>> support into Grub2 that support's Matthew's UEFI backend, TrustedGrub2's
-> >>> TPM 1.2 raw I/O, as well as leave a path for TPM2 raw I/O. In both
-> >>> implementations TPM support is include as an x86 device when in fact
-> >>> they can also be found in ARM devices, which is on my wish list of
-> >>> future devices I would like to support. With all of this in mind, I
-> >>> wanted to open a discussion on the best way to implement generic TPM
-> >>> support. In Matthew's approach TPM is implemented under
-> >>> grub-core/commands while TrustedGRUB2 is split between grub-core/kern
-> >>> and grub-core/tpm. IMHO TPM functionality should be divided into HW
-> >>> interfaces, TPM command processing, and higher order TPM operations. If
-> >>> the logic was segmented in this manner, what are other's opinions on
-> >>> where segments of logic should reside within the Grub2 source tree?
-> >>>
-> >>>
-> >>> [1] http://lists.gnu.org/archive/html/grub-devel/2017-07/msg00005.html
-> >>> [2] https://github.com/Rohde-Schwarz-Cybersecurity/TrustedGRUB2
-> > 
-> > In general I am not against reorganization you are mentioning above.
-> > Though I think that then you should rearange Matthew code and repost
-> > it. Of course if Matthew does not object.
-> 
-> I can align Matthew's code or if he would like, he is more than welcome
-> to collaborate on the solution.
-> 
-> > Another thing is the verifiers framework. It would be nice if you could
-> > hook your work there. Though you have to remember about other users like
-> > UEFI secure boot (https://lists.xen.org/archives/html/xen-devel/2017-07/msg00985.html;
-> > I am going to revive work on this patch) or GPG signatures. So, please
-> > take a look at that code at git://git.savannah.gnu.org/grub.git,
-> > phcoder/verifiers branch. If it works for you I will post the patches,
-> > with minor fixes and improvements which are worth doing, for review (of
-> > course if Vladimir does not object). If you discover any issues with the
-> > verifiers framework just drop me a line and then we will try to fix them.
-> 
-> Yes, I figured I would be using the verifier framework. The only
-> suggestion I would have based on my work is that I am going to have to
-> establish a TPM event log since I will be doing raw IO with the TPM. I
-> think it would be useful if the verifier framework had an event log
-> component that verifier modules could log events that they want to have
-> passed to the OS kernel being booted. For an example of how to pass the
-> log along to the OS kernel, for TrenchBoot the plan is to pass via the
-> setup data boot protocol field of Linux. For mutliboot kernels, the log
-> could easily be passed as a mb module. Let me know what you think.
-> 
-> > And another thing... Could not we reuse Philip TPM 2.0 work in GRUB2 somehow?
-> 
-> Phil's work is dealing with the TSS/TIS software layers which provide
-> higher abstractions over the TPM.
+--_000_BYAPR02MB40244BDE8C64114F357AD3B3A95C0BYAPR02MB4024namp_
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 
-This is false. The APIs from the TSS are ignorant of and unrelated to
-the TIS. Further, the "System API" has a 1:1 correspondence with
-TPM2 commands effectively providing no abstraction beyond the
-serialization of C types to / from the TPM2 command / response byte
-stream. This is why we recommend that only firmware and "expert"
-applications use it directly.
+Hey grub-devel,
 
-Philip
+
+I see that grub2 releases on ftp://ftp.gnu.org/gnu/grub/ have detached sign=
+atures, but I can't find the corresponding public key anywhere. gpg tells m=
+e I should be looking for key ID E82E4209. Can any of you point me in the r=
+ight direction?<ftp://ftp.gnu.org>
+
+
+Thanks very much,
+
+Brian Finn
+
+--_000_BYAPR02MB40244BDE8C64114F357AD3B3A95C0BYAPR02MB4024namp_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
+1">
+<style type=3D"text/css" style=3D"display:none;"><!-- P {margin-top:0;margi=
+n-bottom:0;} --></style>
+</head>
+<body dir=3D"ltr">
+<div id=3D"divtagdefaultwrapper" dir=3D"ltr" style=3D"font-size: 12pt; colo=
+r: rgb(0, 0, 0); font-family: Calibri, Helvetica, sans-serif, Helvetica, Em=
+ojiFont, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, NotoCol=
+orEmoji, &quot;Segoe UI Symbol&quot;, &quot;Android Emoji&quot;, EmojiSymbo=
+ls;">
+<p style=3D"margin-top:0; margin-bottom:0">Hey grub-devel,</p>
+<p style=3D"margin-top:0; margin-bottom:0"><br>
+</p>
+<p style=3D"margin-top:0; margin-bottom:0">I see that grub2 releases on&nbs=
+p;<a href=3D"ftp://ftp.gnu.org/gnu/grub/" class=3D"OWAAutoLink" id=3D"LPlnk=
+32902" previewremoved=3D"true">ftp://ftp.gnu.org/gnu/grub/</a>&nbsp;have de=
+tached signatures, but I can't find the corresponding
+ public key anywhere. gpg tells me I should be looking for&nbsp;<span>key I=
+D E82E4209. Can any of you point me in the right direction?</span><a href=
+=3D"ftp://ftp.gnu.org" class=3D"OWAAutoLink" id=3D"LPlnk155052" previewremo=
+ved=3D"true"></a></p>
+<p style=3D"margin-top:0; margin-bottom:0"><span><br>
+</span></p>
+<p style=3D"margin-top:0; margin-bottom:0"><span>Thanks very&nbsp;much,</sp=
+an></p>
+<p style=3D"margin-top:0; margin-bottom:0"><span>Brian Finn</span></p>
+</div>
+</body>
+</html>
+
+--_000_BYAPR02MB40244BDE8C64114F357AD3B3A95C0BYAPR02MB4024namp_--
 
