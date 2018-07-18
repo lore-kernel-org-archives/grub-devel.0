@@ -1,57 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ffb9c-0004pd-2b
-	for mharc-grub-devel@gnu.org; Tue, 17 Jul 2018 21:21:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46598)
+	id 1fffpq-0004OM-CV
+	for mharc-grub-devel@gnu.org; Wed, 18 Jul 2018 02:21:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36683)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ffb9Z-0004pT-TF
-	for grub-devel@gnu.org; Tue, 17 Jul 2018 21:21:19 -0400
+	(envelope-from <list@eworm.de>) id 1fffpo-0004OG-Jk
+	for grub-devel@gnu.org; Wed, 18 Jul 2018 02:21:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1ffb9Y-0000cH-Mq
-	for grub-devel@gnu.org; Tue, 17 Jul 2018 21:21:17 -0400
-Received: from mail-ed1-x534.google.com ([2a00:1450:4864:20::534]:44669)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ffb9Y-0000ax-Cq
-	for grub-devel@gnu.org; Tue, 17 Jul 2018 21:21:16 -0400
-Received: by mail-ed1-x534.google.com with SMTP id f23-v6so2799204edr.11
-	for <grub-devel@gnu.org>; Tue, 17 Jul 2018 18:21:15 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=MD6wdZMbZnzf4z6+g4ipePhd53BTyEbC/OaibR6kP3M=;
-	b=p2n8CAiWDufFAJ418zd5NeirmgVgL/ZrpvgAuqfe7U+6hFa4pJUoI8CaeWl3yhAH1L
-	WH7BPF/8H4wIQP1m1ORaBUNgs91/5dm9uc2WzuAbOaq3tG7dAiJM0wKXoMcKDEnKx/zq
-	oOsv5dfN74HyPPqmGn1VGdwEsTs1mpa9AmK3kYt/J4WSQXYSyGDmA1qNA3t+NOdmlkBL
-	hJXpn+XlZE9R9wJFiCZRCRXbvA+DAVeUOTcgttO7j6hbEvMyvCfW+z+3x6xoEofuRuXV
-	/jIVu1Sgp75JXTBy6UYAi17jfvzvA0yCgnHKHDkwiXp6upqBrIqv+FqyvoIYTgXsN5Kf
-	Q86Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=MD6wdZMbZnzf4z6+g4ipePhd53BTyEbC/OaibR6kP3M=;
-	b=osSQB3crKRgTBqZCrfzcsRp3lqE2QIUDXZ8/ZKOG/suDBOuC8jnkug4VbafZ8glSY3
-	nzBRE8Us37cFXptHWYseXm7rngRia/JhU6hqA1Qn78DPZSetPNBezFUlAd5OvvGu0vQT
-	89VXEahif82qxZOtLJ9HQ09EpdhOZa9b7PRJTYafeu/TKTUXcV1HRQdVXkx38bkVeXUB
-	wWBekOEqVQRDgdO9WFSQwbHay/V7T9xS/zs/j4YXiGdt40BDiBIJ9VZe3En/E1Os9W7+
-	4YtSfwtrMysjhHlv9XOvjJf6jBe9Uvsun376DnIm40e19yogC1ATmpBVn4rUBmr+YllI
-	OAxQ==
-X-Gm-Message-State: AOUpUlGt3qi4pFLhOzgFhW034oSbkAwFZ/vi4ZqBmmnAXosXXAXoigSs
-	fhdbBEziw+jKaQS2A2qEaLcwphrvmlWS4q7RPd5bEg==
-X-Google-Smtp-Source: AAOMgpdVGhg4o08TQDUW/j11S9QrIdGCq54ZQH5xD0hdxfewXayB+hdEPvQlN+VyPlER89jXYkO3gRTJzl88tiY4XSA=
-X-Received: by 2002:a50:ace2:: with SMTP id
-	x89-v6mr4823116edc.152.1531876874717; 
-	Tue, 17 Jul 2018 18:21:14 -0700 (PDT)
+	(envelope-from <list@eworm.de>) id 1fffpl-0008WJ-FX
+	for grub-devel@gnu.org; Wed, 18 Jul 2018 02:21:12 -0400
+Received: from mx.mylinuxtime.de ([2a01:4f8:13a:16c2::25]:34286)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <list@eworm.de>) id 1fffpl-0008Rw-32
+	for grub-devel@gnu.org; Wed, 18 Jul 2018 02:21:09 -0400
+Received: from leda (unknown [87.190.244.126])
+	(using TLSv1.2 with cipher DHE-RSA-CHACHA20-POLY1305 (256/256 bits))
+	(No client certificate requested)
+	by mx.mylinuxtime.de (Postfix) with ESMTPSA id 099B7D66A4;
+	Wed, 18 Jul 2018 08:21:06 +0200 (CEST)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mx.mylinuxtime.de 099B7D66A4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eworm.de; s=mail;
+	t=1531894866; bh=ow3vY/Js2YEjB2j0qNTQYZImWQkkrvZAYXSy8rGg0G4=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=AN6NMZkUYOgRCDlZrk3RUD9kkvZl5b+QddZSxMLycow+282iMKOwaatG9FU722Yky
+	0yfA9HuM4JFAtNA/TkzRRrWNdccN4m5mWRMtGJw6QrkJEeNHvsbUB1vRBgQMVtPAwQ
+	8G5rtFs1C5DSjqqAZUqQn3doEyYMXgg593hVPeRw=
+Date: Wed, 18 Jul 2018 08:21:01 +0200
+From: Christian Hesse <list@eworm.de>
+To: Brian Finn <bfinn@nutanix.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Signing keys for releases on ftp.gnu.org
+Message-ID: <20180718082101.7087ce36@leda>
+In-Reply-To: <BYAPR02MB40244BDE8C64114F357AD3B3A95C0@BYAPR02MB4024.namprd02.prod.outlook.com>
+References: <BYAPR02MB40244BDE8C64114F357AD3B3A95C0@BYAPR02MB4024.namprd02.prod.outlook.com>
+X-Mailer: Claws Mail 3.16.0 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
+	|\QFlOg>\Bt!b#{;
+	dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
+	ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
+Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
 MIME-Version: 1.0
-References: <c959de88-7ead-5099-07e5-1f02b1bdeee8@gmail.com>
-In-Reply-To: <c959de88-7ead-5099-07e5-1f02b1bdeee8@gmail.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Wed, 18 Jul 2018 03:21:03 +0200
-Message-ID: <CAEaD8JMRig7OaZjYCX6yzCZgYL3+rXOCevtFx0eX4tt4krjxug@mail.gmail.com>
-Subject: Re: Add MD5 support
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000f50dc205713be020"
+Content-Type: multipart/signed; micalg=pgp-sha256;
+	boundary="Sig_/cZn/VjAQKC5OsNwqAchrpv5";
+	protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::534
+X-Received-From: 2a01:4f8:13a:16c2::25
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -63,75 +56,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jul 2018 01:21:19 -0000
+X-List-Received-Date: Wed, 18 Jul 2018 06:21:13 -0000
 
---000000000000f50dc205713be020
-Content-Type: text/plain; charset="UTF-8"
-
-On Wed, 18 Jul 2018, 03:13 Samir Aguiar, <samirjaguiar@gmail.com> wrote:
-
-> Hi all,
->
-> We need support for MD5 passwords - which were used in grub legacy - so
-> we can update to 2.x. Basically we can't migrate existing installations
-> since it's one-way hashing and so on.
->
-> I will start working on it, but I would like to ask you two things first:
-> (1) Is it something that could be merged upstream?
-> (2) Would you have any advice to give on this? Maybe someone already
-> started working on it or there are some gotchas to be aware of.
->
-Look at legacy_password command. It's already there
-
->
-> Thank you in advance.
->
-> Kind regards,
-> Samir Aguiar
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---000000000000f50dc205713be020
-Content-Type: text/html; charset="UTF-8"
+--Sig_/cZn/VjAQKC5OsNwqAchrpv5
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 
-<br><br><div class=3D"gmail_quote"><div dir=3D"ltr">On Wed, 18 Jul 2018, 03=
-:13 Samir Aguiar, &lt;<a href=3D"mailto:samirjaguiar@gmail.com">samirjaguia=
-r@gmail.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=
-=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Hi all,<=
-br>
-<br>
-We need support for MD5 passwords - which were used in grub legacy - so<br>
-we can update to 2.x. Basically we can&#39;t migrate existing installations=
-<br>
-since it&#39;s one-way hashing and so on.<br>
-<br>
-I will start working on it, but I would like to ask you two things first:<b=
-r>
-(1) Is it something that could be merged upstream?<br>
-(2) Would you have any advice to give on this? Maybe someone already<br>
-started working on it or there are some gotchas to be aware of.<br></blockq=
-uote></div><div>Look at legacy_password command. It&#39;s already there</di=
-v><div class=3D"gmail_quote"><blockquote class=3D"gmail_quote" style=3D"mar=
-gin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">
-<br>
-Thank you in advance.<br>
-<br>
-Kind regards,<br>
-Samir Aguiar<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div>
+Brian Finn <bfinn@nutanix.com> on Tue, 2018/07/17 23:42:
+> Hey grub-devel,
+>=20
+>=20
+> I see that grub2 releases on ftp://ftp.gnu.org/gnu/grub/ have detached
+> signatures, but I can't find the corresponding public key anywhere. gpg
+> tells me I should be looking for key ID E82E4209. Can any of you point me
+> in the right direction?<ftp://ftp.gnu.org>
 
---000000000000f50dc205713be020--
+It's a key by Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
+
+https://pgp.mit.edu/pks/lookup?op=3Dget&search=3D0xE53D497F3FA42AD8C9B4D1E8=
+35A93B74E82E4209
+--=20
+main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
+"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
++];)
+putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
+
+--Sig_/cZn/VjAQKC5OsNwqAchrpv5
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAltO3E0ACgkQiUUh18yA
+9HYmAQgAj6/LFE94MZmRB6VZ98mI6l80nsdEybfhUbEnRhAQruU20qKkiAIlGLhg
+Lr8kDcIHo2AHB8xk82I3dO00Q6d/hdxyE6AUG0N9YAD4OJ04cobPh+8AHWXPgwlC
+LqoGHhkTj/I8XFgaXGroauNeIVuP9sBzvF2o5DbXL+v4k5yjot8yLHQILjFIhHpw
+xF38vW2P4WjuQ5CSKaW/ZD6HGGjPyLZrwkm7dDwlJGuVyjjyFcX8d+mNBiDbobk0
+NbtD5ULjjtNu1EjCwAsP2wCOcQIqc6BfmJQqlPci09vewO/cQVBhMXRqonZcD93p
+Zx78q3OOn9teu3yGyId9zqWhqgtVOA==
+=h7Yx
+-----END PGP SIGNATURE-----
+
+--Sig_/cZn/VjAQKC5OsNwqAchrpv5--
 
