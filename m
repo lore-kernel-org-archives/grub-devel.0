@@ -1,76 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ffiN1-0002y1-KV
-	for mharc-grub-devel@gnu.org; Wed, 18 Jul 2018 05:03:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43164)
+	id 1ffp0a-0006tg-Ca
+	for mharc-grub-devel@gnu.org; Wed, 18 Jul 2018 12:08:56 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:32821)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ffiMz-0002xo-Pd
-	for grub-devel@gnu.org; Wed, 18 Jul 2018 05:03:38 -0400
+	(envelope-from <javierm@redhat.com>) id 1ffp0Y-0006tZ-Lr
+	for grub-devel@gnu.org; Wed, 18 Jul 2018 12:08:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1ffiMv-0001KE-Jq
-	for grub-devel@gnu.org; Wed, 18 Jul 2018 05:03:37 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:36706)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1ffiMv-0001J9-Ab
-	for grub-devel@gnu.org; Wed, 18 Jul 2018 05:03:33 -0400
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
-	by userp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w6I93Uad053088; Wed, 18 Jul 2018 09:03:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=ArfCEMZQVFi91Qx1jSqJz/0N3xwm9KWyxW7QBrNkdZY=;
-	b=B0z5KXOEsJDbQEeHwU6qBx5wuillNMWsRa0ABGc3iKyDLQDInTXfc7w1AsB5wP969AbO
-	WI9vkUkBl+Pn6B6jJ1AuI0RVh6nMSsaI15CkDB+bmv5jrfM30v15ZsYFT3B9WkMajG6o
-	HzG4XzdcP87L8Bx5fhePnncKfVf6L/iS23jPuxtt1vcLA6DJloJ8LPVZx7m+H0FNF9D6
-	Cum/uLzzi62oIoNTX0wXftQ032coA7V6xUhhu+rP7fr56JHTvq3iJHb1nwOCFLsdi3/Y
-	DHrklNHKg60XQ8Fgrk8QKPYlVN2XXUn5EJIVIchHI1Zpa64obEZnwgre35MdZ8mJ2vck
-	ww== 
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp2130.oracle.com with ESMTP id 2k9ykc0pd6-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 18 Jul 2018 09:03:29 +0000
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w6I93T4B011774
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Wed, 18 Jul 2018 09:03:29 GMT
-Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w6I93PI0022899;
-	Wed, 18 Jul 2018 09:03:26 GMT
-Received: from olila.local.net-space.pl (/10.175.190.182)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 18 Jul 2018 02:03:22 -0700
-Date: Wed, 18 Jul 2018 11:03:17 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Matthew Garrett <mjg59@srcf.ucam.org>
-Cc: "Daniel P. Smith" <dpsmith.dev@gmail.com>,
-	Daniel Kiper <dkiper@net-space.pl>, eric.snowberg@oracle.com,
-	javierm@redhat.com, jonmccune@google.com, kanth.ghatraju@oracle.com,
-	keng-yu.lin@hpe.com, konrad.wilk@oracle.com, leif.lindholm@linaro.org, 
-	phcoder@gmail.com, philip.b.tricca@intel.com,
-	ross.philipson@oracle.com, grub-devel@gnu.org
+	(envelope-from <javierm@redhat.com>) id 1ffp0V-0005L8-DZ
+	for grub-devel@gnu.org; Wed, 18 Jul 2018 12:08:54 -0400
+Received: from mail-wm0-f65.google.com ([74.125.82.65]:54514)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <javierm@redhat.com>) id 1ffp0V-0005KM-5b
+	for grub-devel@gnu.org; Wed, 18 Jul 2018 12:08:51 -0400
+Received: by mail-wm0-f65.google.com with SMTP id c14-v6so3343746wmb.4
+	for <grub-devel@gnu.org>; Wed, 18 Jul 2018 09:08:50 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-language
+	:content-transfer-encoding;
+	bh=Ng1ZQmmzf8PEp5CmqwHXUvhrH391NS9lQm8qZgjPxY4=;
+	b=UWladCU/Z4GCiHRKbxN6eUT/Vx3YS3yPO8b7brvFyTYVqOHY2b2/ChhHugF7zKt56X
+	bwcueTf5+LzkYajB33EJlEDnOtDE1b12b55FYUI/yk/ojBKecD9I78qmGtaX9QcW28XQ
+	DkedLuEFsqAEyQa6h0va2xsw2iKO4nKNZUachNHDiFGLABNns52tFPt7iiXX8pxwkvqk
+	woXwBkm3tT6X54TmSewc6wFDTaOXJVzNvCfsVKWa3OaHRvf/H9F8eUNjnAO3F7LGxAe8
+	itSy+LgpZx65HAYywDm0a+m/msgBlVY5T19cRI0GWCWucmeBA5DqJA5bbYJyFQnuEi0Z
+	7RDQ==
+X-Gm-Message-State: AOUpUlGfnKTa2Fl0dtGWoLv8kBGvvr4DgILy1gqK9ekCccQ0ETcrsQ7n
+	TB2tYTm8gobcaPcNPAvezZxk5w==
+X-Google-Smtp-Source: AAOMgpd6p/q+7vSVzVRurV/5Gx233TDGuxRVCHR236dHqhY9+whp6yrmQY5D7rJeOJa/UlfR8fOLvw==
+X-Received: by 2002:a1c:4b0c:: with SMTP id
+	y12-v6mr1870566wma.22.1531930129546; 
+	Wed, 18 Jul 2018 09:08:49 -0700 (PDT)
+Received: from [192.168.1.13] ([90.168.169.92])
+	by smtp.gmail.com with ESMTPSA id
+	z8-v6sm5988019wrp.54.2018.07.18.09.08.48
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 18 Jul 2018 09:08:48 -0700 (PDT)
 Subject: Re: TPM support within Grub2
-Message-ID: <20180718090317.GJ26572@olila.local.net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <daniel.kiper@oracle.com>,
+	Matthew Garrett <mjg59@srcf.ucam.org>
+Cc: eric.snowberg@oracle.com, phcoder@gmail.com, leif.lindholm@linaro.org,
+	"Daniel P. Smith" <dpsmith.dev@gmail.com>, kanth.ghatraju@oracle.com,
+	jonmccune@google.com, ross.philipson@oracle.com, keng-yu.lin@hpe.com,
+	philip.b.tricca@intel.com, Daniel Kiper <dkiper@net-space.pl>
 References: <f359d274-d2a8-7706-4e4d-b4a1b536e4f6@gmail.com>
 	<20180702163508.GC1111@router-fw-old.local.net-space.pl>
 	<20180716120612.GA12081@router-fw-old.local.net-space.pl>
 	<671c05e8-b260-82a0-b54f-6da84f3d403b@gmail.com>
 	<20180717181032.GA8927@srcf.ucam.org>
+	<20180718090317.GJ26572@olila.local.net-space.pl>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <f6c940f7-1e67-3c28-07e2-ac97fd5b3169@redhat.com>
+Date: Wed, 18 Jul 2018 18:08:46 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.8.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180717181032.GA8927@srcf.ucam.org>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8957
-	signatures=668706
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=750
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1806210000 definitions=main-1807180104
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 156.151.31.86
+In-Reply-To: <20180718090317.GJ26572@olila.local.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 74.125.82.65
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -82,37 +75,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Jul 2018 09:03:38 -0000
+X-List-Received-Date: Wed, 18 Jul 2018 16:08:55 -0000
 
-On Tue, Jul 17, 2018 at 07:10:32PM +0100, Matthew Garrett wrote:
-> On Mon, Jul 16, 2018 at 12:33:42PM -0400, Daniel P. Smith wrote:
-> > On 07/16/2018 08:06 AM, Daniel Kiper wrote:
-> > > In general I am not against reorganization you are mentioning above.
-> > > Though I think that then you should rearange Matthew code and repost
-> > > it. Of course if Matthew does not object.
-> >
-> > I can align Matthew's code or if he would like, he is more than welcome
-> > to collaborate on the solution.
+On 07/18/2018 11:03 AM, Daniel Kiper wrote:
+> On Tue, Jul 17, 2018 at 07:10:32PM +0100, Matthew Garrett wrote:
+>> On Mon, Jul 16, 2018 at 12:33:42PM -0400, Daniel P. Smith wrote:
+>>> On 07/16/2018 08:06 AM, Daniel Kiper wrote:
+>>>> In general I am not against reorganization you are mentioning above.
+>>>> Though I think that then you should rearange Matthew code and repost
+>>>> it. Of course if Matthew does not object.
+>>>
+>>> I can align Matthew's code or if he would like, he is more than welcome
+>>> to collaborate on the solution.
+>>
+>> There's a lot of user demand for TPM2 support in grub, so my preference
+>> would be:
+>>
+>> 1) Review and merge the verifiers framework
+> 
+> OK, as I said earlier I will post it with some comments and minor
+> fixes in a week or two.
+> 
+>> 2) Update the current TPM2 code to match and review and merge that
+>> 3) Ensure that the functionality matches user expectations and then
+>> develop a more generic midlayer based on that to support additional TPM
+>> backends
+>>
+>> My concern about doing (3) before (2) is that it may take multiple
+>> attempts to develop something that works for us, and delay being able to
+>> provide functionality that people would like to take advantage of. I
+>> think some real-world use would make the process easier.
+> 
+> This option works for me too. If Daniel S. is OK with that we can proceed.
 >
-> There's a lot of user demand for TPM2 support in grub, so my preference
-> would be:
->
-> 1) Review and merge the verifiers framework
 
-OK, as I said earlier I will post it with some comments and minor
-fixes in a week or two.
+FWIW I agree too, specially since Matthew's patches have been in the list
+for more than a year now, so I don't see a reason to hold the TPM support
+much longer just to make it more generic.
 
-> 2) Update the current TPM2 code to match and review and merge that
-> 3) Ensure that the functionality matches user expectations and then
-> develop a more generic midlayer based on that to support additional TPM
-> backends
->
-> My concern about doing (3) before (2) is that it may take multiple
-> attempts to develop something that works for us, and delay being able to
-> provide functionality that people would like to take advantage of. I
-> think some real-world use would make the process easier.
+I think (3) can be built on top of the current patch-set once this lands,
+while providing UEFI TPM support to users in the meantime.
+ 
+> Daniel
 
-This option works for me too. If Daniel S. is OK with that we can proceed.
-
-Daniel
+Best regards,
+-- 
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
 
