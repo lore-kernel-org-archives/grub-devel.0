@@ -1,98 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ffZcS-0003L7-0K
-	for mharc-grub-devel@gnu.org; Tue, 17 Jul 2018 19:43:00 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60899)
+	id 1ffb1c-0002ow-7a
+	for mharc-grub-devel@gnu.org; Tue, 17 Jul 2018 21:13:04 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45561)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bfinn@nutanix.com>) id 1ffZcP-0003Kv-WA
-	for grub-devel@gnu.org; Tue, 17 Jul 2018 19:42:58 -0400
+	(envelope-from <samirjaguiar@gmail.com>) id 1ffb1Z-0002op-Bf
+	for grub-devel@gnu.org; Tue, 17 Jul 2018 21:13:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bfinn@nutanix.com>) id 1ffZcM-0006CK-T1
-	for grub-devel@gnu.org; Tue, 17 Jul 2018 19:42:58 -0400
-Received: from mx0b-002c1b01.pphosted.com ([148.163.155.12]:45922)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <bfinn@nutanix.com>) id 1ffZcM-0006BK-II
-	for grub-devel@gnu.org; Tue, 17 Jul 2018 19:42:54 -0400
-Received: from pps.filterd (m0127841.ppops.net [127.0.0.1])
-	by mx0b-002c1b01.pphosted.com (8.16.0.22/8.16.0.22) with SMTP id
-	w6HNeLqZ009080
-	for <grub-devel@gnu.org>; Tue, 17 Jul 2018 16:42:51 -0700
-Received: from nam04-co1-obe.outbound.protection.outlook.com
-	(mail-co1nam04lp0055.outbound.protection.outlook.com [216.32.181.55])
-	by mx0b-002c1b01.pphosted.com with ESMTP id 2k9r41g81p-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NOT)
-	for <grub-devel@gnu.org>; Tue, 17 Jul 2018 16:42:51 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
-	s=selector1;
-	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
-	bh=/JMYe9dolz2lPXQt3SpkSlR2F5xrKYjEkf8DvSIEzR8=;
-	b=q9PPRZyAznpH8VW09vnRAy5Xg51hm2UbHd2QQ8TH6QoZQbsMoQkWRQOqDDm53mly/wpdzxgeqcOwt4lGKwFOWTx+b5GLveeh1zkcrE1Nds8UQeR6wknL/XY7HGwdPTxLB8C+wDONrDsmuOcEYp12NOsXkhi5SyToNZ3NDUpq0+U=
-Received: from BYAPR02MB4024.namprd02.prod.outlook.com (20.176.248.150) by
-	BYAPR02MB5349.namprd02.prod.outlook.com (20.177.124.94) with Microsoft
-	SMTP
-	Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
-	15.20.952.21; Tue, 17 Jul 2018 23:42:49 +0000
-Received: from BYAPR02MB4024.namprd02.prod.outlook.com
-	([fe80::d537:e45b:f157:5e4a]) by
-	BYAPR02MB4024.namprd02.prod.outlook.com
-	([fe80::d537:e45b:f157:5e4a%2]) with mapi id 15.20.0952.021;
-	Tue, 17 Jul 2018 23:42:49 +0000
-From: Brian Finn <bfinn@nutanix.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: Signing keys for releases on ftp.gnu.org
-Thread-Topic: Signing keys for releases on ftp.gnu.org
-Thread-Index: AQHUHieHBfDJLQ6M1ESQ5NrkV0n/VA==
-Date: Tue, 17 Jul 2018 23:42:49 +0000
-Message-ID: <BYAPR02MB40244BDE8C64114F357AD3B3A95C0@BYAPR02MB4024.namprd02.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [173.165.135.246]
-x-ms-publictraffictype: Email
-x-microsoft-exchange-diagnostics: 1; BYAPR02MB5349;
-	7:fJVGsbPFswyfLYpVB1Zpsj6xN9ELvtWePVToQ0oFffdBpZb2Wze7qSnM9RgoK5Rr0c0b9WKtWWmQfcLHwWR56JG3gve31xpifdv2qjzdtSCgpBzr8WqYjBuZZisLXSXstDOJKYAw+ZSbVSR5O7YKwmvrimTn4OHe++cx2zExOIhF5Qw+ieYtKbMa/KmiLcX4w2I+v8wpBP2WyDxstQoUObvphbrTL1Ea9VTV7NSdvcflarIsHJA2kGKmL+oRTdij
-x-ms-exchange-antispam-srfa-diagnostics: SOS;
-x-ms-office365-filtering-correlation-id: 130f3479-aa27-4097-015c-08d5ec3f01c0
-x-microsoft-antispam: UriScan:; BCL:0; PCL:0;
-	RULEID:(7020095)(4652040)(8989117)(5600053)(711020)(4534165)(4627221)(201703031133081)(201702281549075)(8990107)(2017052603328)(7153060)(7193020);
-	SRVR:BYAPR02MB5349; 
-x-ms-traffictypediagnostic: BYAPR02MB5349:
-x-microsoft-antispam-prvs: <BYAPR02MB5349AE8C2D2F0C51FB4DAA4FA95C0@BYAPR02MB5349.namprd02.prod.outlook.com>
-x-exchange-antispam-report-test: UriScan:(22074186197030);
-x-ms-exchange-senderadcheck: 1
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
-	RULEID:(6040522)(2401047)(8121501046)(5005006)(10201501046)(93006095)(93001095)(3231311)(944501410)(52105095)(3002001)(149027)(150027)(6041310)(20161123558120)(20161123562045)(20161123560045)(201703131423095)(201702281528075)(20161123555045)(201703061421075)(201703061406153)(20161123564045)(6072148)(201708071742011)(7699016);
-	SRVR:BYAPR02MB5349; BCL:0; PCL:0; RULEID:; SRVR:BYAPR02MB5349; 
-x-forefront-prvs: 073631BD3D
-x-forefront-antispam-report: SFV:NSPM;
-	SFS:(10019020)(39860400002)(366004)(136003)(396003)(346002)(376002)(189003)(199004)(7736002)(5640700003)(8676002)(256004)(102836004)(2351001)(6436002)(6116002)(3846002)(81156014)(81166006)(7696005)(26005)(186003)(2906002)(66066001)(6506007)(86362001)(68736007)(478600001)(14454004)(53936002)(105586002)(558084003)(33656002)(6606003)(316002)(5660300001)(99286004)(2501003)(97736004)(6916009)(25786009)(54896002)(476003)(9686003)(8936002)(55016002)(486006)(236005)(2900100001)(5250100002)(106356001)(19627405001)(74316002)(64030200001);
-	DIR:OUT; SFP:1102; SCL:1; SRVR:BYAPR02MB5349;
-	H:BYAPR02MB4024.namprd02.prod.outlook.com; FPR:; SPF:None;
-	LANG:en; PTR:InfoNoRecords; MX:1; A:1; 
-received-spf: None (protection.outlook.com: nutanix.com does not designate
-	permitted sender hosts)
-x-microsoft-antispam-message-info: GejBcKV5Q7g6BAGr38OJK2729QDw48FY1ppy+zfEESTvBuW6ZMqmjAKOzVa0G4wkvtKNzpnZo/bdxN5nFTlKsSI8SJ5jEvst+FWLxnA0vareSQ0GrDNg8e9reA6ipJT1PSepQSqrk9O+JV+uiCyDL6WOsbom/D/ZI7m44zT44KFalfKHyG/W4ZKG0MuqjKIWZC0lSLTJ5YdlTp1EwDwj25a6zVCJEAYCqO6HqD5iLaJNSSKJabzj6eOvYre1TiNOzZhG3/xdk+9ms0NiSWf13gygDLlBO7+ZV43dzejy1miVKbzeD1YWBK3D18UZrPpfWOIj9QgYwHmaYR/qJcAQCzJpz8wmJh1NzqW9AnPjjbs=
-spamdiagnosticoutput: 1:99
-spamdiagnosticmetadata: NSPM
-Content-Type: multipart/alternative;
-	boundary="_000_BYAPR02MB40244BDE8C64114F357AD3B3A95C0BYAPR02MB4024namp_"
+	(envelope-from <samirjaguiar@gmail.com>) id 1ffb1Y-0004uI-Ak
+	for grub-devel@gnu.org; Tue, 17 Jul 2018 21:13:01 -0400
+Received: from mail-qt0-x22c.google.com ([2607:f8b0:400d:c0d::22c]:35929)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <samirjaguiar@gmail.com>)
+	id 1ffb1Y-0004sV-5D
+	for grub-devel@gnu.org; Tue, 17 Jul 2018 21:13:00 -0400
+Received: by mail-qt0-x22c.google.com with SMTP id t5-v6so2677447qtn.3
+	for <grub-devel@gnu.org>; Tue, 17 Jul 2018 18:12:59 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=to:from:subject:message-id:date:user-agent:mime-version
+	:content-language:content-transfer-encoding;
+	bh=vIqkr0SchTNek6FR9uu//lXWEbE191EewDMHmLEuDLE=;
+	b=aOZ6v8BHHVsukKPG0Uip8cTHXAv3PqI9GCbs+hacXJ8nOPYaIjeMQqzPCBu2auZ8Ut
+	mPhouSTkhKFr+fj3gNEB6wUA+S64rfZUhmm/zfEv2W4MyWMsOyFwCuDX6TMyuHIItcHi
+	XU1g5h04Au0oZTU3XxjUE37s9hqdyFE7x9CWv7WDPOEsr/2qWRHk+n0lV4KsHi8h7Ts4
+	dtMl5j7GDUu5BdGPuHvUX2udtnWsPyeXzJn+r9u8us0nIjtYSqtrCgRn9ArH6UMhwNzi
+	OeMXuoMToS8RTM1DvVlewxTnIgqxcVw1EMLHKEe3dThqAkUg+cFLXZMYRyFIVSzktLmB
+	nwUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:to:from:subject:message-id:date:user-agent
+	:mime-version:content-language:content-transfer-encoding;
+	bh=vIqkr0SchTNek6FR9uu//lXWEbE191EewDMHmLEuDLE=;
+	b=XXeZCs2CYckO/AR3H9qAWDU0/lnDurZNWABqT5ecRWadF7xPjxY2STlAbwelhSISnV
+	QU2pbVPoadv/ilcVLQ2iBI7PZ//+RAuoKziv4AmBFRQ1Sc6Z7/ArAXA7DreznStVZiAj
+	0u+d2s24i9B1ipwOms088j/3SCsq+hQDxPxaAQt5iem57ex/xkOFa6zDmPZRSqXo6PlF
+	AAnG5ZUCsm6Jg2tBwcvhhuoR7uA7F3MryPqC2FV3+33F3XCsiZdChq3pp0P6zKmMJPop
+	eDwGSBrNVrQ3IpWSyrNZ4mmV1w0ls9ox29UCCmOpvp+w5he1PKM9GqNKp7WmJXUqbia6
+	PDNw==
+X-Gm-Message-State: AOUpUlG738iaa5mPIPECWAh/VTzFQXQdMdPTpd8qDloAzvAPGY81bi/O
+	gi7GxTzbGtAwGeueGZvqJ7HpTdMK
+X-Google-Smtp-Source: AAOMgpet9ri4LCFTHjsnZq7+0zkKw2vKW+BSyNECoztz0hLR8L0dCYmJLbrNParISwJK44iQOW1Mzw==
+X-Received: by 2002:ac8:1631:: with SMTP id
+	p46-v6mr4046078qtj.72.1531876378813; 
+	Tue, 17 Jul 2018 18:12:58 -0700 (PDT)
+Received: from ?IPv6:2001:1284:f019:13e5:f53e:9d9f:34d1:9353?
+	([2001:1284:f019:13e5:f53e:9d9f:34d1:9353])
+	by smtp.gmail.com with ESMTPSA id
+	e81-v6sm1888166qka.3.2018.07.17.18.12.57 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Tue, 17 Jul 2018 18:12:58 -0700 (PDT)
+To: grub-devel@gnu.org
+From: Samir Aguiar <samirjaguiar@gmail.com>
+Subject: Add MD5 support
+Message-ID: <c959de88-7ead-5099-07e5-1f02b1bdeee8@gmail.com>
+Date: Tue, 17 Jul 2018 22:12:55 -0300
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.8.0
 MIME-Version: 1.0
-X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 130f3479-aa27-4097-015c-08d5ec3f01c0
-X-MS-Exchange-CrossTenant-originalarrivaltime: 17 Jul 2018 23:42:49.7176 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: bb047546-786f-4de1-bd75-24e5b6f79043
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BYAPR02MB5349
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
-	definitions=2018-07-17_07:, , signatures=0
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
-	priorityscore=1501
-	malwarescore=0 suspectscore=0 phishscore=0 bulkscore=0 spamscore=0
-	clxscore=1011 lowpriorityscore=0 mlxscore=0 impostorscore=0
-	mlxlogscore=999 adultscore=0 classifier=spam adjust=0 reason=mlx
-	scancount=1 engine=8.0.1-1806210000 definitions=main-1807170246
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 148.163.155.12
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:400d:c0d::22c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -104,61 +73,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Jul 2018 23:42:58 -0000
+X-List-Received-Date: Wed, 18 Jul 2018 01:13:02 -0000
 
---_000_BYAPR02MB40244BDE8C64114F357AD3B3A95C0BYAPR02MB4024namp_
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Hi all,
 
-Hey grub-devel,
+We need support for MD5 passwords - which were used in grub legacy - so
+we can update to 2.x. Basically we can't migrate existing installations
+since it's one-way hashing and so on.
 
+I will start working on it, but I would like to ask you two things first:
+(1) Is it something that could be merged upstream?
+(2) Would you have any advice to give on this? Maybe someone already
+started working on it or there are some gotchas to be aware of.
 
-I see that grub2 releases on ftp://ftp.gnu.org/gnu/grub/ have detached sign=
-atures, but I can't find the corresponding public key anywhere. gpg tells m=
-e I should be looking for key ID E82E4209. Can any of you point me in the r=
-ight direction?<ftp://ftp.gnu.org>
+Thank you in advance.
 
-
-Thanks very much,
-
-Brian Finn
-
---_000_BYAPR02MB40244BDE8C64114F357AD3B3A95C0BYAPR02MB4024namp_
-Content-Type: text/html; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
-1">
-<style type=3D"text/css" style=3D"display:none;"><!-- P {margin-top:0;margi=
-n-bottom:0;} --></style>
-</head>
-<body dir=3D"ltr">
-<div id=3D"divtagdefaultwrapper" dir=3D"ltr" style=3D"font-size: 12pt; colo=
-r: rgb(0, 0, 0); font-family: Calibri, Helvetica, sans-serif, Helvetica, Em=
-ojiFont, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, NotoCol=
-orEmoji, &quot;Segoe UI Symbol&quot;, &quot;Android Emoji&quot;, EmojiSymbo=
-ls;">
-<p style=3D"margin-top:0; margin-bottom:0">Hey grub-devel,</p>
-<p style=3D"margin-top:0; margin-bottom:0"><br>
-</p>
-<p style=3D"margin-top:0; margin-bottom:0">I see that grub2 releases on&nbs=
-p;<a href=3D"ftp://ftp.gnu.org/gnu/grub/" class=3D"OWAAutoLink" id=3D"LPlnk=
-32902" previewremoved=3D"true">ftp://ftp.gnu.org/gnu/grub/</a>&nbsp;have de=
-tached signatures, but I can't find the corresponding
- public key anywhere. gpg tells me I should be looking for&nbsp;<span>key I=
-D E82E4209. Can any of you point me in the right direction?</span><a href=
-=3D"ftp://ftp.gnu.org" class=3D"OWAAutoLink" id=3D"LPlnk155052" previewremo=
-ved=3D"true"></a></p>
-<p style=3D"margin-top:0; margin-bottom:0"><span><br>
-</span></p>
-<p style=3D"margin-top:0; margin-bottom:0"><span>Thanks very&nbsp;much,</sp=
-an></p>
-<p style=3D"margin-top:0; margin-bottom:0"><span>Brian Finn</span></p>
-</div>
-</body>
-</html>
-
---_000_BYAPR02MB40244BDE8C64114F357AD3B3A95C0BYAPR02MB4024namp_--
+Kind regards,
+Samir Aguiar
 
