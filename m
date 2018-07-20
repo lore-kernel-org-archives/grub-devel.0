@@ -1,101 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fgHMU-0005HG-74
-	for mharc-grub-devel@gnu.org; Thu, 19 Jul 2018 18:25:26 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40222)
+	id 1fgTjM-0002Cv-BW
+	for mharc-grub-devel@gnu.org; Fri, 20 Jul 2018 07:37:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39503)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bfinn@nutanix.com>) id 1fgHMR-0005Gp-94
-	for grub-devel@gnu.org; Thu, 19 Jul 2018 18:25:24 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1fgTjJ-0002By-9X
+	for grub-devel@gnu.org; Fri, 20 Jul 2018 07:37:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bfinn@nutanix.com>) id 1fgHMO-0000HR-3u
-	for grub-devel@gnu.org; Thu, 19 Jul 2018 18:25:23 -0400
-Received: from mx0b-002c1b01.pphosted.com ([148.163.155.12]:57844)
+	(envelope-from <daniel.kiper@oracle.com>) id 1fgTjG-0000x9-5G
+	for grub-devel@gnu.org; Fri, 20 Jul 2018 07:37:49 -0400
+Received: from aserp2130.oracle.com ([141.146.126.79]:43214)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <bfinn@nutanix.com>) id 1fgHMN-0000GE-5J
-	for grub-devel@gnu.org; Thu, 19 Jul 2018 18:25:19 -0400
-Received: from pps.filterd (m0127841.ppops.net [127.0.0.1])
-	by mx0b-002c1b01.pphosted.com (8.16.0.22/8.16.0.22) with SMTP id
-	w6JMPEAJ012013; Thu, 19 Jul 2018 15:25:14 -0700
-Received: from nam04-sn1-obe.outbound.protection.outlook.com
-	(mail-sn1nam04lp0082.outbound.protection.outlook.com [216.32.180.82])
-	by mx0b-002c1b01.pphosted.com with ESMTP id 2kb27v84dy-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NOT);
-	Thu, 19 Jul 2018 15:25:14 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nutanix.com;
-	s=selector1;
-	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
-	bh=8qE1H34Jwjcm/SS4CTgUpZZGdqzL1GeujjU/5AWImbQ=;
-	b=viAXVl3UbZ3LoWQpvEVpSSnZLpM9EOiBZEsOTrJZ3V/ngbshbJbT9ov8Gg2i2hSaIwFYEgnaf+rCJND1oXhVQwr6xugbQZ12o/Q3QGW08WNzXGPddcDPpXtDk+b5BqfBsaAihHGGzyzyDlEb0Ew1a3cKiT7kjJcbbklhZjJ/IvM=
-Received: from BYAPR02MB4024.namprd02.prod.outlook.com (20.176.248.150) by
-	BYAPR02MB5285.namprd02.prod.outlook.com (20.177.124.78) with Microsoft
-	SMTP
-	Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
-	15.20.952.20; Thu, 19 Jul 2018 22:25:11 +0000
-Received: from BYAPR02MB4024.namprd02.prod.outlook.com
-	([fe80::d537:e45b:f157:5e4a]) by
-	BYAPR02MB4024.namprd02.prod.outlook.com
-	([fe80::d537:e45b:f157:5e4a%2]) with mapi id 15.20.0952.021;
-	Thu, 19 Jul 2018 22:25:11 +0000
-From: Brian Finn <bfinn@nutanix.com>
-To: Christian Hesse <list@eworm.de>
-CC: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Signing keys for releases on ftp.gnu.org
-Thread-Topic: Signing keys for releases on ftp.gnu.org
-Thread-Index: AQHUHieHBfDJLQ6M1ESQ5NrkV0n/VKSUgq+AgAKfdZY=
-Date: Thu, 19 Jul 2018 22:25:11 +0000
-Message-ID: <BYAPR02MB4024FEC7E60A2DD731462405A9520@BYAPR02MB4024.namprd02.prod.outlook.com>
-References: <BYAPR02MB40244BDE8C64114F357AD3B3A95C0@BYAPR02MB4024.namprd02.prod.outlook.com>,
-	<20180718082101.7087ce36@leda>
-In-Reply-To: <20180718082101.7087ce36@leda>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [96.88.75.115]
-x-ms-publictraffictype: Email
-x-microsoft-exchange-diagnostics: 1; BYAPR02MB5285;
-	7:pjXtLlXGK2BwmPLy3Owas4mV1RVks7FvrRWOkdVlid5rcFoE4vZo/eAAEsD5LrWK//kdce4bhX8bwOnJK255CMPI5ZOMCWwrcQBV6HMG8pgjqDS5buHtuTSNS6FLn258UOuFFjtojbnA5FgG484o48cXIkZzW/UGG8uocbx5jVI4KnuF7bcrVsR3C9CrQMlFLdl4tBa0YPr15L3lB9IWVPF6nElsugXEorAy3Nr1JN7Y5dX8kJYg+M5GBVQmjZ1u
-x-ms-exchange-antispam-srfa-diagnostics: SOS;
-x-ms-office365-filtering-correlation-id: 50be55f4-6ba4-4089-6e28-08d5edc67e07
-x-microsoft-antispam: UriScan:(228109839391802); BCL:0; PCL:0;
-	RULEID:(7020095)(4652040)(8989117)(5600053)(711020)(4534165)(4627221)(201703031133081)(201702281549075)(8990107)(2017052603328)(7153060)(7193020);
-	SRVR:BYAPR02MB5285; 
-x-ms-traffictypediagnostic: BYAPR02MB5285:
-x-microsoft-antispam-prvs: <BYAPR02MB52859F8A1E07330C623DDCE4A9520@BYAPR02MB5285.namprd02.prod.outlook.com>
-x-exchange-antispam-report-test: UriScan:(22074186197030)(52384705835673)(228109839391802)(85827821059158)(90689063036676)(240460790083961);
-x-ms-exchange-senderadcheck: 1
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
-	RULEID:(6040522)(2401047)(5005006)(8121501046)(93006095)(93001095)(3231311)(944501410)(52105095)(3002001)(10201501046)(149027)(150027)(6041310)(20161123564045)(20161123560045)(201703131423095)(201702281528075)(20161123555045)(201703061421075)(201703061406153)(20161123558120)(20161123562045)(6072148)(201708071742011)(7699016);
-	SRVR:BYAPR02MB5285; BCL:0; PCL:0; RULEID:; SRVR:BYAPR02MB5285; 
-x-forefront-prvs: 0738AF4208
-x-forefront-antispam-report: SFV:NSPM;
-	SFS:(10019020)(396003)(346002)(366004)(376002)(39860400002)(136003)(189003)(199004)(8676002)(53936002)(14454004)(7696005)(53546011)(6506007)(26005)(2900100001)(6606003)(5250100002)(186003)(6306002)(6916009)(68736007)(76176011)(86362001)(229853002)(106356001)(99286004)(54896002)(6246003)(97736004)(105586002)(256004)(102836004)(81166006)(81156014)(4326008)(74316002)(6436002)(606006)(33656002)(316002)(66066001)(9686003)(486006)(19627405001)(478600001)(2906002)(7736002)(25786009)(55016002)(5660300001)(236005)(476003)(966005)(11346002)(8936002)(446003)(3846002)(6116002)(64030200001);
-	DIR:OUT; SFP:1102; SCL:1; SRVR:BYAPR02MB5285;
-	H:BYAPR02MB4024.namprd02.prod.outlook.com; FPR:; SPF:None;
-	LANG:en; PTR:InfoNoRecords; MX:1; A:1; 
-received-spf: None (protection.outlook.com: nutanix.com does not designate
-	permitted sender hosts)
-x-microsoft-antispam-message-info: Je+kkxNsKt0Qi7XIzh4Y4k2sN3b/TqE1zFfYMyBDdWdXv1S3KCpW3dt7Iw2zBjy+OvhZarnPHFs36AT369SeXe5qHoF9mdSgzaTYzGQxzKgvYqlzIlJRQApR0Cz0ZXsmhDRwhIAxW1eS0BK98NgrgZN/uqOHAkOV33PqVbUfsI/y4zsk1UTGOpcbIr15EiBmEE8jh7XZCN9/Xv3iI0OW/GGJW1FXjdMhywTI8Vg2QQBRRYi/z2JvDvDnVFXhqkgZLFJE+bbYLYg8dq9AwU9W6s7IpMfXlN9d99Eb6BX8lmXeoSQGCwvob4s4gEuBkNHjrIUoPNX4WRzrSEBOyon0IQna4BCwSFfKAAh7g1P+hfg=
-spamdiagnosticoutput: 1:99
-spamdiagnosticmetadata: NSPM
-Content-Type: multipart/alternative;
-	boundary="_000_BYAPR02MB4024FEC7E60A2DD731462405A9520BYAPR02MB4024namp_"
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1fgTjF-0000vl-TL
+	for grub-devel@gnu.org; Fri, 20 Jul 2018 07:37:46 -0400
+Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
+	by aserp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w6KBXSSl186964; Fri, 20 Jul 2018 11:37:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	in-reply-to; s=corp-2018-07-02;
+	bh=5wWUZuj4+xWCzF3QreSpcExwV+rqEMoUpfmZr0AWIHA=;
+	b=TMjknL/jBPrbPVJkOuxZQc6AFiJsshXZrkZbyeVT8NYB6xVEqvjCbCO3HRkKqCH9G5zk
+	XxS3XRT+ET2QWh+vpxzDMkfH0LL/yl4/G5mTTOv2r0eXNuAFupx4AzrUwR6uKlkxNvXg
+	brCmh0AuuSWcOBYKdyruuY1Lw7AE11Cs09Vm58Uq5Ad2MUJAxThEBmks/l4KVX8aiesK
+	TVmavDFo2RXQOh42/f8ptDvQed63SdEpc/csAslyVmxw0nb0i/SVOxvJt/a1MjrhNYC3
+	9pHqm1URGwxd2aB8lOYBmQCbjogtDSVku6wYuMXS3RCYczelHN83OHi6IVEqpwFvu1W3
+	gQ== 
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by aserp2130.oracle.com with ESMTP id 2k7a3teddy-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 20 Jul 2018 11:37:42 +0000
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w6KBbf9J002255
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Fri, 20 Jul 2018 11:37:41 GMT
+Received: from abhmp0009.oracle.com (abhmp0009.oracle.com [141.146.116.15])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w6KBbbEh024541;
+	Fri, 20 Jul 2018 11:37:37 GMT
+Received: from olila.local.net-space.pl (/10.175.169.209)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 20 Jul 2018 04:37:36 -0700
+Date: Fri, 20 Jul 2018 13:37:31 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: "Daniel P. Smith" <dpsmith.dev@gmail.com>
+Cc: Matthew Garrett <mjg59@srcf.ucam.org>, Daniel Kiper <dkiper@net-space.pl>, 
+	eric.snowberg@oracle.com, javierm@redhat.com, jonmccune@google.com,
+	kanth.ghatraju@oracle.com, keng-yu.lin@hpe.com, konrad.wilk@oracle.com, 
+	leif.lindholm@linaro.org, phcoder@gmail.com, philip.b.tricca@intel.com, 
+	ross.philipson@oracle.com, grub-devel@gnu.org
+Subject: Re: TPM support within Grub2
+Message-ID: <20180720113731.GI4837@olila.local.net-space.pl>
+References: <f359d274-d2a8-7706-4e4d-b4a1b536e4f6@gmail.com>
+	<20180702163508.GC1111@router-fw-old.local.net-space.pl>
+	<20180716120612.GA12081@router-fw-old.local.net-space.pl>
+	<671c05e8-b260-82a0-b54f-6da84f3d403b@gmail.com>
+	<20180717181032.GA8927@srcf.ucam.org>
+	<20180718090317.GJ26572@olila.local.net-space.pl>
+	<419c61a0-9581-b4b0-116e-dbdbfb393a8e@gmail.com>
 MIME-Version: 1.0
-X-OriginatorOrg: nutanix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 50be55f4-6ba4-4089-6e28-08d5edc67e07
-X-MS-Exchange-CrossTenant-originalarrivaltime: 19 Jul 2018 22:25:11.4995 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: bb047546-786f-4de1-bd75-24e5b6f79043
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BYAPR02MB5285
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
-	definitions=2018-07-19_08:, , signatures=0
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
-	priorityscore=1501
-	malwarescore=0 suspectscore=0 phishscore=0 bulkscore=0 spamscore=0
-	clxscore=1011 lowpriorityscore=0 mlxscore=0 impostorscore=0
-	mlxlogscore=999 adultscore=0 classifier=spam adjust=0 reason=mlx
-	scancount=1 engine=8.0.1-1806210000 definitions=main-1807190233
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <419c61a0-9581-b4b0-116e-dbdbfb393a8e@gmail.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=8959
+	signatures=668706
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1806210000 definitions=main-1807200133
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 148.163.155.12
+X-Received-From: 141.146.126.79
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -107,104 +83,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Jul 2018 22:25:24 -0000
+X-List-Received-Date: Fri, 20 Jul 2018 11:37:50 -0000
 
---_000_BYAPR02MB4024FEC7E60A2DD731462405A9520BYAPR02MB4024namp_
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-That's done it! Thanks, Christian.
-
-________________________________
-From: Christian Hesse <list@eworm.de>
-Sent: Tuesday, July 17, 2018 11:21:01 PM
-To: Brian Finn
-Cc: The development of GNU GRUB
-Subject: Re: Signing keys for releases on ftp.gnu.org
-
-Brian Finn <bfinn@nutanix.com> on Tue, 2018/07/17 23:42:
-> Hey grub-devel,
+On Wed, Jul 18, 2018 at 04:30:34PM -0400, Daniel P. Smith wrote:
+> On 07/18/2018 05:03 AM, Daniel Kiper wrote:
+> > On Tue, Jul 17, 2018 at 07:10:32PM +0100, Matthew Garrett wrote:
+> >> On Mon, Jul 16, 2018 at 12:33:42PM -0400, Daniel P. Smith wrote:
+> >>> On 07/16/2018 08:06 AM, Daniel Kiper wrote:
+> >>>> In general I am not against reorganization you are mentioning above.
+> >>>> Though I think that then you should rearange Matthew code and repost
+> >>>> it. Of course if Matthew does not object.
+> >>>
+> >>> I can align Matthew's code or if he would like, he is more than welcome
+> >>> to collaborate on the solution.
+> >>
+> >> There's a lot of user demand for TPM2 support in grub, so my preference
+> >> would be:
+> >>
+> >> 1) Review and merge the verifiers framework
+> >
+> > OK, as I said earlier I will post it with some comments and minor
+> > fixes in a week or two.
+> >
+> >> 2) Update the current TPM2 code to match and review and merge that
+> >> 3) Ensure that the functionality matches user expectations and then
+> >> develop a more generic midlayer based on that to support additional TPM
+> >> backends
+> >>
+> >> My concern about doing (3) before (2) is that it may take multiple
+> >> attempts to develop something that works for us, and delay being able to
+> >> provide functionality that people would like to take advantage of. I
+> >> think some real-world use would make the process easier.
+> >
+> > This option works for me too. If Daniel S. is OK with that we can proceed.
 >
->
-> I see that grub2 releases on ftp://ftp.gnu.org/gnu/grub/ have detached
-> signatures, but I can't find the corresponding public key anywhere. gpg
-> tells me I should be looking for key ID E82E4209. Can any of you point me
-> in the right direction?<ftp://ftp.gnu.org>
+> I appreciate being asked to review though I think Phil's sign off
+> probably carries more weight than mine. I did review the patches when
+> Matthew posted (which they look good) and there is interest in on my
+> part to see them go in sooner than later.
 
-It's a key by Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>:
+OK, so, I am taking a stab at verifiers framework first and then
+Mathew's TPM2 patches. Stay tuned... Next news in a week or two.
 
-https://pgp.mit.edu/pks/lookup?op=3Dget&search=3D0xE53D497F3FA42AD8C9B4D1E8=
-35A93B74E82E4209
---
-main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH=
-"
-"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
-+];)
-putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);=
-}
-
---_000_BYAPR02MB4024FEC7E60A2DD731462405A9520BYAPR02MB4024namp_
-Content-Type: text/html; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
->
-<style type=3D"text/css" style=3D"display:none;"><!-- P {margin-top:0;margi=
-n-bottom:0;} --></style>
-</head>
-<body dir=3D"ltr">
-<div id=3D"divtagdefaultwrapper" style=3D"font-size:12pt;color:#000000;font=
--family:Calibri,Helvetica,sans-serif;" dir=3D"ltr">
-<p style=3D"margin-top:0;margin-bottom:0">That's done it! Thanks, Christian=
-.</p>
-</div>
-<hr style=3D"display:inline-block;width:98%" tabindex=3D"-1">
-<div id=3D"divRplyFwdMsg" dir=3D"ltr"><font face=3D"Calibri, sans-serif" st=
-yle=3D"font-size:11pt" color=3D"#000000"><b>From:</b> Christian Hesse &lt;l=
-ist@eworm.de&gt;<br>
-<b>Sent:</b> Tuesday, July 17, 2018 11:21:01 PM<br>
-<b>To:</b> Brian Finn<br>
-<b>Cc:</b> The development of GNU GRUB<br>
-<b>Subject:</b> Re: Signing keys for releases on ftp.gnu.org</font>
-<div>&nbsp;</div>
-</div>
-<div class=3D"BodyFragment"><font size=3D"2"><span style=3D"font-size:11pt;=
-">
-<div class=3D"PlainText">Brian Finn &lt;bfinn@nutanix.com&gt; on Tue, 2018/=
-07/17 23:42:<br>
-&gt; Hey grub-devel,<br>
-&gt; <br>
-&gt; <br>
-&gt; I see that grub2 releases on <a href=3D"ftp://ftp.gnu.org/gnu/grub/">f=
-tp://ftp.gnu.org/gnu/grub/</a> have detached<br>
-&gt; signatures, but I can't find the corresponding public key anywhere. gp=
-g<br>
-&gt; tells me I should be looking for key ID E82E4209. Can any of you point=
- me<br>
-&gt; in the right direction?&lt;<a href=3D"ftp://ftp.gnu.org">ftp://ftp.gnu=
-.org</a>&gt;<br>
-<br>
-It's a key by Vladimir 'phcoder' Serbinenko &lt;phcoder@gmail.com&gt;:<br>
-<br>
-<a href=3D"https://pgp.mit.edu/pks/lookup?op=3Dget&amp;search=3D0xE53D497F3=
-FA42AD8C9B4D1E835A93B74E82E4209">https://pgp.mit.edu/pks/lookup?op=3Dget&am=
-p;search=3D0xE53D497F3FA42AD8C9B4D1E835A93B74E82E4209</a><br>
--- <br>
-main(a){char*c=3D/*&nbsp;&nbsp;&nbsp; Schoene Gruesse&nbsp;&nbsp;&nbsp;&nbs=
-p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
-nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; */&quot;B?IJj;MEH&quot;<br>
-&quot;CX:;&quot;,b;for(a/*&nbsp;&nbsp;&nbsp; Best regards&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; my address:&nbsp;&nb=
-sp;&nbsp; */=3D0;b=3Dc[a&#43;&#43;];)<br>
-putchar(b-1/(/*&nbsp;&nbsp;&nbsp; Chris&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; cc -ox -xc - &amp;&amp; ./x&nbsp;&nbsp;&nbsp=
-; */b/42*2-3)*42);}<br>
-</div>
-</span></font></div>
-</body>
-</html>
-
---_000_BYAPR02MB4024FEC7E60A2DD731462405A9520BYAPR02MB4024namp_--
+Daniel
 
