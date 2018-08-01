@@ -1,40 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fk6Up-0004cG-4g
-	for mharc-grub-devel@gnu.org; Mon, 30 Jul 2018 07:37:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46569)
+	id 1fksDX-00048z-WD
+	for mharc-grub-devel@gnu.org; Wed, 01 Aug 2018 10:35:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45030)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1fk6Un-0004bB-DK
-	for grub-devel@gnu.org; Mon, 30 Jul 2018 07:37:50 -0400
+	(envelope-from <pjones@redhat.com>) id 1fksDS-000429-0A
+	for grub-devel@gnu.org; Wed, 01 Aug 2018 10:35:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1fk6Uk-00089T-8H
-	for grub-devel@gnu.org; Mon, 30 Jul 2018 07:37:49 -0400
-Received: from a-painless.mh.aa.net.uk ([81.187.30.51]:34285)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1fk6Uj-000897-WE
-	for grub-devel@gnu.org; Mon, 30 Jul 2018 07:37:46 -0400
-Received: from
-	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
-	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
-	by a-painless.mh.aa.net.uk with esmtps
-	(TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256) (Exim 4.89)
-	(envelope-from <cjwatson@ubuntu.com>) id 1fk6Ui-0004FI-Si
-	for grub-devel@gnu.org; Mon, 30 Jul 2018 12:37:45 +0100
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
-	(envelope-from <cjwatson@ubuntu.com>) id 1fk6Ug-0007MM-OK
-	for grub-devel@gnu.org; Mon, 30 Jul 2018 12:37:42 +0100
-Date: Mon, 30 Jul 2018 12:37:42 +0100
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <pjones@redhat.com>) id 1fksDN-0004sE-Vu
+	for grub-devel@gnu.org; Wed, 01 Aug 2018 10:35:06 -0400
+Received: from mx3-rdu2.redhat.com ([66.187.233.73]:37278 helo=mx1.redhat.com)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <pjones@redhat.com>) id 1fksDN-0004qg-Rq
+	for grub-devel@gnu.org; Wed, 01 Aug 2018 10:35:01 -0400
+Received: from smtp.corp.redhat.com (int-mx05.intmail.prod.int.rdu2.redhat.com
+	[10.11.54.5])
+	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
+	(No client certificate requested)
+	by mx1.redhat.com (Postfix) with ESMTPS id 731B24219DC0;
+	Wed,  1 Aug 2018 14:35:00 +0000 (UTC)
+Received: from trillian.uncooperative.org.com (dhcp-10-20-1-221.bss.redhat.com
+	[10.20.1.221])
+	by smtp.corp.redhat.com (Postfix) with ESMTP id 44D1A1C640;
+	Wed,  1 Aug 2018 14:35:00 +0000 (UTC)
+From: Peter Jones <pjones@redhat.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] tests: Fix qemu options for UHCI test
-Message-ID: <20180730113742.ilbmuqgkdurd2ejj@riva.ucam.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: NeoMutt/20170113 (1.7.2)
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+	Peter Jones <pjones@redhat.com>
+Subject: [PATCH] module-verifier: make it possible to run checkers on
+	grub-module-verifierxx.c
+Date: Wed,  1 Aug 2018 10:34:55 -0400
+Message-Id: <20180801143455.10643-1-pjones@redhat.com>
+X-Scanned-By: MIMEDefang 2.79 on 10.11.54.5
+X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
+	(mx1.redhat.com [10.11.55.7]);
+	Wed, 01 Aug 2018 14:35:00 +0000 (UTC)
+X-Greylist: inspected by milter-greylist-4.5.16 (mx1.redhat.com [10.11.55.7]);
+	Wed, 01 Aug 2018 14:35:00 +0000 (UTC) for IP:'10.11.54.5'
+	DOMAIN:'int-mx05.intmail.prod.int.rdu2.redhat.com'
+	HELO:'smtp.corp.redhat.com' FROM:'pjones@redhat.com' RCPT:''
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 81.187.30.51
+X-Received-From: 66.187.233.73
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,29 +52,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Jul 2018 11:37:50 -0000
+X-List-Received-Date: Wed, 01 Aug 2018 14:35:10 -0000
 
-qemu 2.12 removed the -usbdevice option.  Use a more modern spelling
-instead, in line with other USB-related tests.
+This makes it so you can treat grub-module-verifierxx.c as a file you can
+build directly, so syntax checkers like vim's "syntastic" plugin, which uses
+"gcc -x c -fsyntax-only" to build it, will work.
 
-Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
+One still has to do whatever setup is required to make it pick the right
+include dirs, which -W options we use, etc., but this makes it so you can do
+the checking on the file you're editing, rather than on a different file.
+
+Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
- tests/uhci_test.in | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ util/grub-module-verifier32.c | 2 ++
+ util/grub-module-verifier64.c | 2 ++
+ util/grub-module-verifierXX.c | 9 +++++++++
+ 3 files changed, 13 insertions(+)
 
-diff --git a/tests/uhci_test.in b/tests/uhci_test.in
-index 4af72fd8f..f0eec5032 100644
---- a/tests/uhci_test.in
-+++ b/tests/uhci_test.in
-@@ -41,7 +41,7 @@ echo "hello" > "$outfile"
+diff --git a/util/grub-module-verifier32.c b/util/grub-module-verifier32.c
+index 257229f8f08..ba7d41aafea 100644
+--- a/util/grub-module-verifier32.c
++++ b/util/grub-module-verifier32.c
+@@ -1,2 +1,4 @@
+ #define MODULEVERIFIER_ELF32 1
++#ifndef GRUB_MODULE_VERIFIERXX
+ #include "grub-module-verifierXX.c"
++#endif
+diff --git a/util/grub-module-verifier64.c b/util/grub-module-verifier64.c
+index 4db6b4bedd1..fc23ef800b3 100644
+--- a/util/grub-module-verifier64.c
++++ b/util/grub-module-verifier64.c
+@@ -1,2 +1,4 @@
+ #define MODULEVERIFIER_ELF64 1
++#ifndef GRUB_MODULE_VERIFIERXX
+ #include "grub-module-verifierXX.c"
++#endif
+diff --git a/util/grub-module-verifierXX.c b/util/grub-module-verifierXX.c
+index 1feaafc9b9e..b7025e9e418 100644
+--- a/util/grub-module-verifierXX.c
++++ b/util/grub-module-verifierXX.c
+@@ -1,3 +1,12 @@
++#define GRUB_MODULE_VERIFIERXX
++#if !defined(MODULEVERIFIER_ELF32) && !defined(MODULEVERIFIER_ELF64)
++#if __SIZEOF_POINTER__ == 8
++#include "grub-module-verifier64.c"
++#else
++#include "grub-module-verifier64.c"
++#endif
++#endif
++
+ #include <string.h>
  
- tar cf "$imgfile" "$outfile"
- 
--if [ "$(echo "nativedisk; source '(usb0)/$outfile';" | "${grubshell}" --qemu-opts="-usb -usbdevice disk:$imgfile" | tail -n 1)" != "Hello World" ]; then
-+if [ "$(echo "nativedisk; source '(usb0)/$outfile';" | "${grubshell}" --qemu-opts="-device ich9-usb-uhci1 -drive id=my_usb_disk,file=$imgfile,if=none -device usb-storage,drive=my_usb_disk" | tail -n 1)" != "Hello World" ]; then
-    rm "$imgfile"
-    rm "$outfile"
-    exit 1
+ #include <grub/elf.h>
 -- 
-2.18.0
+2.17.1
+
 
