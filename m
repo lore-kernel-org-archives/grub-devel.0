@@ -1,42 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fktu8-0006iy-0s
-	for mharc-grub-devel@gnu.org; Wed, 01 Aug 2018 12:23:16 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42670)
+	id 1fktzZ-000152-Kk
+	for mharc-grub-devel@gnu.org; Wed, 01 Aug 2018 12:28:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43833)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1fktu3-0006hJ-5W
-	for grub-devel@gnu.org; Wed, 01 Aug 2018 12:23:14 -0400
+	(envelope-from <pjones@redhat.com>) id 1fktzX-00013M-5E
+	for grub-devel@gnu.org; Wed, 01 Aug 2018 12:28:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1fkttz-0005dY-1Z
-	for grub-devel@gnu.org; Wed, 01 Aug 2018 12:23:11 -0400
-Received: from mx3-rdu2.redhat.com ([66.187.233.73]:48848 helo=mx1.redhat.com)
+	(envelope-from <pjones@redhat.com>) id 1fktzT-0008Vl-85
+	for grub-devel@gnu.org; Wed, 01 Aug 2018 12:28:51 -0400
+Received: from mx3-rdu2.redhat.com ([66.187.233.73]:48400 helo=mx1.redhat.com)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pjones@redhat.com>) id 1fktty-0005cY-Og
-	for grub-devel@gnu.org; Wed, 01 Aug 2018 12:23:06 -0400
-Received: from smtp.corp.redhat.com (int-mx03.intmail.prod.int.rdu2.redhat.com
-	[10.11.54.3])
+	(Exim 4.71) (envelope-from <pjones@redhat.com>) id 1fktzT-0008V7-3S
+	for grub-devel@gnu.org; Wed, 01 Aug 2018 12:28:47 -0400
+Received: from smtp.corp.redhat.com (int-mx04.intmail.prod.int.rdu2.redhat.com
+	[10.11.54.4])
 	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
 	(No client certificate requested)
-	by mx1.redhat.com (Postfix) with ESMTPS id 146208780F;
-	Wed,  1 Aug 2018 16:23:06 +0000 (UTC)
+	by mx1.redhat.com (Postfix) with ESMTPS id 87CFF7DAC7;
+	Wed,  1 Aug 2018 16:28:46 +0000 (UTC)
 Received: from trillian.uncooperative.org.com (dhcp-10-20-1-221.bss.redhat.com
 	[10.20.1.221])
-	by smtp.corp.redhat.com (Postfix) with ESMTP id CBAAD10EE77E;
-	Wed,  1 Aug 2018 16:23:05 +0000 (UTC)
+	by smtp.corp.redhat.com (Postfix) with ESMTP id 5C0072026D68;
+	Wed,  1 Aug 2018 16:28:46 +0000 (UTC)
 From: Peter Jones <pjones@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <daniel.kiper@oracle.com>,
 	Peter Jones <pjones@redhat.com>
-Subject: [PATCH] grub-module-verifier: report the filename or modname in
-	errors.
-Date: Wed,  1 Aug 2018 12:23:03 -0400
-Message-Id: <20180801162303.15532-1-pjones@redhat.com>
-X-Scanned-By: MIMEDefang 2.78 on 10.11.54.3
+Subject: [PATCH] Fix an 8 year old typo.
+Date: Wed,  1 Aug 2018 12:28:43 -0400
+Message-Id: <20180801162843.16107-1-pjones@redhat.com>
+X-Scanned-By: MIMEDefang 2.78 on 10.11.54.4
 X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
-	(mx1.redhat.com [10.11.55.1]);
-	Wed, 01 Aug 2018 16:23:06 +0000 (UTC)
-X-Greylist: inspected by milter-greylist-4.5.16 (mx1.redhat.com [10.11.55.1]);
-	Wed, 01 Aug 2018 16:23:06 +0000 (UTC) for IP:'10.11.54.3'
-	DOMAIN:'int-mx03.intmail.prod.int.rdu2.redhat.com'
+	(mx1.redhat.com [10.11.55.2]);
+	Wed, 01 Aug 2018 16:28:46 +0000 (UTC)
+X-Greylist: inspected by milter-greylist-4.5.16 (mx1.redhat.com [10.11.55.2]);
+	Wed, 01 Aug 2018 16:28:46 +0000 (UTC) for IP:'10.11.54.4'
+	DOMAIN:'int-mx04.intmail.prod.int.rdu2.redhat.com'
 	HELO:'smtp.corp.redhat.com' FROM:'pjones@redhat.com' RCPT:''
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -52,252 +51,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Aug 2018 16:23:14 -0000
-
-Make it so that when grub-module-verifier complains of an issue, it tells you
-which module the issue was with.
+X-List-Received-Date: Wed, 01 Aug 2018 16:28:52 -0000
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
- util/grub-module-verifier.c    |  6 ++--
- util/grub-module-verifierXX.c  | 58 ++++++++++++++++++----------------
- include/grub/module_verifier.h |  4 +--
- 3 files changed, 36 insertions(+), 32 deletions(-)
+ configure.ac | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
-index a79271f6631..03ba1ab437a 100644
---- a/util/grub-module-verifier.c
-+++ b/util/grub-module-verifier.c
-@@ -157,7 +157,7 @@ main (int argc, char **argv)
-     if (strcmp(archs[arch].name, argv[2]) == 0)
-       break;
-   if (arch == ARRAY_SIZE(archs))
--    grub_util_error("unknown arch: %s", argv[2]);
-+    grub_util_error("%s: unknown arch: %s", argv[1], argv[2]);
+diff --git a/configure.ac b/configure.ac
+index 5f47a9265f3..9ab683fefac 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -307,7 +307,7 @@ fi
  
-   for (whitelist = 0; whitelist < ARRAY_SIZE(whitelists); whitelist++)
-     if (strcmp(whitelists[whitelist].arch, argv[2]) == 0
-@@ -169,8 +169,8 @@ main (int argc, char **argv)
-   module_size = grub_util_get_image_size (argv[1]);
-   module_img = grub_util_read_image (argv[1]);
-   if (archs[arch].voidp_sizeof == 8)
--    grub_module_verify64(module_img, module_size, &archs[arch], whitelist_empty);
-+    grub_module_verify64(argv[1], module_img, module_size, &archs[arch], whitelist_empty);
-   else
--    grub_module_verify32(module_img, module_size, &archs[arch], whitelist_empty);
-+    grub_module_verify32(argv[1], module_img, module_size, &archs[arch], whitelist_empty);
-   return 0;
- }
-diff --git a/util/grub-module-verifierXX.c b/util/grub-module-verifierXX.c
-index b7025e9e418..29846455622 100644
---- a/util/grub-module-verifierXX.c
-+++ b/util/grub-module-verifierXX.c
-@@ -160,14 +160,15 @@ find_section (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e, const c
- }
+ AC_SUBST(bootdirname)
+ AC_DEFINE_UNQUOTED(GRUB_BOOT_DIR_NAME, "$bootdirname",
+-    [Default boot directory name]")
++    [Default boot directory name])
  
- static void
--check_license (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
-+check_license (const char * const filename,
-+	       const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
- {
-   Elf_Shdr *s = find_section (arch, e, ".module_license");
-   if (s && (strcmp ((char *) e + grub_target_to_host(s->sh_offset), "LICENSE=GPLv3") == 0
- 	    || strcmp ((char *) e + grub_target_to_host(s->sh_offset), "LICENSE=GPLv3+") == 0
- 	    || strcmp ((char *) e + grub_target_to_host(s->sh_offset), "LICENSE=GPLv2+") == 0))
-     return;
--  grub_util_error ("incompatible license");
-+  grub_util_error ("%s: incompatible license", filename);
- }
- 
- static Elf_Sym *
-@@ -233,10 +234,10 @@ check_symbols (const struct grub_module_verifier_arch *arch,
-       s = find_section (arch, e, ".moddeps");
- 
-       if (!s)
--	grub_util_error ("no symbol table and no .moddeps section");
-+	grub_util_error ("%s: no symbol table and no .moddeps section", modname);
- 
-       if (!s->sh_size)
--	grub_util_error ("no symbol table and empty .moddeps section");
-+	grub_util_error ("%s: no symbol table and empty .moddeps section", modname);
- 
-       return;
-     }
-@@ -257,7 +258,7 @@ check_symbols (const struct grub_module_verifier_arch *arch,
- 	  break;
- 
- 	default:
--	  return grub_util_error ("unknown symbol type `%d'", (int) type);
-+	  return grub_util_error ("%s: unknown symbol type `%d'", modname, (int) type);
- 	}
-     }
- }
-@@ -283,7 +284,8 @@ is_symbol_local(Elf_Sym *sym)
- }
- 
- static void
--section_check_relocations (const struct grub_module_verifier_arch *arch, void *ehdr,
-+section_check_relocations (const char * const modname,
-+			   const struct grub_module_verifier_arch *arch, void *ehdr,
- 			   Elf_Shdr *s, size_t target_seg_size)
- {
-   Elf_Rel *rel, *max;
-@@ -292,7 +294,7 @@ section_check_relocations (const struct grub_module_verifier_arch *arch, void *e
- 
-   symtab = get_symtab (arch, ehdr, &symtabsize, &symtabentsize);
-   if (!symtab)
--    grub_util_error ("relocation without symbol table");
-+    grub_util_error ("%s: relocation without symbol table", modname);
- 
-   for (rel = (Elf_Rel *) ((char *) ehdr + grub_target_to_host (s->sh_offset)),
- 	 max = (Elf_Rel *) ((char *) rel + grub_target_to_host (s->sh_size));
-@@ -303,7 +305,7 @@ section_check_relocations (const struct grub_module_verifier_arch *arch, void *e
-       unsigned i;
- 
-       if (target_seg_size < grub_target_to_host (rel->r_offset))
--	grub_util_error ("reloc offset is out of the segment");
-+	grub_util_error ("%s: reloc offset is out of the segment", modname);
- 
-       grub_uint32_t type = ELF_R_TYPE (grub_target_to_host (rel->r_info));
- 
-@@ -316,17 +318,17 @@ section_check_relocations (const struct grub_module_verifier_arch *arch, void *e
-       if (arch->supported_relocations[i] != -1)
- 	continue;
-       if (!arch->short_relocations)
--	grub_util_error ("unsupported relocation 0x%x", type);
-+	grub_util_error ("%s: unsupported relocation 0x%x", modname, type);
-       for (i = 0; arch->short_relocations[i] != -1; i++)
- 	if (type == arch->short_relocations[i])
- 	  break;
-       if (arch->short_relocations[i] == -1)
--	grub_util_error ("unsupported relocation 0x%x", type);
-+	grub_util_error ("%s: unsupported relocation 0x%x", modname, type);
-       sym = (Elf_Sym *) ((char *) symtab + symtabentsize * ELF_R_SYM (grub_target_to_host (rel->r_info)));
- 
-       if (is_symbol_local (sym))
- 	continue;
--      grub_util_error ("relocation 0x%x is not module-local", type);
-+      grub_util_error ("%s: relocation 0x%x is not module-local", modname, type);
-     }
- #if defined(MODULEVERIFIER_ELF64)
-   if (arch->machine == EM_AARCH64)
-@@ -351,11 +353,11 @@ section_check_relocations (const struct grub_module_verifier_arch *arch, void *e
- 		    && ELF_R_TYPE (rel2->r_info) == R_AARCH64_LD64_GOT_LO12_NC)
- 		  break;
- 	      if (rel2 >= (Elf_Rela *) max)
--		grub_util_error ("ADR_GOT_PAGE without matching LD64_GOT_LO12_NC");
-+		grub_util_error ("%s: ADR_GOT_PAGE without matching LD64_GOT_LO12_NC", modname);
- 	      break;
- 	    case R_AARCH64_LD64_GOT_LO12_NC:
- 	      if (unmatched_adr_got_page == 0)
--		grub_util_error ("LD64_GOT_LO12_NC without matching ADR_GOT_PAGE");
-+		grub_util_error ("%s: LD64_GOT_LO12_NC without matching ADR_GOT_PAGE", modname);
- 	      unmatched_adr_got_page--;
- 	      break;
- 	    }
-@@ -365,7 +367,8 @@ section_check_relocations (const struct grub_module_verifier_arch *arch, void *e
- }
- 
- static void
--check_relocations (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
-+check_relocations (const char * const modname,
-+		   const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
- {
-   Elf_Shdr *s;
-   unsigned i;
-@@ -378,21 +381,22 @@ check_relocations (const struct grub_module_verifier_arch *arch, Elf_Ehdr *e)
- 	Elf_Shdr *ts;
- 
- 	if (grub_target_to_host32 (s->sh_type) == SHT_REL && !(arch->flags & GRUB_MODULE_VERIFY_SUPPORTS_REL))
--	  grub_util_error ("unsupported SHT_REL");
-+	  grub_util_error ("%s: unsupported SHT_REL", modname);
- 	if (grub_target_to_host32 (s->sh_type) == SHT_RELA && !(arch->flags & GRUB_MODULE_VERIFY_SUPPORTS_RELA))
--	  grub_util_error ("unsupported SHT_RELA");
-+	  grub_util_error ("%s: unsupported SHT_RELA", modname);
- 
- 	/* Find the target segment.  */
- 	if (grub_target_to_host32 (s->sh_info) >= grub_target_to_host16 (e->e_shnum))
--	  grub_util_error ("orphaned reloc section");
-+	  grub_util_error ("%s: orphaned reloc section", modname);
- 	ts = (Elf_Shdr *) ((char *) e + grub_target_to_host (e->e_shoff) + grub_target_to_host32 (s->sh_info) * grub_target_to_host16 (e->e_shentsize));
- 
--	section_check_relocations (arch, e, s, grub_target_to_host (ts->sh_size));
-+	section_check_relocations (modname, arch, e, s, grub_target_to_host (ts->sh_size));
-       }
- }
- 
- void
--SUFFIX(grub_module_verify) (void *module_img, size_t size,
-+SUFFIX(grub_module_verify) (const char * const filename,
-+			    void *module_img, size_t size,
- 			    const struct grub_module_verifier_arch *arch,
- 			    const char **whitelist_empty)
- {
-@@ -400,7 +404,7 @@ SUFFIX(grub_module_verify) (void *module_img, size_t size,
- 
-   /* Check the header size.  */
-   if (size < sizeof (Elf_Ehdr))
--    grub_util_error ("ELF header smaller than expected");
-+    grub_util_error ("%s: ELF header smaller than expected", filename);
- 
-   /* Check the magic numbers.  */
-   if (e->e_ident[EI_MAG0] != ELFMAG0
-@@ -409,36 +413,36 @@ SUFFIX(grub_module_verify) (void *module_img, size_t size,
-       || e->e_ident[EI_MAG3] != ELFMAG3
-       || e->e_ident[EI_VERSION] != EV_CURRENT
-       || grub_target_to_host32 (e->e_version) != EV_CURRENT)
--    grub_util_error ("invalid arch-independent ELF magic");
-+    grub_util_error ("%s: invalid arch-independent ELF magic", filename);
- 
-   if (e->e_ident[EI_CLASS] != ELFCLASSXX
-       || e->e_ident[EI_DATA] != (arch->bigendian ? ELFDATA2MSB : ELFDATA2LSB)
-       || grub_target_to_host16 (e->e_machine) != arch->machine)
--    grub_util_error ("invalid arch-dependent ELF magic");
-+    grub_util_error ("%s: invalid arch-dependent ELF magic", filename);
- 
-   if (grub_target_to_host16 (e->e_type) != ET_REL)
-     {
--      grub_util_error ("this ELF file is not of the right type");
-+      grub_util_error ("%s: this ELF file is not of the right type", filename);
-     }
- 
-   /* Make sure that every section is within the core.  */
-   if (size < grub_target_to_host (e->e_shoff)
-       + (grub_uint32_t) grub_target_to_host16 (e->e_shentsize) * grub_target_to_host16(e->e_shnum))
-     {
--      grub_util_error ("ELF sections outside core");
-+      grub_util_error ("%s: ELF sections outside core", filename);
-     }
- 
--  check_license (arch, e);
-+  check_license (filename, arch, e);
- 
-   Elf_Shdr *s;
-   const char *modname;
- 
-   s = find_section (arch, e, ".modname");
-   if (!s)
--    grub_util_error ("no module name found");
-+    grub_util_error ("%s: no module name found", filename);
- 
-   modname = (const char *) e + grub_target_to_host (s->sh_offset);
- 
-   check_symbols(arch, e, modname, whitelist_empty);
--  check_relocations(arch, e);
-+  check_relocations(modname, arch, e);
- }
-diff --git a/include/grub/module_verifier.h b/include/grub/module_verifier.h
-index f4870cb9c2d..ba21c75e2eb 100644
---- a/include/grub/module_verifier.h
-+++ b/include/grub/module_verifier.h
-@@ -16,5 +16,5 @@ struct grub_module_verifier_arch {
-   const int *short_relocations;
- };
- 
--void grub_module_verify64(void *module_img, size_t module_size, const struct grub_module_verifier_arch *arch, const char **whitelist_empty);
--void grub_module_verify32(void *module_img, size_t module_size, const struct grub_module_verifier_arch *arch, const char **whitelist_empty);
-+void grub_module_verify64(const char * const filename, void *module_img, size_t module_size, const struct grub_module_verifier_arch *arch, const char **whitelist_empty);
-+void grub_module_verify32(const char * const filename, void *module_img, size_t module_size, const struct grub_module_verifier_arch *arch, const char **whitelist_empty);
+ AC_ARG_WITH([grubdir],
+             AS_HELP_STRING([--with-grubdir=DIR],
 -- 
 2.17.1
 
