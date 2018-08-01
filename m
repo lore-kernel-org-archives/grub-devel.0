@@ -1,45 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fktzZ-000152-Kk
-	for mharc-grub-devel@gnu.org; Wed, 01 Aug 2018 12:28:53 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43833)
+	id 1fkyaU-0003b7-Rh
+	for mharc-grub-devel@gnu.org; Wed, 01 Aug 2018 17:23:18 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50625)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1fktzX-00013M-5E
-	for grub-devel@gnu.org; Wed, 01 Aug 2018 12:28:52 -0400
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1fkyaT-0003b1-6j
+	for grub-devel@gnu.org; Wed, 01 Aug 2018 17:23:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1fktzT-0008Vl-85
-	for grub-devel@gnu.org; Wed, 01 Aug 2018 12:28:51 -0400
-Received: from mx3-rdu2.redhat.com ([66.187.233.73]:48400 helo=mx1.redhat.com)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pjones@redhat.com>) id 1fktzT-0008V7-3S
-	for grub-devel@gnu.org; Wed, 01 Aug 2018 12:28:47 -0400
-Received: from smtp.corp.redhat.com (int-mx04.intmail.prod.int.rdu2.redhat.com
-	[10.11.54.4])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx1.redhat.com (Postfix) with ESMTPS id 87CFF7DAC7;
-	Wed,  1 Aug 2018 16:28:46 +0000 (UTC)
-Received: from trillian.uncooperative.org.com (dhcp-10-20-1-221.bss.redhat.com
-	[10.20.1.221])
-	by smtp.corp.redhat.com (Postfix) with ESMTP id 5C0072026D68;
-	Wed,  1 Aug 2018 16:28:46 +0000 (UTC)
-From: Peter Jones <pjones@redhat.com>
+	(envelope-from <paulepanter@users.sourceforge.net>)
+	id 1fkyaS-00018i-CR
+	for grub-devel@gnu.org; Wed, 01 Aug 2018 17:23:17 -0400
+Received: from mail.gw90.de ([2a01:4f8:140:71f5::3]:46374)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1fkyaS-00015y-3k
+	for grub-devel@gnu.org; Wed, 01 Aug 2018 17:23:16 -0400
+Received: from [2a02:8109:b5bf:a1b4:e047:e7c2:496b:2879] (helo=mattotaupa)
+	by mail.gw90.de with esmtpsa (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.84_2) (envelope-from <paulepanter@users.sourceforge.net>)
+	id 1fkyaK-0000zY-Ku
+	for grub-devel@gnu.org; Wed, 01 Aug 2018 21:23:08 +0000
+Message-ID: <b6ff13f8b20e732af1a476f3e213e70380925312.camel@users.sourceforge.net>
+Subject: Any plans for GRUB 2.03 release?
+From: Paul Menzel <paulepanter@users.sourceforge.net>
 To: grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
-	Peter Jones <pjones@redhat.com>
-Subject: [PATCH] Fix an 8 year old typo.
-Date: Wed,  1 Aug 2018 12:28:43 -0400
-Message-Id: <20180801162843.16107-1-pjones@redhat.com>
-X-Scanned-By: MIMEDefang 2.78 on 10.11.54.4
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
-	(mx1.redhat.com [10.11.55.2]);
-	Wed, 01 Aug 2018 16:28:46 +0000 (UTC)
-X-Greylist: inspected by milter-greylist-4.5.16 (mx1.redhat.com [10.11.55.2]);
-	Wed, 01 Aug 2018 16:28:46 +0000 (UTC) for IP:'10.11.54.4'
-	DOMAIN:'int-mx04.intmail.prod.int.rdu2.redhat.com'
-	HELO:'smtp.corp.redhat.com' FROM:'pjones@redhat.com' RCPT:''
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 66.187.233.73
+Date: Wed, 01 Aug 2018 23:23:01 +0200
+Content-Type: multipart/signed; micalg="pgp-sha1";
+	protocol="application/pgp-signature"; 
+	boundary="=-X2lEdFCRZAFZ0t2pr7Bv"
+X-Mailer: Evolution 3.28.5-1 
+Mime-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a01:4f8:140:71f5::3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -51,27 +44,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 Aug 2018 16:28:52 -0000
+X-List-Received-Date: Wed, 01 Aug 2018 21:23:18 -0000
 
-Signed-off-by: Peter Jones <pjones@redhat.com>
----
- configure.ac | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/configure.ac b/configure.ac
-index 5f47a9265f3..9ab683fefac 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -307,7 +307,7 @@ fi
- 
- AC_SUBST(bootdirname)
- AC_DEFINE_UNQUOTED(GRUB_BOOT_DIR_NAME, "$bootdirname",
--    [Default boot directory name]")
-+    [Default boot directory name])
- 
- AC_ARG_WITH([grubdir],
-             AS_HELP_STRING([--with-grubdir=DIR],
--- 
-2.17.1
+--=-X2lEdFCRZAFZ0t2pr7Bv
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Dear GRUB developers,
+
+
+A lot of changes have been made since the GRUB 2.02 release, and
+distribution start to cherry-pick them. In my opinion, it=E2=80=99d be help=
+ful
+if a new release was made.
+
+Do you have already plans?
+
+
+Kind regards,
+
+Paul
+
+--=-X2lEdFCRZAFZ0t2pr7Bv
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iF0EABECAB0WIQQ8+w9d414FAVARIpk9fVorbA4dWAUCW2IktQAKCRA9fVorbA4d
+WHzJAJ0dV6ebPlgbkojmbNXjWWuwNl+AgACfdSg9lema6ij9BAFVKvdjTuhrNHY=
+=eYg+
+-----END PGP SIGNATURE-----
+
+--=-X2lEdFCRZAFZ0t2pr7Bv--
 
 
