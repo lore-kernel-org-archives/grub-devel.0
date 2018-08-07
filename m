@@ -1,42 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fmvy7-0001sV-NH
-	for mharc-grub-devel@gnu.org; Tue, 07 Aug 2018 02:59:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48868)
+	id 1fmzAW-0007WU-Sm
+	for mharc-grub-devel@gnu.org; Tue, 07 Aug 2018 06:24:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33694)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <caoj.fnst@cn.fujitsu.com>) id 1fmvy5-0001iR-Lh
-	for grub-devel@gnu.org; Tue, 07 Aug 2018 02:59:46 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fmzAU-0007LS-3Y
+	for grub-devel@gnu.org; Tue, 07 Aug 2018 06:24:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <caoj.fnst@cn.fujitsu.com>) id 1fmvy2-0008Gh-KA
-	for grub-devel@gnu.org; Tue, 07 Aug 2018 02:59:45 -0400
-Received: from mail.cn.fujitsu.com ([183.91.158.132]:14130
-	helo=heian.cn.fujitsu.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <caoj.fnst@cn.fujitsu.com>) id 1fmvy2-0008Ep-61
-	for grub-devel@gnu.org; Tue, 07 Aug 2018 02:59:42 -0400
-X-IronPort-AV: E=Sophos;i="5.43,368,1503331200"; d="scan'208";a="43158471"
-Received: from unknown (HELO cn.fujitsu.com) ([10.167.33.5])
-	by heian.cn.fujitsu.com with ESMTP; 07 Aug 2018 14:59:28 +0800
-Received: from G08CNEXCHPEKD01.g08.fujitsu.local (unknown [10.167.33.80])
-	by cn.fujitsu.com (Postfix) with ESMTP id EFEB74B6ADEB;
-	Tue,  7 Aug 2018 14:59:26 +0800 (CST)
-Received: from TSAO.g08.fujitsu.local (10.167.226.60) by
-	G08CNEXCHPEKD01.g08.fujitsu.local (10.167.33.89) with Microsoft SMTP
-	Server (TLS) id 14.3.399.0; Tue, 7 Aug 2018 14:59:30 +0800
-From: Cao jin <caoj.fnst@cn.fujitsu.com>
-To: <grub-devel@gnu.org>
-CC: <dkiper@net-space.pl>
-Subject: [PATCH] linux16 module: code cleanup
-Date: Tue, 7 Aug 2018 14:57:53 +0800
-Message-ID: <20180807065753.3956-1-caoj.fnst@cn.fujitsu.com>
-X-Mailer: git-send-email 2.17.0
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fmzAP-0002PM-SO
+	for grub-devel@gnu.org; Tue, 07 Aug 2018 06:24:46 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:47150)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1fmzAP-0002OK-KZ
+	for grub-devel@gnu.org; Tue, 07 Aug 2018 06:24:41 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1fmzAL-002SIZ-Vt>; Tue, 07 Aug 2018 12:24:38 +0200
+Received: from z92e7.pia.fu-berlin.de ([87.77.146.231] helo=[10.146.231.3])
+	by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1fmzAL-003s8H-6O>; Tue, 07 Aug 2018 12:24:37 +0200
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Eric Snowberg <eric.snowberg@oracle.com>, Alan Modra <amodra@gmail.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Subject: GRUB no longer builds on sparc64 after recent binutils changes
+Message-ID: <b2105d92-a7ed-1a3e-654f-3b5dc82f1e1d@physik.fu-berlin.de>
+Date: Tue, 7 Aug 2018 12:24:37 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.9.1
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Originating-IP: [10.167.226.60]
-X-yoursite-MailScanner-ID: EFEB74B6ADEB.AEB0E
-X-yoursite-MailScanner: Found to be clean
-X-yoursite-MailScanner-From: caoj.fnst@cn.fujitsu.com
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 183.91.158.132
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 87.77.146.231
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,56 +50,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Aug 2018 06:59:46 -0000
+X-List-Received-Date: Tue, 07 Aug 2018 10:24:47 -0000
 
-1. move relocator related code more close to each other
-2. use variable "len" since it has correct assignment, and keep coding
-style with upper code
+Hi!
 
-Signed-off-by: Cao jin <caoj.fnst@cn.fujitsu.com>
----
- grub-core/loader/i386/pc/linux.c | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+binutils upstream recently dropped support for a.out and COFF on sparc [1]
+which now causes GRUB failing to build on sparc64-linux [2]:
 
-diff --git a/grub-core/loader/i386/pc/linux.c b/grub-core/loader/i386/pc/linux.c
-index b69cb7a3a..531b58d37 100644
---- a/grub-core/loader/i386/pc/linux.c
-+++ b/grub-core/loader/i386/pc/linux.c
-@@ -236,10 +236,6 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- 		(unsigned) real_size,
- 		(unsigned) grub_linux16_prot_size);
- 
--  relocator = grub_relocator_new ();
--  if (!relocator)
--    goto fail;
--
-   for (i = 1; i < argc; i++)
-     if (grub_memcmp (argv[i], "vga=", 4) == 0)
-       {
-@@ -299,6 +295,10 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- 	  }
-       }
- 
-+  relocator = grub_relocator_new ();
-+  if (!relocator)
-+    goto fail;
-+
-   {
-     grub_relocator_chunk_t ch;
-     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
-@@ -355,8 +355,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   }
- 
-   len = grub_linux16_prot_size;
--  if (grub_file_read (file, grub_linux_prot_chunk, grub_linux16_prot_size)
--      != (grub_ssize_t) grub_linux16_prot_size && !grub_errno)
-+  if (grub_file_read (file, grub_linux_prot_chunk, len) != len && !grub_errno)
-     grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
- 		argv[0]);
- 
+if test x0 = x1; then   ../grub-macho2img diskboot.image diskboot.img; else   objcopy  -O binary  --strip-unneeded -R .note -R .comment -R .note.gnu.build-id -R .MIPS.abiflags -R .reginfo -R .rel.dyn -R .note.gnu.gold-version -R .ARM.exidx diskboot.image diskboot.img; fi
+objcopy:boot.img: invalid bfd target
+make[5]: *** [Makefile:42941: boot.img] Error 1
+make[5]: *** Waiting for unfinished jobs....
+objcopy:cdboot.img: invalid bfd target
+make[5]: *** [Makefile:42950: cdboot.img] Error 1
+
+Does anyone know how we can resolve this issue? Can SPARC's OpenFirmware
+handle ELF files?
+
+Aren't COFF or a.out binaries often required by firmware loaders or similar?
+
+Thanks,
+Adrian
+
+> [1] https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=commitdiff;h=c9098af41e3246586a30f4f0bdb0ee4367e9a5e7#patch1
+> [2] https://buildd.debian.org/status/fetch.php?pkg=grub2&arch=sparc64&ver=2.02%2Bdfsg1-5&stamp=1533001924&raw=0
+
 -- 
-2.17.0
-
-
-
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
