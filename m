@@ -1,49 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fnV9t-0000it-A1
-	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 16:34:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39925)
+	id 1fnVvE-0003ie-NI
+	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 17:23:12 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54700)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <paulkoning@comcast.net>) id 1fnTEf-0003DJ-HR
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:31:06 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fnVvB-0003iA-C9
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:23:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <paulkoning@comcast.net>) id 1fnTEc-0006D2-DD
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:31:05 -0400
-Received: from resqmta-po-12v.sys.comcast.net
-	([2001:558:fe16:19:96:114:154:171]:39124)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fnVv8-0000Fz-6S
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:23:09 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:50792)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <paulkoning@comcast.net>)
-	id 1fnTEc-0006CV-6N
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:31:02 -0400
-Received: from resomta-po-16v.sys.comcast.net ([96.114.154.240])
-	by resqmta-po-12v.sys.comcast.net with ESMTP
-	id nPgYfR7C46MIgnTEafsJk2; Wed, 08 Aug 2018 18:31:00 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=comcast.net;
-	s=q20161114; t=1533753060;
-	bh=u+zdK+s742KGjMAZ4jco5pYR00A9Ib2Ye+LRduP7xts=;
-	h=Received:Received:Content-Type:Mime-Version:Subject:From:Date:
-	Message-Id:To;
-	b=MNBPaDb7AlJvZpYt8NlJBfoT7/zUVwqAvNCdYib3QWGKsD6nGUXHxoA6ZQZH7CDXh
-	JvMaAqs6koAtJ7jhrysoIPkMbj9/QwN/wEys7Trjzv5l8mKA/di+E6zRwxYGaLL3NU
-	KHMA9/iR+Bn1QhVMqSeiT5w4t+VzeL4zdPH92rkcdfoYKbKnVxX69m2mX5TZTacz5z
-	awhAmLA7Gz8gYXROHzF8kyVfU12CbuwiLDr6GebNs6p9z5GaXThRGijHB/oba75sl2
-	GUqpk390YOnwow1Lwz4hGU8KUdHB+VI0mJdnaBxU2Rr8Ta1rYavNf649rhEEnPSNE1
-	GLFkoWfSAbG/g==
-Received: from [192.168.10.125] ([73.60.223.101])
-	by resomta-po-16v.sys.comcast.net with ESMTPA
-	id nTEYfApFcQbivnTEZfoZgN; Wed, 08 Aug 2018 18:31:00 +0000
-Content-Type: text/plain;
-	charset=us-ascii
-Mime-Version: 1.0 (Mac OS X Mail 11.5 \(3445.9.1\))
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1fnVv7-0000F0-Tr
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:23:06 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1fnVv5-001AUa-Lq>; Wed, 08 Aug 2018 23:23:03 +0200
+Received: from p5dc15525.dip0.t-ipconnect.de ([93.193.85.37]
+	helo=[192.168.178.63]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1fnVv5-003xfl-Bn>; Wed, 08 Aug 2018 23:23:03 +0200
 Subject: Re: Recent removal of a.out and COFF support for sparc
-From: Paul Koning <paulkoning@comcast.net>
-In-Reply-To: <alpine.LFD.2.21.1808081919380.18023@eddie.linux-mips.org>
-Date: Wed, 8 Aug 2018 14:30:57 -0400
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	Cary Coutant <ccoutant@gmail.com>, Alan Modra <amodra@gmail.com>,
+To: "Maciej W. Rozycki" <macro@linux-mips.org>
+Cc: Cary Coutant <ccoutant@gmail.com>, Alan Modra <amodra@gmail.com>,
 	Binutils <binutils@sourceware.org>,
 	The development of GNU GRUB <grub-devel@gnu.org>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <DFD1936E-FB16-4E10-A3C0-9376A5B4A082@comcast.net>
 References: <2d2f1c2a-1715-1348-c35a-ad562a3acbb2@physik.fu-berlin.de>
 	<27449274-9250-97a3-1ff9-8b9c818659d4@physik.fu-berlin.de>
 	<20180808015529.GP26457@bubble.grove.modra.org>
@@ -55,15 +39,65 @@ References: <2d2f1c2a-1715-1348-c35a-ad562a3acbb2@physik.fu-berlin.de>
 	<CAJimCsG4ZhU0ftFGhPtAzpss7eE+D4YGFEH0rKOKEFMA5rckHQ@mail.gmail.com>
 	<f13572f7-ffbd-fd17-11d0-56663dcdd7de@physik.fu-berlin.de>
 	<alpine.LFD.2.21.1808081919380.18023@eddie.linux-mips.org>
-To: "Maciej W. Rozycki" <macro@linux-mips.org>
-X-Mailer: Apple Mail (2.3445.9.1)
-X-CMAE-Envelope: MS4wfDTsi18d/npJuffBrNkQHR6DD6bciuw/0BtRao30ZbjfJF9PJqLUQW9oTLCzkXhQ5SwxZBjDqGkRduueqsHemRkY4QsymQ07PaghIk3WWilmLdPRbZZf
-	XWBXkt+1DQMruxh7vxbX/vZ+pL/BjJpkqwHdQRsHIyKHyON+A5sFnaiBYDRP7JfXudoLuuukRjWvUGSfuL35WwRGGQv5cgWFwYp009b2xc2pAEC2wnmwuj/8
-	xNP8xh6Uf7m3RWQy93bgHi/oR3bdFc3WTaxrtev5sWzPeEyr1YQLkjGz7mQuu3Ic+rOVu4hPQcNN833kVfaSFiUI5vumqCTLaFTbZMT1rnQ=
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2001:558:fe16:19:96:114:154:171
-X-Mailman-Approved-At: Wed, 08 Aug 2018 16:34:16 -0400
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; prefer-encrypt=mutual; keydata=
+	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
+	scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <e52e64e1-c770-e7bd-3877-2c409bec92d9@physik.fu-berlin.de>
+Date: Wed, 8 Aug 2018 23:23:02 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.9.1
+MIME-Version: 1.0
+In-Reply-To: <alpine.LFD.2.21.1808081919380.18023@eddie.linux-mips.org>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 93.193.85.37
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -75,37 +109,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Aug 2018 18:31:06 -0000
+X-List-Received-Date: Wed, 08 Aug 2018 21:23:10 -0000
 
-
-
-> On Aug 8, 2018, at 2:27 PM, Maciej W. Rozycki <macro@linux-mips.org> =
-wrote:
->=20
+On 08/08/2018 08:27 PM, Maciej W. Rozycki wrote:
 > On Wed, 8 Aug 2018, John Paul Adrian Glaubitz wrote:
->=20
+> 
 >>> Gold supports only a small fraction of the platforms that BFD does,
->>=20
->> Which of the platforms that are still relevant for commercial =
-applications
+>>
+>> Which of the platforms that are still relevant for commercial applications
 >> are supported by BFD which are not supported by Gold?
->>=20
->> As far as I know, Gold support x86*, POWER*, ARM*, s390* and MIPS* =
-which
->> covers all of the targets that distributions like Fedora, openSUSE =
-and
+>>
+>> As far as I know, Gold support x86*, POWER*, ARM*, s390* and MIPS* which
+>> covers all of the targets that distributions like Fedora, openSUSE and
 >> Debian consider as supported release architectures.
->=20
-> We have dozens of bare metal targets which only have support in BFD. =20=
+> 
+>  We have dozens of bare metal targets which only have support in BFD.
 
-> Some of these architectures happen to have Linux support too, for =
-embedded=20
-> applications.  All the world is not Linux.=20
+Which is my whole point. If you remove all these targets from BFD, what
+would be the point of still using it over Gold or LLVM's LLD?
 
-Indeed.  For example, NetBSD support 57 platforms (not quite that many =
-architectures, but a lot more than Linux).
+It's the same argument I see with gcc. One of it's huge selling points
+is the plethora of targets it supports. If you go ahead now and cut
+out all targets except for the current mainstream targets, you are
+removing one huge advantage that gcc has over LLVM.
 
-	paul
+> Some of these architectures happen to have Linux support too, for embedded 
+> applications.  All the world is not Linux.  And all the world are not 
+> distributions either.  Freescale S12Z is the most recent addition I 
+> believe, and has no gold support AFAICT.
 
+Yep. And that's why I think it's better to keep BFD useful for various
+targets and not bother about potential vulnerabilities which don't really
+pose a threat in the real world, e.g. the threat that someone is sending
+a user a manipulated object file and asking them to open it with "readelf"
+or "objcopy" running as root.
 
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
