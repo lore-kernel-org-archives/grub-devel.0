@@ -1,30 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fnVvE-0003ie-NI
-	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 17:23:12 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54700)
+	id 1fnVyD-0004v2-Nl
+	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 17:26:17 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55331)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fnVvB-0003iA-C9
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:23:10 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fnVyB-0004ud-Mp
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:26:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fnVv8-0000Fz-6S
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:23:09 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:50792)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fnVy8-0001rt-IY
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:26:15 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:39184)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1fnVv7-0000F0-Tr
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:23:06 -0400
+	id 1fnVy8-0001rC-A1
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:26:12 -0400
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
 	by outpost.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1fnVv5-001AUa-Lq>; Wed, 08 Aug 2018 23:23:03 +0200
+	id <1fnVy6-001BBd-KD>; Wed, 08 Aug 2018 23:26:10 +0200
 Received: from p5dc15525.dip0.t-ipconnect.de ([93.193.85.37]
 	helo=[192.168.178.63]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
 	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1fnVv5-003xfl-Bn>; Wed, 08 Aug 2018 23:23:03 +0200
+	id <1fnVy6-003y5Y-8s>; Wed, 08 Aug 2018 23:26:10 +0200
 Subject: Re: Recent removal of a.out and COFF support for sparc
-To: "Maciej W. Rozycki" <macro@linux-mips.org>
+To: Paul Koning <paulkoning@comcast.net>,
+	"Maciej W. Rozycki" <macro@linux-mips.org>
 Cc: Cary Coutant <ccoutant@gmail.com>, Alan Modra <amodra@gmail.com>,
 	Binutils <binutils@sourceware.org>,
 	The development of GNU GRUB <grub-devel@gnu.org>
@@ -39,6 +40,7 @@ References: <2d2f1c2a-1715-1348-c35a-ad562a3acbb2@physik.fu-berlin.de>
 	<CAJimCsG4ZhU0ftFGhPtAzpss7eE+D4YGFEH0rKOKEFMA5rckHQ@mail.gmail.com>
 	<f13572f7-ffbd-fd17-11d0-56663dcdd7de@physik.fu-berlin.de>
 	<alpine.LFD.2.21.1808081919380.18023@eddie.linux-mips.org>
+	<DFD1936E-FB16-4E10-A3C0-9376A5B4A082@comcast.net>
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Openpgp: preference=signencrypt
 Autocrypt: addr=glaubitz@physik.fu-berlin.de; prefer-encrypt=mutual; keydata=
@@ -85,12 +87,12 @@ Autocrypt: addr=glaubitz@physik.fu-berlin.de; prefer-encrypt=mutual; keydata=
 	jEF9ImTPcYZpw5vhdyPwBdXW2lSjV3EAqknWujRgcsm84nycuJnImwJptR481EWmtuH6ysj5
 	YhRVGbQPfdsjVUQfZdRdkEv4CZ90pdscBi1nRqcqANtzC+WQFwekDzk2lGqNRDg56s+q0KtY
 	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <e52e64e1-c770-e7bd-3877-2c409bec92d9@physik.fu-berlin.de>
-Date: Wed, 8 Aug 2018 23:23:02 +0200
+Message-ID: <3efb5f11-22c5-d519-686a-0d878033caea@physik.fu-berlin.de>
+Date: Wed, 8 Aug 2018 23:26:09 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.9.1
 MIME-Version: 1.0
-In-Reply-To: <alpine.LFD.2.21.1808081919380.18023@eddie.linux-mips.org>
+In-Reply-To: <DFD1936E-FB16-4E10-A3C0-9376A5B4A082@comcast.net>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
@@ -109,40 +111,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Aug 2018 21:23:10 -0000
+X-List-Received-Date: Wed, 08 Aug 2018 21:26:16 -0000
 
-On 08/08/2018 08:27 PM, Maciej W. Rozycki wrote:
-> On Wed, 8 Aug 2018, John Paul Adrian Glaubitz wrote:
+On 08/08/2018 08:30 PM, Paul Koning wrote:
+>> We have dozens of bare metal targets which only have support in BFD.  
+>> Some of these architectures happen to have Linux support too, for embedded 
+>> applications.  All the world is not Linux. 
 > 
->>> Gold supports only a small fraction of the platforms that BFD does,
->>
->> Which of the platforms that are still relevant for commercial applications
->> are supported by BFD which are not supported by Gold?
->>
->> As far as I know, Gold support x86*, POWER*, ARM*, s390* and MIPS* which
->> covers all of the targets that distributions like Fedora, openSUSE and
->> Debian consider as supported release architectures.
-> 
->  We have dozens of bare metal targets which only have support in BFD.
+> Indeed.  For example, NetBSD support 57 platforms (not quite that many architectures, but a lot more than Linux).
 
-Which is my whole point. If you remove all these targets from BFD, what
-would be the point of still using it over Gold or LLVM's LLD?
-
-It's the same argument I see with gcc. One of it's huge selling points
-is the plethora of targets it supports. If you go ahead now and cut
-out all targets except for the current mainstream targets, you are
-removing one huge advantage that gcc has over LLVM.
-
-> Some of these architectures happen to have Linux support too, for embedded 
-> applications.  All the world is not Linux.  And all the world are not 
-> distributions either.  Freescale S12Z is the most recent addition I 
-> believe, and has no gold support AFAICT.
-
-Yep. And that's why I think it's better to keep BFD useful for various
-targets and not bother about potential vulnerabilities which don't really
-pose a threat in the real world, e.g. the threat that someone is sending
-a user a manipulated object file and asking them to open it with "readelf"
-or "objcopy" running as root.
+Not really. Linux supports about 25 unique architectures multiplied by various sub-
+architectures. You are counting sub-architectures as individual targets in NetBSD.
+You are already counting four or five different m68k targets which are covered by a
+single m68k target on Linux.
 
 Adrian
 
