@@ -1,73 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fnOcI-0006xp-TP
-	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 09:35:10 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53146)
+	id 1fnOmQ-00014F-B4
+	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 09:45:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55872)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <amodra@gmail.com>) id 1fnOcB-0006vN-FN
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 09:35:09 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fnOmN-00013e-QS
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 09:45:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <amodra@gmail.com>) id 1fnOc7-00059Z-Gs
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 09:35:03 -0400
-Received: from mail-pg1-x542.google.com ([2607:f8b0:4864:20::542]:37221)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <amodra@gmail.com>) id 1fnOc7-00059H-9L
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 09:34:59 -0400
-Received: by mail-pg1-x542.google.com with SMTP id n7-v6so1113021pgq.4
-	for <grub-devel@gnu.org>; Wed, 08 Aug 2018 06:34:59 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=1QdcR28xiWn1qIpC6C09jQYAmxSgdnJGd+NPID2elqo=;
-	b=Qg8q9YbbURQMxD3OKvO2x39b0mH5PGcYLActJkh0yEvA52X+pGXQbdohqkcE7g1qjF
-	x28M2b1wBDK+5OHHJ0M4CptxHNeBdOFBo+7niY3u4/iUOpc3J+fN2hbnnm6KtWl8kedr
-	5BRZqT8D/f0rQeLDenYQNu5qc7Y6pr4tJNs95bfWZqd9jHTFF0mhLnZCTFs6zeFKjq9i
-	QtPv4X+kO2nbI7V48lHhfWkoVc+9GCYQ9qTf2yXHQ5PMExAH2msWEt1YYSyQgbM3xj2U
-	IGHk+G4umatykUWTJHi5qLZr1niZpTpEgwcDrfOQ6qB/F67ROBf/QD0y+5ACLmTjotZS
-	abwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=1QdcR28xiWn1qIpC6C09jQYAmxSgdnJGd+NPID2elqo=;
-	b=NZuzXNl7Nckt1LlovjPZwWa4if0Sg2EX8vFRVRwfDJcoat72bLN7i1OPchM7RdegnF
-	R16bd5zFyMUhVk6D93l20oHO/qNx2XvdNH9dEn5p4DeRG2MIn6Taf4SNuX4egUVYhLVu
-	y8Qx9nxSU2HWALNGfRHa1DiBeLFJp+IbDgwThqWOAJNAa608GGHBn4bwFt7MXI5OB0/n
-	5DgVUhtOjK/u0sPUJLNvil23sEGhsyUpxXf/QcW9S8Y/6LssQc6vQlrcZuguoq4G5KDI
-	wJm+bhTn80re/PicTJEnI8CSSw8sewK5B2dvOD0Du83ACR9l2mnPjstrTaJS68HuS5fT
-	1fJg==
-X-Gm-Message-State: AOUpUlFvZF88anbLO5ccNY/9LtI7WzDBnpMZ4s4wkNtsCtgW7G+zFDZ0
-	e5yBrPFfaXUYFevC0WSP7cmGS5yO
-X-Google-Smtp-Source: AA+uWPz0neYxEDvcyys5OdAgkG4YWNDA3HWpbbL9D8KG2qQMPH3iTIdIn78mXR7j71QXoVcT1Hntow==
-X-Received: by 2002:a63:d15:: with SMTP id
-	c21-v6mr2680261pgl.322.1533735298057; 
-	Wed, 08 Aug 2018 06:34:58 -0700 (PDT)
-Received: from bubble.grove.modra.org ([58.175.241.133])
-	by smtp.gmail.com with ESMTPSA id
-	b62-v6sm8488535pfm.97.2018.08.08.06.34.56
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Wed, 08 Aug 2018 06:34:57 -0700 (PDT)
-Received: by bubble.grove.modra.org (Postfix, from userid 1000)
-	id 3C44780E2B; Wed,  8 Aug 2018 23:04:53 +0930 (ACST)
-Date: Wed, 8 Aug 2018 23:04:53 +0930
-From: Alan Modra <amodra@gmail.com>
-To: "Maciej W. Rozycki" <macro@linux-mips.org>
-Cc: Nick Clifton <nickc@redhat.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	binutils@sourceware.org, The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fnOmK-0004Qs-Ns
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 09:45:35 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:58830)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1fnOmK-0004Pn-F0
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 09:45:32 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1fnOmG-002zna-6z>; Wed, 08 Aug 2018 15:45:28 +0200
+Received: from z92e7.pia.fu-berlin.de ([87.77.146.231] helo=[10.146.231.3])
+	by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1fnOmF-002Lld-V0>; Wed, 08 Aug 2018 15:45:28 +0200
 Subject: Re: Recent removal of a.out and COFF support for sparc
-Message-ID: <20180808133453.GB1544@bubble.grove.modra.org>
+To: Alan Modra <amodra@gmail.com>
+Cc: binutils@sourceware.org, The development of GNU GRUB <grub-devel@gnu.org>
 References: <2d2f1c2a-1715-1348-c35a-ad562a3acbb2@physik.fu-berlin.de>
 	<27449274-9250-97a3-1ff9-8b9c818659d4@physik.fu-berlin.de>
 	<20180808015529.GP26457@bubble.grove.modra.org>
-	<alpine.LFD.2.21.1808081143490.18023@eddie.linux-mips.org>
+	<a6b5b9d3-b30c-deff-7496-5ff21e34f549@physik.fu-berlin.de>
+	<20180808131659.GA1544@bubble.grove.modra.org>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Message-ID: <643f686e-d568-978d-07ab-31a62336966f@physik.fu-berlin.de>
+Date: Wed, 8 Aug 2018 15:45:27 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.9.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <alpine.LFD.2.21.1808081143490.18023@eddie.linux-mips.org>
-User-Agent: Mutt/1.9.4 (2018-02-28)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4864:20::542
+In-Reply-To: <20180808131659.GA1544@bubble.grove.modra.org>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 87.77.146.231
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -79,59 +56,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Aug 2018 13:35:09 -0000
+X-List-Received-Date: Wed, 08 Aug 2018 13:45:37 -0000
 
-On Wed, Aug 08, 2018 at 11:59:22AM +0100, Maciej W. Rozycki wrote:
-> Alan,
+On 08/08/2018 03:16 PM, Alan Modra wrote:
+> On Wed, Aug 08, 2018 at 11:07:58AM +0200, John Paul Adrian Glaubitz wrote:
+>> On the other hand, why does bfd even need to be reworked so much?
 > 
-> > > So, can we have COFF/a.out support back, at least for sparc*?
-> > 
-> > I would rather remove all AOUT support.  AOUT as a format has been
-> > obsolete since the advent of ELF in the 1990s.  See for example
-> > J. Arnold "ELF: An Object File to Mitigate Mischievous Misoneism", In
-> > Proc. of the Summer USENIX Conference, 1990.
-> > COFF should have died too..
-> > 
-> > The sparc target obsolescence happened here:
-> > https://sourceware.org/ml/binutils/2016-09/msg00184.html
-> > 
-> > You've had quite a bit of warning, but I guess you just built binutils
-> > with --enable-obsolete, or stayed with older binutils.  Well, older
-> > binutils are likely to be better for AOUT anyway.  So what's to
-> > prevent you using older binutils for sparc-aout?
-> 
->  I don't like things being put that way and I find it against the spirit 
-> of free software and its mission to deliver superior solutions that do not 
-> put unnecessary limits upon users.  If people have a need for a feature, 
-> then I think it is the wrong thing to refuse it from the position of 
-> authority given that code for that exists.
+> You'd think that the AOUT and COFF support would be stable by now, and
+> that's true enough.  There are two or three problems that waste
+> maintainers time though.
 
-I'm grumpy, but the advice about using older binutils for unmaintained
-ports is good.  I'm also not against reinstating sparc-aout if
-someone maintains it, but doubt there is anyone wanting to do the
-work.
+It works for the people who use it. I don't think anyone claims the
+software is perfect.
 
-"git log bfd/aoutx.h" if you want an illustration of points I make in
-my other reply on this thread.
+> One is that people write fuzzers and take a delight in submitting bug
+> reports for this old code.  Those bugs take up time Nick and I would
+> rather spend elsewhere.  I suppose we could just close them as "won't
+> fix", but they are undeniably bugs, and a bug that crashes a program
+> might just be exploitable when some luser runs objdump as root.
 
->  However, as usually, we, as a group of people working on binutils, are a 
-> limited resource and cannot afford taking care of less commonly used 
-> features we have no use for ourselves.  So I think a fair way of putting 
-> things would be to offer the resurrection of the feature provided that 
-> someone steps in and offers to maintain it properly, so that other people, 
-> and general maintainers in particular, do not have to worry about it.
+I think closing those bugs as WONTFIX would be fair, yes. And I think
+you can just make AOUT/COFF support configurable at build time.
+
+> Another is that people report bugs about leaked memory.  Generally
+> that's also a "don't care", since none of "ld", "as" or any of the
+> binutils run as servers.
 > 
->  I suspect that, just like with MIPS ECOFF support, it will be enough if 
-> we have BFD support, so that tools like `objcopy' and `objdump' continue 
-> working, and all the hairy linker infrastructure can go.  But that would 
-> have to be confirmed by actual users.  Same about GDB if required; I 
-> believe the same basic BFD support will suffice to support the GDB side.
-> 
->  FWIW,
-> 
->   Maciej
+> Finally, when anyone wants to make changes to data structures or
+> functions used by all the backends, we have to change all this old
+> code too.
+
+Why isn't this done on Gold though?
+
+> It's not a matter of reworking the code.  No one wants to work on it
+> at all!  At least, judging by the number of people actively
+> maintaining most of binutils, that seems to be the case.  Are *you*
+> interested in maintaining sparc-aout or sparc-coff?  There are sparc
+> bug reports dating back to 2004 that no one has analyzed!
+
+Again, this isn't fair. You cannot expect having to step up as a maintainer
+just because they are users of some code.
+
+Isn't the idea that Linux distributions are developed by a community
+and everyone takes their part? You are certainly also expecting someone
+to keep other software you are using maintained and would probably annoyed
+in a similar way if upstream just dropped it and told you to maintain
+it yourself, wouldn't it?
+
+What do you suggest on the other hand? Shall we tell them because upstream
+binutils has dropped AOUT/COFF support, there won't be any bootloaders
+anymore for SPARC machines?
+
+Don't get me wrong, I know maintenance resources are limited and I agree
+that's a good thing that unsued code gets removed. What I don't understand
+is that upstream maintainers remove code that people are still actively using.
+
+Adrian
 
 -- 
-Alan Modra
-Australia Development Lab, IBM
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
