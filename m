@@ -1,43 +1,30 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fnT9q-0000zk-Vr
-	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 14:26:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38830)
+	id 1fnTAw-0001JV-B2
+	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 14:27:14 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39002)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <whitebox@nefkom.net>) id 1fnT9o-0000zF-RH
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:26:05 -0400
+	(envelope-from <macro@linux-mips.org>) id 1fnTAt-0001Hz-Fk
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:27:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <whitebox@nefkom.net>) id 1fnT9l-0004Ci-NZ
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:26:04 -0400
-Received: from mail-out.m-online.net ([212.18.0.9]:52834)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <whitebox@nefkom.net>) id 1fnT9l-0004BN-HK
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:26:01 -0400
-Received: from frontend01.mail.m-online.net (unknown [192.168.8.182])
-	by mail-out.m-online.net (Postfix) with ESMTP id 41m0FK0LQRz1qvgG;
-	Wed,  8 Aug 2018 20:25:57 +0200 (CEST)
-Received: from localhost (dynscan1.mnet-online.de [192.168.6.70])
-	by mail.m-online.net (Postfix) with ESMTP id 41m0FK01m8z1qrVj;
-	Wed,  8 Aug 2018 20:25:56 +0200 (CEST)
-X-Virus-Scanned: amavisd-new at mnet-online.de
-Received: from mail.mnet-online.de ([192.168.8.182])
-	by localhost (dynscan1.mail.m-online.net [192.168.6.70]) (amavisd-new,
-	port 10024)
-	with ESMTP id XLDEVhIe2o9O; Wed,  8 Aug 2018 20:25:56 +0200 (CEST)
-X-Auth-Info: JbS416csSOJyjF0laM3B64piirPNXst9ICVNSNKCOh2W3PI54hqcp3KnkH+Ov5WW
-Received: from igel.home (ppp-188-174-158-129.dynamic.mnet-online.de
-	[188.174.158.129])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mail.mnet-online.de (Postfix) with ESMTPSA;
-	Wed,  8 Aug 2018 20:25:56 +0200 (CEST)
-Received: by igel.home (Postfix, from userid 1000)
-	id 95C502C1161; Wed,  8 Aug 2018 20:25:55 +0200 (CEST)
-From: Andreas Schwab <schwab@linux-m68k.org>
+	(envelope-from <macro@linux-mips.org>) id 1fnTAq-0004as-CQ
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:27:11 -0400
+Received: from eddie.linux-mips.org ([148.251.95.138]:44560
+	helo=cvs.linux-mips.org) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <macro@linux-mips.org>) id 1fnTAq-0004Ys-1G
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:27:08 -0400
+Received: (from localhost user: 'macro', uid#1010) by eddie.linux-mips.org
+	with ESMTP id S23994735AbeHHS1EhXQ-7 (ORCPT
+	<rfc822;grub-devel@gnu.org>); Wed, 8 Aug 2018 20:27:04 +0200
+Date: Wed, 8 Aug 2018 19:27:04 +0100 (BST)
+Sender: "Maciej W. Rozycki" <macro@linux-mips.org>
+From: "Maciej W. Rozycki" <macro@linux-mips.org>
 To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: Cary Coutant <ccoutant@gmail.com>, Alan Modra <amodra@gmail.com>,
+cc: Cary Coutant <ccoutant@gmail.com>, Alan Modra <amodra@gmail.com>,
 	Binutils <binutils@sourceware.org>,
 	The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Recent removal of a.out and COFF support for sparc
+In-Reply-To: <f13572f7-ffbd-fd17-11d0-56663dcdd7de@physik.fu-berlin.de>
+Message-ID: <alpine.LFD.2.21.1808081919380.18023@eddie.linux-mips.org>
 References: <2d2f1c2a-1715-1348-c35a-ad562a3acbb2@physik.fu-berlin.de>
 	<27449274-9250-97a3-1ff9-8b9c818659d4@physik.fu-berlin.de>
 	<20180808015529.GP26457@bubble.grove.modra.org>
@@ -48,18 +35,12 @@ References: <2d2f1c2a-1715-1348-c35a-ad562a3acbb2@physik.fu-berlin.de>
 	<91ae25c5-4af2-575f-b167-7e46027de7df@physik.fu-berlin.de>
 	<CAJimCsG4ZhU0ftFGhPtAzpss7eE+D4YGFEH0rKOKEFMA5rckHQ@mail.gmail.com>
 	<f13572f7-ffbd-fd17-11d0-56663dcdd7de@physik.fu-berlin.de>
-X-Yow: YOW!!  Everybody out of the GENETIC POOL!
-Date: Wed, 08 Aug 2018 20:25:55 +0200
-In-Reply-To: <f13572f7-ffbd-fd17-11d0-56663dcdd7de@physik.fu-berlin.de> (John
-	Paul Adrian Glaubitz's message of "Wed,
-	8 Aug 2018 20:11:13 +0200")
-Message-ID: <87in4kg1fw.fsf@igel.home>
-User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/26.1 (gnu/linux)
+User-Agent: Alpine 2.21 (LFD 202 2017-01-01)
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=US-ASCII
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 212.18.0.9
+X-Received-From: 148.251.95.138
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,19 +52,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Aug 2018 18:26:05 -0000
+X-List-Received-Date: Wed, 08 Aug 2018 18:27:12 -0000
 
-On Aug 08 2018, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de> wrote:
+On Wed, 8 Aug 2018, John Paul Adrian Glaubitz wrote:
 
-> What about elfutils for these purposes? I have been told by gcc people
-> that elfutils was supposed to replace binutils in this regard.
+> > Gold supports only a small fraction of the platforms that BFD does,
+> 
+> Which of the platforms that are still relevant for commercial applications
+> are supported by BFD which are not supported by Gold?
+> 
+> As far as I know, Gold support x86*, POWER*, ARM*, s390* and MIPS* which
+> covers all of the targets that distributions like Fedora, openSUSE and
+> Debian consider as supported release architectures.
 
-BFD is also used by GAS and GPROF.
+ We have dozens of bare metal targets which only have support in BFD.  
+Some of these architectures happen to have Linux support too, for embedded 
+applications.  All the world is not Linux.  And all the world are not 
+distributions either.  Freescale S12Z is the most recent addition I 
+believe, and has no gold support AFAICT.
 
-Andreas.
-
--- 
-Andreas Schwab, schwab@linux-m68k.org
-GPG Key fingerprint = 7578 EB47 D4E5 4D69 2510  2552 DF73 E780 A9DA AEC1
-"And now for something completely different."
+  Maciej
 
