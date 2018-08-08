@@ -1,55 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fnSva-0006Q6-VZ
-	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 14:11:23 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35764)
+	id 1fnSys-00070H-Cu
+	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 14:14:46 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:36406)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fnSvY-0006Pw-LQ
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:11:21 -0400
+	(envelope-from <macro@linux-mips.org>) id 1fnSyq-0006zr-CN
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:14:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1fnSvV-0003s5-CW
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:11:20 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:42896)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1fnSvV-0003q1-3o
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:11:17 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:DHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1fnSvT-000OhO-2v>; Wed, 08 Aug 2018 20:11:15 +0200
-Received: from z92e7.pia.fu-berlin.de ([87.77.146.231] helo=[10.146.231.3])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:DHE-RSA-AES128-SHA:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1fnSvS-003HrY-Pd>; Wed, 08 Aug 2018 20:11:15 +0200
+	(envelope-from <macro@linux-mips.org>) id 1fnSyn-0007C7-5P
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:14:44 -0400
+Received: from eddie.linux-mips.org ([148.251.95.138]:43636
+	helo=cvs.linux-mips.org) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <macro@linux-mips.org>) id 1fnSym-0007BH-Qu
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 14:14:41 -0400
+Received: (from localhost user: 'macro', uid#1010) by eddie.linux-mips.org
+	with ESMTP id S23994734AbeHHSOhSi2Mm (ORCPT
+	<rfc822;grub-devel@gnu.org>); Wed, 8 Aug 2018 20:14:37 +0200
+Date: Wed, 8 Aug 2018 19:14:37 +0100 (BST)
+Sender: "Maciej W. Rozycki" <macro@linux-mips.org>
+From: "Maciej W. Rozycki" <macro@linux-mips.org>
+To: Alan Modra <amodra@gmail.com>
+cc: Nick Clifton <nickc@redhat.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	binutils@sourceware.org, The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: Recent removal of a.out and COFF support for sparc
-To: Cary Coutant <ccoutant@gmail.com>
-Cc: Alan Modra <amodra@gmail.com>, Binutils <binutils@sourceware.org>,
-	The development of GNU GRUB <grub-devel@gnu.org>
+In-Reply-To: <20180808133453.GB1544@bubble.grove.modra.org>
+Message-ID: <alpine.LFD.2.21.1808081629450.18023@eddie.linux-mips.org>
 References: <2d2f1c2a-1715-1348-c35a-ad562a3acbb2@physik.fu-berlin.de>
 	<27449274-9250-97a3-1ff9-8b9c818659d4@physik.fu-berlin.de>
 	<20180808015529.GP26457@bubble.grove.modra.org>
-	<a6b5b9d3-b30c-deff-7496-5ff21e34f549@physik.fu-berlin.de>
-	<20180808131659.GA1544@bubble.grove.modra.org>
-	<643f686e-d568-978d-07ab-31a62336966f@physik.fu-berlin.de>
-	<CAJimCsF6t4Py4wdAt0FevvO=E8RAEmfpKh0zFGLE5z12yxd7qA@mail.gmail.com>
-	<91ae25c5-4af2-575f-b167-7e46027de7df@physik.fu-berlin.de>
-	<CAJimCsG4ZhU0ftFGhPtAzpss7eE+D4YGFEH0rKOKEFMA5rckHQ@mail.gmail.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Message-ID: <f13572f7-ffbd-fd17-11d0-56663dcdd7de@physik.fu-berlin.de>
-Date: Wed, 8 Aug 2018 20:11:13 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.9.1
+	<alpine.LFD.2.21.1808081143490.18023@eddie.linux-mips.org>
+	<20180808133453.GB1544@bubble.grove.modra.org>
+User-Agent: Alpine 2.21 (LFD 202 2017-01-01)
 MIME-Version: 1.0
-In-Reply-To: <CAJimCsG4ZhU0ftFGhPtAzpss7eE+D4YGFEH0rKOKEFMA5rckHQ@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 87.77.146.231
+Content-Type: text/plain; charset=US-ASCII
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 130.133.4.66
+X-Received-From: 148.251.95.138
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -61,35 +47,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Aug 2018 18:11:21 -0000
+X-List-Received-Date: Wed, 08 Aug 2018 18:14:45 -0000
 
-On 08/08/2018 07:08 PM, Cary Coutant wrote:
->>> Why isn't *what* done on gold? Gold is ELF-only and doesn't use BFD.
->>
->> Development of new features. I know that Gold is ELF-only that's why
->> I was wondering why BFD isn't just kept in maintenance mode.
+On Wed, 8 Aug 2018, Alan Modra wrote:
+
+> >  I don't like things being put that way and I find it against the spirit 
+> > of free software and its mission to deliver superior solutions that do not 
+> > put unnecessary limits upon users.  If people have a need for a feature, 
+> > then I think it is the wrong thing to refuse it from the position of 
+> > authority given that code for that exists.
 > 
-> Gold supports only a small fraction of the platforms that BFD does,
+> I'm grumpy, but the advice about using older binutils for unmaintained
+> ports is good.  I'm also not against reinstating sparc-aout if
+> someone maintains it, but doubt there is anyone wanting to do the
+> work.
 
-Which of the platforms that are still relevant for commercial applications
-are supported by BFD which are not supported by Gold?
+ Maybe there isn't, maybe there is, but I think we need to be explicit on 
+what the conditions are, because people may not be aware of them.  Then it 
+is up to whoever wants the feature to determine if they can do something 
+to keep it in master or whether the only feasible solution is sticking to 
+an older version.
 
-As far as I know, Gold support x86*, POWER*, ARM*, s390* and MIPS* which
-covers all of the targets that distributions like Fedora, openSUSE and
-Debian consider as supported release architectures.
+> "git log bfd/aoutx.h" if you want an illustration of points I make in
+> my other reply on this thread.
 
-> and many of those platforms don't use ELF. In addition, almost all of
-> the other binutils tools use BFD. BFD is far from being relegated to
-> maintenance mode.
+ Exactly why I pointed out the need to have an offer to maintain the code 
+as a condition.
 
-What about elfutils for these purposes? I have been told by gcc people
-that elfutils was supposed to replace binutils in this regard.
-
-Adrian
-
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+  Maciej
 
