@@ -1,46 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fnWYn-0008CA-4G
-	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 18:04:05 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56861)
+	id 1fnYQl-00027R-Cm
+	for mharc-grub-devel@gnu.org; Wed, 08 Aug 2018 20:03:55 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54210)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pinskia@gmail.com>) id 1fnW4n-0007GS-Qw
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:33:08 -0400
+	(envelope-from <paulkoning@comcast.net>) id 1fnYQj-00027L-4r
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 20:03:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pinskia@gmail.com>) id 1fnW4m-0006bg-O9
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:33:05 -0400
-Received: from mail-oi0-x243.google.com ([2607:f8b0:4003:c06::243]:36915)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <pinskia@gmail.com>) id 1fnW4m-0006b6-Hg
-	for grub-devel@gnu.org; Wed, 08 Aug 2018 17:33:04 -0400
-Received: by mail-oi0-x243.google.com with SMTP id j205-v6so6351028oib.4
-	for <grub-devel@gnu.org>; Wed, 08 Aug 2018 14:33:04 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=LNYtNc2F/64YKkBoxtVceIJ/vcsnMx3hC1F0JVaVZig=;
-	b=m9WCS4mD7xS/Y0ajKK80v5CK9wYIDQMYU5mTAImic/dW1ZLi/yjgbqdgbJJ/LWlpsW
-	GR0Jcb9HjbZycdBHZgLotWbvdRzIePCM5EHtAjFSChNL8k5pfW7hivG9VOGiEF4iL2eb
-	C9gu750IlYSRCWeLYxcKH1yCjQ/Mxw/gRq6pNIqV2jtEM/BFLmC8TQj2Sj2guCW7I/kJ
-	/MNCzwQyl5YF9elhBtKyk9XD0r++YXAnxLl1LNl8qlAyRP0Tx+Nz6HZ6KednmaxR0Gup
-	0A8GBh9FCL4QpTPmePC1aXNzbYb81sXovg4941WhcEb2AD9MvxYe63D1qKT4/dB7XyPQ
-	NbDg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=LNYtNc2F/64YKkBoxtVceIJ/vcsnMx3hC1F0JVaVZig=;
-	b=Lpf6Q98DIsA8FZqP9v0ZAzXhs10NReeCZt+LQY8L4UnwRDCUCXxU8T4pYGM5HHp8Ci
-	OWLc27eh4+g7r85D6zY93iGliMgnyELvqwSN4nO8PyXN0oQY6iFjLQ5gEXnnFeyc0uMF
-	75YvYhK8cCh4d1bDIS7u/PXkAZ5aHPAXf70zcxzmk4ESm2tYePO8VKOgWNGB2AcBsvmX
-	3wW77EAff4Jk7GAdxoxFIw9yP0JL+XHfNtk7pOPNuHP3Y0uCyXxU3vgm21TTcIeFaWyr
-	MaiEsbZ2cwSzYDMcQwsso+lP53wc+v70M1oen0qF16j2Yl7IC4GwURWD1ykVbtBgmlhK
-	moiQ==
-X-Gm-Message-State: AOUpUlEKa5XcfCc4wpQQjwxlwkiQRhSbzea06J5qDdDVOwOs28utW4/T
-	t1+LMx3+BpS9xaWOT6/YnBxOzafnY8VutYSh9fo=
-X-Google-Smtp-Source: AA+uWPxJlt7juQ8EMLpyR06BtAWUzrrDQYd9qwwHxOAjnsdEItEsJYo0JqvdT8O7/qE0VLPIqEWS2Fql8sIpzrReMU0=
-X-Received: by 2002:aca:aacb:: with SMTP id
-	t194-v6mr4933266oie.168.1533763983368; 
-	Wed, 08 Aug 2018 14:33:03 -0700 (PDT)
-MIME-Version: 1.0
+	(envelope-from <paulkoning@comcast.net>) id 1fnYQf-0002Pj-VE
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 20:03:53 -0400
+Received: from resqmta-po-03v.sys.comcast.net
+	([2001:558:fe16:19:96:114:154:162]:53070)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <paulkoning@comcast.net>)
+	id 1fnYQf-0002P9-O4
+	for grub-devel@gnu.org; Wed, 08 Aug 2018 20:03:49 -0400
+Received: from resomta-po-18v.sys.comcast.net ([96.114.154.242])
+	by resqmta-po-03v.sys.comcast.net with ESMTP
+	id nX25fFuNBBuoenYQefQ4KE; Thu, 09 Aug 2018 00:03:48 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=comcast.net;
+	s=q20161114; t=1533773028;
+	bh=8RCqmMMLdlR6zmdb/SIxycHyhvSKi6rerqxeGhL60sU=;
+	h=Received:Received:Content-Type:Mime-Version:Subject:From:Date:
+	Message-Id:To;
+	b=J+o+oYMrL1vF+RjAg99FabqsNsilIOvSuy/uwmt495VKKdUMWJGSpzQ6dTKql9VZ2
+	emuPe2ZWTEtAVz7T75xX52Wd/WQL64zQKhDmRFbIGOJEy1DwEpYECQOjrojQqqMSDD
+	07G9l5CILFJUTF8OdEjmdLx3fYjS8Fp8YwrRZUHjbdwI+wHlOr2zuSrf687yaOUvP9
+	qiT/Z+O+v5I09JeoDE9XiSCABvHSV0Fe6899/45LMiyYO0OsAr8croHEv4mpPhEEf/
+	XZn7MYMPM+0+iWzYlJf9WnL7Wr4FK7tBGMrzhyyS1W5gmE3LQ1WxUxOX0/vr/L3fvj
+	u2R15mkvnCOcQ==
+Received: from [192.168.10.125] ([73.60.223.101])
+	by resomta-po-18v.sys.comcast.net with ESMTPA
+	id nYQcfWHS2ohbhnYQdfXYS2; Thu, 09 Aug 2018 00:03:48 +0000
+Content-Type: text/plain;
+	charset=us-ascii
+Mime-Version: 1.0 (Mac OS X Mail 11.5 \(3445.9.1\))
+Subject: Re: Recent removal of a.out and COFF support for sparc
+From: Paul Koning <paulkoning@comcast.net>
+In-Reply-To: <e24daec4-29df-6e60-1b9b-5c79abe219d8@physik.fu-berlin.de>
+Date: Wed, 8 Aug 2018 20:03:45 -0400
+Cc: "Maciej W. Rozycki" <macro@linux-mips.org>,
+	Cary Coutant <ccoutant@gmail.com>, Alan Modra <amodra@gmail.com>,
+	Binutils <binutils@sourceware.org>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <09A47618-4C8E-4E02-877C-8421DA65695B@comcast.net>
 References: <2d2f1c2a-1715-1348-c35a-ad562a3acbb2@physik.fu-berlin.de>
 	<27449274-9250-97a3-1ff9-8b9c818659d4@physik.fu-berlin.de>
 	<20180808015529.GP26457@bubble.grove.modra.org>
@@ -53,21 +56,16 @@ References: <2d2f1c2a-1715-1348-c35a-ad562a3acbb2@physik.fu-berlin.de>
 	<f13572f7-ffbd-fd17-11d0-56663dcdd7de@physik.fu-berlin.de>
 	<alpine.LFD.2.21.1808081919380.18023@eddie.linux-mips.org>
 	<e52e64e1-c770-e7bd-3877-2c409bec92d9@physik.fu-berlin.de>
-In-Reply-To: <e52e64e1-c770-e7bd-3877-2c409bec92d9@physik.fu-berlin.de>
-From: Andrew Pinski <pinskia@gmail.com>
-Date: Wed, 8 Aug 2018 14:32:51 -0700
-Message-ID: <CA+=Sn1=p0BXpyxqKsmG_dTsSo2fvZD5Yi+u9Dh_G_D4zBbMQ0Q@mail.gmail.com>
-Subject: Re: Recent removal of a.out and COFF support for sparc
+	<6F5DD3AB-F40F-4353-B7DB-1C8C2B30EF87@comcast.net>
+	<e24daec4-29df-6e60-1b9b-5c79abe219d8@physik.fu-berlin.de>
 To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: "Maciej W. Rozycki" <macro@linux-mips.org>,
-	Cary Coutant <ccoutant@gmail.com>, 
-	Alan Modra <amodra@gmail.com>, binutils <binutils@sourceware.org>,
-	grub-devel@gnu.org
-Content-Type: text/plain; charset="UTF-8"
+X-Mailer: Apple Mail (2.3445.9.1)
+X-CMAE-Envelope: MS4wfGivollREtkMR0XQne5DLwbAuYRRQO/LINfLA4d46dtwx7eoJ1ytD7X0o9I8y0f8BHbGGe46RPkrFrU2VEwFGNpd+zLdiJBSVls3SljT8GuedTL2F8jI
+	NKBw4/E7Wfbg7PQ3RunVIWNrgpg6X43/eBoTpTnthwJZmBCx3+qQvYsABCfrBQw3CKtxb2UOnlgh1yi9XGRJ8e7NnQm7vindeOM5UYFeKEPbzn7awj6MQdNG
+	UE24uCl0C5tDn3nc0pgObA6H3rvK38028FovvC2ssqKyBDsCatz3b3hN1Ef5wgfG3CS88gHuutTvg4YNcg1g1opHG9Jd1WGzaY7REUFE5Zc=
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4003:c06::243
-X-Mailman-Approved-At: Wed, 08 Aug 2018 18:04:04 -0400
+X-Received-From: 2001:558:fe16:19:96:114:154:162
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -79,66 +77,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 Aug 2018 21:33:08 -0000
+X-List-Received-Date: Thu, 09 Aug 2018 00:03:54 -0000
 
-On Wed, Aug 8, 2018 at 2:23 PM John Paul Adrian Glaubitz
+
+
+> On Aug 8, 2018, at 5:35 PM, John Paul Adrian Glaubitz =
 <glaubitz@physik.fu-berlin.de> wrote:
->
-> On 08/08/2018 08:27 PM, Maciej W. Rozycki wrote:
-> > On Wed, 8 Aug 2018, John Paul Adrian Glaubitz wrote:
-> >
-> >>> Gold supports only a small fraction of the platforms that BFD does,
-> >>
-> >> Which of the platforms that are still relevant for commercial applications
-> >> are supported by BFD which are not supported by Gold?
-> >>
-> >> As far as I know, Gold support x86*, POWER*, ARM*, s390* and MIPS* which
-> >> covers all of the targets that distributions like Fedora, openSUSE and
-> >> Debian consider as supported release architectures.
-> >
-> >  We have dozens of bare metal targets which only have support in BFD.
->
-> Which is my whole point. If you remove all these targets from BFD, what
-> would be the point of still using it over Gold or LLVM's LLD?
->
-> It's the same argument I see with gcc. One of it's huge selling points
-> is the plethora of targets it supports. If you go ahead now and cut
-> out all targets except for the current mainstream targets, you are
-> removing one huge advantage that gcc has over LLVM.
+>=20
+> On 08/08/2018 11:27 PM, Paul Koning wrote:
+> ...
+>> Nor are there plans to trim the target set of gcc down to "current =
+mainstream targets", whatever that might mean.
+>=20
+> Well, yes, I just linked one of those gcc targets - the e500 target - =
+earlier
+> today. The m68k target in gcc is also constantly under threat because =
+of the
+> planned cc0 removal. Both the e500 and the m68k targets in gcc are =
+actively
+> used. The m68k target is still very popular despite its age.
 
-If people would step up, it would not be such an issue.
-Take a look at https://gcc.gnu.org/bugzilla/show_bug.cgi?id=86772 .
-All of the unconfirmed bug reports linked against this meta-bug about
-a possible security in generated code.
-Yes most of the targets that are left are in-order and won't have this
-issue but it just shows which targets are not being maintained.
-This bug report shows what targets are have actual maintainace.  And
-people can't complain about their favorite target getting removed if
-it has an obvious possible security hole happening.
-Also you can see there are some "non-mainstream" targets which have
-been fixed including m68k and xstormy16.
+As others have said, you need a maintainer for a target.  I don't know =
+what the story is for the two platforms you mentioned.  Maintaining an =
+older not so technically demanding platform is not all that hard.  I =
+took on the pdp11 target some years ago because I wanted to make sure it =
+stayed alive, and it still is.  For that matter, I recently did the CC0 =
+conversion for it.  It's not that big a job, and probably easier for the =
+m68k.
 
-Thanks,
-Andrew
+	paul
 
 
->
-> > Some of these architectures happen to have Linux support too, for embedded
-> > applications.  All the world is not Linux.  And all the world are not
-> > distributions either.  Freescale S12Z is the most recent addition I
-> > believe, and has no gold support AFAICT.
->
-> Yep. And that's why I think it's better to keep BFD useful for various
-> targets and not bother about potential vulnerabilities which don't really
-> pose a threat in the real world, e.g. the threat that someone is sending
-> a user a manipulated object file and asking them to open it with "readelf"
-> or "objcopy" running as root.
->
-> Adrian
->
-> --
->  .''`.  John Paul Adrian Glaubitz
-> : :' :  Debian Developer - glaubitz@debian.org
-> `. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
->   `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
