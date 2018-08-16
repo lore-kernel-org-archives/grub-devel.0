@@ -1,42 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fq15s-0000SD-Ht
-	for mharc-grub-devel@gnu.org; Wed, 15 Aug 2018 15:04:32 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60859)
+	id 1fq8X8-0008WT-Fr
+	for mharc-grub-devel@gnu.org; Wed, 15 Aug 2018 23:01:10 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51629)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fieldsjd@critical.com>) id 1fpzqg-000881-6Z
-	for grub-devel@gnu.org; Wed, 15 Aug 2018 13:44:46 -0400
+	(envelope-from <caoj.fnst@cn.fujitsu.com>) id 1fq8X6-0008UP-LF
+	for grub-devel@gnu.org; Wed, 15 Aug 2018 23:01:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <fieldsjd@critical.com>) id 1fpzqb-0003SL-8C
-	for grub-devel@gnu.org; Wed, 15 Aug 2018 13:44:46 -0400
-Received: from mail.critical.com ([209.217.211.166]:37357)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <fieldsjd@critical.com>) id 1fpzqb-0003R6-1V
-	for grub-devel@gnu.org; Wed, 15 Aug 2018 13:44:41 -0400
-Received: by mail.critical.com (Postfix, from userid 99)
-	id EAC6F3801D; Wed, 15 Aug 2018 13:07:35 -0400 (EDT)
-Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com
-	[209.85.167.46])
-	by mail.critical.com (Postfix) with ESMTP id 21B064A6E
-	for <grub-devel@gnu.org>; Wed, 15 Aug 2018 13:07:33 -0400 (EDT)
-Received: by mail-lf1-f46.google.com with SMTP id f135-v6so1374201lfg.10
-	for <grub-devel@gnu.org>; Wed, 15 Aug 2018 10:14:28 -0700 (PDT)
-X-Gm-Message-State: AOUpUlEK3hedtEjaUuuQ+nFBMa+K66KlrSUK/hodz7ST5T85qAf5To8q
-	Y4olrpH16517oSpcA0/xSonGE0e4WQ676HEis90=
-X-Google-Smtp-Source: AA+uWPy54Vtbrgb9MNTf2NzK/RdRnhJkTNPU/VVbClb885rhKiNooCS5b6ZJD35qYV/CDeUL+xrP9BOZAstw8S3vfOQ=
-X-Received: by 2002:a19:7b08:: with SMTP id
-	w8-v6mr16844865lfc.22.1534353267846; 
-	Wed, 15 Aug 2018 10:14:27 -0700 (PDT)
+	(envelope-from <caoj.fnst@cn.fujitsu.com>) id 1fq8Wx-0002gt-74
+	for grub-devel@gnu.org; Wed, 15 Aug 2018 23:01:06 -0400
+Received: from mail.cn.fujitsu.com ([183.91.158.132]:34831
+	helo=heian.cn.fujitsu.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <caoj.fnst@cn.fujitsu.com>) id 1fq8Ww-0002e4-Q3
+	for grub-devel@gnu.org; Wed, 15 Aug 2018 23:00:59 -0400
+X-IronPort-AV: E=Sophos;i="5.43,368,1503331200"; d="scan'208";a="43519450"
+Received: from unknown (HELO cn.fujitsu.com) ([10.167.33.5])
+	by heian.cn.fujitsu.com with ESMTP; 16 Aug 2018 11:00:43 +0800
+Received: from G08CNEXCHPEKD01.g08.fujitsu.local (unknown [10.167.33.80])
+	by cn.fujitsu.com (Postfix) with ESMTP id 96F2D4B6AE12;
+	Thu, 16 Aug 2018 11:00:41 +0800 (CST)
+Received: from [10.167.226.60] (10.167.226.60) by
+	G08CNEXCHPEKD01.g08.fujitsu.local (10.167.33.89) with Microsoft SMTP
+	Server (TLS) id 14.3.399.0; Thu, 16 Aug 2018 11:00:45 +0800
+Subject: Re: questions about relocator16.S
+To: The development of GNU GRUB <grub-devel@gnu.org>, Vladimir 'phcoder'
+	Serbinenko <phcoder@gmail.com>
+References: <72c25ae5-3294-8bb0-4716-9044ff4b46f8@cn.fujitsu.com>
+	<CAEaD8JOUy_X3D4TnBrBfuNDniO_6uQ1fiZ98cRpLmi3ChSFH5Q@mail.gmail.com>
+From: Cao jin <caoj.fnst@cn.fujitsu.com>
+Message-ID: <fd027c98-ee4d-f80b-cdad-d0e0f4ed87b5@cn.fujitsu.com>
+Date: Thu, 16 Aug 2018 10:59:42 +0800
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.7.0
 MIME-Version: 1.0
-From: Jeremy Fields <fieldsjd@critical.com>
-Date: Wed, 15 Aug 2018 13:13:50 -0400
-X-Gmail-Original-Message-ID: <CAMtGqN93J+Psc0=e7rD471VgTbaVUoT9gsx-uhJ-6oZz9JW8uA@mail.gmail.com>
-Message-ID: <CAMtGqN93J+Psc0=e7rD471VgTbaVUoT9gsx-uhJ-6oZz9JW8uA@mail.gmail.com>
-Subject: Requirements to start Grub properly
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary="0000000000007d769b05737c75d7"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x
-X-Received-From: 209.217.211.166
-X-Mailman-Approved-At: Wed, 15 Aug 2018 15:04:31 -0400
+In-Reply-To: <CAEaD8JOUy_X3D4TnBrBfuNDniO_6uQ1fiZ98cRpLmi3ChSFH5Q@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-Originating-IP: [10.167.226.60]
+X-yoursite-MailScanner-ID: 96F2D4B6AE12.A824B
+X-yoursite-MailScanner: Found to be clean
+X-yoursite-MailScanner-From: caoj.fnst@cn.fujitsu.com
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 183.91.158.132
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,75 +54,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Aug 2018 17:44:47 -0000
+X-List-Received-Date: Thu, 16 Aug 2018 03:01:09 -0000
 
---0000000000007d769b05737c75d7
-Content-Type: text/plain; charset="UTF-8"
+Sorry I don't see reply in time because I am not on the TO or CC list.
 
-Hello Grub developers;
+On 08/14/2018 04:36 PM, Vladimir 'phcoder' Serbinenko wrote:
+> 
+> 
+> вт, 14 авг. 2018 г., 9:11 Cao jin <caoj.fnst@cn.fujitsu.com
+> <mailto:caoj.fnst@cn.fujitsu.com>>:
+> 
+>     Hi,
+> 
+>       I am learning these code, and now have 2 questions:
+> 
+>     1. at the bottom of relocator_common.S, there is:
+> 
+>     LOCAL(jump_vector):
+>             /* Jump location. Is filled by the code */
+>             .long   0
+>             .long   CODE_SEGMENT
+> 
+>     Since it is offset & segment selector value, why is not ".word
+>     CODE_SEGMENT", is there any subtle difference?
+> 
+> i386 is little endian, so effectively it just reserves 2 bytes more and
+> fills them with zeros.
+> 
 
-I'm working on a project similar to Intel's trusted boot (tboot) project
-(1) that uses Intel's TXT features to call the special GETSEC[SENTER]
-instruction. If I try to start Grub at any point after executing that
-instruction, Grub loads in its minimal mode, cannot find any partitions,
-and has almost no commands available. Grub works fine when utilizing AMD's
-equivalent secure kernel initialize (SKINIT) function.
+Yes, I think so.
 
-I doubt this is any fault of Grub, but to diagnose, I'm struggling to find
-what it is that Grub is looking for, that it can't find. When booting the
-Linux kernel, the linux kernel boot protocol must be followed. Is there
-something similar for Grub? Another way to phrase it would be: what does
-Grub require to properly run? (this is in a standard x86 consumer
-laptop/desktop environment)
+> 
+>     2. in relocator16.S, after "RELOAD_GDT", the other segment registers are
+>     updated two times with DATA_SEGMENT & PSEUDO_REAL_DSEG, they are pretty
+>     close, there is no memory read/write between them, so why we need the
+>     updates with DATA_SEGMENT?
+> 
+> It's derived from older code that may have had accesses there. But it
+> was tested on many CPUs and changing it risks triggering obscure bug in
+> an obscure CPU
+> 
 
-My only thought thus far was to check that the MBR was not erased from
-memory (512 bytes @ phys addr: 0x7c00), since that contains the partition
-map that Grub seemingly isn't finding/loading, but this is not the case.
+I see.
 
-Any guidance or thoughts would be appreciated!
-
-(1) https://sourceforge.net/p/tboot/wiki/Home/
+Thanks very much for your explanation, Vladimir:)
 
 -- 
 Sincerely,
-Jeremy
-______________________________
-Software Engineer
-Critical Technologies Inc.
+Cao jin
 
---0000000000007d769b05737c75d7
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr">Hello Grub developers;<div><br></div><div>I&#39;m working =
-on a project similar to Intel&#39;s trusted boot (tboot) project (1) that u=
-ses Intel&#39;s TXT features to call the special GETSEC[SENTER] instruction=
-. If I try to start Grub at any point after executing that instruction, Gru=
-b loads in its minimal mode, cannot find any partitions, and has almost no =
-commands available. Grub works fine when utilizing AMD&#39;s equivalent sec=
-ure kernel initialize (SKINIT) function.=C2=A0</div><div><br></div><div>I d=
-oubt this is any fault of Grub, but to diagnose, I&#39;m struggling to find=
- what it is that Grub is looking for, that it can&#39;t find. When booting =
-the Linux kernel, the linux kernel boot protocol must be followed. Is there=
- something similar for Grub? Another way to phrase it would be: what does G=
-rub require to properly run? (this is in a standard x86 consumer laptop/des=
-ktop environment)</div><div><br></div><div>My only thought thus far was to =
-check that the MBR was not erased from memory (512 bytes @ phys addr: 0x7c0=
-0), since that contains the partition map that Grub seemingly isn&#39;t fin=
-ding/loading, but this is not the case.</div><div><br></div><div>Any guidan=
-ce or thoughts would be appreciated!</div><div><br></div><div>(1) <a href=
-=3D"https://sourceforge.net/p/tboot/wiki/Home/">https://sourceforge.net/p/t=
-boot/wiki/Home/</a><br clear=3D"all"><div><br></div>-- <br><div dir=3D"ltr"=
- class=3D"gmail_signature" data-smartmail=3D"gmail_signature"><div class=3D=
-"gmail_signature" data-smartmail=3D"gmail_signature"><div dir=3D"ltr"><div>=
-<div dir=3D"ltr"><div><div dir=3D"ltr"><div style=3D"font-size:12.8px"><spa=
-n style=3D"font-size:12.8px">Sincerely,</span><br></div><span style=3D"font=
--size:12.8px">Jeremy=C2=A0</span><br style=3D"font-size:12.8px"><span style=
-=3D"font-size:12.8px">______________________________</span><br style=3D"fon=
-t-size:12.8px"><span style=3D"font-size:12.8px">Software Engineer</span><br=
- style=3D"font-size:12.8px"><span style=3D"font-size:12.8px">Critical Techn=
-ologies Inc.</span><br></div></div></div></div></div></div></div><p></p></d=
-iv></div>
-
---0000000000007d769b05737c75d7--
 
