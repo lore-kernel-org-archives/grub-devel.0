@@ -1,50 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fr5pH-0000gC-AW
-	for mharc-grub-devel@gnu.org; Sat, 18 Aug 2018 14:19:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46847)
+	id 1fs62u-0003Nj-51
+	for mharc-grub-devel@gnu.org; Tue, 21 Aug 2018 08:46:04 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43628)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jame88fane@gmx.de>) id 1fr5pF-0000dc-EW
-	for grub-devel@gnu.org; Sat, 18 Aug 2018 14:19:50 -0400
+	(envelope-from <SherryZhang@zhaoxin.com>) id 1fs1Xl-0004Wz-W5
+	for grub-devel@gnu.org; Tue, 21 Aug 2018 03:57:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jame88fane@gmx.de>) id 1fr5pC-0008FW-Bk
-	for grub-devel@gnu.org; Sat, 18 Aug 2018 14:19:49 -0400
-Received: from mout.gmx.net ([212.227.17.20]:44703)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jame88fane@gmx.de>) id 1fr5pC-0008Eg-2Q
-	for grub-devel@gnu.org; Sat, 18 Aug 2018 14:19:46 -0400
-Received: from BlackEye ([79.209.229.149]) by mail.gmx.com (mrgmx101
-	[212.227.17.168]) with ESMTPSA (Nemesis) id 0M7kwW-1g4NWK02z2-00vLVO
-	for <grub-devel@gnu.org>; Sat, 18 Aug 2018 20:19:44 +0200
-From: <jame88fane@gmx.de>
-To: <grub-devel@gnu.org>
-Subject: Grub2 EFI: add check for hybrid application
-Date: Sat, 18 Aug 2018 20:19:45 +0200
-Message-ID: <012901d43720$0aa25940$1fe70bc0$@gmx.de>
-MIME-Version: 1.0
+	(envelope-from <SherryZhang@zhaoxin.com>) id 1fs1Xi-0002gF-PR
+	for grub-devel@gnu.org; Tue, 21 Aug 2018 03:57:37 -0400
+Received: from [203.148.12.81] (port=31733 helo=ZXSHCAS1.zhaoxin.com)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <SherryZhang@zhaoxin.com>)
+	id 1fs1Xi-0002ai-8U
+	for grub-devel@gnu.org; Tue, 21 Aug 2018 03:57:34 -0400
+Received: from zxbjmbx3.zhaoxin.com (10.29.252.165) by ZXSHCAS1.zhaoxin.com
+	(10.28.252.161) with Microsoft SMTP Server (version=TLS1_2,
+	cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.1261.35;
+	Tue, 21 Aug 2018 15:42:18 +0800
+Received: from zxbjmbx1.zhaoxin.com (10.29.252.163) by zxbjmbx3.zhaoxin.com
+	(10.29.252.165) with Microsoft SMTP Server (version=TLS1_2,
+	cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.1261.35;
+	Tue, 21 Aug 2018 15:42:17 +0800
+Received: from zxbjmbx1.zhaoxin.com ([fe80::b41a:737:a784:b70d]) by
+	zxbjmbx1.zhaoxin.com ([fe80::b41a:737:a784:b70d%16]) with mapi id
+	15.01.1261.035; Tue, 21 Aug 2018 15:42:17 +0800
+From: "Sherry Zhang(BJ-RD)" <SherryZhang@zhaoxin.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: the rootcause of the grub2 that can support USB keyboard 
+Thread-Topic: the rootcause of the grub2 that can support USB keyboard 
+Thread-Index: AdQ5HxL9uB9414r+TJqm0zQXATPdog==
+Date: Tue, 21 Aug 2018 07:42:17 +0000
+Message-ID: <b17ae19589a24f95803c9ede2a54f924@zhaoxin.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.29.8.35]
 Content-Type: multipart/alternative;
-	boundary="----=_NextPart_000_012A_01D43730.CE2B7760"
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: AdQ3IATY3PvGqgnGQc2GV4bx47ER1w==
-Content-Language: de
-X-Provags-ID: V03:K1:nUVGpZLMuy9U1e0hOPnv0t0kpM2zg0WaQ/3gbxOAya6qGR9QT5m
-	K9UW/ThD7qhX6PqJ3ibkyfWVa/FWoS1FDDNx0UtN+dTFiCaR8RDKF6cgbqJgduF3bcws8y3
-	/vfNsboLpnKGhatPEW85wWZn+JY52mb+hLBjOUI5nupm+4W7bapU7e51LpwNd7koFDcSCQa
-	mCD65/BGz5gwK0PWIfx0g==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:E5kEzONRBew=:BBI6mrQlTAofh4ndiQ04Aj
-	3x7NyWK5FA8mPPHdKx/HGD4yiDsICHCmncId29oxNY2AMqGgcuBt5nRYH/+AfU8eGTvStYi9W
-	c2klyEaKhx4y3C9oK64tpgToTy9DlIqbYVampjgY0XbGj2Q5IrmYl6A2wzs7ok4z7ICbNwZwJ
-	IVVFeMYhwAGhCutcu1lTC6Xdxe+kFFP7Yf1cS5tkI6PVFjoIL1CIY+mOYDK7wbxs3IiN3sGVl
-	M/cpl/r5+2bVZIW3zZRCxOGawF1Ty6gGm7ZqN0mReEwam0O3+9vGcTBcwiFpQjN2HRY0GL+ql
-	lifeeavZJxZHxOj+txa5vppZ8rColmeeVSjfTiYASDvvmwJnMVV29uWCWQIyFUy19ABro4ds1
-	xWERSZbm65kDT23cTAAd5ya8Oga+2RIUvczUrWP8npL3UlJbUGLPoH5exiLishZlQK+4Z5Vhv
-	2gR79arwZx8Aos6p91H3jDHNIH+vWMDs5clOGK6V0kKL+sOPIkB6chRm3cAg9Ej2S1vo+9k7w
-	BrYDDjJPaLd2V+RvOaPIgs9731kdOXUgzhaRHbrH8jaOwZTDwN6aLhrSDj5M52vh6kRDUJ3kQ
-	eO7/5QqhWnHv8ANV4d6ZP0muHOS6BcHbN71uPHa3H4l2Qqa+R5KxBYZWbFRg0C12hCUscArIw
-	oLgFsTDyGhmsiKoPIfF2F8IEEuM0wQAPS1yZKhXUU5cIPLMRkjwL6gQb5naoHrqFOmwg8jmXU
-	0Ffjih9VMt+5ckJ0tzsjWLXAjhMTZyEVXXcKVVDMPGvBv6/ML1Glzk6RDn088aHldTB63vikn
-	gydFw/z
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 212.227.17.20
+	boundary="_000_b17ae19589a24f95803c9ede2a54f924zhaoxincom_"
+MIME-Version: 1.0
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 203.148.12.81
+X-Mailman-Approved-At: Tue, 21 Aug 2018 08:46:02 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,54 +53,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Aug 2018 18:19:50 -0000
+X-List-Received-Date: Tue, 21 Aug 2018 07:57:39 -0000
 
-This is a multipart message in MIME format.
-
-------=_NextPart_000_012A_01D43730.CE2B7760
-Content-Type: text/plain;
-	charset="us-ascii"
-Content-Transfer-Encoding: 7bit
-
-Hello,
-
-can you add the possibility to check if a hybrid application should be
-loaded in EFI or kernel mode or if a setting possibility can be set? I
-wanted to use linuxefi and intridefi, but grub told me it was a "kernel too
-old" although it should be started in EFI mode.
-
- 
-
-I use linuxefi and intridefi to load certain extra parameters into the RAM.
-
-
-------=_NextPart_000_012A_01D43730.CE2B7760
-Content-Type: text/html;
-	charset="us-ascii"
+--_000_b17ae19589a24f95803c9ede2a54f924zhaoxincom_
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
-xmlns:o=3D"urn:schemas-microsoft-com:office:office" =
-xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" =
-xmlns=3D"http://www.w3.org/TR/REC-html40"><head><META =
-HTTP-EQUIV=3D"Content-Type" CONTENT=3D"text/html; =
-charset=3Dus-ascii"><meta name=3DGenerator content=3D"Microsoft Word 15 =
-(filtered medium)"><style><!--
+Hi all,
+
+Rencently, I have learned the GRUB2. And I have a question about it.
+
+The first  experiment:
+
+Platform: i386-pc
+Sata : MBR format
+
+I have read the grub-2.02 source code and I find the core.img including the=
+ modules : ext2 part_msdos biosdisk
+I delete the grub.cfg in the "/boot/grub/grub/cfg",so the system will enter=
+ the command-line of the grub.
+So the grub only has modules as followings:
+Name           Ref    count              Dependencies
+Minicmd          1
+Normal           1                       buf io,gettext,terminal,crypto,ext=
+cmd,boot
+Gzio             0
+Bufio             1
+Gettext           1
+Terminal                 2
+Crypto            2
+Extcmd           2
+Boot             2
+Biosdisk                  1
+Part_msdos               1
+Ext2              1                        fshelp
+Fshelp            2
+
+But I have found the USB keyboard module-usb_keyboard.mod that I don't load=
+ ,
+So why the usb keyboard can be used when I don't load usb modules?
+
+Best regards,
+Sherry Zhang
+
+
+
+?????
+?????????????????????????????????????????????????????
+CONFIDENTIAL NOTE:
+This email contains confidential or legally privileged information and is f=
+or the sole use of its intended recipient. Any unauthorized review, use, co=
+pying or forwarding of this email or the content of this email is strictly =
+prohibited.
+
+--_000_b17ae19589a24f95803c9ede2a54f924zhaoxincom_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
 /* Font Definitions */
 @font-face
 	{font-family:"Cambria Math";
 	panose-1:2 4 5 3 5 4 6 3 2 4;}
 @font-face
-	{font-family:Calibri;
-	panose-1:2 15 5 2 2 2 4 3 2 4;}
+	{font-family:DengXian;
+	panose-1:2 1 6 0 3 1 1 1 1 1;}
+@font-face
+	{font-family:DengXian;
+	panose-1:2 1 6 0 3 1 1 1 1 1;}
 /* Style Definitions */
 p.MsoNormal, li.MsoNormal, div.MsoNormal
 	{margin:0cm;
 	margin-bottom:.0001pt;
-	font-size:11.0pt;
-	font-family:"Calibri",sans-serif;
-	mso-fareast-language:EN-US;}
+	text-align:justify;
+	text-justify:inter-ideograph;
+	font-size:10.5pt;
+	font-family:DengXian;}
 a:link, span.MsoHyperlink
 	{mso-style-priority:99;
 	color:#0563C1;
@@ -112,17 +145,16 @@ a:visited, span.MsoHyperlinkFollowed
 	{mso-style-priority:99;
 	color:#954F72;
 	text-decoration:underline;}
-span.E-MailFormatvorlage17
+span.EmailStyle17
 	{mso-style-type:personal-compose;
-	font-family:"Calibri",sans-serif;
+	font-family:DengXian;
 	color:windowtext;}
 .MsoChpDefault
-	{mso-style-type:export-only;
-	font-family:"Calibri",sans-serif;
-	mso-fareast-language:EN-US;}
+	{mso-style-type:export-only;}
+/* Page Definitions */
 @page WordSection1
 	{size:612.0pt 792.0pt;
-	margin:70.85pt 70.85pt 2.0cm 70.85pt;}
+	margin:72.0pt 90.0pt 72.0pt 90.0pt;}
 div.WordSection1
 	{page:WordSection1;}
 --></style><!--[if gte mso 9]><xml>
@@ -130,16 +162,108 @@ div.WordSection1
 </xml><![endif]--><!--[if gte mso 9]><xml>
 <o:shapelayout v:ext=3D"edit">
 <o:idmap v:ext=3D"edit" data=3D"1" />
-</o:shapelayout></xml><![endif]--></head><body lang=3DDE =
-link=3D"#0563C1" vlink=3D"#954F72"><div class=3DWordSection1><p =
-class=3DMsoNormal>Hello,<o:p></o:p></p><p class=3DMsoNormal>can you add =
-the possibility to check if a hybrid application should be loaded in EFI =
-or kernel mode or if a setting possibility can be set? I wanted to use =
-linuxefi and intridefi, but grub told me it was a &quot;kernel too =
-old&quot; although it should be started in EFI mode.<o:p></o:p></p><p =
-class=3DMsoNormal><o:p>&nbsp;</o:p></p><p class=3DMsoNormal>I use =
-linuxefi and intridefi to load certain extra parameters into the =
-RAM.<o:p></o:p></p></div></body></html>
-------=_NextPart_000_012A_01D43730.CE2B7760--
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"ZH-CN" link=3D"#0563C1" vlink=3D"#954F72" style=3D"text-justi=
+fy-trim:punctuation">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Hi all,<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Rencently, I have learned the G=
+RUB2. And I have a question about it.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><b><span lang=3D"EN-US" style=3D"background:yellow;m=
+so-highlight:yellow">The first &nbsp;experiment:</span><span lang=3D"EN-US"=
+><o:p></o:p></span></b></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Platform: i386-pc<o:p></o:p></s=
+pan></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Sata : MBR format<o:p></o:p></s=
+pan></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">I have read the grub-2.02 sourc=
+e code and I find the core.img including the modules : ext2 part_msdos bios=
+disk<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">I delete the grub.cfg in the &#=
+8220;/boot/grub/grub/cfg&#8221;,so the system will enter the command-line o=
+f the grub.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">So the grub only has modules as=
+ followings:<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Name&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Ref&nbsp;&nbsp;&nbsp; count&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Dependenci=
+es<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Minicmd &nbsp;&nbsp;&nbsp;&nbsp=
+;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Normal &nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp=
+;&nbsp;&nbsp;&nbsp; buf io,gettext,terminal,crypto,extcmd,boot<o:p></o:p></=
+span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Gzio &nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Bufio &nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Gettext &nbsp;&nbsp;&nbsp;&nbsp=
+;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;1<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Terminal &nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2=
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Crypto &nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Extcmd &nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Boot &nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Biosdisk &nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;1<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Part_msdos&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1<o:p></o:p=
+></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Ext2&nbsp;&nbsp;&nbsp;&nbsp;&nb=
+sp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 1&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&=
+nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; fshelp<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Fshelp &nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;2<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">But I have found the USB keyboa=
+rd module-usb_keyboard.mod that I don</span>&#8216;<span lang=3D"EN-US">t l=
+oad ,<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">So why the usb keyboard can be =
+used when I don&#8217;t load usb modules?<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Best regards,<o:p></o:p></span>=
+</p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Sherry Zhang<o:p></o:p></span><=
+/p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+</div>
+<p></p>
+<br>
+<br>
+<div style=3D"font-size:10pt; line-height:10pt; font-family: '&#23435;&#203=
+07;';color:#595959;">&#20445;&#23494;&#22768;&#26126;&#65306;</div>
+<div style=3D"font-size:10pt; line-height:10pt; font-family: '&#23435;&#203=
+07;';color:#595959;">&#26412;&#37038;&#20214;&#21547;&#26377;&#20445;&#2349=
+4;&#25110;&#19987;&#26377;&#20449;&#24687;&#65292;&#20165;&#20379;&#25351;&=
+#23450;&#25910;&#20214;&#20154;&#20351;&#29992;&#12290;&#20005;&#31105;&#23=
+545;&#26412;&#37038;&#20214;&#25110;&#20854;&#20869;&#23481;&#20570;&#20219=
+;&#20309;&#26410;&#32463;&#25480;&#26435;&#30340;&#26597;&#38405;&#12289;&#=
+20351;&#29992;&#12289;&#22797;&#21046;&#25110;&#36716;&#21457;&#12290;</div=
+>
+<div style=3D"font-size:10pt; line-height:10pt; font-family: 'Times New Rom=
+an';color:#595959;">
+<i>CONFIDENTIAL NOTE: </i></div>
+<div style=3D"font-size:10pt; line-height:10pt; font-family: 'Times New Rom=
+an';color:#595959;">
+<i>This email contains confidential or legally privileged information and i=
+s for the sole use of its intended recipient. Any unauthorized review, use,=
+ copying or forwarding of this email or the content of this email is strict=
+ly prohibited.</i></div>
+</body>
+</html>
 
+--_000_b17ae19589a24f95803c9ede2a54f924zhaoxincom_--
 
