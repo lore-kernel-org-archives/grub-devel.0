@@ -1,39 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fsQcj-0000mp-M7
-	for mharc-grub-devel@gnu.org; Wed, 22 Aug 2018 06:44:25 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45801)
+	id 1fso5g-0001Zp-9z
+	for mharc-grub-devel@gnu.org; Thu, 23 Aug 2018 07:47:52 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:39051)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1fsQcd-0000Zj-3j
-	for grub-devel@gnu.org; Wed, 22 Aug 2018 06:44:24 -0400
+	(envelope-from <julian.klode@canonical.com>) id 1fso5e-0001Zi-F0
+	for grub-devel@gnu.org; Thu, 23 Aug 2018 07:47:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1fsQUp-0008BJ-5p
-	for grub-devel@gnu.org; Wed, 22 Aug 2018 06:36:19 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:34773 helo=mx1.molgen.mpg.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
-	id 1fsQUm-00084j-Hc
-	for grub-devel@gnu.org; Wed, 22 Aug 2018 06:36:13 -0400
-Received: from keineahnung.molgen.mpg.de (keineahnung.molgen.mpg.de
-	[141.14.17.193])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
-	(No client certificate requested) (Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 8FDBE2012D0DC2;
-	Wed, 22 Aug 2018 12:36:02 +0200 (CEST)
-Subject: Re: How can I debug the grub2.02?
-To: Sherry Zhang <SherryZhang@zhaoxin.com>
-References: <f2937ec1f6e648f690ffb9b38112943a@zhaoxin.com>
-Cc: grub-devel@gnu.org
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Message-ID: <fc906ad6-0789-09f8-f5ad-7f70a3ce1469@molgen.mpg.de>
-Date: Wed, 22 Aug 2018 12:36:02 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.9.1
+	(envelope-from <julian.klode@canonical.com>) id 1fso5a-0005LD-UC
+	for grub-devel@gnu.org; Thu, 23 Aug 2018 07:47:50 -0400
+Received: from youngberry.canonical.com ([91.189.89.112]:36321)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <julian.klode@canonical.com>)
+	id 1fso5a-0005Jd-ND
+	for grub-devel@gnu.org; Thu, 23 Aug 2018 07:47:46 -0400
+Received: from mail-wr1-f72.google.com ([209.85.221.72])
+	by youngberry.canonical.com with esmtps
+	(TLS1.0:RSA_AES_128_CBC_SHA1:16) (Exim 4.76)
+	(envelope-from <julian.klode@canonical.com>) id 1fso5Z-0004dn-2B
+	for grub-devel@gnu.org; Thu, 23 Aug 2018 11:47:45 +0000
+Received: by mail-wr1-f72.google.com with SMTP id z77-v6so4597974wrb.20
+	for <grub-devel@gnu.org>; Thu, 23 Aug 2018 04:47:45 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:subject:message-id:mime-version
+	:content-disposition:accept-language:user-agent;
+	bh=HrkUW/PW+fmtNo7qR7W6e1WdA2SbysoulsUV7DgnVsE=;
+	b=Rf3cFI3NbyoO2fgFZXFHqzsEBUg98GtGSEpx1Rp+BeKO+sOdDNajhgDZA8Z+7Vj0+p
+	kKHGvdpk/GWlPjXrrOFR36bB5bUhxEj+D5U4t9Uaiej2hyz5LxUzm9k8nSvyn9XNBQvr
+	o72BqUTsRDO8numEAKYmFjFmvqkdyiD3CVhH7N8eWI5lE7ELikuCOPm2xAPhwieXcGb4
+	XHoiJUMopysus+6XhD6nP4jk+hizBCVcf2Fzc/kpyj/fx7tyyaszSs0E9jqUPZ5YF/JO
+	Y+6qRxxP58VIXSjkuWq5bODxU1m3RNrGKEsgjEORR8PGVXXWVCDPEzIDWCZ0NefrAa8W
+	FkoQ==
+X-Gm-Message-State: APzg51DnFqy1qxX/XpTwxjmMbApd/JaNp0c4yHFzMAcjCq5gdkMmPrJL
+	eUsaiqFhyUJKlNBv4pQsFGH/UCbXNQM/kPm9OvU91sY4kcyng+Iyl9jPbeeBisvwPzEbPCeiQ1O
+	YLCt40BywwnN3sLXGDF2UXaAwmWU4
+X-Received: by 2002:adf:eaca:: with SMTP id
+	o10-v6mr5608002wrn.98.1535024864600; 
+	Thu, 23 Aug 2018 04:47:44 -0700 (PDT)
+X-Google-Smtp-Source: ANB0VdYqBLRIrgBQR2+IQ3Cy0gT3FNzprK9PbnBhpbSBi7k7l0SDvaSKzqMuVE88nLG10TePwZVGrQ==
+X-Received: by 2002:adf:eaca:: with SMTP id
+	o10-v6mr5607992wrn.98.1535024864348; 
+	Thu, 23 Aug 2018 04:47:44 -0700 (PDT)
+Received: from jak-t480s
+	(HSI-KBW-095-208-058-169.hsi5.kabel-badenwuerttemberg.de.
+	[95.208.58.169]) by smtp.gmail.com with ESMTPSA id
+	75-v6sm6560789wml.21.2018.08.23.04.47.43 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Thu, 23 Aug 2018 04:47:43 -0700 (PDT)
+Date: Thu, 23 Aug 2018 13:46:17 +0200
+From: Julian Andres Klode <julian.klode@canonical.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] ofnet: Initialize structs in bootpath parser
+Message-ID: <20180823114617.gxwxkvqqxlpnktsh@jak-t480s>
 MIME-Version: 1.0
-In-Reply-To: <f2937ec1f6e648f690ffb9b38112943a@zhaoxin.com>
-Content-Type: multipart/signed; protocol="application/pkcs7-signature";
-	micalg=sha-256; boundary="------------ms000909060701020804030608"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 141.14.17.11
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Accept-Language: de-DE, de, en-GB, en-US, en
+User-Agent: NeoMutt/20180716
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 91.189.89.112
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,150 +70,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Aug 2018 10:44:24 -0000
+X-List-Received-Date: Thu, 23 Aug 2018 11:47:51 -0000
 
-This is a cryptographically signed message in MIME format.
+Code later on checks if variables inside the struct are
+0 to see if they have been set, like if there were addresses
+in the bootpath.
 
---------------ms000909060701020804030608
-Content-Type: text/plain; charset=windows-1252
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
+The variables were not initialized however, so the check
+might suceed with uninitialized data, and a new interface
+with random addresses has been added. This caused a weird
+bug in Ubuntu, because when booting from network, we now
+had two interfaces with the same name, and net_default_mac
+pointed to the random one.
 
-Dear Sherry,
+Bug-Ubuntu: https://bugs.launchpad.net/bugs/1785859
+---
+ grub-core/net/drivers/ieee1275/ofnet.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-
-On 08/22/18 12:20, Sherry Zhang wrote:
-
-> I run into a error while I am testing.  I have found that it is
-> normal berfore BIOS using the INT19 . But when the linux OS System is
-> booting , I can see the error log. So I doubt the error happens when
-> the grub is running. If I want to debug grub, how can I see the
-> booting log of the boot.img and core.img?
-
-> For example : Grub-core/kern/main.c grub_boot_time ("After loading
-> embedded modules."); How can I see this log?
-
-You can use the serial console. Look into terminal_output. If you run
-coreboot, you could also use cbmemc.
-
-
-Kind regards,
-
-Paul
-
-
-PS: Your footer below is not useful for mailing lists. Please do not
-include that in future messages.
-
-> ????? ?????????????????????????????????????????????????????=20
-> CONFIDENTIAL NOTE: This email contains confidential or legally
-> privileged information and is for the sole use of its intended
-> recipient. Any unauthorized review, use, copying or forwarding of
-> this email or the content of this email is strictly prohibited.
+diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
+index 002446be1..00abc64bb 100644
+--- a/grub-core/net/drivers/ieee1275/ofnet.c
++++ b/grub-core/net/drivers/ieee1275/ofnet.c
+@@ -153,8 +153,8 @@ grub_ieee1275_parse_bootpath (const char *devpath, char *bootpath,
+   char *comma_char = 0;
+   char *equal_char = 0;
+   grub_size_t field_counter = 0;
+-  grub_net_network_level_address_t client_addr, gateway_addr, subnet_mask;
+-  grub_net_link_level_address_t hw_addr;
++  grub_net_network_level_address_t client_addr = {}, gateway_addr = {}, subnet_mask = {};
++  grub_net_link_level_address_t hw_addr = {};
+   grub_net_interface_flags_t flags = 0;
+   struct grub_net_network_level_interface *inter = NULL;
+   grub_uint16_t vlantag = 0;
+-- 
+2.17.1
 
 
-
---------------ms000909060701020804030608
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCC
-EFowggUSMIID+qADAgECAgkA4wvV+K8l2YEwDQYJKoZIhvcNAQELBQAwgYIxCzAJBgNVBAYT
-AkRFMSswKQYDVQQKDCJULVN5c3RlbXMgRW50ZXJwcmlzZSBTZXJ2aWNlcyBHbWJIMR8wHQYD
-VQQLDBZULVN5c3RlbXMgVHJ1c3QgQ2VudGVyMSUwIwYDVQQDDBxULVRlbGVTZWMgR2xvYmFs
-Um9vdCBDbGFzcyAyMB4XDTE2MDIyMjEzMzgyMloXDTMxMDIyMjIzNTk1OVowgZUxCzAJBgNV
-BAYTAkRFMUUwQwYDVQQKEzxWZXJlaW4genVyIEZvZXJkZXJ1bmcgZWluZXMgRGV1dHNjaGVu
-IEZvcnNjaHVuZ3NuZXR6ZXMgZS4gVi4xEDAOBgNVBAsTB0RGTi1QS0kxLTArBgNVBAMTJERG
-Ti1WZXJlaW4gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkgMjCCASIwDQYJKoZIhvcNAQEBBQAD
-ggEPADCCAQoCggEBAMtg1/9moUHN0vqHl4pzq5lN6mc5WqFggEcVToyVsuXPztNXS43O+FZs
-FVV2B+pG/cgDRWM+cNSrVICxI5y+NyipCf8FXRgPxJiZN7Mg9mZ4F4fCnQ7MSjLnFp2uDo0p
-eQcAIFTcFV9Kltd4tjTTwXS1nem/wHdN6r1ZB+BaL2w8pQDcNb1lDY9/Mm3yWmpLYgHurDg0
-WUU2SQXaeMpqbVvAgWsRzNI8qIv4cRrKO+KA3Ra0Z3qLNupOkSk9s1FcragMvp0049ENF4N1
-xDkesJQLEvHVaY4l9Lg9K7/AjsMeO6W/VRCrKq4Xl14zzsjz9AkH4wKGMUZrAcUQDBHHWekC
-AwEAAaOCAXQwggFwMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUk+PYMiba1fFKpZFK4OpL
-4qIMz+EwHwYDVR0jBBgwFoAUv1kgNgB5oKAia4zV8mHSuCzLgkowEgYDVR0TAQH/BAgwBgEB
-/wIBAjAzBgNVHSAELDAqMA8GDSsGAQQBga0hgiwBAQQwDQYLKwYBBAGBrSGCLB4wCAYGZ4EM
-AQICMEwGA1UdHwRFMEMwQaA/oD2GO2h0dHA6Ly9wa2kwMzM2LnRlbGVzZWMuZGUvcmwvVGVs
-ZVNlY19HbG9iYWxSb290X0NsYXNzXzIuY3JsMIGGBggrBgEFBQcBAQR6MHgwLAYIKwYBBQUH
-MAGGIGh0dHA6Ly9vY3NwMDMzNi50ZWxlc2VjLmRlL29jc3ByMEgGCCsGAQUFBzAChjxodHRw
-Oi8vcGtpMDMzNi50ZWxlc2VjLmRlL2NydC9UZWxlU2VjX0dsb2JhbFJvb3RfQ2xhc3NfMi5j
-ZXIwDQYJKoZIhvcNAQELBQADggEBAIcL/z4Cm2XIVi3WO5qYi3FP2ropqiH5Ri71sqQPrhE4
-eTizDnS6dl2e6BiClmLbTDPo3flq3zK9LExHYFV/53RrtCyD2HlrtrdNUAtmB7Xts5et6u5/
-MOaZ/SLick0+hFvu+c+Z6n/XUjkurJgARH5pO7917tALOxrN5fcPImxHhPalR6D90Bo0fa3S
-PXez7vTXTf/D6OWST1k+kEcQSrCFWMBvf/iu7QhCnh7U3xQuTY+8npTD5+32GPg8SecmqKc2
-2CzeIs2LgtjZeOJVEqM7h0S2EQvVDFKvaYwPBt/QolOLV5h7z/0HJPT8vcP9SpIClxvyt7bP
-ZYoaorVyGTkwggWNMIIEdaADAgECAgwcOtRQhH7u81j4jncwDQYJKoZIhvcNAQELBQAwgZUx
-CzAJBgNVBAYTAkRFMUUwQwYDVQQKEzxWZXJlaW4genVyIEZvZXJkZXJ1bmcgZWluZXMgRGV1
-dHNjaGVuIEZvcnNjaHVuZ3NuZXR6ZXMgZS4gVi4xEDAOBgNVBAsTB0RGTi1QS0kxLTArBgNV
-BAMTJERGTi1WZXJlaW4gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkgMjAeFw0xNjExMDMxNTI0
-NDhaFw0zMTAyMjIyMzU5NTlaMGoxCzAJBgNVBAYTAkRFMQ8wDQYDVQQIDAZCYXllcm4xETAP
-BgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxhbmNrLUdlc2VsbHNjaGFmdDEVMBMG
-A1UEAwwMTVBHIENBIC0gRzAyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnhx4
-59Lh4WqgOs/Md04XxU2yFtfM15ZuJV0PZP7BmqSJKLLPyqmOrADfNdJ5PIGBto2JBhtRRBHd
-G0GROOvTRHjzOga95WOTeura79T21FWwwAwa29OFnD3ZplQs6HgdwQrZWNi1WHNJxn/4mA19
-rNEBUc5urSIpZPvZi5XmlF3v3JHOlx3KWV7mUteB4pwEEfGTg4npPAJbp2o7arxQdoIq+Pu2
-OsvqhD7Rk4QeaX+EM1QS4lqd1otW4hE70h/ODPy1xffgbZiuotWQLC6nIwa65Qv6byqlIX0q
-Zuu99Vsu+r3sWYsL5SBkgecNI7fMJ5tfHrjoxfrKl/ErTAt8GQIDAQABo4ICBTCCAgEwEgYD
-VR0TAQH/BAgwBgEB/wIBATAOBgNVHQ8BAf8EBAMCAQYwKQYDVR0gBCIwIDANBgsrBgEEAYGt
-IYIsHjAPBg0rBgEEAYGtIYIsAQEEMB0GA1UdDgQWBBTEiKUH7rh7qgwTv9opdGNSG0lwFjAf
-BgNVHSMEGDAWgBST49gyJtrV8UqlkUrg6kviogzP4TCBjwYDVR0fBIGHMIGEMECgPqA8hjpo
-dHRwOi8vY2RwMS5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1Yi9jcmwvY2Fjcmwu
-Y3JsMECgPqA8hjpodHRwOi8vY2RwMi5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1
-Yi9jcmwvY2FjcmwuY3JsMIHdBggrBgEFBQcBAQSB0DCBzTAzBggrBgEFBQcwAYYnaHR0cDov
-L29jc3AucGNhLmRmbi5kZS9PQ1NQLVNlcnZlci9PQ1NQMEoGCCsGAQUFBzAChj5odHRwOi8v
-Y2RwMS5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1Yi9jYWNlcnQvY2FjZXJ0LmNy
-dDBKBggrBgEFBQcwAoY+aHR0cDovL2NkcDIucGNhLmRmbi5kZS9nbG9iYWwtcm9vdC1nMi1j
-YS9wdWIvY2FjZXJ0L2NhY2VydC5jcnQwDQYJKoZIhvcNAQELBQADggEBABLpeD5FygzqOjj+
-/lAOy20UQOGWlx0RMuPcI4nuyFT8SGmK9lD7QCg/HoaJlfU/r78ex+SEide326evlFAoJXIF
-jVyzNltDhpMKrPIDuh2N12zyn1EtagqPL6hu4pVRzcBpl/F2HCvtmMx5K4WN1L1fmHWLcSap
-dhXLvAZ9RG/B3rqyULLSNN8xHXYXpmtvG0VGJAndZ+lj+BH7uvd3nHWnXEHC2q7iQlDUqg0a
-wIqWJgdLlx1Q8Dg/sodv0m+LN0kOzGvVDRCmowBdWGhhusD+duKV66pBl+qhC+4LipariWaM
-qK5ppMQROATjYeNRvwI+nDcEXr2vDaKmdbxgDVwwggWvMIIEl6ADAgECAgweKlJIhfynPMVG
-/KIwDQYJKoZIhvcNAQELBQAwajELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJheWVybjERMA8G
-A1UEBwwITXVlbmNoZW4xIDAeBgNVBAoMF01heC1QbGFuY2stR2VzZWxsc2NoYWZ0MRUwEwYD
-VQQDDAxNUEcgQ0EgLSBHMDIwHhcNMTcxMTE0MTEzNDE2WhcNMjAxMTEzMTEzNDE2WjCBizEL
-MAkGA1UEBhMCREUxIDAeBgNVBAoMF01heC1QbGFuY2stR2VzZWxsc2NoYWZ0MTQwMgYDVQQL
-DCtNYXgtUGxhbmNrLUluc3RpdHV0IGZ1ZXIgbW9sZWt1bGFyZSBHZW5ldGlrMQ4wDAYDVQQL
-DAVNUElNRzEUMBIGA1UEAwwLUGF1bCBNZW56ZWwwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw
-ggEKAoIBAQDIh/UR/AX/YQ48VWWDMLTYtXjYJyhRHMc81ZHMMoaoG66lWB9MtKRTnB5lovLZ
-enTIUyPsCrMhTqV9CWzDf6v9gOTWVxHEYqrUwK5H1gx4XoK81nfV8oGV4EKuVmmikTXiztGz
-peyDmOY8o/EFNWP7YuRkY/lPQJQBeBHYq9AYIgX4StuXu83nusq4MDydygVOeZC15ts0tv3/
-6WmibmZd1OZRqxDOkoBbY3Djx6lERohs3IKS6RKiI7e90rCSy9rtidJBOvaQS9wvtOSKPx0a
-+2pAgJEVzZFjOAfBcXydXtqXhcpOi2VCyl+7+LnnTz016JJLsCBuWEcB3kP9nJYNAgMBAAGj
-ggIxMIICLTAJBgNVHRMEAjAAMA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcD
-AgYIKwYBBQUHAwQwHQYDVR0OBBYEFHM0Mc3XjMLlhWpp4JufRELL4A/qMB8GA1UdIwQYMBaA
-FMSIpQfuuHuqDBO/2il0Y1IbSXAWMCAGA1UdEQQZMBeBFXBtZW56ZWxAbW9sZ2VuLm1wZy5k
-ZTB9BgNVHR8EdjB0MDigNqA0hjJodHRwOi8vY2RwMS5wY2EuZGZuLmRlL21wZy1nMi1jYS9w
-dWIvY3JsL2NhY3JsLmNybDA4oDagNIYyaHR0cDovL2NkcDIucGNhLmRmbi5kZS9tcGctZzIt
-Y2EvcHViL2NybC9jYWNybC5jcmwwgc0GCCsGAQUFBwEBBIHAMIG9MDMGCCsGAQUFBzABhido
-dHRwOi8vb2NzcC5wY2EuZGZuLmRlL09DU1AtU2VydmVyL09DU1AwQgYIKwYBBQUHMAKGNmh0
-dHA6Ly9jZHAxLnBjYS5kZm4uZGUvbXBnLWcyLWNhL3B1Yi9jYWNlcnQvY2FjZXJ0LmNydDBC
-BggrBgEFBQcwAoY2aHR0cDovL2NkcDIucGNhLmRmbi5kZS9tcGctZzItY2EvcHViL2NhY2Vy
-dC9jYWNlcnQuY3J0MEAGA1UdIAQ5MDcwDwYNKwYBBAGBrSGCLAEBBDARBg8rBgEEAYGtIYIs
-AQEEAwYwEQYPKwYBBAGBrSGCLAIBBAMGMA0GCSqGSIb3DQEBCwUAA4IBAQCQs6bUDROpFO2F
-Qz2FMgrdb39VEo8P3DhmpqkaIMC5ZurGbbAL/tAR6lpe4af682nEOJ7VW86ilsIJgm1j0ueY
-aOuL8jrN4X7IF/8KdZnnNnImW3QVni6TCcc+7+ggci9JHtt0IDCj5vPJBpP/dKXLCN4M+exl
-GXYpfHgxh8gclJPY1rquhQrihCzHfKB01w9h9tWZDVMtSoy9EUJFhCXw7mYUsvBeJwZesN2B
-fndPkrXx6XWDdU3S1LyKgHlLIFtarLFm2Hb5zAUR33h+26cN6ohcGqGEEzgIG8tXS8gztEaj
-1s2RyzmKd4SXTkKR3GhkZNVWy+gM68J7jP6zzN+cMYIDmjCCA5YCAQEwejBqMQswCQYDVQQG
-EwJERTEPMA0GA1UECAwGQmF5ZXJuMREwDwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4
-LVBsYW5jay1HZXNlbGxzY2hhZnQxFTATBgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzF
-RvyiMA0GCWCGSAFlAwQCAQUAoIIB8TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqG
-SIb3DQEJBTEPFw0xODA4MjIxMDM2MDJaMC8GCSqGSIb3DQEJBDEiBCDJ0MrROSb4DR7An59n
-mE0/sRqQSpZygzHcoBqGimdDmDBsBgkqhkiG9w0BCQ8xXzBdMAsGCWCGSAFlAwQBKjALBglg
-hkgBZQMEAQIwCgYIKoZIhvcNAwcwDgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcG
-BSsOAwIHMA0GCCqGSIb3DQMCAgEoMIGJBgkrBgEEAYI3EAQxfDB6MGoxCzAJBgNVBAYTAkRF
-MQ8wDQYDVQQIDAZCYXllcm4xETAPBgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxh
-bmNrLUdlc2VsbHNjaGFmdDEVMBMGA1UEAwwMTVBHIENBIC0gRzAyAgweKlJIhfynPMVG/KIw
-gYsGCyqGSIb3DQEJEAILMXygejBqMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmF5ZXJuMREw
-DwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4LVBsYW5jay1HZXNlbGxzY2hhZnQxFTAT
-BgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzFRvyiMA0GCSqGSIb3DQEBAQUABIIBAE7S
-hO6K88CqxxE8aTcNiVVJTMLKFjfdYYFjyXRQPMxubtANT2Ch85Iea26luIu2BsORptz5/gAL
-s+yqSAczaM4r3kEs0/EJmTRepvByOOwQDoSdbHrUdpBr0XGTDRswQuDBFq8PYM3Ec0/aetbe
-rOm4YM9rtOSpkHCNOhOXbJIFdI89Gs1KxjIFa1CZ37Wxo/hSXfW4bc2k2nLWwUBzDKXlNq5e
-yDHmGzoBktISRNFlILtdGEs3VP1qpQWZYyCn/s5/XJUTb/AyLMANK/lHwa71xaUuTAT752VP
-eYldKVhbAnqyc5OqLfdIk9PvktuSTHFCy8yOMeI9tFoU5iRHqg8AAAAAAAA=
---------------ms000909060701020804030608--
+-- 
+debian developer - deb.li/jak | jak-linux.org - free software dev
+ubuntu core developer                              i speak de, en
 
