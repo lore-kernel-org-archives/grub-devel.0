@@ -1,62 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fso5g-0001Zp-9z
-	for mharc-grub-devel@gnu.org; Thu, 23 Aug 2018 07:47:52 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:39051)
+	id 1fsoUL-0000tW-Du
+	for mharc-grub-devel@gnu.org; Thu, 23 Aug 2018 08:13:21 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47458)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <julian.klode@canonical.com>) id 1fso5e-0001Zi-F0
-	for grub-devel@gnu.org; Thu, 23 Aug 2018 07:47:51 -0400
+	(envelope-from <julian.klode@canonical.com>) id 1fsoUJ-0000si-9B
+	for grub-devel@gnu.org; Thu, 23 Aug 2018 08:13:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <julian.klode@canonical.com>) id 1fso5a-0005LD-UC
-	for grub-devel@gnu.org; Thu, 23 Aug 2018 07:47:50 -0400
-Received: from youngberry.canonical.com ([91.189.89.112]:36321)
+	(envelope-from <julian.klode@canonical.com>) id 1fsoUG-0000UH-2R
+	for grub-devel@gnu.org; Thu, 23 Aug 2018 08:13:19 -0400
+Received: from youngberry.canonical.com ([91.189.89.112]:36598)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <julian.klode@canonical.com>)
-	id 1fso5a-0005Jd-ND
-	for grub-devel@gnu.org; Thu, 23 Aug 2018 07:47:46 -0400
-Received: from mail-wr1-f72.google.com ([209.85.221.72])
+	id 1fsoUF-0000TZ-QU
+	for grub-devel@gnu.org; Thu, 23 Aug 2018 08:13:15 -0400
+Received: from mail-wm0-f72.google.com ([74.125.82.72])
 	by youngberry.canonical.com with esmtps
 	(TLS1.0:RSA_AES_128_CBC_SHA1:16) (Exim 4.76)
-	(envelope-from <julian.klode@canonical.com>) id 1fso5Z-0004dn-2B
-	for grub-devel@gnu.org; Thu, 23 Aug 2018 11:47:45 +0000
-Received: by mail-wr1-f72.google.com with SMTP id z77-v6so4597974wrb.20
-	for <grub-devel@gnu.org>; Thu, 23 Aug 2018 04:47:45 -0700 (PDT)
+	(envelope-from <julian.klode@canonical.com>) id 1fsoUE-0006EB-NL
+	for grub-devel@gnu.org; Thu, 23 Aug 2018 12:13:14 +0000
+Received: by mail-wm0-f72.google.com with SMTP id z11-v6so4340754wma.4
+	for <grub-devel@gnu.org>; Thu, 23 Aug 2018 05:13:14 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:subject:message-id:mime-version
-	:content-disposition:accept-language:user-agent;
-	bh=HrkUW/PW+fmtNo7qR7W6e1WdA2SbysoulsUV7DgnVsE=;
-	b=Rf3cFI3NbyoO2fgFZXFHqzsEBUg98GtGSEpx1Rp+BeKO+sOdDNajhgDZA8Z+7Vj0+p
-	kKHGvdpk/GWlPjXrrOFR36bB5bUhxEj+D5U4t9Uaiej2hyz5LxUzm9k8nSvyn9XNBQvr
-	o72BqUTsRDO8numEAKYmFjFmvqkdyiD3CVhH7N8eWI5lE7ELikuCOPm2xAPhwieXcGb4
-	XHoiJUMopysus+6XhD6nP4jk+hizBCVcf2Fzc/kpyj/fx7tyyaszSs0E9jqUPZ5YF/JO
-	Y+6qRxxP58VIXSjkuWq5bODxU1m3RNrGKEsgjEORR8PGVXXWVCDPEzIDWCZ0NefrAa8W
-	FkoQ==
-X-Gm-Message-State: APzg51DnFqy1qxX/XpTwxjmMbApd/JaNp0c4yHFzMAcjCq5gdkMmPrJL
-	eUsaiqFhyUJKlNBv4pQsFGH/UCbXNQM/kPm9OvU91sY4kcyng+Iyl9jPbeeBisvwPzEbPCeiQ1O
-	YLCt40BywwnN3sLXGDF2UXaAwmWU4
-X-Received: by 2002:adf:eaca:: with SMTP id
-	o10-v6mr5608002wrn.98.1535024864600; 
-	Thu, 23 Aug 2018 04:47:44 -0700 (PDT)
-X-Google-Smtp-Source: ANB0VdYqBLRIrgBQR2+IQ3Cy0gT3FNzprK9PbnBhpbSBi7k7l0SDvaSKzqMuVE88nLG10TePwZVGrQ==
-X-Received: by 2002:adf:eaca:: with SMTP id
-	o10-v6mr5607992wrn.98.1535024864348; 
-	Thu, 23 Aug 2018 04:47:44 -0700 (PDT)
-Received: from jak-t480s
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=QanJo+vt016fdWcDGsizYhVRP/p5FHgkmj+c6MxYddY=;
+	b=qK7Cr5bwl9pubQbut5TNRsoj0j/mY/ncoHQ1Vkeo/35q2q+xoeWzni3VMKP0WVP3va
+	XWEdZXvKpyAgxNVKkcxeC5+tT4OSER5BrZHxo6BAXi/XqW94cVYnxE4gk5gOI+gCvec9
+	nUzCgD7juMgbVsIh5dptrdfUYYC+G/+gi6EiudCKGEIv0J53xlhnCy4EMt7IJdlDxqp5
+	+if/IoEURtIkEns47rWAk7mIwhHULwD2R7uHVCZDL9euCndDNRLu6xbA3EHImnNkD6kn
+	P5Jyd+eDBgi6Ic1+WCJbigO2cc6zG+QBWQiE48Vg/6qw/E2aWVSNWGllXjgytoUGflhu
+	QzVg==
+X-Gm-Message-State: APzg51BKqA1teTEsFivJjHQUCRjrDzeJ3f8e3DW/9rhTrWVeBzDJaG8z
+	qSdC6nisqHonyAeFZPUc9j/2KtbkAKnLsi6WkqPtXescLzJdgO0gq2GN6t8AUZ2YK5t+JsbnagZ
+	gWGREIkU2TAPPAqW9JjRiY2eD+eJO
+X-Received: by 2002:a1c:ee15:: with SMTP id
+	m21-v6mr5170160wmh.112.1535026394141; 
+	Thu, 23 Aug 2018 05:13:14 -0700 (PDT)
+X-Google-Smtp-Source: ANB0VdZay2rSOOip/v8/0J2XTKX4aQtu3X6qKBxj88Npw6iUes9kVwlPPX5+XuvYdhjq8E/rYKasCw==
+X-Received: by 2002:a1c:ee15:: with SMTP id
+	m21-v6mr5170152wmh.112.1535026393922; 
+	Thu, 23 Aug 2018 05:13:13 -0700 (PDT)
+Received: from jak-t480s.lan
 	(HSI-KBW-095-208-058-169.hsi5.kabel-badenwuerttemberg.de.
 	[95.208.58.169]) by smtp.gmail.com with ESMTPSA id
-	75-v6sm6560789wml.21.2018.08.23.04.47.43 for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Thu, 23 Aug 2018 04:47:43 -0700 (PDT)
-Date: Thu, 23 Aug 2018 13:46:17 +0200
+	z16-v6sm3397698wrq.78.2018.08.23.05.13.13
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 23 Aug 2018 05:13:13 -0700 (PDT)
 From: Julian Andres Klode <julian.klode@canonical.com>
 To: grub-devel@gnu.org
-Subject: [PATCH] ofnet: Initialize structs in bootpath parser
-Message-ID: <20180823114617.gxwxkvqqxlpnktsh@jak-t480s>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Accept-Language: de-DE, de, en-GB, en-US, en
-User-Agent: NeoMutt/20180716
+Cc: Julian Andres Klode <julian.klode@canonical.com>
+Subject: [PATCH resend] ofnet: Initialize structs in bootpath parser
+Date: Thu, 23 Aug 2018 14:12:56 +0200
+Message-Id: <20180823121256.16764-1-julian.klode@canonical.com>
+X-Mailer: git-send-email 2.17.1
+In-Reply-To: <20180823114617.gxwxkvqqxlpnktsh@jak-t480s>
+References: <20180823114617.gxwxkvqqxlpnktsh@jak-t480s>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 91.189.89.112
 X-BeenThere: grub-devel@gnu.org
@@ -70,7 +69,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Aug 2018 11:47:51 -0000
+X-List-Received-Date: Thu, 23 Aug 2018 12:13:20 -0000
 
 Code later on checks if variables inside the struct are
 0 to see if they have been set, like if there were addresses
@@ -84,6 +83,7 @@ had two interfaces with the same name, and net_default_mac
 pointed to the random one.
 
 Bug-Ubuntu: https://bugs.launchpad.net/bugs/1785859
+Signed-off-by: Julian Andres Klode <julian.klode@canonical.com>
 ---
  grub-core/net/drivers/ieee1275/ofnet.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
@@ -106,8 +106,4 @@ index 002446be1..00abc64bb 100644
 -- 
 2.17.1
 
-
--- 
-debian developer - deb.li/jak | jak-linux.org - free software dev
-ubuntu core developer                              i speak de, en
 
