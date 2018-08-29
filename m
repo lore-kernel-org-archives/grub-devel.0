@@ -1,36 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fujlX-0002ZD-9L
-	for mharc-grub-devel@gnu.org; Tue, 28 Aug 2018 15:35:03 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45015)
+	id 1fuwFU-0001M0-SW
+	for mharc-grub-devel@gnu.org; Wed, 29 Aug 2018 04:54:48 -0400
+Received: from eggs.gnu.org ([208.118.235.92]:34418)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dannf@dannf.org>) id 1fujlR-0002Wp-OB
-	for grub-devel@gnu.org; Tue, 28 Aug 2018 15:34:59 -0400
+	(envelope-from <mchang@suse.com>) id 1fuwFQ-0001La-AZ
+	for grub-devel@gnu.org; Wed, 29 Aug 2018 04:54:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dannf@dannf.org>) id 1fujlO-0001fH-MB
-	for grub-devel@gnu.org; Tue, 28 Aug 2018 15:34:57 -0400
-Received: from complete.lackof.org ([198.49.126.79]:56364)
+	(envelope-from <mchang@suse.com>) id 1fuwCg-00036p-E0
+	for grub-devel@gnu.org; Wed, 29 Aug 2018 04:51:58 -0400
+Received: from smtp2.provo.novell.com ([137.65.250.81]:49090)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <dannf@dannf.org>) id 1fujlO-0001eJ-Bx
-	for grub-devel@gnu.org; Tue, 28 Aug 2018 15:34:54 -0400
-Received: from localhost (c-107-2-141-103.hsd1.co.comcast.net [107.2.141.103])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256
-	bits)) (Client did not present a certificate)
-	by complete.lackof.org (Postfix) with ESMTPSA id 6B69133E0184;
-	Tue, 28 Aug 2018 13:34:53 -0600 (MDT)
-From: dann frazier <dann.frazier@canonical.com>
-To: grub-devel@gnu.org,
-	Leif Lindholm <leif.lindholm@linaro.org>
-Subject: [RFC][PATCH 2/2] arm: grub-install: Default to arm-efi target in
-	EFI-based QEMU virt models
-Date: Tue, 28 Aug 2018 13:33:48 -0600
-Message-Id: <20180828193348.31676-3-dann.frazier@canonical.com>
-X-Mailer: git-send-email 2.18.0
-In-Reply-To: <20180828193348.31676-1-dann.frazier@canonical.com>
-References: <20180828193348.31676-1-dann.frazier@canonical.com>
-X-Virus-Scanned: clamav-milter 0.100.1 at complete.lackof.org
-X-Virus-Status: Clean
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 198.49.126.79
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1fuwCg-00036Y-4y
+	for grub-devel@gnu.org; Wed, 29 Aug 2018 04:51:54 -0400
+Received: from mazu (prv-ext-foundry1int.gns.novell.com [137.65.251.240])
+	by smtp2.provo.novell.com with ESMTP (TLS encrypted);
+	Wed, 29 Aug 2018 02:51:49 -0600
+Date: Wed, 29 Aug 2018 16:51:46 +0800
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Julian Andres Klode <julian.klode@canonical.com>
+Subject: Re: [PATCH resend] ofnet: Initialize structs in bootpath parser
+Message-ID: <20180829085146.waki4rxau733hfz6@mazu>
+Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Julian Andres Klode <julian.klode@canonical.com>
+References: <20180823114617.gxwxkvqqxlpnktsh@jak-t480s>
+	<20180823121256.16764-1-julian.klode@canonical.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20180823121256.16764-1-julian.klode@canonical.com>
+User-Agent: NeoMutt/20170421 (1.8.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 137.65.250.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -42,141 +43,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 Aug 2018 19:34:59 -0000
+X-List-Received-Date: Wed, 29 Aug 2018 08:54:47 -0000
 
-From: dann frazier <dannf.frazier@canonical.com>
+Actually I also have a similar patch posted one month ago for the very same
+problem.
 
-We currently default to the arm-uboot target in grub-install,
-but arm-efi should be used for some systems with UEFI firmware, such as
-Tianocore/EDK2-based QEMU models. We could change the default to arm-efi
-anytime we successfully probe for an EFI runtime. However, that would
-apparently do the wrong thing on U-Boot implementations that implement the
-UEFI spec, such as those compliant with the upcoming Embedded Base Boot
-Requirements specification, as they are not required to support
-SetVariable() in runtime services.
+https://lists.gnu.org/archive/html/grub-devel/2018-07/msg00103.html
 
-For now, whitelist QEMU linux/virt models with runtime EFI support,
-but otherwise continue to default to the arm-uboot target.
+But as long as either way will do, I don't mind which one is going to be
+reviewed and eventually merged. :)
 
-Signed-off-by: dann frazier <dann.frazier@canonical.com>
----
- grub-core/osdep/basic/platform.c   |  6 +++++
- grub-core/osdep/linux/platform.c   | 37 ++++++++++++++++++++++++++++++
- grub-core/osdep/windows/platform.c |  6 +++++
- include/grub/util/install.h        |  3 +++
- util/grub-install.c                |  2 +-
- 5 files changed, 53 insertions(+), 1 deletion(-)
+On Thu, Aug 23, 2018 at 02:12:56PM +0200, Julian Andres Klode wrote:
+> Code later on checks if variables inside the struct are
+> 0 to see if they have been set, like if there were addresses
+> in the bootpath.
+> 
+> The variables were not initialized however, so the check
+> might suceed with uninitialized data, and a new interface
+> with random addresses has been added. This caused a weird
+> bug in Ubuntu, because when booting from network, we now
+> had two interfaces with the same name, and net_default_mac
+> pointed to the random one.
+> 
+> Bug-Ubuntu: https://bugs.launchpad.net/bugs/1785859
+> Signed-off-by: Julian Andres Klode <julian.klode@canonical.com>
+> ---
+>  grub-core/net/drivers/ieee1275/ofnet.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/grub-core/net/drivers/ieee1275/ofnet.c b/grub-core/net/drivers/ieee1275/ofnet.c
+> index 002446be1..00abc64bb 100644
+> --- a/grub-core/net/drivers/ieee1275/ofnet.c
+> +++ b/grub-core/net/drivers/ieee1275/ofnet.c
+> @@ -153,8 +153,8 @@ grub_ieee1275_parse_bootpath (const char *devpath, char *bootpath,
+>    char *comma_char = 0;
+>    char *equal_char = 0;
+>    grub_size_t field_counter = 0;
+> -  grub_net_network_level_address_t client_addr, gateway_addr, subnet_mask;
+> -  grub_net_link_level_address_t hw_addr;
+> +  grub_net_network_level_address_t client_addr = {}, gateway_addr = {}, subnet_mask = {};
+> +  grub_net_link_level_address_t hw_addr = {};
 
-diff --git a/grub-core/osdep/basic/platform.c b/grub-core/osdep/basic/platform.c
-index 4b5502aeb..a7dafd85a 100644
---- a/grub-core/osdep/basic/platform.c
-+++ b/grub-core/osdep/basic/platform.c
-@@ -18,6 +18,12 @@
- 
- #include <grub/util/install.h>
- 
-+const char *
-+grub_install_get_default_arm_platform (void)
-+{
-+  return "arm-uboot";
-+}
-+
- const char *
- grub_install_get_default_x86_platform (void)
- { 
-diff --git a/grub-core/osdep/linux/platform.c b/grub-core/osdep/linux/platform.c
-index d278c299b..835aa4856 100644
---- a/grub-core/osdep/linux/platform.c
-+++ b/grub-core/osdep/linux/platform.c
-@@ -121,6 +121,43 @@ is_efi (void)
-   return 0;
- }
- 
-+static int
-+is_virt (void)
-+{
-+  FILE *fp;
-+  char *buf = NULL;
-+  int ret = 0;
-+  size_t len = 0;
-+  const char qemu_virt[] = "linux,dummy-virt";
-+
-+  fp = grub_util_fopen ("/sys/firmware/devicetree/base/compatible", "r");
-+  if (fp == NULL)
-+    return 0;
-+
-+  if (getline (&buf, &len, fp) == -1)
-+    {
-+      fclose (fp);
-+      return 0;
-+    }
-+
-+  if (strncmp (buf, qemu_virt, len) == 0)
-+    ret = 1;
-+
-+  free (buf);
-+  fclose (fp);
-+
-+  return ret;
-+}
-+
-+const char *
-+grub_install_get_default_arm_platform (void)
-+{
-+  if (is_efi() && is_virt())
-+      return "arm-efi";
-+
-+  return "arm-uboot";
-+}
-+
- const char *
- grub_install_get_default_x86_platform (void)
- {
-diff --git a/grub-core/osdep/windows/platform.c b/grub-core/osdep/windows/platform.c
-index 58b322887..2dabd1758 100644
---- a/grub-core/osdep/windows/platform.c
-+++ b/grub-core/osdep/windows/platform.c
-@@ -116,6 +116,12 @@ is_efi (void)
-   return platform == PLAT_EFI;
- }
- 
-+const char *
-+grub_install_get_default_arm_platform (void)
-+{
-+  return "arm-uboot";
-+}
-+
- const char *
- grub_install_get_default_x86_platform (void)
- { 
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index 0dba8b67f..212ada422 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -207,6 +207,9 @@ grub_util_get_target_dirname (const struct grub_install_image_target_desc *t);
- void
- grub_install_create_envblk_file (const char *name);
- 
-+const char *
-+grub_install_get_default_arm_platform (void);
-+
- const char *
- grub_install_get_default_x86_platform (void);
- 
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 78d0138cb..81bbec778 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -319,7 +319,7 @@ get_default_platform (void)
- #elif defined (__ia64__)
-    return "ia64-efi";
- #elif defined (__arm__)
--   return "arm-uboot";
-+   return grub_install_get_default_arm_platform ();
- #elif defined (__aarch64__)
-    return "arm64-efi";
- #elif defined (__amd64__) || defined (__x86_64__) || defined (__i386__)
--- 
-2.18.0
+Well. I personally don't like the idea to use empty initializer list as some
+compiler would reject it since it is not defined in ISO C standard to be useful
+to initialize "rest" of the structure to zero, if only part of the initialzer
+is provided.  The gcc accepts it but is an extenstion syntax anyway.
 
+I think better to have at least one initialzer on the list, like {0} or
+similar, which is standard compliant and also more readable.
+
+Thanks,
+Michael
+
+>    grub_net_interface_flags_t flags = 0;
+>    struct grub_net_network_level_interface *inter = NULL;
+>    grub_uint16_t vlantag = 0;
+> -- 
+> 2.17.1
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
