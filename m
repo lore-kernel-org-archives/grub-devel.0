@@ -1,46 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fvGOn-0000Hz-3y
-	for mharc-grub-devel@gnu.org; Thu, 30 Aug 2018 02:25:45 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44067)
+	id 1fvNbU-0005EW-9p
+	for mharc-grub-devel@gnu.org; Thu, 30 Aug 2018 10:07:20 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47404)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <SherryZhang@zhaoxin.com>) id 1fvGOk-0000Hr-D4
-	for grub-devel@gnu.org; Thu, 30 Aug 2018 02:25:43 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1fvNbP-000535-Bd
+	for grub-devel@gnu.org; Thu, 30 Aug 2018 10:07:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <SherryZhang@zhaoxin.com>) id 1fvGOh-0004tn-5f
-	for grub-devel@gnu.org; Thu, 30 Aug 2018 02:25:42 -0400
-Received: from [203.148.12.81] (port=52505 helo=ZXSHCAS1.zhaoxin.com)
+	(envelope-from <daniel.kiper@oracle.com>) id 1fvNbI-0007Un-1h
+	for grub-devel@gnu.org; Thu, 30 Aug 2018 10:07:15 -0400
+Received: from userp2120.oracle.com ([156.151.31.85]:50632)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <SherryZhang@zhaoxin.com>)
-	id 1fvGOg-0004hf-IX
-	for grub-devel@gnu.org; Thu, 30 Aug 2018 02:25:39 -0400
-Received: from zxbjmbx1.zhaoxin.com (10.29.252.163) by ZXSHCAS1.zhaoxin.com
-	(10.28.252.161) with Microsoft SMTP Server (version=TLS1_2,
-	cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.1261.35;
-	Thu, 30 Aug 2018 14:25:25 +0800
-Received: from zxbjmbx1.zhaoxin.com (10.29.252.163) by zxbjmbx1.zhaoxin.com
-	(10.29.252.163) with Microsoft SMTP Server (version=TLS1_2,
-	cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.1261.35;
-	Thu, 30 Aug 2018 14:25:24 +0800
-Received: from zxbjmbx1.zhaoxin.com ([fe80::b41a:737:a784:b70d]) by
-	zxbjmbx1.zhaoxin.com ([fe80::b41a:737:a784:b70d%16]) with mapi id
-	15.01.1261.035; Thu, 30 Aug 2018 14:25:24 +0800
-From: "Sherry Zhang(BJ-RD)" <SherryZhang@zhaoxin.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: Question about the boot protocol
-Thread-Topic: Question about the boot protocol
-Thread-Index: AdRAKfDD+CHwBGN1S02uAwKEJFEG0Q==
-Date: Thu, 30 Aug 2018 06:25:24 +0000
-Message-ID: <00798113a48246a29d7584d64228fc5d@zhaoxin.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [10.29.8.35]
-Content-Type: multipart/alternative;
-	boundary="_000_00798113a48246a29d7584d64228fc5dzhaoxincom_"
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1fvNbH-0007Rl-Jc
+	for grub-devel@gnu.org; Thu, 30 Aug 2018 10:07:07 -0400
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+	by userp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w7UE4UnE139394; Thu, 30 Aug 2018 14:07:04 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	content-transfer-encoding : in-reply-to; s=corp-2018-07-02;
+	bh=e3eUfkbSxQuGLuoCNjfC7jXBbzh3ni09tetnk7XqUhk=;
+	b=rLnS9eDA969ZOxYU+1iN7IIIrEurnyuE/SL5/OJkwF6jA8J1hM3Tbe5la6AAixST3VNB
+	wM5o7hM7c5o2+EemweMVLDa24q1v7LwXDZVXfQ5zfSyj+dg12IFZ9FIYuPDw5bahCBoI
+	bdyvzSHPltenMcXIbzdYAXj6LVViMUX+r0lOts/Y64DLS2PUunHiND8cKkZQcS8Lm/Xa
+	OL9lm0cUTfr6Nt35/Y2P11wNTyzPMxnArc7FDAD7NiVZ5qMUsJD10VnkdgUa/BEn378d
+	HA7ULMzRsAq1PpREvpM3FA15c2gyVZoGlWFNO2EroEbJNDqL3GhtgAhtMwwooUIoz1AD
+	iQ== 
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by userp2120.oracle.com with ESMTP id 2m2yrqjkdm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 30 Aug 2018 14:07:04 +0000
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w7UE6wwI004848
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Thu, 30 Aug 2018 14:06:58 GMT
+Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
+	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w7UE6vwg009303;
+	Thu, 30 Aug 2018 14:06:58 GMT
+Received: from olila.i.net-space.pl (/10.175.183.119)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 30 Aug 2018 07:06:57 -0700
+Date: Thu, 30 Aug 2018 16:06:53 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Subject: Re: [PATCH v2] ieee1275: obdisk driver
+Message-ID: <20180830140653.GE4616@olila.i.net-space.pl>
+References: <1527724522-32305-1-git-send-email-eric.snowberg@oracle.com>
+	<20180615120218.GO20016@olila.local.net-space.pl>
+	<3C2AB209-D05C-4C0C-B2D9-FF3C0AD7B2E7@oracle.com>
+	<20180621165822.GA20016@olila.local.net-space.pl>
+	<DAFA4C7F-FA35-476A-A670-D4B3CFC869BE@oracle.com>
+	<20180716135117.GF26572@olila.local.net-space.pl>
+	<0F674D8E-77C2-4208-8C50-1B5D0A0C4866@oracle.com>
+	<20180717133857.GI26572@olila.local.net-space.pl>
+	<465A56C4-8481-4DEC-9367-A64CB7A82B31@oracle.com>
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 203.148.12.81
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <465A56C4-8481-4DEC-9367-A64CB7A82B31@oracle.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9000
+	signatures=668708
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1807170000 definitions=main-1808300147
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by userp2120.oracle.com id
+	w7UE4UnE139394
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 156.151.31.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -52,353 +85,221 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Aug 2018 06:25:44 -0000
+X-List-Received-Date: Thu, 30 Aug 2018 14:07:18 -0000
 
---_000_00798113a48246a29d7584d64228fc5dzhaoxincom_
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-Hi all,
-Recently I have learned the grub2.02 source code.
-Legacy BIOS
-Target=3DI386-pc
-Linux kernel Documents/x86/boot.txt :
-
-(1)   16-bit  boot protocol
-
-(2)   32-bit boot protocol:
-
-(3)   64-bit boot protocol: 64-bit cpu/kernel/bootloader
-Some questions about it.
-
-Question 1: How do I check that grub2 is 16-bit, 32-bit or 64-bit?
-
-Question 2: How do I see which boot protocol is adopted?
-
-Question 3: What the different about efi-kernel?
-Question 4: linux /boot/bzImage
-The code for the protection mode was copied to 0x100000, and I found throug=
-h debugging that it was the virtual address, and the physical address was 0=
-x1000000, while the value of the bzImage header code32_start at 0x214/4  is=
- 0x100000, is the value the physical address ?
-And what the relationships between code32_start at 0x214/4 and pref_address=
- at 0258/8?
-
-Best regards,
-Sherry Zhang
-
-
-?????
-?????????????????????????????????????????????????????
-CONFIDENTIAL NOTE:
-This email contains confidential or legally privileged information and is f=
-or the sole use of its intended recipient. Any unauthorized review, use, co=
-pying or forwarding of this email or the content of this email is strictly =
-prohibited.
-
---_000_00798113a48246a29d7584d64228fc5dzhaoxincom_
-Content-Type: text/html; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
-osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
-//www.w3.org/TR/REC-html40">
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+On Tue, Jul 17, 2018 at 09:59:33AM -0600, Eric Snowberg wrote:
+> > On Jul 17, 2018, at 7:38 AM, Daniel Kiper <daniel.kiper@oracle.com> w=
+rote:
+> > On Mon, Jul 16, 2018 at 09:33:17AM -0600, Eric Snowberg wrote:
+> >>> On Jul 16, 2018, at 7:51 AM, Daniel Kiper <daniel.kiper@oracle.com>=
+ wrote:
+> >>>
+> >>> Sorry for late reply but I was busy with other stuff.
+> >>>
+> >>> On Thu, Jun 21, 2018 at 01:46:46PM -0600, Eric Snowberg wrote:
+> >>>>> On Jun 21, 2018, at 10:58 AM, Daniel Kiper <daniel.kiper@oracle.c=
+om> wrote:
+> >>>>> On Fri, Jun 15, 2018 at 09:58:56AM -0600, Eric Snowberg wrote:
+> >>>>>>> On Jun 15, 2018, at 6:02 AM, Daniel Kiper <daniel.kiper@oracle.=
+com> wrote:
+> >>>>>>> On Wed, May 30, 2018 at 04:55:22PM -0700, Eric Snowberg wrote:
+> >>>
+> >>> [...]
+> >>>
+> >>>>>>>> +static char *
+> >>>>>>>> +replace_escaped_commas (char *src)
+> >>>>>>>> +{
+> >>>>>>>> +  char *iptr;
+> >>>>>>>> +
+> >>>>>>>> +  if (src =3D=3D NULL)
+> >>>>>>>> +    return NULL;
+> >>>>>>>> +  for (iptr =3D src; *iptr; )
+> >>>>>>>> +    {
+> >>>>>>>> +      if ((*iptr =3D=3D '\\') && (*(iptr + 1) =3D=3D ','))
+> >>>>>>>> +        {
+> >>>>>>>> +          *iptr++ =3D '_';
+> >>>>>>>> +          *iptr++ =3D '_';
+> >>>>>>>> +        }
+> >>>>>>>> +      iptr++;
+> >>>>>>>> +    }
+> >>>>>>>> +
+> >>>>>>>> +  return src;
+> >>>>>>>> +}
+> >>>>>>>> +
+> >>>>>>>> +static int
+> >>>>>>>> +count_commas (const char *src)
+> >>>>>>>> +{
+> >>>>>>>> +  int count =3D 0;
+> >>>>>>>> +
+> >>>>>>>> +  for ( ; *src; src++)
+> >>>>>>>> +    if (*src =3D=3D ',')
+> >>>>>>>> +      count++;
+> >>>>>>>> +
+> >>>>>>>> +  return count;
+> >>>>>>>> +}
+> >>>>>>>> +
+> >>>>>>>> +static void
+> >>>>>>>> +escape_commas (const char *src, char *dest)
+> >>>>>>>
+> >>>>>>> I am confused by this play with commas. Could explain somewhere
+> >>>>>>> where this commas are needed unescaped, escaped, replaced, etc.
+> >>>>>>> Could not we simplify this somehow?
+> >>>>>>
+> >>>>>> I=E2=80=99m open for recommendations.
+> >>>>>
+> >>>>> Great! However, I need more info which layer need what WRT ",=E2=80=
+=9D,
+> >>>>
+> >>>> AFAIK all layers above expect it:
+> >>>> https://www.gnu.org/software/grub/manual/grub/grub.html#Device-syn=
+tax
+> >>>>
+> >>>> Everything above this driver expects it to be escaped.  Obviously =
+when
+> >>>
+> >>> Do you mean from the command line?
+> >>
+> >> This goes much further than the command line.  For example, it is
+> >> built right into the disk driver.  Look at grub-core/kern/disk.c: 54=
+4
+> >
+> > This is the last line of the file. So, I am not sure what exactly you=
+ mean.
+> >
+> >> /* Return the location of the first ',', if any, which is not
+> >>   escaped by a '\'.  */
+> >> static const char *
+> >> find_part_sep (const char *name)
+> >> {
+> >>  const char *p =3D name;
+> >>  char c;
+> >>
+> >>  while ((c =3D *p++) !=3D '\0')
+> >>    {
+> >>      if (c =3D=3D '\\' && *p =3D=3D ',')
+> >>        p++;
+> >>      else if (c =3D=3D ',')
+> >>        return p - 1;
+> >>    }
+> >>  return NULL;
+> >> }
+> >
+> > OK, this one.
+> >
+> >> When the obdisk driver discovers a disk, it must put the disk name i=
+n
+> >> the proper format.  Otherwise when grub_disk_open takes place later
+> >> on, the wrong disk name will eventually get sent back to the obdisk
+> >> driver.
+> >
+> > Then we need proper escaping. And AIUI your driver does that.
+> >
+> >>> If yes could you give an example with
+> >>> proper escaping?
+> >>>
+> >>>> the driver talks to the actual hardware these devices can not have=
+ the
+> >>>> escaped names.
+> >>>
+> >>> OK but this is not clear. So, please add a comment explaining it in
+> >>> the code somewhere.
+> >>
+> >> Ok
+> >>
+> >>>
+> >>>>> how often this conversions must be done, why you have chosen that
+> >>>>> solution, etc. Then I will try to optimize solution a bit.
+> >>>>
+> >>>> Under normal circumstances it only takes place once per disk as th=
+ey
+> >>>> are enumerated.   All disks are cached within this driver so it sh=
+ould
+> >>>> not happen often.  That is why I store both versions so I don=E2=80=
+=99t have
+> >>>> to go back and forth.  Look at the current driver ofdisk.  It has =
+a
+> >>>> function called compute_dev_path which does this conversion on eve=
+ry
+> >>>> single open (grub_ofdisk_open).  That does not happen with this ne=
+w
+> >>>> driver.  IMHO this is a much more optimized solution than the curr=
+ent
+> >>>> driver.
+> >>>
+> >>> Then OK. However, this have to be explained somewhere in the code.
+> >>> Additionally, I think that proper variable naming would help too,
+> >>> e.g. name and name_esc. And I would do this:
+> >>> - s/decode_grub_devname/unescape_grub_devnam/,
+> >>> - s/encode_grub_devname/escape_grub_devname/,
+> >>
+> >>> - extract unscaping code to the unescape_commas() function;
+> >>>   even if it is called once; just for the completeness.
+> >>
+> >> Ok
+> >>
+> >>>
+> >>> What is replace_escaped_commas()? Why do we need that function?
+> >>
+> >> It is a convenience function for the end-user, so they can access a
+> >> disk without having to understand all this escaping when they want t=
+o
+> >> use one thru the shell.
+> >
+> > I think that this will introduce more confusion. I would like that
+> > escaping of drive paths should be properly explained in GRUB docs.
+> > Including why it is needed. And replace_escaped_commas() should be
+> > dropped.
 >
-<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
-<style><!--
-/* Font Definitions */
-@font-face
-	{font-family:SimSun;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-@font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;}
-@font-face
-	{font-family:DengXian;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-@font-face
-	{font-family:SimSun;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-@font-face
-	{font-family:DengXian;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-/* Style Definitions */
-p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0cm;
-	margin-bottom:.0001pt;
-	text-align:justify;
-	text-justify:inter-ideograph;
-	font-size:10.5pt;
-	font-family:DengXian;}
-a:link, span.MsoHyperlink
-	{mso-style-priority:99;
-	color:#0563C1;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{mso-style-priority:99;
-	color:#954F72;
-	text-decoration:underline;}
-p.MsoListParagraph, li.MsoListParagraph, div.MsoListParagraph
-	{mso-style-priority:34;
-	margin:0cm;
-	margin-bottom:.0001pt;
-	text-align:justify;
-	text-justify:inter-ideograph;
-	text-indent:21.0pt;
-	font-size:10.5pt;
-	font-family:DengXian;}
-span.EmailStyle17
-	{mso-style-type:personal-compose;
-	font-family:DengXian;
-	color:windowtext;}
-p.tgt, li.tgt, div.tgt
-	{mso-style-name:tgt;
-	mso-margin-top-alt:auto;
-	margin-right:0cm;
-	mso-margin-bottom-alt:auto;
-	margin-left:0cm;
-	font-size:12.0pt;
-	font-family:SimSun;}
-span.tgt1
-	{mso-style-name:tgt1;}
-.MsoChpDefault
-	{mso-style-type:export-only;
-	font-family:DengXian;}
-/* Page Definitions */
-@page WordSection1
-	{size:612.0pt 792.0pt;
-	margin:72.0pt 90.0pt 72.0pt 90.0pt;}
-div.WordSection1
-	{page:WordSection1;}
-/* List Definitions */
-@list l0
-	{mso-list-id:42140391;
-	mso-list-type:hybrid;
-	mso-list-template-ids:730752866 1512733526 67698713 67698715 67698703 6769=
-8713 67698715 67698703 67698713 67698715;}
-@list l0:level1
-	{mso-level-text:"\(%1\)";
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:18.0pt;
-	text-indent:-18.0pt;}
-@list l0:level2
-	{mso-level-number-format:alpha-lower;
-	mso-level-text:"%2\)";
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:42.0pt;
-	text-indent:-21.0pt;}
-@list l0:level3
-	{mso-level-number-format:roman-lower;
-	mso-level-tab-stop:none;
-	mso-level-number-position:right;
-	margin-left:63.0pt;
-	text-indent:-21.0pt;}
-@list l0:level4
-	{mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:84.0pt;
-	text-indent:-21.0pt;}
-@list l0:level5
-	{mso-level-number-format:alpha-lower;
-	mso-level-text:"%5\)";
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:105.0pt;
-	text-indent:-21.0pt;}
-@list l0:level6
-	{mso-level-number-format:roman-lower;
-	mso-level-tab-stop:none;
-	mso-level-number-position:right;
-	margin-left:126.0pt;
-	text-indent:-21.0pt;}
-@list l0:level7
-	{mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:147.0pt;
-	text-indent:-21.0pt;}
-@list l0:level8
-	{mso-level-number-format:alpha-lower;
-	mso-level-text:"%8\)";
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:168.0pt;
-	text-indent:-21.0pt;}
-@list l0:level9
-	{mso-level-number-format:roman-lower;
-	mso-level-tab-stop:none;
-	mso-level-number-position:right;
-	margin-left:189.0pt;
-	text-indent:-21.0pt;}
-@list l1
-	{mso-list-id:1303382929;
-	mso-list-type:hybrid;
-	mso-list-template-ids:1532399528 1104553260 67698713 67698715 67698703 676=
-98713 67698715 67698703 67698713 67698715;}
-@list l1:level1
-	{mso-level-text:"%1\)";
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:18.0pt;
-	text-indent:-18.0pt;}
-@list l1:level2
-	{mso-level-number-format:alpha-lower;
-	mso-level-text:"%2\)";
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:42.0pt;
-	text-indent:-21.0pt;}
-@list l1:level3
-	{mso-level-number-format:roman-lower;
-	mso-level-tab-stop:none;
-	mso-level-number-position:right;
-	margin-left:63.0pt;
-	text-indent:-21.0pt;}
-@list l1:level4
-	{mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:84.0pt;
-	text-indent:-21.0pt;}
-@list l1:level5
-	{mso-level-number-format:alpha-lower;
-	mso-level-text:"%5\)";
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:105.0pt;
-	text-indent:-21.0pt;}
-@list l1:level6
-	{mso-level-number-format:roman-lower;
-	mso-level-tab-stop:none;
-	mso-level-number-position:right;
-	margin-left:126.0pt;
-	text-indent:-21.0pt;}
-@list l1:level7
-	{mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:147.0pt;
-	text-indent:-21.0pt;}
-@list l1:level8
-	{mso-level-number-format:alpha-lower;
-	mso-level-text:"%8\)";
-	mso-level-tab-stop:none;
-	mso-level-number-position:left;
-	margin-left:168.0pt;
-	text-indent:-21.0pt;}
-@list l1:level9
-	{mso-level-number-format:roman-lower;
-	mso-level-tab-stop:none;
-	mso-level-number-position:right;
-	margin-left:189.0pt;
-	text-indent:-21.0pt;}
-ol
-	{margin-bottom:0cm;}
-ul
-	{margin-bottom:0cm;}
---></style><!--[if gte mso 9]><xml>
-<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
-</xml><![endif]--><!--[if gte mso 9]><xml>
-<o:shapelayout v:ext=3D"edit">
-<o:idmap v:ext=3D"edit" data=3D"1" />
-</o:shapelayout></xml><![endif]-->
-</head>
-<body lang=3D"ZH-CN" link=3D"#0563C1" vlink=3D"#954F72" style=3D"text-justi=
-fy-trim:punctuation">
-<div class=3D"WordSection1">
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Hi all,<o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Recently I have learned the gru=
-b2.02 source code.<o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Legacy BIOS <o:p></o:p></span><=
-/p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Target=3DI386-pc<o:p></o:p></sp=
-an></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Linux kernel Documents/x86/boot=
-.txt :<o:p></o:p></span></p>
-<p class=3D"MsoListParagraph" style=3D"margin-left:18.0pt;text-indent:-18.0=
-pt;mso-list:l0 level1 lfo2">
-<![if !supportLists]><span lang=3D"EN-US"><span style=3D"mso-list:Ignore">(=
-1)<span style=3D"font:7.0pt &quot;Times New Roman&quot;">&nbsp;&nbsp;
-</span></span></span><![endif]><span lang=3D"EN-US">16-bit &nbsp;boot proto=
-col<o:p></o:p></span></p>
-<p class=3D"MsoListParagraph" style=3D"margin-left:18.0pt;text-indent:-18.0=
-pt;mso-list:l0 level1 lfo2">
-<![if !supportLists]><span lang=3D"EN-US"><span style=3D"mso-list:Ignore">(=
-2)<span style=3D"font:7.0pt &quot;Times New Roman&quot;">&nbsp;&nbsp;
-</span></span></span><![endif]><span lang=3D"EN-US">32-bit boot protocol:<o=
-:p></o:p></span></p>
-<p class=3D"MsoListParagraph" style=3D"margin-left:18.0pt;text-indent:-18.0=
-pt;mso-list:l0 level1 lfo2">
-<![if !supportLists]><span lang=3D"EN-US"><span style=3D"mso-list:Ignore">(=
-3)<span style=3D"font:7.0pt &quot;Times New Roman&quot;">&nbsp;&nbsp;
-</span></span></span><![endif]><span lang=3D"EN-US">64-bit boot protocol: 6=
-4-bit cpu/kernel/bootloader<o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Some questions about it.<o:p></=
-o:p></span></p>
-<p class=3D"tgt" style=3D"margin:0cm;margin-bottom:.0001pt;line-height:15.0=
-pt;background:#EEF0F2">
-<span class=3D"tgt1"><span lang=3D"EN-US" style=3D"font-size:10.5pt;font-fa=
-mily:DengXian;color:#2E3033">Question 1: How do I check that grub2 is 16-bi=
-t, 32-bit or 64-bit?</span></span><span lang=3D"EN-US" style=3D"font-size:1=
-0.5pt;font-family:DengXian;color:#2E3033"><o:p></o:p></span></p>
-<p class=3D"tgt" style=3D"margin:0cm;margin-bottom:.0001pt;line-height:15.0=
-pt;background:#EEF0F2;box-sizing: border-box;min-height: 18px;orphans: auto=
-;text-align:start;widows: auto;-webkit-text-stroke-width: 0px;word-spacing:=
-0px">
-<span class=3D"tgt1"><span lang=3D"EN-US" style=3D"font-size:10.5pt;font-fa=
-mily:DengXian;color:#2E3033">Question 2: How do I see which boot protocol i=
-s adopted?<o:p></o:p></span></span></p>
-<p class=3D"tgt" style=3D"margin:0cm;margin-bottom:.0001pt;line-height:15.0=
-pt;background:#EEF0F2">
-<span class=3D"tgt1"><span lang=3D"EN-US" style=3D"font-size:10.5pt;font-fa=
-mily:DengXian;color:#2E3033">Question 3: What the different about efi-kerne=
-l?
-</span></span><span lang=3D"EN-US" style=3D"font-size:10.5pt;font-family:De=
-ngXian;color:#2E3033"><o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Question 4: linux /boot/bzImage=
- <o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:#2E3033;backgrou=
-nd:#EEF0F2">The code for the protection mode was copied to 0x100000, and I =
-found through debugging that it was the virtual address, and the physical a=
-ddress was 0x1000000, while the value
- of the bzImage header code32_start at 0x214/4 &nbsp;is 0x100000, is the va=
-lue the physical address ?<o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:#2E3033;backgrou=
-nd:#EEF0F2">And what the relationships between code32_start at 0x214/4 and =
-pref_address at 0258/8?<o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"color:#2E3033;backgrou=
-nd:#EEF0F2"><o:p>&nbsp;</o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Best regards,<o:p></o:p></span>=
-</p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Sherry Zhang<o:p></o:p></span><=
-/p>
-</div>
-<p></p>
-<br>
-<br>
-<div style=3D"font-size:10pt; line-height:10pt; font-family: '&#23435;&#203=
-07;';color:#595959;">&#20445;&#23494;&#22768;&#26126;&#65306;</div>
-<div style=3D"font-size:10pt; line-height:10pt; font-family: '&#23435;&#203=
-07;';color:#595959;">&#26412;&#37038;&#20214;&#21547;&#26377;&#20445;&#2349=
-4;&#25110;&#19987;&#26377;&#20449;&#24687;&#65292;&#20165;&#20379;&#25351;&=
-#23450;&#25910;&#20214;&#20154;&#20351;&#29992;&#12290;&#20005;&#31105;&#23=
-545;&#26412;&#37038;&#20214;&#25110;&#20854;&#20869;&#23481;&#20570;&#20219=
-;&#20309;&#26410;&#32463;&#25480;&#26435;&#30340;&#26597;&#38405;&#12289;&#=
-20351;&#29992;&#12289;&#22797;&#21046;&#25110;&#36716;&#21457;&#12290;</div=
+> The confusion seems to be around what needs to be escaped and what
+> doesn=E2=80=99t, as can be seen from the discussion within this email. =
+This
+> change makes it convenient for the end-user, since they will not need
+> to understand any of this.
 >
-<div style=3D"font-size:10pt; line-height:10pt; font-family: 'Times New Rom=
-an';color:#595959;">
-<i>CONFIDENTIAL NOTE: </i></div>
-<div style=3D"font-size:10pt; line-height:10pt; font-family: 'Times New Rom=
-an';color:#595959;">
-<i>This email contains confidential or legally privileged information and i=
-s for the sole use of its intended recipient. Any unauthorized review, use,=
- copying or forwarding of this email or the content of this email is strict=
-ly prohibited.</i></div>
-</body>
-</html>
+> When function grub_obdisk_iterate (defined as .iterate within
+> grub_disk_dev) gets called, it returns the disks the driver controls.
+> As explained within the description of this patch, a single IEEE1275
+> disk can have over 6 names.  When the .iterate function is called,
+> only a single drive can be returned.  If the disk that is to be
+> returned contains \\, within the name, they are replaced with __.
+> Then for example, the end-user will see something like this following
+> a ls:
+>
+> grub> ls
+> (ieee1275//pci@308/pci@1/usb@0/hub@1/storage@3/disk@0__0) (ieee1275//pc=
+i@308/pc
+> i@1/usb@0/hub@1/storage@3/disk@0__0,gpt1) (ieee1275//pci@306/pci@1/LSI_=
+_mrsas@0
+> /disk@0__0) (ieee1275//pci@306/pci@1/LSI__mrsas@0/disk@0__0,gpt3) (ieee=
+1275//pc
+> i@306/pci@1/LSI__mrsas@0/disk@0__0,gpt2) (ieee1275//pci@306/pci@1/LSI__=
+mrsas@0/
+> disk@0__0,gpt1)
+>
+> The end-user can now type the disk name exactly as it is returned on
+> the screen.  Or they can escape any of the real disk names properly
+> and the driver will understand it is the same disk.  Do you really
+> want this removed?
 
---_000_00798113a48246a29d7584d64228fc5dzhaoxincom_--
+After some thinking it seems to me that we should remove this "__"
+feature. It introduces another specific escaping form. And IMO this will
+make more confusion then it is worth. And what if disk path contains
+"__"? Yeah, I know probably it is not the case right now but we should
+be prepared... Though I am not against displaying properly escaped
+disks and partitions paths, e.g.:
+
+(ieee1275//pci@308/pci@1/usb@0/hub@1/storage@3/disk@0\\,0)
+
+or
+
+(ieee1275//pci@308/pci@1/usb@0/hub@1/storage@3/disk@0\\,0,gpt1)
+
+etc.
+
+Additionally, I think that you should update GRUB2 docs in relevant place=
+s
+and add an info saying that disk paths containing "," should be properly
+escaped.
+
+Daniel
 
