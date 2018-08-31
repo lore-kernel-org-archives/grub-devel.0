@@ -1,23 +1,23 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fvnng-00023y-KS
-	for mharc-grub-devel@gnu.org; Fri, 31 Aug 2018 14:05:40 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46407)
+	id 1fvnxJ-00089t-JH
+	for mharc-grub-devel@gnu.org; Fri, 31 Aug 2018 14:15:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50411)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ehem@drgnwing.com>) id 1fvnnc-0001yb-N4
-	for grub-devel@gnu.org; Fri, 31 Aug 2018 14:05:39 -0400
+	(envelope-from <ehem@drgnwing.com>) id 1fvnxG-00087Q-UP
+	for grub-devel@gnu.org; Fri, 31 Aug 2018 14:15:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ehem@drgnwing.com>) id 1fvnkl-0000ne-0A
-	for grub-devel@gnu.org; Fri, 31 Aug 2018 14:02:42 -0400
-Received: from mailhost.m5p.com ([74.104.188.4]:52599
+	(envelope-from <ehem@drgnwing.com>) id 1fvnxE-0006Ir-4q
+	for grub-devel@gnu.org; Fri, 31 Aug 2018 14:15:34 -0400
+Received: from mailhost.m5p.com ([74.104.188.4]:59089
 	helo=battlefield.drgnwing.com) by eggs.gnu.org with smtp (Exim 4.71)
-	(envelope-from <ehem@drgnwing.com>) id 1fvnkk-0000j8-RT
-	for grub-devel@gnu.org; Fri, 31 Aug 2018 14:02:38 -0400
-Received: (qmail 22565 invoked by uid 1000); 31 Aug 2018 17:35:37 -0000
-Date: Fri, 31 Aug 2018 10:35:37 -0700
+	(envelope-from <ehem@drgnwing.com>) id 1fvnxD-0006Ij-V2
+	for grub-devel@gnu.org; Fri, 31 Aug 2018 14:15:32 -0400
+Received: (qmail 22443 invoked by uid 1000); 31 Aug 2018 17:15:20 -0000
+Date: Fri, 31 Aug 2018 10:15:20 -0700
 From: Elliott Mitchell <ehem+grub@drgnwing.com>
 To: grub-devel@gnu.org
 Subject: [PATCH] grub-probe: Sort lists of enums and targets
-Message-ID: <20180831173537.53psw5liz6qipdop@drgnwing.com>
+Message-ID: <20180831171520.na7jmu5a3e5wtesl@drgnwing.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
@@ -36,18 +36,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Aug 2018 18:05:39 -0000
+X-List-Received-Date: Fri, 31 Aug 2018 18:15:36 -0000
 
 This makes it distinctly easier to find things in these tables.  Both for
 humans trying to add entries, and for computers trying to find entries.
 
 Signed-off-by: Elliott Mitchell <ehem+grub@drgnwing.com>
 ---
- util/grub-probe.c | 113 ++++++++++++++++++++++++++++--------------------------
- 1 file changed, 59 insertions(+), 54 deletions(-)
+ util/grub-probe.c | 109 ++++++++++++++++++++++++++++--------------------------
+ 1 file changed, 57 insertions(+), 52 deletions(-)
 
 diff --git a/util/grub-probe.c b/util/grub-probe.c
-index e45dbf9e0..a3ae4b750 100644
+index e45dbf9e0..366434343 100644
 --- a/util/grub-probe.c
 +++ b/util/grub-probe.c
 @@ -57,77 +57,78 @@
@@ -113,8 +113,8 @@ index e45dbf9e0..a3ae4b750 100644
 -    [PRINT_GPT_PARTTYPE]       = "gpt_parttype",
 -    [PRINT_ZERO_CHECK]         = "zero_check",
 -    [PRINT_DISK]               = "disk",
-+    const char *const name;
-+    const int target;
++    char *name;
++    enum code;
 +  } targets[] =
 +  {
 +    { "abstraction",		PRINT_ABSTRACTION },
@@ -144,7 +144,7 @@ index e45dbf9e0..a3ae4b750 100644
  
  static char *
 -get_targets_string (void)
-+get_targets_string (const char **defname)
++get_targets_string (const char **default)
  {
 -  char **arr = xmalloc (sizeof (targets));
    int len = 0;
@@ -155,8 +155,7 @@ index e45dbf9e0..a3ae4b750 100644
 -  memcpy (arr, targets, sizeof (targets));
 -  qsort (arr, ARRAY_SIZE (targets), sizeof (char *), grub_qsort_strcmp);
    for (i = 0; i < ARRAY_SIZE (targets); i++)
--    len += grub_strlen (targets[i]) + 2;
-+    len += grub_strlen (targets[i].name) + 2;
+     len += grub_strlen (targets[i]) + 2;
    ptr = str = xmalloc (len);
    for (i = 0; i < ARRAY_SIZE (targets); i++)
      {
@@ -164,26 +163,23 @@ index e45dbf9e0..a3ae4b750 100644
 +      ptr = grub_stpcpy (ptr, targets[i].name);
        *ptr++ = ',';
        *ptr++ = ' ';
-+      if (defname && (targets[i].target == print)) *defname = targets[i].name;
++      if (default && (targets[i].code == print)) *default = targets[i].name;
      }
    ptr[-2] = '\0';
 -  free (arr);
  
    return str;
  }
-@@ -749,9 +750,10 @@ help_filter (int key, const char *text, void *input __attribute__ ((unused)))
+@@ -749,7 +750,8 @@ help_filter (int key, const char *text, void *input __attribute__ ((unused)))
  
        case 't':
  	{
 -	  char *ret, *t = get_targets_string (), *def;
-+	  const char *defname;
-+	  char *ret, *t = get_targets_string (&defname), *def;
++	  const char *def;
++	  char *ret, *t = get_targets_string (&def);
  
--	  def = xasprintf (_("[default=%s]"), targets[print]);
-+	  def = xasprintf (_("[default=%s]"), defname);
+ 	  def = xasprintf (_("[default=%s]"), targets[print]);
  
- 	  ret = xasprintf ("%s\n%s %s %s", _("print TARGET"),
- 			    _("available targets:"), t, def);
 @@ -798,16 +800,19 @@ argp_parser (int key, char *arg, struct argp_state *state)
  
      case 't':
@@ -210,19 +206,12 @@ index e45dbf9e0..a3ae4b750 100644
 +	    if (lo == hi)
 +	      argp_usage (state);
 +	  }
-+	print = targets[mid].target;
++	print = targets[mid].code;
        }
        break;
  
 -- 
 2.11.0
-
-Yeah, one /should/ always try the obvious checks before initiall sending
-patches.  After all, everything one writes is perfect the first time.
-
-Err...
-
-Uhm...
 
 
 --
