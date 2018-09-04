@@ -1,32 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fxAVJ-00043V-80
-	for mharc-grub-devel@gnu.org; Tue, 04 Sep 2018 08:32:21 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43221)
+	id 1fxCE7-0003Xj-Id
+	for mharc-grub-devel@gnu.org; Tue, 04 Sep 2018 10:22:43 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55009)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fxAVH-00042q-CJ
-	for grub-devel@gnu.org; Tue, 04 Sep 2018 08:32:20 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fxCE0-0003Cu-Ri
+	for grub-devel@gnu.org; Tue, 04 Sep 2018 10:22:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fxAVE-0002K8-7O
-	for grub-devel@gnu.org; Tue, 04 Sep 2018 08:32:19 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:43118)
+	(envelope-from <dkiper@net-space.pl>) id 1fxCDw-0007FF-NR
+	for grub-devel@gnu.org; Tue, 04 Sep 2018 10:22:36 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:43429)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fxAVD-0002Jl-Qz
-	for grub-devel@gnu.org; Tue, 04 Sep 2018 08:32:16 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fxCDw-0007CV-AD
+	for grub-devel@gnu.org; Tue, 04 Sep 2018 10:22:32 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
-	id S1864883AbeIDMaC (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 4 Sep 2018 14:30:02 +0200
-Date: Tue, 4 Sep 2018 14:30:02 +0200
+	id S1864909AbeIDOW3 (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 4 Sep 2018 16:22:29 +0200
+Date: Tue, 4 Sep 2018 16:22:29 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Colin Watson <cjwatson@ubuntu.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] ahci: Increase time-out from 10 s to 32 s
-Message-ID: <20180904123002.GB3761@router-fw-old.i.net-space.pl>
-References: <c7fc928b-c17d-108b-c19f-4e90a6485d51@molgen.mpg.de>
+Subject: Re: [PATCH] tests: Fix qemu options for UHCI test
+Message-ID: <20180904142229.GC3761@router-fw-old.i.net-space.pl>
+References: <20180730113742.ilbmuqgkdurd2ejj@riva.ucam.org>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <c7fc928b-c17d-108b-c19f-4e90a6485d51@molgen.mpg.de>
+In-Reply-To: <20180730113742.ilbmuqgkdurd2ejj@riva.ucam.org>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -41,42 +41,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Sep 2018 12:32:20 -0000
+X-List-Received-Date: Tue, 04 Sep 2018 14:22:41 -0000
 
-On Thu, Aug 09, 2018 at 06:10:51PM +0200, Paul Menzel wrote:
-> Date: Thu, 9 Aug 2018 07:27:35 +0200
+On Mon, Jul 30, 2018 at 12:37:42PM +0100, Colin Watson wrote:
+> qemu 2.12 removed the -usbdevice option.  Use a more modern spelling
+> instead, in line with other USB-related tests.
 >
-> Currently, the GRUB payload for coreboot does not detect the Western
-> Digital hard disk WDC WD20EARS-60M AB51 connected to the ASRock E350M1,
-> as that takes over ten seconds to spin up.
->
-> ```
-> disk/ahci.c:533: port 0, err: 0
-> disk/ahci.c:539: port 0, err: 0
-> disk/ahci.c:543: port 0, err: 0
-> disk/ahci.c:549: port 0, offset: 120, tfd:80, CMD: 6016
-> disk/ahci.c:552: port 0, err: 0
-> disk/ahci.c:563: port 0, offset: 120, tfd:80, CMD: 6016
-> disk/ahci.c:566: port: 0, err: 0
-> disk/ahci.c:593: port 0 is busy
-> disk/ahci.c:621: cleaning up failed devs
-> ```
->
-> GRUB detects the drive, when either unloading the module *ahci*, and
-> then loading it again, or when doing a warm reset.
->
-> As the ten second time-out is too short, increase it to 32 seconds,
-> used by SeaBIOS. which detects the drive successfully.
->
-> The AHCI driver in libpayload uses 30 seconds, and that time-out was
-> added in commit 354066e1 (libpayload: ahci: Increase timeout for
-> signature reading) with the description below.
->
-> > We can't read the drives signature before it's ready, i.e. spun up.
-> > So set the timeout to the standard 30s. Also put a notice on the
-> > console, so the user knows why the signature reading failed.
->
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+> Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
