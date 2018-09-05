@@ -1,50 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fxIhM-0000xY-BH
-	for mharc-grub-devel@gnu.org; Tue, 04 Sep 2018 17:17:20 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51824)
+	id 1fxUF6-0006zi-7B
+	for mharc-grub-devel@gnu.org; Wed, 05 Sep 2018 05:36:56 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50363)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1fxIhJ-0000qq-R4
-	for grub-devel@gnu.org; Tue, 04 Sep 2018 17:17:18 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1fxUF3-0006zD-Mj
+	for grub-devel@gnu.org; Wed, 05 Sep 2018 05:36:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1fxIhG-0007VD-Gq
-	for grub-devel@gnu.org; Tue, 04 Sep 2018 17:17:17 -0400
-Received: from mout.gmx.net ([212.227.17.20]:39475)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1fxIhG-0007Op-3J
-	for grub-devel@gnu.org; Tue, 04 Sep 2018 17:17:14 -0400
-Received: from scdbackup.webframe.org ([87.167.203.125]) by mail.gmx.com
-	(mrgmx102 [212.227.17.168]) with ESMTPSA (Nemesis) id
-	0McPvw-1gEpXt1ky8-00Hfg9 for <grub-devel@gnu.org>;
-	Tue, 04 Sep 2018 23:17:05 +0200
-Date: Tue, 04 Sep 2018 23:17:22 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: grub-mkrescue: Option --core-compress is in help text but not
-	recognized
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-References: <14565791396931514793@scdbackup.webframe.org>
-In-Reply-To: <14565791396931514793@scdbackup.webframe.org>
-Message-Id: <10157791403870221410@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:WH2BVV0VWWW9VJ1qrU/mQKfcKXoZ2lQxNCvzSRYTRtAByc7Yi7w
-	bwgtq1sZP/swvjfD0MpI948GReGYiVM0588lVqx5lBARi+bc9FeJRi14rQt74UwycokMejB
-	rppVUhRvwoOTTJfOhJI8rFQOy71xTdhyB41MJtclhrK6wuXgcARYx9OH6qkXuXfR2qXH20w
-	a4rP22JKjzOWoTNc0AuLg==
-X-UI-Out-Filterresults: notjunk:1;V01:K0:RiwW0YkrSw4=:ftOrmQZZKi3AoemvOByitQ
-	F7U21abf634ZVKkLbAIi+YfKWiaOsJuHeTKVlZDjdWBFRzY1djs93EjoJkAY60NfUvOw+JmNA
-	PnVwHFOWTISwkrOr5gwCAFm9AWsoB3eiH4OGDayI9KKiwLATneLBvzfkgzeIYYwhMHfnb9647
-	wpnPI0/I31FZwnsGI1TjVqix7GewpVFs2JP5GskIDnzgXdH42lG3a6Juyxo85CD5xU+uh7u2Q
-	RjKn4O2+8TF5W6tz1B3h6wHlYaMJEFocbWnX9ZgYgbfxPcThaX3YTRS8T+LkZ09htgmyBL/0/
-	Gw6Ybugt1dSdA5gaP7vMw6DEKDOmEn+kgxlFSCxoI98PThHfIha1PlPOwYMi9DvYKiaBKqk36
-	+Htll1gIrtBkuGrje7gQ48sBiG/b1x4qgHhmnvxFHBw83uhkTIBLT1S+6a1DXVU6g59pb4QgU
-	aA5wxxOE/aHb1jpxCK/UfWZrWzk3IuJ2LvJYl92fzCSzhCYhtsjale+nO3nIwM0udwpEbLrFm
-	t/wfynkEMCpB8fnoAT9wvellvUy3cihn87iN2u2p00lwtUdSlyJrJQut1BrKShEobucaFtcwO
-	o1JTotvbAaDUTH3gIIUmNfUgCZ9vu6HMhP3k/oEtYduSICiWgrC27WVMDwT7N3guVrr0ZUVD9
-	iIzwFuIkwyQb1oDvewRhFshAp+t1z+yFwLUOBp/0PwUYyKAoxoqwtgOY+v4WUZX5+uzX2hKf6
-	edu0LklXhiKX6dwiyaZ6IsozhTShz5pjEg6+Y6rAnpBEXEXCe99kIg7CBZZSbc3Kf2VHATxTX
-	E2KTsXS
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 212.227.17.20
+	(envelope-from <daniel.kiper@oracle.com>) id 1fxUF0-0004Hv-EX
+	for grub-devel@gnu.org; Wed, 05 Sep 2018 05:36:53 -0400
+Received: from userp2130.oracle.com ([156.151.31.86]:52928)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1fxUF0-0004Fb-5F
+	for grub-devel@gnu.org; Wed, 05 Sep 2018 05:36:50 -0400
+Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
+	by userp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w859YAlW176405; Wed, 5 Sep 2018 09:36:47 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	content-transfer-encoding : in-reply-to; s=corp-2018-07-02;
+	bh=bhcibR0CkBnViMBMDkrS7AoqOPVFAp/QLGuRaWrpxhw=;
+	b=rewVxN3Pt0t1qCbJKQTqxbrE5D0KEnLPiIy72hbAiXecwtGBMQxHKzGAJ1FqSHk6TK6G
+	bOUeCURuEDxjbDQLtfn1j1UUbuscib9TfJklLnXx0GHqh3/OSaqjAs88Hm1Ez155cW6b
+	F0kJo7EwYJSvGysfKGIhC22na+vMUgoO9Yva/c0lj+zEz5whiz/iQUORwZwjsB8Qi4/Y
+	ta6EEA56nxXITTmMSnHcDXKs2CTW3MRAHeYMUYyZGJe2XcM5eUyFsKj4x529WEkcz6Ve
+	gUh/+GHUbVevDnGOha9O4OA7UO55PTuE8e1Sue5v7mnQZfqXCI9m2YcrsrCfK2YcSYzN
+	Fw== 
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by userp2130.oracle.com with ESMTP id 2m7j6tjsbt-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 05 Sep 2018 09:36:47 +0000
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w859akWA003887
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Wed, 5 Sep 2018 09:36:46 GMT
+Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w859aj71012107;
+	Wed, 5 Sep 2018 09:36:45 GMT
+Received: from olila.i.net-space.pl (/10.175.208.50)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 05 Sep 2018 02:36:44 -0700
+Date: Wed, 5 Sep 2018 11:36:40 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Subject: Re: [PATCH v2] ieee1275: obdisk driver
+Message-ID: <20180905093640.GB4543@olila.i.net-space.pl>
+References: <20180621165822.GA20016@olila.local.net-space.pl>
+	<DAFA4C7F-FA35-476A-A670-D4B3CFC869BE@oracle.com>
+	<20180716135117.GF26572@olila.local.net-space.pl>
+	<0F674D8E-77C2-4208-8C50-1B5D0A0C4866@oracle.com>
+	<20180717133857.GI26572@olila.local.net-space.pl>
+	<465A56C4-8481-4DEC-9367-A64CB7A82B31@oracle.com>
+	<20180830140653.GE4616@olila.i.net-space.pl>
+	<3CA5742D-C75B-43DF-8C2D-C40D0DEFF311@oracle.com>
+	<20180901171046.GE4462@olila.i.net-space.pl>
+	<57CA67F7-B43E-48F9-808E-D09441A4159E@oracle.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <57CA67F7-B43E-48F9-808E-D09441A4159E@oracle.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9006
+	signatures=668708
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=785
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1807170000 definitions=main-1809050102
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by userp2130.oracle.com id
+	w859YAlW176405
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 156.151.31.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -56,23 +86,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Sep 2018 21:17:18 -0000
+X-List-Received-Date: Wed, 05 Sep 2018 09:36:54 -0000
 
-Hi,
+On Tue, Sep 04, 2018 at 09:45:14AM -0600, Eric Snowberg wrote:
+> > On Sep 1, 2018, at 11:10 AM, Daniel Kiper <daniel.kiper@oracle.com> w=
+rote:
 
-can it be that in commit f23bc65103d045f899f02ade6dd9d1f964cdb707
-  "Transform -C option to grub-mkstandalone to --core-compress available"
-it was forgotten to change the old 'C' to
-GRUB_INSTALL_OPTIONS_INSTALL_CORE_COMPRESS in grub_install_parse() of
-util/grub-install-common.c ?
+[...]
 
-At least the function understands the arguments of --core-compress but
-only if key is 'C' rather than GRUB_INSTALL_OPTIONS_INSTALL_CORE_COMPRESS.
-The function recognizes the other options by their long enum names.
+> > I think that it is correct. If you use one '\' then after shell
+> > processing you will get
+> >
+> > (ieee1275//pci@308/pci@1/usb@0/hub@1/storage@3/disk@0,0)
+> >
+> > or
+> >
+> > (ieee1275//pci@308/pci@1/usb@0/hub@1/storage@3/disk@0,0,gpt1)
+> >
+> > And I suppose that this is not what you want. So, you need two '\'.
+> > This way the layer below will get after shell processing
+> >
+> > (ieee1275//pci@308/pci@1/usb@0/hub@1/storage@3/disk@0\,0)
+> >
+> > or
+> >
+> > (ieee1275//pci@308/pci@1/usb@0/hub@1/storage@3/disk@0\,0,gpt1)
+> >
+> > Then new driver should get
+> >
+> > ieee1275//pci@308/pci@1/usb@0/hub@1/storage@3/disk@0,0
+> >
+> > or
+> >
+> > ieee1275//pci@308/pci@1/usb@0/hub@1/storage@3/disk@0\,0
+> >
+> > if you really need escaped ',' in the path.
+>
+> For obdisk devices that are displayed thru the shell, I didn't want
+> the escaped =E2=80=98,=E2=80=99 in the path.  But you rejected my chang=
+e that
+> substituted it with __ instead.  Therefore we are left with making
+> this work with code above obdisk without changing it.
+>
+> > However, I do not think so.
+> > It seems to me that OF expects ',' as ','. Hence, I have a feeling th=
+at
+> > we can reduce number of escaping/unescaping in the driver.
+> >
+> > Am I right?
+>
+> No.
+>
+> The driver provides the name of the device which is displayed in the
+> shell. It must be in a format that will allow it to get back to the
+> driver at a later time.  If a =E2=80=98,=E2=80=99 is in the name, it mu=
+st be escaped.
+> Otherwise the code above the driver will trim off everything to the
+> right of the =E2=80=98,=E2=80=99. Then the driver will be sent a device=
+ name that does
+> not exist.
+>
+> For example with this device: /pci@306/pci@1/LSI,mrsas@0/disk@0,0,gpt3
+>
+> If the =E2=80=98,=E2=80=99 is not escaped properly, either (obdisk or o=
+fdisk) will be
+> sent an open to device: /pci@306/pci@1/LSI.  The upper level code will
+> think everything to the right of the =E2=80=98,=E2=80=99 is the partiti=
+on.  Once the
+> driver receives this open, it will fail, since it isn=E2=80=99t a valid
+> device.
 
+So, AIUI, the driver has to use device paths with escaped ',', e.g.
 
-Have a nice day :)
+  ieee1275//pci@308/pci@1/usb@0/hub@1/storage@3/disk@0\,0
 
-Thomas
+I am OK with that.
 
+Though we should think how to display such paths. We can show them as is
+without additional escaping. And right now I think that it is preferred
+form. Even GRUB doc shows paths with ',' that way. I know that then
+user cannot just copy-and-paste the device path. However, I think that
+we should update the doc in relevant place and say that he/she has to
+take care about special characters for GRUB2 shell like '\' because shell
+will eat them. So, they have to be properly escaped. This way everything
+will be in line with common GRUB2 shell escaping rules and we will not
+introduce exceptions which may make confusion in the future.
+
+Daniel
 
