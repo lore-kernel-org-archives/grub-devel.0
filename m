@@ -1,43 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fxuGt-0007PI-As
-	for mharc-grub-devel@gnu.org; Thu, 06 Sep 2018 09:24:31 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60297)
+	id 1fxuWB-0004WL-DS
+	for mharc-grub-devel@gnu.org; Thu, 06 Sep 2018 09:40:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37216)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fxuGq-0007Os-Nf
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 09:24:29 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fxuW9-0004V8-Ag
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 09:40:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1fxuGn-0000BM-IO
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 09:24:28 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:49037)
+	(envelope-from <dkiper@net-space.pl>) id 1fxuW4-0007E7-NR
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 09:40:16 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:49077)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fxuGn-00006N-4T
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 09:24:25 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fxuW4-0007AN-BA
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 09:40:12 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
-	id S1796973AbeIFNVZ (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 6 Sep 2018 15:21:25 +0200
-Date: Thu, 6 Sep 2018 15:21:24 +0200
+	id S1797020AbeIFNkJ (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 6 Sep 2018 15:40:09 +0200
+Date: Thu, 6 Sep 2018 15:40:09 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Paul Menzel <paulepanter@users.sourceforge.net>,
-	Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH v3] Makefile.am: Add `all_video` to `default_payload.elf`
-Message-ID: <20180906132124.GB29770@router-fw-old.i.net-space.pl>
-References: <1492251954.3639.117.camel@users.sourceforge.net>
-	<fc8e835b-b518-4d9c-711e-bc9a4a862722@gmail.com>
-	<1492371090.2561.114.camel@users.sourceforge.net>
-	<1492379105.2561.128.camel@users.sourceforge.net>
-	<1521620881.7171.736.camel@users.sourceforge.net>
-	<6015a3c54b12e48c50387beb335e4b5c06ed1df0.camel@users.sourceforge.net>
-	<20180424102006.GB13459@router-fw-old.local.net-space.pl>
-	<fc81b9617c1d19ca386b7d759dfbb789380c1596.camel@users.sourceforge.net>
-	<20180906125819.GA29770@router-fw-old.i.net-space.pl>
-	<CAEaD8JNz2EOs9zxRW5Kt9s4czkS8TawL=xo9nbwG=3-EoPLM0g@mail.gmail.com>
+To: Mihai Moldovan <ionic@ionic.de>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] osdep/linux: convert partition start to disk sector
+	length.
+Message-ID: <20180906134009.GC29770@router-fw-old.i.net-space.pl>
+References: <20180723065250.8879-1-ionic@ionic.de>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAEaD8JNz2EOs9zxRW5Kt9s4czkS8TawL=xo9nbwG=3-EoPLM0g@mail.gmail.com>
+In-Reply-To: <20180723065250.8879-1-ionic@ionic.de>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -52,13 +42,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Sep 2018 13:24:29 -0000
+X-List-Received-Date: Thu, 06 Sep 2018 13:40:18 -0000
 
-On Thu, Sep 06, 2018 at 03:07:57PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> Unfortunately this pulls in some problematic graphics drivers that
-> shouldn't be in default payload
+On Mon, Jul 23, 2018 at 08:52:50AM +0200, Mihai Moldovan wrote:
+> When reading data off a disk, sector values are based on the disk sector
+> length.
+>
+> Within grub_util_fd_open_device(), the start of the partition was taken
+> directly from grub's partition information structure, which uses the
+> internal sector length (currently 512b), but never transformed to the
+> disk's sector length.
+>
+> Subsequent calculations were all wrong for devices that have a diverging
+> sector length and the functions eventually skipped to the wrong stream
+> location, reading invalid data.
 
-Which ones?
+Lack of SOB... May I ask you to add it? Otherwise LGTM.
 
 Daniel
 
