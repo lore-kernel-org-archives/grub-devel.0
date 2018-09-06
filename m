@@ -1,39 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fxusF-0007Rw-FW
-	for mharc-grub-devel@gnu.org; Thu, 06 Sep 2018 10:03:07 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45644)
+	id 1fxv5o-0004Wk-9Y
+	for mharc-grub-devel@gnu.org; Thu, 06 Sep 2018 10:17:08 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53457)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1fxus9-0007Re-MK
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 10:03:05 -0400
+	(envelope-from <ionic@ionic.de>) id 1fxv5m-0004WF-Cf
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 10:17:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1fxus3-00076y-PW
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 10:03:01 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:33429 helo=mx1.molgen.mpg.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
-	id 1fxus3-00075k-Cb
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 10:02:55 -0400
-Received: from keineahnung.molgen.mpg.de (keineahnung.molgen.mpg.de
-	[141.14.17.193])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
-	(No client certificate requested) (Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id D0AC52012BA077
-	for <grub-devel@gnu.org>; Thu,  6 Sep 2018 16:02:52 +0200 (CEST)
-Subject: [PATCH v2] grub-install: Mention *efibootmgr* in `no-nvram`
-	description
+	(envelope-from <ionic@ionic.de>) id 1fxv5i-0005gG-Du
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 10:17:06 -0400
+Received: from ionic.de ([87.98.244.45]:53107 helo=mail.ionic.de)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <ionic@ionic.de>) id 1fxv5i-0005e4-2r
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 10:17:02 -0400
+Received: from localhost.localdomain (178.162.222.41.adsl.inet-telecom.org
+	[178.162.222.41])
+	by mail.ionic.de (Postfix) with ESMTPSA id 305D44F0030F;
+	Thu,  6 Sep 2018 14:16:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=ionic.de; s=default;
+	t=1536243418; bh=nFAMYMZ67kN0K7d4b5Nu7LT5yP/7xG/stGTQ4Z1f8II=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=aLGwOXfzUHtbdWuwbJHheXCKxmxFo1jeyYBr9QoBs0C/Tm7UnmE6nJEzGTtFI1XEG
+	+H9BGl0VBalomGjvlVzdqE74/AFqEJuyhQ6mkZEYV5mOXvxMDBQEqwBCttsfZuZqS5
+	SlFPjzPzYgoE8GzGdfIqiNje3Ho9CPVYPDO1PpMQ=
+From: Mihai Moldovan <ionic@ionic.de>
 To: grub-devel@gnu.org
-References: <949fe4dd-5350-e456-0792-cb0818ef26ef@molgen.mpg.de>
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Message-ID: <e4480529-da63-cf66-93e8-99bbd0395450@molgen.mpg.de>
-Date: Thu, 6 Sep 2018 16:02:52 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.9.1
-MIME-Version: 1.0
-In-Reply-To: <949fe4dd-5350-e456-0792-cb0818ef26ef@molgen.mpg.de>
-Content-Type: multipart/signed; protocol="application/pkcs7-signature";
-	micalg=sha-256; boundary="------------ms010803090005000600090004"
+Cc: Mihai Moldovan <ionic@ionic.de>
+Subject: [PATCH v2] osdep/linux: convert partition start to disk sector length.
+Date: Thu,  6 Sep 2018 16:16:39 +0200
+Message-Id: <20180906141639.3050-1-ionic@ionic.de>
+X-Mailer: git-send-email 2.15.1
+In-Reply-To: <20180906134009.GC29770@router-fw-old.i.net-space.pl>
+References: <20180906134009.GC29770@router-fw-old.i.net-space.pl>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 141.14.17.11
+X-Received-From: 87.98.244.45
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,151 +44,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Sep 2018 14:03:05 -0000
+X-List-Received-Date: Thu, 06 Sep 2018 14:17:07 -0000
 
-This is a cryptographically signed message in MIME format.
+When reading data off a disk, sector values are based on the disk sector
+length.
 
---------------ms010803090005000600090004
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
+Within grub_util_fd_open_device(), the start of the partition was taken
+directly from grub's partition information structure, which uses the
+internal sector length (currently 512b), but never transformed to the
+disk's sector length.
 
-Date: Thu, 6 Sep 2018 15:15:45 +0200
+Subsequent calculations were all wrong for devices that have a diverging
+sector length and the functions eventually skipped to the wrong stream
+location, reading invalid data.
 
-If executing `efibootmgr` fails, for example, because the system is
-booted in legacy mode, but with a mounted EFI System Partition, the
-error message mentions *efibootmgr*. To make it easier for users to work
-around that problem by skipping running `efibootmgr`, add the word to
-the description of the switch *no-nvram*, which skips the efibootmgr
-execution.
-
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Signed-off-by: Mihai Moldovan <ionic@ionic.de>
 ---
-v2: Add Signed-off-by line
+ grub-core/osdep/linux/hostdisk.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- util/grub-install.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/grub-core/osdep/linux/hostdisk.c b/grub-core/osdep/linux/hostdisk.c
+index 06179fca7..8b92f8528 100644
+--- a/grub-core/osdep/linux/hostdisk.c
++++ b/grub-core/osdep/linux/hostdisk.c
+@@ -374,7 +374,8 @@ grub_util_fd_open_device (const grub_disk_t disk, grub_disk_addr_t sector, int f
+     char dev[PATH_MAX];
+     grub_disk_addr_t part_start = 0;
+ 
+-    part_start = grub_partition_get_start (disk->partition);
++    part_start = grub_partition_get_start (disk->partition)
++                 >> (disk->log_sector_size - GRUB_DISK_SECTOR_BITS);
+ 
+     strncpy (dev, grub_util_biosdisk_get_osdev (disk), sizeof (dev) - 1);
+     dev[sizeof(dev) - 1] = '\0';
+-- 
+2.15.1
 
-diff --git a/util/grub-install.c b/util/grub-install.c
-index a44858198..335662a58 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -276,7 +276,7 @@ static struct argp_option options[] =3D {
-    N_("disk module to use (biosdisk or native). "
-       "This option is only available on BIOS target."), 2},
-   {"no-nvram", OPTION_NO_NVRAM, 0, 0,
--   N_("don't update the `boot-device'/`Boot*' NVRAM variables. "
-+   N_("don't run efibootmgr to update the `boot-device'/`Boot*' NVRAM va=
-riables. "
-       "This option is only available on EFI and IEEE1275 targets."), 2},=
-
-   {"skip-fs-probe",'s',0,      0,
-    N_("do not probe for filesystems in DEVICE"), 0},
---=20
-2.17.1
-
-
---------------ms010803090005000600090004
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCC
-EFowggUSMIID+qADAgECAgkA4wvV+K8l2YEwDQYJKoZIhvcNAQELBQAwgYIxCzAJBgNVBAYT
-AkRFMSswKQYDVQQKDCJULVN5c3RlbXMgRW50ZXJwcmlzZSBTZXJ2aWNlcyBHbWJIMR8wHQYD
-VQQLDBZULVN5c3RlbXMgVHJ1c3QgQ2VudGVyMSUwIwYDVQQDDBxULVRlbGVTZWMgR2xvYmFs
-Um9vdCBDbGFzcyAyMB4XDTE2MDIyMjEzMzgyMloXDTMxMDIyMjIzNTk1OVowgZUxCzAJBgNV
-BAYTAkRFMUUwQwYDVQQKEzxWZXJlaW4genVyIEZvZXJkZXJ1bmcgZWluZXMgRGV1dHNjaGVu
-IEZvcnNjaHVuZ3NuZXR6ZXMgZS4gVi4xEDAOBgNVBAsTB0RGTi1QS0kxLTArBgNVBAMTJERG
-Ti1WZXJlaW4gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkgMjCCASIwDQYJKoZIhvcNAQEBBQAD
-ggEPADCCAQoCggEBAMtg1/9moUHN0vqHl4pzq5lN6mc5WqFggEcVToyVsuXPztNXS43O+FZs
-FVV2B+pG/cgDRWM+cNSrVICxI5y+NyipCf8FXRgPxJiZN7Mg9mZ4F4fCnQ7MSjLnFp2uDo0p
-eQcAIFTcFV9Kltd4tjTTwXS1nem/wHdN6r1ZB+BaL2w8pQDcNb1lDY9/Mm3yWmpLYgHurDg0
-WUU2SQXaeMpqbVvAgWsRzNI8qIv4cRrKO+KA3Ra0Z3qLNupOkSk9s1FcragMvp0049ENF4N1
-xDkesJQLEvHVaY4l9Lg9K7/AjsMeO6W/VRCrKq4Xl14zzsjz9AkH4wKGMUZrAcUQDBHHWekC
-AwEAAaOCAXQwggFwMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUk+PYMiba1fFKpZFK4OpL
-4qIMz+EwHwYDVR0jBBgwFoAUv1kgNgB5oKAia4zV8mHSuCzLgkowEgYDVR0TAQH/BAgwBgEB
-/wIBAjAzBgNVHSAELDAqMA8GDSsGAQQBga0hgiwBAQQwDQYLKwYBBAGBrSGCLB4wCAYGZ4EM
-AQICMEwGA1UdHwRFMEMwQaA/oD2GO2h0dHA6Ly9wa2kwMzM2LnRlbGVzZWMuZGUvcmwvVGVs
-ZVNlY19HbG9iYWxSb290X0NsYXNzXzIuY3JsMIGGBggrBgEFBQcBAQR6MHgwLAYIKwYBBQUH
-MAGGIGh0dHA6Ly9vY3NwMDMzNi50ZWxlc2VjLmRlL29jc3ByMEgGCCsGAQUFBzAChjxodHRw
-Oi8vcGtpMDMzNi50ZWxlc2VjLmRlL2NydC9UZWxlU2VjX0dsb2JhbFJvb3RfQ2xhc3NfMi5j
-ZXIwDQYJKoZIhvcNAQELBQADggEBAIcL/z4Cm2XIVi3WO5qYi3FP2ropqiH5Ri71sqQPrhE4
-eTizDnS6dl2e6BiClmLbTDPo3flq3zK9LExHYFV/53RrtCyD2HlrtrdNUAtmB7Xts5et6u5/
-MOaZ/SLick0+hFvu+c+Z6n/XUjkurJgARH5pO7917tALOxrN5fcPImxHhPalR6D90Bo0fa3S
-PXez7vTXTf/D6OWST1k+kEcQSrCFWMBvf/iu7QhCnh7U3xQuTY+8npTD5+32GPg8SecmqKc2
-2CzeIs2LgtjZeOJVEqM7h0S2EQvVDFKvaYwPBt/QolOLV5h7z/0HJPT8vcP9SpIClxvyt7bP
-ZYoaorVyGTkwggWNMIIEdaADAgECAgwcOtRQhH7u81j4jncwDQYJKoZIhvcNAQELBQAwgZUx
-CzAJBgNVBAYTAkRFMUUwQwYDVQQKEzxWZXJlaW4genVyIEZvZXJkZXJ1bmcgZWluZXMgRGV1
-dHNjaGVuIEZvcnNjaHVuZ3NuZXR6ZXMgZS4gVi4xEDAOBgNVBAsTB0RGTi1QS0kxLTArBgNV
-BAMTJERGTi1WZXJlaW4gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkgMjAeFw0xNjExMDMxNTI0
-NDhaFw0zMTAyMjIyMzU5NTlaMGoxCzAJBgNVBAYTAkRFMQ8wDQYDVQQIDAZCYXllcm4xETAP
-BgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxhbmNrLUdlc2VsbHNjaGFmdDEVMBMG
-A1UEAwwMTVBHIENBIC0gRzAyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnhx4
-59Lh4WqgOs/Md04XxU2yFtfM15ZuJV0PZP7BmqSJKLLPyqmOrADfNdJ5PIGBto2JBhtRRBHd
-G0GROOvTRHjzOga95WOTeura79T21FWwwAwa29OFnD3ZplQs6HgdwQrZWNi1WHNJxn/4mA19
-rNEBUc5urSIpZPvZi5XmlF3v3JHOlx3KWV7mUteB4pwEEfGTg4npPAJbp2o7arxQdoIq+Pu2
-OsvqhD7Rk4QeaX+EM1QS4lqd1otW4hE70h/ODPy1xffgbZiuotWQLC6nIwa65Qv6byqlIX0q
-Zuu99Vsu+r3sWYsL5SBkgecNI7fMJ5tfHrjoxfrKl/ErTAt8GQIDAQABo4ICBTCCAgEwEgYD
-VR0TAQH/BAgwBgEB/wIBATAOBgNVHQ8BAf8EBAMCAQYwKQYDVR0gBCIwIDANBgsrBgEEAYGt
-IYIsHjAPBg0rBgEEAYGtIYIsAQEEMB0GA1UdDgQWBBTEiKUH7rh7qgwTv9opdGNSG0lwFjAf
-BgNVHSMEGDAWgBST49gyJtrV8UqlkUrg6kviogzP4TCBjwYDVR0fBIGHMIGEMECgPqA8hjpo
-dHRwOi8vY2RwMS5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1Yi9jcmwvY2Fjcmwu
-Y3JsMECgPqA8hjpodHRwOi8vY2RwMi5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1
-Yi9jcmwvY2FjcmwuY3JsMIHdBggrBgEFBQcBAQSB0DCBzTAzBggrBgEFBQcwAYYnaHR0cDov
-L29jc3AucGNhLmRmbi5kZS9PQ1NQLVNlcnZlci9PQ1NQMEoGCCsGAQUFBzAChj5odHRwOi8v
-Y2RwMS5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1Yi9jYWNlcnQvY2FjZXJ0LmNy
-dDBKBggrBgEFBQcwAoY+aHR0cDovL2NkcDIucGNhLmRmbi5kZS9nbG9iYWwtcm9vdC1nMi1j
-YS9wdWIvY2FjZXJ0L2NhY2VydC5jcnQwDQYJKoZIhvcNAQELBQADggEBABLpeD5FygzqOjj+
-/lAOy20UQOGWlx0RMuPcI4nuyFT8SGmK9lD7QCg/HoaJlfU/r78ex+SEide326evlFAoJXIF
-jVyzNltDhpMKrPIDuh2N12zyn1EtagqPL6hu4pVRzcBpl/F2HCvtmMx5K4WN1L1fmHWLcSap
-dhXLvAZ9RG/B3rqyULLSNN8xHXYXpmtvG0VGJAndZ+lj+BH7uvd3nHWnXEHC2q7iQlDUqg0a
-wIqWJgdLlx1Q8Dg/sodv0m+LN0kOzGvVDRCmowBdWGhhusD+duKV66pBl+qhC+4LipariWaM
-qK5ppMQROATjYeNRvwI+nDcEXr2vDaKmdbxgDVwwggWvMIIEl6ADAgECAgweKlJIhfynPMVG
-/KIwDQYJKoZIhvcNAQELBQAwajELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJheWVybjERMA8G
-A1UEBwwITXVlbmNoZW4xIDAeBgNVBAoMF01heC1QbGFuY2stR2VzZWxsc2NoYWZ0MRUwEwYD
-VQQDDAxNUEcgQ0EgLSBHMDIwHhcNMTcxMTE0MTEzNDE2WhcNMjAxMTEzMTEzNDE2WjCBizEL
-MAkGA1UEBhMCREUxIDAeBgNVBAoMF01heC1QbGFuY2stR2VzZWxsc2NoYWZ0MTQwMgYDVQQL
-DCtNYXgtUGxhbmNrLUluc3RpdHV0IGZ1ZXIgbW9sZWt1bGFyZSBHZW5ldGlrMQ4wDAYDVQQL
-DAVNUElNRzEUMBIGA1UEAwwLUGF1bCBNZW56ZWwwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw
-ggEKAoIBAQDIh/UR/AX/YQ48VWWDMLTYtXjYJyhRHMc81ZHMMoaoG66lWB9MtKRTnB5lovLZ
-enTIUyPsCrMhTqV9CWzDf6v9gOTWVxHEYqrUwK5H1gx4XoK81nfV8oGV4EKuVmmikTXiztGz
-peyDmOY8o/EFNWP7YuRkY/lPQJQBeBHYq9AYIgX4StuXu83nusq4MDydygVOeZC15ts0tv3/
-6WmibmZd1OZRqxDOkoBbY3Djx6lERohs3IKS6RKiI7e90rCSy9rtidJBOvaQS9wvtOSKPx0a
-+2pAgJEVzZFjOAfBcXydXtqXhcpOi2VCyl+7+LnnTz016JJLsCBuWEcB3kP9nJYNAgMBAAGj
-ggIxMIICLTAJBgNVHRMEAjAAMA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcD
-AgYIKwYBBQUHAwQwHQYDVR0OBBYEFHM0Mc3XjMLlhWpp4JufRELL4A/qMB8GA1UdIwQYMBaA
-FMSIpQfuuHuqDBO/2il0Y1IbSXAWMCAGA1UdEQQZMBeBFXBtZW56ZWxAbW9sZ2VuLm1wZy5k
-ZTB9BgNVHR8EdjB0MDigNqA0hjJodHRwOi8vY2RwMS5wY2EuZGZuLmRlL21wZy1nMi1jYS9w
-dWIvY3JsL2NhY3JsLmNybDA4oDagNIYyaHR0cDovL2NkcDIucGNhLmRmbi5kZS9tcGctZzIt
-Y2EvcHViL2NybC9jYWNybC5jcmwwgc0GCCsGAQUFBwEBBIHAMIG9MDMGCCsGAQUFBzABhido
-dHRwOi8vb2NzcC5wY2EuZGZuLmRlL09DU1AtU2VydmVyL09DU1AwQgYIKwYBBQUHMAKGNmh0
-dHA6Ly9jZHAxLnBjYS5kZm4uZGUvbXBnLWcyLWNhL3B1Yi9jYWNlcnQvY2FjZXJ0LmNydDBC
-BggrBgEFBQcwAoY2aHR0cDovL2NkcDIucGNhLmRmbi5kZS9tcGctZzItY2EvcHViL2NhY2Vy
-dC9jYWNlcnQuY3J0MEAGA1UdIAQ5MDcwDwYNKwYBBAGBrSGCLAEBBDARBg8rBgEEAYGtIYIs
-AQEEAwYwEQYPKwYBBAGBrSGCLAIBBAMGMA0GCSqGSIb3DQEBCwUAA4IBAQCQs6bUDROpFO2F
-Qz2FMgrdb39VEo8P3DhmpqkaIMC5ZurGbbAL/tAR6lpe4af682nEOJ7VW86ilsIJgm1j0ueY
-aOuL8jrN4X7IF/8KdZnnNnImW3QVni6TCcc+7+ggci9JHtt0IDCj5vPJBpP/dKXLCN4M+exl
-GXYpfHgxh8gclJPY1rquhQrihCzHfKB01w9h9tWZDVMtSoy9EUJFhCXw7mYUsvBeJwZesN2B
-fndPkrXx6XWDdU3S1LyKgHlLIFtarLFm2Hb5zAUR33h+26cN6ohcGqGEEzgIG8tXS8gztEaj
-1s2RyzmKd4SXTkKR3GhkZNVWy+gM68J7jP6zzN+cMYIDmjCCA5YCAQEwejBqMQswCQYDVQQG
-EwJERTEPMA0GA1UECAwGQmF5ZXJuMREwDwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4
-LVBsYW5jay1HZXNlbGxzY2hhZnQxFTATBgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzF
-RvyiMA0GCWCGSAFlAwQCAQUAoIIB8TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqG
-SIb3DQEJBTEPFw0xODA5MDYxNDAyNTJaMC8GCSqGSIb3DQEJBDEiBCD9c/nuAGqjesSgwO1K
-K7llBHb66w+tKH0S5dS59OMr6zBsBgkqhkiG9w0BCQ8xXzBdMAsGCWCGSAFlAwQBKjALBglg
-hkgBZQMEAQIwCgYIKoZIhvcNAwcwDgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcG
-BSsOAwIHMA0GCCqGSIb3DQMCAgEoMIGJBgkrBgEEAYI3EAQxfDB6MGoxCzAJBgNVBAYTAkRF
-MQ8wDQYDVQQIDAZCYXllcm4xETAPBgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxh
-bmNrLUdlc2VsbHNjaGFmdDEVMBMGA1UEAwwMTVBHIENBIC0gRzAyAgweKlJIhfynPMVG/KIw
-gYsGCyqGSIb3DQEJEAILMXygejBqMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmF5ZXJuMREw
-DwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4LVBsYW5jay1HZXNlbGxzY2hhZnQxFTAT
-BgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzFRvyiMA0GCSqGSIb3DQEBAQUABIIBAG+7
-Yb1MqtxAsCbCoO9WjnpjhA/9HT/CO9xH1DSwBDZrBvPcxhduJZC/W6gsQ2d9WFYu5+JAWK/N
-QYyVpJwC20nfznoea75ZaA4TTcQr+6Iv9A5y7nCZ4VT7BAB+NsVqU+rUCt0srdF5rBUeaJST
-jAT/evE23213lGnQ8xbplsGnbSVzHW2RhjavXtGVcE7z76Ra2OC2e6t0laQEBK7aK44eswre
-UF7fAVl9U7TeeqGi8P4ektwleUK103VMWZ/waL97lt4oDegvQwVk8czxYYLS8xdres/djNa0
-cfghEJo7uiQiyXghVu4boI6jnh8li+tOc8b9/xL63bJ2QrqWrKUAAAAAAAA=
---------------ms010803090005000600090004--
 
