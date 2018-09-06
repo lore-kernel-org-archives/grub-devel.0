@@ -1,59 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fxsEM-0000Uc-C7
-	for mharc-grub-devel@gnu.org; Thu, 06 Sep 2018 07:13:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54056)
+	id 1fxtrh-0004es-AJ
+	for mharc-grub-devel@gnu.org; Thu, 06 Sep 2018 08:58:29 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52431)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dpsmith.dev@gmail.com>) id 1fxsEI-0000SV-31
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 07:13:43 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1fxtrf-0004el-US
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 08:58:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dpsmith.dev@gmail.com>) id 1fxsEE-0003Xv-Dl
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 07:13:40 -0400
-Received: from mail-ua1-x941.google.com ([2607:f8b0:4864:20::941]:41264)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <dpsmith.dev@gmail.com>)
-	id 1fxsEE-0003TH-56
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 07:13:38 -0400
-Received: by mail-ua1-x941.google.com with SMTP id h1-v6so8368722uao.8
-	for <grub-devel@gnu.org>; Thu, 06 Sep 2018 04:13:32 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:content-transfer-encoding;
-	bh=yLI9Xit6+Jv8/cjp3Ar2Jab7adwD1t9kbJpzGzUHr4Y=;
-	b=cIKAtNmEiVis9moehDNo4xLrVYpayxaKHLW6gKWX6ZDCfHc0f87FH631U0Xe1m8QgT
-	pLF8G0xpRwXChqisaBcypdziqZJiWhhyXsSom6OnPm6F9L1zLZJZT0Xt3zm9So4ekWf0
-	M8PI8ZEbGun6yeNakoAuhjQDBY9PUvA0rx5vEmFejA1Ahk3OniZAcUlI1xUHK1U1l3vv
-	21L1w9xkZpS96XQ6palzd5zmoplkhqfIbRpHCji6914/R7a6u+QLPyfnWI7U6b2Iy6T0
-	e/5KvSLWXUG46pccmr3VbhteBCAGFmf/QeZ+vvPxUTLrYC62s5C5ouGTM7rV6I7TSIY+
-	BQ2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:content-transfer-encoding;
-	bh=yLI9Xit6+Jv8/cjp3Ar2Jab7adwD1t9kbJpzGzUHr4Y=;
-	b=S1GJX8lsCF8VS9YetgTwdKmEhZhzcr2xE3ZHFSfIw9oOwxFz17MkqcmLPNWBpl/hPZ
-	hkifSgUR6IvJm1QvXydKwZXAdh8vSwKN2qsZnVhQ36wyC5YVbnaXUQLjbsywxdzxKH/w
-	rbWcliW2KDLlzIsWGKqvkV5VX/hWT6Fj3F9wN69Jovqzx45MPpuqYxDg+aasJwjmSRtz
-	kVzrLoofMIf5261xCnxgJ2nmCYNNdRd/c9xTtL4k6CtHqB7R+F4vwrdM1CcZMJfJwcyk
-	t6rP7KASej9MZ1+ULHaPc0mmTKKkYIQMZst3t3bqtXVXwOEYVvZRi5aJlajRtOYUQX96
-	7CWQ==
-X-Gm-Message-State: APzg51D1KsBkLcmBpIZiocdYzK1hv0XYOoNpleZ7AE1lncT5SlQmTwiN
-	632nNF23G4wEAIzxiw5CWrT+0cYblFE4cnCCq/v1WazF
-X-Google-Smtp-Source: ANB0Vdb0Ezi+QwWQhCcSA5vn4YX8oFcemMNGlM3dE2yU6QJq1kFVXk/wTtEsTEqJ3tJksaJkbxNZ0Ry2WwBkl3vKu7E=
-X-Received: by 2002:ab0:30a8:: with SMTP id b8-v6mr746769uam.169.1536232412022;
-	Thu, 06 Sep 2018 04:13:32 -0700 (PDT)
-MIME-Version: 1.0
-References: <CAMtGqN93J+Psc0=e7rD471VgTbaVUoT9gsx-uhJ-6oZz9JW8uA@mail.gmail.com>
-In-Reply-To: <CAMtGqN93J+Psc0=e7rD471VgTbaVUoT9gsx-uhJ-6oZz9JW8uA@mail.gmail.com>
-From: Daniel Smith <dpsmith.dev@gmail.com>
-Date: Thu, 6 Sep 2018 07:13:07 -0400
-Message-ID: <CADAP9AW+8_xh2d9vn8ou0wJ-MYLJKEEo98RApKi2nL+Z0TBJFg@mail.gmail.com>
-Subject: Re: Requirements to start Grub properly
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4864:20::941
+	(envelope-from <dkiper@net-space.pl>) id 1fxtra-0004S7-Vj
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 08:58:27 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:48755)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1fxtra-0004Lo-Is
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 08:58:22 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
+	id S1787282AbeIFM6T (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 6 Sep 2018 14:58:19 +0200
+Date: Thu, 6 Sep 2018 14:58:19 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Paul Menzel <paulepanter@users.sourceforge.net>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v3] Makefile.am: Add `all_video` to `default_payload.elf`
+Message-ID: <20180906125819.GA29770@router-fw-old.i.net-space.pl>
+References: <1492251954.3639.117.camel@users.sourceforge.net>
+	<fc8e835b-b518-4d9c-711e-bc9a4a862722@gmail.com>
+	<1492371090.2561.114.camel@users.sourceforge.net>
+	<1492379105.2561.128.camel@users.sourceforge.net>
+	<1521620881.7171.736.camel@users.sourceforge.net>
+	<6015a3c54b12e48c50387beb335e4b5c06ed1df0.camel@users.sourceforge.net>
+	<20180424102006.GB13459@router-fw-old.local.net-space.pl>
+	<fc81b9617c1d19ca386b7d759dfbb789380c1596.camel@users.sourceforge.net>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <fc81b9617c1d19ca386b7d759dfbb789380c1596.camel@users.sourceforge.net>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,37 +48,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Sep 2018 11:13:43 -0000
+X-List-Received-Date: Thu, 06 Sep 2018 12:58:28 -0000
 
-On Wed, Aug 15, 2018 at 3:04 PM Jeremy Fields <fieldsjd@critical.com> wrote=
-:
+On Thu, Aug 09, 2018 at 08:20:07AM +0200, Paul Menzel wrote:
+> Date: Sun, 16 Apr 2017 21:02:58 +0200
 >
-> Hello Grub developers;
+> The module `all_video` is used in `util/grub.d/00_header.in`, and
+> included for grub-pc by default.
+>
+> To make it easier to load such a GRUB configuration from disk with a
+> GRUB built as a coreboot payload, add this module also to
+> `default_payload.elf` by default. That avoids a missing module error by
+> GRUB, forcing the user to hit enter during the start process.
+>
+>     error: file `/boot/grub/i386-coreboot/all_video.mod' not found.
+>
 
-Greetings Jeremy.
+Lack of of SOB... :-((( Otherwise LGTM. If I get your SOB in a reply
+to this email or something like that then I will get this patch...
 
-> I'm working on a project similar to Intel's trusted boot (tboot) project =
-(1) that uses Intel's TXT features to call the special GETSEC[SENTER] instr=
-uction. If I try to start Grub at any point after executing that instructio=
-n, Grub loads in its minimal mode, cannot find any partitions, and has almo=
-st no commands available. Grub works fine when utilizing AMD's equivalent s=
-ecure kernel initialize (SKINIT) function.
-
-I am glad to see others interested in using x86 late-launch
-capabilities. I too am working on late launch in an effort to make it
-more accessible across AMD and Intel, please see my presentation at
-PSEC[1] and the project git repo[2] or in depth details. The project
-is still in its infancy with my time split between code and
-documentation but we have a goal to have an end-to-end capability
-later this year. The part of the approach we are taking that might be
-of interest to you is that we are working to enable grub to initiate
-the late launch itself. I am not sure about your approach, but if you
-think the approach we are taking would work for you, we would enjoy
-more people/groups to join in.
-
-[1] https://www.platformsecuritysummit.com/2018/speaker/smith/
-[2] https://github.com/TrenchBoot/trenchboot
-
-V/r,
-Daniel P. Smith
+Daniel
 
