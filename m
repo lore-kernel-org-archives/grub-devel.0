@@ -1,34 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1fxukS-0003CZ-7Q
-	for mharc-grub-devel@gnu.org; Thu, 06 Sep 2018 09:55:04 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42479)
+	id 1fxusF-0007Rw-FW
+	for mharc-grub-devel@gnu.org; Thu, 06 Sep 2018 10:03:07 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45644)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1fxukQ-0003CP-2Y
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 09:55:02 -0400
+	(envelope-from <pmenzel@molgen.mpg.de>) id 1fxus9-0007Re-MK
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 10:03:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1fxukL-0006jj-W9
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 09:55:01 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:50013 helo=mx1.molgen.mpg.de)
+	(envelope-from <pmenzel@molgen.mpg.de>) id 1fxus3-00076y-PW
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 10:03:01 -0400
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:33429 helo=mx1.molgen.mpg.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
-	id 1fxukL-0006g6-Ks
-	for grub-devel@gnu.org; Thu, 06 Sep 2018 09:54:57 -0400
+	id 1fxus3-00075k-Cb
+	for grub-devel@gnu.org; Thu, 06 Sep 2018 10:02:55 -0400
 Received: from keineahnung.molgen.mpg.de (keineahnung.molgen.mpg.de
 	[141.14.17.193])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested) (Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id F418B2012D0DC2
-	for <grub-devel@gnu.org>; Thu,  6 Sep 2018 15:54:47 +0200 (CEST)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id D0AC52012BA077
+	for <grub-devel@gnu.org>; Thu,  6 Sep 2018 16:02:52 +0200 (CEST)
+Subject: [PATCH v2] grub-install: Mention *efibootmgr* in `no-nvram`
+	description
 To: grub-devel@gnu.org
+References: <949fe4dd-5350-e456-0792-cb0818ef26ef@molgen.mpg.de>
 From: Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: [PATCH] grub-install: Mention *efibootmgr* in no-nvram description
-Message-ID: <949fe4dd-5350-e456-0792-cb0818ef26ef@molgen.mpg.de>
-Date: Thu, 6 Sep 2018 15:54:47 +0200
+Message-ID: <e4480529-da63-cf66-93e8-99bbd0395450@molgen.mpg.de>
+Date: Thu, 6 Sep 2018 16:02:52 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.9.1
 MIME-Version: 1.0
+In-Reply-To: <949fe4dd-5350-e456-0792-cb0818ef26ef@molgen.mpg.de>
 Content-Type: multipart/signed; protocol="application/pkcs7-signature";
-	micalg=sha-256; boundary="------------ms020309000702060703090104"
+	micalg=sha-256; boundary="------------ms010803090005000600090004"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 141.14.17.11
 X-BeenThere: grub-devel@gnu.org
@@ -42,26 +45,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Sep 2018 13:55:03 -0000
+X-List-Received-Date: Thu, 06 Sep 2018 14:03:05 -0000
 
 This is a cryptographically signed message in MIME format.
 
---------------ms020309000702060703090104
+--------------ms010803090005000600090004
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: quoted-printable
 
 Date: Thu, 6 Sep 2018 15:15:45 +0200
 
-If executing `efibootmgr` fails, for example, because the system is boote=
-d in=20
-legacy mode, but with a mounted EFI System Partition, the error message
-mentions *efibootmgr*. To make it easier for users to work around that
-problem by skipping running `efibootmgr`, add the word to the description=
- of
-the switch *no-nvram*, which skips the efibootmgr execution.
+If executing `efibootmgr` fails, for example, because the system is
+booted in legacy mode, but with a mounted EFI System Partition, the
+error message mentions *efibootmgr*. To make it easier for users to work
+around that problem by skipping running `efibootmgr`, add the word to
+the description of the switch *no-nvram*, which skips the efibootmgr
+execution.
 
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
 ---
+v2: Add Signed-off-by line
+
  util/grub-install.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
@@ -84,7 +89,7 @@ riables. "
 2.17.1
 
 
---------------ms020309000702060703090104
+--------------ms010803090005000600090004
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -172,19 +177,19 @@ fndPkrXx6XWDdU3S1LyKgHlLIFtarLFm2Hb5zAUR33h+26cN6ohcGqGEEzgIG8tXS8gztEaj
 EwJERTEPMA0GA1UECAwGQmF5ZXJuMREwDwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4
 LVBsYW5jay1HZXNlbGxzY2hhZnQxFTATBgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzF
 RvyiMA0GCWCGSAFlAwQCAQUAoIIB8TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqG
-SIb3DQEJBTEPFw0xODA5MDYxMzU0NDdaMC8GCSqGSIb3DQEJBDEiBCBaLeCQ0M790WmxjFD3
-DEHF3IUkQCiNt4aaZj+HxKYROTBsBgkqhkiG9w0BCQ8xXzBdMAsGCWCGSAFlAwQBKjALBglg
+SIb3DQEJBTEPFw0xODA5MDYxNDAyNTJaMC8GCSqGSIb3DQEJBDEiBCD9c/nuAGqjesSgwO1K
+K7llBHb66w+tKH0S5dS59OMr6zBsBgkqhkiG9w0BCQ8xXzBdMAsGCWCGSAFlAwQBKjALBglg
 hkgBZQMEAQIwCgYIKoZIhvcNAwcwDgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcG
 BSsOAwIHMA0GCCqGSIb3DQMCAgEoMIGJBgkrBgEEAYI3EAQxfDB6MGoxCzAJBgNVBAYTAkRF
 MQ8wDQYDVQQIDAZCYXllcm4xETAPBgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxh
 bmNrLUdlc2VsbHNjaGFmdDEVMBMGA1UEAwwMTVBHIENBIC0gRzAyAgweKlJIhfynPMVG/KIw
 gYsGCyqGSIb3DQEJEAILMXygejBqMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmF5ZXJuMREw
 DwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4LVBsYW5jay1HZXNlbGxzY2hhZnQxFTAT
-BgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzFRvyiMA0GCSqGSIb3DQEBAQUABIIBAFkS
-KRRGQVvQLb9oMyJgb+4Tfh1rXH5WNwfS+/HQo9MBw8yo8ixIgKLEANG56qLRiCTo0PjdR6wd
-73l2upGf1zrk23aGaXYnt8QXn/npXQ9HsZ5t1ODw0sWQjh+uxKtVZ6nOmq/PwW6aC+T8Q1ik
-I9WrN3OR/3EXKp+BWL4GZFhbxd/60v9dbKaR6CF7T8To6+G2759GKP24++2s6OlyQI71EN1H
-xZTuaeJGusehYnCO/9vrbbTf1AqN7M/aJmstnhuCSKBGTVlIVAOpGUwG9w/fCSsSq1QJa8ZZ
-iiKxPSfFo1rG5ka1vzi/eOeTajSQsqqAJr2pjQF9QhjJkRsZQpoAAAAAAAA=
---------------ms020309000702060703090104--
+BgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzFRvyiMA0GCSqGSIb3DQEBAQUABIIBAG+7
+Yb1MqtxAsCbCoO9WjnpjhA/9HT/CO9xH1DSwBDZrBvPcxhduJZC/W6gsQ2d9WFYu5+JAWK/N
+QYyVpJwC20nfznoea75ZaA4TTcQr+6Iv9A5y7nCZ4VT7BAB+NsVqU+rUCt0srdF5rBUeaJST
+jAT/evE23213lGnQ8xbplsGnbSVzHW2RhjavXtGVcE7z76Ra2OC2e6t0laQEBK7aK44eswre
+UF7fAVl9U7TeeqGi8P4ektwleUK103VMWZ/waL97lt4oDegvQwVk8czxYYLS8xdres/djNa0
+cfghEJo7uiQiyXghVu4boI6jnh8li+tOc8b9/xL63bJ2QrqWrKUAAAAAAAA=
+--------------ms010803090005000600090004--
 
