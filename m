@@ -1,29 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g0Lvl-0006ib-Gu
-	for mharc-grub-devel@gnu.org; Thu, 13 Sep 2018 03:20:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52482)
+	id 1g0Mg0-00021L-77
+	for mharc-grub-devel@gnu.org; Thu, 13 Sep 2018 04:08:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34474)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1g0Lvj-0006hN-Pq
-	for grub-devel@gnu.org; Thu, 13 Sep 2018 03:20:48 -0400
+	(envelope-from <mchang@suse.com>) id 1g0Mfy-00021C-9j
+	for grub-devel@gnu.org; Thu, 13 Sep 2018 04:08:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1g0Lvg-0001H5-L6
-	for grub-devel@gnu.org; Thu, 13 Sep 2018 03:20:47 -0400
-Received: from smtp2.provo.novell.com ([137.65.250.81]:41578)
+	(envelope-from <mchang@suse.com>) id 1g0Mfs-0003VV-Fe
+	for grub-devel@gnu.org; Thu, 13 Sep 2018 04:08:34 -0400
+Received: from smtp2.provo.novell.com ([137.65.250.81]:32893)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1g0Lvg-0001GY-Bj
-	for grub-devel@gnu.org; Thu, 13 Sep 2018 03:20:44 -0400
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1g0Mfs-0003UT-6h
+	for grub-devel@gnu.org; Thu, 13 Sep 2018 04:08:28 -0400
 Received: from mazu (prv-ext-foundry1int.gns.novell.com [137.65.251.240])
 	by smtp2.provo.novell.com with ESMTP (TLS encrypted);
-	Thu, 13 Sep 2018 01:20:37 -0600
-Date: Thu, 13 Sep 2018 15:20:34 +0800
+	Thu, 13 Sep 2018 02:08:24 -0600
+Date: Thu, 13 Sep 2018 16:08:20 +0800
 From: Michael Chang <mchang@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Martin Wilck <martin.wilck@suse.com>
-Subject: [PATCH V1] hostdisk: Fix linux disk cache workaround on multipath
-	disks
-Message-ID: <20180913072034.g7fbfnzify7zvouw@mazu>
-Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Martin Wilck <martin.wilck@suse.com>
+Subject: [PATCH] msdos: Fix overflow in converting partition start and length
+	into 512B blocks
+Message-ID: <20180913080820.z5mic4tz55a6xtkx@mazu>
+Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
@@ -41,57 +39,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Sep 2018 07:20:48 -0000
+X-List-Received-Date: Thu, 13 Sep 2018 08:08:35 -0000
 
-In grub-core/osdep/linux/hostdisk.c::grub_util_fd_open_device() there's comment
-about linux disk cache issue as below:
+When booting from NVME SSD with 4k sector size, it fails with the message.
 
-  /* Linux has a bug that the disk cache for a whole disk is not consistent
-     with the one for a partition of the disk.  */
-  {
-    ....
-  }
+error: attempt to read or write outside of partition.
 
-As the input argument of grub_util_fd_open_device() is using address in unit of
-sector size offset from the "disk", and in a bid to avoid Linux disk cache
-inconsistency problem described by comment above, grub translates the address
-again into the address offset from partition that has encompassed it, then use
-that partition device in place of disk device.
-
-The problem we encountered was that installing grub into multipath disk's
-partition didn't work reliably. It boiled down to the disk cache problem
-described above as strace result shown it was still using the whole disk
-device, not the partition device we would expect.
-
-This patch fixes the problem by adding the missing "/dev/dm-" name scheme
-handling in grub_hostdisk_linux_find_partition(). After applying the patch
-problem gets solved and we would like to have this fixing patch upstreamed as
-it looks good material to be.
-
-v1: Rework commit message.
+This patch fixes the problem by fixing overflow in converting partition start
+and length into 512B blocks.
 
 Signed-off-by: Michael Chang <mchang@suse.com>
 ---
- grub-core/osdep/linux/hostdisk.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ grub-core/partmap/msdos.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/grub-core/osdep/linux/hostdisk.c b/grub-core/osdep/linux/hostdisk.c
-index 06179fca7..ed530bdc4 100644
---- a/grub-core/osdep/linux/hostdisk.c
-+++ b/grub-core/osdep/linux/hostdisk.c
-@@ -263,6 +263,12 @@ grub_hostdisk_linux_find_partition (char *dev, grub_disk_addr_t sector)
-       p = real_dev + len;
-       format = "-part%d";
-     }
-+  else if (strncmp (real_dev, "/dev/dm-",
-+		    sizeof ("/dev/dm-") - 1) == 0)
-+    {
-+      p = real_dev + len - 1;
-+      format = "%d";
-+    }
-   else if (real_dev[len - 1] >= '0' && real_dev[len - 1] <= '9')
-     {
-       p = real_dev + len;
+diff --git a/grub-core/partmap/msdos.c b/grub-core/partmap/msdos.c
+index 6d4b455a1..7b8e45076 100644
+--- a/grub-core/partmap/msdos.c
++++ b/grub-core/partmap/msdos.c
+@@ -175,9 +175,9 @@ grub_partition_msdos_iterate (grub_disk_t disk,
+ 	  e = mbr.entries + p.index;
+ 
+ 	  p.start = p.offset
+-	    + (grub_le_to_cpu32 (e->start)
++	    + ((grub_disk_addr_t)grub_le_to_cpu32 (e->start)
+ 	       << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS)) - delta;
+-	  p.len = grub_le_to_cpu32 (e->length)
++	  p.len = (grub_uint64_t)grub_le_to_cpu32 (e->length)
+ 	    << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS);
+ 	  p.msdostype = e->type;
+ 
+@@ -210,7 +210,7 @@ grub_partition_msdos_iterate (grub_disk_t disk,
+ 	  if (grub_msdos_partition_is_extended (e->type))
+ 	    {
+ 	      p.offset = ext_offset
+-		+ (grub_le_to_cpu32 (e->start)
++		+ ((grub_disk_addr_t)grub_le_to_cpu32 (e->start)
+ 		   << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS));
+ 	      if (! ext_offset)
+ 		ext_offset = p.offset;
+@@ -294,9 +294,9 @@ pc_partition_map_embed (struct grub_disk *disk, unsigned int *nsectors,
+ 
+ 	  if (!grub_msdos_partition_is_empty (e->type)
+ 	      && end > offset
+-	      + (grub_le_to_cpu32 (e->start)
++	      + ((grub_disk_addr_t)grub_le_to_cpu32 (e->start)
+ 		 << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS)))
+-	    end = offset + (grub_le_to_cpu32 (e->start)
++	    end = offset + ((grub_disk_addr_t)grub_le_to_cpu32 (e->start)
+ 			    << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS));
+ 
+ 	  /* If this is a GPT partition, this MBR is just a dummy.  */
+@@ -312,7 +312,7 @@ pc_partition_map_embed (struct grub_disk *disk, unsigned int *nsectors,
+ 	  if (grub_msdos_partition_is_extended (e->type))
+ 	    {
+ 	      offset = ext_offset 
+-		+ (grub_le_to_cpu32 (e->start) 
++		+ ((grub_disk_addr_t)grub_le_to_cpu32 (e->start)
+ 		   << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS));
+ 	      if (! ext_offset)
+ 		ext_offset = offset;
 -- 
 2.13.6
 
