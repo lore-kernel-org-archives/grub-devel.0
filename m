@@ -1,33 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g0Mg0-00021L-77
-	for mharc-grub-devel@gnu.org; Thu, 13 Sep 2018 04:08:36 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34474)
+	id 1g0bhH-0006ih-5B
+	for mharc-grub-devel@gnu.org; Thu, 13 Sep 2018 20:10:55 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58076)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1g0Mfy-00021C-9j
-	for grub-devel@gnu.org; Thu, 13 Sep 2018 04:08:35 -0400
+	(envelope-from <micah.parrish@hpe.com>) id 1g0bhE-0006iB-SZ
+	for grub-devel@gnu.org; Thu, 13 Sep 2018 20:10:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1g0Mfs-0003VV-Fe
-	for grub-devel@gnu.org; Thu, 13 Sep 2018 04:08:34 -0400
-Received: from smtp2.provo.novell.com ([137.65.250.81]:32893)
+	(envelope-from <micah.parrish@hpe.com>) id 1g0bh6-00078r-75
+	for grub-devel@gnu.org; Thu, 13 Sep 2018 20:10:50 -0400
+Received: from g4t3426.houston.hpe.com ([15.241.140.75]:15871)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1g0Mfs-0003UT-6h
-	for grub-devel@gnu.org; Thu, 13 Sep 2018 04:08:28 -0400
-Received: from mazu (prv-ext-foundry1int.gns.novell.com [137.65.251.240])
-	by smtp2.provo.novell.com with ESMTP (TLS encrypted);
-	Thu, 13 Sep 2018 02:08:24 -0600
-Date: Thu, 13 Sep 2018 16:08:20 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH] msdos: Fix overflow in converting partition start and length
-	into 512B blocks
-Message-ID: <20180913080820.z5mic4tz55a6xtkx@mazu>
-Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(Exim 4.71) (envelope-from <micah.parrish@hpe.com>)
+	id 1g0bh5-00075g-U1
+	for grub-devel@gnu.org; Thu, 13 Sep 2018 20:10:44 -0400
+Received: from [0.0.0.0] (cce02cs4046-fa12-z.ams.hpecore.net [15.203.233.87])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128
+	bits)) (No client certificate requested)
+	by g4t3426.houston.hpe.com (Postfix) with ESMTPS id DFC8954;
+	Fri, 14 Sep 2018 00:10:39 +0000 (UTC)
+To: grub-devel@gnu.org
+From: Micah Parrish <micah.parrish@hpe.com>
+Subject: efinet SNP issue affects iscsi boot
+Cc: sriram-s@hpe.com
+Message-ID: <75251d29-74e4-bb95-317d-bccea34e37fa@hpe.com>
+Date: Thu, 13 Sep 2018 18:06:15 -0600
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.9.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: NeoMutt/20170421 (1.8.2)
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 137.65.250.81
+X-Received-From: 15.241.140.75
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -39,67 +43,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Sep 2018 08:08:35 -0000
+X-List-Received-Date: Fri, 14 Sep 2018 00:10:53 -0000
 
-When booting from NVME SSD with 4k sector size, it fails with the message.
+Hi, new subscriber here.=C2=A0 We have a problem with Grub 2 and its use =
+of=20
+SNP instead of MNP.=C2=A0 Our UEFI driver for a network card parses the=20
+relevant DHCP options for iSCSI boot, generates an iBFT table, then gets=20
+closed by Grub when it opens the SNP interface. The driver removes the=20
+iBFT table as part of normal unload cleanup.=C2=A0 I think this should ha=
+ppen=20
+with the Tianocore UEFI reference driver as well.=C2=A0 The problem is of=
+ten=20
+masked or does not occur when there are multiple network ports enabled.=C2=
+=A0=20
+It occurs with several different vendors NICs.
 
-error: attempt to read or write outside of partition.
+Possible solutions I see:
 
-This patch fixes the problem by fixing overflow in converting partition start
-and length into 512B blocks.
+1. Grub parses the DHCP options and creates its own iBFT.
 
-Signed-off-by: Michael Chang <mchang@suse.com>
----
- grub-core/partmap/msdos.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+2. Grub copies the already generated iBFT before destroying the interface=
+.
 
-diff --git a/grub-core/partmap/msdos.c b/grub-core/partmap/msdos.c
-index 6d4b455a1..7b8e45076 100644
---- a/grub-core/partmap/msdos.c
-+++ b/grub-core/partmap/msdos.c
-@@ -175,9 +175,9 @@ grub_partition_msdos_iterate (grub_disk_t disk,
- 	  e = mbr.entries + p.index;
- 
- 	  p.start = p.offset
--	    + (grub_le_to_cpu32 (e->start)
-+	    + ((grub_disk_addr_t)grub_le_to_cpu32 (e->start)
- 	       << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS)) - delta;
--	  p.len = grub_le_to_cpu32 (e->length)
-+	  p.len = (grub_uint64_t)grub_le_to_cpu32 (e->length)
- 	    << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS);
- 	  p.msdostype = e->type;
- 
-@@ -210,7 +210,7 @@ grub_partition_msdos_iterate (grub_disk_t disk,
- 	  if (grub_msdos_partition_is_extended (e->type))
- 	    {
- 	      p.offset = ext_offset
--		+ (grub_le_to_cpu32 (e->start)
-+		+ ((grub_disk_addr_t)grub_le_to_cpu32 (e->start)
- 		   << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS));
- 	      if (! ext_offset)
- 		ext_offset = p.offset;
-@@ -294,9 +294,9 @@ pc_partition_map_embed (struct grub_disk *disk, unsigned int *nsectors,
- 
- 	  if (!grub_msdos_partition_is_empty (e->type)
- 	      && end > offset
--	      + (grub_le_to_cpu32 (e->start)
-+	      + ((grub_disk_addr_t)grub_le_to_cpu32 (e->start)
- 		 << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS)))
--	    end = offset + (grub_le_to_cpu32 (e->start)
-+	    end = offset + ((grub_disk_addr_t)grub_le_to_cpu32 (e->start)
- 			    << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS));
- 
- 	  /* If this is a GPT partition, this MBR is just a dummy.  */
-@@ -312,7 +312,7 @@ pc_partition_map_embed (struct grub_disk *disk, unsigned int *nsectors,
- 	  if (grub_msdos_partition_is_extended (e->type))
- 	    {
- 	      offset = ext_offset 
--		+ (grub_le_to_cpu32 (e->start) 
-+		+ ((grub_disk_addr_t)grub_le_to_cpu32 (e->start)
- 		   << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS));
- 	      if (! ext_offset)
- 		ext_offset = offset;
--- 
-2.13.6
+3. Grub opens the network interface MNP instead of SNP.
+
+Although I am a neophyte at grub and UEFI development, I would like to=20
+start a discussion on possible solutions.=C2=A0 Has anyone else seen this=
+?
+
+
+Micah Parrish
+micah.parrish@hpe.com
+Linux OS Engineer
+Hewlett-Packard Enterprise
 
 
