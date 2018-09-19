@@ -1,45 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g2f5X-0005Qi-1S
-	for mharc-grub-devel@gnu.org; Wed, 19 Sep 2018 12:12:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43602)
+	id 1g2hL8-000838-Lk
+	for mharc-grub-devel@gnu.org; Wed, 19 Sep 2018 14:36:42 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60596)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1g2f5V-0005M5-P2
-	for grub-devel@gnu.org; Wed, 19 Sep 2018 12:12:26 -0400
+	(envelope-from <kreijack@libero.it>) id 1g2hL6-000831-C4
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 14:36:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1g2f5R-0002r6-SK
-	for grub-devel@gnu.org; Wed, 19 Sep 2018 12:12:25 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:43749)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1g2f5R-0002pO-Em
-	for grub-devel@gnu.org; Wed, 19 Sep 2018 12:12:21 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
-	id S1870422AbeISQMS (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 19 Sep 2018 18:12:18 +0200
-Date: Wed, 19 Sep 2018 18:12:18 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: phcoder@gmail.com
-Cc: dkiper@net-space.pl, The development of GNU GRUB <grub-devel@gnu.org>,
-	Paul Menzel <paulepanter@users.sourceforge.net>
-Subject: Re: [PATCH v3] Makefile.am: Add `all_video` to `default_payload.elf`
-Message-ID: <20180919161218.GL7003@router-fw-old.i.net-space.pl>
-References: <fc8e835b-b518-4d9c-711e-bc9a4a862722@gmail.com>
-	<1492371090.2561.114.camel@users.sourceforge.net>
-	<1492379105.2561.128.camel@users.sourceforge.net>
-	<1521620881.7171.736.camel@users.sourceforge.net>
-	<6015a3c54b12e48c50387beb335e4b5c06ed1df0.camel@users.sourceforge.net>
-	<20180424102006.GB13459@router-fw-old.local.net-space.pl>
-	<fc81b9617c1d19ca386b7d759dfbb789380c1596.camel@users.sourceforge.net>
-	<20180906125819.GA29770@router-fw-old.i.net-space.pl>
-	<CAEaD8JNz2EOs9zxRW5Kt9s4czkS8TawL=xo9nbwG=3-EoPLM0g@mail.gmail.com>
-	<20180906132124.GB29770@router-fw-old.i.net-space.pl>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180906132124.GB29770@router-fw-old.i.net-space.pl>
-User-Agent: Mutt/1.3.28i
+	(envelope-from <kreijack@libero.it>) id 1g2hL2-0002SJ-1s
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 14:36:40 -0400
+Received: from smtp-33-i6.italiaonline.it ([213.209.14.33]:56340
+	helo=libero.it)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1g2hL1-0002P0-NJ
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 14:36:35 -0400
+Received: from venice.bhome ([94.38.18.13]) by smtp-33.iol.local with ESMTPA
+	id 2hKygfwlcQGOz2hKzgVYWe; Wed, 19 Sep 2018 20:36:33 +0200
+x-libjamoibt: 1601
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2014;
+	t=1537382193; bh=h+MVSqnRlAlWQ/7Bhq7lFOLE/v0DWeOjkU0L6qMnQq0=;
+	h=From:To:Cc:Subject:Date;
+	b=KTlx2UJhO3r1HJjXN1VNBnOQHlbc7dS7mLof4y/b+HhoR8WImlWnU59h2S+nFWNwT
+	astbIqhgOULWeA7z6HFvNN2uj8OB9WrouAd2aDUbCF0f/4uqyB8jmtNxiyflyR7gdG
+	7nEiwDF5PzHrhiJ/JVwO20KtWTX3fIxRVayBQO4SidbYECCrCP0NeiNc0Oup61RkBk
+	lHVCzm5HiBUQ0odY+GZH7wR1S42HSvRgG+A7tlz+W+uvCrByzPP9HO61FuPVHVHPXH
+	4e5uY5Nh/hT6vzRyg0Vf+QC4UCzNDLH/RZCZuOtVp/WKKzXLjcFahUR8qh1Kj7TBvv
+	Mtbb0HfnuA+Aw==
+X-CNFS-Analysis: v=2.3 cv=OvCeNB3t c=1 sm=1 tr=0
+	a=y+pHRDKYf/eurU+tzaSv/w==:117 a=y+pHRDKYf/eurU+tzaSv/w==:17
+	a=aN2EQwbrEeMS1mtm6tgA:9 a=0HxuzKx6jGqXImNv:21 a=1lWlG15CL-aWOs4E:21
+From: Goffredo Baroncelli <kreijack@libero.it>
+To: grub-devel@gnu.org
+Cc: Goffredo Baroncelli <kreijack@inwind.it>
+Subject: [PATCH 1/9] btrfs: Add support for reading a filesystem with a RAID 5
+	or RAID 6 profile.
+Date: Wed, 19 Sep 2018 20:36:20 +0200
+Message-Id: <20180919183628.3696-2-kreijack@libero.it>
+X-Mailer: git-send-email 2.19.0
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4wfO0Fr84o7ZDO7u5MEOELbyLqjQNODpixiuZz5kAdxot34eauymkmb3cndDjKyiI2JajR5PVX/xBZgXjjDmnBam3FonJAy7k+YXznPBpk9LISiTQ5irTG
+	xP8sgaV2C6WbLq2VMBEmumKH/ahuIZwYyONtTakefSRvA+BdTIz8ng+1xVF1J8L0Tnu2uQbUr84OSg==
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+X-Received-From: 213.209.14.33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -51,18 +53,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Sep 2018 16:12:26 -0000
+X-List-Received-Date: Wed, 19 Sep 2018 18:36:41 -0000
 
-On Thu, Sep 06, 2018 at 03:21:24PM +0200, Daniel Kiper wrote:
-> On Thu, Sep 06, 2018 at 03:07:57PM +0200, Vladimir 'phcoder' Serbinenko wrote:
-> > Unfortunately this pulls in some problematic graphics drivers that
-> > shouldn't be in default payload
->
-> Which ones?
+From: Goffredo Baroncelli <kreijack@inwind.it>
 
-I have vbe, vga, video_bochs and video_cirrus for i386-pc and
-efi_gop, efi_uga, video_bochs and video_cirrus for x86_64-efi.
-I do not see anything scary. Do you?
+Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+---
+ grub-core/fs/btrfs.c | 66 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
 
-Daniel
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+index be195448d..56c42746d 100644
+--- a/grub-core/fs/btrfs.c
++++ b/grub-core/fs/btrfs.c
+@@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
+ #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
+ #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
+ #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
++#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
++#define GRUB_BTRFS_CHUNK_TYPE_RAID6         0x100
+   grub_uint8_t dummy2[0xc];
+   grub_uint16_t nstripes;
+   grub_uint16_t nsubstripes;
+@@ -764,6 +766,70 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 	      stripe_offset = low + chunk_stripe_length
+ 		* high;
+ 	      csize = chunk_stripe_length - low;
++	      break;
++	    }
++	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
++	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
++	    {
++	      grub_uint64_t nparities, block_nr, high, low;
++
++	      redundancy = 1;	/* no redundancy for now */
++
++	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
++		{
++		  grub_dprintf ("btrfs", "RAID5\n");
++		  nparities = 1;
++		}
++	      else
++		{
++		  grub_dprintf ("btrfs", "RAID6\n");
++		  nparities = 2;
++		}
++
++	      /*
++	       * A RAID 6 layout consists of several blocks spread on the disks.
++	       * The raid terminology is used to call all the blocks of a row
++	       * "stripe". Unfortunately the BTRFS terminology confuses block
++	       * and stripe.
++	       *
++	       *   Disk0  Disk1  Disk2  Disk3
++	       *
++	       *    A1     B1     P1     Q1
++	       *    Q2     A2     B2     P2
++	       *    P3     Q3     A3     B3
++	       *  [...]
++	       *
++	       *  Note that the placement of the parities depends on row index.
++	       *  In the code below:
++	       *  - block_nr is the block number without the parities
++	       *    (A1 = 0, B1 = 1, A2 = 2, B2 = 3, ...),
++	       *  - high is the row number (0 for A1...Q1, 1 for Q2...P2, ...),
++	       *  - stripen is the disk number (0 for A1,Q2,P3, 1 for B1...),
++	       *  - off is the logical address to read
++	       *  - chunk_stripe_length is the size of a block (typically 64k),
++	       *  - nstripes is the number of disks,
++	       *  - low is the offset of the data inside a stripe,
++	       *  - stripe_offset is the disk offset,
++	       *  - csize is the "potential" data to read. It will be reduced to
++	       *    size if the latter is smaller.
++	       */
++	      block_nr = grub_divmod64 (off, chunk_stripe_length, &low);
++
++	      /*
++	       * stripen is computed without the parities (0 for A1, A2, A3...
++	       * 1 for B1, B2...).
++	       */
++	      high = grub_divmod64 (block_nr, nstripes - nparities, &stripen);
++
++	      /*
++	       * stripen is recomputed considering the parities (0 for A1, 1 for
++	       * A2, 2 for A3....).
++	       */
++	      grub_divmod64 (high + stripen, nstripes, &stripen);
++
++	      stripe_offset = low + chunk_stripe_length * high;
++	      csize = chunk_stripe_length - low;
++
+ 	      break;
+ 	    }
+ 	  default:
+-- 
+2.19.0
+
 
