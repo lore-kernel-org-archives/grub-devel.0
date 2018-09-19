@@ -1,66 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g2Lr6-0004LC-5c
-	for mharc-grub-devel@gnu.org; Tue, 18 Sep 2018 15:40:16 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44173)
+	id 1g2b99-0003Fj-Lq
+	for mharc-grub-devel@gnu.org; Wed, 19 Sep 2018 07:59:55 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43123)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1g2Lr4-0004L5-3B
-	for grub-devel@gnu.org; Tue, 18 Sep 2018 15:40:14 -0400
+	(envelope-from <SherryZhang@zhaoxin.com>) id 1g2b97-0003Fb-5L
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 07:59:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <chris@colorremedies.com>) id 1g2Lr0-0006dX-3I
-	for grub-devel@gnu.org; Tue, 18 Sep 2018 15:40:13 -0400
-Received: from mail-lj1-x229.google.com ([2a00:1450:4864:20::229]:41536)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <chris@colorremedies.com>)
-	id 1g2Lqz-0006Sm-MO
-	for grub-devel@gnu.org; Tue, 18 Sep 2018 15:40:10 -0400
-Received: by mail-lj1-x229.google.com with SMTP id y17-v6so2845704ljy.8
-	for <grub-devel@gnu.org>; Tue, 18 Sep 2018 12:40:08 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=colorremedies-com.20150623.gappssmtp.com; s=20150623;
-	h=mime-version:sender:in-reply-to:references:from:date:message-id
-	:subject:to:cc;
-	bh=InrRMHo69aFJLI5I3GeiJWICIHeO4FQMfjjgWTO+naA=;
-	b=jQFXAqEjNYenKDXDjiVKGbAs8+LOF7Ry/qAn22fkmu9rD6TmXl4L3M+lJtSQFkxGfZ
-	+JNrcrXnLLAYeMZPVm7FgJ3+C6cqp6ejgOR0MmKCX9StMyZHuoCA3Sm7TQ5MYjDu7f9C
-	BN/sHdElc1x2Pmi0fvmdqiSrrDviCS2t8vSwQYbxVANyFVnlb8H2SIHvGu8Fu2lgyCgl
-	TqNIg3XTuFWidpdKWLYIp6IPGMc4QpS9x6qH/N0r+mSMW6WH7ar+bgYCZ8+WfJYk3Poq
-	awseZGHE39WgJV6RPCglQann6RZVd2oknD8oSQiPEK0phKmr7VHprLDktf5SsSKuS+nO
-	FR4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:sender:in-reply-to:references:from
-	:date:message-id:subject:to:cc;
-	bh=InrRMHo69aFJLI5I3GeiJWICIHeO4FQMfjjgWTO+naA=;
-	b=FAE93jS02l5oILEW7J/gR0+puetzO0G7HfHdCZfmeCOSNK5i7EaQPAfQZASrwWLtgB
-	mHTSI/iIpACW0QjIyU1zpOLuXyF9uHEZbAqa4NYfaao8wDmKvNcnVsy+Y3W7o0GcFy0T
-	Y0qSeB/Bzktjkd6pwfFdm/n64ecS9IofxjWOKrzBnfL3A5UA8rCRoY0nGG+0JS+4UPVw
-	aGrIQVeVf6kJ71Wp8rCrhQOizIcye/OZ+i+KtvG5wzbwQslzFhosaDCteNjLTFwiAN1W
-	j+AzWVENxBg9QkAmDHbopz98+8NvgB/Hexl77nIMzrMOGVUZvoYvOIDWG9wSrGYDN4cQ
-	PsmQ==
-X-Gm-Message-State: APzg51DMvM5mlPBIO7tpjzqxGHPjuZ0eNDsqVxemjIOedsvHIZMS53/5
-	syfuOSKSBD2keMkv2KILb6oismG5a7069ppSFIvCpQ==
-X-Google-Smtp-Source: ANB0VdaQKnCCcrZvww/4tRSvKl2kV2PhW8Ih9bhwf3ebQmZdMZNTi5Ll2Y6FErK3q8hcJyTGWYXSDY+Qdb8eD9GgM/E=
-X-Received: by 2002:a2e:b007:: with SMTP id
-	y7-v6mr19145009ljk.22.1537299607595; 
-	Tue, 18 Sep 2018 12:40:07 -0700 (PDT)
+	(envelope-from <SherryZhang@zhaoxin.com>) id 1g2b92-0006VS-6z
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 07:59:53 -0400
+Received: from [203.148.12.81] (port=25220 helo=ZXSHCAS1.zhaoxin.com)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <SherryZhang@zhaoxin.com>)
+	id 1g2b91-0006Ii-MP
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 07:59:48 -0400
+Received: from zxbjmbx3.zhaoxin.com (10.29.252.165) by ZXSHCAS1.zhaoxin.com
+	(10.28.252.161) with Microsoft SMTP Server (version=TLS1_2,
+	cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.1261.35;
+	Wed, 19 Sep 2018 19:59:37 +0800
+Received: from zxbjmbx1.zhaoxin.com (10.29.252.163) by zxbjmbx3.zhaoxin.com
+	(10.29.252.165) with Microsoft SMTP Server (version=TLS1_2,
+	cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.1261.35;
+	Wed, 19 Sep 2018 19:59:35 +0800
+Received: from zxbjmbx1.zhaoxin.com ([fe80::b41a:737:a784:b70d]) by
+	zxbjmbx1.zhaoxin.com ([fe80::b41a:737:a784:b70d%16]) with mapi id
+	15.01.1261.035; Wed, 19 Sep 2018 19:59:35 +0800
+From: "Sherry Zhang(BJ-RD)" <SherryZhang@zhaoxin.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: How I configure to get Unicode.pf2 and the command of grub-mkfont
+Thread-Topic: How I configure to get Unicode.pf2 and the command of grub-mkfont
+Thread-Index: AdRQEDc3urpTBlYGTeWkMS3QzMMn5g==
+Date: Wed, 19 Sep 2018 11:59:35 +0000
+Message-ID: <d0df1b8c8ddb46c7b015cb3fdacf1962@zhaoxin.com>
+Accept-Language: zh-CN, en-US
+Content-Language: zh-CN
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [10.29.8.35]
+Content-Type: multipart/alternative;
+	boundary="_000_d0df1b8c8ddb46c7b015cb3fdacf1962zhaoxincom_"
 MIME-Version: 1.0
-Sender: chris@colorremedies.com
-Received: by 2002:ab3:5697:0:0:0:0:0 with HTTP; Tue, 18 Sep 2018 12:40:06
-	-0700 (PDT)
-X-Originating-IP: [69.7.113.20]
-In-Reply-To: <CAJCQCtQwQUuL1McMoLG-SYfuB6ckD5Xxs7ZzcKVXGrV7RWU6jw@mail.gmail.com>
-References: <CAJCQCtQwQUuL1McMoLG-SYfuB6ckD5Xxs7ZzcKVXGrV7RWU6jw@mail.gmail.com>
-From: Chris Murphy <lists@colorremedies.com>
-Date: Tue, 18 Sep 2018 13:40:06 -0600
-X-Google-Sender-Auth: lCE1eb4dS00J9LeCL31iiVWSf-E
-Message-ID: <CAJCQCtQABdpB17_MG9j5B_e_T7v986aRvvfH0d0KK5JU2nNx4w@mail.gmail.com>
-Subject: Re: grubenv on md, Btrfs, LUKS, etc
-To: Chris Murphy <lists@colorremedies.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::229
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 203.148.12.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,40 +52,143 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Sep 2018 19:40:14 -0000
+X-List-Received-Date: Wed, 19 Sep 2018 11:59:54 -0000
 
-On Mon, Sep 17, 2018 at 10:59 PM, Chris Murphy <lists@colorremedies.com> wrote:
-> Hi,
+--_000_d0df1b8c8ddb46c7b015cb3fdacf1962zhaoxincom_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+Hi all,
+When I compile grub2.02 source code, I  can not find that the Unicode.pf2 a=
+nd the command of grub-mkfont.
+How I configure to get  Unicode.pf2 and the command of grub-mkfont?
+Build:
+./configure
+make
+make install
+grub-install
+grub-install /dev/sda
+
+Best regards,
+Sherry Zhang
+
+
+?????
+?????????????????????????????????????????????????????
+CONFIDENTIAL NOTE:
+This email contains confidential or legally privileged information and is f=
+or the sole use of its intended recipient. Any unauthorized review, use, co=
+pying or forwarding of this email or the content of this email is strictly =
+prohibited.
+
+--_000_d0df1b8c8ddb46c7b015cb3fdacf1962zhaoxincom_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
 >
-> GRUB code can certainly read files that are on Btrfs, md devices,
-> LUKS, LVM, and so on. But GRUB code can also write to the physical
-> block for grubenv - but are there safe guards that prevent it from
-> doing so if grubenv is on something like Btrfs, mdadm raid5, LUKS?
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:DengXian;
+	panose-1:2 1 6 0 3 1 1 1 1 1;}
+@font-face
+	{font-family:DengXian;
+	panose-1:2 1 6 0 3 1 1 1 1 1;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	text-align:justify;
+	text-justify:inter-ideograph;
+	font-size:10.5pt;
+	font-family:DengXian;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#0563C1;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:#954F72;
+	text-decoration:underline;}
+span.EmailStyle17
+	{mso-style-type:personal-compose;
+	font-family:DengXian;
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:DengXian;}
+/* Page Definitions */
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:72.0pt 90.0pt 72.0pt 90.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"ZH-CN" link=3D"#0563C1" vlink=3D"#954F72" style=3D"text-justi=
+fy-trim:punctuation">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Hi all,<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">When I compile grub2.02 source =
+code, I &nbsp;can not find that the Unicode.pf2 and the command of grub-mkf=
+ont.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">How I configure to get &nbsp;Un=
+icode.pf2 and the command of grub-mkfont?<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Build:<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">./configure<o:p></o:p></span></=
+p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">make <o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">make install<o:p></o:p></span><=
+/p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">grub-install <o:p></o:p></span>=
+</p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">grub-install /dev/sda<o:p></o:p=
+></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Best regards,<o:p></o:p></span>=
+</p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Sherry Zhang<o:p></o:p></span><=
+/p>
+</div>
+<p></p>
+<br>
+<br>
+<div style=3D"font-size:10pt; line-height:10pt; font-family: '&#23435;&#203=
+07;';color:#595959;">&#20445;&#23494;&#22768;&#26126;&#65306;</div>
+<div style=3D"font-size:10pt; line-height:10pt; font-family: '&#23435;&#203=
+07;';color:#595959;">&#26412;&#37038;&#20214;&#21547;&#26377;&#20445;&#2349=
+4;&#25110;&#19987;&#26377;&#20449;&#24687;&#65292;&#20165;&#20379;&#25351;&=
+#23450;&#25910;&#20214;&#20154;&#20351;&#29992;&#12290;&#20005;&#31105;&#23=
+545;&#26412;&#37038;&#20214;&#25110;&#20854;&#20869;&#23481;&#20570;&#20219=
+;&#20309;&#26410;&#32463;&#25480;&#26435;&#30340;&#26597;&#38405;&#12289;&#=
+20351;&#29992;&#12289;&#22797;&#21046;&#25110;&#36716;&#21457;&#12290;</div=
 >
-> And also what about XFS? This used to be safe, but now with reflink
-> support, grubenv could be reflink copied, meaning any overwrite is
-> disallowed and must be COW'd. How is that handled?
->
-> I'm pretty sure on Btrfs GRUB knows is can't write to grubenv, I'm
-> just curious about the other cases.
+<div style=3D"font-size:10pt; line-height:10pt; font-family: 'Times New Rom=
+an';color:#595959;">
+<i>CONFIDENTIAL NOTE: </i></div>
+<div style=3D"font-size:10pt; line-height:10pt; font-family: 'Times New Rom=
+an';color:#595959;">
+<i>This email contains confidential or legally privileged information and i=
+s for the sole use of its intended recipient. Any unauthorized review, use,=
+ copying or forwarding of this email or the content of this email is strict=
+ly prohibited.</i></div>
+</body>
+</html>
 
-OK so it allows me to create a grubenv on Btrfs without any complaint.
-Will the bootloader actually try to write to this if grub.cfg contains
-save_env?
-
-$ sudo grub2-editenv --verbose grubenv create
-[sudo] password for chris:
-[chris@f29h ~]$ ll
--rw-r--r--. 1 root  root     1024 Sep 18 13:37 grubenv
-[chris@f29h ~]$ stat -f grubenv
-  File: "grubenv"
-    ID: ac9ba8ecdce5b017 Namelen: 255     Type: btrfs
-Block size: 4096       Fundamental block size: 4096
-Blocks: Total: 46661632   Free: 37479747   Available: 37422535
-Inodes: Total: 0          Free: 0
-[chris@f29h ~]$
-
-
--- 
-Chris Murphy
+--_000_d0df1b8c8ddb46c7b015cb3fdacf1962zhaoxincom_--
 
