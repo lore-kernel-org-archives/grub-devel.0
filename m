@@ -1,46 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g2b99-0003Fj-Lq
-	for mharc-grub-devel@gnu.org; Wed, 19 Sep 2018 07:59:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43123)
+	id 1g2bpR-0006U3-F0
+	for mharc-grub-devel@gnu.org; Wed, 19 Sep 2018 08:43:37 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54411)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <SherryZhang@zhaoxin.com>) id 1g2b97-0003Fb-5L
-	for grub-devel@gnu.org; Wed, 19 Sep 2018 07:59:54 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1g2bpN-0006Sy-Gd
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 08:43:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <SherryZhang@zhaoxin.com>) id 1g2b92-0006VS-6z
-	for grub-devel@gnu.org; Wed, 19 Sep 2018 07:59:53 -0400
-Received: from [203.148.12.81] (port=25220 helo=ZXSHCAS1.zhaoxin.com)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <SherryZhang@zhaoxin.com>)
-	id 1g2b91-0006Ii-MP
-	for grub-devel@gnu.org; Wed, 19 Sep 2018 07:59:48 -0400
-Received: from zxbjmbx3.zhaoxin.com (10.29.252.165) by ZXSHCAS1.zhaoxin.com
-	(10.28.252.161) with Microsoft SMTP Server (version=TLS1_2,
-	cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.1261.35;
-	Wed, 19 Sep 2018 19:59:37 +0800
-Received: from zxbjmbx1.zhaoxin.com (10.29.252.163) by zxbjmbx3.zhaoxin.com
-	(10.29.252.165) with Microsoft SMTP Server (version=TLS1_2,
-	cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.1261.35;
-	Wed, 19 Sep 2018 19:59:35 +0800
-Received: from zxbjmbx1.zhaoxin.com ([fe80::b41a:737:a784:b70d]) by
-	zxbjmbx1.zhaoxin.com ([fe80::b41a:737:a784:b70d%16]) with mapi id
-	15.01.1261.035; Wed, 19 Sep 2018 19:59:35 +0800
-From: "Sherry Zhang(BJ-RD)" <SherryZhang@zhaoxin.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: How I configure to get Unicode.pf2 and the command of grub-mkfont
-Thread-Topic: How I configure to get Unicode.pf2 and the command of grub-mkfont
-Thread-Index: AdRQEDc3urpTBlYGTeWkMS3QzMMn5g==
-Date: Wed, 19 Sep 2018 11:59:35 +0000
-Message-ID: <d0df1b8c8ddb46c7b015cb3fdacf1962@zhaoxin.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [10.29.8.35]
-Content-Type: multipart/alternative;
-	boundary="_000_d0df1b8c8ddb46c7b015cb3fdacf1962zhaoxincom_"
-MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 203.148.12.81
+	(envelope-from <dkiper@net-space.pl>) id 1g2bpK-00059L-5Z
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 08:43:33 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:43386)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1g2bpI-00055v-8V
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 08:43:30 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
+	id S1870379AbeISMnW (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 19 Sep 2018 14:43:22 +0200
+Date: Wed, 19 Sep 2018 14:43:22 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Adam Williamson <awilliam@redhat.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: Patch: allow the 'python' used to run gentpl.py to be configured
+Message-ID: <20180919124322.GA7003@router-fw-old.i.net-space.pl>
+References: <e112a05b8254cbe1305e7715378ce1b0cf8f4344.camel@redhat.com>
+	<20180706172545.GA14342@router-fw-old.local.net-space.pl>
+	<dac4a38bfa0b245da2d2bbbc197d4861c2907b05.camel@redhat.com>
+	<167358216f61c5136d6d6db4fa074f0d171683ae.camel@redhat.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <167358216f61c5136d6d6db4fa074f0d171683ae.camel@redhat.com>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -52,143 +45,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Sep 2018 11:59:54 -0000
+X-List-Received-Date: Wed, 19 Sep 2018 12:43:36 -0000
 
---_000_d0df1b8c8ddb46c7b015cb3fdacf1962zhaoxincom_
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-Hi all,
-When I compile grub2.02 source code, I  can not find that the Unicode.pf2 a=
-nd the command of grub-mkfont.
-How I configure to get  Unicode.pf2 and the command of grub-mkfont?
-Build:
-./configure
-make
-make install
-grub-install
-grub-install /dev/sda
-
-Best regards,
-Sherry Zhang
-
-
-?????
-?????????????????????????????????????????????????????
-CONFIDENTIAL NOTE:
-This email contains confidential or legally privileged information and is f=
-or the sole use of its intended recipient. Any unauthorized review, use, co=
-pying or forwarding of this email or the content of this email is strictly =
-prohibited.
-
---_000_d0df1b8c8ddb46c7b015cb3fdacf1962zhaoxincom_
-Content-Type: text/html; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
-
-<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
-osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
-xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
-//www.w3.org/TR/REC-html40">
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+On Tue, Jul 17, 2018 at 12:35:42PM -0700, Adam Williamson wrote:
+> On Fri, 2018-07-06 at 13:19 -0700, Adam Williamson wrote:
+> > On Fri, 2018-07-06 at 19:25 +0200, Daniel Kiper wrote:
+> > > On Wed, Jul 04, 2018 at 10:08:53AM -0700, Adam Williamson wrote:
+> > > > gentpl.py is python2/3-agnostic, but there's no way to cause it
+> > > > to be run with any interpreter other than 'python', it's just
+> > > > hard-coded into Makefile.common that way. Adjust that to allow
+> > > > a make variable PYTHONBIN to be set to the desired interpreter.
+> > > > This will make it easier in situations where we specifically
+> > > > want to build with 'python2' or 'python3' or whatever.
+> > > >
+> > > > Signed-off-by: Adam Williamson <awilliam@redhat.com>
+> > >
+> > > Thanks for the patch. However, I think that the configure should find
+> > > correct python binary and set PYTHON variable (instead of PYTHONBIN)
+> > > in the Makefile (good example is BUILD_CC variable in Makefile.in).
+> >
+> > That's possible, but it depends what you mean by "correct", doesn't it?
+> > There could be many python interpreters installed on a system; which
+> > are we to assume is "correct"?
+> >
+> > We could make it configurable with some sort of default heuristic, I
+> > guess, I was just going for a simple patch approximately in line with
+> > what was done for autogen.sh for now. (And I wouldn't want to reinvent
+> > python interpreter discovery, which has been invented enough times
+> > already; if we were to go that route it'd probably make sense to use an
+> > existing autoconf extension or something).
 >
-<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
-<style><!--
-/* Font Definitions */
-@font-face
-	{font-family:"Cambria Math";
-	panose-1:2 4 5 3 5 4 6 3 2 4;}
-@font-face
-	{font-family:DengXian;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-@font-face
-	{font-family:DengXian;
-	panose-1:2 1 6 0 3 1 1 1 1 1;}
-/* Style Definitions */
-p.MsoNormal, li.MsoNormal, div.MsoNormal
-	{margin:0cm;
-	margin-bottom:.0001pt;
-	text-align:justify;
-	text-justify:inter-ideograph;
-	font-size:10.5pt;
-	font-family:DengXian;}
-a:link, span.MsoHyperlink
-	{mso-style-priority:99;
-	color:#0563C1;
-	text-decoration:underline;}
-a:visited, span.MsoHyperlinkFollowed
-	{mso-style-priority:99;
-	color:#954F72;
-	text-decoration:underline;}
-span.EmailStyle17
-	{mso-style-type:personal-compose;
-	font-family:DengXian;
-	color:windowtext;}
-.MsoChpDefault
-	{mso-style-type:export-only;
-	font-family:DengXian;}
-/* Page Definitions */
-@page WordSection1
-	{size:612.0pt 792.0pt;
-	margin:72.0pt 90.0pt 72.0pt 90.0pt;}
-div.WordSection1
-	{page:WordSection1;}
---></style><!--[if gte mso 9]><xml>
-<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
-</xml><![endif]--><!--[if gte mso 9]><xml>
-<o:shapelayout v:ext=3D"edit">
-<o:idmap v:ext=3D"edit" data=3D"1" />
-</o:shapelayout></xml><![endif]-->
-</head>
-<body lang=3D"ZH-CN" link=3D"#0563C1" vlink=3D"#954F72" style=3D"text-justi=
-fy-trim:punctuation">
-<div class=3D"WordSection1">
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Hi all,<o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">When I compile grub2.02 source =
-code, I &nbsp;can not find that the Unicode.pf2 and the command of grub-mkf=
-ont.<o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">How I configure to get &nbsp;Un=
-icode.pf2 and the command of grub-mkfont?<o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Build:<o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">./configure<o:p></o:p></span></=
-p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">make <o:p></o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">make install<o:p></o:p></span><=
-/p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">grub-install <o:p></o:p></span>=
-</p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">grub-install /dev/sda<o:p></o:p=
-></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Best regards,<o:p></o:p></span>=
-</p>
-<p class=3D"MsoNormal"><span lang=3D"EN-US">Sherry Zhang<o:p></o:p></span><=
-/p>
-</div>
-<p></p>
-<br>
-<br>
-<div style=3D"font-size:10pt; line-height:10pt; font-family: '&#23435;&#203=
-07;';color:#595959;">&#20445;&#23494;&#22768;&#26126;&#65306;</div>
-<div style=3D"font-size:10pt; line-height:10pt; font-family: '&#23435;&#203=
-07;';color:#595959;">&#26412;&#37038;&#20214;&#21547;&#26377;&#20445;&#2349=
-4;&#25110;&#19987;&#26377;&#20449;&#24687;&#65292;&#20165;&#20379;&#25351;&=
-#23450;&#25910;&#20214;&#20154;&#20351;&#29992;&#12290;&#20005;&#31105;&#23=
-545;&#26412;&#37038;&#20214;&#25110;&#20854;&#20869;&#23481;&#20570;&#20219=
-;&#20309;&#26410;&#32463;&#25480;&#26435;&#30340;&#26597;&#38405;&#12289;&#=
-20351;&#29992;&#12289;&#22797;&#21046;&#25110;&#36716;&#21457;&#12290;</div=
+> So I've just been looking into this, and it's actually very easy to do
+> using AM_PATH_PYTHON, provided by autoconf. However, there's a rather
+> funny wrinkle for grub's particular build process. AM_PATH_PYTHON has a
+> documented behaviour where, if the 'PYTHON' env var is set when
+> autoconf is run, it will *only* consider the value that env var is set
+> to as a candidate for the Python interpreter - it won't do its usual
+> attempt to discover one. And grub's autogen.sh already uses the PYTHON
+> env var - setting it if it was not set already - and then calls
+> autoreconf!
 >
-<div style=3D"font-size:10pt; line-height:10pt; font-family: 'Times New Rom=
-an';color:#595959;">
-<i>CONFIDENTIAL NOTE: </i></div>
-<div style=3D"font-size:10pt; line-height:10pt; font-family: 'Times New Rom=
-an';color:#595959;">
-<i>This email contains confidential or legally privileged information and i=
-s for the sole use of its intended recipient. Any unauthorized review, use,=
- copying or forwarding of this email or the content of this email is strict=
-ly prohibited.</i></div>
-</body>
-</html>
+> So the practical effect of just applying this patch would be that only
+> 'python', or whatever the env var PYTHON is set to when running
+> autogen.sh, would be considered, when using autogen.sh. All the
+> 'discovery' bits of AM_PATH_PYTHON wouldn't be used: if you just call
+> 'autogen.sh' without setting PYTHON, but your Python binary is called
+> 'python3' or 'python2.7' or whatever, it won't work.
+>
+> This seems a bit funny, but I'm not sure if it's really a
+> *problem*...because autogen.sh *itself* will only work if whatever
+> value PYTHON is set to is a working Python interpreter, anyway. We
+> could in fact argue that the consequence is quite nice as it makes
+> everything sort of consistent: whatever PYTHON is set to will be the
+> interpreter used both by autogen.sh and for running gentpl.py. But I
+> figured I should point it out.
+>
+> With that in mind, I'm attaching the updated patch in git format.
+> Thanks!
 
---_000_d0df1b8c8ddb46c7b015cb3fdacf1962zhaoxincom_--
+> From 5fc0bb5f16a4189aa9581ebca4ea3abbc5c96593 Mon Sep 17 00:00:00 2001
+> From: Adam Williamson <awilliam@redhat.com>
+> Date: Wed, 4 Jul 2018 09:55:52 -0700
+> Subject: [PATCH] Use AM_PATH_PYTHON to determine interpreter for gentpl.py
+>
+> gentpl.py is python2/3-agnostic, but there's no way to cause it
+> to be run with any interpreter other than 'python', it's just
+> hard-coded into Makefile.common that way. Adjust that to use
+> AM_PATH_PYTHON (provided by automake) to find an interpreter
+> and run gentpl.py with that instead. This makes grub buildable
+> when `python` does not exist (but rather `python3` or `python2`
+> or `python2.7`, etc.) Minimum version is set to 2.6 as this is
+> the first version with `__future__.print_function` available.
+>
+> Note, AM_PATH_PYTHON respects the PYTHON environment variable
+> and will treat its value as the *only* candidate for a valid
+> interpreter if it is set - when PYTHON is set, AM_PATH_PYTHON
+> will not try to find any alternative interpreter, it will only
+> check whether the interpreter set as the value of PYTHON meets
+> the requirements and use it if so or fail if not. This means
+> that when using grub's `autogen.sh`, as it too uses the value
+> of the PYTHON environment variable (and if it is not set, just
+> sets it to 'python') you cannot rely on AM_PATH_PYTHON
+> interpreter discovery. If your desired Python interpreter is
+> not just 'python', you must set the PYTHON environment variable,
+> e.g. 'PYTHON=/usr/local/bin/python3 ./autogen.sh'. The specified
+> interpreter will then be used both by autogen.sh itself and by
+> the autotools-driven build scripts.
+>
+> Signed-off-by: Adam Williamson <awilliam@redhat.com>
+
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+Daniel
 
