@@ -1,49 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g2hPr-0000wS-S3
-	for mharc-grub-devel@gnu.org; Wed, 19 Sep 2018 14:41:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34675)
+	id 1g2hPs-0000wj-1V
+	for mharc-grub-devel@gnu.org; Wed, 19 Sep 2018 14:41:36 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34679)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1g2hPh-0000rD-6D
+	(envelope-from <kreijack@libero.it>) id 1g2hPh-0000rF-6q
 	for grub-devel@gnu.org; Wed, 19 Sep 2018 14:41:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1g2hPf-0008PK-SE
+	(envelope-from <kreijack@libero.it>) id 1g2hPf-0008P3-QL
 	for grub-devel@gnu.org; Wed, 19 Sep 2018 14:41:24 -0400
-Received: from smtp-33-i6.italiaonline.it ([213.209.14.33]:50519
+Received: from smtp-33-i6.italiaonline.it ([213.209.14.33]:54917
 	helo=libero.it)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1g2hPc-0008Ef-0S
-	for grub-devel@gnu.org; Wed, 19 Sep 2018 14:41:22 -0400
+	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1g2hPb-0008Ev-Ui
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 14:41:21 -0400
 Received: from venice.bhome ([94.38.18.13]) by smtp-33.iol.local with ESMTPA
-	id 2hPRgg79sQGOz2hPTgVZpK; Wed, 19 Sep 2018 20:41:11 +0200
+	id 2hPRgg79sQGOz2hPTgVZpT; Wed, 19 Sep 2018 20:41:12 +0200
 x-libjamoibt: 1601
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2014;
-	t=1537382471; bh=rgSec24NkXvUkvf48s337E2vvOpCLcpTqsUUt0ir69Y=;
+	t=1537382472; bh=a1XyaAyvB2vvcQq0SOAv9moH0WVU9nxDSGNoFRgXreQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=mT4ppFVg5KFFXA2yFIKX7Xy024T0ThAd4thO7oLj9Qc7+eL+ytT5Ddys5R5klPLjB
-	CL9jWrCbBA7yWPazJq167XixJHM6ikrpS6NUKNWJ2E0aXTXmrNDENYivIUrqhviqFG
-	I6zSwW55ZAJ1nMr+F9UQtG8S+VZWPHTy2qcs8OiwJWxP7NLm9DAcEGHRbRMz/o5jw1
-	m9aXHXU5/va6+fcBcREccduYcrZEU9lnNvSxy2Ntthgmsc08NyKjXRMgSAZp6vO0d7
-	pN8LZPsbOD/dJMd99Pm3QiGuKwreXrJaSx2SGVCVoTz2mHmBuc9DHmTili91siTJUW
-	tWbyL517rrq+g==
+	b=rvlJzypMS3HhwuSE9lgmwyaffrbqt3c0Pord02pDhGoyNVwe3x5DA+q7xvsDOTA3c
+	eEN3o/sFm7QEc8b/BXjsflyR8vtC9/OIRlVWTY7E2b4Maqrkjjch31Wv6bxpD4lQl4
+	dXmAJdIWPVi29T3HY6hWHp88aiQyixlsJX5kVeB4Yr5Ih2KwyWJ0HkrCvfhwExk+vE
+	c85t/fvGVv6h5K42sGoHtYMPnXQIJRLRxSdtKCBFE/4EAF2mxrVXQ8BO1d5qbEetha
+	9pP9+IJtUno9IImvWHin5KAR9MOs0UTC+17T8YXQBo6pGj6OTlvwnWX8dziK1+sMMT
+	0mEnPnNQW23fA==
 X-CNFS-Analysis: v=2.3 cv=OvCeNB3t c=1 sm=1 tr=0
 	a=y+pHRDKYf/eurU+tzaSv/w==:117 a=y+pHRDKYf/eurU+tzaSv/w==:17
-	a=yPCof4ZbAAAA:8 a=fGidO4j3AiKtNeS3nH0A:9
+	a=tK7bS5S69CJdjAdesZkA:9
 From: Goffredo Baroncelli <kreijack@libero.it>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, linux-btrfs@vger.kernel.org,
 	Goffredo Baroncelli <kreijack@inwind.it>
-Subject: [PATCH 3/9] btrfs: Move the error logging from find_device() to its
-	caller.
-Date: Wed, 19 Sep 2018 20:40:34 +0200
-Message-Id: <20180919184040.22540-4-kreijack@libero.it>
+Subject: [PATCH 4/9] btrfs: Avoid a rescan for a device which was already not
+	found.
+Date: Wed, 19 Sep 2018 20:40:35 +0200
+Message-Id: <20180919184040.22540-5-kreijack@libero.it>
 X-Mailer: git-send-email 2.19.0
 In-Reply-To: <20180919184040.22540-1-kreijack@libero.it>
 References: <20180919184040.22540-1-kreijack@libero.it>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4wfDPsmObly8e/k5E4XFRJXOI/IWpTHcTuN4PjnH30VL0BdRINHzP/xGM0hUKtYfZBlhbjzxPjkE67N/jK8qyb+JSBdqaurnf+n2/6GHiBl/7CFdEyt5fV
-	ri0xX8kfGbURdtJIJyl1wgg5b79eB2nJe081yJPeLyXHTXWthywHYWaCUz46ow6LGTdBqooL/yu+DVMB9xBtM/nGEHEsLnXoHc7LAk+OI7pdebenL8xMWdnr
-	zqYdyYzFVOAuub0qdj6027V0y4PMEWaWUINjH8XXK60=
+X-CMAE-Envelope: MS4wfFZcIo3ET48ebVvPHE+jIj4TnauOPMDwNPmhC0hgzHV0L8oQfX2vSujgxUKOhSgDKu977wcy8pWjjEJqI+HHVQNnJP5/JfV9rM9Spz1ha7dUX3420m9N
+	QARbjG/JM6Om9TWPegXvwKQx6xGcWxVvnzUAM4baPumgbnSJZpFaCNIYl6GEYiIOkQPnF+ZZHvlckHqITNw6J1XFRRFkYT/c2swK0hpXxM7RXUh1MkVN6oPG
+	qh+NUC3Hw31yFxhxa5be9wyeW4kpskpHU4oAjo+7X2Q=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 213.209.14.33
 X-BeenThere: grub-devel@gnu.org
@@ -61,41 +61,74 @@ X-List-Received-Date: Wed, 19 Sep 2018 18:41:32 -0000
 
 From: Goffredo Baroncelli <kreijack@inwind.it>
 
-The caller knows better if this error is fatal or not, i.e. another disk is
-available or not.
+If a device is not found, do not return immediately but
+record this failure by storing NULL in data->devices_attached[].
+This way we avoid unnecessary devices rescan, and speedup the
+reads in case of a degraded array.
 
-This is a preparatory patch.
-
-Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Signed-off-by: Goffredo Baroncelli <kreikack@inwind.it>
 ---
- grub-core/fs/btrfs.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ grub-core/fs/btrfs.c | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
 diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index 4f404f4b2..0cdfaf7c0 100644
+index 0cdfaf7c0..6e42c33f6 100644
 --- a/grub-core/fs/btrfs.c
 +++ b/grub-core/fs/btrfs.c
-@@ -604,9 +604,6 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
-     grub_device_iterate (find_device_iter, &ctx);
-   if (!ctx.dev_found)
-     {
--      grub_error (GRUB_ERR_BAD_FS,
--		  N_("couldn't find a necessary member device "
--		     "of multi-device filesystem"));
-       return NULL;
-     }
+@@ -588,7 +588,7 @@ find_device_iter (const char *name, void *data)
+ }
+ 
+ static grub_device_t
+-find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
++find_device (struct grub_btrfs_data *data, grub_uint64_t id)
+ {
+   struct find_device_ctx ctx = {
+     .data = data,
+@@ -600,12 +600,9 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
+   for (i = 0; i < data->n_devices_attached; i++)
+     if (id == data->devices_attached[i].id)
+       return data->devices_attached[i].dev;
+-  if (do_rescan)
+-    grub_device_iterate (find_device_iter, &ctx);
+-  if (!ctx.dev_found)
+-    {
+-      return NULL;
+-    }
++
++  grub_device_iterate (find_device_iter, &ctx);
++
    data->n_devices_attached++;
-@@ -898,6 +895,9 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 		dev = find_device (data, stripe->device_id, j);
+   if (data->n_devices_attached > data->n_devices_allocated)
+     {
+@@ -617,7 +614,8 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
+ 			* sizeof (data->devices_attached[0]));
+       if (!data->devices_attached)
+ 	{
+-	  grub_device_close (ctx.dev_found);
++	  if (ctx.dev_found)
++	    grub_device_close (ctx.dev_found);
+ 	  data->devices_attached = tmp;
+ 	  return NULL;
+ 	}
+@@ -892,7 +890,7 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 			      " for laddr 0x%" PRIxGRUB_UINT64_T "\n", paddr,
+ 			      addr);
+ 
+-		dev = find_device (data, stripe->device_id, j);
++		dev = find_device (data, stripe->device_id);
  		if (!dev)
  		  {
-+		    grub_dprintf ("btrfs",
-+				  "couldn't find a necessary member device "
-+				  "of multi-device filesystem\n");
- 		    err = grub_errno;
- 		    grub_errno = GRUB_ERR_NONE;
- 		    continue;
+ 		    grub_dprintf ("btrfs",
+@@ -969,7 +967,8 @@ grub_btrfs_unmount (struct grub_btrfs_data *data)
+   unsigned i;
+   /* The device 0 is closed one layer upper.  */
+   for (i = 1; i < data->n_devices_attached; i++)
+-    grub_device_close (data->devices_attached[i].dev);
++    if (data->devices_attached[i].dev)
++        grub_device_close (data->devices_attached[i].dev);
+   grub_free (data->devices_attached);
+   grub_free (data->extent);
+   grub_free (data);
 -- 
 2.19.0
 
