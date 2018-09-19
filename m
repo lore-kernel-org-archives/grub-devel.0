@@ -1,35 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g2dNK-0000vi-Sy
-	for mharc-grub-devel@gnu.org; Wed, 19 Sep 2018 10:22:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60980)
+	id 1g2dRB-0001uH-Bk
+	for mharc-grub-devel@gnu.org; Wed, 19 Sep 2018 10:26:41 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35188)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1g2dNI-0000vC-5v
-	for grub-devel@gnu.org; Wed, 19 Sep 2018 10:22:41 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1g2dR6-0001rr-TO
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 10:26:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1g2dNE-0008W0-KL
-	for grub-devel@gnu.org; Wed, 19 Sep 2018 10:22:39 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:43587)
+	(envelope-from <dkiper@net-space.pl>) id 1g2dR4-0007Tj-7j
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 10:26:36 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:43598)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1g2dN8-00083W-J5
-	for grub-devel@gnu.org; Wed, 19 Sep 2018 10:22:32 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1g2dR3-0007Rh-K1
+	for grub-devel@gnu.org; Wed, 19 Sep 2018 10:26:34 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
-	id S1870385AbeISOWM (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 19 Sep 2018 16:22:12 +0200
-Date: Wed, 19 Sep 2018 16:22:12 +0200
+	id S1870413AbeISO0c (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 19 Sep 2018 16:26:32 +0200
+Date: Wed, 19 Sep 2018 16:26:32 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: cjwatson@ubuntu.com
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 1/2] build: Capitalise *freetype_* variables
-Message-ID: <20180919142212.GH7003@router-fw-old.i.net-space.pl>
+Subject: Re: [PATCH v2 2/2] build: Use pkg-config to find FreeType
+Message-ID: <20180919142632.GI7003@router-fw-old.i.net-space.pl>
 References: <20180125122358.vw56kntowh4b37if@riva.ucam.org>
 	<20180129173511.GF30244@router-fw-old.local.net-space.pl>
-	<20180130215853.bbqrcpvfgkzp4s7f@riva.ucam.org>
+	<20180130215909.7uryxl6r25avd4ph@riva.ucam.org>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20180130215853.bbqrcpvfgkzp4s7f@riva.ucam.org>
+In-Reply-To: <20180130215909.7uryxl6r25avd4ph@riva.ucam.org>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -44,168 +43,199 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Sep 2018 14:22:41 -0000
+X-List-Received-Date: Wed, 19 Sep 2018 14:26:39 -0000
 
-Ugh... This and another patch somehow dropped off from my radar.
-It reappeared during recent mailbox cleanup. Sorry about that.
+Ugh... Same drop off...
 
-Anyway, Colin, may I add your SOB? If yes then
-
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Anyway, Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
-On Tue, Jan 30, 2018 at 09:58:53PM +0000, Colin Watson wrote:
-> Using FREETYPE_CFLAGS and FREETYPE_LIBS is more in line with the naming
-> scheme used by pkg-config macros.
+On Tue, Jan 30, 2018 at 09:59:09PM +0000, Colin Watson wrote:
+> pkg-config is apparently preferred over freetype-config these days (see
+> the BUGS section of freetype-config(1)).  pkg-config support was added
+> to FreeType in version 2.1.5, which was released in 2003, so it should
+> comfortably be available everywhere by now.
+>
+> We no longer need to explicitly substitute FREETYPE_CFLAGS and
+> FREETYPE_LIBS, since PKG_CHECK_MODULES does that automatically.
+>
+> Fixes Debian bug #887721.
+>
+> Reported-by: Hugh McMaster <hugh.mcmaster@outlook.com>
+> Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
 > ---
->  Makefile.am       |  6 +++---
->  Makefile.util.def |  4 ++--
->  configure.ac      | 24 ++++++++++++------------
->  3 files changed, 17 insertions(+), 17 deletions(-)
+>  INSTALL      | 11 +++++----
+>  configure.ac | 74 +++++++++++++++++++++++++-----------------------------------
+>  2 files changed, 37 insertions(+), 48 deletions(-)
 >
-> diff --git a/Makefile.am b/Makefile.am
-> index 7795bae..a52a998 100644
-> --- a/Makefile.am
-> +++ b/Makefile.am
-> @@ -71,7 +71,7 @@ endif
->  starfield_theme_files =3D $(srcdir)/themes/starfield/blob_w.png $(srcdir=
-)/themes/starfield/boot_menu_c.png $(srcdir)/themes/starfield/boot_menu_e.p=
-ng $(srcdir)/themes/starfield/boot_menu_ne.png $(srcdir)/themes/starfield/b=
-oot_menu_n.png $(srcdir)/themes/starfield/boot_menu_nw.png $(srcdir)/themes=
-/starfield/boot_menu_se.png $(srcdir)/themes/starfield/boot_menu_s.png $(sr=
-cdir)/themes/starfield/boot_menu_sw.png $(srcdir)/themes/starfield/boot_men=
-u_w.png $(srcdir)/themes/starfield/slider_c.png $(srcdir)/themes/starfield/=
-slider_n.png $(srcdir)/themes/starfield/slider_s.png $(srcdir)/themes/starf=
-ield/starfield.png $(srcdir)/themes/starfield/terminal_box_c.png $(srcdir)/=
-themes/starfield/terminal_box_e.png $(srcdir)/themes/starfield/terminal_box=
-_ne.png $(srcdir)/themes/starfield/terminal_box_n.png $(srcdir)/themes/star=
-field/terminal_box_nw.png $(srcdir)/themes/starfield/terminal_box_se.png $(=
-srcdir)/themes/starfield/terminal_box_s.png $(srcdir)/themes/starfield/term=
-inal_box_sw.png $(srcdir)/themes/starfield/terminal_box_w.png $(srcdir)/the=
-mes/starfield/theme.txt $(srcdir)/themes/starfield/README $(srcdir)/themes/=
-starfield/COPYING.CC-BY-SA-3.0
+> diff --git a/INSTALL b/INSTALL
+> index f3c20ed..b370d77 100644
+> --- a/INSTALL
+> +++ b/INSTALL
+> @@ -37,6 +37,7 @@ configuring the GRUB.
+>  * GNU gettext 0.17 or later
+>  * GNU binutils 2.9.1.0.23 or later
+>  * Flex 2.5.35 or later
+> +* pkg-config
+>  * Other standard GNU/Unix tools
+>  * a libc with large file support (e.g. glibc 2.1 or later)
 >
->  build-grub-mkfont$(BUILD_EXEEXT): util/grub-mkfont.c grub-core/unidata.c=
- grub-core/kern/emu/misc.c util/misc.c
-> -	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFL=
-AGS) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 -D=
-GRUB_BUILD_PROGRAM_NAME=3D\"build-grub-mkfont\" $^ $(build_freetype_cflags)=
- $(build_freetype_libs)
-> +	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFL=
-AGS) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 -D=
-GRUB_BUILD_PROGRAM_NAME=3D\"build-grub-mkfont\" $^ $(BUILD_FREETYPE_CFLAGS)=
- $(BUILD_FREETYPE_LIBS)
->  CLEANFILES +=3D build-grub-mkfont$(BUILD_EXEEXT)
+> @@ -52,7 +53,7 @@ For optional grub-emu features, you need:
 >
->  garbage-gen$(BUILD_EXEEXT): util/garbage-gen.c
-> @@ -80,11 +80,11 @@ CLEANFILES +=3D garbage-gen$(BUILD_EXEEXT)
->  EXTRA_DIST +=3D util/garbage-gen.c
+>  To build GRUB's graphical terminal (gfxterm), you need:
 >
->  build-grub-gen-asciih$(BUILD_EXEEXT): util/grub-gen-asciih.c
-> -	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFL=
-AGS) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 $^=
- $(build_freetype_cflags) $(build_freetype_libs) -Wall -Werror
-> +	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFL=
-AGS) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 $^=
- $(BUILD_FREETYPE_CFLAGS) $(BUILD_FREETYPE_LIBS) -Wall -Werror
->  CLEANFILES +=3D build-grub-gen-asciih$(BUILD_EXEEXT)
+> -* FreeType 2 or later
+> +* FreeType 2.1.5 or later
+>  * GNU Unifont
 >
->  build-grub-gen-widthspec$(BUILD_EXEEXT): util/grub-gen-widthspec.c
-> -	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFL=
-AGS) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 $^=
- $(build_freetype_cflags) $(build_freetype_libs) -Wall -Werror
-> +	$(BUILD_CC) -o $@ -I$(top_srcdir)/include $(BUILD_CFLAGS) $(BUILD_CPPFL=
-AGS) $(BUILD_LDFLAGS) -DGRUB_MKFONT=3D1 -DGRUB_BUILD=3D1 -DGRUB_UTIL=3D1 $^=
- $(BUILD_FREETYPE_CFLAGS) $(BUILD_FREETYPE_LIBS) -Wall -Werror
->  CLEANFILES +=3D build-grub-gen-widthspec$(BUILD_EXEEXT)
+>  If you use a development snapshot or want to hack on GRUB you may
+> @@ -158,8 +159,8 @@ For this example the configure line might look like (more details below)
+>  (some options are optional and included here for completeness but some rarely
+>  used options are omitted):
 >
->  if COND_STARFIELD
-> diff --git a/Makefile.util.def b/Makefile.util.def
-> index f9caccb..aac14b7 100644
-> --- a/Makefile.util.def
-> +++ b/Makefile.util.def
-> @@ -302,14 +302,14 @@ program =3D {
->    common =3D grub-core/kern/emu/argp_common.c;
->    common =3D grub-core/osdep/init.c;
+> -./configure BUILD_CC=gcc BUILD_FREETYPE=freetype-config --host=amd64-linux-gnu
+> -CC=amd64-linux-gnu-gcc CFLAGS="-g -O2" FREETYPE=amd64-linux-gnu-freetype-config
+> +./configure BUILD_CC=gcc BUILD_PKG_CONFIG=pkg-config --host=amd64-linux-gnu
+> +CC=amd64-linux-gnu-gcc CFLAGS="-g -O2" PKG_CONFIG=amd64-linux-gnu-pkg-config
+>  --target=arm --with-platform=uboot TARGET_CC=arm-elf-gcc
+>  TARGET_CFLAGS="-Os -march=armv6" TARGET_CCASFLAGS="-march=armv6"
+>  TARGET_OBJCOPY="arm-elf-objcopy" TARGET_STRIP="arm-elf-strip"
+> @@ -176,7 +177,7 @@ corresponding platform are not needed for the platform in question.
+>      2. BUILD_CFLAGS= for C options for build.
+>      3. BUILD_CPPFLAGS= for C preprocessor options for build.
+>      4. BUILD_LDFLAGS= for linker options for build.
+> -    5. BUILD_FREETYPE= for freetype-config for build (optional).
+> +    5. BUILD_PKG_CONFIG= for pkg-config for build (optional).
 >
-> -  cflags =3D '$(freetype_cflags)';
-> +  cflags =3D '$(FREETYPE_CFLAGS)';
->    cppflags =3D '-DGRUB_MKFONT=3D1';
->
->    ldadd =3D libgrubmods.a;
->    ldadd =3D libgrubgcry.a;
->    ldadd =3D libgrubkern.a;
->    ldadd =3D grub-core/gnulib/libgnu.a;
-> -  ldadd =3D '$(freetype_libs)';
-> +  ldadd =3D '$(FREETYPE_LIBS)';
->    ldadd =3D '$(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM=
-)';
->    condition =3D COND_GRUB_MKFONT;
->  };
+>    - For host
+>      1. --host= to autoconf name of host.
+> @@ -184,7 +185,7 @@ corresponding platform are not needed for the platform in question.
+>      3. HOST_CFLAGS= for C options for host.
+>      4. HOST_CPPFLAGS= for C preprocessor options for host.
+>      5. HOST_LDFLAGS= for linker options for host.
+> -    6. FREETYPE= for freetype-config for host (optional).
+> +    6. PKG_CONFIG= for pkg-config for host (optional).
+>      7. Libdevmapper if any must be in standard linker folders (-ldevmapper) (optional).
+>      8. Libfuse if any must be in standard linker folders (-lfuse) (optional).
+>      9. Libzfs if any must be in standard linker folders (-lzfs) (optional).
 > diff --git a/configure.ac b/configure.ac
-> index c7888e4..095b0de 100644
+> index 095b0de..6f1adf4 100644
 > --- a/configure.ac
 > +++ b/configure.ac
-> @@ -1520,12 +1520,12 @@ unset ac_cv_header_ft2build_h
+> @@ -50,6 +50,10 @@ AC_PREREQ(2.60)
+>  AC_CONFIG_SRCDIR([include/grub/dl.h])
+>  AC_CONFIG_HEADER([config-util.h])
 >
->  if test x"$grub_mkfont_excuse" =3D x ; then
+> +# Explicitly check for pkg-config early on, since otherwise conditional
+> +# calls are problematic.
+> +PKG_PROG_PKG_CONFIG
+> +
+>  # Program name transformations
+>  AC_ARG_PROGRAM
+>  grub_TRANSFORM([grub-bios-setup])
+> @@ -1508,29 +1512,22 @@ if test x"$enable_grub_mkfont" = xno ; then
+>    grub_mkfont_excuse="explicitly disabled"
+>  fi
+>
+> -if test x"$grub_mkfont_excuse" = x ; then
+> -  # Check for freetype libraries.
+> -  AC_CHECK_TOOLS([FREETYPE], [freetype-config])
+> -  if test "x$FREETYPE" = x ; then
+> -    grub_mkfont_excuse=["need freetype2 library"]
+> -  fi
+> -fi
+> -
+>  unset ac_cv_header_ft2build_h
+>
+>  if test x"$grub_mkfont_excuse" = x ; then
 >    # Check for freetype libraries.
-> -  freetype_cflags=3D`$FREETYPE --cflags`
-> -  freetype_libs=3D`$FREETYPE --libs`
-> +  FREETYPE_CFLAGS=3D`$FREETYPE --cflags`
-> +  FREETYPE_LIBS=3D`$FREETYPE --libs`
->    SAVED_CPPFLAGS=3D"$CPPFLAGS"
->    SAVED_LIBS=3D"$LIBS"
-> -  CPPFLAGS=3D"$CPPFLAGS $freetype_cflags"
-> -  LIBS=3D"$LIBS $freetype_libs"
-> +  CPPFLAGS=3D"$CPPFLAGS $FREETYPE_CFLAGS"
-> +  LIBS=3D"$LIBS $FREETYPE_LIBS"
->    AC_CHECK_HEADERS([ft2build.h], [],
->    	[grub_mkfont_excuse=3D["need freetype2 headers"]])
->    AC_LINK_IFELSE([AC_LANG_CALL([], [FT_Load_Glyph])], [], [grub_mkfont_e=
-xcuse=3D["freetype2 library unusable"]])
-> @@ -1542,8 +1542,8 @@ else
->  enable_grub_mkfont=3Dno
+> -  FREETYPE_CFLAGS=`$FREETYPE --cflags`
+> -  FREETYPE_LIBS=`$FREETYPE --libs`
+> -  SAVED_CPPFLAGS="$CPPFLAGS"
+> -  SAVED_LIBS="$LIBS"
+> -  CPPFLAGS="$CPPFLAGS $FREETYPE_CFLAGS"
+> -  LIBS="$LIBS $FREETYPE_LIBS"
+> -  AC_CHECK_HEADERS([ft2build.h], [],
+> -  	[grub_mkfont_excuse=["need freetype2 headers"]])
+> -  AC_LINK_IFELSE([AC_LANG_CALL([], [FT_Load_Glyph])], [], [grub_mkfont_excuse=["freetype2 library unusable"]])
+> -  CPPFLAGS="$SAVED_CPPFLAGS"
+> -  LIBS="$SAVED_LIBS"
+> +  PKG_CHECK_MODULES([FREETYPE], [freetype2], [
+> +    SAVED_CPPFLAGS="$CPPFLAGS"
+> +    SAVED_LIBS="$LIBS"
+> +    CPPFLAGS="$CPPFLAGS $FREETYPE_CFLAGS"
+> +    LIBS="$LIBS $FREETYPE_LIBS"
+> +    AC_CHECK_HEADERS([ft2build.h], [],
+> +      [grub_mkfont_excuse=["need freetype2 headers"]])
+> +    AC_LINK_IFELSE([AC_LANG_CALL([], [FT_Load_Glyph])], [],
+> +      [grub_mkfont_excuse=["freetype2 library unusable"]])
+> +    CPPFLAGS="$SAVED_CPPFLAGS"
+> +    LIBS="$SAVED_LIBS"
+> +  ], [grub_mkfont_excuse=["need freetype2 library"]])
+>  fi
+>
+>  if test x"$enable_grub_mkfont" = xyes && test x"$grub_mkfont_excuse" != x ; then
+> @@ -1542,8 +1539,6 @@ else
+>  enable_grub_mkfont=no
 >  fi
 >  AC_SUBST([enable_grub_mkfont])
-> -AC_SUBST([freetype_cflags])
-> -AC_SUBST([freetype_libs])
-> +AC_SUBST([FREETYPE_CFLAGS])
-> +AC_SUBST([FREETYPE_LIBS])
+> -AC_SUBST([FREETYPE_CFLAGS])
+> -AC_SUBST([FREETYPE_LIBS])
 >
->  SAVED_CC=3D"$CC"
->  SAVED_CPP=3D"$CPP"
-> @@ -1581,12 +1581,12 @@ fi
+>  SAVED_CC="$CC"
+>  SAVED_CPP="$CPP"
+> @@ -1573,25 +1568,21 @@ AC_SUBST([BUILD_WORDS_BIGENDIAN])
 >
->  if test x"$grub_build_mkfont_excuse" =3D x ; then
+>  if test x"$grub_build_mkfont_excuse" = x ; then
 >    # Check for freetype libraries.
-> -  build_freetype_cflags=3D`$BUILD_FREETYPE --cflags`
-> -  build_freetype_libs=3D`$BUILD_FREETYPE --libs`
-> +  BUILD_FREETYPE_CFLAGS=3D`$BUILD_FREETYPE --cflags`
-> +  BUILD_FREETYPE_LIBS=3D`$BUILD_FREETYPE --libs`
->    SAVED_CPPFLAGS_2=3D"$CPPFLAGS"
->    SAVED_LIBS=3D"$LIBS"
-> -  CPPFLAGS=3D"$CPPFLAGS $build_freetype_cflags"
-> -  LIBS=3D"$LIBS $build_freetype_libs"
-> +  CPPFLAGS=3D"$CPPFLAGS $BUILD_FREETYPE_CFLAGS"
-> +  LIBS=3D"$LIBS $BUILD_FREETYPE_LIBS"
->    AC_CHECK_HEADERS([ft2build.h], [],
->    	[grub_build_mkfont_excuse=3D["need freetype2 headers"]])
->    AC_LINK_IFELSE([AC_LANG_CALL([], [FT_Load_Glyph])], [], [grub_build_mk=
-font_excuse=3D["freetype2 library unusable"]])
-> @@ -1610,8 +1610,8 @@ if test x"$enable_build_grub_mkfont" =3D xno && ( t=
-est "x$platform" =3D xqemu || tes
+> -  AC_CHECK_PROGS([BUILD_FREETYPE], [freetype-config])
+> -  if test "x$BUILD_FREETYPE" = x ; then
+> -    grub_build_mkfont_excuse=["need freetype2 library"]
+> -  fi
+> -fi
+> -
+> -if test x"$grub_build_mkfont_excuse" = x ; then
+> -  # Check for freetype libraries.
+> -  BUILD_FREETYPE_CFLAGS=`$BUILD_FREETYPE --cflags`
+> -  BUILD_FREETYPE_LIBS=`$BUILD_FREETYPE --libs`
+> -  SAVED_CPPFLAGS_2="$CPPFLAGS"
+> -  SAVED_LIBS="$LIBS"
+> -  CPPFLAGS="$CPPFLAGS $BUILD_FREETYPE_CFLAGS"
+> -  LIBS="$LIBS $BUILD_FREETYPE_LIBS"
+> -  AC_CHECK_HEADERS([ft2build.h], [],
+> -  	[grub_build_mkfont_excuse=["need freetype2 headers"]])
+> -  AC_LINK_IFELSE([AC_LANG_CALL([], [FT_Load_Glyph])], [], [grub_build_mkfont_excuse=["freetype2 library unusable"]])
+> -  LIBS="$SAVED_LIBS"
+> -  CPPFLAGS="$SAVED_CPPFLAGS_2"
+> +  SAVED_PKG_CONFIG="$PKG_CONFIG"
+> +  test -z "$BUILD_PKG_CONFIG" || PKG_CONFIG="$BUILD_PKG_CONFIG"
+> +  PKG_CHECK_MODULES([BUILD_FREETYPE], [freetype2], [
+> +    SAVED_CPPFLAGS_2="$CPPFLAGS"
+> +    SAVED_LIBS="$LIBS"
+> +    CPPFLAGS="$CPPFLAGS $BUILD_FREETYPE_CFLAGS"
+> +    LIBS="$LIBS $BUILD_FREETYPE_LIBS"
+> +    AC_CHECK_HEADERS([ft2build.h], [],
+> +      [grub_build_mkfont_excuse=["need freetype2 headers"]])
+> +    AC_LINK_IFELSE([AC_LANG_CALL([], [FT_Load_Glyph])], [],
+> +      [grub_build_mkfont_excuse=["freetype2 library unusable"]])
+> +    LIBS="$SAVED_LIBS"
+> +    CPPFLAGS="$SAVED_CPPFLAGS_2"
+> +  ], [grub_build_mkfont_excuse=["need freetype2 library"]])
+> +  PKG_CONFIG="$SAVED_PKG_CONFIG"
+>  fi
+>
+>  if test x"$enable_build_grub_mkfont" = xyes && test x"$grub_build_mkfont_excuse" != x ; then
+> @@ -1610,9 +1601,6 @@ if test x"$enable_build_grub_mkfont" = xno && ( test "x$platform" = xqemu || tes
 >    fi
 >  fi
 >
-> -AC_SUBST([build_freetype_cflags])
-> -AC_SUBST([build_freetype_libs])
-> +AC_SUBST([BUILD_FREETYPE_CFLAGS])
-> +AC_SUBST([BUILD_FREETYPE_LIBS])
->
->  CC=3D"$SAVED_CC"
->  CPP=3D"$SAVED_CPP"
+> -AC_SUBST([BUILD_FREETYPE_CFLAGS])
+> -AC_SUBST([BUILD_FREETYPE_LIBS])
+> -
+>  CC="$SAVED_CC"
+>  CPP="$SAVED_CPP"
+>  CFLAGS="$SAVED_CFLAGS"
 > --
 > 2.7.4
 >
