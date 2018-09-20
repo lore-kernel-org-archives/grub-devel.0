@@ -1,66 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g344R-0006Bb-61
-	for mharc-grub-devel@gnu.org; Thu, 20 Sep 2018 14:52:59 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35347)
+	id 1g34fs-0002yw-Vv
+	for mharc-grub-devel@gnu.org; Thu, 20 Sep 2018 15:31:41 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46228)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1g344P-0006BE-5x
-	for grub-devel@gnu.org; Thu, 20 Sep 2018 14:52:58 -0400
+	(envelope-from <micah.parrish@hpe.com>) id 1g34fq-0002yi-R7
+	for grub-devel@gnu.org; Thu, 20 Sep 2018 15:31:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1g344N-00064y-Q2
-	for grub-devel@gnu.org; Thu, 20 Sep 2018 14:52:57 -0400
-Received: from mail-wr1-x444.google.com ([2a00:1450:4864:20::444]:40689)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1g344N-0005va-3c
-	for grub-devel@gnu.org; Thu, 20 Sep 2018 14:52:55 -0400
-Received: by mail-wr1-x444.google.com with SMTP id y8-v6so6800490wrh.7
-	for <grub-devel@gnu.org>; Thu, 20 Sep 2018 11:52:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=592QEhAPWJECuhWXkOD0nB37bzYJ7GuaqBP/mLFbjPA=;
-	b=Lf8A+V2us7CQeOeYop+cO8lJw64gP0L8dSUW9L+lSkvdRlkSGFY+qhJi6Xo2HOXDG3
-	t/VG1h3RV/rDzedw/eNmzg70llHL40yLM1BowkhGIxJibSteJ7eO6HK0ACmJ4AP1Hobx
-	NoZOL/6C1sF4L2p4kq9gxYuul7KpEvQE7HCYY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=592QEhAPWJECuhWXkOD0nB37bzYJ7GuaqBP/mLFbjPA=;
-	b=j1kbl8hOaD1A2UWy/ez7Pko+0CTmIGscfC1vghhukGcVfEo/1yxdWNobCHGivr9jMY
-	BgxrdB5ysnOB1Nos1UPPiQbPRlJvCsHvuCjefa/KM5DV4io2wQvZH5HMFdrtz6/mYGcB
-	Qv6Uj+oMccOsg5fn53/pKpqzyp/bulTikjUH6RVWNr4O0/Tv9RxFySPtWBCGdSJiYmK7
-	bfHJPEG+grfdy3t/15UlqOmZOuUq3pHdpdSlK2Pa248Ya558dcQweBjEpmxYUXj9m6i2
-	8448WvAyv0AhvOIv4FwRZQkD7ix6fXDqAqgq1bmojHorbWKM0zuWHs0gc0PWxykjfx6m
-	9Y9g==
-X-Gm-Message-State: APzg51BC+gw8RyN0n4cTMH2agpU4d8XLSueuA4YjjFEt6lQ0KGe4yJFt
-	FNrz5m4rLfirggs2sKpQvIvAZQ==
-X-Google-Smtp-Source: ANB0VdYB4BP2BUACs0+ZUU1VmHLzhE9gOyHjnrZU2gOOxFGj+YTHMBWn9y8RZnpyEiWZtJToyC8IIg==
-X-Received: by 2002:adf:80ea:: with SMTP id
-	97-v6mr33059887wrl.57.1537469572819; 
-	Thu, 20 Sep 2018 11:52:52 -0700 (PDT)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	n11-v6sm29935848wra.26.2018.09.20.11.52.51
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Thu, 20 Sep 2018 11:52:51 -0700 (PDT)
-Date: Thu, 20 Sep 2018 19:52:49 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: dann frazier <dann.frazier@canonical.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [RFC][PATCH 2/2] arm: grub-install: Default to arm-efi target in
-	EFI-based QEMU virt models
-Message-ID: <20180920185249.pkhbjus4zq6dkbbw@bivouac.eciton.net>
-References: <20180828193348.31676-1-dann.frazier@canonical.com>
-	<20180828193348.31676-3-dann.frazier@canonical.com>
+	(envelope-from <micah.parrish@hpe.com>) id 1g34fm-0003Mq-Pj
+	for grub-devel@gnu.org; Thu, 20 Sep 2018 15:31:38 -0400
+Received: from g2t2354.austin.hpe.com ([15.233.44.27]:37059)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <micah.parrish@hpe.com>)
+	id 1g34fm-0003LR-E2
+	for grub-devel@gnu.org; Thu, 20 Sep 2018 15:31:34 -0400
+Received: from [0.0.0.0] (cce02cs4046-fa12.houston.hp.com [16.85.88.24])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+	(No client certificate requested)
+	by g2t2354.austin.hpe.com (Postfix) with ESMTPS id E997BBE
+	for <grub-devel@gnu.org>; Thu, 20 Sep 2018 19:31:32 +0000 (UTC)
+Subject: Re: efinet SNP issue affects iscsi boot
+To: grub-devel@gnu.org
+References: <mailman.6307.1537451267.1283.grub-devel@gnu.org>
+From: Micah Parrish <micah.parrish@hpe.com>
+Message-ID: <7bb603cb-646c-53ac-5a4a-8186ed68bd81@hpe.com>
+Date: Thu, 20 Sep 2018 13:26:47 -0600
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.9.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180828193348.31676-3-dann.frazier@canonical.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::444
+In-Reply-To: <mailman.6307.1537451267.1283.grub-devel@gnu.org>
+Content-Type: multipart/alternative;
+	boundary="------------20966D9A8D1E55640219AD0D"
+Content-Language: en-US
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 15.233.44.27
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,159 +44,185 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Sep 2018 18:52:58 -0000
+X-List-Received-Date: Thu, 20 Sep 2018 19:31:40 -0000
 
-On Tue, Aug 28, 2018 at 01:33:48PM -0600, dann frazier wrote:
-> From: dann frazier <dannf.frazier@canonical.com>
-> 
-> We currently default to the arm-uboot target in grub-install,
-> but arm-efi should be used for some systems with UEFI firmware, such as
-> Tianocore/EDK2-based QEMU models. We could change the default to arm-efi
-> anytime we successfully probe for an EFI runtime. However, that would
-> apparently do the wrong thing on U-Boot implementations that implement the
-> UEFI spec, such as those compliant with the upcoming Embedded Base Boot
-> Requirements specification, as they are not required to support
-> SetVariable() in runtime services.
-> 
-> For now, whitelist QEMU linux/virt models with runtime EFI support,
-> but otherwise continue to default to the arm-uboot target.
+This is a multi-part message in MIME format.
+--------------20966D9A8D1E55640219AD0D
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: quoted-printable
 
-I don't think this is correct. (And I'm probably the one who gave you
-the wrong impression - sorry!)
 
-A U-Boot that implements (even part of) the UEFI specification SHOULD[1]
-use uboot-efi. It may well be that some things will not work as
-expected on these platforms, but EBBR will define how to detect the
-missing functionality and operating systems will need to work around
-it according to defined behaviour.
 
-[1] rfc2119 definition.
+On 09/20/2018 07:47 AM, grub-devel-request@gnu.org wrote:
+> On Thu, Sep 20, 2018 at 06:38:07PM +0800, Michael Chang wrote:
+>> On Thu, Sep 13, 2018 at 06:06:15PM -0600, Micah Parrish wrote:
+>>> Hi, new subscriber here.? We have a problem with Grub 2 and its use o=
+f SNP
+>>> instead of MNP.? Our UEFI driver for a network card parses the releva=
+nt DHCP
+>>> options for iSCSI boot, generates an iBFT table, then gets closed by =
+Grub
+>>> when it opens the SNP interface. The driver removes the iBFT table as=
+ part
+>>> of normal unload cleanup.? I think this should happen with the Tianoc=
+ore
+>>> UEFI reference driver as well.? The problem is often masked or does n=
+ot
+>>> occur when there are multiple network ports enabled.? It occurs with =
+several
+>>> different vendors NICs.
+>>>
+>>> Possible solutions I see:
+>>>
+>>> 1. Grub parses the DHCP options and creates its own iBFT.
+>>>
+>>> 2. Grub copies the already generated iBFT before destroying the inter=
+face.
+>>>
+>>> 3. Grub opens the network interface MNP instead of SNP.
+>>>
+>>> Although I am a neophyte at grub and UEFI development, I would like t=
+o start
+>>> a discussion on possible solutions.? Has anyone else seen this?
+>> For possible solution 3, I managed to work out patch to use MNP but is=
+ not
+>> polished, although it survived my testing. If you don't mind and willi=
+ng to
+>> give it go I will post it here as RFC patch for review.
+> That would be perfect. However, there are a few things worth mentioning=
+ here.
+>
+> The issue is never ending story. So, please look for relevant discussio=
+ns
+> in grub-devel archives and take them into account if it is possible/mak=
+e sense.
+> If you have any difficulties with finding them drop me a line.
+>
+> Please do not drop SNP driver. I think that we should make MNP driver a=
+ new
+> default and SNP should stay as a backup. Just in case.
+>
+> Additionally, a few days ago I have started looking for people interest=
+ed
+> in the project. There are some. Hence, if you are going to take a stab =
+at
+> it I will ask them to do some reviews of your work. I will drop you the=
+ir
+> emails if they are happy to do so.
 
-I expect simply flipping the default to arm-efi _will_ make sense at
-some point after EBBR-compliant U-Boot becomes more widespread.
+Thank you for the context.=C2=A0 I read through the archives, searching f=
+or=20
+SNP.=C2=A0 I'm willing to test whatever we come up with.
 
-/
-    Leif
+I also read through the efinet.c from OpenSolaris.=C2=A0 It is quite=20
+different from the current SNP efinet.c, since it uses a ring buffer and=20
+filters.=C2=A0 I assume a naive switch over to MNP might run into the sam=
+e=20
+lost packet problem seen before.=C2=A0 Was it seen across many platforms,=
+ or=20
+specific to a few?
 
-> Signed-off-by: dann frazier <dann.frazier@canonical.com>
-> ---
->  grub-core/osdep/basic/platform.c   |  6 +++++
->  grub-core/osdep/linux/platform.c   | 37 ++++++++++++++++++++++++++++++
->  grub-core/osdep/windows/platform.c |  6 +++++
->  include/grub/util/install.h        |  3 +++
->  util/grub-install.c                |  2 +-
->  5 files changed, 53 insertions(+), 1 deletion(-)
-> 
-> diff --git a/grub-core/osdep/basic/platform.c b/grub-core/osdep/basic/platform.c
-> index 4b5502aeb..a7dafd85a 100644
-> --- a/grub-core/osdep/basic/platform.c
-> +++ b/grub-core/osdep/basic/platform.c
-> @@ -18,6 +18,12 @@
->  
->  #include <grub/util/install.h>
->  
-> +const char *
-> +grub_install_get_default_arm_platform (void)
-> +{
-> +  return "arm-uboot";
-> +}
-> +
->  const char *
->  grub_install_get_default_x86_platform (void)
->  { 
-> diff --git a/grub-core/osdep/linux/platform.c b/grub-core/osdep/linux/platform.c
-> index d278c299b..835aa4856 100644
-> --- a/grub-core/osdep/linux/platform.c
-> +++ b/grub-core/osdep/linux/platform.c
-> @@ -121,6 +121,43 @@ is_efi (void)
->    return 0;
->  }
->  
-> +static int
-> +is_virt (void)
-> +{
-> +  FILE *fp;
-> +  char *buf = NULL;
-> +  int ret = 0;
-> +  size_t len = 0;
-> +  const char qemu_virt[] = "linux,dummy-virt";
-> +
-> +  fp = grub_util_fopen ("/sys/firmware/devicetree/base/compatible", "r");
-> +  if (fp == NULL)
-> +    return 0;
-> +
-> +  if (getline (&buf, &len, fp) == -1)
-> +    {
-> +      fclose (fp);
-> +      return 0;
-> +    }
-> +
-> +  if (strncmp (buf, qemu_virt, len) == 0)
-> +    ret = 1;
-> +
-> +  free (buf);
-> +  fclose (fp);
-> +
-> +  return ret;
-> +}
-> +
-> +const char *
-> +grub_install_get_default_arm_platform (void)
-> +{
-> +  if (is_efi() && is_virt())
-> +      return "arm-efi";
-> +
-> +  return "arm-uboot";
-> +}
-> +
->  const char *
->  grub_install_get_default_x86_platform (void)
->  {
-> diff --git a/grub-core/osdep/windows/platform.c b/grub-core/osdep/windows/platform.c
-> index 58b322887..2dabd1758 100644
-> --- a/grub-core/osdep/windows/platform.c
-> +++ b/grub-core/osdep/windows/platform.c
-> @@ -116,6 +116,12 @@ is_efi (void)
->    return platform == PLAT_EFI;
->  }
->  
-> +const char *
-> +grub_install_get_default_arm_platform (void)
-> +{
-> +  return "arm-uboot";
-> +}
-> +
->  const char *
->  grub_install_get_default_x86_platform (void)
->  { 
-> diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-> index 0dba8b67f..212ada422 100644
-> --- a/include/grub/util/install.h
-> +++ b/include/grub/util/install.h
-> @@ -207,6 +207,9 @@ grub_util_get_target_dirname (const struct grub_install_image_target_desc *t);
->  void
->  grub_install_create_envblk_file (const char *name);
->  
-> +const char *
-> +grub_install_get_default_arm_platform (void);
-> +
->  const char *
->  grub_install_get_default_x86_platform (void);
->  
-> diff --git a/util/grub-install.c b/util/grub-install.c
-> index 78d0138cb..81bbec778 100644
-> --- a/util/grub-install.c
-> +++ b/util/grub-install.c
-> @@ -319,7 +319,7 @@ get_default_platform (void)
->  #elif defined (__ia64__)
->     return "ia64-efi";
->  #elif defined (__arm__)
-> -   return "arm-uboot";
-> +   return grub_install_get_default_arm_platform ();
->  #elif defined (__aarch64__)
->     return "arm64-efi";
->  #elif defined (__amd64__) || defined (__x86_64__) || defined (__i386__)
-> -- 
-> 2.18.0
-> 
+-Micah
+
+
+
+--------------20966D9A8D1E55640219AD0D
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+  <head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf=
+-8">
+  </head>
+  <body text=3D"#000000" bgcolor=3D"#FFFFFF">
+    <p><br>
+    </p>
+    <br>
+    <div class=3D"moz-cite-prefix">On 09/20/2018 07:47 AM,
+      <a class=3D"moz-txt-link-abbreviated" href=3D"mailto:grub-devel-req=
+uest@gnu.org">grub-devel-request@gnu.org</a> wrote:<br>
+    </div>
+    <blockquote type=3D"cite"
+      cite=3D"mid:mailman.6307.1537451267.1283.grub-devel@gnu.org">
+      <pre wrap=3D"">On Thu, Sep 20, 2018 at 06:38:07PM +0800, Michael Ch=
+ang wrote:
+</pre>
+      <blockquote type=3D"cite" style=3D"color: #000000;">
+        <pre wrap=3D"">On Thu, Sep 13, 2018 at 06:06:15PM -0600, Micah Pa=
+rrish wrote:
+</pre>
+        <blockquote type=3D"cite" style=3D"color: #000000;">
+          <pre wrap=3D"">Hi, new subscriber here.? We have a problem with=
+ Grub 2 and its use of SNP
+instead of MNP.? Our UEFI driver for a network card parses the relevant D=
+HCP
+options for iSCSI boot, generates an iBFT table, then gets closed by Grub
+when it opens the SNP interface. The driver removes the iBFT table as par=
+t
+of normal unload cleanup.? I think this should happen with the Tianocore
+UEFI reference driver as well.? The problem is often masked or does not
+occur when there are multiple network ports enabled.? It occurs with seve=
+ral
+different vendors NICs.
+
+Possible solutions I see:
+
+1. Grub parses the DHCP options and creates its own iBFT.
+
+2. Grub copies the already generated iBFT before destroying the interface=
+.
+
+3. Grub opens the network interface MNP instead of SNP.
+
+Although I am a neophyte at grub and UEFI development, I would like to st=
+art
+a discussion on possible solutions.? Has anyone else seen this?
+</pre>
+        </blockquote>
+        <pre wrap=3D"">For possible solution 3, I managed to work out pat=
+ch to use MNP but is not
+polished, although it survived my testing. If you don't mind and willing =
+to
+give it go I will post it here as RFC patch for review.
+</pre>
+      </blockquote>
+      <pre wrap=3D"">That would be perfect. However, there are a few thin=
+gs worth mentioning here.
+
+The issue is never ending story. So, please look for relevant discussions
+in grub-devel archives and take them into account if it is possible/make =
+sense.
+If you have any difficulties with finding them drop me a line.
+
+Please do not drop SNP driver. I think that we should make MNP driver a n=
+ew
+default and SNP should stay as a backup. Just in case.
+
+Additionally, a few days ago I have started looking for people interested
+in the project. There are some. Hence, if you are going to take a stab at
+it I will ask them to do some reviews of your work. I will drop you their
+emails if they are happy to do so.
+</pre>
+    </blockquote>
+    <br>
+    Thank you for the context.=C2=A0 I read through the archives, searchi=
+ng
+    for SNP.=C2=A0 I'm willing to test whatever we come up with.=C2=A0 <b=
+r>
+    <br>
+    I also read through the efinet.c from OpenSolaris.=C2=A0 It is quite
+    different from the current SNP efinet.c, since it uses a ring buffer
+    and filters.=C2=A0 I assume a naive switch over to MNP might run into=
+ the
+    same lost packet problem seen before.=C2=A0 Was it seen across many
+    platforms, or specific to a few?<br>
+    <br>
+    -Micah<br>
+    <br>
+    <br>
+  </body>
+</html>
+
+--------------20966D9A8D1E55640219AD0D--
 
