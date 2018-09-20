@@ -1,37 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g2vyb-0002OV-Gs
-	for mharc-grub-devel@gnu.org; Thu, 20 Sep 2018 06:14:25 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52753)
+	id 1g2wLt-0007jr-89
+	for mharc-grub-devel@gnu.org; Thu, 20 Sep 2018 06:38:29 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35052)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1g2vyY-0002Lh-Ii
-	for grub-devel@gnu.org; Thu, 20 Sep 2018 06:14:23 -0400
+	(envelope-from <mchang@suse.com>) id 1g2wLq-0007aC-Mr
+	for grub-devel@gnu.org; Thu, 20 Sep 2018 06:38:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1g2vyV-0004yx-FS
-	for grub-devel@gnu.org; Thu, 20 Sep 2018 06:14:22 -0400
-Received: from smtp2.provo.novell.com ([137.65.250.81]:43272)
+	(envelope-from <mchang@suse.com>) id 1g2wLl-0005cR-MK
+	for grub-devel@gnu.org; Thu, 20 Sep 2018 06:38:26 -0400
+Received: from smtp2.provo.novell.com ([137.65.250.81]:46076)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1g2vyT-0004sT-Bl
-	for grub-devel@gnu.org; Thu, 20 Sep 2018 06:14:19 -0400
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1g2wLl-0005c5-DF
+	for grub-devel@gnu.org; Thu, 20 Sep 2018 06:38:21 -0400
 Received: from mazu (prv-ext-foundry1int.gns.novell.com [137.65.251.240])
 	by smtp2.provo.novell.com with ESMTP (TLS encrypted);
-	Thu, 20 Sep 2018 04:14:08 -0600
-Date: Thu, 20 Sep 2018 18:14:05 +0800
+	Thu, 20 Sep 2018 04:38:10 -0600
+Date: Thu, 20 Sep 2018 18:38:07 +0800
 From: Michael Chang <mchang@suse.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Martin Wilck <martin.wilck@suse.com>
-Subject: Re: [PATCH V1] hostdisk: Fix linux disk cache workaround on
-	multipath disks
-Message-ID: <20180920101404.wtlfv653s26juk67@mazu>
-Mail-Followup-To: Daniel Kiper <dkiper@net-space.pl>,
-	The development of GNU GRUB <grub-devel@gnu.org>,
-	Martin Wilck <martin.wilck@suse.com>
-References: <20180913072034.g7fbfnzify7zvouw@mazu>
-	<20180919132834.GB7003@router-fw-old.i.net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: sriram-s@hpe.com
+Subject: Re: efinet SNP issue affects iscsi boot
+Message-ID: <20180920103807.sidtlmre2oztx7h3@mazu>
+Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>,
+	sriram-s@hpe.com
+References: <75251d29-74e4-bb95-317d-bccea34e37fa@hpe.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20180919132834.GB7003@router-fw-old.i.net-space.pl>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <75251d29-74e4-bb95-317d-bccea34e37fa@hpe.com>
 User-Agent: NeoMutt/20170421 (1.8.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 137.65.250.81
@@ -46,89 +43,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Sep 2018 10:14:23 -0000
+X-List-Received-Date: Thu, 20 Sep 2018 10:38:27 -0000
 
-On Wed, Sep 19, 2018 at 03:28:34PM +0200, Daniel Kiper wrote:
-> On Thu, Sep 13, 2018 at 03:20:34PM +0800, Michael Chang wrote:
-> > In grub-core/osdep/linux/hostdisk.c::grub_util_fd_open_device() there's comment
-> > about linux disk cache issue as below:
-> >
-> >   /* Linux has a bug that the disk cache for a whole disk is not consistent
-> >      with the one for a partition of the disk.  */
-> >   {
-> >     ....
-> >   }
-> >
-> > As the input argument of grub_util_fd_open_device() is using address in unit of
-> > sector size offset from the "disk", and in a bid to avoid Linux disk cache
-> > inconsistency problem described by comment above, grub translates the address
-> > again into the address offset from partition that has encompassed it, then use
-> > that partition device in place of disk device.
-> >
-> > The problem we encountered was that installing grub into multipath disk's
-> > partition didn't work reliably. It boiled down to the disk cache problem
-> > described above as strace result shown it was still using the whole disk
-> > device, not the partition device we would expect.
-> >
-> > This patch fixes the problem by adding the missing "/dev/dm-" name scheme
-> > handling in grub_hostdisk_linux_find_partition(). After applying the patch
-> > problem gets solved and we would like to have this fixing patch upstreamed as
-> > it looks good material to be.
-> >
-> > v1: Rework commit message.
+On Thu, Sep 13, 2018 at 06:06:15PM -0600, Micah Parrish wrote:
+> Hi, new subscriber here.  We have a problem with Grub 2 and its use of SNP
+> instead of MNP.  Our UEFI driver for a network card parses the relevant DHCP
+> options for iSCSI boot, generates an iBFT table, then gets closed by Grub
+> when it opens the SNP interface. The driver removes the iBFT table as part
+> of normal unload cleanup.  I think this should happen with the Tianocore
+> UEFI reference driver as well.  The problem is often masked or does not
+> occur when there are multiple network ports enabled.  It occurs with several
+> different vendors NICs.
 > 
-> Thanks! Right now it looks much better for me.
+> Possible solutions I see:
 > 
-> > Signed-off-by: Michael Chang <mchang@suse.com>
-> > ---
-> >  grub-core/osdep/linux/hostdisk.c | 6 ++++++
-> >  1 file changed, 6 insertions(+)
-> >
-> > diff --git a/grub-core/osdep/linux/hostdisk.c b/grub-core/osdep/linux/hostdisk.c
-> > index 06179fca7..ed530bdc4 100644
-> > --- a/grub-core/osdep/linux/hostdisk.c
-> > +++ b/grub-core/osdep/linux/hostdisk.c
-> > @@ -263,6 +263,12 @@ grub_hostdisk_linux_find_partition (char *dev, grub_disk_addr_t sector)
-> >        p = real_dev + len;
-> >        format = "-part%d";
-> >      }
-> > +  else if (strncmp (real_dev, "/dev/dm-",
-> > +		    sizeof ("/dev/dm-") - 1) == 0)
-> > +    {
-> > +      p = real_dev + len - 1;
-> > +      format = "%d";
-> > +    }
+> 1. Grub parses the DHCP options and creates its own iBFT.
 > 
-> What will happen if the device path is /dev/dm-10?
-
-It depends on the number of consective failed attempt of open the device in
-sequence order, starting from /dev/dm-1, before reaching /dev/dm-10. The number
-is set to 10 and will be reset to 0 for any successful open .. It may or may
-not give up /dev/dm-10 depending on how many consective failure encountered.
-
+> 2. Grub copies the already generated iBFT before destroying the interface.
 > 
-> >    else if (real_dev[len - 1] >= '0' && real_dev[len - 1] <= '9')
-> >      {
-> >        p = real_dev + len;
+> 3. Grub opens the network interface MNP instead of SNP.
 > 
-> ...and I am afraid that above line is buggy too...
+> Although I am a neophyte at grub and UEFI development, I would like to start
+> a discussion on possible solutions.  Has anyone else seen this?
 
-It seems to guess the partition device name from the disk device name matching
-the pattern /dev/.*[0-9] to be /dev/.*[0-9]p[0-9]+, and is wrong with dm
-partition name as something like /dev/dm-0p1.
-
-> What about the other cases?
-
-I think the guess work is not good, but that is not the problem the patch
-wanted to fix. It is aimed to fix a missing piece in current guess work.
-
-Of course it didn't prevent us from coming up with another patch to improve the
-guess work, or even get rid of it by preserving the input partition name
-somewhere ...
+For possible solution 3, I managed to work out patch to use MNP but is not
+polished, although it survived my testing. If you don't mind and willing to
+give it go I will post it here as RFC patch for review.
 
 Thanks,
 Michael
 
 > 
-> Daniel
+> 
+> Micah Parrish
+> micah.parrish@hpe.com
+> Linux OS Engineer
+> Hewlett-Packard Enterprise
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
