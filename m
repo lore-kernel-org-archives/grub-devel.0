@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g4r9d-0001Gp-47
-	for mharc-grub-devel@gnu.org; Tue, 25 Sep 2018 13:29:45 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40764)
+	id 1g4skQ-0003vb-BU
+	for mharc-grub-devel@gnu.org; Tue, 25 Sep 2018 15:11:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44568)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1g4r9b-0001G3-S4
-	for grub-devel@gnu.org; Tue, 25 Sep 2018 13:29:44 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1g4sk1-0003si-3y
+	for grub-devel@gnu.org; Tue, 25 Sep 2018 15:11:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1g4r9X-00009D-Rb
-	for grub-devel@gnu.org; Tue, 25 Sep 2018 13:29:43 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:52626)
+	(envelope-from <dkiper@net-space.pl>) id 1g4sjI-0005YK-Rr
+	for grub-devel@gnu.org; Tue, 25 Sep 2018 15:11:22 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:52773)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1g4r9V-00005J-Vy
-	for grub-devel@gnu.org; Tue, 25 Sep 2018 13:29:39 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1g4sjE-0005Tc-PM
+	for grub-devel@gnu.org; Tue, 25 Sep 2018 15:10:37 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
-	id S1862235AbeIYR3b (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 25 Sep 2018 19:29:31 +0200
-Date: Tue, 25 Sep 2018 19:29:31 +0200
+	id S1871084AbeIYTKc (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 25 Sep 2018 21:10:32 +0200
+Date: Tue, 25 Sep 2018 21:10:32 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Goffredo Baroncelli <kreijack@libero.it>
 Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
 	linux-btrfs@vger.kernel.org, Goffredo Baroncelli <kreijack@inwind.it>
-Subject: Re: [PATCH 4/9] btrfs: Avoid a rescan for a device which was already
-	not found.
-Message-ID: <20180925172931.GC30715@router-fw-old.i.net-space.pl>
+Subject: Re: [PATCH 7/9] btrfs: Add support for recovery for a RAID 5 btrfs
+	profiles.
+Message-ID: <20180925191032.GD30715@router-fw-old.i.net-space.pl>
 References: <20180919184040.22540-1-kreijack@libero.it>
-	<20180919184040.22540-5-kreijack@libero.it>
+	<20180919184040.22540-8-kreijack@libero.it>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20180919184040.22540-5-kreijack@libero.it>
+In-Reply-To: <20180919184040.22540-8-kreijack@libero.it>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -44,86 +44,135 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Sep 2018 17:29:44 -0000
+X-List-Received-Date: Tue, 25 Sep 2018 19:11:48 -0000
 
-On Wed, Sep 19, 2018 at 08:40:35PM +0200, Goffredo Baroncelli wrote:
+On Wed, Sep 19, 2018 at 08:40:38PM +0200, Goffredo Baroncelli wrote:
 > From: Goffredo Baroncelli <kreijack@inwind.it>
 >
-> If a device is not found, do not return immediately but
-> record this failure by storing NULL in data->devices_attached[].
-
-Still the same question: Where the store happens in the code?
-I cannot find it in the patch below. This have to be clarified.
-
-Daniel
-
-> This way we avoid unnecessary devices rescan, and speedup the
-> reads in case of a degraded array.
+> Add support for recovery for a RAID 5 btrfs profile. In addition
+> it is added some code as preparatory work for RAID 6 recovery code.
 >
-> Signed-off-by: Goffredo Baroncelli <kreikack@inwind.it>
+> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
 > ---
->  grub-core/fs/btrfs.c | 19 +++++++++----------
->  1 file changed, 9 insertions(+), 10 deletions(-)
+>  grub-core/fs/btrfs.c | 169 +++++++++++++++++++++++++++++++++++++++++--
+>  1 file changed, 164 insertions(+), 5 deletions(-)
 >
 > diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> index 0cdfaf7c0..6e42c33f6 100644
+> index 5c1ebae77..55a7eeffc 100644
 > --- a/grub-core/fs/btrfs.c
 > +++ b/grub-core/fs/btrfs.c
-> @@ -588,7 +588,7 @@ find_device_iter (const char *name, void *data)
+> @@ -29,6 +29,7 @@
+>  #include <minilzo.h>
+>  #include <grub/i18n.h>
+>  #include <grub/btrfs.h>
+> +#include <grub/crypto.h>
+>
+>  GRUB_MOD_LICENSE ("GPLv3+");
+>
+> @@ -665,6 +666,148 @@ btrfs_read_from_chunk (struct grub_btrfs_data *data,
+>      return err;
 >  }
 >
->  static grub_device_t
-> -find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
-> +find_device (struct grub_btrfs_data *data, grub_uint64_t id)
->  {
->    struct find_device_ctx ctx = {
->      .data = data,
-> @@ -600,12 +600,9 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
->    for (i = 0; i < data->n_devices_attached; i++)
->      if (id == data->devices_attached[i].id)
->        return data->devices_attached[i].dev;
-> -  if (do_rescan)
-> -    grub_device_iterate (find_device_iter, &ctx);
-> -  if (!ctx.dev_found)
-> -    {
-> -      return NULL;
-> -    }
+> +struct raid56_buffer {
+> +  void *buf;
+> +  int  data_is_valid;
+> +};
 > +
-> +  grub_device_iterate (find_device_iter, &ctx);
+> +static void
+> +rebuild_raid5 (char *dest, struct raid56_buffer *buffers,
+> +	       grub_uint64_t nstripes, grub_uint64_t csize)
+> +{
+> +  grub_uint64_t i;
+> +  int first;
 > +
->    data->n_devices_attached++;
->    if (data->n_devices_attached > data->n_devices_allocated)
->      {
-> @@ -617,7 +614,8 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
->  			* sizeof (data->devices_attached[0]));
->        if (!data->devices_attached)
->  	{
-> -	  grub_device_close (ctx.dev_found);
-> +	  if (ctx.dev_found)
-> +	    grub_device_close (ctx.dev_found);
->  	  data->devices_attached = tmp;
->  	  return NULL;
->  	}
-> @@ -892,7 +890,7 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
->  			      " for laddr 0x%" PRIxGRUB_UINT64_T "\n", paddr,
->  			      addr);
->
-> -		dev = find_device (data, stripe->device_id, j);
-> +		dev = find_device (data, stripe->device_id);
->  		if (!dev)
->  		  {
->  		    grub_dprintf ("btrfs",
-> @@ -969,7 +967,8 @@ grub_btrfs_unmount (struct grub_btrfs_data *data)
->    unsigned i;
->    /* The device 0 is closed one layer upper.  */
->    for (i = 1; i < data->n_devices_attached; i++)
-> -    grub_device_close (data->devices_attached[i].dev);
-> +    if (data->devices_attached[i].dev)
-> +        grub_device_close (data->devices_attached[i].dev);
->    grub_free (data->devices_attached);
->    grub_free (data->extent);
->    grub_free (data);
-> --
-> 2.19.0
->
+> +  i = 0;
+> +  while (buffers[i].data_is_valid && i < nstripes)
+> +    ++i;
+
+for (i = 0; buffers[i].data_is_valid && i < nstripes; i++);
+
+> +  if (i == nstripes)
+> +    {
+> +      grub_dprintf ("btrfs", "called rebuild_raid5(), but all disks are OK\n");
+> +      return;
+> +    }
+> +
+> +  grub_dprintf ("btrfs", "rebuilding RAID 5 stripe #%" PRIuGRUB_UINT64_T "\n",
+> +	        i);
+
+One line here please.
+
+> +  for (i = 0, first = 1; i < nstripes; i++)
+> +    {
+> +      if (!buffers[i].data_is_valid)
+> +	continue;
+> +
+> +      if (first) {
+> +	grub_memcpy(dest, buffers[i].buf, csize);
+> +	first = 0;
+> +      } else
+> +	grub_crypto_xor (dest, dest, buffers[i].buf, csize);
+> +
+> +    }
+
+Hmmm... I think that this function can be simpler. You can drop first
+while/for and "if (i == nstripes)". Then here:
+
+if (first) {
+  grub_dprintf ("btrfs", "called rebuild_raid5(), but all disks are OK\n");
+
+Am I right?
+
+> +}
+> +
+> +static grub_err_t
+> +raid56_read_retry (struct grub_btrfs_data *data,
+> +		   struct grub_btrfs_chunk_item *chunk,
+> +		   grub_uint64_t stripe_offset,
+> +		   grub_uint64_t csize, void *buf)
+> +{
+> +  struct raid56_buffer *buffers;
+> +  grub_uint64_t nstripes = grub_le_to_cpu16 (chunk->nstripes);
+> +  grub_uint64_t chunk_type = grub_le_to_cpu64 (chunk->type);
+> +  grub_err_t ret = GRUB_ERR_NONE;
+
+s/GRUB_ERR_NONE/GRUB_ERR_OUT_OF_MEMORY/ and then you can drop at
+least two relevant assigments and some curly brackets. Of course
+before cleanup label you have to add ret = GRUB_ERR_NONE.
+
+> +  grub_uint64_t i, failed_devices;
+> +
+> +  buffers = grub_zalloc (sizeof(*buffers) * nstripes);
+> +  if (!buffers)
+> +    {
+> +      ret = GRUB_ERR_OUT_OF_MEMORY;
+> +      goto cleanup;
+> +    }
+> +
+> +  for (i = 0; i < nstripes; i++)
+> +    {
+> +      buffers[i].buf = grub_zalloc (csize);
+> +      if (!buffers[i].buf)
+> +	{
+> +	  ret = GRUB_ERR_OUT_OF_MEMORY;
+> +	  goto cleanup;
+> +	}
+> +    }
+> +
+> +  for (failed_devices = 0, i = 0; i < nstripes; i++)
+> +    {
+> +      struct grub_btrfs_chunk_stripe *stripe;
+> +      grub_disk_addr_t paddr;
+> +      grub_device_t dev;
+> +      grub_err_t err2;
+
+s/err2/err/?
+
+> +
+> +      stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1);
+> +      stripe += i;
+
+Why not stripe = ((struct grub_btrfs_chunk_stripe *) (chunk + 1)) + i;?
+
+Daniel
 
