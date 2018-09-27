@@ -1,49 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g5b8P-0004DY-6o
+	id 1g5b8P-0004Ej-Eh
 	for mharc-grub-devel@gnu.org; Thu, 27 Sep 2018 14:35:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41082)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41081)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1g5b8L-00049T-BR
+	(envelope-from <kreijack@libero.it>) id 1g5b8L-00049S-BN
 	for grub-devel@gnu.org; Thu, 27 Sep 2018 14:35:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1g5b8J-0002J0-8c
+	(envelope-from <kreijack@libero.it>) id 1g5b8J-0002Ip-81
 	for grub-devel@gnu.org; Thu, 27 Sep 2018 14:35:29 -0400
-Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:46595
+Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:49244
 	helo=libero.it)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1g5b8H-0002AG-8R
+	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1g5b8H-000288-8k
 	for grub-devel@gnu.org; Thu, 27 Sep 2018 14:35:27 -0400
 Received: from venice.bhome ([84.223.214.84]) by smtp-34.iol.local with ESMTPA
-	id 5b7zg9O8gq9Au5b88gnnnR; Thu, 27 Sep 2018 20:35:18 +0200
+	id 5b7zg9O8gq9Au5b84gnnmX; Thu, 27 Sep 2018 20:35:13 +0200
 x-libjamoibt: 1601
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2014;
-	t=1538073318; bh=Zd0XB2/3+InuPzTYI3AT+uOEuSwrcE2wtQ1rXUitQdA=;
+	t=1538073314; bh=RUGGHq/cn673sVQLeDDqm72t/W69qY0VR71ESZAFySg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=m5PLyeb2wDv3dLSGs4f9dURQ5qZVYHKqKREgKEc3+z/WoydCmQjD21nYhHn2ZT36C
-	oM+LphD+rUOeb+nSjXxOslgwOh/T0tT1TR9xCZftZ7smLNII8dnVUXvuFX9lno+m4z
-	JCAndx6N/dfP8sBOIlxQw1rGRpJqSqnkqmwGrw+1eo/K7hyCENN9JKZqItd+toNmwT
-	h5HDACp5MWawNcVDgNF95NssKQ5lLDNOPNmttNCFfoptDvS9clvXCbbpwXkdHgAtwz
-	xWCrJqx6DM07s3xyU/8wJH17oEr2OkWJBadjlqtMlS480wNxbTeOE2FRwslTgEZ6Uo
-	s/8Uz3CL3Bf6Q==
+	b=FA9fJrt9rpyYDhgIRGwnz8/U+qxevKDbAHpFRqKEjZD7wBwJQDqcvrpPMUaoHwhVK
+	ETJhPMI/7bAHttTmBQfBb3UHIq67CHAqiO8yGhzLsqJUCxBtaYzVqZNi4nyyCRulqo
+	V4aeUfRVdILyhFwWlPMZJh0XMySMB+6TtVp6ocZqLF7IoZh8oIrhislUCViF8bxCP7
+	S7+OsIVE0Hh32jcA0dLlrqqTLQnC6wzMkUkRHaQMi9ca9jMmxf6qQw/rkMjkRcJ5xa
+	GMkzBKQxmje9xcfHWHg7ZFZ1/2YsvmK7jovkQ+nIBcr+RSSHDZgjKBb4dQq+7VqG5v
+	eIZIRCugiyrHA==
 X-CNFS-Analysis: v=2.3 cv=OoWeNB3t c=1 sm=1 tr=0
 	a=8ZjQKV1YVqnHfcWpVNE1cw==:117 a=8ZjQKV1YVqnHfcWpVNE1cw==:17
-	a=_nex0ghXHqrwvuxp8qYA:9
+	a=yPCof4ZbAAAA:8 a=GjNF4_zslFSpHsoFBLgA:9
 From: Goffredo Baroncelli <kreijack@libero.it>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, linux-btrfs@vger.kernel.org,
 	Goffredo Baroncelli <kreijack@inwind.it>
-Subject: [PATCH 4/9] btrfs: Avoid a rescan for a device which was already not
-	found.
-Date: Thu, 27 Sep 2018 20:34:59 +0200
-Message-Id: <20180927183504.18078-5-kreijack@libero.it>
+Subject: [PATCH 2/9] btrfs: Add helper to check the btrfs header.
+Date: Thu, 27 Sep 2018 20:34:57 +0200
+Message-Id: <20180927183504.18078-3-kreijack@libero.it>
 X-Mailer: git-send-email 2.19.0
 In-Reply-To: <20180927183504.18078-1-kreijack@libero.it>
 References: <20180927183504.18078-1-kreijack@libero.it>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4wfH+d8sZZBMVu/nghih0NId1a/SGM9cg3t69OOUnG6cv0rFtC3hWd0bqY5PeMnizamS0Fhi7cCC4ldzoKp5ed4KerxuiDWbPya++lQCFu67S7H5Q+Q1oD
-	8xH0YGcbFp+qoVAPu0w22owirLrgW0rKKT3SJadfzPb9ynVsXfRQ+9sO6d/rA+dcFjwaPM2dzkl9QAOrRmEge2+3/wWpd5C44qFdJ8k8VucW6/MtTFbr9Gff
-	Bc/GhlNCWb5WrAQqe81eNqpAm4Jc4vj9y1Cawk4h9Fo=
+X-CMAE-Envelope: MS4wfOx2v5hhUr1cFG1V6t/Vzq7GetQImNWHBOoJpAzhUiBaEaMBUfRuvpH93C2x6BIM8hQGC2R3s3OkBtR7Ggq51bYsrzh9xMrPvqVp7vB3I4aZYoMRrMmX
+	umgu1r4T3YSHM0I8nJGqlFcgwwGdk0IcwjXNftwLVwjZSz2eRf9xc7TpDNcaQvQrmH9pxkUVh8Zz0a1hBfQhU/sQAMri0NV60GP3rGlQP4rP8k/QGhUS9bV5
+	tbrHjG54jyfF889KrQ6d96rYAyoRfAU+lZZYWzzB19Y=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 213.209.14.34
 X-BeenThere: grub-devel@gnu.org
@@ -61,86 +60,72 @@ X-List-Received-Date: Thu, 27 Sep 2018 18:35:30 -0000
 
 From: Goffredo Baroncelli <kreijack@inwind.it>
 
-Change the behavior of find_device(): before the patch, a read of a missed
-device may trigger a rescan. However, it is never recorded that a device
-is missed, so each single read of a missed device may triggers a rescan.
-It is the caller who decides if a rescan is performed in case of a missed
-device. And it does quite often, without considering if in the past a
-devices was already found as "missed"
-This behavior causes a lot of unneeded rescan, causing a huge slowdown in
-case of a missed device.
+This helper is used in a few places to help the debugging. As
+conservative approach the error is only logged.
+This does not impact the error handling.
 
-After the patch, the "missed device" information is stored in the
-data->devices_attached[] array (as a NULL value in the field dev). A rescan
-is triggered only if no information at all is found. This means that only
-the first time a read of a missed device triggers a rescan.
-
-The change in the code is done removing "return NULL" when the disk is not
-found. So it is always executed the code which stores in the
-data->devices_attached[] array the value returned by grub_device_iterate():
-NULL if the device is missed, or a valid data otherwise.
-
-Signed-off-by: Goffredo Baroncelli <kreikack@inwind.it>
+Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/fs/btrfs.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ grub-core/fs/btrfs.c | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
 diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index 2b1dd7dd4..c07d91657 100644
+index 9bc6d399d..bf0dbce21 100644
 --- a/grub-core/fs/btrfs.c
 +++ b/grub-core/fs/btrfs.c
-@@ -588,7 +588,7 @@ find_device_iter (const char *name, void *data)
+@@ -77,7 +77,8 @@ struct btrfs_header
+ {
+   grub_btrfs_checksum_t checksum;
+   grub_btrfs_uuid_t uuid;
+-  grub_uint8_t dummy[0x30];
++  grub_uint64_t bytenr;
++  grub_uint8_t dummy[0x28];
+   grub_uint32_t nitems;
+   grub_uint8_t level;
+ } GRUB_PACKED;
+@@ -286,6 +287,25 @@ free_iterator (struct grub_btrfs_leaf_descriptor *desc)
+   grub_free (desc->data);
  }
  
- static grub_device_t
--find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
-+find_device (struct grub_btrfs_data *data, grub_uint64_t id)
- {
-   struct find_device_ctx ctx = {
-     .data = data,
-@@ -600,10 +600,9 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
-   for (i = 0; i < data->n_devices_attached; i++)
-     if (id == data->devices_attached[i].id)
-       return data->devices_attached[i].dev;
--  if (do_rescan)
--    grub_device_iterate (find_device_iter, &ctx);
--  if (!ctx.dev_found)
--    return NULL;
++static grub_err_t
++check_btrfs_header (struct grub_btrfs_data *data, struct btrfs_header *header,
++                    grub_disk_addr_t addr)
++{
++  if (grub_le_to_cpu64 (header->bytenr) != addr)
++    {
++      grub_dprintf ("btrfs", "btrfs_header.bytenr is not equal node addr\n");
++      return grub_error (GRUB_ERR_BAD_FS,
++			 "header bytenr is not equal node addr");
++    }
++  if (grub_memcmp (data->sblock.uuid, header->uuid, sizeof(grub_btrfs_uuid_t)))
++    {
++      grub_dprintf ("btrfs", "btrfs_header.uuid doesn't match sblock uuid\n");
++      return grub_error (GRUB_ERR_BAD_FS,
++			 "header uuid doesn't match sblock uuid");
++    }
++  return GRUB_ERR_NONE;
++}
 +
-+  grub_device_iterate (find_device_iter, &ctx);
-+
-   data->n_devices_attached++;
-   if (data->n_devices_attached > data->n_devices_allocated)
-     {
-@@ -615,7 +614,8 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
- 			* sizeof (data->devices_attached[0]));
-       if (!data->devices_attached)
- 	{
--	  grub_device_close (ctx.dev_found);
-+	  if (ctx.dev_found)
-+	    grub_device_close (ctx.dev_found);
- 	  data->devices_attached = tmp;
- 	  return NULL;
- 	}
-@@ -898,7 +898,7 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 			      " for laddr 0x%" PRIxGRUB_UINT64_T "\n", paddr,
- 			      addr);
+ static grub_err_t
+ save_ref (struct grub_btrfs_leaf_descriptor *desc,
+ 	  grub_disk_addr_t addr, unsigned i, unsigned m, int l)
+@@ -341,6 +361,7 @@ next (struct grub_btrfs_data *data,
  
--		dev = find_device (data, stripe->device_id, j);
-+		dev = find_device (data, stripe->device_id);
- 		if (!dev)
- 		  {
- 		    grub_dprintf ("btrfs",
-@@ -975,7 +975,8 @@ grub_btrfs_unmount (struct grub_btrfs_data *data)
-   unsigned i;
-   /* The device 0 is closed one layer upper.  */
-   for (i = 1; i < data->n_devices_attached; i++)
--    grub_device_close (data->devices_attached[i].dev);
-+    if (data->devices_attached[i].dev)
-+        grub_device_close (data->devices_attached[i].dev);
-   grub_free (data->devices_attached);
-   grub_free (data->extent);
-   grub_free (data);
+       err = grub_btrfs_read_logical (data, grub_le_to_cpu64 (node.addr),
+ 				     &head, sizeof (head), 0);
++      check_btrfs_header (data, &head, grub_le_to_cpu64 (node.addr));
+       if (err)
+ 	return -err;
+ 
+@@ -402,6 +423,7 @@ lower_bound (struct grub_btrfs_data *data,
+       /* FIXME: preread few nodes into buffer. */
+       err = grub_btrfs_read_logical (data, addr, &head, sizeof (head),
+ 				     recursion_depth + 1);
++      check_btrfs_header (data, &head, addr);
+       if (err)
+ 	return err;
+       addr += sizeof (head);
 -- 
 2.19.0
 
