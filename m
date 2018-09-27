@@ -1,36 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g5Z2w-0004kC-Ey
-	for mharc-grub-devel@gnu.org; Thu, 27 Sep 2018 12:21:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50177)
+	id 1g5ZAP-0000np-FC
+	for mharc-grub-devel@gnu.org; Thu, 27 Sep 2018 12:29:29 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55596)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1g5Z2u-0004ji-8a
-	for grub-devel@gnu.org; Thu, 27 Sep 2018 12:21:45 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1g5ZAM-0000mV-Oz
+	for grub-devel@gnu.org; Thu, 27 Sep 2018 12:29:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1g5Z2m-0007Xb-C9
-	for grub-devel@gnu.org; Thu, 27 Sep 2018 12:21:44 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:56607)
+	(envelope-from <dkiper@net-space.pl>) id 1g5ZAJ-0001Ml-Bq
+	for grub-devel@gnu.org; Thu, 27 Sep 2018 12:29:26 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:56618)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1g5Z2l-0007K0-RF
-	for grub-devel@gnu.org; Thu, 27 Sep 2018 12:21:36 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1g5ZAI-0001ER-T8
+	for grub-devel@gnu.org; Thu, 27 Sep 2018 12:29:23 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
-	id S1871593AbeI0QUi (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 27 Sep 2018 18:20:38 +0200
-Date: Thu, 27 Sep 2018 18:20:38 +0200
+	id S1871589AbeI0Q3U (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 27 Sep 2018 18:29:20 +0200
+Date: Thu, 27 Sep 2018 18:29:20 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: kreijack@inwind.it
-Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
-	linux-btrfs@vger.kernel.org
-Subject: Re: [PATCH 9/9] btrfs: Add RAID 6 recovery for a btrfs filesystem.
-Message-ID: <20180927162038.GD22053@router-fw-old.i.net-space.pl>
-References: <20180919184040.22540-1-kreijack@libero.it>
-	<20180919184040.22540-10-kreijack@libero.it>
-	<20180925192046.GE30715@router-fw-old.i.net-space.pl>
-	<36e9e14c-f694-1d22-34bf-4a28b6c189cd@libero.it>
+To: mchang@suse.com
+Cc: dkiper@net-space.pl, grub-devel@gnu.org, sriram-s@hpe.com
+Subject: Re: efinet SNP issue affects iscsi boot
+Message-ID: <20180927162920.GE22053@router-fw-old.i.net-space.pl>
+References: <75251d29-74e4-bb95-317d-bccea34e37fa@hpe.com>
+	<20180920103807.sidtlmre2oztx7h3@mazu>
+	<20180920120108.GA17654@router-fw-old.i.net-space.pl>
+	<20180927101545.odbzxabvgs4qpj2p@mazu>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <36e9e14c-f694-1d22-34bf-4a28b6c189cd@libero.it>
+In-Reply-To: <20180927101545.odbzxabvgs4qpj2p@mazu>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -45,51 +44,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Sep 2018 16:21:45 -0000
+X-List-Received-Date: Thu, 27 Sep 2018 16:29:27 -0000
 
-On Wed, Sep 26, 2018 at 09:56:07PM +0200, Goffredo Baroncelli wrote:
-> On 25/09/2018 21.20, Daniel Kiper wrote:
-> > On Wed, Sep 19, 2018 at 08:40:40PM +0200, Goffredo Baroncelli wrote:
-> >> From: Goffredo Baroncelli <kreijack@inwind.it>
-> >>
-> [....]
-> >>  	       *  - stripe_offset is the disk offset,
-> >>  	       *  - csize is the "potential" data to read. It will be reduced to
-> >>  	       *    size if the latter is smaller.
-> >> +	       *  - parities_pos is the position of the parity inside a row (
+On Thu, Sep 27, 2018 at 06:15:45PM +0800, Michael Chang wrote:
+> On Thu, Sep 20, 2018 at 02:01:08PM +0200, Daniel Kiper wrote:
+> > On Thu, Sep 20, 2018 at 06:38:07PM +0800, Michael Chang wrote:
+> > > On Thu, Sep 13, 2018 at 06:06:15PM -0600, Micah Parrish wrote:
+> > > > Hi, new subscriber here.? We have a problem with Grub 2 and its use of SNP
+> > > > instead of MNP.? Our UEFI driver for a network card parses the relevant DHCP
+> > > > options for iSCSI boot, generates an iBFT table, then gets closed by Grub
+> > > > when it opens the SNP interface. The driver removes the iBFT table as part
+> > > > of normal unload cleanup.? I think this should happen with the Tianocore
+> > > > UEFI reference driver as well.? The problem is often masked or does not
+> > > > occur when there are multiple network ports enabled.? It occurs with several
+> > > > different vendors NICs.
+> > > >
+> > > > Possible solutions I see:
+> > > >
+> > > > 1. Grub parses the DHCP options and creates its own iBFT.
+> > > >
+> > > > 2. Grub copies the already generated iBFT before destroying the interface.
+> > > >
+> > > > 3. Grub opens the network interface MNP instead of SNP.
+> > > >
+> > > > Although I am a neophyte at grub and UEFI development, I would like to start
+> > > > a discussion on possible solutions.? Has anyone else seen this?
+> > >
+> > > For possible solution 3, I managed to work out patch to use MNP but is not
+> > > polished, although it survived my testing. If you don't mind and willing to
+> > > give it go I will post it here as RFC patch for review.
 > >
-> > s/inside/in/>
-> >> +	       *    2 for P1, 3 for P2...)
->
-> +              *  - nparities is the number of parities (1 for RAID5, 2 for RAID6);
-> +              *    used only in RAID5/6 code.
->
-> >>  	       */
-> >>  	      block_nr = grub_divmod64 (off, chunk_stripe_length, &low);
-> >>
-> >> @@ -1030,6 +1069,9 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
-> >>  	       */
-> >>  	      grub_divmod64 (high + stripen, nstripes, &stripen);
-> >>
-> >> +	      grub_divmod64 (high + nstripes - nparities, nstripes,
-> >> +			     &parities_pos);
+> > That would be perfect. However, there are a few things worth mentioning here.
 > >
-> > I think that this math requires a bit of explanation in the comment
-> > before grub_divmod64(). Especially I am interested in why high +
-> > nstripes - nparities works as expected.
+> > The issue is never ending story. So, please look for relevant discussions
+> > in grub-devel archives and take them into account if it is possible/make sense.
+> > If you have any difficulties with finding them drop me a line.
 >
+> Thanks. I'm able to find those discussions in my mailbox. They are indeed very
+> helpful for me in catching up the problems.
 >
-> What about
+> Moreover I found that Laszlo Ersek <lersek@redhat.com> already proposed an
+> approach which is very close to what I was working on,
 >
-> /*
->  * parities_pos is equal to "(high - nparities) % nstripes" (see the diagram above).
->  * However "high - nparities" might be negative (eg when high == 0) leading to an
->  * incorrect computation.
->  * Instead "high + nstripes - nparities" is always positive and in modulo nstripes is
->  * equal to "(high - nparities) % nstripes
->  */
+> - identify NIC handles the same way you do now (I guess by enumerating
+>   SNP interfaces)
+> - for each handle found, look for MNPSB *first*.
+> - If there is no MNPSB, then stick with the current strategy -- open
+>   the SNP with exclusive access
+> - However, if there *is* an MNPSB, call the CreateChild() function to
+>   extract a new MNP instance
+> - Use this MNP instance to send and receive packets. This MNP instance
+>   will peacefully coexist with other (sibling) MNP clients.
 
-LGTM.
+More or less LGTM.
+
+> > Please do not drop SNP driver. I think that we should make MNP driver a new
+> > default and SNP should stay as a backup. Just in case.
+>
+> Yes. The patch has been worked the way you asked.
+
+I will try to take a look at it next week.
+
+> > Additionally, a few days ago I have started looking for people interested
+> > in the project. There are some. Hence, if you are going to take a stab at
+> > it I will ask them to do some reviews of your work. I will drop you their
+> > emails if they are happy to do so.
+>
+> Please feel free to CC them to the discussion.
+
+Will do.
 
 Daniel
 
