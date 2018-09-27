@@ -1,48 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g5b8P-0004Ej-Eh
+	id 1g5b8P-0004F7-L1
 	for mharc-grub-devel@gnu.org; Thu, 27 Sep 2018 14:35:33 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41081)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41120)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1g5b8L-00049S-BN
-	for grub-devel@gnu.org; Thu, 27 Sep 2018 14:35:30 -0400
+	(envelope-from <kreijack@libero.it>) id 1g5b8M-0004Az-NO
+	for grub-devel@gnu.org; Thu, 27 Sep 2018 14:35:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1g5b8J-0002Ip-81
-	for grub-devel@gnu.org; Thu, 27 Sep 2018 14:35:29 -0400
-Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:49244
+	(envelope-from <kreijack@libero.it>) id 1g5b8L-0002L3-I6
+	for grub-devel@gnu.org; Thu, 27 Sep 2018 14:35:30 -0400
+Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:57220
 	helo=libero.it)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1g5b8H-000288-8k
-	for grub-devel@gnu.org; Thu, 27 Sep 2018 14:35:27 -0400
+	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1g5b8L-0002Ia-AB
+	for grub-devel@gnu.org; Thu, 27 Sep 2018 14:35:29 -0400
 Received: from venice.bhome ([84.223.214.84]) by smtp-34.iol.local with ESMTPA
-	id 5b7zg9O8gq9Au5b84gnnmX; Thu, 27 Sep 2018 20:35:13 +0200
+	id 5b7zg9O8gq9Au5b8GgnnpW; Thu, 27 Sep 2018 20:35:27 +0200
 x-libjamoibt: 1601
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2014;
-	t=1538073314; bh=RUGGHq/cn673sVQLeDDqm72t/W69qY0VR71ESZAFySg=;
+	t=1538073327; bh=lELwu3exI0wA279zvR3shM861i7nwO/Ax/hobnXAs7I=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FA9fJrt9rpyYDhgIRGwnz8/U+qxevKDbAHpFRqKEjZD7wBwJQDqcvrpPMUaoHwhVK
-	ETJhPMI/7bAHttTmBQfBb3UHIq67CHAqiO8yGhzLsqJUCxBtaYzVqZNi4nyyCRulqo
-	V4aeUfRVdILyhFwWlPMZJh0XMySMB+6TtVp6ocZqLF7IoZh8oIrhislUCViF8bxCP7
-	S7+OsIVE0Hh32jcA0dLlrqqTLQnC6wzMkUkRHaQMi9ca9jMmxf6qQw/rkMjkRcJ5xa
-	GMkzBKQxmje9xcfHWHg7ZFZ1/2YsvmK7jovkQ+nIBcr+RSSHDZgjKBb4dQq+7VqG5v
-	eIZIRCugiyrHA==
+	b=POriaxR8x4WDvYGAh/vMkyHe2nkonZwYfXXeEud5fYNuMlUEnTh2r5qrjfJKHV72V
+	FaM76I0SvSu52UMAVk9p3k275O4IBXagMh3v0w1QVPKGM2YAfDo7ZnS3LQVgNts3sI
+	ueOpRjjMKB5sXneELauO2K9jAtYnWTIY82Jny5AMFk7YvjI/BW4m3yM6enP3vv74hW
+	8L1G2SX9SdtI9yjXIewojcmgJsc2el//v5fYCbU87MfBxQJmLoUfuhgswGKVFjLNCO
+	7l+GhR//Few5M0fvaIol1QJVzAsg2MlhbHruPMGTvztJEBjpwkvAMz4Ntwa9J+6Yhd
+	K0lLy5y0w8WRw==
 X-CNFS-Analysis: v=2.3 cv=OoWeNB3t c=1 sm=1 tr=0
 	a=8ZjQKV1YVqnHfcWpVNE1cw==:117 a=8ZjQKV1YVqnHfcWpVNE1cw==:17
-	a=yPCof4ZbAAAA:8 a=GjNF4_zslFSpHsoFBLgA:9
+	a=ljdETIpkDeTQ7q4m-5gA:9
 From: Goffredo Baroncelli <kreijack@libero.it>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, linux-btrfs@vger.kernel.org,
 	Goffredo Baroncelli <kreijack@inwind.it>
-Subject: [PATCH 2/9] btrfs: Add helper to check the btrfs header.
-Date: Thu, 27 Sep 2018 20:34:57 +0200
-Message-Id: <20180927183504.18078-3-kreijack@libero.it>
+Subject: [PATCH 7/9] btrfs: Add support for recovery for a RAID 5 btrfs
+	profiles.
+Date: Thu, 27 Sep 2018 20:35:02 +0200
+Message-Id: <20180927183504.18078-8-kreijack@libero.it>
 X-Mailer: git-send-email 2.19.0
 In-Reply-To: <20180927183504.18078-1-kreijack@libero.it>
 References: <20180927183504.18078-1-kreijack@libero.it>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4wfOx2v5hhUr1cFG1V6t/Vzq7GetQImNWHBOoJpAzhUiBaEaMBUfRuvpH93C2x6BIM8hQGC2R3s3OkBtR7Ggq51bYsrzh9xMrPvqVp7vB3I4aZYoMRrMmX
-	umgu1r4T3YSHM0I8nJGqlFcgwwGdk0IcwjXNftwLVwjZSz2eRf9xc7TpDNcaQvQrmH9pxkUVh8Zz0a1hBfQhU/sQAMri0NV60GP3rGlQP4rP8k/QGhUS9bV5
-	tbrHjG54jyfF889KrQ6d96rYAyoRfAU+lZZYWzzB19Y=
+X-CMAE-Envelope: MS4wfOU8sAlsI3YOYjvIE/s+dDzyovmgO7QgkXAGrr/zv3N8lTzAz3vcZPh+xVuaXY5JsnJm80Rxt1xY370AMDIcS5dAvvN+AiX2LdSQqLFqi72cChpeZoor
+	upAjwLC9gSjDXLHUjHPQaMGFJAa5hhkLLSoLofR3/bX1aYDuoTlmd26eoDOmkTYqFPHGvnjPqn0SIpCBLGNskRDV7aabyE0PJr9i+83x35T/Dcx0sVt+xH7/
+	Yu6Yu/npMJIu93wZoUFJoxk0QYxl+Qp0H4XyA0kLrVc=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 213.209.14.34
 X-BeenThere: grub-devel@gnu.org
@@ -56,76 +57,216 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 27 Sep 2018 18:35:30 -0000
+X-List-Received-Date: Thu, 27 Sep 2018 18:35:31 -0000
 
 From: Goffredo Baroncelli <kreijack@inwind.it>
 
-This helper is used in a few places to help the debugging. As
-conservative approach the error is only logged.
-This does not impact the error handling.
+Add support for recovery for a RAID 5 btrfs profile. In addition
+it is added some code as preparatory work for RAID 6 recovery code.
 
 Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/fs/btrfs.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ grub-core/fs/btrfs.c | 160 +++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 155 insertions(+), 5 deletions(-)
 
 diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index 9bc6d399d..bf0dbce21 100644
+index 554f350c5..db8df0eea 100644
 --- a/grub-core/fs/btrfs.c
 +++ b/grub-core/fs/btrfs.c
-@@ -77,7 +77,8 @@ struct btrfs_header
- {
-   grub_btrfs_checksum_t checksum;
-   grub_btrfs_uuid_t uuid;
--  grub_uint8_t dummy[0x30];
-+  grub_uint64_t bytenr;
-+  grub_uint8_t dummy[0x28];
-   grub_uint32_t nitems;
-   grub_uint8_t level;
- } GRUB_PACKED;
-@@ -286,6 +287,25 @@ free_iterator (struct grub_btrfs_leaf_descriptor *desc)
-   grub_free (desc->data);
+@@ -29,6 +29,7 @@
+ #include <minilzo.h>
+ #include <grub/i18n.h>
+ #include <grub/btrfs.h>
++#include <grub/crypto.h>
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+@@ -665,6 +666,139 @@ btrfs_read_from_chunk (struct grub_btrfs_data *data,
+     return err;
  }
  
-+static grub_err_t
-+check_btrfs_header (struct grub_btrfs_data *data, struct btrfs_header *header,
-+                    grub_disk_addr_t addr)
++struct raid56_buffer {
++  void *buf;
++  int  data_is_valid;
++};
++
++static void
++rebuild_raid5 (char *dest, struct raid56_buffer *buffers,
++	       grub_uint64_t nstripes, grub_uint64_t csize)
 +{
-+  if (grub_le_to_cpu64 (header->bytenr) != addr)
++  grub_uint64_t i;
++  int first;
++
++  for(i = 0; buffers[i].data_is_valid && i < nstripes; i++);
++
++  if (i == nstripes)
 +    {
-+      grub_dprintf ("btrfs", "btrfs_header.bytenr is not equal node addr\n");
-+      return grub_error (GRUB_ERR_BAD_FS,
-+			 "header bytenr is not equal node addr");
++      grub_dprintf ("btrfs", "called rebuild_raid5(), but all disks are OK\n");
++      return;
 +    }
-+  if (grub_memcmp (data->sblock.uuid, header->uuid, sizeof(grub_btrfs_uuid_t)))
++
++  grub_dprintf ("btrfs", "rebuilding RAID 5 stripe #%" PRIuGRUB_UINT64_T "\n", i);
++
++  for (i = 0, first = 1; i < nstripes; i++)
 +    {
-+      grub_dprintf ("btrfs", "btrfs_header.uuid doesn't match sblock uuid\n");
-+      return grub_error (GRUB_ERR_BAD_FS,
-+			 "header uuid doesn't match sblock uuid");
++      if (!buffers[i].data_is_valid)
++	continue;
++
++      if (first) {
++	grub_memcpy(dest, buffers[i].buf, csize);
++	first = 0;
++      } else
++	grub_crypto_xor (dest, dest, buffers[i].buf, csize);
++
 +    }
-+  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++raid56_read_retry (struct grub_btrfs_data *data,
++		   struct grub_btrfs_chunk_item *chunk,
++		   grub_uint64_t stripe_offset,
++		   grub_uint64_t csize, void *buf)
++{
++  struct raid56_buffer *buffers;
++  grub_uint64_t nstripes = grub_le_to_cpu16 (chunk->nstripes);
++  grub_uint64_t chunk_type = grub_le_to_cpu64 (chunk->type);
++  grub_err_t ret = GRUB_ERR_OUT_OF_MEMORY;
++  grub_uint64_t i, failed_devices;
++
++  buffers = grub_zalloc (sizeof(*buffers) * nstripes);
++  if (!buffers)
++    goto cleanup;
++
++  for (i = 0; i < nstripes; i++)
++    {
++      buffers[i].buf = grub_zalloc (csize);
++      if (!buffers[i].buf)
++	goto cleanup;
++    }
++
++  for (failed_devices = 0, i = 0; i < nstripes; i++)
++    {
++      struct grub_btrfs_chunk_stripe *stripe;
++      grub_disk_addr_t paddr;
++      grub_device_t dev;
++      grub_err_t err;
++
++      stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1) + i;
++
++      paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
++      grub_dprintf ("btrfs", "reading paddr %" PRIxGRUB_UINT64_T
++                    " from stripe ID %" PRIxGRUB_UINT64_T "\n", paddr,
++                    stripe->device_id);
++
++      dev = find_device (data, stripe->device_id);
++      if (!dev)
++	{
++	  buffers[i].data_is_valid = 0;
++	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " FAILED (dev ID %"
++			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
++	  failed_devices++;
++	  continue;
++	}
++
++      err = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
++			    paddr & (GRUB_DISK_SECTOR_SIZE - 1),
++			    csize, buffers[i].buf);
++      if (err == GRUB_ERR_NONE)
++	{
++	  buffers[i].data_is_valid = 1;
++	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " Ok (dev ID %"
++			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
++	}
++      else
++	{
++	  buffers[i].data_is_valid = 0;
++	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T
++			" FAILED (dev ID %" PRIxGRUB_UINT64_T ")\n", i,
++			stripe->device_id);
++	  failed_devices++;
++	}
++    }
++
++  if (failed_devices > 1 && (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID5))
++    {
++      grub_dprintf ("btrfs",
++		    "not enough disks for RAID 5: total %" PRIuGRUB_UINT64_T
++		    ", missing %" PRIuGRUB_UINT64_T "\n",
++		    nstripes, failed_devices);
++      ret = GRUB_ERR_READ_ERROR;
++      goto cleanup;
++    }
++  else
++    grub_dprintf ("btrfs",
++		  "enough disks for RAID 5 rebuilding: total %"
++		  PRIuGRUB_UINT64_T ", missing %" PRIuGRUB_UINT64_T "\n",
++		  nstripes, failed_devices);
++
++  /* if these are enough, try to rebuild the data */
++  if (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID5)
++    rebuild_raid5 (buf, buffers, nstripes, csize);
++  else
++    grub_dprintf ("btrfs", "called rebuild_raid6(), NOT IMPLEMENTED\n");
++
++  ret = GRUB_ERR_NONE;
++ cleanup:
++  if (buffers)
++    for (i = 0; i < nstripes; i++)
++	grub_free(buffers[i].buf);
++  grub_free(buffers);
++
++  return ret;
 +}
 +
  static grub_err_t
- save_ref (struct grub_btrfs_leaf_descriptor *desc,
- 	  grub_disk_addr_t addr, unsigned i, unsigned m, int l)
-@@ -341,6 +361,7 @@ next (struct grub_btrfs_data *data,
+ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 			 void *buf, grub_size_t size, int recursion_depth)
+@@ -742,6 +876,10 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 	grub_uint16_t nstripes;
+ 	unsigned redundancy = 1;
+ 	unsigned i, j;
++	int is_raid56;
++
++	is_raid56 = !!(grub_le_to_cpu64 (chunk->type) &
++		       GRUB_BTRFS_CHUNK_TYPE_RAID5);
  
-       err = grub_btrfs_read_logical (data, grub_le_to_cpu64 (node.addr),
- 				     &head, sizeof (head), 0);
-+      check_btrfs_header (data, &head, grub_le_to_cpu64 (node.addr));
-       if (err)
- 	return -err;
+ 	if (grub_le_to_cpu64 (chunk->size) <= off)
+ 	  {
+@@ -922,17 +1060,29 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 	    grub_dprintf ("btrfs", "reading laddr 0x%" PRIxGRUB_UINT64_T "\n",
+ 			  addr);
  
-@@ -402,6 +423,7 @@ lower_bound (struct grub_btrfs_data *data,
-       /* FIXME: preread few nodes into buffer. */
-       err = grub_btrfs_read_logical (data, addr, &head, sizeof (head),
- 				     recursion_depth + 1);
-+      check_btrfs_header (data, &head, addr);
-       if (err)
- 	return err;
-       addr += sizeof (head);
+-	    for (i = 0; i < redundancy; i++)
++	    if (!is_raid56)
++	      for (i = 0; i < redundancy; i++)
++		{
++		  err = btrfs_read_from_chunk (data, chunk, stripen,
++					       stripe_offset,
++					       i,     /* redundancy */
++					       csize, buf);
++		  if (!err)
++		    break;
++		  grub_errno = GRUB_ERR_NONE;
++		}
++	    else
+ 	      {
+ 		err = btrfs_read_from_chunk (data, chunk, stripen,
+ 					     stripe_offset,
+-					     i,     /* redundancy */
++					     0,     /* no mirror */
+ 					     csize, buf);
+-		if (!err)
+-		  break;
+ 		grub_errno = GRUB_ERR_NONE;
++		if (err != GRUB_ERR_NONE)
++		  err = raid56_read_retry (data, chunk, stripe_offset,
++					   csize, buf);
+ 	      }
+-	    if (i != redundancy)
++	    if (err == GRUB_ERR_NONE)
+ 	      break;
+ 	  }
+ 	if (err)
 -- 
 2.19.0
 
