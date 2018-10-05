@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g8SuW-0007xa-4F
-	for mharc-grub-devel@gnu.org; Fri, 05 Oct 2018 12:25:04 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41823)
+	id 1g8TQU-0007u8-JB
+	for mharc-grub-devel@gnu.org; Fri, 05 Oct 2018 12:58:06 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50448)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ross.philipson@oracle.com>) id 1g8SuT-0007vo-HF
-	for grub-devel@gnu.org; Fri, 05 Oct 2018 12:25:02 -0400
+	(envelope-from <ross.philipson@oracle.com>) id 1g8TQP-0007fr-8c
+	for grub-devel@gnu.org; Fri, 05 Oct 2018 12:58:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ross.philipson@oracle.com>) id 1g8SuQ-0004lt-C1
-	for grub-devel@gnu.org; Fri, 05 Oct 2018 12:25:01 -0400
-Received: from userp2120.oracle.com ([156.151.31.85]:51326)
+	(envelope-from <ross.philipson@oracle.com>) id 1g8TCf-0005wH-FP
+	for grub-devel@gnu.org; Fri, 05 Oct 2018 12:43:53 -0400
+Received: from userp2130.oracle.com ([156.151.31.86]:39266)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <ross.philipson@oracle.com>)
-	id 1g8SuQ-0004h0-2p
-	for grub-devel@gnu.org; Fri, 05 Oct 2018 12:24:58 -0400
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
-	by userp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w95GJB2i019039; Fri, 5 Oct 2018 16:24:56 GMT
+	id 1g8TCf-0005w0-60
+	for grub-devel@gnu.org; Fri, 05 Oct 2018 12:43:49 -0400
+Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
+	by userp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w95GcmNg069691; Fri, 5 Oct 2018 16:43:47 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
 	h=subject : to : cc :
 	references : from : message-id : date : mime-version : in-reply-to :
 	content-type : content-transfer-encoding; s=corp-2018-07-02;
-	bh=Xq5/cw4tTCFmyybLb3YdLgEyPCQqpwh1bdB5yjgolYc=;
-	b=Jh8f5cYm8TrhcYFfgUQ/nJqnNHBt8BV2UxmD6b28Pb22ngol3zYOWRbx7yC3dV+E5J3S
-	c7rWlBAxSZJBQBFN61LYzC5fbxgRyj1b8dVkjiDE+9v604v3SdlTGyqdSqt9bOKLg2HJ
-	wcoeqdXjwxR/Mq5zaeieOYrWaoddJuCxr0NNMBmPv9nNeij5cWFqrI+SkJtWIuuphYOS
-	qyQvNW8bhgTZD8o7qCxcoaGitZVY5WN1okUpUMzKZCUe727vV5cNxbMhC4/i5jSO5W7z
-	MGyfTX9UcScd8drnBHV2QoSgHN2HKEjkxVrsjFh2BtAI8yYMYZa0O10tKVvzFMfd1oz9
-	pg== 
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp2120.oracle.com with ESMTP id 2mt21rkp5t-1
+	bh=pRJuc2CggAx5wCuI+TvXCrXUbzAFOENoBxSZOqKGW9o=;
+	b=FIaDxzp9wQQYCCBH04ctYNfCHhGjsq6hAcGrCS8hBdGRJUWGXSjPkF0NopKtUTRzRDAu
+	kKx77nkRCWiKyeC2lx7jVYZq9xGM/SoBCw5X+Kqg8Kti/ruYJHLktmkP3YsHdlbv9GUm
+	JFTobU06BjaYcdtGAlFcIJH7be0maw5qB3hc/+7hrbqwB77vfSXJ8kZDa8+bncqk+v5u
+	XqEHgp5wgHNV8X+PvzXrjkOGC7HsYvCk7uzLpM8o5oWGoXx1yz90FIcxmygBrOW0La6a
+	Wmo2S5p/0pRaC/GlB7QrkSnMT4CyrD6VUHP77MaSRCvLNjHQk71v5r6kvP4dUw290HSS
+	FQ== 
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by userp2130.oracle.com with ESMTP id 2mt0tubuam-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 05 Oct 2018 16:24:56 +0000
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w95GOo4L031655
+	Fri, 05 Oct 2018 16:43:46 +0000
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w95Ghe0Y019314
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Fri, 5 Oct 2018 16:24:50 GMT
-Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w95GOnk4027246;
-	Fri, 5 Oct 2018 16:24:49 GMT
+	verify=OK); Fri, 5 Oct 2018 16:43:40 GMT
+Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w95GhdTv003090;
+	Fri, 5 Oct 2018 16:43:39 GMT
 Received: from [10.152.34.61] (/10.152.34.61)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 05 Oct 2018 16:24:48 +0000
-Subject: Re: [PATCH v3 5/8] verifiers: Rename verify module to pgp module
+	with ESMTP ; Fri, 05 Oct 2018 16:43:38 +0000
+Subject: Re: [PATCH v3 6/8] verifiers: Add the documentation
 To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
 Cc: dpsmith.dev@gmail.com, eric.snowberg@oracle.com, javierm@redhat.com,
 	jonmccune@google.com, kanth.ghatraju@oracle.com, keng-yu.lin@hpe.com,
 	konrad.wilk@oracle.com, leif.lindholm@linaro.org, mjg59@srcf.ucam.org, 
 	phcoder@gmail.com, philip.b.tricca@intel.com
 References: <1538559415-6233-1-git-send-email-daniel.kiper@oracle.com>
-	<1538559415-6233-6-git-send-email-daniel.kiper@oracle.com>
+	<1538559415-6233-7-git-send-email-daniel.kiper@oracle.com>
 From: Ross Philipson <ross.philipson@oracle.com>
 Openpgp: preference=signencrypt
 Autocrypt: addr=ross.philipson@oracle.com; keydata=
@@ -76,24 +76,24 @@ Autocrypt: addr=ross.philipson@oracle.com; keydata=
 	++xZfhi7YqKWdx5vdfdnX1xWe8ma0eXLeCDh3V6Ys+Habw1jEbMuafrcVzAbp1rMt2Lju1ls
 	BNAoxeViK7QXWfwGTmGJP++jHmo99gMqEtiohf+37N0oS6uYu6kaE7PxsEcOjWKJxW/DdgwO
 	eFq+D6xuiKk=
-Message-ID: <0219c5b3-b3c8-3c27-d2d4-ed04dcec3507@oracle.com>
-Date: Fri, 5 Oct 2018 12:24:18 -0400
+Message-ID: <2b2c77e5-2e1b-7c2e-3c36-cc6018e74a56@oracle.com>
+Date: Fri, 5 Oct 2018 12:43:08 -0400
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.5.2
 MIME-Version: 1.0
-In-Reply-To: <1538559415-6233-6-git-send-email-daniel.kiper@oracle.com>
+In-Reply-To: <1538559415-6233-7-git-send-email-daniel.kiper@oracle.com>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9037
 	signatures=668706
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
 	malwarescore=0
 	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
 	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1807170000 definitions=main-1810050163
+	engine=8.0.1-1807170000 definitions=main-1810050166
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.85
+X-Received-From: 156.151.31.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -105,54 +105,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Oct 2018 16:25:02 -0000
+X-List-Received-Date: Fri, 05 Oct 2018 16:58:04 -0000
 
 On 10/03/2018 05:36 AM, Daniel Kiper wrote:
-> Just for clarity. No functional change.
+> From: Vladimir Serbinenko <phcoder@gmail.com>
 > 
+> Signed-off-by: Vladimir Serbinenko <phcoder@gmail.com>
 > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 > ---
->  grub-core/Makefile.core.def |    4 +-
->  grub-core/commands/pgp.c    | 1018 +++++++++++++++++++++++++++++++++++++++++++
->  grub-core/commands/verify.c | 1018 -------------------------------------------
->  3 files changed, 1020 insertions(+), 1020 deletions(-)
->  create mode 100644 grub-core/commands/pgp.c
->  delete mode 100644 grub-core/commands/verify.c
+> v3 - suggestions/fixes:
+>    - improve the documentation.
+> ---
+>  docs/grub-dev.texi |   57 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 57 insertions(+)
 > 
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index dfcc95d..3008b58 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -888,8 +888,8 @@ module = {
->  };
+> diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+> index a9f4de6..ad72705 100644
+> --- a/docs/grub-dev.texi
+> +++ b/docs/grub-dev.texi
+> @@ -84,6 +84,7 @@ This edition documents version @value{VERSION}.
+>  * Video Subsystem::
+>  * PFF2 Font File Format::
+>  * Graphical Menu Software Design::
+> +* Verifiers framework::
+>  * Copying This Manual::         Copying This Manual
+>  * Index::
+>  @end menu
+> @@ -1949,6 +1950,62 @@ the graphics mode that was in use before @code{grub_video_setup()} was called
+>  might fix some of the problems.
 >  
->  module = {
-> -  name = verify;
-> -  common = commands/verify.c;
-> +  name = pgp;
-> +  common = commands/pgp.c;
->    cflags = '$(CFLAGS_POSIX)';
->    cppflags = '-I$(srcdir)/lib/posix_wrap';
->  };
-> diff --git a/grub-core/commands/pgp.c b/grub-core/commands/pgp.c
-> new file mode 100644
-> index 0000000..d5d7c0f
-> --- /dev/null
-> +++ b/grub-core/commands/pgp.c
-> @@ -0,0 +1,1018 @@
+>  
+> +@node Verifiers framework
+> +@chapter Verifiers framework
+> +
+> +To register your own verifier call @samp{grub_verifier_register} with a
+> +structure pointing to your functions.
+> +
+> +The interface is inspired by hash interface with @samp{init}/@samp{write}/@samp{fini}.
+> +
+> +There are eesntially 2 ways of using it: hashing and whole-file verification:
 
-[snip]
+First : should be a ;
 
-> diff --git a/grub-core/commands/verify.c b/grub-core/commands/verify.c
-> deleted file mode 100644
-> index d5d7c0f..0000000
-> --- a/grub-core/commands/verify.c
-> +++ /dev/null
-> @@ -1,1018 +0,0 @@
+> +
+> +With hashing approach:
+> +During @samp{init} you decide whether you want to check given file and init context.
+> +In @samp{write} you update you hashing state.
 
-[snip]
+"update your..."
 
-Scanning through this in a split view, the new file looks exactly the
-same as the old one. Shouldn't this just be a git mv (a rename commit)
-instead of deleting the old file and adding a new one?
+> +In @samp{fini} you check that hash matches the expected value/passes some check/...
+> +
+> +With whole-file verification:
+> +During @samp{init} you decide whether you want to check given file and init context.
+> +In @samp{write} you verify file and return error if it fails.
+> +You don't have @samp{fini}.
+> +
+> +Additional @samp{verify_string} receives various strings like kernel parameters to
+> +verify. Returning no error means successful verification and an error stops the current
+
+s/and/or  maybe?
+
+> +action.
+> +
+> +Detailed description of API:
+> +
+> +Every time a file is opened your @samp{init} function is called with file descriptor
+> +and file type. Your function can have following outcomes:
+> +
+> +@itemize
+> +
+> +@item returning no error and setting @samp{*flags} to @samp{GRUB_VERIFY_FLAGS_DEFER}.
+> +In this case verification is deferred to others active verifiers. Verification fails if
+> +nobody cares or selected verifier fails
+> +
+> +@item returning no error and setting @samp{*flags} to @samp{GRUB_VERIFY_FLAGS_SKIP_VERIFICATION}.
+> +In this case your verifier will not be called anymore and your verifier is considered
+> +to have skipped verification
+> +
+> +@item returning error. Then opening of the file will fail due to failed verification.
+> +
+> +@item returning no error and not setting @samp{*flags} to @samp{GRUB_VERIFY_FLAGS_SKIP_VERIFICATION}
+> +In this case verification is done as described in following section
+> +
+> +@end itemize
+> +
+> +In the fourth case your @samp{write} will be called with chunks of file. If you need the whole file in a single
+> +chunk then during @samp{init} set bit @samp{GRUB_VERIFY_FLAGS_SINGLE_CHUNK} in @samp{*flags}.
+> +During @samp{init} you may set @samp{*context} if you need additional context. At every iteration you may return
+> +an error and the the file will be considered as having failed the verification. If you return no error then
+> +verification continues.
+> +
+> +Optionally at the end of the file @samp{fini} if it exists is called with just the context. If you return
+> +no error during any of @samp{init}, @samp{write} and @samp{fini} then the file is considered as having
+> +succeded verification.
+
+succeeded
+
+> +
+>  @node Copying This Manual
+>  @appendix Copying This Manual
+>  
+> 
+
+I noticed a lot of the text is missing articles, mainly "the" in a lot
+of places. Not sure if this was intentional to keep the text more
+abbreviated or not.
+
 
