@@ -1,99 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g8TQU-0007u8-JB
-	for mharc-grub-devel@gnu.org; Fri, 05 Oct 2018 12:58:06 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50448)
+	id 1g9ecL-0004Qp-Fb
+	for mharc-grub-devel@gnu.org; Mon, 08 Oct 2018 19:07:13 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55939)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ross.philipson@oracle.com>) id 1g8TQP-0007fr-8c
-	for grub-devel@gnu.org; Fri, 05 Oct 2018 12:58:04 -0400
+	(envelope-from <prvs=3819291415=terrelln@fb.com>) id 1g9ecJ-0004Qf-2r
+	for grub-devel@gnu.org; Mon, 08 Oct 2018 19:07:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ross.philipson@oracle.com>) id 1g8TCf-0005wH-FP
-	for grub-devel@gnu.org; Fri, 05 Oct 2018 12:43:53 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:39266)
+	(envelope-from <prvs=3819291415=terrelln@fb.com>) id 1g9ecF-0003rz-34
+	for grub-devel@gnu.org; Mon, 08 Oct 2018 19:07:11 -0400
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:53342)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <ross.philipson@oracle.com>)
-	id 1g8TCf-0005w0-60
-	for grub-devel@gnu.org; Fri, 05 Oct 2018 12:43:49 -0400
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
-	by userp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w95GcmNg069691; Fri, 5 Oct 2018 16:43:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=subject : to : cc :
-	references : from : message-id : date : mime-version : in-reply-to :
-	content-type : content-transfer-encoding; s=corp-2018-07-02;
-	bh=pRJuc2CggAx5wCuI+TvXCrXUbzAFOENoBxSZOqKGW9o=;
-	b=FIaDxzp9wQQYCCBH04ctYNfCHhGjsq6hAcGrCS8hBdGRJUWGXSjPkF0NopKtUTRzRDAu
-	kKx77nkRCWiKyeC2lx7jVYZq9xGM/SoBCw5X+Kqg8Kti/ruYJHLktmkP3YsHdlbv9GUm
-	JFTobU06BjaYcdtGAlFcIJH7be0maw5qB3hc/+7hrbqwB77vfSXJ8kZDa8+bncqk+v5u
-	XqEHgp5wgHNV8X+PvzXrjkOGC7HsYvCk7uzLpM8o5oWGoXx1yz90FIcxmygBrOW0La6a
-	Wmo2S5p/0pRaC/GlB7QrkSnMT4CyrD6VUHP77MaSRCvLNjHQk71v5r6kvP4dUw290HSS
-	FQ== 
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by userp2130.oracle.com with ESMTP id 2mt0tubuam-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 05 Oct 2018 16:43:46 +0000
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w95Ghe0Y019314
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Fri, 5 Oct 2018 16:43:40 GMT
-Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w95GhdTv003090;
-	Fri, 5 Oct 2018 16:43:39 GMT
-Received: from [10.152.34.61] (/10.152.34.61)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 05 Oct 2018 16:43:38 +0000
-Subject: Re: [PATCH v3 6/8] verifiers: Add the documentation
-To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
-Cc: dpsmith.dev@gmail.com, eric.snowberg@oracle.com, javierm@redhat.com,
-	jonmccune@google.com, kanth.ghatraju@oracle.com, keng-yu.lin@hpe.com,
-	konrad.wilk@oracle.com, leif.lindholm@linaro.org, mjg59@srcf.ucam.org, 
-	phcoder@gmail.com, philip.b.tricca@intel.com
-References: <1538559415-6233-1-git-send-email-daniel.kiper@oracle.com>
-	<1538559415-6233-7-git-send-email-daniel.kiper@oracle.com>
-From: Ross Philipson <ross.philipson@oracle.com>
-Openpgp: preference=signencrypt
-Autocrypt: addr=ross.philipson@oracle.com; keydata=
-	xsBNBFtHZ04BCADHhtvMImplKfIEOytU7ZH4haZ9eFAqZpGeIpG9D+pzTCuReM2/49bvgNoI
-	e1xuiQFO+UEJ8FjedFjDdqY7fSw3xVdX9gLwD1Rmw0Dadc1w6sGbcoOQLHcglesu+BmcKBtU
-	tWQZkzCpEShN4etgZThk8469YnAvO08vNZsrizgrpD90T7mEYiNXxIkX87sPGbnBrL1X7RvZ
-	TaRXfE8174W+XVwGEpSiO/GjRgLW8+DFZB5MgXpCR993+U1YT9Lz97/MRzr4hqcOYry6LBYi
-	s8dOly4oP7gK15oW8Xap9+ur0Jd8Vy8o99Axq+7yunF+2KE2SwP3/w8H3VDpx7EeDhWDABEB
-	AAHNKlJvc3MgUGhpbGlwc29uIDxyb3NzLnBoaWxpcHNvbkBvcmFjbGUuY29tPsLAlAQTAQgA
-	PgIbAwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBFsN7r6v0OZTCaJ1wdpHdTZHiMYcBQJb
-	R2eBBQkJZgGzAAoJENpHdTZHiMYcPYcH/Rlp3/F3P4/2i/W0F4yQDVD6rAkejCws4KlbgC5D
-	Slkdvk6j8jOW/HNeIY3n+a3mW0iyyhZlipgYAqkK1loDiDxJjc2eUaHxiYWNLQ4CwIj2EC27
-	AWCp6hgwHNWmZrdeNbM/Z6LTFQILx5xzgX+86KNqzFV7gOcAaS2qBVz1D83dgrFZaGaao918
-	nvfe+SnImo0GaEf8nVDKgsD2zfzMBkk4q/E0mrEADFXwBHSvNCnVyrCN6Ve0dHWgI7SszUDt
-	7v01zbGPR5mRfGuyC9gykd2SDCw5/Q27RMWfaPFL/dtiZBljUzb2yW5jicZAz7zNdDcBSUGR
-	r//wxtG4k/dBrMXOwE0EW0dnTwEIAPelEnLDnfJnHdFR+1Thrvv3Udt/1cjqQfHqH4F8zef/
-	MsIcPV1skL7qPUYD+CrbasvmqhlPxtJAtN68inPa70fA2g0PtNmLUH1NBb2e6EjOoVZg9ais
-	BWfdYUITZouOXs2zCTFsoNWjTJANnXxexbTf1ZEqfzlVtQK+xAnXl3kiL4Y47VMbgDkGedhw
-	3ZMWQ2zMMZqYJkPYhtlTXtedhV91DL1347ULwHsvkUJDZ0gL+WU6tYhsCOOiD61x58PfUiFb
-	/WkZEPxb96dSSSWrTlLlBWSSD24RnhfbJjfsXeSu9s4XldmGTDkj7jclMVU1xV0BUfqEwhVn
-	xR8FlC+dZvkAEQEAAcLAfAQYAQgAJgIbDBYhBFsN7r6v0OZTCaJ1wdpHdTZHiMYcBQJbR2eB
-	BQkJZgGyAAoJENpHdTZHiMYcDIAIAIRJrKjIStRvLsOOCX92s9XJPUjrC/xmtVsqVviyFWIC
-	QRPQzDE+bDSvRazudBHmcPW+BOOB5B+p7zKZzOGoZV2peG8oA/Y8oCxOYBtpbBaZ5KJexm/g
-	BbnJUwb3uhmKtDShHGUCmtq8MZBJBr6Q6xHprOU8Qnzs9Jea8NVwaz9O226Rrg4XVv/sK1Lh
-	++xZfhi7YqKWdx5vdfdnX1xWe8ma0eXLeCDh3V6Ys+Habw1jEbMuafrcVzAbp1rMt2Lju1ls
-	BNAoxeViK7QXWfwGTmGJP++jHmo99gMqEtiohf+37N0oS6uYu6kaE7PxsEcOjWKJxW/DdgwO
-	eFq+D6xuiKk=
-Message-ID: <2b2c77e5-2e1b-7c2e-3c36-cc6018e74a56@oracle.com>
-Date: Fri, 5 Oct 2018 12:43:08 -0400
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.5.2
+	(Exim 4.71) (envelope-from <prvs=3819291415=terrelln@fb.com>)
+	id 1g9ecE-0003qK-TX
+	for grub-devel@gnu.org; Mon, 08 Oct 2018 19:07:07 -0400
+Received: from pps.filterd (m0148460.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.16.0.22/8.16.0.22) with SMTP id
+	w98N3aMN005030
+	for <grub-devel@gnu.org>; Mon, 8 Oct 2018 16:07:05 -0700
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.com;
+	h=from : to : cc : subject
+	: date : message-id : mime-version : content-type; s=facebook;
+	bh=b+UxhWSs0H+bv3jxXUqY5R1IEw0L0RReN2SuwQZg7E0=;
+	b=Og+kcRJ3ctjvm6qL4POAfGHmhHGVoUygnp8ZWnfwU9SF5Pbdqe0zNshwELTVPrNuNTzD
+	7dnR4B+elrvJogrvLM/K608rZ5GvmFjjqeEwN9j/7ZFet46xHAVliES75kpgkKNnU7DQ
+	o3I0VAg4JxxqiVgx3ZMCmx3vOUQ2wDAyBqg= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by mx0a-00082601.pphosted.com with ESMTP id 2n0d52rnqp-5
+	(version=TLSv1 cipher=ECDHE-RSA-AES256-SHA bits=256 verify=NOT)
+	for <grub-devel@gnu.org>; Mon, 08 Oct 2018 16:07:05 -0700
+Received: from mx-out.facebook.com (192.168.52.123) by mail.thefacebook.com
+	(192.168.16.22) with Microsoft SMTP Server (TLS) id 14.3.319.2;
+	Mon, 8 Oct 2018 16:07:01 -0700
+Received: by devvm4508.prn2.facebook.com (Postfix, from userid 32154)	id
+	493EA7DE63815; Mon,  8 Oct 2018 16:06:40 -0700 (PDT)
+Smtp-Origin-Hostprefix: devvm
+From: Nick Terrell <terrelln@fb.com>
+Smtp-Origin-Hostname: devvm4508.prn2.facebook.com
+To: Nick Terrell <terrelln@fb.com>
+CC: David Sterba <dsterba@suse.cz>, <kernel-team@fb.com>,
+	<linux-btrfs@vger.kernel.org>, <grub-devel@gnu.org>, Daniel Kiper
+	<dkiper@net-space.pl>
+Smtp-Origin-Cluster: prn2c23
+Subject: [PATCH v2 0/2] btrfs: Add zstd support to grub btrfs
+Date: Mon, 8 Oct 2018 16:06:19 -0700
+Message-ID: <20181008230621.2185884-1-terrelln@fb.com>
+X-Mailer: git-send-email 2.17.1
+X-FB-Internal: Safe
 MIME-Version: 1.0
-In-Reply-To: <1538559415-6233-7-git-send-email-daniel.kiper@oracle.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9037
-	signatures=668706
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1807170000 definitions=main-1810050166
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.86
+Content-Type: text/plain
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
+	definitions=2018-10-08_11:, , signatures=0
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 67.231.153.30
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -105,111 +65,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Oct 2018 16:58:04 -0000
+X-List-Received-Date: Mon, 08 Oct 2018 23:07:12 -0000
 
-On 10/03/2018 05:36 AM, Daniel Kiper wrote:
-> From: Vladimir Serbinenko <phcoder@gmail.com>
-> 
-> Signed-off-by: Vladimir Serbinenko <phcoder@gmail.com>
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> ---
-> v3 - suggestions/fixes:
->    - improve the documentation.
-> ---
->  docs/grub-dev.texi |   57 ++++++++++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 57 insertions(+)
-> 
-> diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-> index a9f4de6..ad72705 100644
-> --- a/docs/grub-dev.texi
-> +++ b/docs/grub-dev.texi
-> @@ -84,6 +84,7 @@ This edition documents version @value{VERSION}.
->  * Video Subsystem::
->  * PFF2 Font File Format::
->  * Graphical Menu Software Design::
-> +* Verifiers framework::
->  * Copying This Manual::         Copying This Manual
->  * Index::
->  @end menu
-> @@ -1949,6 +1950,62 @@ the graphics mode that was in use before @code{grub_video_setup()} was called
->  might fix some of the problems.
->  
->  
-> +@node Verifiers framework
-> +@chapter Verifiers framework
-> +
-> +To register your own verifier call @samp{grub_verifier_register} with a
-> +structure pointing to your functions.
-> +
-> +The interface is inspired by hash interface with @samp{init}/@samp{write}/@samp{fini}.
-> +
-> +There are eesntially 2 ways of using it: hashing and whole-file verification:
+Hi all,
 
-First : should be a ;
+This patch set imports the upstream zstd library, adds zstd support to the
+btrfs module, and adds a test case. I've also tested the patch set by storing
+my boot partition in btrfs with and without zstd compression and rebooting.
 
-> +
-> +With hashing approach:
-> +During @samp{init} you decide whether you want to check given file and init context.
-> +In @samp{write} you update you hashing state.
+The fist patch imports the files needed to support zstd decompression from
+zstd-1.3.6 as-is. It is a very large patch. In case it doesn't make it,
+I've included the commit hash and the script I used to download the files.
 
-"update your..."
+Upstream zstd commit hash: 4fa456d7f12f8b27bd3b2f5dfd4f46898cb31c24
+Upstream zstd commit name: Merge pull request #1354 from facebook/dev
 
-> +In @samp{fini} you check that hash matches the expected value/passes some check/...
-> +
-> +With whole-file verification:
-> +During @samp{init} you decide whether you want to check given file and init context.
-> +In @samp{write} you verify file and return error if it fails.
-> +You don't have @samp{fini}.
-> +
-> +Additional @samp{verify_string} receives various strings like kernel parameters to
-> +verify. Returning no error means successful verification and an error stops the current
+---
+#!/bin/sh
+curl -L -O https://github.com/facebook/zstd/releases/download/v1.3.6/zstd-1.3.6.tar.gz
+curl -L -O https://github.com/facebook/zstd/releases/download/v1.3.6/zstd-1.3.6.tar.gz.sha256
+sha256sum --check zstd-1.3.6.tar.gz.sha256
+tar xzf zstd-1.3.6.tar.gz
 
-s/and/or  maybe?
+SRC_LIB="zstd-1.3.6/lib"
+DST_LIB="grub-core/lib/zstd"
+rm -rf $DST_LIB
+mkdir -p $DST_LIB
+cp $SRC_LIB/zstd.h $DST_LIB/
+cp $SRC_LIB/common/*.[hc] $DST_LIB/
+cp $SRC_LIB/decompress/*.[hc] $DST_LIB/
+rm $DST_LIB/{pool.[hc],threading.[hc]}
+rm -rf zstd-1.3.6*
+echo SUCCESS!
+---
 
-> +action.
-> +
-> +Detailed description of API:
-> +
-> +Every time a file is opened your @samp{init} function is called with file descriptor
-> +and file type. Your function can have following outcomes:
-> +
-> +@itemize
-> +
-> +@item returning no error and setting @samp{*flags} to @samp{GRUB_VERIFY_FLAGS_DEFER}.
-> +In this case verification is deferred to others active verifiers. Verification fails if
-> +nobody cares or selected verifier fails
-> +
-> +@item returning no error and setting @samp{*flags} to @samp{GRUB_VERIFY_FLAGS_SKIP_VERIFICATION}.
-> +In this case your verifier will not be called anymore and your verifier is considered
-> +to have skipped verification
-> +
-> +@item returning error. Then opening of the file will fail due to failed verification.
-> +
-> +@item returning no error and not setting @samp{*flags} to @samp{GRUB_VERIFY_FLAGS_SKIP_VERIFICATION}
-> +In this case verification is done as described in following section
-> +
-> +@end itemize
-> +
-> +In the fourth case your @samp{write} will be called with chunks of file. If you need the whole file in a single
-> +chunk then during @samp{init} set bit @samp{GRUB_VERIFY_FLAGS_SINGLE_CHUNK} in @samp{*flags}.
-> +During @samp{init} you may set @samp{*context} if you need additional context. At every iteration you may return
-> +an error and the the file will be considered as having failed the verification. If you return no error then
-> +verification continues.
-> +
-> +Optionally at the end of the file @samp{fini} if it exists is called with just the context. If you return
-> +no error during any of @samp{init}, @samp{write} and @samp{fini} then the file is considered as having
-> +succeded verification.
+Best,
+Nick Terrell
 
-succeeded
+Changelog:
 
-> +
->  @node Copying This Manual
->  @appendix Copying This Manual
->  
-> 
+v1 -> v2:
+- Switch to upstream zstd-1.3.6 and drop all the local patches
+- Fix comments from Daniel Kiper
 
-I noticed a lot of the text is missing articles, mainly "the" in a lot
-of places. Not sure if this was intentional to keep the text more
-abbreviated or not.
+Nick Terrell (2):
+  Import upstream zstd-1.3.6
+  btrfs: Add zstd support to grub btrfs
 
+ Makefile.util.def                    |   10 +-
+ grub-core/Makefile.core.def          |   10 +-
+ grub-core/fs/btrfs.c                 |  105 +-
+ grub-core/lib/zstd/bitstream.h       |  458 ++++
+ grub-core/lib/zstd/compiler.h        |  133 ++
+ grub-core/lib/zstd/cpu.h             |  215 ++
+ grub-core/lib/zstd/debug.c           |   44 +
+ grub-core/lib/zstd/debug.h           |  123 +
+ grub-core/lib/zstd/entropy_common.c  |  236 ++
+ grub-core/lib/zstd/error_private.c   |   48 +
+ grub-core/lib/zstd/error_private.h   |   76 +
+ grub-core/lib/zstd/fse.h             |  708 ++++++
+ grub-core/lib/zstd/fse_decompress.c  |  309 +++
+ grub-core/lib/zstd/huf.h             |  334 +++
+ grub-core/lib/zstd/huf_decompress.c  | 1096 +++++++++
+ grub-core/lib/zstd/mem.h             |  374 ++++
+ grub-core/lib/zstd/xxhash.c          |  876 ++++++++
+ grub-core/lib/zstd/xxhash.h          |  305 +++
+ grub-core/lib/zstd/zstd.h            | 1516 +++++++++++++
+ grub-core/lib/zstd/zstd_common.c     |   81 +
+ grub-core/lib/zstd/zstd_decompress.c | 3108 ++++++++++++++++++++++++++
+ grub-core/lib/zstd/zstd_errors.h     |   92 +
+ grub-core/lib/zstd/zstd_internal.h   |  257 +++
+ tests/btrfs_test.in                  |    1 +
+ tests/util/grub-fs-tester.in         |    2 +-
+ 25 files changed, 10513 insertions(+), 4 deletions(-)
+ create mode 100644 grub-core/lib/zstd/bitstream.h
+ create mode 100644 grub-core/lib/zstd/compiler.h
+ create mode 100644 grub-core/lib/zstd/cpu.h
+ create mode 100644 grub-core/lib/zstd/debug.c
+ create mode 100644 grub-core/lib/zstd/debug.h
+ create mode 100644 grub-core/lib/zstd/entropy_common.c
+ create mode 100644 grub-core/lib/zstd/error_private.c
+ create mode 100644 grub-core/lib/zstd/error_private.h
+ create mode 100644 grub-core/lib/zstd/fse.h
+ create mode 100644 grub-core/lib/zstd/fse_decompress.c
+ create mode 100644 grub-core/lib/zstd/huf.h
+ create mode 100644 grub-core/lib/zstd/huf_decompress.c
+ create mode 100644 grub-core/lib/zstd/mem.h
+ create mode 100644 grub-core/lib/zstd/xxhash.c
+ create mode 100644 grub-core/lib/zstd/xxhash.h
+ create mode 100644 grub-core/lib/zstd/zstd.h
+ create mode 100644 grub-core/lib/zstd/zstd_common.c
+ create mode 100644 grub-core/lib/zstd/zstd_decompress.c
+ create mode 100644 grub-core/lib/zstd/zstd_errors.h
+ create mode 100644 grub-core/lib/zstd/zstd_internal.h
+
+--
+2.17.1
 
