@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g9pnp-0001ag-JW
+	id 1g9pnp-0001aw-Ra
 	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43197)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43200)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1g9pni-0001Su-2x
+	(envelope-from <jgross@suse.com>) id 1g9pni-0001Sv-3B
 	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1g9pne-0005X5-FG
+	(envelope-from <jgross@suse.com>) id 1g9pne-0005Wf-Aa
 	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:41 -0400
-Received: from mx2.suse.de ([195.135.220.15]:55300 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:55296 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1g9pnd-0005Mg-Vt
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1g9pnd-0005M1-RR
 	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:38 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id D6A80B00E;
+	by mx1.suse.de (Postfix) with ESMTP id 7A120AFED;
 	Tue,  9 Oct 2018 11:03:22 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v2 14/18] xenpvh: add build runes for grub-core
-Date: Tue,  9 Oct 2018 13:03:13 +0200
-Message-Id: <20181009110317.6022-15-jgross@suse.com>
+Subject: [PATCH v2 12/18] xen: setup Xen specific data for PVH
+Date: Tue,  9 Oct 2018 13:03:11 +0200
+Message-Id: <20181009110317.6022-13-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181009110317.6022-1-jgross@suse.com>
 References: <20181009110317.6022-1-jgross@suse.com>
@@ -42,241 +42,166 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 09 Oct 2018 11:03:46 -0000
 
-Add the modifications to the build system needed to build a xenpvh
-grub.
+Initialize the needed Xen specific data. This is:
+
+- the Xen start of day page containing the console and Xenstore ring
+  page PFN and event channel
+- the grant table
+- the shared info page
+
+Set the RSDP address for the guest from the start_info page passed
+as boot parameter.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- gentpl.py                   |  4 ++--
- grub-core/Makefile.am       | 12 ++++++++++++
- grub-core/Makefile.core.def | 35 +++++++++++++++++++++++++++++++++++
- 3 files changed, 49 insertions(+), 2 deletions(-)
+ grub-core/kern/i386/xen/pvh.c | 107 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 107 insertions(+)
 
-diff --git a/gentpl.py b/gentpl.py
-index da67965a4..9732b4aee 100644
---- a/gentpl.py
-+++ b/gentpl.py
-@@ -28,7 +28,7 @@ import re
+diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.c
+index b4933b454..93ed68245 100644
+--- a/grub-core/kern/i386/xen/pvh.c
++++ b/grub-core/kern/i386/xen/pvh.c
+@@ -24,6 +24,7 @@
+ #include <grub/xen.h>
+ #include <grub/i386/linux.h>
+ #include <grub/machine/kernel.h>
++#include <xen/hvm/params.h>
+ #include <xen/memory.h>
  
- GRUB_PLATFORMS = [ "emu", "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot",
-                    "i386_multiboot", "i386_ieee1275", "x86_64_efi",
--                   "i386_xen", "x86_64_xen",
-+                   "i386_xen", "x86_64_xen", "i386_xenpvh",
-                    "mips_loongson", "sparc64_ieee1275",
-                    "powerpc_ieee1275", "mips_arc", "ia64_efi",
-                    "mips_qemu_mips", "arm_uboot", "arm_efi", "arm64_efi",
-@@ -71,7 +71,7 @@ GROUPS["videomodules"]   = GRUB_PLATFORMS[:];
- for i in GROUPS["videoinkernel"]: GROUPS["videomodules"].remove(i)
+ struct xen_machine_mmap_entry
+@@ -39,6 +40,7 @@ static struct { char _entry[32]; } hypercall_page[128]
+   __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
  
- # Similar for terminfo
--GROUPS["terminfoinkernel"] = [ "emu", "mips_loongson", "mips_arc", "mips_qemu_mips" ] + GROUPS["xen"] + GROUPS["ieee1275"] + GROUPS["uboot"];
-+GROUPS["terminfoinkernel"] = [ "emu", "mips_loongson", "mips_arc", "mips_qemu_mips", "i386_xenpvh" ] + GROUPS["xen"] + GROUPS["ieee1275"] + GROUPS["uboot"];
- GROUPS["terminfomodule"]   = GRUB_PLATFORMS[:];
- for i in GROUPS["terminfoinkernel"]: GROUPS["terminfomodule"].remove(i)
+ static grub_uint32_t xen_cpuid_base;
++static struct start_info grub_xen_start_page;
+ static struct xen_machine_mmap_entry map[128];
+ static unsigned int nr_map_entries;
  
-diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-index f4ff62b76..d4417e2c4 100644
---- a/grub-core/Makefile.am
-+++ b/grub-core/Makefile.am
-@@ -101,6 +101,18 @@ KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/int.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
- endif
+@@ -104,6 +106,36 @@ grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
+   return __res;
+ }
  
-+if COND_i386_xenpvh
-+KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/kernel.h
-+KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/int.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/terminfo.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/extcmd.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/loader.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/lib/arg.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/xen.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/xen/hypercall.h
-+endif
++static grub_uint32_t
++grub_xen_get_param (int idx)
++{
++  struct xen_hvm_param xhv;
++  int r;
 +
- if COND_i386_efi
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 9590e87d9..c42cebc38 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -79,6 +79,8 @@ kernel = {
-   i386_xen_ldflags         = '$(TARGET_IMG_BASE_LDOPT),0';
-   x86_64_xen_ldflags       = '$(TARGET_IMG_LDFLAGS)';
-   x86_64_xen_ldflags       = '$(TARGET_IMG_BASE_LDOPT),0';
-+  i386_xenpvh_ldflags      = '$(TARGET_IMG_LDFLAGS)';
-+  i386_xenpvh_ldflags      = '$(TARGET_IMG_BASE_LDOPT),0x100000';
- 
-   mips_loongson_ldflags    = '-Wl,-Ttext,0x80200000';
-   powerpc_ieee1275_ldflags = '-Wl,-Ttext,0x200000';
-@@ -100,6 +102,7 @@ kernel = {
-   x86_64_efi_startup = kern/x86_64/efi/startup.S;
-   i386_xen_startup = kern/i386/xen/startup.S;
-   x86_64_xen_startup = kern/x86_64/xen/startup.S;
-+  i386_xenpvh_startup = kern/i386/xen/startup_pvh.S;
-   i386_qemu_startup = kern/i386/qemu/startup.S;
-   i386_ieee1275_startup = kern/i386/ieee1275/startup.S;
-   i386_coreboot_startup = kern/i386/coreboot/startup.S;
-@@ -177,6 +180,7 @@ kernel = {
- 
-   i386 = kern/i386/dl.c;
-   i386_xen = kern/i386/dl.c;
-+  i386_xenpvh = kern/i386/dl.c;
- 
-   i386_coreboot = kern/i386/coreboot/init.c;
-   i386_multiboot = kern/i386/coreboot/init.c;
-@@ -222,6 +226,14 @@ kernel = {
-   xen = disk/xen/xendisk.c;
-   xen = commands/boot.c;
- 
-+  i386_xenpvh = kern/i386/tsc.c;
-+  i386_xenpvh = kern/i386/xen/tsc.c;
-+  i386_xenpvh = commands/boot.c;
-+  i386_xenpvh = kern/xen/init.c;
-+  i386_xenpvh = kern/i386/xen/pvh.c;
-+  i386_xenpvh = term/xen/console.c;
-+  i386_xenpvh = disk/xen/xendisk.c;
++  xhv.domid = DOMID_SELF;
++  xhv.index = idx;
++  r = grub_xen_hypercall (__HYPERVISOR_hvm_op, HVMOP_get_param,
++			  (grub_uint32_t) (&xhv), 0, 0, 0, 0);
++  if (r < 0)
++    grub_xen_early_halt ();
++  return xhv.value;
++}
 +
-   ia64_efi = kern/ia64/efi/startup.S;
-   ia64_efi = kern/ia64/efi/init.c;
-   ia64_efi = kern/ia64/dl.c;
-@@ -801,6 +813,7 @@ module = {
-   name = cpuid;
-   common = commands/i386/cpuid.c;
-   enable = x86;
-+  enable = i386_xenpvh;
-   enable = i386_xen;
-   enable = x86_64_xen;
- };
-@@ -860,6 +873,7 @@ module = {
-   i386_coreboot = lib/i386/halt.c;
-   i386_qemu = lib/i386/halt.c;
-   xen = lib/xen/halt.c;
-+  i386_xenpvh = lib/xen/halt.c;
-   efi = lib/efi/halt.c;
-   ieee1275 = lib/ieee1275/halt.c;
-   emu = lib/emu/halt.c;
-@@ -877,6 +891,7 @@ module = {
-   mips_loongson = lib/mips/loongson/reboot.c;
-   mips_qemu_mips = lib/mips/qemu_mips/reboot.c;
-   xen = lib/xen/reboot.c;
-+  i386_xenpvh = lib/xen/reboot.c;
-   uboot = lib/uboot/reboot.c;
-   arm_coreboot = lib/dummy/reboot.c;
-   common = commands/reboot.c;
-@@ -1545,12 +1560,18 @@ module = {
-   x86 = lib/i386/relocator16.S;
-   x86 = lib/i386/relocator32.S;
-   x86 = lib/i386/relocator64.S;
-+  i386_xenpvh = lib/i386/relocator16.S;
-+  i386_xenpvh = lib/i386/relocator32.S;
-+  i386_xenpvh = lib/i386/relocator64.S;
-   i386 = lib/i386/relocator_asm.S;
-+  i386_xenpvh = lib/i386/relocator_asm.S;
-   x86_64 = lib/x86_64/relocator_asm.S;
-   i386_xen = lib/i386/relocator_asm.S;
-   x86_64_xen = lib/x86_64/relocator_asm.S;
-   x86 = lib/i386/relocator.c;
-   x86 = lib/i386/relocator_common_c.c;
-+  i386_xenpvh = lib/i386/relocator.c;
-+  i386_xenpvh = lib/i386/relocator_common_c.c;
-   ieee1275 = lib/ieee1275/relocator.c;
-   efi = lib/efi/relocator.c;
-   mips = lib/mips/relocator_asm.S;
-@@ -1569,6 +1590,7 @@ module = {
-   enable = mips;
-   enable = powerpc;
-   enable = x86;
-+  enable = i386_xenpvh;
-   enable = xen;
- };
++static void *
++grub_xen_add_physmap (unsigned int space, void *addr)
++{
++  struct xen_add_to_physmap xatp;
++
++  xatp.domid = DOMID_SELF;
++  xatp.idx = 0;
++  xatp.space = space;
++  xatp.gpfn = (grub_addr_t) addr >> GRUB_XEN_LOG_PAGE_SIZE;
++  if (grub_xen_hypercall (__HYPERVISOR_memory_op, XENMEM_add_to_physmap,
++			  (grub_uint32_t) (&xatp), 0, 0, 0, 0))
++    grub_xen_early_halt ();
++  return addr;
++}
++
+ static void
+ grub_xen_sort_mmap (void)
+ {
+@@ -190,12 +222,87 @@ grub_xen_get_mmap (void)
+   grub_xen_sort_mmap ();
+ }
  
-@@ -1583,6 +1605,7 @@ module = {
-   sparc64_ieee1275 = lib/ieee1275/cmos.c;
-   powerpc_ieee1275 = lib/ieee1275/cmos.c;
-   xen = lib/xen/datetime.c;
-+  i386_xenpvh = lib/xen/datetime.c;
++static grub_uint64_t
++grub_xen_find_page (grub_uint64_t start)
++{
++  unsigned int i, j;
++  grub_uint64_t last = start;
++
++  /* Try to find a e820 map hole below 4G. */
++  for (i = 0; i < nr_map_entries; i++)
++    {
++      if (last > map[i].addr + map[i].len)
++	continue;
++      if (last < map[i].addr)
++	return last;
++      if ((map[i].addr >> 32) || ((map[i].addr + map[i].len) >> 32))
++	break;
++      last = map[i].addr + map[i].len;
++    }
++    if (i == nr_map_entries)
++      return last;
++
++  /* No hole found, use the highest RAM page below 4G and reserve it. */
++  if (nr_map_entries == ARRAY_SIZE(map))
++    grub_xen_early_halt ();
++  j = 0;
++  for (i = 0; i < nr_map_entries; i++)
++    {
++      if (map[i].type != GRUB_MEMORY_AVAILABLE)
++	continue;
++      if (map[i].addr >> 32)
++	break;
++      j = i;
++      if ((map[i].addr + map[i].len) >> 32)
++	break;
++    }
++  if (map[j].type != GRUB_MEMORY_AVAILABLE)
++    grub_xen_early_halt ();
++  if ((map[i].addr + map[i].len) >> 32)
++    last = (1ULL << 32) - GRUB_XEN_PAGE_SIZE;
++  else
++    last = map[i].addr + map[i].len - GRUB_XEN_PAGE_SIZE;
++  map[nr_map_entries].addr = last;
++  map[nr_map_entries].len = GRUB_XEN_PAGE_SIZE;
++  map[nr_map_entries].type = GRUB_MEMORY_RESERVED;
++  nr_map_entries++;
++  grub_xen_sort_mmap ();
++
++  return last;
++}
++
+ void
+ grub_xen_setup_pvh (void)
+ {
++  grub_addr_t par;
++
+   grub_xen_cpuid_base ();
+   grub_xen_setup_hypercall_page ();
+   grub_xen_get_mmap ();
++
++  /* Setup Xen data. */
++  grub_xen_start_page_addr = &grub_xen_start_page;
++
++  par = grub_xen_get_param (HVM_PARAM_CONSOLE_PFN);
++  grub_xen_start_page_addr->console.domU.mfn = par;
++  grub_xen_xcons = (void *) (grub_addr_t) (par << GRUB_XEN_LOG_PAGE_SIZE);
++  par = grub_xen_get_param (HVM_PARAM_CONSOLE_EVTCHN);
++  grub_xen_start_page_addr->console.domU.evtchn = par;
++
++  par = grub_xen_get_param (HVM_PARAM_STORE_PFN);
++  grub_xen_start_page_addr->store_mfn = par;
++  grub_xen_xenstore = (void *) (grub_addr_t) (par << GRUB_XEN_LOG_PAGE_SIZE);
++  par = grub_xen_get_param (HVM_PARAM_STORE_EVTCHN);
++  grub_xen_start_page_addr->store_evtchn = par;
++
++  par = grub_xen_find_page (0);
++  grub_xen_grant_table = grub_xen_add_physmap (XENMAPSPACE_grant_table,
++					       (void *) par);
++  par = grub_xen_find_page (par + GRUB_XEN_PAGE_SIZE);
++  grub_xen_shared_info = grub_xen_add_physmap (XENMAPSPACE_shared_info,
++					       (void *) par);
++
++  grub_rsdp_addr = pvh_start_info->rsdp_paddr;
+ }
  
-   mips_arc = lib/arc/datetime.c;
-   enable = noemu;
-@@ -1666,6 +1689,7 @@ module = {
-   common = loader/multiboot.c;
-   common = loader/multiboot_mbi2.c;
-   enable = x86;
-+  enable = i386_xenpvh;
-   enable = mips;
- };
- 
-@@ -1673,8 +1697,10 @@ module = {
-   name = multiboot;
-   common = loader/multiboot.c;
-   x86 = loader/i386/multiboot_mbi.c;
-+  i386_xenpvh = loader/i386/multiboot_mbi.c;
-   extra_dist = loader/multiboot_elfxx.c;
-   enable = x86;
-+  enable = i386_xenpvh;
- };
- 
- module = {
-@@ -1686,8 +1712,10 @@ module = {
- module = {
-   name = linux;
-   x86 = loader/i386/linux.c;
-+  i386_xenpvh = loader/i386/linux.c;
-   xen = loader/i386/xen.c;
-   i386_pc = lib/i386/pc/vesa_modes_table.c;
-+  i386_xenpvh = lib/i386/pc/vesa_modes_table.c;
-   mips = loader/mips/linux.c;
-   powerpc_ieee1275 = loader/powerpc/ieee1275/linux.c;
-   sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
-@@ -1775,6 +1803,8 @@ module = {
-   common = mmap/mmap.c;
-   x86 = mmap/i386/uppermem.c;
-   x86 = mmap/i386/mmap.c;
-+  i386_xenpvh = mmap/i386/uppermem.c;
-+  i386_xenpvh = mmap/i386/mmap.c;
- 
-   i386_pc = mmap/i386/pc/mmap.c;
-   i386_pc = mmap/i386/pc/mmap_helper.S;
-@@ -1784,6 +1814,7 @@ module = {
-   mips = mmap/mips/uppermem.c;
- 
-   enable = x86;
-+  enable = i386_xenpvh;
-   enable = ia64_efi;
-   enable = arm_efi;
-   enable = arm64_efi;
-@@ -2023,6 +2054,7 @@ module = {
-   name = legacy_password_test;
-   common = tests/legacy_password_test.c;
-   enable = i386_pc;
-+  enable = i386_xenpvh;
-   enable = i386_efi;
-   enable = x86_64_efi;
-   enable = emu;
-@@ -2221,6 +2253,7 @@ module = {
-   xen = lib/i386/pc/vesa_modes_table.c;
- 
-   enable = i386_pc;
-+  enable = i386_xenpvh;
-   enable = i386_efi;
-   enable = x86_64_efi;
-   enable = emu;
-@@ -2264,10 +2297,12 @@ module = {
- module = {
-   name = backtrace;
-   x86 = lib/i386/backtrace.c;
-+  i386_xenpvh = lib/i386/backtrace.c;
-   i386_xen = lib/i386/backtrace.c;
-   x86_64_xen = lib/i386/backtrace.c;
-   common = lib/backtrace.c;
-   enable = x86;
-+  enable = i386_xenpvh;
-   enable = i386_xen;
-   enable = x86_64_xen;
- };
+ grub_err_t
 -- 
 2.16.4
 
