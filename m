@@ -1,29 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g9pno-0001Y3-Es
+	id 1g9pno-0001YU-MN
 	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:48 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43188)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43195)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1g9pni-0001Sl-0y
-	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:46 -0400
+	(envelope-from <jgross@suse.com>) id 1g9pni-0001St-2V
+	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1g9pne-0005X0-FR
+	(envelope-from <jgross@suse.com>) id 1g9pnf-0005Xf-A1
 	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:41 -0400
-Received: from mx2.suse.de ([195.135.220.15]:55282 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:55316 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1g9pnd-0005Lg-Tu
-	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:38 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1g9pne-0005Pi-W8
+	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:39 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 5A75AAF99;
-	Tue,  9 Oct 2018 11:03:21 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id 11C2CB01F;
+	Tue,  9 Oct 2018 11:03:23 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v2 06/18] xen: rearrange xen/init.c to prepare it for Xen PVH
-	mode
-Date: Tue,  9 Oct 2018 13:03:05 +0200
-Message-Id: <20181009110317.6022-7-jgross@suse.com>
+Subject: [PATCH v2 15/18] grub-module-verifier: Ignore all_video for xenpvh
+Date: Tue,  9 Oct 2018 13:03:14 +0200
+Message-Id: <20181009110317.6022-16-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181009110317.6022-1-jgross@suse.com>
 References: <20181009110317.6022-1-jgross@suse.com>
@@ -43,129 +42,35 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 09 Oct 2018 11:03:47 -0000
 
-Rearrange grub-core/kern/xen/init.c to prepare adding PVH mode support
-to it. This includes putting some code under #ifdef GRUB_MACHINE_XEN
-as it will not be used when running as PVH.
+From: Hans van Kranenburg <hans@knorrie.org>
 
+This solves the build failing with "Error: no symbol table and no
+.moddeps section"
+
+Also see:
+- 6371e9c10433578bb236a8284ddb9ce9e201eb59
+- https://savannah.gnu.org/bugs/?49012
+
+Signed-off-by: Hans van Kranenburg <hans@knorrie.org>
+---
+V2: new patch
 Signed-off-by: Juergen Gross <jgross@suse.com>
 ---
- grub-core/kern/xen/init.c | 60 +++++++++++++++++++++++++++--------------------
- 1 file changed, 34 insertions(+), 26 deletions(-)
+ util/grub-module-verifier.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
-index 29f5bc23d..10007b411 100644
---- a/grub-core/kern/xen/init.c
-+++ b/grub-core/kern/xen/init.c
-@@ -41,9 +41,11 @@ grub_size_t grub_xen_n_allocated_shared_pages;
- static grub_xen_mfn_t
- grub_xen_ptr2mfn (void *ptr)
- {
-+#ifdef GRUB_MACHINE_XEN
-   grub_xen_mfn_t *mfn_list =
-     (grub_xen_mfn_t *) grub_xen_start_page_addr->mfn_list;
-   return mfn_list[(grub_addr_t) ptr >> GRUB_XEN_LOG_PAGE_SIZE];
-+#endif
- }
+diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
+index 03ba1ab43..30baa43df 100644
+--- a/util/grub-module-verifier.c
++++ b/util/grub-module-verifier.c
+@@ -129,6 +129,7 @@ struct platform_whitelist {
  
- void *
-@@ -104,18 +106,6 @@ grub_machine_get_bootlocation (char **device __attribute__ ((unused)),
- {
- }
+ static struct platform_whitelist whitelists[] = {
+   {"i386", "xen", (const char *[]) {"all_video", 0}},
++  {"i386", "xenpvh", (const char *[]) {"all_video", 0}},
+   {"x86_64", "xen", (const char *[]) {"all_video", 0}},
+   {"sparc64", "ieee1275", (const char *[]) {"all_video", 0}},
  
--static grub_uint8_t window[GRUB_XEN_PAGE_SIZE]
--  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
--
--#ifdef __x86_64__
--#define NUMBER_OF_LEVELS 4
--#else
--#define NUMBER_OF_LEVELS 3
--#endif
--
--#define LOG_POINTERS_PER_PAGE 9
--#define POINTERS_PER_PAGE (1 << LOG_POINTERS_PER_PAGE)
--
- void
- grub_xen_store_send (const void *buf_, grub_size_t len)
- {
-@@ -337,6 +327,19 @@ grub_xen_setup_gnttab (void)
-   grub_xen_grant_table_op (GNTTABOP_setup_table, &gnttab_setup, 1);
- }
- 
-+#ifdef GRUB_MACHINE_XEN
-+static grub_uint8_t window[GRUB_XEN_PAGE_SIZE]
-+  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
-+
-+#ifdef __x86_64__
-+#define NUMBER_OF_LEVELS 4
-+#else
-+#define NUMBER_OF_LEVELS 3
-+#endif
-+
-+#define LOG_POINTERS_PER_PAGE 9
-+#define POINTERS_PER_PAGE (1 << LOG_POINTERS_PER_PAGE)
-+
- #define MAX_N_UNUSABLE_PAGES 4
- 
- static int
-@@ -529,13 +532,30 @@ map_all_pages (void)
-   grub_mm_init_region ((void *) heap_start, heap_end - heap_start);
- }
- 
-+grub_err_t
-+grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
-+{
-+  grub_uint64_t total_pages = grub_xen_start_page_addr->nr_pages;
-+  grub_uint64_t usable_pages = grub_xen_start_page_addr->pt_base >> 12;
-+  if (hook (0, page2offset (usable_pages), GRUB_MEMORY_AVAILABLE, hook_data))
-+    return GRUB_ERR_NONE;
-+
-+  hook (page2offset (usable_pages), page2offset (total_pages - usable_pages),
-+	GRUB_MEMORY_RESERVED, hook_data);
-+
-+  return GRUB_ERR_NONE;
-+}
-+#endif
-+
- extern char _end[];
- 
- void
- grub_machine_init (void)
- {
-+#ifdef GRUB_MACHINE_XEN
- #ifdef __i386__
-   grub_xen_vm_assist (VMASST_CMD_enable, VMASST_TYPE_pae_extended_cr3);
-+#endif
- #endif
- 
-   grub_modbase = ALIGN_UP ((grub_addr_t) _end
-@@ -544,7 +564,9 @@ grub_machine_init (void)
- 
-   grub_xen_setup_gnttab ();
- 
-+#ifdef GRUB_MACHINE_XEN
-   map_all_pages ();
-+#endif
- 
-   grub_console_init ();
- 
-@@ -571,17 +593,3 @@ grub_machine_fini (int flags __attribute__ ((unused)))
-   grub_xendisk_fini ();
-   grub_boot_fini ();
- }
--
--grub_err_t
--grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
--{
--  grub_uint64_t total_pages = grub_xen_start_page_addr->nr_pages;
--  grub_uint64_t usable_pages = grub_xen_start_page_addr->pt_base >> 12;
--  if (hook (0, page2offset (usable_pages), GRUB_MEMORY_AVAILABLE, hook_data))
--    return GRUB_ERR_NONE;
--
--  hook (page2offset (usable_pages), page2offset (total_pages - usable_pages),
--	GRUB_MEMORY_RESERVED, hook_data);
--
--  return GRUB_ERR_NONE;
--}
 -- 
 2.16.4
 
