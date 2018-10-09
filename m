@@ -1,29 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g9pnb-0001P0-PU
-	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:35 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43018)
+	id 1g9pnc-0001PT-7O
+	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43060)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1g9pnX-0001Mu-3y
+	(envelope-from <jgross@suse.com>) id 1g9pnY-0001Mz-L3
 	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1g9pnS-0005Kx-PN
-	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:30 -0400
-Received: from mx2.suse.de ([195.135.220.15]:55064 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1g9pnU-0005PY-6N
+	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:32 -0400
+Received: from mx2.suse.de ([195.135.220.15]:55288 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1g9pnS-0005IK-AN
-	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:26 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1g9pnT-0005Ln-Qd
+	for grub-devel@gnu.org; Tue, 09 Oct 2018 07:03:28 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 6A083AEA3;
-	Tue,  9 Oct 2018 11:03:20 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id 4EC8AAFE8;
+	Tue,  9 Oct 2018 11:03:22 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v2 00/18] xen: add pvh guest support
-Date: Tue,  9 Oct 2018 13:02:59 +0200
-Message-Id: <20181009110317.6022-1-jgross@suse.com>
+Subject: [PATCH v2 11/18] xen: get memory map from hypervisor for PVH
+Date: Tue,  9 Oct 2018 13:03:10 +0200
+Message-Id: <20181009110317.6022-12-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
+In-Reply-To: <20181009110317.6022-1-jgross@suse.com>
+References: <20181009110317.6022-1-jgross@suse.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -40,107 +42,143 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 09 Oct 2018 11:03:34 -0000
 
-This patch series adds support for booting Linux as PVH guest.
+Retrieve the memory map from the hypervisor and normalize it to contain
+no overlapping entries and to be sorted by address.
 
-Similar to i386/xen and x86_64/xen platforms the new i386/xenpvh
-platform grub is booted as a standalone image directly by Xen.
+Signed-off-by: Juergen Gross <jgross@suse.com>
+---
+ grub-core/kern/i386/xen/pvh.c | 98 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
 
-For booting Linux kernel it is using the standard linux kernel
-loader. The only modification of the linux loader is to pass the
-ACPI RSDP address via boot parameters to the kernel, as that table
-might not be located at the usual physical address just below 1MB.
-
-As the related Linux kernel patches are not yet accepted please
-wait for this to happen before applying the series. This Linux kernel
-series is available under:
-
-https://lists.xen.org/archives/html/xen-devel/2018-10/msg00776.html
-
-Changes in V2:
-- extend linux boot protocol version 2.14 to report back the protocol
-  version supported by grub2 (needed as there are grub2 downstream
-  variants in some distros which clobber data after the setup_header)
-- split former patch 4 into 10 patches
-- fix memmap handling for >4GB of memory
-- added new patch from Hans (thanks for that one)
-- addressed most of Daniel's comments (see individual patches)
-
-Hans van Kranenburg (1):
-  grub-module-verifier: Ignore all_video for xenpvh
-
-Juergen Gross (17):
-  xen: add some xen headers
-  loader/linux: support passing rsdp address via boot params
-  xen: carve out grant tab initialization into dedicated function
-  xen: prepare common code for Xen PVH support
-  xen: add some dummy headers for PVH mode
-  xen: rearrange xen/init.c to prepare it for Xen PVH mode
-  xen: add PVH specific defines to offset.h
-  xen: add basic hooks for PVH in current code
-  xen: add PVH boot entry code
-  xen: setup hypercall page for PVH
-  xen: get memory map from hypervisor for PVH
-  xen: setup Xen specific data for PVH
-  xen: init memory regions for PVH
-  xenpvh: add build runes for grub-core
-  xenpvh: support building a standalone image
-  xenpvh: support grub-install for xenpvh
-  xenpvh: add support to configure
-
- configure.ac                          |   3 +
- gentpl.py                             |   4 +-
- grub-core/Makefile.am                 |  12 +
- grub-core/Makefile.core.def           |  35 ++
- grub-core/kern/i386/tsc.c             |   2 +-
- grub-core/kern/i386/xen/pvh.c         | 346 ++++++++++++++++++
- grub-core/kern/i386/xen/startup_pvh.S |  79 ++++
- grub-core/kern/xen/init.c             | 101 ++++--
- grub-core/loader/i386/linux.c         |   9 +
- include/grub/i386/linux.h             |   5 +-
- include/grub/i386/pc/int.h            |   3 +
- include/grub/i386/tsc.h               |   2 +-
- include/grub/i386/xen/hypercall.h     |   5 +-
- include/grub/i386/xenpvh/boot.h       |   1 +
- include/grub/i386/xenpvh/console.h    |   1 +
- include/grub/i386/xenpvh/int.h        |   1 +
- include/grub/i386/xenpvh/kernel.h     |  30 ++
- include/grub/i386/xenpvh/memory.h     |   1 +
- include/grub/i386/xenpvh/time.h       |   1 +
- include/grub/kernel.h                 |   4 +-
- include/grub/offsets.h                |  21 +-
- include/grub/util/install.h           |   1 +
- include/grub/util/mkimage.h           |   3 +-
- include/grub/xen.h                    |   6 +
- include/xen/hvm/hvm_op.h              | 296 +++++++++++++++
- include/xen/hvm/params.h              | 284 +++++++++++++++
- include/xen/hvm/start_info.h          |  98 +++++
- include/xen/memory.h                  | 665 ++++++++++++++++++++++++++++++++++
- include/xen/physdev.h                 | 387 ++++++++++++++++++++
- include/xen/trace.h                   | 339 +++++++++++++++++
- include/xen/xen.h                     | 104 ++++--
- util/grub-install-common.c            |   1 +
- util/grub-install.c                   |   7 +
- util/grub-mkimage32.c                 |   4 +-
- util/grub-mkimage64.c                 |   4 +-
- util/grub-mkimagexx.c                 |  58 ++-
- util/grub-module-verifier.c           |   1 +
- util/mkimage.c                        |  23 +-
- 38 files changed, 2846 insertions(+), 101 deletions(-)
- create mode 100644 grub-core/kern/i386/xen/pvh.c
- create mode 100644 grub-core/kern/i386/xen/startup_pvh.S
- create mode 100644 include/grub/i386/xenpvh/boot.h
- create mode 100644 include/grub/i386/xenpvh/console.h
- create mode 100644 include/grub/i386/xenpvh/int.h
- create mode 100644 include/grub/i386/xenpvh/kernel.h
- create mode 100644 include/grub/i386/xenpvh/memory.h
- create mode 100644 include/grub/i386/xenpvh/time.h
- create mode 100644 include/xen/hvm/hvm_op.h
- create mode 100644 include/xen/hvm/params.h
- create mode 100644 include/xen/hvm/start_info.h
- create mode 100644 include/xen/memory.h
- create mode 100644 include/xen/physdev.h
- create mode 100644 include/xen/trace.h
-
+diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.c
+index c1b1cf8db..b4933b454 100644
+--- a/grub-core/kern/i386/xen/pvh.c
++++ b/grub-core/kern/i386/xen/pvh.c
+@@ -22,7 +22,16 @@
+ #include <grub/mm.h>
+ #include <grub/i386/cpuid.h>
+ #include <grub/xen.h>
++#include <grub/i386/linux.h>
+ #include <grub/machine/kernel.h>
++#include <xen/memory.h>
++
++struct xen_machine_mmap_entry
++{
++  grub_uint64_t addr;
++  grub_uint64_t len;
++  grub_uint32_t type;
++} GRUB_PACKED;
+ 
+ grub_uint64_t grub_rsdp_addr;
+ 
+@@ -30,6 +39,8 @@ static struct { char _entry[32]; } hypercall_page[128]
+   __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
+ 
+ static grub_uint32_t xen_cpuid_base;
++static struct xen_machine_mmap_entry map[128];
++static unsigned int nr_map_entries;
+ 
+ static void
+ grub_xen_early_halt (void)
+@@ -93,11 +104,98 @@ grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
+   return __res;
+ }
+ 
++static void
++grub_xen_sort_mmap (void)
++{
++  grub_uint64_t from, to;
++  unsigned int i;
++  struct xen_machine_mmap_entry tmp;
++
++  /* Align map entries to page boundaries. */
++  for (i = 0; i < nr_map_entries; i++)
++    {
++      from = map[i].addr;
++      to = from + map[i].len;
++      if (map[i].type == GRUB_MEMORY_AVAILABLE)
++	{
++	  from = ALIGN_UP(from, GRUB_XEN_PAGE_SIZE);
++	  to = ALIGN_DOWN(to, GRUB_XEN_PAGE_SIZE);
++	}
++      else
++	{
++	  from = ALIGN_DOWN(from, GRUB_XEN_PAGE_SIZE);
++	  to = ALIGN_UP(to, GRUB_XEN_PAGE_SIZE);
++	}
++      map[i].addr = from;
++      map[i].len = to - from;
++    }
++
++ again:
++  /* Sort entries by start address. */
++  for (i = 1; i < nr_map_entries; i++)
++    {
++      if (map[i].addr >= map[i - 1].addr)
++	continue;
++      tmp = map[i];
++      map[i] = map[i - 1];
++      map[i - 1] = tmp;
++      i = 0;
++    }
++
++  /* Detect overlapping areas. */
++  for (i = 1; i < nr_map_entries; i++)
++    {
++      if (map[i].addr >= map[i - 1].addr + map[i - 1].len)
++	continue;
++      tmp = map[i - 1];
++      map[i - 1].len = map[i].addr - map[i - 1].addr;
++      if (map[i].addr + map[i].len >= tmp.addr + tmp.len)
++	continue;
++      if (nr_map_entries < ARRAY_SIZE(map))
++	{
++	  map[nr_map_entries].addr = map[i].addr + map[i].len;
++	  map[nr_map_entries].len = tmp.addr + tmp.len - map[nr_map_entries].addr;
++	  map[nr_map_entries].type = tmp.type;
++	  nr_map_entries++;
++	  goto again;
++	}
++    }
++
++  /* Merge adjacent entries. */
++  for (i = 1; i < nr_map_entries; i++)
++    {
++      if (map[i].type == map[i - 1].type &&
++	  map[i].addr == map[i - 1].addr + map[i - 1].len)
++	{
++	  map[i - 1].len += map[i].len;
++	  map[i] = map[nr_map_entries - 1];
++	  nr_map_entries--;
++	  goto again;
++	}
++    }
++}
++
++static void
++grub_xen_get_mmap (void)
++{
++  struct xen_memory_map memmap;
++
++  memmap.nr_entries = ARRAY_SIZE(map);
++  set_xen_guest_handle (memmap.buffer, map);
++  if (grub_xen_hypercall (__HYPERVISOR_memory_op, XENMEM_memory_map,
++			  (grub_uint32_t) (&memmap), 0, 0, 0, 0))
++    grub_xen_early_halt ();
++  nr_map_entries = memmap.nr_entries;
++
++  grub_xen_sort_mmap ();
++}
++
+ void
+ grub_xen_setup_pvh (void)
+ {
+   grub_xen_cpuid_base ();
+   grub_xen_setup_hypercall_page ();
++  grub_xen_get_mmap ();
+ }
+ 
+ grub_err_t
 -- 
 2.16.4
 
