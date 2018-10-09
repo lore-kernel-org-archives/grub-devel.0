@@ -1,38 +1,114 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g9xVr-0005AK-MD
-	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2018 15:17:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54813)
+	id 1g9yRK-0005aG-TY
+	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2018 16:17:10 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43401)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1g9xVo-00058f-L0
-	for grub-devel@gnu.org; Tue, 09 Oct 2018 15:17:45 -0400
+	(envelope-from <prvs=382083a6c3=terrelln@fb.com>) id 1g9yRJ-0005Zf-5F
+	for grub-devel@gnu.org; Tue, 09 Oct 2018 16:17:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1g9xVk-0007mo-DZ
-	for grub-devel@gnu.org; Tue, 09 Oct 2018 15:17:44 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:52033)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1g9xVj-0007lA-Q3
-	for grub-devel@gnu.org; Tue, 09 Oct 2018 15:17:40 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
-	id S1874673AbeJISUn (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 9 Oct 2018 20:20:43 +0200
-Date: Tue, 9 Oct 2018 20:20:43 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Goffredo Baroncelli <kreijack@libero.it>
-Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
-	linux-btrfs@vger.kernel.org, Goffredo Baroncelli <kreijack@inwind.it>
-Subject: Re: [PATCH 7/9] btrfs: Add support for recovery for a RAID 5 btrfs
-	profiles.
-Message-ID: <20181009182043.GC11162@router-fw-old.i.net-space.pl>
-References: <20180927183504.18078-1-kreijack@libero.it>
-	<20180927183504.18078-8-kreijack@libero.it>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20180927183504.18078-8-kreijack@libero.it>
-User-Agent: Mutt/1.3.28i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+	(envelope-from <prvs=382083a6c3=terrelln@fb.com>) id 1g9yRF-00014B-Rj
+	for grub-devel@gnu.org; Tue, 09 Oct 2018 16:17:09 -0400
+Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:39898)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <prvs=382083a6c3=terrelln@fb.com>)
+	id 1g9yRF-00012B-Ho
+	for grub-devel@gnu.org; Tue, 09 Oct 2018 16:17:05 -0400
+Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.16.0.22/8.16.0.22) with SMTP id
+	w99KEQAT011893; Tue, 9 Oct 2018 13:17:03 -0700
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.com;
+	h=from : to : cc : subject
+	: date : message-id : references : in-reply-to : content-type :
+	content-id
+	: content-transfer-encoding : mime-version; s=facebook;
+	bh=LJXPBtNE8ALwS35l4p04ol5DYQvIjXoVgcjOEJXoFAI=;
+	b=PInXrE5/WMp+NqfBiH0cDiqCD/lIPD/w5SbbFhgRN9Kv7JmMseExzpReurzU2VflZRim
+	XVN7c+CdqsuoDLXTAuN/csZMM6ZtY0pr1SacXKWyEm8M3kvj1HS6loyQ4GmYQ7fMp1NI
+	92goy/C0vD+0fJ0NfITrstFBtjqS1nafb/k= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by mx0a-00082601.pphosted.com with ESMTP id 2n10v08j3p-19
+	(version=TLSv1 cipher=ECDHE-RSA-AES256-SHA bits=256 verify=NOT);
+	Tue, 09 Oct 2018 13:17:03 -0700
+Received: from NAM04-SN1-obe.outbound.protection.outlook.com (192.168.54.28)
+	by o365-in.thefacebook.com (192.168.16.14) with Microsoft SMTP Server
+	(TLS) id 14.3.361.1; Tue, 9 Oct 2018 13:16:27 -0700
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.onmicrosoft.com;
+	s=selector1-fb-com;
+	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+	bh=LJXPBtNE8ALwS35l4p04ol5DYQvIjXoVgcjOEJXoFAI=;
+	b=NXnnwUNR/RaAHkIqibYcE+pJlyHVBC1RupzxVF5jLjGWDAfpEO2ZTk+rCduu3bVT9Pf3mtM9aAaqqedGPvTnD3i3cn6y1vOdY+TH5s/xGjX1sFlLtpvGsEP3zXJK3SKIwWmZXBnuO1IK4WVb+u/2PmePlwFD9gaehOxvjOz/P58=
+Received: from MW2PR1501MB1993.namprd15.prod.outlook.com (52.132.149.157) by
+	MW2PR1501MB2058.namprd15.prod.outlook.com (52.132.150.22) with
+	Microsoft SMTP
+	Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+	15.20.1207.28; Tue, 9 Oct 2018 20:16:10 +0000
+Received: from MW2PR1501MB1993.namprd15.prod.outlook.com
+	([fe80::adf1:a7d1:c7cc:8dfa]) by
+	MW2PR1501MB1993.namprd15.prod.outlook.com
+	([fe80::adf1:a7d1:c7cc:8dfa%4]) with mapi id 15.20.1207.024;
+	Tue, 9 Oct 2018 20:16:10 +0000
+From: Nick Terrell <terrelln@fb.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+CC: David Sterba <dsterba@suse.cz>, Kernel Team <Kernel-team@fb.com>,
+	"linux-btrfs@vger.kernel.org" <linux-btrfs@vger.kernel.org>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Re: [PATCH v2 2/2] btrfs: Add zstd support to grub btrfs
+Thread-Topic: [PATCH v2 2/2] btrfs: Add zstd support to grub btrfs
+Thread-Index: AQHUX1vXIe3PMoyxiUa+gJfZ5EKSLqUXSAqAgAATEgA=
+Date: Tue, 9 Oct 2018 20:16:10 +0000
+Message-ID: <80CD4D4C-ABA6-4F41-A6C2-6C043F019FFE@fb.com>
+References: <20181008230621.2185884-1-terrelln@fb.com>
+	<20181008230621.2185884-3-terrelln@fb.com>
+	<20181009190753.GF11162@router-fw-old.i.net-space.pl>
+In-Reply-To: <20181009190753.GF11162@router-fw-old.i.net-space.pl>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [2620:10d:c090:200::5:ec23]
+x-ms-publictraffictype: Email
+x-microsoft-exchange-diagnostics: 1; MW2PR1501MB2058;
+	20:eFboncxBxrX9j9R1NcsUuFTQfAr5Or8B2YSUvfEQwQWVgsWIDqYMdU8lv64Hv7M4N5271MNvc9Z4D9y6lT1uCLaPUpA1gHo3r8n35MG1QXNZZz1phC8d4BvqpABVc2tiyHQ4zhYTKEFku1oKvct/+bgO78GeIbrGXEvuSRTHp/I=
+x-ms-exchange-antispam-srfa-diagnostics: SOS;
+x-ms-office365-filtering-correlation-id: 76bc3e7e-5a2e-4bd4-0d61-08d62e240dbc
+x-microsoft-antispam: BCL:0; PCL:0;
+	RULEID:(7020095)(4652040)(8989299)(4534185)(4627221)(201703031133081)(201702281549075)(8990200)(5600074)(711020)(2017052603328)(7153060)(7193020);
+	SRVR:MW2PR1501MB2058; 
+x-ms-traffictypediagnostic: MW2PR1501MB2058:
+x-microsoft-antispam-prvs: <MW2PR1501MB20586A0D31BDD70084B1C66BABE70@MW2PR1501MB2058.namprd15.prod.outlook.com>
+x-exchange-antispam-report-test: UriScan:(67672495146484);
+x-ms-exchange-senderadcheck: 1
+x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
+	RULEID:(8211001083)(6040522)(2401047)(5005006)(8121501046)(823302103)(3002001)(3231355)(11241501184)(944501410)(52105095)(93006095)(93001095)(10201501046)(149066)(150057)(6041310)(20161123564045)(20161123562045)(20161123560045)(201703131423095)(201702281528075)(20161123555045)(201703061421075)(201703061406153)(20161123558120)(201708071742011)(7699051)(76991055);
+	SRVR:MW2PR1501MB2058; BCL:0; PCL:0; RULEID:;
+	SRVR:MW2PR1501MB2058; 
+x-forefront-prvs: 08200063E9
+x-forefront-antispam-report: SFV:NSPM;
+	SFS:(10019020)(136003)(39860400002)(366004)(346002)(376002)(396003)(57704003)(199004)(51914003)(189003)(305945005)(2906002)(83716004)(97736004)(86362001)(6916009)(6506007)(2900100001)(53546011)(6436002)(14454004)(106356001)(6486002)(105586002)(82746002)(53936002)(36756003)(6116002)(71200400001)(6512007)(71190400001)(5660300001)(76176011)(256004)(68736007)(478600001)(7736002)(99286004)(446003)(486006)(316002)(8676002)(2616005)(11346002)(476003)(6246003)(5250100002)(25786009)(81156014)(81166006)(8936002)(186003)(4326008)(229853002)(102836004)(54906003)(33656002)(46003)(17423001);
+	DIR:OUT; SFP:1102; SCL:1; SRVR:MW2PR1501MB2058;
+	H:MW2PR1501MB1993.namprd15.prod.outlook.com; FPR:; SPF:None;
+	LANG:en; PTR:InfoNoRecords; A:1; MX:1; 
+received-spf: None (protection.outlook.com: fb.com does not designate
+	permitted sender hosts)
+x-microsoft-antispam-message-info: oFy2dRW3Clz2gEYcVmB3LpQecrH2DXI8SnUx/+TxVzRgKCp4tijeQ+bHXtf7amp/aVpO84LQMC1DP/le1SRZW5pIF7ran/9WchioY+5/vrcKDBUzfHeUAT7iFS0GgDkIn8uPX4EBLJHr0fk7WenMVMZEEZDcB+hbr8/5YtwIwPlteyMHokFPeZrOqiNjSugudnQLfAFUf7aoYP3ttldXYnyt9lmqpkR/l4vwYBus20luzV08q1kOPjTK5EvymfgE0L5lh6FB1HzsYfHePB+wr2L5O95PncK75Rhg9pTNOe3OnO+Ezcjv2cMd8YosFiFazEIz/Pbn8mPeBo3y3bGOpFq9OM+VraQ3bA05h3yWlhg=
+spamdiagnosticoutput: 1:99
+spamdiagnosticmetadata: NSPM
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <F3969A160D8AC542BAEFC02917AA2A7B@namprd15.prod.outlook.com>
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+X-MS-Exchange-CrossTenant-Network-Message-Id: 76bc3e7e-5a2e-4bd4-0d61-08d62e240dbc
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Oct 2018 20:16:10.1020 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 8ae927fe-1255-47a7-a2af-5f3a069daaa2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW2PR1501MB2058
+X-OriginatorOrg: fb.com
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
+	definitions=2018-10-09_14:, , signatures=0
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 67.231.145.42
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -44,225 +120,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Oct 2018 19:17:45 -0000
+X-List-Received-Date: Tue, 09 Oct 2018 20:17:10 -0000
 
-On Thu, Sep 27, 2018 at 08:35:02PM +0200, Goffredo Baroncelli wrote:
-> From: Goffredo Baroncelli <kreijack@inwind.it>
->
-> Add support for recovery for a RAID 5 btrfs profile. In addition
-> it is added some code as preparatory work for RAID 6 recovery code.
->
-> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
-> ---
->  grub-core/fs/btrfs.c | 160 +++++++++++++++++++++++++++++++++++++++++--
->  1 file changed, 155 insertions(+), 5 deletions(-)
->
-> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> index 554f350c5..db8df0eea 100644
-> --- a/grub-core/fs/btrfs.c
-> +++ b/grub-core/fs/btrfs.c
-> @@ -29,6 +29,7 @@
->  #include <minilzo.h>
->  #include <grub/i18n.h>
->  #include <grub/btrfs.h>
-> +#include <grub/crypto.h>
->
->  GRUB_MOD_LICENSE ("GPLv3+");
->
-> @@ -665,6 +666,139 @@ btrfs_read_from_chunk (struct grub_btrfs_data *data,
->      return err;
->  }
->
-> +struct raid56_buffer {
-> +  void *buf;
-> +  int  data_is_valid;
-> +};
-> +
-> +static void
-> +rebuild_raid5 (char *dest, struct raid56_buffer *buffers,
-> +	       grub_uint64_t nstripes, grub_uint64_t csize)
-> +{
-> +  grub_uint64_t i;
-> +  int first;
-> +
-> +  for(i = 0; buffers[i].data_is_valid && i < nstripes; i++);
-> +
-> +  if (i == nstripes)
-> +    {
-> +      grub_dprintf ("btrfs", "called rebuild_raid5(), but all disks are OK\n");
-> +      return;
-> +    }
-> +
-> +  grub_dprintf ("btrfs", "rebuilding RAID 5 stripe #%" PRIuGRUB_UINT64_T "\n", i);
-> +
-> +  for (i = 0, first = 1; i < nstripes; i++)
-> +    {
-> +      if (!buffers[i].data_is_valid)
-> +	continue;
-> +
-> +      if (first) {
-> +	grub_memcpy(dest, buffers[i].buf, csize);
-> +	first = 0;
-> +      } else
-> +	grub_crypto_xor (dest, dest, buffers[i].buf, csize);
-> +
-> +    }
-> +}
-> +
-> +static grub_err_t
-> +raid56_read_retry (struct grub_btrfs_data *data,
-> +		   struct grub_btrfs_chunk_item *chunk,
-> +		   grub_uint64_t stripe_offset,
-> +		   grub_uint64_t csize, void *buf)
-> +{
-> +  struct raid56_buffer *buffers;
-> +  grub_uint64_t nstripes = grub_le_to_cpu16 (chunk->nstripes);
-> +  grub_uint64_t chunk_type = grub_le_to_cpu64 (chunk->type);
-> +  grub_err_t ret = GRUB_ERR_OUT_OF_MEMORY;
-> +  grub_uint64_t i, failed_devices;
-> +
-> +  buffers = grub_zalloc (sizeof(*buffers) * nstripes);
-> +  if (!buffers)
-> +    goto cleanup;
-> +
-> +  for (i = 0; i < nstripes; i++)
-> +    {
-> +      buffers[i].buf = grub_zalloc (csize);
-> +      if (!buffers[i].buf)
-> +	goto cleanup;
-> +    }
-> +
-> +  for (failed_devices = 0, i = 0; i < nstripes; i++)
-> +    {
-> +      struct grub_btrfs_chunk_stripe *stripe;
-> +      grub_disk_addr_t paddr;
-> +      grub_device_t dev;
-> +      grub_err_t err;
-> +
-> +      stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1) + i;
+> On Oct 9, 2018, at 12:07 PM, Daniel Kiper <dkiper@net-space.pl> wrote:
+> On Mon, Oct 08, 2018 at 04:06:21PM -0700, Nick Terrell wrote:
+>> Adds zstd support to the btrfs module. I'm not sure that my changes to t=
+he
+>> Makefiles are correct, please let me know if I need to do something
+>> differently.
+>>=20
+>> Tested on Ubuntu-18.04 with a btrfs /boot partition with and without zst=
+d
+>> compression. A test case was also added to the test suite that fails bef=
+ore
+>> the patch, and passes after.
+>>=20
+>> Signed-off-by: Nick Terrell <terrelln@fb.com>
+>> ---
+>> v1 -> v2:
+>> - Fix comments from Daniel Kiper
+>>=20
+>> Makefile.util.def            |  10 +++-
+>> grub-core/Makefile.core.def  |  10 +++-
+>> grub-core/fs/btrfs.c         | 105 ++++++++++++++++++++++++++++++++++-
+>> grub-core/lib/zstd/up        |   1 -
+>=20
+> Please do not take this file into patch #1.
 
-I think that "chunk + 1" requires short comment why...
+Oops, sorry about that.
 
-> +
-> +      paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
-> +      grub_dprintf ("btrfs", "reading paddr %" PRIxGRUB_UINT64_T
-> +                    " from stripe ID %" PRIxGRUB_UINT64_T "\n", paddr,
-> +                    stripe->device_id);
-> +
-> +      dev = find_device (data, stripe->device_id);
-> +      if (!dev)
-> +	{
-> +	  buffers[i].data_is_valid = 0;
-> +	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " FAILED (dev ID %"
-> +			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
-> +	  failed_devices++;
-> +	  continue;
-> +	}
-> +
-> +      err = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
-> +			    paddr & (GRUB_DISK_SECTOR_SIZE - 1),
-> +			    csize, buffers[i].buf);
-> +      if (err == GRUB_ERR_NONE)
-> +	{
-> +	  buffers[i].data_is_valid = 1;
-> +	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " Ok (dev ID %"
-> +			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
-> +	}
-> +      else
-> +	{
-> +	  buffers[i].data_is_valid = 0;
-> +	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T
-> +			" FAILED (dev ID %" PRIxGRUB_UINT64_T ")\n", i,
-> +			stripe->device_id);
-> +	  failed_devices++;
-> +	}
-> +    }
-> +
-> +  if (failed_devices > 1 && (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID5))
-> +    {
-> +      grub_dprintf ("btrfs",
-> +		    "not enough disks for RAID 5: total %" PRIuGRUB_UINT64_T
-> +		    ", missing %" PRIuGRUB_UINT64_T "\n",
-> +		    nstripes, failed_devices);
-> +      ret = GRUB_ERR_READ_ERROR;
-> +      goto cleanup;
-> +    }
-> +  else
-> +    grub_dprintf ("btrfs",
-> +		  "enough disks for RAID 5 rebuilding: total %"
-> +		  PRIuGRUB_UINT64_T ", missing %" PRIuGRUB_UINT64_T "\n",
-> +		  nstripes, failed_devices);
-> +
-> +  /* if these are enough, try to rebuild the data */
-> +  if (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID5)
-> +    rebuild_raid5 (buf, buffers, nstripes, csize);
-> +  else
-> +    grub_dprintf ("btrfs", "called rebuild_raid6(), NOT IMPLEMENTED\n");
-> +
-> +  ret = GRUB_ERR_NONE;
-> + cleanup:
-> +  if (buffers)
-> +    for (i = 0; i < nstripes; i++)
-> +	grub_free(buffers[i].buf);
-> +  grub_free(buffers);
-> +
-> +  return ret;
-> +}
-> +
->  static grub_err_t
->  grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
->  			 void *buf, grub_size_t size, int recursion_depth)
-> @@ -742,6 +876,10 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
->  	grub_uint16_t nstripes;
->  	unsigned redundancy = 1;
->  	unsigned i, j;
-> +	int is_raid56;
-> +
-> +	is_raid56 = !!(grub_le_to_cpu64 (chunk->type) &
-> +		       GRUB_BTRFS_CHUNK_TYPE_RAID5);
->
->  	if (grub_le_to_cpu64 (chunk->size) <= off)
->  	  {
-> @@ -922,17 +1060,29 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
->  	    grub_dprintf ("btrfs", "reading laddr 0x%" PRIxGRUB_UINT64_T "\n",
->  			  addr);
->
-> -	    for (i = 0; i < redundancy; i++)
-> +	    if (!is_raid56)
+>>=20
+>>=20
+>> +static void* grub_zstd_malloc (void* state, size_t size)
+>> +{
+>> +	(void)state;
+>=20
+> Do we need that?
 
-Why not "if (is_raid56)"? This looks more natural here.
+Yeah, otherwise my compiler (gcc-7.3) gives an unused parameter error.
 
-> +	      for (i = 0; i < redundancy; i++)
-> +		{
-> +		  err = btrfs_read_from_chunk (data, chunk, stripen,
-> +					       stripe_offset,
-> +					       i,     /* redundancy */
-> +					       csize, buf);
-> +		  if (!err)
-> +		    break;
-> +		  grub_errno = GRUB_ERR_NONE;
-> +		}
-> +	    else
->  	      {
->  		err = btrfs_read_from_chunk (data, chunk, stripen,
->  					     stripe_offset,
-> -					     i,     /* redundancy */
-> +					     0,     /* no mirror */
->  					     csize, buf);
-> -		if (!err)
-> -		  break;
->  		grub_errno = GRUB_ERR_NONE;
-> +		if (err != GRUB_ERR_NONE)
+Thanks for the fast review! I'll have an updated version up later today.
 
-Please be consistent and use "if (err)" here.
-
-> +		  err = raid56_read_retry (data, chunk, stripe_offset,
-> +					   csize, buf);
->  	      }
-> -	    if (i != redundancy)
-> +	    if (err == GRUB_ERR_NONE)
-
-if (!err) please...
-
-Daniel
+Nick=
 
