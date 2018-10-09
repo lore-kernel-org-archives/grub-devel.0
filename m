@@ -1,114 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1g9yRK-0005aG-TY
-	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2018 16:17:10 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43401)
+	id 1gA1KH-0002L5-2X
+	for mharc-grub-devel@gnu.org; Tue, 09 Oct 2018 19:22:05 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35123)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=382083a6c3=terrelln@fb.com>) id 1g9yRJ-0005Zf-5F
-	for grub-devel@gnu.org; Tue, 09 Oct 2018 16:17:09 -0400
+	(envelope-from <prvs=382083a6c3=terrelln@fb.com>) id 1gA1KB-0002Jo-JY
+	for grub-devel@gnu.org; Tue, 09 Oct 2018 19:22:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=382083a6c3=terrelln@fb.com>) id 1g9yRF-00014B-Rj
-	for grub-devel@gnu.org; Tue, 09 Oct 2018 16:17:09 -0400
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:39898)
+	(envelope-from <prvs=382083a6c3=terrelln@fb.com>) id 1gA1K8-00070K-6K
+	for grub-devel@gnu.org; Tue, 09 Oct 2018 19:21:59 -0400
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:34504)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <prvs=382083a6c3=terrelln@fb.com>)
-	id 1g9yRF-00012B-Ho
-	for grub-devel@gnu.org; Tue, 09 Oct 2018 16:17:05 -0400
-Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
+	id 1gA1K7-0006zx-VF
+	for grub-devel@gnu.org; Tue, 09 Oct 2018 19:21:56 -0400
+Received: from pps.filterd (m0109332.ppops.net [127.0.0.1])
 	by mx0a-00082601.pphosted.com (8.16.0.22/8.16.0.22) with SMTP id
-	w99KEQAT011893; Tue, 9 Oct 2018 13:17:03 -0700
+	w99NItLj012926
+	for <grub-devel@gnu.org>; Tue, 9 Oct 2018 16:21:55 -0700
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.com;
 	h=from : to : cc : subject
-	: date : message-id : references : in-reply-to : content-type :
-	content-id
-	: content-transfer-encoding : mime-version; s=facebook;
-	bh=LJXPBtNE8ALwS35l4p04ol5DYQvIjXoVgcjOEJXoFAI=;
-	b=PInXrE5/WMp+NqfBiH0cDiqCD/lIPD/w5SbbFhgRN9Kv7JmMseExzpReurzU2VflZRim
-	XVN7c+CdqsuoDLXTAuN/csZMM6ZtY0pr1SacXKWyEm8M3kvj1HS6loyQ4GmYQ7fMp1NI
-	92goy/C0vD+0fJ0NfITrstFBtjqS1nafb/k= 
+	: date : message-id : mime-version : content-type; s=facebook;
+	bh=dbIckwB9zLAYgVuC1FT9eOy00JonwuP2gQaiLuZFnRI=;
+	b=OBADpXUHRXrKujVCypjfiqiN0QYnmiuN+/brXXHINV2b11fjoMUwEkJl7zXWN3RVZYeG
+	Gpq1S2gVy6+d3+72L81bEtM/naosP3mg6JMd+CtBVcByqLYyJhTgUbAgNltPEBxNqpDE
+	NEmDyc4Q8dJDVMYgqMXrctEwpA9sO3ms630= 
 Received: from mail.thefacebook.com ([199.201.64.23])
-	by mx0a-00082601.pphosted.com with ESMTP id 2n10v08j3p-19
-	(version=TLSv1 cipher=ECDHE-RSA-AES256-SHA bits=256 verify=NOT);
-	Tue, 09 Oct 2018 13:17:03 -0700
-Received: from NAM04-SN1-obe.outbound.protection.outlook.com (192.168.54.28)
-	by o365-in.thefacebook.com (192.168.16.14) with Microsoft SMTP Server
-	(TLS) id 14.3.361.1; Tue, 9 Oct 2018 13:16:27 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.onmicrosoft.com;
-	s=selector1-fb-com;
-	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
-	bh=LJXPBtNE8ALwS35l4p04ol5DYQvIjXoVgcjOEJXoFAI=;
-	b=NXnnwUNR/RaAHkIqibYcE+pJlyHVBC1RupzxVF5jLjGWDAfpEO2ZTk+rCduu3bVT9Pf3mtM9aAaqqedGPvTnD3i3cn6y1vOdY+TH5s/xGjX1sFlLtpvGsEP3zXJK3SKIwWmZXBnuO1IK4WVb+u/2PmePlwFD9gaehOxvjOz/P58=
-Received: from MW2PR1501MB1993.namprd15.prod.outlook.com (52.132.149.157) by
-	MW2PR1501MB2058.namprd15.prod.outlook.com (52.132.150.22) with
-	Microsoft SMTP
-	Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
-	15.20.1207.28; Tue, 9 Oct 2018 20:16:10 +0000
-Received: from MW2PR1501MB1993.namprd15.prod.outlook.com
-	([fe80::adf1:a7d1:c7cc:8dfa]) by
-	MW2PR1501MB1993.namprd15.prod.outlook.com
-	([fe80::adf1:a7d1:c7cc:8dfa%4]) with mapi id 15.20.1207.024;
-	Tue, 9 Oct 2018 20:16:10 +0000
+	by mx0a-00082601.pphosted.com with ESMTP id 2n14ajr9u5-3
+	(version=TLSv1 cipher=ECDHE-RSA-AES256-SHA bits=256 verify=NOT)
+	for <grub-devel@gnu.org>; Tue, 09 Oct 2018 16:21:55 -0700
+Received: from mx-out.facebook.com (192.168.52.123) by mail.thefacebook.com
+	(192.168.16.20) with Microsoft SMTP Server (TLS) id 14.3.361.1;
+	Tue, 9 Oct 2018 16:21:53 -0700
+Received: by devvm4508.prn2.facebook.com (Postfix, from userid 32154)	id
+	ADC087E437958; Tue,  9 Oct 2018 16:21:52 -0700 (PDT)
+Smtp-Origin-Hostprefix: devvm
 From: Nick Terrell <terrelln@fb.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-CC: David Sterba <dsterba@suse.cz>, Kernel Team <Kernel-team@fb.com>,
-	"linux-btrfs@vger.kernel.org" <linux-btrfs@vger.kernel.org>,
-	"grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: Re: [PATCH v2 2/2] btrfs: Add zstd support to grub btrfs
-Thread-Topic: [PATCH v2 2/2] btrfs: Add zstd support to grub btrfs
-Thread-Index: AQHUX1vXIe3PMoyxiUa+gJfZ5EKSLqUXSAqAgAATEgA=
-Date: Tue, 9 Oct 2018 20:16:10 +0000
-Message-ID: <80CD4D4C-ABA6-4F41-A6C2-6C043F019FFE@fb.com>
-References: <20181008230621.2185884-1-terrelln@fb.com>
-	<20181008230621.2185884-3-terrelln@fb.com>
-	<20181009190753.GF11162@router-fw-old.i.net-space.pl>
-In-Reply-To: <20181009190753.GF11162@router-fw-old.i.net-space.pl>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [2620:10d:c090:200::5:ec23]
-x-ms-publictraffictype: Email
-x-microsoft-exchange-diagnostics: 1; MW2PR1501MB2058;
-	20:eFboncxBxrX9j9R1NcsUuFTQfAr5Or8B2YSUvfEQwQWVgsWIDqYMdU8lv64Hv7M4N5271MNvc9Z4D9y6lT1uCLaPUpA1gHo3r8n35MG1QXNZZz1phC8d4BvqpABVc2tiyHQ4zhYTKEFku1oKvct/+bgO78GeIbrGXEvuSRTHp/I=
-x-ms-exchange-antispam-srfa-diagnostics: SOS;
-x-ms-office365-filtering-correlation-id: 76bc3e7e-5a2e-4bd4-0d61-08d62e240dbc
-x-microsoft-antispam: BCL:0; PCL:0;
-	RULEID:(7020095)(4652040)(8989299)(4534185)(4627221)(201703031133081)(201702281549075)(8990200)(5600074)(711020)(2017052603328)(7153060)(7193020);
-	SRVR:MW2PR1501MB2058; 
-x-ms-traffictypediagnostic: MW2PR1501MB2058:
-x-microsoft-antispam-prvs: <MW2PR1501MB20586A0D31BDD70084B1C66BABE70@MW2PR1501MB2058.namprd15.prod.outlook.com>
-x-exchange-antispam-report-test: UriScan:(67672495146484);
-x-ms-exchange-senderadcheck: 1
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
-	RULEID:(8211001083)(6040522)(2401047)(5005006)(8121501046)(823302103)(3002001)(3231355)(11241501184)(944501410)(52105095)(93006095)(93001095)(10201501046)(149066)(150057)(6041310)(20161123564045)(20161123562045)(20161123560045)(201703131423095)(201702281528075)(20161123555045)(201703061421075)(201703061406153)(20161123558120)(201708071742011)(7699051)(76991055);
-	SRVR:MW2PR1501MB2058; BCL:0; PCL:0; RULEID:;
-	SRVR:MW2PR1501MB2058; 
-x-forefront-prvs: 08200063E9
-x-forefront-antispam-report: SFV:NSPM;
-	SFS:(10019020)(136003)(39860400002)(366004)(346002)(376002)(396003)(57704003)(199004)(51914003)(189003)(305945005)(2906002)(83716004)(97736004)(86362001)(6916009)(6506007)(2900100001)(53546011)(6436002)(14454004)(106356001)(6486002)(105586002)(82746002)(53936002)(36756003)(6116002)(71200400001)(6512007)(71190400001)(5660300001)(76176011)(256004)(68736007)(478600001)(7736002)(99286004)(446003)(486006)(316002)(8676002)(2616005)(11346002)(476003)(6246003)(5250100002)(25786009)(81156014)(81166006)(8936002)(186003)(4326008)(229853002)(102836004)(54906003)(33656002)(46003)(17423001);
-	DIR:OUT; SFP:1102; SCL:1; SRVR:MW2PR1501MB2058;
-	H:MW2PR1501MB1993.namprd15.prod.outlook.com; FPR:; SPF:None;
-	LANG:en; PTR:InfoNoRecords; A:1; MX:1; 
-received-spf: None (protection.outlook.com: fb.com does not designate
-	permitted sender hosts)
-x-microsoft-antispam-message-info: oFy2dRW3Clz2gEYcVmB3LpQecrH2DXI8SnUx/+TxVzRgKCp4tijeQ+bHXtf7amp/aVpO84LQMC1DP/le1SRZW5pIF7ran/9WchioY+5/vrcKDBUzfHeUAT7iFS0GgDkIn8uPX4EBLJHr0fk7WenMVMZEEZDcB+hbr8/5YtwIwPlteyMHokFPeZrOqiNjSugudnQLfAFUf7aoYP3ttldXYnyt9lmqpkR/l4vwYBus20luzV08q1kOPjTK5EvymfgE0L5lh6FB1HzsYfHePB+wr2L5O95PncK75Rhg9pTNOe3OnO+Ezcjv2cMd8YosFiFazEIz/Pbn8mPeBo3y3bGOpFq9OM+VraQ3bA05h3yWlhg=
-spamdiagnosticoutput: 1:99
-spamdiagnosticmetadata: NSPM
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <F3969A160D8AC542BAEFC02917AA2A7B@namprd15.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
+Smtp-Origin-Hostname: devvm4508.prn2.facebook.com
+To: Nick Terrell <terrelln@fb.com>
+CC: David Sterba <dsterba@suse.cz>, <kernel-team@fb.com>,
+	<linux-btrfs@vger.kernel.org>, <grub-devel@gnu.org>, Daniel Kiper
+	<dkiper@net-space.pl>
+Smtp-Origin-Cluster: prn2c23
+Subject: [PATCH v3 0/2] btrfs: Add zstd support to grub btrfs
+Date: Tue, 9 Oct 2018 16:21:35 -0700
+Message-ID: <20181009232137.1941290-1-terrelln@fb.com>
+X-Mailer: git-send-email 2.17.1
+X-FB-Internal: Safe
 MIME-Version: 1.0
-X-MS-Exchange-CrossTenant-Network-Message-Id: 76bc3e7e-5a2e-4bd4-0d61-08d62e240dbc
-X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Oct 2018 20:16:10.1020 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 8ae927fe-1255-47a7-a2af-5f3a069daaa2
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW2PR1501MB2058
-X-OriginatorOrg: fb.com
+Content-Type: text/plain
 X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
 	definitions=2018-10-09_14:, , signatures=0
 X-Proofpoint-Spam-Reason: safe
 X-FB-Internal: Safe
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 67.231.145.42
+X-Received-From: 67.231.153.30
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -120,46 +65,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Oct 2018 20:17:10 -0000
+X-List-Received-Date: Tue, 09 Oct 2018 23:22:00 -0000
 
-> On Oct 9, 2018, at 12:07 PM, Daniel Kiper <dkiper@net-space.pl> wrote:
-> On Mon, Oct 08, 2018 at 04:06:21PM -0700, Nick Terrell wrote:
->> Adds zstd support to the btrfs module. I'm not sure that my changes to t=
-he
->> Makefiles are correct, please let me know if I need to do something
->> differently.
->>=20
->> Tested on Ubuntu-18.04 with a btrfs /boot partition with and without zst=
-d
->> compression. A test case was also added to the test suite that fails bef=
-ore
->> the patch, and passes after.
->>=20
->> Signed-off-by: Nick Terrell <terrelln@fb.com>
->> ---
->> v1 -> v2:
->> - Fix comments from Daniel Kiper
->>=20
->> Makefile.util.def            |  10 +++-
->> grub-core/Makefile.core.def  |  10 +++-
->> grub-core/fs/btrfs.c         | 105 ++++++++++++++++++++++++++++++++++-
->> grub-core/lib/zstd/up        |   1 -
->=20
-> Please do not take this file into patch #1.
+Hi all,
 
-Oops, sorry about that.
+This patch set imports the upstream zstd library, adds zstd support to the
+btrfs module, and adds a test case. I've also tested the patch set by storing
+my boot partition in btrfs with and without zstd compression and rebooting.
 
->>=20
->>=20
->> +static void* grub_zstd_malloc (void* state, size_t size)
->> +{
->> +	(void)state;
->=20
-> Do we need that?
+The fist patch imports the files needed to support zstd decompression from
+zstd-1.3.6 as-is. It is a very large patch. In case it doesn't make it,
+I've included the commit hash and the script I used to download the files.
 
-Yeah, otherwise my compiler (gcc-7.3) gives an unused parameter error.
+Upstream zstd commit hash: 4fa456d7f12f8b27bd3b2f5dfd4f46898cb31c24
+Upstream zstd commit name: Merge pull request #1354 from facebook/dev
 
-Thanks for the fast review! I'll have an updated version up later today.
+---
+#!/bin/sh -e
 
-Nick=
+curl -L -O https://github.com/facebook/zstd/releases/download/v1.3.6/zstd-1.3.6.tar.gz
+curl -L -O https://github.com/facebook/zstd/releases/download/v1.3.6/zstd-1.3.6.tar.gz.sha256
+sha256sum --check zstd-1.3.6.tar.gz.sha256
+tar xzf zstd-1.3.6.tar.gz
+
+SRC_LIB="zstd-1.3.6/lib"
+DST_LIB="grub-core/lib/zstd"
+rm -rf $DST_LIB
+mkdir -p $DST_LIB
+cp $SRC_LIB/zstd.h $DST_LIB/
+cp $SRC_LIB/common/*.[hc] $DST_LIB/
+cp $SRC_LIB/decompress/*.[hc] $DST_LIB/
+rm $DST_LIB/{pool.[hc],threading.[hc]}
+rm -rf zstd-1.3.6*
+echo SUCCESS!
+---
+
+Best,
+Nick Terrell
+
+Changelog:
+
+v1 -> v2:
+- Switch to upstream zstd-1.3.6 and drop all the local patches.
+- Fix comments from Daniel Kiper.
+
+v2 -> v3:
+- Remove an extra file accidentally included in the first patch.
+- Use grub_error() to set grub_errno in grub_btrfs_zstd_decompress().
+- Fix style and formatting comments.
+
+Nick Terrell (2):
+  Import upstream zstd-1.3.6
+  btrfs: Add zstd support to grub btrfs
+
+ Makefile.util.def                    |   10 +-
+ grub-core/Makefile.core.def          |   10 +-
+ grub-core/fs/btrfs.c                 |  112 +-
+ grub-core/lib/zstd/bitstream.h       |  458 ++++
+ grub-core/lib/zstd/compiler.h        |  133 ++
+ grub-core/lib/zstd/cpu.h             |  215 ++
+ grub-core/lib/zstd/debug.c           |   44 +
+ grub-core/lib/zstd/debug.h           |  123 +
+ grub-core/lib/zstd/entropy_common.c  |  236 ++
+ grub-core/lib/zstd/error_private.c   |   48 +
+ grub-core/lib/zstd/error_private.h   |   76 +
+ grub-core/lib/zstd/fse.h             |  708 ++++++
+ grub-core/lib/zstd/fse_decompress.c  |  309 +++
+ grub-core/lib/zstd/huf.h             |  334 +++
+ grub-core/lib/zstd/huf_decompress.c  | 1096 +++++++++
+ grub-core/lib/zstd/mem.h             |  374 ++++
+ grub-core/lib/zstd/xxhash.c          |  876 ++++++++
+ grub-core/lib/zstd/xxhash.h          |  305 +++
+ grub-core/lib/zstd/zstd.h            | 1516 +++++++++++++
+ grub-core/lib/zstd/zstd_common.c     |   81 +
+ grub-core/lib/zstd/zstd_decompress.c | 3108 ++++++++++++++++++++++++++
+ grub-core/lib/zstd/zstd_errors.h     |   92 +
+ grub-core/lib/zstd/zstd_internal.h   |  257 +++
+ tests/btrfs_test.in                  |    1 +
+ tests/util/grub-fs-tester.in         |    2 +-
+ 25 files changed, 10520 insertions(+), 4 deletions(-)
+ create mode 100644 grub-core/lib/zstd/bitstream.h
+ create mode 100644 grub-core/lib/zstd/compiler.h
+ create mode 100644 grub-core/lib/zstd/cpu.h
+ create mode 100644 grub-core/lib/zstd/debug.c
+ create mode 100644 grub-core/lib/zstd/debug.h
+ create mode 100644 grub-core/lib/zstd/entropy_common.c
+ create mode 100644 grub-core/lib/zstd/error_private.c
+ create mode 100644 grub-core/lib/zstd/error_private.h
+ create mode 100644 grub-core/lib/zstd/fse.h
+ create mode 100644 grub-core/lib/zstd/fse_decompress.c
+ create mode 100644 grub-core/lib/zstd/huf.h
+ create mode 100644 grub-core/lib/zstd/huf_decompress.c
+ create mode 100644 grub-core/lib/zstd/mem.h
+ create mode 100644 grub-core/lib/zstd/xxhash.c
+ create mode 100644 grub-core/lib/zstd/xxhash.h
+ create mode 100644 grub-core/lib/zstd/zstd.h
+ create mode 100644 grub-core/lib/zstd/zstd_common.c
+ create mode 100644 grub-core/lib/zstd/zstd_decompress.c
+ create mode 100644 grub-core/lib/zstd/zstd_errors.h
+ create mode 100644 grub-core/lib/zstd/zstd_internal.h
+
+--
+2.17.1
 
