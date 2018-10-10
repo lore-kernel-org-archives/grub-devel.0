@@ -1,41 +1,99 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gA91S-0008Bg-LM
-	for mharc-grub-devel@gnu.org; Wed, 10 Oct 2018 03:35:10 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58277)
+	id 1gAEEJ-0004cw-GG
+	for mharc-grub-devel@gnu.org; Wed, 10 Oct 2018 09:08:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56285)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1gA91Q-0008Ba-Pj
-	for grub-devel@gnu.org; Wed, 10 Oct 2018 03:35:09 -0400
+	(envelope-from <kreijack@libero.it>) id 1gAEEG-0004co-Jk
+	for grub-devel@gnu.org; Wed, 10 Oct 2018 09:08:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1gA91J-00086t-DM
-	for grub-devel@gnu.org; Wed, 10 Oct 2018 03:35:07 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:60479 helo=mx1.molgen.mpg.de)
+	(envelope-from <kreijack@libero.it>) id 1gAEED-0004XP-Az
+	for grub-devel@gnu.org; Wed, 10 Oct 2018 09:08:44 -0400
+Received: from smtp-36-i6.italiaonline.it ([213.209.14.36]:36654
+	helo=libero.it)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
-	id 1gA91E-0007rQ-0Y
-	for grub-devel@gnu.org; Wed, 10 Oct 2018 03:34:57 -0400
-Received: from [192.168.1.7] (x5ce2d053.dyn.telefonica.de [92.226.208.83])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
-	(No client certificate requested) (Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 00AD42012D0DC0;
-	Wed, 10 Oct 2018 09:34:44 +0200 (CEST)
-Subject: Re: [PATCH v3 0/2] btrfs: Add zstd support to grub btrfs
-To: Nick Terrell <terrelln@fb.com>
-Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
-	kernel-team@fb.com, David Sterba <dsterba@suse.cz>,
-	linux-btrfs@vger.kernel.org
-References: <20181009232137.1941290-1-terrelln@fb.com>
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Message-ID: <c00853f9-bc05-fe91-4e58-bf77f3da8583@molgen.mpg.de>
-Date: Wed, 10 Oct 2018 09:34:44 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.9.1
+	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1gAEEC-0004VJ-W1
+	for grub-devel@gnu.org; Wed, 10 Oct 2018 09:08:41 -0400
+Received: from venice.bhome ([84.223.213.43]) by smtp-36.iol.local with ESMTPA
+	id AEEAgh4hT8zsWAEEAgSULx; Wed, 10 Oct 2018 15:08:39 +0200
+x-libjamoibt: 1601
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2014;
+	t=1539176919; bh=tc+8g9Rvwngi4svoRoMkGXDuNW5hpYMY/NmZfktmQIo=;
+	h=Reply-To:Subject:To:References:From:Date:In-Reply-To;
+	b=F9QXSBQQL4DFywBEw18XO0SrJQ9BXMSYKaA01mdgPOpBQgWVcQ3RgPa1OgQYNq9rM
+	qOKJEly4S1S50aCRPqXQsZEzX81GGhRzdqQfOQ/6XYbQokip+b2zRf6gIwxG4gfnq5
+	uaMPe+gk3yTBCjppyMTH/0tzANuh23wnDEciB+yJJ3vc0VsKsdFph2fHy+qIonGlDE
+	igRICy7ABTBI9zTjI9ECoEogFfhdAJ9fi/JLSaZxkmGMOhACSZSxDFIaGgrOrnfXDP
+	9IcZjjiSO7Owvm/l1Eg/dfMq79bVu5vzqZLexB/amhw53txzN3BiGAMAv1uNe/K5yG
+	61+CeDC5zQiFA==
+X-CNFS-Analysis: v=2.3 cv=COwEoyjD c=1 sm=1 tr=0
+	a=xu2DpgDMMbprmrOU0mr2ng==:117 a=xu2DpgDMMbprmrOU0mr2ng==:17
+	a=IkcTkHD0fZMA:10 a=mDV3o1hIAAAA:8 a=drAPCc7T0F_RSV6RMEYA:9
+	a=QEXdDO2ut3YA:10 a=_FVE-zBwftR9WsbkzFJk:22
+Reply-To: kreijack@inwind.it
+Subject: Re: [PATCH 7/9] btrfs: Add support for recovery for a RAID 5 btrfs
+	profiles.
+To: grub-devel@gnu.org
+References: <20180927183504.18078-1-kreijack@libero.it>
+	<20180927183504.18078-8-kreijack@libero.it>
+	<20181009182043.GC11162@router-fw-old.i.net-space.pl>
+From: Goffredo Baroncelli <kreijack@libero.it>
+Openpgp: preference=signencrypt
+Autocrypt: addr=kreijack@libero.it; prefer-encrypt=mutual; keydata=
+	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
+Message-ID: <ac05f815-6397-46a3-8f31-2649c1d38f58@libero.it>
+Date: Wed, 10 Oct 2018 15:08:37 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.0
 MIME-Version: 1.0
-In-Reply-To: <20181009232137.1941290-1-terrelln@fb.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
+In-Reply-To: <20181009182043.GC11162@router-fw-old.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4wfKlZFEcfbICc0zhUlR6zFFAak4Kq3I19xHu8fBkqzPaylO7yQvgLEgKEEZExvoNRAbzFYwusbHvkTjnqQvs2c9rXRumfPyePw7kP5Q6udoWlBqw91VpG
+	c5rLFWq655EzPddvIXrJvlTmqv87gXmUE2X7KfJYaOvLJSw8ypZSxATY
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 141.14.17.11
+X-Received-From: 213.209.14.36
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,55 +105,97 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 10 Oct 2018 07:35:09 -0000
+X-List-Received-Date: Wed, 10 Oct 2018 13:08:46 -0000
 
-Dear Nick,
+On 09/10/2018 20.20, Daniel Kiper wrote:
+> On Thu, Sep 27, 2018 at 08:35:02PM +0200, Goffredo Baroncelli wrote:
+>> From: Goffredo Baroncelli <kreijack@inwind.it>
+>>
+>> Add support for recovery for a RAID 5 btrfs profile. In addition
+>> it is added some code as preparatory work for RAID 6 recovery code.
+>>
+>> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+>> ---
+>>  grub-core/fs/btrfs.c | 160 +++++++++++++++++++++++++++++++++++++++++--
+>>  1 file changed, 155 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+>> index 554f350c5..db8df0eea 100644
+>> --- a/grub-core/fs/btrfs.c
+>> +++ b/grub-core/fs/btrfs.c
+>> @@ -29,6 +29,7 @@
+[...]
 
-
-Thank you very much for your patches.
-
-
-Am 10.10.2018 um 01:21 schrieb Nick Terrell:
-
-> This patch set imports the upstream zstd library, adds zstd support to the
-> btrfs module, and adds a test case. I've also tested the patch set by storing
-> my boot partition in btrfs with and without zstd compression and rebooting.
+>> +
+>> +      stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1) + i;
 > 
-> The fist patch imports the files needed to support zstd decompression from
-> zstd-1.3.6 as-is. It is a very large patch. In case it doesn't make it,
-> I've included the commit hash and the script I used to download the files.
+> I think that "chunk + 1" requires short comment why...
+
+This is a quite common pattern (a struct followed by an array of struct). However I added a short comment like
+
+      /* after the struct grub_btrfs_chunk_item, there is an array of 
+         struct grub_btrfs_chunk_stripe */
+      stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1) + i;
+
+
+[...]
+>> -	    for (i = 0; i < redundancy; i++)
+>> +	    if (!is_raid56)
 > 
-> Upstream zstd commit hash: 4fa456d7f12f8b27bd3b2f5dfd4f46898cb31c24
-> Upstream zstd commit name: Merge pull request #1354 from facebook/dev
+> Why not "if (is_raid56)"? This looks more natural here.
+
+I think that it was due to the fact than before it was only the not "raid5/6" profiles.
+Then it was added the "raid5/6" profiles, so I added this case after.
+
+What I dislike is not the order, but the fact that in one case (not raid5), the same function is called several time until it found valid data. In the other case, it is called only the first time, then a completely different path is called....
+I am trying a different solution, but in any case the result is a bit ugly....
+
+
 > 
-> ---
-> #!/bin/sh -e
+>> +	      for (i = 0; i < redundancy; i++)
+>> +		{
+>> +		  err = btrfs_read_from_chunk (data, chunk, stripen,
+>> +					       stripe_offset,
+>> +					       i,     /* redundancy */
+>> +					       csize, buf);
+>> +		  if (!err)
+>> +		    break;
+>> +		  grub_errno = GRUB_ERR_NONE;
+>> +		}
+>> +	    else
+>>  	      {
+>>  		err = btrfs_read_from_chunk (data, chunk, stripen,
+>>  					     stripe_offset,
+>> -					     i,     /* redundancy */
+>> +					     0,     /* no mirror */
+>>  					     csize, buf);
+>> -		if (!err)
+>> -		  break;
+>>  		grub_errno = GRUB_ERR_NONE;
+>> +		if (err != GRUB_ERR_NONE)
 > 
-> curl -L -O https://github.com/facebook/zstd/releases/download/v1.3.6/zstd-1.3.6.tar.gz
-> curl -L -O https://github.com/facebook/zstd/releases/download/v1.3.6/zstd-1.3.6.tar.gz.sha256
-> sha256sum --check zstd-1.3.6.tar.gz.sha256
-> tar xzf zstd-1.3.6.tar.gz
+> Please be consistent and use "if (err)" here.
+ok
 > 
-> SRC_LIB="zstd-1.3.6/lib"
-> DST_LIB="grub-core/lib/zstd"
-> rm -rf $DST_LIB
-> mkdir -p $DST_LIB
-> cp $SRC_LIB/zstd.h $DST_LIB/
-> cp $SRC_LIB/common/*.[hc] $DST_LIB/
-> cp $SRC_LIB/decompress/*.[hc] $DST_LIB/
-> rm $DST_LIB/{pool.[hc],threading.[hc]}
-> rm -rf zstd-1.3.6*
-> echo SUCCESS!
-> ---
+>> +		  err = raid56_read_retry (data, chunk, stripe_offset,
+>> +					   csize, buf);
+>>  	      }
+>> -	    if (i != redundancy)
+>> +	    if (err == GRUB_ERR_NONE)
+> 
+> if (!err) please...
+ok
+> 
+> Daniel
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 
 
-Sorry for being ignorant, but you explain, why the library needs to be 
-imported and it is not enough to use that library as an external dependency?
 
-Importing the library means, it has to be maintained in the GRUB 
-repository, which will result in some maintenance burden.
-
-
-Kind regards,
-
-Paul
+-- 
+gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
+Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
 
