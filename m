@@ -1,114 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gAgAX-0000Wd-Bg
-	for mharc-grub-devel@gnu.org; Thu, 11 Oct 2018 14:58:45 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36018)
+	id 1gCm9W-0007fz-Hd
+	for mharc-grub-devel@gnu.org; Wed, 17 Oct 2018 09:46:22 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38968)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=38221eb629=terrelln@fb.com>) id 1gAgAV-0000WX-V5
-	for grub-devel@gnu.org; Thu, 11 Oct 2018 14:58:44 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1gCm9T-0007eZ-EN
+	for grub-devel@gnu.org; Wed, 17 Oct 2018 09:46:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=38221eb629=terrelln@fb.com>) id 1gAgAQ-0002ue-RF
-	for grub-devel@gnu.org; Thu, 11 Oct 2018 14:58:43 -0400
-Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:36590)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <prvs=38221eb629=terrelln@fb.com>)
-	id 1gAgAQ-0002pb-DC
-	for grub-devel@gnu.org; Thu, 11 Oct 2018 14:58:38 -0400
-Received: from pps.filterd (m0044010.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.16.0.22/8.16.0.22) with SMTP id
-	w9BIuGFQ013358; Thu, 11 Oct 2018 11:58:32 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.com;
-	h=from : to : cc : subject
-	: date : message-id : references : in-reply-to : content-type :
-	content-id
-	: content-transfer-encoding : mime-version; s=facebook;
-	bh=X/vZh4R4Hp/6wcGTPaT3IR7GWvqubs4d5T0zXdweZUg=;
-	b=DF2x71CGDunRxGIirQx/gKQFF5t5xYWaf+Nh1g+lQcDoTKAcm9MJUWM93JnZJsZGWYgH
-	5EHPe6rYhzfXwGKvKOo0W6tHA6ecixXgOoYzAz0ETKFf8S3A5mzcmh3rVxrhZGbplvjE
-	6lxVZQmBa1dUtr2Fh5lzQVipXZuLySjyPmU= 
-Received: from maileast.thefacebook.com ([199.201.65.23])
-	by mx0a-00082601.pphosted.com with ESMTP id 2n2b1dg6qe-4
-	(version=TLSv1 cipher=ECDHE-RSA-AES256-SHA bits=256 verify=NOT);
-	Thu, 11 Oct 2018 11:58:32 -0700
-Received: from NAM02-CY1-obe.outbound.protection.outlook.com (192.168.183.28)
-	by o365-in.thefacebook.com (192.168.177.24) with Microsoft SMTP
-	Server (TLS) id 14.3.361.1; Thu, 11 Oct 2018 14:56:38 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.onmicrosoft.com;
-	s=selector1-fb-com;
-	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
-	bh=X/vZh4R4Hp/6wcGTPaT3IR7GWvqubs4d5T0zXdweZUg=;
-	b=Qb/YC2SRyEXL5yW3HKs0wdwyOy8MMV6+iK4bdi+TaQTGBZ8lAB4EKi2SnwjG9vLO1HE8My23pst7hNjLUed6WaTOPFsYD0GrQPZwXhwZLfOqpWPYLdsfUh1Hau7JLD8WeORjlvJrbpJJ9La33IHN8EZcaywYPGCatUAPSRlaSv0=
-Received: from MW2PR1501MB1993.namprd15.prod.outlook.com (52.132.149.157) by
-	MW2PR1501MB2059.namprd15.prod.outlook.com (52.132.150.23) with
-	Microsoft SMTP
-	Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
-	15.20.1207.23; Thu, 11 Oct 2018 18:56:36 +0000
-Received: from MW2PR1501MB1993.namprd15.prod.outlook.com
-	([fe80::adf1:a7d1:c7cc:8dfa]) by
-	MW2PR1501MB1993.namprd15.prod.outlook.com
-	([fe80::adf1:a7d1:c7cc:8dfa%4]) with mapi id 15.20.1207.029;
-	Thu, 11 Oct 2018 18:56:36 +0000
-From: Nick Terrell <terrelln@fb.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-CC: David Sterba <dsterba@suse.cz>, Kernel Team <Kernel-team@fb.com>,
-	"linux-btrfs@vger.kernel.org" <linux-btrfs@vger.kernel.org>,
-	"grub-devel@gnu.org" <grub-devel@gnu.org>, "kreijack@inwind.it"
-	<kreijack@inwind.it>, "kreijack@libero.it" <kreijack@libero.it>
-Subject: Re: [PATCH v3 0/2] btrfs: Add zstd support to grub btrfs
-Thread-Topic: [PATCH v3 0/2] btrfs: Add zstd support to grub btrfs
-Thread-Index: AQHUYCbmzMVc8sxVUkKdf9zlD11dL6UaXF+AgAALlQA=
-Date: Thu, 11 Oct 2018 18:56:35 +0000
-Message-ID: <0DEBFC3A-79C1-4B2D-86CF-80ECF7559F76@fb.com>
-References: <20181009232137.1941290-1-terrelln@fb.com>
-	<20181011181507.GG30679@router-fw-old.i.net-space.pl>
-In-Reply-To: <20181011181507.GG30679@router-fw-old.i.net-space.pl>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [2620:10d:c090:200::4:4481]
-x-ms-publictraffictype: Email
-x-microsoft-exchange-diagnostics: 1; MW2PR1501MB2059;
-	20:12r5mK5Az1kO9aFkURNSMRN1Y4OXJTsDqyGRhyxW9qR2LZglL8cQGOvtfpAplge3JatvcfrGe+q40khNEqjPimP21JD9fTAWQpxY9A0EFG5jLmMB8SxugWuzkRUHvsHdmN2ROpJav3xfYe3e+KQfpiEnC0MizhBVBSYM0ozZtvw=
-x-ms-exchange-antispam-srfa-diagnostics: SOS;
-x-ms-office365-filtering-correlation-id: 6aed0336-8815-4d9e-3957-08d62fab44f5
-x-microsoft-antispam: BCL:0; PCL:0;
-	RULEID:(7020095)(4652040)(8989299)(4534185)(4627221)(201703031133081)(201702281549075)(8990200)(5600074)(711020)(2017052603328)(7153060)(7193020);
-	SRVR:MW2PR1501MB2059; 
-x-ms-traffictypediagnostic: MW2PR1501MB2059:
-x-microsoft-antispam-prvs: <MW2PR1501MB2059EF9779802AB38EB18DBDABE10@MW2PR1501MB2059.namprd15.prod.outlook.com>
-x-exchange-antispam-report-test: UriScan:(81227570615382);
-x-ms-exchange-senderadcheck: 1
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
-	RULEID:(8211001083)(6040522)(2401047)(8121501046)(5005006)(823302103)(3002001)(3231355)(11241501184)(944501410)(52105095)(93006095)(93001095)(10201501046)(149066)(150057)(6041310)(20161123560045)(201703131423095)(201702281528075)(20161123555045)(201703061421075)(201703061406153)(20161123558120)(20161123564045)(20161123562045)(201708071742011)(7699051);
-	SRVR:MW2PR1501MB2059; BCL:0; PCL:0; RULEID:;
-	SRVR:MW2PR1501MB2059; 
-x-forefront-prvs: 08220FA8D6
-x-forefront-antispam-report: SFV:NSPM;
-	SFS:(10019020)(366004)(39860400002)(136003)(396003)(346002)(376002)(199004)(53754006)(189003)(5250100002)(11346002)(7736002)(14454004)(82746002)(68736007)(305945005)(478600001)(8936002)(33656002)(4326008)(316002)(25786009)(81156014)(8676002)(81166006)(6246003)(36756003)(86362001)(5660300001)(2906002)(6916009)(97736004)(102836004)(105586002)(6486002)(229853002)(6512007)(53546011)(186003)(6506007)(2900100001)(46003)(99286004)(446003)(6116002)(53936002)(476003)(106356001)(2616005)(76176011)(83716004)(256004)(486006)(14444005)(6436002)(71190400001)(54906003)(71200400001)(17423001);
-	DIR:OUT; SFP:1102; SCL:1; SRVR:MW2PR1501MB2059;
-	H:MW2PR1501MB1993.namprd15.prod.outlook.com; FPR:; SPF:None;
-	LANG:en; PTR:InfoNoRecords; A:1; MX:1; 
-received-spf: None (protection.outlook.com: fb.com does not designate
-	permitted sender hosts)
-x-microsoft-antispam-message-info: 0KxzfM3KeYa6vQ8C/AjGkEgOmztSx7CF+tuUMKTkEDJDY0a/v7u4DTEWwsmbj7P9GIz2fsEasMLX0fvvGT6bAIyCiQ2H7oE5d1+4LVRhuGg2DMdWpUCv2WQKZqVX/CvCWfjexWGmWtPShN7IlCWPCeWY8+B29gPZDEesjJJ/flC4iHak3dWYyNRPCKY7iwU2XX8POS8hjLsKniFKiDCYdpuQ2gzaqqgLYdEznCB76lGPsmQr6AgQIacM5V+TN6HfVsjxxVzX2A+DE/CoTw87ibMumSeVN48qmJlqT43nAYQc7pMPpjJpfz3oNC+o5reIhFMgaQNIsU6QCHzld53t/siezsrxr5e1ay3OjGkQucg=
-spamdiagnosticoutput: 1:99
-spamdiagnosticmetadata: NSPM
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <F6819C85880362429A86EA25F5341A75@namprd15.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
-MIME-Version: 1.0
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6aed0336-8815-4d9e-3957-08d62fab44f5
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Oct 2018 18:56:36.0627 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 8ae927fe-1255-47a7-a2af-5f3a069daaa2
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW2PR1501MB2059
-X-OriginatorOrg: fb.com
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
-	definitions=2018-10-11_08:, , signatures=0
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 67.231.145.42
+	(envelope-from <dkiper@net-space.pl>) id 1gCm9P-0006aC-Hw
+	for grub-devel@gnu.org; Wed, 17 Oct 2018 09:46:19 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:35900)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gCm9P-0006E0-29
+	for grub-devel@gnu.org; Wed, 17 Oct 2018 09:46:15 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
+	id S1875665AbeJQNqJ (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 17 Oct 2018 15:46:09 +0200
+Date: Wed, 17 Oct 2018 15:46:09 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Goffredo Baroncelli <kreijack@libero.it>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
+	linux-btrfs@vger.kernel.org, Goffredo Baroncelli <kreijack@inwind.it>
+Subject: Re: [PATCH 1/9] btrfs: Add support for reading a filesystem with a
+	RAID 5 or RAID 6 profile.
+Message-ID: <20181017134609.GA25306@router-fw-old.i.net-space.pl>
+References: <20181011185103.23146-1-kreijack@libero.it>
+	<20181011185103.23146-2-kreijack@libero.it>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20181011185103.23146-2-kreijack@libero.it>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -120,45 +44,106 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Oct 2018 18:58:44 -0000
+X-List-Received-Date: Wed, 17 Oct 2018 13:46:21 -0000
 
+On Thu, Oct 11, 2018 at 08:50:55PM +0200, Goffredo Baroncelli wrote:
+> From: Goffredo Baroncelli <kreijack@inwind.it>
+>
+> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 
+One nit pick below...
 
-> On Oct 11, 2018, at 11:15 AM, Daniel Kiper <dkiper@net-space.pl> wrote:
->=20
-> Hi Nick,
->=20
-> CC-ing Goffredo.
->=20
-> On Tue, Oct 09, 2018 at 04:21:35PM -0700, Nick Terrell wrote:
->> Hi all,
->>=20
->> This patch set imports the upstream zstd library, adds zstd support to t=
-he
->> btrfs module, and adds a test case. I've also tested the patch set by st=
-oring
->> my boot partition in btrfs with and without zstd compression and rebooti=
-ng.
->>=20
->> The fist patch imports the files needed to support zstd decompression fr=
-om
->> zstd-1.3.6 as-is. It is a very large patch. In case it doesn't make it,
->> I've included the commit hash and the script I used to download the file=
-s.
->>=20
->> Upstream zstd commit hash: 4fa456d7f12f8b27bd3b2f5dfd4f46898cb31c24
->> Upstream zstd commit name: Merge pull request #1354 from facebook/dev
->=20
-> In general I am happy with the patches. If everything is done what
-> I have asked for then I will get them. However, there is one problem.
-> Another big btrfs (RAID) patchset is lurking around for months. It is
-> almost ready. Goffredo, I am looking at you... So, I would like to take
-> RAID patchset first. If it is in the tree then I will ask you to rebase
-> zstd patchset on top of RAID patchset and I will take it. Nick, are you
-> OK with that?
+Otherwise you can add Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-That works for me, thanks!
+> ---
+>  grub-core/fs/btrfs.c | 73 ++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 73 insertions(+)
+>
+> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+> index be195448d..933a57d3b 100644
+> --- a/grub-core/fs/btrfs.c
+> +++ b/grub-core/fs/btrfs.c
+> @@ -119,6 +119,8 @@ struct grub_btrfs_chunk_item
+>  #define GRUB_BTRFS_CHUNK_TYPE_RAID1         0x10
+>  #define GRUB_BTRFS_CHUNK_TYPE_DUPLICATED    0x20
+>  #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
+> +#define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
+> +#define GRUB_BTRFS_CHUNK_TYPE_RAID6         0x100
+>    grub_uint8_t dummy2[0xc];
+>    grub_uint16_t nstripes;
+>    grub_uint16_t nsubstripes;
+> @@ -764,6 +766,77 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>  	      stripe_offset = low + chunk_stripe_length
+>  		* high;
+>  	      csize = chunk_stripe_length - low;
+> +	      break;
+> +	    }
+> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID5:
+> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID6:
+> +	    {
+> +	      grub_uint64_t nparities, stripe_nr, high, low;
+> +
+> +	      redundancy = 1;	/* no redundancy for now */
+> +
+> +	      if (grub_le_to_cpu64 (chunk->type) & GRUB_BTRFS_CHUNK_TYPE_RAID5)
+> +		{
+> +		  grub_dprintf ("btrfs", "RAID5\n");
+> +		  nparities = 1;
+> +		}
+> +	      else
+> +		{
+> +		  grub_dprintf ("btrfs", "RAID6\n");
+> +		  nparities = 2;
+> +		}
+> +
+> +	      /*
+> +	       * RAID 6 layout consists of several stripes spread over
+> +	       * the disks, e.g.:
+> +	       *
+> +	       *   Disk_0  Disk_1  Disk_2  Disk_3
+> +	       *     A0      B0      P0      Q0
+> +	       *     Q1      A1      B1      P1
+> +	       *     P2      Q2      A2      B2
+> +	       *
+> +	       * Note: placement of the parities depend on row number.
+> +	       *
+> +	       * Pay attention that the btrfs terminology may differ from
+> +	       * terminology used in other RAID implementations, e.g. LVM,
+> +	       * dm or md. The main difference is that btrfs calls contiguous
+> +	       * block of data on a given disk, e.g. A0, stripe instead of chunk.
+> +	       *
+> +	       * The variables listed below have following meaning:
+> +	       *   - stripe_nr is the stripe number excluding the parities
+> +	       *     (A0 = 0, B0 = 1, A1 = 2, B1 = 3, etc.),
+> +	       *   - high is the row number (0 for A0...Q0, 1 for Q1...P1, etc.),
+> +	       *   - stripen is the disk number in a row (0 for A0, Q1, P2,
+> +	       *     1 for B0, A1, Q2, etc.),
+> +	       *   - off is the logical address to read,
+> +	       *   - chunk_stripe_length is the size of a stripe (typically 64 KiB),
+> +	       *   - nstripes is the number of disks in a row,
+> +	       *   - low is the offset of the data inside a stripe,
+> +	       *   - stripe_offset is the data offset in an array,
+> +	       *   - csize is the "potential" data to read; it will be reduced
+> +	       *     to size if the latter is smaller,
+> +	       *   - nparities is the number of parities (1 for RAID 5, 2 for
+> +	       *     RAID 6); used only in RAID 5/6 code.
+> +	       */
+> +	      stripe_nr = grub_divmod64 (off, chunk_stripe_length, &low);
+> +
+> +	      /*
+> +	       * stripen is computed without the parities
+> +	       * (0 for A0, A1, A2, 1 for B0, B1, B2, etc.).
+> +	       */
+> +	      high = grub_divmod64 (stripe_nr, nstripes - nparities, &stripen);
+> +
+> +	      /*
+> +	       * The stripes are spread over the disks. Every each row their
+> +	       * positions are shifted by 1 place. So, the real disks number
+> +	       * change. Hence, we have to take current row number modulo
+> +	       * nstripes into account (0 for A0, 1 for A1, 2 for A2, etc.).
 
-> Daniel
+s/current row number modulo nstripes into account/into account current row number modulo nstripes/
 
+Daniel
 
