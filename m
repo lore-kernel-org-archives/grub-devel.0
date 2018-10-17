@@ -1,63 +1,98 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gCq9l-0005XF-0Q
-	for mharc-grub-devel@gnu.org; Wed, 17 Oct 2018 14:02:54 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40635)
+	id 1gCr72-0008Lz-Ej
+	for mharc-grub-devel@gnu.org; Wed, 17 Oct 2018 15:04:08 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:34434)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1gCq9i-0005Sd-BJ
-	for grub-devel@gnu.org; Wed, 17 Oct 2018 14:02:51 -0400
+	(envelope-from <kreijack@libero.it>) id 1gCr70-0008Lr-Jj
+	for grub-devel@gnu.org; Wed, 17 Oct 2018 15:04:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <ignat@cloudflare.com>) id 1gCq9e-0002JS-7f
-	for grub-devel@gnu.org; Wed, 17 Oct 2018 14:02:50 -0400
-Received: from mail-wr1-x442.google.com ([2a00:1450:4864:20::442]:39493)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <ignat@cloudflare.com>)
-	id 1gCq9d-0002EU-UK
-	for grub-devel@gnu.org; Wed, 17 Oct 2018 14:02:46 -0400
-Received: by mail-wr1-x442.google.com with SMTP id 61-v6so30723601wrb.6
-	for <grub-devel@gnu.org>; Wed, 17 Oct 2018 11:02:45 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cloudflare.com; s=google;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=lgHI69pxucDHY+NhScWjN0ZsTifrN2uUw/mHKchfTOE=;
-	b=iXCJibYqTVLxTX190LoPauHd/uJ7Lql9eFiFLh/PsEESVGDgRDWHZdcAJHAS6dx29Z
-	z2pOowCY4n8tg+h+fqhwFWWJuaZzyvfcJgSd2Ll6ZQ2WUDL85jOM9ffNqK72J5oxIcWU
-	8hRxw3dcb33eeee+ab38kYEUTzVQ2RQasDNcA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=lgHI69pxucDHY+NhScWjN0ZsTifrN2uUw/mHKchfTOE=;
-	b=VhxpNukFWShZY9t5UgUlYvtHOaCQpVzAmIayyw8ncJ2v5hh8YwaGkPShqH10bZGig5
-	3y896gJiOVYeG54DU0Cc30sTTNmN0VTowppvXq/UZeGPGEAjM5MN9FZvVIVKwZssg+8G
-	ABBqPbKRthJjv/WCPkxfZPluuhhYYgJAVi0Ov5fMscXkm9AE1dwgKOYsqmZvjQyPIc1S
-	4P8cAHm1w0Y0Uo+GCMlGjnoCLTT7YB+WCbxwamDoxm2lMpYi4qTWr2Tkoe4eo7vK9+zI
-	vZ4wlWPuxaO3QCfznm51TFaoBdgGIwrAPK+whNVOjbXi2wN15BYVdyqPeEdamRjE20ST
-	qc1g==
-X-Gm-Message-State: ABuFfoj6AC6U6CQoYUgAt8vTt/4Qz4jibITGreYyMKJ/4hNdl1yrq1H0
-	JK8swNCpQEGXsDFNf+8PBhCQ33W0DLASEw==
-X-Google-Smtp-Source: ACcGV61XUvd8U+En5zOxdigWu+dYPT1wiSDyX0e9ITqr4GfeLMjWdCL8XZOVM/AzkMTyS11sKAX65A==
-X-Received: by 2002:adf:a481:: with SMTP id
-	g1-v6mr26719398wrb.167.1539799364587; 
-	Wed, 17 Oct 2018 11:02:44 -0700 (PDT)
-Received: from localhost.localdomain ([185.122.0.240])
-	by smtp.gmail.com with ESMTPSA id
-	c21-v6sm3229864wmh.26.2018.10.17.11.02.43
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 17 Oct 2018 11:02:43 -0700 (PDT)
-From: Ignat Korchagin <ignat@cloudflare.com>
+	(envelope-from <kreijack@libero.it>) id 1gCr6x-0000KC-1N
+	for grub-devel@gnu.org; Wed, 17 Oct 2018 15:04:06 -0400
+Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:41416
+	helo=libero.it)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1gCr6w-0000IP-GK
+	for grub-devel@gnu.org; Wed, 17 Oct 2018 15:04:02 -0400
+Received: from venice.bhome ([94.38.16.140]) by smtp-34.iol.local with ESMTPA
+	id Cr6tgigLN8KmnCr6tgJA1K; Wed, 17 Oct 2018 21:03:59 +0200
+x-libjamoibt: 1601
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2014;
+	t=1539803039; bh=ue7kArMobxda52e56O5n7vFrPQTmpk+lbVJrVVtWohg=;
+	h=Reply-To:Subject:To:References:From:Date:In-Reply-To;
+	b=FqUxbwxI3RF9CftlIbUIHGo+azdOKqkvxJIwBgOAft1RebOe49ZN+kGerrkJiZUuf
+	mIVI6nk66ezVD6OOKi7aarb/FBUD3EM2TTtbUlC2B9pUpntIklfBkyiYUA9hjSONb2
+	8RKDPiMFzGLq0AMuZokvjJo/DE2yynulgDcJA3JuHUYdjEtMnBIXSibadGtCqLto0h
+	lOICcy6VzdMlLLC32Gpk+UyImmWadx07fTOmtrKvGKKodT1E+QzI1GpbzptbAExrcK
+	olLYPwH0aO1yIf7Mcees2Nx6kLp0r+sPG0S+sXcZpuhDGOwVlQnumlgdjYbg+QqNR2
+	lBozn1x1guH0w==
+X-CNFS-Analysis: v=2.3 cv=ZbLMyfdA c=1 sm=1 tr=0
+	a=nqgIlLay6LNLiZJCVl9G2Q==:117 a=nqgIlLay6LNLiZJCVl9G2Q==:17
+	a=IkcTkHD0fZMA:10 a=9rGjeafYY3Vsgbec7tAA:9 a=QEXdDO2ut3YA:10
+Reply-To: kreijack@inwind.it
+Subject: Re: [PATCH 7/9] btrfs: Add support for recovery for a RAID 5 btrfs
+	profiles.
 To: grub-devel@gnu.org
-Cc: Ignat Korchagin <ignat@cloudflare.com>
-Subject: [PATCH v2 2/2] loader/i386/linux: report UEFI secure boot status to
-	the Linux kernel
-Date: Wed, 17 Oct 2018 18:01:46 +0000
-Message-Id: <20181017180146.18299-3-ignat@cloudflare.com>
-X-Mailer: git-send-email 2.11.0
-In-Reply-To: <20181017180146.18299-1-ignat@cloudflare.com>
-References: <20181017145905.GE25306@router-fw-old.i.net-space.pl>
-	<20181017180146.18299-1-ignat@cloudflare.com>
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::442
+References: <20181011185103.23146-1-kreijack@libero.it>
+	<20181011185103.23146-8-kreijack@libero.it>
+	<20181017141414.GC25306@router-fw-old.i.net-space.pl>
+From: Goffredo Baroncelli <kreijack@libero.it>
+Openpgp: preference=signencrypt
+Autocrypt: addr=kreijack@libero.it; prefer-encrypt=mutual; keydata=
+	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
+Message-ID: <a2e58157-8727-75dc-7dba-f529cbdb8753@libero.it>
+Date: Wed, 17 Oct 2018 21:03:58 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.2.1
+MIME-Version: 1.0
+In-Reply-To: <20181017141414.GC25306@router-fw-old.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-CMAE-Envelope: MS4wfGVedNVwKCJKLgqGb5gswRG93UaVHKqPCOiiD3rddeXD6EgKQV2LMUuInWcnq1fRdVumk0rgZlbJmrHkUKli2+suBR7L8Wev2izh2out7FSMN2yixjp3
+	7pJqhWjm9kgQRM+SxQHaMCQpOd7XsiREApnCkbu5PBPsQzadgGgZfbsM
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 213.209.14.34
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,138 +104,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Oct 2018 18:02:51 -0000
+X-List-Received-Date: Wed, 17 Oct 2018 19:04:07 -0000
 
-Linux kernel from 4.11 has secure_boot member as part of linux_kernel_params.
-Currently, GRUB does not populate it, so the kernel reports
-"Secure boot could not be determined" on boot. We can populate it in EFI mode,
-so the kernel "knows" the status.
+On 17/10/2018 16.14, Daniel Kiper wrote:
+> On Thu, Oct 11, 2018 at 08:51:01PM +0200, Goffredo Baroncelli wrote:
+>> From: Goffredo Baroncelli <kreijack@inwind.it>
+>>
+>> Add support for recovery for a RAID 5 btrfs profile. In addition
+>> it is added some code as preparatory work for RAID 6 recovery code.
+>>
+>> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+>> ---
+[...]
 
-Signed-off-by: Ignat Korchagin <ignat@cloudflare.com>
----
- grub-core/loader/i386/linux.c | 54 ++++++++++++++++++++++++++++++++++++++++++-
- include/grub/i386/linux.h     | 14 +++++++++--
- 2 files changed, 65 insertions(+), 3 deletions(-)
+>> +
+>> +  for (failed_devices = 0, i = 0; i < nstripes; i++)
+>> +    {
+>> +      struct grub_btrfs_chunk_stripe *stripe;
+>> +      grub_disk_addr_t paddr;
+>> +      grub_device_t dev;
+>> +      grub_err_t err;
+>> +
+>> +      /* after the struct grub_btrfs_chunk_item, there is an array of
+>> +         struct grub_btrfs_chunk_stripe */
+> 
+> /* Struct grub_btrfs_chunk_stripe lives behind struct grub_btrfs_chunk_item. */
 
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index 4eab55a2d..7016974a6 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -396,6 +396,57 @@ grub_linux_boot_mmap_fill (grub_uint64_t addr, grub_uint64_t size,
-   return 0;
- }
- 
-+#ifdef GRUB_MACHINE_EFI
-+
-+/* from https://github.com/rhboot/shim/blob/b953468e91eac48d2e3817f18cd604e20f39c56b/lib/guid.c#L39 */
-+#define GRUB_EFI_SHIM_LOCK_GUID \
-+  { 0x605dab50, 0xe046, 0xe046, { 0xab, 0xb6, 0x3d, 0xd8, 0x10, 0xdd, 0x8b, 0x23 }}
-+
-+/* mostly taken from https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git/tree/drivers/firmware/efi/libstub/secureboot.c?h=linux-4.18.y&id=a7012bdbdf406bbaa4e3de0cc3d8eb0faaacbf93#n37
-+   except for the case, when "SecureBoot" variable is not found, because
-+   grub_efi_get_variable does not report EFI_STATUS to the caller */
-+static grub_uint8_t
-+grub_efi_secureboot_mode (void)
-+{
-+  grub_efi_guid_t efi_var_guid = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-+  grub_size_t efi_var_size = 0;
-+  grub_efi_uint32_t attr = 0;
-+  grub_uint8_t *secure_boot;
-+  grub_uint8_t *setup_mode;
-+  grub_uint8_t *moksb_state;
-+  grub_uint8_t secureboot_mode = LINUX_EFI_SECUREBOOT_MODE_UNKNOWN;
-+
-+  secure_boot = grub_efi_get_variable ("SecureBoot", &efi_var_guid, &efi_var_size);
-+  setup_mode = grub_efi_get_variable ("SetupMode", &efi_var_guid, &efi_var_size);
-+  efi_var_guid = GRUB_EFI_SHIM_LOCK_GUID;
-+  moksb_state = grub_efi_get_variable_with_attributes ("MokSBState", &efi_var_guid, &efi_var_size, &attr);
-+
-+  if (!secure_boot || !setup_mode)
-+    goto fail;
-+
-+  if ((*secure_boot == 0) || (*setup_mode == 1))
-+    secureboot_mode = LINUX_EFI_SECUREBOOT_MODE_DISABLED;
-+  else
-+    secureboot_mode = LINUX_EFI_SECUREBOOT_MODE_ENABLED;
-+
-+  if (moksb_state)
-+    {
-+      if (!(attr & GRUB_EFI_VARIABLE_RUNTIME_ACCESS) && *moksb_state == 1)
-+        secureboot_mode = LINUX_EFI_SECUREBOOT_MODE_DISABLED;
-+    }
-+
-+fail:
-+  if (moksb_state)
-+    grub_free (moksb_state);
-+  if (setup_mode)
-+    grub_free (setup_mode);
-+  if (secure_boot)
-+    grub_free (secure_boot);
-+
-+  return secureboot_mode;
-+}
-+#endif
-+
- static grub_err_t
- grub_linux_boot (void)
- {
-@@ -574,6 +625,7 @@ grub_linux_boot (void)
-     grub_efi_uintn_t efi_desc_size;
-     grub_size_t efi_mmap_target;
-     grub_efi_uint32_t efi_desc_version;
-+    ctx.params->secure_boot = grub_efi_secureboot_mode ();
-     err = grub_efi_finish_boot_services (&efi_mmap_size, efi_mmap_buf, NULL,
- 					 &efi_desc_size, &efi_desc_version);
-     if (err)
-@@ -760,7 +812,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- 
-   linux_params.code32_start = prot_mode_target + lh.code32_start - GRUB_LINUX_BZIMAGE_ADDR;
-   linux_params.kernel_alignment = (1 << align);
--  linux_params.ps_mouse = linux_params.padding10 =  0;
-+  linux_params.ps_mouse = linux_params.padding11 =  0;
- 
-   len = sizeof (linux_params) - sizeof (lh);
-   if (grub_file_read (file, (char *) &linux_params + sizeof (lh), len) != len)
-diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
-index 60c7c3b5e..4d20abb2e 100644
---- a/include/grub/i386/linux.h
-+++ b/include/grub/i386/linux.h
-@@ -87,6 +87,12 @@ enum
-     GRUB_VIDEO_LINUX_TYPE_SIMPLE = 0x70    /* Linear framebuffer without any additional functions.  */
-   };
- 
-+/* Possible values for Linux secure_boot kernel parameter */
-+#define LINUX_EFI_SECUREBOOT_MODE_UNSET    0
-+#define LINUX_EFI_SECUREBOOT_MODE_UNKNOWN  1
-+#define LINUX_EFI_SECUREBOOT_MODE_DISABLED 2
-+#define LINUX_EFI_SECUREBOOT_MODE_ENABLED  3
-+
- /* For the Linux/i386 boot protocol version 2.10.  */
- struct linux_i386_kernel_header
- {
-@@ -270,7 +276,11 @@ struct linux_kernel_params
- 
-   grub_uint8_t mmap_size;		/* 1e8 */
- 
--  grub_uint8_t padding9[0x1f1 - 0x1e9];
-+  grub_uint8_t padding9[0x1ec - 0x1e9];
-+
-+  grub_uint8_t secure_boot;             /* 1ec */
-+
-+  grub_uint8_t padding10[0x1f1 - 0x1ed];
- 
-   grub_uint8_t setup_sects;		/* The size of the setup in sectors */
-   grub_uint16_t root_flags;		/* If the root is mounted readonly */
-@@ -280,7 +290,7 @@ struct linux_kernel_params
-   grub_uint16_t vid_mode;		/* Video mode control */
-   grub_uint16_t root_dev;		/* Default root device number */
- 
--  grub_uint8_t padding10;		/* 1fe */
-+  grub_uint8_t padding11;		/* 1fe */
-   grub_uint8_t ps_mouse;		/* 1ff */
- 
-   grub_uint16_t jump;			/* Jump instruction */
+What about 
+
+/* The struct grub_btrfs_chunk_stripe array lives behind struct grub_btrfs_chunk_item. */
+
+[...]
+
+>> @@ -921,17 +1061,29 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>>  	    grub_dprintf ("btrfs", "reading laddr 0x%" PRIxGRUB_UINT64_T "\n",
+>>  			  addr);
+>>
+>> -	    for (i = 0; i < redundancy; i++)
+>> +	    if (!is_raid56)
+> 
+> Why not "if (is_raid56)"? I asked about that earlier. Please change
+> this if and of course code below. It will be much easier to read. And
+> you do not need curly brackets for for loop after else.
+
+Frankly speaking I don't see any problem having a if (!...). However I update the code as your request, hoping to speedup this patch set
+
+[...]
+
+
 -- 
-2.11.0
-
+gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
+Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
 
