@@ -1,36 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gCnI5-0004ip-T7
-	for mharc-grub-devel@gnu.org; Wed, 17 Oct 2018 10:59:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59955)
+	id 1gCq9a-0005QM-Vt
+	for mharc-grub-devel@gnu.org; Wed, 17 Oct 2018 14:02:43 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40561)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gCnI3-0004hL-Fw
-	for grub-devel@gnu.org; Wed, 17 Oct 2018 10:59:16 -0400
+	(envelope-from <ignat@cloudflare.com>) id 1gCq9Y-0005QA-Ve
+	for grub-devel@gnu.org; Wed, 17 Oct 2018 14:02:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gCnHx-0007bp-Gw
-	for grub-devel@gnu.org; Wed, 17 Oct 2018 10:59:13 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:36048)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gCnHx-0007XU-4M
-	for grub-devel@gnu.org; Wed, 17 Oct 2018 10:59:09 -0400
-Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
-	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
-	id S1875406AbeJQO7F (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 17 Oct 2018 16:59:05 +0200
-Date: Wed, 17 Oct 2018 16:59:05 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+	(envelope-from <ignat@cloudflare.com>) id 1gCq9U-0001yT-VK
+	for grub-devel@gnu.org; Wed, 17 Oct 2018 14:02:40 -0400
+Received: from mail-wr1-x443.google.com ([2a00:1450:4864:20::443]:36067)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <ignat@cloudflare.com>)
+	id 1gCq9U-0001p2-8C
+	for grub-devel@gnu.org; Wed, 17 Oct 2018 14:02:36 -0400
+Received: by mail-wr1-x443.google.com with SMTP id y16so30737276wrw.3
+	for <grub-devel@gnu.org>; Wed, 17 Oct 2018 11:02:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cloudflare.com; s=google;
+	h=from:to:cc:subject:date:message-id:in-reply-to:references;
+	bh=/shi0+Sm1k4HL7zrUgz3zxaArWaJZb4wksvQrNRmJnI=;
+	b=mISFPwhR7MrJSqS5ep89ZE+qhZj6OBYxd1fjqfgU8x2oaKflZMYsjoe8p5OqGx58RI
+	SOEp7rg3twkANGL+tyRwIQhwo7ASf/UDpT8TRMPvH5VzMRxFyTM4+KCR0khNuj7pSk1L
+	qudUW16Mr8+oFRROWR30czCg9ve86GicQhzrs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+	:references;
+	bh=/shi0+Sm1k4HL7zrUgz3zxaArWaJZb4wksvQrNRmJnI=;
+	b=E7P0CNTLOc6TJt/g5KY8dkSw3hRYJ8XbPA52U+6gzK10DiHsZ4BE+h1UyQRGIlmS7Z
+	SCg6hlT1e8du8FmnJ3NCHYZHw2GSY3E5PrDYZY6fltgb+AJFamPrazWsmrONJC63odOh
+	DuKrjhy7iU/PuD8ZwnvaUhPYFxrLcahoFRggJrk3xtePgPWuVsqAndvbNw6nbFzz3zcb
+	zXQfjeupJlebcN8dXJqCLYk4QynQ/o0efdCosZOqb4qu+LNkmuT7ZFQBWki9QfEVyF3S
+	YMjA/mISAWIypM2zYWdt8lWXR0WxSwZya2aNNcVW6eSa64/uBG6Htygia7Mn8dgSKWqI
+	4KLg==
+X-Gm-Message-State: ABuFfogp9MyFdK2VUV7G9YLBEAFT1o8IKPpzvKvOQTr8fXRjFk9uav9A
+	eQKOTir4Qn78CflGs5vKrQq/6ycsy6gqkQ==
+X-Google-Smtp-Source: ACcGV63QCK2cC+EeY1VilMLcxxlT0ebUJxUpPST5D1MS1wIRcfY0iK1A0lx3LHBNo5dmSrCro8YMBg==
+X-Received: by 2002:a5d:484e:: with SMTP id
+	n14-v6mr24307466wrs.234.1539799351177; 
+	Wed, 17 Oct 2018 11:02:31 -0700 (PDT)
+Received: from localhost.localdomain ([185.122.0.240])
+	by smtp.gmail.com with ESMTPSA id
+	c21-v6sm3229864wmh.26.2018.10.17.11.02.30
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Wed, 17 Oct 2018 11:02:30 -0700 (PDT)
+From: Ignat Korchagin <ignat@cloudflare.com>
+To: grub-devel@gnu.org
 Cc: Ignat Korchagin <ignat@cloudflare.com>
-Subject: Re: [PATCH] loader/i386/linux: report UEFI secure boot status to the
-	Linux kernel
-Message-ID: <20181017145905.GE25306@router-fw-old.i.net-space.pl>
-References: <20181009160403.19124-1-ignat@cloudflare.com>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20181009160403.19124-1-ignat@cloudflare.com>
-User-Agent: Mutt/1.3.28i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+Subject: [PATCH v2 0/2] report UEFI secure boot status to the Linux kernel
+Date: Wed, 17 Oct 2018 18:01:44 +0000
+Message-Id: <20181017180146.18299-1-ignat@cloudflare.com>
+X-Mailer: git-send-email 2.11.0
+In-Reply-To: <20181017145905.GE25306@router-fw-old.i.net-space.pl>
+References: <20181017145905.GE25306@router-fw-old.i.net-space.pl>
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::443
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -42,103 +67,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Oct 2018 14:59:16 -0000
+X-List-Received-Date: Wed, 17 Oct 2018 18:02:41 -0000
 
-On Tue, Oct 09, 2018 at 04:04:03PM +0000, Ignat Korchagin wrote:
-> Linux kernel from 4.11 has secure_boot member as part of linux_kernel_params.
-> Currently, GRUB does not populate it, so the kernel reports
-> "Secure boot could not be determined" on boot. We can populate it in EFI mode,
-> so the kernel "knows" the status.
->
-> Signed-off-by: Ignat Korchagin <ignat@cloudflare.com>
-> ---
->  grub-core/loader/i386/linux.c | 34 +++++++++++++++++++++++++++++++++-
->  include/grub/i386/linux.h     | 12 ++++++++++--
->  2 files changed, 43 insertions(+), 3 deletions(-)
->
-> diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-> index 4eab55a2d..7fc188603 100644
-> --- a/grub-core/loader/i386/linux.c
-> +++ b/grub-core/loader/i386/linux.c
-> @@ -396,6 +396,37 @@ grub_linux_boot_mmap_fill (grub_uint64_t addr, grub_uint64_t size,
->    return 0;
->  }
->
-> +#ifdef GRUB_MACHINE_EFI
-> +static grub_uint8_t
-> +grub_efi_secureboot_mode (void)
-> +{
-> +  grub_efi_guid_t efi_var_guid = GRUB_EFI_GLOBAL_VARIABLE_GUID;
-> +  grub_size_t efi_var_size = 0;
-> +  grub_uint8_t *secure_boot;
-> +  grub_uint8_t *setup_mode;
-> +  grub_uint8_t secureboot_mode = LINUX_EFI_SECUREBOOT_MODE_UNSET;
-> +
-> +  secure_boot = grub_efi_get_variable ("SecureBoot", &efi_var_guid, &efi_var_size);
-> +  setup_mode = grub_efi_get_variable ("SetupMode", &efi_var_guid, &efi_var_size);
-> +
-> +  if (!secure_boot || !setup_mode)
-> +    goto fail;
-> +
-> +  if ((*secure_boot == 0) || (*setup_mode == 1))
-> +    secureboot_mode = LINUX_EFI_SECUREBOOT_MODE_DISABLED;
-> +  else
-> +    secureboot_mode = LINUX_EFI_SECUREBOOT_MODE_ENABLED;
-> +
-> +fail:
-> +  if (setup_mode)
-> +    grub_free (setup_mode);
-> +  if (secure_boot)
-> +    grub_free (secure_boot);
-> +
-> +  return secureboot_mode;
+Reworked the logic to more closely resemble the one in the Linux efistub
+implementation:
+  * added checking for "MokSBState" variable
+  * added a function to efi core to read EFI variables with their attributes,
+    because "MokSBState" handling requires taking attributes into account
 
-May I ask you to duplicate the logic from
-linux/drivers/firmware/efi/libstub/secureboot.c:efi_get_secureboot()?
-Additionally, please add the comment that it is taken from there.
-And it is also worth mentioning the Linux kernel version or commit id.
+Ignat Korchagin (2):
+  efi: add function to read EFI variables with attributes
+  loader/i386/linux: report UEFI secure boot status to the Linux kernel
 
-> +}
-> +#endif
-> +
->  static grub_err_t
->  grub_linux_boot (void)
->  {
-> @@ -574,6 +605,7 @@ grub_linux_boot (void)
->      grub_efi_uintn_t efi_desc_size;
->      grub_size_t efi_mmap_target;
->      grub_efi_uint32_t efi_desc_version;
-> +    ctx.params->secure_boot = grub_efi_secureboot_mode ();
->      err = grub_efi_finish_boot_services (&efi_mmap_size, efi_mmap_buf, NULL,
->  					 &efi_desc_size, &efi_desc_version);
->      if (err)
-> @@ -760,7 +792,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
->
->    linux_params.code32_start = prot_mode_target + lh.code32_start - GRUB_LINUX_BZIMAGE_ADDR;
->    linux_params.kernel_alignment = (1 << align);
-> -  linux_params.ps_mouse = linux_params.padding10 =  0;
-> +  linux_params.ps_mouse = linux_params.padding11 =  0;
->
->    len = sizeof (linux_params) - sizeof (lh);
->    if (grub_file_read (file, (char *) &linux_params + sizeof (lh), len) != len)
-> diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
-> index 60c7c3b5e..4493a3fdb 100644
-> --- a/include/grub/i386/linux.h
-> +++ b/include/grub/i386/linux.h
-> @@ -270,7 +270,15 @@ struct linux_kernel_params
->
->    grub_uint8_t mmap_size;		/* 1e8 */
->
-> -  grub_uint8_t padding9[0x1f1 - 0x1e9];
-> +  grub_uint8_t padding9[0x1ec - 0x1e9];
-> +
-> +  grub_uint8_t secure_boot;             /* 1ec */
-> +#define LINUX_EFI_SECUREBOOT_MODE_UNSET    0
-> +#define LINUX_EFI_SECUREBOOT_MODE_UNKNOWN  1
-> +#define LINUX_EFI_SECUREBOOT_MODE_DISABLED 2
-> +#define LINUX_EFI_SECUREBOOT_MODE_ENABLED  3
+ grub-core/kern/efi/efi.c      | 13 +++++++++--
+ grub-core/loader/i386/linux.c | 54 ++++++++++++++++++++++++++++++++++++++++++-
+ include/grub/efi/efi.h        |  4 ++++
+ include/grub/i386/linux.h     | 14 +++++++++--
+ 4 files changed, 80 insertions(+), 5 deletions(-)
 
-Please mov this to constants section above.
+-- 
+2.11.0
 
-Daniel
 
