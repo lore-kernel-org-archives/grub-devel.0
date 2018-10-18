@@ -1,48 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gDCWv-0003gG-I5
+	id 1gDCWv-0003gb-Oi
 	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54014)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54064)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1gDCWo-0003c9-Se
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:13 -0400
+	(envelope-from <kreijack@libero.it>) id 1gDCWr-0003cX-8K
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1gDCWk-00013J-Dm
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:10 -0400
-Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:36423
+	(envelope-from <kreijack@libero.it>) id 1gDCWl-00015M-1D
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:13 -0400
+Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:58557
 	helo=libero.it)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1gDCWk-0000Tq-0R
+	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1gDCWk-0000Xt-LN
 	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:06 -0400
 Received: from venice.bhome ([94.38.16.140]) by smtp-34.iol.local with ESMTPA
-	id DCWVgs2H18KmnDCWWgOdUm; Thu, 18 Oct 2018 19:55:52 +0200
+	id DCWVgs2H18KmnDCWXgOdVG; Thu, 18 Oct 2018 19:55:53 +0200
 x-libjamoibt: 1601
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2014;
-	t=1539885352; bh=rBCv2aOPJtIw+dlR3woR1f4IXLbCloRw2O+TGV2oeWQ=;
+	t=1539885353; bh=JgAMnYNIHiju5Rd63/hYsQIu/hu1AUy86GiQKVcTUZM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=pQpsuX9YOcr39A2TUBS8LGc7hFNdwAeHjP06j2GbpPGLVBOYRp2XAzi7hYxhZrCsr
-	84TQ7QNKOMUZjJc2ihzPEx9KyiOBgaFHUDtFWbjlZYklkbT9GZ57Ga78yExFjxUILt
-	fmLml5MGwLF3XTJzidfya8iWZ3wGLlF06CIagpP3FIi6cpcZpNQnEqsvMp7NB4WrpQ
-	YOEri8ZUjHas2HgIpg2Mbog+GcPmvOU/s8T4YSZiPtingipd93UVHKOGYCpkxoPxuU
-	Dfyk9xXWBa8528nSuEgJKD+rwES+8yE6ZaxeThOj/zePVk0mwcRwuVVLHWIwUiEjiW
-	sd0vBtqDxxLbA==
+	b=sA4VQyPrD/6EN/ECp3t+m2gj/Rtq2rEk1kdXAttSJ6zaraZO6BqaOVuVvyLcu6kep
+	HOxe4ex+a8oP+OVslukZtCK/+7X2G0wpHwWorZ39dpCZYasBVYEbrikxyTtoYI3j87
+	oqiB/xKL2HK4w0cNQruuYdYzVY7aQTCM5UmKHZLCP616KxqvC21M2nYt6fgsLH5ghe
+	vSEMfO0X1f1Qo9XRp7xuGsMT7X9p1wTKr1nntmY633SzD3kJRvN0GB7k9UZCAS6ZAa
+	2C8zNkEvtT6zaqg5h9WKlhpD/TfHxtcX4Q2vWQBpZPVcxLqbU21wYVQUXGlr5qqpXu
+	/yRsnbAb1mi7g==
 X-CNFS-Analysis: v=2.3 cv=ZbLMyfdA c=1 sm=1 tr=0
 	a=nqgIlLay6LNLiZJCVl9G2Q==:117 a=nqgIlLay6LNLiZJCVl9G2Q==:17
-	a=yPCof4ZbAAAA:8 a=GjNF4_zslFSpHsoFBLgA:9
+	a=yPCof4ZbAAAA:8
+	a=tbGcK1RVRLHxssNcnxoA:9 a=ROPnYPVHyosrfo3k:21 a=LACR2KO_iN7HUbMU:21
 From: Goffredo Baroncelli <kreijack@libero.it>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, linux-btrfs@vger.kernel.org,
 	Goffredo Baroncelli <kreijack@inwind.it>
-Subject: [PATCH 2/9] btrfs: Add helper to check the btrfs header.
-Date: Thu, 18 Oct 2018 19:55:34 +0200
-Message-Id: <20181018175541.9532-3-kreijack@libero.it>
+Subject: [PATCH 5/9] btrfs: Move logging code in grub_btrfs_read_logical()
+Date: Thu, 18 Oct 2018 19:55:37 +0200
+Message-Id: <20181018175541.9532-6-kreijack@libero.it>
 X-Mailer: git-send-email 2.19.1
 In-Reply-To: <20181018175541.9532-1-kreijack@libero.it>
 References: <20181018175541.9532-1-kreijack@libero.it>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4wfNL1fYobHY7OOyWh4B9XlEOJUJi9iSvu/GgQov9RUz9u22NgLKD6V8GsDuzix3QOuQqUIJ6Qj0tPO56+X4WymHJ1yrwcTLXAOfrplRXQ+T/kPu//lsu2
-	rtP6E+e0dUfaoFXX4o1UXXKhELGQtsw/877aCpYLZMiEMxXcpSZvILzgS0t8ik4zXKFoJ14bD39O0aJGtqqgvuakzkCDSANWs+Khn3myc3nHzM5yZtPZ3O5G
-	28rlFCAY/IA6UUUrFpbnMS8s/2B6Jhn8fkED/xg18vc=
+X-CMAE-Envelope: MS4wfKA6V6PKlekOD9Xx3BgJQdYoZIsHhxncncqu7jLtqWvEsiVogfu1H92MLiQbTtt9HjZJhtYm4tUgQYEchll6c5BLL+9qYzxNirSzF0KT1ErLgBOh9x38
+	5Ir5fpb0ZxA5F8q7FDDzf4Pq4/dPxFTuclskxMOZRmj0fVmHs+cFjjoyObV9uIBEIiFzAjW9WxPtrauquePY6FgUsrZdyxDAu6a4d20GtH4kuLTDZHo/uwnC
+	sMBtTZuGEWCZ3UsF24TlbU+01MLtO3hAjSkBaHOoXqQ=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 213.209.14.34
 X-BeenThere: grub-devel@gnu.org
@@ -56,76 +57,68 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Oct 2018 17:56:13 -0000
+X-List-Received-Date: Thu, 18 Oct 2018 17:56:15 -0000
 
 From: Goffredo Baroncelli <kreijack@inwind.it>
 
-This helper is used in a few places to help the debugging. As
-conservative approach the error is only logged.
-This does not impact the error handling.
+A portion of the logging code is moved outside of internal for(;;). The part
+that is left inside is the one which depends on the internal for(;;) index.
+
+This is a preparatory patch. The next one will refactor the code inside
+the for(;;) into an another function.
 
 Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/fs/btrfs.c | 24 +++++++++++++++++++++++-
- 1 file changed, 23 insertions(+), 1 deletion(-)
+ grub-core/fs/btrfs.c | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
 diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index 9122169aa..0cbf3551a 100644
+index 81f3bc120..dde0edd03 100644
 --- a/grub-core/fs/btrfs.c
 +++ b/grub-core/fs/btrfs.c
-@@ -77,7 +77,8 @@ struct btrfs_header
- {
-   grub_btrfs_checksum_t checksum;
-   grub_btrfs_uuid_t uuid;
--  grub_uint8_t dummy[0x30];
-+  grub_uint64_t bytenr;
-+  grub_uint8_t dummy[0x28];
-   grub_uint32_t nitems;
-   grub_uint8_t level;
- } GRUB_PACKED;
-@@ -286,6 +287,25 @@ free_iterator (struct grub_btrfs_leaf_descriptor *desc)
-   grub_free (desc->data);
- }
+@@ -870,6 +870,18 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
  
-+static grub_err_t
-+check_btrfs_header (struct grub_btrfs_data *data, struct btrfs_header *header,
-+                    grub_disk_addr_t addr)
-+{
-+  if (grub_le_to_cpu64 (header->bytenr) != addr)
-+    {
-+      grub_dprintf ("btrfs", "btrfs_header.bytenr is not equal node addr\n");
-+      return grub_error (GRUB_ERR_BAD_FS,
-+			 "header bytenr is not equal node addr");
-+    }
-+  if (grub_memcmp (data->sblock.uuid, header->uuid, sizeof(grub_btrfs_uuid_t)))
-+    {
-+      grub_dprintf ("btrfs", "btrfs_header.uuid doesn't match sblock uuid\n");
-+      return grub_error (GRUB_ERR_BAD_FS,
-+			 "header uuid doesn't match sblock uuid");
-+    }
-+  return GRUB_ERR_NONE;
-+}
+ 	for (j = 0; j < 2; j++)
+ 	  {
++	    grub_dprintf ("btrfs", "chunk 0x%" PRIxGRUB_UINT64_T
++			  "+0x%" PRIxGRUB_UINT64_T
++			  " (%d stripes (%d substripes) of %"
++			  PRIxGRUB_UINT64_T ")\n",
++			  grub_le_to_cpu64 (key->offset),
++			  grub_le_to_cpu64 (chunk->size),
++			  grub_le_to_cpu16 (chunk->nstripes),
++			  grub_le_to_cpu16 (chunk->nsubstripes),
++			  grub_le_to_cpu64 (chunk->stripe_length));
++	    grub_dprintf ("btrfs", "reading laddr 0x%" PRIxGRUB_UINT64_T "\n",
++			  addr);
 +
- static grub_err_t
- save_ref (struct grub_btrfs_leaf_descriptor *desc,
- 	  grub_disk_addr_t addr, unsigned i, unsigned m, int l)
-@@ -341,6 +361,7 @@ next (struct grub_btrfs_data *data,
+ 	    for (i = 0; i < redundancy; i++)
+ 	      {
+ 		struct grub_btrfs_chunk_stripe *stripe;
+@@ -882,20 +894,11 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
  
-       err = grub_btrfs_read_logical (data, grub_le_to_cpu64 (node.addr),
- 				     &head, sizeof (head), 0);
-+      check_btrfs_header (data, &head, grub_le_to_cpu64 (node.addr));
-       if (err)
- 	return -err;
+ 		paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
  
-@@ -402,6 +423,7 @@ lower_bound (struct grub_btrfs_data *data,
-       /* FIXME: preread few nodes into buffer. */
-       err = grub_btrfs_read_logical (data, addr, &head, sizeof (head),
- 				     recursion_depth + 1);
-+      check_btrfs_header (data, &head, addr);
-       if (err)
- 	return err;
-       addr += sizeof (head);
+-		grub_dprintf ("btrfs", "chunk 0x%" PRIxGRUB_UINT64_T
+-			      "+0x%" PRIxGRUB_UINT64_T
+-			      " (%d stripes (%d substripes) of %"
+-			      PRIxGRUB_UINT64_T ") stripe %" PRIxGRUB_UINT64_T
++		grub_dprintf ("btrfs", "stripe %" PRIxGRUB_UINT64_T
+ 			      " maps to 0x%" PRIxGRUB_UINT64_T "\n",
+-			      grub_le_to_cpu64 (key->offset),
+-			      grub_le_to_cpu64 (chunk->size),
+-			      grub_le_to_cpu16 (chunk->nstripes),
+-			      grub_le_to_cpu16 (chunk->nsubstripes),
+-			      grub_le_to_cpu64 (chunk->stripe_length),
+ 			      stripen, stripe->offset);
+ 		grub_dprintf ("btrfs", "reading paddr 0x%" PRIxGRUB_UINT64_T
+-			      " for laddr 0x%" PRIxGRUB_UINT64_T "\n", paddr,
+-			      addr);
++			      "\n", paddr);
+ 
+ 		dev = find_device (data, stripe->device_id);
+ 		if (!dev)
 -- 
 2.19.1
 
