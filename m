@@ -1,69 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gD8cU-0007df-L9
-	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 09:45:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51068)
+	id 1gD8uR-0004GO-Qu
+	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 10:04:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56286)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gD8cT-0007cq-9w
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 09:45:45 -0400
+	(envelope-from <jgross@suse.com>) id 1gD8uL-0004G5-Pc
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:04:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gD8cQ-0005Jv-3N
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 09:45:45 -0400
-Received: from aserp2120.oracle.com ([141.146.126.78]:56062)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1gD8cP-0004yv-Qd
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 09:45:42 -0400
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
-	by aserp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w9IDcZGX066468; Thu, 18 Oct 2018 13:45:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=8m7U4K9G2KtsU/jBQEKN+zWCILMaMtsscOiKY3hAQBU=;
-	b=Irah4zTdZwDHxqiVmJsQxzycwgXubjaeJz0as3dVP+G+uZjM3lSyJZ1RTxBSLOou4RoE
-	gfL+KmdVR20TqV1AoQ76Mqv47LAjY31IbDV5TStjX9CiDPy6JvX9dHIKaf6McwTpdjBF
-	wv9xxJYzIavJ7c7YLk8ZKmI9s4KL/5lWmHQX2JYpUsAeOGwohna/o5J/1HjEJ0LMf2lf
-	39dDqYoVDd5cQ/iteXWmGUTbthY4EoxqlG81XyGujj0e20SnhGKgTkOz2qVLbc1UzPCd
-	XZOka1xO/x3B3ZzYstqS/nkVtMOuFl8aB2z1wAKd3bzFR2vdiJKmtbUezN8vgBhGxCBM
-	0g== 
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by aserp2120.oracle.com with ESMTP id 2n38nqej2d-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 18 Oct 2018 13:45:33 +0000
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w9IDjWen014468
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Thu, 18 Oct 2018 13:45:32 GMT
-Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w9IDjU4d009255;
-	Thu, 18 Oct 2018 13:45:30 GMT
-Received: from olila.i.net-space.pl (/10.175.199.59)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 18 Oct 2018 06:45:29 -0700
-Date: Thu, 18 Oct 2018 15:45:16 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Juergen Gross <jgross@suse.com>
-Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
-	hans@knorrie.org
+	(envelope-from <jgross@suse.com>) id 1gD8uG-0007Dv-Qu
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:04:13 -0400
+Received: from mx2.suse.de ([195.135.220.15]:49694 helo=mx1.suse.de)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gD8uG-0007AR-JY
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:04:08 -0400
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id D7C3BAFD9;
+	Thu, 18 Oct 2018 14:04:05 +0000 (UTC)
 Subject: Re: [PATCH v2 01/18] xen: add some xen headers
-Message-ID: <20181018134516.GA4549@olila.i.net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <daniel.kiper@oracle.com>
+Cc: hans@knorrie.org, phcoder@gmail.com, xen-devel@lists.xen.org
 References: <20181009110317.6022-1-jgross@suse.com>
 	<20181009110317.6022-2-jgross@suse.com>
+	<20181018134516.GA4549@olila.i.net-space.pl>
+From: Juergen Gross <jgross@suse.com>
+Openpgp: preference=signencrypt
+Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
+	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
+Message-ID: <5857515d-5e5b-85a4-e3d2-da616ea6fb66@suse.com>
+Date: Thu, 18 Oct 2018 16:04:04 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.2.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20181009110317.6022-2-jgross@suse.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9049
-	signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=856
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1807170000 definitions=main-1810180121
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 141.146.126.78
+In-Reply-To: <20181018134516.GA4549@olila.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: de-DE
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -75,17 +79,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Oct 2018 13:45:46 -0000
+X-List-Received-Date: Thu, 18 Oct 2018 14:04:18 -0000
 
-On Tue, Oct 09, 2018 at 01:03:00PM +0200, Juergen Gross wrote:
-> In order to support grub2 in Xen PVH environment some additional Xen
-> headers are needed as grub2 will be started in PVH mode requiring to
-> use several HVM hypercalls and structures.
->
-> Add the needed headers from Xen 4.10 being the first Xen version with
-> full (not only experimental) PVH guest support.
+On 18/10/2018 15:45, Daniel Kiper wrote:
+> On Tue, Oct 09, 2018 at 01:03:00PM +0200, Juergen Gross wrote:
+>> In order to support grub2 in Xen PVH environment some additional Xen
+>> headers are needed as grub2 will be started in PVH mode requiring to
+>> use several HVM hypercalls and structures.
+>>
+>> Add the needed headers from Xen 4.10 being the first Xen version with
+>> full (not only experimental) PVH guest support.
+> 
+> Should not we use the latest one? 4.11?
 
-Should not we use the latest one? 4.11?
+Hmm, that shouldn't really matter here. All used interfaces are
+stable, so in case we don't need any later add-ons (which we don't)
+using the 4.10 ones must be fine.
 
-Daniel
+
+Juergen
 
