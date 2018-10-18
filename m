@@ -1,66 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gD9nw-0006zv-Uz
-	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 11:01:41 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47227)
+	id 1gDA59-0004GN-4K
+	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 11:19:27 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54835)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gD9ns-0006xr-VX
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:01:38 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1gDA56-0004Ew-C7
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:19:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gD9nl-00023S-QW
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:01:36 -0400
-Received: from userp2120.oracle.com ([156.151.31.85]:54594)
+	(envelope-from <daniel.kiper@oracle.com>) id 1gDA52-0004Dv-CY
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:19:24 -0400
+Received: from userp2130.oracle.com ([156.151.31.86]:36704)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1gD9nj-0001gg-Ul
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:01:28 -0400
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
-	by userp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w9IExTit089106; Thu, 18 Oct 2018 15:01:08 GMT
+	id 1gDA51-0004Cp-Bw
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:19:20 -0400
+Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
+	by userp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w9IFEOpS152786; Thu, 18 Oct 2018 15:19:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
 	h=date : from : to : cc
 	: subject : message-id : references : mime-version : content-type :
 	in-reply-to; s=corp-2018-07-02;
-	bh=Wl3Mtacil3TtZLsnPXNOOJpNFtsEYKSqfj2zI5OHr2I=;
-	b=rhT83kG+TuMdmuixpQB/Gb1eASgKDXGKa/Y7eLVJIhTJlQlOmQfw6ZeI0x402RXwP3mN
-	H+02wtzSDmKQ6buvBn8BfizmnnMUl2cYtoEjDMjTUW76Pd5HL3PlMY3vVeB7+9/NEBqD
-	nk+snpLlKW3IuHV1xdgZc6NY5wzqTHMpjVqadXDoI+KZ1K1LS5n38dO0KGeT/QBqn6vj
-	fns31G6TSOVIKBIbQdfwIi/zwzw27ZhYAqN/UcnpST4lAu3DOmSl+Oc+5DpD1O9xLSpK
-	70+ww3ffcjGVXwhYplHg1rA8LgX+BP3D11ZGtRWA6hY95yA48Cgk+zxVO8KFDrphTcgZ
-	3A== 
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by userp2120.oracle.com with ESMTP id 2n39brpxyu-1
+	bh=zGSzqR8enTQgnBf1Dx0j8eZs5wRS66SclJLDXYHjw0g=;
+	b=aX0KTpDh6roVANUXAqW/wgwftOLmZIBz9/lvbTlJ4MB6R1S5HRKBCbY4Jm0RFIBoPtS9
+	TuPMC1TF0fFInxzH9ssHEEwKZWlzjXDkQ6G63ASLSnYatGdLpPRkY3RMrUQZtJSEjjga
+	W9WyTfMVuVZ0yEZhWFC07dm4QZXCuYPhfsx8xKc1Tpxy3iV7r4ZXkRxAyvCjCiSox+8z
+	tr3vo9vCObhpep41YsrtSigaSgiMafUJjGHT96aZR4AV6eN0B7RnrrJrlqTp29JIwheb
+	gNBpSV0mpZIBYs88Zd0F23DiT+B1dTb9nBjr9g/bAcoC31GbqC6TASI643pbYuXsQc9R
+	zQ== 
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by userp2130.oracle.com with ESMTP id 2n384ufdcr-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 18 Oct 2018 15:01:08 +0000
+	Thu, 18 Oct 2018 15:19:16 +0000
 Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w9IF1888012836
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w9IFJFA6024415
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Thu, 18 Oct 2018 15:01:08 GMT
-Received: from abhmp0004.oracle.com (abhmp0004.oracle.com [141.146.116.10])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w9IF17Wq029199;
-	Thu, 18 Oct 2018 15:01:07 GMT
+	verify=OK); Thu, 18 Oct 2018 15:19:15 GMT
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w9IFJFAr007703;
+	Thu, 18 Oct 2018 15:19:15 GMT
 Received: from olila.i.net-space.pl (/10.175.199.59)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 18 Oct 2018 08:01:06 -0700
-Date: Thu, 18 Oct 2018 17:01:02 +0200
+	with ESMTP ; Thu, 18 Oct 2018 08:19:14 -0700
+Date: Thu, 18 Oct 2018 17:19:10 +0200
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: Juergen Gross <jgross@suse.com>
 Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
 	hans@knorrie.org
-Subject: Re: [PATCH v2 02/18] loader/linux: support passing rsdp address via
-	boot params
-Message-ID: <20181018150102.GD5225@olila.i.net-space.pl>
+Subject: Re: [PATCH v2 05/18] xen: add some dummy headers for PVH mode
+Message-ID: <20181018151910.GE5225@olila.i.net-space.pl>
 References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-3-jgross@suse.com>
-	<20181018141323.GB4549@olila.i.net-space.pl>
-	<7e26afb1-8319-9224-aba7-f4e047444818@suse.com>
-	<20181018143033.GF4549@olila.i.net-space.pl>
-	<49a5d095-4425-f0a8-1a79-cc1284824908@suse.com>
-	<20181018144825.GB5225@olila.i.net-space.pl>
-	<8e1acf51-e5de-c068-d446-d6011a60fbe9@suse.com>
+	<20181009110317.6022-6-jgross@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <8e1acf51-e5de-c068-d446-d6011a60fbe9@suse.com>
+In-Reply-To: <20181009110317.6022-6-jgross@suse.com>
 User-Agent: Mutt/1.5.21 (2010-09-15)
 X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9049
 	signatures=668683
@@ -68,9 +61,9 @@ X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
 	malwarescore=0
 	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
 	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1807170000 definitions=main-1810180130
+	engine=8.0.1-1807170000 definitions=main-1810180131
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.85
+X-Received-From: 156.151.31.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -82,58 +75,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Oct 2018 15:01:38 -0000
+X-List-Received-Date: Thu, 18 Oct 2018 15:19:25 -0000
 
-On Thu, Oct 18, 2018 at 04:53:01PM +0200, Juergen Gross wrote:
-> On 18/10/2018 16:48, Daniel Kiper wrote:
-> > On Thu, Oct 18, 2018 at 04:36:28PM +0200, Juergen Gross wrote:
-> >> On 18/10/2018 16:30, Daniel Kiper wrote:
-> >>> On Thu, Oct 18, 2018 at 04:18:26PM +0200, Juergen Gross wrote:
-> >>>> On 18/10/2018 16:13, Daniel Kiper wrote:
-> >>>>> On Tue, Oct 09, 2018 at 01:03:01PM +0200, Juergen Gross wrote:
-> >>>>>> Xen PVH guests will have the RSDP at an arbitrary address. Support that
-> >>>>>> by passing the RSDP address via the boot parameters to Linux.
-> >>>>>>
-> >>>>>> The new protocol version 2.14 requires to set version to 0x8000 ored
-> >>>>>> with the actually use protocol version (the minimum of the kernel
-> >>>>>> supplied protocol version and the grub2 supported protocol version)
-> >>>>>> if 2.14 or higher are in effect.
-> >>>>>>
-> >>>>>> Signed-off-by: Juergen Gross <jgross@suse.com>
-> >>>>>> ---
-> >>>>>> V2: add oring 0x8000 to version field
-> >>>>>> ---
-> >>>>>>  grub-core/loader/i386/linux.c | 9 +++++++++
-> >>>>>>  include/grub/i386/linux.h     | 5 ++++-
-> >>>>>>  2 files changed, 13 insertions(+), 1 deletion(-)
-> >>>>>>
-> >>>>>> diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-> >>>>>> index 4eab55a2d..f96309476 100644
-> >>>>>> --- a/grub-core/loader/i386/linux.c
-> >>>>>> +++ b/grub-core/loader/i386/linux.c
-> >>>>>> @@ -35,6 +35,7 @@
-> >>>>>>  #include <grub/i18n.h>
-> >>>>>>  #include <grub/lib/cmdline.h>
-> >>>>>>  #include <grub/linux.h>
-> >>>>>> +#include <grub/machine/kernel.h>
-> >>>>>
-> >>>>> Probably this change belongs to another patch.
-> >>>>
-> >>>> I don't think so.
-> >>>
-> >>> You do not add anything to this header here and out of the blue you
-> >>> include it in this file. So, why it is needed here?
-> >>
-> >> Ah, now I see your problem.
-> >>
-> >> machine/kernel.h will be the header which eventually defines
-> >> GRUB_KERNEL_USE_RSDP_ADDR.
-> >
-> > So, please move this to the proper patch.
+On Tue, Oct 09, 2018 at 01:03:04PM +0200, Juergen Gross wrote:
+> Xen PVH mode needs some headers including the common i386 headers.
+> Add those to the tree.
 >
-> Okay, if you like that better.
+> Signed-off-by: Juergen Gross <jgross@suse.com>
+> ---
+>  include/grub/i386/xenpvh/boot.h    | 1 +
+>  include/grub/i386/xenpvh/console.h | 1 +
+>  include/grub/i386/xenpvh/int.h     | 1 +
+>  include/grub/i386/xenpvh/memory.h  | 1 +
+>  include/grub/i386/xenpvh/time.h    | 1 +
+>  5 files changed, 5 insertions(+)
+>  create mode 100644 include/grub/i386/xenpvh/boot.h
+>  create mode 100644 include/grub/i386/xenpvh/console.h
+>  create mode 100644 include/grub/i386/xenpvh/int.h
+>  create mode 100644 include/grub/i386/xenpvh/memory.h
+>  create mode 100644 include/grub/i386/xenpvh/time.h
+>
+> diff --git a/include/grub/i386/xenpvh/boot.h b/include/grub/i386/xenpvh/boot.h
+> new file mode 100644
+> index 000000000..6cd23aa83
+> --- /dev/null
+> +++ b/include/grub/i386/xenpvh/boot.h
+> @@ -0,0 +1 @@
+> +#include <grub/i386/pc/boot.h>
+> diff --git a/include/grub/i386/xenpvh/console.h b/include/grub/i386/xenpvh/console.h
+> new file mode 100644
+> index 000000000..305a46d8e
+> --- /dev/null
+> +++ b/include/grub/i386/xenpvh/console.h
+> @@ -0,0 +1 @@
+> +#include <grub/i386/pc/console.h>
+> diff --git a/include/grub/i386/xenpvh/int.h b/include/grub/i386/xenpvh/int.h
+> new file mode 100644
+> index 000000000..6f9d14a81
+> --- /dev/null
+> +++ b/include/grub/i386/xenpvh/int.h
+> @@ -0,0 +1 @@
+> +#include <grub/i386/pc/int.h>
+> diff --git a/include/grub/i386/xenpvh/memory.h b/include/grub/i386/xenpvh/memory.h
+> new file mode 100644
+> index 000000000..8dd6f7c8c
+> --- /dev/null
+> +++ b/include/grub/i386/xenpvh/memory.h
+> @@ -0,0 +1 @@
+> +#include <grub/i386/coreboot/memory.h>
+> diff --git a/include/grub/i386/xenpvh/time.h b/include/grub/i386/xenpvh/time.h
+> new file mode 100644
+> index 000000000..2298ee8f4
+> --- /dev/null
+> +++ b/include/grub/i386/xenpvh/time.h
+> @@ -0,0 +1 @@
+> +#include <grub/i386/pc/time.h>
 
-Yes, I will. Thanks!
+I do not understand why we need these files. And commit message just states
+just that we need them. However, it says nothing why... So, why? Who will
+use them?
 
 Daniel
 
