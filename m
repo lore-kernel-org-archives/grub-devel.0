@@ -1,70 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gDCWN-0003OI-E9
-	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 13:55:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53843)
+	id 1gDCWt-0003e1-AB
+	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:15 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54010)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gDCWJ-0003NS-W6
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:55:42 -0400
+	(envelope-from <kreijack@libero.it>) id 1gDCWo-0003c4-Qe
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gDCWF-00085Z-K8
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:55:39 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:49554)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1gDCWF-0007VF-3F
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:55:35 -0400
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
-	by userp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w9IHrjc1098179; Thu, 18 Oct 2018 17:55:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=DE6th3x0qZjNOak5MnXasslRw9uPx5usCN7+cSnNrgM=;
-	b=zTdonkhitP6PGQUoquSMw0Iy2rFZ+ETtfsF2NIeIeiNGY/NYeibCcub5uf/my/AzWjKD
-	dyHyKPWLRxT/7oEV1PvOaC64PMTn5MPnfhWAU07v8WBTv1strXsp/M6ARwmfj24+p+yA
-	OpnLeOK2ldeG90A4gWmLzOBwy0GcJZOY37rEyxPtyF4Blt7aCRckmfLEOEafKVS3485e
-	v6lLoJy6E1BKf9C0d5Z10lSm4CD26ay8i0aQGpquS2/oYaC42NKbGg5on17DG6m8TnIO
-	kh/QPdkjP2t1NlEOe9dV+Fr1aGMRF8KDRpiNPz8UBdluKPclpp6lbehWF86RKS9maBNG
-	bg== 
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp2130.oracle.com with ESMTP id 2n384ug9ar-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 18 Oct 2018 17:55:20 +0000
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w9IHtJj6004655
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Thu, 18 Oct 2018 17:55:19 GMT
-Received: from abhmp0015.oracle.com (abhmp0015.oracle.com [141.146.116.21])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w9IHtH5D010251;
-	Thu, 18 Oct 2018 17:55:17 GMT
-Received: from olila.i.net-space.pl (/10.175.199.59)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 18 Oct 2018 10:55:17 -0700
-Date: Thu, 18 Oct 2018 19:55:13 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Juergen Gross <jgross@suse.com>
-Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
-	hans@knorrie.org
-Subject: Re: [PATCH v2 06/18] xen: rearrange xen/init.c to prepare it for Xen
-	PVH mode
-Message-ID: <20181018175513.GG5225@olila.i.net-space.pl>
-References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-7-jgross@suse.com>
+	(envelope-from <kreijack@libero.it>) id 1gDCWk-00013W-GD
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:10 -0400
+Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:40419
+	helo=libero.it)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1gDCWk-0000Wn-0Z
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:06 -0400
+Received: from venice.bhome ([94.38.16.140]) by smtp-34.iol.local with ESMTPA
+	id DCWVgs2H18KmnDCWXgOdV4; Thu, 18 Oct 2018 19:55:53 +0200
+x-libjamoibt: 1601
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2014;
+	t=1539885353; bh=d6AQBEgz0RNa61javY0WhaXZw6LSZcXpCmyDysS3KyU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=WE5TgxFI7iF+lNU3BkD5Zrk9ECxcTnMRg1HZsUvQA+hNdUF89mYdWwqQQV7j2CsWd
+	Zr7kfn3tKpbZm8FGkq+dJiQzdBSit0/HVjJuHns405pc0qhZoNnyAvkBcWk5qvbd92
+	fbtr5YN99+ATJTjxNVBhpfVrwM749rxHmKMV8AzOnrF8tWawSJas3aqkpVRTtls9vW
+	qck4LAgasgHYGI+g9ZsZLIp33YvJaZ+6tEZ0aDPket7HPXAVdv8lOFDrKeg4uyOWCR
+	keMQyeWz9sLijDNC9y8+Uu/RDxL0OtYZ3DlmhK6t9wlKDV98/S3U1hutzWk1UXiSj/
+	VYRS0vVLbdc8w==
+X-CNFS-Analysis: v=2.3 cv=ZbLMyfdA c=1 sm=1 tr=0
+	a=nqgIlLay6LNLiZJCVl9G2Q==:117 a=nqgIlLay6LNLiZJCVl9G2Q==:17
+	a=yPCof4ZbAAAA:8 a=wqVqdCQbwCNbCc34xW0A:9
+From: Goffredo Baroncelli <kreijack@libero.it>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <dkiper@net-space.pl>, linux-btrfs@vger.kernel.org,
+	Goffredo Baroncelli <kreijack@inwind.it>
+Subject: [PATCH 4/9] btrfs: Avoid a rescan for a device which was already not
+	found.
+Date: Thu, 18 Oct 2018 19:55:36 +0200
+Message-Id: <20181018175541.9532-5-kreijack@libero.it>
+X-Mailer: git-send-email 2.19.1
+In-Reply-To: <20181018175541.9532-1-kreijack@libero.it>
+References: <20181018175541.9532-1-kreijack@libero.it>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20181009110317.6022-7-jgross@suse.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9050
-	signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=775
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1807170000 definitions=main-1810180149
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.86
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4wfKA6V6PKlekOD9Xx3BgJQdYoZIsHhxncncqu7jLtqWvEsiVogfu1H92MLiQbTtt9HjZJhtYm4tUgQYEchll6c5BLL+9qYzxNirSzF0KT1ErLgBOh9x38
+	5Ir5fpb0ZxA5F8q7FDDzf4Pq4/dPxFTuclskxMOZRmj0fVmHs+cFjjoyObV9uIBEIiFzAjW9WxPtrauquePY6FgUsrZdyxDAu6a4d20GtH4kuLTDZHo/uwnC
+	sMBtTZuGEWCZ3UsF24TlbU+01MLtO3hAjSkBaHOoXqQ=
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 213.209.14.34
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -76,16 +57,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Oct 2018 17:55:42 -0000
+X-List-Received-Date: Thu, 18 Oct 2018 17:56:13 -0000
 
-On Tue, Oct 09, 2018 at 01:03:05PM +0200, Juergen Gross wrote:
-> Rearrange grub-core/kern/xen/init.c to prepare adding PVH mode support
-> to it. This includes putting some code under #ifdef GRUB_MACHINE_XEN
-> as it will not be used when running as PVH.
->
-> Signed-off-by: Juergen Gross <jgross@suse.com>
+From: Goffredo Baroncelli <kreijack@inwind.it>
 
+Currently read from missing device triggers rescan. However, it is never
+recorded that the device is missing. So, each read of a missing device
+triggers rescan again and again. This behavior causes a lot of unneeded
+rescans leading to huge slowdowns.
+
+This patch fixes above mentioned issue. Information about missing devices
+is stored in the data->devices_attached[] array as NULL value in dev
+member. Rescan is triggered only if no information is found for a given
+device. This means that only first time read triggers rescan.
+
+The patch drops premature return. This way data->devices_attached[] is
+filled even when a given device is missing.
+
+Signed-off-by: Goffredo Baroncelli <kreikack@inwind.it>
+Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+ grub-core/fs/btrfs.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Daniel
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+index 6b6e91cd1..81f3bc120 100644
+--- a/grub-core/fs/btrfs.c
++++ b/grub-core/fs/btrfs.c
+@@ -588,7 +588,7 @@ find_device_iter (const char *name, void *data)
+ }
+ 
+ static grub_device_t
+-find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
++find_device (struct grub_btrfs_data *data, grub_uint64_t id)
+ {
+   struct find_device_ctx ctx = {
+     .data = data,
+@@ -600,10 +600,9 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
+   for (i = 0; i < data->n_devices_attached; i++)
+     if (id == data->devices_attached[i].id)
+       return data->devices_attached[i].dev;
+-  if (do_rescan)
+-    grub_device_iterate (find_device_iter, &ctx);
+-  if (!ctx.dev_found)
+-    return NULL;
++
++  grub_device_iterate (find_device_iter, &ctx);
++
+   data->n_devices_attached++;
+   if (data->n_devices_attached > data->n_devices_allocated)
+     {
+@@ -615,7 +614,8 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
+ 			* sizeof (data->devices_attached[0]));
+       if (!data->devices_attached)
+ 	{
+-	  grub_device_close (ctx.dev_found);
++	  if (ctx.dev_found)
++	    grub_device_close (ctx.dev_found);
+ 	  data->devices_attached = tmp;
+ 	  return NULL;
+ 	}
+@@ -897,7 +897,7 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 			      " for laddr 0x%" PRIxGRUB_UINT64_T "\n", paddr,
+ 			      addr);
+ 
+-		dev = find_device (data, stripe->device_id, j);
++		dev = find_device (data, stripe->device_id);
+ 		if (!dev)
+ 		  {
+ 		    grub_dprintf ("btrfs",
+@@ -974,7 +974,8 @@ grub_btrfs_unmount (struct grub_btrfs_data *data)
+   unsigned i;
+   /* The device 0 is closed one layer upper.  */
+   for (i = 1; i < data->n_devices_attached; i++)
+-    grub_device_close (data->devices_attached[i].dev);
++    if (data->devices_attached[i].dev)
++        grub_device_close (data->devices_attached[i].dev);
+   grub_free (data->devices_attached);
+   grub_free (data->extent);
+   grub_free (data);
+-- 
+2.19.1
+
 
