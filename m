@@ -1,49 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gDCWv-0003fs-9U
+	id 1gDCWv-0003gG-I5
 	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:17 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54013)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54014)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1gDCWo-0003c8-SD
+	(envelope-from <kreijack@libero.it>) id 1gDCWo-0003c9-Se
 	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1gDCWk-00014F-Ll
+	(envelope-from <kreijack@libero.it>) id 1gDCWk-00013J-Dm
 	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:10 -0400
-Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:41095
+Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:36423
 	helo=libero.it)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1gDCWk-0000VH-61
+	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1gDCWk-0000Tq-0R
 	for grub-devel@gnu.org; Thu, 18 Oct 2018 13:56:06 -0400
 Received: from venice.bhome ([94.38.16.140]) by smtp-34.iol.local with ESMTPA
-	id DCWVgs2H18KmnDCWXgOdUv; Thu, 18 Oct 2018 19:55:53 +0200
+	id DCWVgs2H18KmnDCWWgOdUm; Thu, 18 Oct 2018 19:55:52 +0200
 x-libjamoibt: 1601
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2014;
-	t=1539885353; bh=R1USxw4Z/+qNRKevXadq2m1pnIUHt6KDSJ0uysAgReQ=;
+	t=1539885352; bh=rBCv2aOPJtIw+dlR3woR1f4IXLbCloRw2O+TGV2oeWQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AyJZqRKFQ3Bt3NJBszJSn9eFeqC0J88nusZMTq6fxnCIXmMtGUjBfPkH3S9p5oEcS
-	Makl2qqBZtAkdy+PvzAsiGiyIOwrJsncpWLeILMRX7Ohj2vzsApHgKE9r3roYq3nPs
-	21WUem3VMVnRL/A6iMU6jDg9Hx4qEPdsjwQBW7u+G2kMcc+lMWSzfDJfWJ1c8EdkrA
-	nRG8lMVySZa0BF1IoQnu9/g3J0A0lvsXwslj++KIYPIXucTbvN2pASul31IfaMPBrv
-	DQFWJj1kEd6zt56UFqEJ1ageZ1Ml1l8AJG/JZWx0DmiDCbqRDVv1AqaLLvF9F8oEqS
-	0dGDpEAWF2RaA==
+	b=pQpsuX9YOcr39A2TUBS8LGc7hFNdwAeHjP06j2GbpPGLVBOYRp2XAzi7hYxhZrCsr
+	84TQ7QNKOMUZjJc2ihzPEx9KyiOBgaFHUDtFWbjlZYklkbT9GZ57Ga78yExFjxUILt
+	fmLml5MGwLF3XTJzidfya8iWZ3wGLlF06CIagpP3FIi6cpcZpNQnEqsvMp7NB4WrpQ
+	YOEri8ZUjHas2HgIpg2Mbog+GcPmvOU/s8T4YSZiPtingipd93UVHKOGYCpkxoPxuU
+	Dfyk9xXWBa8528nSuEgJKD+rwES+8yE6ZaxeThOj/zePVk0mwcRwuVVLHWIwUiEjiW
+	sd0vBtqDxxLbA==
 X-CNFS-Analysis: v=2.3 cv=ZbLMyfdA c=1 sm=1 tr=0
 	a=nqgIlLay6LNLiZJCVl9G2Q==:117 a=nqgIlLay6LNLiZJCVl9G2Q==:17
-	a=yPCof4ZbAAAA:8 a=fGidO4j3AiKtNeS3nH0A:9
+	a=yPCof4ZbAAAA:8 a=GjNF4_zslFSpHsoFBLgA:9
 From: Goffredo Baroncelli <kreijack@libero.it>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, linux-btrfs@vger.kernel.org,
 	Goffredo Baroncelli <kreijack@inwind.it>
-Subject: [PATCH 3/9] btrfs: Move the error logging from find_device() to its
-	caller.
-Date: Thu, 18 Oct 2018 19:55:35 +0200
-Message-Id: <20181018175541.9532-4-kreijack@libero.it>
+Subject: [PATCH 2/9] btrfs: Add helper to check the btrfs header.
+Date: Thu, 18 Oct 2018 19:55:34 +0200
+Message-Id: <20181018175541.9532-3-kreijack@libero.it>
 X-Mailer: git-send-email 2.19.1
 In-Reply-To: <20181018175541.9532-1-kreijack@libero.it>
 References: <20181018175541.9532-1-kreijack@libero.it>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4wfKA6V6PKlekOD9Xx3BgJQdYoZIsHhxncncqu7jLtqWvEsiVogfu1H92MLiQbTtt9HjZJhtYm4tUgQYEchll6c5BLL+9qYzxNirSzF0KT1ErLgBOh9x38
-	5Ir5fpb0ZxA5F8q7FDDzf4Pq4/dPxFTuclskxMOZRmj0fVmHs+cFjjoyObV9uIBEIiFzAjW9WxPtrauquePY6FgUsrZdyxDAu6a4d20GtH4kuLTDZHo/uwnC
-	sMBtTZuGEWCZ3UsF24TlbU+01MLtO3hAjSkBaHOoXqQ=
+X-CMAE-Envelope: MS4wfNL1fYobHY7OOyWh4B9XlEOJUJi9iSvu/GgQov9RUz9u22NgLKD6V8GsDuzix3QOuQqUIJ6Qj0tPO56+X4WymHJ1yrwcTLXAOfrplRXQ+T/kPu//lsu2
+	rtP6E+e0dUfaoFXX4o1UXXKhELGQtsw/877aCpYLZMiEMxXcpSZvILzgS0t8ik4zXKFoJ14bD39O0aJGtqqgvuakzkCDSANWs+Khn3myc3nHzM5yZtPZ3O5G
+	28rlFCAY/IA6UUUrFpbnMS8s/2B6Jhn8fkED/xg18vc=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 213.209.14.34
 X-BeenThere: grub-devel@gnu.org
@@ -61,45 +60,72 @@ X-List-Received-Date: Thu, 18 Oct 2018 17:56:13 -0000
 
 From: Goffredo Baroncelli <kreijack@inwind.it>
 
-The caller knows better if this error is fatal or not, i.e. another disk is
-available or not.
-
-This is a preparatory patch.
+This helper is used in a few places to help the debugging. As
+conservative approach the error is only logged.
+This does not impact the error handling.
 
 Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/fs/btrfs.c | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ grub-core/fs/btrfs.c | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
 diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index 0cbf3551a..6b6e91cd1 100644
+index 9122169aa..0cbf3551a 100644
 --- a/grub-core/fs/btrfs.c
 +++ b/grub-core/fs/btrfs.c
-@@ -603,12 +603,7 @@ find_device (struct grub_btrfs_data *data, grub_uint64_t id, int do_rescan)
-   if (do_rescan)
-     grub_device_iterate (find_device_iter, &ctx);
-   if (!ctx.dev_found)
--    {
--      grub_error (GRUB_ERR_BAD_FS,
--		  N_("couldn't find a necessary member device "
--		     "of multi-device filesystem"));
--      return NULL;
--    }
-+    return NULL;
-   data->n_devices_attached++;
-   if (data->n_devices_attached > data->n_devices_allocated)
-     {
-@@ -905,6 +900,9 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 		dev = find_device (data, stripe->device_id, j);
- 		if (!dev)
- 		  {
-+		    grub_dprintf ("btrfs",
-+				  "couldn't find a necessary member device "
-+				  "of multi-device filesystem\n");
- 		    err = grub_errno;
- 		    grub_errno = GRUB_ERR_NONE;
- 		    continue;
+@@ -77,7 +77,8 @@ struct btrfs_header
+ {
+   grub_btrfs_checksum_t checksum;
+   grub_btrfs_uuid_t uuid;
+-  grub_uint8_t dummy[0x30];
++  grub_uint64_t bytenr;
++  grub_uint8_t dummy[0x28];
+   grub_uint32_t nitems;
+   grub_uint8_t level;
+ } GRUB_PACKED;
+@@ -286,6 +287,25 @@ free_iterator (struct grub_btrfs_leaf_descriptor *desc)
+   grub_free (desc->data);
+ }
+ 
++static grub_err_t
++check_btrfs_header (struct grub_btrfs_data *data, struct btrfs_header *header,
++                    grub_disk_addr_t addr)
++{
++  if (grub_le_to_cpu64 (header->bytenr) != addr)
++    {
++      grub_dprintf ("btrfs", "btrfs_header.bytenr is not equal node addr\n");
++      return grub_error (GRUB_ERR_BAD_FS,
++			 "header bytenr is not equal node addr");
++    }
++  if (grub_memcmp (data->sblock.uuid, header->uuid, sizeof(grub_btrfs_uuid_t)))
++    {
++      grub_dprintf ("btrfs", "btrfs_header.uuid doesn't match sblock uuid\n");
++      return grub_error (GRUB_ERR_BAD_FS,
++			 "header uuid doesn't match sblock uuid");
++    }
++  return GRUB_ERR_NONE;
++}
++
+ static grub_err_t
+ save_ref (struct grub_btrfs_leaf_descriptor *desc,
+ 	  grub_disk_addr_t addr, unsigned i, unsigned m, int l)
+@@ -341,6 +361,7 @@ next (struct grub_btrfs_data *data,
+ 
+       err = grub_btrfs_read_logical (data, grub_le_to_cpu64 (node.addr),
+ 				     &head, sizeof (head), 0);
++      check_btrfs_header (data, &head, grub_le_to_cpu64 (node.addr));
+       if (err)
+ 	return -err;
+ 
+@@ -402,6 +423,7 @@ lower_bound (struct grub_btrfs_data *data,
+       /* FIXME: preread few nodes into buffer. */
+       err = grub_btrfs_read_logical (data, addr, &head, sizeof (head),
+ 				     recursion_depth + 1);
++      check_btrfs_header (data, &head, addr);
+       if (err)
+ 	return err;
+       addr += sizeof (head);
 -- 
 2.19.1
 
