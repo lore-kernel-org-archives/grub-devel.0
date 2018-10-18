@@ -1,78 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gD9fl-00076V-OT
-	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 10:53:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43488)
+	id 1gD9mo-00064e-S4
+	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 11:00:30 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46795)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gD9fh-00072z-Oe
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:53:12 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1gD9mi-0005uf-CT
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:00:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gD9fb-00014M-At
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:53:09 -0400
-Received: from mx2.suse.de ([195.135.220.15]:59124 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gD9fa-000130-Ui
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:53:03 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id B41BAB004;
-	Thu, 18 Oct 2018 14:53:01 +0000 (UTC)
-Subject: Re: [PATCH v2 02/18] loader/linux: support passing rsdp address via
-	boot params
-To: Daniel Kiper <daniel.kiper@oracle.com>
+	(envelope-from <daniel.kiper@oracle.com>) id 1gD9mR-0000i6-BY
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:00:14 -0400
+Received: from userp2130.oracle.com ([156.151.31.86]:47250)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1gD9mQ-0000fT-7L
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:00:06 -0400
+Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
+	by userp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w9IExixl138556; Thu, 18 Oct 2018 15:00:03 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	in-reply-to; s=corp-2018-07-02;
+	bh=OxnV+cbX22QKevSdX3+PdQzkqRZFBIrcG5XqKBlRPkM=;
+	b=NSMEXzYSc5WCmImfNDbHR1RO2ce3rphcW83QA2aNbEQIRIGeeHKGqhvPL/+5Ds+8qQsT
+	B17b8PCXU/scHsJfkvHrtRU681R0g8+IAyAF7ShHR9ETxnzjm/yquSkYZPnA4i0o+War
+	q/kZGveW7785ykmIELIiPZMu+mEHIIACiIcNpnvJcJV5CTKT9YARDa9qV1w6qj/kAxss
+	qdBdfIWm/tna7nZOAeJc/BM6m3s89fT4sC0lntRMk2TAhCHc4Z4lqK2sFVac1oGa4kVH
+	7howWYx1bGvS3O0stZ2l0cV4p6HkSmo/5x5RKeXp/2L8YEaSagKeWtYXD+N3oy4fsjjd
+	zw== 
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by userp2130.oracle.com with ESMTP id 2n384uf92q-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 18 Oct 2018 15:00:03 +0000
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w9IF02IS026365
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Thu, 18 Oct 2018 15:00:02 GMT
+Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id w9IF00WL028143;
+	Thu, 18 Oct 2018 15:00:00 GMT
+Received: from olila.i.net-space.pl (/10.175.199.59)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 18 Oct 2018 07:59:59 -0700
+Date: Thu, 18 Oct 2018 16:59:55 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Juergen Gross <jgross@suse.com>
 Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
 	hans@knorrie.org
+Subject: Re: [PATCH v2 04/18] xen: prepare common code for Xen PVH support
+Message-ID: <20181018145955.GC5225@olila.i.net-space.pl>
 References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-3-jgross@suse.com>
-	<20181018141323.GB4549@olila.i.net-space.pl>
-	<7e26afb1-8319-9224-aba7-f4e047444818@suse.com>
-	<20181018143033.GF4549@olila.i.net-space.pl>
-	<49a5d095-4425-f0a8-1a79-cc1284824908@suse.com>
-	<20181018144825.GB5225@olila.i.net-space.pl>
-From: Juergen Gross <jgross@suse.com>
-Openpgp: preference=signencrypt
-Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
-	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
-Message-ID: <8e1acf51-e5de-c068-d446-d6011a60fbe9@suse.com>
-Date: Thu, 18 Oct 2018 16:53:01 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.2.1
+	<20181009110317.6022-5-jgross@suse.com>
 MIME-Version: 1.0
-In-Reply-To: <20181018144825.GB5225@olila.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: de-DE
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20181009110317.6022-5-jgross@suse.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9049
+	signatures=668683
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=982
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1807170000 definitions=main-1810180130
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 156.151.31.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -84,57 +75,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Oct 2018 14:53:12 -0000
+X-List-Received-Date: Thu, 18 Oct 2018 15:00:29 -0000
 
-On 18/10/2018 16:48, Daniel Kiper wrote:
-> On Thu, Oct 18, 2018 at 04:36:28PM +0200, Juergen Gross wrote:
->> On 18/10/2018 16:30, Daniel Kiper wrote:
->>> On Thu, Oct 18, 2018 at 04:18:26PM +0200, Juergen Gross wrote:
->>>> On 18/10/2018 16:13, Daniel Kiper wrote:
->>>>> On Tue, Oct 09, 2018 at 01:03:01PM +0200, Juergen Gross wrote:
->>>>>> Xen PVH guests will have the RSDP at an arbitrary address. Support that
->>>>>> by passing the RSDP address via the boot parameters to Linux.
->>>>>>
->>>>>> The new protocol version 2.14 requires to set version to 0x8000 ored
->>>>>> with the actually use protocol version (the minimum of the kernel
->>>>>> supplied protocol version and the grub2 supported protocol version)
->>>>>> if 2.14 or higher are in effect.
->>>>>>
->>>>>> Signed-off-by: Juergen Gross <jgross@suse.com>
->>>>>> ---
->>>>>> V2: add oring 0x8000 to version field
->>>>>> ---
->>>>>>  grub-core/loader/i386/linux.c | 9 +++++++++
->>>>>>  include/grub/i386/linux.h     | 5 ++++-
->>>>>>  2 files changed, 13 insertions(+), 1 deletion(-)
->>>>>>
->>>>>> diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
->>>>>> index 4eab55a2d..f96309476 100644
->>>>>> --- a/grub-core/loader/i386/linux.c
->>>>>> +++ b/grub-core/loader/i386/linux.c
->>>>>> @@ -35,6 +35,7 @@
->>>>>>  #include <grub/i18n.h>
->>>>>>  #include <grub/lib/cmdline.h>
->>>>>>  #include <grub/linux.h>
->>>>>> +#include <grub/machine/kernel.h>
->>>>>
->>>>> Probably this change belongs to another patch.
->>>>
->>>> I don't think so.
->>>
->>> You do not add anything to this header here and out of the blue you
->>> include it in this file. So, why it is needed here?
->>
->> Ah, now I see your problem.
->>
->> machine/kernel.h will be the header which eventually defines
->> GRUB_KERNEL_USE_RSDP_ADDR.
-> 
-> So, please move this to the proper patch.
+On Tue, Oct 09, 2018 at 01:03:03PM +0200, Juergen Gross wrote:
+> Some common code needs to be special cased for Xen PVH mode. This hits
+> mostly Xen PV mode specific areas.
+>
+> Signed-off-by: Juergen Gross <jgross@suse.com>
+> ---
+>  grub-core/kern/i386/tsc.c         | 2 +-
+>  include/grub/i386/pc/int.h        | 3 +++
+>  include/grub/i386/tsc.h           | 2 +-
+>  include/grub/i386/xen/hypercall.h | 5 ++++-
+>  include/grub/kernel.h             | 4 +++-
+>  5 files changed, 12 insertions(+), 4 deletions(-)
+>
+> diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
+> index f266eb131..43fee3a13 100644
+> --- a/grub-core/kern/i386/tsc.c
+> +++ b/grub-core/kern/i386/tsc.c
+> @@ -65,7 +65,7 @@ grub_tsc_init (void)
+>
+>    tsc_boot_time = grub_get_tsc ();
+>
+> -#ifdef GRUB_MACHINE_XEN
+> +#if defined (GRUB_MACHINE_XEN) || defined (GRUB_MACHINE_XENPVH)
 
-Okay, if you like that better.
+s/GRUB_MACHINE_XENPVH/GRUB_MACHINE_XEN_PVH/
 
+>    (void) (grub_tsc_calibrate_from_xen () || calibrate_tsc_hardcode());
+>  #elif defined (GRUB_MACHINE_EFI)
+>    (void) (grub_tsc_calibrate_from_pmtimer () || grub_tsc_calibrate_from_pit () || grub_tsc_calibrate_from_efi() || calibrate_tsc_hardcode());
+> diff --git a/include/grub/i386/pc/int.h b/include/grub/i386/pc/int.h
+> index 16a53e4fe..46fb1e397 100644
+> --- a/include/grub/i386/pc/int.h
+> +++ b/include/grub/i386/pc/int.h
+> @@ -51,9 +51,12 @@ struct grub_bios_int_registers
+>  #define  GRUB_CPU_INT_FLAGS_DEFAULT   0
+>  #endif
+>
+> +#ifndef GRUB_MACHINE_XENPVH
+>  void EXPORT_FUNC (grub_bios_interrupt) (grub_uint8_t intno,
+>  					struct grub_bios_int_registers *regs)
+>       __attribute__ ((regparm(3)));
+> +#endif
 
-Juergen
+Is it an issue with this declaration? I think that you should take care
+about grub-core/kern/i386/int.S. So, relevant Makefile should be
+updated instead of this declaration.
 
+Daniel
 
