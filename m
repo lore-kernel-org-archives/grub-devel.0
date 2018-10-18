@@ -1,71 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gD94n-0007X6-Rz
-	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 10:15:01 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59232)
+	id 1gD98I-0000d1-KI
+	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 10:18:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60285)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gD94l-0007Wn-Sg
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:15:00 -0400
+	(envelope-from <jgross@suse.com>) id 1gD98F-0000a3-Ak
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:18:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gD94h-0002jZ-Sp
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:14:59 -0400
-Received: from userp2120.oracle.com ([156.151.31.85]:42130)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1gD94a-0002dT-3i
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:14:50 -0400
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
-	by userp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w9IEEiCV046548; Thu, 18 Oct 2018 14:14:44 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=UlcdDTyk252FdWwMImuouJhJ0BZqHfaUYf+HKIH5qqA=;
-	b=m5GB6NeYpxjKUQE1zaZ3wBsWMH8FWejdalchYIkKiwSxlvfH9BzlJLL+2uU7wYXbHVFS
-	eMvRfDmmcHPx9jb6rVebIzVmlC11Znm8YzDRP/+oUHaTPvqwjdYCMnkucli39s649dEw
-	x2up9ZgDeetybFuYNGYVRpYfR1tOoppXWw+7M6Kj+ojg1OWYhsEKiinadFFB0F4RILSc
-	2dFxpJDrTD9Tsm39hK+iWl2ZFgwu4uJsCXtworLC6mcUdHkuMU9O5oKkj3z9oIlEXwPm
-	rfA7Dm0INPsNwbpayJrAak7qkJlUTlIjoGwuqVpxFxLXWL0BS/N8dJyPxyTmx5C3rt46
-	9Q== 
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp2120.oracle.com with ESMTP id 2n39brpn3j-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 18 Oct 2018 14:14:44 +0000
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w9IEEawo004994
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Thu, 18 Oct 2018 14:14:36 GMT
-Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w9IEEZUG000604;
-	Thu, 18 Oct 2018 14:14:35 GMT
-Received: from olila.i.net-space.pl (/10.175.199.59)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 18 Oct 2018 07:14:35 -0700
-Date: Thu, 18 Oct 2018 16:14:31 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Juergen Gross <jgross@suse.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, hans@knorrie.org,
-	phcoder@gmail.com, xen-devel@lists.xen.org
-Subject: Re: [PATCH v2 01/18] xen: add some xen headers
-Message-ID: <20181018141431.GC4549@olila.i.net-space.pl>
+	(envelope-from <jgross@suse.com>) id 1gD98B-0006EZ-8w
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:18:35 -0400
+Received: from mx2.suse.de ([195.135.220.15]:52362 helo=mx1.suse.de)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gD98A-0006Bj-L5
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 10:18:31 -0400
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 34BACACD2;
+	Thu, 18 Oct 2018 14:18:27 +0000 (UTC)
+Subject: Re: [PATCH v2 02/18] loader/linux: support passing rsdp address via
+	boot params
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
+	hans@knorrie.org
 References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-2-jgross@suse.com>
-	<20181018134516.GA4549@olila.i.net-space.pl>
-	<5857515d-5e5b-85a4-e3d2-da616ea6fb66@suse.com>
+	<20181009110317.6022-3-jgross@suse.com>
+	<20181018141323.GB4549@olila.i.net-space.pl>
+From: Juergen Gross <jgross@suse.com>
+Openpgp: preference=signencrypt
+Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
+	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
+Message-ID: <7e26afb1-8319-9224-aba7-f4e047444818@suse.com>
+Date: Thu, 18 Oct 2018 16:18:26 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.2.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5857515d-5e5b-85a4-e3d2-da616ea6fb66@suse.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9049
-	signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=925
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1807170000 definitions=main-1810180124
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.85
+In-Reply-To: <20181018141323.GB4549@olila.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: de-DE
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -77,25 +80,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Oct 2018 14:15:00 -0000
+X-List-Received-Date: Thu, 18 Oct 2018 14:18:37 -0000
 
-On Thu, Oct 18, 2018 at 04:04:04PM +0200, Juergen Gross wrote:
-> On 18/10/2018 15:45, Daniel Kiper wrote:
-> > On Tue, Oct 09, 2018 at 01:03:00PM +0200, Juergen Gross wrote:
-> >> In order to support grub2 in Xen PVH environment some additional Xen
-> >> headers are needed as grub2 will be started in PVH mode requiring to
-> >> use several HVM hypercalls and structures.
-> >>
-> >> Add the needed headers from Xen 4.10 being the first Xen version with
-> >> full (not only experimental) PVH guest support.
-> >
-> > Should not we use the latest one? 4.11?
->
-> Hmm, that shouldn't really matter here. All used interfaces are
-> stable, so in case we don't need any later add-ons (which we don't)
-> using the 4.10 ones must be fine.
+On 18/10/2018 16:13, Daniel Kiper wrote:
+> On Tue, Oct 09, 2018 at 01:03:01PM +0200, Juergen Gross wrote:
+>> Xen PVH guests will have the RSDP at an arbitrary address. Support that
+>> by passing the RSDP address via the boot parameters to Linux.
+>>
+>> The new protocol version 2.14 requires to set version to 0x8000 ored
+>> with the actually use protocol version (the minimum of the kernel
+>> supplied protocol version and the grub2 supported protocol version)
+>> if 2.14 or higher are in effect.
+>>
+>> Signed-off-by: Juergen Gross <jgross@suse.com>
+>> ---
+>> V2: add oring 0x8000 to version field
+>> ---
+>>  grub-core/loader/i386/linux.c | 9 +++++++++
+>>  include/grub/i386/linux.h     | 5 ++++-
+>>  2 files changed, 13 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+>> index 4eab55a2d..f96309476 100644
+>> --- a/grub-core/loader/i386/linux.c
+>> +++ b/grub-core/loader/i386/linux.c
+>> @@ -35,6 +35,7 @@
+>>  #include <grub/i18n.h>
+>>  #include <grub/lib/cmdline.h>
+>>  #include <grub/linux.h>
+>> +#include <grub/machine/kernel.h>
+> 
+> Probably this change belongs to another patch.
 
-OK, Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+I don't think so.
 
-Daniel
+> 
+>>  GRUB_MOD_LICENSE ("GPLv3+");
+>>
+>> @@ -750,6 +751,14 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+>>        prot_init_space = page_align (prot_size) * 3;
+>>      }
+>>
+>> +#ifdef GRUB_KERNEL_USE_RSDP_ADDR
+>> +  if (grub_le_to_cpu16 (lh.version) >= 0x020e)
+>> +    lh.acpi_rsdp_addr = grub_le_to_cpu64 (grub_rsdp_addr);
+>> +#endif
+> 
+> It seems to me that this belongs to patch #8. Does not it?
+
+No, it is a generic new interface.
+
+It will be used by PVH first, but can be used in other environments,
+too.
+
+
+Juergen
 
