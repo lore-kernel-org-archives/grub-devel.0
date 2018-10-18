@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gDAOh-0004oF-Jb
-	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 11:39:39 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34960)
+	id 1gDAPf-0005Sj-1c
+	for mharc-grub-devel@gnu.org; Thu, 18 Oct 2018 11:40:39 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35378)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gDAOf-0004n2-BC
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:39:38 -0400
+	(envelope-from <jgross@suse.com>) id 1gDAPc-0005R3-Ni
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:40:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gDAOV-0001E3-HC
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:39:35 -0400
-Received: from mx2.suse.de ([195.135.220.15]:38994 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gDAPb-0002QQ-GF
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:40:36 -0400
+Received: from mx2.suse.de ([195.135.220.15]:39188 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gDAOS-0001C8-2h
-	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:39:24 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gDAPb-0002N1-4V
+	for grub-devel@gnu.org; Thu, 18 Oct 2018 11:40:35 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 44162AD38;
-	Thu, 18 Oct 2018 15:39:22 +0000 (UTC)
-Subject: Re: [PATCH v2 04/18] xen: prepare common code for Xen PVH support
+	by mx1.suse.de (Postfix) with ESMTP id 1B249AD38;
+	Thu, 18 Oct 2018 15:40:34 +0000 (UTC)
+Subject: Re: [PATCH v2 05/18] xen: add some dummy headers for PVH mode
 To: Daniel Kiper <daniel.kiper@oracle.com>
 Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
 	hans@knorrie.org
 References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-5-jgross@suse.com>
-	<20181018145955.GC5225@olila.i.net-space.pl>
+	<20181009110317.6022-6-jgross@suse.com>
+	<20181018151910.GE5225@olila.i.net-space.pl>
 From: Juergen Gross <jgross@suse.com>
 Openpgp: preference=signencrypt
 Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
@@ -56,12 +56,12 @@ Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
 	pAd7a7BdsqWC4o+GTm5tnGrCyD+4gfDSpkOT53S/GNO07YkPkm/8J4OBoFfgSaCnQ1izwgJQ
 	jIpcG2fPCI2/hxf2oqXPYbKr1v4Z1wthmoyUgGN0LPTIm+B5vdY82wI5qe9uN6UOGyTH2B3p
 	hRQUWqCwu2sqkI3LLbTdrnyDZaixT2T0f4tyF5Lfs+Ha8xVMhIyzNb1byDI5FKCb
-Message-ID: <69f470cc-791b-1f4e-eb21-3b99b63af08c@suse.com>
-Date: Thu, 18 Oct 2018 17:39:21 +0200
+Message-ID: <8017f0f6-4661-99eb-34b3-43b0122455b7@suse.com>
+Date: Thu, 18 Oct 2018 17:40:33 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.2.1
 MIME-Version: 1.0
-In-Reply-To: <20181018145955.GC5225@olila.i.net-space.pl>
+In-Reply-To: <20181018151910.GE5225@olila.i.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: de-DE
 Content-Transfer-Encoding: 7bit
@@ -79,61 +79,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Oct 2018 15:39:38 -0000
+X-List-Received-Date: Thu, 18 Oct 2018 15:40:38 -0000
 
-On 18/10/2018 16:59, Daniel Kiper wrote:
-> On Tue, Oct 09, 2018 at 01:03:03PM +0200, Juergen Gross wrote:
->> Some common code needs to be special cased for Xen PVH mode. This hits
->> mostly Xen PV mode specific areas.
+On 18/10/2018 17:19, Daniel Kiper wrote:
+> On Tue, Oct 09, 2018 at 01:03:04PM +0200, Juergen Gross wrote:
+>> Xen PVH mode needs some headers including the common i386 headers.
+>> Add those to the tree.
 >>
 >> Signed-off-by: Juergen Gross <jgross@suse.com>
 >> ---
->>  grub-core/kern/i386/tsc.c         | 2 +-
->>  include/grub/i386/pc/int.h        | 3 +++
->>  include/grub/i386/tsc.h           | 2 +-
->>  include/grub/i386/xen/hypercall.h | 5 ++++-
->>  include/grub/kernel.h             | 4 +++-
->>  5 files changed, 12 insertions(+), 4 deletions(-)
+>>  include/grub/i386/xenpvh/boot.h    | 1 +
+>>  include/grub/i386/xenpvh/console.h | 1 +
+>>  include/grub/i386/xenpvh/int.h     | 1 +
+>>  include/grub/i386/xenpvh/memory.h  | 1 +
+>>  include/grub/i386/xenpvh/time.h    | 1 +
+>>  5 files changed, 5 insertions(+)
+>>  create mode 100644 include/grub/i386/xenpvh/boot.h
+>>  create mode 100644 include/grub/i386/xenpvh/console.h
+>>  create mode 100644 include/grub/i386/xenpvh/int.h
+>>  create mode 100644 include/grub/i386/xenpvh/memory.h
+>>  create mode 100644 include/grub/i386/xenpvh/time.h
 >>
->> diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
->> index f266eb131..43fee3a13 100644
->> --- a/grub-core/kern/i386/tsc.c
->> +++ b/grub-core/kern/i386/tsc.c
->> @@ -65,7 +65,7 @@ grub_tsc_init (void)
->>
->>    tsc_boot_time = grub_get_tsc ();
->>
->> -#ifdef GRUB_MACHINE_XEN
->> +#if defined (GRUB_MACHINE_XEN) || defined (GRUB_MACHINE_XENPVH)
+>> diff --git a/include/grub/i386/xenpvh/boot.h b/include/grub/i386/xenpvh/boot.h
+>> new file mode 100644
+>> index 000000000..6cd23aa83
+>> --- /dev/null
+>> +++ b/include/grub/i386/xenpvh/boot.h
+>> @@ -0,0 +1 @@
+>> +#include <grub/i386/pc/boot.h>
+>> diff --git a/include/grub/i386/xenpvh/console.h b/include/grub/i386/xenpvh/console.h
+>> new file mode 100644
+>> index 000000000..305a46d8e
+>> --- /dev/null
+>> +++ b/include/grub/i386/xenpvh/console.h
+>> @@ -0,0 +1 @@
+>> +#include <grub/i386/pc/console.h>
+>> diff --git a/include/grub/i386/xenpvh/int.h b/include/grub/i386/xenpvh/int.h
+>> new file mode 100644
+>> index 000000000..6f9d14a81
+>> --- /dev/null
+>> +++ b/include/grub/i386/xenpvh/int.h
+>> @@ -0,0 +1 @@
+>> +#include <grub/i386/pc/int.h>
+>> diff --git a/include/grub/i386/xenpvh/memory.h b/include/grub/i386/xenpvh/memory.h
+>> new file mode 100644
+>> index 000000000..8dd6f7c8c
+>> --- /dev/null
+>> +++ b/include/grub/i386/xenpvh/memory.h
+>> @@ -0,0 +1 @@
+>> +#include <grub/i386/coreboot/memory.h>
+>> diff --git a/include/grub/i386/xenpvh/time.h b/include/grub/i386/xenpvh/time.h
+>> new file mode 100644
+>> index 000000000..2298ee8f4
+>> --- /dev/null
+>> +++ b/include/grub/i386/xenpvh/time.h
+>> @@ -0,0 +1 @@
+>> +#include <grub/i386/pc/time.h>
 > 
-> s/GRUB_MACHINE_XENPVH/GRUB_MACHINE_XEN_PVH/
+> I do not understand why we need these files. And commit message just states
+> just that we need them. However, it says nothing why... So, why? Who will
+> use them?
 
-Okay.
+Any source including grub/machine/*.h
 
-> 
->>    (void) (grub_tsc_calibrate_from_xen () || calibrate_tsc_hardcode());
->>  #elif defined (GRUB_MACHINE_EFI)
->>    (void) (grub_tsc_calibrate_from_pmtimer () || grub_tsc_calibrate_from_pit () || grub_tsc_calibrate_from_efi() || calibrate_tsc_hardcode());
->> diff --git a/include/grub/i386/pc/int.h b/include/grub/i386/pc/int.h
->> index 16a53e4fe..46fb1e397 100644
->> --- a/include/grub/i386/pc/int.h
->> +++ b/include/grub/i386/pc/int.h
->> @@ -51,9 +51,12 @@ struct grub_bios_int_registers
->>  #define  GRUB_CPU_INT_FLAGS_DEFAULT   0
->>  #endif
->>
->> +#ifndef GRUB_MACHINE_XENPVH
->>  void EXPORT_FUNC (grub_bios_interrupt) (grub_uint8_t intno,
->>  					struct grub_bios_int_registers *regs)
->>       __attribute__ ((regparm(3)));
->> +#endif
-> 
-> Is it an issue with this declaration? I think that you should take care
-> about grub-core/kern/i386/int.S. So, relevant Makefile should be
-> updated instead of this declaration.
-
-I'll have a try. I just remember I struggled a lot with this issue
-when writing the patches.
+I'll make the commit message more verbose in this regard.
 
 
 Juergen
