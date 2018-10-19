@@ -1,29 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gDVwF-0003ZF-5B
-	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2018 10:39:43 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:58940)
+	id 1gDVxC-0004Ar-Ii
+	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2018 10:40:42 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59086)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gDVwC-0003Yu-QH
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:39:41 -0400
+	(envelope-from <jgross@suse.com>) id 1gDVxA-00046a-00
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:40:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gDVw9-0000Si-I0
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:39:40 -0400
-Received: from mx2.suse.de ([195.135.220.15]:54900 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gDVx2-0001i1-6h
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:40:38 -0400
+Received: from mx2.suse.de ([195.135.220.15]:55038 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gDVw6-0000I7-Uz
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:39:35 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gDVwx-0001gl-A7
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:40:27 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 76318AEC8;
-	Fri, 19 Oct 2018 14:39:30 +0000 (UTC)
-Subject: Re: [Xen-devel] [PATCH v2 07/18] xen: add PVH specific defines to
-	offset.h
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 66B02AEC8;
+	Fri, 19 Oct 2018 14:40:25 +0000 (UTC)
+Subject: Re: [Xen-devel] [PATCH v2 08/18] xen: add basic hooks for PVH in
+	current code
 To: Daniel Kiper <daniel.kiper@oracle.com>
 Cc: hans@knorrie.org, grub-devel@gnu.org, phcoder@gmail.com,
 	xen-devel@lists.xen.org
 References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-8-jgross@suse.com>
-	<20181019115411.GD4422@olila.i.net-space.pl>
+	<20181009110317.6022-9-jgross@suse.com>
+	<20181019120525.GE4422@olila.i.net-space.pl>
 From: Juergen Gross <jgross@suse.com>
 Openpgp: preference=signencrypt
 Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
@@ -57,12 +57,12 @@ Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
 	pAd7a7BdsqWC4o+GTm5tnGrCyD+4gfDSpkOT53S/GNO07YkPkm/8J4OBoFfgSaCnQ1izwgJQ
 	jIpcG2fPCI2/hxf2oqXPYbKr1v4Z1wthmoyUgGN0LPTIm+B5vdY82wI5qe9uN6UOGyTH2B3p
 	hRQUWqCwu2sqkI3LLbTdrnyDZaixT2T0f4tyF5Lfs+Ha8xVMhIyzNb1byDI5FKCb
-Message-ID: <6907132f-2f38-1263-adc6-88691b177052@suse.com>
-Date: Fri, 19 Oct 2018 16:39:29 +0200
+Message-ID: <bdb307ce-0c68-8a8d-12ca-025d5b3b3b64@suse.com>
+Date: Fri, 19 Oct 2018 16:40:25 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.2.1
 MIME-Version: 1.0
-In-Reply-To: <20181019115411.GD4422@olila.i.net-space.pl>
+In-Reply-To: <20181019120525.GE4422@olila.i.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: de-DE
 Content-Transfer-Encoding: 7bit
@@ -80,42 +80,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Oct 2018 14:39:41 -0000
+X-List-Received-Date: Fri, 19 Oct 2018 14:40:40 -0000
 
-On 19/10/2018 13:54, Daniel Kiper wrote:
-> On Tue, Oct 09, 2018 at 01:03:06PM +0200, Juergen Gross wrote:
->> include/grub/offsets.h needs some defines for Xen PVH mode.
->>
->> Add them. While at it line up the values in the surrounding lines to
->> start at the same column.
->>
->> Signed-off-by: Juergen Gross <jgross@suse.com>
->> ---
->>  include/grub/offsets.h | 21 ++++++++++++---------
->>  1 file changed, 12 insertions(+), 9 deletions(-)
->>
->> diff --git a/include/grub/offsets.h b/include/grub/offsets.h
->> index 330e4c707..b16353163 100644
->> --- a/include/grub/offsets.h
->> +++ b/include/grub/offsets.h
->> @@ -36,9 +36,10 @@
->>  #define GRUB_DECOMPRESSOR_I386_PC_MAX_DECOMPRESSOR_SIZE (0x9000-0x8200)
->>
->>  /* The segment where the kernel is loaded.  */
->> -#define GRUB_BOOT_I386_PC_KERNEL_SEG	0x800
->> +#define GRUB_BOOT_I386_PC_KERNEL_SEG		0x800
->>
->> -#define GRUB_KERNEL_I386_PC_LINK_ADDR  0x9000
->> +#define GRUB_KERNEL_I386_PC_LINK_ADDR		0x9000
->> +#define GRUB_KERNEL_I386_XENPVH_LINK_ADDR	0x100000
+On 19/10/2018 14:05, Daniel Kiper wrote:
+> On Tue, Oct 09, 2018 at 01:03:07PM +0200, Juergen Gross wrote:
+>> Add the hooks to current code needed for Xen PVH.
 > 
-> s/XENPVH/XEN_PVH/ In general I prefer XEN_PVH instead of XENPVH.
-> So, please update them all where possible. Not only in this patch.
+> I am not against the code itself but it would be nice to know why you
+> add, AIUI, just stubs here which will be filled with proper code later.
 
-Does this apply to path names as well (e.g. include/grub/i386/xenpvh/) ?
-Or do you mean macros/symbols only?
-
-BTW: if yes, this would affect the visible platform name, too.
+You requested a split of the patch adding PVH stuff. This is the result
+of that request.
 
 
 Juergen
