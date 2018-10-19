@@ -1,29 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gDVxC-0004Ar-Ii
-	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2018 10:40:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59086)
+	id 1gDW6o-00027t-DD
+	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2018 10:50:38 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33749)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gDVxA-00046a-00
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:40:40 -0400
+	(envelope-from <jgross@suse.com>) id 1gDW6l-00027J-QK
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:50:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gDVx2-0001i1-6h
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:40:38 -0400
-Received: from mx2.suse.de ([195.135.220.15]:55038 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gDW6i-0001PT-JI
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:50:35 -0400
+Received: from mx2.suse.de ([195.135.220.15]:57316 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gDVwx-0001gl-A7
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:40:27 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gDW6i-0001Li-7R
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:50:32 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 66B02AEC8;
-	Fri, 19 Oct 2018 14:40:25 +0000 (UTC)
-Subject: Re: [Xen-devel] [PATCH v2 08/18] xen: add basic hooks for PVH in
-	current code
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id AC7DFAF78;
+	Fri, 19 Oct 2018 14:50:25 +0000 (UTC)
+Subject: Re: [Xen-devel] [PATCH v2 09/18] xen: add PVH boot entry code
 To: Daniel Kiper <daniel.kiper@oracle.com>
 Cc: hans@knorrie.org, grub-devel@gnu.org, phcoder@gmail.com,
 	xen-devel@lists.xen.org
 References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-9-jgross@suse.com>
-	<20181019120525.GE4422@olila.i.net-space.pl>
+	<20181009110317.6022-10-jgross@suse.com>
+	<20181019121706.GF4422@olila.i.net-space.pl>
 From: Juergen Gross <jgross@suse.com>
 Openpgp: preference=signencrypt
 Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
@@ -57,12 +56,12 @@ Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
 	pAd7a7BdsqWC4o+GTm5tnGrCyD+4gfDSpkOT53S/GNO07YkPkm/8J4OBoFfgSaCnQ1izwgJQ
 	jIpcG2fPCI2/hxf2oqXPYbKr1v4Z1wthmoyUgGN0LPTIm+B5vdY82wI5qe9uN6UOGyTH2B3p
 	hRQUWqCwu2sqkI3LLbTdrnyDZaixT2T0f4tyF5Lfs+Ha8xVMhIyzNb1byDI5FKCb
-Message-ID: <bdb307ce-0c68-8a8d-12ca-025d5b3b3b64@suse.com>
-Date: Fri, 19 Oct 2018 16:40:25 +0200
+Message-ID: <c50d63d2-7039-b5be-8395-34e374ff5a23@suse.com>
+Date: Fri, 19 Oct 2018 16:50:25 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.2.1
 MIME-Version: 1.0
-In-Reply-To: <20181019120525.GE4422@olila.i.net-space.pl>
+In-Reply-To: <20181019121706.GF4422@olila.i.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: de-DE
 Content-Transfer-Encoding: 7bit
@@ -80,18 +79,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Oct 2018 14:40:40 -0000
+X-List-Received-Date: Fri, 19 Oct 2018 14:50:37 -0000
 
-On 19/10/2018 14:05, Daniel Kiper wrote:
-> On Tue, Oct 09, 2018 at 01:03:07PM +0200, Juergen Gross wrote:
->> Add the hooks to current code needed for Xen PVH.
+On 19/10/2018 14:17, Daniel Kiper wrote:
+> On Tue, Oct 09, 2018 at 01:03:08PM +0200, Juergen Gross wrote:
+>> Add the code for the Xen PVH mode boot entry.
+>>
+>> Signed-off-by: Juergen Gross <jgross@suse.com>
+>> ---
+>>  grub-core/kern/i386/xen/startup_pvh.S | 50 +++++++++++++++++++++++++++++++++++
+>>  1 file changed, 50 insertions(+)
+>>
+>> diff --git a/grub-core/kern/i386/xen/startup_pvh.S b/grub-core/kern/i386/xen/startup_pvh.S
+>> index e18ee5b31..0ddb63b31 100644
+>> --- a/grub-core/kern/i386/xen/startup_pvh.S
+>> +++ b/grub-core/kern/i386/xen/startup_pvh.S
+>> @@ -19,11 +19,61 @@
+>>
+>>  #include <config.h>
+>>  #include <grub/symbol.h>
+>> +#include <grub/machine/memory.h>
+>>
+>>  	.file	"startup_pvh.S"
+>>  	.text
+>> +	.globl	start, _start
+>> +	.code32
+>>
+>> +start:
+>> +_start:
+>> +	cld
+>> +	lgdt	gdtdesc
+>> +	ljmp	$GRUB_MEMORY_MACHINE_PROT_MODE_CSEG, $1f
+>> +1:
+>> +	movl	$GRUB_MEMORY_MACHINE_PROT_MODE_DSEG, %eax
+>> +	mov	%eax, %ds
+>> +	mov	%eax, %es
+>> +	mov	%eax, %ss
 > 
-> I am not against the code itself but it would be nice to know why you
-> add, AIUI, just stubs here which will be filled with proper code later.
+> Should not you load null descriptor into %fs and %gs?
+> Just in case...
 
-You requested a split of the patch adding PVH stuff. This is the result
-of that request.
+Hmm, if you want I can do that, sure.
+
+> 
+>> +	leal	LOCAL(stack_end), %esp
+>> +
+>> +	/* Save address of start info structure. */
+>> +	mov	%ebx, pvh_start_info
+>> +	call	EXT_C(grub_main)
+>> +	/* Doesn't return. */
+>> +
+>> +	.p2align	3
+>> +gdt:
+>> +	.word	0, 0
+>> +	.byte	0, 0, 0, 0
+>> +
+>> +	/* -- code segment --
+>> +	 * base = 0x00000000, limit = 0xFFFFF (4 KiB Granularity), present
+>> +	 * type = 32bit code execute/read, DPL = 0
+>> +	 */
+>> +	.word	0xFFFF, 0
+>> +	.byte	0, 0x9A, 0xCF, 0
+>> +
+>> +	/* -- data segment --
+>> +	 * base = 0x00000000, limit 0xFFFFF (4 KiB Granularity), present
+>> +	 * type = 32 bit data read/write, DPL = 0
+>> +	 */
+>> +	.word	0xFFFF, 0
+>> +	.byte	0, 0x92, 0xCF, 0
+>> +
+>> +	.p2align	3
+>> +/* this is the GDT descriptor */
+>> +gdtdesc:
+>> +	.word	0x17		/* limit */
+>> +	.long	gdt		/* addr */
+>> +
+>> +	.p2align	2
+>>  /* Saved pointer to start info structure. */
+>>  	.globl	pvh_start_info
+>>  pvh_start_info:
+>>  	.long	0
+>> +
+>> +	.bss
+>> +	.space	(1 << 22)
+> 
+> Hmmm... Why do we need 4 MiB here? If this is really needed then it begs for
+> a comment. And I would like to see a constant instead of plain number here.
+
+This is just copied from xen/startup.S
+
+I can reduce it to something near GRUB_MEMORY_MACHINE_PROT_STACK_SIZE
+(about 64kB).
 
 
 Juergen
+
 
