@@ -1,29 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gDX55-0002HB-4B
-	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2018 11:52:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51748)
+	id 1gDXBw-0004sl-0Q
+	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2018 12:00:00 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54117)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gDX53-0002E4-Dn
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 11:52:54 -0400
+	(envelope-from <jgross@suse.com>) id 1gDXBo-0004iM-Pl
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 11:59:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gDX4z-0001uw-IE
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 11:52:53 -0400
-Received: from mx2.suse.de ([195.135.220.15]:41344 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gDXBe-0002YX-Vb
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 11:59:48 -0400
+Received: from mx2.suse.de ([195.135.220.15]:42530 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gDX4x-0001oo-Nl
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 11:52:48 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gDXBe-0002VT-Cb
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 11:59:42 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id A4E5CB00C;
-	Fri, 19 Oct 2018 15:52:45 +0000 (UTC)
-Subject: Re: [Xen-devel] [PATCH v2 08/18] xen: add basic hooks for PVH in
-	current code
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 75768ACDB;
+	Fri, 19 Oct 2018 15:59:40 +0000 (UTC)
+Subject: Re: [Xen-devel] [PATCH v2 10/18] xen: setup hypercall page for PVH
 To: =?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
 Cc: grub-devel@gnu.org, hans@knorrie.org, phcoder@gmail.com,
 	daniel.kiper@oracle.com, xen-devel@lists.xen.org
 References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-9-jgross@suse.com>
-	<20181019153327.giznmhrlxxjjmjsb@mac.bytemobile.com>
+	<20181009110317.6022-11-jgross@suse.com>
+	<20181019154005.vhwlo6eazmt7j22y@mac.bytemobile.com>
 From: Juergen Gross <jgross@suse.com>
 Openpgp: preference=signencrypt
 Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
@@ -57,12 +56,12 @@ Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
 	pAd7a7BdsqWC4o+GTm5tnGrCyD+4gfDSpkOT53S/GNO07YkPkm/8J4OBoFfgSaCnQ1izwgJQ
 	jIpcG2fPCI2/hxf2oqXPYbKr1v4Z1wthmoyUgGN0LPTIm+B5vdY82wI5qe9uN6UOGyTH2B3p
 	hRQUWqCwu2sqkI3LLbTdrnyDZaixT2T0f4tyF5Lfs+Ha8xVMhIyzNb1byDI5FKCb
-Message-ID: <f932643f-bdce-7bed-55d2-39addfda50d2@suse.com>
-Date: Fri, 19 Oct 2018 17:52:44 +0200
+Message-ID: <862607b0-0f1c-57c3-a48c-1b8b7c5b2641@suse.com>
+Date: Fri, 19 Oct 2018 17:59:39 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.2.1
 MIME-Version: 1.0
-In-Reply-To: <20181019153327.giznmhrlxxjjmjsb@mac.bytemobile.com>
+In-Reply-To: <20181019154005.vhwlo6eazmt7j22y@mac.bytemobile.com>
 Content-Type: text/plain; charset=utf-8
 Content-Language: de-DE
 Content-Transfer-Encoding: quoted-printable
@@ -80,46 +79,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Oct 2018 15:52:54 -0000
+X-List-Received-Date: Fri, 19 Oct 2018 15:59:54 -0000
 
-On 19/10/2018 17:33, Roger Pau Monn=C3=A9 wrote:
-> On Tue, Oct 09, 2018 at 01:03:07PM +0200, Juergen Gross wrote:
->> Add the hooks to current code needed for Xen PVH.
+On 19/10/2018 17:40, Roger Pau Monn=C3=A9 wrote:
+> On Tue, Oct 09, 2018 at 01:03:09PM +0200, Juergen Gross wrote:
+>> Add the needed code to setup the hypercall page for calling into the
+>> Xen hypervisor.
 >>
 >> Signed-off-by: Juergen Gross <jgross@suse.com>
 >> ---
->>  grub-core/kern/i386/xen/pvh.c         | 36 ++++++++++++++++++++++++++=
+>>  grub-core/kern/i386/xen/pvh.c | 70 ++++++++++++++++++++++++++++++++++=
 +++++++++
->>  grub-core/kern/i386/xen/startup_pvh.S | 29 ++++++++++++++++++++++++++=
-++
->>  grub-core/kern/xen/init.c             |  6 ++++++
->>  include/grub/i386/xenpvh/kernel.h     | 30 ++++++++++++++++++++++++++=
-+++
->>  include/grub/xen.h                    |  6 ++++++
->>  5 files changed, 107 insertions(+)
->>  create mode 100644 grub-core/kern/i386/xen/pvh.c
->>  create mode 100644 grub-core/kern/i386/xen/startup_pvh.S
->>  create mode 100644 include/grub/i386/xenpvh/kernel.h
+>>  1 file changed, 70 insertions(+)
 >>
 >> diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/p=
 vh.c
->> new file mode 100644
->> index 000000000..182ef95f9
->> --- /dev/null
+>> index 182ef95f9..c1b1cf8db 100644
+>> --- a/grub-core/kern/i386/xen/pvh.c
 >> +++ b/grub-core/kern/i386/xen/pvh.c
->> @@ -0,0 +1,36 @@
->> +/*
->> + *  GRUB  --  GRand Unified Bootloader
->> + *  Copyright (C) 2011  Free Software Foundation, Inc.
+>> @@ -20,14 +20,84 @@
+>>  #include <grub/misc.h>
+>>  #include <grub/memory.h>
+>>  #include <grub/mm.h>
+>> +#include <grub/i386/cpuid.h>
+>>  #include <grub/xen.h>
+>>  #include <grub/machine/kernel.h>
+>> =20
+>>  grub_uint64_t grub_rsdp_addr;
+>> =20
+>> +static struct { char _entry[32]; } hypercall_page[128]
+>> +  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
+>> +
+>> +static grub_uint32_t xen_cpuid_base;
+>> +
+>> +static void
+>> +grub_xen_early_halt (void)
 >=20
-> Isn't this header (and the ones below) kind of off at least year
-> wise?
+> I would rename this to grub_xen_early_crash
+>=20
+>> +{
+>=20
+> And you can use the 0xe9 IO port to print a crash debug message even
+> before initializing the hypercall page, I think this would be helpful
+> here.
 
-Hmm, only a little bit :-)
+Aah, I didn't know that.
 
-Will update.
+Thanks, I'll change grub_xen_early_halt() to grub_xen_panic() taking a
+string as parameter.
 
 
 Juergen
-
 
