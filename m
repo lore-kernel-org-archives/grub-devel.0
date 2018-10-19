@@ -1,89 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gDUDJ-00009n-Qs
-	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2018 08:49:13 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48824)
+	id 1gDVwF-0003ZF-5B
+	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2018 10:39:43 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58940)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=8238c2210=Andrew.Cooper3@citrix.com>)
-	id 1gDUDI-000089-7q
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 08:49:13 -0400
+	(envelope-from <jgross@suse.com>) id 1gDVwC-0003Yu-QH
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:39:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=8238c2210=Andrew.Cooper3@citrix.com>)
-	id 1gDUDC-0001vh-Hi
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 08:49:12 -0400
-Received: from smtp.ctxuk.citrix.com ([185.25.65.24]:16212
-	helo=SMTP.EU.CITRIX.COM)
+	(envelope-from <jgross@suse.com>) id 1gDVw9-0000Si-I0
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:39:40 -0400
+Received: from mx2.suse.de ([195.135.220.15]:54900 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71)
-	(envelope-from <prvs=8238c2210=Andrew.Cooper3@citrix.com>)
-	id 1gDUDA-0001hz-FA
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 08:49:06 -0400
-X-IronPort-AV: E=Sophos;i="5.54,400,1534809600"; d="scan'208";a="80682604"
-Subject: Re: [Xen-devel] [PATCH v2 10/18] xen: setup hypercall page for PVH
-To: Daniel Kiper <daniel.kiper@oracle.com>, Juergen Gross <jgross@suse.com>
-CC: <hans@knorrie.org>, <grub-devel@gnu.org>, <phcoder@gmail.com>,
-	<xen-devel@lists.xen.org>
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gDVw6-0000I7-Uz
+	for grub-devel@gnu.org; Fri, 19 Oct 2018 10:39:35 -0400
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 76318AEC8;
+	Fri, 19 Oct 2018 14:39:30 +0000 (UTC)
+Subject: Re: [Xen-devel] [PATCH v2 07/18] xen: add PVH specific defines to
+	offset.h
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: hans@knorrie.org, grub-devel@gnu.org, phcoder@gmail.com,
+	xen-devel@lists.xen.org
 References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-11-jgross@suse.com>
-	<20181019123014.GG4422@olila.i.net-space.pl>
-From: Andrew Cooper <andrew.cooper3@citrix.com>
+	<20181009110317.6022-8-jgross@suse.com>
+	<20181019115411.GD4422@olila.i.net-space.pl>
+From: Juergen Gross <jgross@suse.com>
 Openpgp: preference=signencrypt
-Autocrypt: addr=andrew.cooper3@citrix.com; prefer-encrypt=mutual; keydata=
-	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
-	6+ahAA==
-Message-ID: <dea68a74-9296-9bfa-766c-c5b08678532e@citrix.com>
-Date: Fri, 19 Oct 2018 13:48:55 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.9.1
+Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
+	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
+Message-ID: <6907132f-2f38-1263-adc6-88691b177052@suse.com>
+Date: Fri, 19 Oct 2018 16:39:29 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.2.1
 MIME-Version: 1.0
-In-Reply-To: <20181019123014.GG4422@olila.i.net-space.pl>
-Content-Type: text/plain; charset="utf-8"
+In-Reply-To: <20181019115411.GD4422@olila.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: de-DE
 Content-Transfer-Encoding: 7bit
-Content-Language: en-GB
-X-ClientProxiedBy: AMSPEX02CAS02.citrite.net (10.69.22.113) To
-	AMSPEX02CL02.citrite.net (10.69.22.126)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 185.25.65.24
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -95,27 +80,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Oct 2018 12:49:13 -0000
+X-List-Received-Date: Fri, 19 Oct 2018 14:39:41 -0000
 
-On 19/10/18 13:30, Daniel Kiper wrote:
-> On Tue, Oct 09, 2018 at 01:03:09PM +0200, Juergen Gross wrote:
->> +
->> +  __arg0 = a0;
->> +  __arg1 = a1;
->> +  __arg2 = a2;
->> +  __arg3 = a3;
->> +  __arg4 = a4;
->> +  asm volatile ("call *%[callno]"
->> +		: "=r" (__res), "+r" (__arg0), "+r" (__arg1), "+r" (__arg2),
->> +		  "+r" (__arg3), "+r" (__arg4)
->> +		: [callno] "a" (&hypercall_page[callno])
->> +		: "memory");
+On 19/10/2018 13:54, Daniel Kiper wrote:
+> On Tue, Oct 09, 2018 at 01:03:06PM +0200, Juergen Gross wrote:
+>> include/grub/offsets.h needs some defines for Xen PVH mode.
+>>
+>> Add them. While at it line up the values in the surrounding lines to
+>> start at the same column.
+>>
+>> Signed-off-by: Juergen Gross <jgross@suse.com>
+>> ---
+>>  include/grub/offsets.h | 21 ++++++++++++---------
+>>  1 file changed, 12 insertions(+), 9 deletions(-)
+>>
+>> diff --git a/include/grub/offsets.h b/include/grub/offsets.h
+>> index 330e4c707..b16353163 100644
+>> --- a/include/grub/offsets.h
+>> +++ b/include/grub/offsets.h
+>> @@ -36,9 +36,10 @@
+>>  #define GRUB_DECOMPRESSOR_I386_PC_MAX_DECOMPRESSOR_SIZE (0x9000-0x8200)
+>>
+>>  /* The segment where the kernel is loaded.  */
+>> -#define GRUB_BOOT_I386_PC_KERNEL_SEG	0x800
+>> +#define GRUB_BOOT_I386_PC_KERNEL_SEG		0x800
+>>
+>> -#define GRUB_KERNEL_I386_PC_LINK_ADDR  0x9000
+>> +#define GRUB_KERNEL_I386_PC_LINK_ADDR		0x9000
+>> +#define GRUB_KERNEL_I386_XENPVH_LINK_ADDR	0x100000
+> 
+> s/XENPVH/XEN_PVH/ In general I prefer XEN_PVH instead of XENPVH.
+> So, please update them all where possible. Not only in this patch.
 
-call hypercall_page + %c[offset]
+Does this apply to path names as well (e.g. include/grub/i386/xenpvh/) ?
+Or do you mean macros/symbols only?
 
-passing [offset] "i" (callno * 32)
+BTW: if yes, this would affect the visible platform name, too.
 
-which gives you a direct call, rather than an indirect one.
 
-~Andrew
+Juergen
 
