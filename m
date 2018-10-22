@@ -1,73 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gDXon-000121-Rc
-	for mharc-grub-devel@gnu.org; Fri, 19 Oct 2018 12:40:09 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40831)
+	id 1gEX4J-0005gQ-8F
+	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2018 06:04:15 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55990)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gDXol-0000zX-5L
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 12:40:08 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1gEX4H-0005gJ-AJ
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 06:04:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gDXod-0006Sx-LZ
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 12:40:04 -0400
-Received: from mx2.suse.de ([195.135.220.15]:48190 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gDXoX-0006JA-6L
-	for grub-devel@gnu.org; Fri, 19 Oct 2018 12:39:56 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id B8AD8AD65;
-	Fri, 19 Oct 2018 16:39:50 +0000 (UTC)
-Subject: Re: [Xen-devel] [PATCH v2 12/18] xen: setup Xen specific data for PVH
-To: =?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
-Cc: grub-devel@gnu.org, hans@knorrie.org, phcoder@gmail.com,
-	daniel.kiper@oracle.com, xen-devel@lists.xen.org
-References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-13-jgross@suse.com>
-	<20181019161015.d6u47uwvvxgiu7lm@mac.bytemobile.com>
-From: Juergen Gross <jgross@suse.com>
-Openpgp: preference=signencrypt
-Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
-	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
-Message-ID: <ceecce6d-b2e7-50b7-2fd0-d6b8ffd56bd3@suse.com>
-Date: Fri, 19 Oct 2018 18:39:50 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.2.1
-MIME-Version: 1.0
-In-Reply-To: <20181019161015.d6u47uwvvxgiu7lm@mac.bytemobile.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+	(envelope-from <dkiper@net-space.pl>) id 1gEX4E-0006Hh-4B
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 06:04:13 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:45823)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gEX4D-0006E0-NH
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 06:04:10 -0400
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
+	id S1876341AbeJVKED (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 22 Oct 2018 12:04:03 +0200
+Date: Mon, 22 Oct 2018 12:04:03 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Goffredo Baroncelli <kreijack@libero.it>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>,
+	linux-btrfs@vger.kernel.org, Goffredo Baroncelli <kreijack@inwind.it>
+Subject: Re: [PATCH 7/9] btrfs: Add support for recovery for a RAID 5 btrfs
+	profiles.
+Message-ID: <20181022100403.GA12705@router-fw-old.i.net-space.pl>
+References: <20181018175541.9532-1-kreijack@libero.it>
+	<20181018175541.9532-8-kreijack@libero.it>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20181018175541.9532-8-kreijack@libero.it>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -79,130 +44,143 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Oct 2018 16:40:08 -0000
+X-List-Received-Date: Mon, 22 Oct 2018 10:04:14 -0000
 
-On 19/10/2018 18:10, Roger Pau Monn=C3=A9 wrote:
-> On Tue, Oct 09, 2018 at 01:03:11PM +0200, Juergen Gross wrote:
->> Initialize the needed Xen specific data. This is:
->>
->> - the Xen start of day page containing the console and Xenstore ring
->>   page PFN and event channel
->> - the grant table
->> - the shared info page
->>
->> Set the RSDP address for the guest from the start_info page passed
->> as boot parameter.
->>
->> Signed-off-by: Juergen Gross <jgross@suse.com>
->> ---
->>  grub-core/kern/i386/xen/pvh.c | 107 +++++++++++++++++++++++++++++++++=
-+++++++++
->>  1 file changed, 107 insertions(+)
->>
->> diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/p=
-vh.c
->> index b4933b454..93ed68245 100644
->> --- a/grub-core/kern/i386/xen/pvh.c
->> +++ b/grub-core/kern/i386/xen/pvh.c
->> @@ -24,6 +24,7 @@
->>  #include <grub/xen.h>
->>  #include <grub/i386/linux.h>
->>  #include <grub/machine/kernel.h>
->> +#include <xen/hvm/params.h>
->>  #include <xen/memory.h>
->> =20
->>  struct xen_machine_mmap_entry
->> @@ -39,6 +40,7 @@ static struct { char _entry[32]; } hypercall_page[12=
-8]
->>    __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
->> =20
->>  static grub_uint32_t xen_cpuid_base;
->> +static struct start_info grub_xen_start_page;
->>  static struct xen_machine_mmap_entry map[128];
->>  static unsigned int nr_map_entries;
->> =20
->> @@ -104,6 +106,36 @@ grub_xen_hypercall (grub_uint32_t callno, grub_ui=
-nt32_t a0,
->>    return __res;
->>  }
->> =20
->> +static grub_uint32_t
->> +grub_xen_get_param (int idx)
->> +{
->> +  struct xen_hvm_param xhv;
->> +  int r;
->> +
->> +  xhv.domid =3D DOMID_SELF;
->> +  xhv.index =3D idx;
->> +  r =3D grub_xen_hypercall (__HYPERVISOR_hvm_op, HVMOP_get_param,
->> +			  (grub_uint32_t) (&xhv), 0, 0, 0, 0);
->> +  if (r < 0)
->> +    grub_xen_early_halt ();
->> +  return xhv.value;
->> +}
->> +
->> +static void *
->> +grub_xen_add_physmap (unsigned int space, void *addr)
->> +{
->> +  struct xen_add_to_physmap xatp;
->> +
->> +  xatp.domid =3D DOMID_SELF;
->> +  xatp.idx =3D 0;
->> +  xatp.space =3D space;
->> +  xatp.gpfn =3D (grub_addr_t) addr >> GRUB_XEN_LOG_PAGE_SIZE;
->> +  if (grub_xen_hypercall (__HYPERVISOR_memory_op, XENMEM_add_to_physm=
-ap,
->> +			  (grub_uint32_t) (&xatp), 0, 0, 0, 0))
->> +    grub_xen_early_halt ();
->> +  return addr;
->> +}
->> +
->>  static void
->>  grub_xen_sort_mmap (void)
->>  {
->> @@ -190,12 +222,87 @@ grub_xen_get_mmap (void)
->>    grub_xen_sort_mmap ();
->>  }
->> =20
->> +static grub_uint64_t
->> +grub_xen_find_page (grub_uint64_t start)
->> +{
->> +  unsigned int i, j;
->> +  grub_uint64_t last =3D start;
->> +
->> +  /* Try to find a e820 map hole below 4G. */
->=20
-> Doing this is kind of dangerous, what if you end up placing something
-> on top of an MMIO region (either emulated or from a real passthrough
-> device)?
+On Thu, Oct 18, 2018 at 07:55:39PM +0200, Goffredo Baroncelli wrote:
+> From: Goffredo Baroncelli <kreijack@inwind.it>
+>
+> Add support for recovery for a RAID 5 btrfs profile. In addition
+> it is added some code as preparatory work for RAID 6 recovery code.
+>
+> Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+> ---
+>  grub-core/fs/btrfs.c | 161 +++++++++++++++++++++++++++++++++++++++++--
+>  1 file changed, 156 insertions(+), 5 deletions(-)
+>
+> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+> index ea97f0502..b277f2904 100644
+> --- a/grub-core/fs/btrfs.c
+> +++ b/grub-core/fs/btrfs.c
+> @@ -29,6 +29,7 @@
+>  #include <minilzo.h>
+>  #include <grub/i18n.h>
+>  #include <grub/btrfs.h>
+> +#include <grub/crypto.h>
+>
+>  GRUB_MOD_LICENSE ("GPLv3+");
+>
+> @@ -665,6 +666,140 @@ btrfs_read_from_chunk (struct grub_btrfs_data *data,
+>      return err;
+>  }
+>
+> +struct raid56_buffer {
+> +  void *buf;
+> +  int  data_is_valid;
+> +};
+> +
+> +static void
+> +rebuild_raid5 (char *dest, struct raid56_buffer *buffers,
+> +	       grub_uint64_t nstripes, grub_uint64_t csize)
+> +{
+> +  grub_uint64_t i;
+> +  int first;
+> +
+> +  for(i = 0; buffers[i].data_is_valid && i < nstripes; i++);
+> +
+> +  if (i == nstripes)
+> +    {
+> +      grub_dprintf ("btrfs", "called rebuild_raid5(), but all disks are OK\n");
+> +      return;
+> +    }
+> +
+> +  grub_dprintf ("btrfs", "rebuilding RAID 5 stripe #%" PRIuGRUB_UINT64_T "\n", i);
+> +
+> +  for (i = 0, first = 1; i < nstripes; i++)
+> +    {
+> +      if (!buffers[i].data_is_valid)
+> +	continue;
+> +
+> +      if (first) {
+> +	grub_memcpy(dest, buffers[i].buf, csize);
+> +	first = 0;
+> +      } else
+> +	grub_crypto_xor (dest, dest, buffers[i].buf, csize);
+> +    }
+> +}
+> +
+> +static grub_err_t
+> +raid56_read_retry (struct grub_btrfs_data *data,
+> +		   struct grub_btrfs_chunk_item *chunk,
+> +		   grub_uint64_t stripe_offset,
+> +		   grub_uint64_t csize, void *buf)
+> +{
+> +  struct raid56_buffer *buffers;
+> +  grub_uint64_t nstripes = grub_le_to_cpu16 (chunk->nstripes);
+> +  grub_uint64_t chunk_type = grub_le_to_cpu64 (chunk->type);
+> +  grub_err_t ret = GRUB_ERR_OUT_OF_MEMORY;
+> +  grub_uint64_t i, failed_devices;
+> +
+> +  buffers = grub_zalloc (sizeof(*buffers) * nstripes);
+> +  if (!buffers)
+> +    goto cleanup;
+> +
+> +  for (i = 0; i < nstripes; i++)
+> +    {
+> +      buffers[i].buf = grub_zalloc (csize);
+> +      if (!buffers[i].buf)
+> +	goto cleanup;
+> +    }
+> +
+> +  for (failed_devices = 0, i = 0; i < nstripes; i++)
+> +    {
+> +      struct grub_btrfs_chunk_stripe *stripe;
+> +      grub_disk_addr_t paddr;
+> +      grub_device_t dev;
+> +      grub_err_t err;
+> +
+> +      /* The struct grub_btrfs_chunk_stripe array lives behind struct
+> +	 grub_btrfs_chunk_item. */
+> +      stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1) + i;
+> +
+> +      paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
+> +      grub_dprintf ("btrfs", "reading paddr %" PRIxGRUB_UINT64_T
+> +                    " from stripe ID %" PRIxGRUB_UINT64_T "\n", paddr,
+> +                    stripe->device_id);
+> +
+> +      dev = find_device (data, stripe->device_id);
+> +      if (!dev)
+> +	{
+> +	  buffers[i].data_is_valid = 0;
 
-Shouldn't those be marked as "Reserved" in the memory map?
+You do not need this and...
 
->=20
->> +  for (i =3D 0; i < nr_map_entries; i++)
->> +    {
->> +      if (last > map[i].addr + map[i].len)
->> +	continue;
->> +      if (last < map[i].addr)
->> +	return last;
->> +      if ((map[i].addr >> 32) || ((map[i].addr + map[i].len) >> 32))
->> +	break;
->> +      last =3D map[i].addr + map[i].len;
->> +    }
->> +    if (i =3D=3D nr_map_entries)
->> +      return last;
->> +
->> +  /* No hole found, use the highest RAM page below 4G and reserve it.=
- */
->=20
-> I would rather use a RAM page and populate if afterwards, so that the
-> memory map returned by the Xen hypercall still matches the current
-> physmap, or else update the memmap using XENMEM_set_memory_map?
->=20
-> This has the nasty side effect of shattering the p2m though.
+> +	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " FAILED (dev ID %"
+> +			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
+> +	  failed_devices++;
+> +	  continue;
+> +	}
+> +
+> +      err = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
+> +			    paddr & (GRUB_DISK_SECTOR_SIZE - 1),
+> +			    csize, buffers[i].buf);
+> +      if (err == GRUB_ERR_NONE)
+> +	{
+> +	  buffers[i].data_is_valid = 1;
+> +	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " OK (dev ID %"
+> +			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
+> +	}
+> +      else
+> +	{
+> +	  buffers[i].data_is_valid = 0;
 
-Right, and this would be a noticeable performance hit.
+...this. grub_zalloc() above did work for you.
 
+> +	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T
+> +			" FAILED (dev ID %" PRIxGRUB_UINT64_T ")\n", i,
 
-Juergen
+s/FAILED/READ FAILED/
+
+Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+Daniel
 
