@@ -1,76 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gEYCQ-0004Jl-Ti
-	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2018 07:16:42 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45374)
+	id 1gEYDz-0005Ro-5p
+	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2018 07:18:19 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45954)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gEYCP-0004Jd-03
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:16:41 -0400
+	(envelope-from <jgross@suse.com>) id 1gEYDx-0005Ri-B6
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:18:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gEYCK-0005gB-Vg
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:16:40 -0400
-Received: from userp2120.oracle.com ([156.151.31.85]:49414)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1gEYCK-0005ZW-Mb
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:16:36 -0400
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
-	by userp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	w9MBDfcH090552; Mon, 22 Oct 2018 11:16:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	content-transfer-encoding : in-reply-to; s=corp-2018-07-02;
-	bh=B5H33yWr1wxSBOwUwnWMLN+fr94Rl9a+tJTuE+V/wMs=;
-	b=YzsGEDhQN+nzqeLSlvgnX/5eyboMBnsMSFORZfkBhXUvG84KYSTbTIeNSumeM8vzki1k
-	2HfsncpNSE/q+yWtCeZ0NeU/nJQXBD5owFwOLBelIJ6L82E5CEQ60bEy4kcl0B7SCCjE
-	RYb4lnUKsaDu1n8CLfLIdx7N97ntHUzqON4SgrXLrVM0nNk5c1fBc8ziSBPZ04FfQWWK
-	FrtG5c0KTaCv/OwAr+MH7aN3xoymhI7Cjjv6yH9YrRzqVrRykOv2Rye9PNaT3s7hPjs0
-	K/Hr+1oGEXcKR9/qofhmGII5IZ1eZsILyd9Q2X1d1O4mH0clt+Ey9GiZ3/vkFmU7pp4U
-	rg== 
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by userp2120.oracle.com with ESMTP id 2n7w0qdqpx-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 22 Oct 2018 11:16:27 +0000
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w9MBGQxF008332
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Mon, 22 Oct 2018 11:16:26 GMT
-Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w9MBGM2c030695;
-	Mon, 22 Oct 2018 11:16:22 GMT
-Received: from olila.i.net-space.pl (/10.175.186.189)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 22 Oct 2018 04:16:21 -0700
-Date: Mon, 22 Oct 2018 13:16:09 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Juergen Gross <jgross@suse.com>
-Cc: Roger Pau =?iso-8859-1?Q?Monn=E9?= <roger.pau@citrix.com>,
-	grub-devel@gnu.org, hans@knorrie.org, phcoder@gmail.com,
-	xen-devel@lists.xen.org
+	(envelope-from <jgross@suse.com>) id 1gEYDs-0007HK-Km
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:18:17 -0400
+Received: from mx2.suse.de ([195.135.220.15]:37662 helo=mx1.suse.de)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gEYDs-0007FD-At
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:18:12 -0400
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id A246CADAB;
+	Mon, 22 Oct 2018 11:18:09 +0000 (UTC)
 Subject: Re: [Xen-devel] [PATCH v2 08/18] xen: add basic hooks for PVH in
 	current code
-Message-ID: <20181022111609.GA4548@olila.i.net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <daniel.kiper@oracle.com>
+Cc: hans@knorrie.org, phcoder@gmail.com, xen-devel@lists.xen.org,
+	=?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
 References: <20181009110317.6022-1-jgross@suse.com>
 	<20181009110317.6022-9-jgross@suse.com>
 	<20181019153327.giznmhrlxxjjmjsb@mac.bytemobile.com>
 	<f932643f-bdce-7bed-55d2-39addfda50d2@suse.com>
+	<20181022111609.GA4548@olila.i.net-space.pl>
+From: Juergen Gross <jgross@suse.com>
+Openpgp: preference=signencrypt
+Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
+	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
+Message-ID: <44d0a813-b568-1135-a002-503935157844@suse.com>
+Date: Mon, 22 Oct 2018 13:18:08 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.2.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <f932643f-bdce-7bed-55d2-39addfda50d2@suse.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9053
-	signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=2
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1807170000 definitions=main-1810220100
+In-Reply-To: <20181022111609.GA4548@olila.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: de-DE
 Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by userp2120.oracle.com id
-	w9MBDfcH090552
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.85
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -82,47 +83,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Oct 2018 11:16:41 -0000
+X-List-Received-Date: Mon, 22 Oct 2018 11:18:18 -0000
 
-On Fri, Oct 19, 2018 at 05:52:44PM +0200, Juergen Gross wrote:
-> On 19/10/2018 17:33, Roger Pau Monn=E9 wrote:
-> > On Tue, Oct 09, 2018 at 01:03:07PM +0200, Juergen Gross wrote:
-> >> Add the hooks to current code needed for Xen PVH.
-> >>
-> >> Signed-off-by: Juergen Gross <jgross@suse.com>
-> >> ---
-> >>  grub-core/kern/i386/xen/pvh.c         | 36 ++++++++++++++++++++++++=
+On 22/10/2018 13:16, Daniel Kiper wrote:
+> On Fri, Oct 19, 2018 at 05:52:44PM +0200, Juergen Gross wrote:
+>> On 19/10/2018 17:33, Roger Pau Monn=C3=A9 wrote:
+>>> On Tue, Oct 09, 2018 at 01:03:07PM +0200, Juergen Gross wrote:
+>>>> Add the hooks to current code needed for Xen PVH.
+>>>>
+>>>> Signed-off-by: Juergen Gross <jgross@suse.com>
+>>>> ---
+>>>>  grub-core/kern/i386/xen/pvh.c         | 36 ++++++++++++++++++++++++=
 +++++++++++
-> >>  grub-core/kern/i386/xen/startup_pvh.S | 29 ++++++++++++++++++++++++=
+>>>>  grub-core/kern/i386/xen/startup_pvh.S | 29 ++++++++++++++++++++++++=
 ++++
-> >>  grub-core/kern/xen/init.c             |  6 ++++++
-> >>  include/grub/i386/xenpvh/kernel.h     | 30 ++++++++++++++++++++++++=
+>>>>  grub-core/kern/xen/init.c             |  6 ++++++
+>>>>  include/grub/i386/xenpvh/kernel.h     | 30 ++++++++++++++++++++++++=
 +++++
-> >>  include/grub/xen.h                    |  6 ++++++
-> >>  5 files changed, 107 insertions(+)
-> >>  create mode 100644 grub-core/kern/i386/xen/pvh.c
-> >>  create mode 100644 grub-core/kern/i386/xen/startup_pvh.S
-> >>  create mode 100644 include/grub/i386/xenpvh/kernel.h
-> >>
-> >> diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen=
+>>>>  include/grub/xen.h                    |  6 ++++++
+>>>>  5 files changed, 107 insertions(+)
+>>>>  create mode 100644 grub-core/kern/i386/xen/pvh.c
+>>>>  create mode 100644 grub-core/kern/i386/xen/startup_pvh.S
+>>>>  create mode 100644 include/grub/i386/xenpvh/kernel.h
+>>>>
+>>>> diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen=
 /pvh.c
-> >> new file mode 100644
-> >> index 000000000..182ef95f9
-> >> --- /dev/null
-> >> +++ b/grub-core/kern/i386/xen/pvh.c
-> >> @@ -0,0 +1,36 @@
-> >> +/*
-> >> + *  GRUB  --  GRand Unified Bootloader
-> >> + *  Copyright (C) 2011  Free Software Foundation, Inc.
-> >
-> > Isn't this header (and the ones below) kind of off at least year
-> > wise?
->
-> Hmm, only a little bit :-)
->
-> Will update.
+>>>> new file mode 100644
+>>>> index 000000000..182ef95f9
+>>>> --- /dev/null
+>>>> +++ b/grub-core/kern/i386/xen/pvh.c
+>>>> @@ -0,0 +1,36 @@
+>>>> +/*
+>>>> + *  GRUB  --  GRand Unified Bootloader
+>>>> + *  Copyright (C) 2011  Free Software Foundation, Inc.
+>>>
+>>> Isn't this header (and the ones below) kind of off at least year
+>>> wise?
+>>
+>> Hmm, only a little bit :-)
+>>
+>> Will update.
+>=20
+> Please do this for all headers in the patchset
 
-Please do this for all headers in the patchset
+That was my plan :-)
 
-Daniel
+
+Juergen
 
