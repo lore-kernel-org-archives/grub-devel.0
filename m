@@ -1,73 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gEYcy-0004zP-US
-	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2018 07:44:08 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:51660)
+	id 1gEYeZ-0005QZ-WB
+	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2018 07:45:48 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52063)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gEYcw-0004yl-IT
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:44:07 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1gEYeX-0005PN-Ra
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:45:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gEYcn-0007kO-97
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:44:03 -0400
-Received: from mx2.suse.de ([195.135.220.15]:41392 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gEYck-0007i3-Nn
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:43:55 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id C00A8ACB8;
-	Mon, 22 Oct 2018 11:43:53 +0000 (UTC)
-Subject: Re: [PATCH v2 13/18] xen: init memory regions for PVH
-To: Daniel Kiper <daniel.kiper@oracle.com>
+	(envelope-from <daniel.kiper@oracle.com>) id 1gEYeP-00005B-RH
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:45:43 -0400
+Received: from userp2120.oracle.com ([156.151.31.85]:44200)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1gEYeP-0008VA-EL
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 07:45:37 -0400
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+	by userp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w9MBiE6W114149; Mon, 22 Oct 2018 11:45:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	in-reply-to; s=corp-2018-07-02;
+	bh=rv1TjKbUGj7qWoa7PVROOB9kiNc/oU5R7r+Fj2F+tk4=;
+	b=nUHTB7jd0N9qTWPW0k60DL3HinZllruR2LzCe899oFxdcjlGuhN44BcJ0KJ+kzdUoTBR
+	qcqtrCzTTFpSJjs7CFz5g5tay4fcbKRqt/Vl5KAY6fgJAL1RiyV1tl0n270fXS3dwTXr
+	PQapNfjKWTcNRzjXXX8WaD8qI1hyfbBq+KZifNraImannFn50yH+8RQiHL+RkwacvIpF
+	0esEVWZQ0QQT6ji5GzIOefc2k3XysXRidiNZUD58mpr1reh071P7cQd4eYGyGfYn1E+8
+	GBuBXqzozcftrburBcebkTxLfoRY0hnc/5HtJo3NhO5AzSts6uvsfMpYyZ/W5NwxSYsf
+	zQ== 
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by userp2120.oracle.com with ESMTP id 2n7w0qdugd-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 22 Oct 2018 11:45:34 +0000
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id w9MBjXJH032287
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Mon, 22 Oct 2018 11:45:34 GMT
+Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
+	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w9MBjXtv005632;
+	Mon, 22 Oct 2018 11:45:33 GMT
+Received: from olila.i.net-space.pl (/10.175.186.189)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Mon, 22 Oct 2018 04:45:33 -0700
+Date: Mon, 22 Oct 2018 13:45:29 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Juergen Gross <jgross@suse.com>
 Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
 	hans@knorrie.org
+Subject: Re: [PATCH v2 15/18] grub-module-verifier: Ignore all_video for xenpvh
+Message-ID: <20181022114529.GE4548@olila.i.net-space.pl>
 References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-14-jgross@suse.com>
-	<20181022113139.GC4548@olila.i.net-space.pl>
-From: Juergen Gross <jgross@suse.com>
-Openpgp: preference=signencrypt
-Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
-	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
-Message-ID: <478b4b66-2218-d475-19c8-24237355e4c6@suse.com>
-Date: Mon, 22 Oct 2018 13:43:53 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.2.1
+	<20181009110317.6022-16-jgross@suse.com>
 MIME-Version: 1.0
-In-Reply-To: <20181022113139.GC4548@olila.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: de-DE
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20181009110317.6022-16-jgross@suse.com>
+User-Agent: Mutt/1.5.21 (2010-09-15)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9053
+	signatures=668683
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1807170000 definitions=main-1810220103
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 156.151.31.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -79,95 +75,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Oct 2018 11:44:07 -0000
+X-List-Received-Date: Mon, 22 Oct 2018 11:45:46 -0000
 
-On 22/10/2018 13:31, Daniel Kiper wrote:
-> On Tue, Oct 09, 2018 at 01:03:12PM +0200, Juergen Gross wrote:
->> Add all usable memory regions to grub memory management and add the
->> needed mmap iterate code.
-> 
-> I am missing a few words why this patch is needed. Especially why
-> grub_machine_mmap_iterate() has to belong to this patch. However,
-> I think that it should be introduced by patch in which
-> grub_machine_mmap_iterate() is used at some point.
+On Tue, Oct 09, 2018 at 01:03:14PM +0200, Juergen Gross wrote:
+> From: Hans van Kranenburg <hans@knorrie.org>
+>
+> This solves the build failing with "Error: no symbol table and no
+> .moddeps section"
+>
+> Also see:
+> - 6371e9c10433578bb236a8284ddb9ce9e201eb59
+> - https://savannah.gnu.org/bugs/?49012
+>
+> Signed-off-by: Hans van Kranenburg <hans@knorrie.org>
 
-That would again lead to one giant PVH patch which you didn't like.
+Except s/xenpvh/xen_pvh/ Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-grub_machine_mmap_iterate() is being used by grub common code like
-grub-core/lib/relocator.c or grub-core/mmap/mmap.c
-
-grub_machine_mmap_iterate() belongs into this patch as it is the
-main user of the memory map introduced here.
-
-
-Juergen
-
-> 
->> As we are running in 32-bit mode don't add memory above 4GB.
->>
->> Signed-off-by: Juergen Gross <jgross@suse.com>
->> ---
->>  grub-core/kern/i386/xen/pvh.c | 35 +++++++++++++++++++++++++++++++++++
->>  1 file changed, 35 insertions(+)
->>
->> diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.c
->> index 93ed68245..c4a8bccf4 100644
->> --- a/grub-core/kern/i386/xen/pvh.c
->> +++ b/grub-core/kern/i386/xen/pvh.c
->> @@ -222,6 +222,30 @@ grub_xen_get_mmap (void)
->>    grub_xen_sort_mmap ();
->>  }
->>
->> +static void
->> +grub_xen_mm_init_regions (void)
->> +{
->> +  grub_uint64_t modend, from, to;
->> +  unsigned int i;
->> +
->> +  modend = grub_modules_get_end ();
->> +
->> +  for (i = 0; i < nr_map_entries; i++)
->> +    {
->> +      if (map[i].type != GRUB_MEMORY_AVAILABLE)
->> +        continue;
->> +      from = map[i].addr;
->> +      to = from + map[i].len;
->> +      if (from < modend)
->> +        from = modend;
->> +      if (from >= to || from >= 0x100000000ULL)
->> +        continue;
->> +      if (to > 0x100000000ULL)
->> +        to = 0x100000000ULL;
->> +      grub_mm_init_region ((void *) (grub_addr_t) from, to - from);
->> +    }
->> +}
->> +
->>  static grub_uint64_t
->>  grub_xen_find_page (grub_uint64_t start)
->>  {
->> @@ -302,10 +326,21 @@ grub_xen_setup_pvh (void)
->>    grub_xen_shared_info = grub_xen_add_physmap (XENMAPSPACE_shared_info,
->>  					       (void *) par);
->>
->> +  grub_xen_mm_init_regions ();
->> +
->>    grub_rsdp_addr = pvh_start_info->rsdp_paddr;
->>  }
->>
->>  grub_err_t
->>  grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
->>  {
->> +  unsigned int i;
->> +
->> +  for (i = 0; i < nr_map_entries; i++)
->> +    {
->> +      if (map[i].len && hook (map[i].addr, map[i].len, map[i].type, hook_data))
->> +        break;
->> +    }
->> +
->> +  return GRUB_ERR_NONE;
-> 
-> Daniel
-> 
-
+Daniel
 
