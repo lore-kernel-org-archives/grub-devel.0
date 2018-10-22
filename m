@@ -1,96 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gEe2Q-0002FD-O3
-	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2018 13:30:47 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50845)
+	id 1gEe39-0002hP-4E
+	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2018 13:31:32 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51036)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1gEe2O-0002DH-0V
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 13:30:44 -0400
+	(envelope-from <kreijack@libero.it>) id 1gEe33-0002cP-9c
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 13:31:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <kreijack@libero.it>) id 1gEe2K-0007T0-So
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 13:30:43 -0400
-Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:42590
+	(envelope-from <kreijack@libero.it>) id 1gEe2u-0007vV-KK
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 13:31:23 -0400
+Received: from smtp-34-i6.italiaonline.it ([213.209.14.34]:37815
 	helo=libero.it)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1gEe2K-00070f-LN
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 13:30:40 -0400
+	(Exim 4.71) (envelope-from <kreijack@libero.it>) id 1gEe2u-00073w-9O
+	for grub-devel@gnu.org; Mon, 22 Oct 2018 13:31:16 -0400
 Received: from venice.bhome ([94.38.16.140]) by smtp-34.iol.local with ESMTPA
-	id Ee2JgPeXD8KmnEe2Kgfk0h; Mon, 22 Oct 2018 19:30:40 +0200
+	id Ee1mgPeG98KmnEe1qgfjry; Mon, 22 Oct 2018 19:30:10 +0200
 x-libjamoibt: 1601
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=libero.it; s=s2014;
-	t=1540229440; bh=ok0ky/8Va1xziLW16tsCJ7Q5pJ07lKGFe9BtTvfVgfg=;
-	h=Reply-To:Subject:References:Cc:To:From:Date:In-Reply-To;
-	b=tccriehsDFfVALVckNs+JrzyJKM3zGvr4pS12liAXipZJml8ybYH2mAwZktmn9SLz
-	sI+w08t4Dbig1j14VAEYmIvY9u34m1Z5WVwIxwlqAcaQc3es2gCv9PKhAeMO+RfKkZ
-	GwxfAX8GLrUskclejGfS0f4aSxJVK5TeNyQ/godm6BpR4eUrNORLvsOsKz37wITUd4
-	UrEvI5PKZnpdBcjT40sl8dk/KGwehFkJq7JEMPFVOaaocN76BEzXs38qooiM664bxT
-	VSSJAAazigFGkyEOXnelHPofQjJ9EFDt7YXDhixHEGnTHRXLgFhV04fDLWTL50pOhk
-	HxQQwLMWG504w==
+	t=1540229410; bh=DvsKvToV8rNLNcM58/t/dOylA7ZRdlxwc4fLGXCKzgs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=E7PlTAoCEO9rSRU/63qJ4YpBtR014772dqtlfZl1+uBDSRtMzgs5vaCkuYYI749qi
+	UvLjXHZdhyTmUR46wWtTTqzhBpAEqQMoL29ehJlqQaPbGezIHhiD6A5WRhyphQ1jji
+	q3OcNR+psgehPjgmUAtePwaQkM/pdss75ZxxwSRQZ7fN5wpE+V8jGQXCHWaSKuWHCX
+	sARaP8Y4QzNi42P50UAE7k7BahGKrLhSQpehNfYbJoprIq1BXczMJAoii+l2vagRwI
+	W/kp55/5O/KdsPr6hypWJrx5q/UKUfvcy469YQowRxlQS5NGaz0QPA0XsiDjH4Sivc
+	WCbBKRHdPvbow==
 X-CNFS-Analysis: v=2.3 cv=ZbLMyfdA c=1 sm=1 tr=0
 	a=nqgIlLay6LNLiZJCVl9G2Q==:117 a=nqgIlLay6LNLiZJCVl9G2Q==:17
-	a=IkcTkHD0fZMA:10 a=mDV3o1hIAAAA:8 a=XHkfglfqmqLr3pkLJtsA:9
-	a=QEXdDO2ut3YA:10 a=_FVE-zBwftR9WsbkzFJk:22
-Reply-To: kreijack@inwind.it
-Subject: Re: [PATCH V10] Add support for BTRFS raid5/6 to GRUB
-References: <20181018175541.9532-1-kreijack@libero.it>
-	<20181022110245.GB12705@router-fw-old.i.net-space.pl>
-Cc: grub-devel@gnu.org
-To: Daniel Kiper <dkiper@net-space.pl>
+	a=yPCof4ZbAAAA:8 a=CeMkgl4g4FRAAXCLeEgA:9
 From: Goffredo Baroncelli <kreijack@libero.it>
-Openpgp: preference=signencrypt
-Autocrypt: addr=kreijack@libero.it; prefer-encrypt=mutual; keydata=
-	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
-Message-ID: <0f9830eb-5636-2459-4a32-0d3e601f9344@libero.it>
-Date: Mon, 22 Oct 2018 19:30:39 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.2.1
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <dkiper@net-space.pl>, linux-btrfs@vger.kernel.org,
+	Goffredo Baroncelli <kreijack@inwind.it>
+Subject: [PATCH 7/9] btrfs: Add support for recovery for a RAID 5 btrfs
+	profiles.
+Date: Mon, 22 Oct 2018 19:29:37 +0200
+Message-Id: <20181022172938.7936-8-kreijack@libero.it>
+X-Mailer: git-send-email 2.19.1
+In-Reply-To: <20181022172938.7936-1-kreijack@libero.it>
+References: <20181022172938.7936-1-kreijack@libero.it>
 MIME-Version: 1.0
-In-Reply-To: <20181022110245.GB12705@router-fw-old.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4wfHu9aOL4HD7NxTvmV+3TxFHGzwb3BfDdImQHxeU4nWxNVZLMm2kVw1b20TyrOpF7Wq0ZXk4Xqkq9bnkU1yFFW1TwvtajHiREjfKB3MXdS/QJ4P+BNduO
-	trW/hw+LBjuKUhSelDEe5VOteVsftso8RtBQMQyveWgpj7M//zVUE+CYwj0xVhuEF/0T4phVZg0/xQ==
+X-CMAE-Envelope: MS4wfGDWjgNbXbf3OBVhZYY1SNXx0zJ+aeGIr4xevcNmkDBHWvZIXRICLvotT5goHlP+azFdky998YxTXym1l5/C4IrynQDpF8e5k28VzA6T5PnHxCIeNvmI
+	LfZT+XMQHhijHJ4WjeKfVXA34dVMzDRu8FUGuM8cFJF0PvoQ1cf+xGoNipH08AM9NgY1TIgQg3K9karYwNFSRPWcfBBFwoPjkz6G70O9p2hONawTHRQooEfr
+	oP0AFRi2ZSUtWX2eCObhDCiORXa5B+uzoSwmK0XZh1o=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 213.209.14.34
 X-BeenThere: grub-devel@gnu.org
@@ -104,40 +57,217 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Oct 2018 17:30:45 -0000
+X-List-Received-Date: Mon, 22 Oct 2018 17:31:28 -0000
 
-On 22/10/2018 13.02, Daniel Kiper wrote:
-> On Thu, Oct 18, 2018 at 07:55:32PM +0200, Goffredo Baroncelli wrote:
->>
->> Hi All,
->>
->> the aim of this patches set is to provide support for a BTRFS raid5/6
->> filesystem in GRUB.
-[...]
-> 
-> In general whole patch series LGTM. +/- some nit picks including changes
-> for patch #7. If you are OK with them and there are no objections then
-> I will apply the patches in a week or so.
+From: Goffredo Baroncelli <kreijack@inwind.it>
 
-Good news; I will update the patch 7 and I will send patches set v11
+Add support for recovery for a RAID 5 btrfs profile. In addition
+it is added some code as preparatory work for RAID 6 recovery code.
 
+Signed-off-by: Goffredo Baroncelli <kreijack@inwind.it>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+ grub-core/fs/btrfs.c | 159 +++++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 154 insertions(+), 5 deletions(-)
 
-BR
-G.Baroncelli
-
-> 
-> Thank you for doing the work.
-> 
-> Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
-
-
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+index ea97f0502..965888da4 100644
+--- a/grub-core/fs/btrfs.c
++++ b/grub-core/fs/btrfs.c
+@@ -29,6 +29,7 @@
+ #include <minilzo.h>
+ #include <grub/i18n.h>
+ #include <grub/btrfs.h>
++#include <grub/crypto.h>
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+@@ -665,6 +666,138 @@ btrfs_read_from_chunk (struct grub_btrfs_data *data,
+     return err;
+ }
+ 
++struct raid56_buffer {
++  void *buf;
++  int  data_is_valid;
++};
++
++static void
++rebuild_raid5 (char *dest, struct raid56_buffer *buffers,
++	       grub_uint64_t nstripes, grub_uint64_t csize)
++{
++  grub_uint64_t i;
++  int first;
++
++  for(i = 0; buffers[i].data_is_valid && i < nstripes; i++);
++
++  if (i == nstripes)
++    {
++      grub_dprintf ("btrfs", "called rebuild_raid5(), but all disks are OK\n");
++      return;
++    }
++
++  grub_dprintf ("btrfs", "rebuilding RAID 5 stripe #%" PRIuGRUB_UINT64_T "\n", i);
++
++  for (i = 0, first = 1; i < nstripes; i++)
++    {
++      if (!buffers[i].data_is_valid)
++	continue;
++
++      if (first) {
++	grub_memcpy(dest, buffers[i].buf, csize);
++	first = 0;
++      } else
++	grub_crypto_xor (dest, dest, buffers[i].buf, csize);
++    }
++}
++
++static grub_err_t
++raid56_read_retry (struct grub_btrfs_data *data,
++		   struct grub_btrfs_chunk_item *chunk,
++		   grub_uint64_t stripe_offset,
++		   grub_uint64_t csize, void *buf)
++{
++  struct raid56_buffer *buffers;
++  grub_uint64_t nstripes = grub_le_to_cpu16 (chunk->nstripes);
++  grub_uint64_t chunk_type = grub_le_to_cpu64 (chunk->type);
++  grub_err_t ret = GRUB_ERR_OUT_OF_MEMORY;
++  grub_uint64_t i, failed_devices;
++
++  buffers = grub_zalloc (sizeof(*buffers) * nstripes);
++  if (!buffers)
++    goto cleanup;
++
++  for (i = 0; i < nstripes; i++)
++    {
++      buffers[i].buf = grub_zalloc (csize);
++      if (!buffers[i].buf)
++	goto cleanup;
++    }
++
++  for (failed_devices = 0, i = 0; i < nstripes; i++)
++    {
++      struct grub_btrfs_chunk_stripe *stripe;
++      grub_disk_addr_t paddr;
++      grub_device_t dev;
++      grub_err_t err;
++
++      /* The struct grub_btrfs_chunk_stripe array lives behind struct
++	 grub_btrfs_chunk_item. */
++      stripe = (struct grub_btrfs_chunk_stripe *) (chunk + 1) + i;
++
++      paddr = grub_le_to_cpu64 (stripe->offset) + stripe_offset;
++      grub_dprintf ("btrfs", "reading paddr %" PRIxGRUB_UINT64_T
++                    " from stripe ID %" PRIxGRUB_UINT64_T "\n", paddr,
++                    stripe->device_id);
++
++      dev = find_device (data, stripe->device_id);
++      if (!dev)
++	{
++	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " FAILED (dev ID %"
++			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
++	  failed_devices++;
++	  continue;
++	}
++
++      err = grub_disk_read (dev->disk, paddr >> GRUB_DISK_SECTOR_BITS,
++			    paddr & (GRUB_DISK_SECTOR_SIZE - 1),
++			    csize, buffers[i].buf);
++      if (err == GRUB_ERR_NONE)
++	{
++	  buffers[i].data_is_valid = 1;
++	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T " OK (dev ID %"
++			PRIxGRUB_UINT64_T ")\n", i, stripe->device_id);
++	}
++      else
++	{
++	  grub_dprintf ("btrfs", "stripe %" PRIuGRUB_UINT64_T
++			" READ FAILED (dev ID %" PRIxGRUB_UINT64_T ")\n", i,
++			stripe->device_id);
++	  failed_devices++;
++	}
++    }
++
++  if (failed_devices > 1 && (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID5))
++    {
++      grub_dprintf ("btrfs",
++		    "not enough disks for RAID 5: total %" PRIuGRUB_UINT64_T
++		    ", missing %" PRIuGRUB_UINT64_T "\n",
++		    nstripes, failed_devices);
++      ret = GRUB_ERR_READ_ERROR;
++      goto cleanup;
++    }
++  else
++    grub_dprintf ("btrfs",
++		  "enough disks for RAID 5: total %"
++		  PRIuGRUB_UINT64_T ", missing %" PRIuGRUB_UINT64_T "\n",
++		  nstripes, failed_devices);
++
++  /* We have enough disks. So, rebuild the data. */
++  if (chunk_type & GRUB_BTRFS_CHUNK_TYPE_RAID5)
++    rebuild_raid5 (buf, buffers, nstripes, csize);
++  else
++    grub_dprintf ("btrfs", "called rebuild_raid6(), NOT IMPLEMENTED\n");
++
++  ret = GRUB_ERR_NONE;
++ cleanup:
++  if (buffers)
++    for (i = 0; i < nstripes; i++)
++	grub_free (buffers[i].buf);
++  grub_free (buffers);
++
++  return ret;
++}
++
+ static grub_err_t
+ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 			 void *buf, grub_size_t size, int recursion_depth)
+@@ -742,6 +875,10 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 	grub_uint16_t nstripes;
+ 	unsigned redundancy = 1;
+ 	unsigned i, j;
++	int is_raid56;
++
++	is_raid56 = !!(grub_le_to_cpu64 (chunk->type) &
++		       GRUB_BTRFS_CHUNK_TYPE_RAID5);
+ 
+ 	if (grub_le_to_cpu64 (chunk->size) <= off)
+ 	  {
+@@ -921,17 +1058,29 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+ 	    grub_dprintf ("btrfs", "reading laddr 0x%" PRIxGRUB_UINT64_T "\n",
+ 			  addr);
+ 
+-	    for (i = 0; i < redundancy; i++)
++	    if (is_raid56)
+ 	      {
+ 		err = btrfs_read_from_chunk (data, chunk, stripen,
+ 					     stripe_offset,
+-					     i,     /* redundancy */
++					     0,     /* no mirror */
+ 					     csize, buf);
+-		if (!err)
+-		  break;
+ 		grub_errno = GRUB_ERR_NONE;
++		if (err)
++		  err = raid56_read_retry (data, chunk, stripe_offset,
++					   csize, buf);
+ 	      }
+-	    if (i != redundancy)
++	    else
++	      for (i = 0; i < redundancy; i++)
++		{
++		  err = btrfs_read_from_chunk (data, chunk, stripen,
++					       stripe_offset,
++					       i,     /* redundancy */
++					       csize, buf);
++		  if (!err)
++		    break;
++		  grub_errno = GRUB_ERR_NONE;
++		}
++	    if (!err)
+ 	      break;
+ 	  }
+ 	if (err)
 -- 
-gpg @keyserver.linux.it: Goffredo Baroncelli <kreijackATinwind.it>
-Key fingerprint BBF5 1610 0B64 DAC6 5F7D  17B2 0EDA 9B37 8B82 E0B5
+2.19.1
+
 
