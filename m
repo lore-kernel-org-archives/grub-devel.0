@@ -1,124 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gEgDB-0003RE-73
-	for mharc-grub-devel@gnu.org; Mon, 22 Oct 2018 15:50:01 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55377)
+	id 1gEwIj-0008Tj-9v
+	for mharc-grub-devel@gnu.org; Tue, 23 Oct 2018 09:00:49 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43904)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=3833375829=terrelln@fb.com>) id 1gEgD9-0003QL-N9
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 15:50:00 -0400
+	(envelope-from <pmenzel@molgen.mpg.de>) id 1gEwIb-0008T5-9w
+	for grub-devel@gnu.org; Tue, 23 Oct 2018 09:00:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=3833375829=terrelln@fb.com>) id 1gEgD5-000567-MC
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 15:49:59 -0400
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:39928
-	helo=mx0a-00082601.pphosted.com)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <prvs=3833375829=terrelln@fb.com>)
-	id 1gEgD5-00052X-Cp
-	for grub-devel@gnu.org; Mon, 22 Oct 2018 15:49:55 -0400
-Received: from pps.filterd (m0001255.ppops.net [127.0.0.1])
-	by mx0b-00082601.pphosted.com (8.16.0.22/8.16.0.22) with SMTP id
-	w9MJgph5004041; Mon, 22 Oct 2018 12:49:53 -0700
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.com;
-	h=from : to : cc : subject
-	: date : message-id : references : in-reply-to : content-type :
-	content-id
-	: content-transfer-encoding : mime-version; s=facebook;
-	bh=mzXYXIxErM4QXmq0S+4uUd3yxST3zsmreXS2pRr36Uw=;
-	b=VsJ8rlPKTvMdF1WAs9coJ37W4470okvRsfhMB1w0yPlOrHKXZyYKqxTn02okiz4Nwe2S
-	1ncui6xASNG9wOIFFrgVbdZBiHoOG4GKYiIyGA6lnTsklSIhVcgtxrds5UnHtxRfw3ud
-	WQRKr93THWXYGhzvtrO6jTjKCq1qzklB4EY= 
-Received: from maileast.thefacebook.com ([199.201.65.23])
-	by mx0b-00082601.pphosted.com with ESMTP id 2n9kamrgvc-3
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NOT);
-	Mon, 22 Oct 2018 12:49:53 -0700
-Received: from frc-hub02.TheFacebook.com (2620:10d:c021:18::172) by
-	frc-hub02.TheFacebook.com (2620:10d:c021:18::172) with Microsoft SMTP
-	Server
-	(version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id
-	15.1.1531.3; Mon, 22 Oct 2018 12:49:42 -0700
-Received: from FRC-CHUB08.TheFacebook.com (2620:10d:c021:18::27) by
-	frc-hub02.TheFacebook.com (2620:10d:c021:18::172) with Microsoft SMTP
-	Server (version=TLS1_0,
-	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.1.1531.3
-	via Frontend Transport; Mon, 22 Oct 2018 12:49:42 -0700
-Received: from NAM04-CO1-obe.outbound.protection.outlook.com (192.168.183.28)
-	by o365-in.thefacebook.com (192.168.177.28) with Microsoft SMTP
-	Server (TLS) id 14.3.361.1; Mon, 22 Oct 2018 15:49:42 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.onmicrosoft.com;
-	s=selector1-fb-com;
-	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
-	bh=mzXYXIxErM4QXmq0S+4uUd3yxST3zsmreXS2pRr36Uw=;
-	b=JNJAA8KV1qcXk+q7rRrb9Vb2LiXpiXZm/hF8LPtCUOcOcctddIIkWECficBtLJwFyYHQy00Dv4CHLNRprrLJW7WEkp99ZySvIMI2y5zDJOx4f+ihPWahe8qcu7nxlI0+DHZQUAHEYGBDXYhKxQVgw6EDSQZf/iUnXA8Te6QXK1k=
-Received: from MW2PR1501MB1993.namprd15.prod.outlook.com (52.132.149.157) by
-	MW2PR1501MB2010.namprd15.prod.outlook.com (52.132.150.10) with
-	Microsoft SMTP
-	Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
-	15.20.1250.30; Mon, 22 Oct 2018 19:49:40 +0000
-Received: from MW2PR1501MB1993.namprd15.prod.outlook.com
-	([fe80::c554:8f41:4255:796f]) by
-	MW2PR1501MB1993.namprd15.prod.outlook.com
-	([fe80::c554:8f41:4255:796f%3]) with mapi id 15.20.1228.035;
-	Mon, 22 Oct 2018 19:49:40 +0000
-From: Nick Terrell <terrelln@fb.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-CC: Goffredo Baroncelli <kreijack@libero.it>, "grub-devel@gnu.org"
-	<grub-devel@gnu.org>, "linux-btrfs@vger.kernel.org"
-	<linux-btrfs@vger.kernel.org>
-Subject: Re: [PATCH V10] Add support for BTRFS raid5/6 to GRUB
-Thread-Topic: [PATCH V10] Add support for BTRFS raid5/6 to GRUB
-Thread-Index: AQHUZwvvbJJ9n5zCI0CDZBw0UCcub6UrH22AgACTN4A=
-Date: Mon, 22 Oct 2018 19:49:40 +0000
-Message-ID: <2F6AF0F1-DD4A-4406-9319-431CB1783BF5@fb.com>
-References: <20181018175541.9532-1-kreijack@libero.it>
-	<20181022110245.GB12705@router-fw-old.i.net-space.pl>
-In-Reply-To: <20181022110245.GB12705@router-fw-old.i.net-space.pl>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [2620:10d:c090:200::6:758e]
-x-ms-publictraffictype: Email
-x-microsoft-exchange-diagnostics: 1; MW2PR1501MB2010;
-	20:uWOaf7Nbuohj4CX30QlbpnszHUI16mcwjD43HqPAqqppLgbq6FbHscp0jbcAyLSK4AcrFZsOHSnGsYJQabvp+ppIoTAoXCD5m01VGflGNb9+uSf39tSS6N5zzUMjBkyfYcS+Xg22xd0nqWiuekLbW1LhUfujOSUgabMZDKOwlCE=
-x-ms-exchange-antispam-srfa-diagnostics: SOS;
-x-ms-office365-filtering-correlation-id: 90a0aa47-8dc1-4256-4942-08d63857819d
-x-microsoft-antispam: BCL:0; PCL:0;
-	RULEID:(7020095)(4652040)(8989299)(4534185)(4627221)(201703031133081)(201702281549075)(8990200)(5600074)(711020)(2017052603328)(7153060)(7193020);
-	SRVR:MW2PR1501MB2010; 
-x-ms-traffictypediagnostic: MW2PR1501MB2010:
-x-microsoft-antispam-prvs: <MW2PR1501MB20109D136B14E52C6BD94033ABF40@MW2PR1501MB2010.namprd15.prod.outlook.com>
-x-exchange-antispam-report-test: UriScan:(163750095850);
-x-ms-exchange-senderadcheck: 1
-x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
-	RULEID:(8211001083)(6040522)(2401047)(8121501046)(5005006)(3002001)(3231355)(11241501184)(944501410)(52105095)(10201501046)(93006095)(93001095)(148016)(149066)(150057)(6041310)(201703131423095)(201702281528075)(20161123555045)(201703061421075)(201703061406153)(20161123558120)(20161123562045)(20161123564045)(20161123560045)(201708071742011)(7699051)(76991095);
-	SRVR:MW2PR1501MB2010; BCL:0; PCL:0; RULEID:;
-	SRVR:MW2PR1501MB2010; 
-x-forefront-prvs: 08331F819E
-x-forefront-antispam-report: SFV:NSPM;
-	SFS:(10019020)(346002)(376002)(39860400002)(366004)(396003)(136003)(53754006)(199004)(189003)(68736007)(33656002)(316002)(305945005)(8676002)(229853002)(14454004)(86362001)(6512007)(82746002)(97736004)(6116002)(6916009)(478600001)(71190400001)(71200400001)(83716004)(5250100002)(36756003)(5660300001)(6436002)(102836004)(446003)(105586002)(8936002)(106356001)(46003)(2616005)(6506007)(4326008)(2906002)(11346002)(53546011)(2900100001)(99286004)(486006)(476003)(6486002)(186003)(81156014)(7736002)(81166006)(256004)(6246003)(53936002)(54906003)(25786009)(76176011)(14444005);
-	DIR:OUT; SFP:1102; SCL:1; SRVR:MW2PR1501MB2010;
-	H:MW2PR1501MB1993.namprd15.prod.outlook.com; FPR:; SPF:None;
-	LANG:en; PTR:InfoNoRecords; A:1; MX:1; 
-received-spf: None (protection.outlook.com: fb.com does not designate
-	permitted sender hosts)
-x-microsoft-antispam-message-info: nrRlGyUpeVCSDQTf47cqu+fJ7skyBJWc7OLNw2aeKW7giT+sDckUKM0nFONTtuNKyH4rU0FmUAgXEe9z9sZ+xjlZGF0D0wPTlcpR7eSBo6FOQL4dWY81cPm5FUInXTssGSNzLsjc4InWXX+/hd1B8I/mvH2m366G4d7TALZQGgyfUCaDdsp0PhLNVWBE+DdovmM5/RPva5kKbYjMxs/x6fLorICHtJVghTxyFtobnWW8ae3jZ9UPeDS12ENhk4cFVbAhfkbwhvu3/k4GQlxyNJeDCNzNQ4wYPuePAe5KT5pjSxCAa1lI+rtpC6MOM4kAlGYZZUiYZAa2Z3jx5s7hM7g/ZJ34W/vz5V1y7D9h+W0=
-spamdiagnosticoutput: 1:99
-spamdiagnosticmetadata: NSPM
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <EF8C8EACAD781840B3828C61469322CC@namprd15.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
+	(envelope-from <pmenzel@molgen.mpg.de>) id 1gEwIV-00080x-Lb
+	for grub-devel@gnu.org; Tue, 23 Oct 2018 09:00:41 -0400
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:53991 helo=mx1.molgen.mpg.de)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
+	id 1gEwIV-0007UZ-8z
+	for grub-devel@gnu.org; Tue, 23 Oct 2018 09:00:35 -0400
+Received: from keineahnung.molgen.mpg.de (keineahnung.molgen.mpg.de
+	[141.14.17.193])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+	(No client certificate requested) (Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 5CB622012BAC02;
+	Tue, 23 Oct 2018 15:00:13 +0200 (CEST)
+To: grub-devel@gnu.org
+Cc: pkg-grub-devel@alioth-lists.debian.net
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Subject: [PATCH] unix/platform: Initialize variable to fix grub-install on
+	UEFI system
+Message-ID: <a3884beb-96a3-357b-abcb-44337148ef27@molgen.mpg.de>
+Date: Tue, 23 Oct 2018 15:00:13 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.9.1
 MIME-Version: 1.0
-X-MS-Exchange-CrossTenant-Network-Message-Id: 90a0aa47-8dc1-4256-4942-08d63857819d
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Oct 2018 19:49:40.5820 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 8ae927fe-1255-47a7-a2af-5f3a069daaa2
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW2PR1501MB2010
-X-OriginatorOrg: fb.com
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
-	definitions=2018-10-22_11:, , signatures=0
-X-Proofpoint-Spam-Reason: safe
-X-FB-Internal: Safe
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 67.231.153.30
+Content-Type: multipart/signed; protocol="application/pkcs7-signature";
+	micalg=sha-256; boundary="------------ms040201000600050309030604"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 141.14.17.11
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -130,49 +44,182 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 22 Oct 2018 19:50:00 -0000
+X-List-Received-Date: Tue, 23 Oct 2018 13:00:48 -0000
+
+This is a cryptographically signed message in MIME format.
+
+--------------ms040201000600050309030604
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
+
+Date: Tue, 23 Oct 2018 14:37:57 +0200
+
+On a UEFI system, were no boot entry *grub* is present, currently,
+`grub-install` fails with an error.
+
+    $ efibootmgr
+    BootCurrent: 0000
+    Timeout: 0 seconds
+    BootOrder: 0001,0006,0003,0004,0005
+    Boot0001  Diskette Drive
+    Boot0003* USB Storage Device
+    Boot0004* CD/DVD/CD-RW Drive
+    Boot0005  Onboard NIC
+    Boot0006* WDC WD2500AAKX-75U6AA0
+    $ sudo grub-install /dev/sda
+    Installing for x86_64-efi platform.
+    grub-install: error: efibootmgr failed to register the boot entry: Un=
+known error 22020.
+
+The error code is always different, and the error message (incorrectly)
+points to efibootmgr.
+
+But, the error is in GRUB=E2=80=99s function
+`grub_install_remove_efi_entries_by_distributor()`, where the variable
+`rc` for the return value, is uninitialized and never set, when no boot
+entry for the distributor is found.
+
+The content of that uninitialized variable is then returned as the error
+code of efibootmgr.
+
+Set the variable to 0, so that success is returned, when no entry needs
+to be deleted.
+
+Tested on Dell OptiPlex 7010 with firmware A28.
+
+    $ sudo ./grub-install /dev/sda
+    Installing for x86_64-efi platform.
+    Installation finished. No error reported.
+
+[1]: https://github.com/rhboot/efibootmgr/issues/100
+
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
+ grub-core/osdep/unix/platform.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/grub-core/osdep/unix/platform.c b/grub-core/osdep/unix/platf=
+orm.c
+index ca448bc11..55b8f4016 100644
+--- a/grub-core/osdep/unix/platform.c
++++ b/grub-core/osdep/unix/platform.c
+@@ -85,7 +85,7 @@ grub_install_remove_efi_entries_by_distributor (const c=
+har *efi_distributor)
+   pid_t pid =3D grub_util_exec_pipe ((const char * []){ "efibootmgr", NU=
+LL }, &fd);
+   char *line =3D NULL;
+   size_t len =3D 0;
+-  int rc;
++  int rc =3D 0;
+=20
+   if (!pid)
+     {
+--=20
+2.17.1
 
 
+--------------ms040201000600050309030604
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
-> On Oct 22, 2018, at 4:02 AM, Daniel Kiper <dkiper@net-space.pl> wrote:
->=20
-> On Thu, Oct 18, 2018 at 07:55:32PM +0200, Goffredo Baroncelli wrote:
->>=20
->> Hi All,
->>=20
->> the aim of this patches set is to provide support for a BTRFS raid5/6
->> filesystem in GRUB.
->>=20
->> The first patch, implements the basic support for raid5/6. I.e this work=
-s when
->> all the disks are present.
->>=20
->> The next 5 patches, are preparatory ones.
->>=20
->> The 7th patch implements the raid5 recovery for btrfs (i.e. handling the
->> disappearing of 1 disk).
->> The 8th patch makes the code for handling the raid6 recovery more generi=
-c.
->> The last one implements the raid6 recovery for btrfs (i.e. handling the
->> disappearing up to two disks).
->>=20
->> I tested the code in grub-emu, and it works both with all the disks,
->> and with some disks missing. I checked the crc32 calculated from grub an=
-d
->> from linux and these matched. Finally I checked if the support for md ra=
-id6
->> still works properly, and it does (with all drives and with up to 2 driv=
-es
->> missing)
->>=20
->> Comments are welcome.
->=20
-> In general whole patch series LGTM. +/- some nit picks including changes
-> for patch #7. If you are OK with them and there are no objections then
-> I will apply the patches in a week or so.
-
-Awesome! I'll look for the update and send an rebased version of the zstd
-patch set when it is out.
-
--Nick=
+MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCC
+EFowggUSMIID+qADAgECAgkA4wvV+K8l2YEwDQYJKoZIhvcNAQELBQAwgYIxCzAJBgNVBAYT
+AkRFMSswKQYDVQQKDCJULVN5c3RlbXMgRW50ZXJwcmlzZSBTZXJ2aWNlcyBHbWJIMR8wHQYD
+VQQLDBZULVN5c3RlbXMgVHJ1c3QgQ2VudGVyMSUwIwYDVQQDDBxULVRlbGVTZWMgR2xvYmFs
+Um9vdCBDbGFzcyAyMB4XDTE2MDIyMjEzMzgyMloXDTMxMDIyMjIzNTk1OVowgZUxCzAJBgNV
+BAYTAkRFMUUwQwYDVQQKEzxWZXJlaW4genVyIEZvZXJkZXJ1bmcgZWluZXMgRGV1dHNjaGVu
+IEZvcnNjaHVuZ3NuZXR6ZXMgZS4gVi4xEDAOBgNVBAsTB0RGTi1QS0kxLTArBgNVBAMTJERG
+Ti1WZXJlaW4gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkgMjCCASIwDQYJKoZIhvcNAQEBBQAD
+ggEPADCCAQoCggEBAMtg1/9moUHN0vqHl4pzq5lN6mc5WqFggEcVToyVsuXPztNXS43O+FZs
+FVV2B+pG/cgDRWM+cNSrVICxI5y+NyipCf8FXRgPxJiZN7Mg9mZ4F4fCnQ7MSjLnFp2uDo0p
+eQcAIFTcFV9Kltd4tjTTwXS1nem/wHdN6r1ZB+BaL2w8pQDcNb1lDY9/Mm3yWmpLYgHurDg0
+WUU2SQXaeMpqbVvAgWsRzNI8qIv4cRrKO+KA3Ra0Z3qLNupOkSk9s1FcragMvp0049ENF4N1
+xDkesJQLEvHVaY4l9Lg9K7/AjsMeO6W/VRCrKq4Xl14zzsjz9AkH4wKGMUZrAcUQDBHHWekC
+AwEAAaOCAXQwggFwMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUk+PYMiba1fFKpZFK4OpL
+4qIMz+EwHwYDVR0jBBgwFoAUv1kgNgB5oKAia4zV8mHSuCzLgkowEgYDVR0TAQH/BAgwBgEB
+/wIBAjAzBgNVHSAELDAqMA8GDSsGAQQBga0hgiwBAQQwDQYLKwYBBAGBrSGCLB4wCAYGZ4EM
+AQICMEwGA1UdHwRFMEMwQaA/oD2GO2h0dHA6Ly9wa2kwMzM2LnRlbGVzZWMuZGUvcmwvVGVs
+ZVNlY19HbG9iYWxSb290X0NsYXNzXzIuY3JsMIGGBggrBgEFBQcBAQR6MHgwLAYIKwYBBQUH
+MAGGIGh0dHA6Ly9vY3NwMDMzNi50ZWxlc2VjLmRlL29jc3ByMEgGCCsGAQUFBzAChjxodHRw
+Oi8vcGtpMDMzNi50ZWxlc2VjLmRlL2NydC9UZWxlU2VjX0dsb2JhbFJvb3RfQ2xhc3NfMi5j
+ZXIwDQYJKoZIhvcNAQELBQADggEBAIcL/z4Cm2XIVi3WO5qYi3FP2ropqiH5Ri71sqQPrhE4
+eTizDnS6dl2e6BiClmLbTDPo3flq3zK9LExHYFV/53RrtCyD2HlrtrdNUAtmB7Xts5et6u5/
+MOaZ/SLick0+hFvu+c+Z6n/XUjkurJgARH5pO7917tALOxrN5fcPImxHhPalR6D90Bo0fa3S
+PXez7vTXTf/D6OWST1k+kEcQSrCFWMBvf/iu7QhCnh7U3xQuTY+8npTD5+32GPg8SecmqKc2
+2CzeIs2LgtjZeOJVEqM7h0S2EQvVDFKvaYwPBt/QolOLV5h7z/0HJPT8vcP9SpIClxvyt7bP
+ZYoaorVyGTkwggWNMIIEdaADAgECAgwcOtRQhH7u81j4jncwDQYJKoZIhvcNAQELBQAwgZUx
+CzAJBgNVBAYTAkRFMUUwQwYDVQQKEzxWZXJlaW4genVyIEZvZXJkZXJ1bmcgZWluZXMgRGV1
+dHNjaGVuIEZvcnNjaHVuZ3NuZXR6ZXMgZS4gVi4xEDAOBgNVBAsTB0RGTi1QS0kxLTArBgNV
+BAMTJERGTi1WZXJlaW4gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkgMjAeFw0xNjExMDMxNTI0
+NDhaFw0zMTAyMjIyMzU5NTlaMGoxCzAJBgNVBAYTAkRFMQ8wDQYDVQQIDAZCYXllcm4xETAP
+BgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxhbmNrLUdlc2VsbHNjaGFmdDEVMBMG
+A1UEAwwMTVBHIENBIC0gRzAyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnhx4
+59Lh4WqgOs/Md04XxU2yFtfM15ZuJV0PZP7BmqSJKLLPyqmOrADfNdJ5PIGBto2JBhtRRBHd
+G0GROOvTRHjzOga95WOTeura79T21FWwwAwa29OFnD3ZplQs6HgdwQrZWNi1WHNJxn/4mA19
+rNEBUc5urSIpZPvZi5XmlF3v3JHOlx3KWV7mUteB4pwEEfGTg4npPAJbp2o7arxQdoIq+Pu2
+OsvqhD7Rk4QeaX+EM1QS4lqd1otW4hE70h/ODPy1xffgbZiuotWQLC6nIwa65Qv6byqlIX0q
+Zuu99Vsu+r3sWYsL5SBkgecNI7fMJ5tfHrjoxfrKl/ErTAt8GQIDAQABo4ICBTCCAgEwEgYD
+VR0TAQH/BAgwBgEB/wIBATAOBgNVHQ8BAf8EBAMCAQYwKQYDVR0gBCIwIDANBgsrBgEEAYGt
+IYIsHjAPBg0rBgEEAYGtIYIsAQEEMB0GA1UdDgQWBBTEiKUH7rh7qgwTv9opdGNSG0lwFjAf
+BgNVHSMEGDAWgBST49gyJtrV8UqlkUrg6kviogzP4TCBjwYDVR0fBIGHMIGEMECgPqA8hjpo
+dHRwOi8vY2RwMS5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1Yi9jcmwvY2Fjcmwu
+Y3JsMECgPqA8hjpodHRwOi8vY2RwMi5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1
+Yi9jcmwvY2FjcmwuY3JsMIHdBggrBgEFBQcBAQSB0DCBzTAzBggrBgEFBQcwAYYnaHR0cDov
+L29jc3AucGNhLmRmbi5kZS9PQ1NQLVNlcnZlci9PQ1NQMEoGCCsGAQUFBzAChj5odHRwOi8v
+Y2RwMS5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1Yi9jYWNlcnQvY2FjZXJ0LmNy
+dDBKBggrBgEFBQcwAoY+aHR0cDovL2NkcDIucGNhLmRmbi5kZS9nbG9iYWwtcm9vdC1nMi1j
+YS9wdWIvY2FjZXJ0L2NhY2VydC5jcnQwDQYJKoZIhvcNAQELBQADggEBABLpeD5FygzqOjj+
+/lAOy20UQOGWlx0RMuPcI4nuyFT8SGmK9lD7QCg/HoaJlfU/r78ex+SEide326evlFAoJXIF
+jVyzNltDhpMKrPIDuh2N12zyn1EtagqPL6hu4pVRzcBpl/F2HCvtmMx5K4WN1L1fmHWLcSap
+dhXLvAZ9RG/B3rqyULLSNN8xHXYXpmtvG0VGJAndZ+lj+BH7uvd3nHWnXEHC2q7iQlDUqg0a
+wIqWJgdLlx1Q8Dg/sodv0m+LN0kOzGvVDRCmowBdWGhhusD+duKV66pBl+qhC+4LipariWaM
+qK5ppMQROATjYeNRvwI+nDcEXr2vDaKmdbxgDVwwggWvMIIEl6ADAgECAgweKlJIhfynPMVG
+/KIwDQYJKoZIhvcNAQELBQAwajELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJheWVybjERMA8G
+A1UEBwwITXVlbmNoZW4xIDAeBgNVBAoMF01heC1QbGFuY2stR2VzZWxsc2NoYWZ0MRUwEwYD
+VQQDDAxNUEcgQ0EgLSBHMDIwHhcNMTcxMTE0MTEzNDE2WhcNMjAxMTEzMTEzNDE2WjCBizEL
+MAkGA1UEBhMCREUxIDAeBgNVBAoMF01heC1QbGFuY2stR2VzZWxsc2NoYWZ0MTQwMgYDVQQL
+DCtNYXgtUGxhbmNrLUluc3RpdHV0IGZ1ZXIgbW9sZWt1bGFyZSBHZW5ldGlrMQ4wDAYDVQQL
+DAVNUElNRzEUMBIGA1UEAwwLUGF1bCBNZW56ZWwwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw
+ggEKAoIBAQDIh/UR/AX/YQ48VWWDMLTYtXjYJyhRHMc81ZHMMoaoG66lWB9MtKRTnB5lovLZ
+enTIUyPsCrMhTqV9CWzDf6v9gOTWVxHEYqrUwK5H1gx4XoK81nfV8oGV4EKuVmmikTXiztGz
+peyDmOY8o/EFNWP7YuRkY/lPQJQBeBHYq9AYIgX4StuXu83nusq4MDydygVOeZC15ts0tv3/
+6WmibmZd1OZRqxDOkoBbY3Djx6lERohs3IKS6RKiI7e90rCSy9rtidJBOvaQS9wvtOSKPx0a
++2pAgJEVzZFjOAfBcXydXtqXhcpOi2VCyl+7+LnnTz016JJLsCBuWEcB3kP9nJYNAgMBAAGj
+ggIxMIICLTAJBgNVHRMEAjAAMA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcD
+AgYIKwYBBQUHAwQwHQYDVR0OBBYEFHM0Mc3XjMLlhWpp4JufRELL4A/qMB8GA1UdIwQYMBaA
+FMSIpQfuuHuqDBO/2il0Y1IbSXAWMCAGA1UdEQQZMBeBFXBtZW56ZWxAbW9sZ2VuLm1wZy5k
+ZTB9BgNVHR8EdjB0MDigNqA0hjJodHRwOi8vY2RwMS5wY2EuZGZuLmRlL21wZy1nMi1jYS9w
+dWIvY3JsL2NhY3JsLmNybDA4oDagNIYyaHR0cDovL2NkcDIucGNhLmRmbi5kZS9tcGctZzIt
+Y2EvcHViL2NybC9jYWNybC5jcmwwgc0GCCsGAQUFBwEBBIHAMIG9MDMGCCsGAQUFBzABhido
+dHRwOi8vb2NzcC5wY2EuZGZuLmRlL09DU1AtU2VydmVyL09DU1AwQgYIKwYBBQUHMAKGNmh0
+dHA6Ly9jZHAxLnBjYS5kZm4uZGUvbXBnLWcyLWNhL3B1Yi9jYWNlcnQvY2FjZXJ0LmNydDBC
+BggrBgEFBQcwAoY2aHR0cDovL2NkcDIucGNhLmRmbi5kZS9tcGctZzItY2EvcHViL2NhY2Vy
+dC9jYWNlcnQuY3J0MEAGA1UdIAQ5MDcwDwYNKwYBBAGBrSGCLAEBBDARBg8rBgEEAYGtIYIs
+AQEEAwYwEQYPKwYBBAGBrSGCLAIBBAMGMA0GCSqGSIb3DQEBCwUAA4IBAQCQs6bUDROpFO2F
+Qz2FMgrdb39VEo8P3DhmpqkaIMC5ZurGbbAL/tAR6lpe4af682nEOJ7VW86ilsIJgm1j0ueY
+aOuL8jrN4X7IF/8KdZnnNnImW3QVni6TCcc+7+ggci9JHtt0IDCj5vPJBpP/dKXLCN4M+exl
+GXYpfHgxh8gclJPY1rquhQrihCzHfKB01w9h9tWZDVMtSoy9EUJFhCXw7mYUsvBeJwZesN2B
+fndPkrXx6XWDdU3S1LyKgHlLIFtarLFm2Hb5zAUR33h+26cN6ohcGqGEEzgIG8tXS8gztEaj
+1s2RyzmKd4SXTkKR3GhkZNVWy+gM68J7jP6zzN+cMYIDmjCCA5YCAQEwejBqMQswCQYDVQQG
+EwJERTEPMA0GA1UECAwGQmF5ZXJuMREwDwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4
+LVBsYW5jay1HZXNlbGxzY2hhZnQxFTATBgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzF
+RvyiMA0GCWCGSAFlAwQCAQUAoIIB8TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqG
+SIb3DQEJBTEPFw0xODEwMjMxMzAwMTNaMC8GCSqGSIb3DQEJBDEiBCCjK7DiE3p2a8oMhUG3
+YYooa1Vqy7TkJvUX+jXbjiK9YjBsBgkqhkiG9w0BCQ8xXzBdMAsGCWCGSAFlAwQBKjALBglg
+hkgBZQMEAQIwCgYIKoZIhvcNAwcwDgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcG
+BSsOAwIHMA0GCCqGSIb3DQMCAgEoMIGJBgkrBgEEAYI3EAQxfDB6MGoxCzAJBgNVBAYTAkRF
+MQ8wDQYDVQQIDAZCYXllcm4xETAPBgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxh
+bmNrLUdlc2VsbHNjaGFmdDEVMBMGA1UEAwwMTVBHIENBIC0gRzAyAgweKlJIhfynPMVG/KIw
+gYsGCyqGSIb3DQEJEAILMXygejBqMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmF5ZXJuMREw
+DwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4LVBsYW5jay1HZXNlbGxzY2hhZnQxFTAT
+BgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzFRvyiMA0GCSqGSIb3DQEBAQUABIIBAL2v
+YIEhcfc8ohf/mcJ8ciwJGIE+sT8fuEL/U1UBdtCl4LJVvPlvGvoqX0XKaZEWYFhumvwV1fL4
+3/n0i4lk3mnB2zdJPV9LotNv084J1utV4caB4q75QGUoEZqdsdnHklaPVPxPxencrDNAH4/6
+o0Ffe3ihTPWz8DyPx2m1+F6ZaRWVeWf6GFOVd654WIzDBfAcAsrBx/LEAXBrJfZmlf3c+Pea
+0esr4NIUg6XNA0jixkGvbyXPQ0zZFO2m8LH2F0LJnWjOIa2nxn9P3baf77eIgnjdQmIW0lv5
+M5orcy9ZSqCGEyTqRLBLGy6ORlk77bOm1V/DYkzlQ5yPIecnAzcAAAAAAAA=
+--------------ms040201000600050309030604--
 
