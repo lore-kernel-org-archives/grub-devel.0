@@ -1,32 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gFKYe-0001Ur-3r
-	for mharc-grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:52 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52933)
+	id 1gFKYf-0001Yv-MP
+	for mharc-grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53105)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFKYT-0001L1-KG
-	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:49 -0400
+	(envelope-from <jgross@suse.com>) id 1gFKYd-0001UE-Sy
+	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFKYP-0004Lz-HK
-	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:41 -0400
-Received: from mx2.suse.de ([195.135.220.15]:49476 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gFKYb-0004nY-QW
+	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:51 -0400
+Received: from mx2.suse.de ([195.135.220.15]:49724 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gFKYO-0004Bg-Ul
-	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:37 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gFKYb-0004Ou-CW
+	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:49 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 111E6ACBF;
-	Wed, 24 Oct 2018 14:54:31 +0000 (UTC)
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id B0889AF88;
+	Wed, 24 Oct 2018 14:54:33 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v3 00/18] xen: add pvh guest support
-Date: Wed, 24 Oct 2018 16:54:09 +0200
-Message-Id: <20181024145427.23531-1-jgross@suse.com>
+Subject: [PATCH v3 15/18] grub-module-verifier: Ignore all_video for xenpvh
+Date: Wed, 24 Oct 2018 16:54:24 +0200
+Message-Id: <20181024145427.23531-16-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20181024145427.23531-1-jgross@suse.com>
+References: <20181024145427.23531-1-jgross@suse.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -41,116 +40,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Oct 2018 14:54:50 -0000
+X-List-Received-Date: Wed, 24 Oct 2018 14:54:53 -0000
 
-This patch series adds support for booting Linux as PVH guest.
+From: Hans van Kranenburg <hans@knorrie.org>
 
-Similar to i386/xen and x86_64/xen platforms the new i386/xenpvh
-platform grub is booted as a standalone image directly by Xen.
+This solves the build failing with "Error: no symbol table and no
+.moddeps section"
 
-For booting Linux kernel it is using the standard linux kernel
-loader. The only modification of the linux loader is to pass the
-ACPI RSDP address via boot parameters to the kernel, as that table
-might not be located at the usual physical address just below 1MB.
+Also see:
+- 6371e9c10433578bb236a8284ddb9ce9e201eb59
+- https://savannah.gnu.org/bugs/?49012
 
-The related Linux kernel patches have been accepted in the merge
-window for post 4.19 (4.20 or 5.0, whatever it will be called).
+Signed-off-by: Hans van Kranenburg <hans@knorrie.org>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+V2: new patch
+Signed-off-by: Juergen Gross <jgross@suse.com>
+---
+ util/grub-module-verifier.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Changes in V3:
-- addressed lots of comments, most by Daniel and some by Roger,
-  details are mentioned in the individual patches
-
-Changes in V2:
-- extend linux boot protocol version 2.14 to report back the protocol
-  version supported by grub2 (needed as there are grub2 downstream
-  variants in some distros which clobber data after the setup_header)
-- split former patch 4 into 10 patches
-- fix memmap handling for >4GB of memory
-- added new patch from Hans (thanks for that one)
-- addressed most of Daniel's comments (see individual patches)
-
-Hans van Kranenburg (1):
-  grub-module-verifier: Ignore all_video for xenpvh
-
-Juergen Gross (17):
-  xen: add some xen headers
-  loader/linux: support passing rsdp address via boot params
-  xen: carve out grant tab initialization into dedicated function
-  xen: prepare common code for Xen PVH support
-  xen: add some dummy headers for PVH mode
-  xen: rearrange xen/init.c to prepare it for Xen PVH mode
-  xen: add PVH specific defines to offset.h
-  xen: add basic hooks for PVH in current code
-  xen: add PVH boot entry code
-  xen: setup hypercall page for PVH
-  xen: get memory map from hypervisor for PVH
-  xen: setup Xen specific data for PVH
-  xen: init memory regions for PVH
-  xen_pvh: add build runes for grub-core
-  xen_pvh: support building a standalone image
-  xen_pvh: support grub-install for xen_pvh
-  xen_pvh: add support to configure
-
- configure.ac                          |   3 +
- gentpl.py                             |   4 +-
- grub-core/Makefile.am                 |  12 +
- grub-core/Makefile.core.def           |  35 ++
- grub-core/kern/i386/tsc.c             |   2 +-
- grub-core/kern/i386/xen/pvh.c         | 340 +++++++++++++++++
- grub-core/kern/i386/xen/startup_pvh.S |  81 +++++
- grub-core/kern/xen/init.c             | 101 ++++--
- grub-core/loader/i386/linux.c         |   9 +
- grub-core/mmap/i386/pc/mmap.c         |   7 -
- include/grub/i386/linux.h             |   5 +-
- include/grub/i386/memory.h            |   7 +
- include/grub/i386/pc/int.h            |  36 +-
- include/grub/i386/pc/int_types.h      |  59 +++
- include/grub/i386/tsc.h               |   2 +-
- include/grub/i386/xen/hypercall.h     |   5 +-
- include/grub/i386/xen_pvh/boot.h      |   1 +
- include/grub/i386/xen_pvh/console.h   |   1 +
- include/grub/i386/xen_pvh/int.h       |   1 +
- include/grub/i386/xen_pvh/kernel.h    |  30 ++
- include/grub/i386/xen_pvh/memory.h    |   1 +
- include/grub/i386/xen_pvh/time.h      |   1 +
- include/grub/kernel.h                 |   4 +-
- include/grub/offsets.h                |  21 +-
- include/grub/util/install.h           |   1 +
- include/grub/util/mkimage.h           |   3 +-
- include/grub/xen.h                    |   6 +
- include/xen/hvm/hvm_op.h              | 296 +++++++++++++++
- include/xen/hvm/params.h              | 284 +++++++++++++++
- include/xen/hvm/start_info.h          |  98 +++++
- include/xen/memory.h                  | 665 ++++++++++++++++++++++++++++=
-++++++
- include/xen/physdev.h                 | 387 ++++++++++++++++++++
- include/xen/trace.h                   | 339 +++++++++++++++++
- include/xen/xen.h                     | 104 ++++--
- util/grub-install-common.c            |   1 +
- util/grub-install.c                   |   7 +
- util/grub-mkimage32.c                 |   4 +-
- util/grub-mkimage64.c                 |   4 +-
- util/grub-mkimagexx.c                 |  58 ++-
- util/grub-module-verifier.c           |   1 +
- util/mkimage.c                        |  23 +-
- 41 files changed, 2906 insertions(+), 143 deletions(-)
- create mode 100644 grub-core/kern/i386/xen/pvh.c
- create mode 100644 grub-core/kern/i386/xen/startup_pvh.S
- create mode 100644 include/grub/i386/pc/int_types.h
- create mode 100644 include/grub/i386/xen_pvh/boot.h
- create mode 100644 include/grub/i386/xen_pvh/console.h
- create mode 100644 include/grub/i386/xen_pvh/int.h
- create mode 100644 include/grub/i386/xen_pvh/kernel.h
- create mode 100644 include/grub/i386/xen_pvh/memory.h
- create mode 100644 include/grub/i386/xen_pvh/time.h
- create mode 100644 include/xen/hvm/hvm_op.h
- create mode 100644 include/xen/hvm/params.h
- create mode 100644 include/xen/hvm/start_info.h
- create mode 100644 include/xen/memory.h
- create mode 100644 include/xen/physdev.h
- create mode 100644 include/xen/trace.h
-
---=20
+diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
+index 03ba1ab43..979999cb9 100644
+--- a/util/grub-module-verifier.c
++++ b/util/grub-module-verifier.c
+@@ -129,6 +129,7 @@ struct platform_whitelist {
+ 
+ static struct platform_whitelist whitelists[] = {
+   {"i386", "xen", (const char *[]) {"all_video", 0}},
++  {"i386", "xen_pvh", (const char *[]) {"all_video", 0}},
+   {"x86_64", "xen", (const char *[]) {"all_video", 0}},
+   {"sparc64", "ieee1275", (const char *[]) {"all_video", 0}},
+ 
+-- 
 2.16.4
 
 
