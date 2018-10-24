@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gFKYk-0001fw-TQ
-	for mharc-grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:58 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53110)
+	id 1gFKYm-0001hE-6g
+	for mharc-grub-devel@gnu.org; Wed, 24 Oct 2018 10:55:00 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53107)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFKYd-0001UV-U7
+	(envelope-from <jgross@suse.com>) id 1gFKYd-0001UQ-Tp
 	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFKYb-0004nd-Rw
+	(envelope-from <jgross@suse.com>) id 1gFKYa-0004mh-R0
 	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:51 -0400
-Received: from mx2.suse.de ([195.135.220.15]:49726 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:49712 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gFKYb-0004P4-Dy
-	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:49 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gFKYa-0004MG-Ey
+	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:48 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 48827AFF0;
-	Wed, 24 Oct 2018 14:54:34 +0000 (UTC)
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 91B66AE6E;
+	Wed, 24 Oct 2018 14:54:32 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v3 18/18] xen_pvh: add support to configure
-Date: Wed, 24 Oct 2018 16:54:27 +0200
-Message-Id: <20181024145427.23531-19-jgross@suse.com>
+Subject: [PATCH v3 09/18] xen: add PVH boot entry code
+Date: Wed, 24 Oct 2018 16:54:18 +0200
+Message-Id: <20181024145427.23531-10-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181024145427.23531-1-jgross@suse.com>
 References: <20181024145427.23531-1-jgross@suse.com>
@@ -40,44 +40,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Oct 2018 14:54:54 -0000
+X-List-Received-Date: Wed, 24 Oct 2018 14:54:53 -0000
 
-Support platform i386/xen_pvh in configure.
+Add the code for the Xen PVH mode boot entry.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- configure.ac | 3 +++
- 1 file changed, 3 insertions(+)
+V3: clear %fs and %gs, too (Daniel Kiper)
+    use GRUB_MEMORY_MACHINE_PROT_STACK_SIZE for stack size (Daniel Kiper)
+---
+ grub-core/kern/i386/xen/startup_pvh.S | 52 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
 
-diff --git a/configure.ac b/configure.ac
-index 5e63c4af3..81a19afd5 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -151,6 +151,7 @@ case "$target_cpu"-"$platform" in
-   i386-efi) ;;
-   x86_64-efi) ;;
-   i386-xen) ;;
-+  i386-xen_pvh) ;;
-   x86_64-xen) ;;
-   i386-pc) ;;
-   i386-multiboot) ;;
-@@ -219,6 +220,7 @@ case "$platform" in
-   multiboot)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_MULTIBOOT=1" ;;
-   efi)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_EFI=1" ;;
-   xen)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_XEN=1" ;;
-+  xen_pvh)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_XEN_PVH=1" ;;
-   ieee1275)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_IEEE1275=1" ;;
-   uboot)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_UBOOT=1" ;;
-   qemu)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_QEMU=1" ;;
-@@ -1897,6 +1899,7 @@ AM_CONDITIONAL([COND_i386_coreboot], [test x$target_cpu = xi386 -a x$platform =
- AM_CONDITIONAL([COND_i386_multiboot], [test x$target_cpu = xi386 -a x$platform = xmultiboot])
- AM_CONDITIONAL([COND_x86_64_efi], [test x$target_cpu = xx86_64 -a x$platform = xefi])
- AM_CONDITIONAL([COND_i386_xen], [test x$target_cpu = xi386 -a x$platform = xxen])
-+AM_CONDITIONAL([COND_i386_xen_pvh], [test x$target_cpu = xi386 -a x$platform = xxen_pvh])
- AM_CONDITIONAL([COND_x86_64_xen], [test x$target_cpu = xx86_64 -a x$platform = xxen])
- AM_CONDITIONAL([COND_mips_loongson], [test x$target_cpu = xmipsel -a x$platform = xloongson])
- AM_CONDITIONAL([COND_mips_qemu_mips], [test "(" x$target_cpu = xmips -o x$target_cpu = xmipsel ")"  -a x$platform = xqemu_mips])
+diff --git a/grub-core/kern/i386/xen/startup_pvh.S b/grub-core/kern/i386/xen/startup_pvh.S
+index 69b8fdcca..417655990 100644
+--- a/grub-core/kern/i386/xen/startup_pvh.S
++++ b/grub-core/kern/i386/xen/startup_pvh.S
+@@ -19,11 +19,63 @@
+ 
+ #include <config.h>
+ #include <grub/symbol.h>
++#include <grub/machine/memory.h>
+ 
+ 	.file	"startup_pvh.S"
+ 	.text
++	.globl	start, _start
++	.code32
+ 
++start:
++_start:
++	cld
++	lgdt	gdtdesc
++	ljmp	$GRUB_MEMORY_MACHINE_PROT_MODE_CSEG, $1f
++1:
++	movl	$GRUB_MEMORY_MACHINE_PROT_MODE_DSEG, %eax
++	mov	%eax, %ds
++	mov	%eax, %es
++	mov	%eax, %ss
++	mov	%eax, %fs
++	mov	%eax, %gs
++	leal	LOCAL(stack_end), %esp
++
++	/* Save address of start info structure. */
++	mov	%ebx, pvh_start_info
++	call	EXT_C(grub_main)
++	/* Doesn't return. */
++
++	.p2align	3
++gdt:
++	.word	0, 0
++	.byte	0, 0, 0, 0
++
++	/* -- code segment --
++	 * base = 0x00000000, limit = 0xFFFFF (4 KiB Granularity), present
++	 * type = 32bit code execute/read, DPL = 0
++	 */
++	.word	0xFFFF, 0
++	.byte	0, 0x9A, 0xCF, 0
++
++	/* -- data segment --
++	 * base = 0x00000000, limit 0xFFFFF (4 KiB Granularity), present
++	 * type = 32 bit data read/write, DPL = 0
++	 */
++	.word	0xFFFF, 0
++	.byte	0, 0x92, 0xCF, 0
++
++	.p2align	3
++/* this is the GDT descriptor */
++gdtdesc:
++	.word	0x17		/* limit */
++	.long	gdt		/* addr */
++
++	.p2align	2
+ /* Saved pointer to start info structure. */
+ 	.globl	pvh_start_info
+ pvh_start_info:
+ 	.long	0
++
++	.bss
++	.space	GRUB_MEMORY_MACHINE_PROT_STACK_SIZE
++LOCAL(stack_end):
 -- 
 2.16.4
 
