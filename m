@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gFKYm-0001hZ-ER
+	id 1gFKYm-0001hp-M3
 	for mharc-grub-devel@gnu.org; Wed, 24 Oct 2018 10:55:00 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53113)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53185)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFKYd-0001Ud-Ud
-	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:54 -0400
+	(envelope-from <jgross@suse.com>) id 1gFKYf-0001Z7-QF
+	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFKYb-0004my-1w
-	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:51 -0400
-Received: from mx2.suse.de ([195.135.220.15]:49716 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gFKYb-0004ns-UE
+	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:53 -0400
+Received: from mx2.suse.de ([195.135.220.15]:49722 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gFKYa-0004MI-Hv
-	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:48 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gFKYb-0004Os-FF
+	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:49 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 261AFAEFD;
+	by mx1.suse.de (Postfix) with ESMTP id DFD2BAF96;
 	Wed, 24 Oct 2018 14:54:33 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v3 12/18] xen: setup Xen specific data for PVH
-Date: Wed, 24 Oct 2018 16:54:21 +0200
-Message-Id: <20181024145427.23531-13-jgross@suse.com>
+Subject: [PATCH v3 16/18] xen_pvh: support building a standalone image
+Date: Wed, 24 Oct 2018 16:54:25 +0200
+Message-Id: <20181024145427.23531-17-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181024145427.23531-1-jgross@suse.com>
 References: <20181024145427.23531-1-jgross@suse.com>
@@ -40,167 +40,273 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Oct 2018 14:54:54 -0000
+X-List-Received-Date: Wed, 24 Oct 2018 14:54:55 -0000
 
-Initialize the needed Xen specific data. This is:
+Support mkimage for xen_pvh.
 
-- the Xen start of day page containing the console and Xenstore ring
-  page PFN and event channel
-- the grant table
-- the shared info page
-
-Set the RSDP address for the guest from the start_info page passed
-as boot parameter.
+In order to avoid using plain integers for the ELF notes use the
+available Xen include instead. While at it replace the plain numbers
+for Xen PV mode, too.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/kern/i386/xen/pvh.c | 106 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 106 insertions(+)
+V2: some style adjustments (Daniel Kiper)
+    use defines for elf-notes (Daniel Kiper)
 
-diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.c
-index 58e6fefd5..487a87214 100644
---- a/grub-core/kern/i386/xen/pvh.c
-+++ b/grub-core/kern/i386/xen/pvh.c
-@@ -26,6 +26,7 @@
- #include <grub/i386/linux.h>
- #include <grub/machine/kernel.h>
- #include <grub/machine/memory.h>
-+#include <xen/hvm/params.h>
- #include <xen/memory.h>
- 
- #define XEN_CONSOLE_PORT      0xe9
-@@ -38,6 +39,7 @@ static char hypercall_page[GRUB_XEN_PAGE_SIZE]
-   __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
- 
- static grub_uint32_t xen_cpuid_base;
-+static struct start_info grub_xen_start_page;
- static struct grub_e820_mmap_entry map[XEN_MEMORY_MAP_SIZE];
- static unsigned int nr_map_entries;
- 
-@@ -99,6 +101,36 @@ grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
-   return __res;
- }
- 
-+static grub_uint32_t
-+grub_xen_get_param (int idx)
-+{
-+  struct xen_hvm_param xhv;
-+  int r;
+I didn't replace the 4096 by a PAGE_SIZE macro as requested by Daniel,
+as there isn't such a macro easily available for util/mkimage.c and
+I didn't introduce its usage.
+---
+ include/grub/util/mkimage.h |  3 ++-
+ util/grub-mkimage32.c       |  4 +++-
+ util/grub-mkimage64.c       |  4 +++-
+ util/grub-mkimagexx.c       | 58 +++++++++++++++++++++++++++++++++++++--------
+ util/mkimage.c              | 23 +++++++++++++++++-
+ 5 files changed, 78 insertions(+), 14 deletions(-)
+
+diff --git a/include/grub/util/mkimage.h b/include/grub/util/mkimage.h
+index b3a5ca132..ba9f568f6 100644
+--- a/include/grub/util/mkimage.h
++++ b/include/grub/util/mkimage.h
+@@ -71,7 +71,8 @@ struct grub_install_image_target_desc
+     IMAGE_I386_IEEE1275,
+     IMAGE_LOONGSON_ELF, IMAGE_QEMU, IMAGE_PPC, IMAGE_YEELOONG_FLASH,
+     IMAGE_FULOONG2F_FLASH, IMAGE_I386_PC_PXE, IMAGE_MIPS_ARC,
+-    IMAGE_QEMU_MIPS_FLASH, IMAGE_UBOOT, IMAGE_XEN, IMAGE_I386_PC_ELTORITO
++    IMAGE_QEMU_MIPS_FLASH, IMAGE_UBOOT, IMAGE_XEN, IMAGE_I386_PC_ELTORITO,
++    IMAGE_XEN_PVH
+   } id;
+   enum
+     {
+diff --git a/util/grub-mkimage32.c b/util/grub-mkimage32.c
+index 1f2ccccd2..026a2dd59 100644
+--- a/util/grub-mkimage32.c
++++ b/util/grub-mkimage32.c
+@@ -17,7 +17,9 @@
+ # define ELF_R_SYM(val)		ELF32_R_SYM(val)
+ # define ELF_R_TYPE(val)		ELF32_R_TYPE(val)
+ # define ELF_ST_TYPE(val)		ELF32_ST_TYPE(val)
+-#define XEN_NOTE_SIZE 132
 +
-+  xhv.domid = DOMID_SELF;
-+  xhv.index = idx;
-+  r = grub_xen_hypercall (__HYPERVISOR_hvm_op, HVMOP_get_param,
-+			  (grub_uint32_t) (&xhv), 0, 0, 0, 0);
-+  if (r < 0)
-+    grub_xen_panic ("Could not get parameter from Xen.\n");
-+  return xhv.value;
-+}
-+
-+static void *
-+grub_xen_add_physmap (unsigned int space, void *addr)
-+{
-+  struct xen_add_to_physmap xatp;
-+
-+  xatp.domid = DOMID_SELF;
-+  xatp.idx = 0;
-+  xatp.space = space;
-+  xatp.gpfn = (grub_addr_t) addr >> GRUB_XEN_LOG_PAGE_SIZE;
-+  if (grub_xen_hypercall (__HYPERVISOR_memory_op, XENMEM_add_to_physmap,
-+			  (grub_uint32_t) (&xatp), 0, 0, 0, 0))
-+    grub_xen_panic ("Memory_op hypercall failed.\n");
-+  return addr;
-+}
-+
- static void
- grub_xen_sort_mmap (void)
- {
-@@ -185,12 +217,86 @@ grub_xen_get_mmap (void)
-   grub_xen_sort_mmap ();
- }
++#define XEN_NOTE_SIZE		132
++#define XEN_PVH_NOTE_SIZE	20
  
-+static grub_uint64_t
-+grub_xen_find_page (grub_uint64_t start)
-+{
-+  unsigned int i, j;
-+  grub_uint64_t last = start;
+ #ifndef GRUB_MKIMAGEXX
+ #include "grub-mkimagexx.c"
+diff --git a/util/grub-mkimage64.c b/util/grub-mkimage64.c
+index 4ff72a625..170defb40 100644
+--- a/util/grub-mkimage64.c
++++ b/util/grub-mkimage64.c
+@@ -17,7 +17,9 @@
+ # define ELF_R_SYM(val)		ELF64_R_SYM(val)
+ # define ELF_R_TYPE(val)		ELF64_R_TYPE(val)
+ # define ELF_ST_TYPE(val)		ELF64_ST_TYPE(val)
+-#define XEN_NOTE_SIZE 120
 +
-+  /* Try to find a e820 map hole below 4G. */
-+  for (i = 0; i < nr_map_entries; i++)
++#define XEN_NOTE_SIZE		120
++#define XEN_PVH_NOTE_SIZE	24
+ 
+ #ifndef GRUB_MKIMAGEXX
+ #include "grub-mkimagexx.c"
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+index a483c674c..e94a721b4 100644
+--- a/util/grub-mkimagexx.c
++++ b/util/grub-mkimagexx.c
+@@ -48,6 +48,8 @@
+ #include <grub/util/install.h>
+ #include <grub/util/mkimage.h>
+ 
++#include <xen/elfnote.h>
++
+ #pragma GCC diagnostic ignored "-Wcast-align"
+ 
+ #define GRUB_MKIMAGEXX
+@@ -227,12 +229,12 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       phnum++;
+       footer_size += sizeof (struct grub_ieee1275_note);
+     }
+-  if (image_target->id == IMAGE_XEN)
++  if (image_target->id == IMAGE_XEN || image_target->id == IMAGE_XEN_PVH)
+     {
+       phnum++;
+       shnum++;
+       string_size += sizeof (".xen");
+-      footer_size += XEN_NOTE_SIZE;
++      footer_size += (image_target->id == IMAGE_XEN) ? XEN_NOTE_SIZE : XEN_PVH_NOTE_SIZE;
+     }
+   header_size = ALIGN_UP (sizeof (*ehdr) + phnum * sizeof (*phdr)
+ 			  + shnum * sizeof (*shdr) + string_size, layout->align);
+@@ -341,7 +343,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       note_ptr = (Elf_Nhdr *) ptr;
+       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+       note_ptr->n_descsz = grub_host_to_target32 (sizeof (PACKAGE_NAME));
+-      note_ptr->n_type = grub_host_to_target32 (6);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_GUEST_OS);
+       ptr += sizeof (Elf_Nhdr);
+       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+@@ -352,7 +354,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       note_ptr = (Elf_Nhdr *) ptr;
+       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+       note_ptr->n_descsz = grub_host_to_target32 (sizeof ("generic"));
+-      note_ptr->n_type = grub_host_to_target32 (8);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_LOADER);
+       ptr += sizeof (Elf_Nhdr);
+       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+@@ -363,7 +365,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       note_ptr = (Elf_Nhdr *) ptr;
+       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+       note_ptr->n_descsz = grub_host_to_target32 (sizeof ("xen-3.0"));
+-      note_ptr->n_type = grub_host_to_target32 (5);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_XEN_VERSION);
+       ptr += sizeof (Elf_Nhdr);
+       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+@@ -374,7 +376,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       note_ptr = (Elf_Nhdr *) ptr;
+       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+       note_ptr->n_descsz = grub_host_to_target32 (image_target->voidp_sizeof);
+-      note_ptr->n_type = grub_host_to_target32 (1);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_ENTRY);
+       ptr += sizeof (Elf_Nhdr);
+       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+@@ -385,7 +387,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       note_ptr = (Elf_Nhdr *) ptr;
+       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+       note_ptr->n_descsz = grub_host_to_target32 (image_target->voidp_sizeof);
+-      note_ptr->n_type = grub_host_to_target32 (3);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_VIRT_BASE);
+       ptr += sizeof (Elf_Nhdr);
+       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+@@ -398,7 +400,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+ 	  note_ptr = (Elf_Nhdr *) ptr;
+ 	  note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+ 	  note_ptr->n_descsz = grub_host_to_target32 (sizeof ("yes,bimodal"));
+-	  note_ptr->n_type = grub_host_to_target32 (9);
++	  note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_PAE_MODE);
+ 	  ptr += sizeof (Elf_Nhdr);
+ 	  memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+ 	  ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+@@ -419,6 +421,39 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       phdr->p_offset = grub_host_to_target32 (header_size + program_size);
+     }
+ 
++  if (image_target->id == IMAGE_XEN_PVH)
 +    {
-+      if (last > map[i].addr + map[i].len)
-+	continue;
-+      if (last < map[i].addr)
-+	return last;
-+      if ((map[i].addr >> 32) || ((map[i].addr + map[i].len) >> 32))
-+	break;
-+      last = map[i].addr + map[i].len;
++      char *note_start = (elf_img + program_size + header_size);
++      Elf_Nhdr *note_ptr;
++      char *ptr = (char *) note_start;
++
++      grub_util_info ("adding XEN NOTE segment");
++
++      /* Phys32 Entry.  */
++      note_ptr = (Elf_Nhdr *) ptr;
++      note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
++      note_ptr->n_descsz = grub_host_to_target32 (image_target->voidp_sizeof);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_PHYS32_ENTRY);
++      ptr += sizeof (Elf_Nhdr);
++      memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
++      ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
++      memset (ptr, 0, image_target->voidp_sizeof);
++      *(grub_uint32_t *) ptr = GRUB_KERNEL_I386_XEN_PVH_LINK_ADDR;
++      ptr += image_target->voidp_sizeof;
++
++      assert (XEN_PVH_NOTE_SIZE == (ptr - note_start));
++
++      phdr++;
++      phdr->p_type = grub_host_to_target32 (PT_NOTE);
++      phdr->p_flags = grub_host_to_target32 (PF_R);
++      phdr->p_align = grub_host_to_target32 (image_target->voidp_sizeof);
++      phdr->p_vaddr = 0;
++      phdr->p_paddr = 0;
++      phdr->p_filesz = grub_host_to_target32 (XEN_PVH_NOTE_SIZE);
++      phdr->p_memsz = 0;
++      phdr->p_offset = grub_host_to_target32 (header_size + program_size);
 +    }
-+    if (i == nr_map_entries)
-+      return last;
 +
-+  /* No hole found, use the highest RAM page below 4G and reserve it. */
-+  if (nr_map_entries == ARRAY_SIZE (map))
-+    grub_xen_panic ("Memory map size limit reached.\n");
-+  for (i = 0, j = 0; i < nr_map_entries; i++)
-+    {
-+      if (map[i].type != GRUB_MEMORY_AVAILABLE)
-+	continue;
-+      if (map[i].addr >> 32)
-+	break;
-+      j = i;
-+      if ((map[i].addr + map[i].len) >> 32)
-+	break;
-+    }
-+  if (map[j].type != GRUB_MEMORY_AVAILABLE)
-+    grub_xen_panic ("No free memory page found.\n");
-+  if ((map[i].addr + map[i].len) >> 32)
-+    last = (1ULL << 32) - GRUB_XEN_PAGE_SIZE;
-+  else
-+    last = map[i].addr + map[i].len - GRUB_XEN_PAGE_SIZE;
-+  map[nr_map_entries].addr = last;
-+  map[nr_map_entries].len = GRUB_XEN_PAGE_SIZE;
-+  map[nr_map_entries].type = GRUB_MEMORY_RESERVED;
-+  nr_map_entries++;
-+  grub_xen_sort_mmap ();
-+
-+  return last;
-+}
-+
- void
- grub_xen_setup_pvh (void)
- {
-+  grub_addr_t par;
-+
-   grub_xen_cpuid_base ();
-   grub_xen_setup_hypercall_page ();
-   grub_xen_get_mmap ();
-+
-+  /* Setup Xen data. */
-+  grub_xen_start_page_addr = &grub_xen_start_page;
-+
-+  par = grub_xen_get_param (HVM_PARAM_CONSOLE_PFN);
-+  grub_xen_start_page_addr->console.domU.mfn = par;
-+  grub_xen_xcons = (void *) (grub_addr_t) (par << GRUB_XEN_LOG_PAGE_SIZE);
-+  par = grub_xen_get_param (HVM_PARAM_CONSOLE_EVTCHN);
-+  grub_xen_start_page_addr->console.domU.evtchn = par;
-+
-+  par = grub_xen_get_param (HVM_PARAM_STORE_PFN);
-+  grub_xen_start_page_addr->store_mfn = par;
-+  grub_xen_xenstore = (void *) (grub_addr_t) (par << GRUB_XEN_LOG_PAGE_SIZE);
-+  par = grub_xen_get_param (HVM_PARAM_STORE_EVTCHN);
-+  grub_xen_start_page_addr->store_evtchn = par;
-+
-+  par = grub_xen_find_page (0);
-+  grub_xen_grant_table = grub_xen_add_physmap (XENMAPSPACE_grant_table,
-+					       (void *) par);
-+  par = grub_xen_find_page (par + GRUB_XEN_PAGE_SIZE);
-+  grub_xen_shared_info = grub_xen_add_physmap (XENMAPSPACE_shared_info,
-+					       (void *) par);
-+
-+  grub_rsdp_addr = pvh_start_info->rsdp_paddr;
- }
+   if (note)
+     {
+       int note_size = sizeof (struct grub_ieee1275_note);
+@@ -494,7 +529,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+     shdr->sh_entsize = grub_host_to_target32 (0);
+     shdr++;
  
- grub_err_t
+-    if (image_target->id == IMAGE_XEN)
++    if (image_target->id == IMAGE_XEN || image_target->id == IMAGE_XEN_PVH)
+       {
+ 	memcpy (ptr, ".xen", sizeof (".xen"));
+ 	shdr->sh_name = grub_host_to_target32 (ptr - str_start);
+@@ -502,7 +537,10 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+ 	shdr->sh_type = grub_host_to_target32 (SHT_PROGBITS);
+ 	shdr->sh_addr = grub_host_to_target_addr (target_addr + layout->kernel_size);
+ 	shdr->sh_offset = grub_host_to_target_addr (program_size + header_size);
+-	shdr->sh_size = grub_host_to_target32 (XEN_NOTE_SIZE);
++	if (image_target->id == IMAGE_XEN)
++	  shdr->sh_size = grub_host_to_target32 (XEN_NOTE_SIZE);
++	else
++	  shdr->sh_size = grub_host_to_target32 (XEN_PVH_NOTE_SIZE);
+ 	shdr->sh_link = grub_host_to_target32 (0);
+ 	shdr->sh_info = grub_host_to_target32 (0);
+ 	shdr->sh_addralign = grub_host_to_target32 (image_target->voidp_sizeof);
+diff --git a/util/mkimage.c b/util/mkimage.c
+index e22d82afa..370136e5c 100644
+--- a/util/mkimage.c
++++ b/util/mkimage.c
+@@ -132,6 +132,24 @@ static const struct grub_install_image_target_desc image_targets[] =
+       .link_addr = GRUB_KERNEL_I386_PC_LINK_ADDR,
+       .default_compression = GRUB_COMPRESSION_LZMA
+     },
++    {
++      .dirname = "i386-xen_pvh",
++      .names = { "i386-xen_pvh", NULL },
++      .voidp_sizeof = 4,
++      .bigendian = 0,
++      .id = IMAGE_XEN_PVH,
++      .flags = PLATFORM_FLAGS_NONE,
++      .total_module_size = TARGET_NO_FIELD,
++      .decompressor_compressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_addr = TARGET_NO_FIELD,
++      .elf_target = EM_386,
++      .section_align = 1,
++      .vaddr_offset = 0,
++      .link_addr = GRUB_KERNEL_I386_XEN_PVH_LINK_ADDR,
++      .mod_align = GRUB_KERNEL_I386_XEN_PVH_MOD_ALIGN,
++      .link_align = 4
++    },
+     {
+       .dirname = "i386-pc",
+       .names = { "i386-pc-pxe", NULL },
+@@ -860,7 +878,8 @@ grub_install_generate_image (const char *dir, const char *prefix,
+   else
+     kernel_img = grub_mkimage_load_image64 (kernel_path, total_module_size,
+ 					    &layout, image_target);
+-  if (image_target->id == IMAGE_XEN && layout.align < 4096)
++  if ((image_target->id == IMAGE_XEN || image_target->id == IMAGE_XEN_PVH) &&
++      layout.align < 4096)
+     layout.align = 4096;
+ 
+   if ((image_target->flags & PLATFORM_FLAGS_DECOMPRESSORS)
+@@ -1103,6 +1122,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
+     case IMAGE_MIPS_ARC:
+     case IMAGE_QEMU_MIPS_FLASH:
+     case IMAGE_XEN:
++    case IMAGE_XEN_PVH:
+       break;
+     case IMAGE_SPARC64_AOUT:
+     case IMAGE_SPARC64_RAW:
+@@ -1679,6 +1699,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
+     case IMAGE_LOONGSON_ELF:
+     case IMAGE_PPC:
+     case IMAGE_XEN:
++    case IMAGE_XEN_PVH:
+     case IMAGE_COREBOOT:
+     case IMAGE_I386_IEEE1275:
+       {
 -- 
 2.16.4
 
