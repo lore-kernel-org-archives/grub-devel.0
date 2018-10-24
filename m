@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gFKYh-0001bw-BL
-	for mharc-grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:55 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53109)
+	id 1gFKYj-0001dp-7l
+	for mharc-grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:57 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53111)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFKYd-0001UT-U0
+	(envelope-from <jgross@suse.com>) id 1gFKYd-0001UY-Ug
 	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFKYb-0004n9-42
+	(envelope-from <jgross@suse.com>) id 1gFKYb-0004nm-U5
 	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:51 -0400
-Received: from mx2.suse.de ([195.135.220.15]:49714 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:49728 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gFKYa-0004MH-Jp
-	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:48 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gFKYb-0004P6-F4
+	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:49 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id EEA6AAEB1;
-	Wed, 24 Oct 2018 14:54:32 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id 19E3AAF9A;
+	Wed, 24 Oct 2018 14:54:34 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v3 11/18] xen: get memory map from hypervisor for PVH
-Date: Wed, 24 Oct 2018 16:54:20 +0200
-Message-Id: <20181024145427.23531-12-jgross@suse.com>
+Subject: [PATCH v3 17/18] xen_pvh: support grub-install for xen_pvh
+Date: Wed, 24 Oct 2018 16:54:26 +0200
+Message-Id: <20181024145427.23531-18-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181024145427.23531-1-jgross@suse.com>
 References: <20181024145427.23531-1-jgross@suse.com>
@@ -40,146 +40,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Oct 2018 14:54:54 -0000
+X-List-Received-Date: Wed, 24 Oct 2018 14:54:53 -0000
 
-Retrieve the memory map from the hypervisor and normalize it to contain
-no overlapping entries and to be sorted by address.
+Add xen_pvh support to grub-install.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-V3: use grub_e820_mmap_entry instead of own struct (Daniel Kiper)
----
- grub-core/kern/i386/xen/pvh.c | 96 ++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 95 insertions(+), 1 deletion(-)
+ include/grub/util/install.h | 1 +
+ util/grub-install-common.c  | 1 +
+ util/grub-install.c         | 7 +++++++
+ 3 files changed, 9 insertions(+)
 
-diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.c
-index 7e90a4538..58e6fefd5 100644
---- a/grub-core/kern/i386/xen/pvh.c
-+++ b/grub-core/kern/i386/xen/pvh.c
-@@ -23,9 +23,14 @@
- #include <grub/i386/cpuid.h>
- #include <grub/i386/io.h>
- #include <grub/xen.h>
-+#include <grub/i386/linux.h>
- #include <grub/machine/kernel.h>
-+#include <grub/machine/memory.h>
-+#include <xen/memory.h>
+diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+index 0dba8b67f..af2bf65d7 100644
+--- a/include/grub/util/install.h
++++ b/include/grub/util/install.h
+@@ -100,6 +100,7 @@ enum grub_install_plat
+     GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS,
+     GRUB_INSTALL_PLATFORM_I386_XEN,
+     GRUB_INSTALL_PLATFORM_X86_64_XEN,
++    GRUB_INSTALL_PLATFORM_I386_XEN_PVH,
+     GRUB_INSTALL_PLATFORM_ARM64_EFI,
+     GRUB_INSTALL_PLATFORM_ARM_COREBOOT,
+     GRUB_INSTALL_PLATFORM_MAX
+diff --git a/util/grub-install-common.c b/util/grub-install-common.c
+index 0a2e24a79..1b1cb43b4 100644
+--- a/util/grub-install-common.c
++++ b/util/grub-install-common.c
+@@ -716,6 +716,7 @@ static struct
+     [GRUB_INSTALL_PLATFORM_X86_64_EFI] =       { "x86_64",  "efi"       },
+     [GRUB_INSTALL_PLATFORM_I386_XEN] =         { "i386",    "xen"       },
+     [GRUB_INSTALL_PLATFORM_X86_64_XEN] =       { "x86_64",  "xen"       },
++    [GRUB_INSTALL_PLATFORM_I386_XEN_PVH] =     { "i386",    "xen_pvh"   },
+     [GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON] =  { "mipsel",  "loongson"  },
+     [GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS] = { "mipsel",  "qemu_mips" },
+     [GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS] =   { "mips",    "qemu_mips" },
+diff --git a/util/grub-install.c b/util/grub-install.c
+index 4375c1619..743296f36 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -496,6 +496,7 @@ have_bootdev (enum grub_install_plat pl)
  
--#define XEN_CONSOLE_PORT   0xe9
-+#define XEN_CONSOLE_PORT      0xe9
-+
-+#define XEN_MEMORY_MAP_SIZE   128
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       return 0;
  
- grub_uint64_t grub_rsdp_addr;
+       /* pacify warning.  */
+@@ -913,6 +914,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_ARM_UBOOT:
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       break;
  
-@@ -33,6 +38,8 @@ static char hypercall_page[GRUB_XEN_PAGE_SIZE]
-   __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
- 
- static grub_uint32_t xen_cpuid_base;
-+static struct grub_e820_mmap_entry map[XEN_MEMORY_MAP_SIZE];
-+static unsigned int nr_map_entries;
- 
- static void
- grub_xen_panic (const char *msg)
-@@ -92,11 +99,98 @@ grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
-   return __res;
- }
- 
-+static void
-+grub_xen_sort_mmap (void)
-+{
-+  grub_uint64_t from, to;
-+  unsigned int i;
-+  struct grub_e820_mmap_entry tmp;
-+
-+  /* Align map entries to page boundaries. */
-+  for (i = 0; i < nr_map_entries; i++)
-+    {
-+      from = map[i].addr;
-+      to = from + map[i].len;
-+      if (map[i].type == GRUB_MEMORY_AVAILABLE)
-+	{
-+	  from = ALIGN_UP (from, GRUB_XEN_PAGE_SIZE);
-+	  to = ALIGN_DOWN (to, GRUB_XEN_PAGE_SIZE);
-+	}
-+      else
-+	{
-+	  from = ALIGN_DOWN (from, GRUB_XEN_PAGE_SIZE);
-+	  to = ALIGN_UP (to, GRUB_XEN_PAGE_SIZE);
-+	}
-+      map[i].addr = from;
-+      map[i].len = to - from;
-+    }
-+
-+ again:
-+  /* Sort entries by start address. */
-+  for (i = 1; i < nr_map_entries; i++)
-+    {
-+      if (map[i].addr >= map[i - 1].addr)
-+	continue;
-+      tmp = map[i];
-+      map[i] = map[i - 1];
-+      map[i - 1] = tmp;
-+      i = 0;
-+    }
-+
-+  /* Detect overlapping areas. */
-+  for (i = 1; i < nr_map_entries; i++)
-+    {
-+      if (map[i].addr >= map[i - 1].addr + map[i - 1].len)
-+	continue;
-+      tmp = map[i - 1];
-+      map[i - 1].len = map[i].addr - map[i - 1].addr;
-+      if (map[i].addr + map[i].len >= tmp.addr + tmp.len)
-+	continue;
-+      if (nr_map_entries < ARRAY_SIZE (map))
-+	{
-+	  map[nr_map_entries].addr = map[i].addr + map[i].len;
-+	  map[nr_map_entries].len = tmp.addr + tmp.len - map[nr_map_entries].addr;
-+	  map[nr_map_entries].type = tmp.type;
-+	  nr_map_entries++;
-+	  goto again;
-+	}
-+    }
-+
-+  /* Merge adjacent entries. */
-+  for (i = 1; i < nr_map_entries; i++)
-+    {
-+      if (map[i].type == map[i - 1].type &&
-+	  map[i].addr == map[i - 1].addr + map[i - 1].len)
-+	{
-+	  map[i - 1].len += map[i].len;
-+	  map[i] = map[nr_map_entries - 1];
-+	  nr_map_entries--;
-+	  goto again;
-+	}
-+    }
-+}
-+
-+static void
-+grub_xen_get_mmap (void)
-+{
-+  struct xen_memory_map memmap;
-+
-+  memmap.nr_entries = ARRAY_SIZE (map);
-+  set_xen_guest_handle (memmap.buffer, map);
-+  if (grub_xen_hypercall (__HYPERVISOR_memory_op, XENMEM_memory_map,
-+			  (grub_uint32_t) (&memmap), 0, 0, 0, 0))
-+    grub_xen_panic ("Could not get memory map from Xen.\n");
-+  nr_map_entries = memmap.nr_entries;
-+
-+  grub_xen_sort_mmap ();
-+}
-+
- void
- grub_xen_setup_pvh (void)
- {
-   grub_xen_cpuid_base ();
-   grub_xen_setup_hypercall_page ();
-+  grub_xen_get_mmap ();
- }
- 
- grub_err_t
+     case GRUB_INSTALL_PLATFORM_I386_QEMU:
+@@ -960,6 +962,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS:
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       free (install_device);
+       install_device = NULL;
+       break;
+@@ -1477,6 +1480,7 @@ main (int argc, char *argv[])
+ 		  case GRUB_INSTALL_PLATFORM_ARM_UBOOT:
+ 		  case GRUB_INSTALL_PLATFORM_I386_XEN:
+ 		  case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++		  case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+ 		    grub_util_warn ("%s", _("no hints available for your platform. Expect reduced performance"));
+ 		    break;
+ 		    /* pacify warning.  */
+@@ -1568,6 +1572,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275:
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       core_name = "core.elf";
+       snprintf (mkimage_target, sizeof (mkimage_target),
+ 		"%s-%s",
+@@ -1660,6 +1665,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       break;
+       /* pacify warning.  */
+     case GRUB_INSTALL_PLATFORM_MAX:
+@@ -1926,6 +1932,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_I386_QEMU:
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       grub_util_warn ("%s",
+ 		      _("WARNING: no platform-specific install was performed"));
+       break;
 -- 
 2.16.4
 
