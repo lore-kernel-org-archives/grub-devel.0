@@ -1,34 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gFKYb-0001Qx-Au
-	for mharc-grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52922)
+	id 1gFKYc-0001RN-8G
+	for mharc-grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52928)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFKYT-0001Ku-Fh
-	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:42 -0400
+	(envelope-from <jgross@suse.com>) id 1gFKYT-0001Ky-Ga
+	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFKYQ-0004PQ-QE
+	(envelope-from <jgross@suse.com>) id 1gFKYQ-0004Oe-KG
 	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:41 -0400
-Received: from mx2.suse.de ([195.135.220.15]:49710 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:49704 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gFKYQ-0004MF-GX
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gFKYQ-0004Li-4r
 	for grub-devel@gnu.org; Wed, 24 Oct 2018 10:54:38 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id BEFFDAEAF;
+	by mx1.suse.de (Postfix) with ESMTP id 0ABEBAE24;
 	Wed, 24 Oct 2018 14:54:32 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v3 10/18] xen: setup hypercall page for PVH
-Date: Wed, 24 Oct 2018 16:54:19 +0200
-Message-Id: <20181024145427.23531-11-jgross@suse.com>
+Subject: [PATCH v3 06/18] xen: rearrange xen/init.c to prepare it for Xen PVH
+	mode
+Date: Wed, 24 Oct 2018 16:54:15 +0200
+Message-Id: <20181024145427.23531-7-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181024145427.23531-1-jgross@suse.com>
 References: <20181024145427.23531-1-jgross@suse.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -43,112 +41,133 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 24 Oct 2018 14:54:42 -0000
+X-List-Received-Date: Wed, 24 Oct 2018 14:54:43 -0000
 
-Add the needed code to setup the hypercall page for calling into the
-Xen hypervisor.
+Rearrange grub-core/kern/xen/init.c to prepare adding PVH mode support
+to it. This includes putting some code under #ifdef GRUB_MACHINE_XEN
+as it will not be used when running as PVH.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-V3: grub_xen_early_halt->grub_xen_panic (Roger Pau Monn=C3=A9)
-    issue panic message (Roger Pau Monn=C3=A9)
-    rewrite grub_xen_hypercall to avoid register variables (Daniel Kiper)
----
- grub-core/kern/i386/xen/pvh.c | 69 +++++++++++++++++++++++++++++++++++++=
-++++++
- 1 file changed, 69 insertions(+)
+ grub-core/kern/xen/init.c | 60 +++++++++++++++++++++++++++--------------------
+ 1 file changed, 34 insertions(+), 26 deletions(-)
 
-diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.=
-c
-index ac6181f4e..7e90a4538 100644
---- a/grub-core/kern/i386/xen/pvh.c
-+++ b/grub-core/kern/i386/xen/pvh.c
-@@ -20,14 +20,83 @@
- #include <grub/misc.h>
- #include <grub/memory.h>
- #include <grub/mm.h>
-+#include <grub/i386/cpuid.h>
-+#include <grub/i386/io.h>
- #include <grub/xen.h>
- #include <grub/machine/kernel.h>
-=20
-+#define XEN_CONSOLE_PORT   0xe9
-+
- grub_uint64_t grub_rsdp_addr;
-=20
-+static char hypercall_page[GRUB_XEN_PAGE_SIZE]
+diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
+index 29f5bc23d..10007b411 100644
+--- a/grub-core/kern/xen/init.c
++++ b/grub-core/kern/xen/init.c
+@@ -41,9 +41,11 @@ grub_size_t grub_xen_n_allocated_shared_pages;
+ static grub_xen_mfn_t
+ grub_xen_ptr2mfn (void *ptr)
+ {
++#ifdef GRUB_MACHINE_XEN
+   grub_xen_mfn_t *mfn_list =
+     (grub_xen_mfn_t *) grub_xen_start_page_addr->mfn_list;
+   return mfn_list[(grub_addr_t) ptr >> GRUB_XEN_LOG_PAGE_SIZE];
++#endif
+ }
+ 
+ void *
+@@ -104,18 +106,6 @@ grub_machine_get_bootlocation (char **device __attribute__ ((unused)),
+ {
+ }
+ 
+-static grub_uint8_t window[GRUB_XEN_PAGE_SIZE]
+-  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
+-
+-#ifdef __x86_64__
+-#define NUMBER_OF_LEVELS 4
+-#else
+-#define NUMBER_OF_LEVELS 3
+-#endif
+-
+-#define LOG_POINTERS_PER_PAGE 9
+-#define POINTERS_PER_PAGE (1 << LOG_POINTERS_PER_PAGE)
+-
+ void
+ grub_xen_store_send (const void *buf_, grub_size_t len)
+ {
+@@ -337,6 +327,19 @@ grub_xen_setup_gnttab (void)
+   grub_xen_grant_table_op (GNTTABOP_setup_table, &gnttab_setup, 1);
+ }
+ 
++#ifdef GRUB_MACHINE_XEN
++static grub_uint8_t window[GRUB_XEN_PAGE_SIZE]
 +  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
 +
-+static grub_uint32_t xen_cpuid_base;
++#ifdef __x86_64__
++#define NUMBER_OF_LEVELS 4
++#else
++#define NUMBER_OF_LEVELS 3
++#endif
 +
-+static void
-+grub_xen_panic (const char *msg)
-+{
-+  const char *c;
++#define LOG_POINTERS_PER_PAGE 9
++#define POINTERS_PER_PAGE (1 << LOG_POINTERS_PER_PAGE)
 +
-+  for (c =3D msg; *c; c++)
-+    grub_outb (*c, XEN_CONSOLE_PORT);
-+
-+  asm volatile ("hlt");
-+}
-+
-+static void
-+grub_xen_cpuid_base (void)
-+{
-+  grub_uint32_t base, eax, signature[3];
-+
-+  for (base =3D 0x40000000; base < 0x40010000; base +=3D 0x100)
-+    {
-+      grub_cpuid (base, eax, signature[0], signature[1], signature[2]);
-+      if (!grub_memcmp ("XenVMMXenVMM", signature, 12) && (eax - base) >=
-=3D 2)
-+	{
-+	  xen_cpuid_base =3D base;
-+	  return;
-+	}
-+    }
-+
-+  grub_xen_panic ("Found no Xen signature.\n");
-+}
-+
-+static void
-+grub_xen_setup_hypercall_page (void)
-+{
-+  grub_uint32_t msr, pfn, eax, ebx, ecx, edx;
-+
-+  grub_cpuid (xen_cpuid_base + 2, eax, ebx, ecx, edx);
-+  msr =3D ebx;
-+  pfn =3D (grub_uint32_t) (&hypercall_page[0]);
-+
-+  asm volatile ("wrmsr" : : "c" (msr), "a" (pfn), "d" (0) : "memory");
-+}
-+
-+int
-+grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
-+		    grub_uint32_t a1, grub_uint32_t a2,
-+		    grub_uint32_t a3, grub_uint32_t a4,
-+		    grub_uint32_t a5 __attribute__ ((unused)))
-+{
-+  grub_uint32_t __res, __ign0, __ign1, __ign2, __ign3, __ign4;
-+
-+  asm volatile ("call *%[callno]"
-+		: "=3Da" (__res), "=3Db" (__ign0), "=3Dc" (__ign1), "=3Dd" (__ign2),
-+		  "=3DS" (__ign3), "=3DD" (__ign4)
-+		: "1" (a0), "2" (a1), "3" (a2), "4" (a3), "5" (a4),
-+		  [callno] "a" (&hypercall_page[callno * 32])
-+		: "memory");
-+  return __res;
-+}
-+
- void
- grub_xen_setup_pvh (void)
- {
-+  grub_xen_cpuid_base ();
-+  grub_xen_setup_hypercall_page ();
+ #define MAX_N_UNUSABLE_PAGES 4
+ 
+ static int
+@@ -529,13 +532,30 @@ map_all_pages (void)
+   grub_mm_init_region ((void *) heap_start, heap_end - heap_start);
  }
-=20
- grub_err_t
---=20
+ 
++grub_err_t
++grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
++{
++  grub_uint64_t total_pages = grub_xen_start_page_addr->nr_pages;
++  grub_uint64_t usable_pages = grub_xen_start_page_addr->pt_base >> 12;
++  if (hook (0, page2offset (usable_pages), GRUB_MEMORY_AVAILABLE, hook_data))
++    return GRUB_ERR_NONE;
++
++  hook (page2offset (usable_pages), page2offset (total_pages - usable_pages),
++	GRUB_MEMORY_RESERVED, hook_data);
++
++  return GRUB_ERR_NONE;
++}
++#endif
++
+ extern char _end[];
+ 
+ void
+ grub_machine_init (void)
+ {
++#ifdef GRUB_MACHINE_XEN
+ #ifdef __i386__
+   grub_xen_vm_assist (VMASST_CMD_enable, VMASST_TYPE_pae_extended_cr3);
++#endif
+ #endif
+ 
+   grub_modbase = ALIGN_UP ((grub_addr_t) _end
+@@ -544,7 +564,9 @@ grub_machine_init (void)
+ 
+   grub_xen_setup_gnttab ();
+ 
++#ifdef GRUB_MACHINE_XEN
+   map_all_pages ();
++#endif
+ 
+   grub_console_init ();
+ 
+@@ -571,17 +593,3 @@ grub_machine_fini (int flags __attribute__ ((unused)))
+   grub_xendisk_fini ();
+   grub_boot_fini ();
+ }
+-
+-grub_err_t
+-grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
+-{
+-  grub_uint64_t total_pages = grub_xen_start_page_addr->nr_pages;
+-  grub_uint64_t usable_pages = grub_xen_start_page_addr->pt_base >> 12;
+-  if (hook (0, page2offset (usable_pages), GRUB_MEMORY_AVAILABLE, hook_data))
+-    return GRUB_ERR_NONE;
+-
+-  hook (page2offset (usable_pages), page2offset (total_pages - usable_pages),
+-	GRUB_MEMORY_RESERVED, hook_data);
+-
+-  return GRUB_ERR_NONE;
+-}
+-- 
 2.16.4
 
 
