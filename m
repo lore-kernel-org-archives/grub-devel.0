@@ -1,71 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gFXp8-0007C4-6H
-	for mharc-grub-devel@gnu.org; Thu, 25 Oct 2018 01:04:46 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34678)
+	id 1gGL66-0000N8-GW
+	for mharc-grub-devel@gnu.org; Sat, 27 Oct 2018 05:41:34 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48383)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFXp5-0007Bw-Q4
-	for grub-devel@gnu.org; Thu, 25 Oct 2018 01:04:44 -0400
+	(envelope-from <aavzz@yandex.ru>) id 1gGL65-0000Mw-3F
+	for grub-devel@gnu.org; Sat, 27 Oct 2018 05:41:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gFXp2-0001xM-KL
-	for grub-devel@gnu.org; Thu, 25 Oct 2018 01:04:43 -0400
-Received: from mx2.suse.de ([195.135.220.15]:39390 helo=mx1.suse.de)
+	(envelope-from <aavzz@yandex.ru>) id 1gGL5z-0007hR-Pk
+	for grub-devel@gnu.org; Sat, 27 Oct 2018 05:41:30 -0400
+Received: from forward105p.mail.yandex.net
+	([2a02:6b8:0:1472:2741:0:8b7:108]:40382)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gFXp2-0001wI-AX
-	for grub-devel@gnu.org; Thu, 25 Oct 2018 01:04:40 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id E2416AA71;
-	Thu, 25 Oct 2018 05:04:38 +0000 (UTC)
-Subject: Re: [Xen-devel] [PATCH v3 00/18] xen: add pvh guest support
-To: Hans van Kranenburg <hans@knorrie.org>, grub-devel@gnu.org
-Cc: phcoder@gmail.com, daniel.kiper@oracle.com, xen-devel@lists.xen.org
-References: <20181024145427.23531-1-jgross@suse.com>
-	<fd0cb75b-a0bf-59cc-d260-00bc85ec0af0@knorrie.org>
-From: Juergen Gross <jgross@suse.com>
-Openpgp: preference=signencrypt
-Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
-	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
-Message-ID: <b41a8f14-0d92-d2c7-0672-5a64effd0d89@suse.com>
-Date: Thu, 25 Oct 2018 07:04:38 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.2.1
-MIME-Version: 1.0
-In-Reply-To: <fd0cb75b-a0bf-59cc-d260-00bc85ec0af0@knorrie.org>
-Content-Type: text/plain; charset=utf-8
-Content-Language: de-DE
+	(Exim 4.71) (envelope-from <aavzz@yandex.ru>) id 1gGL5m-0007R9-FD
+	for grub-devel@gnu.org; Sat, 27 Oct 2018 05:41:17 -0400
+Received: from mxback15g.mail.yandex.net (mxback15g.mail.yandex.net
+	[IPv6:2a02:6b8:0:1472:2741:0:8b7:94])
+	by forward105p.mail.yandex.net (Yandex) with ESMTP id 192978C0B5C
+	for <grub-devel@gnu.org>; Sat, 27 Oct 2018 12:41:05 +0300 (MSK)
+Received: from smtp3p.mail.yandex.net (smtp3p.mail.yandex.net
+	[2a02:6b8:0:1472:2741:0:8b6:8])
+	by mxback15g.mail.yandex.net (nwsmtp/Yandex) with ESMTP id
+	UMPdlEhbOS-f4BGATYR; Sat, 27 Oct 2018 12:41:04 +0300
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1540633264; bh=OhngY7qo/9v/rT9u4LmKumG2aPde1cIUJgMR7kLc3/E=;
+	h=Subject:From:To:Date:Message-ID;
+	b=n9cks1aWmfhvl54YBTW/3M2HXjYVVM8JrNQVSN2gCgrtZQ7nO8gJ0H0nhSVQBxlba
+	jkDHbhSehrP4hi8N4qXWhaLNd0+htPQzyk8j8z/e5y97JFjOLtspPaCOCcV7Xw6/Cq
+	CUpeARhsFO24etK7lSM03afcxGXHFWv4QL2J7eDY=
+Received: by smtp3p.mail.yandex.net (nwsmtp/Yandex) with ESMTPSA id
+	jKuHAzyYqX-f4iKjhQ6; Sat, 27 Oct 2018 12:41:04 +0300
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+	(Client certificate not present)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1540633264; bh=OhngY7qo/9v/rT9u4LmKumG2aPde1cIUJgMR7kLc3/E=;
+	h=Subject:From:To:Date:Message-ID;
+	b=n9cks1aWmfhvl54YBTW/3M2HXjYVVM8JrNQVSN2gCgrtZQ7nO8gJ0H0nhSVQBxlba
+	jkDHbhSehrP4hi8N4qXWhaLNd0+htPQzyk8j8z/e5y97JFjOLtspPaCOCcV7Xw6/Cq
+	CUpeARhsFO24etK7lSM03afcxGXHFWv4QL2J7eDY=
+Authentication-Results: smtp3p.mail.yandex.net; dkim=pass header.i=@yandex.ru
+Subject: grub2-bhyve
+From: Alex Zimnitsky <aavzz@yandex.ru>
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset="UTF-8"
+Date: Sat, 27 Oct 2018 12:31:52 +0300
+Message-ID: <1540632712.4291.126.camel@localhost>
+Mime-Version: 1.0
+X-Mailer: Evolution 2.32.3 (2.32.3-36.el6) 
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a02:6b8:0:1472:2741:0:8b7:108
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -77,37 +60,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Oct 2018 05:04:44 -0000
+X-List-Received-Date: Sat, 27 Oct 2018 09:41:33 -0000
 
-On 24/10/2018 22:52, Hans van Kranenburg wrote:
-> Hi,
-> 
-> On 10/24/2018 04:54 PM, Juergen Gross wrote:
->> This patch series adds support for booting Linux as PVH guest.
->>
->> Similar to i386/xen and x86_64/xen platforms the new i386/xenpvh
->> platform grub is booted as a standalone image directly by Xen.
->>
->> For booting Linux kernel it is using the standard linux kernel
->> loader. The only modification of the linux loader is to pass the
->> ACPI RSDP address via boot parameters to the kernel, as that table
->> might not be located at the usual physical address just below 1MB.
->>
->> The related Linux kernel patches have been accepted in the merge
->> window for post 4.19 (4.20 or 5.0, whatever it will be called).
->>
->> Changes in V3:
->> - addressed lots of comments, most by Daniel and some by Roger,
->>   details are mentioned in the individual patches
->>
->> [...]
-> 
-> Thanks for the hard work.
-> 
-> FWIW, a test report from an end user.
-
-Thanks for the detailed report!
+Hola!
 
 
-Juergen
+There is a rather dated project named `grub2-bhyve' which grub-loads an
+OS to be a bhyve (freebsd hypervisor) guest.
+
+Is there anything fundamental that prevents implementing bhyve support
+in mainline-grub2?
+
+
+cheers
+
 
