@@ -1,77 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gHSsj-0005mR-CO
-	for mharc-grub-devel@gnu.org; Tue, 30 Oct 2018 08:12:25 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52468)
+	id 1gHTq7-0006M9-R1
+	for mharc-grub-devel@gnu.org; Tue, 30 Oct 2018 09:13:47 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44797)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gHSsg-0005lD-RZ
-	for grub-devel@gnu.org; Tue, 30 Oct 2018 08:12:24 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1gHTq2-0006JN-A6
+	for grub-devel@gnu.org; Tue, 30 Oct 2018 09:13:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gHSsZ-00072H-BX
-	for grub-devel@gnu.org; Tue, 30 Oct 2018 08:12:20 -0400
-Received: from mx2.suse.de ([195.135.220.15]:52746 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gHSsU-0006xI-Ut
-	for grub-devel@gnu.org; Tue, 30 Oct 2018 08:12:12 -0400
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id EA5C6B090;
-	Tue, 30 Oct 2018 12:12:08 +0000 (UTC)
-Subject: Re: [Xen-devel] [PATCH v2 12/18] xen: setup Xen specific data for PVH
-To: =?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
-Cc: grub-devel@gnu.org, hans@knorrie.org, phcoder@gmail.com,
-	daniel.kiper@oracle.com, xen-devel@lists.xen.org
-References: <20181009110317.6022-1-jgross@suse.com>
-	<20181009110317.6022-13-jgross@suse.com>
-	<20181019161015.d6u47uwvvxgiu7lm@mac.bytemobile.com>
-	<ceecce6d-b2e7-50b7-2fd0-d6b8ffd56bd3@suse.com>
-	<20181029125724.mpqrtdiz3waus5w2@mac.bytemobile.com>
-	<84ede595-1603-9f1c-743b-5a03e5dcda04@suse.com>
-	<20181030112312.jfwtxgxb62nv3f3t@mac.citrite.net>
-From: Juergen Gross <jgross@suse.com>
-Openpgp: preference=signencrypt
-Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
-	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
-Message-ID: <2f5f3875-82e3-d927-1340-ef1ff32cafb8@suse.com>
-Date: Tue, 30 Oct 2018 13:12:07 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.2.1
-MIME-Version: 1.0
-In-Reply-To: <20181030112312.jfwtxgxb62nv3f3t@mac.citrite.net>
-Content-Type: text/plain; charset=utf-8
-Content-Language: de-DE
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+	(envelope-from <daniel.kiper@oracle.com>) id 1gHTpy-0006WI-Ay
+	for grub-devel@gnu.org; Tue, 30 Oct 2018 09:13:42 -0400
+Received: from userp2120.oracle.com ([156.151.31.85]:35420)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1gHTpw-0006Oc-3W
+	for grub-devel@gnu.org; Tue, 30 Oct 2018 09:13:37 -0400
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+	by userp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	w9UD9b4a006373; Tue, 30 Oct 2018 13:13:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=from : to : cc :
+	subject : date : message-id : in-reply-to : references;
+	s=corp-2018-07-02; 
+	bh=JngiujYbPRjrLmHhOXbiEudNy1CdzHgm3NpGYhDnwns=;
+	b=Q0MSBGuxR0uIn8cTTSblajtDykR/CF55JJOB4+5mv02rp8fyDJgtx63wJc0+L0uXCZlL
+	SHiynTYP3yfF7stw9yNAcjX2vffxGUzJ30aMdr1k6v66/rJ+CQ+SNENhHWqINkm364Eq
+	VBpaNR82cM1hFYGYV4QpzzOWPnBdkjMUCGlCDTEGNpdxu4IIDbBcJo0jZoI5qB2xjy8u
+	Ix1YqMDDcrbVDi5ehZdmi22iWJBveyrPYpVdDSBmeLud+R0BTdQ+Hi0IcWQ62YARtg70
+	A1JfMMJlkHUVaYjIW6Y0U4r7I8LUapcOfCBHyExHiCytEFSDpCZQkJP0w15jjonAa9m+
+	MA== 
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	by userp2120.oracle.com with ESMTP id 2ncgnqv2f4-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 30 Oct 2018 13:13:24 +0000
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id w9UDDNfJ009067
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Tue, 30 Oct 2018 13:13:24 GMT
+Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
+	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id w9UDDNnD022220;
+	Tue, 30 Oct 2018 13:13:23 GMT
+Received: from olila.i.net-space.pl (/10.175.193.238)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 30 Oct 2018 06:13:23 -0700
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: grub-devel@gnu.org
+Cc: dpsmith.dev@gmail.com, eric.snowberg@oracle.com, javierm@redhat.com,
+	jonmccune@google.com, kanth.ghatraju@oracle.com, keng-yu.lin@hpe.com,
+	konrad.wilk@oracle.com, leif.lindholm@linaro.org, mjg59@srcf.ucam.org, 
+	phcoder@gmail.com, philip.b.tricca@intel.com, ross.philipson@oracle.com
+Subject: [PATCH v4 3/9] verifiers: Framework core
+Date: Tue, 30 Oct 2018 14:12:52 +0100
+Message-Id: <1540905178-28655-4-git-send-email-daniel.kiper@oracle.com>
+X-Mailer: git-send-email 1.7.10.4
+In-Reply-To: <1540905178-28655-1-git-send-email-daniel.kiper@oracle.com>
+References: <1540905178-28655-1-git-send-email-daniel.kiper@oracle.com>
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9061
+	signatures=668683
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=4
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1807170000 definitions=main-1810300115
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 156.151.31.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -83,145 +73,1036 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Oct 2018 12:12:24 -0000
+X-List-Received-Date: Tue, 30 Oct 2018 13:13:46 -0000
 
-On 30/10/2018 12:23, Roger Pau Monn=C3=A9 wrote:
-> On Mon, Oct 29, 2018 at 03:19:34PM +0100, Juergen Gross wrote:
->> On 29/10/2018 13:57, Roger Pau Monn=C3=A9 wrote:
->>> On Fri, Oct 19, 2018 at 06:39:50PM +0200, Juergen Gross wrote:
->>>> On 19/10/2018 18:10, Roger Pau Monn=C3=A9 wrote:
->>>>> On Tue, Oct 09, 2018 at 01:03:11PM +0200, Juergen Gross wrote:
->>>>>> Initialize the needed Xen specific data. This is:
->>>>>>
->>>>>> - the Xen start of day page containing the console and Xenstore ri=
-ng
->>>>>>   page PFN and event channel
->>>>>> - the grant table
->>>>>> - the shared info page
->>>>>>
->>>>>> Set the RSDP address for the guest from the start_info page passed
->>>>>> as boot parameter.
->>>>>>
->>>>>> Signed-off-by: Juergen Gross <jgross@suse.com>
->>>>>> ---
->>>>>>  grub-core/kern/i386/xen/pvh.c | 107 +++++++++++++++++++++++++++++=
-+++++++++++++
->>>>>>  1 file changed, 107 insertions(+)
->>>>>>
->>>>>> diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/x=
-en/pvh.c
->>>>>> index b4933b454..93ed68245 100644
->>>>>> --- a/grub-core/kern/i386/xen/pvh.c
->>>>>> +++ b/grub-core/kern/i386/xen/pvh.c
->>>>>> @@ -24,6 +24,7 @@
->>>>>>  #include <grub/xen.h>
->>>>>>  #include <grub/i386/linux.h>
->>>>>>  #include <grub/machine/kernel.h>
->>>>>> +#include <xen/hvm/params.h>
->>>>>>  #include <xen/memory.h>
->>>>>> =20
->>>>>>  struct xen_machine_mmap_entry
->>>>>> @@ -39,6 +40,7 @@ static struct { char _entry[32]; } hypercall_pag=
-e[128]
->>>>>>    __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
->>>>>> =20
->>>>>>  static grub_uint32_t xen_cpuid_base;
->>>>>> +static struct start_info grub_xen_start_page;
->>>>>>  static struct xen_machine_mmap_entry map[128];
->>>>>>  static unsigned int nr_map_entries;
->>>>>> =20
->>>>>> @@ -104,6 +106,36 @@ grub_xen_hypercall (grub_uint32_t callno, gru=
-b_uint32_t a0,
->>>>>>    return __res;
->>>>>>  }
->>>>>> =20
->>>>>> +static grub_uint32_t
->>>>>> +grub_xen_get_param (int idx)
->>>>>> +{
->>>>>> +  struct xen_hvm_param xhv;
->>>>>> +  int r;
->>>>>> +
->>>>>> +  xhv.domid =3D DOMID_SELF;
->>>>>> +  xhv.index =3D idx;
->>>>>> +  r =3D grub_xen_hypercall (__HYPERVISOR_hvm_op, HVMOP_get_param,
->>>>>> +			  (grub_uint32_t) (&xhv), 0, 0, 0, 0);
->>>>>> +  if (r < 0)
->>>>>> +    grub_xen_early_halt ();
->>>>>> +  return xhv.value;
->>>>>> +}
->>>>>> +
->>>>>> +static void *
->>>>>> +grub_xen_add_physmap (unsigned int space, void *addr)
->>>>>> +{
->>>>>> +  struct xen_add_to_physmap xatp;
->>>>>> +
->>>>>> +  xatp.domid =3D DOMID_SELF;
->>>>>> +  xatp.idx =3D 0;
->>>>>> +  xatp.space =3D space;
->>>>>> +  xatp.gpfn =3D (grub_addr_t) addr >> GRUB_XEN_LOG_PAGE_SIZE;
->>>>>> +  if (grub_xen_hypercall (__HYPERVISOR_memory_op, XENMEM_add_to_p=
-hysmap,
->>>>>> +			  (grub_uint32_t) (&xatp), 0, 0, 0, 0))
->>>>>> +    grub_xen_early_halt ();
->>>>>> +  return addr;
->>>>>> +}
->>>>>> +
->>>>>>  static void
->>>>>>  grub_xen_sort_mmap (void)
->>>>>>  {
->>>>>> @@ -190,12 +222,87 @@ grub_xen_get_mmap (void)
->>>>>>    grub_xen_sort_mmap ();
->>>>>>  }
->>>>>> =20
->>>>>> +static grub_uint64_t
->>>>>> +grub_xen_find_page (grub_uint64_t start)
->>>>>> +{
->>>>>> +  unsigned int i, j;
->>>>>> +  grub_uint64_t last =3D start;
->>>>>> +
->>>>>> +  /* Try to find a e820 map hole below 4G. */
->>>>>
->>>>> Doing this is kind of dangerous, what if you end up placing somethi=
-ng
->>>>> on top of an MMIO region (either emulated or from a real passthroug=
-h
->>>>> device)?
->>>>
->>>> Shouldn't those be marked as "Reserved" in the memory map?
->>>
->>> I don't think BARs are guaranteed to be in areas marked as reserved i=
-n
->>> the memory map. Unless you also scan for PCI devices and make sure
->>> there's no device with a BAR in the area you are attempting to
->>> populate I think the above is not safe.
->>
->> So either I can add scanning the PCI bus (which wouldn't be too
->> hard IMO), or we require Xen tools to add memory map entries with
->> "Reserved" attribute for passed-through PCI device's MMIO-areas
->> (we can still do that as PCI pass-through for PVH isn't possible
->> yet AFAIK).
->=20
-> Ideally (and that's kind of far away from what we are now), I would
-> like to have an interface to request Xen for a range of gfns available
-> to map stuff in them (grants/foreign mappings/shared page...). That
-> interface could be a simple hypercall that would return such range, or
-> an hypercall that could be used to fetch something akin to an
-> 'extended memory map' with specific Xen information (like such
-> regions).
->=20
-> In both cases this requires Xen having a clearer picture of the p2m,
-> because any of the above solutions cannot rely on scanning the p2m
-> table in order to figure out what's where.
->=20
-> So the only change I would request is that if you use a RAM page you
-> update the memory map stored in Xen to match the new layout, by using
-> the XENMEM_set_memory_map hypercall.
+From: Vladimir Serbinenko <phcoder@gmail.com>
 
-Okay, this is simple.
+Verifiers framework provides core file verification functionality which
+can be used by various security mechanisms, e.g., UEFI secure boot, TPM,
+PGP signature verification, etc.
 
-Nevertheless I'm adding the already finished patch for scanning the
-PCI devices to find MMIO areas.
+The patch contains PGP code changes and probably they should be extracted
+to separate patch for the sake of clarity.
 
+Signed-off-by: Vladimir Serbinenko <phcoder@gmail.com>
+Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+v4 - suggestions/fixes:
+   - rename grub-core/commands/verify_helper.c to
+     grub-core/commands/verifiers.c.
 
-Juergen
+v3 - suggestions/fixes:
+   - minor improvement and cleanups.
+---
+ grub-core/Makefile.core.def    |    5 +
+ grub-core/commands/verifiers.c |  197 ++++++++++++++
+ grub-core/commands/verify.c    |  566 +++++++++++++++++++---------------------
+ include/grub/file.h            |    2 +-
+ include/grub/list.h            |    1 +
+ include/grub/verify.h          |   65 +++++
+ 6 files changed, 539 insertions(+), 297 deletions(-)
+ create mode 100644 grub-core/commands/verifiers.c
+ create mode 100644 include/grub/verify.h
+
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 9590e87..9af31c0 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -895,6 +895,11 @@ module = {
+ };
+ 
+ module = {
++  name = verifiers;
++  common = commands/verifiers.c;
++};
++
++module = {
+   name = hdparm;
+   common = commands/hdparm.c;
+   enable = pci;
+diff --git a/grub-core/commands/verifiers.c b/grub-core/commands/verifiers.c
+new file mode 100644
+index 0000000..fde8831
+--- /dev/null
++++ b/grub-core/commands/verifiers.c
+@@ -0,0 +1,197 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2017  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ *  Verifiers helper.
++ */
++
++#include <grub/file.h>
++#include <grub/verify.h>
++#include <grub/dl.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++struct grub_file_verifier *grub_file_verifiers;
++
++struct grub_verified
++{
++  grub_file_t file;
++  void *buf;
++};
++typedef struct grub_verified *grub_verified_t;
++
++static void
++verified_free (grub_verified_t verified)
++{
++  if (verified)
++    {
++      grub_free (verified->buf);
++      grub_free (verified);
++    }
++}
++
++static grub_ssize_t
++verified_read (struct grub_file *file, char *buf, grub_size_t len)
++{
++  grub_verified_t verified = file->data;
++
++  grub_memcpy (buf, (char *) verified->buf + file->offset, len);
++  return len;
++}
++
++static grub_err_t
++verified_close (struct grub_file *file)
++{
++  grub_verified_t verified = file->data;
++
++  grub_file_close (verified->file);
++  verified_free (verified);
++  file->data = 0;
++
++  /* Device and name are freed by parent. */
++  file->device = 0;
++  file->name = 0;
++
++  return grub_errno;
++}
++
++struct grub_fs verified_fs =
++{
++  .name = "verified_read",
++  .read = verified_read,
++  .close = verified_close
++};
++
++static grub_file_t
++grub_verifiers_open (grub_file_t io, enum grub_file_type type)
++{
++  grub_verified_t verified = NULL;
++  struct grub_file_verifier *ver;
++  void *context;
++  grub_file_t ret = 0;
++  grub_err_t err;
++
++  grub_dprintf ("verify", "file: %s type: %d\n", io->name, type);
++
++  if ((type & GRUB_FILE_TYPE_MASK) == GRUB_FILE_TYPE_SIGNATURE
++      || (type & GRUB_FILE_TYPE_MASK) == GRUB_FILE_TYPE_VERIFY_SIGNATURE
++      || (type & GRUB_FILE_TYPE_SKIP_SIGNATURE))
++    return io;
++
++  if (io->device->disk &&
++      (io->device->disk->dev->id == GRUB_DISK_DEVICE_MEMDISK_ID
++       || io->device->disk->dev->id == GRUB_DISK_DEVICE_PROCFS_ID))
++    return io;
++
++  FOR_LIST_ELEMENTS(ver, grub_file_verifiers)
++    {
++      enum grub_verify_flags flags = 0;
++      err = ver->init (io, type, &context, &flags);
++      if (err)
++	goto fail_noclose;
++      if (!(flags & GRUB_VERIFY_FLAGS_SKIP_VERIFICATION))
++	break;
++    }
++
++  if (!ver)
++    /* No verifiers wanted to verify. Just return underlying file. */
++    return io;
++
++  ret = grub_malloc (sizeof (*ret));
++  if (!ret)
++    {
++      goto fail;
++    }
++  *ret = *io;
++
++  ret->fs = &verified_fs;
++  ret->not_easily_seekable = 0;
++  if (ret->size >> (sizeof (grub_size_t) * GRUB_CHAR_BIT - 1))
++    {
++      grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++		  N_("big file signature isn't implemented yet"));
++      goto fail;
++    }
++  verified = grub_malloc (sizeof (*verified));
++  if (!verified)
++    {
++      goto fail;
++    }
++  verified->buf = grub_malloc (ret->size);
++  if (!verified->buf)
++    {
++      goto fail;
++    }
++  if (grub_file_read (io, verified->buf, ret->size) != (grub_ssize_t) ret->size)
++    {
++      if (!grub_errno)
++	grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
++		    io->name);
++      goto fail;
++    }
++
++  err = ver->write (context, verified->buf, ret->size);
++  if (err)
++    goto fail;
++
++  err = ver->fini ? ver->fini (context) : GRUB_ERR_NONE;
++  if (err)
++    goto fail;
++
++  if (ver->close)
++    ver->close (context);
++
++  FOR_LIST_ELEMENTS_NEXT(ver, grub_file_verifiers)
++    {
++      enum grub_verify_flags flags = 0;
++      err = ver->init (io, type, &context, &flags);
++      if (err)
++	goto fail_noclose;
++      if (flags & GRUB_VERIFY_FLAGS_SKIP_VERIFICATION)
++	continue;
++      err = ver->write (context, verified->buf, ret->size);
++      if (err)
++	goto fail;
++
++      err = ver->fini ? ver->fini (context) : GRUB_ERR_NONE;
++      if (err)
++	goto fail;
++
++      if (ver->close)
++	ver->close (context);
++    }
++
++  verified->file = io;
++  ret->data = verified;
++  return ret;
++
++ fail:
++  ver->close (context);
++ fail_noclose:
++  verified_free (verified);
++  grub_free (ret);
++  return NULL;
++}
++
++GRUB_MOD_INIT(verifiers)
++{
++  grub_file_filter_register (GRUB_FILE_FILTER_VERIFY, grub_verifiers_open);
++}
++
++GRUB_MOD_FINI(verifiers)
++{
++  grub_file_filter_unregister (GRUB_FILE_FILTER_VERIFY);
++}
+diff --git a/grub-core/commands/verify.c b/grub-core/commands/verify.c
+index f0dfece..29e74a6 100644
+--- a/grub-core/commands/verify.c
++++ b/grub-core/commands/verify.c
+@@ -30,16 +30,10 @@
+ #include <grub/env.h>
+ #include <grub/kernel.h>
+ #include <grub/extcmd.h>
++#include <grub/verify.h>
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+-struct grub_verified
+-{
+-  grub_file_t file;
+-  void *buf;
+-};
+-typedef struct grub_verified *grub_verified_t;
+-
+ enum
+   {
+     OPTION_SKIP_SIG = 0
+@@ -445,23 +439,27 @@ rsa_pad (gcry_mpi_t *hmpi, grub_uint8_t *hval,
+   return ret;
+ }
+ 
+-static grub_err_t
+-grub_verify_signature_real (char *buf, grub_size_t size,
+-			    grub_file_t f, grub_file_t sig,
+-			    struct grub_public_key *pkey)
++struct grub_pubkey_context
+ {
+-  grub_size_t len;
++  grub_file_t sig;
++  struct signature_v4_header v4;
+   grub_uint8_t v;
++  const gcry_md_spec_t *hash;
++  void *hash_context;
++};
++
++static grub_err_t
++grub_verify_signature_init (struct grub_pubkey_context *ctxt, grub_file_t sig)
++{
++  grub_size_t len;
+   grub_uint8_t h;
+   grub_uint8_t t;
+   grub_uint8_t pk;
+-  const gcry_md_spec_t *hash;
+-  struct signature_v4_header v4;
+   grub_err_t err;
+-  grub_size_t i;
+-  gcry_mpi_t mpis[10];
+   grub_uint8_t type = 0;
+ 
++  grub_memset (ctxt, 0, sizeof (*ctxt));
++
+   err = read_packet_header (sig, &type, &len);
+   if (err)
+     return err;
+@@ -469,18 +467,18 @@ grub_verify_signature_real (char *buf, grub_size_t size,
+   if (type != 0x2)
+     return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));
+ 
+-  if (grub_file_read (sig, &v, sizeof (v)) != sizeof (v))
++  if (grub_file_read (sig, &ctxt->v, sizeof (ctxt->v)) != sizeof (ctxt->v))
+     return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));
+ 
+-  if (v != 4)
++  if (ctxt->v != 4)
+     return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));
+ 
+-  if (grub_file_read (sig, &v4, sizeof (v4)) != sizeof (v4))
++  if (grub_file_read (sig, &ctxt->v4, sizeof (ctxt->v4)) != sizeof (ctxt->v4))
+     return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));
+ 
+-  h = v4.hash;
+-  t = v4.type;
+-  pk = v4.pkeyalgo;
++  h = ctxt->v4.hash;
++  t = ctxt->v4.type;
++  pk = ctxt->v4.pkeyalgo;
+   
+   if (t != 0)
+     return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));
+@@ -491,183 +489,233 @@ grub_verify_signature_real (char *buf, grub_size_t size,
+   if (pk >= ARRAY_SIZE (pkalgos) || pkalgos[pk].name == NULL)
+     return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));
+ 
+-  hash = grub_crypto_lookup_md_by_name (hashes[h]);
+-  if (!hash)
++  ctxt->hash = grub_crypto_lookup_md_by_name (hashes[h]);
++  if (!ctxt->hash)
+     return grub_error (GRUB_ERR_BAD_SIGNATURE, "hash `%s' not loaded", hashes[h]);
+ 
+   grub_dprintf ("crypt", "alive\n");
+ 
+-  {
+-    void *context = NULL;
+-    unsigned char *hval;
+-    grub_ssize_t rem = grub_be_to_cpu16 (v4.hashed_sub);
+-    grub_uint32_t headlen = grub_cpu_to_be32 (rem + 6);
+-    grub_uint8_t s;
+-    grub_uint16_t unhashed_sub;
+-    grub_ssize_t r;
+-    grub_uint8_t hash_start[2];
+-    gcry_mpi_t hmpi;
+-    grub_uint64_t keyid = 0;
+-    struct grub_public_subkey *sk;
+-    grub_uint8_t *readbuf = NULL;
++  ctxt->sig = sig;
+ 
+-    context = grub_zalloc (hash->contextsize);
+-    readbuf = grub_zalloc (READBUF_SIZE);
+-    if (!context || !readbuf)
+-      goto fail;
+-
+-    hash->init (context);
+-    if (buf)
+-      hash->write (context, buf, size);
+-    else 
+-      while (1)
+-	{
+-	  r = grub_file_read (f, readbuf, READBUF_SIZE);
+-	  if (r < 0)
+-	    goto fail;
+-	  if (r == 0)
+-	    break;
+-	  hash->write (context, readbuf, r);
+-	}
+-
+-    hash->write (context, &v, sizeof (v));
+-    hash->write (context, &v4, sizeof (v4));
+-    while (rem)
+-      {
+-	r = grub_file_read (sig, readbuf,
+-			    rem < READBUF_SIZE ? rem : READBUF_SIZE);
+-	if (r < 0)
+-	  goto fail;
+-	if (r == 0)
+-	  break;
+-	hash->write (context, readbuf, r);
+-	rem -= r;
+-      }
+-    hash->write (context, &v, sizeof (v));
+-    s = 0xff;
+-    hash->write (context, &s, sizeof (s));
+-    hash->write (context, &headlen, sizeof (headlen));
+-    r = grub_file_read (sig, &unhashed_sub, sizeof (unhashed_sub));
+-    if (r != sizeof (unhashed_sub))
+-      goto fail;
+-    {
+-      grub_uint8_t *ptr;
+-      grub_uint32_t l;
+-      rem = grub_be_to_cpu16 (unhashed_sub);
+-      if (rem > READBUF_SIZE)
+-	goto fail;
+-      r = grub_file_read (sig, readbuf, rem);
+-      if (r != rem)
+-	goto fail;
+-      for (ptr = readbuf; ptr < readbuf + rem; ptr += l)
+-	{
+-	  if (*ptr < 192)
+-	    l = *ptr++;
+-	  else if (*ptr < 255)
+-	    {
+-	      if (ptr + 1 >= readbuf + rem)
+-		break;
+-	      l = (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
+-	      ptr += 2;
+-	    }
+-	  else
+-	    {
+-	      if (ptr + 5 >= readbuf + rem)
+-		break;
+-	      l = grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
+-	      ptr += 5;
+-	    }
+-	  if (*ptr == 0x10 && l >= 8)
+-	    keyid = grub_get_unaligned64 (ptr + 1);
+-	}
+-    }
+-
+-    hash->final (context);
+-
+-    grub_dprintf ("crypt", "alive\n");
+-
+-    hval = hash->read (context);
+-
+-    if (grub_file_read (sig, hash_start, sizeof (hash_start)) != sizeof (hash_start))
+-      goto fail;
+-    if (grub_memcmp (hval, hash_start, sizeof (hash_start)) != 0)
+-      goto fail;
+-
+-    grub_dprintf ("crypt", "@ %x\n", (int)grub_file_tell (sig));
+-
+-    for (i = 0; i < pkalgos[pk].nmpisig; i++)
+-      {
+-	grub_uint16_t l;
+-	grub_size_t lb;
+-	grub_dprintf ("crypt", "alive\n");
+-	if (grub_file_read (sig, &l, sizeof (l)) != sizeof (l))
+-	  goto fail;
+-	grub_dprintf ("crypt", "alive\n");
+-	lb = (grub_be_to_cpu16 (l) + 7) / 8;
+-	grub_dprintf ("crypt", "l = 0x%04x\n", grub_be_to_cpu16 (l));
+-	if (lb > READBUF_SIZE - sizeof (grub_uint16_t))
+-	  goto fail;
+-	grub_dprintf ("crypt", "alive\n");
+-	if (grub_file_read (sig, readbuf + sizeof (grub_uint16_t), lb) != (grub_ssize_t) lb)
+-	  goto fail;
+-	grub_dprintf ("crypt", "alive\n");
+-	grub_memcpy (readbuf, &l, sizeof (l));
+-	grub_dprintf ("crypt", "alive\n");
+-
+-	if (gcry_mpi_scan (&mpis[i], GCRYMPI_FMT_PGP,
+-			   readbuf, lb + sizeof (grub_uint16_t), 0))
+-	  goto fail;
+-	grub_dprintf ("crypt", "alive\n");
+-      }
+-
+-    if (pkey)
+-      sk = grub_crypto_pk_locate_subkey (keyid, pkey);
+-    else
+-      sk = grub_crypto_pk_locate_subkey_in_trustdb (keyid);
+-    if (!sk)
+-      {
+-	/* TRANSLATORS: %08x is 32-bit key id.  */
+-	grub_error (GRUB_ERR_BAD_SIGNATURE, N_("public key %08x not found"),
+-		    keyid);
+-	goto fail;
+-      }
+-
+-    if (pkalgos[pk].pad (&hmpi, hval, hash, sk))
+-      goto fail;
+-    if (!*pkalgos[pk].algo)
+-      {
+-	grub_dl_load (pkalgos[pk].module);
+-	grub_errno = GRUB_ERR_NONE;
+-      }
+-
+-    if (!*pkalgos[pk].algo)
+-      {
+-	grub_error (GRUB_ERR_BAD_SIGNATURE, N_("module `%s' isn't loaded"),
+-		    pkalgos[pk].module);
+-	goto fail;
+-      }
+-    if ((*pkalgos[pk].algo)->verify (0, hmpi, mpis, sk->mpis, 0, 0))
+-      goto fail;
+-
+-    grub_free (context);
+-    grub_free (readbuf);
+-
+-    return GRUB_ERR_NONE;
+-
+-  fail:
+-    grub_free (context);
+-    grub_free (readbuf);
+-    if (!grub_errno)
+-      return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));
++  ctxt->hash_context = grub_zalloc (ctxt->hash->contextsize);
++  if (!ctxt->hash_context)
+     return grub_errno;
++
++  ctxt->hash->init (ctxt->hash_context);
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_pubkey_write (void *ctxt_, void *buf, grub_size_t size)
++{
++  struct grub_pubkey_context *ctxt = ctxt_;
++  ctxt->hash->write (ctxt->hash_context, buf, size);
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_verify_signature_real (struct grub_pubkey_context *ctxt,
++			    struct grub_public_key *pkey)
++{
++  gcry_mpi_t mpis[10];
++  grub_uint8_t pk = ctxt->v4.pkeyalgo;
++  grub_size_t i;
++  grub_uint8_t *readbuf = NULL;
++  unsigned char *hval;
++  grub_ssize_t rem = grub_be_to_cpu16 (ctxt->v4.hashed_sub);
++  grub_uint32_t headlen = grub_cpu_to_be32 (rem + 6);
++  grub_uint8_t s;
++  grub_uint16_t unhashed_sub;
++  grub_ssize_t r;
++  grub_uint8_t hash_start[2];
++  gcry_mpi_t hmpi;
++  grub_uint64_t keyid = 0;
++  struct grub_public_subkey *sk;
++
++  readbuf = grub_malloc (READBUF_SIZE);
++  if (!readbuf)
++    goto fail;
++
++  ctxt->hash->write (ctxt->hash_context, &ctxt->v, sizeof (ctxt->v));
++  ctxt->hash->write (ctxt->hash_context, &ctxt->v4, sizeof (ctxt->v4));
++  while (rem)
++    {
++      r = grub_file_read (ctxt->sig, readbuf,
++			  rem < READBUF_SIZE ? rem : READBUF_SIZE);
++      if (r < 0)
++	goto fail;
++      if (r == 0)
++	break;
++      ctxt->hash->write (ctxt->hash_context, readbuf, r);
++      rem -= r;
++    }
++  ctxt->hash->write (ctxt->hash_context, &ctxt->v, sizeof (ctxt->v));
++  s = 0xff;
++  ctxt->hash->write (ctxt->hash_context, &s, sizeof (s));
++  ctxt->hash->write (ctxt->hash_context, &headlen, sizeof (headlen));
++  r = grub_file_read (ctxt->sig, &unhashed_sub, sizeof (unhashed_sub));
++  if (r != sizeof (unhashed_sub))
++    goto fail;
++  {
++    grub_uint8_t *ptr;
++    grub_uint32_t l;
++    rem = grub_be_to_cpu16 (unhashed_sub);
++    if (rem > READBUF_SIZE)
++      goto fail;
++    r = grub_file_read (ctxt->sig, readbuf, rem);
++    if (r != rem)
++      goto fail;
++    for (ptr = readbuf; ptr < readbuf + rem; ptr += l)
++      {
++	if (*ptr < 192)
++	  l = *ptr++;
++	else if (*ptr < 255)
++	  {
++	    if (ptr + 1 >= readbuf + rem)
++	      break;
++	    l = (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
++	    ptr += 2;
++	  }
++	else
++	  {
++	    if (ptr + 5 >= readbuf + rem)
++	      break;
++	    l = grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
++	    ptr += 5;
++	  }
++	if (*ptr == 0x10 && l >= 8)
++	  keyid = grub_get_unaligned64 (ptr + 1);
++      }
+   }
++
++  ctxt->hash->final (ctxt->hash_context);
++
++  grub_dprintf ("crypt", "alive\n");
++
++  hval = ctxt->hash->read (ctxt->hash_context);
++
++  if (grub_file_read (ctxt->sig, hash_start, sizeof (hash_start)) != sizeof (hash_start))
++    goto fail;
++  if (grub_memcmp (hval, hash_start, sizeof (hash_start)) != 0)
++    goto fail;
++
++  grub_dprintf ("crypt", "@ %x\n", (int)grub_file_tell (ctxt->sig));
++
++  for (i = 0; i < pkalgos[pk].nmpisig; i++)
++    {
++      grub_uint16_t l;
++      grub_size_t lb;
++      grub_dprintf ("crypt", "alive\n");
++      if (grub_file_read (ctxt->sig, &l, sizeof (l)) != sizeof (l))
++	goto fail;
++      grub_dprintf ("crypt", "alive\n");
++      lb = (grub_be_to_cpu16 (l) + 7) / 8;
++      grub_dprintf ("crypt", "l = 0x%04x\n", grub_be_to_cpu16 (l));
++      if (lb > READBUF_SIZE - sizeof (grub_uint16_t))
++	goto fail;
++      grub_dprintf ("crypt", "alive\n");
++      if (grub_file_read (ctxt->sig, readbuf + sizeof (grub_uint16_t), lb) != (grub_ssize_t) lb)
++	goto fail;
++      grub_dprintf ("crypt", "alive\n");
++      grub_memcpy (readbuf, &l, sizeof (l));
++      grub_dprintf ("crypt", "alive\n");
++
++      if (gcry_mpi_scan (&mpis[i], GCRYMPI_FMT_PGP,
++			 readbuf, lb + sizeof (grub_uint16_t), 0))
++	goto fail;
++      grub_dprintf ("crypt", "alive\n");
++    }
++
++  if (pkey)
++    sk = grub_crypto_pk_locate_subkey (keyid, pkey);
++  else
++    sk = grub_crypto_pk_locate_subkey_in_trustdb (keyid);
++  if (!sk)
++    {
++      /* TRANSLATORS: %08x is 32-bit key id.  */
++      grub_error (GRUB_ERR_BAD_SIGNATURE, N_("public key %08x not found"),
++		  keyid);
++      goto fail;
++    }
++
++  if (pkalgos[pk].pad (&hmpi, hval, ctxt->hash, sk))
++    goto fail;
++  if (!*pkalgos[pk].algo)
++    {
++      grub_dl_load (pkalgos[pk].module);
++      grub_errno = GRUB_ERR_NONE;
++    }
++
++  if (!*pkalgos[pk].algo)
++    {
++      grub_error (GRUB_ERR_BAD_SIGNATURE, N_("module `%s' isn't loaded"),
++		  pkalgos[pk].module);
++      goto fail;
++    }
++  if ((*pkalgos[pk].algo)->verify (0, hmpi, mpis, sk->mpis, 0, 0))
++    goto fail;
++
++  grub_free (readbuf);
++
++  return GRUB_ERR_NONE;
++
++ fail:
++  grub_free (readbuf);
++  if (!grub_errno)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));
++  return grub_errno;
++}
++
++static void
++grub_pubkey_close_real (struct grub_pubkey_context *ctxt)
++{
++  if (ctxt->sig)
++    grub_file_close (ctxt->sig);
++  if (ctxt->hash_context)
++    grub_free (ctxt->hash_context);
++}
++
++static void
++grub_pubkey_close (void *ctxt)
++{
++  grub_pubkey_close_real (ctxt);
++  grub_free (ctxt);
+ }
+ 
+ grub_err_t
+ grub_verify_signature (grub_file_t f, grub_file_t sig,
+ 		       struct grub_public_key *pkey)
+ {
+-  return grub_verify_signature_real (0, 0, f, sig, pkey);
++  grub_err_t err;
++  struct grub_pubkey_context ctxt;
++  grub_uint8_t *readbuf = NULL;
++
++  err = grub_verify_signature_init (&ctxt, sig);
++  if (err)
++    return err;
++
++  readbuf = grub_zalloc (READBUF_SIZE);
++  if (!readbuf)
++    goto fail;
++
++  while (1)
++    {
++      grub_ssize_t r;
++      r = grub_file_read (f, readbuf, READBUF_SIZE);
++      if (r < 0)
++	goto fail;
++      if (r == 0)
++	break;
++      err = grub_pubkey_write (&ctxt, readbuf, r);
++      if (err)
++	return err;
++    }
++
++  grub_verify_signature_real (&ctxt, pkey);
++ fail:
++  grub_pubkey_close_real (&ctxt);
++  return grub_errno;
+ }
+ 
+ static grub_err_t
+@@ -819,134 +867,52 @@ grub_cmd_verify_signature (grub_extcmd_context_t ctxt,
+ 
+ static int sec = 0;
+ 
+-static void
+-verified_free (grub_verified_t verified)
+-{
+-  if (verified)
+-    {
+-      grub_free (verified->buf);
+-      grub_free (verified);
+-    }
+-}
+-
+-static grub_ssize_t
+-verified_read (struct grub_file *file, char *buf, grub_size_t len)
+-{
+-  grub_verified_t verified = file->data;
+-
+-  grub_memcpy (buf, (char *) verified->buf + file->offset, len);
+-  return len;
+-}
+-
+ static grub_err_t
+-verified_close (struct grub_file *file)
+-{
+-  grub_verified_t verified = file->data;
+-
+-  grub_file_close (verified->file);
+-  verified_free (verified);
+-  file->data = 0;
+-
+-  /* device and name are freed by parent */
+-  file->device = 0;
+-  file->name = 0;
+-
+-  return grub_errno;
+-}
+-
+-struct grub_fs verified_fs =
+-{
+-  .name = "verified_read",
+-  .read = verified_read,
+-  .close = verified_close
+-};
+-
+-static grub_file_t
+-grub_pubkey_open (grub_file_t io, enum grub_file_type type)
++grub_pubkey_init (grub_file_t io, enum grub_file_type type __attribute__ ((unused)),
++		  void **context, enum grub_verify_flags *flags)
+ {
+   grub_file_t sig;
+   char *fsuf, *ptr;
+   grub_err_t err;
+-  grub_file_t ret;
+-  grub_verified_t verified;
+-
+-  if ((type & GRUB_FILE_TYPE_MASK) == GRUB_FILE_TYPE_SIGNATURE
+-      || (type & GRUB_FILE_TYPE_MASK) == GRUB_FILE_TYPE_VERIFY_SIGNATURE
+-      || (type & GRUB_FILE_TYPE_SKIP_SIGNATURE))
+-    return io;
++  struct grub_pubkey_context *ctxt;
+ 
+   if (!sec)
+-    return io;
+-  if (io->device->disk && 
+-      (io->device->disk->dev->id == GRUB_DISK_DEVICE_MEMDISK_ID
+-       || io->device->disk->dev->id == GRUB_DISK_DEVICE_PROCFS_ID))
+-    return io;
++    {
++      *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
++      return GRUB_ERR_NONE;
++    }
++
+   fsuf = grub_malloc (grub_strlen (io->name) + sizeof (".sig"));
+   if (!fsuf)
+-    return NULL;
++    return grub_errno;
+   ptr = grub_stpcpy (fsuf, io->name);
+   grub_memcpy (ptr, ".sig", sizeof (".sig"));
+ 
+   sig = grub_file_open (fsuf, GRUB_FILE_TYPE_SIGNATURE);
+   grub_free (fsuf);
+   if (!sig)
+-    return NULL;
++    return grub_errno;
+ 
+-  ret = grub_malloc (sizeof (*ret));
+-  if (!ret)
++  ctxt = grub_malloc (sizeof (*ctxt));
++  if (!ctxt)
+     {
+       grub_file_close (sig);
+-      return NULL;
++      return grub_errno;
+     }
+-  *ret = *io;
+-
+-  ret->fs = &verified_fs;
+-  ret->not_easily_seekable = 0;
+-  if (ret->size >> (sizeof (grub_size_t) * GRUB_CHAR_BIT - 1))
+-    {
+-      grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+-		  "big file signature isn't implemented yet");
+-      grub_file_close (sig);
+-      grub_free (ret);
+-      return NULL;
+-    }
+-  verified = grub_malloc (sizeof (*verified));
+-  if (!verified)
+-    {
+-      grub_file_close (sig);
+-      grub_free (ret);
+-      return NULL;
+-    }
+-  verified->buf = grub_malloc (ret->size);
+-  if (!verified->buf)
+-    {
+-      grub_file_close (sig);
+-      verified_free (verified);
+-      grub_free (ret);
+-      return NULL;
+-    }
+-  if (grub_file_read (io, verified->buf, ret->size) != (grub_ssize_t) ret->size)
+-    {
+-      if (!grub_errno)
+-	grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
+-		    io->name);
+-      grub_file_close (sig);
+-      verified_free (verified);
+-      grub_free (ret);
+-      return NULL;
+-    }
+-
+-  err = grub_verify_signature_real (verified->buf, ret->size, 0, sig, NULL);
+-  grub_file_close (sig);
++  err = grub_verify_signature_init (ctxt, sig);
+   if (err)
+     {
+-      verified_free (verified);
+-      grub_free (ret);
+-      return NULL;
++      grub_pubkey_close (ctxt);
++      return err;
+     }
+-  verified->file = io;
+-  ret->data = verified;
+-  return ret;
++  *context = ctxt;
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_pubkey_fini (void *ctxt)
++{
++  return grub_verify_signature_real (ctxt, NULL);
+ }
+ 
+ static char *
+@@ -970,8 +936,16 @@ struct grub_fs pseudo_fs =
+   {
+     .name = "pseudo",
+     .read = pseudo_read
+-};
++  };
+ 
++struct grub_file_verifier grub_pubkey_verifier =
++  {
++    .name = "pgp",
++    .init = grub_pubkey_init,
++    .fini = grub_pubkey_fini,
++    .write = grub_pubkey_write,
++    .close = grub_pubkey_close,
++  };
+ 
+ static grub_extcmd_t cmd, cmd_trust;
+ static grub_command_t cmd_distrust, cmd_list;
+@@ -986,8 +960,6 @@ GRUB_MOD_INIT(verify)
+     sec = 1;
+   else
+     sec = 0;
+-    
+-  grub_file_filter_register (GRUB_FILE_FILTER_PUBKEY, grub_pubkey_open);
+ 
+   grub_register_variable_hook ("check_signatures", 0, grub_env_write_sec);
+   grub_env_export ("check_signatures");
+@@ -1033,11 +1005,13 @@ GRUB_MOD_INIT(verify)
+   cmd_distrust = grub_register_command ("distrust", grub_cmd_distrust,
+ 					N_("PUBKEY_ID"),
+ 					N_("Remove PUBKEY_ID from trusted keys."));
++
++  grub_verifier_register (&grub_pubkey_verifier);
+ }
+ 
+ GRUB_MOD_FINI(verify)
+ {
+-  grub_file_filter_unregister (GRUB_FILE_FILTER_PUBKEY);
++  grub_verifier_unregister (&grub_pubkey_verifier);
+   grub_unregister_extcmd (cmd);
+   grub_unregister_extcmd (cmd_trust);
+   grub_unregister_command (cmd_list);
+diff --git a/include/grub/file.h b/include/grub/file.h
+index 5b47c5f..19dda67 100644
+--- a/include/grub/file.h
++++ b/include/grub/file.h
+@@ -171,7 +171,7 @@ extern grub_disk_read_hook_t EXPORT_VAR(grub_file_progress_hook);
+ /* Filters with lower ID are executed first.  */
+ typedef enum grub_file_filter_id
+   {
+-    GRUB_FILE_FILTER_PUBKEY,
++    GRUB_FILE_FILTER_VERIFY,
+     GRUB_FILE_FILTER_GZIO,
+     GRUB_FILE_FILTER_XZIO,
+     GRUB_FILE_FILTER_LZOPIO,
+diff --git a/include/grub/list.h b/include/grub/list.h
+index d170ff6..b13acb9 100644
+--- a/include/grub/list.h
++++ b/include/grub/list.h
+@@ -35,6 +35,7 @@ void EXPORT_FUNC(grub_list_push) (grub_list_t *head, grub_list_t item);
+ void EXPORT_FUNC(grub_list_remove) (grub_list_t item);
+ 
+ #define FOR_LIST_ELEMENTS(var, list) for ((var) = (list); (var); (var) = (var)->next)
++#define FOR_LIST_ELEMENTS_NEXT(var, list) for ((var) = (var)->next; (var); (var) = (var)->next)
+ #define FOR_LIST_ELEMENTS_SAFE(var, nxt, list) for ((var) = (list), (nxt) = ((var) ? (var)->next : 0); (var); (var) = (nxt), ((nxt) = (var) ? (var)->next : 0))
+ 
+ static inline void *
+diff --git a/include/grub/verify.h b/include/grub/verify.h
+new file mode 100644
+index 0000000..298120f
+--- /dev/null
++++ b/include/grub/verify.h
+@@ -0,0 +1,65 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2017  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/file.h>
++#include <grub/list.h>
++
++enum grub_verify_flags
++  {
++    GRUB_VERIFY_FLAGS_SKIP_VERIFICATION	= 1,
++    GRUB_VERIFY_FLAGS_SINGLE_CHUNK	= 2
++  };
++
++struct grub_file_verifier
++{
++  struct grub_file_verifier *next;
++  struct grub_file_verifier **prev;
++
++  const char *name;
++
++  /*
++   * Check if file needs to be verified and set up context.
++   * init/read/fini is structured in the same way as hash interface.
++   */
++  grub_err_t (*init) (grub_file_t io, enum grub_file_type type,
++		      void **context, enum grub_verify_flags *flags);
++
++  /*
++   * Right now we pass the whole file in one call but it may
++   * change in the future. If you insist on single buffer you
++   * need to set GRUB_VERIFY_FLAGS_SINGLE_CHUNK in verify_flags.
++   */
++  grub_err_t (*write) (void *context, void *buf, grub_size_t size);
++
++  grub_err_t (*fini) (void *context);
++  void (*close) (void *context);
++};
++
++extern struct grub_file_verifier *grub_file_verifiers;
++
++static inline void
++grub_verifier_register (struct grub_file_verifier *ver)
++{
++  grub_list_push (GRUB_AS_LIST_P (&grub_file_verifiers), GRUB_AS_LIST (ver));
++}
++
++static inline void
++grub_verifier_unregister (struct grub_file_verifier *ver)
++{
++  grub_list_remove (GRUB_AS_LIST (ver));
++}
+-- 
+1.7.10.4
+
 
