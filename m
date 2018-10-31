@@ -1,32 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gHpkV-0007Uo-QC
-	for mharc-grub-devel@gnu.org; Wed, 31 Oct 2018 08:37:27 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54066)
+	id 1gHpuY-0005sR-CW
+	for mharc-grub-devel@gnu.org; Wed, 31 Oct 2018 08:47:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57383)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gHpkT-0007TC-4b
-	for grub-devel@gnu.org; Wed, 31 Oct 2018 08:37:25 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1gHpuW-0005sI-QN
+	for grub-devel@gnu.org; Wed, 31 Oct 2018 08:47:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gHpkN-00084c-KW
-	for grub-devel@gnu.org; Wed, 31 Oct 2018 08:37:24 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:33846)
+	(envelope-from <dkiper@net-space.pl>) id 1gHpuS-0001aR-Lg
+	for grub-devel@gnu.org; Wed, 31 Oct 2018 08:47:48 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:33894)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gHpkL-00081r-Ev
-	for grub-devel@gnu.org; Wed, 31 Oct 2018 08:37:18 -0400
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gHpuO-0001PT-Qs
+	for grub-devel@gnu.org; Wed, 31 Oct 2018 08:47:42 -0400
 Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
 	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
-	id S1877804AbeJaMhP (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 31 Oct 2018 13:37:15 +0100
-Date: Wed, 31 Oct 2018 13:37:15 +0100
+	id S1877813AbeJaMqL (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 31 Oct 2018 13:46:11 +0100
+Date: Wed, 31 Oct 2018 13:46:11 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Colin Watson <cjwatson@ubuntu.com>
+To: Alex Zimnitsky <aavzz@yandex.ru>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] Cope with / being on a ZFS root dataset
-Message-ID: <20181031123715.GC13223@router-fw-old.i.net-space.pl>
-References: <20181029123337.bzrbdbc6bdh52wax@riva.ucam.org>
+Subject: Re: grub2-bhyve
+Message-ID: <20181031124611.GD13223@router-fw-old.i.net-space.pl>
+References: <1540632712.4291.126.camel@localhost>
 Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20181029123337.bzrbdbc6bdh52wax@riva.ucam.org>
+In-Reply-To: <1540632712.4291.126.camel@localhost>
 User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -41,19 +41,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 31 Oct 2018 12:37:26 -0000
+X-List-Received-Date: Wed, 31 Oct 2018 12:47:49 -0000
 
-On Mon, Oct 29, 2018 at 12:33:37PM +0000, Colin Watson wrote:
-> If / is on the root dataset in a ZFS pool, then ${bootfs} will be set to
-> "/" (whereas if it is on a non-root dataset, there will be no trailing
-> slash).  Passing "root=ZFS=${rpool}/" will fail to boot, but
-> "root=ZFS=${rpool}" works fine, so strip the trailing slash.
+Hi Alex,
+
+On Sat, Oct 27, 2018 at 12:31:52PM +0300, Alex Zimnitsky wrote:
+> Hola!
 >
-> Fixes: https://savannah.gnu.org/bugs/?52746
-> Tested-by: Fejes J??zsef <jozsef.fejes@gmail.com>
-> Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
+> There is a rather dated project named `grub2-bhyve' which grub-loads an
+> OS to be a bhyve (freebsd hypervisor) guest.
+>
+> Is there anything fundamental that prevents implementing bhyve support
+> in mainline-grub2?
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+It is difficult to say something if we do not see the code, the patches
+or a design document. I would suggest to post a such thing here and then
+we can tell you more.
 
 Daniel
 
