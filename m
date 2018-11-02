@@ -1,28 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gIYwO-0006Qv-Dv
-	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43472)
+	id 1gIYwX-0006wn-7h
+	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:53 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43984)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gIYwL-0005NV-Ir
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:42 -0400
+	(envelope-from <jgross@suse.com>) id 1gIYwR-0006FF-7r
+	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gIYiA-00058h-EU
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:05 -0400
-Received: from mx2.suse.de ([195.135.220.15]:50248 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gIYhu-00051s-8V
+	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:37:49 -0400
+Received: from mx2.suse.de ([195.135.220.15]:49992 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gIYiA-00052e-2k
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:02 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gIYht-0004ux-UK
+	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:37:46 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id F297CAF79;
-	Fri,  2 Nov 2018 12:37:43 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id B1940AD53;
+	Fri,  2 Nov 2018 12:37:41 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v4 14/19] xen: init memory regions for PVH
-Date: Fri,  2 Nov 2018 13:37:33 +0100
-Message-Id: <20181102123738.16395-15-jgross@suse.com>
+Subject: [PATCH v4 02/19] loader/linux: support passing rsdp address via boot
+	params
+Date: Fri,  2 Nov 2018 13:37:21 +0100
+Message-Id: <20181102123738.16395-3-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181102123738.16395-1-jgross@suse.com>
 References: <20181102123738.16395-1-jgross@suse.com>
@@ -40,76 +41,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Nov 2018 12:52:42 -0000
+X-List-Received-Date: Fri, 02 Nov 2018 12:52:49 -0000
 
-Add all usable memory regions to grub memory management and add the
-needed mmap iterate code, which will be used by grub core (e.g.
-grub-core/lib/relocator.c or grub-core/mmap/mmap.c).
+Xen PVH guests will have the RSDP at an arbitrary address. Support that
+by passing the RSDP address via the boot parameters to Linux.
 
-As we are running in 32-bit mode don't add memory above 4GB.
+The new protocol version 2.14 requires to set version to 0x8000 ored
+with the actually use protocol version (the minimum of the kernel
+supplied protocol version and the grub2 supported protocol version)
+if 2.14 or higher are in effect.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 ---
- grub-core/kern/i386/xen/pvh.c | 35 +++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+V2: add oring 0x8000 to version field
+V3: move including machine/kernel.h to patch 8 (Daniel Kiper)
+---
+ grub-core/loader/i386/linux.c | 8 ++++++++
+ include/grub/i386/linux.h     | 5 ++++-
+ 2 files changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.c
-index d74301f92..67952ea91 100644
---- a/grub-core/kern/i386/xen/pvh.c
-+++ b/grub-core/kern/i386/xen/pvh.c
-@@ -299,6 +299,30 @@ grub_xen_set_mmap (void)
- 		      (grub_uint32_t) (&memmap), 0, 0, 0, 0);
- }
+diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+index 4eab55a2d..51920896e 100644
+--- a/grub-core/loader/i386/linux.c
++++ b/grub-core/loader/i386/linux.c
+@@ -750,6 +750,14 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+       prot_init_space = page_align (prot_size) * 3;
+     }
  
-+static void
-+grub_xen_mm_init_regions (void)
-+{
-+  grub_uint64_t modend, from, to;
-+  unsigned int i;
++#ifdef GRUB_KERNEL_USE_RSDP_ADDR
++  if (grub_le_to_cpu16 (lh.version) >= 0x020e)
++    lh.acpi_rsdp_addr = grub_le_to_cpu64 (grub_rsdp_addr);
++#endif
 +
-+  modend = grub_modules_get_end ();
++  if (grub_le_to_cpu16 (lh.version) >= 0x020e)
++    lh.version = grub_le_to_cpu16 (LINUX_LOADER_VERSION_TAG | 0x020e);
 +
-+  for (i = 0; i < nr_map_entries; i++)
-+    {
-+      if (map[i].type != GRUB_MEMORY_AVAILABLE)
-+        continue;
-+      from = map[i].addr;
-+      to = from + map[i].len;
-+      if (from < modend)
-+        from = modend;
-+      if (from >= to || from >= 0x100000000ULL)
-+        continue;
-+      if (to > 0x100000000ULL)
-+        to = 0x100000000ULL;
-+      grub_mm_init_region ((void *) (grub_addr_t) from, to - from);
-+    }
-+}
-+
- static grub_uint64_t
- grub_xen_find_page (grub_uint64_t start)
+   if (allocate_pages (prot_size, &align,
+ 		      min_align, relocatable,
+ 		      preferred_address))
+diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
+index 60c7c3b5e..5cbcfbe5a 100644
+--- a/include/grub/i386/linux.h
++++ b/include/grub/i386/linux.h
+@@ -87,7 +87,7 @@ enum
+     GRUB_VIDEO_LINUX_TYPE_SIMPLE = 0x70    /* Linear framebuffer without any additional functions.  */
+   };
+ 
+-/* For the Linux/i386 boot protocol version 2.10.  */
++/* For the Linux/i386 boot protocol version 2.14.  */
+ struct linux_i386_kernel_header
  {
-@@ -379,10 +403,21 @@ grub_xen_setup_pvh (void)
- 					       (void *) par);
-   grub_xen_set_mmap ();
+   grub_uint8_t code1[0x0020];
+@@ -105,6 +105,7 @@ struct linux_i386_kernel_header
+   grub_uint16_t jump;			/* Jump instruction */
+   grub_uint32_t header;			/* Magic signature "HdrS" */
+   grub_uint16_t version;		/* Boot protocol version supported */
++#define LINUX_LOADER_VERSION_TAG	0x8000
+   grub_uint32_t realmode_swtch;		/* Boot loader hook */
+   grub_uint16_t start_sys;		/* The load-low segment (obsolete) */
+   grub_uint16_t kernel_version;		/* Points to kernel version string */
+@@ -142,6 +143,8 @@ struct linux_i386_kernel_header
+   grub_uint64_t setup_data;
+   grub_uint64_t pref_address;
+   grub_uint32_t init_size;
++  grub_uint32_t handover_offset;
++  grub_uint64_t acpi_rsdp_addr;
+ } GRUB_PACKED;
  
-+  grub_xen_mm_init_regions ();
-+
-   grub_rsdp_addr = pvh_start_info->rsdp_paddr;
- }
- 
- grub_err_t
- grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
- {
-+  unsigned int i;
-+
-+  for (i = 0; i < nr_map_entries; i++)
-+    {
-+      if (map[i].len && hook (map[i].addr, map[i].len, map[i].type, hook_data))
-+        break;
-+    }
-+
-+  return GRUB_ERR_NONE;
- }
+ /* Boot parameters for Linux based on 2.6.12. This is used by the setup
 -- 
 2.16.4
 
