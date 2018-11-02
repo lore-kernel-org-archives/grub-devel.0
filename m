@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gIYwV-0006su-8u
+	id 1gIYwV-0006u7-Ib
 	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:51 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43969)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43556)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gIYwO-0006Bm-8n
+	(envelope-from <jgross@suse.com>) id 1gIYwO-0005Nw-1Z
 	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gIYhw-00053t-8e
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:37:49 -0400
-Received: from mx2.suse.de ([195.135.220.15]:50240 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gIYiA-00058b-Dv
+	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:05 -0400
+Received: from mx2.suse.de ([195.135.220.15]:50244 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gIYhv-00052V-MG
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:37:47 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gIYi9-00052a-S3
+	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:02 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 0CB42AF09;
+	by mx1.suse.de (Postfix) with ESMTP id 68CF0AF0C;
 	Fri,  2 Nov 2018 12:37:43 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v4 09/19] xen: add PVH boot entry code
-Date: Fri,  2 Nov 2018 13:37:28 +0100
-Message-Id: <20181102123738.16395-10-jgross@suse.com>
+Subject: [PATCH v4 11/19] xen: get memory map from hypervisor for PVH
+Date: Fri,  2 Nov 2018 13:37:30 +0100
+Message-Id: <20181102123738.16395-12-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181102123738.16395-1-jgross@suse.com>
 References: <20181102123738.16395-1-jgross@suse.com>
@@ -42,84 +42,144 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 02 Nov 2018 12:52:45 -0000
 
-Add the code for the Xen PVH mode boot entry.
+Retrieve the memory map from the hypervisor and normalize it to contain
+no overlapping entries and to be sorted by address.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 ---
-V3: clear %fs and %gs, too (Daniel Kiper)
-    use GRUB_MEMORY_MACHINE_PROT_STACK_SIZE for stack size (Daniel Kiper)
+V3: use grub_e820_mmap_entry instead of own struct (Daniel Kiper)
 ---
- grub-core/kern/i386/xen/startup_pvh.S | 52 +++++++++++++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
+ grub-core/kern/i386/xen/pvh.c | 96 ++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 95 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/kern/i386/xen/startup_pvh.S b/grub-core/kern/i386/xen/startup_pvh.S
-index 69b8fdcca..417655990 100644
---- a/grub-core/kern/i386/xen/startup_pvh.S
-+++ b/grub-core/kern/i386/xen/startup_pvh.S
-@@ -19,11 +19,63 @@
- 
- #include <config.h>
- #include <grub/symbol.h>
+diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.c
+index 7e90a4538..58e6fefd5 100644
+--- a/grub-core/kern/i386/xen/pvh.c
++++ b/grub-core/kern/i386/xen/pvh.c
+@@ -23,9 +23,14 @@
+ #include <grub/i386/cpuid.h>
+ #include <grub/i386/io.h>
+ #include <grub/xen.h>
++#include <grub/i386/linux.h>
+ #include <grub/machine/kernel.h>
 +#include <grub/machine/memory.h>
++#include <xen/memory.h>
  
- 	.file	"startup_pvh.S"
- 	.text
-+	.globl	start, _start
-+	.code32
+-#define XEN_CONSOLE_PORT   0xe9
++#define XEN_CONSOLE_PORT      0xe9
++
++#define XEN_MEMORY_MAP_SIZE   128
  
-+start:
-+_start:
-+	cld
-+	lgdt	gdtdesc
-+	ljmp	$GRUB_MEMORY_MACHINE_PROT_MODE_CSEG, $1f
-+1:
-+	movl	$GRUB_MEMORY_MACHINE_PROT_MODE_DSEG, %eax
-+	mov	%eax, %ds
-+	mov	%eax, %es
-+	mov	%eax, %ss
-+	mov	%eax, %fs
-+	mov	%eax, %gs
-+	leal	LOCAL(stack_end), %esp
+ grub_uint64_t grub_rsdp_addr;
+ 
+@@ -33,6 +38,8 @@ static char hypercall_page[GRUB_XEN_PAGE_SIZE]
+   __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
+ 
+ static grub_uint32_t xen_cpuid_base;
++static struct grub_e820_mmap_entry map[XEN_MEMORY_MAP_SIZE];
++static unsigned int nr_map_entries;
+ 
+ static void
+ grub_xen_panic (const char *msg)
+@@ -92,11 +99,98 @@ grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
+   return __res;
+ }
+ 
++static void
++grub_xen_sort_mmap (void)
++{
++  grub_uint64_t from, to;
++  unsigned int i;
++  struct grub_e820_mmap_entry tmp;
 +
-+	/* Save address of start info structure. */
-+	mov	%ebx, pvh_start_info
-+	call	EXT_C(grub_main)
-+	/* Doesn't return. */
++  /* Align map entries to page boundaries. */
++  for (i = 0; i < nr_map_entries; i++)
++    {
++      from = map[i].addr;
++      to = from + map[i].len;
++      if (map[i].type == GRUB_MEMORY_AVAILABLE)
++	{
++	  from = ALIGN_UP (from, GRUB_XEN_PAGE_SIZE);
++	  to = ALIGN_DOWN (to, GRUB_XEN_PAGE_SIZE);
++	}
++      else
++	{
++	  from = ALIGN_DOWN (from, GRUB_XEN_PAGE_SIZE);
++	  to = ALIGN_UP (to, GRUB_XEN_PAGE_SIZE);
++	}
++      map[i].addr = from;
++      map[i].len = to - from;
++    }
 +
-+	.p2align	3
-+gdt:
-+	.word	0, 0
-+	.byte	0, 0, 0, 0
++ again:
++  /* Sort entries by start address. */
++  for (i = 1; i < nr_map_entries; i++)
++    {
++      if (map[i].addr >= map[i - 1].addr)
++	continue;
++      tmp = map[i];
++      map[i] = map[i - 1];
++      map[i - 1] = tmp;
++      i = 0;
++    }
 +
-+	/* -- code segment --
-+	 * base = 0x00000000, limit = 0xFFFFF (4 KiB Granularity), present
-+	 * type = 32bit code execute/read, DPL = 0
-+	 */
-+	.word	0xFFFF, 0
-+	.byte	0, 0x9A, 0xCF, 0
++  /* Detect overlapping areas. */
++  for (i = 1; i < nr_map_entries; i++)
++    {
++      if (map[i].addr >= map[i - 1].addr + map[i - 1].len)
++	continue;
++      tmp = map[i - 1];
++      map[i - 1].len = map[i].addr - map[i - 1].addr;
++      if (map[i].addr + map[i].len >= tmp.addr + tmp.len)
++	continue;
++      if (nr_map_entries < ARRAY_SIZE (map))
++	{
++	  map[nr_map_entries].addr = map[i].addr + map[i].len;
++	  map[nr_map_entries].len = tmp.addr + tmp.len - map[nr_map_entries].addr;
++	  map[nr_map_entries].type = tmp.type;
++	  nr_map_entries++;
++	  goto again;
++	}
++    }
 +
-+	/* -- data segment --
-+	 * base = 0x00000000, limit 0xFFFFF (4 KiB Granularity), present
-+	 * type = 32 bit data read/write, DPL = 0
-+	 */
-+	.word	0xFFFF, 0
-+	.byte	0, 0x92, 0xCF, 0
++  /* Merge adjacent entries. */
++  for (i = 1; i < nr_map_entries; i++)
++    {
++      if (map[i].type == map[i - 1].type &&
++	  map[i].addr == map[i - 1].addr + map[i - 1].len)
++	{
++	  map[i - 1].len += map[i].len;
++	  map[i] = map[nr_map_entries - 1];
++	  nr_map_entries--;
++	  goto again;
++	}
++    }
++}
 +
-+	.p2align	3
-+/* this is the GDT descriptor */
-+gdtdesc:
-+	.word	0x17		/* limit */
-+	.long	gdt		/* addr */
++static void
++grub_xen_get_mmap (void)
++{
++  struct xen_memory_map memmap;
 +
-+	.p2align	2
- /* Saved pointer to start info structure. */
- 	.globl	pvh_start_info
- pvh_start_info:
- 	.long	0
++  memmap.nr_entries = ARRAY_SIZE (map);
++  set_xen_guest_handle (memmap.buffer, map);
++  if (grub_xen_hypercall (__HYPERVISOR_memory_op, XENMEM_memory_map,
++			  (grub_uint32_t) (&memmap), 0, 0, 0, 0))
++    grub_xen_panic ("Could not get memory map from Xen.\n");
++  nr_map_entries = memmap.nr_entries;
 +
-+	.bss
-+	.space	GRUB_MEMORY_MACHINE_PROT_STACK_SIZE
-+LOCAL(stack_end):
++  grub_xen_sort_mmap ();
++}
++
+ void
+ grub_xen_setup_pvh (void)
+ {
+   grub_xen_cpuid_base ();
+   grub_xen_setup_hypercall_page ();
++  grub_xen_get_mmap ();
+ }
+ 
+ grub_err_t
 -- 
 2.16.4
 
