@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gIYwT-0006lC-PM
-	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:49 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43425)
+	id 1gIYwU-0006mO-0X
+	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:50 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43949)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gIYwM-0005NI-LU
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:44 -0400
+	(envelope-from <jgross@suse.com>) id 1gIYwL-000678-Fe
+	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gIYiA-00058s-HR
+	(envelope-from <jgross@suse.com>) id 1gIYiC-00059a-2A
 	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:05 -0400
-Received: from mx2.suse.de ([195.135.220.15]:50268 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:50278 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gIYiA-00052z-5w
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:02 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gIYiB-00053e-PU
+	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:03 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 30275AF91;
+	by mx1.suse.de (Postfix) with ESMTP id EC010AFCB;
 	Fri,  2 Nov 2018 12:37:44 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v4 15/19] xen_pvh: add build runes for grub-core
-Date: Fri,  2 Nov 2018 13:37:34 +0100
-Message-Id: <20181102123738.16395-16-jgross@suse.com>
+Subject: [PATCH v4 19/19] xen_pvh: add support to configure
+Date: Fri,  2 Nov 2018 13:37:38 +0100
+Message-Id: <20181102123738.16395-20-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181102123738.16395-1-jgross@suse.com>
 References: <20181102123738.16395-1-jgross@suse.com>
@@ -42,245 +42,42 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 02 Nov 2018 12:52:45 -0000
 
-Add the modifications to the build system needed to build a xen_pvh
-grub.
+Support platform i386/xen_pvh in configure.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-V3: sorted some filenames (Daniel Kiper)
-V4: add bus/pci.c to xen_pvh
----
- gentpl.py                   |  4 ++--
- grub-core/Makefile.am       | 12 ++++++++++++
- grub-core/Makefile.core.def | 36 ++++++++++++++++++++++++++++++++++++
- 3 files changed, 50 insertions(+), 2 deletions(-)
+ configure.ac | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/gentpl.py b/gentpl.py
-index da67965a4..e8439484a 100644
---- a/gentpl.py
-+++ b/gentpl.py
-@@ -28,7 +28,7 @@ import re
- 
- GRUB_PLATFORMS = [ "emu", "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot",
-                    "i386_multiboot", "i386_ieee1275", "x86_64_efi",
--                   "i386_xen", "x86_64_xen",
-+                   "i386_xen", "x86_64_xen", "i386_xen_pvh",
-                    "mips_loongson", "sparc64_ieee1275",
-                    "powerpc_ieee1275", "mips_arc", "ia64_efi",
-                    "mips_qemu_mips", "arm_uboot", "arm_efi", "arm64_efi",
-@@ -71,7 +71,7 @@ GROUPS["videomodules"]   = GRUB_PLATFORMS[:];
- for i in GROUPS["videoinkernel"]: GROUPS["videomodules"].remove(i)
- 
- # Similar for terminfo
--GROUPS["terminfoinkernel"] = [ "emu", "mips_loongson", "mips_arc", "mips_qemu_mips" ] + GROUPS["xen"] + GROUPS["ieee1275"] + GROUPS["uboot"];
-+GROUPS["terminfoinkernel"] = [ "emu", "mips_loongson", "mips_arc", "mips_qemu_mips", "i386_xen_pvh" ] + GROUPS["xen"] + GROUPS["ieee1275"] + GROUPS["uboot"];
- GROUPS["terminfomodule"]   = GRUB_PLATFORMS[:];
- for i in GROUPS["terminfoinkernel"]: GROUPS["terminfomodule"].remove(i)
- 
-diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-index f4ff62b76..02cb5e33d 100644
---- a/grub-core/Makefile.am
-+++ b/grub-core/Makefile.am
-@@ -101,6 +101,18 @@ KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/int.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
- endif
- 
-+if COND_i386_xen_pvh
-+KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/kernel.h
-+KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/int.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/terminfo.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/extcmd.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/loader.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/lib/arg.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/xen.h
-+KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/xen/hypercall.h
-+endif
-+
- if COND_i386_efi
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
- KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 9590e87d9..6f5936a10 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -79,6 +79,8 @@ kernel = {
-   i386_xen_ldflags         = '$(TARGET_IMG_BASE_LDOPT),0';
-   x86_64_xen_ldflags       = '$(TARGET_IMG_LDFLAGS)';
-   x86_64_xen_ldflags       = '$(TARGET_IMG_BASE_LDOPT),0';
-+  i386_xen_pvh_ldflags     = '$(TARGET_IMG_LDFLAGS)';
-+  i386_xen_pvh_ldflags     = '$(TARGET_IMG_BASE_LDOPT),0x100000';
- 
-   mips_loongson_ldflags    = '-Wl,-Ttext,0x80200000';
-   powerpc_ieee1275_ldflags = '-Wl,-Ttext,0x200000';
-@@ -100,6 +102,7 @@ kernel = {
-   x86_64_efi_startup = kern/x86_64/efi/startup.S;
-   i386_xen_startup = kern/i386/xen/startup.S;
-   x86_64_xen_startup = kern/x86_64/xen/startup.S;
-+  i386_xen_pvh_startup = kern/i386/xen/startup_pvh.S;
-   i386_qemu_startup = kern/i386/qemu/startup.S;
-   i386_ieee1275_startup = kern/i386/ieee1275/startup.S;
-   i386_coreboot_startup = kern/i386/coreboot/startup.S;
-@@ -177,6 +180,7 @@ kernel = {
- 
-   i386 = kern/i386/dl.c;
-   i386_xen = kern/i386/dl.c;
-+  i386_xen_pvh = kern/i386/dl.c;
- 
-   i386_coreboot = kern/i386/coreboot/init.c;
-   i386_multiboot = kern/i386/coreboot/init.c;
-@@ -222,6 +226,15 @@ kernel = {
-   xen = disk/xen/xendisk.c;
-   xen = commands/boot.c;
- 
-+  i386_xen_pvh = bus/pci.c;
-+  i386_xen_pvh = commands/boot.c;
-+  i386_xen_pvh = disk/xen/xendisk.c;
-+  i386_xen_pvh = kern/i386/tsc.c;
-+  i386_xen_pvh = kern/i386/xen/tsc.c;
-+  i386_xen_pvh = kern/i386/xen/pvh.c;
-+  i386_xen_pvh = kern/xen/init.c;
-+  i386_xen_pvh = term/xen/console.c;
-+
-   ia64_efi = kern/ia64/efi/startup.S;
-   ia64_efi = kern/ia64/efi/init.c;
-   ia64_efi = kern/ia64/dl.c;
-@@ -801,6 +814,7 @@ module = {
-   name = cpuid;
-   common = commands/i386/cpuid.c;
-   enable = x86;
-+  enable = i386_xen_pvh;
-   enable = i386_xen;
-   enable = x86_64_xen;
- };
-@@ -860,6 +874,7 @@ module = {
-   i386_coreboot = lib/i386/halt.c;
-   i386_qemu = lib/i386/halt.c;
-   xen = lib/xen/halt.c;
-+  i386_xen_pvh = lib/xen/halt.c;
-   efi = lib/efi/halt.c;
-   ieee1275 = lib/ieee1275/halt.c;
-   emu = lib/emu/halt.c;
-@@ -877,6 +892,7 @@ module = {
-   mips_loongson = lib/mips/loongson/reboot.c;
-   mips_qemu_mips = lib/mips/qemu_mips/reboot.c;
-   xen = lib/xen/reboot.c;
-+  i386_xen_pvh = lib/xen/reboot.c;
-   uboot = lib/uboot/reboot.c;
-   arm_coreboot = lib/dummy/reboot.c;
-   common = commands/reboot.c;
-@@ -1545,12 +1561,18 @@ module = {
-   x86 = lib/i386/relocator16.S;
-   x86 = lib/i386/relocator32.S;
-   x86 = lib/i386/relocator64.S;
-+  i386_xen_pvh = lib/i386/relocator16.S;
-+  i386_xen_pvh = lib/i386/relocator32.S;
-+  i386_xen_pvh = lib/i386/relocator64.S;
-   i386 = lib/i386/relocator_asm.S;
-+  i386_xen_pvh = lib/i386/relocator_asm.S;
-   x86_64 = lib/x86_64/relocator_asm.S;
-   i386_xen = lib/i386/relocator_asm.S;
-   x86_64_xen = lib/x86_64/relocator_asm.S;
-   x86 = lib/i386/relocator.c;
-   x86 = lib/i386/relocator_common_c.c;
-+  i386_xen_pvh = lib/i386/relocator.c;
-+  i386_xen_pvh = lib/i386/relocator_common_c.c;
-   ieee1275 = lib/ieee1275/relocator.c;
-   efi = lib/efi/relocator.c;
-   mips = lib/mips/relocator_asm.S;
-@@ -1569,6 +1591,7 @@ module = {
-   enable = mips;
-   enable = powerpc;
-   enable = x86;
-+  enable = i386_xen_pvh;
-   enable = xen;
- };
- 
-@@ -1583,6 +1606,7 @@ module = {
-   sparc64_ieee1275 = lib/ieee1275/cmos.c;
-   powerpc_ieee1275 = lib/ieee1275/cmos.c;
-   xen = lib/xen/datetime.c;
-+  i386_xen_pvh = lib/xen/datetime.c;
- 
-   mips_arc = lib/arc/datetime.c;
-   enable = noemu;
-@@ -1666,6 +1690,7 @@ module = {
-   common = loader/multiboot.c;
-   common = loader/multiboot_mbi2.c;
-   enable = x86;
-+  enable = i386_xen_pvh;
-   enable = mips;
- };
- 
-@@ -1673,8 +1698,10 @@ module = {
-   name = multiboot;
-   common = loader/multiboot.c;
-   x86 = loader/i386/multiboot_mbi.c;
-+  i386_xen_pvh = loader/i386/multiboot_mbi.c;
-   extra_dist = loader/multiboot_elfxx.c;
-   enable = x86;
-+  enable = i386_xen_pvh;
- };
- 
- module = {
-@@ -1686,8 +1713,10 @@ module = {
- module = {
-   name = linux;
-   x86 = loader/i386/linux.c;
-+  i386_xen_pvh = loader/i386/linux.c;
-   xen = loader/i386/xen.c;
-   i386_pc = lib/i386/pc/vesa_modes_table.c;
-+  i386_xen_pvh = lib/i386/pc/vesa_modes_table.c;
-   mips = loader/mips/linux.c;
-   powerpc_ieee1275 = loader/powerpc/ieee1275/linux.c;
-   sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
-@@ -1775,6 +1804,8 @@ module = {
-   common = mmap/mmap.c;
-   x86 = mmap/i386/uppermem.c;
-   x86 = mmap/i386/mmap.c;
-+  i386_xen_pvh = mmap/i386/uppermem.c;
-+  i386_xen_pvh = mmap/i386/mmap.c;
- 
-   i386_pc = mmap/i386/pc/mmap.c;
-   i386_pc = mmap/i386/pc/mmap_helper.S;
-@@ -1784,6 +1815,7 @@ module = {
-   mips = mmap/mips/uppermem.c;
- 
-   enable = x86;
-+  enable = i386_xen_pvh;
-   enable = ia64_efi;
-   enable = arm_efi;
-   enable = arm64_efi;
-@@ -2023,6 +2055,7 @@ module = {
-   name = legacy_password_test;
-   common = tests/legacy_password_test.c;
-   enable = i386_pc;
-+  enable = i386_xen_pvh;
-   enable = i386_efi;
-   enable = x86_64_efi;
-   enable = emu;
-@@ -2221,6 +2254,7 @@ module = {
-   xen = lib/i386/pc/vesa_modes_table.c;
- 
-   enable = i386_pc;
-+  enable = i386_xen_pvh;
-   enable = i386_efi;
-   enable = x86_64_efi;
-   enable = emu;
-@@ -2264,10 +2298,12 @@ module = {
- module = {
-   name = backtrace;
-   x86 = lib/i386/backtrace.c;
-+  i386_xen_pvh = lib/i386/backtrace.c;
-   i386_xen = lib/i386/backtrace.c;
-   x86_64_xen = lib/i386/backtrace.c;
-   common = lib/backtrace.c;
-   enable = x86;
-+  enable = i386_xen_pvh;
-   enable = i386_xen;
-   enable = x86_64_xen;
- };
+diff --git a/configure.ac b/configure.ac
+index 5e63c4af3..81a19afd5 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -151,6 +151,7 @@ case "$target_cpu"-"$platform" in
+   i386-efi) ;;
+   x86_64-efi) ;;
+   i386-xen) ;;
++  i386-xen_pvh) ;;
+   x86_64-xen) ;;
+   i386-pc) ;;
+   i386-multiboot) ;;
+@@ -219,6 +220,7 @@ case "$platform" in
+   multiboot)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_MULTIBOOT=1" ;;
+   efi)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_EFI=1" ;;
+   xen)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_XEN=1" ;;
++  xen_pvh)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_XEN_PVH=1" ;;
+   ieee1275)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_IEEE1275=1" ;;
+   uboot)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_UBOOT=1" ;;
+   qemu)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_QEMU=1" ;;
+@@ -1897,6 +1899,7 @@ AM_CONDITIONAL([COND_i386_coreboot], [test x$target_cpu = xi386 -a x$platform =
+ AM_CONDITIONAL([COND_i386_multiboot], [test x$target_cpu = xi386 -a x$platform = xmultiboot])
+ AM_CONDITIONAL([COND_x86_64_efi], [test x$target_cpu = xx86_64 -a x$platform = xefi])
+ AM_CONDITIONAL([COND_i386_xen], [test x$target_cpu = xi386 -a x$platform = xxen])
++AM_CONDITIONAL([COND_i386_xen_pvh], [test x$target_cpu = xi386 -a x$platform = xxen_pvh])
+ AM_CONDITIONAL([COND_x86_64_xen], [test x$target_cpu = xx86_64 -a x$platform = xxen])
+ AM_CONDITIONAL([COND_mips_loongson], [test x$target_cpu = xmipsel -a x$platform = xloongson])
+ AM_CONDITIONAL([COND_mips_qemu_mips], [test "(" x$target_cpu = xmips -o x$target_cpu = xmipsel ")"  -a x$platform = xqemu_mips])
 -- 
 2.16.4
 
