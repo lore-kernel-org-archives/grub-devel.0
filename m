@@ -1,31 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gIYwO-0006Q2-7H
-	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:44 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43425)
+	id 1gIYwP-0006Rv-65
+	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:45 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43602)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gIYwH-0005NI-HN
+	(envelope-from <jgross@suse.com>) id 1gIYwL-0005QI-Bo
 	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gIYiE-0005Ay-T0
+	(envelope-from <jgross@suse.com>) id 1gIYiA-000580-1X
 	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:07 -0400
-Received: from mx2.suse.de ([195.135.220.15]:50274 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:50246 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gIYiE-00053H-IY
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:06 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gIYi9-00052b-MK
+	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:01 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id BD008AF9C;
-	Fri,  2 Nov 2018 12:37:44 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id 9698DAF13;
+	Fri,  2 Nov 2018 12:37:43 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v4 18/19] xen_pvh: support grub-install for xen_pvh
-Date: Fri,  2 Nov 2018 13:37:37 +0100
-Message-Id: <20181102123738.16395-19-jgross@suse.com>
+Subject: [PATCH v4 12/19] xen: add PCI MMIO areas to memory map
+Date: Fri,  2 Nov 2018 13:37:31 +0100
+Message-Id: <20181102123738.16395-13-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181102123738.16395-1-jgross@suse.com>
 References: <20181102123738.16395-1-jgross@suse.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -42,101 +45,114 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 02 Nov 2018 12:52:42 -0000
 
-Add xen_pvh support to grub-install.
+Add possible PCI space MMIO areas as "Reserved" to the memory map in
+order to avoid using those areas for special Xen pages later.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- include/grub/util/install.h | 1 +
- util/grub-install-common.c  | 1 +
- util/grub-install.c         | 7 +++++++
- 3 files changed, 9 insertions(+)
+V4: new patch (Roger Pau Monn=C3=A9)
+---
+ grub-core/kern/i386/xen/pvh.c | 70 +++++++++++++++++++++++++++++++++++++=
+++++++
+ 1 file changed, 70 insertions(+)
 
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index 0dba8b67f..af2bf65d7 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -100,6 +100,7 @@ enum grub_install_plat
-     GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS,
-     GRUB_INSTALL_PLATFORM_I386_XEN,
-     GRUB_INSTALL_PLATFORM_X86_64_XEN,
-+    GRUB_INSTALL_PLATFORM_I386_XEN_PVH,
-     GRUB_INSTALL_PLATFORM_ARM64_EFI,
-     GRUB_INSTALL_PLATFORM_ARM_COREBOOT,
-     GRUB_INSTALL_PLATFORM_MAX
-diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-index 0a2e24a79..1b1cb43b4 100644
---- a/util/grub-install-common.c
-+++ b/util/grub-install-common.c
-@@ -716,6 +716,7 @@ static struct
-     [GRUB_INSTALL_PLATFORM_X86_64_EFI] =       { "x86_64",  "efi"       },
-     [GRUB_INSTALL_PLATFORM_I386_XEN] =         { "i386",    "xen"       },
-     [GRUB_INSTALL_PLATFORM_X86_64_XEN] =       { "x86_64",  "xen"       },
-+    [GRUB_INSTALL_PLATFORM_I386_XEN_PVH] =     { "i386",    "xen_pvh"   },
-     [GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON] =  { "mipsel",  "loongson"  },
-     [GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS] = { "mipsel",  "qemu_mips" },
-     [GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS] =   { "mips",    "qemu_mips" },
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 4375c1619..743296f36 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -496,6 +496,7 @@ have_bootdev (enum grub_install_plat pl)
- 
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       return 0;
- 
-       /* pacify warning.  */
-@@ -913,6 +914,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_ARM_UBOOT:
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       break;
- 
-     case GRUB_INSTALL_PLATFORM_I386_QEMU:
-@@ -960,6 +962,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS:
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       free (install_device);
-       install_device = NULL;
-       break;
-@@ -1477,6 +1480,7 @@ main (int argc, char *argv[])
- 		  case GRUB_INSTALL_PLATFORM_ARM_UBOOT:
- 		  case GRUB_INSTALL_PLATFORM_I386_XEN:
- 		  case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+		  case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
- 		    grub_util_warn ("%s", _("no hints available for your platform. Expect reduced performance"));
- 		    break;
- 		    /* pacify warning.  */
-@@ -1568,6 +1572,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275:
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       core_name = "core.elf";
-       snprintf (mkimage_target, sizeof (mkimage_target),
- 		"%s-%s",
-@@ -1660,6 +1665,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       break;
-       /* pacify warning.  */
-     case GRUB_INSTALL_PLATFORM_MAX:
-@@ -1926,6 +1932,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_I386_QEMU:
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       grub_util_warn ("%s",
- 		      _("WARNING: no platform-specific install was performed"));
-       break;
--- 
+diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.=
+c
+index 58e6fefd5..442351d1d 100644
+--- a/grub-core/kern/i386/xen/pvh.c
++++ b/grub-core/kern/i386/xen/pvh.c
+@@ -20,6 +20,7 @@
+ #include <grub/misc.h>
+ #include <grub/memory.h>
+ #include <grub/mm.h>
++#include <grub/pci.h>
+ #include <grub/i386/cpuid.h>
+ #include <grub/i386/io.h>
+ #include <grub/xen.h>
+@@ -170,6 +171,73 @@ grub_xen_sort_mmap (void)
+     }
+ }
+=20
++static grub_uint64_t
++grub_xen_pci_read (grub_pci_address_t addr, grub_uint32_t is_64bit)
++{
++  grub_uint64_t val;
++
++  val =3D grub_pci_read (addr);
++  if (is_64bit)
++    {
++      addr +=3D sizeof (grub_uint32_t);
++      val |=3D ((grub_uint64_t) grub_pci_read (addr)) << 32;
++    }
++
++  return val;
++}
++
++static void
++grub_xen_pci_write (grub_pci_address_t addr, grub_uint64_t val,
++		    grub_uint32_t is_64bit)
++{
++  grub_pci_write (addr, (grub_uint32_t) val);
++  if (is_64bit)
++    {
++      addr +=3D sizeof (grub_uint32_t);
++      grub_pci_write (addr, val >> 32);
++    }
++}
++
++static int
++grub_xen_pci_mmap (grub_pci_device_t dev,
++		   grub_pci_id_t pciid __attribute__ ((unused)),
++		   void *data __attribute__ ((unused)))
++{
++  int reg;
++  grub_pci_address_t addr;
++  grub_uint32_t val;
++  grub_uint64_t mmio_addr, mmio_size;
++
++  if (nr_map_entries =3D=3D ARRAY_SIZE (map))
++    return 1;
++
++  for (reg =3D GRUB_PCI_REG_ADDRESSES; reg < GRUB_PCI_REG_CIS_POINTER;
++       reg +=3D sizeof (grub_uint32_t))
++    {
++      addr =3D grub_pci_make_address (dev, reg);
++      val =3D grub_pci_read (addr);
++      if (val =3D=3D 0 ||
++	  (val & GRUB_PCI_ADDR_SPACE_MASK) !=3D GRUB_PCI_ADDR_SPACE_MEMORY)
++	continue;
++
++      val &=3D GRUB_PCI_ADDR_MEM_TYPE_MASK;
++      mmio_addr =3D grub_xen_pci_read (addr, val);
++      grub_xen_pci_write (addr, ~0ULL, val);
++      mmio_size =3D ~(grub_xen_pci_read (addr, val) & ~0x0fULL) + 1;
++      grub_xen_pci_write (addr, mmio_addr, val);
++
++      map[nr_map_entries].type =3D GRUB_MEMORY_RESERVED;
++      map[nr_map_entries].addr =3D mmio_addr;
++      map[nr_map_entries].len =3D mmio_size;
++      nr_map_entries++;
++
++      if (val)
++	reg +=3D sizeof (grub_uint32_t);
++    }
++
++  return 0;
++}
++
+ static void
+ grub_xen_get_mmap (void)
+ {
+@@ -182,6 +250,8 @@ grub_xen_get_mmap (void)
+     grub_xen_panic ("Could not get memory map from Xen.\n");
+   nr_map_entries =3D memmap.nr_entries;
+=20
++  grub_pci_iterate (grub_xen_pci_mmap, NULL);
++
+   grub_xen_sort_mmap ();
+ }
+=20
+--=20
 2.16.4
 
 
