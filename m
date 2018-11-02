@@ -1,31 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gIYwU-0006mO-0X
-	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:50 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43949)
+	id 1gIYwU-0006rd-VE
+	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:51 -0400
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43602)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gIYwL-000678-Fe
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:45 -0400
+	(envelope-from <jgross@suse.com>) id 1gIYwM-0005QI-Ur
+	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:52:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gIYiC-00059a-2A
+	(envelope-from <jgross@suse.com>) id 1gIYiA-00058C-5B
 	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:05 -0400
-Received: from mx2.suse.de ([195.135.220.15]:50278 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:50250 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gIYiB-00053e-PU
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:03 -0400
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gIYi9-00052g-O3
+	for grub-devel@gnu.org; Fri, 02 Nov 2018 08:38:02 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id EC010AFCB;
-	Fri,  2 Nov 2018 12:37:44 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id C601DAF3C;
+	Fri,  2 Nov 2018 12:37:43 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v4 19/19] xen_pvh: add support to configure
-Date: Fri,  2 Nov 2018 13:37:38 +0100
-Message-Id: <20181102123738.16395-20-jgross@suse.com>
+Subject: [PATCH v4 13/19] xen: setup Xen specific data for PVH
+Date: Fri,  2 Nov 2018 13:37:32 +0100
+Message-Id: <20181102123738.16395-14-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181102123738.16395-1-jgross@suse.com>
 References: <20181102123738.16395-1-jgross@suse.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -42,43 +45,191 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 02 Nov 2018 12:52:45 -0000
 
-Support platform i386/xen_pvh in configure.
+Initialize the needed Xen specific data. This is:
+
+- the Xen start of day page containing the console and Xenstore ring
+  page PFN and event channel
+- the grant table
+- the shared info page
+
+Write back the possibly modified memory map to the hypervisor in case
+the guest is reading it from there again.
+
+Set the RSDP address for the guest from the start_info page passed
+as boot parameter.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- configure.ac | 3 +++
- 1 file changed, 3 insertions(+)
+V4: write back memory map to Xen (Roger Pau Monn=C3=A9)
+---
+ grub-core/kern/i386/xen/pvh.c | 119 ++++++++++++++++++++++++++++++++++++=
+++++++
+ 1 file changed, 119 insertions(+)
 
-diff --git a/configure.ac b/configure.ac
-index 5e63c4af3..81a19afd5 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -151,6 +151,7 @@ case "$target_cpu"-"$platform" in
-   i386-efi) ;;
-   x86_64-efi) ;;
-   i386-xen) ;;
-+  i386-xen_pvh) ;;
-   x86_64-xen) ;;
-   i386-pc) ;;
-   i386-multiboot) ;;
-@@ -219,6 +220,7 @@ case "$platform" in
-   multiboot)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_MULTIBOOT=1" ;;
-   efi)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_EFI=1" ;;
-   xen)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_XEN=1" ;;
-+  xen_pvh)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_XEN_PVH=1" ;;
-   ieee1275)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_IEEE1275=1" ;;
-   uboot)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_UBOOT=1" ;;
-   qemu)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_QEMU=1" ;;
-@@ -1897,6 +1899,7 @@ AM_CONDITIONAL([COND_i386_coreboot], [test x$target_cpu = xi386 -a x$platform =
- AM_CONDITIONAL([COND_i386_multiboot], [test x$target_cpu = xi386 -a x$platform = xmultiboot])
- AM_CONDITIONAL([COND_x86_64_efi], [test x$target_cpu = xx86_64 -a x$platform = xefi])
- AM_CONDITIONAL([COND_i386_xen], [test x$target_cpu = xi386 -a x$platform = xxen])
-+AM_CONDITIONAL([COND_i386_xen_pvh], [test x$target_cpu = xi386 -a x$platform = xxen_pvh])
- AM_CONDITIONAL([COND_x86_64_xen], [test x$target_cpu = xx86_64 -a x$platform = xxen])
- AM_CONDITIONAL([COND_mips_loongson], [test x$target_cpu = xmipsel -a x$platform = xloongson])
- AM_CONDITIONAL([COND_mips_qemu_mips], [test "(" x$target_cpu = xmips -o x$target_cpu = xmipsel ")"  -a x$platform = xqemu_mips])
--- 
+diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.=
+c
+index 442351d1d..d74301f92 100644
+--- a/grub-core/kern/i386/xen/pvh.c
++++ b/grub-core/kern/i386/xen/pvh.c
+@@ -27,6 +27,7 @@
+ #include <grub/i386/linux.h>
+ #include <grub/machine/kernel.h>
+ #include <grub/machine/memory.h>
++#include <xen/hvm/params.h>
+ #include <xen/memory.h>
+=20
+ #define XEN_CONSOLE_PORT      0xe9
+@@ -39,6 +40,7 @@ static char hypercall_page[GRUB_XEN_PAGE_SIZE]
+   __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
+=20
+ static grub_uint32_t xen_cpuid_base;
++static struct start_info grub_xen_start_page;
+ static struct grub_e820_mmap_entry map[XEN_MEMORY_MAP_SIZE];
+ static unsigned int nr_map_entries;
+=20
+@@ -100,6 +102,36 @@ grub_xen_hypercall (grub_uint32_t callno, grub_uint3=
+2_t a0,
+   return __res;
+ }
+=20
++static grub_uint32_t
++grub_xen_get_param (int idx)
++{
++  struct xen_hvm_param xhv;
++  int r;
++
++  xhv.domid =3D DOMID_SELF;
++  xhv.index =3D idx;
++  r =3D grub_xen_hypercall (__HYPERVISOR_hvm_op, HVMOP_get_param,
++			  (grub_uint32_t) (&xhv), 0, 0, 0, 0);
++  if (r < 0)
++    grub_xen_panic ("Could not get parameter from Xen.\n");
++  return xhv.value;
++}
++
++static void *
++grub_xen_add_physmap (unsigned int space, void *addr)
++{
++  struct xen_add_to_physmap xatp;
++
++  xatp.domid =3D DOMID_SELF;
++  xatp.idx =3D 0;
++  xatp.space =3D space;
++  xatp.gpfn =3D (grub_addr_t) addr >> GRUB_XEN_LOG_PAGE_SIZE;
++  if (grub_xen_hypercall (__HYPERVISOR_memory_op, XENMEM_add_to_physmap,
++			  (grub_uint32_t) (&xatp), 0, 0, 0, 0))
++    grub_xen_panic ("Memory_op hypercall failed.\n");
++  return addr;
++}
++
+ static void
+ grub_xen_sort_mmap (void)
+ {
+@@ -255,12 +287,99 @@ grub_xen_get_mmap (void)
+   grub_xen_sort_mmap ();
+ }
+=20
++static void
++grub_xen_set_mmap (void)
++{
++  struct xen_foreign_memory_map memmap;
++
++  memmap.domid =3D DOMID_SELF;
++  memmap.map.nr_entries =3D nr_map_entries;
++  set_xen_guest_handle (memmap.map.buffer, map);
++  grub_xen_hypercall (__HYPERVISOR_memory_op, XENMEM_set_memory_map,
++		      (grub_uint32_t) (&memmap), 0, 0, 0, 0);
++}
++
++static grub_uint64_t
++grub_xen_find_page (grub_uint64_t start)
++{
++  unsigned int i, j;
++  grub_uint64_t last =3D start;
++
++  /* Try to find a e820 map hole below 4G. */
++  for (i =3D 0; i < nr_map_entries; i++)
++    {
++      if (last > map[i].addr + map[i].len)
++	continue;
++      if (last < map[i].addr)
++	return last;
++      if ((map[i].addr >> 32) || ((map[i].addr + map[i].len) >> 32))
++	break;
++      last =3D map[i].addr + map[i].len;
++    }
++    if (i =3D=3D nr_map_entries)
++      return last;
++
++  /* No hole found, use the highest RAM page below 4G and reserve it. */
++  if (nr_map_entries =3D=3D ARRAY_SIZE (map))
++    grub_xen_panic ("Memory map size limit reached.\n");
++  for (i =3D 0, j =3D 0; i < nr_map_entries; i++)
++    {
++      if (map[i].type !=3D GRUB_MEMORY_AVAILABLE)
++	continue;
++      if (map[i].addr >> 32)
++	break;
++      j =3D i;
++      if ((map[i].addr + map[i].len) >> 32)
++	break;
++    }
++  if (map[j].type !=3D GRUB_MEMORY_AVAILABLE)
++    grub_xen_panic ("No free memory page found.\n");
++  if ((map[j].addr + map[j].len) >> 32)
++    last =3D (1ULL << 32) - GRUB_XEN_PAGE_SIZE;
++  else
++    last =3D map[j].addr + map[j].len - GRUB_XEN_PAGE_SIZE;
++  map[nr_map_entries].addr =3D last;
++  map[nr_map_entries].len =3D GRUB_XEN_PAGE_SIZE;
++  map[nr_map_entries].type =3D GRUB_MEMORY_RESERVED;
++  nr_map_entries++;
++  grub_xen_sort_mmap ();
++
++  return last;
++}
++
+ void
+ grub_xen_setup_pvh (void)
+ {
++  grub_addr_t par;
++
+   grub_xen_cpuid_base ();
+   grub_xen_setup_hypercall_page ();
+   grub_xen_get_mmap ();
++
++  /* Setup Xen data. */
++  grub_xen_start_page_addr =3D &grub_xen_start_page;
++
++  par =3D grub_xen_get_param (HVM_PARAM_CONSOLE_PFN);
++  grub_xen_start_page_addr->console.domU.mfn =3D par;
++  grub_xen_xcons =3D (void *) (grub_addr_t) (par << GRUB_XEN_LOG_PAGE_SI=
+ZE);
++  par =3D grub_xen_get_param (HVM_PARAM_CONSOLE_EVTCHN);
++  grub_xen_start_page_addr->console.domU.evtchn =3D par;
++
++  par =3D grub_xen_get_param (HVM_PARAM_STORE_PFN);
++  grub_xen_start_page_addr->store_mfn =3D par;
++  grub_xen_xenstore =3D (void *) (grub_addr_t) (par << GRUB_XEN_LOG_PAGE=
+_SIZE);
++  par =3D grub_xen_get_param (HVM_PARAM_STORE_EVTCHN);
++  grub_xen_start_page_addr->store_evtchn =3D par;
++
++  par =3D grub_xen_find_page (0);
++  grub_xen_grant_table =3D grub_xen_add_physmap (XENMAPSPACE_grant_table=
+,
++					       (void *) par);
++  par =3D grub_xen_find_page (par + GRUB_XEN_PAGE_SIZE);
++  grub_xen_shared_info =3D grub_xen_add_physmap (XENMAPSPACE_shared_info=
+,
++					       (void *) par);
++  grub_xen_set_mmap ();
++
++  grub_rsdp_addr =3D pvh_start_info->rsdp_paddr;
+ }
+=20
+ grub_err_t
+--=20
 2.16.4
 
 
