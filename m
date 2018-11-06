@@ -1,20 +1,20 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gK5np-0008GS-Gc
+	id 1gK5np-0008Gw-N2
 	for mharc-grub-devel@gnu.org; Tue, 06 Nov 2018 13:10:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38203)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38965)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gK5nh-00072Y-6S
+	(envelope-from <agraf@suse.de>) id 1gK5nh-00087d-AA
 	for grub-devel@gnu.org; Tue, 06 Nov 2018 13:10:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gK5cp-0003Oe-UK
+	(envelope-from <agraf@suse.de>) id 1gK5cr-0003R7-PG
 	for grub-devel@gnu.org; Tue, 06 Nov 2018 12:58:55 -0500
-Received: from mx2.suse.de ([195.135.220.15]:38036 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:38060 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gK5cp-0002ux-LI
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gK5cp-0002vl-Qd
 	for grub-devel@gnu.org; Tue, 06 Nov 2018 12:58:51 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 881B4AD4A;
+	by mx1.suse.de (Postfix) with ESMTP id 9DF9BAF40;
 	Tue,  6 Nov 2018 17:58:39 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
@@ -27,9 +27,9 @@ Cc: leif.lindholm@linaro.org, Peter Jones <pjones@redhat.com>,
 	"greentime @ andestech . com" <greentime@andestech.com>,
 	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
 	Bin Meng <bmeng.cn@gmail.com>
-Subject: [PATCH 3/9] elf.h: Add RISC-V definitions
-Date: Tue,  6 Nov 2018 18:58:31 +0100
-Message-Id: <20181106175837.9083-4-agraf@suse.de>
+Subject: [PATCH 5/9] RISC-V: Add early startup code
+Date: Tue,  6 Nov 2018 18:58:33 +0100
+Message-Id: <20181106175837.9083-6-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20181106175837.9083-1-agraf@suse.de>
 References: <20181106175837.9083-1-agraf@suse.de>
@@ -49,92 +49,71 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 06 Nov 2018 18:10:10 -0000
 
-The RISC-V ABI document outlines ELF header structure and relocation
-information. Pull the respective magic numbers into our elf header
-so we can make use of them.
+On entry, we need to save the system table pointer as well as our image
+handle. Add an early startup file that saves them and then brings us
+into our main function.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
 ---
- include/grub/elf.h | 59 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 59 insertions(+)
+ grub-core/kern/riscv/efi/startup.S | 49 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 grub-core/kern/riscv/efi/startup.S
 
-diff --git a/include/grub/elf.h b/include/grub/elf.h
-index c8492f9dc..76c6a5a02 100644
---- a/include/grub/elf.h
-+++ b/include/grub/elf.h
-@@ -247,6 +247,7 @@ typedef struct
- #define EM_XTENSA	94		/* Tensilica Xtensa Architecture */
- #define EM_NUM		95
- #define EM_AARCH64	183		/* ARM 64-bit architecture */
-+#define EM_RISCV	243		/* RISC-V */
- 
- /* If it is necessary to assign new unofficial EM_* values, please
-    pick large random numbers (0x8523, 0xa7f2, etc.) to minimize the
-@@ -2473,6 +2474,64 @@ typedef Elf32_Addr Elf32_Conflict;
- 
- #define R_X86_64_NUM		24
- 
-+/* RISC-V relocations */
-+#define R_RISCV_NONE            0
-+#define R_RISCV_32              1
-+#define R_RISCV_64              2
-+#define R_RISCV_RELATIVE        3
-+#define R_RISCV_COPY            4
-+#define R_RISCV_JUMP_SLOT       5
-+#define R_RISCV_TLS_DTPMOD32    6
-+#define R_RISCV_TLS_DTPMOD64    7
-+#define R_RISCV_TLS_DTPREL32    8
-+#define R_RISCV_TLS_DTPREL64    9
-+#define R_RISCV_TLS_TPREL32     10
-+#define R_RISCV_TLS_TPREL64     11
+diff --git a/grub-core/kern/riscv/efi/startup.S b/grub-core/kern/riscv/efi/startup.S
+new file mode 100644
+index 000000000..026f99bab
+--- /dev/null
++++ b/grub-core/kern/riscv/efi/startup.S
+@@ -0,0 +1,49 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
 +
-+#define R_RISCV_BRANCH          16
-+#define R_RISCV_JAL             17
-+#define R_RISCV_CALL            18
-+#define R_RISCV_CALL_PLT        19
-+#define R_RISCV_GOT_HI20        20
-+#define R_RISCV_TLS_GOT_HI20    21
-+#define R_RISCV_TLS_GD_HI20     22
-+#define R_RISCV_PCREL_HI20      23
-+#define R_RISCV_PCREL_LO12_I    24
-+#define R_RISCV_PCREL_LO12_S    25
-+#define R_RISCV_HI20            26
-+#define R_RISCV_LO12_I          27
-+#define R_RISCV_LO12_S          28
-+#define R_RISCV_TPREL_HI20      29
-+#define R_RISCV_TPREL_LO12_I    30
-+#define R_RISCV_TPREL_LO12_S    31
-+#define R_RISCV_TPREL_ADD       32
-+#define R_RISCV_ADD8            33
-+#define R_RISCV_ADD16           34
-+#define R_RISCV_ADD32           35
-+#define R_RISCV_ADD64           36
-+#define R_RISCV_SUB8            37
-+#define R_RISCV_SUB16           38
-+#define R_RISCV_SUB32           39
-+#define R_RISCV_SUB64           40
-+#define R_RISCV_GNU_VTINHERIT   41
-+#define R_RISCV_GNU_VTENTRY     42
-+#define R_RISCV_ALIGN           43
-+#define R_RISCV_RVC_BRANCH      44
-+#define R_RISCV_RVC_JUMP        45
-+#define R_RISCV_LUI             46
-+#define R_RISCV_GPREL_I         47
-+#define R_RISCV_GPREL_S         48
-+#define R_RISCV_TPREL_I         49
-+#define R_RISCV_TPREL_S         50
-+#define R_RISCV_RELAX           51
-+#define R_RISCV_SUB6            52
-+#define R_RISCV_SET6            53
-+#define R_RISCV_SET8            54
-+#define R_RISCV_SET16           55
-+#define R_RISCV_SET32           56
-+#define R_RISCV_32_PCREL        57
++#include <grub/symbol.h>
++
++#if __riscv_xlen == 64
++#define sl		sd
++#define ll		ld
++#else
++#define sl		sw
++#define ll		lw
++#endif
 +
 +
- #ifdef GRUB_TARGET_WORDSIZE
- #if GRUB_TARGET_WORDSIZE == 32
- 
++	.file 	"startup.S"
++	.text
++FUNCTION(_start)
++	/*
++	 *  EFI_SYSTEM_TABLE and EFI_HANDLE are passed in a1/a0.
++	 */
++
++	ll	a2, efi_image_handle_val
++	sl	a0, 0(a2)
++	ll	a2, efi_system_table_val
++	sl	a1, 0(a2)
++	ll	a2, grub_main_val
++	jr	a2
++grub_main_val:
++	.quad	EXT_C(grub_main)
++efi_system_table_val:
++	.quad	EXT_C(grub_efi_system_table)
++efi_image_handle_val:
++	.quad	EXT_C(grub_efi_image_handle)
++
 -- 
 2.12.3
 
