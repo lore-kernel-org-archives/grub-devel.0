@@ -1,44 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gIbqA-0006Wa-Oz
-	for mharc-grub-devel@gnu.org; Fri, 02 Nov 2018 11:58:30 -0400
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54032)
+	id 1gK2f4-00036t-6X
+	for mharc-grub-devel@gnu.org; Tue, 06 Nov 2018 09:48:58 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:58385)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <christopher.lucas@rz.uni-freiburg.de>)
-	id 1gIXgb-0005Z9-0t
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 07:32:21 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1gK2f1-00036l-OF
+	for grub-devel@gnu.org; Tue, 06 Nov 2018 09:48:56 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <christopher.lucas@rz.uni-freiburg.de>)
-	id 1gIXgW-0002Lj-C3
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 07:32:20 -0400
-Received: from mailgateway1.uni-freiburg.de ([132.230.2.211]:38204)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <christopher.lucas@rz.uni-freiburg.de>)
-	id 1gIXgV-0002IR-W6
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 07:32:16 -0400
-Received: from fe1.uni-freiburg.de ([132.230.2.221] helo=uni-freiburg.de) port
-	55530 by mailgateway1.uni-freiburg.de with esmtp
-	(Exim 4.90_1 #2 built 14-Mar-2018 08:32:15 running on Gentoo)
-	id 1gIXgQ-0002ln-Br
-	for grub-devel@gnu.org; Fri, 02 Nov 2018 12:32:10 +0100
-Received: from [10.8.8.60] (account christopher.lucas@rz.uni-freiburg.de
-	[10.8.8.60] verified)
-	by mail.uni-freiburg.de (CommuniGate Pro SMTP 6.2.7)
-	with ESMTPSA id 8569962 for grub-devel@gnu.org;
-	Fri, 02 Nov 2018 12:32:10 +0100
-To: grub-devel@gnu.org
-From: Christopher Lucas <christopher.lucas@rz.uni-freiburg.de>
-Subject: Network boot
-Message-ID: <8e87aaf2-6850-5320-e731-8580c3b0bed4@rz.uni-freiburg.de>
-Date: Fri, 2 Nov 2018 12:32:09 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.2.1
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 8bit
-Content-Language: en-US
+	(envelope-from <dkiper@net-space.pl>) id 1gK2ev-00082l-Sz
+	for grub-devel@gnu.org; Tue, 06 Nov 2018 09:48:55 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:35003)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gK2ev-0007lx-DN
+	for grub-devel@gnu.org; Tue, 06 Nov 2018 09:48:49 -0500
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
+	id S1878631AbeKFOsc (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 6 Nov 2018 15:48:32 +0100
+Date: Tue, 6 Nov 2018 15:48:32 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Nick Terrell <terrelln@fb.com>
+Cc: David Sterba <dsterba@suse.cz>, kernel-team@fb.com,
+	linux-btrfs@vger.kernel.org, grub-devel@gnu.org,
+	Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v4 1/2] Import upstream zstd-1.3.6
+Message-ID: <20181106144832.GA9907@router-fw-old.i.net-space.pl>
+References: <20181031175617.230241-1-terrelln@fb.com>
+	<20181031175617.230241-2-terrelln@fb.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20181031175617.230241-2-terrelln@fb.com>
+User-Agent: Mutt/1.3.28i
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 132.230.2.211
-X-Mailman-Approved-At: Fri, 02 Nov 2018 11:58:29 -0400
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -50,55 +44,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Nov 2018 11:32:21 -0000
+X-List-Received-Date: Tue, 06 Nov 2018 14:48:56 -0000
 
-Hello,
+On Wed, Oct 31, 2018 at 10:56:16AM -0700, Nick Terrell wrote:
+> Import zstd-1.3.6 from upstream [1]. Only the files need for decompression
+> are imported. Additionally makes zstd a module by adding module.c which
+> contains the license, and updates Makefile.core.def.
+>
+> I used the latest zstd release, which includes patches [2] to build cleanly
+> in GRUB.
+>
+> Upstream zstd commit hash: 4fa456d7f12f8b27bd3b2f5dfd4f46898cb31c24
+> Upstream zstd commit name: Merge pull request #1354 from facebook/dev
+>
+> I've included the script used to import zstd-1.3.6 below.
+>
+> [1] https://github.com/facebook/zstd/releases/tag/v1.3.6
+> [2] https://github.com/facebook/zstd/pull/1344
+>
+> ```
+> #!/bin/sh -e
+>
+> curl -L -O https://github.com/facebook/zstd/releases/download/v1.3.6/zstd-1.3.6.tar.gz
+> curl -L -O https://github.com/facebook/zstd/releases/download/v1.3.6/zstd-1.3.6.tar.gz.sha256
+> sha256sum --check zstd-1.3.6.tar.gz.sha256
+> tar xzf zstd-1.3.6.tar.gz
+>
+> SRC_LIB="zstd-1.3.6/lib"
+> DST_LIB="grub-core/lib/zstd"
+> rm -rf $DST_LIB
+> mkdir -p $DST_LIB
+> cp $SRC_LIB/zstd.h $DST_LIB/
+> cp $SRC_LIB/common/*.[hc] $DST_LIB/
+> cp $SRC_LIB/decompress/*.[hc] $DST_LIB/
+> rm $DST_LIB/{pool.[hc],threading.[hc]}
+> rm -rf zstd-1.3.6*
+> echo SUCCESS!
+> ```
+>
+> Signed-off-by: Nick Terrell <terrelln@fb.com>
 
-I've recently bought a 32-bit EFI Windows Tablet with 64-bit CPU. It 
-doesn't have any Ethernet port so I'm using a USB-Ethernet adapter 
-(rtl8153 chipset works with IPXE). I've successfully installed Ubuntu 
-18.04 64-bit via bootia32.efi on it and it works perfectly fine. Using 
-GRUB2 (32-bit) allowed me to also install Arch Linux 2018.10.01 64-bit 
-(just a test). I added an menu entry via a custom file in /etc/grub.d.
+I have a few concerns. First of all I can see that you include a lot of
+standard headers, e.g. stdlib.h, string.h, stddef.h, etc. Where do they
+come from? OS? If yes that is wrong. Additionally, I think that you
+should not use standard types, e.g. size_t, because this may not work if
+you cross compile. You have to use, e.g. grub_size_t. IMO the simplest
+solution would be definition and usage of relevant zstd_* types, e.g.
+zstd_size_t. Then e.g. zstd_size_t should be defined as grub_size_t.
 
-So as internet was saying, GRUB2 is capable of cross-archicture. Now, I 
-would like to network boot with GRUB2. The complex part of this, again, 
-is booting a 64-bit image via 32-bit GRUB2. The server side is all setup 
-and working (because it's already in production and used consistently 
-for network booting).
+[...]
 
-No luck so far, I've been able, from my 32-bit EFI, to connect to my 
-server using a 32-bit .efi file by compiling ipxe github project in 
-32-bit but could not load the kernel (Normal because I'm in 32-bit).
+> diff --git a/grub-core/lib/zstd/module.c b/grub-core/lib/zstd/module.c
+> new file mode 100644
+> index 000000000..e4d0cace8
+> --- /dev/null
+> +++ b/grub-core/lib/zstd/module.c
+> @@ -0,0 +1,3 @@
 
-CODE :
+Could you copy the header e.g. from grub-core/loader/multiboot_mbi2.c?
+Of course you have to update the dates accordingly.
 
-menuentry "IPXE 32-bit"{
+> +#include <grub/dl.h>
+> +
+> +GRUB_MOD_LICENSE ("GPLv3");
 
-     chainloader i386.efi => made with make bin-i386-efi/ncm--ecm.efi
-
-}
-
- From GRUB2 (32-bit), I've tried to load a 64-bit .efi file but I get a 
-error: unknown error (assume that it's because of architecture).
-
-CODE :
-
-menuentry "IPXE 32-bit"{
-
-     chainloader am64.efi => made with make bin-x86_64-efi/ncm--ecm.efi
-
-}
-
-I've also used netboot.xyz but no luck there either. (relaunches EFI or 
-freezes)
-
-So I come to you! Is there a way with a 32-bit GRUB2 to load a 64-bit 
-image that is located on my server? Help would be much appreciated. Hope 
-I was clear enough.
-
-Best regards
-
-Christoper Lucas
-
+Daniel
 
