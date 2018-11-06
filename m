@@ -1,20 +1,20 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gK5ne-000899-QV
-	for mharc-grub-devel@gnu.org; Tue, 06 Nov 2018 13:10:04 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38203)
+	id 1gK5nh-0008AK-MS
+	for mharc-grub-devel@gnu.org; Tue, 06 Nov 2018 13:10:05 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:38483)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gK5nc-00072Y-Ku
-	for grub-devel@gnu.org; Tue, 06 Nov 2018 13:10:01 -0500
+	(envelope-from <agraf@suse.de>) id 1gK5nc-0007mO-Lr
+	for grub-devel@gnu.org; Tue, 06 Nov 2018 13:10:02 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gK5cu-0003Ug-1B
+	(envelope-from <agraf@suse.de>) id 1gK5cu-0003V7-6D
 	for grub-devel@gnu.org; Tue, 06 Nov 2018 12:58:58 -0500
-Received: from mx2.suse.de ([195.135.220.15]:38206 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:38200 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gK5cr-0003P5-Vr
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gK5cs-0003Oy-2z
 	for grub-devel@gnu.org; Tue, 06 Nov 2018 12:58:54 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 882B1AE0C;
+	by mx1.suse.de (Postfix) with ESMTP id 884F0AE33;
 	Tue,  6 Nov 2018 17:58:39 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
@@ -27,9 +27,9 @@ Cc: leif.lindholm@linaro.org, Peter Jones <pjones@redhat.com>,
 	"greentime @ andestech . com" <greentime@andestech.com>,
 	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
 	Bin Meng <bmeng.cn@gmail.com>
-Subject: [PATCH 2/9] PE: Add RISC-V definitions
-Date: Tue,  6 Nov 2018 18:58:30 +0100
-Message-Id: <20181106175837.9083-3-agraf@suse.de>
+Subject: [PATCH 4/9] RISC-V: Add setjmp implementation
+Date: Tue,  6 Nov 2018 18:58:32 +0100
+Message-Id: <20181106175837.9083-5-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20181106175837.9083-1-agraf@suse.de>
 References: <20181106175837.9083-1-agraf@suse.de>
@@ -47,42 +47,174 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Nov 2018 18:10:01 -0000
+X-List-Received-Date: Tue, 06 Nov 2018 18:10:02 -0000
 
-The PE format defines magic numbers as well as relocation identifiers for
-RISC-V. Add them to our include file, so we can make use of them.
+This patch adds a 32/64 capable setjmp implementation for RISC-V.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
 ---
- include/grub/efi/pe32.h | 5 +++++
- 1 file changed, 5 insertions(+)
+ grub-core/lib/riscv/setjmp.S  | 82 +++++++++++++++++++++++++++++++++++++++++++
+ include/grub/riscv32/setjmp.h | 27 ++++++++++++++
+ include/grub/riscv64/setjmp.h | 27 ++++++++++++++
+ 3 files changed, 136 insertions(+)
+ create mode 100644 grub-core/lib/riscv/setjmp.S
+ create mode 100644 include/grub/riscv32/setjmp.h
+ create mode 100644 include/grub/riscv64/setjmp.h
 
-diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
-index 7d44732d2..d1359eb66 100644
---- a/include/grub/efi/pe32.h
-+++ b/include/grub/efi/pe32.h
-@@ -70,6 +70,8 @@ struct grub_pe32_coff_header
- #define GRUB_PE32_MACHINE_X86_64		0x8664
- #define GRUB_PE32_MACHINE_ARMTHUMB_MIXED	0x01c2
- #define GRUB_PE32_MACHINE_ARM64			0xAA64
-+#define GRUB_PE32_MACHINE_RISCV32		0x5032
-+#define GRUB_PE32_MACHINE_RISCV64		0x5064
- 
- #define GRUB_PE32_RELOCS_STRIPPED		0x0001
- #define GRUB_PE32_EXECUTABLE_IMAGE		0x0002
-@@ -281,9 +283,12 @@ struct grub_pe32_fixup_block
- #define GRUB_PE32_REL_BASED_HIGHADJ	4
- #define GRUB_PE32_REL_BASED_MIPS_JMPADDR 5
- #define GRUB_PE32_REL_BASED_ARM_MOV32A  5
-+#define GRUB_PE32_REL_BASED_RISCV_HI20	5
- #define GRUB_PE32_REL_BASED_SECTION	6
- #define GRUB_PE32_REL_BASED_REL		7
- #define GRUB_PE32_REL_BASED_ARM_MOV32T  7
-+#define GRUB_PE32_REL_BASED_RISCV_LOW12I 7
-+#define GRUB_PE32_REL_BASED_RISCV_LOW12S 8
- #define GRUB_PE32_REL_BASED_IA64_IMM64	9
- #define GRUB_PE32_REL_BASED_DIR64	10
- #define GRUB_PE32_REL_BASED_HIGH3ADJ	11
+diff --git a/grub-core/lib/riscv/setjmp.S b/grub-core/lib/riscv/setjmp.S
+new file mode 100644
+index 000000000..053e2e6ba
+--- /dev/null
++++ b/grub-core/lib/riscv/setjmp.S
+@@ -0,0 +1,82 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/symbol.h>
++#include <grub/dl.h>
++
++	.file	"setjmp.S"
++GRUB_MOD_LICENSE "GPLv3+"
++	.text
++
++#if __riscv_xlen == 64
++#define STORE_IDX(reg, idx)     sd reg, (idx*8)(a0)
++#define LOAD_IDX(reg, idx)      ld reg, (idx*8)(a0)
++#else
++#define STORE_IDX(reg, idx)     sw reg, (idx*4)(a0)
++#define LOAD_IDX(reg, idx)      lw reg, (idx*4)(a0)
++#endif
++
++/*
++ * int grub_setjmp (grub_jmp_buf env)
++ */
++FUNCTION(grub_setjmp)
++        /* Preserve all callee-saved registers and the SP */
++        STORE_IDX(s0, 0)
++        STORE_IDX(s1, 1)
++        STORE_IDX(s2, 2)
++        STORE_IDX(s3, 3)
++        STORE_IDX(s4, 4)
++        STORE_IDX(s5, 5)
++        STORE_IDX(s6, 6)
++        STORE_IDX(s7, 7)
++        STORE_IDX(s8, 8)
++        STORE_IDX(s9, 9)
++        STORE_IDX(s10, 10)
++        STORE_IDX(s11, 11)
++        STORE_IDX(ra, 12)
++        STORE_IDX(sp, 13)
++        li  a0, 0
++        ret
++
++/*
++ * int grub_longjmp (grub_jmp_buf env, int val)
++ */
++FUNCTION(grub_longjmp)
++        LOAD_IDX(s0, 0)
++        LOAD_IDX(s1, 1)
++        LOAD_IDX(s2, 2)
++        LOAD_IDX(s3, 3)
++        LOAD_IDX(s4, 4)
++        LOAD_IDX(s5, 5)
++        LOAD_IDX(s6, 6)
++        LOAD_IDX(s7, 7)
++        LOAD_IDX(s8, 8)
++        LOAD_IDX(s9, 9)
++        LOAD_IDX(s10, 10)
++        LOAD_IDX(s11, 11)
++        LOAD_IDX(ra, 12)
++        LOAD_IDX(sp, 13)
++
++        /* Move the return value in place, but return 1 if passed 0. */
++        beq a1, zero, longjmp_1
++        mv a0, a1
++        ret
++
++        longjmp_1:
++        li a0, 1
++        ret
+diff --git a/include/grub/riscv32/setjmp.h b/include/grub/riscv32/setjmp.h
+new file mode 100644
+index 000000000..7a0ed0548
+--- /dev/null
++++ b/include/grub/riscv32/setjmp.h
+@@ -0,0 +1,27 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_SETJMP_CPU_HEADER
++#define GRUB_SETJMP_CPU_HEADER	1
++
++typedef unsigned long long grub_jmp_buf[14];
++
++int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
++void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
++
++#endif /* ! GRUB_SETJMP_CPU_HEADER */
+diff --git a/include/grub/riscv64/setjmp.h b/include/grub/riscv64/setjmp.h
+new file mode 100644
+index 000000000..7a0ed0548
+--- /dev/null
++++ b/include/grub/riscv64/setjmp.h
+@@ -0,0 +1,27 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_SETJMP_CPU_HEADER
++#define GRUB_SETJMP_CPU_HEADER	1
++
++typedef unsigned long long grub_jmp_buf[14];
++
++int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
++void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
++
++#endif /* ! GRUB_SETJMP_CPU_HEADER */
 -- 
 2.12.3
 
