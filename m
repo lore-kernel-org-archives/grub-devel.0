@@ -1,73 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gKP9e-0007XT-Fb
-	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2018 09:50:02 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53146)
+	id 1gKQ4j-000584-9Z
+	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2018 10:49:01 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42725)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gKP9c-0007XG-H5
-	for grub-devel@gnu.org; Wed, 07 Nov 2018 09:50:01 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1gKQ4g-0004yD-Tn
+	for grub-devel@gnu.org; Wed, 07 Nov 2018 10:48:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gKP9X-00052E-4F
-	for grub-devel@gnu.org; Wed, 07 Nov 2018 09:50:00 -0500
-Received: from mx2.suse.de ([195.135.220.15]:57018 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gKP9W-000504-IY
-	for grub-devel@gnu.org; Wed, 07 Nov 2018 09:49:54 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id DFD9BB62C;
-	Wed,  7 Nov 2018 14:49:51 +0000 (UTC)
-Subject: Re: [PATCH v4 05/19] xen: add some dummy headers for PVH mode
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
-	hans@knorrie.org
-References: <20181102123738.16395-1-jgross@suse.com>
-	<20181102123738.16395-6-jgross@suse.com>
-	<20181107122115.GG4358@olila.i.net-space.pl>
-From: Juergen Gross <jgross@suse.com>
-Openpgp: preference=signencrypt
-Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
-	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
-Message-ID: <4fc4f85b-7bc0-b1a5-7ad4-eedebc835ea8@suse.com>
-Date: Wed, 7 Nov 2018 15:49:51 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.2.1
+	(envelope-from <leif.lindholm@linaro.org>) id 1gKQ4g-0002VG-2R
+	for grub-devel@gnu.org; Wed, 07 Nov 2018 10:48:58 -0500
+Received: from mail-wm1-x344.google.com ([2a00:1450:4864:20::344]:34459)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1gKQ4f-0002Tm-Cu
+	for grub-devel@gnu.org; Wed, 07 Nov 2018 10:48:57 -0500
+Received: by mail-wm1-x344.google.com with SMTP id f1-v6so11616660wmg.1
+	for <grub-devel@gnu.org>; Wed, 07 Nov 2018 07:48:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=EYS2MsfwEwSSb2tJ5zBSmz8TWwCCGsRFWUmxxHmP4sE=;
+	b=gGHFrA29qj5M309kfQauWy8aavKwrt1Ucp/TD5wVTf6QhDUOrxkHEHynzWc7sekmKq
+	USHw1lCftUqDGMvdyPOxnsb1jAE+Bk/Xu0kTVHHxN9agPbgDBriI0C/vET3qS6cTvZkI
+	npWH5EhMjq5dwfpjoaTEanmDNPy6/D+LuIkPw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=EYS2MsfwEwSSb2tJ5zBSmz8TWwCCGsRFWUmxxHmP4sE=;
+	b=jgVRiwAB1MaCnBsMAueyotuRRcAoI1NgBE7FPXSlI7n0oQyFW1stlykkszlWpGgUVS
+	Kjh04IbCADRyvCv0TxVnENaO9ZyxU57S13vnqc5MOXm38Kmc+8VSVu4ZxWA0nBuJsiI3
+	BEmVHi87pxas2ApxdUh3Yni1d0VOn66smtcmMnNmIuoSECthoMVh43bS+zViLZ1JD+42
+	0P11oAfmS3UMCbQbijRm5pKWATAt664T15GMjS5LdEmvmGh9w+RRUyDvwacQfP/CN5fo
+	wDvxuo5iDLTswTJtvZIpAHZSeG2A1kL6RIGOqpBIi2R+wkGw+UHfGx9gfpfnKpFm5XFY
+	PiAw==
+X-Gm-Message-State: AGRZ1gLxfTAd1QVXjAZgGGgUO4obR84FBAfaaCvOCfeqdZRrGO5aCIY+
+	xHSTzblSjbfZ66lAZ4MGEk3kEg==
+X-Google-Smtp-Source: AJdET5fy4esivdUz1a+59Id5174nTn+K5WoBUWlMzQnLY4cVYH0qJ654e5hHtsLxoOuXZ4zveDVnNQ==
+X-Received: by 2002:a1c:6555:: with SMTP id z82-v6mr665290wmb.66.1541605735883;
+	Wed, 07 Nov 2018 07:48:55 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	y195-v6sm1677191wme.22.2018.11.07.07.48.54
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Wed, 07 Nov 2018 07:48:54 -0800 (PST)
+Date: Wed, 7 Nov 2018 15:48:52 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Alexander Graf <agraf@suse.de>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
+	Paul Walmsley <paul.walmsley@sifive.com>,
+	David Abdurachmanov <david.abdurachmanov@gmail.com>,
+	atish.patra@wdc.com, schwab@suse.de, Michael Chang <mchang@suse.com>,
+	Alistair Francis <Alistair.Francis@wdc.com>,
+	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
+	"greentime @ andestech . com" <greentime@andestech.com>,
+	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
+	Bin Meng <bmeng.cn@gmail.com>
+Subject: Re: [PATCH 2/9] PE: Add RISC-V definitions
+Message-ID: <20181107154852.36fxn7pw5mur2k5i@bivouac.eciton.net>
+References: <20181106175837.9083-1-agraf@suse.de>
+	<20181106175837.9083-3-agraf@suse.de>
 MIME-Version: 1.0
-In-Reply-To: <20181107122115.GG4358@olila.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20181106175837.9083-3-agraf@suse.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::344
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -79,79 +78,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Nov 2018 14:50:01 -0000
+X-List-Received-Date: Wed, 07 Nov 2018 15:48:59 -0000
 
-On 07/11/2018 13:21, Daniel Kiper wrote:
-> On Fri, Nov 02, 2018 at 01:37:24PM +0100, Juergen Gross wrote:
->> With Xen PVH mode adding a new machine type the machine related headers
->> need to be present for the build to succeed. Most of the headers just
->> need to include the related common i386 headers. Add those to the tree.
->>
->> Signed-off-by: Juergen Gross <jgross@suse.com>
->> ---
->> V3: updated commit message (Daniel Kiper)
->>     xenpvh->xen_pvh (Daniel Kiper)
->> ---
->>  include/grub/i386/xen_pvh/boot.h    | 1 +
->>  include/grub/i386/xen_pvh/console.h | 1 +
->>  include/grub/i386/xen_pvh/int.h     | 1 +
->>  include/grub/i386/xen_pvh/memory.h  | 1 +
->>  include/grub/i386/xen_pvh/time.h    | 1 +
->>  5 files changed, 5 insertions(+)
->>  create mode 100644 include/grub/i386/xen_pvh/boot.h
->>  create mode 100644 include/grub/i386/xen_pvh/console.h
->>  create mode 100644 include/grub/i386/xen_pvh/int.h
->>  create mode 100644 include/grub/i386/xen_pvh/memory.h
->>  create mode 100644 include/grub/i386/xen_pvh/time.h
->>
->> diff --git a/include/grub/i386/xen_pvh/boot.h b/include/grub/i386/xen_pvh/boot.h
->> new file mode 100644
->> index 000000000..6cd23aa83
->> --- /dev/null
->> +++ b/include/grub/i386/xen_pvh/boot.h
->> @@ -0,0 +1 @@
->> +#include <grub/i386/pc/boot.h>
->> diff --git a/include/grub/i386/xen_pvh/console.h b/include/grub/i386/xen_pvh/console.h
->> new file mode 100644
->> index 000000000..305a46d8e
->> --- /dev/null
->> +++ b/include/grub/i386/xen_pvh/console.h
->> @@ -0,0 +1 @@
->> +#include <grub/i386/pc/console.h>
->> diff --git a/include/grub/i386/xen_pvh/int.h b/include/grub/i386/xen_pvh/int.h
->> new file mode 100644
->> index 000000000..0f1f9ee62
->> --- /dev/null
->> +++ b/include/grub/i386/xen_pvh/int.h
->> @@ -0,0 +1 @@
->> +#include <grub/i386/pc/int_types.h>
+On Tue, Nov 06, 2018 at 06:58:30PM +0100, Alexander Graf wrote:
+> The PE format defines magic numbers as well as relocation identifiers for
+> RISC-V. Add them to our include file, so we can make use of them.
 > 
-> I think that this begs for explanation in the commit message
-> why not grub/i386/pc/int.h.
+> Signed-off-by: Alexander Graf <agraf@suse.de>
 
-Okay.
+This patch matches my interpretation of
+https://docs.microsoft.com/en-gb/windows/desktop/Debug/pe-format
 
+Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
+
+> ---
+>  include/grub/efi/pe32.h | 5 +++++
+>  1 file changed, 5 insertions(+)
 > 
->> diff --git a/include/grub/i386/xen_pvh/memory.h b/include/grub/i386/xen_pvh/memory.h
->> new file mode 100644
->> index 000000000..8dd6f7c8c
->> --- /dev/null
->> +++ b/include/grub/i386/xen_pvh/memory.h
->> @@ -0,0 +1 @@
->> +#include <grub/i386/coreboot/memory.h>
+> diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
+> index 7d44732d2..d1359eb66 100644
+> --- a/include/grub/efi/pe32.h
+> +++ b/include/grub/efi/pe32.h
+> @@ -70,6 +70,8 @@ struct grub_pe32_coff_header
+>  #define GRUB_PE32_MACHINE_X86_64		0x8664
+>  #define GRUB_PE32_MACHINE_ARMTHUMB_MIXED	0x01c2
+>  #define GRUB_PE32_MACHINE_ARM64			0xAA64
+> +#define GRUB_PE32_MACHINE_RISCV32		0x5032
+> +#define GRUB_PE32_MACHINE_RISCV64		0x5064
+>  
+>  #define GRUB_PE32_RELOCS_STRIPPED		0x0001
+>  #define GRUB_PE32_EXECUTABLE_IMAGE		0x0002
+> @@ -281,9 +283,12 @@ struct grub_pe32_fixup_block
+>  #define GRUB_PE32_REL_BASED_HIGHADJ	4
+>  #define GRUB_PE32_REL_BASED_MIPS_JMPADDR 5
+>  #define GRUB_PE32_REL_BASED_ARM_MOV32A  5
+> +#define GRUB_PE32_REL_BASED_RISCV_HI20	5
+>  #define GRUB_PE32_REL_BASED_SECTION	6
+>  #define GRUB_PE32_REL_BASED_REL		7
+>  #define GRUB_PE32_REL_BASED_ARM_MOV32T  7
+> +#define GRUB_PE32_REL_BASED_RISCV_LOW12I 7
+> +#define GRUB_PE32_REL_BASED_RISCV_LOW12S 8
+>  #define GRUB_PE32_REL_BASED_IA64_IMM64	9
+>  #define GRUB_PE32_REL_BASED_DIR64	10
+>  #define GRUB_PE32_REL_BASED_HIGH3ADJ	11
+> -- 
+> 2.12.3
 > 
-> Hmmm... Why not include/grub/i386/pc/memory.h?
-
-The coreboot variant is containing the stubs grub_machine_mmap_register
-and grub_machine_mmap_unregister I need, with the pc variant I'd have to
-add those to xen-pvh code.
-
-Using the coreboot variant for that purpose seems to be common practice:
-include/grub/i386/qemu/memory.h
-include/grub/i386/ieee1275/memory.h
-include/grub/i386/multiboot/memory.h
-are doing exactly the same.
-
-
-Juergen
 
