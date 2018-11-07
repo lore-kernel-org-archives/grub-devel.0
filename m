@@ -1,72 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gKItm-0006ui-9W
-	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2018 03:09:14 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37171)
+	id 1gKLvC-0005hn-Hc
+	for mharc-grub-devel@gnu.org; Wed, 07 Nov 2018 06:22:54 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42376)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1gKItj-0006gi-6X
-	for grub-devel@gnu.org; Wed, 07 Nov 2018 03:09:12 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gKLv6-0004wj-Io
+	for grub-devel@gnu.org; Wed, 07 Nov 2018 06:22:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1gKIlY-0004Fm-Q6
-	for grub-devel@gnu.org; Wed, 07 Nov 2018 03:00:54 -0500
-Received: from mail-wm1-x342.google.com ([2a00:1450:4864:20::342]:39249)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1gKIlX-0003jm-Pu
-	for grub-devel@gnu.org; Wed, 07 Nov 2018 03:00:44 -0500
-Received: by mail-wm1-x342.google.com with SMTP id u13-v6so14828714wmc.4
-	for <grub-devel@gnu.org>; Wed, 07 Nov 2018 00:00:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=98NDrZ9vxC2ESGNXUe+UL/2tVJFy3gFhOJy3OXJe/hA=;
-	b=g7xBh3pOJlKFJywcfQg2av9td5oyKI0mSqyw3/UOsHc3BhJHn98ag2mo/zfxc7kLYd
-	BRogWwmsLpEVd9VxOlgX1mKpkXZBZJTH7jyqt92p59S+8ROfLKOhWzQM29eItIVCpv5Y
-	Wu3DV+O7q+DmkHwuJ9hzwsYz6CdyposTjoxCc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=98NDrZ9vxC2ESGNXUe+UL/2tVJFy3gFhOJy3OXJe/hA=;
-	b=WYc13IqpXopLDTP/gdf9UE3z0axk5KkzPvYWOeaIMmEw7Q6pfcKPqWHWkpV/i4kyQi
-	BYum6NVO4om/dlImzfJbU1vDKoLJTuULf/hg7Fg0pB0Z/eTlMc1zz9K8p104G1xYdik/
-	8ZPyDhGjE9blpv06oqdVEqaQSlwHXkAro9n0ApS+CjDLleIIieJVKR9xvf3b9HdwKbWf
-	hrMajN204CWfy4ZVtYdcCNeb+IqwLY4Gcj4o7EU3dwHbNmRqnJspEQe9MTFf75q3tykp
-	KOOicDerpTRqw5fmZXH9QaniVb8iB9WzazSXNTAKn6Bzu73Hse5ptd4wq49hzhAKFKPD
-	ngOA==
-X-Gm-Message-State: AGRZ1gIGXhg4cr1Xe/HHBIW+Zfk15gsUkJKf06Vuxi052ugGD1EAUv+d
-	nsTTKlq/6GSfslNSQU4tQJkyNQ==
-X-Google-Smtp-Source: AJdET5eSj/TMnUETuqTQjR+d1ejFMvtyUfOFKoYFOOLdYV+av2G0IWhj31KeO3ucvKqmb1yf74QljQ==
-X-Received: by 2002:a1c:c46:: with SMTP id 67-v6mr1011590wmm.6.1541577629843; 
-	Wed, 07 Nov 2018 00:00:29 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	e10-v6sm38063609wrp.56.2018.11.07.00.00.28
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Wed, 07 Nov 2018 00:00:29 -0800 (PST)
-Date: Wed, 7 Nov 2018 08:00:27 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Alexander Graf <agraf@suse.de>
-Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
-	Paul Walmsley <paul.walmsley@sifive.com>,
-	David Abdurachmanov <david.abdurachmanov@gmail.com>,
-	atish.patra@wdc.com, schwab@suse.de, Michael Chang <mchang@suse.com>,
-	Alistair Francis <Alistair.Francis@wdc.com>,
-	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
-	"greentime @ andestech . com" <greentime@andestech.com>,
-	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
-	Bin Meng <bmeng.cn@gmail.com>
-Subject: Re: [PATCH 1/9] efi: Rename armxx to arch
-Message-ID: <20181107080027.vgnhevsvpsm3v6je@bivouac.eciton.net>
-References: <20181106175837.9083-1-agraf@suse.de>
-	<20181106175837.9083-2-agraf@suse.de>
-MIME-Version: 1.0
+	(envelope-from <dkiper@net-space.pl>) id 1gKLjU-0000XE-Cu
+	for grub-devel@gnu.org; Wed, 07 Nov 2018 06:10:53 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:37192)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gKLjT-0000Vg-KW
+	for grub-devel@gnu.org; Wed, 07 Nov 2018 06:10:47 -0500
+Received: (from localhost user: 'dkiper' uid#4000 fake: STDIN
+	(dkiper@dibed.net-space.pl)) by router-fw-old.i.net-space.pl
+	id S1878863AbeKGLIF (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 7 Nov 2018 12:08:05 +0100
+Date: Wed, 7 Nov 2018 12:08:05 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Nick Terrell <terrelln@fb.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>, David Sterba <dsterba@suse.cz>,
+	Kernel Team <Kernel-team@fb.com>,
+	"linux-btrfs@vger.kernel.org" <linux-btrfs@vger.kernel.org>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Re: [PATCH v4 1/2] Import upstream zstd-1.3.6
+Message-ID: <20181107110805.GA20117@router-fw-old.i.net-space.pl>
+References: <20181031175617.230241-1-terrelln@fb.com>
+	<20181031175617.230241-2-terrelln@fb.com>
+	<20181106144832.GA9907@router-fw-old.i.net-space.pl>
+	<AE8FECE1-5414-41B9-882C-B8AE98BA2912@fb.com>
+Mime-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20181106175837.9083-2-agraf@suse.de>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::342
+In-Reply-To: <AE8FECE1-5414-41B9-882C-B8AE98BA2912@fb.com>
+User-Agent: Mutt/1.3.28i
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -78,146 +47,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Nov 2018 08:09:12 -0000
+X-List-Received-Date: Wed, 07 Nov 2018 11:22:53 -0000
 
-On Tue, Nov 06, 2018 at 06:58:29PM +0100, Alexander Graf wrote:
-> Some architectures want to boot Linux as plain UEFI binary. Today that
-> really only encompasses ARM and AArch64, but going forward more
-> architectures may adopt that model.
-> 
-> So rename our internal API accordingly.
-> 
-> Signed-off-by: Alexander Graf <agraf@suse.de>
+On Tue, Nov 06, 2018 at 07:43:04PM +0000, Nick Terrell wrote:
+> > On Nov 6, 2018, at 6:48 AM, Daniel Kiper <dkiper@net-space.pl> wrote:
+> > On Wed, Oct 31, 2018 at 10:56:16AM -0700, Nick Terrell wrote:
+> >> Import zstd-1.3.6 from upstream [1]. Only the files need for decompression
+> >> are imported. Additionally makes zstd a module by adding module.c which
+> >> contains the license, and updates Makefile.core.def.
+> >>
+> >> I used the latest zstd release, which includes patches [2] to build cleanly
+> >> in GRUB.
+> >>
+> >> Upstream zstd commit hash: 4fa456d7f12f8b27bd3b2f5dfd4f46898cb31c24
+> >> Upstream zstd commit name: Merge pull request #1354 from facebook/dev
+> >>
+> >> I've included the script used to import zstd-1.3.6 below.
+> >>
+> >> [1] https://github.com/facebook/zstd/releases/tag/v1.3.6
+> >> [2] https://github.com/facebook/zstd/pull/1344
+> >>
+> >> ```
+> >> #!/bin/sh -e
+> >>
+> >> curl -L -O https://github.com/facebook/zstd/releases/download/v1.3.6/zstd-1.3.6.tar.gz
+> >> curl -L -O https://github.com/facebook/zstd/releases/download/v1.3.6/zstd-1.3.6.tar.gz.sha256
+> >> sha256sum --check zstd-1.3.6.tar.gz.sha256
+> >> tar xzf zstd-1.3.6.tar.gz
+> >>
+> >> SRC_LIB="zstd-1.3.6/lib"
+> >> DST_LIB="grub-core/lib/zstd"
+> >> rm -rf $DST_LIB
+> >> mkdir -p $DST_LIB
+> >> cp $SRC_LIB/zstd.h $DST_LIB/
+> >> cp $SRC_LIB/common/*.[hc] $DST_LIB/
+> >> cp $SRC_LIB/decompress/*.[hc] $DST_LIB/
+> >> rm $DST_LIB/{pool.[hc],threading.[hc]}
+> >> rm -rf zstd-1.3.6*
+> >> echo SUCCESS!
+> >> ```
+> >>
+> >> Signed-off-by: Nick Terrell <terrelln@fb.com>
+> >
+> > I have a few concerns. First of all I can see that you include a lot of
+> > standard headers, e.g. stdlib.h, string.h, stddef.h, etc. Where do they
+> > come from? OS? If yes that is wrong. Additionally, I think that you
+> > should not use standard types, e.g. size_t, because this may not work if
+> > you cross compile. You have to use, e.g. grub_size_t. IMO the simplest
+> > solution would be definition and usage of relevant zstd_* types, e.g.
+> > zstd_size_t. Then e.g. zstd_size_t should be defined as grub_size_t.
+>
+> I'm getting the standard headers from grub-core/lib/posix_wrap. I need
+> to add stddef.h. I'd like to keep using standard types, which are typedefed
+> to the grub_ equivalent in posix_wrap/sys/types.h.
+>
+> I agree it would be nice if zstd put all of its dependencies into a configuration
+> file that we could replace. I'll look into adding this in a future version. However,
+> since we are using upstream zstd as-is right now, and posix_wrapper is already
+> present, I think that the benefit of using upstream as-is outweighs the cost of
+> using the posix_wrapper. Does that sound reasonable to you?
+>
+> To test that I'm using the right headers, I looked that the .Po files generated,
+> and saw that stddef.h was using the system, but the rest were using the
+> posix_wrapper. Is that the right approach? Is there something else I should
+> be testing?
 
-Certainly no objection to this.
-Only comment: if this is the way to go, perhaps linux.c should move to
-loader/efi/linux-generic.c or something?
+If you are able to assure me that you are not pulling OS stuff into
+GRUB2 binary then I am OK with that. However, I would like to see
+a few words about the issue in the commit message.
 
-Anyway - Acked-by: Leif Lindholm <leif.lindholm@linaro.org>
-
-> ---
->  grub-core/loader/arm64/linux.c    | 10 +++++-----
->  grub-core/loader/arm64/xen_boot.c |  6 +++---
->  include/grub/arm/linux.h          |  2 +-
->  include/grub/arm64/linux.h        |  2 +-
->  include/grub/efi/efi.h            |  4 ++--
->  5 files changed, 12 insertions(+), 12 deletions(-)
-> 
-> diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-> index 1f86229f8..bee9859aa 100644
-> --- a/grub-core/loader/arm64/linux.c
-> +++ b/grub-core/loader/arm64/linux.c
-> @@ -48,7 +48,7 @@ static grub_addr_t initrd_start;
->  static grub_addr_t initrd_end;
->  
->  grub_err_t
-> -grub_armxx_efi_linux_check_image (struct linux_armxx_kernel_header * lh)
-> +grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
->  {
->    if (lh->magic != GRUB_LINUX_ARMXX_MAGIC_SIGNATURE)
->      return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
-> @@ -109,7 +109,7 @@ failure:
->  }
->  
->  grub_err_t
-> -grub_armxx_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
-> +grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
->  {
->    grub_efi_memory_mapped_device_path_t *mempath;
->    grub_efi_handle_t image_handle;
-> @@ -172,7 +172,7 @@ grub_linux_boot (void)
->    if (finalize_params_linux () != GRUB_ERR_NONE)
->      return grub_errno;
->  
-> -  return (grub_armxx_efi_linux_boot_image((grub_addr_t)kernel_addr,
-> +  return (grub_arch_efi_linux_boot_image((grub_addr_t)kernel_addr,
->                                            kernel_size, linux_args));
->  }
->  
-> @@ -286,7 +286,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
->  		int argc, char *argv[])
->  {
->    grub_file_t file = 0;
-> -  struct linux_armxx_kernel_header lh;
-> +  struct linux_arch_kernel_header lh;
->  
->    grub_dl_ref (my_mod);
->  
-> @@ -305,7 +305,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
->    if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
->      return grub_errno;
->  
-> -  if (grub_armxx_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
-> +  if (grub_arch_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
->      goto fail;
->  
->    grub_loader_unset();
-> diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-> index 1003a0b99..fdf0a346a 100644
-> --- a/grub-core/loader/arm64/xen_boot.c
-> +++ b/grub-core/loader/arm64/xen_boot.c
-> @@ -265,7 +265,7 @@ xen_boot (void)
->    if (err)
->      return err;
->  
-> -  return grub_armxx_efi_linux_boot_image (xen_hypervisor->start,
-> +  return grub_arch_efi_linux_boot_image (xen_hypervisor->start,
->  					  xen_hypervisor->size,
->  					  xen_hypervisor->cmdline);
->  }
-> @@ -468,8 +468,8 @@ grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
->  
->    if (grub_file_read (file, &sh, sizeof (sh)) != (long) sizeof (sh))
->      goto fail;
-> -  if (grub_armxx_efi_linux_check_image
-> -      ((struct linux_armxx_kernel_header *) &sh) != GRUB_ERR_NONE)
-> +  if (grub_arch_efi_linux_check_image
-> +      ((struct linux_arch_kernel_header *) &sh) != GRUB_ERR_NONE)
->      goto fail;
->    grub_file_seek (file, 0);
->  
-> diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
-> index 712ba17b9..995800126 100644
-> --- a/include/grub/arm/linux.h
-> +++ b/include/grub/arm/linux.h
-> @@ -36,7 +36,7 @@ struct linux_arm_kernel_header {
->  
->  #if defined(__arm__)
->  # define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
-> -# define linux_armxx_kernel_header linux_arm_kernel_header
-> +# define linux_arch_kernel_header linux_arm_kernel_header
->  #endif
->  
->  #if defined GRUB_MACHINE_UBOOT
-> diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
-> index 8655067e0..4269adc6d 100644
-> --- a/include/grub/arm64/linux.h
-> +++ b/include/grub/arm64/linux.h
-> @@ -38,7 +38,7 @@ struct linux_arm64_kernel_header
->  
->  #if defined(__aarch64__)
->  # define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNATURE
-> -# define linux_armxx_kernel_header linux_arm64_kernel_header
-> +# define linux_arch_kernel_header linux_arm64_kernel_header
->  #endif
->  
->  #endif /* ! GRUB_ARM64_LINUX_HEADER */
-> diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-> index 2c6648d46..ec44aef7e 100644
-> --- a/include/grub/efi/efi.h
-> +++ b/include/grub/efi/efi.h
-> @@ -94,8 +94,8 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
->  void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
->  grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
->  #include <grub/cpu/linux.h>
-> -grub_err_t grub_armxx_efi_linux_check_image(struct linux_armxx_kernel_header *lh);
-> -grub_err_t grub_armxx_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-> +grub_err_t grub_arch_efi_linux_check_image(struct linux_arch_kernel_header *lh);
-> +grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
->                                             char *args);
->  #endif
->  
-> -- 
-> 2.12.3
-> 
+Daniel
 
