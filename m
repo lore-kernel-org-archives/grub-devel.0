@@ -1,74 +1,119 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gKpu7-0007mL-Pq
-	for mharc-grub-devel@gnu.org; Thu, 08 Nov 2018 14:23:47 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:45544)
+	id 1gKtVj-0002en-6J
+	for mharc-grub-devel@gnu.org; Thu, 08 Nov 2018 18:14:51 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:57128)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gKpu5-0007mF-SJ
-	for grub-devel@gnu.org; Thu, 08 Nov 2018 14:23:47 -0500
+	(envelope-from <prvs=8439eeaa9=Alistair.Francis@wdc.com>)
+	id 1gKt60-00065i-DI
+	for grub-devel@gnu.org; Thu, 08 Nov 2018 17:48:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gKpu1-0008CT-Fj
-	for grub-devel@gnu.org; Thu, 08 Nov 2018 14:23:45 -0500
-Received: from mx2.suse.de ([195.135.220.15]:51228 helo=mx1.suse.de)
+	(envelope-from <prvs=8439eeaa9=Alistair.Francis@wdc.com>)
+	id 1gKt5w-000329-NT
+	for grub-devel@gnu.org; Thu, 08 Nov 2018 17:48:16 -0500
+Received: from esa6.hgst.iphmx.com ([216.71.154.45]:9821)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gKpty-00081u-U7
-	for grub-devel@gnu.org; Thu, 08 Nov 2018 14:23:39 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 516ABAD56;
-	Thu,  8 Nov 2018 19:23:21 +0000 (UTC)
-Subject: Re: [Xen-devel] [PATCH v4 08/19] xen: add basic hooks for PVH in
-	current code
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: hans@knorrie.org, grub-devel@gnu.org, phcoder@gmail.com,
-	xen-devel@lists.xen.org
-References: <20181102123738.16395-1-jgross@suse.com>
-	<20181102123738.16395-9-jgross@suse.com>
-	<20181108154557.GH4487@olila.i.net-space.pl>
-From: Juergen Gross <jgross@suse.com>
-Openpgp: preference=signencrypt
-Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
-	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
-Message-ID: <5ce5c08b-2517-e209-5786-c255170c8b88@suse.com>
-Date: Thu, 8 Nov 2018 20:23:20 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.2.1
+	(Exim 4.71) (envelope-from <prvs=8439eeaa9=Alistair.Francis@wdc.com>)
+	id 1gKt5w-000308-DD
+	for grub-devel@gnu.org; Thu, 08 Nov 2018 17:48:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+	d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
+	t=1541717292; x=1573253292;
+	h=from:to:cc:subject:date:message-id:references:
+	in-reply-to:content-id:content-transfer-encoding: mime-version;
+	bh=hbqxk+fvglw71dlZxbr3D/V2EUCZZF3Yew+eZpNb5G0=;
+	b=mQOFw5haq24Qw3i3vceyrTa6lK8KVA0pP6NEguG4OSYv/j4IrYzCV3JM
+	OJhGdN7ZOQtSIZ+flFm7REA2wnPK2OlNQ/fm/DZbhoTHy2gSvWzGmRf0P
+	4Vz8YnQqfr+YqxW6wKy0JDpYkg/rn1cizjR1isUNrQPBDrpIyRoRKQpjV
+	MMhPBu91quh3qj8Z2pjz6jmPx6Erv0AbF2RB3phIbw2Qf/N5yy9ZjzqrV
+	GfNgzOKR3qzc/a2u4THBEZicrpH75xsYToFCoqyFs20Ei4DIxNjtrpj7Q
+	R5zWo22+D9vv1WpvA67EG6nh62+s6HbqaXLzU5IKQYQh7oK6JsA60tUsy g==;
+X-IronPort-AV: E=Sophos;i="5.54,481,1534780800"; d="scan'208";a="95546158"
+Received: from mail-by2nam01lp0184.outbound.protection.outlook.com (HELO
+	NAM01-BY2-obe.outbound.protection.outlook.com) ([216.32.181.184])
+	by ob1.hgst.iphmx.com with ESMTP; 09 Nov 2018 06:48:10 +0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=sharedspace.onmicrosoft.com; s=selector1-wdc-com;
+	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+	bh=hbqxk+fvglw71dlZxbr3D/V2EUCZZF3Yew+eZpNb5G0=;
+	b=hTuZF/vykFTDySWsBdLNnvEbgjTL03bNESkEnTAodsO4sp1oboUxMRxM7QDssAZ7EOy5Ny1Ep56Rh6QYsqMVFpWLoiGAl3b02ZT1mGm5up1aeX9lPKvtaEMpBydK6/KcapbzcyzAX5it67A9qwur5v3xUzmA8jnjQutTuTPsLXg=
+Received: from MWHPR04MB0401.namprd04.prod.outlook.com (10.173.48.18) by
+	MWHPR04MB0736.namprd04.prod.outlook.com (10.172.167.149) with Microsoft
+	SMTP
+	Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+	15.20.1294.28; Thu, 8 Nov 2018 22:48:08 +0000
+Received: from MWHPR04MB0401.namprd04.prod.outlook.com
+	([fe80::4853:2cc0:27bc:a62e]) by
+	MWHPR04MB0401.namprd04.prod.outlook.com
+	([fe80::4853:2cc0:27bc:a62e%12]) with mapi id 15.20.1294.034;
+	Thu, 8 Nov 2018 22:48:08 +0000
+From: Alistair Francis <Alistair.Francis@wdc.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>, "agraf@suse.de" <agraf@suse.de>
+CC: "pjones@redhat.com" <pjones@redhat.com>, "paul.walmsley@sifive.com"
+	<paul.walmsley@sifive.com>, "bmeng.cn@gmail.com" <bmeng.cn@gmail.com>, 
+	"greentime@andestech.com" <greentime@andestech.com>, "schwab@suse.de"
+	<schwab@suse.de>, "mchang@suse.com" <mchang@suse.com>,
+	"leif.lindholm@linaro.org" <leif.lindholm@linaro.org>,
+	"lukas.auer@aisec.fraunhofer.de" <lukas.auer@aisec.fraunhofer.de>,
+	"david.abdurachmanov@gmail.com" <david.abdurachmanov@gmail.com>,
+	Atish Patra
+	<Atish.Patra@wdc.com>, "rickchen36@gmail.com" <rickchen36@gmail.com>
+Subject: Re: [PATCH 2/9] PE: Add RISC-V definitions
+Thread-Topic: [PATCH 2/9] PE: Add RISC-V definitions
+Thread-Index: AQHUdfpedTmv0FJTX0q5FLbcZRoHwaVGfkaA
+Date: Thu, 8 Nov 2018 22:48:08 +0000
+Message-ID: <6fc083028821a5aed31bd669f90b64846333be7b.camel@wdc.com>
+References: <20181106175837.9083-1-agraf@suse.de>
+	<20181106175837.9083-3-agraf@suse.de>
+In-Reply-To: <20181106175837.9083-3-agraf@suse.de>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: spf=none (sender IP is )
+	smtp.mailfrom=Alistair.Francis@wdc.com; 
+x-originating-ip: [199.255.44.250]
+x-ms-publictraffictype: Email
+x-microsoft-exchange-diagnostics: 1; MWHPR04MB0736;
+	6:MHd2ErC4b0pq7SJTumdZObiaGSsTpy+/Sz9kWufZ/wDvhhaP/s+ftn6oTeZr6+o/NdIO5akSRG72e6dinTfft8iXZ9BHJDpxCMNoMhZephTVjdxgH7nDmagFUkkNrVc5BI0rHuQWSYwmH0HOzFfSnxmCn/SqegYbyoD6eYMdF+ZX/HF/Pc5W/L7LvF+RGYVjwPnLuX6uqQQkyQhuWTdEPHTPk8EDZyVeTR7sme6oJoKzG/bOrB6srlcPftBboh/ZPV2o6e0Q/B6fRWCUYlPzvCPljlj9YzeYwLumh/FVhS1IsVGz1OqEqozm4+DYnolMvLDWE/M2OBt3BzWgsl2OP/SEBwHbdyaUUfNMWplxVLZkz2cirGEz/MqGN0F57batYmswQ4Zi4/WUGEpOxU3c2LdgKIhGgy0Vb1vU2eDWyjJnr1lyY3HVL8GGUA6m9ZZtwQSIsCnHBIqZ4AbXW/qK1A==;
+	5:ZS1Zj6WAiQFQO6O+wFw27GvLic9Ntjy6QSKDRhJtmY2Wap/lg5TLCSNpuMwCsgjilHnfErrZYYVJh34/DCWrKYq6F2PsmALdGw7xQgpgE/43MFtlRm7i3D0FIJtRnJzz4T6IO+W16YTXcIXUbQE7OR3cJs0K/Q8s3mKt6jRsMWE=;
+	7:RjNZGox4KpruCBmCP0uwC6mDpkjDc2ajfQWux6SZRhGimsuf/M68V+eC4RrAQkNDeJocCLxfvQa1+sEWBFp7sft5P6ouKGO4Us8rTfmIZeDFZC4+rYi2jrY2xWwYxWWPrM/COEwr36rY/jI+PHhSIA==
+x-ms-exchange-antispam-srfa-diagnostics: SOS;SOR;
+x-ms-office365-filtering-correlation-id: b091ea34-8039-4bf6-4d01-08d645cc412d
+x-ms-office365-filtering-ht: Tenant
+x-microsoft-antispam: BCL:0; PCL:0;
+	RULEID:(7020095)(4652040)(8989299)(5600074)(711020)(4618075)(4534185)(4627221)(201703031133081)(201702281549075)(8990200)(2017052603328)(7153060)(7193020);
+	SRVR:MWHPR04MB0736; 
+x-ms-traffictypediagnostic: MWHPR04MB0736:
+wdcipoutbound: EOP-TRUE
+x-microsoft-antispam-prvs: <MWHPR04MB07367EC9DB6C8A253F1F264E90C50@MWHPR04MB0736.namprd04.prod.outlook.com>
+x-exchange-antispam-report-test: UriScan:;
+x-ms-exchange-senderadcheck: 1
+x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
+	RULEID:(8211001083)(6040522)(2401047)(8121501046)(5005006)(3002001)(10201501046)(3231382)(944501410)(52105095)(93006095)(93001095)(6055026)(148016)(149066)(150057)(6041310)(201703131423095)(201702281528075)(20161123555045)(201703061421075)(201703061406153)(20161123562045)(20161123560045)(20161123558120)(20161123564045)(201708071742011)(7699051)(76991095);
+	SRVR:MWHPR04MB0736; BCL:0; PCL:0; RULEID:; SRVR:MWHPR04MB0736; 
+x-forefront-prvs: 0850800A29
+x-forefront-antispam-report: SFV:NSPM;
+	SFS:(10019020)(346002)(136003)(376002)(366004)(39860400002)(396003)(199004)(189003)(6486002)(575784001)(6116002)(229853002)(99286004)(6246003)(105586002)(72206003)(6506007)(76176011)(81156014)(476003)(97736004)(8936002)(39060400002)(81166006)(66066001)(8676002)(6512007)(25786009)(6436002)(106356001)(3846002)(316002)(86362001)(4326008)(478600001)(53936002)(71190400001)(54906003)(14454004)(2906002)(110136005)(71200400001)(305945005)(256004)(118296001)(7736002)(5660300001)(102836004)(7416002)(11346002)(36756003)(2616005)(486006)(26005)(446003)(186003)(2900100001)(68736007)(2501003);
+	DIR:OUT; SFP:1102; SCL:1; SRVR:MWHPR04MB0736;
+	H:MWHPR04MB0401.namprd04.prod.outlook.com; FPR:; SPF:None;
+	LANG:en; PTR:InfoNoRecords; A:1; MX:1; 
+x-microsoft-antispam-message-info: X2frISR1+JSW3EITzBnkqRTb6AMGaa5+1T7C18suLTx0Y5HmBvwqEGo8QS1XCMLi0OnOCoTBlCBj2+ZWY23+UHtK1116B6JxU0I2giApzPJPOlrLnExK39Rm1kiNstEAQtU0WqjcNEDo6fZoMOCiYt3uvzhzFjYF3YLL08f6wofhdms+uTD1tEKPwkbDvWLdp9k7rx92XO80Af6HeSTF0jFb8KA3Ag/fQQSMHQIwQbU7JLdM/SbXxFsssiniR4rFrXVrctufP4yNJpTlA+ruGJcW5/jCP9aMd9vVCTuUiVols6Nzkx2jOz14Uw7GWyRttW7nwSg588IgYt5nvyjfPGqx2e8oHOAzLxR9raWZsiI=
+spamdiagnosticoutput: 1:99
+spamdiagnosticmetadata: NSPM
+Content-Type: text/plain; charset="utf-8"
+Content-ID: <3A3D9A78615895418E22C2099D2B5366@namprd04.prod.outlook.com>
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-In-Reply-To: <20181108154557.GH4487@olila.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: de-DE
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+X-OriginatorOrg: wdc.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b091ea34-8039-4bf6-4d01-08d645cc412d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 08 Nov 2018 22:48:08.6645 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: b61c8803-16f3-4c35-9b17-6f65f441df86
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MWHPR04MB0736
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 216.71.154.45
+X-Mailman-Approved-At: Thu, 08 Nov 2018 18:14:50 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -80,220 +125,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 08 Nov 2018 19:23:47 -0000
+X-List-Received-Date: Thu, 08 Nov 2018 22:48:17 -0000
 
-On 08/11/2018 16:45, Daniel Kiper wrote:
-> On Fri, Nov 02, 2018 at 01:37:27PM +0100, Juergen Gross wrote:
->> Add the hooks to current code needed for Xen PVH. They will be filled
->> with code later when the related functionality is being added.
->>
->> Signed-off-by: Juergen Gross <jgross@suse.com>
->> ---
->> V3: xenpvh->xen_pvh (Daniel Kiper)
->>     adjust copyright date (Roger Pau Monn=C3=A9)
->> ---
->>  grub-core/kern/i386/xen/pvh.c         | 36 ++++++++++++++++++++++++++=
-+++++++++
->>  grub-core/kern/i386/xen/startup_pvh.S | 29 ++++++++++++++++++++++++++=
-++
->>  grub-core/kern/xen/init.c             |  6 ++++++
->>  grub-core/loader/i386/linux.c         |  1 +
->>  include/grub/i386/xen_pvh/kernel.h    | 30 ++++++++++++++++++++++++++=
-+++
->>  include/grub/xen.h                    |  6 ++++++
->>  6 files changed, 108 insertions(+)
->>  create mode 100644 grub-core/kern/i386/xen/pvh.c
->>  create mode 100644 grub-core/kern/i386/xen/startup_pvh.S
->>  create mode 100644 include/grub/i386/xen_pvh/kernel.h
->>
->> diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/p=
-vh.c
->> new file mode 100644
->> index 000000000..ac6181f4e
->> --- /dev/null
->> +++ b/grub-core/kern/i386/xen/pvh.c
->> @@ -0,0 +1,36 @@
->> +/*
->> + *  GRUB  --  GRand Unified Bootloader
->> + *  Copyright (C) 2018  Free Software Foundation, Inc.
->> + *
->> + *  GRUB is free software: you can redistribute it and/or modify
->> + *  it under the terms of the GNU General Public License as published=
- by
->> + *  the Free Software Foundation, either version 3 of the License, or
->> + *  (at your option) any later version.
->> + *
->> + *  GRUB is distributed in the hope that it will be useful,
->> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
->> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->> + *  GNU General Public License for more details.
->> + *
->> + *  You should have received a copy of the GNU General Public License
->> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
->> + */
->> +
->> +#include <grub/kernel.h>
->> +#include <grub/misc.h>
->> +#include <grub/memory.h>
->> +#include <grub/mm.h>
->> +#include <grub/xen.h>
->> +#include <grub/machine/kernel.h>
->> +
->> +grub_uint64_t grub_rsdp_addr;
->> +
->> +void
->> +grub_xen_setup_pvh (void)
->> +{
->> +}
->> +
->> +grub_err_t
->> +grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
->> +{
->> +}
->> diff --git a/grub-core/kern/i386/xen/startup_pvh.S b/grub-core/kern/i3=
-86/xen/startup_pvh.S
->> new file mode 100644
->> index 000000000..69b8fdcca
->> --- /dev/null
->> +++ b/grub-core/kern/i386/xen/startup_pvh.S
->> @@ -0,0 +1,29 @@
->> +/* startup.S - bootstrap GRUB itself */
->> +/*
->> + *  GRUB  --  GRand Unified Bootloader
->> + *  Copyright (C) 2018  Free Software Foundation, Inc.
->> + *
->> + *  GRUB is free software: you can redistribute it and/or modify
->> + *  it under the terms of the GNU General Public License as published=
- by
->> + *  the Free Software Foundation, either version 3 of the License, or
->> + *  (at your option) any later version.
->> + *
->> + *  GRUB is distributed in the hope that it will be useful,
->> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
->> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->> + *  GNU General Public License for more details.
->> + *
->> + *  You should have received a copy of the GNU General Public License
->> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
->> + */
->> +
->> +#include <config.h>
->> +#include <grub/symbol.h>
->> +
->> +	.file	"startup_pvh.S"
->> +	.text
->> +
->> +/* Saved pointer to start info structure. */
->> +	.globl	pvh_start_info
->> +pvh_start_info:
->> +	.long	0
->> diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
->> index 10007b411..782ca7295 100644
->> --- a/grub-core/kern/xen/init.c
->> +++ b/grub-core/kern/xen/init.c
->> @@ -45,6 +45,8 @@ grub_xen_ptr2mfn (void *ptr)
->>    grub_xen_mfn_t *mfn_list =3D
->>      (grub_xen_mfn_t *) grub_xen_start_page_addr->mfn_list;
->>    return mfn_list[(grub_addr_t) ptr >> GRUB_XEN_LOG_PAGE_SIZE];
->> +#else
->> +  return (grub_addr_t) ptr >> GRUB_XEN_LOG_PAGE_SIZE;
->=20
-> It seems to me that this change does not belong to this patch.
-
-Hmm, in which patch would you put it?
-
-I wanted to have all modifications to current grub-core code in place
-after this patch. This includes all needed #ifdefs.
-
->=20
->>  #endif
->>  }
->>
->> @@ -562,6 +564,10 @@ grub_machine_init (void)
->>  			   + GRUB_KERNEL_MACHINE_MOD_GAP,
->>  			   GRUB_KERNEL_MACHINE_MOD_ALIGN);
->>
->> +#ifdef GRUB_MACHINE_XEN_PVH
->> +  grub_xen_setup_pvh ();
->> +#endif
->> +
->>    grub_xen_setup_gnttab ();
->>
->>  #ifdef GRUB_MACHINE_XEN
->> diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/lin=
-ux.c
->> index 51920896e..f96309476 100644
->> --- a/grub-core/loader/i386/linux.c
->> +++ b/grub-core/loader/i386/linux.c
->> @@ -35,6 +35,7 @@
->>  #include <grub/i18n.h>
->>  #include <grub/lib/cmdline.h>
->>  #include <grub/linux.h>
->> +#include <grub/machine/kernel.h>
->=20
-> Please say in the commit message why you include grub/machine/kernel.h =
-here.
-
-Okay.
-
->=20
->>  GRUB_MOD_LICENSE ("GPLv3+");
->>
->> diff --git a/include/grub/i386/xen_pvh/kernel.h b/include/grub/i386/xe=
-n_pvh/kernel.h
->> new file mode 100644
->> index 000000000..2b7b8a129
->> --- /dev/null
->> +++ b/include/grub/i386/xen_pvh/kernel.h
->> @@ -0,0 +1,30 @@
->> +/*
->> + *  GRUB  --  GRand Unified Bootloader
->> + *  Copyright (C) 2018  Free Software Foundation, Inc.
->> + *
->> + *  GRUB is free software: you can redistribute it and/or modify
->> + *  it under the terms of the GNU General Public License as published=
- by
->> + *  the Free Software Foundation, either version 3 of the License, or
->> + *  (at your option) any later version.
->> + *
->> + *  GRUB is distributed in the hope that it will be useful,
->> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
->> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->> + *  GNU General Public License for more details.
->> + *
->> + *  You should have received a copy of the GNU General Public License
->> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
->> + */
->> +
->> +#ifndef GRUB_KERNEL_MACHINE_HEADER
->> +#define GRUB_KERNEL_MACHINE_HEADER	1
->> +
->> +#ifndef ASM_FILE
->> +
->> +#define GRUB_KERNEL_USE_RSDP_ADDR	1
->> +
->> +extern grub_uint64_t EXPORT_VAR(grub_rsdp_addr);
->> +
->> +#endif /* ! ASM_FILE */
->> +
->> +#endif /* GRUB_KERNEL_MACHINE_HEADER */
->> diff --git a/include/grub/xen.h b/include/grub/xen.h
->> index c31cc10c7..4cb2c8f43 100644
->> --- a/include/grub/xen.h
->> +++ b/include/grub/xen.h
->> @@ -43,6 +43,7 @@ typedef grub_uint64_t uint64_t;
->>
->>  #include <xen/sched.h>
->>  #include <xen/grant_table.h>
->> +#include <xen/hvm/start_info.h>
->=20
-> Hmmm... Why?
-
-This header contains all #includes of xen interface headers.
-
-I can omit this one and add it to the source files where it is needed
-if you like that better.
-
-
-Juergen
+T24gVHVlLCAyMDE4LTExLTA2IGF0IDE4OjU4ICswMTAwLCBBbGV4YW5kZXIgR3JhZiB3cm90ZToN
+Cj4gVGhlIFBFIGZvcm1hdCBkZWZpbmVzIG1hZ2ljIG51bWJlcnMgYXMgd2VsbCBhcyByZWxvY2F0
+aW9uIGlkZW50aWZpZXJzDQo+IGZvcg0KPiBSSVNDLVYuIEFkZCB0aGVtIHRvIG91ciBpbmNsdWRl
+IGZpbGUsIHNvIHdlIGNhbiBtYWtlIHVzZSBvZiB0aGVtLg0KPiANCj4gU2lnbmVkLW9mZi1ieTog
+QWxleGFuZGVyIEdyYWYgPGFncmFmQHN1c2UuZGU+DQoNClJldmlld2VkLWJ5OiBBbGlzdGFpciBG
+cmFuY2lzIDxhbGlzdGFpci5mcmFuY2lzQHdkYy5jb20+DQoNCkFsaXN0YWlyDQoNCj4gLS0tDQo+
+ICBpbmNsdWRlL2dydWIvZWZpL3BlMzIuaCB8IDUgKysrKysNCj4gIDEgZmlsZSBjaGFuZ2VkLCA1
+IGluc2VydGlvbnMoKykNCj4gDQo+IGRpZmYgLS1naXQgYS9pbmNsdWRlL2dydWIvZWZpL3BlMzIu
+aCBiL2luY2x1ZGUvZ3J1Yi9lZmkvcGUzMi5oDQo+IGluZGV4IDdkNDQ3MzJkMi4uZDEzNTllYjY2
+IDEwMDY0NA0KPiAtLS0gYS9pbmNsdWRlL2dydWIvZWZpL3BlMzIuaA0KPiArKysgYi9pbmNsdWRl
+L2dydWIvZWZpL3BlMzIuaA0KPiBAQCAtNzAsNiArNzAsOCBAQCBzdHJ1Y3QgZ3J1Yl9wZTMyX2Nv
+ZmZfaGVhZGVyDQo+ICAjZGVmaW5lIEdSVUJfUEUzMl9NQUNISU5FX1g4Nl82NAkJMHg4NjY0DQo+
+ICAjZGVmaW5lIEdSVUJfUEUzMl9NQUNISU5FX0FSTVRIVU1CX01JWEVECTB4MDFjMg0KPiAgI2Rl
+ZmluZSBHUlVCX1BFMzJfTUFDSElORV9BUk02NAkJCTB4QUE2NA0KPiArI2RlZmluZSBHUlVCX1BF
+MzJfTUFDSElORV9SSVNDVjMyCQkweDUwMzINCj4gKyNkZWZpbmUgR1JVQl9QRTMyX01BQ0hJTkVf
+UklTQ1Y2NAkJMHg1MDY0DQo+ICANCj4gICNkZWZpbmUgR1JVQl9QRTMyX1JFTE9DU19TVFJJUFBF
+RAkJMHgwMDAxDQo+ICAjZGVmaW5lIEdSVUJfUEUzMl9FWEVDVVRBQkxFX0lNQUdFCQkweDAwMDIN
+Cj4gQEAgLTI4MSw5ICsyODMsMTIgQEAgc3RydWN0IGdydWJfcGUzMl9maXh1cF9ibG9jaw0KPiAg
+I2RlZmluZSBHUlVCX1BFMzJfUkVMX0JBU0VEX0hJR0hBREoJNA0KPiAgI2RlZmluZSBHUlVCX1BF
+MzJfUkVMX0JBU0VEX01JUFNfSk1QQUREUiA1DQo+ICAjZGVmaW5lIEdSVUJfUEUzMl9SRUxfQkFT
+RURfQVJNX01PVjMyQSAgNQ0KPiArI2RlZmluZSBHUlVCX1BFMzJfUkVMX0JBU0VEX1JJU0NWX0hJ
+MjAJNQ0KPiAgI2RlZmluZSBHUlVCX1BFMzJfUkVMX0JBU0VEX1NFQ1RJT04JNg0KPiAgI2RlZmlu
+ZSBHUlVCX1BFMzJfUkVMX0JBU0VEX1JFTAkJNw0KPiAgI2RlZmluZSBHUlVCX1BFMzJfUkVMX0JB
+U0VEX0FSTV9NT1YzMlQgIDcNCj4gKyNkZWZpbmUgR1JVQl9QRTMyX1JFTF9CQVNFRF9SSVNDVl9M
+T1cxMkkgNw0KPiArI2RlZmluZSBHUlVCX1BFMzJfUkVMX0JBU0VEX1JJU0NWX0xPVzEyUyA4DQo+
+ICAjZGVmaW5lIEdSVUJfUEUzMl9SRUxfQkFTRURfSUE2NF9JTU02NAk5DQo+ICAjZGVmaW5lIEdS
+VUJfUEUzMl9SRUxfQkFTRURfRElSNjQJMTANCj4gICNkZWZpbmUgR1JVQl9QRTMyX1JFTF9CQVNF
+RF9ISUdIM0FESgkxMQ0K
 
