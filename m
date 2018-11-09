@@ -1,62 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gLGY7-0002lE-35
-	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:51 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41058)
+	id 1gLGYC-0002oJ-7P
+	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:56 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41092)
 	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from
-	<3Vx3mWw4KChA2q99xuCwq77u99w44w1u.s42w7Ar-tuBu1w3A.47w@flex--matthewgarrett.bounces.google.com>)
-	id 1gLGY5-0002kX-Dx
-	for grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:50 -0500
+	<3Wx3mWw4KChQ6uDD1yG0uBByDD08805y.w860BEv-xyFy507E.8B0@flex--matthewgarrett.bounces.google.com>)
+	id 1gLGYA-0002nJ-KK
+	for grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
 	(envelope-from
-	<3Vx3mWw4KChA2q99xuCwq77u99w44w1u.s42w7Ar-tuBu1w3A.47w@flex--matthewgarrett.bounces.google.com>)
-	id 1gLGY4-0003La-DK
-	for grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:49 -0500
-Received: from mail-ua1-x949.google.com ([2607:f8b0:4864:20::949]:39249)
+	<3Wx3mWw4KChQ6uDD1yG0uBByDD08805y.w860BEv-xyFy507E.8B0@flex--matthewgarrett.bounces.google.com>)
+	id 1gLGY9-0003Ra-27
+	for grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:54 -0500
+Received: from mail-qk1-x74a.google.com ([2607:f8b0:4864:20::74a]:39018)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from
-	<3Vx3mWw4KChA2q99xuCwq77u99w44w1u.s42w7Ar-tuBu1w3A.47w@flex--matthewgarrett.bounces.google.com>)
-	id 1gLGY4-0003II-7X
-	for grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:48 -0500
-Received: by mail-ua1-x949.google.com with SMTP id z15so1151104uap.6
-	for <grub-devel@gnu.org>; Fri, 09 Nov 2018 15:50:47 -0800 (PST)
+	<3Wx3mWw4KChQ6uDD1yG0uBByDD08805y.w860BEv-xyFy507E.8B0@flex--matthewgarrett.bounces.google.com>)
+	id 1gLGY8-0003Pg-TT
+	for grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:52 -0500
+Received: by mail-qk1-x74a.google.com with SMTP id d196so6998406qkb.6
+	for <grub-devel@gnu.org>; Fri, 09 Nov 2018 15:50:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
-	h=date:message-id:mime-version:subject:from:to:cc;
-	bh=cmQ9eCGmWjiuQe11ZTfrnRZqaZZp9cXPvKQauOx4pPQ=;
-	b=FmOhJjkD9C41tQYcgEx08eIHmMS6VCwYyvB7VSAHYzk8kWv1wXP094R+Rncu8H/xzw
-	RQR4LXwUq9FWKIB2hZVLmS1eFE1A3B5mVWffByl/9gT9ZtGkIJzhOua2sz1DKAX8yDdM
-	Tw3RbPOKbqk47AtSod9HAbkas14dlo8BWdS5idB3POWmdd3OQaEuFb9xOWYhTqH4T8rf
-	SCV2mGzWVojAFZ7rhfID96ulEZYDeb03bmaMP/agC/VhVqxtpQOKjPq1OEoVJOlyl06Z
-	vRDel7xBhjYtfADVX1gMM/6nlxYHb2DD6vIVOn0uNH4rLiuy2FYt9oVql8Fm0UANGXCP
-	EEtQ==
+	h=date:in-reply-to:message-id:mime-version:references:subject:from:to
+	:cc; bh=8Buh2DRXMB7Z7ISdW7rw6u+dTAa8NJWZv2/feM8ANzc=;
+	b=Fug1UrYk7Y9urbQusNZ2Z9Yzs78HCR5U0TrijakxcECgPMyw71+BydtmRP2Bp68JOH
+	Z6CtqqMIKrslTK5qyE1DRw/3gngjUaffhXQ7nJIScVTXlJU6cv5ayc7MX+eNyn0sH1vn
+	Upv0ZrdTM3x1+aZE4BB+Ec3oLpN6ShG4K5mgTWf4bxZOT7h9sCq8bYcNFZsxFPihgVS6
+	Cu1lRYRAPiMfLw/pehUzpB6JUWOIv0dA6ikS43vL47NSa4UPgM0euUbrk75VBrqWDnLs
+	Xq0w8HUpty4bx9i1G8jMK68eA5mAm9g4dMzX3IrvZnM7XnFa/NwZIC1Dqfo8xpHRk6On
+	b7EQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:message-id:mime-version:subject:from:to:cc;
-	bh=cmQ9eCGmWjiuQe11ZTfrnRZqaZZp9cXPvKQauOx4pPQ=;
-	b=hoPqZw3ueto+eEC15MlYyZkEh20tS54PpTUTheu5qdlPKtEZEDJvl7CfXIAxM9c7LW
-	bzzbGpz3RDQIEgBs0UlRxocgdz4spvr8P56x7jM9Pbh3i/ijaGc3OWYACQBrJGMb0SAP
-	6rcxCpZ15DTOE/DgyYbyex6/TEw0H5bx/wpuSsjo0cFEFXcbivNfEb9BNDZ4/k+VUD6m
-	JpQlhbWSk/Xc7g7Z9LhEr+QD5XtcnVSa140W1+h6ykvMDZU1Agkfyrktec7saacnOGlI
-	1zqS04xaVijEqCAiL//5/tSHXyonuKGqBB55oluuo9nOEZMUYiEEVCg64XDTYasCI0zN
-	btIA==
-X-Gm-Message-State: AGRZ1gIzSZOoG1+KLC1E3JteQbROyrdDjdxsXxfUfFf1TbFU1YbNnHrR
-	sBiNa+dNKxzm6s2MgcG6JhWtQFZBSH66cUMufmP7V802/TxoypvKCepurA7lXi3iaTbhNJHwfjG
-	CrynCW6JbdLUac3iQN1UVYrhutae4+PwRYi25DwHXFvqJ1JJbSYPJZv4MB1tvf5HQtJjVI3lkEu
-	d5Ug==
-X-Google-Smtp-Source: AJdET5fWKBSs54GZa3ds3CXw7VxfiLsduZI+9m5HScn3/54SCq1u96T+76mdXcgw0g5cx/OlYiCkZXDSg3lcDuL+XEaX+Q==
-X-Received: by 2002:a67:7f89:: with SMTP id a131mr9167505vsd.1.1541807447053; 
-	Fri, 09 Nov 2018 15:50:47 -0800 (PST)
-Date: Fri,  9 Nov 2018 15:50:41 -0800
-Message-Id: <20181109235043.212182-1-matthewgarrett@google.com>
+	h=x-gm-message-state:date:in-reply-to:message-id:mime-version
+	:references:subject:from:to:cc;
+	bh=8Buh2DRXMB7Z7ISdW7rw6u+dTAa8NJWZv2/feM8ANzc=;
+	b=Pg3wb8CKD26hyqHL8ZxPafEGhY59Sl9Ons1sguaHT6ZarWm9qzPzjj6JwV5yJ7/xtv
+	0dM49VXDF56kOQ1hesrFFVhY+oqHrmZJHIDGKQMWf2UCrLzRS5Rr2IYRno5Hxa/CNCCg
+	Oi98uwjGWRDZrcR+dRzS7XdwIPZ9BeKejmyPk+YS8u4mXZvWDem/Ev0MELAvI3FEj6fo
+	Gpcp7+fLQW3Nu13KQLg+yldOnz/n7fNVT+MFXwgOjpMd0BVMT4eFPPgchdNd9tQqY8vs
+	RpMf+h99pMgDfaevh5TD8i1F2l7wAtnDEN4OyO9uc5qoIz43cqsof0OfmszbpgBIwhxk
+	WYZQ==
+X-Gm-Message-State: AGRZ1gKQo0g3MvHEkrYhzzyE7yjddm+yNv2cpWG5L2wqQb/1NWzrsDjt
+	785X363QuZSZrFj8eRcnwNpg0H4yZ8CO0RmGQBt9g5Mul59MqnuCl6i2zuBWYgPXlY6e9T0HQKK
+	a8xYzOC5rHgrB8TCEOjo+baK0kQr7MV6qSgIBvWw2bziJoMBg3PxaZ0cMy30HZNe2lYljeuRKQY
+	7RVA==
+X-Google-Smtp-Source: AJdET5dotm9yfts5Ndnw04mabd5hZOATYrfbn3H2rXbU9IuIMt/I9gITosSCzB3ws35Z8v8XpDzHC8Ch1VnXx8iEBi4L/g==
+X-Received: by 2002:a0c:c701:: with SMTP id w1mr7128180qvi.46.1541807451890;
+	Fri, 09 Nov 2018 15:50:51 -0800 (PST)
+Date: Fri,  9 Nov 2018 15:50:43 -0800
+In-Reply-To: <20181109235043.212182-1-matthewgarrett@google.com>
+Message-Id: <20181109235043.212182-3-matthewgarrett@google.com>
 Mime-Version: 1.0
+References: <20181109235043.212182-1-matthewgarrett@google.com>
 X-Mailer: git-send-email 2.19.1.930.g4563a0d9d0-goog
-Subject: [PATCH 1/3] verifiers: Verify commands executed by grub
+Subject: [PATCH 3/3] verifiers: Add TPM documentation
 From: Matthew Garrett <matthewgarrett@google.com>
 To: grub-devel@gnu.org
-Cc: Matthew Garrett <mjg59@google.com>
+Cc: Matthew Garrett <matthewgarrett@google.com>
 Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4864:20::949
+X-Received-From: 2607:f8b0:4864:20::74a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,87 +71,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Nov 2018 23:50:50 -0000
+X-List-Received-Date: Fri, 09 Nov 2018 23:50:55 -0000
 
-From: Matthew Garrett <mjg59@google.com>
-
-Pass all commands executed by grub to the verifiers layer. Most
-verifiers will ignore this, but some (such as the TPM verifier) want to
-be able to measure and log each command executed in order to ensure that
-the boot state is as expected.
+Describe the behaviour of grub when the TPM module is in use.
 ---
- grub-core/script/execute.c | 27 ++++++++++++++++++++++++---
- include/grub/verify.h      |  1 +
- 2 files changed, 25 insertions(+), 3 deletions(-)
+ docs/grub.texi | 38 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-diff --git a/grub-core/script/execute.c b/grub-core/script/execute.c
-index a8502d907..ee299fd0e 100644
---- a/grub-core/script/execute.c
-+++ b/grub-core/script/execute.c
-@@ -27,6 +27,7 @@
- #include <grub/normal.h>
- #include <grub/extcmd.h>
- #include <grub/i18n.h>
-+#include <grub/verify.h>
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 471d97c95..6bd3783a4 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -5545,6 +5545,7 @@ environment variables and commands are listed in the same order.
+ * Authentication and authorisation:: Users and access control
+ * Using digital signatures::         Booting digitally signed code
+ * UEFI secure boot and shim::        Booting digitally signed PE files
++* Measured Boot::                    Measuring boot components
+ @end menu
  
- /* Max digits for a char is 3 (0xFF is 255), similarly for an int it
-    is sizeof (int) * 3, and one extra for a possible -ve sign.  */
-@@ -929,8 +930,9 @@ grub_script_execute_cmdline (struct grub_script_cmd *cmd)
-   grub_err_t ret = 0;
-   grub_script_function_t func = 0;
-   char errnobuf[18];
--  char *cmdname;
--  int argc;
-+  char *cmdname, *cmdstring;
-+  int argc, offset = 0, cmdlen = 0;
-+  unsigned int i;
-   char **args;
-   int invert;
-   struct grub_script_argv argv = { 0, 0, 0 };
-@@ -939,6 +941,26 @@ grub_script_execute_cmdline (struct grub_script_cmd *cmd)
-   if (grub_script_arglist_to_argv (cmdline->arglist, &argv) || ! argv.args[0])
-     return grub_errno;
+ @node Authentication and authorisation
+@@ -5721,6 +5722,43 @@ mentioned requirements are enforced by the shim_lock module. And itself it
+ is a persistent module which means that it cannot be unloaded if it was
+ loaded into the memory.
  
-+  for (i = 0; i < argv.argc; i++)
-+    {
-+      cmdlen += grub_strlen (argv.args[i]) + 1;
-+    }
++@node Measured Boot
++@section Measuring boot components
 +
-+  cmdstring = grub_malloc (cmdlen);
-+  if (!cmdstring)
-+    {
-+      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			 N_("cannot allocate command buffer"));
-+    }
++If the tpm module is loaded and the platform has a Trusted Platform Module
++installed, GRUB will log each command executed and each file loaded into the
++TPM event log and extend the PCR values in the TPM correspondingly. All events
++will be logged into the PCR described below with a type of EV_IPL and an
++event description as described below.
 +
-+  for (i = 0; i < argv.argc; i++)
-+    {
-+      offset += grub_snprintf (cmdstring + offset, cmdlen - offset, "%s ",
-+			       argv.args[i]);
-+    }
-+  cmdstring[cmdlen - 1] = '\0';
-+  grub_verify_string (cmdstring, GRUB_VERIFY_COMMAND);
-+  grub_free (cmdstring);
-   invert = 0;
-   argc = argv.argc - 1;
-   args = argv.args + 1;
-@@ -1163,4 +1185,3 @@ grub_script_execute (struct grub_script *script)
++@multitable @columnfractions 0.3 0.1 0.6
++@headitem Event type @tab PCR @tab Description
++@item Command
++@tab 8
++@tab All executed commands (including those from configuration files) will be
++logged and measured as entered with a prefix of ``grub_cmd: ``
++@item Module command line
++@tab 8
++@tab Any command line passed to a kernel module will be logged and measured as
++entered with a prefix of ``module_cmdline: ``
++@item Kernel command line
++@tab 8
++@tab Any command line passed to a kernel will be logged and measured as entered
++with a prefix of ``kernel_cmdline: ''
++@item Files
++@tab 9
++@tab Any file read by GRUB will be logged and measured with a descriptive text
++corresponding to the filename.
++@end multitable
++
++GRUB will not measure its own @file{core.img} - it is expected that firmware
++will carry this out. GRUB will also not perform any measurements until the
++tpm module is loaded. As such it is recommended that the tpm module be built
++into @file{core.img} in order to avoid a potential gap in measurement between
++@file{core.img} being loaded and the tpm module being loaded.
++
++Measured boot is currently only supported on EFI platforms.
++
+ @node Platform limitations
+ @chapter Platform limitations
  
-   return grub_script_execute_cmd (script->cmd);
- }
--
-diff --git a/include/grub/verify.h b/include/grub/verify.h
-index 79022b422..460f2e20a 100644
---- a/include/grub/verify.h
-+++ b/include/grub/verify.h
-@@ -31,6 +31,7 @@ enum grub_verify_string_type
-   {
-     GRUB_VERIFY_KERNEL_CMDLINE,
-     GRUB_VERIFY_MODULE_CMDLINE,
-+    GRUB_VERIFY_COMMAND,
-   };
- 
- struct grub_file_verifier
 -- 
 2.19.1.930.g4563a0d9d0-goog
 
