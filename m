@@ -1,69 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gLD3h-0007vz-Fb
-	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2018 15:07:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60620)
-	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gLD3f-0007vp-Kw
-	for grub-devel@gnu.org; Fri, 09 Nov 2018 15:07:12 -0500
+	id 1gLGY7-0002lE-35
+	for mharc-grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:51 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41058)
+	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from
+	<3Vx3mWw4KChA2q99xuCwq77u99w44w1u.s42w7Ar-tuBu1w3A.47w@flex--matthewgarrett.bounces.google.com>)
+	id 1gLGY5-0002kX-Dx
+	for grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gLD3b-0007jD-Iy
-	for grub-devel@gnu.org; Fri, 09 Nov 2018 15:07:11 -0500
-Received: from aserp2120.oracle.com ([141.146.126.78]:59740)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1gLD3b-0007hh-7h
-	for grub-devel@gnu.org; Fri, 09 Nov 2018 15:07:07 -0500
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
-	by aserp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	wA9K4AKt085527; Fri, 9 Nov 2018 20:07:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=rw8oOXcEFJvTHlho0H7QpFhDIFlI7fVHmT7zKDPZehk=;
-	b=rL+uK9ZbgLNZF+9bH4PKZTFRokzje+vftpFYCpW1MIr/eOOgQJ79unooulUoYH93p4+l
-	EbtMOufAarFjReuoTAghYNidldFW256lU7hg/8whj5DgWjHRdKXJHRHShQDTQT3SVDyu
-	X6UKcDb14z+p/apwFt4VXWcS9Yuj9YJKSSmXwncNY4Bhjo/9EwcuZpv0FcmSKw0Tl92Q
-	m3hcFhsArPZWj457rbFe+l1iFYCfmEZdsLPbzWlr2oXEoGfe3gVbHXhjlgMbY3tb51xA
-	3HAJS526KGMzr/XhdBszOZzV24ucayEbOPPx+xgpRdMnrWfGYgYQXkFTDI9FsKcDGIse
-	eQ== 
-Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
-	by aserp2120.oracle.com with ESMTP id 2nh3mq911g-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 09 Nov 2018 20:07:04 +0000
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id wA9K73jp032257
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Fri, 9 Nov 2018 20:07:03 GMT
-Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id wA9K736v014631;
-	Fri, 9 Nov 2018 20:07:03 GMT
-Received: from olila.i.net-space.pl (/10.175.209.204)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 09 Nov 2018 12:07:02 -0800
-Date: Fri, 9 Nov 2018 21:06:58 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Juergen Gross <jgross@suse.com>
-Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
-	hans@knorrie.org
-Subject: Re: [PATCH v4 17/19] xen_pvh: support building a standalone image
-Message-ID: <20181109200658.GI4363@olila.i.net-space.pl>
-References: <20181102123738.16395-1-jgross@suse.com>
-	<20181102123738.16395-18-jgross@suse.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20181102123738.16395-18-jgross@suse.com>
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9072
-	signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=883
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1807170000 definitions=main-1811090180
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 141.146.126.78
+	(envelope-from
+	<3Vx3mWw4KChA2q99xuCwq77u99w44w1u.s42w7Ar-tuBu1w3A.47w@flex--matthewgarrett.bounces.google.com>)
+	id 1gLGY4-0003La-DK
+	for grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:49 -0500
+Received: from mail-ua1-x949.google.com ([2607:f8b0:4864:20::949]:39249)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from
+	<3Vx3mWw4KChA2q99xuCwq77u99w44w1u.s42w7Ar-tuBu1w3A.47w@flex--matthewgarrett.bounces.google.com>)
+	id 1gLGY4-0003II-7X
+	for grub-devel@gnu.org; Fri, 09 Nov 2018 18:50:48 -0500
+Received: by mail-ua1-x949.google.com with SMTP id z15so1151104uap.6
+	for <grub-devel@gnu.org>; Fri, 09 Nov 2018 15:50:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
+	h=date:message-id:mime-version:subject:from:to:cc;
+	bh=cmQ9eCGmWjiuQe11ZTfrnRZqaZZp9cXPvKQauOx4pPQ=;
+	b=FmOhJjkD9C41tQYcgEx08eIHmMS6VCwYyvB7VSAHYzk8kWv1wXP094R+Rncu8H/xzw
+	RQR4LXwUq9FWKIB2hZVLmS1eFE1A3B5mVWffByl/9gT9ZtGkIJzhOua2sz1DKAX8yDdM
+	Tw3RbPOKbqk47AtSod9HAbkas14dlo8BWdS5idB3POWmdd3OQaEuFb9xOWYhTqH4T8rf
+	SCV2mGzWVojAFZ7rhfID96ulEZYDeb03bmaMP/agC/VhVqxtpQOKjPq1OEoVJOlyl06Z
+	vRDel7xBhjYtfADVX1gMM/6nlxYHb2DD6vIVOn0uNH4rLiuy2FYt9oVql8Fm0UANGXCP
+	EEtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:message-id:mime-version:subject:from:to:cc;
+	bh=cmQ9eCGmWjiuQe11ZTfrnRZqaZZp9cXPvKQauOx4pPQ=;
+	b=hoPqZw3ueto+eEC15MlYyZkEh20tS54PpTUTheu5qdlPKtEZEDJvl7CfXIAxM9c7LW
+	bzzbGpz3RDQIEgBs0UlRxocgdz4spvr8P56x7jM9Pbh3i/ijaGc3OWYACQBrJGMb0SAP
+	6rcxCpZ15DTOE/DgyYbyex6/TEw0H5bx/wpuSsjo0cFEFXcbivNfEb9BNDZ4/k+VUD6m
+	JpQlhbWSk/Xc7g7Z9LhEr+QD5XtcnVSa140W1+h6ykvMDZU1Agkfyrktec7saacnOGlI
+	1zqS04xaVijEqCAiL//5/tSHXyonuKGqBB55oluuo9nOEZMUYiEEVCg64XDTYasCI0zN
+	btIA==
+X-Gm-Message-State: AGRZ1gIzSZOoG1+KLC1E3JteQbROyrdDjdxsXxfUfFf1TbFU1YbNnHrR
+	sBiNa+dNKxzm6s2MgcG6JhWtQFZBSH66cUMufmP7V802/TxoypvKCepurA7lXi3iaTbhNJHwfjG
+	CrynCW6JbdLUac3iQN1UVYrhutae4+PwRYi25DwHXFvqJ1JJbSYPJZv4MB1tvf5HQtJjVI3lkEu
+	d5Ug==
+X-Google-Smtp-Source: AJdET5fWKBSs54GZa3ds3CXw7VxfiLsduZI+9m5HScn3/54SCq1u96T+76mdXcgw0g5cx/OlYiCkZXDSg3lcDuL+XEaX+Q==
+X-Received: by 2002:a67:7f89:: with SMTP id a131mr9167505vsd.1.1541807447053; 
+	Fri, 09 Nov 2018 15:50:47 -0800 (PST)
+Date: Fri,  9 Nov 2018 15:50:41 -0800
+Message-Id: <20181109235043.212182-1-matthewgarrett@google.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.19.1.930.g4563a0d9d0-goog
+Subject: [PATCH 1/3] verifiers: Verify commands executed by grub
+From: Matthew Garrett <matthewgarrett@google.com>
+To: grub-devel@gnu.org
+Cc: Matthew Garrett <mjg59@google.com>
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4864:20::949
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -75,23 +68,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 09 Nov 2018 20:07:12 -0000
+X-List-Received-Date: Fri, 09 Nov 2018 23:50:50 -0000
 
-On Fri, Nov 02, 2018 at 01:37:36PM +0100, Juergen Gross wrote:
-> Support mkimage for xen_pvh.
->
-> In order to avoid using plain integers for the ELF notes use the
-> available Xen include instead. While at it replace the plain numbers
-> for Xen PV mode, too.
->
-> Signed-off-by: Juergen Gross <jgross@suse.com>
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-> ---
-> V2: some style adjustments (Daniel Kiper)
->     use defines for elf-notes (Daniel Kiper)
+From: Matthew Garrett <mjg59@google.com>
 
-Thanks a lot! However, I would like to ask you to move the
-latter to separate patch. You can retain my RB though.
+Pass all commands executed by grub to the verifiers layer. Most
+verifiers will ignore this, but some (such as the TPM verifier) want to
+be able to measure and log each command executed in order to ensure that
+the boot state is as expected.
+---
+ grub-core/script/execute.c | 27 ++++++++++++++++++++++++---
+ include/grub/verify.h      |  1 +
+ 2 files changed, 25 insertions(+), 3 deletions(-)
 
-Daniel
+diff --git a/grub-core/script/execute.c b/grub-core/script/execute.c
+index a8502d907..ee299fd0e 100644
+--- a/grub-core/script/execute.c
++++ b/grub-core/script/execute.c
+@@ -27,6 +27,7 @@
+ #include <grub/normal.h>
+ #include <grub/extcmd.h>
+ #include <grub/i18n.h>
++#include <grub/verify.h>
+ 
+ /* Max digits for a char is 3 (0xFF is 255), similarly for an int it
+    is sizeof (int) * 3, and one extra for a possible -ve sign.  */
+@@ -929,8 +930,9 @@ grub_script_execute_cmdline (struct grub_script_cmd *cmd)
+   grub_err_t ret = 0;
+   grub_script_function_t func = 0;
+   char errnobuf[18];
+-  char *cmdname;
+-  int argc;
++  char *cmdname, *cmdstring;
++  int argc, offset = 0, cmdlen = 0;
++  unsigned int i;
+   char **args;
+   int invert;
+   struct grub_script_argv argv = { 0, 0, 0 };
+@@ -939,6 +941,26 @@ grub_script_execute_cmdline (struct grub_script_cmd *cmd)
+   if (grub_script_arglist_to_argv (cmdline->arglist, &argv) || ! argv.args[0])
+     return grub_errno;
+ 
++  for (i = 0; i < argv.argc; i++)
++    {
++      cmdlen += grub_strlen (argv.args[i]) + 1;
++    }
++
++  cmdstring = grub_malloc (cmdlen);
++  if (!cmdstring)
++    {
++      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			 N_("cannot allocate command buffer"));
++    }
++
++  for (i = 0; i < argv.argc; i++)
++    {
++      offset += grub_snprintf (cmdstring + offset, cmdlen - offset, "%s ",
++			       argv.args[i]);
++    }
++  cmdstring[cmdlen - 1] = '\0';
++  grub_verify_string (cmdstring, GRUB_VERIFY_COMMAND);
++  grub_free (cmdstring);
+   invert = 0;
+   argc = argv.argc - 1;
+   args = argv.args + 1;
+@@ -1163,4 +1185,3 @@ grub_script_execute (struct grub_script *script)
+ 
+   return grub_script_execute_cmd (script->cmd);
+ }
+-
+diff --git a/include/grub/verify.h b/include/grub/verify.h
+index 79022b422..460f2e20a 100644
+--- a/include/grub/verify.h
++++ b/include/grub/verify.h
+@@ -31,6 +31,7 @@ enum grub_verify_string_type
+   {
+     GRUB_VERIFY_KERNEL_CMDLINE,
+     GRUB_VERIFY_MODULE_CMDLINE,
++    GRUB_VERIFY_COMMAND,
+   };
+ 
+ struct grub_file_verifier
+-- 
+2.19.1.930.g4563a0d9d0-goog
+
 
