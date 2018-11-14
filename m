@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gN0qz-0000lK-RS
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 14:29:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41179)
+	id 1gN0r0-0000ld-25
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 14:29:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41215)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1gN0qw-0000jY-Ie
+	(envelope-from <leif.lindholm@linaro.org>) id 1gN0qx-0000jn-LT
 	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:29:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1gN0qs-0004r2-4y
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:29:30 -0500
-Received: from mail-wm1-x343.google.com ([2a00:1450:4864:20::343]:36902)
+	(envelope-from <leif.lindholm@linaro.org>) id 1gN0qw-0004tj-JN
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:29:31 -0500
+Received: from mail-wm1-x343.google.com ([2a00:1450:4864:20::343]:54416)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1gN0qq-0004pq-Ib
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:29:26 -0500
-Received: by mail-wm1-x343.google.com with SMTP id p2-v6so15744959wmc.2
-	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 11:29:24 -0800 (PST)
+	id 1gN0qw-0004sW-1F
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:29:30 -0500
+Received: by mail-wm1-x343.google.com with SMTP id r63-v6so16650944wma.4
+	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 11:29:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
 	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=q1pSPo5xkjiiyDB6pmm9a5o33fy3CrrRt+c9fBt9G3o=;
-	b=UMGGmHNSsw03dQGI8DqTAtpDR2VB45DZUmxXtRcx8JMx2gIZG5djl/2M0uDydhQgWk
-	SftHav10HAokwG1QOFTgCE6uPdBBkrjsTZJeXUtZKPJCYPqGBLsh9b03pGqi2N47EhWD
-	+Lt6McZxFSyoBqRM2yZj0/e1bUj0pgiLcokWw=
+	bh=nQ0RyAh6reTTfG8KaLQwP+s/j4BfTHpNGJi34ZJAQpA=;
+	b=Akc8iwKuoZmTMCjKKKuOwEKWXTS3tdLHoiTI8SHOm6Eg/Xa5KW8xOMY686TXzex5qw
+	u+CNg61zdEBc8mORhH/Y4Ph86il2mQ2JT/BM4r3OsK/jrDygq+aAhJFV+bpPitOXOsHL
+	YeeWK2GQ5V5k9Zj24A+BwskRHobccbH6uuXGI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
 	:references;
-	bh=q1pSPo5xkjiiyDB6pmm9a5o33fy3CrrRt+c9fBt9G3o=;
-	b=Qe5I9ci8W66eR9YQK3RlSyO1D5924lCka79ooGrR526czEO/CiNLb6SAPiRp4mA4G6
-	zB69K/oRfCUr0KIUn3io6G9rkp339m9+g/OhWsUUY6U61A79XPf9nC/Bj9l9QcSY1k9D
-	930uPbKAVW2jN0K0x7cBI0sybH8NhYKvpNSLJo3Fium9yeHtFx3VRny4JDluLjXBB/0P
-	jWOuDwiWYp3tSXdY6OEXJlWcgw0bi/nPvTeVc9BsAoTo4Cf+iqDAhz9on+dLxHDV1k8S
-	WzHP36hrlUMVCfsi/5sXTVSv1LTo5tpBFMZlanCMi8jc/BS8eDnD6O13ydlzCf38g59l
-	c7zQ==
-X-Gm-Message-State: AGRZ1gLugRRlfkG26UXTEWGxgZ1YC78arGVIU0/ldnrHMCK3jkx0BfeY
-	81968jvb22DHuH+D8GcWHvW2Vk9M44bPew==
-X-Google-Smtp-Source: AJdET5c8TfPOPadOarEZ3OWSBIhKVyKDBnulD9l/6HFvuNTumRhW5u/xO3pWgzdzs/PewMGl1iTAew==
-X-Received: by 2002:a1c:1c88:: with SMTP id
-	c130-v6mr2993183wmc.115.1542223762824; 
-	Wed, 14 Nov 2018 11:29:22 -0800 (PST)
+	bh=nQ0RyAh6reTTfG8KaLQwP+s/j4BfTHpNGJi34ZJAQpA=;
+	b=tIb73vqamWeRlg8RRS4Am4iqXGUgeME/BLR59mY2F+GE1HBI3x/Im4ca0//1awkuXe
+	o1NBLEI7QG/5mOKAJ5CzTNx6gU+UITJcb5WOR3XpAC2T3caCBxC9sgCVSl+JZIbLSfu8
+	a82TKV/P9cTnvvTFptn7Z/IQM22gNz/yxifBxqLksPWzmAWeEWLU4AlF7Ab/PI4/Ezcj
+	yTKX5vJJPfeT713E0a56K1Mj5kmsZ45CD96WsF2BmWVg6pkyiyV+b+Zg7qYwxvc3mZqv
+	LyQ518JtxnsHmB34Tk4nU2faq+55qfvDQLfqulhtL09mA6CqlvSRprBzk81MHjgibGzG
+	Qnqw==
+X-Gm-Message-State: AGRZ1gLinyl3eXsuPZc0L3Gv+AkAnNxLljYas5iPh8VMqacKZo/7dp2B
+	yhahJn6IPN+mne9Ivq/NZJ4CVTKuBfuWIw==
+X-Google-Smtp-Source: AJdET5dM01lCkYk0I72thiDPBuGf3vAps8vK4jHL4eX/InKf61TAPueCcP/Vctk4ks5aOzzzaDl26g==
+X-Received: by 2002:a1c:9b4b:: with SMTP id
+	d72-v6mr2946787wme.72.1542223768476; 
+	Wed, 14 Nov 2018 11:29:28 -0800 (PST)
 Received: from vanye.hemma.eciton.net
 	(cpc92302-cmbg19-2-0-cust304.5-4.cable.virginm.net. [82.1.209.49])
-	by smtp.gmail.com with ESMTPSA id 127sm6260278wmb.4.2018.11.14.11.29.21
+	by smtp.gmail.com with ESMTPSA id 127sm6260278wmb.4.2018.11.14.11.29.27
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 14 Nov 2018 11:29:21 -0800 (PST)
+	Wed, 14 Nov 2018 11:29:27 -0800 (PST)
 From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
 Cc: dkiper@net-space.pl
-Subject: [PATCH 1/5] grub/verify.h: add include guard
-Date: Wed, 14 Nov 2018 19:29:15 +0000
-Message-Id: <20181114192919.24655-2-leif.lindholm@linaro.org>
+Subject: [PATCH 5/5] arm-uboot, ia64, sparc64: fix up grub_file_open calls
+Date: Wed, 14 Nov 2018 19:29:19 +0000
+Message-Id: <20181114192919.24655-6-leif.lindholm@linaro.org>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20181114192919.24655-1-leif.lindholm@linaro.org>
 References: <20181114192919.24655-1-leif.lindholm@linaro.org>
@@ -68,37 +68,79 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 14 Nov 2018 19:29:32 -0000
 
-verify.h was added without include guards. This means compiling anything
-including both grub/verify.h and grub/lib/cmdline.h fails (at least
-loader/arm64/linux.c.
-
-Add the necessary include guard.
+The verifiers framework changed the grub_file_open interface,
+breaking all non-x86 linux loaders.
+Add file types to the grub_file_open calls to make them build
+again.
 
 Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
 ---
- include/grub/verify.h | 5 +++++
- 1 file changed, 5 insertions(+)
 
-diff --git a/include/grub/verify.h b/include/grub/verify.h
-index 79022b422..dedb14a1d 100644
---- a/include/grub/verify.h
-+++ b/include/grub/verify.h
-@@ -16,6 +16,9 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
+Bundling these changes together in a single patch, since I
+haven't actually tested these.
+
+ grub-core/loader/arm/linux.c              | 6 +++---
+ grub-core/loader/ia64/efi/linux.c         | 2 +-
+ grub-core/loader/sparc64/ieee1275/linux.c | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/grub-core/loader/arm/linux.c b/grub-core/loader/arm/linux.c
+index 80293fb1f..67ed79359 100644
+--- a/grub-core/loader/arm/linux.c
++++ b/grub-core/loader/arm/linux.c
+@@ -363,7 +363,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+   if (argc == 0)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
  
-+#ifndef GRUB_VERIFY_HEADER
-+#define GRUB_VERIFY_HEADER
-+
- #include <grub/file.h>
- #include <grub/list.h>
+-  file = grub_file_open (argv[0]);
++  file = grub_file_open (argv[0], GRUB_FILE_TYPE_LINUX_KERNEL);
+   if (!file)
+     goto fail;
  
-@@ -76,3 +79,5 @@ grub_verifier_unregister (struct grub_file_verifier *ver)
+@@ -408,7 +408,7 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+   if (argc == 0)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
  
- grub_err_t
- grub_verify_string (char *str, enum grub_verify_string_type type);
-+
-+#endif /* ! GRUB_VERIFY_HEADER */
+-  file = grub_file_open (argv[0]);
++  file = grub_file_open (argv[0], GRUB_FILE_TYPE_LINUX_INITRD);
+   if (!file)
+     return grub_errno;
+ 
+@@ -471,7 +471,7 @@ grub_cmd_devicetree (grub_command_t cmd __attribute__ ((unused)),
+   if (argc != 1)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+ 
+-  dtb = grub_file_open (argv[0]);
++  dtb = grub_file_open (argv[0], GRUB_FILE_TYPE_DEVICE_TREE_IMAGE);
+   if (!dtb)
+     return grub_errno;
+ 
+diff --git a/grub-core/loader/ia64/efi/linux.c b/grub-core/loader/ia64/efi/linux.c
+index 6477d70f0..639a1f379 100644
+--- a/grub-core/loader/ia64/efi/linux.c
++++ b/grub-core/loader/ia64/efi/linux.c
+@@ -460,7 +460,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+       goto fail;
+     }
+ 
+-  file = grub_file_open (argv[0]);
++  file = grub_file_open (argv[0], GRUB_FILE_TYPE_LINUX_KERNEL);
+   if (! file)
+     goto fail;
+ 
+diff --git a/grub-core/loader/sparc64/ieee1275/linux.c b/grub-core/loader/sparc64/ieee1275/linux.c
+index abe46faa0..bb47ee0cc 100644
+--- a/grub-core/loader/sparc64/ieee1275/linux.c
++++ b/grub-core/loader/sparc64/ieee1275/linux.c
+@@ -306,7 +306,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+       goto out;
+     }
+ 
+-  file = grub_file_open (argv[0]);
++  file = grub_file_open (argv[0], GRUB_FILE_TYPE_LINUX_KERNEL);
+   if (!file)
+     goto out;
+ 
 -- 
 2.11.0
 
