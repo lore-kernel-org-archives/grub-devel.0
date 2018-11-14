@@ -1,66 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMxBM-0006wL-IT
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 10:34:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55320)
+	id 1gMxxc-0006Mt-V4
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 11:24:13 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42793)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bmeng.cn@gmail.com>) id 1gMxBK-0006uY-95
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:34:19 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gMxxa-0006LE-Fb
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 11:24:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bmeng.cn@gmail.com>) id 1gMxBJ-0005gV-GM
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:34:18 -0500
-Received: from mail-ed1-x542.google.com ([2a00:1450:4864:20::542]:38799)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <bmeng.cn@gmail.com>) id 1gMxBJ-0005ej-4K
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:34:17 -0500
-Received: by mail-ed1-x542.google.com with SMTP id a2-v6so14031341edi.5
-	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 07:34:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=kF/3N8JJUSZYbBEmNhT1bbmIm8evJxAcB841zX/PUV8=;
-	b=cOCPyWTX7OhMcx6fh0luHYX7PXiB4N4JzkpgDq/dpBgU6HcqCV8YXasHO1t2wLqVC/
-	rcalp1m+BiWX4eCFbbweyKorj+SHXb2MGQ2uldF9H0u+TdNGud9UagO/+cWjd4mv091K
-	9q0asuiKjHqgPKVdZpdO9llZMydI0mdTF72Uebsmf8BJVQUa0FoFS/w6+IawBNJ/aONo
-	yJzOQ6XkvCoRHXNQWxQwcOUVvxveU1Zk200sOFq7dEX7GO75xG0pQY4iJnyuuh8t2MXJ
-	NW0bVIsfSmhT8kIsdpEumh3cWcyE3p4FvL2nKwbfpUKnwAnaud/EuCgCLKSEAdDuFeVn
-	ArjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=kF/3N8JJUSZYbBEmNhT1bbmIm8evJxAcB841zX/PUV8=;
-	b=F8a3O/eMDNhjaaqZ3EwCMSRqXCXDzsy5XL0DsriC7EJJAetlneQ4hijhLP64tVcmqJ
-	fJ11ybKa31JuoUxBoiwK+i4ozvJGZ5w/jSu45ieW+pKGA4c9pPkwhlhO9zvwZSrL8eAm
-	luaaeYvQyuOyD1K+pH6+ourSEZFWl0t72sbOhumFZmRA5dqckiACmHvosd2CAIFWC7cl
-	NU0idI3f3TukfLMrA9JQu/aAr+eQuD0+VMvzl5XoEUc04iOeFljfKq84a4ehTg2/dpo3
-	yMHbyDJx8VF/aSMO640TSu95rFQxiJFjZlnh91KWzqYdwegzl7nbinwNSyJ+SZHfgLFf
-	s6MA==
-X-Gm-Message-State: AGRZ1gIKx1nZiMqW+sInW7f1Pg+m345KBl3zjG0BXShOgELHFZ2RLUp5
-	QPvvSj9pkUIloeCnCyzDnoax7ek/OanRRU93MgM=
-X-Google-Smtp-Source: AJdET5f7EpIHxoBzjb4ZqIU7mGy4K3wSeObp/8D69x5OinSmfpRTu/IkQ85EoF9SRWuW1dZhngHmo1NoHBGgiut6VUY=
-X-Received: by 2002:a50:82c2:: with SMTP id
-	60-v6mr2605818edg.281.1542209655961; 
-	Wed, 14 Nov 2018 07:34:15 -0800 (PST)
+	(envelope-from <dkiper@net-space.pl>) id 1gMxxX-0000on-9z
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 11:24:10 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:40222)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gMxxW-0000gr-Ty
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 11:24:07 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45222 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1718967AbeKNQYB (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 14 Nov 2018 17:24:01 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Wed, 14 Nov 2018 17:23:58 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: mchang@suse.com
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] verifiers: fix double close on pgp's sig file descriptor
+Message-ID: <20181114162358.hw7hvdz2bvp7webv@tomti.i.net-space.pl>
+References: <20181113063118.GA15556@mazu>
 MIME-Version: 1.0
-References: <20181114131138.43713-1-agraf@suse.de>
-	<20181114131138.43713-10-agraf@suse.de>
-	<CAEUhbmV6GUGRWthdmC7Cv4V2F0Eo3eODejx82VuSOV0w-dhB6Q@mail.gmail.com>
-	<mvm1s7nhe55.fsf@suse.de>
-In-Reply-To: <mvm1s7nhe55.fsf@suse.de>
-From: Bin Meng <bmeng.cn@gmail.com>
-Date: Wed, 14 Nov 2018 23:34:04 +0800
-Message-ID: <CAEUhbmUs84uZDUnEp8yxg8JdX0Bo2Fz7rELSdkxq1CXMrcqCPA@mail.gmail.com>
-Subject: Re: [PATCH v2 09/10] RISC-V: Add to build system
-To: schwab@suse.de
-Cc: Alexander Graf <agraf@suse.de>, grub-devel@gnu.org,
-	leif.lindholm@linaro.org, pjones@redhat.com, paul.walmsley@sifive.com,
-	david.abdurachmanov@gmail.com, 
-	atish.patra@wdc.com, mchang@suse.com, Alistair.Francis@wdc.com, 
-	Lukas Auer <lukas.auer@aisec.fraunhofer.de>, greentime@andestech.com, 
-	rickchen36@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::542
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20181113063118.GA15556@mazu>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,25 +43,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 15:34:19 -0000
+X-List-Received-Date: Wed, 14 Nov 2018 16:24:11 -0000
 
-On Wed, Nov 14, 2018 at 11:28 PM Andreas Schwab <schwab@suse.de> wrote:
+On Tue, Nov 13, 2018 at 02:31:18PM +0800, Michael Chang wrote:
+> An error emerged as when I was tesing the verifiers branch, so instead
+> of putting it in pgp prefix, the verifiers is used to reflect what the
+> patch is based on.
 >
-> On Nov 14 2018, Bin Meng <bmeng.cn@gmail.com> wrote:
+> While running verify_detached, grub aborts with error.
 >
-> > - use riscv32-* toolchain to build riscv64 target (-m64 required)
-> > - use riscv64-* toolchain to build riscv32 target (-m32 required)
+> verify_detached /@/.snapshots/1/snapshot/boot/grub/grub.cfg
+> /@/.snapshots/1/snapshot/boot/grub/grub.cfg.sig
 >
-> riscv does not use -m64/-m32.
+> alloc magic is broken at 0x7beea660: 0
+> Aborted. Press any key to exit.
 >
+> The error is caused by sig file desciptor been closed twice, first time
+> in grub_verify_signature() to which it is passed as parameter. Second in
+> grub_cmd_verify_signature() or in whichever opens the sig file
+> decriptor. The second close is not consider as bug to me either, as in
+> common rule of what opens a file has to close it to avoid file
+> descriptor leakage.
+>
+> Afterall the design of grub_verify_signature() makes it diffcult to keep
+> a good trace on opened file descriptor from it's caller. Let's refine
+> the application interface to accept file path rather than descriptor, in
+> this way the caller doesn't have to care about closing the descriptor by
+> delegating it to grub_verify_signature() with full tracing to opened
+> file descriptor by itself.
+>
+> Signed-off-by: Michael Chang <mchang@suse.com>
+> ---
+>  grub-core/commands/pgp.c | 33 ++++++++++++++++-----------------
+>  include/grub/pubkey.h    |  2 +-
+>  2 files changed, 17 insertions(+), 18 deletions(-)
+>
+> diff --git a/grub-core/commands/pgp.c b/grub-core/commands/pgp.c
+> index d5d7c0f0a..f294057b5 100644
+> --- a/grub-core/commands/pgp.c
+> +++ b/grub-core/commands/pgp.c
+> @@ -495,13 +495,12 @@ grub_verify_signature_init (struct grub_pubkey_context *ctxt, grub_file_t sig)
+>
+>    grub_dprintf ("crypt", "alive\n");
+>
+> -  ctxt->sig = sig;
+> -
+>    ctxt->hash_context = grub_zalloc (ctxt->hash->contextsize);
+>    if (!ctxt->hash_context)
+>      return grub_errno;
+>
+>    ctxt->hash->init (ctxt->hash_context);
+> +  ctxt->sig = sig;
 
-Ah, yes! I was brain-dead. I actually wanted to say
+This change does not seem to belong to this patch. Otherwise it LGTM.
+You can split this patch into two patches or add a blurb about this change
+into commit message or drop it at all. I would choose first option.
 
-- use riscv32-* toolchain to build riscv64 target (riscv32 cpu detected)
-- use riscv64-* toolchain to build riscv32 target (riscv64 cpu detected)
-
-and before I hit 'send', I changed it to -m32/-m64. Sorry for the wrong message.
-
-Regards,
-Bin
+Daniel
 
