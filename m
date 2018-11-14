@@ -1,20 +1,20 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMuxi-0002kC-03
+	id 1gMuxi-0002l6-ND
 	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 08:12:06 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41180)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41236)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gMuxa-0002cz-FI
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:12:01 -0500
+	(envelope-from <agraf@suse.de>) id 1gMuxc-0002ee-QG
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:12:03 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gMuxW-0006EV-PJ
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:11:58 -0500
-Received: from mx2.suse.de ([195.135.220.15]:56736 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1gMuxX-0006Gh-Uj
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:12:00 -0500
+Received: from mx2.suse.de ([195.135.220.15]:56918 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMuxW-0005x8-Az
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:11:54 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMuxX-0006Di-EI
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:11:55 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 33058B0DB;
+	by mx1.suse.de (Postfix) with ESMTP id 40B88B0E4;
 	Wed, 14 Nov 2018 13:11:41 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
@@ -27,9 +27,9 @@ Cc: leif.lindholm@linaro.org, Peter Jones <pjones@redhat.com>,
 	"greentime @ andestech . com" <greentime@andestech.com>,
 	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
 	Bin Meng <bmeng.cn@gmail.com>
-Subject: [PATCH v2 04/10] RISC-V: Add setjmp implementation
-Date: Wed, 14 Nov 2018 14:11:32 +0100
-Message-Id: <20181114131138.43713-5-agraf@suse.de>
+Subject: [PATCH v2 08/10] RISC-V: Add auxiliary files
+Date: Wed, 14 Nov 2018 14:11:36 +0100
+Message-Id: <20181114131138.43713-9-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20181114131138.43713-1-agraf@suse.de>
 References: <20181114131138.43713-1-agraf@suse.de>
@@ -47,27 +47,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 13:12:01 -0000
+X-List-Received-Date: Wed, 14 Nov 2018 13:12:03 -0000
 
-This patch adds a 32/64 capable setjmp implementation for RISC-V.
+To support a new architecture we need to provide a few helper functions
+for memory, cache, timer, etc support.
+
+This patch adds the remainders of those. Some bits are still disabled,
+as I couldn't guarantee that we're always running on models / in modes
+where the respective hardware is available.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- grub-core/lib/riscv/setjmp.S  | 82 +++++++++++++++++++++++++++++++++++++++++++
- include/grub/riscv32/setjmp.h | 27 ++++++++++++++
- include/grub/riscv64/setjmp.h | 27 ++++++++++++++
- 3 files changed, 136 insertions(+)
- create mode 100644 grub-core/lib/riscv/setjmp.S
- create mode 100644 include/grub/riscv32/setjmp.h
- create mode 100644 include/grub/riscv64/setjmp.h
+ grub-core/kern/riscv/cache.c       | 64 +++++++++++++++++++++++++++++
+ grub-core/kern/riscv/cache_flush.S | 40 +++++++++++++++++++
+ grub-core/kern/riscv/efi/init.c    | 82 ++++++++++++++++++++++++++++++++++++++
+ include/grub/riscv32/efi/memory.h  |  6 +++
+ include/grub/riscv32/time.h        | 28 +++++++++++++
+ include/grub/riscv32/types.h       | 34 ++++++++++++++++
+ include/grub/riscv64/efi/memory.h  |  6 +++
+ include/grub/riscv64/time.h        | 28 +++++++++++++
+ include/grub/riscv64/types.h       | 34 ++++++++++++++++
+ 9 files changed, 322 insertions(+)
+ create mode 100644 grub-core/kern/riscv/cache.c
+ create mode 100644 grub-core/kern/riscv/cache_flush.S
+ create mode 100644 grub-core/kern/riscv/efi/init.c
+ create mode 100644 include/grub/riscv32/efi/memory.h
+ create mode 100644 include/grub/riscv32/time.h
+ create mode 100644 include/grub/riscv32/types.h
+ create mode 100644 include/grub/riscv64/efi/memory.h
+ create mode 100644 include/grub/riscv64/time.h
+ create mode 100644 include/grub/riscv64/types.h
 
-diff --git a/grub-core/lib/riscv/setjmp.S b/grub-core/lib/riscv/setjmp.S
+diff --git a/grub-core/kern/riscv/cache.c b/grub-core/kern/riscv/cache.c
 new file mode 100644
-index 000000000..053e2e6ba
+index 000000000..5157fef10
 --- /dev/null
-+++ b/grub-core/lib/riscv/setjmp.S
-@@ -0,0 +1,82 @@
++++ b/grub-core/kern/riscv/cache.c
+@@ -0,0 +1,64 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/cache.h>
++#include <grub/misc.h>
++
++static grub_int64_t dlinesz;
++static grub_int64_t ilinesz;
++
++/* Prototypes for asm functions. */
++void grub_arch_clean_dcache_range (grub_addr_t beg, grub_addr_t end,
++				   grub_uint64_t line_size);
++void grub_arch_invalidate_icache_range (grub_addr_t beg, grub_addr_t end,
++					grub_uint64_t line_size);
++
++static void
++probe_caches (void)
++{
++  /* TODO */
++  dlinesz = 32;
++  ilinesz = 32;
++}
++
++void
++grub_arch_sync_caches (void *address, grub_size_t len)
++{
++  grub_uint64_t start, end, max_align;
++
++  if (dlinesz == 0)
++    probe_caches();
++  if (dlinesz == 0)
++    grub_fatal ("Unknown cache line size!");
++
++  max_align = dlinesz > ilinesz ? dlinesz : ilinesz;
++
++  start = ALIGN_DOWN ((grub_uint64_t) address, max_align);
++  end = ALIGN_UP ((grub_uint64_t) address + len, max_align);
++
++  grub_arch_clean_dcache_range (start, end, dlinesz);
++  grub_arch_invalidate_icache_range (start, end, ilinesz);
++}
++
++void
++grub_arch_sync_dma_caches (volatile void *address, grub_size_t len)
++{
++  /* DMA incoherent devices not supported yet */
++  if (address || len || 1)
++    return;
++}
+diff --git a/grub-core/kern/riscv/cache_flush.S b/grub-core/kern/riscv/cache_flush.S
+new file mode 100644
+index 000000000..033a8aac3
+--- /dev/null
++++ b/grub-core/kern/riscv/cache_flush.S
+@@ -0,0 +1,40 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2013  Free Software Foundation, Inc.
@@ -87,75 +173,133 @@ index 000000000..053e2e6ba
 + */
 +
 +#include <grub/symbol.h>
-+#include <grub/dl.h>
 +
-+	.file	"setjmp.S"
-+GRUB_MOD_LICENSE "GPLv3+"
++	.file	"cache_flush.S"
 +	.text
 +
++/*
++ * Simple cache maintenance functions
++ */
++
++// a0 - *beg (inclusive)
++// a1 - *end (exclusive)
++// a2 - line size
++FUNCTION(grub_arch_clean_dcache_range)
++	// TODO
++	ret
++
++// a0 - *beg (inclusive)
++// a1 - *end (exclusive)
++// a2 - line size
++FUNCTION(grub_arch_invalidate_icache_range)
++	// TODO
++	ret
+diff --git a/grub-core/kern/riscv/efi/init.c b/grub-core/kern/riscv/efi/init.c
+new file mode 100644
+index 000000000..199de08a7
+--- /dev/null
++++ b/grub-core/kern/riscv/efi/init.c
+@@ -0,0 +1,82 @@
++/* init.c - initialize a riscv-based EFI system */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/env.h>
++#include <grub/kernel.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++#include <grub/time.h>
++#include <grub/efi/efi.h>
++#include <grub/loader.h>
++
++static grub_uint64_t timer_frequency_in_khz;
++
++static grub_uint64_t
++grub_efi_get_time_ms (void)
++{
++  grub_uint64_t tmr;
++
++#if 0
 +#if __riscv_xlen == 64
-+#define STORE_IDX(reg, idx)     sd reg, (idx*8)(a0)
-+#define LOAD_IDX(reg, idx)      ld reg, (idx*8)(a0)
++  asm volatile ("rdtime %0" : "=r" (tmr));
 +#else
-+#define STORE_IDX(reg, idx)     sw reg, (idx*4)(a0)
-+#define LOAD_IDX(reg, idx)      lw reg, (idx*4)(a0)
++  grub_uint32_t lo, hi, tmp;
++  asm volatile (
++    "1:\n"
++    "rdtimeh %0\n"
++    "rdtime %1\n"
++    "rdtimeh %2\n"
++    "bne %0, %2, 1b"
++    : "=&r" (hi), "=&r" (lo), "=&r" (tmp));
++  tmr = ((u64)hi << 32) | lo;
++#endif
++#else
++  static grub_uint64_t val;
++  tmr = val++;
 +#endif
 +
-+/*
-+ * int grub_setjmp (grub_jmp_buf env)
-+ */
-+FUNCTION(grub_setjmp)
-+        /* Preserve all callee-saved registers and the SP */
-+        STORE_IDX(s0, 0)
-+        STORE_IDX(s1, 1)
-+        STORE_IDX(s2, 2)
-+        STORE_IDX(s3, 3)
-+        STORE_IDX(s4, 4)
-+        STORE_IDX(s5, 5)
-+        STORE_IDX(s6, 6)
-+        STORE_IDX(s7, 7)
-+        STORE_IDX(s8, 8)
-+        STORE_IDX(s9, 9)
-+        STORE_IDX(s10, 10)
-+        STORE_IDX(s11, 11)
-+        STORE_IDX(ra, 12)
-+        STORE_IDX(sp, 13)
-+        li  a0, 0
-+        ret
++  return tmr / timer_frequency_in_khz;
++}
 +
-+/*
-+ * int grub_longjmp (grub_jmp_buf env, int val)
-+ */
-+FUNCTION(grub_longjmp)
-+        LOAD_IDX(s0, 0)
-+        LOAD_IDX(s1, 1)
-+        LOAD_IDX(s2, 2)
-+        LOAD_IDX(s3, 3)
-+        LOAD_IDX(s4, 4)
-+        LOAD_IDX(s5, 5)
-+        LOAD_IDX(s6, 6)
-+        LOAD_IDX(s7, 7)
-+        LOAD_IDX(s8, 8)
-+        LOAD_IDX(s9, 9)
-+        LOAD_IDX(s10, 10)
-+        LOAD_IDX(s11, 11)
-+        LOAD_IDX(ra, 12)
-+        LOAD_IDX(sp, 13)
 +
-+        /* Move the return value in place, but return 1 if passed 0. */
-+        beq a1, zero, longjmp_1
-+        mv a0, a1
-+        ret
++void
++grub_machine_init (void)
++{
++  grub_uint64_t time_before, time_after;
 +
-+        longjmp_1:
-+        li a0, 1
-+        ret
-diff --git a/include/grub/riscv32/setjmp.h b/include/grub/riscv32/setjmp.h
++  grub_efi_init ();
++
++  /* Calculate timer frequency */
++  timer_frequency_in_khz = 1;
++  time_before = grub_efi_get_time_ms();
++  grub_efi_stall(1000);
++  time_after = grub_efi_get_time_ms();
++  timer_frequency_in_khz = time_after - time_before;
++
++  grub_install_get_time_ms (grub_efi_get_time_ms);
++}
++
++void
++grub_machine_fini (int flags)
++{
++  if (!(flags & GRUB_LOADER_FLAG_NORETURN))
++    return;
++
++  grub_efi_fini ();
++}
+diff --git a/include/grub/riscv32/efi/memory.h b/include/grub/riscv32/efi/memory.h
 new file mode 100644
-index 000000000..7a0ed0548
+index 000000000..e61c474ff
 --- /dev/null
-+++ b/include/grub/riscv32/setjmp.h
-@@ -0,0 +1,27 @@
++++ b/include/grub/riscv32/efi/memory.h
+@@ -0,0 +1,6 @@
++#ifndef GRUB_MEMORY_CPU_HEADER
++#include <grub/efi/memory.h>
++
++#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffUL
++
++#endif /* ! GRUB_MEMORY_CPU_HEADER */
+diff --git a/include/grub/riscv32/time.h b/include/grub/riscv32/time.h
+new file mode 100644
+index 000000000..f9546ec0e
+--- /dev/null
++++ b/include/grub/riscv32/time.h
+@@ -0,0 +1,28 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2013  Free Software Foundation, Inc.
@@ -174,21 +318,22 @@ index 000000000..7a0ed0548
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#ifndef GRUB_SETJMP_CPU_HEADER
-+#define GRUB_SETJMP_CPU_HEADER	1
++#ifndef KERNEL_CPU_TIME_HEADER
++#define KERNEL_CPU_TIME_HEADER	1
 +
-+typedef unsigned long long grub_jmp_buf[14];
++static __inline void
++grub_cpu_idle (void)
++{
++  /* TODO */
++}
 +
-+int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
-+void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
-+
-+#endif /* ! GRUB_SETJMP_CPU_HEADER */
-diff --git a/include/grub/riscv64/setjmp.h b/include/grub/riscv64/setjmp.h
++#endif /* ! KERNEL_CPU_TIME_HEADER */
+diff --git a/include/grub/riscv32/types.h b/include/grub/riscv32/types.h
 new file mode 100644
-index 000000000..7a0ed0548
+index 000000000..8c90ce2ec
 --- /dev/null
-+++ b/include/grub/riscv64/setjmp.h
-@@ -0,0 +1,27 @@
++++ b/include/grub/riscv32/types.h
+@@ -0,0 +1,34 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2013  Free Software Foundation, Inc.
@@ -207,15 +352,108 @@ index 000000000..7a0ed0548
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#ifndef GRUB_SETJMP_CPU_HEADER
-+#define GRUB_SETJMP_CPU_HEADER	1
++#ifndef GRUB_TYPES_CPU_HEADER
++#define GRUB_TYPES_CPU_HEADER	1
 +
-+typedef unsigned long long grub_jmp_buf[14];
++/* The size of void *.  */
++#define GRUB_TARGET_SIZEOF_VOID_P	4
 +
-+int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
-+void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
++/* The size of long.  */
++#define GRUB_TARGET_SIZEOF_LONG		4
 +
-+#endif /* ! GRUB_SETJMP_CPU_HEADER */
++/* currently only support little-endian.  */
++#undef GRUB_TARGET_WORDS_BIGENDIAN
++
++/* Unaligned accesses can be very slow, so avoid them */
++#undef GRUB_HAVE_UNALIGNED_ACCESS
++
++#endif /* ! GRUB_TYPES_CPU_HEADER */
+diff --git a/include/grub/riscv64/efi/memory.h b/include/grub/riscv64/efi/memory.h
+new file mode 100644
+index 000000000..c6cb32417
+--- /dev/null
++++ b/include/grub/riscv64/efi/memory.h
+@@ -0,0 +1,6 @@
++#ifndef GRUB_MEMORY_CPU_HEADER
++#include <grub/efi/memory.h>
++
++#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL
++
++#endif /* ! GRUB_MEMORY_CPU_HEADER */
+diff --git a/include/grub/riscv64/time.h b/include/grub/riscv64/time.h
+new file mode 100644
+index 000000000..f9546ec0e
+--- /dev/null
++++ b/include/grub/riscv64/time.h
+@@ -0,0 +1,28 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef KERNEL_CPU_TIME_HEADER
++#define KERNEL_CPU_TIME_HEADER	1
++
++static __inline void
++grub_cpu_idle (void)
++{
++  /* TODO */
++}
++
++#endif /* ! KERNEL_CPU_TIME_HEADER */
+diff --git a/include/grub/riscv64/types.h b/include/grub/riscv64/types.h
+new file mode 100644
+index 000000000..8823bc7d8
+--- /dev/null
++++ b/include/grub/riscv64/types.h
+@@ -0,0 +1,34 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_TYPES_CPU_HEADER
++#define GRUB_TYPES_CPU_HEADER	1
++
++/* The size of void *.  */
++#define GRUB_TARGET_SIZEOF_VOID_P	8
++
++/* The size of long.  */
++#define GRUB_TARGET_SIZEOF_LONG		8
++
++/* currently only support little-endian.  */
++#undef GRUB_TARGET_WORDS_BIGENDIAN
++
++/* Unaligned accesses can be very slow, so avoid them */
++#undef GRUB_HAVE_UNALIGNED_ACCESS
++
++#endif /* ! GRUB_TYPES_CPU_HEADER */
 -- 
 2.12.3
 
