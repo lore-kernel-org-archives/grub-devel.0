@@ -1,20 +1,20 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMuxh-0002j7-4y
+	id 1gMuxh-0002jS-Bq
 	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 08:12:05 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41159)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41157)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gMuxZ-0002cU-Tl
+	(envelope-from <agraf@suse.de>) id 1gMuxZ-0002cR-Sd
 	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:12:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gMuxW-0006EK-Ne
+	(envelope-from <agraf@suse.de>) id 1gMuxW-0006DN-Hp
 	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:11:57 -0500
-Received: from mx2.suse.de ([195.135.220.15]:56732 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:56742 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMuxW-0005x5-A2
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMuxW-0005xF-6o
 	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:11:54 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 45BA6B0E7;
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 3211FB0CE;
 	Wed, 14 Nov 2018 13:11:41 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
@@ -27,9 +27,9 @@ Cc: leif.lindholm@linaro.org, Peter Jones <pjones@redhat.com>,
 	"greentime @ andestech . com" <greentime@andestech.com>,
 	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
 	Bin Meng <bmeng.cn@gmail.com>
-Subject: [PATCH v2 05/10] RISC-V: Add early startup code
-Date: Wed, 14 Nov 2018 14:11:33 +0100
-Message-Id: <20181114131138.43713-6-agraf@suse.de>
+Subject: [PATCH v2 02/10] PE: Add RISC-V definitions
+Date: Wed, 14 Nov 2018 14:11:30 +0100
+Message-Id: <20181114131138.43713-3-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20181114131138.43713-1-agraf@suse.de>
 References: <20181114131138.43713-1-agraf@suse.de>
@@ -49,72 +49,42 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 14 Nov 2018 13:12:00 -0000
 
-On entry, we need to save the system table pointer as well as our image
-handle. Add an early startup file that saves them and then brings us
-into our main function.
+The PE format defines magic numbers as well as relocation identifiers for
+RISC-V. Add them to our include file, so we can make use of them.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
+Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- grub-core/kern/riscv/efi/startup.S | 49 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 grub-core/kern/riscv/efi/startup.S
+ include/grub/efi/pe32.h | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/grub-core/kern/riscv/efi/startup.S b/grub-core/kern/riscv/efi/startup.S
-new file mode 100644
-index 000000000..026f99bab
---- /dev/null
-+++ b/grub-core/kern/riscv/efi/startup.S
-@@ -0,0 +1,49 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2013  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/symbol.h>
-+
-+#if __riscv_xlen == 64
-+#define sl		sd
-+#define ll		ld
-+#else
-+#define sl		sw
-+#define ll		lw
-+#endif
-+
-+
-+	.file 	"startup.S"
-+	.text
-+FUNCTION(_start)
-+	/*
-+	 *  EFI_SYSTEM_TABLE and EFI_HANDLE are passed in a1/a0.
-+	 */
-+
-+	ll	a2, efi_image_handle_val
-+	sl	a0, 0(a2)
-+	ll	a2, efi_system_table_val
-+	sl	a1, 0(a2)
-+	ll	a2, grub_main_val
-+	jr	a2
-+grub_main_val:
-+	.quad	EXT_C(grub_main)
-+efi_system_table_val:
-+	.quad	EXT_C(grub_efi_system_table)
-+efi_image_handle_val:
-+	.quad	EXT_C(grub_efi_image_handle)
-+
+diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
+index 7d44732d2..d1359eb66 100644
+--- a/include/grub/efi/pe32.h
++++ b/include/grub/efi/pe32.h
+@@ -70,6 +70,8 @@ struct grub_pe32_coff_header
+ #define GRUB_PE32_MACHINE_X86_64		0x8664
+ #define GRUB_PE32_MACHINE_ARMTHUMB_MIXED	0x01c2
+ #define GRUB_PE32_MACHINE_ARM64			0xAA64
++#define GRUB_PE32_MACHINE_RISCV32		0x5032
++#define GRUB_PE32_MACHINE_RISCV64		0x5064
+ 
+ #define GRUB_PE32_RELOCS_STRIPPED		0x0001
+ #define GRUB_PE32_EXECUTABLE_IMAGE		0x0002
+@@ -281,9 +283,12 @@ struct grub_pe32_fixup_block
+ #define GRUB_PE32_REL_BASED_HIGHADJ	4
+ #define GRUB_PE32_REL_BASED_MIPS_JMPADDR 5
+ #define GRUB_PE32_REL_BASED_ARM_MOV32A  5
++#define GRUB_PE32_REL_BASED_RISCV_HI20	5
+ #define GRUB_PE32_REL_BASED_SECTION	6
+ #define GRUB_PE32_REL_BASED_REL		7
+ #define GRUB_PE32_REL_BASED_ARM_MOV32T  7
++#define GRUB_PE32_REL_BASED_RISCV_LOW12I 7
++#define GRUB_PE32_REL_BASED_RISCV_LOW12S 8
+ #define GRUB_PE32_REL_BASED_IA64_IMM64	9
+ #define GRUB_PE32_REL_BASED_DIR64	10
+ #define GRUB_PE32_REL_BASED_HIGH3ADJ	11
 -- 
 2.12.3
 
