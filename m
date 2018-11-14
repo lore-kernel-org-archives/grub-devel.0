@@ -1,60 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gN0r0-0000mT-Kx
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 14:29:34 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41212)
+	id 1gN0yj-0003Lt-H4
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 14:37:33 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:43125)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1gN0qx-0000jm-Jd
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:29:32 -0500
+	(envelope-from <matthewgarrett@google.com>) id 1gN0yh-0003Lj-Op
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:37:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1gN0qw-0004tZ-Ii
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:29:31 -0500
-Received: from mail-wr1-x444.google.com ([2a00:1450:4864:20::444]:43895)
+	(envelope-from <matthewgarrett@google.com>) id 1gN0yc-0007t5-A0
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:37:28 -0500
+Received: from mail-it1-x143.google.com ([2607:f8b0:4864:20::143]:55932)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1gN0qw-0004rw-0m
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:29:30 -0500
-Received: by mail-wr1-x444.google.com with SMTP id r10so1053120wrs.10
-	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 11:29:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references;
-	bh=a/mEJg9wqh1E6lQ7qxfFDyyCI5laFJUVbEtQyYHaFWA=;
-	b=ejT082T+IZxyhJ8nV+p6uNghKgnc0wZMDy7k21XuN8v2oD2NDP88MN2Pjryh/6XxcX
-	pKJhP9yU66ehDmkzUXsFMTa0dI8cA6X8NTKHTbxDqRmegVAfP9FwpqERC8RGTrl6LU9v
-	vxqZtE5rSiR0op3I6ulNcxgMBkZqF1/Ug8XAY=
+	(Exim 4.71) (envelope-from <matthewgarrett@google.com>)
+	id 1gN0yZ-0007sO-Dr
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:37:24 -0500
+Received: by mail-it1-x143.google.com with SMTP id o19so16570501itg.5
+	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 11:37:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=PiljlhIbqjvit+Yv6TWg8bVlRWSpEBRk/znEArSajVY=;
+	b=tmR71ZJyYPI1eBlEJ5djj6KhCXdJDuOJA1J+GzRPVzUpoHGRGkueEFUdquhkjpW308
+	0R9aFXI/Gclh3drjEMRGWxhJSzjvhLCVepScUfj74kMq86kCjSyN+kdmUSss5TzVo24m
+	ZtCbhifxKLyjgWU6ItoEF//VaB/iNHuq9jYuZPwn0s8CQ7sOVCkAi5adMx2LfHSWZFLf
+	lpRIB/M8u6WUwKdiFJRuENzn/WRky2bpEkfgXgwplpUJTUpkBE9MMo8ZN2enQrFTPMJC
+	qcp0LOfVcYKNM/TCjeSwQTqNujLwAPl6PVS7mMSzkW8MhzQKz3W1tKDCBBX6NaaBLHym
+	3Ljw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references;
-	bh=a/mEJg9wqh1E6lQ7qxfFDyyCI5laFJUVbEtQyYHaFWA=;
-	b=nWwlkCmAe9LxXN+7PJ1j+JXJuz3AJOTGqjUHay+NSUhCk8IB5o7rJlav2mY/DjlLua
-	/FGtweaUAN8L04K9oGu9V6y+m151mqj6YT3oFKWMoKhb5pccFpyh5NT3RtaVFTOM6xLa
-	ZGt4Vol9uTb71aP7ZF201oalw3CfQbsF2jkSXQRFrPpMDoAOfvPjwAwXS5A2MpqYJSDb
-	unz+Wgh465WWc0F828Qj0ECLsjn/uzr0EqD4mSVtpxHdoB5oAl/Ez1YFGrm5yL92R1if
-	gAYkB+r7fiXH04XIekTbcKk8x1NV/Azit99QxEespRrb8ycHU5Q0wiOZTTBAUY8wL1Xz
-	sFow==
-X-Gm-Message-State: AGRZ1gJC/nlVvT/pxmmOqRz9lZZyYOrMi8tqOQ0vpDQVLcd84+L3C/le
-	36Eg+k2BOhegV4dftT77GBJMgdxPExSGUQ==
-X-Google-Smtp-Source: AJdET5d57W7veBmwxHLBNwxNaUpisph+RsRHKJpny1TC/bYuxieQFSDgKRNdwxnIXBDrSAB7J4SXew==
-X-Received: by 2002:a5d:6a8d:: with SMTP id
-	s13-v6mr3212227wru.179.1542223767132; 
-	Wed, 14 Nov 2018 11:29:27 -0800 (PST)
-Received: from vanye.hemma.eciton.net
-	(cpc92302-cmbg19-2-0-cust304.5-4.cable.virginm.net. [82.1.209.49])
-	by smtp.gmail.com with ESMTPSA id 127sm6260278wmb.4.2018.11.14.11.29.25
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Wed, 14 Nov 2018 11:29:25 -0800 (PST)
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: grub-devel@gnu.org
-Cc: dkiper@net-space.pl
-Subject: [PATCH 4/5] arm64/efi: fix breakage caused by verifiers
-Date: Wed, 14 Nov 2018 19:29:18 +0000
-Message-Id: <20181114192919.24655-5-leif.lindholm@linaro.org>
-X-Mailer: git-send-email 2.11.0
-In-Reply-To: <20181114192919.24655-1-leif.lindholm@linaro.org>
-References: <20181114192919.24655-1-leif.lindholm@linaro.org>
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=PiljlhIbqjvit+Yv6TWg8bVlRWSpEBRk/znEArSajVY=;
+	b=iOhGG//VNgtZbZ+U4Z/vHAyGYt0polLe7vH1VXSvvDJt9Ot708WNp3BXFyB0Z9Tyv8
+	2Q0O6dxL7X/OVFfV8vuK7+yBw16zhfoMQTMYRI0UZay3aI3aIkxOFVb5VOZaJOLFX9iw
+	HXovQQhe9sl3Nx2Quh2lAAfCDU+tCS9dXLb2cczpGB7qiTyOCvO+//GZuej4e0fSKE9G
+	21BXcIFoZmiYTv6NO7kZib6DECRUr7cGIP07gvYEb4loWXOWBLLe2SFs3QOvMV7bqrPd
+	cvP76YMAfoIVw+frY4N0JkEfZRN2nJ6D9+XcT6tz/bD/Ca8MN491TW8TCqVeXOHaMzb1
+	Tm4A==
+X-Gm-Message-State: AGRZ1gJNKDgPltfuRJPfAuVsZ3CTlIVvFEaY9dlDnqbRtZoP4U63fu1t
+	nieeaouc0RHyFFgQipNlGBGAwBmhd/AxHiTX0H9dKTHk3b8BdA==
+X-Google-Smtp-Source: AJdET5eZw9QElGDdRbBjkvzq/Fje0vfJkwZ3XVOATaBYuWaH7FyiKe8yt/CLShMFQMbmGJIMpPtG2zLQOJW0IWicZmo=
+X-Received: by 2002:a02:780c:: with SMTP id p12-v6mr3022403jac.6.1542224240475;
+	Wed, 14 Nov 2018 11:37:20 -0800 (PST)
+MIME-Version: 1.0
+References: <20181109234103.207730-1-matthewgarrett@google.com>
+	<20181114164512.pqwt25qx4wyq7xd3@tomti.i.net-space.pl>
+In-Reply-To: <20181114164512.pqwt25qx4wyq7xd3@tomti.i.net-space.pl>
+From: Matthew Garrett <mjg59@google.com>
+Date: Thu, 15 Nov 2018 08:37:07 +1300
+Message-ID: <CACdnJusfv9knJEYFqcq4ycFEh6uKa3mPDvf6Eq-Hg8SS6RocSg@mail.gmail.com>
+Subject: Re: [PATCH 1/3] verifiers: Verify commands executed by grub
+To: dkiper@net-space.pl
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::444
+X-Received-From: 2607:f8b0:4864:20::143
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -66,38 +65,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 19:29:32 -0000
+X-List-Received-Date: Wed, 14 Nov 2018 19:37:32 -0000
 
-- add variable "err" (used but not defined)
-- add GRUB_FILE_TYPE_LINUX_KERNEL to grub_file_open call
+On Thu, Nov 15, 2018 at 5:45 AM Daniel Kiper <dkiper@net-space.pl> wrote:
+> Except lack of SOB patch LGTM. May I add your SOB before pushing this
+> patch. Or you can repost it with
 
-Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
----
- grub-core/loader/arm64/linux.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-index b8315b53f..c37295c0b 100644
---- a/grub-core/loader/arm64/linux.c
-+++ b/grub-core/loader/arm64/linux.c
-@@ -288,6 +288,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- {
-   grub_file_t file = 0;
-   struct linux_armxx_kernel_header lh;
-+  grub_err_t err;
- 
-   grub_dl_ref (my_mod);
- 
-@@ -297,7 +298,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-       goto fail;
-     }
- 
--  file = grub_file_open (argv[0]);
-+  file = grub_file_open (argv[0], GRUB_FILE_TYPE_LINUX_KERNEL);
-   if (!file)
-     goto fail;
- 
--- 
-2.11.0
-
+Feel free to add my SOB.
 
