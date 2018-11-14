@@ -1,43 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMyZ5-00028D-9t
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 12:02:55 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55824)
+	id 1gMyxH-00057D-CH
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 12:27:55 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35235)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gMyZ2-0001zs-05
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:02:53 -0500
+	(envelope-from <agraf@suse.de>) id 1gMyxF-00056r-C0
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:27:54 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gMyYx-0002UI-TC
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:02:51 -0500
-Received: from mx2.suse.de ([195.135.220.15]:43962 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1gMyxE-0007gs-0d
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:27:53 -0500
+Received: from mx2.suse.de ([195.135.220.15]:48814 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMyYw-0002GC-0Q
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:02:46 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMyxD-0007eP-Hp
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:27:51 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id DE299B11D;
-	Wed, 14 Nov 2018 17:02:22 +0000 (UTC)
-Subject: Re: [PATCH v2 09/10] RISC-V: Add to build system
-To: Bin Meng <bmeng.cn@gmail.com>, schwab@suse.de
-Cc: grub-devel@gnu.org, leif.lindholm@linaro.org, pjones@redhat.com,
-	paul.walmsley@sifive.com, david.abdurachmanov@gmail.com,
-	atish.patra@wdc.com, mchang@suse.com, Alistair.Francis@wdc.com,
-	Lukas Auer <lukas.auer@aisec.fraunhofer.de>, greentime@andestech.com,
-	rickchen36@gmail.com
-References: <20181114131138.43713-1-agraf@suse.de>
-	<20181114131138.43713-10-agraf@suse.de>
-	<CAEUhbmV6GUGRWthdmC7Cv4V2F0Eo3eODejx82VuSOV0w-dhB6Q@mail.gmail.com>
-	<mvm1s7nhe55.fsf@suse.de>
-	<CAEUhbmUs84uZDUnEp8yxg8JdX0Bo2Fz7rELSdkxq1CXMrcqCPA@mail.gmail.com>
+	by mx1.suse.de (Postfix) with ESMTP id 2748DB01D;
+	Wed, 14 Nov 2018 17:27:41 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
-Message-ID: <9b7a7163-83a8-cc2c-4a82-f65619fcc4e3@suse.de>
-Date: Wed, 14 Nov 2018 18:02:21 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.8.0
-MIME-Version: 1.0
-In-Reply-To: <CAEUhbmUs84uZDUnEp8yxg8JdX0Bo2Fz7rELSdkxq1CXMrcqCPA@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: 7bit
-Content-Language: en-US
+To: grub-devel@gnu.org
+Cc: leif.lindholm@linaro.org, Peter Jones <pjones@redhat.com>,
+	Paul Walmsley <paul.walmsley@sifive.com>,
+	David Abdurachmanov <david.abdurachmanov@gmail.com>, atish.patra@wdc.com,
+	schwab@suse.de, Michael Chang <mchang@suse.com>,
+	Alistair Francis <Alistair.Francis@wdc.com>,
+	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
+	"greentime @ andestech . com" <greentime@andestech.com>,
+	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
+	Bin Meng <bmeng.cn@gmail.com>
+Subject: [PATCH v3 10/10] fdt: Add device tree file type
+Date: Wed, 14 Nov 2018 18:27:39 +0100
+Message-Id: <20181114172739.51640-11-agraf@suse.de>
+X-Mailer: git-send-email 2.12.3
+In-Reply-To: <20181114172739.51640-1-agraf@suse.de>
+References: <20181114172739.51640-1-agraf@suse.de>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -52,26 +47,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 17:02:53 -0000
+X-List-Received-Date: Wed, 14 Nov 2018 17:27:54 -0000
 
-On 11/14/2018 04:34 PM, Bin Meng wrote:
-> On Wed, Nov 14, 2018 at 11:28 PM Andreas Schwab <schwab@suse.de> wrote:
->> On Nov 14 2018, Bin Meng <bmeng.cn@gmail.com> wrote:
->>
->>> - use riscv32-* toolchain to build riscv64 target (-m64 required)
->>> - use riscv64-* toolchain to build riscv32 target (-m32 required)
->> riscv does not use -m64/-m32.
->>
-> Ah, yes! I was brain-dead. I actually wanted to say
->
-> - use riscv32-* toolchain to build riscv64 target (riscv32 cpu detected)
-> - use riscv64-* toolchain to build riscv32 target (riscv64 cpu detected)
->
-> and before I hit 'send', I changed it to -m32/-m64. Sorry for the wrong message.
+We now have signature check logic in grub which allows us to treat
+files differently depending on their file type.
 
-So what would you expect instead?
+Mark a loaded device tree as such and treat it like an overlayed ACPI
+table. Both describe hardware, so I suppose their threat level is the
+same.
 
+Signed-off-by: Alexander Graf <agraf@suse.de>
+---
+ grub-core/commands/efi/shim_lock.c | 1 +
+ grub-core/loader/efi/fdt.c         | 2 +-
+ include/grub/file.h                | 2 ++
+ 3 files changed, 4 insertions(+), 1 deletion(-)
 
-Alex
+diff --git a/grub-core/commands/efi/shim_lock.c b/grub-core/commands/efi/shim_lock.c
+index 01246b0fc..90dccb0c7 100644
+--- a/grub-core/commands/efi/shim_lock.c
++++ b/grub-core/commands/efi/shim_lock.c
+@@ -81,6 +81,7 @@ shim_lock_init (grub_file_t io, enum grub_file_type type,
+       /* Fall through. */
+ 
+     case GRUB_FILE_TYPE_ACPI_TABLE:
++    case GRUB_FILE_TYPE_DEVICE_TREE:
+       *flags = GRUB_VERIFY_FLAGS_DEFER_AUTH;
+ 
+       return GRUB_ERR_NONE;
+diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
+index a4c6e8036..d8ebe648e 100644
+--- a/grub-core/loader/efi/fdt.c
++++ b/grub-core/loader/efi/fdt.c
+@@ -123,7 +123,7 @@ grub_cmd_devicetree (grub_command_t cmd __attribute__ ((unused)),
+       return GRUB_ERR_NONE;
+     }
+ 
+-  dtb = grub_file_open (argv[0]);
++  dtb = grub_file_open (argv[0], GRUB_FILE_TYPE_DEVICE_TREE);
+   if (!dtb)
+     goto out;
+ 
+diff --git a/include/grub/file.h b/include/grub/file.h
+index 19dda67f6..b8fb13017 100644
+--- a/include/grub/file.h
++++ b/include/grub/file.h
+@@ -93,6 +93,8 @@ enum grub_file_type
+     GRUB_FILE_TYPE_FILE_ID,
+     /* File holding ACPI table.  */
+     GRUB_FILE_TYPE_ACPI_TABLE,
++    /* File holding Device Tree.  */
++    GRUB_FILE_TYPE_DEVICE_TREE,
+     /* File we intend show to user.  */
+     GRUB_FILE_TYPE_CAT,
+     GRUB_FILE_TYPE_HEXCAT,
+-- 
+2.12.3
 
 
