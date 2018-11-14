@@ -1,39 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMZYj-00059i-Ct
-	for mharc-grub-devel@gnu.org; Tue, 13 Nov 2018 09:20:53 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:47655)
+	id 1gMubE-0000jx-8E
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 07:48:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33528)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gMZYe-00056e-Pz
-	for grub-devel@gnu.org; Tue, 13 Nov 2018 09:20:50 -0500
+	(envelope-from <prvs=849b1dda4=roger.pau@citrix.com>)
+	id 1gMubB-0000hS-Iw
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 07:48:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gMZYb-00033Z-Vg
-	for grub-devel@gnu.org; Tue, 13 Nov 2018 09:20:48 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:37782)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gMZYZ-0002t4-Tj
-	for grub-devel@gnu.org; Tue, 13 Nov 2018 09:20:45 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43954 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1875156AbeKMOTA (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 13 Nov 2018 15:19:00 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Tue, 13 Nov 2018 15:18:58 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Nick Terrell <terrelln@fb.com>
-Cc: David Sterba <dsterba@suse.cz>, kernel-team@fb.com,
-	linux-btrfs@vger.kernel.org, grub-devel@gnu.org
-Subject: Re: [PATCH v5 2/2] btrfs: Add zstd support to grub btrfs
-Message-ID: <20181113141858.3ckjgn4nkywwhs4m@tomti.i.net-space.pl>
-References: <20181112221446.2154944-1-terrelln@fb.com>
-	<20181112221446.2154944-3-terrelln@fb.com>
+	(envelope-from <prvs=849b1dda4=roger.pau@citrix.com>)
+	id 1gMub6-0000Np-Hy
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 07:48:49 -0500
+Received: from smtp.eu.citrix.com ([185.25.65.24]:47686)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <prvs=849b1dda4=roger.pau@citrix.com>)
+	id 1gMub4-0000Hl-HM
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 07:48:43 -0500
+X-IronPort-AV: E=Sophos;i="5.56,232,1539648000"; d="scan'208";a="81843435"
+Date: Wed, 14 Nov 2018 13:48:28 +0100
+From: Roger Pau =?utf-8?B?TW9ubsOp?= <roger.pau@citrix.com>
+To: Juergen Gross <jgross@suse.com>
+CC: <grub-devel@gnu.org>, <hans@knorrie.org>, <phcoder@gmail.com>,
+	<daniel.kiper@oracle.com>, <xen-devel@lists.xen.org>
+Subject: Re: [Xen-devel] [PATCH v4 12/19] xen: add PCI MMIO areas to memory map
+Message-ID: <20181114124828.5syvjttcn4hrppol@mac>
+References: <20181102123738.16395-1-jgross@suse.com>
+	<20181102123738.16395-13-jgross@suse.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="iso-8859-1"
 Content-Disposition: inline
-In-Reply-To: <20181112221446.2154944-3-terrelln@fb.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20181102123738.16395-13-jgross@suse.com>
+User-Agent: NeoMutt/20180716
+X-ClientProxiedBy: AMSPEX02CAS02.citrite.net (10.69.22.113) To
+	AMSPEX02CL02.citrite.net (10.69.22.126)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 185.25.65.24
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,275 +47,116 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 13 Nov 2018 14:20:50 -0000
+X-List-Received-Date: Wed, 14 Nov 2018 12:48:50 -0000
 
-On Mon, Nov 12, 2018 at 02:14:46PM -0800, Nick Terrell wrote:
-> - Adds zstd support to the btrfs module.
-> - Adds a test case for btrfs zstd support.
-> - Changes top_srcdir to srcdir in the btrfs module's lzo include
->   following comments from Daniel Kiper about the zstd include.
->
-> Tested on Ubuntu-18.04 with a btrfs /boot partition with and without zstd
-> compression. A test case was also added to the test suite that fails before
-> the patch, and passes after.
->
-> Signed-off-by: Nick Terrell <terrelln@fb.com>
+On Fri, Nov 02, 2018 at 01:37:31PM +0100, Juergen Gross wrote:
+> Add possible PCI space MMIO areas as "Reserved" to the memory map in
+> order to avoid using those areas for special Xen pages later.
 
-Code mostly LGTM. However, coding style in grub-core/fs/btrfs.c is
-largely incorrect. Please take a look below.
+TBH, I'm not sure this is the best way to solve the issues related to
+where to map stuff in the physmap without colliding with either
+emulated or passed through MMIO regions.
 
+IMO I think the guest should be able to query this from Xen, overall I
+would defer this patch until there's a discussion about where to map
+stuff safely in the physmap for autotranslated guests.
+
+> Signed-off-by: Juergen Gross <jgross@suse.com>
 > ---
-> v1 -> v2:
-> - Fix comments from Daniel Kiper.
->
-> v2 -> v3:
-> - Use grub_error() to set grub_errno in grub_btrfs_zstd_decompress().
-> - Fix style and formatting comments.
->
-> v3 -> v4:
-> - Use attribute unused.
->
-> v4 -> v5:
-> - Add zstd's module.c to Makefile.util.def.
-> - Clarify some error logging.
-> - Explain why I changed lzo's include.
->
->  Makefile.util.def            |  11 +++-
->  grub-core/Makefile.core.def  |   2 +-
->  grub-core/fs/btrfs.c         | 108 ++++++++++++++++++++++++++++++++++-
->  tests/btrfs_test.in          |   1 +
->  tests/util/grub-fs-tester.in |   2 +-
->  5 files changed, 120 insertions(+), 4 deletions(-)
->
-> diff --git a/Makefile.util.def b/Makefile.util.def
-> index 9ae45f351..a0495a87f 100644
-> --- a/Makefile.util.def
-> +++ b/Makefile.util.def
-> @@ -54,7 +54,7 @@ library = {
->  library = {
->    name = libgrubmods.a;
->    cflags = '-fno-builtin -Wno-undef';
-> -  cppflags = '-I$(top_srcdir)/grub-core/lib/minilzo -I$(srcdir)/grub-core/lib/xzembed -DMINILZO_HAVE_CONFIG_H';
-> +  cppflags = '-I$(srcdir)/grub-core/lib/minilzo -I$(srcdir)/grub-core/lib/xzembed -I$(srcdir)/grub-core/lib/zstd -DMINILZO_HAVE_CONFIG_H';
->
->    common_nodist = grub_script.tab.c;
->    common_nodist = grub_script.yy.c;
-> @@ -165,6 +165,15 @@ library = {
->    common = grub-core/lib/xzembed/xz_dec_bcj.c;
->    common = grub-core/lib/xzembed/xz_dec_lzma2.c;
->    common = grub-core/lib/xzembed/xz_dec_stream.c;
-> +  common = grub-core/lib/zstd/debug.c;
-> +  common = grub-core/lib/zstd/entropy_common.c;
-> +  common = grub-core/lib/zstd/error_private.c;
-> +  common = grub-core/lib/zstd/fse_decompress.c;
-> +  common = grub-core/lib/zstd/huf_decompress.c;
-> +  common = grub-core/lib/zstd/module.c;
-> +  common = grub-core/lib/zstd/xxhash.c;
-> +  common = grub-core/lib/zstd/zstd_common.c;
-> +  common = grub-core/lib/zstd/zstd_decompress.c;
->  };
->
->  program = {
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 829e7bb57..2d75c4daf 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -1291,7 +1291,7 @@ module = {
->    common = fs/btrfs.c;
->    common = lib/crc.c;
->    cflags = '$(CFLAGS_POSIX) -Wno-undef';
-> -  cppflags = '-I$(srcdir)/lib/posix_wrap -I$(srcdir)/lib/minilzo -DMINILZO_HAVE_CONFIG_H';
-> +  cppflags = '-I$(srcdir)/lib/posix_wrap -I$(srcdir)/lib/minilzo -I$(srcdir)/lib/zstd -DMINILZO_HAVE_CONFIG_H';
->  };
->
->  module = {
-> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> index cac9ef588..59198f17a 100644
-> --- a/grub-core/fs/btrfs.c
-> +++ b/grub-core/fs/btrfs.c
-> @@ -17,6 +17,8 @@
->   *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
->   */
->
-> +#define ZSTD_STATIC_LINKING_ONLY
-
-Hmmm... AIUI this disables some external references but the name of
-constant is confusing. Could you add a comment before it? Just what
-it does here.
-
-> +
->  #include <grub/err.h>
->  #include <grub/file.h>
+> V4: new patch (Roger Pau Monné)
+> ---
+>  grub-core/kern/i386/xen/pvh.c | 70 +++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 70 insertions(+)
+> 
+> diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.c
+> index 58e6fefd5..442351d1d 100644
+> --- a/grub-core/kern/i386/xen/pvh.c
+> +++ b/grub-core/kern/i386/xen/pvh.c
+> @@ -20,6 +20,7 @@
+>  #include <grub/misc.h>
+>  #include <grub/memory.h>
 >  #include <grub/mm.h>
-> @@ -27,6 +29,7 @@
->  #include <grub/lib/crc.h>
->  #include <grub/deflate.h>
->  #include <minilzo.h>
-> +#include <zstd.h>
->  #include <grub/i18n.h>
->  #include <grub/btrfs.h>
->  #include <grub/crypto.h>
-> @@ -47,6 +50,9 @@ GRUB_MOD_LICENSE ("GPLv3+");
->  #define GRUB_BTRFS_LZO_BLOCK_MAX_CSIZE (GRUB_BTRFS_LZO_BLOCK_SIZE + \
->  				     (GRUB_BTRFS_LZO_BLOCK_SIZE / 16) + 64 + 3)
->
-> +#define ZSTD_BTRFS_MAX_WINDOWLOG 17
-> +#define ZSTD_BTRFS_MAX_INPUT     (1 << ZSTD_BTRFS_MAX_WINDOWLOG)
-> +
->  typedef grub_uint8_t grub_btrfs_checksum_t[0x20];
->  typedef grub_uint16_t grub_btrfs_uuid_t[8];
->
-> @@ -217,6 +223,7 @@ struct grub_btrfs_extent_data
->  #define GRUB_BTRFS_COMPRESSION_NONE 0
->  #define GRUB_BTRFS_COMPRESSION_ZLIB 1
->  #define GRUB_BTRFS_COMPRESSION_LZO  2
-> +#define GRUB_BTRFS_COMPRESSION_ZSTD 3
->
->  #define GRUB_BTRFS_OBJECT_ID_CHUNK 0x100
->
-> @@ -1216,6 +1223,91 @@ grub_btrfs_read_inode (struct grub_btrfs_data *data,
->    return grub_btrfs_read_logical (data, elemaddr, inode, sizeof (*inode), 0);
+> +#include <grub/pci.h>
+>  #include <grub/i386/cpuid.h>
+>  #include <grub/i386/io.h>
+>  #include <grub/xen.h>
+> @@ -170,6 +171,73 @@ grub_xen_sort_mmap (void)
+>      }
 >  }
->
-> +static void* grub_zstd_malloc (void* state __attribute__((unused)), size_t size)
+>  
+> +static grub_uint64_t
+> +grub_xen_pci_read (grub_pci_address_t addr, grub_uint32_t is_64bit)
 > +{
-> +	return grub_malloc (size);
-
-Four spaces instead of tab.
-
+> +  grub_uint64_t val;
+> +
+> +  val = grub_pci_read (addr);
+> +  if (is_64bit)
+> +    {
+> +      addr += sizeof (grub_uint32_t);
+> +      val |= ((grub_uint64_t) grub_pci_read (addr)) << 32;
+> +    }
+> +
+> +  return val;
 > +}
 > +
-> +static void grub_zstd_free (void* state __attribute__((unused)), void* address)
+> +static void
+> +grub_xen_pci_write (grub_pci_address_t addr, grub_uint64_t val,
+> +		    grub_uint32_t is_64bit)
 > +{
-> +	return grub_free (address);
-
-Ditto.
-
+> +  grub_pci_write (addr, (grub_uint32_t) val);
+> +  if (is_64bit)
+> +    {
+> +      addr += sizeof (grub_uint32_t);
+> +      grub_pci_write (addr, val >> 32);
+> +    }
 > +}
 > +
-> +static ZSTD_customMem grub_zstd_allocator (void)
+> +static int
+> +grub_xen_pci_mmap (grub_pci_device_t dev,
+> +		   grub_pci_id_t pciid __attribute__ ((unused)),
+> +		   void *data __attribute__ ((unused)))
 > +{
-> +	ZSTD_customMem allocator;
+> +  int reg;
+> +  grub_pci_address_t addr;
+> +  grub_uint32_t val;
+> +  grub_uint64_t mmio_addr, mmio_size;
 > +
-> +	allocator.customAlloc = &grub_zstd_malloc;
-> +	allocator.customFree = &grub_zstd_free;
-> +	allocator.opaque = NULL;
+> +  if (nr_map_entries == ARRAY_SIZE (map))
+> +    return 1;
 > +
-> +	return allocator;
-
-Like above and below... Leading tabs can be used if there are more than 8 spaces.
-
-> +}
+> +  for (reg = GRUB_PCI_REG_ADDRESSES; reg < GRUB_PCI_REG_CIS_POINTER;
+> +       reg += sizeof (grub_uint32_t))
+> +    {
+> +      addr = grub_pci_make_address (dev, reg);
+> +      val = grub_pci_read (addr);
+> +      if (val == 0 ||
+> +	  (val & GRUB_PCI_ADDR_SPACE_MASK) != GRUB_PCI_ADDR_SPACE_MEMORY)
+> +	continue;
 > +
-> +static grub_ssize_t
-> +grub_btrfs_zstd_decompress (char *ibuf, grub_size_t isize, grub_off_t off,
-> +			    char *obuf, grub_size_t osize)
-> +{
-> +	void *allocated = NULL;
-> +	char *otmpbuf = obuf;
-> +	grub_size_t otmpsize = osize;
-> +	ZSTD_DCtx *dctx = NULL;
-> +	grub_size_t zstd_ret;
-> +	grub_ssize_t ret = -1;
-> +
-> +	/*
-> +	 * Zstd will fail if it can't fit the entire output in the destination
-> +	 * buffer, so if osize isn't large enough, allocate a temporary buffer.
-> +	 */
+> +      val &= GRUB_PCI_ADDR_MEM_TYPE_MASK;
+> +      mmio_addr = grub_xen_pci_read (addr, val);
+> +      grub_xen_pci_write (addr, ~0ULL, val);
 
-Except leading tabs comments are good.
+You should make sure memory decoding is disabled on the command
+register before sizing the BARs.
 
-> +	if (otmpsize < ZSTD_BTRFS_MAX_INPUT) {
+> +      mmio_size = ~(grub_xen_pci_read (addr, val) & ~0x0fULL) + 1;
 
-Curly bracket is in wrong place.
+Isn't there a define for this 0xf value?
 
-> +		allocated = grub_malloc (ZSTD_BTRFS_MAX_INPUT);
-> +		if (!allocated) {
+> +      grub_xen_pci_write (addr, mmio_addr, val);
 
-Ditto.
+I've come across BARs with size 0, which will just waste an entry in
+the physmap here.
 
-> +			grub_error (GRUB_ERR_OUT_OF_MEMORY, "failed to allocate a zstd buffer");
-> +			goto err;
-> +		}
+> +      map[nr_map_entries].type = GRUB_MEMORY_RESERVED;
+> +      map[nr_map_entries].addr = mmio_addr;
+> +      map[nr_map_entries].len = mmio_size;
+> +      nr_map_entries++;
 
-Ditto.
+Also, I'm not sure about the size of the map array, but keep in mind
+big systems can have a huge amount of PCI devices (and thus BARs) and
+could likely overrun the array?
 
-> +		otmpbuf = (char*)allocated;
-> +		otmpsize = ZSTD_BTRFS_MAX_INPUT;
-> +	}
-
-Ditto and below...
-
-> +	/* Create the ZSTD_DCtx. */
-> +	dctx = ZSTD_createDCtx_advanced (grub_zstd_allocator ());
-> +	if (!dctx) {
-> +		/* ZSTD_createDCtx_advanced() only fails if it is out of memory. */
-> +		grub_error (GRUB_ERR_OUT_OF_MEMORY, "failed to create a zstd context");
-> +		goto err;
-> +	}
-> +
-> +	/*
-> +	 * Get the real input size, there may be junk at the
-> +	 * end of the frame.
-> +	 */
-> +	isize = ZSTD_findFrameCompressedSize (ibuf, isize);
-> +	if (ZSTD_isError (isize)) {
-> +		grub_error (GRUB_ERR_BAD_COMPRESSED_DATA, "zstd data corrupted");
-> +		goto err;
-> +	}
-> +
-> +	/* Decompress and check for errors. */
-> +	zstd_ret = ZSTD_decompressDCtx (dctx, otmpbuf, otmpsize, ibuf, isize);
-> +	if (ZSTD_isError (zstd_ret)) {
-> +		grub_error (GRUB_ERR_BAD_COMPRESSED_DATA, "zstd data corrupted");
-> +		goto err;
-> +	}
-> +
-> +	/*
-> +	 * Move the requested data into the obuf. obuf may be equal
-> +	 * to otmpbuf, which is why grub_memmove() is required.
-> +	 */
-> +	grub_memmove (obuf, otmpbuf + off, osize);
-> +	ret = osize;
-> +
-> +err:
-> +	grub_free (allocated);
-> +	ZSTD_freeDCtx (dctx);
-> +
-> +	return ret;
-> +}
-> +
->  static grub_ssize_t
->  grub_btrfs_lzo_decompress(char *ibuf, grub_size_t isize, grub_off_t off,
->  			  char *obuf, grub_size_t osize)
-> @@ -1391,7 +1483,8 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
->
->        if (data->extent->compression != GRUB_BTRFS_COMPRESSION_NONE
->  	  && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZLIB
-> -	  && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO)
-> +	  && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO
-> +	  && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZSTD)
->  	{
->  	  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
->  		      "compression type 0x%x not supported",
-> @@ -1431,6 +1524,15 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
->  		  != (grub_ssize_t) csize)
->  		return -1;
->  	    }
-> +	  else if (data->extent->compression == GRUB_BTRFS_COMPRESSION_ZSTD)
-> +	    {
-
-...and here it is OK.
-
-> +	      if (grub_btrfs_zstd_decompress(data->extent->inl, data->extsize -
-> +					     ((grub_uint8_t *) data->extent->inl
-> +					      - (grub_uint8_t *) data->extent),
-> +					     extoff, buf, csize)
-> +		  != (grub_ssize_t) csize)
-> +		return -1;
-> +	    }
-
-Same here.
-
-Daniel
+Thanks, Roger.
 
