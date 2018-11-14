@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMwrf-0006I2-Q4
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 10:13:59 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49046)
+	id 1gMwrg-0006IS-0m
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 10:14:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48704)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bmeng.cn@gmail.com>) id 1gMwqr-0005lS-2U
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:13:09 -0500
+	(envelope-from <bmeng.cn@gmail.com>) id 1gMwqO-0005bZ-Rq
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:12:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bmeng.cn@gmail.com>) id 1gMwqp-0007Xp-Nw
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:13:08 -0500
-Received: from mail-ed1-x544.google.com ([2a00:1450:4864:20::544]:37568)
+	(envelope-from <bmeng.cn@gmail.com>) id 1gMwqL-0006jW-Fx
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:12:38 -0500
+Received: from mail-ed1-x541.google.com ([2a00:1450:4864:20::541]:39455)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <bmeng.cn@gmail.com>) id 1gMwqp-0007Vi-GE
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:13:07 -0500
-Received: by mail-ed1-x544.google.com with SMTP id h15so9173439edb.4
-	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 07:13:07 -0800 (PST)
+	(Exim 4.71) (envelope-from <bmeng.cn@gmail.com>) id 1gMwqL-0006em-73
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:12:37 -0500
+Received: by mail-ed1-x541.google.com with SMTP id b14so11439918edt.6
+	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 07:12:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=IRBzgNFEv+0xCUiAk68MuHYFd8U+/Vq2SD3z/N6WRPo=;
-	b=RVqJwukTRMoRuI7/V6F52IBVyamrD84QRQH0BRCCaPuZkVZBqQcxK5PYYAGink86z7
-	h7BwXmRAFd5ETCKUrC8df10cV58vcarSW5ITyQQBbesQ8Wzu2Prtumt2JIeWZoXulS1O
-	l2iuZm/o7C09VgDHTdpmOisLhO43dAKkjjnhveYUdTLgyXYnGGF+R9JjKZOfF/uoGBVG
-	TD9RUwrL2t8lgZW++/sRNRrcBBgT/8sj7Qnh5/Dbv4ctYnAaV0ETCsRCrHOLXBqbgfM6
-	8LBI3haeD4XWwD6eB0X5LyDRitx/HOg4Zj0BuvYKn1cHlbzjwIek11z4Q9eI+371+HFJ
-	ZWAw==
+	:cc; bh=krjJ+KZ6op0e9bwonVCnoucyYwmlPTcJjnRbEbf7jmg=;
+	b=T28wbaWPerpP5+RIAxuOAChYuUXDAYrrFFgdeEr2x9dDRPogtJWqS5FzdSv1czGrR1
+	yNzPHNA2TBypSvVoHiezDFJt20PUJn2bFp/vushwOlpoUNjGs3AHtlgaF+qokrvYsi/P
+	R2QFl4a26ZI2qyzCP9uNBm9+uQH9+AyQWDoCI77qbSKn9/7E2uKxYzlx9g4dyCfeBk4C
+	yEYhyqvMCCL7/PmzqvCNN3gdpBAUQ3Pld4zhJezUyNTcAQllkKQPl+l+gNjC2WOlNylJ
+	k3/qwEzb8wy6i0KTPSmzXm32fq7lRRmHpuXWQi1iQML4g7Ex7+KT8XmbsrY6IqU6LCzo
+	wwRA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to:cc;
-	bh=IRBzgNFEv+0xCUiAk68MuHYFd8U+/Vq2SD3z/N6WRPo=;
-	b=eer1VhZQr2Eh4vQ3R6IgkNJt6gdfkIPthCH+Hl9cJeHWFfDqobQwci++xmaZONiSnb
-	Npen0iwSjtusPZGcJedplo3imS5wzv6mCv1qUfGQg2iiNznKymG6ZP999K2NEdqW35am
-	K3n377M/s5CYh/xY1DD0CpptuvUZPIq929ZwtoTumYD7y5d9WePRHVUJ+DUK1IULKfwh
-	FhrhUmUdROtR4Wpftp5dmp6/Xp6LONIPSUe2EBXJOJlR9Y6AJeQ9d2/IOZThBsRqgwmY
-	ALRwjX2PUFeO4Vj8299008j1eTfjX1VYEQIek3DDvEQZ1sB+Qz1iTinU/JfKTum3UkDY
-	5aXQ==
-X-Gm-Message-State: AGRZ1gIgWsAQ6++yP6Q6Xu9I6XOkOqV/2Sq82rMd3ZCgsUous5sDMtaq
-	eWtfFPHmtGJ7ZvyZv/xqf2LauVVigftZy80V7hM=
-X-Google-Smtp-Source: AJdET5egpFyalc1HsmXxAHmIJnwlPg4zYs2Nf2XzPTLqAWU+27alqUKnsIUlvdWFg/Y4SSOftisx/A/iFd9a+VtKbmQ=
-X-Received: by 2002:a05:6402:1347:: with SMTP id
-	y7mr2540787edw.114.1542208386245; 
-	Wed, 14 Nov 2018 07:13:06 -0800 (PST)
+	bh=krjJ+KZ6op0e9bwonVCnoucyYwmlPTcJjnRbEbf7jmg=;
+	b=W9Kzq4uG0jWhbJgY3zd1HIJJ334TvK0lG1PmknYUIXtslntt5m/X1IAzkYfCHMVrJe
+	I+RnLhu8SPwC6dqH9Zfl9ueLm9+Y2Sg3bCg+o+Jchfk9aqcq/TILE7Tbpr8LWluyVuQu
+	tIbrFdLPuscd3f49TJTodyCi70kq7VmDKe3wyVPzDimpyNbs+wgmsDDHQ5wHiEo61bXw
+	OFD2FD/7nCH1F0SsNjawLppUqrMI5ofPk5YjXWgHyJkul+ovvMFazzeUqBdNJ0wCCOCY
+	Z+sxmeHnHTYuJAVM69UJ/SIGuotVJUVWWbqk67Og+UTrbhGku4n0E6matBdTv+EnkUbJ
+	KxPw==
+X-Gm-Message-State: AGRZ1gI2XqO2XDtf/sJseQCClTaVAYgrOgq0aLqCCY35dUmRn86AIpty
+	diEKF8ZhDUOA5F4IKamiS8N89hyn+7EiEMdrYbc=
+X-Google-Smtp-Source: AJdET5eT4F9waOurL1N/iruq5RTCcMBLI5nbWcq73Inh1bheg+MGirLZRjtDXIUCpTN/6CAFVXz5oM1e2KYu80Lf+1Y=
+X-Received: by 2002:a50:de47:: with SMTP id
+	a7-v6mr2458367edl.245.1542208354828; 
+	Wed, 14 Nov 2018 07:12:34 -0800 (PST)
 MIME-Version: 1.0
 References: <20181114131138.43713-1-agraf@suse.de>
-	<20181114131138.43713-10-agraf@suse.de>
-In-Reply-To: <20181114131138.43713-10-agraf@suse.de>
+	<20181114131138.43713-6-agraf@suse.de>
+In-Reply-To: <20181114131138.43713-6-agraf@suse.de>
 From: Bin Meng <bmeng.cn@gmail.com>
-Date: Wed, 14 Nov 2018 23:12:54 +0800
-Message-ID: <CAEUhbmV6GUGRWthdmC7Cv4V2F0Eo3eODejx82VuSOV0w-dhB6Q@mail.gmail.com>
-Subject: Re: [PATCH v2 09/10] RISC-V: Add to build system
+Date: Wed, 14 Nov 2018 23:12:23 +0800
+Message-ID: <CAEUhbmWPqUw-LVZYPed5SCcCgMz5SR7Q4puANTy3vrsi9Uej1A@mail.gmail.com>
+Subject: Re: [PATCH v2 05/10] RISC-V: Add early startup code
 To: Alexander Graf <agraf@suse.de>
 Cc: grub-devel@gnu.org, leif.lindholm@linaro.org, pjones@redhat.com, 
 	paul.walmsley@sifive.com, david.abdurachmanov@gmail.com,
@@ -58,7 +58,7 @@ Cc: grub-devel@gnu.org, leif.lindholm@linaro.org, pjones@redhat.com,
 Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::544
+X-Received-From: 2a00:1450:4864:20::541
 X-Mailman-Approved-At: Wed, 14 Nov 2018 10:13:57 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
@@ -71,49 +71,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 15:13:09 -0000
-
-Hi Alex,
+X-List-Received-Date: Wed, 14 Nov 2018 15:12:41 -0000
 
 On Wed, Nov 14, 2018 at 9:11 PM Alexander Graf <agraf@suse.de> wrote:
 >
-> This patch adds support for RISC-V to the grub build system. With this
-> patch, I can successfully build grub on RISC-V as a UEFI application.
+> On entry, we need to save the system table pointer as well as our image
+> handle. Add an early startup file that saves them and then brings us
+> into our main function.
 >
 > Signed-off-by: Alexander Graf <agraf@suse.de>
 > Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 > ---
->  configure.ac                 | 28 ++++++++++++++++++++++++++--
->  gentpl.py                    |  9 ++++++---
->  grub-core/Makefile.am        | 12 ++++++++++++
->  grub-core/Makefile.core.def  | 29 +++++++++++++++++++++++++++++
->  grub-core/commands/file.c    | 14 +++++++++++++-
->  grub-core/kern/compiler-rt.c |  3 ++-
->  grub-core/kern/efi/mm.c      |  2 +-
->  grub-core/kern/emu/cache.c   |  6 ++++++
->  grub-core/kern/emu/cache_s.S |  1 +
->  grub-core/kern/emu/lite.c    |  2 ++
->  grub-core/lib/efi/halt.c     |  3 ++-
->  grub-core/lib/setjmp.S       |  2 ++
->  include/grub/compiler-rt.h   |  6 ++++--
->  include/grub/efi/api.h       |  3 ++-
->  include/grub/efi/efi.h       |  2 +-
->  include/grub/util/install.h  |  2 ++
->  util/grub-install-common.c   |  2 ++
->  util/grub-install.c          | 28 ++++++++++++++++++++++++++++
->  util/grub-mknetdir.c         |  4 +++-
->  util/grub-mkrescue.c         | 16 +++++++++++++++-
->  util/mkimage.c               | 32 ++++++++++++++++++++++++++++++++
->  21 files changed, 191 insertions(+), 15 deletions(-)
+>  grub-core/kern/riscv/efi/startup.S | 49 ++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 49 insertions(+)
+>  create mode 100644 grub-core/kern/riscv/efi/startup.S
 >
 
-This patch currently does not handle the following configuration:
-
-- use riscv32-* toolchain to build riscv64 target (-m64 required)
-- use riscv64-* toolchain to build riscv32 target (-m32 required)
-
-Can you please add the missing bits in configure.ac?
-
-Regards,
-Bin
+Reviewed-by: Bin Meng <bmeng.cn@gmail.com>
+Tested via 'bootefi' command from U-Boot on QEMU riscv64
+Tested-by: Bin Meng <bmeng.cn@gmail.com>
 
