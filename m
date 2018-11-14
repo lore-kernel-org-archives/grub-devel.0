@@ -1,74 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMx8G-00054O-HU
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 10:31:08 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54387)
+	id 1gMxBM-0006wL-IT
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 10:34:20 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55320)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gMx8C-00052H-EV
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:31:06 -0500
+	(envelope-from <bmeng.cn@gmail.com>) id 1gMxBK-0006uY-95
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:34:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gMx88-0002WK-KX
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:31:04 -0500
-Received: from aserp2120.oracle.com ([141.146.126.78]:41628)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1gMx86-0002Ju-Kk
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:31:00 -0500
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
-	by aserp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	wAEFO1WI041521; Wed, 14 Nov 2018 15:30:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	content-transfer-encoding : in-reply-to; s=corp-2018-07-02;
-	bh=jiwvr3SXHAyJ1I26jwdt13kJWI19Arar861yLledCEE=;
-	b=x66AgzGxvmp2AOtPM1ZffBLtWOtfSW/VFxGFheaPnlK9rOyfoBSicSczX8jgLizMFK91
-	BH4M+BbAyBziy458DjxDZuIG1RcSDxH+mtaiFd48Id3O/Lp3Z8huQCujL+OEx0afbu2J
-	ou95Ha0cHf83pFH4s08o3cvNjxV0etEsLw1AiHT9miOZtoR+ey57KyYfoWMQNXVE6zLz
-	5cp4O0mc5bLVB0BK+oG7w9r54+qAeuWoStElGqSPAePaQarZScx5Eg+FksspqUy0JOra
-	NpXGm4l7z6z2uZwwwiiML3cs6KCrFuXPqZ0eQNdX35wF48ykb0bRtVJpoR8MHKIfgMZs
-	TA== 
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by aserp2120.oracle.com with ESMTP id 2nr7cs45d4-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 14 Nov 2018 15:30:41 +0000
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id wAEFUdge026870
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Wed, 14 Nov 2018 15:30:41 GMT
-Received: from abhmp0004.oracle.com (abhmp0004.oracle.com [141.146.116.10])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id wAEFUb3m002250;
-	Wed, 14 Nov 2018 15:30:37 GMT
-Received: from tomti.i.net-space.pl (/10.175.215.95)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Wed, 14 Nov 2018 07:30:37 -0800
-Date: Wed, 14 Nov 2018 16:30:33 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Roger Pau =?iso-8859-1?Q?Monn=E9?= <roger.pau@citrix.com>
-Cc: Juergen Gross <jgross@suse.com>, hans@knorrie.org, grub-devel@gnu.org,
-	phcoder@gmail.com, xen-devel@lists.xen.org
-Subject: Re: [Xen-devel] [PATCH v4 12/19] xen: add PCI MMIO areas to memory map
-Message-ID: <20181114153033.nh247pdxrczop6wd@tomti.i.net-space.pl>
-References: <20181102123738.16395-1-jgross@suse.com>
-	<20181102123738.16395-13-jgross@suse.com>
-	<20181109191457.GF4363@olila.i.net-space.pl>
-	<20181114124916.7rsijjparzqdc3hr@mac>
+	(envelope-from <bmeng.cn@gmail.com>) id 1gMxBJ-0005gV-GM
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:34:18 -0500
+Received: from mail-ed1-x542.google.com ([2a00:1450:4864:20::542]:38799)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <bmeng.cn@gmail.com>) id 1gMxBJ-0005ej-4K
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:34:17 -0500
+Received: by mail-ed1-x542.google.com with SMTP id a2-v6so14031341edi.5
+	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 07:34:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=kF/3N8JJUSZYbBEmNhT1bbmIm8evJxAcB841zX/PUV8=;
+	b=cOCPyWTX7OhMcx6fh0luHYX7PXiB4N4JzkpgDq/dpBgU6HcqCV8YXasHO1t2wLqVC/
+	rcalp1m+BiWX4eCFbbweyKorj+SHXb2MGQ2uldF9H0u+TdNGud9UagO/+cWjd4mv091K
+	9q0asuiKjHqgPKVdZpdO9llZMydI0mdTF72Uebsmf8BJVQUa0FoFS/w6+IawBNJ/aONo
+	yJzOQ6XkvCoRHXNQWxQwcOUVvxveU1Zk200sOFq7dEX7GO75xG0pQY4iJnyuuh8t2MXJ
+	NW0bVIsfSmhT8kIsdpEumh3cWcyE3p4FvL2nKwbfpUKnwAnaud/EuCgCLKSEAdDuFeVn
+	ArjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=kF/3N8JJUSZYbBEmNhT1bbmIm8evJxAcB841zX/PUV8=;
+	b=F8a3O/eMDNhjaaqZ3EwCMSRqXCXDzsy5XL0DsriC7EJJAetlneQ4hijhLP64tVcmqJ
+	fJ11ybKa31JuoUxBoiwK+i4ozvJGZ5w/jSu45ieW+pKGA4c9pPkwhlhO9zvwZSrL8eAm
+	luaaeYvQyuOyD1K+pH6+ourSEZFWl0t72sbOhumFZmRA5dqckiACmHvosd2CAIFWC7cl
+	NU0idI3f3TukfLMrA9JQu/aAr+eQuD0+VMvzl5XoEUc04iOeFljfKq84a4ehTg2/dpo3
+	yMHbyDJx8VF/aSMO640TSu95rFQxiJFjZlnh91KWzqYdwegzl7nbinwNSyJ+SZHfgLFf
+	s6MA==
+X-Gm-Message-State: AGRZ1gIKx1nZiMqW+sInW7f1Pg+m345KBl3zjG0BXShOgELHFZ2RLUp5
+	QPvvSj9pkUIloeCnCyzDnoax7ek/OanRRU93MgM=
+X-Google-Smtp-Source: AJdET5f7EpIHxoBzjb4ZqIU7mGy4K3wSeObp/8D69x5OinSmfpRTu/IkQ85EoF9SRWuW1dZhngHmo1NoHBGgiut6VUY=
+X-Received: by 2002:a50:82c2:: with SMTP id
+	60-v6mr2605818edg.281.1542209655961; 
+	Wed, 14 Nov 2018 07:34:15 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <20181114124916.7rsijjparzqdc3hr@mac>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9076
-	signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=864
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1810050000 definitions=main-1811140139
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by aserp2120.oracle.com id
-	wAEFO1WI041521
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 141.146.126.78
+References: <20181114131138.43713-1-agraf@suse.de>
+	<20181114131138.43713-10-agraf@suse.de>
+	<CAEUhbmV6GUGRWthdmC7Cv4V2F0Eo3eODejx82VuSOV0w-dhB6Q@mail.gmail.com>
+	<mvm1s7nhe55.fsf@suse.de>
+In-Reply-To: <mvm1s7nhe55.fsf@suse.de>
+From: Bin Meng <bmeng.cn@gmail.com>
+Date: Wed, 14 Nov 2018 23:34:04 +0800
+Message-ID: <CAEUhbmUs84uZDUnEp8yxg8JdX0Bo2Fz7rELSdkxq1CXMrcqCPA@mail.gmail.com>
+Subject: Re: [PATCH v2 09/10] RISC-V: Add to build system
+To: schwab@suse.de
+Cc: Alexander Graf <agraf@suse.de>, grub-devel@gnu.org,
+	leif.lindholm@linaro.org, pjones@redhat.com, paul.walmsley@sifive.com,
+	david.abdurachmanov@gmail.com, 
+	atish.patra@wdc.com, mchang@suse.com, Alistair.Francis@wdc.com, 
+	Lukas Auer <lukas.auer@aisec.fraunhofer.de>, greentime@andestech.com, 
+	rickchen36@gmail.com
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::542
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -80,25 +72,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 15:31:07 -0000
+X-List-Received-Date: Wed, 14 Nov 2018 15:34:19 -0000
 
-On Wed, Nov 14, 2018 at 01:49:16PM +0100, Roger Pau Monn=E9 wrote:
-> On Fri, Nov 09, 2018 at 08:14:57PM +0100, Daniel Kiper wrote:
-> > On Fri, Nov 02, 2018 at 01:37:31PM +0100, Juergen Gross wrote:
-> > > Add possible PCI space MMIO areas as "Reserved" to the memory map i=
-n
-> > > order to avoid using those areas for special Xen pages later.
-> > >
-> > > Signed-off-by: Juergen Gross <jgross@suse.com>
-> >
-> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> but I would like =
-to
-> > here something from Roger here too.
+On Wed, Nov 14, 2018 at 11:28 PM Andreas Schwab <schwab@suse.de> wrote:
 >
-> I've almost missed this one, could you please Cc me next time?
+> On Nov 14 2018, Bin Meng <bmeng.cn@gmail.com> wrote:
+>
+> > - use riscv32-* toolchain to build riscv64 target (-m64 required)
+> > - use riscv64-* toolchain to build riscv32 target (-m32 required)
+>
+> riscv does not use -m64/-m32.
+>
 
-Ahhh, sorry about that. However, I think that it will be much easier if
-Juergen will CC you on next version of these patches. Juergen?
+Ah, yes! I was brain-dead. I actually wanted to say
 
-Daniel
+- use riscv32-* toolchain to build riscv64 target (riscv32 cpu detected)
+- use riscv64-* toolchain to build riscv32 target (riscv64 cpu detected)
+
+and before I hit 'send', I changed it to -m32/-m64. Sorry for the wrong message.
+
+Regards,
+Bin
 
