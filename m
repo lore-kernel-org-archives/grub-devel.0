@@ -1,59 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gN0yj-0003Lt-H4
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 14:37:33 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43125)
+	id 1gN4Vl-0005v8-6y
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 18:23:53 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:42135)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <matthewgarrett@google.com>) id 1gN0yh-0003Lj-Op
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:37:32 -0500
+	(envelope-from <matthewgarrett@google.com>) id 1gN4Vj-0005ur-5J
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 18:23:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <matthewgarrett@google.com>) id 1gN0yc-0007t5-A0
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:37:28 -0500
-Received: from mail-it1-x143.google.com ([2607:f8b0:4864:20::143]:55932)
+	(envelope-from <matthewgarrett@google.com>) id 1gN4Vi-0002Im-7m
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 18:23:51 -0500
+Received: from mail-it1-x144.google.com ([2607:f8b0:4864:20::144]:54972)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <matthewgarrett@google.com>)
-	id 1gN0yZ-0007sO-Dr
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 14:37:24 -0500
-Received: by mail-it1-x143.google.com with SMTP id o19so16570501itg.5
-	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 11:37:21 -0800 (PST)
+	id 1gN4Vh-0002HE-Fh
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 18:23:50 -0500
+Received: by mail-it1-x144.google.com with SMTP id a205-v6so21123183itd.4
+	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 15:23:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
 	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=PiljlhIbqjvit+Yv6TWg8bVlRWSpEBRk/znEArSajVY=;
-	b=tmR71ZJyYPI1eBlEJ5djj6KhCXdJDuOJA1J+GzRPVzUpoHGRGkueEFUdquhkjpW308
-	0R9aFXI/Gclh3drjEMRGWxhJSzjvhLCVepScUfj74kMq86kCjSyN+kdmUSss5TzVo24m
-	ZtCbhifxKLyjgWU6ItoEF//VaB/iNHuq9jYuZPwn0s8CQ7sOVCkAi5adMx2LfHSWZFLf
-	lpRIB/M8u6WUwKdiFJRuENzn/WRky2bpEkfgXgwplpUJTUpkBE9MMo8ZN2enQrFTPMJC
-	qcp0LOfVcYKNM/TCjeSwQTqNujLwAPl6PVS7mMSzkW8MhzQKz3W1tKDCBBX6NaaBLHym
-	3Ljw==
+	:cc; bh=oqWOwtpecg6jasrJu3mf79+QKdKS5oAZ9pCJW8/UFm4=;
+	b=hKfKUeydB3vAAxZcwLSX7/AAqbPWjbpKNp0ysFxqSlU/pq/eQBEV047vCA9u+osi6y
+	IAye9brZPw8OnEnE/0f5t7bQacqv5CWwBC2Rvs5dtu83UpYuhoIXbI+LexDDKD6Rx9NN
+	GpPYJmD5t6nFRqg5F9pyLzNLVbroUEjZDlYzNFHizqBjhrPmDLk/W1B9JhfnGD4rwc8T
+	CnMLNsvuh4RgWBH5pwUDq9ymRd/ckJGBlSmPvXQgKQRhBuqYt7o7MSfUCw1MVr+U3x2y
+	d03n95Uc80HzN612/9qqKIWDZysFoQCK1U6TOCVPorxH+MI1pHAkH8+tSqaX2ioriItN
+	dvgw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to:cc;
-	bh=PiljlhIbqjvit+Yv6TWg8bVlRWSpEBRk/znEArSajVY=;
-	b=iOhGG//VNgtZbZ+U4Z/vHAyGYt0polLe7vH1VXSvvDJt9Ot708WNp3BXFyB0Z9Tyv8
-	2Q0O6dxL7X/OVFfV8vuK7+yBw16zhfoMQTMYRI0UZay3aI3aIkxOFVb5VOZaJOLFX9iw
-	HXovQQhe9sl3Nx2Quh2lAAfCDU+tCS9dXLb2cczpGB7qiTyOCvO+//GZuej4e0fSKE9G
-	21BXcIFoZmiYTv6NO7kZib6DECRUr7cGIP07gvYEb4loWXOWBLLe2SFs3QOvMV7bqrPd
-	cvP76YMAfoIVw+frY4N0JkEfZRN2nJ6D9+XcT6tz/bD/Ca8MN491TW8TCqVeXOHaMzb1
-	Tm4A==
-X-Gm-Message-State: AGRZ1gJNKDgPltfuRJPfAuVsZ3CTlIVvFEaY9dlDnqbRtZoP4U63fu1t
-	nieeaouc0RHyFFgQipNlGBGAwBmhd/AxHiTX0H9dKTHk3b8BdA==
-X-Google-Smtp-Source: AJdET5eZw9QElGDdRbBjkvzq/Fje0vfJkwZ3XVOATaBYuWaH7FyiKe8yt/CLShMFQMbmGJIMpPtG2zLQOJW0IWicZmo=
-X-Received: by 2002:a02:780c:: with SMTP id p12-v6mr3022403jac.6.1542224240475;
-	Wed, 14 Nov 2018 11:37:20 -0800 (PST)
+	bh=oqWOwtpecg6jasrJu3mf79+QKdKS5oAZ9pCJW8/UFm4=;
+	b=pG9O4nf4u9QvaNmvOQasAt7cewjzxMA6FKa+x4KRVcbx71UFgGFEgSi7n/EDmZNRLx
+	hjCeH9POKjguGpr66m7ftPbwk/EsHfK4giwTojzmy15LJl+A6Fw4v/nFdZ9IboEm5XM4
+	QQXE4pv7vhubhwGBBTdpo9knHYNCnP+y3g2T8wuLyawojPOHXn8arkhkeXFr0Ab06tvB
+	gFOQIYlSpvAtZ7iWThalQsj4uMkkIEp0oiDXEutK6cUPUX7OmCHm8lij+zVt/TXWIOu7
+	fjmyvcRZJCdDmkT9rfci9uelSbuwucLfyouEVVP+kaVANTAHEp/FVVzTvfXqepbFS6Et
+	TG+g==
+X-Gm-Message-State: AGRZ1gLvrZMvfGpNt5ojzk9o0QPEXdyw+ym35ElJTcOVJrGz+6gSyrT7
+	lysyPYk+HVPS4718PjnsMSd4EwU2u1xzxowVFrLojrAes3nQOA==
+X-Google-Smtp-Source: AJdET5fGnDOJ0gYLXZZZW7FkHPIldJ5t74+afK8Cf8FjW6GJzPH47ZnOrXMSh00U2slHO43zfwgr4VyE71P45QiLLJ4=
+X-Received: by 2002:a02:780c:: with SMTP id p12-v6mr3798210jac.6.1542237824447;
+	Wed, 14 Nov 2018 15:23:44 -0800 (PST)
 MIME-Version: 1.0
 References: <20181109234103.207730-1-matthewgarrett@google.com>
-	<20181114164512.pqwt25qx4wyq7xd3@tomti.i.net-space.pl>
-In-Reply-To: <20181114164512.pqwt25qx4wyq7xd3@tomti.i.net-space.pl>
+	<20181109234103.207730-2-matthewgarrett@google.com>
+	<20181114173851.zjonwoyxv76mx54q@tomti.i.net-space.pl>
+In-Reply-To: <20181114173851.zjonwoyxv76mx54q@tomti.i.net-space.pl>
 From: Matthew Garrett <mjg59@google.com>
-Date: Thu, 15 Nov 2018 08:37:07 +1300
-Message-ID: <CACdnJusfv9knJEYFqcq4ycFEh6uKa3mPDvf6Eq-Hg8SS6RocSg@mail.gmail.com>
-Subject: Re: [PATCH 1/3] verifiers: Verify commands executed by grub
+Date: Thu, 15 Nov 2018 12:23:32 +1300
+Message-ID: <CACdnJutwQVsf4i+Y0E89zDux6_PpQVGWGOeT5GLGrLf582mLsg@mail.gmail.com>
+Subject: Re: [PATCH 2/3] verifiers: Core TPM support
 To: dkiper@net-space.pl
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4864:20::143
+X-Received-From: 2607:f8b0:4864:20::144
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,11 +66,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 19:37:32 -0000
+X-List-Received-Date: Wed, 14 Nov 2018 23:23:51 -0000
 
-On Thu, Nov 15, 2018 at 5:45 AM Daniel Kiper <dkiper@net-space.pl> wrote:
-> Except lack of SOB patch LGTM. May I add your SOB before pushing this
-> patch. Or you can repost it with
+On Thu, Nov 15, 2018 at 6:39 AM Daniel Kiper <dkiper@net-space.pl> wrote:
 
-Feel free to add my SOB.
+> Could you be more C-ish? E.g. s/Major/major/, s/Minor/minor/, etc.
+
+These are the spec-defined member names, so I've a mild preference for
+keeping them that way - it makes it easier to compare with the spec
+and update stuff with later spec revisions. I've updated everything
+else, I'll resend now.
 
