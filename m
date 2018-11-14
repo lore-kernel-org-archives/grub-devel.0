@@ -1,53 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMwrf-0006Hn-HS
+	id 1gMwrf-0006I2-Q4
 	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 10:13:59 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48609)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49046)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bmeng.cn@gmail.com>) id 1gMwq4-0005WC-7y
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:12:20 -0500
+	(envelope-from <bmeng.cn@gmail.com>) id 1gMwqr-0005lS-2U
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:13:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bmeng.cn@gmail.com>) id 1gMwq2-0006Nc-AE
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:12:20 -0500
-Received: from mail-ed1-x541.google.com ([2a00:1450:4864:20::541]:33600)
+	(envelope-from <bmeng.cn@gmail.com>) id 1gMwqp-0007Xp-Nw
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:13:08 -0500
+Received: from mail-ed1-x544.google.com ([2a00:1450:4864:20::544]:37568)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <bmeng.cn@gmail.com>) id 1gMwq0-0006K4-Bg
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:12:16 -0500
-Received: by mail-ed1-x541.google.com with SMTP id r27so11007739eda.0
-	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 07:12:15 -0800 (PST)
+	(Exim 4.71) (envelope-from <bmeng.cn@gmail.com>) id 1gMwqp-0007Vi-GE
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:13:07 -0500
+Received: by mail-ed1-x544.google.com with SMTP id h15so9173439edb.4
+	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 07:13:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=bQLr1ZX4jFE6I0DK5zeA8OtWKQbG/hnPcb2luPHlSw4=;
-	b=OIXRvcCC82iRaEtz/RGizRwT6v5HR+EMyCd4/Mpo0KvqAunFVgm115abNxld/FaAOz
-	qKXS0Mo6QZ9otnxAjSMvnitpxbpFRhXBIkEmffo7SThhhi8S7NvAVYbG3m78sEl8BEQt
-	kA/zFZKI7YV/ClatZ7qgGWVlrxMgEg5Trh6Nlh5Zf3Cdiv8KCNM5DMru1dq2dXnGKTaZ
-	KWTKzNs6UOOXH2QrLv68ooIm7S8iem4iXcW0VA9ScBl8qtEteloB2WIm+/43wXFIHMTt
-	SUXeQiwYNSA1gdIimFcnTnRJcRVjWUuhbv32PpIeEESZhYlEBg65OH5RI1YKvGPlMiya
-	TGTQ==
+	:cc; bh=IRBzgNFEv+0xCUiAk68MuHYFd8U+/Vq2SD3z/N6WRPo=;
+	b=RVqJwukTRMoRuI7/V6F52IBVyamrD84QRQH0BRCCaPuZkVZBqQcxK5PYYAGink86z7
+	h7BwXmRAFd5ETCKUrC8df10cV58vcarSW5ITyQQBbesQ8Wzu2Prtumt2JIeWZoXulS1O
+	l2iuZm/o7C09VgDHTdpmOisLhO43dAKkjjnhveYUdTLgyXYnGGF+R9JjKZOfF/uoGBVG
+	TD9RUwrL2t8lgZW++/sRNRrcBBgT/8sj7Qnh5/Dbv4ctYnAaV0ETCsRCrHOLXBqbgfM6
+	8LBI3haeD4XWwD6eB0X5LyDRitx/HOg4Zj0BuvYKn1cHlbzjwIek11z4Q9eI+371+HFJ
+	ZWAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to:cc;
-	bh=bQLr1ZX4jFE6I0DK5zeA8OtWKQbG/hnPcb2luPHlSw4=;
-	b=UP64XsrFQFVzWXSz3SIWRu6U1NZ0Pb2KqjZo1gJzIebxyeTXnzntZoxm4tjjStCkjR
-	I4PWDx+v+FN7/atd7eIjM5QVnpji9VhVSprAUX9D+3Km8kIPUwcg0QcK2jlMdNjm5vS1
-	N7n12jWfri24V54oXAJr3YnE1tuLnq3yb40x1H6JzGSNKcnEBrLwSKPqnCbmTjNvvC08
-	+qgmSFwN5y0y4ePfuZv31LxjJPTTweq2pPlvRpmKxRa6zZv1fFWwAvbSFfhxpA0Pvcng
-	Nm68zBe5f0H4y0dpoZiWU4S2vcGzXtKJndVVJf9Wmo0MdMQgDXezni0rhN2qkFTAgZG3
-	EElw==
-X-Gm-Message-State: AGRZ1gKIBXDikhs+lj+6CjbsFhGZ3H+VuRQX2yxX7WGS34S7kz4qQuEi
-	7huq+NeqahbOwsZDlmTFTIBLpWHiC9exGnMSu0E=
-X-Google-Smtp-Source: AJdET5cSrUrdad6tBmY6ElpQ4V8n6Wi4Wsg6Y//wbLZ1hdzaoc9D1F8VaWdkl5Vty4aP7wwmtQkbMyNLNL4Dcx7bCd8=
-X-Received: by 2002:a17:906:7c52:: with SMTP id
-	g18-v6mr2271221ejp.77.1542208333670; 
-	Wed, 14 Nov 2018 07:12:13 -0800 (PST)
+	bh=IRBzgNFEv+0xCUiAk68MuHYFd8U+/Vq2SD3z/N6WRPo=;
+	b=eer1VhZQr2Eh4vQ3R6IgkNJt6gdfkIPthCH+Hl9cJeHWFfDqobQwci++xmaZONiSnb
+	Npen0iwSjtusPZGcJedplo3imS5wzv6mCv1qUfGQg2iiNznKymG6ZP999K2NEdqW35am
+	K3n377M/s5CYh/xY1DD0CpptuvUZPIq929ZwtoTumYD7y5d9WePRHVUJ+DUK1IULKfwh
+	FhrhUmUdROtR4Wpftp5dmp6/Xp6LONIPSUe2EBXJOJlR9Y6AJeQ9d2/IOZThBsRqgwmY
+	ALRwjX2PUFeO4Vj8299008j1eTfjX1VYEQIek3DDvEQZ1sB+Qz1iTinU/JfKTum3UkDY
+	5aXQ==
+X-Gm-Message-State: AGRZ1gIgWsAQ6++yP6Q6Xu9I6XOkOqV/2Sq82rMd3ZCgsUous5sDMtaq
+	eWtfFPHmtGJ7ZvyZv/xqf2LauVVigftZy80V7hM=
+X-Google-Smtp-Source: AJdET5egpFyalc1HsmXxAHmIJnwlPg4zYs2Nf2XzPTLqAWU+27alqUKnsIUlvdWFg/Y4SSOftisx/A/iFd9a+VtKbmQ=
+X-Received: by 2002:a05:6402:1347:: with SMTP id
+	y7mr2540787edw.114.1542208386245; 
+	Wed, 14 Nov 2018 07:13:06 -0800 (PST)
 MIME-Version: 1.0
 References: <20181114131138.43713-1-agraf@suse.de>
-	<20181114131138.43713-2-agraf@suse.de>
-In-Reply-To: <20181114131138.43713-2-agraf@suse.de>
+	<20181114131138.43713-10-agraf@suse.de>
+In-Reply-To: <20181114131138.43713-10-agraf@suse.de>
 From: Bin Meng <bmeng.cn@gmail.com>
-Date: Wed, 14 Nov 2018 23:12:01 +0800
-Message-ID: <CAEUhbmW_ufCD27se-HM_ScjPzy3u31pbAZp4hZRTb=ApBvzqDg@mail.gmail.com>
-Subject: Re: [PATCH v2 01/10] efi: Rename armxx to arch
+Date: Wed, 14 Nov 2018 23:12:54 +0800
+Message-ID: <CAEUhbmV6GUGRWthdmC7Cv4V2F0Eo3eODejx82VuSOV0w-dhB6Q@mail.gmail.com>
+Subject: Re: [PATCH v2 09/10] RISC-V: Add to build system
 To: Alexander Graf <agraf@suse.de>
 Cc: grub-devel@gnu.org, leif.lindholm@linaro.org, pjones@redhat.com, 
 	paul.walmsley@sifive.com, david.abdurachmanov@gmail.com,
@@ -58,8 +58,8 @@ Cc: grub-devel@gnu.org, leif.lindholm@linaro.org, pjones@redhat.com,
 Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::541
-X-Mailman-Approved-At: Wed, 14 Nov 2018 10:13:56 -0500
+X-Received-From: 2a00:1450:4864:20::544
+X-Mailman-Approved-At: Wed, 14 Nov 2018 10:13:57 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,29 +71,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 15:12:21 -0000
+X-List-Received-Date: Wed, 14 Nov 2018 15:13:09 -0000
+
+Hi Alex,
 
 On Wed, Nov 14, 2018 at 9:11 PM Alexander Graf <agraf@suse.de> wrote:
 >
-> Some architectures want to boot Linux as plain UEFI binary. Today that
-> really only encompasses ARM and AArch64, but going forward more
-> architectures may adopt that model.
->
-> So rename our internal API accordingly.
+> This patch adds support for RISC-V to the grub build system. With this
+> patch, I can successfully build grub on RISC-V as a UEFI application.
 >
 > Signed-off-by: Alexander Graf <agraf@suse.de>
-> Acked-by: Leif Lindholm <leif.lindholm@linaro.org>
 > Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 > ---
->  grub-core/loader/arm64/linux.c    | 10 +++++-----
->  grub-core/loader/arm64/xen_boot.c |  6 +++---
->  include/grub/arm/linux.h          |  2 +-
->  include/grub/arm64/linux.h        |  2 +-
->  include/grub/efi/efi.h            |  4 ++--
->  5 files changed, 12 insertions(+), 12 deletions(-)
+>  configure.ac                 | 28 ++++++++++++++++++++++++++--
+>  gentpl.py                    |  9 ++++++---
+>  grub-core/Makefile.am        | 12 ++++++++++++
+>  grub-core/Makefile.core.def  | 29 +++++++++++++++++++++++++++++
+>  grub-core/commands/file.c    | 14 +++++++++++++-
+>  grub-core/kern/compiler-rt.c |  3 ++-
+>  grub-core/kern/efi/mm.c      |  2 +-
+>  grub-core/kern/emu/cache.c   |  6 ++++++
+>  grub-core/kern/emu/cache_s.S |  1 +
+>  grub-core/kern/emu/lite.c    |  2 ++
+>  grub-core/lib/efi/halt.c     |  3 ++-
+>  grub-core/lib/setjmp.S       |  2 ++
+>  include/grub/compiler-rt.h   |  6 ++++--
+>  include/grub/efi/api.h       |  3 ++-
+>  include/grub/efi/efi.h       |  2 +-
+>  include/grub/util/install.h  |  2 ++
+>  util/grub-install-common.c   |  2 ++
+>  util/grub-install.c          | 28 ++++++++++++++++++++++++++++
+>  util/grub-mknetdir.c         |  4 +++-
+>  util/grub-mkrescue.c         | 16 +++++++++++++++-
+>  util/mkimage.c               | 32 ++++++++++++++++++++++++++++++++
+>  21 files changed, 191 insertions(+), 15 deletions(-)
 >
 
-Reviewed-by: Bin Meng <bmeng.cn@gmail.com>
-Tested via 'bootefi' command from U-Boot on QEMU riscv64
-Tested-by: Bin Meng <bmeng.cn@gmail.com>
+This patch currently does not handle the following configuration:
+
+- use riscv32-* toolchain to build riscv64 target (-m64 required)
+- use riscv64-* toolchain to build riscv32 target (-m32 required)
+
+Can you please add the missing bits in configure.ac?
+
+Regards,
+Bin
 
