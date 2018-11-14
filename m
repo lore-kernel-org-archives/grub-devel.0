@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMubs-0001Bi-Go
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 07:49:32 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33847)
+	id 1gMuxc-0002ec-Py
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 08:12:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41165)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prvs=849b1dda4=roger.pau@citrix.com>)
-	id 1gMubq-00019s-F9
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 07:49:31 -0500
+	(envelope-from <agraf@suse.de>) id 1gMuxa-0002cc-0u
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:12:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prvs=849b1dda4=roger.pau@citrix.com>)
-	id 1gMubk-00010J-JJ
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 07:49:29 -0500
-Received: from smtp.eu.citrix.com ([185.25.65.24]:47721)
+	(envelope-from <agraf@suse.de>) id 1gMuxX-0006Gu-Uy
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:11:57 -0500
+Received: from mx2.suse.de ([195.135.220.15]:56924 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <prvs=849b1dda4=roger.pau@citrix.com>)
-	id 1gMubk-0000zY-BB
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 07:49:24 -0500
-X-IronPort-AV: E=Sophos;i="5.56,232,1539648000"; d="scan'208";a="81843468"
-Date: Wed, 14 Nov 2018 13:49:16 +0100
-From: Roger Pau =?utf-8?B?TW9ubsOp?= <roger.pau@citrix.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-CC: Juergen Gross <jgross@suse.com>, <hans@knorrie.org>, <grub-devel@gnu.org>, 
-	<phcoder@gmail.com>, <xen-devel@lists.xen.org>
-Subject: Re: [Xen-devel] [PATCH v4 12/19] xen: add PCI MMIO areas to memory map
-Message-ID: <20181114124916.7rsijjparzqdc3hr@mac>
-References: <20181102123738.16395-1-jgross@suse.com>
-	<20181102123738.16395-13-jgross@suse.com>
-	<20181109191457.GF4363@olila.i.net-space.pl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20181109191457.GF4363@olila.i.net-space.pl>
-User-Agent: NeoMutt/20180716
-X-ClientProxiedBy: AMSPEX02CAS02.citrite.net (10.69.22.113) To
-	AMSPEX02CL02.citrite.net (10.69.22.126)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 185.25.65.24
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMuxX-0006Ee-IZ
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:11:55 -0500
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 59D35B0EC;
+	Wed, 14 Nov 2018 13:11:41 +0000 (UTC)
+From: Alexander Graf <agraf@suse.de>
+To: grub-devel@gnu.org
+Cc: leif.lindholm@linaro.org, Peter Jones <pjones@redhat.com>,
+	Paul Walmsley <paul.walmsley@sifive.com>,
+	David Abdurachmanov <david.abdurachmanov@gmail.com>, atish.patra@wdc.com,
+	schwab@suse.de, Michael Chang <mchang@suse.com>,
+	Alistair Francis <Alistair.Francis@wdc.com>,
+	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
+	"greentime @ andestech . com" <greentime@andestech.com>,
+	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
+	Bin Meng <bmeng.cn@gmail.com>
+Subject: [PATCH v2 10/10] fdt: Add device tree file type
+Date: Wed, 14 Nov 2018 14:11:38 +0100
+Message-Id: <20181114131138.43713-11-agraf@suse.de>
+X-Mailer: git-send-email 2.12.3
+In-Reply-To: <20181114131138.43713-1-agraf@suse.de>
+References: <20181114131138.43713-1-agraf@suse.de>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,19 +47,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 12:49:31 -0000
+X-List-Received-Date: Wed, 14 Nov 2018 13:12:00 -0000
 
-On Fri, Nov 09, 2018 at 08:14:57PM +0100, Daniel Kiper wrote:
-> On Fri, Nov 02, 2018 at 01:37:31PM +0100, Juergen Gross wrote:
-> > Add possible PCI space MMIO areas as "Reserved" to the memory map in
-> > order to avoid using those areas for special Xen pages later.
-> >
-> > Signed-off-by: Juergen Gross <jgross@suse.com>
-> 
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> but I would like to
-> here something from Roger here too.
+We now have signature check logic in grub which allows us to treat
+files differently depending on their file type.
 
-I've almost missed this one, could you please Cc me next time?
+Mark a loaded device tree as such and treat it like an overlayed ACPI
+table. Both describe hardware, so I suppose their threat level is the
+same.
 
-Thanks, Roger.
+Signed-off-by: Alexander Graf <agraf@suse.de>
+---
+ grub-core/commands/efi/shim_lock.c | 1 +
+ grub-core/loader/efi/fdt.c         | 2 +-
+ include/grub/file.h                | 2 ++
+ 3 files changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/grub-core/commands/efi/shim_lock.c b/grub-core/commands/efi/shim_lock.c
+index 01246b0fc..90dccb0c7 100644
+--- a/grub-core/commands/efi/shim_lock.c
++++ b/grub-core/commands/efi/shim_lock.c
+@@ -81,6 +81,7 @@ shim_lock_init (grub_file_t io, enum grub_file_type type,
+       /* Fall through. */
+ 
+     case GRUB_FILE_TYPE_ACPI_TABLE:
++    case GRUB_FILE_TYPE_DEVICE_TREE:
+       *flags = GRUB_VERIFY_FLAGS_DEFER_AUTH;
+ 
+       return GRUB_ERR_NONE;
+diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
+index a4c6e8036..d8ebe648e 100644
+--- a/grub-core/loader/efi/fdt.c
++++ b/grub-core/loader/efi/fdt.c
+@@ -123,7 +123,7 @@ grub_cmd_devicetree (grub_command_t cmd __attribute__ ((unused)),
+       return GRUB_ERR_NONE;
+     }
+ 
+-  dtb = grub_file_open (argv[0]);
++  dtb = grub_file_open (argv[0], GRUB_FILE_TYPE_DEVICE_TREE);
+   if (!dtb)
+     goto out;
+ 
+diff --git a/include/grub/file.h b/include/grub/file.h
+index 19dda67f6..b8fb13017 100644
+--- a/include/grub/file.h
++++ b/include/grub/file.h
+@@ -93,6 +93,8 @@ enum grub_file_type
+     GRUB_FILE_TYPE_FILE_ID,
+     /* File holding ACPI table.  */
+     GRUB_FILE_TYPE_ACPI_TABLE,
++    /* File holding Device Tree.  */
++    GRUB_FILE_TYPE_DEVICE_TREE,
+     /* File we intend show to user.  */
+     GRUB_FILE_TYPE_CAT,
+     GRUB_FILE_TYPE_HEXCAT,
+-- 
+2.12.3
+
 
