@@ -1,65 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMwrh-0006Kh-OM
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 10:14:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49005)
+	id 1gMx8G-00054O-HU
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 10:31:08 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54387)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bmeng.cn@gmail.com>) id 1gMwqm-0005iJ-K7
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:13:10 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1gMx8C-00052H-EV
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:31:06 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bmeng.cn@gmail.com>) id 1gMwqg-0007GX-Hc
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:13:04 -0500
-Received: from mail-ed1-x543.google.com ([2a00:1450:4864:20::543]:46388)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <bmeng.cn@gmail.com>) id 1gMwqg-0007Dj-9M
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:12:58 -0500
-Received: by mail-ed1-x543.google.com with SMTP id b34-v6so13933274ede.13
-	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 07:12:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=YYbp9gB5xZRBUiMaCS7wp3W+JVk33H9U1SmY1HAGOg4=;
-	b=bPDpEGX7aLPJ9S6XVIKnDgk6un6/Y9e1yW3vUqZYKDXaHOIcOw8Co5Zk8EK9+HLhTb
-	wNSwlWpVI4oXZWZHmYBNB5NIZWD/s9UQQwhVuQIVl/3d9IqUIBYNnvx07+bb4aRrHUdr
-	BfQ5EZIvkbqWDiWVt2kO6R+SPIWOROusstV4yAkcSAhQL+h5NJHa+I9kBj4doXDaSUAC
-	P81OycuE5ojCwKgvNpLA/jHR63hNKTRhWbyOKE0yRxlyRgSBNsXORXJ/kOUd2j1swI6g
-	qOgZ+rHsx0deFeoW5JaSDzwkPUylvw8ySRkytmyyxPn2BNfpnePOQ8QHOVqLvSnxfvK0
-	SwnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=YYbp9gB5xZRBUiMaCS7wp3W+JVk33H9U1SmY1HAGOg4=;
-	b=eMUs1K/bCQmtCrQbykR0eWiRcrtDKsxM/n+YdJXGynUnh0ooveTef7M65HV/7+J+pE
-	Zbue1FXHoHQqNwgE2kLcCb0CrlNHaO4skZq2xP1msqsSJ+qhH3NoveoQYm7CLjuX5EJ6
-	ROfNwhvxVRDrAEX4v0V1xm5wU+Hf2UbzDNh5pHHnhLkeUuC5ieI5WatVF/Hyq/PdnlTZ
-	83/EmrT2AgRAlCdvMCs9hwR+uYr3Hd5uHO1XBpMtajOhi0oHqeQTgZA7NMsMVu/jEC/y
-	nrlURS5SbehZljkTc9N94pn+DdVIGmZCiJenW5kuBmhfLXVaXfmimuDGAQwn0epIGZvr
-	ZKOg==
-X-Gm-Message-State: AGRZ1gLwX3SvY7QUv7wtOCJot744PYp+u/Lq1zN+QLKnSOmwIGzlfiEW
-	+xQv7M+6O78c+wvqdSV8aBnIBJahmuTU9gJUW50=
-X-Google-Smtp-Source: AJdET5d1cGH5GnPNwnFSv6eQZDxDirzRdVH/7JWqFJBhP0fjhCqfq/eQY4+zHXrbhb0JOmStrU31NeZcXpMla3tZIME=
-X-Received: by 2002:a17:906:c0c:: with SMTP id
-	s12-v6mr2320588ejf.140.1542208377249; 
-	Wed, 14 Nov 2018 07:12:57 -0800 (PST)
+	(envelope-from <daniel.kiper@oracle.com>) id 1gMx88-0002WK-KX
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:31:04 -0500
+Received: from aserp2120.oracle.com ([141.146.126.78]:41628)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1gMx86-0002Ju-Kk
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 10:31:00 -0500
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+	by aserp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	wAEFO1WI041521; Wed, 14 Nov 2018 15:30:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	content-transfer-encoding : in-reply-to; s=corp-2018-07-02;
+	bh=jiwvr3SXHAyJ1I26jwdt13kJWI19Arar861yLledCEE=;
+	b=x66AgzGxvmp2AOtPM1ZffBLtWOtfSW/VFxGFheaPnlK9rOyfoBSicSczX8jgLizMFK91
+	BH4M+BbAyBziy458DjxDZuIG1RcSDxH+mtaiFd48Id3O/Lp3Z8huQCujL+OEx0afbu2J
+	ou95Ha0cHf83pFH4s08o3cvNjxV0etEsLw1AiHT9miOZtoR+ey57KyYfoWMQNXVE6zLz
+	5cp4O0mc5bLVB0BK+oG7w9r54+qAeuWoStElGqSPAePaQarZScx5Eg+FksspqUy0JOra
+	NpXGm4l7z6z2uZwwwiiML3cs6KCrFuXPqZ0eQNdX35wF48ykb0bRtVJpoR8MHKIfgMZs
+	TA== 
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp2120.oracle.com with ESMTP id 2nr7cs45d4-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 14 Nov 2018 15:30:41 +0000
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id wAEFUdge026870
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Wed, 14 Nov 2018 15:30:41 GMT
+Received: from abhmp0004.oracle.com (abhmp0004.oracle.com [141.146.116.10])
+	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id wAEFUb3m002250;
+	Wed, 14 Nov 2018 15:30:37 GMT
+Received: from tomti.i.net-space.pl (/10.175.215.95)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 14 Nov 2018 07:30:37 -0800
+Date: Wed, 14 Nov 2018 16:30:33 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Roger Pau =?iso-8859-1?Q?Monn=E9?= <roger.pau@citrix.com>
+Cc: Juergen Gross <jgross@suse.com>, hans@knorrie.org, grub-devel@gnu.org,
+	phcoder@gmail.com, xen-devel@lists.xen.org
+Subject: Re: [Xen-devel] [PATCH v4 12/19] xen: add PCI MMIO areas to memory map
+Message-ID: <20181114153033.nh247pdxrczop6wd@tomti.i.net-space.pl>
+References: <20181102123738.16395-1-jgross@suse.com>
+	<20181102123738.16395-13-jgross@suse.com>
+	<20181109191457.GF4363@olila.i.net-space.pl>
+	<20181114124916.7rsijjparzqdc3hr@mac>
 MIME-Version: 1.0
-References: <20181114131138.43713-1-agraf@suse.de>
-	<20181114131138.43713-9-agraf@suse.de>
-In-Reply-To: <20181114131138.43713-9-agraf@suse.de>
-From: Bin Meng <bmeng.cn@gmail.com>
-Date: Wed, 14 Nov 2018 23:12:46 +0800
-Message-ID: <CAEUhbmXvn4oQ6jEnJnsem9G-vp2i=Oo6oxL9w13OK31Z0Lpw9g@mail.gmail.com>
-Subject: Re: [PATCH v2 08/10] RISC-V: Add auxiliary files
-To: Alexander Graf <agraf@suse.de>
-Cc: grub-devel@gnu.org, leif.lindholm@linaro.org, pjones@redhat.com, 
-	paul.walmsley@sifive.com, david.abdurachmanov@gmail.com,
-	atish.patra@wdc.com, 
-	schwab@suse.de, mchang@suse.com, Alistair.Francis@wdc.com, 
-	Lukas Auer <lukas.auer@aisec.fraunhofer.de>, greentime@andestech.com, 
-	rickchen36@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::543
-X-Mailman-Approved-At: Wed, 14 Nov 2018 10:13:57 -0500
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <20181114124916.7rsijjparzqdc3hr@mac>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9076
+	signatures=668683
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=864
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1810050000 definitions=main-1811140139
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by aserp2120.oracle.com id
+	wAEFO1WI041521
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 141.146.126.78
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,126 +80,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 15:13:10 -0000
+X-List-Received-Date: Wed, 14 Nov 2018 15:31:07 -0000
 
-Hi Alex,
-
-On Wed, Nov 14, 2018 at 9:11 PM Alexander Graf <agraf@suse.de> wrote:
+On Wed, Nov 14, 2018 at 01:49:16PM +0100, Roger Pau Monn=E9 wrote:
+> On Fri, Nov 09, 2018 at 08:14:57PM +0100, Daniel Kiper wrote:
+> > On Fri, Nov 02, 2018 at 01:37:31PM +0100, Juergen Gross wrote:
+> > > Add possible PCI space MMIO areas as "Reserved" to the memory map i=
+n
+> > > order to avoid using those areas for special Xen pages later.
+> > >
+> > > Signed-off-by: Juergen Gross <jgross@suse.com>
+> >
+> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> but I would like =
+to
+> > here something from Roger here too.
 >
-> To support a new architecture we need to provide a few helper functions
-> for memory, cache, timer, etc support.
->
-> This patch adds the remainders of those. Some bits are still disabled,
-> as I couldn't guarantee that we're always running on models / in modes
-> where the respective hardware is available.
->
-> Signed-off-by: Alexander Graf <agraf@suse.de>
-> ---
->  grub-core/kern/riscv/cache.c       | 64 +++++++++++++++++++++++++++++
->  grub-core/kern/riscv/cache_flush.S | 40 +++++++++++++++++++
->  grub-core/kern/riscv/efi/init.c    | 82 ++++++++++++++++++++++++++++++++++++++
->  include/grub/riscv32/efi/memory.h  |  6 +++
->  include/grub/riscv32/time.h        | 28 +++++++++++++
->  include/grub/riscv32/types.h       | 34 ++++++++++++++++
->  include/grub/riscv64/efi/memory.h  |  6 +++
->  include/grub/riscv64/time.h        | 28 +++++++++++++
->  include/grub/riscv64/types.h       | 34 ++++++++++++++++
->  9 files changed, 322 insertions(+)
->  create mode 100644 grub-core/kern/riscv/cache.c
->  create mode 100644 grub-core/kern/riscv/cache_flush.S
->  create mode 100644 grub-core/kern/riscv/efi/init.c
->  create mode 100644 include/grub/riscv32/efi/memory.h
->  create mode 100644 include/grub/riscv32/time.h
->  create mode 100644 include/grub/riscv32/types.h
->  create mode 100644 include/grub/riscv64/efi/memory.h
->  create mode 100644 include/grub/riscv64/time.h
->  create mode 100644 include/grub/riscv64/types.h
->
-> diff --git a/grub-core/kern/riscv/cache.c b/grub-core/kern/riscv/cache.c
-> new file mode 100644
-> index 000000000..5157fef10
-> --- /dev/null
-> +++ b/grub-core/kern/riscv/cache.c
-> @@ -0,0 +1,64 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2013  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#include <grub/cache.h>
-> +#include <grub/misc.h>
-> +
-> +static grub_int64_t dlinesz;
-> +static grub_int64_t ilinesz;
-> +
-> +/* Prototypes for asm functions. */
-> +void grub_arch_clean_dcache_range (grub_addr_t beg, grub_addr_t end,
-> +                                  grub_uint64_t line_size);
-> +void grub_arch_invalidate_icache_range (grub_addr_t beg, grub_addr_t end,
-> +                                       grub_uint64_t line_size);
-> +
-> +static void
-> +probe_caches (void)
-> +{
-> +  /* TODO */
-> +  dlinesz = 32;
-> +  ilinesz = 32;
-> +}
-> +
-> +void
-> +grub_arch_sync_caches (void *address, grub_size_t len)
-> +{
-> +  grub_uint64_t start, end, max_align;
-> +
-> +  if (dlinesz == 0)
-> +    probe_caches();
-> +  if (dlinesz == 0)
-> +    grub_fatal ("Unknown cache line size!");
-> +
-> +  max_align = dlinesz > ilinesz ? dlinesz : ilinesz;
-> +
-> +  start = ALIGN_DOWN ((grub_uint64_t) address, max_align);
+> I've almost missed this one, could you please Cc me next time?
 
-This does not build for 32-bit, due to
+Ahhh, sorry about that. However, I think that it will be much easier if
+Juergen will CC you on next version of these patches. Juergen?
 
-kern/riscv/cache.c: In function 'grub_arch_sync_caches':
-kern/riscv/cache.c:51:23: error: cast from pointer to integer of
-different size [-Werror=pointer-to-int-cast]
-   start = ALIGN_DOWN ((grub_uint64_t) address, max_align);
-                       ^
-
-> +  end = ALIGN_UP ((grub_uint64_t) address + len, max_align);
-
-Ditto.
-
-> +
-> +  grub_arch_clean_dcache_range (start, end, dlinesz);
-> +  grub_arch_invalidate_icache_range (start, end, ilinesz);
-> +}
-> +
-> +void
-> +grub_arch_sync_dma_caches (volatile void *address, grub_size_t len)
-> +{
-> +  /* DMA incoherent devices not supported yet */
-> +  if (address || len || 1)
-> +    return;
-> +}
-
-[snip]
-
-Regards,
-Bin
+Daniel
 
