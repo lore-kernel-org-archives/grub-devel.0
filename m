@@ -1,20 +1,20 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMuxh-0002ju-OY
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 08:12:05 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:41169)
+	id 1gMuxi-0002kC-03
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 08:12:06 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41180)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gMuxa-0002cg-3k
+	(envelope-from <agraf@suse.de>) id 1gMuxa-0002cz-FI
 	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:12:01 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gMuxX-0006Gp-VF
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:11:57 -0500
-Received: from mx2.suse.de ([195.135.220.15]:56920 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1gMuxW-0006EV-PJ
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:11:58 -0500
+Received: from mx2.suse.de ([195.135.220.15]:56736 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMuxX-0006EU-GL
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:11:55 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMuxW-0005x8-Az
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 08:11:54 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 321EBB0D9;
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 33058B0DB;
 	Wed, 14 Nov 2018 13:11:41 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
@@ -27,9 +27,9 @@ Cc: leif.lindholm@linaro.org, Peter Jones <pjones@redhat.com>,
 	"greentime @ andestech . com" <greentime@andestech.com>,
 	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
 	Bin Meng <bmeng.cn@gmail.com>
-Subject: [PATCH v2 01/10] efi: Rename armxx to arch
-Date: Wed, 14 Nov 2018 14:11:29 +0100
-Message-Id: <20181114131138.43713-2-agraf@suse.de>
+Subject: [PATCH v2 04/10] RISC-V: Add setjmp implementation
+Date: Wed, 14 Nov 2018 14:11:32 +0100
+Message-Id: <20181114131138.43713-5-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20181114131138.43713-1-agraf@suse.de>
 References: <20181114131138.43713-1-agraf@suse.de>
@@ -49,137 +49,173 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 14 Nov 2018 13:12:01 -0000
 
-Some architectures want to boot Linux as plain UEFI binary. Today that
-really only encompasses ARM and AArch64, but going forward more
-architectures may adopt that model.
-
-So rename our internal API accordingly.
+This patch adds a 32/64 capable setjmp implementation for RISC-V.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
-Acked-by: Leif Lindholm <leif.lindholm@linaro.org>
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- grub-core/loader/arm64/linux.c    | 10 +++++-----
- grub-core/loader/arm64/xen_boot.c |  6 +++---
- include/grub/arm/linux.h          |  2 +-
- include/grub/arm64/linux.h        |  2 +-
- include/grub/efi/efi.h            |  4 ++--
- 5 files changed, 12 insertions(+), 12 deletions(-)
+ grub-core/lib/riscv/setjmp.S  | 82 +++++++++++++++++++++++++++++++++++++++++++
+ include/grub/riscv32/setjmp.h | 27 ++++++++++++++
+ include/grub/riscv64/setjmp.h | 27 ++++++++++++++
+ 3 files changed, 136 insertions(+)
+ create mode 100644 grub-core/lib/riscv/setjmp.S
+ create mode 100644 include/grub/riscv32/setjmp.h
+ create mode 100644 include/grub/riscv64/setjmp.h
 
-diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-index b8315b53f..d8c12dc8a 100644
---- a/grub-core/loader/arm64/linux.c
-+++ b/grub-core/loader/arm64/linux.c
-@@ -49,7 +49,7 @@ static grub_addr_t initrd_start;
- static grub_addr_t initrd_end;
- 
- grub_err_t
--grub_armxx_efi_linux_check_image (struct linux_armxx_kernel_header * lh)
-+grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
- {
-   if (lh->magic != GRUB_LINUX_ARMXX_MAGIC_SIGNATURE)
-     return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
-@@ -110,7 +110,7 @@ failure:
- }
- 
- grub_err_t
--grub_armxx_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
-+grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
- {
-   grub_efi_memory_mapped_device_path_t *mempath;
-   grub_efi_handle_t image_handle;
-@@ -173,7 +173,7 @@ grub_linux_boot (void)
-   if (finalize_params_linux () != GRUB_ERR_NONE)
-     return grub_errno;
- 
--  return (grub_armxx_efi_linux_boot_image((grub_addr_t)kernel_addr,
-+  return (grub_arch_efi_linux_boot_image((grub_addr_t)kernel_addr,
-                                           kernel_size, linux_args));
- }
- 
-@@ -287,7 +287,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- 		int argc, char *argv[])
- {
-   grub_file_t file = 0;
--  struct linux_armxx_kernel_header lh;
-+  struct linux_arch_kernel_header lh;
- 
-   grub_dl_ref (my_mod);
- 
-@@ -306,7 +306,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-   if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
-     return grub_errno;
- 
--  if (grub_armxx_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
-+  if (grub_arch_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
-     goto fail;
- 
-   grub_loader_unset();
-diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-index 1003a0b99..fdf0a346a 100644
---- a/grub-core/loader/arm64/xen_boot.c
-+++ b/grub-core/loader/arm64/xen_boot.c
-@@ -265,7 +265,7 @@ xen_boot (void)
-   if (err)
-     return err;
- 
--  return grub_armxx_efi_linux_boot_image (xen_hypervisor->start,
-+  return grub_arch_efi_linux_boot_image (xen_hypervisor->start,
- 					  xen_hypervisor->size,
- 					  xen_hypervisor->cmdline);
- }
-@@ -468,8 +468,8 @@ grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
- 
-   if (grub_file_read (file, &sh, sizeof (sh)) != (long) sizeof (sh))
-     goto fail;
--  if (grub_armxx_efi_linux_check_image
--      ((struct linux_armxx_kernel_header *) &sh) != GRUB_ERR_NONE)
-+  if (grub_arch_efi_linux_check_image
-+      ((struct linux_arch_kernel_header *) &sh) != GRUB_ERR_NONE)
-     goto fail;
-   grub_file_seek (file, 0);
- 
-diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
-index 712ba17b9..995800126 100644
---- a/include/grub/arm/linux.h
-+++ b/include/grub/arm/linux.h
-@@ -36,7 +36,7 @@ struct linux_arm_kernel_header {
- 
- #if defined(__arm__)
- # define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
--# define linux_armxx_kernel_header linux_arm_kernel_header
-+# define linux_arch_kernel_header linux_arm_kernel_header
- #endif
- 
- #if defined GRUB_MACHINE_UBOOT
-diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
-index 8655067e0..4269adc6d 100644
---- a/include/grub/arm64/linux.h
-+++ b/include/grub/arm64/linux.h
-@@ -38,7 +38,7 @@ struct linux_arm64_kernel_header
- 
- #if defined(__aarch64__)
- # define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNATURE
--# define linux_armxx_kernel_header linux_arm64_kernel_header
-+# define linux_arch_kernel_header linux_arm64_kernel_header
- #endif
- 
- #endif /* ! GRUB_ARM64_LINUX_HEADER */
-diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
-index 2c6648d46..ec44aef7e 100644
---- a/include/grub/efi/efi.h
-+++ b/include/grub/efi/efi.h
-@@ -94,8 +94,8 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
- void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
- grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
- #include <grub/cpu/linux.h>
--grub_err_t grub_armxx_efi_linux_check_image(struct linux_armxx_kernel_header *lh);
--grub_err_t grub_armxx_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-+grub_err_t grub_arch_efi_linux_check_image(struct linux_arch_kernel_header *lh);
-+grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
-                                            char *args);
- #endif
- 
+diff --git a/grub-core/lib/riscv/setjmp.S b/grub-core/lib/riscv/setjmp.S
+new file mode 100644
+index 000000000..053e2e6ba
+--- /dev/null
++++ b/grub-core/lib/riscv/setjmp.S
+@@ -0,0 +1,82 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/symbol.h>
++#include <grub/dl.h>
++
++	.file	"setjmp.S"
++GRUB_MOD_LICENSE "GPLv3+"
++	.text
++
++#if __riscv_xlen == 64
++#define STORE_IDX(reg, idx)     sd reg, (idx*8)(a0)
++#define LOAD_IDX(reg, idx)      ld reg, (idx*8)(a0)
++#else
++#define STORE_IDX(reg, idx)     sw reg, (idx*4)(a0)
++#define LOAD_IDX(reg, idx)      lw reg, (idx*4)(a0)
++#endif
++
++/*
++ * int grub_setjmp (grub_jmp_buf env)
++ */
++FUNCTION(grub_setjmp)
++        /* Preserve all callee-saved registers and the SP */
++        STORE_IDX(s0, 0)
++        STORE_IDX(s1, 1)
++        STORE_IDX(s2, 2)
++        STORE_IDX(s3, 3)
++        STORE_IDX(s4, 4)
++        STORE_IDX(s5, 5)
++        STORE_IDX(s6, 6)
++        STORE_IDX(s7, 7)
++        STORE_IDX(s8, 8)
++        STORE_IDX(s9, 9)
++        STORE_IDX(s10, 10)
++        STORE_IDX(s11, 11)
++        STORE_IDX(ra, 12)
++        STORE_IDX(sp, 13)
++        li  a0, 0
++        ret
++
++/*
++ * int grub_longjmp (grub_jmp_buf env, int val)
++ */
++FUNCTION(grub_longjmp)
++        LOAD_IDX(s0, 0)
++        LOAD_IDX(s1, 1)
++        LOAD_IDX(s2, 2)
++        LOAD_IDX(s3, 3)
++        LOAD_IDX(s4, 4)
++        LOAD_IDX(s5, 5)
++        LOAD_IDX(s6, 6)
++        LOAD_IDX(s7, 7)
++        LOAD_IDX(s8, 8)
++        LOAD_IDX(s9, 9)
++        LOAD_IDX(s10, 10)
++        LOAD_IDX(s11, 11)
++        LOAD_IDX(ra, 12)
++        LOAD_IDX(sp, 13)
++
++        /* Move the return value in place, but return 1 if passed 0. */
++        beq a1, zero, longjmp_1
++        mv a0, a1
++        ret
++
++        longjmp_1:
++        li a0, 1
++        ret
+diff --git a/include/grub/riscv32/setjmp.h b/include/grub/riscv32/setjmp.h
+new file mode 100644
+index 000000000..7a0ed0548
+--- /dev/null
++++ b/include/grub/riscv32/setjmp.h
+@@ -0,0 +1,27 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_SETJMP_CPU_HEADER
++#define GRUB_SETJMP_CPU_HEADER	1
++
++typedef unsigned long long grub_jmp_buf[14];
++
++int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
++void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
++
++#endif /* ! GRUB_SETJMP_CPU_HEADER */
+diff --git a/include/grub/riscv64/setjmp.h b/include/grub/riscv64/setjmp.h
+new file mode 100644
+index 000000000..7a0ed0548
+--- /dev/null
++++ b/include/grub/riscv64/setjmp.h
+@@ -0,0 +1,27 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2013  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_SETJMP_CPU_HEADER
++#define GRUB_SETJMP_CPU_HEADER	1
++
++typedef unsigned long long grub_jmp_buf[14];
++
++int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
++void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
++
++#endif /* ! GRUB_SETJMP_CPU_HEADER */
 -- 
 2.12.3
 
