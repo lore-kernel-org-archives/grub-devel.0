@@ -1,37 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMyIC-0007GF-0r
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 11:45:28 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49737)
+	id 1gMyZ5-00028D-9t
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 12:02:55 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55824)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gMyI9-0007CH-Fd
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 11:45:26 -0500
+	(envelope-from <agraf@suse.de>) id 1gMyZ2-0001zs-05
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:02:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gMyI4-0005lf-E9
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 11:45:25 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:40271)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gMyI2-0005ix-Hs
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 11:45:20 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45240 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1880028AbeKNQpP (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 14 Nov 2018 17:45:15 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Wed, 14 Nov 2018 17:45:12 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Matthew Garrett <matthewgarrett@google.com>
-Cc: grub-devel@gnu.org, Matthew Garrett <mjg59@google.com>
-Subject: Re: [PATCH 1/3] verifiers: Verify commands executed by grub
-Message-ID: <20181114164512.pqwt25qx4wyq7xd3@tomti.i.net-space.pl>
-References: <20181109234103.207730-1-matthewgarrett@google.com>
+	(envelope-from <agraf@suse.de>) id 1gMyYx-0002UI-TC
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:02:51 -0500
+Received: from mx2.suse.de ([195.135.220.15]:43962 helo=mx1.suse.de)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMyYw-0002GC-0Q
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:02:46 -0500
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id DE299B11D;
+	Wed, 14 Nov 2018 17:02:22 +0000 (UTC)
+Subject: Re: [PATCH v2 09/10] RISC-V: Add to build system
+To: Bin Meng <bmeng.cn@gmail.com>, schwab@suse.de
+Cc: grub-devel@gnu.org, leif.lindholm@linaro.org, pjones@redhat.com,
+	paul.walmsley@sifive.com, david.abdurachmanov@gmail.com,
+	atish.patra@wdc.com, mchang@suse.com, Alistair.Francis@wdc.com,
+	Lukas Auer <lukas.auer@aisec.fraunhofer.de>, greentime@andestech.com,
+	rickchen36@gmail.com
+References: <20181114131138.43713-1-agraf@suse.de>
+	<20181114131138.43713-10-agraf@suse.de>
+	<CAEUhbmV6GUGRWthdmC7Cv4V2F0Eo3eODejx82VuSOV0w-dhB6Q@mail.gmail.com>
+	<mvm1s7nhe55.fsf@suse.de>
+	<CAEUhbmUs84uZDUnEp8yxg8JdX0Bo2Fz7rELSdkxq1CXMrcqCPA@mail.gmail.com>
+From: Alexander Graf <agraf@suse.de>
+Message-ID: <9b7a7163-83a8-cc2c-4a82-f65619fcc4e3@suse.de>
+Date: Wed, 14 Nov 2018 18:02:21 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.8.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20181109234103.207730-1-matthewgarrett@google.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+In-Reply-To: <CAEUhbmUs84uZDUnEp8yxg8JdX0Bo2Fz7rELSdkxq1CXMrcqCPA@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Language: en-US
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,19 +52,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 16:45:26 -0000
+X-List-Received-Date: Wed, 14 Nov 2018 17:02:53 -0000
 
-On Fri, Nov 09, 2018 at 03:41:01PM -0800, Matthew Garrett wrote:
-> From: Matthew Garrett <mjg59@google.com>
+On 11/14/2018 04:34 PM, Bin Meng wrote:
+> On Wed, Nov 14, 2018 at 11:28 PM Andreas Schwab <schwab@suse.de> wrote:
+>> On Nov 14 2018, Bin Meng <bmeng.cn@gmail.com> wrote:
+>>
+>>> - use riscv32-* toolchain to build riscv64 target (-m64 required)
+>>> - use riscv64-* toolchain to build riscv32 target (-m32 required)
+>> riscv does not use -m64/-m32.
+>>
+> Ah, yes! I was brain-dead. I actually wanted to say
 >
-> Pass all commands executed by grub to the verifiers layer. Most
-> verifiers will ignore this, but some (such as the TPM verifier) want to
-> be able to measure and log each command executed in order to ensure that
-> the boot state is as expected.
+> - use riscv32-* toolchain to build riscv64 target (riscv32 cpu detected)
+> - use riscv64-* toolchain to build riscv32 target (riscv64 cpu detected)
+>
+> and before I hit 'send', I changed it to -m32/-m64. Sorry for the wrong message.
 
-Except lack of SOB patch LGTM. May I add your SOB before pushing this
-patch. Or you can repost it with
-  Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+So what would you expect instead?
 
-Daniel
+
+Alex
+
 
