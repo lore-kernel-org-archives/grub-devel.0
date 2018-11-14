@@ -1,20 +1,20 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gMyxP-0005FO-Do
+	id 1gMyxP-0005Fb-LT
 	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 12:28:03 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:35230)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:35229)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gMyxF-00056p-B0
+	(envelope-from <agraf@suse.de>) id 1gMyxF-00056o-AA
 	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:27:55 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gMyxD-0007gh-Ux
+	(envelope-from <agraf@suse.de>) id 1gMyxA-0007eE-Bj
 	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:27:53 -0500
-Received: from mx2.suse.de ([195.135.220.15]:48658 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:48624 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMyxD-0007YN-CZ
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:27:51 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gMyx5-0007YF-8L
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 12:27:45 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 0EB93AFC1;
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 0CF83AF4C;
 	Wed, 14 Nov 2018 17:27:41 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
@@ -27,9 +27,9 @@ Cc: leif.lindholm@linaro.org, Peter Jones <pjones@redhat.com>,
 	"greentime @ andestech . com" <greentime@andestech.com>,
 	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
 	Bin Meng <bmeng.cn@gmail.com>
-Subject: [PATCH v3 04/10] RISC-V: Add setjmp implementation
-Date: Wed, 14 Nov 2018 18:27:33 +0100
-Message-Id: <20181114172739.51640-5-agraf@suse.de>
+Subject: [PATCH v3 05/10] RISC-V: Add early startup code
+Date: Wed, 14 Nov 2018 18:27:34 +0100
+Message-Id: <20181114172739.51640-6-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20181114172739.51640-1-agraf@suse.de>
 References: <20181114172739.51640-1-agraf@suse.de>
@@ -49,25 +49,23 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 14 Nov 2018 17:27:55 -0000
 
-This patch adds a 32/64 capable setjmp implementation for RISC-V.
+On entry, we need to save the system table pointer as well as our image
+handle. Add an early startup file that saves them and then brings us
+into our main function.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 ---
- grub-core/lib/riscv/setjmp.S  | 82 +++++++++++++++++++++++++++++++++++++++++++
- include/grub/riscv32/setjmp.h | 27 ++++++++++++++
- include/grub/riscv64/setjmp.h | 27 ++++++++++++++
- 3 files changed, 136 insertions(+)
- create mode 100644 grub-core/lib/riscv/setjmp.S
- create mode 100644 include/grub/riscv32/setjmp.h
- create mode 100644 include/grub/riscv64/setjmp.h
+ grub-core/kern/riscv/efi/startup.S | 49 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 grub-core/kern/riscv/efi/startup.S
 
-diff --git a/grub-core/lib/riscv/setjmp.S b/grub-core/lib/riscv/setjmp.S
+diff --git a/grub-core/kern/riscv/efi/startup.S b/grub-core/kern/riscv/efi/startup.S
 new file mode 100644
-index 000000000..053e2e6ba
+index 000000000..026f99bab
 --- /dev/null
-+++ b/grub-core/lib/riscv/setjmp.S
-@@ -0,0 +1,82 @@
++++ b/grub-core/kern/riscv/efi/startup.S
+@@ -0,0 +1,49 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2013  Free Software Foundation, Inc.
@@ -87,135 +85,36 @@ index 000000000..053e2e6ba
 + */
 +
 +#include <grub/symbol.h>
-+#include <grub/dl.h>
-+
-+	.file	"setjmp.S"
-+GRUB_MOD_LICENSE "GPLv3+"
-+	.text
 +
 +#if __riscv_xlen == 64
-+#define STORE_IDX(reg, idx)     sd reg, (idx*8)(a0)
-+#define LOAD_IDX(reg, idx)      ld reg, (idx*8)(a0)
++#define sl		sd
++#define ll		ld
 +#else
-+#define STORE_IDX(reg, idx)     sw reg, (idx*4)(a0)
-+#define LOAD_IDX(reg, idx)      lw reg, (idx*4)(a0)
++#define sl		sw
++#define ll		lw
 +#endif
 +
-+/*
-+ * int grub_setjmp (grub_jmp_buf env)
-+ */
-+FUNCTION(grub_setjmp)
-+        /* Preserve all callee-saved registers and the SP */
-+        STORE_IDX(s0, 0)
-+        STORE_IDX(s1, 1)
-+        STORE_IDX(s2, 2)
-+        STORE_IDX(s3, 3)
-+        STORE_IDX(s4, 4)
-+        STORE_IDX(s5, 5)
-+        STORE_IDX(s6, 6)
-+        STORE_IDX(s7, 7)
-+        STORE_IDX(s8, 8)
-+        STORE_IDX(s9, 9)
-+        STORE_IDX(s10, 10)
-+        STORE_IDX(s11, 11)
-+        STORE_IDX(ra, 12)
-+        STORE_IDX(sp, 13)
-+        li  a0, 0
-+        ret
 +
-+/*
-+ * int grub_longjmp (grub_jmp_buf env, int val)
-+ */
-+FUNCTION(grub_longjmp)
-+        LOAD_IDX(s0, 0)
-+        LOAD_IDX(s1, 1)
-+        LOAD_IDX(s2, 2)
-+        LOAD_IDX(s3, 3)
-+        LOAD_IDX(s4, 4)
-+        LOAD_IDX(s5, 5)
-+        LOAD_IDX(s6, 6)
-+        LOAD_IDX(s7, 7)
-+        LOAD_IDX(s8, 8)
-+        LOAD_IDX(s9, 9)
-+        LOAD_IDX(s10, 10)
-+        LOAD_IDX(s11, 11)
-+        LOAD_IDX(ra, 12)
-+        LOAD_IDX(sp, 13)
++	.file 	"startup.S"
++	.text
++FUNCTION(_start)
++	/*
++	 *  EFI_SYSTEM_TABLE and EFI_HANDLE are passed in a1/a0.
++	 */
 +
-+        /* Move the return value in place, but return 1 if passed 0. */
-+        beq a1, zero, longjmp_1
-+        mv a0, a1
-+        ret
++	ll	a2, efi_image_handle_val
++	sl	a0, 0(a2)
++	ll	a2, efi_system_table_val
++	sl	a1, 0(a2)
++	ll	a2, grub_main_val
++	jr	a2
++grub_main_val:
++	.quad	EXT_C(grub_main)
++efi_system_table_val:
++	.quad	EXT_C(grub_efi_system_table)
++efi_image_handle_val:
++	.quad	EXT_C(grub_efi_image_handle)
 +
-+        longjmp_1:
-+        li a0, 1
-+        ret
-diff --git a/include/grub/riscv32/setjmp.h b/include/grub/riscv32/setjmp.h
-new file mode 100644
-index 000000000..7a0ed0548
---- /dev/null
-+++ b/include/grub/riscv32/setjmp.h
-@@ -0,0 +1,27 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2013  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_SETJMP_CPU_HEADER
-+#define GRUB_SETJMP_CPU_HEADER	1
-+
-+typedef unsigned long long grub_jmp_buf[14];
-+
-+int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
-+void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
-+
-+#endif /* ! GRUB_SETJMP_CPU_HEADER */
-diff --git a/include/grub/riscv64/setjmp.h b/include/grub/riscv64/setjmp.h
-new file mode 100644
-index 000000000..7a0ed0548
---- /dev/null
-+++ b/include/grub/riscv64/setjmp.h
-@@ -0,0 +1,27 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2013  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_SETJMP_CPU_HEADER
-+#define GRUB_SETJMP_CPU_HEADER	1
-+
-+typedef unsigned long long grub_jmp_buf[14];
-+
-+int grub_setjmp (grub_jmp_buf env) RETURNS_TWICE;
-+void grub_longjmp (grub_jmp_buf env, int val) __attribute__ ((noreturn));
-+
-+#endif /* ! GRUB_SETJMP_CPU_HEADER */
 -- 
 2.12.3
 
