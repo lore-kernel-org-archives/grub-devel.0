@@ -1,65 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gN4XS-0006T6-Iz
-	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 18:25:38 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42378)
-	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from
-	<33a7sWw4KCtIAyHH52K4yFF2HH4CC492.0CA4FIz-12J294BI.CF4@flex--matthewgarrett.bounces.google.com>)
-	id 1gN4XL-0006Nd-88
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 18:25:33 -0500
+	id 1gN6lV-0008PM-6p
+	for mharc-grub-devel@gnu.org; Wed, 14 Nov 2018 20:48:17 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51077)
+	by lists.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <bmeng.cn@gmail.com>) id 1gN6lT-0008PG-AA
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 20:48:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from
-	<33a7sWw4KCtIAyHH52K4yFF2HH4CC492.0CA4FIz-12J294BI.CF4@flex--matthewgarrett.bounces.google.com>)
-	id 1gN4XC-0002zT-SJ
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 18:25:27 -0500
-Received: from mail-qk1-x749.google.com ([2607:f8b0:4864:20::749]:49550)
+	(envelope-from <bmeng.cn@gmail.com>) id 1gN6lS-0005ai-NT
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 20:48:15 -0500
+Received: from mail-ed1-x544.google.com ([2a00:1450:4864:20::544]:46523)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from
-	<33a7sWw4KCtIAyHH52K4yFF2HH4CC492.0CA4FIz-12J294BI.CF4@flex--matthewgarrett.bounces.google.com>)
-	id 1gN4X9-0002vH-Bz
-	for grub-devel@gnu.org; Wed, 14 Nov 2018 18:25:21 -0500
-Received: by mail-qk1-x749.google.com with SMTP id c7so41140575qkg.16
-	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 15:25:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
-	h=date:in-reply-to:message-id:mime-version:references:subject:from:to
-	:cc; bh=fcMCxOR451IC/y/Rnm5yrcUsqIS2tBYIKw/0axlgrLA=;
-	b=ZF7Zwg1Pjaciaa0AL6CEm55jfSS3UK11PazOWcpul//I9alOCAhe9NFdboiWGIdLby
-	eMW57OMqWappksqY26eNZThCG/B34kI5Bvzp8aWGt/0VVm9gWf6mZVNiI9wD5fUHFK/X
-	jxQJZsRM6RfshZIsPCEyFZ58hweqPsdIld5WZp0uQ8bEFq8KgFQoGfBQz6fpVaqa32Ar
-	ubfpVFSVjr6V7J3lbExusQMp4nYtfydu1WBu1sVmFL2a6xVtUI4EpUKUIzEzao6AZOJK
-	stRECWigkDJgrkx26GIsNaPvnbl69jw/sVuEH0ftjpmlyIAXUeNVrUz3dwCLZpjcE8da
-	1AOQ==
+	(Exim 4.71) (envelope-from <bmeng.cn@gmail.com>) id 1gN6lS-0005aS-Hs
+	for grub-devel@gnu.org; Wed, 14 Nov 2018 20:48:14 -0500
+Received: by mail-ed1-x544.google.com with SMTP id b34-v6so15313872ede.13
+	for <grub-devel@gnu.org>; Wed, 14 Nov 2018 17:48:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=Xe7DnRgBSYBUAhCsb/ALMuwzjpPb7nzbO6qGyyHYhfg=;
+	b=InMyy3OT14Y4LcGCdFTv5gilGeZqD/ehR05oIkS+xB6k0XANKgxPsdACffCu+aY5JX
+	YpMOnwDYbjUbOxVt3kfWWkf0+larrfFh3ugWRR13YM28HdYaJQ+dliej0ya4oqsFsMJm
+	xKKgDh8Cta2SZ2acpzPxg+EZQV4ei1LpxHYoUJz/BWhfsILOcb+RxI6ndeN+2Vkm5aKM
+	A0TtadsHlDCSnybtL3xSjKoraOyW1W9jWTcbZmBG3kyil4mG0sI58gvOal0x3QBPqrLV
+	WXo6hlUY3P7PGRc8vMxo4StDEzhJFcsHc3n9k5FDdju1hFZ03i4wy3MSneVl+ZbN8YYb
+	OaPg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:in-reply-to:message-id:mime-version
-	:references:subject:from:to:cc;
-	bh=fcMCxOR451IC/y/Rnm5yrcUsqIS2tBYIKw/0axlgrLA=;
-	b=taj9lFDCQeSMkO3GqS80reTJLjtAQIL4hMwsEg5CUd5zn1sn9qjIFD53Dqqtanb3pW
-	rjLsxwXP3M7At8VNsS6XF0YkOlnxFlKbuM7alVVMINDoDcupUJhiqGpsx3gQGasOob0d
-	I4OUCSVAonQDYD5YHVYN09sMcgtk8vHKZ8BqyKZxArnnree3k8/xN5lr4dsTs8K7gx/J
-	GklTJuy8iGm8nGwAgrQzCiyayURcGDFuVuknXUOYjO622ISf6jkfz8Lt6SQLrW/c7uxM
-	9qdh5mJ8Ngw8PrhaiEikBCu91cuwrwvUP4bXPRNM33edkusrnN4hWBWgkYbRvau92cNO
-	8pzQ==
-X-Gm-Message-State: AGRZ1gJdTAfd+k7W7Z4Zx4LN2KxSlABW9B2Rdt28Wl/iR3nS1aBQHYE0
-	6Sz0iqOOhRYJwyXUiNax0e0p/ALiIiyiMUEK7wULiN1bqHiUs2XTuqOSK7hWT6ZP3TC01qp3cq2
-	edUgs639YIapSKrT2v7AKNyNxPk94zn9W/ZNYxVD/hFwpaYyg5X8l5D4cp940e+U7jZy3TfqHrm
-	FWwg==
-X-Google-Smtp-Source: AJdET5cdyaLqB/WckJsCAY7YfP4dAb1Myk6PSIiKkdH4jYihTezjBlMb/jQFIIRMVa/Myb+24rNXOQwj+ryvbUm4j922sQ==
-X-Received: by 2002:a37:1f62:: with SMTP id f95mr2509137qkf.46.1542237917875; 
-	Wed, 14 Nov 2018 15:25:17 -0800 (PST)
-Date: Wed, 14 Nov 2018 15:24:53 -0800
-In-Reply-To: <20181114232454.45350-1-matthewgarrett@google.com>
-Message-Id: <20181114232454.45350-2-matthewgarrett@google.com>
-Mime-Version: 1.0
-References: <20181114232454.45350-1-matthewgarrett@google.com>
-X-Mailer: git-send-email 2.19.1.930.g4563a0d9d0-goog
-Subject: [PATCH V2 2/3] verifiers: Core TPM support
-From: Matthew Garrett <matthewgarrett@google.com>
-To: grub-devel@gnu.org
-Cc: Matthew Garrett <mjg59@google.com>
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=Xe7DnRgBSYBUAhCsb/ALMuwzjpPb7nzbO6qGyyHYhfg=;
+	b=FfaTpsB5Igs7aJMJfxBR/yUwTEYg0dLcfohSwFgC7wOr8Od1vI8xcCCPk/CeWNXeUP
+	LG95hoyU3c4HJyMNOsTnwZjDpVpfc4isDK+NKQ8oA2MhXGav7TPrBO/F87OVYFgDuT6U
+	L9rCgFKCST+COT9WrhCOV8ZeSnu/ZP9VCjh9e3JYdC+IIX92uu+p8MhAzMTd30JoIiQg
+	Sq9M4lAFct/f6vy7jSh33iWb/IwZpfosu9FSpeXUxR2q0U3+TeM+E2ANz3B+0VbIaPwz
+	KKgCkwcvna7Ylg7AwzoAgtC3mung9zpHZcVfilwYKUJbO09J/7NodDXT3ZuyUSrnQTJX
+	8O1w==
+X-Gm-Message-State: AGRZ1gIMrD8BWx0ETM8IDLgxp6tFcXtncndOqdKhLtThDEABd60mWX1x
+	YcMKk1I6XWJ9S/E94/CtfULe9QApQccCuqF135U=
+X-Google-Smtp-Source: AJdET5czLcaQXPE0Aybytns1iiGCv3FMdDxtWU7Ojx+POlWIPw0aXkfVPMsep3GV2HLPNt9lRTcIq1yX29Q9liPPb+U=
+X-Received: by 2002:a50:de47:: with SMTP id
+	a7-v6mr3919107edl.245.1542246493513; 
+	Wed, 14 Nov 2018 17:48:13 -0800 (PST)
+MIME-Version: 1.0
+References: <20181114131138.43713-1-agraf@suse.de>
+	<20181114131138.43713-10-agraf@suse.de>
+	<CAEUhbmV6GUGRWthdmC7Cv4V2F0Eo3eODejx82VuSOV0w-dhB6Q@mail.gmail.com>
+	<mvm1s7nhe55.fsf@suse.de>
+	<CAEUhbmUs84uZDUnEp8yxg8JdX0Bo2Fz7rELSdkxq1CXMrcqCPA@mail.gmail.com>
+	<9b7a7163-83a8-cc2c-4a82-f65619fcc4e3@suse.de>
+In-Reply-To: <9b7a7163-83a8-cc2c-4a82-f65619fcc4e3@suse.de>
+From: Bin Meng <bmeng.cn@gmail.com>
+Date: Thu, 15 Nov 2018 09:48:01 +0800
+Message-ID: <CAEUhbmXM5krUbgTEDAxu8TyN+FhS+uZLRaZtvsUy0_MjzBP99g@mail.gmail.com>
+Subject: Re: [PATCH v2 09/10] RISC-V: Add to build system
+To: Alexander Graf <agraf@suse.de>
+Cc: schwab@suse.de, grub-devel@gnu.org, leif.lindholm@linaro.org, 
+	pjones@redhat.com, paul.walmsley@sifive.com,
+	david.abdurachmanov@gmail.com, 
+	atish.patra@wdc.com, mchang@suse.com, Alistair.Francis@wdc.com, 
+	Lukas Auer <lukas.auer@aisec.fraunhofer.de>, greentime@andestech.com, 
+	rickchen36@gmail.com
 Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4864:20::749
+X-Received-From: 2a00:1450:4864:20::544
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,796 +74,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Nov 2018 23:25:33 -0000
+X-List-Received-Date: Thu, 15 Nov 2018 01:48:16 -0000
 
-From: Matthew Garrett <mjg59@google.com>
+Hi Alex,
 
-Add support for performing basic TPM measurements. Right now this only
-supports extending PCRs statically and only on UEFI. In future we might
-want to have some sort of mechanism for choosing which events get logged
-to which PCRs, but this seems like a good default policy and we can wait
-to see whether anyone  has a use case before adding more complexity.
+On Thu, Nov 15, 2018 at 1:02 AM Alexander Graf <agraf@suse.de> wrote:
+>
+> On 11/14/2018 04:34 PM, Bin Meng wrote:
+> > On Wed, Nov 14, 2018 at 11:28 PM Andreas Schwab <schwab@suse.de> wrote:
+> >> On Nov 14 2018, Bin Meng <bmeng.cn@gmail.com> wrote:
+> >>
+> >>> - use riscv32-* toolchain to build riscv64 target (-m64 required)
+> >>> - use riscv64-* toolchain to build riscv32 target (-m32 required)
+> >> riscv does not use -m64/-m32.
+> >>
+> > Ah, yes! I was brain-dead. I actually wanted to say
+> >
+> > - use riscv32-* toolchain to build riscv64 target (riscv32 cpu detected)
+> > - use riscv64-* toolchain to build riscv32 target (riscv64 cpu detected)
+> >
+> > and before I hit 'send', I changed it to -m32/-m64. Sorry for the wrong message.
+>
+> So what would you expect instead?
+>
 
-Signed-off-by: Matthew Garrett <mjg59@google.com>
----
- grub-core/Makefile.core.def    |   7 +
- grub-core/commands/efi/tpm.c   | 333 +++++++++++++++++++++++++++++++++
- grub-core/commands/tpm.c       | 100 ++++++++++
- grub-core/kern/i386/efi/init.c |   1 +
- include/grub/efi/tpm.h         | 196 +++++++++++++++++++
- include/grub/tpm.h             |  82 ++++++++
- 6 files changed, 719 insertions(+)
- create mode 100644 grub-core/commands/efi/tpm.c
- create mode 100644 grub-core/commands/tpm.c
- create mode 100644 include/grub/efi/tpm.h
- create mode 100644 include/grub/tpm.h
+I was expecting using the riscv32-* toolchain we can still build grub
+for riscv64 (or using riscv64-* toolchain to build riscv32), i.e. the
+similar way to what current U-Boot build for targets like x86, riscv.
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 6e2cc8444..a485f9186 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2377,6 +2377,13 @@ module = {
-   common = commands/testspeed.c;
- };
- 
-+module = {
-+  name = tpm;
-+  common = commands/tpm.c;
-+  efi = commands/efi/tpm.c;
-+  enable = efi;
-+};
-+
- module = {
-   name = tr;
-   common = commands/tr.c;
-diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
-new file mode 100644
-index 000000000..7d1424fc2
---- /dev/null
-+++ b/grub-core/commands/efi/tpm.c
-@@ -0,0 +1,333 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ *
-+ *  EFI TPM support code.
-+ */
-+
-+#include <grub/err.h>
-+#include <grub/i18n.h>
-+#include <grub/efi/api.h>
-+#include <grub/efi/efi.h>
-+#include <grub/efi/tpm.h>
-+#include <grub/mm.h>
-+#include <grub/tpm.h>
-+#include <grub/term.h>
-+
-+typedef TCG_PCR_EVENT grub_tpm_event_t;
-+
-+static grub_efi_guid_t tpm_guid = EFI_TPM_GUID;
-+static grub_efi_guid_t tpm2_guid = EFI_TPM2_GUID;
-+
-+static grub_efi_handle_t *grub_tpm_handle;
-+static grub_uint8_t grub_tpm_version;
-+
-+static grub_int8_t tpm1_present = -1;
-+static grub_int8_t tpm2_present = -1;
-+
-+static grub_efi_boolean_t
-+grub_tpm1_present (grub_efi_tpm_protocol_t * tpm)
-+{
-+  grub_efi_status_t status;
-+  TCG_EFI_BOOT_SERVICE_CAPABILITY caps;
-+  grub_uint32_t flags;
-+  grub_efi_physical_address_t eventlog, lastevent;
-+
-+  if (tpm1_present != -1)
-+    return (grub_efi_boolean_t) tpm1_present;
-+
-+  caps.Size = (grub_uint8_t) sizeof (caps);
-+
-+  status = efi_call_5 (tpm->status_check, tpm, &caps, &flags, &eventlog,
-+		       &lastevent);
-+
-+  if (status != GRUB_EFI_SUCCESS || caps.TPMDeactivatedFlag
-+      || !caps.TPMPresentFlag)
-+    return tpm1_present = 0;
-+
-+  return tpm1_present = 1;
-+}
-+
-+static grub_efi_boolean_t
-+grub_tpm2_present (grub_efi_tpm2_protocol_t * tpm)
-+{
-+  grub_efi_status_t status;
-+  EFI_TCG2_BOOT_SERVICE_CAPABILITY caps;
-+
-+  caps.Size = (grub_uint8_t) sizeof (caps);
-+
-+  if (tpm2_present != -1)
-+    return (grub_efi_boolean_t) tpm2_present;
-+
-+  status = efi_call_2 (tpm->get_capability, tpm, &caps);
-+
-+  if (status != GRUB_EFI_SUCCESS || !caps.TPMPresentFlag)
-+    return tpm2_present = 0;
-+
-+  return tpm2_present = 1;
-+}
-+
-+static grub_efi_boolean_t
-+grub_tpm_handle_find (grub_efi_handle_t * tpm_handle,
-+		      grub_efi_uint8_t * protocol_version)
-+{
-+  grub_efi_handle_t *handles;
-+  grub_efi_uintn_t num_handles;
-+
-+  if (grub_tpm_handle != NULL)
-+    {
-+      *tpm_handle = &grub_tpm_handle;
-+      *protocol_version = grub_tpm_version;
-+      return 1;
-+    }
-+
-+  handles = grub_efi_locate_handle (GRUB_EFI_BY_PROTOCOL, &tpm_guid, NULL,
-+				    &num_handles);
-+  if (handles && num_handles > 0)
-+    {
-+      grub_tpm_handle = handles[0];
-+      *tpm_handle = handles[0];
-+      grub_tpm_version = 1;
-+      *protocol_version = 1;
-+      return 1;
-+    }
-+
-+  handles = grub_efi_locate_handle (GRUB_EFI_BY_PROTOCOL, &tpm2_guid, NULL,
-+				    &num_handles);
-+  if (handles && num_handles > 0)
-+    {
-+      grub_tpm_handle = handles[0];
-+      *tpm_handle = handles[0];
-+      grub_tpm_version = 2;
-+      *protocol_version = 2;
-+      return 1;
-+    }
-+
-+  return 0;
-+}
-+
-+static grub_err_t
-+grub_tpm1_execute (grub_efi_handle_t tpm_handle,
-+                   PassThroughToTPM_InputParamBlock * inbuf,
-+                   PassThroughToTPM_OutputParamBlock * outbuf)
-+{
-+  grub_efi_status_t status;
-+  grub_efi_tpm_protocol_t *tpm;
-+  grub_uint32_t inhdrsize = sizeof (*inbuf) - sizeof (inbuf->TPMOperandIn);
-+  grub_uint32_t outhdrsize =
-+    sizeof (*outbuf) - sizeof (outbuf->TPMOperandOut);
-+
-+  tpm = grub_efi_open_protocol (tpm_handle, &tpm_guid,
-+				GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
-+
-+  if (!grub_tpm1_present (tpm))
-+    return 0;
-+
-+  /* UEFI TPM protocol takes the raw operand block, no param block header */
-+  status = efi_call_5 (tpm->pass_through_to_tpm, tpm,
-+		       inbuf->IPBLength - inhdrsize, inbuf->TPMOperandIn,
-+		       outbuf->OPBLength - outhdrsize, outbuf->TPMOperandOut);
-+
-+  switch (status)
-+    {
-+    case GRUB_EFI_SUCCESS:
-+      return 0;
-+    case GRUB_EFI_DEVICE_ERROR:
-+      return grub_error (GRUB_ERR_IO, N_("Command failed"));
-+    case GRUB_EFI_INVALID_PARAMETER:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Invalid parameter"));
-+    case GRUB_EFI_BUFFER_TOO_SMALL:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+			 N_("Output buffer too small"));
-+    case GRUB_EFI_NOT_FOUND:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
-+    default:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
-+    }
-+}
-+
-+static grub_err_t
-+grub_tpm2_execute (grub_efi_handle_t tpm_handle,
-+                   PassThroughToTPM_InputParamBlock * inbuf,
-+                   PassThroughToTPM_OutputParamBlock * outbuf)
-+{
-+  grub_efi_status_t status;
-+  grub_efi_tpm2_protocol_t *tpm;
-+  grub_uint32_t inhdrsize = sizeof (*inbuf) - sizeof (inbuf->TPMOperandIn);
-+  grub_uint32_t outhdrsize =
-+    sizeof (*outbuf) - sizeof (outbuf->TPMOperandOut);
-+
-+  tpm = grub_efi_open_protocol (tpm_handle, &tpm2_guid,
-+				GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
-+
-+  if (!grub_tpm2_present (tpm))
-+    return 0;
-+
-+  /* UEFI TPM protocol takes the raw operand block, no param block header */
-+  status = efi_call_5 (tpm->submit_command, tpm,
-+		       inbuf->IPBLength - inhdrsize, inbuf->TPMOperandIn,
-+		       outbuf->OPBLength - outhdrsize, outbuf->TPMOperandOut);
-+
-+  switch (status)
-+    {
-+    case GRUB_EFI_SUCCESS:
-+      return 0;
-+    case GRUB_EFI_DEVICE_ERROR:
-+      return grub_error (GRUB_ERR_IO, N_("Command failed"));
-+    case GRUB_EFI_INVALID_PARAMETER:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Invalid parameter"));
-+    case GRUB_EFI_BUFFER_TOO_SMALL:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+			 N_("Output buffer too small"));
-+    case GRUB_EFI_NOT_FOUND:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
-+    default:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
-+    }
-+}
-+
-+grub_err_t
-+grub_tpm_execute (PassThroughToTPM_InputParamBlock * inbuf,
-+		  PassThroughToTPM_OutputParamBlock * outbuf)
-+{
-+  grub_efi_handle_t tpm_handle;
-+  grub_uint8_t protocol_version;
-+
-+  /* Absence of a TPM isn't a failure */
-+  if (!grub_tpm_handle_find (&tpm_handle, &protocol_version))
-+    return 0;
-+
-+  if (protocol_version == 1)
-+    return grub_tpm1_execute (tpm_handle, inbuf, outbuf);
-+  else
-+    return grub_tpm2_execute (tpm_handle, inbuf, outbuf);
-+}
-+
-+static grub_err_t
-+grub_tpm1_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
-+		     grub_size_t size, grub_uint8_t pcr,
-+		     const char *description)
-+{
-+  grub_tpm_event_t *event;
-+  grub_efi_status_t status;
-+  grub_efi_tpm_protocol_t *tpm;
-+  grub_efi_physical_address_t lastevent;
-+  grub_uint32_t algorithm;
-+  grub_uint32_t eventnum = 0;
-+
-+  tpm = grub_efi_open_protocol (tpm_handle, &tpm_guid,
-+				GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
-+
-+  if (!grub_tpm1_present (tpm))
-+    return 0;
-+
-+  event = grub_zalloc (sizeof (*event) + grub_strlen (description) + 1);
-+  if (!event)
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+		       N_("cannot allocate TPM event buffer"));
-+
-+  event->PCRIndex = pcr;
-+  event->EventType = EV_IPL;
-+  event->EventSize = grub_strlen (description) + 1;
-+  grub_memcpy (event->Event, description, event->EventSize);
-+
-+  algorithm = TCG_ALG_SHA;
-+  status = efi_call_7 (tpm->log_extend_event, tpm, buf, (grub_uint64_t) size,
-+		       algorithm, event, &eventnum, &lastevent);
-+
-+  switch (status)
-+    {
-+    case GRUB_EFI_SUCCESS:
-+      return 0;
-+    case GRUB_EFI_DEVICE_ERROR:
-+      return grub_error (GRUB_ERR_IO, N_("Command failed"));
-+    case GRUB_EFI_INVALID_PARAMETER:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Invalid parameter"));
-+    case GRUB_EFI_BUFFER_TOO_SMALL:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+			 N_("Output buffer too small"));
-+    case GRUB_EFI_NOT_FOUND:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
-+    default:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
-+    }
-+}
-+
-+static grub_err_t
-+grub_tpm2_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
-+		     grub_size_t size, grub_uint8_t pcr,
-+		     const char *description)
-+{
-+  EFI_TCG2_EVENT *event;
-+  grub_efi_status_t status;
-+  grub_efi_tpm2_protocol_t *tpm;
-+
-+  tpm = grub_efi_open_protocol (tpm_handle, &tpm2_guid,
-+				GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
-+
-+  if (!grub_tpm2_present (tpm))
-+    return 0;
-+
-+  event =
-+    grub_zalloc (sizeof (EFI_TCG2_EVENT) + grub_strlen (description) + 1);
-+  if (!event)
-+    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+		       N_("cannot allocate TPM event buffer"));
-+
-+  event->Header.HeaderSize = sizeof (EFI_TCG2_EVENT_HEADER);
-+  event->Header.HeaderVersion = 1;
-+  event->Header.PCRIndex = pcr;
-+  event->Header.EventType = EV_IPL;
-+  event->Size =
-+    sizeof (*event) - sizeof (event->Event) + grub_strlen (description) + 1;
-+  grub_memcpy (event->Event, description, grub_strlen (description) + 1);
-+
-+  status = efi_call_5 (tpm->hash_log_extend_event, tpm, 0, buf,
-+		       (grub_uint64_t) size, event);
-+
-+  switch (status)
-+    {
-+    case GRUB_EFI_SUCCESS:
-+      return 0;
-+    case GRUB_EFI_DEVICE_ERROR:
-+      return grub_error (GRUB_ERR_IO, N_("Command failed"));
-+    case GRUB_EFI_INVALID_PARAMETER:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Invalid parameter"));
-+    case GRUB_EFI_BUFFER_TOO_SMALL:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+			 N_("Output buffer too small"));
-+    case GRUB_EFI_NOT_FOUND:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
-+    default:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
-+    }
-+}
-+
-+grub_err_t
-+grub_tpm_log_event (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
-+		    const char *description)
-+{
-+  grub_efi_handle_t tpm_handle;
-+  grub_efi_uint8_t protocol_version;
-+
-+  if (!grub_tpm_handle_find (&tpm_handle, &protocol_version))
-+    return 0;
-+
-+  if (protocol_version == 1)
-+    return grub_tpm1_log_event (tpm_handle, buf, size, pcr, description);
-+  else
-+    return grub_tpm2_log_event (tpm_handle, buf, size, pcr, description);
-+}
-diff --git a/grub-core/commands/tpm.c b/grub-core/commands/tpm.c
-new file mode 100644
-index 000000000..1e7fdd760
---- /dev/null
-+++ b/grub-core/commands/tpm.c
-@@ -0,0 +1,100 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ *
-+ *  Core TPM support code.
-+ */
-+
-+#include <grub/err.h>
-+#include <grub/i18n.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
-+#include <grub/tpm.h>
-+#include <grub/term.h>
-+#include <grub/verify.h>
-+#include <grub/dl.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+") grub_err_t
-+grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
-+		  const char *description)
-+{
-+  return grub_tpm_log_event (buf, size, pcr, description);
-+}
-+
-+static grub_err_t
-+grub_tpm_verify_init (grub_file_t io,
-+		      enum grub_file_type type __attribute__ ((unused)),
-+		      void **context, enum grub_verify_flags *flags)
-+{
-+  *context = io->name;
-+  *flags |= GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_tpm_verify_write (void *context, void *buf, grub_size_t size)
-+{
-+  return grub_tpm_measure (buf, size, GRUB_BINARY_PCR, context);
-+}
-+
-+static grub_err_t
-+grub_tpm_verify_string (char *str, enum grub_verify_string_type type)
-+{
-+  const char *prefix = NULL;
-+  char *description;
-+  grub_err_t status;
-+
-+  switch (type)
-+    {
-+    case GRUB_VERIFY_KERNEL_CMDLINE:
-+      prefix = "kernel_cmdline: ";
-+      break;
-+    case GRUB_VERIFY_MODULE_CMDLINE:
-+      prefix = "module_cmdline: ";
-+      break;
-+    case GRUB_VERIFY_COMMAND:
-+      prefix = "grub_cmd: ";
-+      break;
-+    }
-+  description = grub_malloc (grub_strlen (str) + grub_strlen (prefix) + 1);
-+  if (!description)
-+    return grub_errno;
-+  grub_memcpy (description, prefix, grub_strlen (prefix));
-+  grub_memcpy (description + grub_strlen (prefix), str,
-+	       grub_strlen (str) + 1);
-+  status =
-+    grub_tpm_measure ((unsigned char *) str, grub_strlen (str),
-+		      GRUB_STRING_PCR, description);
-+  grub_free (description);
-+  return status;
-+}
-+
-+struct grub_file_verifier grub_tpm_verifier = {
-+  .name = "tpm",
-+  .init = grub_tpm_verify_init,
-+  .write = grub_tpm_verify_write,
-+  .verify_string = grub_tpm_verify_string,
-+};
-+
-+GRUB_MOD_INIT (tpm)
-+{
-+  grub_verifier_register (&grub_tpm_verifier);
-+}
-+
-+GRUB_MOD_FINI (tpm)
-+{
-+  grub_verifier_unregister (&grub_tpm_verifier);
-+}
-diff --git a/grub-core/kern/i386/efi/init.c b/grub-core/kern/i386/efi/init.c
-index a28316cc6..da499aba0 100644
---- a/grub-core/kern/i386/efi/init.c
-+++ b/grub-core/kern/i386/efi/init.c
-@@ -27,6 +27,7 @@
- #include <grub/efi/efi.h>
- #include <grub/i386/tsc.h>
- #include <grub/loader.h>
-+#include <grub/tpm.h>
- 
- void
- grub_machine_init (void)
-diff --git a/include/grub/efi/tpm.h b/include/grub/efi/tpm.h
-new file mode 100644
-index 000000000..0e5e2dd36
---- /dev/null
-+++ b/include/grub/efi/tpm.h
-@@ -0,0 +1,196 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_EFI_TPM_HEADER
-+#define GRUB_EFI_TPM_HEADER 1
-+
-+#define EFI_TPM_GUID {0xf541796d, 0xa62e, 0x4954, {0xa7, 0x75, 0x95, 0x84, 0xf6, 0x1b, 0x9c, 0xdd }};
-+#define EFI_TPM2_GUID {0x607f766c, 0x7455, 0x42be, {0x93, 0x0b, 0xe4, 0xd7, 0x6d, 0xb2, 0x72, 0x0f }};
-+
-+#define TCG_ALG_SHA 0x00000004
-+
-+struct _TCG_VERSION
-+{
-+  grub_efi_uint8_t Major;
-+  grub_efi_uint8_t Minor;
-+  grub_efi_uint8_t RevMajor;
-+  grub_efi_uint8_t RevMinor;
-+};
-+typedef struct _TCG_VERSION TCG_VERSION;
-+
-+struct _TCG_EFI_BOOT_SERVICE_CAPABILITY
-+{
-+  /* Size of this structure */
-+  grub_efi_uint8_t Size;
-+  TCG_VERSION      StructureVersion;
-+  TCG_VERSION      ProtocolSpecVersion;
-+  /* Hash algorithms supported by this TPM */
-+  grub_efi_uint8_t HashAlgorithmBitmap;
-+  /* 1 if TPM present */
-+  char             TPMPresentFlag;
-+  /* 1 if TPM deactivated */
-+  char             TPMDeactivatedFlag;
-+};
-+typedef struct _TCG_EFI_BOOT_SERVICE_CAPABILITY TCG_EFI_BOOT_SERVICE_CAPABILITY;
-+
-+struct tdTCG_PCR_EVENT
-+{
-+  grub_efi_uint32_t PCRIndex;
-+  grub_efi_uint32_t EventType;
-+  grub_efi_uint8_t  digest[20];
-+  grub_efi_uint32_t EventSize;
-+  grub_efi_uint8_t  Event[1];
-+};
-+typedef struct tdTCG_PCR_EVENT TCG_PCR_EVENT;
-+
-+struct grub_efi_tpm_protocol
-+{
-+  grub_efi_status_t (*status_check) (struct grub_efi_tpm_protocol * this,
-+				     TCG_EFI_BOOT_SERVICE_CAPABILITY *
-+				     ProtocolCapability,
-+				     grub_efi_uint32_t * TCGFeatureFlags,
-+				     grub_efi_physical_address_t *
-+				     EventLogLocation,
-+				     grub_efi_physical_address_t *
-+				     EventLogLastEntry);
-+  grub_efi_status_t (*hash_all) (struct grub_efi_tpm_protocol * this,
-+				 grub_efi_uint8_t * HashData,
-+				 grub_efi_uint64_t HashLen,
-+				 grub_efi_uint32_t AlgorithmId,
-+				 grub_efi_uint64_t * HashedDataLen,
-+				 grub_efi_uint8_t ** HashedDataResult);
-+  grub_efi_status_t (*log_event) (struct grub_efi_tpm_protocol * this,
-+				  TCG_PCR_EVENT * TCGLogData,
-+				  grub_efi_uint32_t * EventNumber,
-+				  grub_efi_uint32_t Flags);
-+  grub_efi_status_t (*pass_through_to_tpm) (struct grub_efi_tpm_protocol *
-+					    this,
-+					    grub_efi_uint32_t
-+					    TpmInputParameterBlockSize,
-+					    grub_efi_uint8_t *
-+					    TpmInputParameterBlock,
-+					    grub_efi_uint32_t
-+					    TpmOutputParameterBlockSize,
-+					    grub_efi_uint8_t *
-+					    TpmOutputParameterBlock);
-+  grub_efi_status_t (*log_extend_event) (struct grub_efi_tpm_protocol * this,
-+					 grub_efi_physical_address_t HashData,
-+					 grub_efi_uint64_t HashDataLen,
-+					 grub_efi_uint32_t AlgorithmId,
-+					 TCG_PCR_EVENT * TCGLogData,
-+					 grub_efi_uint32_t * EventNumber,
-+					 grub_efi_physical_address_t *
-+					 EventLogLastEntry);
-+};
-+
-+typedef struct grub_efi_tpm_protocol grub_efi_tpm_protocol_t;
-+
-+typedef grub_efi_uint32_t EFI_TCG2_EVENT_LOG_BITMAP;
-+typedef grub_efi_uint32_t EFI_TCG2_EVENT_LOG_FORMAT;
-+typedef grub_efi_uint32_t EFI_TCG2_EVENT_ALGORITHM_BITMAP;
-+
-+struct tdEFI_TCG2_VERSION
-+{
-+  grub_efi_uint8_t Major;
-+  grub_efi_uint8_t Minor;
-+} GRUB_PACKED;
-+typedef struct tdEFI_TCG2_VERSION EFI_TCG2_VERSION;
-+
-+struct tdEFI_TCG2_BOOT_SERVICE_CAPABILITY
-+{
-+  grub_efi_uint8_t                Size;
-+  EFI_TCG2_VERSION                StructureVersion;
-+  EFI_TCG2_VERSION                ProtocolVersion;
-+  EFI_TCG2_EVENT_ALGORITHM_BITMAP HashAlgorithmBitmap;
-+  EFI_TCG2_EVENT_LOG_BITMAP       SupportedEventLogs;
-+  grub_efi_boolean_t              TPMPresentFlag;
-+  grub_efi_uint16_t               MaxCommandSize;
-+  grub_efi_uint16_t               MaxResponseSize;
-+  grub_efi_uint32_t               ManufacturerID;
-+  grub_efi_uint32_t               NumberOfPcrBanks;
-+  EFI_TCG2_EVENT_ALGORITHM_BITMAP ActivePcrBanks;
-+};
-+typedef struct tdEFI_TCG2_BOOT_SERVICE_CAPABILITY EFI_TCG2_BOOT_SERVICE_CAPABILITY;
-+
-+typedef grub_efi_uint32_t TCG_PCRINDEX;
-+typedef grub_efi_uint32_t TCG_EVENTTYPE;
-+
-+struct tdEFI_TCG2_EVENT_HEADER
-+{
-+  grub_efi_uint32_t HeaderSize;
-+  grub_efi_uint16_t HeaderVersion;
-+  TCG_PCRINDEX      PCRIndex;
-+  TCG_EVENTTYPE     EventType;
-+} GRUB_PACKED;
-+typedef struct tdEFI_TCG2_EVENT_HEADER EFI_TCG2_EVENT_HEADER;
-+
-+struct tdEFI_TCG2_EVENT
-+{
-+  grub_efi_uint32_t     Size;
-+  EFI_TCG2_EVENT_HEADER Header;
-+  grub_efi_uint8_t      Event[1];
-+} GRUB_PACKED;
-+typedef struct tdEFI_TCG2_EVENT EFI_TCG2_EVENT;
-+
-+struct grub_efi_tpm2_protocol
-+{
-+  grub_efi_status_t (*get_capability) (struct grub_efi_tpm2_protocol * this,
-+				       EFI_TCG2_BOOT_SERVICE_CAPABILITY *
-+				       ProtocolCapability);
-+  grub_efi_status_t (*get_event_log) (struct grub_efi_tpm2_protocol * this,
-+				      EFI_TCG2_EVENT_LOG_FORMAT
-+				      EventLogFormat,
-+				      grub_efi_physical_address_t *
-+				      EventLogLocation,
-+				      grub_efi_physical_address_t *
-+				      EventLogLastEntry,
-+				      grub_efi_boolean_t * EventLogTruncated);
-+  grub_efi_status_t (*hash_log_extend_event) (struct grub_efi_tpm2_protocol *
-+					      this, grub_efi_uint64_t Flags,
-+					      grub_efi_physical_address_t *
-+					      DataToHash,
-+					      grub_efi_uint64_t DataToHashLen,
-+					      EFI_TCG2_EVENT * EfiTcgEvent);
-+  grub_efi_status_t (*submit_command) (struct grub_efi_tpm2_protocol * this,
-+				       grub_efi_uint32_t
-+				       InputParameterBlockSize,
-+				       grub_efi_uint8_t * InputParameterBlock,
-+				       grub_efi_uint32_t
-+				       OutputParameterBlockSize,
-+				       grub_efi_uint8_t *
-+				       OutputParameterBlock);
-+  grub_efi_status_t (*get_active_pcr_blanks) (struct grub_efi_tpm2_protocol *
-+					      this,
-+					      grub_efi_uint32_t *
-+					      ActivePcrBanks);
-+  grub_efi_status_t (*set_active_pcr_banks) (struct grub_efi_tpm2_protocol *
-+					     this,
-+					     grub_efi_uint32_t
-+					     ActivePcrBanks);
-+  grub_efi_status_t (*get_result_of_set_active_pcr_banks) (struct
-+							   grub_efi_tpm2_protocol
-+							   * this,
-+							   grub_efi_uint32_t *
-+							   OperationPresent,
-+							   grub_efi_uint32_t *
-+							   Response);
-+};
-+
-+typedef struct grub_efi_tpm2_protocol grub_efi_tpm2_protocol_t;
-+
-+#endif
-diff --git a/include/grub/tpm.h b/include/grub/tpm.h
-new file mode 100644
-index 000000000..6a8a80225
---- /dev/null
-+++ b/include/grub/tpm.h
-@@ -0,0 +1,82 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_TPM_HEADER
-+#define GRUB_TPM_HEADER 1
-+
-+#define GRUB_STRING_PCR 8
-+#define GRUB_BINARY_PCR 9
-+
-+#define SHA1_DIGEST_SIZE 20
-+
-+#define TPM_BASE     0x0
-+#define TPM_SUCCESS  TPM_BASE
-+#define TPM_AUTHFAIL (TPM_BASE + 0x1)
-+#define TPM_BADINDEX (TPM_BASE + 0x2)
-+
-+#define TPM_TAG_RQU_COMMAND 0x00C1
-+#define TPM_ORD_Extend 0x14
-+
-+#define EV_IPL 0x0d
-+
-+/* TCG_PassThroughToTPM Input Parameter Block */
-+typedef struct
-+{
-+  grub_uint16_t IPBLength;
-+  grub_uint16_t Reserved1;
-+  grub_uint16_t OPBLength;
-+  grub_uint16_t Reserved2;
-+  grub_uint8_t  TPMOperandIn[1];
-+} GRUB_PACKED PassThroughToTPM_InputParamBlock;
-+
-+/* TCG_PassThroughToTPM Output Parameter Block */
-+typedef struct
-+{
-+  grub_uint16_t OPBLength;
-+  grub_uint16_t Reserved;
-+  grub_uint8_t  TPMOperandOut[1];
-+} GRUB_PACKED PassThroughToTPM_OutputParamBlock;
-+
-+typedef struct
-+{
-+  grub_uint16_t tag;
-+  grub_uint32_t paramSize;
-+  grub_uint32_t ordinal;
-+  grub_uint32_t pcrNum;
-+  /* The 160 bit value representing the event to be recorded. */
-+  grub_uint8_t  inDigest[SHA1_DIGEST_SIZE];
-+} GRUB_PACKED ExtendIncoming;
-+
-+/* TPM_Extend Outgoing Operand */
-+typedef struct
-+{
-+  grub_uint16_t tag;
-+  grub_uint32_t paramSize;
-+  grub_uint32_t returnCode;
-+  /* The PCR value after execution of the command. */
-+  grub_uint8_t  outDigest[SHA1_DIGEST_SIZE];
-+} GRUB_PACKED ExtendOutgoing;
-+
-+grub_err_t grub_tpm_measure (unsigned char *buf, grub_size_t size,
-+			     grub_uint8_t pcr, const char *description);
-+grub_err_t grub_tpm_init (void);
-+grub_err_t grub_tpm_execute (PassThroughToTPM_InputParamBlock * inbuf,
-+			     PassThroughToTPM_OutputParamBlock * outbuf);
-+grub_err_t grub_tpm_log_event (unsigned char *buf, grub_size_t size,
-+			       grub_uint8_t pcr, const char *description);
-+#endif
--- 
-2.19.1.930.g4563a0d9d0-goog
-
+Regards,
+Bin
 
