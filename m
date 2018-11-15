@@ -1,32 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gNEeV-0006C3-K0
-	for mharc-grub-devel@gnu.org; Thu, 15 Nov 2018 05:13:35 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48841)
+	id 1gNQFq-0007Mn-1S
+	for mharc-grub-devel@gnu.org; Thu, 15 Nov 2018 17:36:54 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48071)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1gNEeT-0006AT-HX
-	for grub-devel@gnu.org; Thu, 15 Nov 2018 05:13:34 -0500
+	(envelope-from <prvs=485719c4ca=terrelln@fb.com>) id 1gNQFi-0007J0-A0
+	for grub-devel@gnu.org; Thu, 15 Nov 2018 17:36:51 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1gNEeN-0007M2-0D
-	for grub-devel@gnu.org; Thu, 15 Nov 2018 05:13:33 -0500
-Received: from smtp2.provo.novell.com ([137.65.250.81]:40760)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1gNEeM-0007Kc-7n
-	for grub-devel@gnu.org; Thu, 15 Nov 2018 05:13:26 -0500
-Received: from mazu (prv-ext-foundry1int.gns.novell.com [137.65.251.240])
-	by smtp2.provo.novell.com with ESMTP (TLS encrypted);
-	Thu, 15 Nov 2018 03:13:16 -0700
-Date: Thu, 15 Nov 2018 18:13:11 +0800
-From: Michael Chang <mchang@suse.com>
-To: grub-devel@gnu.org
-Subject: [PATCH v2] verifiers: fix double close on pgp's sig file descriptor
-Message-ID: <20181115101311.GA14991@mazu>
-Mail-Followup-To: grub-devel@gnu.org
+	(envelope-from <prvs=485719c4ca=terrelln@fb.com>) id 1gNQFT-0004fD-Ru
+	for grub-devel@gnu.org; Thu, 15 Nov 2018 17:36:39 -0500
+Received: from mx0a-00082601.pphosted.com ([67.231.145.42]:57922)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <prvs=485719c4ca=terrelln@fb.com>)
+	id 1gNQFO-0004c4-Al
+	for grub-devel@gnu.org; Thu, 15 Nov 2018 17:36:28 -0500
+Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.16.0.22/8.16.0.22) with SMTP id
+	wAFMKVmw032071
+	for <grub-devel@gnu.org>; Thu, 15 Nov 2018 14:36:20 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.com;
+	h=from : to : cc : subject
+	: date : message-id : mime-version : content-type; s=facebook;
+	bh=144lKvND+cta59IQO0b3F/KuYcJqDPlTj4oGV+fI9ts=;
+	b=Ufo41Aguo9vQVwK5D7NKofWJY8aMjorX6GiMVBGuNhC7leTvg6JF4SoLOcjzBv0JMwuG
+	b5QEMxu0REFN7ezZhCp+BeYMsF9rbgGMsUuSbAzmENZOlrsComJOE/2AieWywUeIlPUq
+	CUyGMdXgdTa8AbSDWBu7lrLhI94vVO7h7r8= 
+Received: from mail.thefacebook.com ([199.201.64.23])
+	by mx0a-00082601.pphosted.com with ESMTP id 2nseru0rbm-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NOT)
+	for <grub-devel@gnu.org>; Thu, 15 Nov 2018 14:36:20 -0800
+Received: from mx-out.facebook.com (2620:10d:c081:10::13) by
+	mail.thefacebook.com (2620:10d:c081:35::130) with Microsoft SMTP Server
+	(version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id
+	15.1.1531.3; Thu, 15 Nov 2018 14:36:19 -0800
+Received: by devvm3802.prn3.facebook.com (Postfix, from userid 32154)
+	id ECE713938633; Thu, 15 Nov 2018 14:36:07 -0800 (PST)
+Smtp-Origin-Hostprefix: devvm
+From: Nick Terrell <terrelln@fb.com>
+Smtp-Origin-Hostname: devvm3802.prn3.facebook.com
+To: Nick Terrell <terrelln@fb.com>
+CC: David Sterba <dsterba@suse.cz>, <kernel-team@fb.com>,
+	<linux-btrfs@vger.kernel.org>, <grub-devel@gnu.org>, Daniel Kiper
+	<dkiper@net-space.pl>
+Smtp-Origin-Cluster: prn3c11
+Subject: [PATCH v6 0/2] btrfs: Add zstd support to grub btrfs
+Date: Thu, 15 Nov 2018 14:36:01 -0800
+Message-ID: <20181115223603.3806542-1-terrelln@fb.com>
+X-Mailer: git-send-email 2.17.1
+X-FB-Internal: Safe
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 137.65.250.81
+Content-Type: text/plain
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
+	definitions=2018-11-15_16:, , signatures=0
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 67.231.145.42
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -38,121 +66,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 15 Nov 2018 10:13:34 -0000
+X-List-Received-Date: Thu, 15 Nov 2018 22:36:52 -0000
 
-An error emerged as when I was tesing the verifiers branch, so instead
-of putting it in pgp prefix, the verifiers is used to reflect what the
-patch is based on.
+Hi all,
 
-While running verify_detached, grub aborts with error.
+This patch set imports the upstream zstd library, adds zstd support to the
+btrfs module, and adds a test case. I've also tested the patch set by storing
+my boot partition in btrfs with and without zstd compression and rebooting.
 
-verify_detached /@/.snapshots/1/snapshot/boot/grub/grub.cfg
-/@/.snapshots/1/snapshot/boot/grub/grub.cfg.sig
+Best,
+Nick Terrell
 
-alloc magic is broken at 0x7beea660: 0
-Aborted. Press any key to exit.
-
-The error is caused by sig file desciptor been closed twice, first time
-in grub_verify_signature() to which it is passed as parameter. Second in
-grub_cmd_verify_signature() or in whichever opens the sig file
-decriptor. The second close is not consider as bug to me either, as in
-common rule of what opens a file has to close it to avoid file
-descriptor leakage.
-
-Afterall the design of grub_verify_signature() makes it diffcult to keep
-a good trace on opened file descriptor from it's caller. Let's refine
-the application interface to accept file path rather than descriptor, in
-this way the caller doesn't have to care about closing the descriptor by
-delegating it to grub_verify_signature() with full tracing to opened
-file descriptor by itself.
-
-Signed-off-by: Michael Chang <mchang@suse.com>
+Changelog:
 
 v1 -> v2:
+- Switch to upstream zstd-1.3.6 and drop all the local patches.
+- Fix comments from Daniel Kiper.
 
-  - drop change in grub_verify_signature_init()
----
- grub-core/commands/pgp.c | 30 +++++++++++++++---------------
- include/grub/pubkey.h    |  2 +-
- 2 files changed, 16 insertions(+), 16 deletions(-)
+v2 -> v3:
+- Remove an extra file accidentally included in the first patch.
+- Use grub_error() to set grub_errno in grub_btrfs_zstd_decompress().
+- Fix style and formatting comments.
 
-diff --git a/grub-core/commands/pgp.c b/grub-core/commands/pgp.c
-index d5d7c0f0a..5133b4c59 100644
---- a/grub-core/commands/pgp.c
-+++ b/grub-core/commands/pgp.c
-@@ -684,15 +684,26 @@ grub_pubkey_close (void *ctxt)
- }
- 
- grub_err_t
--grub_verify_signature (grub_file_t f, grub_file_t sig,
-+grub_verify_signature (grub_file_t f, const char *fsig,
- 		       struct grub_public_key *pkey)
- {
-+  grub_file_t sig;
-   grub_err_t err;
-   struct grub_pubkey_context ctxt;
-   grub_uint8_t *readbuf = NULL;
-+
-+  sig = grub_file_open (fsig,
-+			GRUB_FILE_TYPE_SIGNATURE
-+			| GRUB_FILE_TYPE_NO_DECOMPRESS);
-+  if (!sig)
-+    return grub_errno;
-+
-   err = grub_verify_signature_init (&ctxt, sig);
-   if (err)
--    return err;
-+    {
-+      grub_file_close (sig);
-+      return err;
-+    }
- 
-   readbuf = grub_zalloc (READBUF_SIZE);
-   if (!readbuf)
-@@ -806,7 +817,7 @@ static grub_err_t
- grub_cmd_verify_signature (grub_extcmd_context_t ctxt,
- 			   int argc, char **args)
- {
--  grub_file_t f = NULL, sig = NULL;
-+  grub_file_t f = NULL;
-   grub_err_t err = GRUB_ERR_NONE;
-   struct grub_public_key *pk = NULL;
- 
-@@ -844,19 +855,8 @@ grub_cmd_verify_signature (grub_extcmd_context_t ctxt,
-       goto fail;
-     }
- 
--  sig = grub_file_open (args[1],
--			GRUB_FILE_TYPE_SIGNATURE
--			| GRUB_FILE_TYPE_NO_DECOMPRESS);
--  if (!sig)
--    {
--      err = grub_errno;
--      goto fail;
--    }
--
--  err = grub_verify_signature (f, sig, pk);
-+  err = grub_verify_signature (f, args[1], pk);
-  fail:
--  if (sig)
--    grub_file_close (sig);
-   if (f)
-     grub_file_close (f);
-   if (pk)
-diff --git a/include/grub/pubkey.h b/include/grub/pubkey.h
-index 4a9d04b43..fb8be9cbb 100644
---- a/include/grub/pubkey.h
-+++ b/include/grub/pubkey.h
-@@ -25,7 +25,7 @@ struct grub_public_key *
- grub_load_public_key (grub_file_t f);
- 
- grub_err_t
--grub_verify_signature (grub_file_t f, grub_file_t sig,
-+grub_verify_signature (grub_file_t f, const char *fsig,
- 		       struct grub_public_key *pk);
- 
- 
--- 
-2.19.1
+v3 -> v4:
+- Put zstd in its own module.
+- Update commit messages.
+- Use attribute unused.
+- Rebase on top of RAID patchset.
 
+v4 -> v5:
+- Add change lists to the top of the commit messages.
+- Add a header to zstd's moudle.c file.
+- Clarify where zstd's dependencies are coming from.
+- Add module.c to Makefile.util.def.
+- Clarify some error logging.
+- Explain why I changed lzo's include.
+
+v5 -> v6:
+- Formatting changes
+
+Nick Terrell (2):
+  Import upstream zstd-1.3.6
+  btrfs: Add zstd support to grub btrfs
+
+ Makefile.util.def                    |   11 +-
+ grub-core/Makefile.core.def          |   17 +-
+ grub-core/fs/btrfs.c                 |  120 +-
+ grub-core/lib/zstd/bitstream.h       |  458 ++++
+ grub-core/lib/zstd/compiler.h        |  133 ++
+ grub-core/lib/zstd/cpu.h             |  215 ++
+ grub-core/lib/zstd/debug.c           |   44 +
+ grub-core/lib/zstd/debug.h           |  123 +
+ grub-core/lib/zstd/entropy_common.c  |  236 ++
+ grub-core/lib/zstd/error_private.c   |   48 +
+ grub-core/lib/zstd/error_private.h   |   76 +
+ grub-core/lib/zstd/fse.h             |  708 ++++++
+ grub-core/lib/zstd/fse_decompress.c  |  309 +++
+ grub-core/lib/zstd/huf.h             |  334 +++
+ grub-core/lib/zstd/huf_decompress.c  | 1096 +++++++++
+ grub-core/lib/zstd/mem.h             |  374 ++++
+ grub-core/lib/zstd/module.c          |   21 +
+ grub-core/lib/zstd/xxhash.c          |  876 ++++++++
+ grub-core/lib/zstd/xxhash.h          |  305 +++
+ grub-core/lib/zstd/zstd.h            | 1516 +++++++++++++
+ grub-core/lib/zstd/zstd_common.c     |   81 +
+ grub-core/lib/zstd/zstd_decompress.c | 3108 ++++++++++++++++++++++++++
+ grub-core/lib/zstd/zstd_errors.h     |   92 +
+ grub-core/lib/zstd/zstd_internal.h   |  257 +++
+ tests/btrfs_test.in                  |    1 +
+ tests/util/grub-fs-tester.in         |    2 +-
+ 26 files changed, 10557 insertions(+), 4 deletions(-)
+ create mode 100644 grub-core/lib/zstd/bitstream.h
+ create mode 100644 grub-core/lib/zstd/compiler.h
+ create mode 100644 grub-core/lib/zstd/cpu.h
+ create mode 100644 grub-core/lib/zstd/debug.c
+ create mode 100644 grub-core/lib/zstd/debug.h
+ create mode 100644 grub-core/lib/zstd/entropy_common.c
+ create mode 100644 grub-core/lib/zstd/error_private.c
+ create mode 100644 grub-core/lib/zstd/error_private.h
+ create mode 100644 grub-core/lib/zstd/fse.h
+ create mode 100644 grub-core/lib/zstd/fse_decompress.c
+ create mode 100644 grub-core/lib/zstd/huf.h
+ create mode 100644 grub-core/lib/zstd/huf_decompress.c
+ create mode 100644 grub-core/lib/zstd/mem.h
+ create mode 100644 grub-core/lib/zstd/module.c
+ create mode 100644 grub-core/lib/zstd/xxhash.c
+ create mode 100644 grub-core/lib/zstd/xxhash.h
+ create mode 100644 grub-core/lib/zstd/zstd.h
+ create mode 100644 grub-core/lib/zstd/zstd_common.c
+ create mode 100644 grub-core/lib/zstd/zstd_decompress.c
+ create mode 100644 grub-core/lib/zstd/zstd_errors.h
+ create mode 100644 grub-core/lib/zstd/zstd_internal.h
+
+--
+2.17.1
 
