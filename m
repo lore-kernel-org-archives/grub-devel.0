@@ -1,82 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gOmlq-000187-Vk
-	for mharc-grub-devel@gnu.org; Mon, 19 Nov 2018 11:51:35 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59808)
+	id 1gOnmx-000211-HE
+	for mharc-grub-devel@gnu.org; Mon, 19 Nov 2018 12:56:47 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52202)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1gOmll-00010x-63
-	for grub-devel@gnu.org; Mon, 19 Nov 2018 11:51:33 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1gOnmt-0001yv-IB
+	for grub-devel@gnu.org; Mon, 19 Nov 2018 12:56:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1gOmjJ-0002ZW-FC
-	for grub-devel@gnu.org; Mon, 19 Nov 2018 11:49:00 -0500
-Received: from userp2130.oracle.com ([156.151.31.86]:53632)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <konrad.wilk@oracle.com>)
-	id 1gOmjJ-0002WE-5O
-	for grub-devel@gnu.org; Mon, 19 Nov 2018 11:48:57 -0500
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
-	by userp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	wAJGmg4P186227; Mon, 19 Nov 2018 16:48:42 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=kjroibY1+r/vOeYYUGybAFBOv3bl3r62rGnV4IhWd60=;
-	b=pbMtruNBKCqfx8Q48yrcuP649iui/IgFJfu/jvn27PaDO5QLZILjsUSyxxJRtF+01ZlU
-	KmV9oBomkjMYa6YsyNaNFvxxYtnXTVaiuLgzDLZwwWHJEJDZkqdmmTFDNUD3hzS3Ibun
-	c+2KofleQ7BYY+zLJV+NlL09RXKb2zx+3snCdSinNcr2ECRZgFiwqMX6rpCOcoCq0X3E
-	hpimhteli22dWMAX84mwZQlQZGYwL12TpLwygX+lPliUkk9SuODcWI6u+JbyMWzX6clz
-	8SOjzO/CRNt2a4Hx9NR+Y9u2pcou8QCHFWuY8tDD499h7vqyEfzGDgcqx+Z1GlkOAu/0
-	Dw== 
-Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
-	by userp2130.oracle.com with ESMTP id 2ntadtq809-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 19 Nov 2018 16:48:42 +0000
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
-	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id wAJGmd71023590
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Mon, 19 Nov 2018 16:48:39 GMT
-Received: from abhmp0009.oracle.com (abhmp0009.oracle.com [141.146.116.15])
-	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id wAJGmbSo015675;
-	Mon, 19 Nov 2018 16:48:37 GMT
-Received: from char.us.oracle.com (/10.152.32.25)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 19 Nov 2018 08:48:37 -0800
-Received: by char.us.oracle.com (Postfix, from userid 1000)
-	id BC8CC6A00EB; Mon, 19 Nov 2018 11:48:35 -0500 (EST)
-Date: Mon, 19 Nov 2018 11:48:35 -0500
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-To: "H. Peter Anvin" <hpa@zytor.com>, grub-devel@gnu.org,
-	Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Juergen Gross <jgross@suse.com>, linux-kernel@vger.kernel.org,
-	xen-devel@lists.xenproject.org, x86@kernel.org,
-	linux-doc@vger.kernel.org, tglx@linutronix.de, mingo@redhat.com,
-	bp@alien8.de, corbet@lwn.net, boris.ostrovsky@oracle.com
-Subject: Re: PLEASE REVERT URGENTLY: Re: [PATCH v5 2/3] x86/boot: add acpi
-	rsdp address to setup_header
-Message-ID: <20181119164835.GF31468@char.us.oracle.com>
-References: <20181010061456.22238-1-jgross@suse.com>
-	<20181010061456.22238-3-jgross@suse.com>
-	<f7c78ee7-b548-7f04-24da-7321b6c64c97@zytor.com>
-	<bd2d17cd-072c-cad6-94ad-52373700a1c9@suse.com>
-	<2934552c-d150-0afb-6fa9-9398cb94d86a@zytor.com>
-	<5a2f5cb8-7332-f490-eabf-cfcbdcd1abc4@suse.com>
-	<59ca1053-9176-f1db-6e6c-96b47aaaa09d@zytor.com>
-	<f16c53a4-7a5c-de01-c3cc-095226f6ca40@suse.com>
-	<3e773a2d-3f69-5ccd-7d8b-9878fba30d00@zytor.com>
+	(envelope-from <leif.lindholm@linaro.org>) id 1gOnmr-0005l2-Lv
+	for grub-devel@gnu.org; Mon, 19 Nov 2018 12:56:42 -0500
+Received: from mail-wr1-x441.google.com ([2a00:1450:4864:20::441]:44016)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1gOnmp-0005Yg-PB
+	for grub-devel@gnu.org; Mon, 19 Nov 2018 12:56:40 -0500
+Received: by mail-wr1-x441.google.com with SMTP id r10so15505595wrs.10
+	for <grub-devel@gnu.org>; Mon, 19 Nov 2018 09:56:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=2+7ULJ8UdRhKBjH6V+0/5Dg2H1MCxC4N7vW/NTscPj4=;
+	b=gCGRpUv3QMowRDmiexrik1llKUsBrI22R0Nmkc9ngyPM1dqSR3OFcRqFtEoAaiCsFX
+	ivW18MHBe5xt819gj6J05z7+TcC6ALsmqSLevP0/9AY6j9jsNxmTjnG3yMwgRZPSEcG4
+	ZZVVa9qIfIFamheM4HjLGJpKxfc9AkrTyK6I8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=2+7ULJ8UdRhKBjH6V+0/5Dg2H1MCxC4N7vW/NTscPj4=;
+	b=NcTEIwHl/ylsMJIyrULyP/I4Ok4DZPnBjVljM9R7FWnA5AsL/5MvTAdNS4/Vr90qSi
+	CqIFaT+kyENU6BAlcDTUZ6IBe+7D49vnGHykjZi1EUWQ/IuGPawqPo4r7z5l9DszNkOl
+	9dyz37FT+F10mC8EJuK8UoZZ+AU2JEdpFUxQDDqcfbbWCBh099gv8rE55Mgr5FAKgaKy
+	H44J3SlSFyrvfRlMvmBMCNL68fWPil4dUy2VBIm66GXp8SHEmWUPR782nQ4X7eIP361x
+	YvosgyQs553OBQ9r/TOpDvhGls2+GR+tu/wEVvGGKhpCOVSsHDO4Y2OswV0hcKftPhCu
+	TyxA==
+X-Gm-Message-State: AA+aEWYGmzc+8MqHJz5G83X8/Jz8JgtNHiQfbPUEPcVLW8lz5GN7yvMj
+	hD65tlX1NBcC1Qag0rq2uOAXeg==
+X-Google-Smtp-Source: AFSGD/XGyt40lo6haP3rYDqTirRIZ+8QQr/xe3L/YUHjzOIU7JxhhcaQjTDcGbAN45XSyFjnKZbh2Q==
+X-Received: by 2002:adf:8421:: with SMTP id 30mr1752491wrf.153.1542650198714; 
+	Mon, 19 Nov 2018 09:56:38 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	y185sm6726707wmg.34.2018.11.19.09.56.37
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Mon, 19 Nov 2018 09:56:37 -0800 (PST)
+Date: Mon, 19 Nov 2018 17:56:36 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Andreas Schwab <schwab@suse.de>
+Cc: Alexander Graf <agraf@suse.de>, grub-devel@gnu.org,
+	Peter Jones <pjones@redhat.com>, Paul Walmsley <paul.walmsley@sifive.com>,
+	David Abdurachmanov <david.abdurachmanov@gmail.com>,
+	atish.patra@wdc.com, Michael Chang <mchang@suse.com>,
+	Alistair Francis <Alistair.Francis@wdc.com>,
+	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
+	"greentime @ andestech . com" <greentime@andestech.com>,
+	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
+	Bin Meng <bmeng.cn@gmail.com>
+Subject: Re: [PATCH v3 10/10] fdt: Add device tree file type
+Message-ID: <20181119175636.obhbutrc7idndcln@bivouac.eciton.net>
+References: <20181114172739.51640-1-agraf@suse.de>
+	<20181114172739.51640-11-agraf@suse.de> <mvm8t1pe5s2.fsf@suse.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <3e773a2d-3f69-5ccd-7d8b-9878fba30d00@zytor.com>
-User-Agent: Mutt/1.8.3 (2017-05-23)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9082
-	signatures=668683
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1810050000 definitions=main-1811190154
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.86
+In-Reply-To: <mvm8t1pe5s2.fsf@suse.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::441
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -88,83 +78,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Nov 2018 16:51:33 -0000
+X-List-Received-Date: Mon, 19 Nov 2018 17:56:44 -0000
 
-On Sun, Nov 11, 2018 at 10:49:39AM -0800, H. Peter Anvin wrote:
-> On 11/10/18 1:03 AM, Juergen Gross wrote:
-> > 
-> > How would that help? The garabge data written could have the correct
-> > terminal sentinel value by chance.
-> > 
-> > That's why I re-used an existing field in setup_header (the version) to
-> > let grub tell the kernel which part of setup_header was written by grub.
-> > 
-> > That's the only way I could find to let the kernel distinguish between
-> > garbage and actual data.
+On Mon, Nov 19, 2018 at 11:11:09AM +0100, Andreas Schwab wrote:
+> On Nov 14 2018, Alexander Graf <agraf@suse.de> wrote:
 > 
-> There is plenty of space *before* the setup_header part of struct boot_params
-> too -- look a the various __pad fields, especially (in your case), __pad3[16]
-> and __pad4[116] would suit the bill just fine.
+> > diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
+> > index a4c6e8036..d8ebe648e 100644
+> > --- a/grub-core/loader/efi/fdt.c
+> > +++ b/grub-core/loader/efi/fdt.c
+> > @@ -123,7 +123,7 @@ grub_cmd_devicetree (grub_command_t cmd __attribute__ ((unused)),
+> >        return GRUB_ERR_NONE;
+> >      }
+> >  
+> > -  dtb = grub_file_open (argv[0]);
+> > +  dtb = grub_file_open (argv[0], GRUB_FILE_TYPE_DEVICE_TREE);
+> >    if (!dtb)
+> >      goto out;
+> >  
 > 
-> >> It would be enormously helpful if you could find out any more details about
-> >> exactly what they are doing to break things.
-> > 
-> > That's easy:
-> > 
-> > The memory layout is:
-> > 
-> > 0x1f1 bytes of data, including the sentinel, the setup_header, and then
-> > more data.
-> > 
-> > grub did read the kernel's setup_header in the correct size into its
-> > buffer (which contains random garbage before that), intializes the first
-> > 0x1f1 including the sentinel byte, and then writes back the buffer, but
-> > using a too large length for that.
-> 
-> Are you kidding me... it really overwrites it with completely random data, and
-> not simply overspilling contents of the file?
-> 
-> In that case it might not be possible (or desirable) to use those N bytes
-> following the setup_heaader, or we need to a bigger sentinel than one byte
-> (probability being what it is, 256^n gets to be a pretty big number for any n,
-> very quickly drowning in the noise compared to other potential sources of boot
-> failures, and most likely less fatal than most.)
-> 
-> How big is this garbage dump?  I'm going to brave a guess it is 512 bytes.  In
-> that case this is hardly a big deal: the E820 map begins at 0x290, and the
-> setup_header maximum goes to 0x280, so it is only 15 bytes lost.  If it is
-> worse than that, we would risk losing __pad8[48] and __pad9[276], and
-> especially the latter would be painful. In those case perhaps we should use
-> 0x281..0x290 as a 15-byte sentinel; that is going to be virtually foolproof.
-> 
-> I'm also thinking that it might be desirable to add a flags field (__pad2
-> would be ideal) to struct boot_params; it would let us recycle some of the
-> obsolete fields (hd0_info, hd1_info, sys_desc_table, olpc_ofw_header, ...) and
-> perhaps be able to add some more robustness against these sort of things. This
-> would be the right way to do what your version feedback mechanism would do.
-> 
-> The reason why the feedback mechanism is fundamentally broken is that it only
-> gives the boot loader a way to assert that it supports a certain version of
-> the protocol, but it doesn't say *which* bootloader does such an assert -- and
-> therefore it is still wide open to implementation error.
-> 
-> We do, in fact, already have a feedback mechanism: the bootloader ID and
-> bootloader version. One way we could deal with this problem is to bump the
-> bootloader version reported by Grub, and add a quirk to the kernel that if the
-> bootloader ID is Grub (7) and the version is less than a certain number, zero
-> those fields. In fact, the more I think about it, this is what we should do.
-> 
-> That being said, Grub really needs to be kept honest.  They keep making both
-> severe design (like refusing to use the BIOS and UEFI entry points provided by
-> the kernel by default) and implementation errors, apparently without
-> meaningful oversight. I really ask that the people more closely involved with
-> Grub try to keep a closer eye on their code as it applies to Linux.
+> Looks like this has been obsoleted by commit dfb1742aab?
 
-Cc-ing GRUB and Daniel Kiper (maintainer of GRUB).
+Actually, that one does not do anything sensible in
+grub-core/commands/efi/shim_lock.c
+so that hunk would be worth considering including.
 
-Could folks please please CC Daniel Kiper on any of these patches in the future?
+Treating DT and ACPI equally sounds sensible to me.
 
-Thanks.
-> 
-> 	-hpa
+/
+    Leif
 
