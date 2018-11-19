@@ -1,72 +1,126 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gOnmx-000211-HE
-	for mharc-grub-devel@gnu.org; Mon, 19 Nov 2018 12:56:47 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52202)
+	id 1gOnoa-0003vP-Dn
+	for mharc-grub-devel@gnu.org; Mon, 19 Nov 2018 12:58:28 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52786)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1gOnmt-0001yv-IB
-	for grub-devel@gnu.org; Mon, 19 Nov 2018 12:56:44 -0500
+	(envelope-from <prvs=4861bbc285=terrelln@fb.com>) id 1gOnoX-0003sx-GD
+	for grub-devel@gnu.org; Mon, 19 Nov 2018 12:58:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1gOnmr-0005l2-Lv
-	for grub-devel@gnu.org; Mon, 19 Nov 2018 12:56:42 -0500
-Received: from mail-wr1-x441.google.com ([2a00:1450:4864:20::441]:44016)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1gOnmp-0005Yg-PB
-	for grub-devel@gnu.org; Mon, 19 Nov 2018 12:56:40 -0500
-Received: by mail-wr1-x441.google.com with SMTP id r10so15505595wrs.10
-	for <grub-devel@gnu.org>; Mon, 19 Nov 2018 09:56:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=2+7ULJ8UdRhKBjH6V+0/5Dg2H1MCxC4N7vW/NTscPj4=;
-	b=gCGRpUv3QMowRDmiexrik1llKUsBrI22R0Nmkc9ngyPM1dqSR3OFcRqFtEoAaiCsFX
-	ivW18MHBe5xt819gj6J05z7+TcC6ALsmqSLevP0/9AY6j9jsNxmTjnG3yMwgRZPSEcG4
-	ZZVVa9qIfIFamheM4HjLGJpKxfc9AkrTyK6I8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=2+7ULJ8UdRhKBjH6V+0/5Dg2H1MCxC4N7vW/NTscPj4=;
-	b=NcTEIwHl/ylsMJIyrULyP/I4Ok4DZPnBjVljM9R7FWnA5AsL/5MvTAdNS4/Vr90qSi
-	CqIFaT+kyENU6BAlcDTUZ6IBe+7D49vnGHykjZi1EUWQ/IuGPawqPo4r7z5l9DszNkOl
-	9dyz37FT+F10mC8EJuK8UoZZ+AU2JEdpFUxQDDqcfbbWCBh099gv8rE55Mgr5FAKgaKy
-	H44J3SlSFyrvfRlMvmBMCNL68fWPil4dUy2VBIm66GXp8SHEmWUPR782nQ4X7eIP361x
-	YvosgyQs553OBQ9r/TOpDvhGls2+GR+tu/wEVvGGKhpCOVSsHDO4Y2OswV0hcKftPhCu
-	TyxA==
-X-Gm-Message-State: AA+aEWYGmzc+8MqHJz5G83X8/Jz8JgtNHiQfbPUEPcVLW8lz5GN7yvMj
-	hD65tlX1NBcC1Qag0rq2uOAXeg==
-X-Google-Smtp-Source: AFSGD/XGyt40lo6haP3rYDqTirRIZ+8QQr/xe3L/YUHjzOIU7JxhhcaQjTDcGbAN45XSyFjnKZbh2Q==
-X-Received: by 2002:adf:8421:: with SMTP id 30mr1752491wrf.153.1542650198714; 
-	Mon, 19 Nov 2018 09:56:38 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	y185sm6726707wmg.34.2018.11.19.09.56.37
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Mon, 19 Nov 2018 09:56:37 -0800 (PST)
-Date: Mon, 19 Nov 2018 17:56:36 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Andreas Schwab <schwab@suse.de>
-Cc: Alexander Graf <agraf@suse.de>, grub-devel@gnu.org,
-	Peter Jones <pjones@redhat.com>, Paul Walmsley <paul.walmsley@sifive.com>,
-	David Abdurachmanov <david.abdurachmanov@gmail.com>,
-	atish.patra@wdc.com, Michael Chang <mchang@suse.com>,
-	Alistair Francis <Alistair.Francis@wdc.com>,
-	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
-	"greentime @ andestech . com" <greentime@andestech.com>,
-	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
-	Bin Meng <bmeng.cn@gmail.com>
-Subject: Re: [PATCH v3 10/10] fdt: Add device tree file type
-Message-ID: <20181119175636.obhbutrc7idndcln@bivouac.eciton.net>
-References: <20181114172739.51640-1-agraf@suse.de>
-	<20181114172739.51640-11-agraf@suse.de> <mvm8t1pe5s2.fsf@suse.de>
+	(envelope-from <prvs=4861bbc285=terrelln@fb.com>) id 1gOnoR-00073f-V5
+	for grub-devel@gnu.org; Mon, 19 Nov 2018 12:58:25 -0500
+Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:58718
+	helo=mx0a-00082601.pphosted.com)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <prvs=4861bbc285=terrelln@fb.com>)
+	id 1gOnoR-000722-Gf
+	for grub-devel@gnu.org; Mon, 19 Nov 2018 12:58:19 -0500
+Received: from pps.filterd (m0089730.ppops.net [127.0.0.1])
+	by m0089730.ppops.net (8.16.0.22/8.16.0.22) with SMTP id wAJHnWGC014530;
+	Mon, 19 Nov 2018 09:58:16 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.com;
+	h=from : to : cc : subject
+	: date : message-id : references : in-reply-to : content-type :
+	content-transfer-encoding : mime-version; s=facebook;
+	bh=YLkvtDKMeTCSdV4mJDbPSZt3/j01AEzpiKMwB/a3sAs=;
+	b=T10WQ3RBhkiHC8b4iPtamAkZZj197misvcM4GUOaiivz22RI9przUfqN552MaL+Ul/55
+	z0KnOujP6iLY6SnRTWlbusFDXE5NgP2IUAT0bmz3FQ7ZAqHb6ViWrw/HooOBY+7Pnrl2
+	mHQSDrwfpnSXPhnDFjlCRP7+e/lRXBs+43g= 
+Received: from maileast.thefacebook.com ([199.201.65.23])
+	by m0089730.ppops.net with ESMTP id 2nuxra8qqb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NOT);
+	Mon, 19 Nov 2018 09:58:16 -0800
+Received: from frc-mbx02.TheFacebook.com (2620:10d:c0a1:f82::26) by
+	frc-hub03.TheFacebook.com (2620:10d:c021:18::173) with Microsoft SMTP
+	Server
+	(version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id
+	15.1.1531.3; Mon, 19 Nov 2018 09:58:15 -0800
+Received: from frc-hub05.TheFacebook.com (2620:10d:c021:18::175) by
+	frc-mbx02.TheFacebook.com (2620:10d:c0a1:f82::26) with Microsoft SMTP
+	Server
+	(version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id
+	15.1.1531.3; Mon, 19 Nov 2018 09:58:15 -0800
+Received: from NAM05-BY2-obe.outbound.protection.outlook.com (192.168.183.28)
+	by o365-in.thefacebook.com (192.168.177.75) with Microsoft SMTP
+	Server (version=TLS1_2,
+	cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id 15.1.1531.3
+	via Frontend Transport; Mon, 19 Nov 2018 09:58:15 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.onmicrosoft.com;
+	s=selector1-fb-com;
+	h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+	bh=YLkvtDKMeTCSdV4mJDbPSZt3/j01AEzpiKMwB/a3sAs=;
+	b=iaS1eeSl+4dCzdvOd+UoSBBNq21bS409sFUFWP9T2zhdR5A7czL16Ij4YZo6PyR3rU/F+YDUX/XXI7a1IVX3KqaC202stoQQp8fH1tSx4f/BU3fbx97zVt0cemgQsdEZqtntGXoeDNpnEFcNiKTT2jqXV9b1DJ7VBWPuje6GTY8=
+Received: from MW2PR1501MB1993.namprd15.prod.outlook.com (52.132.149.157) by
+	MW2PR1501MB2076.namprd15.prod.outlook.com (52.132.150.28) with
+	Microsoft SMTP
+	Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+	15.20.1294.32; Mon, 19 Nov 2018 17:58:12 +0000
+Received: from MW2PR1501MB1993.namprd15.prod.outlook.com
+	([fe80::f8d1:59bf:c5a8:1e8]) by
+	MW2PR1501MB1993.namprd15.prod.outlook.com
+	([fe80::f8d1:59bf:c5a8:1e8%4]) with mapi id 15.20.1339.027;
+	Mon, 19 Nov 2018 17:58:12 +0000
+From: Nick Terrell <terrelln@fb.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+CC: David Sterba <dsterba@suse.cz>, Kernel Team <Kernel-team@fb.com>,
+	"linux-btrfs@vger.kernel.org" <linux-btrfs@vger.kernel.org>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Re: [PATCH v6 2/2] btrfs: Add zstd support to grub btrfs
+Thread-Topic: [PATCH v6 2/2] btrfs: Add zstd support to grub btrfs
+Thread-Index: AQHUfTPKDutk/PY690KqC9V988FJs6VXLE2AgAAM94CAAC8zlg==
+Date: Mon, 19 Nov 2018 17:58:11 +0000
+Message-ID: <B0F4D069-61FF-477B-B256-0C2C34C51BB1@fb.com>
+References: <20181115223603.3806542-1-terrelln@fb.com>
+	<20181115223603.3806542-3-terrelln@fb.com>
+	<20181119142251.xo3xmkbbpr6l22xu@tomti.i.net-space.pl>,
+	<20181119150915.ktbaun6pu5uswgic@tomti.i.net-space.pl>
+In-Reply-To: <20181119150915.ktbaun6pu5uswgic@tomti.i.net-space.pl>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-originating-ip: [2620:10d:c090:200::7:9b73]
+x-ms-publictraffictype: Email
+x-microsoft-exchange-diagnostics: 1; MW2PR1501MB2076;
+	20:eqDVR1zGtDdnEYCiYwSksSlhf1HoJ6KMrFZ89jxqcaa0wFR6Y0ZeawswczVlr1mqYpPaEaMsRcHGN5HyOiroexXOdwkWgWFKFiVPubsdZeLRFnFxwH+tYP0opZiX1QdbEHGb4QAjiiFJ6QYrU30niMlSyRHjc7Ir2geUjBpU2yU=
+x-ms-exchange-antispam-srfa-diagnostics: SOS;
+x-ms-office365-filtering-correlation-id: c3558132-e66e-4e24-9bf9-08d64e48926f
+x-microsoft-antispam: BCL:0; PCL:0;
+	RULEID:(2390098)(7020095)(4652040)(8989299)(5600074)(711020)(4534185)(4627221)(201703031133081)(201702281549075)(8990200)(2017052603328)(7153060)(7193020);
+	SRVR:MW2PR1501MB2076; 
+x-ms-traffictypediagnostic: MW2PR1501MB2076:
+x-microsoft-antispam-prvs: <MW2PR1501MB2076A35EBF34693D208D10BEABD80@MW2PR1501MB2076.namprd15.prod.outlook.com>
+x-exchange-antispam-report-test: UriScan:(67672495146484)(146099531331640);
+x-ms-exchange-senderadcheck: 1
+x-exchange-antispam-report-cfa-test: BCL:0; PCL:0;
+	RULEID:(8211001083)(6040522)(2401047)(8121501046)(5005006)(823302103)(93006095)(93001095)(10201501046)(3002001)(3231415)(11241501184)(944501410)(52105112)(148016)(149066)(150057)(6041310)(20161123558120)(201703131423095)(201702281528075)(20161123555045)(201703061421075)(201703061406153)(20161123564045)(20161123562045)(20161123560045)(201708071742011)(7699051)(76991095);
+	SRVR:MW2PR1501MB2076; BCL:0; PCL:0; RULEID:;
+	SRVR:MW2PR1501MB2076; 
+x-forefront-prvs: 08617F610C
+x-forefront-antispam-report: SFV:NSPM;
+	SFS:(10019020)(346002)(376002)(136003)(366004)(396003)(39860400002)(199004)(189003)(52314003)(6246003)(106356001)(68736007)(105586002)(7736002)(4326008)(305945005)(6916009)(36756003)(6512007)(82746002)(53936002)(2900100001)(6116002)(229853002)(14454004)(81156014)(8676002)(6486002)(8936002)(6436002)(33656002)(97736004)(81166006)(256004)(5660300001)(76176011)(86362001)(46003)(71200400001)(476003)(11346002)(2616005)(446003)(83716004)(25786009)(71190400001)(102836004)(316002)(486006)(186003)(54906003)(53546011)(93886005)(478600001)(99286004)(2906002)(6506007)(17423001);
+	DIR:OUT; SFP:1102; SCL:1; SRVR:MW2PR1501MB2076;
+	H:MW2PR1501MB1993.namprd15.prod.outlook.com; FPR:; SPF:None;
+	LANG:en; PTR:InfoNoRecords; A:1; MX:1; 
+received-spf: None (protection.outlook.com: fb.com does not designate
+	permitted sender hosts)
+x-microsoft-antispam-message-info: 1m4QbPql7mb1GGGm18zZnoBRgMYDaMeOONl00W8SDCXVhq2mv472zM4WMy6B7UEHaCnTwAQMXDKxsAw7xguT1Z/gKQYgNbsACSjGFdes+CSes2xaWDC3C4PR42M0m+P1NM/Zv/ZQcri14EE7Gd4Pe0Gls2JyhZmwjbderapQBQ1nF3F1QGlSY+PoWPw47vJFWeeHDd78Te1IRwZqk1cDP8uHn3EYJcTgFZlR66delzWK0sm9Kj4jK0OBQE0d4Mn0MzYrVbYI3FxefP3QUsr1bpg9NcsAmlmqYHDCX6bWVHe+TFBZzBus6ZKlWEXn8hKUTxw3Xz6HNfMAlXeSlnuYLV5wBfn/uz0lOp2ar7wWLVA=
+spamdiagnosticoutput: 1:99
+spamdiagnosticmetadata: NSPM
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <mvm8t1pe5s2.fsf@suse.de>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::441
+X-MS-Exchange-CrossTenant-Network-Message-Id: c3558132-e66e-4e24-9bf9-08d64e48926f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 19 Nov 2018 17:58:11.9184 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 8ae927fe-1255-47a7-a2af-5f3a069daaa2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW2PR1501MB2076
+X-OriginatorOrg: fb.com
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
+	definitions=2018-11-19_06:, , signatures=0
+X-Proofpoint-Spam-Reason: safe
+X-FB-Internal: Safe
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 67.231.153.30
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -78,33 +132,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Nov 2018 17:56:44 -0000
+X-List-Received-Date: Mon, 19 Nov 2018 17:58:26 -0000
 
-On Mon, Nov 19, 2018 at 11:11:09AM +0100, Andreas Schwab wrote:
-> On Nov 14 2018, Alexander Graf <agraf@suse.de> wrote:
-> 
-> > diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
-> > index a4c6e8036..d8ebe648e 100644
-> > --- a/grub-core/loader/efi/fdt.c
-> > +++ b/grub-core/loader/efi/fdt.c
-> > @@ -123,7 +123,7 @@ grub_cmd_devicetree (grub_command_t cmd __attribute__ ((unused)),
-> >        return GRUB_ERR_NONE;
-> >      }
-> >  
-> > -  dtb = grub_file_open (argv[0]);
-> > +  dtb = grub_file_open (argv[0], GRUB_FILE_TYPE_DEVICE_TREE);
-> >    if (!dtb)
-> >      goto out;
-> >  
-> 
-> Looks like this has been obsoleted by commit dfb1742aab?
-
-Actually, that one does not do anything sensible in
-grub-core/commands/efi/shim_lock.c
-so that hunk would be worth considering including.
-
-Treating DT and ACPI equally sounds sensible to me.
-
-/
-    Leif
+PiBPbiBOb3YgMTksIDIwMTgsIGF0IDc6MTEgQU0sIERhbmllbCBLaXBlciA8ZGtpcGVyQG5ldC1z
+cGFjZS5wbD4gd3JvdGU6DQo+IA0KPj4gT24gTW9uLCBOb3YgMTksIDIwMTggYXQgMDM6MjI6NTFQ
+TSArMDEwMCwgRGFuaWVsIEtpcGVyIHdyb3RlOg0KPj4+IE9uIFRodSwgTm92IDE1LCAyMDE4IGF0
+IDAyOjM2OjAzUE0gLTA4MDAsIE5pY2sgVGVycmVsbCB3cm90ZToNCj4+PiAtIEFkZHMgenN0ZCBz
+dXBwb3J0IHRvIHRoZSBidHJmcyBtb2R1bGUuDQo+Pj4gLSBBZGRzIGEgdGVzdCBjYXNlIGZvciBi
+dHJmcyB6c3RkIHN1cHBvcnQuDQo+Pj4gLSBDaGFuZ2VzIHRvcF9zcmNkaXIgdG8gc3JjZGlyIGlu
+IHRoZSBidHJmcyBtb2R1bGUncyBsem8gaW5jbHVkZQ0KPj4+ICBmb2xsb3dpbmcgY29tbWVudHMg
+ZnJvbSBEYW5pZWwgS2lwZXIgYWJvdXQgdGhlIHpzdGQgaW5jbHVkZS4NCj4+PiANCj4+PiBUZXN0
+ZWQgb24gVWJ1bnR1LTE4LjA0IHdpdGggYSBidHJmcyAvYm9vdCBwYXJ0aXRpb24gd2l0aCBhbmQg
+d2l0aG91dCB6c3RkDQo+Pj4gY29tcHJlc3Npb24uIEEgdGVzdCBjYXNlIHdhcyBhbHNvIGFkZGVk
+IHRvIHRoZSB0ZXN0IHN1aXRlIHRoYXQgZmFpbHMgYmVmb3JlDQo+Pj4gdGhlIHBhdGNoLCBhbmQg
+cGFzc2VzIGFmdGVyLg0KPj4+IA0KPj4+IFNpZ25lZC1vZmYtYnk6IE5pY2sgVGVycmVsbCA8dGVy
+cmVsbG5AZmIuY29tPg0KPj4gDQo+PiBSZXZpZXdlZC1ieTogRGFuaWVsIEtpcGVyIDxkYW5pZWwu
+a2lwZXJAb3JhY2xlLmNvbT4NCj4+IA0KPj4gSWYgdGhlcmUgYXJlIG5vIG9iamVjdGlvbnMgSSB3
+aWxsIGFwcGx5IHRoaXMgcGF0Y2ggc2VyaWVzIGluIGEgd2VlayBvciBzby4NCj4gDQo+IEVycnIu
+Li4gSSBoYXZlIGp1c3QgcmVhbGl6ZWQgdGhhdCB0aGVyZSBhcmUgdHdvIG1hbnkgc3BhY2VzIGp1
+c3QgYXQgdGhlDQo+IGJlZ2lubmluZyBvZiBtb3N0IGxpbmVzLiBUaGVyZSBzaG91bGQgYmUgMiBp
+bnN0ZWFkIG9mIDQuIFBsZWFzZSB0YWtlDQo+IGEgbG9vayBhdCBjdXJyZW50bHkgZXhpc3Rpbmcg
+ZnVuY3Rpb25zLiBBbnl3YXksIEkgY2FuIGZpeCB0aGlzIGJlZm9yZQ0KPiBjb21taXR0aW5nLiBI
+b3dldmVyLCBpZiB5b3UgY291bGQgcmVwb3N0IHdob2xlIHBhdGNoIHNlcmllcyB0aGF0IHdvdWxk
+DQo+IGJlIG11Y2ggZWFzaWVyIGZvciBtZS4NCg0KSeKAmWxsIHNlbmQgYSBuZXcgdmVyc2lvbiB3
+aXRoIHRoZSBmb3JtYXR0aW5nIGNoYW5nZXMuDQoNCj4gRGFuaWVsDQoNCi1OaWNr
 
