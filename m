@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gP28w-0002W3-U3
-	for mharc-grub-devel@gnu.org; Tue, 20 Nov 2018 04:16:26 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:43937)
+	id 1gP2Jr-0006Fr-T6
+	for mharc-grub-devel@gnu.org; Tue, 20 Nov 2018 04:27:43 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47158)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gP28u-0002Vo-Jh
-	for grub-devel@gnu.org; Tue, 20 Nov 2018 04:16:25 -0500
+	(envelope-from <jgross@suse.com>) id 1gP2Jp-00064p-Ui
+	for grub-devel@gnu.org; Tue, 20 Nov 2018 04:27:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gP28q-0000Ti-MM
-	for grub-devel@gnu.org; Tue, 20 Nov 2018 04:16:24 -0500
-Received: from mx2.suse.de ([195.135.220.15]:43010 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gP2Jl-0003aZ-VM
+	for grub-devel@gnu.org; Tue, 20 Nov 2018 04:27:41 -0500
+Received: from mx2.suse.de ([195.135.220.15]:44804 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gP28q-0000Sa-DO
-	for grub-devel@gnu.org; Tue, 20 Nov 2018 04:16:20 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gP2Jl-0003Zu-M5
+	for grub-devel@gnu.org; Tue, 20 Nov 2018 04:27:37 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 018F8AEB3;
-	Tue, 20 Nov 2018 09:16:17 +0000 (UTC)
-Subject: Re: [Xen-devel] [PATCH v4 10/19] xen: setup hypercall page for PVH
-To: =?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
-Cc: grub-devel@gnu.org, hans@knorrie.org, phcoder@gmail.com,
-	daniel.kiper@oracle.com, xen-devel@lists.xen.org
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 2D0FBAD90;
+	Tue, 20 Nov 2018 09:27:36 +0000 (UTC)
+Subject: Re: [PATCH v4 10/19] xen: setup hypercall page for PVH
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
+	hans@knorrie.org
 References: <20181102123738.16395-1-jgross@suse.com>
 	<20181102123738.16395-11-jgross@suse.com>
-	<20181115083304.zty3xor4j4nthhvt@mac>
+	<20181109181249.GD4363@olila.i.net-space.pl>
 From: Juergen Gross <jgross@suse.com>
 Openpgp: preference=signencrypt
 Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
@@ -56,12 +56,12 @@ Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
 	pAd7a7BdsqWC4o+GTm5tnGrCyD+4gfDSpkOT53S/GNO07YkPkm/8J4OBoFfgSaCnQ1izwgJQ
 	jIpcG2fPCI2/hxf2oqXPYbKr1v4Z1wthmoyUgGN0LPTIm+B5vdY82wI5qe9uN6UOGyTH2B3p
 	hRQUWqCwu2sqkI3LLbTdrnyDZaixT2T0f4tyF5Lfs+Ha8xVMhIyzNb1byDI5FKCb
-Message-ID: <38bb21d4-8145-2502-f846-7ed3aac7f1b8@suse.com>
-Date: Tue, 20 Nov 2018 10:16:16 +0100
+Message-ID: <0885fcf7-ce75-6457-d535-d44b2b86f7c4@suse.com>
+Date: Tue, 20 Nov 2018 10:27:35 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.2.1
 MIME-Version: 1.0
-In-Reply-To: <20181115083304.zty3xor4j4nthhvt@mac>
+In-Reply-To: <20181109181249.GD4363@olila.i.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: de-DE
 Content-Transfer-Encoding: quoted-printable
@@ -79,17 +79,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Nov 2018 09:16:25 -0000
+X-List-Received-Date: Tue, 20 Nov 2018 09:27:43 -0000
 
-On 15/11/2018 09:33, Roger Pau Monn=C3=A9 wrote:
+On 09/11/2018 19:12, Daniel Kiper wrote:
 > On Fri, Nov 02, 2018 at 01:37:29PM +0100, Juergen Gross wrote:
 >> Add the needed code to setup the hypercall page for calling into the
 >> Xen hypervisor.
 >>
 >> Signed-off-by: Juergen Gross <jgross@suse.com>
->=20
-> Thanks, LGTM, just one suggestion and one question.
->=20
 >> ---
 >> V3: grub_xen_early_halt->grub_xen_panic (Roger Pau Monn=C3=A9)
 >>     issue panic message (Roger Pau Monn=C3=A9)
@@ -113,19 +110,20 @@ vh.c
 >> +#include <grub/i386/io.h>
 >>  #include <grub/xen.h>
 >>  #include <grub/machine/kernel.h>
->> =20
+>>
 >> +#define XEN_CONSOLE_PORT   0xe9
 >=20
-> This is now part of the public headers (XEN_HVM_DEBUGCONS_IOPORT) if
-> you wish to pick it up from there.
+> I think that this is not PVH specific thing. Could you move this to
+> more generic Xen header?
+>=20
+>>  grub_uint64_t grub_rsdp_addr;
+>=20
+> Hmmm... It seems to me that immediately after patch #8 GRUB2 build is
+> broken. Is not it?
 
-I don't want to import headers from Xen unstable, so I'll add just that
-define (and the associated comment) to include/xen/arch-x86/xen.h
+No. xen-pvh isn't yet selectable.
 
 >=20
->> +
->>  grub_uint64_t grub_rsdp_addr;
->> =20
 >> +static char hypercall_page[GRUB_XEN_PAGE_SIZE]
 >> +  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
 >> +
@@ -141,11 +139,80 @@ define (and the associated comment) to include/xen/arch-x86/xen.h
 >> +
 >> +  asm volatile ("hlt");
 >=20
-> Should this be "cli; hlt;", or does grub always runs with interrupt fla=
-g
-> clear?
+> Should not you do something similar to grub-core/lib/i386/halt.c:stop()=
+ here?
 
-Good point. Maybe I should even add a loop around the hlt.
+Yes, as already replied to Roger.
+
+>=20
+>> +}
+>> +
+>> +static void
+>> +grub_xen_cpuid_base (void)
+>> +{
+>> +  grub_uint32_t base, eax, signature[3];
+>> +
+>> +  for (base =3D 0x40000000; base < 0x40010000; base +=3D 0x100)
+>> +    {
+>> +      grub_cpuid (base, eax, signature[0], signature[1], signature[2]=
+);
+>> +      if (!grub_memcmp ("XenVMMXenVMM", signature, 12) && (eax - base=
+) >=3D 2)
+>> +	{
+>> +	  xen_cpuid_base =3D base;
+>> +	  return;
+>> +	}
+>> +    }
+>> +
+>> +  grub_xen_panic ("Found no Xen signature.\n");
+>=20
+> "Found no Xen signature!\nSystem halted!\n"
+>=20
+> Or maybe grub_xen_panic() should always add "System halted!\n".
+
+Okay (the latter).
+
+>=20
+>> +}
+>> +
+>> +static void
+>> +grub_xen_setup_hypercall_page (void)
+>> +{
+>> +  grub_uint32_t msr, pfn, eax, ebx, ecx, edx;
+>> +
+>> +  grub_cpuid (xen_cpuid_base + 2, eax, ebx, ecx, edx);
+>> +  msr =3D ebx;
+>> +  pfn =3D (grub_uint32_t) (&hypercall_page[0]);
+>=20
+> Could not you use hypercall_page alone here?
+
+Hmm, yes.
+
+>=20
+>> +
+>> +  asm volatile ("wrmsr" : : "c" (msr), "a" (pfn), "d" (0) : "memory")=
+;
+>> +}
+>> +
+>> +int
+>> +grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
+>> +		    grub_uint32_t a1, grub_uint32_t a2,
+>> +		    grub_uint32_t a3, grub_uint32_t a4,
+>> +		    grub_uint32_t a5 __attribute__ ((unused)))
+>> +{
+>> +  grub_uint32_t __res, __ign0, __ign1, __ign2, __ign3, __ign4;
+>> +
+>> +  asm volatile ("call *%[callno]"
+>> +		: "=3Da" (__res), "=3Db" (__ign0), "=3Dc" (__ign1), "=3Dd" (__ign2)=
+,
+>> +		  "=3DS" (__ign3), "=3DD" (__ign4)
+>> +		: "1" (a0), "2" (a1), "3" (a2), "4" (a3), "5" (a4),
+>=20
+> I think that you can drop all __ign* variables if you specify proper
+> registers in input argument. If this does not work you can use "+"
+> modifier instead of "=3D" in the output argument.
+
+I'll have a try.
 
 
 Juergen
