@@ -1,58 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gP6Cn-0005V8-Kc
-	for mharc-grub-devel@gnu.org; Tue, 20 Nov 2018 08:36:41 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:49235)
+	id 1gP6Cq-0005Y1-R3
+	for mharc-grub-devel@gnu.org; Tue, 20 Nov 2018 08:36:44 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:49836)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lee.jones@linaro.org>) id 1gP5Fs-0001jM-46
-	for grub-devel@gnu.org; Tue, 20 Nov 2018 07:35:48 -0500
+	(envelope-from <lee.jones@linaro.org>) id 1gP5HC-0002dQ-KH
+	for grub-devel@gnu.org; Tue, 20 Nov 2018 07:37:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lee.jones@linaro.org>) id 1gP5Fn-00075b-4Y
-	for grub-devel@gnu.org; Tue, 20 Nov 2018 07:35:48 -0500
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433]:43249)
+	(envelope-from <lee.jones@linaro.org>) id 1gP5H7-00082Z-59
+	for grub-devel@gnu.org; Tue, 20 Nov 2018 07:37:10 -0500
+Received: from mail-wr1-x441.google.com ([2a00:1450:4864:20::441]:33885)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <lee.jones@linaro.org>)
-	id 1gP5Fm-000759-Me
-	for grub-devel@gnu.org; Tue, 20 Nov 2018 07:35:43 -0500
-Received: by mail-wr1-x433.google.com with SMTP id r10so1783862wrs.10
-	for <grub-devel@gnu.org>; Tue, 20 Nov 2018 04:35:42 -0800 (PST)
+	id 1gP5H6-00081y-Tx
+	for grub-devel@gnu.org; Tue, 20 Nov 2018 07:37:05 -0500
+Received: by mail-wr1-x441.google.com with SMTP id j2so1819196wrw.1
+	for <grub-devel@gnu.org>; Tue, 20 Nov 2018 04:37:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
 	h=date:from:to:cc:subject:message-id:references:mime-version
 	:content-disposition:content-transfer-encoding:in-reply-to
-	:user-agent; bh=TtG1M+ay7fWB56OaVMBJOz6BZLrx7oyznwlpL+lNhgM=;
-	b=Cw2kc0UshrkIgIdtrWc04xfPYWiaGH/f/F+FcsOe9xMoahmyPAzBVIYQxcXz5gBKI8
-	E7yx2XJ5PhqDmmuQUChTtBzMY3pIb2PsMLywtATYqziq6n8cM3nhpKbaJr0ABo3+dTHl
-	GY6JioBdLiNXk0wjAF7qbn6VqsyVmu/pN4jPE=
+	:user-agent; bh=sLQqiHsbjeEHxQ2rOWMEULTRu68V8bJFu5mCHDtr3rE=;
+	b=ikk6e+Yq2Z0X7TBgQdAPxQ4u6isoSumIXLSq6mJws9m3lykEXpXw1NyrRdCgyazsi3
+	IqJbrbO1sQzFlzV0f7B4RhDNg8VyDaiV2jd97XjPTffug2SyfccokGy7e5tDk1YYyo3x
+	Zqdg4J8LG4/3mf7/AknUMAvOD5l/zs929mO30=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
 	:mime-version:content-disposition:content-transfer-encoding
 	:in-reply-to:user-agent;
-	bh=TtG1M+ay7fWB56OaVMBJOz6BZLrx7oyznwlpL+lNhgM=;
-	b=TyPwEslI/3ykGiNDpMJPoGLkF87fuXdD9dfullMmi+hLsZAFZpifyPFHQdfvWsF9br
-	xOzQUKsmxityFW6MFXzwLg4X57p6GbhUMC9zLCmrzIS65Yt9/Lh/Fx9Y6xl8ZN/7NHcE
-	uoUzsHEIlWwxXUBzRuNK8Uqu1lcThL1vlZNP+iVNP2V3746yL/jq2yJzO5zYgr6iZtSM
-	LTzn65RbusU+Xy01/YqJrblnQA+MTH9BZCi1fVnoGIWSeb+ALpNQwpIU71Ulh7vL35zS
-	E9gvNwZnGAJQYKBySSI9qLpynPvUn8lgpK5pCzQvVTEqPTbk/oo49DWjt9pvNxm996ax
-	JtJw==
-X-Gm-Message-State: AA+aEWY45A56fZ//k3YUPIn11utBYeb4YJGicD7q5jZ12pf3kuGfXWN+
-	GYDbCzaYllrow2OjWo6csEL/OA==
-X-Google-Smtp-Source: AFSGD/V0/hRUPME63GaR7OOsLsL/t1emW/HtvEx0Eg7la8QfxfHXPxtvY5/u+9GY+4vbCRxpTyIKKg==
-X-Received: by 2002:adf:9786:: with SMTP id s6mr1810445wrb.283.1542717341287; 
-	Tue, 20 Nov 2018 04:35:41 -0800 (PST)
+	bh=sLQqiHsbjeEHxQ2rOWMEULTRu68V8bJFu5mCHDtr3rE=;
+	b=tibi3Z3CepewqRKAB5cOu4eDu8dG2WhuZIqIfFj3JbpaqwiimZmwPKuurvwjlEGv/k
+	i54VSV0YFyxpup6VVXU12JUHcE97xzztbhqd3grFWTB8P2KHqnO/Vb67nYwlLkzMYVKY
+	8H6fxgzF5mVt02OXAgSAIkMcNcZRcbw+8p3rzRDo4B4S+BEc8R0XYlRMk2Y0fyBbaupl
+	e9GS6phzm0/VJD8OSTH9DmMLcj6vzm01TgeFHIZ8MlhKdMGlvIMZq9y1n9hoNo+SM7vc
+	bJjKAfWiLdL/gTSV5sZq6E+TW3ECrMJKW1RoS0s+6AnTLkwYoxJkt2kb7EmVhYhYrSx1
+	0s+A==
+X-Gm-Message-State: AA+aEWY8XMPVvFdhGcvIOGBJrybjDrMAl4fA68bpK2U367MPlcyRcPjC
+	aSmyw9Y7+Fn33hlPTqMmHcAI9Q==
+X-Google-Smtp-Source: AFSGD/UYtVDaUL46m+ViapljZ9rPLIdrA93TuYwjj009Mf7occrBekPudl0MD4YAs/M/EumcmmSzeA==
+X-Received: by 2002:adf:f2c6:: with SMTP id d6mr1748254wrp.37.1542717423579;
+	Tue, 20 Nov 2018 04:37:03 -0800 (PST)
 Received: from dell ([2.31.167.205]) by smtp.gmail.com with ESMTPSA id
-	y81-v6sm28384771wmd.11.2018.11.20.04.35.40
+	k5-v6sm66501455wre.82.2018.11.20.04.37.02
 	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Tue, 20 Nov 2018 04:35:40 -0800 (PST)
-Date: Tue, 20 Nov 2018 12:35:39 +0000
+	Tue, 20 Nov 2018 04:37:02 -0800 (PST)
+Date: Tue, 20 Nov 2018 12:37:01 +0000
 From: Lee Jones <lee.jones@linaro.org>
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: Fu Wei Fu <fu.wei@linaro.org>, Leif Lindholm <leif.lindholm@linaro.org>,
 	The development of GNU GRUB <grub-devel@gnu.org>,
 	Julien Grall <julien.grall@arm.com>
-Subject: [PATCH v3 (part 1)] arm64/xen: =?utf-8?Q?F?=
-	=?utf-8?Q?ix_implicit_declaration_of_function_=E2=80=98grub=5Ffile=5Ffilt?=
-	=?utf-8?Q?er=5Fdisable=5Fcompression'?=
-Message-ID: <20181120123538.GV3513@dell>
+Subject: [PATCH v3 (part 2)] =?utf-8?Q?generic=2Fbl?=
+	=?utf-8?Q?ocklist=3A_Fix_implicit_declaration_of_function_=E2=80=98grub?=
+	=?utf-8?Q?=5Ffile=5Ffilter=5Fdisable=5Fcompression'?=
+Message-ID: <20181120123701.GW3513@dell>
 References: <20181114192919.24655-1-leif.lindholm@linaro.org>
 	<CADyBb7uFY5dmc8buKtR9P530FxcNkAREB6RsouPRD5TYxz8TCg@mail.gmail.com>
 	<20181116140737.wuox7v63y6lt2ymt@tomti.i.net-space.pl>
@@ -65,7 +65,7 @@ In-Reply-To: <20181120113819.GS3513@dell>
 User-Agent: Mutt/1.9.4 (2018-02-28)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::433
+X-Received-From: 2a00:1450:4864:20::441
 X-Mailman-Approved-At: Tue, 20 Nov 2018 08:36:40 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
@@ -78,36 +78,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Nov 2018 12:35:49 -0000
+X-List-Received-Date: Tue, 20 Nov 2018 12:37:11 -0000
 
 From: Lee Jones <lee.jones@linaro.org>
 
-arm64/xen: Fix implicit declaration of function ‘grub_file_filter_disable_compression'
-
-Without this fix, building xen_boot.c emits:
-
-loader/arm64/xen_boot.c:433:5: error: implicit declaration of function ‘grub_file_filter_disable_compression’; did you mean ‘grub_file_filter_unregister’? [-Werror=implicit-function-declaration]
-     grub_file_filter_disable_compression ();
-     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-     grub_file_filter_unregister
-loader/arm64/xen_boot.c:433:5: error: nested extern declaration of ‘grub_file_filter_disable_compression’ [-Werror=nested-externs]
-
+generic/blocklist: Fix implicit declaration of function ‘grub_file_filter_disable_compression'
+    
+grub_file_filter_disable_compression() no longer exists.
+    
 Signed-off-by: Lee Jones <lee.jones@linaro.org>
 
-diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
-index 7d1adce1b..a01792a72 100644
---- a/grub-core/loader/arm64/xen_boot.c
-+++ b/grub-core/loader/arm64/xen_boot.c
-@@ -429,9 +429,9 @@ grub_cmd_xen_module (grub_command_t cmd __attribute__((unused)),
+diff --git a/grub-core/osdep/generic/blocklist.c b/grub-core/osdep/generic/blocklist.c
+index 74024fd06..43186949d 100644
+--- a/grub-core/osdep/generic/blocklist.c
++++ b/grub-core/osdep/generic/blocklist.c
+@@ -59,8 +59,7 @@ grub_install_get_blocklist (grub_device_t root_dev,
  
-   grub_dprintf ("xen_loader", "Init module and node info\n");
+       grub_disk_cache_invalidate_all ();
  
--  if (nounzip)
--    grub_file_filter_disable_compression ();
--  file = grub_file_open (argv[0], GRUB_FILE_TYPE_LINUX_KERNEL);
-+  file = grub_file_open (argv[0], GRUB_FILE_TYPE_LINUX_KERNEL
-+			 | (nounzip ? GRUB_FILE_TYPE_NO_DECOMPRESS
-+			    : GRUB_FILE_TYPE_NONE));
-   if (!file)
-     goto fail;
+-      grub_file_filter_disable_compression ();
+-      file = grub_file_open (core_path_dev);
++      file = grub_file_open (core_path_dev, FILE_TYPE_NO_DECOMPRESS);
+       if (file)
+ 	{
+ 	  if (grub_file_size (file) != core_size)
+@@ -117,8 +116,7 @@ grub_install_get_blocklist (grub_device_t root_dev,
+ 
+   grub_file_t file;
+   /* Now read the core image to determine where the sectors are.  */
+-  grub_file_filter_disable_compression ();
+-  file = grub_file_open (core_path_dev);
++  file = grub_file_open (core_path_dev, FILE_TYPE_NO_DECOMPRESS);
+   if (! file)
+     grub_util_error ("%s", grub_errmsg);
 
