@@ -1,41 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gPVkm-0007V3-VE
-	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 11:53:29 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:54861)
+	id 1gPVm6-0000UR-Ea
+	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 11:54:50 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55570)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gPVkk-0007U9-BC
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 11:53:27 -0500
+	(envelope-from <schwab@suse.de>) id 1gPVm4-0000TC-Q2
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 11:54:49 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gPVkf-0001er-BP
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 11:53:26 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:56554)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gPVke-0001dM-VV
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 11:53:21 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57758 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1875400AbeKUQrT (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 21 Nov 2018 17:47:19 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Wed, 21 Nov 2018 17:47:16 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Matthew Garrett <mjg59@google.com>
-Cc: dpsmith.dev@gmail.com, dpsmith@apertussolutions.com,
-	The development of GNU GRUB <grub-devel@gnu.org>, flihp@twobit.us
-Subject: Re: [PATCH V2 2/3] verifiers: Core TPM support
-Message-ID: <20181121164716.uz6oar4wg367nh4m@tomti.i.net-space.pl>
-References: <20181114232454.45350-1-matthewgarrett@google.com>
-	<20181114232454.45350-2-matthewgarrett@google.com>
-	<eee82a8a-d680-477e-34ba-6c3b44fff6ff@gmail.com>
-	<CACdnJut=1Z=_qXWCLt4o9TDM+FM9VVK62Mi-D_33-HBbQXrH=w@mail.gmail.com>
+	(envelope-from <schwab@suse.de>) id 1gPVlz-0002vY-SN
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 11:54:48 -0500
+Received: from mx2.suse.de ([195.135.220.15]:51586 helo=mx1.suse.de)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <schwab@suse.de>) id 1gPVlz-0002uO-Mc
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 11:54:43 -0500
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 62B75ACC8;
+	Wed, 21 Nov 2018 16:54:42 +0000 (UTC)
+From: Andreas Schwab <schwab@suse.de>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, David Abdurachmanov <david.abdurachmanov@gmail.com>,
+	"greentime \@ andestech . com" <greentime@andestech.com>,
+	Alexander Graf <agraf@suse.de>, leif.lindholm@linaro.org,
+	atish.patra@wdc.com, Michael Chang <mchang@suse.com>,
+	Alistair Francis <Alistair.Francis@wdc.com>,
+	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
+	Paul Walmsley <paul.walmsley@sifive.com>,
+	"rickchen36 \@ gmail . com" <rickchen36@gmail.com>,
+	Bin Meng <bmeng.cn@gmail.com>
+Subject: Re: [PATCH v3 09/10] RISC-V: Add to build system
+References: <20181114172739.51640-1-agraf@suse.de>
+	<20181114172739.51640-10-agraf@suse.de>
+	<20181121160938.gx4dmra36rdttcm2@tomti.i.net-space.pl>
+	<mvma7m2jt1q.fsf@suse.de>
+	<20181121163415.zc7ctyckyfte55j5@tomti.i.net-space.pl>
+X-Yow: Yow!
+Date: Wed, 21 Nov 2018 17:54:41 +0100
+In-Reply-To: <20181121163415.zc7ctyckyfte55j5@tomti.i.net-space.pl> (Daniel
+	Kiper's message of "Wed, 21 Nov 2018 17:34:15 +0100")
+Message-ID: <mvm5zwqjrqm.fsf@suse.de>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/26.1.90 (gnu/linux)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CACdnJut=1Z=_qXWCLt4o9TDM+FM9VVK62Mi-D_33-HBbQXrH=w@mail.gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+Content-Type: text/plain
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
+	timestamps) [generic]
+X-Received-From: 195.135.220.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -47,30 +55,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Nov 2018 16:53:27 -0000
+X-List-Received-Date: Wed, 21 Nov 2018 16:54:49 -0000
 
-On Tue, Nov 20, 2018 at 10:59:18AM +1100, Matthew Garrett wrote:
-> On Mon, Nov 19, 2018 at 1:13 AM Daniel P. Smith <dpsmith.dev@gmail.com> wrote:
-> >
-> > It would be great if the TPM commands that are using EFI protocol and
-> > exposed to TPM command module be name spaced under efi, e.g.
-> > grub_efi_tpm_log_event. As I lay in a TIS implementation, I can mimic a
-> > similar set of tis name spaced functions that can be #ifdef/#else (or
-> > any other mechanism GRUB maintainer's would prefer) switched between EFI
-> > and TIS.
+On Nov 21 2018, Daniel Kiper <dkiper@net-space.pl> wrote:
+
+> On Wed, Nov 21, 2018 at 05:26:25PM +0100, Andreas Schwab wrote:
+>> On Nov 21 2018, Daniel Kiper <dkiper@net-space.pl> wrote:
+>>
+>> > s/__riscv/__riscv__/? and s/__riscv_xlen/__riscv_xlen__/?
+>>
+>> The latter aren't defined.
 >
-> I'm a little confused - if it's #ifdefed then surely there's no
-> namespace collision (because only one implementation can be built at
-> once)? If the goal is to allow one binary to support multiple
-> implementations then that's not impossible, but it's going to require
-> runtime registration of TPM callbacks rather than simply namespacing
-> stuff.
+> Both __riscv__ and __riscv_xlen__ are not defined?
 
-I have a feeling that both UEFI and TIS TPM implementations can coexists
-together even on UEFI platform. Of course, AIUI, UEFI TPM should be default
-if we play with TPM 2.0. TIS implementation should be used with TPM 1.2
-or if UEFI is buggy and its hooks does not work well with TPM 2.0.
-Does it make sense?
+Yes.
 
-Daniel
+Andreas.
+
+-- 
+Andreas Schwab, SUSE Labs, schwab@suse.de
+GPG Key fingerprint = 0196 BAD8 1CE9 1970 F4BE  1748 E4D4 88E3 0EEA B9D7
+"And now for something completely different."
 
