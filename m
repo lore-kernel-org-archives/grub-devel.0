@@ -1,29 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gPOF8-0004xS-5y
-	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 03:52:18 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55582)
+	id 1gPOP7-0000IN-Aq
+	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 04:02:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:59785)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPOF3-0004v6-Oo
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 03:52:14 -0500
+	(envelope-from <jgross@suse.com>) id 1gPOP0-0000IC-QM
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:02:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPOEy-0003vN-7v
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 03:52:13 -0500
-Received: from mx2.suse.de ([195.135.220.15]:52310 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gPOOw-0005cn-T2
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:02:30 -0500
+Received: from mx2.suse.de ([195.135.220.15]:54438 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPOEx-0003th-VS
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 03:52:08 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPOOv-0005bX-3h
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:02:26 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 7AFB1AC9F;
-	Wed, 21 Nov 2018 08:52:05 +0000 (UTC)
-Subject: Re: [Xen-devel] [PATCH v4 11/19] xen: get memory map from hypervisor
-	for PVH
+	by mx1.suse.de (Postfix) with ESMTP id 982D2B061;
+	Wed, 21 Nov 2018 09:02:23 +0000 (UTC)
+Subject: Re: [Xen-devel] [PATCH v4 12/19] xen: add PCI MMIO areas to memory map
 To: =?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
 Cc: grub-devel@gnu.org, hans@knorrie.org, phcoder@gmail.com,
 	daniel.kiper@oracle.com, xen-devel@lists.xen.org
 References: <20181102123738.16395-1-jgross@suse.com>
-	<20181102123738.16395-12-jgross@suse.com>
-	<20181115093620.q45jwqciodx4s4v2@mac>
+	<20181102123738.16395-13-jgross@suse.com>
+	<20181114124828.5syvjttcn4hrppol@mac>
 From: Juergen Gross <jgross@suse.com>
 Openpgp: preference=signencrypt
 Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
@@ -57,12 +56,12 @@ Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
 	pAd7a7BdsqWC4o+GTm5tnGrCyD+4gfDSpkOT53S/GNO07YkPkm/8J4OBoFfgSaCnQ1izwgJQ
 	jIpcG2fPCI2/hxf2oqXPYbKr1v4Z1wthmoyUgGN0LPTIm+B5vdY82wI5qe9uN6UOGyTH2B3p
 	hRQUWqCwu2sqkI3LLbTdrnyDZaixT2T0f4tyF5Lfs+Ha8xVMhIyzNb1byDI5FKCb
-Message-ID: <c896944b-cc80-6330-efa7-a20815974ee3@suse.com>
-Date: Wed, 21 Nov 2018 09:52:04 +0100
+Message-ID: <6124f669-9839-5fea-6ff4-f93873c32bc9@suse.com>
+Date: Wed, 21 Nov 2018 10:02:22 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.3.0
 MIME-Version: 1.0
-In-Reply-To: <20181115093620.q45jwqciodx4s4v2@mac>
+In-Reply-To: <20181114124828.5syvjttcn4hrppol@mac>
 Content-Type: text/plain; charset=utf-8
 Content-Language: de-DE
 Content-Transfer-Encoding: quoted-printable
@@ -80,67 +79,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Nov 2018 08:52:14 -0000
+X-List-Received-Date: Wed, 21 Nov 2018 09:02:36 -0000
 
-On 15/11/2018 10:36, Roger Pau Monn=C3=A9 wrote:
-> On Fri, Nov 02, 2018 at 01:37:30PM +0100, Juergen Gross wrote:
->> Retrieve the memory map from the hypervisor and normalize it to contai=
-n
->> no overlapping entries and to be sorted by address.
->>
->> Signed-off-by: Juergen Gross <jgross@suse.com>
->> ---
->> V3: use grub_e820_mmap_entry instead of own struct (Daniel Kiper)
->> ---
->>  grub-core/kern/i386/xen/pvh.c | 96 ++++++++++++++++++++++++++++++++++=
-++++++++-
->>  1 file changed, 95 insertions(+), 1 deletion(-)
->>
->> diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/p=
-vh.c
->> index 7e90a4538..58e6fefd5 100644
->> --- a/grub-core/kern/i386/xen/pvh.c
->> +++ b/grub-core/kern/i386/xen/pvh.c
->> @@ -23,9 +23,14 @@
->>  #include <grub/i386/cpuid.h>
->>  #include <grub/i386/io.h>
->>  #include <grub/xen.h>
->> +#include <grub/i386/linux.h>
->>  #include <grub/machine/kernel.h>
->> +#include <grub/machine/memory.h>
->> +#include <xen/memory.h>
->> =20
->> -#define XEN_CONSOLE_PORT   0xe9
->> +#define XEN_CONSOLE_PORT      0xe9
->> +
->> +#define XEN_MEMORY_MAP_SIZE   128
->> =20
->>  grub_uint64_t grub_rsdp_addr;
->> =20
->> @@ -33,6 +38,8 @@ static char hypercall_page[GRUB_XEN_PAGE_SIZE]
->>    __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
->> =20
->>  static grub_uint32_t xen_cpuid_base;
->> +static struct grub_e820_mmap_entry map[XEN_MEMORY_MAP_SIZE];
->> +static unsigned int nr_map_entries;
->> =20
->>  static void
->>  grub_xen_panic (const char *msg)
->> @@ -92,11 +99,98 @@ grub_xen_hypercall (grub_uint32_t callno, grub_uin=
-t32_t a0,
->>    return __res;
->>  }
->> =20
->> +static void
->> +grub_xen_sort_mmap (void)
+On 14/11/2018 13:48, Roger Pau Monn=C3=A9 wrote:
+> On Fri, Nov 02, 2018 at 01:37:31PM +0100, Juergen Gross wrote:
+>> Add possible PCI space MMIO areas as "Reserved" to the memory map in
+>> order to avoid using those areas for special Xen pages later.
 >=20
-> There's nothing Xen-specific about this function, shouldn't it reside
-> in some x86 related file?
+> TBH, I'm not sure this is the best way to solve the issues related to
+> where to map stuff in the physmap without colliding with either
+> emulated or passed through MMIO regions.
+>=20
+> IMO I think the guest should be able to query this from Xen, overall I
+> would defer this patch until there's a discussion about where to map
+> stuff safely in the physmap for autotranslated guests.
 
-As long as there is no other potential user of it I don't think so. Why
-should we bloat up grub for other machine types without a need?
+Okay, I'll drop the patch for now.
 
 
 Juergen
-
 
