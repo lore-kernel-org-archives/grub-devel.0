@@ -1,29 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gPTV9-0006c2-Ju
+	id 1gPTV9-0006cV-Sp
 	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56094)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56105)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPTV3-0006JM-Uh
+	(envelope-from <jgross@suse.com>) id 1gPTV4-0006JR-0L
 	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:07 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPTUz-0004II-2q
+	(envelope-from <jgross@suse.com>) id 1gPTV0-0004JS-8W
 	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:05 -0500
-Received: from mx2.suse.de ([195.135.220.15]:50988 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:51152 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPTUy-0004HO-Ox
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:01 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPTUz-0004IU-Uh
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:02 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id A6EC3AF0D;
-	Wed, 21 Nov 2018 14:28:58 +0000 (UTC)
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 4D7ECAFE8;
+	Wed, 21 Nov 2018 14:29:00 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	roger.pau@citrix.com, hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v5 00/20] xen: add pvh guest support
-Date: Wed, 21 Nov 2018 15:28:35 +0100
-Message-Id: <20181121142855.13537-1-jgross@suse.com>
+Subject: [PATCH v5 09/20] xen: add basic hooks for PVH in current code
+Date: Wed, 21 Nov 2018 15:28:44 +0100
+Message-Id: <20181121142855.13537-10-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
+In-Reply-To: <20181121142855.13537-1-jgross@suse.com>
+References: <20181121142855.13537-1-jgross@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
@@ -43,126 +45,193 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 21 Nov 2018 14:29:07 -0000
 
-This patch series adds support for booting Linux as PVH guest.
+Add the hooks to current code needed for Xen PVH. They will be filled
+with code later when the related functionality is being added.
 
-Similar to i386/xen and x86_64/xen platforms the new i386/xenpvh
-platform grub is booted as a standalone image directly by Xen.
+loader/i386/linux.c needs to include machine/kernel.h now as it needs
+to get GRUB_KERNEL_USE_RSDP_ADDR from there.
 
-For booting Linux kernel it is using the standard linux kernel
-loader. The only modification of the linux loader is to pass the
-ACPI RSDP address via boot parameters to the kernel, as that table
-might not be located at the usual physical address just below 1MB.
-
-The related Linux kernel patches have been accepted for 4.20-rc4
-
-Changes in V5:
-- added new patches 7, 17
-- removed (old) patch 12 again
-- modified boot params interface for passing rsdp address on request
-  by Peter Anvin (patch 2)
-- addressed various comments, see individual patches
-
-Changes in V4:
-- added new patch 12
-- write modified memory map back to Xen
-
-Changes in V3:
-- addressed lots of comments, most by Daniel and some by Roger,
-  details are mentioned in the individual patches
-
-Changes in V2:
-- extend linux boot protocol version 2.14 to report back the protocol
-  version supported by grub2 (needed as there are grub2 downstream
-  variants in some distros which clobber data after the setup_header)
-- split former patch 4 into 10 patches
-- fix memmap handling for >4GB of memory
-- added new patch from Hans (thanks for that one)
-- addressed most of Daniel's comments (see individual patches)
-
-Hans van Kranenburg (1):
-  grub-module-verifier: Ignore all_video for xenpvh
-
-Juergen Gross (19):
-  xen: add some xen headers
-  loader/linux: support passing rsdp address via boot params
-  xen: carve out grant tab initialization into dedicated function
-  xen: prepare common code for Xen PVH support
-  xen: add some dummy headers for PVH mode
-  xen: rearrange xen/init.c to prepare it for Xen PVH mode
-  xen: modify grub_xen_ptr2mfn() for xen-pvh
-  xen: add PVH specific defines to offset.h
-  xen: add basic hooks for PVH in current code
-  xen: add PVH boot entry code
-  xen: setup hypercall page for PVH
-  xen: get memory map from hypervisor for PVH
-  xen: setup Xen specific data for PVH
-  xen: init memory regions for PVH
-  xen_pvh: add build runes for grub-core
-  xen: use elfnote defines instead of plain numbers
-  xen_pvh: support building a standalone image
-  xen_pvh: support grub-install for xen_pvh
-  xen_pvh: add support to configure
-
- configure.ac                          |   3 +
- gentpl.py                             |   4 +-
- grub-core/Makefile.am                 |  12 +
- grub-core/Makefile.core.def           |  35 ++
- grub-core/kern/i386/tsc.c             |   2 +-
- grub-core/kern/i386/xen/pvh.c         | 365 +++++++++++++++++++
- grub-core/kern/i386/xen/startup_pvh.S |  81 +++++
- grub-core/kern/xen/init.c             | 101 ++++--
- grub-core/loader/i386/linux.c         |   5 +
- grub-core/mmap/i386/pc/mmap.c         |   8 -
- include/grub/i386/linux.h             |   3 +-
- include/grub/i386/memory.h            |   7 +
- include/grub/i386/pc/int.h            |  36 +-
- include/grub/i386/pc/int_types.h      |  59 +++
- include/grub/i386/tsc.h               |   2 +-
- include/grub/i386/xen/hypercall.h     |   5 +-
- include/grub/i386/xen_pvh/boot.h      |   1 +
- include/grub/i386/xen_pvh/console.h   |   1 +
- include/grub/i386/xen_pvh/int.h       |   1 +
- include/grub/i386/xen_pvh/kernel.h    |  30 ++
- include/grub/i386/xen_pvh/memory.h    |   1 +
- include/grub/i386/xen_pvh/time.h      |   1 +
- include/grub/kernel.h                 |   4 +-
- include/grub/offsets.h                |  21 +-
- include/grub/util/install.h           |   1 +
- include/grub/util/mkimage.h           |   3 +-
- include/grub/xen.h                    |   5 +
- include/xen/arch-x86/xen.h            |   7 +
- include/xen/hvm/hvm_op.h              | 296 +++++++++++++++
- include/xen/hvm/params.h              | 284 +++++++++++++++
- include/xen/hvm/start_info.h          |  98 +++++
- include/xen/memory.h                  | 665 ++++++++++++++++++++++++++++=
+Signed-off-by: Juergen Gross <jgross@suse.com>
+---
+V3: xenpvh->xen_pvh (Daniel Kiper)
+    adjust copyright date (Roger Pau Monn=C3=A9)
+V5: update commit message (Daniel Kiper)
+    move including xen/hvm/start_info.h to the sources really needing
+      it (Daniel Kiper)
+---
+ grub-core/kern/i386/xen/pvh.c         | 37 +++++++++++++++++++++++++++++=
 ++++++
- include/xen/physdev.h                 | 387 ++++++++++++++++++++
- include/xen/trace.h                   | 339 +++++++++++++++++
- include/xen/xen.h                     | 104 ++++--
- util/grub-install-common.c            |   1 +
- util/grub-install.c                   |   7 +
- util/grub-mkimage32.c                 |   4 +-
- util/grub-mkimage64.c                 |   4 +-
- util/grub-mkimagexx.c                 |  58 ++-
- util/grub-module-verifier.c           |   1 +
- util/mkimage.c                        |  23 +-
- 42 files changed, 2931 insertions(+), 144 deletions(-)
+ grub-core/kern/i386/xen/startup_pvh.S | 29 +++++++++++++++++++++++++++
+ grub-core/kern/xen/init.c             |  4 ++++
+ grub-core/loader/i386/linux.c         |  1 +
+ include/grub/i386/xen_pvh/kernel.h    | 30 ++++++++++++++++++++++++++++
+ include/grub/xen.h                    |  5 +++++
+ 6 files changed, 106 insertions(+)
  create mode 100644 grub-core/kern/i386/xen/pvh.c
  create mode 100644 grub-core/kern/i386/xen/startup_pvh.S
- create mode 100644 include/grub/i386/pc/int_types.h
- create mode 100644 include/grub/i386/xen_pvh/boot.h
- create mode 100644 include/grub/i386/xen_pvh/console.h
- create mode 100644 include/grub/i386/xen_pvh/int.h
  create mode 100644 include/grub/i386/xen_pvh/kernel.h
- create mode 100644 include/grub/i386/xen_pvh/memory.h
- create mode 100644 include/grub/i386/xen_pvh/time.h
- create mode 100644 include/xen/hvm/hvm_op.h
- create mode 100644 include/xen/hvm/params.h
- create mode 100644 include/xen/hvm/start_info.h
- create mode 100644 include/xen/memory.h
- create mode 100644 include/xen/physdev.h
- create mode 100644 include/xen/trace.h
 
+diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.=
+c
+new file mode 100644
+index 000000000..4f629b15e
+--- /dev/null
++++ b/grub-core/kern/i386/xen/pvh.c
+@@ -0,0 +1,37 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2018  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/kernel.h>
++#include <grub/misc.h>
++#include <grub/memory.h>
++#include <grub/mm.h>
++#include <grub/xen.h>
++#include <xen/hvm/start_info.h>
++#include <grub/machine/kernel.h>
++
++grub_uint64_t grub_rsdp_addr;
++
++void
++grub_xen_setup_pvh (void)
++{
++}
++
++grub_err_t
++grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
++{
++}
+diff --git a/grub-core/kern/i386/xen/startup_pvh.S b/grub-core/kern/i386/=
+xen/startup_pvh.S
+new file mode 100644
+index 000000000..69b8fdcca
+--- /dev/null
++++ b/grub-core/kern/i386/xen/startup_pvh.S
+@@ -0,0 +1,29 @@
++/* startup.S - bootstrap GRUB itself */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2018  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <config.h>
++#include <grub/symbol.h>
++
++	.file	"startup_pvh.S"
++	.text
++
++/* Saved pointer to start info structure. */
++	.globl	pvh_start_info
++pvh_start_info:
++	.long	0
+diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
+index a23dad633..782ca7295 100644
+--- a/grub-core/kern/xen/init.c
++++ b/grub-core/kern/xen/init.c
+@@ -564,6 +564,10 @@ grub_machine_init (void)
+ 			   + GRUB_KERNEL_MACHINE_MOD_GAP,
+ 			   GRUB_KERNEL_MACHINE_MOD_ALIGN);
+=20
++#ifdef GRUB_MACHINE_XEN_PVH
++  grub_xen_setup_pvh ();
++#endif
++
+   grub_xen_setup_gnttab ();
+=20
+ #ifdef GRUB_MACHINE_XEN
+diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.=
+c
+index 375ee80dc..b6015913b 100644
+--- a/grub-core/loader/i386/linux.c
++++ b/grub-core/loader/i386/linux.c
+@@ -35,6 +35,7 @@
+ #include <grub/i18n.h>
+ #include <grub/lib/cmdline.h>
+ #include <grub/linux.h>
++#include <grub/machine/kernel.h>
+=20
+ GRUB_MOD_LICENSE ("GPLv3+");
+=20
+diff --git a/include/grub/i386/xen_pvh/kernel.h b/include/grub/i386/xen_p=
+vh/kernel.h
+new file mode 100644
+index 000000000..2b7b8a129
+--- /dev/null
++++ b/include/grub/i386/xen_pvh/kernel.h
+@@ -0,0 +1,30 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2018  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_KERNEL_MACHINE_HEADER
++#define GRUB_KERNEL_MACHINE_HEADER	1
++
++#ifndef ASM_FILE
++
++#define GRUB_KERNEL_USE_RSDP_ADDR	1
++
++extern grub_uint64_t EXPORT_VAR(grub_rsdp_addr);
++
++#endif /* ! ASM_FILE */
++
++#endif /* GRUB_KERNEL_MACHINE_HEADER */
+diff --git a/include/grub/xen.h b/include/grub/xen.h
+index c31cc10c7..91cb7cf81 100644
+--- a/include/grub/xen.h
++++ b/include/grub/xen.h
+@@ -95,6 +95,11 @@ typedef grub_uint64_t grub_xen_mfn_t;
+ typedef grub_uint32_t grub_xen_mfn_t;
+ #endif
+ typedef unsigned int grub_xen_evtchn_t;
++
++#ifdef GRUB_MACHINE_XEN_PVH
++extern struct hvm_start_info *pvh_start_info;
++void grub_xen_setup_pvh (void);
++#endif
+ #endif
+=20
+ #endif
 --=20
 2.16.4
 
