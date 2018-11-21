@@ -1,29 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gPTV7-0006RW-1f
+	id 1gPTV7-0006S1-71
 	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56096)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56106)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPTV3-0006JO-V2
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:06 -0500
+	(envelope-from <jgross@suse.com>) id 1gPTV4-0006JS-0V
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:07 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPTUy-0004Hy-VJ
+	(envelope-from <jgross@suse.com>) id 1gPTV0-0004JM-6r
 	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:05 -0500
-Received: from mx2.suse.de ([195.135.220.15]:51002 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:51136 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPTUy-0004HV-Ov
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:00 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPTUz-0004IN-SL
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:02 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 0BCD4AF09;
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id AACD5AFCD;
 	Wed, 21 Nov 2018 14:28:59 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	roger.pau@citrix.com, hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v5 03/20] xen: carve out grant tab initialization into
-	dedicated function
-Date: Wed, 21 Nov 2018 15:28:38 +0100
-Message-Id: <20181121142855.13537-4-jgross@suse.com>
+Subject: [PATCH v5 06/20] xen: rearrange xen/init.c to prepare it for Xen PVH
+	mode
+Date: Wed, 21 Nov 2018 15:28:41 +0100
+Message-Id: <20181121142855.13537-7-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181121142855.13537-1-jgross@suse.com>
 References: <20181121142855.13537-1-jgross@suse.com>
@@ -43,86 +43,130 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 21 Nov 2018 14:29:07 -0000
 
-Initialize the grant tab in a dedicated function. This will enable
-using it for PVH guests, too.
-
-Call the new function from grub_machine_init() as this will later
-be common between Xen PV and Xen PVH mode.
+Rearrange grub-core/kern/xen/init.c to prepare adding PVH mode support
+to it. This includes putting some code under #ifdef GRUB_MACHINE_XEN
+as it will not be used when running as PVH.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-V2: update commit message (Daniel Kiper)
----
- grub-core/kern/xen/init.c | 35 +++++++++++++++++++++--------------
- 1 file changed, 21 insertions(+), 14 deletions(-)
+ grub-core/kern/xen/init.c | 60 +++++++++++++++++++++++++++--------------------
+ 1 file changed, 34 insertions(+), 26 deletions(-)
 
 diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
-index 0559c033c..29f5bc23d 100644
+index 29f5bc23d..10007b411 100644
 --- a/grub-core/kern/xen/init.c
 +++ b/grub-core/kern/xen/init.c
-@@ -318,6 +318,25 @@ grub_xenstore_dir (const char *dir,
+@@ -41,9 +41,11 @@ grub_size_t grub_xen_n_allocated_shared_pages;
+ static grub_xen_mfn_t
+ grub_xen_ptr2mfn (void *ptr)
+ {
++#ifdef GRUB_MACHINE_XEN
+   grub_xen_mfn_t *mfn_list =
+     (grub_xen_mfn_t *) grub_xen_start_page_addr->mfn_list;
+   return mfn_list[(grub_addr_t) ptr >> GRUB_XEN_LOG_PAGE_SIZE];
++#endif
+ }
  
- unsigned long gntframe = 0;
+ void *
+@@ -104,18 +106,6 @@ grub_machine_get_bootlocation (char **device __attribute__ ((unused)),
+ {
+ }
  
-+static void
-+grub_xen_setup_gnttab (void)
-+{
-+  struct gnttab_set_version gnttab_setver;
-+  struct gnttab_setup_table gnttab_setup;
+-static grub_uint8_t window[GRUB_XEN_PAGE_SIZE]
+-  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
+-
+-#ifdef __x86_64__
+-#define NUMBER_OF_LEVELS 4
+-#else
+-#define NUMBER_OF_LEVELS 3
+-#endif
+-
+-#define LOG_POINTERS_PER_PAGE 9
+-#define POINTERS_PER_PAGE (1 << LOG_POINTERS_PER_PAGE)
+-
+ void
+ grub_xen_store_send (const void *buf_, grub_size_t len)
+ {
+@@ -337,6 +327,19 @@ grub_xen_setup_gnttab (void)
+   grub_xen_grant_table_op (GNTTABOP_setup_table, &gnttab_setup, 1);
+ }
+ 
++#ifdef GRUB_MACHINE_XEN
++static grub_uint8_t window[GRUB_XEN_PAGE_SIZE]
++  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
 +
-+  grub_memset (&gnttab_setver, 0, sizeof (gnttab_setver));
++#ifdef __x86_64__
++#define NUMBER_OF_LEVELS 4
++#else
++#define NUMBER_OF_LEVELS 3
++#endif
 +
-+  gnttab_setver.version = 1;
-+  grub_xen_grant_table_op (GNTTABOP_set_version, &gnttab_setver, 1);
-+
-+  grub_memset (&gnttab_setup, 0, sizeof (gnttab_setup));
-+  gnttab_setup.dom = DOMID_SELF;
-+  gnttab_setup.nr_frames = 1;
-+  gnttab_setup.frame_list.p = &gntframe;
-+
-+  grub_xen_grant_table_op (GNTTABOP_setup_table, &gnttab_setup, 1);
-+}
++#define LOG_POINTERS_PER_PAGE 9
++#define POINTERS_PER_PAGE (1 << LOG_POINTERS_PER_PAGE)
 +
  #define MAX_N_UNUSABLE_PAGES 4
  
  static int
-@@ -357,26 +376,12 @@ map_all_pages (void)
-     (grub_xen_mfn_t *) grub_xen_start_page_addr->mfn_list;
-   grub_uint64_t *pg = (grub_uint64_t *) window;
-   grub_uint64_t oldpgstart, oldpgend;
--  struct gnttab_setup_table gnttab_setup;
--  struct gnttab_set_version gnttab_setver;
-   grub_size_t n_unusable_pages = 0;
-   struct mmu_update m2p_updates[2 * MAX_N_UNUSABLE_PAGES];
+@@ -529,13 +532,30 @@ map_all_pages (void)
+   grub_mm_init_region ((void *) heap_start, heap_end - heap_start);
+ }
  
-   if (total_pages > MAX_TOTAL_PAGES - 4)
-     total_pages = MAX_TOTAL_PAGES - 4;
- 
--  grub_memset (&gnttab_setver, 0, sizeof (gnttab_setver));
--
--  gnttab_setver.version = 1;
--  grub_xen_grant_table_op (GNTTABOP_set_version, &gnttab_setver, 1);
--
--  grub_memset (&gnttab_setup, 0, sizeof (gnttab_setup));
--  gnttab_setup.dom = DOMID_SELF;
--  gnttab_setup.nr_frames = 1;
--  gnttab_setup.frame_list.p = &gntframe;
--
--  grub_xen_grant_table_op (GNTTABOP_setup_table, &gnttab_setup, 1);
--
-   for (j = 0; j < total_pages - n_unusable_pages; j++)
-     while (!grub_xen_is_page_usable (mfn_list[j]))
-       {
-@@ -537,6 +542,8 @@ grub_machine_init (void)
- 			   + GRUB_KERNEL_MACHINE_MOD_GAP,
- 			   GRUB_KERNEL_MACHINE_MOD_ALIGN);
- 
-+  grub_xen_setup_gnttab ();
++grub_err_t
++grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
++{
++  grub_uint64_t total_pages = grub_xen_start_page_addr->nr_pages;
++  grub_uint64_t usable_pages = grub_xen_start_page_addr->pt_base >> 12;
++  if (hook (0, page2offset (usable_pages), GRUB_MEMORY_AVAILABLE, hook_data))
++    return GRUB_ERR_NONE;
 +
++  hook (page2offset (usable_pages), page2offset (total_pages - usable_pages),
++	GRUB_MEMORY_RESERVED, hook_data);
++
++  return GRUB_ERR_NONE;
++}
++#endif
++
+ extern char _end[];
+ 
+ void
+ grub_machine_init (void)
+ {
++#ifdef GRUB_MACHINE_XEN
+ #ifdef __i386__
+   grub_xen_vm_assist (VMASST_CMD_enable, VMASST_TYPE_pae_extended_cr3);
++#endif
+ #endif
+ 
+   grub_modbase = ALIGN_UP ((grub_addr_t) _end
+@@ -544,7 +564,9 @@ grub_machine_init (void)
+ 
+   grub_xen_setup_gnttab ();
+ 
++#ifdef GRUB_MACHINE_XEN
    map_all_pages ();
++#endif
  
    grub_console_init ();
+ 
+@@ -571,17 +593,3 @@ grub_machine_fini (int flags __attribute__ ((unused)))
+   grub_xendisk_fini ();
+   grub_boot_fini ();
+ }
+-
+-grub_err_t
+-grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
+-{
+-  grub_uint64_t total_pages = grub_xen_start_page_addr->nr_pages;
+-  grub_uint64_t usable_pages = grub_xen_start_page_addr->pt_base >> 12;
+-  if (hook (0, page2offset (usable_pages), GRUB_MEMORY_AVAILABLE, hook_data))
+-    return GRUB_ERR_NONE;
+-
+-  hook (page2offset (usable_pages), page2offset (total_pages - usable_pages),
+-	GRUB_MEMORY_RESERVED, hook_data);
+-
+-  return GRUB_ERR_NONE;
+-}
 -- 
 2.16.4
 
