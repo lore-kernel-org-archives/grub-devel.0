@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gPOP7-0000IN-Aq
-	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 04:02:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:59785)
+	id 1gPOU7-0002MQ-79
+	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 04:07:47 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:33174)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPOP0-0000IC-QM
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:02:36 -0500
+	(envelope-from <jgross@suse.com>) id 1gPOTv-0002EF-S9
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:07:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPOOw-0005cn-T2
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:02:30 -0500
-Received: from mx2.suse.de ([195.135.220.15]:54438 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gPOTq-0003k2-4t
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:07:35 -0500
+Received: from mx2.suse.de ([195.135.220.15]:54928 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPOOv-0005bX-3h
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:02:26 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPOTp-0003dA-Rx
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:07:30 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 982D2B061;
-	Wed, 21 Nov 2018 09:02:23 +0000 (UTC)
-Subject: Re: [Xen-devel] [PATCH v4 12/19] xen: add PCI MMIO areas to memory map
+	by mx1.suse.de (Postfix) with ESMTP id 63088AE17;
+	Wed, 21 Nov 2018 09:07:27 +0000 (UTC)
+Subject: Re: [Xen-devel] [PATCH v4 13/19] xen: setup Xen specific data for PVH
 To: =?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
 Cc: grub-devel@gnu.org, hans@knorrie.org, phcoder@gmail.com,
 	daniel.kiper@oracle.com, xen-devel@lists.xen.org
 References: <20181102123738.16395-1-jgross@suse.com>
-	<20181102123738.16395-13-jgross@suse.com>
-	<20181114124828.5syvjttcn4hrppol@mac>
+	<20181102123738.16395-14-jgross@suse.com>
+	<20181115100354.kf5wkkznwgixo52p@mac>
 From: Juergen Gross <jgross@suse.com>
 Openpgp: preference=signencrypt
 Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
@@ -56,12 +56,12 @@ Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
 	pAd7a7BdsqWC4o+GTm5tnGrCyD+4gfDSpkOT53S/GNO07YkPkm/8J4OBoFfgSaCnQ1izwgJQ
 	jIpcG2fPCI2/hxf2oqXPYbKr1v4Z1wthmoyUgGN0LPTIm+B5vdY82wI5qe9uN6UOGyTH2B3p
 	hRQUWqCwu2sqkI3LLbTdrnyDZaixT2T0f4tyF5Lfs+Ha8xVMhIyzNb1byDI5FKCb
-Message-ID: <6124f669-9839-5fea-6ff4-f93873c32bc9@suse.com>
-Date: Wed, 21 Nov 2018 10:02:22 +0100
+Message-ID: <cdd91552-7b99-161a-42f5-646b5758e597@suse.com>
+Date: Wed, 21 Nov 2018 10:07:26 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.3.0
 MIME-Version: 1.0
-In-Reply-To: <20181114124828.5syvjttcn4hrppol@mac>
+In-Reply-To: <20181115100354.kf5wkkznwgixo52p@mac>
 Content-Type: text/plain; charset=utf-8
 Content-Language: de-DE
 Content-Transfer-Encoding: quoted-printable
@@ -79,23 +79,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Nov 2018 09:02:36 -0000
+X-List-Received-Date: Wed, 21 Nov 2018 09:07:45 -0000
 
-On 14/11/2018 13:48, Roger Pau Monn=C3=A9 wrote:
-> On Fri, Nov 02, 2018 at 01:37:31PM +0100, Juergen Gross wrote:
->> Add possible PCI space MMIO areas as "Reserved" to the memory map in
->> order to avoid using those areas for special Xen pages later.
+On 15/11/2018 11:03, Roger Pau Monn=C3=A9 wrote:
+> On Fri, Nov 02, 2018 at 01:37:32PM +0100, Juergen Gross wrote:
+>> Initialize the needed Xen specific data. This is:
+>>
+>> - the Xen start of day page containing the console and Xenstore ring
+>>   page PFN and event channel
+>> - the grant table
+>> - the shared info page
+>>
+>> Write back the possibly modified memory map to the hypervisor in case
+>> the guest is reading it from there again.
+>>
+>> Set the RSDP address for the guest from the start_info page passed
+>> as boot parameter.
+>>
+>> Signed-off-by: Juergen Gross <jgross@suse.com>
+>> ---
+>> V4: write back memory map to Xen (Roger Pau Monn=C3=A9)
+>> ---
+>>  grub-core/kern/i386/xen/pvh.c | 119 +++++++++++++++++++++++++++++++++=
++++++++++
+>>  1 file changed, 119 insertions(+)
+>>
+>> diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/p=
+vh.c
+>> +static grub_uint64_t
+>> +grub_xen_find_page (grub_uint64_t start)
+>> +{
+>> +  unsigned int i, j;
+>> +  grub_uint64_t last =3D start;
+>> +
+>> +  /* Try to find a e820 map hole below 4G. */
+>> +  for (i =3D 0; i < nr_map_entries; i++)
+>> +    {
+>> +      if (last > map[i].addr + map[i].len)
+>> +	continue;
+>> +      if (last < map[i].addr)
 >=20
-> TBH, I'm not sure this is the best way to solve the issues related to
-> where to map stuff in the physmap without colliding with either
-> emulated or passed through MMIO regions.
+> Shouldn't this be last + PAGE_SIZE <=3D map[i].addr?
 >=20
-> IMO I think the guest should be able to query this from Xen, overall I
-> would defer this patch until there's a discussion about where to map
-> stuff safely in the physmap for autotranslated guests.
+> grub_xen_sort_mmap already aligns memory map entries to page
+> boundaries, so the result will be correct as long as 'start' is also
+> page aligned.
 
-Okay, I'll drop the patch for now.
+Correct, page alignment is a requirement (which is met currently).
+I'll add a comment to point that out.
 
 
 Juergen
+
 
