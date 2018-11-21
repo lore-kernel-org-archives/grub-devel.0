@@ -1,34 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gPTVI-0006pJ-Qg
-	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56248)
+	id 1gPTVJ-0006qE-Oq
+	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:21 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56244)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPTVF-0006l4-4x
+	(envelope-from <jgross@suse.com>) id 1gPTVF-0006kz-4i
 	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPTVA-0004NI-Bj
+	(envelope-from <jgross@suse.com>) id 1gPTVB-0004Nj-2b
 	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:17 -0500
-Received: from mx2.suse.de ([195.135.220.15]:51156 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:51220 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPTVA-0004IY-2I
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:12 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPTVA-0004JI-QC
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:13 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id B622EAFFE;
-	Wed, 21 Nov 2018 14:29:00 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id 93315B00A;
+	Wed, 21 Nov 2018 14:29:01 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	roger.pau@citrix.com, hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v5 11/20] xen: setup hypercall page for PVH
-Date: Wed, 21 Nov 2018 15:28:46 +0100
-Message-Id: <20181121142855.13537-12-jgross@suse.com>
+Subject: [PATCH v5 15/20] xen_pvh: add build runes for grub-core
+Date: Wed, 21 Nov 2018 15:28:50 +0100
+Message-Id: <20181121142855.13537-16-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181121142855.13537-1-jgross@suse.com>
 References: <20181121142855.13537-1-jgross@suse.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -43,152 +40,247 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Nov 2018 14:29:18 -0000
+X-List-Received-Date: Wed, 21 Nov 2018 14:29:19 -0000
 
-Add the needed code to setup the hypercall page for calling into the
-Xen hypervisor.
-
-Import the XEN_HVM_DEBUGCONS_IOPORT define from Xen unstable into
-include/xen/arch-x86/xen.h
+Add the modifications to the build system needed to build a xen_pvh
+grub.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-V3: grub_xen_early_halt->grub_xen_panic (Roger Pau Monn=C3=A9)
-    issue panic message (Roger Pau Monn=C3=A9)
-    rewrite grub_xen_hypercall to avoid register variables (Daniel Kiper)
-V5: Use XEN_HVM_DEBUGCONS_IOPORT from Xen unstable (Roger Pau Monn=C3=A9)
-    Issue "System halted!" in panic (Daniel Kiper)
-    Clear interrupts and loop for halting (Roger Pau Monn=C3=A9, Daniel K=
-iper)
-    Use only one dummy variable for hypercall asm statement
+V3: sorted some filenames (Daniel Kiper)
+V4: add bus/pci.c to xen_pvh
 ---
- grub-core/kern/i386/xen/pvh.c | 79 +++++++++++++++++++++++++++++++++++++=
-++++++
- include/xen/arch-x86/xen.h    |  7 ++++
- 2 files changed, 86 insertions(+)
+ gentpl.py                   |  4 ++--
+ grub-core/Makefile.am       | 12 ++++++++++++
+ grub-core/Makefile.core.def | 35 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 49 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.=
-c
-index 4f629b15e..478cef0d1 100644
---- a/grub-core/kern/i386/xen/pvh.c
-+++ b/grub-core/kern/i386/xen/pvh.c
-@@ -20,15 +20,94 @@
- #include <grub/misc.h>
- #include <grub/memory.h>
- #include <grub/mm.h>
-+#include <grub/i386/cpuid.h>
-+#include <grub/i386/io.h>
- #include <grub/xen.h>
- #include <xen/hvm/start_info.h>
- #include <grub/machine/kernel.h>
-=20
- grub_uint64_t grub_rsdp_addr;
-=20
-+static char hypercall_page[GRUB_XEN_PAGE_SIZE]
-+  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
+diff --git a/gentpl.py b/gentpl.py
+index da67965a4..e8439484a 100644
+--- a/gentpl.py
++++ b/gentpl.py
+@@ -28,7 +28,7 @@ import re
+ 
+ GRUB_PLATFORMS = [ "emu", "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot",
+                    "i386_multiboot", "i386_ieee1275", "x86_64_efi",
+-                   "i386_xen", "x86_64_xen",
++                   "i386_xen", "x86_64_xen", "i386_xen_pvh",
+                    "mips_loongson", "sparc64_ieee1275",
+                    "powerpc_ieee1275", "mips_arc", "ia64_efi",
+                    "mips_qemu_mips", "arm_uboot", "arm_efi", "arm64_efi",
+@@ -71,7 +71,7 @@ GROUPS["videomodules"]   = GRUB_PLATFORMS[:];
+ for i in GROUPS["videoinkernel"]: GROUPS["videomodules"].remove(i)
+ 
+ # Similar for terminfo
+-GROUPS["terminfoinkernel"] = [ "emu", "mips_loongson", "mips_arc", "mips_qemu_mips" ] + GROUPS["xen"] + GROUPS["ieee1275"] + GROUPS["uboot"];
++GROUPS["terminfoinkernel"] = [ "emu", "mips_loongson", "mips_arc", "mips_qemu_mips", "i386_xen_pvh" ] + GROUPS["xen"] + GROUPS["ieee1275"] + GROUPS["uboot"];
+ GROUPS["terminfomodule"]   = GRUB_PLATFORMS[:];
+ for i in GROUPS["terminfoinkernel"]: GROUPS["terminfomodule"].remove(i)
+ 
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index f4ff62b76..02cb5e33d 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -101,6 +101,18 @@ KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/int.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
+ endif
+ 
++if COND_i386_xen_pvh
++KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/kernel.h
++KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/int.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/terminfo.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/extcmd.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/loader.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/lib/arg.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/xen.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/xen/hypercall.h
++endif
 +
-+static grub_uint32_t xen_cpuid_base;
+ if COND_i386_efi
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 6e2cc8444..db3231f77 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -79,6 +79,8 @@ kernel = {
+   i386_xen_ldflags         = '$(TARGET_IMG_BASE_LDOPT),0';
+   x86_64_xen_ldflags       = '$(TARGET_IMG_LDFLAGS)';
+   x86_64_xen_ldflags       = '$(TARGET_IMG_BASE_LDOPT),0';
++  i386_xen_pvh_ldflags     = '$(TARGET_IMG_LDFLAGS)';
++  i386_xen_pvh_ldflags     = '$(TARGET_IMG_BASE_LDOPT),0x100000';
+ 
+   mips_loongson_ldflags    = '-Wl,-Ttext,0x80200000';
+   powerpc_ieee1275_ldflags = '-Wl,-Ttext,0x200000';
+@@ -100,6 +102,7 @@ kernel = {
+   x86_64_efi_startup = kern/x86_64/efi/startup.S;
+   i386_xen_startup = kern/i386/xen/startup.S;
+   x86_64_xen_startup = kern/x86_64/xen/startup.S;
++  i386_xen_pvh_startup = kern/i386/xen/startup_pvh.S;
+   i386_qemu_startup = kern/i386/qemu/startup.S;
+   i386_ieee1275_startup = kern/i386/ieee1275/startup.S;
+   i386_coreboot_startup = kern/i386/coreboot/startup.S;
+@@ -177,6 +180,7 @@ kernel = {
+ 
+   i386 = kern/i386/dl.c;
+   i386_xen = kern/i386/dl.c;
++  i386_xen_pvh = kern/i386/dl.c;
+ 
+   i386_coreboot = kern/i386/coreboot/init.c;
+   i386_multiboot = kern/i386/coreboot/init.c;
+@@ -222,6 +226,14 @@ kernel = {
+   xen = disk/xen/xendisk.c;
+   xen = commands/boot.c;
+ 
++  i386_xen_pvh = commands/boot.c;
++  i386_xen_pvh = disk/xen/xendisk.c;
++  i386_xen_pvh = kern/i386/tsc.c;
++  i386_xen_pvh = kern/i386/xen/tsc.c;
++  i386_xen_pvh = kern/i386/xen/pvh.c;
++  i386_xen_pvh = kern/xen/init.c;
++  i386_xen_pvh = term/xen/console.c;
 +
-+static void
-+grub_xen_cons_msg (const char *msg)
-+{
-+  const char *c;
-+
-+  for (c =3D msg; *c; c++)
-+    grub_outb (*c, XEN_HVM_DEBUGCONS_IOPORT);
-+}
-+
-+static void
-+grub_xen_panic (const char *msg)
-+{
-+  grub_xen_cons_msg (msg);
-+  grub_xen_cons_msg ("System halted!\n");
-+
-+  asm volatile ("cli");
-+
-+  while (1)
-+    {
-+      asm volatile ("hlt");
-+    }
-+}
-+
-+static void
-+grub_xen_cpuid_base (void)
-+{
-+  grub_uint32_t base, eax, signature[3];
-+
-+  for (base =3D 0x40000000; base < 0x40010000; base +=3D 0x100)
-+    {
-+      grub_cpuid (base, eax, signature[0], signature[1], signature[2]);
-+      if (!grub_memcmp ("XenVMMXenVMM", signature, 12) && (eax - base) >=
-=3D 2)
-+	{
-+	  xen_cpuid_base =3D base;
-+	  return;
-+	}
-+    }
-+
-+  grub_xen_panic ("Found no Xen signature!\n");
-+}
-+
-+static void
-+grub_xen_setup_hypercall_page (void)
-+{
-+  grub_uint32_t msr, pfn, eax, ebx, ecx, edx;
-+
-+  grub_cpuid (xen_cpuid_base + 2, eax, ebx, ecx, edx);
-+  msr =3D ebx;
-+  pfn =3D (grub_uint32_t) (&hypercall_page);
-+
-+  asm volatile ("wrmsr" : : "c" (msr), "a" (pfn), "d" (0) : "memory");
-+}
-+
-+int
-+grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
-+		    grub_uint32_t a1, grub_uint32_t a2,
-+		    grub_uint32_t a3, grub_uint32_t a4,
-+		    grub_uint32_t a5 __attribute__ ((unused)))
-+{
-+  grub_uint32_t __res, dummy;
-+
-+  asm volatile ("call *%[callno]"
-+		: "=3Da" (__res), "=3Db" (dummy), "=3Dc" (dummy), "=3Dd" (dummy),
-+		  "=3DS" (dummy), "=3DD" (dummy)
-+		: "1" (a0), "2" (a1), "3" (a2), "4" (a3), "5" (a4),
-+		  [callno] "a" (&hypercall_page[callno * 32])
-+		: "memory");
-+  return __res;
-+}
-+
- void
- grub_xen_setup_pvh (void)
- {
-+  grub_xen_cpuid_base ();
-+  grub_xen_setup_hypercall_page ();
- }
-=20
- grub_err_t
-diff --git a/include/xen/arch-x86/xen.h b/include/xen/arch-x86/xen.h
-index f35804b88..56be26cb6 100644
---- a/include/xen/arch-x86/xen.h
-+++ b/include/xen/arch-x86/xen.h
-@@ -260,6 +260,13 @@ typedef struct arch_shared_info arch_shared_info_t;
- #define XEN_CPUID          XEN_EMULATE_PREFIX "cpuid"
- #endif
-=20
-+/*
-+ * Debug console IO port, also called "port E9 hack". Each character wri=
-tten
-+ * to this IO port will be printed on the hypervisor console, subject to=
- log
-+ * level restrictions.
-+ */
-+#define XEN_HVM_DEBUGCONS_IOPORT 0xe9
-+
- #endif /* __XEN_PUBLIC_ARCH_X86_XEN_H__ */
-=20
- /*
---=20
+   ia64_efi = kern/ia64/efi/startup.S;
+   ia64_efi = kern/ia64/efi/init.c;
+   ia64_efi = kern/ia64/dl.c;
+@@ -801,6 +813,7 @@ module = {
+   name = cpuid;
+   common = commands/i386/cpuid.c;
+   enable = x86;
++  enable = i386_xen_pvh;
+   enable = i386_xen;
+   enable = x86_64_xen;
+ };
+@@ -860,6 +873,7 @@ module = {
+   i386_coreboot = lib/i386/halt.c;
+   i386_qemu = lib/i386/halt.c;
+   xen = lib/xen/halt.c;
++  i386_xen_pvh = lib/xen/halt.c;
+   efi = lib/efi/halt.c;
+   ieee1275 = lib/ieee1275/halt.c;
+   emu = lib/emu/halt.c;
+@@ -877,6 +891,7 @@ module = {
+   mips_loongson = lib/mips/loongson/reboot.c;
+   mips_qemu_mips = lib/mips/qemu_mips/reboot.c;
+   xen = lib/xen/reboot.c;
++  i386_xen_pvh = lib/xen/reboot.c;
+   uboot = lib/uboot/reboot.c;
+   arm_coreboot = lib/dummy/reboot.c;
+   common = commands/reboot.c;
+@@ -1556,12 +1571,18 @@ module = {
+   x86 = lib/i386/relocator16.S;
+   x86 = lib/i386/relocator32.S;
+   x86 = lib/i386/relocator64.S;
++  i386_xen_pvh = lib/i386/relocator16.S;
++  i386_xen_pvh = lib/i386/relocator32.S;
++  i386_xen_pvh = lib/i386/relocator64.S;
+   i386 = lib/i386/relocator_asm.S;
++  i386_xen_pvh = lib/i386/relocator_asm.S;
+   x86_64 = lib/x86_64/relocator_asm.S;
+   i386_xen = lib/i386/relocator_asm.S;
+   x86_64_xen = lib/x86_64/relocator_asm.S;
+   x86 = lib/i386/relocator.c;
+   x86 = lib/i386/relocator_common_c.c;
++  i386_xen_pvh = lib/i386/relocator.c;
++  i386_xen_pvh = lib/i386/relocator_common_c.c;
+   ieee1275 = lib/ieee1275/relocator.c;
+   efi = lib/efi/relocator.c;
+   mips = lib/mips/relocator_asm.S;
+@@ -1580,6 +1601,7 @@ module = {
+   enable = mips;
+   enable = powerpc;
+   enable = x86;
++  enable = i386_xen_pvh;
+   enable = xen;
+ };
+ 
+@@ -1594,6 +1616,7 @@ module = {
+   sparc64_ieee1275 = lib/ieee1275/cmos.c;
+   powerpc_ieee1275 = lib/ieee1275/cmos.c;
+   xen = lib/xen/datetime.c;
++  i386_xen_pvh = lib/xen/datetime.c;
+ 
+   mips_arc = lib/arc/datetime.c;
+   enable = noemu;
+@@ -1677,6 +1700,7 @@ module = {
+   common = loader/multiboot.c;
+   common = loader/multiboot_mbi2.c;
+   enable = x86;
++  enable = i386_xen_pvh;
+   enable = mips;
+ };
+ 
+@@ -1684,8 +1708,10 @@ module = {
+   name = multiboot;
+   common = loader/multiboot.c;
+   x86 = loader/i386/multiboot_mbi.c;
++  i386_xen_pvh = loader/i386/multiboot_mbi.c;
+   extra_dist = loader/multiboot_elfxx.c;
+   enable = x86;
++  enable = i386_xen_pvh;
+ };
+ 
+ module = {
+@@ -1697,8 +1723,10 @@ module = {
+ module = {
+   name = linux;
+   x86 = loader/i386/linux.c;
++  i386_xen_pvh = loader/i386/linux.c;
+   xen = loader/i386/xen.c;
+   i386_pc = lib/i386/pc/vesa_modes_table.c;
++  i386_xen_pvh = lib/i386/pc/vesa_modes_table.c;
+   mips = loader/mips/linux.c;
+   powerpc_ieee1275 = loader/powerpc/ieee1275/linux.c;
+   sparc64_ieee1275 = loader/sparc64/ieee1275/linux.c;
+@@ -1786,6 +1814,8 @@ module = {
+   common = mmap/mmap.c;
+   x86 = mmap/i386/uppermem.c;
+   x86 = mmap/i386/mmap.c;
++  i386_xen_pvh = mmap/i386/uppermem.c;
++  i386_xen_pvh = mmap/i386/mmap.c;
+ 
+   i386_pc = mmap/i386/pc/mmap.c;
+   i386_pc = mmap/i386/pc/mmap_helper.S;
+@@ -1795,6 +1825,7 @@ module = {
+   mips = mmap/mips/uppermem.c;
+ 
+   enable = x86;
++  enable = i386_xen_pvh;
+   enable = ia64_efi;
+   enable = arm_efi;
+   enable = arm64_efi;
+@@ -2034,6 +2065,7 @@ module = {
+   name = legacy_password_test;
+   common = tests/legacy_password_test.c;
+   enable = i386_pc;
++  enable = i386_xen_pvh;
+   enable = i386_efi;
+   enable = x86_64_efi;
+   enable = emu;
+@@ -2232,6 +2264,7 @@ module = {
+   xen = lib/i386/pc/vesa_modes_table.c;
+ 
+   enable = i386_pc;
++  enable = i386_xen_pvh;
+   enable = i386_efi;
+   enable = x86_64_efi;
+   enable = emu;
+@@ -2275,10 +2308,12 @@ module = {
+ module = {
+   name = backtrace;
+   x86 = lib/i386/backtrace.c;
++  i386_xen_pvh = lib/i386/backtrace.c;
+   i386_xen = lib/i386/backtrace.c;
+   x86_64_xen = lib/i386/backtrace.c;
+   common = lib/backtrace.c;
+   enable = x86;
++  enable = i386_xen_pvh;
+   enable = i386_xen;
+   enable = x86_64_xen;
+ };
+-- 
 2.16.4
 
 
