@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gPTVI-0006ob-D5
+	id 1gPTVI-0006p2-JN
 	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56251)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56243)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPTVF-0006l6-54
+	(envelope-from <jgross@suse.com>) id 1gPTVF-0006ky-4r
 	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPTVB-0004O7-J9
+	(envelope-from <jgross@suse.com>) id 1gPTVB-0004Nz-C3
 	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:17 -0500
-Received: from mx2.suse.de ([195.135.220.15]:51258 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:51246 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPTVB-0004Jl-AE
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPTVB-0004Jh-32
 	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:13 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 61ECAB024;
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 3057BB020;
 	Wed, 21 Nov 2018 14:29:02 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	roger.pau@citrix.com, hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v5 19/20] xen_pvh: support grub-install for xen_pvh
-Date: Wed, 21 Nov 2018 15:28:54 +0100
-Message-Id: <20181121142855.13537-20-jgross@suse.com>
+Subject: [PATCH v5 18/20] xen_pvh: support building a standalone image
+Date: Wed, 21 Nov 2018 15:28:53 +0100
+Message-Id: <20181121142855.13537-19-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181121142855.13537-1-jgross@suse.com>
 References: <20181121142855.13537-1-jgross@suse.com>
@@ -42,100 +42,205 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 21 Nov 2018 14:29:18 -0000
 
-Add xen_pvh support to grub-install.
+Support mkimage for xen_pvh.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- include/grub/util/install.h | 1 +
- util/grub-install-common.c  | 1 +
- util/grub-install.c         | 7 +++++++
- 3 files changed, 9 insertions(+)
+V2: some style adjustments (Daniel Kiper)
+    use defines for elf-notes (Daniel Kiper)
+V5: move elf-note define usage into new patch (Daniel Kiper)
 
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index 0dba8b67f..af2bf65d7 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -100,6 +100,7 @@ enum grub_install_plat
-     GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS,
-     GRUB_INSTALL_PLATFORM_I386_XEN,
-     GRUB_INSTALL_PLATFORM_X86_64_XEN,
-+    GRUB_INSTALL_PLATFORM_I386_XEN_PVH,
-     GRUB_INSTALL_PLATFORM_ARM64_EFI,
-     GRUB_INSTALL_PLATFORM_ARM_COREBOOT,
-     GRUB_INSTALL_PLATFORM_MAX
-diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-index 0a2e24a79..1b1cb43b4 100644
---- a/util/grub-install-common.c
-+++ b/util/grub-install-common.c
-@@ -716,6 +716,7 @@ static struct
-     [GRUB_INSTALL_PLATFORM_X86_64_EFI] =       { "x86_64",  "efi"       },
-     [GRUB_INSTALL_PLATFORM_I386_XEN] =         { "i386",    "xen"       },
-     [GRUB_INSTALL_PLATFORM_X86_64_XEN] =       { "x86_64",  "xen"       },
-+    [GRUB_INSTALL_PLATFORM_I386_XEN_PVH] =     { "i386",    "xen_pvh"   },
-     [GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON] =  { "mipsel",  "loongson"  },
-     [GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS] = { "mipsel",  "qemu_mips" },
-     [GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS] =   { "mips",    "qemu_mips" },
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 4375c1619..743296f36 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -496,6 +496,7 @@ have_bootdev (enum grub_install_plat pl)
+I didn't replace the 4096 by a PAGE_SIZE macro as requested by Daniel,
+as there isn't such a macro easily available for util/mkimage.c and
+I didn't introduce its usage.
+---
+ include/grub/util/mkimage.h |  3 ++-
+ util/grub-mkimage32.c       |  4 +++-
+ util/grub-mkimage64.c       |  4 +++-
+ util/grub-mkimagexx.c       | 44 ++++++++++++++++++++++++++++++++++++++++----
+ util/mkimage.c              | 23 ++++++++++++++++++++++-
+ 5 files changed, 70 insertions(+), 8 deletions(-)
+
+diff --git a/include/grub/util/mkimage.h b/include/grub/util/mkimage.h
+index b3a5ca132..ba9f568f6 100644
+--- a/include/grub/util/mkimage.h
++++ b/include/grub/util/mkimage.h
+@@ -71,7 +71,8 @@ struct grub_install_image_target_desc
+     IMAGE_I386_IEEE1275,
+     IMAGE_LOONGSON_ELF, IMAGE_QEMU, IMAGE_PPC, IMAGE_YEELOONG_FLASH,
+     IMAGE_FULOONG2F_FLASH, IMAGE_I386_PC_PXE, IMAGE_MIPS_ARC,
+-    IMAGE_QEMU_MIPS_FLASH, IMAGE_UBOOT, IMAGE_XEN, IMAGE_I386_PC_ELTORITO
++    IMAGE_QEMU_MIPS_FLASH, IMAGE_UBOOT, IMAGE_XEN, IMAGE_I386_PC_ELTORITO,
++    IMAGE_XEN_PVH
+   } id;
+   enum
+     {
+diff --git a/util/grub-mkimage32.c b/util/grub-mkimage32.c
+index 1f2ccccd2..026a2dd59 100644
+--- a/util/grub-mkimage32.c
++++ b/util/grub-mkimage32.c
+@@ -17,7 +17,9 @@
+ # define ELF_R_SYM(val)		ELF32_R_SYM(val)
+ # define ELF_R_TYPE(val)		ELF32_R_TYPE(val)
+ # define ELF_ST_TYPE(val)		ELF32_ST_TYPE(val)
+-#define XEN_NOTE_SIZE 132
++
++#define XEN_NOTE_SIZE		132
++#define XEN_PVH_NOTE_SIZE	20
  
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       return 0;
+ #ifndef GRUB_MKIMAGEXX
+ #include "grub-mkimagexx.c"
+diff --git a/util/grub-mkimage64.c b/util/grub-mkimage64.c
+index 4ff72a625..170defb40 100644
+--- a/util/grub-mkimage64.c
++++ b/util/grub-mkimage64.c
+@@ -17,7 +17,9 @@
+ # define ELF_R_SYM(val)		ELF64_R_SYM(val)
+ # define ELF_R_TYPE(val)		ELF64_R_TYPE(val)
+ # define ELF_ST_TYPE(val)		ELF64_ST_TYPE(val)
+-#define XEN_NOTE_SIZE 120
++
++#define XEN_NOTE_SIZE		120
++#define XEN_PVH_NOTE_SIZE	24
  
-       /* pacify warning.  */
-@@ -913,6 +914,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_ARM_UBOOT:
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       break;
+ #ifndef GRUB_MKIMAGEXX
+ #include "grub-mkimagexx.c"
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+index 784ed1a52..e94a721b4 100644
+--- a/util/grub-mkimagexx.c
++++ b/util/grub-mkimagexx.c
+@@ -229,12 +229,12 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       phnum++;
+       footer_size += sizeof (struct grub_ieee1275_note);
+     }
+-  if (image_target->id == IMAGE_XEN)
++  if (image_target->id == IMAGE_XEN || image_target->id == IMAGE_XEN_PVH)
+     {
+       phnum++;
+       shnum++;
+       string_size += sizeof (".xen");
+-      footer_size += XEN_NOTE_SIZE;
++      footer_size += (image_target->id == IMAGE_XEN) ? XEN_NOTE_SIZE : XEN_PVH_NOTE_SIZE;
+     }
+   header_size = ALIGN_UP (sizeof (*ehdr) + phnum * sizeof (*phdr)
+ 			  + shnum * sizeof (*shdr) + string_size, layout->align);
+@@ -421,6 +421,39 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       phdr->p_offset = grub_host_to_target32 (header_size + program_size);
+     }
  
-     case GRUB_INSTALL_PLATFORM_I386_QEMU:
-@@ -960,6 +962,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS:
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       free (install_device);
-       install_device = NULL;
++  if (image_target->id == IMAGE_XEN_PVH)
++    {
++      char *note_start = (elf_img + program_size + header_size);
++      Elf_Nhdr *note_ptr;
++      char *ptr = (char *) note_start;
++
++      grub_util_info ("adding XEN NOTE segment");
++
++      /* Phys32 Entry.  */
++      note_ptr = (Elf_Nhdr *) ptr;
++      note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
++      note_ptr->n_descsz = grub_host_to_target32 (image_target->voidp_sizeof);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_PHYS32_ENTRY);
++      ptr += sizeof (Elf_Nhdr);
++      memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
++      ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
++      memset (ptr, 0, image_target->voidp_sizeof);
++      *(grub_uint32_t *) ptr = GRUB_KERNEL_I386_XEN_PVH_LINK_ADDR;
++      ptr += image_target->voidp_sizeof;
++
++      assert (XEN_PVH_NOTE_SIZE == (ptr - note_start));
++
++      phdr++;
++      phdr->p_type = grub_host_to_target32 (PT_NOTE);
++      phdr->p_flags = grub_host_to_target32 (PF_R);
++      phdr->p_align = grub_host_to_target32 (image_target->voidp_sizeof);
++      phdr->p_vaddr = 0;
++      phdr->p_paddr = 0;
++      phdr->p_filesz = grub_host_to_target32 (XEN_PVH_NOTE_SIZE);
++      phdr->p_memsz = 0;
++      phdr->p_offset = grub_host_to_target32 (header_size + program_size);
++    }
++
+   if (note)
+     {
+       int note_size = sizeof (struct grub_ieee1275_note);
+@@ -496,7 +529,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+     shdr->sh_entsize = grub_host_to_target32 (0);
+     shdr++;
+ 
+-    if (image_target->id == IMAGE_XEN)
++    if (image_target->id == IMAGE_XEN || image_target->id == IMAGE_XEN_PVH)
+       {
+ 	memcpy (ptr, ".xen", sizeof (".xen"));
+ 	shdr->sh_name = grub_host_to_target32 (ptr - str_start);
+@@ -504,7 +537,10 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+ 	shdr->sh_type = grub_host_to_target32 (SHT_PROGBITS);
+ 	shdr->sh_addr = grub_host_to_target_addr (target_addr + layout->kernel_size);
+ 	shdr->sh_offset = grub_host_to_target_addr (program_size + header_size);
+-	shdr->sh_size = grub_host_to_target32 (XEN_NOTE_SIZE);
++	if (image_target->id == IMAGE_XEN)
++	  shdr->sh_size = grub_host_to_target32 (XEN_NOTE_SIZE);
++	else
++	  shdr->sh_size = grub_host_to_target32 (XEN_PVH_NOTE_SIZE);
+ 	shdr->sh_link = grub_host_to_target32 (0);
+ 	shdr->sh_info = grub_host_to_target32 (0);
+ 	shdr->sh_addralign = grub_host_to_target32 (image_target->voidp_sizeof);
+diff --git a/util/mkimage.c b/util/mkimage.c
+index b2f43fea6..353bb1098 100644
+--- a/util/mkimage.c
++++ b/util/mkimage.c
+@@ -132,6 +132,24 @@ static const struct grub_install_image_target_desc image_targets[] =
+       .link_addr = GRUB_KERNEL_I386_PC_LINK_ADDR,
+       .default_compression = GRUB_COMPRESSION_LZMA
+     },
++    {
++      .dirname = "i386-xen_pvh",
++      .names = { "i386-xen_pvh", NULL },
++      .voidp_sizeof = 4,
++      .bigendian = 0,
++      .id = IMAGE_XEN_PVH,
++      .flags = PLATFORM_FLAGS_NONE,
++      .total_module_size = TARGET_NO_FIELD,
++      .decompressor_compressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_addr = TARGET_NO_FIELD,
++      .elf_target = EM_386,
++      .section_align = 1,
++      .vaddr_offset = 0,
++      .link_addr = GRUB_KERNEL_I386_XEN_PVH_LINK_ADDR,
++      .mod_align = GRUB_KERNEL_I386_XEN_PVH_MOD_ALIGN,
++      .link_align = 4
++    },
+     {
+       .dirname = "i386-pc",
+       .names = { "i386-pc-pxe", NULL },
+@@ -860,7 +878,8 @@ grub_install_generate_image (const char *dir, const char *prefix,
+   else
+     kernel_img = grub_mkimage_load_image64 (kernel_path, total_module_size,
+ 					    &layout, image_target);
+-  if (image_target->id == IMAGE_XEN && layout.align < 4096)
++  if ((image_target->id == IMAGE_XEN || image_target->id == IMAGE_XEN_PVH) &&
++      layout.align < 4096)
+     layout.align = 4096;
+ 
+   if ((image_target->flags & PLATFORM_FLAGS_DECOMPRESSORS)
+@@ -1103,6 +1122,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
+     case IMAGE_MIPS_ARC:
+     case IMAGE_QEMU_MIPS_FLASH:
+     case IMAGE_XEN:
++    case IMAGE_XEN_PVH:
        break;
-@@ -1477,6 +1480,7 @@ main (int argc, char *argv[])
- 		  case GRUB_INSTALL_PLATFORM_ARM_UBOOT:
- 		  case GRUB_INSTALL_PLATFORM_I386_XEN:
- 		  case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+		  case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
- 		    grub_util_warn ("%s", _("no hints available for your platform. Expect reduced performance"));
- 		    break;
- 		    /* pacify warning.  */
-@@ -1568,6 +1572,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275:
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       core_name = "core.elf";
-       snprintf (mkimage_target, sizeof (mkimage_target),
- 		"%s-%s",
-@@ -1660,6 +1665,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       break;
-       /* pacify warning.  */
-     case GRUB_INSTALL_PLATFORM_MAX:
-@@ -1926,6 +1932,7 @@ main (int argc, char *argv[])
-     case GRUB_INSTALL_PLATFORM_I386_QEMU:
-     case GRUB_INSTALL_PLATFORM_I386_XEN:
-     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
-+    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
-       grub_util_warn ("%s",
- 		      _("WARNING: no platform-specific install was performed"));
-       break;
+     case IMAGE_SPARC64_AOUT:
+     case IMAGE_SPARC64_RAW:
+@@ -1679,6 +1699,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
+     case IMAGE_LOONGSON_ELF:
+     case IMAGE_PPC:
+     case IMAGE_XEN:
++    case IMAGE_XEN_PVH:
+     case IMAGE_COREBOOT:
+     case IMAGE_I386_IEEE1275:
+       {
 -- 
 2.16.4
 
