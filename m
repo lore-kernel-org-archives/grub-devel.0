@@ -1,24 +1,24 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gPUki-0007PL-Jn
-	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 10:49:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:60141)
+	id 1gPUnU-0008D5-8s
+	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 10:52:12 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:32929)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gPUkf-0007PE-30
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:49:18 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gPUnR-0008BK-6u
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:52:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gPUkb-0002nP-3g
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:49:16 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:56374)
+	(envelope-from <dkiper@net-space.pl>) id 1gPUnO-0002ii-GV
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:52:09 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:56394)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gPUkZ-0002h7-1L
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:49:13 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57708 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gPUnN-0002gr-RE
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:52:06 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:57714 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1875400AbeKUPnV (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 21 Nov 2018 16:43:21 +0100
+	id S1042109AbeKUPv7 (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 21 Nov 2018 16:51:59 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Wed, 21 Nov 2018 16:43:18 +0100
+Date: Wed, 21 Nov 2018 16:51:57 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: "rickchen36 @ gmail . com" <rickchen36@gmail.com>,
@@ -29,14 +29,14 @@ Cc: "rickchen36 @ gmail . com" <rickchen36@gmail.com>,
 	Alistair Francis <Alistair.Francis@wdc.com>,
 	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
 	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
-Subject: Re: [PATCH v3 06/10] RISC-V: Add Linux load logic
-Message-ID: <20181121154318.lsghe6cedzrejosi@tomti.i.net-space.pl>
+Subject: Re: [PATCH v3 07/10] RISC-V: Add awareness for RISC-V reloations
+Message-ID: <20181121155157.xe2kahpmvia45rbu@tomti.i.net-space.pl>
 References: <20181114172739.51640-1-agraf@suse.de>
-	<20181114172739.51640-7-agraf@suse.de>
+	<20181114172739.51640-8-agraf@suse.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20181114172739.51640-7-agraf@suse.de>
+In-Reply-To: <20181114172739.51640-8-agraf@suse.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -51,42 +51,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Nov 2018 15:49:18 -0000
+X-List-Received-Date: Wed, 21 Nov 2018 15:52:11 -0000
 
-On Wed, Nov 14, 2018 at 06:27:35PM +0100, Alexander Graf wrote:
-> We currently only support to run grub on RISC-V as UEFI payload. Ideally,
-> we also only want to support running Linux underneath as UEFI payload.
->
-> Prepare that with a Linux boot case that is not enabled in Linux yet. At
-> least it will give people something to test against when they enable the
-> Linux UEFI port.
+On Wed, Nov 14, 2018 at 06:27:36PM +0100, Alexander Graf wrote:
+> This patch adds awareness of RISC-V relocations throughout the grub tools
+> as well as dynamic linkage and elf->PE relocation conversion support.
 >
 > Signed-off-by: Alexander Graf <agraf@suse.de>
 >
 > ---
 >
-> v1 -> v2:
+> v2 -> v3:
 >
->   - adapt to new grub_open_file() API
->   - adapt to new grub_create_loader_cmdline() API
+>   - Fix riscv32 target
 > ---
->  grub-core/loader/riscv/linux.c | 352 +++++++++++++++++++++++++++++++++++++++++
->  include/grub/riscv32/linux.h   |  41 +++++
->  include/grub/riscv64/linux.h   |  43 +++++
->  3 files changed, 436 insertions(+)
->  create mode 100644 grub-core/loader/riscv/linux.c
->  create mode 100644 include/grub/riscv32/linux.h
->  create mode 100644 include/grub/riscv64/linux.h
+>  grub-core/kern/dl.c         |   6 +-
+>  grub-core/kern/riscv/dl.c   | 335 ++++++++++++++++++++++++++++++++++++++++++++
+>  include/grub/dl.h           |   6 +-
+>  util/grub-mkimagexx.c       | 268 +++++++++++++++++++++++++++++++++++
+>  util/grub-module-verifier.c |  56 ++++++++
+>  5 files changed, 666 insertions(+), 5 deletions(-)
+>  create mode 100644 grub-core/kern/riscv/dl.c
 >
-> diff --git a/grub-core/loader/riscv/linux.c b/grub-core/loader/riscv/linux.c
+> diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
+> index f8d58f029..48eb5e7b6 100644
+> --- a/grub-core/kern/dl.c
+> +++ b/grub-core/kern/dl.c
+> @@ -225,7 +225,7 @@ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
+>    unsigned i;
+>    const Elf_Shdr *s;
+>    grub_size_t tsize = 0, talign = 1;
+> -#if !defined (__i386__) && !defined (__x86_64__)
+> +#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv)
+
+Could not we use __riscv__?
+
+>    grub_size_t tramp;
+>    grub_size_t got;
+>    grub_err_t err;
+> @@ -241,7 +241,7 @@ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
+>  	talign = s->sh_addralign;
+>      }
+>
+> -#if !defined (__i386__) && !defined (__x86_64__)
+> +#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv)
+>    err = grub_arch_dl_get_tramp_got_size (e, &tramp, &got);
+>    if (err)
+>      return err;
+> @@ -304,7 +304,7 @@ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
+>  	  mod->segment = seg;
+>  	}
+>      }
+> -#if !defined (__i386__) && !defined (__x86_64__)
+> +#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv)
+>    ptr = (char *) ALIGN_UP ((grub_addr_t) ptr, GRUB_ARCH_DL_TRAMP_ALIGN);
+>    mod->tramp = ptr;
+>    mod->trampptr = ptr;
+> diff --git a/grub-core/kern/riscv/dl.c b/grub-core/kern/riscv/dl.c
 > new file mode 100644
-> index 000000000..2527bb7fc
+> index 000000000..503b67df1
 > --- /dev/null
-> +++ b/grub-core/loader/riscv/linux.c
-> @@ -0,0 +1,352 @@
+> +++ b/grub-core/kern/riscv/dl.c
+> @@ -0,0 +1,335 @@
+> +/* dl.c - arch-dependent part of loadable module support */
 > +/*
 > + *  GRUB  --  GRand Unified Bootloader
 > + *  Copyright (C) 2013  Free Software Foundation, Inc.
+
+s/2013/2018/
+
 > + *
 > + *  GRUB is free software: you can redistribute it and/or modify
 > + *  it under the terms of the GNU General Public License as published by
@@ -102,329 +135,328 @@ On Wed, Nov 14, 2018 at 06:27:35PM +0100, Alexander Graf wrote:
 > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 > + */
 > +
-> +#include <grub/charset.h>
-> +#include <grub/command.h>
+> +#include <grub/dl.h>
+> +#include <grub/elf.h>
+> +#include <grub/misc.h>
 > +#include <grub/err.h>
-> +#include <grub/file.h>
-> +#include <grub/fdt.h>
-> +#include <grub/linux.h>
-> +#include <grub/loader.h>
 > +#include <grub/mm.h>
-> +#include <grub/types.h>
-> +#include <grub/cpu/linux.h>
-> +#include <grub/efi/efi.h>
-> +#include <grub/efi/fdtload.h>
-> +#include <grub/efi/memory.h>
-> +#include <grub/efi/pe32.h>
 > +#include <grub/i18n.h>
-> +#include <grub/lib/cmdline.h>
 > +
-> +GRUB_MOD_LICENSE ("GPLv3+");
+> +#define LDR 0x58000050
+> +#define BR 0xd61f0200
 > +
-> +static grub_dl_t my_mod;
-> +static int loaded;
 > +
-> +static void *kernel_addr;
-> +static grub_uint64_t kernel_size;
-> +
-> +static char *linux_args;
-> +static grub_uint32_t cmdline_size;
-> +
-> +static grub_addr_t initrd_start;
-> +static grub_addr_t initrd_end;
-> +
+
+Please drop this empty line.
+
+> +/*
+> + * Check if EHDR is a valid ELF header.
+> + */
 > +grub_err_t
-> +grub_arch_efi_linux_check_image (struct linux_riscv_kernel_header * lh)
+> +grub_arch_dl_check_header (void *ehdr)
 > +{
-> +  if (lh->magic != GRUB_LINUX_RISCV_MAGIC_SIGNATURE)
-> +    return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
+> +  Elf_Ehdr *e = ehdr;
 > +
-> +  if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
-> +    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-> +		       N_("plain image kernel not supported - rebuild with CONFIG_(U)EFI_STUB enabled"));
-> +
-> +  grub_dprintf ("linux", "UEFI stub kernel:\n");
-> +  grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
+> +  /* Check the magic numbers.  */
+> +  if (e->e_ident[EI_DATA] != ELFDATA2LSB || e->e_machine != EM_RISCV)
+> +    return grub_error (GRUB_ERR_BAD_OS,
+> +		       N_("invalid arch-dependent ELF magic"));
 > +
 > +  return GRUB_ERR_NONE;
 > +}
 > +
-> +static grub_err_t
-> +finalize_params_linux (void)
-> +{
-> +  int node, retval;
-> +
-> +  void *fdt;
-> +
-> +  fdt = grub_fdt_load (0x400);
-> +
-> +  if (!fdt)
-> +    goto failure;
-> +
-> +  node = grub_fdt_find_subnode (fdt, 0, "chosen");
-> +  if (node < 0)
-> +    node = grub_fdt_add_subnode (fdt, 0, "chosen");
-> +
-> +  if (node < 1)
-> +    goto failure;
-> +
-> +  /* Set initrd info */
-> +  if (initrd_start && initrd_end > initrd_start)
-> +    {
-> +      grub_dprintf ("linux", "Initrd @ %p-%p\n",
-> +		    (void *) initrd_start, (void *) initrd_end);
-> +
-> +      retval = grub_fdt_set_prop64 (fdt, node, "linux,initrd-start",
-> +				    initrd_start);
-> +      if (retval)
-> +	goto failure;
-> +      retval = grub_fdt_set_prop64 (fdt, node, "linux,initrd-end",
-> +				    initrd_end);
-> +      if (retval)
-> +	goto failure;
-> +    }
-> +
-> +  if (grub_fdt_install() != GRUB_ERR_NONE)
-> +    goto failure;
-> +
-> +  return GRUB_ERR_NONE;
-> +
-> +failure:
-> +  grub_fdt_unload();
-> +  return grub_error(GRUB_ERR_BAD_OS, "failed to install/update FDT");
-> +}
-> +
+> +#pragma GCC diagnostic ignored "-Wcast-align"
+
+Why? Could you add a comment here?
+
+> +/* Relocate symbols. */
 > +grub_err_t
-> +grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
+> +grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
+> +			       Elf_Shdr *s, grub_dl_segment_t seg)
 > +{
-> +  grub_efi_memory_mapped_device_path_t *mempath;
-> +  grub_efi_handle_t image_handle;
-> +  grub_efi_boot_services_t *b;
-> +  grub_efi_status_t status;
-> +  grub_efi_loaded_image_t *loaded_image;
-> +  int len;
+> +  Elf_Rel *rel, *max;
 > +
-> +  mempath = grub_malloc (2 * sizeof (grub_efi_memory_mapped_device_path_t));
-> +  if (!mempath)
-> +    return grub_errno;
-> +
-> +  mempath[0].header.type = GRUB_EFI_HARDWARE_DEVICE_PATH_TYPE;
-> +  mempath[0].header.subtype = GRUB_EFI_MEMORY_MAPPED_DEVICE_PATH_SUBTYPE;
-> +  mempath[0].header.length = grub_cpu_to_le16_compile_time (sizeof (*mempath));
-> +  mempath[0].memory_type = GRUB_EFI_LOADER_DATA;
-> +  mempath[0].start_address = addr;
-> +  mempath[0].end_address = addr + size;
-> +
-> +  mempath[1].header.type = GRUB_EFI_END_DEVICE_PATH_TYPE;
-> +  mempath[1].header.subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
-> +  mempath[1].header.length = sizeof (grub_efi_device_path_t);
-> +
-> +  b = grub_efi_system_table->boot_services;
-> +  status = b->load_image (0, grub_efi_image_handle,
-> +			  (grub_efi_device_path_t *) mempath,
-> +			  (void *) addr, size, &image_handle);
-> +  if (status != GRUB_EFI_SUCCESS)
-> +    return grub_error (GRUB_ERR_BAD_OS, "cannot load image");
-> +
-> +  grub_dprintf ("linux", "linux command line: '%s'\n", args);
-> +
-> +  /* Convert command line to UCS-2 */
-> +  loaded_image = grub_efi_get_loaded_image (image_handle);
-> +  loaded_image->load_options_size = len =
-> +    (grub_strlen (args) + 1) * sizeof (grub_efi_char16_t);
-> +  loaded_image->load_options =
-> +    grub_efi_allocate_any_pages (GRUB_EFI_BYTES_TO_PAGES (loaded_image->load_options_size));
-> +  if (!loaded_image->load_options)
-> +    return grub_errno;
-> +
-> +  loaded_image->load_options_size =
-> +    2 * grub_utf8_to_utf16 (loaded_image->load_options, len,
-> +			    (grub_uint8_t *) args, len, NULL);
-> +
-> +  grub_dprintf ("linux", "starting image %p\n", image_handle);
-> +  status = b->start_image (image_handle, 0, NULL);
-> +
-> +  /* When successful, not reached */
-> +  b->unload_image (image_handle);
-> +  grub_efi_free_pages ((grub_addr_t) loaded_image->load_options,
-> +		       GRUB_EFI_BYTES_TO_PAGES (loaded_image->load_options_size));
-> +
-> +  return grub_errno;
-> +}
-> +
-> +static grub_err_t
-> +grub_linux_boot (void)
-> +{
-> +  if (finalize_params_linux () != GRUB_ERR_NONE)
-> +    return grub_errno;
-> +
-> +  return (grub_arch_efi_linux_boot_image((grub_addr_t)kernel_addr,
-> +                                         kernel_size, linux_args));
-> +}
-> +
-> +static grub_err_t
-> +grub_linux_unload (void)
-> +{
-> +  grub_dl_unref (my_mod);
-> +  loaded = 0;
-> +  if (initrd_start)
-> +    grub_efi_free_pages ((grub_efi_physical_address_t) initrd_start,
-> +			 GRUB_EFI_BYTES_TO_PAGES (initrd_end - initrd_start));
-> +  initrd_start = initrd_end = 0;
-> +  grub_free (linux_args);
-> +  if (kernel_addr)
-> +    grub_efi_free_pages ((grub_addr_t) kernel_addr,
-> +			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-> +  grub_fdt_unload ();
-> +  return GRUB_ERR_NONE;
-> +}
-> +
-> +static grub_err_t
-> +grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-> +		 int argc, char *argv[])
-> +{
-> +  struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
-> +  int initrd_size, initrd_pages;
-> +  void *initrd_mem = NULL;
-> +
-> +  if (argc == 0)
+> +  for (rel = (Elf_Rel *) ((char *) ehdr + s->sh_offset),
+> +	 max = (Elf_Rel *) ((char *) rel + s->sh_size);
+> +       rel < max;
+> +       rel = (Elf_Rel *) ((char *) rel + s->sh_entsize))
 > +    {
-> +      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-> +      goto fail;
-> +    }
+> +      Elf_Sym *sym;
+> +      void *place;
+> +      grub_size_t sym_addr;
 > +
-> +  if (!loaded)
-> +    {
-> +      grub_error (GRUB_ERR_BAD_ARGUMENT,
-> +		  N_("you need to load the kernel first"));
-> +      goto fail;
-> +    }
+> +      if (rel->r_offset >= seg->size)
+> +	return grub_error (GRUB_ERR_BAD_MODULE,
+> +			   "reloc offset is out of the segment");
 > +
-> +  if (grub_initrd_init (argc, argv, &initrd_ctx))
-> +    goto fail;
+> +      sym = (Elf_Sym *) ((char *) mod->symtab
+> +			 + mod->symsize * ELF_R_SYM (rel->r_info));
 > +
-> +  initrd_size = grub_get_initrd_size (&initrd_ctx);
-> +  grub_dprintf ("linux", "Loading initrd\n");
+> +      sym_addr = sym->st_value;
+> +      if (s->sh_type == SHT_RELA)
+> +	sym_addr += ((Elf_Rela *) rel)->r_addend;
 > +
-> +  initrd_pages = (GRUB_EFI_BYTES_TO_PAGES (initrd_size));
-> +  initrd_mem = grub_efi_allocate_any_pages (initrd_pages);
-> +  if (!initrd_mem)
-> +    {
-> +      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-> +      goto fail;
-> +    }
+> +      place = (void *) ((grub_addr_t) seg->addr + rel->r_offset);
 > +
-> +  if (grub_initrd_load (&initrd_ctx, argv, initrd_mem))
-> +    goto fail;
+> +      switch (ELF_R_TYPE (rel->r_info))
+> +	{
+> +	case R_RISCV_32:
+> +	  {
+> +	    grub_uint32_t *abs_place = place;
 > +
-> +  initrd_start = (grub_addr_t) initrd_mem;
-> +  initrd_end = initrd_start + initrd_size;
-> +  grub_dprintf ("linux", "[addr=%p, size=0x%x]\n",
-> +		(void *) initrd_start, initrd_size);
+> +	    grub_dprintf ("dl", "  reloc_abs32 %p => 0x%016llx\n",
+> +			  place, (unsigned long long) sym_addr);
 > +
-> + fail:
+> +	    *abs_place = (grub_uint32_t) sym_addr;
+> +	  }
+> +	  break;
+> +	case R_RISCV_64:
+> +	  {
+> +	    grub_size_t *abs_place = place;
+> +
+> +	    grub_dprintf ("dl", "  reloc_abs64 %p => 0x%016llx\n",
+> +			  place, (unsigned long long) sym_addr);
+> +
+> +	    *abs_place = (grub_size_t) sym_addr;
+> +	  }
+> +	  break;
+> +
+> +	case R_RISCV_ADD8:
+> +	  {
+> +	    grub_uint8_t *abs_place = place;
+> +
+> +	    *abs_place += (grub_uint8_t) sym_addr;
+> +	  }
+> +	  break;
+> +	case R_RISCV_ADD16:
+> +	  {
+> +	    grub_uint16_t *abs_place = place;
+> +
+> +	    *abs_place += (grub_uint16_t) sym_addr;
+> +	  }
+> +	  break;
+> +	case R_RISCV_ADD32:
+> +	  {
+> +	    grub_uint32_t *abs_place = place;
+> +
+> +	    *abs_place += (grub_uint32_t) sym_addr;
+> +	  }
+> +	  break;
+> +	case R_RISCV_ADD64:
+> +	  {
+> +	    grub_size_t *abs_place = place;
+> +
+> +	    *abs_place += (grub_size_t) sym_addr;
+> +	  }
+> +	  break;
+> +
+> +	case R_RISCV_SUB8:
+> +	  {
+> +	    grub_uint8_t *abs_place = place;
+> +
+> +	    *abs_place -= (grub_uint8_t) sym_addr;
+> +	  }
+> +	  break;
+> +	case R_RISCV_SUB16:
+> +	  {
+> +	    grub_uint16_t *abs_place = place;
+> +
+> +	    *abs_place -= (grub_uint16_t) sym_addr;
+> +	  }
+> +	  break;
+> +	case R_RISCV_SUB32:
+> +	  {
+> +	    grub_uint32_t *abs_place = place;
+> +
+> +	    *abs_place -= (grub_uint32_t) sym_addr;
+> +	  }
+> +	  break;
+> +	case R_RISCV_SUB64:
+> +	  {
+> +	    grub_size_t *abs_place = place;
+> +
+> +	    *abs_place -= (grub_size_t) sym_addr;
+> +	  }
+> +	  break;
+> +
+> +	case R_RISCV_BRANCH:
+> +	  {
+> +	    grub_uint32_t *abs_place = place;
+> +	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
+> +	    grub_uint32_t imm12 = (off & 0x1000) << (31 - 12);
+> +	    grub_uint32_t imm11 = (off & 0x800) >> (11 - 7);
+> +	    grub_uint32_t imm10_5 = (off & 0x7e0) << (30 - 10);
+> +	    grub_uint32_t imm4_1 = (off & 0x1e) << (11 - 4);
+> +	    *abs_place = (*abs_place & 0x1fff07f)
+> +			 | imm12 | imm11 | imm10_5 | imm4_1;
 
-Please be consistent and use labels with one space before them everywhere.
+Could not we use some constants instead of numbers here?
+If this does not make sense than please name the source of this numbers.
 
-> +  grub_initrd_close (&initrd_ctx);
-> +  if (initrd_mem && !initrd_start)
-> +    grub_efi_free_pages ((grub_addr_t) initrd_mem, initrd_pages);
+> +	  }
+> +	  break;
 > +
-> +  return grub_errno;
-> +}
-> +
-> +static grub_err_t
-> +grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-> +		int argc, char *argv[])
-> +{
-> +  grub_file_t file = 0;
-> +  struct linux_riscv_kernel_header lh;
-> +
-> +  grub_dl_ref (my_mod);
-> +
-> +  if (argc == 0)
-> +    {
-> +      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-> +      goto fail;
-> +    }
-> +
-> +  file = grub_file_open (argv[0], GRUB_FILE_TYPE_LINUX_KERNEL);
-> +  if (!file)
-> +    goto fail;
-> +
-> +  kernel_size = grub_file_size (file);
-> +
-> +  if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
-> +    return grub_errno;
-> +
-> +  if (grub_arch_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
-> +    goto fail;
-> +
-> +  grub_loader_unset();
-> +
-> +  grub_dprintf ("linux", "kernel file size: %lld\n", (long long) kernel_size);
-> +  kernel_addr = grub_efi_allocate_any_pages (GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-> +  grub_dprintf ("linux", "kernel numpages: %lld\n",
-> +		(long long) GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-> +  if (!kernel_addr)
-> +    {
-> +      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-> +      goto fail;
-> +    }
-> +
-> +  grub_file_seek (file, 0);
-> +  if (grub_file_read (file, kernel_addr, kernel_size)
-> +      < (grub_int64_t) kernel_size)
-> +    {
-> +      if (!grub_errno)
-> +	grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"), argv[0]);
-> +      goto fail;
-> +    }
-> +
-> +  grub_dprintf ("linux", "kernel @ %p\n", kernel_addr);
-> +
-> +  cmdline_size = grub_loader_cmdline_size (argc, argv) + sizeof (LINUX_IMAGE);
-> +  linux_args = grub_malloc (cmdline_size);
-> +  if (!linux_args)
-> +    {
-> +      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-> +      goto fail;
-> +    }
-> +  grub_memcpy (linux_args, LINUX_IMAGE, sizeof (LINUX_IMAGE));
-> +  grub_create_loader_cmdline (argc, argv,
-> +			      linux_args + sizeof (LINUX_IMAGE) - 1,
-> +			      cmdline_size,
-> +			      GRUB_VERIFY_KERNEL_CMDLINE);
-> +
-> +  if (grub_errno == GRUB_ERR_NONE)
-> +    {
-> +      grub_loader_set (grub_linux_boot, grub_linux_unload, 0);
-> +      loaded = 1;
-> +    }
-> +
-> +fail:
-> +  if (file)
-> +    grub_file_close (file);
-> +
-> +  if (grub_errno != GRUB_ERR_NONE)
-> +    {
-> +      grub_dl_unref (my_mod);
-> +      loaded = 0;
-> +    }
-> +
-> +  if (linux_args && !loaded)
-> +    grub_free (linux_args);
-> +
-> +  if (kernel_addr && !loaded)
-> +    grub_efi_free_pages ((grub_addr_t) kernel_addr,
-> +			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-> +
-> +  return grub_errno;
-> +}
-> +
-> +
+> +	case R_RISCV_JAL:
+> +	  {
+> +	    grub_uint32_t *abs_place = place;
+> +	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
+> +	    grub_uint32_t imm20 = (off & 0x100000) << (31 - 20);
+> +	    grub_uint32_t imm19_12 = (off & 0xff000);
+> +	    grub_uint32_t imm11 = (off & 0x800) << (20 - 11);
+> +	    grub_uint32_t imm10_1 = (off & 0x7fe) << (30 - 10);
+> +	    *abs_place = (*abs_place & 0xfff)
+> +			 | imm20 | imm19_12 | imm11 | imm10_1;
 
-Please drop this extra empty line.
+Ditto.
+
+> +	  }
+> +	  break;
+> +
+> +	case R_RISCV_CALL:
+> +	  {
+> +	    grub_uint32_t *abs_place = place;
+> +	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
+> +	    grub_uint32_t hi20, lo12;
+> +
+> +	    if (off != (grub_int32_t) off)
+> +	      return grub_error (GRUB_ERR_BAD_MODULE, "relocation overflow");
+> +
+> +	    hi20 = (off + 0x800) & 0xfffff000;
+> +	    lo12 = (off - hi20) & 0xfff;
+> +	    abs_place[0] = (abs_place[0] & 0xfff) | hi20;
+> +	    abs_place[1] = (abs_place[1] & 0xfffff) | (lo12 << 20);
+
+Ditto and below...
+
+> +	  }
+> +	  break;
+> +
+> +	case R_RISCV_RVC_BRANCH:
+> +	  {
+> +	    grub_uint16_t *abs_place = place;
+> +	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
+> +	    grub_uint16_t imm8 = (off & 0x100) << (12 - 8);
+> +	    grub_uint16_t imm7_6 = (off & 0xc0) >> (6 - 5);
+> +	    grub_uint16_t imm5 = (off & 0x20) >> (5 - 2);
+> +	    grub_uint16_t imm4_3 = (off & 0x18) << (12 - 5);
+> +	    grub_uint16_t imm2_1 = (off & 0x6) << (12 - 10);
+> +	    *abs_place = (*abs_place & 0xe383)
+> +			 | imm8 | imm7_6 | imm5 | imm4_3 | imm2_1;
+> +	  }
+> +	  break;
+> +
+> +	case R_RISCV_RVC_JUMP:
+> +	  {
+> +	    grub_uint16_t *abs_place = place;
+> +	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
+> +	    grub_uint16_t imm11 = (off & 0x800) << (12 - 11);
+> +	    grub_uint16_t imm10 = (off & 0x400) >> (10 - 8);
+> +	    grub_uint16_t imm9_8 = (off & 0x300) << (12 - 11);
+> +	    grub_uint16_t imm7 = (off & 0x80) >> (7 - 6);
+> +	    grub_uint16_t imm6 = (off & 0x40) << (12 - 11);
+> +	    grub_uint16_t imm5 = (off & 0x20) >> (5 - 2);
+> +	    grub_uint16_t imm4 = (off & 0x10) << (12 - 5);
+> +	    grub_uint16_t imm3_1 = (off & 0xe) << (12 - 10);
+> +	    *abs_place = ((*abs_place & 0xe003)
+> +			  | imm11 | imm10 | imm9_8 | imm7 | imm6
+> +			  | imm5 | imm4 | imm3_1);
+> +	  }
+> +	  break;
+> +
+> +	case R_RISCV_PCREL_HI20:
+> +	  {
+> +	    grub_uint32_t *abs_place = place;
+> +	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
+> +	    grub_int32_t hi20;
+> +
+> +	    if (off != (grub_int32_t)off)
+> +	      return grub_error (GRUB_ERR_BAD_MODULE, "relocation overflow");
+> +
+> +	    hi20 = (off + 0x800) & 0xfffff000;
+> +	    *abs_place = (*abs_place & 0xfff) | hi20;
+> +	  }
+> +	break;
+> +
+> +	case R_RISCV_PCREL_LO12_I:
+> +	case R_RISCV_PCREL_LO12_S:
+> +	  {
+> +	    grub_uint32_t *t32 = place;
+> +	    Elf_Rela *rel2;
+> +	    /* Search backwards for matching HI20 reloc.  */
+
+Why "backwards"?
+
+> +	    for (rel2 = (Elf_Rela *) ((char *) rel - s->sh_entsize);
+> +		    (unsigned long)rel2 >= ((unsigned long)ehdr + s->sh_offset);
+> +		    rel2 = (Elf_Rela *) ((char *) rel2 - s->sh_entsize))
+> +	      {
+> +		Elf_Addr rel2_info;
+> +		Elf_Addr rel2_offset;
+> +		Elf_Addr rel2_sym_addr;
+> +		Elf_Addr rel2_loc;
+> +		grub_ssize_t rel2_off;
+> +		grub_ssize_t off;
+> +		Elf_Sym *sym2;
+> +
+> +		rel2_offset = rel2->r_offset;
+> +		rel2_info = rel2->r_info;
+> +		rel2_loc = (grub_addr_t) seg->addr + rel2_offset;
+> +
+> +		if (ELF_R_TYPE (rel2_info) == R_RISCV_PCREL_HI20
+> +		    && rel2_loc == sym_addr)
+> +		  {
+> +		    sym2 = (Elf_Sym *) ((char *) mod->symtab
+> +				+ mod->symsize * ELF_R_SYM (rel2->r_info));
+> +		    rel2_sym_addr = sym2->st_value;
+> +		    if (s->sh_type == SHT_RELA)
+> +		      rel2_sym_addr += ((Elf_Rela *) rel2)->r_addend;
+> +
+> +		    rel2_off = rel2_sym_addr - rel2_loc;
+> +		    off = rel2_off - ((rel2_off + 0x800) & 0xfffff000);
+> +
+> +		    if (ELF_R_TYPE (rel->r_info) == R_RISCV_PCREL_LO12_I)
+> +		      *t32 = (*t32 & 0xfffff) | (off & 0xfff) << 20;
+> +		    else
+> +		      {
+> +			grub_uint32_t imm11_5 = (off & 0xfe0) << (31 - 11);
+> +			grub_uint32_t imm4_0 = (off & 0x1f) << (11 - 4);
+> +			*t32 = (*t32 & 0x1fff07f) | imm11_5 | imm4_0;
+> +		      }
+> +		    break;
+> +		  }
+> +	      }
+> +	    if ((unsigned long)rel2 < ((unsigned long)ehdr + s->sh_offset))
+> +	      return grub_error (GRUB_ERR_BAD_MODULE, "cannot find matching HI20 relocation");
+> +	  }
+> +	  break;
+> +
+> +	case R_RISCV_HI20:
+> +	  {
+> +	    grub_uint32_t *abs_place = place;
+> +	    *abs_place = (*abs_place & 0xfff) |
+> +			 (((grub_int32_t) sym_addr + 0x800) & 0xfffff000);
+> +	  }
+> +	  break;
+> +
+> +	case R_RISCV_LO12_I:
+> +	  {
+> +	    grub_uint32_t *abs_place = place;
+> +	    grub_int32_t lo12 = (grub_int32_t) sym_addr -
+> +				(((grub_int32_t) sym_addr + 0x800) & 0xfffff000);
+> +	    *abs_place = (*abs_place & 0xfffff) | ((lo12 & 0xfff) << 20);
+> +	  }
+> +	  break;
+> +
+> +	case R_RISCV_LO12_S:
+> +	  {
+> +	    grub_uint32_t *abs_place = place;
+> +	    grub_int32_t lo12 = (grub_int32_t) sym_addr -
+> +				(((grub_int32_t) sym_addr + 0x800) & 0xfffff000);
+> +	    grub_uint32_t imm11_5 = (lo12 & 0xfe0) << (31 - 11);
+> +	    grub_uint32_t imm4_0 = (lo12 & 0x1f) << (11 - 4);
+> +	    *abs_place = (*abs_place & 0x1fff07f) | imm11_5 | imm4_0;
+
+Again, why not constants? And below...
 
 Daniel
 
