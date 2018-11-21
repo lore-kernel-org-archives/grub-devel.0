@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gPTVI-0006oI-4t
+	id 1gPTVI-0006ob-D5
 	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:56254)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:56251)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPTVF-0006l7-5J
+	(envelope-from <jgross@suse.com>) id 1gPTVF-0006l6-54
 	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPTVB-0004Nq-5c
+	(envelope-from <jgross@suse.com>) id 1gPTVB-0004O7-J9
 	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:17 -0500
-Received: from mx2.suse.de ([195.135.220.15]:51230 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:51258 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPTVA-0004JX-TE
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPTVB-0004Jl-AE
 	for grub-devel@gnu.org; Wed, 21 Nov 2018 09:29:13 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 0388DB01B;
+	by mx1.suse.de (Postfix) with ESMTP id 61ECAB024;
 	Wed, 21 Nov 2018 14:29:02 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	roger.pau@citrix.com, hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v5 17/20] xen: use elfnote defines instead of plain numbers
-Date: Wed, 21 Nov 2018 15:28:52 +0100
-Message-Id: <20181121142855.13537-18-jgross@suse.com>
+Subject: [PATCH v5 19/20] xen_pvh: support grub-install for xen_pvh
+Date: Wed, 21 Nov 2018 15:28:54 +0100
+Message-Id: <20181121142855.13537-20-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181121142855.13537-1-jgross@suse.com>
 References: <20181121142855.13537-1-jgross@suse.com>
@@ -42,84 +42,100 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Wed, 21 Nov 2018 14:29:18 -0000
 
-In order to avoid using plain integers for the ELF notes use the
-available Xen include instead.
+Add xen_pvh support to grub-install.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-V5: new patch (Daniel Kiper)
----
- util/grub-mkimagexx.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ include/grub/util/install.h | 1 +
+ util/grub-install-common.c  | 1 +
+ util/grub-install.c         | 7 +++++++
+ 3 files changed, 9 insertions(+)
 
-diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-index a483c674c..784ed1a52 100644
---- a/util/grub-mkimagexx.c
-+++ b/util/grub-mkimagexx.c
-@@ -48,6 +48,8 @@
- #include <grub/util/install.h>
- #include <grub/util/mkimage.h>
+diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+index 0dba8b67f..af2bf65d7 100644
+--- a/include/grub/util/install.h
++++ b/include/grub/util/install.h
+@@ -100,6 +100,7 @@ enum grub_install_plat
+     GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS,
+     GRUB_INSTALL_PLATFORM_I386_XEN,
+     GRUB_INSTALL_PLATFORM_X86_64_XEN,
++    GRUB_INSTALL_PLATFORM_I386_XEN_PVH,
+     GRUB_INSTALL_PLATFORM_ARM64_EFI,
+     GRUB_INSTALL_PLATFORM_ARM_COREBOOT,
+     GRUB_INSTALL_PLATFORM_MAX
+diff --git a/util/grub-install-common.c b/util/grub-install-common.c
+index 0a2e24a79..1b1cb43b4 100644
+--- a/util/grub-install-common.c
++++ b/util/grub-install-common.c
+@@ -716,6 +716,7 @@ static struct
+     [GRUB_INSTALL_PLATFORM_X86_64_EFI] =       { "x86_64",  "efi"       },
+     [GRUB_INSTALL_PLATFORM_I386_XEN] =         { "i386",    "xen"       },
+     [GRUB_INSTALL_PLATFORM_X86_64_XEN] =       { "x86_64",  "xen"       },
++    [GRUB_INSTALL_PLATFORM_I386_XEN_PVH] =     { "i386",    "xen_pvh"   },
+     [GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON] =  { "mipsel",  "loongson"  },
+     [GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS] = { "mipsel",  "qemu_mips" },
+     [GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS] =   { "mips",    "qemu_mips" },
+diff --git a/util/grub-install.c b/util/grub-install.c
+index 4375c1619..743296f36 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -496,6 +496,7 @@ have_bootdev (enum grub_install_plat pl)
  
-+#include <xen/elfnote.h>
-+
- #pragma GCC diagnostic ignored "-Wcast-align"
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       return 0;
  
- #define GRUB_MKIMAGEXX
-@@ -341,7 +343,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
-       note_ptr = (Elf_Nhdr *) ptr;
-       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
-       note_ptr->n_descsz = grub_host_to_target32 (sizeof (PACKAGE_NAME));
--      note_ptr->n_type = grub_host_to_target32 (6);
-+      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_GUEST_OS);
-       ptr += sizeof (Elf_Nhdr);
-       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
-       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
-@@ -352,7 +354,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
-       note_ptr = (Elf_Nhdr *) ptr;
-       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
-       note_ptr->n_descsz = grub_host_to_target32 (sizeof ("generic"));
--      note_ptr->n_type = grub_host_to_target32 (8);
-+      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_LOADER);
-       ptr += sizeof (Elf_Nhdr);
-       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
-       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
-@@ -363,7 +365,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
-       note_ptr = (Elf_Nhdr *) ptr;
-       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
-       note_ptr->n_descsz = grub_host_to_target32 (sizeof ("xen-3.0"));
--      note_ptr->n_type = grub_host_to_target32 (5);
-+      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_XEN_VERSION);
-       ptr += sizeof (Elf_Nhdr);
-       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
-       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
-@@ -374,7 +376,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
-       note_ptr = (Elf_Nhdr *) ptr;
-       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
-       note_ptr->n_descsz = grub_host_to_target32 (image_target->voidp_sizeof);
--      note_ptr->n_type = grub_host_to_target32 (1);
-+      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_ENTRY);
-       ptr += sizeof (Elf_Nhdr);
-       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
-       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
-@@ -385,7 +387,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
-       note_ptr = (Elf_Nhdr *) ptr;
-       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
-       note_ptr->n_descsz = grub_host_to_target32 (image_target->voidp_sizeof);
--      note_ptr->n_type = grub_host_to_target32 (3);
-+      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_VIRT_BASE);
-       ptr += sizeof (Elf_Nhdr);
-       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
-       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
-@@ -398,7 +400,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
- 	  note_ptr = (Elf_Nhdr *) ptr;
- 	  note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
- 	  note_ptr->n_descsz = grub_host_to_target32 (sizeof ("yes,bimodal"));
--	  note_ptr->n_type = grub_host_to_target32 (9);
-+	  note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_PAE_MODE);
- 	  ptr += sizeof (Elf_Nhdr);
- 	  memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
- 	  ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+       /* pacify warning.  */
+@@ -913,6 +914,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_ARM_UBOOT:
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       break;
+ 
+     case GRUB_INSTALL_PLATFORM_I386_QEMU:
+@@ -960,6 +962,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS:
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       free (install_device);
+       install_device = NULL;
+       break;
+@@ -1477,6 +1480,7 @@ main (int argc, char *argv[])
+ 		  case GRUB_INSTALL_PLATFORM_ARM_UBOOT:
+ 		  case GRUB_INSTALL_PLATFORM_I386_XEN:
+ 		  case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++		  case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+ 		    grub_util_warn ("%s", _("no hints available for your platform. Expect reduced performance"));
+ 		    break;
+ 		    /* pacify warning.  */
+@@ -1568,6 +1572,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275:
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       core_name = "core.elf";
+       snprintf (mkimage_target, sizeof (mkimage_target),
+ 		"%s-%s",
+@@ -1660,6 +1665,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       break;
+       /* pacify warning.  */
+     case GRUB_INSTALL_PLATFORM_MAX:
+@@ -1926,6 +1932,7 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_I386_QEMU:
+     case GRUB_INSTALL_PLATFORM_I386_XEN:
+     case GRUB_INSTALL_PLATFORM_X86_64_XEN:
++    case GRUB_INSTALL_PLATFORM_I386_XEN_PVH:
+       grub_util_warn ("%s",
+ 		      _("WARNING: no platform-specific install was performed"));
+       break;
 -- 
 2.16.4
 
