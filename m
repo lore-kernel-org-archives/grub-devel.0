@@ -1,28 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gPOU7-0002MQ-79
-	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 04:07:47 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33174)
+	id 1gPT2I-000200-Ph
+	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 08:59:22 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44902)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPOTv-0002EF-S9
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:07:45 -0500
+	(envelope-from <jgross@suse.com>) id 1gPT2H-0001z1-2H
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 08:59:21 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gPOTq-0003k2-4t
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:07:35 -0500
-Received: from mx2.suse.de ([195.135.220.15]:54928 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gPT2E-0006tx-EE
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 08:59:21 -0500
+Received: from mx2.suse.de ([195.135.220.15]:46070 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPOTp-0003dA-Rx
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 04:07:30 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gPT2E-0005CG-56
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 08:59:18 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 63088AE17;
-	Wed, 21 Nov 2018 09:07:27 +0000 (UTC)
-Subject: Re: [Xen-devel] [PATCH v4 13/19] xen: setup Xen specific data for PVH
-To: =?UTF-8?Q?Roger_Pau_Monn=c3=a9?= <roger.pau@citrix.com>
-Cc: grub-devel@gnu.org, hans@knorrie.org, phcoder@gmail.com,
-	daniel.kiper@oracle.com, xen-devel@lists.xen.org
+	by mx1.suse.de (Postfix) with ESMTP id 8E3BAAC55;
+	Wed, 21 Nov 2018 13:58:15 +0000 (UTC)
+Subject: Re: [Xen-devel] [PATCH v4 10/19] xen: setup hypercall page for PVH
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: hans@knorrie.org, grub-devel@gnu.org, phcoder@gmail.com,
+	xen-devel@lists.xen.org
 References: <20181102123738.16395-1-jgross@suse.com>
-	<20181102123738.16395-14-jgross@suse.com>
-	<20181115100354.kf5wkkznwgixo52p@mac>
+	<20181102123738.16395-11-jgross@suse.com>
+	<20181109181249.GD4363@olila.i.net-space.pl>
+	<0885fcf7-ce75-6457-d535-d44b2b86f7c4@suse.com>
 From: Juergen Gross <jgross@suse.com>
 Openpgp: preference=signencrypt
 Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
@@ -56,15 +57,15 @@ Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
 	pAd7a7BdsqWC4o+GTm5tnGrCyD+4gfDSpkOT53S/GNO07YkPkm/8J4OBoFfgSaCnQ1izwgJQ
 	jIpcG2fPCI2/hxf2oqXPYbKr1v4Z1wthmoyUgGN0LPTIm+B5vdY82wI5qe9uN6UOGyTH2B3p
 	hRQUWqCwu2sqkI3LLbTdrnyDZaixT2T0f4tyF5Lfs+Ha8xVMhIyzNb1byDI5FKCb
-Message-ID: <cdd91552-7b99-161a-42f5-646b5758e597@suse.com>
-Date: Wed, 21 Nov 2018 10:07:26 +0100
+Message-ID: <cc1c8a7d-5dc9-8b2e-6751-f3a4c4237dff@suse.com>
+Date: Wed, 21 Nov 2018 14:58:14 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.3.0
 MIME-Version: 1.0
-In-Reply-To: <20181115100354.kf5wkkznwgixo52p@mac>
+In-Reply-To: <0885fcf7-ce75-6457-d535-d44b2b86f7c4@suse.com>
 Content-Type: text/plain; charset=utf-8
-Content-Language: de-DE
-Content-Transfer-Encoding: quoted-printable
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -79,56 +80,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Nov 2018 09:07:45 -0000
+X-List-Received-Date: Wed, 21 Nov 2018 13:59:21 -0000
 
-On 15/11/2018 11:03, Roger Pau Monn=C3=A9 wrote:
-> On Fri, Nov 02, 2018 at 01:37:32PM +0100, Juergen Gross wrote:
->> Initialize the needed Xen specific data. This is:
+On 20/11/2018 10:27, Juergen Gross wrote:
+> On 09/11/2018 19:12, Daniel Kiper wrote:
+>> On Fri, Nov 02, 2018 at 01:37:29PM +0100, Juergen Gross wrote:>>> +
+>>> +  asm volatile ("wrmsr" : : "c" (msr), "a" (pfn), "d" (0) : "memory");
+>>> +}
+>>> +
+>>> +int
+>>> +grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
+>>> +		    grub_uint32_t a1, grub_uint32_t a2,
+>>> +		    grub_uint32_t a3, grub_uint32_t a4,
+>>> +		    grub_uint32_t a5 __attribute__ ((unused)))
+>>> +{
+>>> +  grub_uint32_t __res, __ign0, __ign1, __ign2, __ign3, __ign4;
+>>> +
+>>> +  asm volatile ("call *%[callno]"
+>>> +		: "=a" (__res), "=b" (__ign0), "=c" (__ign1), "=d" (__ign2),
+>>> +		  "=S" (__ign3), "=D" (__ign4)
+>>> +		: "1" (a0), "2" (a1), "3" (a2), "4" (a3), "5" (a4),
 >>
->> - the Xen start of day page containing the console and Xenstore ring
->>   page PFN and event channel
->> - the grant table
->> - the shared info page
->>
->> Write back the possibly modified memory map to the hypervisor in case
->> the guest is reading it from there again.
->>
->> Set the RSDP address for the guest from the start_info page passed
->> as boot parameter.
->>
->> Signed-off-by: Juergen Gross <jgross@suse.com>
->> ---
->> V4: write back memory map to Xen (Roger Pau Monn=C3=A9)
->> ---
->>  grub-core/kern/i386/xen/pvh.c | 119 +++++++++++++++++++++++++++++++++=
-+++++++++
->>  1 file changed, 119 insertions(+)
->>
->> diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/p=
-vh.c
->> +static grub_uint64_t
->> +grub_xen_find_page (grub_uint64_t start)
->> +{
->> +  unsigned int i, j;
->> +  grub_uint64_t last =3D start;
->> +
->> +  /* Try to find a e820 map hole below 4G. */
->> +  for (i =3D 0; i < nr_map_entries; i++)
->> +    {
->> +      if (last > map[i].addr + map[i].len)
->> +	continue;
->> +      if (last < map[i].addr)
->=20
-> Shouldn't this be last + PAGE_SIZE <=3D map[i].addr?
->=20
-> grub_xen_sort_mmap already aligns memory map entries to page
-> boundaries, so the result will be correct as long as 'start' is also
-> page aligned.
+>> I think that you can drop all __ign* variables if you specify proper
+>> registers in input argument. If this does not work you can use "+"
+>> modifier instead of "=" in the output argument.
+> 
+> I'll have a try.
 
-Correct, page alignment is a requirement (which is met currently).
-I'll add a comment to point that out.
+Doesn't work.
+
+Specifying only the input registers neglects the hypercall
+clobbering those.
+
+Using the "+" modifier lets gcc complain.
+
+I'll just use a single dummy variable.
 
 
 Juergen
-
 
