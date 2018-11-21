@@ -1,24 +1,24 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gPUVE-00059m-6J
-	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 10:33:20 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:53826)
+	id 1gPUki-0007PL-Jn
+	for mharc-grub-devel@gnu.org; Wed, 21 Nov 2018 10:49:20 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:60141)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gPUVC-00051l-FH
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:33:19 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gPUkf-0007PE-30
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:49:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gPUV8-0002oy-Di
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:33:18 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:56335)
+	(envelope-from <dkiper@net-space.pl>) id 1gPUkb-0002nP-3g
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:49:16 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:56374)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gPUV6-0002nb-Hd
-	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:33:14 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57694 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gPUkZ-0002h7-1L
+	for grub-devel@gnu.org; Wed, 21 Nov 2018 10:49:13 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:57708 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1042109AbeKUPcB (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 21 Nov 2018 16:32:01 +0100
+	id S1875400AbeKUPnV (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 21 Nov 2018 16:43:21 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Wed, 21 Nov 2018 16:31:59 +0100
+Date: Wed, 21 Nov 2018 16:43:18 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: "rickchen36 @ gmail . com" <rickchen36@gmail.com>,
@@ -29,14 +29,14 @@ Cc: "rickchen36 @ gmail . com" <rickchen36@gmail.com>,
 	Alistair Francis <Alistair.Francis@wdc.com>,
 	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
 	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
-Subject: Re: [PATCH v3 04/10] RISC-V: Add setjmp implementation
-Message-ID: <20181121153159.3yt54hloydrbm4co@tomti.i.net-space.pl>
+Subject: Re: [PATCH v3 06/10] RISC-V: Add Linux load logic
+Message-ID: <20181121154318.lsghe6cedzrejosi@tomti.i.net-space.pl>
 References: <20181114172739.51640-1-agraf@suse.de>
-	<20181114172739.51640-5-agraf@suse.de>
+	<20181114172739.51640-7-agraf@suse.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20181114172739.51640-5-agraf@suse.de>
+In-Reply-To: <20181114172739.51640-7-agraf@suse.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -51,33 +51,380 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 21 Nov 2018 15:33:19 -0000
+X-List-Received-Date: Wed, 21 Nov 2018 15:49:18 -0000
 
-On Wed, Nov 14, 2018 at 06:27:33PM +0100, Alexander Graf wrote:
-> This patch adds a 32/64 capable setjmp implementation for RISC-V.
+On Wed, Nov 14, 2018 at 06:27:35PM +0100, Alexander Graf wrote:
+> We currently only support to run grub on RISC-V as UEFI payload. Ideally,
+> we also only want to support running Linux underneath as UEFI payload.
+>
+> Prepare that with a Linux boot case that is not enabled in Linux yet. At
+> least it will give people something to test against when they enable the
+> Linux UEFI port.
 >
 > Signed-off-by: Alexander Graf <agraf@suse.de>
-> Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-> ---
->  grub-core/lib/riscv/setjmp.S  | 82 +++++++++++++++++++++++++++++++++++++++++++
->  include/grub/riscv32/setjmp.h | 27 ++++++++++++++
->  include/grub/riscv64/setjmp.h | 27 ++++++++++++++
->  3 files changed, 136 insertions(+)
->  create mode 100644 grub-core/lib/riscv/setjmp.S
->  create mode 100644 include/grub/riscv32/setjmp.h
->  create mode 100644 include/grub/riscv64/setjmp.h
 >
-> diff --git a/grub-core/lib/riscv/setjmp.S b/grub-core/lib/riscv/setjmp.S
+> ---
+>
+> v1 -> v2:
+>
+>   - adapt to new grub_open_file() API
+>   - adapt to new grub_create_loader_cmdline() API
+> ---
+>  grub-core/loader/riscv/linux.c | 352 +++++++++++++++++++++++++++++++++++++++++
+>  include/grub/riscv32/linux.h   |  41 +++++
+>  include/grub/riscv64/linux.h   |  43 +++++
+>  3 files changed, 436 insertions(+)
+>  create mode 100644 grub-core/loader/riscv/linux.c
+>  create mode 100644 include/grub/riscv32/linux.h
+>  create mode 100644 include/grub/riscv64/linux.h
+>
+> diff --git a/grub-core/loader/riscv/linux.c b/grub-core/loader/riscv/linux.c
 > new file mode 100644
-> index 000000000..053e2e6ba
+> index 000000000..2527bb7fc
 > --- /dev/null
-> +++ b/grub-core/lib/riscv/setjmp.S
-> @@ -0,0 +1,82 @@
+> +++ b/grub-core/loader/riscv/linux.c
+> @@ -0,0 +1,352 @@
 > +/*
 > + *  GRUB  --  GRand Unified Bootloader
 > + *  Copyright (C) 2013  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +#include <grub/charset.h>
+> +#include <grub/command.h>
+> +#include <grub/err.h>
+> +#include <grub/file.h>
+> +#include <grub/fdt.h>
+> +#include <grub/linux.h>
+> +#include <grub/loader.h>
+> +#include <grub/mm.h>
+> +#include <grub/types.h>
+> +#include <grub/cpu/linux.h>
+> +#include <grub/efi/efi.h>
+> +#include <grub/efi/fdtload.h>
+> +#include <grub/efi/memory.h>
+> +#include <grub/efi/pe32.h>
+> +#include <grub/i18n.h>
+> +#include <grub/lib/cmdline.h>
+> +
+> +GRUB_MOD_LICENSE ("GPLv3+");
+> +
+> +static grub_dl_t my_mod;
+> +static int loaded;
+> +
+> +static void *kernel_addr;
+> +static grub_uint64_t kernel_size;
+> +
+> +static char *linux_args;
+> +static grub_uint32_t cmdline_size;
+> +
+> +static grub_addr_t initrd_start;
+> +static grub_addr_t initrd_end;
+> +
+> +grub_err_t
+> +grub_arch_efi_linux_check_image (struct linux_riscv_kernel_header * lh)
+> +{
+> +  if (lh->magic != GRUB_LINUX_RISCV_MAGIC_SIGNATURE)
+> +    return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
+> +
+> +  if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
+> +    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+> +		       N_("plain image kernel not supported - rebuild with CONFIG_(U)EFI_STUB enabled"));
+> +
+> +  grub_dprintf ("linux", "UEFI stub kernel:\n");
+> +  grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_err_t
+> +finalize_params_linux (void)
+> +{
+> +  int node, retval;
+> +
+> +  void *fdt;
+> +
+> +  fdt = grub_fdt_load (0x400);
+> +
+> +  if (!fdt)
+> +    goto failure;
+> +
+> +  node = grub_fdt_find_subnode (fdt, 0, "chosen");
+> +  if (node < 0)
+> +    node = grub_fdt_add_subnode (fdt, 0, "chosen");
+> +
+> +  if (node < 1)
+> +    goto failure;
+> +
+> +  /* Set initrd info */
+> +  if (initrd_start && initrd_end > initrd_start)
+> +    {
+> +      grub_dprintf ("linux", "Initrd @ %p-%p\n",
+> +		    (void *) initrd_start, (void *) initrd_end);
+> +
+> +      retval = grub_fdt_set_prop64 (fdt, node, "linux,initrd-start",
+> +				    initrd_start);
+> +      if (retval)
+> +	goto failure;
+> +      retval = grub_fdt_set_prop64 (fdt, node, "linux,initrd-end",
+> +				    initrd_end);
+> +      if (retval)
+> +	goto failure;
+> +    }
+> +
+> +  if (grub_fdt_install() != GRUB_ERR_NONE)
+> +    goto failure;
+> +
+> +  return GRUB_ERR_NONE;
+> +
+> +failure:
+> +  grub_fdt_unload();
+> +  return grub_error(GRUB_ERR_BAD_OS, "failed to install/update FDT");
+> +}
+> +
+> +grub_err_t
+> +grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
+> +{
+> +  grub_efi_memory_mapped_device_path_t *mempath;
+> +  grub_efi_handle_t image_handle;
+> +  grub_efi_boot_services_t *b;
+> +  grub_efi_status_t status;
+> +  grub_efi_loaded_image_t *loaded_image;
+> +  int len;
+> +
+> +  mempath = grub_malloc (2 * sizeof (grub_efi_memory_mapped_device_path_t));
+> +  if (!mempath)
+> +    return grub_errno;
+> +
+> +  mempath[0].header.type = GRUB_EFI_HARDWARE_DEVICE_PATH_TYPE;
+> +  mempath[0].header.subtype = GRUB_EFI_MEMORY_MAPPED_DEVICE_PATH_SUBTYPE;
+> +  mempath[0].header.length = grub_cpu_to_le16_compile_time (sizeof (*mempath));
+> +  mempath[0].memory_type = GRUB_EFI_LOADER_DATA;
+> +  mempath[0].start_address = addr;
+> +  mempath[0].end_address = addr + size;
+> +
+> +  mempath[1].header.type = GRUB_EFI_END_DEVICE_PATH_TYPE;
+> +  mempath[1].header.subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
+> +  mempath[1].header.length = sizeof (grub_efi_device_path_t);
+> +
+> +  b = grub_efi_system_table->boot_services;
+> +  status = b->load_image (0, grub_efi_image_handle,
+> +			  (grub_efi_device_path_t *) mempath,
+> +			  (void *) addr, size, &image_handle);
+> +  if (status != GRUB_EFI_SUCCESS)
+> +    return grub_error (GRUB_ERR_BAD_OS, "cannot load image");
+> +
+> +  grub_dprintf ("linux", "linux command line: '%s'\n", args);
+> +
+> +  /* Convert command line to UCS-2 */
+> +  loaded_image = grub_efi_get_loaded_image (image_handle);
+> +  loaded_image->load_options_size = len =
+> +    (grub_strlen (args) + 1) * sizeof (grub_efi_char16_t);
+> +  loaded_image->load_options =
+> +    grub_efi_allocate_any_pages (GRUB_EFI_BYTES_TO_PAGES (loaded_image->load_options_size));
+> +  if (!loaded_image->load_options)
+> +    return grub_errno;
+> +
+> +  loaded_image->load_options_size =
+> +    2 * grub_utf8_to_utf16 (loaded_image->load_options, len,
+> +			    (grub_uint8_t *) args, len, NULL);
+> +
+> +  grub_dprintf ("linux", "starting image %p\n", image_handle);
+> +  status = b->start_image (image_handle, 0, NULL);
+> +
+> +  /* When successful, not reached */
+> +  b->unload_image (image_handle);
+> +  grub_efi_free_pages ((grub_addr_t) loaded_image->load_options,
+> +		       GRUB_EFI_BYTES_TO_PAGES (loaded_image->load_options_size));
+> +
+> +  return grub_errno;
+> +}
+> +
+> +static grub_err_t
+> +grub_linux_boot (void)
+> +{
+> +  if (finalize_params_linux () != GRUB_ERR_NONE)
+> +    return grub_errno;
+> +
+> +  return (grub_arch_efi_linux_boot_image((grub_addr_t)kernel_addr,
+> +                                         kernel_size, linux_args));
+> +}
+> +
+> +static grub_err_t
+> +grub_linux_unload (void)
+> +{
+> +  grub_dl_unref (my_mod);
+> +  loaded = 0;
+> +  if (initrd_start)
+> +    grub_efi_free_pages ((grub_efi_physical_address_t) initrd_start,
+> +			 GRUB_EFI_BYTES_TO_PAGES (initrd_end - initrd_start));
+> +  initrd_start = initrd_end = 0;
+> +  grub_free (linux_args);
+> +  if (kernel_addr)
+> +    grub_efi_free_pages ((grub_addr_t) kernel_addr,
+> +			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
+> +  grub_fdt_unload ();
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +static grub_err_t
+> +grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+> +		 int argc, char *argv[])
+> +{
+> +  struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
+> +  int initrd_size, initrd_pages;
+> +  void *initrd_mem = NULL;
+> +
+> +  if (argc == 0)
+> +    {
+> +      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+> +      goto fail;
+> +    }
+> +
+> +  if (!loaded)
+> +    {
+> +      grub_error (GRUB_ERR_BAD_ARGUMENT,
+> +		  N_("you need to load the kernel first"));
+> +      goto fail;
+> +    }
+> +
+> +  if (grub_initrd_init (argc, argv, &initrd_ctx))
+> +    goto fail;
+> +
+> +  initrd_size = grub_get_initrd_size (&initrd_ctx);
+> +  grub_dprintf ("linux", "Loading initrd\n");
+> +
+> +  initrd_pages = (GRUB_EFI_BYTES_TO_PAGES (initrd_size));
+> +  initrd_mem = grub_efi_allocate_any_pages (initrd_pages);
+> +  if (!initrd_mem)
+> +    {
+> +      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
+> +      goto fail;
+> +    }
+> +
+> +  if (grub_initrd_load (&initrd_ctx, argv, initrd_mem))
+> +    goto fail;
+> +
+> +  initrd_start = (grub_addr_t) initrd_mem;
+> +  initrd_end = initrd_start + initrd_size;
+> +  grub_dprintf ("linux", "[addr=%p, size=0x%x]\n",
+> +		(void *) initrd_start, initrd_size);
+> +
+> + fail:
 
-s/2013/2018/ Please fix this here and in other places/patches.
+Please be consistent and use labels with one space before them everywhere.
+
+> +  grub_initrd_close (&initrd_ctx);
+> +  if (initrd_mem && !initrd_start)
+> +    grub_efi_free_pages ((grub_addr_t) initrd_mem, initrd_pages);
+> +
+> +  return grub_errno;
+> +}
+> +
+> +static grub_err_t
+> +grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+> +		int argc, char *argv[])
+> +{
+> +  grub_file_t file = 0;
+> +  struct linux_riscv_kernel_header lh;
+> +
+> +  grub_dl_ref (my_mod);
+> +
+> +  if (argc == 0)
+> +    {
+> +      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+> +      goto fail;
+> +    }
+> +
+> +  file = grub_file_open (argv[0], GRUB_FILE_TYPE_LINUX_KERNEL);
+> +  if (!file)
+> +    goto fail;
+> +
+> +  kernel_size = grub_file_size (file);
+> +
+> +  if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
+> +    return grub_errno;
+> +
+> +  if (grub_arch_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
+> +    goto fail;
+> +
+> +  grub_loader_unset();
+> +
+> +  grub_dprintf ("linux", "kernel file size: %lld\n", (long long) kernel_size);
+> +  kernel_addr = grub_efi_allocate_any_pages (GRUB_EFI_BYTES_TO_PAGES (kernel_size));
+> +  grub_dprintf ("linux", "kernel numpages: %lld\n",
+> +		(long long) GRUB_EFI_BYTES_TO_PAGES (kernel_size));
+> +  if (!kernel_addr)
+> +    {
+> +      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
+> +      goto fail;
+> +    }
+> +
+> +  grub_file_seek (file, 0);
+> +  if (grub_file_read (file, kernel_addr, kernel_size)
+> +      < (grub_int64_t) kernel_size)
+> +    {
+> +      if (!grub_errno)
+> +	grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"), argv[0]);
+> +      goto fail;
+> +    }
+> +
+> +  grub_dprintf ("linux", "kernel @ %p\n", kernel_addr);
+> +
+> +  cmdline_size = grub_loader_cmdline_size (argc, argv) + sizeof (LINUX_IMAGE);
+> +  linux_args = grub_malloc (cmdline_size);
+> +  if (!linux_args)
+> +    {
+> +      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
+> +      goto fail;
+> +    }
+> +  grub_memcpy (linux_args, LINUX_IMAGE, sizeof (LINUX_IMAGE));
+> +  grub_create_loader_cmdline (argc, argv,
+> +			      linux_args + sizeof (LINUX_IMAGE) - 1,
+> +			      cmdline_size,
+> +			      GRUB_VERIFY_KERNEL_CMDLINE);
+> +
+> +  if (grub_errno == GRUB_ERR_NONE)
+> +    {
+> +      grub_loader_set (grub_linux_boot, grub_linux_unload, 0);
+> +      loaded = 1;
+> +    }
+> +
+> +fail:
+> +  if (file)
+> +    grub_file_close (file);
+> +
+> +  if (grub_errno != GRUB_ERR_NONE)
+> +    {
+> +      grub_dl_unref (my_mod);
+> +      loaded = 0;
+> +    }
+> +
+> +  if (linux_args && !loaded)
+> +    grub_free (linux_args);
+> +
+> +  if (kernel_addr && !loaded)
+> +    grub_efi_free_pages ((grub_addr_t) kernel_addr,
+> +			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
+> +
+> +  return grub_errno;
+> +}
+> +
+> +
+
+Please drop this extra empty line.
 
 Daniel
 
