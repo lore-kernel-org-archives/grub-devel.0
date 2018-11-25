@@ -1,35 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gR2mB-0007qu-3e
-	for mharc-grub-devel@gnu.org; Sun, 25 Nov 2018 17:21:15 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:36410)
+	id 1gR3Pc-0005s2-Se
+	for mharc-grub-devel@gnu.org; Sun, 25 Nov 2018 18:02:00 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:46107)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gR2m6-0007qn-T0
-	for grub-devel@gnu.org; Sun, 25 Nov 2018 17:21:12 -0500
+	(envelope-from <agraf@suse.de>) id 1gR3Pa-0005qi-Ft
+	for grub-devel@gnu.org; Sun, 25 Nov 2018 18:01:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gR2m3-0004UA-Hj
-	for grub-devel@gnu.org; Sun, 25 Nov 2018 17:21:10 -0500
-Received: from mx2.suse.de ([195.135.220.15]:39052 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1gR3PS-00019w-IC
+	for grub-devel@gnu.org; Sun, 25 Nov 2018 18:01:56 -0500
+Received: from mx2.suse.de ([195.135.220.15]:46326 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gR2m3-0004Tc-7k
-	for grub-devel@gnu.org; Sun, 25 Nov 2018 17:21:07 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gR3PS-00019D-7L
+	for grub-devel@gnu.org; Sun, 25 Nov 2018 18:01:50 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 075FAAED6;
-	Sun, 25 Nov 2018 22:21:06 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id A20CFAFC3;
+	Sun, 25 Nov 2018 23:01:48 +0000 (UTC)
 Subject: Re: [PATCH v3 08/10] RISC-V: Add auxiliary files
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <dkiper@net-space.pl>
-Cc: David Abdurachmanov <david.abdurachmanov@gmail.com>, schwab@suse.de,
-	"greentime @ andestech . com" <greentime@andestech.com>,
-	leif.lindholm@linaro.org, atish.patra@wdc.com,
-	Michael Chang <mchang@suse.com>, Alistair Francis
-	<Alistair.Francis@wdc.com>, Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
-	Paul Walmsley <paul.walmsley@sifive.com>,
-	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
-	Bin Meng <bmeng.cn@gmail.com>
+To: "Auer, Lukas" <lukas.auer@aisec.fraunhofer.de>,
+	"grub-devel@gnu.org" <grub-devel@gnu.org>
+Cc: "pjones@redhat.com" <pjones@redhat.com>,
+	"paul.walmsley@sifive.com" <paul.walmsley@sifive.com>,
+	"Alistair.Francis@wdc.com" <Alistair.Francis@wdc.com>,
+	"bmeng.cn@gmail.com" <bmeng.cn@gmail.com>,
+	"greentime@andestech.com" <greentime@andestech.com>,
+	"schwab@suse.de" <schwab@suse.de>, "mchang@suse.com" <mchang@suse.com>, 
+	"leif.lindholm@linaro.org" <leif.lindholm@linaro.org>,
+	"david.abdurachmanov@gmail.com" <david.abdurachmanov@gmail.com>,
+	"atish.patra@wdc.com" <atish.patra@wdc.com>,
+	"rickchen36@gmail.com" <rickchen36@gmail.com>
 References: <20181114172739.51640-1-agraf@suse.de>
 	<20181114172739.51640-9-agraf@suse.de>
-	<20181121160205.mg36vr5xz3b5fuy3@tomti.i.net-space.pl>
+	<77525b96ca47831ed944837a65a8e68cdac6b6b0.camel@aisec.fraunhofer.de>
 From: Alexander Graf <agraf@suse.de>
 Openpgp: preference=signencrypt
 Autocrypt: addr=agraf@suse.de; prefer-encrypt=mutual; keydata=
@@ -84,15 +86,15 @@ Autocrypt: addr=agraf@suse.de; prefer-encrypt=mutual; keydata=
 	0gebQn/WLY3gqt6vCht2mdJztWPCL+r5kYodiYnpDXY/7SFr0+46QLRF1xG0J5UYGnz4koot
 	3173uxYy75CNZqYpqpLivEG6NXmGUNFypsbGuEhsAV2GWGyf0uT91XFE0SlRUxOMEHbLwwhP
 	iMLccbHM2Kdf238nBUehU8iIsw/q6BWWw60MXH4Rw/1yya6JYvIyaG8ytoKhv8zZ
-Message-ID: <859babb1-6cb1-cf4e-4883-53d74c37131c@suse.de>
-Date: Sun, 25 Nov 2018 23:21:03 +0100
+Message-ID: <b69683ff-926f-50c4-997d-98c75c905d1c@suse.de>
+Date: Mon, 26 Nov 2018 00:01:46 +0100
 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:60.0)
 	Gecko/20100101 Thunderbird/60.3.1
 MIME-Version: 1.0
-In-Reply-To: <20181121160205.mg36vr5xz3b5fuy3@tomti.i.net-space.pl>
+In-Reply-To: <77525b96ca47831ed944837a65a8e68cdac6b6b0.camel@aisec.fraunhofer.de>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic] [fuzzy]
 X-Received-From: 195.135.220.15
@@ -107,18 +109,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Nov 2018 22:21:12 -0000
+X-List-Received-Date: Sun, 25 Nov 2018 23:01:59 -0000
 
 
 
-On 21.11.18 17:02, Daniel Kiper wrote:
-> On Wed, Nov 14, 2018 at 06:27:37PM +0100, Alexander Graf wrote:
->> To support a new architecture we need to provide a few helper function=
-s
+On 17.11.18 23:51, Auer, Lukas wrote:
+> On Wed, 2018-11-14 at 18:27 +0100, Alexander Graf wrote:
+>> To support a new architecture we need to provide a few helper
+>> functions
 >> for memory, cache, timer, etc support.
 >>
->> This patch adds the remainders of those. Some bits are still disabled,
->> as I couldn't guarantee that we're always running on models / in modes
+>> This patch adds the remainders of those. Some bits are still
+>> disabled,
+>> as I couldn't guarantee that we're always running on models / in
+>> modes
 >> where the respective hardware is available.
 >>
 >> Signed-off-by: Alexander Graf <agraf@suse.de>
@@ -129,10 +133,11 @@ s
 >>
 >>   - Fix riscv32 target
 >> ---
->>  grub-core/kern/riscv/cache.c       | 64 +++++++++++++++++++++++++++++
+>>  grub-core/kern/riscv/cache.c       | 64
+>> +++++++++++++++++++++++++++++
 >>  grub-core/kern/riscv/cache_flush.S | 40 +++++++++++++++++++
->>  grub-core/kern/riscv/efi/init.c    | 82 +++++++++++++++++++++++++++++=
-+++++++++
+>>  grub-core/kern/riscv/efi/init.c    | 82
+>> ++++++++++++++++++++++++++++++++++++++
 >>  include/grub/riscv32/efi/memory.h  |  6 +++
 >>  include/grub/riscv32/time.h        | 28 +++++++++++++
 >>  include/grub/riscv32/types.h       | 34 ++++++++++++++++
@@ -150,8 +155,8 @@ s
 >>  create mode 100644 include/grub/riscv64/time.h
 >>  create mode 100644 include/grub/riscv64/types.h
 >>
->> diff --git a/grub-core/kern/riscv/cache.c b/grub-core/kern/riscv/cache=
-.c
+>> diff --git a/grub-core/kern/riscv/cache.c b/grub-
+>> core/kern/riscv/cache.c
 >> new file mode 100644
 >> index 000000000..15dbe6927
 >> --- /dev/null
@@ -160,14 +165,12 @@ s
 >> +/*
 >> + *  GRUB  --  GRand Unified Bootloader
 >> + *  Copyright (C) 2013  Free Software Foundation, Inc.
->=20
-> s/2013/2018/
->=20
 >> + *
 >> + *  GRUB is free software: you can redistribute it and/or modify
->> + *  it under the terms of the GNU General Public License as published=
- by
->> + *  the Free Software Foundation, either version 3 of the License, or
+>> + *  it under the terms of the GNU General Public License as
+>> published by
+>> + *  the Free Software Foundation, either version 3 of the License,
+>> or
 >> + *  (at your option) any later version.
 >> + *
 >> + *  GRUB is distributed in the hope that it will be useful,
@@ -175,7 +178,8 @@ s
 >> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 >> + *  GNU General Public License for more details.
 >> + *
->> + *  You should have received a copy of the GNU General Public License
+>> + *  You should have received a copy of the GNU General Public
+>> License
 >> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 >> + */
 >> +
@@ -188,16 +192,16 @@ s
 >> +/* Prototypes for asm functions. */
 >> +void grub_arch_clean_dcache_range (grub_addr_t beg, grub_addr_t end,
 >> +				   grub_size_t line_size);
->> +void grub_arch_invalidate_icache_range (grub_addr_t beg, grub_addr_t =
-end,
+>> +void grub_arch_invalidate_icache_range (grub_addr_t beg, grub_addr_t
+>> end,
 >> +					grub_size_t line_size);
 >> +
 >> +static void
 >> +probe_caches (void)
 >> +{
 >> +  /* TODO */
->> +  dlinesz =3D 32;
->> +  ilinesz =3D 32;
+>> +  dlinesz = 32;
+>> +  ilinesz = 32;
 >> +}
 >> +
 >> +void
@@ -205,15 +209,15 @@ end,
 >> +{
 >> +  grub_size_t start, end, max_align;
 >> +
->> +  if (dlinesz =3D=3D 0)
+>> +  if (dlinesz == 0)
 >> +    probe_caches();
->> +  if (dlinesz =3D=3D 0)
+>> +  if (dlinesz == 0)
 >> +    grub_fatal ("Unknown cache line size!");
 >> +
->> +  max_align =3D dlinesz > ilinesz ? dlinesz : ilinesz;
+>> +  max_align = dlinesz > ilinesz ? dlinesz : ilinesz;
 >> +
->> +  start =3D ALIGN_DOWN ((grub_size_t) address, max_align);
->> +  end =3D ALIGN_UP ((grub_size_t) address + len, max_align);
+>> +  start = ALIGN_DOWN ((grub_size_t) address, max_align);
+>> +  end = ALIGN_UP ((grub_size_t) address + len, max_align);
 >> +
 >> +  grub_arch_clean_dcache_range (start, end, dlinesz);
 >> +  grub_arch_invalidate_icache_range (start, end, ilinesz);
@@ -225,16 +229,9 @@ end,
 >> +  /* DMA incoherent devices not supported yet */
 >> +  if (address || len || 1)
 >> +    return;
->=20
-> I think that you can drop the code and leave the comment here.
-
-IIRC I had issues with some gcc versions that complained about unused
-arguments in that case.
-
->=20
 >> +}
->> diff --git a/grub-core/kern/riscv/cache_flush.S b/grub-core/kern/riscv=
-/cache_flush.S
+>> diff --git a/grub-core/kern/riscv/cache_flush.S b/grub-
+>> core/kern/riscv/cache_flush.S
 >> new file mode 100644
 >> index 000000000..033a8aac3
 >> --- /dev/null
@@ -245,9 +242,10 @@ arguments in that case.
 >> + *  Copyright (C) 2013  Free Software Foundation, Inc.
 >> + *
 >> + *  GRUB is free software: you can redistribute it and/or modify
->> + *  it under the terms of the GNU General Public License as published=
- by
->> + *  the Free Software Foundation, either version 3 of the License, or
+>> + *  it under the terms of the GNU General Public License as
+>> published by
+>> + *  the Free Software Foundation, either version 3 of the License,
+>> or
 >> + *  (at your option) any later version.
 >> + *
 >> + *  GRUB is distributed in the hope that it will be useful,
@@ -255,7 +253,8 @@ arguments in that case.
 >> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
 >> + *  GNU General Public License for more details.
 >> + *
->> + *  You should have received a copy of the GNU General Public License
+>> + *  You should have received a copy of the GNU General Public
+>> License
 >> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 >> + */
 >> +
@@ -271,12 +270,6 @@ arguments in that case.
 >> +// a0 - *beg (inclusive)
 >> +// a1 - *end (exclusive)
 >> +// a2 - line size
->=20
-> Please do not use "//" for comments.
-
-Ok.
-
->=20
 >> +FUNCTION(grub_arch_clean_dcache_range)
 >> +	// TODO
 >> +	ret
@@ -284,76 +277,19 @@ Ok.
 >> +// a0 - *beg (inclusive)
 >> +// a1 - *end (exclusive)
 >> +// a2 - line size
->=20
-> Ditto.
->=20
 >> +FUNCTION(grub_arch_invalidate_icache_range)
 >> +	// TODO
->=20
-> Ditto.
->=20
 >> +	ret
->> diff --git a/grub-core/kern/riscv/efi/init.c b/grub-core/kern/riscv/ef=
-i/init.c
->> new file mode 100644
->> index 000000000..199de08a7
->> --- /dev/null
->> +++ b/grub-core/kern/riscv/efi/init.c
->> @@ -0,0 +1,82 @@
->> +/* init.c - initialize a riscv-based EFI system */
->> +/*
->> + *  GRUB  --  GRand Unified Bootloader
->> + *  Copyright (C) 2013 Free Software Foundation, Inc.
->> + *
->> + *  GRUB is free software: you can redistribute it and/or modify
->> + *  it under the terms of the GNU General Public License as published=
- by
->> + *  the Free Software Foundation, either version 3 of the License, or
->> + *  (at your option) any later version.
->> + *
->> + *  GRUB is distributed in the hope that it will be useful,
->> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
->> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->> + *  GNU General Public License for more details.
->> + *
->> + *  You should have received a copy of the GNU General Public License
->> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
->> + */
->> +
->> +#include <grub/env.h>
->> +#include <grub/kernel.h>
->> +#include <grub/misc.h>
->> +#include <grub/mm.h>
->> +#include <grub/time.h>
->> +#include <grub/efi/efi.h>
->> +#include <grub/loader.h>
->> +
->> +static grub_uint64_t timer_frequency_in_khz;
->> +
->> +static grub_uint64_t
->> +grub_efi_get_time_ms (void)
->> +{
->> +  grub_uint64_t tmr;
->> +
->> +#if 0
->> +#if __riscv_xlen =3D=3D 64
->> +  asm volatile ("rdtime %0" : "=3Dr" (tmr));
->> +#else
->> +  grub_uint32_t lo, hi, tmp;
->> +  asm volatile (
->> +    "1:\n"
->> +    "rdtimeh %0\n"
->> +    "rdtime %1\n"
->> +    "rdtimeh %2\n"
->> +    "bne %0, %2, 1b"
->> +    : "=3D&r" (hi), "=3D&r" (lo), "=3D&r" (tmp));
->> +  tmr =3D ((u64)hi << 32) | lo;
->> +#endif
->=20
-> I would drop this piece of dead code.
+> 
+> You can use fence.i here to synchronize writes to instruction memory
+> with instruction fetches. Essentially a instruction cache flush, but
+> different processors may choose different implementations for it.
 
-I'd much rather revive the dead code and drop the hack :). Thanks for
-spotting it!
+I suppose that one is implemented by every reasonable core? I'll add it
+then :).
+
+
+Thanks!
 
 Alex
 
