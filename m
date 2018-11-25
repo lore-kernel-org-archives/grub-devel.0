@@ -1,37 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gR3Pc-0005s2-Se
-	for mharc-grub-devel@gnu.org; Sun, 25 Nov 2018 18:02:00 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:46107)
+	id 1gR3Ty-00080l-Vx
+	for mharc-grub-devel@gnu.org; Sun, 25 Nov 2018 18:06:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:47032)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gR3Pa-0005qi-Ft
-	for grub-devel@gnu.org; Sun, 25 Nov 2018 18:01:59 -0500
+	(envelope-from <agraf@suse.de>) id 1gR3Tv-000806-Bu
+	for grub-devel@gnu.org; Sun, 25 Nov 2018 18:06:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gR3PS-00019w-IC
-	for grub-devel@gnu.org; Sun, 25 Nov 2018 18:01:56 -0500
-Received: from mx2.suse.de ([195.135.220.15]:46326 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1gR3Tr-0002p7-Cp
+	for grub-devel@gnu.org; Sun, 25 Nov 2018 18:06:27 -0500
+Received: from mx2.suse.de ([195.135.220.15]:46832 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gR3PS-00019D-7L
-	for grub-devel@gnu.org; Sun, 25 Nov 2018 18:01:50 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gR3Tr-0002op-2x
+	for grub-devel@gnu.org; Sun, 25 Nov 2018 18:06:23 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id A20CFAFC3;
-	Sun, 25 Nov 2018 23:01:48 +0000 (UTC)
-Subject: Re: [PATCH v3 08/10] RISC-V: Add auxiliary files
-To: "Auer, Lukas" <lukas.auer@aisec.fraunhofer.de>,
-	"grub-devel@gnu.org" <grub-devel@gnu.org>
-Cc: "pjones@redhat.com" <pjones@redhat.com>,
-	"paul.walmsley@sifive.com" <paul.walmsley@sifive.com>,
-	"Alistair.Francis@wdc.com" <Alistair.Francis@wdc.com>,
-	"bmeng.cn@gmail.com" <bmeng.cn@gmail.com>,
-	"greentime@andestech.com" <greentime@andestech.com>,
-	"schwab@suse.de" <schwab@suse.de>, "mchang@suse.com" <mchang@suse.com>, 
-	"leif.lindholm@linaro.org" <leif.lindholm@linaro.org>,
-	"david.abdurachmanov@gmail.com" <david.abdurachmanov@gmail.com>,
-	"atish.patra@wdc.com" <atish.patra@wdc.com>,
-	"rickchen36@gmail.com" <rickchen36@gmail.com>
+	by mx1.suse.de (Postfix) with ESMTP id 33578AC24;
+	Sun, 25 Nov 2018 23:06:21 +0000 (UTC)
+Subject: Re: [PATCH v3 09/10] RISC-V: Add to build system
+To: Bin Meng <bmeng.cn@gmail.com>
+Cc: grub-devel@gnu.org, Leif Lindholm <leif.lindholm@linaro.org>,
+	pjones@redhat.com, paul.walmsley@sifive.com,
+	David Abdurachmanov <david.abdurachmanov@gmail.com>, atish.patra@wdc.com,
+	schwab@suse.de, mchang@suse.com, Alistair.Francis@wdc.com,
+	Lukas Auer <lukas.auer@aisec.fraunhofer.de>, greentime@andestech.com,
+	rickchen36@gmail.com
 References: <20181114172739.51640-1-agraf@suse.de>
-	<20181114172739.51640-9-agraf@suse.de>
-	<77525b96ca47831ed944837a65a8e68cdac6b6b0.camel@aisec.fraunhofer.de>
+	<20181114172739.51640-10-agraf@suse.de>
+	<CAEUhbmUkkG7poJ5jJO=M-sA3Ga2dRikKiLjtEmgWxFmikVZM1Q@mail.gmail.com>
 From: Alexander Graf <agraf@suse.de>
 Openpgp: preference=signencrypt
 Autocrypt: addr=agraf@suse.de; prefer-encrypt=mutual; keydata=
@@ -86,12 +81,12 @@ Autocrypt: addr=agraf@suse.de; prefer-encrypt=mutual; keydata=
 	0gebQn/WLY3gqt6vCht2mdJztWPCL+r5kYodiYnpDXY/7SFr0+46QLRF1xG0J5UYGnz4koot
 	3173uxYy75CNZqYpqpLivEG6NXmGUNFypsbGuEhsAV2GWGyf0uT91XFE0SlRUxOMEHbLwwhP
 	iMLccbHM2Kdf238nBUehU8iIsw/q6BWWw60MXH4Rw/1yya6JYvIyaG8ytoKhv8zZ
-Message-ID: <b69683ff-926f-50c4-997d-98c75c905d1c@suse.de>
-Date: Mon, 26 Nov 2018 00:01:46 +0100
+Message-ID: <61366762-2485-7cbe-6317-c7f80abfcf38@suse.de>
+Date: Mon, 26 Nov 2018 00:06:19 +0100
 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:60.0)
 	Gecko/20100101 Thunderbird/60.3.1
 MIME-Version: 1.0
-In-Reply-To: <77525b96ca47831ed944837a65a8e68cdac6b6b0.camel@aisec.fraunhofer.de>
+In-Reply-To: <CAEUhbmUkkG7poJ5jJO=M-sA3Ga2dRikKiLjtEmgWxFmikVZM1Q@mail.gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
@@ -109,23 +104,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Nov 2018 23:01:59 -0000
+X-List-Received-Date: Sun, 25 Nov 2018 23:06:28 -0000
 
 
 
-On 17.11.18 23:51, Auer, Lukas wrote:
-> On Wed, 2018-11-14 at 18:27 +0100, Alexander Graf wrote:
->> To support a new architecture we need to provide a few helper
->> functions
->> for memory, cache, timer, etc support.
+On 18.11.18 12:41, Bin Meng wrote:
+> Hi Alex,
+> 
+> On Thu, Nov 15, 2018 at 1:27 AM Alexander Graf <agraf@suse.de> wrote:
 >>
->> This patch adds the remainders of those. Some bits are still
->> disabled,
->> as I couldn't guarantee that we're always running on models / in
->> modes
->> where the respective hardware is available.
+>> This patch adds support for RISC-V to the grub build system. With this
+>> patch, I can successfully build grub on RISC-V as a UEFI application.
 >>
 >> Signed-off-by: Alexander Graf <agraf@suse.de>
+>> Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 >>
 >> ---
 >>
@@ -133,163 +125,114 @@ On 17.11.18 23:51, Auer, Lukas wrote:
 >>
 >>   - Fix riscv32 target
 >> ---
->>  grub-core/kern/riscv/cache.c       | 64
->> +++++++++++++++++++++++++++++
->>  grub-core/kern/riscv/cache_flush.S | 40 +++++++++++++++++++
->>  grub-core/kern/riscv/efi/init.c    | 82
->> ++++++++++++++++++++++++++++++++++++++
->>  include/grub/riscv32/efi/memory.h  |  6 +++
->>  include/grub/riscv32/time.h        | 28 +++++++++++++
->>  include/grub/riscv32/types.h       | 34 ++++++++++++++++
->>  include/grub/riscv64/efi/memory.h  |  6 +++
->>  include/grub/riscv64/time.h        | 28 +++++++++++++
->>  include/grub/riscv64/types.h       | 34 ++++++++++++++++
->>  9 files changed, 322 insertions(+)
->>  create mode 100644 grub-core/kern/riscv/cache.c
->>  create mode 100644 grub-core/kern/riscv/cache_flush.S
->>  create mode 100644 grub-core/kern/riscv/efi/init.c
->>  create mode 100644 include/grub/riscv32/efi/memory.h
->>  create mode 100644 include/grub/riscv32/time.h
->>  create mode 100644 include/grub/riscv32/types.h
->>  create mode 100644 include/grub/riscv64/efi/memory.h
->>  create mode 100644 include/grub/riscv64/time.h
->>  create mode 100644 include/grub/riscv64/types.h
+>>  configure.ac                 | 28 ++++++++++++++++++++++++++--
+>>  gentpl.py                    | 11 +++++++----
+>>  grub-core/Makefile.am        | 12 ++++++++++++
+>>  grub-core/Makefile.core.def  | 29 +++++++++++++++++++++++++++++
+>>  grub-core/commands/file.c    | 14 +++++++++++++-
+>>  grub-core/kern/compiler-rt.c |  6 ++++--
+>>  grub-core/kern/efi/mm.c      |  2 +-
+>>  grub-core/kern/emu/cache.c   |  6 ++++++
+>>  grub-core/kern/emu/cache_s.S |  1 +
+>>  grub-core/kern/emu/lite.c    |  2 ++
+>>  grub-core/lib/efi/halt.c     |  3 ++-
+>>  grub-core/lib/setjmp.S       |  2 ++
+>>  include/grub/compiler-rt.h   | 12 ++++++++----
+>>  include/grub/efi/api.h       |  3 ++-
+>>  include/grub/efi/efi.h       |  2 +-
+>>  include/grub/misc.h          |  3 ++-
+>>  include/grub/util/install.h  |  2 ++
+>>  util/grub-install-common.c   |  2 ++
+>>  util/grub-install.c          | 28 ++++++++++++++++++++++++++++
+>>  util/grub-mknetdir.c         |  4 +++-
+>>  util/grub-mkrescue.c         | 16 +++++++++++++++-
+>>  util/mkimage.c               | 32 ++++++++++++++++++++++++++++++++
+>>  22 files changed, 200 insertions(+), 20 deletions(-)
 >>
->> diff --git a/grub-core/kern/riscv/cache.c b/grub-
->> core/kern/riscv/cache.c
->> new file mode 100644
->> index 000000000..15dbe6927
->> --- /dev/null
->> +++ b/grub-core/kern/riscv/cache.c
->> @@ -0,0 +1,64 @@
->> +/*
->> + *  GRUB  --  GRand Unified Bootloader
->> + *  Copyright (C) 2013  Free Software Foundation, Inc.
->> + *
->> + *  GRUB is free software: you can redistribute it and/or modify
->> + *  it under the terms of the GNU General Public License as
->> published by
->> + *  the Free Software Foundation, either version 3 of the License,
->> or
->> + *  (at your option) any later version.
->> + *
->> + *  GRUB is distributed in the hope that it will be useful,
->> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
->> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->> + *  GNU General Public License for more details.
->> + *
->> + *  You should have received a copy of the GNU General Public
->> License
->> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
->> + */
->> +
->> +#include <grub/cache.h>
->> +#include <grub/misc.h>
->> +
->> +static grub_int64_t dlinesz;
->> +static grub_int64_t ilinesz;
->> +
->> +/* Prototypes for asm functions. */
->> +void grub_arch_clean_dcache_range (grub_addr_t beg, grub_addr_t end,
->> +				   grub_size_t line_size);
->> +void grub_arch_invalidate_icache_range (grub_addr_t beg, grub_addr_t
->> end,
->> +					grub_size_t line_size);
->> +
->> +static void
->> +probe_caches (void)
->> +{
->> +  /* TODO */
->> +  dlinesz = 32;
->> +  ilinesz = 32;
->> +}
->> +
->> +void
->> +grub_arch_sync_caches (void *address, grub_size_t len)
->> +{
->> +  grub_size_t start, end, max_align;
->> +
->> +  if (dlinesz == 0)
->> +    probe_caches();
->> +  if (dlinesz == 0)
->> +    grub_fatal ("Unknown cache line size!");
->> +
->> +  max_align = dlinesz > ilinesz ? dlinesz : ilinesz;
->> +
->> +  start = ALIGN_DOWN ((grub_size_t) address, max_align);
->> +  end = ALIGN_UP ((grub_size_t) address + len, max_align);
->> +
->> +  grub_arch_clean_dcache_range (start, end, dlinesz);
->> +  grub_arch_invalidate_icache_range (start, end, ilinesz);
->> +}
->> +
->> +void
->> +grub_arch_sync_dma_caches (volatile void *address, grub_size_t len)
->> +{
->> +  /* DMA incoherent devices not supported yet */
->> +  if (address || len || 1)
->> +    return;
->> +}
->> diff --git a/grub-core/kern/riscv/cache_flush.S b/grub-
->> core/kern/riscv/cache_flush.S
->> new file mode 100644
->> index 000000000..033a8aac3
->> --- /dev/null
->> +++ b/grub-core/kern/riscv/cache_flush.S
->> @@ -0,0 +1,40 @@
->> +/*
->> + *  GRUB  --  GRand Unified Bootloader
->> + *  Copyright (C) 2013  Free Software Foundation, Inc.
->> + *
->> + *  GRUB is free software: you can redistribute it and/or modify
->> + *  it under the terms of the GNU General Public License as
->> published by
->> + *  the Free Software Foundation, either version 3 of the License,
->> or
->> + *  (at your option) any later version.
->> + *
->> + *  GRUB is distributed in the hope that it will be useful,
->> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
->> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
->> + *  GNU General Public License for more details.
->> + *
->> + *  You should have received a copy of the GNU General Public
->> License
->> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
->> + */
->> +
->> +#include <grub/symbol.h>
->> +
->> +	.file	"cache_flush.S"
->> +	.text
->> +
->> +/*
->> + * Simple cache maintenance functions
->> + */
->> +
->> +// a0 - *beg (inclusive)
->> +// a1 - *end (exclusive)
->> +// a2 - line size
->> +FUNCTION(grub_arch_clean_dcache_range)
->> +	// TODO
->> +	ret
->> +
->> +// a0 - *beg (inclusive)
->> +// a1 - *end (exclusive)
->> +// a2 - line size
->> +FUNCTION(grub_arch_invalidate_icache_range)
->> +	// TODO
->> +	ret
 > 
-> You can use fence.i here to synchronize writes to instruction memory
-> with instruction fetches. Essentially a instruction cache flush, but
-> different processors may choose different implementations for it.
+> Reviewed-by: Bin Meng <bmeng.cn@gmail.com>
+> Tested-by: Bin Meng <bmeng.cn@gmail.com>
+> 
+> But please see one comment below:
+> 
+>> diff --git a/configure.ac b/configure.ac
+>> index 5e63c4af3..2cc2ffb2c 100644
+>> --- a/configure.ac
+>> +++ b/configure.ac
+>> @@ -104,6 +104,12 @@ case "$target_cpu" in
+>>    aarch64*)
+>>                 target_cpu=arm64
+>>                 ;;
+>> +  riscv32*)
+>> +               target_cpu=riscv32
+>> +               ;;
+>> +  riscv64*)
+>> +               target_cpu=riscv64
+>> +               ;;
+>>  esac
+>>
+>>  # Specify the platform (such as firmware).
+>> @@ -127,6 +133,8 @@ if test "x$with_platform" = x; then
+>>      ia64-*) platform=efi ;;
+>>      arm-*) platform=uboot ;;
+>>      arm64-*) platform=efi ;;
+>> +    riscv32-*) platform=efi ;;
+>> +    riscv64-*) platform=efi ;;
+>>      *)
+>>        AC_MSG_WARN([unsupported CPU: "$target_cpu" - only building utilities])
+>>        platform=none
+>> @@ -174,6 +182,8 @@ case "$target_cpu"-"$platform" in
+>>    arm-coreboot) ;;
+>>    arm-efi) ;;
+>>    arm64-efi) ;;
+>> +  riscv32-efi) ;;
+>> +  riscv64-efi) ;;
+>>    *-emu) ;;
+>>    *-none) ;;
+>>    *) AC_MSG_ERROR([platform "$platform" is not supported for target CPU "$target_cpu"]) ;;
+>> @@ -826,6 +836,16 @@ if test x"$platform" != xemu ; then
+>>         AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+>>                          [grub_cv_target_cc_soft_float="-mgeneral-regs-only"], [])
+>>      fi
+>> +    if test "x$target_cpu" = xriscv32; then
+>> +       CFLAGS="$TARGET_CFLAGS -march=rv32imac -mabi=ilp32 -Werror"
+>> +       AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+>> +                        [grub_cv_target_cc_soft_float="-march=rv32imac -mabi=ilp32"], [])
+>> +    fi
+>> +    if test "x$target_cpu" = xriscv64; then
+>> +       CFLAGS="$TARGET_CFLAGS -march=rv64imac -mabi=lp64 -Werror"
+>> +       AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+>> +                        [grub_cv_target_cc_soft_float="-march=rv64imac -mabi=lp64"], [])
+>> +    fi
+>>      if test "x$target_cpu" = xia64; then
+>>         CFLAGS="$TARGET_CFLAGS -mno-inline-float-divide -mno-inline-sqrt -Werror"
+>>         AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+>> @@ -1141,7 +1161,7 @@ AC_SUBST(TARGET_LDFLAGS_OLDMAGIC)
+>>
+>>  LDFLAGS="$TARGET_LDFLAGS"
+>>
+>> -if test "$target_cpu" = x86_64 || test "$target_cpu" = sparc64 ; then
+>> +if test "$target_cpu" = x86_64 || test "$target_cpu" = sparc64 || test "$target_cpu" = riscv64 ; then
+>>    # Use large model to support 4G memory
+>>    AC_CACHE_CHECK([whether option -mcmodel=large works], grub_cv_cc_mcmodel, [
+>>      CFLAGS="$TARGET_CFLAGS -mcmodel=large"
+>> @@ -1151,7 +1171,7 @@ if test "$target_cpu" = x86_64 || test "$target_cpu" = sparc64 ; then
+>>    ])
+>>    if test "x$grub_cv_cc_mcmodel" = xyes; then
+>>      TARGET_CFLAGS="$TARGET_CFLAGS -mcmodel=large"
+>> -  elif test "$target_cpu" = sparc64; then
+>> +  elif test "$target_cpu" = sparc64 || test "$target_cpu" = riscv64; then
+>>      TARGET_CFLAGS="$TARGET_CFLAGS -mcmodel=medany"
+> 
+> The patch does not indicate the code model explicitly for riscv32.
+> It's better we pass the -mcmodel=medlow (suitable for riscv32) to the
+> compiler in case the compiler is configured with a different code
+> model by default.
 
-I suppose that one is implemented by every reasonable core? I'll add it
-then :).
+I'm afraid there is no other model?
 
+  https://gcc.gnu.org/onlinedocs/gcc/RISC-V-Options.html
 
-Thanks!
 
 Alex
 
