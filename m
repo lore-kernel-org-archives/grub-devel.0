@@ -1,66 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gR5Nu-0007Ad-CT
-	for mharc-grub-devel@gnu.org; Sun, 25 Nov 2018 20:08:22 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44056)
+	id 1gR9hC-00034C-KD
+	for mharc-grub-devel@gnu.org; Mon, 26 Nov 2018 00:44:34 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:44887)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bmeng.cn@gmail.com>) id 1gR5Nr-0007AU-HT
-	for grub-devel@gnu.org; Sun, 25 Nov 2018 20:08:20 -0500
+	(envelope-from <matthewgarrett@google.com>) id 1gR9hB-000346-9m
+	for grub-devel@gnu.org; Mon, 26 Nov 2018 00:44:33 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bmeng.cn@gmail.com>) id 1gR5No-0002mh-Gy
-	for grub-devel@gnu.org; Sun, 25 Nov 2018 20:08:19 -0500
-Received: from mail-ed1-x541.google.com ([2a00:1450:4864:20::541]:44591)
+	(envelope-from <matthewgarrett@google.com>) id 1gR9hA-0005K5-Js
+	for grub-devel@gnu.org; Mon, 26 Nov 2018 00:44:33 -0500
+Received: from mail-it1-x141.google.com ([2607:f8b0:4864:20::141]:35465)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <bmeng.cn@gmail.com>) id 1gR5No-0002mG-AW
-	for grub-devel@gnu.org; Sun, 25 Nov 2018 20:08:16 -0500
-Received: by mail-ed1-x541.google.com with SMTP id y56so14377769edd.11
-	for <grub-devel@gnu.org>; Sun, 25 Nov 2018 17:08:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	(Exim 4.71) (envelope-from <matthewgarrett@google.com>)
+	id 1gR9hA-0005I5-F4
+	for grub-devel@gnu.org; Mon, 26 Nov 2018 00:44:32 -0500
+Received: by mail-it1-x141.google.com with SMTP id p197so200069itp.0
+	for <grub-devel@gnu.org>; Sun, 25 Nov 2018 21:44:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
 	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=6Kv3UAV2cX7V+lZK9ASbrTHM1dieyTVRmdGxWQHBdgE=;
-	b=eiT70pxrE70yDozm8gDLJh4byTYXc1o5zRf83e7mLs3aRabL84141XAX7dgS7oWudG
-	k+XpNFC5r+qjs0MNcr6aqtrglHzC/hURljhbHwckYOPErHGzla2PLJY6SVIjBWBG8OcD
-	ABTmHsDC0UP/MY84HY+BDWHWWIw0yTpH2VYj9DW4wZ0nQUN/RF8n/AjXOazlM0wCW3GD
-	egSadpRht/LkloqIJXUbrc/XZC/dvK6Sajj9aBsZqI5B2dQz60sVuCmzmjvPy90gyEME
-	997NSqaYEyu52XrsBkXnHm869YOXiuNrMmU0IMlSmC+5JHJwvBi0XVsNxzfE29JGjjTI
-	166g==
+	:cc; bh=L1rLSq3Ybe8fZ9+OCNdqv3heklr45A8EyuO2mzgCEg8=;
+	b=tLByBM/SLUhIDuBGM31KAwlwAF7a3ITVSONOu5AwU6J6rDUGA+eInUmLdz3BZ82sMo
+	vNAIOzr7EmFfmgtaBQMT0OSB5Eqg5fC0pal9kwVcbDCtXeZttZXFM0ZKazZCthA4jPoI
+	JnUMmXOqteBZrLQ4YlVdIGnTff1erKvrJXM6Tk0vO9c2vKWWRWeyqkVwxRq55RtxfPdX
+	s7O1OuI12OjuFTOLwgqNA5HD+juzzmuUMPDOG86LlXJtQs7ng/vva6madb9VcFvaaxkw
+	54G+PKKSE/nzEJsMxDRr8gUUvH3a/aqwQy1SL+31FzmMaVzbqLHLfcNTon7h4L0h1HwV
+	9bHg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to:cc;
-	bh=6Kv3UAV2cX7V+lZK9ASbrTHM1dieyTVRmdGxWQHBdgE=;
-	b=Ydia4ihgFHmY6z3mdz700z6c4pFbluHyjN+BCsdpZvR3JkkZxTAuQmmJ1bIUuQ4Vv8
-	xuDcTAyk5QlxAbX0yyJnVoH5nhJN6BqFg8uLg1bLolPetWyGquq2KmeAoHJpjYsJ0n7H
-	ZRvJLuRj3BbGcrQBlZj2ry8HgX5/bLKW11gqftoi/yggsdfqwaDBp9EJSQfJ3WGCY9Q1
-	ACebDAm33G6sd9H67JBzbEoliOWOXbretVdLETnlF8zNzDZo5nUgU8FMXtaEG5qzBbK1
-	gvG0kBqElaQTBt7fh2cTioZA2vjiczdr7t5sAeuqXWIsmYber8YCnLYk+IkaCBafJBN6
-	vD3A==
-X-Gm-Message-State: AGRZ1gLlJGz6XSTm1jh8SyTIb8CFyi2Wobj/taOwTOMhgx6ZUrnVjtVY
-	z2orPzgPjl0O3++vLBhoYd04yxpxR/yRpgUxIo8=
-X-Google-Smtp-Source: AJdET5euEs9o2W/WdVPLo2L+LCNsXffJTdu4vW1IJ2D+nRX169gO7Q5jhO7cigx7xe3WZe1ItIi90NLrmaZ03d+FJ8k=
-X-Received: by 2002:a17:906:518b:: with SMTP id
-	y11-v6mr18557159ejk.184.1543194494821; 
-	Sun, 25 Nov 2018 17:08:14 -0800 (PST)
+	bh=L1rLSq3Ybe8fZ9+OCNdqv3heklr45A8EyuO2mzgCEg8=;
+	b=hpmEvsb2OP70HlASR7EQrOnJeG0LKH6stqCL74/nawXgOE+tnOHqkAdDiQ4JCa8/9E
+	a1NVnYFjvfgxKvc7Pivmd6v2XkLadaycqwl0spuBvW/+qkpAbfEjwn352K2yREKMZsDZ
+	sVsOzifhbbyx4WDfePoiJaOnJ83TsQ+2IzT2Bys2qZMkioGNUZGNRgaN9ld/HYbyYjfH
+	fX8keLTcrYVgY+Pt5LP+d2I/W0JxuLOEAN7jb8tgJHn7Yjv8YWGpUS8A0+ul4tsvhNxG
+	Nk2r+yxb7uIIMRLXjdSKNZMLnX6HZdo6b0rsN2p41YBOlzVNetHXe8W93T9xmi/BXNxJ
+	DY6g==
+X-Gm-Message-State: AA+aEWZQrWTBuhoBWbdwsJfcQbq5hVh6vqCdSwagqg039qoJuk3PcoxY
+	d3SPMiZam0iRwKbn/ozHPAzz2u7HJCxLuTKXK171/w==
+X-Google-Smtp-Source: AFSGD/VEWnA6rgC/S6Sz1R14ZODNU4bVuE29JSLbVWt5tXQH4FduN3+FA5SrIsTByQkSY1iJ2B4AAYEJXu3Z0mnR/bc=
+X-Received: by 2002:a05:660c:b48:: with SMTP id
+	m8mr21564695itl.114.1543211069978; 
+	Sun, 25 Nov 2018 21:44:29 -0800 (PST)
 MIME-Version: 1.0
-References: <20181114172739.51640-1-agraf@suse.de>
-	<20181114172739.51640-10-agraf@suse.de>
-	<CAEUhbmUkkG7poJ5jJO=M-sA3Ga2dRikKiLjtEmgWxFmikVZM1Q@mail.gmail.com>
-	<61366762-2485-7cbe-6317-c7f80abfcf38@suse.de>
-In-Reply-To: <61366762-2485-7cbe-6317-c7f80abfcf38@suse.de>
-From: Bin Meng <bmeng.cn@gmail.com>
-Date: Mon, 26 Nov 2018 09:08:03 +0800
-Message-ID: <CAEUhbmWzWyRmU+2JbgkmwmEYR=jk7JE0mxrY21LRcES-sdeFVQ@mail.gmail.com>
-Subject: Re: [PATCH v3 09/10] RISC-V: Add to build system
-To: Alexander Graf <agraf@suse.de>
-Cc: grub-devel@gnu.org, Leif Lindholm <leif.lindholm@linaro.org>,
-	pjones@redhat.com, paul.walmsley@sifive.com,
-	David Abdurachmanov <david.abdurachmanov@gmail.com>, 
-	atish.patra@wdc.com, schwab@suse.de, mchang@suse.com, 
-	Alistair.Francis@wdc.com, Lukas Auer <lukas.auer@aisec.fraunhofer.de>, 
-	greentime@andestech.com, rickchen36@gmail.com
+References: <20181114232454.45350-1-matthewgarrett@google.com>
+	<20181114232454.45350-2-matthewgarrett@google.com>
+	<eee82a8a-d680-477e-34ba-6c3b44fff6ff@gmail.com>
+	<CACdnJut=1Z=_qXWCLt4o9TDM+FM9VVK62Mi-D_33-HBbQXrH=w@mail.gmail.com>
+In-Reply-To: <CACdnJut=1Z=_qXWCLt4o9TDM+FM9VVK62Mi-D_33-HBbQXrH=w@mail.gmail.com>
+From: Matthew Garrett <mjg59@google.com>
+Date: Mon, 26 Nov 2018 16:44:18 +1100
+Message-ID: <CACdnJus_ORNs=pAdtefEjG8-u9Ppzz5A9QA8tU-c12hCxqfREA@mail.gmail.com>
+Subject: Re: [PATCH V2 2/3] verifiers: Core TPM support
+To: dpsmith.dev@gmail.com
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	Philip Tricca <flihp@twobit.us>, dpsmith@apertussolutions.com
 Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::541
+X-Received-From: 2607:f8b0:4864:20::141
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -72,144 +69,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 26 Nov 2018 01:08:20 -0000
+X-List-Received-Date: Mon, 26 Nov 2018 05:44:33 -0000
 
-Hi Alex,
+On Tue, Nov 20, 2018 at 10:59 AM Matthew Garrett <mjg59@google.com> wrote:
+>
+> On Mon, Nov 19, 2018 at 1:13 AM Daniel P. Smith <dpsmith.dev@gmail.com> wrote:
+> >
+> > It would be great if the TPM commands that are using EFI protocol and
+> > exposed to TPM command module be name spaced under efi, e.g.
+> > grub_efi_tpm_log_event. As I lay in a TIS implementation, I can mimic a
+> > similar set of tis name spaced functions that can be #ifdef/#else (or
+> > any other mechanism GRUB maintainer's would prefer) switched between EFI
+> > and TIS.
+>
+> I'm a little confused - if it's #ifdefed then surely there's no
+> namespace collision (because only one implementation can be built at
+> once)? If the goal is to allow one binary to support multiple
+> implementations then that's not impossible, but it's going to require
+> runtime registration of TPM callbacks rather than simply namespacing
+> stuff.
 
-On Mon, Nov 26, 2018 at 7:06 AM Alexander Graf <agraf@suse.de> wrote:
->
->
->
-> On 18.11.18 12:41, Bin Meng wrote:
-> > Hi Alex,
-> >
-> > On Thu, Nov 15, 2018 at 1:27 AM Alexander Graf <agraf@suse.de> wrote:
-> >>
-> >> This patch adds support for RISC-V to the grub build system. With this
-> >> patch, I can successfully build grub on RISC-V as a UEFI application.
-> >>
-> >> Signed-off-by: Alexander Graf <agraf@suse.de>
-> >> Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-> >>
-> >> ---
-> >>
-> >> v2 -> v3:
-> >>
-> >>   - Fix riscv32 target
-> >> ---
-> >>  configure.ac                 | 28 ++++++++++++++++++++++++++--
-> >>  gentpl.py                    | 11 +++++++----
-> >>  grub-core/Makefile.am        | 12 ++++++++++++
-> >>  grub-core/Makefile.core.def  | 29 +++++++++++++++++++++++++++++
-> >>  grub-core/commands/file.c    | 14 +++++++++++++-
-> >>  grub-core/kern/compiler-rt.c |  6 ++++--
-> >>  grub-core/kern/efi/mm.c      |  2 +-
-> >>  grub-core/kern/emu/cache.c   |  6 ++++++
-> >>  grub-core/kern/emu/cache_s.S |  1 +
-> >>  grub-core/kern/emu/lite.c    |  2 ++
-> >>  grub-core/lib/efi/halt.c     |  3 ++-
-> >>  grub-core/lib/setjmp.S       |  2 ++
-> >>  include/grub/compiler-rt.h   | 12 ++++++++----
-> >>  include/grub/efi/api.h       |  3 ++-
-> >>  include/grub/efi/efi.h       |  2 +-
-> >>  include/grub/misc.h          |  3 ++-
-> >>  include/grub/util/install.h  |  2 ++
-> >>  util/grub-install-common.c   |  2 ++
-> >>  util/grub-install.c          | 28 ++++++++++++++++++++++++++++
-> >>  util/grub-mknetdir.c         |  4 +++-
-> >>  util/grub-mkrescue.c         | 16 +++++++++++++++-
-> >>  util/mkimage.c               | 32 ++++++++++++++++++++++++++++++++
-> >>  22 files changed, 200 insertions(+), 20 deletions(-)
-> >>
-> >
-> > Reviewed-by: Bin Meng <bmeng.cn@gmail.com>
-> > Tested-by: Bin Meng <bmeng.cn@gmail.com>
-> >
-> > But please see one comment below:
-> >
-> >> diff --git a/configure.ac b/configure.ac
-> >> index 5e63c4af3..2cc2ffb2c 100644
-> >> --- a/configure.ac
-> >> +++ b/configure.ac
-> >> @@ -104,6 +104,12 @@ case "$target_cpu" in
-> >>    aarch64*)
-> >>                 target_cpu=arm64
-> >>                 ;;
-> >> +  riscv32*)
-> >> +               target_cpu=riscv32
-> >> +               ;;
-> >> +  riscv64*)
-> >> +               target_cpu=riscv64
-> >> +               ;;
-> >>  esac
-> >>
-> >>  # Specify the platform (such as firmware).
-> >> @@ -127,6 +133,8 @@ if test "x$with_platform" = x; then
-> >>      ia64-*) platform=efi ;;
-> >>      arm-*) platform=uboot ;;
-> >>      arm64-*) platform=efi ;;
-> >> +    riscv32-*) platform=efi ;;
-> >> +    riscv64-*) platform=efi ;;
-> >>      *)
-> >>        AC_MSG_WARN([unsupported CPU: "$target_cpu" - only building utilities])
-> >>        platform=none
-> >> @@ -174,6 +182,8 @@ case "$target_cpu"-"$platform" in
-> >>    arm-coreboot) ;;
-> >>    arm-efi) ;;
-> >>    arm64-efi) ;;
-> >> +  riscv32-efi) ;;
-> >> +  riscv64-efi) ;;
-> >>    *-emu) ;;
-> >>    *-none) ;;
-> >>    *) AC_MSG_ERROR([platform "$platform" is not supported for target CPU "$target_cpu"]) ;;
-> >> @@ -826,6 +836,16 @@ if test x"$platform" != xemu ; then
-> >>         AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-> >>                          [grub_cv_target_cc_soft_float="-mgeneral-regs-only"], [])
-> >>      fi
-> >> +    if test "x$target_cpu" = xriscv32; then
-> >> +       CFLAGS="$TARGET_CFLAGS -march=rv32imac -mabi=ilp32 -Werror"
-> >> +       AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-> >> +                        [grub_cv_target_cc_soft_float="-march=rv32imac -mabi=ilp32"], [])
-> >> +    fi
-> >> +    if test "x$target_cpu" = xriscv64; then
-> >> +       CFLAGS="$TARGET_CFLAGS -march=rv64imac -mabi=lp64 -Werror"
-> >> +       AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-> >> +                        [grub_cv_target_cc_soft_float="-march=rv64imac -mabi=lp64"], [])
-> >> +    fi
-> >>      if test "x$target_cpu" = xia64; then
-> >>         CFLAGS="$TARGET_CFLAGS -mno-inline-float-divide -mno-inline-sqrt -Werror"
-> >>         AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
-> >> @@ -1141,7 +1161,7 @@ AC_SUBST(TARGET_LDFLAGS_OLDMAGIC)
-> >>
-> >>  LDFLAGS="$TARGET_LDFLAGS"
-> >>
-> >> -if test "$target_cpu" = x86_64 || test "$target_cpu" = sparc64 ; then
-> >> +if test "$target_cpu" = x86_64 || test "$target_cpu" = sparc64 || test "$target_cpu" = riscv64 ; then
-> >>    # Use large model to support 4G memory
-> >>    AC_CACHE_CHECK([whether option -mcmodel=large works], grub_cv_cc_mcmodel, [
-> >>      CFLAGS="$TARGET_CFLAGS -mcmodel=large"
-> >> @@ -1151,7 +1171,7 @@ if test "$target_cpu" = x86_64 || test "$target_cpu" = sparc64 ; then
-> >>    ])
-> >>    if test "x$grub_cv_cc_mcmodel" = xyes; then
-> >>      TARGET_CFLAGS="$TARGET_CFLAGS -mcmodel=large"
-> >> -  elif test "$target_cpu" = sparc64; then
-> >> +  elif test "$target_cpu" = sparc64 || test "$target_cpu" = riscv64; then
-> >>      TARGET_CFLAGS="$TARGET_CFLAGS -mcmodel=medany"
-> >
-> > The patch does not indicate the code model explicitly for riscv32.
-> > It's better we pass the -mcmodel=medlow (suitable for riscv32) to the
-> > compiler in case the compiler is configured with a different code
-> > model by default.
->
-> I'm afraid there is no other model?
->
->   https://gcc.gnu.org/onlinedocs/gcc/RISC-V-Options.html
->
-
-Correct. However my comments were to request we explicitly pass GCC
-the code model for 32-bit build too. Your patch only did such for
-64-bit. We should do the same for 32-bit.
-
-Regards,
-Bin
+Hey Daniel - just wanted to check in on this?
 
