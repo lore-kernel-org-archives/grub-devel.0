@@ -1,38 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gRd85-0007oi-DW
-	for mharc-grub-devel@gnu.org; Tue, 27 Nov 2018 08:10:17 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33392)
+	id 1gRdQ5-0000MF-Jp
+	for mharc-grub-devel@gnu.org; Tue, 27 Nov 2018 08:28:53 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:41132)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gRd7y-0007gn-0c
-	for grub-devel@gnu.org; Tue, 27 Nov 2018 08:10:15 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gRdQ3-0000Jt-7J
+	for grub-devel@gnu.org; Tue, 27 Nov 2018 08:28:52 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gRd7u-0001wL-81
-	for grub-devel@gnu.org; Tue, 27 Nov 2018 08:10:09 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:41305)
+	(envelope-from <dkiper@net-space.pl>) id 1gRdPy-0001Zt-4D
+	for grub-devel@gnu.org; Tue, 27 Nov 2018 08:28:51 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:41323)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gRd7s-0001tr-9H
-	for grub-devel@gnu.org; Tue, 27 Nov 2018 08:10:06 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:37484 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gRdPx-0001WY-J4
+	for grub-devel@gnu.org; Tue, 27 Nov 2018 08:28:46 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:37490 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1876755AbeK0NJv (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 27 Nov 2018 14:09:51 +0100
+	id S1880664AbeK0N2m (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 27 Nov 2018 14:28:42 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Tue, 27 Nov 2018 14:09:48 +0100
+Date: Tue, 27 Nov 2018 14:28:40 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Nick Terrell <terrelln@fb.com>
-Cc: David Sterba <dsterba@suse.cz>, Kernel Team <Kernel-team@fb.com>,
-	linux-btrfs <linux-btrfs@vger.kernel.org>,
-	"grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: Re: [PATCH v7 0/2] btrfs: Add zstd support to grub btrfs
-Message-ID: <20181127130948.hjktrautuxc6ql5b@tomti.i.net-space.pl>
-References: <20181119192008.3496427-1-terrelln@fb.com>
-	<20181119203412.rsd2wbx7nc7enpax@tomti.i.net-space.pl>
-	<4AA367FE-A601-4F1D-A37B-F85F86D31E94@fb.com>
+To: Christopher Lucas <christopher.lucas@rz.uni-freiburg.de>
+Cc: grub-devel@gnu.org
+Subject: Re: Network boot
+Message-ID: <20181127132840.5mydcwfvgmzx47sm@tomti.i.net-space.pl>
+References: <d9ba180b-2204-cf8f-0090-027d14cf4712@rz.uni-freiburg.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <4AA367FE-A601-4F1D-A37B-F85F86D31E94@fb.com>
+In-Reply-To: <d9ba180b-2204-cf8f-0090-027d14cf4712@rz.uni-freiburg.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
@@ -48,28 +44,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Nov 2018 13:10:15 -0000
+X-List-Received-Date: Tue, 27 Nov 2018 13:28:52 -0000
 
-On Tue, Nov 27, 2018 at 02:55:33AM +0000, Nick Terrell wrote:
-> > On Nov 19, 2018, at 12:34 PM, Daniel Kiper <dkiper@net-space.pl> wrote:
-> > On Mon, Nov 19, 2018 at 11:20:06AM -0800, Nick Terrell wrote:
-> >> Hi all,
-> >>
-> >> This patch set imports the upstream zstd library, adds zstd support to the
-> >> btrfs module, and adds a test case. I've also tested the patch set by storing
-> >> my boot partition in btrfs with and without zstd compression and rebooting.
-> >
-> > LGTM. I will apply both patches in a week or so.
-> >
-> > Thank you for doing the work.
-> >
-> > Daniel
->
->
-> Thanks for taking the time to review and merge the patches, and for
-> maintaining GRUB!
+Hi Christopher,
 
-You are welcome!
+Re-adding grub-devel. Next time please do not drop it if it is not
+required. Other people may learn something from your experience too.
+
+On Fri, Nov 16, 2018 at 01:34:51PM +0100, Christopher Lucas wrote:
+> Hello,
+>
+> No problem for the delay. That's good to clarify because I couldn't find a
+> clear answer if it was possible to load a 64-bit UEFI from a 32-bit UEFI.
+>
+> However, I still found a work around. Very complex, for nothing much. I
+> ended up loading a custom 32-bit kernel and initramfs from a 32-bit efi
+> script. I just use kexec in the 32-bit kernel to load a 64-bit.
+>
+> It works, it's the most important thing. Thanks for the clarification.
+
+Another option is CONFIG_EFI_MIXED in Linux kernel. If your kernel is
+build with it enabled then...
+
+  Enabling this feature allows a 64-bit kernel to be booted on
+  a 32-bit firmware, provided that your CPU supports 64-bit mode.
+
+  Note that it is not possible to boot a mixed-mode enabled
+  kernel via the EFI boot stub - a bootloader that supports
+  the EFI handover protocol must be used.
+
+Above thing is an excerpt from CONFIG_EFI_MIXED help.
+
+I hope that helps.
 
 Daniel
 
