@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gRyIE-00041P-Mc
-	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 06:46:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:50653)
+	id 1gRyOT-0005rg-R2
+	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 06:52:37 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:52310)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gRyIB-00041H-N1
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 06:46:08 -0500
+	(envelope-from <jgross@suse.com>) id 1gRyOQ-0005rZ-CU
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 06:52:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gRyI8-0001t6-D7
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 06:46:07 -0500
-Received: from mx2.suse.de ([195.135.220.15]:59430 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gRyON-0006i2-0g
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 06:52:34 -0500
+Received: from mx2.suse.de ([195.135.220.15]:60806 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gRyI8-0001ro-3Y
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 06:46:04 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gRyOM-0006hD-QF
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 06:52:30 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id EBD06B020;
-	Wed, 28 Nov 2018 11:46:02 +0000 (UTC)
-Subject: Re: [PATCH v5 01/20] xen: add some xen headers
+	by mx1.suse.de (Postfix) with ESMTP id 9E2F4B04E;
+	Wed, 28 Nov 2018 11:52:29 +0000 (UTC)
+Subject: Re: [PATCH v5 15/20] xen_pvh: add build runes for grub-core
 To: Daniel Kiper <daniel.kiper@oracle.com>
 Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
 	roger.pau@citrix.com, hans@knorrie.org
 References: <20181121142855.13537-1-jgross@suse.com>
-	<20181121142855.13537-2-jgross@suse.com>
-	<20181128113127.6vej2pzrb4frdzje@tomti.i.net-space.pl>
+	<20181121142855.13537-16-jgross@suse.com>
+	<20181127211748.6x6mldxk343v7qvj@tomti.i.net-space.pl>
 From: Juergen Gross <jgross@suse.com>
 Openpgp: preference=signencrypt
 Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
@@ -56,12 +56,12 @@ Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
 	pAd7a7BdsqWC4o+GTm5tnGrCyD+4gfDSpkOT53S/GNO07YkPkm/8J4OBoFfgSaCnQ1izwgJQ
 	jIpcG2fPCI2/hxf2oqXPYbKr1v4Z1wthmoyUgGN0LPTIm+B5vdY82wI5qe9uN6UOGyTH2B3p
 	hRQUWqCwu2sqkI3LLbTdrnyDZaixT2T0f4tyF5Lfs+Ha8xVMhIyzNb1byDI5FKCb
-Message-ID: <fdde807e-e438-0e1c-a7e7-997f790ba6f7@suse.com>
-Date: Wed, 28 Nov 2018 12:46:02 +0100
+Message-ID: <e40203a5-7ca3-4139-43ae-5c5913809aa6@suse.com>
+Date: Wed, 28 Nov 2018 12:52:28 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.3.0
 MIME-Version: 1.0
-In-Reply-To: <20181128113127.6vej2pzrb4frdzje@tomti.i.net-space.pl>
+In-Reply-To: <20181127211748.6x6mldxk343v7qvj@tomti.i.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: de-DE
 Content-Transfer-Encoding: 7bit
@@ -79,39 +79,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Nov 2018 11:46:09 -0000
+X-List-Received-Date: Wed, 28 Nov 2018 11:52:35 -0000
 
-On 28/11/2018 12:31, Daniel Kiper wrote:
-> On Wed, Nov 21, 2018 at 03:28:36PM +0100, Juergen Gross wrote:
->> In order to support grub2 in Xen PVH environment some additional Xen
->> headers are needed as grub2 will be started in PVH mode requiring to
->> use several HVM hypercalls and structures.
->>
->> Add the needed headers from Xen 4.10 being the first Xen version with
->> full (not only experimental) PVH guest support.
+On 27/11/2018 22:17, Daniel Kiper wrote:
+> On Wed, Nov 21, 2018 at 03:28:50PM +0100, Juergen Gross wrote:
+>> Add the modifications to the build system needed to build a xen_pvh
+>> grub.
 >>
 >> Signed-off-by: Juergen Gross <jgross@suse.com>
 >> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+>> ---
+>> V3: sorted some filenames (Daniel Kiper)
+>> V4: add bus/pci.c to xen_pvh
 > 
-> When I apply this patch I get this:
-> 
->   Applying: xen: add some xen headers
->   .git/rebase-apply/patch:723: trailing whitespace.
->    *
->   .git/rebase-apply/patch:725: trailing whitespace.
->    *
->   .git/rebase-apply/patch:764: trailing whitespace.
->    * Maximum # bits addressable by the user of the allocated region (e.g., I/O
->   .git/rebase-apply/patch:765: trailing whitespace.
->    * devices often have a 32-bit limitation even in 64-bit systems). If zero
->   .git/rebase-apply/patch:766: trailing whitespace.
->    * then the user has no addressing restriction. This field is not used by
->   warning: squelched 7 whitespace errors
->   warning: 12 lines add whitespace errors.
-> 
-> Could you fix this?
+> V5 drops bus/pci.c from xen_pvh. Is it intentional or mistake?
 
-Yes.
+As the patch needing this has been dropped again this was
+intentional.
 
 
 Juergen
