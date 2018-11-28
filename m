@@ -1,31 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gS0Jj-000568-V7
-	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:51 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37475)
+	id 1gS0Jk-00056Y-8F
+	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:52 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37401)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gS0Jd-00051x-DB
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:48 -0500
+	(envelope-from <jgross@suse.com>) id 1gS0JZ-000507-HA
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gS0JZ-0001Kl-JR
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:43 -0500
-Received: from mx2.suse.de ([195.135.220.15]:58952 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gS0JX-00015P-J4
+	(envelope-from <jgross@suse.com>) id 1gS0JV-000150-HF
 	for grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:41 -0500
+Received: from mx2.suse.de ([195.135.220.15]:58738 helo=mx1.suse.de)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gS0JT-000122-HC
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:37 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id EDA08B037;
-	Wed, 28 Nov 2018 13:55:35 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id 0519CAC70;
+	Wed, 28 Nov 2018 13:55:33 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	roger.pau@citrix.com, hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v6 11/20] xen: setup hypercall page for PVH
-Date: Wed, 28 Nov 2018 14:55:21 +0100
-Message-Id: <20181128135530.32545-12-jgross@suse.com>
+Subject: [PATCH v6 00/20] xen: add pvh guest support
+Date: Wed, 28 Nov 2018 14:55:10 +0100
+Message-Id: <20181128135530.32545-1-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
-In-Reply-To: <20181128135530.32545-1-jgross@suse.com>
-References: <20181128135530.32545-1-jgross@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
@@ -43,155 +41,131 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Nov 2018 13:55:48 -0000
+X-List-Received-Date: Wed, 28 Nov 2018 13:55:45 -0000
 
-Add the needed code to setup the hypercall page for calling into the
-Xen hypervisor.
+This patch series adds support for booting Linux as PVH guest.
 
-Import the XEN_HVM_DEBUGCONS_IOPORT define from Xen unstable into
-include/xen/arch-x86/xen.h
+Similar to i386/xen and x86_64/xen platforms the new i386/xenpvh
+platform grub is booted as a standalone image directly by Xen.
 
-Signed-off-by: Juergen Gross <jgross@suse.com>
-Reviewed-by: Roger Pau Monn=C3=A9 <roger.pau@citrix.com>
----
-V3: grub_xen_early_halt->grub_xen_panic (Roger Pau Monn=C3=A9)
-    issue panic message (Roger Pau Monn=C3=A9)
-    rewrite grub_xen_hypercall to avoid register variables (Daniel Kiper)
-V5: Use XEN_HVM_DEBUGCONS_IOPORT from Xen unstable (Roger Pau Monn=C3=A9)
-    Issue "System halted!" in panic (Daniel Kiper)
-    Clear interrupts and loop for halting (Roger Pau Monn=C3=A9, Daniel K=
-iper)
-    Use only one dummy variable for hypercall asm statement
-V6: Added some comments (Daniel Kiper)
-    Use "+x" constraints instead of dummy variable (Daniel Kiper)
----
- grub-core/kern/i386/xen/pvh.c | 80 +++++++++++++++++++++++++++++++++++++=
+For booting Linux kernel it is using the standard linux kernel
+loader. The only modification of the linux loader is to pass the
+ACPI RSDP address via boot parameters to the kernel, as that table
+might not be located at the usual physical address just below 1MB.
+
+The related Linux kernel patches have been accepted for 4.20-rc4
+
+Changes in V6:
+- addressed a few comments, see individual patches (only minor changes)
+
+Changes in V5:
+- added new patches 7, 17
+- removed (old) patch 12 again
+- modified boot params interface for passing rsdp address on request
+  by Peter Anvin (patch 2)
+- addressed various comments, see individual patches
+
+Changes in V4:
+- added new patch 12
+- write modified memory map back to Xen
+
+Changes in V3:
+- addressed lots of comments, most by Daniel and some by Roger,
+  details are mentioned in the individual patches
+
+Changes in V2:
+- extend linux boot protocol version 2.14 to report back the protocol
+  version supported by grub2 (needed as there are grub2 downstream
+  variants in some distros which clobber data after the setup_header)
+- split former patch 4 into 10 patches
+- fix memmap handling for >4GB of memory
+- added new patch from Hans (thanks for that one)
+- addressed most of Daniel's comments (see individual patches)
+
+Hans van Kranenburg (1):
+  grub-module-verifier: Ignore all_video for xenpvh
+
+Juergen Gross (19):
+  xen: add some xen headers
+  loader/linux: support passing rsdp address via boot params
+  xen: carve out grant tab initialization into dedicated function
+  xen: prepare common code for Xen PVH support
+  xen: add some dummy headers for PVH mode
+  xen: rearrange xen/init.c to prepare it for Xen PVH mode
+  xen: modify grub_xen_ptr2mfn() for xen-pvh
+  xen: add PVH specific defines to offset.h
+  xen: add basic hooks for PVH in current code
+  xen: add PVH boot entry code
+  xen: setup hypercall page for PVH
+  xen: get memory map from hypervisor for PVH
+  xen: setup Xen specific data for PVH
+  xen: init memory regions for PVH
+  xen_pvh: add build runes for grub-core
+  xen: use elfnote defines instead of plain numbers
+  xen_pvh: support building a standalone image
+  xen_pvh: support grub-install for xen_pvh
+  xen_pvh: add support to configure
+
+ configure.ac                          |   3 +
+ gentpl.py                             |   4 +-
+ grub-core/Makefile.am                 |  12 +
+ grub-core/Makefile.core.def           |  35 ++
+ grub-core/kern/i386/tsc.c             |   2 +-
+ grub-core/kern/i386/xen/pvh.c         | 369 +++++++++++++++++++
+ grub-core/kern/i386/xen/startup_pvh.S |  81 +++++
+ grub-core/kern/xen/init.c             | 101 ++++--
+ grub-core/loader/i386/linux.c         |   5 +
+ grub-core/mmap/i386/pc/mmap.c         |   8 -
+ include/grub/i386/linux.h             |   3 +-
+ include/grub/i386/memory.h            |   7 +
+ include/grub/i386/pc/int.h            |  36 +-
+ include/grub/i386/pc/int_types.h      |  59 +++
+ include/grub/i386/tsc.h               |   2 +-
+ include/grub/i386/xen/hypercall.h     |   5 +-
+ include/grub/i386/xen_pvh/boot.h      |   1 +
+ include/grub/i386/xen_pvh/console.h   |   1 +
+ include/grub/i386/xen_pvh/int.h       |   1 +
+ include/grub/i386/xen_pvh/kernel.h    |  30 ++
+ include/grub/i386/xen_pvh/memory.h    |   1 +
+ include/grub/i386/xen_pvh/time.h      |   1 +
+ include/grub/kernel.h                 |   4 +-
+ include/grub/offsets.h                |  21 +-
+ include/grub/util/install.h           |   1 +
+ include/grub/util/mkimage.h           |   3 +-
+ include/grub/xen.h                    |   5 +
+ include/xen/arch-x86/xen.h            |   7 +
+ include/xen/hvm/hvm_op.h              | 296 +++++++++++++++
+ include/xen/hvm/params.h              | 284 +++++++++++++++
+ include/xen/hvm/start_info.h          |  98 +++++
+ include/xen/memory.h                  | 665 ++++++++++++++++++++++++++++=
 ++++++
- include/xen/arch-x86/xen.h    |  7 ++++
- 2 files changed, 87 insertions(+)
+ include/xen/physdev.h                 | 387 ++++++++++++++++++++
+ include/xen/trace.h                   | 339 +++++++++++++++++
+ include/xen/xen.h                     | 104 ++++--
+ util/grub-install-common.c            |   1 +
+ util/grub-install.c                   |   7 +
+ util/grub-mkimage32.c                 |   4 +-
+ util/grub-mkimage64.c                 |   4 +-
+ util/grub-mkimagexx.c                 |  58 ++-
+ util/grub-module-verifier.c           |   1 +
+ util/mkimage.c                        |  23 +-
+ 42 files changed, 2935 insertions(+), 144 deletions(-)
+ create mode 100644 grub-core/kern/i386/xen/pvh.c
+ create mode 100644 grub-core/kern/i386/xen/startup_pvh.S
+ create mode 100644 include/grub/i386/pc/int_types.h
+ create mode 100644 include/grub/i386/xen_pvh/boot.h
+ create mode 100644 include/grub/i386/xen_pvh/console.h
+ create mode 100644 include/grub/i386/xen_pvh/int.h
+ create mode 100644 include/grub/i386/xen_pvh/kernel.h
+ create mode 100644 include/grub/i386/xen_pvh/memory.h
+ create mode 100644 include/grub/i386/xen_pvh/time.h
+ create mode 100644 include/xen/hvm/hvm_op.h
+ create mode 100644 include/xen/hvm/params.h
+ create mode 100644 include/xen/hvm/start_info.h
+ create mode 100644 include/xen/memory.h
+ create mode 100644 include/xen/physdev.h
+ create mode 100644 include/xen/trace.h
 
-diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.=
-c
-index 4f629b15e..a2554fb1d 100644
---- a/grub-core/kern/i386/xen/pvh.c
-+++ b/grub-core/kern/i386/xen/pvh.c
-@@ -20,15 +20,95 @@
- #include <grub/misc.h>
- #include <grub/memory.h>
- #include <grub/mm.h>
-+#include <grub/i386/cpuid.h>
-+#include <grub/i386/io.h>
- #include <grub/xen.h>
- #include <xen/hvm/start_info.h>
- #include <grub/machine/kernel.h>
-=20
- grub_uint64_t grub_rsdp_addr;
-=20
-+static char hypercall_page[GRUB_XEN_PAGE_SIZE]
-+  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
-+
-+static grub_uint32_t xen_cpuid_base;
-+
-+static void
-+grub_xen_cons_msg (const char *msg)
-+{
-+  const char *c;
-+
-+  for (c =3D msg; *c; c++)
-+    grub_outb (*c, XEN_HVM_DEBUGCONS_IOPORT);
-+}
-+
-+static void
-+grub_xen_panic (const char *msg)
-+{
-+  grub_xen_cons_msg (msg);
-+  grub_xen_cons_msg ("System halted!\n");
-+
-+  asm volatile ("cli");
-+
-+  while (1)
-+    {
-+      asm volatile ("hlt");
-+    }
-+}
-+
-+static void
-+grub_xen_cpuid_base (void)
-+{
-+  grub_uint32_t base, eax, signature[3];
-+
-+  for (base =3D 0x40000000; base < 0x40010000; base +=3D 0x100)
-+    {
-+      grub_cpuid (base, eax, signature[0], signature[1], signature[2]);
-+      if (!grub_memcmp ("XenVMMXenVMM", signature, 12) && (eax - base) >=
-=3D 2)
-+	{
-+	  xen_cpuid_base =3D base;
-+	  return;
-+	}
-+    }
-+
-+  grub_xen_panic ("Found no Xen signature!\n");
-+}
-+
-+static void
-+grub_xen_setup_hypercall_page (void)
-+{
-+  grub_uint32_t msr, addr, eax, ebx, ecx, edx;
-+
-+  /* Get base address of Xen-specific MSRs. */
-+  grub_cpuid (xen_cpuid_base + 2, eax, ebx, ecx, edx);
-+  msr =3D ebx;
-+  addr =3D (grub_uint32_t) (&hypercall_page);
-+
-+  /* Specify hypercall page address for Xen. */
-+  asm volatile ("wrmsr" : : "c" (msr), "a" (addr), "d" (0) : "memory");
-+}
-+
-+int
-+grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
-+		    grub_uint32_t a1, grub_uint32_t a2,
-+		    grub_uint32_t a3, grub_uint32_t a4,
-+		    grub_uint32_t a5 __attribute__ ((unused)))
-+{
-+  grub_uint32_t res;
-+
-+  asm volatile ("call *%[callno]"
-+		: "=3Da" (res), "+b" (a0), "+c" (a1), "+d" (a2),
-+		  "+S" (a3), "+D" (a4)
-+		: [callno] "a" (&hypercall_page[callno * 32])
-+		: "memory");
-+  return res;
-+}
-+
- void
- grub_xen_setup_pvh (void)
- {
-+  grub_xen_cpuid_base ();
-+  grub_xen_setup_hypercall_page ();
- }
-=20
- grub_err_t
-diff --git a/include/xen/arch-x86/xen.h b/include/xen/arch-x86/xen.h
-index f35804b88..56be26cb6 100644
---- a/include/xen/arch-x86/xen.h
-+++ b/include/xen/arch-x86/xen.h
-@@ -260,6 +260,13 @@ typedef struct arch_shared_info arch_shared_info_t;
- #define XEN_CPUID          XEN_EMULATE_PREFIX "cpuid"
- #endif
-=20
-+/*
-+ * Debug console IO port, also called "port E9 hack". Each character wri=
-tten
-+ * to this IO port will be printed on the hypervisor console, subject to=
- log
-+ * level restrictions.
-+ */
-+#define XEN_HVM_DEBUGCONS_IOPORT 0xe9
-+
- #endif /* __XEN_PUBLIC_ARCH_X86_XEN_H__ */
-=20
- /*
 --=20
 2.16.4
 
