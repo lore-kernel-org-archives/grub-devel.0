@@ -1,29 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gS0ry-0001pC-Bc
-	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 09:31:14 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48620)
+	id 1gS0s2-0001rP-FO
+	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 09:31:21 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48622)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gS0rw-0001ov-Ey
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 09:31:13 -0500
+	(envelope-from <agraf@suse.de>) id 1gS0rw-0001ox-FK
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 09:31:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gS0rt-0008MR-9a
+	(envelope-from <agraf@suse.de>) id 1gS0rt-0008MS-9Y
 	for grub-devel@gnu.org; Wed, 28 Nov 2018 09:31:12 -0500
-Received: from mx2.suse.de ([195.135.220.15]:41152 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:41148 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gS0rt-0008M3-25
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gS0rt-0008M2-22
 	for grub-devel@gnu.org; Wed, 28 Nov 2018 09:31:09 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id DCC53B0E7;
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id D4108B0E5;
 	Wed, 28 Nov 2018 14:31:07 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
 Cc: leif.lindholm@linaro.org, Peter Jones <pjones@redhat.com>,
 	Jon Masters <jcm@redhat.com>, Ard Biesheuvel <ard.biesheuvel@linaro.org>,
 	Nicolas Dechesne <nicolas.dechesne@linaro.org>
-Subject: [PATCH 2/2] mkimage: arm64-efi: Align first section to page
-Date: Wed, 28 Nov 2018 15:31:07 +0100
-Message-Id: <20181128143107.37583-3-agraf@suse.de>
+Subject: [PATCH 1/2] mkimage: Simplify header size logic
+Date: Wed, 28 Nov 2018 15:31:06 +0100
+Message-Id: <20181128143107.37583-2-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20181128143107.37583-1-agraf@suse.de>
 References: <20181128143107.37583-1-agraf@suse.de>
@@ -41,37 +41,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Nov 2018 14:31:13 -0000
+X-List-Received-Date: Wed, 28 Nov 2018 14:31:16 -0000
 
-I encountered a broken edk2 implementation in the wild (HP Envy x2)
-which fails to load PE binaries that have a non-page-aligned first
-section (read: header is < 4k).
+For EFI images, we always have the following layout:
 
-Work around this by just aligning the text start to page granule on the
-arm64-efi target.
+  [PE header]
+  [padding]
+  [first section (which also is the entry point)]
 
-With this patch applied, I can successfully run grub on my HP Envy x2
-system.
+Currently there are 2 places where we define how big header+padding are:
+in the .vaddr_offset member of our target image definition struct as well
+as in code in grub_install_generate_image().
+
+Remove the latter, so that we only have a single place to modify if we
+need to change the padding.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
 ---
- util/mkimage.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ util/mkimage.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/util/mkimage.c b/util/mkimage.c
-index 05333a76a..bfdb0328a 100644
+index b2f43fea6..05333a76a 100644
 --- a/util/mkimage.c
 +++ b/util/mkimage.c
-@@ -605,7 +605,8 @@ static const struct grub_install_image_target_desc image_targets[] =
-       .decompressor_uncompressed_size = TARGET_NO_FIELD,
-       .decompressor_uncompressed_addr = TARGET_NO_FIELD,
-       .section_align = GRUB_PE32_SECTION_ALIGNMENT,
--      .vaddr_offset = EFI64_HEADER_SIZE,
-+      /* Needed for some broken edk2 implementations */
-+      .vaddr_offset = 4096,
-       .pe_target = GRUB_PE32_MACHINE_ARM64,
-       .elf_target = EM_AARCH64,
-     },
+@@ -1206,10 +1206,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
+ 	int header_size;
+ 	int reloc_addr;
+ 
+-	if (image_target->voidp_sizeof == 4)
+-	  header_size = EFI32_HEADER_SIZE;
+-	else
+-	  header_size = EFI64_HEADER_SIZE;
++	header_size = image_target->vaddr_offset;
+ 
+ 	reloc_addr = ALIGN_UP (header_size + core_size,
+ 			       image_target->section_align);
 -- 
 2.19.0
 
