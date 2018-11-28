@@ -1,59 +1,86 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gS2A1-0006wt-FW
-	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 10:53:57 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:42061)
+	id 1gS8Di-0006JD-2z
+	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 17:22:10 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:51922)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <sebmansfeld@yahoo.fr>) id 1gS1oA-0006cc-6K
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 10:31:24 -0500
+	(envelope-from <hans@knorrie.org>) id 1gS8Df-0006HT-UP
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 17:22:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <sebmansfeld@yahoo.fr>) id 1gS1o3-0001mG-H0
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 10:31:21 -0500
-Received: from sonic304-22.consmr.mail.ir2.yahoo.com ([77.238.179.147]:44665)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <sebmansfeld@yahoo.fr>)
-	id 1gS1o3-0001fo-2n
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 10:31:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.fr; s=s2048;
-	t=1543419072; bh=GdOYSkCYBuCgcz9OQLpvn/Mdmha50b1FIU4gLrdGPBk=;
-	h=To:From:Subject:Date:From:Subject;
-	b=V/DmT3WfYFqO2frbb/HC0bv0Lgudqa8KzmrXb5gPxG5RXUF0BMlmZuDZ/6FrbBRT3aqQ2ql/70iu0lTVwOCNEEiLok6G03nZn9C/YnEeEpBslqW0fqeHUR1avWUBvPWnc9aqaJ3DqmrGVYGn4hi3Ck9OHlR0zdHeoAIM0ocI8vLTEa3PonNeaIfIekLVyk2BdR/c/VMavGB1ERoc6sl7ZTKuXnRDMyzRgKlMoLmsQF78I3EYWIgpcvDgsFHEC4FLMaqEkEilOyXnklbtRyEwzNQ9InYOTuLr0M6YoSOyCTNfuv8lgwH4I4nXBodEHylA09AUlJT+xbhLQ3fjF+aefw==
-X-YMail-OSG: 5KnbzMMVM1lac2Kb1eK5NAoLeWauZiEDIL8E4bygpK6A1ijB6a0Lz8cy04DK2cS
-	q24ktFR0rqiL9sBy5SglTJhpFmEnbseOLSaG3bE0LRpAe28feVyWQYEY1.YqulU4zVIIx7ZKbwZz
-	1WiNLHyPb0w15fZ137uS8TY67wtS.7hw7Nuew4Rsbq.Xl03bixsUkkps6VvyuK5n1Tw08vnpPnDM
-	jisdI4rMmOo2E7_lK4ty3RK18S2UOHdrupyGZ4t3j_cfcRhrDB_9_guOga0INrAjTR3oT2T7kVCT
-	BE7ghUKFK1SjtkDlQYt0Ldakv4MqBFAYMjybEYq39elGeMG6DkPuPxlXtTE._wc4hX.Hcv6D2Gln
-	.i0mTaR13h.px.VwkOJsUwxX_FwViOdkAt78lkOvrg_cePo15ItTKD5El5c6RPdfvxcEa5ujRLBx
-	65F2XBlWaauIEZ4SWGANnEUw1z.ohBR0H7IU.t0qNlEx5724H7f.sEIi663.n5NTe8PTVzjSBUp4
-	OfaAn5RV_kIu1En7bMM7E8qCSfIQDAZUPYy6TjaRwdHpGrY3F6qPmW5x8SgWsxHMGocAkOMW3Rqs
-	eWELMTsf7ulgUQ6kqBJk2iE_xujkNN9XwAkCYoqiI3sDmdd09spdZvjRCoW2acSPRkNGBqWvQ3x9
-	0l1O9vJz_.wEQ93zivMJJ5ym5JBKoMxv0hHrqXv6If_9u3qus8s8R631wWAW9vf.unvecoTsAb2x
-	kCUR.rKnpBh0.GH45CvSpoaBE_3Kkd7j3KNkNWoBt1TUPLD8k8bnKpT_H92RnFY1MF.VVyObJs5H
-	PMHPIFFmIdoPQ4XDT3y3hYCISQkbyni0ymt6HopoMyqYKSSdxiYRW5yYOL__NyHWZWobIEU8pgX2
-	.aEMjeC6N2vBXfljGnDDMaKbAekC3JBSjg9LsSYErlqRfPdVuSfOVW2M.Qkx0KG4O.pwiR3p_QYO
-	kUAFd2FjjyeLkD_.SZJuWlMcUXcRLkAajc.6RSQ88pIpN4agcQhikknM.hczccHa3_u4KYpOcxTg
-	ITrnu77c1YpXzyXLjs0pw4NCzNoLpEEHOeUEUu20-
-Received: from sonic.gate.mail.ne1.yahoo.com by
-	sonic304.consmr.mail.ir2.yahoo.com with HTTP;
-	Wed, 28 Nov 2018 15:31:12 +0000
-Received: from roi77-2-88-168-223-194.fbx.proxad.net (EHLO [192.168.1.3])
-	([88.168.223.194])
-	by smtp420.mail.ir2.yahoo.com (Oath Hermes SMTP Server) with ESMTPA ID
-	aa4892e171b242cc4346fd37055fda4f for <grub-devel@gnu.org>;
-	Wed, 28 Nov 2018 15:31:08 +0000 (UTC)
-To: grub-devel@gnu.org
-From: Sebastien <sebmansfeld@yahoo.fr>
-Subject: Grub2 Reiser4 support
-Message-ID: <1422d1dd-5794-897e-6458-0f3f2a26d4ee@yahoo.fr>
-Date: Wed, 28 Nov 2018 16:31:07 +0100
+	(envelope-from <hans@knorrie.org>) id 1gS8Db-0001Ed-Kt
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 17:22:07 -0500
+Received: from syrinx.knorrie.org ([82.94.188.77]:58960)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <hans@knorrie.org>) id 1gS8DY-00019v-6u
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 17:22:02 -0500
+Received: from [IPv6:2001:980:4a41:fb::12] (unknown
+	[IPv6:2001:980:4a41:fb::12])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+	(No client certificate requested)
+	by syrinx.knorrie.org (Postfix) with ESMTPSA id 7B7F72F8CA432;
+	Wed, 28 Nov 2018 23:21:55 +0100 (CET)
+Subject: Re: [PATCH v6 16/20] grub-module-verifier: Ignore all_video for xenpvh
+To: Juergen Gross <jgross@suse.com>, grub-devel@gnu.org
+Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
+	roger.pau@citrix.com
+References: <20181128135530.32545-1-jgross@suse.com>
+	<20181128135530.32545-17-jgross@suse.com>
+From: Hans van Kranenburg <hans@knorrie.org>
+Openpgp: preference=signencrypt
+Autocrypt: addr=hans@knorrie.org; prefer-encrypt=mutual; keydata=
+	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
+Message-ID: <d20b96de-bdf0-3a7b-fdef-1f65eac5fc61@knorrie.org>
+Date: Wed, 28 Nov 2018 23:21:54 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.3.1
+	Thunderbird/60.3.0
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="------------289AFD72DDD5599403E1A4EA"
-Content-Language: en-US
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
-X-Received-From: 77.238.179.147
-X-Mailman-Approved-At: Wed, 28 Nov 2018 10:53:56 -0500
+In-Reply-To: <20181128135530.32545-17-jgross@suse.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en_US
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 82.94.188.77
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,69 +92,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Nov 2018 15:31:24 -0000
+X-List-Received-Date: Wed, 28 Nov 2018 22:22:09 -0000
 
-This is a multi-part message in MIME format.
---------------289AFD72DDD5599403E1A4EA
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+On 11/28/18 2:55 PM, Juergen Gross wrote:
+> From: Hans van Kranenburg <hans@knorrie.org>
+> 
+> This solves the build failing with "Error: no symbol table and no
+> .moddeps section"
+> 
+> Also see:
+> - 6371e9c10433578bb236a8284ddb9ce9e201eb59
+> - https://savannah.gnu.org/bugs/?49012
+> 
+> Signed-off-by: Hans van Kranenburg <hans@knorrie.org>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Hi,
+Just a small detail... The xenpvh in the subject was not renamed to
+xen_pvh. That can probably be fixed up while committing. :)
 
-    I couldn't find information easy to understand regarding Grub2
-Reiser4 support, hence my questions :
+> ---
+> V2: new patch
+> Signed-off-by: Juergen Gross <jgross@suse.com>
+> ---
+>  util/grub-module-verifier.c | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
+> index 03ba1ab43..979999cb9 100644
+> --- a/util/grub-module-verifier.c
+> +++ b/util/grub-module-verifier.c
+> @@ -129,6 +129,7 @@ struct platform_whitelist {
+>  
+>  static struct platform_whitelist whitelists[] = {
+>    {"i386", "xen", (const char *[]) {"all_video", 0}},
+> +  {"i386", "xen_pvh", (const char *[]) {"all_video", 0}},
+>    {"x86_64", "xen", (const char *[]) {"all_video", 0}},
+>    {"sparc64", "ieee1275", (const char *[]) {"all_video", 0}},
+>  
+> 
 
-Does Grub2 support booting off a Reiser4 partition ?
-
-If yes, starting which grub2 version ?
-
-If yes, what must be done to boot off a Reiser4 partition ?
-
-Thank you for your help.
-
-Regard,
-
--- 
-
-Sébastien MANSFELD.
-
-1 Jean
-<http://www.kingjamesfrancaise.net/index.html?v=kjftext/JOHN1.html>
-4:16-19 (King James Francisée <http://www.kingjamesfrancaise.net/>)
-
---------------289AFD72DDD5599403E1A4EA
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: 8bit
-
-<html>
-  <head>
-
-    <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-  </head>
-  <body text="#000000" bgcolor="#FFFFFF">
-    <p>Hi,</p>
-    <p>    I couldn't find information easy to understand regarding
-      Grub2 Reiser4 support, hence my questions :</p>
-    <p>Does Grub2 support booting off a Reiser4 partition ?</p>
-    <p>If yes, starting which grub2 version ?</p>
-    <p>If yes, what must be done to boot off a Reiser4 partition ?</p>
-    <p>Thank you for your help.</p>
-    <p>Regard,<br>
-    </p>
-    <div class="moz-signature">-- <br>
-      <meta charset="utf-8">
-      <br>
-      Sébastien MANSFELD.
-      <br>
-      <br>
-      <a
-        href="http://www.kingjamesfrancaise.net/index.html?v=kjftext/JOHN1.html">1
-        Jean</a> 4:16-19 (<a href="http://www.kingjamesfrancaise.net/">King
-        James Francisée</a>)<font color="blue"><br>
-      </font>
-    </div>
-  </body>
-</html>
-
---------------289AFD72DDD5599403E1A4EA--
+Hans
 
