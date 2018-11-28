@@ -1,73 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gRyOT-0005rg-R2
-	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 06:52:37 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:52310)
+	id 1gRzQX-0001v0-SU
+	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 07:58:49 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:45709)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gRyOQ-0005rZ-CU
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 06:52:35 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1gRzQV-0001ku-Ab
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 07:58:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gRyON-0006i2-0g
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 06:52:34 -0500
-Received: from mx2.suse.de ([195.135.220.15]:60806 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gRyOM-0006hD-QF
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 06:52:30 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 9E2F4B04E;
-	Wed, 28 Nov 2018 11:52:29 +0000 (UTC)
-Subject: Re: [PATCH v5 15/20] xen_pvh: add build runes for grub-core
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com,
-	roger.pau@citrix.com, hans@knorrie.org
-References: <20181121142855.13537-1-jgross@suse.com>
-	<20181121142855.13537-16-jgross@suse.com>
-	<20181127211748.6x6mldxk343v7qvj@tomti.i.net-space.pl>
-From: Juergen Gross <jgross@suse.com>
-Openpgp: preference=signencrypt
-Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
-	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
-Message-ID: <e40203a5-7ca3-4139-43ae-5c5913809aa6@suse.com>
-Date: Wed, 28 Nov 2018 12:52:28 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.3.0
+	(envelope-from <daniel.kiper@oracle.com>) id 1gRzQQ-0004cM-6s
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 07:58:47 -0500
+Received: from aserp2120.oracle.com ([141.146.126.78]:47500)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1gRzQP-0004aP-Ul
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 07:58:42 -0500
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+	by aserp2120.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	wASCwcFp025638; Wed, 28 Nov 2018 12:58:38 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	in-reply-to; s=corp-2018-07-02;
+	bh=4FCeSvNoZtzaNzegwB5hqjJRgpVhJ4eOTbCxdya6ce0=;
+	b=1bik+aKalxVnfL8p1CH9lvGSKpe8NqYmzumgMUPf4g20OgnkonTWytyXPPUsWpE8lDPu
+	08CooVEVHl8Tzj3QghYyCBDRROUO0kXn6+lgNAAXbbxlcPVsUiJyCItU4jabClV+PftC
+	O90YS+R6zHEX0aYobvjn6ZhDMDlCe2KCU2/Z9bjbKX4WBU9ZrQFBB4dzxtQBVb68z7KU
+	U8kvi1YSYqh3Q1ipa5fkt52EPid6pm+itHwJ78z8vuqOZ3yK8gzcIarSLc3QOpuCa8yo
+	V196xCXrqXlP2NUpIG1P/vSSlkUfyU7TItcBIfVjKE+PY/Bx4/biVsswsN38QU4gEelM
+	8w== 
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by aserp2120.oracle.com with ESMTP id 2nxxkqhyaq-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 28 Nov 2018 12:58:38 +0000
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id wASCwYVu031616
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Wed, 28 Nov 2018 12:58:35 GMT
+Received: from abhmp0011.oracle.com (abhmp0011.oracle.com [141.146.116.17])
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id wASCwYsx010064;
+	Wed, 28 Nov 2018 12:58:34 GMT
+Received: from tomti.i.net-space.pl (/10.175.222.155)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 28 Nov 2018 04:58:33 -0800
+Date: Wed, 28 Nov 2018 13:58:30 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: grub-devel@gnu.org, julian.klode@canonical.com
+Subject: Re: [PATCH] ofnet: fix build regression in
+	grub_ieee1275_parse_bootpath
+Message-ID: <20181128125830.dkbu5bxb7nct2sev@tomti.i.net-space.pl>
+References: <1543360646-135229-1-git-send-email-eric.snowberg@oracle.com>
 MIME-Version: 1.0
-In-Reply-To: <20181127211748.6x6mldxk343v7qvj@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: de-DE
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 195.135.220.15
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1543360646-135229-1-git-send-email-eric.snowberg@oracle.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9090
+	signatures=668685
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1810050000 definitions=main-1811280115
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 141.146.126.78
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -79,25 +74,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Nov 2018 11:52:35 -0000
+X-List-Received-Date: Wed, 28 Nov 2018 12:58:48 -0000
 
-On 27/11/2018 22:17, Daniel Kiper wrote:
-> On Wed, Nov 21, 2018 at 03:28:50PM +0100, Juergen Gross wrote:
->> Add the modifications to the build system needed to build a xen_pvh
->> grub.
->>
->> Signed-off-by: Juergen Gross <jgross@suse.com>
->> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
->> ---
->> V3: sorted some filenames (Daniel Kiper)
->> V4: add bus/pci.c to xen_pvh
-> 
-> V5 drops bus/pci.c from xen_pvh. Is it intentional or mistake?
+On Tue, Nov 27, 2018 at 03:17:26PM -0800, Eric Snowberg wrote:
+> The grub_ieee1275_parse_bootpath function (commit a661a32, ofnet: Initialize
+> structs in bootpath parser.) introduces a build regression on SPARC:
+>
+> cc1: warnings being treated as errors
+> net/drivers/ieee1275/ofnet.c: In function 'grub_ieee1275_parse_bootpath':
+> net/drivers/ieee1275/ofnet.c:156: error: missing initializer
+> net/drivers/ieee1275/ofnet.c:156: error: (near initialization for 'client_addr.type')
+> net/drivers/ieee1275/ofnet.c:156: error: missing initializer
+> net/drivers/ieee1275/ofnet.c:156: error: (near initialization for 'gateway_addr.type')
+> net/drivers/ieee1275/ofnet.c:156: error: missing initializer
+> net/drivers/ieee1275/ofnet.c:156: error: (near initialization for 'subnet_mask.type')
+> net/drivers/ieee1275/ofnet.c:157: error: missing initializer
+> net/drivers/ieee1275/ofnet.c:157: error: (near initialization for 'hw_addr.type')
+> make[3]: *** [net/drivers/ieee1275/ofnet_module-ofnet.o] Error 1
+>
+> Initialize the entire structure.
+>
+> Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
 
-As the patch needing this has been dropped again this was
-intentional.
+Pushed with minor changes. Thanks!
 
-
-Juergen
-
+Daniel
 
