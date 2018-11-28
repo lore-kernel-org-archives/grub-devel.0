@@ -1,34 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gS0Jt-0005DT-Li
-	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 08:56:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37663)
+	id 1gS0Jt-0005Di-Ub
+	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 08:56:02 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:37736)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gS0Jl-00057g-V2
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:56 -0500
+	(envelope-from <jgross@suse.com>) id 1gS0Jn-00057o-Ur
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gS0Jj-0001jD-PM
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:53 -0500
-Received: from mx2.suse.de ([195.135.220.15]:59024 helo=mx1.suse.de)
+	(envelope-from <jgross@suse.com>) id 1gS0Jm-0001qS-2v
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:55 -0500
+Received: from mx2.suse.de ([195.135.220.15]:59038 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gS0Jj-00019U-DC
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:51 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gS0Jl-0001Lh-NF
+	for grub-devel@gnu.org; Wed, 28 Nov 2018 08:55:53 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id BA7F4B085;
-	Wed, 28 Nov 2018 13:55:36 +0000 (UTC)
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 66AAEB0CA;
+	Wed, 28 Nov 2018 13:55:37 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	roger.pau@citrix.com, hans@knorrie.org, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v6 09/20] xen: add basic hooks for PVH in current code
-Date: Wed, 28 Nov 2018 14:55:19 +0100
-Message-Id: <20181128135530.32545-10-jgross@suse.com>
+Subject: [PATCH v6 18/20] xen_pvh: support building a standalone image
+Date: Wed, 28 Nov 2018 14:55:28 +0100
+Message-Id: <20181128135530.32545-19-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181128135530.32545-1-jgross@suse.com>
 References: <20181128135530.32545-1-jgross@suse.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic] [fuzzy]
 X-Received-From: 195.135.220.15
@@ -43,197 +40,208 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Nov 2018 13:55:57 -0000
+X-List-Received-Date: Wed, 28 Nov 2018 13:55:59 -0000
 
-Add the hooks to current code needed for Xen PVH. They will be filled
-with code later when the related functionality is being added.
-
-loader/i386/linux.c needs to include machine/kernel.h now as it needs
-to get GRUB_KERNEL_USE_RSDP_ADDR from there.
+Support mkimage for xen_pvh.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-V3: xenpvh->xen_pvh (Daniel Kiper)
-    adjust copyright date (Roger Pau Monn=C3=A9)
-V5: update commit message (Daniel Kiper)
-    move including xen/hvm/start_info.h to the sources really needing
-      it (Daniel Kiper)
----
- grub-core/kern/i386/xen/pvh.c         | 37 +++++++++++++++++++++++++++++=
-++++++
- grub-core/kern/i386/xen/startup_pvh.S | 29 +++++++++++++++++++++++++++
- grub-core/kern/xen/init.c             |  4 ++++
- grub-core/loader/i386/linux.c         |  1 +
- include/grub/i386/xen_pvh/kernel.h    | 30 ++++++++++++++++++++++++++++
- include/grub/xen.h                    |  5 +++++
- 6 files changed, 106 insertions(+)
- create mode 100644 grub-core/kern/i386/xen/pvh.c
- create mode 100644 grub-core/kern/i386/xen/startup_pvh.S
- create mode 100644 include/grub/i386/xen_pvh/kernel.h
+V2: some style adjustments (Daniel Kiper)
+    use defines for elf-notes (Daniel Kiper)
+V5: move elf-note define usage into new patch (Daniel Kiper)
 
-diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.=
-c
-new file mode 100644
-index 000000000..4f629b15e
---- /dev/null
-+++ b/grub-core/kern/i386/xen/pvh.c
-@@ -0,0 +1,37 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
+I didn't replace the 4096 by a PAGE_SIZE macro as requested by Daniel,
+as there isn't such a macro easily available for util/mkimage.c and
+I didn't introduce its usage.
+---
+ include/grub/util/mkimage.h |  3 ++-
+ util/grub-mkimage32.c       |  4 +++-
+ util/grub-mkimage64.c       |  4 +++-
+ util/grub-mkimagexx.c       | 44 ++++++++++++++++++++++++++++++++++++++++----
+ util/mkimage.c              | 23 ++++++++++++++++++++++-
+ 5 files changed, 70 insertions(+), 8 deletions(-)
+
+diff --git a/include/grub/util/mkimage.h b/include/grub/util/mkimage.h
+index b3a5ca132..ba9f568f6 100644
+--- a/include/grub/util/mkimage.h
++++ b/include/grub/util/mkimage.h
+@@ -71,7 +71,8 @@ struct grub_install_image_target_desc
+     IMAGE_I386_IEEE1275,
+     IMAGE_LOONGSON_ELF, IMAGE_QEMU, IMAGE_PPC, IMAGE_YEELOONG_FLASH,
+     IMAGE_FULOONG2F_FLASH, IMAGE_I386_PC_PXE, IMAGE_MIPS_ARC,
+-    IMAGE_QEMU_MIPS_FLASH, IMAGE_UBOOT, IMAGE_XEN, IMAGE_I386_PC_ELTORITO
++    IMAGE_QEMU_MIPS_FLASH, IMAGE_UBOOT, IMAGE_XEN, IMAGE_I386_PC_ELTORITO,
++    IMAGE_XEN_PVH
+   } id;
+   enum
+     {
+diff --git a/util/grub-mkimage32.c b/util/grub-mkimage32.c
+index 1f2ccccd2..026a2dd59 100644
+--- a/util/grub-mkimage32.c
++++ b/util/grub-mkimage32.c
+@@ -17,7 +17,9 @@
+ # define ELF_R_SYM(val)		ELF32_R_SYM(val)
+ # define ELF_R_TYPE(val)		ELF32_R_TYPE(val)
+ # define ELF_ST_TYPE(val)		ELF32_ST_TYPE(val)
+-#define XEN_NOTE_SIZE 132
 +
-+#include <grub/kernel.h>
-+#include <grub/misc.h>
-+#include <grub/memory.h>
-+#include <grub/mm.h>
-+#include <grub/xen.h>
-+#include <xen/hvm/start_info.h>
-+#include <grub/machine/kernel.h>
++#define XEN_NOTE_SIZE		132
++#define XEN_PVH_NOTE_SIZE	20
+ 
+ #ifndef GRUB_MKIMAGEXX
+ #include "grub-mkimagexx.c"
+diff --git a/util/grub-mkimage64.c b/util/grub-mkimage64.c
+index 4ff72a625..170defb40 100644
+--- a/util/grub-mkimage64.c
++++ b/util/grub-mkimage64.c
+@@ -17,7 +17,9 @@
+ # define ELF_R_SYM(val)		ELF64_R_SYM(val)
+ # define ELF_R_TYPE(val)		ELF64_R_TYPE(val)
+ # define ELF_ST_TYPE(val)		ELF64_ST_TYPE(val)
+-#define XEN_NOTE_SIZE 120
 +
-+grub_uint64_t grub_rsdp_addr;
++#define XEN_NOTE_SIZE		120
++#define XEN_PVH_NOTE_SIZE	24
+ 
+ #ifndef GRUB_MKIMAGEXX
+ #include "grub-mkimagexx.c"
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+index 784ed1a52..e94a721b4 100644
+--- a/util/grub-mkimagexx.c
++++ b/util/grub-mkimagexx.c
+@@ -229,12 +229,12 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       phnum++;
+       footer_size += sizeof (struct grub_ieee1275_note);
+     }
+-  if (image_target->id == IMAGE_XEN)
++  if (image_target->id == IMAGE_XEN || image_target->id == IMAGE_XEN_PVH)
+     {
+       phnum++;
+       shnum++;
+       string_size += sizeof (".xen");
+-      footer_size += XEN_NOTE_SIZE;
++      footer_size += (image_target->id == IMAGE_XEN) ? XEN_NOTE_SIZE : XEN_PVH_NOTE_SIZE;
+     }
+   header_size = ALIGN_UP (sizeof (*ehdr) + phnum * sizeof (*phdr)
+ 			  + shnum * sizeof (*shdr) + string_size, layout->align);
+@@ -421,6 +421,39 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       phdr->p_offset = grub_host_to_target32 (header_size + program_size);
+     }
+ 
++  if (image_target->id == IMAGE_XEN_PVH)
++    {
++      char *note_start = (elf_img + program_size + header_size);
++      Elf_Nhdr *note_ptr;
++      char *ptr = (char *) note_start;
 +
-+void
-+grub_xen_setup_pvh (void)
-+{
-+}
++      grub_util_info ("adding XEN NOTE segment");
 +
-+grub_err_t
-+grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
-+{
-+}
-diff --git a/grub-core/kern/i386/xen/startup_pvh.S b/grub-core/kern/i386/=
-xen/startup_pvh.S
-new file mode 100644
-index 000000000..69b8fdcca
---- /dev/null
-+++ b/grub-core/kern/i386/xen/startup_pvh.S
-@@ -0,0 +1,29 @@
-+/* startup.S - bootstrap GRUB itself */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
++      /* Phys32 Entry.  */
++      note_ptr = (Elf_Nhdr *) ptr;
++      note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
++      note_ptr->n_descsz = grub_host_to_target32 (image_target->voidp_sizeof);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_PHYS32_ENTRY);
++      ptr += sizeof (Elf_Nhdr);
++      memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
++      ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
++      memset (ptr, 0, image_target->voidp_sizeof);
++      *(grub_uint32_t *) ptr = GRUB_KERNEL_I386_XEN_PVH_LINK_ADDR;
++      ptr += image_target->voidp_sizeof;
 +
-+#include <config.h>
-+#include <grub/symbol.h>
++      assert (XEN_PVH_NOTE_SIZE == (ptr - note_start));
 +
-+	.file	"startup_pvh.S"
-+	.text
++      phdr++;
++      phdr->p_type = grub_host_to_target32 (PT_NOTE);
++      phdr->p_flags = grub_host_to_target32 (PF_R);
++      phdr->p_align = grub_host_to_target32 (image_target->voidp_sizeof);
++      phdr->p_vaddr = 0;
++      phdr->p_paddr = 0;
++      phdr->p_filesz = grub_host_to_target32 (XEN_PVH_NOTE_SIZE);
++      phdr->p_memsz = 0;
++      phdr->p_offset = grub_host_to_target32 (header_size + program_size);
++    }
 +
-+/* Saved pointer to start info structure. */
-+	.globl	pvh_start_info
-+pvh_start_info:
-+	.long	0
-diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
-index a23dad633..782ca7295 100644
---- a/grub-core/kern/xen/init.c
-+++ b/grub-core/kern/xen/init.c
-@@ -564,6 +564,10 @@ grub_machine_init (void)
- 			   + GRUB_KERNEL_MACHINE_MOD_GAP,
- 			   GRUB_KERNEL_MACHINE_MOD_ALIGN);
-=20
-+#ifdef GRUB_MACHINE_XEN_PVH
-+  grub_xen_setup_pvh ();
-+#endif
-+
-   grub_xen_setup_gnttab ();
-=20
- #ifdef GRUB_MACHINE_XEN
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.=
-c
-index 375ee80dc..b6015913b 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -35,6 +35,7 @@
- #include <grub/i18n.h>
- #include <grub/lib/cmdline.h>
- #include <grub/linux.h>
-+#include <grub/machine/kernel.h>
-=20
- GRUB_MOD_LICENSE ("GPLv3+");
-=20
-diff --git a/include/grub/i386/xen_pvh/kernel.h b/include/grub/i386/xen_p=
-vh/kernel.h
-new file mode 100644
-index 000000000..2b7b8a129
---- /dev/null
-+++ b/include/grub/i386/xen_pvh/kernel.h
-@@ -0,0 +1,30 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_KERNEL_MACHINE_HEADER
-+#define GRUB_KERNEL_MACHINE_HEADER	1
-+
-+#ifndef ASM_FILE
-+
-+#define GRUB_KERNEL_USE_RSDP_ADDR	1
-+
-+extern grub_uint64_t EXPORT_VAR(grub_rsdp_addr);
-+
-+#endif /* ! ASM_FILE */
-+
-+#endif /* GRUB_KERNEL_MACHINE_HEADER */
-diff --git a/include/grub/xen.h b/include/grub/xen.h
-index c31cc10c7..91cb7cf81 100644
---- a/include/grub/xen.h
-+++ b/include/grub/xen.h
-@@ -95,6 +95,11 @@ typedef grub_uint64_t grub_xen_mfn_t;
- typedef grub_uint32_t grub_xen_mfn_t;
- #endif
- typedef unsigned int grub_xen_evtchn_t;
-+
-+#ifdef GRUB_MACHINE_XEN_PVH
-+extern struct hvm_start_info *pvh_start_info;
-+void grub_xen_setup_pvh (void);
-+#endif
- #endif
-=20
- #endif
---=20
+   if (note)
+     {
+       int note_size = sizeof (struct grub_ieee1275_note);
+@@ -496,7 +529,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+     shdr->sh_entsize = grub_host_to_target32 (0);
+     shdr++;
+ 
+-    if (image_target->id == IMAGE_XEN)
++    if (image_target->id == IMAGE_XEN || image_target->id == IMAGE_XEN_PVH)
+       {
+ 	memcpy (ptr, ".xen", sizeof (".xen"));
+ 	shdr->sh_name = grub_host_to_target32 (ptr - str_start);
+@@ -504,7 +537,10 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+ 	shdr->sh_type = grub_host_to_target32 (SHT_PROGBITS);
+ 	shdr->sh_addr = grub_host_to_target_addr (target_addr + layout->kernel_size);
+ 	shdr->sh_offset = grub_host_to_target_addr (program_size + header_size);
+-	shdr->sh_size = grub_host_to_target32 (XEN_NOTE_SIZE);
++	if (image_target->id == IMAGE_XEN)
++	  shdr->sh_size = grub_host_to_target32 (XEN_NOTE_SIZE);
++	else
++	  shdr->sh_size = grub_host_to_target32 (XEN_PVH_NOTE_SIZE);
+ 	shdr->sh_link = grub_host_to_target32 (0);
+ 	shdr->sh_info = grub_host_to_target32 (0);
+ 	shdr->sh_addralign = grub_host_to_target32 (image_target->voidp_sizeof);
+diff --git a/util/mkimage.c b/util/mkimage.c
+index b2f43fea6..353bb1098 100644
+--- a/util/mkimage.c
++++ b/util/mkimage.c
+@@ -132,6 +132,24 @@ static const struct grub_install_image_target_desc image_targets[] =
+       .link_addr = GRUB_KERNEL_I386_PC_LINK_ADDR,
+       .default_compression = GRUB_COMPRESSION_LZMA
+     },
++    {
++      .dirname = "i386-xen_pvh",
++      .names = { "i386-xen_pvh", NULL },
++      .voidp_sizeof = 4,
++      .bigendian = 0,
++      .id = IMAGE_XEN_PVH,
++      .flags = PLATFORM_FLAGS_NONE,
++      .total_module_size = TARGET_NO_FIELD,
++      .decompressor_compressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_addr = TARGET_NO_FIELD,
++      .elf_target = EM_386,
++      .section_align = 1,
++      .vaddr_offset = 0,
++      .link_addr = GRUB_KERNEL_I386_XEN_PVH_LINK_ADDR,
++      .mod_align = GRUB_KERNEL_I386_XEN_PVH_MOD_ALIGN,
++      .link_align = 4
++    },
+     {
+       .dirname = "i386-pc",
+       .names = { "i386-pc-pxe", NULL },
+@@ -860,7 +878,8 @@ grub_install_generate_image (const char *dir, const char *prefix,
+   else
+     kernel_img = grub_mkimage_load_image64 (kernel_path, total_module_size,
+ 					    &layout, image_target);
+-  if (image_target->id == IMAGE_XEN && layout.align < 4096)
++  if ((image_target->id == IMAGE_XEN || image_target->id == IMAGE_XEN_PVH) &&
++      layout.align < 4096)
+     layout.align = 4096;
+ 
+   if ((image_target->flags & PLATFORM_FLAGS_DECOMPRESSORS)
+@@ -1103,6 +1122,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
+     case IMAGE_MIPS_ARC:
+     case IMAGE_QEMU_MIPS_FLASH:
+     case IMAGE_XEN:
++    case IMAGE_XEN_PVH:
+       break;
+     case IMAGE_SPARC64_AOUT:
+     case IMAGE_SPARC64_RAW:
+@@ -1679,6 +1699,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
+     case IMAGE_LOONGSON_ELF:
+     case IMAGE_PPC:
+     case IMAGE_XEN:
++    case IMAGE_XEN_PVH:
+     case IMAGE_COREBOOT:
+     case IMAGE_I386_IEEE1275:
+       {
+-- 
 2.16.4
 
 
