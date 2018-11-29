@@ -1,32 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gSBw1-0005Ad-Ld
-	for mharc-grub-devel@gnu.org; Wed, 28 Nov 2018 21:20:09 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:44434)
-	by lists.gnu.org with esmtp (Exim 4.71) (envelope-from <srb@cuci.nl>)
-	id 1gS9Zb-0003pb-A2
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 18:48:55 -0500
+	id 1gSIDa-0003GZ-Ix
+	for mharc-grub-devel@gnu.org; Thu, 29 Nov 2018 04:02:42 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54437)
+	by lists.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <leif.lindholm@linaro.org>) id 1gSIDW-0003D7-KT
+	for grub-devel@gnu.org; Thu, 29 Nov 2018 04:02:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <srb@cuci.nl>) id 1gS9ZH-0008Sr-Om
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 18:48:42 -0500
-Received: from aristoteles.cuci.nl ([212.125.128.18]:49603)
-	by eggs.gnu.org with esmtp (Exim 4.71) (envelope-from <srb@cuci.nl>)
-	id 1gS9ZG-0008Ai-KF
-	for grub-devel@gnu.org; Wed, 28 Nov 2018 18:48:31 -0500
-Received: by aristoteles.cuci.nl (Postfix, from userid 500)
-	id B50AE5463; Thu, 29 Nov 2018 00:40:30 +0100 (CET)
-Date: Thu, 29 Nov 2018 00:40:30 +0100
-From: "Stephen R. van den Berg" <srb@cuci.nl>
-To: grub-devel@gnu.org
-Subject: Proposed patch for SESAME support
-Message-ID: <20181128234030.GA29251@cuci.nl>
+	(envelope-from <leif.lindholm@linaro.org>) id 1gSIDV-0003jQ-Pt
+	for grub-devel@gnu.org; Thu, 29 Nov 2018 04:02:38 -0500
+Received: from mail-wm1-x341.google.com ([2a00:1450:4864:20::341]:56224)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1gSIDV-0003ij-Co
+	for grub-devel@gnu.org; Thu, 29 Nov 2018 04:02:37 -0500
+Received: by mail-wm1-x341.google.com with SMTP id y139so1366988wmc.5
+	for <grub-devel@gnu.org>; Thu, 29 Nov 2018 01:02:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=Gc2PPbVsnG6OttzpzLX53PQs1kJ8PJAm+blGX0d0PCA=;
+	b=hf0a88Tc5a5k/8nyeNqnh9AGPUxmzAQIgRFPcqI1V8qlAIW/MKfuHGtnpuzxmiINbZ
+	2ihaoxa4thyLvwrugvNBfrn7ZKXQe1Gc5vZyRrVC+xRJEG0wQA50/MXr5UcmYWZDdpOA
+	585ehTyIbFVx2PHVKgBnDc4nGN8e5eoKAP9pU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=Gc2PPbVsnG6OttzpzLX53PQs1kJ8PJAm+blGX0d0PCA=;
+	b=oa2XIH030apCqMDmcef8hAVeyenPYmehJthYXVAdvxPsOPnwMg/KVSckX20chNDaFa
+	XQ3MfkIqLEpcl/0YistTA89XDTcQ3laLlLxubHkogLiW3tuP57UesNwAUizLqtWRfW8i
+	FvOlHqIq44SmFyK5DiQBa6VIiv0qSokyx+mOtS2xu6TuhX/3AcGXCGr2B28YUlWmyjVO
+	cWRyUxtqgTCXi3fF6SCaXjx5+yDHXnv3zWiseuXwzCFRivbhdacBCw/c4cQlIyFB52Os
+	UxxbqSyiBUvDR8cjhB6YZjoxgATHr3O4zlRGgP6FH4+zacA5Ulkstkz8v97SrKfxDzz7
+	GxDw==
+X-Gm-Message-State: AA+aEWZORSJ29GlrSQoeOLxU7kcrQz+JKQrxuRp6Qmbcv2MxYEn4/iy6
+	mAt/hVbmVl5sPS/hcsQCYPY0Qg==
+X-Google-Smtp-Source: AFSGD/UTVye/a4GyxcoJjwXqItnx3KyPEd7ufg6i8lvmojlmL+oD8UrU8C7GlHwH2WFrx07ATcx6TQ==
+X-Received: by 2002:a7b:c8d7:: with SMTP id f23mr732116wml.121.1543482155823; 
+	Thu, 29 Nov 2018 01:02:35 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	b129sm1010160wmd.24.2018.11.29.01.02.34
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Thu, 29 Nov 2018 01:02:35 -0800 (PST)
+Date: Thu, 29 Nov 2018 09:02:33 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Alexander Graf <agraf@suse.de>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
+	Jon Masters <jcm@redhat.com>, Ard Biesheuvel <ard.biesheuvel@linaro.org>,
+	Nicolas Dechesne <nicolas.dechesne@linaro.org>
+Subject: Re: [PATCH 0/2] arm64: Support HP Envy X2
+Message-ID: <20181129090233.urzghd7xoa7w5sn5@bivouac.eciton.net>
+References: <20181128143107.37583-1-agraf@suse.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: Mutt/1.5.21 (2010-09-15)
-X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
-	[fuzzy]
-X-Received-From: 212.125.128.18
-X-Mailman-Approved-At: Wed, 28 Nov 2018 21:20:08 -0500
+In-Reply-To: <20181128143107.37583-1-agraf@suse.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::341
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -38,125 +71,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Nov 2018 23:48:56 -0000
+X-List-Received-Date: Thu, 29 Nov 2018 09:02:41 -0000
 
-commit 4d9673b72e1dd05489176073ea630ec4cf5b2760
-Author: Stephen R. van den Berg <srb@cuci.nl>
-Date:   Wed Sep 6 01:42:29 2017 +0200
+Hi Alex,
 
-    GRUB_SESAME support.
+On Wed, Nov 28, 2018 at 03:31:05PM +0100, Alexander Graf wrote:
+> I got a new toy this week: An HP Envy X2 system. This is one of those shiny
+> new Qualcomm Snapdragon based Windows tablet/notebook hybrid things.
+> 
+> While running Windows on those is actually not a terribly bad experience now
+> that WSL is out, I would like to see Linux run on those as well in the future.
+> 
+> Unfortunately as far as I'm aware so far nobody was able to run self built
+> binaries on the built-in UEFI version.
+> 
+> Turns out, it's a problem with aligning the start of the header to 4k. Once
+> we do that, binaries can be loaded just fine and run.
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 471d97c95..e13383bec 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -1317,6 +1317,13 @@ If the timeout expires before either of these happens, it will boot the
- default entry.  In the @samp{countdown} case, it will show a one-line
- indication of the remaining time.
+Nice job!
  
-+@item GRUB_SESAME
-+Assigning a phrase to this option will only have effect if
-+@samp{GRUB_TIMEOUT_STYLE} is set to either @samp{countdown} or @samp{hidden}.
-+If set, it will keep the menu from appearing until the sesame-phrase
-+has been typed.  Entering the phrase needs to have been completed before
-+@samp{GRUB_TIMEOUT} expires.
-+
- @item GRUB_DEFAULT_BUTTON
- @itemx GRUB_TIMEOUT_BUTTON
- @itemx GRUB_TIMEOUT_STYLE_BUTTON
-diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
-index e7a83c2d6..c1f4d4571 100644
---- a/grub-core/normal/menu.c
-+++ b/grub-core/normal/menu.c
-@@ -580,6 +580,9 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
-   int default_entry, current_entry;
-   int timeout;
-   enum timeout_style timeout_style;
-+  const char *sesameword;
-+  char *sesamebuf = 0;
-+  unsigned sesamelen;
- 
-   default_entry = get_entry_number (menu, "default");
- 
-@@ -597,6 +600,17 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
-     grub_env_unset ("timeout_style");
- 
-   timeout_style = get_timeout_style ();
-+  sesameword = grub_env_get ("sesame");
-+
-+  if (sesameword) {
-+    if (!*sesameword)
-+      sesameword = 0;
-+    else
-+      {
-+        sesamelen = grub_strlen (sesameword);
-+        sesamebuf = grub_zalloc (sesamelen-- + 1);
-+      }
-+  }
- 
-   if (timeout_style == TIMEOUT_STYLE_COUNTDOWN
-       || timeout_style == TIMEOUT_STYLE_HIDDEN)
-@@ -620,9 +634,19 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
- 	  key = grub_getkey_noblock ();
- 	  if (key != GRUB_TERM_NO_KEY)
- 	    {
--	      entry = get_entry_index_by_hotkey (menu, key);
--	      if (entry >= 0)
--		break;
-+	      if (sesameword)
-+	        {
-+	          grub_memmove (sesamebuf, sesamebuf+1, sesamelen);
-+	          sesamebuf[sesamelen] = key;
-+	          key = grub_strcmp (sesamebuf, sesameword)
-+	              ? GRUB_TERM_NO_KEY : GRUB_TERM_ESC;
-+	        }
-+	      else
-+	        {
-+		  entry = get_entry_index_by_hotkey (menu, key);
-+		  if (entry >= 0)
-+		    break;
-+	        }
- 	    }
- 	  if (key == GRUB_TERM_ESC)
- 	    {
-@@ -642,8 +666,11 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
- 	    break;
- 	}
- 
-+      if (sesamebuf)
-+        grub_free (sesamebuf);
-       grub_env_unset ("timeout");
-       grub_env_unset ("timeout_style");
-+      grub_env_unset ("sesame");
-       if (entry >= 0)
- 	{
- 	  *auto_boot = 0;
-diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
-index 33332360e..dc3872ce3 100644
---- a/util/grub-mkconfig.in
-+++ b/util/grub-mkconfig.in
-@@ -203,6 +203,7 @@ export GRUB_DEFAULT \
-   GRUB_HIDDEN_TIMEOUT_QUIET \
-   GRUB_TIMEOUT \
-   GRUB_TIMEOUT_STYLE \
-+  GRUB_SESAME \
-   GRUB_DEFAULT_BUTTON \
-   GRUB_HIDDEN_TIMEOUT_BUTTON \
-   GRUB_TIMEOUT_BUTTON \
-diff --git a/util/grub.d/00_header.in b/util/grub.d/00_header.in
-index 93a90233e..c20d63a27 100644
---- a/util/grub.d/00_header.in
-+++ b/util/grub.d/00_header.in
-@@ -282,6 +282,11 @@ fi
- 
- make_timeout ()
- {
-+    if [ "x${GRUB_SESAME}" != "x" ] ; then
-+    cat << EOF
-+set sesame="${GRUB_SESAME}"
-+EOF
-+    fi
-     if [ "x${3}" != "x" ] ; then
- 	timeout="${2}"
- 	style="${3}"
+> So to maintain compatibility with that device, this patch set just bumps the
+> header alignment to 4K always on arm64-efi. This shouldn't hurt too much for
+> not affected targets and allows us to have a single grub binary that can then
+> chain load Linux properly.
+
+While I really appreciate this work, let's start by trying to get HP
+to fix their device. Shouldn't be too hard to get a firmware update
+rolled out.
+
+Then we might want to add a test to now-opensource UEFI SCT :)
+
+I'm going to be a bit busy today, but will put together a simpler
+proof-of-concept (i.e. edk2 HelloWorld) tomorrow and test on my own
+Envy X2, and send it to HP.
+
+Regards,
+
+Leif
+
+> 
+> Alex
+> 
+> Alexander Graf (2):
+>   mkimage: Simplify header size logic
+>   mkimage: arm64-efi: Align first section to page
+> 
+>  util/mkimage.c | 8 +++-----
+>  1 file changed, 3 insertions(+), 5 deletions(-)
+> 
+> -- 
+> 2.19.0
+> 
 
