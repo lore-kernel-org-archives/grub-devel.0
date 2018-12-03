@@ -1,35 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gSkuP-0005Y1-Sp
-	for mharc-grub-devel@gnu.org; Fri, 30 Nov 2018 10:40:49 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:33262)
+	id 1gToxl-0007bs-7P
+	for mharc-grub-devel@gnu.org; Mon, 03 Dec 2018 09:12:41 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50362)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1gSkuN-0005W6-Jm
-	for grub-devel@gnu.org; Fri, 30 Nov 2018 10:40:48 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gToxg-0007Zb-L2
+	for grub-devel@gnu.org; Mon, 03 Dec 2018 09:12:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <lsorense@csclub.uwaterloo.ca>) id 1gSkuJ-0006g1-G8
-	for grub-devel@gnu.org; Fri, 30 Nov 2018 10:40:47 -0500
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:47633)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <lsorense@csclub.uwaterloo.ca>)
-	id 1gSkuI-0006e7-0Y
-	for grub-devel@gnu.org; Fri, 30 Nov 2018 10:40:43 -0500
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
-	id A9228460D93; Fri, 30 Nov 2018 10:40:38 -0500 (EST)
-Date: Fri, 30 Nov 2018 10:40:38 -0500
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Grub2 Reiser4 support
-Message-ID: <20181130154038.pgfop6nn7uithtxv@csclub.uwaterloo.ca>
-References: <1422d1dd-5794-897e-6458-0f3f2a26d4ee@yahoo.fr>
+	(envelope-from <dkiper@net-space.pl>) id 1gToxc-0000l5-UN
+	for grub-devel@gnu.org; Mon, 03 Dec 2018 09:12:36 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:52513)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gToxa-0000Yi-LO
+	for grub-devel@gnu.org; Mon, 03 Dec 2018 09:12:32 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43436 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1871684AbeLCOMW (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 3 Dec 2018 15:12:22 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Mon, 3 Dec 2018 15:12:20 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Matthew Garrett <matthewgarrett@google.com>
+Cc: grub-devel@gnu.org, Matthew Garrett <mjg59@google.com>
+Subject: Re: [PATCH V3 1/3] verifiers: Verify commands executed by grub
+Message-ID: <20181203141220.jwwhaxqsdbfzt2ms@tomti.i.net-space.pl>
+References: <20181129192810.190769-1-matthewgarrett@google.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1422d1dd-5794-897e-6458-0f3f2a26d4ee@yahoo.fr>
+In-Reply-To: <20181129192810.190769-1-matthewgarrett@google.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 129.97.134.17
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -41,28 +44,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Nov 2018 15:40:48 -0000
+X-List-Received-Date: Mon, 03 Dec 2018 14:12:37 -0000
 
-On Wed, Nov 28, 2018 at 04:31:07PM +0100, Sebastien wrote:
-> =C2=A0=C2=A0=C2=A0 I couldn't find information easy to understand regar=
-ding Grub2
-> Reiser4 support, hence my questions :
->=20
-> Does Grub2 support booting off a Reiser4 partition ?
->=20
-> If yes, starting which grub2 version ?
->=20
-> If yes, what must be done to boot off a Reiser4 partition ?
->=20
-> Thank you for your help.
+On Thu, Nov 29, 2018 at 11:28:08AM -0800, Matthew Garrett wrote:
+> From: Matthew Garrett <mjg59@google.com>
+>
+> Pass all commands executed by grub to the verifiers layer. Most
+> verifiers will ignore this, but some (such as the TPM verifier) want to
+> be able to measure and log each command executed in order to ensure that
+> the boot state is as expected.
+>
+> Signed-off-by: Matthew Garrett <mjg59@google.com>
 
-I have never heard of anyone working on such support.  Reiserfs 3 I
-believe works, but not 4.  Then again I don't think the linux kernel
-support ReiserFS 4 without manually patching it in.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-I don't even know why anyone would want to use it.  I lost enough data
-due to reiserfs 3.x that I don't need to repeat that lesson.
-
---=20
-Len Sorensen
+Daniel
 
