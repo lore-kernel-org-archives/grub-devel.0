@@ -1,35 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gVAfn-0004KL-Jj
-	for mharc-grub-devel@gnu.org; Fri, 07 Dec 2018 02:35:43 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:34550)
+	id 1gVEeG-0004fW-PK
+	for mharc-grub-devel@gnu.org; Fri, 07 Dec 2018 06:50:24 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:50984)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVAfk-0004KA-Hj
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 02:35:42 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1gVEeE-0004fI-J4
+	for grub-devel@gnu.org; Fri, 07 Dec 2018 06:50:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVAfg-0008O5-Ux
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 02:35:40 -0500
-Received: from mx2.suse.de ([195.135.220.15]:48266 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVAff-0008Fc-2p
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 02:35:36 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id D0EA5AD5C;
-	Fri,  7 Dec 2018 07:35:32 +0000 (UTC)
-From: Juergen Gross <jgross@suse.com>
-To: grub-devel@gnu.org
-Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
-	Juergen Gross <jgross@suse.com>
-Subject: [PATCH v6.1 09/20] xen: add basic hooks for PVH in current code
-Date: Fri,  7 Dec 2018 08:35:26 +0100
-Message-Id: <20181207073526.13686-1-jgross@suse.com>
-X-Mailer: git-send-email 2.16.4
+	(envelope-from <daniel.kiper@oracle.com>) id 1gVEeB-0007WY-B1
+	for grub-devel@gnu.org; Fri, 07 Dec 2018 06:50:22 -0500
+Received: from userp2130.oracle.com ([156.151.31.86]:56252)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1gVEe8-0007Ta-Ie
+	for grub-devel@gnu.org; Fri, 07 Dec 2018 06:50:18 -0500
+Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
+	by userp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
+	wB7Arb2N164821; Fri, 7 Dec 2018 11:50:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	content-transfer-encoding : in-reply-to; s=corp-2018-07-02;
+	bh=gCiQjATdecJLoTZukCdLADVUMd1gOmIgc3eaEciV3yI=;
+	b=K7a9AuXt9ls1S3jR2FDxCTsPd920nxT13rqpaN3067hBLYbo4c4KnEw7zQwHjIGBM4uf
+	aOsP88o1DKFjhfS76/rU+uO7ITFnBzvfqHsY4A0HszSsgK+1ZoZgFVo5aRtcz+PCGzJC
+	2IH/1k+3iaojgVp0PggNc0oaFi26WN/pYCteeIt0qktn2m4xVnHSrC4VayoJkWtjuOYD
+	LTBFuytIANq3Ri7JSfF3JHDE2up6d43yQrq1YWwGEqL8hf+CYoYdGl75KOC1lUKAytLV
+	3wpwC2BBBMJMNQrq59oMD2ZtsBfwVzDBL84O1LhF+wHfToDwA9ZPoWMwEZwRcvaAYptx
+	mQ== 
+Received: from userv0022.oracle.com (userv0022.oracle.com [156.151.31.74])
+	by userp2130.oracle.com with ESMTP id 2p3hqudj3s-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 07 Dec 2018 11:50:12 +0000
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by userv0022.oracle.com (8.14.4/8.14.4) with ESMTP id wB7Bo6Qe019290
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Fri, 7 Dec 2018 11:50:07 GMT
+Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
+	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id wB7Bo4LY029359;
+	Fri, 7 Dec 2018 11:50:04 GMT
+Received: from tomti.i.net-space.pl (/10.175.204.95)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 07 Dec 2018 03:50:04 -0800
+Date: Fri, 7 Dec 2018 12:50:00 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Juergen Gross <jgross@suse.com>
+Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com
+Subject: Re: [PATCH v6.1 09/20] xen: add basic hooks for PVH in current code
+Message-ID: <20181207115000.etujj6usmuog3bnl@tomti.i.net-space.pl>
+References: <20181207073526.13686-1-jgross@suse.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+In-Reply-To: <20181207073526.13686-1-jgross@suse.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9099
+	signatures=668679
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=993
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1810050000 definitions=main-1812070095
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic] [fuzzy]
-X-Received-From: 195.135.220.15
+X-MIME-Autoconverted: from 8bit to quoted-printable by userp2130.oracle.com id
+	wB7Arb2N164821
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 156.151.31.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -41,270 +76,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Dec 2018 07:35:42 -0000
+X-List-Received-Date: Fri, 07 Dec 2018 11:50:23 -0000
 
-Add the hooks to current code needed for Xen PVH. They will be filled
-with code later when the related functionality is being added.
+On Fri, Dec 07, 2018 at 08:35:26AM +0100, Juergen Gross wrote:
+> Add the hooks to current code needed for Xen PVH. They will be filled
+> with code later when the related functionality is being added.
+>
+> loader/i386/linux.c needs to include machine/kernel.h now as it needs
+> to get GRUB_KERNEL_USE_RSDP_ADDR from there. This in turn requires to
+> add an empty kernel.h header for some i386 platforms (efi, coreboot,
+> ieee1275, xen).
+>
+> Signed-off-by: Juergen Gross <jgross@suse.com>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> ---
+> V3: xenpvh->xen_pvh (Daniel Kiper)
+>     adjust copyright date (Roger Pau Monn=E9)
+> V5: update commit message (Daniel Kiper)
+>     move including xen/hvm/start_info.h to the sources really needing
+>       it (Daniel Kiper)
+> V6.1: add empty kernel.h headers for i386 platforms
 
-loader/i386/linux.c needs to include machine/kernel.h now as it needs
-to get GRUB_KERNEL_USE_RSDP_ADDR from there. This in turn requires to
-add an empty kernel.h header for some i386 platforms (efi, coreboot,
-ieee1275, xen).
+After this patch "xen_pvh: add build runes for grub-core" does not apply
+any longer. May I ask you to rebase whole patch series on latest master
+and resend it as v7?
 
-Signed-off-by: Juergen Gross <jgross@suse.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
-V3: xenpvh->xen_pvh (Daniel Kiper)
-    adjust copyright date (Roger Pau Monn=C3=A9)
-V5: update commit message (Daniel Kiper)
-    move including xen/hvm/start_info.h to the sources really needing
-      it (Daniel Kiper)
-V6.1: add empty kernel.h headers for i386 platforms
-    It should be noted that i386_efi build is broken even without this
-    patch, but this is clearly beyond the scope of this series.
----
- grub-core/Makefile.am                 |  5 +++++
- grub-core/kern/i386/xen/pvh.c         | 37 +++++++++++++++++++++++++++++=
-++++++
- grub-core/kern/i386/xen/startup_pvh.S | 29 +++++++++++++++++++++++++++
- grub-core/kern/xen/init.c             |  4 ++++
- grub-core/loader/i386/linux.c         |  1 +
- include/grub/i386/coreboot/kernel.h   |  0
- include/grub/i386/ieee1275/kernel.h   |  0
- include/grub/i386/xen/kernel.h        |  0
- include/grub/i386/xen_pvh/kernel.h    | 30 ++++++++++++++++++++++++++++
- include/grub/xen.h                    |  5 +++++
- 10 files changed, 111 insertions(+)
- create mode 100644 grub-core/kern/i386/xen/pvh.c
- create mode 100644 grub-core/kern/i386/xen/startup_pvh.S
- create mode 100644 include/grub/i386/coreboot/kernel.h
- create mode 100644 include/grub/i386/ieee1275/kernel.h
- create mode 100644 include/grub/i386/xen/kernel.h
- create mode 100644 include/grub/i386/xen_pvh/kernel.h
+>     It should be noted that i386_efi build is broken even without this
+>     patch, but this is clearly beyond the scope of this series.
 
-diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
-index f4ff62b76..89433f498 100644
---- a/grub-core/Makefile.am
-+++ b/grub-core/Makefile.am
-@@ -102,6 +102,7 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i=
-386/tsc.h
- endif
-=20
- if COND_i386_efi
-+KERNEL_HEADER_FILES +=3D $(top_builddir)/include/grub/machine/kernel.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/efi/efi.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/efi/disk.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i386/tsc.h
-@@ -111,6 +112,7 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i=
-386/pmtimer.h
- endif
-=20
- if COND_i386_coreboot
-+KERNEL_HEADER_FILES +=3D $(top_builddir)/include/grub/machine/kernel.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i386/tsc.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/coreboot/lbio.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/video.h
-@@ -122,6 +124,7 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/a=
-cpi.h
- endif
-=20
- if COND_i386_multiboot
-+KERNEL_HEADER_FILES +=3D $(top_builddir)/include/grub/machine/kernel.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i386/tsc.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/acpi.h
- endif
-@@ -132,6 +135,7 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i=
-386/tsc.h
- endif
-=20
- if COND_i386_ieee1275
-+KERNEL_HEADER_FILES +=3D $(top_builddir)/include/grub/machine/kernel.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/ieee1275/ieee1275.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/terminfo.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/extcmd.h
-@@ -140,6 +144,7 @@ KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i=
-386/tsc.h
- endif
-=20
- if COND_i386_xen
-+KERNEL_HEADER_FILES +=3D $(top_builddir)/include/grub/machine/kernel.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/xen.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/i386/xen/hypercall.h
- KERNEL_HEADER_FILES +=3D $(top_srcdir)/include/grub/terminfo.h
-diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.=
-c
-new file mode 100644
-index 000000000..4f629b15e
---- /dev/null
-+++ b/grub-core/kern/i386/xen/pvh.c
-@@ -0,0 +1,37 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/kernel.h>
-+#include <grub/misc.h>
-+#include <grub/memory.h>
-+#include <grub/mm.h>
-+#include <grub/xen.h>
-+#include <xen/hvm/start_info.h>
-+#include <grub/machine/kernel.h>
-+
-+grub_uint64_t grub_rsdp_addr;
-+
-+void
-+grub_xen_setup_pvh (void)
-+{
-+}
-+
-+grub_err_t
-+grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
-+{
-+}
-diff --git a/grub-core/kern/i386/xen/startup_pvh.S b/grub-core/kern/i386/=
-xen/startup_pvh.S
-new file mode 100644
-index 000000000..69b8fdcca
---- /dev/null
-+++ b/grub-core/kern/i386/xen/startup_pvh.S
-@@ -0,0 +1,29 @@
-+/* startup.S - bootstrap GRUB itself */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <config.h>
-+#include <grub/symbol.h>
-+
-+	.file	"startup_pvh.S"
-+	.text
-+
-+/* Saved pointer to start info structure. */
-+	.globl	pvh_start_info
-+pvh_start_info:
-+	.long	0
-diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
-index a23dad633..782ca7295 100644
---- a/grub-core/kern/xen/init.c
-+++ b/grub-core/kern/xen/init.c
-@@ -564,6 +564,10 @@ grub_machine_init (void)
- 			   + GRUB_KERNEL_MACHINE_MOD_GAP,
- 			   GRUB_KERNEL_MACHINE_MOD_ALIGN);
-=20
-+#ifdef GRUB_MACHINE_XEN_PVH
-+  grub_xen_setup_pvh ();
-+#endif
-+
-   grub_xen_setup_gnttab ();
-=20
- #ifdef GRUB_MACHINE_XEN
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.=
-c
-index 375ee80dc..b6015913b 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -35,6 +35,7 @@
- #include <grub/i18n.h>
- #include <grub/lib/cmdline.h>
- #include <grub/linux.h>
-+#include <grub/machine/kernel.h>
-=20
- GRUB_MOD_LICENSE ("GPLv3+");
-=20
-diff --git a/include/grub/i386/coreboot/kernel.h b/include/grub/i386/core=
-boot/kernel.h
-new file mode 100644
-index 000000000..e69de29bb
-diff --git a/include/grub/i386/ieee1275/kernel.h b/include/grub/i386/ieee=
-1275/kernel.h
-new file mode 100644
-index 000000000..e69de29bb
-diff --git a/include/grub/i386/xen/kernel.h b/include/grub/i386/xen/kerne=
-l.h
-new file mode 100644
-index 000000000..e69de29bb
-diff --git a/include/grub/i386/xen_pvh/kernel.h b/include/grub/i386/xen_p=
-vh/kernel.h
-new file mode 100644
-index 000000000..2b7b8a129
---- /dev/null
-+++ b/include/grub/i386/xen_pvh/kernel.h
-@@ -0,0 +1,30 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_KERNEL_MACHINE_HEADER
-+#define GRUB_KERNEL_MACHINE_HEADER	1
-+
-+#ifndef ASM_FILE
-+
-+#define GRUB_KERNEL_USE_RSDP_ADDR	1
-+
-+extern grub_uint64_t EXPORT_VAR(grub_rsdp_addr);
-+
-+#endif /* ! ASM_FILE */
-+
-+#endif /* GRUB_KERNEL_MACHINE_HEADER */
-diff --git a/include/grub/xen.h b/include/grub/xen.h
-index c31cc10c7..91cb7cf81 100644
---- a/include/grub/xen.h
-+++ b/include/grub/xen.h
-@@ -95,6 +95,11 @@ typedef grub_uint64_t grub_xen_mfn_t;
- typedef grub_uint32_t grub_xen_mfn_t;
- #endif
- typedef unsigned int grub_xen_evtchn_t;
-+
-+#ifdef GRUB_MACHINE_XEN_PVH
-+extern struct hvm_start_info *pvh_start_info;
-+void grub_xen_setup_pvh (void);
-+#endif
- #endif
-=20
- #endif
---=20
-2.16.4
+Could you tell me how exactly building fails?
 
+Have you tested x86_64 efi and xen builds?
+
+Daniel
 
