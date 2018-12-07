@@ -1,31 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gVEzL-0003EP-MP
-	for mharc-grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:11 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55807)
+	id 1gVEzL-0003Ew-Va
+	for mharc-grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:12 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55805)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEzG-0003AS-Uj
+	(envelope-from <jgross@suse.com>) id 1gVEzG-0003AQ-Ul
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEzE-0007w6-T0
+	(envelope-from <jgross@suse.com>) id 1gVEzD-0007uX-SV
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:06 -0500
-Received: from mx2.suse.de ([195.135.220.15]:59158 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:59082 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEzE-0007nr-Jo
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:04 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEzD-0007mK-Fr
+	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:03 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 9411BB079;
-	Fri,  7 Dec 2018 12:11:53 +0000 (UTC)
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 07283B04F;
+	Fri,  7 Dec 2018 12:11:52 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	Juergen Gross <jgross@suse.com>
-Subject: [PATCH v7 20/20] xen_pvh: add support to configure
-Date: Fri,  7 Dec 2018 13:11:48 +0100
-Message-Id: <20181207121148.15419-21-jgross@suse.com>
+Subject: [PATCH v7 11/20] xen: setup hypercall page for PVH
+Date: Fri,  7 Dec 2018 13:11:39 +0100
+Message-Id: <20181207121148.15419-12-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181207121148.15419-1-jgross@suse.com>
 References: <20181207121148.15419-1-jgross@suse.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic] [fuzzy]
 X-Received-From: 195.135.220.15
@@ -42,43 +45,154 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 07 Dec 2018 12:12:08 -0000
 
-Support platform i386/xen_pvh in configure.
+Add the needed code to setup the hypercall page for calling into the
+Xen hypervisor.
+
+Import the XEN_HVM_DEBUGCONS_IOPORT define from Xen unstable into
+include/xen/arch-x86/xen.h
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Reviewed-by: Roger Pau Monn=C3=A9 <roger.pau@citrix.com>
 ---
- configure.ac | 3 +++
- 1 file changed, 3 insertions(+)
+V3: grub_xen_early_halt->grub_xen_panic (Roger Pau Monn=C3=A9)
+    issue panic message (Roger Pau Monn=C3=A9)
+    rewrite grub_xen_hypercall to avoid register variables (Daniel Kiper)
+V5: Use XEN_HVM_DEBUGCONS_IOPORT from Xen unstable (Roger Pau Monn=C3=A9)
+    Issue "System halted!" in panic (Daniel Kiper)
+    Clear interrupts and loop for halting (Roger Pau Monn=C3=A9, Daniel K=
+iper)
+    Use only one dummy variable for hypercall asm statement
+V6: Added some comments (Daniel Kiper)
+    Use "+x" constraints instead of dummy variable (Daniel Kiper)
+---
+ grub-core/kern/i386/xen/pvh.c | 80 +++++++++++++++++++++++++++++++++++++=
+++++++
+ include/xen/arch-x86/xen.h    |  7 ++++
+ 2 files changed, 87 insertions(+)
 
-diff --git a/configure.ac b/configure.ac
-index 5e63c4af3..81a19afd5 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -151,6 +151,7 @@ case "$target_cpu"-"$platform" in
-   i386-efi) ;;
-   x86_64-efi) ;;
-   i386-xen) ;;
-+  i386-xen_pvh) ;;
-   x86_64-xen) ;;
-   i386-pc) ;;
-   i386-multiboot) ;;
-@@ -219,6 +220,7 @@ case "$platform" in
-   multiboot)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_MULTIBOOT=1" ;;
-   efi)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_EFI=1" ;;
-   xen)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_XEN=1" ;;
-+  xen_pvh)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_XEN_PVH=1" ;;
-   ieee1275)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_IEEE1275=1" ;;
-   uboot)	machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_UBOOT=1" ;;
-   qemu)		machine_CPPFLAGS="$machine_CPPFLAGS -DGRUB_MACHINE_QEMU=1" ;;
-@@ -1897,6 +1899,7 @@ AM_CONDITIONAL([COND_i386_coreboot], [test x$target_cpu = xi386 -a x$platform =
- AM_CONDITIONAL([COND_i386_multiboot], [test x$target_cpu = xi386 -a x$platform = xmultiboot])
- AM_CONDITIONAL([COND_x86_64_efi], [test x$target_cpu = xx86_64 -a x$platform = xefi])
- AM_CONDITIONAL([COND_i386_xen], [test x$target_cpu = xi386 -a x$platform = xxen])
-+AM_CONDITIONAL([COND_i386_xen_pvh], [test x$target_cpu = xi386 -a x$platform = xxen_pvh])
- AM_CONDITIONAL([COND_x86_64_xen], [test x$target_cpu = xx86_64 -a x$platform = xxen])
- AM_CONDITIONAL([COND_mips_loongson], [test x$target_cpu = xmipsel -a x$platform = xloongson])
- AM_CONDITIONAL([COND_mips_qemu_mips], [test "(" x$target_cpu = xmips -o x$target_cpu = xmipsel ")"  -a x$platform = xqemu_mips])
--- 
+diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.=
+c
+index 4f629b15e..a2554fb1d 100644
+--- a/grub-core/kern/i386/xen/pvh.c
++++ b/grub-core/kern/i386/xen/pvh.c
+@@ -20,15 +20,95 @@
+ #include <grub/misc.h>
+ #include <grub/memory.h>
+ #include <grub/mm.h>
++#include <grub/i386/cpuid.h>
++#include <grub/i386/io.h>
+ #include <grub/xen.h>
+ #include <xen/hvm/start_info.h>
+ #include <grub/machine/kernel.h>
+=20
+ grub_uint64_t grub_rsdp_addr;
+=20
++static char hypercall_page[GRUB_XEN_PAGE_SIZE]
++  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
++
++static grub_uint32_t xen_cpuid_base;
++
++static void
++grub_xen_cons_msg (const char *msg)
++{
++  const char *c;
++
++  for (c =3D msg; *c; c++)
++    grub_outb (*c, XEN_HVM_DEBUGCONS_IOPORT);
++}
++
++static void
++grub_xen_panic (const char *msg)
++{
++  grub_xen_cons_msg (msg);
++  grub_xen_cons_msg ("System halted!\n");
++
++  asm volatile ("cli");
++
++  while (1)
++    {
++      asm volatile ("hlt");
++    }
++}
++
++static void
++grub_xen_cpuid_base (void)
++{
++  grub_uint32_t base, eax, signature[3];
++
++  for (base =3D 0x40000000; base < 0x40010000; base +=3D 0x100)
++    {
++      grub_cpuid (base, eax, signature[0], signature[1], signature[2]);
++      if (!grub_memcmp ("XenVMMXenVMM", signature, 12) && (eax - base) >=
+=3D 2)
++	{
++	  xen_cpuid_base =3D base;
++	  return;
++	}
++    }
++
++  grub_xen_panic ("Found no Xen signature!\n");
++}
++
++static void
++grub_xen_setup_hypercall_page (void)
++{
++  grub_uint32_t msr, addr, eax, ebx, ecx, edx;
++
++  /* Get base address of Xen-specific MSRs. */
++  grub_cpuid (xen_cpuid_base + 2, eax, ebx, ecx, edx);
++  msr =3D ebx;
++  addr =3D (grub_uint32_t) (&hypercall_page);
++
++  /* Specify hypercall page address for Xen. */
++  asm volatile ("wrmsr" : : "c" (msr), "a" (addr), "d" (0) : "memory");
++}
++
++int
++grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
++		    grub_uint32_t a1, grub_uint32_t a2,
++		    grub_uint32_t a3, grub_uint32_t a4,
++		    grub_uint32_t a5 __attribute__ ((unused)))
++{
++  grub_uint32_t res;
++
++  asm volatile ("call *%[callno]"
++		: "=3Da" (res), "+b" (a0), "+c" (a1), "+d" (a2),
++		  "+S" (a3), "+D" (a4)
++		: [callno] "a" (&hypercall_page[callno * 32])
++		: "memory");
++  return res;
++}
++
+ void
+ grub_xen_setup_pvh (void)
+ {
++  grub_xen_cpuid_base ();
++  grub_xen_setup_hypercall_page ();
+ }
+=20
+ grub_err_t
+diff --git a/include/xen/arch-x86/xen.h b/include/xen/arch-x86/xen.h
+index f35804b88..56be26cb6 100644
+--- a/include/xen/arch-x86/xen.h
++++ b/include/xen/arch-x86/xen.h
+@@ -260,6 +260,13 @@ typedef struct arch_shared_info arch_shared_info_t;
+ #define XEN_CPUID          XEN_EMULATE_PREFIX "cpuid"
+ #endif
+=20
++/*
++ * Debug console IO port, also called "port E9 hack". Each character wri=
+tten
++ * to this IO port will be printed on the hypervisor console, subject to=
+ log
++ * level restrictions.
++ */
++#define XEN_HVM_DEBUGCONS_IOPORT 0xe9
++
+ #endif /* __XEN_PUBLIC_ARCH_X86_XEN_H__ */
+=20
+ /*
+--=20
 2.16.4
 
 
