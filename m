@@ -1,28 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gVEzB-00036s-Cu
+	id 1gVEzB-000373-JA
 	for mharc-grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55655)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55653)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEz5-00031W-LL
+	(envelope-from <jgross@suse.com>) id 1gVEz5-00031V-LG
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:56 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEz3-0007nC-I9
+	(envelope-from <jgross@suse.com>) id 1gVEz3-0007nO-Kx
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:55 -0500
-Received: from mx2.suse.de ([195.135.220.15]:59064 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:59066 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEz3-0007m3-8y
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEz3-0007m2-8L
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:53 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id F0171B029;
-	Fri,  7 Dec 2018 12:11:50 +0000 (UTC)
+Received: from relay1.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 23FA5B030;
+	Fri,  7 Dec 2018 12:11:51 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	Juergen Gross <jgross@suse.com>
-Subject: [PATCH v7 05/20] xen: add some dummy headers for PVH mode
-Date: Fri,  7 Dec 2018 13:11:33 +0100
-Message-Id: <20181207121148.15419-6-jgross@suse.com>
+Subject: [PATCH v7 06/20] xen: rearrange xen/init.c to prepare it for Xen PVH
+	mode
+Date: Fri,  7 Dec 2018 13:11:34 +0100
+Message-Id: <20181207121148.15419-7-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181207121148.15419-1-jgross@suse.com>
 References: <20181207121148.15419-1-jgross@suse.com>
@@ -40,72 +41,132 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Dec 2018 12:11:56 -0000
+X-List-Received-Date: Fri, 07 Dec 2018 12:11:57 -0000
 
-With Xen PVH mode adding a new machine type the machine related headers
-need to be present for the build to succeed. Most of the headers just
-need to include the related common i386 headers. Add those to the tree.
-
-Note that xen_pvh/int.h needs to include pc/int_types.h instead of
-pc/int.h in order to avoid the definition of grub_bios_interrupt().
-
-xen_pvh/memory.h needs to include coreboot/memory.h (like some other
-<machine>/memory.h do as well) as this contains just the needed stubs.
+Rearrange grub-core/kern/xen/init.c to prepare adding PVH mode support
+to it. This includes putting some code under #ifdef GRUB_MACHINE_XEN
+as it will not be used when running as PVH.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-V3: updated commit message (Daniel Kiper)
-    xenpvh->xen_pvh (Daniel Kiper)
-V5: updated commit message (Daniel Kiper)
----
- include/grub/i386/xen_pvh/boot.h    | 1 +
- include/grub/i386/xen_pvh/console.h | 1 +
- include/grub/i386/xen_pvh/int.h     | 1 +
- include/grub/i386/xen_pvh/memory.h  | 1 +
- include/grub/i386/xen_pvh/time.h    | 1 +
- 5 files changed, 5 insertions(+)
- create mode 100644 include/grub/i386/xen_pvh/boot.h
- create mode 100644 include/grub/i386/xen_pvh/console.h
- create mode 100644 include/grub/i386/xen_pvh/int.h
- create mode 100644 include/grub/i386/xen_pvh/memory.h
- create mode 100644 include/grub/i386/xen_pvh/time.h
+ grub-core/kern/xen/init.c | 60 +++++++++++++++++++++++++++--------------------
+ 1 file changed, 34 insertions(+), 26 deletions(-)
 
-diff --git a/include/grub/i386/xen_pvh/boot.h b/include/grub/i386/xen_pvh/boot.h
-new file mode 100644
-index 000000000..6cd23aa83
---- /dev/null
-+++ b/include/grub/i386/xen_pvh/boot.h
-@@ -0,0 +1 @@
-+#include <grub/i386/pc/boot.h>
-diff --git a/include/grub/i386/xen_pvh/console.h b/include/grub/i386/xen_pvh/console.h
-new file mode 100644
-index 000000000..305a46d8e
---- /dev/null
-+++ b/include/grub/i386/xen_pvh/console.h
-@@ -0,0 +1 @@
-+#include <grub/i386/pc/console.h>
-diff --git a/include/grub/i386/xen_pvh/int.h b/include/grub/i386/xen_pvh/int.h
-new file mode 100644
-index 000000000..0f1f9ee62
---- /dev/null
-+++ b/include/grub/i386/xen_pvh/int.h
-@@ -0,0 +1 @@
-+#include <grub/i386/pc/int_types.h>
-diff --git a/include/grub/i386/xen_pvh/memory.h b/include/grub/i386/xen_pvh/memory.h
-new file mode 100644
-index 000000000..8dd6f7c8c
---- /dev/null
-+++ b/include/grub/i386/xen_pvh/memory.h
-@@ -0,0 +1 @@
-+#include <grub/i386/coreboot/memory.h>
-diff --git a/include/grub/i386/xen_pvh/time.h b/include/grub/i386/xen_pvh/time.h
-new file mode 100644
-index 000000000..2298ee8f4
---- /dev/null
-+++ b/include/grub/i386/xen_pvh/time.h
-@@ -0,0 +1 @@
-+#include <grub/i386/pc/time.h>
+diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
+index 29f5bc23d..10007b411 100644
+--- a/grub-core/kern/xen/init.c
++++ b/grub-core/kern/xen/init.c
+@@ -41,9 +41,11 @@ grub_size_t grub_xen_n_allocated_shared_pages;
+ static grub_xen_mfn_t
+ grub_xen_ptr2mfn (void *ptr)
+ {
++#ifdef GRUB_MACHINE_XEN
+   grub_xen_mfn_t *mfn_list =
+     (grub_xen_mfn_t *) grub_xen_start_page_addr->mfn_list;
+   return mfn_list[(grub_addr_t) ptr >> GRUB_XEN_LOG_PAGE_SIZE];
++#endif
+ }
+ 
+ void *
+@@ -104,18 +106,6 @@ grub_machine_get_bootlocation (char **device __attribute__ ((unused)),
+ {
+ }
+ 
+-static grub_uint8_t window[GRUB_XEN_PAGE_SIZE]
+-  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
+-
+-#ifdef __x86_64__
+-#define NUMBER_OF_LEVELS 4
+-#else
+-#define NUMBER_OF_LEVELS 3
+-#endif
+-
+-#define LOG_POINTERS_PER_PAGE 9
+-#define POINTERS_PER_PAGE (1 << LOG_POINTERS_PER_PAGE)
+-
+ void
+ grub_xen_store_send (const void *buf_, grub_size_t len)
+ {
+@@ -337,6 +327,19 @@ grub_xen_setup_gnttab (void)
+   grub_xen_grant_table_op (GNTTABOP_setup_table, &gnttab_setup, 1);
+ }
+ 
++#ifdef GRUB_MACHINE_XEN
++static grub_uint8_t window[GRUB_XEN_PAGE_SIZE]
++  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
++
++#ifdef __x86_64__
++#define NUMBER_OF_LEVELS 4
++#else
++#define NUMBER_OF_LEVELS 3
++#endif
++
++#define LOG_POINTERS_PER_PAGE 9
++#define POINTERS_PER_PAGE (1 << LOG_POINTERS_PER_PAGE)
++
+ #define MAX_N_UNUSABLE_PAGES 4
+ 
+ static int
+@@ -529,13 +532,30 @@ map_all_pages (void)
+   grub_mm_init_region ((void *) heap_start, heap_end - heap_start);
+ }
+ 
++grub_err_t
++grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
++{
++  grub_uint64_t total_pages = grub_xen_start_page_addr->nr_pages;
++  grub_uint64_t usable_pages = grub_xen_start_page_addr->pt_base >> 12;
++  if (hook (0, page2offset (usable_pages), GRUB_MEMORY_AVAILABLE, hook_data))
++    return GRUB_ERR_NONE;
++
++  hook (page2offset (usable_pages), page2offset (total_pages - usable_pages),
++	GRUB_MEMORY_RESERVED, hook_data);
++
++  return GRUB_ERR_NONE;
++}
++#endif
++
+ extern char _end[];
+ 
+ void
+ grub_machine_init (void)
+ {
++#ifdef GRUB_MACHINE_XEN
+ #ifdef __i386__
+   grub_xen_vm_assist (VMASST_CMD_enable, VMASST_TYPE_pae_extended_cr3);
++#endif
+ #endif
+ 
+   grub_modbase = ALIGN_UP ((grub_addr_t) _end
+@@ -544,7 +564,9 @@ grub_machine_init (void)
+ 
+   grub_xen_setup_gnttab ();
+ 
++#ifdef GRUB_MACHINE_XEN
+   map_all_pages ();
++#endif
+ 
+   grub_console_init ();
+ 
+@@ -571,17 +593,3 @@ grub_machine_fini (int flags __attribute__ ((unused)))
+   grub_xendisk_fini ();
+   grub_boot_fini ();
+ }
+-
+-grub_err_t
+-grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
+-{
+-  grub_uint64_t total_pages = grub_xen_start_page_addr->nr_pages;
+-  grub_uint64_t usable_pages = grub_xen_start_page_addr->pt_base >> 12;
+-  if (hook (0, page2offset (usable_pages), GRUB_MEMORY_AVAILABLE, hook_data))
+-    return GRUB_ERR_NONE;
+-
+-  hook (page2offset (usable_pages), page2offset (total_pages - usable_pages),
+-	GRUB_MEMORY_RESERVED, hook_data);
+-
+-  return GRUB_ERR_NONE;
+-}
 -- 
 2.16.4
 
