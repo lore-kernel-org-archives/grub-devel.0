@@ -1,29 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gVEzB-000373-JA
-	for mharc-grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:01 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55653)
+	id 1gVEzD-000393-IF
+	for mharc-grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:03 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55649)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEz5-00031V-LG
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:56 -0500
+	(envelope-from <jgross@suse.com>) id 1gVEz5-00031R-KV
+	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:57 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEz3-0007nO-Kx
+	(envelope-from <jgross@suse.com>) id 1gVEz2-0007ls-G9
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:55 -0500
-Received: from mx2.suse.de ([195.135.220.15]:59066 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:58974 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEz3-0007m2-8L
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:53 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEz2-0007ib-5A
+	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:52 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 23FA5B030;
-	Fri,  7 Dec 2018 12:11:51 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id D3EC4B028;
+	Fri,  7 Dec 2018 12:11:50 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	Juergen Gross <jgross@suse.com>
-Subject: [PATCH v7 06/20] xen: rearrange xen/init.c to prepare it for Xen PVH
-	mode
-Date: Fri,  7 Dec 2018 13:11:34 +0100
-Message-Id: <20181207121148.15419-7-jgross@suse.com>
+Subject: [PATCH v7 04/20] xen: prepare common code for Xen PVH support
+Date: Fri,  7 Dec 2018 13:11:32 +0100
+Message-Id: <20181207121148.15419-5-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181207121148.15419-1-jgross@suse.com>
 References: <20181207121148.15419-1-jgross@suse.com>
@@ -43,130 +42,246 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 07 Dec 2018 12:11:57 -0000
 
-Rearrange grub-core/kern/xen/init.c to prepare adding PVH mode support
-to it. This includes putting some code under #ifdef GRUB_MACHINE_XEN
-as it will not be used when running as PVH.
+Some common code needs to be special cased for Xen PVH mode. This hits
+mostly Xen PV mode specific areas.
+
+Split include/grub/i386/pc/int_types.h off from
+include/grub/i386/pc/int.h to support including this file later from
+xen_pvh code without the grub_bios_interrupt definition.
+
+Move definition of struct grub_e820_mmap_entry from
+grub-core/mmap/i386/pc/mmap.c to include/grub/i386/memory.h in order
+to make it usable from xen_pvh code.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/kern/xen/init.c | 60 +++++++++++++++++++++++++++--------------------
- 1 file changed, 34 insertions(+), 26 deletions(-)
+V3: GRUB_MACHINE_XENPVH -> GRUB_MACHINE_XEN_PVH (Daniel Kiper)
+    split include/grub/i386/pc/int.h (Daniel Kiper)
+    move struct grub_e820_mmap_entry definition to header file
+V5: minor style adjustments (Daniel Kiper)
+---
+ grub-core/kern/i386/tsc.c         |  2 +-
+ grub-core/mmap/i386/pc/mmap.c     |  8 ------
+ include/grub/i386/memory.h        |  7 +++++
+ include/grub/i386/pc/int.h        | 36 +-----------------------
+ include/grub/i386/pc/int_types.h  | 59 +++++++++++++++++++++++++++++++++++++++
+ include/grub/i386/tsc.h           |  2 +-
+ include/grub/i386/xen/hypercall.h |  5 +++-
+ include/grub/kernel.h             |  4 ++-
+ 8 files changed, 76 insertions(+), 47 deletions(-)
+ create mode 100644 include/grub/i386/pc/int_types.h
 
-diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
-index 29f5bc23d..10007b411 100644
---- a/grub-core/kern/xen/init.c
-+++ b/grub-core/kern/xen/init.c
-@@ -41,9 +41,11 @@ grub_size_t grub_xen_n_allocated_shared_pages;
- static grub_xen_mfn_t
- grub_xen_ptr2mfn (void *ptr)
- {
-+#ifdef GRUB_MACHINE_XEN
-   grub_xen_mfn_t *mfn_list =
-     (grub_xen_mfn_t *) grub_xen_start_page_addr->mfn_list;
-   return mfn_list[(grub_addr_t) ptr >> GRUB_XEN_LOG_PAGE_SIZE];
-+#endif
- }
+diff --git a/grub-core/kern/i386/tsc.c b/grub-core/kern/i386/tsc.c
+index f266eb131..9293b161d 100644
+--- a/grub-core/kern/i386/tsc.c
++++ b/grub-core/kern/i386/tsc.c
+@@ -65,7 +65,7 @@ grub_tsc_init (void)
  
- void *
-@@ -104,18 +106,6 @@ grub_machine_get_bootlocation (char **device __attribute__ ((unused)),
- {
- }
+   tsc_boot_time = grub_get_tsc ();
  
--static grub_uint8_t window[GRUB_XEN_PAGE_SIZE]
--  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
--
--#ifdef __x86_64__
--#define NUMBER_OF_LEVELS 4
--#else
--#define NUMBER_OF_LEVELS 3
--#endif
--
--#define LOG_POINTERS_PER_PAGE 9
--#define POINTERS_PER_PAGE (1 << LOG_POINTERS_PER_PAGE)
--
- void
- grub_xen_store_send (const void *buf_, grub_size_t len)
- {
-@@ -337,6 +327,19 @@ grub_xen_setup_gnttab (void)
-   grub_xen_grant_table_op (GNTTABOP_setup_table, &gnttab_setup, 1);
- }
+-#ifdef GRUB_MACHINE_XEN
++#if defined (GRUB_MACHINE_XEN) || defined (GRUB_MACHINE_XEN_PVH)
+   (void) (grub_tsc_calibrate_from_xen () || calibrate_tsc_hardcode());
+ #elif defined (GRUB_MACHINE_EFI)
+   (void) (grub_tsc_calibrate_from_pmtimer () || grub_tsc_calibrate_from_pit () || grub_tsc_calibrate_from_efi() || calibrate_tsc_hardcode());
+diff --git a/grub-core/mmap/i386/pc/mmap.c b/grub-core/mmap/i386/pc/mmap.c
+index 609994516..6ab4f6730 100644
+--- a/grub-core/mmap/i386/pc/mmap.c
++++ b/grub-core/mmap/i386/pc/mmap.c
+@@ -42,14 +42,6 @@ extern grub_uint16_t grub_machine_mmaphook_kblow;
+ extern grub_uint16_t grub_machine_mmaphook_kbin16mb;
+ extern grub_uint16_t grub_machine_mmaphook_64kbin4gb;
  
-+#ifdef GRUB_MACHINE_XEN
-+static grub_uint8_t window[GRUB_XEN_PAGE_SIZE]
-+  __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
-+
-+#ifdef __x86_64__
-+#define NUMBER_OF_LEVELS 4
-+#else
-+#define NUMBER_OF_LEVELS 3
-+#endif
-+
-+#define LOG_POINTERS_PER_PAGE 9
-+#define POINTERS_PER_PAGE (1 << LOG_POINTERS_PER_PAGE)
-+
- #define MAX_N_UNUSABLE_PAGES 4
- 
- static int
-@@ -529,13 +532,30 @@ map_all_pages (void)
-   grub_mm_init_region ((void *) heap_start, heap_end - heap_start);
- }
- 
-+grub_err_t
-+grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
-+{
-+  grub_uint64_t total_pages = grub_xen_start_page_addr->nr_pages;
-+  grub_uint64_t usable_pages = grub_xen_start_page_addr->pt_base >> 12;
-+  if (hook (0, page2offset (usable_pages), GRUB_MEMORY_AVAILABLE, hook_data))
-+    return GRUB_ERR_NONE;
-+
-+  hook (page2offset (usable_pages), page2offset (total_pages - usable_pages),
-+	GRUB_MEMORY_RESERVED, hook_data);
-+
-+  return GRUB_ERR_NONE;
-+}
-+#endif
-+
- extern char _end[];
- 
- void
- grub_machine_init (void)
- {
-+#ifdef GRUB_MACHINE_XEN
- #ifdef __i386__
-   grub_xen_vm_assist (VMASST_CMD_enable, VMASST_TYPE_pae_extended_cr3);
-+#endif
- #endif
- 
-   grub_modbase = ALIGN_UP ((grub_addr_t) _end
-@@ -544,7 +564,9 @@ grub_machine_init (void)
- 
-   grub_xen_setup_gnttab ();
- 
-+#ifdef GRUB_MACHINE_XEN
-   map_all_pages ();
-+#endif
- 
-   grub_console_init ();
- 
-@@ -571,17 +593,3 @@ grub_machine_fini (int flags __attribute__ ((unused)))
-   grub_xendisk_fini ();
-   grub_boot_fini ();
- }
--
--grub_err_t
--grub_machine_mmap_iterate (grub_memory_hook_t hook, void *hook_data)
+-struct grub_e820_mmap_entry
 -{
--  grub_uint64_t total_pages = grub_xen_start_page_addr->nr_pages;
--  grub_uint64_t usable_pages = grub_xen_start_page_addr->pt_base >> 12;
--  if (hook (0, page2offset (usable_pages), GRUB_MEMORY_AVAILABLE, hook_data))
--    return GRUB_ERR_NONE;
+-  grub_uint64_t addr;
+-  grub_uint64_t len;
+-  grub_uint32_t type;
+-} GRUB_PACKED;
 -
--  hook (page2offset (usable_pages), page2offset (total_pages - usable_pages),
--	GRUB_MEMORY_RESERVED, hook_data);
 -
--  return GRUB_ERR_NONE;
--}
+ /* Helper for preboot.  */
+ static int fill_hook (grub_uint64_t addr, grub_uint64_t size,
+ 		      grub_memory_type_t type, void *data)
+diff --git a/include/grub/i386/memory.h b/include/grub/i386/memory.h
+index 8bb6e1cbb..5cb607fb4 100644
+--- a/include/grub/i386/memory.h
++++ b/include/grub/i386/memory.h
+@@ -44,6 +44,13 @@
+ 
+ #include <grub/types.h>
+ 
++struct grub_e820_mmap_entry
++{
++  grub_uint64_t addr;
++  grub_uint64_t len;
++  grub_uint32_t type;
++} GRUB_PACKED;
++
+ grub_uint64_t grub_mmap_get_upper (void);
+ grub_uint64_t grub_mmap_get_lower (void);
+ grub_uint64_t grub_mmap_get_post64 (void);
+diff --git a/include/grub/i386/pc/int.h b/include/grub/i386/pc/int.h
+index 16a53e4fe..a60104001 100644
+--- a/include/grub/i386/pc/int.h
++++ b/include/grub/i386/pc/int.h
+@@ -20,45 +20,11 @@
+ #define GRUB_INTERRUPT_MACHINE_HEADER	1
+ 
+ #include <grub/symbol.h>
+-#include <grub/types.h>
+-
+-struct grub_bios_int_registers
+-{
+-  grub_uint32_t eax;
+-  grub_uint16_t es;
+-  grub_uint16_t ds;
+-  grub_uint16_t flags;
+-  grub_uint16_t dummy;
+-  grub_uint32_t ebx;
+-  grub_uint32_t ecx;
+-  grub_uint32_t edi;
+-  grub_uint32_t esi;
+-  grub_uint32_t edx;
+-};
+-
+-#define  GRUB_CPU_INT_FLAGS_CARRY     0x1
+-#define  GRUB_CPU_INT_FLAGS_PARITY    0x4
+-#define  GRUB_CPU_INT_FLAGS_ADJUST    0x10
+-#define  GRUB_CPU_INT_FLAGS_ZERO      0x40
+-#define  GRUB_CPU_INT_FLAGS_SIGN      0x80
+-#define  GRUB_CPU_INT_FLAGS_TRAP      0x100
+-#define  GRUB_CPU_INT_FLAGS_INTERRUPT 0x200
+-#define  GRUB_CPU_INT_FLAGS_DIRECTION 0x400
+-#define  GRUB_CPU_INT_FLAGS_OVERFLOW  0x800
+-#ifdef GRUB_MACHINE_PCBIOS
+-#define  GRUB_CPU_INT_FLAGS_DEFAULT   GRUB_CPU_INT_FLAGS_INTERRUPT
+-#else
+-#define  GRUB_CPU_INT_FLAGS_DEFAULT   0
+-#endif
++#include <grub/i386/pc/int_types.h>
+ 
+ void EXPORT_FUNC (grub_bios_interrupt) (grub_uint8_t intno,
+ 					struct grub_bios_int_registers *regs)
+      __attribute__ ((regparm(3)));
+-struct grub_i386_idt
+-{
+-  grub_uint16_t limit;
+-  grub_uint32_t base;
+-} GRUB_PACKED;
+ 
+ #ifdef GRUB_MACHINE_PCBIOS
+ extern struct grub_i386_idt *EXPORT_VAR(grub_realidt);
+diff --git a/include/grub/i386/pc/int_types.h b/include/grub/i386/pc/int_types.h
+new file mode 100644
+index 000000000..2c5a69b63
+--- /dev/null
++++ b/include/grub/i386/pc/int_types.h
+@@ -0,0 +1,59 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2018  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_INTERRUPT_TYPES_MACHINE_HEADER
++#define GRUB_INTERRUPT_TYPES_MACHINE_HEADER	1
++
++#include <grub/types.h>
++
++#define  GRUB_CPU_INT_FLAGS_CARRY     0x1
++#define  GRUB_CPU_INT_FLAGS_PARITY    0x4
++#define  GRUB_CPU_INT_FLAGS_ADJUST    0x10
++#define  GRUB_CPU_INT_FLAGS_ZERO      0x40
++#define  GRUB_CPU_INT_FLAGS_SIGN      0x80
++#define  GRUB_CPU_INT_FLAGS_TRAP      0x100
++#define  GRUB_CPU_INT_FLAGS_INTERRUPT 0x200
++#define  GRUB_CPU_INT_FLAGS_DIRECTION 0x400
++#define  GRUB_CPU_INT_FLAGS_OVERFLOW  0x800
++#ifdef GRUB_MACHINE_PCBIOS
++#define  GRUB_CPU_INT_FLAGS_DEFAULT   GRUB_CPU_INT_FLAGS_INTERRUPT
++#else
++#define  GRUB_CPU_INT_FLAGS_DEFAULT   0
++#endif
++
++struct grub_bios_int_registers
++{
++  grub_uint32_t eax;
++  grub_uint16_t es;
++  grub_uint16_t ds;
++  grub_uint16_t flags;
++  grub_uint16_t dummy;
++  grub_uint32_t ebx;
++  grub_uint32_t ecx;
++  grub_uint32_t edi;
++  grub_uint32_t esi;
++  grub_uint32_t edx;
++};
++
++struct grub_i386_idt
++{
++  grub_uint16_t limit;
++  grub_uint32_t base;
++} GRUB_PACKED;
++
++#endif
+diff --git a/include/grub/i386/tsc.h b/include/grub/i386/tsc.h
+index a0aa2c573..324174ded 100644
+--- a/include/grub/i386/tsc.h
++++ b/include/grub/i386/tsc.h
+@@ -54,7 +54,7 @@ grub_get_tsc (void)
+ static __inline int
+ grub_cpu_is_tsc_supported (void)
+ {
+-#ifndef GRUB_MACHINE_XEN
++#if !defined(GRUB_MACHINE_XEN) && !defined(GRUB_MACHINE_XEN_PVH)
+   grub_uint32_t a,b,c,d;
+   if (! grub_cpu_is_cpuid_supported ())
+     return 0;
+diff --git a/include/grub/i386/xen/hypercall.h b/include/grub/i386/xen/hypercall.h
+index 198ee94af..4e4c12a49 100644
+--- a/include/grub/i386/xen/hypercall.h
++++ b/include/grub/i386/xen/hypercall.h
+@@ -26,7 +26,10 @@ EXPORT_FUNC (grub_xen_hypercall) (grub_uint32_t callno, grub_uint32_t a0,
+ 				  grub_uint32_t a1, grub_uint32_t a2,
+ 				  grub_uint32_t a3, grub_uint32_t a4,
+ 				  grub_uint32_t a5)
+-__attribute__ ((regparm (3), cdecl));
++#ifdef GRUB_MACHINE_XEN
++  __attribute__ ((regparm (3), cdecl))
++#endif
++  ;
+ 
+ static inline int
+ grub_xen_sched_op (int cmd, void *arg)
+diff --git a/include/grub/kernel.h b/include/grub/kernel.h
+index ecd88ca72..133a37c8d 100644
+--- a/include/grub/kernel.h
++++ b/include/grub/kernel.h
+@@ -79,7 +79,9 @@ struct grub_module_info64
+ #if defined (GRUB_MACHINE_PCBIOS) || defined (GRUB_MACHINE_COREBOOT) \
+   || defined (GRUB_MACHINE_MULTIBOOT) || defined (GRUB_MACHINE_MIPS_QEMU_MIPS) \
+   || defined (GRUB_MACHINE_MIPS_LOONGSON) || defined (GRUB_MACHINE_ARC) \
+-  || (defined (__sparc__) && defined (GRUB_MACHINE_IEEE1275)) || defined (GRUB_MACHINE_UBOOT) || defined (GRUB_MACHINE_XEN)
++  || (defined (__sparc__) && defined (GRUB_MACHINE_IEEE1275)) \
++  || defined (GRUB_MACHINE_UBOOT) || defined (GRUB_MACHINE_XEN) \
++  || defined(GRUB_MACHINE_XEN_PVH)
+ /* FIXME: stack is between 2 heap regions. Move it.  */
+ #define GRUB_KERNEL_PRELOAD_SPACE_REUSABLE 1
+ #endif
 -- 
 2.16.4
 
