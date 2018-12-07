@@ -1,28 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gVEz8-00033N-67
+	id 1gVEz8-00033f-CX
 	for mharc-grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:58 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55657)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55656)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEz5-00031Y-M4
+	(envelope-from <jgross@suse.com>) id 1gVEz5-00031X-LQ
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:56 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEz3-0007nV-M7
+	(envelope-from <jgross@suse.com>) id 1gVEz2-0007lm-Ew
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:55 -0500
-Received: from mx2.suse.de ([195.135.220.15]:59072 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:58952 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEz3-0007mB-Do
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:53 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEz2-0007hz-5n
+	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:11:52 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 7993BB03C;
-	Fri,  7 Dec 2018 12:11:51 +0000 (UTC)
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id A16CEB00B;
+	Fri,  7 Dec 2018 12:11:50 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	Juergen Gross <jgross@suse.com>
-Subject: [PATCH v7 08/20] xen: add PVH specific defines to offset.h
-Date: Fri,  7 Dec 2018 13:11:36 +0100
-Message-Id: <20181207121148.15419-9-jgross@suse.com>
+Subject: [PATCH v7 03/20] xen: carve out grant tab initialization into
+	dedicated function
+Date: Fri,  7 Dec 2018 13:11:31 +0100
+Message-Id: <20181207121148.15419-4-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181207121148.15419-1-jgross@suse.com>
 References: <20181207121148.15419-1-jgross@suse.com>
@@ -42,61 +43,86 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 07 Dec 2018 12:11:56 -0000
 
-include/grub/offsets.h needs some defines for Xen PVH mode.
+Initialize the grant tab in a dedicated function. This will enable
+using it for PVH guests, too.
 
-Add them. While at it line up the values in the surrounding lines to
-start at the same column.
+Call the new function from grub_machine_init() as this will later
+be common between Xen PV and Xen PVH mode.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-V3: XENPVH->XEN_PVH (Daniel Kiper)
+V2: update commit message (Daniel Kiper)
 ---
- include/grub/offsets.h | 21 ++++++++++++---------
- 1 file changed, 12 insertions(+), 9 deletions(-)
+ grub-core/kern/xen/init.c | 35 +++++++++++++++++++++--------------
+ 1 file changed, 21 insertions(+), 14 deletions(-)
 
-diff --git a/include/grub/offsets.h b/include/grub/offsets.h
-index 330e4c707..871e1cd4c 100644
---- a/include/grub/offsets.h
-+++ b/include/grub/offsets.h
-@@ -36,9 +36,10 @@
- #define GRUB_DECOMPRESSOR_I386_PC_MAX_DECOMPRESSOR_SIZE (0x9000-0x8200)
+diff --git a/grub-core/kern/xen/init.c b/grub-core/kern/xen/init.c
+index 0559c033c..29f5bc23d 100644
+--- a/grub-core/kern/xen/init.c
++++ b/grub-core/kern/xen/init.c
+@@ -318,6 +318,25 @@ grub_xenstore_dir (const char *dir,
  
- /* The segment where the kernel is loaded.  */
--#define GRUB_BOOT_I386_PC_KERNEL_SEG	0x800
-+#define GRUB_BOOT_I386_PC_KERNEL_SEG		0x800
+ unsigned long gntframe = 0;
  
--#define GRUB_KERNEL_I386_PC_LINK_ADDR  0x9000
-+#define GRUB_KERNEL_I386_PC_LINK_ADDR		0x9000
-+#define GRUB_KERNEL_I386_XEN_PVH_LINK_ADDR	0x100000
++static void
++grub_xen_setup_gnttab (void)
++{
++  struct gnttab_set_version gnttab_setver;
++  struct gnttab_setup_table gnttab_setup;
++
++  grub_memset (&gnttab_setver, 0, sizeof (gnttab_setver));
++
++  gnttab_setver.version = 1;
++  grub_xen_grant_table_op (GNTTABOP_set_version, &gnttab_setver, 1);
++
++  grub_memset (&gnttab_setup, 0, sizeof (gnttab_setup));
++  gnttab_setup.dom = DOMID_SELF;
++  gnttab_setup.nr_frames = 1;
++  gnttab_setup.frame_list.p = &gntframe;
++
++  grub_xen_grant_table_op (GNTTABOP_setup_table, &gnttab_setup, 1);
++}
++
+ #define MAX_N_UNUSABLE_PAGES 4
  
- /* The upper memory area (starting at 640 kiB).  */
- #define GRUB_MEMORY_I386_PC_UPPER		0xa0000
-@@ -101,15 +102,17 @@
- #define GRUB_KERNEL_I386_MULTIBOOT_MOD_ALIGN	GRUB_KERNEL_I386_COREBOOT_MOD_ALIGN
+ static int
+@@ -357,26 +376,12 @@ map_all_pages (void)
+     (grub_xen_mfn_t *) grub_xen_start_page_addr->mfn_list;
+   grub_uint64_t *pg = (grub_uint64_t *) window;
+   grub_uint64_t oldpgstart, oldpgend;
+-  struct gnttab_setup_table gnttab_setup;
+-  struct gnttab_set_version gnttab_setver;
+   grub_size_t n_unusable_pages = 0;
+   struct mmu_update m2p_updates[2 * MAX_N_UNUSABLE_PAGES];
  
- #define GRUB_KERNEL_X86_64_XEN_MOD_ALIGN	0x8
--#define GRUB_KERNEL_I386_XEN_MOD_ALIGN	0x8
-+#define GRUB_KERNEL_I386_XEN_MOD_ALIGN		0x8
-+#define GRUB_KERNEL_I386_XEN_PVH_MOD_ALIGN	0x8
+   if (total_pages > MAX_TOTAL_PAGES - 4)
+     total_pages = MAX_TOTAL_PAGES - 4;
  
- /* Non-zero value is only needed for PowerMacs.  */
--#define GRUB_KERNEL_X86_64_XEN_MOD_GAP 0x0
--#define GRUB_KERNEL_I386_XEN_MOD_GAP 0x0
--#define GRUB_KERNEL_I386_IEEE1275_MOD_GAP 0x0
--#define GRUB_KERNEL_I386_COREBOOT_MOD_GAP 0x0
--#define GRUB_KERNEL_SPARC64_IEEE1275_MOD_GAP 0x0
--#define GRUB_KERNEL_ARM_UBOOT_MOD_GAP 0x0
-+#define GRUB_KERNEL_X86_64_XEN_MOD_GAP		0x0
-+#define GRUB_KERNEL_I386_XEN_MOD_GAP		0x0
-+#define GRUB_KERNEL_I386_XEN_PVH_MOD_GAP	0x0
-+#define GRUB_KERNEL_I386_IEEE1275_MOD_GAP	0x0
-+#define GRUB_KERNEL_I386_COREBOOT_MOD_GAP	0x0
-+#define GRUB_KERNEL_SPARC64_IEEE1275_MOD_GAP	0x0
-+#define GRUB_KERNEL_ARM_UBOOT_MOD_GAP		0x0
+-  grub_memset (&gnttab_setver, 0, sizeof (gnttab_setver));
+-
+-  gnttab_setver.version = 1;
+-  grub_xen_grant_table_op (GNTTABOP_set_version, &gnttab_setver, 1);
+-
+-  grub_memset (&gnttab_setup, 0, sizeof (gnttab_setup));
+-  gnttab_setup.dom = DOMID_SELF;
+-  gnttab_setup.nr_frames = 1;
+-  gnttab_setup.frame_list.p = &gntframe;
+-
+-  grub_xen_grant_table_op (GNTTABOP_setup_table, &gnttab_setup, 1);
+-
+   for (j = 0; j < total_pages - n_unusable_pages; j++)
+     while (!grub_xen_is_page_usable (mfn_list[j]))
+       {
+@@ -537,6 +542,8 @@ grub_machine_init (void)
+ 			   + GRUB_KERNEL_MACHINE_MOD_GAP,
+ 			   GRUB_KERNEL_MACHINE_MOD_ALIGN);
  
- #define GRUB_KERNEL_POWERPC_IEEE1275_MOD_ALIGN 0x1000
- #define GRUB_KERNEL_SPARC64_IEEE1275_LOG_MOD_ALIGN 3
++  grub_xen_setup_gnttab ();
++
+   map_all_pages ();
+ 
+   grub_console_init ();
 -- 
 2.16.4
 
