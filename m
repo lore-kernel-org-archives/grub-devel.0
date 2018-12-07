@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gVEzN-0003GU-3M
+	id 1gVEzN-0003HE-K9
 	for mharc-grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55802)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55806)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEzG-0003AN-Uc
+	(envelope-from <jgross@suse.com>) id 1gVEzG-0003AR-Up
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEzE-0007vl-O6
+	(envelope-from <jgross@suse.com>) id 1gVEzD-0007uQ-Ra
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:06 -0500
-Received: from mx2.suse.de ([195.135.220.15]:59140 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:59080 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEzE-0007nb-F1
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:04 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEzD-0007mO-En
+	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:03 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id F14BFB070;
+	by mx1.suse.de (Postfix) with ESMTP id 2E058B03D;
 	Fri,  7 Dec 2018 12:11:52 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
-	Hans van Kranenburg <hans@knorrie.org>, Juergen Gross <jgross@suse.com>
-Subject: [PATCH v7 16/20] grub-module-verifier: Ignore all_video for xenpvh
-Date: Fri,  7 Dec 2018 13:11:44 +0100
-Message-Id: <20181207121148.15419-17-jgross@suse.com>
+	Juergen Gross <jgross@suse.com>
+Subject: [PATCH v7 12/20] xen: get memory map from hypervisor for PVH
+Date: Fri,  7 Dec 2018 13:11:40 +0100
+Message-Id: <20181207121148.15419-13-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181207121148.15419-1-jgross@suse.com>
 References: <20181207121148.15419-1-jgross@suse.com>
@@ -42,36 +42,142 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 07 Dec 2018 12:12:08 -0000
 
-From: Hans van Kranenburg <hans@knorrie.org>
+Retrieve the memory map from the hypervisor and normalize it to contain
+no overlapping entries and to be sorted by address.
 
-This solves the build failing with "Error: no symbol table and no
-.moddeps section"
-
-Also see:
-- 6371e9c10433578bb236a8284ddb9ce9e201eb59
-- https://savannah.gnu.org/bugs/?49012
-
-Signed-off-by: Hans van Kranenburg <hans@knorrie.org>
+Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-V2: new patch
-Signed-off-by: Juergen Gross <jgross@suse.com>
+V3: use grub_e820_mmap_entry instead of own struct (Daniel Kiper)
 ---
- util/grub-module-verifier.c | 1 +
- 1 file changed, 1 insertion(+)
+ grub-core/kern/i386/xen/pvh.c | 94 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 94 insertions(+)
 
-diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
-index 03ba1ab43..979999cb9 100644
---- a/util/grub-module-verifier.c
-+++ b/util/grub-module-verifier.c
-@@ -129,6 +129,7 @@ struct platform_whitelist {
+diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.c
+index a2554fb1d..2b68ac333 100644
+--- a/grub-core/kern/i386/xen/pvh.c
++++ b/grub-core/kern/i386/xen/pvh.c
+@@ -24,7 +24,12 @@
+ #include <grub/i386/io.h>
+ #include <grub/xen.h>
+ #include <xen/hvm/start_info.h>
++#include <grub/i386/linux.h>
+ #include <grub/machine/kernel.h>
++#include <grub/machine/memory.h>
++#include <xen/memory.h>
++
++#define XEN_MEMORY_MAP_SIZE   128
  
- static struct platform_whitelist whitelists[] = {
-   {"i386", "xen", (const char *[]) {"all_video", 0}},
-+  {"i386", "xen_pvh", (const char *[]) {"all_video", 0}},
-   {"x86_64", "xen", (const char *[]) {"all_video", 0}},
-   {"sparc64", "ieee1275", (const char *[]) {"all_video", 0}},
+ grub_uint64_t grub_rsdp_addr;
  
+@@ -32,6 +37,8 @@ static char hypercall_page[GRUB_XEN_PAGE_SIZE]
+   __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
+ 
+ static grub_uint32_t xen_cpuid_base;
++static struct grub_e820_mmap_entry map[XEN_MEMORY_MAP_SIZE];
++static unsigned int nr_map_entries;
+ 
+ static void
+ grub_xen_cons_msg (const char *msg)
+@@ -104,11 +111,98 @@ grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
+   return res;
+ }
+ 
++static void
++grub_xen_sort_mmap (void)
++{
++  grub_uint64_t from, to;
++  unsigned int i;
++  struct grub_e820_mmap_entry tmp;
++
++  /* Align map entries to page boundaries. */
++  for (i = 0; i < nr_map_entries; i++)
++    {
++      from = map[i].addr;
++      to = from + map[i].len;
++      if (map[i].type == GRUB_MEMORY_AVAILABLE)
++	{
++	  from = ALIGN_UP (from, GRUB_XEN_PAGE_SIZE);
++	  to = ALIGN_DOWN (to, GRUB_XEN_PAGE_SIZE);
++	}
++      else
++	{
++	  from = ALIGN_DOWN (from, GRUB_XEN_PAGE_SIZE);
++	  to = ALIGN_UP (to, GRUB_XEN_PAGE_SIZE);
++	}
++      map[i].addr = from;
++      map[i].len = to - from;
++    }
++
++ again:
++  /* Sort entries by start address. */
++  for (i = 1; i < nr_map_entries; i++)
++    {
++      if (map[i].addr >= map[i - 1].addr)
++	continue;
++      tmp = map[i];
++      map[i] = map[i - 1];
++      map[i - 1] = tmp;
++      i = 0;
++    }
++
++  /* Detect overlapping areas. */
++  for (i = 1; i < nr_map_entries; i++)
++    {
++      if (map[i].addr >= map[i - 1].addr + map[i - 1].len)
++	continue;
++      tmp = map[i - 1];
++      map[i - 1].len = map[i].addr - map[i - 1].addr;
++      if (map[i].addr + map[i].len >= tmp.addr + tmp.len)
++	continue;
++      if (nr_map_entries < ARRAY_SIZE (map))
++	{
++	  map[nr_map_entries].addr = map[i].addr + map[i].len;
++	  map[nr_map_entries].len = tmp.addr + tmp.len - map[nr_map_entries].addr;
++	  map[nr_map_entries].type = tmp.type;
++	  nr_map_entries++;
++	  goto again;
++	}
++    }
++
++  /* Merge adjacent entries. */
++  for (i = 1; i < nr_map_entries; i++)
++    {
++      if (map[i].type == map[i - 1].type &&
++	  map[i].addr == map[i - 1].addr + map[i - 1].len)
++	{
++	  map[i - 1].len += map[i].len;
++	  map[i] = map[nr_map_entries - 1];
++	  nr_map_entries--;
++	  goto again;
++	}
++    }
++}
++
++static void
++grub_xen_get_mmap (void)
++{
++  struct xen_memory_map memmap;
++
++  memmap.nr_entries = ARRAY_SIZE (map);
++  set_xen_guest_handle (memmap.buffer, map);
++  if (grub_xen_hypercall (__HYPERVISOR_memory_op, XENMEM_memory_map,
++			  (grub_uint32_t) (&memmap), 0, 0, 0, 0))
++    grub_xen_panic ("Could not get memory map from Xen!\n");
++  nr_map_entries = memmap.nr_entries;
++
++  grub_xen_sort_mmap ();
++}
++
+ void
+ grub_xen_setup_pvh (void)
+ {
+   grub_xen_cpuid_base ();
+   grub_xen_setup_hypercall_page ();
++  grub_xen_get_mmap ();
+ }
+ 
+ grub_err_t
 -- 
 2.16.4
 
