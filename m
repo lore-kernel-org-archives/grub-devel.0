@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gVEzN-0003HE-K9
+	id 1gVEzN-0003HX-Qn
 	for mharc-grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:13 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:55806)
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:55818)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEzG-0003AR-Up
+	(envelope-from <jgross@suse.com>) id 1gVEzH-0003AU-1P
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1gVEzD-0007uQ-Ra
+	(envelope-from <jgross@suse.com>) id 1gVEzE-0007wB-T5
 	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:06 -0500
-Received: from mx2.suse.de ([195.135.220.15]:59080 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:59146 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEzD-0007mO-En
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:03 -0500
+	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1gVEzE-0007nl-Gd
+	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:12:04 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 2E058B03D;
-	Fri,  7 Dec 2018 12:11:52 +0000 (UTC)
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id 17AA0B072;
+	Fri,  7 Dec 2018 12:11:53 +0000 (UTC)
 From: Juergen Gross <jgross@suse.com>
 To: grub-devel@gnu.org
 Cc: xen-devel@lists.xen.org, phcoder@gmail.com, daniel.kiper@oracle.com,
 	Juergen Gross <jgross@suse.com>
-Subject: [PATCH v7 12/20] xen: get memory map from hypervisor for PVH
-Date: Fri,  7 Dec 2018 13:11:40 +0100
-Message-Id: <20181207121148.15419-13-jgross@suse.com>
+Subject: [PATCH v7 17/20] xen: use elfnote defines instead of plain numbers
+Date: Fri,  7 Dec 2018 13:11:45 +0100
+Message-Id: <20181207121148.15419-18-jgross@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20181207121148.15419-1-jgross@suse.com>
 References: <20181207121148.15419-1-jgross@suse.com>
@@ -42,142 +42,84 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 07 Dec 2018 12:12:08 -0000
 
-Retrieve the memory map from the hypervisor and normalize it to contain
-no overlapping entries and to be sorted by address.
+In order to avoid using plain integers for the ELF notes use the
+available Xen include instead.
 
 Signed-off-by: Juergen Gross <jgross@suse.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
-V3: use grub_e820_mmap_entry instead of own struct (Daniel Kiper)
+V5: new patch (Daniel Kiper)
 ---
- grub-core/kern/i386/xen/pvh.c | 94 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 94 insertions(+)
+ util/grub-mkimagexx.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/grub-core/kern/i386/xen/pvh.c b/grub-core/kern/i386/xen/pvh.c
-index a2554fb1d..2b68ac333 100644
---- a/grub-core/kern/i386/xen/pvh.c
-+++ b/grub-core/kern/i386/xen/pvh.c
-@@ -24,7 +24,12 @@
- #include <grub/i386/io.h>
- #include <grub/xen.h>
- #include <xen/hvm/start_info.h>
-+#include <grub/i386/linux.h>
- #include <grub/machine/kernel.h>
-+#include <grub/machine/memory.h>
-+#include <xen/memory.h>
-+
-+#define XEN_MEMORY_MAP_SIZE   128
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+index a483c674c..784ed1a52 100644
+--- a/util/grub-mkimagexx.c
++++ b/util/grub-mkimagexx.c
+@@ -48,6 +48,8 @@
+ #include <grub/util/install.h>
+ #include <grub/util/mkimage.h>
  
- grub_uint64_t grub_rsdp_addr;
++#include <xen/elfnote.h>
++
+ #pragma GCC diagnostic ignored "-Wcast-align"
  
-@@ -32,6 +37,8 @@ static char hypercall_page[GRUB_XEN_PAGE_SIZE]
-   __attribute__ ((aligned (GRUB_XEN_PAGE_SIZE)));
- 
- static grub_uint32_t xen_cpuid_base;
-+static struct grub_e820_mmap_entry map[XEN_MEMORY_MAP_SIZE];
-+static unsigned int nr_map_entries;
- 
- static void
- grub_xen_cons_msg (const char *msg)
-@@ -104,11 +111,98 @@ grub_xen_hypercall (grub_uint32_t callno, grub_uint32_t a0,
-   return res;
- }
- 
-+static void
-+grub_xen_sort_mmap (void)
-+{
-+  grub_uint64_t from, to;
-+  unsigned int i;
-+  struct grub_e820_mmap_entry tmp;
-+
-+  /* Align map entries to page boundaries. */
-+  for (i = 0; i < nr_map_entries; i++)
-+    {
-+      from = map[i].addr;
-+      to = from + map[i].len;
-+      if (map[i].type == GRUB_MEMORY_AVAILABLE)
-+	{
-+	  from = ALIGN_UP (from, GRUB_XEN_PAGE_SIZE);
-+	  to = ALIGN_DOWN (to, GRUB_XEN_PAGE_SIZE);
-+	}
-+      else
-+	{
-+	  from = ALIGN_DOWN (from, GRUB_XEN_PAGE_SIZE);
-+	  to = ALIGN_UP (to, GRUB_XEN_PAGE_SIZE);
-+	}
-+      map[i].addr = from;
-+      map[i].len = to - from;
-+    }
-+
-+ again:
-+  /* Sort entries by start address. */
-+  for (i = 1; i < nr_map_entries; i++)
-+    {
-+      if (map[i].addr >= map[i - 1].addr)
-+	continue;
-+      tmp = map[i];
-+      map[i] = map[i - 1];
-+      map[i - 1] = tmp;
-+      i = 0;
-+    }
-+
-+  /* Detect overlapping areas. */
-+  for (i = 1; i < nr_map_entries; i++)
-+    {
-+      if (map[i].addr >= map[i - 1].addr + map[i - 1].len)
-+	continue;
-+      tmp = map[i - 1];
-+      map[i - 1].len = map[i].addr - map[i - 1].addr;
-+      if (map[i].addr + map[i].len >= tmp.addr + tmp.len)
-+	continue;
-+      if (nr_map_entries < ARRAY_SIZE (map))
-+	{
-+	  map[nr_map_entries].addr = map[i].addr + map[i].len;
-+	  map[nr_map_entries].len = tmp.addr + tmp.len - map[nr_map_entries].addr;
-+	  map[nr_map_entries].type = tmp.type;
-+	  nr_map_entries++;
-+	  goto again;
-+	}
-+    }
-+
-+  /* Merge adjacent entries. */
-+  for (i = 1; i < nr_map_entries; i++)
-+    {
-+      if (map[i].type == map[i - 1].type &&
-+	  map[i].addr == map[i - 1].addr + map[i - 1].len)
-+	{
-+	  map[i - 1].len += map[i].len;
-+	  map[i] = map[nr_map_entries - 1];
-+	  nr_map_entries--;
-+	  goto again;
-+	}
-+    }
-+}
-+
-+static void
-+grub_xen_get_mmap (void)
-+{
-+  struct xen_memory_map memmap;
-+
-+  memmap.nr_entries = ARRAY_SIZE (map);
-+  set_xen_guest_handle (memmap.buffer, map);
-+  if (grub_xen_hypercall (__HYPERVISOR_memory_op, XENMEM_memory_map,
-+			  (grub_uint32_t) (&memmap), 0, 0, 0, 0))
-+    grub_xen_panic ("Could not get memory map from Xen!\n");
-+  nr_map_entries = memmap.nr_entries;
-+
-+  grub_xen_sort_mmap ();
-+}
-+
- void
- grub_xen_setup_pvh (void)
- {
-   grub_xen_cpuid_base ();
-   grub_xen_setup_hypercall_page ();
-+  grub_xen_get_mmap ();
- }
- 
- grub_err_t
+ #define GRUB_MKIMAGEXX
+@@ -341,7 +343,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       note_ptr = (Elf_Nhdr *) ptr;
+       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+       note_ptr->n_descsz = grub_host_to_target32 (sizeof (PACKAGE_NAME));
+-      note_ptr->n_type = grub_host_to_target32 (6);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_GUEST_OS);
+       ptr += sizeof (Elf_Nhdr);
+       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+@@ -352,7 +354,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       note_ptr = (Elf_Nhdr *) ptr;
+       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+       note_ptr->n_descsz = grub_host_to_target32 (sizeof ("generic"));
+-      note_ptr->n_type = grub_host_to_target32 (8);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_LOADER);
+       ptr += sizeof (Elf_Nhdr);
+       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+@@ -363,7 +365,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       note_ptr = (Elf_Nhdr *) ptr;
+       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+       note_ptr->n_descsz = grub_host_to_target32 (sizeof ("xen-3.0"));
+-      note_ptr->n_type = grub_host_to_target32 (5);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_XEN_VERSION);
+       ptr += sizeof (Elf_Nhdr);
+       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+@@ -374,7 +376,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       note_ptr = (Elf_Nhdr *) ptr;
+       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+       note_ptr->n_descsz = grub_host_to_target32 (image_target->voidp_sizeof);
+-      note_ptr->n_type = grub_host_to_target32 (1);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_ENTRY);
+       ptr += sizeof (Elf_Nhdr);
+       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+@@ -385,7 +387,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       note_ptr = (Elf_Nhdr *) ptr;
+       note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+       note_ptr->n_descsz = grub_host_to_target32 (image_target->voidp_sizeof);
+-      note_ptr->n_type = grub_host_to_target32 (3);
++      note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_VIRT_BASE);
+       ptr += sizeof (Elf_Nhdr);
+       memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+       ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
+@@ -398,7 +400,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+ 	  note_ptr = (Elf_Nhdr *) ptr;
+ 	  note_ptr->n_namesz = grub_host_to_target32 (sizeof (GRUB_XEN_NOTE_NAME));
+ 	  note_ptr->n_descsz = grub_host_to_target32 (sizeof ("yes,bimodal"));
+-	  note_ptr->n_type = grub_host_to_target32 (9);
++	  note_ptr->n_type = grub_host_to_target32 (XEN_ELFNOTE_PAE_MODE);
+ 	  ptr += sizeof (Elf_Nhdr);
+ 	  memcpy (ptr, GRUB_XEN_NOTE_NAME, sizeof (GRUB_XEN_NOTE_NAME));
+ 	  ptr += ALIGN_UP (sizeof (GRUB_XEN_NOTE_NAME), 4);
 -- 
 2.16.4
 
