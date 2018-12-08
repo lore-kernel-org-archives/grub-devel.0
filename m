@@ -1,67 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gVFSI-0004gm-Vt
-	for mharc-grub-devel@gnu.org; Fri, 07 Dec 2018 07:42:07 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:37338)
+	id 1gVclX-0006Mq-Tj
+	for mharc-grub-devel@gnu.org; Sat, 08 Dec 2018 08:35:31 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:40399)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gVFSG-0004XW-Mo
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:42:05 -0500
+	(envelope-from <pegro@friiks.de>) id 1gVclV-0006Kq-UU
+	for grub-devel@gnu.org; Sat, 08 Dec 2018 08:35:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1gVFSC-0004HM-NV
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:42:04 -0500
-Received: from aserp2130.oracle.com ([141.146.126.79]:40936)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1gVFSC-0004H1-Dp
-	for grub-devel@gnu.org; Fri, 07 Dec 2018 07:42:00 -0500
-Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
-	by aserp2130.oracle.com (8.16.0.22/8.16.0.22) with SMTP id
-	wB7ArwC1130503; Fri, 7 Dec 2018 12:41:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=+xUBe+82J5W6EwROTJEhsXBIfCMMKTTugsqvZbyDqjs=;
-	b=T34tJ69f2ZMQc3yQpAZhfzmf4wp3vG0zKVOAO5YTPJVbh8HSeGZ+sitjf+JpYk/N9bbI
-	RmbuqRqzpfyhy1s1Gn6yqBgWOF4MeyPleZlniiHvCuTkZJ90KJljSOAmfs4DJiKFYneK
-	U2IqDcWGnLgypG94wjXW4J3I9oQI3iP8Ec4/4ECUWh/peT6olirGAskUMZQc3TfNB3b2
-	ZLrNh5A0F/GjK4gcDp/VvQJvDbSOndEmFqw4kBEk7cYjLafm1U0aFC/s8urQ/pl8z/xq
-	dBgZz8jd1VSVs+3Xj6g//pPtgmQ7HekrOzBImIPRzUCm6a06QYEUDl+qxkpol1IueCts
-	/Q== 
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by aserp2130.oracle.com with ESMTP id 2p3ftfhmp0-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 07 Dec 2018 12:41:58 +0000
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id wB7Cfv7r015797
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Fri, 7 Dec 2018 12:41:57 GMT
-Received: from abhmp0009.oracle.com (abhmp0009.oracle.com [141.146.116.15])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id wB7Cfu8O008607;
-	Fri, 7 Dec 2018 12:41:56 GMT
-Received: from tomti.i.net-space.pl (/10.175.204.95)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 07 Dec 2018 04:41:56 -0800
-Date: Fri, 7 Dec 2018 13:41:52 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Juergen Gross <jgross@suse.com>
-Cc: grub-devel@gnu.org, xen-devel@lists.xen.org, phcoder@gmail.com
-Subject: Re: [PATCH v7 00/20] xen: add pvh guest support
-Message-ID: <20181207124152.b62texrkg2nmid4s@tomti.i.net-space.pl>
-References: <20181207121148.15419-1-jgross@suse.com>
+	(envelope-from <pegro@friiks.de>) id 1gVclS-0002K5-LX
+	for grub-devel@gnu.org; Sat, 08 Dec 2018 08:35:29 -0500
+Received: from james.theweblords.de ([217.11.55.87]:33884)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <pegro@friiks.de>) id 1gVclS-0002J8-AB
+	for grub-devel@gnu.org; Sat, 08 Dec 2018 08:35:26 -0500
+Received: (qmail 22128 invoked by uid 210); 8 Dec 2018 13:35:23 -0000
+X-Qmail-Scanner-Diagnostics: from x4dbe4ced.dyn.telefonica.de
+	(petronios@theweblords.de@x4dbe4ced.dyn.telefonica.de) by james
+	(envelope-from <pegro@friiks.de>,
+	uid 201) with qmail-scanner-2.10st 
+	(mhr: 1.0. spamassassin: 3.4.2. perlscan: 2.10st.  
+	Clear:RC:1(77.190.76.237):. 
+	Processed in 0.048601 secs); 08 Dec 2018 13:35:23 -0000
+Received: from x4dbe4ced.dyn.telefonica.de (HELO montepegro.fem.tu-ilmenau.de)
+	(petronios@theweblords.de@77.190.76.237)
+	by james.theweblords.de with ESMTPA; 8 Dec 2018 13:35:23 -0000
+From: =?UTF-8?q?Peter=20Gro=C3=9Fe?= <pegro@friiks.de>
+To: grub-devel@gnu.org
+Cc: =?UTF-8?q?Peter=20Gro=C3=9Fe?= <pegro@friiks.de>
+Subject: [PATCH] grub-mkconfig/20_linux_xen: Support multiple early initrd
+	images
+Date: Sat,  8 Dec 2018 14:35:03 +0100
+Message-Id: <20181208133503.32309-1-pegro@friiks.de>
+X-Mailer: git-send-email 2.19.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20181207121148.15419-1-jgross@suse.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9099
-	signatures=668679
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1810050000 definitions=main-1812070095
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 141.146.126.79
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+	[fuzzy]
+X-Received-From: 217.11.55.87
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -73,26 +48,118 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 07 Dec 2018 12:42:05 -0000
+X-List-Received-Date: Sat, 08 Dec 2018 13:35:30 -0000
 
-On Fri, Dec 07, 2018 at 01:11:28PM +0100, Juergen Gross wrote:
-> This patch series adds support for booting Linux as PVH guest.
->
-> Similar to i386/xen and x86_64/xen platforms the new i386/xenpvh
-> platform grub is booted as a standalone image directly by Xen.
->
-> For booting Linux kernel it is using the standard linux kernel
-> loader. The only modification of the linux loader is to pass the
-> ACPI RSDP address via boot parameters to the kernel, as that table
-> might not be located at the usual physical address just below 1MB.
->
-> The related Linux kernel patches have been accepted for 4.20-rc4
->
-> Changes in V7:
-> - fix build failures for various targets (patch 9)
+Add support for multiple, shared, early initrd images. These early
+images will be loaded in the order declared, and all will be loaded
+before the initrd image.
 
-All x86 and ARM test builds passed. If there are no further issues or
-objections I will apply this patch series in the first half of next week.
+While many classes of data can be provided by early images, the
+immediate use case would be for distributions to provide CPU
+microcode to mitigate the Meltdown and Spectre vulnerabilities.
 
-Daniel
+Xen has also support to load microcode updates provided as additional
+modules by the bootloader.
+
+There are two environment variables provided for declaring the early
+images.
+
+* GRUB_EARLY_INITRD_LINUX_STOCK is for the distribution declare
+  images that are provided by the distribution or installed packages.
+  If undeclared, this will default to a set of common microcode image
+  names.
+
+* GRUB_EARLY_INITRD_LINUX_CUSTOM is for user created images. User
+  images will be loaded after the stock images.
+
+These separate configurations allow the distribution and user to
+declare different image sets without clobbering each other.
+
+This also makes a minor update to ensure that UUID partition labels
+stay disabled when no initrd image is found, even if early images are
+present.
+
+This is basically a copy of a698240d "grub-mkconfig/10_linux: Support
+multiple early initrd images" by Matthew S. Turnbull.
+
+Signed-off-by: Peter Große <pegro@friiks.de>
+---
+ util/grub.d/20_linux_xen.in | 35 +++++++++++++++++++++++++++++------
+ 1 file changed, 29 insertions(+), 6 deletions(-)
+
+diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
+index d22626e30..96179ea61 100644
+--- a/util/grub.d/20_linux_xen.in
++++ b/util/grub.d/20_linux_xen.in
+@@ -139,9 +139,13 @@ EOF
+   if test -n "${initrd}" ; then
+     # TRANSLATORS: ramdisk isn't identifier. Should be translated.
+     message="$(gettext_printf "Loading initial ramdisk ...")"
++    initrd_path=
++    for i in ${initrd}; do
++       initrd_path="${initrd_path} ${rel_dirname}/${i}"
++    done
+     sed "s/^/$submenu_indentation/" << EOF
+ 	echo	'$(echo "$message" | grub_quote)'
+-	${module_loader}	--nounzip   ${rel_dirname}/${initrd}
++	${module_loader}	--nounzip   $(echo $initrd_path)
+ EOF
+   fi
+   sed "s/^/$submenu_indentation/" << EOF
+@@ -228,6 +232,15 @@ while [ "x${xen_list}" != "x" ] ; do
+ 	    module_loader="module"
+         fi
+     fi
++
++    initrd_early=
++    for i in ${GRUB_EARLY_INITRD_LINUX_STOCK} \
++             ${GRUB_EARLY_INITRD_LINUX_CUSTOM}; do
++       if test -e "${xen_dirname}/${i}" ; then
++          initrd_early="${initrd_early} ${i}"
++       fi
++    done
++
+     while [ "x$list" != "x" ] ; do
+ 	linux=`version_find_latest $list`
+ 	gettext_printf "Found linux image: %s\n" "$linux" >&2
+@@ -238,7 +251,7 @@ while [ "x${xen_list}" != "x" ] ; do
+ 	alt_version=`echo $version | sed -e "s,\.old$,,g"`
+ 	linux_root_device_thisversion="${LINUX_ROOT_DEVICE}"
+ 
+-	initrd=
++	initrd_real=
+ 	for i in "initrd.img-${version}" "initrd-${version}.img" "initrd-${version}.gz" \
+ 	   "initrd-${version}" "initramfs-${version}.img" \
+ 	   "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
+@@ -248,13 +261,23 @@ while [ "x${xen_list}" != "x" ] ; do
+ 	   "initramfs-genkernel-${GENKERNEL_ARCH}-${version}" \
+ 	   "initramfs-genkernel-${GENKERNEL_ARCH}-${alt_version}" ; do
+ 	    if test -e "${dirname}/${i}" ; then
+-		initrd="$i"
++		initrd_real="$i"
+ 		break
+ 	    fi
+ 	done
+-	if test -n "${initrd}" ; then
+-	    gettext_printf "Found initrd image: %s\n" "${dirname}/${initrd}" >&2
+-	else
++
++	initrd=
++	if test -n "${initrd_early}" || test -n "${initrd_real}"; then
++	    initrd="${initrd_early} ${initrd_real}"
++
++	    initrd_display=
++	    for i in ${initrd}; do
++		initrd_display="${initrd_display} ${dirname}/${i}"
++	    done
++	    gettext_printf "Found initrd image: %s\n" "$(echo $initrd_display)" >&2
++	fi
++
++	if test -z "${initrd_real}"; then
+     # "UUID=" magic is parsed by initrds.  Since there's no initrd, it can't work here.
+ 	    if [ "x${GRUB_DEVICE_PARTUUID}" = "x" ] \
+ 		|| [ "x${GRUB_DISABLE_LINUX_PARTUUID}" = "xtrue" ]; then
+-- 
+2.19.2
+
 
