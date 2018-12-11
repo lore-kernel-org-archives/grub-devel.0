@@ -1,42 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gVclX-0006Mq-Tj
-	for mharc-grub-devel@gnu.org; Sat, 08 Dec 2018 08:35:31 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:40399)
+	id 1gWgtD-0008AI-ON
+	for mharc-grub-devel@gnu.org; Tue, 11 Dec 2018 07:11:51 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:54456)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pegro@friiks.de>) id 1gVclV-0006Kq-UU
-	for grub-devel@gnu.org; Sat, 08 Dec 2018 08:35:30 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1gWgt9-00087Q-Q6
+	for grub-devel@gnu.org; Tue, 11 Dec 2018 07:11:50 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pegro@friiks.de>) id 1gVclS-0002K5-LX
-	for grub-devel@gnu.org; Sat, 08 Dec 2018 08:35:29 -0500
-Received: from james.theweblords.de ([217.11.55.87]:33884)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pegro@friiks.de>) id 1gVclS-0002J8-AB
-	for grub-devel@gnu.org; Sat, 08 Dec 2018 08:35:26 -0500
-Received: (qmail 22128 invoked by uid 210); 8 Dec 2018 13:35:23 -0000
-X-Qmail-Scanner-Diagnostics: from x4dbe4ced.dyn.telefonica.de
-	(petronios@theweblords.de@x4dbe4ced.dyn.telefonica.de) by james
-	(envelope-from <pegro@friiks.de>,
-	uid 201) with qmail-scanner-2.10st 
-	(mhr: 1.0. spamassassin: 3.4.2. perlscan: 2.10st.  
-	Clear:RC:1(77.190.76.237):. 
-	Processed in 0.048601 secs); 08 Dec 2018 13:35:23 -0000
-Received: from x4dbe4ced.dyn.telefonica.de (HELO montepegro.fem.tu-ilmenau.de)
-	(petronios@theweblords.de@77.190.76.237)
-	by james.theweblords.de with ESMTPA; 8 Dec 2018 13:35:23 -0000
-From: =?UTF-8?q?Peter=20Gro=C3=9Fe?= <pegro@friiks.de>
-To: grub-devel@gnu.org
-Cc: =?UTF-8?q?Peter=20Gro=C3=9Fe?= <pegro@friiks.de>
-Subject: [PATCH] grub-mkconfig/20_linux_xen: Support multiple early initrd
-	images
-Date: Sat,  8 Dec 2018 14:35:03 +0100
-Message-Id: <20181208133503.32309-1-pegro@friiks.de>
-X-Mailer: git-send-email 2.19.2
+	(envelope-from <leif.lindholm@linaro.org>) id 1gWgt8-0001Ow-Sa
+	for grub-devel@gnu.org; Tue, 11 Dec 2018 07:11:47 -0500
+Received: from mail-wm1-x342.google.com ([2a00:1450:4864:20::342]:54274)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1gWgt8-0001OE-JX
+	for grub-devel@gnu.org; Tue, 11 Dec 2018 07:11:46 -0500
+Received: by mail-wm1-x342.google.com with SMTP id a62so1963513wmh.4
+	for <grub-devel@gnu.org>; Tue, 11 Dec 2018 04:11:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=cN8HaO+UgLHahdPPnU06kmOJWleB0pK1HR056nUgQkA=;
+	b=NMe3m2vaUuPyeeqg+BVioUQx8ANKYKNy61fztK4k7EHDmJXD8lnXtO2/NAe4RFH62+
+	1UcFDhOwXd8dRJf6NYB7knJMAMXfm3jDBU9u/PjrRx5fiinvSuD5oO+OhNbuaUlPY8nW
+	lzewFd8mLXVM4PCDH+1AAmnUqlNBDv6/K6Z9I=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=cN8HaO+UgLHahdPPnU06kmOJWleB0pK1HR056nUgQkA=;
+	b=E5kWXoAEvEpkKzggGxgm7WRdGfqns5q3Im2FY8psn9VGe9M5+RLtWZJ1ZZqNHVDx5C
+	Zyv56lHyWtrQY/UnwMgCEFglXimLT8eaT4bgSAD8xhpRKuF2+hb1aqX7ZSXJaeKHiFXE
+	5P+5mfKtjOQd6JrGmVliFTesm/2PblIcQ55fQZ95wLzUZJnhixPw1lvkM83NiTCikjvv
+	b+MARvbCUE0IxxrgPI8Kz8kacOZgvyxg2LQVWG16hN4RHddo+db0/0/nErdZnZafqlHg
+	xD1l34lpWPnhhmSFbFo74J7LdQRi9302u8POR5WxuKCTK7CfiRqgUkZ2v1WXY05glzHN
+	ntzQ==
+X-Gm-Message-State: AA+aEWZuje7hZY08G20rS868Aeu4APV96BNQ7zMfK9AkIhjH2hPoCE3u
+	WMFWbXsBdGJn7Y4sN0gC5mEiIQ==
+X-Google-Smtp-Source: AFSGD/W3mrPTpabXfqlxL2gAinmLpi1JY0YTN5+9mx5rysd4Q/k3P9x5RnUeEiWpADKgkHfP8T4pXg==
+X-Received: by 2002:a1c:d7d3:: with SMTP id o202mr2189436wmg.135.1544530305233;
+	Tue, 11 Dec 2018 04:11:45 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	x81sm1858744wmg.17.2018.12.11.04.11.44
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Tue, 11 Dec 2018 04:11:44 -0800 (PST)
+Date: Tue, 11 Dec 2018 12:11:42 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Alexander Graf <agraf@suse.de>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
+	Jon Masters <jcm@redhat.com>, Ard Biesheuvel <ard.biesheuvel@linaro.org>,
+	Nicolas Dechesne <nicolas.dechesne@linaro.org>
+Subject: Re: [PATCH 0/2] arm64: Support HP Envy X2
+Message-ID: <20181211121142.aohxbls242qyisrk@bivouac.eciton.net>
+References: <20181128143107.37583-1-agraf@suse.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 217.11.55.87
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20181128143107.37583-1-agraf@suse.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::342
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,118 +71,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Dec 2018 13:35:30 -0000
+X-List-Received-Date: Tue, 11 Dec 2018 12:11:50 -0000
 
-Add support for multiple, shared, early initrd images. These early
-images will be loaded in the order declared, and all will be loaded
-before the initrd image.
+On Wed, Nov 28, 2018 at 03:31:05PM +0100, Alexander Graf wrote:
+> I got a new toy this week: An HP Envy X2 system. This is one of those shiny
+> new Qualcomm Snapdragon based Windows tablet/notebook hybrid things.
+> 
+> While running Windows on those is actually not a terribly bad experience now
+> that WSL is out, I would like to see Linux run on those as well in the future.
+> 
+> Unfortunately as far as I'm aware so far nobody was able to run self built
+> binaries on the built-in UEFI version.
+> 
+> Turns out, it's a problem with aligning the start of the header to 4k. Once
+> we do that, binaries can be loaded just fine and run.
+> 
+> So to maintain compatibility with that device, this patch set just bumps the
+> header alignment to 4K always on arm64-efi. This shouldn't hurt too much for
+> not affected targets and allows us to have a single grub binary that can then
+> chain load Linux properly.
 
-While many classes of data can be provided by early images, the
-immediate use case would be for distributions to provide CPU
-microcode to mitigate the Meltdown and Spectre vulnerabilities.
+After further conversations with HP, they appear to be doing this in
+order to be able to enforce no-execute properties on the image
+header. Also, it seems Visual Studio always does this.
 
-Xen has also support to load microcode updates provided as additional
-modules by the bootloader.
+So if you could tweak your set to refer to this aspect rather than a
+specific platform, drop mentions of HP Envy from other than the cover
+letter, and use EFI_PAGE_SIZE rather than 4096 in 2/2, I think this
+change is the right thing to do.
 
-There are two environment variables provided for declaring the early
-images.
+We're going to move to this being the default for AArch64 in EDK2:
+https://lists.01.org/pipermail/edk2-devel/2018-December/033708.html
 
-* GRUB_EARLY_INITRD_LINUX_STOCK is for the distribution declare
-  images that are provided by the distribution or installed packages.
-  If undeclared, this will default to a set of common microcode image
-  names.
+(That the Envy X2 shouldn't hang silently on encountering a
+non-4K-aligned code offset is a different story, and an ongoing
+conversation.)
 
-* GRUB_EARLY_INITRD_LINUX_CUSTOM is for user created images. User
-  images will be loaded after the stock images.
+/
+    Leif
 
-These separate configurations allow the distribution and user to
-declare different image sets without clobbering each other.
-
-This also makes a minor update to ensure that UUID partition labels
-stay disabled when no initrd image is found, even if early images are
-present.
-
-This is basically a copy of a698240d "grub-mkconfig/10_linux: Support
-multiple early initrd images" by Matthew S. Turnbull.
-
-Signed-off-by: Peter Große <pegro@friiks.de>
----
- util/grub.d/20_linux_xen.in | 35 +++++++++++++++++++++++++++++------
- 1 file changed, 29 insertions(+), 6 deletions(-)
-
-diff --git a/util/grub.d/20_linux_xen.in b/util/grub.d/20_linux_xen.in
-index d22626e30..96179ea61 100644
---- a/util/grub.d/20_linux_xen.in
-+++ b/util/grub.d/20_linux_xen.in
-@@ -139,9 +139,13 @@ EOF
-   if test -n "${initrd}" ; then
-     # TRANSLATORS: ramdisk isn't identifier. Should be translated.
-     message="$(gettext_printf "Loading initial ramdisk ...")"
-+    initrd_path=
-+    for i in ${initrd}; do
-+       initrd_path="${initrd_path} ${rel_dirname}/${i}"
-+    done
-     sed "s/^/$submenu_indentation/" << EOF
- 	echo	'$(echo "$message" | grub_quote)'
--	${module_loader}	--nounzip   ${rel_dirname}/${initrd}
-+	${module_loader}	--nounzip   $(echo $initrd_path)
- EOF
-   fi
-   sed "s/^/$submenu_indentation/" << EOF
-@@ -228,6 +232,15 @@ while [ "x${xen_list}" != "x" ] ; do
- 	    module_loader="module"
-         fi
-     fi
-+
-+    initrd_early=
-+    for i in ${GRUB_EARLY_INITRD_LINUX_STOCK} \
-+             ${GRUB_EARLY_INITRD_LINUX_CUSTOM}; do
-+       if test -e "${xen_dirname}/${i}" ; then
-+          initrd_early="${initrd_early} ${i}"
-+       fi
-+    done
-+
-     while [ "x$list" != "x" ] ; do
- 	linux=`version_find_latest $list`
- 	gettext_printf "Found linux image: %s\n" "$linux" >&2
-@@ -238,7 +251,7 @@ while [ "x${xen_list}" != "x" ] ; do
- 	alt_version=`echo $version | sed -e "s,\.old$,,g"`
- 	linux_root_device_thisversion="${LINUX_ROOT_DEVICE}"
- 
--	initrd=
-+	initrd_real=
- 	for i in "initrd.img-${version}" "initrd-${version}.img" "initrd-${version}.gz" \
- 	   "initrd-${version}" "initramfs-${version}.img" \
- 	   "initrd.img-${alt_version}" "initrd-${alt_version}.img" \
-@@ -248,13 +261,23 @@ while [ "x${xen_list}" != "x" ] ; do
- 	   "initramfs-genkernel-${GENKERNEL_ARCH}-${version}" \
- 	   "initramfs-genkernel-${GENKERNEL_ARCH}-${alt_version}" ; do
- 	    if test -e "${dirname}/${i}" ; then
--		initrd="$i"
-+		initrd_real="$i"
- 		break
- 	    fi
- 	done
--	if test -n "${initrd}" ; then
--	    gettext_printf "Found initrd image: %s\n" "${dirname}/${initrd}" >&2
--	else
-+
-+	initrd=
-+	if test -n "${initrd_early}" || test -n "${initrd_real}"; then
-+	    initrd="${initrd_early} ${initrd_real}"
-+
-+	    initrd_display=
-+	    for i in ${initrd}; do
-+		initrd_display="${initrd_display} ${dirname}/${i}"
-+	    done
-+	    gettext_printf "Found initrd image: %s\n" "$(echo $initrd_display)" >&2
-+	fi
-+
-+	if test -z "${initrd_real}"; then
-     # "UUID=" magic is parsed by initrds.  Since there's no initrd, it can't work here.
- 	    if [ "x${GRUB_DEVICE_PARTUUID}" = "x" ] \
- 		|| [ "x${GRUB_DISABLE_LINUX_PARTUUID}" = "xtrue" ]; then
--- 
-2.19.2
-
+> 
+> Alex
+> 
+> Alexander Graf (2):
+>   mkimage: Simplify header size logic
+>   mkimage: arm64-efi: Align first section to page
+> 
+>  util/mkimage.c | 8 +++-----
+>  1 file changed, 3 insertions(+), 5 deletions(-)
+> 
+> -- 
+> 2.19.0
+> 
 
