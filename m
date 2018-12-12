@@ -1,40 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gX5Y5-0001je-LC
-	for mharc-grub-devel@gnu.org; Wed, 12 Dec 2018 09:31:41 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:38709)
+	id 1gX8lo-0004N5-Qi
+	for mharc-grub-devel@gnu.org; Wed, 12 Dec 2018 12:58:04 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:48922)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gX5Y3-0001iH-5r
-	for grub-devel@gnu.org; Wed, 12 Dec 2018 09:31:39 -0500
+	(envelope-from <matthewgarrett@google.com>) id 1gX8ln-0004Mr-Ld
+	for grub-devel@gnu.org; Wed, 12 Dec 2018 12:58:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gX5Xz-0005rV-12
-	for grub-devel@gnu.org; Wed, 12 Dec 2018 09:31:39 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:36563)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gX5Xy-0005lx-Jy
-	for grub-devel@gnu.org; Wed, 12 Dec 2018 09:31:34 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:56562 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1886759AbeLLOb1 (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 12 Dec 2018 15:31:27 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Wed, 12 Dec 2018 15:31:25 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Matthew Garrett <matthewgarrett@google.com>
-Cc: grub-devel@gnu.org, Matthew Garrett <mjg59@google.com>
-Subject: Re: [PATCH V3 3/3] verifiers: Add TPM documentation
-Message-ID: <20181212143125.y6gi64xlk536apjy@tomti.i.net-space.pl>
+	(envelope-from <matthewgarrett@google.com>) id 1gX8lm-0003Fx-TH
+	for grub-devel@gnu.org; Wed, 12 Dec 2018 12:58:03 -0500
+Received: from mail-it1-x141.google.com ([2607:f8b0:4864:20::141]:51029)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <matthewgarrett@google.com>)
+	id 1gX8lm-00038V-Mn
+	for grub-devel@gnu.org; Wed, 12 Dec 2018 12:58:02 -0500
+Received: by mail-it1-x141.google.com with SMTP id z7so10402775iti.0
+	for <grub-devel@gnu.org>; Wed, 12 Dec 2018 09:58:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=NWEJCi2yp4fO04fTPEr7Ms4CGH4np6BjDIR4O4pptsM=;
+	b=aeFrvtwodkhpzbeEEq8zGIiNpF52q4xTIPFarF+rc0o3vNNVSARpu48+48ElQeccxB
+	yMfWJqAlwIt10nrfyzZjtvAiaUaWbsytxI+aW7zW4dhMkGdoIafCyPZFOHovCsfJEon4
+	wZET10n/nCkjgwHCY09KVwbcmrRLI3w6h6S/eYkAT24XWx7GaNgYKm5RJrsSAwabapS3
+	BGxbANtElHAPPEI6YWKm/0tlTAwIfa2gkuIIHYXOthUgSTDAIAbhjFMeJmRa+Jz1a/q/
+	MvSa8JGxlclUS9pFnRoUb0hQVFZIAp1MV/+idsm9QfS6JSzhoH+kykx82DDw2LKmlGNE
+	4VUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=NWEJCi2yp4fO04fTPEr7Ms4CGH4np6BjDIR4O4pptsM=;
+	b=ud/I02BjJYz+uSSzkYCc5RrnrCfq+n7xYnt+Vfe5LaNxrkJcSw9V8rBrHXmBpdiZrz
+	vdgFGNK5wPIyvSrKtXVjt6sl8NAjmuEH/4ZmR06EpPoQslxYVmuXzGFz/cCFf446ukkE
+	ZU+nS4wVUsO/3qokaMxuGtNBA4RMCccER2KhBMboi5I6TlQJyq3hSSa2r1bKTuTSvLII
+	F3Ugd/9LVBKKGugOYTfDdR13aSDVMDPfFoRtrzE5h8qMX5Zl6cibjwMpBHSevwxNRETP
+	hIeFnvY/dq2kevt8tYDfHQsxr9fTMK/cRtiL15Ddcna8Lonu584PfmUdgHA5uP1CGPH8
+	+ZuQ==
+X-Gm-Message-State: AA+aEWYmhTUC1wK84iOczjgxc5dNbH8tQpVgRXw7qD0+GCIt+yWjTgnC
+	9DwJnpw4tM8hUODS0RasAXAAQgc9aMjr+eLTUrx11Hp53QY=
+X-Google-Smtp-Source: AFSGD/UXWs/3D2yYnugCd4AxHSzIVD5817QH6aZ53KancH4c40VTvZIqFPsW8bZOkMsgqbCvdd71MkK0fBeu6jiobTw=
+X-Received: by 2002:a24:5d5:: with SMTP id 204mr7046538itl.122.1544637480552; 
+	Wed, 12 Dec 2018 09:58:00 -0800 (PST)
+MIME-Version: 1.0
 References: <20181129192810.190769-1-matthewgarrett@google.com>
 	<20181129192810.190769-3-matthewgarrett@google.com>
 	<20181203144817.hafb5w6vsxjq2x77@tomti.i.net-space.pl>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20181203144817.hafb5w6vsxjq2x77@tomti.i.net-space.pl>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 84.10.22.86
+	<20181212143125.y6gi64xlk536apjy@tomti.i.net-space.pl>
+In-Reply-To: <20181212143125.y6gi64xlk536apjy@tomti.i.net-space.pl>
+From: Matthew Garrett <mjg59@google.com>
+Date: Wed, 12 Dec 2018 09:57:48 -0800
+Message-ID: <CACdnJutGxeQS2CshPVzi49skK0yQqrQSEoYHS30ws8DaGvnbNA@mail.gmail.com>
+Subject: Re: [PATCH V3 3/3] verifiers: Add TPM documentation
+To: dkiper@net-space.pl
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4864:20::141
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,21 +67,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 12 Dec 2018 14:31:40 -0000
+X-List-Received-Date: Wed, 12 Dec 2018 17:58:04 -0000
 
-On Mon, Dec 03, 2018 at 03:48:17PM +0100, Daniel Kiper wrote:
-> On Thu, Nov 29, 2018 at 11:28:10AM -0800, Matthew Garrett wrote:
-> > Describe the behaviour of grub when the TPM module is in use.
+On Wed, Dec 12, 2018 at 6:31 AM Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+> On Mon, Dec 03, 2018 at 03:48:17PM +0100, Daniel Kiper wrote:
+> > On Thu, Nov 29, 2018 at 11:28:10AM -0800, Matthew Garrett wrote:
+> > > Describe the behaviour of grub when the TPM module is in use.
+> > >
+> > > Signed-off-by: Matthew Garrett <mjg59@google.com>
 > >
-> > Signed-off-by: Matthew Garrett <mjg59@google.com>
+> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> >
+> > If there are no objections I will apply the patch series in a week or so.
 >
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
->
-> If there are no objections I will apply the patch series in a week or so.
+> Pushed. However, I have had to change "enable = efi;" to "enable = x86_64_efi;"
+> in grub-core/Makefile.core.def. Otherwise ARM EFI builds would be broken.
+> I hope that this is not a problem for you.
 
-Pushed. However, I have had to change "enable = efi;" to "enable = x86_64_efi;"
-in grub-core/Makefile.core.def. Otherwise ARM EFI builds would be broken.
-I hope that this is not a problem for you.
-
-Daniel
+Hmm, this should have been architecture independent - what was the
+failure? I can send a followup patch to fix that up.
 
