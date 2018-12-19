@@ -1,89 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gZDUk-0005V3-TE
-	for mharc-grub-devel@gnu.org; Tue, 18 Dec 2018 06:25:02 -0500
-Received: from eggs.gnu.org ([2001:4830:134:3::10]:48286)
+	id 1gZd74-0000DM-7K
+	for mharc-grub-devel@gnu.org; Wed, 19 Dec 2018 09:46:18 -0500
+Received: from eggs.gnu.org ([2001:4830:134:3::10]:53790)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gZDUe-0005Rv-RU
-	for grub-devel@gnu.org; Tue, 18 Dec 2018 06:24:57 -0500
+	(envelope-from <jeff@math.tntech.edu>) id 1gZVhC-0004aq-1G
+	for grub-devel@gnu.org; Wed, 19 Dec 2018 01:51:07 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gZDUa-0000QK-TO
-	for grub-devel@gnu.org; Tue, 18 Dec 2018 06:24:56 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:54565)
+	(envelope-from <jeff@math.tntech.edu>) id 1gZVh8-00039I-Qq
+	for grub-devel@gnu.org; Wed, 19 Dec 2018 01:51:05 -0500
+Received: from mta.tntech.edu ([149.149.2.87]:31379)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1gZDUX-0000LO-OK
-	for grub-devel@gnu.org; Tue, 18 Dec 2018 06:24:51 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	for grub-devel@gnu.org with esmtps
-	(TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1gZDUR-002R8g-UG>; Tue, 18 Dec 2018 12:24:43 +0100
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	for grub-devel@gnu.org with esmtpsa (TLSv1.2:AES128-SHA:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1gZDUR-001ZgN-Oe>; Tue, 18 Dec 2018 12:24:43 +0100
-To: The development of GNU GRUB <grub-devel@gnu.org>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Subject: Fixing GRUB build issues on SPARC
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <87918ec6-6246-5f43-e334-ba25957a9bf9@physik.fu-berlin.de>
-Date: Tue, 18 Dec 2018 12:24:43 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.3.3
+	(Exim 4.71) (envelope-from <jeff@math.tntech.edu>)
+	id 1gZVh8-000285-JH
+	for grub-devel@gnu.org; Wed, 19 Dec 2018 01:51:02 -0500
+Received: from norden.math.tntech.edu (unknown [149.149.136.15])
+	by mta.tntech.edu (Postfix) with ESMTP id EDFFD300004E
+	for <grub-devel@gnu.org>; Wed, 19 Dec 2018 00:50:21 -0600 (CST)
+Received: by norden.math.tntech.edu (Postfix, from userid 742)
+	id C3D5F2572B73; Wed, 19 Dec 2018 00:50:21 -0600 (CST)
+From: Jeff Norden <jeff@math.tntech.edu>
+To: grub-devel@gnu.org
+Subject: Proposed PATCH to allow control of the kernel ordering in grub.cfg
+Date: Wed, 19 Dec 2018 00:50:21 -0600
+Message-ID: <fd1s6eypqq.fsf@norden.math.tntech.edu>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
+Content-Type: text/plain
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 	[fuzzy]
-X-Received-From: 130.133.4.66
+X-Received-From: 149.149.2.87
+X-Mailman-Approved-At: Wed, 19 Dec 2018 09:46:15 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -95,30 +40,113 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 18 Dec 2018 11:25:00 -0000
+X-List-Received-Date: Wed, 19 Dec 2018 06:51:07 -0000
 
-Hello!
+Greetings.
 
-Since GRUB is still failing to build from source on SPARC targets due the
-fact that binutils upstream dropped support for a.out on SPARC [1, 2, 3],
-I have begun working on integrating the elftoaout [4] utility into the GRUB
-source tree to use the tool to convert ELF images to a.out during boot.
+The small patch below adds a new variable (for use by 10_linux) that
+allows you to tweak the ordering of kernels in grub.cfg
 
-Would integrating elftoaout into the GRUB source tree be an acceptable solution
-to address the build issue or would anyone rather like to see a different
-approach to address the build issue?
+When the 10_linux script finds more than one installed kernel, it orders
+them by version number.  If you have several kernels, the one with the
+highest version might be one you are trying out, but not the one that
+you want to use most of the time.
+
+The patch below adds a new /etc/default/grub variable for use by 10_linux.
+The line
+  GRUB_PREFERRED_KERNEL="4.14"
+will cause the 4.14 kernel to be listed before any others.  In particular,
+4.14 will be the kernel used for the top-level "simple" menu entry.  If
+GRUB_PREFERRED_KERNEL is not set, then the behavior of 10_linux isn't changed.
+
+Background: I've been trying out manjaro lately, which has a nice gui
+for installing multiple kernels.  I discovered that 4.19 wasn't
+interacting well with my video card.  I got tired of having to
+drill-down to the 4.14 kernel entry on each re-boot.  But I wanted to
+keep 4.19 installed so that I could try it out after updates (and maybe
+try to isolate the problem in my "spare" time).
+
+I could have used the GRUB_DEFAULT variable, but that would mean
+disabling GRUB_SAVEDEFAULT, and another member of my household uses the
+windows partition on this computer :-(.  Also, GRUB_DEFAULT would need
+to be adjusted if/when other kernels are added/deleted.
+
+I've been using the attached patch for a month or so with no problems
+(the kernel has been updated and grub.cfg has been re-build several
+times).  Right now, I've have the GRUB_PREFERRED_KERNEL="4.14" line
+commented out (the video problem is fixed - not by me), and the modified
+10_linux works fine in this mode as well.
 
 Thanks,
-Adrian
+-Jeff Norden
 
-> [1] https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;a=commit;h=c9098af41e3246586a30f4f0bdb0ee4367e9a5e7
-> [2] https://sourceware.org/ml/binutils/2018-08/msg00138.html
-> [3] https://buildd.debian.org/status/fetch.php?pkg=grub2&arch=sparc64&ver=2.02%2Bdfsg1-9&stamp=1544184516&raw=0
-> [4] http://ftp.osuosl.org/pub/clfs/conglomeration/elftoaout/
+==== cut here ====x snip x=====
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+index 4532266be..f2dea11e9 100644
+--- a/util/grub.d/10_linux.in
++++ b/util/grub.d/10_linux.in
+@@ -193,7 +193,14 @@ submenu_indentation=""
+ 
+ is_top_level=true
+ while [ "x$list" != "x" ] ; do
+-  linux=`version_find_latest $list`
++  linux=""
++  if [ "x${GRUB_PREFERRED_KERNEL}" != "x" ]; then
++    linux=`echo $list | tr ' ' '\n' | grep "${GRUB_PREFERRED_KERNEL}" | tr '\n' ' '`
++  fi
++  if [ "x$linux" = "x" ]; then
++    linux=$list
++  fi
++  linux=`version_find_latest $linux`
+   gettext_printf "Found linux image: %s\n" "$linux" >&2
+   basename=`basename $linux`
+   dirname=`dirname $linux`
+
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index 33332360e..8d6aecf22 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -238,7 +238,8 @@ export GRUB_DEFAULT \
+   GRUB_ENABLE_CRYPTODISK \
+   GRUB_BADRAM \
+   GRUB_OS_PROBER_SKIP_LIST \
+-  GRUB_DISABLE_SUBMENU
++  GRUB_DISABLE_SUBMENU \
++  GRUB_PREFERRED_KERNEL
+ 
+ if test "x${grub_cfg}" != "x"; then
+   rm -f "${grub_cfg}.new"
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index ecaba9d5c..ac07a453f 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1502,6 +1502,24 @@ and @samp{default} (@pxref{default}) environment variables as well as saved
+ default entry using @command{grub-set-default} and value used with
+ @command{grub-reboot}.
+ 
++@item GRUB_PREFERRED_KERNEL
++If this option is set, @command{grub-mkconfig} will list kernels that
++match its value before others.  In particular, the ``top-level'' menu
++entry (assuming submenus are enabled) will be the one with the highest
++version number that matches @samp{GRUB_PREFERRED_KERNEL}.  For
++example, @verb{|GRUB_PREFERRED_KERNEL="4.14"|} will put the 4.14 kernel
++first in @file{grub.cfg}, even if newer kernel(s) are found.
++
++Matching is done via @command{grep} against the file name of the
++kernel, so regular expressions can be used.  For example:
++@verb{|GRUB_PREFERRED_KERNEL='4\.1[0-6]'|} will put any kernels matching
++4.10 thru 4.16 first, starting with the highest version number. Or,
++@verb{|GRUB_PREFERRED_KERNEL='vmlinuz-3\.16-x86_64'|} would match a
++specific kernel file.  Note that the simple example in the previous
++paragraph can be written more carefully as
++@verb{|GRUB_PREFERRED_KERNEL='4\.14'|} to force the @samp{.} to match
++a period instead of an arbitrary character.
++
+ @item GRUB_ENABLE_CRYPTODISK
+ If set to @samp{y}, @command{grub-mkconfig} and @command{grub-install} will
+ check for encrypted disks and generate additional commands needed to access
+
+=====x snip x====x snip x====
 
