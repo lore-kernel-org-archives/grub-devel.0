@@ -1,64 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ggRfg-0007tC-Kq
-	for mharc-grub-devel@gnu.org; Mon, 07 Jan 2019 04:58:12 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52557)
+	id 1ggTIQ-0004v7-HU
+	for mharc-grub-devel@gnu.org; Mon, 07 Jan 2019 06:42:18 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:60485)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ggRfe-0007rU-5S
-	for grub-devel@gnu.org; Mon, 07 Jan 2019 04:58:10 -0500
+	(envelope-from <cjwatson@debian.org>) id 1ggTIN-0004ua-U8
+	for grub-devel@gnu.org; Mon, 07 Jan 2019 06:42:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1ggRfd-0005p7-8w
-	for grub-devel@gnu.org; Mon, 07 Jan 2019 04:58:10 -0500
-Received: from mail-wr1-x444.google.com ([2a00:1450:4864:20::444]:36004)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1ggRfc-0005oN-Qe
-	for grub-devel@gnu.org; Mon, 07 Jan 2019 04:58:09 -0500
-Received: by mail-wr1-x444.google.com with SMTP id u4so42471321wrp.3
-	for <grub-devel@gnu.org>; Mon, 07 Jan 2019 01:58:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=V7HJn/SlRu50BEyk/SD2kT2ioknBhY8UfbGTcgSqR68=;
-	b=Qu3HXplYrSp4qc+mwyFlfKMMyVuq1+M09DNfmIxklwbC1vymIuVtf2J4K8aaaLBsv4
-	pcNsKzSG1fD/I5sWDzpQtdB12190YMS/tr8IAKfnt6XonYeHDyusrcFrkG4uZNflEL1B
-	bI5I6TKukez2h2HA526aBm963uBhW9yloVpik=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=V7HJn/SlRu50BEyk/SD2kT2ioknBhY8UfbGTcgSqR68=;
-	b=E5yMH6M6m+yfGgFPByMUsGzDz8mJQYG1ZuGXT6H2YBmL6dYAfZOU5HESMw1RUlWDcv
-	bS6jLtDpHEzuvcywLxT93Q8gBWKiZ0/cHHipV1BGU7pz7Z3k2gHxWnuQ6VbK/5leMHEx
-	hD/A2Ycj6LCe7sLKWWQo73Cdf8l3cNXSw4pRAMWvnxW+/eQGCMVrxpD5T0UQKMFoRdt/
-	c+wxoTbyj4gfHdoH3kHyAgJH2jMaO1drv6kbUgA+VJnFK8ySyeoBGsMNVPcg1+JHN2IB
-	z2ufhMTKNPUNyjZVkoNST8mV+6mDrryMhEwxeA+jDWcJXJ6wHRCCac4XHXhpb0nn0LVP
-	2bFQ==
-X-Gm-Message-State: AJcUukdOub0h02ij+I4mWR0pj7r5mR6ptdv2UtCGjPq9GFk3D8yy89Vd
-	jBS87Kut1Y7eJc6LWuKQ/+V4sQ==
-X-Google-Smtp-Source: ALg8bN5o1EOnTKku2uJlHf+zM3e3yixfMocRRVeH2UtUTSjn+kXCdRfp6u3fhpwj8vudeAVXjg94cw==
-X-Received: by 2002:a5d:4ec1:: with SMTP id s1mr48279362wrv.225.1546855087022; 
-	Mon, 07 Jan 2019 01:58:07 -0800 (PST)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	r77sm8110501wmd.22.2019.01.07.01.58.06
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Mon, 07 Jan 2019 01:58:06 -0800 (PST)
-Date: Mon, 7 Jan 2019 09:58:04 +0000
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Alexander Graf <agraf@suse.de>
-Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
-	Jon Masters <jcm@redhat.com>, Ard Biesheuvel <ard.biesheuvel@linaro.org>
-Subject: Re: [PATCH v2 0/2] arm64: Support HP Envy X2
-Message-ID: <20190107095804.vmjhqs4kybdxmwm2@bivouac.eciton.net>
-References: <20181223025207.40755-1-agraf@suse.de>
+	(envelope-from <cjwatson@debian.org>) id 1ggTIM-0004aI-OT
+	for grub-devel@gnu.org; Mon, 07 Jan 2019 06:42:15 -0500
+Received: from a-painless.mh.aa.net.uk ([81.187.30.51]:50791)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <cjwatson@debian.org>) id 1ggTIM-0004Yy-I2
+	for grub-devel@gnu.org; Mon, 07 Jan 2019 06:42:14 -0500
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by a-painless.mh.aa.net.uk with esmtps
+	(TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256) (Exim 4.89)
+	(envelope-from <cjwatson@debian.org>)
+	id 1ggTIL-0000Ve-HP; Mon, 07 Jan 2019 11:42:13 +0000
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
+	(envelope-from <cjwatson@debian.org>)
+	id 1ggTI3-0002cm-N5; Mon, 07 Jan 2019 11:41:55 +0000
+Date: Mon, 7 Jan 2019 11:41:55 +0000
+From: Colin Watson <cjwatson@debian.org>
+To: grub-devel@gnu.org, xen-devel@lists.xen.org
+Cc: Juergen Gross <jgross@suse.com>
+Subject: GRUB Xen PVH chainloading
+Message-ID: <20190107114155.wjiw6w4z2ptrsa7p@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20181223025207.40755-1-agraf@suse.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::444
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 81.187.30.51
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -70,46 +46,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Jan 2019 09:58:11 -0000
+X-List-Received-Date: Mon, 07 Jan 2019 11:42:17 -0000
 
-On Sun, Dec 23, 2018 at 03:52:05AM +0100, Alexander Graf wrote:
-> I got a new toy this week: An HP Envy X2 system. This is one of those shiny
-> new Qualcomm Snapdragon based Windows tablet/notebook hybrid things.
-> 
-> While running Windows on those is actually not a terribly bad experience now
-> that WSL is out, I would like to see Linux run on those as well in the future.
-> 
-> Unfortunately as far as I'm aware so far nobody was able to run self built
-> binaries on the built-in UEFI version.
-> 
-> Turns out, it's a problem with aligning the start of the header to 4k. Once
-> we do that, binaries can be loaded just fine and run.
-> 
-> The reason behind that is simple: Its firmware tries to ensure NX protection
-> flags and can do so only when the code is 4K aligned.
-> 
-> So to maintain compatibility with that device, this patch set just bumps the
-> header alignment to 4K always on arm64-efi. This way we improve overall
-> compatibility - there surely will be more devices coming with similar
-> constraints.
-> 
-> v1 -> v2:
-> 
->   - Remove explicit device wording from patch
->   - Use GRUB_EFI_PAGE_SIZE
+Hi,
 
-Looks good to me, thanks!
-Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
-Tested-by: Leif Lindholm <leif.lindholm@linaro.org>
+I'm working on integrating the recently-merged PVH support for GRUB into
+the Debian packages.  As a result I find myself thinking about how to
+handle the two-stage boot loader scheme that our packages currently
+implement for PV.  I think that it would not be very hard to do this for
+PVH in the manner outlined below, but my x86 asm skills aren't quite up
+to some of the work needed in GRUB.  Assuming that nobody sees any
+obvious holes in this, does anyone fancy giving it a go?
 
-> Alexander Graf (2):
->   mkimage: Simplify header size logic
->   mkimage: arm64-efi: Align first section to page
-> 
->  util/mkimage.c | 8 +++-----
->  1 file changed, 3 insertions(+), 5 deletions(-)
-> 
-> -- 
-> 2.12.3
-> 
+Background
+----------
+
+Around the time PV support was implemented in GRUB 2, we put together a
+scheme to minimise the coupling between the guest configuration file on
+the host and the boot loader configuration in the guest.  The scheme and
+its rationale are described here:
+
+  https://wiki.xen.org/wiki/PvGrub2#Chainloading_guest_pvgrub2_from_domain_0_pvgrub2
+
+Essentially the same rationale applies to the PVH case: it should be
+possible for the guest to declare its own booting arrangements (though
+of course some hosts may wish to just provide a grub.cfg and handle all
+that on the host side), and this should be decoupled from the GRUB image
+provided by the host as far as possible in order to minimise
+compatibility issues.
+
+There seems to be no obstacle to this in principle: just as a PV boot
+loader can chainload another one from the guest's disk, so too could a
+PVH boot loader chainload another one from the guest's disk.
+
+What needs to be done
+---------------------
+
+GRUB needs to support chainloading another PVH boot loader.  I think
+this involves observing the existence of the XEN_ELFNOTE_PHYS32_ENTRY
+note and following the machine state rules for the domain builder here:
+
+  https://xenbits.xen.org/docs/unstable-staging/misc/pvh.html
+
+(I had a brief go at implementing this, but foundered on my fairly
+minimal understanding of GRUB's relocator/boot code.)
+
+We need to define a modification to
+https://xenbits.xen.org/docs/unstable-staging/misc/x86-xenpv-bootloader.html
+for PVH boot loaders.  I suggest the obvious: a second-stage PVH boot
+loader should be installed into the guest filesystem as
+/boot/xen/pvhboot-<ARCH>.elf, and otherwise things generally behave the
+same way.  I'd be happy to draft a patch to the protocol specification
+once a proof-of-concept exists.
+
+The as-yet-unmerged GRUB patch to support the existing PV boot protocol
+(https://salsa.debian.org/grub-team/grub/blob/master/debian/patches/grub-install-pvxen-paths.patch)
+needs to be extended to support the amended protocol.  This is trivial
+given the above.
+
+Thanks,
+
+-- 
+Colin Watson                                       [cjwatson@debian.org]
 
