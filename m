@@ -1,42 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gfQ4O-0001hE-Kn
-	for mharc-grub-devel@gnu.org; Fri, 04 Jan 2019 09:03:28 -0500
-Received: from eggs.gnu.org ([208.118.235.92]:45748)
+	id 1ggRfg-0007tC-Kq
+	for mharc-grub-devel@gnu.org; Mon, 07 Jan 2019 04:58:12 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52557)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prarit@redhat.com>) id 1gfOzE-0007k0-LD
-	for grub-devel@gnu.org; Fri, 04 Jan 2019 07:54:05 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1ggRfe-0007rU-5S
+	for grub-devel@gnu.org; Mon, 07 Jan 2019 04:58:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prarit@redhat.com>) id 1gfOzA-0006mE-LV
-	for grub-devel@gnu.org; Fri, 04 Jan 2019 07:54:04 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:54262)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <prarit@redhat.com>) id 1gfOzA-0006kf-Cv
-	for grub-devel@gnu.org; Fri, 04 Jan 2019 07:54:00 -0500
-Received: from smtp.corp.redhat.com (int-mx03.intmail.prod.int.phx2.redhat.com
-	[10.5.11.13])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx1.redhat.com (Postfix) with ESMTPS id 6CE96445DB
-	for <grub-devel@gnu.org>; Fri,  4 Jan 2019 12:53:58 +0000 (UTC)
-Received: from prarit.khw1.lab.eng.bos.redhat.com
-	(prarit-guest.khw1.lab.eng.bos.redhat.com [10.16.200.63])
-	by smtp.corp.redhat.com (Postfix) with ESMTP id 46ACC60A9A;
-	Fri,  4 Jan 2019 12:53:48 +0000 (UTC)
-From: Prarit Bhargava <prarit@redhat.com>
-To: grub-devel@gnu.org
-Cc: Prarit Bhargava <prarit@redhat.com>, mleitner@redhat.com,
-	pjones@redhat.com, javierm@redhat.com, aruiz@redhat.com
-Subject: [PATCH] grub: add grub variable update functionality
-Date: Fri,  4 Jan 2019 07:53:42 -0500
-Message-Id: <20190104125342.8987-1-prarit@redhat.com>
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.13
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
-	(mx1.redhat.com [10.5.110.30]);
-	Fri, 04 Jan 2019 12:53:58 +0000 (UTC)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-	[fuzzy]
-X-Received-From: 209.132.183.28
-X-Mailman-Approved-At: Fri, 04 Jan 2019 09:03:27 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1ggRfd-0005p7-8w
+	for grub-devel@gnu.org; Mon, 07 Jan 2019 04:58:10 -0500
+Received: from mail-wr1-x444.google.com ([2a00:1450:4864:20::444]:36004)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1ggRfc-0005oN-Qe
+	for grub-devel@gnu.org; Mon, 07 Jan 2019 04:58:09 -0500
+Received: by mail-wr1-x444.google.com with SMTP id u4so42471321wrp.3
+	for <grub-devel@gnu.org>; Mon, 07 Jan 2019 01:58:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=V7HJn/SlRu50BEyk/SD2kT2ioknBhY8UfbGTcgSqR68=;
+	b=Qu3HXplYrSp4qc+mwyFlfKMMyVuq1+M09DNfmIxklwbC1vymIuVtf2J4K8aaaLBsv4
+	pcNsKzSG1fD/I5sWDzpQtdB12190YMS/tr8IAKfnt6XonYeHDyusrcFrkG4uZNflEL1B
+	bI5I6TKukez2h2HA526aBm963uBhW9yloVpik=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=V7HJn/SlRu50BEyk/SD2kT2ioknBhY8UfbGTcgSqR68=;
+	b=E5yMH6M6m+yfGgFPByMUsGzDz8mJQYG1ZuGXT6H2YBmL6dYAfZOU5HESMw1RUlWDcv
+	bS6jLtDpHEzuvcywLxT93Q8gBWKiZ0/cHHipV1BGU7pz7Z3k2gHxWnuQ6VbK/5leMHEx
+	hD/A2Ycj6LCe7sLKWWQo73Cdf8l3cNXSw4pRAMWvnxW+/eQGCMVrxpD5T0UQKMFoRdt/
+	c+wxoTbyj4gfHdoH3kHyAgJH2jMaO1drv6kbUgA+VJnFK8ySyeoBGsMNVPcg1+JHN2IB
+	z2ufhMTKNPUNyjZVkoNST8mV+6mDrryMhEwxeA+jDWcJXJ6wHRCCac4XHXhpb0nn0LVP
+	2bFQ==
+X-Gm-Message-State: AJcUukdOub0h02ij+I4mWR0pj7r5mR6ptdv2UtCGjPq9GFk3D8yy89Vd
+	jBS87Kut1Y7eJc6LWuKQ/+V4sQ==
+X-Google-Smtp-Source: ALg8bN5o1EOnTKku2uJlHf+zM3e3yixfMocRRVeH2UtUTSjn+kXCdRfp6u3fhpwj8vudeAVXjg94cw==
+X-Received: by 2002:a5d:4ec1:: with SMTP id s1mr48279362wrv.225.1546855087022; 
+	Mon, 07 Jan 2019 01:58:07 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	r77sm8110501wmd.22.2019.01.07.01.58.06
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Mon, 07 Jan 2019 01:58:06 -0800 (PST)
+Date: Mon, 7 Jan 2019 09:58:04 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Alexander Graf <agraf@suse.de>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
+	Jon Masters <jcm@redhat.com>, Ard Biesheuvel <ard.biesheuvel@linaro.org>
+Subject: Re: [PATCH v2 0/2] arm64: Support HP Envy X2
+Message-ID: <20190107095804.vmjhqs4kybdxmwm2@bivouac.eciton.net>
+References: <20181223025207.40755-1-agraf@suse.de>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20181223025207.40755-1-agraf@suse.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::444
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,180 +70,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Jan 2019 12:54:05 -0000
+X-List-Received-Date: Mon, 07 Jan 2019 09:58:11 -0000
 
-Please be aware I am NOT subscribed to grub-devel.
+On Sun, Dec 23, 2018 at 03:52:05AM +0100, Alexander Graf wrote:
+> I got a new toy this week: An HP Envy X2 system. This is one of those shiny
+> new Qualcomm Snapdragon based Windows tablet/notebook hybrid things.
+> 
+> While running Windows on those is actually not a terribly bad experience now
+> that WSL is out, I would like to see Linux run on those as well in the future.
+> 
+> Unfortunately as far as I'm aware so far nobody was able to run self built
+> binaries on the built-in UEFI version.
+> 
+> Turns out, it's a problem with aligning the start of the header to 4k. Once
+> we do that, binaries can be loaded just fine and run.
+> 
+> The reason behind that is simple: Its firmware tries to ensure NX protection
+> flags and can do so only when the code is 4K aligned.
+> 
+> So to maintain compatibility with that device, this patch set just bumps the
+> header alignment to 4K always on arm64-efi. This way we improve overall
+> compatibility - there surely will be more devices coming with similar
+> constraints.
+> 
+> v1 -> v2:
+> 
+>   - Remove explicit device wording from patch
+>   - Use GRUB_EFI_PAGE_SIZE
 
-P.
+Looks good to me, thanks!
+Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
+Tested-by: Leif Lindholm <leif.lindholm@linaro.org>
 
----8<---
-
-Customers and users of the kernel are commenting that there is no way to update
-a grub variable without copy and pasting the existing data.
-
-For example,
-
-[10:57 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
-saved_entry=0
-next_entry=
-kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel
-[10:57 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv - set kernelopts="root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel newarg"
-[10:57 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
-saved_entry=0
-next_entry=
-kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel newarg
-
-which is cumbersome.
-
-Add functionality to add to an existing variable.  For example,
-
-[10:58 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
-saved_entry=0
-next_entry=
-kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel
-[10:58 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv - set kernelopts+="newarg"
-[10:59 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
-saved_entry=0
-next_entry=
-kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel newarg
-
-Signed-off-by: Prarit Bhargava <prarit@redhat.com>
-Cc: mleitner@redhat.com
-Cc: pjones@redhat.com
-Cc: javierm@redhat.com
-Cc: aruiz@redhat.com
----
- grub-core/lib/envblk.c    | 61 +++++++++++++++++++++++++++++++++++++++
- include/grub/lib/envblk.h |  1 +
- util/grub-editenv.c       | 25 +++++++++++++++-
- 3 files changed, 86 insertions(+), 1 deletion(-)
-
-diff --git a/grub-core/lib/envblk.c b/grub-core/lib/envblk.c
-index 230e0e9d9abe..8ddbe2e8267e 100644
---- a/grub-core/lib/envblk.c
-+++ b/grub-core/lib/envblk.c
-@@ -295,3 +295,64 @@ grub_envblk_iterate (grub_envblk_t envblk,
-       p = find_next_line (p, pend);
-     }
- }
-+
-+int
-+grub_envblk_add (grub_envblk_t envblk, const char *name, const char *add)
-+{
-+  char *current, *new, *ostart, *pstart, *pend;
-+  int newsize, ret = 1;
-+
-+  /* get a copy of the existing entry */
-+  pstart = envblk->buf + sizeof (GRUB_ENVBLK_SIGNATURE) - 1;
-+  pstart = grub_strstr (pstart, name);
-+  if (!pstart)
-+  {
-+     ret = -1; /* existing entry not found */
-+     goto out;
-+  }
-+  pend = grub_strchr (pstart, '\n');
-+  if (!pend || pend > (envblk->buf + envblk->size))
-+  {
-+     ret = -1; /* existing entry not found */
-+     goto out;
-+  }
-+
-+  current = grub_zalloc (pend - pstart + 1);
-+  if (!current)
-+  {
-+     ret = -2; /* out of memory */
-+     goto out;
-+  }
-+  grub_strncpy (current, pstart, (int)(pend - pstart));
-+
-+  ostart = grub_strchr (current, '=');
-+  ostart++;
-+
-+  /* create a buffer for the updated entry. */
-+  newsize = grub_strlen (ostart) + grub_strlen (add) + 2;
-+  new = grub_zalloc (newsize);
-+  if (!new)
-+    {
-+      return -2; /* out of memory */
-+      goto out;
-+    }
-+
-+  grub_strcpy (new, ostart);
-+  grub_memcpy (new + grub_strlen (new), " ", 1);
-+  grub_strcpy (new + grub_strlen (new), add);
-+
-+  /* erase the current entry */
-+  grub_envblk_delete (envblk, name);
-+  /* add the updated entry */
-+  if (!grub_envblk_set (envblk, name, new))
-+    {
-+      /* restore the original entry.  This should always work */
-+      grub_envblk_set (envblk, name, ostart);
-+      ret = 0;
-+    }
-+
-+out:
-+  grub_free(new);
-+  grub_free(current);
-+  return ret;
-+}
-diff --git a/include/grub/lib/envblk.h b/include/grub/lib/envblk.h
-index c3e655921709..2a0f09e3435b 100644
---- a/include/grub/lib/envblk.h
-+++ b/include/grub/lib/envblk.h
-@@ -37,6 +37,7 @@ void grub_envblk_delete (grub_envblk_t envblk, const char *name);
- void grub_envblk_iterate (grub_envblk_t envblk,
-                           void *hook_data,
-                           int hook (const char *name, const char *value, void *hook_data));
-+int grub_envblk_add(grub_envblk_t envblk, const char *name, const char *add);
- void grub_envblk_close (grub_envblk_t envblk);
- 
- static inline char *
-diff --git a/util/grub-editenv.c b/util/grub-editenv.c
-index 118e89fe57fe..2df81a20b6bc 100644
---- a/util/grub-editenv.c
-+++ b/util/grub-editenv.c
-@@ -210,15 +210,38 @@ set_variables (const char *name, int argc, char *argv[])
-   while (argc)
-     {
-       char *p;
-+      int add = 0;
- 
-       p = strchr (argv[0], '=');
-       if (! p)
-         grub_util_error (_("invalid parameter %s"), argv[0]);
- 
-+      if ( *(p - 1) == '+')
-+        {
-+          add = 1;
-+          *(p - 1) = 0;
-+        }
-       *(p++) = 0;
- 
--      if (! grub_envblk_set (envblk, argv[0], p))
-+      if (!add && ! grub_envblk_set (envblk, argv[0], p))
-         grub_util_error ("%s", _("environment block too small"));
-+      else if (add) {
-+        int ret;
-+        ret = grub_envblk_add (envblk, argv[0], p);
-+        switch (ret) {
-+        case (0):
-+          grub_util_error ("%s", _("environment block too small"));
-+          break;
-+        case (-1):
-+          grub_util_error("%s", _("existing entry not found"));
-+          break;
-+        case (-2):
-+          grub_util_error("%s", _("out of memory error"));
-+          break;
-+        default:
-+          break;
-+        }
-+      }
- 
-       argc--;
-       argv++;
--- 
-2.17.2
-
+> Alexander Graf (2):
+>   mkimage: Simplify header size logic
+>   mkimage: arm64-efi: Align first section to page
+> 
+>  util/mkimage.c | 8 +++-----
+>  1 file changed, 3 insertions(+), 5 deletions(-)
+> 
+> -- 
+> 2.12.3
+> 
 
