@@ -1,71 +1,89 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ggUFq-0008QW-O1
-	for mharc-grub-devel@gnu.org; Mon, 07 Jan 2019 07:43:42 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:54957)
+	id 1ggowY-0004Sf-Mq
+	for mharc-grub-devel@gnu.org; Tue, 08 Jan 2019 05:49:10 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:48507)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1ggUFo-0008NM-5F
-	for grub-devel@gnu.org; Mon, 07 Jan 2019 07:43:41 -0500
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1ggowW-0004RO-Ti
+	for grub-devel@gnu.org; Tue, 08 Jan 2019 05:49:09 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jgross@suse.com>) id 1ggUFm-0000cg-DH
-	for grub-devel@gnu.org; Mon, 07 Jan 2019 07:43:40 -0500
-Received: from mx2.suse.de ([195.135.220.15]:56278 helo=mx1.suse.de)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1ggowV-0001rw-1H
+	for grub-devel@gnu.org; Tue, 08 Jan 2019 05:49:08 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:53569)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <jgross@suse.com>) id 1ggUFm-0000C8-0M
-	for grub-devel@gnu.org; Mon, 07 Jan 2019 07:43:38 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 612D3ADF3;
-	Mon,  7 Jan 2019 12:43:12 +0000 (UTC)
-Subject: Re: GRUB Xen PVH chainloading
-To: Colin Watson <cjwatson@debian.org>, grub-devel@gnu.org,
-	xen-devel@lists.xen.org
-References: <20190107114155.wjiw6w4z2ptrsa7p@riva.ucam.org>
-From: Juergen Gross <jgross@suse.com>
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1ggowU-0001jk-QJ
+	for grub-devel@gnu.org; Tue, 08 Jan 2019 05:49:06 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1ggowQ-000qcC-TI>; Tue, 08 Jan 2019 11:49:02 +0100
+Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
+	by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:AES128-SHA:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1ggowQ-003eDN-HX>; Tue, 08 Jan 2019 11:49:02 +0100
+To: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Subject: Current status of [PATCH v2] ieee1275: obdisk driver
 Openpgp: preference=signencrypt
-Autocrypt: addr=jgross@suse.com; prefer-encrypt=mutual; keydata=
-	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
-Cc: Daniel Kiper <daniel.kiper@oracle.com>
-Message-ID: <1b01ff79-061e-9da4-9b3e-5d108708470b@suse.com>
-Date: Mon, 7 Jan 2019 13:43:11 +0100
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+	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
+	scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <affc0904-d420-581b-0a20-e60518bf4a90@physik.fu-berlin.de>
+Date: Tue, 8 Jan 2019 11:49:02 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.3.0
+	Thunderbird/60.3.3
 MIME-Version: 1.0
-In-Reply-To: <20190107114155.wjiw6w4z2ptrsa7p@riva.ucam.org>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+X-Originating-IP: 160.45.32.140
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -77,78 +95,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Jan 2019 12:43:41 -0000
+X-List-Received-Date: Tue, 08 Jan 2019 10:49:09 -0000
 
-On 07/01/2019 12:41, Colin Watson wrote:
-> Hi,
-> 
-> I'm working on integrating the recently-merged PVH support for GRUB into
-> the Debian packages.  As a result I find myself thinking about how to
-> handle the two-stage boot loader scheme that our packages currently
-> implement for PV.  I think that it would not be very hard to do this for
-> PVH in the manner outlined below, but my x86 asm skills aren't quite up
-> to some of the work needed in GRUB.  Assuming that nobody sees any
-> obvious holes in this, does anyone fancy giving it a go?
+Hello!
 
-Seems to be a very good idea.
+I was wondering what the current status of the new obdisk driver for GRUB
+was and whether there is still a chance for the driver to be merged?
 
-> Background
-> ----------
-> 
-> Around the time PV support was implemented in GRUB 2, we put together a
-> scheme to minimise the coupling between the guest configuration file on
-> the host and the boot loader configuration in the guest.  The scheme and
-> its rationale are described here:
-> 
->   https://wiki.xen.org/wiki/PvGrub2#Chainloading_guest_pvgrub2_from_domain_0_pvgrub2
-> 
-> Essentially the same rationale applies to the PVH case: it should be
-> possible for the guest to declare its own booting arrangements (though
-> of course some hosts may wish to just provide a grub.cfg and handle all
-> that on the host side), and this should be decoupled from the GRUB image
-> provided by the host as far as possible in order to minimise
-> compatibility issues.
-> 
-> There seems to be no obstacle to this in principle: just as a PV boot
-> loader can chainload another one from the guest's disk, so too could a
-> PVH boot loader chainload another one from the guest's disk.
-> 
-> What needs to be done
-> ---------------------
-> 
-> GRUB needs to support chainloading another PVH boot loader.  I think
-> this involves observing the existence of the XEN_ELFNOTE_PHYS32_ENTRY
-> note and following the machine state rules for the domain builder here:
-> 
->   https://xenbits.xen.org/docs/unstable-staging/misc/pvh.html
-> 
-> (I had a brief go at implementing this, but foundered on my fairly
-> minimal understanding of GRUB's relocator/boot code.)
+I know that Oracle is slowing down on SPARC work, but both in Debian and Gentoo,
+people are still actively working on Linux for SPARC so it would be great
+if pending improvements for GRUB on SPARC could still be integrated.
 
-The needed effort should indeed be rather small.
+FWIW, I will be around at FOSDEM, so I would be happy to meet for a chat.
 
-In the moment I have no idea when I'll be able to do it, as I have
-plenty of other things to do. In case you want to try it and need some
-hints, please feel free to ask (maybe I'm able to give an answer
-without having to try to implement it myself ;-) ).
+Adrian
 
-> We need to define a modification to
-> https://xenbits.xen.org/docs/unstable-staging/misc/x86-xenpv-bootloader.html
-> for PVH boot loaders.  I suggest the obvious: a second-stage PVH boot
-> loader should be installed into the guest filesystem as
-> /boot/xen/pvhboot-<ARCH>.elf, and otherwise things generally behave the
-> same way.  I'd be happy to draft a patch to the protocol specification
-> once a proof-of-concept exists.
-> 
-> The as-yet-unmerged GRUB patch to support the existing PV boot protocol
-> (https://salsa.debian.org/grub-team/grub/blob/master/debian/patches/grub-install-pvxen-paths.patch)
-> needs to be extended to support the amended protocol.  This is trivial
-> given the above.
-
-Would you mind trying to upstream this patch? I have CC-ed Daniel Kiper
-one of the grub2 maintainers), as I guess with his Xen skills he will be
-the one looking at the patch.
-
-
-Juergen
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
