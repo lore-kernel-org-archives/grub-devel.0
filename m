@@ -1,48 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1ghvGx-00038Q-91
-	for mharc-grub-devel@gnu.org; Fri, 11 Jan 2019 06:46:47 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:38676)
+	id 1ghxdT-0005cs-8n
+	for mharc-grub-devel@gnu.org; Fri, 11 Jan 2019 09:18:11 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:48167)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <prarit@redhat.com>) id 1ghvGv-000380-01
-	for grub-devel@gnu.org; Fri, 11 Jan 2019 06:46:46 -0500
+	(envelope-from <ard.biesheuvel@linaro.org>) id 1ghxdR-0005cg-1n
+	for grub-devel@gnu.org; Fri, 11 Jan 2019 09:18:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <prarit@redhat.com>) id 1ghvGt-0004kq-VD
-	for grub-devel@gnu.org; Fri, 11 Jan 2019 06:46:44 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:37272)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <prarit@redhat.com>) id 1ghvGt-0004iw-Mt
-	for grub-devel@gnu.org; Fri, 11 Jan 2019 06:46:43 -0500
-Received: from smtp.corp.redhat.com (int-mx03.intmail.prod.int.phx2.redhat.com
-	[10.5.11.13])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx1.redhat.com (Postfix) with ESMTPS id C5F247970A
-	for <grub-devel@gnu.org>; Fri, 11 Jan 2019 11:41:08 +0000 (UTC)
-Received: from prarit.bos.redhat.com (prarit-guest.khw1.lab.eng.bos.redhat.com
-	[10.16.200.63])
-	by smtp.corp.redhat.com (Postfix) with ESMTP id 9CC3917DC7;
-	Fri, 11 Jan 2019 11:40:59 +0000 (UTC)
-Subject: Re: [PATCH] grub: add grub variable update functionality
-To: grub-devel@gnu.org
-Cc: mleitner@redhat.com, pjones@redhat.com, javierm@redhat.com,
-	aruiz@redhat.com
-References: <20190104125342.8987-1-prarit@redhat.com>
-From: Prarit Bhargava <prarit@redhat.com>
-Message-ID: <e15b08cf-dafe-eeeb-56c6-d5b93e5a1447@redhat.com>
-Date: Fri, 11 Jan 2019 06:40:59 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.3.1
+	(envelope-from <ard.biesheuvel@linaro.org>) id 1ghxdP-0002t8-4J
+	for grub-devel@gnu.org; Fri, 11 Jan 2019 09:18:08 -0500
+Received: from mail-io1-xd43.google.com ([2607:f8b0:4864:20::d43]:39820)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <ard.biesheuvel@linaro.org>)
+	id 1ghxdN-0002rs-3w
+	for grub-devel@gnu.org; Fri, 11 Jan 2019 09:18:05 -0500
+Received: by mail-io1-xd43.google.com with SMTP id k7so12268301iob.6
+	for <grub-devel@gnu.org>; Fri, 11 Jan 2019 06:18:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=4H/S959DCClMEs9Mvpt8FGKS0W9Kv/XpkwVXw8/Dci4=;
+	b=TJej4XqjAJjXg7mK9VVjaHny1cwsYF4KJ6oEHu2gZRv1Br0oZymPjHsE7kYTMYYYOQ
+	4IHWuBmiIb7ydUXCZwKTv95/h/fa5fqEVslayitNohL0DXb57JL2A1xo+iSuCmfM0X29
+	PfTtNYWLRG/sqnMHrCd+EveUaQaHl9k7EbJ0w=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=4H/S959DCClMEs9Mvpt8FGKS0W9Kv/XpkwVXw8/Dci4=;
+	b=a5IeLbuP9dt3r1QzO+boktSjP8OKXtBCtWu34jDOUPYOw/7MvoBOcfQCFbJ84frC21
+	9mB6XQcnN/2/VOI4pVHVSZPRVab801r6Mqlq90i1mUCDk1cvHi+nILpwpbUKwYa1+tfi
+	eNL7cgxW/4rlV63TrHRPLDdvMjQMEU8VxcuQZVLZSfp2seY0JJ+937sQW6cJnvF78omk
+	U9CT6ee3ySmUQdLhNZjwNmYcK0vkiA2KlECiGsUZsKS06JJ6YI36y8/QgSWiUgn4tZYE
+	1NhUi8f9JVg995e9ejGqMUmH0DjdtRGFnauybvdC+9adgPTnHTAOzAb3bhLk1Q0su6+7
+	+YSQ==
+X-Gm-Message-State: AJcUukeILJOdsWTaWa13vSXnLwhNRcpeXKeaAykXytBbgmnTxs8eda+f
+	MvWSHQDdm/nR1AxZFr1AKscaeHaayIz+hCEVa/686w==
+X-Google-Smtp-Source: ALg8bN7eKTTQXIX0kAbSmxEKgsuutfmBRrBD6cAlLOxPf265cqYAiEo8nEle+FBe/7IRjAlQhYblMSqjRhoBY7AUH2k=
+X-Received: by 2002:a5d:8410:: with SMTP id i16mr9761529ion.173.1547216282278; 
+	Fri, 11 Jan 2019 06:18:02 -0800 (PST)
 MIME-Version: 1.0
-In-Reply-To: <20190104125342.8987-1-prarit@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-GB
-Content-Transfer-Encoding: 7bit
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.13
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
-	(mx1.redhat.com [10.5.110.25]);
-	Fri, 11 Jan 2019 11:41:08 +0000 (UTC)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 209.132.183.28
+References: <20190110081208.GA5021@mazu>
+	<1CE00885-C88C-4D0C-B41C-3BBDDB65F716@suse.de>
+	<20190111105854.4byy3hjcft6oeziy@bivouac.eciton.net>
+In-Reply-To: <20190111105854.4byy3hjcft6oeziy@bivouac.eciton.net>
+From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
+Date: Fri, 11 Jan 2019 15:17:54 +0100
+Message-ID: <CAKv+Gu8cbkFax45FTE9ca-FbGrz_dfFUS-fr-Zk81jaxAxqwwg@mail.gmail.com>
+Subject: Re: Discuss support for the linux kernel's EFI Handover Protocol on
+	x86 and ARM
+To: Leif Lindholm <leif.lindholm@linaro.org>
+Cc: Alexander Graf <agraf@suse.de>, Michael Chang <mchang@suse.com>,
+	grub-devel@gnu.org, 
+	Peter Jones <pjones@redhat.com>, Matthew Garrett <mjg59@google.com>, 
+	Benjamin Brunner <bbrunner@suse.de>
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4864:20::d43
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -54,185 +67,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 11 Jan 2019 11:46:46 -0000
+X-List-Received-Date: Fri, 11 Jan 2019 14:18:10 -0000
 
+On Fri, 11 Jan 2019 at 11:58, Leif Lindholm <leif.lindholm@linaro.org> wrote:
+>
+> On Thu, Jan 10, 2019 at 09:59:38AM +0100, Alexander Graf wrote:
+> > > Am 10.01.2019 um 09:12 schrieb Michael Chang <mchang@suse.com>:
+> > >
+> > > Hi,
+> > >
+> > > With the advent of new verifier framework and shim lock protocol support
+> > > to the grub's community, we are driving to the world of UEFI Secure
+> > > Boot, well, almost ..
+> > >
+> > > There is a missing piece in the puzzle remaining, that is booting linux
+> > > kernel via it's own EFI Handover Protocol's entry.
 
-Just re-pinging on this ...
+I don't understand what this means.
 
-P.
+> Strictly speaking,
+> > > the interface is not part of the UEFI Secure Boot, but we have to use it
+> > > to avoid problem of using UEFI LoadImage Protocol, which will not work
+> > > with shim and it's Machine Owner Key (MOK) as they are not part of
+> > > firmware's KEK and db.
+> >
 
-On 1/4/19 7:53 AM, Prarit Bhargava wrote:
-> Please be aware I am NOT subscribed to grub-devel.
-> 
-> P.
-> 
-> ---8<---
-> 
-> Customers and users of the kernel are commenting that there is no way to update
-> a grub variable without copy and pasting the existing data.
-> 
-> For example,
-> 
-> [10:57 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
-> saved_entry=0
-> next_entry=
-> kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel
-> [10:57 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv - set kernelopts="root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel newarg"
-> [10:57 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
-> saved_entry=0
-> next_entry=
-> kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel newarg
-> 
-> which is cumbersome.
-> 
-> Add functionality to add to an existing variable.  For example,
-> 
-> [10:58 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
-> saved_entry=0
-> next_entry=
-> kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel
-> [10:58 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv - set kernelopts+="newarg"
-> [10:59 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
-> saved_entry=0
-> next_entry=
-> kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel newarg
-> 
-> Signed-off-by: Prarit Bhargava <prarit@redhat.com>
-> Cc: mleitner@redhat.com
-> Cc: pjones@redhat.com
-> Cc: javierm@redhat.com
-> Cc: aruiz@redhat.com
-> ---
->  grub-core/lib/envblk.c    | 61 +++++++++++++++++++++++++++++++++++++++
->  include/grub/lib/envblk.h |  1 +
->  util/grub-editenv.c       | 25 +++++++++++++++-
->  3 files changed, 86 insertions(+), 1 deletion(-)
-> 
-> diff --git a/grub-core/lib/envblk.c b/grub-core/lib/envblk.c
-> index 230e0e9d9abe..8ddbe2e8267e 100644
-> --- a/grub-core/lib/envblk.c
-> +++ b/grub-core/lib/envblk.c
-> @@ -295,3 +295,64 @@ grub_envblk_iterate (grub_envblk_t envblk,
->        p = find_next_line (p, pend);
->      }
->  }
-> +
-> +int
-> +grub_envblk_add (grub_envblk_t envblk, const char *name, const char *add)
-> +{
-> +  char *current, *new, *ostart, *pstart, *pend;
-> +  int newsize, ret = 1;
-> +
-> +  /* get a copy of the existing entry */
-> +  pstart = envblk->buf + sizeof (GRUB_ENVBLK_SIGNATURE) - 1;
-> +  pstart = grub_strstr (pstart, name);
-> +  if (!pstart)
-> +  {
-> +     ret = -1; /* existing entry not found */
-> +     goto out;
-> +  }
-> +  pend = grub_strchr (pstart, '\n');
-> +  if (!pend || pend > (envblk->buf + envblk->size))
-> +  {
-> +     ret = -1; /* existing entry not found */
-> +     goto out;
-> +  }
-> +
-> +  current = grub_zalloc (pend - pstart + 1);
-> +  if (!current)
-> +  {
-> +     ret = -2; /* out of memory */
-> +     goto out;
-> +  }
-> +  grub_strncpy (current, pstart, (int)(pend - pstart));
-> +
-> +  ostart = grub_strchr (current, '=');
-> +  ostart++;
-> +
-> +  /* create a buffer for the updated entry. */
-> +  newsize = grub_strlen (ostart) + grub_strlen (add) + 2;
-> +  new = grub_zalloc (newsize);
-> +  if (!new)
-> +    {
-> +      return -2; /* out of memory */
-> +      goto out;
-> +    }
-> +
-> +  grub_strcpy (new, ostart);
-> +  grub_memcpy (new + grub_strlen (new), " ", 1);
-> +  grub_strcpy (new + grub_strlen (new), add);
-> +
-> +  /* erase the current entry */
-> +  grub_envblk_delete (envblk, name);
-> +  /* add the updated entry */
-> +  if (!grub_envblk_set (envblk, name, new))
-> +    {
-> +      /* restore the original entry.  This should always work */
-> +      grub_envblk_set (envblk, name, ostart);
-> +      ret = 0;
-> +    }
-> +
-> +out:
-> +  grub_free(new);
-> +  grub_free(current);
-> +  return ret;
-> +}
-> diff --git a/include/grub/lib/envblk.h b/include/grub/lib/envblk.h
-> index c3e655921709..2a0f09e3435b 100644
-> --- a/include/grub/lib/envblk.h
-> +++ b/include/grub/lib/envblk.h
-> @@ -37,6 +37,7 @@ void grub_envblk_delete (grub_envblk_t envblk, const char *name);
->  void grub_envblk_iterate (grub_envblk_t envblk,
->                            void *hook_data,
->                            int hook (const char *name, const char *value, void *hook_data));
-> +int grub_envblk_add(grub_envblk_t envblk, const char *name, const char *add);
->  void grub_envblk_close (grub_envblk_t envblk);
->  
->  static inline char *
-> diff --git a/util/grub-editenv.c b/util/grub-editenv.c
-> index 118e89fe57fe..2df81a20b6bc 100644
-> --- a/util/grub-editenv.c
-> +++ b/util/grub-editenv.c
-> @@ -210,15 +210,38 @@ set_variables (const char *name, int argc, char *argv[])
->    while (argc)
->      {
->        char *p;
-> +      int add = 0;
->  
->        p = strchr (argv[0], '=');
->        if (! p)
->          grub_util_error (_("invalid parameter %s"), argv[0]);
->  
-> +      if ( *(p - 1) == '+')
-> +        {
-> +          add = 1;
-> +          *(p - 1) = 0;
-> +        }
->        *(p++) = 0;
->  
-> -      if (! grub_envblk_set (envblk, argv[0], p))
-> +      if (!add && ! grub_envblk_set (envblk, argv[0], p))
->          grub_util_error ("%s", _("environment block too small"));
-> +      else if (add) {
-> +        int ret;
-> +        ret = grub_envblk_add (envblk, argv[0], p);
-> +        switch (ret) {
-> +        case (0):
-> +          grub_util_error ("%s", _("environment block too small"));
-> +          break;
-> +        case (-1):
-> +          grub_util_error("%s", _("existing entry not found"));
-> +          break;
-> +        case (-2):
-> +          grub_util_error("%s", _("out of memory error"));
-> +          break;
-> +        default:
-> +          break;
-> +        }
-> +      }
->  
->        argc--;
->        argv++;
-> 
+The 'problem' of using the UEFI LoadImage protocol is the whole point
+of secure boot. Shim and GRUB essentially bypasses UEFI secure boot
+entirely, but in a controlled way.
 
+> > So really dumb question here: What if we didn't use the MS key? What
+> > if instead, we just provide a SUSE/openSUSE key and give customers
+> > the ability to sign their own grub+Linux binaries?
+> >
+> > Then we would only need to lobby with platform vendors to include
+> > our public key in the delivered Keystore in parallel and everything
+> > would "just work".
+> >
+> > The only reason shim needs to provide its own key management is that
+> > on most x86 systems, we (and customers) don't have control over the
+> > keystore, right? We can just push to not have that problem on ARM.
+>
+> Sure. That's a valid (and I think Ard would say preferable) decision,
+> and should "just work" with upstream GRUB. But that's for each distro
+> to decide.
+>
+> > Am I missing anything?
+>
+> As I understand it, there was a concern with the wording in UEFI
+> 2.(3?, 4?) that made it possible to interpret it such that only one key
+> had to be supported.
+>
+> It all comes down to who wants to make sure the key is already in
+> shipped systems..
+>
+
+I will repeat the same thing I have been saying since 2013: carrying
+over Shim to other architectures is a mistake. We could have a simple
+and clean secure boot architecture on arm64, where the firmware
+authenticates GRUB, and GRUB calls LoadImage() which authenticates the
+kernel against the firmware keys. All we need for that is to ensure
+that the distros get their act together, and work with the industry to
+get Redhat, Canonical and Suse keys into the KEK and/or db databases
+by default.
+
+Instead, we are having this discussion again, how we can circumvent
+authentication checks so that GRUB can load what are essentially
+unverified binaries (from the POV of the firmware), authenticated
+against certificates that are kept in unauthenticated UEFI variables.
+Canonical is even shipping a GRUB with cosmic and disco now that is
+signed with their master key, and happily boots anything if shim is
+not loaded, which makes it impossible to ever move to a model where
+the canonical key is in the UEFI db rather than in the MOK database.
+
+So I strongly suggest that you make things work without shim, relying
+on a monolithic distro signed GRUB which authenticates against the
+UEFI database only. Should the need ever arise, we can always
+introduce shim at a later date.
+
+In fact, if I were running a shrink wrapped distro and did not have to
+rely on MS signed option ROMs, I wouldn't even want the MS key in my
+UEFI db if all I want to run is SUSE.
 
