@@ -1,29 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gj49C-0003Q9-9w
-	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2019 10:27:30 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:41448)
+	id 1gj49D-0003R0-5s
+	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2019 10:27:31 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:41452)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gj495-0003MI-Lf
+	(envelope-from <agraf@suse.de>) id 1gj495-0003MT-QN
 	for grub-devel@gnu.org; Mon, 14 Jan 2019 10:27:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gj492-000893-5K
+	(envelope-from <agraf@suse.de>) id 1gj492-00089G-Ab
 	for grub-devel@gnu.org; Mon, 14 Jan 2019 10:27:21 -0500
-Received: from mx2.suse.de ([195.135.220.15]:36414 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:36410 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gj491-00088g-Tr
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gj492-00088e-2Y
 	for grub-devel@gnu.org; Mon, 14 Jan 2019 10:27:20 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay1.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id D25A5AF92;
+Received: from relay2.suse.de (unknown [195.135.220.254])
+	by mx1.suse.de (Postfix) with ESMTP id D4758AF97;
 	Mon, 14 Jan 2019 15:27:18 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
 Cc: Leif Lindholm <leif.lindholm@linaro.org>, Peter Jones <pjones@redhat.com>,
 	Jon Masters <jcm@redhat.com>, Ard Biesheuvel <ard.biesheuvel@linaro.org>,
 	Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH v3 1/4] mkimage: Simplify header size logic
-Date: Mon, 14 Jan 2019 16:27:15 +0100
-Message-Id: <20190114152718.60629-2-agraf@suse.de>
+Subject: [PATCH v3 4/4] mkimage: Align efi sections on 4k boundary
+Date: Mon, 14 Jan 2019 16:27:18 +0100
+Message-Id: <20190114152718.60629-5-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20190114152718.60629-1-agraf@suse.de>
 References: <20190114152718.60629-1-agraf@suse.de>
@@ -43,41 +43,71 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 14 Jan 2019 15:27:27 -0000
 
-For EFI images, we always have the following layout:
+There is UEFI firmware popping up in the wild now that implements stricter
+permission checks using NX and write protect page table entry bits.
 
-  [PE header]
-  [padding]
-  [first section (which also is the entry point)]
+This means that firmware now may fail to load binaries if its individual
+sections are not page aligned, as otherwise it can not ensure permission
+boundaries.
 
-Currently there are 2 places where we define how big header+padding are:
-in the .vaddr_offset member of our target image definition struct as well
-as in code in grub_install_generate_image().
-
-Remove the latter, so that we only have a single place to modify if we
-need to change the padding.
+So let's bump all efi section alignments up to 4k (EFI page size). That way
+we will stay compatible going forward. This brings us into sync with what
+the MS C compiler toolchain does.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- util/mkimage.c | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ util/mkimage.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/util/mkimage.c b/util/mkimage.c
-index 353bb1098..88b991764 100644
+index 6b372cba5..a57f277ec 100644
 --- a/util/mkimage.c
 +++ b/util/mkimage.c
-@@ -1226,10 +1226,7 @@ grub_install_generate_image (const char *dir, const char *prefix,
- 	int header_size;
- 	int reloc_addr;
- 
--	if (image_target->voidp_sizeof == 4)
--	  header_size = EFI32_HEADER_SIZE;
--	else
--	  header_size = EFI64_HEADER_SIZE;
-+	header_size = image_target->vaddr_offset;
- 
- 	reloc_addr = ALIGN_UP (header_size + core_size,
- 			       image_target->section_align);
+@@ -194,7 +194,7 @@ static const struct grub_install_image_target_desc image_targets[] =
+       .decompressor_compressed_size = TARGET_NO_FIELD,
+       .decompressor_uncompressed_size = TARGET_NO_FIELD,
+       .decompressor_uncompressed_addr = TARGET_NO_FIELD,
+-      .section_align = GRUB_PE32_SECTION_ALIGNMENT,
++      .section_align = GRUB_EFI_PAGE_SIZE,
+       .vaddr_offset = EFI32_HEADER_SIZE,
+       .pe_target = GRUB_PE32_MACHINE_I386,
+       .elf_target = EM_386,
+@@ -244,7 +244,7 @@ static const struct grub_install_image_target_desc image_targets[] =
+       .decompressor_compressed_size = TARGET_NO_FIELD,
+       .decompressor_uncompressed_size = TARGET_NO_FIELD,
+       .decompressor_uncompressed_addr = TARGET_NO_FIELD,
+-      .section_align = GRUB_PE32_SECTION_ALIGNMENT,
++      .section_align = GRUB_EFI_PAGE_SIZE,
+       .vaddr_offset = EFI64_HEADER_SIZE,
+       .pe_target = GRUB_PE32_MACHINE_X86_64,
+       .elf_target = EM_X86_64,
+@@ -421,7 +421,7 @@ static const struct grub_install_image_target_desc image_targets[] =
+       .decompressor_compressed_size = TARGET_NO_FIELD,
+       .decompressor_uncompressed_size = TARGET_NO_FIELD,
+       .decompressor_uncompressed_addr = TARGET_NO_FIELD,
+-      .section_align = GRUB_PE32_SECTION_ALIGNMENT,
++      .section_align = GRUB_EFI_PAGE_SIZE,
+       .vaddr_offset = EFI64_HEADER_SIZE,
+       .pe_target = GRUB_PE32_MACHINE_IA64,
+       .elf_target = EM_IA_64,
+@@ -602,7 +602,7 @@ static const struct grub_install_image_target_desc image_targets[] =
+       .decompressor_compressed_size = TARGET_NO_FIELD,
+       .decompressor_uncompressed_size = TARGET_NO_FIELD,
+       .decompressor_uncompressed_addr = TARGET_NO_FIELD,
+-      .section_align = GRUB_PE32_SECTION_ALIGNMENT,
++      .section_align = GRUB_EFI_PAGE_SIZE,
+       .vaddr_offset = EFI32_HEADER_SIZE,
+       .pe_target = GRUB_PE32_MACHINE_ARMTHUMB_MIXED,
+       .elf_target = EM_ARM,
+@@ -618,7 +618,7 @@ static const struct grub_install_image_target_desc image_targets[] =
+       .decompressor_compressed_size = TARGET_NO_FIELD,
+       .decompressor_uncompressed_size = TARGET_NO_FIELD,
+       .decompressor_uncompressed_addr = TARGET_NO_FIELD,
+-      .section_align = GRUB_PE32_SECTION_ALIGNMENT,
++      .section_align = GRUB_EFI_PAGE_SIZE,
+       .vaddr_offset = EFI64_HEADER_SIZE,
+       .pe_target = GRUB_PE32_MACHINE_ARM64,
+       .elf_target = EM_AARCH64,
 -- 
 2.12.3
 
