@@ -1,51 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gj07R-0001Jp-6Q
-	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2019 06:09:25 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:34266)
+	id 1gj083-0001t1-4Q
+	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2019 06:10:03 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:34442)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1gj07O-0001Gw-2g
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 06:09:23 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gj07y-0001o9-Oe
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 06:10:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1gj07L-0004Z8-9e
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 06:09:21 -0500
-Received: from smtp2.provo.novell.com ([137.65.250.81]:40080)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1gj07K-0004W9-P1
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 06:09:19 -0500
-Received: from mazu (prv-ext-foundry1int.gns.novell.com [137.65.251.240])
-	by smtp2.provo.novell.com with ESMTP (TLS encrypted);
-	Mon, 14 Jan 2019 04:09:08 -0700
-Date: Mon, 14 Jan 2019 19:09:03 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Ard Biesheuvel <ard.biesheuvel@linaro.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	Alexander Graf <agraf@suse.de>, Peter Jones <pjones@redhat.com>,
-	Matthew Garrett <mjg59@google.com>, Benjamin Brunner <bbrunner@suse.de>
-Subject: Re: Discuss support for the linux kernel's EFI Handover Protocol on
-	x86 and ARM
-Message-ID: <20190114110903.GG5833@mazu>
-Mail-Followup-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Ard Biesheuvel <ard.biesheuvel@linaro.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	Alexander Graf <agraf@suse.de>, Peter Jones <pjones@redhat.com>,
-	Matthew Garrett <mjg59@google.com>,
-	Benjamin Brunner <bbrunner@suse.de>
-References: <20190110081208.GA5021@mazu>
-	<1CE00885-C88C-4D0C-B41C-3BBDDB65F716@suse.de>
-	<20190111105854.4byy3hjcft6oeziy@bivouac.eciton.net>
-	<CAKv+Gu8cbkFax45FTE9ca-FbGrz_dfFUS-fr-Zk81jaxAxqwwg@mail.gmail.com>
-	<20190114073000.GD5833@mazu>
-	<CAKv+Gu8_=_n=FaT5qSeuXPzS_wR+UQ8AYDTOOQBqQa10jVjK1A@mail.gmail.com>
-	<20190114095318.GF5833@mazu>
-	<CAKv+Gu8eMxbhi+1qT+hRoWQ9PYh+fPerrfoObOWzZA_PzHaOLA@mail.gmail.com>
+	(envelope-from <dkiper@net-space.pl>) id 1gj07w-0005PT-U5
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 06:09:58 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:33452)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gj07w-0005Gy-Am
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 06:09:56 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:36240 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1000900AbfANLJu (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 14 Jan 2019 12:09:50 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Mon, 14 Jan 2019 12:09:47 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Matthew Garrett <mjg59@google.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH V3 3/3] verifiers: Add TPM documentation
+Message-ID: <20190114110947.aenzy6ty52qwwcxc@tomti.i.net-space.pl>
+References: <20181129192810.190769-1-matthewgarrett@google.com>
+	<20181129192810.190769-3-matthewgarrett@google.com>
+	<20181203144817.hafb5w6vsxjq2x77@tomti.i.net-space.pl>
+	<20181212143125.y6gi64xlk536apjy@tomti.i.net-space.pl>
+	<CACdnJutGxeQS2CshPVzi49skK0yQqrQSEoYHS30ws8DaGvnbNA@mail.gmail.com>
+	<20181217144720.kfwegp2jyqt5w5nb@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAKv+Gu8eMxbhi+1qT+hRoWQ9PYh+fPerrfoObOWzZA_PzHaOLA@mail.gmail.com>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 137.65.250.81
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20181217144720.kfwegp2jyqt5w5nb@tomti.i.net-space.pl>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,237 +49,265 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Jan 2019 11:09:23 -0000
+X-List-Received-Date: Mon, 14 Jan 2019 11:10:00 -0000
 
-On Mon, Jan 14, 2019 at 10:57:10AM +0100, Ard Biesheuvel wrote:
-> On Mon, 14 Jan 2019 at 10:53, Michael Chang <mchang@suse.com> wrote:
-> >
-> > On Mon, Jan 14, 2019 at 08:41:21AM +0100, Ard Biesheuvel wrote:
-> > > On Mon, 14 Jan 2019 at 08:30, Michael Chang <mchang@suse.com> wrote:
-> > > >
-> > > > On Fri, Jan 11, 2019 at 03:17:54PM +0100, Ard Biesheuvel wrote:
-> > > > > On Fri, 11 Jan 2019 at 11:58, Leif Lindholm <leif.lindholm@linaro.org> wrote:
-> > > > > >
-> > > > > > On Thu, Jan 10, 2019 at 09:59:38AM +0100, Alexander Graf wrote:
-> > > > > > > > Am 10.01.2019 um 09:12 schrieb Michael Chang <mchang@suse.com>:
-> > > > > > > >
-> > > > > > > > Hi,
-> > > > > > > >
-> > > > > > > > With the advent of new verifier framework and shim lock protocol support
-> > > > > > > > to the grub's community, we are driving to the world of UEFI Secure
-> > > > > > > > Boot, well, almost ..
-> > > > > > > >
-> > > > > > > > There is a missing piece in the puzzle remaining, that is booting linux
-> > > > > > > > kernel via it's own EFI Handover Protocol's entry.
+On Mon, Dec 17, 2018 at 03:47:20PM +0100, Daniel Kiper wrote:
+> On Wed, Dec 12, 2018 at 09:57:48AM -0800, Matthew Garrett wrote:
+> > On Wed, Dec 12, 2018 at 6:31 AM Daniel Kiper <dkiper@net-space.pl> wrot=
+e:
+> > >
+> > > On Mon, Dec 03, 2018 at 03:48:17PM +0100, Daniel Kiper wrote:
+> > > > On Thu, Nov 29, 2018 at 11:28:10AM -0800, Matthew Garrett wrote:
+> > > > > Describe the behaviour of grub when the TPM module is in use.
 > > > > >
-> > > > > I don't understand what this means.
+> > > > > Signed-off-by: Matthew Garrett <mjg59@google.com>
 > > > >
-> > > > From me it means 'maybe' we have to consider common linuxefi loader for
-> > > > ARM and x86 architectures to boot in UEFI Secure Boot with shim-lock
-> > > > protocol. It doesn't mean switching over from linux to linuxefi
-> > > > completely, just offering it as another boot command (like linux16 for
-> > > > legacy pc bios), and let the distribution choose what to do.
+> > > > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 > > > >
+> > > > If there are no objections I will apply the patch series in a week =
+or so.
 > > >
-> > > The ARM and arm64 kernels expect to be invoked as an UEFI loader,
-> > > i.e., via the PE/COFF entry point with the system table pointer in x1.
-> > > Adding any infrastructure at all to the kernel to permit it to be
-> > > booted from UEFI/GRUB in a slightly different way is not maintainable,
-> > > and the stub<->kernel boot protocol is an implementation detail and I
-> > > am not comfortable promoting that to something bootloaders implement
-> > > directly.
-> > >
-> > > > >
-> > > > > > Strictly speaking,
-> > > > > > > > the interface is not part of the UEFI Secure Boot, but we have to use it
-> > > > > > > > to avoid problem of using UEFI LoadImage Protocol, which will not work
-> > > > > > > > with shim and it's Machine Owner Key (MOK) as they are not part of
-> > > > > > > > firmware's KEK and db.
-> > > > > > >
-> > > > >
-> > > > > The 'problem' of using the UEFI LoadImage protocol is the whole point
-> > > > > of secure boot. Shim and GRUB essentially bypasses UEFI secure boot
-> > > > > entirely, but in a controlled way.
-> > > >
-> > > > By far we don't know what UEFI Secure Boot support in ARM will be like.
-> > > > There is rumor that Microsoft will also host signing service for ARM
-> > > > secure boot, so the situation is simialr to the beginning of x86, and is
-> > > > reasonle to relate it to shim since it was requested to satisfy that.
-> > > >
-> > >
-> > > Microsoft does host signing services for ARM, yes. But that does not
-> > > mean we have to lock ourselves into using it as the only signing
-> > > service.
+> > > Pushed. However, I have had to change "enable =3D efi;" to "enable =
+=3D x86_64_efi;"
+> > > in grub-core/Makefile.core.def. Otherwise ARM EFI builds would be bro=
+ken.
+> > > I hope that this is not a problem for you.
 > >
-> > Hm. But that doesn't help if Microsoft requests shim. In the end we have
-> > to maintain two different methods for ARM. My question here is couldn't
-> > we just pick one of them and never look back ?
-> >
-> 
-> Of course. So let's go without shim.
+> > Hmm, this should have been architecture independent - what was the
+> > failure? I can send a followup patch to fix that up.
+>
+> Please see below. As you can see all non x86_64 EFI builds fail. Failures=
+ look the same.
+>
+> *************************************************************************=
+*****
+>
+> ./configure --target=3Daarch64-linux-gnu --with-platform=3Defi --enable-g=
+rub-mkfont --prefix=3D"`pwd`/grub-dist"
+>
+> [...]
+>
+> aarch64-linux-gnu-gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W  -DGRUB_MACHINE_=
+EFI=3D1 -DGRUB_MACHINE=3DARM64_EFI -nostdinc -isystem /usr/lib/gcc-cross/aa=
+rch64-linux-gnu/6/include -I../include -I../include -DGRUB_FILE=3D\"command=
+s/efi/tpm.c\" -I. -I. -I.. -I.. -I../include -I../include -I../grub-core/li=
+b/libgcrypt-grub/src/    -D_FILE_OFFSET_BITS=3D64 -Os -Wall -W -Wshadow -Wp=
+ointer-arith -Wundef -Wchar-subscripts -Wcomment -Wdeprecated-declarations =
+-Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wf=
+ormat-security -Wformat-y2k -Wimplicit -Wimplicit-function-declaration -Wim=
+plicit-int -Wmain -Wmissing-braces -Wmissing-format-attribute -Wmultichar -=
+Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wswitc=
+h -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label -=
+Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings -Wneste=
+d-externs -Wstrict-prototypes -g -Wredundant-decls -Wmissing-prototypes -Wm=
+issing-declarations -Wcast-align  -Wextra -Wattributes -Wendif-labels -Wini=
+t-self -Wint-to-pointer-cast -Winvalid-pch -Wmissing-field-initializers -Wn=
+onnull -Woverflow -Wvla -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-=
+macros -Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs -Wmiss=
+ing-prototypes -Wmissing-declarations -Wformat=3D2 -freg-struct-return -mge=
+neral-regs-only -fno-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -fno-un=
+wind-tables -Qn -fno-PIE -fno-pie -fno-stack-protector -Wtrampolines -Werro=
+r -mcmodel=3Dlarge  -ffreestanding   -MT commands/efi/tpm_module-tpm.o -MD =
+-MP -MF commands/efi/.deps-core/tpm_module-tpm.Tpo -c -o commands/efi/tpm_m=
+odule-tpm.o `test -f 'commands/efi/tpm.c' || echo './'`commands/efi/tpm.c
+> In file included from commands/efi/tpm.c:23:0:
+> commands/efi/tpm.c: In function =E2=80=98grub_tpm1_log_event=E2=80=99:
+> commands/efi/tpm.c:248:52: error: passing argument 2 of =E2=80=98tpm->log=
+_extend_event=E2=80=99 makes integer from pointer without a cast [-Werror=
+=3Dint-conversion]
+>    status =3D efi_call_7 (tpm->log_extend_event, tpm, buf, (grub_uint64_t=
+) size,
+>                                                     ^
+> ../include/grub/efi/api.h:1698:55: note: in definition of macro =E2=80=98=
+efi_call_7=E2=80=99
+>  #define efi_call_7(func, a, b, c, d, e, f, g) func(a, b, c, d, e, f, g)
+>                                                        ^
+> commands/efi/tpm.c:248:52: note: expected =E2=80=98grub_efi_physical_addr=
+ess_t {aka long unsigned int}=E2=80=99 but argument is of type =E2=80=98uns=
+igned char *=E2=80=99
+>    status =3D efi_call_7 (tpm->log_extend_event, tpm, buf, (grub_uint64_t=
+) size,
+>                                                     ^
+> ../include/grub/efi/api.h:1698:55: note: in definition of macro =E2=80=98=
+efi_call_7=E2=80=99
+>  #define efi_call_7(func, a, b, c, d, e, f, g) func(a, b, c, d, e, f, g)
+>                                                        ^
+> commands/efi/tpm.c: In function =E2=80=98grub_tpm2_log_event=E2=80=99:
+> commands/efi/tpm.c:298:60: error: passing argument 3 of =E2=80=98tpm->has=
+h_log_extend_event=E2=80=99 from incompatible pointer type [-Werror=3Dincom=
+patible-pointer-types]
+>    status =3D efi_call_5 (tpm->hash_log_extend_event, tpm, 0, buf,
+>                                                             ^
+> ../include/grub/efi/api.h:1696:52: note: in definition of macro =E2=80=98=
+efi_call_5=E2=80=99
+>  #define efi_call_5(func, a, b, c, d, e) func(a, b, c, d, e)
+>                                                     ^
+> commands/efi/tpm.c:298:60: note: expected =E2=80=98grub_efi_physical_addr=
+ess_t * {aka long unsigned int *}=E2=80=99 but argument is of type  unsigne=
+d char *=E2=80=99
+>    status =3D efi_call_5 (tpm->hash_log_extend_event, tpm, 0, buf,
+>                                                             ^
+> ../include/grub/efi/api.h:1696:52: note: in definition of macro =E2=80=98=
+efi_call_5=E2=80=99
+>  #define efi_call_5(func, a, b, c, d, e) func(a, b, c, d, e)
+>                                                     ^
+> cc1: all warnings being treated as errors
+>
+> *************************************************************************=
+*****
+>
+> ./configure --target=3Darm-linux-gnueabihf --with-platform=3Defi --enable=
+-grub-mkfont --prefix=3D"`pwd`/grub-dist"
+>
+> [...]
+>
+> arm-linux-gnueabihf-gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W  -DGRUB_MACHIN=
+E_EFI=3D1 -DGRUB_MACHINE=3DARM_EFI -nostdinc -isystem /usr/lib/gcc-cross/ar=
+m-linux-gnueabihf/6/include -I../include -I../include -DGRUB_FILE=3D\"comma=
+nds/efi/tpm.c\" -I. -I. -I.. -I.. -I../include -I../include -I../grub-core/=
+lib/libgcrypt-grub/src/    -D_FILE_OFFSET_BITS=3D64 -Os -Wall -W -Wshadow -=
+Wpointer-arith -Wundef -Wchar-subscripts -Wcomment -Wdeprecated-declaration=
+s -Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -=
+Wformat-security -Wformat-y2k -Wimplicit -Wimplicit-function-declaration -W=
+implicit-int -Wmain -Wmissing-braces -Wmissing-format-attribute -Wmultichar=
+ -Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare -Wswi=
+tch -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label=
+ -Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings -Wnes=
+ted-externs -Wstrict-prototypes -g -Wredundant-decls -Wmissing-prototypes -=
+Wmissing-declarations -Wcast-align  -Wextra -Wattributes -Wendif-labels -Wi=
+nit-self -Wint-to-pointer-cast -Winvalid-pch -Wmissing-field-initializers -=
+Wnonnull -Woverflow -Wvla -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadi=
+c-macros -Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs -Wmi=
+ssing-prototypes -Wmissing-declarations -Wformat=3D2 -freg-struct-return -m=
+soft-float -fno-dwarf2-cfi-asm -fno-asynchronous-unwind-tables -fno-unwind-=
+tables -mthumb-interwork -Qn -fno-PIE -fno-pie -fno-stack-protector -mno-un=
+aligned-access -Wtrampolines -Werror   -ffreestanding   -MT commands/efi/tp=
+m_module-tpm.o -MD -MP -MF commands/efi/.deps-core/tpm_module-tpm.Tpo -c -o=
+ commands/efi/tpm_module-tpm.o `test -f 'commands/efi/tpm.c' || echo './'`c=
+ommands/efi/tpm.c
+> In file included from commands/efi/tpm.c:23:0:
+> commands/efi/tpm.c: In function =E2=80=98grub_tpm1_log_event=E2=80=99:
+> commands/efi/tpm.c:248:52: error: passing argument 2 of =E2=80=98tpm->log=
+_extend_event=E2=80=99 makes integer from pointer without a cast [-Werror=
+=3Dint-conversion]
+>    status =3D efi_call_7 (tpm->log_extend_event, tpm, buf, (grub_uint64_t=
+) size,
+>                                                     ^
+> ../include/grub/efi/api.h:1698:55: note: in definition of macro =E2=80=98=
+efi_call_7=E2=80=99
+>  #define efi_call_7(func, a, b, c, d, e, f, g) func(a, b, c, d, e, f, g)
+>                                                        ^
+> commands/efi/tpm.c:248:52: note: expected =E2=80=98grub_efi_physical_addr=
+ess_t {aka long long unsigned int}=E2=80=99 but argument is of type =E2=80=
+=98unsigned char *=E2=80=99
+>    status =3D efi_call_7 (tpm->log_extend_event, tpm, buf, (grub_uint64_t=
+) size,
+>                                                     ^
+> ../include/grub/efi/api.h:1698:55: note: in definition of macro =E2=80=98=
+efi_call_7=E2=80=99
+>  #define efi_call_7(func, a, b, c, d, e, f, g) func(a, b, c, d, e, f, g)
+>                                                        ^
+> commands/efi/tpm.c: In function =E2=80=98grub_tpm2_log_event=E2=80=99:
+> commands/efi/tpm.c:298:60: error: passing argument 3 of =E2=80=98tpm->has=
+h_log_extend_event=E2=80=99 from incompatible pointer type [-Werror=3Dincom=
+patible-pointer-types]
+>    status =3D efi_call_5 (tpm->hash_log_extend_event, tpm, 0, buf,
+>                                                             ^
+> ../include/grub/efi/api.h:1696:52: note: in definition of macro =E2=80=98=
+efi_call_5=E2=80=99
+>  #define efi_call_5(func, a, b, c, d, e) func(a, b, c, d, e)
+>                                                     ^
+> commands/efi/tpm.c:298:60: note: expected =E2=80=98grub_efi_physical_addr=
+ess_t * {aka long long unsigned int *}=E2=80=99 but argument is of type =E2=
+=80=98unsigned char *=E2=80=99
+>    status =3D efi_call_5 (tpm->hash_log_extend_event, tpm, 0, buf,
+>                                                             ^
+> ../include/grub/efi/api.h:1696:52: note: in definition of macro =E2=80=98=
+efi_call_5=E2=80=99
+>  #define efi_call_5(func, a, b, c, d, e) func(a, b, c, d, e)
+>                                                     ^
+> cc1: all warnings being treated as errors
+>
+> *************************************************************************=
+*****
+>
+> ./configure --target=3Di386 --with-platform=3Defi --enable-grub-mkfont --=
+prefix=3D"`pwd`/grub-dist"
+>
+> [...]
+>
+> gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W  -DGRUB_MACHINE_EFI=3D1 -DGRUB_MAC=
+HINE=3DI386_EFI -m32 -nostdinc -isystem /usr/lib/gcc/x86_64-linux-gnu/6/inc=
+lude -I../include -I../include -DGRUB_FILE=3D\"commands/efi/tpm.c\" -I. -I.=
+ -I.. -I.. -I../include -I../include -I../grub-core/lib/libgcrypt-grub/src/=
+    -D_FILE_OFFSET_BITS=3D64 -Os -Wall -W -Wshadow -Wpointer-arith -Wundef =
+-Wchar-subscripts -Wcomment -Wdeprecated-declarations -Wdisabled-optimizati=
+on -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security -Wform=
+at-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wm=
+issing-braces -Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn=
+-type -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunkno=
+wn-pragmas -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wu=
+nused-value  -Wunused-variable -Wwrite-strings -Wnested-externs -Wstrict-pr=
+ototypes -g -Wredundant-decls -Wmissing-prototypes -Wmissing-declarations  =
+-Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast -Winv=
+alid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla -Wpointer-=
+to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatile-register-var -Wp=
+ointer-sign -Wmissing-include-dirs -Wmissing-prototypes -Wmissing-declarati=
+ons -Wformat=3D2 -march=3Di386 -m32 -falign-jumps=3D1 -falign-loops=3D1 -fa=
+lign-functions=3D1 -freg-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse=
+3 -mno-3dnow -msoft-float -fno-dwarf2-cfi-asm -mno-stack-arg-probe -fno-asy=
+nchronous-unwind-tables -fno-unwind-tables -Qn -fno-PIE -fno-pie -fno-stack=
+-protector -Wtrampolines -Werror   -ffreestanding   -MT commands/efi/tpm_mo=
+dule-tpm.o -MD -MP -MF commands/efi/.deps-core/tpm_module-tpm.Tpo -c -o com=
+mands/efi/tpm_module-tpm.o `test -f 'commands/efi/tpm.c' || echo './'`comma=
+nds/efi/tpm.c
+> In file included from commands/efi/tpm.c:23:0:
+> commands/efi/tpm.c: In function =E2=80=98grub_tpm1_log_event=E2=80=99:
+> commands/efi/tpm.c:248:52: error: passing argument 2 of =E2=80=98tpm->log=
+_extend_event=E2=80=99 makes integer from pointer without a cast [-Werror=
+=3Dint-conversion]
+>    status =3D efi_call_7 (tpm->log_extend_event, tpm, buf, (grub_uint64_t=
+) size,
+>                                                     ^
+> ../include/grub/efi/api.h:1698:55: note: in definition of macro =E2=80=98=
+efi_call_7=E2=80=99
+>  #define efi_call_7(func, a, b, c, d, e, f, g) func(a, b, c, d, e, f, g)
+>                                                        ^
+> commands/efi/tpm.c:248:52: note: expected =E2=80=98grub_efi_physical_addr=
+ess_t {aka long long unsigned int}=E2=80=99 but argument is of type =E2=80=
+=98unsigned char *=E2=80=99
+>    status =3D efi_call_7 (tpm->log_extend_event, tpm, buf, (grub_uint64_t=
+) size,
+>                                                     ^
+> ../include/grub/efi/api.h:1698:55: note: in definition of macro =E2=80=98=
+efi_call_7=E2=80=99
+>  #define efi_call_7(func, a, b, c, d, e, f, g) func(a, b, c, d, e, f, g)
+>                                                        ^
+> commands/efi/tpm.c: In function =E2=80=98grub_tpm2_log_event=E2=80=99:
+> commands/efi/tpm.c:298:60: error: passing argument 3 of =E2=80=98tpm->has=
+h_log_extend_event=E2=80=99 from incompatible pointer type [-Werror=3Dincom=
+patible-pointer-types]
+>    status =3D efi_call_5 (tpm->hash_log_extend_event, tpm, 0, buf,
+>                                                             ^
+> ../include/grub/efi/api.h:1696:52: note: in definition of macro =E2=80=98=
+efi_call_5=E2=80=99
+>  #define efi_call_5(func, a, b, c, d, e) func(a, b, c, d, e)
+>                                                     ^
+> commands/efi/tpm.c:298:60: note: expected =E2=80=98grub_efi_physical_addr=
+ess_t * {aka long long unsigned int *}=E2=80=99 but argument is of type =E2=
+=80=98unsigned char *=E2=80=99
+>    status =3D efi_call_5 (tpm->hash_log_extend_event, tpm, 0, buf,
+>                                                             ^
+> ../include/grub/efi/api.h:1696:52: note: in definition of macro =E2=80=98=
+efi_call_5=E2=80=99
+>  #define efi_call_5(func, a, b, c, d, e) func(a, b, c, d, e)
+>                                                     ^
+> cc1: all warnings being treated as errors
+>
+> *************************************************************************=
+*****
 
-OK. :)
+Ping?
 
-> 
-> > >
-> > > > >
-> > > > > > > So really dumb question here: What if we didn't use the MS key? What
-> > > > > > > if instead, we just provide a SUSE/openSUSE key and give customers
-> > > > > > > the ability to sign their own grub+Linux binaries?
-> > > > > > >
-> > > > > > > Then we would only need to lobby with platform vendors to include
-> > > > > > > our public key in the delivered Keystore in parallel and everything
-> > > > > > > would "just work".
-> > > > > > >
-> > > > > > > The only reason shim needs to provide its own key management is that
-> > > > > > > on most x86 systems, we (and customers) don't have control over the
-> > > > > > > keystore, right? We can just push to not have that problem on ARM.
-> > > > > >
-> > > > > > Sure. That's a valid (and I think Ard would say preferable) decision,
-> > > > > > and should "just work" with upstream GRUB. But that's for each distro
-> > > > > > to decide.
-> > > > > >
-> > > > > > > Am I missing anything?
-> > > > > >
-> > > > > > As I understand it, there was a concern with the wording in UEFI
-> > > > > > 2.(3?, 4?) that made it possible to interpret it such that only one key
-> > > > > > had to be supported.
-> > > > > >
-> > > > > > It all comes down to who wants to make sure the key is already in
-> > > > > > shipped systems..
-> > > > > >
-> > > > >
-> > > > > I will repeat the same thing I have been saying since 2013: carrying
-> > > > > over Shim to other architectures is a mistake. We could have a simple
-> > > > > and clean secure boot architecture on arm64, where the firmware
-> > > > > authenticates GRUB, and GRUB calls LoadImage() which authenticates the
-> > > > > kernel against the firmware keys. All we need for that is to ensure
-> > > > > that the distros get their act together, and work with the industry to
-> > > > > get Redhat, Canonical and Suse keys into the KEK and/or db databases
-> > > > > by default.
-> > > >
-> > > > I agree that technically it results better and clean boot stack. The
-> > > > challege is on that do we consider to host central authority responsible
-> > > > for the key signing and code review in lieu of vendor? Or do we agree to
-> > > > trust whatever key giving out to the vendor? For x86, I think currently
-> > > > microsoft takes the responsiblity to code review and authenicate the
-> > > > identity of key owner and that costs a lot effort.
-> > > >
-> > >
-> > > But whick key owner? What if whatever Microsoft signs is entirely
-> > > uninteresting to me? For the server use case, it is highly likely that
-> > > I only care about the distro key, and nothing else. Having to carry
-> > > Microsoft's key because all the distros conspired to make that the
-> > > only basket I can put my eggs in sounds like a bad idea from security
-> > > pov.
-> > >
-> > > Shim is a fix for a problem that does not currently exist on ARM.
-> > > Let's not create it ourselves.
-> >
-> > I am absoutely agree with you, if possible we should avoid shim for ARM
-> > at all. But the problem remains what Microsoft will do and what should
-> > we do as a respond. Will it be like the situation in x86 or will it be
-> > different ? In any case current grub has been working for the case
-> > without Microsoft signs and we are exploring other requrests for Secure
-> > Boot.
-> >
-> 
-> Why does it matter so much what Microsoft will do? If they sign things
-> you care about, you put their key in KEK. If not, you don't.
-
-Somehow I get the impression that Microsoft would like to have full
-control to the Secure Boot, that's why they are actively hosting the
-signing service to audit every piece running without security risk. If
-any other KEK installed, then it can be used to bypass their audit
-process and depending on their willing to accept. Once a signed loader
-is found compromised, it can also be used to chainload and compromise
-Windows as well.
-
-Of course I could be terribly wrong.
-
-> 
-> 
-> > >
-> > > > >
-> > > > > Instead, we are having this discussion again, how we can circumvent
-> > > > > authentication checks so that GRUB can load what are essentially
-> > > > > unverified binaries (from the POV of the firmware), authenticated
-> > > > > against certificates that are kept in unauthenticated UEFI variables.
-> > > > > Canonical is even shipping a GRUB with cosmic and disco now that is
-> > > > > signed with their master key, and happily boots anything if shim is
-> > > > > not loaded, which makes it impossible to ever move to a model where
-> > > > > the canonical key is in the UEFI db rather than in the MOK database.
-> > > >
-> > > > The point of having MOK is that once anything goes wrong with grub, we
-> > > > can just revoke MOK and we don't need to walk through the nightmare of
-> > > > revoking firmware's key.
-> > > >
-> > >
-> > > Or revoke GRUB?
-> >
-> > Which do you mean: grub's binary or key ? I think binary doesn't help as
-> > it has been distributed, so we need to revoke its signing key to
-> > prohibit it from running afterwards.
-> >
-> > Do I misunderstand your problem ?
-> >
-> 
-> I guess I am misunderstanding your problem. If anything is wrong which
-> can be fixed by revocation, why is it not possible to revoke whatever
-> is actually broken?
-
-Becuase it is released so before you revoke it, it may have been saved
-and used as off-line copy by hacker to attack the system. (Again, I
-might be over-thinking the problem so feel free to corret me.) 
-
-Thanks,
-Michael
-
-
-> 
-> 
-> > >
-> > > > IMHO we also need to think about misc shim features can be moved to
-> > > > grub2 if necessary.
-> > > >
-> > >
-> > > Yes.
-> > >
-> > > > >
-> > > > > So I strongly suggest that you make things work without shim, relying
-> > > > > on a monolithic distro signed GRUB which authenticates against the
-> > > > > UEFI database only. Should the need ever arise, we can always
-> > > > > introduce shim at a later date.
-> > > >
-> > > > OK, that seems to answer my question above. And again I think what's
-> > > > missing for current grub is efi handover protocol support, which doesn't
-> > > > conflict with existing LoadImage boot entry. (we run in circle again).
-> > > >
-> > > > >
-> > > > > In fact, if I were running a shrink wrapped distro and did not have to
-> > > > > rely on MS signed option ROMs, I wouldn't even want the MS key in my
-> > > > > UEFI db if all I want to run is SUSE.
-> > > >
-> > > > Yes, same here. :) That's why in openSUSE we provided option to disable
-> > > > shim installation and use pristine grub2-install, of course in this case
-> > > > users are on their own when things are not working.
-> > > >
-> > >
-> > > So non-shim boot is going to be a second class citizen?
-> >
-> > Sorry I did not make it clear. Don't get me wrong. It is limited to some
-> > issue related with x86 32bit boot entry and also the setup process
-> > varies by vendors, and we couldn't trouble shoot much if the problem
-> > related to firmware, like some production firmware do not support
-> > multi-signed image and differnt tends to intepret x509 requirement (As a
-> > community project, it is hard to get attendtion from commercial vendor
-> > for such requests).
-> >
-> 
-> OK.
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Daniel
 
