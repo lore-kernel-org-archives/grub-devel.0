@@ -1,51 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gj4Ff-0001Fp-9B
-	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2019 10:34:11 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:43048)
+	id 1gj4Ue-00069Y-EG
+	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2019 10:49:40 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:47785)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1gj4FZ-0001CP-Vc
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 10:34:10 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gj4Ua-000667-9s
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 10:49:38 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1gj4FZ-0003si-5F
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 10:34:05 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:40648)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pjones@redhat.com>) id 1gj4FY-0003rz-VO
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 10:34:05 -0500
-Received: from smtp.corp.redhat.com (int-mx01.intmail.prod.int.phx2.redhat.com
-	[10.5.11.11])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx1.redhat.com (Postfix) with ESMTPS id 2365CB2746;
-	Mon, 14 Jan 2019 15:27:38 +0000 (UTC)
-Received: from redhat.com (dhcp-10-20-1-51.bss.redhat.com [10.20.1.51])
-	by smtp.corp.redhat.com (Postfix) with ESMTPS id 507D1601A4;
-	Mon, 14 Jan 2019 15:27:37 +0000 (UTC)
-Date: Mon, 14 Jan 2019 10:27:35 -0500
-From: Peter Jones <pjones@redhat.com>
-To: Ard Biesheuvel <ard.biesheuvel@linaro.org>
-Cc: Leif Lindholm <leif.lindholm@linaro.org>,
-	Alexander Graf <agraf@suse.de>, grub-devel@gnu.org,
-	Matthew Garrett <mjg59@google.com>, Benjamin Brunner <bbrunner@suse.de>
-Subject: Re: Discuss support for the linux kernel's EFI Handover Protocol on
-	x86 and ARM
-Message-ID: <20190114152734.a7m4km2opclshnap@redhat.com>
-References: <20190110081208.GA5021@mazu>
-	<1CE00885-C88C-4D0C-B41C-3BBDDB65F716@suse.de>
-	<20190111105854.4byy3hjcft6oeziy@bivouac.eciton.net>
-	<20190114045829.GC5833@mazu>
-	<CAKv+Gu8r307_OZ-T5KuBBL9n2NCMO=cGpVtYvx30-+wQfTsJuA@mail.gmail.com>
+	(envelope-from <dkiper@net-space.pl>) id 1gj4UX-0004EC-V5
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 10:49:36 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:34001)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gj4UW-00042D-2b
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 10:49:32 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:36458 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1001460AbfANPt3 (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 14 Jan 2019 16:49:29 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Mon, 14 Jan 2019 16:49:27 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Prarit Bhargava <prarit@redhat.com>
+Cc: grub-devel@gnu.org, aruiz@redhat.com, mleitner@redhat.com,
+	javierm@redhat.com
+Subject: Re: [PATCH] grub: add grub variable update functionality
+Message-ID: <20190114154927.wq22hnvjkvm73t5l@tomti.i.net-space.pl>
+References: <20190104125342.8987-1-prarit@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAKv+Gu8r307_OZ-T5KuBBL9n2NCMO=cGpVtYvx30-+wQfTsJuA@mail.gmail.com>
-User-Agent: NeoMutt/20180716
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.11
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
-	(mx1.redhat.com [10.5.110.28]);
-	Mon, 14 Jan 2019 15:27:38 +0000 (UTC)
+In-Reply-To: <20190104125342.8987-1-prarit@redhat.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 209.132.183.28
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -57,43 +44,228 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Jan 2019 15:34:10 -0000
+X-List-Received-Date: Mon, 14 Jan 2019 15:49:38 -0000
 
-On Mon, Jan 14, 2019 at 08:07:34AM +0100, Ard Biesheuvel wrote:
-> > 3. The Shim's fallback mode has been used to recreate boot entries
-> > after firmware update for x86, not sure if that any problem for ARM.
-> 
-> It thought fallback was a separate binary? If the distros sign that,
-> there is no reason we couldn't load it straight from a Boot#### or
-> PlatformRecovery#### entry.
+On Fri, Jan 04, 2019 at 07:53:42AM -0500, Prarit Bhargava wrote:
+> Please be aware I am NOT subscribed to grub-devel.
+>
+> P.
+>
+> ---8<---
+>
+> Customers and users of the kernel are commenting that there is no way to update
+> a grub variable without copy and pasting the existing data.
+>
+> For example,
+>
+> [10:57 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
+> saved_entry=0
+> next_entry=
+> kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel
+> [10:57 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv - set kernelopts="root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel newarg"
+> [10:57 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
+> saved_entry=0
+> next_entry=
+> kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel newarg
+>
+> which is cumbersome.
+>
+> Add functionality to add to an existing variable.  For example,
+>
+> [10:58 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
+> saved_entry=0
+> next_entry=
+> kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel
+> [10:58 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv - set kernelopts+="newarg"
+> [10:59 AM root@intel-wildcatpass-07 grub-2.02]# ./grub-editenv list
+> saved_entry=0
+> next_entry=
+> kernelopts=root=/dev/mapper/rhel_intel--wildcatpass--07-root ro crashkernel=auto resume=/dev/mapper/rhel_intel--wildcatpass--07-swap rd.lvm.lv=rhel_intel-wildcatpass-07/root rd.lvm.lv=rhel_intel-wildcatpass-07/swap console=ttyS0,115200n81  ignore_loglevel newarg
+>
+> Signed-off-by: Prarit Bhargava <prarit@redhat.com>
+> Cc: mleitner@redhat.com
+> Cc: pjones@redhat.com
+> Cc: javierm@redhat.com
+> Cc: aruiz@redhat.com
+> ---
+>  grub-core/lib/envblk.c    | 61 +++++++++++++++++++++++++++++++++++++++
+>  include/grub/lib/envblk.h |  1 +
+>  util/grub-editenv.c       | 25 +++++++++++++++-
+>  3 files changed, 86 insertions(+), 1 deletion(-)
+>
+> diff --git a/grub-core/lib/envblk.c b/grub-core/lib/envblk.c
+> index 230e0e9d9abe..8ddbe2e8267e 100644
+> --- a/grub-core/lib/envblk.c
+> +++ b/grub-core/lib/envblk.c
+> @@ -295,3 +295,64 @@ grub_envblk_iterate (grub_envblk_t envblk,
+>        p = find_next_line (p, pend);
+>      }
+>  }
+> +
+> +int
+> +grub_envblk_add (grub_envblk_t envblk, const char *name, const char *add)
 
-It is a separate binary, but your deployment method here is way off -
-the whole point is that it just rebuilds Boot#### entries from the CSV
-file in your vendor directory.  Anyway, it's tiny and only tangentially
-related to shim - it just happens to be built from the same tree because
-that's where I happened to put it.
+s/grub_envblk_add/grub_envblk_extend/?
 
-> > > As I understand it, there was a concern with the wording in UEFI
-> > > 2.(3?, 4?) that made it possible to interpret it such that only
-> > > one key had to be supported.
-> > >
-> > > It all comes down to who wants to make sure the key is already in
-> > > shipped systems..
-> >
-> > Do you think all vendors and distro will have to use common secure
-> > channel to communicate the key distribution related issues ?
-> 
-> Define 'secure'. I don't think the distros should be sharing any
-> secrets with the vendor, but I guess they would have to establish some
-> kind of trust if the any keys get installed in the factory.
-> This is similar to how you get your public key hash fused into your
-> silicon when you order secure parts from a silicon vendor.
+> +{
+> +  char *current, *new, *ostart, *pstart, *pend;
+> +  int newsize, ret = 1;
+> +
+> +  /* get a copy of the existing entry */
+> +  pstart = envblk->buf + sizeof (GRUB_ENVBLK_SIGNATURE) - 1;
+> +  pstart = grub_strstr (pstart, name);
 
-On x86 land revocations are distributed by UEFI posting them to their
-website, but obviously that's only workable because we have a common
-signer.  But it's also only *needed* because we have a common root of
-trust in the signing chain.
+grub_strcmp() instead of grub_strstr()?
 
--- 
-  Peter
+Even if not what will happen if e.g. env file contains this line among others:
+
+xyx=kernelopts
+
+> +  if (!pstart)
+> +  {
+> +     ret = -1; /* existing entry not found */
+> +     goto out;
+
+s/out/err/
+
+> +  }
+> +  pend = grub_strchr (pstart, '\n');
+
+If grub_strcmp() then you do not need this...
+
+> +  if (!pend || pend > (envblk->buf + envblk->size))
+> +  {
+> +     ret = -1; /* existing entry not found */
+> +     goto out;
+> +  }
+> +
+> +  current = grub_zalloc (pend - pstart + 1);
+> +  if (!current)
+> +  {
+> +     ret = -2; /* out of memory */
+> +     goto out;
+> +  }
+> +  grub_strncpy (current, pstart, (int)(pend - pstart));
+
+Do we need (int) cast here?
+
+> +  ostart = grub_strchr (current, '=');
+> +  ostart++;
+> +
+> +  /* create a buffer for the updated entry. */
+
+Please start all comments with capital letter.
+
+> +  newsize = grub_strlen (ostart) + grub_strlen (add) + 2;
+> +  new = grub_zalloc (newsize);
+
+You do not need newsize here. Please drop it.
+
+> +  if (!new)
+> +    {
+> +      return -2; /* out of memory */
+
+May I ask you to use proper GRUB errors, e.g. GRUB_ERR_OUT_OF_MEMORY here.
+Please take a look at include/grub/err.h for more details.
+
+> +      goto out;
+> +    }
+> +
+> +  grub_strcpy (new, ostart);
+> +  grub_memcpy (new + grub_strlen (new), " ", 1);
+> +  grub_strcpy (new + grub_strlen (new), add);
+
+grub_snprintf() is your friend.
+
+> +  /* erase the current entry */
+> +  grub_envblk_delete (envblk, name);
+> +  /* add the updated entry */
+> +  if (!grub_envblk_set (envblk, name, new))
+> +    {
+> +      /* restore the original entry.  This should always work */
+> +      grub_envblk_set (envblk, name, ostart);
+> +      ret = 0;
+
+s/0/GRUB_ERR_NONE/
+
+> +    }
+> +
+> +out:
+
+One space before label please.
+
+> +  grub_free(new);
+> +  grub_free(current);
+> +  return ret;
+
+Please add empty line before return.
+
+> +}
+> diff --git a/include/grub/lib/envblk.h b/include/grub/lib/envblk.h
+> index c3e655921709..2a0f09e3435b 100644
+> --- a/include/grub/lib/envblk.h
+> +++ b/include/grub/lib/envblk.h
+> @@ -37,6 +37,7 @@ void grub_envblk_delete (grub_envblk_t envblk, const char *name);
+>  void grub_envblk_iterate (grub_envblk_t envblk,
+>                            void *hook_data,
+>                            int hook (const char *name, const char *value, void *hook_data));
+> +int grub_envblk_add(grub_envblk_t envblk, const char *name, const char *add);
+>  void grub_envblk_close (grub_envblk_t envblk);
+>
+>  static inline char *
+> diff --git a/util/grub-editenv.c b/util/grub-editenv.c
+> index 118e89fe57fe..2df81a20b6bc 100644
+> --- a/util/grub-editenv.c
+> +++ b/util/grub-editenv.c
+> @@ -210,15 +210,38 @@ set_variables (const char *name, int argc, char *argv[])
+>    while (argc)
+>      {
+>        char *p;
+> +      int add = 0;
+>
+>        p = strchr (argv[0], '=');
+>        if (! p)
+>          grub_util_error (_("invalid parameter %s"), argv[0]);
+>
+> +      if ( *(p - 1) == '+')
+
+This is not safe. What will happen if "p" points to the first character in argv[0]?
+
+> +        {
+> +          add = 1;
+> +          *(p - 1) = 0;
+
+I am not sure why you need to zero this. Anyway, I think that you do not
+need "add" variable and code can be optimized further. IMO you can use
+one "if" and "continue". This should suffice to differentiate between
+set and add/extend cases.
+
+> +        }
+>        *(p++) = 0;
+>
+> -      if (! grub_envblk_set (envblk, argv[0], p))
+> +      if (!add && ! grub_envblk_set (envblk, argv[0], p))
+>          grub_util_error ("%s", _("environment block too small"));
+> +      else if (add) {
+> +        int ret;
+> +        ret = grub_envblk_add (envblk, argv[0], p);
+> +        switch (ret) {
+> +        case (0):
+> +          grub_util_error ("%s", _("environment block too small"));
+> +          break;
+> +        case (-1):
+> +          grub_util_error("%s", _("existing entry not found"));
+> +          break;
+> +        case (-2):
+> +          grub_util_error("%s", _("out of memory error"));
+
+Please put "default:" here and drop everything below.
+
+> +          break;
+> +        default:
+> +          break;
+> +        }
+> +      }
+
+Daniel
 
