@@ -1,52 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gj7C9-0001ah-Dk
-	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2019 13:42:45 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:37242)
+	id 1gj88C-0000HI-4v
+	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2019 14:42:44 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:49357)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1gj7C6-0001aW-K5
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 13:42:43 -0500
+	(envelope-from <matthewgarrett@google.com>) id 1gj889-0000GI-Ir
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 14:42:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pjones@redhat.com>) id 1gj7C4-0002PB-NQ
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 13:42:42 -0500
-Received: from mx1.redhat.com ([209.132.183.28]:46995)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pjones@redhat.com>) id 1gj7C4-0002Kz-DR
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 13:42:40 -0500
-Received: from smtp.corp.redhat.com (int-mx02.intmail.prod.int.phx2.redhat.com
-	[10.5.11.12])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx1.redhat.com (Postfix) with ESMTPS id B15D28EA48;
-	Mon, 14 Jan 2019 18:42:32 +0000 (UTC)
-Received: from redhat.com (dhcp-10-20-1-51.bss.redhat.com [10.20.1.51])
-	by smtp.corp.redhat.com (Postfix) with ESMTPS id A863670117;
-	Mon, 14 Jan 2019 18:42:31 +0000 (UTC)
-Date: Mon, 14 Jan 2019 13:42:29 -0500
-From: Peter Jones <pjones@redhat.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>, Alexander Graf <agraf@suse.de>,
-	Ard Biesheuvel <ard.biesheuvel@linaro.org>,
-	Matthew Garrett <mjg59@google.com>, Benjamin Brunner <bbrunner@suse.de>
-Subject: Re: Discuss support for the linux kernel's EFI Handover Protocol on
-	x86 and ARM
-Message-ID: <20190114184228.7jhtuzhctquwbumx@redhat.com>
-References: <20190110081208.GA5021@mazu>
-	<1CE00885-C88C-4D0C-B41C-3BBDDB65F716@suse.de>
-	<20190111105854.4byy3hjcft6oeziy@bivouac.eciton.net>
-	<20190114045829.GC5833@mazu>
-	<CAKv+Gu8r307_OZ-T5KuBBL9n2NCMO=cGpVtYvx30-+wQfTsJuA@mail.gmail.com>
-	<20190114091421.GE5833@mazu>
+	(envelope-from <matthewgarrett@google.com>) id 1gj888-0003Zk-MY
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 14:42:41 -0500
+Received: from mail-it1-x134.google.com ([2607:f8b0:4864:20::134]:35809)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <matthewgarrett@google.com>)
+	id 1gj888-0003Wt-Ds
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 14:42:40 -0500
+Received: by mail-it1-x134.google.com with SMTP id p197so1181007itp.0
+	for <grub-devel@gnu.org>; Mon, 14 Jan 2019 11:42:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=zXbl8GT7U6lzhVaOydQgkCwSr9Du+OOnnQrG4eSe//Y=;
+	b=XcoUPz3I6KlThEX9lgdhEcycxKKn2rMcCyiIRnHKI98dh10qN/ugrVPha3mnqCUcqQ
+	OSJduNo3LWm3kJIilYBk0vwrq7zTRfWlMDz2NJ3Hpa6j6latZ+ViLgR57lAZFjdM/wlL
+	A7VziJ6rzuYr3/hQQIFpQuyd94+U0Lqmtut43dyqfrsyt3K3YNJhOGs1CVlP8rNiTOhu
+	K6ypWaVtvmqgzfUXeuC9OXuXNzEx9sMPBZv7KHI4QZsIWgt3wAb1yRdY1lVUug4R78cD
+	B2wF/QbOAncIGZsFulhZtrdFp90wXKcY1Xh6ASysLAifR+7ljmLI5eCtJLQt7XtZa2zd
+	7p6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=zXbl8GT7U6lzhVaOydQgkCwSr9Du+OOnnQrG4eSe//Y=;
+	b=sW1ItjbqJUlxUepz0ukbltFLBEPJLAGhO2kKKAm1peaTd1Idwau6g7FD8PKUvNOza+
+	CFXZ3U+5IdoeIwypyzZAus+ZvFnSjXYBnFLZ/fN5nAvaIvt1URgkLsruIxHAgEXuaMUg
+	DG/+Yv/xO5pdWNhRyaYUNmFqUwelT4d8dDDWgtyaRod9vX2GwYpLLTjwmKTpDbGbMAj4
+	oMUME+6j36k3/j2SBLXCWeVSat57zGn9fI9kyRrFYYNtwef4behSBGeZAgU509lk7mMX
+	r3Pg2mjmjWR3BuXWjlP/pQJtyqtWiypL3MSnXfvN/fRt4jqXYCt0oadvf2T1T8hHYhC7
+	a8tQ==
+X-Gm-Message-State: AJcUukeL0dD47v2zudBsHcYoImC9BZ/gUTSkdbgDhV0Sjaqnj5k3KhxT
+	F1h3Fm2tGjzlN/9TXA6mfgJzrFK0MYQXbi+IE8vW6EnmAlc=
+X-Google-Smtp-Source: ALg8bN6GE8tN5tLqIp08FPQFE8f3vDsE5cE550QmiyL7ICd5Qt0DG5wRAlfvwrVYNsv1kFs6AifKZEKxN9lr9wqIOLg=
+X-Received: by 2002:a02:1bc5:: with SMTP id 66mr47192jas.105.1547494952680;
+	Mon, 14 Jan 2019 11:42:32 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20190114091421.GE5833@mazu>
-User-Agent: NeoMutt/20180716
-X-Scanned-By: MIMEDefang 2.79 on 10.5.11.12
-X-Greylist: Sender IP whitelisted, not delayed by milter-greylist-4.5.16
-	(mx1.redhat.com [10.5.110.28]);
-	Mon, 14 Jan 2019 18:42:32 +0000 (UTC)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 209.132.183.28
+References: <20190109141616.GC4954@akamai.com>
+	<20190114111305.nzguqe5yyu4ujnb7@tomti.i.net-space.pl>
+	<20190114140944.GE30574@akamai.com>
+In-Reply-To: <20190114140944.GE30574@akamai.com>
+From: Matthew Garrett <mjg59@google.com>
+Date: Mon, 14 Jan 2019 11:42:21 -0800
+Message-ID: <CACdnJusQW9YCjaw=abp_P1wxqLYT8c53+7_MPLYCOBZ7B3vxbg@mail.gmail.com>
+Subject: Re: TPM/Verifiers testing bug?
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4864:20::134
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -58,86 +66,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Jan 2019 18:42:43 -0000
+X-List-Received-Date: Mon, 14 Jan 2019 19:42:42 -0000
 
-On Mon, Jan 14, 2019 at 05:14:21PM +0800, Michael Chang wrote:
-> > > 3. The Shim's fallback mode has been used to recreate boot entries after
-> > > firmware update for x86, not sure if that any problem for ARM.
-> > 
-> > It thought fallback was a separate binary? If the distros sign that,
-> > there is no reason we couldn't load it straight from a Boot#### or
-> > PlatformRecovery#### entry.
-> 
-> Wouldn't those entry be lost after firmware update like all others?
+On Mon, Jan 14, 2019 at 6:09 AM 'Max Tottenham' via mjg59
+<mjg59@google.com> wrote:
 
-A firmware update *shouldn't* clobber that, but that model isn't right
-in any case.  We still have to use the default boot path for that,
-because it handles the case where you replace a failed mainboard, the
-case where a vendor ships a firmware that clobbers boot variables for
-years on end (though currently that case is broken until I implement
-boot loop detection.)
+> I went ahead and did some debugging. Below is a patch that seems to fix
+> my problem. Although those calls to grub_efi_open_protocol() in the tpm
+> module should probably check their return value and do something sane if
+> 0x0 is returned.
 
-> And also without any boot entry firmware will pick default boot path,
-> that is grub may be loaded so we need to implant some logic to run
-> fallback.efi to recreate boot entry including 'new' default then reboot
-> to it. 
-
-You also don't always want to just boot directly after going through the
-fallback case, either.  Even if you implemented this in grub you'd want
-a reboot after fixing the boot variables, because the value in PCR[1] on
-tpm2 will be incorrect until after a reboot.
-
-> > > > As I understand it, there was a concern with the wording in UEFI
-> > > > 2.(3?, 4?) that made it possible to interpret it such that only
-> > > > one key had to be supported.
-
-If I'm thinking of what you're thinking of, the issue was one
-*signature* in the binary, rather than one *key* in db.  The short
-version of the story is the PE spec doesn't explicitly say the
-signatures are an array, and MS hadn't interpreted it that way until I
-interpreted it as one, so their version of "multiple signatures" was
-done through creative x509 countersigning structures.  These days
-signtool.exe implements the same thing pesign does, and treats the
-signature entry in the binary as an array of aligned WIN_CERTIFICATE
-structs, with one signature each.
-
-None of that is really relevant here, though.
-
-> > > > It all comes down to who wants to make sure the key is already
-> > > > in shipped systems..
-> > >
-> > > Do you think all vendors and distro will have to use common secure
-> > > channel to communicate the key distribution related issues ?
-> > 
-> > Define 'secure'. I don't think the distros should be sharing any
-> > secrets with the vendor, but I guess they would have to establish some
-> > kind of trust if the any keys get installed in the factory.
-> > This is similar to how you get your public key hash fused into your
-> > silicon when you order secure parts from a silicon vendor.
-> 
-> True. It reminds me UEFI used to propose the Audit mode for the factory
-> usage,
-
-"Factory usage" isn't the use case that was discussed for Audit Mode.
-The point of it is to ship server-class hardware in a state where during
-initial deployment you can switch to using your site-specific keys and
-hashes of individual binaries (i.e. option ROMs) you need in order to do
-your own signing, without having to have a prior enrolled KEK entry.
-
-We should really implement support for it everywhere.
-
-> and if I remember correctly TPM is required to ensure everything
-> is not tampered in factory. But TBH I have lost track of it since it has
-> no real demand for linux distro.
-
-TPM is not required for audit mode at all.  What *is* needed is to
-expose to userland the data in the IEIT config table - the log of what
-got verified for Secure Boot with which keys and hashes.  I wrote some
-code for this last year, but got mired down in how EFI config table
-handling in general works.  I'll ask Javier Martinez to have a look at
-reviving that, along with the work he's already to expose the tpm2 log
-properly, since they are generally useful together.
-
--- 
-  Peter
+LGTM.
 
