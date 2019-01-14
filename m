@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gj0Bh-0005Fg-Df
-	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2019 06:13:49 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:35607)
+	id 1gj1R6-0005rB-RB
+	for mharc-grub-devel@gnu.org; Mon, 14 Jan 2019 07:33:48 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:55599)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gj0Bf-0005D9-AV
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 06:13:48 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gj1R4-0005qr-JW
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 07:33:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gj0Be-00022J-F0
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 06:13:47 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:33464)
+	(envelope-from <dkiper@net-space.pl>) id 1gj1R3-0007p7-Q2
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 07:33:46 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:33579)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gj0Be-000200-2q
-	for grub-devel@gnu.org; Mon, 14 Jan 2019 06:13:46 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:36244 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gj1R3-0007oB-Er
+	for grub-devel@gnu.org; Mon, 14 Jan 2019 07:33:45 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:36296 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1000908AbfANLNI (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 14 Jan 2019 12:13:08 +0100
+	id S1001003AbfANMdl convert rfc822-to-quoted-printable (ORCPT
+	<rfc822;grub-devel@gnu.org>); Mon, 14 Jan 2019 13:33:41 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Mon, 14 Jan 2019 12:13:05 +0100
+Date: Mon, 14 Jan 2019 13:33:38 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Max Tottenham <mtottenh@akamai.com>, mjg59@google.com
+To: Levi Bradford <levibradford1@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: TPM/Verifiers testing bug?
-Message-ID: <20190114111305.nzguqe5yyu4ujnb7@tomti.i.net-space.pl>
-References: <20190109141616.GC4954@akamai.com>
+Subject: Re: Current Projects
+Message-ID: <20190114123338.5nkxlendygpeuxvy@tomti.i.net-space.pl>
+References: <48AD8F13-CF1C-4B07-B05C-5F6422BCAEB8@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20190109141616.GC4954@akamai.com>
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+In-Reply-To: <48AD8F13-CF1C-4B07-B05C-5F6422BCAEB8@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -43,51 +44,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 14 Jan 2019 11:13:48 -0000
+X-List-Received-Date: Mon, 14 Jan 2019 12:33:47 -0000
 
-On Wed, Jan 09, 2019 at 02:16:16PM +0000, Max Tottenham wrote:
-> Hi Folks
->
-> I was curious about the upstream work on the verifiers framework (and
-> the TPM patches). I have both a TPM 2.0 based system and a QEMU + swtpm
-> setup with which to test. I compiled the head of the master branch, if I
-> boot into the grub shell and run the following commands:
->
-> grub> insmod verifiers
-> grub> insmod tpm
-> grub> normal
->
-> I get a machine crash:
->
-> qemu-system-x86_64: Trying to execute code outside RAM or ROM at
-> 0x00000000000b0000
-> This usually means one of the following happened:
->
-> (1) You told QEMU to execute a kernel for the wrong machine type, and it
-> crashed on startup (eg trying to run a raspberry pi kernel on a
-> versatilepb QEMU machine)
-> (2) You didn't give QEMU a kernel or BIOS filename at all, and QEMU
-> executed a ROM full of no-op instructions until it fell off the end
-> (3) Your guest kernel has a bug and crashed by jumping off into nowhere
->
-> This is almost always one of the first two, so check your command line
-> and that you are using the right type of kernel for this machine.
-> If you think option (3) is likely then you can try debugging your guest
-> with the -d debug options; in particular -d guest_errors will cause the
-> log to include a dump of the guest register state at this point.
->
-> Execution cannot continue; stopping here.
->
->
-> Software versions:
-> Qemu version:  v2.11.0           (0a0dc59)
-> OVMF git tag:  edk2-stable201811 (8558838)
-> swtpm git tag: tpm2-preview.v2   (f98592c)
->
->
-> Running the same on real hardware also produces a crash, any thoughts?
+Hi Levi,
 
-Adding Matthew who is the author of the patch series.
+On Sun, Dec 23, 2018 at 08:53:56PM -0700, Levi Bradford wrote:
+> Hello!
+>
+> As a longtime user of GRUB, I find myself owing to those who helped
+> make this excellent system. In return for your usefulness, I want to
+> aid in development. I haven=E2=80=99t been able to find any current =E2=
+=80=9Cproject
+> lists.=E2=80=9D I am making myself familiar with the code, but after =
+that, I
+> would love to help the developer team.
+
+Great!
+
+> Is there any chance someone could point me in that direction? I have
+> moderate C and ASM experience. Are there any menial tasks that need
+> completing? I=E2=80=99m sorry if this question is out of place.
+
+I think that you could take a look at http://savannah.gnu.org/bugs/?gro=
+up=3Dgrub
+Then choose task suitable for you (some of them on the list are done bu=
+t
+not marked as such; hence it is worth checking git log before committin=
+g
+to work; even marking such tasks as done would help us), prepare a patc=
+h
+and send it to the list. Please be patient. Quite often it take some ti=
+me
+to get a reply.
+
+Thank you for volunteering!
 
 Daniel
 
