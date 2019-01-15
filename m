@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gjNpx-0004O3-Gc
-	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2019 07:28:57 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:43885)
+	id 1gjO6R-00006w-VE
+	for mharc-grub-devel@gnu.org; Tue, 15 Jan 2019 07:45:59 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:46781)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gjNpv-0004Ka-H8
-	for grub-devel@gnu.org; Tue, 15 Jan 2019 07:28:56 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gjO6O-0008WA-Af
+	for grub-devel@gnu.org; Tue, 15 Jan 2019 07:45:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gjNpu-00022b-OM
-	for grub-devel@gnu.org; Tue, 15 Jan 2019 07:28:55 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:35762)
+	(envelope-from <dkiper@net-space.pl>) id 1gjO6M-0003LO-OB
+	for grub-devel@gnu.org; Tue, 15 Jan 2019 07:45:56 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:35793)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gjNpu-00021o-Dd
-	for grub-devel@gnu.org; Tue, 15 Jan 2019 07:28:54 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:37340 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gjO6M-0003KO-DP
+	for grub-devel@gnu.org; Tue, 15 Jan 2019 07:45:54 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:37356 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1271432AbfAOM2w (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 15 Jan 2019 13:28:52 +0100
+	id S1271439AbfAOMpv (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 15 Jan 2019 13:45:51 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Tue, 15 Jan 2019 13:28:50 +0100
+Date: Tue, 15 Jan 2019 13:45:49 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Alexander Graf <agraf@suse.de>
 Cc: grub-devel@gnu.org, Jon Masters <jcm@redhat.com>,
 	Leif Lindholm <leif.lindholm@linaro.org>,
 	Ard Biesheuvel <ard.biesheuvel@linaro.org>
-Subject: Re: [PATCH v3 2/4] mkimage: Use EFI32_HEADER_SIZE define in arm-efi
-	case
-Message-ID: <20190115122850.57e52xjwziw3hxgx@tomti.i.net-space.pl>
+Subject: Re: [PATCH v3 3/4] mkimage: arm64-efi: Align header to page
+	granularity
+Message-ID: <20190115124549.2krm33edzccno74m@tomti.i.net-space.pl>
 References: <20190114152718.60629-1-agraf@suse.de>
-	<20190114152718.60629-3-agraf@suse.de>
+	<20190114152718.60629-4-agraf@suse.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20190114152718.60629-3-agraf@suse.de>
+In-Reply-To: <20190114152718.60629-4-agraf@suse.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -47,39 +47,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Jan 2019 12:28:56 -0000
+X-List-Received-Date: Tue, 15 Jan 2019 12:45:59 -0000
 
-On Mon, Jan 14, 2019 at 04:27:16PM +0100, Alexander Graf wrote:
-> The efi-arm case was defining its own header size calculation, even though it's
-> 100% identical to the common EFI32_HEADER_SIZE definition.
+On Mon, Jan 14, 2019 at 04:27:17PM +0100, Alexander Graf wrote:
+> In order to enforce NX semantics on non-code pages, UEFI firmware
+> may require that all code is EFI_PAGE_SIZE (4k) aligned. A similar
+> change has recently been applied to edk2 to accomodate for the same
+> fact:
 >
-> So let's clean it up to use the common define.
+>   https://lists.01.org/pipermail/edk2-devel/2018-December/033708.html
+>
+> This patch adapts grub to also implement the same alignment guarantees
+> and thus ensures we can boot even when strict permission checks are in
+> place.
 >
 > Signed-off-by: Alexander Graf <agraf@suse.de>
+>
 > ---
->  util/mkimage.c | 7 +------
->  1 file changed, 1 insertion(+), 6 deletions(-)
+>
+> v1 -> v2:
+>
+>   - Mention only NX requirement in patch description
+>   - Use GRUB_EFI_PAGE_SIZE
+>
+> v2 -> v3:
+>
+>   - Apply alignment to all architectures
+> ---
+>  util/mkimage.c | 5 +++--
+>  1 file changed, 3 insertions(+), 2 deletions(-)
 >
 > diff --git a/util/mkimage.c b/util/mkimage.c
-> index 88b991764..a670db456 100644
+> index a670db456..6b372cba5 100644
 > --- a/util/mkimage.c
 > +++ b/util/mkimage.c
-> @@ -602,12 +602,7 @@ static const struct grub_install_image_target_desc image_targets[] =
->        .decompressor_uncompressed_size = TARGET_NO_FIELD,
->        .decompressor_uncompressed_addr = TARGET_NO_FIELD,
->        .section_align = GRUB_PE32_SECTION_ALIGNMENT,
-> -      .vaddr_offset = ALIGN_UP (GRUB_PE32_MSDOS_STUB_SIZE
-> -                                + GRUB_PE32_SIGNATURE_SIZE
-> -                                + sizeof (struct grub_pe32_coff_header)
-> -                                + sizeof (struct grub_pe32_optional_header)
-> -                                + 4 * sizeof (struct grub_pe32_section_table),
-> -                                GRUB_PE32_SECTION_ALIGNMENT),
-> +      .vaddr_offset = EFI32_HEADER_SIZE,
->        .pe_target = GRUB_PE32_MACHINE_ARMTHUMB_MIXED,
->        .elf_target = EM_ARM,
->      },
+> @@ -39,6 +39,7 @@
+>  #include <string.h>
+>  #include <stdlib.h>
+>  #include <assert.h>
+> +#include <grub/efi/memory.h>
+>  #include <grub/efi/pe32.h>
+>  #include <grub/uboot/image.h>
+>  #include <grub/arm/reloc.h>
+> @@ -66,14 +67,14 @@
+>  				    + sizeof (struct grub_pe32_coff_header) \
+>  				    + sizeof (struct grub_pe32_optional_header) \
+>  				    + 4 * sizeof (struct grub_pe32_section_table), \
+> -				    GRUB_PE32_SECTION_ALIGNMENT)
+> +				    GRUB_EFI_PAGE_SIZE)
+>
+>  #define EFI64_HEADER_SIZE ALIGN_UP (GRUB_PE32_MSDOS_STUB_SIZE		\
+>  				    + GRUB_PE32_SIGNATURE_SIZE		\
+>  				    + sizeof (struct grub_pe32_coff_header) \
+>  				    + sizeof (struct grub_pe64_optional_header) \
+>  				    + 4 * sizeof (struct grub_pe32_section_table), \
+> -				    GRUB_PE32_SECTION_ALIGNMENT)
+> +				    GRUB_EFI_PAGE_SIZE)
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+GRUB_PE32_SECTION_ALIGNMENT should be changed to GRUB_PE32_FILE_ALIGNMENT.
+However, earlier GRUB_PE32_FILE_ALIGNMENT should be defined as 0x20. Yeah,
+I know that this is contrary to the PE/COFF spec. Though everybody uses
+that value. Even MS...
+
+Then below in the util/mkimage.c some code should look more or less like that:
+
+        reloc_addr = ALIGN_UP (header_size + core_size,
+                               GRUB_PE32_FILE_ALIGNMENT);
+
+        pe_size = ALIGN_UP (reloc_addr + layout.reloc_size,
+                            GRUB_PE32_FILE_ALIGNMENT);
+
+...and...
+
+        o->file_alignment = grub_host_to_target32 (GRUB_PE32_FILE_ALIGNMENT);
+
+Last line should be changed at least in two places.
 
 Daniel
 
