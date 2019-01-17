@@ -1,24 +1,24 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gk66T-0005dX-HI
-	for mharc-grub-devel@gnu.org; Thu, 17 Jan 2019 06:44:57 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:57303)
+	id 1gk67t-0006zw-9W
+	for mharc-grub-devel@gnu.org; Thu, 17 Jan 2019 06:46:25 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:58161)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gk66R-0005bv-04
-	for grub-devel@gnu.org; Thu, 17 Jan 2019 06:44:56 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gk67r-0006y2-0n
+	for grub-devel@gnu.org; Thu, 17 Jan 2019 06:46:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gk66O-0004hw-WC
-	for grub-devel@gnu.org; Thu, 17 Jan 2019 06:44:54 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:40233)
+	(envelope-from <dkiper@net-space.pl>) id 1gk67q-0006BQ-4g
+	for grub-devel@gnu.org; Thu, 17 Jan 2019 06:46:22 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:40244)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gk66O-0004fM-Kj
-	for grub-devel@gnu.org; Thu, 17 Jan 2019 06:44:52 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39410 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gk67p-0006Ae-No
+	for grub-devel@gnu.org; Thu, 17 Jan 2019 06:46:22 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:39414 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1656632AbfAQLop (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 17 Jan 2019 12:44:45 +0100
+	id S1656632AbfAQLqP (ORCPT <rfc822;grub-devel@gnu.org>);
+	Thu, 17 Jan 2019 12:46:15 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Thu, 17 Jan 2019 12:44:43 +0100
+Date: Thu, 17 Jan 2019 12:46:13 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Alexander Graf <agraf@suse.de>
 Cc: grub-devel@gnu.org, rickchen36@gmail.com,
@@ -29,14 +29,14 @@ Cc: grub-devel@gnu.org, rickchen36@gmail.com,
 	Alistair Francis <Alistair.Francis@wdc.com>,
 	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
 	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
-Subject: Re: [PATCH v4 04/10] RISC-V: Add setjmp implementation
-Message-ID: <20190117114443.zaer5kszvmgyglu2@tomti.i.net-space.pl>
+Subject: Re: [PATCH v4 05/10] RISC-V: Add early startup code
+Message-ID: <20190117114613.2ctyhbysi6effd4x@tomti.i.net-space.pl>
 References: <20181125233815.56392-1-agraf@suse.de>
-	<20181125233815.56392-5-agraf@suse.de>
+	<20181125233815.56392-6-agraf@suse.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20181125233815.56392-5-agraf@suse.de>
+In-Reply-To: <20181125233815.56392-6-agraf@suse.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -51,10 +51,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Jan 2019 11:44:56 -0000
+X-List-Received-Date: Thu, 17 Jan 2019 11:46:23 -0000
 
-On Mon, Nov 26, 2018 at 12:38:09AM +0100, Alexander Graf wrote:
-> This patch adds a 32/64 capable setjmp implementation for RISC-V.
+On Mon, Nov 26, 2018 at 12:38:10AM +0100, Alexander Graf wrote:
+> On entry, we need to save the system table pointer as well as our image
+> handle. Add an early startup file that saves them and then brings us
+> into our main function.
 >
 > Signed-off-by: Alexander Graf <agraf@suse.de>
 > Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
@@ -62,55 +64,6 @@ On Mon, Nov 26, 2018 at 12:38:09AM +0100, Alexander Graf wrote:
 > Tested-by: Bin Meng <bmeng.cn@gmail.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-However, one nit pick below...
-
-> ---
->
-> v3 -> v4:
->
->   - Change copyright from 2013 to 2018
-> ---
->  grub-core/lib/riscv/setjmp.S  | 82 +++++++++++++++++++++++++++++++++++++++++++
->  include/grub/riscv32/setjmp.h | 27 ++++++++++++++
->  include/grub/riscv64/setjmp.h | 27 ++++++++++++++
->  3 files changed, 136 insertions(+)
->  create mode 100644 grub-core/lib/riscv/setjmp.S
->  create mode 100644 include/grub/riscv32/setjmp.h
->  create mode 100644 include/grub/riscv64/setjmp.h
->
-> diff --git a/grub-core/lib/riscv/setjmp.S b/grub-core/lib/riscv/setjmp.S
-> new file mode 100644
-> index 000000000..a27a39fae
-> --- /dev/null
-> +++ b/grub-core/lib/riscv/setjmp.S
-> @@ -0,0 +1,82 @@
-> +/*
-> + *  GRUB  --  GRand Unified Bootloader
-> + *  Copyright (C) 2018  Free Software Foundation, Inc.
-> + *
-> + *  GRUB is free software: you can redistribute it and/or modify
-> + *  it under the terms of the GNU General Public License as published by
-> + *  the Free Software Foundation, either version 3 of the License, or
-> + *  (at your option) any later version.
-> + *
-> + *  GRUB is distributed in the hope that it will be useful,
-> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> + *  GNU General Public License for more details.
-> + *
-> + *  You should have received a copy of the GNU General Public License
-> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> + */
-> +
-> +#include <grub/symbol.h>
-> +#include <grub/dl.h>
-> +
-> +	.file	"setjmp.S"
-> +GRUB_MOD_LICENSE "GPLv3+"
-
-Should not this line be immediately after #include? OK, after one empty
-line. But not here.
 
 Daniel
 
