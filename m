@@ -1,31 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gm1Bc-000282-MP
-	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2019 13:54:12 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:52875)
+	id 1gm1Kw-0001Zj-Vc
+	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2019 14:03:51 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:58576)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gm1Ba-00024j-9R
-	for grub-devel@gnu.org; Tue, 22 Jan 2019 13:54:11 -0500
+	(envelope-from <agraf@suse.de>) id 1gm1Kr-0001UA-JM
+	for grub-devel@gnu.org; Tue, 22 Jan 2019 14:03:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gm1BQ-0000ze-Df
-	for grub-devel@gnu.org; Tue, 22 Jan 2019 13:54:05 -0500
-Received: from mx2.suse.de ([195.135.220.15]:33268 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1gm1Kq-0005qv-15
+	for grub-devel@gnu.org; Tue, 22 Jan 2019 14:03:45 -0500
+Received: from mx2.suse.de ([195.135.220.15]:34778 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gm1BO-0000vp-8N
-	for grub-devel@gnu.org; Tue, 22 Jan 2019 13:54:00 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gm1Kp-0005pd-GD
+	for grub-devel@gnu.org; Tue, 22 Jan 2019 14:03:43 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 16F0DB059;
-	Tue, 22 Jan 2019 15:36:41 +0000 (UTC)
-Subject: Re: [PATCH v3 3/4] mkimage: arm64-efi: Align header to page
-	granularity
+	by mx1.suse.de (Postfix) with ESMTP id 686BDAF64;
+	Tue, 22 Jan 2019 15:43:49 +0000 (UTC)
+Subject: Re: [PATCH v4 00/10] Add RISC-V support
 To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Ard Biesheuvel <ard.biesheuvel@linaro.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>, Jon Masters <jcm@redhat.com>
-References: <20190114152718.60629-1-agraf@suse.de>
-	<20190114152718.60629-4-agraf@suse.de>
-	<20190115124549.2krm33edzccno74m@tomti.i.net-space.pl>
-	<cc0b3e48-0f1d-70ee-a6f0-20e33eb28b8b@suse.de>
-	<20190115134003.gg5p2noxoyzn4uja@tomti.i.net-space.pl>
+Cc: grub-devel@gnu.org, rickchen36@gmail.com,
+	David Abdurachmanov <david.abdurachmanov@gmail.com>,
+	Andreas Schwab <schwab@suse.de>, greentime <greentime@andestech.com>,
+	leif.lindholm@linaro.org, atish.patra@wdc.com,
+	Michael Chang <mchang@suse.com>, Alistair Francis
+	<Alistair.Francis@wdc.com>, Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
+	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
+References: <20181125233815.56392-1-agraf@suse.de>
+	<20190117113210.7cuczi74w5xa27yq@tomti.i.net-space.pl>
 From: Alexander Graf <agraf@suse.de>
 Openpgp: preference=signencrypt
 Autocrypt: addr=agraf@suse.de; prefer-encrypt=mutual; keydata=
@@ -80,12 +81,12 @@ Autocrypt: addr=agraf@suse.de; prefer-encrypt=mutual; keydata=
 	0gebQn/WLY3gqt6vCht2mdJztWPCL+r5kYodiYnpDXY/7SFr0+46QLRF1xG0J5UYGnz4koot
 	3173uxYy75CNZqYpqpLivEG6NXmGUNFypsbGuEhsAV2GWGyf0uT91XFE0SlRUxOMEHbLwwhP
 	iMLccbHM2Kdf238nBUehU8iIsw/q6BWWw60MXH4Rw/1yya6JYvIyaG8ytoKhv8zZ
-Message-ID: <e8deceae-7a28-ea0c-a001-c291687de3b2@suse.de>
-Date: Tue, 22 Jan 2019 16:36:39 +0100
+Message-ID: <ad17fad9-1b1d-e2b9-b55b-6fd1c72ca6aa@suse.de>
+Date: Tue, 22 Jan 2019 16:43:46 +0100
 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:60.0)
 	Gecko/20100101 Thunderbird/60.4.0
 MIME-Version: 1.0
-In-Reply-To: <20190115134003.gg5p2noxoyzn4uja@tomti.i.net-space.pl>
+In-Reply-To: <20190117113210.7cuczi74w5xa27yq@tomti.i.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
@@ -103,114 +104,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jan 2019 18:54:11 -0000
+X-List-Received-Date: Tue, 22 Jan 2019 19:03:48 -0000
 
 
 
-On 15.01.19 14:40, Daniel Kiper wrote:
-> On Tue, Jan 15, 2019 at 01:52:41PM +0100, Alexander Graf wrote:
->> On 01/15/2019 01:45 PM, Daniel Kiper wrote:
->>> On Mon, Jan 14, 2019 at 04:27:17PM +0100, Alexander Graf wrote:
->>>> In order to enforce NX semantics on non-code pages, UEFI firmware
->>>> may require that all code is EFI_PAGE_SIZE (4k) aligned. A similar
->>>> change has recently been applied to edk2 to accomodate for the same
->>>> fact:
->>>>
->>>>    https://lists.01.org/pipermail/edk2-devel/2018-December/033708.html
->>>>
->>>> This patch adapts grub to also implement the same alignment guarantees
->>>> and thus ensures we can boot even when strict permission checks are in
->>>> place.
->>>>
->>>> Signed-off-by: Alexander Graf <agraf@suse.de>
->>>>
->>>> ---
->>>>
->>>> v1 -> v2:
->>>>
->>>>    - Mention only NX requirement in patch description
->>>>    - Use GRUB_EFI_PAGE_SIZE
->>>>
->>>> v2 -> v3:
->>>>
->>>>    - Apply alignment to all architectures
->>>> ---
->>>>   util/mkimage.c | 5 +++--
->>>>   1 file changed, 3 insertions(+), 2 deletions(-)
->>>>
->>>> diff --git a/util/mkimage.c b/util/mkimage.c
->>>> index a670db456..6b372cba5 100644
->>>> --- a/util/mkimage.c
->>>> +++ b/util/mkimage.c
->>>> @@ -39,6 +39,7 @@
->>>>   #include <string.h>
->>>>   #include <stdlib.h>
->>>>   #include <assert.h>
->>>> +#include <grub/efi/memory.h>
->>>>   #include <grub/efi/pe32.h>
->>>>   #include <grub/uboot/image.h>
->>>>   #include <grub/arm/reloc.h>
->>>> @@ -66,14 +67,14 @@
->>>>   				    + sizeof (struct grub_pe32_coff_header) \
->>>>   				    + sizeof (struct grub_pe32_optional_header) \
->>>>   				    + 4 * sizeof (struct grub_pe32_section_table), \
->>>> -				    GRUB_PE32_SECTION_ALIGNMENT)
->>>> +				    GRUB_EFI_PAGE_SIZE)
->>>>
->>>>   #define EFI64_HEADER_SIZE ALIGN_UP (GRUB_PE32_MSDOS_STUB_SIZE		\
->>>>   				    + GRUB_PE32_SIGNATURE_SIZE		\
->>>>   				    + sizeof (struct grub_pe32_coff_header) \
->>>>   				    + sizeof (struct grub_pe64_optional_header) \
->>>>   				    + 4 * sizeof (struct grub_pe32_section_table), \
->>>> -				    GRUB_PE32_SECTION_ALIGNMENT)
->>>> +				    GRUB_EFI_PAGE_SIZE)
->>> GRUB_PE32_SECTION_ALIGNMENT should be changed to GRUB_PE32_FILE_ALIGNMENT.
->>> However, earlier GRUB_PE32_FILE_ALIGNMENT should be defined as 0x20. Yeah,
->>> I know that this is contrary to the PE/COFF spec. Though everybody uses
->>> that value. Even MS...
->>
->> I'm not sure I follow. When compiling code with MSVC, every section is
->> definitely page aligned?
->>
->>> Then below in the util/mkimage.c some code should look more or less like that:
->>>
->>>          reloc_addr = ALIGN_UP (header_size + core_size,
->>>                                 GRUB_PE32_FILE_ALIGNMENT);
->>>
->>>          pe_size = ALIGN_UP (reloc_addr + layout.reloc_size,
->>>                              GRUB_PE32_FILE_ALIGNMENT);
->>>
->>> ...and...
->>>
->>>          o->file_alignment = grub_host_to_target32 (GRUB_PE32_FILE_ALIGNMENT);
->>>
->>> Last line should be changed at least in two places.
->>
->> I again don't think I fully follow your thought process here yet. Can you
->> please enlighten me?
+On 17.01.19 12:32, Daniel Kiper wrote:
+> Hey,
 > 
-> There are two alignments in PE/COFF file: FileAlignment and
-> SectionAlignment. You can see both of them using "objdump -x"
-> or "readpe". FileAlignment enforces PE/COFF data/sections/etc.
-> alignment in a file. This should be quite small. SectionAlignment
-> enforces PE/COFF data/sections/etc. in memory. This should be
-> GRUB_EFI_PAGE_SIZE. Both are not related and can be different.
-> And I think that we should try to use both FileAlignment and
-> SectionAlignment properly. If it is not possible then we can
-> make them equal but then in the worst case we will have extra
-> ~14 KiB of zeros in PE GRUB image. Not much for today but why
-> carry this garbage...
+> Sorry for late reply but I was not able to review the patches due to
+> other important work and holiday season. Now I am taking a stab at it
+> and I hope that it will land soon in the GRUB git tree.
+> 
+> On Mon, Nov 26, 2018 at 12:38:05AM +0100, Alexander Graf wrote:
+>> As part of the plan for total world domination, we would like to make sure
+>> that booting on RISC-V is in a sane state before anyone goes and does quick
+>> hacks "just because".
+>>
+>> For that reason, U-Boot supports UEFI booting on RISC-V for a while now.
+>> This patch set is the second part of the puzzle, with grub learning how to
+>> deal with a UEFI enabled RISC-V target.
+>>
+>> The third bit (still missing) is to actually make a working Linux UEFI port.
+>> But that will come, I'm sure :).
+>>
+>> Looking forward to review feedback and testing,
+> 
+> May I ask you to rebase the patch set on the latest upstream? Patch #9
+> does not apply. Additionally, git complain in the following way on the
+> patch #05: new blank line at EOF.
+> 
+> How to build this target? Where I can find compiler and binutils need
+> to build it?
 
-I can't see a good way to make this work. All layers in mkimagexx are
-somewhat assuming that they own physical and virtual address space.
+SiFive has a precompiled toolchain that I just use for testing:
 
-I think I managed to hack things up to a point where I can have them
-disjoint, but it's not pretty. I also still have problems where
-relocations just won't work, because they are constructed in mkimagexx
-which has no visibility on virtual placement eventually.
+  https://www.sifive.com/boards/
 
-At this point, I would rather sacrifice 14kb rather than have an
-unmaintainable mess that is even worse than today's state of affairs.
+I'm sure your distro of choice may also have compilers available.
 
 
 Alex
