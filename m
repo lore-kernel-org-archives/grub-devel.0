@@ -1,32 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gm1Kw-0001Zj-Vc
-	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2019 14:03:51 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:58576)
+	id 1gm1Uf-0001Gf-RG
+	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2019 14:13:53 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:36868)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gm1Kr-0001UA-JM
-	for grub-devel@gnu.org; Tue, 22 Jan 2019 14:03:48 -0500
+	(envelope-from <agraf@suse.de>) id 1gm1Ud-0001DV-Ev
+	for grub-devel@gnu.org; Tue, 22 Jan 2019 14:13:52 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gm1Kq-0005qv-15
-	for grub-devel@gnu.org; Tue, 22 Jan 2019 14:03:45 -0500
-Received: from mx2.suse.de ([195.135.220.15]:34778 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1gm1UZ-0004ZE-EC
+	for grub-devel@gnu.org; Tue, 22 Jan 2019 14:13:51 -0500
+Received: from mx2.suse.de ([195.135.220.15]:36322 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gm1Kp-0005pd-GD
-	for grub-devel@gnu.org; Tue, 22 Jan 2019 14:03:43 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gm1UY-0004Un-TH
+	for grub-devel@gnu.org; Tue, 22 Jan 2019 14:13:47 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 686BDAF64;
-	Tue, 22 Jan 2019 15:43:49 +0000 (UTC)
-Subject: Re: [PATCH v4 00/10] Add RISC-V support
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, rickchen36@gmail.com,
-	David Abdurachmanov <david.abdurachmanov@gmail.com>,
+	by mx1.suse.de (Postfix) with ESMTP id 0BB32B00B;
+	Tue, 22 Jan 2019 15:53:40 +0000 (UTC)
+Subject: Re: [PATCH v4 04/10] RISC-V: Add setjmp implementation
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <dkiper@net-space.pl>
+Cc: David Abdurachmanov <david.abdurachmanov@gmail.com>,
 	Andreas Schwab <schwab@suse.de>, greentime <greentime@andestech.com>,
 	leif.lindholm@linaro.org, atish.patra@wdc.com,
 	Michael Chang <mchang@suse.com>, Alistair Francis
 	<Alistair.Francis@wdc.com>, Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
-	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
+	Paul Walmsley <paul.walmsley@sifive.com>, rickchen36@gmail.com,
+	Bin Meng <bmeng.cn@gmail.com>
 References: <20181125233815.56392-1-agraf@suse.de>
-	<20190117113210.7cuczi74w5xa27yq@tomti.i.net-space.pl>
+	<20181125233815.56392-5-agraf@suse.de>
+	<20190117114443.zaer5kszvmgyglu2@tomti.i.net-space.pl>
 From: Alexander Graf <agraf@suse.de>
 Openpgp: preference=signencrypt
 Autocrypt: addr=agraf@suse.de; prefer-encrypt=mutual; keydata=
@@ -81,12 +83,12 @@ Autocrypt: addr=agraf@suse.de; prefer-encrypt=mutual; keydata=
 	0gebQn/WLY3gqt6vCht2mdJztWPCL+r5kYodiYnpDXY/7SFr0+46QLRF1xG0J5UYGnz4koot
 	3173uxYy75CNZqYpqpLivEG6NXmGUNFypsbGuEhsAV2GWGyf0uT91XFE0SlRUxOMEHbLwwhP
 	iMLccbHM2Kdf238nBUehU8iIsw/q6BWWw60MXH4Rw/1yya6JYvIyaG8ytoKhv8zZ
-Message-ID: <ad17fad9-1b1d-e2b9-b55b-6fd1c72ca6aa@suse.de>
-Date: Tue, 22 Jan 2019 16:43:46 +0100
+Message-ID: <a4b7e340-c750-238b-a870-1a5341c227a0@suse.de>
+Date: Tue, 22 Jan 2019 16:53:37 +0100
 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:60.0)
 	Gecko/20100101 Thunderbird/60.4.0
 MIME-Version: 1.0
-In-Reply-To: <20190117113210.7cuczi74w5xa27yq@tomti.i.net-space.pl>
+In-Reply-To: <20190117114443.zaer5kszvmgyglu2@tomti.i.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
@@ -104,43 +106,72 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jan 2019 19:03:48 -0000
+X-List-Received-Date: Tue, 22 Jan 2019 19:13:53 -0000
 
 
 
-On 17.01.19 12:32, Daniel Kiper wrote:
-> Hey,
-> 
-> Sorry for late reply but I was not able to review the patches due to
-> other important work and holiday season. Now I am taking a stab at it
-> and I hope that it will land soon in the GRUB git tree.
-> 
-> On Mon, Nov 26, 2018 at 12:38:05AM +0100, Alexander Graf wrote:
->> As part of the plan for total world domination, we would like to make sure
->> that booting on RISC-V is in a sane state before anyone goes and does quick
->> hacks "just because".
+On 17.01.19 12:44, Daniel Kiper wrote:
+> On Mon, Nov 26, 2018 at 12:38:09AM +0100, Alexander Graf wrote:
+>> This patch adds a 32/64 capable setjmp implementation for RISC-V.
 >>
->> For that reason, U-Boot supports UEFI booting on RISC-V for a while now.
->> This patch set is the second part of the puzzle, with grub learning how to
->> deal with a UEFI enabled RISC-V target.
->>
->> The third bit (still missing) is to actually make a working Linux UEFI port.
->> But that will come, I'm sure :).
->>
->> Looking forward to review feedback and testing,
+>> Signed-off-by: Alexander Graf <agraf@suse.de>
+>> Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+>> Reviewed-by: Bin Meng <bmeng.cn@gmail.com>
+>> Tested-by: Bin Meng <bmeng.cn@gmail.com>
 > 
-> May I ask you to rebase the patch set on the latest upstream? Patch #9
-> does not apply. Additionally, git complain in the following way on the
-> patch #05: new blank line at EOF.
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 > 
-> How to build this target? Where I can find compiler and binutils need
-> to build it?
+> However, one nit pick below...
+> 
+>> ---
+>>
+>> v3 -> v4:
+>>
+>>   - Change copyright from 2013 to 2018
+>> ---
+>>  grub-core/lib/riscv/setjmp.S  | 82 +++++++++++++++++++++++++++++++++++++++++++
+>>  include/grub/riscv32/setjmp.h | 27 ++++++++++++++
+>>  include/grub/riscv64/setjmp.h | 27 ++++++++++++++
+>>  3 files changed, 136 insertions(+)
+>>  create mode 100644 grub-core/lib/riscv/setjmp.S
+>>  create mode 100644 include/grub/riscv32/setjmp.h
+>>  create mode 100644 include/grub/riscv64/setjmp.h
+>>
+>> diff --git a/grub-core/lib/riscv/setjmp.S b/grub-core/lib/riscv/setjmp.S
+>> new file mode 100644
+>> index 000000000..a27a39fae
+>> --- /dev/null
+>> +++ b/grub-core/lib/riscv/setjmp.S
+>> @@ -0,0 +1,82 @@
+>> +/*
+>> + *  GRUB  --  GRand Unified Bootloader
+>> + *  Copyright (C) 2018  Free Software Foundation, Inc.
+>> + *
+>> + *  GRUB is free software: you can redistribute it and/or modify
+>> + *  it under the terms of the GNU General Public License as published by
+>> + *  the Free Software Foundation, either version 3 of the License, or
+>> + *  (at your option) any later version.
+>> + *
+>> + *  GRUB is distributed in the hope that it will be useful,
+>> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+>> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+>> + *  GNU General Public License for more details.
+>> + *
+>> + *  You should have received a copy of the GNU General Public License
+>> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+>> + */
+>> +
+>> +#include <grub/symbol.h>
+>> +#include <grub/dl.h>
+>> +
+>> +	.file	"setjmp.S"
+>> +GRUB_MOD_LICENSE "GPLv3+"
+> 
+> Should not this line be immediately after #include? OK, after one empty
+> line. But not here.
 
-SiFive has a precompiled toolchain that I just use for testing:
-
-  https://www.sifive.com/boards/
-
-I'm sure your distro of choice may also have compilers available.
+I just copied it from the other setjmp.S files. But I'm happy to add a
+blank line to make it really look identical to the others.
 
 
 Alex
