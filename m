@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1glstH-0001CY-Ov
-	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2019 05:02:43 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:38597)
+	id 1gm110-0000uR-0a
+	for mharc-grub-devel@gnu.org; Tue, 22 Jan 2019 13:43:14 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:41949)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cristian.ciocaltea@gmail.com>) id 1glstA-00015l-8A
-	for grub-devel@gnu.org; Tue, 22 Jan 2019 05:02:42 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1gm10x-0000sF-NS
+	for grub-devel@gnu.org; Tue, 22 Jan 2019 13:43:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cristian.ciocaltea@gmail.com>) id 1glst9-0007Rg-8a
-	for grub-devel@gnu.org; Tue, 22 Jan 2019 05:02:36 -0500
-Received: from mail-wm1-x343.google.com ([2a00:1450:4864:20::343]:54536)
+	(envelope-from <leif.lindholm@linaro.org>) id 1gm10o-0002VM-4H
+	for grub-devel@gnu.org; Tue, 22 Jan 2019 13:43:07 -0500
+Received: from mail-wm1-x341.google.com ([2a00:1450:4864:20::341]:55815)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <cristian.ciocaltea@gmail.com>)
-	id 1glst8-0007QD-W0
-	for grub-devel@gnu.org; Tue, 22 Jan 2019 05:02:35 -0500
-Received: by mail-wm1-x343.google.com with SMTP id a62so13478751wmh.4
-	for <grub-devel@gnu.org>; Tue, 22 Jan 2019 02:02:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1gm10n-0002Ql-06
+	for grub-devel@gnu.org; Tue, 22 Jan 2019 13:43:01 -0500
+Received: by mail-wm1-x341.google.com with SMTP id y139so15128372wmc.5
+	for <grub-devel@gnu.org>; Tue, 22 Jan 2019 10:42:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
 	h=from:to:cc:subject:date:message-id;
-	bh=KtVdCRDkcZ2bLNE+UO+9xk0GWmr8Zu93/VsbcJ+LD3I=;
-	b=b6sOmYg5mw6v+wgez7mRJzFB9+Lo9nf7k1sPPZtNnx3JZOT828u/6ITAjaw0K7S/WX
-	7JrBC1SMPAWCNJYqzSvaUhV7nsqnkKpyy+95+mHr7EH5kLpaXUktZl6k56STDyS+V2yN
-	ZnerDo/5LoNtcbaPkeWnnrsMuZnhwMaDyeWTbgDH//ISs0C0Xi6AJ/ACR7GOjD5iXdFA
-	96K4pZYeTxEF6iKTikGwCA14234Y/zcw1QKr9zZOjomgNZuHw7aGmoxTYuEPr6Jl3rXE
-	JRMw+J3JyPJ7VCY98hZNPcK09OUsI0JMjz+iPpb7erOICsX3Kc3r58J0w3RngoH9QzBC
-	XjLQ==
+	bh=NID/xMVEQqFSuxLPkkLKQ9LnFUsi1uGZi5+ZBq9BH+0=;
+	b=aeSZojLUvp2k/WDBtvESPO0CLckv2u0aXm+7ngxgH6+NuTOIsqtLh1rl80GkB1uqZo
+	gxOYQ4yveNNUSeDV89MG5fvbWfPYm0jVmTZmP/7Fgc3ff9QmTB1ZaHVRusZ6zKv+Nk2J
+	fXrX0NElZbdMoyi98YFWCAzo1cE6/FnU1G1vs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=KtVdCRDkcZ2bLNE+UO+9xk0GWmr8Zu93/VsbcJ+LD3I=;
-	b=Z/zO7AV2NijF+an3kt2pNEdjba6skyCjprDXXso0a2TaJzVlW6VDeKPl5e3aXvNrW0
-	qIqeMkmiFGYEGI9G5pmkiRh637elc+WvWeIIGXZz+Ror3h2nO97jUb4hQ1k1fWeX3ZCq
-	G2CBlLJT6VUdCykvDwLwcDBgRpGcdqv5LynAe6JFXEQquTcgdFf0vdTVPokV1LbX/tnH
-	8nx2xDoUgqKQYt3CpqZKSNJtIBrJHNqSqe06scOVHnR21v487ZpaqsHOr97MM+W7sQL4
-	J3XSVcPP4XRdx+C0Fw4rV7PBHKowSnipZgvvyvq+kyIOB6sv1R24o/+D+1btVY+s87O2
-	o+pw==
-X-Gm-Message-State: AJcUukdh/peXNh5HbCpBQqoEzniAknsNxhqLCtoGpNVEZ5FQfnBvYbTg
-	fEBbMf2hMzp+EZSTCBGaNr0glDAADqE=
-X-Google-Smtp-Source: ALg8bN589CbqfTdmHMRu/H3kA5pNp36QptSMhBr7sYvkitEnT2XSda3e4qyjsdpI1Ghv+gPigw3nkQ==
-X-Received: by 2002:a1c:7d06:: with SMTP id y6mr2926860wmc.7.1548151352912;
-	Tue, 22 Jan 2019 02:02:32 -0800 (PST)
-Received: from localhost.localdomain ([79.118.151.254])
-	by smtp.gmail.com with ESMTPSA id 3sm65914244wmw.46.2019.01.22.02.02.31
+	bh=NID/xMVEQqFSuxLPkkLKQ9LnFUsi1uGZi5+ZBq9BH+0=;
+	b=K7qjuYwSAeTTjrbA05hiub5X9W5cz+eiMCkKo436Fzrd6y/ur+c386sLAb4gAHaLr7
+	XiLMhMLhuT0os0ZpF1B2XhB5TvhifZ5y6oux/WrSj+6GENa/rpUcpw2Fk3Qwvo4sEujm
+	xErQiDNT2kj1gx9LiVUPd7gjO/sVdeR5/EstXmbWKa2MdmdE6vsn07IjojjbaKp8iK3F
+	ZrP7B/LRZ9L0gsyrhbletqHDaTludtnPZuwo3cUSY9f7r3Ou8DK+OAKpXtzHGuWJ9rRe
+	ZPCSnUAjrHoeuzcGANhQFhBECFNiadUYBAS9QX3R5IrtTbIp7AjAxhb8S1cf1TVYT4LD
+	8ryg==
+X-Gm-Message-State: AJcUuke8JC9blE7mCgAqKq7ob1Ij1hrUqMH2Lp9WpMEuVnSZQzMaPFkn
+	wYPqhqX4R7X+ryi0/lR1mGoY3H7bQ2A=
+X-Google-Smtp-Source: ALg8bN4jp1kmUB3dVfYEZPwifXXJJ5NUt7hxHYdCmBRaAQtIEO1YHu4hCeisa7pKAlVrrWrJuxNHtw==
+X-Received: by 2002:a1c:8b44:: with SMTP id n65mr4729715wmd.104.1548176383393; 
+	Tue, 22 Jan 2019 08:59:43 -0800 (PST)
+Received: from vanye.hemma.eciton.net
+	(cpc92302-cmbg19-2-0-cust304.5-4.cable.virginm.net. [82.1.209.49])
+	by smtp.gmail.com with ESMTPSA id
+	x81sm55975618wmg.17.2019.01.22.08.59.42
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 22 Jan 2019 02:02:31 -0800 (PST)
-From: Cristian Ciocaltea <cristian.ciocaltea@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@gmail.com>
-Subject: [PATCH v2] uboot: Add the missing disk write operation support
-Date: Tue, 22 Jan 2019 12:02:10 +0200
-Message-Id: <20190122100210.26426-1-cristian.ciocaltea@gmail.com>
-X-Mailer: git-send-email 2.17.1
+	Tue, 22 Jan 2019 08:59:42 -0800 (PST)
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+	Alexander Graf <agraf@suse.de>
+Subject: [PATCH] linux, efi, arm*,
+	fdt: break FDT extra allocation space out into a #define
+Date: Tue, 22 Jan 2019 16:59:41 +0000
+Message-Id: <20190122165941.3034-1-leif.lindholm@linaro.org>
+X-Mailer: git-send-email 2.11.0
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::343
+X-Received-From: 2a00:1450:4864:20::341
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,107 +65,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Jan 2019 10:02:42 -0000
+X-List-Received-Date: Tue, 22 Jan 2019 18:43:12 -0000
 
-uboot_disk_write() is currently lacking the write support
-to storage devices because, historically, those devices did not
-implement block_write() in U-Boot.
+A certain amount of dynamic space is required for the handover from
+GRUB/Linux-EFI-stub. This entails things like initrd addresses,
+address-cells entries and associated strings.
 
-The solution has been tested using a patched U-Boot loading
-and booting GRUB in a QEMU vexpress-a9 environment.
-The disk write operations were triggered with GRUB's save_env
-command.
+But move this into a proper centralised #define rather than live-code
+it in the loader.
 
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@gmail.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
 ---
 
-Changes since v1:
- * Fix compiler error when building with '-Werror=discarded-qualifiers':
-   passing argument 2 of 'grub_uboot_dev_write' discards 'const'
-   qualifier from pointer target type
+There are many possible locations for the #define. This one felt least bad.
 
- grub-core/disk/uboot/ubootdisk.c | 22 ++++++++++++++++------
- grub-core/kern/uboot/uboot.c     | 16 ++++++++++++++++
- include/grub/uboot/uboot.h       |  3 ++-
- 3 files changed, 34 insertions(+), 7 deletions(-)
+ grub-core/loader/arm64/linux.c | 2 +-
+ include/grub/fdt.h             | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/disk/uboot/ubootdisk.c b/grub-core/disk/uboot/ubootdisk.c
-index a5ce07a99..584a9cbdf 100644
---- a/grub-core/disk/uboot/ubootdisk.c
-+++ b/grub-core/disk/uboot/ubootdisk.c
-@@ -264,13 +264,23 @@ uboot_disk_read (struct grub_disk *disk,
- }
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+index c37295c0b..7c6d8daa1 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/arm64/linux.c
+@@ -71,7 +71,7 @@ finalize_params_linux (void)
  
- static grub_err_t
--uboot_disk_write (struct grub_disk *disk __attribute__ ((unused)),
--		  grub_disk_addr_t sector __attribute__ ((unused)),
--		  grub_size_t size __attribute__ ((unused)),
--		  const char *buf __attribute__ ((unused)))
-+uboot_disk_write (struct grub_disk *disk,
-+		  grub_disk_addr_t offset, grub_size_t numblocks, const char *buf)
- {
--  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
--		     "attempt to write (not supported)");
-+  struct ubootdisk_data *d;
-+  int retval;
-+
-+  d = disk->data;
-+
-+  retval = grub_uboot_dev_write (d->dev, buf, numblocks, offset);
-+  grub_dprintf ("ubootdisk",
-+		"retval=%d, numblocks=%d, sector=%llu\n",
-+		retval, numblocks, (grub_uint64_t) offset);
-+
-+  if (retval != 0)
-+    return grub_error (GRUB_ERR_IO, "U-Boot disk write error");
-+
-+  return GRUB_ERR_NONE;
- }
+   void *fdt;
  
- static struct grub_disk_dev grub_ubootdisk_dev = {
-diff --git a/grub-core/kern/uboot/uboot.c b/grub-core/kern/uboot/uboot.c
-index cf0168e62..3631c044e 100644
---- a/grub-core/kern/uboot/uboot.c
-+++ b/grub-core/kern/uboot/uboot.c
-@@ -243,6 +243,22 @@ grub_uboot_dev_read (struct device_info *dev, void *buf, grub_size_t blocks,
-   return retval;
- }
+-  fdt = grub_fdt_load (0x400);
++  fdt = grub_fdt_load (GRUB_EFI_LINUX_FDT_EXTRA_SPACE);
  
-+int
-+grub_uboot_dev_write (struct device_info *dev, const void *buf,
-+			 grub_size_t blocks, grub_uint32_t start)
-+{
-+  int retval;
+   if (!fdt)
+     goto failure;
+diff --git a/include/grub/fdt.h b/include/grub/fdt.h
+index 158b1bc4b..e609c7e41 100644
+--- a/include/grub/fdt.h
++++ b/include/grub/fdt.h
+@@ -22,6 +22,9 @@
+ #include <grub/types.h>
+ #include <grub/symbol.h>
+ 
++/* Space required when preparing the /chosen node after boot has been called. */
++#define GRUB_EFI_LINUX_FDT_EXTRA_SPACE 0x400
 +
-+  if (!OPEN_DEV (dev))
-+    return -1;
-+
-+  if (!grub_uboot_syscall (API_DEV_WRITE, &retval, dev, buf,
-+			   &blocks, &start))
-+    return -1;
-+
-+  return retval;
-+}
-+
- int
- grub_uboot_dev_recv (struct device_info *dev, void *buf,
- 		     int size, int *real_size)
-diff --git a/include/grub/uboot/uboot.h b/include/grub/uboot/uboot.h
-index c122de6ab..353ad51c0 100644
---- a/include/grub/uboot/uboot.h
-+++ b/include/grub/uboot/uboot.h
-@@ -72,7 +72,8 @@ int EXPORT_FUNC (grub_uboot_dev_enum) (void);
- struct device_info * EXPORT_FUNC (grub_uboot_dev_get) (int index);
- int EXPORT_FUNC (grub_uboot_dev_open) (struct device_info *dev);
- int EXPORT_FUNC (grub_uboot_dev_close) (struct device_info *dev);
--int grub_uboot_dev_write (struct device_info *dev, void *buf, int *len);
-+int grub_uboot_dev_write (struct device_info *dev, const void *buf,
-+			 grub_size_t blocks, grub_uint32_t start);
- int grub_uboot_dev_read (struct device_info *dev, void *buf, grub_size_t blocks,
- 			 grub_uint32_t start, grub_size_t * real_blocks);
- int EXPORT_FUNC (grub_uboot_dev_recv) (struct device_info *dev, void *buf,
+ #define FDT_MAGIC 0xD00DFEED
+ 
+ typedef struct {
 -- 
-2.17.1
+2.11.0
 
 
