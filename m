@@ -1,29 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gmzzS-0008Vs-WA
-	for mharc-grub-devel@gnu.org; Fri, 25 Jan 2019 06:49:43 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:58318)
+	id 1gmzzU-00005h-E7
+	for mharc-grub-devel@gnu.org; Fri, 25 Jan 2019 06:49:44 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:58328)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gmzzQ-0008U4-Ra
-	for grub-devel@gnu.org; Fri, 25 Jan 2019 06:49:41 -0500
+	(envelope-from <agraf@suse.de>) id 1gmzzR-0008UX-Dk
+	for grub-devel@gnu.org; Fri, 25 Jan 2019 06:49:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gmzzP-0004HS-SK
-	for grub-devel@gnu.org; Fri, 25 Jan 2019 06:49:40 -0500
-Received: from mx2.suse.de ([195.135.220.15]:52248 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1gmzzP-0004Hk-Td
+	for grub-devel@gnu.org; Fri, 25 Jan 2019 06:49:41 -0500
+Received: from mx2.suse.de ([195.135.220.15]:52276 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gmzzP-0004Bp-Jj
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gmzzP-0004Bw-Jx
 	for grub-devel@gnu.org; Fri, 25 Jan 2019 06:49:39 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id D8CF9ADF5;
+	by mx1.suse.de (Postfix) with ESMTP id D0AC7ADC9;
 	Fri, 25 Jan 2019 11:49:28 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>,
 	Leif Lindholm <leif.lindholm@linaro.org>, Peter Jones <pjones@redhat.com>,
 	Jon Masters <jcm@redhat.com>
-Subject: [PATCH v5 1/3] mkimage: Use EFI32_HEADER_SIZE define in arm-efi case
-Date: Fri, 25 Jan 2019 12:45:14 +0100
-Message-Id: <20190125114516.12127-2-agraf@suse.de>
+Subject: [PATCH v5 2/3] mkimage: Align efi sections on 4k boundary
+Date: Fri, 25 Jan 2019 12:45:15 +0100
+Message-Id: <20190125114516.12127-3-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20190125114516.12127-1-agraf@suse.de>
 References: <20190125114516.12127-1-agraf@suse.de>
@@ -43,34 +43,60 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 25 Jan 2019 11:49:42 -0000
 
-The efi-arm case was defining its own header size calculation, even though it's
-100% identical to the common EFI32_HEADER_SIZE definition.
+There is UEFI firmware popping up in the wild now that implements stricter
+permission checks using NX and write protect page table entry bits.
 
-So let's clean it up to use the common define.
+This means that firmware now may fail to load binaries if its individual
+sections are not page aligned, as otherwise it can not ensure permission
+boundaries.
+
+So let's bump all efi section alignments up to 4k (EFI page size). That way
+we will stay compatible going forward.
+
+Unfortunately our internals can't deal very well with a mismatch of alignment
+between the virtual and file offsets, so we have to also pad our target
+binary a bit.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
----
- util/mkimage.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/util/mkimage.c b/util/mkimage.c
-index 353bb1098..16af12e0c 100644
---- a/util/mkimage.c
-+++ b/util/mkimage.c
-@@ -602,12 +602,7 @@ static const struct grub_install_image_target_desc image_targets[] =
-       .decompressor_uncompressed_size = TARGET_NO_FIELD,
-       .decompressor_uncompressed_addr = TARGET_NO_FIELD,
-       .section_align = GRUB_PE32_SECTION_ALIGNMENT,
--      .vaddr_offset = ALIGN_UP (GRUB_PE32_MSDOS_STUB_SIZE
--                                + GRUB_PE32_SIGNATURE_SIZE
--                                + sizeof (struct grub_pe32_coff_header)
--                                + sizeof (struct grub_pe32_optional_header)
--                                + 4 * sizeof (struct grub_pe32_section_table),
--                                GRUB_PE32_SECTION_ALIGNMENT),
-+      .vaddr_offset = EFI32_HEADER_SIZE,
-       .pe_target = GRUB_PE32_MACHINE_ARMTHUMB_MIXED,
-       .elf_target = EM_ARM,
-     },
+---
+
+v4 -> v5:
+
+  - Use GRUB_EFI_PAGE_SIZE
+  - Add include to have above const defined
+---
+ include/grub/efi/pe32.h | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
+index 7d44732d2..fe8a85ce6 100644
+--- a/include/grub/efi/pe32.h
++++ b/include/grub/efi/pe32.h
+@@ -20,6 +20,7 @@
+ #define GRUB_EFI_PE32_HEADER	1
+ 
+ #include <grub/types.h>
++#include <grub/efi/memory.h>
+ 
+ /* The MSDOS compatibility stub. This was copied from the output of
+    objcopy, and it is not necessary to care about what this means.  */
+@@ -50,8 +51,13 @@
+ /* According to the spec, the minimal alignment is 512 bytes...
+    But some examples (such as EFI drivers in the Intel
+    Sample Implementation) use 32 bytes (0x20) instead, and it seems
+-   to be working. For now, GRUB uses 512 bytes for safety.  */
+-#define GRUB_PE32_SECTION_ALIGNMENT	0x200
++   to be working.
++
++   However, there is firmware showing up in the field now with
++   page alignment constraints to guarantee that page protection
++   bits take effect. Because we can not easily distinguish between
++   in-memory and in-file layout, let's bump all alignment to 4k. */
++#define GRUB_PE32_SECTION_ALIGNMENT	GRUB_EFI_PAGE_SIZE
+ #define GRUB_PE32_FILE_ALIGNMENT	GRUB_PE32_SECTION_ALIGNMENT
+ 
+ struct grub_pe32_coff_header
 -- 
 2.12.3
 
