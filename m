@@ -1,21 +1,21 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1go6Hr-0007hg-Fl
-	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:15 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:49089)
+	id 1go6Hv-0007lQ-Qa
+	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:19 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:49110)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1go6Hn-0007ds-EF
-	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:14 -0500
+	(envelope-from <agraf@suse.de>) id 1go6Hs-0007iG-3a
+	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1go6Hk-0003t4-Uc
-	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:11 -0500
-Received: from mx2.suse.de ([195.135.220.15]:60076 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1go6Hp-00040G-DO
+	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:15 -0500
+Received: from mx2.suse.de ([195.135.220.15]:60082 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1go6Hk-0003U1-Cv
-	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:08 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1go6Hn-0003X4-Ex
+	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:13 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 9EDB4AE80;
-	Mon, 28 Jan 2019 12:44:48 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id 642C0AF18;
+	Mon, 28 Jan 2019 12:44:49 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, rickchen36@gmail.com,
@@ -26,9 +26,9 @@ Cc: Daniel Kiper <dkiper@net-space.pl>, rickchen36@gmail.com,
 	Alistair Francis <Alistair.Francis@wdc.com>,
 	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
 	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
-Subject: [PATCH v5 06/11] RISC-V: Add Linux load logic
-Date: Mon, 28 Jan 2019 13:44:42 +0100
-Message-Id: <20190128124447.81028-7-agraf@suse.de>
+Subject: [PATCH v5 08/11] RISC-V: Add auxiliary files
+Date: Mon, 28 Jan 2019 13:44:44 +0100
+Message-Id: <20190128124447.81028-9-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20190128124447.81028-1-agraf@suse.de>
 References: <20190128124447.81028-1-agraf@suse.de>
@@ -46,55 +46,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jan 2019 12:45:14 -0000
+X-List-Received-Date: Mon, 28 Jan 2019 12:45:18 -0000
 
-We currently only support to run grub on RISC-V as UEFI payload. Ideally,
-we also only want to support running Linux underneath as UEFI payload.
+To support a new architecture we need to provide a few helper functions
+for memory, cache, timer, etc support.
 
-Prepare that with a Linux boot case that is not enabled in Linux yet. At
-least it will give people something to test against when they enable the
-Linux UEFI port.
-
-This implementation will eventually have to get merged with the ARM one,
-as they really do almost the same thing. But for that, let's wait for
-the ARM one to get cleaned up. We can then merge the two by generalizing
-the clean ARM one.
+This patch adds the remainders of those. Some bits are still disabled,
+as I couldn't guarantee that we're always running on models / in modes
+where the respective hardware is available.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 
 ---
 
-v1 -> v2:
+v2 -> v3:
 
-  - adapt to new grub_open_file() API
-  - adapt to new grub_create_loader_cmdline() API
+  - Fix riscv32 target
 
 v3 -> v4:
 
   - Change copyright from 2013 to 2018
-  - Coding style fixes
+  - Fix coding style
+  - Resurrect time reading code
+  - Add fence.i for icache flush
 
 v4 -> v5:
-
-  - Use GRUB_EFI_LINUX_FDT_EXTRA_SPACE
-  - Fix whitespace
-  - s/failure/fail
+  - Mark grub_arch_sync_dma_caches args as unused
+  - Whitespace fix
 ---
- grub-core/loader/riscv/linux.c | 350 +++++++++++++++++++++++++++++++++++++++++
- include/grub/riscv32/linux.h   |  41 +++++
- include/grub/riscv64/linux.h   |  43 +++++
- 3 files changed, 434 insertions(+)
- create mode 100644 grub-core/loader/riscv/linux.c
- create mode 100644 include/grub/riscv32/linux.h
- create mode 100644 include/grub/riscv64/linux.h
+ grub-core/kern/riscv/cache.c       | 63 +++++++++++++++++++++++++++++++
+ grub-core/kern/riscv/cache_flush.S | 44 ++++++++++++++++++++++
+ grub-core/kern/riscv/efi/init.c    | 76 ++++++++++++++++++++++++++++++++++++++
+ include/grub/riscv32/efi/memory.h  |  6 +++
+ include/grub/riscv32/time.h        | 28 ++++++++++++++
+ include/grub/riscv32/types.h       | 34 +++++++++++++++++
+ include/grub/riscv64/efi/memory.h  |  6 +++
+ include/grub/riscv64/time.h        | 28 ++++++++++++++
+ include/grub/riscv64/types.h       | 34 +++++++++++++++++
+ 9 files changed, 319 insertions(+)
+ create mode 100644 grub-core/kern/riscv/cache.c
+ create mode 100644 grub-core/kern/riscv/cache_flush.S
+ create mode 100644 grub-core/kern/riscv/efi/init.c
+ create mode 100644 include/grub/riscv32/efi/memory.h
+ create mode 100644 include/grub/riscv32/time.h
+ create mode 100644 include/grub/riscv32/types.h
+ create mode 100644 include/grub/riscv64/efi/memory.h
+ create mode 100644 include/grub/riscv64/time.h
+ create mode 100644 include/grub/riscv64/types.h
 
-diff --git a/grub-core/loader/riscv/linux.c b/grub-core/loader/riscv/linux.c
+diff --git a/grub-core/kern/riscv/cache.c b/grub-core/kern/riscv/cache.c
 new file mode 100644
-index 000000000..8879a0612
+index 000000000..47777a033
 --- /dev/null
-+++ b/grub-core/loader/riscv/linux.c
-@@ -0,0 +1,350 @@
++++ b/grub-core/kern/riscv/cache.c
+@@ -0,0 +1,63 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2018  Free Software Foundation, Inc.
@@ -113,344 +118,201 @@ index 000000000..8879a0612
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#include <grub/charset.h>
-+#include <grub/command.h>
-+#include <grub/err.h>
-+#include <grub/file.h>
-+#include <grub/fdt.h>
-+#include <grub/linux.h>
-+#include <grub/loader.h>
++#include <grub/cache.h>
++#include <grub/misc.h>
++
++static grub_int64_t dlinesz;
++static grub_int64_t ilinesz;
++
++/* Prototypes for asm functions. */
++void grub_arch_clean_dcache_range (grub_addr_t beg, grub_addr_t end,
++				   grub_size_t line_size);
++void grub_arch_invalidate_icache_range (grub_addr_t beg, grub_addr_t end,
++					grub_size_t line_size);
++
++static void
++probe_caches (void)
++{
++  /* TODO */
++  dlinesz = 32;
++  ilinesz = 32;
++}
++
++void
++grub_arch_sync_caches (void *address, grub_size_t len)
++{
++  grub_size_t start, end, max_align;
++
++  if (dlinesz == 0)
++    probe_caches();
++  if (dlinesz == 0)
++    grub_fatal ("Unknown cache line size!");
++
++  max_align = dlinesz > ilinesz ? dlinesz : ilinesz;
++
++  start = ALIGN_DOWN ((grub_size_t) address, max_align);
++  end = ALIGN_UP ((grub_size_t) address + len, max_align);
++
++  grub_arch_clean_dcache_range (start, end, dlinesz);
++  grub_arch_invalidate_icache_range (start, end, ilinesz);
++}
++
++void
++grub_arch_sync_dma_caches (volatile void *address __attribute__((unused)),
++			   grub_size_t len __attribute__((unused)))
++{
++  /* DMA incoherent devices not supported yet */
++}
+diff --git a/grub-core/kern/riscv/cache_flush.S b/grub-core/kern/riscv/cache_flush.S
+new file mode 100644
+index 000000000..41de6e411
+--- /dev/null
++++ b/grub-core/kern/riscv/cache_flush.S
+@@ -0,0 +1,44 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2018  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/symbol.h>
++
++	.file	"cache_flush.S"
++	.text
++
++/*
++ * Simple cache maintenance functions
++ */
++
++/*
++ * a0 - *beg (inclusive)
++ * a1 - *end (exclusive)
++ * a2 - line size
++*/
++FUNCTION(grub_arch_clean_dcache_range)
++	/* TODO */
++	ret
++
++/*
++ * a0 - *beg (inclusive)
++ * a1 - *end (exclusive)
++ * a2 - line size
++ */
++FUNCTION(grub_arch_invalidate_icache_range)
++	fence.i
++	ret
+diff --git a/grub-core/kern/riscv/efi/init.c b/grub-core/kern/riscv/efi/init.c
+new file mode 100644
+index 000000000..dd446ffd1
+--- /dev/null
++++ b/grub-core/kern/riscv/efi/init.c
+@@ -0,0 +1,76 @@
++/* init.c - initialize a riscv-based EFI system */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2018 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/env.h>
++#include <grub/kernel.h>
++#include <grub/misc.h>
 +#include <grub/mm.h>
-+#include <grub/types.h>
-+#include <grub/cpu/linux.h>
++#include <grub/time.h>
 +#include <grub/efi/efi.h>
-+#include <grub/efi/fdtload.h>
++#include <grub/loader.h>
++
++static grub_uint64_t timer_frequency_in_khz;
++
++static grub_uint64_t
++grub_efi_get_time_ms (void)
++{
++  grub_uint64_t tmr;
++
++#if __riscv_xlen == 64
++  asm volatile ("rdcycle %0" : "=r" (tmr));
++#else
++  grub_uint32_t lo, hi, tmp;
++  asm volatile (
++    "1:\n"
++    "rdcycleh %0\n"
++    "rdcycle %1\n"
++    "rdcycleh %2\n"
++    "bne %0, %2, 1b"
++    : "=&r" (hi), "=&r" (lo), "=&r" (tmp));
++  tmr = ((u64)hi << 32) | lo;
++#endif
++
++  return tmr / timer_frequency_in_khz;
++}
++
++void
++grub_machine_init (void)
++{
++  grub_uint64_t time_before, time_after;
++
++  grub_efi_init ();
++
++  /* Calculate timer frequency */
++  timer_frequency_in_khz = 1;
++  time_before = grub_efi_get_time_ms();
++  grub_efi_stall(1000);
++  time_after = grub_efi_get_time_ms();
++  timer_frequency_in_khz = time_after - time_before;
++
++  grub_install_get_time_ms (grub_efi_get_time_ms);
++}
++
++void
++grub_machine_fini (int flags)
++{
++  if (!(flags & GRUB_LOADER_FLAG_NORETURN))
++    return;
++
++  grub_efi_fini ();
++}
+diff --git a/include/grub/riscv32/efi/memory.h b/include/grub/riscv32/efi/memory.h
+new file mode 100644
+index 000000000..e61c474ff
+--- /dev/null
++++ b/include/grub/riscv32/efi/memory.h
+@@ -0,0 +1,6 @@
++#ifndef GRUB_MEMORY_CPU_HEADER
 +#include <grub/efi/memory.h>
-+#include <grub/efi/pe32.h>
-+#include <grub/i18n.h>
-+#include <grub/lib/cmdline.h>
 +
-+GRUB_MOD_LICENSE ("GPLv3+");
++#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffUL
 +
-+static grub_dl_t my_mod;
-+static int loaded;
-+
-+static void *kernel_addr;
-+static grub_uint64_t kernel_size;
-+
-+static char *linux_args;
-+static grub_uint32_t cmdline_size;
-+
-+static grub_addr_t initrd_start;
-+static grub_addr_t initrd_end;
-+
-+grub_err_t
-+grub_arch_efi_linux_check_image (struct linux_riscv_kernel_header * lh)
-+{
-+  if (lh->magic != GRUB_LINUX_RISCV_MAGIC_SIGNATURE)
-+    return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
-+
-+  if ((lh->code0 & 0xffff) != GRUB_PE32_MAGIC)
-+    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+		       N_("plain image kernel not supported - rebuild with CONFIG_(U)EFI_STUB enabled"));
-+
-+  grub_dprintf ("linux", "UEFI stub kernel:\n");
-+  grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+finalize_params_linux (void)
-+{
-+  int node, retval;
-+  void *fdt;
-+
-+  fdt = grub_fdt_load (GRUB_EFI_LINUX_FDT_EXTRA_SPACE);
-+
-+  if (!fdt)
-+    goto fail;
-+
-+  node = grub_fdt_find_subnode (fdt, 0, "chosen");
-+  if (node < 0)
-+    node = grub_fdt_add_subnode (fdt, 0, "chosen");
-+
-+  if (node < 1)
-+    goto fail;
-+
-+  /* Set initrd info */
-+  if (initrd_start && initrd_end > initrd_start)
-+    {
-+      grub_dprintf ("linux", "Initrd @ %p-%p\n",
-+		    (void *) initrd_start, (void *) initrd_end);
-+
-+      retval = grub_fdt_set_prop64 (fdt, node, "linux,initrd-start",
-+				    initrd_start);
-+      if (retval)
-+	goto fail;
-+      retval = grub_fdt_set_prop64 (fdt, node, "linux,initrd-end",
-+				    initrd_end);
-+      if (retval)
-+	goto fail;
-+    }
-+
-+  if (grub_fdt_install () != GRUB_ERR_NONE)
-+    goto fail;
-+
-+  return GRUB_ERR_NONE;
-+
-+ fail:
-+  grub_fdt_unload ();
-+  return grub_error(GRUB_ERR_BAD_OS, "failed to install/update FDT");
-+}
-+
-+grub_err_t
-+grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
-+{
-+  grub_efi_memory_mapped_device_path_t *mempath;
-+  grub_efi_handle_t image_handle;
-+  grub_efi_boot_services_t *b;
-+  grub_efi_status_t status;
-+  grub_efi_loaded_image_t *loaded_image;
-+  int len;
-+
-+  mempath = grub_malloc (2 * sizeof (grub_efi_memory_mapped_device_path_t));
-+  if (!mempath)
-+    return grub_errno;
-+
-+  mempath[0].header.type = GRUB_EFI_HARDWARE_DEVICE_PATH_TYPE;
-+  mempath[0].header.subtype = GRUB_EFI_MEMORY_MAPPED_DEVICE_PATH_SUBTYPE;
-+  mempath[0].header.length = grub_cpu_to_le16_compile_time (sizeof (*mempath));
-+  mempath[0].memory_type = GRUB_EFI_LOADER_DATA;
-+  mempath[0].start_address = addr;
-+  mempath[0].end_address = addr + size;
-+
-+  mempath[1].header.type = GRUB_EFI_END_DEVICE_PATH_TYPE;
-+  mempath[1].header.subtype = GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE;
-+  mempath[1].header.length = sizeof (grub_efi_device_path_t);
-+
-+  b = grub_efi_system_table->boot_services;
-+  status = b->load_image (0, grub_efi_image_handle,
-+			  (grub_efi_device_path_t *) mempath,
-+			  (void *) addr, size, &image_handle);
-+  if (status != GRUB_EFI_SUCCESS)
-+    return grub_error (GRUB_ERR_BAD_OS, "cannot load image");
-+
-+  grub_dprintf ("linux", "linux command line: '%s'\n", args);
-+
-+  /* Convert command line to UCS-2 */
-+  loaded_image = grub_efi_get_loaded_image (image_handle);
-+  loaded_image->load_options_size = len =
-+    (grub_strlen (args) + 1) * sizeof (grub_efi_char16_t);
-+  loaded_image->load_options =
-+    grub_efi_allocate_any_pages (GRUB_EFI_BYTES_TO_PAGES (loaded_image->load_options_size));
-+  if (!loaded_image->load_options)
-+    return grub_errno;
-+
-+  loaded_image->load_options_size =
-+    2 * grub_utf8_to_utf16 (loaded_image->load_options, len,
-+			    (grub_uint8_t *) args, len, NULL);
-+
-+  grub_dprintf ("linux", "starting image %p\n", image_handle);
-+  status = b->start_image (image_handle, 0, NULL);
-+
-+  /* When successful, not reached */
-+  b->unload_image (image_handle);
-+  grub_efi_free_pages ((grub_addr_t) loaded_image->load_options,
-+		       GRUB_EFI_BYTES_TO_PAGES (loaded_image->load_options_size));
-+
-+  return grub_errno;
-+}
-+
-+static grub_err_t
-+grub_linux_boot (void)
-+{
-+  if (finalize_params_linux () != GRUB_ERR_NONE)
-+    return grub_errno;
-+
-+  return (grub_arch_efi_linux_boot_image((grub_addr_t)kernel_addr,
-+                                         kernel_size, linux_args));
-+}
-+
-+static grub_err_t
-+grub_linux_unload (void)
-+{
-+  grub_dl_unref (my_mod);
-+  loaded = 0;
-+  if (initrd_start)
-+    grub_efi_free_pages ((grub_efi_physical_address_t) initrd_start,
-+			 GRUB_EFI_BYTES_TO_PAGES (initrd_end - initrd_start));
-+  initrd_start = initrd_end = 0;
-+  grub_free (linux_args);
-+  if (kernel_addr)
-+    grub_efi_free_pages ((grub_addr_t) kernel_addr,
-+			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-+  grub_fdt_unload ();
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-+		 int argc, char *argv[])
-+{
-+  struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
-+  int initrd_size, initrd_pages;
-+  void *initrd_mem = NULL;
-+
-+  if (argc == 0)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-+      goto fail;
-+    }
-+
-+  if (!loaded)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT,
-+		  N_("you need to load the kernel first"));
-+      goto fail;
-+    }
-+
-+  if (grub_initrd_init (argc, argv, &initrd_ctx))
-+    goto fail;
-+
-+  initrd_size = grub_get_initrd_size (&initrd_ctx);
-+  grub_dprintf ("linux", "Loading initrd\n");
-+
-+  initrd_pages = (GRUB_EFI_BYTES_TO_PAGES (initrd_size));
-+  initrd_mem = grub_efi_allocate_any_pages (initrd_pages);
-+  if (!initrd_mem)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-+      goto fail;
-+    }
-+
-+  if (grub_initrd_load (&initrd_ctx, argv, initrd_mem))
-+    goto fail;
-+
-+  initrd_start = (grub_addr_t) initrd_mem;
-+  initrd_end = initrd_start + initrd_size;
-+  grub_dprintf ("linux", "[addr=%p, size=0x%x]\n",
-+		(void *) initrd_start, initrd_size);
-+
-+ fail:
-+  grub_initrd_close (&initrd_ctx);
-+  if (initrd_mem && !initrd_start)
-+    grub_efi_free_pages ((grub_addr_t) initrd_mem, initrd_pages);
-+
-+  return grub_errno;
-+}
-+
-+static grub_err_t
-+grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
-+		int argc, char *argv[])
-+{
-+  grub_file_t file = 0;
-+  struct linux_riscv_kernel_header lh;
-+
-+  grub_dl_ref (my_mod);
-+
-+  if (argc == 0)
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-+      goto fail;
-+    }
-+
-+  file = grub_file_open (argv[0], GRUB_FILE_TYPE_LINUX_KERNEL);
-+  if (!file)
-+    goto fail;
-+
-+  kernel_size = grub_file_size (file);
-+
-+  if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
-+    return grub_errno;
-+
-+  if (grub_arch_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
-+    goto fail;
-+
-+  grub_loader_unset();
-+
-+  grub_dprintf ("linux", "kernel file size: %lld\n", (long long) kernel_size);
-+  kernel_addr = grub_efi_allocate_any_pages (GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-+  grub_dprintf ("linux", "kernel numpages: %lld\n",
-+		(long long) GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-+  if (!kernel_addr)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-+      goto fail;
-+    }
-+
-+  grub_file_seek (file, 0);
-+  if (grub_file_read (file, kernel_addr, kernel_size)
-+      < (grub_int64_t) kernel_size)
-+    {
-+      if (!grub_errno)
-+	grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"), argv[0]);
-+      goto fail;
-+    }
-+
-+  grub_dprintf ("linux", "kernel @ %p\n", kernel_addr);
-+
-+  cmdline_size = grub_loader_cmdline_size (argc, argv) + sizeof (LINUX_IMAGE);
-+  linux_args = grub_malloc (cmdline_size);
-+  if (!linux_args)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-+      goto fail;
-+    }
-+  grub_memcpy (linux_args, LINUX_IMAGE, sizeof (LINUX_IMAGE));
-+  grub_create_loader_cmdline (argc, argv,
-+			      linux_args + sizeof (LINUX_IMAGE) - 1,
-+			      cmdline_size,
-+			      GRUB_VERIFY_KERNEL_CMDLINE);
-+
-+  if (grub_errno == GRUB_ERR_NONE)
-+    {
-+      grub_loader_set (grub_linux_boot, grub_linux_unload, 0);
-+      loaded = 1;
-+    }
-+
-+ fail:
-+  if (file)
-+    grub_file_close (file);
-+
-+  if (grub_errno != GRUB_ERR_NONE)
-+    {
-+      grub_dl_unref (my_mod);
-+      loaded = 0;
-+    }
-+
-+  if (linux_args && !loaded)
-+    grub_free (linux_args);
-+
-+  if (kernel_addr && !loaded)
-+    grub_efi_free_pages ((grub_addr_t) kernel_addr,
-+			 GRUB_EFI_BYTES_TO_PAGES (kernel_size));
-+
-+  return grub_errno;
-+}
-+
-+static grub_command_t cmd_linux, cmd_initrd;
-+
-+GRUB_MOD_INIT (linux)
-+{
-+  cmd_linux = grub_register_command ("linux", grub_cmd_linux, 0,
-+				     N_("Load Linux."));
-+  cmd_initrd = grub_register_command ("initrd", grub_cmd_initrd, 0,
-+				      N_("Load initrd."));
-+  my_mod = mod;
-+}
-+
-+GRUB_MOD_FINI (linux)
-+{
-+  grub_unregister_command (cmd_linux);
-+  grub_unregister_command (cmd_initrd);
-+}
-diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
++#endif /* ! GRUB_MEMORY_CPU_HEADER */
+diff --git a/include/grub/riscv32/time.h b/include/grub/riscv32/time.h
 new file mode 100644
-index 000000000..b8ed39407
+index 000000000..20abd648b
 --- /dev/null
-+++ b/include/grub/riscv32/linux.h
-@@ -0,0 +1,41 @@
++++ b/include/grub/riscv32/time.h
+@@ -0,0 +1,28 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2018  Free Software Foundation, Inc.
@@ -469,35 +331,22 @@ index 000000000..b8ed39407
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#ifndef GRUB_RISCV32_LINUX_HEADER
-+#define GRUB_RISCV32_LINUX_HEADER 1
++#ifndef KERNEL_CPU_TIME_HEADER
++#define KERNEL_CPU_TIME_HEADER	1
 +
-+#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-+
-+/* From linux/Documentation/riscv/booting.txt */
-+struct linux_riscv_kernel_header
++static __inline void
++grub_cpu_idle (void)
 +{
-+  grub_uint32_t code0;		/* Executable code */
-+  grub_uint32_t code1;		/* Executable code */
-+  grub_uint64_t text_offset;	/* Image load offset */
-+  grub_uint64_t res0;		/* reserved */
-+  grub_uint64_t res1;		/* reserved */
-+  grub_uint64_t res2;		/* reserved */
-+  grub_uint64_t res3;		/* reserved */
-+  grub_uint64_t res4;		/* reserved */
-+  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
-+  grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
-+};
++  /* TODO */
++}
 +
-+# define linux_arch_kernel_header linux_riscv_kernel_header
-+
-+#endif /* ! GRUB_RISCV32_LINUX_HEADER */
-diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
++#endif /* ! KERNEL_CPU_TIME_HEADER */
+diff --git a/include/grub/riscv32/types.h b/include/grub/riscv32/types.h
 new file mode 100644
-index 000000000..29140e45e
+index 000000000..fac57a752
 --- /dev/null
-+++ b/include/grub/riscv64/linux.h
-@@ -0,0 +1,43 @@
++++ b/include/grub/riscv32/types.h
+@@ -0,0 +1,34 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2018  Free Software Foundation, Inc.
@@ -516,31 +365,108 @@ index 000000000..29140e45e
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#ifndef GRUB_RISCV64_LINUX_HEADER
-+#define GRUB_RISCV64_LINUX_HEADER 1
++#ifndef GRUB_TYPES_CPU_HEADER
++#define GRUB_TYPES_CPU_HEADER	1
 +
-+#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
++/* The size of void *.  */
++#define GRUB_TARGET_SIZEOF_VOID_P	4
 +
-+#define GRUB_EFI_PE_MAGIC	0x5A4D
++/* The size of long.  */
++#define GRUB_TARGET_SIZEOF_LONG		4
 +
-+/* From linux/Documentation/riscv/booting.txt */
-+struct linux_riscv_kernel_header
++/* currently only support little-endian.  */
++#undef GRUB_TARGET_WORDS_BIGENDIAN
++
++/* Unaligned accesses can be very slow, so avoid them */
++#undef GRUB_HAVE_UNALIGNED_ACCESS
++
++#endif /* ! GRUB_TYPES_CPU_HEADER */
+diff --git a/include/grub/riscv64/efi/memory.h b/include/grub/riscv64/efi/memory.h
+new file mode 100644
+index 000000000..c6cb32417
+--- /dev/null
++++ b/include/grub/riscv64/efi/memory.h
+@@ -0,0 +1,6 @@
++#ifndef GRUB_MEMORY_CPU_HEADER
++#include <grub/efi/memory.h>
++
++#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL
++
++#endif /* ! GRUB_MEMORY_CPU_HEADER */
+diff --git a/include/grub/riscv64/time.h b/include/grub/riscv64/time.h
+new file mode 100644
+index 000000000..20abd648b
+--- /dev/null
++++ b/include/grub/riscv64/time.h
+@@ -0,0 +1,28 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2018  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef KERNEL_CPU_TIME_HEADER
++#define KERNEL_CPU_TIME_HEADER	1
++
++static __inline void
++grub_cpu_idle (void)
 +{
-+  grub_uint32_t code0;		/* Executable code */
-+  grub_uint32_t code1;		/* Executable code */
-+  grub_uint64_t text_offset;	/* Image load offset */
-+  grub_uint64_t res0;		/* reserved */
-+  grub_uint64_t res1;		/* reserved */
-+  grub_uint64_t res2;		/* reserved */
-+  grub_uint64_t res3;		/* reserved */
-+  grub_uint64_t res4;		/* reserved */
-+  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
-+  grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
-+};
++  /* TODO */
++}
 +
-+# define linux_arch_kernel_header linux_riscv_kernel_header
++#endif /* ! KERNEL_CPU_TIME_HEADER */
+diff --git a/include/grub/riscv64/types.h b/include/grub/riscv64/types.h
+new file mode 100644
+index 000000000..c6bcad470
+--- /dev/null
++++ b/include/grub/riscv64/types.h
+@@ -0,0 +1,34 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2018  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
 +
-+#endif /* ! GRUB_RISCV64_LINUX_HEADER */
++#ifndef GRUB_TYPES_CPU_HEADER
++#define GRUB_TYPES_CPU_HEADER	1
++
++/* The size of void *.  */
++#define GRUB_TARGET_SIZEOF_VOID_P	8
++
++/* The size of long.  */
++#define GRUB_TARGET_SIZEOF_LONG		8
++
++/* currently only support little-endian.  */
++#undef GRUB_TARGET_WORDS_BIGENDIAN
++
++/* Unaligned accesses can be very slow, so avoid them */
++#undef GRUB_HAVE_UNALIGNED_ACCESS
++
++#endif /* ! GRUB_TYPES_CPU_HEADER */
 -- 
 2.12.3
 
