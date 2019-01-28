@@ -1,40 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1go6Hv-0007lQ-Qa
-	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:19 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:49110)
+	id 1go6ZI-0001ix-JH
+	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2019 08:03:16 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:52533)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1go6Hs-0007iG-3a
-	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:17 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1go6ZF-0001im-MM
+	for grub-devel@gnu.org; Mon, 28 Jan 2019 08:03:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1go6Hp-00040G-DO
-	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:15 -0500
-Received: from mx2.suse.de ([195.135.220.15]:60082 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1go6Hn-0003X4-Ex
-	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:13 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 642C0AF18;
-	Mon, 28 Jan 2019 12:44:49 +0000 (UTC)
-From: Alexander Graf <agraf@suse.de>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>, rickchen36@gmail.com,
-	David Abdurachmanov <david.abdurachmanov@gmail.com>,
-	Andreas Schwab <schwab@suse.de>, greentime <greentime@andestech.com>,
-	leif.lindholm@linaro.org, atish.patra@wdc.com,
-	Michael Chang <mchang@suse.com>,
-	Alistair Francis <Alistair.Francis@wdc.com>,
-	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
-	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
-Subject: [PATCH v5 08/11] RISC-V: Add auxiliary files
-Date: Mon, 28 Jan 2019 13:44:44 +0100
-Message-Id: <20190128124447.81028-9-agraf@suse.de>
-X-Mailer: git-send-email 2.12.3
-In-Reply-To: <20190128124447.81028-1-agraf@suse.de>
-References: <20190128124447.81028-1-agraf@suse.de>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+	(envelope-from <dkiper@net-space.pl>) id 1go6ZE-0001Z0-OK
+	for grub-devel@gnu.org; Mon, 28 Jan 2019 08:03:13 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:51709)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1go6ZE-0001Yg-DC
+	for grub-devel@gnu.org; Mon, 28 Jan 2019 08:03:12 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52694 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S904307AbfA1NDK (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 28 Jan 2019 14:03:10 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Mon, 28 Jan 2019 14:03:07 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Alexander Graf <agraf@suse.de>
+Cc: grub-devel@gnu.org, Leif Lindholm <leif.lindholm@linaro.org>,
+	Peter Jones <pjones@redhat.com>, Jon Masters <jcm@redhat.com>
+Subject: Re: [PATCH v5 2/3] mkimage: Align efi sections on 4k boundary
+Message-ID: <20190128130307.qtkpmzx5aemlv4fi@tomti.i.net-space.pl>
+References: <20190125114516.12127-1-agraf@suse.de>
+	<20190125114516.12127-3-agraf@suse.de>
+	<20190128122215.px3ws2iijevnglf6@tomti.i.net-space.pl>
+	<56849721-2276-5477-9493-146b75f06706@suse.de>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <56849721-2276-5477-9493-146b75f06706@suse.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,428 +47,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jan 2019 12:45:18 -0000
+X-List-Received-Date: Mon, 28 Jan 2019 13:03:15 -0000
 
-To support a new architecture we need to provide a few helper functions
-for memory, cache, timer, etc support.
+On Mon, Jan 28, 2019 at 01:33:33PM +0100, Alexander Graf wrote:
+> On 28.01.19 13:22, Daniel Kiper wrote:
+> > On Fri, Jan 25, 2019 at 12:45:15PM +0100, Alexander Graf wrote:
+> >> There is UEFI firmware popping up in the wild now that implements stricter
+> >> permission checks using NX and write protect page table entry bits.
+> >>
+> >> This means that firmware now may fail to load binaries if its individual
+> >> sections are not page aligned, as otherwise it can not ensure permission
+> >> boundaries.
+> >>
+> >> So let's bump all efi section alignments up to 4k (EFI page size). That way
+> >> we will stay compatible going forward.
+> >>
+> >> Unfortunately our internals can't deal very well with a mismatch of alignment
+> >> between the virtual and file offsets, so we have to also pad our target
+> >> binary a bit.
+> >>
+> >> Signed-off-by: Alexander Graf <agraf@suse.de>
+> >>
+> >> ---
+> >>
+> >> v4 -> v5:
+> >>
+> >>   - Use GRUB_EFI_PAGE_SIZE
+> >>   - Add include to have above const defined
+> >> ---
+> >>  include/grub/efi/pe32.h | 10 ++++++++--
+> >>  1 file changed, 8 insertions(+), 2 deletions(-)
+> >>
+> >> diff --git a/include/grub/efi/pe32.h b/include/grub/efi/pe32.h
+> >> index 7d44732d2..fe8a85ce6 100644
+> >> --- a/include/grub/efi/pe32.h
+> >> +++ b/include/grub/efi/pe32.h
+> >> @@ -20,6 +20,7 @@
+> >>  #define GRUB_EFI_PE32_HEADER	1
+> >>
+> >>  #include <grub/types.h>
+> >> +#include <grub/efi/memory.h>
+> >>
+> >>  /* The MSDOS compatibility stub. This was copied from the output of
+> >>     objcopy, and it is not necessary to care about what this means.  */
+> >> @@ -50,8 +51,13 @@
+> >>  /* According to the spec, the minimal alignment is 512 bytes...
+> >>     But some examples (such as EFI drivers in the Intel
+> >>     Sample Implementation) use 32 bytes (0x20) instead, and it seems
+> >> -   to be working. For now, GRUB uses 512 bytes for safety.  */
+> >> -#define GRUB_PE32_SECTION_ALIGNMENT	0x200
+> >> +   to be working.
+> >> +
+> >> +   However, there is firmware showing up in the field now with
+> >> +   page alignment constraints to guarantee that page protection
+> >> +   bits take effect. Because we can not easily distinguish between
+> >> +   in-memory and in-file layout, let's bump all alignment to 4k. */
+> >
+> > s/4k/GRUB_EFI_PAGE_SIZE/ By chance GRUB_EFI_PAGE_SIZE is equal to 4k but
+> > there is no requirement for that...
+>
+> There is, it's defined in the spec.
 
-This patch adds the remainders of those. Some bits are still disabled,
-as I couldn't guarantee that we're always running on models / in modes
-where the respective hardware is available.
+It is for currently existing platforms. There is no guarantee that it will
+be the same for new ones. So, I tend to change it to GRUB_EFI_PAGE_SIZE.
+Even if today GRUB_EFI_PAGE_SIZE always equals 4k.
 
-Signed-off-by: Alexander Graf <agraf@suse.de>
+> >> +#define GRUB_PE32_SECTION_ALIGNMENT	GRUB_EFI_PAGE_SIZE
+> >
+> > I am still missing an explanation here why GRUB_PE32_FILE_ALIGNMENT has
+> > to be equal GRUB_PE32_SECTION_ALIGNMENT. And IIRC I have asked about
+> > that in my earlier emails...
+>
+> It is in the comment above exactly those 2 lines. What more do you want?
 
----
+Ahhh... Sorry, I have missed that. Though I would change
+s/Because we/Because currently existing GRUB code/
 
-v2 -> v3:
-
-  - Fix riscv32 target
-
-v3 -> v4:
-
-  - Change copyright from 2013 to 2018
-  - Fix coding style
-  - Resurrect time reading code
-  - Add fence.i for icache flush
-
-v4 -> v5:
-  - Mark grub_arch_sync_dma_caches args as unused
-  - Whitespace fix
----
- grub-core/kern/riscv/cache.c       | 63 +++++++++++++++++++++++++++++++
- grub-core/kern/riscv/cache_flush.S | 44 ++++++++++++++++++++++
- grub-core/kern/riscv/efi/init.c    | 76 ++++++++++++++++++++++++++++++++++++++
- include/grub/riscv32/efi/memory.h  |  6 +++
- include/grub/riscv32/time.h        | 28 ++++++++++++++
- include/grub/riscv32/types.h       | 34 +++++++++++++++++
- include/grub/riscv64/efi/memory.h  |  6 +++
- include/grub/riscv64/time.h        | 28 ++++++++++++++
- include/grub/riscv64/types.h       | 34 +++++++++++++++++
- 9 files changed, 319 insertions(+)
- create mode 100644 grub-core/kern/riscv/cache.c
- create mode 100644 grub-core/kern/riscv/cache_flush.S
- create mode 100644 grub-core/kern/riscv/efi/init.c
- create mode 100644 include/grub/riscv32/efi/memory.h
- create mode 100644 include/grub/riscv32/time.h
- create mode 100644 include/grub/riscv32/types.h
- create mode 100644 include/grub/riscv64/efi/memory.h
- create mode 100644 include/grub/riscv64/time.h
- create mode 100644 include/grub/riscv64/types.h
-
-diff --git a/grub-core/kern/riscv/cache.c b/grub-core/kern/riscv/cache.c
-new file mode 100644
-index 000000000..47777a033
---- /dev/null
-+++ b/grub-core/kern/riscv/cache.c
-@@ -0,0 +1,63 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/cache.h>
-+#include <grub/misc.h>
-+
-+static grub_int64_t dlinesz;
-+static grub_int64_t ilinesz;
-+
-+/* Prototypes for asm functions. */
-+void grub_arch_clean_dcache_range (grub_addr_t beg, grub_addr_t end,
-+				   grub_size_t line_size);
-+void grub_arch_invalidate_icache_range (grub_addr_t beg, grub_addr_t end,
-+					grub_size_t line_size);
-+
-+static void
-+probe_caches (void)
-+{
-+  /* TODO */
-+  dlinesz = 32;
-+  ilinesz = 32;
-+}
-+
-+void
-+grub_arch_sync_caches (void *address, grub_size_t len)
-+{
-+  grub_size_t start, end, max_align;
-+
-+  if (dlinesz == 0)
-+    probe_caches();
-+  if (dlinesz == 0)
-+    grub_fatal ("Unknown cache line size!");
-+
-+  max_align = dlinesz > ilinesz ? dlinesz : ilinesz;
-+
-+  start = ALIGN_DOWN ((grub_size_t) address, max_align);
-+  end = ALIGN_UP ((grub_size_t) address + len, max_align);
-+
-+  grub_arch_clean_dcache_range (start, end, dlinesz);
-+  grub_arch_invalidate_icache_range (start, end, ilinesz);
-+}
-+
-+void
-+grub_arch_sync_dma_caches (volatile void *address __attribute__((unused)),
-+			   grub_size_t len __attribute__((unused)))
-+{
-+  /* DMA incoherent devices not supported yet */
-+}
-diff --git a/grub-core/kern/riscv/cache_flush.S b/grub-core/kern/riscv/cache_flush.S
-new file mode 100644
-index 000000000..41de6e411
---- /dev/null
-+++ b/grub-core/kern/riscv/cache_flush.S
-@@ -0,0 +1,44 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/symbol.h>
-+
-+	.file	"cache_flush.S"
-+	.text
-+
-+/*
-+ * Simple cache maintenance functions
-+ */
-+
-+/*
-+ * a0 - *beg (inclusive)
-+ * a1 - *end (exclusive)
-+ * a2 - line size
-+*/
-+FUNCTION(grub_arch_clean_dcache_range)
-+	/* TODO */
-+	ret
-+
-+/*
-+ * a0 - *beg (inclusive)
-+ * a1 - *end (exclusive)
-+ * a2 - line size
-+ */
-+FUNCTION(grub_arch_invalidate_icache_range)
-+	fence.i
-+	ret
-diff --git a/grub-core/kern/riscv/efi/init.c b/grub-core/kern/riscv/efi/init.c
-new file mode 100644
-index 000000000..dd446ffd1
---- /dev/null
-+++ b/grub-core/kern/riscv/efi/init.c
-@@ -0,0 +1,76 @@
-+/* init.c - initialize a riscv-based EFI system */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018 Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/env.h>
-+#include <grub/kernel.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
-+#include <grub/time.h>
-+#include <grub/efi/efi.h>
-+#include <grub/loader.h>
-+
-+static grub_uint64_t timer_frequency_in_khz;
-+
-+static grub_uint64_t
-+grub_efi_get_time_ms (void)
-+{
-+  grub_uint64_t tmr;
-+
-+#if __riscv_xlen == 64
-+  asm volatile ("rdcycle %0" : "=r" (tmr));
-+#else
-+  grub_uint32_t lo, hi, tmp;
-+  asm volatile (
-+    "1:\n"
-+    "rdcycleh %0\n"
-+    "rdcycle %1\n"
-+    "rdcycleh %2\n"
-+    "bne %0, %2, 1b"
-+    : "=&r" (hi), "=&r" (lo), "=&r" (tmp));
-+  tmr = ((u64)hi << 32) | lo;
-+#endif
-+
-+  return tmr / timer_frequency_in_khz;
-+}
-+
-+void
-+grub_machine_init (void)
-+{
-+  grub_uint64_t time_before, time_after;
-+
-+  grub_efi_init ();
-+
-+  /* Calculate timer frequency */
-+  timer_frequency_in_khz = 1;
-+  time_before = grub_efi_get_time_ms();
-+  grub_efi_stall(1000);
-+  time_after = grub_efi_get_time_ms();
-+  timer_frequency_in_khz = time_after - time_before;
-+
-+  grub_install_get_time_ms (grub_efi_get_time_ms);
-+}
-+
-+void
-+grub_machine_fini (int flags)
-+{
-+  if (!(flags & GRUB_LOADER_FLAG_NORETURN))
-+    return;
-+
-+  grub_efi_fini ();
-+}
-diff --git a/include/grub/riscv32/efi/memory.h b/include/grub/riscv32/efi/memory.h
-new file mode 100644
-index 000000000..e61c474ff
---- /dev/null
-+++ b/include/grub/riscv32/efi/memory.h
-@@ -0,0 +1,6 @@
-+#ifndef GRUB_MEMORY_CPU_HEADER
-+#include <grub/efi/memory.h>
-+
-+#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffUL
-+
-+#endif /* ! GRUB_MEMORY_CPU_HEADER */
-diff --git a/include/grub/riscv32/time.h b/include/grub/riscv32/time.h
-new file mode 100644
-index 000000000..20abd648b
---- /dev/null
-+++ b/include/grub/riscv32/time.h
-@@ -0,0 +1,28 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef KERNEL_CPU_TIME_HEADER
-+#define KERNEL_CPU_TIME_HEADER	1
-+
-+static __inline void
-+grub_cpu_idle (void)
-+{
-+  /* TODO */
-+}
-+
-+#endif /* ! KERNEL_CPU_TIME_HEADER */
-diff --git a/include/grub/riscv32/types.h b/include/grub/riscv32/types.h
-new file mode 100644
-index 000000000..fac57a752
---- /dev/null
-+++ b/include/grub/riscv32/types.h
-@@ -0,0 +1,34 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_TYPES_CPU_HEADER
-+#define GRUB_TYPES_CPU_HEADER	1
-+
-+/* The size of void *.  */
-+#define GRUB_TARGET_SIZEOF_VOID_P	4
-+
-+/* The size of long.  */
-+#define GRUB_TARGET_SIZEOF_LONG		4
-+
-+/* currently only support little-endian.  */
-+#undef GRUB_TARGET_WORDS_BIGENDIAN
-+
-+/* Unaligned accesses can be very slow, so avoid them */
-+#undef GRUB_HAVE_UNALIGNED_ACCESS
-+
-+#endif /* ! GRUB_TYPES_CPU_HEADER */
-diff --git a/include/grub/riscv64/efi/memory.h b/include/grub/riscv64/efi/memory.h
-new file mode 100644
-index 000000000..c6cb32417
---- /dev/null
-+++ b/include/grub/riscv64/efi/memory.h
-@@ -0,0 +1,6 @@
-+#ifndef GRUB_MEMORY_CPU_HEADER
-+#include <grub/efi/memory.h>
-+
-+#define GRUB_EFI_MAX_USABLE_ADDRESS 0xffffffffffffULL
-+
-+#endif /* ! GRUB_MEMORY_CPU_HEADER */
-diff --git a/include/grub/riscv64/time.h b/include/grub/riscv64/time.h
-new file mode 100644
-index 000000000..20abd648b
---- /dev/null
-+++ b/include/grub/riscv64/time.h
-@@ -0,0 +1,28 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef KERNEL_CPU_TIME_HEADER
-+#define KERNEL_CPU_TIME_HEADER	1
-+
-+static __inline void
-+grub_cpu_idle (void)
-+{
-+  /* TODO */
-+}
-+
-+#endif /* ! KERNEL_CPU_TIME_HEADER */
-diff --git a/include/grub/riscv64/types.h b/include/grub/riscv64/types.h
-new file mode 100644
-index 000000000..c6bcad470
---- /dev/null
-+++ b/include/grub/riscv64/types.h
-@@ -0,0 +1,34 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_TYPES_CPU_HEADER
-+#define GRUB_TYPES_CPU_HEADER	1
-+
-+/* The size of void *.  */
-+#define GRUB_TARGET_SIZEOF_VOID_P	8
-+
-+/* The size of long.  */
-+#define GRUB_TARGET_SIZEOF_LONG		8
-+
-+/* currently only support little-endian.  */
-+#undef GRUB_TARGET_WORDS_BIGENDIAN
-+
-+/* Unaligned accesses can be very slow, so avoid them */
-+#undef GRUB_HAVE_UNALIGNED_ACCESS
-+
-+#endif /* ! GRUB_TYPES_CPU_HEADER */
--- 
-2.12.3
-
+Daniel
 
