@@ -1,20 +1,20 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1go6Hj-0007Zr-Nx
-	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:07 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:49031)
+	id 1go6Hk-0007bC-W4
+	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:09 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:49048)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1go6Hf-0007TE-Ph
-	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:06 -0500
+	(envelope-from <agraf@suse.de>) id 1go6Hh-0007V3-2f
+	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:07 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1go6Hc-0003b0-7v
-	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:03 -0500
-Received: from mx2.suse.de ([195.135.220.15]:60074 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1go6Hc-0003bB-8m
+	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:05 -0500
+Received: from mx2.suse.de ([195.135.220.15]:60078 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1go6Ha-0003U0-Ah
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1go6Ha-0003UO-CM
 	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:00 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 9CA06AE28;
+	by mx1.suse.de (Postfix) with ESMTP id AD07AAF00;
 	Mon, 28 Jan 2019 12:44:48 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
@@ -26,9 +26,9 @@ Cc: Daniel Kiper <dkiper@net-space.pl>, rickchen36@gmail.com,
 	Alistair Francis <Alistair.Francis@wdc.com>,
 	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
 	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
-Subject: [PATCH v5 07/11] RISC-V: Add awareness for RISC-V reloations
-Date: Mon, 28 Jan 2019 13:44:43 +0100
-Message-Id: <20190128124447.81028-8-agraf@suse.de>
+Subject: [PATCH v5 10/11] RISC-V: Add to build system
+Date: Mon, 28 Jan 2019 13:44:46 +0100
+Message-Id: <20190128124447.81028-11-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20190128124447.81028-1-agraf@suse.de>
 References: <20190128124447.81028-1-agraf@suse.de>
@@ -46,779 +46,741 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Jan 2019 12:45:06 -0000
+X-List-Received-Date: Mon, 28 Jan 2019 12:45:07 -0000
 
-This patch adds awareness of RISC-V relocations throughout the grub tools
-as well as dynamic linkage and elf->PE relocation conversion support.
+This patch adds support for RISC-V to the grub build system. With this
+patch, I can successfully build grub on RISC-V as a UEFI application.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
+Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+Reviewed-by: Bin Meng <bmeng.cn@gmail.com>
+Tested-by: Bin Meng <bmeng.cn@gmail.com>
 
 ---
 
 v2 -> v3:
 
   - Fix riscv32 target
-
-v3 -> v4:
-
-  - Change copyright from 2013 to 2018
-  - Add spec reference
-
-v4 -> v5:
-
-  - Add spec link to mkimagexx.c
-  - Remove curly braces
 ---
- grub-core/kern/dl.c         |   6 +-
- grub-core/kern/riscv/dl.c   | 340 ++++++++++++++++++++++++++++++++++++++++++++
- include/grub/dl.h           |   6 +-
- util/grub-mkimagexx.c       | 259 +++++++++++++++++++++++++++++++++
- util/grub-module-verifier.c |  56 ++++++++
- 5 files changed, 662 insertions(+), 5 deletions(-)
- create mode 100644 grub-core/kern/riscv/dl.c
+ configure.ac                 | 28 ++++++++++++++++++++++++++--
+ gentpl.py                    | 11 +++++++----
+ grub-core/Makefile.am        | 12 ++++++++++++
+ grub-core/Makefile.core.def  | 29 +++++++++++++++++++++++++++++
+ grub-core/commands/file.c    | 14 +++++++++++++-
+ grub-core/kern/compiler-rt.c |  6 ++++--
+ grub-core/kern/efi/mm.c      |  2 +-
+ grub-core/kern/emu/cache.c   |  6 ++++++
+ grub-core/kern/emu/cache_s.S |  1 +
+ grub-core/kern/emu/lite.c    |  2 ++
+ grub-core/lib/efi/halt.c     |  3 ++-
+ grub-core/lib/setjmp.S       |  2 ++
+ include/grub/compiler-rt.h   | 12 ++++++++----
+ include/grub/efi/api.h       |  3 ++-
+ include/grub/efi/efi.h       |  2 +-
+ include/grub/misc.h          |  3 ++-
+ include/grub/util/install.h  |  2 ++
+ util/grub-install-common.c   |  2 ++
+ util/grub-install.c          | 28 ++++++++++++++++++++++++++++
+ util/grub-mknetdir.c         |  4 +++-
+ util/grub-mkrescue.c         | 16 +++++++++++++++-
+ util/mkimage.c               | 32 ++++++++++++++++++++++++++++++++
+ 22 files changed, 200 insertions(+), 20 deletions(-)
 
-diff --git a/grub-core/kern/dl.c b/grub-core/kern/dl.c
-index f8d58f029..48eb5e7b6 100644
---- a/grub-core/kern/dl.c
-+++ b/grub-core/kern/dl.c
-@@ -225,7 +225,7 @@ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
-   unsigned i;
-   const Elf_Shdr *s;
-   grub_size_t tsize = 0, talign = 1;
--#if !defined (__i386__) && !defined (__x86_64__)
-+#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv)
-   grub_size_t tramp;
-   grub_size_t got;
-   grub_err_t err;
-@@ -241,7 +241,7 @@ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
- 	talign = s->sh_addralign;
-     }
+diff --git a/configure.ac b/configure.ac
+index 81a19afd5..e36195266 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -104,6 +104,12 @@ case "$target_cpu" in
+   aarch64*)
+ 		target_cpu=arm64
+ 		;;
++  riscv32*)
++		target_cpu=riscv32
++		;;
++  riscv64*)
++		target_cpu=riscv64
++		;;
+ esac
  
--#if !defined (__i386__) && !defined (__x86_64__)
-+#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv)
-   err = grub_arch_dl_get_tramp_got_size (e, &tramp, &got);
-   if (err)
-     return err;
-@@ -304,7 +304,7 @@ grub_dl_load_segments (grub_dl_t mod, const Elf_Ehdr *e)
- 	  mod->segment = seg;
- 	}
-     }
--#if !defined (__i386__) && !defined (__x86_64__)
-+#if !defined (__i386__) && !defined (__x86_64__) && !defined(__riscv)
-   ptr = (char *) ALIGN_UP ((grub_addr_t) ptr, GRUB_ARCH_DL_TRAMP_ALIGN);
-   mod->tramp = ptr;
-   mod->trampptr = ptr;
-diff --git a/grub-core/kern/riscv/dl.c b/grub-core/kern/riscv/dl.c
-new file mode 100644
-index 000000000..6fb8385ef
---- /dev/null
-+++ b/grub-core/kern/riscv/dl.c
-@@ -0,0 +1,340 @@
-+/* dl.c - arch-dependent part of loadable module support */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2018  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/dl.h>
-+#include <grub/elf.h>
-+#include <grub/misc.h>
-+#include <grub/err.h>
-+#include <grub/mm.h>
-+#include <grub/i18n.h>
-+
-+/*
-+ * Instructions and instruction encoding are documented in the RISC-V
-+ * specification. This file is based on version 2.2:
-+ *
-+ * https://github.com/riscv/riscv-isa-manual/blob/master/release/riscv-spec-v2.2.pdf
-+ */
-+#define LDR 0x58000050
-+#define BR 0xd61f0200
-+
-+/*
-+ * Check if EHDR is a valid ELF header.
-+ */
-+grub_err_t
-+grub_arch_dl_check_header (void *ehdr)
-+{
-+  Elf_Ehdr *e = ehdr;
-+
-+  /* Check the magic numbers.  */
-+  if (e->e_ident[EI_DATA] != ELFDATA2LSB || e->e_machine != EM_RISCV)
-+    return grub_error (GRUB_ERR_BAD_OS,
-+		       N_("invalid arch-dependent ELF magic"));
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+#pragma GCC diagnostic ignored "-Wcast-align"
-+
-+/* Relocate symbols. */
-+grub_err_t
-+grub_arch_dl_relocate_symbols (grub_dl_t mod, void *ehdr,
-+			       Elf_Shdr *s, grub_dl_segment_t seg)
-+{
-+  Elf_Rel *rel, *max;
-+
-+  for (rel = (Elf_Rel *) ((char *) ehdr + s->sh_offset),
-+	 max = (Elf_Rel *) ((char *) rel + s->sh_size);
-+       rel < max;
-+       rel = (Elf_Rel *) ((char *) rel + s->sh_entsize))
-+    {
-+      Elf_Sym *sym;
-+      void *place;
-+      grub_size_t sym_addr;
-+
-+      if (rel->r_offset >= seg->size)
-+	return grub_error (GRUB_ERR_BAD_MODULE,
-+			   "reloc offset is out of the segment");
-+
-+      sym = (Elf_Sym *) ((char *) mod->symtab
-+			 + mod->symsize * ELF_R_SYM (rel->r_info));
-+
-+      sym_addr = sym->st_value;
-+      if (s->sh_type == SHT_RELA)
-+	sym_addr += ((Elf_Rela *) rel)->r_addend;
-+
-+      place = (void *) ((grub_addr_t) seg->addr + rel->r_offset);
-+
-+      switch (ELF_R_TYPE (rel->r_info))
-+	{
-+	case R_RISCV_32:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+
-+	    grub_dprintf ("dl", "  reloc_abs32 %p => 0x%016llx\n",
-+			  place, (unsigned long long) sym_addr);
-+
-+	    *abs_place = (grub_uint32_t) sym_addr;
-+	  }
-+	  break;
-+	case R_RISCV_64:
-+	  {
-+	    grub_size_t *abs_place = place;
-+
-+	    grub_dprintf ("dl", "  reloc_abs64 %p => 0x%016llx\n",
-+			  place, (unsigned long long) sym_addr);
-+
-+	    *abs_place = (grub_size_t) sym_addr;
-+	  }
-+	  break;
-+
-+	case R_RISCV_ADD8:
-+	  {
-+	    grub_uint8_t *abs_place = place;
-+
-+	    *abs_place += (grub_uint8_t) sym_addr;
-+	  }
-+	  break;
-+	case R_RISCV_ADD16:
-+	  {
-+	    grub_uint16_t *abs_place = place;
-+
-+	    *abs_place += (grub_uint16_t) sym_addr;
-+	  }
-+	  break;
-+	case R_RISCV_ADD32:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+
-+	    *abs_place += (grub_uint32_t) sym_addr;
-+	  }
-+	  break;
-+	case R_RISCV_ADD64:
-+	  {
-+	    grub_size_t *abs_place = place;
-+
-+	    *abs_place += (grub_size_t) sym_addr;
-+	  }
-+	  break;
-+
-+	case R_RISCV_SUB8:
-+	  {
-+	    grub_uint8_t *abs_place = place;
-+
-+	    *abs_place -= (grub_uint8_t) sym_addr;
-+	  }
-+	  break;
-+	case R_RISCV_SUB16:
-+	  {
-+	    grub_uint16_t *abs_place = place;
-+
-+	    *abs_place -= (grub_uint16_t) sym_addr;
-+	  }
-+	  break;
-+	case R_RISCV_SUB32:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+
-+	    *abs_place -= (grub_uint32_t) sym_addr;
-+	  }
-+	  break;
-+	case R_RISCV_SUB64:
-+	  {
-+	    grub_size_t *abs_place = place;
-+
-+	    *abs_place -= (grub_size_t) sym_addr;
-+	  }
-+	  break;
-+
-+	case R_RISCV_BRANCH:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-+	    grub_uint32_t imm12 = (off & 0x1000) << (31 - 12);
-+	    grub_uint32_t imm11 = (off & 0x800) >> (11 - 7);
-+	    grub_uint32_t imm10_5 = (off & 0x7e0) << (30 - 10);
-+	    grub_uint32_t imm4_1 = (off & 0x1e) << (11 - 4);
-+	    *abs_place = (*abs_place & 0x1fff07f)
-+			 | imm12 | imm11 | imm10_5 | imm4_1;
-+	  }
-+	  break;
-+
-+	case R_RISCV_JAL:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-+	    grub_uint32_t imm20 = (off & 0x100000) << (31 - 20);
-+	    grub_uint32_t imm19_12 = (off & 0xff000);
-+	    grub_uint32_t imm11 = (off & 0x800) << (20 - 11);
-+	    grub_uint32_t imm10_1 = (off & 0x7fe) << (30 - 10);
-+	    *abs_place = (*abs_place & 0xfff)
-+			 | imm20 | imm19_12 | imm11 | imm10_1;
-+	  }
-+	  break;
-+
-+	case R_RISCV_CALL:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-+	    grub_uint32_t hi20, lo12;
-+
-+	    if (off != (grub_int32_t) off)
-+	      return grub_error (GRUB_ERR_BAD_MODULE, "relocation overflow");
-+
-+	    hi20 = (off + 0x800) & 0xfffff000;
-+	    lo12 = (off - hi20) & 0xfff;
-+	    abs_place[0] = (abs_place[0] & 0xfff) | hi20;
-+	    abs_place[1] = (abs_place[1] & 0xfffff) | (lo12 << 20);
-+	  }
-+	  break;
-+
-+	case R_RISCV_RVC_BRANCH:
-+	  {
-+	    grub_uint16_t *abs_place = place;
-+	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-+	    grub_uint16_t imm8 = (off & 0x100) << (12 - 8);
-+	    grub_uint16_t imm7_6 = (off & 0xc0) >> (6 - 5);
-+	    grub_uint16_t imm5 = (off & 0x20) >> (5 - 2);
-+	    grub_uint16_t imm4_3 = (off & 0x18) << (12 - 5);
-+	    grub_uint16_t imm2_1 = (off & 0x6) << (12 - 10);
-+	    *abs_place = (*abs_place & 0xe383)
-+			 | imm8 | imm7_6 | imm5 | imm4_3 | imm2_1;
-+	  }
-+	  break;
-+
-+	case R_RISCV_RVC_JUMP:
-+	  {
-+	    grub_uint16_t *abs_place = place;
-+	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-+	    grub_uint16_t imm11 = (off & 0x800) << (12 - 11);
-+	    grub_uint16_t imm10 = (off & 0x400) >> (10 - 8);
-+	    grub_uint16_t imm9_8 = (off & 0x300) << (12 - 11);
-+	    grub_uint16_t imm7 = (off & 0x80) >> (7 - 6);
-+	    grub_uint16_t imm6 = (off & 0x40) << (12 - 11);
-+	    grub_uint16_t imm5 = (off & 0x20) >> (5 - 2);
-+	    grub_uint16_t imm4 = (off & 0x10) << (12 - 5);
-+	    grub_uint16_t imm3_1 = (off & 0xe) << (12 - 10);
-+	    *abs_place = ((*abs_place & 0xe003)
-+			  | imm11 | imm10 | imm9_8 | imm7 | imm6
-+			  | imm5 | imm4 | imm3_1);
-+	  }
-+	  break;
-+
-+	case R_RISCV_PCREL_HI20:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_ssize_t off = sym_addr - (grub_addr_t) place;
-+	    grub_int32_t hi20;
-+
-+	    if (off != (grub_int32_t)off)
-+	      return grub_error (GRUB_ERR_BAD_MODULE, "relocation overflow");
-+
-+	    hi20 = (off + 0x800) & 0xfffff000;
-+	    *abs_place = (*abs_place & 0xfff) | hi20;
-+	  }
-+	break;
-+
-+	case R_RISCV_PCREL_LO12_I:
-+	case R_RISCV_PCREL_LO12_S:
-+	  {
-+	    grub_uint32_t *t32 = place;
-+	    Elf_Rela *rel2;
-+	    /* Search backwards for matching HI20 reloc.  */
-+	    for (rel2 = (Elf_Rela *) ((char *) rel - s->sh_entsize);
-+		    (unsigned long)rel2 >= ((unsigned long)ehdr + s->sh_offset);
-+		    rel2 = (Elf_Rela *) ((char *) rel2 - s->sh_entsize))
-+	      {
-+		Elf_Addr rel2_info;
-+		Elf_Addr rel2_offset;
-+		Elf_Addr rel2_sym_addr;
-+		Elf_Addr rel2_loc;
-+		grub_ssize_t rel2_off;
-+		grub_ssize_t off;
-+		Elf_Sym *sym2;
-+
-+		rel2_offset = rel2->r_offset;
-+		rel2_info = rel2->r_info;
-+		rel2_loc = (grub_addr_t) seg->addr + rel2_offset;
-+
-+		if (ELF_R_TYPE (rel2_info) == R_RISCV_PCREL_HI20
-+		    && rel2_loc == sym_addr)
-+		  {
-+		    sym2 = (Elf_Sym *) ((char *) mod->symtab
-+				+ mod->symsize * ELF_R_SYM (rel2->r_info));
-+		    rel2_sym_addr = sym2->st_value;
-+		    if (s->sh_type == SHT_RELA)
-+		      rel2_sym_addr += ((Elf_Rela *) rel2)->r_addend;
-+
-+		    rel2_off = rel2_sym_addr - rel2_loc;
-+		    off = rel2_off - ((rel2_off + 0x800) & 0xfffff000);
-+
-+		    if (ELF_R_TYPE (rel->r_info) == R_RISCV_PCREL_LO12_I)
-+		      *t32 = (*t32 & 0xfffff) | (off & 0xfff) << 20;
-+		    else
-+		      {
-+			grub_uint32_t imm11_5 = (off & 0xfe0) << (31 - 11);
-+			grub_uint32_t imm4_0 = (off & 0x1f) << (11 - 4);
-+			*t32 = (*t32 & 0x1fff07f) | imm11_5 | imm4_0;
-+		      }
-+		    break;
-+		  }
-+	      }
-+	    if ((unsigned long)rel2 < ((unsigned long)ehdr + s->sh_offset))
-+	      return grub_error (GRUB_ERR_BAD_MODULE, "cannot find matching HI20 relocation");
-+	  }
-+	  break;
-+
-+	case R_RISCV_HI20:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    *abs_place = (*abs_place & 0xfff) |
-+			 (((grub_int32_t) sym_addr + 0x800) & 0xfffff000);
-+	  }
-+	  break;
-+
-+	case R_RISCV_LO12_I:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_int32_t lo12 = (grub_int32_t) sym_addr -
-+				(((grub_int32_t) sym_addr + 0x800) & 0xfffff000);
-+	    *abs_place = (*abs_place & 0xfffff) | ((lo12 & 0xfff) << 20);
-+	  }
-+	  break;
-+
-+	case R_RISCV_LO12_S:
-+	  {
-+	    grub_uint32_t *abs_place = place;
-+	    grub_int32_t lo12 = (grub_int32_t) sym_addr -
-+				(((grub_int32_t) sym_addr + 0x800) & 0xfffff000);
-+	    grub_uint32_t imm11_5 = (lo12 & 0xfe0) << (31 - 11);
-+	    grub_uint32_t imm4_0 = (lo12 & 0x1f) << (11 - 4);
-+	    *abs_place = (*abs_place & 0x1fff07f) | imm11_5 | imm4_0;
-+	  }
-+	  break;
-+
-+	case R_RISCV_RELAX:
-+	  break;
-+	default:
-+	  return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+			     N_("relocation 0x%x is not implemented yet"),
-+			     ELF_R_TYPE (rel->r_info));
-+	}
-+    }
-+
-+  return GRUB_ERR_NONE;
-+}
-diff --git a/include/grub/dl.h b/include/grub/dl.h
-index fee27a14c..f03c03561 100644
---- a/include/grub/dl.h
-+++ b/include/grub/dl.h
-@@ -292,12 +292,14 @@ grub_arch_dl_get_tramp_got_size (const void *ehdr, grub_size_t *tramp,
- 				 grub_size_t *got);
- #endif
+ # Specify the platform (such as firmware).
+@@ -127,6 +133,8 @@ if test "x$with_platform" = x; then
+     ia64-*) platform=efi ;;
+     arm-*) platform=uboot ;;
+     arm64-*) platform=efi ;;
++    riscv32-*) platform=efi ;;
++    riscv64-*) platform=efi ;;
+     *)
+       AC_MSG_WARN([unsupported CPU: "$target_cpu" - only building utilities])
+       platform=none
+@@ -175,6 +183,8 @@ case "$target_cpu"-"$platform" in
+   arm-coreboot) ;;
+   arm-efi) ;;
+   arm64-efi) ;;
++  riscv32-efi) ;;
++  riscv64-efi) ;;
+   *-emu) ;;
+   *-none) ;;
+   *) AC_MSG_ERROR([platform "$platform" is not supported for target CPU "$target_cpu"]) ;;
+@@ -828,6 +838,16 @@ if test x"$platform" != xemu ; then
+        AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+ 		         [grub_cv_target_cc_soft_float="-mgeneral-regs-only"], [])
+     fi
++    if test "x$target_cpu" = xriscv32; then
++       CFLAGS="$TARGET_CFLAGS -march=rv32imac -mabi=ilp32 -Werror"
++       AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
++		         [grub_cv_target_cc_soft_float="-march=rv32imac -mabi=ilp32"], [])
++    fi
++    if test "x$target_cpu" = xriscv64; then
++       CFLAGS="$TARGET_CFLAGS -march=rv64imac -mabi=lp64 -Werror"
++       AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
++		         [grub_cv_target_cc_soft_float="-march=rv64imac -mabi=lp64"], [])
++    fi
+     if test "x$target_cpu" = xia64; then
+        CFLAGS="$TARGET_CFLAGS -mno-inline-float-divide -mno-inline-sqrt -Werror"
+        AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[]], [[]])],
+@@ -1143,7 +1163,7 @@ AC_SUBST(TARGET_LDFLAGS_OLDMAGIC)
  
--#if defined (__powerpc__) || defined (__mips__) || defined (__arm__)
-+#if defined (__powerpc__) || defined (__mips__) || defined (__arm__) || \
-+    (defined(__riscv) && (__riscv_xlen == 32))
- #define GRUB_ARCH_DL_TRAMP_ALIGN 4
- #define GRUB_ARCH_DL_GOT_ALIGN 4
- #endif
+ LDFLAGS="$TARGET_LDFLAGS"
  
--#if defined (__aarch64__) || defined (__sparc__)
-+#if defined (__aarch64__) || defined (__sparc__) || \
-+    (defined(__riscv) && (__riscv_xlen == 64))
- #define GRUB_ARCH_DL_TRAMP_ALIGN 8
- #define GRUB_ARCH_DL_GOT_ALIGN 8
- #endif
-diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-index e94a721b4..c04f17d4e 100644
---- a/util/grub-mkimagexx.c
-+++ b/util/grub-mkimagexx.c
-@@ -1226,6 +1226,196 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
- 		 break;
- 	       }
- #endif /* MKIMAGE_ELF32 */
-+	     case EM_RISCV:
-+	       {
-+		 grub_uint64_t *t64 = (grub_uint64_t *) target;
-+		 grub_uint32_t *t32 = (grub_uint32_t *) target;
-+		 grub_uint16_t *t16 = (grub_uint16_t *) target;
-+		 grub_uint8_t *t8 = (grub_uint8_t *) target;
-+		 grub_int64_t off = (long)sym_addr - target_section_addr - offset
-+				    - image_target->vaddr_offset;
+-if test "$target_cpu" = x86_64 || test "$target_cpu" = sparc64 ; then
++if test "$target_cpu" = x86_64 || test "$target_cpu" = sparc64 || test "$target_cpu" = riscv64 ; then
+   # Use large model to support 4G memory
+   AC_CACHE_CHECK([whether option -mcmodel=large works], grub_cv_cc_mcmodel, [
+     CFLAGS="$TARGET_CFLAGS -mcmodel=large"
+@@ -1153,7 +1173,7 @@ if test "$target_cpu" = x86_64 || test "$target_cpu" = sparc64 ; then
+   ])
+   if test "x$grub_cv_cc_mcmodel" = xyes; then
+     TARGET_CFLAGS="$TARGET_CFLAGS -mcmodel=large"
+-  elif test "$target_cpu" = sparc64; then
++  elif test "$target_cpu" = sparc64 || test "$target_cpu" = riscv64; then
+     TARGET_CFLAGS="$TARGET_CFLAGS -mcmodel=medany"
+   fi
+ fi
+@@ -1916,6 +1936,10 @@ AM_CONDITIONAL([COND_arm_coreboot], [test x$target_cpu = xarm -a x$platform = xc
+ AM_CONDITIONAL([COND_arm_efi], [test x$target_cpu = xarm -a x$platform = xefi])
+ AM_CONDITIONAL([COND_arm64], [test x$target_cpu = xarm64 ])
+ AM_CONDITIONAL([COND_arm64_efi], [test x$target_cpu = xarm64 -a x$platform = xefi])
++AM_CONDITIONAL([COND_riscv32], [test x$target_cpu = xriscv32 ])
++AM_CONDITIONAL([COND_riscv64], [test x$target_cpu = xriscv64 ])
++AM_CONDITIONAL([COND_riscv32_efi], [test x$target_cpu = xriscv32 -a x$platform = xefi])
++AM_CONDITIONAL([COND_riscv64_efi], [test x$target_cpu = xriscv64 -a x$platform = xefi])
+ 
+ AM_CONDITIONAL([COND_HOST_HURD], [test x$host_kernel = xhurd])
+ AM_CONDITIONAL([COND_HOST_LINUX], [test x$host_kernel = xlinux])
+diff --git a/gentpl.py b/gentpl.py
+index e8439484a..387588c05 100644
+--- a/gentpl.py
++++ b/gentpl.py
+@@ -32,7 +32,7 @@ GRUB_PLATFORMS = [ "emu", "i386_pc", "i386_efi", "i386_qemu", "i386_coreboot",
+                    "mips_loongson", "sparc64_ieee1275",
+                    "powerpc_ieee1275", "mips_arc", "ia64_efi",
+                    "mips_qemu_mips", "arm_uboot", "arm_efi", "arm64_efi",
+-                   "arm_coreboot"]
++                   "arm_coreboot", "riscv32_efi", "riscv64_efi" ]
+ 
+ GROUPS = {}
+ 
+@@ -47,9 +47,12 @@ GROUPS["sparc64"]  = [ "sparc64_ieee1275" ]
+ GROUPS["powerpc"]  = [ "powerpc_ieee1275" ]
+ GROUPS["arm"]      = [ "arm_uboot", "arm_efi", "arm_coreboot" ]
+ GROUPS["arm64"]    = [ "arm64_efi" ]
++GROUPS["riscv32"]  = [ "riscv32_efi" ]
++GROUPS["riscv64"]  = [ "riscv64_efi" ]
+ 
+ # Groups based on firmware
+-GROUPS["efi"]  = [ "i386_efi", "x86_64_efi", "ia64_efi", "arm_efi", "arm64_efi" ]
++GROUPS["efi"]  = [ "i386_efi", "x86_64_efi", "ia64_efi", "arm_efi", "arm64_efi",
++		   "riscv32_efi", "riscv64_efi" ]
+ GROUPS["ieee1275"]   = [ "i386_ieee1275", "sparc64_ieee1275", "powerpc_ieee1275" ]
+ GROUPS["uboot"] = [ "arm_uboot" ]
+ GROUPS["xen"]  = [ "i386_xen", "x86_64_xen" ]
+@@ -76,11 +79,11 @@ GROUPS["terminfomodule"]   = GRUB_PLATFORMS[:];
+ for i in GROUPS["terminfoinkernel"]: GROUPS["terminfomodule"].remove(i)
+ 
+ # Flattened Device Trees (FDT)
+-GROUPS["fdt"] = [ "arm64_efi", "arm_uboot", "arm_efi" ]
++GROUPS["fdt"] = [ "arm64_efi", "arm_uboot", "arm_efi", "riscv32_efi", "riscv64_efi" ]
+ 
+ # Needs software helpers for division
+ # Must match GRUB_DIVISION_IN_SOFTWARE in misc.h
+-GROUPS["softdiv"] = GROUPS["arm"] + ["ia64_efi"]
++GROUPS["softdiv"] = GROUPS["arm"] + ["ia64_efi"] + GROUPS["riscv32"]
+ GROUPS["no_softdiv"]   = GRUB_PLATFORMS[:]
+ for i in GROUPS["softdiv"]: GROUPS["no_softdiv"].remove(i)
+ 
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index df8dbe2fb..3ea8e7ff4 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -284,6 +284,18 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
+ endif
+ 
++if COND_riscv32_efi
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
++endif
 +
-+		 /*
-+		  * Instructions and instruction encoding are documented in the RISC-V
-+		  * specification. This file is based on version 2.2:
-+		  *
-+		  * https://github.com/riscv/riscv-isa-manual/blob/master/release/riscv-spec-v2.2.pdf
-+		  */
++if COND_riscv64_efi
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
++endif
 +
-+		 sym_addr += addend;
+ if COND_emu
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/datetime.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/emu/misc.h
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index e16fb06ba..2346bd291 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -65,6 +65,12 @@ kernel = {
+   arm64_efi_ldflags          = '-Wl,-r,-d';
+   arm64_efi_stripflags       = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
+ 
++  riscv32_efi_ldflags      = '-Wl,-r,-d';
++  riscv32_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
 +
-+		 switch (ELF_R_TYPE (info))
-+		   {
-+		   case R_RISCV_ADD8:
-+		     *t8 = *t8 + sym_addr;
-+		     break;
-+		   case R_RISCV_ADD16:
-+		     *t16 = grub_host_to_target16 (grub_target_to_host16 (*t16) + sym_addr);
-+		     break;
-+		   case R_RISCV_32:
-+		   case R_RISCV_ADD32:
-+		     *t32 = grub_host_to_target32 (grub_target_to_host32 (*t32) + sym_addr);
-+		     break;
-+		   case R_RISCV_64:
-+		   case R_RISCV_ADD64:
-+		     *t64 = grub_host_to_target64 (grub_target_to_host64 (*t64) + sym_addr);
-+		     break;
++  riscv64_efi_ldflags      = '-Wl,-r,-d';
++  riscv64_efi_stripflags   = '--strip-unneeded -K start -R .note -R .comment -R .note.gnu.gold-version -R .eh_frame';
 +
-+		   case R_RISCV_SUB8:
-+		     *t8 = sym_addr - *t8;
-+		     break;
-+		   case R_RISCV_SUB16:
-+		     *t16 = grub_host_to_target16 (grub_target_to_host16 (*t16) - sym_addr);
-+		     break;
-+		   case R_RISCV_SUB32:
-+		     *t32 = grub_host_to_target32 (grub_target_to_host32 (*t32) - sym_addr);
-+		     break;
-+		   case R_RISCV_SUB64:
-+		     *t64 = grub_host_to_target64 (grub_target_to_host64 (*t64) - sym_addr);
-+		     break;
-+		   case R_RISCV_BRANCH:
-+		     {
-+		       grub_uint32_t imm12 = (off & 0x1000) << (31 - 12);
-+		       grub_uint32_t imm11 = (off & 0x800) >> (11 - 7);
-+		       grub_uint32_t imm10_5 = (off & 0x7e0) << (30 - 10);
-+		       grub_uint32_t imm4_1 = (off & 0x1e) << (11 - 4);
-+		       *t32 = grub_host_to_target32 ((grub_target_to_host32 (*t32) & 0x1fff07f)
-+						     | imm12 | imm11 | imm10_5 | imm4_1);
-+		     }
-+		     break;
-+		   case R_RISCV_JAL:
-+		     {
-+		       grub_uint32_t imm20 = (off & 0x100000) << (31 - 20);
-+		       grub_uint32_t imm19_12 = (off & 0xff000);
-+		       grub_uint32_t imm11 = (off & 0x800) << (20 - 11);
-+		       grub_uint32_t imm10_1 = (off & 0x7fe) << (30 - 10);
-+		       *t32 = grub_host_to_target32 ((grub_target_to_host32 (*t32) & 0xfff)
-+						     | imm20 | imm19_12 | imm11 | imm10_1);
-+		     }
-+		     break;
-+		   case R_RISCV_CALL:
-+		     {
-+		       grub_uint32_t hi20, lo12;
+   i386_pc_ldflags          = '$(TARGET_IMG_LDFLAGS)';
+   i386_pc_ldflags          = '$(TARGET_IMG_BASE_LDOPT),0x9000';
+   i386_qemu_ldflags        = '$(TARGET_IMG_LDFLAGS)';
+@@ -114,6 +120,8 @@ kernel = {
+   arm_coreboot_startup = kern/arm/startup.S;
+   arm_efi_startup = kern/arm/efi/startup.S;
+   arm64_efi_startup = kern/arm64/efi/startup.S;
++  riscv32_efi_startup = kern/riscv/efi/startup.S;
++  riscv64_efi_startup = kern/riscv/efi/startup.S;
+ 
+   common = kern/command.c;
+   common = kern/corecmd.c;
+@@ -246,6 +254,12 @@ kernel = {
+   arm64_efi = kern/arm64/efi/init.c;
+   arm64_efi = kern/efi/fdt.c;
+ 
++  riscv32_efi = kern/riscv/efi/init.c;
++  riscv32_efi = kern/efi/fdt.c;
 +
-+		       if (off != (grub_int32_t)off)
-+			 grub_util_error ("target %lx not reachable from pc=%lx", (long)sym_addr, (long)target);
++  riscv64_efi = kern/riscv/efi/init.c;
++  riscv64_efi = kern/efi/fdt.c;
 +
-+		       hi20 = (off + 0x800) & 0xfffff000;
-+		       lo12 = (off - hi20) & 0xfff;
-+		       t32[0] = grub_host_to_target32 ((grub_target_to_host32 (t32[0]) & 0xfff) | hi20);
-+		       t32[1] = grub_host_to_target32 ((grub_target_to_host32 (t32[1]) & 0xfffff) | (lo12 << 20));
-+		     }
-+		     break;
-+		   case R_RISCV_RVC_BRANCH:
-+		     {
-+		       grub_uint16_t imm8 = (off & 0x100) << (12 - 8);
-+		       grub_uint16_t imm7_6 = (off & 0xc0) >> (6 - 5);
-+		       grub_uint16_t imm5 = (off & 0x20) >> (5 - 2);
-+		       grub_uint16_t imm4_3 = (off & 0x18) << (12 - 5);
-+		       grub_uint16_t imm2_1 = (off & 0x6) << (12 - 10);
-+		       *t16 = grub_host_to_target16 ((grub_target_to_host16 (*t16) & 0xe383)
-+						     | imm8 | imm7_6 | imm5 | imm4_3 | imm2_1);
-+		     }
-+		     break;
-+		   case R_RISCV_RVC_JUMP:
-+		     {
-+		       grub_uint16_t imm11 = (off & 0x800) << (12 - 11);
-+		       grub_uint16_t imm10 = (off & 0x400) >> (10 - 8);
-+		       grub_uint16_t imm9_8 = (off & 0x300) << (12 - 11);
-+		       grub_uint16_t imm7 = (off & 0x80) >> (7 - 6);
-+		       grub_uint16_t imm6 = (off & 0x40) << (12 - 11);
-+		       grub_uint16_t imm5 = (off & 0x20) >> (5 - 2);
-+		       grub_uint16_t imm4 = (off & 0x10) << (12 - 5);
-+		       grub_uint16_t imm3_1 = (off & 0xe) << (12 - 10);
-+		       *t16 = grub_host_to_target16 ((grub_target_to_host16 (*t16) & 0xe003)
-+						     | imm11 | imm10 | imm9_8 | imm7 | imm6
-+						     | imm5 | imm4 | imm3_1);
-+		     }
-+		     break;
-+		   case R_RISCV_PCREL_HI20:
-+		     {
-+		       grub_int32_t hi20;
+   i386_pc = kern/i386/pc/init.c;
+   i386_pc = kern/i386/pc/mmap.c;
+   i386_pc = term/i386/pc/console.c;
+@@ -317,6 +331,14 @@ kernel = {
+   arm64 = kern/arm64/dl.c;
+   arm64 = kern/arm64/dl_helper.c;
+ 
++  riscv32 = kern/riscv/cache.c;
++  riscv32 = kern/riscv/cache_flush.S;
++  riscv32 = kern/riscv/dl.c;
 +
-+		       if (off != (grub_int32_t)off)
-+			 grub_util_error ("target %lx not reachable from pc=%lx", (long)sym_addr, (long)target);
++  riscv64 = kern/riscv/cache.c;
++  riscv64 = kern/riscv/cache_flush.S;
++  riscv64 = kern/riscv/dl.c;
 +
-+		       hi20 = (off + 0x800) & 0xfffff000;
-+		       *t32 = grub_host_to_target32 ((grub_target_to_host32 (*t32) & 0xfff) | hi20);
-+		     }
-+		     break;
-+		   case R_RISCV_PCREL_LO12_I:
-+		   case R_RISCV_PCREL_LO12_S:
-+		     {
-+		       Elf_Rela *rel2;
-+		       Elf_Word k;
-+		       /* Search backwards for matching HI20 reloc.  */
-+		       for (k = j, rel2 = (Elf_Rela *) ((char *) r - r_size);
-+			    k > 0;
-+			    k--, rel2 = (Elf_Rela *) ((char *) rel2 - r_size))
-+			 {
-+			   Elf_Addr rel2_info;
-+			   Elf_Addr rel2_offset;
-+			   Elf_Addr rel2_sym_addr;
-+			   Elf_Addr rel2_addend;
-+			   Elf_Addr rel2_loc;
-+			   grub_int64_t rel2_off;
-+
-+			   rel2_offset = grub_target_to_host (rel2->r_offset);
-+			   rel2_info = grub_target_to_host (rel2->r_info);
-+			   rel2_loc = target_section_addr + rel2_offset + image_target->vaddr_offset;
-+
-+			   if (ELF_R_TYPE (rel2_info) == R_RISCV_PCREL_HI20
-+			       && rel2_loc == sym_addr)
-+			     {
-+			       rel2_sym_addr = SUFFIX (get_symbol_address)
-+				 (e, smd->symtab, ELF_R_SYM (rel2_info),
-+				  image_target);
-+			       rel2_addend = (s->sh_type == grub_target_to_host32 (SHT_RELA)) ?
-+				 grub_target_to_host (rel2->r_addend) : 0;
-+			       rel2_off = rel2_sym_addr + rel2_addend - rel2_loc;
-+			       off = rel2_off - ((rel2_off + 0x800) & 0xfffff000);
-+
-+			       if (ELF_R_TYPE (info) == R_RISCV_PCREL_LO12_I)
-+				 *t32 = grub_host_to_target32 ((grub_target_to_host32 (*t32) & 0xfffff) | (off & 0xfff) << 20);
-+			       else
-+				 {
-+				   grub_uint32_t imm11_5 = (off & 0xfe0) << (31 - 11);
-+				   grub_uint32_t imm4_0 = (off & 0x1f) << (11 - 4);
-+				   *t32 = grub_host_to_target32 ((grub_target_to_host32 (*t32) & 0x1fff07f) | imm11_5 | imm4_0);
-+				 }
-+			       break;
-+			     }
-+			 }
-+		       if (k == 0)
-+			 grub_util_error ("cannot find matching HI20 relocation");
-+		     }
-+		     break;
-+		   case R_RISCV_HI20:
-+		     *t32 = grub_host_to_target32 ((grub_target_to_host32 (*t32) & 0xfff) | (((grub_int32_t) sym_addr + 0x800) & 0xfffff000));
-+		     break;
-+		   case R_RISCV_LO12_I:
-+		     {
-+		       grub_int32_t lo12 = (grub_int32_t) sym_addr - (((grub_int32_t) sym_addr + 0x800) & 0xfffff000);
-+		       *t32 = grub_host_to_target32 ((grub_target_to_host32 (*t32) & 0xfffff) | ((lo12 & 0xfff) << 20));
-+		     }
-+		     break;
-+		   case R_RISCV_LO12_S:
-+		     {
-+		       grub_int32_t lo12 = (grub_int32_t) sym_addr - (((grub_int32_t) sym_addr + 0x800) & 0xfffff000);
-+		       grub_uint32_t imm11_5 = (lo12 & 0xfe0) << (31 - 11);
-+		       grub_uint32_t imm4_0 = (lo12 & 0x1f) << (11 - 4);
-+		       *t32 = grub_host_to_target32 ((grub_target_to_host32 (*t32) & 0x1fff07f) | imm11_5 | imm4_0);
-+		     }
-+		     break;
-+		   case R_RISCV_RELAX:
-+		     break;
-+		   default:
-+		     grub_util_error (_("relocation 0x%x is not implemented yet"),
-+				      (unsigned int) ELF_R_TYPE (info));
-+		     break;
-+		   }
-+	       break;
-+	       }
- 	     default:
- 	       grub_util_error ("unknown architecture type %d",
- 				image_target->elf_target);
-@@ -1510,6 +1700,75 @@ translate_relocation_pe (struct translate_context *ctx,
- 	}
-       break;
- #endif /* defined(MKIMAGE_ELF32) */
-+    case EM_RISCV:
-+      switch (ELF_R_TYPE (info))
-+	{
-+	case R_RISCV_32:
-+	  {
-+	    ctx->current_address
-+	      = add_fixup_entry (&ctx->lst,
-+				 GRUB_PE32_REL_BASED_HIGHLOW,
-+				 addr, 0, ctx->current_address,
-+				 image_target);
-+	  }
-+	  break;
-+	case R_RISCV_64:
-+	  {
-+	    ctx->current_address
-+	      = add_fixup_entry (&ctx->lst,
-+				 GRUB_PE32_REL_BASED_DIR64,
-+				 addr, 0, ctx->current_address,
-+				 image_target);
-+	  }
-+	  break;
-+	  /* Relative relocations do not require fixup entries. */
-+	case R_RISCV_BRANCH:
-+	case R_RISCV_JAL:
-+	case R_RISCV_CALL:
-+	case R_RISCV_PCREL_HI20:
-+	case R_RISCV_PCREL_LO12_I:
-+	case R_RISCV_PCREL_LO12_S:
-+	case R_RISCV_RVC_BRANCH:
-+	case R_RISCV_RVC_JUMP:
-+	case R_RISCV_ADD32:
-+	case R_RISCV_SUB32:
-+	  grub_util_info ("  %s:  not adding fixup: 0x%08x : 0x%08x", __FUNCTION__, (unsigned int) addr, (unsigned int) ctx->current_address);
-+	  break;
-+	case R_RISCV_HI20:
-+	  {
-+	    ctx->current_address
-+	      = add_fixup_entry (&ctx->lst,
-+				 GRUB_PE32_REL_BASED_RISCV_HI20,
-+				 addr, 0, ctx->current_address,
-+				 image_target);
-+	  }
-+	  break;
-+	case R_RISCV_LO12_I:
-+	  {
-+	    ctx->current_address
-+	      = add_fixup_entry (&ctx->lst,
-+				 GRUB_PE32_REL_BASED_RISCV_LOW12I,
-+				 addr, 0, ctx->current_address,
-+				 image_target);
-+	  }
-+	  break;
-+	case R_RISCV_LO12_S:
-+	  {
-+	    ctx->current_address
-+	      = add_fixup_entry (&ctx->lst,
-+				 GRUB_PE32_REL_BASED_RISCV_LOW12S,
-+				 addr, 0, ctx->current_address,
-+				 image_target);
-+	  }
-+	  break;
-+	case R_RISCV_RELAX:
-+	  break;
-+	default:
-+	  grub_util_error (_("relocation 0x%x is not implemented yet"),
-+			   (unsigned int) ELF_R_TYPE (info));
-+	  break;
-+	}
-+      break;
-     default:
-       grub_util_error ("unknown machine type 0x%x", image_target->elf_target);
-     }
-diff --git a/util/grub-module-verifier.c b/util/grub-module-verifier.c
-index 979999cb9..60e4d2c06 100644
---- a/util/grub-module-verifier.c
-+++ b/util/grub-module-verifier.c
-@@ -117,6 +117,62 @@ struct grub_module_verifier_arch archs[] = {
-       R_AARCH64_LDST64_ABS_LO12_NC,
-       R_AARCH64_PREL32,
-       -1
-+    } },
-+  { "riscv32", 4, 0, EM_RISCV, GRUB_MODULE_VERIFY_SUPPORTS_REL | GRUB_MODULE_VERIFY_SUPPORTS_RELA, (int[]){
-+      R_RISCV_32,
-+      R_RISCV_64,
-+      R_RISCV_ADD8,
-+      R_RISCV_ADD16,
-+      R_RISCV_ADD32,
-+      R_RISCV_ADD64,
-+      R_RISCV_SUB8,
-+      R_RISCV_SUB16,
-+      R_RISCV_SUB32,
-+      R_RISCV_SUB64,
-+      R_RISCV_ALIGN,
-+      R_RISCV_BRANCH,
-+      R_RISCV_CALL,
-+      R_RISCV_CALL_PLT,
-+      R_RISCV_GOT_HI20,
-+      R_RISCV_HI20,
-+      R_RISCV_JAL,
-+      R_RISCV_LO12_I,
-+      R_RISCV_LO12_S,
-+      R_RISCV_PCREL_HI20,
-+      R_RISCV_PCREL_LO12_I,
-+      R_RISCV_PCREL_LO12_S,
-+      R_RISCV_RELAX,
-+      R_RISCV_RVC_BRANCH,
-+      R_RISCV_RVC_JUMP,
-+      -1
-+    } },
-+  { "riscv64", 8, 0, EM_RISCV, GRUB_MODULE_VERIFY_SUPPORTS_REL | GRUB_MODULE_VERIFY_SUPPORTS_RELA, (int[]){
-+      R_RISCV_32,
-+      R_RISCV_64,
-+      R_RISCV_ADD8,
-+      R_RISCV_ADD16,
-+      R_RISCV_ADD32,
-+      R_RISCV_ADD64,
-+      R_RISCV_SUB8,
-+      R_RISCV_SUB16,
-+      R_RISCV_SUB32,
-+      R_RISCV_SUB64,
-+      R_RISCV_ALIGN,
-+      R_RISCV_BRANCH,
-+      R_RISCV_CALL,
-+      R_RISCV_CALL_PLT,
-+      R_RISCV_GOT_HI20,
-+      R_RISCV_HI20,
-+      R_RISCV_JAL,
-+      R_RISCV_LO12_I,
-+      R_RISCV_LO12_S,
-+      R_RISCV_PCREL_HI20,
-+      R_RISCV_PCREL_LO12_I,
-+      R_RISCV_PCREL_LO12_S,
-+      R_RISCV_RELAX,
-+      R_RISCV_RVC_BRANCH,
-+      R_RISCV_RVC_JUMP,
-+      -1
-     }
-   },
+   emu = disk/host.c;
+   emu = kern/emu/cache_s.S;
+   emu = kern/emu/hostdisk.c;
+@@ -792,6 +814,8 @@ module = {
+   enable = arm64_efi;
+   enable = arm_uboot;
+   enable = arm_coreboot;
++  enable = riscv32_efi;
++  enable = riscv64_efi;
  };
+ 
+ module = {
+@@ -1649,6 +1673,7 @@ module = {
+   extra_dist = lib/ia64/longjmp.S;
+   extra_dist = lib/arm/setjmp.S;
+   extra_dist = lib/arm64/setjmp.S;
++  extra_dist = lib/riscv/setjmp.S;
+ };
+ 
+ module = {
+@@ -1750,6 +1775,8 @@ module = {
+   arm_efi = loader/arm64/linux.c;
+   arm_uboot = loader/arm/linux.c;
+   arm64 = loader/arm64/linux.c;
++  riscv32 = loader/riscv/linux.c;
++  riscv64 = loader/riscv/linux.c;
+   common = loader/linux.c;
+   common = lib/cmdline.c;
+   enable = noemu;
+@@ -1844,6 +1871,8 @@ module = {
+   enable = ia64_efi;
+   enable = arm_efi;
+   enable = arm64_efi;
++  enable = riscv32_efi;
++  enable = riscv64_efi;
+   enable = mips;
+ };
+ 
+diff --git a/grub-core/commands/file.c b/grub-core/commands/file.c
+index 4f81aa1f9..2574e6685 100644
+--- a/grub-core/commands/file.c
++++ b/grub-core/commands/file.c
+@@ -90,6 +90,10 @@ static const struct grub_arg_option options[] = {
+    N_("Check if FILE is ARM64 EFI file"), 0, 0},
+   {"is-arm-efi", 0, 0,
+    N_("Check if FILE is ARM EFI file"), 0, 0},
++  {"is-riscv32-efi", 0, 0,
++   N_("Check if FILE is RISC-V 32bit EFI file"), 0, 0},
++  {"is-riscv64-efi", 0, 0,
++   N_("Check if FILE is RISC-V 64bit EFI file"), 0, 0},
+   {"is-hibernated-hiberfil", 0, 0,
+    N_("Check if FILE is hiberfil.sys in hibernated state"), 0, 0},
+   {"is-x86_64-xnu", 0, 0,
+@@ -130,6 +134,7 @@ enum
+   IS_IA_EFI,
+   IS_ARM64_EFI,
+   IS_ARM_EFI,
++  IS_RISCV_EFI,
+   IS_HIBERNATED,
+   IS_XNU64,
+   IS_XNU32,
+@@ -571,6 +576,7 @@ grub_cmd_file (grub_extcmd_context_t ctxt, int argc, char **args)
+     case IS_IA_EFI:
+     case IS_ARM64_EFI:
+     case IS_ARM_EFI:
++    case IS_RISCV_EFI:
+       {
+ 	char signature[4];
+ 	grub_uint32_t pe_offset;
+@@ -616,7 +622,13 @@ grub_cmd_file (grub_extcmd_context_t ctxt, int argc, char **args)
+ 	    && coff_head.machine !=
+ 	    grub_cpu_to_le16_compile_time (GRUB_PE32_MACHINE_ARMTHUMB_MIXED))
+ 	  break;
+-	if (type == IS_IA_EFI || type == IS_64_EFI || type == IS_ARM64_EFI)
++	if (type == IS_RISCV_EFI
++	    && coff_head.machine !=
++	    grub_cpu_to_le16_compile_time (GRUB_PE32_MACHINE_RISCV64))
++          /* TODO: Determine bitness dynamically */
++	  break;
++	if (type == IS_IA_EFI || type == IS_64_EFI || type == IS_ARM64_EFI ||
++	    type == IS_RISCV_EFI)
+ 	  {
+ 	    struct grub_pe64_optional_header o64;
+ 	    if (grub_file_read (file, &o64, sizeof (o64)) != sizeof (o64))
+diff --git a/grub-core/kern/compiler-rt.c b/grub-core/kern/compiler-rt.c
+index 404902119..aaed3f25d 100644
+--- a/grub-core/kern/compiler-rt.c
++++ b/grub-core/kern/compiler-rt.c
+@@ -237,7 +237,8 @@ union component64
+   };
+ };
+ 
+-#if defined (__powerpc__) || defined (__arm__) || defined(__mips__)
++#if defined (__powerpc__) || defined (__arm__) || defined(__mips__) || \
++    (defined(__riscv) && (__riscv_xlen == 32))
+ 
+ /* Based on libgcc2.c from gcc suite.  */
+ grub_uint64_t
+@@ -343,7 +344,8 @@ __ucmpdi2 (grub_uint64_t a, grub_uint64_t b)
+ 
+ #endif
+ 
+-#if defined (__powerpc__) || defined(__mips__) || defined(__sparc__) || defined(__arm__)
++#if defined (__powerpc__) || defined(__mips__) || defined(__sparc__) || \
++    defined(__arm__) || defined(__riscv)
+ 
+ /* Based on libgcc2.c from gcc suite.  */
+ grub_uint32_t
+diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+index 42ad7c570..a29af9fa5 100644
+--- a/grub-core/kern/efi/mm.c
++++ b/grub-core/kern/efi/mm.c
+@@ -634,7 +634,7 @@ grub_efi_mm_init (void)
+ 		       2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
+ }
+ 
+-#if defined (__aarch64__) || defined (__arm__)
++#if defined (__aarch64__) || defined (__arm__) || defined (__riscv)
+ grub_err_t
+ grub_efi_get_ram_base(grub_addr_t *base_addr)
+ {
+diff --git a/grub-core/kern/emu/cache.c b/grub-core/kern/emu/cache.c
+index 6f89e871a..113682cc4 100644
+--- a/grub-core/kern/emu/cache.c
++++ b/grub-core/kern/emu/cache.c
+@@ -25,5 +25,11 @@ grub_arch_sync_caches (void *address, grub_size_t len)
+   return _flush_cache (address, len, 0);
+ }
+ 
++#elif defined(__riscv)
++void
++grub_arch_sync_caches (void *address, grub_size_t len)
++{
++}
++
+ #endif
+ 
+diff --git a/grub-core/kern/emu/cache_s.S b/grub-core/kern/emu/cache_s.S
+index 76cf7560d..e27b865f9 100644
+--- a/grub-core/kern/emu/cache_s.S
++++ b/grub-core/kern/emu/cache_s.S
+@@ -9,6 +9,7 @@
+ #elif defined(__powerpc__)
+ #include "../powerpc/cache.S"
+ #elif defined(__ia64__) || defined(__arm__) || defined(__aarch64__) || defined(__mips__)
++#elif defined(__riscv)
+ #else
+ #error "No target cpu type is defined"
+ #endif
+diff --git a/grub-core/kern/emu/lite.c b/grub-core/kern/emu/lite.c
+index b2fc93d7f..b327d4e41 100644
+--- a/grub-core/kern/emu/lite.c
++++ b/grub-core/kern/emu/lite.c
+@@ -24,6 +24,8 @@
+ #elif defined(__aarch64__)
+ #include "../arm64/dl_helper.c"
+ #include "../arm64/dl.c"
++#elif defined(__riscv)
++#include "../riscv/dl.c"
+ #else
+ #error "No target cpu type is defined"
+ #endif
+diff --git a/grub-core/lib/efi/halt.c b/grub-core/lib/efi/halt.c
+index e9441c844..5859f0498 100644
+--- a/grub-core/lib/efi/halt.c
++++ b/grub-core/lib/efi/halt.c
+@@ -29,7 +29,8 @@ void
+ grub_halt (void)
+ {
+   grub_machine_fini (GRUB_LOADER_FLAG_NORETURN);
+-#if !defined(__ia64__) && !defined(__arm__) && !defined(__aarch64__)
++#if !defined(__ia64__) && !defined(__arm__) && !defined(__aarch64__) && \
++    !defined(__riscv)
+   grub_acpi_halt ();
+ #endif
+   efi_call_4 (grub_efi_system_table->runtime_services->reset_system,
+diff --git a/grub-core/lib/setjmp.S b/grub-core/lib/setjmp.S
+index f6e4905e2..aa297ab0a 100644
+--- a/grub-core/lib/setjmp.S
++++ b/grub-core/lib/setjmp.S
+@@ -15,6 +15,8 @@
+ #include "./arm/setjmp.S"
+ #elif defined(__aarch64__)
+ #include "./arm64/setjmp.S"
++#elif defined(__riscv)
++#include "./riscv/setjmp.S"
+ #else
+ #error "Unknown target cpu type"
+ #endif
+diff --git a/include/grub/compiler-rt.h b/include/grub/compiler-rt.h
+index 2cc69e239..e6a25c6ea 100644
+--- a/include/grub/compiler-rt.h
++++ b/include/grub/compiler-rt.h
+@@ -53,13 +53,15 @@ EXPORT_FUNC (__umoddi3) (grub_uint64_t a, grub_uint64_t b);
+ 
+ #endif
+ 
+-#if defined (__sparc__) || defined (__powerpc__) || defined (__mips__) || defined (__arm__)
++#if defined (__sparc__) || defined (__powerpc__) || defined (__mips__) || \
++    defined (__arm__) || defined(__riscv)
+ unsigned
+ EXPORT_FUNC (__ctzdi2) (grub_uint64_t x);
+ #define NEED_CTZDI2 1
+ #endif
+ 
+-#if defined (__mips__) || defined (__arm__)
++#if defined (__mips__) || defined (__arm__) || \
++    (defined(__riscv) && (__riscv_xlen == 32))
+ unsigned
+ EXPORT_FUNC (__ctzsi2) (grub_uint32_t x);
+ #define NEED_CTZSI2 1
+@@ -157,7 +159,8 @@ void EXPORT_FUNC (_savegpr_31) (void);
+ 
+ #endif
+ 
+-#if defined (__powerpc__) || defined(__mips__) || defined (__arm__)
++#if defined (__powerpc__) || defined(__mips__) || defined (__arm__) || \
++    (defined(__riscv) && (__riscv_xlen == 32))
+ 
+ int
+ EXPORT_FUNC(__ucmpdi2) (grub_uint64_t a, grub_uint64_t b);
+@@ -172,7 +175,8 @@ grub_uint64_t
+ EXPORT_FUNC (__lshrdi3) (grub_uint64_t u, int b);
+ #endif
+ 
+-#if defined (__powerpc__) || defined(__mips__) || defined(__sparc__) || defined (__arm__)
++#if defined (__powerpc__) || defined(__mips__) || defined(__sparc__) || \
++    defined (__arm__) || defined(__riscv)
+ grub_uint32_t
+ EXPORT_FUNC(__bswapsi2) (grub_uint32_t u);
+ 
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index c7c9f0e1d..addcbfa8f 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -1686,7 +1686,8 @@ struct grub_efi_block_io
+ typedef struct grub_efi_block_io grub_efi_block_io_t;
+ 
+ #if (GRUB_TARGET_SIZEOF_VOID_P == 4) || defined (__ia64__) \
+-  || defined (__aarch64__) || defined (__MINGW64__) || defined (__CYGWIN__)
++  || defined (__aarch64__) || defined (__MINGW64__) || defined (__CYGWIN__) \
++  || defined(__riscv)
+ 
+ #define efi_call_0(func)		func()
+ #define efi_call_1(func, a)		func(a)
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index ec44aef7e..e90e00dc4 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -90,7 +90,7 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
+ 						char **device,
+ 						char **path);
+ 
+-#if defined(__arm__) || defined(__aarch64__)
++#if defined(__arm__) || defined(__aarch64__) || defined(__riscv)
+ void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
+ grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
+ #include <grub/cpu/linux.h>
+diff --git a/include/grub/misc.h b/include/grub/misc.h
+index 372f009e8..ee48eb7a7 100644
+--- a/include/grub/misc.h
++++ b/include/grub/misc.h
+@@ -340,7 +340,8 @@ grub_uint64_t EXPORT_FUNC(grub_divmod64) (grub_uint64_t n,
+ 					  grub_uint64_t *r);
+ 
+ /* Must match softdiv group in gentpl.py.  */
+-#if !defined(GRUB_MACHINE_EMU) && (defined(__arm__) || defined(__ia64__))
++#if !defined(GRUB_MACHINE_EMU) && (defined(__arm__) || defined(__ia64__) || \
++    (defined(__riscv) && (__riscv_xlen == 32)))
+ #define GRUB_DIVISION_IN_SOFTWARE 1
+ #else
+ #define GRUB_DIVISION_IN_SOFTWARE 0
+diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+index af2bf65d7..b1a00154f 100644
+--- a/include/grub/util/install.h
++++ b/include/grub/util/install.h
+@@ -103,6 +103,8 @@ enum grub_install_plat
+     GRUB_INSTALL_PLATFORM_I386_XEN_PVH,
+     GRUB_INSTALL_PLATFORM_ARM64_EFI,
+     GRUB_INSTALL_PLATFORM_ARM_COREBOOT,
++    GRUB_INSTALL_PLATFORM_RISCV32_EFI,
++    GRUB_INSTALL_PLATFORM_RISCV64_EFI,
+     GRUB_INSTALL_PLATFORM_MAX
+   };
+ 
+diff --git a/util/grub-install-common.c b/util/grub-install-common.c
+index 1b1cb43b4..0a7d68b9b 100644
+--- a/util/grub-install-common.c
++++ b/util/grub-install-common.c
+@@ -729,6 +729,8 @@ static struct
+     [GRUB_INSTALL_PLATFORM_ARM64_EFI] =        { "arm64",   "efi"       },
+     [GRUB_INSTALL_PLATFORM_ARM_UBOOT] =        { "arm",     "uboot"     },
+     [GRUB_INSTALL_PLATFORM_ARM_COREBOOT] =     { "arm",     "coreboot"  },
++    [GRUB_INSTALL_PLATFORM_RISCV32_EFI] =      { "riscv32", "efi"       },
++    [GRUB_INSTALL_PLATFORM_RISCV64_EFI] =      { "riscv64", "efi"       },
+   }; 
+ 
+ char *
+diff --git a/util/grub-install.c b/util/grub-install.c
+index 4a0a66168..c6c3da331 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -477,6 +477,8 @@ have_bootdev (enum grub_install_plat pl)
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_I386_IEEE1275:
+     case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:
+     case GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275:
+@@ -900,6 +902,8 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+     case GRUB_INSTALL_PLATFORM_I386_IEEE1275:
+     case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:
+@@ -945,6 +949,8 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+     case GRUB_INSTALL_PLATFORM_I386_IEEE1275:
+     case GRUB_INSTALL_PLATFORM_ARM_UBOOT:
+@@ -998,6 +1004,8 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+       is_efi = 1;
+       break;
+@@ -1111,6 +1119,12 @@ main (int argc, char *argv[])
+ 	    case GRUB_INSTALL_PLATFORM_ARM64_EFI:
+ 	      efi_file = "BOOTAA64.EFI";
+ 	      break;
++	    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
++	      efi_file = "BOOTRISCV32.EFI";
++	      break;
++	    case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
++	      efi_file = "BOOTRISCV64.EFI";
++	      break;
+ 	    default:
+ 	      grub_util_error ("%s", _("You've found a bug"));
+ 	      break;
+@@ -1138,6 +1152,12 @@ main (int argc, char *argv[])
+ 	    case GRUB_INSTALL_PLATFORM_ARM64_EFI:
+ 	      efi_file = "grubaa64.efi";
+ 	      break;
++	    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
++	      efi_file = "grubriscv32.efi";
++	      break;
++	    case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
++	      efi_file = "grubriscv64.efi";
++	      break;
+ 	    default:
+ 	      efi_file = "grub.efi";
+ 	      break;
+@@ -1440,6 +1460,8 @@ main (int argc, char *argv[])
+ 		  case GRUB_INSTALL_PLATFORM_X86_64_EFI:
+ 		  case GRUB_INSTALL_PLATFORM_ARM_EFI:
+ 		  case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++		  case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
++		  case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+ 		  case GRUB_INSTALL_PLATFORM_IA64_EFI:
+ 		    g = grub_util_guess_efi_drive (*curdev);
+ 		    break;
+@@ -1533,6 +1555,8 @@ main (int argc, char *argv[])
+     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+       core_name = "core.efi";
+       snprintf (mkimage_target, sizeof (mkimage_target),
+@@ -1636,6 +1660,8 @@ main (int argc, char *argv[])
+       break;
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+     case GRUB_INSTALL_PLATFORM_MIPSEL_QEMU_MIPS:
+     case GRUB_INSTALL_PLATFORM_MIPS_QEMU_MIPS:
+@@ -1871,6 +1897,8 @@ main (int argc, char *argv[])
+       /* FALLTHROUGH */
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
+     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV32_EFI:
++    case GRUB_INSTALL_PLATFORM_RISCV64_EFI:
+     case GRUB_INSTALL_PLATFORM_IA64_EFI:
+       {
+ 	char *dst = grub_util_path_concat (2, efidir, efi_file);
+diff --git a/util/grub-mknetdir.c b/util/grub-mknetdir.c
+index 82073d5cc..602574d52 100644
+--- a/util/grub-mknetdir.c
++++ b/util/grub-mknetdir.c
+@@ -107,7 +107,9 @@ static const struct
+     [GRUB_INSTALL_PLATFORM_X86_64_EFI] = { "x86_64-efi", "efinet", ".efi" },
+     [GRUB_INSTALL_PLATFORM_IA64_EFI] = { "ia64-efi", "efinet", ".efi" },
+     [GRUB_INSTALL_PLATFORM_ARM_EFI] = { "arm-efi", "efinet", ".efi" },
+-    [GRUB_INSTALL_PLATFORM_ARM64_EFI] = { "arm64-efi", "efinet", ".efi" }
++    [GRUB_INSTALL_PLATFORM_ARM64_EFI] = { "arm64-efi", "efinet", ".efi" },
++    [GRUB_INSTALL_PLATFORM_RISCV32_EFI] = { "riscv32-efi", "efinet", ".efi" },
++    [GRUB_INSTALL_PLATFORM_RISCV64_EFI] = { "riscv64-efi", "efinet", ".efi" },
+   };
+ 
+ static void
+diff --git a/util/grub-mkrescue.c b/util/grub-mkrescue.c
+index 9545945d8..21e5ce4e4 100644
+--- a/util/grub-mkrescue.c
++++ b/util/grub-mkrescue.c
+@@ -538,6 +538,8 @@ main (int argc, char *argv[])
+ 	  || source_dirs[GRUB_INSTALL_PLATFORM_IA64_EFI]
+ 	  || source_dirs[GRUB_INSTALL_PLATFORM_ARM_EFI]
+ 	  || source_dirs[GRUB_INSTALL_PLATFORM_ARM64_EFI]
++	  || source_dirs[GRUB_INSTALL_PLATFORM_RISCV32_EFI]
++	  || source_dirs[GRUB_INSTALL_PLATFORM_RISCV64_EFI]
+ 	  || source_dirs[GRUB_INSTALL_PLATFORM_X86_64_EFI])
+ 	system_area = SYS_AREA_COMMON;
+       else if (source_dirs[GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275])
+@@ -735,7 +737,9 @@ main (int argc, char *argv[])
+       || source_dirs[GRUB_INSTALL_PLATFORM_X86_64_EFI]
+       || source_dirs[GRUB_INSTALL_PLATFORM_IA64_EFI]
+       || source_dirs[GRUB_INSTALL_PLATFORM_ARM_EFI]
+-      || source_dirs[GRUB_INSTALL_PLATFORM_ARM64_EFI])
++      || source_dirs[GRUB_INSTALL_PLATFORM_ARM64_EFI]
++      || source_dirs[GRUB_INSTALL_PLATFORM_RISCV32_EFI]
++      || source_dirs[GRUB_INSTALL_PLATFORM_RISCV64_EFI])
+     {
+       char *efidir = grub_util_make_temporary_dir ();
+       char *efidir_efi = grub_util_path_concat (2, efidir, "efi");
+@@ -770,6 +774,16 @@ main (int argc, char *argv[])
+ 			     imgname);
+       free (imgname);
+ 
++      imgname = grub_util_path_concat (2, efidir_efi_boot, "bootriscv32.efi");
++      make_image_fwdisk_abs (GRUB_INSTALL_PLATFORM_RISCV32_EFI, "riscv32-efi",
++			     imgname);
++      free (imgname);
++
++      imgname = grub_util_path_concat (2, efidir_efi_boot, "bootriscv64.efi");
++      make_image_fwdisk_abs (GRUB_INSTALL_PLATFORM_RISCV64_EFI, "riscv64-efi",
++			     imgname);
++      free (imgname);
++
+       if (source_dirs[GRUB_INSTALL_PLATFORM_I386_EFI])
+ 	{
+ 	  imgname = grub_util_path_concat (2, efidir_efi_boot, "boot.efi");
+diff --git a/util/mkimage.c b/util/mkimage.c
+index 353bb1098..2003c0e78 100644
+--- a/util/mkimage.c
++++ b/util/mkimage.c
+@@ -627,6 +627,38 @@ static const struct grub_install_image_target_desc image_targets[] =
+       .pe_target = GRUB_PE32_MACHINE_ARM64,
+       .elf_target = EM_AARCH64,
+     },
++    {
++      .dirname = "riscv32-efi",
++      .names = { "riscv32-efi", NULL },
++      .voidp_sizeof = 4,
++      .bigendian = 0,
++      .id = IMAGE_EFI,
++      .flags = PLATFORM_FLAGS_NONE,
++      .total_module_size = TARGET_NO_FIELD,
++      .decompressor_compressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_addr = TARGET_NO_FIELD,
++      .section_align = GRUB_PE32_SECTION_ALIGNMENT,
++      .vaddr_offset = EFI32_HEADER_SIZE,
++      .pe_target = GRUB_PE32_MACHINE_RISCV32,
++      .elf_target = EM_RISCV,
++    },
++    {
++      .dirname = "riscv64-efi",
++      .names = { "riscv64-efi", NULL },
++      .voidp_sizeof = 8,
++      .bigendian = 0,
++      .id = IMAGE_EFI,
++      .flags = PLATFORM_FLAGS_NONE,
++      .total_module_size = TARGET_NO_FIELD,
++      .decompressor_compressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_size = TARGET_NO_FIELD,
++      .decompressor_uncompressed_addr = TARGET_NO_FIELD,
++      .section_align = GRUB_PE32_SECTION_ALIGNMENT,
++      .vaddr_offset = EFI64_HEADER_SIZE,
++      .pe_target = GRUB_PE32_MACHINE_RISCV64,
++      .elf_target = EM_RISCV,
++    },
+   };
+ 
+ #include <grub/lib/LzmaEnc.h>
 -- 
 2.12.3
 
