@@ -1,20 +1,20 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1go6Hc-0007Or-Jp
-	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:00 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:48900)
+	id 1go6Hd-0007QP-RS
+	for mharc-grub-devel@gnu.org; Mon, 28 Jan 2019 07:45:01 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:48905)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1go6Ha-0007Lo-20
-	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:44:58 -0500
+	(envelope-from <agraf@suse.de>) id 1go6Ha-0007Lt-3f
+	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:44:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1go6HX-0003To-T8
+	(envelope-from <agraf@suse.de>) id 1go6HY-0003UJ-5x
 	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:44:57 -0500
-Received: from mx2.suse.de ([195.135.220.15]:59908 helo=mx1.suse.de)
+Received: from mx2.suse.de ([195.135.220.15]:59866 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1go6HV-0003L3-KT
-	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:44:54 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1go6HW-0003Kv-86
+	for grub-devel@gnu.org; Mon, 28 Jan 2019 07:44:55 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 62FACAD49;
+	by mx1.suse.de (Postfix) with ESMTP id 50FA4ACE1;
 	Mon, 28 Jan 2019 12:44:48 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
@@ -26,9 +26,9 @@ Cc: Daniel Kiper <dkiper@net-space.pl>, rickchen36@gmail.com,
 	Alistair Francis <Alistair.Francis@wdc.com>,
 	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
 	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
-Subject: [PATCH v5 03/11] elf.h: Add RISC-V definitions
-Date: Mon, 28 Jan 2019 13:44:39 +0100
-Message-Id: <20190128124447.81028-4-agraf@suse.de>
+Subject: [PATCH v5 01/11] efi: Rename armxx to arch
+Date: Mon, 28 Jan 2019 13:44:37 +0100
+Message-Id: <20190128124447.81028-2-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
 In-Reply-To: <20190128124447.81028-1-agraf@suse.de>
 References: <20190128124447.81028-1-agraf@suse.de>
@@ -48,94 +48,145 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 28 Jan 2019 12:44:59 -0000
 
-The RISC-V ABI document outlines ELF header structure and relocation
-information. Pull the respective magic numbers into our elf header
-so we can make use of them.
+Some architectures want to boot Linux as plain UEFI binary. Today that
+really only encompasses ARM and AArch64, but going forward more
+architectures may adopt that model.
+
+So rename our internal API accordingly.
 
 Signed-off-by: Alexander Graf <agraf@suse.de>
+Acked-by: Leif Lindholm <leif.lindholm@linaro.org>
 Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
 Reviewed-by: Bin Meng <bmeng.cn@gmail.com>
 Tested-by: Bin Meng <bmeng.cn@gmail.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- include/grub/elf.h | 58 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
 
-diff --git a/include/grub/elf.h b/include/grub/elf.h
-index c8492f9dc..c478933ee 100644
---- a/include/grub/elf.h
-+++ b/include/grub/elf.h
-@@ -247,6 +247,7 @@ typedef struct
- #define EM_XTENSA	94		/* Tensilica Xtensa Architecture */
- #define EM_NUM		95
- #define EM_AARCH64	183		/* ARM 64-bit architecture */
-+#define EM_RISCV	243		/* RISC-V */
+---
+
+v3 -> v4:
+
+  - Rebase
+---
+ grub-core/loader/arm64/linux.c    | 10 +++++-----
+ grub-core/loader/arm64/xen_boot.c |  6 +++---
+ include/grub/arm/linux.h          |  2 +-
+ include/grub/arm64/linux.h        |  2 +-
+ include/grub/efi/efi.h            |  4 ++--
+ 5 files changed, 12 insertions(+), 12 deletions(-)
+
+diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+index 7c6d8daa1..ef3e9f944 100644
+--- a/grub-core/loader/arm64/linux.c
++++ b/grub-core/loader/arm64/linux.c
+@@ -49,7 +49,7 @@ static grub_addr_t initrd_start;
+ static grub_addr_t initrd_end;
  
- /* If it is necessary to assign new unofficial EM_* values, please
-    pick large random numbers (0x8523, 0xa7f2, etc.) to minimize the
-@@ -2473,6 +2474,63 @@ typedef Elf32_Addr Elf32_Conflict;
+ grub_err_t
+-grub_armxx_efi_linux_check_image (struct linux_armxx_kernel_header * lh)
++grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
+ {
+   if (lh->magic != GRUB_LINUX_ARMXX_MAGIC_SIGNATURE)
+     return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
+@@ -110,7 +110,7 @@ failure:
+ }
  
- #define R_X86_64_NUM		24
+ grub_err_t
+-grub_armxx_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
++grub_arch_efi_linux_boot_image (grub_addr_t addr, grub_size_t size, char *args)
+ {
+   grub_efi_memory_mapped_device_path_t *mempath;
+   grub_efi_handle_t image_handle;
+@@ -173,7 +173,7 @@ grub_linux_boot (void)
+   if (finalize_params_linux () != GRUB_ERR_NONE)
+     return grub_errno;
  
-+/* RISC-V relocations */
-+#define R_RISCV_NONE            0
-+#define R_RISCV_32              1
-+#define R_RISCV_64              2
-+#define R_RISCV_RELATIVE        3
-+#define R_RISCV_COPY            4
-+#define R_RISCV_JUMP_SLOT       5
-+#define R_RISCV_TLS_DTPMOD32    6
-+#define R_RISCV_TLS_DTPMOD64    7
-+#define R_RISCV_TLS_DTPREL32    8
-+#define R_RISCV_TLS_DTPREL64    9
-+#define R_RISCV_TLS_TPREL32     10
-+#define R_RISCV_TLS_TPREL64     11
-+
-+#define R_RISCV_BRANCH          16
-+#define R_RISCV_JAL             17
-+#define R_RISCV_CALL            18
-+#define R_RISCV_CALL_PLT        19
-+#define R_RISCV_GOT_HI20        20
-+#define R_RISCV_TLS_GOT_HI20    21
-+#define R_RISCV_TLS_GD_HI20     22
-+#define R_RISCV_PCREL_HI20      23
-+#define R_RISCV_PCREL_LO12_I    24
-+#define R_RISCV_PCREL_LO12_S    25
-+#define R_RISCV_HI20            26
-+#define R_RISCV_LO12_I          27
-+#define R_RISCV_LO12_S          28
-+#define R_RISCV_TPREL_HI20      29
-+#define R_RISCV_TPREL_LO12_I    30
-+#define R_RISCV_TPREL_LO12_S    31
-+#define R_RISCV_TPREL_ADD       32
-+#define R_RISCV_ADD8            33
-+#define R_RISCV_ADD16           34
-+#define R_RISCV_ADD32           35
-+#define R_RISCV_ADD64           36
-+#define R_RISCV_SUB8            37
-+#define R_RISCV_SUB16           38
-+#define R_RISCV_SUB32           39
-+#define R_RISCV_SUB64           40
-+#define R_RISCV_GNU_VTINHERIT   41
-+#define R_RISCV_GNU_VTENTRY     42
-+#define R_RISCV_ALIGN           43
-+#define R_RISCV_RVC_BRANCH      44
-+#define R_RISCV_RVC_JUMP        45
-+#define R_RISCV_LUI             46
-+#define R_RISCV_GPREL_I         47
-+#define R_RISCV_GPREL_S         48
-+#define R_RISCV_TPREL_I         49
-+#define R_RISCV_TPREL_S         50
-+#define R_RISCV_RELAX           51
-+#define R_RISCV_SUB6            52
-+#define R_RISCV_SET6            53
-+#define R_RISCV_SET8            54
-+#define R_RISCV_SET16           55
-+#define R_RISCV_SET32           56
-+#define R_RISCV_32_PCREL        57
-+
- #ifdef GRUB_TARGET_WORDSIZE
- #if GRUB_TARGET_WORDSIZE == 32
+-  return (grub_armxx_efi_linux_boot_image((grub_addr_t)kernel_addr,
++  return (grub_arch_efi_linux_boot_image((grub_addr_t)kernel_addr,
+                                           kernel_size, linux_args));
+ }
+ 
+@@ -287,7 +287,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+ 		int argc, char *argv[])
+ {
+   grub_file_t file = 0;
+-  struct linux_armxx_kernel_header lh;
++  struct linux_arch_kernel_header lh;
+   grub_err_t err;
+ 
+   grub_dl_ref (my_mod);
+@@ -307,7 +307,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+   if (grub_file_read (file, &lh, sizeof (lh)) < (long) sizeof (lh))
+     return grub_errno;
+ 
+-  if (grub_armxx_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
++  if (grub_arch_efi_linux_check_image (&lh) != GRUB_ERR_NONE)
+     goto fail;
+ 
+   grub_loader_unset();
+diff --git a/grub-core/loader/arm64/xen_boot.c b/grub-core/loader/arm64/xen_boot.c
+index a742868a4..22cc25ecc 100644
+--- a/grub-core/loader/arm64/xen_boot.c
++++ b/grub-core/loader/arm64/xen_boot.c
+@@ -265,7 +265,7 @@ xen_boot (void)
+   if (err)
+     return err;
+ 
+-  return grub_armxx_efi_linux_boot_image (xen_hypervisor->start,
++  return grub_arch_efi_linux_boot_image (xen_hypervisor->start,
+ 					  xen_hypervisor->size,
+ 					  xen_hypervisor->cmdline);
+ }
+@@ -469,8 +469,8 @@ grub_cmd_xen_hypervisor (grub_command_t cmd __attribute__ ((unused)),
+ 
+   if (grub_file_read (file, &sh, sizeof (sh)) != (long) sizeof (sh))
+     goto fail;
+-  if (grub_armxx_efi_linux_check_image
+-      ((struct linux_armxx_kernel_header *) &sh) != GRUB_ERR_NONE)
++  if (grub_arch_efi_linux_check_image
++      ((struct linux_arch_kernel_header *) &sh) != GRUB_ERR_NONE)
+     goto fail;
+   grub_file_seek (file, 0);
+ 
+diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
+index 712ba17b9..995800126 100644
+--- a/include/grub/arm/linux.h
++++ b/include/grub/arm/linux.h
+@@ -36,7 +36,7 @@ struct linux_arm_kernel_header {
+ 
+ #if defined(__arm__)
+ # define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
+-# define linux_armxx_kernel_header linux_arm_kernel_header
++# define linux_arch_kernel_header linux_arm_kernel_header
+ #endif
+ 
+ #if defined GRUB_MACHINE_UBOOT
+diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
+index 8655067e0..4269adc6d 100644
+--- a/include/grub/arm64/linux.h
++++ b/include/grub/arm64/linux.h
+@@ -38,7 +38,7 @@ struct linux_arm64_kernel_header
+ 
+ #if defined(__aarch64__)
+ # define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNATURE
+-# define linux_armxx_kernel_header linux_arm64_kernel_header
++# define linux_arch_kernel_header linux_arm64_kernel_header
+ #endif
+ 
+ #endif /* ! GRUB_ARM64_LINUX_HEADER */
+diff --git a/include/grub/efi/efi.h b/include/grub/efi/efi.h
+index 2c6648d46..ec44aef7e 100644
+--- a/include/grub/efi/efi.h
++++ b/include/grub/efi/efi.h
+@@ -94,8 +94,8 @@ extern void (*EXPORT_VAR(grub_efi_net_config)) (grub_efi_handle_t hnd,
+ void *EXPORT_FUNC(grub_efi_get_firmware_fdt)(void);
+ grub_err_t EXPORT_FUNC(grub_efi_get_ram_base)(grub_addr_t *);
+ #include <grub/cpu/linux.h>
+-grub_err_t grub_armxx_efi_linux_check_image(struct linux_armxx_kernel_header *lh);
+-grub_err_t grub_armxx_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
++grub_err_t grub_arch_efi_linux_check_image(struct linux_arch_kernel_header *lh);
++grub_err_t grub_arch_efi_linux_boot_image(grub_addr_t addr, grub_size_t size,
+                                            char *args);
+ #endif
  
 -- 
 2.12.3
