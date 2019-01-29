@@ -1,35 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1goTwR-00026u-P0
-	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2019 09:00:43 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53253)
+	id 1gobbZ-0007HU-QH
+	for mharc-grub-devel@gnu.org; Tue, 29 Jan 2019 17:11:41 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:34484)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <guillaume.gardet@free.fr>) id 1goOSs-0002jH-Pu
-	for grub-devel@gnu.org; Tue, 29 Jan 2019 03:09:51 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gobbX-0007HL-Mw
+	for grub-devel@gnu.org; Tue, 29 Jan 2019 17:11:40 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <guillaume.gardet@free.fr>) id 1goOSs-0003Zt-0A
-	for grub-devel@gnu.org; Tue, 29 Jan 2019 03:09:50 -0500
-Received: from smtp5-g21.free.fr ([212.27.42.5]:44222)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <guillaume.gardet@free.fr>)
-	id 1goOSr-0003Yy-Qv
-	for grub-devel@gnu.org; Tue, 29 Jan 2019 03:09:49 -0500
-Received: from localhost.localdomain (unknown
-	[IPv6:2a01:e0a:d7:1620:6e8f:6565:76ba:edc7])
-	by smtp5-g21.free.fr (Postfix) with ESMTP id 261F85FF9D;
-	Tue, 29 Jan 2019 09:09:46 +0100 (CET)
-From: Guillaume GARDET <guillaume.gardet@free.fr>
-To: grub-devel@gnu.org
-Cc: Guillaume GARDET <guillaume.gardet@arm.com>
-Subject: [PATCH] arm: Move initrd upper to leave more space for kernel
-Date: Tue, 29 Jan 2019 09:09:45 +0100
-Message-Id: <20190129080945.3403-1-guillaume.gardet@free.fr>
-X-Mailer: git-send-email 2.20.1
+	(envelope-from <dkiper@net-space.pl>) id 1gobbW-0007Xw-LL
+	for grub-devel@gnu.org; Tue, 29 Jan 2019 17:11:39 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:57124)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gobbJ-0007Px-D0
+	for grub-devel@gnu.org; Tue, 29 Jan 2019 17:11:27 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:56022 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1833546AbfA2WLR (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 29 Jan 2019 23:11:17 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Tue, 29 Jan 2019 23:11:15 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Alexander Graf <agraf@suse.de>
+Cc: grub-devel@gnu.org, Leif Lindholm <leif.lindholm@linaro.org>,
+	Peter Jones <pjones@redhat.com>, Jon Masters <jcm@redhat.com>,
+	julien.robin28@free.fr
+Subject: Re: [PATCH v6 0/3] arm64: Support HP Envy X2
+Message-ID: <20190129221115.uujczym2nxd7gnbj@tomti.i.net-space.pl>
+References: <20190128133529.82445-1-agraf@suse.de>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
-	[fuzzy]
-X-Received-From: 212.27.42.5
-X-Mailman-Approved-At: Tue, 29 Jan 2019 09:00:42 -0500
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20190128133529.82445-1-agraf@suse.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -41,57 +45,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Jan 2019 08:09:51 -0000
+X-List-Received-Date: Tue, 29 Jan 2019 22:11:40 -0000
 
-From: Guillaume GARDET <guillaume.gardet@arm.com>
+On Mon, Jan 28, 2019 at 02:35:26PM +0100, Alexander Graf wrote:
+> I got a new toy recently: An HP Envy X2 system. This is one of those shiny
+> new Qualcomm Snapdragon based Windows tablet/notebook hybrid things.
+>
+> While running Windows on those is actually not a terribly bad experience now
+> that WSL is out, I would like to see Linux run on those as well in the future.
+>
+> Unfortunately as far as I'm aware so far nobody was able to run self built
+> binaries on the built-in UEFI version.
+>
+> Turns out, it's a problem with aligning the start of the header to 4k. Once
+> we do that, binaries can be loaded just fine and run.
+>
+> The reason behind that is simple: Its firmware tries to ensure NX protection
+> flags and can do so only when the code is 4K aligned.
+>
+> So to maintain compatibility with that device, this patch set just bumps all
+> PE alignments to 4K always on all efi targets. This way we improve overall
+> compatibility - there surely will be more devices coming with similar
+> constraints.
+>
+> This gets us into alignment with how the MS tools build UEFI applications,
+> so we should not run into compatibility problems about alignment going forward.
+>
+> v1 -> v2:
+>
+>   - Remove explicit device wording from patch
+>   - Use GRUB_EFI_PAGE_SIZE
+>
+> v2 -> v3:
+>
+>   - Apply alignment to all architectures
+>   - new patch: mkimage: Align efi sections on 4k boundary
+>
+> v3 -> v4:
+>
+>   - Reduce everything down to 1 patch which just adapts *all* alignment
+>     to GRUB_EFI_PAGE_SIZE (4k).
+>
+> v4 -> v5:
+>
+>   - Use GRUB_EFI_PAGE_SIZE
+>   - Add include to have above const defined
+>   - new patch: mkimage: Clarify file alignment in efi case
+>
+> v5 -> v6:
+>
+>   - Change EFIxxHEADER_SIZE macros too
+>   - Fix comment
+>
+> Alexander Graf (3):
+>   mkimage: Use EFI32_HEADER_SIZE define in arm-efi case
+>   mkimage: Align efi sections on 4k boundary
+>   mkimage: Clarify file alignment in efi case
+>
+>  include/grub/efi/pe32.h | 11 +++++++++--
+>  util/mkimage.c          | 19 +++++++------------
+>  2 files changed, 16 insertions(+), 14 deletions(-)
 
-This patch allows to have bigger kernels.
-If the kernel grows, then it will overwrite the initrd when it is extract=
-ed.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Signed-off-by: Guillaume GARDET <guillaume.gardet@arm.com>
+Adding Julien.
 
----
- grub-core/loader/arm/linux.c | 2 +-
- include/grub/arm/linux.h     | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+Julien, may I ask you to test this patch set on your machine?
+This is what I am going to push if you confirm that it works.
 
-diff --git a/grub-core/loader/arm/linux.c b/grub-core/loader/arm/linux.c
-index 67ed79359..51684914c 100644
---- a/grub-core/loader/arm/linux.c
-+++ b/grub-core/loader/arm/linux.c
-@@ -48,7 +48,7 @@ static const void *current_fdt;
- typedef void (*kernel_entry_t) (int, unsigned long, void *);
-=20
- #define LINUX_PHYS_OFFSET        (0x00008000)
--#define LINUX_INITRD_PHYS_OFFSET (LINUX_PHYS_OFFSET + 0x02000000)
-+#define LINUX_INITRD_PHYS_OFFSET (LINUX_PHYS_OFFSET + 0x03000000)
- #define LINUX_FDT_PHYS_OFFSET    (LINUX_INITRD_PHYS_OFFSET - 0x10000)
-=20
- static grub_size_t
-diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
-index 712ba17b9..d0b24d474 100644
---- a/include/grub/arm/linux.h
-+++ b/include/grub/arm/linux.h
-@@ -42,7 +42,7 @@ struct linux_arm_kernel_header {
- #if defined GRUB_MACHINE_UBOOT
- # include <grub/uboot/uboot.h>
- # define LINUX_ADDRESS        (start_of_ram + 0x8000)
--# define LINUX_INITRD_ADDRESS (start_of_ram + 0x02000000)
-+# define LINUX_INITRD_ADDRESS (start_of_ram + 0x03000000)
- # define LINUX_FDT_ADDRESS    (LINUX_INITRD_ADDRESS - 0x10000)
- # define grub_arm_firmware_get_boot_data grub_uboot_get_boot_data
- # define grub_arm_firmware_get_machine_type grub_uboot_get_machine_type
-@@ -50,7 +50,7 @@ struct linux_arm_kernel_header {
- #include <grub/fdtbus.h>
- #include <grub/arm/coreboot/kernel.h>
- # define LINUX_ADDRESS        (start_of_ram + 0x8000)
--# define LINUX_INITRD_ADDRESS (start_of_ram + 0x02000000)
-+# define LINUX_INITRD_ADDRESS (start_of_ram + 0x03000000)
- # define LINUX_FDT_ADDRESS    (LINUX_INITRD_ADDRESS - 0x10000)
- static inline const void *
- grub_arm_firmware_get_boot_data (void)
---=20
-2.20.1
-
+Daniel
 
