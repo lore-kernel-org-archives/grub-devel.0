@@ -1,38 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gr3c5-0004CS-HE
-	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2019 11:30:21 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:51287)
+	id 1gr3rO-00057S-FF
+	for mharc-grub-devel@gnu.org; Tue, 05 Feb 2019 11:46:10 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:56125)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1gr3c2-0004Bh-M0
-	for grub-devel@gnu.org; Tue, 05 Feb 2019 11:30:19 -0500
+	(envelope-from <pmenzel@molgen.mpg.de>) id 1gr3rL-00054e-T0
+	for grub-devel@gnu.org; Tue, 05 Feb 2019 11:46:08 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1gr3by-0003QP-F1
-	for grub-devel@gnu.org; Tue, 05 Feb 2019 11:30:18 -0500
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:58737 helo=mx1.molgen.mpg.de)
+	(envelope-from <pmenzel@molgen.mpg.de>) id 1gr3rG-0001Ob-0J
+	for grub-devel@gnu.org; Tue, 05 Feb 2019 11:46:07 -0500
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:57159 helo=mx1.molgen.mpg.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
-	id 1gr3br-0002yn-S8
-	for grub-devel@gnu.org; Tue, 05 Feb 2019 11:30:12 -0500
+	id 1gr3rA-0001Ms-0x
+	for grub-devel@gnu.org; Tue, 05 Feb 2019 11:45:58 -0500
 Received: from keineahnung.molgen.mpg.de (keineahnung.molgen.mpg.de
 	[141.14.17.193])
 	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
 	(No client certificate requested) (Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 6737A201353433;
-	Tue,  5 Feb 2019 17:29:13 +0100 (CET)
-Subject: [PATCH] normal/menu: Do not treat error values as key presses
-From: Paul Menzel <pmenzel@molgen.mpg.de>
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 1AF70201353433
+	for <grub-devel@gnu.org>; Tue,  5 Feb 2019 17:45:51 +0100 (CET)
 To: grub-devel@gnu.org
-Cc: coreboot@coreboot.org
-Reply-To: grub-devel@gnu.org
-References: <a8ca2d83-72ef-6eac-e1f4-7a2d39c78b48@molgen.mpg.de>
-Message-ID: <fd5ecb16-3b3d-c875-0226-32624d8f8443@molgen.mpg.de>
-Date: Tue, 5 Feb 2019 17:29:13 +0100
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Subject: clang 7.0.1 build fails with `error: argument unused during
+	compilation: '-Qn'`
+Message-ID: <ec659890-5d3d-3b5e-8a00-27ee9188bea5@molgen.mpg.de>
+Date: Tue, 5 Feb 2019 17:45:50 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.9.1
 MIME-Version: 1.0
-In-Reply-To: <a8ca2d83-72ef-6eac-e1f4-7a2d39c78b48@molgen.mpg.de>
 Content-Type: multipart/signed; protocol="application/pkcs7-signature";
-	micalg=sha-256; boundary="------------ms070201060009000708060805"
+	micalg=sha-256; boundary="------------ms070100010009090704030700"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 141.14.17.11
 X-BeenThere: grub-devel@gnu.org
@@ -46,95 +43,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Feb 2019 16:30:19 -0000
+X-List-Received-Date: Tue, 05 Feb 2019 16:46:09 -0000
 
 This is a cryptographically signed message in MIME format.
 
---------------ms070201060009000708060805
+--------------ms070100010009090704030700
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: quoted-printable
 
-Date: Sat, 4 Feb 2019 22:39:37 +0100
-
-Some terminals, like `grub-core/term/at_keyboard.c`, return `-1` in case
-they are not ready yet.
-
-      if (! KEYBOARD_ISREADY (grub_inb (KEYBOARD_REG_STATUS)))
-        return -1;
-
-Currently, that is treated as a key press, and the menu time-out is
-cancelled/cleared. This is unwanted, as the boot is stopped and the user
-manually has to select a menu entry. Therefore, adapt the condition to
-require the key value also to be greater than 0.
-
-`GRUB_TERM_NO_KEY` is defined as 0, so the condition could be collapsed
-to greater or equal than (=E2=89=A5) 0, but the compiler will probably do=
- that
-for us anyway, so keep the cases separate for clarity.
-
-This is tested with coreboot, the GRUB default payload, and the
-configuration file `grub.cfg` below.
-
-For GRUB:
-
-    $ ./autogen.sh
-    $ ./configure --with-platform=3Dcoreboot
-    $ make -j`nproc`
-    $ make default_payload.elf
-
-For coreboot:
-
-    $ more grub.cfg
-    serial --unit 0 --speed 115200
-    set timeout=3D5
-
-    menuentry 'halt' {
-        halt
-    }
-    $ build/cbfstool build/coreboot.rom add-payload \
-        -f /dev/shm/grub/default_payload.elf -n fallback/payload -c lzma
-    $ build/cbfstool build/coreboot.rom add -f grub.cfg -n etc/grub.cfg -=
-t raw
-    $ qemu-system-x86_64 --version
-    QEMU emulator version 3.1.0 (Debian 1:3.1+dfsg-2+b1)
-    Copyright (c) 2003-2018 Fabrice Bellard and the QEMU Project develope=
-rs
-    $ qemu-system-x86_64 -M pc -bios build/coreboot.rom -serial stdio -ni=
-c none
-
-Currently, the time-out is cancelled/cleared. With the commit, it is not.=
+Dear GRUB folks,
 
 
-With a small GRUB payload, this the problem is also reproducible on the
-ASRock E350M1.
+Building GRUB from the master branch fails with clang 7.0.1 fails
+with the error below. The error is not shown with clang 6.0.1.
 
-Link: http://lists.gnu.org/archive/html/grub-devel/2019-01/msg00037.html
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
----
- grub-core/normal/menu.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+```
+$ ./autogen.sh
+$ ./configure CC=3Dclang
+$ make -j`nproc`
+[=E2=80=A6]
+clang -DHAVE_CONFIG_H -I. -I..  -Wall -W  -DGRUB_MACHINE_PCBIOS=3D1 -DGRU=
+B_MACHINE=3DI386_PC -m32 -msoft-float -Xclang -msoft-float -Xclang -no-im=
+plicit-float -nostdinc -isystem /usr/lib/clang/7.0.1/include -I../include=
+ -I../include -DGRUB_FILE=3D\"bus/cs5536.c\" -I. -I. -I.. -I.. -I../inclu=
+de -I../include -I../grub-core/lib/libgcrypt-grub/src/    -D_FILE_OFFSET_=
+BITS=3D64 -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts=
+ -Wcomment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zer=
+o -Wfloat-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimpl=
+icit -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-brac=
+es -Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type -Ws=
+equence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunknown-prag=
+mas -Wunused -Wunused-function -Wunused-label -Wunused-parameter -Wunused=
+-value  -Wunused-variable -Wwrite-strings -Wnested-externs -Wstrict-proto=
+types -g -Wredundant-decls -Wmissing-prototypes -Wmissing-declarations  -=
+Wextra -Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast -Win=
+valid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla -Wpoint=
+er-to-int-cast -Wstrict-aliasing -Wvariadic-macros -Wvolatile-register-va=
+r -Wpointer-sign -Wmissing-include-dirs -Wmissing-prototypes -Wmissing-de=
+clarations -Wformat=3D2 -march=3Di386 -m32 -malign-jumps=3D1 -malign-loop=
+s=3D1 -malign-functions=3D1 -freg-struct-return -mno-mmx -mno-sse -mno-ss=
+e2 -mno-sse3 -mno-3dnow -fno-dwarf2-cfi-asm -mno-stack-arg-probe -fno-asy=
+nchronous-unwind-tables -fno-unwind-tables -Qn -fno-stack-protector -Werr=
+or   -ffreestanding   -MT bus/cs5536_module-cs5536.o -MD -MP -MF bus/.dep=
+s-core/cs5536_module-cs5536.Tpo -c -o bus/cs5536_module-cs5536.o `test -f=
+ 'bus/cs5536.c' || echo './'`bus/cs5536.c
+clang-7grep 'MARKER' gcry_twofish.marker.new > gcry_twofish.marker; rm -f=
+ gcry_twofish.marker.new
+: error: argument unused during compilation: '-Qn' [-Werror,-Wunused-comm=
+and-line-argument]
+make[3]: *** [Makefile:28232: trig.module] Error 1
+```
 
-diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
-index e7a83c2d6..68159e771 100644
---- a/grub-core/normal/menu.c
-+++ b/grub-core/normal/menu.c
-@@ -698,7 +698,8 @@ run_menu (grub_menu_t menu, int nested, int *auto_boo=
-t)
-=20
-       c =3D grub_getkey_noblock ();
-=20
--      if (c !=3D GRUB_TERM_NO_KEY)
-+      /* Negative values are returned on error */
-+      if ((c !=3D GRUB_TERM_NO_KEY) && (c > 0))
- 	{
- 	  if (timeout >=3D 0)
- 	    {
---=20
-2.20.1
+
+Kind regards,
+
+Paul
 
 
---------------ms070201060009000708060805
+--------------ms070100010009090704030700
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -222,19 +189,19 @@ fndPkrXx6XWDdU3S1LyKgHlLIFtarLFm2Hb5zAUR33h+26cN6ohcGqGEEzgIG8tXS8gztEaj
 EwJERTEPMA0GA1UECAwGQmF5ZXJuMREwDwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4
 LVBsYW5jay1HZXNlbGxzY2hhZnQxFTATBgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzF
 RvyiMA0GCWCGSAFlAwQCAQUAoIIB8TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqG
-SIb3DQEJBTEPFw0xOTAyMDUxNjI5MTNaMC8GCSqGSIb3DQEJBDEiBCDlC660K+Sksy7g5HNx
-4WsrKF0ZLkoF8jp82Mzq2yHGUzBsBgkqhkiG9w0BCQ8xXzBdMAsGCWCGSAFlAwQBKjALBglg
+SIb3DQEJBTEPFw0xOTAyMDUxNjQ1NTBaMC8GCSqGSIb3DQEJBDEiBCDi5KsCngOOZ5X7mueb
+4nt8KG9sAHoNcHe0fkD4NS9O4DBsBgkqhkiG9w0BCQ8xXzBdMAsGCWCGSAFlAwQBKjALBglg
 hkgBZQMEAQIwCgYIKoZIhvcNAwcwDgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcG
 BSsOAwIHMA0GCCqGSIb3DQMCAgEoMIGJBgkrBgEEAYI3EAQxfDB6MGoxCzAJBgNVBAYTAkRF
 MQ8wDQYDVQQIDAZCYXllcm4xETAPBgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxh
 bmNrLUdlc2VsbHNjaGFmdDEVMBMGA1UEAwwMTVBHIENBIC0gRzAyAgweKlJIhfynPMVG/KIw
 gYsGCyqGSIb3DQEJEAILMXygejBqMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmF5ZXJuMREw
 DwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4LVBsYW5jay1HZXNlbGxzY2hhZnQxFTAT
-BgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzFRvyiMA0GCSqGSIb3DQEBAQUABIIBAChd
-5d5lCuw2nAth3ioRI2pqAVXyzZA2sun7MCVD6OL4cFqnT6DDdoYTX+C7Qi65A04iOw3T+jhd
-NRVAEwA1+1rutJLRi2oLz294aJWxbR9+j9J001tRe2LCzVLHS00LA/LpPCHrSLrUVLiGniat
-fzM/zJsjHf749XNuBFisjlmiwGovvj8JqzONWdTA8xVFx8uhC50mwAWMsu1fxRPs3RTcgwt5
-jE0UepJttCNuw2Wsrxa5TzD2ow2N8WNtjOj9gDgOkzFvrS1jrRgOV+yTbDsX7OhDpF0kthnb
-NnPDvtbryUTJUcTiDVZf/fJZ3n9yCCoCg6dTm59og8NnSUpSsnsAAAAAAAA=
---------------ms070201060009000708060805--
+BgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzFRvyiMA0GCSqGSIb3DQEBAQUABIIBAGej
+78ITHTi1VkdknKrJ6JJU3s7lRHg9loYP6eroj+vPdFSYpgQkV+OGDdW2mW2baM+I7BRPm4uY
+82Nh3jTLNfeZbQSbim0AmZKdoKwn/o0XhOCwAU+7vAN2jbwd9Ygc+l/BKrX34ltMwesKmwSL
+nivSthPNricQqmtE6ak23+Jfd5eHhOQY5uEor1sDAdiBJDtvL9w66/is35LG1xEBE6xSf4Fc
++bgz+DIokW+vOMaMYCanBaR13QSeRmfVimGOQrP8iW7Gomx9caxWSUv6xLK/y31I/ytSHaYv
+QqC/mNLGQKA0yc/hwJoXCTnYaMukABaIkpPBQa9/0MVM5hGdk8oAAAAAAAA=
+--------------ms070100010009090704030700--
 
