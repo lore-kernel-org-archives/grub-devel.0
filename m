@@ -1,36 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1grKqE-00040G-M9
-	for mharc-grub-devel@gnu.org; Wed, 06 Feb 2019 05:54:06 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:45550)
+	id 1grLYO-0001Ew-10
+	for mharc-grub-devel@gnu.org; Wed, 06 Feb 2019 06:39:44 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:57897)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1grKqB-0003xz-Vk
-	for grub-devel@gnu.org; Wed, 06 Feb 2019 05:54:04 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1grLYL-0001EW-10
+	for grub-devel@gnu.org; Wed, 06 Feb 2019 06:39:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1grKq9-0000JR-W8
-	for grub-devel@gnu.org; Wed, 06 Feb 2019 05:54:03 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:45004)
+	(envelope-from <dkiper@net-space.pl>) id 1grLYJ-000294-9H
+	for grub-devel@gnu.org; Wed, 06 Feb 2019 06:39:40 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:45117)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1grKq9-0000Dy-1B
-	for grub-devel@gnu.org; Wed, 06 Feb 2019 05:54:01 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:40008 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1grLYF-00026t-7V
+	for grub-devel@gnu.org; Wed, 06 Feb 2019 06:39:38 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:40044 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1889477AbfBFKxz (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 6 Feb 2019 11:53:55 +0100
+	id S1889381AbfBFLjb (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 6 Feb 2019 12:39:31 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Wed, 6 Feb 2019 11:53:53 +0100
+Date: Wed, 6 Feb 2019 12:39:28 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Richard Laager <rlaager@wiktel.com>
 Cc: grub-devel@gnu.org
-Subject: Re: clang 7.0.1 build fails with `error: argument unused during
-	compilation: '-Qn'`
-Message-ID: <20190206105353.p27a2hvx6cixtel4@tomti.i.net-space.pl>
-References: <ec659890-5d3d-3b5e-8a00-27ee9188bea5@molgen.mpg.de>
+Subject: Re: [PATCH] ZFS: Ignore replacing-* devices
+Message-ID: <20190206113928.ivp4yrdhtq7i6cdq@tomti.i.net-space.pl>
+References: <a0f61bdb-dd0f-9153-8436-de7c4f7e0f4a@wiktel.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <ec659890-5d3d-3b5e-8a00-27ee9188bea5@molgen.mpg.de>
+In-Reply-To: <a0f61bdb-dd0f-9153-8436-de7c4f7e0f4a@wiktel.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -45,53 +43,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Feb 2019 10:54:05 -0000
+X-List-Received-Date: Wed, 06 Feb 2019 11:39:42 -0000
 
-Hi Paul,
-
-On Tue, Feb 05, 2019 at 05:45:50PM +0100, Paul Menzel wrote:
-> Dear GRUB folks,
+On Sat, Feb 02, 2019 at 05:06:39PM -0600, Richard Laager wrote:
+> I submitted this patch to Ubuntu some time ago, but apparently never
+> submitted it directly to the GRUB project.
 >
-> Building GRUB from the master branch fails with clang 7.0.1 fails
-> with the error below. The error is not shown with clang 6.0.1.
+> I have copied the information from my Ubuntu bug report (including
+> attachments) into this email. If you wish to see the original bug
+> report, it is available here:
+> https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1639209:
 >
-> ```
-> $ ./autogen.sh
-> $ ./configure CC=3Dclang
-> $ make -j`nproc`
-> [=E2=80=A6]
-> clang -DHAVE_CONFIG_H -I. -I..  -Wall -W  -DGRUB_MACHINE_PCBIOS=3D1 -DGRU=
-B_MACHINE=3DI386_PC -m32 -msoft-float -Xclang -msoft-float -Xclang -no-impl=
-icit-float -nostdinc -isystem /usr/lib/clang/7.0.1/include -I../include -I.=
-=2E/include -DGRUB_FILE=3D\"bus/cs5536.c\" -I. -I. -I.. -I.. -I../include -=
-I../include -I../grub-core/lib/libgcrypt-grub/src/    -D_FILE_OFFSET_BITS=
-=3D64 -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts -Wcom=
-ment -Wdeprecated-declarations -Wdisabled-optimization -Wdiv-by-zero -Wfloa=
-t-equal -Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit -Wimp=
-licit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces -Wmissing=
--format-attribute -Wmultichar -Wparentheses -Wreturn-type -Wsequence-point =
--Wshadow -Wsign-compare -Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused -Wu=
-nused-function -Wunused-label -Wunused-parameter -Wunused-value  -Wunused-v=
-ariable -Wwrite-strings -Wnested-externs -Wstrict-prototypes -g -Wredundant=
--decls -Wmissing-prototypes -Wmissing-declarations  -Wextra -Wattributes -W=
-endif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmissing-fiel=
-d-initializers -Wnonnull -Woverflow -Wvla -Wpointer-to-int-cast -Wstrict-al=
-iasing -Wvariadic-macros -Wvolatile-register-var -Wpointer-sign -Wmissing-i=
-nclude-dirs -Wmissing-prototypes -Wmissing-declarations -Wformat=3D2 -march=
-=3Di386 -m32 -malign-jumps=3D1 -malign-loops=3D1 -malign-functions=3D1 -fre=
-g-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow -fno-dwarf=
-2-cfi-asm -mno-stack-arg-probe -fno-asynchronous-unwind-tables -fno-unwind-=
-tables -Qn -fno-stack-protector -Werror   -ffreestanding   -MT bus/cs5536_m=
-odule-cs5536.o -MD -MP -MF bus/.deps-core/cs5536_module-cs5536.Tpo -c -o bu=
-s/cs5536_module-cs5536.o `test -f 'bus/cs5536.c' || echo './'`bus/cs5536.c
-> clang-7grep 'MARKER' gcry_twofish.marker.new > gcry_twofish.marker; rm -f=
- gcry_twofish.marker.new
-> : error: argument unused during compilation: '-Qn' [-Werror,-Wunused-comm=
-and-line-argument]
-> make[3]: *** [Makefile:28232: trig.module] Error 1
+> Replace a drive in a pool.
+> zpool replace grape1 sdg1 sdf1
+>
+> Note that this creates a replacing-0 line in the zpool status output:
+>
+> root@grape:~# zpool status
+>   pool: grape1
+>  state: ONLINE
+> status: One or more devices is currently being resilvered. The pool will
+>  continue to function, possibly in a degraded state.
+> action: Wait for the resilver to complete.
+>   scan: resilver in progress since Fri Nov 4 04:58:55 2016
+>     37.4G scanned out of 4.06T at 17.6M/s, 66h42m to go
+>     5.26G resilvered, 0.90% done
+> config:
+>
+>  NAME STATE READ WRITE CKSUM
+>  grape1 ONLINE 0 0 0
+>    raidz3-0 ONLINE 0 0 0
+>      replacing-0 ONLINE 0 0 0
+>        sdg1 ONLINE 0 0 0
+>        sdf1 ONLINE 0 0 0 (resilvering)
+>      sdd1 ONLINE 0 0 0
+>      sdc1 ONLINE 0 0 0
+>      sdb1 ONLINE 0 0 0
+>      sdh1 ONLINE 0 0 0
+>      sde1 ONLINE 0 0 0
+>      sda1 ONLINE 0 0 0
+>
+> errors: No known data errors
+>
+> Then try to install GRUB to that drive:
+>
+> root@grape:~# grub-install /dev/sdf
+> Installing for i386-pc platform.
+> grub-install: error: failed to get canonical path of `/dev/replacing-0'.
+>
+> The attached patch fixes this.
+>
+> Unfortunately, then I get this:
+>
+> root@grape:~# grub-install /dev/sdf
+> Installing for i386-pc platform.
+> grub-install: error: unknown filesystem.
 
-I am not sure what the problem is. May I ask you to take closer look and fi=
-x it?
+So, AIUI this patch does not solve the problem or just does it partially.
+Should not we update the docs instead and say that grub-install should
+be called when resilvering is finished?
+
+> Once the resilver completed, I was able to grub-install successfully.
+> Looking at the grub-install debug output, it seems that GRUB looks
+> primarily at the first device. I have a hunch that my patch would fix
+> the case where the first device is not the one being resilvered. But we
+> still need to fix the case where the first device is being resilvered.
+
+I have a feeling that I do not understand last two sentences.
 
 Daniel
 
