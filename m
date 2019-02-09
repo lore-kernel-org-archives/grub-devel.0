@@ -1,39 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gsPne-0007Eq-Io
-	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2019 05:23:54 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:45551)
+	id 1gsStC-0004zl-Uw
+	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2019 08:41:50 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:44567)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gsPnb-0007EG-47
-	for grub-devel@gnu.org; Sat, 09 Feb 2019 05:23:52 -0500
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gsSt9-0004zP-Vy
+	for grub-devel@gnu.org; Sat, 09 Feb 2019 08:41:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gsPnZ-0003cg-Ve
-	for grub-devel@gnu.org; Sat, 09 Feb 2019 05:23:51 -0500
-Received: from outpost18.zedat.fu-berlin.de ([130.133.4.111]:37851)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gsSt8-0001Yx-7j
+	for grub-devel@gnu.org; Sat, 09 Feb 2019 08:41:47 -0500
+Received: from outpost18.zedat.fu-berlin.de ([130.133.4.111]:45485)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1gsPnX-0003UZ-ON
-	for grub-devel@gnu.org; Sat, 09 Feb 2019 05:23:49 -0500
+	id 1gsSt6-0001VU-E7
+	for grub-devel@gnu.org; Sat, 09 Feb 2019 08:41:45 -0500
 Received: from relay1.zedat.fu-berlin.de ([130.133.4.67])
 	by outpost.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1gsPnO-002lFe-O4>; Sat, 09 Feb 2019 11:23:38 +0100
+	id <1gsSt0-003OOU-AD>; Sat, 09 Feb 2019 14:41:38 +0100
 Received: from z6.physik.fu-berlin.de ([160.45.32.137] helo=z6)
 	by relay1.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1gsPnO-003HXG-LS>; Sat, 09 Feb 2019 11:23:38 +0100
+	id <1gsSt0-000LPg-7Z>; Sat, 09 Feb 2019 14:41:38 +0100
 Received: from glaubitz by z6 with local (Exim 4.92-RC5)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1gsPli-0000zG-3l; Sat, 09 Feb 2019 11:21:54 +0100
+	id 1gsSrI-0000ml-Si; Sat, 09 Feb 2019 14:39:52 +0100
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: grub-devel@gnu.org
 Cc: Eric Snowberg <eric.snowberg@oracle.com>,
 	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Subject: [PATCH,
-	v2] ieee1275: Include a.out header in assembly of sparc64 boot loader
-Date: Sat,  9 Feb 2019 11:20:32 +0100
-Message-Id: <20190209102031.3601-1-glaubitz@physik.fu-berlin.de>
+Subject: [PATCH] ieee1275: Include a.out header in assembly of sparc64 boot
+	loader
+Date: Sat,  9 Feb 2019 14:39:05 +0100
+Message-Id: <20190209133904.2885-1-glaubitz@physik.fu-berlin.de>
 X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -52,7 +52,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2019 10:23:52 -0000
+X-List-Received-Date: Sat, 09 Feb 2019 13:41:49 -0000
 
 Recent versions of binutils dropped support for the a.out and COFF
 formats on sparc64 targets. Since the boot loader on sparc64 is
@@ -64,6 +64,9 @@ Signed-off-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 ---
 v2:
 - fix grammar in long description
+v3:
+- fix formatting in assembly code
+- update comment in boot loader for consistency
 
  grub-core/Makefile.core.def            |  6 ++----
  grub-core/boot/sparc64/ieee1275/boot.S | 18 +++++++++++++++---
@@ -95,7 +98,7 @@ index e16fb06ba..f9f845828 100644
  
    objcopyflags = '-O binary';
 diff --git a/grub-core/boot/sparc64/ieee1275/boot.S b/grub-core/boot/sparc64/ieee1275/boot.S
-index 9ea9b4e06..0b43b6e80 100644
+index 9ea9b4e06..a534e1853 100644
 --- a/grub-core/boot/sparc64/ieee1275/boot.S
 +++ b/grub-core/boot/sparc64/ieee1275/boot.S
 @@ -21,6 +21,18 @@
@@ -104,16 +107,16 @@ index 9ea9b4e06..0b43b6e80 100644
  	.align	4
 +	/* We're writing the a.out header ourselves as newer
 +	 * upstream versions of binutils no longer support
-+	 * the a.out format on SPARC.
++	 * the a.out format on sparc64.
 +	 */
-+	.word 0x1030107                        /* magic number */
-+	.word 512 - GRUB_BOOT_AOUT_HEADER_SIZE /* size of text segment */
-+	.word 0                                /* size of initialized data */
-+	.word 0                                /* size of uninitialized data */
-+	.word 0                                /* size of symbol table || checksum */
-+	.word _start                           /* entry point */
-+	.word 0                                /* size of text relocation */
-+	.word 0                                /* size of data relocation */
++	.word	0x1030107                        /* magic number */
++	.word	512 - GRUB_BOOT_AOUT_HEADER_SIZE /* size of text segment */
++	.word	0                                /* size of initialized data */
++	.word	0                                /* size of uninitialized data */
++	.word	0                                /* size of symbol table || checksum */
++	.word	_start                           /* entry point */
++	.word	0                                /* size of text relocation */
++	.word	0                                /* size of data relocation */
  	.globl	_start
  _start:
  	/* OF CIF entry point arrives in %o4 */
