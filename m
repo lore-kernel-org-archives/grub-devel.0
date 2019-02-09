@@ -1,39 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gsOex-0003Kk-OL
-	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2019 04:10:51 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:36862)
+	id 1gsPne-0007Eq-Io
+	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2019 05:23:54 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:45551)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gsOev-0003KA-QE
-	for grub-devel@gnu.org; Sat, 09 Feb 2019 04:10:50 -0500
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gsPnb-0007EG-47
+	for grub-devel@gnu.org; Sat, 09 Feb 2019 05:23:52 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gsOeu-0003i7-Pw
-	for grub-devel@gnu.org; Sat, 09 Feb 2019 04:10:49 -0500
-Received: from outpost18.zedat.fu-berlin.de ([130.133.4.111]:39039)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gsPnZ-0003cg-Ve
+	for grub-devel@gnu.org; Sat, 09 Feb 2019 05:23:51 -0500
+Received: from outpost18.zedat.fu-berlin.de ([130.133.4.111]:37851)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1gsOeu-0003Yd-Hy
-	for grub-devel@gnu.org; Sat, 09 Feb 2019 04:10:48 -0500
+	id 1gsPnX-0003UZ-ON
+	for grub-devel@gnu.org; Sat, 09 Feb 2019 05:23:49 -0500
 Received: from relay1.zedat.fu-berlin.de ([130.133.4.67])
 	by outpost.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1gsOeg-002VXV-Vk>; Sat, 09 Feb 2019 10:10:34 +0100
+	id <1gsPnO-002lFe-O4>; Sat, 09 Feb 2019 11:23:38 +0100
 Received: from z6.physik.fu-berlin.de ([160.45.32.137] helo=z6)
 	by relay1.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1gsOeg-002v8J-T7>; Sat, 09 Feb 2019 10:10:34 +0100
+	id <1gsPnO-003HXG-LS>; Sat, 09 Feb 2019 11:23:38 +0100
 Received: from glaubitz by z6 with local (Exim 4.92-RC5)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1gsOcz-0007Dg-PN; Sat, 09 Feb 2019 10:08:49 +0100
+	id 1gsPli-0000zG-3l; Sat, 09 Feb 2019 11:21:54 +0100
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: grub-devel@gnu.org
 Cc: Eric Snowberg <eric.snowberg@oracle.com>,
 	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Subject: [PATCH] ieee1275: Include a.out header in assembly of sparc64 boot
-	loader
-Date: Sat,  9 Feb 2019 10:08:47 +0100
-Message-Id: <20190209090847.27707-1-glaubitz@physik.fu-berlin.de>
+Subject: [PATCH,
+	v2] ieee1275: Include a.out header in assembly of sparc64 boot loader
+Date: Sat,  9 Feb 2019 11:20:32 +0100
+Message-Id: <20190209102031.3601-1-glaubitz@physik.fu-berlin.de>
 X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -52,16 +52,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2019 09:10:50 -0000
+X-List-Received-Date: Sat, 09 Feb 2019 10:23:52 -0000
 
 Recent versions of binutils dropped support for the a.out and COFF
 formats on sparc64 targets. Since the boot loader on sparc64 is
 supposed to be an a.out binary and the a.out header entries are
 rather simple to calculate in our case, we just write the header
-ourselves instead of relying external tools to do that.
+ourselves instead of relying on external tools to do that.
 
 Signed-off-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 ---
+v2:
+- fix grammar in long description
+
  grub-core/Makefile.core.def            |  6 ++----
  grub-core/boot/sparc64/ieee1275/boot.S | 18 +++++++++++++++---
  include/grub/sparc64/ieee1275/boot.h   |  3 +--
