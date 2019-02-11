@@ -1,91 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gsSu9-0005Ka-5j
-	for mharc-grub-devel@gnu.org; Sat, 09 Feb 2019 08:42:49 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:44713)
+	id 1gt1ZD-00027I-Jt
+	for mharc-grub-devel@gnu.org; Sun, 10 Feb 2019 21:43:31 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:51244)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gsSu6-0005K7-UN
-	for grub-devel@gnu.org; Sat, 09 Feb 2019 08:42:47 -0500
+	(envelope-from <steve@einval.com>) id 1gt1ZB-00026z-KD
+	for grub-devel@gnu.org; Sun, 10 Feb 2019 21:43:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gsSu3-00021i-84
-	for grub-devel@gnu.org; Sat, 09 Feb 2019 08:42:46 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:38223)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1gsSu1-0001y2-8K
-	for grub-devel@gnu.org; Sat, 09 Feb 2019 08:42:42 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1gsStv-003OZE-C0>; Sat, 09 Feb 2019 14:42:35 +0100
-Received: from x4e37aee6.dyn.telefonica.de ([78.55.174.230] helo=[192.168.1.9])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:AES128-SHA:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1gsStv-002Ehy-5A>; Sat, 09 Feb 2019 14:42:35 +0100
-Subject: Re: [PATCH] ieee1275: Include a.out header in assembly of sparc64
-	boot loader
+	(envelope-from <steve@einval.com>) id 1gt1Z6-0006n8-6m
+	for grub-devel@gnu.org; Sun, 10 Feb 2019 21:43:27 -0500
+Received: from cheddar.halon.org.uk ([93.93.131.118]:42034)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <steve@einval.com>) id 1gt1Z2-0006gm-56
+	for grub-devel@gnu.org; Sun, 10 Feb 2019 21:43:22 -0500
+Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
+	(envelope-from <steve@einval.com>)
+	id 1gt1Yt-0000zZ-GT; Mon, 11 Feb 2019 02:43:11 +0000
+Received: from steve by tack.einval.org with local (Exim 4.89)
+	(envelope-from <steve@einval.com>)
+	id 1gt1YS-0001q2-0j; Mon, 11 Feb 2019 02:42:44 +0000
+From: Steve McIntyre <93sam@debian.org>
 To: grub-devel@gnu.org
-Cc: Eric Snowberg <eric.snowberg@oracle.com>
-References: <20190209133904.2885-1-glaubitz@physik.fu-berlin.de>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <2f0fe3e2-b574-d16f-d500-b48f84344554@physik.fu-berlin.de>
-Date: Sat, 9 Feb 2019 14:42:24 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.4.0
-MIME-Version: 1.0
-In-Reply-To: <20190209133904.2885-1-glaubitz@physik.fu-berlin.de>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 78.55.174.230
+Cc: Steve McIntyre <93sam@debian.org>
+Subject: [PATCH] grub-install: check for arm-efi as a default target
+Date: Mon, 11 Feb 2019 02:42:34 +0000
+Message-Id: <20190211024234.6975-1-93sam@debian.org>
+X-Mailer: git-send-email 2.11.0
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+X-Received-From: 93.93.131.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -97,119 +38,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 09 Feb 2019 13:42:48 -0000
+X-List-Received-Date: Mon, 11 Feb 2019 02:43:30 -0000
 
-This is supposed to be version 3. Forgot to edit the subject.
+Much like on x86, we can work out if the system is running on top of
+EFI firmware. If so, return "arm-efi". If not, fall back to
+"arm-uboot" as previously.
 
-Adrian
+Heavily inspired by the existing code for x86.
 
-On 2/9/19 2:39 PM, John Paul Adrian Glaubitz wrote:
-> Recent versions of binutils dropped support for the a.out and COFF
-> formats on sparc64 targets. Since the boot loader on sparc64 is
-> supposed to be an a.out binary and the a.out header entries are
-> rather simple to calculate in our case, we just write the header
-> ourselves instead of relying on external tools to do that.
-> 
-> Signed-off-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-> ---
-> v2:
-> - fix grammar in long description
-> v3:
-> - fix formatting in assembly code
-> - update comment in boot loader for consistency
-> 
->  grub-core/Makefile.core.def            |  6 ++----
->  grub-core/boot/sparc64/ieee1275/boot.S | 18 +++++++++++++++---
->  include/grub/sparc64/ieee1275/boot.h   |  3 +--
->  3 files changed, 18 insertions(+), 9 deletions(-)
-> 
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index e16fb06ba..f9f845828 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -402,8 +402,7 @@ image = {
->    i386_qemu_ldflags = '$(TARGET_IMG_BASE_LDOPT),$(GRUB_BOOT_MACHINE_LINK_ADDR)';
->    i386_qemu_ccasflags = '-DGRUB_BOOT_MACHINE_LINK_ADDR=$(GRUB_BOOT_MACHINE_LINK_ADDR)';
->  
-> -  sparc64_ieee1275_objcopyflags = '-O a.out-sunos-big';
-> -  sparc64_ieee1275_ldflags = ' -Wl,-Ttext=0x4000';
-> +  sparc64_ieee1275_ldflags = ' -Wl,-Ttext=0x3fe0';
->  
->    objcopyflags = '-O binary';
->    enable = i386_pc;
-> @@ -432,8 +431,7 @@ image = {
->    i386_pc_ldflags = '$(TARGET_IMG_BASE_LDOPT),0x7C00';
->  
->    sparc64_ieee1275 = boot/sparc64/ieee1275/boot.S;
-> -  sparc64_ieee1275_objcopyflags = '-O a.out-sunos-big';
-> -  sparc64_ieee1275_ldflags = ' -Wl,-Ttext=0x4000';
-> +  sparc64_ieee1275_ldflags = ' -Wl,-Ttext=0x3fe0';
->    sparc64_ieee1275_cppflags = '-DCDBOOT=1';
->  
->    objcopyflags = '-O binary';
-> diff --git a/grub-core/boot/sparc64/ieee1275/boot.S b/grub-core/boot/sparc64/ieee1275/boot.S
-> index 9ea9b4e06..a534e1853 100644
-> --- a/grub-core/boot/sparc64/ieee1275/boot.S
-> +++ b/grub-core/boot/sparc64/ieee1275/boot.S
-> @@ -21,6 +21,18 @@
->  
->  	.text
->  	.align	4
-> +	/* We're writing the a.out header ourselves as newer
-> +	 * upstream versions of binutils no longer support
-> +	 * the a.out format on sparc64.
-> +	 */
-> +	.word	0x1030107                        /* magic number */
-> +	.word	512 - GRUB_BOOT_AOUT_HEADER_SIZE /* size of text segment */
-> +	.word	0                                /* size of initialized data */
-> +	.word	0                                /* size of uninitialized data */
-> +	.word	0                                /* size of symbol table || checksum */
-> +	.word	_start                           /* entry point */
-> +	.word	0                                /* size of text relocation */
-> +	.word	0                                /* size of data relocation */
->  	.globl	_start
->  _start:
->  	/* OF CIF entry point arrives in %o4 */
-> @@ -41,9 +53,9 @@ pic_base:
->  	 * After loading in that block we will execute it by jumping to the
->  	 * load address plus the size of the prepended A.OUT header (32 bytes).
->  	 */
-> -	.org GRUB_BOOT_MACHINE_BOOT_DEVPATH
-> +	.org GRUB_BOOT_MACHINE_BOOT_DEVPATH + GRUB_BOOT_AOUT_HEADER_SIZE
->  boot_path:
-> -	.org GRUB_BOOT_MACHINE_KERNEL_BYTE
-> +	.org GRUB_BOOT_MACHINE_KERNEL_BYTE + GRUB_BOOT_AOUT_HEADER_SIZE
->  boot_path_end:
->  kernel_byte:		.xword (2 << 9)
->  kernel_address:		.word  GRUB_BOOT_MACHINE_KERNEL_ADDR
-> @@ -52,7 +64,7 @@ kernel_address:		.word  GRUB_BOOT_MACHINE_KERNEL_ADDR
->  #define boot_path_end (_start + 1024)
->  #include <grub/offsets.h>
->  
-> -	.org 8
-> +	.org 8 + GRUB_BOOT_AOUT_HEADER_SIZE
->  kernel_byte:		.xword (2 << 9)
->  kernel_size:	        .word  512
->  kernel_address:		.word  GRUB_BOOT_SPARC64_IEEE1275_IMAGE_ADDRESS
-> diff --git a/include/grub/sparc64/ieee1275/boot.h b/include/grub/sparc64/ieee1275/boot.h
-> index 02d53f28e..cc5a941e3 100644
-> --- a/include/grub/sparc64/ieee1275/boot.h
-> +++ b/include/grub/sparc64/ieee1275/boot.h
-> @@ -46,8 +46,7 @@
->  
->  #define GRUB_BOOT_MACHINE_KERNEL_BYTE 0x80
->  
-> -#define GRUB_BOOT_MACHINE_CODE_END \
-> -	(0x1fc - GRUB_BOOT_AOUT_HEADER_SIZE)
-> +#define GRUB_BOOT_MACHINE_CODE_END 0x1fc
->  
->  #define GRUB_BOOT_MACHINE_KERNEL_ADDR 0x4200
->  
-> 
+Signed-off-by: Steve McIntyre <93sam@debian.org>
+---
+ grub-core/osdep/basic/platform.c |  6 ++++++
+ grub-core/osdep/linux/platform.c | 24 ++++++++++++++++++++++++
+ include/grub/util/install.h      |  3 +++
+ util/grub-install.c              |  2 +-
+ 4 files changed, 34 insertions(+), 1 deletion(-)
 
+diff --git a/grub-core/osdep/basic/platform.c b/grub-core/osdep/basic/platform.c
+index 4b5502aeb..a7dafd85a 100644
+--- a/grub-core/osdep/basic/platform.c
++++ b/grub-core/osdep/basic/platform.c
+@@ -19,6 +19,12 @@
+ #include <grub/util/install.h>
+ 
+ const char *
++grub_install_get_default_arm_platform (void)
++{
++  return "arm-uboot";
++}
++
++const char *
+ grub_install_get_default_x86_platform (void)
+ { 
+   return "i386-pc";
+diff --git a/grub-core/osdep/linux/platform.c b/grub-core/osdep/linux/platform.c
+index 775b6c031..a3f9e9d28 100644
+--- a/grub-core/osdep/linux/platform.c
++++ b/grub-core/osdep/linux/platform.c
+@@ -98,6 +98,30 @@ read_platform_size (void)
+ }
+ 
+ const char *
++grub_install_get_default_arm_platform (void)
++{
++  /*
++     On Linux, we need the efivars kernel modules.
++     If no EFI is available this module just does nothing
++     besides a small hello and if we detect efi we'll load it
++     anyway later. So it should be safe to
++     try to load it here.
++   */
++  grub_util_exec_redirect_all ((const char * []){ "modprobe", "efivars", NULL },
++			       NULL, NULL, "/dev/null");
++
++  grub_util_info ("Looking for /sys/firmware/efi ..");
++  if (is_not_empty_directory ("/sys/firmware/efi"))
++    {
++      grub_util_info ("...found");
++      return "arm-efi";
++    }
++
++  grub_util_info ("... not found");
++  return "arm-uboot";
++}
++
++const char *
+ grub_install_get_default_x86_platform (void)
+ { 
+   /*
+diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+index af2bf65d7..80a51fcb1 100644
+--- a/include/grub/util/install.h
++++ b/include/grub/util/install.h
+@@ -209,6 +209,9 @@ void
+ grub_install_create_envblk_file (const char *name);
+ 
+ const char *
++grub_install_get_default_arm_platform (void);
++
++const char *
+ grub_install_get_default_x86_platform (void);
+ 
+ int
+diff --git a/util/grub-install.c b/util/grub-install.c
+index 4a0a66168..1d68cc5bb 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -319,7 +319,7 @@ get_default_platform (void)
+ #elif defined (__ia64__)
+    return "ia64-efi";
+ #elif defined (__arm__)
+-   return "arm-uboot";
++   return grub_install_get_default_arm_platform ();
+ #elif defined (__aarch64__)
+    return "arm64-efi";
+ #elif defined (__amd64__) || defined (__x86_64__) || defined (__i386__)
 -- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+2.11.0
+
 
