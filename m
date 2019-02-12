@@ -1,32 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gtc9W-0002Yr-KP
-	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2019 12:47:26 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53846)
+	id 1gtc9X-0002ZT-6e
+	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2019 12:47:27 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:53848)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1gtc9U-0002XK-Og
+	(envelope-from <andre.przywara@arm.com>) id 1gtc9U-0002XO-PB
 	for grub-devel@gnu.org; Tue, 12 Feb 2019 12:47:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1gtc9O-0002sa-3T
-	for grub-devel@gnu.org; Tue, 12 Feb 2019 12:47:22 -0500
-Received: from usa-sjc-mx-foss1.foss.arm.com ([217.140.101.70]:37666
+	(envelope-from <andre.przywara@arm.com>) id 1gtc9P-0002u3-KG
+	for grub-devel@gnu.org; Tue, 12 Feb 2019 12:47:24 -0500
+Received: from usa-sjc-mx-foss1.foss.arm.com ([217.140.101.70]:37676
 	helo=foss.arm.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1gtc9N-0002r7-Ji
-	for grub-devel@gnu.org; Tue, 12 Feb 2019 12:47:17 -0500
+	(envelope-from <andre.przywara@arm.com>) id 1gtc9O-0002sP-I8
+	for grub-devel@gnu.org; Tue, 12 Feb 2019 12:47:18 -0500
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F09E6168F;
-	Tue, 12 Feb 2019 09:47:15 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8FE9D1596;
+	Tue, 12 Feb 2019 09:47:17 -0800 (PST)
 Received: from donnerap.arm.com (donnerap.cambridge.arm.com [10.1.197.44])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9AC7D3F675;
-	Tue, 12 Feb 2019 09:47:14 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 39F713F675;
+	Tue, 12 Feb 2019 09:47:16 -0800 (PST)
 From: Andre Przywara <andre.przywara@arm.com>
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: Vladimir Serbinenko <phcoder@gmail.com>,
 	Andrei Borzenkov <arvidjaar@gmail.com>,
 	Daniel Kiper <daniel.kiper@oracle.com>,
 	Mark Rutland <mark.rutland@arm.com>, grub-devel@gnu.org
-Subject: [PATCH v2 5/9] net: dhcp: introduce per-interface timeout
-Date: Tue, 12 Feb 2019 17:46:56 +0000
-Message-Id: <20190212174700.184741-6-andre.przywara@arm.com>
+Subject: [PATCH v2 6/9] net: dhcp: use DHCP options for name and bootfile
+Date: Tue, 12 Feb 2019 17:46:57 +0000
+Message-Id: <20190212174700.184741-7-andre.przywara@arm.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20190212174700.184741-1-andre.przywara@arm.com>
 References: <20190212174700.184741-1-andre.przywara@arm.com>
@@ -47,117 +47,144 @@ X-List-Received-Date: Tue, 12 Feb 2019 17:47:25 -0000
 
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 
-Currently we have a global timeout for all network cards in the
-BOOTP/DHCP discovery process.
+The BOOTP RFC describes the boot file name and the server name as being
+part of the integral BOOTP data structure, with some limits on the size
+of them.
+DHCP extends this by allowing them to be separate DHCP options, which is
+more flexible.
 
-Make this timeout a per-interface one, so better accommodate the
-upcoming 4-way DHCP handshake and to also cover the lease time limit a
-DHCP offer will come with.
+Teach the code dealing with those fields to check for those DHCP options
+first and use this information, if provided. We fall back to using the
+BOOTP information if those options are not used.
 
 Signed-off-by: Andre Przywara <andre.przywara@arm.com>
 ---
- grub-core/net/bootp.c | 38 ++++++++++++++++++++++++++++++++++----
+ grub-core/net/bootp.c | 72 +++++++++++++++++++++++++++++++------------
  include/grub/net.h    |  2 ++
- 2 files changed, 36 insertions(+), 4 deletions(-)
+ 2 files changed, 54 insertions(+), 20 deletions(-)
 
 diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index 573398aa4..42117b72d 100644
+index 42117b72d..0c6756ea0 100644
 --- a/grub-core/net/bootp.c
 +++ b/grub-core/net/bootp.c
-@@ -33,6 +33,9 @@ enum
+@@ -169,7 +169,9 @@ grub_net_configure_by_dhcp_ack (const char *name,
+   int mask = -1;
+   char server_ip[sizeof ("xxx.xxx.xxx.xxx")];
+   const grub_uint8_t *opt;
+-  grub_uint8_t opt_len;
++  grub_uint8_t opt_len, overload = 0;
++  const char *boot_file = 0, *server_name = 0;
++  grub_size_t boot_file_len, server_name_len;
  
- #define GRUB_BOOTP_MAX_OPTIONS_SIZE 64
+   addr.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+   addr.ipv4 = bp->your_ip;
+@@ -188,9 +190,36 @@ grub_net_configure_by_dhcp_ack (const char *name,
+   if (!inter)
+     return 0;
  
-+/* Max timeout when waiting for BOOTP/DHCP reply */
-+#define GRUB_DHCP_MAX_PACKET_TIMEOUT 32
+-  if (size > OFFSET_OF (boot_file, bp))
+-    grub_env_set_net_property (name, "boot_file", bp->boot_file,
+-                               sizeof (bp->boot_file));
++  opt = find_dhcp_option (bp, size, GRUB_NET_DHCP_OVERLOAD, &opt_len);
++  if (opt && opt_len == 1)
++    overload = *opt;
 +
- static const void *
- find_dhcp_option (const struct grub_net_bootp_packet *bp, grub_size_t size,
- 		  grub_uint8_t opt_code, grub_uint8_t *opt_len)
-@@ -553,7 +556,6 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
-   struct grub_net_network_level_interface *ifaces;
-   grub_size_t ncards = 0;
-   unsigned j = 0;
--  int interval;
-   grub_err_t err;
-   unsigned i;
- 
-@@ -592,6 +594,7 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
-     ifaces[j].address.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV;
-     grub_memcpy (&ifaces[j].hwaddress, &card->default_address, 
- 		 sizeof (ifaces[j].hwaddress));
-+    ifaces[j].dhcp_tmo = ifaces[j].dhcp_tmo_left = 1;
-     j++;
-   }
-   ifaces[ncards - 1].next = grub_net_network_level_interfaces;
-@@ -599,25 +602,52 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
-     grub_net_network_level_interfaces->prev = & ifaces[ncards - 1].next;
-   grub_net_network_level_interfaces = &ifaces[0];
-   ifaces[0].prev = &grub_net_network_level_interfaces;
--  for (interval = 200; interval < 10000; interval *= 2)
++  opt = find_dhcp_option (bp, size, GRUB_NET_DHCP_TFTP_SERVER_NAME, &opt_len);
++  if (opt && opt_len)
++    {
++      server_name = (const char *) opt;
++      server_name_len = opt_len;
++    }
++  else if (size > OFFSET_OF (server_name, bp) && !(overload & GRUB_DHCP_OPT_OVERLOAD_SNAME) &&
++          bp->server_name[0])
++    {
++      server_name = bp->server_name;
++      server_name_len = sizeof (bp->server_name);
++    }
 +
-+  /*
-+   * Running DHCP restransmission timer is kept per interface in dhcp_tmo_left.
-+   * When it runs off, dhcp_tmo is increased exponentionally and dhcp_tmo_left
-+   * initialized to it. Max value is 32 which gives approximately 12s total per
-+   * packet timeout assuming 200ms poll tick. Timeout is reset when DHCP OFFER
-+   * is received, so total timeout is 25s in the worst case.
-+   *
-+   * DHCP NAK also resets timer and transaction starts again.
-+   *
-+   * Total wait time is limited to ~25s to prevent endless loop in case of
-+   * permanent NAK
-+   */
-+  for (i = 0; i < GRUB_DHCP_MAX_PACKET_TIMEOUT * 4; i++)
++  opt = find_dhcp_option (bp, size, GRUB_NET_DHCP_BOOTFILE_NAME, &opt_len);
++  if (opt && opt_len)
++    {
++      boot_file = (const char *) opt;
++      boot_file_len = opt_len;
++    }
++  else if (size > OFFSET_OF (boot_file, bp) && !(overload && GRUB_DHCP_OPT_OVERLOAD_FILE) &&
++          bp->boot_file[0])
++    {
++      boot_file = bp->boot_file;
++      boot_file_len = sizeof (bp->boot_file);
++    }
++
+   if (bp->server_ip)
      {
-       int need_poll = 0;
-       for (j = 0; j < ncards; j++)
+       grub_snprintf (server_ip, sizeof (server_ip), "%d.%d.%d.%d",
+@@ -221,35 +250,38 @@ grub_net_configure_by_dhcp_ack (const char *name,
+       *device = grub_xasprintf ("tftp,%s", server_ip);
+       grub_print_error ();
+     }
+-  if (size > OFFSET_OF (server_name, bp)
+-      && bp->server_name[0])
++
++  if (server_name)
+     {
+-      grub_env_set_net_property (name, "dhcp_server_name", bp->server_name,
+-                                 sizeof (bp->server_name));
++      grub_env_set_net_property (name, "dhcp_server_name", server_name, server_name_len);
+       if (is_def && !grub_net_default_server)
  	{
--	  if (!ifaces[j].prev)
-+	  if (!ifaces[j].prev ||
-+             ifaces[j].dhcp_tmo > GRUB_DHCP_MAX_PACKET_TIMEOUT)
-+	    continue;
-+
-+	  if (--ifaces[j].dhcp_tmo_left)
-+	    {
-+	      need_poll = 1;
-+	      continue;
-+	    }
-+
-+	  ifaces[j].dhcp_tmo *= 2;
-+	  if (ifaces[j].dhcp_tmo > GRUB_DHCP_MAX_PACKET_TIMEOUT)
- 	    continue;
- 
- 	  err = send_dhcp_packet (&ifaces[j]);
- 	  if (err)
- 	    {
- 	      grub_print_error ();
-+	      /* To ignore it during next poll */
-+	      ifaces[j].dhcp_tmo = GRUB_DHCP_MAX_PACKET_TIMEOUT + 1;
- 	      continue;
- 	    }
-+	  ifaces[j].dhcp_tmo_left = ifaces[j].dhcp_tmo;
- 	  need_poll = 1;
+-	  grub_net_default_server = grub_strdup (bp->server_name);
++	  grub_net_default_server = grub_strdup (server_name);
+ 	  grub_print_error ();
  	}
-       if (!need_poll)
- 	break;
--      grub_net_poll_cards (interval, 0);
-+      grub_net_poll_cards (200, 0);
+       if (device && !*device)
+ 	{
+-	  *device = grub_xasprintf ("tftp,%s", bp->server_name);
++	  *device = grub_xasprintf ("tftp,%s", server_name);
+ 	  grub_print_error ();
+ 	}
      }
  
-   err = GRUB_ERR_NONE;
+-  if (size > OFFSET_OF (boot_file, bp) && path)
++  if (boot_file)
+     {
+-      *path = grub_strndup (bp->boot_file, sizeof (bp->boot_file));
+-      grub_print_error ();
+-      if (*path)
++      grub_env_set_net_property (name, "boot_file", boot_file, boot_file_len);
++      if (path)
+ 	{
+-	  char *slash;
+-	  slash = grub_strrchr (*path, '/');
+-	  if (slash)
+-	    *slash = 0;
+-	  else
+-	    **path = 0;
++	  *path = grub_strndup (boot_file, boot_file_len);
++	  grub_print_error ();
++	  if (*path)
++	    {
++	      char *slash;
++	      slash = grub_strrchr (*path, '/');
++	      if (slash)
++		*slash = 0;
++	      else
++		**path = 0;
++	    }
+ 	}
+     }
+ 
 diff --git a/include/grub/net.h b/include/grub/net.h
-index 3f649d753..a1138f5d4 100644
+index a1138f5d4..f7b546446 100644
 --- a/include/grub/net.h
 +++ b/include/grub/net.h
-@@ -292,6 +292,8 @@ struct grub_net_network_level_interface
-   struct grub_net_bootp_packet *dhcp_ack;
-   grub_size_t dhcp_acklen;
-   grub_uint16_t vlantag;
-+  unsigned dhcp_tmo_left; /* DHCPv4 running retransmission timeout */
-+  unsigned dhcp_tmo;      /* DHCPv4 current retransmission timeout */
-   void *data;
- };
+@@ -460,6 +460,8 @@ enum
+     GRUB_NET_BOOTP_ROOT_PATH = 0x11,
+     GRUB_NET_BOOTP_EXTENSIONS_PATH = 0x12,
+     GRUB_NET_DHCP_OVERLOAD = 52,
++    GRUB_NET_DHCP_TFTP_SERVER_NAME = 66,
++    GRUB_NET_DHCP_BOOTFILE_NAME = 67,
+     GRUB_NET_BOOTP_END = 0xff
+   };
  
 -- 
 2.17.1
