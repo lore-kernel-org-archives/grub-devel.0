@@ -1,20 +1,20 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gtVM4-0000mB-VL
-	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2019 05:31:56 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:37005)
+	id 1gtVME-0000sK-Ve
+	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2019 05:32:06 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:37103)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gtVM3-0000m3-3V
-	for grub-devel@gnu.org; Tue, 12 Feb 2019 05:31:56 -0500
+	(envelope-from <agraf@suse.de>) id 1gtVMB-0000q1-TW
+	for grub-devel@gnu.org; Tue, 12 Feb 2019 05:32:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gtVM0-0003jX-Vv
-	for grub-devel@gnu.org; Tue, 12 Feb 2019 05:31:54 -0500
-Received: from mx2.suse.de ([195.135.220.15]:51796 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1gtVM8-00041t-25
+	for grub-devel@gnu.org; Tue, 12 Feb 2019 05:32:01 -0500
+Received: from mx2.suse.de ([195.135.220.15]:51862 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gtVLr-0002uT-Bj
-	for grub-devel@gnu.org; Tue, 12 Feb 2019 05:31:47 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gtVM3-0002v3-DU
+	for grub-devel@gnu.org; Tue, 12 Feb 2019 05:31:55 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 98A81AF27;
+	by mx1.suse.de (Postfix) with ESMTP id 98980AEBD;
 	Tue, 12 Feb 2019 10:31:11 +0000 (UTC)
 From: Alexander Graf <agraf@suse.de>
 To: grub-devel@gnu.org
@@ -27,12 +27,10 @@ Cc: leif.lindholm@linaro.org, Peter Jones <pjones@redhat.com>,
 	"greentime @ andestech . com" <greentime@andestech.com>,
 	"rickchen36 @ gmail . com" <rickchen36@gmail.com>,
 	Bin Meng <bmeng.cn@gmail.com>, Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH v6 03/11] elf.h: Add RISC-V definitions
-Date: Tue, 12 Feb 2019 11:31:00 +0100
-Message-Id: <20190212103108.56963-4-agraf@suse.de>
+Subject: [PATCH v6 00/11] Add RISC-V support
+Date: Tue, 12 Feb 2019 11:30:57 +0100
+Message-Id: <20190212103108.56963-1-agraf@suse.de>
 X-Mailer: git-send-email 2.12.3
-In-Reply-To: <20190212103108.56963-1-agraf@suse.de>
-References: <20190212103108.56963-1-agraf@suse.de>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -47,97 +45,138 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Feb 2019 10:31:56 -0000
+X-List-Received-Date: Tue, 12 Feb 2019 10:32:06 -0000
 
-The RISC-V ABI document outlines ELF header structure and relocation
-information. Pull the respective magic numbers into our elf header
-so we can make use of them.
+As part of the plan for total world domination, we would like to make sure
+that booting on RISC-V is in a sane state before anyone goes and does quick
+hacks "just because".
 
-Signed-off-by: Alexander Graf <agraf@suse.de>
-Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
-Reviewed-by: Bin Meng <bmeng.cn@gmail.com>
-Tested-by: Bin Meng <bmeng.cn@gmail.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- include/grub/elf.h | 58 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
+For that reason, U-Boot supports UEFI booting on RISC-V for a while now.
+This patch set is the second part of the puzzle, with grub learning how to
+deal with a UEFI enabled RISC-V target.
 
-diff --git a/include/grub/elf.h b/include/grub/elf.h
-index c8492f9dc..c478933ee 100644
---- a/include/grub/elf.h
-+++ b/include/grub/elf.h
-@@ -247,6 +247,7 @@ typedef struct
- #define EM_XTENSA	94		/* Tensilica Xtensa Architecture */
- #define EM_NUM		95
- #define EM_AARCH64	183		/* ARM 64-bit architecture */
-+#define EM_RISCV	243		/* RISC-V */
- 
- /* If it is necessary to assign new unofficial EM_* values, please
-    pick large random numbers (0x8523, 0xa7f2, etc.) to minimize the
-@@ -2473,6 +2474,63 @@ typedef Elf32_Addr Elf32_Conflict;
- 
- #define R_X86_64_NUM		24
- 
-+/* RISC-V relocations */
-+#define R_RISCV_NONE            0
-+#define R_RISCV_32              1
-+#define R_RISCV_64              2
-+#define R_RISCV_RELATIVE        3
-+#define R_RISCV_COPY            4
-+#define R_RISCV_JUMP_SLOT       5
-+#define R_RISCV_TLS_DTPMOD32    6
-+#define R_RISCV_TLS_DTPMOD64    7
-+#define R_RISCV_TLS_DTPREL32    8
-+#define R_RISCV_TLS_DTPREL64    9
-+#define R_RISCV_TLS_TPREL32     10
-+#define R_RISCV_TLS_TPREL64     11
-+
-+#define R_RISCV_BRANCH          16
-+#define R_RISCV_JAL             17
-+#define R_RISCV_CALL            18
-+#define R_RISCV_CALL_PLT        19
-+#define R_RISCV_GOT_HI20        20
-+#define R_RISCV_TLS_GOT_HI20    21
-+#define R_RISCV_TLS_GD_HI20     22
-+#define R_RISCV_PCREL_HI20      23
-+#define R_RISCV_PCREL_LO12_I    24
-+#define R_RISCV_PCREL_LO12_S    25
-+#define R_RISCV_HI20            26
-+#define R_RISCV_LO12_I          27
-+#define R_RISCV_LO12_S          28
-+#define R_RISCV_TPREL_HI20      29
-+#define R_RISCV_TPREL_LO12_I    30
-+#define R_RISCV_TPREL_LO12_S    31
-+#define R_RISCV_TPREL_ADD       32
-+#define R_RISCV_ADD8            33
-+#define R_RISCV_ADD16           34
-+#define R_RISCV_ADD32           35
-+#define R_RISCV_ADD64           36
-+#define R_RISCV_SUB8            37
-+#define R_RISCV_SUB16           38
-+#define R_RISCV_SUB32           39
-+#define R_RISCV_SUB64           40
-+#define R_RISCV_GNU_VTINHERIT   41
-+#define R_RISCV_GNU_VTENTRY     42
-+#define R_RISCV_ALIGN           43
-+#define R_RISCV_RVC_BRANCH      44
-+#define R_RISCV_RVC_JUMP        45
-+#define R_RISCV_LUI             46
-+#define R_RISCV_GPREL_I         47
-+#define R_RISCV_GPREL_S         48
-+#define R_RISCV_TPREL_I         49
-+#define R_RISCV_TPREL_S         50
-+#define R_RISCV_RELAX           51
-+#define R_RISCV_SUB6            52
-+#define R_RISCV_SET6            53
-+#define R_RISCV_SET8            54
-+#define R_RISCV_SET16           55
-+#define R_RISCV_SET32           56
-+#define R_RISCV_32_PCREL        57
-+
- #ifdef GRUB_TARGET_WORDSIZE
- #if GRUB_TARGET_WORDSIZE == 32
- 
+The third bit (still missing) is to actually make a working Linux UEFI port.
+But that will come, I'm sure :).
+
+Looking forward to review feedback and testing,
+
+v1 -> v2:
+
+  - adapt to new grub_open_file() API
+  - adapt to new grub_create_loader_cmdline() API
+
+v2 -> v3:
+
+  - fix riscv32 target
+
+v3 -> v4:
+
+  - Rebase onto current git master
+  - Change copyright from 2013 to 2018
+  - Coding style fixes
+  - Add spec reference
+  - Resurrect time reading code
+
+v4 -> v5:
+
+  - Mark grub_arch_sync_dma_caches args as unused
+  - Whitespace fix
+  - Add spec link to mkimagexx.c
+  - Remove curly braces
+  - Use GRUB_EFI_LINUX_FDT_EXTRA_SPACE
+  - Fix whitespace
+  - s/failure/fail
+  - Remove blank line at EOF
+  - Add blank lines before and after license tag
+  - New patch: RISC-V: Add libgcc helpers for clz
+
+v5 -> v6:
+
+  - Remove most linux loading logic
+
+Alexander Graf (11):
+  efi: Rename armxx to arch
+  PE: Add RISC-V definitions
+  elf.h: Add RISC-V definitions
+  RISC-V: Add setjmp implementation
+  RISC-V: Add early startup code
+  RISC-V: Add Linux load logic
+  RISC-V: Add awareness for RISC-V reloations
+  RISC-V: Add auxiliary files
+  RISC-V: Add libgcc helpers for clz
+  RISC-V: Add to build system
+  fdt: Treat device tree file type like ACPI
+
+ configure.ac                       |  28 ++-
+ gentpl.py                          |  11 +-
+ grub-core/Makefile.am              |  12 ++
+ grub-core/Makefile.core.def        |  29 ++++
+ grub-core/commands/efi/shim_lock.c |   1 +
+ grub-core/commands/file.c          |  14 +-
+ grub-core/kern/compiler-rt.c       |  48 +++++-
+ grub-core/kern/dl.c                |   6 +-
+ grub-core/kern/efi/mm.c            |   2 +-
+ grub-core/kern/emu/cache.c         |   6 +
+ grub-core/kern/emu/cache_s.S       |   1 +
+ grub-core/kern/emu/lite.c          |   2 +
+ grub-core/kern/riscv/cache.c       |  63 +++++++
+ grub-core/kern/riscv/cache_flush.S |  44 +++++
+ grub-core/kern/riscv/dl.c          | 340 +++++++++++++++++++++++++++++++++++++
+ grub-core/kern/riscv/efi/init.c    |  76 +++++++++
+ grub-core/kern/riscv/efi/startup.S |  48 ++++++
+ grub-core/lib/efi/halt.c           |   3 +-
+ grub-core/lib/riscv/setjmp.S       |  84 +++++++++
+ grub-core/lib/setjmp.S             |   2 +
+ grub-core/loader/arm64/linux.c     |  10 +-
+ grub-core/loader/arm64/xen_boot.c  |   6 +-
+ grub-core/loader/riscv/linux.c     |  59 +++++++
+ include/grub/arm/linux.h           |   2 +-
+ include/grub/arm64/linux.h         |   2 +-
+ include/grub/compiler-rt.h         |  19 ++-
+ include/grub/dl.h                  |   6 +-
+ include/grub/efi/api.h             |   3 +-
+ include/grub/efi/efi.h             |   6 +-
+ include/grub/efi/pe32.h            |   5 +
+ include/grub/elf.h                 |  58 +++++++
+ include/grub/file.h                |   4 +-
+ include/grub/misc.h                |   3 +-
+ include/grub/riscv32/efi/memory.h  |   6 +
+ include/grub/riscv32/linux.h       |  41 +++++
+ include/grub/riscv32/setjmp.h      |  27 +++
+ include/grub/riscv32/time.h        |  28 +++
+ include/grub/riscv32/types.h       |  34 ++++
+ include/grub/riscv64/efi/memory.h  |   6 +
+ include/grub/riscv64/linux.h       |  43 +++++
+ include/grub/riscv64/setjmp.h      |  27 +++
+ include/grub/riscv64/time.h        |  28 +++
+ include/grub/riscv64/types.h       |  34 ++++
+ include/grub/util/install.h        |   2 +
+ util/grub-install-common.c         |   2 +
+ util/grub-install.c                |  28 +++
+ util/grub-mkimagexx.c              | 259 ++++++++++++++++++++++++++++
+ util/grub-mknetdir.c               |   4 +-
+ util/grub-mkrescue.c               |  16 +-
+ util/grub-module-verifier.c        |  56 ++++++
+ util/mkimage.c                     |  32 ++++
+ 51 files changed, 1637 insertions(+), 39 deletions(-)
+ create mode 100644 grub-core/kern/riscv/cache.c
+ create mode 100644 grub-core/kern/riscv/cache_flush.S
+ create mode 100644 grub-core/kern/riscv/dl.c
+ create mode 100644 grub-core/kern/riscv/efi/init.c
+ create mode 100644 grub-core/kern/riscv/efi/startup.S
+ create mode 100644 grub-core/lib/riscv/setjmp.S
+ create mode 100644 grub-core/loader/riscv/linux.c
+ create mode 100644 include/grub/riscv32/efi/memory.h
+ create mode 100644 include/grub/riscv32/linux.h
+ create mode 100644 include/grub/riscv32/setjmp.h
+ create mode 100644 include/grub/riscv32/time.h
+ create mode 100644 include/grub/riscv32/types.h
+ create mode 100644 include/grub/riscv64/efi/memory.h
+ create mode 100644 include/grub/riscv64/linux.h
+ create mode 100644 include/grub/riscv64/setjmp.h
+ create mode 100644 include/grub/riscv64/time.h
+ create mode 100644 include/grub/riscv64/types.h
+
 -- 
 2.12.3
 
