@@ -1,32 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gtbQr-0003hh-VE
-	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2019 12:01:18 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:43609)
+	id 1gtc9M-0002Rc-AP
+	for mharc-grub-devel@gnu.org; Tue, 12 Feb 2019 12:47:16 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:53757)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gtbQd-0003cJ-HY
-	for grub-devel@gnu.org; Tue, 12 Feb 2019 12:01:10 -0500
+	(envelope-from <andre.przywara@arm.com>) id 1gtc9H-0002Q9-LX
+	for grub-devel@gnu.org; Tue, 12 Feb 2019 12:47:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gtbQb-00082L-IR
-	for grub-devel@gnu.org; Tue, 12 Feb 2019 12:01:03 -0500
-Received: from mx2.suse.de ([195.135.220.15]:56012 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gtbQZ-0007FP-CW
-	for grub-devel@gnu.org; Tue, 12 Feb 2019 12:01:01 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id C556AADE4;
-	Tue, 12 Feb 2019 17:00:33 +0000 (UTC)
-From: Alexander Graf <agraf@suse.de>
-To: grub-devel@gnu.org
-Cc: leif.lindholm@linaro.org,
-	Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH] Add travis-ci config file
-Date: Tue, 12 Feb 2019 18:00:33 +0100
-Message-Id: <20190212170033.68143-1-agraf@suse.de>
-X-Mailer: git-send-email 2.12.3
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+	(envelope-from <andre.przywara@arm.com>) id 1gtc9G-0002i6-NZ
+	for grub-devel@gnu.org; Tue, 12 Feb 2019 12:47:11 -0500
+Received: from usa-sjc-mx-foss1.foss.arm.com ([217.140.101.70]:37624
+	helo=foss.arm.com) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <andre.przywara@arm.com>) id 1gtc9G-0002hE-HW
+	for grub-devel@gnu.org; Tue, 12 Feb 2019 12:47:10 -0500
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 67DFF1596;
+	Tue, 12 Feb 2019 09:47:09 -0800 (PST)
+Received: from donnerap.arm.com (donnerap.cambridge.arm.com [10.1.197.44])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1204B3F675;
+	Tue, 12 Feb 2019 09:47:07 -0800 (PST)
+From: Andre Przywara <andre.przywara@arm.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Vladimir Serbinenko <phcoder@gmail.com>,
+	Andrei Borzenkov <arvidjaar@gmail.com>,
+	Daniel Kiper <daniel.kiper@oracle.com>,
+	Mark Rutland <mark.rutland@arm.com>, grub-devel@gnu.org
+Subject: [PATCH v2 1/9] net: dhcp: remove dead code
+Date: Tue, 12 Feb 2019 17:46:52 +0000
+Message-Id: <20190212174700.184741-2-andre.przywara@arm.com>
+X-Mailer: git-send-email 2.17.1
+In-Reply-To: <20190212174700.184741-1-andre.przywara@arm.com>
+References: <20190212174700.184741-1-andre.przywara@arm.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 217.140.101.70
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -38,160 +43,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Feb 2019 17:01:14 -0000
+X-List-Received-Date: Tue, 12 Feb 2019 17:47:12 -0000
 
-There is a really convenient service for open source project from Travis
-CI: They allow for free CI testing using their infrastructure.
+From: Andrei Borzenkov <arvidjaar@gmail.com>
 
-Grub has had issues with broken builds for various targets for a long time
-already. The main reason is a lack of CI to just do smoke tests on whether
-all targets still at least compile.
+The comment is right, the "giaddr" fields holds the IP address of the
+BOOTP relay, not a general purpose router address.
+Just remove the commented code, archeologists can find it in the git
+history.
 
-This patch adds a travis config file which builds (almost) all currently
-available targets.
-
-On top of that, this travis config also runs a small execution test on the
-x86_64-efi target.
-
-All of this config file can easily be extended further on. It probably makes
-sense to do something similar to the u-boot test infrastructure that
-communicates with the payload properly. Going forward, we also will want to
-do more qemu runtime checks for other targets.
-
-Currently, with this config alone, I already see about half of the available
-targets as broken. So it's definitely desperately needed :).
-
-Signed-off-by: Alexander Graf <agraf@suse.de>
+Signed-off-by: Andre Przywara <andre.przywara@arm.com>
 ---
- .travis.yml | 118 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 118 insertions(+)
- create mode 100644 .travis.yml
+ grub-core/net/bootp.c | 29 -----------------------------
+ 1 file changed, 29 deletions(-)
 
-diff --git a/.travis.yml b/.travis.yml
-new file mode 100644
-index 000000000..05608fc21
---- /dev/null
-+++ b/.travis.yml
-@@ -0,0 +1,118 @@
-+# SPDX-License-Identifier: GPL-3.0+
-+# Originally Copyright Roger Meier <r.meier@siemens.com>
-+# Adapted for grub by Alexander Graf <agraf@suse.de>
-+
-+# build grub on Travis CI - https://travis-ci.org/
-+
-+dist: xenial
-+
-+language: c
-+
-+addons:
-+  apt:
-+    packages:
-+    - cppcheck
-+    - sloccount
-+    - sparse
-+    - bc
-+    - build-essential
-+    - libsdl1.2-dev
-+    - python
-+    - python-virtualenv
-+    - swig
-+    - libpython-dev
-+    - iasl
-+    - rpm2cpio
-+    - wget
-+    - device-tree-compiler
-+    - lzop
-+    - liblz4-tool
-+    - libisl15
-+    - qemu-system
-+    - ovmf
-+    - unifont
-+
-+env:
-+  global:
-+    - PATH=/tmp/qemu-install/bin:/tmp/grub/bin:/usr/bin:/bin:/tmp/cross/gcc-8.1.0-nolibc/aarch64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/arm-linux-gnueabi/bin:/tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/mips64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/powerpc64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv32-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/sparc64-linux/bin
-+
-+before_script:
-+  # install toolchains based on TOOLCHAIN} variable
-+  - mkdir /tmp/cross
-+  # results in binaries like /tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin/ia64-linux-gcc
-+  - for i in $CROSS_TARGETS; do
-+        ( cd /tmp/cross; wget -O - https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.1.0/x86_64-gcc-8.1.0-nolibc-$i.tar.xz | xzcat | tar x );
-+    done
-+
-+script:
-+  # Comments must be outside the command strings below, or the Travis parser
-+  # will get confused.
-+  - ./autogen.sh
-+
-+  # Build all selected grub targets:
-+  - for target in $GRUB_TARGETS; do
-+      plat=${target#*-};
-+      arch=${target%-*};
-+      [ "$arch" = "arm64" ] && arch=aarch64-linux;
-+      [ "$arch" = "arm" ] && arch=arm-linux-gnueabi;
-+      [ "$arch" = "ia64" ] && arch=ia64-linux;
-+      [ "$arch" = "mipsel" ] && arch=mips64-linux;
-+      [ "$arch" = "powerpc" ] && arch=powerpc64-linux;
-+      [ "$arch" = "riscv32" ] && arch=riscv32-linux;
-+      [ "$arch" = "riscv64" ] && arch=riscv64-linux;
-+      [ "$arch" = "sparc64" ] && arch=sparc64-linux;
-+      echo "Building $target";
-+      mkdir obj-$target;
-+      ( cd obj-$target && ../configure --target=$arch --with-platform=$plat --prefix=/tmp/grub && make -j4 && make -j4 install ) &> log || ( cat log; false );
-+    done
-+
-+  # Our test canary
-+  - echo -e "insmod echo\\ninsmod reboot\\necho hello world\\nreboot" > grub.cfg
-+
-+  # Assemble images and possibly run them
-+  - for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal; done
-+
-+  # Run images we know how to run
-+  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-+
-+matrix:
-+  include:
-+  # each env setting here is a dedicated build
-+    - name: "x86_64"
-+      env:
-+        - GRUB_TARGETS="x86_64-efi x86_64-xen"
-+    - name: "i386"
-+      env:
-+        - GRUB_TARGETS="i386-efi i386-xen i386-xen_pvh i386-pc i386-multiboot i386-coreboot i386-ieee1275 i386-qemu"
-+    - name: "powerpc"
-+      env:
-+        - GRUB_TARGETS="powerpc-ieee1275"
-+        - CROSS_TARGETS=powerpc64-linux"
-+    - name: "sparc64"
-+      env:
-+        - GRUB_TARGETS="sparc64-ieee1275"
-+        - CROSS_TARGETS=sparc64-linux"
-+    - name: "ia64"
-+      env:
-+        - GRUB_TARGETS="ia64-efi"
-+        - CROSS_TARGETS=ia64-linux"
-+    - name: "mips"
-+      env:
-+        - GRUB_TARGETS="mips-qemu_mips mips-arc mipsel-arc mipsel-qemu_mips"
-+        - CROSS_TARGETS=mips64-linux"
-+    - name: "arm"
-+      env:
-+        - GRUB_TARGETS="arm-uboot arm-coreboot arm-efi"
-+        - CROSS_TARGETS="arm-linux-gnueabi"
-+    - name: "arm64"
-+      env:
-+        - GRUB_TARGETS="arm64-efi"
-+        - CROSS_TARGETS=aarch64-linux"
-+    - name: "riscv32"
-+      env:
-+        - GRUB_TARGETS="riscv32-efi"
-+        - CROSS_TARGETS=riscv32-linux"
-+    - name: "riscv64"
-+      env:
-+        - GRUB_TARGETS="riscv64-efi"
-+        - CROSS_TARGETS=riscv64-linux"
+diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
+index 9e2fdb795..c92dfbd3a 100644
+--- a/grub-core/net/bootp.c
++++ b/grub-core/net/bootp.c
+@@ -161,35 +161,6 @@ grub_net_configure_by_dhcp_ack (const char *name,
+   if (!inter)
+     return 0;
+ 
+-#if 0
+-  /* This is likely based on misunderstanding. gateway_ip refers to
+-     address of BOOTP relay and should not be used after BOOTP transaction
+-     is complete.
+-     See RFC1542, 3.4 Interpretation of the 'giaddr' field
+-   */
+-  if (bp->gateway_ip)
+-    {
+-      grub_net_network_level_netaddress_t target;
+-      grub_net_network_level_address_t gw;
+-      char *rname;
+-	  
+-      target.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+-      target.ipv4.base = bp->server_ip;
+-      target.ipv4.masksize = 32;
+-      gw.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+-      gw.ipv4 = bp->gateway_ip;
+-      rname = grub_xasprintf ("%s:gw", name);
+-      if (rname)
+-	grub_net_add_route_gw (rname, target, gw);
+-      grub_free (rname);
+-
+-      target.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+-      target.ipv4.base = bp->gateway_ip;
+-      target.ipv4.masksize = 32;
+-      grub_net_add_route (name, target, inter);
+-    }
+-#endif
+-
+   if (size > OFFSET_OF (boot_file, bp))
+     grub_env_set_net_property (name, "boot_file", bp->boot_file,
+                                sizeof (bp->boot_file));
 -- 
-2.12.3
+2.17.1
 
 
