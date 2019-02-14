@@ -1,27 +1,26 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1guGyw-0007IQ-Ev
-	for mharc-grub-devel@gnu.org; Thu, 14 Feb 2019 08:23:14 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:54621)
+	id 1guGyy-0007Kd-Ei
+	for mharc-grub-devel@gnu.org; Thu, 14 Feb 2019 08:23:16 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:54557)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1guGyp-00070B-5b
-	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:23:13 -0500
+	(envelope-from <agraf@suse.de>) id 1guGyw-0006zb-MA
+	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:23:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1guGoH-0004US-5X
-	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:12:13 -0500
-Received: from mx2.suse.de ([195.135.220.15]:58326 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1guGjr-000864-6c
+	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:07:41 -0500
+Received: from mx2.suse.de ([195.135.220.15]:56914 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1guGoG-0004R3-RR
-	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:12:13 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1guGjn-0007oP-TL
+	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:07:36 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 19C06AEB9;
-	Thu, 14 Feb 2019 13:12:11 +0000 (UTC)
+	by mx1.suse.de (Postfix) with ESMTP id 00907AEB9;
+	Thu, 14 Feb 2019 13:07:26 +0000 (UTC)
 Subject: Re: [PATCH] Add travis-ci config file
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Cc: leif.lindholm@linaro.org, Daniel Kiper <dkiper@net-space.pl>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: grub-devel@gnu.org
 References: <20190212170033.68143-1-agraf@suse.de>
-	<20190212182922.GB14349@char.us.oracle.com>
+	<02ff98aa-3425-99dc-1530-398119b0c4fd@molgen.mpg.de>
 From: Alexander Graf <agraf@suse.de>
 Openpgp: preference=signencrypt
 Autocrypt: addr=agraf@suse.de; prefer-encrypt=mutual; keydata=
@@ -76,15 +75,15 @@ Autocrypt: addr=agraf@suse.de; prefer-encrypt=mutual; keydata=
 	0gebQn/WLY3gqt6vCht2mdJztWPCL+r5kYodiYnpDXY/7SFr0+46QLRF1xG0J5UYGnz4koot
 	3173uxYy75CNZqYpqpLivEG6NXmGUNFypsbGuEhsAV2GWGyf0uT91XFE0SlRUxOMEHbLwwhP
 	iMLccbHM2Kdf238nBUehU8iIsw/q6BWWw60MXH4Rw/1yya6JYvIyaG8ytoKhv8zZ
-Message-ID: <fa63d1b2-19e2-d576-3a53-831e9bf92e0a@suse.de>
-Date: Thu, 14 Feb 2019 14:12:09 +0100
+Message-ID: <edb31f4f-5b38-77d5-c8ef-8eb5ba98a49e@suse.de>
+Date: Thu, 14 Feb 2019 14:07:25 +0100
 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:60.0)
 	Gecko/20100101 Thunderbird/60.5.0
 MIME-Version: 1.0
-In-Reply-To: <20190212182922.GB14349@char.us.oracle.com>
+In-Reply-To: <02ff98aa-3425-99dc-1530-398119b0c4fd@molgen.mpg.de>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -99,42 +98,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Feb 2019 13:23:13 -0000
+X-List-Received-Date: Thu, 14 Feb 2019 13:23:15 -0000
 
 
 
-On 12.02.19 19:29, Konrad Rzeszutek Wilk wrote:
-> On Tue, Feb 12, 2019 at 06:00:33PM +0100, Alexander Graf wrote:
->> There is a really convenient service for open source project from Travis
+On 13.02.19 13:04, Paul Menzel wrote:
+> Dear Alexander,
+>=20
+>=20
+> On 02/12/19 18:00, Alexander Graf wrote:
+>> There is a really convenient service for open source project from Trav=
+is
 >> CI: They allow for free CI testing using their infrastructure.
 >>
->> Grub has had issues with broken builds for various targets for a long time
->> already. The main reason is a lack of CI to just do smoke tests on whether
+>> Grub has had issues with broken builds for various targets for a long =
+time
+>> already. The main reason is a lack of CI to just do smoke tests on whe=
+ther
 >> all targets still at least compile.
 >>
->> This patch adds a travis config file which builds (almost) all currently
+>> This patch adds a travis config file which builds (almost) all current=
+ly
 >> available targets.
 >>
->> On top of that, this travis config also runs a small execution test on the
+>> On top of that, this travis config also runs a small execution test on=
+ the
 >> x86_64-efi target.
 >>
->> All of this config file can easily be extended further on. It probably makes
+>> All of this config file can easily be extended further on. It probably=
+ makes
 >> sense to do something similar to the u-boot test infrastructure that
->> communicates with the payload properly. Going forward, we also will want to
+>> communicates with the payload properly. Going forward, we also will wa=
+nt to
 >> do more qemu runtime checks for other targets.
 >>
->> Currently, with this config alone, I already see about half of the available
+>> Currently, with this config alone, I already see about half of the ava=
+ilable
 >> targets as broken. So it's definitely desperately needed :).
-> 
-> This is awesome.. However is grub on github to automatically kick of CI ?
+>=20
+> Thank you very much for this patch. Could you please post the URL where=
+ the
+> test results are available for the run you did?
 
-I've seen multiple projects now that have their main mirror hosted
-themselves with some magic syncing it to github (Linux, U-Boot).
+Oh, definitely!
 
-I haven't quite figured out *how* they do that, but since it's been done
-before I guess there must be a way. My gut feeling is that mirroring is
-built into github itself even.
+  https://travis-ci.org/agraf/grub/builds/492262122
+
+>=20
+> There is one small typo further down.
+>=20
+>> Signed-off-by: Alexander Graf <agraf@suse.de>
+>> ---
+>>  .travis.yml | 118 +++++++++++++++++++++++++++++++++++++++++++++++++++=
++++++++++
+>>  1 file changed, 118 insertions(+)
+>>  create mode 100644 .travis.yml
+>>
+>> diff --git a/.travis.yml b/.travis.yml
+>> new file mode 100644
+>> index 000000000..05608fc21
+>> --- /dev/null
+>> +++ b/.travis.yml
+>> @@ -0,0 +1,118 @@
+>=20
+> [=E2=80=A6]
+>=20
+>> +before_script:
+>> +  # install toolchains based on TOOLCHAIN} variable
+>=20
+> Remove the bracket }?
+
+Well, the whole comment is stale. Thanks for catching it :)
 
 
 Alex
+
+>=20
+>> +  - mkdir /tmp/cross
+>> +  # results in binaries like /tmp/cross/gcc-8.1.0-nolibc/ia64-linux/b=
+in/ia64-linux-gcc
+>> +  - for i in $CROSS_TARGETS; do
+>> +        ( cd /tmp/cross; wget -O - https://mirrors.edge.kernel.org/pu=
+b/tools/crosstool/files/bin/x86_64/8.1.0/x86_64-gcc-8.1.0-nolibc-$i.tar.x=
+z | xzcat | tar x );
+>> +    done
+>=20
+> [=E2=80=A6]
+>=20
+>=20
+> Thanks,
+>=20
+> Paul
+>=20
 
