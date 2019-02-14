@@ -1,29 +1,90 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1guGyt-0007Ey-0j
-	for mharc-grub-devel@gnu.org; Thu, 14 Feb 2019 08:23:11 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:54557)
+	id 1guGyw-0007IQ-Ev
+	for mharc-grub-devel@gnu.org; Thu, 14 Feb 2019 08:23:14 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:54621)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1guGyo-0006zb-KO
-	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:23:09 -0500
+	(envelope-from <agraf@suse.de>) id 1guGyp-00070B-5b
+	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:23:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1guGoY-00058o-K0
-	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:12:31 -0500
-Received: from mx2.suse.de ([195.135.220.15]:58568 helo=mx1.suse.de)
+	(envelope-from <agraf@suse.de>) id 1guGoH-0004US-5X
+	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:12:13 -0500
+Received: from mx2.suse.de ([195.135.220.15]:58326 helo=mx1.suse.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1guGoY-00056O-8s
-	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:12:30 -0500
+	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1guGoG-0004R3-RR
+	for grub-devel@gnu.org; Thu, 14 Feb 2019 08:12:13 -0500
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 610C9AED6;
-	Thu, 14 Feb 2019 13:12:29 +0000 (UTC)
-From: Alexander Graf <agraf@suse.de>
-To: grub-devel@gnu.org
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	by mx1.suse.de (Postfix) with ESMTP id 19C06AEB9;
+	Thu, 14 Feb 2019 13:12:11 +0000 (UTC)
+Subject: Re: [PATCH] Add travis-ci config file
+To: The development of GNU GRUB <grub-devel@gnu.org>,
 	Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Subject: [PATCH v2] Add travis-ci config file
-Date: Thu, 14 Feb 2019 14:12:28 +0100
-Message-Id: <20190214131228.32415-1-agraf@suse.de>
-X-Mailer: git-send-email 2.12.3
+Cc: leif.lindholm@linaro.org, Daniel Kiper <dkiper@net-space.pl>
+References: <20190212170033.68143-1-agraf@suse.de>
+	<20190212182922.GB14349@char.us.oracle.com>
+From: Alexander Graf <agraf@suse.de>
+Openpgp: preference=signencrypt
+Autocrypt: addr=agraf@suse.de; prefer-encrypt=mutual; keydata=
+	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
+Message-ID: <fa63d1b2-19e2-d576-3a53-831e9bf92e0a@suse.de>
+Date: Thu, 14 Feb 2019 14:12:09 +0100
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:60.0)
+	Gecko/20100101 Thunderbird/60.5.0
+MIME-Version: 1.0
+In-Reply-To: <20190212182922.GB14349@char.us.oracle.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
 	timestamps) [generic]
 X-Received-From: 195.135.220.15
@@ -38,166 +99,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Feb 2019 13:23:09 -0000
+X-List-Received-Date: Thu, 14 Feb 2019 13:23:13 -0000
 
-There is a really convenient service for open source project from Travis
-CI: They allow for free CI testing using their infrastructure.
 
-Grub has had issues with broken builds for various targets for a long time
-already. The main reason is a lack of CI to just do smoke tests on whether
-all targets still at least compile.
 
-This patch adds a travis config file which builds (almost) all currently
-available targets.
+On 12.02.19 19:29, Konrad Rzeszutek Wilk wrote:
+> On Tue, Feb 12, 2019 at 06:00:33PM +0100, Alexander Graf wrote:
+>> There is a really convenient service for open source project from Travis
+>> CI: They allow for free CI testing using their infrastructure.
+>>
+>> Grub has had issues with broken builds for various targets for a long time
+>> already. The main reason is a lack of CI to just do smoke tests on whether
+>> all targets still at least compile.
+>>
+>> This patch adds a travis config file which builds (almost) all currently
+>> available targets.
+>>
+>> On top of that, this travis config also runs a small execution test on the
+>> x86_64-efi target.
+>>
+>> All of this config file can easily be extended further on. It probably makes
+>> sense to do something similar to the u-boot test infrastructure that
+>> communicates with the payload properly. Going forward, we also will want to
+>> do more qemu runtime checks for other targets.
+>>
+>> Currently, with this config alone, I already see about half of the available
+>> targets as broken. So it's definitely desperately needed :).
+> 
+> This is awesome.. However is grub on github to automatically kick of CI ?
 
-On top of that, this travis config also runs a small execution test on the
-x86_64-efi target.
+I've seen multiple projects now that have their main mirror hosted
+themselves with some magic syncing it to github (Linux, U-Boot).
 
-All of this config file can easily be extended further on. It probably makes
-sense to do something similar to the u-boot test infrastructure that
-communicates with the payload properly. Going forward, we also will want to
-do more qemu runtime checks for other targets.
+I haven't quite figured out *how* they do that, but since it's been done
+before I guess there must be a way. My gut feeling is that mirroring is
+built into github itself even.
 
-Currently, with this config alone, I already see about half of the available
-targets as broken. So it's definitely desperately needed :).
 
-Signed-off-by: Alexander Graf <agraf@suse.de>
-
----
-
-v1 -> v2:
-
-  - Fix comment about toolchain variable
----
- .travis.yml | 118 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 118 insertions(+)
- create mode 100644 .travis.yml
-
-diff --git a/.travis.yml b/.travis.yml
-new file mode 100644
-index 000000000..8d6245ed4
---- /dev/null
-+++ b/.travis.yml
-@@ -0,0 +1,118 @@
-+# SPDX-License-Identifier: GPL-3.0+
-+# Originally Copyright Roger Meier <r.meier@siemens.com>
-+# Adapted for grub by Alexander Graf <agraf@suse.de>
-+
-+# build grub on Travis CI - https://travis-ci.org/
-+
-+dist: xenial
-+
-+language: c
-+
-+addons:
-+  apt:
-+    packages:
-+    - cppcheck
-+    - sloccount
-+    - sparse
-+    - bc
-+    - build-essential
-+    - libsdl1.2-dev
-+    - python
-+    - python-virtualenv
-+    - swig
-+    - libpython-dev
-+    - iasl
-+    - rpm2cpio
-+    - wget
-+    - device-tree-compiler
-+    - lzop
-+    - liblz4-tool
-+    - libisl15
-+    - qemu-system
-+    - ovmf
-+    - unifont
-+
-+env:
-+  global:
-+    - PATH=/tmp/qemu-install/bin:/tmp/grub/bin:/usr/bin:/bin:/tmp/cross/gcc-8.1.0-nolibc/aarch64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/arm-linux-gnueabi/bin:/tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/mips64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/powerpc64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv32-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/sparc64-linux/bin
-+
-+before_script:
-+  # install necessary toolchains based on $CROSS_TARGETS variable
-+  - mkdir /tmp/cross
-+  # results in binaries like /tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin/ia64-linux-gcc
-+  - for i in $CROSS_TARGETS; do
-+        ( cd /tmp/cross; wget -O - https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.1.0/x86_64-gcc-8.1.0-nolibc-$i.tar.xz | xzcat | tar x );
-+    done
-+
-+script:
-+  # Comments must be outside the command strings below, or the Travis parser
-+  # will get confused.
-+  - ./autogen.sh
-+
-+  # Build all selected grub targets:
-+  - for target in $GRUB_TARGETS; do
-+      plat=${target#*-};
-+      arch=${target%-*};
-+      [ "$arch" = "arm64" ] && arch=aarch64-linux;
-+      [ "$arch" = "arm" ] && arch=arm-linux-gnueabi;
-+      [ "$arch" = "ia64" ] && arch=ia64-linux;
-+      [ "$arch" = "mipsel" ] && arch=mips64-linux;
-+      [ "$arch" = "powerpc" ] && arch=powerpc64-linux;
-+      [ "$arch" = "riscv32" ] && arch=riscv32-linux;
-+      [ "$arch" = "riscv64" ] && arch=riscv64-linux;
-+      [ "$arch" = "sparc64" ] && arch=sparc64-linux;
-+      echo "Building $target";
-+      mkdir obj-$target;
-+      ( cd obj-$target && ../configure --target=$arch --with-platform=$plat --prefix=/tmp/grub && make -j4 && make -j4 install ) &> log || ( cat log; false );
-+    done
-+
-+  # Our test canary
-+  - echo -e "insmod echo\\ninsmod reboot\\necho hello world\\nreboot" > grub.cfg
-+
-+  # Assemble images and possibly run them
-+  - for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal; done
-+
-+  # Run images we know how to run
-+  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-+
-+matrix:
-+  include:
-+  # each env setting here is a dedicated build
-+    - name: "x86_64"
-+      env:
-+        - GRUB_TARGETS="x86_64-efi x86_64-xen"
-+    - name: "i386"
-+      env:
-+        - GRUB_TARGETS="i386-efi i386-xen i386-xen_pvh i386-pc i386-multiboot i386-coreboot i386-ieee1275 i386-qemu"
-+    - name: "powerpc"
-+      env:
-+        - GRUB_TARGETS="powerpc-ieee1275"
-+        - CROSS_TARGETS=powerpc64-linux"
-+    - name: "sparc64"
-+      env:
-+        - GRUB_TARGETS="sparc64-ieee1275"
-+        - CROSS_TARGETS=sparc64-linux"
-+    - name: "ia64"
-+      env:
-+        - GRUB_TARGETS="ia64-efi"
-+        - CROSS_TARGETS=ia64-linux"
-+    - name: "mips"
-+      env:
-+        - GRUB_TARGETS="mips-qemu_mips mips-arc mipsel-arc mipsel-qemu_mips"
-+        - CROSS_TARGETS=mips64-linux"
-+    - name: "arm"
-+      env:
-+        - GRUB_TARGETS="arm-uboot arm-coreboot arm-efi"
-+        - CROSS_TARGETS="arm-linux-gnueabi"
-+    - name: "arm64"
-+      env:
-+        - GRUB_TARGETS="arm64-efi"
-+        - CROSS_TARGETS=aarch64-linux"
-+    - name: "riscv32"
-+      env:
-+        - GRUB_TARGETS="riscv32-efi"
-+        - CROSS_TARGETS=riscv32-linux"
-+    - name: "riscv64"
-+      env:
-+        - GRUB_TARGETS="riscv64-efi"
-+        - CROSS_TARGETS=riscv64-linux"
--- 
-2.12.3
-
+Alex
 
