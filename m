@@ -1,37 +1,95 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gvo77-0002vE-NY
-	for mharc-grub-devel@gnu.org; Mon, 18 Feb 2019 13:58:01 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:50756)
+	id 1gvoIo-0005iT-3G
+	for mharc-grub-devel@gnu.org; Mon, 18 Feb 2019 14:10:06 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:54716)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gvo75-0002ub-4F
-	for grub-devel@gnu.org; Mon, 18 Feb 2019 13:58:00 -0500
+	(envelope-from <jesusdf@gmail.com>) id 1gvoIj-0005fj-SF
+	for grub-devel@gnu.org; Mon, 18 Feb 2019 14:10:04 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gvo73-0002px-Jp
-	for grub-devel@gnu.org; Mon, 18 Feb 2019 13:57:59 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:43375)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gvo6u-0002R7-HD
-	for grub-devel@gnu.org; Mon, 18 Feb 2019 13:57:51 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57248 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1271835AbfBRS5h (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 18 Feb 2019 19:57:37 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Mon, 18 Feb 2019 19:57:35 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Alexander Graf <agraf@suse.de>
-Cc: grub-devel@gnu.org, Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: Re: [PATCH v2] Add travis-ci config file
-Message-ID: <20190218185735.uqhmrf524pafkl2s@tomti.i.net-space.pl>
-References: <20190214131228.32415-1-agraf@suse.de>
+	(envelope-from <jesusdf@gmail.com>) id 1gvoIh-00054s-NF
+	for grub-devel@gnu.org; Mon, 18 Feb 2019 14:10:01 -0500
+Received: from mail-wr1-x441.google.com ([2a00:1450:4864:20::441]:39046)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <jesusdf@gmail.com>) id 1gvoIh-0004tp-AI
+	for grub-devel@gnu.org; Mon, 18 Feb 2019 14:09:59 -0500
+Received: by mail-wr1-x441.google.com with SMTP id l5so18490767wrw.6
+	for <grub-devel@gnu.org>; Mon, 18 Feb 2019 11:09:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=subject:to:cc:references:from:openpgp:autocrypt:message-id:date
+	:user-agent:mime-version:in-reply-to;
+	bh=9Uxlg6SIqpihK0/lwRG2hoosG+zJ1ZEq1q9TakD63YQ=;
+	b=jSxqoAdXNGIZiUcjZ0nPz4UUKntwAJDHLf2O4KYl1yvu4mwND1QoyjGZ+vwpaNglr5
+	iNR8HWnYNrfi2yzOgeq4uf9GkFl8XQn2Wvjs9lsu4RCeCdHg+xNnO2rIjPUzZRzWkq+Q
+	kmQTBzPwVIC4iSrdcWlqE/JaeV8vrL7fE9+3k1GqyiCM79Zjgvs0TZ4zbgn3C2FxElC+
+	CB3iZxLFBqk2dQA/D4vR5jwe33D1/mwBQFyR4BkBlynnQ5nmzx78ejTNeBwjEFZ5Z+9+
+	TGRXoSwEs6gGiqFM2sdOoXtizks2puvwz8jRE2qHT0Y3HjOzw/F8bXGv8FXE0JpsO7Q0
+	E1oA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:subject:to:cc:references:from:openpgp:autocrypt
+	:message-id:date:user-agent:mime-version:in-reply-to;
+	bh=9Uxlg6SIqpihK0/lwRG2hoosG+zJ1ZEq1q9TakD63YQ=;
+	b=h3BvGZTOhuNh/mUTLheh1RLx6WhowycyX30WfPZG652wpEi98Nbix7v/M0RZEgvvhr
+	9bZjDMcEnt18lN7yAvo4io1W/gdPQ/odTrKAnd4Nq1UaoRWJu4RcyF+2xdHLP2NHj7rx
+	aIp82WqM2lIz7npN/0hihI9mT8LB4keO8zfrzF6pgN5MVnFSVDtAJ/v5V80V413OlWU2
+	T00Y2TfLR/FOGEbwZBDHbRW4POZ+FA055sv2UUfMDVVPJPFKho5qdviN2TzNmp22tNKT
+	68/umD+/zm/Pug33fc9RdJQzW7K62lFsAVGhUFZEOWtE8OZMNLazVdEmnPbCw5t/cV27
+	Lnhg==
+X-Gm-Message-State: AHQUAubEB+XEtcj1j+b+I97eYdY40cOUtMlTEzwIeYC7skNN1ya3dKI5
+	FGQWReCMvG9XFJX38chkz74C/7SVfDE=
+X-Google-Smtp-Source: AHgI3IYw+rvG0WXJeEOQoyQIszpj02NGxm4DDvJ+tbKPoJ9w79rPl/rvuL2P7Tz0Ze/YC7KAWDsV6A==
+X-Received: by 2002:a5d:680d:: with SMTP id w13mr17005676wru.196.1550516989807;
+	Mon, 18 Feb 2019 11:09:49 -0800 (PST)
+Received: from [192.168.1.11] (57.red-88-19-226.staticip.rima-tde.net.
+	[88.19.226.57]) by smtp.googlemail.com with ESMTPSA id
+	j3sm136734wmb.39.2019.02.18.11.09.48
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Mon, 18 Feb 2019 11:09:48 -0800 (PST)
+Subject: Re: [PATCH 1/1] Add new module msr
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+References: <20190216172901.20108-1-jesusdf@gmail.com>
+	<20190216172901.20108-2-jesusdf@gmail.com>
+	<20190218132430.ea74imfok54uixyq@tomti.i.net-space.pl>
+From: =?UTF-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
+Openpgp: id=25B5907521F72F0D2A85805AF2B86990C97D83AE;
+	url=http://pgp.mit.edu:11371/pks/lookup?op=get&search=0xF2B86990C97D83AE
+Autocrypt: addr=jesusdf@gmail.com; prefer-encrypt=mutual; keydata=
+	mQENBE0EQN4BCADJd9SXqsXllmTx1IIMLUTnSoMAjNzD3JTakEwkDRO2mena5MQMYosSS/lv
+	XFtlY+16IxPOP4rTIIvInqE9D7mwWvXsuqlR8GBUH7y0wssdCmm1STAQicVSfa8hW2Gi4vrk
+	zH3aAWdguLZeuQwtITvpGHcZOcfOsmu5KesH4nHpgUmfrSY+5ZrKLeHIwOxH0K4vAX9Cu5+B
+	RO/2PBMvuB50cCXKMrUtOrn7UitZ8UIlgVWFolRnMoZwoMTsaDR/59nYwCUZcR5U5EwcLTrx
+	nGT23g8kAt+keCkQLyz23LpXoBLFv4umB0+ZUki18Nv5kdBxfAOiDUBSM/jj/8P8jViPABEB
+	AAG0Lkplc8O6cyBEacOpZ3VleiBGZXJuw6FuZGV6IDxqZXN1c2RmQGdtYWlsLmNvbT6JATgE
+	EwECACIFAk0EQN4CGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJEPK4aZDJfYOuAucI
+	ALN5iJnjNvRUsRLmCghisiLPbM8C2X0ctqr+fKYmN6tSZ7YKIe4dmuqnVS6PGPm2wAaW+X9E
+	3C/cg/ShSe9s55+v018Fq1UUXKPd6MM1CRohr5BR8YtA2uRC5hY0DpANdDop1hAM0DOb1M46
+	I1c/9P5NLA/mQinFikdPglzID1p2UgzoXeCNaYQuUBcOY8nXsfZM2IMtZPzXj6QT7Hpqh1qe
+	Jw/ujucayQ5uo2ZQH2BfLhDCDG7S9YhKiy9S8CcSmgXb4a+V7r5U4kJIeu16ioKr7wMy1bjE
+	bmN6YAEJcsddaQgH3qLi42tS2c7oIxrCPM22aqkuuOYEWjT4UPHQ3f+5AQ0ETQRA3gEIAMm6
+	gXWdJN8oQvYB5qxQdzXb+ph5JTzL+URMVuGJyePHIoxpy+saYlx05pPxtWmVtqTzHhahqgDw
+	E5c8XpaY/LjJ/q3LHkUofwF1DhxbkuHYKTbIiVTXKQRiVS596N+CTECjF1WDBAtfO+AGOp98
+	tpPtHa5oeBuhS8X7va3qOhTIz7NXp9cM9gfZAH1y9gspxZxikVOgOHQQK3t9F34mdmfIQZj0
+	D3rWwCQW6kJzy0YSsB2w/ewYb1d3fS5QMZsfoVCrcN/Q3CcTR8dRtc41zDUv5zyherrCCWSk
+	c3ghUWt6QEF4gCNJvOf22gBQBYJI/BCrLaVZuhczU2w9qAZnwdkAEQEAAYkBHwQYAQIACQUC
+	TQRA3gIbDAAKCRDyuGmQyX2DrjRzB/0RTqLR6P+J+znCWrG+zTx/voXgUfenB1JF/lt8wDHw
+	9eSgmh+bvS+I6cGF0FLz9j+zpRggDGSKWuVrDZ8FsfsrMy0V6HfRJlkNtR1DpuRvM8mnTK8o
+	or7yrwkGeGJ7IhhYMPCEPGOrWbQwiSuHUoO1B0GKMT0gqkFoCEnjp9RKwbORMdw3ya6l6SMK
+	xKromJkKLYfwlt0Ju77k0n1CEv6b+VSHjPlctZLqu1eUyDKsewXb/K7/VyAePzg8elWCt6qK
+	RtOfPf+43ULVI5r5uKOxDcH/nmSMJW86Jqtn6Vlyt1/YnKQQHGeed6io8XuLpl864dzTpReX
+	8XRRy5VFKUa8
+Message-ID: <512f59fa-e56b-8537-ea2c-bd247b49982e@gmail.com>
+Date: Mon, 18 Feb 2019 20:09:37 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.4.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20190214131228.32415-1-agraf@suse.de>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+In-Reply-To: <20190218132430.ea74imfok54uixyq@tomti.i.net-space.pl>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature";
+	boundary="Kq06BUqZaA9enTgqkNJbBV6HP3IxJYFOX"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::441
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,199 +101,399 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Feb 2019 18:58:00 -0000
+X-List-Received-Date: Mon, 18 Feb 2019 19:10:04 -0000
 
-On Thu, Feb 14, 2019 at 02:12:28PM +0100, Alexander Graf wrote:
-> There is a really convenient service for open source project from Travis
-> CI: They allow for free CI testing using their infrastructure.
->
-> Grub has had issues with broken builds for various targets for a long time
-> already. The main reason is a lack of CI to just do smoke tests on whether
-> all targets still at least compile.
->
-> This patch adds a travis config file which builds (almost) all currently
-> available targets.
->
-> On top of that, this travis config also runs a small execution test on the
-> x86_64-efi target.
->
-> All of this config file can easily be extended further on. It probably makes
-> sense to do something similar to the u-boot test infrastructure that
-> communicates with the payload properly. Going forward, we also will want to
-> do more qemu runtime checks for other targets.
->
-> Currently, with this config alone, I already see about half of the available
-> targets as broken. So it's definitely desperately needed :).
->
-> Signed-off-by: Alexander Graf <agraf@suse.de>
->
-> ---
->
-> v1 -> v2:
->
->   - Fix comment about toolchain variable
-> ---
->  .travis.yml | 118 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 118 insertions(+)
->  create mode 100644 .travis.yml
->
-> diff --git a/.travis.yml b/.travis.yml
-> new file mode 100644
-> index 000000000..8d6245ed4
-> --- /dev/null
-> +++ b/.travis.yml
-> @@ -0,0 +1,118 @@
-> +# SPDX-License-Identifier: GPL-3.0+
-> +# Originally Copyright Roger Meier <r.meier@siemens.com>
-> +# Adapted for grub by Alexander Graf <agraf@suse.de>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--Kq06BUqZaA9enTgqkNJbBV6HP3IxJYFOX
+Content-Type: multipart/mixed; boundary="GIRvF6y67uXM8CFQUdsc453TysbuQHtqM";
+ protected-headers="v1"
+From: =?UTF-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Message-ID: <512f59fa-e56b-8537-ea2c-bd247b49982e@gmail.com>
+Subject: Re: [PATCH 1/1] Add new module msr
+References: <20190216172901.20108-1-jesusdf@gmail.com>
+ <20190216172901.20108-2-jesusdf@gmail.com>
+ <20190218132430.ea74imfok54uixyq@tomti.i.net-space.pl>
+In-Reply-To: <20190218132430.ea74imfok54uixyq@tomti.i.net-space.pl>
 
-s/grub/GRUB/?
+--GIRvF6y67uXM8CFQUdsc453TysbuQHtqM
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
 
-> +# build grub on Travis CI - https://travis-ci.org/
+Hi,
 
-s/build grub/Build GRUB/?
+    I have some doubts that I mention below.
 
-> +dist: xenial
-> +
-> +language: c
-> +
-> +addons:
-> +  apt:
-> +    packages:
-> +    - cppcheck
-> +    - sloccount
-> +    - sparse
-> +    - bc
-> +    - build-essential
-> +    - libsdl1.2-dev
-> +    - python
-> +    - python-virtualenv
-> +    - swig
-> +    - libpython-dev
-> +    - iasl
-> +    - rpm2cpio
-> +    - wget
-> +    - device-tree-compiler
-> +    - lzop
-> +    - liblz4-tool
-> +    - libisl15
-> +    - qemu-system
-> +    - ovmf
-> +    - unifont
+El 18/2/19 a las 14:24, Daniel Kiper escribi=C3=B3:
+> Hi,
+>=20
+> Thank you for the contribution. A few comments below...
+>=20
+> On Sat, Feb 16, 2019 at 06:29:01PM +0100, JesusDF wrote:
+>=20
+> I think that message from mail #0 should go here. And you do not need
+> introduction mail just for one patch.
+>=20
+>> ---
+>>  grub-core/Makefile.core.def   |  10 ++++
+>>  grub-core/commands/i386/msr.c | 106 +++++++++++++++++++++++++++++++++=
++
+>>  include/grub/i386/msr.h       |  67 +++++++++++++++++++++
+>>  3 files changed, 183 insertions(+)
+>>  create mode 100644 grub-core/commands/i386/msr.c
+>>  create mode 100644 include/grub/i386/msr.h
+>>
+>> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def=
 
-Do we really need all that stuff? sloccount? iasl? rpm2cpio? And maybe others?
+>> index e16fb06ba..836a353d0 100644
+>> --- a/grub-core/Makefile.core.def
+>> +++ b/grub-core/Makefile.core.def
+>> @@ -2455,3 +2455,13 @@ module =3D {
+>>    common =3D loader/i386/xen_file64.c;
+>>    extra_dist =3D loader/i386/xen_fileXX.c;
+>>  };
+>> +
+>> +
+>> +module =3D {
+>> +  name =3D msr;
+>=20
+> I think that you should split this into two modules. rdmsr and wrmsr. T=
+hen you
+> should add wrmsr into grub-core/commands/efi/shim_lock.c:disabled_mods =
+list.
 
-> +env:
-> +  global:
-> +    - PATH=/tmp/qemu-install/bin:/tmp/grub/bin:/usr/bin:/bin:/tmp/cross/gcc-8.1.0-nolibc/aarch64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/arm-linux-gnueabi/bin:/tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/mips64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/powerpc64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv32-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/sparc64-linux/bin
+Ok, I'll split it. I didn't take into account secure boot.
 
-Ugh... Is it minimal PATH required to do our tests? Really? Could we
-trim it down? If not I will ask you to say in the comment why we need
-so big PATH.
+>=20
+>> +  common =3D commands/i386/msr.c;
+>> +  enable =3D x86;
+>> +  enable =3D i386_xen_pvh;
+>> +  enable =3D i386_xen;
+>> +  enable =3D x86_64_xen;
+>> +};
+>> diff --git a/grub-core/commands/i386/msr.c b/grub-core/commands/i386/m=
+sr.c
+>> new file mode 100644
+>> index 000000000..ea63adf97
+>> --- /dev/null
+>> +++ b/grub-core/commands/i386/msr.c
+>> @@ -0,0 +1,106 @@
+>> +/* msr.c - Read or write CPU model specific registers */
+>> +/*
+>> + *  GRUB  --  GRand Unified Bootloader
+>> + *  Copyright (C) 2006, 2007, 2009  Free Software Foundation, Inc.
+>=20
+> Please update the dates accordingly>
+>> + *  Based on gcc/gcc/config/i386/driver-i386.c
+>> + *
+>> + *  GRUB is free software: you can redistribute it and/or modify
+>> + *  it under the terms of the GNU General Public License as published=
+ by
+>> + *  the Free Software Foundation, either version 3 of the License, or=
 
-> +before_script:
-> +  # install necessary toolchains based on $CROSS_TARGETS variable
+>> + *  (at your option) any later version.
+>> + *
+>> + *  GRUB is distributed in the hope that it will be useful,
+>> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+>> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+>> + *  GNU General Public License for more details.
+>> + *
+>> + *  You should have received a copy of the GNU General Public License=
 
-I know that there is a fashion to start everything with small latter but
-I prefer proper full sentences with a full stop at the end.
+>> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+>> + */
+>> +
+>> +#include <grub/dl.h>
+>> +#include <grub/misc.h>
+>> +#include <grub/mm.h>
+>> +#include <grub/env.h>
+>> +#include <grub/command.h>
+>> +#include <grub/extcmd.h>
+>> +#include <grub/i386/msr.h>
+>> +#include <grub/i18n.h>
+>> +
+>> +GRUB_MOD_LICENSE("GPLv3+");
+>> +
+>> +static const struct grub_arg_option options[] =3D
+>> +{
+>> +{0, 'v', 0, N_("Save read value into variable VARNAME."),
+>> +    N_("VARNAME"), ARG_TYPE_STRING},
+>> +{0, 0, 0, 0, 0, 0}
+>> +};
+>> +
+>> +static grub_err_t
+>> +grub_cmd_msr_read(grub_extcmd_context_t ctxt, int argc, char **argv)
+>=20
+> Space between functions name and "(" please. Same below...
+>=20
+>> +{
+>> +    grub_uint64_t addr;
+>> +    grub_uint64_t value;
+>> +    char buf[sizeof("XXXXXXXX")];
+>> +
+>> +    if (argc !=3D 1)
+>> +    {
+>> +        return grub_error(GRUB_ERR_BAD_ARGUMENT, N_("one argument exp=
+ected"));
+>=20
+> Space between functions name and "(" please. Same below...
+>=20
+>> +    }
+>=20
+> You do not need curly braces here.
+>=20
+>> +
+>> +    addr =3D grub_strtoul(argv[0], 0, 0);
+>=20
+> grub_strtoul() may return some errors. Please treat them properly.
+>=20
+>> +    value =3D grub_msr_read(addr);
+>> +
+>> +    if (ctxt->state[0].set)
+>> +    {
+>> +        grub_snprintf(buf, sizeof(buf), "%llx", value);
+>> +        grub_env_set(ctxt->state[0].arg, buf);
+>> +    }
+>> +    else
+>> +    {
+>> +        grub_printf("0x%llx\n", value);
+>> +    }
+>=20
+> Ditto.
+>=20
+>> +    return GRUB_ERR_NONE;
+>> +}
+>> +
+>> +static grub_err_t
+>> +grub_cmd_msr_write(grub_command_t cmd, int argc, char **argv)
+>> +{
+>> +    grub_addr_t addr;
+>> +    grub_uint32_t value;
+>> +
+>> +    if (argc !=3D 2)
+>> +    {
+>> +        return grub_error(GRUB_ERR_BAD_ARGUMENT, N_("two arguments ex=
+pected"));
+>> +    }
+>=20
+> Ditto.
+>=20
+>> +    addr =3D grub_strtoul(argv[0], 0, 0);
+>> +    value =3D grub_strtoul(argv[1], 0, 0);
+>> +
+>> +    grub_msr_write(addr, value);
+>> +
+>> +    return GRUB_ERR_NONE;
+>> +}
+>> +
+>> +static grub_extcmd_t cmd_read;
+>> +static grub_extcmd_t cmd_write;
+>=20
+> Please put these variables after GRUB_MOD_LICENSE().
 
-> +  - mkdir /tmp/cross
-> +  # results in binaries like /tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin/ia64-linux-gcc
-> +  - for i in $CROSS_TARGETS; do
-> +        ( cd /tmp/cross; wget -O - https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.1.0/x86_64-gcc-8.1.0-nolibc-$i.tar.xz | xzcat | tar x );
+I've also found that cmd_write should be of type grub_command_t.
 
-Should not we add e.g. -t 3 to wget command line?
+>=20
+>> +GRUB_MOD_INIT(msr)
+>> +{
+>> +    cmd_read =3D grub_register_extcmd("rdmsr", grub_cmd_msr_read, 0,
+>> +                                    N_("ADDR"),
+>> +                                    N_("Read a CPU model specific reg=
+ister."),
+>> +                                    options);
+>> +
+>> +    cmd_write =3D grub_register_command("wrmsr", grub_cmd_msr_write,
+>> +                                      N_("ADDR VALUE"),
+>> +                                      N_("Write a value to a CPU mode=
+l specific register."));
+>> +}
+>> +
+>> +GRUB_MOD_FINI(msr)
+>> +{
+>> +    grub_unregister_extcmd(cmd_read);
+>> +    grub_unregister_command(cmd_write);
+>> +}
+>> diff --git a/include/grub/i386/msr.h b/include/grub/i386/msr.h
+>> new file mode 100644
+>> index 000000000..a14b3dcfb
+>> --- /dev/null
+>> +++ b/include/grub/i386/msr.h
+>> @@ -0,0 +1,67 @@
+>> +/*
+>> + *  GRUB  --  GRand Unified Bootloader
+>> + *  Copyright (C) 2019  Free Software Foundation, Inc.
+>> + *
+>> + *  GRUB is free software: you can redistribute it and/or modify
+>> + *  it under the terms of the GNU General Public License as published=
+ by
+>> + *  the Free Software Foundation, either version 3 of the License, or=
 
-s/mirrors.edge.kernel.org/mirrors.kernel.org/?
-s/xzcat | tar x/tar xJ/
+>> + *  (at your option) any later version.
+>> + *
+>> + *  GRUB is distributed in the hope that it will be useful,
+>> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+>> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+>> + *  GNU General Public License for more details.
+>> + *
+>> + *  You should have received a copy of the GNU General Public License=
 
-And should not we verify signatures of
-x86_64-gcc-8.1.0-nolibc-$i.tar.xz?
+>> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+>> + */
+>> +
+>> +#ifndef GRUB_CPU_MSR_HEADER
+>> +#define GRUB_CPU_MSR_HEADER 1
+>> +#endif
+>> +
+>> +#ifdef __x86_64__
+>> +
+>> +extern __inline grub_uint64_t grub_msr_read (grub_uint64_t msr_id)
+>> +{
+>> +    grub_uint32_t low;
+>> +    grub_uint32_t high;
+>=20
+> grub_uint32_t low, high;
+>=20
+> And please add empty space after it.
+>=20
+>> +    __asm__ __volatile__ ( "rdmsr"
+>> +                           : "=3Da"(low), "=3Dd"(high)
+>> +                           : "c"(msr)
+>> +                           );
+>=20
+> "asm volatile" seems more common in the GRUB code. If you change that
+> then probably everything will fit in one line.
+>=20
+> And could you add preparatory patch which replaces each> "__asm__ __vol=
+atile__" occurence with "asm volatile"?
+>=20
 
-And why we need "(...)", brackets here?
+Just to be sure, do you want me to patch any file in the repository?
 
-> +    done
-> +
-> +script:
-> +  # Comments must be outside the command strings below, or the Travis parser
-> +  # will get confused.
-> +  - ./autogen.sh
-> +
-> +  # Build all selected grub targets:
-> +  - for target in $GRUB_TARGETS; do
-> +      plat=${target#*-};
-> +      arch=${target%-*};
-> +      [ "$arch" = "arm64" ] && arch=aarch64-linux;
-> +      [ "$arch" = "arm" ] && arch=arm-linux-gnueabi;
-> +      [ "$arch" = "ia64" ] && arch=ia64-linux;
-> +      [ "$arch" = "mipsel" ] && arch=mips64-linux;
-> +      [ "$arch" = "powerpc" ] && arch=powerpc64-linux;
-> +      [ "$arch" = "riscv32" ] && arch=riscv32-linux;
-> +      [ "$arch" = "riscv64" ] && arch=riscv64-linux;
-> +      [ "$arch" = "sparc64" ] && arch=sparc64-linux;
-> +      echo "Building $target";
-> +      mkdir obj-$target;
-> +      ( cd obj-$target && ../configure --target=$arch --with-platform=$plat --prefix=/tmp/grub && make -j4 && make -j4 install ) &> log || ( cat log; false );
+Those would be the affected files (excluding *.pp and
+gettext_strings_test.in):
 
-Are you sure that each build environment has 3 CPUs available? Could you
-use "getconf _NPROCESSORS_ONLN" or nproc to get number of CPUs
-available? I use something like that:
+grub-core/efiemu/runtime/efiemu.c
+grub-core/gnulib/stdio.h
+grub-core/gnulib/stdio.in.h
+grub-core/lib/i386/halt.c
+grub-core/lib/libgcrypt/cipher/bithelp.h
+grub-core/lib/libgcrypt/cipher/cast5.c
+grub-core/lib/libgcrypt-grub/cipher/bithelp.h
+grub-core/lib/libgcrypt-grub/cipher/cast5.c
+grub-core/lib/libgcrypt-grub/mpi/longlong.h
+grub-core/lib/libgcrypt/mpi/longlong.h
+grub-core/lib/libgcrypt/src/hmac256.c
+grub-core/lib/zstd/cpu.h
+include/grub/arm64/time.h
+include/grub/arm/time.h
+include/grub/cpu/cpuid.h
+include/grub/cpu/io.h
+include/grub/cpu/time.h
+include/grub/cpu/tsc.h
+include/grub/i386/cpuid.h
+include/grub/i386/io.h
+include/grub/i386/time.h
+include/grub/i386/tsc.h
+include/grub/x86_64/time.h
 
-JOBS=`getconf _NPROCESSORS_ONLN 2> /dev/null || echo 1`
-JOBS=`if [ "$JOBS" -gt 1 ]; then expr "$JOBS" + 1; else echo 1; fi`
+>> +    return ((grub_uint64_t)high << 32) | low;
+>> +}
+>> +
+>> +extern __inline void grub_msr_write(grub_uint64_t msr, grub_uint64_t =
+value)
+>> +{
+>> +    grub_uint32_t low =3D value & 0xFFFFFFFF;
+>=20
+> Hmmm... What?
 
-The downside of using that is that build messages may not be aligned
-with relevant commands. Do we care about that here? To some extent
-probably yes.
+I looked at an example on the osdev wiki which looked like it was correct=
+:
 
-> +    done
-> +
-> +  # Our test canary
-> +  - echo -e "insmod echo\\ninsmod reboot\\necho hello world\\nreboot" > grub.cfg
-> +
-> +  # Assemble images and possibly run them
-> +  - for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal; done
-> +
-> +  # Run images we know how to run
-> +  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-> +
-> +matrix:
-> +  include:
-> +  # each env setting here is a dedicated build
-> +    - name: "x86_64"
-> +      env:
-> +        - GRUB_TARGETS="x86_64-efi x86_64-xen"
-> +    - name: "i386"
-> +      env:
-> +        - GRUB_TARGETS="i386-efi i386-xen i386-xen_pvh i386-pc i386-multiboot i386-coreboot i386-ieee1275 i386-qemu"
+https://wiki.osdev.org/Inline_Assembly/Examples#WRMSR
 
-May we have this sorted in alphabetic order?
-And i386-emu seems missing to me.
+In 32 bit mode it uses the A constraint to assign the 64 bit value (it
+uses both EAX and EDX). In 64 bit mode the A constraint would use either
+EAX or EDX, so it can't be used.
 
-> +    - name: "powerpc"
-> +      env:
-> +        - GRUB_TARGETS="powerpc-ieee1275"
-> +        - CROSS_TARGETS=powerpc64-linux"
-> +    - name: "sparc64"
-> +      env:
-> +        - GRUB_TARGETS="sparc64-ieee1275"
-> +        - CROSS_TARGETS=sparc64-linux"
-> +    - name: "ia64"
-> +      env:
-> +        - GRUB_TARGETS="ia64-efi"
-> +        - CROSS_TARGETS=ia64-linux"
-> +    - name: "mips"
-> +      env:
-> +        - GRUB_TARGETS="mips-qemu_mips mips-arc mipsel-arc mipsel-qemu_mips"
+There's also an example on the gcc docs using rdtsc:
 
-May we have this sorted in alphabetic order?
+https://gcc.gnu.org/onlinedocs/gcc-8.2.0/gcc/Machine-Constraints.html#Mac=
+hine-Constraints
 
-> +        - CROSS_TARGETS=mips64-linux"
-> +    - name: "arm"
-> +      env:
-> +        - GRUB_TARGETS="arm-uboot arm-coreboot arm-efi"
+>=20
+>> +    grub_uint32_t high =3D value >> 32;
+>> +    __asm__ __volatile__ (
+>> +                "wrmsr"
+>> +                :
+>> +                : "c"(msr), "a"(low), "d"(high)
+>> +                );
+>=20
+> And most comments for grub_msr_read() apply here too.
+>=20
+>> +}
+>> +
+>> +#else
+>> +
+>> +extern __inline grub_uint64_t grub_msr_read (grub_uint64_t msr_id)
+>> +{
+>> +    /* We use uint64 in msr_id just to keep the same function signatu=
+re */
+>> +    grub_uint32_t low_id =3D msr_id & 0xFFFFFFFF;
+>> +    grub_uint64_t msr_value;
+>> +    __asm__ __volatile__ ( "rdmsr" : "=3DA" (msr_value) : "c" (low_id=
+) );
+>> +    return msr_value;
+>=20
+> Ditto.
+>=20
+>> +}
+>> +
+>> +extern __inline void grub_msr_write(grub_uint64_t msr_id, grub_uint64=
+_t msr_value)
+>> +{
+>> +    /* We use uint64 in msr_id just to keep the same function signatu=
+re */
+>> +    grub_uint32_t low_id =3D msr_id & 0xFFFFFFFF;
+>> +    grub_uint32_t low_value =3D msr_value & 0xFFFFFFFF;
+>> +    __asm__ __volatile__ ( "wrmsr" : : "c" (low_id), "A" (low_value) =
+);
+>=20
+> Ditto.
+>=20
+> And please do not forget about Paul's comments too.
 
-Ditto.
+Yes, I totally forgot about the docs.
 
-Daniel
+When submitting the V2 version, should I sent it as a new patch (with V2
+on the subject) or should I respond to this original thread?
+
+>=20
+> Daniel
+>=20
+
+Jesus
+
+
+--GIRvF6y67uXM8CFQUdsc453TysbuQHtqM--
+
+--Kq06BUqZaA9enTgqkNJbBV6HP3IxJYFOX
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCgAdFiEEJbWQdSH3Lw0qhYBa8rhpkMl9g64FAlxrAvwACgkQ8rhpkMl9
+g66eaQgAgebyuIllUa8SIod6cpBUS83L0oiggThQoSePboadOBMAaAsjSn6NLlPZ
+gxsRnRe4p+q0lOqR72AWyBO4bPbtshbAP1w1r/I43DsmRdxkykiFjmQ4bobiGPqt
+YTe4gAyz3LrRIv9+OeJbRiVrd2KHqsk5LTnlbRnP/SgT8+5htJU9HtcHHE3cEsLM
+fINaIEXOqayxdhOdtLibcgDqsY2EnfvvpRW0R7h8QXAptf6Fm22q3i8vMdoJ8Z2d
+i+5097chsNj52E3r8SoBfopAwkTrkBJyyIyH96qzXF3uKC9pvUGuGrzCTGXcky/d
+CxVGuwpSiwOVvX2/pFivaMScd6we+A==
+=7cfX
+-----END PGP SIGNATURE-----
+
+--Kq06BUqZaA9enTgqkNJbBV6HP3IxJYFOX--
 
