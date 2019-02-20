@@ -1,38 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gwYlK-0000sC-AY
-	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2019 15:46:38 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:42090)
+	id 1gwZ82-00085R-JS
+	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2019 16:10:06 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:46054)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gwYlG-0000q0-By
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:46:36 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1gwZ81-00085H-AX
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 16:10:06 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gwYlE-0007bR-B4
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:46:34 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:49514)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gwYlD-00072O-9w
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:46:32 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:32974 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1271241AbfBTUqY (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 20 Feb 2019 21:46:24 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Wed, 20 Feb 2019 21:46:21 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Alexander Graf <agraf@suse.de>
-Cc: grub-devel@gnu.org, leif.lindholm@linaro.org,
-	Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: Re: [PATCH v3] Add travis-ci config file
-Message-ID: <20190220204621.ofygndgpddvoao6r@tomti.i.net-space.pl>
-References: <20190219153408.43505-1-agraf@suse.de>
+	(envelope-from <daniel.kiper@oracle.com>) id 1gwZ80-0003P0-Jk
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 16:10:05 -0500
+Received: from aserp2130.oracle.com ([141.146.126.79]:55638)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1gwZ80-00037N-9I
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 16:10:04 -0500
+Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
+	by aserp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
+	x1KKs5tp127090; Wed, 20 Feb 2019 21:09:51 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	in-reply-to; s=corp-2018-07-02;
+	bh=41e9NZDcfVcB+x/WySDI9ocIQVqSADi/YV3sO2AvtJg=;
+	b=dmj7at2c1HqYRAYKNbM2UE1PxYdIDVxdO8FrctH+DTLR9AP+cF0KohlOctqanG/Iaj4W
+	1Q3WryMYqJUOGPCiX0ApxoENacqSYq+VL65XEWIjgJM8OaFkItf+FZXe7+ssgyhIRIQi
+	2SqZtSKCERFCY/+ymhSi0DhUTChXgvg2lPAtCDXoky/7gF/LHXL89eusj+gXQIZUFAl6
+	PGgyovAROWrhlQLw6h45CVvi1KKog9fUCwfrfdfOYsfuFOAXwGYapjFw4e2op5Ic5Qbk
+	MHbRmna1rbhbIrokyU8hFUedJNIPnF7HI6hqeJrYMVS1M4T+WbEY/u/C9AscHrG1Hx3E
+	sQ== 
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by aserp2130.oracle.com with ESMTP id 2qp81ecbt1-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 20 Feb 2019 21:09:51 +0000
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id x1KL9nM1014367
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Wed, 20 Feb 2019 21:09:50 GMT
+Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x1KL9mDZ005529;
+	Wed, 20 Feb 2019 21:09:49 GMT
+Received: from tomti.i.net-space.pl (/10.175.183.221)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Wed, 20 Feb 2019 13:09:48 -0800
+Date: Wed, 20 Feb 2019 22:09:38 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Andre Przywara <andre.przywara@arm.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+	Vladimir Serbinenko <phcoder@gmail.com>,
+	Andrei Borzenkov <arvidjaar@gmail.com>,
+	Mark Rutland <mark.rutland@arm.com>, grub-devel@gnu.org
+Subject: Re: [PATCH v2 1/9] net: dhcp: remove dead code
+Message-ID: <20190220210938.j2pyqf3btectvqhp@tomti.i.net-space.pl>
+References: <20190212174700.184741-1-andre.przywara@arm.com>
+	<20190212174700.184741-2-andre.przywara@arm.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20190219153408.43505-1-agraf@suse.de>
+In-Reply-To: <20190212174700.184741-2-andre.przywara@arm.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9173
+	signatures=668683
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+	priorityscore=1501 malwarescore=0
+	suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
+	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999
+	adultscore=0
+	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
+	definitions=main-1902200143
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 141.146.126.79
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -44,98 +79,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Feb 2019 20:46:36 -0000
+X-List-Received-Date: Wed, 20 Feb 2019 21:10:06 -0000
 
-On Tue, Feb 19, 2019 at 04:34:08PM +0100, Alexander Graf wrote:
-> There is a really convenient service for open source project from Travis
-> CI: They allow for free CI testing using their infrastructure.
->
-> Grub has had issues with broken builds for various targets for a long time
-> already. The main reason is a lack of CI to just do smoke tests on whether
-> all targets still at least compile.
->
-> This patch adds a travis config file which builds (almost) all currently
-> available targets.
->
-> On top of that, this travis config also runs a small execution test on the
-> x86_64-efi target.
->
-> All of this config file can easily be extended further on. It probably makes
-> sense to do something similar to the u-boot test infrastructure that
-> communicates with the payload properly. Going forward, we also will want to
-> do more qemu runtime checks for other targets.
->
-> Currently, with this config alone, I already see about half of the available
-> targets as broken. So it's definitely desperately needed :).
->
-> Signed-off-by: Alexander Graf <agraf@suse.de>
->
-> ---
->
-> v1 -> v2:
->
->   - Fix comment about toolchain variable
->
-> v2 -> v3:
->
->   - s/grub/GRUB/
->   - remove unneeded packages
->   - comment fixes
->   - determine number of jobs dynamically
->   - sort targets alphabetically
-> ---
->  .travis.yml | 117 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 117 insertions(+)
->  create mode 100644 .travis.yml
->
-> diff --git a/.travis.yml b/.travis.yml
-> new file mode 100644
-> index 000000000..9a6f58ff6
-> --- /dev/null
-> +++ b/.travis.yml
-> @@ -0,0 +1,117 @@
-> +# SPDX-License-Identifier: GPL-3.0+
-> +# Originally Copyright Roger Meier <r.meier@siemens.com>
-> +# Adapted for GRUB by Alexander Graf <agraf@suse.de>
-> +
-> +# build GRUB on Travis CI - https://travis-ci.org/
-> +
-> +dist: xenial
-> +
-> +language: c
-> +
-> +addons:
-> +  apt:
-> +    packages:
-> +    - cppcheck
-> +    - bc
-> +    - build-essential
-> +    - libsdl1.2-dev
-> +    - python
-> +    - python-virtualenv
-> +    - swig
-> +    - libpython-dev
-> +    - wget
-> +    - device-tree-compiler
-> +    - lzop
-> +    - liblz4-tool
-> +    - libisl15
-> +    - qemu-system
-> +    - ovmf
-> +    - unifont
+Hi Andre,
 
-Still have an itching to ask you to trim it down... Just build one
-target to reduce your wait time to minimum.  If everything works
-then re-enable all of them.
+First of all, sorry for late reply. I am clearing my backlog after the
+travel. I hope that I will be replying more often starting from now.
 
-> +env:
-> +  global:
-> +    # Include all cross toolchain paths, so we can just call them later down
-> +    - PATH=/tmp/qemu-install/bin:/tmp/grub/bin:/usr/bin:/bin:/tmp/cross/gcc-8.1.0-nolibc/aarch64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/arm-linux-gnueabi/bin:/tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/mips64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/powerpc64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv32-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/sparc64-linux/bin
+On Tue, Feb 12, 2019 at 05:46:52PM +0000, Andre Przywara wrote:
+> From: Andrei Borzenkov <arvidjaar@gmail.com>
+>
+> The comment is right, the "giaddr" fields holds the IP address of the
+> BOOTP relay, not a general purpose router address.
+> Just remove the commented code, archeologists can find it in the git
+> history.
+>
+> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
 
-Should not you put /usr/bin:/bin at the end of the PATH? Or even
-/tmp/qemu-install/bin:/tmp/grub/bin:/usr/bin:/bin? Otherwise you
-may use during build not these tools which you expect.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
