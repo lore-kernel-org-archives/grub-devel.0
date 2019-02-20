@@ -1,24 +1,24 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gwYZn-0006RY-JE
-	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2019 15:34:43 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:40075)
+	id 1gwYbK-00071z-42
+	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2019 15:36:18 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:40383)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gwYZm-0006R4-1G
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:34:42 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gwYbI-00070W-9y
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:36:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gwYZl-0002Vj-3J
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:34:41 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:49393)
+	(envelope-from <dkiper@net-space.pl>) id 1gwYbG-0001B8-FC
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:36:15 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:49445)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gwYZk-0002Tf-L2
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:34:40 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:32918 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gwYbG-00015E-3G
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:36:14 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:32940 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1896851AbfBTUee (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 20 Feb 2019 21:34:34 +0100
+	id S1896851AbfBTUgJ (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 20 Feb 2019 21:36:09 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Wed, 20 Feb 2019 21:34:32 +0100
+Date: Wed, 20 Feb 2019 21:36:06 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Alexander Graf <agraf@suse.de>
 Cc: grub-devel@gnu.org, "rickchen36 @ gmail . com" <rickchen36@gmail.com>,
@@ -29,16 +29,16 @@ Cc: grub-devel@gnu.org, "rickchen36 @ gmail . com" <rickchen36@gmail.com>,
 	Alistair Francis <Alistair.Francis@wdc.com>,
 	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
 	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
-Subject: Re: [PATCH v6 09/11] RISC-V: Add libgcc helpers for clz
-Message-ID: <20190220203432.goafg4du7nq46k6m@tomti.i.net-space.pl>
+Subject: Re: [PATCH v6 10/11] RISC-V: Add to build system
+Message-ID: <20190220203606.mvyoadujg2y3seyg@tomti.i.net-space.pl>
 References: <20190212103108.56963-1-agraf@suse.de>
-	<20190212103108.56963-10-agraf@suse.de>
-	<20190218195528.kfifazvs5fzjxyrt@tomti.i.net-space.pl>
-	<d65442c9-493d-8366-13cd-fbce02135c7d@suse.de>
+	<20190212103108.56963-11-agraf@suse.de>
+	<20190218201425.avtxghl36yvdbcaq@tomti.i.net-space.pl>
+	<77a22b95-a492-7619-efc7-eba3a6bf34a6@suse.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <d65442c9-493d-8366-13cd-fbce02135c7d@suse.de>
+In-Reply-To: <77a22b95-a492-7619-efc7-eba3a6bf34a6@suse.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -53,81 +53,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Feb 2019 20:34:43 -0000
+X-List-Received-Date: Wed, 20 Feb 2019 20:36:17 -0000
 
-On Tue, Feb 19, 2019 at 02:26:04PM +0100, Alexander Graf wrote:
-> On 02/18/2019 08:55 PM, Daniel Kiper wrote:
-> > On Tue, Feb 12, 2019 at 11:31:06AM +0100, Alexander Graf wrote:
-> > > Gcc may decide it wants to call helper functions to execute clz. Provide
-> > Do we know when it happens? Could we add that to the commit message?
->
-> Uh, on bitfield operations? I don't know - gcc just does it.
-
-OK, let's ignore it.
-
-> > > them in our own copy of libgcc.
+On Tue, Feb 19, 2019 at 02:44:06PM +0100, Alexander Graf wrote:
+> On 02/18/2019 09:14 PM, Daniel Kiper wrote:
+> > On Tue, Feb 12, 2019 at 11:31:07AM +0100, Alexander Graf wrote:
+> > > This patch adds support for RISC-V to the grub build system. With this
+> > > patch, I can successfully build grub on RISC-V as a UEFI application.
 > > >
 > > > Signed-off-by: Alexander Graf <agraf@suse.de>
-> > > ---
-> > >   grub-core/kern/compiler-rt.c | 42 ++++++++++++++++++++++++++++++++++++++++++
-> > >   include/grub/compiler-rt.h   |  7 +++++++
-> > >   2 files changed, 49 insertions(+)
+> > > Reviewed-by: Alistair Francis <alistair.francis@wdc.com>
+> > > Reviewed-by: Bin Meng <bmeng.cn@gmail.com>
+> > > Tested-by: Bin Meng <bmeng.cn@gmail.com>
+> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> >
+> > But two nitpicks below...
+> >
+> > [...]
+> >
+> > > diff --git a/grub-core/kern/emu/cache.c b/grub-core/kern/emu/cache.c
+> > > index 6f89e871a..113682cc4 100644
+> > > --- a/grub-core/kern/emu/cache.c
+> > > +++ b/grub-core/kern/emu/cache.c
+> > > @@ -25,5 +25,11 @@ grub_arch_sync_caches (void *address, grub_size_t len)
+> > >     return _flush_cache (address, len, 0);
+> > >   }
 > > >
-> > > diff --git a/grub-core/kern/compiler-rt.c b/grub-core/kern/compiler-rt.c
-> > > index 5cfcb3907..404902119 100644
-> > > --- a/grub-core/kern/compiler-rt.c
-> > > +++ b/grub-core/kern/compiler-rt.c
-> > > @@ -417,3 +417,45 @@ __aeabi_llsl (grub_uint64_t u, int b)
-> > >     __attribute__ ((alias ("__ashldi3")));
-> > >
+> > > +#elif defined(__riscv)
+> > > +void
+> > > +grub_arch_sync_caches (void *address, grub_size_t len)
+> > > +{
+> > > +}
+> > > +
+> > Redundant empty line.
+> >
 > > >   #endif
-> > > +
-> > > +#ifdef __riscv
-> > > +
-> > > +/* Based on libgcc from gcc suite.  */
-> > > +int
-> > > +__clzsi2 (grub_uint32_t val)
-> > > +{
-> > > +  int i = 32;
-> > > +  int j = 16;
-> > > +  int temp;
-> > > +
-> > > +  for (; j; j >>= 1)
-> > > +    {
-> > > +      if ((temp = val) >> j)
-> > > +        {
-> > > +          if (j == 1)
-> > > +            {
-> > > +              return (i - 2);
-> > > +            }
-> > > +          else
-> > > +            {
-> > > +              i -= j;
-> > > +              val = temp;
-> > > +            }
-> > > +        }
-> > > +    }
-> > > +  return (i - val);
-> > > +}
-> > > +
-> > > +int
-> > > +__clzdi2 (grub_uint64_t val)
-> > > +{
-> > > +  if (val >> 32)
-> > > +    {
-> > > +      return __clzsi2 (val >> 32);
-> > > +    }
-> > > +  else
-> > > +    {
-> > > +      return __clzsi2 (val) + 32;
-> > > +    }
-> > > +}
-> > I assume that __clzsi2() and __clzdi2() are exact copies from libgcc.
-> > If no then I have an itching to drop redundant curly braces.
+> > >
+> > > diff --git a/grub-core/kern/emu/cache_s.S b/grub-core/kern/emu/cache_s.S
+> > > index 76cf7560d..e27b865f9 100644
+> > > --- a/grub-core/kern/emu/cache_s.S
+> > > +++ b/grub-core/kern/emu/cache_s.S
+> > > @@ -9,6 +9,7 @@
+> > >   #elif defined(__powerpc__)
+> > >   #include "../powerpc/cache.S"
+> > >   #elif defined(__ia64__) || defined(__arm__) || defined(__aarch64__) || defined(__mips__)
+> > > +#elif defined(__riscv)
+> > Why not
+> >
+> > #elif defined(__ia64__) || defined(__arm__) || defined(__aarch64__) || \
+> >        defined(__mips__) || defined(__riscv)?
 >
-> Yes, copied from libgcc.
+> Mostly because I dislike multiline preprocessor macros :).
 
-Then Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+I hope that you will not object if I replace it with my version... :-)))
 
 Daniel
 
