@@ -1,39 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gwbRV-0004Cl-D6
-	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2019 18:38:21 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:46902)
+	id 1gwbaJ-0006Cl-DY
+	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2019 18:47:27 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:48361)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gwbRR-0004BU-CG
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 18:38:19 -0500
+	(envelope-from <93sam@debian.org>) id 1gwbaG-0006CL-Gx
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 18:47:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gwbRQ-0000p8-0s
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 18:38:17 -0500
-Received: from mx2.suse.de ([195.135.220.15]:53184 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gwbRP-0000UV-J7
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 18:38:15 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 854B7AB48;
-	Wed, 20 Feb 2019 23:38:10 +0000 (UTC)
-Content-Type: text/plain;
-	charset=us-ascii
-Mime-Version: 1.0 (1.0)
-Subject: Re: [PATCH v3] Add travis-ci config file
-From: Alexander Graf <agraf@suse.de>
-X-Mailer: iPhone Mail (16D57)
-In-Reply-To: <20190220204621.ofygndgpddvoao6r@tomti.i.net-space.pl>
-Date: Thu, 21 Feb 2019 00:38:09 +0100
-Cc: grub-devel@gnu.org, leif.lindholm@linaro.org,
-	Paul Menzel <pmenzel@molgen.mpg.de>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <C3ADC942-4E2B-4C44-8BBD-3D2A5059189D@suse.de>
-References: <20190219153408.43505-1-agraf@suse.de>
-	<20190220204621.ofygndgpddvoao6r@tomti.i.net-space.pl>
-To: Daniel Kiper <dkiper@net-space.pl>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+	(envelope-from <93sam@debian.org>) id 1gwbaC-0000hu-Qp
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 18:47:22 -0500
+Received: from cheddar.halon.org.uk ([93.93.131.118]:54422)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <93sam@debian.org>) id 1gwbaC-0000B4-Hb
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 18:47:20 -0500
+Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
+	(envelope-from <93sam@debian.org>) id 1gwba3-0004zW-QH
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 23:47:11 +0000
+Received: from steve by tack.einval.org with local (Exim 4.89)
+	(envelope-from <93sam@debian.org>) id 1gwbZy-0005e9-Ch
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 23:47:06 +0000
+Date: Wed, 20 Feb 2019 23:47:06 +0000
+From: Steve McIntyre <93sam@debian.org>
+To: grub-devel@gnu.org
+Subject: Re: [PATCH] grub-install: check for arm-efi as a default target
+Message-ID: <20190220234658.ilty7kkquccw3apg@tack.einval.com>
+References: <20190211024234.6975-1-93sam@debian.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20190211024234.6975-1-93sam@debian.org>
+X-attached: none
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 93.93.131.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,125 +43,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Feb 2019 23:38:19 -0000
+X-List-Received-Date: Wed, 20 Feb 2019 23:47:25 -0000
 
+Ping?
 
-
-> Am 20.02.2019 um 21:46 schrieb Daniel Kiper <dkiper@net-space.pl>:
->=20
->> On Tue, Feb 19, 2019 at 04:34:08PM +0100, Alexander Graf wrote:
->> There is a really convenient service for open source project from Travis
->> CI: They allow for free CI testing using their infrastructure.
->>=20
->> Grub has had issues with broken builds for various targets for a long tim=
-e
->> already. The main reason is a lack of CI to just do smoke tests on whethe=
-r
->> all targets still at least compile.
->>=20
->> This patch adds a travis config file which builds (almost) all currently
->> available targets.
->>=20
->> On top of that, this travis config also runs a small execution test on th=
-e
->> x86_64-efi target.
->>=20
->> All of this config file can easily be extended further on. It probably ma=
-kes
->> sense to do something similar to the u-boot test infrastructure that
->> communicates with the payload properly. Going forward, we also will want t=
-o
->> do more qemu runtime checks for other targets.
->>=20
->> Currently, with this config alone, I already see about half of the availa=
-ble
->> targets as broken. So it's definitely desperately needed :).
->>=20
->> Signed-off-by: Alexander Graf <agraf@suse.de>
->>=20
->> ---
->>=20
->> v1 -> v2:
->>=20
->>  - Fix comment about toolchain variable
->>=20
->> v2 -> v3:
->>=20
->>  - s/grub/GRUB/
->>  - remove unneeded packages
->>  - comment fixes
->>  - determine number of jobs dynamically
->>  - sort targets alphabetically
->> ---
->> .travis.yml | 117 +++++++++++++++++++++++++++++++++++++++++++++++++++++++=
-+++++
->> 1 file changed, 117 insertions(+)
->> create mode 100644 .travis.yml
->>=20
->> diff --git a/.travis.yml b/.travis.yml
->> new file mode 100644
->> index 000000000..9a6f58ff6
->> --- /dev/null
->> +++ b/.travis.yml
->> @@ -0,0 +1,117 @@
->> +# SPDX-License-Identifier: GPL-3.0+
->> +# Originally Copyright Roger Meier <r.meier@siemens.com>
->> +# Adapted for GRUB by Alexander Graf <agraf@suse.de>
->> +
->> +# build GRUB on Travis CI - https://travis-ci.org/
->> +
->> +dist: xenial
->> +
->> +language: c
->> +
->> +addons:
->> +  apt:
->> +    packages:
->> +    - cppcheck
->> +    - bc
->> +    - build-essential
->> +    - libsdl1.2-dev
->> +    - python
->> +    - python-virtualenv
->> +    - swig
->> +    - libpython-dev
->> +    - wget
->> +    - device-tree-compiler
->> +    - lzop
->> +    - liblz4-tool
->> +    - libisl15
->> +    - qemu-system
->> +    - ovmf
->> +    - unifont
->=20
-> Still have an itching to ask you to trim it down... Just build one
-> target to reduce your wait time to minimum.  If everything works
-> then re-enable all of them.
-
-Why? Installing the packages takes a few seconds of ghe build time at most. A=
-lso, I don't see anything obviously superfluous.
-
->=20
->> +env:
->> +  global:
->> +    # Include all cross toolchain paths, so we can just call them later d=
-own
->> +    - PATH=3D/tmp/qemu-install/bin:/tmp/grub/bin:/usr/bin:/bin:/tmp/cros=
-s/gcc-8.1.0-nolibc/aarch64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/arm-linux-g=
-nueabi/bin:/tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin:/tmp/cross/gcc-8.1.0-n=
-olibc/mips64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/powerpc64-linux/bin:/tmp/=
-cross/gcc-8.1.0-nolibc/riscv32-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv64=
--linux/bin:/tmp/cross/gcc-8.1.0-nolibc/sparc64-linux/bin
->=20
-> Should not you put /usr/bin:/bin at the end of the PATH? Or even
-> /tmp/qemu-install/bin:/tmp/grub/bin:/usr/bin:/bin? Otherwise you
-> may use during build not these tools which you expect.
-
-The cross tools only install prefixed binaries (aarch64-linux-gcc) - and eve=
-n if something unprefixed did sneak in, we really only ever want to use the p=
-refixed ones :). So the end of PATH is definitely correct.
-
-Alex
-
+On Mon, Feb 11, 2019 at 02:42:34AM +0000, Steve McIntyre wrote:
+>Much like on x86, we can work out if the system is running on top of
+>EFI firmware. If so, return "arm-efi". If not, fall back to
+>"arm-uboot" as previously.
+>
+>Heavily inspired by the existing code for x86.
+>
+>Signed-off-by: Steve McIntyre <93sam@debian.org>
+>---
+> grub-core/osdep/basic/platform.c |  6 ++++++
+> grub-core/osdep/linux/platform.c | 24 ++++++++++++++++++++++++
+> include/grub/util/install.h      |  3 +++
+> util/grub-install.c              |  2 +-
+> 4 files changed, 34 insertions(+), 1 deletion(-)
+>
+>diff --git a/grub-core/osdep/basic/platform.c b/grub-core/osdep/basic/platform.c
+>index 4b5502aeb..a7dafd85a 100644
+>--- a/grub-core/osdep/basic/platform.c
+>+++ b/grub-core/osdep/basic/platform.c
+>@@ -19,6 +19,12 @@
+> #include <grub/util/install.h>
+> 
+> const char *
+>+grub_install_get_default_arm_platform (void)
+>+{
+>+  return "arm-uboot";
+>+}
+>+
+>+const char *
+> grub_install_get_default_x86_platform (void)
+> { 
+>   return "i386-pc";
+>diff --git a/grub-core/osdep/linux/platform.c b/grub-core/osdep/linux/platform.c
+>index 775b6c031..a3f9e9d28 100644
+>--- a/grub-core/osdep/linux/platform.c
+>+++ b/grub-core/osdep/linux/platform.c
+>@@ -98,6 +98,30 @@ read_platform_size (void)
+> }
+> 
+> const char *
+>+grub_install_get_default_arm_platform (void)
+>+{
+>+  /*
+>+     On Linux, we need the efivars kernel modules.
+>+     If no EFI is available this module just does nothing
+>+     besides a small hello and if we detect efi we'll load it
+>+     anyway later. So it should be safe to
+>+     try to load it here.
+>+   */
+>+  grub_util_exec_redirect_all ((const char * []){ "modprobe", "efivars", NULL },
+>+			       NULL, NULL, "/dev/null");
+>+
+>+  grub_util_info ("Looking for /sys/firmware/efi ..");
+>+  if (is_not_empty_directory ("/sys/firmware/efi"))
+>+    {
+>+      grub_util_info ("...found");
+>+      return "arm-efi";
+>+    }
+>+
+>+  grub_util_info ("... not found");
+>+  return "arm-uboot";
+>+}
+>+
+>+const char *
+> grub_install_get_default_x86_platform (void)
+> { 
+>   /*
+>diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+>index af2bf65d7..80a51fcb1 100644
+>--- a/include/grub/util/install.h
+>+++ b/include/grub/util/install.h
+>@@ -209,6 +209,9 @@ void
+> grub_install_create_envblk_file (const char *name);
+> 
+> const char *
+>+grub_install_get_default_arm_platform (void);
+>+
+>+const char *
+> grub_install_get_default_x86_platform (void);
+> 
+> int
+>diff --git a/util/grub-install.c b/util/grub-install.c
+>index 4a0a66168..1d68cc5bb 100644
+>--- a/util/grub-install.c
+>+++ b/util/grub-install.c
+>@@ -319,7 +319,7 @@ get_default_platform (void)
+> #elif defined (__ia64__)
+>    return "ia64-efi";
+> #elif defined (__arm__)
+>-   return "arm-uboot";
+>+   return grub_install_get_default_arm_platform ();
+> #elif defined (__aarch64__)
+>    return "arm64-efi";
+> #elif defined (__amd64__) || defined (__x86_64__) || defined (__i386__)
+>-- 
+>2.11.0
+>
+>
+-- 
+Steve McIntyre, Cambridge, UK.                                steve@einval.com
+"I used to be the first kid on the block wanting a cranial implant,
+ now I want to be the first with a cranial firewall. " -- Charlie Stross
 
 
