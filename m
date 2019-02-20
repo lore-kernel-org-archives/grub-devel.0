@@ -1,24 +1,24 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gwYYQ-0005kF-Em
-	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2019 15:33:18 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:39914)
+	id 1gwYZn-0006RY-JE
+	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2019 15:34:43 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:40075)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gwYYN-0005jB-8t
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:33:16 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gwYZm-0006R4-1G
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:34:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gwYYL-0006Nm-1g
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:33:14 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:49376)
+	(envelope-from <dkiper@net-space.pl>) id 1gwYZl-0002Vj-3J
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:34:41 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:49393)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gwYYJ-0005sJ-MY
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:33:12 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:32914 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gwYZk-0002Tf-L2
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:34:40 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:32918 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1271241AbfBTUcz (ORCPT <rfc822;grub-devel@gnu.org>);
-	Wed, 20 Feb 2019 21:32:55 +0100
+	id S1896851AbfBTUee (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 20 Feb 2019 21:34:34 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Wed, 20 Feb 2019 21:32:52 +0100
+Date: Wed, 20 Feb 2019 21:34:32 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Alexander Graf <agraf@suse.de>
 Cc: grub-devel@gnu.org, "rickchen36 @ gmail . com" <rickchen36@gmail.com>,
@@ -29,16 +29,16 @@ Cc: grub-devel@gnu.org, "rickchen36 @ gmail . com" <rickchen36@gmail.com>,
 	Alistair Francis <Alistair.Francis@wdc.com>,
 	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
 	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
-Subject: Re: [PATCH v6 06/11] RISC-V: Add Linux load logic
-Message-ID: <20190220203252.xjniddlsvbriutvy@tomti.i.net-space.pl>
+Subject: Re: [PATCH v6 09/11] RISC-V: Add libgcc helpers for clz
+Message-ID: <20190220203432.goafg4du7nq46k6m@tomti.i.net-space.pl>
 References: <20190212103108.56963-1-agraf@suse.de>
-	<20190212103108.56963-7-agraf@suse.de>
-	<20190218192809.et62v4j4t4etitex@tomti.i.net-space.pl>
-	<37816098-dac6-702d-1408-6a22e9200489@suse.de>
+	<20190212103108.56963-10-agraf@suse.de>
+	<20190218195528.kfifazvs5fzjxyrt@tomti.i.net-space.pl>
+	<d65442c9-493d-8366-13cd-fbce02135c7d@suse.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <37816098-dac6-702d-1408-6a22e9200489@suse.de>
+In-Reply-To: <d65442c9-493d-8366-13cd-fbce02135c7d@suse.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -53,128 +53,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Feb 2019 20:33:16 -0000
+X-List-Received-Date: Wed, 20 Feb 2019 20:34:43 -0000
 
-On Tue, Feb 19, 2019 at 02:25:11PM +0100, Alexander Graf wrote:
-> On 02/18/2019 08:28 PM, Daniel Kiper wrote:
-> > On Tue, Feb 12, 2019 at 11:31:03AM +0100, Alexander Graf wrote:
-> > > We currently only support to run grub on RISC-V as UEFI payload. Ideally,
-> > > we also only want to support running Linux underneath as UEFI payload.
-> > >
-> > > Prepare that with some Linux boot stub code. Once the arm64 target is
-> > > generalized, we can hook into that one and gain boot functionality.
+On Tue, Feb 19, 2019 at 02:26:04PM +0100, Alexander Graf wrote:
+> On 02/18/2019 08:55 PM, Daniel Kiper wrote:
+> > On Tue, Feb 12, 2019 at 11:31:06AM +0100, Alexander Graf wrote:
+> > > Gcc may decide it wants to call helper functions to execute clz. Provide
+> > Do we know when it happens? Could we add that to the commit message?
+>
+> Uh, on bitfield operations? I don't know - gcc just does it.
+
+OK, let's ignore it.
+
+> > > them in our own copy of libgcc.
 > > >
 > > > Signed-off-by: Alexander Graf <agraf@suse.de>
-> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-> >
-> > But two nitpicks below...
-> >
-> > [...]
-> >
-> > > diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
-> > > new file mode 100644
-> > > index 000000000..b8ed39407
-> > > --- /dev/null
-> > > +++ b/include/grub/riscv32/linux.h
-> > > @@ -0,0 +1,41 @@
-> > > +/*
-> > > + *  GRUB  --  GRand Unified Bootloader
-> > > + *  Copyright (C) 2018  Free Software Foundation, Inc.
-> > > + *
-> > > + *  GRUB is free software: you can redistribute it and/or modify
-> > > + *  it under the terms of the GNU General Public License as published by
-> > > + *  the Free Software Foundation, either version 3 of the License, or
-> > > + *  (at your option) any later version.
-> > > + *
-> > > + *  GRUB is distributed in the hope that it will be useful,
-> > > + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> > > + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> > > + *  GNU General Public License for more details.
-> > > + *
-> > > + *  You should have received a copy of the GNU General Public License
-> > > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> > > + */
+> > > ---
+> > >   grub-core/kern/compiler-rt.c | 42 ++++++++++++++++++++++++++++++++++++++++++
+> > >   include/grub/compiler-rt.h   |  7 +++++++
+> > >   2 files changed, 49 insertions(+)
+> > >
+> > > diff --git a/grub-core/kern/compiler-rt.c b/grub-core/kern/compiler-rt.c
+> > > index 5cfcb3907..404902119 100644
+> > > --- a/grub-core/kern/compiler-rt.c
+> > > +++ b/grub-core/kern/compiler-rt.c
+> > > @@ -417,3 +417,45 @@ __aeabi_llsl (grub_uint64_t u, int b)
+> > >     __attribute__ ((alias ("__ashldi3")));
+> > >
+> > >   #endif
 > > > +
-> > > +#ifndef GRUB_RISCV32_LINUX_HEADER
-> > > +#define GRUB_RISCV32_LINUX_HEADER 1
+> > > +#ifdef __riscv
 > > > +
-> > > +#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-> > > +
-> > > +/* From linux/Documentation/riscv/booting.txt */
-> > > +struct linux_riscv_kernel_header
+> > > +/* Based on libgcc from gcc suite.  */
+> > > +int
+> > > +__clzsi2 (grub_uint32_t val)
 > > > +{
-> > > +  grub_uint32_t code0;		/* Executable code */
-> > > +  grub_uint32_t code1;		/* Executable code */
-> > > +  grub_uint64_t text_offset;	/* Image load offset */
-> > > +  grub_uint64_t res0;		/* reserved */
-> > > +  grub_uint64_t res1;		/* reserved */
-> > > +  grub_uint64_t res2;		/* reserved */
-> > > +  grub_uint64_t res3;		/* reserved */
-> > > +  grub_uint64_t res4;		/* reserved */
-> > > +  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
-> > > +  grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
-> > > +};
+> > > +  int i = 32;
+> > > +  int j = 16;
+> > > +  int temp;
 > > > +
-> > > +# define linux_arch_kernel_header linux_riscv_kernel_header
-> > I do not think that we need a space between "#" and "define".
-> >
-> > > +#endif /* ! GRUB_RISCV32_LINUX_HEADER */
-> > > diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
-> > > new file mode 100644
-> > > index 000000000..29140e45e
-> > > --- /dev/null
-> > > +++ b/include/grub/riscv64/linux.h
-> > > @@ -0,0 +1,43 @@
-> > > +/*
-> > > + *  GRUB  --  GRand Unified Bootloader
-> > > + *  Copyright (C) 2018  Free Software Foundation, Inc.
-> > > + *
-> > > + *  GRUB is free software: you can redistribute it and/or modify
-> > > + *  it under the terms of the GNU General Public License as published by
-> > > + *  the Free Software Foundation, either version 3 of the License, or
-> > > + *  (at your option) any later version.
-> > > + *
-> > > + *  GRUB is distributed in the hope that it will be useful,
-> > > + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> > > + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> > > + *  GNU General Public License for more details.
-> > > + *
-> > > + *  You should have received a copy of the GNU General Public License
-> > > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> > > + */
+> > > +  for (; j; j >>= 1)
+> > > +    {
+> > > +      if ((temp = val) >> j)
+> > > +        {
+> > > +          if (j == 1)
+> > > +            {
+> > > +              return (i - 2);
+> > > +            }
+> > > +          else
+> > > +            {
+> > > +              i -= j;
+> > > +              val = temp;
+> > > +            }
+> > > +        }
+> > > +    }
+> > > +  return (i - val);
+> > > +}
 > > > +
-> > > +#ifndef GRUB_RISCV64_LINUX_HEADER
-> > > +#define GRUB_RISCV64_LINUX_HEADER 1
-> > > +
-> > > +#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-> > > +
-> > > +#define GRUB_EFI_PE_MAGIC	0x5A4D
-> > > +
-> > > +/* From linux/Documentation/riscv/booting.txt */
-> > > +struct linux_riscv_kernel_header
+> > > +int
+> > > +__clzdi2 (grub_uint64_t val)
 > > > +{
-> > > +  grub_uint32_t code0;		/* Executable code */
-> > > +  grub_uint32_t code1;		/* Executable code */
-> > > +  grub_uint64_t text_offset;	/* Image load offset */
-> > > +  grub_uint64_t res0;		/* reserved */
-> > > +  grub_uint64_t res1;		/* reserved */
-> > > +  grub_uint64_t res2;		/* reserved */
-> > > +  grub_uint64_t res3;		/* reserved */
-> > > +  grub_uint64_t res4;		/* reserved */
-> > > +  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
-> > > +  grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
-> > > +};
-> > > +
-> > > +# define linux_arch_kernel_header linux_riscv_kernel_header
-> > Ditto. I can fix it before committing this patch. Are you OK with that?
+> > > +  if (val >> 32)
+> > > +    {
+> > > +      return __clzsi2 (val >> 32);
+> > > +    }
+> > > +  else
+> > > +    {
+> > > +      return __clzsi2 (val) + 32;
+> > > +    }
+> > > +}
+> > I assume that __clzsi2() and __clzdi2() are exact copies from libgcc.
+> > If no then I have an itching to drop redundant curly braces.
 >
-> Both again are 1:1 copies of the arm headers. If you think that this is bad
-> coding style, please write a checkpatch script or add a travis check job for
-> coding style problems. It will save everyone lots of work ;).
+> Yes, copied from libgcc.
 
-For sure but sadly I do not have a time to do that. If somebody here is
-willing to do that then I can give some hints and review the patches.
-However, I will do a favor for you. I will fix it before pushing the patches.
+Then Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
