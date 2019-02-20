@@ -1,32 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gw7PW-00009a-Cz
-	for mharc-grub-devel@gnu.org; Tue, 19 Feb 2019 10:34:18 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:35149)
+	id 1gwYYQ-0005kF-Em
+	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2019 15:33:18 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:39914)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gw7PR-00007K-3y
-	for grub-devel@gnu.org; Tue, 19 Feb 2019 10:34:16 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1gwYYN-0005jB-8t
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:33:16 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gw7PP-00028x-Pp
-	for grub-devel@gnu.org; Tue, 19 Feb 2019 10:34:13 -0500
-Received: from mx2.suse.de ([195.135.220.15]:60866 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gw7PP-000282-Fx
-	for grub-devel@gnu.org; Tue, 19 Feb 2019 10:34:11 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id B001EB031;
-	Tue, 19 Feb 2019 15:34:09 +0000 (UTC)
-From: Alexander Graf <agraf@suse.de>
-To: grub-devel@gnu.org
-Cc: leif.lindholm@linaro.org, Daniel Kiper <dkiper@net-space.pl>,
-	Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: [PATCH v3] Add travis-ci config file
-Date: Tue, 19 Feb 2019 16:34:08 +0100
-Message-Id: <20190219153408.43505-1-agraf@suse.de>
-X-Mailer: git-send-email 2.12.3
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+	(envelope-from <dkiper@net-space.pl>) id 1gwYYL-0006Nm-1g
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:33:14 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:49376)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gwYYJ-0005sJ-MY
+	for grub-devel@gnu.org; Wed, 20 Feb 2019 15:33:12 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:32914 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1271241AbfBTUcz (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 20 Feb 2019 21:32:55 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Wed, 20 Feb 2019 21:32:52 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Alexander Graf <agraf@suse.de>
+Cc: grub-devel@gnu.org, "rickchen36 @ gmail . com" <rickchen36@gmail.com>,
+	David Abdurachmanov <david.abdurachmanov@gmail.com>, schwab@suse.de,
+	"greentime @ andestech . com" <greentime@andestech.com>,
+	leif.lindholm@linaro.org, atish.patra@wdc.com,
+	Michael Chang <mchang@suse.com>,
+	Alistair Francis <Alistair.Francis@wdc.com>,
+	Lukas Auer <lukas.auer@aisec.fraunhofer.de>,
+	Paul Walmsley <paul.walmsley@sifive.com>, Bin Meng <bmeng.cn@gmail.com>
+Subject: Re: [PATCH v6 06/11] RISC-V: Add Linux load logic
+Message-ID: <20190220203252.xjniddlsvbriutvy@tomti.i.net-space.pl>
+References: <20190212103108.56963-1-agraf@suse.de>
+	<20190212103108.56963-7-agraf@suse.de>
+	<20190218192809.et62v4j4t4etitex@tomti.i.net-space.pl>
+	<37816098-dac6-702d-1408-6a22e9200489@suse.de>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <37816098-dac6-702d-1408-6a22e9200489@suse.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -38,173 +53,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Feb 2019 15:34:16 -0000
+X-List-Received-Date: Wed, 20 Feb 2019 20:33:16 -0000
 
-There is a really convenient service for open source project from Travis
-CI: They allow for free CI testing using their infrastructure.
+On Tue, Feb 19, 2019 at 02:25:11PM +0100, Alexander Graf wrote:
+> On 02/18/2019 08:28 PM, Daniel Kiper wrote:
+> > On Tue, Feb 12, 2019 at 11:31:03AM +0100, Alexander Graf wrote:
+> > > We currently only support to run grub on RISC-V as UEFI payload. Ideally,
+> > > we also only want to support running Linux underneath as UEFI payload.
+> > >
+> > > Prepare that with some Linux boot stub code. Once the arm64 target is
+> > > generalized, we can hook into that one and gain boot functionality.
+> > >
+> > > Signed-off-by: Alexander Graf <agraf@suse.de>
+> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> >
+> > But two nitpicks below...
+> >
+> > [...]
+> >
+> > > diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
+> > > new file mode 100644
+> > > index 000000000..b8ed39407
+> > > --- /dev/null
+> > > +++ b/include/grub/riscv32/linux.h
+> > > @@ -0,0 +1,41 @@
+> > > +/*
+> > > + *  GRUB  --  GRand Unified Bootloader
+> > > + *  Copyright (C) 2018  Free Software Foundation, Inc.
+> > > + *
+> > > + *  GRUB is free software: you can redistribute it and/or modify
+> > > + *  it under the terms of the GNU General Public License as published by
+> > > + *  the Free Software Foundation, either version 3 of the License, or
+> > > + *  (at your option) any later version.
+> > > + *
+> > > + *  GRUB is distributed in the hope that it will be useful,
+> > > + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> > > + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> > > + *  GNU General Public License for more details.
+> > > + *
+> > > + *  You should have received a copy of the GNU General Public License
+> > > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> > > + */
+> > > +
+> > > +#ifndef GRUB_RISCV32_LINUX_HEADER
+> > > +#define GRUB_RISCV32_LINUX_HEADER 1
+> > > +
+> > > +#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
+> > > +
+> > > +/* From linux/Documentation/riscv/booting.txt */
+> > > +struct linux_riscv_kernel_header
+> > > +{
+> > > +  grub_uint32_t code0;		/* Executable code */
+> > > +  grub_uint32_t code1;		/* Executable code */
+> > > +  grub_uint64_t text_offset;	/* Image load offset */
+> > > +  grub_uint64_t res0;		/* reserved */
+> > > +  grub_uint64_t res1;		/* reserved */
+> > > +  grub_uint64_t res2;		/* reserved */
+> > > +  grub_uint64_t res3;		/* reserved */
+> > > +  grub_uint64_t res4;		/* reserved */
+> > > +  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
+> > > +  grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
+> > > +};
+> > > +
+> > > +# define linux_arch_kernel_header linux_riscv_kernel_header
+> > I do not think that we need a space between "#" and "define".
+> >
+> > > +#endif /* ! GRUB_RISCV32_LINUX_HEADER */
+> > > diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
+> > > new file mode 100644
+> > > index 000000000..29140e45e
+> > > --- /dev/null
+> > > +++ b/include/grub/riscv64/linux.h
+> > > @@ -0,0 +1,43 @@
+> > > +/*
+> > > + *  GRUB  --  GRand Unified Bootloader
+> > > + *  Copyright (C) 2018  Free Software Foundation, Inc.
+> > > + *
+> > > + *  GRUB is free software: you can redistribute it and/or modify
+> > > + *  it under the terms of the GNU General Public License as published by
+> > > + *  the Free Software Foundation, either version 3 of the License, or
+> > > + *  (at your option) any later version.
+> > > + *
+> > > + *  GRUB is distributed in the hope that it will be useful,
+> > > + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> > > + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> > > + *  GNU General Public License for more details.
+> > > + *
+> > > + *  You should have received a copy of the GNU General Public License
+> > > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> > > + */
+> > > +
+> > > +#ifndef GRUB_RISCV64_LINUX_HEADER
+> > > +#define GRUB_RISCV64_LINUX_HEADER 1
+> > > +
+> > > +#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
+> > > +
+> > > +#define GRUB_EFI_PE_MAGIC	0x5A4D
+> > > +
+> > > +/* From linux/Documentation/riscv/booting.txt */
+> > > +struct linux_riscv_kernel_header
+> > > +{
+> > > +  grub_uint32_t code0;		/* Executable code */
+> > > +  grub_uint32_t code1;		/* Executable code */
+> > > +  grub_uint64_t text_offset;	/* Image load offset */
+> > > +  grub_uint64_t res0;		/* reserved */
+> > > +  grub_uint64_t res1;		/* reserved */
+> > > +  grub_uint64_t res2;		/* reserved */
+> > > +  grub_uint64_t res3;		/* reserved */
+> > > +  grub_uint64_t res4;		/* reserved */
+> > > +  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
+> > > +  grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
+> > > +};
+> > > +
+> > > +# define linux_arch_kernel_header linux_riscv_kernel_header
+> > Ditto. I can fix it before committing this patch. Are you OK with that?
+>
+> Both again are 1:1 copies of the arm headers. If you think that this is bad
+> coding style, please write a checkpatch script or add a travis check job for
+> coding style problems. It will save everyone lots of work ;).
 
-Grub has had issues with broken builds for various targets for a long time
-already. The main reason is a lack of CI to just do smoke tests on whether
-all targets still at least compile.
+For sure but sadly I do not have a time to do that. If somebody here is
+willing to do that then I can give some hints and review the patches.
+However, I will do a favor for you. I will fix it before pushing the patches.
 
-This patch adds a travis config file which builds (almost) all currently
-available targets.
-
-On top of that, this travis config also runs a small execution test on the
-x86_64-efi target.
-
-All of this config file can easily be extended further on. It probably makes
-sense to do something similar to the u-boot test infrastructure that
-communicates with the payload properly. Going forward, we also will want to
-do more qemu runtime checks for other targets.
-
-Currently, with this config alone, I already see about half of the available
-targets as broken. So it's definitely desperately needed :).
-
-Signed-off-by: Alexander Graf <agraf@suse.de>
-
----
-
-v1 -> v2:
-
-  - Fix comment about toolchain variable
-
-v2 -> v3:
-
-  - s/grub/GRUB/
-  - remove unneeded packages
-  - comment fixes
-  - determine number of jobs dynamically
-  - sort targets alphabetically
----
- .travis.yml | 117 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 117 insertions(+)
- create mode 100644 .travis.yml
-
-diff --git a/.travis.yml b/.travis.yml
-new file mode 100644
-index 000000000..9a6f58ff6
---- /dev/null
-+++ b/.travis.yml
-@@ -0,0 +1,117 @@
-+# SPDX-License-Identifier: GPL-3.0+
-+# Originally Copyright Roger Meier <r.meier@siemens.com>
-+# Adapted for GRUB by Alexander Graf <agraf@suse.de>
-+
-+# build GRUB on Travis CI - https://travis-ci.org/
-+
-+dist: xenial
-+
-+language: c
-+
-+addons:
-+  apt:
-+    packages:
-+    - cppcheck
-+    - bc
-+    - build-essential
-+    - libsdl1.2-dev
-+    - python
-+    - python-virtualenv
-+    - swig
-+    - libpython-dev
-+    - wget
-+    - device-tree-compiler
-+    - lzop
-+    - liblz4-tool
-+    - libisl15
-+    - qemu-system
-+    - ovmf
-+    - unifont
-+
-+env:
-+  global:
-+    # Include all cross toolchain paths, so we can just call them later down
-+    - PATH=/tmp/qemu-install/bin:/tmp/grub/bin:/usr/bin:/bin:/tmp/cross/gcc-8.1.0-nolibc/aarch64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/arm-linux-gnueabi/bin:/tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/mips64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/powerpc64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv32-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/sparc64-linux/bin
-+
-+before_script:
-+  # Install necessary toolchains based on $CROSS_TARGETS variable
-+  - mkdir /tmp/cross
-+  # These give us binaries like /tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin/ia64-linux-gcc
-+  - for i in $CROSS_TARGETS; do
-+        ( cd /tmp/cross; wget -t 3 -O - https://mirrors.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.1.0/x86_64-gcc-8.1.0-nolibc-$i.tar.xz | tar xJ );
-+    done
-+
-+script:
-+  # Comments must be outside the command strings below, or the Travis parser
-+  # will get confused.
-+  - ./autogen.sh
-+
-+  # Build all selected GRUB targets:
-+  - for target in $GRUB_TARGETS; do
-+      plat=${target#*-};
-+      arch=${target%-*};
-+      [ "$arch" = "arm64" ] && arch=aarch64-linux;
-+      [ "$arch" = "arm" ] && arch=arm-linux-gnueabi;
-+      [ "$arch" = "ia64" ] && arch=ia64-linux;
-+      [ "$arch" = "mipsel" ] && arch=mips64-linux;
-+      [ "$arch" = "powerpc" ] && arch=powerpc64-linux;
-+      [ "$arch" = "riscv32" ] && arch=riscv32-linux;
-+      [ "$arch" = "riscv64" ] && arch=riscv64-linux;
-+      [ "$arch" = "sparc64" ] && arch=sparc64-linux;
-+      echo "Building $target";
-+      mkdir obj-$target;
-+      JOBS=`getconf _NPROCESSORS_ONLN 2> /dev/null || echo 1`;
-+      [ "$JOBS" == 1 ] || JOBS=$(($JOBS + 1));
-+      ( cd obj-$target && ../configure --target=$arch --with-platform=$plat --prefix=/tmp/grub && make -j$JOBS && make -j$JOBS install ) &> log || ( cat log; false );
-+    done
-+
-+  # Our test canary
-+  - echo -e "insmod echo\\ninsmod reboot\\necho hello world\\nreboot" > grub.cfg
-+
-+  # Assemble images and possibly run them
-+  - for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal; done
-+
-+  # Run images we know how to run
-+  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-+
-+matrix:
-+  include:
-+  # each env setting here is a dedicated build
-+    - name: "x86_64"
-+      env:
-+        - GRUB_TARGETS="x86_64-efi x86_64-xen"
-+    - name: "i386"
-+      env:
-+        - GRUB_TARGETS="i386-coreboot i386-efi i386-ieee1275 i386-multiboot i386-pc i386-qemu i386-xen i386-xen_pvh"
-+    - name: "powerpc"
-+      env:
-+        - GRUB_TARGETS="powerpc-ieee1275"
-+        - CROSS_TARGETS=powerpc64-linux"
-+    - name: "sparc64"
-+      env:
-+        - GRUB_TARGETS="sparc64-ieee1275"
-+        - CROSS_TARGETS=sparc64-linux"
-+    - name: "ia64"
-+      env:
-+        - GRUB_TARGETS="ia64-efi"
-+        - CROSS_TARGETS=ia64-linux"
-+    - name: "mips"
-+      env:
-+        - GRUB_TARGETS="mips-arc mipsel-arc mipsel-qemu_mips mips-qemu_mips"
-+        - CROSS_TARGETS=mips64-linux"
-+    - name: "arm"
-+      env:
-+        - GRUB_TARGETS="arm-coreboot arm-efi arm-uboot"
-+        - CROSS_TARGETS="arm-linux-gnueabi"
-+    - name: "arm64"
-+      env:
-+        - GRUB_TARGETS="arm64-efi"
-+        - CROSS_TARGETS=aarch64-linux"
-+    - name: "riscv32"
-+      env:
-+        - GRUB_TARGETS="riscv32-efi"
-+        - CROSS_TARGETS=riscv32-linux"
-+    - name: "riscv64"
-+      env:
-+        - GRUB_TARGETS="riscv64-efi"
-+        - CROSS_TARGETS=riscv64-linux"
--- 
-2.12.3
-
+Daniel
 
