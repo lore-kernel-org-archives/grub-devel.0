@@ -1,95 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gws1y-00046T-8q
-	for mharc-grub-devel@gnu.org; Thu, 21 Feb 2019 12:21:06 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:60297)
+	id 1gwsk0-00054u-G5
+	for mharc-grub-devel@gnu.org; Thu, 21 Feb 2019 13:06:36 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:41668)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gws1w-000462-HP
-	for grub-devel@gnu.org; Thu, 21 Feb 2019 12:21:05 -0500
+	(envelope-from <daniel.kiper@oracle.com>) id 1gwsjz-00054o-6x
+	for grub-devel@gnu.org; Thu, 21 Feb 2019 13:06:35 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gws1v-0001pA-NP
-	for grub-devel@gnu.org; Thu, 21 Feb 2019 12:21:04 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:36091)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1gws1t-0001mu-Pd
-	for grub-devel@gnu.org; Thu, 21 Feb 2019 12:21:02 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1gws1r-003bAZ-36>; Thu, 21 Feb 2019 18:20:59 +0100
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:AES128-SHA:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1gws1q-003CI8-Sz>; Thu, 21 Feb 2019 18:20:59 +0100
-Subject: Re: [PATCH] ieee1275: Include a.out header in assembly of sparc64
-	boot loader
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>
-References: <20190209133904.2885-1-glaubitz@physik.fu-berlin.de>
-	<20190220205917.rm7uwoh536dpe35w@tomti.i.net-space.pl>
-	<3e3fd3a7-dbee-34c0-5094-59ab2c6051e3@physik.fu-berlin.de>
-	<20190221154040.6cxemll5tgmn5jq2@tomti.i.net-space.pl>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <b2e9b22b-6249-b9eb-2444-26c0ff1dc829@physik.fu-berlin.de>
-Date: Thu, 21 Feb 2019 18:20:58 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.5.0
+	(envelope-from <daniel.kiper@oracle.com>) id 1gwsjp-0007By-Hw
+	for grub-devel@gnu.org; Thu, 21 Feb 2019 13:06:31 -0500
+Received: from userp2130.oracle.com ([156.151.31.86]:43592)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1gwsjk-00079F-BN
+	for grub-devel@gnu.org; Thu, 21 Feb 2019 13:06:22 -0500
+Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
+	by userp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
+	x1LHudvt171861; Thu, 21 Feb 2019 18:06:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : references : mime-version : content-type :
+	in-reply-to; s=corp-2018-07-02;
+	bh=lKqP9a/TsqspOBmmVfacs1k4j5rUKx0qjq7JGn3pVGo=;
+	b=hwHixECuckxfQo6JvPjJtqC/699XvEdDA7uB3IOj+qkQiYHbI0QXhELmK3v04UcDvMBX
+	9lDDEKmBEsK4d8Dq8aTm3PgISznTAkj2otOznQxAWQdj33rmQ9zzFQQGMhZI3EXWEYlE
+	MQxbuq+eyzlgXRL6ZEpZAr4zfxtBLwGur5JaA//330FbvB2CxmEUDQ6HgkRMi1zb6z43
+	rmBB3wg3xBeZ2u8bXvpEfXCtWHV3CPDOwslIVhf1rTMzJaYA4gldnHSlWQJ8cmNwSVkt
+	0u9O5XFYCaToqN4Q3g9HoFfhKk4g2A6ccgszTRVZs4e9EjHKFwg2nUqJdEc4vax0DWcO
+	yw== 
+Received: from aserv0021.oracle.com (aserv0021.oracle.com [141.146.126.233])
+	by userp2130.oracle.com with ESMTP id 2qp9xu9s8h-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 21 Feb 2019 18:06:12 +0000
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserv0021.oracle.com (8.14.4/8.14.4) with ESMTP id x1LI6BOo004269
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Thu, 21 Feb 2019 18:06:11 GMT
+Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
+	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x1LI6BaM031862;
+	Thu, 21 Feb 2019 18:06:11 GMT
+Received: from tomti.i.net-space.pl (/10.175.187.233)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Thu, 21 Feb 2019 10:06:10 -0800
+Date: Thu, 21 Feb 2019 19:06:05 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Andre Przywara <andre.przywara@arm.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+	Vladimir Serbinenko <phcoder@gmail.com>,
+	Andrei Borzenkov <arvidjaar@gmail.com>,
+	Mark Rutland <mark.rutland@arm.com>, grub-devel@gnu.org
+Subject: Re: [PATCH v2 2/9] net: dhcp: replace parse_dhcp_vendor() with
+	find_dhcp_option()
+Message-ID: <20190221180605.esaebv26u7fw3a6b@tomti.i.net-space.pl>
+References: <20190212174700.184741-1-andre.przywara@arm.com>
+	<20190212174700.184741-3-andre.przywara@arm.com>
 MIME-Version: 1.0
-In-Reply-To: <20190221154040.6cxemll5tgmn5jq2@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20190212174700.184741-3-andre.przywara@arm.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9174
+	signatures=668684
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+	priorityscore=1501 malwarescore=0
+	suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
+	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=923
+	adultscore=0
+	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
+	definitions=main-1902210127
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 156.151.31.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -101,26 +80,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Feb 2019 17:21:05 -0000
+X-List-Received-Date: Thu, 21 Feb 2019 18:06:36 -0000
 
-Hi Daniel!
+On Tue, Feb 12, 2019 at 05:46:53PM +0000, Andre Przywara wrote:
+> From: Andrei Borzenkov <arvidjaar@gmail.com>
+>
+> For proper DHCP support we will need to parse DHCP options from a packet
+> more often and at various places.
+>
+> Refactor the option parsing into a new function, which will scan a
+> packet to find *a particular* option field.
+> Use that new function in places where we were dealing with DHCP options
+> before.
+>
+> Signed-off-by: Andre Przywara <andre.przywara@arm.com>
 
-On 2/21/19 4:40 PM, Daniel Kiper wrote:
-> If you sprinkle the comments similar to above ones into the code then
-> I will be happy with the patch.
+This patch also adds support for overload. Could you split it into two?
 
-Ok, thanks. I'll try to get around doing it tomorrow.
-
-> And sorry for late reply but I am recovering after the travel.
-
-No worries. I'm currently moving apartments and I don't have much
-time for the fun stuff at the moment either.
-
-Adrian
-
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Daniel
 
