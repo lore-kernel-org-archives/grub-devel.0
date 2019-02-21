@@ -1,61 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gwlNu-0000qV-Cy
-	for mharc-grub-devel@gnu.org; Thu, 21 Feb 2019 05:15:18 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:51717)
+	id 1gwmG5-0005jU-3d
+	for mharc-grub-devel@gnu.org; Thu, 21 Feb 2019 06:11:17 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:35577)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1gwlNs-0000qK-Du
-	for grub-devel@gnu.org; Thu, 21 Feb 2019 05:15:17 -0500
+	(envelope-from <93sam@debian.org>) id 1gwmG2-0005hV-MO
+	for grub-devel@gnu.org; Thu, 21 Feb 2019 06:11:15 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1gwlNq-0000Qn-PV
-	for grub-devel@gnu.org; Thu, 21 Feb 2019 05:15:16 -0500
-Received: from mail-wm1-x342.google.com ([2a00:1450:4864:20::342]:51672)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1gwlNq-0000NW-CC
-	for grub-devel@gnu.org; Thu, 21 Feb 2019 05:15:14 -0500
-Received: by mail-wm1-x342.google.com with SMTP id n19so9609886wmi.1
-	for <grub-devel@gnu.org>; Thu, 21 Feb 2019 02:15:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id;
-	bh=2RCwj9BFu88xo18B/6myQDAr5p4KHcr3/6bkbgYRaqE=;
-	b=OM00QfRL49eZlAmH9ogNp4g0gazZVw93ELf68mBQvAxO9oEf2SdrCFpQld7scBPpdv
-	xOtbNcT9exO2RtdRYbPAJVgw24o3AnlbdQc3ppQaSdGt5mROCQoMGlw9tffwD+kpmHwO
-	E1amR16XmaeeJpHCu2g5LUjgVKNxfMRBr0r2yUyzwoiYe0egTLsKYOl2076qyi9U0vVU
-	wpGrj4IVxoyl20JSHcucPAGsMW6JDu8truj5JlrUXUZKkwzZySRcFrDntFWQTfDLdFeA
-	emW7d0iWkr6KqDIVBF9PMyegVMrU9w+mZ5pr/NE2hoMEdrTzhS7tsxXkKLoPEfnPlBrh
-	vJzw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=2RCwj9BFu88xo18B/6myQDAr5p4KHcr3/6bkbgYRaqE=;
-	b=rVMEknZqr/hFGXkDIt4sYRnJunxb9xFTu75r64qbWmo7aEa/jG9qW1OuoSBP4MBVa0
-	p+N4eKijtkQLciQslJC2qkYN2Od1mAuQjuaXUyenfcJs+Y2FHSCNE7il9ADh/r5b2ldp
-	t8ihlJcwAn/DSZVSudSBjfUrQZLFp9FEEsGTsnqyi2NZNM04SfaTentUWgE5VDYkTLPH
-	CK5qbWDqtasZSXLy9tpI7gG+WJbsfCidhImazR5e3n6hgKHV5dzwndL61zD2TotN7zMS
-	cbfYQUL076mTAywg5sVXkB08sKHy7fRWdDKOMd96T6XZpZ3zvxHnFkHZdDeH7sMd+DeE
-	L8Vg==
-X-Gm-Message-State: AHQUAuZYHLuf9zBPa+ex9Dk4vp/zjOaFiHil9hMNbXYMcnBknGqXr7eM
-	j4UW/KraqzPmZrVzkoAOiOHPpvhpmVY=
-X-Google-Smtp-Source: AHgI3IbGkbK95+HHctnupBvlRUTK4fJn9Yi/zTbEmGCoiGTWmjqsIcDM9wJ5iI0GCdh1qb/Ks4VNpA==
-X-Received: by 2002:a1c:d049:: with SMTP id h70mr9759792wmg.81.1550744109784; 
-	Thu, 21 Feb 2019 02:15:09 -0800 (PST)
-Received: from vanye.hemma.eciton.net
-	(cpc92302-cmbg19-2-0-cust304.5-4.cable.virginm.net. [82.1.209.49])
-	by smtp.gmail.com with ESMTPSA id
-	c18sm27199577wre.32.2019.02.21.02.15.08
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 21 Feb 2019 02:15:09 -0800 (PST)
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>,
-	Steve McIntyre <93sam@debian.org>
-Subject: [PATCH] arm64/efi: fix grub_efi_get_ram_base()
-Date: Thu, 21 Feb 2019 10:15:08 +0000
-Message-Id: <20190221101508.17399-1-leif.lindholm@linaro.org>
-X-Mailer: git-send-email 2.11.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::342
+	(envelope-from <93sam@debian.org>) id 1gwmG1-0000cu-O9
+	for grub-devel@gnu.org; Thu, 21 Feb 2019 06:11:14 -0500
+Received: from cheddar.halon.org.uk ([93.93.131.118]:56156)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <93sam@debian.org>) id 1gwmG1-0000bk-Hw
+	for grub-devel@gnu.org; Thu, 21 Feb 2019 06:11:13 -0500
+Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
+	(envelope-from <93sam@debian.org>)
+	id 1gwmFz-000352-9r; Thu, 21 Feb 2019 11:11:11 +0000
+Received: from steve by tack.einval.org with local (Exim 4.89)
+	(envelope-from <93sam@debian.org>)
+	id 1gwmFP-0006ZM-8W; Thu, 21 Feb 2019 11:10:35 +0000
+Date: Thu, 21 Feb 2019 11:10:35 +0000
+From: Steve McIntyre <93sam@debian.org>
+To: Leif Lindholm <leif.lindholm@linaro.org>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH] arm64/efi: fix grub_efi_get_ram_base()
+Message-ID: <20190221111029.ksuhn7rpbsisoq5w@tack.einval.com>
+References: <20190221101508.17399-1-leif.lindholm@linaro.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20190221101508.17399-1-leif.lindholm@linaro.org>
+X-attached: none
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 93.93.131.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -67,36 +44,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 21 Feb 2019 10:15:17 -0000
+X-List-Received-Date: Thu, 21 Feb 2019 11:11:15 -0000
 
-grub_efi_get_ram_base() looks for the lowest available RAM address by
-traversing the memory map, comparing lowest address found so far.
-Due to a brain glitch, that "so far" was initialized to GRUB_UINT_MAX -
-completely preventing boot on systems without RAM below 4GB.
+On Thu, Feb 21, 2019 at 10:15:08AM +0000, Leif Lindholm wrote:
+>grub_efi_get_ram_base() looks for the lowest available RAM address by
+>traversing the memory map, comparing lowest address found so far.
+>Due to a brain glitch, that "so far" was initialized to GRUB_UINT_MAX -
+>completely preventing boot on systems without RAM below 4GB.
+>
+>Change the initial value to GRUB_EFI_MAX_USABLE_ADDRESS, as originally
+>intended.
+>
+>Reported-by: Steve McIntyre <93sam@debian.org>
+>Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
 
-Change the initial value to GRUB_EFI_MAX_USABLE_ADDRESS, as originally
-intended.
+Tested-by: Steve McIntyre <93sam@debian.org>
 
-Reported-by: Steve McIntyre <93sam@debian.org>
-Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
----
- grub-core/kern/efi/mm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index 42ad7c570..cfe9764b7 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -653,7 +653,7 @@ grub_efi_get_ram_base(grub_addr_t *base_addr)
-   if (ret < 1)
-     return GRUB_ERR_BUG;
- 
--  for (desc = memory_map, *base_addr = GRUB_UINT_MAX;
-+  for (desc = memory_map, *base_addr = GRUB_EFI_MAX_USABLE_ADDRESS;
-        (grub_addr_t) desc < ((grub_addr_t) memory_map + memory_map_size);
-        desc = NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
-     if (desc->attribute & GRUB_EFI_MEMORY_WB)
+>---
+> grub-core/kern/efi/mm.c | 2 +-
+> 1 file changed, 1 insertion(+), 1 deletion(-)
+>
+>diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+>index 42ad7c570..cfe9764b7 100644
+>--- a/grub-core/kern/efi/mm.c
+>+++ b/grub-core/kern/efi/mm.c
+>@@ -653,7 +653,7 @@ grub_efi_get_ram_base(grub_addr_t *base_addr)
+>   if (ret < 1)
+>     return GRUB_ERR_BUG;
+> 
+>-  for (desc = memory_map, *base_addr = GRUB_UINT_MAX;
+>+  for (desc = memory_map, *base_addr = GRUB_EFI_MAX_USABLE_ADDRESS;
+>        (grub_addr_t) desc < ((grub_addr_t) memory_map + memory_map_size);
+>        desc = NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
+>     if (desc->attribute & GRUB_EFI_MEMORY_WB)
+>-- 
+>2.11.0
+>
+>
 -- 
-2.11.0
+Steve McIntyre, Cambridge, UK.                                steve@einval.com
+"I've only once written 'SQL is my bitch' in a comment. But that code 
+ is in use on a military site..." -- Simon Booth
 
 
