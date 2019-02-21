@@ -1,37 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gwbaJ-0006Cl-DY
-	for mharc-grub-devel@gnu.org; Wed, 20 Feb 2019 18:47:27 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:48361)
+	id 1gwlNu-0000qV-Cy
+	for mharc-grub-devel@gnu.org; Thu, 21 Feb 2019 05:15:18 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:51717)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <93sam@debian.org>) id 1gwbaG-0006CL-Gx
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 18:47:25 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1gwlNs-0000qK-Du
+	for grub-devel@gnu.org; Thu, 21 Feb 2019 05:15:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <93sam@debian.org>) id 1gwbaC-0000hu-Qp
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 18:47:22 -0500
-Received: from cheddar.halon.org.uk ([93.93.131.118]:54422)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <93sam@debian.org>) id 1gwbaC-0000B4-Hb
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 18:47:20 -0500
-Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
-	(envelope-from <93sam@debian.org>) id 1gwba3-0004zW-QH
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 23:47:11 +0000
-Received: from steve by tack.einval.org with local (Exim 4.89)
-	(envelope-from <93sam@debian.org>) id 1gwbZy-0005e9-Ch
-	for grub-devel@gnu.org; Wed, 20 Feb 2019 23:47:06 +0000
-Date: Wed, 20 Feb 2019 23:47:06 +0000
-From: Steve McIntyre <93sam@debian.org>
+	(envelope-from <leif.lindholm@linaro.org>) id 1gwlNq-0000Qn-PV
+	for grub-devel@gnu.org; Thu, 21 Feb 2019 05:15:16 -0500
+Received: from mail-wm1-x342.google.com ([2a00:1450:4864:20::342]:51672)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1gwlNq-0000NW-CC
+	for grub-devel@gnu.org; Thu, 21 Feb 2019 05:15:14 -0500
+Received: by mail-wm1-x342.google.com with SMTP id n19so9609886wmi.1
+	for <grub-devel@gnu.org>; Thu, 21 Feb 2019 02:15:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=from:to:cc:subject:date:message-id;
+	bh=2RCwj9BFu88xo18B/6myQDAr5p4KHcr3/6bkbgYRaqE=;
+	b=OM00QfRL49eZlAmH9ogNp4g0gazZVw93ELf68mBQvAxO9oEf2SdrCFpQld7scBPpdv
+	xOtbNcT9exO2RtdRYbPAJVgw24o3AnlbdQc3ppQaSdGt5mROCQoMGlw9tffwD+kpmHwO
+	E1amR16XmaeeJpHCu2g5LUjgVKNxfMRBr0r2yUyzwoiYe0egTLsKYOl2076qyi9U0vVU
+	wpGrj4IVxoyl20JSHcucPAGsMW6JDu8truj5JlrUXUZKkwzZySRcFrDntFWQTfDLdFeA
+	emW7d0iWkr6KqDIVBF9PMyegVMrU9w+mZ5pr/NE2hoMEdrTzhS7tsxXkKLoPEfnPlBrh
+	vJzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:from:to:cc:subject:date:message-id;
+	bh=2RCwj9BFu88xo18B/6myQDAr5p4KHcr3/6bkbgYRaqE=;
+	b=rVMEknZqr/hFGXkDIt4sYRnJunxb9xFTu75r64qbWmo7aEa/jG9qW1OuoSBP4MBVa0
+	p+N4eKijtkQLciQslJC2qkYN2Od1mAuQjuaXUyenfcJs+Y2FHSCNE7il9ADh/r5b2ldp
+	t8ihlJcwAn/DSZVSudSBjfUrQZLFp9FEEsGTsnqyi2NZNM04SfaTentUWgE5VDYkTLPH
+	CK5qbWDqtasZSXLy9tpI7gG+WJbsfCidhImazR5e3n6hgKHV5dzwndL61zD2TotN7zMS
+	cbfYQUL076mTAywg5sVXkB08sKHy7fRWdDKOMd96T6XZpZ3zvxHnFkHZdDeH7sMd+DeE
+	L8Vg==
+X-Gm-Message-State: AHQUAuZYHLuf9zBPa+ex9Dk4vp/zjOaFiHil9hMNbXYMcnBknGqXr7eM
+	j4UW/KraqzPmZrVzkoAOiOHPpvhpmVY=
+X-Google-Smtp-Source: AHgI3IbGkbK95+HHctnupBvlRUTK4fJn9Yi/zTbEmGCoiGTWmjqsIcDM9wJ5iI0GCdh1qb/Ks4VNpA==
+X-Received: by 2002:a1c:d049:: with SMTP id h70mr9759792wmg.81.1550744109784; 
+	Thu, 21 Feb 2019 02:15:09 -0800 (PST)
+Received: from vanye.hemma.eciton.net
+	(cpc92302-cmbg19-2-0-cust304.5-4.cable.virginm.net. [82.1.209.49])
+	by smtp.gmail.com with ESMTPSA id
+	c18sm27199577wre.32.2019.02.21.02.15.08
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 21 Feb 2019 02:15:09 -0800 (PST)
+From: Leif Lindholm <leif.lindholm@linaro.org>
 To: grub-devel@gnu.org
-Subject: Re: [PATCH] grub-install: check for arm-efi as a default target
-Message-ID: <20190220234658.ilty7kkquccw3apg@tack.einval.com>
-References: <20190211024234.6975-1-93sam@debian.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20190211024234.6975-1-93sam@debian.org>
-X-attached: none
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 93.93.131.118
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+	Steve McIntyre <93sam@debian.org>
+Subject: [PATCH] arm64/efi: fix grub_efi_get_ram_base()
+Date: Thu, 21 Feb 2019 10:15:08 +0000
+Message-Id: <20190221101508.17399-1-leif.lindholm@linaro.org>
+X-Mailer: git-send-email 2.11.0
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::342
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,111 +67,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 20 Feb 2019 23:47:25 -0000
+X-List-Received-Date: Thu, 21 Feb 2019 10:15:17 -0000
 
-Ping?
+grub_efi_get_ram_base() looks for the lowest available RAM address by
+traversing the memory map, comparing lowest address found so far.
+Due to a brain glitch, that "so far" was initialized to GRUB_UINT_MAX -
+completely preventing boot on systems without RAM below 4GB.
 
-On Mon, Feb 11, 2019 at 02:42:34AM +0000, Steve McIntyre wrote:
->Much like on x86, we can work out if the system is running on top of
->EFI firmware. If so, return "arm-efi". If not, fall back to
->"arm-uboot" as previously.
->
->Heavily inspired by the existing code for x86.
->
->Signed-off-by: Steve McIntyre <93sam@debian.org>
->---
-> grub-core/osdep/basic/platform.c |  6 ++++++
-> grub-core/osdep/linux/platform.c | 24 ++++++++++++++++++++++++
-> include/grub/util/install.h      |  3 +++
-> util/grub-install.c              |  2 +-
-> 4 files changed, 34 insertions(+), 1 deletion(-)
->
->diff --git a/grub-core/osdep/basic/platform.c b/grub-core/osdep/basic/platform.c
->index 4b5502aeb..a7dafd85a 100644
->--- a/grub-core/osdep/basic/platform.c
->+++ b/grub-core/osdep/basic/platform.c
->@@ -19,6 +19,12 @@
-> #include <grub/util/install.h>
-> 
-> const char *
->+grub_install_get_default_arm_platform (void)
->+{
->+  return "arm-uboot";
->+}
->+
->+const char *
-> grub_install_get_default_x86_platform (void)
-> { 
->   return "i386-pc";
->diff --git a/grub-core/osdep/linux/platform.c b/grub-core/osdep/linux/platform.c
->index 775b6c031..a3f9e9d28 100644
->--- a/grub-core/osdep/linux/platform.c
->+++ b/grub-core/osdep/linux/platform.c
->@@ -98,6 +98,30 @@ read_platform_size (void)
-> }
-> 
-> const char *
->+grub_install_get_default_arm_platform (void)
->+{
->+  /*
->+     On Linux, we need the efivars kernel modules.
->+     If no EFI is available this module just does nothing
->+     besides a small hello and if we detect efi we'll load it
->+     anyway later. So it should be safe to
->+     try to load it here.
->+   */
->+  grub_util_exec_redirect_all ((const char * []){ "modprobe", "efivars", NULL },
->+			       NULL, NULL, "/dev/null");
->+
->+  grub_util_info ("Looking for /sys/firmware/efi ..");
->+  if (is_not_empty_directory ("/sys/firmware/efi"))
->+    {
->+      grub_util_info ("...found");
->+      return "arm-efi";
->+    }
->+
->+  grub_util_info ("... not found");
->+  return "arm-uboot";
->+}
->+
->+const char *
-> grub_install_get_default_x86_platform (void)
-> { 
->   /*
->diff --git a/include/grub/util/install.h b/include/grub/util/install.h
->index af2bf65d7..80a51fcb1 100644
->--- a/include/grub/util/install.h
->+++ b/include/grub/util/install.h
->@@ -209,6 +209,9 @@ void
-> grub_install_create_envblk_file (const char *name);
-> 
-> const char *
->+grub_install_get_default_arm_platform (void);
->+
->+const char *
-> grub_install_get_default_x86_platform (void);
-> 
-> int
->diff --git a/util/grub-install.c b/util/grub-install.c
->index 4a0a66168..1d68cc5bb 100644
->--- a/util/grub-install.c
->+++ b/util/grub-install.c
->@@ -319,7 +319,7 @@ get_default_platform (void)
-> #elif defined (__ia64__)
->    return "ia64-efi";
-> #elif defined (__arm__)
->-   return "arm-uboot";
->+   return grub_install_get_default_arm_platform ();
-> #elif defined (__aarch64__)
->    return "arm64-efi";
-> #elif defined (__amd64__) || defined (__x86_64__) || defined (__i386__)
->-- 
->2.11.0
->
->
+Change the initial value to GRUB_EFI_MAX_USABLE_ADDRESS, as originally
+intended.
+
+Reported-by: Steve McIntyre <93sam@debian.org>
+Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
+---
+ grub-core/kern/efi/mm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+index 42ad7c570..cfe9764b7 100644
+--- a/grub-core/kern/efi/mm.c
++++ b/grub-core/kern/efi/mm.c
+@@ -653,7 +653,7 @@ grub_efi_get_ram_base(grub_addr_t *base_addr)
+   if (ret < 1)
+     return GRUB_ERR_BUG;
+ 
+-  for (desc = memory_map, *base_addr = GRUB_UINT_MAX;
++  for (desc = memory_map, *base_addr = GRUB_EFI_MAX_USABLE_ADDRESS;
+        (grub_addr_t) desc < ((grub_addr_t) memory_map + memory_map_size);
+        desc = NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
+     if (desc->attribute & GRUB_EFI_MEMORY_WB)
 -- 
-Steve McIntyre, Cambridge, UK.                                steve@einval.com
-"I used to be the first kid on the block wanting a cranial implant,
- now I want to be the first with a cranial firewall. " -- Charlie Stross
+2.11.0
 
 
