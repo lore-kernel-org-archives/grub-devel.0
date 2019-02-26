@@ -1,32 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gxZ8O-0002fj-7M
-	for mharc-grub-devel@gnu.org; Sat, 23 Feb 2019 10:22:36 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:55614)
+	id 1gyclo-0001er-Fh
+	for mharc-grub-devel@gnu.org; Tue, 26 Feb 2019 08:27:40 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:42570)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gxZ8L-0002dV-73
-	for grub-devel@gnu.org; Sat, 23 Feb 2019 10:22:34 -0500
+	(envelope-from <leif.lindholm@linaro.org>) id 1gyclm-0001ck-MY
+	for grub-devel@gnu.org; Tue, 26 Feb 2019 08:27:39 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@suse.de>) id 1gxZ8A-0005xJ-H3
-	for grub-devel@gnu.org; Sat, 23 Feb 2019 10:22:28 -0500
-Received: from mx2.suse.de ([195.135.220.15]:43738 helo=mx1.suse.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <agraf@suse.de>) id 1gxZ8A-0005wM-0G
-	for grub-devel@gnu.org; Sat, 23 Feb 2019 10:22:22 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.220.254])
-	by mx1.suse.de (Postfix) with ESMTP id 6DB5CAD18;
-	Sat, 23 Feb 2019 15:22:20 +0000 (UTC)
-From: Alexander Graf <agraf@suse.de>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>, leif.lindholm@linaro.org,
-	Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: [PATCH v5] Add travis-ci config file
-Date: Sat, 23 Feb 2019 16:22:19 +0100
-Message-Id: <20190223152219.9829-1-agraf@suse.de>
-X-Mailer: git-send-email 2.16.4
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x (no
-	timestamps) [generic]
-X-Received-From: 195.135.220.15
+	(envelope-from <leif.lindholm@linaro.org>) id 1gyclk-0003Nb-GS
+	for grub-devel@gnu.org; Tue, 26 Feb 2019 08:27:38 -0500
+Received: from mail-wr1-x444.google.com ([2a00:1450:4864:20::444]:44781)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1gyclj-0003JH-Mj
+	for grub-devel@gnu.org; Tue, 26 Feb 2019 08:27:36 -0500
+Received: by mail-wr1-x444.google.com with SMTP id w2so13926691wrt.11
+	for <grub-devel@gnu.org>; Tue, 26 Feb 2019 05:27:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=sHpc9eeQ7Q6Szh6Lvoyu39IhmCC4EvrOQJ8FaDIA9+Q=;
+	b=Q8TqyTPgeA8knKxNbABHAshbzbmu75YjRoQW+XzqUcONPB/6VvTLIRPp0bJlsoSr+X
+	KwTAxQC4tTuqBrp1L9oMMbriHjk8njlQrsXL4BFvpKf4i+U8jZ25fvG6igmz7JisbYDq
+	DPZRDXOdFTgwvwmth9IPX0Gf2eglqVnovo1pFQg5yEjD36qt51Igno+u7qdOswC03gew
+	+E2qpwSfYbbdlNNiy/M8BfoJecXyaYNA20ReoCBO0muPFGKuGvScCL07bQXItjLamcVX
+	iXtNdWXKf1t2/ktSJ82cnJVVDtmSox5VTnFQ7b376IRa+Am2jwlbiNajueH++8HO82e5
+	Hv7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=sHpc9eeQ7Q6Szh6Lvoyu39IhmCC4EvrOQJ8FaDIA9+Q=;
+	b=RUiX0jvFMaxtXqZCSvxeh8lL3nNnhJE5TESZzJPXIgycXk13XAdZoaVrWChF7hz+U0
+	Enzk8sDBz1BeWCVk6JA8y6VjsxUuiVI4Qq/oNKwmSnWQGilcA0JQP2xWDLCfYe38OXQ6
+	d4hpw3O1WRyM4yB3QMFyeybPngbj0exTetfCJoHgt8YCVNbTix45Ov4ZfHzYtJ1YlXu8
+	0NQrhQRn+NHvkMo+XQZDZVP7jD4a8YHJdKJgx10bs2t8lkxz+IPT7nMA16mopjadN08F
+	fKH1TpbWSGXyVwblurloI1dJJrPBZ7qRMPOwjX9eG8pWRrqf2nGUwMB0xEmGQBLC0O+Q
+	fWjg==
+X-Gm-Message-State: AHQUAuadw7C8/ZtPxg+56US6eZ2YdZVMNwD0p3MPbYEXubLO4ccAigPi
+	qpYIKJ5zVCnMlihv7xk35MwPdw==
+X-Google-Smtp-Source: AHgI3IbCyMosnVa+/IhugNjSCw9SzZYu93JkQ9fwiE6BZYn1iQcqydM5BG31cT6EyLklFlskeYKKNA==
+X-Received: by 2002:a5d:6542:: with SMTP id z2mr16456922wrv.237.1551187644228; 
+	Tue, 26 Feb 2019 05:27:24 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	v18sm17782158wrr.90.2019.02.26.05.27.23
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Tue, 26 Feb 2019 05:27:23 -0800 (PST)
+Date: Tue, 26 Feb 2019 13:27:21 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Steve McIntyre <93sam@debian.org>, grub-devel@gnu.org
+Subject: Re: [PATCH] grub-install: check for arm-efi as a default target
+Message-ID: <20190226132721.cgmluvr2mddyhday@bivouac.eciton.net>
+References: <20190221114110.z5nm5zhoyr3q5ngh@bivouac.eciton.net>
+	<20190221144611.27440-1-93sam@debian.org>
+	<20190221150426.kyjti5rezgvty56o@bivouac.eciton.net>
+	<20190221153132.ofb47rq3gjfpuxpo@tomti.i.net-space.pl>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20190221153132.ofb47rq3gjfpuxpo@tomti.i.net-space.pl>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::444
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -38,173 +75,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Feb 2019 15:22:34 -0000
+X-List-Received-Date: Tue, 26 Feb 2019 13:27:39 -0000
 
-There is a really convenient service for open source project from Travis
-CI: They allow for free CI testing using their infrastructure.
 
-Grub has had issues with broken builds for various targets for a long time
-already. The main reason is a lack of CI to just do smoke tests on whether
-all targets still at least compile.
+On Thu, Feb 21, 2019 at 04:31:32PM +0100, Daniel Kiper wrote:
+> On Thu, Feb 21, 2019 at 03:04:26PM +0000, Leif Lindholm wrote:
+> > On Thu, Feb 21, 2019 at 02:46:11PM +0000, Steve McIntyre wrote:
+> > > Much like on x86, we can work out if the system is running on top of
+> > > EFI firmware. If so, return "arm-efi". If not, fall back to
+> > > "arm-uboot" as previously.
+> > >
+> > > Split out the code to (maybe) load the efivar module and check for
+> > > /sys/firmware/efi into a common helper routine is_efi_system()
+> > >
+> > > Signed-off-by: Steve McIntyre <93sam@debian.org>
+> >
+> > LGTM:
+> > Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
+> 
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> 
+> If there are no objections I will push this patch next week.
 
-This patch adds a travis config file which builds (almost) all currently
-available targets.
+Eep.
 
-On top of that, this travis config also runs a small execution test on the
-x86_64-efi target.
+As pointed out by Colin on IRC - it appears you have pushed Steves
+original submission rather than the revised one which I gave my R-b
+for.
 
-All of this config file can easily be extended further on. It probably makes
-sense to do something similar to the u-boot test infrastructure that
-communicates with the payload properly. Going forward, we also will want to
-do more qemu runtime checks for other targets.
+Could you address?
 
-Currently, with this config alone, I already see about half of the available
-targets as broken. So it's definitely desperately needed :).
+Regards,
 
-Signed-off-by: Alexander Graf <agraf@suse.de>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
----
-
-v1 -> v2:
-
-  - Fix comment about toolchain variable
-
-v2 -> v3:
-
-  - s/grub/GRUB/
-  - remove unneeded packages
-  - comment fixes
-  - determine number of jobs dynamically
-  - sort targets alphabetically
-
-v3 -> v4:
-
-  - reduce package list futher
-  - sort package list alphabetically
-
-v4 -> v5:
-
-  - reduce package list futher
----
- .travis.yml | 107 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 107 insertions(+)
- create mode 100644 .travis.yml
-
-diff --git a/.travis.yml b/.travis.yml
-new file mode 100644
-index 000000000..9377f3d58
---- /dev/null
-+++ b/.travis.yml
-@@ -0,0 +1,107 @@
-+# SPDX-License-Identifier: GPL-3.0+
-+# Originally Copyright Roger Meier <r.meier@siemens.com>
-+# Adapted for GRUB by Alexander Graf <agraf@suse.de>
-+
-+# build GRUB on Travis CI - https://travis-ci.org/
-+
-+dist: xenial
-+
-+language: c
-+
-+addons:
-+  apt:
-+    packages:
-+    - libsdl1.2-dev
-+    - lzop
-+    - ovmf
-+    - python
-+    - qemu-system
-+    - unifont
-+
-+env:
-+  global:
-+    # Include all cross toolchain paths, so we can just call them later down
-+    - PATH=/tmp/qemu-install/bin:/tmp/grub/bin:/usr/bin:/bin:/tmp/cross/gcc-8.1.0-nolibc/aarch64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/arm-linux-gnueabi/bin:/tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/mips64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/powerpc64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv32-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/riscv64-linux/bin:/tmp/cross/gcc-8.1.0-nolibc/sparc64-linux/bin
-+
-+before_script:
-+  # Install necessary toolchains based on $CROSS_TARGETS variable
-+  - mkdir /tmp/cross
-+  # These give us binaries like /tmp/cross/gcc-8.1.0-nolibc/ia64-linux/bin/ia64-linux-gcc
-+  - for i in $CROSS_TARGETS; do
-+        ( cd /tmp/cross; wget -t 3 -O - https://mirrors.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.1.0/x86_64-gcc-8.1.0-nolibc-$i.tar.xz | tar xJ );
-+    done
-+
-+script:
-+  # Comments must be outside the command strings below, or the Travis parser
-+  # will get confused.
-+  - ./autogen.sh
-+
-+  # Build all selected GRUB targets:
-+  - for target in $GRUB_TARGETS; do
-+      plat=${target#*-};
-+      arch=${target%-*};
-+      [ "$arch" = "arm64" ] && arch=aarch64-linux;
-+      [ "$arch" = "arm" ] && arch=arm-linux-gnueabi;
-+      [ "$arch" = "ia64" ] && arch=ia64-linux;
-+      [ "$arch" = "mipsel" ] && arch=mips64-linux;
-+      [ "$arch" = "powerpc" ] && arch=powerpc64-linux;
-+      [ "$arch" = "riscv32" ] && arch=riscv32-linux;
-+      [ "$arch" = "riscv64" ] && arch=riscv64-linux;
-+      [ "$arch" = "sparc64" ] && arch=sparc64-linux;
-+      echo "Building $target";
-+      mkdir obj-$target;
-+      JOBS=`getconf _NPROCESSORS_ONLN 2> /dev/null || echo 1`;
-+      [ "$JOBS" == 1 ] || JOBS=$(($JOBS + 1));
-+      ( cd obj-$target && ../configure --target=$arch --with-platform=$plat --prefix=/tmp/grub && make -j$JOBS && make -j$JOBS install ) &> log || ( cat log; false );
-+    done
-+
-+  # Our test canary
-+  - echo -e "insmod echo\\ninsmod reboot\\necho hello world\\nreboot" > grub.cfg
-+
-+  # Assemble images and possibly run them
-+  - for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal; done
-+
-+  # Run images we know how to run
-+  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-+
-+matrix:
-+  include:
-+  # each env setting here is a dedicated build
-+    - name: "x86_64"
-+      env:
-+        - GRUB_TARGETS="x86_64-efi x86_64-xen"
-+    - name: "i386"
-+      env:
-+        - GRUB_TARGETS="i386-coreboot i386-efi i386-ieee1275 i386-multiboot i386-pc i386-qemu i386-xen i386-xen_pvh"
-+    - name: "powerpc"
-+      env:
-+        - GRUB_TARGETS="powerpc-ieee1275"
-+        - CROSS_TARGETS=powerpc64-linux"
-+    - name: "sparc64"
-+      env:
-+        - GRUB_TARGETS="sparc64-ieee1275"
-+        - CROSS_TARGETS=sparc64-linux"
-+    - name: "ia64"
-+      env:
-+        - GRUB_TARGETS="ia64-efi"
-+        - CROSS_TARGETS=ia64-linux"
-+    - name: "mips"
-+      env:
-+        - GRUB_TARGETS="mips-arc mipsel-arc mipsel-qemu_mips mips-qemu_mips"
-+        - CROSS_TARGETS=mips64-linux"
-+    - name: "arm"
-+      env:
-+        - GRUB_TARGETS="arm-coreboot arm-efi arm-uboot"
-+        - CROSS_TARGETS="arm-linux-gnueabi"
-+    - name: "arm64"
-+      env:
-+        - GRUB_TARGETS="arm64-efi"
-+        - CROSS_TARGETS=aarch64-linux"
-+    - name: "riscv32"
-+      env:
-+        - GRUB_TARGETS="riscv32-efi"
-+        - CROSS_TARGETS=riscv32-linux"
-+    - name: "riscv64"
-+      env:
-+        - GRUB_TARGETS="riscv64-efi"
-+        - CROSS_TARGETS=riscv64-linux"
--- 
-2.16.4
-
+Leif
 
