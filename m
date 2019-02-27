@@ -1,38 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gyvEh-00040U-G5
-	for mharc-grub-devel@gnu.org; Wed, 27 Feb 2019 04:10:43 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:40404)
+	id 1gyw2Y-0006gP-8R
+	for mharc-grub-devel@gnu.org; Wed, 27 Feb 2019 05:02:14 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:49969)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1gyvEe-0003wT-AO
-	for grub-devel@gnu.org; Wed, 27 Feb 2019 04:10:41 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1gyw2V-0006ft-Gl
+	for grub-devel@gnu.org; Wed, 27 Feb 2019 05:02:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1gyvEI-0008Qi-Ne
-	for grub-devel@gnu.org; Wed, 27 Feb 2019 04:10:26 -0500
-Received: from youngberry.canonical.com ([91.189.89.112]:53957)
+	(envelope-from <cjwatson@ubuntu.com>) id 1gyw2T-0001LN-65
+	for grub-devel@gnu.org; Wed, 27 Feb 2019 05:02:11 -0500
+Received: from youngberry.canonical.com ([91.189.89.112]:55111)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1gyvEG-0008NN-LQ
-	for grub-devel@gnu.org; Wed, 27 Feb 2019 04:10:17 -0500
+	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1gyw2S-0001JO-VX
+	for grub-devel@gnu.org; Wed, 27 Feb 2019 05:02:09 -0500
 Received: from 139.35.155.90.in-addr.arpa ([90.155.35.139]
 	helo=riva.pelham.vpn.ucam.org)
 	by youngberry.canonical.com with esmtpsa
 	(TLS1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.76)
 	(envelope-from <cjwatson@ubuntu.com>)
-	id 1gyvE9-0003LZ-TM; Wed, 27 Feb 2019 09:10:10 +0000
+	id 1gyw2M-0008Br-Mg; Wed, 27 Feb 2019 10:02:02 +0000
 Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
 	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
 	(envelope-from <cjwatson@ubuntu.com>)
-	id 1gyvE8-0000Yp-B0; Wed, 27 Feb 2019 09:10:08 +0000
-Date: Wed, 27 Feb 2019 09:10:08 +0000
+	id 1gyw2L-0002JS-IO; Wed, 27 Feb 2019 10:02:01 +0000
+Date: Wed, 27 Feb 2019 10:02:01 +0000
 From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Cc: George Caswell <tetsujin@scope-eye.net>, 922741-forwarded@bugs.debian.org
-Subject: [PATCH] util: Detect more I/O errors
-Message-ID: <20190227091008.ley2ngnc5lbvr4ox@riva.ucam.org>
-References: <155065044692.1778.10181739878482866355.reportbug@frontier>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 1/1] Upgrade Gnulib; switch to bootstrap tool
+Message-ID: <20190227100201.7lf5tiauhvxwctp7@riva.ucam.org>
+References: <20190109122843.ewzck7kyovyezjwi@riva.ucam.org>
+	<20190109122930.qw2cv2hdmcqgnudf@riva.ucam.org>
+	<20190116200340.f4sdljuba7ecjkrl@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <155065044692.1778.10181739878482866355.reportbug@frontier>
+In-Reply-To: <20190116200340.f4sdljuba7ecjkrl@tomti.i.net-space.pl>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 91.189.89.112
@@ -47,374 +49,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Feb 2019 09:10:41 -0000
+X-List-Received-Date: Wed, 27 Feb 2019 10:02:12 -0000
 
-Many of GRUB's utilities don't check anywhere near all the possible
-write errors.  For example, if grub-install runs out of space when
-copying a file, it won't notice.  There were missing checks for the
-return values of write, fflush, fsync, and close (or the equivalents on
-other OSes), all of which must be checked.
+(Sorry for the slow response.)
 
-I tried to be consistent with the existing logging practices of the
-various hostdisk implementations, but they weren't entirely consistent
-to start with so I used my judgement.  The result at least looks
-reasonable on GNU/Linux when I provoke a write error:
+On Wed, Jan 16, 2019 at 09:03:40PM +0100, Daniel Kiper wrote:
+> Could you update INSTALL file too?
 
-  Installing for x86_64-efi platform.
-  grub-install: error: cannot copy `/usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed' to `/boot/efi/EFI/debian/grubx64.efi': No space left on device.
+Done.
 
-There are more missing checks in other utilities, but this should fix
-the most critical ones.
+> Additionally, if you do such huge change could you move Gnulib from
+> grub-core/gnulib to grub-core/lib/gnulib?
 
-Fixes Debian bug #922741.
----
- grub-core/osdep/aros/hostdisk.c    | 38 ++++++++++++++++++------------
- grub-core/osdep/unix/hostdisk.c    | 18 +++++++-------
- grub-core/osdep/windows/hostdisk.c | 37 ++++++++++++++++++++++-------
- include/grub/emu/hostfile.h        |  4 ++--
- include/grub/emu/misc.h            |  2 +-
- util/editenv.c                     |  3 ++-
- util/grub-editenv.c                |  3 ++-
- util/grub-install-common.c         | 16 +++++++++----
- util/grub-mkimage.c                |  8 +++++--
- util/setup.c                       |  6 +++--
- 10 files changed, 90 insertions(+), 45 deletions(-)
+Ending up with grub-core/lib/gnulib/libgnu.a seems pretty repetitive,
+but on the other hand it does keep gnulib together with other
+(semi-)autogenerated things like libgcrypt, so OK.
 
-diff --git a/grub-core/osdep/aros/hostdisk.c b/grub-core/osdep/aros/hostdisk.c
-index 7d99b54b8..2be654ca3 100644
---- a/grub-core/osdep/aros/hostdisk.c
-+++ b/grub-core/osdep/aros/hostdisk.c
-@@ -439,36 +439,44 @@ grub_util_get_fd_size (grub_util_fd_t fd,
-   return -1;
- }
- 
--void
-+int
- grub_util_fd_close (grub_util_fd_t fd)
- {
-   switch (fd->type)
-     {
-     case GRUB_UTIL_FD_FILE:
--      close (fd->fd);
--      return;
-+      return close (fd->fd);
-     case GRUB_UTIL_FD_DISK:
-       CloseDevice ((struct IORequest *) fd->ioreq);
-       DeleteIORequest((struct IORequest *) fd->ioreq);
-       DeleteMsgPort (fd->mp);
--      return;
-+      return 0;
-     }
-+  return 0;
- }
- 
- static int allow_fd_syncs = 1;
- 
--static void
-+static int
- grub_util_fd_sync_volume (grub_util_fd_t fd)
- {
-+  LONG err;
-+
-   fd->ioreq->iotd_Req.io_Command = CMD_UPDATE;
-   fd->ioreq->iotd_Req.io_Length = 0;
-   fd->ioreq->iotd_Req.io_Data = 0;
-   fd->ioreq->iotd_Req.io_Offset = 0;
-   fd->ioreq->iotd_Req.io_Actual = 0;
--  DoIO ((struct IORequest *) fd->ioreq);
-+  err = DoIO ((struct IORequest *) fd->ioreq);
-+  if (err)
-+    {
-+      grub_util_info ("I/O failed with error %d, IoErr=%d", (int)err, (int) IoErr ());
-+      return -1;
-+    }
-+  return 0;
- }
- 
--void
-+int
- grub_util_fd_sync (grub_util_fd_t fd)
- {
-   if (allow_fd_syncs)
-@@ -476,22 +484,22 @@ grub_util_fd_sync (grub_util_fd_t fd)
-       switch (fd->type)
- 	{
- 	case GRUB_UTIL_FD_FILE:
--	  fsync (fd->fd);
--	  return;
-+	  return fsync (fd->fd);
- 	case GRUB_UTIL_FD_DISK:
--	  grub_util_fd_sync_volume (fd);
--	  return;
-+	  return grub_util_fd_sync_volume (fd);
- 	}
-     }
-+  return 0;
- }
- 
--void
-+int
- grub_util_file_sync (FILE *f)
- {
--  fflush (f);
-+  if (fflush (f) != 0)
-+    return -1;
-   if (!allow_fd_syncs)
--    return;
--  fsync (fileno (f));
-+    return 0;
-+  return fsync (fileno (f));
- }
- 
- void
-diff --git a/grub-core/osdep/unix/hostdisk.c b/grub-core/osdep/unix/hostdisk.c
-index 5450cf416..91150969b 100644
---- a/grub-core/osdep/unix/hostdisk.c
-+++ b/grub-core/osdep/unix/hostdisk.c
-@@ -177,20 +177,22 @@ grub_util_fd_strerror (void)
- 
- static int allow_fd_syncs = 1;
- 
--void
-+int
- grub_util_fd_sync (grub_util_fd_t fd)
- {
-   if (allow_fd_syncs)
--    fsync (fd);
-+    return fsync (fd);
-+  return 0;
- }
- 
--void
-+int
- grub_util_file_sync (FILE *f)
- {
--  fflush (f);
-+  if (fflush (f) != 0)
-+    return -1;
-   if (!allow_fd_syncs)
--    return;
--  fsync (fileno (f));
-+    return 0;
-+  return fsync (fileno (f));
- }
- 
- void
-@@ -199,10 +201,10 @@ grub_util_disable_fd_syncs (void)
-   allow_fd_syncs = 0;
- }
- 
--void
-+int
- grub_util_fd_close (grub_util_fd_t fd)
- {
--  close (fd);
-+  return close (fd);
- }
- 
- char *
-diff --git a/grub-core/osdep/windows/hostdisk.c b/grub-core/osdep/windows/hostdisk.c
-index 85507af88..355100789 100644
---- a/grub-core/osdep/windows/hostdisk.c
-+++ b/grub-core/osdep/windows/hostdisk.c
-@@ -275,11 +275,18 @@ grub_util_fd_write (grub_util_fd_t fd, const char *buf, size_t len)
- 
- static int allow_fd_syncs = 1;
- 
--void
-+int
- grub_util_fd_sync (grub_util_fd_t fd)
- {
-   if (allow_fd_syncs)
--    FlushFileBuffers (fd);
-+    {
-+      if (!FlushFileBuffers (fd))
-+	{
-+	  grub_util_info ("flush err %x", (int) GetLastError ());
-+	  return -1;
-+	}
-+    }
-+  return 0;
- }
- 
- void
-@@ -288,10 +295,15 @@ grub_util_disable_fd_syncs (void)
-   allow_fd_syncs = 0;
- }
- 
--void
-+int
- grub_util_fd_close (grub_util_fd_t fd)
- {
--  CloseHandle (fd);
-+  if (!CloseHandle (fd))
-+    {
-+      grub_util_info ("close err %x", (int) GetLastError ());
-+      return -1;
-+    }
-+  return 0;
- }
- 
- const char *
-@@ -620,16 +632,25 @@ grub_util_fopen (const char *path, const char *mode)
-   return ret;
- }
- 
--void
-+int
- grub_util_file_sync (FILE *f)
- {
-   HANDLE hnd;
- 
--  fflush (f);
-+  if (fflush (f) != 0)
-+    {
-+      grub_util_info ("fflush err %x", (int) GetLastError ());
-+      return -1;
-+    }
-   if (!allow_fd_syncs)
--    return;
-+    return 0;
-   hnd = (HANDLE) _get_osfhandle (fileno (f));
--  FlushFileBuffers (hnd);
-+  if (!FlushFileBuffers (hnd))
-+    {
-+      grub_util_info ("flush err %x", (int) GetLastError ());
-+      return -1;
-+    }
-+  return 0;
- }
- 
- int
-diff --git a/include/grub/emu/hostfile.h b/include/grub/emu/hostfile.h
-index 8e37d5acb..cfb1e2b56 100644
---- a/include/grub/emu/hostfile.h
-+++ b/include/grub/emu/hostfile.h
-@@ -47,11 +47,11 @@ grub_util_fd_t
- EXPORT_FUNC(grub_util_fd_open) (const char *os_dev, int flags);
- const char *
- EXPORT_FUNC(grub_util_fd_strerror) (void);
--void
-+int
- grub_util_fd_sync (grub_util_fd_t fd);
- void
- grub_util_disable_fd_syncs (void);
--void
-+int
- EXPORT_FUNC(grub_util_fd_close) (grub_util_fd_t fd);
- 
- grub_uint64_t
-diff --git a/include/grub/emu/misc.h b/include/grub/emu/misc.h
-index df6085bcb..59b8b35fc 100644
---- a/include/grub/emu/misc.h
-+++ b/include/grub/emu/misc.h
-@@ -73,6 +73,6 @@ FILE *
- grub_util_fopen (const char *path, const char *mode);
- #endif
- 
--void grub_util_file_sync (FILE *f);
-+int grub_util_file_sync (FILE *f);
- 
- #endif /* GRUB_EMU_MISC_H */
-diff --git a/util/editenv.c b/util/editenv.c
-index c6f8d2298..eb2d0c03a 100644
---- a/util/editenv.c
-+++ b/util/editenv.c
-@@ -55,7 +55,8 @@ grub_util_create_envblk_file (const char *name)
- 		     strerror (errno));
- 
- 
--  grub_util_file_sync (fp);
-+  if (grub_util_file_sync (fp) < 0)
-+    grub_util_error (_("cannot sync `%s': %s"), namenew, strerror (errno));
-   free (buf);
-   fclose (fp);
- 
-diff --git a/util/grub-editenv.c b/util/grub-editenv.c
-index 118e89fe5..f3662c95b 100644
---- a/util/grub-editenv.c
-+++ b/util/grub-editenv.c
-@@ -197,7 +197,8 @@ write_envblk (const char *name, grub_envblk_t envblk)
-     grub_util_error (_("cannot write to `%s': %s"), name,
- 		     strerror (errno));
- 
--  grub_util_file_sync (fp);
-+  if (grub_util_file_sync (fp) < 0)
-+    grub_util_error (_("cannot sync `%s': %s"), name, strerror (errno));
-   fclose (fp);
- }
- 
-diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-index 0a7d68b9b..ca0ac612a 100644
---- a/util/grub-install-common.c
-+++ b/util/grub-install-common.c
-@@ -112,11 +112,16 @@ grub_install_copy_file (const char *src,
-       r = grub_util_fd_read (in, grub_install_copy_buffer, GRUB_INSTALL_COPY_BUFFER_SIZE);
-       if (r <= 0)
- 	break;
--      grub_util_fd_write (out, grub_install_copy_buffer, r);
-+      r = grub_util_fd_write (out, grub_install_copy_buffer, r);
-+      if (r <= 0)
-+	break;
-     }
--  grub_util_fd_sync (out);
--  grub_util_fd_close (in);
--  grub_util_fd_close (out);
-+  if (grub_util_fd_sync (out) < 0)
-+    r = -1;
-+  if (grub_util_fd_close (in) < 0)
-+    r = -1;
-+  if (grub_util_fd_close (out) < 0)
-+    r = -1;
- 
-   if (r < 0)
-     grub_util_error (_("cannot copy `%s' to `%s': %s"),
-@@ -526,7 +531,8 @@ grub_install_make_image_wrap (const char *dir, const char *prefix,
-   grub_install_make_image_wrap_file (dir, prefix, fp, outname,
- 				     memdisk_path, config_path,
- 				     mkimage_target, note);
--  grub_util_file_sync (fp);
-+  if (grub_util_file_sync (fp) < 0)
-+    grub_util_error (_("cannot sync `%s': %s"), outname, strerror (errno));
-   fclose (fp);
- }
- 
-diff --git a/util/grub-mkimage.c b/util/grub-mkimage.c
-index 98d24cc06..912564e36 100644
---- a/util/grub-mkimage.c
-+++ b/util/grub-mkimage.c
-@@ -311,8 +311,12 @@ main (int argc, char *argv[])
- 			       arguments.image_target, arguments.note,
- 			       arguments.comp, arguments.dtb);
- 
--  grub_util_file_sync  (fp);
--  fclose (fp);
-+  if (grub_util_file_sync (fp) < 0)
-+    grub_util_error (_("cannot sync `%s': %s"), arguments.output ? : "stdout",
-+		     strerror (errno));
-+  if (fclose (fp) == EOF)
-+    grub_util_error (_("cannot close `%s': %s"), arguments.output ? : "stdout",
-+		     strerror (errno));
- 
-   for (i = 0; i < arguments.nmodules; i++)
-     free (arguments.modules[i]);
-diff --git a/util/setup.c b/util/setup.c
-index 9c1e1b7da..8954dd479 100644
---- a/util/setup.c
-+++ b/util/setup.c
-@@ -728,8 +728,10 @@ unable_to_embed:
-       != GRUB_DISK_SECTOR_SIZE * 2)
-     grub_util_error (_("cannot write to `%s': %s"),
- 		     core_path, strerror (errno));
--  grub_util_fd_sync (fp);
--  grub_util_fd_close (fp);
-+  if (grub_util_fd_sync (fp) < 0)
-+    grub_util_error (_("cannot sync `%s': %s"), core_path, strerror (errno));
-+  if (grub_util_fd_close (fp) < 0)
-+    grub_util_error (_("cannot close `%s': %s"), core_path, strerror (errno));
-   grub_util_biosdisk_flush (root_dev->disk);
- 
-   grub_disk_cache_invalidate_all ();
+> Including all diffs which are currently outside of grub-core/gnulib
+> directory.  Well, maybe *.diff files should be renamed to *.patch...
+
+These can't be in grub-core/lib/gnulib/; that whole directory should be
+regarded as being wiped out by gnulib-tool (it may not in fact be, but
+in my experience it's best to keep manually-maintained files separate
+from the directory that you give to gnulib-tool --source-base=).  I
+agree that they should be collected in their own directory though.  I've
+moved them to grub-core/lib/gnulib-patches/ instead, and renamed to
+.patch as you suggest.
+
+> Could you add to the commit message how to exactly update Gnulib?
+> Just list of steps like in the commit 461f1d8af (Import upstream
+> zstd-1.3.6).
+
+Commit messages aren't a good place for this sort of thing.  (I mean,
+they're better than nothing, but they're still not great.)  I've updated
+docs/grub-dev.texi instead, adding a "Gnulib" section under a new
+"Updating external code" chapter.  I hope this will encourage people who
+know about the other bits of external code that GRUB imports to add
+corresponding sections there.
+
+I'll send a v2.
+
+Thanks,
+
 -- 
-2.20.1
+Colin Watson                                       [cjwatson@ubuntu.com]
 
