@@ -1,38 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gywQD-0002JT-0s
-	for mharc-grub-devel@gnu.org; Wed, 27 Feb 2019 05:26:41 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:53831)
+	id 1gywQi-0002cM-0j
+	for mharc-grub-devel@gnu.org; Wed, 27 Feb 2019 05:27:12 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:53819)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1gywQA-0002G3-Pd
-	for grub-devel@gnu.org; Wed, 27 Feb 2019 05:26:39 -0500
+	(envelope-from <93sam@debian.org>) id 1gywQe-0002Eb-U1
+	for grub-devel@gnu.org; Wed, 27 Feb 2019 05:27:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1gywQ6-0005Kx-CX
-	for grub-devel@gnu.org; Wed, 27 Feb 2019 05:26:37 -0500
-Received: from youngberry.canonical.com ([91.189.89.112]:55504)
+	(envelope-from <93sam@debian.org>) id 1gywF6-0007ll-Vs
+	for grub-devel@gnu.org; Wed, 27 Feb 2019 05:15:20 -0500
+Received: from cheddar.halon.org.uk ([93.93.131.118]:48892)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1gywQ5-0005KA-EZ
-	for grub-devel@gnu.org; Wed, 27 Feb 2019 05:26:34 -0500
-Received: from 139.35.155.90.in-addr.arpa ([90.155.35.139]
-	helo=riva.pelham.vpn.ucam.org)
-	by youngberry.canonical.com with esmtpsa
-	(TLS1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.76)
-	(envelope-from <cjwatson@ubuntu.com>) id 1gywQ4-0000qk-7w
-	for grub-devel@gnu.org; Wed, 27 Feb 2019 10:26:32 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
-	(envelope-from <cjwatson@ubuntu.com>) id 1gywQ2-00035F-Cl
-	for grub-devel@gnu.org; Wed, 27 Feb 2019 10:26:30 +0000
-Date: Wed, 27 Feb 2019 10:26:30 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: [PATCH v2] Fix syslinux_test in out-of-tree builds
-Message-ID: <20190227102630.ewphb6fxf36lmusu@riva.ucam.org>
+	(Exim 4.71) (envelope-from <93sam@debian.org>) id 1gywF6-0007kw-OL
+	for grub-devel@gnu.org; Wed, 27 Feb 2019 05:15:12 -0500
+Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
+	(envelope-from <93sam@debian.org>)
+	id 1gywF4-0003de-AH; Wed, 27 Feb 2019 10:15:10 +0000
+Received: from steve by tack.einval.org with local (Exim 4.92-RC6)
+	(envelope-from <93sam@debian.org>)
+	id 1gywEM-0004Io-HG; Wed, 27 Feb 2019 10:14:26 +0000
+Date: Wed, 27 Feb 2019 10:14:26 +0000
+From: Steve McIntyre <93sam@debian.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: 922741-forwarded@bugs.debian.org, George Caswell <tetsujin@scope-eye.net>
+Subject: Re: [PATCH] util: Detect more I/O errors
+Message-ID: <20190227101419.GA18415@tack.einval.com>
+References: <155065044692.1778.10181739878482866355.reportbug@frontier>
+	<20190227091008.ley2ngnc5lbvr4ox@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 91.189.89.112
+In-Reply-To: <20190227091008.ley2ngnc5lbvr4ox@riva.ucam.org>
+X-attached: none
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 93.93.131.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -44,144 +45,393 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Feb 2019 10:26:40 -0000
+X-List-Received-Date: Wed, 27 Feb 2019 10:27:10 -0000
 
-syslinux_parse simplifies some filenames by removing things like ".."
-segments, but the tests assumed that @abs_top_srcdir@ would be
-untouched, which is not true in the case of out-of-tree builds where
-@abs_top_srcdir@ may contain ".." segments.
+On Wed, Feb 27, 2019 at 09:10:08AM +0000, Colin Watson wrote:
+>Many of GRUB's utilities don't check anywhere near all the possible
+>write errors.  For example, if grub-install runs out of space when
+>copying a file, it won't notice.  There were missing checks for the
+>return values of write, fflush, fsync, and close (or the equivalents on
+>other OSes), all of which must be checked.
+>
+>I tried to be consistent with the existing logging practices of the
+>various hostdisk implementations, but they weren't entirely consistent
+>to start with so I used my judgement.  The result at least looks
+>reasonable on GNU/Linux when I provoke a write error:
+>
+>  Installing for x86_64-efi platform.
+>  grub-install: error: cannot copy `/usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed' to `/boot/efi/EFI/debian/grubx64.efi': No space left on device.
+>
+>There are more missing checks in other utilities, but this should fix
+>the most critical ones.
+>
+>Fixes Debian bug #922741.
+>---
+> grub-core/osdep/aros/hostdisk.c    | 38 ++++++++++++++++++------------
+> grub-core/osdep/unix/hostdisk.c    | 18 +++++++-------
+> grub-core/osdep/windows/hostdisk.c | 37 ++++++++++++++++++++++-------
+> include/grub/emu/hostfile.h        |  4 ++--
+> include/grub/emu/misc.h            |  2 +-
+> util/editenv.c                     |  3 ++-
+> util/grub-editenv.c                |  3 ++-
+> util/grub-install-common.c         | 16 +++++++++----
+> util/grub-mkimage.c                |  8 +++++--
+> util/setup.c                       |  6 +++--
+> 10 files changed, 90 insertions(+), 45 deletions(-)
 
-Performing the substitution requires some awkwardness in Makefile.am due
-to details of how config.status works.
+LGTM
 
-Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
----
- Makefile.am                            |  7 ++++++-
- grub-core/lib/syslinux_parse.c         |  3 +++
- tests/syslinux/ubuntu10.04_grub.cfg.in | 20 ++++++++++----------
- 3 files changed, 19 insertions(+), 11 deletions(-)
+Reviewed-by: Steve McIntyre <93sam@debian.org>
 
-diff --git a/Makefile.am b/Makefile.am
-index a52a998a1..5b3cf5b4d 100644
---- a/Makefile.am
-+++ b/Makefile.am
-@@ -476,6 +476,11 @@ EXTRA_DIST += ChangeLog ChangeLog-2015
- 
- syslinux_test: $(top_builddir)/config.status tests/syslinux/ubuntu10.04_grub.cfg
- 
-+# Mimic simplify_filename from grub-core/lib/syslinux_parse.c, so that we
-+# can predict its behaviour in tests.  We have to pre-substitute this before
-+# calling config.status, as config.status offers no reliable way to hook in
-+# a command between setting ac_abs_top_srcdir and emitting output files.
- tests/syslinux/ubuntu10.04_grub.cfg: $(top_builddir)/config.status tests/syslinux/ubuntu10.04_grub.cfg.in
--	(for x in tests/syslinux/ubuntu10.04_grub.cfg.in ; do cat $(srcdir)/"$$x"; done) | $(top_builddir)/config.status --file=$@:-
-+	simplified_abs_top_srcdir=`echo "$(abs_top_srcdir)" | sed 's,//,/,g; s,/\./,/,g; :loop; s,/[^/][^/]*/\.\.\(/\|$$\),\1,; t loop'`; \
-+	sed "s,@simplified_abs_top_srcdir@,$$simplified_abs_top_srcdir,g" $(srcdir)/tests/syslinux/ubuntu10.04_grub.cfg.in | $(top_builddir)/config.status --file=$@:-
- CLEANFILES += tests/syslinux/ubuntu10.04_grub.cfg
-diff --git a/grub-core/lib/syslinux_parse.c b/grub-core/lib/syslinux_parse.c
-index c96d85ee5..c117c584d 100644
---- a/grub-core/lib/syslinux_parse.c
-+++ b/grub-core/lib/syslinux_parse.c
-@@ -807,6 +807,9 @@ print_file (struct output_buffer *outbuf,
-   return print_escaped (outbuf, from, to);
- }
- 
-+/* Makefile.am mimics this when generating
-+   tests/syslinux/ubuntu10.04_grub.cfg, so changes here may need to be
-+   reflected there too.  */
- static void
- simplify_filename (char *str)
- {
-diff --git a/tests/syslinux/ubuntu10.04_grub.cfg.in b/tests/syslinux/ubuntu10.04_grub.cfg.in
-index 846e4acf0..441dec045 100644
---- a/tests/syslinux/ubuntu10.04_grub.cfg.in
-+++ b/tests/syslinux/ubuntu10.04_grub.cfg.in
-@@ -41,7 +41,7 @@ menuentry 'Test memory' --hotkey 'm' --id 'memtest' {
-   linux$linux_suffix '/'/'/install/mt86plus' 
- }
- menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
--# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/gtk.cfg not found
-+# File (host)/@simplified_abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/gtk.cfg not found
-   # UNSUPPORTED command 'menu begin advanced'
-   # UNSUPPORTED command 'menu title Advanced options'
-   # UNSUPPORTED command 'menu color title	* #FFFFFFFF *'
-@@ -63,14 +63,14 @@ menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
- }
- menuentry 'Back..' --hotkey 'b' --id 'mainmenu' {
-   # UNSUPPORTED command 'menu exit'
--# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/adgtk.cfg not found
-+# File (host)/@simplified_abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/adgtk.cfg not found
-   # UNSUPPORTED command 'menu end'
-   # UNSUPPORTED entry type 0
- true;
- }
- menuentry 'Help' --hotkey 'h' --id 'help' {
-   # UNSUPPORTED command 'ui gfxboot bootlogo'
--#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux'/'prompt.cfg' (host)@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/prompt.cfg:
-+#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux'/'prompt.cfg' (host)@simplified_abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/prompt.cfg:
-   background_image '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'splash.png'
-   # UNSUPPORTED command 'display f1.txt'
-   # UNSUPPORTED command 'menu hshift 13'
-@@ -114,7 +114,7 @@ menuentry 'Test memory' --hotkey 'm' --id 'memtest' {
-   linux$linux_suffix '/'/'/install/mt86plus' 
- }
- menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
--# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//gtk.cfg not found
-+# File (host)/@simplified_abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//gtk.cfg not found
-   # UNSUPPORTED command 'menu begin advanced'
-   # UNSUPPORTED command 'menu title Advanced options'
-   # UNSUPPORTED command 'menu color title	* #FFFFFFFF *'
-@@ -136,13 +136,13 @@ menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
- }
- menuentry 'Back..' --hotkey 'b' --id 'mainmenu' {
-   # UNSUPPORTED command 'menu exit'
--# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//adgtk.cfg not found
-+# File (host)/@simplified_abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//adgtk.cfg not found
-   # UNSUPPORTED command 'menu end'
-   # UNSUPPORTED entry type 0
- true;
- }
- menuentry 'Help' --hotkey 'h' --id 'help' {
--#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'prompt.cfg' (host)@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/prompt.cfg:
-+#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'prompt.cfg' (host)@simplified_abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/prompt.cfg:
-   syslinux_configfile -r '/'/'/' -c '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'' '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'prompt.cfg'
- }
- menuentry 'menu' --id 'menu' {
-@@ -156,7 +156,7 @@ menuentry 'menu' --id 'menu' {
-   # UNSUPPORTED command 'f8 f8.txt'
-   # UNSUPPORTED command 'f9 f9.txt'
-   # UNSUPPORTED command 'f0 f10.txt'
--#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'isolinux.cfg' (host)@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/isolinux.cfg:
-+#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/'/'isolinux.cfg' (host)@simplified_abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/isolinux.cfg:
-   background_image '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//'/'splash.png'
- # D-I config version 2.0
-   # UNSUPPORTED command 'menu hshift 13'
-@@ -200,7 +200,7 @@ menuentry 'Test memory' --hotkey 'm' --id 'memtest' {
-   linux$linux_suffix '/'/'/install/mt86plus' 
- }
- menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
--# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux///gtk.cfg not found
-+# File (host)/@simplified_abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux///gtk.cfg not found
-   # UNSUPPORTED command 'menu begin advanced'
-   # UNSUPPORTED command 'menu title Advanced options'
-   # UNSUPPORTED command 'menu color title	* #FFFFFFFF *'
-@@ -222,14 +222,14 @@ menuentry 'Boot from first hard disk' --hotkey 'b' --id 'hd' {
- }
- menuentry 'Back..' --hotkey 'b' --id 'mainmenu' {
-   # UNSUPPORTED command 'menu exit'
--# File (host)/@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux///adgtk.cfg not found
-+# File (host)/@simplified_abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux///adgtk.cfg not found
-   # UNSUPPORTED command 'menu end'
-   # UNSUPPORTED entry type 0
- true;
- }
- menuentry 'Help' --hotkey 'h' --id 'help' {
-   # UNSUPPORTED command 'ui gfxboot bootlogo'
--#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//'/'prompt.cfg' (host)@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/prompt.cfg:
-+#'@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//'/'prompt.cfg' (host)@simplified_abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux/prompt.cfg:
-   syslinux_configfile -r '/'/'/' -c '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//'/'' '@abs_top_srcdir@/tests/syslinux/ubuntu10.04/isolinux//'/'prompt.cfg'
- }
- }
+>
+>diff --git a/grub-core/osdep/aros/hostdisk.c b/grub-core/osdep/aros/hostdisk.c
+>index 7d99b54b8..2be654ca3 100644
+>--- a/grub-core/osdep/aros/hostdisk.c
+>+++ b/grub-core/osdep/aros/hostdisk.c
+>@@ -439,36 +439,44 @@ grub_util_get_fd_size (grub_util_fd_t fd,
+>   return -1;
+> }
+> 
+>-void
+>+int
+> grub_util_fd_close (grub_util_fd_t fd)
+> {
+>   switch (fd->type)
+>     {
+>     case GRUB_UTIL_FD_FILE:
+>-      close (fd->fd);
+>-      return;
+>+      return close (fd->fd);
+>     case GRUB_UTIL_FD_DISK:
+>       CloseDevice ((struct IORequest *) fd->ioreq);
+>       DeleteIORequest((struct IORequest *) fd->ioreq);
+>       DeleteMsgPort (fd->mp);
+>-      return;
+>+      return 0;
+>     }
+>+  return 0;
+> }
+> 
+> static int allow_fd_syncs = 1;
+> 
+>-static void
+>+static int
+> grub_util_fd_sync_volume (grub_util_fd_t fd)
+> {
+>+  LONG err;
+>+
+>   fd->ioreq->iotd_Req.io_Command = CMD_UPDATE;
+>   fd->ioreq->iotd_Req.io_Length = 0;
+>   fd->ioreq->iotd_Req.io_Data = 0;
+>   fd->ioreq->iotd_Req.io_Offset = 0;
+>   fd->ioreq->iotd_Req.io_Actual = 0;
+>-  DoIO ((struct IORequest *) fd->ioreq);
+>+  err = DoIO ((struct IORequest *) fd->ioreq);
+>+  if (err)
+>+    {
+>+      grub_util_info ("I/O failed with error %d, IoErr=%d", (int)err, (int) IoErr ());
+>+      return -1;
+>+    }
+>+  return 0;
+> }
+> 
+>-void
+>+int
+> grub_util_fd_sync (grub_util_fd_t fd)
+> {
+>   if (allow_fd_syncs)
+>@@ -476,22 +484,22 @@ grub_util_fd_sync (grub_util_fd_t fd)
+>       switch (fd->type)
+> 	{
+> 	case GRUB_UTIL_FD_FILE:
+>-	  fsync (fd->fd);
+>-	  return;
+>+	  return fsync (fd->fd);
+> 	case GRUB_UTIL_FD_DISK:
+>-	  grub_util_fd_sync_volume (fd);
+>-	  return;
+>+	  return grub_util_fd_sync_volume (fd);
+> 	}
+>     }
+>+  return 0;
+> }
+> 
+>-void
+>+int
+> grub_util_file_sync (FILE *f)
+> {
+>-  fflush (f);
+>+  if (fflush (f) != 0)
+>+    return -1;
+>   if (!allow_fd_syncs)
+>-    return;
+>-  fsync (fileno (f));
+>+    return 0;
+>+  return fsync (fileno (f));
+> }
+> 
+> void
+>diff --git a/grub-core/osdep/unix/hostdisk.c b/grub-core/osdep/unix/hostdisk.c
+>index 5450cf416..91150969b 100644
+>--- a/grub-core/osdep/unix/hostdisk.c
+>+++ b/grub-core/osdep/unix/hostdisk.c
+>@@ -177,20 +177,22 @@ grub_util_fd_strerror (void)
+> 
+> static int allow_fd_syncs = 1;
+> 
+>-void
+>+int
+> grub_util_fd_sync (grub_util_fd_t fd)
+> {
+>   if (allow_fd_syncs)
+>-    fsync (fd);
+>+    return fsync (fd);
+>+  return 0;
+> }
+> 
+>-void
+>+int
+> grub_util_file_sync (FILE *f)
+> {
+>-  fflush (f);
+>+  if (fflush (f) != 0)
+>+    return -1;
+>   if (!allow_fd_syncs)
+>-    return;
+>-  fsync (fileno (f));
+>+    return 0;
+>+  return fsync (fileno (f));
+> }
+> 
+> void
+>@@ -199,10 +201,10 @@ grub_util_disable_fd_syncs (void)
+>   allow_fd_syncs = 0;
+> }
+> 
+>-void
+>+int
+> grub_util_fd_close (grub_util_fd_t fd)
+> {
+>-  close (fd);
+>+  return close (fd);
+> }
+> 
+> char *
+>diff --git a/grub-core/osdep/windows/hostdisk.c b/grub-core/osdep/windows/hostdisk.c
+>index 85507af88..355100789 100644
+>--- a/grub-core/osdep/windows/hostdisk.c
+>+++ b/grub-core/osdep/windows/hostdisk.c
+>@@ -275,11 +275,18 @@ grub_util_fd_write (grub_util_fd_t fd, const char *buf, size_t len)
+> 
+> static int allow_fd_syncs = 1;
+> 
+>-void
+>+int
+> grub_util_fd_sync (grub_util_fd_t fd)
+> {
+>   if (allow_fd_syncs)
+>-    FlushFileBuffers (fd);
+>+    {
+>+      if (!FlushFileBuffers (fd))
+>+	{
+>+	  grub_util_info ("flush err %x", (int) GetLastError ());
+>+	  return -1;
+>+	}
+>+    }
+>+  return 0;
+> }
+> 
+> void
+>@@ -288,10 +295,15 @@ grub_util_disable_fd_syncs (void)
+>   allow_fd_syncs = 0;
+> }
+> 
+>-void
+>+int
+> grub_util_fd_close (grub_util_fd_t fd)
+> {
+>-  CloseHandle (fd);
+>+  if (!CloseHandle (fd))
+>+    {
+>+      grub_util_info ("close err %x", (int) GetLastError ());
+>+      return -1;
+>+    }
+>+  return 0;
+> }
+> 
+> const char *
+>@@ -620,16 +632,25 @@ grub_util_fopen (const char *path, const char *mode)
+>   return ret;
+> }
+> 
+>-void
+>+int
+> grub_util_file_sync (FILE *f)
+> {
+>   HANDLE hnd;
+> 
+>-  fflush (f);
+>+  if (fflush (f) != 0)
+>+    {
+>+      grub_util_info ("fflush err %x", (int) GetLastError ());
+>+      return -1;
+>+    }
+>   if (!allow_fd_syncs)
+>-    return;
+>+    return 0;
+>   hnd = (HANDLE) _get_osfhandle (fileno (f));
+>-  FlushFileBuffers (hnd);
+>+  if (!FlushFileBuffers (hnd))
+>+    {
+>+      grub_util_info ("flush err %x", (int) GetLastError ());
+>+      return -1;
+>+    }
+>+  return 0;
+> }
+> 
+> int
+>diff --git a/include/grub/emu/hostfile.h b/include/grub/emu/hostfile.h
+>index 8e37d5acb..cfb1e2b56 100644
+>--- a/include/grub/emu/hostfile.h
+>+++ b/include/grub/emu/hostfile.h
+>@@ -47,11 +47,11 @@ grub_util_fd_t
+> EXPORT_FUNC(grub_util_fd_open) (const char *os_dev, int flags);
+> const char *
+> EXPORT_FUNC(grub_util_fd_strerror) (void);
+>-void
+>+int
+> grub_util_fd_sync (grub_util_fd_t fd);
+> void
+> grub_util_disable_fd_syncs (void);
+>-void
+>+int
+> EXPORT_FUNC(grub_util_fd_close) (grub_util_fd_t fd);
+> 
+> grub_uint64_t
+>diff --git a/include/grub/emu/misc.h b/include/grub/emu/misc.h
+>index df6085bcb..59b8b35fc 100644
+>--- a/include/grub/emu/misc.h
+>+++ b/include/grub/emu/misc.h
+>@@ -73,6 +73,6 @@ FILE *
+> grub_util_fopen (const char *path, const char *mode);
+> #endif
+> 
+>-void grub_util_file_sync (FILE *f);
+>+int grub_util_file_sync (FILE *f);
+> 
+> #endif /* GRUB_EMU_MISC_H */
+>diff --git a/util/editenv.c b/util/editenv.c
+>index c6f8d2298..eb2d0c03a 100644
+>--- a/util/editenv.c
+>+++ b/util/editenv.c
+>@@ -55,7 +55,8 @@ grub_util_create_envblk_file (const char *name)
+> 		     strerror (errno));
+> 
+> 
+>-  grub_util_file_sync (fp);
+>+  if (grub_util_file_sync (fp) < 0)
+>+    grub_util_error (_("cannot sync `%s': %s"), namenew, strerror (errno));
+>   free (buf);
+>   fclose (fp);
+> 
+>diff --git a/util/grub-editenv.c b/util/grub-editenv.c
+>index 118e89fe5..f3662c95b 100644
+>--- a/util/grub-editenv.c
+>+++ b/util/grub-editenv.c
+>@@ -197,7 +197,8 @@ write_envblk (const char *name, grub_envblk_t envblk)
+>     grub_util_error (_("cannot write to `%s': %s"), name,
+> 		     strerror (errno));
+> 
+>-  grub_util_file_sync (fp);
+>+  if (grub_util_file_sync (fp) < 0)
+>+    grub_util_error (_("cannot sync `%s': %s"), name, strerror (errno));
+>   fclose (fp);
+> }
+> 
+>diff --git a/util/grub-install-common.c b/util/grub-install-common.c
+>index 0a7d68b9b..ca0ac612a 100644
+>--- a/util/grub-install-common.c
+>+++ b/util/grub-install-common.c
+>@@ -112,11 +112,16 @@ grub_install_copy_file (const char *src,
+>       r = grub_util_fd_read (in, grub_install_copy_buffer, GRUB_INSTALL_COPY_BUFFER_SIZE);
+>       if (r <= 0)
+> 	break;
+>-      grub_util_fd_write (out, grub_install_copy_buffer, r);
+>+      r = grub_util_fd_write (out, grub_install_copy_buffer, r);
+>+      if (r <= 0)
+>+	break;
+>     }
+>-  grub_util_fd_sync (out);
+>-  grub_util_fd_close (in);
+>-  grub_util_fd_close (out);
+>+  if (grub_util_fd_sync (out) < 0)
+>+    r = -1;
+>+  if (grub_util_fd_close (in) < 0)
+>+    r = -1;
+>+  if (grub_util_fd_close (out) < 0)
+>+    r = -1;
+> 
+>   if (r < 0)
+>     grub_util_error (_("cannot copy `%s' to `%s': %s"),
+>@@ -526,7 +531,8 @@ grub_install_make_image_wrap (const char *dir, const char *prefix,
+>   grub_install_make_image_wrap_file (dir, prefix, fp, outname,
+> 				     memdisk_path, config_path,
+> 				     mkimage_target, note);
+>-  grub_util_file_sync (fp);
+>+  if (grub_util_file_sync (fp) < 0)
+>+    grub_util_error (_("cannot sync `%s': %s"), outname, strerror (errno));
+>   fclose (fp);
+> }
+> 
+>diff --git a/util/grub-mkimage.c b/util/grub-mkimage.c
+>index 98d24cc06..912564e36 100644
+>--- a/util/grub-mkimage.c
+>+++ b/util/grub-mkimage.c
+>@@ -311,8 +311,12 @@ main (int argc, char *argv[])
+> 			       arguments.image_target, arguments.note,
+> 			       arguments.comp, arguments.dtb);
+> 
+>-  grub_util_file_sync  (fp);
+>-  fclose (fp);
+>+  if (grub_util_file_sync (fp) < 0)
+>+    grub_util_error (_("cannot sync `%s': %s"), arguments.output ? : "stdout",
+>+		     strerror (errno));
+>+  if (fclose (fp) == EOF)
+>+    grub_util_error (_("cannot close `%s': %s"), arguments.output ? : "stdout",
+>+		     strerror (errno));
+> 
+>   for (i = 0; i < arguments.nmodules; i++)
+>     free (arguments.modules[i]);
+>diff --git a/util/setup.c b/util/setup.c
+>index 9c1e1b7da..8954dd479 100644
+>--- a/util/setup.c
+>+++ b/util/setup.c
+>@@ -728,8 +728,10 @@ unable_to_embed:
+>       != GRUB_DISK_SECTOR_SIZE * 2)
+>     grub_util_error (_("cannot write to `%s': %s"),
+> 		     core_path, strerror (errno));
+>-  grub_util_fd_sync (fp);
+>-  grub_util_fd_close (fp);
+>+  if (grub_util_fd_sync (fp) < 0)
+>+    grub_util_error (_("cannot sync `%s': %s"), core_path, strerror (errno));
+>+  if (grub_util_fd_close (fp) < 0)
+>+    grub_util_error (_("cannot close `%s': %s"), core_path, strerror (errno));
+>   grub_util_biosdisk_flush (root_dev->disk);
+> 
+>   grub_disk_cache_invalidate_all ();
+>-- 
+>2.20.1
+>
+>_______________________________________________
+>Grub-devel mailing list
+>Grub-devel@gnu.org
+>https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 -- 
-2.20.1
+Steve McIntyre, Cambridge, UK.                                steve@einval.com
+  Mature Sporty Personal
+  More Innovation More Adult
+  A Man in Dandism
+  Powered Midship Specialty
+
 
