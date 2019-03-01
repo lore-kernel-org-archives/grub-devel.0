@@ -1,67 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gzluY-00080u-QR
-	for mharc-grub-devel@gnu.org; Fri, 01 Mar 2019 12:25:26 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:44273)
+	id 1gzlub-00082b-DC
+	for mharc-grub-devel@gnu.org; Fri, 01 Mar 2019 12:25:29 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:44383)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jesusdf@gmail.com>) id 1gzluU-0007sp-Ot
-	for grub-devel@gnu.org; Fri, 01 Mar 2019 12:25:24 -0500
+	(envelope-from <jesusdf@gmail.com>) id 1gzluZ-00080b-9v
+	for grub-devel@gnu.org; Fri, 01 Mar 2019 12:25:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jesusdf@gmail.com>) id 1gzlnj-0001Zl-71
-	for grub-devel@gnu.org; Fri, 01 Mar 2019 12:18:25 -0500
-Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335]:32877)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jesusdf@gmail.com>) id 1gzlni-0001ZD-TY
+	(envelope-from <jesusdf@gmail.com>) id 1gzlni-0001ZL-Eq
 	for grub-devel@gnu.org; Fri, 01 Mar 2019 12:18:23 -0500
-Received: by mail-wm1-x335.google.com with SMTP id c13so9283978wmb.0
-	for <grub-devel@gnu.org>; Fri, 01 Mar 2019 09:18:22 -0800 (PST)
+Received: from mail-wr1-x441.google.com ([2a00:1450:4864:20::441]:40423)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <jesusdf@gmail.com>) id 1gzlni-0001Yh-5I
+	for grub-devel@gnu.org; Fri, 01 Mar 2019 12:18:22 -0500
+Received: by mail-wr1-x441.google.com with SMTP id q1so26721879wrp.7
+	for <grub-devel@gnu.org>; Fri, 01 Mar 2019 09:18:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:cc:subject:date:message-id:in-reply-to:references
-	:mime-version:content-transfer-encoding;
-	bh=44mEubopegWdg/m5eNFnXpdOxZxLhnvG8Aex6Tzu/4M=;
-	b=pk0Wz0W7CFIkVVSRLi4V1gPc3WrA0+JM4L9BwktGwPxTN2zIgTosn1CwXnsZIWr+ez
-	89yuZQNfuOdROJVBXXpDzfftKjyBnzEKfX5TZtjg0co+9dK+007d3zBzGslVWletmjgj
-	bKCWsXl0ghw9E5/RC8SXW0rGTb55fo4QPTbvS5lD9TfI+2/da8Q31pAUQwRa3CUMYYmz
-	Cz1lL332kB+IVNINh3mta8n80VjNfqthH8QSep2A1mfaoxgfzYLPp8WaziI+3ymWUBzm
-	tRqercnTHQWRRXNeYFzkdagGXSaz7fCVe3kRBX7XY6Rr1ldEwe/ixzz9TMHBKa2lbzjK
-	d9Ww==
+	h=from:to:cc:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=DPf7GfHmMcU4SL9BUEAMVwiouDwJufHgqCDQkh53+b8=;
+	b=MxJuNUmnm0A71aYuEBYV59I3g0kmnTN5KVSnvrkSecQ3k4JhHobQIu22Kowzjzsazf
+	Cw0gzLgMCkXcAbEh8+G9Kfuqov6J6MNefqbRVNft9SDpmH6+py6RFBLREIGzGGLV7SpI
+	7HGRGCdxF/u+0xep2pYjsJql7yUWnwlVm4/oXkVzN4L+/CU1jznbugzql5PSX/XX5lnB
+	J+jSo0F8JY/7fctjWV2C5FYEGuRzE+2H48beV9py+AkYOv6k1Jl8h1/sEzdycwgybuRG
+	U30Ju5MaVpC91Vkjj1NZ1AtUrC0qGn/OpR+x1YFdtRHRautJLK4qgu0ne4IidwL+PV0h
+	8rSg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
-	:references:mime-version:content-transfer-encoding;
-	bh=44mEubopegWdg/m5eNFnXpdOxZxLhnvG8Aex6Tzu/4M=;
-	b=fXlzrxmMjW9oGGLw5DyPbnhbF6SSFkI2C2ZvvMZzBX7+BU+4gK8pYNTL00ZJFYSXcc
-	KTn/EHhPx/kb6gmDy5QTx1PITAsP2eVn7awjEyH7CTyd7SDG1Jn3L+GMT/Zv6xiE75mO
-	CwC1ZtwKajCIUL8KtsfNo5M1G85hM5gZRUpGi/CAktFn67p7UDpH7w2kA2/Uy35BveOr
-	F8vLk/u8KHXOxWA0k8ubbfGRXT52thla/wgrZPrhXr5IbSZbHC9PbANIN0RMrsdtgkvI
-	wHRcnkAOYwoGkx6eGVOU15fIYr7TZgZUv9M2TdFTtc9G4ztS0c3HWOUzKkm0aeahxmlL
-	UsNg==
-X-Gm-Message-State: APjAAAXsQjQB8z/cqB0RNOxaSS2AjRlmQFV0vbE6DOg4tVRXzlcMiidH
-	wnMnTVq5Ps24AZkb+sgBKNDTIwse
-X-Google-Smtp-Source: APXvYqzrDBuDvnM8l2JZeAsePmB4PGycelyOh4qA3hghZaJ4F8CQzy1rXh4B+Tuxj4WhC1FnFYwNBQ==
-X-Received: by 2002:a1c:9e4b:: with SMTP id h72mr4095640wme.76.1551460701431; 
-	Fri, 01 Mar 2019 09:18:21 -0800 (PST)
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=DPf7GfHmMcU4SL9BUEAMVwiouDwJufHgqCDQkh53+b8=;
+	b=PkW7vrTscNBVIx/+aUZessVz9zbfIGydgPgPQF4Xeh6hq4NP1anDdia5Vq5qyl1wSf
+	Ua7uck+kiyNzgwKwevbFm3/CunheWtDityRq3vhTucm0cSHbkMYkDh8uFaeufXizQMJh
+	Dm0Y5+b0tZjre6wD+oQxBR1Oyue8rMj617qdo/e1xlHHVLDB4hoSmsKjyDkxiY4up93b
+	DqWIC85ZLahImSi2hI9pXyfc/IS2p88jCb4M4dgKUO4O8EWaL6r1Qiy3i5vHq3FcuobC
+	Rgqcj5GPvhHqHcNwOUCacLFjphT5ZI2bfOmvtjNpJGbhagd1s9qu3tzgib8OOlWUxMrG
+	uDDQ==
+X-Gm-Message-State: APjAAAU6j7lEIFfbL4IB3EejPOVlNyXcB9xUqU/mnqP6/ucD0kc9GTt5
+	9bqJT3CAxAKafVCPfW8PHvwqTz27
+X-Google-Smtp-Source: APXvYqwLcucOBalUCub097R+rj/E09P/DXmezQAiPEbU1G29oJuiZdDvTS3sT04fk5z0R2rR/rU+vg==
+X-Received: by 2002:adf:f4d0:: with SMTP id h16mr4353287wrp.103.1551460700484; 
+	Fri, 01 Mar 2019 09:18:20 -0800 (PST)
 Received: from izanagi.home.vikt0ry.com
 	(112.red-81-47-147.staticip.rima-tde.net. [81.47.147.112])
 	by smtp.gmail.com with ESMTPSA id
-	e193sm17963208wmg.18.2019.03.01.09.18.20
+	e193sm17963208wmg.18.2019.03.01.09.18.19
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 01 Mar 2019 09:18:20 -0800 (PST)
+	Fri, 01 Mar 2019 09:18:19 -0800 (PST)
 From: =?UTF-8?q?Jes=C3=BAs=20Di=C3=A9guez=20Fern=C3=A1ndez?=
 	<jesusdf@gmail.com>
 To: grub-devel@gnu.org
 Cc: =?UTF-8?q?Jes=C3=BAs=20Di=C3=A9guez=20Fern=C3=A1ndez?= <jesusdf@gmail.com>
-Subject: [PATCH v2 2/2] Add new MSR modules (rdmsr/wrmsr)
-Date: Fri,  1 Mar 2019 18:17:42 +0100
-Message-Id: <20190301171742.17396-2-jesusdf@gmail.com>
+Subject: [PATCH v2 1/2] Replace __asm__ __volatile__ with asm volatile.
+Date: Fri,  1 Mar 2019 18:17:41 +0100
+Message-Id: <20190301171742.17396-1-jesusdf@gmail.com>
 X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20190301171742.17396-1-jesusdf@gmail.com>
-References: <20190301171742.17396-1-jesusdf@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::335
+X-Received-From: 2a00:1450:4864:20::441
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -73,440 +71,182 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Mar 2019 17:25:24 -0000
+X-List-Received-Date: Fri, 01 Mar 2019 17:25:28 -0000
 
-In order to be able to read and write from/to model-specific registers,
-two new modules are added. They are i386 specific, as the cpuid module.
-
-rdmsr module registers the command rdmsr that allows reading from a MSR.
-wrmsr module registers the command wrmsr that allows writing to a MSR.
-
-wrmsr module is disabled if UEFI secure boot is enabled.
-
-Please note that on SMP systems, interacting with a MSR that has a
-scope per hardware thread, implies that the value only applies to
-the particular cpu/core/thread that ran the command.
-
-Changelog v1 -> v2:
-
-    - Patch all source code files with s/__asm__ __volatile__/asm volatile/g.
-    - Split the module in two (rdmsr/wrmsr).
-    - Include the wrmsr module in the forbidden modules efi list.
-    - Code indentation and cleanup.
-    - Copyright year update.
-    - Implicit casting mask removed.
-    - Use the same assembly code for x86 and x86_64.
-    - Add missing documentation.
-    - Patch submited with Signed-off-by.
+In order to maintain the coding style consistency, it was requested to
+replace the methods that use __asm__ __volatile__ with asm volatile.
 
 Signed-off-by: Jesús Diéguez Fernández <jesusdf@gmail.com>
 ---
- docs/grub.texi                     | 45 ++++++++++++++--
- grub-core/Makefile.core.def        | 16 ++++++
- grub-core/commands/efi/shim_lock.c |  2 +-
- grub-core/commands/i386/rdmsr.c    | 84 ++++++++++++++++++++++++++++++
- grub-core/commands/i386/wrmsr.c    | 75 ++++++++++++++++++++++++++
- include/grub/i386/rdmsr.h          | 32 ++++++++++++
- include/grub/i386/wrmsr.h          | 29 +++++++++++
- 7 files changed, 277 insertions(+), 6 deletions(-)
- create mode 100644 grub-core/commands/i386/rdmsr.c
- create mode 100644 grub-core/commands/i386/wrmsr.c
- create mode 100644 include/grub/i386/rdmsr.h
- create mode 100644 include/grub/i386/wrmsr.h
+ grub-core/efiemu/runtime/efiemu.c | 10 +++++-----
+ grub-core/lib/i386/halt.c         |  2 +-
+ include/grub/arm/time.h           |  2 +-
+ include/grub/arm64/time.h         |  2 +-
+ include/grub/i386/io.h            | 12 ++++++------
+ include/grub/i386/time.h          |  2 +-
+ include/grub/i386/tsc.h           |  2 +-
+ include/grub/x86_64/time.h        |  2 +-
+ 8 files changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index ecaba9d5c..1d792b636 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3931,6 +3931,7 @@ you forget a command, you can run the command @command{help}
- * play::                        Play a tune
- * probe::                       Retrieve device info
- * pxe_unload::                  Unload the PXE environment
-+* rdmsr::                       Read values from model-specific registers
- * read::                        Read user input
- * reboot::                      Reboot your computer
- * regexp::                      Test if regular expression matches string
-@@ -3953,6 +3954,7 @@ you forget a command, you can run the command @command{help}
- * verify_detached::             Verify detached digital signature
- * videoinfo::                   List available video modes
- @comment * xen_*::              Xen boot commands for AArch64
-+* wrmsr::                       Write values to model-specific registers
- * xen_hypervisor::              Load xen hypervisor binary (only on AArch64)
- * xen_module::                  Load xen modules for xen hypervisor (only on AArch64)
- @end menu
-@@ -4785,6 +4787,20 @@ This command is only available on PC BIOS systems.
- @end deffn
+diff --git a/grub-core/efiemu/runtime/efiemu.c b/grub-core/efiemu/runtime/efiemu.c
+index d923e409f..5db1f347b 100644
+--- a/grub-core/efiemu/runtime/efiemu.c
++++ b/grub-core/efiemu/runtime/efiemu.c
+@@ -174,17 +174,17 @@ efiemu_memset (grub_uint8_t *a, grub_uint8_t b, grub_size_t n)
+ static inline void
+ write_cmos (grub_uint8_t addr, grub_uint8_t val)
+ {
+-  __asm__ __volatile__ ("outb %%al,$0x70\n"
+-			"mov %%cl, %%al\n"
+-			"outb %%al,$0x71": :"a" (addr), "c" (val));
++  asm volatile ("outb %%al,$0x70\n"
++		"mov %%cl, %%al\n"
++		"outb %%al,$0x71": :"a" (addr), "c" (val));
+ }
  
+ static inline grub_uint8_t
+ read_cmos (grub_uint8_t addr)
+ {
+   grub_uint8_t ret;
+-  __asm__ __volatile__ ("outb %%al, $0x70\n"
+-			"inb $0x71, %%al": "=a"(ret) :"a" (addr));
++  asm volatile ("outb %%al, $0x70\n"
++		"inb $0x71, %%al": "=a"(ret) :"a" (addr));
+   return ret;
+ }
  
-+@node rdmsr
-+@subsection rdmsr
-+
-+@deffn Command: rdmsr 0xADDR [-v VARNAME]
-+Read a model-specific register at address 0xADDR. If the parameter
-+@option{-v} is used and an environment variable @var{VARNAME} is 
-+given, set that environment variable to the value that was read.
-+
-+Please note that on SMP systems, reading from a MSR that has a
-+scope per hardware thread, implies that the value that is returned
-+only applies to the particular cpu/core/thread that runs the command.
-+@end deffn
-+
-+
- @node read
- @subsection read
+diff --git a/grub-core/lib/i386/halt.c b/grub-core/lib/i386/halt.c
+index 9f8405494..2364fe4d7 100644
+--- a/grub-core/lib/i386/halt.c
++++ b/grub-core/lib/i386/halt.c
+@@ -66,7 +66,7 @@ grub_halt (void)
+ #endif
  
-@@ -5223,6 +5239,17 @@ successfully.  If validation fails, it is set to a non-zero value.
- List available video modes. If resolution is given, show only matching modes.
- @end deffn
+   /* Disable interrupts.  */
+-  __asm__ __volatile__ ("cli");
++  asm volatile ("cli");
  
-+@node wrmsr
-+@subsection wrmsr
-+
-+@deffn Command: wrmsr 0xADDR 0xVALUE
-+Write a 0xVALUE to a model-specific register at address 0xADDR.
-+
-+Please note that on SMP systems, writing to a MSR that has a scope 
-+per hardware thread, implies that the value that is written
-+only applies to the particular cpu/core/thread that runs the command.
-+@end deffn
-+
- @node xen_hypervisor
- @subsection xen_hypervisor
+   /* Bochs, QEMU, etc. Removed in newer QEMU releases.  */
+   for (i = 0; i < sizeof (bochs_shutdown) - 1; i++)
+diff --git a/include/grub/arm/time.h b/include/grub/arm/time.h
+index 4128506cb..c5a685225 100644
+--- a/include/grub/arm/time.h
++++ b/include/grub/arm/time.h
+@@ -23,7 +23,7 @@ static __inline void
+ grub_cpu_idle (void)
+ {
+   /* FIXME: this can't work until we handle interrupts.  */
+-/*  __asm__ __volatile__ ("wfi"); */
++/*  asm volatile ("wfi"); */
+ }
  
-@@ -5716,11 +5743,11 @@ boot and the shim. This functionality is provided by the shim_lock module. It
- is recommend to build in this and other required modules into the @file{core.img}.
- All modules not stored in the @file{core.img} and the ACPI tables for the
- @command{acpi} command have to be signed, e.g. using PGP. Additionally, the
--@command{iorw} and the @command{memrw} commands are prohibited if the UEFI
--secure boot is enabled. This is done due to security reasons. All above
--mentioned requirements are enforced by the shim_lock module. And itself it
--is a persistent module which means that it cannot be unloaded if it was
--loaded into the memory.
-+@command{iorw}, the @command{memrw} and the @command{wrmsr} commands are 
-+prohibited if the UEFI secure boot is enabled.  This is done due to 
-+security reasons.  All above mentioned requirements are enforced by the 
-+shim_lock module. And itself it is a persistent module which means that 
-+it cannot be unloaded if it was loaded into the memory.
+ #endif /* ! KERNEL_CPU_TIME_HEADER */
+diff --git a/include/grub/arm64/time.h b/include/grub/arm64/time.h
+index 4128506cb..c5a685225 100644
+--- a/include/grub/arm64/time.h
++++ b/include/grub/arm64/time.h
+@@ -23,7 +23,7 @@ static __inline void
+ grub_cpu_idle (void)
+ {
+   /* FIXME: this can't work until we handle interrupts.  */
+-/*  __asm__ __volatile__ ("wfi"); */
++/*  asm volatile ("wfi"); */
+ }
  
- @node Measured Boot
- @section Measuring boot components
-@@ -5831,6 +5858,8 @@ to install to is specified, UUID is used instead as well.
- @item USB                @tab yes     @tab yes      @tab yes          @tab yes
- @item chainloader        @tab local   @tab yes      @tab yes          @tab no
- @item cpuid              @tab partial @tab partial  @tab partial      @tab partial
-+@item rdmsr              @tab partial @tab partial  @tab partial      @tab partial
-+@item wrmsr              @tab partial @tab partial  @tab partial      @tab partial
- @item hints              @tab guess   @tab guess    @tab guess        @tab guess
- @item PCI                @tab yes     @tab yes      @tab yes          @tab yes
- @item badram             @tab yes     @tab yes      @tab yes          @tab yes
-@@ -5850,6 +5879,8 @@ to install to is specified, UUID is used instead as well.
- @item USB                @tab yes         @tab yes       @tab yes           @tab no
- @item chainloader        @tab local       @tab local     @tab no            @tab local
- @item cpuid              @tab partial     @tab partial   @tab partial       @tab no
-+@item rdmsr              @tab partial     @tab partial   @tab partial       @tab no
-+@item wrmsr              @tab partial     @tab partial   @tab partial       @tab no
- @item hints              @tab guess       @tab guess     @tab good          @tab guess
- @item PCI                @tab yes         @tab yes       @tab yes           @tab no
- @item badram             @tab yes         @tab yes       @tab no            @tab yes
-@@ -5869,6 +5900,8 @@ to install to is specified, UUID is used instead as well.
- @item USB                @tab yes         @tab no      @tab no      @tab no
- @item chainloader        @tab yes         @tab no      @tab no      @tab no
- @item cpuid              @tab no          @tab no      @tab no      @tab no
-+@item rdmsr              @tab no          @tab no      @tab no      @tab no
-+@item wrmsr              @tab no          @tab no      @tab no      @tab no
- @item hints              @tab good        @tab good    @tab good    @tab no
- @item PCI                @tab yes         @tab no      @tab no      @tab no
- @item badram             @tab yes (*)     @tab no      @tab no      @tab no
-@@ -5888,6 +5921,8 @@ to install to is specified, UUID is used instead as well.
- @item USB                @tab N/A       @tab yes         @tab no
- @item chainloader        @tab yes       @tab no          @tab yes
- @item cpuid              @tab no        @tab no          @tab yes
-+@item rdmsr              @tab no        @tab no          @tab yes
-+@item wrmsr              @tab no        @tab no          @tab yes
- @item hints              @tab guess     @tab no          @tab no
- @item PCI                @tab no        @tab no          @tab no
- @item badram             @tab yes (*)   @tab no          @tab no
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 2346bd291..a966a8f28 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2484,3 +2484,19 @@ module = {
-   common = loader/i386/xen_file64.c;
-   extra_dist = loader/i386/xen_fileXX.c;
- };
-+module = {
-+  name = rdmsr;
-+  common = commands/i386/rdmsr.c;
-+  enable = x86;
-+  enable = i386_xen_pvh;
-+  enable = i386_xen;
-+  enable = x86_64_xen;
-+};
-+module = {
-+  name = wrmsr;
-+  common = commands/i386/wrmsr.c;
-+  enable = x86;
-+  enable = i386_xen_pvh;
-+  enable = i386_xen;
-+  enable = x86_64_xen;
-+};
-diff --git a/grub-core/commands/efi/shim_lock.c b/grub-core/commands/efi/shim_lock.c
-index 83568cb2b..764098cfc 100644
---- a/grub-core/commands/efi/shim_lock.c
-+++ b/grub-core/commands/efi/shim_lock.c
-@@ -43,7 +43,7 @@ static grub_efi_guid_t shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
- static grub_efi_shim_lock_protocol_t *sl;
+ #endif /* ! KERNEL_CPU_TIME_HEADER */
+diff --git a/include/grub/i386/io.h b/include/grub/i386/io.h
+index ae12a3e3d..e9cd80957 100644
+--- a/include/grub/i386/io.h
++++ b/include/grub/i386/io.h
+@@ -28,7 +28,7 @@ grub_inb (unsigned short int port)
+ {
+   unsigned char _v;
  
- /* List of modules which cannot be loaded if UEFI secure boot mode is enabled. */
--static const char * const disabled_mods[] = {"iorw", "memrw", NULL};
-+static const char * const disabled_mods[] = {"iorw", "memrw", "wrmsr", NULL};
+-  __asm__ __volatile__ ("inb %w1,%0":"=a" (_v):"Nd" (port));
++  asm volatile ("inb %w1,%0":"=a" (_v):"Nd" (port));
+   return _v;
+ }
  
- static grub_err_t
- shim_lock_init (grub_file_t io, enum grub_file_type type,
-diff --git a/grub-core/commands/i386/rdmsr.c b/grub-core/commands/i386/rdmsr.c
-new file mode 100644
-index 000000000..08e5aee0b
---- /dev/null
-+++ b/grub-core/commands/i386/rdmsr.c
-@@ -0,0 +1,84 @@
-+/* rdmsr.c - Read CPU model-specific registers */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2019  Free Software Foundation, Inc.
-+ *  Based on gcc/gcc/config/i386/driver-i386.c
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/dl.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
-+#include <grub/env.h>
-+#include <grub/command.h>
-+#include <grub/extcmd.h>
-+#include <grub/i386/rdmsr.h>
-+#include <grub/i18n.h>
-+
-+GRUB_MOD_LICENSE("GPLv3+");
-+
-+static grub_extcmd_t cmd_read;
-+
-+static const struct grub_arg_option options[] =
-+{
-+    {0, 'v', 0, N_("Save read value into variable VARNAME."),
-+    N_("VARNAME"), ARG_TYPE_STRING},
-+    {0, 0, 0, 0, 0, 0}
-+};
-+
-+static grub_err_t
-+grub_cmd_msr_read (grub_extcmd_context_t ctxt, int argc, char **argv)
-+{
-+    grub_uint64_t addr, value;
-+    char *ptr;
-+    char buf[sizeof("XXXXXXXX")];
-+
-+    if (argc != 1)
-+        return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
-+
-+    grub_errno = GRUB_ERR_NONE;
-+    ptr = argv[0];
-+    addr = grub_strtoul (ptr, &ptr, 0);
-+
-+    if (grub_errno != GRUB_ERR_NONE)
-+        return grub_errno;
-+    if (*ptr != '\0')
-+        return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid argument"));
-+
-+    value = grub_msr_read (addr);
-+
-+    if (ctxt->state[0].set)
-+    {
-+        grub_snprintf (buf, sizeof(buf), "%llx", value);
-+        grub_env_set (ctxt->state[0].arg, buf);
-+    }
-+    else
-+        grub_printf ("0x%llx\n", value);
-+
-+    return GRUB_ERR_NONE;
-+}
-+
-+GRUB_MOD_INIT(rdmsr)
-+{
-+    cmd_read = grub_register_extcmd ("rdmsr", grub_cmd_msr_read, 0,
-+                                    N_("ADDR"),
-+                                    N_("Read a CPU model specific register."),
-+                                    options);
-+}
-+
-+GRUB_MOD_FINI(rdmsr)
-+{
-+    grub_unregister_extcmd (cmd_read);
-+}
-diff --git a/grub-core/commands/i386/wrmsr.c b/grub-core/commands/i386/wrmsr.c
-new file mode 100644
-index 000000000..351b93f93
---- /dev/null
-+++ b/grub-core/commands/i386/wrmsr.c
-@@ -0,0 +1,75 @@
-+/* wrmsr.c - Write CPU model-specific registers */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2019  Free Software Foundation, Inc.
-+ *  Based on gcc/gcc/config/i386/driver-i386.c
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/dl.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
-+#include <grub/env.h>
-+#include <grub/command.h>
-+#include <grub/extcmd.h>
-+#include <grub/i386/wrmsr.h>
-+#include <grub/i18n.h>
-+
-+GRUB_MOD_LICENSE("GPLv3+");
-+
-+static grub_command_t cmd_write;
-+
-+static grub_err_t
-+grub_cmd_msr_write (grub_command_t cmd, int argc, char **argv)
-+{
-+    grub_uint64_t addr, value;
-+    char *ptr;
-+
-+    if (argc != 2)
-+        return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("two arguments expected"));
-+
-+    grub_errno = GRUB_ERR_NONE;
-+    ptr = argv[0];
-+    addr = grub_strtoul (ptr, &ptr, 0);
-+
-+    if (grub_errno != GRUB_ERR_NONE)
-+        return grub_errno;
-+    if (*ptr != '\0')
-+        return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid argument"));
-+
-+    ptr = argv[1];
-+    value = grub_strtoul (ptr, &ptr, 0);
-+
-+    if (grub_errno != GRUB_ERR_NONE)
-+        return grub_errno;
-+    if (*ptr != '\0')
-+        return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid argument"));
-+
-+    grub_msr_write (addr, value);
-+
-+    return GRUB_ERR_NONE;
-+}
-+
-+GRUB_MOD_INIT(wrmsr)
-+{
-+    cmd_write = grub_register_command ("wrmsr", grub_cmd_msr_write,
-+                                      N_("ADDR VALUE"),
-+                                      N_("Write a value to a CPU model specific register."));
-+}
-+
-+GRUB_MOD_FINI(wrmsr)
-+{
-+    grub_unregister_command (cmd_write);
-+}
-diff --git a/include/grub/i386/rdmsr.h b/include/grub/i386/rdmsr.h
-new file mode 100644
-index 000000000..e907f1052
---- /dev/null
-+++ b/include/grub/i386/rdmsr.h
-@@ -0,0 +1,32 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2019  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_CPU_MSR_READ_HEADER
-+#define GRUB_CPU_MSR_READ_HEADER 1
-+#endif
-+
-+extern __inline grub_uint64_t grub_msr_read (grub_uint64_t msr_id)
-+{
-+    grub_uint32_t low_id = msr_id, low, high;
-+
-+    asm volatile ( "rdmsr"  : "=a"(low), "=d"(high) : "c"(low_id) );
-+
-+    return ((grub_uint64_t)high << 32) | low;
-+}
-+
-+
-diff --git a/include/grub/i386/wrmsr.h b/include/grub/i386/wrmsr.h
-new file mode 100644
-index 000000000..2e535b8fe
---- /dev/null
-+++ b/include/grub/i386/wrmsr.h
-@@ -0,0 +1,29 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2019  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#ifndef GRUB_CPU_MSR_WRITE_HEADER
-+#define GRUB_CPU_MSR_WRITE_HEADER 1
-+#endif
-+
-+extern __inline void grub_msr_write(grub_uint64_t msr_id, grub_uint64_t msr_value)
-+{
-+    grub_uint32_t low_id = msr_id, low = msr_value, high = msr_value >> 32;
-+
-+    asm volatile ( "wrmsr" : : "c"(low_id), "a"(low), "d"(high) );
-+}
-+
+@@ -37,7 +37,7 @@ grub_inw (unsigned short int port)
+ {
+   unsigned short _v;
+ 
+-  __asm__ __volatile__ ("inw %w1,%0":"=a" (_v):"Nd" (port));
++  asm volatile ("inw %w1,%0":"=a" (_v):"Nd" (port));
+   return _v;
+ }
+ 
+@@ -46,27 +46,27 @@ grub_inl (unsigned short int port)
+ {
+   unsigned int _v;
+ 
+-  __asm__ __volatile__ ("inl %w1,%0":"=a" (_v):"Nd" (port));
++  asm volatile ("inl %w1,%0":"=a" (_v):"Nd" (port));
+   return _v;
+ }
+ 
+ static __inline void
+ grub_outb (unsigned char value, unsigned short int port)
+ {
+-  __asm__ __volatile__ ("outb %b0,%w1": :"a" (value), "Nd" (port));
++  asm volatile ("outb %b0,%w1": :"a" (value), "Nd" (port));
+ }
+ 
+ static __inline void
+ grub_outw (unsigned short int value, unsigned short int port)
+ {
+-  __asm__ __volatile__ ("outw %w0,%w1": :"a" (value), "Nd" (port));
++  asm volatile ("outw %w0,%w1": :"a" (value), "Nd" (port));
+ 
+ }
+ 
+ static __inline void
+ grub_outl (unsigned int value, unsigned short int port)
+ {
+-  __asm__ __volatile__ ("outl %0,%w1": :"a" (value), "Nd" (port));
++  asm volatile ("outl %0,%w1": :"a" (value), "Nd" (port));
+ }
+ 
+ #endif /* _SYS_IO_H */
+diff --git a/include/grub/i386/time.h b/include/grub/i386/time.h
+index 842882cf2..4da5ae93c 100644
+--- a/include/grub/i386/time.h
++++ b/include/grub/i386/time.h
+@@ -23,7 +23,7 @@ static __inline void
+ grub_cpu_idle (void)
+ {
+   /* FIXME: this can't work until we handle interrupts.  */
+-/*  __asm__ __volatile__ ("hlt"); */
++/*  asm volatile ("hlt"); */
+ }
+ 
+ #endif /* ! KERNEL_CPU_TIME_HEADER */
+diff --git a/include/grub/i386/tsc.h b/include/grub/i386/tsc.h
+index 324174ded..947e62fa1 100644
+--- a/include/grub/i386/tsc.h
++++ b/include/grub/i386/tsc.h
+@@ -46,7 +46,7 @@ grub_get_tsc (void)
+   grub_cpuid (0,a,b,c,d);
+   /* Read TSC value.  We cannot use "=A", since this would use
+      %rax on x86_64. */
+-  __asm__ __volatile__ ("rdtsc":"=a" (lo), "=d" (hi));
++  asm volatile ("rdtsc":"=a" (lo), "=d" (hi));
+ 
+   return (((grub_uint64_t) hi) << 32) | lo;
+ }
+diff --git a/include/grub/x86_64/time.h b/include/grub/x86_64/time.h
+index 842882cf2..4da5ae93c 100644
+--- a/include/grub/x86_64/time.h
++++ b/include/grub/x86_64/time.h
+@@ -23,7 +23,7 @@ static __inline void
+ grub_cpu_idle (void)
+ {
+   /* FIXME: this can't work until we handle interrupts.  */
+-/*  __asm__ __volatile__ ("hlt"); */
++/*  asm volatile ("hlt"); */
+ }
+ 
+ #endif /* ! KERNEL_CPU_TIME_HEADER */
 -- 
 2.17.1
 
