@@ -1,53 +1,90 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gzgOV-0005PR-DU
-	for mharc-grub-devel@gnu.org; Fri, 01 Mar 2019 06:31:59 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:35573)
+	id 1gzgS7-0006II-H9
+	for mharc-grub-devel@gnu.org; Fri, 01 Mar 2019 06:35:43 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:36110)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1gzgOU-0005PL-8c
-	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:31:58 -0500
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gzgS5-0006IB-Ph
+	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:35:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1gzgOR-0003V6-QI
-	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:31:57 -0500
-Received: from mail-ed1-x52a.google.com ([2a00:1450:4864:20::52a]:43348)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1gzgOR-0003Tq-FH
-	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:31:55 -0500
-Received: by mail-ed1-x52a.google.com with SMTP id m35so19685214ede.10
-	for <grub-devel@gnu.org>; Fri, 01 Mar 2019 03:31:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:from:date:message-id:subject:to;
-	bh=4OLbjL1drf3eJe9umTT3hl2YpwRRC5WnKaGSlZIJYek=;
-	b=PKHnz7DSZUmnUdbMKpq4N2yjBcv9todcXsycKYF9tfQIiNuYr3LQG5STOdvDLK4Vjj
-	dlCjleKKmX5Z/G0bZMu3AmQLIS8w2qWkmrPzLM0p4ZI+zHNdoyscC8wi1FWFA95YC/nO
-	JGSqV+L+sXTJw0SY0PJ6TffCLxfCbeZLOrhYGvty0GJSj/BEdWHgXI9A+FSbplJnRGHf
-	ybUV9Zo4Zxlj/RCX0+WDcwZlea1asg3K4VCdRqWjItCBfzrDvk59j7Sfw5EJnYpDKiIw
-	B9H8ABeRoLaNM3bitSwCSfg+fmHbalh6FXDqfoVjuge9IuFTWbs5mLTQELKMW/+/nSFG
-	vrAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
-	bh=4OLbjL1drf3eJe9umTT3hl2YpwRRC5WnKaGSlZIJYek=;
-	b=qIW7Oo3PUR3UFN+yuHTIsOL6MhC3633itWm0CNzXs1qHbhFgLy4iTMxsEH+I+PaSiI
-	W0uhzGV0frOEQE8YyLPThJcqJAFnKUmg/HD/YAMhb5rxdAzdFsDlnNYj0+XZPafduEYW
-	EKOkwTBnJSvHc35TR1lQTGrl9KRxKSgwtgaPUFevS7PXnpfVcHSIL0Ujubpu+sRLSrjX
-	jZpkWFSPH96mPy2jQLJMHk3VyruyoX1J8n/p74Op8rJ/K7ybWwPwMq2fCcGiAkV5P0uB
-	gQmEl26WVDZZVwUzV6ENAgOvicsWuLwnF82VQ2OPTKKNCt3+GAMN+/6apCKET5YWjDJT
-	O4gA==
-X-Gm-Message-State: APjAAAUCI5XTsi2mpmUUDI1AhsU0bw9yrSyBH4t/cfyu8DUxMRl4O5nt
-	T43LCBw1tnsJNAF5vIF0eyTVTE4h3wC29rVoH5kmow==
-X-Google-Smtp-Source: APXvYqxoZGTX+owawlt7i7L4FK/gcFb4GANkjI5P3eGVYtaRtX1Yj15IM6OQTQpHZSMxZ31pBEsg24PcLNckCRCPcvs=
-X-Received: by 2002:a50:be42:: with SMTP id b2mr3840249edi.78.1551439912417;
-	Fri, 01 Mar 2019 03:31:52 -0800 (PST)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1gzgS5-0007S5-2l
+	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:35:41 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:60243)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1gzgS4-0007Kz-Qo
+	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:35:41 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	for grub-devel@gnu.org with esmtps
+	(TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1gzgS1-000nZR-9H>; Fri, 01 Mar 2019 12:35:37 +0100
+Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
+	by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	for grub-devel@gnu.org with esmtpsa (TLSv1.2:AES128-SHA:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1gzgS1-000CFE-2Y>; Fri, 01 Mar 2019 12:35:37 +0100
+Subject: Re: GRUB 2.04 freeze date announcement
+To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <CAEaD8JOh1y_huXu4PcGm--Pr394m3YBGBcFOxwX3nfP6WgAU7Q@mail.gmail.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+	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
+	scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <39b2049a-fe66-72af-7e28-de8bc2d9cbb7@physik.fu-berlin.de>
+Date: Fri, 1 Mar 2019 12:35:36 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.5.1
 MIME-Version: 1.0
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 1 Mar 2019 12:31:40 +0100
-Message-ID: <CAEaD8JOh1y_huXu4PcGm--Pr394m3YBGBcFOxwX3nfP6WgAU7Q@mail.gmail.com>
-Subject: GRUB 2.04 freeze date announcement
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000debd8d058306c0ea"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::52a
+In-Reply-To: <CAEaD8JOh1y_huXu4PcGm--Pr394m3YBGBcFOxwX3nfP6WgAU7Q@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 160.45.32.140
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -59,45 +96,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Mar 2019 11:31:59 -0000
+X-List-Received-Date: Fri, 01 Mar 2019 11:35:42 -0000
 
---000000000000debd8d058306c0ea
-Content-Type: text/plain; charset="UTF-8"
+Hi Vladimir!
 
-Hello everyone!
+On 3/1/19 12:31 PM, Vladimir 'phcoder' Serbinenko wrote:
+> We are happy to announce that the upcoming release of Grub 2.04 is expected in March. In order to prepare the release we would freeze on Monday, March 11, 23:59:59 UTC. From that point no new features are accepted unless there is a very good reason to. We will still accept bugfixes. In fact we kindly ask to test systems and features you care about
 
-We are happy to announce that the upcoming release of Grub 2.04 is expected
-in March. In order to prepare the release we would freeze on Monday, March
-11, 23:59:59 UTC. From that point no new features are accepted unless there
-is a very good reason to. We will still accept bugfixes. In fact we kindly
-ask to test systems and features you care about
+Those are fantastic news. I will hurry up then to post an updated
+version of my sparc64 build fix so that it can land in version 2.04
+such that GRUB will build fine on sparc64 targets without any additional
+patches.
 
-All the best from  GRUB maintainers team
+Really looking forward to this release!
 
---000000000000debd8d058306c0ea
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Adrian
 
-<div dir=3D"ltr"><span id=3D"inbox-inbox-docs-internal-guid-92304d28-7fff-b=
-0f1-22c5-983dc8f38f07"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:=
-0pt;margin-bottom:0pt"><span style=3D"font-size:10pt;font-family:Roboto;col=
-or:rgb(38,50,56);background-color:transparent;font-variant-numeric:normal;f=
-ont-variant-east-asian:normal;vertical-align:baseline;white-space:pre-wrap"=
->Hello everyone!</span></p><p dir=3D"ltr" style=3D"line-height:1.38;margin-=
-top:0pt;margin-bottom:0pt"><span style=3D"font-size:10pt;font-family:Roboto=
-;color:rgb(38,50,56);background-color:transparent;font-variant-numeric:norm=
-al;font-variant-east-asian:normal;vertical-align:baseline;white-space:pre-w=
-rap">We are happy to announce that the upcoming release of Grub 2.04 is exp=
-ected in March. In order to prepare the release we would freeze on Monday, =
-March 11, 23:59:59 UTC. From that point no new features are accepted unless=
- there is a very good reason to. We will still accept bugfixes. In fact we =
-kindly ask to test systems and features you care about</span></p><br><p dir=
-=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt"><span =
-style=3D"font-size:10pt;font-family:Roboto;color:rgb(38,50,56);background-c=
-olor:transparent;font-variant-numeric:normal;font-variant-east-asian:normal=
-;vertical-align:baseline;white-space:pre-wrap">All the best from =C2=A0GRUB=
- maintainers team</span></p></span><br class=3D"inbox-inbox-Apple-interchan=
-ge-newline"></div>
-
---000000000000debd8d058306c0ea--
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
