@@ -1,39 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1gzgKK-0003wM-96
-	for mharc-grub-devel@gnu.org; Fri, 01 Mar 2019 06:27:40 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:34823)
+	id 1gzgOV-0005PR-DU
+	for mharc-grub-devel@gnu.org; Fri, 01 Mar 2019 06:31:59 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:35573)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gzgKJ-0003wG-49
-	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:27:39 -0500
+	(envelope-from <phcoder@gmail.com>) id 1gzgOU-0005PL-8c
+	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:31:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1gzgKI-0000BK-BF
-	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:27:39 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:38550)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1gzgKH-00005J-U4
-	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:27:38 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45658 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1897917AbfCAL1c (ORCPT <rfc822;grub-devel@gnu.org>);
-	Fri, 1 Mar 2019 12:27:32 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Fri, 1 Mar 2019 12:27:29 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: cjwatson@ubuntu.com,
-	The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v2 1/1] osdep/freebsd: Fix partition calculation for EBR
-	entries
-Message-ID: <20190301112729.4lr3hi33f6fhmkhd@tomti.i.net-space.pl>
-References: <20190226183946.zifu3bsnjsnruql5@riva.ucam.org>
-	<20190226184014.ntj6u6wekiybecxc@riva.ucam.org>
+	(envelope-from <phcoder@gmail.com>) id 1gzgOR-0003V6-QI
+	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:31:57 -0500
+Received: from mail-ed1-x52a.google.com ([2a00:1450:4864:20::52a]:43348)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1gzgOR-0003Tq-FH
+	for grub-devel@gnu.org; Fri, 01 Mar 2019 06:31:55 -0500
+Received: by mail-ed1-x52a.google.com with SMTP id m35so19685214ede.10
+	for <grub-devel@gnu.org>; Fri, 01 Mar 2019 03:31:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=4OLbjL1drf3eJe9umTT3hl2YpwRRC5WnKaGSlZIJYek=;
+	b=PKHnz7DSZUmnUdbMKpq4N2yjBcv9todcXsycKYF9tfQIiNuYr3LQG5STOdvDLK4Vjj
+	dlCjleKKmX5Z/G0bZMu3AmQLIS8w2qWkmrPzLM0p4ZI+zHNdoyscC8wi1FWFA95YC/nO
+	JGSqV+L+sXTJw0SY0PJ6TffCLxfCbeZLOrhYGvty0GJSj/BEdWHgXI9A+FSbplJnRGHf
+	ybUV9Zo4Zxlj/RCX0+WDcwZlea1asg3K4VCdRqWjItCBfzrDvk59j7Sfw5EJnYpDKiIw
+	B9H8ABeRoLaNM3bitSwCSfg+fmHbalh6FXDqfoVjuge9IuFTWbs5mLTQELKMW/+/nSFG
+	vrAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=4OLbjL1drf3eJe9umTT3hl2YpwRRC5WnKaGSlZIJYek=;
+	b=qIW7Oo3PUR3UFN+yuHTIsOL6MhC3633itWm0CNzXs1qHbhFgLy4iTMxsEH+I+PaSiI
+	W0uhzGV0frOEQE8YyLPThJcqJAFnKUmg/HD/YAMhb5rxdAzdFsDlnNYj0+XZPafduEYW
+	EKOkwTBnJSvHc35TR1lQTGrl9KRxKSgwtgaPUFevS7PXnpfVcHSIL0Ujubpu+sRLSrjX
+	jZpkWFSPH96mPy2jQLJMHk3VyruyoX1J8n/p74Op8rJ/K7ybWwPwMq2fCcGiAkV5P0uB
+	gQmEl26WVDZZVwUzV6ENAgOvicsWuLwnF82VQ2OPTKKNCt3+GAMN+/6apCKET5YWjDJT
+	O4gA==
+X-Gm-Message-State: APjAAAUCI5XTsi2mpmUUDI1AhsU0bw9yrSyBH4t/cfyu8DUxMRl4O5nt
+	T43LCBw1tnsJNAF5vIF0eyTVTE4h3wC29rVoH5kmow==
+X-Google-Smtp-Source: APXvYqxoZGTX+owawlt7i7L4FK/gcFb4GANkjI5P3eGVYtaRtX1Yj15IM6OQTQpHZSMxZ31pBEsg24PcLNckCRCPcvs=
+X-Received: by 2002:a50:be42:: with SMTP id b2mr3840249edi.78.1551439912417;
+	Fri, 01 Mar 2019 03:31:52 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20190226184014.ntj6u6wekiybecxc@riva.ucam.org>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Fri, 1 Mar 2019 12:31:40 +0100
+Message-ID: <CAEaD8JOh1y_huXu4PcGm--Pr394m3YBGBcFOxwX3nfP6WgAU7Q@mail.gmail.com>
+Subject: GRUB 2.04 freeze date announcement
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="000000000000debd8d058306c0ea"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::52a
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,18 +59,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 01 Mar 2019 11:27:39 -0000
+X-List-Received-Date: Fri, 01 Mar 2019 11:31:59 -0000
 
-On Tue, Feb 26, 2019 at 06:40:14PM +0000, James Clarke wrote:
-> For EBR partitions, "start" is the relative starting sector of the EBR
-> header itself, whereas "offset" is the relative starting byte of the
-> partition's contents, excluding the EBR header and any padding. Thus we
-> must use "offset", and divide by the sector size to convert to sectors.
->
-> Signed-off-by: James Clarke <jrtc27@jrtc27.com>
-> Reviewed-by: Colin Watson <cjwatson@ubuntu.com>
+--000000000000debd8d058306c0ea
+Content-Type: text/plain; charset="UTF-8"
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Hello everyone!
 
-Daniel
+We are happy to announce that the upcoming release of Grub 2.04 is expected
+in March. In order to prepare the release we would freeze on Monday, March
+11, 23:59:59 UTC. From that point no new features are accepted unless there
+is a very good reason to. We will still accept bugfixes. In fact we kindly
+ask to test systems and features you care about
+
+All the best from  GRUB maintainers team
+
+--000000000000debd8d058306c0ea
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><span id=3D"inbox-inbox-docs-internal-guid-92304d28-7fff-b=
+0f1-22c5-983dc8f38f07"><p dir=3D"ltr" style=3D"line-height:1.38;margin-top:=
+0pt;margin-bottom:0pt"><span style=3D"font-size:10pt;font-family:Roboto;col=
+or:rgb(38,50,56);background-color:transparent;font-variant-numeric:normal;f=
+ont-variant-east-asian:normal;vertical-align:baseline;white-space:pre-wrap"=
+>Hello everyone!</span></p><p dir=3D"ltr" style=3D"line-height:1.38;margin-=
+top:0pt;margin-bottom:0pt"><span style=3D"font-size:10pt;font-family:Roboto=
+;color:rgb(38,50,56);background-color:transparent;font-variant-numeric:norm=
+al;font-variant-east-asian:normal;vertical-align:baseline;white-space:pre-w=
+rap">We are happy to announce that the upcoming release of Grub 2.04 is exp=
+ected in March. In order to prepare the release we would freeze on Monday, =
+March 11, 23:59:59 UTC. From that point no new features are accepted unless=
+ there is a very good reason to. We will still accept bugfixes. In fact we =
+kindly ask to test systems and features you care about</span></p><br><p dir=
+=3D"ltr" style=3D"line-height:1.38;margin-top:0pt;margin-bottom:0pt"><span =
+style=3D"font-size:10pt;font-family:Roboto;color:rgb(38,50,56);background-c=
+olor:transparent;font-variant-numeric:normal;font-variant-east-asian:normal=
+;vertical-align:baseline;white-space:pre-wrap">All the best from =C2=A0GRUB=
+ maintainers team</span></p></span><br class=3D"inbox-inbox-Apple-interchan=
+ge-newline"></div>
+
+--000000000000debd8d058306c0ea--
 
