@@ -1,33 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h1ujJ-0001jr-Lr
-	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:41 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:58997)
+	id 1h1ujL-0001m1-Gr
+	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:43 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:58982)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujF-0001gi-0u
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:37 -0500
+	(envelope-from <andre.przywara@arm.com>) id 1h1ujD-0001fM-QA
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujE-0005Ar-45
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:37 -0500
-Received: from usa-sjc-mx-foss1.foss.arm.com ([217.140.101.70]:43468
+	(envelope-from <andre.przywara@arm.com>) id 1h1ujC-000599-Is
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:35 -0500
+Received: from usa-sjc-mx-foss1.foss.arm.com ([217.140.101.70]:43462
 	helo=foss.arm.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujD-0005A6-R2
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:36 -0500
+	(envelope-from <andre.przywara@arm.com>) id 1h1ujC-00057D-8d
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:34 -0500
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C66EC1596;
-	Thu,  7 Mar 2019 07:14:34 -0800 (PST)
-Received: from donnerap.arm.com (donnerap.cambridge.arm.com [10.1.197.44])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 707BF3F706;
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 331B6EBD;
 	Thu,  7 Mar 2019 07:14:33 -0800 (PST)
+Received: from donnerap.arm.com (donnerap.cambridge.arm.com [10.1.197.44])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D11943F706;
+	Thu,  7 Mar 2019 07:14:31 -0800 (PST)
 From: Andre Przywara <andre.przywara@arm.com>
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: Vladimir Serbinenko <phcoder@gmail.com>,
 	Andrei Borzenkov <arvidjaar@gmail.com>,
 	Daniel Kiper <daniel.kiper@oracle.com>,
 	Mark Rutland <mark.rutland@arm.com>, grub-devel@gnu.org
-Subject: [PATCH v3 05/10] net: dhcp: make grub_net_process_dhcp take an
-	interface
-Date: Thu,  7 Mar 2019 15:14:11 +0000
-Message-Id: <20190307151416.49014-6-andre.przywara@arm.com>
+Subject: [PATCH v3 04/10] net: dhcp: refactor DHCP packet transmission into
+	separate function
+Date: Thu,  7 Mar 2019 15:14:10 +0000
+Message-Id: <20190307151416.49014-5-andre.przywara@arm.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20190307151416.49014-1-andre.przywara@arm.com>
 References: <20190307151416.49014-1-andre.przywara@arm.com>
@@ -44,104 +44,215 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Mar 2019 15:14:38 -0000
+X-List-Received-Date: Thu, 07 Mar 2019 15:14:42 -0000
 
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 
-Change the interface of the function dealing with incoming BOOTP packets
-to take an interface instead of a card, to allow more fine per-interface
-state (timeout, handshake state) later on.
-Use the opportunity to clean up the code a bit.
+In contrast to BOOTP, DHCP uses a 4-way handshake, so requires to send
+packets more often.
+
+Refactor the generation and sending of the BOOTREQUEST packet into a
+separate function, so that future code can more easily reuse this.
 
 Signed-off-by: Andre Przywara <andre.przywara@arm.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/net/bootp.c | 29 ++++++++++++++---------------
- grub-core/net/ip.c    |  2 +-
- include/grub/net.h    |  2 +-
- 3 files changed, 16 insertions(+), 17 deletions(-)
+ grub-core/net/bootp.c | 146 +++++++++++++++++++++++-------------------
+ 1 file changed, 81 insertions(+), 65 deletions(-)
 
 diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index 1a7cd672b..5bb5b3d27 100644
+index 860d9c80d..1a7cd672b 100644
 --- a/grub-core/net/bootp.c
 +++ b/grub-core/net/bootp.c
-@@ -395,12 +395,19 @@ out:
-   return err;
+@@ -31,6 +31,8 @@ enum
+   GRUB_DHCP_OPT_OVERLOAD_SNAME = 2,
+ };
+ 
++#define GRUB_BOOTP_MAX_OPTIONS_SIZE 64
++
+ static const void *
+ find_dhcp_option (const struct grub_net_bootp_packet *bp, grub_size_t size,
+ 		  grub_uint8_t opt_code, grub_uint8_t *opt_len)
+@@ -322,6 +324,77 @@ grub_net_configure_by_dhcp_ack (const char *name,
+   return inter;
  }
  
-+/*
-+ * This is called directly from net/ip.c:handle_dgram(), because those
-+ * BOOTP/DHCP packets are a bit special due to their improper
-+ * sender/receiver IP fields.
-+ */
++static grub_err_t
++send_dhcp_packet (struct grub_net_network_level_interface *iface)
++{
++  grub_err_t err;
++  struct grub_net_bootp_packet *pack;
++  struct grub_datetime date;
++  grub_int32_t t = 0;
++  struct grub_net_buff *nb;
++  struct udphdr *udph;
++  grub_net_network_level_address_t target;
++  grub_net_link_level_address_t ll_target;
++
++  nb = grub_netbuff_alloc (sizeof (*pack) + GRUB_BOOTP_MAX_OPTIONS_SIZE + 128);
++  if (!nb)
++    return grub_errno;
++
++  err = grub_netbuff_reserve (nb, sizeof (*pack) + GRUB_BOOTP_MAX_OPTIONS_SIZE + 128);
++  if (err)
++    goto out;
++
++  err = grub_netbuff_push (nb, GRUB_BOOTP_MAX_OPTIONS_SIZE);
++  if (err)
++    goto out;
++
++  grub_memset (nb->data, 0, GRUB_BOOTP_MAX_OPTIONS_SIZE);
++
++  err = grub_netbuff_push (nb, sizeof (*pack));
++  if (err)
++    goto out;
++
++  pack = (void *) nb->data;
++  grub_memset (pack, 0, sizeof (*pack));
++  pack->opcode = 1;
++  pack->hw_type = 1;
++  pack->hw_len = 6;
++  err = grub_get_datetime (&date);
++  if (err || !grub_datetime2unixtime (&date, &t))
++    {
++      grub_errno = GRUB_ERR_NONE;
++      t = 0;
++    }
++  pack->seconds = grub_cpu_to_be16 (t);
++  pack->ident = grub_cpu_to_be32 (t);
++
++  grub_memcpy (&pack->mac_addr, &iface->hwaddress.mac, 6);
++
++  grub_netbuff_push (nb, sizeof (*udph));
++
++  udph = (struct udphdr *) nb->data;
++  udph->src = grub_cpu_to_be16_compile_time (68);
++  udph->dst = grub_cpu_to_be16_compile_time (67);
++  udph->chksum = 0;
++  udph->len = grub_cpu_to_be16 (nb->tail - nb->data);
++  target.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
++  target.ipv4 = 0xffffffff;
++  err = grub_net_link_layer_resolve (iface, &target, &ll_target);
++  if (err)
++    goto out;
++
++  udph->chksum = grub_net_ip_transport_checksum (nb, GRUB_NET_IP_UDP,
++						 &iface->address,
++						 &target);
++
++  err = grub_net_send_ip_packet (iface, &target, &ll_target, nb,
++				 GRUB_NET_IP_UDP);
++
++out:
++  grub_netbuff_free (nb);
++  return err;
++}
++
  void
  grub_net_process_dhcp (struct grub_net_buff *nb,
--		       struct grub_net_card *card)
-+		       struct grub_net_network_level_interface *iface)
- {
-   char *name;
--  struct grub_net_network_level_interface *inf;
-+  struct grub_net_card *card = iface->card;
-+  const struct grub_net_bootp_packet *bp = (const struct grub_net_bootp_packet *) nb->data;
-+  grub_size_t size = nb->tail - nb->data;
+ 		       struct grub_net_card *card)
+@@ -478,6 +551,7 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
+   unsigned j = 0;
+   int interval;
+   grub_err_t err;
++  unsigned i;
  
-   name = grub_xasprintf ("%s:dhcp", card->name);
-   if (!name)
-@@ -408,23 +415,15 @@ grub_net_process_dhcp (struct grub_net_buff *nb,
-       grub_print_error ();
-       return;
-     }
--  grub_net_configure_by_dhcp_ack (name, card,
--				  0, (const struct grub_net_bootp_packet *) nb->data,
--				  (nb->tail - nb->data), 0, 0, 0);
-+  grub_net_configure_by_dhcp_ack (name, card, 0, bp, size, 0, 0, 0);
-   grub_free (name);
-   if (grub_errno)
-     grub_print_error ();
-   else
--    {
--      FOR_NET_NETWORK_LEVEL_INTERFACES(inf)
--	if (grub_memcmp (inf->name, card->name, grub_strlen (card->name)) == 0
--	    && grub_memcmp (inf->name + grub_strlen (card->name),
--			    ":dhcp_tmp", sizeof (":dhcp_tmp") - 1) == 0)
--	  {
--	    grub_net_network_level_interface_unregister (inf);
--	    break;
--	  }
--    }
-+    if (grub_memcmp (iface->name, card->name, grub_strlen (card->name)) == 0 &&
-+	grub_memcmp (iface->name + grub_strlen (card->name),
-+			  ":dhcp_tmp", sizeof (":dhcp_tmp") - 1) == 0)
-+      grub_net_network_level_interface_unregister (iface);
- }
- 
- static char
-diff --git a/grub-core/net/ip.c b/grub-core/net/ip.c
-index 7c95cc746..ea5edf8f1 100644
---- a/grub-core/net/ip.c
-+++ b/grub-core/net/ip.c
-@@ -279,7 +279,7 @@ handle_dgram (struct grub_net_buff *nb,
- 	      && grub_memcmp (inf->hwaddress.mac, &bootp->mac_addr,
- 			      sizeof (inf->hwaddress.mac)) == 0)
+   FOR_NET_CARDS (card)
+   {
+@@ -506,7 +580,6 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
+     card->num_ifaces++;
+     if (!ifaces[j].name)
+       {
+-	unsigned i;
+ 	for (i = 0; i < j; i++)
+ 	  grub_free (ifaces[i].name);
+ 	grub_free (ifaces);
+@@ -524,78 +597,21 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
+   ifaces[0].prev = &grub_net_network_level_interfaces;
+   for (interval = 200; interval < 10000; interval *= 2)
+     {
+-      int done = 0;
++      int need_poll = 0;
+       for (j = 0; j < ncards; j++)
+ 	{
+-	  struct grub_net_bootp_packet *pack;
+-	  struct grub_datetime date;
+-	  grub_int32_t t = 0;
+-	  struct grub_net_buff *nb;
+-	  struct udphdr *udph;
+-	  grub_net_network_level_address_t target;
+-	  grub_net_link_level_address_t ll_target;
+-
+ 	  if (!ifaces[j].prev)
+ 	    continue;
+-	  nb = grub_netbuff_alloc (sizeof (*pack) + 64 + 128);
+-	  if (!nb)
+-	    {
+-	      grub_netbuff_free (nb);
+-	      return grub_errno;
+-	    }
+-	  err = grub_netbuff_reserve (nb, sizeof (*pack) + 64 + 128);
+-	  if (err)
+-	    {
+-	      grub_netbuff_free (nb);
+-	      return err;
+-	    }
+-	  err = grub_netbuff_push (nb, sizeof (*pack) + 64);
++
++	  err = send_dhcp_packet (&ifaces[j]);
+ 	  if (err)
  	    {
--	      grub_net_process_dhcp (nb, inf->card);
-+	      grub_net_process_dhcp (nb, inf);
- 	      grub_netbuff_free (nb);
- 	      return GRUB_ERR_NONE;
+-	      grub_netbuff_free (nb);
+-	      return err;
++	      grub_print_error ();
++	      continue;
  	    }
-diff --git a/include/grub/net.h b/include/grub/net.h
-index 0c7286bd2..3f649d753 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -475,7 +475,7 @@ grub_net_add_ipv4_local (struct grub_net_network_level_interface *inf,
- 
- void
- grub_net_process_dhcp (struct grub_net_buff *nb,
--		       struct grub_net_card *card);
-+		       struct grub_net_network_level_interface *iface);
- 
- int
- grub_net_hwaddr_cmp (const grub_net_link_level_address_t *a,
+-	  pack = (void *) nb->data;
+-	  done = 1;
+-	  grub_memset (pack, 0, sizeof (*pack) + 64);
+-	  pack->opcode = 1;
+-	  pack->hw_type = 1;
+-	  pack->hw_len = 6;
+-	  err = grub_get_datetime (&date);
+-	  if (err || !grub_datetime2unixtime (&date, &t))
+-	    {
+-	      grub_errno = GRUB_ERR_NONE;
+-	      t = 0;
+-	    }
+-	  pack->ident = grub_cpu_to_be32 (t);
+-	  pack->seconds = grub_cpu_to_be16 (t);
+-
+-	  grub_memcpy (&pack->mac_addr, &ifaces[j].hwaddress.mac, 6); 
+-
+-	  grub_netbuff_push (nb, sizeof (*udph));
+-
+-	  udph = (struct udphdr *) nb->data;
+-	  udph->src = grub_cpu_to_be16_compile_time (68);
+-	  udph->dst = grub_cpu_to_be16_compile_time (67);
+-	  udph->chksum = 0;
+-	  udph->len = grub_cpu_to_be16 (nb->tail - nb->data);
+-	  target.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+-	  target.ipv4 = 0xffffffff;
+-	  err = grub_net_link_layer_resolve (&ifaces[j], &target, &ll_target);
+-	  if (err)
+-	    return err;
+-
+-	  udph->chksum = grub_net_ip_transport_checksum (nb, GRUB_NET_IP_UDP,
+-							 &ifaces[j].address,
+-							 &target);
+-
+-	  err = grub_net_send_ip_packet (&ifaces[j], &target, &ll_target, nb,
+-					 GRUB_NET_IP_UDP);
+-	  grub_netbuff_free (nb);
+-	  if (err)
+-	    return err;
++	  need_poll = 1;
+ 	}
+-      if (!done)
++      if (!need_poll)
+ 	break;
+       grub_net_poll_cards (interval, 0);
+     }
 -- 
 2.17.1
 
