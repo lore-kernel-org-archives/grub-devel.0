@@ -1,33 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h1ujL-0001m1-Gr
-	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:43 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:58982)
+	id 1h1ujM-0001n1-9u
+	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:44 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:59021)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujD-0001fM-QA
+	(envelope-from <andre.przywara@arm.com>) id 1h1ujI-0001in-Jq
 	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:41 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujC-000599-Is
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:35 -0500
-Received: from usa-sjc-mx-foss1.foss.arm.com ([217.140.101.70]:43462
+	(envelope-from <andre.przywara@arm.com>) id 1h1ujH-0005D6-PR
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:40 -0500
+Received: from usa-sjc-mx-foss1.foss.arm.com ([217.140.101.70]:43488
 	helo=foss.arm.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujC-00057D-8d
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:34 -0500
+	(envelope-from <andre.przywara@arm.com>) id 1h1ujH-0005Ce-Fg
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:39 -0500
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 331B6EBD;
-	Thu,  7 Mar 2019 07:14:33 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 056C01596;
+	Thu,  7 Mar 2019 07:14:38 -0800 (PST)
 Received: from donnerap.arm.com (donnerap.cambridge.arm.com [10.1.197.44])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D11943F706;
-	Thu,  7 Mar 2019 07:14:31 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A35C53F706;
+	Thu,  7 Mar 2019 07:14:36 -0800 (PST)
 From: Andre Przywara <andre.przywara@arm.com>
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: Vladimir Serbinenko <phcoder@gmail.com>,
 	Andrei Borzenkov <arvidjaar@gmail.com>,
 	Daniel Kiper <daniel.kiper@oracle.com>,
 	Mark Rutland <mark.rutland@arm.com>, grub-devel@gnu.org
-Subject: [PATCH v3 04/10] net: dhcp: refactor DHCP packet transmission into
-	separate function
-Date: Thu,  7 Mar 2019 15:14:10 +0000
-Message-Id: <20190307151416.49014-5-andre.przywara@arm.com>
+Subject: [PATCH v3 07/10] net: dhcp: use DHCP options for name and bootfile
+Date: Thu,  7 Mar 2019 15:14:13 +0000
+Message-Id: <20190307151416.49014-8-andre.przywara@arm.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20190307151416.49014-1-andre.przywara@arm.com>
 References: <20190307151416.49014-1-andre.przywara@arm.com>
@@ -44,215 +43,149 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Mar 2019 15:14:42 -0000
+X-List-Received-Date: Thu, 07 Mar 2019 15:14:41 -0000
 
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 
-In contrast to BOOTP, DHCP uses a 4-way handshake, so requires to send
-packets more often.
+The BOOTP RFC describes the boot file name and the server name as being
+part of the integral BOOTP data structure, with some limits on the size
+of them.
+DHCP extends this by allowing them to be separate DHCP options, which is
+more flexible.
 
-Refactor the generation and sending of the BOOTREQUEST packet into a
-separate function, so that future code can more easily reuse this.
+Teach the code dealing with those fields to check for those DHCP options
+first and use this information, if provided. We fall back to using the
+BOOTP information if those options are not used.
 
 Signed-off-by: Andre Przywara <andre.przywara@arm.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/net/bootp.c | 146 +++++++++++++++++++++++-------------------
- 1 file changed, 81 insertions(+), 65 deletions(-)
+ grub-core/net/bootp.c | 72 +++++++++++++++++++++++++++++++------------
+ include/grub/net.h    |  2 ++
+ 2 files changed, 54 insertions(+), 20 deletions(-)
 
 diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index 860d9c80d..1a7cd672b 100644
+index 2fb79d162..bfde6ef10 100644
 --- a/grub-core/net/bootp.c
 +++ b/grub-core/net/bootp.c
-@@ -31,6 +31,8 @@ enum
-   GRUB_DHCP_OPT_OVERLOAD_SNAME = 2,
- };
+@@ -168,7 +168,9 @@ grub_net_configure_by_dhcp_ack (const char *name,
+   int mask = -1;
+   char server_ip[sizeof ("xxx.xxx.xxx.xxx")];
+   const grub_uint8_t *opt;
+-  grub_uint8_t opt_len;
++  grub_uint8_t opt_len, overload = 0;
++  const char *boot_file = 0, *server_name = 0;
++  grub_size_t boot_file_len, server_name_len;
  
-+#define GRUB_BOOTP_MAX_OPTIONS_SIZE 64
-+
- static const void *
- find_dhcp_option (const struct grub_net_bootp_packet *bp, grub_size_t size,
- 		  grub_uint8_t opt_code, grub_uint8_t *opt_len)
-@@ -322,6 +324,77 @@ grub_net_configure_by_dhcp_ack (const char *name,
-   return inter;
- }
+   addr.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
+   addr.ipv4 = bp->your_ip;
+@@ -187,9 +189,36 @@ grub_net_configure_by_dhcp_ack (const char *name,
+   if (!inter)
+     return 0;
  
-+static grub_err_t
-+send_dhcp_packet (struct grub_net_network_level_interface *iface)
-+{
-+  grub_err_t err;
-+  struct grub_net_bootp_packet *pack;
-+  struct grub_datetime date;
-+  grub_int32_t t = 0;
-+  struct grub_net_buff *nb;
-+  struct udphdr *udph;
-+  grub_net_network_level_address_t target;
-+  grub_net_link_level_address_t ll_target;
+-  if (size > OFFSET_OF (boot_file, bp))
+-    grub_env_set_net_property (name, "boot_file", bp->boot_file,
+-                               sizeof (bp->boot_file));
++  opt = find_dhcp_option (bp, size, GRUB_NET_DHCP_OVERLOAD, &opt_len);
++  if (opt && opt_len == 1)
++    overload = *opt;
 +
-+  nb = grub_netbuff_alloc (sizeof (*pack) + GRUB_BOOTP_MAX_OPTIONS_SIZE + 128);
-+  if (!nb)
-+    return grub_errno;
-+
-+  err = grub_netbuff_reserve (nb, sizeof (*pack) + GRUB_BOOTP_MAX_OPTIONS_SIZE + 128);
-+  if (err)
-+    goto out;
-+
-+  err = grub_netbuff_push (nb, GRUB_BOOTP_MAX_OPTIONS_SIZE);
-+  if (err)
-+    goto out;
-+
-+  grub_memset (nb->data, 0, GRUB_BOOTP_MAX_OPTIONS_SIZE);
-+
-+  err = grub_netbuff_push (nb, sizeof (*pack));
-+  if (err)
-+    goto out;
-+
-+  pack = (void *) nb->data;
-+  grub_memset (pack, 0, sizeof (*pack));
-+  pack->opcode = 1;
-+  pack->hw_type = 1;
-+  pack->hw_len = 6;
-+  err = grub_get_datetime (&date);
-+  if (err || !grub_datetime2unixtime (&date, &t))
++  opt = find_dhcp_option (bp, size, GRUB_NET_DHCP_TFTP_SERVER_NAME, &opt_len);
++  if (opt && opt_len)
 +    {
-+      grub_errno = GRUB_ERR_NONE;
-+      t = 0;
++      server_name = (const char *) opt;
++      server_name_len = opt_len;
 +    }
-+  pack->seconds = grub_cpu_to_be16 (t);
-+  pack->ident = grub_cpu_to_be32 (t);
++  else if (size > OFFSET_OF (server_name, bp) && !(overload & GRUB_DHCP_OPT_OVERLOAD_SNAME) &&
++          bp->server_name[0])
++    {
++      server_name = bp->server_name;
++      server_name_len = sizeof (bp->server_name);
++    }
 +
-+  grub_memcpy (&pack->mac_addr, &iface->hwaddress.mac, 6);
++  opt = find_dhcp_option (bp, size, GRUB_NET_DHCP_BOOTFILE_NAME, &opt_len);
++  if (opt && opt_len)
++    {
++      boot_file = (const char *) opt;
++      boot_file_len = opt_len;
++    }
++  else if (size > OFFSET_OF (boot_file, bp) && !(overload && GRUB_DHCP_OPT_OVERLOAD_FILE) &&
++          bp->boot_file[0])
++    {
++      boot_file = bp->boot_file;
++      boot_file_len = sizeof (bp->boot_file);
++    }
 +
-+  grub_netbuff_push (nb, sizeof (*udph));
-+
-+  udph = (struct udphdr *) nb->data;
-+  udph->src = grub_cpu_to_be16_compile_time (68);
-+  udph->dst = grub_cpu_to_be16_compile_time (67);
-+  udph->chksum = 0;
-+  udph->len = grub_cpu_to_be16 (nb->tail - nb->data);
-+  target.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
-+  target.ipv4 = 0xffffffff;
-+  err = grub_net_link_layer_resolve (iface, &target, &ll_target);
-+  if (err)
-+    goto out;
-+
-+  udph->chksum = grub_net_ip_transport_checksum (nb, GRUB_NET_IP_UDP,
-+						 &iface->address,
-+						 &target);
-+
-+  err = grub_net_send_ip_packet (iface, &target, &ll_target, nb,
-+				 GRUB_NET_IP_UDP);
-+
-+out:
-+  grub_netbuff_free (nb);
-+  return err;
-+}
-+
- void
- grub_net_process_dhcp (struct grub_net_buff *nb,
- 		       struct grub_net_card *card)
-@@ -478,6 +551,7 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
-   unsigned j = 0;
-   int interval;
-   grub_err_t err;
-+  unsigned i;
- 
-   FOR_NET_CARDS (card)
-   {
-@@ -506,7 +580,6 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
-     card->num_ifaces++;
-     if (!ifaces[j].name)
-       {
--	unsigned i;
- 	for (i = 0; i < j; i++)
- 	  grub_free (ifaces[i].name);
- 	grub_free (ifaces);
-@@ -524,78 +597,21 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
-   ifaces[0].prev = &grub_net_network_level_interfaces;
-   for (interval = 200; interval < 10000; interval *= 2)
+   if (bp->server_ip)
      {
--      int done = 0;
-+      int need_poll = 0;
-       for (j = 0; j < ncards; j++)
- 	{
--	  struct grub_net_bootp_packet *pack;
--	  struct grub_datetime date;
--	  grub_int32_t t = 0;
--	  struct grub_net_buff *nb;
--	  struct udphdr *udph;
--	  grub_net_network_level_address_t target;
--	  grub_net_link_level_address_t ll_target;
--
- 	  if (!ifaces[j].prev)
- 	    continue;
--	  nb = grub_netbuff_alloc (sizeof (*pack) + 64 + 128);
--	  if (!nb)
--	    {
--	      grub_netbuff_free (nb);
--	      return grub_errno;
--	    }
--	  err = grub_netbuff_reserve (nb, sizeof (*pack) + 64 + 128);
--	  if (err)
--	    {
--	      grub_netbuff_free (nb);
--	      return err;
--	    }
--	  err = grub_netbuff_push (nb, sizeof (*pack) + 64);
-+
-+	  err = send_dhcp_packet (&ifaces[j]);
- 	  if (err)
- 	    {
--	      grub_netbuff_free (nb);
--	      return err;
-+	      grub_print_error ();
-+	      continue;
- 	    }
--	  pack = (void *) nb->data;
--	  done = 1;
--	  grub_memset (pack, 0, sizeof (*pack) + 64);
--	  pack->opcode = 1;
--	  pack->hw_type = 1;
--	  pack->hw_len = 6;
--	  err = grub_get_datetime (&date);
--	  if (err || !grub_datetime2unixtime (&date, &t))
--	    {
--	      grub_errno = GRUB_ERR_NONE;
--	      t = 0;
--	    }
--	  pack->ident = grub_cpu_to_be32 (t);
--	  pack->seconds = grub_cpu_to_be16 (t);
--
--	  grub_memcpy (&pack->mac_addr, &ifaces[j].hwaddress.mac, 6); 
--
--	  grub_netbuff_push (nb, sizeof (*udph));
--
--	  udph = (struct udphdr *) nb->data;
--	  udph->src = grub_cpu_to_be16_compile_time (68);
--	  udph->dst = grub_cpu_to_be16_compile_time (67);
--	  udph->chksum = 0;
--	  udph->len = grub_cpu_to_be16 (nb->tail - nb->data);
--	  target.type = GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4;
--	  target.ipv4 = 0xffffffff;
--	  err = grub_net_link_layer_resolve (&ifaces[j], &target, &ll_target);
--	  if (err)
--	    return err;
--
--	  udph->chksum = grub_net_ip_transport_checksum (nb, GRUB_NET_IP_UDP,
--							 &ifaces[j].address,
--							 &target);
--
--	  err = grub_net_send_ip_packet (&ifaces[j], &target, &ll_target, nb,
--					 GRUB_NET_IP_UDP);
--	  grub_netbuff_free (nb);
--	  if (err)
--	    return err;
-+	  need_poll = 1;
- 	}
--      if (!done)
-+      if (!need_poll)
- 	break;
-       grub_net_poll_cards (interval, 0);
+       grub_snprintf (server_ip, sizeof (server_ip), "%d.%d.%d.%d",
+@@ -220,35 +249,38 @@ grub_net_configure_by_dhcp_ack (const char *name,
+       *device = grub_xasprintf ("tftp,%s", server_ip);
+       grub_print_error ();
      }
+-  if (size > OFFSET_OF (server_name, bp)
+-      && bp->server_name[0])
++
++  if (server_name)
+     {
+-      grub_env_set_net_property (name, "dhcp_server_name", bp->server_name,
+-                                 sizeof (bp->server_name));
++      grub_env_set_net_property (name, "dhcp_server_name", server_name, server_name_len);
+       if (is_def && !grub_net_default_server)
+ 	{
+-	  grub_net_default_server = grub_strdup (bp->server_name);
++	  grub_net_default_server = grub_strdup (server_name);
+ 	  grub_print_error ();
+ 	}
+       if (device && !*device)
+ 	{
+-	  *device = grub_xasprintf ("tftp,%s", bp->server_name);
++	  *device = grub_xasprintf ("tftp,%s", server_name);
+ 	  grub_print_error ();
+ 	}
+     }
+ 
+-  if (size > OFFSET_OF (boot_file, bp) && path)
++  if (boot_file)
+     {
+-      *path = grub_strndup (bp->boot_file, sizeof (bp->boot_file));
+-      grub_print_error ();
+-      if (*path)
++      grub_env_set_net_property (name, "boot_file", boot_file, boot_file_len);
++      if (path)
+ 	{
+-	  char *slash;
+-	  slash = grub_strrchr (*path, '/');
+-	  if (slash)
+-	    *slash = 0;
+-	  else
+-	    **path = 0;
++	  *path = grub_strndup (boot_file, boot_file_len);
++	  grub_print_error ();
++	  if (*path)
++	    {
++	      char *slash;
++	      slash = grub_strrchr (*path, '/');
++	      if (slash)
++		*slash = 0;
++	      else
++		**path = 0;
++	    }
+ 	}
+     }
+ 
+diff --git a/include/grub/net.h b/include/grub/net.h
+index a1138f5d4..f7b546446 100644
+--- a/include/grub/net.h
++++ b/include/grub/net.h
+@@ -460,6 +460,8 @@ enum
+     GRUB_NET_BOOTP_ROOT_PATH = 0x11,
+     GRUB_NET_BOOTP_EXTENSIONS_PATH = 0x12,
+     GRUB_NET_DHCP_OVERLOAD = 52,
++    GRUB_NET_DHCP_TFTP_SERVER_NAME = 66,
++    GRUB_NET_DHCP_BOOTFILE_NAME = 67,
+     GRUB_NET_BOOTP_END = 0xff
+   };
+ 
 -- 
 2.17.1
 
