@@ -1,32 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h1ujM-0001nj-PZ
-	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:44 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:59052)
+	id 1h1ujO-0001ol-1p
+	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:46 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:59062)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujK-0001l4-OA
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:43 -0500
+	(envelope-from <andre.przywara@arm.com>) id 1h1ujL-0001mC-OE
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujI-0005E1-Qc
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:42 -0500
-Received: from usa-sjc-mx-foss1.foss.arm.com ([217.140.101.70]:43494
+	(envelope-from <andre.przywara@arm.com>) id 1h1ujK-0005FR-N4
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:43 -0500
+Received: from usa-sjc-mx-foss1.foss.arm.com ([217.140.101.70]:43504
 	helo=foss.arm.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujI-0005DB-GF
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:40 -0500
+	(envelope-from <andre.przywara@arm.com>) id 1h1ujK-0005Ei-DL
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:42 -0500
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 993531684;
-	Thu,  7 Mar 2019 07:14:39 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 38B1D1596;
+	Thu,  7 Mar 2019 07:14:41 -0800 (PST)
 Received: from donnerap.arm.com (donnerap.cambridge.arm.com [10.1.197.44])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 42E503F706;
-	Thu,  7 Mar 2019 07:14:38 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D6DF23F706;
+	Thu,  7 Mar 2019 07:14:39 -0800 (PST)
 From: Andre Przywara <andre.przywara@arm.com>
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: Vladimir Serbinenko <phcoder@gmail.com>,
 	Andrei Borzenkov <arvidjaar@gmail.com>,
 	Daniel Kiper <daniel.kiper@oracle.com>,
 	Mark Rutland <mark.rutland@arm.com>, grub-devel@gnu.org
-Subject: [PATCH v3 08/10] net: dhcp: allow receiving DHCP OFFER and ACK packets
-Date: Thu,  7 Mar 2019 15:14:14 +0000
-Message-Id: <20190307151416.49014-9-andre.przywara@arm.com>
+Subject: [PATCH v3 09/10] net: dhcp: actually send out DHCPv4 DISCOVER and
+	REQUEST messages
+Date: Thu,  7 Mar 2019 15:14:15 +0000
+Message-Id: <20190307151416.49014-10-andre.przywara@arm.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20190307151416.49014-1-andre.przywara@arm.com>
 References: <20190307151416.49014-1-andre.przywara@arm.com>
@@ -43,145 +44,200 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Mar 2019 15:14:43 -0000
+X-List-Received-Date: Thu, 07 Mar 2019 15:14:44 -0000
 
 From: Andrei Borzenkov <arvidjaar@gmail.com>
 
-In respone to a BOOTREQUEST packet a BOOTP server would answer with a
-BOOTREPLY packet, which ends the conversation for good.
-DHCP uses a 4-way handshake, where the initial server respone is an OFFER,
-which has to be answered with REQUEST by the client again, only to be
-completed by an ACKNOWLEDGE packet from the server.
+Even though we were parsing some DHCP options sent by the server, so far
+we are only using the BOOTP 2-way handshake, even when talking to a DHCP
+server.
 
-Teach the grub_net_process_dhcp() function to deal with OFFER packets,
-and treat ACK packets the same es BOOTREPLY packets.
+Change this by actually sending out DHCP DISCOVER packets instead of the
+generic (mostly empty) BOOTP BOOTREQUEST packets.
+
+A pure BOOTP server would ignore the extra DHCP options in the DISCOVER
+packet and would just reply with a BOOTREPLY packet, which we also
+handle in the code.
 
 Signed-off-by: Andre Przywara <andre.przywara@arm.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/net/bootp.c | 78 +++++++++++++++++++++++++++++++++++--------
- include/grub/net.h    |  5 +++
- 2 files changed, 70 insertions(+), 13 deletions(-)
+ grub-core/net/bootp.c | 120 +++++++++++++++++++++++++++++++++++++++++-
+ include/grub/net.h    |   2 +
+ 2 files changed, 121 insertions(+), 1 deletion(-)
 
 diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index bfde6ef10..d0482a7d5 100644
+index d0482a7d5..63763aaab 100644
 --- a/grub-core/net/bootp.c
 +++ b/grub-core/net/bootp.c
-@@ -30,6 +30,21 @@ enum
-   GRUB_DHCP_OPT_OVERLOAD_FILE = 1,
-   GRUB_DHCP_OPT_OVERLOAD_SNAME = 2,
- };
-+enum
+@@ -25,6 +25,48 @@
+ #include <grub/net/udp.h>
+ #include <grub/datetime.h>
+ 
++struct grub_dhcp_discover_options
 +{
-+  GRUB_DHCP_MESSAGE_UNKNOWN,
-+  GRUB_DHCP_MESSAGE_DISCOVER,
-+  GRUB_DHCP_MESSAGE_OFFER,
-+  GRUB_DHCP_MESSAGE_REQUEST,
-+  GRUB_DHCP_MESSAGE_DECLINE,
-+  GRUB_DHCP_MESSAGE_ACK,
-+  GRUB_DHCP_MESSAGE_NAK,
-+  GRUB_DHCP_MESSAGE_RELEASE,
-+  GRUB_DHCP_MESSAGE_INFORM,
-+};
++  grub_uint8_t magic[4];
++  struct
++  {
++    grub_uint8_t code;
++    grub_uint8_t len;
++    grub_uint8_t data;
++  } GRUB_PACKED  message_type;
++  grub_uint8_t end;
++} GRUB_PACKED;
 +
-+/* Max timeout when waiting for BOOTP/DHCP reply */
-+#define GRUB_DHCP_MAX_PACKET_TIMEOUT 32
- 
- #define GRUB_BOOTP_MAX_OPTIONS_SIZE 64
- 
-@@ -443,22 +458,59 @@ grub_net_process_dhcp (struct grub_net_buff *nb,
-   struct grub_net_card *card = iface->card;
-   const struct grub_net_bootp_packet *bp = (const struct grub_net_bootp_packet *) nb->data;
-   grub_size_t size = nb->tail - nb->data;
-+  const grub_uint8_t *opt;
-+  grub_uint8_t opt_len, type;
-+  grub_uint32_t srv_id = 0;
++struct grub_dhcp_request_options
++{
++  grub_uint8_t magic[4];
++  struct
++  {
++    grub_uint8_t code;
++    grub_uint8_t len;
++    grub_uint8_t data;
++  } GRUB_PACKED  message_type;
++  struct
++  {
++    grub_uint8_t type;
++    grub_uint8_t len;
++    grub_uint32_t data;
++  } GRUB_PACKED 	server_identifier;
++  struct
++  {
++    grub_uint8_t type;
++    grub_uint8_t len;
++    grub_uint32_t data;
++  } GRUB_PACKED 	requested_ip;
++  struct
++  {
++    grub_uint8_t type;
++    grub_uint8_t len;
++    grub_uint8_t data[7];
++  } GRUB_PACKED 	parameter_request;
++  grub_uint8_t end;
++} GRUB_PACKED;
 +
-+  opt = find_dhcp_option (bp, size, GRUB_NET_DHCP_MESSAGE_TYPE, &opt_len);
-+  if (opt && opt_len == 1)
-+    type = *opt;
-+  else
-+    type = GRUB_DHCP_MESSAGE_UNKNOWN;
-+
-+  opt = find_dhcp_option (bp, size, GRUB_NET_DHCP_SERVER_IDENTIFIER, &opt_len);
-+  if (opt && opt_len == sizeof (srv_id))
-+    srv_id = grub_get_unaligned32 (opt);
+ enum
+ {
+   GRUB_DHCP_OPT_OVERLOAD_FILE = 1,
+@@ -43,6 +85,8 @@ enum
+   GRUB_DHCP_MESSAGE_INFORM,
+ };
  
--  name = grub_xasprintf ("%s:dhcp", card->name);
--  if (!name)
-+  /*
-+   * If we received BOOTP reply or DHCPACK, proceed with configuration.
-+   * Otherwise store offered address and server id for later processing
-+   * of DHCPACK.
-+   * xid and srv_id are stored in network order so do not need conversion.
-+   */
-+  if ((!iface->srv_id && type == GRUB_DHCP_MESSAGE_UNKNOWN)
-+      || (iface->srv_id && type == GRUB_DHCP_MESSAGE_ACK
-+	  && bp->ident == iface->xid
-+	  && srv_id == iface->srv_id))
-     {
--      grub_print_error ();
--      return;
-+      name = grub_xasprintf ("%s:dhcp", card->name);
-+      if (!name)
++#define GRUB_BOOTP_MAX_OPTIONS_SIZE 64
++
+ /* Max timeout when waiting for BOOTP/DHCP reply */
+ #define GRUB_DHCP_MAX_PACKET_TIMEOUT 32
+ 
+@@ -386,6 +430,64 @@ send_dhcp_packet (struct grub_net_network_level_interface *iface)
+   grub_net_network_level_address_t target;
+   grub_net_link_level_address_t ll_target;
+ 
++  static struct grub_dhcp_discover_options discover_options =
++    {
++      {
++	GRUB_NET_BOOTP_RFC1048_MAGIC_0,
++	GRUB_NET_BOOTP_RFC1048_MAGIC_1,
++	GRUB_NET_BOOTP_RFC1048_MAGIC_2,
++	GRUB_NET_BOOTP_RFC1048_MAGIC_3,
++      },
++      {
++	GRUB_NET_DHCP_MESSAGE_TYPE,
++	sizeof (discover_options.message_type.data),
++	GRUB_DHCP_MESSAGE_DISCOVER,
++      },
++      GRUB_NET_BOOTP_END,
++    };
++
++  static struct grub_dhcp_request_options request_options =
++    {
++      {
++	GRUB_NET_BOOTP_RFC1048_MAGIC_0,
++	GRUB_NET_BOOTP_RFC1048_MAGIC_1,
++	GRUB_NET_BOOTP_RFC1048_MAGIC_2,
++	GRUB_NET_BOOTP_RFC1048_MAGIC_3,
++      },
++      {
++	GRUB_NET_DHCP_MESSAGE_TYPE,
++	sizeof (request_options.message_type.data),
++	GRUB_DHCP_MESSAGE_REQUEST,
++      },
++      {
++	GRUB_NET_DHCP_SERVER_IDENTIFIER,
++	sizeof (request_options.server_identifier.data),
++	0,
++      },
++      {
++	GRUB_NET_DHCP_REQUESTED_IP_ADDRESS,
++	sizeof (request_options.requested_ip.data),
++	0,
++      },
++      {
++	GRUB_NET_DHCP_PARAMETER_REQUEST_LIST,
++	sizeof (request_options.parameter_request.data),
 +	{
-+	  grub_print_error ();
-+	  return;
-+	}
-+      grub_net_configure_by_dhcp_ack (name, card, 0, bp, size, 0, 0, 0);
-+      grub_free (name);
-+      if (grub_errno)
-+	grub_print_error ();
-+      else
-+	grub_net_network_level_interface_unregister (iface);
-+    }
-+  else if (!iface->srv_id && type == GRUB_DHCP_MESSAGE_OFFER && srv_id)
-+    {
-+      iface->srv_id = srv_id;
-+      iface->my_ip = bp->your_ip;
-+      /* Reset retransmission timer */
-+      iface->dhcp_tmo = iface->dhcp_tmo_left = 1;
-+    }
-+  else if (iface->srv_id && type == GRUB_DHCP_MESSAGE_NAK
-+	   && bp->ident == iface->xid
-+	   && srv_id == iface->srv_id)
-+    {
-+      iface->xid = iface->srv_id = iface->my_ip = 0;
-+      /* Reset retransmission timer */
-+      iface->dhcp_tmo = iface->dhcp_tmo_left = 1;
-     }
--  grub_net_configure_by_dhcp_ack (name, card, 0, bp, size, 0, 0, 0);
--  grub_free (name);
--  if (grub_errno)
--    grub_print_error ();
--  else
--    if (grub_memcmp (iface->name, card->name, grub_strlen (card->name)) == 0 &&
--	grub_memcmp (iface->name + grub_strlen (card->name),
--			  ":dhcp_tmp", sizeof (":dhcp_tmp") - 1) == 0)
--      grub_net_network_level_interface_unregister (iface);
- }
++	  GRUB_NET_BOOTP_NETMASK,
++	  GRUB_NET_BOOTP_ROUTER,
++	  GRUB_NET_BOOTP_DNS,
++	  GRUB_NET_BOOTP_DOMAIN,
++	  GRUB_NET_BOOTP_HOSTNAME,
++	  GRUB_NET_BOOTP_ROOT_PATH,
++	  GRUB_NET_BOOTP_EXTENSIONS_PATH,
++	},
++      },
++      GRUB_NET_BOOTP_END,
++    };
++
++  COMPILE_TIME_ASSERT (sizeof (discover_options) <= GRUB_BOOTP_MAX_OPTIONS_SIZE);
++  COMPILE_TIME_ASSERT (sizeof (request_options) <= GRUB_BOOTP_MAX_OPTIONS_SIZE);
++
+   nb = grub_netbuff_alloc (sizeof (*pack) + GRUB_BOOTP_MAX_OPTIONS_SIZE + 128);
+   if (!nb)
+     return grub_errno;
+@@ -399,6 +501,19 @@ send_dhcp_packet (struct grub_net_network_level_interface *iface)
+     goto out;
  
- static char
+   grub_memset (nb->data, 0, GRUB_BOOTP_MAX_OPTIONS_SIZE);
++  if (!iface->srv_id)
++    {
++      grub_memcpy (nb->data, &discover_options, sizeof (discover_options));
++    }
++  else
++    {
++      struct grub_dhcp_request_options *ro = (struct grub_dhcp_request_options *) nb->data;
++
++      grub_memcpy (nb->data, &request_options, sizeof (request_options));
++      /* my_ip and srv_id are stored in network order so do not need conversion. */
++      grub_set_unaligned32 (&ro->server_identifier.data, iface->srv_id);
++      grub_set_unaligned32 (&ro->requested_ip.data, iface->my_ip);
++    }
+ 
+   err = grub_netbuff_push (nb, sizeof (*pack));
+   if (err)
+@@ -416,7 +531,10 @@ send_dhcp_packet (struct grub_net_network_level_interface *iface)
+       t = 0;
+     }
+   pack->seconds = grub_cpu_to_be16 (t);
+-  pack->ident = grub_cpu_to_be32 (t);
++  if (!iface->srv_id)
++    iface->xid = pack->ident = grub_cpu_to_be32 (t);
++  else
++    pack->ident = iface->xid;
+ 
+   grub_memcpy (&pack->mac_addr, &iface->hwaddress.mac, 6);
+ 
 diff --git a/include/grub/net.h b/include/grub/net.h
-index f7b546446..68a9f1311 100644
+index 68a9f1311..4a9069a14 100644
 --- a/include/grub/net.h
 +++ b/include/grub/net.h
-@@ -292,6 +292,9 @@ struct grub_net_network_level_interface
-   struct grub_net_bootp_packet *dhcp_ack;
-   grub_size_t dhcp_acklen;
-   grub_uint16_t vlantag;
-+  grub_uint32_t xid;      /* DHCPv4 transaction id */
-+  grub_uint32_t srv_id;   /* DHCPv4 server_identifier */
-+  grub_uint32_t my_ip;    /* DHCPv4 offered IP address */
-   unsigned dhcp_tmo_left; /* DHCPv4 running retransmission timeout */
-   unsigned dhcp_tmo;      /* DHCPv4 current retransmission timeout */
-   void *data;
-@@ -460,6 +463,8 @@ enum
+@@ -462,9 +462,11 @@ enum
+     GRUB_NET_BOOTP_DOMAIN = 0x0f,
      GRUB_NET_BOOTP_ROOT_PATH = 0x11,
      GRUB_NET_BOOTP_EXTENSIONS_PATH = 0x12,
++    GRUB_NET_DHCP_REQUESTED_IP_ADDRESS = 50,
      GRUB_NET_DHCP_OVERLOAD = 52,
-+    GRUB_NET_DHCP_MESSAGE_TYPE = 53,
-+    GRUB_NET_DHCP_SERVER_IDENTIFIER = 54,
+     GRUB_NET_DHCP_MESSAGE_TYPE = 53,
+     GRUB_NET_DHCP_SERVER_IDENTIFIER = 54,
++    GRUB_NET_DHCP_PARAMETER_REQUEST_LIST = 55,
      GRUB_NET_DHCP_TFTP_SERVER_NAME = 66,
      GRUB_NET_DHCP_BOOTFILE_NAME = 67,
      GRUB_NET_BOOTP_END = 0xff
