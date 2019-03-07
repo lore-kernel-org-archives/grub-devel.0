@@ -1,35 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h1ypO-00023E-2K
-	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2019 14:37:14 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:48710)
+	id 1h1zA0-000324-4E
+	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2019 14:58:32 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:54292)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h1ypJ-00020l-Ca
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 14:37:12 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1h1z9x-00031t-SR
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 14:58:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h1ypI-0008OK-C3
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 14:37:09 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:51685)
+	(envelope-from <dkiper@net-space.pl>) id 1h1z9w-0006rK-Oy
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 14:58:29 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:51727)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h1ypI-0008ME-04
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 14:37:08 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:56562 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h1z9w-0006qC-Ck
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 14:58:28 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:56582 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1000496AbfCGThF (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 7 Mar 2019 20:37:05 +0100
+	id S1000496AbfCGT6Z convert rfc822-to-quoted-printable (ORCPT
+	<rfc822;grub-devel@gnu.org>); Thu, 7 Mar 2019 20:58:25 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Thu, 7 Mar 2019 20:37:03 +0100
+Date: Thu, 7 Mar 2019 20:58:21 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
+To: =?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2] Makefile: Allow to set file systems modules for
-	default_payload.elf
-Message-ID: <20190307193703.c654detlaccqxfyv@tomti.i.net-space.pl>
-References: <c324b5cc-3bf0-21a5-c085-23cb8023708c@molgen.mpg.de>
+Subject: Re: [PATCH v2 2/2] Add new MSR modules (rdmsr/wrmsr)
+Message-ID: <20190307195821.6ufrwnt5dwtwv2tx@tomti.i.net-space.pl>
+References: <20190301171742.17396-1-jesusdf@gmail.com>
+	<20190301171742.17396-2-jesusdf@gmail.com>
+	<20190305110950.pnyso3klj2tkyrph@tomti.i.net-space.pl>
+	<5d8f9309-5ea6-4cdc-5105-ea3aedbc348b@gmail.com>
+	<20190306103246.pkamttlk5gbsqcxv@tomti.i.net-space.pl>
+	<CAPo7o_5d2rsb13+iVopwtcZJGYWK1uHzJn21_ece747Jw56Qzw@mail.gmail.com>
+	<20190306143057.gkthocy5t6ojbzks@tomti.i.net-space.pl>
+	<a6ffa3f8-a95d-b944-527d-b012614694c7@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <c324b5cc-3bf0-21a5-c085-23cb8023708c@molgen.mpg.de>
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+In-Reply-To: <a6ffa3f8-a95d-b944-527d-b012614694c7@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -44,69 +51,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Mar 2019 19:37:12 -0000
+X-List-Received-Date: Thu, 07 Mar 2019 19:58:30 -0000
 
-On Thu, Mar 07, 2019 at 12:16:06PM +0100, Paul Menzel wrote:
-> Date: Wed Mar 6 08:14:28 2019 +0100
->
-> By default all file system modules are added to the GRUB coreboot
-> payload `default_payload.elf`. This makes the image quite big,
-> especially as often not all modules are needed.
->
-> Introduce the variable `FS_PAYLOAD_MODULES`, which can be used to
-> explicitly set file systems modules to be added.
->
->     $ make default_payload.elf
->     test -f default_payload.elf && rm default_payload.elf || true
->     pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o default_payload.elf --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu affs afs bfs btrfs cbfs cpio cpio_be exfat ext2 f2fs fat hfs hfsplus iso9660 jfs minix minix2 minix2_be minix3 minix3_be minix_be newc nilfs2 ntfs odc procfs reiserfs romfs sfs squash4 tar udf ufs1 ufs1_be ufs2 xfs zfs password_pbkdf2 ' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=./coreboot.cfg
->     $ ls -l default_payload.elf
->     -rw-rw---- 1 joey joey 1199568 Mar  6 13:58 default_payload.elf
->
->     $ make default_payload.elf FS_PAYLOAD_MODULES="" # ext2 already in `--modules`
->     test -f default_payload.elf && rm default_payload.elf || true
->     pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o default_payload.elf --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu  password_pbkdf2 ' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=./coreboot.cfg
->     $ ls -l default_payload.elf
->     -rw-rw---- 1 joey joey 832976 Mar  7 12:13 default_payload.elf
->
-> So, the resulting payload size is around 370 kB smaller. (Adding it to
-> the CBFS, it will be compressed, so the effective size difference will
-> be smaller.)
->
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
-> ---
->  Makefile.am | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/Makefile.am b/Makefile.am
-> index 94296a37e..1f4bb9b8c 100644
-> --- a/Makefile.am
-> +++ b/Makefile.am
-> @@ -422,9 +422,10 @@ BOOTCHECK_TIMEOUT=180
->  bootcheck: $(BOOTCHECKS)
->
->  if COND_i386_coreboot
-> +FS_PAYLOAD_MODULES ?= $(shell cat grub-core/fs.lst)
->  default_payload.elf: grub-mkstandalone grub-mkimage FORCE
->  	test -f $@ && rm $@ || true
-> -	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu $(shell cat grub-core/fs.lst) password_pbkdf2 $(EXTRA_PAYLOAD_MODULES)' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
+On Thu, Mar 07, 2019 at 07:05:20PM +0100, Jes=FAs Di=E9guez Fern=E1ndez=
+ wrote:
 
-If you do that why not go further and drop...
+[...]
 
-> +	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage
-> -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci
-> usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt
+> I've sorted out the MSR support check, but I'm struggling a bit with
 
-... ext2, fat...
+Great!
 
-> usbserial_usbdebug cbfs' --install-modules='ls linux search configfile
+> handling the exception.
 
-... and cbfs from here? Does anything depend on these filesystems?
+Yeah, this can be difficult.
 
-> normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump
-> pcidump regexp setpci lsacpi chain test serial multiboot cbmemc
-> linux16 gzio echo help syslinuxcfg xnu $(FS_PAYLOAD_MODULES)
-> password_pbkdf2 $(EXTRA_PAYLOAD_MODULES)' --fonts= --themes=
-> --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
+> I've read the Intel SDM and other docs, and I think I understand the
+> reason why the system reboots: when the rdmsr or wrmsr access a
+> restricted area, a general protection exception is raised; and becaus=
+e
+> there's no interrupt 13 (GP#) handler installed, it double faults and
+> then triple faults, resulting in a cpu halt and motherboard reboot.
+>
+> The linux kernel uses the following function to read and write to the=
+ msr:
+>
+> https://elixir.bootlin.com/linux/latest/source/arch/x86/include/asm/m=
+sr.h#L137
+>
+> If I understood it correctly, it uses some gcc syntax to setup the
+> handler of an exception in a different section, but I think that it
+> relies on the IDT that the linux kernel has already installed, so I
+> can't use that code.
+>
+> https://github.com/torvalds/linux/blob/master/Documentation/x86/excep=
+tion-tables.txt
+>
+> Apart from setting up the IDT, I've found the opcodes CLI and STI, bu=
+t
+> I'm quite sure that trying to use them to ignore the interrupt is a d=
+ead
+> end.
+>
+> I've looked around in the grub code and there are only a few files th=
+at
+> reference CLI, STI, LIDT or IRET, mainly the code that makes a stage
+> change.
+> I also found that the file grub-core/commands/i386/pc/drivemap.c sets=
+ up
+> a int13h trap to handle the disk mappings.
+>
+> Since I'm not very familiar with this area (and maybe I'm
+> overcomplicating it), it seems that the approach of handling the
+> exception could take a lot more effort than the whole module itself.
+>
+> Now, the questions I have are about what direction I should take:
+>
+> - Do I really need to make a custom handler (something like drivemap.=
+c
+> does), or is there any simpler way?
+>
+> - I assume that I'm not the first one to need to handle a general
+> protection exception in grub, but I couldn't find any example in othe=
+r
+> modules/commands. Any reference would be appreciated.
+
+I think that we should have generic #GP handler which catches general
+protection faults.
+
+> - And from a practical point of view, in case that I need to setup a
+> custom handler for this, is it mandatory to ship the patch with it or
+> could it be added later (maybe adding a TODO now)?
+
+I can accept this patch series without #GP handler if:
+  - you add warning to the GRUB doc that #GP for rdmsr/wrmsr are not
+    handled and system reboots; so, potential users have to be careful
+    using these modules,
+  - you add TODO notice to the code saying that generic #GP handling
+    should be added to the GRUB code,
+  - you promise me that at some point, let's say after GRUB release,
+    you will try to implement generic #GP handler.
+
+Is this acceptable for you?
 
 Daniel
 
