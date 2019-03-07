@@ -1,37 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h1ujS-0001su-L6
-	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:50 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:59071)
+	id 1h1w72-0001zt-Kw
+	for mharc-grub-devel@gnu.org; Thu, 07 Mar 2019 11:43:16 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:54329)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujM-0001n8-Dw
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:48 -0500
+	(envelope-from <wladislav.artsimovich@iws.fraunhofer.de>)
+	id 1h1w6y-0001wt-GA
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 11:43:14 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujL-0005G8-Ql
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:44 -0500
-Received: from usa-sjc-mx-foss1.foss.arm.com ([217.140.101.70]:43506
-	helo=foss.arm.com) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h1ujL-0005Fe-Jq
-	for grub-devel@gnu.org; Thu, 07 Mar 2019 10:14:43 -0500
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CC4421684;
-	Thu,  7 Mar 2019 07:14:42 -0800 (PST)
-Received: from donnerap.arm.com (donnerap.cambridge.arm.com [10.1.197.44])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 765F63F706;
-	Thu,  7 Mar 2019 07:14:41 -0800 (PST)
-From: Andre Przywara <andre.przywara@arm.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Vladimir Serbinenko <phcoder@gmail.com>,
-	Andrei Borzenkov <arvidjaar@gmail.com>,
-	Daniel Kiper <daniel.kiper@oracle.com>,
-	Mark Rutland <mark.rutland@arm.com>, grub-devel@gnu.org
-Subject: [PATCH v3 10/10] net: dhcp: add explicit net_dhcp command
-Date: Thu,  7 Mar 2019 15:14:16 +0000
-Message-Id: <20190307151416.49014-11-andre.przywara@arm.com>
-X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20190307151416.49014-1-andre.przywara@arm.com>
-References: <20190307151416.49014-1-andre.przywara@arm.com>
+	(envelope-from <wladislav.artsimovich@iws.fraunhofer.de>)
+	id 1h1w6w-0007i4-Gi
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 11:43:12 -0500
+Received: from mx-relay47-hz1.antispameurope.com ([94.100.133.223]:34073)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <wladislav.artsimovich@iws.fraunhofer.de>)
+	id 1h1w6w-0007dn-5U
+	for grub-devel@gnu.org; Thu, 07 Mar 2019 11:43:10 -0500
+Received: from mail-mtaDD25.fraunhofer.de ([192.102.167.25]) by
+	mx-relay47-hz1.antispameurope.com; Thu, 07 Mar 2019 17:42:58 +0100
+X-IronPort-Anti-Spam-Filtered: true
+X-IronPort-Anti-Spam-Result: =?us-ascii?q?A0CJBQCFSYFc/+zSYJlkHgEGBwaBZYE?=
+	=?us-ascii?q?OLyQvaIEDMYRhkmGDCZc7gWcNiSMiOBIBAQMBAQcBAwJtHQuFfl4BgQAmAQQ?=
+	=?us-ascii?q?bgxuBEWMCrESKKYEviyyBWD6BEYJdhH6GGQKKRIYJk0gDBAICgSKRWSGKe4g?=
+	=?us-ascii?q?6inGSX4EoNiGBVnFPgm2CFReOHj8BAY0SgR8BAQ?=
+X-IronPort-AV: E=Sophos;i="5.58,451,1544482800"; d="scan'208,217";a="35707899"
+Received: from mail-gw.iws.fraunhofer.de ([153.96.210.236])
+	by mail-mtaDD25.fraunhofer.de with ESMTP; 07 Mar 2019 17:42:49 +0100
+Received: from exchangesvr4.iws.fraunhofer.de (exchangesvr4.iws.fraunhofer.de
+	[10.108.130.118])
+	by mail-gw.iws.fraunhofer.de (Postfix) with ESMTPS id BD3187345
+	for <grub-devel@gnu.org>; Thu,  7 Mar 2019 17:42:48 +0100 (CET)
+Received: from exchangesvr4.iws.fraunhofer.de (10.108.130.118) by
+	exchangesvr4.iws.fraunhofer.de (10.108.130.118) with Microsoft SMTP
+	Server (TLS) id 15.0.1473.3; Thu, 7 Mar 2019 17:42:48 +0100
+Received: from exchangesvr4.iws.fraunhofer.de ([::1]) by
+	exchangesvr4.iws.fraunhofer.de ([::1]) with mapi id 15.00.1473.003;
+	Thu, 7 Mar 2019 17:42:48 +0100
+From: "Artsimovich, Wladislav" <wladislav.artsimovich@iws.fraunhofer.de>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: getting KEVS for booting DFly
+Thread-Topic: getting KEVS for booting DFly
+Thread-Index: AdTVBMQ2Fgfyf0oWTbqiEUd+a6GG4w==
+Date: Thu, 7 Mar 2019 16:42:47 +0000
+Message-ID: <342edaeecabc440b83768ee95576a515@exchangesvr4.iws.fraunhofer.de>
+Accept-Language: de-DE, en-US
+Content-Language: de-DE
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-ms-exchange-transport-fromentityheader: Hosted
+x-originating-ip: [10.108.121.24]
+Content-Type: multipart/alternative;
+	boundary="_000_342edaeecabc440b83768ee95576a515exchangesvr4iwsfraunhof_"
+MIME-Version: 1.0
+X-cloud-security-sender: wladislav.artsimovich@iws.fraunhofer.de
+X-cloud-security-recipient: grub-devel@gnu.org
+X-cloud-security-Virusscan: CLEAN
+X-cloud-security-disclaimer: This E-Mail was scanned by E-Mailservice on
+	mx-relay47-hz1.antispameurope.com with A88C536054E
+X-cloud-security-connect: mail-mtaDD25.fraunhofer.de[192.102.167.25], TLS=1,
+	IP=192.102.167.25
+X-cloud-security: scantime:1.174
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 217.140.101.70
+X-Received-From: 94.100.133.223
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,55 +72,142 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Mar 2019 15:14:49 -0000
+X-List-Received-Date: Thu, 07 Mar 2019 16:43:14 -0000
 
-From: Andrei Borzenkov <arvidjaar@gmail.com>
+--_000_342edaeecabc440b83768ee95576a515exchangesvr4iwsfraunhof_
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 
-Mostly for cosmetic reasons, we add a "net_dhcp" command, which is
-(at the moment) identical to the existing "net_bootp" command. Both
-actually trigger a DHCP handshake now, and both should be able to deal
-with pure BOOTP servers.
-We could think about dropping the DHCP options from the initial DISCOVER
-packet when the user issues the net_bootp command, but it's unclear
-whether this is really useful, as both protocols should be able to
-coexist.
+Dear GRUB team,
 
-Signed-off-by: Andre Przywara <andre.przywara@arm.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- grub-core/net/bootp.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+I'm interested in getting DragonFlyBSD to boot without a BIOS environment (=
+e.g. using coreboot / libreboot with the coreboot-grub payload to load the =
+kernel directly) and require some help getting information to relay to the =
+DFly devs to make this possible.
 
-diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index 63763aaab..04cfbb045 100644
---- a/grub-core/net/bootp.c
-+++ b/grub-core/net/bootp.c
-@@ -864,7 +864,7 @@ grub_cmd_bootp (struct grub_command *cmd __attribute__ ((unused)),
-   return err;
- }
- 
--static grub_command_t cmd_getdhcp, cmd_bootp;
-+static grub_command_t cmd_getdhcp, cmd_bootp, cmd_dhcp;
- 
- void
- grub_bootp_init (void)
-@@ -872,6 +872,9 @@ grub_bootp_init (void)
-   cmd_bootp = grub_register_command ("net_bootp", grub_cmd_bootp,
- 				     N_("[CARD]"),
- 				     N_("perform a bootp autoconfiguration"));
-+  cmd_dhcp = grub_register_command ("net_dhcp", grub_cmd_bootp,
-+				     N_("[CARD]"),
-+				     N_("perform a DHCP autoconfiguration"));
-   cmd_getdhcp = grub_register_command ("net_get_dhcp_option", grub_cmd_dhcpopt,
- 				       N_("VAR INTERFACE NUMBER DESCRIPTION"),
- 				       N_("retrieve DHCP option and save it into VAR. If VAR is - then print the value."));
-@@ -882,4 +885,5 @@ grub_bootp_fini (void)
- {
-   grub_unregister_command (cmd_getdhcp);
-   grub_unregister_command (cmd_bootp);
-+  grub_unregister_command (cmd_dhcp);
- }
--- 
-2.17.1
+Booting the kernel directly is possible for FreeBSD via the kfreebsd comman=
+d. DragonFlyBSD, a fork of FreeBSD doesn't work with this command and crash=
+es / gets stuck without producing any error and freezes the screen. Also th=
+e DFly boot loader doesn't run without a BIOS environment either.
+It was explained to me in the FreeBSD IRC channel, that kfreebsd passes a b=
+unch of "KEVS" (Kernel environment variables) to the kernel to make it boot=
+. The theory that the channel proposed is that these KEVS are incompatible =
+with DFly's Kernel. The DFly team however has no time to investigate this.
+I would like to compile a list of KEVS, that kfreebsd passes to the FreeBSD=
+ kernel to make it boot and give that list to the DFly devs. Then they woul=
+d compare the list with what the DFLY kernel expects and figure out what is=
+ incompatible and whether it is possible to make it compatible within a rea=
+sonable time frame.
+I have no experience with such low level stuff however.
 
+Where can I find how many and which KEVS are passed to the kernel by kfreeb=
+sd?
+Which source files would I have to go through to compile such a list?
+What am I looking for when parsing said source files?
+
+
+Best regards,
+
+Vlad
+
+--_000_342edaeecabc440b83768ee95576a515exchangesvr4iwsfraunhof_
+Content-Type: text/html; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
+<meta name=3D"Generator" content=3D"Microsoft Word 14 (filtered medium)">
+<style><!--
+/* Font Definitions */
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:blue;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:purple;
+	text-decoration:underline;}
+span.E-MailFormatvorlage17
+	{mso-style-type:personal-compose;
+	font-family:"Calibri","sans-serif";
+	color:windowtext;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-family:"Calibri","sans-serif";
+	mso-fareast-language:EN-US;}
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:70.85pt 70.85pt 2.0cm 70.85pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"DE" link=3D"blue" vlink=3D"purple">
+<div class=3D"WordSection1">
+<p class=3D"MsoNormal">Dear GRUB team,<o:p></o:p></p>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">&shy;&shy;I'm interested in get=
+ting DragonFlyBSD to boot without a BIOS environment (e.g. using coreboot /=
+ libreboot with the coreboot-grub payload to load the kernel directly) and =
+require some help getting information to relay
+ to the DFly devs to make this possible.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Booting the kernel directly is =
+possible for FreeBSD via the kfreebsd command. DragonFlyBSD, a fork of Free=
+BSD doesn&#8217;t work with this command and crashes / gets stuck without p=
+roducing any error and freezes the screen.
+ Also the DFly boot loader doesn&#8217;t run without a BIOS environment eit=
+her.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">It was explained to me in the F=
+reeBSD IRC channel, that kfreebsd passes a bunch of &#8220;KEVS&#8221; (Ker=
+nel environment variables) to the kernel to make it boot. The theory that t=
+he channel proposed is that these KEVS are incompatible
+ with DFly&#8217;s Kernel. The DFly team however has no time to investigate=
+ this.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">I would like to compile a list =
+of KEVS, that kfreebsd passes to the FreeBSD kernel to make it boot and giv=
+e that list to the DFly devs. Then they would compare the list with what th=
+e DFLY kernel expects and figure out
+ what is incompatible and whether it is possible to make it compatible with=
+in a reasonable time frame.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">I have no experience with such =
+low level stuff however.<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Where can I find how many and w=
+hich KEVS are passed to the kernel by kfreebsd?<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Which source files would I have=
+ to go through to compile such a list?<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">What am I looking for when pars=
+ing said source files?<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Best regards,<o:p></o:p></span>=
+</p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US">Vlad<o:p></o:p></span></p>
+</div>
+</body>
+</html>
+
+--_000_342edaeecabc440b83768ee95576a515exchangesvr4iwsfraunhof_--
 
