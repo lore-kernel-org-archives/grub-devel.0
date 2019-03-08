@@ -1,44 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h2DBi-0000Nl-5q
+	id 1h2DBi-0000OE-P1
 	for mharc-grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:14 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:59840)
+Received: from eggs.gnu.org ([209.51.188.92]:59850)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h2DBg-0000Md-93
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:12 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1h2DBg-0000Mw-R7
+	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h2DBf-0002uL-Id
+	(envelope-from <dkiper@net-space.pl>) id 1h2DBg-0002vE-1b
 	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:12 -0500
 Received: from dibed.net-space.pl ([84.10.22.86]:53012)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h2DBf-0002t5-7S
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h2DBf-0002t5-M7
 	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:11 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57582 "EHLO
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:57588 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1898666AbfCHKvB convert rfc822-to-quoted-printable (ORCPT
-	<rfc822;grub-devel@gnu.org>); Fri, 8 Mar 2019 11:51:01 +0100
+	id S1000496AbfCHK5I (ORCPT <rfc822;grub-devel@gnu.org>);
+	Fri, 8 Mar 2019 11:57:08 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Fri, 8 Mar 2019 11:50:58 +0100
+Date: Fri, 8 Mar 2019 11:57:05 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: =?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 2/2] Add new MSR modules (rdmsr/wrmsr)
-Message-ID: <20190308105058.p4iopcakwjqw4hsn@tomti.i.net-space.pl>
-References: <20190301171742.17396-1-jesusdf@gmail.com>
-	<20190301171742.17396-2-jesusdf@gmail.com>
-	<20190305110950.pnyso3klj2tkyrph@tomti.i.net-space.pl>
-	<5d8f9309-5ea6-4cdc-5105-ea3aedbc348b@gmail.com>
-	<20190306103246.pkamttlk5gbsqcxv@tomti.i.net-space.pl>
-	<CAPo7o_5d2rsb13+iVopwtcZJGYWK1uHzJn21_ece747Jw56Qzw@mail.gmail.com>
-	<20190306143057.gkthocy5t6ojbzks@tomti.i.net-space.pl>
-	<a6ffa3f8-a95d-b944-527d-b012614694c7@gmail.com>
-	<20190307195821.6ufrwnt5dwtwv2tx@tomti.i.net-space.pl>
-	<c50dacc8-46d1-7a99-a7e2-f0d1bc925729@gmail.com>
+To: "Artsimovich, Wladislav" <wladislav.artsimovich@iws.fraunhofer.de>
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Re: getting KEVS for booting DFly
+Message-ID: <20190308105705.ve36b4a6l7uewsmr@tomti.i.net-space.pl>
+References: <342edaeecabc440b83768ee95576a515@exchangesvr4.iws.fraunhofer.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-In-Reply-To: <c50dacc8-46d1-7a99-a7e2-f0d1bc925729@gmail.com>
+In-Reply-To: <342edaeecabc440b83768ee95576a515@exchangesvr4.iws.fraunhofer.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -55,69 +45,27 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 08 Mar 2019 10:57:13 -0000
 
-On Thu, Mar 07, 2019 at 10:28:06PM +0100, Jes=FAs Di=E9guez Fern=E1ndez=
- wrote:
-> El 7/3/19 a las 20:58, Daniel Kiper escribi=F3:
-> > On Thu, Mar 07, 2019 at 07:05:20PM +0100, Jes=FAs Di=E9guez Fern=E1=
-ndez wrote:
-> >
-> > [...]
-> >
+I am not familiar with BSD but...
+
+On Thu, Mar 07, 2019 at 04:42:47PM +0000, Artsimovich, Wladislav wrote:
+> Dear GRUB team,
 >
-> [...]
+> I'm interested in getting DragonFlyBSD to boot without a BIOS environment (e.g. using coreboot / libreboot with the coreboot-grub payload to load the kernel directly) and require some help getting information to relay to the DFly devs to make this possible.
 >
-> >> - And from a practical point of view, in case that I need to setup=
- a
-> >> custom handler for this, is it mandatory to ship the patch with it=
- or
-> >> could it be added later (maybe adding a TODO now)?
-> >
-> > I can accept this patch series without #GP handler if:
-> >   - you add warning to the GRUB doc that #GP for rdmsr/wrmsr are no=
-t
-> >     handled and system reboots; so, potential users have to be care=
-ful
-> >     using these modules,
-> >   - you add TODO notice to the code saying that generic #GP handlin=
-g
-> >     should be added to the GRUB code,
+> Booting the kernel directly is possible for FreeBSD via the kfreebsd command. DragonFlyBSD, a fork of FreeBSD doesn't work with this command and crashes / gets stuck without producing any error and freezes the screen. Also the DFly boot loader doesn't run without a BIOS environment either.
+> It was explained to me in the FreeBSD IRC channel, that kfreebsd passes a bunch of "KEVS" (Kernel environment variables) to the kernel to make it boot. The theory that the channel proposed is that these KEVS are incompatible with DFly's Kernel. The DFly team however has no time to investigate this.
+> I would like to compile a list of KEVS, that kfreebsd passes to the FreeBSD kernel to make it boot and give that list to the DFly devs. Then they would compare the list with what the DFLY kernel expects and figure out what is incompatible and whether it is possible to make it compatible within a reasonable time frame.
+> I have no experience with such low level stuff however.
 >
-> That's what I had in mind.
+> Where can I find how many and which KEVS are passed to the kernel by kfreebsd?
+> Which source files would I have to go through to compile such a list?
 
-Perfect!
+grub-core/loader/i386/bsd.c?
 
-> >   - you promise me that at some point, let's say after GRUB release=
-,
-> >     you will try to implement generic #GP handler.
-> > > Is this acceptable for you?
-> >
-> > Daniel
-> >
->
-> I think that having a generic #GP handler is a nice improvement.
-> As I said before, I don't know exactly the size of the rabbit hole I'=
-m
-> entering, so I can't guarantee a delivery date, but I do guarantee th=
-at
-> I'll do my best.
+> What am I looking for when parsing said source files?
 
-I do not expect delivery date from you. I am asking you to work on this
-issue. If you encounter any problems send us questions. We will try to
-help. However, please do not drop the project in the middle without
-informing us why. This is the worst think which can be done.
-
-> GRUB is becoming very interesting to me, if you don't mind having a
-
-Nice to hear that!
-
-> newbie around here, maybe making one question or two sometimes, then =
-we
-
-Sure thing!
-
-> have a deal. :)
-
-We have the deal!
+In general I think that "grep -Iir kfreebsd" in GRUB source directory is
+your friend.
 
 Daniel
 
