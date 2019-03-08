@@ -1,34 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h2DBi-0000OE-P1
-	for mharc-grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:14 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:59850)
+	id 1h2DVH-0006pt-Jy
+	for mharc-grub-devel@gnu.org; Fri, 08 Mar 2019 06:17:27 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:35207)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h2DBg-0000Mw-R7
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:13 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1h2DVF-0006od-Bx
+	for grub-devel@gnu.org; Fri, 08 Mar 2019 06:17:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h2DBg-0002vE-1b
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:12 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:53012)
+	(envelope-from <dkiper@net-space.pl>) id 1h2DVE-0001YO-It
+	for grub-devel@gnu.org; Fri, 08 Mar 2019 06:17:25 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:53059)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h2DBf-0002t5-M7
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:11 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57588 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h2DVE-0001Vj-7I
+	for grub-devel@gnu.org; Fri, 08 Mar 2019 06:17:24 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:57610 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1000496AbfCHK5I (ORCPT <rfc822;grub-devel@gnu.org>);
-	Fri, 8 Mar 2019 11:57:08 +0100
+	id S1898666AbfCHLOS convert rfc822-to-quoted-printable (ORCPT
+	<rfc822;grub-devel@gnu.org>); Fri, 8 Mar 2019 12:14:18 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Fri, 8 Mar 2019 11:57:05 +0100
+Date: Fri, 8 Mar 2019 12:14:15 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: "Artsimovich, Wladislav" <wladislav.artsimovich@iws.fraunhofer.de>
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: Re: getting KEVS for booting DFly
-Message-ID: <20190308105705.ve36b4a6l7uewsmr@tomti.i.net-space.pl>
-References: <342edaeecabc440b83768ee95576a515@exchangesvr4.iws.fraunhofer.de>
+To: =?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v3 2/2] Add new MSR modules (rdmsr/wrmsr)
+Message-ID: <20190308111415.mjmtt3qthoxswpuy@tomti.i.net-space.pl>
+References: <20190308002637.31530-1-jesusdf@gmail.com>
+	<20190308002637.31530-3-jesusdf@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <342edaeecabc440b83768ee95576a515@exchangesvr4.iws.fraunhofer.de>
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+In-Reply-To: <20190308002637.31530-3-jesusdf@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -43,29 +45,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Mar 2019 10:57:13 -0000
+X-List-Received-Date: Fri, 08 Mar 2019 11:17:26 -0000
 
-I am not familiar with BSD but...
-
-On Thu, Mar 07, 2019 at 04:42:47PM +0000, Artsimovich, Wladislav wrote:
-> Dear GRUB team,
+On Fri, Mar 08, 2019 at 01:26:37AM +0100, Jes=FAs Di=E9guez Fern=E1ndez=
+ wrote:
+> In order to be able to read from and write to model-specific register=
+s,
+> two new modules are added. They are i386 specific, as the cpuid modul=
+e.
 >
-> I'm interested in getting DragonFlyBSD to boot without a BIOS environment (e.g. using coreboot / libreboot with the coreboot-grub payload to load the kernel directly) and require some help getting information to relay to the DFly devs to make this possible.
+> rdmsr module registers the command rdmsr that allows reading from a M=
+SR.
+> wrmsr module registers the command wrmsr that allows writing to a MSR=
+=2E
 >
-> Booting the kernel directly is possible for FreeBSD via the kfreebsd command. DragonFlyBSD, a fork of FreeBSD doesn't work with this command and crashes / gets stuck without producing any error and freezes the screen. Also the DFly boot loader doesn't run without a BIOS environment either.
-> It was explained to me in the FreeBSD IRC channel, that kfreebsd passes a bunch of "KEVS" (Kernel environment variables) to the kernel to make it boot. The theory that the channel proposed is that these KEVS are incompatible with DFly's Kernel. The DFly team however has no time to investigate this.
-> I would like to compile a list of KEVS, that kfreebsd passes to the FreeBSD kernel to make it boot and give that list to the DFly devs. Then they would compare the list with what the DFLY kernel expects and figure out what is incompatible and whether it is possible to make it compatible within a reasonable time frame.
-> I have no experience with such low level stuff however.
+> wrmsr module is disabled if UEFI secure boot is enabled.
 >
-> Where can I find how many and which KEVS are passed to the kernel by kfreebsd?
-> Which source files would I have to go through to compile such a list?
+> Please note that on SMP systems, interacting with a MSR that has a
+> scope per hardware thread, implies that the value only applies to
+> the particular cpu/core/thread that ran the command.
+>
+> Also, if you specify a reserved or unimplemented MSR address, it will
+> cause a general protection exception (which is not currently being ha=
+ndled)
+> and the system will reboot.
+>
+> Signed-off-by: Jes=FAs Di=E9guez Fern=E1ndez <jesusdf@gmail.com>
 
-grub-core/loader/i386/bsd.c?
+LGTM. Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-> What am I looking for when parsing said source files?
+There are a few comments nitpicks which I fix before committing the pat=
+ches.
 
-In general I think that "grep -Iir kfreebsd" in GRUB source directory is
-your friend.
+If there are no objections I will commit the patches next week.
+
+Thank you for doing the work.
 
 Daniel
 
