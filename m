@@ -1,38 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h2D0g-0004X3-Mn
-	for mharc-grub-devel@gnu.org; Fri, 08 Mar 2019 05:45:50 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:58106)
+	id 1h2DBi-0000Nl-5q
+	for mharc-grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:14 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:59840)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h2D0e-0004VE-Ju
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:45:49 -0500
+	(envelope-from <dkiper@net-space.pl>) id 1h2DBg-0000Md-93
+	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h2D0d-00058H-JC
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:45:48 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:52985)
+	(envelope-from <dkiper@net-space.pl>) id 1h2DBf-0002uL-Id
+	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:12 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:53012)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h2D0d-0004zJ-6H
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:45:47 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57570 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h2DBf-0002t5-7S
+	for grub-devel@gnu.org; Fri, 08 Mar 2019 05:57:11 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:57582 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1774252AbfCHKpo convert rfc822-to-quoted-printable (ORCPT
-	<rfc822;grub-devel@gnu.org>); Fri, 8 Mar 2019 11:45:44 +0100
+	id S1898666AbfCHKvB convert rfc822-to-quoted-printable (ORCPT
+	<rfc822;grub-devel@gnu.org>); Fri, 8 Mar 2019 11:51:01 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Fri, 8 Mar 2019 11:45:41 +0100
+Date: Fri, 8 Mar 2019 11:50:58 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
+To: =?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2] Makefile: Allow to set file systems modules for
-	default_payload.elf
-Message-ID: <20190308104541.5houzmncwikyx5c2@tomti.i.net-space.pl>
-References: <c324b5cc-3bf0-21a5-c085-23cb8023708c@molgen.mpg.de>
-	<20190307193703.c654detlaccqxfyv@tomti.i.net-space.pl>
-	<57b13085-375d-aa6d-e008-7dacdb91c6a5@molgen.mpg.de>
+Subject: Re: [PATCH v2 2/2] Add new MSR modules (rdmsr/wrmsr)
+Message-ID: <20190308105058.p4iopcakwjqw4hsn@tomti.i.net-space.pl>
+References: <20190301171742.17396-1-jesusdf@gmail.com>
+	<20190301171742.17396-2-jesusdf@gmail.com>
+	<20190305110950.pnyso3klj2tkyrph@tomti.i.net-space.pl>
+	<5d8f9309-5ea6-4cdc-5105-ea3aedbc348b@gmail.com>
+	<20190306103246.pkamttlk5gbsqcxv@tomti.i.net-space.pl>
+	<CAPo7o_5d2rsb13+iVopwtcZJGYWK1uHzJn21_ece747Jw56Qzw@mail.gmail.com>
+	<20190306143057.gkthocy5t6ojbzks@tomti.i.net-space.pl>
+	<a6ffa3f8-a95d-b944-527d-b012614694c7@gmail.com>
+	<20190307195821.6ufrwnt5dwtwv2tx@tomti.i.net-space.pl>
+	<c50dacc8-46d1-7a99-a7e2-f0d1bc925729@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: QUOTED-PRINTABLE
-In-Reply-To: <57b13085-375d-aa6d-e008-7dacdb91c6a5@molgen.mpg.de>
+In-Reply-To: <c50dacc8-46d1-7a99-a7e2-f0d1bc925729@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -47,115 +53,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Mar 2019 10:45:49 -0000
+X-List-Received-Date: Fri, 08 Mar 2019 10:57:13 -0000
 
-On Fri, Mar 08, 2019 at 02:34:55AM +0100, Paul Menzel wrote:
-> Dear Daniel,
->
-> On 07.03.19 20:37, Daniel Kiper wrote:
-> > On Thu, Mar 07, 2019 at 12:16:06PM +0100, Paul Menzel wrote:
-> > > Date: Wed Mar 6 08:14:28 2019 +0100
-> > >
-> > > By default all file system modules are added to the GRUB coreboot
-> > > payload `default_payload.elf`. This makes the image quite big,
-> > > especially as often not all modules are needed.
-> > >
-> > > Introduce the variable `FS_PAYLOAD_MODULES`, which can be used to
-> > > explicitly set file systems modules to be added.
-> > >
-> > >      $ make default_payload.elf
-> > >      test -f default_payload.elf && rm default_payload.elf || tru=
-e
-> > >      pkgdatadir=3D. ./grub-mkstandalone --grub-mkimage=3D./grub-m=
-kimage -O i386-coreboot -o default_payload.elf --modules=3D'ahci pata e=
-hci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_g=
-pt usbserial_usbdebug cbfs' --install-modules=3D'ls linux search config=
-file normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hex=
-dump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc li=
-nux16 gzio echo help syslinuxcfg xnu affs afs bfs btrfs cbfs cpio cpio_=
-be exfat ext2 f2fs fat hfs hfsplus iso9660 jfs minix minix2 minix2_be m=
-inix3 minix3_be minix_be newc nilfs2 ntfs odc procfs reiserfs romfs sfs=
- squash4 tar udf ufs1 ufs1_be ufs2 xfs zfs password_pbkdf2 ' --fonts=3D=
- --themes=3D --locales=3D -d grub-core/ /boot/grub/grub.cfg=3D./coreboo=
-t.cfg
-> > >      $ ls -l default_payload.elf
-> > >      -rw-rw---- 1 joey joey 1199568 Mar  6 13:58 default_payload.=
-elf
-> > >
-> > >      $ make default_payload.elf FS_PAYLOAD_MODULES=3D"" # ext2 al=
-ready in `--modules`
-> > >      test -f default_payload.elf && rm default_payload.elf || tru=
-e
-> > >      pkgdatadir=3D. ./grub-mkstandalone --grub-mkimage=3D./grub-m=
-kimage -O i386-coreboot -o default_payload.elf --modules=3D'ahci pata e=
-hci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_g=
-pt usbserial_usbdebug cbfs' --install-modules=3D'ls linux search config=
-file normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hex=
-dump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc li=
-nux16 gzio echo help syslinuxcfg xnu  password_pbkdf2 ' --fonts=3D --th=
-emes=3D --locales=3D -d grub-core/ /boot/grub/grub.cfg=3D./coreboot.cfg
-> > >      $ ls -l default_payload.elf
-> > >      -rw-rw---- 1 joey joey 832976 Mar  7 12:13 default_payload.e=
-lf
-> > >
-> > > So, the resulting payload size is around 370 kB smaller. (Adding =
-it to
-> > > the CBFS, it will be compressed, so the effective size difference=
- will
-> > > be smaller.)
-> > >
-> > > Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
-> > > ---
-> > >   Makefile.am | 3 ++-
-> > >   1 file changed, 2 insertions(+), 1 deletion(-)
-> > >
-> > > diff --git a/Makefile.am b/Makefile.am
-> > > index 94296a37e..1f4bb9b8c 100644
-> > > --- a/Makefile.am
-> > > +++ b/Makefile.am
-> > > @@ -422,9 +422,10 @@ BOOTCHECK_TIMEOUT=3D180
-> > >   bootcheck: $(BOOTCHECKS)
-> > >
-> > >   if COND_i386_coreboot
-> > > +FS_PAYLOAD_MODULES ?=3D $(shell cat grub-core/fs.lst)
-> > >   default_payload.elf: grub-mkstandalone grub-mkimage FORCE
-> > >   	test -f $@ && rm $@ || true
-> > > -	pkgdatadir=3D. ./grub-mkstandalone --grub-mkimage=3D./grub-mkim=
-age -O i386-coreboot -o $@ --modules=3D'ahci pata ehci uhci ohci usb_ke=
-yboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebu=
-g cbfs' --install-modules=3D'ls linux search configfile normal cbtime c=
-bls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp =
-setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help=
- syslinuxcfg xnu $(shell cat grub-core/fs.lst) password_pbkdf2 $(EXTRA_=
-PAYLOAD_MODULES)' --fonts=3D --themes=3D --locales=3D -d grub-core/ /bo=
-ot/grub/grub.cfg=3D$(srcdir)/coreboot.cfg
+On Thu, Mar 07, 2019 at 10:28:06PM +0100, Jes=FAs Di=E9guez Fern=E1ndez=
+ wrote:
+> El 7/3/19 a las 20:58, Daniel Kiper escribi=F3:
+> > On Thu, Mar 07, 2019 at 07:05:20PM +0100, Jes=FAs Di=E9guez Fern=E1=
+ndez wrote:
 > >
-> > If you do that why not go further and drop...
+> > [...]
 > >
-> > > +	pkgdatadir=3D. ./grub-mkstandalone --grub-mkimage=3D./grub-mkim=
-age
-> > > -O i386-coreboot -o $@ --modules=3D'ahci pata ehci uhci ohci
-> > > usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt
+>
+> [...]
+>
+> >> - And from a practical point of view, in case that I need to setup=
+ a
+> >> custom handler for this, is it mandatory to ship the patch with it=
+ or
+> >> could it be added later (maybe adding a TODO now)?
 > >
-> > ... ext2, fat...
+> > I can accept this patch series without #GP handler if:
+> >   - you add warning to the GRUB doc that #GP for rdmsr/wrmsr are no=
+t
+> >     handled and system reboots; so, potential users have to be care=
+ful
+> >     using these modules,
+> >   - you add TODO notice to the code saying that generic #GP handlin=
+g
+> >     should be added to the GRUB code,
 >
-> They are added to the =E2=80=9Ccore image=E2=80=9D, so that one has a=
- chance to load modules
-> or other files like payloads from these common file systems. I suppos=
-e, it=E2=80=99s
-> safer to have these included by default.
->
-> > > usbserial_usbdebug cbfs' --install-modules=3D'ls linux search con=
-figfile
-> >
-> > ... and cbfs from here? Does anything depend on these filesystems?
->
-> Yes, at least the configuration file `etc/grub.cfg` is stored in CBFS=
-=2E The
-> file is read by the GRUB payload by default. So the module *cbfs* is
-> essential for the GRUB payload.
+> That's what I had in mind.
 
-OK, then Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Perfect!
+
+> >   - you promise me that at some point, let's say after GRUB release=
+,
+> >     you will try to implement generic #GP handler.
+> > > Is this acceptable for you?
+> >
+> > Daniel
+> >
+>
+> I think that having a generic #GP handler is a nice improvement.
+> As I said before, I don't know exactly the size of the rabbit hole I'=
+m
+> entering, so I can't guarantee a delivery date, but I do guarantee th=
+at
+> I'll do my best.
+
+I do not expect delivery date from you. I am asking you to work on this
+issue. If you encounter any problems send us questions. We will try to
+help. However, please do not drop the project in the middle without
+informing us why. This is the worst think which can be done.
+
+> GRUB is becoming very interesting to me, if you don't mind having a
+
+Nice to hear that!
+
+> newbie around here, maybe making one question or two sometimes, then =
+we
+
+Sure thing!
+
+> have a deal. :)
+
+We have the deal!
 
 Daniel
 
