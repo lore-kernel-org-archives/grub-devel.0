@@ -1,72 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h2HyO-0004WR-Lr
-	for mharc-grub-devel@gnu.org; Fri, 08 Mar 2019 11:03:48 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:48471)
+	id 1h2JuM-0005JD-EE
+	for mharc-grub-devel@gnu.org; Fri, 08 Mar 2019 13:07:46 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:46665)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1h2HyM-0004WE-Ba
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 11:03:47 -0500
+	(envelope-from <andre.przywara@arm.com>) id 1h2JuK-0005F8-2P
+	for grub-devel@gnu.org; Fri, 08 Mar 2019 13:07:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1h2HyL-0004H1-K3
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 11:03:46 -0500
-Received: from userp2130.oracle.com ([156.151.31.86]:52624)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1h2HyL-0004FC-Af
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 11:03:45 -0500
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
-	by userp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x28G3Xmr087561; Fri, 8 Mar 2019 16:03:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=NjjnLf9rroIvxLlIBxZh4A4HgkENOY0PChfXEHEnEMo=;
-	b=Lt2Jm3WsEmCsaR0sXG7zBZW+2y/g/XIWkSbA1YiBchbVh0z4vQE8dYIygVxF6Y9woina
-	RsR+aEhZ34gRGYPOtRVTIUEi4mB8AXHZncrsKU0tJCaIjhsf1mR0MSZ7ZcN3ZSGzTMHm
-	MZ9Ieyj9bmcf+Fsr0XxGHbeiaV9JsJqfT2hOzeu1fCIFox612aaHT+08KfO64EFmspqg
-	b9UMz+ID3aMu+979plwdU3h3INnttfT5z1QoHpxyiUO27BTDnxiQ8pd5u4cp25Wm0WTq
-	7p3+YtCcAlEuhU9GnavVfr5ZaaSmsNVLkJpIVLSlzej+C6WwQhijS4HiuBruPaeFMm0I
-	ug== 
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp2130.oracle.com with ESMTP id 2qyh8us2gt-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 08 Mar 2019 16:03:39 +0000
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id x28G3dAn015108
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Fri, 8 Mar 2019 16:03:39 GMT
-Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x28G3ce4019813;
-	Fri, 8 Mar 2019 16:03:38 GMT
-Received: from tomti.i.net-space.pl (/10.175.206.91)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 08 Mar 2019 08:03:38 -0800
-Date: Fri, 8 Mar 2019 17:03:34 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Andre Przywara <andre.przywara@arm.com>
-Cc: Daniel Kiper <dkiper@net-space.pl>,
-	Vladimir Serbinenko <phcoder@gmail.com>,
-	Andrei Borzenkov <arvidjaar@gmail.com>,
-	Mark Rutland <mark.rutland@arm.com>, grub-devel@gnu.org
+	(envelope-from <andre.przywara@arm.com>) id 1h2JuJ-0005I9-Dh
+	for grub-devel@gnu.org; Fri, 08 Mar 2019 13:07:44 -0500
+Received: from foss.arm.com ([217.140.101.70]:58498)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <andre.przywara@arm.com>) id 1h2JuJ-0005Cn-5N
+	for grub-devel@gnu.org; Fri, 08 Mar 2019 13:07:43 -0500
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3C5E280D;
+	Fri,  8 Mar 2019 10:07:40 -0800 (PST)
+Received: from donnerap.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com
+	[10.72.51.249])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 081AA3F575;
+	Fri,  8 Mar 2019 10:07:38 -0800 (PST)
+Date: Fri, 8 Mar 2019 18:07:35 +0000
+From: Andre Przywara <andre.przywara@arm.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>, Vladimir Serbinenko
+	<phcoder@gmail.com>, Andrei Borzenkov <arvidjaar@gmail.com>, Mark Rutland
+	<mark.rutland@arm.com>, grub-devel@gnu.org
 Subject: Re: [PATCH v3 00/10] net: bootp: add native DHCPv4 support
-Message-ID: <20190308160334.lrw7554x2jqge745@tomti.i.net-space.pl>
+Message-ID: <20190308180735.670087ef@donnerap.cambridge.arm.com>
+In-Reply-To: <20190308160334.lrw7554x2jqge745@tomti.i.net-space.pl>
 References: <20190307151416.49014-1-andre.przywara@arm.com>
+	<20190308160334.lrw7554x2jqge745@tomti.i.net-space.pl>
+Organization: ARM
+X-Mailer: Claws Mail 3.17.3 (GTK+ 2.24.32; aarch64-unknown-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20190307151416.49014-1-andre.przywara@arm.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9189
-	signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
-	priorityscore=1501 malwarescore=0
-	suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
-	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999
-	adultscore=0
-	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
-	definitions=main-1903080111
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.86
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 217.140.101.70
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -78,22 +48,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Mar 2019 16:03:47 -0000
+X-List-Received-Date: Fri, 08 Mar 2019 18:07:44 -0000
 
-On Thu, Mar 07, 2019 at 03:14:06PM +0000, Andre Przywara wrote:
-> A minor rework compared to v2, addressing Daniel's comments on the list.
-> The former patch 2/9 has been split up to first refactor the
-> parse_dhcp_vendor() function, then later introduce the OVERLOAD
-> functionality. The other minor nits should be fixed as well, also I
-> added Daniel's Reviewed-by: tags.
-> Again tested against a modern DHCP-only server and some legacy bootpd
-> version.
+On Fri, 8 Mar 2019 17:03:34 +0100
+Daniel Kiper <daniel.kiper@oracle.com> wrote:
 
-Patchset LGTM. If there are no objections I will apply it next week.
+Hi Daniel,
 
-Thank you for doing the work!
+> On Thu, Mar 07, 2019 at 03:14:06PM +0000, Andre Przywara wrote:
+> > A minor rework compared to v2, addressing Daniel's comments on the list.
+> > The former patch 2/9 has been split up to first refactor the
+> > parse_dhcp_vendor() function, then later introduce the OVERLOAD
+> > functionality. The other minor nits should be fixed as well, also I
+> > added Daniel's Reviewed-by: tags.
+> > Again tested against a modern DHCP-only server and some legacy bootpd
+> > version.  
+> 
+> Patchset LGTM. If there are no objections I will apply it next week.
+> 
+> Thank you for doing the work!
 
-Have a nice weekend,
+Many thanks to you for diligently reviewing the patches!
+Looking forward to my next week's git pull ;-)
 
-Daniel
+Cheers,
+Andre.
 
