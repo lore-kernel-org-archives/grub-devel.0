@@ -1,42 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h2JuM-0005JD-EE
-	for mharc-grub-devel@gnu.org; Fri, 08 Mar 2019 13:07:46 -0500
-Received: from eggs.gnu.org ([209.51.188.92]:46665)
+	id 1h2d6N-0004x3-C6
+	for mharc-grub-devel@gnu.org; Sat, 09 Mar 2019 09:37:27 -0500
+Received: from eggs.gnu.org ([209.51.188.92]:51843)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h2JuK-0005F8-2P
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 13:07:44 -0500
+	(envelope-from <cjwatson@ubuntu.com>) id 1h2d6K-0004wn-R6
+	for grub-devel@gnu.org; Sat, 09 Mar 2019 09:37:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h2JuJ-0005I9-Dh
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 13:07:44 -0500
-Received: from foss.arm.com ([217.140.101.70]:58498)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <andre.przywara@arm.com>) id 1h2JuJ-0005Cn-5N
-	for grub-devel@gnu.org; Fri, 08 Mar 2019 13:07:43 -0500
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.72.51.249])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3C5E280D;
-	Fri,  8 Mar 2019 10:07:40 -0800 (PST)
-Received: from donnerap.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com
-	[10.72.51.249])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 081AA3F575;
-	Fri,  8 Mar 2019 10:07:38 -0800 (PST)
-Date: Fri, 8 Mar 2019 18:07:35 +0000
-From: Andre Przywara <andre.przywara@arm.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Daniel Kiper <dkiper@net-space.pl>, Vladimir Serbinenko
-	<phcoder@gmail.com>, Andrei Borzenkov <arvidjaar@gmail.com>, Mark Rutland
-	<mark.rutland@arm.com>, grub-devel@gnu.org
-Subject: Re: [PATCH v3 00/10] net: bootp: add native DHCPv4 support
-Message-ID: <20190308180735.670087ef@donnerap.cambridge.arm.com>
-In-Reply-To: <20190308160334.lrw7554x2jqge745@tomti.i.net-space.pl>
-References: <20190307151416.49014-1-andre.przywara@arm.com>
-	<20190308160334.lrw7554x2jqge745@tomti.i.net-space.pl>
-Organization: ARM
-X-Mailer: Claws Mail 3.17.3 (GTK+ 2.24.32; aarch64-unknown-linux-gnu)
+	(envelope-from <cjwatson@ubuntu.com>) id 1h2d6J-0001Co-8f
+	for grub-devel@gnu.org; Sat, 09 Mar 2019 09:37:24 -0500
+Received: from youngberry.canonical.com ([91.189.89.112]:45087)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1h2d6I-0001Ae-Kw
+	for grub-devel@gnu.org; Sat, 09 Mar 2019 09:37:22 -0500
+Received: from 139.35.155.90.in-addr.arpa ([90.155.35.139]
+	helo=riva.pelham.vpn.ucam.org)
+	by youngberry.canonical.com with esmtpsa
+	(TLS1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.76)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1h2d6E-0007XS-TE; Sat, 09 Mar 2019 14:37:19 +0000
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1h2d6D-00066q-Ry; Sat, 09 Mar 2019 14:37:17 +0000
+Date: Sat, 9 Mar 2019 14:37:17 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Cc: Russell Coker <russell@coker.com.au>, 918700-forwarded@bugs.debian.org
+Subject: [PATCH] Save/restore CWD more reliably on Unix
+Message-ID: <20190309143717.zrkype4f2lewl42u@riva.ucam.org>
+References: <154695275386.14026.18156383182224295530.reportbug@liv>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 217.140.101.70
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <154695275386.14026.18156383182224295530.reportbug@liv>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 91.189.89.112
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,29 +47,121 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 08 Mar 2019 18:07:44 -0000
+X-List-Received-Date: Sat, 09 Mar 2019 14:37:25 -0000
 
-On Fri, 8 Mar 2019 17:03:34 +0100
-Daniel Kiper <daniel.kiper@oracle.com> wrote:
+Various GRUB utilities fail if the current directory doesn't exist,
+because grub_find_device chdirs to a different directory and then fails
+when trying to chdir back.  Gnulib's save-cwd module uses fchdir instead
+when it can, avoiding this category of problem.
 
-Hi Daniel,
+Fixes Debian bug #918700.
 
-> On Thu, Mar 07, 2019 at 03:14:06PM +0000, Andre Przywara wrote:
-> > A minor rework compared to v2, addressing Daniel's comments on the list.
-> > The former patch 2/9 has been split up to first refactor the
-> > parse_dhcp_vendor() function, then later introduce the OVERLOAD
-> > functionality. The other minor nits should be fixed as well, also I
-> > added Daniel's Reviewed-by: tags.
-> > Again tested against a modern DHCP-only server and some legacy bootpd
-> > version.  
-> 
-> Patchset LGTM. If there are no objections I will apply it next week.
-> 
-> Thank you for doing the work!
+Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
+---
+ bootstrap.conf                 |  1 +
+ grub-core/osdep/unix/getroot.c | 26 +++++++++++++++++---------
+ 2 files changed, 18 insertions(+), 9 deletions(-)
 
-Many thanks to you for diligently reviewing the patches!
-Looking forward to my next week's git pull ;-)
-
-Cheers,
-Andre.
+diff --git a/bootstrap.conf b/bootstrap.conf
+index 6781d25a7..988dda099 100644
+--- a/bootstrap.conf
++++ b/bootstrap.conf
+@@ -33,6 +33,7 @@ gnulib_modules="
+   progname
+   realloc-gnu
+   regex
++  save-cwd
+ "
+ 
+ gnulib_tool_option_extras="\
+diff --git a/grub-core/osdep/unix/getroot.c b/grub-core/osdep/unix/getroot.c
+index 3046e22cc..46d7116c6 100644
+--- a/grub-core/osdep/unix/getroot.c
++++ b/grub-core/osdep/unix/getroot.c
+@@ -34,6 +34,7 @@
+ #ifdef HAVE_LIMITS_H
+ #include <limits.h>
+ #endif
++
+ #include <grub/util/misc.h>
+ #include <grub/emu/exec.h>
+ 
+@@ -113,6 +114,8 @@
+ #include <sys/mount.h>
+ #endif
+ 
++#include "save-cwd.h"
++
+ #if !defined (__GNU__)
+ static void
+ strip_extra_slashes (char *dir)
+@@ -352,7 +355,7 @@ char *
+ grub_find_device (const char *dir, dev_t dev)
+ {
+   DIR *dp;
+-  char *saved_cwd;
++  struct saved_cwd saved_cwd;
+   struct dirent *ent;
+ 
+   if (! dir)
+@@ -362,12 +365,17 @@ grub_find_device (const char *dir, dev_t dev)
+   if (! dp)
+     return 0;
+ 
+-  saved_cwd = xgetcwd ();
++  if (save_cwd (&saved_cwd) < 0)
++    {
++      grub_util_error ("%s", _("cannot save the original directory"));
++      closedir (dp);
++      return 0;
++    }
+ 
+   grub_util_info ("changing current directory to %s", dir);
+   if (chdir (dir) < 0)
+     {
+-      free (saved_cwd);
++      free_cwd (&saved_cwd);
+       closedir (dp);
+       return 0;
+     }
+@@ -410,11 +418,11 @@ grub_find_device (const char *dir, dev_t dev)
+ 
+ 	  if (res)
+ 	    {
+-	      if (chdir (saved_cwd) < 0)
++	      if (restore_cwd (&saved_cwd) < 0)
+ 		grub_util_error ("%s",
+ 				 _("cannot restore the original directory"));
+ 
+-	      free (saved_cwd);
++	      free_cwd (&saved_cwd);
+ 	      closedir (dp);
+ 	      return res;
+ 	    }
+@@ -468,19 +476,19 @@ grub_find_device (const char *dir, dev_t dev)
+ 	      continue;
+ 	    }
+ 
+-	  if (chdir (saved_cwd) < 0)
++	  if (restore_cwd (&saved_cwd) < 0)
+ 	    grub_util_error ("%s", _("cannot restore the original directory"));
+ 
+-	  free (saved_cwd);
++	  free_cwd (&saved_cwd);
+ 	  closedir (dp);
+ 	  return res;
+ 	}
+     }
+ 
+-  if (chdir (saved_cwd) < 0)
++  if (restore_cwd (&saved_cwd) < 0)
+     grub_util_error ("%s", _("cannot restore the original directory"));
+ 
+-  free (saved_cwd);
++  free_cwd (&saved_cwd);
+   closedir (dp);
+   return 0;
+ }
+-- 
+2.17.1
 
