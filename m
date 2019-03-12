@@ -1,40 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h3lTA-000595-A1
-	for mharc-grub-devel@gnu.org; Tue, 12 Mar 2019 13:45:40 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:33131)
+	id 1h3lzm-0001C0-Sg
+	for mharc-grub-devel@gnu.org; Tue, 12 Mar 2019 14:19:22 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:41055)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <93sam@debian.org>) id 1h3lT7-00056C-6c
-	for grub-devel@gnu.org; Tue, 12 Mar 2019 13:45:38 -0400
+	(envelope-from <konrad.wilk@oracle.com>) id 1h3lzk-0000rh-41
+	for grub-devel@gnu.org; Tue, 12 Mar 2019 14:19:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <93sam@debian.org>) id 1h3lT6-0002Uj-2R
-	for grub-devel@gnu.org; Tue, 12 Mar 2019 13:45:37 -0400
-Received: from cheddar.halon.org.uk ([93.93.131.118]:49176)
+	(envelope-from <konrad.wilk@oracle.com>) id 1h3lhT-0006Fv-Us
+	for grub-devel@gnu.org; Tue, 12 Mar 2019 14:00:29 -0400
+Received: from userp2130.oracle.com ([156.151.31.86]:32916)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <93sam@debian.org>) id 1h3lT2-0002Gy-VM
-	for grub-devel@gnu.org; Tue, 12 Mar 2019 13:45:34 -0400
-Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
-	(envelope-from <93sam@debian.org>)
-	id 1h3lSg-0008EN-Kl; Tue, 12 Mar 2019 17:45:10 +0000
-Received: from steve by tack.einval.org with local (Exim 4.92)
-	(envelope-from <93sam@debian.org>)
-	id 1h3lRl-0002VV-Gc; Tue, 12 Mar 2019 17:44:13 +0000
-Date: Tue, 12 Mar 2019 17:44:13 +0000
-From: Steve McIntyre <93sam@debian.org>
-To: Colin Watson <cjwatson@ubuntu.com>
-Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
-	Matthew Garrett <matthewgarrett@google.com>
-Subject: Re: [PATCH 1/2] Add %X to grub_vsnprintf_real and friends
-Message-ID: <20190312174359.GB4119@tack.einval.com>
-References: <20190311150449.zs6rb54xqoknvrvb@riva.ucam.org>
-	<20190311150519.htbwhyvguchvwh4d@riva.ucam.org>
+	(Exim 4.71) (envelope-from <konrad.wilk@oracle.com>)
+	id 1h3lhI-0005yT-Fq
+	for grub-devel@gnu.org; Tue, 12 Mar 2019 14:00:18 -0400
+Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
+	by userp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
+	x2CHrqvf160374
+	for <grub-devel@gnu.org>; Tue, 12 Mar 2019 18:00:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to :
+	subject : message-id : references : mime-version : content-type :
+	in-reply-to; s=corp-2018-07-02;
+	bh=8o8V3byLTNBglwnzLNUm8HF3fDAkIFxm00wpGD/V30E=;
+	b=btHDQsGMafoTuxjPsevqTeiZUIFceWKk/F3dAo2Cjz+6ux4gWf9yQYKOuPKuyPE/2zfl
+	yc7/Ndb9EyaTbG2I0FBxon8yZlVha4VS/mlepidAzfFxaIxu6cvAY8zafLHBE5gciUsS
+	GOWV7TCvhzeVI1XxTqzv2mFyFvFmIk2qXqfhClNG5JGRYuYwSTiRac4ehuS/kJ3GDFsL
+	/Qp52nfbyD0eTAuw6j/oy7/5kXuKPPUPs3DB/jg2aySUdReK9iXseBFIlZx9q6tH+mmm
+	nD5tChTA8ChCH9fXTeiIXDdfcTfp0mJdH8KVBM/5U1tbZql912Hr8yGiB7ONHZbknq8V
+	/A== 
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by userp2130.oracle.com with ESMTP id 2r44wu6crh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+	for <grub-devel@gnu.org>; Tue, 12 Mar 2019 18:00:11 +0000
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id x2CI0A98018023
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK) for <grub-devel@gnu.org>; Tue, 12 Mar 2019 18:00:10 GMT
+Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
+	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x2CI0A9J018515
+	for <grub-devel@gnu.org>; Tue, 12 Mar 2019 18:00:10 GMT
+Received: from char.us.oracle.com (/10.152.32.25)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 12 Mar 2019 11:00:10 -0700
+Received: by char.us.oracle.com (Postfix, from userid 1000)
+	id 4F7F96A0121; Tue, 12 Mar 2019 14:00:09 -0400 (EDT)
+Date: Tue, 12 Mar 2019 14:00:09 -0400
+From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: GRUB 2.04 freeze date announcement
+Message-ID: <20190312180009.GA16290@char.us.oracle.com>
+References: <CAEaD8JOh1y_huXu4PcGm--Pr394m3YBGBcFOxwX3nfP6WgAU7Q@mail.gmail.com>
+	<20190312122230.3sljdg4bhum3hhgn@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20190311150519.htbwhyvguchvwh4d@riva.ucam.org>
-X-attached: none
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 93.93.131.118
+In-Reply-To: <20190312122230.3sljdg4bhum3hhgn@tomti.i.net-space.pl>
+User-Agent: Mutt/1.9.1 (2017-09-22)
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9193
+	signatures=668685
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+	priorityscore=1501 malwarescore=0
+	suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
+	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999
+	adultscore=0
+	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
+	definitions=main-1903120122
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 156.151.31.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,83 +78,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Mar 2019 17:45:38 -0000
+X-List-Received-Date: Tue, 12 Mar 2019 18:19:21 -0000
 
-On Mon, Mar 11, 2019 at 03:05:19PM +0000, Colin Watson wrote:
->This is needed for UEFI Boot* variables, which the standard says are
->named using upper-case hexadecimal.
->---
-> grub-core/kern/misc.c | 10 ++++++++--
-> 1 file changed, 8 insertions(+), 2 deletions(-)
->
->diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
->index 3b633d51f..73f8e0e9e 100644
->--- a/grub-core/kern/misc.c
->+++ b/grub-core/kern/misc.c
->@@ -588,7 +588,7 @@ grub_divmod64 (grub_uint64_t n, grub_uint64_t d, grub_uint64_t *r)
-> static inline char *
-> grub_lltoa (char *str, int c, unsigned long long n)
-> {
->-  unsigned base = (c == 'x') ? 16 : 10;
->+  unsigned base = (c == 'x' || c == 'X') ? 16 : 10;
->   char *p;
+On Tue, Mar 12, 2019 at 01:22:30PM +0100, Daniel Kiper wrote:
+> Hi,
 > 
->   if ((long long) n < 0 && c == 'd')
->@@ -603,7 +603,10 @@ grub_lltoa (char *str, int c, unsigned long long n)
->     do
->       {
-> 	unsigned d = (unsigned) (n & 0xf);
->-	*p++ = (d > 9) ? d + 'a' - 10 : d + '0';
->+	*p = (d > 9) ? d + 'a' - 10 : d + '0';
->+	if (c == 'X')
->+	  *p = grub_toupper (*p);
->+	p++;
+> On Fri, Mar 01, 2019 at 12:31:40PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> > Hello everyone!
+> >
+> > We are happy to announce that the upcoming release of Grub 2.04 is expected
+> > in March. In order to prepare the release we would freeze on Monday, March
 
-I'd be more tempted to simply do the upper-case stuff using
-
-        if (c == 'x')
-          *p++ = (d > 9) ? d + 'a' - 10 : d + '0';
-        else
-          *p++ = (d > 9) ? d + 'A' - 10 : d + '0';
-        fi
-
-rather than the call out to grub_toupper(), but that's just minor
-nit-picking on style.
-
->       }
->     while (n >>= 4);
->   else
->@@ -676,6 +679,7 @@ parse_printf_args (const char *fmt0, struct printf_args *args,
-> 	{
-> 	case 'p':
-> 	case 'x':
->+	case 'X':
-> 	case 'u':
-> 	case 'd':
-> 	case 'c':
->@@ -762,6 +766,7 @@ parse_printf_args (const char *fmt0, struct printf_args *args,
->       switch (c)
-> 	{
-> 	case 'x':
->+	case 'X':
-> 	case 'u':
-> 	  args->ptr[curn].type = UNSIGNED_INT + longfmt;
-> 	  break;
->@@ -900,6 +905,7 @@ grub_vsnprintf_real (char *str, grub_size_t max_len, const char *fmt0,
-> 	  c = 'x';
-> 	  /* Fall through. */
-> 	case 'x':
->+	case 'X':
-> 	case 'u':
-> 	case 'd':
-> 	  {
->-- 
->2.17.1
-
-Reviewed-by: Steve McIntyre <93sam@debian.org>
-
--- 
-Steve McIntyre, Cambridge, UK.                                steve@einval.com
-"Because heaters aren't purple!" -- Catherine Pitt
-
+March 30th? So tarballs on April 1st :-)
+> > 11, 23:59:59 UTC. From that point no new features are accepted unless there
+> > is a very good reason to. We will still accept bugfixes. In fact we kindly
+> > ask to test systems and features you care about
+> 
+> Just a kind reminder that freeze is in force now. Only fixes will be
+> accepted. All features will be reviewed if time allows but will be
+> committed after the release.
+> 
+> Daniel
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
