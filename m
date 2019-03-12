@@ -1,72 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h3lzm-0001C0-Sg
-	for mharc-grub-devel@gnu.org; Tue, 12 Mar 2019 14:19:22 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:41055)
+	id 1h3mpq-0002XT-OS
+	for mharc-grub-devel@gnu.org; Tue, 12 Mar 2019 15:13:10 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:54876)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1h3lzk-0000rh-41
-	for grub-devel@gnu.org; Tue, 12 Mar 2019 14:19:21 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1h3mpo-0002Td-LT
+	for grub-devel@gnu.org; Tue, 12 Mar 2019 15:13:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <konrad.wilk@oracle.com>) id 1h3lhT-0006Fv-Us
-	for grub-devel@gnu.org; Tue, 12 Mar 2019 14:00:29 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:32916)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <konrad.wilk@oracle.com>)
-	id 1h3lhI-0005yT-Fq
-	for grub-devel@gnu.org; Tue, 12 Mar 2019 14:00:18 -0400
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
-	by userp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x2CHrqvf160374
-	for <grub-devel@gnu.org>; Tue, 12 Mar 2019 18:00:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to :
-	subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=8o8V3byLTNBglwnzLNUm8HF3fDAkIFxm00wpGD/V30E=;
-	b=btHDQsGMafoTuxjPsevqTeiZUIFceWKk/F3dAo2Cjz+6ux4gWf9yQYKOuPKuyPE/2zfl
-	yc7/Ndb9EyaTbG2I0FBxon8yZlVha4VS/mlepidAzfFxaIxu6cvAY8zafLHBE5gciUsS
-	GOWV7TCvhzeVI1XxTqzv2mFyFvFmIk2qXqfhClNG5JGRYuYwSTiRac4ehuS/kJ3GDFsL
-	/Qp52nfbyD0eTAuw6j/oy7/5kXuKPPUPs3DB/jg2aySUdReK9iXseBFIlZx9q6tH+mmm
-	nD5tChTA8ChCH9fXTeiIXDdfcTfp0mJdH8KVBM/5U1tbZql912Hr8yGiB7ONHZbknq8V
-	/A== 
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by userp2130.oracle.com with ESMTP id 2r44wu6crh-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
-	for <grub-devel@gnu.org>; Tue, 12 Mar 2019 18:00:11 +0000
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id x2CI0A98018023
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK) for <grub-devel@gnu.org>; Tue, 12 Mar 2019 18:00:10 GMT
-Received: from abhmp0016.oracle.com (abhmp0016.oracle.com [141.146.116.22])
-	by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x2CI0A9J018515
-	for <grub-devel@gnu.org>; Tue, 12 Mar 2019 18:00:10 GMT
-Received: from char.us.oracle.com (/10.152.32.25)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 12 Mar 2019 11:00:10 -0700
-Received: by char.us.oracle.com (Postfix, from userid 1000)
-	id 4F7F96A0121; Tue, 12 Mar 2019 14:00:09 -0400 (EDT)
-Date: Tue, 12 Mar 2019 14:00:09 -0400
-From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: GRUB 2.04 freeze date announcement
-Message-ID: <20190312180009.GA16290@char.us.oracle.com>
-References: <CAEaD8JOh1y_huXu4PcGm--Pr394m3YBGBcFOxwX3nfP6WgAU7Q@mail.gmail.com>
-	<20190312122230.3sljdg4bhum3hhgn@tomti.i.net-space.pl>
+	(envelope-from <dkiper@net-space.pl>) id 1h3mpn-0004Ly-Q0
+	for grub-devel@gnu.org; Tue, 12 Mar 2019 15:13:08 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:60502)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h3mpn-0004Hz-Bm
+	for grub-devel@gnu.org; Tue, 12 Mar 2019 15:13:07 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:35530 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1895095AbfCLTNC convert rfc822-to-quoted-printable (ORCPT
+	<rfc822;grub-devel@gnu.org>); Tue, 12 Mar 2019 20:13:02 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Tue, 12 Mar 2019 20:12:59 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: =?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v3 2/2] Add new MSR modules (rdmsr/wrmsr)
+Message-ID: <20190312191259.rzcrsknbqpwk7hj7@tomti.i.net-space.pl>
+References: <20190308002637.31530-1-jesusdf@gmail.com>
+	<20190308002637.31530-3-jesusdf@gmail.com>
+	<20190308111415.mjmtt3qthoxswpuy@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20190312122230.3sljdg4bhum3hhgn@tomti.i.net-space.pl>
-User-Agent: Mutt/1.9.1 (2017-09-22)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9193
-	signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
-	priorityscore=1501 malwarescore=0
-	suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
-	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999
-	adultscore=0
-	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
-	definitions=main-1903120122
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.86
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+In-Reply-To: <20190308111415.mjmtt3qthoxswpuy@tomti.i.net-space.pl>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -78,30 +46,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Mar 2019 18:19:21 -0000
+X-List-Received-Date: Tue, 12 Mar 2019 19:13:09 -0000
 
-On Tue, Mar 12, 2019 at 01:22:30PM +0100, Daniel Kiper wrote:
-> Hi,
-> 
-> On Fri, Mar 01, 2019 at 12:31:40PM +0100, Vladimir 'phcoder' Serbinenko wrote:
-> > Hello everyone!
+On Fri, Mar 08, 2019 at 12:14:15PM +0100, Daniel Kiper wrote:
+> On Fri, Mar 08, 2019 at 01:26:37AM +0100, Jes=FAs Di=E9guez Fern=E1nd=
+ez wrote:
+> > In order to be able to read from and write to model-specific regist=
+ers,
+> > two new modules are added. They are i386 specific, as the cpuid mod=
+ule.
 > >
-> > We are happy to announce that the upcoming release of Grub 2.04 is expected
-> > in March. In order to prepare the release we would freeze on Monday, March
+> > rdmsr module registers the command rdmsr that allows reading from a=
+ MSR.
+> > wrmsr module registers the command wrmsr that allows writing to a M=
+SR.
+> >
+> > wrmsr module is disabled if UEFI secure boot is enabled.
+> >
+> > Please note that on SMP systems, interacting with a MSR that has a
+> > scope per hardware thread, implies that the value only applies to
+> > the particular cpu/core/thread that ran the command.
+> >
+> > Also, if you specify a reserved or unimplemented MSR address, it wi=
+ll
+> > cause a general protection exception (which is not currently being =
+handled)
+> > and the system will reboot.
+> >
+> > Signed-off-by: Jes=FAs Di=E9guez Fern=E1ndez <jesusdf@gmail.com>
+>
+> LGTM. Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+>
+> There are a few comments nitpicks which I fix before committing the p=
+atches.
+>
+> If there are no objections I will commit the patches next week.
+>
+> Thank you for doing the work.
 
-March 30th? So tarballs on April 1st :-)
-> > 11, 23:59:59 UTC. From that point no new features are accepted unless there
-> > is a very good reason to. We will still accept bugfixes. In fact we kindly
-> > ask to test systems and features you care about
-> 
-> Just a kind reminder that freeze is in force now. Only fixes will be
-> accepted. All features will be reviewed if time allows but will be
-> committed after the release.
-> 
-> Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+I had to tweak your patches because they broke build at least for coreb=
+oot
+and x86-64 UEFI. Now they are in.
+
+Daniel
 
