@@ -1,99 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h3qwA-0000bq-BP
-	for mharc-grub-devel@gnu.org; Tue, 12 Mar 2019 19:35:58 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:54502)
+	id 1h3sNd-0004t0-B5
+	for mharc-grub-devel@gnu.org; Tue, 12 Mar 2019 21:08:25 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:38248)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jesusdf@gmail.com>) id 1h3qw7-0000bR-CT
-	for grub-devel@gnu.org; Tue, 12 Mar 2019 19:35:56 -0400
+	(envelope-from <93sam@debian.org>) id 1h3sNZ-0004r3-Cx
+	for grub-devel@gnu.org; Tue, 12 Mar 2019 21:08:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jesusdf@gmail.com>) id 1h3qw6-00081U-3N
-	for grub-devel@gnu.org; Tue, 12 Mar 2019 19:35:55 -0400
-Received: from mail-ed1-x542.google.com ([2a00:1450:4864:20::542]:33764)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jesusdf@gmail.com>) id 1h3qw5-0007z7-OR
-	for grub-devel@gnu.org; Tue, 12 Mar 2019 19:35:54 -0400
-Received: by mail-ed1-x542.google.com with SMTP id d12so3844517edp.0
-	for <grub-devel@gnu.org>; Tue, 12 Mar 2019 16:35:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:cc:references:from:openpgp:autocrypt:message-id:date
-	:user-agent:mime-version:in-reply-to:content-language
-	:content-transfer-encoding;
-	bh=knJn3C8/NVCNz68oBMjnMjHgOx6WXuLqmuAlO8nfkJY=;
-	b=t9hHTsBUilIZiVUJocHl1pWXm+NUH7OHFxVeDnflg6Iz+p35HNUM+mM/z76Zuud/FX
-	P0uc4tHBvGQ+RzFVcm/n1ARSxs7+OeCRbOL6bencEtVndfR6WIJrWOhTd0hyHXv/65KA
-	eeo2vvf784ocYq3TmD5BWOhhbys8AwruolddHDFVmlCs5efW+xAuzoqMNQcWiRdhVgJ4
-	M7nbmxIrdEvRn6Cz7ifVdHxX+amCDclCs37zELkUwl+KQNruBDm1HXgq7fQyOMkidwtJ
-	qnj7msYSy9hMZJUYGGMxX7IvAV7LwNLtxPdIgdUwCpeU2AHyDgTU7jQeKR67kos8pom1
-	1MWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:cc:references:from:openpgp:autocrypt
-	:message-id:date:user-agent:mime-version:in-reply-to
-	:content-language:content-transfer-encoding;
-	bh=knJn3C8/NVCNz68oBMjnMjHgOx6WXuLqmuAlO8nfkJY=;
-	b=oMMQWsxvbJ+gCdEhBWNuVh/FIE1aeFTeBAtjXUqVcS8FNOMMuhHp7GpZ+yktFkw1no
-	x8/7wVxAVIO1NfjWdNZ6WBY73idiuY2MOa/TStqEq4JnkF4f3FW3y2uFrJAAL+qrNHj7
-	yRyI1bgm3bIN/L9dIiKJHepf1AhRZ8kMm7EHIwq3lbrmgr3fURbJa42cYiTFaIqIr89Y
-	JX/lJK/JQ0LJD/nI47CLlUO7avuVOKaFAG1NTmX9aAKN8UcsipP8ApzYEQwV0sCB5jME
-	gQ8ICuZhjcg5I3Cys/A8hhCL6DymmrXSpv7hcjAoNEXFiffrXKmSvenTVFzfF/SvOThx
-	UyUw==
-X-Gm-Message-State: APjAAAW5M38MFnVZRCXzkLo+ZPgXu7BN2r09+i+KsHRijcJJn/GBECTj
-	YK1x+EEPhf5rYCUjnSyKljpHgbt+
-X-Google-Smtp-Source: APXvYqzpLG6dN9Ns7Y32mtsXkYwaP6cfxlQitXEBQqAz4pUCADYN3s14Lx/mq0IZMOzMJkBnZGTBUA==
-X-Received: by 2002:a17:906:1dd0:: with SMTP id
-	v16mr834111ejh.204.1552433750128; 
-	Tue, 12 Mar 2019 16:35:50 -0700 (PDT)
-Received: from [192.168.1.11] (112.red-81-47-147.staticip.rima-tde.net.
-	[81.47.147.112]) by smtp.googlemail.com with ESMTPSA id
-	w54sm39727edw.82.2019.03.12.16.35.48
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Tue, 12 Mar 2019 16:35:49 -0700 (PDT)
-Subject: Re: [PATCH v3 2/2] Add new MSR modules (rdmsr/wrmsr)
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-References: <20190308002637.31530-1-jesusdf@gmail.com>
-	<20190308002637.31530-3-jesusdf@gmail.com>
-	<20190308111415.mjmtt3qthoxswpuy@tomti.i.net-space.pl>
-	<20190312191259.rzcrsknbqpwk7hj7@tomti.i.net-space.pl>
-From: =?UTF-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
-Openpgp: id=25B5907521F72F0D2A85805AF2B86990C97D83AE;
-	url=http://pgp.mit.edu:11371/pks/lookup?op=get&search=0xF2B86990C97D83AE
-Autocrypt: addr=jesusdf@gmail.com; prefer-encrypt=mutual; keydata=
-	mQENBE0EQN4BCADJd9SXqsXllmTx1IIMLUTnSoMAjNzD3JTakEwkDRO2mena5MQMYosSS/lv
-	XFtlY+16IxPOP4rTIIvInqE9D7mwWvXsuqlR8GBUH7y0wssdCmm1STAQicVSfa8hW2Gi4vrk
-	zH3aAWdguLZeuQwtITvpGHcZOcfOsmu5KesH4nHpgUmfrSY+5ZrKLeHIwOxH0K4vAX9Cu5+B
-	RO/2PBMvuB50cCXKMrUtOrn7UitZ8UIlgVWFolRnMoZwoMTsaDR/59nYwCUZcR5U5EwcLTrx
-	nGT23g8kAt+keCkQLyz23LpXoBLFv4umB0+ZUki18Nv5kdBxfAOiDUBSM/jj/8P8jViPABEB
-	AAG0Lkplc8O6cyBEacOpZ3VleiBGZXJuw6FuZGV6IDxqZXN1c2RmQGdtYWlsLmNvbT6JATgE
-	EwECACIFAk0EQN4CGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJEPK4aZDJfYOuAucI
-	ALN5iJnjNvRUsRLmCghisiLPbM8C2X0ctqr+fKYmN6tSZ7YKIe4dmuqnVS6PGPm2wAaW+X9E
-	3C/cg/ShSe9s55+v018Fq1UUXKPd6MM1CRohr5BR8YtA2uRC5hY0DpANdDop1hAM0DOb1M46
-	I1c/9P5NLA/mQinFikdPglzID1p2UgzoXeCNaYQuUBcOY8nXsfZM2IMtZPzXj6QT7Hpqh1qe
-	Jw/ujucayQ5uo2ZQH2BfLhDCDG7S9YhKiy9S8CcSmgXb4a+V7r5U4kJIeu16ioKr7wMy1bjE
-	bmN6YAEJcsddaQgH3qLi42tS2c7oIxrCPM22aqkuuOYEWjT4UPHQ3f+5AQ0ETQRA3gEIAMm6
-	gXWdJN8oQvYB5qxQdzXb+ph5JTzL+URMVuGJyePHIoxpy+saYlx05pPxtWmVtqTzHhahqgDw
-	E5c8XpaY/LjJ/q3LHkUofwF1DhxbkuHYKTbIiVTXKQRiVS596N+CTECjF1WDBAtfO+AGOp98
-	tpPtHa5oeBuhS8X7va3qOhTIz7NXp9cM9gfZAH1y9gspxZxikVOgOHQQK3t9F34mdmfIQZj0
-	D3rWwCQW6kJzy0YSsB2w/ewYb1d3fS5QMZsfoVCrcN/Q3CcTR8dRtc41zDUv5zyherrCCWSk
-	c3ghUWt6QEF4gCNJvOf22gBQBYJI/BCrLaVZuhczU2w9qAZnwdkAEQEAAYkBHwQYAQIACQUC
-	TQRA3gIbDAAKCRDyuGmQyX2DrjRzB/0RTqLR6P+J+znCWrG+zTx/voXgUfenB1JF/lt8wDHw
-	9eSgmh+bvS+I6cGF0FLz9j+zpRggDGSKWuVrDZ8FsfsrMy0V6HfRJlkNtR1DpuRvM8mnTK8o
-	or7yrwkGeGJ7IhhYMPCEPGOrWbQwiSuHUoO1B0GKMT0gqkFoCEnjp9RKwbORMdw3ya6l6SMK
-	xKromJkKLYfwlt0Ju77k0n1CEv6b+VSHjPlctZLqu1eUyDKsewXb/K7/VyAePzg8elWCt6qK
-	RtOfPf+43ULVI5r5uKOxDcH/nmSMJW86Jqtn6Vlyt1/YnKQQHGeed6io8XuLpl864dzTpReX
-	8XRRy5VFKUa8
-Message-ID: <c0e68d75-f100-a3d9-9d18-fc2820a1af69@gmail.com>
-Date: Wed, 13 Mar 2019 00:35:48 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.5.1
+	(envelope-from <93sam@debian.org>) id 1h3sNV-0004F0-BU
+	for grub-devel@gnu.org; Tue, 12 Mar 2019 21:08:21 -0400
+Received: from cheddar.halon.org.uk ([93.93.131.118]:43722)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <93sam@debian.org>) id 1h3sNU-00049i-RY
+	for grub-devel@gnu.org; Tue, 12 Mar 2019 21:08:17 -0400
+Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
+	(envelope-from <93sam@debian.org>)
+	id 1h3sNO-0006iC-JF; Wed, 13 Mar 2019 01:08:10 +0000
+Received: from steve by tack.einval.org with local (Exim 4.92)
+	(envelope-from <93sam@debian.org>)
+	id 1h3sMa-00064g-DM; Wed, 13 Mar 2019 01:07:20 +0000
+Date: Wed, 13 Mar 2019 01:07:20 +0000
+From: Steve McIntyre <93sam@debian.org>
+To: Colin Watson <cjwatson@ubuntu.com>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
+	Matthew Garrett <matthewgarrett@google.com>
+Subject: Re: [PATCH 2/2] Minimise writes to EFI variable storage
+Message-ID: <20190313010714.GC4119@tack.einval.com>
+References: <20190311150449.zs6rb54xqoknvrvb@riva.ucam.org>
+	<20190311150546.rsvqgykwquozdpiv@riva.ucam.org>
 MIME-Version: 1.0
-In-Reply-To: <20190312191259.rzcrsknbqpwk7hj7@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::542
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20190311150546.rsvqgykwquozdpiv@riva.ucam.org>
+X-attached: none
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 93.93.131.118
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -105,93 +46,778 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 12 Mar 2019 23:35:56 -0000
+X-List-Received-Date: Wed, 13 Mar 2019 01:08:24 -0000
 
-El 12/3/19 a las 20:12, Daniel Kiper escribió:
-> On Fri, Mar 08, 2019 at 12:14:15PM +0100, Daniel Kiper wrote:
->> On Fri, Mar 08, 2019 at 01:26:37AM +0100, Jesús Diéguez Fernández wrote:
->>> In order to be able to read from and write to model-specific registers,
->>> two new modules are added. They are i386 specific, as the cpuid module.
->>>
->>> rdmsr module registers the command rdmsr that allows reading from a MSR.
->>> wrmsr module registers the command wrmsr that allows writing to a MSR.
->>>
->>> wrmsr module is disabled if UEFI secure boot is enabled.
->>>
->>> Please note that on SMP systems, interacting with a MSR that has a
->>> scope per hardware thread, implies that the value only applies to
->>> the particular cpu/core/thread that ran the command.
->>>
->>> Also, if you specify a reserved or unimplemented MSR address, it will
->>> cause a general protection exception (which is not currently being handled)
->>> and the system will reboot.
->>>
->>> Signed-off-by: Jesús Diéguez Fernández <jesusdf@gmail.com>
->>
->> LGTM. Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
->>
->> There are a few comments nitpicks which I fix before committing the patches.
->>
->> If there are no objections I will commit the patches next week.
->>
->> Thank you for doing the work.
+First of all, thanks very much for doing this!
+
+(For other people: I came up with a previous way of doing this years
+ago, using efibootmgr to ask about the state of a variable before
+maybe deleting and re-setting it.)
+
+On Mon, Mar 11, 2019 at 03:05:46PM +0000, Colin Watson wrote:
+>Some UEFI firmware is easily provoked into running out of space in its
+>variable storage.  This is usually due to certain kernel drivers (e.g.
+>pstore), but regardless of the cause it can cause grub-install to fail
+>because it currently asks efibootmgr to delete and re-add entries, and
+>the deletion often doesn't result in an immediate garbage collection.
+>Writing variables frequently also increases wear on the NVRAM which may
+>have limited write cycles.  For these reasons, it's desirable to find a
+>way to minimise writes while still allowing grub-install to ensure that
+>a suitable boot entry exists.
+>
+>Unfortunately, efibootmgr doesn't offer an interface that would let
+>grub-install do this.  It doesn't in general make very much effort to
+>minimise writes; it doesn't allow modifying an existing Boot* variable
+>entry, except in certain limited ways; and current versions don't have a
+>way to export the expected variable data so that grub-install can
+>compare it to the current data.  While it would be possible (and perhaps
+>desirable?) to add at least some of this to efibootmgr, that would still
+>leave the problem that there isn't a good upstreamable way for
+>grub-install to guarantee that it has a new enough version of
+>efibootmgr.  In any case, it's cumbersome and slow for grub-install to
+>have to fork efibootmgr to get things done.
+>
+>Fortunately, a few years ago Peter Jones helpfully factored out a
+>substantial part of efibootmgr to the efivar and efiboot libraries, and
+>so it's now possible to have grub-install use those directly.  We still
+>have to use some code from efibootmgr, but much less than would
+>previously have been necessary.
+>
+>grub-install now reuses existing boot entries where possible, and avoids
+>writing to variables when the new contents are the same as the old
+>contents.  In the common upgrade case where nothing needs to change, it
+>no longer writes to NVRAM at all.  It's also now slightly faster, since
+>using libefivar is faster than forking efibootmgr.
+
+Awesome!
+
+Some detailed review stuff inline below, with (maybe?) one error noted
+in read_efi_variable().
+
+I've built this code but not tested it directly on real hardware yet.
+
+>Fixes Debian bug #891434.
+>
+>Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
+>---
+> INSTALL                         |   5 +
+> Makefile.util.def               |  20 ++
+> configure.ac                    |  12 +
+> grub-core/osdep/efivar.c        |   3 +
+> grub-core/osdep/unix/efivar.c   | 503 ++++++++++++++++++++++++++++++++
+> grub-core/osdep/unix/platform.c | 100 +------
+> include/grub/util/install.h     |   5 +
+> util/grub-install.c             |   4 +-
+> 8 files changed, 557 insertions(+), 95 deletions(-)
+> create mode 100644 grub-core/osdep/efivar.c
+> create mode 100644 grub-core/osdep/unix/efivar.c
+
+...
+
+>diff --git a/grub-core/osdep/efivar.c b/grub-core/osdep/efivar.c
+>new file mode 100644
+>index 000000000..d2750e252
+>--- /dev/null
+>+++ b/grub-core/osdep/efivar.c
+>@@ -0,0 +1,3 @@
+>+#if !defined (__MINGW32__) && !defined (__CYGWIN__) && !defined (__AROS__)
+>+#include "unix/efivar.c"
+>+#endif
+>diff --git a/grub-core/osdep/unix/efivar.c b/grub-core/osdep/unix/efivar.c
+>new file mode 100644
+>index 000000000..1df3e38f1
+>--- /dev/null
+>+++ b/grub-core/osdep/unix/efivar.c
+>@@ -0,0 +1,503 @@
+>+/*
+>+ *  GRUB  --  GRand Unified Bootloader
+>+ *  Copyright (C) 2013,2019 Free Software Foundation, Inc.
+>+ *
+>+ *  GRUB is free software: you can redistribute it and/or modify
+>+ *  it under the terms of the GNU General Public License as published by
+>+ *  the Free Software Foundation, either version 3 of the License, or
+>+ *  (at your option) any later version.
+>+ *
+>+ *  GRUB is distributed in the hope that it will be useful,
+>+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+>+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+>+ *  GNU General Public License for more details.
+>+ *
+>+ *  You should have received a copy of the GNU General Public License
+>+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+>+ */
+>+
+>+/* Contains portions derived from efibootmgr, licensed as follows:
+>+ *
+>+ *  Copyright (C) 2001-2004 Dell, Inc. <Matt_Domsch@dell.com>
+>+ *  Copyright 2015-2016 Red Hat, Inc. <pjones@redhat.com>
+>+ *
+>+ *  This program is free software; you can redistribute it and/or modify
+>+ *  it under the terms of the GNU General Public License as published by
+>+ *  the Free Software Foundation; either version 2 of the License, or
+>+ *  (at your option) any later version.
+>+ */
+>+
+>+#include <config.h>
+>+
+>+#ifdef HAVE_EFIVAR
+>+
+>+#include <grub/util/install.h>
+>+#include <grub/emu/hostdisk.h>
+>+#include <grub/util/misc.h>
+>+#include <grub/list.h>
+>+#include <grub/misc.h>
+>+#include <grub/emu/exec.h>
+>+#include <sys/types.h>
+>+#include <ctype.h>
+>+#include <errno.h>
+>+#include <stdlib.h>
+>+#include <string.h>
+>+
+>+#include <efiboot.h>
+>+#include <efivar.h>
+>+
+>+struct efi_variable {
+>+  struct efi_variable *next;
+>+  struct efi_variable **prev;
+>+  char *name;
+>+  efi_guid_t guid;
+>+  uint8_t *data;
+>+  size_t data_size;
+>+  uint32_t attributes;
+>+  int num;
+>+};
+>+
+>+/* Boot option attributes.  */
+>+#define LOAD_OPTION_ACTIVE 0x00000001
+>+
+>+/* GUIDs.  */
+>+#define BLKX_UNKNOWN_GUID \
+>+  EFI_GUID (0x47c7b225, 0xc42a, 0x11d2, 0x8e57, 0x00, 0xa0, 0xc9, 0x69, \
+>+	    0x72, 0x3b)
+
+Ugh. I'm assuming the mahic numbers here are not exposed usefully by
+efivar or efiboot?
+
+>+/* Log all errors recorded by libefivar/libefiboot.  */
+>+static void
+>+show_efi_errors (void)
+>+{
+>+  int i;
+>+  int saved_errno = errno;
+>+
+>+  for (i = 0; ; ++i)
+>+    {
+>+      char *filename, *function, *message = NULL;
+>+      int line, error = 0, rc;
+>+
+>+      rc = efi_error_get (i, &filename, &function, &line, &message, &error);
+>+      if (rc < 0)
+>+	/* Give up.  The caller is going to log an error anyway.  */
+>+	break;
+>+      if (rc == 0)
+>+	/* No more errors.  */
+>+	break;
+>+      grub_util_warn ("%s: %s: %s", function, message, strerror (error));
+>+    }
+>+
+>+  efi_error_clear ();
+>+  errno = saved_errno;
+>+}
+>+
+>+static struct efi_variable *
+>+new_efi_variable (void)
+>+{
+>+  struct efi_variable *new = xmalloc (sizeof (*new));
+>+  memset (new, 0, sizeof (*new));
+>+  return new;
+>+}
+>+
+>+static struct efi_variable *
+>+new_boot_variable (void)
+>+{
+>+  struct efi_variable *new = new_efi_variable ();
+>+  new->guid = EFI_GLOBAL_GUID;
+>+  new->attributes = EFI_VARIABLE_NON_VOLATILE |
+>+		    EFI_VARIABLE_BOOTSERVICE_ACCESS |
+>+		    EFI_VARIABLE_RUNTIME_ACCESS;
+>+  return new;
+>+}
+>+
+>+static void
+>+free_efi_variable (struct efi_variable *entry)
+>+{
+>+  if (entry)
+>+    {
+>+      free (entry->name);
+>+      free (entry->data);
+>+      free (entry);
+>+    }
+>+}
+>+
+>+static int
+>+read_efi_variable (const char *name, struct efi_variable **entry)
+>+{
+>+  struct efi_variable *new = new_efi_variable ();
+>+  int rc;
+>+
+>+  rc = efi_get_variable (EFI_GLOBAL_GUID, name,
+>+			 &new->data, &new->data_size, &new->attributes);
+>+  if (rc < 0)
+>+    {
+>+      free (new);
+>+      new = NULL;
+>+    }
+
+So new_efi_variable() is using xmalloc() so it's safe if the
+allocation fails. But what happens if efi_get_variable() fails - do
+you need to free all the members by calling free_efi_variable() rather
+than simply free() here?
+
+>+
+>+  if (new)
+>+    {
+>+      /* Latest Apple firmware sets the high bit which appears invalid
+>+	 to the Linux kernel if we write it back, so let's zero it out if it
+>+	 is set since it would be invalid to set it anyway.  */
+>+      new->attributes = new->attributes & ~(1 << 31);
+>+
+>+      new->name = xstrdup (name);
+>+      new->guid = EFI_GLOBAL_GUID;
+>+    }
+>+
+>+  *entry = new;
+>+  return rc;
+>+}
+>+
+>+/* Set an EFI variable, but only if it differs from the current value.
+>+   Some firmware implementations are liable to fill up flash space if we set
+>+   variables unnecessarily, so try to keep write activity to a minimum. */
+>+static int
+>+set_efi_variable (const char *name, struct efi_variable *entry)
+>+{
+>+  struct efi_variable *old = NULL;
+>+  int rc = 0;
+>+
+>+  read_efi_variable (name, &old);
+>+  efi_error_clear ();
+>+  if (old && old->attributes == entry->attributes &&
+>+      old->data_size == entry->data_size &&
+>+      memcmp (old->data, entry->data, entry->data_size) == 0)
+>+    grub_util_info ("skipping unnecessary update of EFI variable %s", name);
+>+  else
+>+    {
+>+      rc = efi_set_variable (EFI_GLOBAL_GUID, name,
+>+			     entry->data, entry->data_size, entry->attributes,
+>+			     0644);
+>+      if (rc < 0)
+>+	grub_util_warn (_("Cannot set EFI variable %s"), name);
+>+    }
+>+  free_efi_variable (old);
+>+  return rc;
+>+}
+>+
+>+static int
+>+cmpvarbyname (const void *p1, const void *p2)
+>+{
+>+  const struct efi_variable *var1 = *(const struct efi_variable **)p1;
+>+  const struct efi_variable *var2 = *(const struct efi_variable **)p2;
+>+  return strcmp (var1->name, var2->name);
+>+}
+>+
+>+static int
+>+read_boot_variables (struct efi_variable **varlist)
+>+{
+>+  int rc;
+>+  efi_guid_t *guid = NULL;
+>+  char *name = NULL;
+>+  struct efi_variable **newlist = NULL;
+>+  int nentries = 0;
+>+  int i;
+>+
+>+  while ((rc = efi_get_next_variable_name (&guid, &name)) > 0)
+>+    {
+>+      const char *snum = name + sizeof ("Boot") - 1;
+>+      struct efi_variable *var = NULL;
+>+      unsigned int num;
+>+
+>+      if (memcmp (guid, &efi_guid_global, sizeof (efi_guid_global)) != 0 ||
+>+	  strncmp (name, "Boot", sizeof ("Boot") - 1) != 0 ||
+>+	  !grub_isxdigit (snum[0]) || !grub_isxdigit (snum[1]) ||
+>+	  !grub_isxdigit (snum[2]) || !grub_isxdigit (snum[3]))
+>+	continue;
+>+
+>+      rc = read_efi_variable (name, &var);
+>+      if (rc < 0)
+>+	break;
+>+
+>+      if (sscanf (var->name, "Boot%04X-%*s", &num) == 1 && num < 65536)
+>+	var->num = num;
+>+
+>+      newlist = xrealloc (newlist, (++nentries) * sizeof (*newlist));
+>+      newlist[nentries - 1] = var;
+>+    }
+>+  if (rc == 0 && newlist)
+>+    {
+>+      qsort (newlist, nentries, sizeof (*newlist), cmpvarbyname);
+>+      for (i = nentries - 1; i >= 0; --i)
+>+	grub_list_push (GRUB_AS_LIST_P (varlist), GRUB_AS_LIST (newlist[i]));
+>+    }
+>+  else if (newlist)
+>+    {
+>+      for (i = 0; i < nentries; ++i)
+>+	free (newlist[i]);
+>+      free (newlist);
+>+    }
+>+  return rc;
+>+}
+>+
+>+static void
+>+remove_from_boot_order (struct efi_variable *order, uint16_t num)
+>+{
+>+  uint16_t *data;
+>+  unsigned int old_i, new_i;
+>+
+>+  /* We've got an array (in order->data) of the order.  Squeeze out any
+>+     instance of the entry we're deleting by shifting the remainder down.  */
+>+  data = (uint16_t *) order->data;
+>+
+>+  for (old_i = 0, new_i = 0;
+>+       old_i < order->data_size / sizeof (uint16_t);
+>+       ++old_i)
+>+    {
+>+      if (data[old_i] != num) {
+>+	if (new_i != old_i)
+>+	  data[new_i] = data[old_i];
+>+	new_i++;
+>+      }
+>+    }
+>+
+>+  order->data_size = sizeof (data[0]) * new_i;
+>+}
+>+
+>+static void
+>+add_to_boot_order (struct efi_variable *order, uint16_t num)
+>+{
+>+  uint16_t *data;
+>+  int i;
+>+  size_t new_data_size;
+>+  uint16_t *new_data;
+>+
+>+  /* Check whether this entry is already in the boot order.  If it is, leave
+>+     it alone.  */
+>+  data = (uint16_t *) order->data;
+>+  for (i = 0; i < order->data_size / sizeof (uint16_t); ++i)
+>+    if (data[i] == num)
+>+      return;
+>+
+>+  new_data_size = order->data_size + sizeof (uint16_t);
+>+  new_data = xmalloc (new_data_size);
+>+  new_data[0] = num;
+>+  memcpy (new_data + 1, order->data, order->data_size);
+>+  free (order->data);
+>+  order->data = (uint8_t *) new_data;
+>+  order->data_size = new_data_size;
+>+}
+>+
+>+static int
+>+find_free_boot_num (struct efi_variable *entries)
+>+{
+>+  int num_vars = 0, i;
+>+  struct efi_variable *entry;
+>+
+>+  FOR_LIST_ELEMENTS (entry, entries)
+>+    ++num_vars;
+>+
+>+  if (num_vars == 0)
+>+    return 0;
+>+
+>+  /* O(n^2), but n is small and this is easy. */
+
+Nod, fair point. Never seen more than a dozen or so boot entries on a
+real system.
+
+>+  for (i = 0; i < num_vars; ++i)
+>+    {
+>+      int found = 0;
+>+      FOR_LIST_ELEMENTS (entry, entries)
+>+	{
+>+	  if (entry->num == i)
+>+	    {
+>+	      found = 1;
+>+	      break;
+>+	    }
+>+	}
+>+      if (!found)
+>+	return i;
+>+    }
+>+
+>+  return i;
+>+}
+>+
+>+static int
+>+get_edd_version (void)
+>+{
+>+  efi_guid_t blkx_guid = BLKX_UNKNOWN_GUID;
+>+  uint8_t *data = NULL;
+>+  size_t data_size = 0;
+>+  uint32_t attributes;
+>+  efidp_header *path;
+>+  int rc;
+>+
+>+  rc = efi_get_variable (blkx_guid, "blk0", &data, &data_size, &attributes);
+>+  if (rc < 0)
+>+    return rc;
+>+
+>+  path = (efidp_header *) data;
+>+  if (path->type == 2 && path->subtype == 1)
+>+    return 3;
+>+  return 1;
+>+}
+>+
+>+static struct efi_variable *
+>+make_boot_variable (int num, const char *disk, int part, const char *loader,
+>+		    const char *label)
+>+{
+>+  struct efi_variable *entry = new_boot_variable ();
+>+  uint32_t options;
+>+  uint32_t edd10_devicenum;
+>+  ssize_t dp_needed, loadopt_needed;
+>+  efidp dp = NULL;
+>+
+>+  options = EFIBOOT_ABBREV_HD;
+>+  switch (get_edd_version ()) {
+>+    case 1:
+>+      options = EFIBOOT_ABBREV_EDD10;
+>+      break;
+>+    case 3:
+>+      options = EFIBOOT_ABBREV_NONE;
+>+      break;
+>+  }
+>+
+>+  /* This may not be the right disk; but it's probably only an issue on very
+>+     old hardware anyway. */
+>+  edd10_devicenum = 0x80;
+>+
+>+  dp_needed = efi_generate_file_device_path_from_esp (NULL, 0, disk, part,
+>+						      loader, options,
+>+						      edd10_devicenum);
+>+  if (dp_needed < 0)
+>+    goto err;
+>+
+>+  dp = xmalloc (dp_needed);
+>+  dp_needed = efi_generate_file_device_path_from_esp ((uint8_t *) dp,
+>+						      dp_needed, disk, part,
+>+						      loader, options,
+>+						      edd10_devicenum);
+>+  if (dp_needed < 0)
+>+    goto err;
+>+
+>+  loadopt_needed = efi_loadopt_create (NULL, 0, LOAD_OPTION_ACTIVE,
+>+				       dp, dp_needed, (unsigned char *) label,
+>+				       NULL, 0);
+>+  if (loadopt_needed < 0)
+>+    goto err;
+>+  entry->data_size = loadopt_needed;
+>+  entry->data = xmalloc (entry->data_size);
+>+  loadopt_needed = efi_loadopt_create (entry->data, entry->data_size,
+>+				       LOAD_OPTION_ACTIVE, dp, dp_needed,
+>+				       (unsigned char *) label, NULL, 0);
+>+  if (loadopt_needed < 0)
+>+    goto err;
+>+
+>+  entry->name = xasprintf ("Boot%04X", num);
+>+  entry->num = num;
+>+
+>+  return entry;
+>+
+>+err:
+>+  free_efi_variable (entry);
+>+  free (dp);
+>+  return NULL;
+>+}
+>+
+>+int
+>+grub_install_efivar_register_efi (grub_device_t efidir_grub_dev,
+>+				  const char *efifile_path,
+>+				  const char *efi_distributor)
+>+{
+>+  const char *efidir_disk;
+>+  int efidir_part;
+>+  struct efi_variable *entries = NULL, *entry;
+>+  struct efi_variable *order;
+>+  int entry_num = -1;
+>+  int rc;
+>+
+>+  efidir_disk = grub_util_biosdisk_get_osdev (efidir_grub_dev->disk);
+>+  efidir_part = efidir_grub_dev->disk->partition ? efidir_grub_dev->disk->partition->number + 1 : 1;
+>+
+>+#ifdef __linux__
+>+  /*
+>+   * Linux uses efivarfs (mounted on /sys/firmware/efi/efivars) to access the
+>+   * EFI variable store. Some legacy systems may still use the deprecated
+>+   * efivars interface (accessed through /sys/firmware/efi/vars). Where both
+>+   * are present, libefivar will use the former in preference, so attempting
+>+   * to load efivars will not interfere with later operations.
+>+   */
+>+  grub_util_exec_redirect_all ((const char * []){ "modprobe", "efivars", NULL },
+>+			       NULL, NULL, "/dev/null");
+>+#endif
+>+
+>+  if (!efi_variables_supported ())
+>+    {
+>+      grub_util_warn ("%s",
+>+		      _("EFI variables are not supported on this system."));
+>+      /* Let the user continue.  Perhaps they can still arrange to boot GRUB
+>+         manually.  */
+>+      return 0;
+>+    }
+>+
+>+  rc = read_boot_variables (&entries);
+>+  if (rc < 0)
+>+    {
+>+      grub_util_warn ("%s", _("Cannot read EFI Boot* variables"));
+>+      goto err;
+>+    }
+>+  rc = read_efi_variable ("BootOrder", &order);
+>+  if (rc < 0)
+>+    {
+>+      order = new_boot_variable ();
+>+      order->name = xstrdup ("BootOrder");
+>+      efi_error_clear ();
+>+    }
+>+
+>+  /* Delete old entries from the same distributor.  */
+>+  FOR_LIST_ELEMENTS (entry, entries)
+>+    {
+>+      efi_load_option *load_option = (efi_load_option *) entry->data;
+>+      const char *label;
+>+
+>+      if (entry->num < 0)
+>+	continue;
+>+      label = (const char *) efi_loadopt_desc (load_option, entry->data_size);
+>+      if (strcasecmp (label, efi_distributor) != 0)
+>+	continue;
+>+
+>+      /* To avoid problems with some firmware implementations, reuse the first
+>+         matching variable we find rather than deleting and recreating it.  */
+>+      if (entry_num == -1)
+>+	entry_num = entry->num;
+>+      else
+>+	{
+>+	  grub_util_info ("deleting superfluous EFI variable %s (%s)",
+>+			  entry->name, label);
+>+	  rc = efi_del_variable (EFI_GLOBAL_GUID, entry->name);
+>+	  if (rc < 0)
+>+	    {
+>+	      grub_util_warn (_("Cannot delete EFI variable %s"), entry->name);
+>+	      goto err;
+>+	    }
+>+	}
+>+
+>+      remove_from_boot_order (order, (uint16_t) entry->num);
+>+    }
+>+
+>+  if (entry_num == -1)
+>+    entry_num = find_free_boot_num (entries);
+>+  entry = make_boot_variable (entry_num, efidir_disk, efidir_part,
+>+			      efifile_path, efi_distributor);
+>+  if (!entry)
+>+    goto err;
+>+
+>+  grub_util_info ("setting EFI variable %s", entry->name);
+>+  rc = set_efi_variable (entry->name, entry);
+>+  if (rc < 0)
+>+    goto err;
+>+
+>+  add_to_boot_order (order, (uint16_t) entry_num);
+>+
+>+  grub_util_info ("setting EFI variable BootOrder");
+>+  rc = set_efi_variable ("BootOrder", order);
+>+  if (rc < 0)
+>+    goto err;
+>+
+>+  return 0;
+>+
+>+err:
+>+  show_efi_errors ();
+>+  return errno;
+>+}
+>+
+>+#endif /* HAVE_EFIVAR */
+>diff --git a/grub-core/osdep/unix/platform.c b/grub-core/osdep/unix/platform.c
+>index 55b8f4016..9d4530a38 100644
+>--- a/grub-core/osdep/unix/platform.c
+>+++ b/grub-core/osdep/unix/platform.c
+>@@ -19,15 +19,12 @@
+> #include <config.h>
 > 
-> I had to tweak your patches because they broke build at least for coreboot
-> and x86-64 UEFI. Now they are in.
+> #include <grub/util/install.h>
+>-#include <grub/emu/hostdisk.h>
+> #include <grub/util/misc.h>
+> #include <grub/misc.h>
+> #include <grub/i18n.h>
+> #include <grub/emu/exec.h>
+> #include <sys/types.h>
+>-#include <dirent.h>
+> #include <string.h>
+>-#include <errno.h>
 > 
-> Daniel
+> static char *
+> get_ofpathname (const char *dev)
+>@@ -78,102 +75,19 @@ get_ofpathname (const char *dev)
+> 		   dev);
+> }
 > 
+>-static int
+>-grub_install_remove_efi_entries_by_distributor (const char *efi_distributor)
+>-{
+>-  int fd;
+>-  pid_t pid = grub_util_exec_pipe ((const char * []){ "efibootmgr", NULL }, &fd);
+>-  char *line = NULL;
+>-  size_t len = 0;
+>-  int rc = 0;
+>-
+>-  if (!pid)
+>-    {
+>-      grub_util_warn (_("Unable to open stream from %s: %s"),
+>-		      "efibootmgr", strerror (errno));
+>-      return errno;
+>-    }
+>-
+>-  FILE *fp = fdopen (fd, "r");
+>-  if (!fp)
+>-    {
+>-      grub_util_warn (_("Unable to open stream from %s: %s"),
+>-		      "efibootmgr", strerror (errno));
+>-      return errno;
+>-    }
+>-
+>-  line = xmalloc (80);
+>-  len = 80;
+>-  while (1)
+>-    {
+>-      int ret;
+>-      char *bootnum;
+>-      ret = getline (&line, &len, fp);
+>-      if (ret == -1)
+>-	break;
+>-      if (grub_memcmp (line, "Boot", sizeof ("Boot") - 1) != 0
+>-	  || line[sizeof ("Boot") - 1] < '0'
+>-	  || line[sizeof ("Boot") - 1] > '9')
+>-	continue;
+>-      if (!strcasestr (line, efi_distributor))
+>-	continue;
+>-      bootnum = line + sizeof ("Boot") - 1;
+>-      bootnum[4] = '\0';
+>-      if (!verbosity)
+>-	rc = grub_util_exec ((const char * []){ "efibootmgr", "-q",
+>-	      "-b", bootnum,  "-B", NULL });
+>-      else
+>-	rc = grub_util_exec ((const char * []){ "efibootmgr",
+>-	      "-b", bootnum, "-B", NULL });
+>-    }
+>-
+>-  free (line);
+>-  return rc;
+>-}
+>-
+> int
+> grub_install_register_efi (grub_device_t efidir_grub_dev,
+> 			   const char *efifile_path,
+> 			   const char *efi_distributor)
+> {
+>-  const char * efidir_disk;
+>-  int efidir_part;
+>-  int ret;
+>-  efidir_disk = grub_util_biosdisk_get_osdev (efidir_grub_dev->disk);
+>-  efidir_part = efidir_grub_dev->disk->partition ? efidir_grub_dev->disk->partition->number + 1 : 1;
+>-
+>-  if (grub_util_exec_redirect_null ((const char * []){ "efibootmgr", "--version", NULL }))
+>-    {
+>-      /* TRANSLATORS: This message is shown when required executable `%s'
+>-	 isn't found.  */
+>-      grub_util_error (_("%s: not found"), "efibootmgr");
+>-    }
+>-
+>-  /* On Linux, we need the efivars kernel modules.  */
+>-#ifdef __linux__
+>-  grub_util_exec ((const char * []){ "modprobe", "-q", "efivars", NULL });
+>+#ifdef HAVE_EFIVAR
+>+  return grub_install_efivar_register_efi (efidir_grub_dev, efifile_path,
+>+					   efi_distributor);
+>+#else
+>+  grub_util_error ("%s",
+>+		   _("GRUB was not built with efivar support; "
+>+		     "cannot register EFI boot entry"));
+> #endif
+>-  /* Delete old entries from the same distributor.  */
+>-  ret = grub_install_remove_efi_entries_by_distributor (efi_distributor);
+>-  if (ret)
+>-    return ret;
+>-
+>-  char *efidir_part_str = xasprintf ("%d", efidir_part);
+>-
+>-  if (!verbosity)
+>-    ret = grub_util_exec ((const char * []){ "efibootmgr", "-q",
+>-	  "-c", "-d", efidir_disk,
+>-	  "-p", efidir_part_str, "-w",
+>-	  "-L", efi_distributor, "-l", 
+>-	  efifile_path, NULL });
+>-  else
+>-    ret = grub_util_exec ((const char * []){ "efibootmgr",
+>-	  "-c", "-d", efidir_disk,
+>-	  "-p", efidir_part_str, "-w",
+>-	  "-L", efi_distributor, "-l", 
+>-	  efifile_path, NULL });
+>-  free (efidir_part_str);
+>-  return ret;
+> }
+> 
+> void
+>diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+>index 2631b1074..dcad16ac5 100644
+>--- a/include/grub/util/install.h
+>+++ b/include/grub/util/install.h
+>@@ -216,6 +216,11 @@ grub_install_get_default_arm_platform (void);
+> const char *
+> grub_install_get_default_x86_platform (void);
+> 
+>+int
+>+grub_install_efivar_register_efi (grub_device_t efidir_grub_dev,
+>+				  const char *efifile_path,
+>+				  const char *efi_distributor);
+>+
+> int
+> grub_install_register_efi (grub_device_t efidir_grub_dev,
+> 			   const char *efifile_path,
+>diff --git a/util/grub-install.c b/util/grub-install.c
+>index 264f9ecdc..a61df056e 100644
+>--- a/util/grub-install.c
+>+++ b/util/grub-install.c
+>@@ -1885,7 +1885,7 @@ main (int argc, char *argv[])
+> 					       "\\System\\Library\\CoreServices",
+> 					       efi_distributor);
+> 	      if (ret)
+>-	        grub_util_error (_("efibootmgr failed to register the boot entry: %s"),
+>+	        grub_util_error (_("failed to register the EFI boot entry: %s"),
+> 				 strerror (ret));
+> 	    }
+> 
+>@@ -1929,7 +1929,7 @@ main (int argc, char *argv[])
+> 	  ret = grub_install_register_efi (efidir_grub_dev,
+> 					   efifile_path, efi_distributor);
+> 	  if (ret)
+>-	    grub_util_error (_("efibootmgr failed to register the boot entry: %s"),
+>+	    grub_util_error (_("failed to register the EFI boot entry: %s"),
+> 			     strerror (ret));
+> 	}
+>       break;
+>-- 
+>2.17.1
+>
+-- 
+Steve McIntyre, Cambridge, UK.                                steve@einval.com
+"This dress doesn't reverse." -- Alden Spiess
 
-Sorry to hear that. I'm fine with the changes, specially with the error
-fixes.
-
-To prevent repeating the same mistakes, I've compared the patches and
-I've spot the following differences:
-
-	+ Two missing casts to unsigned long long.
-	+ An unused parameter in wrmsr command.
-	- The includes should be sorted alphabetically.
-	- Phrases in comments should end with a dot.
-	- Some spacing and line adjustment changes.
-	- Indent with two spaces.
-	- Multi-line comments reformatted with asterisks.
-
-Did I miss anything else?
-
-About the formatting issues, before the v2 I found the GNU Indent
-program. I tested it but it didn't quite follow up the final desired
-format, so I didn't use it at all.
-Do you use it or do you normally adjust everything manually?
-
-I'm used to work in different environments with different coding styles
-and rules (although all of them are less restrictive than GRUB), so I
-tried to mimic the style of other preexisting files. Next time I need
-more time and care before submitting the patch.
-
-About the multi-line comments, I think that maybe they were ok? (at
-least by the grub-dev docs specific rules):
-
-Comments spanning multiple lines shall be formatted with all lines after
-the first aligned with the first line.
-
-Asterisk characters should not be repeated a the start of each
-subsequent line.
-
-Acceptable:
-
-/* This is a comment
-   which spans multiple lines.
-   It is long.  */
-
-Unacceptable:
-
-/*
- * This is a comment
- * which spans multiple lines.
- * It is long. */
-
-
-Thank you for your time and patience.
-
-Jesus
 
