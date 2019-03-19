@@ -1,40 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h6Bxl-0004xu-5W
-	for mharc-grub-devel@gnu.org; Tue, 19 Mar 2019 06:27:17 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:43208)
+	id 1h6CXd-0007sq-Id
+	for mharc-grub-devel@gnu.org; Tue, 19 Mar 2019 07:04:21 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:51260)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1h6Bxj-0004x7-Oi
-	for grub-devel@gnu.org; Tue, 19 Mar 2019 06:27:16 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1h6CXc-0007ry-H2
+	for grub-devel@gnu.org; Tue, 19 Mar 2019 07:04:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1h6Bwt-0000AS-2m
-	for grub-devel@gnu.org; Tue, 19 Mar 2019 06:26:23 -0400
-Received: from youngberry.canonical.com ([91.189.89.112]:48417)
+	(envelope-from <daniel.kiper@oracle.com>) id 1h6CXb-0002A1-F0
+	for grub-devel@gnu.org; Tue, 19 Mar 2019 07:04:20 -0400
+Received: from userp2130.oracle.com ([156.151.31.86]:40946)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1h6Bws-00008i-6I
-	for grub-devel@gnu.org; Tue, 19 Mar 2019 06:26:22 -0400
-Received: from 139.35.155.90.in-addr.arpa ([90.155.35.139]
-	helo=riva.pelham.vpn.ucam.org)
-	by youngberry.canonical.com with esmtpsa
-	(TLS1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.76)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1h6Bwq-0006jR-I5; Tue, 19 Mar 2019 10:26:20 +0000
-Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
-	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1h6Bwo-0001M9-N6; Tue, 19 Mar 2019 10:26:19 +0000
-Date: Tue, 19 Mar 2019 10:26:18 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Cc: "Chen, Farrah" <farrah.chen@intel.com>,
-	"Hao, Xudong" <xudong.hao@intel.com>
-Subject: [PATCH] Flesh out posix_wrap/limits.h a little more
-Message-ID: <20190319102601.tulz4cwnwyrvoy4s@riva.ucam.org>
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1h6CXb-00027I-0X
+	for grub-devel@gnu.org; Tue, 19 Mar 2019 07:04:19 -0400
+Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
+	by userp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
+	x2JB45CC044685; Tue, 19 Mar 2019 11:04:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=date : from : to : cc
+	: subject : message-id : mime-version : content-type :
+	content-transfer-encoding; s=corp-2018-07-02;
+	bh=4/9hA7BWz8yXpSsRpt8250e9x2zMo5DNxVIQDkI6vl0=;
+	b=nSTrf1PdqtaKXoriP9IoFV7vgOo+mK2/1JXNtwGuuzrp9MZwNhh8WL7xd2rNmvo4T7mo
+	lG54iRPcvNfbyqkPwyfL/C6qMme2dNxi9nRcHa6biW0TtKUpj5cJzqTPhWgIStFugmSb
+	l3RC3iQaCJy//8fQwYWBkK8AKxRNDwLy3yAwxClQdg4z3s76nHWAsDDZHSVdpKEpycep
+	znBsVEiVzI7kWt2L0lvMQWxjEE+Kmuo+paZLyb+L4+klw1IuBt1lqSI7WuIpkHNB7AFJ
+	Z7xeJisWmYgmFwxAKnuXhHZ5Fue+O93XqHKe+Bpk0bvX2KzPu+8SnZtVcuXbUOEjAXCW
+	uQ== 
+Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
+	by userp2130.oracle.com with ESMTP id 2r8rjukxcx-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 19 Mar 2019 11:04:16 +0000
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id x2JB4F7k007752
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
+	verify=OK); Tue, 19 Mar 2019 11:04:15 GMT
+Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
+	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x2JB4EKk007136;
+	Tue, 19 Mar 2019 11:04:14 GMT
+Received: from tomti.i.net-space.pl (/10.175.211.126)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Tue, 19 Mar 2019 04:04:14 -0700
+Date: Tue, 19 Mar 2019 12:04:11 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: cjwatson@ubuntu.com
+Cc: alexander.burmashev@oracle.com, phcoder@gmail.com, grub-devel@gnu.org
+Subject: i386 emu build is broken
+Message-ID: <20190319110245.xlbr2dlu6ug5pvjy@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 91.189.89.112
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9199
+	signatures=668685
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+	priorityscore=1501 malwarescore=0
+	suspectscore=1 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
+	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999
+	adultscore=0
+	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
+	definitions=main-1903190083
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by userp2130.oracle.com id
+	x2JB45CC044685
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 156.151.31.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,72 +76,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Mar 2019 10:27:16 -0000
+X-List-Received-Date: Tue, 19 Mar 2019 11:04:21 -0000
 
-In addition to what was already there, Gnulib's <intprops.h> needs
-SCHAR_MIN, SCHAR_MAX, SHRT_MIN, INT_MIN, LONG_MIN, and LONG_MAX.  Fixes
-build on CentOS 7.
+Hey,
 
-Reported-by: "Chen, Farrah" <farrah.chen@intel.com>
-Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
----
- grub-core/lib/posix_wrap/limits.h | 6 ++++++
- include/grub/types.h              | 9 ++++++---
- 2 files changed, 12 insertions(+), 3 deletions(-)
+I am trying to fix various build hiccups before the release.
+During that I found the following issue in i386 emu build.
+It is configured in the following way:
+  ./configure --target=3Di386 --with-platform=3Demu --enable-grub-mkfont =
+--prefix=3D...
 
-diff --git a/grub-core/lib/posix_wrap/limits.h b/grub-core/lib/posix_wrap/limits.h
-index 955295403..7217138ff 100644
---- a/grub-core/lib/posix_wrap/limits.h
-+++ b/grub-core/lib/posix_wrap/limits.h
-@@ -27,8 +27,14 @@
- #define ULONG_MAX GRUB_ULONG_MAX
- #define SIZE_MAX GRUB_SIZE_MAX
- 
-+#define SCHAR_MIN GRUB_SCHAR_MIN
-+#define SCHAR_MAX GRUB_SCHAR_MAX
-+#define SHRT_MIN GRUB_SHRT_MIN
- #define SHRT_MAX GRUB_SHRT_MAX
-+#define INT_MIN GRUB_INT_MIN
- #define INT_MAX GRUB_INT_MAX
-+#define LONG_MIN GRUB_LONG_MIN
-+#define LONG_MAX GRUB_LONG_MAX
- 
- #define CHAR_BIT 8
- 
-diff --git a/include/grub/types.h b/include/grub/types.h
-index b93e48201..035a4b528 100644
---- a/include/grub/types.h
-+++ b/include/grub/types.h
-@@ -130,23 +130,26 @@ typedef grub_int32_t	grub_ssize_t;
- # define PRIdGRUB_SSIZE	"d"
- #endif
- 
-+#define GRUB_SCHAR_MAX 127
-+#define GRUB_SCHAR_MIN (-GRUB_SCHAR_MAX - 1)
- #define GRUB_UCHAR_MAX 0xFF
- #define GRUB_USHRT_MAX 65535
- #define GRUB_SHRT_MAX 0x7fff
-+#define GRUB_SHRT_MIN (-GRUB_SHRT_MAX - 1)
- #define GRUB_UINT_MAX 4294967295U
- #define GRUB_INT_MAX 0x7fffffff
--#define GRUB_INT32_MIN (-2147483647 - 1)
-+#define GRUB_INT_MIN (-GRUB_INT_MAX - 1)
- #define GRUB_INT32_MAX 2147483647
-+#define GRUB_INT32_MIN (-GRUB_INT32_MAX - 1)
- 
- #if GRUB_CPU_SIZEOF_LONG == 8
- # define GRUB_ULONG_MAX 18446744073709551615UL
- # define GRUB_LONG_MAX 9223372036854775807L
--# define GRUB_LONG_MIN (-9223372036854775807L - 1)
- #else
- # define GRUB_ULONG_MAX 4294967295UL
- # define GRUB_LONG_MAX 2147483647L
--# define GRUB_LONG_MIN (-2147483647L - 1)
- #endif
-+# define GRUB_LONG_MIN (-GRUB_LONG_MAX - 1)
- 
- typedef grub_uint64_t grub_properly_aligned_t;
- 
--- 
-2.17.1
+Then during build I see this:
+
+  In file included from lib/gnulib/regex.c:71:0:
+  lib/gnulib/regcomp.c: In function =E2=80=98parse_dup_op=E2=80=99:
+  lib/gnulib/regcomp.c:2637:41: error: cast to pointer from integer of di=
+fferent size [-Werror=3Dint-to-pointer-cast]
+         postorder (elem, mark_opt_subexp, (void *) subidx);
+                                           ^
+  lib/gnulib/regcomp.c: In function =E2=80=98mark_opt_subexp=E2=80=99:
+  lib/gnulib/regcomp.c:3859:13: error: cast from pointer to integer of di=
+fferent size [-Werror=3Dpointer-to-int-cast]
+     Idx idx =3D (uintptr_t) extra;
+               ^
+  cc1: all warnings being treated as errors
+
+I do build on Debian 9 (stretch).
+
+How should we fix it? In our Gnulib copy or in original Gnulib?
+Latter sounds better but I am not sure it is quickly feasible.
+Thoughts?
+
+Daniel
 
