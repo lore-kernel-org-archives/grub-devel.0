@@ -1,74 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h6Dwu-00058H-7p
-	for mharc-grub-devel@gnu.org; Tue, 19 Mar 2019 08:34:32 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:55309)
+	id 1h6E1v-0007pK-RE
+	for mharc-grub-devel@gnu.org; Tue, 19 Mar 2019 08:39:43 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:41209)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <alexander.burmashev@oracle.com>) id 1h6Cn0-0004TF-HT
-	for grub-devel@gnu.org; Tue, 19 Mar 2019 07:20:17 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1h6E1t-0007nw-L7
+	for grub-devel@gnu.org; Tue, 19 Mar 2019 08:39:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <alexander.burmashev@oracle.com>) id 1h6Cmz-0006Wq-MJ
-	for grub-devel@gnu.org; Tue, 19 Mar 2019 07:20:14 -0400
-Received: from aserp2130.oracle.com ([141.146.126.79]:51228)
+	(envelope-from <daniel.kiper@oracle.com>) id 1h6E1t-0007Bu-15
+	for grub-devel@gnu.org; Tue, 19 Mar 2019 08:39:41 -0400
+Received: from userp2120.oracle.com ([156.151.31.85]:50614)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <alexander.burmashev@oracle.com>)
-	id 1h6Cmz-0006V6-8H
-	for grub-devel@gnu.org; Tue, 19 Mar 2019 07:20:13 -0400
-Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
-	by aserp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x2JBENV1089983; Tue, 19 Mar 2019 11:20:09 GMT
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1h6E1s-00079F-JR
+	for grub-devel@gnu.org; Tue, 19 Mar 2019 08:39:40 -0400
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+	by userp2120.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
+	x2JCYMXB127004; Tue, 19 Mar 2019 12:39:37 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=subject : to : cc :
-	references : from : message-id : date : mime-version : in-reply-to :
-	content-type : content-transfer-encoding; s=corp-2018-07-02;
-	bh=YFs7Mst0OPxFRoF6jOF2Wo/DYoAa6MRgQhBgiDwwFAk=;
-	b=OpEbcvft2qIMBZVtHCQfomUKbK5soJouIZIJp2IREaEM0Uw1lvl7GkNGct5qGBip1pcM
-	HIW5ICIHQZ/KBH/5a69yUSbwx3t1IvWI4J+1mk0Vc8S/drJ+Dc6TsXYt+omVTtUtcWkM
-	lIDPO3QfAqOSr7grVOp1J66LkvwgDEKtDryNBb2W7TI2MXWot/9CuimQtH+D4xWoaHkB
-	y7WSwEpWxxJ409Vmtsh2LJcV3jyUmMs8EpWg6CkEpYlM1m9f0sWR4Te5ONoWIegEx2pC
-	OSn9rwpcxXRSy8/XnHxo1HOJNuxHJcZeAluXN5+0hs1F4dLe/0AkTz8aIrkmYUHamD3g
-	AQ== 
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by aserp2130.oracle.com with ESMTP id 2r8pnem6jv-1
+	h=from : to : cc :
+	subject : date : message-id; s=corp-2018-07-02;
+	bh=ichUGlB493i+EM5vp18F2iuQ2WOjaqBo9JYK0sCRsr8=;
+	b=Wqysm71UnlyhuSh1WtnShQ6inqPrnhpx9XR7YPfxvlEaCzFuQ2Zm/OFI2qjqkdVYtyfR
+	65Vh3fS+qyYSrXDQmRv1IPeidEulIIGiF8hJQT09HoAqOF/jXLltjUKRF2rx49jF7VQb
+	bQ4FLa2MfAmevIVLvEuahlSpDW44h+P4hRJXf0RoA/TRCl5nDXruUA7d9dSQxakEJt0m
+	OA68d8mcpbY53O2gYPc/4HtHYLOzEEw+DmelAnnQKn1wRHfxzp0M4Hhdsfl6dfgdzlXa
+	bHTia1oBP5894V3k5TnCikHHmm3fNUqboIk6mYKxYeHTFrlVLF9PAGFvfc7hqP6FVyEO
+	eQ== 
+Received: from aserv0022.oracle.com (aserv0022.oracle.com [141.146.126.234])
+	by userp2120.oracle.com with ESMTP id 2r8ssrc7xx-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 19 Mar 2019 11:20:09 +0000
+	Tue, 19 Mar 2019 12:39:37 +0000
 Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id x2JBK8u0030605
+	by aserv0022.oracle.com (8.14.4/8.14.4) with ESMTP id x2JCdaSu007100
 	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Tue, 19 Mar 2019 11:20:08 GMT
-Received: from abhmp0012.oracle.com (abhmp0012.oracle.com [141.146.116.18])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x2JBK7CB016762;
-	Tue, 19 Mar 2019 11:20:07 GMT
-Received: from [192.168.0.104] (/109.183.7.14)
+	verify=OK); Tue, 19 Mar 2019 12:39:36 GMT
+Received: from abhmp0009.oracle.com (abhmp0009.oracle.com [141.146.116.15])
+	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x2JCdaS3032590;
+	Tue, 19 Mar 2019 12:39:36 GMT
+Received: from tomti.i.net-space.pl (/10.175.211.126)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 19 Mar 2019 04:20:06 -0700
-Subject: Re: i386 emu build is broken
-To: Daniel Kiper <daniel.kiper@oracle.com>, cjwatson@ubuntu.com
-Cc: phcoder@gmail.com, grub-devel@gnu.org
-References: <20190319110245.xlbr2dlu6ug5pvjy@tomti.i.net-space.pl>
-From: Alex Burmashev <alexander.burmashev@oracle.com>
-Message-ID: <4c5450aa-cb2a-22b6-f25d-d0d8260d0d7f@oracle.com>
-Date: Tue, 19 Mar 2019 12:20:04 +0100
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:60.0) Gecko/20100101
-	Thunderbird/60.5.3
-MIME-Version: 1.0
-In-Reply-To: <20190319110245.xlbr2dlu6ug5pvjy@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: ru
+	with ESMTP ; Tue, 19 Mar 2019 05:39:35 -0700
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: grub-devel@gnu.org
+Cc: alexander.burmashev@oracle.com, eric.snowberg@oracle.com,
+	leif.lindholm@linaro.org, phcoder@gmail.com, ross.philipson@oracle.com
+Subject: [PATCH 0/5] Various GRUB build fixes
+Date: Tue, 19 Mar 2019 13:39:13 +0100
+Message-Id: <20190319123918.19267-1-daniel.kiper@oracle.com>
+X-Mailer: git-send-email 2.11.0
 X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9199
 	signatures=668685
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
 	priorityscore=1501 malwarescore=0
-	suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
-	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999
+	suspectscore=1 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
+	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=920
 	adultscore=0
 	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
-	definitions=main-1903190084
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by aserp2130.oracle.com id
-	x2JBENV1089983
+	definitions=main-1903190093
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 141.146.126.79
-X-Mailman-Approved-At: Tue, 19 Mar 2019 08:34:31 -0400
+X-Received-From: 156.151.31.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -80,44 +70,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 Mar 2019 11:20:17 -0000
+X-List-Received-Date: Tue, 19 Mar 2019 12:39:42 -0000
 
-Hi!
+Hey,
 
-Strange, i thought it was fixed long ago:
+As in subject... I am CC-ing folks who were somehow involved in
+doing/reviewing patches touching broken files. If I missed somebody
+then sorry about that. Anyway, please take a look.
 
-https://github.com/coreutils/gnulib/commit/3a4836d1fa061adf7b2f96fbda9c23=
-45e6210732
+There are still broken builds which I am going to fix soon. However,
+fortunately most of our targets build without any issue right now.
 
-19-Mar-19 12:04 PM, Daniel Kiper =D0=BF=D0=B8=D1=88=D0=B5=D1=82:
-> Hey,
->
-> I am trying to fix various build hiccups before the release.
-> During that I found the following issue in i386 emu build.
-> It is configured in the following way:
->    ./configure --target=3Di386 --with-platform=3Demu --enable-grub-mkfo=
-nt --prefix=3D...
->
-> Then during build I see this:
->
->    In file included from lib/gnulib/regex.c:71:0:
->    lib/gnulib/regcomp.c: In function =E2=80=98parse_dup_op=E2=80=99:
->    lib/gnulib/regcomp.c:2637:41: error: cast to pointer from integer of=
- different size [-Werror=3Dint-to-pointer-cast]
->           postorder (elem, mark_opt_subexp, (void *) subidx);
->                                             ^
->    lib/gnulib/regcomp.c: In function =E2=80=98mark_opt_subexp=E2=80=99:
->    lib/gnulib/regcomp.c:3859:13: error: cast from pointer to integer of=
- different size [-Werror=3Dpointer-to-int-cast]
->       Idx idx =3D (uintptr_t) extra;
->                 ^
->    cc1: all warnings being treated as errors
->
-> I do build on Debian 9 (stretch).
->
-> How should we fix it? In our Gnulib copy or in original Gnulib?
-> Latter sounds better but I am not sure it is quickly feasible.
-> Thoughts?
->
-> Daniel
+Daniel
+
+ grub-core/kern/compiler-rt.c              | 5 +++--
+ grub-core/loader/ia64/efi/linux.c         | 3 +--
+ grub-core/loader/mips/linux.c             | 2 +-
+ grub-core/loader/powerpc/ieee1275/linux.c | 4 ++--
+ include/grub/compiler-rt.h                | 4 +++-
+ 5 files changed, 10 insertions(+), 8 deletions(-)
+
+Daniel Kiper (5):
+      verifiers: IA-64 fallout cleanup
+      verifiers: PowerPC fallout cleanup
+      verifiers: MIPS fallout cleanup
+      mips: Enable __clzsi2()
+      sparc: Enable __clzsi2() and __clzdi2()
+
 
