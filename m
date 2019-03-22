@@ -1,38 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h7J6i-0006YL-PE
-	for mharc-grub-devel@gnu.org; Fri, 22 Mar 2019 08:17:08 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:35042)
+	id 1h7JHb-0002Lo-MS
+	for mharc-grub-devel@gnu.org; Fri, 22 Mar 2019 08:28:23 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:40744)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h7J6f-0006YB-Pb
-	for grub-devel@gnu.org; Fri, 22 Mar 2019 08:17:07 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1h7JHY-0002LL-9l
+	for grub-devel@gnu.org; Fri, 22 Mar 2019 08:28:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h7J6e-0000Ba-7z
-	for grub-devel@gnu.org; Fri, 22 Mar 2019 08:17:05 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:51032)
+	(envelope-from <dkiper@net-space.pl>) id 1h7JHX-0000ad-BX
+	for grub-devel@gnu.org; Fri, 22 Mar 2019 08:28:20 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:51067)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h7J6d-0008UP-Ov
-	for grub-devel@gnu.org; Fri, 22 Mar 2019 08:17:04 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54940 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h7JHW-0000Xw-Ql
+	for grub-devel@gnu.org; Fri, 22 Mar 2019 08:28:19 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54948 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1000199AbfCVMQw convert rfc822-to-quoted-printable (ORCPT
-	<rfc822;grub-devel@gnu.org>); Fri, 22 Mar 2019 13:16:52 +0100
+	id S1000422AbfCVM2P convert rfc822-to-quoted-printable (ORCPT
+	<rfc822;grub-devel@gnu.org>); Fri, 22 Mar 2019 13:28:15 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Fri, 22 Mar 2019 13:16:46 +0100
+Date: Fri, 22 Mar 2019 13:28:13 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Eric Snowberg <eric.snowberg@oracle.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	=?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
-Subject: Re: [PATCH v3 2/2] Add new MSR modules (rdmsr/wrmsr)
-Message-ID: <20190322121646.ozlypri4lzz6zwys@tomti.i.net-space.pl>
-References: <20190308002637.31530-1-jesusdf@gmail.com>
-	<20190308002637.31530-3-jesusdf@gmail.com>
-	<94E704D1-69AE-4B1F-8F07-338918114FDC@oracle.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: cjwatson@ubuntu.com, phcoder@gmail.com,
+	alexander.burmashev@oracle.com
+Subject: Re: i386 emu build is broken
+Message-ID: <20190322122813.rnra5q24b44vs3ga@tomti.i.net-space.pl>
+References: <20190319110245.xlbr2dlu6ug5pvjy@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: QUOTED-PRINTABLE
-In-Reply-To: <94E704D1-69AE-4B1F-8F07-338918114FDC@oracle.com>
+In-Reply-To: <20190319110245.xlbr2dlu6ug5pvjy@tomti.i.net-space.pl>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -47,77 +45,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Mar 2019 12:17:07 -0000
+X-List-Received-Date: Fri, 22 Mar 2019 12:28:22 -0000
 
-On Thu, Mar 21, 2019 at 05:23:58PM -0600, Eric Snowberg wrote:
-> > On Mar 7, 2019, at 5:26 PM, Jes=C3=BAs Di=C3=A9guez Fern=C3=A1ndez =
-<jesusdf@gmail.com> wrote:
-
-[...]
-
-> > diff --git a/include/grub/i386/rdmsr.h b/include/grub/i386/rdmsr.h
-> > new file mode 100644
-> > index 000000000..f6d7b72ca
-> > --- /dev/null
-> > +++ b/include/grub/i386/rdmsr.h
-> > @@ -0,0 +1,34 @@
-> > +/*
-> > + *  GRUB  --  GRand Unified Bootloader
-> > + *  Copyright (C) 2019  Free Software Foundation, Inc.
-> > + *
-> > + *  GRUB is free software: you can redistribute it and/or modify
-> > + *  it under the terms of the GNU General Public License as publis=
-hed by
-> > + *  the Free Software Foundation, either version 3 of the License,=
- or
-> > + *  (at your option) any later version.
-> > + *
-> > + *  GRUB is distributed in the hope that it will be useful,
-> > + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-> > + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-> > + *  GNU General Public License for more details.
-> > + *
-> > + *  You should have received a copy of the GNU General Public Lice=
-nse
-> > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> > + */
-> > +
-> > +#ifndef GRUB_RDMSR_H
-> > +#define GRUB_RDMSR_H 1
-> > +
-> > +/* TODO: Add a general protection exception handler.
-> > +         Accessing a reserved or unimplemented MSR address results=
- in a GP#. */
-> > +
-> > +extern __inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
+On Tue, Mar 19, 2019 at 12:04:11PM +0100, Daniel Kiper wrote:
+> Hey,
 >
-> I=E2=80=99m seeing a compile error with this patch:
+> I am trying to fix various build hiccups before the release.
+> During that I found the following issue in i386 emu build.
+> It is configured in the following way:
+>   ./configure --target=3Di386 --with-platform=3Demu --enable-grub-mkf=
+ont --prefix=3D...
 >
-> In file included from commands/i386/rdmsr.c:29:0:
-> ../include/grub/i386/rdmsr.h:27:29: error: no previous prototype for =
-_grub_msr_read_ [-Werror=3Dmissing-prototypes]
->  extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
->                              ^
-> cc1: all warnings being treated as errors
+> Then during build I see this:
+>
+>   In file included from lib/gnulib/regex.c:71:0:
+>   lib/gnulib/regcomp.c: In function =E2=80=98parse_dup_op=E2=80=99:
+>   lib/gnulib/regcomp.c:2637:41: error: cast to pointer from integer o=
+f different size [-Werror=3Dint-to-pointer-cast]
+>          postorder (elem, mark_opt_subexp, (void *) subidx);
+>                                            ^
+>   lib/gnulib/regcomp.c: In function =E2=80=98mark_opt_subexp=E2=80=99=
+:
+>   lib/gnulib/regcomp.c:3859:13: error: cast from pointer to integer o=
+f different size [-Werror=3Dpointer-to-int-cast]
+>      Idx idx =3D (uintptr_t) extra;
+>                ^
+>   cc1: all warnings being treated as errors
 
-I am not able to reproduce this. Eric, could you tell us more about you=
-r
-build environment and how you compile the GRUB?
+=46alse alarm. i386 emu on an x86_64 Linux should be configured in the =
+following way:
 
-Anyway, I missed that during review but
+  ./configure CFLAGS=3D-m32 --host=3Di386 --target=3Di386 --with-platfo=
+rm=3Demu --prefix=3D...
 
-extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
-{
-=2E..
+If you want build emu platform for other CPUs then --host has to be equ=
+al --target.
 
-should be changed to
-
-grub_uint64_t inline
-grub_msr_read (grub_uint32_t msr_id)
-{
-=2E..
-
-Jes=C3=BAs, please post the fix for that.
+Sorry for the noise.
 
 Daniel
 
