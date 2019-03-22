@@ -1,62 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h7FfC-0001Jn-Un
-	for mharc-grub-devel@gnu.org; Fri, 22 Mar 2019 04:36:30 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:42086)
+	id 1h7J6i-0006YL-PE
+	for mharc-grub-devel@gnu.org; Fri, 22 Mar 2019 08:17:08 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:35042)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jesusdf@gmail.com>) id 1h7FfA-0001J2-1B
-	for grub-devel@gnu.org; Fri, 22 Mar 2019 04:36:30 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1h7J6f-0006YB-Pb
+	for grub-devel@gnu.org; Fri, 22 Mar 2019 08:17:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jesusdf@gmail.com>) id 1h7Ff8-0001EM-Ue
-	for grub-devel@gnu.org; Fri, 22 Mar 2019 04:36:27 -0400
-Received: from mail-lj1-x232.google.com ([2a00:1450:4864:20::232]:43131)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jesusdf@gmail.com>) id 1h7Ff8-0001Bu-IW
-	for grub-devel@gnu.org; Fri, 22 Mar 2019 04:36:26 -0400
-Received: by mail-lj1-x232.google.com with SMTP id f18so1295934lja.10
-	for <grub-devel@gnu.org>; Fri, 22 Mar 2019 01:36:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc:content-transfer-encoding;
-	bh=hstIXkT+XTsOZf0A6dQUk+W4CDSk6mktj7oAOyzMPKo=;
-	b=gX/u9FPjDN8tF/DbYY0hFMK/62WUVb29wgyrd4i6vC0xNNj6jTx799xbXXkd0JoBg7
-	vd0LNu4xDi8ZWNCA4sMznybsQpj4aft+n9LTidjiSZyvikIE4DJQPiKk8hEuNAmWZAs9
-	6zo0nY/di4Er1f6zsaLW5Rf2baKegJEWl+itAnq1PYgf72CItn+9LF5G6QeTX0S5wdfm
-	AKqpPLCk6CG4K5GS5Uy9k0gUmRTeb5a4FzaSbYAxo3a2JATU2HNStT8Z4Q2Wt4T48RET
-	d0aqhZ8Iu9ukcsZqrEwmw7x2AT2qBXT8KSgzb2tx0Iebgsvw0ckyqNJmlM8ohZ8UsiJJ
-	g6ow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc:content-transfer-encoding;
-	bh=hstIXkT+XTsOZf0A6dQUk+W4CDSk6mktj7oAOyzMPKo=;
-	b=PqrHg4V0Cxn4x6b7FTzoMNTFePyOjw72YIb9pzdBFEKvC4ZkW10axuJN2xZ/utePzN
-	Zcz8ZbxddZHCWOuuj+XRfJo8C8atXswv1L+H31HgzOZJQSCbHwtOrb/w5E4b3MP+WSfk
-	7HP3BUXY2FO679nGb0+7H3JZi9lZ+bsgvQFNEcJSvD5LeLHZqscURLVSMW6cg+Gmwy1W
-	kgKQu+5QhXHYmYPV4E3ARquQMqZAZAw0JA1HXwoE/Hp5CYv+PPz0UlvmgVF1FqGlgVkp
-	w2p4VEPiE6lXfzU76ysU6ZqXywe8rxJth8D1Pfh6NWe1tapHZWa9Tx11w69nMLOt4808
-	9pXQ==
-X-Gm-Message-State: APjAAAWiXJCblUi6eIoUk6E2JNAbK0ScFqQo5Tw/qFtc8G4UUMeppFXl
-	8ltoEppH125Iinhu1z+4+oubjy6I/cQqzRopk84=
-X-Google-Smtp-Source: APXvYqzGUN7FzmzBHdXxMDnNzijdias+XJ5l6hmFYeAoIDpQVwmYgKIij7LoLnmWk9kVQrMMlIsg2D0T+0dI5XciIyA=
-X-Received: by 2002:a2e:5c7:: with SMTP id 190mr4422474ljf.108.1553243784330; 
-	Fri, 22 Mar 2019 01:36:24 -0700 (PDT)
-MIME-Version: 1.0
+	(envelope-from <dkiper@net-space.pl>) id 1h7J6e-0000Ba-7z
+	for grub-devel@gnu.org; Fri, 22 Mar 2019 08:17:05 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:51032)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h7J6d-0008UP-Ov
+	for grub-devel@gnu.org; Fri, 22 Mar 2019 08:17:04 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54940 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1000199AbfCVMQw convert rfc822-to-quoted-printable (ORCPT
+	<rfc822;grub-devel@gnu.org>); Fri, 22 Mar 2019 13:16:52 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Fri, 22 Mar 2019 13:16:46 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	=?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
+Subject: Re: [PATCH v3 2/2] Add new MSR modules (rdmsr/wrmsr)
+Message-ID: <20190322121646.ozlypri4lzz6zwys@tomti.i.net-space.pl>
 References: <20190308002637.31530-1-jesusdf@gmail.com>
 	<20190308002637.31530-3-jesusdf@gmail.com>
 	<94E704D1-69AE-4B1F-8F07-338918114FDC@oracle.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: QUOTED-PRINTABLE
 In-Reply-To: <94E704D1-69AE-4B1F-8F07-338918114FDC@oracle.com>
-From: =?UTF-8?B?SmVzw7pzIERG?= <jesusdf@gmail.com>
-Date: Fri, 22 Mar 2019 09:36:12 +0100
-Message-ID: <CAPo7o_6BWgg2uyS44_iD2BW+9WtpCKHn8c68FywRMTKYio3+oA@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] Add new MSR modules (rdmsr/wrmsr)
-To: Eric Snowberg <eric.snowberg@oracle.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <dkiper@net-space.pl>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::232
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,58 +47,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 Mar 2019 08:36:30 -0000
+X-List-Received-Date: Fri, 22 Mar 2019 12:17:07 -0000
 
-El vie., 22 mar. 2019 a las 0:24, Eric Snowberg
-(<eric.snowberg@oracle.com>) escribi=C3=B3:
->
->
-> > On Mar 7, 2019, at 5:26 PM, Jes=C3=BAs Di=C3=A9guez Fern=C3=A1ndez <jes=
-usdf@gmail.com> wrote:
-> >
-> > In order to be able to read from and write to model-specific registers,
-> > two new modules are added. They are i386 specific, as the cpuid module.
+On Thu, Mar 21, 2019 at 05:23:58PM -0600, Eric Snowberg wrote:
+> > On Mar 7, 2019, at 5:26 PM, Jes=C3=BAs Di=C3=A9guez Fern=C3=A1ndez =
+<jesusdf@gmail.com> wrote:
 
 [...]
 
-> > +extern __inline void grub_msr_write(grub_uint32_t msr_id, grub_uint64_=
-t msr_value)
+> > diff --git a/include/grub/i386/rdmsr.h b/include/grub/i386/rdmsr.h
+> > new file mode 100644
+> > index 000000000..f6d7b72ca
+> > --- /dev/null
+> > +++ b/include/grub/i386/rdmsr.h
+> > @@ -0,0 +1,34 @@
+> > +/*
+> > + *  GRUB  --  GRand Unified Bootloader
+> > + *  Copyright (C) 2019  Free Software Foundation, Inc.
+> > + *
+> > + *  GRUB is free software: you can redistribute it and/or modify
+> > + *  it under the terms of the GNU General Public License as publis=
+hed by
+> > + *  the Free Software Foundation, either version 3 of the License,=
+ or
+> > + *  (at your option) any later version.
+> > + *
+> > + *  GRUB is distributed in the hope that it will be useful,
+> > + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> > + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> > + *  GNU General Public License for more details.
+> > + *
+> > + *  You should have received a copy of the GNU General Public Lice=
+nse
+> > + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> > + */
+> > +
+> > +#ifndef GRUB_RDMSR_H
+> > +#define GRUB_RDMSR_H 1
+> > +
+> > +/* TODO: Add a general protection exception handler.
+> > +         Accessing a reserved or unimplemented MSR address results=
+ in a GP#. */
+> > +
+> > +extern __inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
 >
-> Also here:
+> I=E2=80=99m seeing a compile error with this patch:
 >
-> In file included from commands/i386/wrmsr.c:29:0:
-> ../include/grub/i386/wrmsr.h:27:20: error: no previous prototype for _gru=
-b_msr_write_ [-Werror=3Dmissing-prototypes]
->  extern inline void grub_msr_write(grub_uint32_t msr_id, grub_uint64_t ms=
-r_value)
->                     ^
+> In file included from commands/i386/rdmsr.c:29:0:
+> ../include/grub/i386/rdmsr.h:27:29: error: no previous prototype for =
+_grub_msr_read_ [-Werror=3Dmissing-prototypes]
+>  extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
+>                              ^
 > cc1: all warnings being treated as errors
->
-> I believe it would be best to either provide a global definition for the =
-function, or declare the functions as static inline, or move them into the =
-c file, since neither is used elsewhere. If you would like me to fix it, le=
-t me know the approach you would like to see done.
->
 
-I would add the missing prototype. If you can fix it, I appreciate it.
-If you are busy I can send the patch late this night or tomorrow.
+I am not able to reproduce this. Eric, could you tell us more about you=
+r
+build environment and how you compile the GRUB?
 
-Thank you.
+Anyway, I missed that during review but
 
-> > +{
-> > +    grub_uint32_t low =3D msr_value, high =3D msr_value >> 32;
-> > +
-> > +    asm volatile ( "wrmsr" : : "c"(msr_id), "a"(low), "d"(high) );
-> > +}
-> > +
-> > +#endif /* GRUB_WRMSR_H */
-> > --
-> > 2.17.1
-> >
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
->
+extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
+{
+=2E..
+
+should be changed to
+
+grub_uint64_t inline
+grub_msr_read (grub_uint32_t msr_id)
+{
+=2E..
+
+Jes=C3=BAs, please post the fix for that.
+
+Daniel
 
