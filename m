@@ -1,42 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h7UDl-0006R2-Th
-	for mharc-grub-devel@gnu.org; Fri, 22 Mar 2019 20:09:09 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:52513)
+	id 1h7fLy-0005Zw-T7
+	for mharc-grub-devel@gnu.org; Sat, 23 Mar 2019 08:02:22 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:42285)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1h7UDi-0006Pm-LG
-	for grub-devel@gnu.org; Fri, 22 Mar 2019 20:09:07 -0400
+	(envelope-from <cjwatson@debian.org>) id 1h7fLw-0005V7-MQ
+	for grub-devel@gnu.org; Sat, 23 Mar 2019 08:02:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1h7UDa-0006MO-Lv
-	for grub-devel@gnu.org; Fri, 22 Mar 2019 20:09:02 -0400
-Received: from youngberry.canonical.com ([91.189.89.112]:35218)
+	(envelope-from <cjwatson@debian.org>) id 1h7fHq-0006ik-AE
+	for grub-devel@gnu.org; Sat, 23 Mar 2019 07:58:07 -0400
+Received: from a-painless.mh.aa.net.uk ([81.187.30.51]:57945)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1h7UBx-000221-3r
-	for grub-devel@gnu.org; Fri, 22 Mar 2019 20:08:53 -0400
-Received: from 139.35.155.90.in-addr.arpa ([90.155.35.139]
-	helo=riva.pelham.vpn.ucam.org)
-	by youngberry.canonical.com with esmtpsa
-	(TLS1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.76)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1h7Tcm-00028f-RW; Fri, 22 Mar 2019 23:30:57 +0000
+	(Exim 4.71) (envelope-from <cjwatson@debian.org>) id 1h7fHq-0006ic-3t
+	for grub-devel@gnu.org; Sat, 23 Mar 2019 07:58:06 -0400
+Received: from
+	3.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.4.1.b.e.2.f.f.b.0.b.8.0.1.0.0.2.ip6.arpa
+	([2001:8b0:bff2:eb14::3] helo=riva.pelham.vpn.ucam.org)
+	by a-painless.mh.aa.net.uk with esmtps
+	(TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256) (Exim 4.89)
+	(envelope-from <cjwatson@debian.org>)
+	id 1h7fHo-0003cv-3q; Sat, 23 Mar 2019 11:58:04 +0000
 Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
 	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
-	(envelope-from <cjwatson@ubuntu.com>)
-	id 1h7Tcl-0002mg-Jw; Fri, 22 Mar 2019 23:30:55 +0000
-Date: Fri, 22 Mar 2019 23:30:55 +0000
-From: Colin Watson <cjwatson@ubuntu.com>
+	(envelope-from <cjwatson@debian.org>)
+	id 1h7fHZ-0007yo-IT; Sat, 23 Mar 2019 11:57:49 +0000
+Date: Sat, 23 Mar 2019 11:57:49 +0000
+From: Colin Watson <cjwatson@debian.org>
 To: grub-devel@gnu.org
 Cc: Peter Jones <pjones@redhat.com>, Steve McIntyre <93sam@debian.org>,
 	Matthew Garrett <matthewgarrett@google.com>
-Subject: [PATCH v2 1/2] Add %X to grub_vsnprintf_real and friends
-Message-ID: <20190322233055.gje4jyody6lvxepy@riva.ucam.org>
+Subject: Re: [PATCH v2 2/2] Minimise writes to EFI variable storage
+Message-ID: <20190323115749.vqnxt3uz6nj47p7w@riva.ucam.org>
 References: <20190322232950.x5wx2yfe5p4v6lto@riva.ucam.org>
+	<20190322233118.hspegdwcvsgg6jxo@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20190322232950.x5wx2yfe5p4v6lto@riva.ucam.org>
+In-Reply-To: <20190322233118.hspegdwcvsgg6jxo@riva.ucam.org>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 91.189.89.112
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 81.187.30.51
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -48,62 +50,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Mar 2019 00:09:08 -0000
+X-List-Received-Date: Sat, 23 Mar 2019 12:02:21 -0000
 
-This is needed for UEFI Boot* variables, which the standard says are
-named using upper-case hexadecimal.
+On Fri, Mar 22, 2019 at 11:31:18PM +0000, Colin Watson wrote:
+> grub-install now reuses existing boot entries where possible, and avoids
+> writing to variables when the new contents are the same as the old
+> contents.  In the common upgrade case where nothing needs to change, it
+> no longer writes to NVRAM at all.  It's also now slightly faster, since
+> using libefivar is faster than forking efibootmgr.
 
-Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
----
- grub-core/kern/misc.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+After uploading this to Debian I found that it fails to build on ARM due
+to -Wcast-align.  Sorry about that.  I'll post a v3 ASAP ...
 
-diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-index 3b633d51f..18cad5803 100644
---- a/grub-core/kern/misc.c
-+++ b/grub-core/kern/misc.c
-@@ -588,7 +588,7 @@ grub_divmod64 (grub_uint64_t n, grub_uint64_t d, grub_uint64_t *r)
- static inline char *
- grub_lltoa (char *str, int c, unsigned long long n)
- {
--  unsigned base = (c == 'x') ? 16 : 10;
-+  unsigned base = (c == 'x' || c == 'X') ? 16 : 10;
-   char *p;
- 
-   if ((long long) n < 0 && c == 'd')
-@@ -603,7 +603,7 @@ grub_lltoa (char *str, int c, unsigned long long n)
-     do
-       {
- 	unsigned d = (unsigned) (n & 0xf);
--	*p++ = (d > 9) ? d + 'a' - 10 : d + '0';
-+	*p++ = (d > 9) ? d + ((c == 'x') ? 'a' : 'A') - 10 : d + '0';
-       }
-     while (n >>= 4);
-   else
-@@ -676,6 +676,7 @@ parse_printf_args (const char *fmt0, struct printf_args *args,
- 	{
- 	case 'p':
- 	case 'x':
-+	case 'X':
- 	case 'u':
- 	case 'd':
- 	case 'c':
-@@ -762,6 +763,7 @@ parse_printf_args (const char *fmt0, struct printf_args *args,
-       switch (c)
- 	{
- 	case 'x':
-+	case 'X':
- 	case 'u':
- 	  args->ptr[curn].type = UNSIGNED_INT + longfmt;
- 	  break;
-@@ -900,6 +902,7 @@ grub_vsnprintf_real (char *str, grub_size_t max_len, const char *fmt0,
- 	  c = 'x';
- 	  /* Fall through. */
- 	case 'x':
-+	case 'X':
- 	case 'u':
- 	case 'd':
- 	  {
 -- 
-2.17.1
+Colin Watson                                       [cjwatson@debian.org]
 
