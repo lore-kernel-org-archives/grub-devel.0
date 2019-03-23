@@ -1,37 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h7guT-0003OH-Ce
-	for mharc-grub-devel@gnu.org; Sat, 23 Mar 2019 09:42:05 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:56269)
+	id 1h7gus-0003cX-Hz
+	for mharc-grub-devel@gnu.org; Sat, 23 Mar 2019 09:42:30 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:56346)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1h7guR-0003O9-7R
-	for grub-devel@gnu.org; Sat, 23 Mar 2019 09:42:04 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1h7guo-0003bY-LQ
+	for grub-devel@gnu.org; Sat, 23 Mar 2019 09:42:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1h7guI-00087p-Iy
-	for grub-devel@gnu.org; Sat, 23 Mar 2019 09:42:00 -0400
-Received: from youngberry.canonical.com ([91.189.89.112]:44851)
+	(envelope-from <cjwatson@ubuntu.com>) id 1h7gun-00006Y-I5
+	for grub-devel@gnu.org; Sat, 23 Mar 2019 09:42:26 -0400
+Received: from youngberry.canonical.com ([91.189.89.112]:44859)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1h7guF-00083t-4B
-	for grub-devel@gnu.org; Sat, 23 Mar 2019 09:41:52 -0400
+	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1h7guj-0008Kq-6y
+	for grub-devel@gnu.org; Sat, 23 Mar 2019 09:42:23 -0400
 Received: from 139.35.155.90.in-addr.arpa ([90.155.35.139]
 	helo=riva.pelham.vpn.ucam.org)
 	by youngberry.canonical.com with esmtpsa
 	(TLS1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.76)
 	(envelope-from <cjwatson@ubuntu.com>)
-	id 1h7guC-0007tw-QU; Sat, 23 Mar 2019 13:41:48 +0000
+	id 1h7guX-0007v6-LI; Sat, 23 Mar 2019 13:42:09 +0000
 Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
 	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
 	(envelope-from <cjwatson@ubuntu.com>)
-	id 1h7guA-0002f7-P9; Sat, 23 Mar 2019 13:41:46 +0000
-Date: Sat, 23 Mar 2019 13:41:46 +0000
+	id 1h7guW-0002fl-Uf; Sat, 23 Mar 2019 13:42:09 +0000
+Date: Sat, 23 Mar 2019 13:42:08 +0000
 From: Colin Watson <cjwatson@ubuntu.com>
 To: grub-devel@gnu.org
 Cc: Peter Jones <pjones@redhat.com>, Steve McIntyre <93sam@debian.org>,
 	Matthew Garrett <matthewgarrett@google.com>
-Subject: [PATCH v3 0/2] Minimise writes to EFI variable storage
-Message-ID: <20190323134146.cg5qptgyyhdemm74@riva.ucam.org>
+Subject: [PATCH v3 1/2] Add %X to grub_vsnprintf_real and friends
+Message-ID: <20190323134208.4mgomlrrdthjcsvn@riva.ucam.org>
+References: <20190323134146.cg5qptgyyhdemm74@riva.ucam.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20190323134146.cg5qptgyyhdemm74@riva.ucam.org>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 91.189.89.112
@@ -46,42 +48,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 Mar 2019 13:42:04 -0000
+X-List-Received-Date: Sat, 23 Mar 2019 13:42:27 -0000
 
-Some UEFI firmware is easily provoked into running out of space in its
-variable storage.  This is usually due to certain kernel drivers (e.g.
-pstore), but regardless of the cause it can cause grub-install to fail
-because it currently asks efibootmgr to delete and re-add entries, and
-the deletion often doesn't result in an immediate garbage collection.
-Writing variables frequently also increases wear on the NVRAM which may
-have limited write cycles.  For these reasons, it's desirable to find a
-way to minimise writes while still allowing grub-install to ensure that
-a suitable boot entry exists.
+This is needed for UEFI Boot* variables, which the standard says are
+named using upper-case hexadecimal.
 
-This short patch series does so by using the efivar and efiboot
-libraries directly.
+Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
+---
+ grub-core/kern/misc.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-v2: simplify grub_lltoa; use free_efi_variable in more error paths
-
-v3: avoid -Wcast-align diagnostics on ARM
-
-Colin Watson (2):
-  Add %X to grub_vsnprintf_real and friends
-  Minimise writes to EFI variable storage
-
- INSTALL                         |   5 +
- Makefile.util.def               |  20 ++
- configure.ac                    |  12 +
- grub-core/kern/misc.c           |   7 +-
- grub-core/osdep/efivar.c        |   3 +
- grub-core/osdep/unix/efivar.c   | 508 ++++++++++++++++++++++++++++++++
- grub-core/osdep/unix/platform.c | 100 +------
- include/grub/util/install.h     |   5 +
- util/grub-install.c             |   4 +-
- 9 files changed, 567 insertions(+), 97 deletions(-)
- create mode 100644 grub-core/osdep/efivar.c
- create mode 100644 grub-core/osdep/unix/efivar.c
-
+diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
+index 3b633d51f..18cad5803 100644
+--- a/grub-core/kern/misc.c
++++ b/grub-core/kern/misc.c
+@@ -588,7 +588,7 @@ grub_divmod64 (grub_uint64_t n, grub_uint64_t d, grub_uint64_t *r)
+ static inline char *
+ grub_lltoa (char *str, int c, unsigned long long n)
+ {
+-  unsigned base = (c == 'x') ? 16 : 10;
++  unsigned base = (c == 'x' || c == 'X') ? 16 : 10;
+   char *p;
+ 
+   if ((long long) n < 0 && c == 'd')
+@@ -603,7 +603,7 @@ grub_lltoa (char *str, int c, unsigned long long n)
+     do
+       {
+ 	unsigned d = (unsigned) (n & 0xf);
+-	*p++ = (d > 9) ? d + 'a' - 10 : d + '0';
++	*p++ = (d > 9) ? d + ((c == 'x') ? 'a' : 'A') - 10 : d + '0';
+       }
+     while (n >>= 4);
+   else
+@@ -676,6 +676,7 @@ parse_printf_args (const char *fmt0, struct printf_args *args,
+ 	{
+ 	case 'p':
+ 	case 'x':
++	case 'X':
+ 	case 'u':
+ 	case 'd':
+ 	case 'c':
+@@ -762,6 +763,7 @@ parse_printf_args (const char *fmt0, struct printf_args *args,
+       switch (c)
+ 	{
+ 	case 'x':
++	case 'X':
+ 	case 'u':
+ 	  args->ptr[curn].type = UNSIGNED_INT + longfmt;
+ 	  break;
+@@ -900,6 +902,7 @@ grub_vsnprintf_real (char *str, grub_size_t max_len, const char *fmt0,
+ 	  c = 'x';
+ 	  /* Fall through. */
+ 	case 'x':
++	case 'X':
+ 	case 'u':
+ 	case 'd':
+ 	  {
 -- 
 2.17.1
 
