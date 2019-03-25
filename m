@@ -1,38 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h8TKJ-0004q4-Nh
-	for mharc-grub-devel@gnu.org; Mon, 25 Mar 2019 13:23:59 -0400
+	id 1h8TL3-0005td-Lr
+	for mharc-grub-devel@gnu.org; Mon, 25 Mar 2019 13:24:45 -0400
 Received: from eggs.gnu.org ([209.51.188.92]:51384)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8TKI-0004mr-1J
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 13:23:58 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8TL1-0004mr-2P
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 13:24:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8TIU-0001Cn-Kh
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 13:22:08 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:47461)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8TDv-0007sz-Hd
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 13:17:24 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:56315)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1h8TIU-0001C5-8d
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 13:22:06 -0400
+	id 1h8TDv-0007s4-9j
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 13:17:23 -0400
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
 	by outpost.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1h8TIS-000QfO-KO>; Mon, 25 Mar 2019 18:22:04 +0100
+	id <1h8TDs-000P6t-U1>; Mon, 25 Mar 2019 18:17:20 +0100
 Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
 	by inpost2.zedat.fu-berlin.de (Exim 4.85)
 	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1h8TIS-000AJN-Dg>; Mon, 25 Mar 2019 18:22:04 +0100
+	id <1h8TDs-0009In-M5>; Mon, 25 Mar 2019 18:17:20 +0100
 Subject: Re: [PATCH] ieee1275: Include a.out header in assembly of sparc64
 	boot loader
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: Eric Snowberg <eric.snowberg@oracle.com>,
 	The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Daniel Kiper <daniel.kiper@oracle.com>
 References: <20190322063553.10295-1-glaubitz@physik.fu-berlin.de>
 	<20190325114519.eh2rlizprw5hfbos@tomti.i.net-space.pl>
 	<D8718D52-AB8F-4B00-BE73-0ECB582AE3BD@oracle.com>
-	<46331c9b-b4f1-9366-d63c-81df3af7d807@physik.fu-berlin.de>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Openpgp: preference=signencrypt
 Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
 	mQINBE3JE9wBEADMrYGNfz3oz6XLw9XcWvuIxIlPWoTyw9BxTicfGAv0d87wngs9U+d52t/R
@@ -78,15 +77,15 @@ Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
 	jEF9ImTPcYZpw5vhdyPwBdXW2lSjV3EAqknWujRgcsm84nycuJnImwJptR481EWmtuH6ysj5
 	YhRVGbQPfdsjVUQfZdRdkEv4CZ90pdscBi1nRqcqANtzC+WQFwekDzk2lGqNRDg56s+q0KtY
 	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <41e4c14c-60d4-b0d7-483d-207fd5420154@physik.fu-berlin.de>
-Date: Mon, 25 Mar 2019 18:22:03 +0100
+Message-ID: <46331c9b-b4f1-9366-d63c-81df3af7d807@physik.fu-berlin.de>
+Date: Mon, 25 Mar 2019 18:17:20 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.5.2
 MIME-Version: 1.0
-In-Reply-To: <46331c9b-b4f1-9366-d63c-81df3af7d807@physik.fu-berlin.de>
+In-Reply-To: <D8718D52-AB8F-4B00-BE73-0ECB582AE3BD@oracle.com>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Originating-IP: 160.45.32.140
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 130.133.4.66
@@ -101,21 +100,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Mar 2019 17:23:59 -0000
+X-List-Received-Date: Mon, 25 Mar 2019 17:24:44 -0000
 
-On 3/25/19 6:17 PM, John Paul Adrian Glaubitz wrote:
->> $ grub-install --force --skip-fs-probe /dev/sdb1
->> Installing for sparc64-ieee1275 platform.
->> grub-install: error: the size of `/boot/grub/sparc64-ieee1275/boot.img' is not 512.
->>
->> $ ls -al /boot/grub/sparc64-ieee1275/boot.img
->> -rw-r--r--. 1 root root 544 Mar 25 12:10 /boot/grub/sparc64-ieee1275/boot.img
+On 3/25/19 5:20 PM, Eric Snowberg wrote:
+> I tried it out, but on my system it doesn’t fit in the 512 byte block?  Am I missing something?
 > 
-> Hmm, let me have another look. Thanks for testing.
+> Before the patch:
+> 
+> $ grub-install --force --skip-fs-probe /dev/sdb1
+> Installing for sparc64-ieee1275 platform.
+> grub-install: warning: Attempting to install GRUB to a partitionless disk or to a partition.  This is a BAD idea..
+> grub-install: warning: Embedding is not possible.  GRUB can only be installed in this setup by using blocklists.  However, blocklists are UNRELIABLE and their use is discouraged..
+> Installation finished. No error reported.
+> 
+> $ ls -al /boot/grub/sparc64-ieee1275/boot.img
+> -rw-r--r--. 1 root root 512 Mar 25 12:13 /boot/grub/sparc64-ieee1275/boot.img
+> 
+> After:
+> 
+> $ grub-install --force --skip-fs-probe /dev/sdb1
+> Installing for sparc64-ieee1275 platform.
+> grub-install: error: the size of `/boot/grub/sparc64-ieee1275/boot.img' is not 512.
+> 
+> $ ls -al /boot/grub/sparc64-ieee1275/boot.img
+> -rw-r--r--. 1 root root 544 Mar 25 12:10 /boot/grub/sparc64-ieee1275/boot.img
 
-I am not done testing yet but I just realized, 544 = 512 + 32, so it looks
-like the a.out header is appended twice. Does an older binutils maybe default
-to a.out when just passing binary as the output format?
+Hmm, let me have another look. Thanks for testing.
 
 Adrian
 
