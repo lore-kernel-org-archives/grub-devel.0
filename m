@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h8QWo-0005ou-Pa
-	for mharc-grub-devel@gnu.org; Mon, 25 Mar 2019 10:24:42 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:42540)
+	id 1h8QZU-00072C-55
+	for mharc-grub-devel@gnu.org; Mon, 25 Mar 2019 10:27:28 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:42837)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1h8QWn-0005on-16
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 10:24:41 -0400
+	(envelope-from <phcoder@gmail.com>) id 1h8QZR-00070p-Qd
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 10:27:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1h8QWm-0007Ck-2z
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 10:24:41 -0400
-Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b]:33725)
+	(envelope-from <phcoder@gmail.com>) id 1h8QZQ-0008Og-Pn
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 10:27:25 -0400
+Received: from mail-ed1-x542.google.com ([2a00:1450:4864:20::542]:41101)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1h8QWl-0007C2-Q2
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 10:24:40 -0400
-Received: by mail-ed1-x52b.google.com with SMTP id q3so7727502edg.0
-	for <grub-devel@gnu.org>; Mon, 25 Mar 2019 07:24:39 -0700 (PDT)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1h8QZQ-0008OM-HH
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 10:27:24 -0400
+Received: by mail-ed1-x542.google.com with SMTP id a25so7702627edc.8
+	for <grub-devel@gnu.org>; Mon, 25 Mar 2019 07:27:24 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=CJapPJzK4aCADQ4srMQME82Dh2ebpjSv45dDrN+H5tE=;
-	b=BKIyksWCza5ynDeilEfIDvxFvxyFXGCj6HSmAzE13P5R8/SYR5okiMFWC1prL92ZQc
-	8G4BaHWZbrozjT7oBqHVunkF5JclmxY4ikI5JI3emWWl7xC1S5SNRR5yV6MrLXTXHRd8
-	6vrlvSBEljtWOGvQSMU3z78ALa+ockPoGAzGUB43EOv6qnZI/DTJMnQhEZtkEkj1E4Si
-	L1eLbnsoPq6vsOXWGax9p3BSux40KAaxCJJwHy/A2RxgTZDSK/jamjSgrBsMzV2Y9aQG
-	TTPB/FyibMBXRmL3gwuUibIpjiunlGUDg3iDYKMUKcygeF/FoVGB5oGw10RhDJ+UpjFd
-	+6XA==
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=HIvdptg3qZpFKk7h9wKuQ6/eKh64Mp/Hk4kkY1axO84=;
+	b=Jr7QbokNuIWa4NWYT6eLNlt5kpsRxNU7OzpHd9R3Q2FmmbWynSEQRhX6Jvehu9OIlY
+	XzSP7aqxnNDImTSlppsrS4dM6uOgSavo/S6BfpZEhu94/CfYVYhAg4xa0tidwBwmQP7E
+	Quizlef/Eao/+FDRLWAj6wLS71ZztB6IbtIAUING5lOnul1l86KvhoQZoJPQTGI7BNUQ
+	2UzLAbliAhQ+C7j5SSXRT+0v5DFNQSw6d1qX0tU26KiMDxHzBDFc4vKg/dLpGrMk/nib
+	32wqVA5WVM7OCWnHOzqIbfyw2JEmFqgrNv8xD+XR6ajVfpu4yc58mW0IHjn9N7L7Ypgy
+	xunw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=CJapPJzK4aCADQ4srMQME82Dh2ebpjSv45dDrN+H5tE=;
-	b=DWN6Tt2GY/t8veUSeVLJbbxZA87gjcJBZ0q6fTSkZNsD72tTbIEdgV2Ei6OpQTJD1N
-	glWJiAkArE+p/KcSv/jnmmZO+JRI8iP0n3oZZUdcJlIok59rHc6Ol+n4DeA7+hen56OT
-	tfggFDMTMqlGsKFiSppX+A/RXIs0sFGPig6ftE42yjTbswyJjMIrrZDWtc/9DdZ6tvod
-	kiCQmvUuLSLcjHFyQPZcArnMXW/0bHzV7XJDKNO3pgrwvrKpHaf+pGjdy+WmtEQqnnGs
-	odRueAZz7hdlA1aJvqoqgsgLRbxjhwi2eqRmKlMweo6B744v+oETM0+jTrD+bz2u6FTl
-	elYQ==
-X-Gm-Message-State: APjAAAUvwnLKplm7ojBLP95x5NcGlHq2xfzFsJIJT113U2fKmXkWxhxJ
-	L9AJs3cx6CT774WyXHCcVuO8wu1OUwpihwr58/wiisxS
-X-Google-Smtp-Source: APXvYqxPc4rdKl7GSZixhUkPht+AQh4p+uciA+uuUwfe27NM8BoDgSTw77krUyG9vQqZITHN4uTE2NmpFbxRR2CR4k4=
+	:message-id:subject:to:cc;
+	bh=HIvdptg3qZpFKk7h9wKuQ6/eKh64Mp/Hk4kkY1axO84=;
+	b=FOnx9U4sisOgur2sBajo5NHCcrnK5eGbR0uMQarhALIaqzZk1NU4pr9lWPtOZP2wm7
+	xTt1ExI5L7/I6bmqACzLolVBzuoKy3wpUqA3nZpU/ig0rf4bOT+N5YaRhE2JemfCLpE4
+	XU2xthUkk2SvjMDQL+xAAPjw4n9ViXerKH8OKhBf1/ocpAJp2fxWo2Qvx3Cg2lQXKA/A
+	I7uGyKagnOFJen4lTEERPvPVh8SgOz+1bDvf5MxKGbm+gwiAXrjAz7X3brsb6T3wYxM6
+	xAB/AI6DFY2Si7cFO6YODda82qvw3xB0NvNl+v9cHgC8kKMNwwC3sa0bCmHtMTtxE1af
+	ltRQ==
+X-Gm-Message-State: APjAAAXLnhSjCMYYVFiBcv8uBopjfCiHHHSdoQaiHXUGNA7kAl+/IFXF
+	eQ6p0PPp+LYuQqArMYUJB7IRTTPnjIObg9R1I9U=
+X-Google-Smtp-Source: APXvYqz6xV+D0Q+IsrAEFrpVPx4azaka+0Ve+MXfVeqw0RutI+Aq3bcGH4QzkJbK2v6DDdypD4hYOtRmFC85fkmb0Cs=
 X-Received: by 2002:a17:906:4c45:: with SMTP id
-	d5mr14228944ejw.133.1553523877661; 
-	Mon, 25 Mar 2019 07:24:37 -0700 (PDT)
+	d5mr14236288ejw.133.1553524042937; 
+	Mon, 25 Mar 2019 07:27:22 -0700 (PDT)
 MIME-Version: 1.0
-References: <CAEaD8JNsAVCgZYaVY8KVocY1fngs07r+=9Eot9tJ1GE0b8Xuog@mail.gmail.com>
-	<20190325115844.nqiqoesn7slq6vrz@tomti.i.net-space.pl>
-	<CAEaD8JPviVrSYYO_nS=jRntwWSaS7S2m_SmP=JQcJDjCvWODKw@mail.gmail.com>
-In-Reply-To: <CAEaD8JPviVrSYYO_nS=jRntwWSaS7S2m_SmP=JQcJDjCvWODKw@mail.gmail.com>
+References: <CAEaD8JO55icB32TdWNxLmV_fihNv-0Y2FegzH1jXqj=ksOV1mg@mail.gmail.com>
+	<20190325120938.rxakz4poweik5mn3@tomti.i.net-space.pl>
+In-Reply-To: <20190325120938.rxakz4poweik5mn3@tomti.i.net-space.pl>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Mon, 25 Mar 2019 15:24:25 +0100
-Message-ID: <CAEaD8JOgn-3TyBLxq-ouRU0f7cAks-96N+0GTSdJp9r282np3Q@mail.gmail.com>
-Subject: Fwd: [PATCH] POTFILES: Don't include gnulib in grub.pot
-To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Mon, 25 Mar 2019 15:27:11 +0100
+Message-ID: <CAEaD8JODAo9b0kDRoAfreb9eM1bnGkBs-PRR49WpG5-6=bpmTQ@mail.gmail.com>
+Subject: Re: [PATCH] efi/tpm.c: Add missing casts
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::52b
+X-Received-From: 2a00:1450:4864:20::542
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,27 +65,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Mar 2019 14:24:41 -0000
+X-List-Received-Date: Mon, 25 Mar 2019 14:27:26 -0000
 
----------- Forwarded message ---------
-From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Date: Mon, Mar 25, 2019 at 3:22 PM
-Subject: Re: [PATCH] POTFILES: Don't include gnulib in grub.pot
-To: Daniel Kiper <dkiper@net-space.pl>
-
-
-On Mon, Mar 25, 2019 at 12:58 PM Daniel Kiper <dkiper@net-space.pl> wrote:
+On Mon, Mar 25, 2019 at 1:09 PM Daniel Kiper <dkiper@net-space.pl> wrote:
 >
-> Sadly this patch does not look complete. ./grub-core/lib/gnulib is still
-> included. And as Colin pointed out missing SOB.
-This directory still exists, at least in my copy. I didn't spend any
-time figuring out if this is intended or stale. In either case I don't
-want those file to accidently end up in POTFILES
+> On Fri, Mar 22, 2019 at 04:11:10PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> > From 9443713c3d3403a21aac9b39de4bbd097a531dd4 Mon Sep 17 00:00:00 2001
+> > From: Vladimir Serbinenko <phcoder@gmail.com>
+> > Date: Fri, 22 Mar 2019 16:07:47 +0100
+> > Subject: [PATCH 2/2] efi/tpm.c: Add missing casts
+>
+> Have you seen any warnings without this patch?
+>
+Yes, That we make either incompatible pointer type or integer from pointer.
+> > ---
+> >  grub-core/commands/efi/tpm.c | 4 ++--
+> >  1 file changed, 2 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
+> > index 7475fd87b..32909c192 100644
+> > --- a/grub-core/commands/efi/tpm.c
+> > +++ b/grub-core/commands/efi/tpm.c
+> > @@ -245,7 +245,7 @@ grub_tpm1_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
+> >    grub_memcpy (event->Event, description, event->EventSize);
+> >
+> >    algorithm = TCG_ALG_SHA;
+> > -  status = efi_call_7 (tpm->log_extend_event, tpm, buf, (grub_uint64_t) size,
+> > +  status = efi_call_7 (tpm->log_extend_event, tpm, (grub_addr_t) buf, (grub_uint64_t) size,
+> >                      algorithm, event, &eventnum, &lastevent);
+> >
+> >    switch (status)
+> > @@ -295,7 +295,7 @@ grub_tpm2_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
+> >      sizeof (*event) - sizeof (event->Event) + grub_strlen (description) + 1;
+> >    grub_memcpy (event->Event, description, grub_strlen (description) + 1);
+> >
+> > -  status = efi_call_5 (tpm->hash_log_extend_event, tpm, 0, buf,
+> > +  status = efi_call_5 (tpm->hash_log_extend_event, tpm, 0, (grub_addr_t) buf,
+>
+> Should not you use grub_efi_physical_address_t instead of grub_addr_t?
+Nope. On 32-bit system we can cast the pointer only to 32-bit but
+grub_efi_physical_address_t is 64-bit. Casting pointer directly to
+64-bit create a warning. This way we have explicit cast to addr_t and
+then implicit cat to efi_physical_address_t.
+>
+> Daniel
 
-
---
-Regards
-Vladimir 'phcoder' Serbinenko
 
 
 -- 
