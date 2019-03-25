@@ -1,38 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h8PX3-0004Zt-Vn
-	for mharc-grub-devel@gnu.org; Mon, 25 Mar 2019 09:20:54 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:57111)
+	id 1h8QWo-0005ou-Pa
+	for mharc-grub-devel@gnu.org; Mon, 25 Mar 2019 10:24:42 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:42540)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h8PX1-0004XZ-J2
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 09:20:52 -0400
+	(envelope-from <phcoder@gmail.com>) id 1h8QWn-0005on-16
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 10:24:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h8PX0-0005fL-Gp
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 09:20:51 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:56228)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h8PX0-0005d9-2Z
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 09:20:50 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:59322 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1900756AbfCYNUq convert rfc822-to-quoted-printable (ORCPT
-	<rfc822;grub-devel@gnu.org>); Mon, 25 Mar 2019 14:20:46 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Mon, 25 Mar 2019 14:20:44 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: =?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] msr: Add missing prototypes.
-Message-ID: <20190325132044.6x7odf447qmrx724@tomti.i.net-space.pl>
-References: <20190322212644.24162-1-jesusdf@gmail.com>
+	(envelope-from <phcoder@gmail.com>) id 1h8QWm-0007Ck-2z
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 10:24:41 -0400
+Received: from mail-ed1-x52b.google.com ([2a00:1450:4864:20::52b]:33725)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1h8QWl-0007C2-Q2
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 10:24:40 -0400
+Received: by mail-ed1-x52b.google.com with SMTP id q3so7727502edg.0
+	for <grub-devel@gnu.org>; Mon, 25 Mar 2019 07:24:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=CJapPJzK4aCADQ4srMQME82Dh2ebpjSv45dDrN+H5tE=;
+	b=BKIyksWCza5ynDeilEfIDvxFvxyFXGCj6HSmAzE13P5R8/SYR5okiMFWC1prL92ZQc
+	8G4BaHWZbrozjT7oBqHVunkF5JclmxY4ikI5JI3emWWl7xC1S5SNRR5yV6MrLXTXHRd8
+	6vrlvSBEljtWOGvQSMU3z78ALa+ockPoGAzGUB43EOv6qnZI/DTJMnQhEZtkEkj1E4Si
+	L1eLbnsoPq6vsOXWGax9p3BSux40KAaxCJJwHy/A2RxgTZDSK/jamjSgrBsMzV2Y9aQG
+	TTPB/FyibMBXRmL3gwuUibIpjiunlGUDg3iDYKMUKcygeF/FoVGB5oGw10RhDJ+UpjFd
+	+6XA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=CJapPJzK4aCADQ4srMQME82Dh2ebpjSv45dDrN+H5tE=;
+	b=DWN6Tt2GY/t8veUSeVLJbbxZA87gjcJBZ0q6fTSkZNsD72tTbIEdgV2Ei6OpQTJD1N
+	glWJiAkArE+p/KcSv/jnmmZO+JRI8iP0n3oZZUdcJlIok59rHc6Ol+n4DeA7+hen56OT
+	tfggFDMTMqlGsKFiSppX+A/RXIs0sFGPig6ftE42yjTbswyJjMIrrZDWtc/9DdZ6tvod
+	kiCQmvUuLSLcjHFyQPZcArnMXW/0bHzV7XJDKNO3pgrwvrKpHaf+pGjdy+WmtEQqnnGs
+	odRueAZz7hdlA1aJvqoqgsgLRbxjhwi2eqRmKlMweo6B744v+oETM0+jTrD+bz2u6FTl
+	elYQ==
+X-Gm-Message-State: APjAAAUvwnLKplm7ojBLP95x5NcGlHq2xfzFsJIJT113U2fKmXkWxhxJ
+	L9AJs3cx6CT774WyXHCcVuO8wu1OUwpihwr58/wiisxS
+X-Google-Smtp-Source: APXvYqxPc4rdKl7GSZixhUkPht+AQh4p+uciA+uuUwfe27NM8BoDgSTw77krUyG9vQqZITHN4uTE2NmpFbxRR2CR4k4=
+X-Received: by 2002:a17:906:4c45:: with SMTP id
+	d5mr14228944ejw.133.1553523877661; 
+	Mon, 25 Mar 2019 07:24:37 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-In-Reply-To: <20190322212644.24162-1-jesusdf@gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+References: <CAEaD8JNsAVCgZYaVY8KVocY1fngs07r+=9Eot9tJ1GE0b8Xuog@mail.gmail.com>
+	<20190325115844.nqiqoesn7slq6vrz@tomti.i.net-space.pl>
+	<CAEaD8JPviVrSYYO_nS=jRntwWSaS7S2m_SmP=JQcJDjCvWODKw@mail.gmail.com>
+In-Reply-To: <CAEaD8JPviVrSYYO_nS=jRntwWSaS7S2m_SmP=JQcJDjCvWODKw@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Mon, 25 Mar 2019 15:24:25 +0100
+Message-ID: <CAEaD8JOgn-3TyBLxq-ouRU0f7cAks-96N+0GTSdJp9r282np3Q@mail.gmail.com>
+Subject: Fwd: [PATCH] POTFILES: Don't include gnulib in grub.pot
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::52b
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -44,17 +65,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Mar 2019 13:20:52 -0000
+X-List-Received-Date: Mon, 25 Mar 2019 14:24:41 -0000
 
-On Fri, Mar 22, 2019 at 10:26:44PM +0100, Jes=FAs Di=E9guez Fern=E1ndez=
- wrote:
-> Add the missing prototypes to rdmsr.h and wrmsr.h.
+---------- Forwarded message ---------
+From: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Date: Mon, Mar 25, 2019 at 3:22 PM
+Subject: Re: [PATCH] POTFILES: Don't include gnulib in grub.pot
+To: Daniel Kiper <dkiper@net-space.pl>
 
-This does not make sense. Please drop them.
 
-> Rearrange return values in the function declaration.
+On Mon, Mar 25, 2019 at 12:58 PM Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+> Sadly this patch does not look complete. ./grub-core/lib/gnulib is still
+> included. And as Colin pointed out missing SOB.
+This directory still exists, at least in my copy. I didn't spend any
+time figuring out if this is intended or stale. In either case I don't
+want those file to accidently end up in POTFILES
 
-I am OK with that. Please repost the patch.
 
-Daniel
+--
+Regards
+Vladimir 'phcoder' Serbinenko
+
+
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
 
