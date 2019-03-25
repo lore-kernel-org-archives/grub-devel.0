@@ -1,65 +1,97 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h8UTh-0002DG-9x
-	for mharc-grub-devel@gnu.org; Mon, 25 Mar 2019 14:37:45 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:38054)
+	id 1h8Up1-0000RJ-Cd
+	for mharc-grub-devel@gnu.org; Mon, 25 Mar 2019 14:59:47 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:42862)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jesusdf@gmail.com>) id 1h8UTf-0002Cw-I3
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 14:37:44 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8Uoz-0000Qz-7H
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 14:59:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jesusdf@gmail.com>) id 1h8UTe-0002IZ-M0
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 14:37:43 -0400
-Received: from mail-wr1-x443.google.com ([2a00:1450:4864:20::443]:34954)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jesusdf@gmail.com>) id 1h8UTe-0002Hc-EQ
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 14:37:42 -0400
-Received: by mail-wr1-x443.google.com with SMTP id w1so11439912wrp.2
-	for <grub-devel@gnu.org>; Mon, 25 Mar 2019 11:37:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:cc:subject:date:message-id:mime-version
-	:content-transfer-encoding;
-	bh=Yodrr/DcvsIupYr9oIVGqzNOQWGsrBeB4ra34zD3O8o=;
-	b=n/jJeFZOgcQamh51SD1SgJuAA/6RlEMSXtm780Y79dtLtvYsym3kt2CBhJiq1IAfxx
-	0NO63HTAyGWlgoW/kYuEAW7UCDI5z4bb7Ss6JJRFvqImuvpUXkmtumcODc9ZSxyxnpgM
-	AqKo/bAtASaeZaZkF4vuJ9HhYDoCGIEKhiJFYkvl73QMwyFMcqSX3Ew74anahJdhUfjA
-	z9s/GTXP6sl8ARBtzWZir/YYvsAH1tZYIXTLyHq7jAj9TvzU9JMlFke5a1ZFFO2DO5gv
-	vRE+bmXM+k18ipmWWSdxI9yjAV1CSWicfLADicKVT6pV6cjgYD3Vk7OkFz3q4GJJAlON
-	pMUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
-	:content-transfer-encoding;
-	bh=Yodrr/DcvsIupYr9oIVGqzNOQWGsrBeB4ra34zD3O8o=;
-	b=RUOhuT7BnenkPrAkWdbn3LKMaioiDc6JTQKGraf+HmBc1I4x9wRWg5ss2ZsBQxSEaj
-	ZMR7AChn3fHnukZz1UMe50sNWiLyCT5mpgcz20EV7gYWGoSOO0oDbXWyGzgONjfda2gA
-	TQpOkJuR3/4MpIkVKjyFlzS+XEE5AqUmjiRvxMolsUmsX0N9UMQoavs9TMS4X7uUOIMF
-	Al5oG3SzHWkQQQYjLrTt7ZtIVvoT4YHQmdW+udp1MQbeyiheXF7Vy/KpFP8cAG5DjbnH
-	dL96I60ZXLLX+mrbJZnHLXKGwEPny43kkhBrP3tPWXDpskplaKiJoxgnbixfCFq6Nfqk
-	ShAg==
-X-Gm-Message-State: APjAAAVwUBKEnNSXSKPVlqH/lH98rX4SxNSlwcld67+xJg9Sy/yPf003
-	JFkbOJ5HpcwHtXNBSz+7OlLqzg+i
-X-Google-Smtp-Source: APXvYqwRv9kyZbzUlqh6o8Ijjcxknwq2byVIgikEUbJog/C8CYaoM84Doqi7N9iPlD0lQpo+miFB5Q==
-X-Received: by 2002:adf:ec11:: with SMTP id x17mr16164046wrn.120.1553539059530;
-	Mon, 25 Mar 2019 11:37:39 -0700 (PDT)
-Received: from izanagi.home.vikt0ry.com
-	(112.red-81-47-147.staticip.rima-tde.net. [81.47.147.112])
-	by smtp.gmail.com with ESMTPSA id
-	g19sm3752234wmh.17.2019.03.25.11.37.38
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 25 Mar 2019 11:37:38 -0700 (PDT)
-From: =?UTF-8?q?Jes=C3=BAs=20Di=C3=A9guez=20Fern=C3=A1ndez?=
-	<jesusdf@gmail.com>
-To: grub-devel@gnu.org
-Cc: =?UTF-8?q?Jes=C3=BAs=20Di=C3=A9guez=20Fern=C3=A1ndez?= <jesusdf@gmail.com>
-Subject: [PATCH v2] msr: Rearrange return values.
-Date: Mon, 25 Mar 2019 19:37:29 +0100
-Message-Id: <20190325183729.14884-1-jesusdf@gmail.com>
-X-Mailer: git-send-email 2.17.1
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8Uox-0004ZR-U8
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 14:59:45 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:38497)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1h8Uox-0004Yr-J5
+	for grub-devel@gnu.org; Mon, 25 Mar 2019 14:59:43 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1h8Uov-000twE-CB>; Mon, 25 Mar 2019 19:59:41 +0100
+Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
+	by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1h8Uov-000Sag-5G>; Mon, 25 Mar 2019 19:59:41 +0100
+Subject: Re: [PATCH] ieee1275: Include a.out header in assembly of sparc64
+	boot loader
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+To: Eric Snowberg <eric.snowberg@oracle.com>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>
+Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <20190322063553.10295-1-glaubitz@physik.fu-berlin.de>
+	<20190325114519.eh2rlizprw5hfbos@tomti.i.net-space.pl>
+	<D8718D52-AB8F-4B00-BE73-0ECB582AE3BD@oracle.com>
+	<46331c9b-b4f1-9366-d63c-81df3af7d807@physik.fu-berlin.de>
+	<41e4c14c-60d4-b0d7-483d-207fd5420154@physik.fu-berlin.de>
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+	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
+	scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <36a7e29d-56f2-2027-d55b-5273c9b38235@physik.fu-berlin.de>
+Date: Mon, 25 Mar 2019 19:59:40 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.5.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::443
+In-Reply-To: <41e4c14c-60d4-b0d7-483d-207fd5420154@physik.fu-berlin.de>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 160.45.32.140
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,45 +103,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Mar 2019 18:37:44 -0000
+X-List-Received-Date: Mon, 25 Mar 2019 18:59:46 -0000
 
-Rearrange return values in the function declaration of rdmsr.h and wrmsr.h.
+On 3/25/19 6:22 PM, John Paul Adrian Glaubitz wrote:
+> I am not done testing yet but I just realized, 544 = 512 + 32, so it looks
+> like the a.out header is appended twice. Does an older binutils maybe default
+> to a.out when just passing binary as the output format?
 
-Signed-off-by: Jesús Diéguez Fernández <jesusdf@gmail.com>
----
- include/grub/i386/rdmsr.h | 3 ++-
- include/grub/i386/wrmsr.h | 3 ++-
- 2 files changed, 4 insertions(+), 2 deletions(-)
+Just did another test build, the sizes are correct for me:
 
-diff --git a/include/grub/i386/rdmsr.h b/include/grub/i386/rdmsr.h
-index bddb7bbbb..67944aab6 100644
---- a/include/grub/i386/rdmsr.h
-+++ b/include/grub/i386/rdmsr.h
-@@ -24,7 +24,8 @@
-  *       Accessing a reserved or unimplemented MSR address results in a GP#.
-  */
- 
--extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
-+inline grub_uint64_t
-+grub_msr_read (grub_uint32_t msr_id)
- {
-   grub_uint32_t low, high;
- 
-diff --git a/include/grub/i386/wrmsr.h b/include/grub/i386/wrmsr.h
-index e14d7807f..a61e4af4c 100644
---- a/include/grub/i386/wrmsr.h
-+++ b/include/grub/i386/wrmsr.h
-@@ -24,7 +24,8 @@
-  *       Accessing a reserved or unimplemented MSR address results in a GP#.
-  */
- 
--extern inline void grub_msr_write(grub_uint32_t msr_id, grub_uint64_t msr_value)
-+inline void
-+grub_msr_write (grub_uint32_t msr_id, grub_uint64_t msr_value)
- {
-   grub_uint32_t low = msr_value, high = msr_value >> 32;
- 
+glaubitz@kyoto:~/grub/grub-core$ ls -l *img
+-rwxr-xr-x 1 glaubitz glaubitz   512 Mar 25 19:02 boot.img
+-rwxr-xr-x 1 glaubitz glaubitz   512 Mar 25 19:02 cdboot.img
+-rwxr-xr-x 1 glaubitz glaubitz   512 Mar 25 19:02 diskboot.img
+-rwxr-xr-x 1 glaubitz glaubitz 85888 Mar 25 19:02 kernel.img
+glaubitz@kyoto:~/grub/grub-core$
+
+I will try it with an older version of binutils then and see what happens.
+
+Will take a little longer as I also need to downgrade gcc and related
+libraries as gcc-8 pulls in the newer binutils.
+
+Adrian
+
 -- 
-2.17.1
-
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
