@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h8kfF-0003nh-Ei
-	for mharc-grub-devel@gnu.org; Tue, 26 Mar 2019 07:54:45 -0400
+	id 1h8kfK-0003tY-V4
+	for mharc-grub-devel@gnu.org; Tue, 26 Mar 2019 07:54:50 -0400
 Received: from eggs.gnu.org ([209.51.188.92]:52892)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h8kfD-0003Jv-Hx
-	for grub-devel@gnu.org; Tue, 26 Mar 2019 07:54:44 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1h8kfH-0003Jv-Bx
+	for grub-devel@gnu.org; Tue, 26 Mar 2019 07:54:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1h8kSi-0003T5-3s
-	for grub-devel@gnu.org; Tue, 26 Mar 2019 07:41:50 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1h8kRQ-0002ef-NJ
+	for grub-devel@gnu.org; Tue, 26 Mar 2019 07:40:30 -0400
 Received: from dibed.net-space.pl ([84.10.22.86]:58326)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h8kSg-0002cB-Ih
-	for grub-devel@gnu.org; Tue, 26 Mar 2019 07:41:47 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60558 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h8kRL-0002cB-8k
+	for grub-devel@gnu.org; Tue, 26 Mar 2019 07:40:24 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60554 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1900921AbfCZLl3 (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 26 Mar 2019 12:41:29 +0100
+	id S1900889AbfCZLkV convert rfc822-to-quoted-printable (ORCPT
+	<rfc822;grub-devel@gnu.org>); Tue, 26 Mar 2019 12:40:21 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Tue, 26 Mar 2019 12:41:27 +0100
+Date: Tue, 26 Mar 2019 12:40:19 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Build test report on non-x86 targets
-Message-ID: <20190326114127.gmk4gsjvvcfqy5jj@tomti.i.net-space.pl>
-References: <eb54462f-f46b-d987-e467-64be5583549f@physik.fu-berlin.de>
-	<20190326113217.u7fhcojhchhw7pms@tomti.i.net-space.pl>
-	<3fd914f1-4036-9627-07ba-4ed2cefea39a@physik.fu-berlin.de>
+To: =?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
+Cc: eric.snowberg@oracle.com, grub-devel@gnu.org
+Subject: Re: [PATCH v2] msr: Rearrange return values.
+Message-ID: <20190326114019.n75dtloybkju2wzp@tomti.i.net-space.pl>
+References: <20190325183729.14884-1-jesusdf@gmail.com>
+	<20190326113051.54g6pmft6gwddhfr@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <3fd914f1-4036-9627-07ba-4ed2cefea39a@physik.fu-berlin.de>
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+In-Reply-To: <20190326113051.54g6pmft6gwddhfr@tomti.i.net-space.pl>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -45,21 +45,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Mar 2019 11:54:44 -0000
+X-List-Received-Date: Tue, 26 Mar 2019 11:54:48 -0000
 
-On Tue, Mar 26, 2019 at 12:37:21PM +0100, John Paul Adrian Glaubitz wrote:
-> On 3/26/19 12:32 PM, Daniel Kiper wrote:
-> >> I'm happy to report that GRUB builds fine on these targets without any
-> >> additional patches or modifications necessary, except for sparc64 which
-> >> needs my a.out patch for which I will send an updated revision later
-> >> today.
-> >
-> > Thank you for doing these tests.
+On Tue, Mar 26, 2019 at 12:30:51PM +0100, Daniel Kiper wrote:
+> CC-ing Eric.
 >
-> You're welcome. And I just realized: I forgot to mention riscv64, I tested
-> the build there as well and it builds fine, too :-).
+> On Mon, Mar 25, 2019 at 07:37:29PM +0100, Jes=FAs Di=E9guez Fern=E1nd=
+ez wrote:
+> > Rearrange return values in the function declaration of rdmsr.h and =
+wrmsr.h.
+>
+> The most important thing here is extern drop. By the way we do cleanu=
+p.
+> Anyway, I can fix the commit message before push if you do not object=
+=2E
+> So, Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Great! Thanks a lot!
+Err... Forgot to CC Eric. So, again this time with Eric address.
+Eric, could you test this patch?
 
 Daniel
 
