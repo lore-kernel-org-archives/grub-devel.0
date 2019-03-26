@@ -1,39 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h8ieX-0001Z5-SM
-	for mharc-grub-devel@gnu.org; Tue, 26 Mar 2019 05:45:53 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:47623)
+	id 1h8iyZ-0005i5-0O
+	for mharc-grub-devel@gnu.org; Tue, 26 Mar 2019 06:06:35 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:51616)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8ieW-0001Yp-0H
-	for grub-devel@gnu.org; Tue, 26 Mar 2019 05:45:53 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8iyV-0004Oj-U4
+	for grub-devel@gnu.org; Tue, 26 Mar 2019 06:06:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8ieU-0000gy-Dg
-	for grub-devel@gnu.org; Tue, 26 Mar 2019 05:45:51 -0400
-Received: from outpost18.zedat.fu-berlin.de ([130.133.4.111]:39969)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8ij1-0004Pt-5v
+	for grub-devel@gnu.org; Tue, 26 Mar 2019 05:50:32 -0400
+Received: from outpost18.zedat.fu-berlin.de ([130.133.4.111]:36597)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1h8ieS-0000f2-Tr
-	for grub-devel@gnu.org; Tue, 26 Mar 2019 05:45:49 -0400
+	id 1h8ij0-0004Pa-Uv
+	for grub-devel@gnu.org; Tue, 26 Mar 2019 05:50:31 -0400
 Received: from relay1.zedat.fu-berlin.de ([130.133.4.67])
 	by outpost.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1h8ieN-0017lO-42>; Tue, 26 Mar 2019 10:45:43 +0100
+	id <1h8ij0-001A0F-1u>; Tue, 26 Mar 2019 10:50:30 +0100
 Received: from z6.physik.fu-berlin.de ([160.45.32.137] helo=z6)
 	by relay1.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1h8ieN-002BzM-0Y>; Tue, 26 Mar 2019 10:45:43 +0100
+	id <1h8iiz-002Epg-Ut>; Tue, 26 Mar 2019 10:50:29 +0100
 Received: from glaubitz by z6 with local (Exim 4.92)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1h8iby-0004PC-G8; Tue, 26 Mar 2019 10:43:14 +0100
+	id 1h8igc-0004by-1v; Tue, 26 Mar 2019 10:48:02 +0100
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: grub-devel@gnu.org
 Cc: Eric Snowberg <eric.snowberg@oracle.com>,
 	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Subject: [PATCH,
-	v5] ieee1275: Include a.out header in assembly of sparc64 boot loader
-Date: Tue, 26 Mar 2019 10:40:50 +0100
-Message-Id: <20190326094049.16619-1-glaubitz@physik.fu-berlin.de>
+	v6] ieee1275: Include a.out header in assembly of sparc64 boot loader
+Date: Tue, 26 Mar 2019 10:47:16 +0100
+Message-Id: <20190326094715.17586-1-glaubitz@physik.fu-berlin.de>
 X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -52,7 +52,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 26 Mar 2019 09:45:53 -0000
+X-List-Received-Date: Tue, 26 Mar 2019 10:06:34 -0000
 
 Recent versions of binutils dropped support for the a.out and COFF
 formats on sparc64 targets. Since the boot loader on sparc64 is
@@ -73,6 +73,8 @@ v5:
 - explicitly pass '-O binary' in sparc64_ieee1275_objcopyflags to force binary output
 - avoid redundant comments in grub-core/Makefile.core.def
 - slightly reformat grub-core/Makefile.core.def for better readability
+v6:
+- fix missing period in comment in grub-core/Makefile.core.def
 
  grub-core/Makefile.core.def            | 16 +++++++++++----
  grub-core/boot/sparc64/ieee1275/boot.S | 27 +++++++++++++++++++++++---
@@ -80,7 +82,7 @@ v5:
  3 files changed, 37 insertions(+), 9 deletions(-)
 
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 43ed42191..cda8ea34c 100644
+index 43ed42191..474a63e68 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
 @@ -425,8 +425,14 @@ image = {
@@ -107,7 +109,7 @@ index 43ed42191..cda8ea34c 100644
 -  sparc64_ieee1275_objcopyflags = '-O a.out-sunos-big';
 -  sparc64_ieee1275_ldflags = ' -Wl,-Ttext=0x4000';
 +
-+  /* See comment for sparc64_ieee1275_ldflags above */
++  /* See comment for sparc64_ieee1275_ldflags above. */
 +  sparc64_ieee1275_ldflags = ' -Wl,-Ttext=0x3fe0';
 +  sparc64_ieee1275_objcopyflags = '-O binary';
    sparc64_ieee1275_cppflags = '-DCDBOOT=1';
