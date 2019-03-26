@@ -1,76 +1,89 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h8XTa-0005Mn-OL
-	for mharc-grub-devel@gnu.org; Mon, 25 Mar 2019 17:49:50 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:44359)
+	id 1h8gHM-0002mA-QS
+	for mharc-grub-devel@gnu.org; Tue, 26 Mar 2019 03:13:48 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:47312)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1h8XTV-0004ov-7U
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 17:49:46 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8gHK-0002kK-Lz
+	for grub-devel@gnu.org; Tue, 26 Mar 2019 03:13:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1h8XLO-0000Uw-7q
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 17:41:23 -0400
-Received: from aserp2130.oracle.com ([141.146.126.79]:44254)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <eric.snowberg@oracle.com>)
-	id 1h8XLN-0000U8-UH
-	for grub-devel@gnu.org; Mon, 25 Mar 2019 17:41:22 -0400
-Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
-	by aserp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x2PLSiw7045557; Mon, 25 Mar 2019 21:41:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=content-type :
-	mime-version : subject : from : in-reply-to : date : cc :
-	content-transfer-encoding : message-id : references : to;
-	s=corp-2018-07-02; bh=eFE+dU4tmSNB3I2NSH8K7R4gvX2UKY72E67D8EtqgoA=;
-	b=szooOB8QQx2JOh6mbSdwq7b47SxUhylNyVAuZNMVBXURF9q8K2BFVj44pNL7u+hTuH9i
-	aODKLmiN4OHFEGHV04xUcPqJaDo9Tt26ajNu0psllPjyM+s+J6wuy95v3w9TYIWtoBl5
-	Q7iUTMUvPnq+qawqKZ8MiOON8VIRX1ZoZYLxnfRxENi4JGs4juGm5AW61Qi8YkcIi2ih
-	RUe4H2y+nWgsErny5xb+vTxXQmMuwQm9nA1dMWZIoVlz10xKiNqlGTS06Isg9udL+C0e
-	yPA/roieohT+lkSq0VS5YHp1njPOjfePVCAblyoJsXRQAWHQVgueFVGOIA5m2Ie5ZwPg
-	Ow== 
-Received: from userv0021.oracle.com (userv0021.oracle.com [156.151.31.71])
-	by aserp2130.oracle.com with ESMTP id 2re6g0prjq-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 25 Mar 2019 21:41:19 +0000
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userv0021.oracle.com (8.14.4/8.14.4) with ESMTP id x2PLfCvu012177
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256
-	verify=OK); Mon, 25 Mar 2019 21:41:13 GMT
-Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x2PLfCus029283;
-	Mon, 25 Mar 2019 21:41:12 GMT
-Received: from dhcp-10-65-147-241.vpn.oracle.com (/10.65.147.241)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 25 Mar 2019 14:41:12 -0700
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h8gHJ-0004tq-J2
+	for grub-devel@gnu.org; Tue, 26 Mar 2019 03:13:46 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:53757)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1h8gHJ-0004tB-8t
+	for grub-devel@gnu.org; Tue, 26 Mar 2019 03:13:45 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	for grub-devel@gnu.org with esmtps
+	(TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1h8gHG-003zlS-RB>; Tue, 26 Mar 2019 08:13:42 +0100
+Received: from p57bd971e.dip0.t-ipconnect.de ([87.189.151.30]
+	helo=[192.168.178.40]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	for grub-devel@gnu.org with esmtpsa
+	(TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1h8gHG-002T2s-LN>; Tue, 26 Mar 2019 08:13:42 +0100
+To: The development of GNU GRUB <grub-devel@gnu.org>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Subject: Build test report on non-x86 targets
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+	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
+	scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <eb54462f-f46b-d987-e467-64be5583549f@physik.fu-berlin.de>
+Date: Tue, 26 Mar 2019 08:13:41 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.5.2
+MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 10.3 \(3273\))
-Subject: Re: [PATCH] ieee1275: Include a.out header in assembly of sparc64
-	boot loader
-From: Eric Snowberg <eric.snowberg@oracle.com>
-In-Reply-To: <4fc64ce3-a24f-56ff-56da-6d73495dfd8c@physik.fu-berlin.de>
-Date: Mon, 25 Mar 2019 15:41:12 -0600
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <daniel.kiper@oracle.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <A1E179A9-CA84-4CE8-9DE7-16DD68B134C0@oracle.com>
-References: <20190322063553.10295-1-glaubitz@physik.fu-berlin.de>
-	<20190325114519.eh2rlizprw5hfbos@tomti.i.net-space.pl>
-	<D8718D52-AB8F-4B00-BE73-0ECB582AE3BD@oracle.com>
-	<f673a552-f9ce-e144-38a4-9bd5f368fc9d@physik.fu-berlin.de>
-	<30CF0162-AC22-4FFE-9908-B8E835A43203@oracle.com>
-	<4fc64ce3-a24f-56ff-56da-6d73495dfd8c@physik.fu-berlin.de>
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-X-Mailer: Apple Mail (2.3273)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9206
-	signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
-	priorityscore=1501 malwarescore=0
-	suspectscore=3 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
-	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=733
-	adultscore=0
-	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
-	definitions=main-1903250153
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 141.146.126.79
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 87.189.151.30
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -82,27 +95,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 25 Mar 2019 21:49:46 -0000
+X-List-Received-Date: Tue, 26 Mar 2019 07:13:47 -0000
 
+Hi!
 
-> On Mar 25, 2019, at 3:11 PM, John Paul Adrian Glaubitz =
-<glaubitz@physik.fu-berlin.de> wrote:
->=20
-> On 3/25/19 9:41 PM, Eric Snowberg wrote:
->>> Is this on Solaris? I want to try reproducing it, so I can figure =
-what happened.
->>>=20
->>=20
->> I=E2=80=99m using Oracle Linux for SPARC (6.9).
->=20
-> Ok, so it can only be a matter of the older binutils version =
-implicitly
-> assuming the output format to be a.out.
->=20
-> Could you try the modified patch? I'm explicitly passing "-O binary"
-> now for the sparc64_ieee1275_objcopyflags.
->=20
+For the upcoming release, I have made build tests on all non-x86 targets
+we have in Debian unstable which are supposed to support GRUB.
 
-Yes, that fixes the problem.
+These are:
 
+ * armel
+ * armhf
+ * ia64
+ * mipsel
+ * mips
+ * mips64el
+ * powerpc
+ * ppc64
+ * ppc64el
+ * s390x
+ * sparc64
+
+I'm happy to report that GRUB builds fine on these targets without any
+additional patches or modifications necessary, except for sparc64 which
+needs my a.out patch for which I will send an updated revision later
+today.
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
