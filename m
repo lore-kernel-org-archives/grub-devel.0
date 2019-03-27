@@ -1,94 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1h97YL-0005zg-PF
-	for mharc-grub-devel@gnu.org; Wed, 27 Mar 2019 08:21:09 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:38536)
+	id 1h98qt-00036F-Mc
+	for mharc-grub-devel@gnu.org; Wed, 27 Mar 2019 09:44:23 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:55630)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h97YG-0005wQ-MZ
-	for grub-devel@gnu.org; Wed, 27 Mar 2019 08:21:07 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1h98qs-00035r-1S
+	for grub-devel@gnu.org; Wed, 27 Mar 2019 09:44:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1h97YF-0004TX-Kb
-	for grub-devel@gnu.org; Wed, 27 Mar 2019 08:21:04 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:36833)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1h97YF-0004Ou-AU
-	for grub-devel@gnu.org; Wed, 27 Mar 2019 08:21:03 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1h97YB-002e7Z-3i>; Wed, 27 Mar 2019 13:20:59 +0100
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1h97YA-003Sn0-SH>; Wed, 27 Mar 2019 13:20:59 +0100
-Subject: Re: [PATCH, v6] ieee1275: Include a.out header in assembly of sparc64
-	boot loader
-To: Daniel Kiper <dkiper@net-space.pl>,
-	Eric Snowberg <eric.snowberg@oracle.com>
+	(envelope-from <dkiper@net-space.pl>) id 1h98qr-0004AP-1J
+	for grub-devel@gnu.org; Wed, 27 Mar 2019 09:44:21 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:60747)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1h98qq-00049P-JO
+	for grub-devel@gnu.org; Wed, 27 Mar 2019 09:44:20 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:34170 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1901030AbfC0NoP (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 27 Mar 2019 14:44:15 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Wed, 27 Mar 2019 14:44:12 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Bruce Dubbs <bruce.dubbs@gmail.com>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20190326094715.17586-1-glaubitz@physik.fu-berlin.de>
-	<51E5FE1B-006E-4EC9-AF4E-2C3013E1E243@oracle.com>
-	<20190327113637.t6k2ercs2z4wkhme@tomti.i.net-space.pl>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <9559b7b3-0498-eb01-31b7-3cd32db134f7@physik.fu-berlin.de>
-Date: Wed, 27 Mar 2019 13:20:58 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.5.2
+Subject: Re: GRUB version numbering.
+Message-ID: <20190327134412.qgdy5ajwoikyz4vo@tomti.i.net-space.pl>
+References: <f82b1115-90ce-f2ba-7834-6455d05c66e1@gmail.com>
 MIME-Version: 1.0
-In-Reply-To: <20190327113637.t6k2ercs2z4wkhme@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f82b1115-90ce-f2ba-7834-6455d05c66e1@gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -100,31 +43,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 Mar 2019 12:21:07 -0000
+X-List-Received-Date: Wed, 27 Mar 2019 13:44:23 -0000
 
-On 3/27/19 12:36 PM, Daniel Kiper wrote:
-> On Tue, Mar 26, 2019 at 09:45:02AM -0600, Eric Snowberg wrote:
->>> On Mar 26, 2019, at 3:47 AM, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de> wrote:
->>> Recent versions of binutils dropped support for the a.out and COFF
->>> formats on sparc64 targets. Since the boot loader on sparc64 is
->>> supposed to be an a.out binary and the a.out header entries are
->>> rather simple to calculate in our case, we just write the header
->>> ourselves instead of relying on external tools to do that.
->>>
->>> Signed-off-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
->>
->> Reviewed-by: Eric Snowberg <eric.snowberg@oracle.com>
-> 
-> John, Eric, thank you for doing the work. If there are no objections
-> I will push it tomorrow.
+On Tue, Mar 26, 2019 at 11:32:36AM -0500, Bruce Dubbs wrote:
+> I have been following the grub-devel list for many years.  It is my
+> understanding that release of the next stable version of GRUB is imminent.
+>
+> That is great.  grub-1.99 was in 2011, grub-2.00 in 2012, and grub-2.02 in
+> 2017.
+>
+> May I suggest that the number of changes introduced in the last two years
+> indicate a more substantive number bump.  Generally most open source
+> packages have a numbering scheme in the form of major.minor.patch.
+>
+> Would the changes introduced be sufficient to create the next stable version
+> to be 3.0.0?  Or perhaps 2.1.0?  This would provide users an indication of
+> the scope of the change just by looking at the version number. It would also
+> encourage more rapid releases as new functionality is put into the package
+> or bugs are fixed.
 
-Great, thank you. Looking forward to the upcoming release :-).
+We have chatted among maintainers about that some time ago but finally
+stated that change in versioning scheme may create more confusion than
+it is worth of it. So, I can confirm more or less what Colin said: we
+are not going to change versioning schema in the foreseeable future.
 
-Adrian
+> Don't get me wrong.  Packages can release too frequently from my
+> perspective.  Indeed, the Linux kernel outputs about two 'stable' releases a
+> week.  That is hardly 'stable'.  For a package like GRUB, a release every
+> six months on a schedule would be ideal, but that may not be best for this
+> package.
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+We have chatted with many people about GRUB release frequency during
+last FOSDEM. We are aware that we have to improve the release process
+and probably change release cadence. However, this is not our top
+priority for now. We are focusing on the release. Though I can promise
+that we came back to the discussion and update the release process
+accordingly.
+
+> In any case, I appreciate and consideration you may give to this proposal.
+
+Thank you for your input.
+
+Daniel
 
