@@ -1,91 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hCKly-0000G1-5h
-	for mharc-grub-devel@gnu.org; Fri, 05 Apr 2019 05:04:30 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:53657)
+	id 1hCOIh-0003HH-P2
+	for mharc-grub-devel@gnu.org; Fri, 05 Apr 2019 08:50:31 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:43156)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hCKlu-0008QJ-Ry
-	for grub-devel@gnu.org; Fri, 05 Apr 2019 05:04:27 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1hCOIf-0003Go-2v
+	for grub-devel@gnu.org; Fri, 05 Apr 2019 08:50:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hCKYn-0002nB-Bf
-	for grub-devel@gnu.org; Fri, 05 Apr 2019 04:50:54 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:54605)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hCKYl-0002gc-MQ
-	for grub-devel@gnu.org; Fri, 05 Apr 2019 04:50:52 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	for grub-devel@gnu.org with esmtps
-	(TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hCKYg-002yzq-Q3>; Fri, 05 Apr 2019 10:50:47 +0200
-Received: from p578ec7c9.dip0.t-ipconnect.de ([87.142.199.201]
-	helo=[192.168.46.51]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	for grub-devel@gnu.org with esmtpsa
-	(TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hCKYf-0030xr-Vi>; Fri, 05 Apr 2019 10:50:46 +0200
-Subject: Re: GRUB 2.04 freeze date announcement
-To: grub-devel@gnu.org
-References: <CAEaD8JOh1y_huXu4PcGm--Pr394m3YBGBcFOxwX3nfP6WgAU7Q@mail.gmail.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <35636c03-b866-5fd4-7eed-3bb7accd599c@physik.fu-berlin.de>
-Date: Fri, 5 Apr 2019 10:50:45 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
+	(envelope-from <dkiper@net-space.pl>) id 1hCOIc-000427-Pl
+	for grub-devel@gnu.org; Fri, 05 Apr 2019 08:50:29 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:51349)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hCOIZ-0003nO-Ga
+	for grub-devel@gnu.org; Fri, 05 Apr 2019 08:50:25 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:49824 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1680792AbfDEMuS (ORCPT <rfc822;grub-devel@gnu.org>);
+	Fri, 5 Apr 2019 14:50:18 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Fri, 5 Apr 2019 14:50:15 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Leif Lindholm <leif.lindholm@linaro.org>
+Cc: grub-devel@gnu.org, Jeffrey Hugo <jeffrey.l.hugo@gmail.com>
+Subject: Re: [RFC] arm64/linux/loader: Use EFI CODE allocations for the linux
+	kernel
+Message-ID: <20190405125015.ayrwtaj7hslnxp2d@tomti.i.net-space.pl>
+References: <20190404145455.25872-1-jeffrey.l.hugo@gmail.com>
+	<20190404165729.ffjrumfp63yq3g6t@tomti.i.net-space.pl>
+	<20190405030657.5vmqjvr2dtex6vvi@bivouac.eciton.net>
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JOh1y_huXu4PcGm--Pr394m3YBGBcFOxwX3nfP6WgAU7Q@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 87.142.199.201
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20190405030657.5vmqjvr2dtex6vvi@bivouac.eciton.net>
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -97,26 +46,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Apr 2019 09:04:28 -0000
+X-List-Received-Date: Fri, 05 Apr 2019 12:50:30 -0000
 
-Hi!
+On Fri, Apr 05, 2019 at 04:06:57AM +0100, Leif Lindholm wrote:
+> On Thu, Apr 04, 2019 at 06:57:29PM +0200, Daniel Kiper wrote:
+> > On Thu, Apr 04, 2019 at 07:54:55AM -0700, Jeffrey Hugo wrote:
+> > > Some UEFI implementations for ARM64 devices apply strict permissions on
+> > > the different allocation types.  In these implementations, DATA
+> > > allocations have XN (execute never) permissions, preventing code execution
+> > > from those pages.
+> > >
+> > > On these implementations, the Linux kernel is loaded to DATA pages, which
+> > > causes a permission fault when GRUB attempts to kick off the kernel.  This
+> > > results in a device crash.
+> > >
+> > > Fix this by allocating CODE pages for the Linux kernel.
+> > >
+> > > Signed-off-by: Jeffrey Hugo <jeffrey.l.hugo@gmail.com>
+> >
+> > Make sense for me but I would like to hear Leif's opinion too. I treat
+> > this a fix and if he is OK with it I am happy to take it into release.
+>
+> This complements f826330683675f0deb55b58fd229afd7d65fb053
+> ("efi: change heap allocation type to GRUB_EFI_LOADER_CODE"), so I'm
+> all for it.
+>
+> Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
 
-On 3/1/19 12:31 PM, Vladimir 'phcoder' Serbinenko wrote:
-> We are happy to announce that the upcoming release of Grub 2.04 is expected in March. In order to prepare the release we would freeze on Monday, March 11, 23:59:59 UTC. From that point no new features are accepted unless there is a very good reason to. We will still accept bugfixes. In fact we kindly ask to test systems and features you care about
+Thanks!
 
-I was wondering how far we have progressed now towards the new release?
-Are there any pending fixes that need to go in before 2.04 can be tagged?
+> This does bring to mind the clunkiness of the above. Marking
+> *everything* executable bypasses the improved security provided by the
 
-Once we know there is nothing more coming, I would be happy to perform
-another build test on all supported targets. Actually installing GRUB
-would be difficult as I don't have root permissions on all machines
-for testing.
+Yeah, I agree. However, AIUI this issue is not ARM specific and also
+applies to other UEFI platforms.
 
-Adrian
+> firmware. Should I register a bug on Savannah to address this?
+> (blatantly not for the upcoming release)
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Please do.
+
+Daniel
 
