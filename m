@@ -1,27 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hDoHf-0007zo-G1
+	id 1hDoHf-000804-L2
 	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:19 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51635)
+Received: from eggs.gnu.org ([209.51.188.92]:51640)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hDoHc-0007yq-KW
+	(envelope-from <mchang@suse.com>) id 1hDoHc-0007yu-Ku
 	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hDoHa-0006n1-MA
+	(envelope-from <mchang@suse.com>) id 1hDoHa-0006nV-NX
 	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:16 -0400
-Received: from smtp2.provo.novell.com ([137.65.250.81]:58708)
+Received: from smtp2.provo.novell.com ([137.65.250.81]:58790)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hDoHY-0006jo-OL
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hDoHY-0006kN-Nx
 	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:14 -0400
 Received: from mercury.suse.de (prva10-snat226-2.provo.novell.com
 	[137.65.226.36])
 	by smtp2.provo.novell.com with ESMTP (NOT encrypted);
-	Tue, 09 Apr 2019 04:47:02 -0600
+	Tue, 09 Apr 2019 04:47:05 -0600
 From: Michael Chang <mchang@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH 0/8] fix gcc9 build with -Werror=address-of-packed-member
-Date: Tue,  9 Apr 2019 18:46:51 +0800
-Message-Id: <20190409104659.4125-1-mchang@suse.com>
+Subject: [PATCH 4/8] hfsplus: fix gcc9 error address-of-packed-member
+Date: Tue,  9 Apr 2019 18:46:55 +0800
+Message-Id: <20190409104659.4125-5-mchang@suse.com>
 X-Mailer: git-send-email 2.16.4
+In-Reply-To: <20190409104659.4125-1-mchang@suse.com>
+References: <20190409104659.4125-1-mchang@suse.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 137.65.250.81
 X-BeenThere: grub-devel@gnu.org
@@ -35,42 +37,147 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Apr 2019 10:47:17 -0000
+X-List-Received-Date: Tue, 09 Apr 2019 10:47:18 -0000
 
-This patch set attempts to resolve the build failure in openSUSE build
-service equipped with new gcc 9 compiler, which has added a new warning
-flag -Waddress-of-packed-member. 
+Use pointer to buffer returned by grub_malloc, which is supposed to be
+suitably aligned for any data type, for holding the UTF16 string
+converted to host by order from packed struct member catkey->name. The
+aligned buffer is later used as argument to grub_utf16_to_utf8.
 
-The new warning performs the check for taking the address of packed
-member directly to a pointer variable with higher alignment requirement
-and the outcome is risky to memory alignment fault on some architecture
-when deferencing it.
+By using a new copy of buffer rather than catkey->name itself for
+holding the endianess converted data, we can also get rid of the hunk
+restoring byte order of catkey->name to what it was previously.
 
-Please help to review.
+The solved gcc9 error like this.
 
-Thanks.
+[   59s] ../grub-core/fs/hfsplus.c: In function 'list_nodes':
+[   59s] ../grub-core/fs/hfsplus.c:738:57: error: taking address of packed member of 'struct grub_hfsplus_catkey' may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[   59s]   738 |   *grub_utf16_to_utf8 ((grub_uint8_t *) filename, catkey->name,
+[   59s]       |                                                   ~~~~~~^~~~~~
+[   59s] ../grub-core/fs/hfsplus.c: In function 'grub_hfsplus_label':
+[   59s] ../grub-core/fs/hfsplus.c:1019:57: error: taking address of packed member of 'struct grub_hfsplus_catkey' may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[   59s]  1019 |   *grub_utf16_to_utf8 ((grub_uint8_t *) (*label), catkey->name,
+[   59s]       |                                                   ~~~~~~^~~~~~
 
-Michael Chang (8):
-  cpio: fix gcc9 error address-of-packed-member
-  jfs: fix gcc9 error address-of-packed-member
-  hfs: fix gcc9 error address-of-packed-member
-  hfsplus: fix gcc9 error address-of-packed-member
-  acpi: fix gcc9 error address-of-packed-member
-  usbtest: fix gcc9 error address-of-packed-member
-  chainloader: fix gcc9 error address-of-packed-member
-  efi: fix gcc9 error address-of-packed-member
+Signed-off-by: Michael Chang <mchang@suse.com>
+---
+ grub-core/fs/hfsplus.c | 57 +++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 40 insertions(+), 17 deletions(-)
 
- grub-core/commands/usbtest.c       | 13 ++++++++-
- grub-core/fs/cpio.c                |  5 ++--
- grub-core/fs/cpio_be.c             |  5 ++--
- grub-core/fs/hfsplus.c             | 57 ++++++++++++++++++++++++++------------
- grub-core/fs/jfs.c                 |  5 ++--
- grub-core/kern/efi/efi.c           | 27 ++++++++++++++++--
- grub-core/loader/efi/chainloader.c | 12 ++++++--
- include/grub/acpi.h                |  2 +-
- include/grub/hfs.h                 |  2 +-
- 9 files changed, 96 insertions(+), 32 deletions(-)
-
+diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
+index 73ae95fbc..54786bb1c 100644
+--- a/grub-core/fs/hfsplus.c
++++ b/grub-core/fs/hfsplus.c
+@@ -661,6 +661,7 @@ list_nodes (void *record, void *hook_arg)
+   char *filename;
+   int i;
+   struct grub_fshelp_node *node;
++  grub_uint16_t *keyname;
+   struct grub_hfsplus_catfile *fileinfo;
+   enum grub_fshelp_filetype type = GRUB_FSHELP_UNKNOWN;
+   struct list_nodes_ctx *ctx = hook_arg;
+@@ -719,32 +720,34 @@ list_nodes (void *record, void *hook_arg)
+   if (! filename)
+     return 0;
+ 
++  keyname = grub_malloc (grub_be_to_cpu16 (catkey->namelen) * sizeof (*keyname));
++  if (!keyname)
++    {
++      grub_free (filename);
++      return 0;
++    }
++
+   /* Make sure the byte order of the UTF16 string is correct.  */
+   for (i = 0; i < grub_be_to_cpu16 (catkey->namelen); i++)
+     {
+-      catkey->name[i] = grub_be_to_cpu16 (catkey->name[i]);
++      keyname[i] = grub_be_to_cpu16 (catkey->name[i]);
+ 
+-      if (catkey->name[i] == '/')
+-	catkey->name[i] = ':';
++      if (keyname[i] == '/')
++	keyname[i] = ':';
+ 
+       /* If the name is obviously invalid, skip this node.  */
+-      if (catkey->name[i] == 0)
++      if (keyname[i] == 0)
+ 	{
++	  grub_free (keyname);
+ 	  grub_free (filename);
+ 	  return 0;
+ 	}
+     }
+ 
+-  *grub_utf16_to_utf8 ((grub_uint8_t *) filename, catkey->name,
++  *grub_utf16_to_utf8 ((grub_uint8_t *) filename, keyname,
+ 		       grub_be_to_cpu16 (catkey->namelen)) = '\0';
+ 
+-  /* Restore the byte order to what it was previously.  */
+-  for (i = 0; i < grub_be_to_cpu16 (catkey->namelen); i++)
+-    {
+-      if (catkey->name[i] == ':')
+-	catkey->name[i] = '/';
+-      catkey->name[i] = grub_be_to_cpu16 (catkey->name[i]);
+-    }
++  grub_free (keyname);
+ 
+   /* hfs+ is case insensitive.  */
+   if (! ctx->dir->data->case_sensitive)
+@@ -975,6 +978,7 @@ grub_hfsplus_label (grub_device_t device, char **label)
+   grub_disk_t disk = device->disk;
+   struct grub_hfsplus_catkey *catkey;
+   int i, label_len;
++  grub_uint16_t *label_name;
+   struct grub_hfsplus_key_internal intern;
+   struct grub_hfsplus_btnode *node = NULL;
+   grub_disk_addr_t ptr = 0;
+@@ -1003,22 +1007,41 @@ grub_hfsplus_label (grub_device_t device, char **label)
+     grub_hfsplus_btree_recptr (&data->catalog_tree, node, ptr);
+ 
+   label_len = grub_be_to_cpu16 (catkey->namelen);
++  label_name = grub_malloc (label_len * sizeof (*label_name));
++  if (!label_name)
++    {
++      grub_free (node);
++      grub_free (data);
++      return grub_errno;
++    }
++
+   for (i = 0; i < label_len; i++)
+     {
+-      catkey->name[i] = grub_be_to_cpu16 (catkey->name[i]);
++      label_name[i] = grub_be_to_cpu16 (catkey->name[i]);
+ 
+       /* If the name is obviously invalid, skip this node.  */
+-      if (catkey->name[i] == 0)
+-	return 0;
++      if (label_name[i] == 0)
++	{
++	  grub_free (label_name);
++	  grub_free (node);
++	  grub_free (data);
++	  return 0;
++	}
+     }
+ 
+   *label = grub_malloc (label_len * GRUB_MAX_UTF8_PER_UTF16 + 1);
+   if (! *label)
+-    return grub_errno;
++    {
++      grub_free (label_name);
++      grub_free (node);
++      grub_free (data);
++      return grub_errno;
++    }
+ 
+-  *grub_utf16_to_utf8 ((grub_uint8_t *) (*label), catkey->name,
++  *grub_utf16_to_utf8 ((grub_uint8_t *) (*label), label_name,
+ 		       label_len) = '\0';
+ 
++  grub_free (label_name);
+   grub_free (node);
+   grub_free (data);
+ 
 -- 
 2.16.4
 
