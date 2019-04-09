@@ -1,91 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hDqVj-0004X9-A4
-	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 09:09:59 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:57641)
+	id 1hDs39-0007Og-5y
+	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 10:48:35 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:51487)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hDqVg-0004Wf-LU
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 09:09:57 -0400
+	(envelope-from <list@eworm.de>) id 1hDs37-0007N9-23
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 10:48:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hDqVf-0002Dz-Eh
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 09:09:56 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:55871)
+	(envelope-from <list@eworm.de>) id 1hDs36-0002jG-0n
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 10:48:32 -0400
+Received: from mx.mylinuxtime.de ([2a01:4f8:13a:16c2::25]:52914)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hDqVf-00026i-3y
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 09:09:55 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	for grub-devel@gnu.org with esmtps
-	(TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hDqVW-002g5I-Ee>; Tue, 09 Apr 2019 15:09:46 +0200
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	for grub-devel@gnu.org with esmtpsa
-	(TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hDqVW-0019ZV-7B>; Tue, 09 Apr 2019 15:09:46 +0200
+	(Exim 4.71) (envelope-from <list@eworm.de>) id 1hDs35-0002h4-BN
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 10:48:31 -0400
+Received: from leda (unknown [IPv6:2001:470:99c1:714:e078:5e8f:bc9c:af22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx.mylinuxtime.de (Postfix) with ESMTPSA id C2923F758E;
+	Tue,  9 Apr 2019 16:48:27 +0200 (CEST)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mx.mylinuxtime.de C2923F758E
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eworm.de; s=mail;
+	t=1554821308; bh=W+p6QbOD+IkOBiV+zT+TFdgHYTKApQqP7iLiyzuaAdI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=QCTxKZSeVPnfN7A3WEOdRQAZm0raDa6lqZTCa3NLDjCcT9xO+o6m3ExFWcEJ7fWRf
+	SoByAKpsPhNTRoeEfWL+x+gGodPiAHT+hQ1mEoFWZ0S7zw2ZMmcusPZzBDR5aLMPcd
+	bEBZiAYoU0ZgGA6tdGie36+Ot0GryHhnBLO2mLYE=
+Date: Tue, 9 Apr 2019 16:48:26 +0200
+From: Christian Hesse <list@eworm.de>
+To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 Subject: Re: GRUB 2.04 RC01 released
-To: grub-devel@gnu.org
-References: <CAEaD8JOgaGCKDe3aO78G=ENCGMXX6X6q6WMpjzY55CPrX1vqTA@mail.gmail.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <8b4da8a6-fbd8-c26f-05f7-0083557ecdcb@physik.fu-berlin.de>
-Date: Tue, 9 Apr 2019 15:09:45 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
-MIME-Version: 1.0
+Message-ID: <20190409164826.782f95c4@leda>
 In-Reply-To: <CAEaD8JOgaGCKDe3aO78G=ENCGMXX6X6q6WMpjzY55CPrX1vqTA@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-Originating-IP: 160.45.32.140
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+References: <CAEaD8JOgaGCKDe3aO78G=ENCGMXX6X6q6WMpjzY55CPrX1vqTA@mail.gmail.com>
+X-Mailer: Claws Mail 3.17.3 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
+	|\QFlOg>\Bt!b#{;
+	dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
+	ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
+Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/P+akOV1fvOZETQ77b9=aUWx";
+	protocol="application/pgp-signature"; micalg=pgp-sha256
+Authentication-Results: mx.mylinuxtime.de;
+	auth=pass smtp.auth=mail@eworm.de smtp.mailfrom=list@eworm.de
+X-Rspamd-Server: mx
+X-Stat-Signature: yw57igw49t7sgepjnupqdo8cjfgq8de1
+X-Rspamd-Queue-Id: C2923F758E
+X-Spamd-Result: default: False [-4.33 / 15.00]; ARC_NA(0.00)[];
+	FROM_HAS_DN(0.00)[]; TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_GOOD(-0.20)[multipart/signed,text/plain];
+	TO_DN_ALL(0.00)[]; RCPT_COUNT_TWO(0.00)[2];
+	NEURAL_HAM(-2.63)[-0.878,0]; SIGNED_PGP(-2.00)[];
+	FREEMAIL_TO(0.00)[gmail.com]; RCVD_COUNT_ZERO(0.00)[0];
+	FROM_EQ_ENVFROM(0.00)[]; MID_RHS_NOT_FQDN(0.50)[];
+	ASN(0.00)[asn:6939, ipnet:2001:470::/32, country:US];
+	RCVD_TLS_ALL(0.00)[]
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a01:4f8:13a:16c2::25
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -97,41 +70,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Apr 2019 13:09:57 -0000
+X-List-Received-Date: Tue, 09 Apr 2019 14:48:34 -0000
 
-Hi!
+--Sig_/P+akOV1fvOZETQ77b9=aUWx
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On 4/9/19 12:53 PM, Vladimir 'phcoder' Serbinenko wrote:
+"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> on Tue, 2019/04/09 20:5=
+3:
 > Hello all. GRUB maintainers team is proud to announce 2.04~rc1 that we
 > have just released.
-> 
-> We’re not aware of any of the release-critical bugs but we’re sure
+>=20
+> We=E2=80=99re not aware of any of the release-critical bugs but we=E2=80=
+=99re sure
 > that there are some so we need your help finding them.
-Compile-tested on Debian unstable (2019-04-09) on the following Linux targets:
 
- * amd64    - OK
- * armel    - OK
- * armhf    - OK
- * arm64    - OK
- * i386     - OK
- * mips     - OK
- * mipsel   - OK
- * mips64el - OK
- * ia64     - OK
- * powerpc  - OK
- * ppc64    - OK
- * ppc64el  - OK
- * riscv64  - OK
- * s390x    - OK
- * sparc64  - OK
- * x32      - OK
+Built an Arch Linux package, successfully tested booting on i386-pc and
+x86_64-efi. This is ready to go from my point of view.
+--=20
+main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
+"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
++];)
+putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
 
-Thanks,
-Adrian
+--Sig_/P+akOV1fvOZETQ77b9=aUWx
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAlyssLoACgkQiUUh18yA
+9HZbzAgAunjZWllCHK5F7OizkWfAkYHx4SOMx3sJeBrPy5xPFg5mfZnuEPK0fsN4
+T2IlpgDovRnwgAyNYVgA5JVZS5+AkJkIEuxSHgmIIgNw5d8bKiYoeJVPHwmQPOE9
+5fFJeWbIcWn4yWtqI+OmLnoS0AU5MSRYM+YZOLOQuSIOh1wXwdAlBP04pl9nsrh/
+NxkzCutpHMZbE0fvIGbL57yyET2eBfS3eRz4EYRNUMEiCH1yEGX1fv5iwB6MIjay
+pAVZN66/nQCWGey8keTQAPIojR/dJSik/7SR2j1RDx68MSWYRoWjetO4p1UoYhXg
+aDIgsu+k2HFxkBn8zlOClF4V9YA9KA==
+=ljUQ
+-----END PGP SIGNATURE-----
+
+--Sig_/P+akOV1fvOZETQ77b9=aUWx--
 
