@@ -1,94 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hDYJL-0003hx-Fl
-	for mharc-grub-devel@gnu.org; Mon, 08 Apr 2019 13:43:59 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:49878)
+	id 1hDeFu-0001nd-Eu
+	for mharc-grub-devel@gnu.org; Mon, 08 Apr 2019 20:04:50 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:43853)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hDYJJ-0003gq-7x
-	for grub-devel@gnu.org; Mon, 08 Apr 2019 13:43:58 -0400
+	(envelope-from <phcoder@gmail.com>) id 1hDeFr-0001nE-No
+	for grub-devel@gnu.org; Mon, 08 Apr 2019 20:04:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hDYJI-000057-BQ
-	for grub-devel@gnu.org; Mon, 08 Apr 2019 13:43:57 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:42023)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hDYJH-0008Vo-WE
-	for grub-devel@gnu.org; Mon, 08 Apr 2019 13:43:56 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	for grub-devel@gnu.org with esmtps
-	(TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hDYJF-0005Jr-Ii>; Mon, 08 Apr 2019 19:43:53 +0200
-Received: from p57bd9276.dip0.t-ipconnect.de ([87.189.146.118]
-	helo=[192.168.178.40]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	for grub-devel@gnu.org with esmtpsa
-	(TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hDYJF-0020g9-9E>; Mon, 08 Apr 2019 19:43:53 +0200
-Subject: Re: [PATCH] Change fs functions to add fs_ prefix
-To: grub-devel@gnu.org
+	(envelope-from <phcoder@gmail.com>) id 1hDeFq-0000V4-Kc
+	for grub-devel@gnu.org; Mon, 08 Apr 2019 20:04:47 -0400
+Received: from mail-ed1-x542.google.com ([2a00:1450:4864:20::542]:45958)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1hDeFq-0000Ss-8x
+	for grub-devel@gnu.org; Mon, 08 Apr 2019 20:04:46 -0400
+Received: by mail-ed1-x542.google.com with SMTP id f19so6258151edw.12
+	for <grub-devel@gnu.org>; Mon, 08 Apr 2019 17:04:46 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=8RMqCbx7+sgmRFuZ8sK3mAkSfIP2WU3v7h3TmezeZZs=;
+	b=dBSRvM80WLo/QFTVMekIxZGoYv+c/gsov3h76hvZLgcFh73f3//thMW7QnctHFUb6h
+	lDX885Mb8Y/fa0QEc5/I2SyaZsGvrlbDl2PcbxCit0Nq/M13KizJHTK+q77n/27OTzoZ
+	oHsZXKRcKufuKKHc5HoSNDDpyZwlcEvo/f/IEh2RZFZjdtpoRien/Boo/UKHc4M+EMsv
+	y/H0H3p+wjE8/1kIQiVG0ZB6gGHFJp7fE+spOjoGCz+wHehgh37kb/gmiqnnvZ5nR9L/
+	lnDri6WleMGJm2Tgg2AWLoD6Z1OxKs9MPxwzf54TWirp9DnuwLqZxR588XF6rK0fVgjX
+	vA1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=8RMqCbx7+sgmRFuZ8sK3mAkSfIP2WU3v7h3TmezeZZs=;
+	b=h/kgltnoM8bPWG42nyuLLGbFR2YrbX+ia9mAvliYewkezEJOfFQoqCdS3RTEir6hsU
+	lVrBGLuijzPyurFuuxnqCFdHrLBXNHAnFTY9S6UdI4rfwOWi2gtLiPGAce9nNDmPWcRQ
+	1A7QzkvenyBj1RQTR4USy9ZhsjNXfxjN7wB6ZWuvkW0tWaFdQy3i7mADnXF9LG9rvaR4
+	EgvkIzukXZCC1ZYpOjSWYxpMyfs/yPUMkUtAAChFHZtI1vx5HpnntUsj/Irh6bQ98bCu
+	bL7qDJZvItRbs5ahXMNnXmAisLDq9iTITCp+4PnkD7LnjwRSxJnZlTiE27/oKsg8HJIG
+	aGFA==
+X-Gm-Message-State: APjAAAWbZD13I+VpmHqDl0ZOmt1tMmZ7edzN8PmT0v6TfPFXR1dKw3wY
+	3LJAcEMyqtDd9hWKGn22RQ8TJCMT1ZtASlznZ9Sblc63r9A=
+X-Google-Smtp-Source: APXvYqwD216jW303/HvAHOuRH96Pd79iCoAnSOgMv9X459yr3NCsks0pKp8xz/q0qoHY7LTARssQ93S81Jukzh4EJ/Y=
+X-Received: by 2002:a17:906:6aca:: with SMTP id
+	q10mr18060774ejs.54.1554768284748; 
+	Mon, 08 Apr 2019 17:04:44 -0700 (PDT)
+MIME-Version: 1.0
 References: <CAEaD8JN6NhbCJauH_sVsm=_eX8todc7tjyqBMVsjUe5Yejmd=A@mail.gmail.com>
 	<20190408100719.6pjufya2gpnkr3vp@tomti.i.net-space.pl>
-	<d618609c-77fe-1f6d-9b00-ca10038c236e@physik.fu-berlin.de>
-	<20190408170118.xt6jqbnfb3h4d3h6@tomti.i.net-space.pl>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <e7c6b478-7b98-3323-e829-fd03a44feb6d@physik.fu-berlin.de>
-Date: Mon, 8 Apr 2019 19:43:51 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
-MIME-Version: 1.0
-In-Reply-To: <20190408170118.xt6jqbnfb3h4d3h6@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 87.189.146.118
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+In-Reply-To: <20190408100719.6pjufya2gpnkr3vp@tomti.i.net-space.pl>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 9 Apr 2019 10:04:32 +1000
+Message-ID: <CAEaD8JNovN20pJnG4gyO_TtWC2n-RaowjR=f8G-z8vDkj465TA@mail.gmail.com>
+Subject: Re: [PATCH] Change fs functions to add fs_ prefix
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::542
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -100,23 +65,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 08 Apr 2019 17:43:58 -0000
+X-List-Received-Date: Tue, 09 Apr 2019 00:04:48 -0000
 
-On 4/8/19 7:01 PM, Daniel Kiper wrote:
->> I can help with the build-testing.
-> 
-> Vladimir is trying to cut beta. If you can do your tests once again then
-> it will be nice.
+On Mon, Apr 8, 2019 at 8:07 PM Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+> On Mon, Apr 08, 2019 at 03:28:48PM +1000, Vladimir 'phcoder' Serbinenko wrote:
+> > commit 820906d7b1e68559bcf1b3e0cb56e46cded3e84b
+> > Author: Vladimir Serbinenko <phcoder@gmail.com>
+> > Date:   Mon Apr 8 07:24:24 2019 +0200
+> >
+> >     Change fs functions to add fs_ prefix
+> >
+> >     This avoid conflict with gnulib
+> >
+> >     Signed-off-by: Vladimir Serbinenko <phcoder@google.com>
+>
+> Is it at least build tested for all supported platforms?
+Yes, build-tested
+> If yes you can add Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+>
+> Daniel
 
-Yes, I'm also interested in a rather soonish release. Just let me
-know what you want to get tested. Shall I test GRUB with the patch
-applied on all supported targets?
 
-Adrian
 
 -- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Regards
+Vladimir 'phcoder' Serbinenko
 
