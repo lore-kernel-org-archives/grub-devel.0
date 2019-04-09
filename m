@@ -1,57 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hDoOK-0002VI-2D
-	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 06:54:12 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:52962)
+	id 1hDoRm-0003H2-K8
+	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 06:57:46 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:54047)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1hDoOH-0002Up-CD
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:54:10 -0400
+	(envelope-from <phcoder@gmail.com>) id 1hDoRi-0003G2-FK
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:57:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1hDoOG-0003FL-8J
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:54:09 -0400
-Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535]:39391)
+	(envelope-from <phcoder@gmail.com>) id 1hDoRh-0005kg-Ch
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:57:42 -0400
+Received: from mail-ed1-x543.google.com ([2a00:1450:4864:20::543]:33013)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1hDoOF-0003E4-S5
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:54:08 -0400
-Received: by mail-ed1-x535.google.com with SMTP id k45so441421edb.6
-	for <grub-devel@gnu.org>; Tue, 09 Apr 2019 03:54:06 -0700 (PDT)
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1hDoRh-0005kI-2F
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:57:41 -0400
+Received: by mail-ed1-x543.google.com with SMTP id b8so1012267edq.0
+	for <grub-devel@gnu.org>; Tue, 09 Apr 2019 03:57:40 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:from:date:message-id:subject:to
-	:content-transfer-encoding;
-	bh=gzm8mX+1xGl+5YVnfjLBCqK9KSoO355yLXvAotr3is4=;
-	b=WUdUOeOzEGhkrBLJIqfRjL9dpeUcBWzi3rR81S2vaqeJyFnpT95nUiMymdSFP2CIs3
-	5776l6/YVn3bcpjOnQhocyAELMWl4mHlezP0SsgCUwIjTylpwiOMfepH+RDoXyils6/H
-	bIjUCdBo8ed5ZRzv++PtBlL/uQBK2GwlIA7uPiBlstBwcsJL6+iODUgQhXLhUxMMicKJ
-	mkIEh0owGcYig4H/9FHxFMR3BUhAzeCRQj2HBowIBte+JNz4eOwceihnqpzRsNQHd2t8
-	nhRLPEuP1We4q0vSW7m7wDbI9aJkUCuQWnX0tCdh0lZnkBwUXbaDQ1I8p0k8IIAiHWa7
-	MQGw==
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=UMg1iScfzJtls/kg7BKmR4QeqLCccQXEYq95JUByPYc=;
+	b=EG430smWVxdk7vqs0cM4N3KxRHFdRg2Hjt0SDP5mGGayuf95M+ji+YTG39A0O1NY3m
+	Au45Qij+WZgDjlMmMNkQq9odv3GjY9WPs450q7um0PPhtHXhst4V8B1BFvV4WbVK7mjq
+	rgIfRxj4SICTtwAjLTDlrkRaU0G7gNkgn0qohHMhcwlPwlkIZ5xuOycpX72G8aWNN2M0
+	svoT/EZ7jbBVMMPHmticBhsKeVbc3S/9is/sNovwFckSST7xC2OaaJJkRZbjKcxeLwuK
+	x0QXFkWx0l3Q3VKQsIZKo37BMS1M8GXyOO8qydg/PVOaUai98T0RWUS1G7x/OmEKWL53
+	9GKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:from:date:message-id:subject:to
-	:content-transfer-encoding;
-	bh=gzm8mX+1xGl+5YVnfjLBCqK9KSoO355yLXvAotr3is4=;
-	b=fHUaV+KS71d8xxLeGGn1AbaWjFvED2gCfcU2oaUPNJmhgHM7uApgGmaETAWG58guWk
-	e/qW4Uk+PovmIwDqU7dOlO4rSF7WjlTPa78GZVd1w4L+JslSWkI8p8FqKk8FknVCppcy
-	/LcJdOyObV7pOVKAgpqgwoDCn2xDgujyNGqwhXlniv9baXN0WO5YceEME2xMtQxwNHhK
-	n/5BkiV8PkZqUTzoWCUkAEP4X7P3c06VDzMxCc7j2v+X+XKC0nz9iDy5cwRMAvet9slA
-	YUetl0Q9ye+K3/6N7gcvR0cQhYxyls4AZZOaQC710omhOiWJjpwAwX6pvLl0QHRNQaPP
-	Qw8w==
-X-Gm-Message-State: APjAAAVwWO5ygm+81m7SGFekJTbDjiT9YQZiGLwP3mws9ZDyJpjACTE5
-	Int5Ls9R6vcEo7zxdnNSSertjnMxXf38tXmmcmutvn58sn0RMw==
-X-Google-Smtp-Source: APXvYqz0nSvr8SPUDmcwlHfsTZaFsWa5I8xznNdyFT9UqIvuaXpQoaWbNJgvKkCb8UdyjqPaQrZMXDKw94ir8rF24ek=
-X-Received: by 2002:a17:906:c301:: with SMTP id
-	s1mr20249407ejz.48.1554807244184; 
-	Tue, 09 Apr 2019 03:54:04 -0700 (PDT)
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=UMg1iScfzJtls/kg7BKmR4QeqLCccQXEYq95JUByPYc=;
+	b=uh3vG3qu84zTJP6MQgOgMX1bZrbsJQ3IVqjKvCcF+mViMVKFJrbiqz9OmkIqxzYSgo
+	EbQlsnYP7ZBxIe/iPIaWzMx8MacZNBf+XHn2vMmDsd61JdoqBd6HRU+6ZmfCSN4jX7Ud
+	vXOYjlL+5dIVSGwxlB2gGX84QLn7S+v/D7onv2XnErMs60L/Cqd8itR9eauVFT9rRuMr
+	aYKjvH+xSdgMq5DJqGqYxmVVdsno+zb106T6z25/xnscZ+1GwhOXF1CNv2JfiHX1gj4N
+	toYXvJnw9vhgfqAi4ZIWiJQ+FuxKn+mH49c2RKA8uT5V3h2pGRHUferLpWSq3XeX0kAV
+	h1cQ==
+X-Gm-Message-State: APjAAAWReZ5/pmHbBq8AY0jOkfB3KQm0cn0t5jEGdTz0aELFmIeRAr8I
+	z9CBaPDpg/m0VVCb2BeDRR/wqQ2sMZB9rBg+++Q10fe8NRv8oA==
+X-Google-Smtp-Source: APXvYqxiHX1tJ64YAdq0qBbXg+bvDcC8ryH5WX7m786qCaaMY/xlsyE2e19CcN4YEwfHqcKkO8KVWRlsNKk9ux0J2mM=
+X-Received: by 2002:a17:906:4058:: with SMTP id
+	y24mr20338732ejj.20.1554807459511; 
+	Tue, 09 Apr 2019 03:57:39 -0700 (PDT)
 MIME-Version: 1.0
+References: <20190409104659.4125-1-mchang@suse.com>
+In-Reply-To: <20190409104659.4125-1-mchang@suse.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 9 Apr 2019 20:53:49 +1000
-Message-ID: <CAEaD8JOgaGCKDe3aO78G=ENCGMXX6X6q6WMpjzY55CPrX1vqTA@mail.gmail.com>
-Subject: GRUB 2.04 RC01 released
-To: The development of GRUB 2 <grub-devel@gnu.org>
+Date: Tue, 9 Apr 2019 20:57:25 +1000
+Message-ID: <CAEaD8JO1_=HvYth5MCJdkMrzjVCfD_7UtDnQaQEcSti8j+bSyg@mail.gmail.com>
+Subject: Re: [PATCH 0/8] fix gcc9 build with -Werror=address-of-packed-member
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::535
+X-Received-From: 2a00:1450:4864:20::543
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -63,64 +63,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Apr 2019 10:54:10 -0000
+X-List-Received-Date: Tue, 09 Apr 2019 10:57:45 -0000
 
-Hello all. GRUB maintainers team is proud to announce 2.04~rc1 that we
-have just released.
+On Tue, Apr 9, 2019 at 8:48 PM Michael Chang <mchang@suse.com> wrote:
+>
+> This patch set attempts to resolve the build failure in openSUSE build
+> service equipped with new gcc 9 compiler, which has added a new warning
+> flag -Waddress-of-packed-member.
+>
+> The new warning performs the check for taking the address of packed
+> member directly to a pointer variable with higher alignment requirement
+> and the outcome is risky to memory alignment fault on some architecture
+> when deferencing it.
+The problem here is that there is no way to tell the compiler to
+create a structure without padding but a pointer to which is aligned.
+This is very common in GRUB. Consider a struct like following:
+grub_uint16_t a;
+grub_uint32_t b;
+grub_uint16_t c[40];
 
-We=E2=80=99re not aware of any of the release-critical bugs but we=E2=80=99=
-re sure
-that there are some so we need your help finding them.
-
-
-We would like to thank to all the people who have contributed to the projec=
-t.
-
-
-The tarball is available at
-
-http://alpha.gnu.org/gnu/grub/grub-2.04~rc1.tar.xz
-
-and signature at
-
-http://alpha.gnu.org/gnu/grub/grub-2.04~rc1.tar.xz.sig
-
-
-Signed with following fingerprint:
-
-E53D 497F 3FA4 2AD8 C9B4  D1E8 35A9 3B74 E82E 4209
-
-
-It's also available as a signed tag grub-2.04-rc1 in official git
-
-repository.
-
-
-If you don't have xz support alternatively you may consider files
-
-http://alpha.gnu.org/gnu/grub/grub-2.04~rc1.tar.gz
-
-and signature at
-
-http://alpha.gnu.org/gnu/grub/grub-2.04~rc1.tar.gz.sig
-
-
-If you want a binary version for windows (i386-pc, i386-efi and
-x86_64-efi flavours) it=E2=80=99s available under
-http://alpha.gnu.org/gnu/grub/grub-2.04~rc1-for-windows.zip
-
-and signature at
-
-http://alpha.gnu.org/gnu/grub/grub-2.04~rc1-for-windows.zip.sig
-
-
-Thank you again to all the contributors
-
-GRUB maintenance team
+This needs packed attribute as otherwise compiler will insert a
+padding before b. Yet c is guaranteed to be aligned if the pointer to
+the structure is aligned.
+>
+> Please help to review.
+>
+> Thanks.
+>
+> Michael Chang (8):
+>   cpio: fix gcc9 error address-of-packed-member
+>   jfs: fix gcc9 error address-of-packed-member
+>   hfs: fix gcc9 error address-of-packed-member
+>   hfsplus: fix gcc9 error address-of-packed-member
+>   acpi: fix gcc9 error address-of-packed-member
+>   usbtest: fix gcc9 error address-of-packed-member
+>   chainloader: fix gcc9 error address-of-packed-member
+>   efi: fix gcc9 error address-of-packed-member
+>
+>  grub-core/commands/usbtest.c       | 13 ++++++++-
+>  grub-core/fs/cpio.c                |  5 ++--
+>  grub-core/fs/cpio_be.c             |  5 ++--
+>  grub-core/fs/hfsplus.c             | 57 ++++++++++++++++++++++++++------------
+>  grub-core/fs/jfs.c                 |  5 ++--
+>  grub-core/kern/efi/efi.c           | 27 ++++++++++++++++--
+>  grub-core/loader/efi/chainloader.c | 12 ++++++--
+>  include/grub/acpi.h                |  2 +-
+>  include/grub/hfs.h                 |  2 +-
+>  9 files changed, 96 insertions(+), 32 deletions(-)
+>
+> --
+> 2.16.4
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 
---=20
+-- 
 Regards
 Vladimir 'phcoder' Serbinenko
 
