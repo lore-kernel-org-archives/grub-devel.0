@@ -1,26 +1,26 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hDoHi-00085S-MS
-	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:22 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51638)
+	id 1hDoHk-000871-BE
+	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:24 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:51685)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hDoHc-0007yt-Ke
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:17 -0400
+	(envelope-from <mchang@suse.com>) id 1hDoHg-000810-HC
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hDoHa-0006n5-MJ
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:16 -0400
-Received: from smtp2.provo.novell.com ([137.65.250.81]:51740)
+	(envelope-from <mchang@suse.com>) id 1hDoHa-0006nI-Ms
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:20 -0400
+Received: from smtp2.provo.novell.com ([137.65.250.81]:57633)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hDoHZ-0006kr-0K
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hDoHY-0006kZ-Ok
 	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:14 -0400
 Received: from mercury.suse.de (prva10-snat226-2.provo.novell.com
 	[137.65.226.36])
 	by smtp2.provo.novell.com with ESMTP (NOT encrypted);
-	Tue, 09 Apr 2019 04:47:08 -0600
+	Tue, 09 Apr 2019 04:47:06 -0600
 From: Michael Chang <mchang@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH 7/8] chainloader: fix gcc9 error address-of-packed-member
-Date: Tue,  9 Apr 2019 18:46:58 +0800
-Message-Id: <20190409104659.4125-8-mchang@suse.com>
+Subject: [PATCH 5/8] acpi: fix gcc9 error address-of-packed-member
+Date: Tue,  9 Apr 2019 18:46:56 +0800
+Message-Id: <20190409104659.4125-6-mchang@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190409104659.4125-1-mchang@suse.com>
 References: <20190409104659.4125-1-mchang@suse.com>
@@ -37,64 +37,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Apr 2019 10:47:17 -0000
+X-List-Received-Date: Tue, 09 Apr 2019 10:47:21 -0000
 
-Copy the packed member fp->path_name to the buffer path_name returned by
-grub_malloc, which is supposed to be suitably aligned for any data type
-and use path_name as argument to grub_utf8_to_utf16. After the function
-grub_utf8_to_utf16 returns, copy the content of path_name back to
-fp->path_name.
+Add missing GRUB_PACKED attribute to struct grub_acpi_madt.
 
 The solved gcc9 error like this.
 
-[  243s] ../../grub-core/loader/efi/chainloader.c: In function 'copy_file_path':
-[  243s] ../../grub-core/loader/efi/chainloader.c:136:32: error: taking address of packed member of 'struct grub_efi_file_path_device_path' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[  243s]   136 |   size = grub_utf8_to_utf16 (fp->path_name, len * GRUB_MAX_UTF16_PER_UTF8,
-[  243s]       |                              ~~^~~~~~~~~~~
-[  243s] ../../grub-core/loader/efi/chainloader.c:138:12: error: taking address of packed member of 'struct grub_efi_file_path_device_path' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[  243s]   138 |   for (p = fp->path_name; p < fp->path_name + size; p++)
-[  243s]       |            ^~
+[  233s] ../../grub-core/commands/lsacpi.c: In function 'disp_acpi_xsdt_table':
+[  233s] ../../grub-core/commands/lsacpi.c:201:27: error: converting a packed 'struct grub_acpi_table_header' pointer (alignment 1) to a 'struct grub_acpi_madt' pointer (alignment 4) may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[  233s]   201 |  disp_madt_table ((struct grub_acpi_madt *) t);
+[  233s]       |                           ^~~~~~~~~~~~~~
+[  233s] In file included from ../../grub-core/commands/lsacpi.c:23:
+[  233s] ../../include/grub/acpi.h:50:8: note: defined here
+[  233s]    50 | struct grub_acpi_table_header
+[  233s]       |        ^~~~~~~~~~~~~~~~~~~~~~
+[  233s] ../../include/grub/acpi.h:90:8: note: defined here
+[  233s]    90 | struct grub_acpi_madt
+[  233s]       |        ^~~~~~~~~~~~~~
+[  233s] ../../grub-core/commands/lsacpi.c: In function 'disp_acpi_rsdt_table':
+[  233s] ../../grub-core/commands/lsacpi.c:225:27: error: converting a packed 'struct grub_acpi_table_header' pointer (alignment 1) to a 'struct grub_acpi_madt' pointer (alignment 4) may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[  233s]   225 |  disp_madt_table ((struct grub_acpi_madt *) t);
+[  233s]       |                           ^~~~~~~~~~~~~~
+[  233s] In file included from ../../grub-core/commands/lsacpi.c:23:
+[  233s] ../../include/grub/acpi.h:50:8: note: defined here
+[  233s]    50 | struct grub_acpi_table_header
+[  233s]       |        ^~~~~~~~~~~~~~~~~~~~~~
+[  233s] ../../include/grub/acpi.h:90:8: note: defined here
+[  233s]    90 | struct grub_acpi_madt
+[  233s]       |        ^~~~~~~~~~~~~~
 
 Signed-off-by: Michael Chang <mchang@suse.com>
 ---
- grub-core/loader/efi/chainloader.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ include/grub/acpi.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/grub-core/loader/efi/chainloader.c b/grub-core/loader/efi/chainloader.c
-index f706b1ac3..cd92ea3f2 100644
---- a/grub-core/loader/efi/chainloader.c
-+++ b/grub-core/loader/efi/chainloader.c
-@@ -110,21 +110,27 @@ static void
- copy_file_path (grub_efi_file_path_device_path_t *fp,
- 		const char *str, grub_efi_uint16_t len)
- {
--  grub_efi_char16_t *p;
-+  grub_efi_char16_t *p, *path_name;
-   grub_efi_uint16_t size;
+diff --git a/include/grub/acpi.h b/include/grub/acpi.h
+index 66148f684..84f49487d 100644
+--- a/include/grub/acpi.h
++++ b/include/grub/acpi.h
+@@ -93,7 +93,7 @@ struct grub_acpi_madt
+   grub_uint32_t lapic_addr;
+   grub_uint32_t flags;
+   struct grub_acpi_madt_entry_header entries[0];
+-};
++} GRUB_PACKED;
  
-   fp->header.type = GRUB_EFI_MEDIA_DEVICE_PATH_TYPE;
-   fp->header.subtype = GRUB_EFI_FILE_PATH_DEVICE_PATH_SUBTYPE;
- 
--  size = grub_utf8_to_utf16 (fp->path_name, len * GRUB_MAX_UTF16_PER_UTF8,
-+  path_name = grub_malloc (len * GRUB_MAX_UTF16_PER_UTF8 * sizeof (*path_name));
-+  if (!path_name)
-+    return;
-+
-+  size = grub_utf8_to_utf16 (path_name, len * GRUB_MAX_UTF16_PER_UTF8,
- 			     (const grub_uint8_t *) str, len, 0);
--  for (p = fp->path_name; p < fp->path_name + size; p++)
-+  for (p = path_name; p < path_name + size; p++)
-     if (*p == '/')
-       *p = '\\';
- 
-+  grub_memcpy (fp->path_name, path_name, size * sizeof (*fp->path_name));
-   /* File Path is NULL terminated */
-   fp->path_name[size++] = '\0';
-   fp->header.length = size * sizeof (grub_efi_char16_t) + sizeof (*fp);
-+  grub_free (path_name);
- }
- 
- static grub_efi_device_path_t *
+ enum
+   {
 -- 
 2.16.4
 
