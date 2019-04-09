@@ -1,26 +1,26 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hDoHi-00084p-4U
+	id 1hDoHi-00085S-MS
 	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:22 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51636)
+Received: from eggs.gnu.org ([209.51.188.92]:51638)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hDoHc-0007yr-KW
+	(envelope-from <mchang@suse.com>) id 1hDoHc-0007yt-Ke
 	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hDoHa-0006nb-Pm
+	(envelope-from <mchang@suse.com>) id 1hDoHa-0006n5-MJ
 	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:16 -0400
-Received: from smtp2.provo.novell.com ([137.65.250.81]:49700)
+Received: from smtp2.provo.novell.com ([137.65.250.81]:51740)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hDoHY-0006jp-Oh
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hDoHZ-0006kr-0K
 	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:14 -0400
 Received: from mercury.suse.de (prva10-snat226-2.provo.novell.com
 	[137.65.226.36])
 	by smtp2.provo.novell.com with ESMTP (NOT encrypted);
-	Tue, 09 Apr 2019 04:47:02 -0600
+	Tue, 09 Apr 2019 04:47:08 -0600
 From: Michael Chang <mchang@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH 1/8] cpio: fix gcc9 error address-of-packed-member
-Date: Tue,  9 Apr 2019 18:46:52 +0800
-Message-Id: <20190409104659.4125-2-mchang@suse.com>
+Subject: [PATCH 7/8] chainloader: fix gcc9 error address-of-packed-member
+Date: Tue,  9 Apr 2019 18:46:58 +0800
+Message-Id: <20190409104659.4125-8-mchang@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190409104659.4125-1-mchang@suse.com>
 References: <20190409104659.4125-1-mchang@suse.com>
@@ -37,88 +37,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Apr 2019 10:47:18 -0000
+X-List-Received-Date: Tue, 09 Apr 2019 10:47:17 -0000
 
-Change the read_number function to use void* type as its first argument
-to silence the warning. The pointer is later type casted to
-grub_uint16_t* and use grub_get_unaligned16 for safely deferencing it
-for the value.
+Copy the packed member fp->path_name to the buffer path_name returned by
+grub_malloc, which is supposed to be suitably aligned for any data type
+and use path_name as argument to grub_utf8_to_utf16. After the function
+grub_utf8_to_utf16 returns, copy the content of path_name back to
+fp->path_name.
 
 The solved gcc9 error like this.
 
-[   59s] In file included from ../grub-core/fs/cpio.c:51:
-[   59s] ../grub-core/fs/cpio_common.c: In function 'grub_cpio_find_file':
-[   59s] ../grub-core/fs/cpio_common.c:58:31: error: taking address of packed member of 'struct head' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[   59s]    58 |   data->size = read_number (hd.filesize, ARRAY_SIZE (hd.filesize));
-[   59s]       |                             ~~^~~~~~~~~
-[   59s] ../grub-core/fs/cpio_common.c:60:29: error: taking address of packed member of 'struct head' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[   59s]    60 |     *mtime = read_number (hd.mtime, ARRAY_SIZE (hd.mtime));
-[   59s]       |                           ~~^~~~~~
-[   59s] ../grub-core/fs/cpio_common.c:61:28: error: taking address of packed member of 'struct head' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[   59s]    61 |   modeval = read_number (hd.mode, ARRAY_SIZE (hd.mode));
-[   59s]       |                          ~~^~~~~
-[   59s] ../grub-core/fs/cpio_common.c:62:29: error: taking address of packed member of 'struct head' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[   59s]    62 |   namesize = read_number (hd.namesize, ARRAY_SIZE (hd.namesize));
-[   59s]       |                           ~~^~~~~~~~~
-[   59s] In file included from ../grub-core/fs/cpio_be.c:51:
-[   59s] ../grub-core/fs/cpio_common.c: In function 'grub_cpio_find_file':
-[   59s] ../grub-core/fs/cpio_common.c:58:31: error: taking address of packed member of 'struct head' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[   59s]    58 |   data->size = read_number (hd.filesize, ARRAY_SIZE (hd.filesize));
-[   59s]       |                             ~~^~~~~~~~~
-[   59s] ../grub-core/fs/cpio_common.c:60:29: error: taking address of packed member of 'struct head' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[   59s]    60 |     *mtime = read_number (hd.mtime, ARRAY_SIZE (hd.mtime));
-[   59s]       |                           ~~^~~~~~
-[   59s] ../grub-core/fs/cpio_common.c:61:28: error: taking address of packed member of 'struct head' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[   59s]    61 |   modeval = read_number (hd.mode, ARRAY_SIZE (hd.mode));
-[   59s]       |                          ~~^~~~~
-[   59s] ../grub-core/fs/cpio_common.c:62:29: error: taking address of packed member of 'struct head' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[   59s]    62 |   namesize = read_number (hd.namesize, ARRAY_SIZE (hd.namesize));
-[   59s]       |                           ~~^~~~~~~~~
+[  243s] ../../grub-core/loader/efi/chainloader.c: In function 'copy_file_path':
+[  243s] ../../grub-core/loader/efi/chainloader.c:136:32: error: taking address of packed member of 'struct grub_efi_file_path_device_path' may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[  243s]   136 |   size = grub_utf8_to_utf16 (fp->path_name, len * GRUB_MAX_UTF16_PER_UTF8,
+[  243s]       |                              ~~^~~~~~~~~~~
+[  243s] ../../grub-core/loader/efi/chainloader.c:138:12: error: taking address of packed member of 'struct grub_efi_file_path_device_path' may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[  243s]   138 |   for (p = fp->path_name; p < fp->path_name + size; p++)
+[  243s]       |            ^~
 
 Signed-off-by: Michael Chang <mchang@suse.com>
 ---
- grub-core/fs/cpio.c    | 5 +++--
- grub-core/fs/cpio_be.c | 5 +++--
- 2 files changed, 6 insertions(+), 4 deletions(-)
+ grub-core/loader/efi/chainloader.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/fs/cpio.c b/grub-core/fs/cpio.c
-index dab5f9898..a1aa66689 100644
---- a/grub-core/fs/cpio.c
-+++ b/grub-core/fs/cpio.c
-@@ -38,11 +38,12 @@ struct head
- } GRUB_PACKED;
- 
- static inline unsigned long long
--read_number (const grub_uint16_t *arr, grub_size_t size)
-+read_number (const void *arr, grub_size_t size)
+diff --git a/grub-core/loader/efi/chainloader.c b/grub-core/loader/efi/chainloader.c
+index f706b1ac3..cd92ea3f2 100644
+--- a/grub-core/loader/efi/chainloader.c
++++ b/grub-core/loader/efi/chainloader.c
+@@ -110,21 +110,27 @@ static void
+ copy_file_path (grub_efi_file_path_device_path_t *fp,
+ 		const char *str, grub_efi_uint16_t len)
  {
-   long long ret = 0;
-+  const grub_uint16_t *p = (const grub_uint16_t *)arr;
-   while (size--)
--    ret = (ret << 16) | grub_le_to_cpu16 (*arr++);
-+    ret = (ret << 16) | grub_le_to_cpu16 (grub_get_unaligned16 (p++));
-   return ret;
+-  grub_efi_char16_t *p;
++  grub_efi_char16_t *p, *path_name;
+   grub_efi_uint16_t size;
+ 
+   fp->header.type = GRUB_EFI_MEDIA_DEVICE_PATH_TYPE;
+   fp->header.subtype = GRUB_EFI_FILE_PATH_DEVICE_PATH_SUBTYPE;
+ 
+-  size = grub_utf8_to_utf16 (fp->path_name, len * GRUB_MAX_UTF16_PER_UTF8,
++  path_name = grub_malloc (len * GRUB_MAX_UTF16_PER_UTF8 * sizeof (*path_name));
++  if (!path_name)
++    return;
++
++  size = grub_utf8_to_utf16 (path_name, len * GRUB_MAX_UTF16_PER_UTF8,
+ 			     (const grub_uint8_t *) str, len, 0);
+-  for (p = fp->path_name; p < fp->path_name + size; p++)
++  for (p = path_name; p < path_name + size; p++)
+     if (*p == '/')
+       *p = '\\';
+ 
++  grub_memcpy (fp->path_name, path_name, size * sizeof (*fp->path_name));
+   /* File Path is NULL terminated */
+   fp->path_name[size++] = '\0';
+   fp->header.length = size * sizeof (grub_efi_char16_t) + sizeof (*fp);
++  grub_free (path_name);
  }
  
-diff --git a/grub-core/fs/cpio_be.c b/grub-core/fs/cpio_be.c
-index 846548892..9460d0ec1 100644
---- a/grub-core/fs/cpio_be.c
-+++ b/grub-core/fs/cpio_be.c
-@@ -38,11 +38,12 @@ struct head
- } GRUB_PACKED;
- 
- static inline unsigned long long
--read_number (const grub_uint16_t *arr, grub_size_t size)
-+read_number (const void *arr, grub_size_t size)
- {
-   long long ret = 0;
-+  const grub_uint16_t *p = (const grub_uint16_t *)arr;
-   while (size--)
--    ret = (ret << 16) | grub_be_to_cpu16 (*arr++);
-+    ret = (ret << 16) | grub_be_to_cpu16 (grub_get_unaligned16 (p++));
-   return ret;
- }
- 
+ static grub_efi_device_path_t *
 -- 
 2.16.4
 
