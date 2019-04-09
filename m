@@ -1,26 +1,26 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hDoHg-00081I-QO
-	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:20 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51674)
+	id 1hDoHh-00084S-Vc
+	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:22 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:51634)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hDoHe-0007zQ-Fv
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:19 -0400
+	(envelope-from <mchang@suse.com>) id 1hDoHc-0007yp-KW
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hDoHa-0006nM-NT
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:18 -0400
-Received: from smtp2.provo.novell.com ([137.65.250.81]:43880)
+	(envelope-from <mchang@suse.com>) id 1hDoHa-0006nG-NH
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:16 -0400
+Received: from smtp2.provo.novell.com ([137.65.250.81]:55083)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hDoHY-0006ko-PJ
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hDoHY-0006jy-Ny
 	for grub-devel@gnu.org; Tue, 09 Apr 2019 06:47:14 -0400
 Received: from mercury.suse.de (prva10-snat226-2.provo.novell.com
 	[137.65.226.36])
 	by smtp2.provo.novell.com with ESMTP (NOT encrypted);
-	Tue, 09 Apr 2019 04:47:07 -0600
+	Tue, 09 Apr 2019 04:47:03 -0600
 From: Michael Chang <mchang@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH 6/8] usbtest: fix gcc9 error address-of-packed-member
-Date: Tue,  9 Apr 2019 18:46:57 +0800
-Message-Id: <20190409104659.4125-7-mchang@suse.com>
+Subject: [PATCH 2/8] jfs: fix gcc9 error address-of-packed-member
+Date: Tue,  9 Apr 2019 18:46:53 +0800
+Message-Id: <20190409104659.4125-3-mchang@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190409104659.4125-1-mchang@suse.com>
 References: <20190409104659.4125-1-mchang@suse.com>
@@ -37,56 +37,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Apr 2019 10:47:19 -0000
+X-List-Received-Date: Tue, 09 Apr 2019 10:47:17 -0000
 
-Copy the packed member descstrp->str to the buffer strbuf returned by
-grub_malloc, which is supposed to be suitably aligned for any data type
-and after we use strbuf as argument to grub_utf16_to_utf8.
+Change the le_to_cpu16_copy function to use void* type as its second
+argument to silence the warning. The pointer is later type casted to
+grub_uint16_t* and use grub_get_unaligned16 for safely deferencing it
+for the value.
 
 The solved gcc9 error like this.
 
-[  229s] ../../grub-core/commands/usbtest.c: In function 'grub_usb_get_string':
-[  229s] ../../grub-core/commands/usbtest.c:104:58: error: taking address of packed member of 'struct grub_usb_desc_str' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[  229s]   104 |   *grub_utf16_to_utf8 ((grub_uint8_t *) *string, descstrp->str,
-[  229s]       |                                                  ~~~~~~~~^~~~~
+[   60s] ../grub-core/fs/jfs.c: In function 'grub_jfs_getent':
+[   60s] ../grub-core/fs/jfs.c:557:44: error: taking address of packed member of 'struct grub_jfs_leaf_dirent' may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[   60s]   557 |   le_to_cpu16_copy (filename + strpos, leaf->namepart, len < diro->data->namecomponentlen ? len
+[   60s]       |                                        ~~~~^~~~~~~~~~
+[   60s] ../grub-core/fs/jfs.c:570:48: error: taking address of packed member of 'struct grub_jfs_leaf_next_dirent' may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[   60s]   570 |  le_to_cpu16_copy (filename + strpos, next_leaf->namepart, len < 15 ? len : 15);
+[   60s]       |                                       ~~~~~~~~~^~~~~~~~~~
+[   60s] cc1: all warnings being treated as errors
 
 Signed-off-by: Michael Chang <mchang@suse.com>
 ---
- grub-core/commands/usbtest.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ grub-core/fs/jfs.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/commands/usbtest.c b/grub-core/commands/usbtest.c
-index 01cdca934..b42e746c0 100644
---- a/grub-core/commands/usbtest.c
-+++ b/grub-core/commands/usbtest.c
-@@ -69,6 +69,7 @@ grub_usb_get_string (grub_usb_device_t dev, grub_uint8_t index, int langid,
+diff --git a/grub-core/fs/jfs.c b/grub-core/fs/jfs.c
+index 09bc5608d..f1fe72192 100644
+--- a/grub-core/fs/jfs.c
++++ b/grub-core/fs/jfs.c
+@@ -499,10 +499,11 @@ grub_jfs_closedir (struct grub_jfs_diropen *diro)
+ }
+ 
+ static void
+-le_to_cpu16_copy (grub_uint16_t *out, grub_uint16_t *in, grub_size_t len)
++le_to_cpu16_copy (grub_uint16_t *out, const void *in, grub_size_t len)
  {
-   struct grub_usb_desc_str descstr;
-   struct grub_usb_desc_str *descstrp;
-+  grub_uint16_t *strbuf;
-   grub_usb_err_t err;
++  const grub_uint16_t *p = (const grub_uint16_t *)in;
+   while (len--)
+-    *out++ = grub_le_to_cpu16 (*in++);
++    *out++ = grub_le_to_cpu16 (grub_get_unaligned16 (p++));
+ }
  
-   /* Only get the length.  */
-@@ -101,8 +102,18 @@ grub_usb_get_string (grub_usb_device_t dev, grub_uint8_t index, int langid,
-       return GRUB_USB_ERR_INTERNAL;
-     }
  
--  *grub_utf16_to_utf8 ((grub_uint8_t *) *string, descstrp->str,
-+  strbuf = grub_malloc (descstrp->length - sizeof (*descstrp));
-+  if (!strbuf)
-+    {
-+      grub_free (*string);
-+      grub_free (descstrp);
-+      return GRUB_USB_ERR_INTERNAL;
-+    }
-+
-+  grub_memcpy (strbuf, descstrp->str, descstrp->length - sizeof (*descstrp));
-+  *grub_utf16_to_utf8 ((grub_uint8_t *) *string, strbuf,
- 		       descstrp->length / 2 - 1) = 0;
-+  grub_free (strbuf);
-   grub_free (descstrp);
- 
-   return GRUB_USB_ERR_NONE;
 -- 
 2.16.4
 
