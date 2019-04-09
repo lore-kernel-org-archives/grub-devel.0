@@ -1,64 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hDs39-0007Og-5y
-	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 10:48:35 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51487)
+	id 1hDygI-0000f7-OP
+	for mharc-grub-devel@gnu.org; Tue, 09 Apr 2019 17:53:26 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:37165)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <list@eworm.de>) id 1hDs37-0007N9-23
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 10:48:33 -0400
+	(envelope-from <ard.biesheuvel@linaro.org>) id 1hDygG-0000f0-Eh
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 17:53:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <list@eworm.de>) id 1hDs36-0002jG-0n
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 10:48:32 -0400
-Received: from mx.mylinuxtime.de ([2a01:4f8:13a:16c2::25]:52914)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <list@eworm.de>) id 1hDs35-0002h4-BN
-	for grub-devel@gnu.org; Tue, 09 Apr 2019 10:48:31 -0400
-Received: from leda (unknown [IPv6:2001:470:99c1:714:e078:5e8f:bc9c:af22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx.mylinuxtime.de (Postfix) with ESMTPSA id C2923F758E;
-	Tue,  9 Apr 2019 16:48:27 +0200 (CEST)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mx.mylinuxtime.de C2923F758E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eworm.de; s=mail;
-	t=1554821308; bh=W+p6QbOD+IkOBiV+zT+TFdgHYTKApQqP7iLiyzuaAdI=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=QCTxKZSeVPnfN7A3WEOdRQAZm0raDa6lqZTCa3NLDjCcT9xO+o6m3ExFWcEJ7fWRf
-	SoByAKpsPhNTRoeEfWL+x+gGodPiAHT+hQ1mEoFWZ0S7zw2ZMmcusPZzBDR5aLMPcd
-	bEBZiAYoU0ZgGA6tdGie36+Ot0GryHhnBLO2mLYE=
-Date: Tue, 9 Apr 2019 16:48:26 +0200
-From: Christian Hesse <list@eworm.de>
-To: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: GRUB 2.04 RC01 released
-Message-ID: <20190409164826.782f95c4@leda>
-In-Reply-To: <CAEaD8JOgaGCKDe3aO78G=ENCGMXX6X6q6WMpjzY55CPrX1vqTA@mail.gmail.com>
-References: <CAEaD8JOgaGCKDe3aO78G=ENCGMXX6X6q6WMpjzY55CPrX1vqTA@mail.gmail.com>
-X-Mailer: Claws Mail 3.17.3 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
-X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
-	|\QFlOg>\Bt!b#{;
-	dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
-	ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
-Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
+	(envelope-from <ard.biesheuvel@linaro.org>) id 1hDygF-0005dB-B1
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 17:53:24 -0400
+Received: from mail-it1-x12d.google.com ([2607:f8b0:4864:20::12d]:34957)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <ard.biesheuvel@linaro.org>)
+	id 1hDygF-0005cJ-4Y
+	for grub-devel@gnu.org; Tue, 09 Apr 2019 17:53:23 -0400
+Received: by mail-it1-x12d.google.com with SMTP id w15so2446itc.0
+	for <grub-devel@gnu.org>; Tue, 09 Apr 2019 14:53:22 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=EIsEX0muOkY42Vq7X8isHYyblFuFwszz9YuFEdT0rmc=;
+	b=m5i5Pd2D1eZljYbvUVf6jEJg/Oq8lGJg1/zvTqGQ//qnCK5CFDDUHS+ZXAEBIeHnM0
+	WLuY6pkHEtI2UHuYXB+cwuv13yhksd0gWayYfLIjrpcmNFRuSeAaq5ZzHHfhjPWlyQD5
+	A55CxXlyswmKxUqACub88nMUNqawtKchvfrxgpgRA+9R/MrMgDnup3f6K6IyTV6N/die
+	1dYAfZKsh9Jx2sohgf6Npody9QEZqvMzvXUdTbGL/3r2uTNTJ/WJvAkEVtz5X/gDT44B
+	LId51EMDKwV2BQ3LURXatlQ+8kJ9SmaeZQxWQukFM769jd713kj1yiVnSPmjyEahXe4G
+	+FJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=EIsEX0muOkY42Vq7X8isHYyblFuFwszz9YuFEdT0rmc=;
+	b=dBubQwjn3SpK8c0yp4iNvZ4tiqJUmULEblcBwZjtEUPlX59bJBUdD0afiNYokIks+U
+	3SOYYv4g80Jp7QF/8GnQeTkOA+vuwVFFLJZfRb9KEXX9SGjbh7vZCMu9YrxQ063d/Uxe
+	gpn2fxk8vH2L9TN+KHMJWBtT8ZIiTz11draQbbIq8j7KaSxVlqSnbPVTV+Ue5CeYlCbH
+	eKdbcvZp8IY8lnXUBkletD4I7AzfUPQgU4rsZalcNOSLEpa/y/eRr/Z/dxFrB8E7ZnTz
+	zbFyC2IjVEHskHrnUg4qJZGCGW/YIPqphVUevO5ow7sk+pDUp27mAWAMT5QjGF/6+eZz
+	SywA==
+X-Gm-Message-State: APjAAAXpWdDVVK20PEvh5QXX0azyMoN7XwzhmUpmkLppW37Tz8wkc5pq
+	ZuPhFjw0elATHW/ctf3UerffuIjXewfBUXucb2x1XA==
+X-Google-Smtp-Source: APXvYqxjhCh9yGsgPZvL26ZTKainkCS1uUt+HwhnnpkVRlPVqK1cb3mkTyjwHMbE5PtqWps0nSUvELEDg/mqPPXtYy8=
+X-Received: by 2002:a05:660c:2c5:: with SMTP id
+	j5mr536608itd.154.1554846801380; 
+	Tue, 09 Apr 2019 14:53:21 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/P+akOV1fvOZETQ77b9=aUWx";
-	protocol="application/pgp-signature"; micalg=pgp-sha256
-Authentication-Results: mx.mylinuxtime.de;
-	auth=pass smtp.auth=mail@eworm.de smtp.mailfrom=list@eworm.de
-X-Rspamd-Server: mx
-X-Stat-Signature: yw57igw49t7sgepjnupqdo8cjfgq8de1
-X-Rspamd-Queue-Id: C2923F758E
-X-Spamd-Result: default: False [-4.33 / 15.00]; ARC_NA(0.00)[];
-	FROM_HAS_DN(0.00)[]; TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_GOOD(-0.20)[multipart/signed,text/plain];
-	TO_DN_ALL(0.00)[]; RCPT_COUNT_TWO(0.00)[2];
-	NEURAL_HAM(-2.63)[-0.878,0]; SIGNED_PGP(-2.00)[];
-	FREEMAIL_TO(0.00)[gmail.com]; RCVD_COUNT_ZERO(0.00)[0];
-	FROM_EQ_ENVFROM(0.00)[]; MID_RHS_NOT_FQDN(0.50)[];
-	ASN(0.00)[asn:6939, ipnet:2001:470::/32, country:US];
-	RCVD_TLS_ALL(0.00)[]
+References: <20190404145455.25872-1-jeffrey.l.hugo@gmail.com>
+	<20190404165729.ffjrumfp63yq3g6t@tomti.i.net-space.pl>
+	<20190405030657.5vmqjvr2dtex6vvi@bivouac.eciton.net>
+	<a6bc0b5c-6274-b465-5903-e5cdc0889c9b@csgraf.de>
+	<20190408095635.kxny3zhlnlozyaee@bivouac.eciton.net>
+In-Reply-To: <20190408095635.kxny3zhlnlozyaee@bivouac.eciton.net>
+From: Ard Biesheuvel <ard.biesheuvel@linaro.org>
+Date: Tue, 9 Apr 2019 14:53:11 -0700
+Message-ID: <CAKv+Gu__WKx0+XZCBCLpkA_tD0_6hwxP+jMgEttdnjSr7cizYA@mail.gmail.com>
+Subject: Re: [RFC] arm64/linux/loader: Use EFI CODE allocations for the linux
+	kernel
+To: Leif Lindholm <leif.lindholm@linaro.org>
+Cc: Alexander Graf <agraf@csgraf.de>,
+	The development of GNU GRUB <grub-devel@gnu.org>, 
+	Daniel Kiper <dkiper@net-space.pl>,
+	Jeffrey Hugo <jeffrey.l.hugo@gmail.com>, 
+	Ard Biesheuvel <ard.biesheuvel@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a01:4f8:13a:16c2::25
+X-Received-From: 2607:f8b0:4864:20::12d
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -70,44 +74,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Apr 2019 14:48:34 -0000
+X-List-Received-Date: Tue, 09 Apr 2019 21:53:25 -0000
 
---Sig_/P+akOV1fvOZETQ77b9=aUWx
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On Mon, 8 Apr 2019 at 02:56, Leif Lindholm <leif.lindholm@linaro.org> wrote:
+>
+> On Mon, Apr 08, 2019 at 12:19:05PM +0300, Alexander Graf wrote:
+> > On 05.04.19 06:06, Leif Lindholm wrote:
+> > > This does bring to mind the clunkiness of the above. Marking
+> > > *everything* executable bypasses the improved security provided by the
+> > > firmware. Should I register a bug on Savannah to address this?
+> > > (blatantly not for the upcoming release)
+> >
+> > I quite frankly don't understand why we need to mark the PE binary as
+> > CODE in the first place. I thought the whole point of invoking the UEFI
+> > loader protocol was to ensure that the placement of sections from that
+> > binary into CODE/DATA happens properly?
+>
+> You have a point, but I don't think Jeffrey found this through code
+> review.
+>
 
-"Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com> on Tue, 2019/04/09 20:5=
-3:
-> Hello all. GRUB maintainers team is proud to announce 2.04~rc1 that we
-> have just released.
->=20
-> We=E2=80=99re not aware of any of the release-critical bugs but we=E2=80=
-=99re sure
-> that there are some so we need your help finding them.
+Whether a region is R-X, RW- or RWX and whether a region is carved out
+of Efi*Code or Efi*Data memory are two different things. The sections
+of a PE/COFF image need to be contiguous in memory, and you cannot
+expect the heap allocator to return contiguous regions for separate
+Efi*Code and Efi*Data allocations, so the memory holding a PE/COFF
+image should be allocated in a single call.
 
-Built an Arch Linux package, successfully tested booting on i386-pc and
-x86_64-efi. This is ready to go from my point of view.
---=20
-main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
-"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
-+];)
-putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
+So usually, we allocate Efi*Code regions for executable images (wbich
+are guaranteed to be RWX when created) and rely on the
+SetMemoryAttributes() DXE services to remove either the W or the X bit
+depending on the nature of the section. This obviously leaves a small
+window where RWX memory exists, but this is the best we can do without
+violating the UEFI spec.
 
---Sig_/P+akOV1fvOZETQ77b9=aUWx
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAlyssLoACgkQiUUh18yA
-9HZbzAgAunjZWllCHK5F7OizkWfAkYHx4SOMx3sJeBrPy5xPFg5mfZnuEPK0fsN4
-T2IlpgDovRnwgAyNYVgA5JVZS5+AkJkIEuxSHgmIIgNw5d8bKiYoeJVPHwmQPOE9
-5fFJeWbIcWn4yWtqI+OmLnoS0AU5MSRYM+YZOLOQuSIOh1wXwdAlBP04pl9nsrh/
-NxkzCutpHMZbE0fvIGbL57yyET2eBfS3eRz4EYRNUMEiCH1yEGX1fv5iwB6MIjay
-pAVZN66/nQCWGey8keTQAPIojR/dJSik/7SR2j1RDx68MSWYRoWjetO4p1UoYhXg
-aDIgsu+k2HFxkBn8zlOClF4V9YA9KA==
-=ljUQ
------END PGP SIGNATURE-----
-
---Sig_/P+akOV1fvOZETQ77b9=aUWx--
+> It is possible that my belt-and-braces approach of both adding a
+> memory mapped device path and setting SourceBuffer breaks assumptions
+> in the UEFI implementation.
+>
+> Jeffrey - could you try changing
+>   status = b->load_image (0, grub_efi_image_handle,
+>                           (grub_efi_device_path_t *) mempath,
+>                           (void *) addr,
+>                           size, &image_handle);
+> to
+>   status = b->load_image (0, grub_efi_image_handle,
+>                           NULL,
+>                           (void *) addr,
+>                           size, &image_handle);
+> and see if that makes the problem go away without changing the
+> allocation type?
+>
+> > Or are we not calling LoadImage?
+>
+> We are.
+>
+> /
+>     Leif
 
