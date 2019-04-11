@@ -1,26 +1,26 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hEVmv-0003b7-JT
-	for mharc-grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:29 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:39512)
+	id 1hEVmw-0003bo-N5
+	for mharc-grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:30 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:39513)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hEVmt-0003aJ-W0
-	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:28 -0400
+	(envelope-from <mchang@suse.com>) id 1hEVmu-0003aK-04
+	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hEVms-0001KS-NC
+	(envelope-from <mchang@suse.com>) id 1hEVms-0001Jz-Ji
 	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:27 -0400
-Received: from smtp2.provo.novell.com ([137.65.250.81]:48238)
+Received: from smtp2.provo.novell.com ([137.65.250.81]:43172)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hEVms-0001HT-9G
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hEVms-0001HX-6g
 	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:26 -0400
 Received: from mercury.suse.de (prva10-snat226-2.provo.novell.com
 	[137.65.226.36])
 	by smtp2.provo.novell.com with ESMTP (NOT encrypted);
-	Thu, 11 Apr 2019 03:14:14 -0600
+	Thu, 11 Apr 2019 03:14:15 -0600
 From: Michael Chang <mchang@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v2 3/8] hfs: fix gcc9 error -Waddress-of-packed-member
-Date: Thu, 11 Apr 2019 17:14:04 +0800
-Message-Id: <20190411091409.17129-4-mchang@suse.com>
+Subject: [PATCH v2 4/8] hfsplus: fix gcc9 error with -Waddress-of-packed-member
+Date: Thu, 11 Apr 2019 17:14:05 +0800
+Message-Id: <20190411091409.17129-5-mchang@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190411091409.17129-1-mchang@suse.com>
 References: <20190411091409.17129-1-mchang@suse.com>
@@ -39,34 +39,145 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 11 Apr 2019 09:14:29 -0000
 
-Simply adds the missing packed attribute to 'struct grub_hfs_extent'.
+The catkey->name could be unaligned since the address of 'void* record'
+is calculated as offset in bytes to a malloc buffer.
 
-[   83s] ../grub-core/fs/hfs.c: In function 'grub_hfs_iterate_records':
-[   83s] ../grub-core/fs/hfs.c:699:9: error: taking address of packed member of 'struct grub_hfs_sblock' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[   83s]   699 |      ? (&data->sblock.catalog_recs)
-[   83s]       |        ~^~~~~~~~~~~~~~~~~~~~~~~~~~~
-[   83s] ../grub-core/fs/hfs.c:700:9: error: taking address of packed member of 'struct grub_hfs_sblock' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[   83s]   700 |      : (&data->sblock.extent_recs));
-[   83s]       |        ~^~~~~~~~~~~~~~~~~~~~~~~~~~
+The fix is using aligned buffer allocated by grub_malloc for holding
+the UTF16 string copied from catkey->name. And use that buffer as
+argument for grub_utf16_to_utf8 to convert to UTF8 strings.
+
+In addition, using a new copy of buffer rather than catkey->name itself
+for processing the endianess conversion, we can also get rid of the hunk
+restoring byte order of catkey->name to what it was previously.
+
+[   59s] ../grub-core/fs/hfsplus.c: In function 'list_nodes':
+[   59s] ../grub-core/fs/hfsplus.c:738:57: error: taking address of packed member of 'struct grub_hfsplus_catkey' may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[   59s]   738 |   *grub_utf16_to_utf8 ((grub_uint8_t *) filename, catkey->name,
+[   59s]       |                                                   ~~~~~~^~~~~~
+[   59s] ../grub-core/fs/hfsplus.c: In function 'grub_hfsplus_label':
+[   59s] ../grub-core/fs/hfsplus.c:1019:57: error: taking address of packed member of 'struct grub_hfsplus_catkey' may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[   59s]  1019 |   *grub_utf16_to_utf8 ((grub_uint8_t *) (*label), catkey->name,
+[   59s]       |                                                   ~~~~~~^~~~~~
 
 Signed-off-by: Michael Chang <mchang@suse.com>
 ---
- include/grub/hfs.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ grub-core/fs/hfsplus.c | 57 +++++++++++++++++++++++++++++++++++---------------
+ 1 file changed, 40 insertions(+), 17 deletions(-)
 
-diff --git a/include/grub/hfs.h b/include/grub/hfs.h
-index d935f5005..e27993c42 100644
---- a/include/grub/hfs.h
-+++ b/include/grub/hfs.h
-@@ -29,7 +29,7 @@ struct grub_hfs_extent
-   /* The first physical block.  */
-   grub_uint16_t first_block;
-   grub_uint16_t count;
--};
-+} GRUB_PACKED;
+diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
+index 73ae95fbc..54786bb1c 100644
+--- a/grub-core/fs/hfsplus.c
++++ b/grub-core/fs/hfsplus.c
+@@ -661,6 +661,7 @@ list_nodes (void *record, void *hook_arg)
+   char *filename;
+   int i;
+   struct grub_fshelp_node *node;
++  grub_uint16_t *keyname;
+   struct grub_hfsplus_catfile *fileinfo;
+   enum grub_fshelp_filetype type = GRUB_FSHELP_UNKNOWN;
+   struct list_nodes_ctx *ctx = hook_arg;
+@@ -719,32 +720,34 @@ list_nodes (void *record, void *hook_arg)
+   if (! filename)
+     return 0;
  
- /* HFS stores extents in groups of 3.  */
- typedef struct grub_hfs_extent grub_hfs_datarecord_t[3];
++  keyname = grub_malloc (grub_be_to_cpu16 (catkey->namelen) * sizeof (*keyname));
++  if (!keyname)
++    {
++      grub_free (filename);
++      return 0;
++    }
++
+   /* Make sure the byte order of the UTF16 string is correct.  */
+   for (i = 0; i < grub_be_to_cpu16 (catkey->namelen); i++)
+     {
+-      catkey->name[i] = grub_be_to_cpu16 (catkey->name[i]);
++      keyname[i] = grub_be_to_cpu16 (catkey->name[i]);
+ 
+-      if (catkey->name[i] == '/')
+-	catkey->name[i] = ':';
++      if (keyname[i] == '/')
++	keyname[i] = ':';
+ 
+       /* If the name is obviously invalid, skip this node.  */
+-      if (catkey->name[i] == 0)
++      if (keyname[i] == 0)
+ 	{
++	  grub_free (keyname);
+ 	  grub_free (filename);
+ 	  return 0;
+ 	}
+     }
+ 
+-  *grub_utf16_to_utf8 ((grub_uint8_t *) filename, catkey->name,
++  *grub_utf16_to_utf8 ((grub_uint8_t *) filename, keyname,
+ 		       grub_be_to_cpu16 (catkey->namelen)) = '\0';
+ 
+-  /* Restore the byte order to what it was previously.  */
+-  for (i = 0; i < grub_be_to_cpu16 (catkey->namelen); i++)
+-    {
+-      if (catkey->name[i] == ':')
+-	catkey->name[i] = '/';
+-      catkey->name[i] = grub_be_to_cpu16 (catkey->name[i]);
+-    }
++  grub_free (keyname);
+ 
+   /* hfs+ is case insensitive.  */
+   if (! ctx->dir->data->case_sensitive)
+@@ -975,6 +978,7 @@ grub_hfsplus_label (grub_device_t device, char **label)
+   grub_disk_t disk = device->disk;
+   struct grub_hfsplus_catkey *catkey;
+   int i, label_len;
++  grub_uint16_t *label_name;
+   struct grub_hfsplus_key_internal intern;
+   struct grub_hfsplus_btnode *node = NULL;
+   grub_disk_addr_t ptr = 0;
+@@ -1003,22 +1007,41 @@ grub_hfsplus_label (grub_device_t device, char **label)
+     grub_hfsplus_btree_recptr (&data->catalog_tree, node, ptr);
+ 
+   label_len = grub_be_to_cpu16 (catkey->namelen);
++  label_name = grub_malloc (label_len * sizeof (*label_name));
++  if (!label_name)
++    {
++      grub_free (node);
++      grub_free (data);
++      return grub_errno;
++    }
++
+   for (i = 0; i < label_len; i++)
+     {
+-      catkey->name[i] = grub_be_to_cpu16 (catkey->name[i]);
++      label_name[i] = grub_be_to_cpu16 (catkey->name[i]);
+ 
+       /* If the name is obviously invalid, skip this node.  */
+-      if (catkey->name[i] == 0)
+-	return 0;
++      if (label_name[i] == 0)
++	{
++	  grub_free (label_name);
++	  grub_free (node);
++	  grub_free (data);
++	  return 0;
++	}
+     }
+ 
+   *label = grub_malloc (label_len * GRUB_MAX_UTF8_PER_UTF16 + 1);
+   if (! *label)
+-    return grub_errno;
++    {
++      grub_free (label_name);
++      grub_free (node);
++      grub_free (data);
++      return grub_errno;
++    }
+ 
+-  *grub_utf16_to_utf8 ((grub_uint8_t *) (*label), catkey->name,
++  *grub_utf16_to_utf8 ((grub_uint8_t *) (*label), label_name,
+ 		       label_len) = '\0';
+ 
++  grub_free (label_name);
+   grub_free (node);
+   grub_free (data);
+ 
 -- 
 2.16.4
 
