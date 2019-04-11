@@ -1,26 +1,26 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hEVmy-0003dj-87
-	for mharc-grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:32 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:39506)
+	id 1hEVmz-0003eo-9k
+	for mharc-grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:33 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:39492)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hEVmt-0003aH-OM
-	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:29 -0400
+	(envelope-from <mchang@suse.com>) id 1hEVmt-0003aD-FK
+	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hEVms-0001JZ-GP
+	(envelope-from <mchang@suse.com>) id 1hEVms-0001JK-Cy
 	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:27 -0400
-Received: from smtp2.provo.novell.com ([137.65.250.81]:42116)
+Received: from smtp2.provo.novell.com ([137.65.250.81]:46907)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hEVms-0001Hb-3g
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hEVmr-0001Hp-VL
 	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:26 -0400
 Received: from mercury.suse.de (prva10-snat226-2.provo.novell.com
 	[137.65.226.36])
 	by smtp2.provo.novell.com with ESMTP (NOT encrypted);
-	Thu, 11 Apr 2019 03:14:16 -0600
+	Thu, 11 Apr 2019 03:14:17 -0600
 From: Michael Chang <mchang@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v2 5/8] acpi: fix gcc9 error -Waddress-of-packed-member
-Date: Thu, 11 Apr 2019 17:14:06 +0800
-Message-Id: <20190411091409.17129-6-mchang@suse.com>
+Subject: [PATCH v2 6/8] usbtest: disable gcc9 -Waddress-of-packed-member
+Date: Thu, 11 Apr 2019 17:14:07 +0800
+Message-Id: <20190411091409.17129-7-mchang@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190411091409.17129-1-mchang@suse.com>
 References: <20190411091409.17129-1-mchang@suse.com>
@@ -37,51 +37,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Apr 2019 09:14:29 -0000
+X-List-Received-Date: Thu, 11 Apr 2019 09:14:28 -0000
 
-Simply adds the missing packed attribute to 'struct grub_acpi_madt'.
+Disable the -Wadress-of-packaed-member diagnostic for the
+grub_usb_get_string function since the result is false postive. The
+descstrp->str is found to be aligned in the buffer allocated for 'struct
+grub_usb_desc_str'.
 
-[  233s] ../../grub-core/commands/lsacpi.c: In function 'disp_acpi_xsdt_table':
-[  233s] ../../grub-core/commands/lsacpi.c:201:27: error: converting a packed 'struct grub_acpi_table_header' pointer (alignment 1) to a 'struct grub_acpi_madt' pointer (alignment 4) may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[  233s]   201 |  disp_madt_table ((struct grub_acpi_madt *) t);
-[  233s]       |                           ^~~~~~~~~~~~~~
-[  233s] In file included from ../../grub-core/commands/lsacpi.c:23:
-[  233s] ../../include/grub/acpi.h:50:8: note: defined here
-[  233s]    50 | struct grub_acpi_table_header
-[  233s]       |        ^~~~~~~~~~~~~~~~~~~~~~
-[  233s] ../../include/grub/acpi.h:90:8: note: defined here
-[  233s]    90 | struct grub_acpi_madt
-[  233s]       |        ^~~~~~~~~~~~~~
-[  233s] ../../grub-core/commands/lsacpi.c: In function 'disp_acpi_rsdt_table':
-[  233s] ../../grub-core/commands/lsacpi.c:225:27: error: converting a packed 'struct grub_acpi_table_header' pointer (alignment 1) to a 'struct grub_acpi_madt' pointer (alignment 4) may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[  233s]   225 |  disp_madt_table ((struct grub_acpi_madt *) t);
-[  233s]       |                           ^~~~~~~~~~~~~~
-[  233s] In file included from ../../grub-core/commands/lsacpi.c:23:
-[  233s] ../../include/grub/acpi.h:50:8: note: defined here
-[  233s]    50 | struct grub_acpi_table_header
-[  233s]       |        ^~~~~~~~~~~~~~~~~~~~~~
-[  233s] ../../include/grub/acpi.h:90:8: note: defined here
-[  233s]    90 | struct grub_acpi_madt
-[  233s]       |        ^~~~~~~~~~~~~~
+[  229s] ../../grub-core/commands/usbtest.c: In function 'grub_usb_get_string':
+[  229s] ../../grub-core/commands/usbtest.c:104:58: error: taking address of packed member of 'struct grub_usb_desc_str' may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[  229s]   104 |   *grub_utf16_to_utf8 ((grub_uint8_t *) *string, descstrp->str,
+[  229s]       |                                                  ~~~~~~~~^~~~~
 
 Signed-off-by: Michael Chang <mchang@suse.com>
 ---
- include/grub/acpi.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ grub-core/commands/usbtest.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/include/grub/acpi.h b/include/grub/acpi.h
-index 66148f684..84f49487d 100644
---- a/include/grub/acpi.h
-+++ b/include/grub/acpi.h
-@@ -93,7 +93,7 @@ struct grub_acpi_madt
-   grub_uint32_t lapic_addr;
-   grub_uint32_t flags;
-   struct grub_acpi_madt_entry_header entries[0];
--};
-+} GRUB_PACKED;
+diff --git a/grub-core/commands/usbtest.c b/grub-core/commands/usbtest.c
+index 01cdca934..2c6d93fe6 100644
+--- a/grub-core/commands/usbtest.c
++++ b/grub-core/commands/usbtest.c
+@@ -63,6 +63,11 @@ static const char *usb_devspeed[] =
+     "High"
+   };
  
- enum
-   {
++#if __GNUC__ >= 9
++#pragma GCC diagnostic push
++#pragma GCC diagnostic ignored "-Waddress-of-packed-member"
++#endif
++
+ static grub_usb_err_t
+ grub_usb_get_string (grub_usb_device_t dev, grub_uint8_t index, int langid,
+ 		     char **string)
+@@ -108,6 +113,10 @@ grub_usb_get_string (grub_usb_device_t dev, grub_uint8_t index, int langid,
+   return GRUB_USB_ERR_NONE;
+ }
+ 
++#if __GNUC__ >= 9
++#pragma GCC diagnostic pop
++#endif
++
+ static void
+ usb_print_str (const char *description, grub_usb_device_t dev, int idx)
+ {
 -- 
 2.16.4
 
