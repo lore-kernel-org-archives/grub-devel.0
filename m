@@ -1,26 +1,26 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hEVmw-0003c3-RA
-	for mharc-grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:30 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:39515)
+	id 1hEVmx-0003cy-O3
+	for mharc-grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:31 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:39497)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hEVmu-0003aL-0A
-	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:29 -0400
+	(envelope-from <mchang@suse.com>) id 1hEVmt-0003aE-IE
+	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:28 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mchang@suse.com>) id 1hEVms-0001Kb-NR
+	(envelope-from <mchang@suse.com>) id 1hEVms-0001JF-Cb
 	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:27 -0400
-Received: from smtp2.provo.novell.com ([137.65.250.81]:33338)
+Received: from smtp2.provo.novell.com ([137.65.250.81]:41406)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hEVms-0001ID-9G
+	(Exim 4.71) (envelope-from <mchang@suse.com>) id 1hEVms-0001HS-11
 	for grub-devel@gnu.org; Thu, 11 Apr 2019 05:14:26 -0400
 Received: from mercury.suse.de (prva10-snat226-2.provo.novell.com
 	[137.65.226.36])
 	by smtp2.provo.novell.com with ESMTP (NOT encrypted);
-	Thu, 11 Apr 2019 03:14:19 -0600
+	Thu, 11 Apr 2019 03:14:13 -0600
 From: Michael Chang <mchang@suse.com>
 To: grub-devel@gnu.org
-Subject: [PATCH v2 8/8] efi: fix gcc9 error -Waddress-of-packed-member
-Date: Thu, 11 Apr 2019 17:14:09 +0800
-Message-Id: <20190411091409.17129-9-mchang@suse.com>
+Subject: [PATCH v2 2/8] jfs: disable gcc9 -Waddress-of-packed-member
+Date: Thu, 11 Apr 2019 17:14:03 +0800
+Message-Id: <20190411091409.17129-3-mchang@suse.com>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190411091409.17129-1-mchang@suse.com>
 References: <20190411091409.17129-1-mchang@suse.com>
@@ -37,82 +37,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Apr 2019 09:14:29 -0000
+X-List-Received-Date: Thu, 11 Apr 2019 09:14:28 -0000
 
-The address of fp->path_name could be unaligned since seeking into the
-device path buffer for a given node could end in byte boundary.
+Disable the -Wadress-of-packaed-member diagnostic for the
+grub_jfs_getent function since the result is found to be false postive.
 
-The fix is allocating aligned buffer by grub_malloc for holding the
-UTF16 string copied from fp->path_name, and after using that buffer as
-argument for grub_utf16_to_utf8 to convert it to UTF8 string.
+The leaf is read into memory as continous chunks in size of 32 bytes and
+the pointer to its base is aligned, which also guarentee its member
+leaf->namepart is aligned.
 
-[  255s] ../../grub-core/kern/efi/efi.c: In function 'grub_efi_get_filename':
-[  255s] ../../grub-core/kern/efi/efi.c:410:60: error: taking address of packed member of 'struct grub_efi_file_path_device_path' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[  255s]   410 |    p = (char *) grub_utf16_to_utf8 ((unsigned char *) p, fp->path_name, len);
-[  255s]       |                                                          ~~^~~~~~~~~~~
-[  255s] ../../grub-core/kern/efi/efi.c: In function 'grub_efi_print_device_path':
-[  255s] ../../grub-core/kern/efi/efi.c:900:33: error: taking address of packed member of 'struct grub_efi_file_path_device_path' may result in an unaligned pointer value [-Werror=address-of-packed-member]
-[  255s]   900 |     *grub_utf16_to_utf8 (buf, fp->path_name,
-[  255s]       |                               ~~^~~~~~~~~~~
+[   60s] ../grub-core/fs/jfs.c: In function 'grub_jfs_getent':
+[   60s] ../grub-core/fs/jfs.c:557:44: error: taking address of packed member of 'struct grub_jfs_leaf_dirent' may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[   60s]   557 |   le_to_cpu16_copy (filename + strpos, leaf->namepart, len < diro->data->namecomponentlen ? len
+[   60s]       |                                        ~~~~^~~~~~~~~~
+[   60s] ../grub-core/fs/jfs.c:570:48: error: taking address of packed member of 'struct grub_jfs_leaf_next_dirent' may result in an unaligned pointer value [-Werror=address-of-packed-member]
+[   60s]   570 |  le_to_cpu16_copy (filename + strpos, next_leaf->namepart, len < 15 ? len : 15);
+[   60s]       |                                       ~~~~~~~~~^~~~~~~~~~
+[   60s] cc1: all warnings being treated as errors
 
 Signed-off-by: Michael Chang <mchang@suse.com>
 ---
- grub-core/kern/efi/efi.c | 27 ++++++++++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
+ grub-core/fs/jfs.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/grub-core/kern/efi/efi.c b/grub-core/kern/efi/efi.c
-index 708581fcb..62cd9829e 100644
---- a/grub-core/kern/efi/efi.c
-+++ b/grub-core/kern/efi/efi.c
-@@ -369,6 +369,7 @@ grub_efi_get_filename (grub_efi_device_path_t *dp0)
- 	{
- 	  grub_efi_file_path_device_path_t *fp;
- 	  grub_efi_uint16_t len;
-+	  grub_efi_char16_t *dup_name;
+diff --git a/grub-core/fs/jfs.c b/grub-core/fs/jfs.c
+index 09bc5608d..d5a6d6527 100644
+--- a/grub-core/fs/jfs.c
++++ b/grub-core/fs/jfs.c
+@@ -505,6 +505,10 @@ le_to_cpu16_copy (grub_uint16_t *out, grub_uint16_t *in, grub_size_t len)
+     *out++ = grub_le_to_cpu16 (*in++);
+ }
  
- 	  *p++ = '/';
++#if __GNUC__ >= 9
++#pragma GCC diagnostic push
++#pragma GCC diagnostic ignored "-Waddress-of-packed-member"
++#endif
  
-@@ -379,7 +380,16 @@ grub_efi_get_filename (grub_efi_device_path_t *dp0)
- 	  while (len > 0 && fp->path_name[len - 1] == 0)
- 	    len--;
+ /* Read in the next dirent from the directory described by DIRO.  */
+ static grub_err_t
+@@ -582,6 +586,9 @@ grub_jfs_getent (struct grub_jfs_diropen *diro)
+   return 0;
+ }
  
--	  p = (char *) grub_utf16_to_utf8 ((unsigned char *) p, fp->path_name, len);
-+	  dup_name = grub_malloc (len * sizeof (*dup_name));
-+	  if (!dup_name)
-+	    {
-+	      grub_free (name);
-+	      return NULL;
-+	    }
-+	  p = (char *) grub_utf16_to_utf8 ((unsigned char *) p,
-+					    grub_memcpy (dup_name, fp->path_name, len * sizeof (*dup_name)),
-+					    len);
-+	  grub_free (dup_name);
- 	}
++#if __GNUC__ >= 9
++#pragma GCC diagnostic pop
++#endif
  
-       dp = GRUB_EFI_NEXT_DEVICE_PATH (dp);
-@@ -809,9 +819,20 @@ grub_efi_print_device_path (grub_efi_device_path_t *dp)
- 		fp = (grub_efi_file_path_device_path_t *) dp;
- 		buf = grub_malloc ((len - 4) * 2 + 1);
- 		if (buf)
--		  *grub_utf16_to_utf8 (buf, fp->path_name,
-+		  {
-+		    grub_efi_char16_t *dup_name = grub_malloc (len - 4);
-+		    if (!dup_name)
-+		      {
-+			grub_errno = GRUB_ERR_NONE;
-+			grub_printf ("/File((null))");
-+			grub_free (buf);
-+			break;
-+		      }
-+		    *grub_utf16_to_utf8 (buf, grub_memcpy (dup_name, fp->path_name, len - 4),
- 				       (len - 4) / sizeof (grub_efi_char16_t))
--		    = '\0';
-+		      = '\0';
-+		    grub_free (dup_name);
-+		  }
- 		else
- 		  grub_errno = GRUB_ERR_NONE;
- 		grub_printf ("/File(%s)", buf);
+ /* Read LEN bytes from the file described by DATA starting with byte
+    POS.  Return the amount of read bytes in READ.  */
 -- 
 2.16.4
 
