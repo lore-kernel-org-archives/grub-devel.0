@@ -1,39 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hEtci-00037O-Q3
-	for mharc-grub-devel@gnu.org; Fri, 12 Apr 2019 06:41:32 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:47659)
+	id 1hEut9-0006zi-GT
+	for mharc-grub-devel@gnu.org; Fri, 12 Apr 2019 08:02:35 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:34350)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hEtcg-00037E-KO
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 06:41:31 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1hEut7-0006zD-6F
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 08:02:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hEtcf-0006BV-9A
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 06:41:30 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:35859)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hEtce-00069T-OI
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 06:41:29 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60800 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1903338AbfDLKlU convert rfc822-to-quoted-printable (ORCPT
-	<rfc822;grub-devel@gnu.org>); Fri, 12 Apr 2019 12:41:20 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Fri, 12 Apr 2019 12:41:17 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: adrian15 <adrian15sgd@gmail.com>
-Cc: The development of GRUB 2 <grub-devel@gnu.org>,
-	=?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
-Subject: Re: GRUB 2.04 RC01 does not build on Debian Jessie
-Message-ID: <20190412104117.gxowztz5r5ekdkid@tomti.i.net-space.pl>
-References: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
+	(envelope-from <daniel.kiper@oracle.com>) id 1hEut4-0004x3-WC
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 08:02:32 -0400
+Received: from userp2120.oracle.com ([156.151.31.85]:44738)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+	id 1hEut4-0004uh-LD
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 08:02:30 -0400
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+	by userp2120.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
+	x3CBx9Hi088479; Fri, 12 Apr 2019 12:02:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+	h=from : to : cc :
+	subject : date : message-id : mime-version : content-type :
+	content-transfer-encoding; s=corp-2018-07-02;
+	bh=sexxh4fOza3p1aaCrIjIpV6UkHKaUn3kToXj9UyDN2E=;
+	b=zatCsfAZAZS++6xYAgsMSC+yUNyEG29R7i1Eu3woi/2PMX4x84EgVBqXf3g2DCty511E
+	l0LJteVbMeGHNcIfLOM39h5fk+XDFrkRQFTUUBMorK4/Qp1PNL7++Md3qqTAOKBzJTUm
+	dAslbMVd06ZcKg8dyaZB/soGfjXDHhVuhG6CWVPt8ydpwj9e4OljMg1RMEVS5Sti5cyr
+	phgo48bHRhtEOLPKAnkrJ99VIXJ9vSI9zAM2nMfy6UP5w0Bh3HHUE+MIK2cT0kSi5Yo2
+	HpIAhpwVceUEBxnHVJNqcy7bHJ6YBi45PW7xcsOQbRdjVO7AUZE+Dk5aUP8wpQ7iWSgf
+	7w== 
+Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
+	by userp2120.oracle.com with ESMTP id 2rpmrqp0p9-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 12 Apr 2019 12:02:20 +0000
+Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
+	by aserp3020.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
+	x3CBxkaW065312; Fri, 12 Apr 2019 12:00:20 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+	by aserp3020.oracle.com with ESMTP id 2rpytd94rc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Fri, 12 Apr 2019 12:00:20 +0000
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+	by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x3CC0H5D025869;
+	Fri, 12 Apr 2019 12:00:17 GMT
+Received: from tomti.i.net-space.pl (/10.175.164.5)
+	by default (Oracle Beehive Gateway v4.0)
+	with ESMTP ; Fri, 12 Apr 2019 05:00:17 -0700
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: grub-devel@gnu.org
+Cc: adrian15sgd@gmail.com, eric.snowberg@oracle.com,
+	glaubitz@physik.fu-berlin.de, jesusdf@gmail.com, list@eworm.de,
+	phcoder@gmail.com
+Subject: [PATCH] x86/msr: Fix build with older GCC versions
+Date: Fri, 12 Apr 2019 13:59:59 +0200
+Message-Id: <20190412115959.18097-1-daniel.kiper@oracle.com>
+X-Mailer: git-send-email 2.11.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-In-Reply-To: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+Content-Type: text/plain; charset=UTF-8
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9224
+	signatures=668685
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=1
+	malwarescore=0
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+	engine=8.0.1-1810050000 definitions=main-1904120079
+X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9224
+	signatures=668685
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+	priorityscore=1501 malwarescore=0
+	suspectscore=1 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
+	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999
+	adultscore=0
+	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
+	definitions=main-1904120079
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by userp2120.oracle.com id
+	x3CBx9Hi088479
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 156.151.31.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -45,164 +87,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Apr 2019 10:41:32 -0000
+X-List-Received-Date: Fri, 12 Apr 2019 12:02:34 -0000
 
-On Fri, Apr 12, 2019 at 07:37:47AM +0200, adrian15 wrote:
->   I was able to build 2.02 back in the day in my Debian Jessie chroot=
-=2E
-> Now I am unable to build 2.04 RC01.
->
->   So basically what I do is:
->
-> git clone git://git.savannah.gnu.org/grub.git mydir
-> cd mydir
->
-> git reset --hard
-> git clean -f -d
-> git clean -f -x -d
-> # Checkout master so that we can pull last version
-> git checkout master
-> # Pull last version just in case we are requesting a new commit
-> # not found or our local copy of git
-> git pull
-> # Finally checkout the requested commit
-> git checkout "grub-2.04-rc1"
-> # prepare the locales
->
-> ./linguas.sh
->
-> ./bootstrap
->
-> ./configure \
->  --enable-grub-mkfont \
->  --with-platform=3D"pc" \
->  --target=3D"i386-pe" \
->  --prefix \
->  "/path/to/sg2d_grub_installations/hybrid/"
->
->
->  make
->
->
-> make is the step that fails with this error:
->
->
-> gcc -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts
-> -Wcomment -Wdeprecated-declarations -Wdisabled-optimization
-> -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security
-> -Wformat-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-in=
-t
-> -Wmain -Wmissing-braces -Wmissing-format-attribute -Wmultichar
-> -Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare
-> -Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function
-> -Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variable
-> -Wwrite-strings -Wnested-externs -Wstrict-prototypes -g
-> -Wredundant-decls -Wmissing-prototypes -Wmissing-declarations  -Wextr=
-a
-> -Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast
-> -Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
-> -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
-> -Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
-> -Wmissing-prototypes -Wmissing-declarations -Wformat=3D2 -march=3Di38=
-6 -m32
-> -mrtd -mregparm=3D3 -falign-jumps=3D1 -falign-loops=3D1 -falign-funct=
-ions=3D1
-> -freg-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow
-> -msoft-float -fno-dwarf2-cfi-asm -mno-stack-arg-probe
-> -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-stack-protect=
-or
-> -Wtrampolines -Werror   -ffreestanding   -m32 -Wl,-melf_i386
-> -Wl,--build-id=3Dnone  -nostdlib -Wl,-N -Wl,-r,-d   -o file.module
-> commands/file_module-file.o commands/file_module-file32.o
-> commands/file_module-file64.o loader/i386/file_module-xen_file.o
-> loader/i386/file_module-xen_file32.o loader/i386/file_module-xen_file=
-64.o
-> gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W  -DGRUB_MACHINE_PCBIOS=3D1
-> -DGRUB_MACHINE=3DI386_PC -m32 -nostdinc -isystem
-> /usr/lib/gcc/i586-linux-gnu/4.9/include -I../include -I../include
-> -DGRUB_FILE=3D\"commands/i386/rdmsr.c\" -I. -I. -I.. -I.. -I../includ=
-e
-> -I../include -I../grub-core/lib/libgcrypt-grub/src/
-> -D_FILE_OFFSET_BITS=3D64 -Os -Wall -W -Wshadow -Wpointer-arith -Wunde=
-f
-> -Wchar-subscripts -Wcomment -Wdeprecated-declarations
-> -Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-ar=
-gs
-> -Wformat-security -Wformat-y2k -Wimplicit
-> -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-brace=
-s
-> -Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type
-> -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs
-> -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label
-> -Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings
-> -Wnested-externs -Wstrict-prototypes -g -Wredundant-decls
-> -Wmissing-prototypes -Wmissing-declarations  -Wextra -Wattributes
-> -Wendif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch
-> -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
-> -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
-> -Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
-> -Wmissing-prototypes -Wmissing-declarations -Wformat=3D2 -march=3Di38=
-6 -m32
-> -mrtd -mregparm=3D3 -falign-jumps=3D1 -falign-loops=3D1 -falign-funct=
-ions=3D1
-> -freg-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow
-> -msoft-float -fno-dwarf2-cfi-asm -mno-stack-arg-probe
-> -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-stack-protect=
-or
-> -Wtrampolines -Werror   -ffreestanding   -MT
-> commands/i386/rdmsr_module-rdmsr.o -MD -MP -MF
-> commands/i386/.deps-core/rdmsr_module-rdmsr.Tpo -c -o
-> commands/i386/rdmsr_module-rdmsr.o `test -f 'commands/i386/rdmsr.c' |=
-|
-> echo './'`commands/i386/rdmsr.c
-> In file included from commands/i386/rdmsr.c:29:0:
-> ../include/grub/i386/rdmsr.h:27:29: error: no previous declaration fo=
-r
-> =E2=80=98grub_msr_read=E2=80=99 [-Werror=3Dmissing-declarations]
->  extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
->                              ^
-> cc1: all warnings being treated as errors
-> Makefile:39757: recipe for target 'commands/i386/rdmsr_module-rdmsr.o=
-'
-> failed
-> make[3]: *** [commands/i386/rdmsr_module-rdmsr.o] Error 1
-> make[3]: Leaving directory
-> '/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_=
-pc/grub-core'
-> Makefile:26391: recipe for target 'all' failed
-> make[2]: *** [all] Error 2
-> make[2]: Leaving directory
-> '/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_=
-pc/grub-core'
-> Makefile:11293: recipe for target 'all-recursive' failed
-> make[1]: *** [all-recursive] Error 1
-> make[1]: Leaving directory
-> '/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_=
-pc'
-> Makefile:3332: recipe for target 'all' failed
-> make: *** [all] Error 2
->
->
-> Any help or tip is appreciated.
-> I suspect I might be missing some dependencies that were not needed f=
-or
-> 2.02 but now are needed for 2.04 but I'm not sure.
-> So, thank you again.
->
->
-> Note: I know I should probably need to use a more recent distribution
-> suchs as Debian 9 (stretch) but I think it's better to report the
-> hipothetic bug here, you know, just in case.
->
-> Note: A quick search finds Jes=C3=BAs Di=C3=A9guez as the one who add=
-ed those msr
-> modules on February/March 2019 which their build seems to fail. I CC =
-him
-> too.
+Some older GCC versions produce following error when x86 MSR modules are =
+build:
 
-This is know issue. I will post a fix for it today.
+  In file included from commands/i386/rdmsr.c:29:0:
+  ../include/grub/i386/rdmsr.h:27:29: error: no previous prototype for =E2=
+=80=98grub_msr_read=E2=80=99 [-Werror=3Dmissing-prototypes]
+   extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
+                               ^
+  cc1: all warnings being treated as errors
 
-Thank you for report.
+This is due to incorrect use of extern keyword. So, replace it with
+static keyword.
 
-Daniel
+Additionally, fix incorrect coding style.
+
+Reported-by: Eric Snowberg <eric.snowberg@oracle.com>
+Reported-by: adrian15 <adrian15sgd@gmail.com>
+Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+ include/grub/i386/rdmsr.h | 3 ++-
+ include/grub/i386/wrmsr.h | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/include/grub/i386/rdmsr.h b/include/grub/i386/rdmsr.h
+index bddb7bbbb..c0a0c717a 100644
+--- a/include/grub/i386/rdmsr.h
++++ b/include/grub/i386/rdmsr.h
+@@ -24,7 +24,8 @@
+  *       Accessing a reserved or unimplemented MSR address results in a =
+GP#.
+  */
+=20
+-extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
++static inline grub_uint64_t
++grub_msr_read (grub_uint32_t msr_id)
+ {
+   grub_uint32_t low, high;
+=20
+diff --git a/include/grub/i386/wrmsr.h b/include/grub/i386/wrmsr.h
+index e14d7807f..dea60aed1 100644
+--- a/include/grub/i386/wrmsr.h
++++ b/include/grub/i386/wrmsr.h
+@@ -24,7 +24,8 @@
+  *       Accessing a reserved or unimplemented MSR address results in a =
+GP#.
+  */
+=20
+-extern inline void grub_msr_write(grub_uint32_t msr_id, grub_uint64_t ms=
+r_value)
++static inline void
++grub_msr_write(grub_uint32_t msr_id, grub_uint64_t msr_value)
+ {
+   grub_uint32_t low =3D msr_value, high =3D msr_value >> 32;
+=20
+--=20
+2.11.0
+
 
