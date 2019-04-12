@@ -1,71 +1,91 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hEpma-0006Bw-RY
-	for mharc-grub-devel@gnu.org; Fri, 12 Apr 2019 02:35:28 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:53303)
+	id 1hEqgg-0000zH-1P
+	for mharc-grub-devel@gnu.org; Fri, 12 Apr 2019 03:33:26 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:34788)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <adrian15sgd@gmail.com>) id 1hEpmY-00069e-5b
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 02:35:27 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hEqgd-0000yr-Mk
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 03:33:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <adrian15sgd@gmail.com>) id 1hEpmW-0001YX-T0
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 02:35:26 -0400
-Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432]:46310)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <adrian15sgd@gmail.com>)
-	id 1hEpmW-0001XV-Dj
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 02:35:24 -0400
-Received: by mail-wr1-x432.google.com with SMTP id t17so10348756wrw.13
-	for <grub-devel@gnu.org>; Thu, 11 Apr 2019 23:35:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:cc:references:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-language:content-transfer-encoding;
-	bh=n7V295KtVWs51TKprfJkfUSBqncg0/rMctbVoOr3oPA=;
-	b=P1YL8NOd1pRQQ4oM2ybxtjI3vi9YX1YqEVwlWVEol2TRDmDpnKHhzIs/VRKqUqY19c
-	WPNuq8VcVSH97YSgAcNdMcnkPRd4A0pTQNzGs1ydUHId3vYCPBUnZbazLywCfCsjpNe9
-	dp1B0X7+3Ge7nFDjxAYudQy5hgiE3Xw39kVTpUP6k03edrbqPuJA5K8ww71cwWfv3KBQ
-	Mdmd5A9t9fx8tS2UsEs7rqzkm7MHtQsA9nZvHVFTmyjT2jU6/w0/X7F6DklMSoh35z4U
-	Hnea/REywZgWvuxp/FVpskNV5V5sb3cpIrX4LfEBeNCV+m0pN7LUxuyz7v0jIYniopOO
-	+zOg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:cc:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-language
-	:content-transfer-encoding;
-	bh=n7V295KtVWs51TKprfJkfUSBqncg0/rMctbVoOr3oPA=;
-	b=PyAFkIRssXUZxcDOkkVO8hsKfmB/M1GO/EHlCCctmLgFNUjfW7NNQXK5nF3i1rNKqZ
-	NxC5iIHBMtATE2gTweIM3740vAPS4gWKsYk+4tbFuASvxPk7kMOtEvCCXkGRgYKRxhvd
-	Zacl41gsYCQd86BxGj6NicUsd0PdVxmcvPXfsZzM0E0zLLWwP4tQNF1qGAttnBPZ2WIl
-	UT58mmB7ovPCpz0JnMyOALrCWZTO65XTmsu1m0M1fYVLTz5SxH0AYIJ2c95/O9goX8dS
-	tJg4UPZpRwwwe2wCt88dePIIozRrtZbzAeFSfmSqfhkvbxYhB8PRHqml/wnhUSdGC0iN
-	r9LA==
-X-Gm-Message-State: APjAAAVDoEDvaMIoMeK6FqltNKZ0r+OKihW+kYecU46ApDPUkGfE2Q+b
-	mgbXN8q5PMCCLle8PIrkk2s=
-X-Google-Smtp-Source: APXvYqz2hNHX5lX/ife9mVqQW3Y2s3Jam5ftbF8ZcKcffHkAfHn5CcbjqSJZtbd4X0oHfmTOlmQ56Q==
-X-Received: by 2002:adf:f050:: with SMTP id t16mr29629460wro.198.1555050919383;
-	Thu, 11 Apr 2019 23:35:19 -0700 (PDT)
-Received: from [192.168.1.131] ([82.213.221.79])
-	by smtp.gmail.com with ESMTPSA id
-	61sm133435795wre.50.2019.04.11.23.35.17
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 11 Apr 2019 23:35:18 -0700 (PDT)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hEqgc-0007rp-Jc
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 03:33:23 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:52221)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1hEqgc-0007qy-Af
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 03:33:22 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hEqgY-000HQW-6t>; Fri, 12 Apr 2019 09:33:18 +0200
+Received: from p57bd9b6b.dip0.t-ipconnect.de ([87.189.155.107]
+	helo=[192.168.178.40]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hEqgX-000zty-Sz>; Fri, 12 Apr 2019 09:33:18 +0200
 Subject: Re: GRUB 2.04 RC01 does not build on Debian Jessie
-To: Christian Hesse <list@eworm.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	=?UTF-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	adrian15 <adrian15sgd@gmail.com>
+Cc: =?UTF-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
 References: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
-	<20190412075216.3ec0577e@leda>
-From: adrian15 <adrian15sgd@gmail.com>
-Message-ID: <a384459a-eeee-beef-64d7-b8418abd73cc@gmail.com>
-Date: Fri, 12 Apr 2019 08:35:16 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.4.0
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+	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
+	scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <0c463410-5391-7fe7-9dda-3f77d14175cf@physik.fu-berlin.de>
+Date: Fri, 12 Apr 2019 09:33:16 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.6.1
 MIME-Version: 1.0
-In-Reply-To: <20190412075216.3ec0577e@leda>
-Content-Type: text/plain; charset=windows-1252
-Content-Language: es
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::432
+In-Reply-To: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 87.189.155.107
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -77,30 +97,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Apr 2019 06:35:27 -0000
+X-List-Received-Date: Fri, 12 Apr 2019 07:33:24 -0000
 
-El 12/04/19 a las 07:52, Christian Hesse escribió:
-> adrian15 <adrian15sgd@gmail.com> on Fri, 2019/04/12 07:37:
->>  --target="i386-pe" \
-> 
-> No idea if it make a difference, but I guess this should read "i386-pc"?
-I am building like this since 2017 and I had no problem.
-Is i386-pe no longer an accepted target when using 2.04rc1 ?
+On 4/12/19 7:37 AM, adrian15 wrote:
+> ./configure \
+>  --enable-grub-mkfont \
+>  --with-platform="pc" \
+>  --target="i386-pe" \
+>  --prefix \
+>  "/path/to/sg2d_grub_installations/hybrid/"
+Try passing "--disable-werror" here.
 
-Here you can find the different target and platforms that I try to
-build:
-https://github.com/supergrub/supergrub/blob/grub2.04/grub-build-003-build-all#L83
-.
+Adrian
 
-I only reported here the "i386-pe target + pc platform" combination just
-to keep things simple.
-
-Everyone of my other target/platform combinations fail at the 'make'
-stage too.
-
-
-adrian15
 -- 
-Support free software. Donate to Super Grub Disk. Apoya el software
-libre. Dona a Super Grub Disk. http://www.supergrubdisk.org/donate/
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
