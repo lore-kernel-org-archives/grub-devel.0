@@ -1,91 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hEqgg-0000zH-1P
-	for mharc-grub-devel@gnu.org; Fri, 12 Apr 2019 03:33:26 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:34788)
+	id 1hEtci-00037O-Q3
+	for mharc-grub-devel@gnu.org; Fri, 12 Apr 2019 06:41:32 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:47659)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hEqgd-0000yr-Mk
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 03:33:24 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1hEtcg-00037E-KO
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 06:41:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hEqgc-0007rp-Jc
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 03:33:23 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:52221)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hEqgc-0007qy-Af
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 03:33:22 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hEqgY-000HQW-6t>; Fri, 12 Apr 2019 09:33:18 +0200
-Received: from p57bd9b6b.dip0.t-ipconnect.de ([87.189.155.107]
-	helo=[192.168.178.40]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hEqgX-000zty-Sz>; Fri, 12 Apr 2019 09:33:18 +0200
+	(envelope-from <dkiper@net-space.pl>) id 1hEtcf-0006BV-9A
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 06:41:30 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:35859)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hEtce-00069T-OI
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 06:41:29 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60800 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1903338AbfDLKlU convert rfc822-to-quoted-printable (ORCPT
+	<rfc822;grub-devel@gnu.org>); Fri, 12 Apr 2019 12:41:20 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Fri, 12 Apr 2019 12:41:17 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: adrian15 <adrian15sgd@gmail.com>
+Cc: The development of GRUB 2 <grub-devel@gnu.org>,
+	=?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
 Subject: Re: GRUB 2.04 RC01 does not build on Debian Jessie
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	adrian15 <adrian15sgd@gmail.com>
-Cc: =?UTF-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
+Message-ID: <20190412104117.gxowztz5r5ekdkid@tomti.i.net-space.pl>
 References: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <0c463410-5391-7fe7-9dda-3f77d14175cf@physik.fu-berlin.de>
-Date: Fri, 12 Apr 2019 09:33:16 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
 MIME-Version: 1.0
-In-Reply-To: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
 Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 87.189.155.107
+Content-Disposition: inline
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+In-Reply-To: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -97,22 +45,164 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Apr 2019 07:33:24 -0000
+X-List-Received-Date: Fri, 12 Apr 2019 10:41:32 -0000
 
-On 4/12/19 7:37 AM, adrian15 wrote:
+On Fri, Apr 12, 2019 at 07:37:47AM +0200, adrian15 wrote:
+>   I was able to build 2.02 back in the day in my Debian Jessie chroot=
+=2E
+> Now I am unable to build 2.04 RC01.
+>
+>   So basically what I do is:
+>
+> git clone git://git.savannah.gnu.org/grub.git mydir
+> cd mydir
+>
+> git reset --hard
+> git clean -f -d
+> git clean -f -x -d
+> # Checkout master so that we can pull last version
+> git checkout master
+> # Pull last version just in case we are requesting a new commit
+> # not found or our local copy of git
+> git pull
+> # Finally checkout the requested commit
+> git checkout "grub-2.04-rc1"
+> # prepare the locales
+>
+> ./linguas.sh
+>
+> ./bootstrap
+>
 > ./configure \
 >  --enable-grub-mkfont \
->  --with-platform="pc" \
->  --target="i386-pe" \
+>  --with-platform=3D"pc" \
+>  --target=3D"i386-pe" \
 >  --prefix \
 >  "/path/to/sg2d_grub_installations/hybrid/"
-Try passing "--disable-werror" here.
+>
+>
+>  make
+>
+>
+> make is the step that fails with this error:
+>
+>
+> gcc -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts
+> -Wcomment -Wdeprecated-declarations -Wdisabled-optimization
+> -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security
+> -Wformat-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-in=
+t
+> -Wmain -Wmissing-braces -Wmissing-format-attribute -Wmultichar
+> -Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare
+> -Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function
+> -Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variable
+> -Wwrite-strings -Wnested-externs -Wstrict-prototypes -g
+> -Wredundant-decls -Wmissing-prototypes -Wmissing-declarations  -Wextr=
+a
+> -Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast
+> -Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
+> -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
+> -Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
+> -Wmissing-prototypes -Wmissing-declarations -Wformat=3D2 -march=3Di38=
+6 -m32
+> -mrtd -mregparm=3D3 -falign-jumps=3D1 -falign-loops=3D1 -falign-funct=
+ions=3D1
+> -freg-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow
+> -msoft-float -fno-dwarf2-cfi-asm -mno-stack-arg-probe
+> -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-stack-protect=
+or
+> -Wtrampolines -Werror   -ffreestanding   -m32 -Wl,-melf_i386
+> -Wl,--build-id=3Dnone  -nostdlib -Wl,-N -Wl,-r,-d   -o file.module
+> commands/file_module-file.o commands/file_module-file32.o
+> commands/file_module-file64.o loader/i386/file_module-xen_file.o
+> loader/i386/file_module-xen_file32.o loader/i386/file_module-xen_file=
+64.o
+> gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W  -DGRUB_MACHINE_PCBIOS=3D1
+> -DGRUB_MACHINE=3DI386_PC -m32 -nostdinc -isystem
+> /usr/lib/gcc/i586-linux-gnu/4.9/include -I../include -I../include
+> -DGRUB_FILE=3D\"commands/i386/rdmsr.c\" -I. -I. -I.. -I.. -I../includ=
+e
+> -I../include -I../grub-core/lib/libgcrypt-grub/src/
+> -D_FILE_OFFSET_BITS=3D64 -Os -Wall -W -Wshadow -Wpointer-arith -Wunde=
+f
+> -Wchar-subscripts -Wcomment -Wdeprecated-declarations
+> -Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-ar=
+gs
+> -Wformat-security -Wformat-y2k -Wimplicit
+> -Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-brace=
+s
+> -Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type
+> -Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs
+> -Wunknown-pragmas -Wunused -Wunused-function -Wunused-label
+> -Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings
+> -Wnested-externs -Wstrict-prototypes -g -Wredundant-decls
+> -Wmissing-prototypes -Wmissing-declarations  -Wextra -Wattributes
+> -Wendif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch
+> -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
+> -Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
+> -Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
+> -Wmissing-prototypes -Wmissing-declarations -Wformat=3D2 -march=3Di38=
+6 -m32
+> -mrtd -mregparm=3D3 -falign-jumps=3D1 -falign-loops=3D1 -falign-funct=
+ions=3D1
+> -freg-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow
+> -msoft-float -fno-dwarf2-cfi-asm -mno-stack-arg-probe
+> -fno-asynchronous-unwind-tables -fno-unwind-tables -fno-stack-protect=
+or
+> -Wtrampolines -Werror   -ffreestanding   -MT
+> commands/i386/rdmsr_module-rdmsr.o -MD -MP -MF
+> commands/i386/.deps-core/rdmsr_module-rdmsr.Tpo -c -o
+> commands/i386/rdmsr_module-rdmsr.o `test -f 'commands/i386/rdmsr.c' |=
+|
+> echo './'`commands/i386/rdmsr.c
+> In file included from commands/i386/rdmsr.c:29:0:
+> ../include/grub/i386/rdmsr.h:27:29: error: no previous declaration fo=
+r
+> =E2=80=98grub_msr_read=E2=80=99 [-Werror=3Dmissing-declarations]
+>  extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
+>                              ^
+> cc1: all warnings being treated as errors
+> Makefile:39757: recipe for target 'commands/i386/rdmsr_module-rdmsr.o=
+'
+> failed
+> make[3]: *** [commands/i386/rdmsr_module-rdmsr.o] Error 1
+> make[3]: Leaving directory
+> '/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_=
+pc/grub-core'
+> Makefile:26391: recipe for target 'all' failed
+> make[2]: *** [all] Error 2
+> make[2]: Leaving directory
+> '/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_=
+pc/grub-core'
+> Makefile:11293: recipe for target 'all-recursive' failed
+> make[1]: *** [all-recursive] Error 1
+> make[1]: Leaving directory
+> '/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_=
+pc'
+> Makefile:3332: recipe for target 'all' failed
+> make: *** [all] Error 2
+>
+>
+> Any help or tip is appreciated.
+> I suspect I might be missing some dependencies that were not needed f=
+or
+> 2.02 but now are needed for 2.04 but I'm not sure.
+> So, thank you again.
+>
+>
+> Note: I know I should probably need to use a more recent distribution
+> suchs as Debian 9 (stretch) but I think it's better to report the
+> hipothetic bug here, you know, just in case.
+>
+> Note: A quick search finds Jes=C3=BAs Di=C3=A9guez as the one who add=
+ed those msr
+> modules on February/March 2019 which their build seems to fail. I CC =
+him
+> too.
 
-Adrian
+This is know issue. I will post a fix for it today.
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Thank you for report.
+
+Daniel
 
