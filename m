@@ -1,143 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hEaeM-0006Yi-1O
-	for mharc-grub-devel@gnu.org; Thu, 11 Apr 2019 10:25:58 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:59338)
+	id 1hEost-0000BH-VJ
+	for mharc-grub-devel@gnu.org; Fri, 12 Apr 2019 01:37:55 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:42933)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1hEaeI-0006Pt-Pr
-	for grub-devel@gnu.org; Thu, 11 Apr 2019 10:25:55 -0400
+	(envelope-from <adrian15sgd@gmail.com>) id 1hEosr-0000BA-ON
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:37:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <nvinson234@gmail.com>) id 1hEaeH-0001bM-Lb
-	for grub-devel@gnu.org; Thu, 11 Apr 2019 10:25:54 -0400
-Received: from mail-pf1-x444.google.com ([2607:f8b0:4864:20::444]:42793)
+	(envelope-from <adrian15sgd@gmail.com>) id 1hEosq-00087K-AA
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:37:53 -0400
+Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c]:51258)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <nvinson234@gmail.com>)
-	id 1hEaeH-0001ZQ-6a
-	for grub-devel@gnu.org; Thu, 11 Apr 2019 10:25:53 -0400
-Received: by mail-pf1-x444.google.com with SMTP id w25so3531152pfi.9
-	for <grub-devel@gnu.org>; Thu, 11 Apr 2019 07:25:45 -0700 (PDT)
+	(Exim 4.71) (envelope-from <adrian15sgd@gmail.com>)
+	id 1hEosq-00086e-12
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:37:52 -0400
+Received: by mail-wm1-x32c.google.com with SMTP id 4so9561664wmf.1
+	for <grub-devel@gnu.org>; Thu, 11 Apr 2019 22:37:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:references:from:openpgp:autocrypt:message-id:date
-	:user-agent:mime-version:in-reply-to;
-	bh=irjl7o4p6PSXQSezOkelZ6YcwKEe9Gdlsn9mzUxpfhg=;
-	b=qiYREhdq5WBAYB/rd4cxcGDe6Vh3hKZjMFatnhlY3ZTzoCyhdZ5KqmOAgSaerRDo6Q
-	E5r4kI3CCPRU6/CGubz+GFQcZiAda9u5Z7JHtuiyy7owG5mMG76EmqghQK02awnwvXup
-	5Qv/NDPtLtVDNcrLKY88d1SFhKSbiHgPfuRBhnC8FPKefGI3pMdd/vXdooU7d7HHr7VU
-	xUE26xFWk3l55CtnM7DA7jSH7QwXPo7HBZ3FHHcCY4i31M/KPTuMRnzyPZmhvImDEAK4
-	z5nDBAb7qas2NGlEOnxcE/BP/KQkeqfwkJixymDkYe4lufDso9RvOljpNZUbhsiORl0X
-	uBnw==
+	h=to:from:subject:cc:message-id:date:user-agent:mime-version
+	:content-language:content-transfer-encoding;
+	bh=TziMPVJTCyki62sqp4SPUo1kJKJYP8lY91dBfQV+m6U=;
+	b=NzynX4vSa4Pr5QlJAVnIKpzNfMcipp2tbTDvRV2cv6sWX7BZYhXb0Bi2rZHv1ong+k
+	VcNIC+1P2t0vsicFvFjVRlIJ9StJQVmeE0HOOFSCPSuQtgtOi6BrcC7kozy7xbB9z788
+	O+WvVA0fHG3+x/5BZIBHx804CNS3H12kNuB+A02142wwE1I0D5ttacc+1YQzSB0shVH3
+	O5L8Q3hzxV92OuY+PeKNRZZmndL/bUw9qJvoBtjsF6cIDKbpzJi/XeoS52M5Q7Isu5ep
+	Yaxn/MZuUnMyobdJSHv0k1Lh0akEQZMgpiX5gc/2eNfYe059eqrGQE6sehw+ZCYM5IZI
+	3eLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:from:openpgp:autocrypt
-	:message-id:date:user-agent:mime-version:in-reply-to;
-	bh=irjl7o4p6PSXQSezOkelZ6YcwKEe9Gdlsn9mzUxpfhg=;
-	b=i5VSvB94bzzh/f0Wwa4epjlfy33jhGv6irOzC0bNBGe+8aDbOhfYlf8TJmDk13sV3w
-	SHVeVXX/JFzMCLaCeQ61+BNTYt8pDdE4o3b//hksR6CK+S/LPWOaZsd6oP4pzmjFoq8a
-	kK8ijmJ9fktjiVlrIisdyaCVVBO7ix5iKCct9wKMSmsMrz/NsbNBkEq/Jv0b5cH/tIWA
-	mm3a+3RLcVQnVwW8EPCMP2DjzNJyyyObJCXocxRfI77JWGplLkUNNUVZlSchmRUQPKR6
-	Dwx1vjBP8QAF3SFge3BwdWCDPsLaguDEtA5NVdym5U+M4FYh0Izb0L3iumphnj+Dmej+
-	cffg==
-X-Gm-Message-State: APjAAAW2uDBC5TTY5ghXkWJZ7MVBBHjbxHdF1AFM4+zTI+hhi4X3JW/s
-	P+OJcE91euD1RW1BOWNhtU/slVz2
-X-Google-Smtp-Source: APXvYqy68ByYInhk1EB5ElfMepEaZZr7hZ0pwhsanAJX+6PlznqZUIThIHNt7rL4MQm2DwdmiM6agw==
-X-Received: by 2002:a62:4d43:: with SMTP id a64mr50787263pfb.157.1554992744138;
-	Thu, 11 Apr 2019 07:25:44 -0700 (PDT)
-Received: from ?IPv6:2602:ae:155c:6600:aab2:3f60:7b78:3c19?
-	([2602:ae:155c:6600:aab2:3f60:7b78:3c19])
-	by smtp.googlemail.com with ESMTPSA id
-	b14sm55376682pfi.92.2019.04.11.07.25.42 for <grub-devel@gnu.org>
+	h=x-gm-message-state:to:from:subject:cc:message-id:date:user-agent
+	:mime-version:content-language:content-transfer-encoding;
+	bh=TziMPVJTCyki62sqp4SPUo1kJKJYP8lY91dBfQV+m6U=;
+	b=jFvSx08ogxAZzavLaR2ZeOdZi+VPzMfLoZYvlMRlHYXXB1pdHQb5mh8a92Q9NWkB/7
+	7iPwhuJX+TiZ9C0eCanVczB3mEAtHz6IBy9MpfEfUFS/1qxFprnBWdOL1MS0oanguyIj
+	B8D5GZhlXdx0x9QbxpipP5f5K3t30lvOi9e8m87XsweAjPz6ewTdz8/HU1NfmjlZHKXq
+	sZBRV1K6wKNUcAuUy7ksxIRt7UypwnsVRsOEf+mD2Wh9b4XNat6Nejtjt+ZctZFm+itT
+	cYrmzV0K4vuGwUzYx3WWZE7vFvOjIQogos6t3I/w7d0xzIp7e7ludmbwT1pcEuDXjtDd
+	QolQ==
+X-Gm-Message-State: APjAAAXqGlAlJwqkCMGNPgw3FJbyXpKRKg/ffxldPt2NjyqeaDaRYRS4
+	cqOcaKfNqabMpMHyOqdfJYg=
+X-Google-Smtp-Source: APXvYqwrrkSSqfFplrpGdFr7GOGe0hh6i1+qLtj1JUWn3HOi3cUn8hytmoV+I+FF81FAWHPb9X2uvw==
+X-Received: by 2002:a1c:5459:: with SMTP id p25mr9126850wmi.20.1555047469847; 
+	Thu, 11 Apr 2019 22:37:49 -0700 (PDT)
+Received: from [192.168.1.131] ([82.213.221.79])
+	by smtp.gmail.com with ESMTPSA id y17sm7462366wma.8.2019.04.11.22.37.48
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 11 Apr 2019 07:25:42 -0700 (PDT)
-Subject: Re: [PATCH v2] Optimization calculation expression of FOR_MODULES(var)
-To: grub-devel@gnu.org
-References: <1554971987-44519-1-git-send-email-printer.wx@aliyun.com>
-From: Nick Vinson <nvinson234@gmail.com>
-Openpgp: preference=signencrypt
-Autocrypt: addr=nvinson234@gmail.com; prefer-encrypt=mutual; keydata=
-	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
-Message-ID: <706f503c-9c43-891d-6459-1954c8a4206a@gmail.com>
-Date: Thu, 11 Apr 2019 07:25:35 -0700
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
+	Thu, 11 Apr 2019 22:37:48 -0700 (PDT)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+From: adrian15 <adrian15sgd@gmail.com>
+Subject: GRUB 2.04 RC01 does not build on Debian Jessie
+Cc: =?UTF-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
+Message-ID: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
+Date: Fri, 12 Apr 2019 07:37:47 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.4.0
 MIME-Version: 1.0
-In-Reply-To: <1554971987-44519-1-git-send-email-printer.wx@aliyun.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature";
-	boundary="r06gTCIrZ4roPjsYoLVGjSyYvNcccCJep"
+Content-Type: text/plain; charset=utf-8
+Content-Language: es
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4864:20::444
+X-Received-From: 2a00:1450:4864:20::32c
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -149,125 +71,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Apr 2019 14:25:56 -0000
+X-List-Received-Date: Fri, 12 Apr 2019 05:37:55 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---r06gTCIrZ4roPjsYoLVGjSyYvNcccCJep
-Content-Type: multipart/mixed; boundary="VJGsX2s9NDM2FjjmlTTADjMhSh3VutTdA";
- protected-headers="v1"
-From: Nick Vinson <nvinson234@gmail.com>
-To: grub-devel@gnu.org
-Message-ID: <706f503c-9c43-891d-6459-1954c8a4206a@gmail.com>
-Subject: Re: [PATCH v2] Optimization calculation expression of
- FOR_MODULES(var)
-References: <1554971987-44519-1-git-send-email-printer.wx@aliyun.com>
-In-Reply-To: <1554971987-44519-1-git-send-email-printer.wx@aliyun.com>
+  I was able to build 2.02 back in the day in my Debian Jessie chroot.
+Now I am unable to build 2.04 RC01.
 
---VJGsX2s9NDM2FjjmlTTADjMhSh3VutTdA
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
+  So basically what I do is:
 
-You cannot remove sizeof(A) from the expression, as doing so may cause
-the updated expression to compute a different answer.
+git clone git://git.savannah.gnu.org/grub.git mydir
+cd mydir
 
-Consider ((H*)var)->size =3D 64, B =3D 32, and A =3D 64.
+git reset --hard
+git clean -f -d
+git clean -f -x -d
+# Checkout master so that we can pull last version
+git checkout master
+# Pull last version just in case we are requesting a new commit
+# not found or our local copy of git
+git pull
+# Finally checkout the requested commit
+git checkout "grub-2.04-rc1"
+# prepare the locales
 
-In the original form, you have the expression (64 + 64 - 1) / 64 * 64 /
-32 which equals 2.
-In your proposal, you have the expression (64 + 64 - 1) / 32 which equals=
- 3.
+./linguas.sh
 
-This could result in incorrect behavior later on.  If I were Daniel, I
-would want to see something that shows the change in behavior does not
-result in incorrect behavior.
+./bootstrap
 
-Regards,
-Nicholas Vinson
-
-On 4/11/19 1:39 AM, Milo Wenxiang Niu wrote:
-> From: Milo Wenxiang X Niu <printer.wx@aliyun.com>
->=20
-> It's just to remove the common factor: "sizeof (grub_addr_t)"  from the=
- numerator and denominator of the fractional expression of next var.
-> Let me explain it:
-> Shortly:
-> 	H: struct grub_module_header ;
-> 	B: grub_uint32_t ;
-> 	A: grub_addr_t;
->=20
-> Thus, original expression can be expressed as:
-> 	var =3D (H *)((B*)var) + ( offset_exp ))
-> ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
->              (((H*)var)->size + sizeof(A) - 1)    sizeof(A)  |
-> offset_exp =3D --------------------------------- * ----------- |
->                       sizeof(A)                   sizeof(B)  |
-> ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-> Remove the common factor "sizeof(A)" of fractional offset_exp, we got t=
-he result.
-> offset_exp_new =3D ((H*)->size + sizeof(A) - 1) / sizeof(B)
-> 			   =3D ((struct grub_module_header *) var)->size + sizeof (grub_addr=
-_t) -1) / sizeof (grub_uint32_t)
->=20
-> so:
-> var =3D(H *)(((B*)var) + ( (((H*)var)->size + sizeof(A) - 1) / sizeof(B=
-) ))
-> That's what I do.
->=20
-> Still, the new offset express is meaningfull:
->     *numerator: ((struct grub_module_header *) var)->size + sizeof (gru=
-b_addr_t) -1)
-> 		it present the offset value united by byte.
-> 	*denominator: sizeof (grub_uint32_t)
-> 		it's means "struct grub_module_header" aligned by sizeof(grub_uint32_=
-t)
-> ---
->  include/grub/kernel.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/include/grub/kernel.h b/include/grub/kernel.h
-> index 133a37c..b257224 100644
-> --- a/include/grub/kernel.h
-> +++ b/include/grub/kernel.h
-> @@ -104,7 +104,7 @@ extern grub_addr_t EXPORT_VAR (grub_modbase);
->    var && (grub_addr_t) var \
->      < (grub_modbase + (((struct grub_module_info *) grub_modbase)->siz=
-e));    \
->    var =3D (struct grub_module_header *)					\
-> -    (((grub_uint32_t *) var) + ((((struct grub_module_header *) var)->=
-size + sizeof (grub_addr_t) - 1) / sizeof (grub_addr_t)) * (sizeof (grub_=
-addr_t) / sizeof (grub_uint32_t))))
-> +    (((grub_uint32_t *) var) + ((((struct grub_module_header *) var)->=
-size + sizeof (grub_addr_t) - 1) / sizeof (grub_uint32_t))))
-> =20
->  grub_addr_t grub_modules_get_end (void);
-> =20
->=20
+./configure \
+ --enable-grub-mkfont \
+ --with-platform="pc" \
+ --target="i386-pe" \
+ --prefix \
+ "/path/to/sg2d_grub_installations/hybrid/"
 
 
---VJGsX2s9NDM2FjjmlTTADjMhSh3VutTdA--
+ make
 
---r06gTCIrZ4roPjsYoLVGjSyYvNcccCJep
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
 
------BEGIN PGP SIGNATURE-----
+make is the step that fails with this error:
 
-iQIzBAEBCAAdFiEE18QFYzlwGKI8bhHQAGpoeGzkaOIFAlyvTmUACgkQAGpoeGzk
-aOLzbRAAjFZIPwViRtUzO96zglgYTGF5NQnYG3YM5xWwoinT352Tm0W6+PW5cbiN
-eP4DUGiPoEH9VHiOfEdk2aaRt56qliNJekHtZO8Kkq5Qrge0aPK+w/20gIf4Z/HP
-MMw9jUzBP5rEw2gy5IQmQYKtX0JUuQtImi1yO4pPLxONB0DVZO10QSyoMRWmQejp
-jb+y5JZDs1+2v/RimDEruvzb1tvzpxrQ3cEjNxK2Wx7KivNnsVb7Sf5zXn3aK2us
-/MEapMEg7ZiN2YGSB2/f/3ud+Jp4Hc8ltQRELIhyY3ZzxpceUou5nFekhMbj3xkp
-yQTyD+kk+z+xhHBYU06q4cAFucNU51lkJC6/aPdIwVZZpowyeEk+uYzEb4q5TCz2
-k3Ysf13dr6xyvI8+N4twu9us+gn5Ri9L0ZCMWv5Ci3IawAtGbAi3XABocIlu0z45
-VDP3EiMyahHO4mvzvrkKrytfVpfZEUBkHnx22xTzb65Dx0rgkFBp+Sc9Rx9s2/kh
-Hrr4ZbPVPn8WPuPfJGrwDIYbQqoGHoYDK5XlfLJgRyY9VS2kzTIwYRYtg7UDN9FW
-ob6eBGfiObqQjns9VaqHNMFftuwP9q5lxu1mMNyZK9V/ipaw/u3tEbyTYQQxBTLU
-MuyEBFMpFiwvZIITPcypSWCD9CQZuBY6F8WAxupAftFSHpAQ1OE=
-=NqHi
------END PGP SIGNATURE-----
 
---r06gTCIrZ4roPjsYoLVGjSyYvNcccCJep--
+gcc -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts
+-Wcomment -Wdeprecated-declarations -Wdisabled-optimization
+-Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security
+-Wformat-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int
+-Wmain -Wmissing-braces -Wmissing-format-attribute -Wmultichar
+-Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare
+-Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function
+-Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variable
+-Wwrite-strings -Wnested-externs -Wstrict-prototypes -g
+-Wredundant-decls -Wmissing-prototypes -Wmissing-declarations  -Wextra
+-Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast
+-Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
+-Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
+-Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
+-Wmissing-prototypes -Wmissing-declarations -Wformat=2 -march=i386 -m32
+-mrtd -mregparm=3 -falign-jumps=1 -falign-loops=1 -falign-functions=1
+-freg-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow
+-msoft-float -fno-dwarf2-cfi-asm -mno-stack-arg-probe
+-fno-asynchronous-unwind-tables -fno-unwind-tables -fno-stack-protector
+-Wtrampolines -Werror   -ffreestanding   -m32 -Wl,-melf_i386
+-Wl,--build-id=none  -nostdlib -Wl,-N -Wl,-r,-d   -o file.module
+commands/file_module-file.o commands/file_module-file32.o
+commands/file_module-file64.o loader/i386/file_module-xen_file.o
+loader/i386/file_module-xen_file32.o loader/i386/file_module-xen_file64.o
+gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W  -DGRUB_MACHINE_PCBIOS=1
+-DGRUB_MACHINE=I386_PC -m32 -nostdinc -isystem
+/usr/lib/gcc/i586-linux-gnu/4.9/include -I../include -I../include
+-DGRUB_FILE=\"commands/i386/rdmsr.c\" -I. -I. -I.. -I.. -I../include
+-I../include -I../grub-core/lib/libgcrypt-grub/src/
+-D_FILE_OFFSET_BITS=64 -Os -Wall -W -Wshadow -Wpointer-arith -Wundef
+-Wchar-subscripts -Wcomment -Wdeprecated-declarations
+-Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args
+-Wformat-security -Wformat-y2k -Wimplicit
+-Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces
+-Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type
+-Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs
+-Wunknown-pragmas -Wunused -Wunused-function -Wunused-label
+-Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings
+-Wnested-externs -Wstrict-prototypes -g -Wredundant-decls
+-Wmissing-prototypes -Wmissing-declarations  -Wextra -Wattributes
+-Wendif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch
+-Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
+-Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
+-Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
+-Wmissing-prototypes -Wmissing-declarations -Wformat=2 -march=i386 -m32
+-mrtd -mregparm=3 -falign-jumps=1 -falign-loops=1 -falign-functions=1
+-freg-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow
+-msoft-float -fno-dwarf2-cfi-asm -mno-stack-arg-probe
+-fno-asynchronous-unwind-tables -fno-unwind-tables -fno-stack-protector
+-Wtrampolines -Werror   -ffreestanding   -MT
+commands/i386/rdmsr_module-rdmsr.o -MD -MP -MF
+commands/i386/.deps-core/rdmsr_module-rdmsr.Tpo -c -o
+commands/i386/rdmsr_module-rdmsr.o `test -f 'commands/i386/rdmsr.c' ||
+echo './'`commands/i386/rdmsr.c
+In file included from commands/i386/rdmsr.c:29:0:
+../include/grub/i386/rdmsr.h:27:29: error: no previous declaration for
+‘grub_msr_read’ [-Werror=missing-declarations]
+ extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
+                             ^
+cc1: all warnings being treated as errors
+Makefile:39757: recipe for target 'commands/i386/rdmsr_module-rdmsr.o'
+failed
+make[3]: *** [commands/i386/rdmsr_module-rdmsr.o] Error 1
+make[3]: Leaving directory
+'/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_pc/grub-core'
+Makefile:26391: recipe for target 'all' failed
+make[2]: *** [all] Error 2
+make[2]: Leaving directory
+'/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_pc/grub-core'
+Makefile:11293: recipe for target 'all-recursive' failed
+make[1]: *** [all-recursive] Error 1
+make[1]: Leaving directory
+'/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_pc'
+Makefile:3332: recipe for target 'all' failed
+make: *** [all] Error 2
+
+
+Any help or tip is appreciated.
+I suspect I might be missing some dependencies that were not needed for
+2.02 but now are needed for 2.04 but I'm not sure.
+So, thank you again.
+
+
+Note: I know I should probably need to use a more recent distribution
+suchs as Debian 9 (stretch) but I think it's better to report the
+hipothetic bug here, you know, just in case.
+
+Note: A quick search finds Jesús Diéguez as the one who added those msr
+modules on February/March 2019 which their build seems to fail. I CC him
+too.
+
+adrian15
+-- 
+Support free software. Donate to Super Grub Disk. Apoya el software
+libre. Dona a Super Grub Disk. http://www.supergrubdisk.org/donate/
 
