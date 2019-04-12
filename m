@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hEost-0000BH-VJ
-	for mharc-grub-devel@gnu.org; Fri, 12 Apr 2019 01:37:55 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:42933)
+	id 1hEp70-00054s-MY
+	for mharc-grub-devel@gnu.org; Fri, 12 Apr 2019 01:52:30 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:45633)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <adrian15sgd@gmail.com>) id 1hEosr-0000BA-ON
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:37:55 -0400
+	(envelope-from <list@eworm.de>) id 1hEp6y-00054j-NK
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:52:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <adrian15sgd@gmail.com>) id 1hEosq-00087K-AA
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:37:53 -0400
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c]:51258)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <adrian15sgd@gmail.com>)
-	id 1hEosq-00086e-12
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:37:52 -0400
-Received: by mail-wm1-x32c.google.com with SMTP id 4so9561664wmf.1
-	for <grub-devel@gnu.org>; Thu, 11 Apr 2019 22:37:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=to:from:subject:cc:message-id:date:user-agent:mime-version
-	:content-language:content-transfer-encoding;
-	bh=TziMPVJTCyki62sqp4SPUo1kJKJYP8lY91dBfQV+m6U=;
-	b=NzynX4vSa4Pr5QlJAVnIKpzNfMcipp2tbTDvRV2cv6sWX7BZYhXb0Bi2rZHv1ong+k
-	VcNIC+1P2t0vsicFvFjVRlIJ9StJQVmeE0HOOFSCPSuQtgtOi6BrcC7kozy7xbB9z788
-	O+WvVA0fHG3+x/5BZIBHx804CNS3H12kNuB+A02142wwE1I0D5ttacc+1YQzSB0shVH3
-	O5L8Q3hzxV92OuY+PeKNRZZmndL/bUw9qJvoBtjsF6cIDKbpzJi/XeoS52M5Q7Isu5ep
-	Yaxn/MZuUnMyobdJSHv0k1Lh0akEQZMgpiX5gc/2eNfYe059eqrGQE6sehw+ZCYM5IZI
-	3eLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:to:from:subject:cc:message-id:date:user-agent
-	:mime-version:content-language:content-transfer-encoding;
-	bh=TziMPVJTCyki62sqp4SPUo1kJKJYP8lY91dBfQV+m6U=;
-	b=jFvSx08ogxAZzavLaR2ZeOdZi+VPzMfLoZYvlMRlHYXXB1pdHQb5mh8a92Q9NWkB/7
-	7iPwhuJX+TiZ9C0eCanVczB3mEAtHz6IBy9MpfEfUFS/1qxFprnBWdOL1MS0oanguyIj
-	B8D5GZhlXdx0x9QbxpipP5f5K3t30lvOi9e8m87XsweAjPz6ewTdz8/HU1NfmjlZHKXq
-	sZBRV1K6wKNUcAuUy7ksxIRt7UypwnsVRsOEf+mD2Wh9b4XNat6Nejtjt+ZctZFm+itT
-	cYrmzV0K4vuGwUzYx3WWZE7vFvOjIQogos6t3I/w7d0xzIp7e7ludmbwT1pcEuDXjtDd
-	QolQ==
-X-Gm-Message-State: APjAAAXqGlAlJwqkCMGNPgw3FJbyXpKRKg/ffxldPt2NjyqeaDaRYRS4
-	cqOcaKfNqabMpMHyOqdfJYg=
-X-Google-Smtp-Source: APXvYqwrrkSSqfFplrpGdFr7GOGe0hh6i1+qLtj1JUWn3HOi3cUn8hytmoV+I+FF81FAWHPb9X2uvw==
-X-Received: by 2002:a1c:5459:: with SMTP id p25mr9126850wmi.20.1555047469847; 
-	Thu, 11 Apr 2019 22:37:49 -0700 (PDT)
-Received: from [192.168.1.131] ([82.213.221.79])
-	by smtp.gmail.com with ESMTPSA id y17sm7462366wma.8.2019.04.11.22.37.48
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 11 Apr 2019 22:37:48 -0700 (PDT)
-To: The development of GRUB 2 <grub-devel@gnu.org>
-From: adrian15 <adrian15sgd@gmail.com>
-Subject: GRUB 2.04 RC01 does not build on Debian Jessie
-Cc: =?UTF-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
-Message-ID: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
-Date: Fri, 12 Apr 2019 07:37:47 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.4.0
+	(envelope-from <list@eworm.de>) id 1hEp6x-0003t3-Oa
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:52:28 -0400
+Received: from mx.mylinuxtime.de ([195.201.174.144]:47262)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <list@eworm.de>) id 1hEp6x-0003qe-2Q
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:52:27 -0400
+Received: from leda (unknown [IPv6:2001:470:99c1:714:e078:5e8f:bc9c:af22])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx.mylinuxtime.de (Postfix) with ESMTPSA id 031C5106C8D;
+	Fri, 12 Apr 2019 07:52:22 +0200 (CEST)
+DKIM-Filter: OpenDKIM Filter v2.10.3 mx.mylinuxtime.de 031C5106C8D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eworm.de; s=mail;
+	t=1555048343; bh=txg2aYzypvaZB9qIL7ZoJniZaJY0rHpR1jJuWl8V4Ro=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=nHHahmvUR4Nm0h+m6SYS8MZWc1oiXlaKr/+cm1NFxQpIAc5oI3JO6gY/55XWqF/pb
+	Is4K1iYaCzbUNZiMTOAJcjFhfgofJGLxly6kSSmiP8abaOwUQAGMlyoB4DAAiZAViX
+	tQwqEm4NpTLf1Gre4O7qEAnzZszWcoypwgZkQ5FE=
+Date: Fri, 12 Apr 2019 07:52:16 +0200
+From: Christian Hesse <list@eworm.de>
+To: adrian15 <adrian15sgd@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, =?UTF-8?B?SmVzw7pz?=
+	=?UTF-8?B?IERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
+Subject: Re: GRUB 2.04 RC01 does not build on Debian Jessie
+Message-ID: <20190412075216.3ec0577e@leda>
+In-Reply-To: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
+References: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
+X-Mailer: Claws Mail 3.17.3 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
+	|\QFlOg>\Bt!b#{;
+	dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
+	ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
+Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Language: es
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::32c
+Content-Type: multipart/signed; boundary="Sig_/tcKyC5uvTzgRqepdCg+EQGE";
+	protocol="application/pgp-signature"; micalg=pgp-sha256
+Authentication-Results: mx.mylinuxtime.de;
+	auth=pass smtp.auth=mail@eworm.de smtp.mailfrom=list@eworm.de
+X-Rspamd-Server: mx
+X-Stat-Signature: ko37tkqopxkkfz9iazicm5eguuhm6s7i
+X-Rspamd-Queue-Id: 031C5106C8D
+X-Spamd-Result: default: False [-4.48 / 15.00]; ARC_NA(0.00)[];
+	FROM_HAS_DN(0.00)[]; RCPT_COUNT_THREE(0.00)[3];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_GOOD(-0.20)[multipart/signed,text/plain];
+	TO_DN_ALL(0.00)[]; NEURAL_HAM(-2.78)[-0.926,0];
+	SIGNED_PGP(-2.00)[]; FREEMAIL_TO(0.00)[gmail.com];
+	RCVD_COUNT_ZERO(0.00)[0]; FROM_EQ_ENVFROM(0.00)[];
+	MID_RHS_NOT_FQDN(0.50)[];
+	ASN(0.00)[asn:6939, ipnet:2001:470::/32, country:US];
+	RCVD_TLS_ALL(0.00)[]
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 195.201.174.144
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,139 +71,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Apr 2019 05:37:55 -0000
+X-List-Received-Date: Fri, 12 Apr 2019 05:52:29 -0000
 
-  I was able to build 2.02 back in the day in my Debian Jessie chroot.
-Now I am unable to build 2.04 RC01.
+--Sig_/tcKyC5uvTzgRqepdCg+EQGE
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-  So basically what I do is:
+adrian15 <adrian15sgd@gmail.com> on Fri, 2019/04/12 07:37:
+>  --target=3D"i386-pe" \
 
-git clone git://git.savannah.gnu.org/grub.git mydir
-cd mydir
+No idea if it make a difference, but I guess this should read "i386-pc"?
+--=20
+main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
+"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
++];)
+putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
 
-git reset --hard
-git clean -f -d
-git clean -f -x -d
-# Checkout master so that we can pull last version
-git checkout master
-# Pull last version just in case we are requesting a new commit
-# not found or our local copy of git
-git pull
-# Finally checkout the requested commit
-git checkout "grub-2.04-rc1"
-# prepare the locales
+--Sig_/tcKyC5uvTzgRqepdCg+EQGE
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
 
-./linguas.sh
+-----BEGIN PGP SIGNATURE-----
 
-./bootstrap
+iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAlywJ5AACgkQiUUh18yA
+9HYImggAphSYw3OZwPl7rIaY/1y7n0/SSIOmHTqsPT+y5lBuj/JkI7oxRym5JQGd
+Nc3cfU6l6ExfmU4xi70R4MDFhxt0tF2gb1RRPhuxCPc5Is1HGdCtusWfuXaFA3FE
+VHJADvDDf1weM/2ootx7fL/EWdpb5fa+ZCqhH3bT13WbY/CaSewewFuC5vNsdTrI
+FDd13yMlQ+wolhUcHy7EoK1M7dlCDXrEWwLsBD7G7vBe7XPDkuGI8fR0/u//ZLDY
+4FN2ObRrbi3pOWHbEBDrjhtQSM5JJFsH/KWsdBfV50iI8VuaDIN4a4uDDWv4yIaS
+HgrKGf+2HkOtxmqdu/h7SZbaoMLTSA==
+=ga4+
+-----END PGP SIGNATURE-----
 
-./configure \
- --enable-grub-mkfont \
- --with-platform="pc" \
- --target="i386-pe" \
- --prefix \
- "/path/to/sg2d_grub_installations/hybrid/"
-
-
- make
-
-
-make is the step that fails with this error:
-
-
-gcc -Os -Wall -W -Wshadow -Wpointer-arith -Wundef -Wchar-subscripts
--Wcomment -Wdeprecated-declarations -Wdisabled-optimization
--Wdiv-by-zero -Wfloat-equal -Wformat-extra-args -Wformat-security
--Wformat-y2k -Wimplicit -Wimplicit-function-declaration -Wimplicit-int
--Wmain -Wmissing-braces -Wmissing-format-attribute -Wmultichar
--Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare
--Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function
--Wunused-label -Wunused-parameter -Wunused-value  -Wunused-variable
--Wwrite-strings -Wnested-externs -Wstrict-prototypes -g
--Wredundant-decls -Wmissing-prototypes -Wmissing-declarations  -Wextra
--Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast
--Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
--Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
--Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
--Wmissing-prototypes -Wmissing-declarations -Wformat=2 -march=i386 -m32
--mrtd -mregparm=3 -falign-jumps=1 -falign-loops=1 -falign-functions=1
--freg-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow
--msoft-float -fno-dwarf2-cfi-asm -mno-stack-arg-probe
--fno-asynchronous-unwind-tables -fno-unwind-tables -fno-stack-protector
--Wtrampolines -Werror   -ffreestanding   -m32 -Wl,-melf_i386
--Wl,--build-id=none  -nostdlib -Wl,-N -Wl,-r,-d   -o file.module
-commands/file_module-file.o commands/file_module-file32.o
-commands/file_module-file64.o loader/i386/file_module-xen_file.o
-loader/i386/file_module-xen_file32.o loader/i386/file_module-xen_file64.o
-gcc -DHAVE_CONFIG_H -I. -I..  -Wall -W  -DGRUB_MACHINE_PCBIOS=1
--DGRUB_MACHINE=I386_PC -m32 -nostdinc -isystem
-/usr/lib/gcc/i586-linux-gnu/4.9/include -I../include -I../include
--DGRUB_FILE=\"commands/i386/rdmsr.c\" -I. -I. -I.. -I.. -I../include
--I../include -I../grub-core/lib/libgcrypt-grub/src/
--D_FILE_OFFSET_BITS=64 -Os -Wall -W -Wshadow -Wpointer-arith -Wundef
--Wchar-subscripts -Wcomment -Wdeprecated-declarations
--Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-args
--Wformat-security -Wformat-y2k -Wimplicit
--Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces
--Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type
--Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs
--Wunknown-pragmas -Wunused -Wunused-function -Wunused-label
--Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings
--Wnested-externs -Wstrict-prototypes -g -Wredundant-decls
--Wmissing-prototypes -Wmissing-declarations  -Wextra -Wattributes
--Wendif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch
--Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
--Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
--Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
--Wmissing-prototypes -Wmissing-declarations -Wformat=2 -march=i386 -m32
--mrtd -mregparm=3 -falign-jumps=1 -falign-loops=1 -falign-functions=1
--freg-struct-return -mno-mmx -mno-sse -mno-sse2 -mno-sse3 -mno-3dnow
--msoft-float -fno-dwarf2-cfi-asm -mno-stack-arg-probe
--fno-asynchronous-unwind-tables -fno-unwind-tables -fno-stack-protector
--Wtrampolines -Werror   -ffreestanding   -MT
-commands/i386/rdmsr_module-rdmsr.o -MD -MP -MF
-commands/i386/.deps-core/rdmsr_module-rdmsr.Tpo -c -o
-commands/i386/rdmsr_module-rdmsr.o `test -f 'commands/i386/rdmsr.c' ||
-echo './'`commands/i386/rdmsr.c
-In file included from commands/i386/rdmsr.c:29:0:
-../include/grub/i386/rdmsr.h:27:29: error: no previous declaration for
-‘grub_msr_read’ [-Werror=missing-declarations]
- extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
-                             ^
-cc1: all warnings being treated as errors
-Makefile:39757: recipe for target 'commands/i386/rdmsr_module-rdmsr.o'
-failed
-make[3]: *** [commands/i386/rdmsr_module-rdmsr.o] Error 1
-make[3]: Leaving directory
-'/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_pc/grub-core'
-Makefile:26391: recipe for target 'all' failed
-make[2]: *** [all] Error 2
-make[2]: Leaving directory
-'/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_pc/grub-core'
-Makefile:11293: recipe for target 'all-recursive' failed
-make[1]: *** [all-recursive] Error 1
-make[1]: Leaving directory
-'/home/rescatuxs/gnu/sgd/git/supergrub2/sg2d_grub_builds/hybrid_i386_pc'
-Makefile:3332: recipe for target 'all' failed
-make: *** [all] Error 2
-
-
-Any help or tip is appreciated.
-I suspect I might be missing some dependencies that were not needed for
-2.02 but now are needed for 2.04 but I'm not sure.
-So, thank you again.
-
-
-Note: I know I should probably need to use a more recent distribution
-suchs as Debian 9 (stretch) but I think it's better to report the
-hipothetic bug here, you know, just in case.
-
-Note: A quick search finds Jesús Diéguez as the one who added those msr
-modules on February/March 2019 which their build seems to fail. I CC him
-too.
-
-adrian15
--- 
-Support free software. Donate to Super Grub Disk. Apoya el software
-libre. Dona a Super Grub Disk. http://www.supergrubdisk.org/donate/
+--Sig_/tcKyC5uvTzgRqepdCg+EQGE--
 
