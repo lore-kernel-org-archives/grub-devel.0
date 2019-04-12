@@ -1,65 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hEp70-00054s-MY
-	for mharc-grub-devel@gnu.org; Fri, 12 Apr 2019 01:52:30 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:45633)
+	id 1hEpma-0006Bw-RY
+	for mharc-grub-devel@gnu.org; Fri, 12 Apr 2019 02:35:28 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:53303)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <list@eworm.de>) id 1hEp6y-00054j-NK
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:52:29 -0400
+	(envelope-from <adrian15sgd@gmail.com>) id 1hEpmY-00069e-5b
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 02:35:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <list@eworm.de>) id 1hEp6x-0003t3-Oa
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:52:28 -0400
-Received: from mx.mylinuxtime.de ([195.201.174.144]:47262)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <list@eworm.de>) id 1hEp6x-0003qe-2Q
-	for grub-devel@gnu.org; Fri, 12 Apr 2019 01:52:27 -0400
-Received: from leda (unknown [IPv6:2001:470:99c1:714:e078:5e8f:bc9c:af22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
-	(No client certificate requested)
-	by mx.mylinuxtime.de (Postfix) with ESMTPSA id 031C5106C8D;
-	Fri, 12 Apr 2019 07:52:22 +0200 (CEST)
-DKIM-Filter: OpenDKIM Filter v2.10.3 mx.mylinuxtime.de 031C5106C8D
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=eworm.de; s=mail;
-	t=1555048343; bh=txg2aYzypvaZB9qIL7ZoJniZaJY0rHpR1jJuWl8V4Ro=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=nHHahmvUR4Nm0h+m6SYS8MZWc1oiXlaKr/+cm1NFxQpIAc5oI3JO6gY/55XWqF/pb
-	Is4K1iYaCzbUNZiMTOAJcjFhfgofJGLxly6kSSmiP8abaOwUQAGMlyoB4DAAiZAViX
-	tQwqEm4NpTLf1Gre4O7qEAnzZszWcoypwgZkQ5FE=
-Date: Fri, 12 Apr 2019 07:52:16 +0200
-From: Christian Hesse <list@eworm.de>
-To: adrian15 <adrian15sgd@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, =?UTF-8?B?SmVzw7pz?=
-	=?UTF-8?B?IERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
+	(envelope-from <adrian15sgd@gmail.com>) id 1hEpmW-0001YX-T0
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 02:35:26 -0400
+Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432]:46310)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <adrian15sgd@gmail.com>)
+	id 1hEpmW-0001XV-Dj
+	for grub-devel@gnu.org; Fri, 12 Apr 2019 02:35:24 -0400
+Received: by mail-wr1-x432.google.com with SMTP id t17so10348756wrw.13
+	for <grub-devel@gnu.org>; Thu, 11 Apr 2019 23:35:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=subject:to:cc:references:from:message-id:date:user-agent
+	:mime-version:in-reply-to:content-language:content-transfer-encoding;
+	bh=n7V295KtVWs51TKprfJkfUSBqncg0/rMctbVoOr3oPA=;
+	b=P1YL8NOd1pRQQ4oM2ybxtjI3vi9YX1YqEVwlWVEol2TRDmDpnKHhzIs/VRKqUqY19c
+	WPNuq8VcVSH97YSgAcNdMcnkPRd4A0pTQNzGs1ydUHId3vYCPBUnZbazLywCfCsjpNe9
+	dp1B0X7+3Ge7nFDjxAYudQy5hgiE3Xw39kVTpUP6k03edrbqPuJA5K8ww71cwWfv3KBQ
+	Mdmd5A9t9fx8tS2UsEs7rqzkm7MHtQsA9nZvHVFTmyjT2jU6/w0/X7F6DklMSoh35z4U
+	Hnea/REywZgWvuxp/FVpskNV5V5sb3cpIrX4LfEBeNCV+m0pN7LUxuyz7v0jIYniopOO
+	+zOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+	:user-agent:mime-version:in-reply-to:content-language
+	:content-transfer-encoding;
+	bh=n7V295KtVWs51TKprfJkfUSBqncg0/rMctbVoOr3oPA=;
+	b=PyAFkIRssXUZxcDOkkVO8hsKfmB/M1GO/EHlCCctmLgFNUjfW7NNQXK5nF3i1rNKqZ
+	NxC5iIHBMtATE2gTweIM3740vAPS4gWKsYk+4tbFuASvxPk7kMOtEvCCXkGRgYKRxhvd
+	Zacl41gsYCQd86BxGj6NicUsd0PdVxmcvPXfsZzM0E0zLLWwP4tQNF1qGAttnBPZ2WIl
+	UT58mmB7ovPCpz0JnMyOALrCWZTO65XTmsu1m0M1fYVLTz5SxH0AYIJ2c95/O9goX8dS
+	tJg4UPZpRwwwe2wCt88dePIIozRrtZbzAeFSfmSqfhkvbxYhB8PRHqml/wnhUSdGC0iN
+	r9LA==
+X-Gm-Message-State: APjAAAVDoEDvaMIoMeK6FqltNKZ0r+OKihW+kYecU46ApDPUkGfE2Q+b
+	mgbXN8q5PMCCLle8PIrkk2s=
+X-Google-Smtp-Source: APXvYqz2hNHX5lX/ife9mVqQW3Y2s3Jam5ftbF8ZcKcffHkAfHn5CcbjqSJZtbd4X0oHfmTOlmQ56Q==
+X-Received: by 2002:adf:f050:: with SMTP id t16mr29629460wro.198.1555050919383;
+	Thu, 11 Apr 2019 23:35:19 -0700 (PDT)
+Received: from [192.168.1.131] ([82.213.221.79])
+	by smtp.gmail.com with ESMTPSA id
+	61sm133435795wre.50.2019.04.11.23.35.17
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Thu, 11 Apr 2019 23:35:18 -0700 (PDT)
 Subject: Re: GRUB 2.04 RC01 does not build on Debian Jessie
-Message-ID: <20190412075216.3ec0577e@leda>
-In-Reply-To: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
+To: Christian Hesse <list@eworm.de>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+	=?UTF-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
 References: <c2d1d15d-8dc4-9e74-bbce-367a95d6f7a8@gmail.com>
-X-Mailer: Claws Mail 3.17.3 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
-X-Face: %O:rCSk<c"<MpJ:yn<>HSKf7^4uF|FD$9$I0}g$nbnS1{DYPvs#:,~e`).mzj\$P9]V!WCveE/XdbL,L!{)6v%x4<jA|JaB-SKm74~Wa1m;
-	|\QFlOg>\Bt!b#{;
-	dS&h"7l=ow'^({02!2%XOugod|u*mYBVm-OS:VpZ"ZrRA4[Q&zye,^j;
-	ftj!Hxx\1@; LM)Pz)|B%1#sfF; s; ,N?*K*^)
-Face: iVBORw0KGgoAAAANSUhEUgAAADAAAAAwBAMAAAClLOS0AAAAGFBMVEUZFRFENy6KVTKEd23CiGHeqofJvrX4+vdHgItOAAAACXBIWXMAAA3XAAAN1wFCKJt4AAACUklEQVQ4y2VUTZeqMAxNxXG2Io5uGd64L35unbF9ax0b3OLxgFs4PcLff0lBHeb1QIq5uelNCEJNq/TIFGyeC+iugH0WJr+B1MvzWASpuP4CYHOB0VfoDdddwA7OIFQIEHjXDiCtV5e9QX0WMu8AG0mB7g7WP4GqeqVdsi4vv/5kFBvaF/zD7zDquL4DxbrDGDyAsgNYOsJOYzth4Q9ZF6iLV+6TLAT1pi2kuvgAtZxSjoG8cL+8vIn251uoe1OOEWwbIPU04gHsmMsoxyyhYsD2FdIigF1yxaVbBuSOCAlCoX324I7wNMhrO1bhOLsRoA6DC6wQ5eQiSG5BiWQfM4gN+uItQTRDMaJUhVbGyKWCuaaUGSVFVKpl4PdoDn3yY8J+YxQxyhlHfoYOyPgyDcO+cSQK6Bvabjcy2nwRo3pxgA8jslnCuYw23ESOzHAPYwo4ITNQMaOO+RGPEGhSlPEZBh2jmBEjQ5cKbxmr0ruAe/WCriUxW76I8T3h7vqY5VR5wXLdERodg2rHEzdxxk5KpXTL4FwnarvndKM5/MWDY5CuBBdQ+3/0ivsUJHicuHd+Xh3jOdBL+FjSGq4SPCwco+orpWlERRTNo7BHCvbNXFVSIQMp+P5QsIL9upmr8kMTUOfxEHoanwzKRcNAe76WbjBwex/RkdHu48xT5YqP70DaMOhBcTHmAVDxLaBdle93oJy1QKFUh2GXT4am+YH/GGel1CeI98GdMXsytjCKIq/9cMrlgxFCROv+3/BU1fijNpcVD6DxE8VfLBaxUGr1D5usgDYdjwiPAAAAAElFTkSuQmCC
+	<20190412075216.3ec0577e@leda>
+From: adrian15 <adrian15sgd@gmail.com>
+Message-ID: <a384459a-eeee-beef-64d7-b8418abd73cc@gmail.com>
+Date: Fri, 12 Apr 2019 08:35:16 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
+	Thunderbird/52.4.0
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/tcKyC5uvTzgRqepdCg+EQGE";
-	protocol="application/pgp-signature"; micalg=pgp-sha256
-Authentication-Results: mx.mylinuxtime.de;
-	auth=pass smtp.auth=mail@eworm.de smtp.mailfrom=list@eworm.de
-X-Rspamd-Server: mx
-X-Stat-Signature: ko37tkqopxkkfz9iazicm5eguuhm6s7i
-X-Rspamd-Queue-Id: 031C5106C8D
-X-Spamd-Result: default: False [-4.48 / 15.00]; ARC_NA(0.00)[];
-	FROM_HAS_DN(0.00)[]; RCPT_COUNT_THREE(0.00)[3];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	MIME_GOOD(-0.20)[multipart/signed,text/plain];
-	TO_DN_ALL(0.00)[]; NEURAL_HAM(-2.78)[-0.926,0];
-	SIGNED_PGP(-2.00)[]; FREEMAIL_TO(0.00)[gmail.com];
-	RCVD_COUNT_ZERO(0.00)[0]; FROM_EQ_ENVFROM(0.00)[];
-	MID_RHS_NOT_FQDN(0.50)[];
-	ASN(0.00)[asn:6939, ipnet:2001:470::/32, country:US];
-	RCVD_TLS_ALL(0.00)[]
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 195.201.174.144
+In-Reply-To: <20190412075216.3ec0577e@leda>
+Content-Type: text/plain; charset=windows-1252
+Content-Language: es
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::432
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -71,37 +77,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 12 Apr 2019 05:52:29 -0000
+X-List-Received-Date: Fri, 12 Apr 2019 06:35:27 -0000
 
---Sig_/tcKyC5uvTzgRqepdCg+EQGE
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+El 12/04/19 a las 07:52, Christian Hesse escribió:
+> adrian15 <adrian15sgd@gmail.com> on Fri, 2019/04/12 07:37:
+>>  --target="i386-pe" \
+> 
+> No idea if it make a difference, but I guess this should read "i386-pc"?
+I am building like this since 2017 and I had no problem.
+Is i386-pe no longer an accepted target when using 2.04rc1 ?
 
-adrian15 <adrian15sgd@gmail.com> on Fri, 2019/04/12 07:37:
->  --target=3D"i386-pe" \
+Here you can find the different target and platforms that I try to
+build:
+https://github.com/supergrub/supergrub/blob/grub2.04/grub-build-003-build-all#L83
+.
 
-No idea if it make a difference, but I guess this should read "i386-pc"?
---=20
-main(a){char*c=3D/*    Schoene Gruesse                         */"B?IJj;MEH"
-"CX:;",b;for(a/*    Best regards             my address:    */=3D0;b=3Dc[a+=
-+];)
-putchar(b-1/(/*    Chris            cc -ox -xc - && ./x    */b/42*2-3)*42);}
+I only reported here the "i386-pe target + pc platform" combination just
+to keep things simple.
 
---Sig_/tcKyC5uvTzgRqepdCg+EQGE
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
+Everyone of my other target/platform combinations fail at the 'make'
+stage too.
 
------BEGIN PGP SIGNATURE-----
 
-iQEzBAEBCAAdFiEEXHmveYAHrRp+prOviUUh18yA9HYFAlywJ5AACgkQiUUh18yA
-9HYImggAphSYw3OZwPl7rIaY/1y7n0/SSIOmHTqsPT+y5lBuj/JkI7oxRym5JQGd
-Nc3cfU6l6ExfmU4xi70R4MDFhxt0tF2gb1RRPhuxCPc5Is1HGdCtusWfuXaFA3FE
-VHJADvDDf1weM/2ootx7fL/EWdpb5fa+ZCqhH3bT13WbY/CaSewewFuC5vNsdTrI
-FDd13yMlQ+wolhUcHy7EoK1M7dlCDXrEWwLsBD7G7vBe7XPDkuGI8fR0/u//ZLDY
-4FN2ObRrbi3pOWHbEBDrjhtQSM5JJFsH/KWsdBfV50iI8VuaDIN4a4uDDWv4yIaS
-HgrKGf+2HkOtxmqdu/h7SZbaoMLTSA==
-=ga4+
------END PGP SIGNATURE-----
-
---Sig_/tcKyC5uvTzgRqepdCg+EQGE--
+adrian15
+-- 
+Support free software. Donate to Super Grub Disk. Apoya el software
+libre. Dona a Super Grub Disk. http://www.supergrubdisk.org/donate/
 
