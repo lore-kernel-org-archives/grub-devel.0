@@ -1,70 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hFGJM-0001Bn-2z
-	for mharc-grub-devel@gnu.org; Sat, 13 Apr 2019 06:55:04 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:33240)
+	id 1hFlJa-0000du-8J
+	for mharc-grub-devel@gnu.org; Sun, 14 Apr 2019 16:01:22 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:40385)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <adrian15sgd@gmail.com>) id 1hFGJJ-0001AZ-W8
-	for grub-devel@gnu.org; Sat, 13 Apr 2019 06:55:03 -0400
+	(envelope-from <adrian15sgd@gmail.com>) id 1hFlJY-0000dj-Ow
+	for grub-devel@gnu.org; Sun, 14 Apr 2019 16:01:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <adrian15sgd@gmail.com>) id 1hFGJI-0002NW-TD
-	for grub-devel@gnu.org; Sat, 13 Apr 2019 06:55:01 -0400
-Received: from mail-wm1-x344.google.com ([2a00:1450:4864:20::344]:35776)
+	(envelope-from <adrian15sgd@gmail.com>) id 1hFlJX-0008Ia-LU
+	for grub-devel@gnu.org; Sun, 14 Apr 2019 16:01:20 -0400
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330]:36366)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
 	(Exim 4.71) (envelope-from <adrian15sgd@gmail.com>)
-	id 1hFGJI-0002N7-Go
-	for grub-devel@gnu.org; Sat, 13 Apr 2019 06:55:00 -0400
-Received: by mail-wm1-x344.google.com with SMTP id y197so2109054wmd.0
-	for <grub-devel@gnu.org>; Sat, 13 Apr 2019 03:54:59 -0700 (PDT)
+	id 1hFlJX-0008ID-E6
+	for grub-devel@gnu.org; Sun, 14 Apr 2019 16:01:19 -0400
+Received: by mail-wm1-x330.google.com with SMTP id h18so17506860wml.1
+	for <grub-devel@gnu.org>; Sun, 14 Apr 2019 13:01:19 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:cc:references:from:message-id:date:user-agent
-	:mime-version:in-reply-to:content-language:content-transfer-encoding;
-	bh=bnZnfid6gppnvQbOCe5/YFOqZYe6y9ar69J5DWA3OXI=;
-	b=ajoSDVdn/z7VXRq4PQ2RLJY/iqrlu/bgobFRqy8yOBHI4Y5xAeLDipG78wDSeC0arY
-	BDBFqz0onU0BYFYd8IG5/KA0EBumIIL19x8olNsk4zMuGvp18VhtiOStmKQtHExAWgAH
-	sXCMEVmOVnWiiP4iFFjVcemSKpBHu8gTVTiDc25Ng/bmtjcYrifHlvEjkrGzz1bwViqZ
-	RbmYPcCzYdAlZluKxkda3h9xwuoNcU6PaDcDtuuFEYumxrNHovGYIYfa5MXQsTZ2bfVH
-	+YX8lkjL1h4pZqL06RKUnFFJuNzY9YbFrlRxua/R57ZIUDu1a4qMpxi24jJNX5JsKKox
-	m4pg==
+	h=from:subject:to:message-id:date:user-agent:mime-version
+	:content-language:content-transfer-encoding;
+	bh=7j67uUoq70aaTMZSPZWzMYxY94xfhG8NBg/oUQYlljo=;
+	b=SxGo7c0MshUqeGdysxpxD+gMzPHFjFpQGEerFhsgBoBi5EdXatybN/p8VXSzVnHL1/
+	mLcMzsd5HLohziv+HFeCjKaGu84D7e70jQGGLSvPMz4SfRKKJo/QgvG5WHwrKviIpND1
+	cnoiB63hG7UIohz75Yj+YciSI6FxL4Zk1UgvLwtNNgRu44uTzGSsUxTk9lRsRoNNSf6a
+	7jZV6+kQaaXAb9Ve05TDafJ9lta9xaVbsEq0dSlrka5c3X3EgdEtJRYhWCFJtuF0YKVf
+	sWabLUqsXbF0Jl5Jinc0mwYbpDy83j2jvneKOVdeFkhrymH3NViR6Xn/mTTZB6c7eec+
+	YkcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:cc:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-language
-	:content-transfer-encoding;
-	bh=bnZnfid6gppnvQbOCe5/YFOqZYe6y9ar69J5DWA3OXI=;
-	b=VsqQhP1D+q0ilbK0JlbcoOm8pQyHx3KaziuRb3ylERjYba9Y3py5bjN6LPVX2KJRXp
-	9ZpERxG7CYjfiHp2RYcGLyIuxtFXQkqAxg7XvYJweX9GzWaQIgUkKaIfrfKpi1DYkIA7
-	B0Fl7VlnsXlE51EGOX+WUc80FuD4pq6d/8PvU+HWB1df65N2f0t/l/zKECFeeo4qYs/J
-	3BCj+p2ALVJd6GPqAyHjp7/fQ3j9lV0xw0jrrOEZWxOT70l5gPsDBw8WgXXNPw/XQ+54
-	2sQJd4IAzjKLxAZx1wq3vaUppCOn7FafPZrmr7jZaMcjJNjJgYwFWZ+uTNUa9W7G80L0
-	G7zw==
-X-Gm-Message-State: APjAAAUrOY95/ueILPigsgFy+Gq6XHCpviSRWi8kcJWfuaFtzp5HcXML
-	Zlu+CNWU1D+fuLu+L5M7TkI=
-X-Google-Smtp-Source: APXvYqx/NAZsraLHEIZ+2O15BmqFYXZDEMZZbsLPBiguTMu9Gz/BVctAK4tRLaMfF6gpIHSkCNJz3w==
-X-Received: by 2002:a1c:f20e:: with SMTP id s14mr14116732wmc.93.1555152898749; 
-	Sat, 13 Apr 2019 03:54:58 -0700 (PDT)
+	h=x-gm-message-state:from:subject:to:message-id:date:user-agent
+	:mime-version:content-language:content-transfer-encoding;
+	bh=7j67uUoq70aaTMZSPZWzMYxY94xfhG8NBg/oUQYlljo=;
+	b=C61QHxbRU2yLBXlLm1wBQlzZEP3k5xAEzSyVXUhMwES8kXqbc7uSOlzXVgGlv7LIOV
+	M1Uv2Aotg9ywykWhEuMQMIyamKdFPcn9z2bs56IYIby1O8V1KkKyjdbM2ltY9CUSuMzO
+	QH01ePpemisETYTCz6W7ybgGweGvpCNJqkMPuuCxAYKtkgM4WetRZkM0Feuicv78tM+A
+	T3xl8cWep7dOEsJ9ffvJc9W66g7vX6wu4cItpcNQD+HzF/4P32IgSGak8o8S1gRRcj0z
+	Fx6OvCIUgj8Cr8pbuwJWg6zGH5grzGgj3igkxD02I11UL1Tv9BC89ZzRjdYwwe/dA0Hp
+	vTmQ==
+X-Gm-Message-State: APjAAAVbyaZuIY86r5S/nT2xxWRTPi+PjZN1zKJdG27D3b6eiOtD4aEb
+	Yo2kYK5Yw0l6ekFYNtsY6lhQSMbm
+X-Google-Smtp-Source: APXvYqwJg+coA1Uc3qjq49Ha1CipCvGFlhJUZ5GnCIzypGdj638stNJS/pm4aqUEq7JQDm0PgvYK0g==
+X-Received: by 2002:a7b:c76c:: with SMTP id x12mr19383261wmk.97.1555272078374; 
+	Sun, 14 Apr 2019 13:01:18 -0700 (PDT)
 Received: from [192.168.1.131] (static.79.221.213.82.ibercom.com.
 	[82.213.221.79]) by smtp.gmail.com with ESMTPSA id
-	v1sm59456392wrd.47.2019.04.13.03.54.54
+	k9sm67951451wru.55.2019.04.14.13.01.15 for <grub-devel@gnu.org>
 	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Sat, 13 Apr 2019 03:54:57 -0700 (PDT)
-Subject: Re: [PATCH] x86/msr: Fix build with older GCC versions
-To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
-Cc: eric.snowberg@oracle.com, glaubitz@physik.fu-berlin.de,
-	jesusdf@gmail.com, list@eworm.de, phcoder@gmail.com
-References: <20190412115959.18097-1-daniel.kiper@oracle.com>
+	Sun, 14 Apr 2019 13:01:17 -0700 (PDT)
 From: adrian15 <adrian15sgd@gmail.com>
-Message-ID: <8e4ccbe7-4316-914f-a619-c1b0fa1e2957@gmail.com>
-Date: Sat, 13 Apr 2019 12:54:53 +0200
+Subject: Super Grub2 Disk 2.04rc1s1 beta 4 released (GRUB 2.04~rc1)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Message-ID: <a7c4b042-f119-e85e-7d82-956d067cf101@gmail.com>
+Date: Sun, 14 Apr 2019 22:01:11 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
 	Thunderbird/52.4.0
 MIME-Version: 1.0
-In-Reply-To: <20190412115959.18097-1-daniel.kiper@oracle.com>
 Content-Type: text/plain; charset=utf-8
 Content-Language: es
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::344
+X-Received-From: 2a00:1450:4864:20::330
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -76,66 +71,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Apr 2019 10:55:03 -0000
+X-List-Received-Date: Sun, 14 Apr 2019 20:01:21 -0000
 
-I confirm this patch applied over 2.04rc1 tag enables me to build grub
-on my system.
-Thank you very much!
+Super Grub2 Disk 2.04rc1s1 beta 4 has been released.
+Downloads and more details here:
+https://www.supergrubdisk.org/2019/04/14/super-grub2-disk-2-04rc1s1-beta-4-released/
+
+Super Grub2 Disk is a live cd that helps you to boot into most any
+Operating System (OS) even if you cannot boot into it by normal means.
+
+At its core it uses GRUB 2.
+
+This last version features GRUB 2.04~rc1 which was recently announced.
+
+  You can test GRUB in many ways, installing it on your system might be
+one of them. Probably it's the best one because you hardly use GRUB as
+if it was a live cd/usb. But sometimes this is not possible.
+
+
+
+
+  By the means of using Super Grub2 Disk, which it's a live cd/usb you
+can easily test it and see if there are some problems on this version
+without even touching your hard disk.
+
+  You probably want to use the options:
+* Boot manually...
+* grub.cfg (GRUB2 configuration files)
+
+to examine how GRUB 2.04~rc1 deals with your current grub.cfg file
+compared to your current installed GRUB.
+
+
+
+
+  Disclaimer: Although we use upstream GRUB sources at 2.04~rc1 git tag
+as a base for building Super Grub2 Disk this should not be considered as
+an official GRUB release. If you ever report a bug based on your Super
+Grub2 Disk 2.04rc1s1 beta 4 experience please mention it just in case
+the problem
+might arise because of different ./configure switches used.
+
+  Note: In order to put Super Grub2 Disk image into a usb device use
+'dd' command. Be aware that your usb device will be completely erased.
+If you write the destination device where to write Super Grub2 Disk
+device you might end up losing your internal hard disk content.
 
 adrian15
-
-El 12/04/19 a las 13:59, Daniel Kiper escribió:
-> Some older GCC versions produce following error when x86 MSR modules are build:
-> 
->   In file included from commands/i386/rdmsr.c:29:0:
->   ../include/grub/i386/rdmsr.h:27:29: error: no previous prototype for ‘grub_msr_read’ [-Werror=missing-prototypes]
->    extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
->                                ^
->   cc1: all warnings being treated as errors
-> 
-> This is due to incorrect use of extern keyword. So, replace it with
-> static keyword.
-> 
-> Additionally, fix incorrect coding style.
-> 
-> Reported-by: Eric Snowberg <eric.snowberg@oracle.com>
-> Reported-by: adrian15 <adrian15sgd@gmail.com>
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> ---
->  include/grub/i386/rdmsr.h | 3 ++-
->  include/grub/i386/wrmsr.h | 3 ++-
->  2 files changed, 4 insertions(+), 2 deletions(-)
-> 
-> diff --git a/include/grub/i386/rdmsr.h b/include/grub/i386/rdmsr.h
-> index bddb7bbbb..c0a0c717a 100644
-> --- a/include/grub/i386/rdmsr.h
-> +++ b/include/grub/i386/rdmsr.h
-> @@ -24,7 +24,8 @@
->   *       Accessing a reserved or unimplemented MSR address results in a GP#.
->   */
->  
-> -extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
-> +static inline grub_uint64_t
-> +grub_msr_read (grub_uint32_t msr_id)
->  {
->    grub_uint32_t low, high;
->  
-> diff --git a/include/grub/i386/wrmsr.h b/include/grub/i386/wrmsr.h
-> index e14d7807f..dea60aed1 100644
-> --- a/include/grub/i386/wrmsr.h
-> +++ b/include/grub/i386/wrmsr.h
-> @@ -24,7 +24,8 @@
->   *       Accessing a reserved or unimplemented MSR address results in a GP#.
->   */
->  
-> -extern inline void grub_msr_write(grub_uint32_t msr_id, grub_uint64_t msr_value)
-> +static inline void
-> +grub_msr_write(grub_uint32_t msr_id, grub_uint64_t msr_value)
->  {
->    grub_uint32_t low = msr_value, high = msr_value >> 32;
->  
-> 
-
 -- 
 Support free software. Donate to Super Grub Disk. Apoya el software
 libre. Dona a Super Grub Disk. http://www.supergrubdisk.org/donate/
