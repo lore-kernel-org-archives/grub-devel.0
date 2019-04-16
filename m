@@ -1,82 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hG8kc-0003Sm-EV
-	for mharc-grub-devel@gnu.org; Mon, 15 Apr 2019 17:02:50 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:58710)
+	id 1hGPoV-0003rc-TC
+	for mharc-grub-devel@gnu.org; Tue, 16 Apr 2019 11:15:59 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:36969)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1hG8ka-0003Sf-8K
-	for grub-devel@gnu.org; Mon, 15 Apr 2019 17:02:49 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hGPoT-0003rU-Su
+	for grub-devel@gnu.org; Tue, 16 Apr 2019 11:15:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric.snowberg@oracle.com>) id 1hG8kZ-0004YJ-5o
-	for grub-devel@gnu.org; Mon, 15 Apr 2019 17:02:48 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:58756)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <eric.snowberg@oracle.com>)
-	id 1hG8kY-0004XE-Oz
-	for grub-devel@gnu.org; Mon, 15 Apr 2019 17:02:47 -0400
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
-	by userp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x3FKwgFW096610; Mon, 15 Apr 2019 21:02:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=content-type :
-	mime-version : subject : from : in-reply-to : date : cc :
-	content-transfer-encoding : message-id : references : to;
-	s=corp-2018-07-02; bh=ZPs/oJTbsuDMwmhALS603XCE3a8dnGDAbPyhjVD7vgU=;
-	b=MAoZbFwICLejxqbIvsvzcjMIE6WQhgFn5RC+eQyuxNU6ooHyXRLJuNJviJ/Lwh3B3dLK
-	ZiuaDbecd/0JPt4O6dZfTqHcJ0knZ9Jjp0BU9nzFK0mAs0FEF1gcJGV+DzJQKkl+b19Z
-	fMIg+HgJT81HtFsqfcX+kdp7UvrJd4paq+NOhxPWCXLXn1U9oxP/8yuaX93XCBbzXf26
-	1jYFFu5+JGzuY9J3wpZTr4lMCFJimTMCk4+C6CTYfANmvGHSVi0/Y7O26EXXvj61yzbD
-	xXyWlfHYLpxwXvqAaBrBpeB9XX5gqcshExAa40yWYqixjW1O9uIAZdLJGPP95cnQYEI/
-	/A== 
-Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
-	by userp2130.oracle.com with ESMTP id 2rvwk3h7jf-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 15 Apr 2019 21:02:35 +0000
-Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
-	by aserp3030.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x3FL25Kt003959; Mon, 15 Apr 2019 21:02:34 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by aserp3030.oracle.com with ESMTP id 2rvv13dtvr-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 15 Apr 2019 21:02:34 +0000
-Received: from abhmp0003.oracle.com (abhmp0003.oracle.com [141.146.116.9])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x3FL2U4s006050;
-	Mon, 15 Apr 2019 21:02:33 GMT
-Received: from [10.39.202.130] (/10.39.202.130)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 15 Apr 2019 14:02:30 -0700
-Content-Type: text/plain; charset=utf-8
-Mime-Version: 1.0 (Mac OS X Mail 10.3 \(3273\))
-Subject: Re: [PATCH] x86/msr: Fix build with older GCC versions
-From: Eric Snowberg <eric.snowberg@oracle.com>
-In-Reply-To: <20190412115959.18097-1-daniel.kiper@oracle.com>
-Date: Mon, 15 Apr 2019 15:02:26 -0600
-Cc: list@eworm.de, "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>,
-	=?utf-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
-	adrian15sgd@gmail.com, Daniel Kiper <daniel.kiper@oracle.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <F57694F5-DAD6-4F11-A7EB-C2A9B0C18021@oracle.com>
-References: <20190412115959.18097-1-daniel.kiper@oracle.com>
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hGPoT-0006UH-25
+	for grub-devel@gnu.org; Tue, 16 Apr 2019 11:15:57 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:36555)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1hGPoS-0006PX-Mi
+	for grub-devel@gnu.org; Tue, 16 Apr 2019 11:15:57 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hGPoO-001XE9-MR>; Tue, 16 Apr 2019 17:15:52 +0200
+Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
+	by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hGPoO-003XD4-1z>; Tue, 16 Apr 2019 17:15:52 +0200
 To: The development of GNU GRUB <grub-devel@gnu.org>
-X-Mailer: Apple Mail (2.3273)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9228
-	signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1810050000 definitions=main-1904150144
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9228
-	signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
-	priorityscore=1501 malwarescore=0
-	suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
-	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999
-	adultscore=0
-	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
-	definitions=main-1904150144
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.86
+Cc: Eric Snowberg <eric.snowberg@oracle.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Subject: GRUB fails to load kernel on linux-sparc64
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+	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
+	scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <b8c6749b-acec-d290-72aa-1996e0d0d200@physik.fu-berlin.de>
+Date: Tue, 16 Apr 2019 17:15:51 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.6.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 160.45.32.140
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -88,76 +94,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Apr 2019 21:02:49 -0000
+X-List-Received-Date: Tue, 16 Apr 2019 15:15:59 -0000
 
+Hi!
 
-> On Apr 12, 2019, at 5:59 AM, Daniel Kiper <daniel.kiper@oracle.com> =
-wrote:
->=20
-> Some older GCC versions produce following error when x86 MSR modules =
-are build:
->=20
->  In file included from commands/i386/rdmsr.c:29:0:
->  ../include/grub/i386/rdmsr.h:27:29: error: no previous prototype for =
-=E2=80=98grub_msr_read=E2=80=99 [-Werror=3Dmissing-prototypes]
->   extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
->                               ^
->  cc1: all warnings being treated as errors
->=20
-> This is due to incorrect use of extern keyword. So, replace it with
-> static keyword.
->=20
-> Additionally, fix incorrect coding style.
->=20
-> Reported-by: Eric Snowberg <eric.snowberg@oracle.com>
-> Reported-by: adrian15 <adrian15sgd@gmail.com>
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+I have been doing some RC testing with GRUB 2.04~rc1 and actually
+ran into a problem on sparc64 after updating from 2.02 (debian)
+to 2.04~rc1.
 
-Reviewed-by: Eric Snowberg <eric.snowberg@oracle.com>
+GRUB itself starts fine, but it fails to load the kernel with the
+following error:
 
-> ---
-> include/grub/i386/rdmsr.h | 3 ++-
-> include/grub/i386/wrmsr.h | 3 ++-
-> 2 files changed, 4 insertions(+), 2 deletions(-)
->=20
-> diff --git a/include/grub/i386/rdmsr.h b/include/grub/i386/rdmsr.h
-> index bddb7bbbb..c0a0c717a 100644
-> --- a/include/grub/i386/rdmsr.h
-> +++ b/include/grub/i386/rdmsr.h
-> @@ -24,7 +24,8 @@
->  *       Accessing a reserved or unimplemented MSR address results in =
-a GP#.
->  */
->=20
-> -extern inline grub_uint64_t grub_msr_read (grub_uint32_t msr_id)
-> +static inline grub_uint64_t
-> +grub_msr_read (grub_uint32_t msr_id)
-> {
->   grub_uint32_t low, high;
->=20
-> diff --git a/include/grub/i386/wrmsr.h b/include/grub/i386/wrmsr.h
-> index e14d7807f..dea60aed1 100644
-> --- a/include/grub/i386/wrmsr.h
-> +++ b/include/grub/i386/wrmsr.h
-> @@ -24,7 +24,8 @@
->  *       Accessing a reserved or unimplemented MSR address results in =
-a GP#.
->  */
->=20
-> -extern inline void grub_msr_write(grub_uint32_t msr_id, grub_uint64_t =
-msr_value)
-> +static inline void
-> +grub_msr_write(grub_uint32_t msr_id, grub_uint64_t msr_value)
-> {
->   grub_uint32_t low =3D msr_value, high =3D msr_value >> 32;
->=20
-> --=20
-> 2.11.0
->=20
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Loading Linux 4.19.0-4-sparc64-smp ...
+error: premature end of file /boot/vmlinuz-4.19.0-4-sparc64-smp.
+Loading initial ramdisk ...
+error: you need to load the kernel first.
 
+Press any key to continue...
+
+I have tried reinstalling the kernel package but that didn't help.
+
+Does anyone have a clue?
+
+@Eric: Does GRUB 2.04~rc1 work fine for you on sparc64?
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
