@@ -1,35 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hGgxw-0006Sw-Dq
-	for mharc-grub-devel@gnu.org; Wed, 17 Apr 2019 05:34:52 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:38050)
+	id 1hGh3G-0007SL-Vz
+	for mharc-grub-devel@gnu.org; Wed, 17 Apr 2019 05:40:23 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:39090)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hGgxu-0006Sq-O7
-	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:34:51 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hGh3E-0007SD-LR
+	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:40:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hGgxt-0000GB-08
-	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:34:50 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:51609)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hGh3D-0006U0-Kx
+	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:40:20 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:49499)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hGgxr-0000CV-91
-	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:34:48 -0400
+	id 1hGh3D-0006TB-9q
+	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:40:19 -0400
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
 	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	for grub-devel@gnu.org with esmtps
+	(TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hGgxp-0037tY-4O>; Wed, 17 Apr 2019 11:34:45 +0200
+	id <1hGh3C-003B32-28>; Wed, 17 Apr 2019 11:40:18 +0200
 Received: from p57bd9a13.dip0.t-ipconnect.de ([87.189.154.19]
 	helo=[192.168.178.90]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+	for grub-devel@gnu.org with esmtpsa
+	(TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hGgxo-002IK0-JI>; Wed, 17 Apr 2019 11:34:45 +0200
+	id <1hGh3B-002JVw-Mi>; Wed, 17 Apr 2019 11:40:18 +0200
 Subject: Re: GRUB fails to load kernel on linux-sparc64
-To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+To: grub-devel@gnu.org
 References: <b8c6749b-acec-d290-72aa-1996e0d0d200@physik.fu-berlin.de>
 	<29D460D6-FD5B-43ED-928A-8225056DB640@oracle.com>
 	<3f93dee9-dcf9-407e-2d45-110f4371786b@physik.fu-berlin.de>
 	<CAEaD8JOZV-F7jVtKKhUa4bqKw4G4tC+7tZ1jp+trKr21YvgE=w@mail.gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+	<bb10d0ff-86ef-0726-b029-55853c56ee7d@physik.fu-berlin.de>
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Openpgp: preference=signencrypt
 Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
@@ -76,12 +78,12 @@ Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
 	jEF9ImTPcYZpw5vhdyPwBdXW2lSjV3EAqknWujRgcsm84nycuJnImwJptR481EWmtuH6ysj5
 	YhRVGbQPfdsjVUQfZdRdkEv4CZ90pdscBi1nRqcqANtzC+WQFwekDzk2lGqNRDg56s+q0KtY
 	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <bb10d0ff-86ef-0726-b029-55853c56ee7d@physik.fu-berlin.de>
-Date: Wed, 17 Apr 2019 11:34:40 +0200
+Message-ID: <9de6ffd2-8f1e-763c-023b-336ebf61aa73@physik.fu-berlin.de>
+Date: Wed, 17 Apr 2019 11:40:15 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.6.1
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JOZV-F7jVtKKhUa4bqKw4G4tC+7tZ1jp+trKr21YvgE=w@mail.gmail.com>
+In-Reply-To: <bb10d0ff-86ef-0726-b029-55853c56ee7d@physik.fu-berlin.de>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
@@ -99,39 +101,18 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Apr 2019 09:34:51 -0000
+X-List-Received-Date: Wed, 17 Apr 2019 09:40:21 -0000
 
-On 4/17/19 11:02 AM, Vladimir 'phcoder' Serbinenko wrote:
-> Try
-> insmod xzio
-> insmod gzio
-> insmod lzopio
-That doesn't help unfortunately:
+On 4/17/19 11:34 AM, John Paul Adrian Glaubitz wrote:
+> Going to decompress the kernel now and see if that helps. I'm just surprised
+> that GRUB supposedly doesn't support compressed kernels on sparc64 when
+> we have used that before with 2.02.
 
-                           GNU GRUB  version 2.04~rc1
+Okay, the uncompressed kernel works. Guess it was just pure luck that it
+worked with the compressed one in the past.
 
-   Minimal BASH-like line editing is supported. For the first word, TAB   
-   lists possible command completions. Anywhere else TAB lists possible   
-   device or file completions. ESC at any time exits.                     
-
-
-grub> insmod gzio
-grub> linux /boot/vmlinuz-4.19.0-4-sparc64-smp ro root=/dev/vdiska2
-error: premature end of file /boot/vmlinuz-4.19.0-4-sparc64-smp.
-grub> insmod xzio
-grub> 
-grub> linux /boot/vmlinuz-4.19.0-4-sparc64-smp ro root=/dev/vdiska2
-error: premature end of file /boot/vmlinuz-4.19.0-4-sparc64-smp.
-grub> insmod lzopio
-grub> linux /boot/vmlinuz-4.19.0-4-sparc64-smp ro root=/dev/vdiska2
-error: premature end of file /boot/vmlinuz-4.19.0-4-sparc64-smp.
-grub>
-
-Going to decompress the kernel now and see if that helps. I'm just surprised
-that GRUB supposedly doesn't support compressed kernels on sparc64 when
-we have used that before with 2.02.
-
-Not that I have a problem with an uncompressed kernel, I am just surprised.
+I'll just change debian-installer, the kernel package and debian-cd to use an
+uncompressed kernel in the future.
 
 Adrian
 
