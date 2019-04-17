@@ -1,39 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hGeGY-0005qu-AN
-	for mharc-grub-devel@gnu.org; Wed, 17 Apr 2019 02:41:54 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:34518)
+	id 1hGeJ2-0006Gf-LU
+	for mharc-grub-devel@gnu.org; Wed, 17 Apr 2019 02:44:28 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:34765)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1hGeGW-0005qo-T3
-	for grub-devel@gnu.org; Wed, 17 Apr 2019 02:41:53 -0400
+	(envelope-from <cjwatson@ubuntu.com>) id 1hGeJ0-0006G5-DJ
+	for grub-devel@gnu.org; Wed, 17 Apr 2019 02:44:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <cjwatson@ubuntu.com>) id 1hGeGV-0008Fy-VO
-	for grub-devel@gnu.org; Wed, 17 Apr 2019 02:41:52 -0400
-Received: from youngberry.canonical.com ([91.189.89.112]:35967)
+	(envelope-from <cjwatson@ubuntu.com>) id 1hGeIz-0001mb-EC
+	for grub-devel@gnu.org; Wed, 17 Apr 2019 02:44:26 -0400
+Received: from youngberry.canonical.com ([91.189.89.112]:35999)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1hGeGV-0008FA-OC
-	for grub-devel@gnu.org; Wed, 17 Apr 2019 02:41:51 -0400
+	(Exim 4.71) (envelope-from <cjwatson@ubuntu.com>)
+	id 1hGeIy-0001kT-GD; Wed, 17 Apr 2019 02:44:25 -0400
 Received: from 139.35.155.90.in-addr.arpa ([90.155.35.139]
 	helo=riva.pelham.vpn.ucam.org)
 	by youngberry.canonical.com with esmtpsa
 	(TLS1.0:RSA_AES_256_CBC_SHA1:32) (Exim 4.76)
-	(envelope-from <cjwatson@ubuntu.com>) id 1hGeGU-00088c-Rh
-	for grub-devel@gnu.org; Wed, 17 Apr 2019 06:41:50 +0000
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1hGeIv-0008Lj-6Q; Wed, 17 Apr 2019 06:44:21 +0000
 Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
 	by riva.pelham.vpn.ucam.org with esmtp (Exim 4.89)
-	(envelope-from <cjwatson@ubuntu.com>) id 1hGeGT-0005AW-Vo
-	for grub-devel@gnu.org; Wed, 17 Apr 2019 07:41:50 +0100
-Date: Wed, 17 Apr 2019 07:41:49 +0100
+	(envelope-from <cjwatson@ubuntu.com>)
+	id 1hGeIu-0005Em-Kv; Wed, 17 Apr 2019 07:44:20 +0100
+Date: Wed, 17 Apr 2019 07:44:20 +0100
 From: Colin Watson <cjwatson@ubuntu.com>
-To: grub-devel@gnu.org
-Subject: Re: GRUB fails to load kernel on linux-sparc64
-Message-ID: <20190417064149.5onzvc4ickti2psp@riva.ucam.org>
-References: <b8c6749b-acec-d290-72aa-1996e0d0d200@physik.fu-berlin.de>
-	<29D460D6-FD5B-43ED-928A-8225056DB640@oracle.com>
-	<3f93dee9-dcf9-407e-2d45-110f4371786b@physik.fu-berlin.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+	Heinrich Schuchardt <xypron.glpk@gmx.de>,
+	Leif Lindholm <leif.lindholm@linaro.org>, Alexander Graf <agraf@csgraf.de>,
+	Julien ROBIN <julien.robin28@free.fr>, bug-grub@gnu.org
+Subject: Re: [RFC 1/1] mkimage: revert "Align efi sections on 4k boundary"
+Message-ID: <20190417064420.ozl7mpgncnq35ja2@riva.ucam.org>
+References: <20190417055009.3449-1-xypron.glpk@gmx.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <3f93dee9-dcf9-407e-2d45-110f4371786b@physik.fu-berlin.de>
+In-Reply-To: <20190417055009.3449-1-xypron.glpk@gmx.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
 X-Received-From: 91.189.89.112
@@ -48,21 +50,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Apr 2019 06:41:54 -0000
+X-List-Received-Date: Wed, 17 Apr 2019 06:44:27 -0000
 
-On Tue, Apr 16, 2019 at 09:38:34PM +0200, John Paul Adrian Glaubitz wrote:
-> On 4/16/19 9:27 PM, Eric Snowberg wrote:
-> >> @Eric: Does GRUB 2.04~rc1 work fine for you on sparc64?
-> > 
-> > I boot with an uncompressed kernel and do not see a problem. If I try with a compressed kernel I do see the error you have above.  But this is a known platform limitation: https://www.gnu.org/software/grub/manual/grub/grub.html#Platform-limitations
+On Wed, Apr 17, 2019 at 07:50:09AM +0200, Heinrich Schuchardt wrote:
+> Since this commit a51f953f4ee8 ("mkimage: Align efi sections on 4k
+> boundary") grubarm.efi crashes. Let's revert it.
 > 
-> That would indeed explain the problem. However, Debian's GRUB version
-> does support compressed kernels on sparc64. I wonder whether we have
-> a local modification that makes this possible.
+> a51f953f4ee8 ("mkimage: Align efi sections on 4k boundary")
+> Signed-off-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
+> ---
+> As Alexander Graf pointed out in a private mail without his patch
+> Qcom ARM notebooks did not work. So I am sending this as an RFC.
 
-I'm not aware of anything specific; I think if it works it'll be a
-matter of divergence between patch sets rather than an explicit patch to
-make it work, if you see what I mean.
+In that case it doesn't seem terribly productive to propose reverting
+it, RFC or not.  If we can't figure out a better approach, making the
+value architecture-specific using #ifdef or similar would be more
+constructive.
+
+(However, hopefully somebody with more domain expertise than me can
+actually track down the problem properly.)
 
 -- 
 Colin Watson                                       [cjwatson@ubuntu.com]
