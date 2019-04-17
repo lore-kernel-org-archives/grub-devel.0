@@ -1,59 +1,93 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hGgTD-0001tG-Nk
-	for mharc-grub-devel@gnu.org; Wed, 17 Apr 2019 05:03:07 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:59772)
+	id 1hGgxw-0006Sw-Dq
+	for mharc-grub-devel@gnu.org; Wed, 17 Apr 2019 05:34:52 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:38050)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1hGgTB-0001sp-Cr
-	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:03:06 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hGgxu-0006Sq-O7
+	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:34:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <phcoder@gmail.com>) id 1hGgT9-00058H-S1
-	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:03:05 -0400
-Received: from mail-ed1-x541.google.com ([2a00:1450:4864:20::541]:39393)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1hGgT9-00054F-Dg
-	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:03:03 -0400
-Received: by mail-ed1-x541.google.com with SMTP id k45so20291768edb.6
-	for <grub-devel@gnu.org>; Wed, 17 Apr 2019 02:03:01 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
-	bh=6Sz1qmHA1SM5s0eEpbfUUSRk6AAvdLe+MBwW/L4cMUg=;
-	b=M89OfBv+f4foIRoXDgpu7vdyhruM3t0V8mv8izO185Dph5+N2+f4fezslvI1pN052l
-	YISoB8xOB97esOvGJdtdFgfZGQBmXTrYwiEAEEV4gZbQTOE0FHXQN593Wy5egwwP75AR
-	NJowk2puZrfESzAxGZWcs+67p4e95sxOQ4GQARUD2PREhfGRiesAfdbqvjlcAcsSzQzm
-	GSHcopotUa8G9liAFFzgbFSuZCjFWo4stDFsgOfV9eC8fGXEdM7g2LbZFmFzxScAmd4W
-	pP1dlRqSndljnxPqDvrtO2NqvYdsJy1NrwnB6Y3b+/+hdPn70s4uUmVoKAv6Uuei23Jg
-	W/5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to;
-	bh=6Sz1qmHA1SM5s0eEpbfUUSRk6AAvdLe+MBwW/L4cMUg=;
-	b=Acr2ftUfrFWDi84y4X09bzIngWDa5AxOn1sQEBVpNaeb8kTtwXHAkVV9eqLIrtuFZi
-	eq+MUXeUK94UW2cskOriVcKGNjgUn7B3rFbQxhdCVhEPtp+vy652TPm0fUYS1aimO62b
-	VJmnZaque2khppyfliaiSYiTJJfdP2v7YKNX71f+H7IOwF7zJskplF0ni6/k1jmzD/PA
-	Y6NhhP1T/MqPYytOTDX5syky6emviEorezDV5xhHGj1RIRvL22PJhR8kIxq+YjhovdOf
-	7911dvmtOSU4Rib9kFXQ4vt1/RRVID/1WXKKfKs23glhpIg1JiGKwYqtS02hgJ0dfpqq
-	GnZg==
-X-Gm-Message-State: APjAAAUaIclhg5mEmAHqhmPobTGjVtauyJwZoZEDJq06dIrBhPsrF0Iw
-	GREetPko2wjdsPHPuQQqzPRcuifdYLJEtrCUssy5pj0E
-X-Google-Smtp-Source: APXvYqzCwnN4CebPX6K/VcqeGGTEunaM+Boy86r2kLI7JrFOtZSVXqGUtuElBIURYL/p2cFx2A171KVZu/NAHNhWNo4=
-X-Received: by 2002:a17:906:c301:: with SMTP id
-	s1mr47671263ejz.48.1555491779868; 
-	Wed, 17 Apr 2019 02:02:59 -0700 (PDT)
-MIME-Version: 1.0
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hGgxt-0000GB-08
+	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:34:50 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:51609)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1hGgxr-0000CV-91
+	for grub-devel@gnu.org; Wed, 17 Apr 2019 05:34:48 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hGgxp-0037tY-4O>; Wed, 17 Apr 2019 11:34:45 +0200
+Received: from p57bd9a13.dip0.t-ipconnect.de ([87.189.154.19]
+	helo=[192.168.178.90]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hGgxo-002IK0-JI>; Wed, 17 Apr 2019 11:34:45 +0200
+Subject: Re: GRUB fails to load kernel on linux-sparc64
+To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
 References: <b8c6749b-acec-d290-72aa-1996e0d0d200@physik.fu-berlin.de>
 	<29D460D6-FD5B-43ED-928A-8225056DB640@oracle.com>
 	<3f93dee9-dcf9-407e-2d45-110f4371786b@physik.fu-berlin.de>
-In-Reply-To: <3f93dee9-dcf9-407e-2d45-110f4371786b@physik.fu-berlin.de>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Wed, 17 Apr 2019 21:02:47 +1200
-Message-ID: <CAEaD8JOZV-F7jVtKKhUa4bqKw4G4tC+7tZ1jp+trKr21YvgE=w@mail.gmail.com>
-Subject: Re: GRUB fails to load kernel on linux-sparc64
-To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000fd7c370586b62617"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::541
+	<CAEaD8JOZV-F7jVtKKhUa4bqKw4G4tC+7tZ1jp+trKr21YvgE=w@mail.gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+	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
+	scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <bb10d0ff-86ef-0726-b029-55853c56ee7d@physik.fu-berlin.de>
+Date: Wed, 17 Apr 2019 11:34:40 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.6.1
+MIME-Version: 1.0
+In-Reply-To: <CAEaD8JOZV-F7jVtKKhUa4bqKw4G4tC+7tZ1jp+trKr21YvgE=w@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 87.189.154.19
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,94 +99,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 17 Apr 2019 09:03:06 -0000
+X-List-Received-Date: Wed, 17 Apr 2019 09:34:51 -0000
 
---000000000000fd7c370586b62617
-Content-Type: text/plain; charset="UTF-8"
+On 4/17/19 11:02 AM, Vladimir 'phcoder' Serbinenko wrote:
+> Try
+> insmod xzio
+> insmod gzio
+> insmod lzopio
+That doesn't help unfortunately:
 
-Try
-insmod xzio
-insmod gzio
-insmod lzopio
+                           GNU GRUB  version 2.04~rc1
 
-On Wed, 17 Apr 2019, 07:39 John Paul Adrian Glaubitz, <
-glaubitz@physik.fu-berlin.de> wrote:
+   Minimal BASH-like line editing is supported. For the first word, TAB   
+   lists possible command completions. Anywhere else TAB lists possible   
+   device or file completions. ESC at any time exits.                     
 
-> Hi Eric!
->
-> On 4/16/19 9:27 PM, Eric Snowberg wrote:
-> >> @Eric: Does GRUB 2.04~rc1 work fine for you on sparc64?
-> >
-> > I boot with an uncompressed kernel and do not see a problem. If I try
-> with a compressed kernel I do see the error you have above.  But this is a
-> known platform limitation:
-> https://www.gnu.org/software/grub/manual/grub/grub.html#Platform-limitations
->
-> That would indeed explain the problem. However, Debian's GRUB version
-> does support compressed kernels on sparc64. I wonder whether we have
-> a local modification that makes this possible.
->
-> Adrian
->
-> --
->  .''`.  John Paul Adrian Glaubitz
-> : :' :  Debian Developer - glaubitz@debian.org
-> `. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
->   `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
 
---000000000000fd7c370586b62617
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+grub> insmod gzio
+grub> linux /boot/vmlinuz-4.19.0-4-sparc64-smp ro root=/dev/vdiska2
+error: premature end of file /boot/vmlinuz-4.19.0-4-sparc64-smp.
+grub> insmod xzio
+grub> 
+grub> linux /boot/vmlinuz-4.19.0-4-sparc64-smp ro root=/dev/vdiska2
+error: premature end of file /boot/vmlinuz-4.19.0-4-sparc64-smp.
+grub> insmod lzopio
+grub> linux /boot/vmlinuz-4.19.0-4-sparc64-smp ro root=/dev/vdiska2
+error: premature end of file /boot/vmlinuz-4.19.0-4-sparc64-smp.
+grub>
 
-<div dir=3D"auto">Try<div dir=3D"auto">insmod xzio</div><div dir=3D"auto">i=
-nsmod gzio</div><div dir=3D"auto">insmod lzopio</div></div><br><div class=
-=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Wed, 17 Apr 2019,=
- 07:39 John Paul Adrian Glaubitz, &lt;<a href=3D"mailto:glaubitz@physik.fu-=
-berlin.de">glaubitz@physik.fu-berlin.de</a>&gt; wrote:<br></div><blockquote=
- class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc soli=
-d;padding-left:1ex">Hi Eric!<br>
-<br>
-On 4/16/19 9:27 PM, Eric Snowberg wrote:<br>
-&gt;&gt; @Eric: Does GRUB 2.04~rc1 work fine for you on sparc64?<br>
-&gt; <br>
-&gt; I boot with an uncompressed kernel and do not see a problem. If I try =
-with a compressed kernel I do see the error you have above.=C2=A0 But this =
-is a known platform limitation: <a href=3D"https://www.gnu.org/software/gru=
-b/manual/grub/grub.html#Platform-limitations" rel=3D"noreferrer noreferrer"=
- target=3D"_blank">https://www.gnu.org/software/grub/manual/grub/grub.html#=
-Platform-limitations</a><br>
-<br>
-That would indeed explain the problem. However, Debian&#39;s GRUB version<b=
-r>
-does support compressed kernels on sparc64. I wonder whether we have<br>
-a local modification that makes this possible.<br>
-<br>
-Adrian<br>
-<br>
--- <br>
-=C2=A0.&#39;&#39;`.=C2=A0 John Paul Adrian Glaubitz<br>
-: :&#39; :=C2=A0 Debian Developer - <a href=3D"mailto:glaubitz@debian.org" =
-target=3D"_blank" rel=3D"noreferrer">glaubitz@debian.org</a><br>
-`. `&#39;=C2=A0 =C2=A0Freie Universitaet Berlin - <a href=3D"mailto:glaubit=
-z@physik.fu-berlin.de" target=3D"_blank" rel=3D"noreferrer">glaubitz@physik=
-.fu-berlin.de</a><br>
-=C2=A0 `-=C2=A0 =C2=A0 GPG: 62FF 8A75 84E0 2956 9546=C2=A0 0006 7426 3B37 F=
-5B5 F913<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
+Going to decompress the kernel now and see if that helps. I'm just surprised
+that GRUB supposedly doesn't support compressed kernels on sparc64 when
+we have used that before with 2.02.
 
---000000000000fd7c370586b62617--
+Not that I have a problem with an uncompressed kernel, I am just surprised.
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
