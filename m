@@ -1,80 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hH4UA-0002hk-2O
-	for mharc-grub-devel@gnu.org; Thu, 18 Apr 2019 06:41:42 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:39053)
+	id 1hH4gg-0005iX-IY
+	for mharc-grub-devel@gnu.org; Thu, 18 Apr 2019 06:54:38 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:43131)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1hH4U8-0002hM-2M
-	for grub-devel@gnu.org; Thu, 18 Apr 2019 06:41:40 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1hH4ge-0005iO-Sc
+	for grub-devel@gnu.org; Thu, 18 Apr 2019 06:54:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1hH4U4-0000FW-0M
-	for grub-devel@gnu.org; Thu, 18 Apr 2019 06:41:39 -0400
-Received: from aserp2130.oracle.com ([141.146.126.79]:51444)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1hH4U2-0000En-58; Thu, 18 Apr 2019 06:41:35 -0400
-Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
-	by aserp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x3IAYUVD093406; Thu, 18 Apr 2019 10:41:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=i1wTZoAlk/hUaYsr21Y7/ylkID5KcvCBVKbQDu764uA=;
-	b=xhdzGud4WdXnp0qUsAg1ArH6p+B+ALUJtmeJjMy2Jzu8v0JsPvbKLBTACN8kqOJG6lVW
-	NCBsDPPCiHoWX/BsGvaT3W7AC2kHPhIJETDnbFovdK4xkS0iuXXdPGsNJEy4Z7C+CUDT
-	hoDgLE7qH9HaLdz10QBvANqSUBXiXTcI+VKKF1pq9c90kfHnYkZTd1l4f2F3g1nk5WIE
-	5LKZ0VtRTI2qFY9UvKluv7wxfHO9Qqwc2xMTLqtvOevrOMyqeb+N1Tb7p24zih7sKaGC
-	NhHzriijMU09lm1MWultofMonXqOOUYascvMU3f+75GMGdGO0ZkQkJn/cIo4ZkSw8AhY
-	qg== 
-Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
-	by aserp2130.oracle.com with ESMTP id 2ru59dg3d1-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 18 Apr 2019 10:41:25 +0000
-Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
-	by userp3020.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x3IAeXwx027115; Thu, 18 Apr 2019 10:41:24 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userp3020.oracle.com with ESMTP id 2rubq7ejdh-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 18 Apr 2019 10:41:24 +0000
-Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x3IAfMFD020582;
-	Thu, 18 Apr 2019 10:41:22 GMT
-Received: from tomti.i.net-space.pl (/10.175.212.89)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Thu, 18 Apr 2019 03:41:22 -0700
-Date: Thu, 18 Apr 2019 12:41:18 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Heinrich Schuchardt <xypron.glpk@gmx.de>
-Cc: Leif Lindholm <leif.lindholm@linaro.org>, grub-devel@gnu.org,
-	bug-grub@gnu.org, Julien ROBIN <julien.robin28@free.fr>,
-	Alexander Graf <agraf@csgraf.de>
-Subject: Re: [RFC 1/1] mkimage: revert "Align efi sections on 4k boundary"
-Message-ID: <20190418104118.nriveb7oyamizrby@tomti.i.net-space.pl>
-References: <20190417055009.3449-1-xypron.glpk@gmx.de>
+	(envelope-from <dkiper@net-space.pl>) id 1hH4gd-00073m-Oi
+	for grub-devel@gnu.org; Thu, 18 Apr 2019 06:54:36 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:48988)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hH4gd-00071t-Dt
+	for grub-devel@gnu.org; Thu, 18 Apr 2019 06:54:35 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43654 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1904114AbfDRKy3 convert rfc822-to-quoted-printable (ORCPT
+	<rfc822;grub-devel@gnu.org>); Thu, 18 Apr 2019 12:54:29 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Thu, 18 Apr 2019 12:54:25 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: GRUB fails to load kernel on linux-sparc64
+Message-ID: <20190418105425.wzalofbuqzuadz2w@tomti.i.net-space.pl>
+References: <b8c6749b-acec-d290-72aa-1996e0d0d200@physik.fu-berlin.de>
+	<29D460D6-FD5B-43ED-928A-8225056DB640@oracle.com>
+	<3f93dee9-dcf9-407e-2d45-110f4371786b@physik.fu-berlin.de>
+	<CAEaD8JOZV-F7jVtKKhUa4bqKw4G4tC+7tZ1jp+trKr21YvgE=w@mail.gmail.com>
+	<bb10d0ff-86ef-0726-b029-55853c56ee7d@physik.fu-berlin.de>
+	<9de6ffd2-8f1e-763c-023b-336ebf61aa73@physik.fu-berlin.de>
+	<82FC619C-0A07-4C64-A5BC-B4FF088E914B@oracle.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20190417055009.3449-1-xypron.glpk@gmx.de>
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+In-Reply-To: <82FC619C-0A07-4C64-A5BC-B4FF088E914B@oracle.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9230
-	signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=540
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1810050000 definitions=main-1904180075
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9230
-	signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
-	priorityscore=1501 malwarescore=0
-	suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
-	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=581
-	adultscore=0
-	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
-	definitions=main-1904180075
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 141.146.126.79
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -86,13 +51,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Apr 2019 10:41:40 -0000
+X-List-Received-Date: Thu, 18 Apr 2019 10:54:38 -0000
 
-On Wed, Apr 17, 2019 at 07:50:09AM +0200, Heinrich Schuchardt wrote:
-> Since this commit a51f953f4ee8 ("mkimage: Align efi sections on 4k
-> boundary") grubarm.efi crashes. Let's revert it.
+On Wed, Apr 17, 2019 at 11:43:01AM -0600, Eric Snowberg wrote:
+> > On Apr 17, 2019, at 3:40 AM, John Paul Adrian Glaubitz <glaubitz@ph=
+ysik.fu-berlin.de> wrote:
+> > On 4/17/19 11:34 AM, John Paul Adrian Glaubitz wrote:
+> >> Going to decompress the kernel now and see if that helps. I'm just=
+ surprised
+> >> that GRUB supposedly doesn't support compressed kernels on sparc64=
+ when
+> >> we have used that before with 2.02.
+> >
+> > Okay, the uncompressed kernel works. Guess it was just pure luck th=
+at it
+> > worked with the compressed one in the past.
+>
+> I don=E2=80=99t know the history behind the compression limitation, i=
+t was
+> documented as a platform limitation before I started using GRUB on
+> SPARC64.  It may be related to the hardcoded 2M heap.  In the past
+> I=E2=80=99ve bumped it up and had better results with other things. Y=
+ou could
+> try increasing it in: grub-core/kern/ieee1275/init.c (line 156) and
+> see if it resolves your problem. I don=E2=80=99t know the impact a ch=
+ange like
+> this would cause to older platforms or if the maintainers would accep=
+t
+> such a change.
 
-Everywhere or on a specific machines?
+I will be happy if somebody fixes this decompression issue and makes
+GRUB working with compressed kernels on SPARC platforms. However,
+relevant fix has to be tested on various SPARC machines. Though even
+then I am not convinced to treat this as a release material. Until you
+convince me that I should...
 
 Daniel
 
