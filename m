@@ -1,38 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hH5v8-0005XT-05
-	for mharc-grub-devel@gnu.org; Thu, 18 Apr 2019 08:13:38 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:59567)
+	id 1hH8kx-0005Ob-L2
+	for mharc-grub-devel@gnu.org; Thu, 18 Apr 2019 11:15:19 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:40449)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hH5v5-0005XG-P2
-	for grub-devel@gnu.org; Thu, 18 Apr 2019 08:13:36 -0400
+	(envelope-from <xypron.glpk@gmx.de>) id 1hH8ku-0005Mx-UQ
+	for grub-devel@gnu.org; Thu, 18 Apr 2019 11:15:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hH5v4-0003zv-U2
-	for grub-devel@gnu.org; Thu, 18 Apr 2019 08:13:35 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:49171)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hH5v4-0003wt-JT
-	for grub-devel@gnu.org; Thu, 18 Apr 2019 08:13:34 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:43924 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S999682AbfDRMNc (ORCPT <rfc822;grub-devel@gnu.org>);
-	Thu, 18 Apr 2019 14:13:32 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Thu, 18 Apr 2019 14:13:29 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <mchang@suse.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2 0/8] fix gcc9 build with
-	-Werror=address-of-packed-member
-Message-ID: <20190418121329.uk2wlbdfttfutzcz@tomti.i.net-space.pl>
-References: <20190411091409.17129-1-mchang@suse.com>
+	(envelope-from <xypron.glpk@gmx.de>) id 1hH8ku-0003ss-5D
+	for grub-devel@gnu.org; Thu, 18 Apr 2019 11:15:16 -0400
+Received: from mout.gmx.net ([212.227.15.19]:44073)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <xypron.glpk@gmx.de>)
+	id 1hH8kr-0003pw-U6; Thu, 18 Apr 2019 11:15:14 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+	s=badeba3b8450; t=1555600503;
+	bh=Qr8y/AzS43zNOJ1Glo37ttTXOC7WaSujx4PDPzw8Tu8=;
+	h=X-UI-Sender-Class:Subject:To:Cc:References:From:Date:In-Reply-To;
+	b=EQnr7HMFkou2oA+HpJHiEdfDDcVB7MiJFaspevr5k81E0/P5008IPy/mqV95JkhJ3
+	t6IuRrQmN4sI4aUwzHk1f78MWbCfRq0cRPuqSP9+kdFGveKKe+TKjf2mYzigbXMj8w
+	T7WQefjiqzyLukUqvCa/G1IOenwQi0RH9AXFDU2Q=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from [192.168.123.60] ([84.118.159.3]) by mail.gmx.com (mrgmx003
+	[212.227.17.190]) with ESMTPSA (Nemesis) id 0MC4y8-1h8NJH2tou-008vG5;
+	Thu, 18 Apr 2019 17:15:03 +0200
+Subject: Re: [RFC 1/1] mkimage: revert "Align efi sections on 4k boundary"
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: Leif Lindholm <leif.lindholm@linaro.org>, grub-devel@gnu.org,
+	bug-grub@gnu.org, Julien ROBIN <julien.robin28@free.fr>,
+	Alexander Graf <agraf@csgraf.de>
+References: <20190417055009.3449-1-xypron.glpk@gmx.de>
+	<20190418104118.nriveb7oyamizrby@tomti.i.net-space.pl>
+From: Heinrich Schuchardt <xypron.glpk@gmx.de>
+Message-ID: <83355d4f-efde-ba13-2480-22fbc4786940@gmx.de>
+Date: Thu, 18 Apr 2019 17:14:58 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.6.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20190411091409.17129-1-mchang@suse.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
+In-Reply-To: <20190418104118.nriveb7oyamizrby@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:94LgrNranB3/Yd1FraKZ2jfnTrrLoVwymr5qirtB8pRUGXThHwm
+	VQyZRLekgKYPE/xN7GJGh2zA3EjUAwxLoAMlc1d7qWj6ppoIqmn2jcyYLm14QKIS1aEGvpN
+	yC8hd7VrpezSd+hkfPVyx2WQCSHsK6qj8GeL/GssCzZ+RV/0sjqoV+AuuL23a4XFUgmVVkt
+	5afMWl5itlnbETdt4K1mA==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:FHBHNoENT8Y=:sBxvNH15xKTtf+NGkHes+C
+	k9nOEwR6hKhZB67+AbNeCYqbRU1RCVlYWa73Q0kCDEA0VuODLvl89+5074TfE8UGXXQy6BEnI
+	wGPPfLSI9traQUdRN9JxbbQRHrcHMqrDbwx4ZGKu87+QORnFHukp0YGFHs+3BX0HT6L62XoI1
+	MyMHx03X1INMGR2U9UXhI8V1hpM/tOEN1FVpPbisH4HGe0PUaBEF59/ugzCdyizMBquBk8YIJ
+	6zS688GVyiPm6OdnVSjMRvVqlz157mZnhP8ungXlUXDV6GmZ18ec1+jS5wu8YWT9Qhwh2Kqqt
+	2PHe+92SApWUtdjkU9FpdpEJ/uEFQS/S9s6CkM/LECm3BjnyOsJlgbcD2VVy6b1j+KOzwcsdK
+	GJmwz9wEnBql2ChA9GGyjDJPraflKn5QpqLfOW9s5CjbHf9iByDBDmYmMbruN7zvvGo6gldXR
+	9Qdhey0hVYTIyC1LbY2QEkUhOWpxUj8lBvrL1ItskHtBOyAW60AJhPP3zmcZyDSaFg34ZNPuc
+	qwAau6UIe3uTeNTc8rH08wFb+qgwcmJTd9zc+uN/OEBx2iF3H9y3Lt1V8jHhs6BX5/RLcD4vj
+	BcfBdiThMRV4njZZOx860btOOk1fVeLugqYnqoTw/4ZkmZGsRIe94TiwZe/yrOX7w6fGh32NX
+	ujYUUx1+pUyQCeiSFZ8e6yYzcgLzYyP/XWQj4Xv1SPnL9k6sCkBFf6iaUWQQ1l4jFXnmwE/PR
+	hNZtzA7tGBJtJ4bSNIPTsof37FtqJUGmblRs6W1NUV3/Zove/1iO6RTzRDK+yjUG4LYJ5YrO0
+	SF3HWzDNDqfiL/u9e3fuSxuDcECaG/ANKIiAZfT25mPPs7yH7qt6mmYRQN4zSMPVrEtvWQ7sT
+	iblNqedPmJbtiaFA+i2NF6tNH02o2k/j+B5sDyCPKOfd69+of+E4nrnhPIyjcXXowpFoCZkSI
+	V8zGFGw/9bg==
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+X-Received-From: 212.227.15.19
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -44,28 +72,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Apr 2019 12:13:36 -0000
+X-List-Received-Date: Thu, 18 Apr 2019 15:15:17 -0000
 
-On Thu, Apr 11, 2019 at 05:14:01PM +0800, Michael Chang wrote:
-> This patch set attempts to resolve the build failure in openSUSE build
-> service equipped with new gcc 9 compiler, which has added a new warning
-> flag -Waddress-of-packed-member.
+On 4/18/19 12:41 PM, Daniel Kiper wrote:
+> On Wed, Apr 17, 2019 at 07:50:09AM +0200, Heinrich Schuchardt wrote:
+>> Since this commit a51f953f4ee8 ("mkimage: Align efi sections on 4k
+>> boundary") grubarm.efi crashes. Let's revert it.
 >
-> The new warning performs the check for taking the address of packed
-> member directly to a pointer variable with higher alignment requirement
-> and the outcome is risky to memory alignment fault on some architecture
-> when deferencing it.
->
-> Please help to review.
->
-> Thanks.
->
-> v2: Disable -Werror=address-of-packed-member if its diagnose turns out
-> to be false positive.
+> Everywhere or on a specific machines?
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> for whole patch series.
+I observed the issue on a TinkerBoard (Rockchip RK3288 CPU) and on
+qemu-arm-system -machine virt with the current Debian Buster GRUB.
 
-If there are no objections I will apply this next week.
+Best regards
 
-Daniel
+Heinrich
+
+>
+> Daniel
+>
+
 
