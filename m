@@ -1,104 +1,97 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hHZ0H-0008GB-FN
-	for mharc-grub-devel@gnu.org; Fri, 19 Apr 2019 15:16:53 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:58442)
+	id 1hHZaD-0007pV-LH
+	for mharc-grub-devel@gnu.org; Fri, 19 Apr 2019 15:54:01 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:38237)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jesusdf@gmail.com>) id 1hHZ0E-00089n-TC
-	for grub-devel@gnu.org; Fri, 19 Apr 2019 15:16:52 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hHZaB-0007pK-8Y
+	for grub-devel@gnu.org; Fri, 19 Apr 2019 15:54:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jesusdf@gmail.com>) id 1hHYvT-0005rK-N0
-	for grub-devel@gnu.org; Fri, 19 Apr 2019 15:11:56 -0400
-Received: from mail-ed1-x541.google.com ([2a00:1450:4864:20::541]:47082)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jesusdf@gmail.com>)
-	id 1hHYvS-0005q4-A8; Fri, 19 Apr 2019 15:11:54 -0400
-Received: by mail-ed1-x541.google.com with SMTP id d1so5070370edd.13;
-	Fri, 19 Apr 2019 12:11:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:cc:references:from:openpgp:autocrypt:message-id:date
-	:user-agent:mime-version:in-reply-to:content-language
-	:content-transfer-encoding;
-	bh=pLlsfQJMrtgNLLVdqr15mr0rn2V1igeyrXQSpPxR1TM=;
-	b=mIMeCTUu14lqXdFR/ZPZaNEVanRjVgt424dtGVGSJOlr0Isi1BTWFlgeyXM84jB0/0
-	3YEp1b6C9NHbzuKGlfIJW7p7XKFD18ziAuliyqAk3i213w5V5wKCupARL1eIaJLZfYs4
-	vRDEphzryh9l7B9HtOjVapTowzSlmaR0IO+PTt9ae4HCUhKoatQCCwlcRR8bzqBD5coB
-	0dl1Jxa6n5Mgb7jR6A8TpdqZLbkLJNcrXND/2vtqOEn55+Uph/xYqnI96u7Toh6YqRBa
-	AXmdh6ycoYm8N5PT50Ecm73I+96W6fUML1lLKWiUayBY685G2BKeoMBhVp8XQGyBnDF2
-	2bXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:cc:references:from:openpgp:autocrypt
-	:message-id:date:user-agent:mime-version:in-reply-to
-	:content-language:content-transfer-encoding;
-	bh=pLlsfQJMrtgNLLVdqr15mr0rn2V1igeyrXQSpPxR1TM=;
-	b=Mkk92d8Dx2nHncfnTxE2EnHmUgRKpJVQDarksJ1ZdGbR3uBCxYhwbBk6oeeb7KaKfM
-	K9jMQM8yxhSZkvn3ieamR2LngSA8BCt9CK1vb5G/HGRDjxXsYFJjPoB6/IzTiahvHsbz
-	OYnjBU23+rporo9vLUFzvS43nR3tT94doJ3ZgQlaRWBiCu0GUR2r3xY0ggQ704Nzidgx
-	6eHxYQ5vZgKhdwlb8oHeX+Nn+lgAqp2eTx/7zgg0Y3hWh5kVLbRJt0DDLZ8qPZgl6IO7
-	kwPebnjmxGL56bP5MwnqB0uWDG/tLtTH5UoXTcHGDEdYSLmlTftZep1Q8RYUM7qtQzwS
-	RRyA==
-X-Gm-Message-State: APjAAAUgnyQ9FuTha7g7HeH60XTaCI/XWydwHGe/q0kmbUHCkgMuclDT
-	O1M9mXnLPLXSBWLBRry9CBw3JmFK
-X-Google-Smtp-Source: APXvYqzOFTJif7CRjgPyd3VFUAeA7ZLkfjWup/bPZFYzdSRzqhcH1EvNP4NsJEBbpjYpR2lNT4QHAQ==
-X-Received: by 2002:a50:e448:: with SMTP id e8mr3432229edm.163.1555701112378; 
-	Fri, 19 Apr 2019 12:11:52 -0700 (PDT)
-Received: from [192.168.1.11] (112.red-81-47-147.staticip.rima-tde.net.
-	[81.47.147.112]) by smtp.googlemail.com with ESMTPSA id
-	j12sm1549244eda.71.2019.04.19.12.11.50
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Fri, 19 Apr 2019 12:11:51 -0700 (PDT)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hHZa9-0003Ys-GU
+	for grub-devel@gnu.org; Fri, 19 Apr 2019 15:53:59 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:40091)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1hHZa9-0003Xy-Al
+	for grub-devel@gnu.org; Fri, 19 Apr 2019 15:53:57 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	for grub-devel@gnu.org with esmtps
+	(TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hHZa4-003mVA-V0>; Fri, 19 Apr 2019 21:53:52 +0200
+Received: from x4dbf248a.dyn.telefonica.de ([77.191.36.138] helo=[192.168.1.7])
+	by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	for grub-devel@gnu.org with esmtpsa
+	(TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hHZa4-001dSI-Oa>; Fri, 19 Apr 2019 21:53:52 +0200
 Subject: Re: [RFC 1/1] mkimage: revert "Align efi sections on 4k boundary"
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Julien ROBIN <julien.robin28@free.fr>,
-	Heinrich Schuchardt <xypron.glpk@gmx.de>,
-	Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Alexander Graf <agraf@csgraf.de>, Leif Lindholm
-	<leif.lindholm@linaro.org>, bug-grub@gnu.org
+To: grub-devel@gnu.org
 References: <20190417055009.3449-1-xypron.glpk@gmx.de>
 	<20190418104118.nriveb7oyamizrby@tomti.i.net-space.pl>
 	<83355d4f-efde-ba13-2480-22fbc4786940@gmx.de>
 	<ed33810b-fb66-8a68-5876-3fd7550bdea9@free.fr>
 	<ceb35722-ccfe-af79-13f2-1d9dd0a56b2f@gmx.de>
 	<408ff89c-3b07-94eb-9db1-3977f02c8c0c@free.fr>
-From: =?UTF-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
-Openpgp: id=25B5907521F72F0D2A85805AF2B86990C97D83AE;
-	url=http://pgp.mit.edu:11371/pks/lookup?op=get&search=0xF2B86990C97D83AE
-Autocrypt: addr=jesusdf@gmail.com; prefer-encrypt=mutual; keydata=
-	mQENBE0EQN4BCADJd9SXqsXllmTx1IIMLUTnSoMAjNzD3JTakEwkDRO2mena5MQMYosSS/lv
-	XFtlY+16IxPOP4rTIIvInqE9D7mwWvXsuqlR8GBUH7y0wssdCmm1STAQicVSfa8hW2Gi4vrk
-	zH3aAWdguLZeuQwtITvpGHcZOcfOsmu5KesH4nHpgUmfrSY+5ZrKLeHIwOxH0K4vAX9Cu5+B
-	RO/2PBMvuB50cCXKMrUtOrn7UitZ8UIlgVWFolRnMoZwoMTsaDR/59nYwCUZcR5U5EwcLTrx
-	nGT23g8kAt+keCkQLyz23LpXoBLFv4umB0+ZUki18Nv5kdBxfAOiDUBSM/jj/8P8jViPABEB
-	AAG0Lkplc8O6cyBEacOpZ3VleiBGZXJuw6FuZGV6IDxqZXN1c2RmQGdtYWlsLmNvbT6JATgE
-	EwECACIFAk0EQN4CGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJEPK4aZDJfYOuAucI
-	ALN5iJnjNvRUsRLmCghisiLPbM8C2X0ctqr+fKYmN6tSZ7YKIe4dmuqnVS6PGPm2wAaW+X9E
-	3C/cg/ShSe9s55+v018Fq1UUXKPd6MM1CRohr5BR8YtA2uRC5hY0DpANdDop1hAM0DOb1M46
-	I1c/9P5NLA/mQinFikdPglzID1p2UgzoXeCNaYQuUBcOY8nXsfZM2IMtZPzXj6QT7Hpqh1qe
-	Jw/ujucayQ5uo2ZQH2BfLhDCDG7S9YhKiy9S8CcSmgXb4a+V7r5U4kJIeu16ioKr7wMy1bjE
-	bmN6YAEJcsddaQgH3qLi42tS2c7oIxrCPM22aqkuuOYEWjT4UPHQ3f+5AQ0ETQRA3gEIAMm6
-	gXWdJN8oQvYB5qxQdzXb+ph5JTzL+URMVuGJyePHIoxpy+saYlx05pPxtWmVtqTzHhahqgDw
-	E5c8XpaY/LjJ/q3LHkUofwF1DhxbkuHYKTbIiVTXKQRiVS596N+CTECjF1WDBAtfO+AGOp98
-	tpPtHa5oeBuhS8X7va3qOhTIz7NXp9cM9gfZAH1y9gspxZxikVOgOHQQK3t9F34mdmfIQZj0
-	D3rWwCQW6kJzy0YSsB2w/ewYb1d3fS5QMZsfoVCrcN/Q3CcTR8dRtc41zDUv5zyherrCCWSk
-	c3ghUWt6QEF4gCNJvOf22gBQBYJI/BCrLaVZuhczU2w9qAZnwdkAEQEAAYkBHwQYAQIACQUC
-	TQRA3gIbDAAKCRDyuGmQyX2DrjRzB/0RTqLR6P+J+znCWrG+zTx/voXgUfenB1JF/lt8wDHw
-	9eSgmh+bvS+I6cGF0FLz9j+zpRggDGSKWuVrDZ8FsfsrMy0V6HfRJlkNtR1DpuRvM8mnTK8o
-	or7yrwkGeGJ7IhhYMPCEPGOrWbQwiSuHUoO1B0GKMT0gqkFoCEnjp9RKwbORMdw3ya6l6SMK
-	xKromJkKLYfwlt0Ju77k0n1CEv6b+VSHjPlctZLqu1eUyDKsewXb/K7/VyAePzg8elWCt6qK
-	RtOfPf+43ULVI5r5uKOxDcH/nmSMJW86Jqtn6Vlyt1/YnKQQHGeed6io8XuLpl864dzTpReX
-	8XRRy5VFKUa8
-Message-ID: <51cf4e0f-d546-5b13-d04c-f5bcd04913e8@gmail.com>
-Date: Fri, 19 Apr 2019 21:11:50 +0200
+	<51cf4e0f-d546-5b13-d04c-f5bcd04913e8@gmail.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+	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
+	scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <d00d1c03-4a1b-4830-1dcd-45b3f07b1743@physik.fu-berlin.de>
+Date: Fri, 19 Apr 2019 21:53:51 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.6.1
 MIME-Version: 1.0
-In-Reply-To: <408ff89c-3b07-94eb-9db1-3977f02c8c0c@free.fr>
+In-Reply-To: <51cf4e0f-d546-5b13-d04c-f5bcd04913e8@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::541
+X-Originating-IP: 77.191.36.138
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -110,48 +103,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Apr 2019 19:16:52 -0000
+X-List-Received-Date: Fri, 19 Apr 2019 19:54:00 -0000
 
-El 19/4/19 a las 17:32, Julien ROBIN escribió:
-> Thanks Heinrich, so I tested with your approach and u-boot.bin.
+On 4/19/19 9:11 PM, Jesús Diéguez Fernández wrote:
+>> /PS : may be making a summary of all architectures/configurations tests
+>> tutorials would be useful ? Even if it's just QEMU (it would even be a
+>> lot of work), and used on new releases or wide changes, or just from
+>> time to time to see if no accident happened in any recent changes. It
+>> would also be an awesome tutorial for people starting to deal with grub/
+>>
 > 
+> As a complete newbie, I can confirm that this is a real need. I recently
+> contributed a small modification and didn't know exactly which
+> compilation options I should enable. I finally used a configuration I
+> found elsewhere, but that's inconsistent if the official way ignores
+> some warnings or the other way around, treats all warnings as errors.
 
-[...]
+Well, since it's open source, anyone is invited to make something like
+that happen. If you think it would be great to have a detailed set
+of documentation which explains how to build GRUB for the various
+configurations, you are welcome to send in a patch or set up a wiki.
 
-> 
-> 
-> /PS : may be making a summary of all architectures/configurations tests
-> tutorials would be useful ? Even if it's just QEMU (it would even be a
-> lot of work), and used on new releases or wide changes, or just from
-> time to time to see if no accident happened in any recent changes. It
-> would also be an awesome tutorial for people starting to deal with grub/
-> 
+> I know that recently a travis configuration file was added to test that
+> GRUB builds fine on different platforms. I think that improving it has
+> more value than just creating a plain text documentation.
 
-As a complete newbie, I can confirm that this is a real need. I recently
-contributed a small modification and didn't know exactly which
-compilation options I should enable. I finally used a configuration I
-found elsewhere, but that's inconsistent if the official way ignores
-some warnings or the other way around, treats all warnings as errors.
+If you really want to make thorough testing, you would also need to cross-
+compile the various targets and architectures which is certainly quite
+an involved task. An alternative would be to regularly create snapshots
+on Debian, e.g. for a Debian package called "grub-git". Or compile
+pseudo-natively with the help of QEMU which supports all GRUB targets
+except for IA64.
 
-I know that recently a travis configuration file was added to test that
-GRUB builds fine on different platforms. I think that improving it has
-more value than just creating a plain text documentation.
+> The travis integration requires that the code must be hosted on github
+> (or setup something like this https://stackoverflow.com/a/49019950 ).
+> Would it be possible to set a remote copy of GRUB's repository on
+> github? I mean, not my personal copy, but an official mirror, something
+> like the linux kernel has.
 
-The travis integration requires that the code must be hosted on github
-(or setup something like this https://stackoverflow.com/a/49019950 ).
-Would it be possible to set a remote copy of GRUB's repository on
-github? I mean, not my personal copy, but an official mirror, something
-like the linux kernel has.
-That would allow anyone to make trivial forks on their github account
-that can be tested with travis. To deal with the PR submissions on
-github, the kernel has a bot that automatically replies to people (see
-this example
-https://github.com/torvalds/linux/pull/663#issuecomment-474615610 ).
+Alex has already set up a Travis environment for GRUB, see:
 
-This way around, the only documentation that should be added to
-grub-dev.texi would be this workflow:
+> https://travis-ci.org/agraf/grub/
 
-Fork from github -> make changes -> validate travis build -> send patch.
+> That would allow anyone to make trivial forks on their github account
+> that can be tested with travis. To deal with the PR submissions on
+> github, the kernel has a bot that automatically replies to people (see
+> this example
+> https://github.com/torvalds/linux/pull/663#issuecomment-474615610 ).
 
-Jesus
+To be fair, I think proper testing of GRUB can only be done when
+deployed on an actual target. It's also not really a beginner's
+project anyway, so I think people who send in patches should also
+be responsible for testing their changes thoroughly.
+
+Adrian
+
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
