@@ -1,44 +1,104 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hHVav-0000FV-1O
-	for mharc-grub-devel@gnu.org; Fri, 19 Apr 2019 11:38:29 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:43510)
+	id 1hHZ0H-0008GB-FN
+	for mharc-grub-devel@gnu.org; Fri, 19 Apr 2019 15:16:53 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:58442)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <julien.robin28@free.fr>) id 1hHVar-0000D5-FN
-	for grub-devel@gnu.org; Fri, 19 Apr 2019 11:38:27 -0400
+	(envelope-from <jesusdf@gmail.com>) id 1hHZ0E-00089n-TC
+	for grub-devel@gnu.org; Fri, 19 Apr 2019 15:16:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <julien.robin28@free.fr>) id 1hHVap-00006J-F3
-	for grub-devel@gnu.org; Fri, 19 Apr 2019 11:38:25 -0400
-Received: from smtp1-g21.free.fr ([212.27.42.1]:32739)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <julien.robin28@free.fr>)
-	id 1hHVVl-0003Qu-Gp; Fri, 19 Apr 2019 11:33:09 -0400
-Received: from [192.168.28.40] (unknown [86.74.176.27])
-	(Authenticated sender: julien.robin28)
-	by smtp1-g21.free.fr (Postfix) with ESMTPSA id A0615B00586;
-	Fri, 19 Apr 2019 17:32:55 +0200 (CEST)
+	(envelope-from <jesusdf@gmail.com>) id 1hHYvT-0005rK-N0
+	for grub-devel@gnu.org; Fri, 19 Apr 2019 15:11:56 -0400
+Received: from mail-ed1-x541.google.com ([2a00:1450:4864:20::541]:47082)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <jesusdf@gmail.com>)
+	id 1hHYvS-0005q4-A8; Fri, 19 Apr 2019 15:11:54 -0400
+Received: by mail-ed1-x541.google.com with SMTP id d1so5070370edd.13;
+	Fri, 19 Apr 2019 12:11:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=subject:to:cc:references:from:openpgp:autocrypt:message-id:date
+	:user-agent:mime-version:in-reply-to:content-language
+	:content-transfer-encoding;
+	bh=pLlsfQJMrtgNLLVdqr15mr0rn2V1igeyrXQSpPxR1TM=;
+	b=mIMeCTUu14lqXdFR/ZPZaNEVanRjVgt424dtGVGSJOlr0Isi1BTWFlgeyXM84jB0/0
+	3YEp1b6C9NHbzuKGlfIJW7p7XKFD18ziAuliyqAk3i213w5V5wKCupARL1eIaJLZfYs4
+	vRDEphzryh9l7B9HtOjVapTowzSlmaR0IO+PTt9ae4HCUhKoatQCCwlcRR8bzqBD5coB
+	0dl1Jxa6n5Mgb7jR6A8TpdqZLbkLJNcrXND/2vtqOEn55+Uph/xYqnI96u7Toh6YqRBa
+	AXmdh6ycoYm8N5PT50Ecm73I+96W6fUML1lLKWiUayBY685G2BKeoMBhVp8XQGyBnDF2
+	2bXQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:subject:to:cc:references:from:openpgp:autocrypt
+	:message-id:date:user-agent:mime-version:in-reply-to
+	:content-language:content-transfer-encoding;
+	bh=pLlsfQJMrtgNLLVdqr15mr0rn2V1igeyrXQSpPxR1TM=;
+	b=Mkk92d8Dx2nHncfnTxE2EnHmUgRKpJVQDarksJ1ZdGbR3uBCxYhwbBk6oeeb7KaKfM
+	K9jMQM8yxhSZkvn3ieamR2LngSA8BCt9CK1vb5G/HGRDjxXsYFJjPoB6/IzTiahvHsbz
+	OYnjBU23+rporo9vLUFzvS43nR3tT94doJ3ZgQlaRWBiCu0GUR2r3xY0ggQ704Nzidgx
+	6eHxYQ5vZgKhdwlb8oHeX+Nn+lgAqp2eTx/7zgg0Y3hWh5kVLbRJt0DDLZ8qPZgl6IO7
+	kwPebnjmxGL56bP5MwnqB0uWDG/tLtTH5UoXTcHGDEdYSLmlTftZep1Q8RYUM7qtQzwS
+	RRyA==
+X-Gm-Message-State: APjAAAUgnyQ9FuTha7g7HeH60XTaCI/XWydwHGe/q0kmbUHCkgMuclDT
+	O1M9mXnLPLXSBWLBRry9CBw3JmFK
+X-Google-Smtp-Source: APXvYqzOFTJif7CRjgPyd3VFUAeA7ZLkfjWup/bPZFYzdSRzqhcH1EvNP4NsJEBbpjYpR2lNT4QHAQ==
+X-Received: by 2002:a50:e448:: with SMTP id e8mr3432229edm.163.1555701112378; 
+	Fri, 19 Apr 2019 12:11:52 -0700 (PDT)
+Received: from [192.168.1.11] (112.red-81-47-147.staticip.rima-tde.net.
+	[81.47.147.112]) by smtp.googlemail.com with ESMTPSA id
+	j12sm1549244eda.71.2019.04.19.12.11.50
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Fri, 19 Apr 2019 12:11:51 -0700 (PDT)
 Subject: Re: [RFC 1/1] mkimage: revert "Align efi sections on 4k boundary"
-To: Heinrich Schuchardt <xypron.glpk@gmx.de>,
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Julien ROBIN <julien.robin28@free.fr>,
+	Heinrich Schuchardt <xypron.glpk@gmx.de>,
 	Daniel Kiper <daniel.kiper@oracle.com>
-Cc: Leif Lindholm <leif.lindholm@linaro.org>, grub-devel@gnu.org,
-	bug-grub@gnu.org, Alexander Graf <agraf@csgraf.de>
+Cc: Alexander Graf <agraf@csgraf.de>, Leif Lindholm
+	<leif.lindholm@linaro.org>, bug-grub@gnu.org
 References: <20190417055009.3449-1-xypron.glpk@gmx.de>
 	<20190418104118.nriveb7oyamizrby@tomti.i.net-space.pl>
 	<83355d4f-efde-ba13-2480-22fbc4786940@gmx.de>
 	<ed33810b-fb66-8a68-5876-3fd7550bdea9@free.fr>
 	<ceb35722-ccfe-af79-13f2-1d9dd0a56b2f@gmx.de>
-From: Julien ROBIN <julien.robin28@free.fr>
-Message-ID: <408ff89c-3b07-94eb-9db1-3977f02c8c0c@free.fr>
-Date: Fri, 19 Apr 2019 17:32:55 +0200
+	<408ff89c-3b07-94eb-9db1-3977f02c8c0c@free.fr>
+From: =?UTF-8?B?SmVzw7pzIERpw6lndWV6IEZlcm7DoW5kZXo=?= <jesusdf@gmail.com>
+Openpgp: id=25B5907521F72F0D2A85805AF2B86990C97D83AE;
+	url=http://pgp.mit.edu:11371/pks/lookup?op=get&search=0xF2B86990C97D83AE
+Autocrypt: addr=jesusdf@gmail.com; prefer-encrypt=mutual; keydata=
+	mQENBE0EQN4BCADJd9SXqsXllmTx1IIMLUTnSoMAjNzD3JTakEwkDRO2mena5MQMYosSS/lv
+	XFtlY+16IxPOP4rTIIvInqE9D7mwWvXsuqlR8GBUH7y0wssdCmm1STAQicVSfa8hW2Gi4vrk
+	zH3aAWdguLZeuQwtITvpGHcZOcfOsmu5KesH4nHpgUmfrSY+5ZrKLeHIwOxH0K4vAX9Cu5+B
+	RO/2PBMvuB50cCXKMrUtOrn7UitZ8UIlgVWFolRnMoZwoMTsaDR/59nYwCUZcR5U5EwcLTrx
+	nGT23g8kAt+keCkQLyz23LpXoBLFv4umB0+ZUki18Nv5kdBxfAOiDUBSM/jj/8P8jViPABEB
+	AAG0Lkplc8O6cyBEacOpZ3VleiBGZXJuw6FuZGV6IDxqZXN1c2RmQGdtYWlsLmNvbT6JATgE
+	EwECACIFAk0EQN4CGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJEPK4aZDJfYOuAucI
+	ALN5iJnjNvRUsRLmCghisiLPbM8C2X0ctqr+fKYmN6tSZ7YKIe4dmuqnVS6PGPm2wAaW+X9E
+	3C/cg/ShSe9s55+v018Fq1UUXKPd6MM1CRohr5BR8YtA2uRC5hY0DpANdDop1hAM0DOb1M46
+	I1c/9P5NLA/mQinFikdPglzID1p2UgzoXeCNaYQuUBcOY8nXsfZM2IMtZPzXj6QT7Hpqh1qe
+	Jw/ujucayQ5uo2ZQH2BfLhDCDG7S9YhKiy9S8CcSmgXb4a+V7r5U4kJIeu16ioKr7wMy1bjE
+	bmN6YAEJcsddaQgH3qLi42tS2c7oIxrCPM22aqkuuOYEWjT4UPHQ3f+5AQ0ETQRA3gEIAMm6
+	gXWdJN8oQvYB5qxQdzXb+ph5JTzL+URMVuGJyePHIoxpy+saYlx05pPxtWmVtqTzHhahqgDw
+	E5c8XpaY/LjJ/q3LHkUofwF1DhxbkuHYKTbIiVTXKQRiVS596N+CTECjF1WDBAtfO+AGOp98
+	tpPtHa5oeBuhS8X7va3qOhTIz7NXp9cM9gfZAH1y9gspxZxikVOgOHQQK3t9F34mdmfIQZj0
+	D3rWwCQW6kJzy0YSsB2w/ewYb1d3fS5QMZsfoVCrcN/Q3CcTR8dRtc41zDUv5zyherrCCWSk
+	c3ghUWt6QEF4gCNJvOf22gBQBYJI/BCrLaVZuhczU2w9qAZnwdkAEQEAAYkBHwQYAQIACQUC
+	TQRA3gIbDAAKCRDyuGmQyX2DrjRzB/0RTqLR6P+J+znCWrG+zTx/voXgUfenB1JF/lt8wDHw
+	9eSgmh+bvS+I6cGF0FLz9j+zpRggDGSKWuVrDZ8FsfsrMy0V6HfRJlkNtR1DpuRvM8mnTK8o
+	or7yrwkGeGJ7IhhYMPCEPGOrWbQwiSuHUoO1B0GKMT0gqkFoCEnjp9RKwbORMdw3ya6l6SMK
+	xKromJkKLYfwlt0Ju77k0n1CEv6b+VSHjPlctZLqu1eUyDKsewXb/K7/VyAePzg8elWCt6qK
+	RtOfPf+43ULVI5r5uKOxDcH/nmSMJW86Jqtn6Vlyt1/YnKQQHGeed6io8XuLpl864dzTpReX
+	8XRRy5VFKUa8
+Message-ID: <51cf4e0f-d546-5b13-d04c-f5bcd04913e8@gmail.com>
+Date: Fri, 19 Apr 2019 21:11:50 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.6.1
 MIME-Version: 1.0
-In-Reply-To: <ceb35722-ccfe-af79-13f2-1d9dd0a56b2f@gmx.de>
-Content-Type: multipart/alternative;
-	boundary="------------51DB5F3E74F81414A8859813"
+In-Reply-To: <408ff89c-3b07-94eb-9db1-3977f02c8c0c@free.fr>
+Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
-	[fuzzy]
-X-Received-From: 212.27.42.1
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::541
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -50,510 +110,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Apr 2019 15:38:27 -0000
+X-List-Received-Date: Fri, 19 Apr 2019 19:16:52 -0000
 
-This is a multi-part message in MIME format.
---------------51DB5F3E74F81414A8859813
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+El 19/4/19 a las 17:32, Julien ROBIN escribió:
+> Thanks Heinrich, so I tested with your approach and u-boot.bin.
+> 
 
-Thanks Heinrich, so I tested with your approach and u-boot.bin.
+[...]
 
-The reason why I had no version of arm-efi grub working was because I=20
-had to add _/--with-platform=3Defi/_ while playing "./configure [...]"
-On arm64-efi it's fine to forgot it but not in arm-efi builds.
+> 
+> 
+> /PS : may be making a summary of all architectures/configurations tests
+> tutorials would be useful ? Even if it's just QEMU (it would even be a
+> lot of work), and used on new releases or wide changes, or just from
+> time to time to see if no accident happened in any recent changes. It
+> would also be an awesome tutorial for people starting to deal with grub/
+> 
 
-Now I can confirm the same problem and confirm also that the suggested=20
-RFC about _/grub/include/grub/efi/pe32.h/_ makes it start on arm-efi=20
-(with the u-boot method but also with various QEMU-EFI-ARM firmwares I=20
-recently found).
-Unfortunately, the suggested RFC about _/grub/include/grub/efi/pe32.h/_=20
-also breaks compatibility with the Asus NovaGo TP370QL I have here, at=20
-least (Qualcomm Snapdragon 835, arm64-efi)
+As a complete newbie, I can confirm that this is a real need. I recently
+contributed a small modification and didn't know exactly which
+compilation options I should enable. I finally used a configuration I
+found elsewhere, but that's inconsistent if the official way ignores
+some warnings or the other way around, treats all warnings as errors.
 
-I updated my summary file so anyone can easily drive the arm-efi tests=20
-on future modifications, with a simple x86_64 computer, qemu, and some=20
-minutes of work. https://sorel.pixconfig.fr/GRUB/commands.txt.
+I know that recently a travis configuration file was added to test that
+GRUB builds fine on different platforms. I think that improving it has
+more value than just creating a plain text documentation.
 
-Have a nice week end
-Julien
+The travis integration requires that the code must be hosted on github
+(or setup something like this https://stackoverflow.com/a/49019950 ).
+Would it be possible to set a remote copy of GRUB's repository on
+github? I mean, not my personal copy, but an official mirror, something
+like the linux kernel has.
+That would allow anyone to make trivial forks on their github account
+that can be tested with travis. To deal with the PR submissions on
+github, the kernel has a bot that automatically replies to people (see
+this example
+https://github.com/torvalds/linux/pull/663#issuecomment-474615610 ).
 
+This way around, the only documentation that should be added to
+grub-dev.texi would be this workflow:
 
-/PS : may be making a summary of all architectures/configurations tests=20
-tutorials would be useful ? Even if it's just QEMU (it would even be a=20
-lot of work), and used on new releases or wide changes, or just from=20
-time to time to see if no accident happened in any recent changes. It=20
-would also be an awesome tutorial for people starting to deal with grub/
+Fork from github -> make changes -> validate travis build -> send patch.
 
-/
-/
-
-On 4/19/19 5:29 AM, Heinrich Schuchardt wrote:
-> On 4/19/19 12:02 AM, Julien ROBIN wrote:
->> Hi, I don't know if others folks are easily able to test and reproduce
->> the issue and test suggested patch, so I did some builds, and tests
->> based on the EFI file produced by grub-mkstandalone using -O arm-efi :
->> it's a trivial way to test what code version is working or not with
->> qemu-system-arm for example.
->>
->> Unfortunately, with or without applying the RFC suggested reverting
->> patch, and even with the Grub 2.02 version, using qemu-system-arm and =
-an
->> efi firmware for it, *I can't get any efi version of grub working fine
->> on qemu and arm (32 bits) :*
->> https://image.noelshack.com/fichiers/2019/16/4/1555617325-screenshot-f=
-rom-2019-04-18-21-51-22.png=20
->>
->>
->> I did the comparison by building for
->>
->> =C2=A0 * --target=3Darm-linux-gnueabihf, grub-mkstandalone using -O ar=
-m-efi
->> =C2=A0=C2=A0=C2=A0 (naming the resulting file bootarm.efi)
->> =C2=A0=C2=A0=C2=A0 and
->> =C2=A0 * --target=3Daarch64-linux-gnu, grub-mkstandalone using -O arm6=
-4-efi
->> =C2=A0=C2=A0=C2=A0 (naming the resulting file bootaa64.efi). I also di=
-d make sure that
->> =C2=A0=C2=A0=C2=A0 I wasn't mixing wrong files during the process.
->>
->> I placed more details here=C2=A0 : https://sorel.pixconfig.fr/GRUB/ (c=
-ommands
->> for having everything build and started, qemu EFI firmwares, resulting
->> files with current grub and 2.02 of 32 and 64 bits) for those who
->> quickly want to do their own tests.
->>
->> Heinrich, did you succeeded to get an arm-efi version of grub booting =
-on
->> some qemu-system-arm machine ? Are you using another qemu arm efi
->> firmware ? I'm using this one : https://efi.akeo.ie/QEMU_EFI/
->
-> The firmware I am using is U-Boot which is available as
->
-> git clone git://git.denx.de/u-boot-efi.git
-> cd u-boot
-> make qemu_arm_defconfig
-> make
->
-> To use it with QEMU:
->
-> qemu-system-arm -bios u-boot.bin -machine virt -cpu cortex-a15 ...
->
->>
->>
->> Also, debian-9.8.0-armhf-netinst.iso and even
->> debian-10-2019-04-18-JR-armhf-NETINST-1.iso (created using easy-build
->> and a local updated mirror), does not seem to contain any EFI boot
->> loader (Debian for armhf isn't using efi) so I wasn't able to confront
->> any debian armhf efi thing.
-> You will need a FAT formatted partition mounted at /boot/efi
->
-> sudo -s
-> apt-get install qemu-arm-efi
-> grub-install --target=3Darm-efi
-> update grub
->
-> To boot with GRUB you can use these commands on the U-Boot console:
->
-> load mmc 0:2 ${fdt_addr_r} dtb
-> load mmc 0:1 ${kernel_addr_r} EFI/debian/grubarm.efi
-> bootefi ${kernel_addr_r} ${fdt_addr_r}
->
-> If you want to build the Debian packages yourself on your 32bit ARM=20
-> system:
->
-> wget
-> http://deb.debian.org/debian/pool/main/g/grub2/grub2_2.02+dfsg1.orig.ta=
-r.xz=20
->
-> wget
-> http://deb.debian.org/debian/pool/main/g/grub2/grub2_2.02+dfsg1-16.debi=
-an.tar.xz=20
->
-> tar -xJf grub2_2.02+dfsg1.orig.tar.xz
-> tar -xJf grub2_2.02+dfsg1-16.debian.tar.xz
-> cp -R debian grub-2.02+dfsg1/
-> cd grub-2.02+dfsg1/
-> sudo apt-get install \
-> debhelper patchutils python flex bison po-debconf help2man texinfo \
-> gcc-8 xfonts-unifont libfreetype6-dev gettext libdevmapper-dev \
-> libsdl1.2-dev xorriso cpio parted libfuse-dev ttf-dejavu-core \
-> liblzma-dev wamerican pkg-config bash-completion
-> dpgk-buildpackage
-> cd ..
-> ls *.deb
->
-> You can install the built packages with
-> sudo dpkg -i \
-> grub2-common_2.02+dfsg1-16_armhf.deb \
-> grub-common_2.02+dfsg1-16_armhf.deb \
-> grub-efi-arm_2.02+dfsg1-16_armhf.deb \
-> grub-efi-arm-bin_2.02+dfsg1-16_armhf.deb
->
-> Best regards
->
-> Heinrich
->
->>
->>
->> Finally, I can confirm the qemu efi arm firmware is working at least
->> enough for having this efi file running :
->> https://github.com/pbatard/uefi-simple but it's probably because the
->> qemu efi arm firmware comes from here ;) so it's not very surprising i=
-f
->> it work with it.
->>
->> If I can help with my time for testing things, feel free to ask me!
->> Best regards,
->> Julien ROBIN
->>
->>
->> On 4/18/19 5:14 PM, Heinrich Schuchardt wrote:
->>> On 4/18/19 12:41 PM, Daniel Kiper wrote:
->>>> On Wed, Apr 17, 2019 at 07:50:09AM +0200, Heinrich Schuchardt wrote:
->>>>> Since this commit a51f953f4ee8 ("mkimage: Align efi sections on 4k
->>>>> boundary") grubarm.efi crashes. Let's revert it.
->>>>
->>>> Everywhere or on a specific machines?
->>>
->>> I observed the issue on a TinkerBoard (Rockchip RK3288 CPU) and on
->>> qemu-arm-system -machine virt with the current Debian Buster GRUB.
->>>
->>> Best regards
->>>
->>> Heinrich
->>>
->>>>
->>>> Daniel
->>>>
->>>
->
-
---------------51DB5F3E74F81414A8859813
-Content-Type: text/html; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-  <head>
-    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF=
--8">
-  </head>
-  <body bgcolor=3D"#FFFFFF" text=3D"#000000">
-    <p>Thanks Heinrich, so I tested with your approach and u-boot.bin.<br=
->
-      <br>
-      The reason why I had no version of arm-efi grub working was
-      because I had to add <u><i>--with-platform=3Defi</i></u> while
-      playing "./configure [...]" <br>
-      On arm64-efi it's fine to forgot it but not in arm-efi builds.<br>
-    </p>
-    <p>Now I can confirm the same problem and confirm also that the
-      suggested RFC about <u><i>grub/include/grub/efi/pe32.h</i></u>
-      makes it start on arm-efi (with the u-boot method but also with
-      various QEMU-EFI-ARM firmwares I recently found).<br>
-      Unfortunately, the suggested RFC about <u><i>grub/include/grub/efi/=
-pe32.h</i></u>
-      also breaks compatibility with the Asus NovaGo TP370QL I have
-      here, at least (Qualcomm Snapdragon 835, arm64-efi)<br>
-    </p>
-    <p> I updated my summary file so anyone can easily drive the arm-efi
-      tests on future modifications, with a simple x86_64 computer,
-      qemu, and some minutes of work. <a class=3D"moz-txt-link-freetext"
-        href=3D"https://sorel.pixconfig.fr/GRUB/commands.txt">https://sor=
-el.pixconfig.fr/GRUB/commands.txt</a>.</p>
-    <p>Have a nice week end<br>
-      Julien</p>
-    <p><br>
-    </p>
-    <p><i>PS : may be making a summary of all
-        architectures/configurations tests tutorials would be useful ?
-        Even if it's just QEMU (it would even be a lot of work), and
-        used on new releases or wide changes, or just from time to time
-        to see if no accident happened in any recent changes. It would
-        also be an awesome tutorial for people starting to deal with
-        grub</i></p>
-    <p><i><br>
-      </i></p>
-    <div class=3D"moz-cite-prefix">On 4/19/19 5:29 AM, Heinrich Schuchard=
-t
-      wrote:<br>
-    </div>
-    <blockquote type=3D"cite"
-      cite=3D"mid:ceb35722-ccfe-af79-13f2-1d9dd0a56b2f@gmx.de">On 4/19/19
-      12:02 AM, Julien ROBIN wrote:
-      <br>
-      <blockquote type=3D"cite">Hi, I don't know if others folks are
-        easily able to test and reproduce
-        <br>
-        the issue and test suggested patch, so I did some builds, and
-        tests
-        <br>
-        based on the EFI file produced by grub-mkstandalone using -O
-        arm-efi :
-        <br>
-        it's a trivial way to test what code version is working or not
-        with
-        <br>
-        qemu-system-arm for example.
-        <br>
-        <br>
-        Unfortunately, with or without applying the RFC suggested
-        reverting
-        <br>
-        patch, and even with the Grub 2.02 version, using
-        qemu-system-arm and an
-        <br>
-        efi firmware for it, *I can't get any efi version of grub
-        working fine
-        <br>
-        on qemu and arm (32 bits) :*
-        <br>
-<a class=3D"moz-txt-link-freetext" href=3D"https://image.noelshack.com/fi=
-chiers/2019/16/4/1555617325-screenshot-from-2019-04-18-21-51-22.png">http=
-s://image.noelshack.com/fichiers/2019/16/4/1555617325-screenshot-from-201=
-9-04-18-21-51-22.png</a>
-        <br>
-        <br>
-        I did the comparison by building for
-        <br>
-        <br>
-        =C2=A0 * --target=3Darm-linux-gnueabihf, grub-mkstandalone using =
--O
-        arm-efi
-        <br>
-        =C2=A0=C2=A0=C2=A0 (naming the resulting file bootarm.efi)
-        <br>
-        =C2=A0=C2=A0=C2=A0 and
-        <br>
-        =C2=A0 * --target=3Daarch64-linux-gnu, grub-mkstandalone using -O
-        arm64-efi
-        <br>
-        =C2=A0=C2=A0=C2=A0 (naming the resulting file bootaa64.efi). I al=
-so did make
-        sure that
-        <br>
-        =C2=A0=C2=A0=C2=A0 I wasn't mixing wrong files during the process=
-.
-        <br>
-        <br>
-        I placed more details here=C2=A0 : <a class=3D"moz-txt-link-freet=
-ext" href=3D"https://sorel.pixconfig.fr/GRUB/">https://sorel.pixconfig.fr=
-/GRUB/</a>
-        (commands
-        <br>
-        for having everything build and started, qemu EFI firmwares,
-        resulting
-        <br>
-        files with current grub and 2.02 of 32 and 64 bits) for those
-        who
-        <br>
-        quickly want to do their own tests.
-        <br>
-        <br>
-        Heinrich, did you succeeded to get an arm-efi version of grub
-        booting on
-        <br>
-        some qemu-system-arm machine ? Are you using another qemu arm
-        efi
-        <br>
-        firmware ? I'm using this one : <a class=3D"moz-txt-link-freetext=
-" href=3D"https://efi.akeo.ie/QEMU_EFI/">https://efi.akeo.ie/QEMU_EFI/</a=
->
-        <br>
-      </blockquote>
-      <br>
-      The firmware I am using is U-Boot which is available as
-      <br>
-      <br>
-      git clone git://git.denx.de/u-boot-efi.git
-      <br>
-      cd u-boot
-      <br>
-      make qemu_arm_defconfig
-      <br>
-      make
-      <br>
-      <br>
-      To use it with QEMU:
-      <br>
-      <br>
-      qemu-system-arm -bios u-boot.bin -machine virt -cpu cortex-a15 ...
-      <br>
-      <br>
-      <blockquote type=3D"cite">
-        <br>
-        <br>
-        Also, debian-9.8.0-armhf-netinst.iso and even
-        <br>
-        debian-10-2019-04-18-JR-armhf-NETINST-1.iso (created using
-        easy-build
-        <br>
-        and a local updated mirror), does not seem to contain any EFI
-        boot
-        <br>
-        loader (Debian for armhf isn't using efi) so I wasn't able to
-        confront
-        <br>
-        any debian armhf efi thing.
-        <br>
-      </blockquote>
-      You will need a FAT formatted partition mounted at /boot/efi
-      <br>
-      <br>
-      sudo -s
-      <br>
-      apt-get install qemu-arm-efi
-      <br>
-      grub-install --target=3Darm-efi
-      <br>
-      update grub
-      <br>
-      <br>
-      To boot with GRUB you can use these commands on the U-Boot
-      console:
-      <br>
-      <br>
-      load mmc 0:2 ${fdt_addr_r} dtb
-      <br>
-      load mmc 0:1 ${kernel_addr_r} EFI/debian/grubarm.efi
-      <br>
-      bootefi ${kernel_addr_r} ${fdt_addr_r}
-      <br>
-      <br>
-      If you want to build the Debian packages yourself on your 32bit
-      ARM system:
-      <br>
-      <br>
-      wget
-      <br>
-<a class=3D"moz-txt-link-freetext" href=3D"http://deb.debian.org/debian/p=
-ool/main/g/grub2/grub2_2.02+dfsg1.orig.tar.xz">http://deb.debian.org/debi=
-an/pool/main/g/grub2/grub2_2.02+dfsg1.orig.tar.xz</a>
-      <br>
-      wget
-      <br>
-<a class=3D"moz-txt-link-freetext" href=3D"http://deb.debian.org/debian/p=
-ool/main/g/grub2/grub2_2.02+dfsg1-16.debian.tar.xz">http://deb.debian.org=
-/debian/pool/main/g/grub2/grub2_2.02+dfsg1-16.debian.tar.xz</a>
-      <br>
-      tar -xJf grub2_2.02+dfsg1.orig.tar.xz
-      <br>
-      tar -xJf grub2_2.02+dfsg1-16.debian.tar.xz
-      <br>
-      cp -R debian grub-2.02+dfsg1/
-      <br>
-      cd grub-2.02+dfsg1/
-      <br>
-      sudo apt-get install \
-      <br>
-      debhelper patchutils python flex bison po-debconf help2man texinfo
-      \
-      <br>
-      gcc-8 xfonts-unifont libfreetype6-dev gettext libdevmapper-dev \
-      <br>
-      libsdl1.2-dev xorriso cpio parted libfuse-dev ttf-dejavu-core \
-      <br>
-      liblzma-dev wamerican pkg-config bash-completion
-      <br>
-      dpgk-buildpackage
-      <br>
-      cd ..
-      <br>
-      ls *.deb
-      <br>
-      <br>
-      You can install the built packages with
-      <br>
-      sudo dpkg -i \
-      <br>
-      grub2-common_2.02+dfsg1-16_armhf.deb \
-      <br>
-      grub-common_2.02+dfsg1-16_armhf.deb \
-      <br>
-      grub-efi-arm_2.02+dfsg1-16_armhf.deb \
-      <br>
-      grub-efi-arm-bin_2.02+dfsg1-16_armhf.deb
-      <br>
-      <br>
-      Best regards
-      <br>
-      <br>
-      Heinrich
-      <br>
-      <br>
-      <blockquote type=3D"cite">
-        <br>
-        <br>
-        Finally, I can confirm the qemu efi arm firmware is working at
-        least
-        <br>
-        enough for having this efi file running :
-        <br>
-        <a class=3D"moz-txt-link-freetext" href=3D"https://github.com/pba=
-tard/uefi-simple">https://github.com/pbatard/uefi-simple</a> but it's pro=
-bably because
-        the
-        <br>
-        qemu efi arm firmware comes from here ;) so it's not very
-        surprising if
-        <br>
-        it work with it.
-        <br>
-        <br>
-        If I can help with my time for testing things, feel free to ask
-        me!
-        <br>
-        Best regards,
-        <br>
-        Julien ROBIN
-        <br>
-        <br>
-        <br>
-        On 4/18/19 5:14 PM, Heinrich Schuchardt wrote:
-        <br>
-        <blockquote type=3D"cite">On 4/18/19 12:41 PM, Daniel Kiper wrote=
-:
-          <br>
-          <blockquote type=3D"cite">On Wed, Apr 17, 2019 at 07:50:09AM
-            +0200, Heinrich Schuchardt wrote:
-            <br>
-            <blockquote type=3D"cite">Since this commit a51f953f4ee8
-              ("mkimage: Align efi sections on 4k
-              <br>
-              boundary") grubarm.efi crashes. Let's revert it.
-              <br>
-            </blockquote>
-            <br>
-            Everywhere or on a specific machines?
-            <br>
-          </blockquote>
-          <br>
-          I observed the issue on a TinkerBoard (Rockchip RK3288 CPU)
-          and on
-          <br>
-          qemu-arm-system -machine virt with the current Debian Buster
-          GRUB.
-          <br>
-          <br>
-          Best regards
-          <br>
-          <br>
-          Heinrich
-          <br>
-          <br>
-          <blockquote type=3D"cite">
-            <br>
-            Daniel
-            <br>
-            <br>
-          </blockquote>
-          <br>
-        </blockquote>
-      </blockquote>
-      <br>
-    </blockquote>
-  </body>
-</html>
-
---------------51DB5F3E74F81414A8859813--
+Jesus
 
