@@ -1,86 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hHQXr-0001bK-W5
-	for mharc-grub-devel@gnu.org; Fri, 19 Apr 2019 06:15:00 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:49741)
+	id 1hHQsW-0000jQ-5n
+	for mharc-grub-devel@gnu.org; Fri, 19 Apr 2019 06:36:20 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:54129)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1hHQXo-0001af-Un
-	for grub-devel@gnu.org; Fri, 19 Apr 2019 06:14:57 -0400
+	(envelope-from <daniel.kiper@oracle.com>) id 1hHQsU-0000jI-0V
+	for grub-devel@gnu.org; Fri, 19 Apr 2019 06:36:18 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1hHQVS-0000By-HH
-	for grub-devel@gnu.org; Fri, 19 Apr 2019 06:12:31 -0400
-Received: from userp2120.oracle.com ([156.151.31.85]:60140)
+	(envelope-from <daniel.kiper@oracle.com>) id 1hHQsS-00059l-PV
+	for grub-devel@gnu.org; Fri, 19 Apr 2019 06:36:17 -0400
+Received: from aserp2130.oracle.com ([141.146.126.79]:58188)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1hHQVS-0000B4-8T
-	for grub-devel@gnu.org; Fri, 19 Apr 2019 06:12:30 -0400
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
-	by userp2120.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x3JABOIQ016026; Fri, 19 Apr 2019 10:12:16 GMT
+	id 1hHQsS-00059K-IB; Fri, 19 Apr 2019 06:36:16 -0400
+Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
+	by aserp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
+	x3JAYsnE025636; Fri, 19 Apr 2019 10:36:07 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
 	h=date : from : to : cc
 	: subject : message-id : references : mime-version : content-type :
-	content-transfer-encoding : in-reply-to; s=corp-2018-07-02;
-	bh=a/E8tqlycd0ZRrtBzOVxE/2csNB68ypg39PoBW/TDRI=;
-	b=PtF0wB2ikksXUZ/0B28p7Y7QjkvHuc3jNc21UHfromz/Wl3miRLMeOWqjzUOVWBm0n+P
-	4b3qRu0Chjn4RylFSKLvDXClOmJ79IHA+ny2B5MVYFauvt2rECnchsg8Fp9CiN9fGk4u
-	ycGEbQnoAj89HHEZloIBxq+hLnL7YhcdI4sGp9ach6pSaxBasPDW9M8XloAHOm4+Q0V/
-	/+P4SHgAqHAgV/j2LPIgbK0NF7T5T+RyzjUq362Fw6bi5bZQhcIDAWy0NBWXA7FkJ0HN
-	CEAVuELLJnlLkla06/BI+eArPlO1jvuOMnIWvqrRkuxeO8eGm5h26X+cjcU3Oh/xIs8a
-	EA== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
-	by userp2120.oracle.com with ESMTP id 2rusnfb6rp-1
+	in-reply-to; s=corp-2018-07-02;
+	bh=8DnAvo3ujbnZTv3Wb9MNxpxoVNaVwvXcZr9rR3sg9/U=;
+	b=P3HnLV+0i8NXtRn12xdlUwYTwrK/OrWBzhzGNrN7ypA8KdcNIxrycAHW+p2odUAIyhKI
+	ExvfYFfGHJNFSGM8YdzpBlha95SLhnNoM8GPe4YA6CxFUcJkxI5eMjibK4KivZOU2xGk
+	yPsH8s7jek+DDjN0F+vN2WaMvrURKnC7mxpwWu/cy5TV3v8v7viLK2e/fMvRve64jP3G
+	DJf3N2+KFwA47ZtVTqy/6HI5V3aGnS4twpN0Ee1u+GIS7OtjzdpPQ7zqYiHt4nI+BxZo
+	NY+SLN9xvpSQL26qqCnscwsx0YBbZLT/4MaOEv3Sst9O40LlRWGa+8xVm3FhEQvGxvQD
+	sw== 
+Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
+	by aserp2130.oracle.com with ESMTP id 2ru59dnc5m-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 19 Apr 2019 10:12:15 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
-	by aserp3020.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x3JACFkm027915; Fri, 19 Apr 2019 10:12:15 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by aserp3020.oracle.com with ESMTP id 2rv2twe4n2-1
+	Fri, 19 Apr 2019 10:36:07 +0000
+Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
+	by aserp3030.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
+	x3JAYMBm027094; Fri, 19 Apr 2019 10:36:07 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+	by aserp3030.oracle.com with ESMTP id 2rwe7bf8w4-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Fri, 19 Apr 2019 10:12:15 +0000
-Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x3JAC8IX006751;
-	Fri, 19 Apr 2019 10:12:08 GMT
+	Fri, 19 Apr 2019 10:36:07 +0000
+Received: from abhmp0020.oracle.com (abhmp0020.oracle.com [141.146.116.26])
+	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x3JAa64k013084;
+	Fri, 19 Apr 2019 10:36:06 GMT
 Received: from tomti.i.net-space.pl (/10.175.214.26)
 	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Fri, 19 Apr 2019 03:12:06 -0700
-Date: Fri, 19 Apr 2019 12:12:02 +0200
+	with ESMTP ; Fri, 19 Apr 2019 03:36:05 -0700
+Date: Fri, 19 Apr 2019 12:36:01 +0200
 From: Daniel Kiper <daniel.kiper@oracle.com>
-To: adrian15 <adrian15sgd@gmail.com>
-Cc: grub-devel@gnu.org, eric.snowberg@oracle.com, glaubitz@physik.fu-berlin.de,
-	jesusdf@gmail.com, list@eworm.de, phcoder@gmail.com
-Subject: Re: [PATCH] x86/msr: Fix build with older GCC versions
-Message-ID: <20190419101202.x3xpa2bmvjwlhm6u@tomti.i.net-space.pl>
-References: <20190412115959.18097-1-daniel.kiper@oracle.com>
-	<8e4ccbe7-4316-914f-a619-c1b0fa1e2957@gmail.com>
-	<20190418102958.45f2p3iyaqfnwtao@tomti.i.net-space.pl>
-	<5aef1f5c-0e85-adf7-2004-da143693e71b@gmail.com>
+To: agraf@csgraf.de, leif.lindholm@linaro.org
+Cc: xypron.glpk@gmx.de, grub-devel@gnu.org, bug-grub@gnu.org,
+	Julien ROBIN <julien.robin28@free.fr>
+Subject: Re: [RFC 1/1] mkimage: revert "Align efi sections on 4k boundary"
+Message-ID: <20190419103601.pe3qekm2yvzuexuz@tomti.i.net-space.pl>
+References: <20190417055009.3449-1-xypron.glpk@gmx.de>
+	<20190418104118.nriveb7oyamizrby@tomti.i.net-space.pl>
+	<83355d4f-efde-ba13-2480-22fbc4786940@gmx.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <5aef1f5c-0e85-adf7-2004-da143693e71b@gmail.com>
+In-Reply-To: <83355d4f-efde-ba13-2480-22fbc4786940@gmx.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9231
 	signatures=668685
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
 	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=795
+	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=637
 	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1810050000 definitions=main-1904190076
+	engine=8.0.1-1810050000 definitions=main-1904190079
 X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9231
 	signatures=668685
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
 	priorityscore=1501 malwarescore=0
 	suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
-	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=824
+	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=666
 	adultscore=0
 	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
-	definitions=main-1904190076
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by userp2120.oracle.com id
-	x3JABOIQ016026
+	definitions=main-1904190079
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.85
+X-Received-From: 141.146.126.79
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -92,23 +87,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Apr 2019 10:14:57 -0000
+X-List-Received-Date: Fri, 19 Apr 2019 10:36:19 -0000
 
-On Fri, Apr 19, 2019 at 09:19:35AM +0200, adrian15 wrote:
-> El 18/04/19 a las 12:29, Daniel Kiper escribi=F3:
-> > On Sat, Apr 13, 2019 at 12:54:53PM +0200, adrian15 wrote:
-> >> I confirm this patch applied over 2.04rc1 tag enables me to build gr=
-ub
-> >> on my system.
-> >> Thank you very much!
+On Thu, Apr 18, 2019 at 05:14:58PM +0200, Heinrich Schuchardt wrote:
+> On 4/18/19 12:41 PM, Daniel Kiper wrote:
+> > On Wed, Apr 17, 2019 at 07:50:09AM +0200, Heinrich Schuchardt wrote:
+> > > Since this commit a51f953f4ee8 ("mkimage: Align efi sections on 4k
+> > > boundary") grubarm.efi crashes. Let's revert it.
 > >
-> > May I add "Tested-by: adrian15 <adrian15sgd@gmail.com>" to this patch=
-?
-> >
-> > Daniel
-> No problem.
+> > Everywhere or on a specific machines?
+>
+> I observed the issue on a TinkerBoard (Rockchip RK3288 CPU) and on
+> qemu-arm-system -machine virt with the current Debian Buster GRUB.
 
-Thanks!
+Leif, Alex, could you take closer look at this thread? I would like to
+know what to do with reported issues in it and in particular we should
+get or not the patch itself.
 
 Daniel
 
