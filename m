@@ -1,90 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hIwpi-00032s-HO
-	for mharc-grub-devel@gnu.org; Tue, 23 Apr 2019 10:55:42 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51921)
+	id 1hJOZ3-0005Ez-7D
+	for mharc-grub-devel@gnu.org; Wed, 24 Apr 2019 16:32:21 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:40245)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1hIwph-00031j-0D
-	for grub-devel@gnu.org; Tue, 23 Apr 2019 10:55:42 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1hJOZ0-0005Ep-QT
+	for grub-devel@gnu.org; Wed, 24 Apr 2019 16:32:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1hIwpf-0007Ks-1K
-	for grub-devel@gnu.org; Tue, 23 Apr 2019 10:55:40 -0400
-Received: from aserp2130.oracle.com ([141.146.126.79]:34466)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1hIwpd-0007Hn-JO; Tue, 23 Apr 2019 10:55:38 -0400
-Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
-	by aserp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x3NEiUJX135948; Tue, 23 Apr 2019 14:55:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	content-transfer-encoding : in-reply-to; s=corp-2018-07-02;
-	bh=S8BwcMJa43e1UzpPrSMRlqpyVR7ALhKxahofm2rmcxg=;
-	b=4IuKTZj3IMiJbziWjuJCkuA75RTvqDtSk+Dk97ubkKeSWj1aYEW77Av+efWAi3Z012Dq
-	gNRkMLkXCRt/PyKEB//OSoTwZM3xKt3MkbVagz5ysSZM+RDz6QzkyL03Lxkf9836KXLa
-	1XwM9oleHCqdct/cfueHRv0H3zjNdqBVurZBz0n6ytJvKfu7AtXXeVmn5HFKkAjTX9YU
-	U/YRQ2WDXieakC6FrAVIKm6EzfXa4i0IvRXZlN06Io9DUJhE41zcZgphisrQa3mPY4lc
-	nfcEmM6pBTB3kJVvj0mrfHTb0/1v15vcAj61bS1LzHFw7VNwdHbjxSLeqAiE9V6w002p
-	Xw== 
-Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
-	by aserp2130.oracle.com with ESMTP id 2ryrxcvy4t-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 23 Apr 2019 14:55:20 +0000
-Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
-	by userp3030.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x3NEtH7N031107; Tue, 23 Apr 2019 14:55:19 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
-	by userp3030.oracle.com with ESMTP id 2ryrhs40fu-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 23 Apr 2019 14:55:19 +0000
-Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
-	by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x3NEtG2m023948;
-	Tue, 23 Apr 2019 14:55:16 GMT
-Received: from tomti.i.net-space.pl (/10.175.187.119)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Tue, 23 Apr 2019 07:55:16 -0700
-Date: Tue, 23 Apr 2019 16:55:12 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: =?iso-8859-1?Q?Jes=FAs_Di=E9guez_Fern=E1ndez?= <jesusdf@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
-	Julien ROBIN <julien.robin28@free.fr>,
-	Heinrich Schuchardt <xypron.glpk@gmx.de>, Alexander Graf <agraf@csgraf.de>,
-	Leif Lindholm <leif.lindholm@linaro.org>, bug-grub@gnu.org
-Subject: Re: [RFC 1/1] mkimage: revert "Align efi sections on 4k boundary"
-Message-ID: <20190423145512.kouew2mhojzp5otu@tomti.i.net-space.pl>
-References: <20190417055009.3449-1-xypron.glpk@gmx.de>
-	<20190418104118.nriveb7oyamizrby@tomti.i.net-space.pl>
-	<83355d4f-efde-ba13-2480-22fbc4786940@gmx.de>
-	<ed33810b-fb66-8a68-5876-3fd7550bdea9@free.fr>
-	<ceb35722-ccfe-af79-13f2-1d9dd0a56b2f@gmx.de>
-	<408ff89c-3b07-94eb-9db1-3977f02c8c0c@free.fr>
-	<51cf4e0f-d546-5b13-d04c-f5bcd04913e8@gmail.com>
+	(envelope-from <dkiper@net-space.pl>) id 1hJOYz-0001Az-TE
+	for grub-devel@gnu.org; Wed, 24 Apr 2019 16:32:18 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:33848)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hJOYz-00018b-Ic
+	for grub-devel@gnu.org; Wed, 24 Apr 2019 16:32:17 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54658 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1898890AbfDXUcL (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 24 Apr 2019 22:32:11 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Wed, 24 Apr 2019 22:32:08 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Thomas Schmitt <scdbackup@gmx.net>
+Cc: grub-devel@gnu.org, pelzflorian@pelzflorian.de
+Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
+	partition
+Message-ID: <20190424203208.5kxbktos4daf2v6y@tomti.i.net-space.pl>
+References: <279296727497321002080@scdbackup.webframe.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <51cf4e0f-d546-5b13-d04c-f5bcd04913e8@gmail.com>
+In-Reply-To: <279296727497321002080@scdbackup.webframe.org>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9236
-	signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1810050000 definitions=main-1904230100
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9236
-	signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
-	priorityscore=1501 malwarescore=0
-	suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
-	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999
-	adultscore=0
-	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
-	definitions=main-1904230100
-Content-Transfer-Encoding: quoted-printable
-X-MIME-Autoconverted: from 8bit to quoted-printable by aserp2130.oracle.com id
-	x3NEiUJX135948
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 141.146.126.79
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -96,60 +44,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 23 Apr 2019 14:55:42 -0000
+X-List-Received-Date: Wed, 24 Apr 2019 20:32:19 -0000
 
-On Fri, Apr 19, 2019 at 09:11:50PM +0200, Jes=FAs Di=E9guez Fern=E1ndez w=
-rote:
-> El 19/4/19 a las 17:32, Julien ROBIN escribi=F3:
-> > Thanks Heinrich, so I tested with your approach and u-boot.bin.
-> >
+On Sun, Apr 21, 2019 at 03:43:52PM +0200, Thomas Schmitt wrote:
+> Hi,
 >
-> [...]
+> this is about how exactly to solve a diagnosed and worked-around problem.
 >
-> >
-> >
-> > /PS : may be making a summary of all architectures/configurations tes=
-ts
-> > tutorials would be useful ? Even if it's just QEMU (it would even be =
-a
-> > lot of work), and used on new releases or wide changes, or just from
-> > time to time to see if no accident happened in any recent changes. It
-> > would also be an awesome tutorial for people starting to deal with gr=
-ub/
-> >
+> Guix is one of the few distros which make their installation ISOs by
+> help of grub-mkrescue. The EFI boot manager of an old Macbook got stuck
+> when such an ISO was presented on USB stick. I.e. it not only did not
+> boot the ISO but showed no other EFI partitions either.
 >
-> As a complete newbie, I can confirm that this is a real need. I recentl=
-y
-> contributed a small modification and didn't know exactly which
-> compilation options I should enable. I finally used a configuration I
-> found elsewhere, but that's inconsistent if the official way ignores
-> some warnings or the other way around, treats all warnings as errors.
->
-> I know that recently a travis configuration file was added to test that
-> GRUB builds fine on different platforms. I think that improving it has
-> more value than just creating a plain text documentation.
->
-> The travis integration requires that the code must be hosted on github
-> (or setup something like this https://stackoverflow.com/a/49019950 ).
-> Would it be possible to set a remote copy of GRUB's repository on
-> github? I mean, not my personal copy, but an official mirror, something
-> like the linux kernel has.
-> That would allow anyone to make trivial forks on their github account
-> that can be tested with travis. To deal with the PR submissions on
-> github, the kernel has a bot that automatically replies to people (see
-> this example
-> https://github.com/torvalds/linux/pull/663#issuecomment-474615610 ).
->
-> This way around, the only documentation that should be added to
-> grub-dev.texi would be this workflow:
->
-> Fork from github -> make changes -> validate travis build -> send patch.
+> A Debian Live 9 ISO does not impose such a problem.
+> The same Guix ISO on DVD rather than USB stick works well, too.
 
-Thank you for the input. Right now we are focusing on the release.
-However, after that we are going to change various things in the GRUB
-project. We will be looking at GRUB code test automation, etc. too.
-So, I hope that at some point we will have something similar to the
-thing used by Linux kernel folks.
+How do you create USB stick from ISO image? Have you tried latest Guix image?
+
+> The owner of the machine is Florian Pelz (Cc'ed). He characterizes it as:
+>   MacBook Pro (13-inch, Mid 2010)
+> MacOS Yosemite reports:
+>   Model Name:            MacBook Pro
+>   Model Identifier:      MacBookPro7,1
+>   Boot ROM Version:      MBP71.003F.B00
+>   SMC Version (system):  1.62f7
+>
+> During a longish bug hunt it turned out that the decisive difference
+> is the first block of the FAT filesystem image which Debian creates by
+> mkfs.fat whereas grub-mkrescue creates it by mformat.
+>
+> The mformat-made image has an MBR partition table entry which claims the
+> whole image as partition 1:
+>
+>   Device            Boot Start   End Sectors  Size Id Type
+>   /mnt/iso/efi.img1 *        0  2879    2880  1.4M  1 FAT12
+>
+> If this partition entry is zeroed, then the EFI boot manager works even
+> when the USB stick with this modified ISO is plugged in.
+
+Numbers here and in another email suggest that this is a floppy image.
+And floppy images do not have MBR. They have something called boot
+sector which is a bit different thing. I have a feeling that simply Macs
+tested by you does not like floppy images. If you create regular HDD
+images then probably everything will work.
 
 Daniel
 
