@@ -1,88 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hJY6M-0004n0-Pz
-	for mharc-grub-devel@gnu.org; Thu, 25 Apr 2019 02:43:22 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:60918)
+	id 1hJZXp-0006WG-Lr
+	for mharc-grub-devel@gnu.org; Thu, 25 Apr 2019 04:15:49 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:50692)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hJY6K-0004js-HH
-	for grub-devel@gnu.org; Thu, 25 Apr 2019 02:43:21 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1hJZXm-0006SB-1N
+	for grub-devel@gnu.org; Thu, 25 Apr 2019 04:15:47 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hJY2O-0008Fw-CZ
-	for grub-devel@gnu.org; Thu, 25 Apr 2019 02:39:17 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:45939)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hJY2O-0008Ap-61
-	for grub-devel@gnu.org; Thu, 25 Apr 2019 02:39:16 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hJY2J-00435I-Ml>; Thu, 25 Apr 2019 08:39:11 +0200
-Received: from p5b13a636.dip0.t-ipconnect.de ([91.19.166.54]
-	helo=[192.168.178.40]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hJY2H-0043Uq-4P>; Thu, 25 Apr 2019 08:39:11 +0200
-To: The development of GNU GRUB <grub-devel@gnu.org>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Subject: Creating bootable CD images for sparc64
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Cc: Eric Snowberg <eric.snowberg@oracle.com>
-Message-ID: <ea001bbd-d455-e303-c973-bd854541e0e3@physik.fu-berlin.de>
-Date: Thu, 25 Apr 2019 08:39:08 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 91.19.166.54
+	(envelope-from <scdbackup@gmx.net>) id 1hJZXk-0003Jy-3E
+	for grub-devel@gnu.org; Thu, 25 Apr 2019 04:15:46 -0400
+Received: from mout.gmx.net ([212.227.15.19]:42501)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1hJZXj-0003Jg-Oc
+	for grub-devel@gnu.org; Thu, 25 Apr 2019 04:15:44 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+	s=badeba3b8450; t=1556180141;
+	bh=l9oi8Z7SDAeNevm+dCb7jZl0rnNzYpP8J2xjsDk5LUY=;
+	h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+	b=Jn5Suz5VWM3Mfl+KabHhgZMXMfll12H9bxIiQoj51g5o0DdmSZ6W3AiqsJ6k5Ymyc
+	BWB5XSP6V5LNVlO1+ptVkgIxE0LTLhAJ4a9RdGknRJoopLxzIYtWMbfUUx/tfmOfJ9
+	zWrvV1gU16zCAOikohVncoiZWhcGbDHjCpsVfuLQ=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([79.222.46.132]) by mail.gmx.com
+	(mrgmx003 [212.227.17.190]) with ESMTPSA (Nemesis) id
+	0LnOve-1gsldr1z2s-00hfJ0; Thu, 25 Apr 2019 10:15:41 +0200
+Date: Thu, 25 Apr 2019 10:18:08 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
+	partition
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Cc: <pelzflorian@pelzflorian.de>
+References: <20190424203208.5kxbktos4daf2v6y@tomti.i.net-space.pl>
+In-Reply-To: <20190424203208.5kxbktos4daf2v6y@tomti.i.net-space.pl>
+Message-Id: <3163677660284636776@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:Aax21JUhHFUA4ygZUZmgXLz3imkF77YhkAQykt2ZDEHdSvaXj3L
+	jStAiQBe+57ztmtAWK9wBTgHQcnjDOHqFgDtjan54vsmer1+DZRmjDhA2PqSI1kUoC6PsYy
+	J3zDj2IO7uAY7ICP51CiYSorzFTTLQyutIFCDCU5xXGhqCVZsVp1zbBJgLSWaulstja79mw
+	5807yQnHxYLORBZnGRTyQ==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:Zmv5mD5u+6g=:Tsj0eCiHtknEfwsOxTvHjq
+	Y/EGMt+rabBC6RyS4IEp1OhP7IfFGcJgKVNmrYI9sEamlBvd/M3uS/xkAWhqoC/K0brb0XdLu
+	MbQREOh3weue/qQc9teAWDsWp2o88UNXsgFusEOFEqFxpGGIPZHi66ECmmgZEKlxQ9FBlTYxx
+	sFKabAkPHaVuikBUubKgx2kTpILcTHbcRY9Y/klx/onh+FqjCV46BcaoEm7KFHlFfax7k9maA
+	mo3fVwl6vM7gBo2Hg/UYRkwF4GnvQwmgSOGVz3TBLOPgnXlqdtPX4HNgTv8f9tp9qQ1noPwaZ
+	bGz5srPP03q9sIGk2vHsggR31HCs+LEp+8LAFsZ1+CXkS22RsIK0CN8jU43HXs8pqaYvkHT/z
+	QLuoMncUWGolv+uSFean7I2f5+P1osno2HxKSHlBXmoJXlVdBevyJdcui4mh5uj5QD01hDRWw
+	+BftGKBHuQjjfI7ES/XYCndCqodQ23s3BMbDp9+DC5bZGW6z+qNZFmoyQWGKaStDkI+4rYNEs
+	85pYoLe6nhD8BRg4O9ipSE+8LNTN+8c8PE0Wa4PK+l03HgEnbtYxKSYJs5TocJsQ3g2gNVnMU
+	yEL8D3KGaoq+K3I7fqIq4jQkARprzo1BwiS5l1YkwcRxQH8jUcHH1ZAdprxqbrOitvQQk1+iB
+	h6vkc5/WJzQjqx+d15SaqlejZLWfabJdoieB3Ohw41hXILKeV1nnSmYTv/DizpupoDZtMO1dl
+	vTGdtISEIrihx4QedMw5nV9FxeKdqtknrDzbPS/wFdrtjXJRDr8EUeSrFOlnnedBADdhDRb7u
+	RUl9xrbTKuJInsq+C8KZc7S1Cy9WOaa8/xDinka96k8cJH82i9Er+fWAMg39AVMAkP3LuJBUu
+	+g8b+Okf8kH6662O7QzXRXBB3zhxIEnmbk6EdrEi2Ipv9OfWlF06M6tBG02lcSclgJLZ1tQu8
+	cRAiXQCDAAg==
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+X-Received-From: 212.227.15.19
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -94,35 +66,147 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Apr 2019 06:43:21 -0000
+X-List-Received-Date: Thu, 25 Apr 2019 08:15:47 -0000
 
-Hi!
+Hi,
 
-I'm currently working on switching Debian's installation CDs for sparc
-and sparc64 to use GRUB instead of SILO for booting from CD.
+Daniel Kiper wrote:
+> How do you create USB stick from ISO image?
 
-I have modified debian-installer to call grub-mkimage to generate an image
-of the type sparc64-ieee1275-cdcore which generates a GRUB image for booting.
-See [1] for a list of modifications that I have made so far (including patches).
+By plain copy to the base device, as usual for a grub-mkrescue ISO.
+Like
 
-What I don't know yet is how to actually boot this image. My understanding
-is that one needs to inject the 512-byte long cdrom.img into a CD using
-genisoimage or similar tools. But how does the initial boot loader know
-where to find the GRUB image? Is that actually a fixed string for CD boot?
-I could not find any reference for that in the GRUB sources.
+  dd if=3Dimage of=3Dusb_stick
 
-I have briefly also analyzed the DVD image for Oracle Linux for SPARC [2]
-but that one has both SILO and GRUB files in its boot directory, so
-I have no idea what it actually uses.
 
-Adrian
+> Have you tried latest Guix image?
 
-> [1] https://lists.debian.org/debian-sparc/2019/04/msg00036.html
-> [2] https://mirrors.dotsrc.org/oracle-linux/OL6/U9/x86_64/
+Florian builds Guix ISOs locally. So i assume that it was newest Guix.
+Nevertheless, the problem is clearly not in Guix content but in the
+Start LBA 0 of the partition table entry inside the EFI partition image.
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+
+> Numbers here and in another email suggest that this is a floppy image.
+> And floppy images do not have MBR. They have something called boot
+> sector which is a bit different thing.
+
+Yes. It already has been pointed out to me privately that it should
+rather be called a "VBR".
+But EFI specs talk of "MBR" in the System Partition. So i am in good
+company. As mathematician i always agree to "If it walks like a duck ...".
+
+UEFI 2.4, 12.3.1 "System Partition"
+
+  "A System Partition supports backward compatibility with legacy systems
+   by reserving the first block (sector) of the partition for compatibilit=
+y
+   code. On legacy systems, the first block (sector) of a partition is
+   loaded into memory and execution is transferred to this code.
+   EFI firmware does not execute the code in the MBR. The EFI firmware
+   contains knowledge about the partition structure of various devices,
+   and can understand legacy MBR, GPT, and =E2=80=9CEl Torito.=E2=80=9D"
+
+(The description of BIOS loading partition boot code is wrong. It is a
+ class of device MBRs which contain code to chainload partition boot code.
+ I guess, GRUB has such an MBR variant in its collection, too.)
+
+The last sentence might mean that EFI shall support extended MBR partition=
+s.
+I doubt that it is an invitation to support a tree of partition tables wit=
+h
+arbitrary tree width.
+I also doubt that the author had a mental relapse to the MBR of the device=
+,
+which is mentioned in the paragraph before the one above.
+
+  "A System Partition is a partition in the conventional sense of a
+   partition on a legacy system. For a hard disk, a partition is a
+   contiguous grouping of sectors on the disk where the starting sector
+   and size are defined by the Master Boot Record (MBR), which resides
+   on LBA 0 (i.e., the first sector of the hard disk) (see Section 5.2),
+   or the GUID Partition Table (GPT), which resides on logical block 1
+   (the second sector of the hard disk) (see Section 5.3.1). For a
+   diskette (floppy) drive, a partition is defined to be the entire media.
+   A System Partition can reside on any media that is supported by EFI
+   Boot Services."
+
+
+> I have a feeling that simply Macs
+> tested by you does not like floppy images. If you create regular HDD
+> images then probably everything will work.
+
+It was grub-mkrescue which created that floppy image by mformat
+and submits it to xorriso as EFI partition.
+
+My questions were whether the partition entry is necessary (Vladimir
+expects that it is not), and whether an MBR signature and the other
+fields in block 0 are needed, which mformat creates without option -k
+(Vladimir's answer was less firm).
+
+I am now proposing to Guix to use my script-in-the middle
+
+  https://dev.lovelyhq.com/libburnia/libisoburn/raw/master/frontend/grub-m=
+krescue-sed.sh
+
+which is submitted to grub-mkrescue by option --xorriso=3D.
+
+Its main purpose is to achieve other partition layouts with mountable
+ISO partition. Meanwhile it learned how to zeroize the partition table
+in the EFI partition and, if desired additionally, to zeroize the MBR
+signature of the partition.
+
+Be invited to try with a BIOS and EFI enabled GRUB configuration:
+
+  wget https://dev.lovelyhq.com/libburnia/libisoburn/raw/master/frontend/g=
+rub-mkrescue-sed.sh
+  chmod u+x grub-mkrescue-sed.sh
+
+  export MKRESCUE_SED_MODE=3Dmbr_hfs
+  export MKRESCUE_SED_IN_EFI_NO_PT=3Dyes
+
+  grub-mkrescue --xorriso=3D./grub-mkrescue-sed.sh \
+                -iso_mbr_part_type 0x83 -partition_offset 16 \
+                ...your usual options to grub-mkrescue...
+
+(  export MKRESCUE_SED_DEBUG=3Dyes
+ would let the script print input xorriso arguments and the arguments
+ which it actually hands over to xorriso.)
+
+The result has this partition layout:
+
+  $ /sbin/fdisk -l output.iso
+  ...
+  Disklabel type: dos
+  ...
+  Device      Boot Start   End Sectors  Size Id Type
+  output.iso1 *       64 28695   28632   14M 83 Linux
+  output.iso2      28696 34455    5760  2.8M ef EFI (FAT-12/16/32)
+
+Advantages in my eyes are:
+
+- No GPT backup which will be misplaced on USB stick after dd.
+  (Linux and partition editors complain.)
+
+- Mountable ISO partition with non-zero partition start for pleasing
+  partition editors and  being able to claim partition 2 as part of the
+  filesystem range of the base device ISO:
+     $ expr $(/sbin/isosize /dev/sdc) / 512
+     34456
+     $ expr $(/sbin/isosize /dev/sdc1) / 512
+     28632
+  This maintains the property of the original grub-mkrescue GPT layout,
+  that an ISO image on a USB stick or DVD+RW still can tell its original
+  size for checksumming.
+
+- It is supposed to boot on Florian's Macbook because of no partition tabl=
+e
+  in the EFI partition. (I'm not sure whether Florian aready tested it.
+  Our test results are from byte hacking experiments on a vanilla Guix ISO=
+.)
+
+
+Have a nice day :)
+
+Thomas
+
 
