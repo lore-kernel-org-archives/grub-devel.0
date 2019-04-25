@@ -1,45 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hJXRr-0001yB-3r
-	for mharc-grub-devel@gnu.org; Thu, 25 Apr 2019 02:01:31 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:53801)
+	id 1hJY6M-0004n0-Pz
+	for mharc-grub-devel@gnu.org; Thu, 25 Apr 2019 02:43:22 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:60918)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pelzflorian@pelzflorian.de>) id 1hJXRo-0001wB-F5
-	for grub-devel@gnu.org; Thu, 25 Apr 2019 02:01:29 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hJY6K-0004js-HH
+	for grub-devel@gnu.org; Thu, 25 Apr 2019 02:43:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pelzflorian@pelzflorian.de>) id 1hJXRc-0001H8-Q0
-	for grub-devel@gnu.org; Thu, 25 Apr 2019 02:01:21 -0400
-Received: from pelzflorian.de ([5.45.111.108]:34678 helo=mail.pelzflorian.de)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hJY2O-0008Fw-CZ
+	for grub-devel@gnu.org; Thu, 25 Apr 2019 02:39:17 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:45939)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pelzflorian@pelzflorian.de>)
-	id 1hJXRR-00010t-8F
-	for grub-devel@gnu.org; Thu, 25 Apr 2019 02:01:09 -0400
-Received: from pelzflorian.localdomain (unknown [5.45.111.108])
-	by mail.pelzflorian.de (Postfix) with ESMTPSA id 8D648360038;
-	Thu, 25 Apr 2019 08:00:58 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=pelzflorian.de;
-	s=mail; t=1556172058;
-	bh=+XUK5jD4SHwrQJU2rcnjHVKTj7kOCrcp0oDdWjGSlic=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fBYcsh3kxZimKCsOSwIP22xkHlmj45irtT3LPT6S8GPsZ4ZAlWmNppyRafbYe8e9L
-	HF4bFXkCjPK68SZ+n7qkxbjNTROTQYblJvEbe+GFUrtHlQ0HODkObCPdbn2TGsOUNK
-	BCsa3X0UNPbpkAUuLPScLiF6eUxSZY0X3s5y01eU=
-Date: Thu, 25 Apr 2019 08:00:58 +0200
-From: "pelzflorian (Florian Pelz)" <pelzflorian@pelzflorian.de>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Thomas Schmitt <scdbackup@gmx.net>, grub-devel@gnu.org
-Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
-	partition
-Message-ID: <20190425060058.secylajuaxhudwya@pelzflorian.localdomain>
-References: <279296727497321002080@scdbackup.webframe.org>
-	<20190424203208.5kxbktos4daf2v6y@tomti.i.net-space.pl>
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1hJY2O-0008Ap-61
+	for grub-devel@gnu.org; Thu, 25 Apr 2019 02:39:16 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hJY2J-00435I-Ml>; Thu, 25 Apr 2019 08:39:11 +0200
+Received: from p5b13a636.dip0.t-ipconnect.de ([91.19.166.54]
+	helo=[192.168.178.40]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hJY2H-0043Uq-4P>; Thu, 25 Apr 2019 08:39:11 +0200
+To: The development of GNU GRUB <grub-devel@gnu.org>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Subject: Creating bootable CD images for sparc64
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+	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
+	scOkTAZQGVpD/8AaLH4v1w==
+Cc: Eric Snowberg <eric.snowberg@oracle.com>
+Message-ID: <ea001bbd-d455-e303-c973-bd854541e0e3@physik.fu-berlin.de>
+Date: Thu, 25 Apr 2019 08:39:08 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.6.1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20190424203208.5kxbktos4daf2v6y@tomti.i.net-space.pl>
-User-Agent: NeoMutt/20180716
-Content-Transfer-Encoding: quoted-printable
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 91.19.166.54
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 5.45.111.108
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -51,88 +94,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 25 Apr 2019 06:01:29 -0000
+X-List-Received-Date: Thu, 25 Apr 2019 06:43:21 -0000
 
-On Wed, Apr 24, 2019 at 10:32:08PM +0200, Daniel Kiper wrote:
-> On Sun, Apr 21, 2019 at 03:43:52PM +0200, Thomas Schmitt wrote:
-> > Hi,
-> >
-> > this is about how exactly to solve a diagnosed and worked-around prob=
-lem.
-> >
-> > Guix is one of the few distros which make their installation ISOs by
-> > help of grub-mkrescue. The EFI boot manager of an old Macbook got stu=
-ck
-> > when such an ISO was presented on USB stick. I.e. it not only did not
-> > boot the ISO but showed no other EFI partitions either.
-> >
-> > A Debian Live 9 ISO does not impose such a problem.
-> > The same Guix ISO on DVD rather than USB stick works well, too.
->=20
-> How do you create USB stick from ISO image? Have you tried latest Guix =
-image?
->=20
+Hi!
 
-This applies to all Guix images, including
-guixsd-install-0.16.0.x86_64-linux.iso,
-guixsd-install-0.15.0.i686-linux.iso, and current Guix git master.  It
-is created by a grub-mkrescue invocation.  See:
+I'm currently working on switching Debian's installation CDs for sparc
+and sparc64 to use GRUB instead of SILO for booting from CD.
 
-https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/build/vm.scm
+I have modified debian-installer to call grub-mkimage to generate an image
+of the type sparc64-ieee1275-cdcore which generates a GRUB image for booting.
+See [1] for a list of modifications that I have made so far (including patches).
 
-Some patches are applied to grub-mkrescue.  See those prefixed with
-=E2=80=9Cgrub=E2=80=9D at:
+What I don't know yet is how to actually boot this image. My understanding
+is that one needs to inject the 512-byte long cdrom.img into a CD using
+genisoimage or similar tools. But how does the initial boot loader know
+where to find the GRUB image? Is that actually a fixed string for CD boot?
+I could not find any reference for that in the GRUB sources.
 
-https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/patches
+I have briefly also analyzed the DVD image for Oracle Linux for SPARC [2]
+but that one has both SILO and GRUB files in its boot directory, so
+I have no idea what it actually uses.
 
-For completeness, the GRUB package is defined here to use these patches:
+Adrian
 
-https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/bootloaders.=
-scm
+> [1] https://lists.debian.org/debian-sparc/2019/04/msg00036.html
+> [2] https://mirrors.dotsrc.org/oracle-linux/OL6/U9/x86_64/
 
-
-
-> > The owner of the machine is Florian Pelz (Cc'ed). He characterizes it=
- as:
-> >   MacBook Pro (13-inch, Mid 2010)
-> > MacOS Yosemite reports:
-> >   Model Name:            MacBook Pro
-> >   Model Identifier:      MacBookPro7,1
-> >   Boot ROM Version:      MBP71.003F.B00
-> >   SMC Version (system):  1.62f7
-> >
-
-Note that more recent Macbooks appear not to be affected (at least an
-=E2=80=9Cearly 2014=E2=80=9D MacBookAir6,2 is not affected).
-
-
-> > The mformat-made image has an MBR partition table entry which claims =
-the
-> > whole image as partition 1:
-> >
-> >   Device            Boot Start   End Sectors  Size Id Type
-> >   /mnt/iso/efi.img1 *        0  2879    2880  1.4M  1 FAT12
-> >
-> > If this partition entry is zeroed, then the EFI boot manager works ev=
-en
-> > when the USB stick with this modified ISO is plugged in.
->=20
-> Numbers here and in another email suggest that this is a floppy image.
-> And floppy images do not have MBR. They have something called boot
-> sector which is a bit different thing. I have a feeling that simply Mac=
-s
-> tested by you does not like floppy images. If you create regular HDD
-> images then probably everything will work.
->=20
-> Daniel
-
-
-I am not very familiar with partitioning.  Is any image created by
-grub-mkrescue a floppy image?  Creating a disk image without
-grub-mkrescue works and boots fine on the USB drive, so do the above
-ISO images when burned to a DVD, but the goal is that users can dd the
-ISO to a USB drive and it just works.
-
-Regards,
-Florian
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
