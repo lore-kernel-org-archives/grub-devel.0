@@ -1,31 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hKWEX-0003vf-PZ
-	for mharc-grub-devel@gnu.org; Sat, 27 Apr 2019 18:55:49 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51131)
+	id 1hKWEn-00045A-UQ
+	for mharc-grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:06 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:51206)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWEV-0003oO-Cn
-	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:55:48 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hKWEm-00043t-0W
+	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWET-0004Wt-NZ
-	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:55:47 -0400
-Received: from zulu616.server4you.de ([188.138.100.120]:49370)
+	(envelope-from <agraf@csgraf.de>) id 1hKWEk-0004gF-Tw
+	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:03 -0400
+Received: from zulu616.server4you.de ([188.138.100.120]:49376)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWET-0004W6-HN
-	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:55:45 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hKWEk-0004dh-MK
+	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:02 -0400
 Received: from server.alex.local (x5f7241a8.dyn.telefonica.de [95.114.65.168])
-	by csgraf.de (Postfix) with ESMTPSA id 667FF390034F;
-	Sun, 28 Apr 2019 00:55:42 +0200 (CEST)
+	by csgraf.de (Postfix) with ESMTPSA id 42E25390036D
+	for <grub-devel@gnu.org>; Sun, 28 Apr 2019 00:56:00 +0200 (CEST)
 From: Alexander Graf <agraf@csgraf.de>
 To: grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
-	Leif Lindholm <leif.lindholm@linaro.org>,
-	Heinrich Schuchardt <xypron.glpk@gmx.de>,
-	Julien ROBIN <julien.robin28@free.fr>, Steve McIntyre <steve@einval.com>,
-	Colin Watson <cjwatson@ubuntu.com>
-Subject: [PATCH] arm: Align section alignment with manual relocation offset
-	code
-Date: Sun, 28 Apr 2019 00:55:42 +0200
-Message-Id: <20190427225542.15050-1-agraf@csgraf.de>
+Subject: [PATCH 0/6] Travis fixes
+Date: Sun, 28 Apr 2019 00:55:52 +0200
+Message-Id: <20190427225559.15179-1-agraf@csgraf.de>
 X-Mailer: git-send-email 2.16.4
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 188.138.100.120
@@ -40,38 +34,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Apr 2019 22:55:48 -0000
+X-List-Received-Date: Sat, 27 Apr 2019 22:56:05 -0000
 
-The arm relocation code has a manual special case for EFI binaries to
-add the natural alignment to its own relocation awareness.
+This patch set collects a few fixes for Travis CI since the initial
+commit was applied:
 
-Since commit a51f953f4ee87 ("mkimage: Align efi sections on 4k
-boundary") we changed that alignment from 0x400 to 0x1000 bytes. Reflect
-the change in that branch that we forgot as well.
+  - catch up with the tree
+  - fix targets that need a board specified
+  - make mkimage loop more robust
+  - add QEMU tests for ARM and AArch64 EFI targets
 
-This fixes running 32bit arm grub efi binaries for me again.
+That way we should hopefully catch even more problems going forward.
 
-Fixes: a51f953f4ee87 ("mkimage: Align efi sections on 4k boundary")
-Reported-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
-Reported-by: Steve McIntyre <steve@einval.com>
-Signed-off-by: Alexander Graf <agraf@csgraf.de>
----
- util/grub-mkimagexx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Alexander Graf (6):
+  travis: Run bootstrap instead of autogen.sh
+  travis: Fix sparc64 test
+  travis: Fix mips QEMU target
+  travis: Fix arm coreboot test and make loop more robus
+  arm coreboot: Use common directory path
+  travis: Add smoke tests for arm and aarch64
 
-diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-index a79034e7b..2059890c3 100644
---- a/util/grub-mkimagexx.c
-+++ b/util/grub-mkimagexx.c
-@@ -1137,7 +1137,7 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
- 				       (int) sym_addr, (int) sym_addr);
- 		       /* Data will be naturally aligned */
- 		       if (image_target->id == IMAGE_EFI)
--			 sym_addr += 0x400;
-+			 sym_addr += GRUB_PE32_SECTION_ALIGNMENT;
- 		       *target = grub_host_to_target32 (grub_target_to_host32 (*target) + sym_addr);
- 		     }
- 		     break;
+ .travis.yml    | 22 +++++++++++++++-------
+ util/mkimage.c |  4 ++--
+ 2 files changed, 17 insertions(+), 9 deletions(-)
+
 -- 
 2.16.4
 
