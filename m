@@ -1,30 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hKWEt-00049c-3F
-	for mharc-grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:11 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51215)
+	id 1hKWdx-0001VQ-VH
+	for mharc-grub-devel@gnu.org; Sat, 27 Apr 2019 19:22:06 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:56045)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWEm-000440-8S
-	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:05 -0400
+	(envelope-from <vincent.legoll@gmail.com>) id 1hKWdw-0001VJ-8w
+	for grub-devel@gnu.org; Sat, 27 Apr 2019 19:22:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWEk-0004gK-U9
-	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:04 -0400
-Received: from zulu616.server4you.de ([188.138.100.120]:49382)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWEk-0004dz-Lk
-	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:02 -0400
-Received: from server.alex.local (x5f7241a8.dyn.telefonica.de [95.114.65.168])
-	by csgraf.de (Postfix) with ESMTPSA id D81D33900614
-	for <grub-devel@gnu.org>; Sun, 28 Apr 2019 00:56:00 +0200 (CEST)
-From: Alexander Graf <agraf@csgraf.de>
+	(envelope-from <vincent.legoll@gmail.com>) id 1hKWdv-0001uW-CR
+	for grub-devel@gnu.org; Sat, 27 Apr 2019 19:22:04 -0400
+Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334]:40531)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <vincent.legoll@gmail.com>)
+	id 1hKWdv-0001tV-4b
+	for grub-devel@gnu.org; Sat, 27 Apr 2019 19:22:03 -0400
+Received: by mail-wm1-x334.google.com with SMTP id h11so9702963wmb.5
+	for <grub-devel@gnu.org>; Sat, 27 Apr 2019 16:22:02 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=from:to:cc:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=l/MV+BUOQquYSFysHevh+eDNe4ASStd9u4A5g6uEQOk=;
+	b=WgZZe5EUWstePcTxf/ayUnA32PtxUIrzBi3TRRHSm7haHJswL9kOcj3rJu9M59jFhm
+	rKnF4xgHRNX+AQuet3oaP3+TtDT11bW9AEMOlQ6XMH8LH0YG9Y313r4EOkL/rsFbEbV+
+	iR+0WXxJWSYsCf2eaiICa+CaAMjrAHVDbfVdOG+eCgVBfaUQQTcdOjirbhpMUJK2XkzC
+	TJ4eJVmVrlpWsrq20umI9H+CcWWn4ABNsllMUVQpJA/qLavNz8jJrGV+ezAfOqiknJIc
+	rIvNTdnbxth7Raz6m38UBIueTuQFgDgGU1Yz6NmW3J8ZYzEgitU78ShC6Hjzcz9PjVqv
+	laYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=l/MV+BUOQquYSFysHevh+eDNe4ASStd9u4A5g6uEQOk=;
+	b=dPBxGOMsTzjg0qvAzURBUCkkqU9lFmpeatnr9ncOkqnWYKy/vhZ8DON/51xniS+SPG
+	n5ZhF8PgbHhHm/BTVlGfc8vDkJB0n2XIzQRptIf3Les3nUHlZIC45HpNLDn6wxmpap34
+	n5/TSPwod+xmOkQUj043TS2hlaIOX9GQB+yFpHuis8SBZ2qLw4qQv2qDtMR/IGeLO7Gd
+	xrFIR8vjEwr6wwXPXKZbrL7VSzGk7FPWQL/iamnu3tQGp+ZzyQ3Cq7hq0moh360WLlUr
+	RycJKyRe9espAQik/xSQmOf6OFvrodpbn7AAf8tSAjTILv3z+IANyCXtRbwcKOJd1Mn/
+	W7Vw==
+X-Gm-Message-State: APjAAAX2R5Szlj8RJqwqepiUfe8ih8BaiwWH2aY/d53fH6HiQJOUeZjV
+	biDWsRllefO7TaK2JWYBTz71IGi4d1M=
+X-Google-Smtp-Source: APXvYqwcHkartO1cGP+9wa+l2Rr8yG7Ok41O8S8jWCTxhUeBCMfTK/Hyewsfar1PM+3Gmzid+3LrgQ==
+X-Received: by 2002:a7b:c243:: with SMTP id b3mr12226660wmj.122.1556407321169; 
+	Sat, 27 Apr 2019 16:22:01 -0700 (PDT)
+Received: from localhost.localdomain (se167-1-82-242-148-1.fbx.proxad.net.
+	[82.242.148.1]) by smtp.gmail.com with ESMTPSA id
+	g185sm16607669wmf.30.2019.04.27.16.22.00
+	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+	Sat, 27 Apr 2019 16:22:00 -0700 (PDT)
+From: Vincent Legoll <vincent.legoll@gmail.com>
 To: grub-devel@gnu.org
-Subject: [PATCH 3/6] travis: Fix mips QEMU target
-Date: Sun, 28 Apr 2019 00:55:55 +0200
-Message-Id: <20190427225559.15179-4-agraf@csgraf.de>
-X-Mailer: git-send-email 2.16.4
-In-Reply-To: <20190427225559.15179-1-agraf@csgraf.de>
-References: <20190427225559.15179-1-agraf@csgraf.de>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 188.138.100.120
+Cc: Vincent Legoll <vincent.legoll@gmail.com>
+Subject: [PATCH] Fix error message about the wrong command having failed:
+	mformat instead of mcopy
+Date: Sun, 28 Apr 2019 01:21:49 +0200
+Message-Id: <20190427232149.29609-1-vincent.legoll@gmail.com>
+X-Mailer: git-send-email 2.19.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::334
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -36,31 +70,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Apr 2019 22:56:05 -0000
+X-List-Received-Date: Sat, 27 Apr 2019 23:22:05 -0000
 
-The MIPS QEMU targets can be built as either elf binary or flash image.
-Build one each for BE/LE and make sure we pass the correct one into
-mkimage.
-
-Signed-off-by: Alexander Graf <agraf@csgraf.de>
 ---
- .travis.yml | 2 +-
+ util/grub-mkrescue.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/.travis.yml b/.travis.yml
-index c3e6513f2..570181e81 100644
---- a/.travis.yml
-+++ b/.travis.yml
-@@ -90,7 +90,7 @@ matrix:
-         - CROSS_TARGETS="ia64-linux"
-     - name: "mips"
-       env:
--        - GRUB_TARGETS="mips-arc mipsel-arc mipsel-qemu_mips mips-qemu_mips"
-+        - GRUB_TARGETS="mips-arc mipsel-arc mipsel-qemu_mips-elf mips-qemu_mips-flash"
-         - CROSS_TARGETS="mips64-linux"
-     - name: "arm"
-       env:
+diff --git a/util/grub-mkrescue.c b/util/grub-mkrescue.c
+index 21e5ce4e4..ce2cbc4f1 100644
+--- a/util/grub-mkrescue.c
++++ b/util/grub-mkrescue.c
+@@ -815,7 +815,7 @@ main (int argc, char *argv[])
+ 	grub_util_error ("`%s` invocation failed\n", "mformat");
+       rv = grub_util_exec ((const char * []) { "mcopy", "-s", "-i", efiimgfat, efidir_efi, "::/", NULL });
+       if (rv != 0)
+-	grub_util_error ("`%s` invocation failed\n", "mformat");
++	grub_util_error ("`%s` invocation failed\n", "mcopy");
+       xorriso_push ("--efi-boot");
+       xorriso_push ("efi.img");
+       xorriso_push ("-efi-boot-part");
 -- 
-2.16.4
+2.19.1
 
 
