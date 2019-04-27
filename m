@@ -1,25 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hKWEs-00048u-Jy
-	for mharc-grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:10 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51249)
+	id 1hKWEt-00049c-3F
+	for mharc-grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:11 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:51215)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWEm-00044R-Vo
-	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:06 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hKWEm-000440-8S
+	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWEl-0004hl-GR
+	(envelope-from <agraf@csgraf.de>) id 1hKWEk-0004gK-U9
 	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:04 -0400
-Received: from zulu616.server4you.de ([188.138.100.120]:49390)
+Received: from zulu616.server4you.de ([188.138.100.120]:49382)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWEl-0004gr-8t
-	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:03 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hKWEk-0004dz-Lk
+	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:02 -0400
 Received: from server.alex.local (x5f7241a8.dyn.telefonica.de [95.114.65.168])
-	by csgraf.de (Postfix) with ESMTPSA id A46AD3900635
-	for <grub-devel@gnu.org>; Sun, 28 Apr 2019 00:56:01 +0200 (CEST)
+	by csgraf.de (Postfix) with ESMTPSA id D81D33900614
+	for <grub-devel@gnu.org>; Sun, 28 Apr 2019 00:56:00 +0200 (CEST)
 From: Alexander Graf <agraf@csgraf.de>
 To: grub-devel@gnu.org
-Subject: [PATCH 6/6] travis: Add smoke tests for arm and aarch64
-Date: Sun, 28 Apr 2019 00:55:59 +0200
-Message-Id: <20190427225559.15179-8-agraf@csgraf.de>
+Subject: [PATCH 3/6] travis: Fix mips QEMU target
+Date: Sun, 28 Apr 2019 00:55:55 +0200
+Message-Id: <20190427225559.15179-4-agraf@csgraf.de>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190427225559.15179-1-agraf@csgraf.de>
 References: <20190427225559.15179-1-agraf@csgraf.de>
@@ -36,53 +36,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Apr 2019 22:56:07 -0000
+X-List-Received-Date: Sat, 27 Apr 2019 22:56:05 -0000
 
-We've had an arm regression in grub recently where grub would not even
-be able to boot up anymore. So let's include arm and aarch64 in our
-simple "hello world" smoke tests as well.
-
-For OVMF on ARM to work, we need a newer version of QEMU, add a PPA
-dependency for it.
+The MIPS QEMU targets can be built as either elf binary or flash image.
+Build one each for BE/LE and make sure we pass the correct one into
+mkimage.
 
 Signed-off-by: Alexander Graf <agraf@csgraf.de>
 ---
- .travis.yml | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .travis.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/.travis.yml b/.travis.yml
-index 29013bb9b..e6eab6ecf 100644
+index c3e6513f2..570181e81 100644
 --- a/.travis.yml
 +++ b/.travis.yml
-@@ -11,6 +11,8 @@ language: c
- 
- addons:
-   apt:
-+    sources:
-+    - sourceline: 'ppa:jacob/virtualisation'
-     packages:
-     - libsdl1.2-dev
-     - lzop
-@@ -32,6 +34,8 @@ before_script:
-   - for i in $CROSS_TARGETS; do
-         ( cd /tmp/cross; wget -t 3 -O - https://mirrors.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.1.0/x86_64-gcc-8.1.0-nolibc-$i.tar.xz | tar xJ );
-     done
-+  - if [[ "$GRUB_TARGETS" == *"arm64-efi"* ]]; then wget http://snapshots.linaro.org/components/kernel/leg-virt-tianocore-edk2-upstream/3525/QEMU-AARCH64/RELEASE_GCC5/QEMU_EFI.fd -O QEMU_EFI.aarch64.fd; fi
-+  - if [[ "$GRUB_TARGETS" == *"arm-efi"* ]]; then wget http://snapshots.linaro.org/components/kernel/leg-virt-tianocore-edk2-upstream/3525/QEMU-ARM/RELEASE_GCC5/QEMU_EFI.fd -O QEMU_EFI.arm.fd; fi
- 
- script:
-   # Comments must be outside the command strings below, or the Travis parser
-@@ -65,7 +69,9 @@ script:
-   - ( for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal || exit; done )
- 
-   # Run images we know how to run.
--  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-+  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64                          -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-+  - if [[ "$GRUB_TARGETS" == *"arm64-efi"* ]];  then qemu-system-aarch64 -M virt -cpu cortex-a57 -bios QEMU_EFI.aarch64.fd     -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-arm64-efi  | tee grub.log && grep "hello world" grub.log; fi
-+  - if [[ "$GRUB_TARGETS" == *"arm-efi"* ]];    then qemu-system-arm     -M virt -cpu cortex-a15 -bios QEMU_EFI.arm.fd         -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-arm-efi    | tee grub.log && grep "hello world" grub.log; fi
- 
- matrix:
-   include:
+@@ -90,7 +90,7 @@ matrix:
+         - CROSS_TARGETS="ia64-linux"
+     - name: "mips"
+       env:
+-        - GRUB_TARGETS="mips-arc mipsel-arc mipsel-qemu_mips mips-qemu_mips"
++        - GRUB_TARGETS="mips-arc mipsel-arc mipsel-qemu_mips-elf mips-qemu_mips-flash"
+         - CROSS_TARGETS="mips64-linux"
+     - name: "arm"
+       env:
 -- 
 2.16.4
 
