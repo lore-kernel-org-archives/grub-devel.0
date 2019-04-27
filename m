@@ -1,25 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hKWEp-00046G-VJ
-	for mharc-grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:07 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51239)
+	id 1hKWEq-00046b-47
+	for mharc-grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:08 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:51247)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWEm-00044J-Nx
-	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:05 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hKWEm-00044P-VD
+	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWEl-0004hZ-Fz
+	(envelope-from <agraf@csgraf.de>) id 1hKWEl-0004hR-FO
 	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:04 -0400
-Received: from zulu616.server4you.de ([188.138.100.120]:49388)
+Received: from zulu616.server4you.de ([188.138.100.120]:49386)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hKWEl-0004gc-80
+	(envelope-from <agraf@csgraf.de>) id 1hKWEl-0004ga-7S
 	for grub-devel@gnu.org; Sat, 27 Apr 2019 18:56:03 -0400
 Received: from server.alex.local (x5f7241a8.dyn.telefonica.de [95.114.65.168])
-	by csgraf.de (Postfix) with ESMTPSA id 442A93900628
+	by csgraf.de (Postfix) with ESMTPSA id 754B83900630
 	for <grub-devel@gnu.org>; Sun, 28 Apr 2019 00:56:01 +0200 (CEST)
 From: Alexander Graf <agraf@csgraf.de>
 To: grub-devel@gnu.org
-Subject: [PATCH 5/6] arm coreboot: Use common directory path
-Date: Sun, 28 Apr 2019 00:55:57 +0200
-Message-Id: <20190427225559.15179-6-agraf@csgraf.de>
+Subject: [PATCH 5/5] travis: Add smoke tests for arm and aarch64
+Date: Sun, 28 Apr 2019 00:55:58 +0200
+Message-Id: <20190427225559.15179-7-agraf@csgraf.de>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190427225559.15179-1-agraf@csgraf.de>
 References: <20190427225559.15179-1-agraf@csgraf.de>
@@ -36,46 +36,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 27 Apr 2019 22:56:05 -0000
+X-List-Received-Date: Sat, 27 Apr 2019 22:56:07 -0000
 
-The ARM coreboot target supports multiple boards, but they are all built
-using the same object path. The only difference in target boards is done
-in mkimage to determine the load address.
+We've had an arm regression in grub recently where grub would not even
+be able to boot up anymore. So let's include arm and aarch64 in our
+simple "hello world" smoke tests as well.
 
-Currently, mkimage is looking at a board specific path
-(/usr/lib/grub/arm-coreboot-vexpress) for modules while it installs it
-at a non-specific path (/usr/lib/grub/arm-coreboot).
-
-So let's sync the two up again and tell mkimage to look for coreboot
-modules at a board agnostic path, syncing it up with all other targets.
+For OVMF on ARM to work, we need a newer version of QEMU, add a PPA
+dependency for it.
 
 Signed-off-by: Alexander Graf <agraf@csgraf.de>
 ---
- util/mkimage.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .travis.yml | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/util/mkimage.c b/util/mkimage.c
-index 37d6249f1..f1a9c9c86 100644
---- a/util/mkimage.c
-+++ b/util/mkimage.c
-@@ -553,7 +553,7 @@ static const struct grub_install_image_target_desc image_targets[] =
-     },
-     /* For coreboot versions that don't support self-relocating images. */
-     {
--      .dirname = "arm-coreboot-vexpress",
-+      .dirname = "arm-coreboot",
-       .names = { "arm-coreboot-vexpress", NULL },
-       .voidp_sizeof = 4,
-       .bigendian = 0,
-@@ -572,7 +572,7 @@ static const struct grub_install_image_target_desc image_targets[] =
-       .link_addr = 0x62000000,
-     },
-     {
--      .dirname = "arm-coreboot-veyron",
-+      .dirname = "arm-coreboot",
-       .names = { "arm-coreboot-veyron", NULL },
-       .voidp_sizeof = 4,
-       .bigendian = 0,
+diff --git a/.travis.yml b/.travis.yml
+index bce1c6daf..d089383c4 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -11,6 +11,8 @@ language: c
+ 
+ addons:
+   apt:
++    sources:
++    - sourceline: 'ppa:jacob/virtualisation'
+     packages:
+     - libsdl1.2-dev
+     - lzop
+@@ -32,6 +34,8 @@ before_script:
+   - for i in $CROSS_TARGETS; do
+         ( cd /tmp/cross; wget -t 3 -O - https://mirrors.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.1.0/x86_64-gcc-8.1.0-nolibc-$i.tar.xz | tar xJ );
+     done
++  - if [[ "$GRUB_TARGETS" == *"arm64-efi"* ]]; then wget http://snapshots.linaro.org/components/kernel/leg-virt-tianocore-edk2-upstream/3525/QEMU-AARCH64/RELEASE_GCC5/QEMU_EFI.fd -O QEMU_EFI.aarch64.fd; fi
++  - if [[ "$GRUB_TARGETS" == *"arm-efi"* ]]; then wget http://snapshots.linaro.org/components/kernel/leg-virt-tianocore-edk2-upstream/3525/QEMU-ARM/RELEASE_GCC5/QEMU_EFI.fd -O QEMU_EFI.arm.fd; fi
+ 
+ script:
+   # Comments must be outside the command strings below, or the Travis parser
+@@ -65,7 +69,9 @@ script:
+   - for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal || break; done
+ 
+   # Run images we know how to run.
+-  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
++  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64                          -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
++  - if [[ "$GRUB_TARGETS" == *"arm64-efi"* ]];  then qemu-system-aarch64 -M virt -cpu cortex-a57 -bios QEMU_EFI.aarch64.fd     -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-arm64-efi  | tee grub.log && grep "hello world" grub.log; fi
++  - if [[ "$GRUB_TARGETS" == *"arm-efi"* ]];    then qemu-system-arm     -M virt -cpu cortex-a15 -bios QEMU_EFI.arm.fd         -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-arm-efi    | tee grub.log && grep "hello world" grub.log; fi
+ 
+ matrix:
+   include:
 -- 
 2.16.4
 
