@@ -1,67 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hLAWr-0008Bs-7y
-	for mharc-grub-devel@gnu.org; Mon, 29 Apr 2019 13:57:25 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:48018)
+	id 1hLEWo-00057v-VX
+	for mharc-grub-devel@gnu.org; Mon, 29 Apr 2019 18:13:38 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:39429)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <mathieu.tl@gmail.com>) id 1hLAWo-00088E-BS
-	for grub-devel@gnu.org; Mon, 29 Apr 2019 13:57:23 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hLEWm-00057o-Sl
+	for grub-devel@gnu.org; Mon, 29 Apr 2019 18:13:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <mathieu.tl@gmail.com>) id 1hLAWn-0005VA-6I
-	for grub-devel@gnu.org; Mon, 29 Apr 2019 13:57:22 -0400
-Received: from mail-qt1-x843.google.com ([2607:f8b0:4864:20::843]:35694)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <mathieu.tl@gmail.com>)
-	id 1hLAWn-0005UM-2M
-	for grub-devel@gnu.org; Mon, 29 Apr 2019 13:57:21 -0400
-Received: by mail-qt1-x843.google.com with SMTP id e5so6073043qtq.2
-	for <grub-devel@gnu.org>; Mon, 29 Apr 2019 10:57:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:cc:subject:date:message-id:mime-version
-	:content-transfer-encoding;
-	bh=VPRrhtm2shjTzpdqTmPW3VxI2rtl80YF/+iznjmQKzo=;
-	b=IEaWpd8175ikRAp7wImMZ4Rp0LJVpAevIjC6HwOgIsxt+tEQBoDJfQhRqG1NJlxXa7
-	y3tLrOMR8Xmw0BKY+PQMc3eBi6Qt5WMbLPP/86uZNo2/4Vgc0SxyfXaI4pJgB/QS20nI
-	SDNLLYTko5pF3ODjxQTX3pg7CJj6Vzreaeox0MYBKcxv6eLWXK7CbVHb4miRUsoUDWKC
-	w7+wuQ516ZBFSdXqJSFcSatDfsL8qEAsusiE/lwcU05k3+85QKsDEPp2I4tLo1T2gnkn
-	efUdpC2rA/ATVkvMY1/9eC55QYCGKQb49C2vBOf0V8p71jWN9HISA5tjRQvRJ6vEKrz+
-	owYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
-	:content-transfer-encoding;
-	bh=VPRrhtm2shjTzpdqTmPW3VxI2rtl80YF/+iznjmQKzo=;
-	b=BymNbD9N4VgUws3d8Jd4MigqrLgMSyF/POLJoeac+ObzcFHPL6J8PFSl1VN2wB8GtY
-	pLKNJLXwwoFE/ZIc93b5UY0VvS9i6UQVM/65FEg6gdBP+9JfxKzpfexH4xYk7YdC9opw
-	R1ZgQE6kI+7ViBmDlldpGFqd3gl/mMUpFT+MWYrp9kNQWJwI0xaq59cWBAVniq9Q8GVo
-	SbDn5P5/5DXBxHDCHqj4HByJYc0l/NNS+V1RA3bw4CFkuL9G9g0lEi8ivDg7Ru07vkxD
-	OaupnF56IIcoLWyG+8SGaxidgMfs9YolCr5gWxnWBtMekA4fUcg5sR5FuHhwDbn4UpLW
-	nLjQ==
-X-Gm-Message-State: APjAAAVY1VBTECZfseuzDYhuJgItLP2jF/DplNWIeBAnk3dkaQ8Quoob
-	kVxHPIn4ffxhLemKfLbVMbDDMFGi5LQ=
-X-Google-Smtp-Source: APXvYqwpR1O5WxVFlPjnhHbxTAwOGFKwJ/qaaVdR/7XeKnJE+OYGvB9kXENtd/dz4SMonX46iwTblg==
-X-Received: by 2002:ac8:3f39:: with SMTP id c54mr32142758qtk.342.1556560639494;
-	Mon, 29 Apr 2019 10:57:19 -0700 (PDT)
-Received: from demeter.home.cyphermox.net
-	(modemcable012.3-130-66.mc.videotron.ca. [66.130.3.12])
-	by smtp.gmail.com with ESMTPSA id
-	h6sm19128638qta.97.2019.04.29.10.57.18
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Mon, 29 Apr 2019 10:57:18 -0700 (PDT)
-From: Mathieu Trudel-Lapierre <mathieu.tl@gmail.com>
-X-Google-Original-From: Mathieu Trudel-Lapierre
-	<mathieu.trudel-lapierre@canonical.com>
-To: grub-devel@gnu.org
-Cc: Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>
-Subject: [PATCH] video: skip 'text' gfxpayload if not supported,
-	to fallback to default
-Date: Mon, 29 Apr 2019 13:57:02 -0400
-Message-Id: <20190429175702.4010-1-mathieu.trudel-lapierre@canonical.com>
-X-Mailer: git-send-email 2.20.1
+	(envelope-from <agraf@csgraf.de>) id 1hLEWl-0004Tl-1h
+	for grub-devel@gnu.org; Mon, 29 Apr 2019 18:13:36 -0400
+Received: from zulu616.server4you.de ([188.138.100.120]:51256)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <agraf@csgraf.de>) id 1hLEWg-0004Rd-Ju
+	for grub-devel@gnu.org; Mon, 29 Apr 2019 18:13:33 -0400
+Received: from macbook-2.local (x4d0970ba.dyn.telefonica.de [77.9.112.186])
+	by csgraf.de (Postfix) with ESMTPSA id C251F3900309;
+	Tue, 30 Apr 2019 00:13:22 +0200 (CEST)
+Subject: Re: [PATCH] arm: Align section alignment with manual relocation
+	offset code
+To: Julien ROBIN <julien.robin28@free.fr>,
+	Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, Leif Lindholm <leif.lindholm@linaro.org>,
+	Heinrich Schuchardt <xypron.glpk@gmx.de>,
+	Steve McIntyre <steve@einval.com>, Colin Watson <cjwatson@ubuntu.com>
+References: <20190427225542.15050-1-agraf@csgraf.de>
+	<20190429090731.bbd5bszi7yve7l2u@tomti.i.net-space.pl>
+	<37f844f5-92b9-6578-b8bb-2f72f5c667c2@free.fr>
+From: Alexander Graf <agraf@csgraf.de>
+Message-ID: <03d0b1bd-ec6f-28d0-d9ee-cc8be32d6254@csgraf.de>
+Date: Tue, 30 Apr 2019 00:13:22 +0200
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:60.0)
+	Gecko/20100101 Thunderbird/60.6.1
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4864:20::843
+In-Reply-To: <37f844f5-92b9-6578-b8bb-2f72f5c667c2@free.fr>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 188.138.100.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -73,40 +48,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 29 Apr 2019 17:57:23 -0000
+X-List-Received-Date: Mon, 29 Apr 2019 22:13:38 -0000
 
-On UEFI, 'text' gfxpayload is not supported, but we still reach parse_modespec
-with it, which will obviously fail. Fortunately, whatever gfxpayload is set,
-we still still have the 'auto' default to fall back to. Allow getting to this
-fallback by not trying to parse 'text' as a modespec.
+Hi Julien,
 
-This is because 'text' correctly doesn't parse as a modespec, and ought to have
-been ignored before we got to that point, just like it is immediately picked if
-we're running on a system where 'text' is a supported video mode.
+Thanks a lot for the very detailed report!
 
-Bug: https://savannah.gnu.org/bugs/index.php?56217
+On 29.04.19 19:35, Julien ROBIN wrote:
+>
+> Seems that this patch is a step forward for arm-efi (32 bits), and
+> doesn't affect others EFI targets (arm64-efi, i386-efi and x86_64-efi
+> are still working fine, including the aarch64-laptop). So it's
+> definitely better than nothing. However, for arm-efi (32 bits), as
+> opposed to the previously suggested revert, this patch fails with some
+> QEMU firmwares :
+>
+>   * --target=3Darm-linux-gnueabihf=C2=A0 --with-platform=3Defi
+>       o fine with u-boot
+>       o fine with https://efi.akeo.ie/QEMU_EFI/
+>       o *not running fine* with "AAVMF32_code.fd" available into
+>         Debian "qemu-efi-arm" package (buster and sid) : continuous
+>         rain of Exception messages
+>       o *not running fine* with recent versions of :
+>         http://snapshots.linaro.org/components/kernel/leg-virt-tianocor=
+e-edk2-upstream/latest/QEMU-ARM/
+>         Welcome to Grub! Followed by 2 exception messages
+>
 
-Signed-off-by: Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>
+This is because of some breakage with Thumb trampolines which seem to
+get written into NX space now. Trying to isolate it down further with
+Leif ...
 
-Patch-Name: skip_text_gfxpayload_where_not_supported.patch
----
- grub-core/video/video.c | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/grub-core/video/video.c b/grub-core/video/video.c
-index f252663c1..983424107 100644
---- a/grub-core/video/video.c
-+++ b/grub-core/video/video.c
-@@ -663,6 +663,8 @@ grub_video_set_mode (const char *modestring,
- 
- 	      return GRUB_ERR_NONE;
- 	    }
-+	  else
-+	    continue;
- 	}
- 
-       err = parse_modespec (current_mode, &width, &height, &depth);
--- 
-2.20.1
+The reason I didn't see the breakage was that both my local as well as
+the Travis builds were using ARM mode, rather than Thumb. The reason it
+works with U-Boot and the old OVMF version is that it they don't
+implement NX.
+
+
+Thanks a lot again,
+
+
+Alex
+
 
 
