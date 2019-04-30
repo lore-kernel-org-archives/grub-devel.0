@@ -1,20 +1,20 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hLZbq-0008K3-Vy
+	id 1hLZbr-0008Kh-Gq
 	for mharc-grub-devel@gnu.org; Tue, 30 Apr 2019 16:44:15 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:55126)
+Received: from eggs.gnu.org ([209.51.188.92]:55129)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hLZbo-0008I7-Sc
-	for grub-devel@gnu.org; Tue, 30 Apr 2019 16:44:13 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hLZbo-0008I8-TB
+	for grub-devel@gnu.org; Tue, 30 Apr 2019 16:44:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hLZbl-00073g-2D
+	(envelope-from <agraf@csgraf.de>) id 1hLZbk-00073a-Vo
 	for grub-devel@gnu.org; Tue, 30 Apr 2019 16:44:12 -0400
-Received: from zulu616.server4you.de ([188.138.100.120]:52370)
+Received: from zulu616.server4you.de ([188.138.100.120]:52374)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hLZbh-0006ya-9j
-	for grub-devel@gnu.org; Tue, 30 Apr 2019 16:44:06 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hLZbh-0006yg-9i
+	for grub-devel@gnu.org; Tue, 30 Apr 2019 16:44:07 -0400
 Received: from server.alex.local (x4d0924b7.dyn.telefonica.de [77.9.36.183])
-	by csgraf.de (Postfix) with ESMTPSA id C610A3900429;
-	Tue, 30 Apr 2019 22:43:58 +0200 (CEST)
+	by csgraf.de (Postfix) with ESMTPSA id 2F7863900587;
+	Tue, 30 Apr 2019 22:43:59 +0200 (CEST)
 From: Alexander Graf <agraf@csgraf.de>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <daniel.kiper@oracle.com>,
@@ -22,9 +22,10 @@ Cc: Daniel Kiper <daniel.kiper@oracle.com>,
 	Heinrich Schuchardt <xypron.glpk@gmx.de>,
 	Julien ROBIN <julien.robin28@free.fr>, Steve McIntyre <steve@einval.com>,
 	Colin Watson <cjwatson@ubuntu.com>
-Subject: [PATCH v2 1/2] arm: Move trampolines into code section
-Date: Tue, 30 Apr 2019 22:43:56 +0200
-Message-Id: <20190430204357.25059-2-agraf@csgraf.de>
+Subject: [PATCH v2 2/2] arm: Align section alignment with manual relocation
+	offset code
+Date: Tue, 30 Apr 2019 22:43:57 +0200
+Message-Id: <20190430204357.25059-3-agraf@csgraf.de>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190430204357.25059-1-agraf@csgraf.de>
 References: <20190430204357.25059-1-agraf@csgraf.de>
@@ -43,82 +44,38 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 30 Apr 2019 20:44:14 -0000
 
-When creating T32->A32 transition jumps, the relocation code in grub
-will generate trampolines. These trampolines live in the .data section
-of our PE binary which means they are not marked as executable.
+The arm relocation code has a manual special case for EFI binaries to
+add the natural alignment to its own relocation awareness.
 
-This misbehavior was unmasked by commit a51f953f4ee87 ("mkimage: Align
-efi sections on 4k boundary") which made the X/NX boundary more obvious
-because everything became page aligned.
+Since commit a51f953f4ee87 ("mkimage: Align efi sections on 4k
+boundary") we changed that alignment from 0x400 to 0x1000 bytes. Reflect
+the change in that branch that we forgot as well.
 
-To put things into proper order, let's move the arm trampolines into the
-.text section instead. That way everyone knows they are executable.
+This fixes running 32bit arm grub efi binaries for me again.
 
 Fixes: a51f953f4ee87 ("mkimage: Align efi sections on 4k boundary")
-Reported-by: Julien ROBIN <julien.robin28@free.fr>
-Reported-by: Leif Lindholm <leif.lindholm@linaro.org>
+Reported-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
+Reported-by: Steve McIntyre <steve@einval.com>
 Signed-off-by: Alexander Graf <agraf@csgraf.de>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 Tested-by: Julien ROBIN <julien.robin28@free.fr>
-
 ---
-
-v1 -> v2:
-
-  - Take trampoline code size into account when calculating offsets
----
- util/grub-mkimagexx.c | 28 +++++++++++++---------------
- 1 file changed, 13 insertions(+), 15 deletions(-)
+ util/grub-mkimagexx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-index a79034e7b..470fbf4dd 100644
+index 470fbf4dd..bc087c2b5 100644
 --- a/util/grub-mkimagexx.c
 +++ b/util/grub-mkimagexx.c
-@@ -2197,25 +2197,10 @@ SUFFIX (locate_sections) (Elf_Ehdr *e, const char *kernel_path,
- 	  }
-       }
- 
--  layout->kernel_size = ALIGN_UP (layout->kernel_size + image_target->vaddr_offset,
--			      image_target->section_align)
--    - image_target->vaddr_offset;
--  layout->exec_size = layout->kernel_size;
--
--  /* .data */
--  for (i = 0, s = smd->sections;
--       i < smd->num_sections;
--       i++, s = (Elf_Shdr *) ((char *) s + smd->section_entsize))
--    if (SUFFIX (is_data_section) (s, image_target))
--      layout->kernel_size = SUFFIX (put_section) (s, i, layout->kernel_size, smd,
--						  image_target);
--
- #ifdef MKIMAGE_ELF32
-   if (image_target->elf_target == EM_ARM)
-     {
-       grub_size_t tramp;
--      layout->kernel_size = ALIGN_UP (layout->kernel_size + image_target->vaddr_offset,
--				      image_target->section_align) - image_target->vaddr_offset;
- 
-       layout->kernel_size = ALIGN_UP (layout->kernel_size, 16);
- 
-@@ -2227,6 +2212,19 @@ SUFFIX (locate_sections) (Elf_Ehdr *e, const char *kernel_path,
-     }
- #endif
- 
-+  layout->kernel_size = ALIGN_UP (layout->kernel_size + image_target->vaddr_offset,
-+			      image_target->section_align)
-+    - image_target->vaddr_offset;
-+  layout->exec_size = layout->kernel_size;
-+
-+  /* .data */
-+  for (i = 0, s = smd->sections;
-+       i < smd->num_sections;
-+       i++, s = (Elf_Shdr *) ((char *) s + smd->section_entsize))
-+    if (SUFFIX (is_data_section) (s, image_target))
-+      layout->kernel_size = SUFFIX (put_section) (s, i, layout->kernel_size, smd,
-+						  image_target);
-+
-   layout->bss_start = layout->kernel_size;
-   layout->end = layout->kernel_size;
-   
+@@ -1137,7 +1137,7 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct section_metadata *smd,
+ 				       (int) sym_addr, (int) sym_addr);
+ 		       /* Data will be naturally aligned */
+ 		       if (image_target->id == IMAGE_EFI)
+-			 sym_addr += 0x400;
++			 sym_addr += GRUB_PE32_SECTION_ALIGNMENT;
+ 		       *target = grub_host_to_target32 (grub_target_to_host32 (*target) + sym_addr);
+ 		     }
+ 		     break;
 -- 
 2.16.4
 
