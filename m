@@ -1,69 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hLGqW-0001Tt-93
-	for mharc-grub-devel@gnu.org; Mon, 29 Apr 2019 20:42:08 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:58636)
+	id 1hLONd-0006Lt-8Q
+	for mharc-grub-devel@gnu.org; Tue, 30 Apr 2019 04:44:49 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:46747)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1hLGqT-0001TV-E7
-	for grub-devel@gnu.org; Mon, 29 Apr 2019 20:42:06 -0400
+	(envelope-from <phcoder@gmail.com>) id 1hLONY-0006Km-Kf
+	for grub-devel@gnu.org; Tue, 30 Apr 2019 04:44:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1hLGqS-0007fZ-Cn
-	for grub-devel@gnu.org; Mon, 29 Apr 2019 20:42:05 -0400
-Received: from mail-wm1-x344.google.com ([2a00:1450:4864:20::344]:53330)
+	(envelope-from <phcoder@gmail.com>) id 1hLONS-0002rd-Q2
+	for grub-devel@gnu.org; Tue, 30 Apr 2019 04:44:41 -0400
+Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535]:43549)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1hLGqS-0007eN-4V
-	for grub-devel@gnu.org; Mon, 29 Apr 2019 20:42:04 -0400
-Received: by mail-wm1-x344.google.com with SMTP id 26so1594420wmj.3
-	for <grub-devel@gnu.org>; Mon, 29 Apr 2019 17:42:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=6hk/OFcEUeHxyixx2Ob7BZa3ktklbJ/DmpnbY3GxEqc=;
-	b=a1VFPUZ08zz+y4U52mhI8loiaBNm94dXhLYp5zt+qQN4gTy5DxrNAGHIhGNNAVXt+r
-	C9IttEHr4drlP5AaI+QA5XL4FuXQiGV5Jtrizy4qHdp/sgSkfU/VmIcstDW2SwZQzmEi
-	xisMSQE9ZZUz7xzkv5JFrp+u63lIf4GeL0aqBcmvQKywQ3lWJ7sjkc6IBj2p6ahMY3Vu
-	BXF1ddPDLEQOAew8SiFn721KrpEseO/iSzvgLlArX+xPbb/yB8Qj+YzDmNPQpzdnQyvu
-	F6bK1E9lC9an2VaeGC0/mYYnJwdwl02m1aV3LPRpsWmfRVXXqdwjsRPnEz3YK8utA42I
-	8F7A==
+	(Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1hLONO-0002pK-Jr
+	for grub-devel@gnu.org; Tue, 30 Apr 2019 04:44:35 -0400
+Received: by mail-ed1-x535.google.com with SMTP id j20so11535545edq.10
+	for <grub-devel@gnu.org>; Tue, 30 Apr 2019 01:44:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=TMWDOMv/iZ1+7hZoBUoh3WSl2aQhdSmy8uObDL/v6CI=;
+	b=YrSiDDepq6dM8t061lnJIcb4zbbyRpGbgMy3k5DByOTTUuc543FH8DuJUaJ3RtUuu3
+	BcqT57nxvPRtppP/R0epobVDT7qo+x0NOF3uYp56zmoK4qIt0cqiiIuoVAD3sDLzMqmN
+	Rt+kFqxbh0nysgcIEhoeaMnXh6loZpPt11mz55doTObLMsOhu2Ik9yhaSfkZZLdTpUIE
+	4Mfd+SXy3juPkxxg/OPHq1pJz8hpMOXOT3xccu1XbKbWkpSZnslmEtyMlZE0r0zqWVFo
+	fsbErcjDhUTv/9FcjZhFCdl9GZWU2psaWv3R7ee9FP7abK+rvWeDYwWQeyGCIPrEnH6n
+	6yYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=6hk/OFcEUeHxyixx2Ob7BZa3ktklbJ/DmpnbY3GxEqc=;
-	b=JR7i5+5h/OsreSvFDpHtLeDgAUJG906Leq32O/ztifXB8cA2wyed3nCsD6tTop8U+6
-	3Y4+F9gLaatYsCD07iA/QsbcxaxCtRWFhzgXYGX6VyNOIeke4Mag6GoqrXEJUV+XhoXa
-	iiuEg7eAv0srZzFBzmkps+uNyyP2KNBwCDHvyswA3gGhEZQ4lq1LNsruDrqBQLpZlxmG
-	OEQkR9DZ0/WvOWkNiFtXYQxPABPbXT3IIREtO/WT1AQU6Sa98+MdAGJUxX2ZVlUECR4t
-	cl/Y/0sI60yQxS1KEmOr5cpUDIIkpkUFtDi8TOF4EnehtZwSmqC2Yu5AMF3xK3i8wQ8b
-	Hoow==
-X-Gm-Message-State: APjAAAWeHHB4nMbLTA1I3tP1dvBChrCLAu3rvbdpUYIPqX+blYrfUnxT
-	8AbwSys/AmjNPoxmDo8r6ulhAA==
-X-Google-Smtp-Source: APXvYqzuQcDsCw2V8gt4T21tMALoVA3+41P/TQ1Lr00KcaJgIAtE0BJ4ac9xLmPuY84nPv3V4+2xEA==
-X-Received: by 2002:a1c:730c:: with SMTP id d12mr1026227wmb.47.1556584921237; 
-	Mon, 29 Apr 2019 17:42:01 -0700 (PDT)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	h16sm13406706wrb.31.2019.04.29.17.42.00
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Mon, 29 Apr 2019 17:42:00 -0700 (PDT)
-Date: Tue, 30 Apr 2019 01:41:59 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Alexander Graf <agraf@csgraf.de>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
-	Heinrich Schuchardt <xypron.glpk@gmx.de>,
-	Julien ROBIN <julien.robin28@free.fr>, Steve McIntyre <steve@einval.com>,
-	Colin Watson <cjwatson@ubuntu.com>
-Subject: Re: [PATCH] arm: Move trampolines into code section
-Message-ID: <20190430004159.utwwqsedfdhja2cy@bivouac.eciton.net>
-References: <20190430001217.19304-1-agraf@csgraf.de>
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=TMWDOMv/iZ1+7hZoBUoh3WSl2aQhdSmy8uObDL/v6CI=;
+	b=N149k40N8++CA6y6FUxzNh8mjuKzlHXwO1Lc722Pam3gHCcMWJANqqwf0LbWx6GuPT
+	/XDZroJH2nNUX+yJJB4O/fmjXnTneTupWPQ94b2tyBbtNPRaHbsCTjvNkbIu3rRCBmvA
+	1j2rmU3IhupIfe3dGHowUGTyowxWHNm0wUUL9s0WWHqA84hpI0oUWOBcBDFf9QJsN1/D
+	MrzIBaVgFdFIMTc8zt5l9h8oJd77Z0OctAtOl/3zvkafBvbsl7u/qhDbqT3fajg/9IX5
+	vlbvwm6U2jttojTMkmMXBIj2b/KhoD2gB1Z/nThXBSGJSKSMklL0du/Nxzgp4eWfs0aG
+	/x1Q==
+X-Gm-Message-State: APjAAAW5Bglr+Z4TEqpQ9tdvll60o5NtNeM2jbNQI5xJINzDBaMl5WuF
+	vcP9Pykh6NZ5GG4YtuO+MDkuq3chZ4iU4f3+IC/lTdG8
+X-Google-Smtp-Source: APXvYqxN5+kMjqOfqmyGVbO/z4Zm07eaVlcpdWS/9Fqm8i8w5SSlA24NTQmJtGT9Px2sgJcrUFd+hMdX6yFW+z6TSQU=
+X-Received: by 2002:a50:bd85:: with SMTP id y5mr42240876edh.112.1556613870791; 
+	Tue, 30 Apr 2019 01:44:30 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+References: <20190430001217.19304-1-agraf@csgraf.de>
 In-Reply-To: <20190430001217.19304-1-agraf@csgraf.de>
-User-Agent: NeoMutt/20170113 (1.7.2)
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 30 Apr 2019 18:44:18 +1000
+Message-ID: <CAEaD8JNoq0ah2RxoQ1Mkod7vQaLhSqpxPbNmmfkjd+a_iQjDBA@mail.gmail.com>
+Subject: Re: [PATCH] arm: Move trampolines into code section
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="000000000000d230b40587bb688f"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::344
+X-Received-From: 2a00:1450:4864:20::535
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -75,51 +62,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 30 Apr 2019 00:42:06 -0000
+X-List-Received-Date: Tue, 30 Apr 2019 08:44:46 -0000
 
-On Tue, Apr 30, 2019 at 02:12:17AM +0200, Alexander Graf wrote:
+--000000000000d230b40587bb688f
+Content-Type: text/plain; charset="UTF-8"
+
+LGTM
+
+On Tue, 30 Apr 2019, 10:12 Alexander Graf, <agraf@csgraf.de> wrote:
+
 > When creating T32->A32 transition jumps, the relocation code in grub
 > will generate trampolines. These trampolines live in the .data section
 > of our PE binary which means they are not marked as executable.
-> 
+>
 > This misbehavior was unmasked by commit a51f953f4ee87 ("mkimage: Align
 > efi sections on 4k boundary") which made the X/NX boundary more obvious
 > because everything became page aligned.
-> 
+>
 > To put things into proper order, let's move the arm trampolines into the
 > .text section instead. That way everyone knows they are executable.
-> 
+>
 > Fixes: a51f953f4ee87 ("mkimage: Align efi sections on 4k boundary")
 > Reported-by: Julien ROBIN <julien.robin28@free.fr>
 > Reported-by: Leif Lindholm <leif.lindholm@linaro.org>
-> 
+>
 > Signed-off-by: Alexander Graf <agraf@csgraf.de>
-
-I can confirm that in combination with
-"arm: Align section alignment with manual relocation offset code",
-this patch resolves all of my test cases for armhf.
-
-I'm going to grab some sleep and run some tests on !armhf tomorrow.
-
-Many thanks for untangling this!
-
-/
-    Leif
-
 > ---
 >  util/grub-mkimagexx.c | 29 +++++++++++++----------------
 >  1 file changed, 13 insertions(+), 16 deletions(-)
-> 
+>
 > diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
 > index 2059890c3..af23fae52 100644
 > --- a/util/grub-mkimagexx.c
 > +++ b/util/grub-mkimagexx.c
-> @@ -2197,25 +2197,10 @@ SUFFIX (locate_sections) (Elf_Ehdr *e, const char *kernel_path,
->  	  }
+> @@ -2197,25 +2197,10 @@ SUFFIX (locate_sections) (Elf_Ehdr *e, const char
+> *kernel_path,
+>           }
 >        }
->  
-> -  layout->kernel_size = ALIGN_UP (layout->kernel_size + image_target->vaddr_offset,
-> -			      image_target->section_align)
+>
+> -  layout->kernel_size = ALIGN_UP (layout->kernel_size +
+> image_target->vaddr_offset,
+> -                             image_target->section_align)
 > -    - image_target->vaddr_offset;
 > -  layout->exec_size = layout->kernel_size;
 > -
@@ -128,28 +111,33 @@ Many thanks for untangling this!
 > -       i < smd->num_sections;
 > -       i++, s = (Elf_Shdr *) ((char *) s + smd->section_entsize))
 > -    if (SUFFIX (is_data_section) (s, image_target))
-> -      layout->kernel_size = SUFFIX (put_section) (s, i, layout->kernel_size, smd,
-> -						  image_target);
+> -      layout->kernel_size = SUFFIX (put_section) (s, i,
+> layout->kernel_size, smd,
+> -                                                 image_target);
 > -
 >  #ifdef MKIMAGE_ELF32
 >    if (image_target->elf_target == EM_ARM)
 >      {
 >        grub_size_t tramp;
-> -      layout->kernel_size = ALIGN_UP (layout->kernel_size + image_target->vaddr_offset,
-> -				      image_target->section_align) - image_target->vaddr_offset;
->  
+> -      layout->kernel_size = ALIGN_UP (layout->kernel_size +
+> image_target->vaddr_offset,
+> -                                     image_target->section_align) -
+> image_target->vaddr_offset;
+>
 >        layout->kernel_size = ALIGN_UP (layout->kernel_size, 16);
->  
-> @@ -2223,10 +2208,22 @@ SUFFIX (locate_sections) (Elf_Ehdr *e, const char *kernel_path,
->  				       smd->num_sections, image_target);
->  
+>
+> @@ -2223,10 +2208,22 @@ SUFFIX (locate_sections) (Elf_Ehdr *e, const char
+> *kernel_path,
+>                                        smd->num_sections, image_target);
+>
 >        layout->tramp_off = layout->kernel_size;
 > -      layout->kernel_size += ALIGN_UP (tramp, 16);
 >      }
 >  #endif
->  
-> +  layout->kernel_size = ALIGN_UP (layout->kernel_size + image_target->vaddr_offset,
-> +			      image_target->section_align)
+>
+> +  layout->kernel_size = ALIGN_UP (layout->kernel_size +
+> image_target->vaddr_offset,
+> +                             image_target->section_align)
 > +    - image_target->vaddr_offset;
 > +  layout->exec_size = layout->kernel_size;
 > +
@@ -158,13 +146,146 @@ Many thanks for untangling this!
 > +       i < smd->num_sections;
 > +       i++, s = (Elf_Shdr *) ((char *) s + smd->section_entsize))
 > +    if (SUFFIX (is_data_section) (s, image_target))
-> +      layout->kernel_size = SUFFIX (put_section) (s, i, layout->kernel_size, smd,
-> +						  image_target);
+> +      layout->kernel_size = SUFFIX (put_section) (s, i,
+> layout->kernel_size, smd,
+> +                                                 image_target);
 > +
 >    layout->bss_start = layout->kernel_size;
 >    layout->end = layout->kernel_size;
->    
-> -- 
+>
+> --
 > 2.16.4
-> 
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--000000000000d230b40587bb688f
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">LGTM</div><br><div class=3D"gmail_quote"><div dir=3D"ltr"=
+ class=3D"gmail_attr">On Tue, 30 Apr 2019, 10:12 Alexander Graf, &lt;<a hre=
+f=3D"mailto:agraf@csgraf.de">agraf@csgraf.de</a>&gt; wrote:<br></div><block=
+quote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc=
+ solid;padding-left:1ex">When creating T32-&gt;A32 transition jumps, the re=
+location code in grub<br>
+will generate trampolines. These trampolines live in the .data section<br>
+of our PE binary which means they are not marked as executable.<br>
+<br>
+This misbehavior was unmasked by commit a51f953f4ee87 (&quot;mkimage: Align=
+<br>
+efi sections on 4k boundary&quot;) which made the X/NX boundary more obviou=
+s<br>
+because everything became page aligned.<br>
+<br>
+To put things into proper order, let&#39;s move the arm trampolines into th=
+e<br>
+.text section instead. That way everyone knows they are executable.<br>
+<br>
+Fixes: a51f953f4ee87 (&quot;mkimage: Align efi sections on 4k boundary&quot=
+;)<br>
+Reported-by: Julien ROBIN &lt;<a href=3D"mailto:julien.robin28@free.fr" tar=
+get=3D"_blank" rel=3D"noreferrer">julien.robin28@free.fr</a>&gt;<br>
+Reported-by: Leif Lindholm &lt;<a href=3D"mailto:leif.lindholm@linaro.org" =
+target=3D"_blank" rel=3D"noreferrer">leif.lindholm@linaro.org</a>&gt;<br>
+<br>
+Signed-off-by: Alexander Graf &lt;<a href=3D"mailto:agraf@csgraf.de" target=
+=3D"_blank" rel=3D"noreferrer">agraf@csgraf.de</a>&gt;<br>
+---<br>
+=C2=A0util/grub-mkimagexx.c | 29 +++++++++++++----------------<br>
+=C2=A01 file changed, 13 insertions(+), 16 deletions(-)<br>
+<br>
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c<br>
+index 2059890c3..af23fae52 100644<br>
+--- a/util/grub-mkimagexx.c<br>
++++ b/util/grub-mkimagexx.c<br>
+@@ -2197,25 +2197,10 @@ SUFFIX (locate_sections) (Elf_Ehdr *e, const char *=
+kernel_path,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+<br>
+-=C2=A0 layout-&gt;kernel_size =3D ALIGN_UP (layout-&gt;kernel_size + image=
+_target-&gt;vaddr_offset,<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0image_target-&gt;section_align)<br>
+-=C2=A0 =C2=A0 - image_target-&gt;vaddr_offset;<br>
+-=C2=A0 layout-&gt;exec_size =3D layout-&gt;kernel_size;<br>
+-<br>
+-=C2=A0 /* .data */<br>
+-=C2=A0 for (i =3D 0, s =3D smd-&gt;sections;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0i &lt; smd-&gt;num_sections;<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0i++, s =3D (Elf_Shdr *) ((char *) s + smd-&gt;s=
+ection_entsize))<br>
+-=C2=A0 =C2=A0 if (SUFFIX (is_data_section) (s, image_target))<br>
+-=C2=A0 =C2=A0 =C2=A0 layout-&gt;kernel_size =3D SUFFIX (put_section) (s, i=
+, layout-&gt;kernel_size, smd,<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0image_target);<br>
+-<br>
+=C2=A0#ifdef MKIMAGE_ELF32<br>
+=C2=A0 =C2=A0if (image_target-&gt;elf_target =3D=3D EM_ARM)<br>
+=C2=A0 =C2=A0 =C2=A0{<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0grub_size_t tramp;<br>
+-=C2=A0 =C2=A0 =C2=A0 layout-&gt;kernel_size =3D ALIGN_UP (layout-&gt;kerne=
+l_size + image_target-&gt;vaddr_offset,<br>
+-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0image_target-&gt=
+;section_align) - image_target-&gt;vaddr_offset;<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0layout-&gt;kernel_size =3D ALIGN_UP (layout-&gt;=
+kernel_size, 16);<br>
+<br>
+@@ -2223,10 +2208,22 @@ SUFFIX (locate_sections) (Elf_Ehdr *e, const char *=
+kernel_path,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0smd-&gt;n=
+um_sections, image_target);<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0layout-&gt;tramp_off =3D layout-&gt;kernel_size;=
+<br>
+-=C2=A0 =C2=A0 =C2=A0 layout-&gt;kernel_size +=3D ALIGN_UP (tramp, 16);<br>
+=C2=A0 =C2=A0 =C2=A0}<br>
+=C2=A0#endif<br>
+<br>
++=C2=A0 layout-&gt;kernel_size =3D ALIGN_UP (layout-&gt;kernel_size + image=
+_target-&gt;vaddr_offset,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0image_target-&gt;section_align)<br>
++=C2=A0 =C2=A0 - image_target-&gt;vaddr_offset;<br>
++=C2=A0 layout-&gt;exec_size =3D layout-&gt;kernel_size;<br>
++<br>
++=C2=A0 /* .data */<br>
++=C2=A0 for (i =3D 0, s =3D smd-&gt;sections;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0i &lt; smd-&gt;num_sections;<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0i++, s =3D (Elf_Shdr *) ((char *) s + smd-&gt;s=
+ection_entsize))<br>
++=C2=A0 =C2=A0 if (SUFFIX (is_data_section) (s, image_target))<br>
++=C2=A0 =C2=A0 =C2=A0 layout-&gt;kernel_size =3D SUFFIX (put_section) (s, i=
+, layout-&gt;kernel_size, smd,<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0image_target);<br>
++<br>
+=C2=A0 =C2=A0layout-&gt;bss_start =3D layout-&gt;kernel_size;<br>
+=C2=A0 =C2=A0layout-&gt;end =3D layout-&gt;kernel_size;<br>
+<br>
+-- <br>
+2.16.4<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--000000000000d230b40587bb688f--
 
