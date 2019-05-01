@@ -1,70 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hLs26-0005cn-Kb
-	for mharc-grub-devel@gnu.org; Wed, 01 May 2019 12:24:34 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51092)
+	id 1hLyah-0005GA-88
+	for mharc-grub-devel@gnu.org; Wed, 01 May 2019 19:24:43 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:54785)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1hLs22-0005Zw-74
-	for grub-devel@gnu.org; Wed, 01 May 2019 12:24:33 -0400
+	(envelope-from <andi@notmuch.email>) id 1hLxOd-0001H1-I8
+	for grub-devel@gnu.org; Wed, 01 May 2019 18:08:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1hLs1w-00032E-IC
-	for grub-devel@gnu.org; Wed, 01 May 2019 12:24:28 -0400
-Received: from mail-wm1-x341.google.com ([2a00:1450:4864:20::341]:38495)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1hLs1s-0001pO-K9
-	for grub-devel@gnu.org; Wed, 01 May 2019 12:24:22 -0400
-Received: by mail-wm1-x341.google.com with SMTP id w15so7528022wmc.3
-	for <grub-devel@gnu.org>; Wed, 01 May 2019 09:24:03 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=date:from:to:cc:subject:message-id:references:mime-version
-	:content-disposition:in-reply-to:user-agent;
-	bh=+FmRl52YpsdSw3+lBKKGaGE8YHpOKF2fWlfHcqGm65w=;
-	b=bOZbHShr7Gj9WE2eIKOrMtcA9xDom1KKwo5kYp3bF3QEmcBTOkmDe8132oNm5l2zjg
-	WPEWCnyf0bP7BCSmqOnxjfUuzx7ulCyrgNV9G8yWE2O6Yzyo96aN2rRcBGZ2RGGxWN7K
-	9juMi/4P6LDEQSwhhO00oTdW/lrwZFqUvfz9cZ/Qs5V4qt6yEvaGejLrGJ14h0BTf5f0
-	9eDEEDSsEKNiXgnF9tvdlyIFO5cWbgbpYEs9bf9PksND4K0DxM954vn1arMn5hWJ1bAK
-	k4UzktZ8qHkI5z5L6K8tktDaGCE9SpD08XJqTaQi3r9msq3vbIfv/7aitudx5GfGftZm
-	4tIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
-	:mime-version:content-disposition:in-reply-to:user-agent;
-	bh=+FmRl52YpsdSw3+lBKKGaGE8YHpOKF2fWlfHcqGm65w=;
-	b=bwl60zyMhkB+wv79UbFq1x1F/o9+hP2WCjW8Ywg7ch/4kwMA5KW0NFO3PU7sWoRecD
-	mOPk7Fvt77oYa7e1bKKfTQ7Dk3L86uiOQAhazmmFfoc3JTHyjtGzVWZ+gHS6psbkDnfF
-	R2eubdGDV8BIuYO1lhri3NJulXjcLDmX0bkRRBNTNzweF/Q3YffDevuyGcRuTg3DKj7C
-	bQL5kU3OAQYAbKWmPTdrCkESp7I0WTBLDn7zlkKCfTXJsuYFDN+SIJ57ScPyBMLRkB2b
-	2+S1EAd3wSKP71wd+jB2MCeKkLa7CSJETHP1+7tf8ZzfJrpd8UR2+BAOrqAwZJ2aPDUA
-	PBoA==
-X-Gm-Message-State: APjAAAU9QknW21pcDPq0JKYuDmXDepSzsvNVjSw16ZEVFJk/Umwih6XH
-	HJvf7HXcA6s4vhaptmuCfQKcRw==
-X-Google-Smtp-Source: APXvYqxgWfXdJBjt6NgN4czXoUYUbYVwcHVmjSceadD+tALEKBbmFaph5Oo8WPzWtSQq9iFjP+XxYw==
-X-Received: by 2002:a05:600c:2188:: with SMTP id
-	e8mr7535647wme.78.1556727842508; 
-	Wed, 01 May 2019 09:24:02 -0700 (PDT)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
-	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
-	o6sm76648265wre.60.2019.05.01.09.24.01
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Wed, 01 May 2019 09:24:01 -0700 (PDT)
-Date: Wed, 1 May 2019 17:24:00 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Alexander Graf <agraf@csgraf.de>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
-	Heinrich Schuchardt <xypron.glpk@gmx.de>,
-	Julien ROBIN <julien.robin28@free.fr>, Steve McIntyre <steve@einval.com>,
-	Colin Watson <cjwatson@ubuntu.com>
-Subject: Re: [PATCH v2 0/2] Fix fallout from 4k section alignment patch
-Message-ID: <20190501162400.isn2zpcvh5s7wk2o@bivouac.eciton.net>
-References: <20190430204357.25059-1-agraf@csgraf.de>
+	(envelope-from <andi@notmuch.email>) id 1hLxOb-0006RI-MS
+	for grub-devel@gnu.org; Wed, 01 May 2019 18:08:11 -0400
+Received: from mx.h4ck.space ([136.243.22.202]:39574 helo=mail.h4ck.space)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <andi@notmuch.email>) id 1hLxOZ-0006HZ-TC
+	for grub-devel@gnu.org; Wed, 01 May 2019 18:08:09 -0400
+Received: from localhost (p200300E53F0FF903C6DF402CEF5F7DBE.dip0.t-ipconnect.de
+	[IPv6:2003:e5:3f0f:f903:c6df:402c:ef5f:7dbe])
+	by mail.h4ck.space (Postfix) with ESMTPSA id EABF738A89D;
+	Wed,  1 May 2019 22:07:58 +0000 (UTC)
+From: andreas@rammhold.de
+To: grub-devel@gnu.org
+Cc: Andreas Rammhold <andreas@rammhold.de>
+Subject: [PATCH requesting feedback] resuce: allow disabling of the grub
+	resuce shell
+Date: Thu,  2 May 2019 00:06:56 +0200
+Message-Id: <20190501220656.19712-1-andreas@rammhold.de>
+X-Mailer: git-send-email 2.21.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20190430204357.25059-1-agraf@csgraf.de>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::341
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 136.243.22.202
+X-Mailman-Approved-At: Wed, 01 May 2019 19:24:41 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -76,36 +40,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 01 May 2019 16:24:33 -0000
+X-List-Received-Date: Wed, 01 May 2019 22:08:12 -0000
 
-On Tue, Apr 30, 2019 at 10:43:55PM +0200, Alexander Graf wrote:
-> Commit a51f953f4ee87 ("mkimage: Align efi sections on 4k boundary")
-> broke ARM builds. There were 2 reasons for that:
-> 
->   1) An NX bug that was lingering forever in the code base and only got
-> triggered because of the change
-> 
->   2) A missing adjustment in the original patch
-> 
-> This patch set fixes both issues, making 32bit ARM targets for UEFI
-> fully functional again for me.
+From: Andreas Rammhold <andreas@rammhold.de>
 
-This looks good to me.
-Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
-Tested-by: Leif Lindholm <leif.lindholm@linaro.org>
+Kindly requesting your feedback on the below diff.
 
-Thanks!
+In some setups it might be desirable to disable access to the grub
+rescue shell. One of those environments is when your all your
+filesystems - besides a small EFI partition - are encrypted and you are
+using secure boot to restrict the payloads that UEFI accepts.
 
-> Alex
-> 
-> Alexander Graf (2):
->   arm: Move trampolines into code section
->   arm: Align section alignment with manual relocation offset code
-> 
->  util/grub-mkimagexx.c | 30 ++++++++++++++----------------
->  1 file changed, 14 insertions(+), 16 deletions(-)
-> 
-> -- 
-> 2.16.4
-> 
+The current implementation adds a new variable to the embedded
+configuration sections. If the variable is present and starts with a
+'y'-character the option is considered to be active. Upon entering the
+rescue shell it will just spin in circles (while(1);) if the said option
+is active. If the option is not set or set to a value that does not
+start with a 'y' the old behaviour is unchanged.
+
+I hacked this together very quickly and do not consider it fit for
+merging yet. I would at least want a way to tell grub-install to toggle
+the new environment variable. And it probably requires some kind of
+documentation.
+---
+ grub-core/kern/rescue_reader.c | 34 +++++++++++++++++++++++-----------
+ util/grub-install.c            |  1 +
+ 2 files changed, 24 insertions(+), 11 deletions(-)
+
+diff --git a/grub-core/kern/rescue_reader.c b/grub-core/kern/rescue_reade=
+r.c
+index dcd7d4439..03a4e2852 100644
+--- a/grub-core/kern/rescue_reader.c
++++ b/grub-core/kern/rescue_reader.c
+@@ -78,21 +78,33 @@ grub_rescue_read_line (char **line, int cont,
+ void __attribute__ ((noreturn))
+ grub_rescue_run (void)
+ {
+-  grub_printf ("Entering rescue mode...\n");
++  const char *disable_rescue_mode;
+=20
+-  while (1)
++  disable_rescue_mode =3D grub_env_get ("disable_rescue_mode");
++
++  if (!disable_rescue_mode || disable_rescue_mode[0] !=3D 'y')
+     {
+-      char *line;
++      grub_printf ("Entering rescue mode...\n");
++
++      while (1)
++        {
++          char *line;
+=20
+-      /* Print an error, if any.  */
+-      grub_print_error ();
+-      grub_errno =3D GRUB_ERR_NONE;
++          /* Print an error, if any.  */
++          grub_print_error ();
++          grub_errno =3D GRUB_ERR_NONE;
+=20
+-      grub_rescue_read_line (&line, 0, NULL);
+-      if (! line || line[0] =3D=3D '\0')
+-	continue;
++          grub_rescue_read_line (&line, 0, NULL);
++          if (! line || line[0] =3D=3D '\0')
++            continue;
+=20
+-      grub_rescue_parse_line (line, grub_rescue_read_line, NULL);
+-      grub_free (line);
++          grub_rescue_parse_line (line, grub_rescue_read_line, NULL);
++          grub_free (line);
++        }
++    }
++  else
++    {
++      grub_printf ("Not entering rescue mode.\n");
++      while (1);
+     }
+ }
+diff --git a/util/grub-install.c b/util/grub-install.c
+index 4a0a66168..16eda74c3 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -530,6 +530,7 @@ probe_cryptodisk_uuid (grub_disk_t disk)
+ 	load_cfg_f =3D grub_util_fopen (load_cfg, "wb");
+       have_load_cfg =3D 1;
+=20
++      fprintf (load_cfg_f, "set disable_rescue_mode=3Dyes\n");
+       fprintf (load_cfg_f, "cryptomount -u %s\n",
+ 	      uuid);
+     }
+--=20
+2.21.0
+
 
