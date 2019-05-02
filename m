@@ -1,25 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hM5dL-0003Px-RS
-	for mharc-grub-devel@gnu.org; Thu, 02 May 2019 02:55:55 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:52876)
+	id 1hM5dN-0003Sl-2K
+	for mharc-grub-devel@gnu.org; Thu, 02 May 2019 02:55:57 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:52819)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hM5dH-0003EX-NO
-	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:52 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hM5dF-0003E4-LE
+	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hM5dF-00055y-Mr
-	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:51 -0400
-Received: from zulu616.server4you.de ([188.138.100.120]:54196)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hM5dE-00051e-1C
+	(envelope-from <agraf@csgraf.de>) id 1hM5dD-00050o-Gn
 	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:49 -0400
+Received: from zulu616.server4you.de ([188.138.100.120]:54184)
+	by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <agraf@csgraf.de>) id 1hM5d9-0004qF-LW
+	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:46 -0400
 Received: from server.alex.local (x5f734459.dyn.telefonica.de [95.115.68.89])
-	by csgraf.de (Postfix) with ESMTPSA id E7C333900501
+	by csgraf.de (Postfix) with ESMTPSA id 178A439003C7
 	for <grub-devel@gnu.org>; Thu,  2 May 2019 08:55:38 +0200 (CEST)
 From: Alexander Graf <agraf@csgraf.de>
 To: grub-devel@gnu.org
-Subject: [PATCH v2 5/8] arm coreboot: Use common directory path
-Date: Thu,  2 May 2019 08:55:34 +0200
-Message-Id: <20190502065537.25636-6-agraf@csgraf.de>
+Subject: [PATCH v2 1/8] travis: Run bootstrap instead of autogen.sh
+Date: Thu,  2 May 2019 08:55:30 +0200
+Message-Id: <20190502065537.25636-2-agraf@csgraf.de>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190502065537.25636-1-agraf@csgraf.de>
 References: <20190502065537.25636-1-agraf@csgraf.de>
@@ -36,46 +36,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 May 2019 06:55:52 -0000
+X-List-Received-Date: Thu, 02 May 2019 06:55:51 -0000
 
-The ARM coreboot target supports multiple boards, but they are all built
-using the same object path. The only difference in target boards is done
-in mkimage to determine the load address.
+Commit 35b909062e7b3 ("gnulib: Upgrade Gnulib and switch to bootstrap tool")
+changed the build flow from running ./autogen.sh to running ./bootstrap
+but missed to update .travis.yml. Adapt it accordingly.
 
-Currently, mkimage is looking at a board specific path
-(/usr/lib/grub/arm-coreboot-vexpress) for modules while it installs it
-at a non-specific path (/usr/lib/grub/arm-coreboot).
-
-So let's sync the two up again and tell mkimage to look for coreboot
-modules at a board agnostic path, syncing it up with all other targets.
-
+Fixes: 35b909062e7b3 ("gnulib: Upgrade Gnulib and switch to bootstrap tool")
 Signed-off-by: Alexander Graf <agraf@csgraf.de>
----
- util/mkimage.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/util/mkimage.c b/util/mkimage.c
-index 37d6249f1..f1a9c9c86 100644
---- a/util/mkimage.c
-+++ b/util/mkimage.c
-@@ -553,7 +553,7 @@ static const struct grub_install_image_target_desc image_targets[] =
-     },
-     /* For coreboot versions that don't support self-relocating images. */
-     {
--      .dirname = "arm-coreboot-vexpress",
-+      .dirname = "arm-coreboot",
-       .names = { "arm-coreboot-vexpress", NULL },
-       .voidp_sizeof = 4,
-       .bigendian = 0,
-@@ -572,7 +572,7 @@ static const struct grub_install_image_target_desc image_targets[] =
-       .link_addr = 0x62000000,
-     },
-     {
--      .dirname = "arm-coreboot-veyron",
-+      .dirname = "arm-coreboot",
-       .names = { "arm-coreboot-veyron", NULL },
-       .voidp_sizeof = 4,
-       .bigendian = 0,
+---
+
+v1 -> v2:
+
+  - use local gnulib copy (saves ~3m git checkout time)
+---
+ .travis.yml | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/.travis.yml b/.travis.yml
+index 81de20fa3..6b8f97830 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -18,6 +18,7 @@ addons:
+     - python
+     - qemu-system
+     - unifont
++    - gnulib
+ 
+ env:
+   global:
+@@ -35,7 +36,11 @@ before_script:
+ script:
+   # Comments must be outside the command strings below, or the Travis parser
+   # will get confused.
+-  - ./autogen.sh
++
++  # The Ubuntu gnulib does not compile with gcc8, so only use it with the system compiler
++  - if [ ! "$CROSS_TARGETS" ]; then rm -rf gnulib; ln -s /usr/share/gnulib; fi
++  # Initialize build system
++  - ./bootstrap
+ 
+   # Build all selected GRUB targets.
+   - for target in $GRUB_TARGETS; do
 -- 
 2.16.4
 
