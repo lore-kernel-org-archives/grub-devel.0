@@ -1,25 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hM5dL-0003Ok-Gj
+	id 1hM5dL-0003Px-RS
 	for mharc-grub-devel@gnu.org; Thu, 02 May 2019 02:55:55 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:52826)
+Received: from eggs.gnu.org ([209.51.188.92]:52876)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hM5dF-0003E7-Mg
-	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:50 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hM5dH-0003EX-NO
+	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hM5dD-000523-Ow
-	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:49 -0400
-Received: from zulu616.server4you.de ([188.138.100.120]:54190)
+	(envelope-from <agraf@csgraf.de>) id 1hM5dF-00055y-Mr
+	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:51 -0400
+Received: from zulu616.server4you.de ([188.138.100.120]:54196)
 	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hM5dD-0004qv-Ht
-	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:47 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hM5dE-00051e-1C
+	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:49 -0400
 Received: from server.alex.local (x5f734459.dyn.telefonica.de [95.115.68.89])
-	by csgraf.de (Postfix) with ESMTPSA id B296C390046A
+	by csgraf.de (Postfix) with ESMTPSA id E7C333900501
 	for <grub-devel@gnu.org>; Thu,  2 May 2019 08:55:38 +0200 (CEST)
 From: Alexander Graf <agraf@csgraf.de>
 To: grub-devel@gnu.org
-Subject: [PATCH v2 4/8] travis: Fix arm coreboot test and make loop more robus
-Date: Thu,  2 May 2019 08:55:33 +0200
-Message-Id: <20190502065537.25636-5-agraf@csgraf.de>
+Subject: [PATCH v2 5/8] arm coreboot: Use common directory path
+Date: Thu,  2 May 2019 08:55:34 +0200
+Message-Id: <20190502065537.25636-6-agraf@csgraf.de>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190502065537.25636-1-agraf@csgraf.de>
 References: <20190502065537.25636-1-agraf@csgraf.de>
@@ -36,39 +36,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 May 2019 06:55:50 -0000
+X-List-Received-Date: Thu, 02 May 2019 06:55:52 -0000
 
-We missed the fact that the coreboot target did not succeed on mkimage.
-Properly abort the loop if we see a failure and fix the coreboot target
-to also indicate the board target.
+The ARM coreboot target supports multiple boards, but they are all built
+using the same object path. The only difference in target boards is done
+in mkimage to determine the load address.
+
+Currently, mkimage is looking at a board specific path
+(/usr/lib/grub/arm-coreboot-vexpress) for modules while it installs it
+at a non-specific path (/usr/lib/grub/arm-coreboot).
+
+So let's sync the two up again and tell mkimage to look for coreboot
+modules at a board agnostic path, syncing it up with all other targets.
 
 Signed-off-by: Alexander Graf <agraf@csgraf.de>
 ---
- .travis.yml | 4 ++--
+ util/mkimage.c | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.travis.yml b/.travis.yml
-index 3f23e9a72..2722f3a3a 100644
---- a/.travis.yml
-+++ b/.travis.yml
-@@ -66,7 +66,7 @@ script:
-   - echo -e "insmod echo\\ninsmod reboot\\necho hello world\\nreboot" > grub.cfg
- 
-   # Assemble images and possibly run them.
--  - for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal; done
-+  - ( for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal || exit; done )
- 
-   # Run images we know how to run.
-   - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-@@ -98,7 +98,7 @@ matrix:
-         - CROSS_TARGETS="mips64-linux"
-     - name: "arm"
-       env:
--        - GRUB_TARGETS="arm-coreboot arm-efi arm-uboot"
-+        - GRUB_TARGETS="arm-coreboot-vexpress arm-efi arm-uboot"
-         - CROSS_TARGETS="arm-linux-gnueabi"
-     - name: "arm64"
-       env:
+diff --git a/util/mkimage.c b/util/mkimage.c
+index 37d6249f1..f1a9c9c86 100644
+--- a/util/mkimage.c
++++ b/util/mkimage.c
+@@ -553,7 +553,7 @@ static const struct grub_install_image_target_desc image_targets[] =
+     },
+     /* For coreboot versions that don't support self-relocating images. */
+     {
+-      .dirname = "arm-coreboot-vexpress",
++      .dirname = "arm-coreboot",
+       .names = { "arm-coreboot-vexpress", NULL },
+       .voidp_sizeof = 4,
+       .bigendian = 0,
+@@ -572,7 +572,7 @@ static const struct grub_install_image_target_desc image_targets[] =
+       .link_addr = 0x62000000,
+     },
+     {
+-      .dirname = "arm-coreboot-veyron",
++      .dirname = "arm-coreboot",
+       .names = { "arm-coreboot-veyron", NULL },
+       .voidp_sizeof = 4,
+       .bigendian = 0,
 -- 
 2.16.4
 
