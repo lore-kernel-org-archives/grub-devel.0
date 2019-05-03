@@ -1,30 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hM5dN-0003Sz-9L
-	for mharc-grub-devel@gnu.org; Thu, 02 May 2019 02:55:57 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:52871)
+	id 1hMRYL-0003qI-Lj
+	for mharc-grub-devel@gnu.org; Fri, 03 May 2019 02:20:13 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:59961)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hM5dH-0003EU-MZ
-	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:52 -0400
+	(envelope-from <mathieu.malaterre@gmail.com>) id 1hMRYJ-0003nD-9z
+	for grub-devel@gnu.org; Fri, 03 May 2019 02:20:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hM5dE-000545-RN
-	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:51 -0400
-Received: from zulu616.server4you.de ([188.138.100.120]:54198)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hM5dD-00051f-Tm
-	for grub-devel@gnu.org; Thu, 02 May 2019 02:55:48 -0400
-Received: from server.alex.local (x5f734459.dyn.telefonica.de [95.115.68.89])
-	by csgraf.de (Postfix) with ESMTPSA id 247DB390054D
-	for <grub-devel@gnu.org>; Thu,  2 May 2019 08:55:39 +0200 (CEST)
-From: Alexander Graf <agraf@csgraf.de>
+	(envelope-from <mathieu.malaterre@gmail.com>) id 1hMRYI-0001lC-Af
+	for grub-devel@gnu.org; Fri, 03 May 2019 02:20:11 -0400
+Received: from mail-ot1-f43.google.com ([209.85.210.43]:37018)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <mathieu.malaterre@gmail.com>)
+	id 1hMRYI-0001j4-6F
+	for grub-devel@gnu.org; Fri, 03 May 2019 02:20:10 -0400
+Received: by mail-ot1-f43.google.com with SMTP id r20so4363754otg.4
+	for <grub-devel@gnu.org>; Thu, 02 May 2019 23:20:09 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to:cc;
+	bh=b9bxAhfdeOf2wpqFWq2LM5iZoN7zT4KrHZ4lYX2zCsM=;
+	b=ViULfNsC4FyWvAoKUc18TQSPxNj7ovSJMp84bNSyegrb+7vgxUOHRTfqfQvJmFL1pi
+	Aj8xjpcUv8mhcjna/LD67carninGgMAJtldXuSs06OqM2Hb6HAChAIrjO67pjV597KyV
+	3SXM+vTLAd+SrTJ4mtFcJJbX5HeMt2cP5iF1HDQYNFeCjMeSsN3YFqR1aMYLCtcD6z9c
+	irXoJNYtADvxaYpiP66xwEp70JUTMGSpVrMqtHUVJ3u8DS7f9EuW/VNpQnZ0x2Lvubnu
+	LOKulybM3fmF8WJsfhYdp0UGTbAHYX38v4YJ8S2mKJ10jkovLYMhdczT6CqkolU+Jxar
+	bPbw==
+X-Gm-Message-State: APjAAAW8jojfmh1lw3jV3gL3U5hQFc6kD+3jAIuugU3GaKaw/aGSIijl
+	ITwnj5bv/h3Zclh7Rs2UaNCz6BWoo+kFcC9isAtGymRy
+X-Google-Smtp-Source: APXvYqwOIEeHzwBQhHA6GBxe1YtMq4UX6eY9YeWOmDjSrgUTI+WLO1c5rVO07fqvQlpz5XIa7xSYURa312SmBNXUX5g=
+X-Received: by 2002:a05:6830:b:: with SMTP id
+	c11mr5033599otp.281.1556864408328; 
+	Thu, 02 May 2019 23:20:08 -0700 (PDT)
+MIME-Version: 1.0
+From: Mathieu Malaterre <malat@debian.org>
+Date: Fri, 3 May 2019 08:19:57 +0200
+Message-ID: <CA+7wUszRX-vYrTyxSYSPfyaE=+s8GX8wi=TbE5uewq45xSVZCw@mail.gmail.com>
+Subject: Extend grub-ofpathname to behaves like yaboot/ofpath on PowerPC system
 To: grub-devel@gnu.org
-Subject: [PATCH v2 6/8] travis: Add smoke tests for arm and aarch64
-Date: Thu,  2 May 2019 08:55:35 +0200
-Message-Id: <20190502065537.25636-7-agraf@csgraf.de>
-X-Mailer: git-send-email 2.16.4
-In-Reply-To: <20190502065537.25636-1-agraf@csgraf.de>
-References: <20190502065537.25636-1-agraf@csgraf.de>
+Cc: Frank Scheiner <frank.scheiner@web.de>, 
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 188.138.100.120
+	[fuzzy]
+X-Received-From: 209.85.210.43
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -36,54 +54,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 May 2019 06:55:52 -0000
+X-List-Received-Date: Fri, 03 May 2019 06:20:12 -0000
 
-We've had an arm regression in grub recently where grub would not even
-be able to boot up anymore. So let's include arm and aarch64 in our
-simple "hello world" smoke tests as well.
+Dear grub developers,
 
-For OVMF on ARM to work, we need a newer version of QEMU, add a PPA
-dependency for it.
+We are looking to extend grub-ofpathname so that it also handles
+PowerPC system such as PowerMac with a limited OpenFirmware
+implementation[1]. In particular the following patch has been found to
+produce an output compatible with such system [2].
 
-Signed-off-by: Alexander Graf <agraf@csgraf.de>
----
- .travis.yml | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+While we understand that components of a path are in this general form:
 
-diff --git a/.travis.yml b/.travis.yml
-index 2722f3a3a..8571d9f1c 100644
---- a/.travis.yml
-+++ b/.travis.yml
-@@ -11,6 +11,8 @@ language: c
- 
- addons:
-   apt:
-+    sources:
-+    - sourceline: 'ppa:jacob/virtualisation'
-     packages:
-     - libsdl1.2-dev
-     - lzop
-@@ -32,6 +34,8 @@ before_script:
-   - for i in $CROSS_TARGETS; do
-         ( cd /tmp/cross; wget -t 3 -O - https://mirrors.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.1.0/x86_64-gcc-8.1.0-nolibc-$i.tar.xz | tar xJ );
-     done
-+  - if [[ "$GRUB_TARGETS" == *"arm64-efi"* ]]; then wget http://snapshots.linaro.org/components/kernel/leg-virt-tianocore-edk2-upstream/3525/QEMU-AARCH64/RELEASE_GCC5/QEMU_EFI.fd -O QEMU_EFI.aarch64.fd; fi
-+  - if [[ "$GRUB_TARGETS" == *"arm-efi"* ]]; then wget http://snapshots.linaro.org/components/kernel/leg-virt-tianocore-edk2-upstream/3525/QEMU-ARM/RELEASE_GCC5/QEMU_EFI.fd -O QEMU_EFI.arm.fd; fi
- 
- script:
-   # Comments must be outside the command strings below, or the Travis parser
-@@ -69,7 +73,9 @@ script:
-   - ( for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal || exit; done )
- 
-   # Run images we know how to run.
--  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-+  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64                          -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-+  - if [[ "$GRUB_TARGETS" == *"arm64-efi"* ]];  then qemu-system-aarch64 -M virt -cpu cortex-a57 -bios QEMU_EFI.aarch64.fd     -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-arm64-efi  | tee grub.log && grep "hello world" grub.log; fi
-+  - if [[ "$GRUB_TARGETS" == *"arm-efi"* ]];    then qemu-system-arm     -M virt -cpu cortex-a15 -bios QEMU_EFI.arm.fd         -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-arm-efi    | tee grub.log && grep "hello world" grub.log; fi
- 
- matrix:
-   include:
--- 
-2.16.4
+<name>@<address>:<arguments>
 
+We also do understand that name can be safely omitted as the device is
+actually getting located by
+its address. Therefore, these two paths refer to the same device:
+
+/pci@f4000000/ata-6@d/disk@0:b
+
+/@f4000000/@d/@0:b
+
+However for the PowerMac we tested it on, only the second form has
+been found to be accepted.
+
+How best should we provide you with a patch (the current one is kind
+of a hack)? Should we extend grub-ofpathname to take a new parameter
+(eg. `--omit-names`) and decide to print or not the name, would that
+be acceptable ?
+
+Comments very welcome,
+
+[1] https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=916864
+[2] https://bugs.debian.org/cgi-bin/bugreport.cgi?att=1;bug=916864;filename=powerpc.patch;msg=5
 
