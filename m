@@ -1,91 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hMT4v-0006A6-5x
-	for mharc-grub-devel@gnu.org; Fri, 03 May 2019 03:57:57 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:49784)
+	id 1hMxaD-0004Mt-IU
+	for mharc-grub-devel@gnu.org; Sat, 04 May 2019 12:32:17 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:46696)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hMT4s-00069q-Tj
-	for grub-devel@gnu.org; Fri, 03 May 2019 03:57:55 -0400
+	(envelope-from <jacob.kroon@gmail.com>) id 1hMxaB-0004Li-OC
+	for grub-devel@gnu.org; Sat, 04 May 2019 12:32:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hMT4r-0006nt-Tn
-	for grub-devel@gnu.org; Fri, 03 May 2019 03:57:54 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:32923)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hMT4r-0006lf-NH
-	for grub-devel@gnu.org; Fri, 03 May 2019 03:57:53 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hMT4n-000VvH-Dk>; Fri, 03 May 2019 09:57:49 +0200
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hMT4n-002nm5-85>; Fri, 03 May 2019 09:57:49 +0200
-Subject: Re: Extend grub-ofpathname to behaves like yaboot/ofpath on PowerPC
-	system
-To: Mathieu Malaterre <malat@debian.org>, grub-devel@gnu.org
-Cc: Frank Scheiner <frank.scheiner@web.de>
-References: <CA+7wUszRX-vYrTyxSYSPfyaE=+s8GX8wi=TbE5uewq45xSVZCw@mail.gmail.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <15f48fca-354c-0a32-5aa1-5fecac2df441@physik.fu-berlin.de>
-Date: Fri, 3 May 2019 09:57:48 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
+	(envelope-from <jacob.kroon@gmail.com>) id 1hMxa9-0001OL-Ra
+	for grub-devel@gnu.org; Sat, 04 May 2019 12:32:15 -0400
+Received: from mail-lj1-x241.google.com ([2a00:1450:4864:20::241]:35923)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <jacob.kroon@gmail.com>)
+	id 1hMxa8-0001IL-Gg
+	for grub-devel@gnu.org; Sat, 04 May 2019 12:32:13 -0400
+Received: by mail-lj1-x241.google.com with SMTP id y8so7490609ljd.3
+	for <grub-devel@gnu.org>; Sat, 04 May 2019 09:32:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=from:to:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=FWQlaHg40YOb4SpNKRfh4ONl7f7ve8AprhRRqyJcbcY=;
+	b=ZyGNlYNbnoZEjFEIygqfsKDhULLJ2daHNLgqLf2algaX3MEGzom+i4sMQliXwhdend
+	eK94GlcGm5ObPGZI2/MVXteZFj+NTVtNBhplzGgA7aOy1C60IdbaAh6moDh91qqHN0bN
+	BNW6I3cAmy+hQiweiD4QtASsvhvqNFSW7n64qcY7S0KCTJEkKxrOKJLBYZYjLneJF4Ic
+	OV0kCAFY9rH/PXEzqLojU1hy0qFYzU2S5sbCdHXrpDgbBzPkfdZNzOUXpLwkmDU6nF/T
+	2Z3csn4RntKzypgzeJm5ZiYASi9lbTAorkHblhVoFud1dvbQDlMFG9xbj1sxxD1XhIg+
+	RDuQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:from:to:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=FWQlaHg40YOb4SpNKRfh4ONl7f7ve8AprhRRqyJcbcY=;
+	b=HUWDcacGcyB4XJ7nic4hhOh/JR8DkhbTLafU1t23OYO0rkf56qPh4RThnqc0CNUmrX
+	NfssX1Asd2AlbGLhW9NRquWcgXmX3yxrU65q6WNaJagph/l/3d9Km8wV5NvQdg1TX1zm
+	HN7i3sMRWCpO5iWBkj2Bq65hM5JjhXFtYZZJYZaGe7ScVUX1mHCxcdRUrRoSvFAQx/1v
+	AJ7OESDAQVPXZ6tlvJIEa1kRaZwAVeIYyFMMNeh2n5Fygydx2f1iJUUSkM9pU01FsrNZ
+	y/zuag51bblyISaLnHdcP+oO8CSgR4W575MUGOL1fV3hbRGflPhM0ix7Iz0NP/pupLh6
+	v/2w==
+X-Gm-Message-State: APjAAAWXVLMVffsthZiywGdt4S4tse4t96lBmxKB52i92E0bw1YwPhMF
+	+so7IJHIQ2CrqS+gnDBEW+zFyLpv
+X-Google-Smtp-Source: APXvYqzeBnWKg20qke96agELk1C+hqJB0eWgdQ8IkWBIBvU0VqXfhLT0NAtPGyN0e4ll6TfoRpmK2g==
+X-Received: by 2002:a2e:1f02:: with SMTP id f2mr8502080ljf.86.1556987528491;
+	Sat, 04 May 2019 09:32:08 -0700 (PDT)
+Received: from localhost.localdomain (37-247-29-68.customers.ownit.se.
+	[37.247.29.68])
+	by smtp.gmail.com with ESMTPSA id r5sm1119769ljh.27.2019.05.04.09.32.07
+	for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Sat, 04 May 2019 09:32:07 -0700 (PDT)
+From: Jacob Kroon <jacob.kroon@gmail.com>
+To: grub-devel@gnu.org
+Subject: [RFC][PATCH] probe: Support probing for gpt partition uuid with -q
+Date: Sat,  4 May 2019 18:31:35 +0200
+Message-Id: <20190504163135.18437-1-jacob.kroon@gmail.com>
+X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
-In-Reply-To: <CA+7wUszRX-vYrTyxSYSPfyaE=+s8GX8wi=TbE5uewq45xSVZCw@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::241
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -97,48 +69,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 May 2019 07:57:56 -0000
+X-List-Received-Date: Sat, 04 May 2019 16:32:16 -0000
 
-Hi Mathieu!
+Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
+---
+ grub-core/commands/probe.c | 13 +++++++++++++
+ grub-core/partmap/gpt.c    |  7 +++++++
+ include/grub/partition.h   |  3 +++
+ 3 files changed, 23 insertions(+)
 
-On 5/3/19 8:19 AM, Mathieu Malaterre wrote:
-> We are looking to extend grub-ofpathname so that it also handles
-> PowerPC system such as PowerMac with a limited OpenFirmware
-> implementation[1]. In particular the following patch has been found to
-> produce an output compatible with such system [2].
-> 
-> While we understand that components of a path are in this general form:
-> 
-> <name>@<address>:<arguments>
-> 
-> We also do understand that name can be safely omitted as the device is
-> actually getting located by
-> its address. Therefore, these two paths refer to the same device:
-> 
-> /pci@f4000000/ata-6@d/disk@0:b
-> 
-> /@f4000000/@d/@0:b
-> 
-> However for the PowerMac we tested it on, only the second form has
-> been found to be accepted.
-
-Thanks for the detailed explanation and for investigating this! Much
-appreciated.
-
-> How best should we provide you with a patch (the current one is kind
-> of a hack)? Should we extend grub-ofpathname to take a new parameter
-> (eg. `--omit-names`) and decide to print or not the name, would that
-> be acceptable ?
-
-This sounds like a very reasonable approach. Let's use either that or
-maybe query OpenFirmware whether we're running on a PowerMac, if that's
-somehow possible.
-
-Adrian
-
+diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
+index 95d272287..626ed705c 100644
+--- a/grub-core/commands/probe.c
++++ b/grub-core/commands/probe.c
+@@ -45,6 +45,7 @@ static const struct grub_arg_option options[] =
+     {"fs",		'f', 0, N_("Determine filesystem type."), 0, 0},
+     {"fs-uuid",		'u', 0, N_("Determine filesystem UUID."), 0, 0},
+     {"label",		'l', 0, N_("Determine filesystem label."), 0, 0},
++    {"partuuid",	'q', 0, N_("Determine partition PARTUUID."), 0, 0},
+     {0, 0, 0, 0, 0, 0}
+   };
+ 
+@@ -154,6 +155,18 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, char **args)
+       grub_device_close (dev);
+       return GRUB_ERR_NONE;
+     }
++  if (state[6].set)
++    {
++      const char *val = "none";
++      if (dev->disk && dev->disk->partition)
++	val = dev->disk->partition->partuuid;
++      if (state[0].set)
++	grub_env_set (state[0].arg, val);
++      else
++	grub_printf ("%s", val);
++      grub_device_close (dev);
++      return GRUB_ERR_NONE;
++    }
+   grub_device_close (dev);
+   return grub_error (GRUB_ERR_BAD_ARGUMENT, "unrecognised target");
+ }
+diff --git a/grub-core/partmap/gpt.c b/grub-core/partmap/gpt.c
+index 103f6796f..66f4c23fb 100644
+--- a/grub-core/partmap/gpt.c
++++ b/grub-core/partmap/gpt.c
+@@ -108,6 +108,13 @@ grub_gpt_partition_map_iterate (grub_disk_t disk,
+ 	  part.index = last_offset;
+ 	  part.partmap = &grub_gpt_partition_map;
+ 	  part.parent = disk->partition;
++	  grub_gpt_part_guid_t *guid = &entry.guid;
++	  grub_snprintf(part.partuuid, sizeof(part.partuuid),
++			"%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
++			guid->data1, guid->data2, guid->data3, guid->data4[0],
++			guid->data4[1], guid->data4[2], guid->data4[3],
++			guid->data4[4], guid->data4[5], guid->data4[6],
++			guid->data4[7]);
+ 
+ 	  grub_dprintf ("gpt", "GPT entry %d: start=%lld, length=%lld\n", i,
+ 			(unsigned long long) part.start,
+diff --git a/include/grub/partition.h b/include/grub/partition.h
+index 7adb7ec6e..c4dc31d15 100644
+--- a/include/grub/partition.h
++++ b/include/grub/partition.h
+@@ -78,6 +78,9 @@ struct grub_partition
+   /* The index of this partition in the partition table.  */
+   int index;
+ 
++  /* The partition uuid.  */
++  char partuuid[37];
++
+   /* Parent partition (physically contains this partition).  */
+   struct grub_partition *parent;
+ 
 -- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+2.20.1
+
 
