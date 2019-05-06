@@ -1,83 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hNbJV-0006Pw-CK
-	for mharc-grub-devel@gnu.org; Mon, 06 May 2019 06:57:41 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:58097)
+	id 1hNhDI-0003q0-4g
+	for mharc-grub-devel@gnu.org; Mon, 06 May 2019 13:15:40 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:33114)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1hNbJS-0006PL-TI
-	for grub-devel@gnu.org; Mon, 06 May 2019 06:57:39 -0400
+	(envelope-from <neil@nmacleod.com>) id 1hNhDF-0003o4-DD
+	for grub-devel@gnu.org; Mon, 06 May 2019 13:15:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <daniel.kiper@oracle.com>) id 1hNbJR-0002g1-WC
-	for grub-devel@gnu.org; Mon, 06 May 2019 06:57:38 -0400
-Received: from aserp2130.oracle.com ([141.146.126.79]:38184)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
-	id 1hNbJR-0002dy-P9
-	for grub-devel@gnu.org; Mon, 06 May 2019 06:57:37 -0400
-Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
-	by aserp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x46ArwCr071722; Mon, 6 May 2019 10:57:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
-	h=date : from : to : cc
-	: subject : message-id : references : mime-version : content-type :
-	in-reply-to; s=corp-2018-07-02;
-	bh=CHV5vRCM2Ovh41e56zQ/aYHRBI4gDuAJGuCQyH5pVZ4=;
-	b=a309iLKM7iZLH0swhDd7p9gbKspeqGEKw7bzxuCXJUHduQmuljni9Pj9Hx6QdpWG4v3c
-	V/9cXqBvTdEwYqnvrCQXc5x6q84uQoCGlgIqVfNWSZ8iSvMpgYCuLua/vurRU+6bBqkW
-	R+xLbRZKvOhfB4vrj+zK9oAOE8OTMNgM0UpfKPdep3MNY+dJivM1ZgyPE/RkfiVGpMxz
-	dBKNyYfm+deQbiRHj1rTP3c0JppflfTgX5oTvSeJVMtITM4XEAP6ynF0+Wrchqu9VKA+
-	vmxy1R/hXOsPsGwsZBS70UUeU2m8MReo/1gMckGK3A6z39CuThNMkO/2qvwsoQdkaa/C
-	GQ== 
-Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
-	by aserp2130.oracle.com with ESMTP id 2s94b5nrsv-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 06 May 2019 10:57:22 +0000
-Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
-	by userp3030.oracle.com (8.16.0.27/8.16.0.27) with SMTP id
-	x46ArxtY052916; Mon, 6 May 2019 10:55:22 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
-	by userp3030.oracle.com with ESMTP id 2sagyta312-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Mon, 06 May 2019 10:55:21 +0000
-Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
-	by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x46AtIRf004243;
-	Mon, 6 May 2019 10:55:18 GMT
-Received: from tomti.i.net-space.pl (/10.175.191.118)
-	by default (Oracle Beehive Gateway v4.0)
-	with ESMTP ; Mon, 06 May 2019 03:55:17 -0700
-Date: Mon, 6 May 2019 12:55:13 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Leif Lindholm <leif.lindholm@linaro.org>
-Cc: Alexander Graf <agraf@csgraf.de>, grub-devel@gnu.org,
-	Heinrich Schuchardt <xypron.glpk@gmx.de>,
-	Julien ROBIN <julien.robin28@free.fr>,
-	Steve McIntyre <steve@einval.com>, Colin Watson <cjwatson@ubuntu.com>
-Subject: Re: [PATCH v2 0/2] Fix fallout from 4k section alignment patch
-Message-ID: <20190506105513.ogrovbaqti5o2pcm@tomti.i.net-space.pl>
-References: <20190430204357.25059-1-agraf@csgraf.de>
-	<20190501162400.isn2zpcvh5s7wk2o@bivouac.eciton.net>
+	(envelope-from <neil@nmacleod.com>) id 1hNhDE-0002mV-AG
+	for grub-devel@gnu.org; Mon, 06 May 2019 13:15:37 -0400
+Received: from mail-it1-x141.google.com ([2607:f8b0:4864:20::141]:50369)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <neil@nmacleod.com>) id 1hNhDD-0002kz-TC
+	for grub-devel@gnu.org; Mon, 06 May 2019 13:15:36 -0400
+Received: by mail-it1-x141.google.com with SMTP id q14so21606903itk.0
+	for <grub-devel@gnu.org>; Mon, 06 May 2019 10:15:34 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=nmacleod-com.20150623.gappssmtp.com; s=20150623;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=NnwWZjbHqELoSf6t6tRaJ4Pf5w9f/stXFDgy3K/4cAc=;
+	b=duh8q6HxTo5jlzs0BieXAigFXFpVelM29hPfmLkzRndyERBfqltK96OkDYptfRbG9e
+	alBeoC1y+8DS3qRH/vMvmwkMDLCttOpcA4R3OXtTe8HrAXiQPK60Gt4LA6Xkc9VdPCoG
+	JZksozAW7JjZjBII7/Dn9d7u6LO1IZGYFJzIloDkwwOugKEF3ljKSbmKEI6ZStR87yQG
+	uQpLkvu4Y1g93EjtWkchzi1ZklUvu5FGEHWU0x16GB5JfD38YQi4SMBomIvMkRE2bXMD
+	aTfkXXejmlCUhnfCdmRM98E5pYimzjPDu2Wyf/rPl4I5kCoU9pEP5udgdQ4sDQfvgIYE
+	gLtQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=NnwWZjbHqELoSf6t6tRaJ4Pf5w9f/stXFDgy3K/4cAc=;
+	b=txsXpl4gxFjMNpWrHTfrkbp+Y4roFq3dveq67JbY/Ge45eakqlPKj3qXPU4TZEUwYB
+	hVN41oBrEpeDKEZA4fj+F/+GCst2YY0KiLc08H6YpSb6SKs4K77GfGF8A7+DFP3KGfmx
+	9p7NYM8PrJvHCneI+nGXFil496daVz1l+65Ww/AUK26AyEIQGBp0sGkCQg5TnkznO1rN
+	j7S4B6FgO37kUzN6rarmmmf6YsEt30dvyvzqLIxcJvjVrpZ3CDhC/4uCYPlXIVmTxxcE
+	S5w+XRPsZmF7LC940LXW0GjpISGZxP24LX9YiQNEYyzhrN+U+eqINiDGmYYV1scaWn2o
+	iAqw==
+X-Gm-Message-State: APjAAAUOQt4/UXIaCAuRoBx78nmNfjMY2AXdmw8TWrqbS8g8IJYC4y0P
+	mTx31uVKeXfvpujKMNddRcUsGceypRuoSEzotdwS1+8nqr4=
+X-Google-Smtp-Source: APXvYqwfXwullV4VmsYgqYiySotsdUzD0TTZl5WHLsCqfGCrJw2QVQ7yxZ55z6AIQHWPoOuSEstLZAN7Fgf6ip9HKQk=
+X-Received: by 2002:a24:610b:: with SMTP id s11mr16799737itc.156.1557162933751;
+	Mon, 06 May 2019 10:15:33 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20190501162400.isn2zpcvh5s7wk2o@bivouac.eciton.net>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9248
-	signatures=668686
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
-	malwarescore=0
-	phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=896
-	adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
-	engine=8.0.1-1810050000 definitions=main-1905060096
-X-Proofpoint-Virus-Version: vendor=nai engine=5900 definitions=9248
-	signatures=668686
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
-	priorityscore=1501 malwarescore=0
-	suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
-	lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=929
-	adultscore=0
-	classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
-	definitions=main-1905060096
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 141.146.126.79
+From: Neil MacLeod <neil@nmacleod.com>
+Date: Mon, 6 May 2019 18:15:18 +0100
+Message-ID: <CAFbqK8kGy1RuMOBMsqRRiOjX-eVYfru7WKyV27p+MqNpBAxWZQ@mail.gmail.com>
+Subject: gcc9.1 and f2fs
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4864:20::141
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -89,29 +60,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 May 2019 10:57:39 -0000
+X-List-Received-Date: Mon, 06 May 2019 17:15:38 -0000
 
-On Wed, May 01, 2019 at 05:24:00PM +0100, Leif Lindholm wrote:
-> On Tue, Apr 30, 2019 at 10:43:55PM +0200, Alexander Graf wrote:
-> > Commit a51f953f4ee87 ("mkimage: Align efi sections on 4k boundary")
-> > broke ARM builds. There were 2 reasons for that:
-> >
-> >   1) An NX bug that was lingering forever in the code base and only got
-> > triggered because of the change
-> >
-> >   2) A missing adjustment in the original patch
-> >
-> > This patch set fixes both issues, making 32bit ARM targets for UEFI
-> > fully functional again for me.
->
-> This looks good to me.
-> Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
-> Tested-by: Leif Lindholm <leif.lindholm@linaro.org>
+With the latest grub HEAD (620857c4dccb8f0548cdb855f6b2f46ebea3919e)
+I'm getting the following compilation error with gcc-9.1:
 
-Pushed! Thanks guys for fixing that.
+/home/ubuntu/projects/LibreELEC.tv/build.LibreELEC-Generic.x86_64-9.1-devel/toolchain/bin/x86_64-libreelec-linux-gnu-gcc
+-DHAVE_CONFIG_H -I.  -Wall -W -DGRUB_UTIL=1 -D_FILE_OFFSET_BITS=64
+-I./include -DGRUB_FILE=\"grub-core/fs/xfs.c\" -I. -I. -I. -I.
+-I./include -I./include -I./grub-core/lib/libgcrypt-grub/src/
+-I./grub-core/lib/minilzo -I./grub-core/lib/xzembed
+-I./grub-core/lib/zstd -DMINILZO_HAVE_CONFIG_H -D_FILE_OFFSET_BITS=64
+-fno-builtin-gettext -Wall -W -Wshadow -Wpointer-arith -Wundef
+-Wchar-subscripts -Wcomment -Wdeprecated-declarations
+-Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal
+-Wformat-extra-args -Wformat-security -Wformat-y2k -Wimplicit
+-Wimplicit-function-declaration -Wimplicit-int -Wmain -Wmissing-braces
+-Wmissing-format-attribute -Wmultichar -Wparentheses -Wreturn-type
+-Wsequence-point -Wshadow -Wsign-compare -Wswitch -Wtrigraphs
+-Wunknown-pragmas -Wunused -Wunused-function -Wunused-label
+-Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings
+-Wnested-externs -Wstrict-prototypes -Wcast-align  -Wextra
+-Wattributes -Wendif-labels -Winit-self -Wint-to-pointer-cast
+-Winvalid-pch -Wmissing-field-initializers -Wnonnull -Woverflow -Wvla
+-Wpointer-to-int-cast -Wstrict-aliasing -Wvariadic-macros
+-Wvolatile-register-var -Wpointer-sign -Wmissing-include-dirs
+-Wmissing-prototypes -Wmissing-declarations -Wformat=2 -Werror
+-fno-builtin -Wno-undef
+-I/home/ubuntu/projects/LibreELEC.tv/build.LibreELEC-Generic.x86_64-9.1-devel/toolchain/x86_64-libreelec-linux-gnu/sysroot/usr/include
+-fomit-frame-pointer -D_FILE_OFFSET_BITS=64 -MT
+grub-core/fs/libgrubmods_a-xfs.o -MD -MP -MF
+grub-core/fs/.deps-util/libgrubmods_a-xfs.Tpo -c -o
+grub-core/fs/libgrubmods_a-xfs.o `test -f 'grub-core/fs/xfs.c' || echo
+'./'`grub-core/fs/xfs.c
+grub-core/fs/f2fs.c: In function 'grub_f2fs_label':
+grub-core/fs/f2fs.c:1248:60: error: taking address of packed member of
+'struct grub_f2fs_superblock' may result in an unaligned pointer value
+[-Werror=address-of-packed-member]
+ 1248 |     *label = (char *) grub_f2fs_utf16_to_utf8
+(data->sblock.volume_name);
+      |                                                ~~~~~~~~~~~~^~~~~~~~~~~~
+cc1: all warnings being treated as errors
+make[3]: *** [Makefile:6943: grub-core/fs/libgrubmods_a-f2fs.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
 
-Daniel
+Does anyone have a patch?
 
-PS I am back from vacation. I will try to reply for all lingering
-   emails by the end of this week.
+Full build log: http://ix.io/1Iet
+
+Many thanks!
+Neil
 
