@@ -1,62 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hOB5d-0003Dz-Qs
-	for mharc-grub-devel@gnu.org; Tue, 07 May 2019 21:09:45 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:51540)
+	id 1hOGQq-00029X-Af
+	for mharc-grub-devel@gnu.org; Wed, 08 May 2019 02:52:00 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:47038)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <neil@nmacleod.com>) id 1hOB5b-0003Db-AU
-	for grub-devel@gnu.org; Tue, 07 May 2019 21:09:44 -0400
+	(envelope-from <jacob.kroon@gmail.com>) id 1hOGQn-000296-CZ
+	for grub-devel@gnu.org; Wed, 08 May 2019 02:51:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <neil@nmacleod.com>) id 1hOB5Y-00075s-8w
-	for grub-devel@gnu.org; Tue, 07 May 2019 21:09:42 -0400
-Received: from mail-it1-x143.google.com ([2607:f8b0:4864:20::143]:39074)
+	(envelope-from <jacob.kroon@gmail.com>) id 1hOGQm-0001LY-El
+	for grub-devel@gnu.org; Wed, 08 May 2019 02:51:57 -0400
+Received: from mail-lj1-x244.google.com ([2a00:1450:4864:20::244]:39666)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <neil@nmacleod.com>) id 1hOB5W-0006le-8L
-	for grub-devel@gnu.org; Tue, 07 May 2019 21:09:38 -0400
-Received: by mail-it1-x143.google.com with SMTP id m186so1310538itd.4
-	for <grub-devel@gnu.org>; Tue, 07 May 2019 18:09:36 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=nmacleod-com.20150623.gappssmtp.com; s=20150623;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=qGjRLRtScGyO+7+lS8wHkSu1GcyS0O7yO5OPXK9EAXc=;
-	b=szClwVodtJVBnQECXZunkJElJd6Lb6HYZwfHneo2J7TA08w0OME4hkmrEMsQkZlsxe
-	p/4GQLjglfUg6uMtIgjWEYqwiWbvzua5mevjRtYxHqmtoFmMHX/22tG0OOvQLjI1KBRG
-	4jHwOOOACRKzj9lOfxqvNkdb804NWVz3zCMElKP3YAxVbsXEahqceCUfwiyV6KRG8f0A
-	nxJvDnhWb93Y68mjFDKuRo6fKpaAXLBZwlWf3sx88J7r0n77jGM+hTpr1tPlsq45F3mY
-	MTAQXhZ7hZr1/3UNiq5m/mNRYbDgX/uB9W4wYQpHM6E7LiqgMclVgJXKJWQfxepMjr1D
-	gqzg==
+	(Exim 4.71) (envelope-from <jacob.kroon@gmail.com>)
+	id 1hOGQm-0001Ky-83
+	for grub-devel@gnu.org; Wed, 08 May 2019 02:51:56 -0400
+Received: by mail-lj1-x244.google.com with SMTP id q10so16489261ljc.6
+	for <grub-devel@gnu.org>; Tue, 07 May 2019 23:51:55 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=from:to:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=7B1LqGzY7CsbJzP1/rU3J1lmQ4cOQLBmsEphE8Znrzk=;
+	b=h+SKgEHqBv/7nP2RGrjVZClx7EOLvIsNpO8GBxc/cjQenh0eDHeo3G556JnMpRDqBG
+	8c9CgAHjP+YZ2v8gIjmVixmdbjpulfUCAM0MzJCBY8QQ7BcHIVrNgqyH2yqXKfv5QXt1
+	sHQyNGvcP6gPM3FgNgiOUw6jikxnkqNDQnaP0+srhd+CyNlbdtUGtBpTpuVHvfIavHyW
+	/BTualM7ka6YOXiQkTNqyg2Kuz/ki02lRlPKE4R7wl0zwf6qDvu+m8Rt9+rswcdbMX4/
+	pCHr4rHPHsPd6PAgW/lkPtjrfy+L3PL8nYe3QKoah79JGQBRMoSlKUBV4X9m5PvIGwWs
+	tNEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=qGjRLRtScGyO+7+lS8wHkSu1GcyS0O7yO5OPXK9EAXc=;
-	b=k2RLesVyeey26fW6Eg+iP17KXjSj5k1FhHUWK4RmigPAB/bAV0JcqJh/X/tjKPwe0P
-	DGhJFPhCi8aJITQcfq4hQOTEd8ytB8T1Vi4Hvv5LRSjHJX7y23GmSzCSh2lRwQur1CVG
-	ImsvLrjkVTDj25UNkFZAH6jCGw7wO2jiilUpwK59DvUdI9kDj6uHfnjyorrBA2J4dJCg
-	Ji4ig66Ir5Q0K51NOc9Xx5pKvjpTZhCkJmgcY2OA2zxuTq6DO2FnepvbR6KMQqCSxhCz
-	J+oZpNKRZmU1wz7wv+SUM8uqfrkwwqVTed4JC6hc0rUiyn5prDSwG6rJOZSckTkXizL4
-	m9dA==
-X-Gm-Message-State: APjAAAXLlanQ1CTf4VlPCX+R4izXUEIHlzV5qVhLPL20Hyz3nWP9pcq5
-	MHPS3kGHJsW27QEvnXoGOPfqJAyDwFXs6JoouHAWj12j
-X-Google-Smtp-Source: APXvYqymA/0ocp0lSN88BOui1f4EUxo5z9U31PgeglzjwPOM3XrSTVAmFYz/2KjklcHWrkuQLDN2usPqymW+rttwNMc=
-X-Received: by 2002:a24:610b:: with SMTP id s11mr1145768itc.156.1557277775209; 
-	Tue, 07 May 2019 18:09:35 -0700 (PDT)
+	h=x-gm-message-state:from:to:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=7B1LqGzY7CsbJzP1/rU3J1lmQ4cOQLBmsEphE8Znrzk=;
+	b=CgX0ObkMUr5kVLU+VG0AaxIK1h5SeKdxYxHTfjoaP9kJfJjUmUYCHEtJ23AS7gixuI
+	rTwL+bHvqHSw0p7xlNArfPALCQBVeW1qWEExvTAhvrw5fwZ1CfSKkyfRU80TEZXuErL0
+	h4hw5ttD739JpcW947Qb+nn34Ved8Klr52UCP1VEG0w7iEH3hN6XiAFTl2YIJUdEipfl
+	VikQb0HiolgfHRXVgLtiwgU4oosLFg5z17Kuwm0f8G001CMRHSvl22DhnxbR0oKa0h8a
+	EVHHSSnTimkC/ewR2/epRTsO1eMKjdLqs5A6qhgE8dS6+FQ4GCbsk5mXJ8/eZzLn/bCo
+	hoEA==
+X-Gm-Message-State: APjAAAXXm2uQS8HH8D5DNzQ55S/154IovSXcQNGEquOOvom24kIc1lWJ
+	VoIk0vGV2glMG3+rPjyd1qFtG8bd
+X-Google-Smtp-Source: APXvYqzSFU0kM49nyI7ERp7ciFuS/OkFqz3EhiLGYTryqmp+0V/HKCMSH/CFCpfoECk3DfyYe9taNw==
+X-Received: by 2002:a2e:1445:: with SMTP id 5mr254280lju.37.1557298313777;
+	Tue, 07 May 2019 23:51:53 -0700 (PDT)
+Received: from localhost.localdomain ([213.185.29.22])
+	by smtp.gmail.com with ESMTPSA id
+	w19sm3787462lfe.23.2019.05.07.23.51.52 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Tue, 07 May 2019 23:51:52 -0700 (PDT)
+From: Jacob Kroon <jacob.kroon@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH v2] probe: Support probing for GPT partition uuid with -q
+Date: Wed,  8 May 2019 08:51:40 +0200
+Message-Id: <20190508065140.27635-1-jacob.kroon@gmail.com>
+X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
-References: <CAFbqK8kGy1RuMOBMsqRRiOjX-eVYfru7WKyV27p+MqNpBAxWZQ@mail.gmail.com>
-	<cb630a6f-4fcf-435e-c277-dae749661ba1@physik.fu-berlin.de>
-	<CAFbqK8moaFr3v=TO+Wa62=7EHz0mx6DNDAdrMC9brMKrtRFYXg@mail.gmail.com>
-	<CAFbqK8=j9VAJBysHQyrHSq3mpOCgYbEeNOmFdhSx2eEVzxNCCw@mail.gmail.com>
-	<CAFbqK8=qbRG_3quHAjyKee6+ULMU0k1ovTt2AwSGp=gRCPaotg@mail.gmail.com>
-In-Reply-To: <CAFbqK8=qbRG_3quHAjyKee6+ULMU0k1ovTt2AwSGp=gRCPaotg@mail.gmail.com>
-From: Neil MacLeod <neil@nmacleod.com>
-Date: Wed, 8 May 2019 02:09:17 +0100
-Message-ID: <CAFbqK8=ZzNoPnSpmBDNrW8pHJEFw1+NLKxFOT1_+fOYW2b-qOw@mail.gmail.com>
-Subject: Re: gcc9.1 and f2fs
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/mixed; boundary="0000000000009bf122058855fcc3"
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4864:20::143
+X-Received-From: 2a00:1450:4864:20::244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,108 +68,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 May 2019 01:09:44 -0000
+X-List-Received-Date: Wed, 08 May 2019 06:51:58 -0000
 
---0000000000009bf122058855fcc3
-Content-Type: text/plain; charset="UTF-8"
+Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
+---
+ grub-core/commands/probe.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-Sorry, wrong patch in previous email - this is the one for grub!
+Changes since v1:
+ Read partuuid directly from disk on demand
 
-Neil
+diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
+index 95d272287..14214dbaf 100644
+--- a/grub-core/commands/probe.c
++++ b/grub-core/commands/probe.c
+@@ -24,6 +24,7 @@
+ #include <grub/device.h>
+ #include <grub/disk.h>
+ #include <grub/partition.h>
++#include <grub/gpt_partition.h>
+ #include <grub/net.h>
+ #include <grub/fs.h>
+ #include <grub/file.h>
+@@ -45,6 +46,7 @@ static const struct grub_arg_option options[] =
+     {"fs",		'f', 0, N_("Determine filesystem type."), 0, 0},
+     {"fs-uuid",		'u', 0, N_("Determine filesystem UUID."), 0, 0},
+     {"label",		'l', 0, N_("Determine filesystem label."), 0, 0},
++    {"partuuid",	'q', 0, N_("Determine GPT partition uuid."), 0, 0},
+     {0, 0, 0, 0, 0, 0}
+   };
+ 
+@@ -98,6 +100,36 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, char **args)
+       grub_device_close (dev);
+       return GRUB_ERR_NONE;
+     }
++  if (state[6].set)
++    {
++      /* AAAABBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF + null terminator */
++      char val[37] = "none";
++      if (dev->disk && dev->disk->partition &&
++	  grub_strcmp(dev->disk->partition->partmap->name, "gpt") == 0)
++	{
++	  struct grub_gpt_partentry entry;
++	  struct grub_partition *p = dev->disk->partition;
++	  grub_disk_t disk = grub_disk_open(dev->disk->name);
++	  if (!disk)
++	    return grub_errno;
++	  if (grub_disk_read(disk, p->offset, p->index, sizeof(entry), &entry))
++	    return grub_errno;
++	  grub_disk_close(disk);
++	  grub_gpt_part_guid_t *guid = &entry.guid;
++	  grub_snprintf (val, sizeof(val),
++			 "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
++			 guid->data1, guid->data2, guid->data3, guid->data4[0],
++			 guid->data4[1], guid->data4[2], guid->data4[3],
++			 guid->data4[4], guid->data4[5], guid->data4[6],
++			 guid->data4[7]);
++	}
++      if (state[0].set)
++	grub_env_set (state[0].arg, val);
++      else
++	grub_printf ("%s", val);
++      grub_device_close (dev);
++      return GRUB_ERR_NONE;
++    }
+   fs = grub_fs_probe (dev);
+   if (! fs)
+     return grub_errno;
+-- 
+2.20.1
 
-On Wed, 8 May 2019 at 01:51, Neil MacLeod <neil@nmacleod.com> wrote:
->
-> Adrian
->
-> I used the attached patch and grub is now building for me with gcc-9.1.
->
-> I've no idea if this is the right solution, but it does at least work
-> (ie. builds) which is all I require for now as I'm not personally
-> using grub in the distribution I'm building (LibreELEC) and can't
-> actually say if it works at run-time.
->
-> Many thanks
-> Neil
->
->
-> On Mon, 6 May 2019 at 20:58, Neil MacLeod <neil@nmacleod.com> wrote:
-> >
-> > Hi Adrian
-> >
-> > With your patch, grub now fails to build as follows:
-> >
-> > fs/f2fs.c: In function 'grub_f2fs_get_block':
-> > fs/f2fs.c:864:43: error: 'offset' may be used uninitialized in this
-> > function [-Werror=maybe-uninitialized]
-> >   864 |     return grub_le_to_cpu32 (inode->i_addr[offset[0]]);
-> >       |                                           ^
-> > cc1: all warnings being treated as errors
-> > make[4]: *** [Makefile:33773: fs/f2fs_module-f2fs.o] Error 1
-> >
-> > This is the last 1000 lines of the build log with your patch applied:
-> > http://ix.io/1IfE
-> >
-> > And this is the f2fs.c used for the compilation (it includes your
-> > patch): http://ix.io/1IfC
-> >
-> > Many thanks
-> > Neil
-> >
-> > On Mon, 6 May 2019 at 19:19, Neil MacLeod <neil@nmacleod.com> wrote:
-> > >
-> > > Thanks Adrian - testing with your patch now, will be another hour or
-> > > so until the build is complete (cross-compiling environment with own
-> > > toolchain etc.)
-> > >
-> > > Just a correction, I'm testing with
-> > > 4dd4ceec023111a4ccf69f8de6fa0885c6847a35 (current HEAD) - looks like I
-> > > cut & pasted a rev from a different repo in my original post!
-> > >
-> > > Regards
-> > > Neil
-> > >
-> > > On Mon, 6 May 2019 at 18:59, John Paul Adrian Glaubitz
-> > > <glaubitz@physik.fu-berlin.de> wrote:
-> > > >
-> > > > On 5/6/19 7:15 PM, Neil MacLeod wrote:
-> > > > > Does anyone have a patch?
-> > > >
-> > > > Try the attached patch.
-> > > >
-> > > > Adrian
-> > > >
-> > > > --
-> > > >  .''`.  John Paul Adrian Glaubitz
-> > > > : :' :  Debian Developer - glaubitz@debian.org
-> > > > `. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-> > > >   `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
-
---0000000000009bf122058855fcc3
-Content-Type: application/octet-stream; name="f2fs-uninitialized.patch"
-Content-Disposition: attachment; filename="f2fs-uninitialized.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <f_jveiymbi0>
-X-Attachment-Id: f_jveiymbi0
-
-RnJvbSA3MGZkODA4ZjdkNTAyMTg4YTZiZGFkZTZiNmIzNDNmYzk3ZWNmYWM5IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBNaWxob3VzZVZIIDxtaWxob3VzZVZILmdpdGh1YkBubWFjbGVv
-ZC5jb20+CkRhdGU6IFdlZCwgOCBNYXkgMjAxOSAwMTo0MjoyNyArMDEwMApTdWJqZWN0OiBbUEFU
-Q0hdIGYyZnM6IERpc2FibGUgZ2NjOSAtV21heWJlLXVuaW5pdGlhbGl6ZWQKCi0tLQogZ3J1Yi1j
-b3JlL2ZzL2YyZnMuYyB8IDkgKysrKysrKysrCiAxIGZpbGUgY2hhbmdlZCwgOSBpbnNlcnRpb25z
-KCspCgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2ZzL2YyZnMuYyBiL2dydWItY29yZS9mcy9mMmZz
-LmMKaW5kZXggNjQ0NjUzZC4uZDAzMDhmZSAxMDA2NDQKLS0tIGEvZ3J1Yi1jb3JlL2ZzL2YyZnMu
-YworKysgYi9ncnViLWNvcmUvZnMvZjJmcy5jCkBAIC04NDgsNiArODQ4LDExIEBAIGdydWJfZjJm
-c19tb3VudCAoZ3J1Yl9kaXNrX3QgZGlzaykKICAgcmV0dXJuIE5VTEw7CiB9CiAKKyNpZiBfX0dO
-VUNfXyA+PSA5CisjcHJhZ21hIEdDQyBkaWFnbm9zdGljIHB1c2gKKyNwcmFnbWEgR0NDIGRpYWdu
-b3N0aWMgaWdub3JlZCAiLVdtYXliZS11bmluaXRpYWxpemVkIgorI2VuZGlmCisKIC8qIEd1YXJh
-bnRlZSBpbmxpbmVfZGF0YSB3YXMgaGFuZGxlZCBieSBjYWxsZXIuICovCiBzdGF0aWMgZ3J1Yl9k
-aXNrX2FkZHJfdAogZ3J1Yl9mMmZzX2dldF9ibG9jayAoZ3J1Yl9mc2hlbHBfbm9kZV90IG5vZGUs
-IGdydWJfZGlza19hZGRyX3QgYmxvY2tfb2ZzKQpAQCAtODg4LDYgKzg5MywxMCBAQCBncnViX2Yy
-ZnNfZ2V0X2Jsb2NrIChncnViX2ZzaGVscF9ub2RlX3Qgbm9kZSwgZ3J1Yl9kaXNrX2FkZHJfdCBi
-bG9ja19vZnMpCiAgIHJldHVybiBibG9ja19hZGRyOwogfQogCisjaWYgX19HTlVDX18gPj0gOQor
-I3ByYWdtYSBHQ0MgZGlhZ25vc3RpYyBwb3AKKyNlbmRpZgorCiBzdGF0aWMgZ3J1Yl9zc2l6ZV90
-CiBncnViX2YyZnNfcmVhZF9maWxlIChncnViX2ZzaGVscF9ub2RlX3Qgbm9kZSwKICAgICAgICAg
-ICAgICAgICAgICAgIGdydWJfZGlza19yZWFkX2hvb2tfdCByZWFkX2hvb2ssIHZvaWQgKnJlYWRf
-aG9va19kYXRhLAotLSAKMi43LjQKCg==
---0000000000009bf122058855fcc3--
 
