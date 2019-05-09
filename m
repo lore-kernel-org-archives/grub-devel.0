@@ -1,93 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hOStp-0007ur-P4
-	for mharc-grub-devel@gnu.org; Wed, 08 May 2019 16:10:45 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:45551)
+	id 1hOpAs-0004Wv-CA
+	for mharc-grub-devel@gnu.org; Thu, 09 May 2019 15:57:50 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:34284)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hOStl-0007tH-QF
-	for grub-devel@gnu.org; Wed, 08 May 2019 16:10:42 -0400
+	(envelope-from <chris@colorremedies.com>) id 1hOpAn-0004Qb-LR
+	for grub-devel@gnu.org; Thu, 09 May 2019 15:57:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hOStk-0002or-Mh
-	for grub-devel@gnu.org; Wed, 08 May 2019 16:10:41 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:53475)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hOStk-0002jS-GA
-	for grub-devel@gnu.org; Wed, 08 May 2019 16:10:40 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hOStg-002GAT-Ar>; Wed, 08 May 2019 22:10:36 +0200
-Received: from p5b13a412.dip0.t-ipconnect.de ([91.19.164.18]
-	helo=[192.168.178.40]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hOStg-001Wvf-3e>; Wed, 08 May 2019 22:10:36 +0200
-Subject: Re: Extend grub-ofpathname to behaves like yaboot/ofpath on PowerPC
-	system
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-To: Mathieu Malaterre <malat@debian.org>, grub-devel@gnu.org
-Cc: Frank Scheiner <frank.scheiner@web.de>
-Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <CA+7wUszRX-vYrTyxSYSPfyaE=+s8GX8wi=TbE5uewq45xSVZCw@mail.gmail.com>
-	<15f48fca-354c-0a32-5aa1-5fecac2df441@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <ed50881c-af25-5949-84c6-e4772a70eb67@physik.fu-berlin.de>
-Date: Wed, 8 May 2019 22:10:35 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
+	(envelope-from <chris@colorremedies.com>) id 1hOp4i-0003QK-Ay
+	for grub-devel@gnu.org; Thu, 09 May 2019 15:51:29 -0400
+Received: from mail-lj1-x236.google.com ([2a00:1450:4864:20::236]:46188)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <chris@colorremedies.com>)
+	id 1hOp4h-0003Ns-Vh
+	for grub-devel@gnu.org; Thu, 09 May 2019 15:51:28 -0400
+Received: by mail-lj1-x236.google.com with SMTP id h21so1331379ljk.13
+	for <grub-devel@gnu.org>; Thu, 09 May 2019 12:51:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=colorremedies-com.20150623.gappssmtp.com; s=20150623;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to; 
+	bh=NVZd6LnzdVpSjyJyvUIB5oS7Rf2W4J439UlLMSsHSyk=;
+	b=jgQLQkxoo+Pqjz5Ao5ic45FncSyvg/ROwQe8ulA6o8li8Dr/X3UTlvn2wVnvYBPWXN
+	Du3LE55qys9eTvoqE3cR8ApvTJXjF5kHqsSzsjeclZiPiDSHRC78mMkpKOiBIovKudor
+	JKoYFIFD4sWqDwc65lcmn0uCCjjFk4fN14A6MPvthiv8JxXzM5BxOw92slHgQ5FG9LDd
+	Z8EWW5VlYbwM49pFFF5S61IZm5fnh1QHkUAj9bunXERhLZsvGLJHnF9n2WLuZ25sTNSS
+	YQViy5A2v7kZCctf7JoIrhXJvaIxQLDe99CgfEdr0IubfdTYkMuhRsSsk6AnSANQPWKB
+	2EWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to;
+	bh=NVZd6LnzdVpSjyJyvUIB5oS7Rf2W4J439UlLMSsHSyk=;
+	b=XSslqquWrQdvX02L1Uhwict39saykFA2hHdJqQGkl6fbU5FbsrE/K7kwb+sub5mrwD
+	LAWWAGe+QkZeLeZ0DOHnBwJGw9papTga7ge5Es5loV9MQHrUsMWYpjmrpMbpkFCoFdL4
+	keJgjUGpBsJUIJKO9aLRnuBPwZLKAcSjdGWvyWT0kLBN/1uVh8R4ar4Kp7wzD1BlCOCz
+	GHor51gHAeopxxs8bcyYmCnbSBb6Aw8AtJQ6G7Jvktx4mppsciRw0lQe7WCQEG0aG1sl
+	K3VddmGztCaOjHllmqprF21fTfEuOJHODDtXAAEd2krOQXaZoL9uXNVbFDFwGsMFBu5B
+	AEEQ==
+X-Gm-Message-State: APjAAAVm+nM2z2fBQrEjKetGF9Fad3FfM2TqLbzMcFQIReEfKZlZtvWS
+	SZ+aImCOoSPb6NBa+Wh7H460M/EbWHXjc8OOFdn35oJuzgg=
+X-Google-Smtp-Source: APXvYqxCquoV3eQC28xeZbx2Lt58ZvoaYXa2YCeY8Jvg2YLAG9UrBM1xdoKtS+euLu9bvS4AXrthZTDEXKdVHzTpeog=
+X-Received: by 2002:a2e:95c1:: with SMTP id y1mr3185982ljh.127.1557431485222; 
+	Thu, 09 May 2019 12:51:25 -0700 (PDT)
 MIME-Version: 1.0
-In-Reply-To: <15f48fca-354c-0a32-5aa1-5fecac2df441@physik.fu-berlin.de>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 91.19.164.18
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+References: <20190424203208.5kxbktos4daf2v6y@tomti.i.net-space.pl>
+	<3163677660284636776@scdbackup.webframe.org>
+	<CAEaD8JPTroOFN4utH-Tahfs1N0gsJvqvU8qSjntxNYvEHYh_Tw@mail.gmail.com>
+In-Reply-To: <CAEaD8JPTroOFN4utH-Tahfs1N0gsJvqvU8qSjntxNYvEHYh_Tw@mail.gmail.com>
+From: Chris Murphy <lists@colorremedies.com>
+Date: Thu, 9 May 2019 13:51:13 -0600
+Message-ID: <CAJCQCtTRGR6ema556gyw6_eDNjhTF6FWLPSRk7rY=GE5yNfwpg@mail.gmail.com>
+Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
+	partition
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -99,43 +67,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 08 May 2019 20:10:42 -0000
+X-List-Received-Date: Thu, 09 May 2019 19:57:46 -0000
 
-On 5/3/19 9:57 AM, John Paul Adrian Glaubitz wrote:
->> We also do understand that name can be safely omitted as the device is
->> actually getting located by
->> its address. Therefore, these two paths refer to the same device:
->>
->> /pci@f4000000/ata-6@d/disk@0:b
->>
->> /@f4000000/@d/@0:b
->>
->> However for the PowerMac we tested it on, only the second form has
->> been found to be accepted.
-> 
-> Thanks for the detailed explanation and for investigating this! Much
-> appreciated.
-> 
->> How best should we provide you with a patch (the current one is kind
->> of a hack)? Should we extend grub-ofpathname to take a new parameter
->> (eg. `--omit-names`) and decide to print or not the name, would that
->> be acceptable ?
-> 
-> This sounds like a very reasonable approach. Let's use either that or
-> maybe query OpenFirmware whether we're running on a PowerMac, if that's
-> somehow possible.
+On Tue, Apr 30, 2019 at 5:43 PM Vladimir 'phcoder' Serbinenko
+<phcoder@gmail.com> wrote:
+>
+> There is an easy way to check if -k can be used always: have a look at windows install CD/DVD. If it doesn't have partion table then we can drop it as well.
 
-Any comments from Daniel or Vladimir? Would be great to get this fixed
-before the 2.04 release comes out. GRUB itself works perfectly fine on
-PowerMacs but due to the grub-ofpathname tool being unreliable, we currently
-need to rely on external tools to determine the proper open firmware device
-path.
+I think there's no partition whatsoever, plain UDF. I have a Microsoft
+produced (not OEM) Windows 10 ISO.
 
-Adrian
+blkid:
+/dev/loop0: UUID="5d9a00004d532055" LABEL="CCCOMA_X64FRE_EN-US_DV9" TYPE="udf"
+
+mount
+/dev/loop0 on /mnt/iso type udf (ro,relatime,utf8)
+
+dmesg
+[1277852.561098] UDF-fs: warning (device loop0): udf_load_vrs: No anchor found
+[1277852.566766] UDF-fs: Scanning with blocksize 512 failed
+[1277852.573609] UDF-fs: warning (device loop0): udf_load_vrs: No anchor found
+[1277852.579255] UDF-fs: Scanning with blocksize 1024 failed
+[1277852.585615] UDF-fs: INFO Mounting volume 'UDF Volume', timestamp
+2018/04/13 00:00 (1000)
+
+So it's a 2048 byte block size (expected) optical image.
+
+sudo dd if=/dev/loop0 bs=1M count=4 2>/dev/null | hexdump -C >
+win10-4M-hexdump.txt
+
+That file as win10-4M-hexdump.txt.tbz can be located here for a little
+while; if more than the first 4 MiB are needed, let me know.
+https://drive.google.com/open?id=1JgPv8EBHDn5A7hTEwewGK1MuFHvHbJnr
+
+
 
 -- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Chris Murphy
 
