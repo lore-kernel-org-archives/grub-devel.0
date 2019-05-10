@@ -1,69 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hP45L-0006Xs-3r
-	for mharc-grub-devel@gnu.org; Fri, 10 May 2019 07:53:07 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:42253)
+	id 1hP4HC-0003Rr-P3
+	for mharc-grub-devel@gnu.org; Fri, 10 May 2019 08:05:22 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:44310)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <didier@slint.fr>) id 1hP45I-0006Xe-7D
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:53:05 -0400
+	(envelope-from <jacob.kroon@gmail.com>) id 1hP4HA-0003RL-9O
+	for grub-devel@gnu.org; Fri, 10 May 2019 08:05:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <didier@slint.fr>) id 1hP45H-00065X-6b
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:53:04 -0400
-Received: from many.o2switch.cloud ([109.234.163.77]:46043)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <didier@slint.fr>) id 1hP45G-0005lC-Mw
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:53:03 -0400
-X-MailPropre-MailScanner-From: didier@slint.fr
-X-MailPropre-MailScanner-SpamCheck: not spam, SpamAssassin (not cached,
-	score=0.2, required 5, autolearn=disabled, DKIM_INVALID 0.10,
-	DKIM_SIGNED 0.10)
-X-MailPropre-MailScanner: Not scanned: please contact your Internet E-Mail
-	Service Provider for details
-X-MailPropre-MailScanner-ID: 27DAE100824.A522C
-X-MailPropre-MailScanner-Information: Please contact the ISP for more
-	information
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=slint.fr;
-	s=default;
-	h=Content-Transfer-Encoding:Content-Type:In-Reply-To:MIME-Version
-	:Date:Message-ID:From:References:Cc:To:Subject:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
-	List-Post:List-Owner:List-Archive;
-	bh=xrdlTScEmWPKbtQyeVjBbJ18cL8t3VL0cse52UNuqLY=;
-	b=q3gXqDtl+eflGBVc7nzl1izZKE
-	qrhJ/00IYCI1ylF3vzr9qYlinyT+0n4lRjIIHFFPbilAv/gXxUItH49Y/DUocoCpSkfDrRFEE4bEB
-	+lTd1GHQXuYUC1/a8B3nCsizO4Q0NXzXrH6TIiynaZYd0WV8uGNpoWvL/q8mzGe5eRZY=; 
-Subject: Re: [PATCH] video: skip 'text' gfxpayload if not supported, to
-	fallback to default
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <dkiper@net-space.pl>,
-	Mathieu Trudel-Lapierre <mathieu.tl@gmail.com>
-Cc: Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>
-References: <20190429175702.4010-1-mathieu.trudel-lapierre@canonical.com>
-	<20190510113849.uqz2x6uhjsvkbn3l@tomti.i.net-space.pl>
-From: Didier Spaier <didier@slint.fr>
-Openpgp: preference=signencrypt
-Message-ID: <0611a659-ed7c-a176-26fd-fd08067ce1af@slint.fr>
-Date: Fri, 10 May 2019 13:52:08 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
+	(envelope-from <jacob.kroon@gmail.com>) id 1hP4H9-0007B2-8J
+	for grub-devel@gnu.org; Fri, 10 May 2019 08:05:20 -0400
+Received: from mail-lf1-x141.google.com ([2a00:1450:4864:20::141]:43165)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <jacob.kroon@gmail.com>)
+	id 1hP4H9-0007AO-0W
+	for grub-devel@gnu.org; Fri, 10 May 2019 08:05:19 -0400
+Received: by mail-lf1-x141.google.com with SMTP id u27so3945216lfg.10
+	for <grub-devel@gnu.org>; Fri, 10 May 2019 05:05:18 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=from:to:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=vIyzSO9ViCrAYAjBgV2Qam9ajhXjNOKgs8Quf1cWcK0=;
+	b=Hiksg/rVj5cXntQwFtprfPhawQRr98PPLb2CaEW6XFPVTkbzMTdameK2jBnMrTYVNJ
+	i5MVNjNJg/9rGjz8hNAnxPwxQHzKbhARWgEqFtYAeseF5xzvUyRhlFk0uITHrOVeWPOp
+	XxwJPZGwoMXXuixh7xJVzyT1gO0c1fCFOAb98FGlaRcmLDijn26uDZIrbOdEYVmpJbjP
+	GJdRpmY9/1LHwLLVJ82DTXY6mSLuxd/MZNeUAf2TjQwFJ+TbAbqO0uvvXYJoRlOeQETc
+	L/TNqRcEaua7/xuM4mobt3wFKRqnPYgEV5fNMt4UDQxzj2iwq5X2K7loKFmpp6wk6GQQ
+	uo7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:from:to:subject:date:message-id:mime-version
+	:content-transfer-encoding;
+	bh=vIyzSO9ViCrAYAjBgV2Qam9ajhXjNOKgs8Quf1cWcK0=;
+	b=aXbXa8AiOLEQDZN8+J6x9vmEpfth86b56BFTMtotBD1LzbxZdkH0lXgCzCZej15OFP
+	vkJ2orX3Fs9GkkdwGiHXsH8iQ7QWgp/DzjCWPuxK+hgd+zY8vNXMECLDCkg0gS9d7p3u
+	KSSbse5MoR2EQjZ9+hIROKJqMEMEcbbfgFBo13UCsywNgIshCJ9375ohcqVyYFN+waTT
+	uperXz2JBJOo80b/CL4KC3OwK8N+hDucVPR2h0IAiDUtbosZW7iLT7Aco4rKrR4BDo08
+	vzXWO5DLCxBnHB9f6iPruWZ+SnVsQtXz5A9Mt5BsdhzRlRtNs6/kQmdScsm/cAoolExk
+	GZ/g==
+X-Gm-Message-State: APjAAAWxOpukoFsPyoNKLw1+RybPMyEMZ0iV3PZAQgAOiJ43/vqyLqHb
+	ji6OwtJKSybAwrGmAthrWOSbrMIx
+X-Google-Smtp-Source: APXvYqy/1G4B6HqU+EboMhUVJ7cAjkxMTHHOjgtxK0WzHLpRgslZvRSPBiA8N2CS7j1PzzcOqfV/ow==
+X-Received: by 2002:ac2:443c:: with SMTP id w28mr5782942lfl.38.1557489917200; 
+	Fri, 10 May 2019 05:05:17 -0700 (PDT)
+Received: from localhost.localdomain ([213.185.29.22])
+	by smtp.gmail.com with ESMTPSA id
+	g20sm1309680lja.67.2019.05.10.05.05.16 for <grub-devel@gnu.org>
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Fri, 10 May 2019 05:05:16 -0700 (PDT)
+From: Jacob Kroon <jacob.kroon@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH v3] probe: Support probing for GPT partition UUID with -q
+Date: Fri, 10 May 2019 14:05:02 +0200
+Message-Id: <20190510120502.17102-1-jacob.kroon@gmail.com>
+X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
-In-Reply-To: <20190510113849.uqz2x6uhjsvkbn3l@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse,
-	please include it with any abuse report
-X-AntiAbuse: Primary Hostname - fox.o2switch.net
-X-AntiAbuse: Original Domain - gnu.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - slint.fr
-X-Get-Message-Sender-Via: fox.o2switch.net: authenticated_id: didier@slint.fr
-X-Authenticated-Sender: fox.o2switch.net: didier@slint.fr
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 109.234.163.77
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::141
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -75,25 +68,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 May 2019 11:53:05 -0000
+X-List-Received-Date: Fri, 10 May 2019 12:05:21 -0000
 
-On 10/05/2019 13:38, Daniel Kiper wrote:
-> On Mon, Apr 29, 2019 at 01:57:02PM -0400, Mathieu Trudel-Lapierre wrote:
->> On UEFI, 'text' gfxpayload is not supported, but we still reach parse_modespec
->> with it, which will obviously fail. Fortunately, whatever gfxpayload is set,
->> we still still have the 'auto' default to fall back to. Allow getting to this
->> fallback by not trying to parse 'text' as a modespec.
->>
->> This is because 'text' correctly doesn't parse as a modespec, and ought to have
->> been ignored before we got to that point, just like it is immediately picked if
->> we're running on a system where 'text' is a supported video mode.
+Linux supports root=PARTUUID=<partuuid> boot argument, so add
+support for probing it. Compared to the fs UUID, the partition
+UUID does not change when reformatting a partition.
 
-As an aside, in a grub.cfg intended for both legacy and UEFI booting, can I
-condition setting either 'vga=normal' or 'gfxpayload=text' depending on the
-context detected by grub? If yes, how?
+Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
+---
+ grub-core/commands/probe.c | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
 
-Best,
+Changes since v2:
 
-Didier
+ * Add a proper commit message
+ * Handle endianess in the same way as is currently done in
+   util/grub-probe.c:print_gpt_guid ()
+
+diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
+index 95d272287..24742c181 100644
+--- a/grub-core/commands/probe.c
++++ b/grub-core/commands/probe.c
+@@ -24,6 +24,7 @@
+ #include <grub/device.h>
+ #include <grub/disk.h>
+ #include <grub/partition.h>
++#include <grub/gpt_partition.h>
+ #include <grub/net.h>
+ #include <grub/fs.h>
+ #include <grub/file.h>
+@@ -45,6 +46,7 @@ static const struct grub_arg_option options[] =
+     {"fs",		'f', 0, N_("Determine filesystem type."), 0, 0},
+     {"fs-uuid",		'u', 0, N_("Determine filesystem UUID."), 0, 0},
+     {"label",		'l', 0, N_("Determine filesystem label."), 0, 0},
++    {"partuuid",	'q', 0, N_("Determine GPT partition uuid."), 0, 0},
+     {0, 0, 0, 0, 0, 0}
+   };
+ 
+@@ -98,6 +100,39 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, char **args)
+       grub_device_close (dev);
+       return GRUB_ERR_NONE;
+     }
++  if (state[6].set)
++    {
++      /* AAAABBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF + null terminator */
++      char val[37] = "none";
++      if (dev->disk && dev->disk->partition &&
++	  grub_strcmp(dev->disk->partition->partmap->name, "gpt") == 0)
++	{
++	  struct grub_gpt_partentry entry;
++	  struct grub_partition *p = dev->disk->partition;
++	  grub_disk_t disk = grub_disk_open(dev->disk->name);
++	  if (!disk)
++	    return grub_errno;
++	  if (grub_disk_read(disk, p->offset, p->index, sizeof(entry), &entry))
++	    return grub_errno;
++	  grub_disk_close(disk);
++	  grub_gpt_part_guid_t *guid = &entry.guid;
++	  guid->data1 = grub_le_to_cpu32 (guid->data1);
++	  guid->data2 = grub_le_to_cpu16 (guid->data2);
++	  guid->data3 = grub_le_to_cpu16 (guid->data3);
++	  grub_snprintf (val, sizeof(val),
++			 "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
++			 guid->data1, guid->data2, guid->data3, guid->data4[0],
++			 guid->data4[1], guid->data4[2], guid->data4[3],
++			 guid->data4[4], guid->data4[5], guid->data4[6],
++			 guid->data4[7]);
++	}
++      if (state[0].set)
++	grub_env_set (state[0].arg, val);
++      else
++	grub_printf ("%s", val);
++      grub_device_close (dev);
++      return GRUB_ERR_NONE;
++    }
+   fs = grub_fs_probe (dev);
+   if (! fs)
+     return grub_errno;
+-- 
+2.20.1
 
 
