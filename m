@@ -1,59 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hP42V-0004qN-KK
-	for mharc-grub-devel@gnu.org; Fri, 10 May 2019 07:50:11 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:41871)
+	id 1hP45L-0006Xs-3r
+	for mharc-grub-devel@gnu.org; Fri, 10 May 2019 07:53:07 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:42253)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jacob.kroon@gmail.com>) id 1hP42T-0004pJ-QF
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:50:10 -0400
+	(envelope-from <didier@slint.fr>) id 1hP45I-0006Xe-7D
+	for grub-devel@gnu.org; Fri, 10 May 2019 07:53:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jacob.kroon@gmail.com>) id 1hP42R-0004Gi-UR
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:50:09 -0400
-Received: from mail-it1-x143.google.com ([2607:f8b0:4864:20::143]:53738)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jacob.kroon@gmail.com>)
-	id 1hP42R-0004GE-Q8
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:50:07 -0400
-Received: by mail-it1-x143.google.com with SMTP id m141so7499874ita.3
-	for <grub-devel@gnu.org>; Fri, 10 May 2019 04:50:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=AzhnjOjlHQM2IdSS9nnu597utcc8noZ2xmin7A8cPb8=;
-	b=MOD/bpylv5S7aEkRttGDD3q1zGRb6fgJoVDmVNnIJ7957NeIEP0UJJjtWgPr10NiZA
-	/eKjxKliGGgL8R1wOv6KxWyWmrO4fo4IfNPJHwZJQLNe1i3I3/De7mA70r/pVN3HSWql
-	VA9LzKNH/cVG7igFU5NzQD546WcoOcrcKX5ixeyUL/7invIVDGdxFA7xRAbshaCZGG/x
-	hJ68LUWoVhq/e9BDz4a2h0L8rBFz8rkwkAfW2eQ2jMIW8uNF1PXSFLIBL9z1qxAsT0iw
-	lsTe8wmFd7d8la5H1Fa+Ws1IlLT71wxWVieyHkPEm+sS10MTKXRXRkPk0oSGPK2EkYKf
-	9IBw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=AzhnjOjlHQM2IdSS9nnu597utcc8noZ2xmin7A8cPb8=;
-	b=cgfmeETPKM30v4h1z+Qb19IvhhnenGIdvcam2MNC641zlXLWF4laHZflOIwqQMIsA+
-	nrOMBqnOgpnVHu6EruOIxt7NZgKp0Q4BR+YawfK3ucbWDZIeWMNzUcydfMraXkfbNpbF
-	Mm4L9FhrjYWfjiCdWumYe6/2Uvbz5KFRMob/mOBeGhFHay45QGWEEkHoIFSTgkrqv3an
-	7jTf5RLF8vDhtawOw7gCA7b4zKszh4eSAglCDSyk3mM2M1dqWBRjEIpU32zSF+D7wG1s
-	+m8YT6f1NfjscWE5/jbg79KF+lzuOqt8Qa9NtEuTzUwk4jDI0Sn0Pphj+cMPexa21bm2
-	A7pA==
-X-Gm-Message-State: APjAAAVAtNEzNhWRQBFUX2kH5d/EZcD5qHfq7ohSa6otq3bpj/1lZp9E
-	hfWt4Q8JxlYSHuaiY0k8ix6CLsHaU6hMEq29ji3izg==
-X-Google-Smtp-Source: APXvYqxDp91ZgY8sNBe8WovAZkEshyXNy9qzWLu3MYu37+M/c9FkAZ4bQAQPk4HPpEp3Bbm5rYJfHW5GmFZq2vg5wF0=
-X-Received: by 2002:a02:a083:: with SMTP id g3mr7525994jah.44.1557489006429;
-	Fri, 10 May 2019 04:50:06 -0700 (PDT)
+	(envelope-from <didier@slint.fr>) id 1hP45H-00065X-6b
+	for grub-devel@gnu.org; Fri, 10 May 2019 07:53:04 -0400
+Received: from many.o2switch.cloud ([109.234.163.77]:46043)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <didier@slint.fr>) id 1hP45G-0005lC-Mw
+	for grub-devel@gnu.org; Fri, 10 May 2019 07:53:03 -0400
+X-MailPropre-MailScanner-From: didier@slint.fr
+X-MailPropre-MailScanner-SpamCheck: not spam, SpamAssassin (not cached,
+	score=0.2, required 5, autolearn=disabled, DKIM_INVALID 0.10,
+	DKIM_SIGNED 0.10)
+X-MailPropre-MailScanner: Not scanned: please contact your Internet E-Mail
+	Service Provider for details
+X-MailPropre-MailScanner-ID: 27DAE100824.A522C
+X-MailPropre-MailScanner-Information: Please contact the ISP for more
+	information
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=slint.fr;
+	s=default;
+	h=Content-Transfer-Encoding:Content-Type:In-Reply-To:MIME-Version
+	:Date:Message-ID:From:References:Cc:To:Subject:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=xrdlTScEmWPKbtQyeVjBbJ18cL8t3VL0cse52UNuqLY=;
+	b=q3gXqDtl+eflGBVc7nzl1izZKE
+	qrhJ/00IYCI1ylF3vzr9qYlinyT+0n4lRjIIHFFPbilAv/gXxUItH49Y/DUocoCpSkfDrRFEE4bEB
+	+lTd1GHQXuYUC1/a8B3nCsizO4Q0NXzXrH6TIiynaZYd0WV8uGNpoWvL/q8mzGe5eRZY=; 
+Subject: Re: [PATCH] video: skip 'text' gfxpayload if not supported, to
+	fallback to default
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+	Daniel Kiper <dkiper@net-space.pl>,
+	Mathieu Trudel-Lapierre <mathieu.tl@gmail.com>
+Cc: Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>
+References: <20190429175702.4010-1-mathieu.trudel-lapierre@canonical.com>
+	<20190510113849.uqz2x6uhjsvkbn3l@tomti.i.net-space.pl>
+From: Didier Spaier <didier@slint.fr>
+Openpgp: preference=signencrypt
+Message-ID: <0611a659-ed7c-a176-26fd-fd08067ce1af@slint.fr>
+Date: Fri, 10 May 2019 13:52:08 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.6.1
 MIME-Version: 1.0
-References: <20190508065140.27635-1-jacob.kroon@gmail.com>
-	<20190510103258.4fxls7xn5rvnemxt@tomti.i.net-space.pl>
-In-Reply-To: <20190510103258.4fxls7xn5rvnemxt@tomti.i.net-space.pl>
-From: Jacob Kroon <jacob.kroon@gmail.com>
-Date: Fri, 10 May 2019 13:49:55 +0200
-Message-ID: <CAPbeDC=0Lspw08H6YR6qxgLJKe84H73p0krgwfDSakt=GVDNFQ@mail.gmail.com>
-Subject: Re: [PATCH v2] probe: Support probing for GPT partition uuid with -q
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Content-Type: text/plain; charset="UTF-8"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4864:20::143
+In-Reply-To: <20190510113849.uqz2x6uhjsvkbn3l@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse,
+	please include it with any abuse report
+X-AntiAbuse: Primary Hostname - fox.o2switch.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - slint.fr
+X-Get-Message-Sender-Via: fox.o2switch.net: authenticated_id: didier@slint.fr
+X-Authenticated-Sender: fox.o2switch.net: didier@slint.fr
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 109.234.163.77
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,20 +75,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 May 2019 11:50:10 -0000
+X-List-Received-Date: Fri, 10 May 2019 11:53:05 -0000
 
-On Fri, May 10, 2019 at 12:33 PM Daniel Kiper <dkiper@net-space.pl> wrote:
->
-> On Wed, May 08, 2019 at 08:51:40AM +0200, Jacob Kroon wrote:
-> > Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
-> > ---
-> >  grub-core/commands/probe.c | 32 ++++++++++++++++++++++++++++++++
-> >  1 file changed, 32 insertions(+)
->
-> Could you explain in the commit message why this patch is needed?
->
+On 10/05/2019 13:38, Daniel Kiper wrote:
+> On Mon, Apr 29, 2019 at 01:57:02PM -0400, Mathieu Trudel-Lapierre wrote:
+>> On UEFI, 'text' gfxpayload is not supported, but we still reach parse_modespec
+>> with it, which will obviously fail. Fortunately, whatever gfxpayload is set,
+>> we still still have the 'auto' default to fall back to. Allow getting to this
+>> fallback by not trying to parse 'text' as a modespec.
+>>
+>> This is because 'text' correctly doesn't parse as a modespec, and ought to have
+>> been ignored before we got to that point, just like it is immediately picked if
+>> we're running on a system where 'text' is a supported video mode.
 
-Will do, I think I also need to fix endianess handling, so I'll send a v3.
+As an aside, in a grub.cfg intended for both legacy and UEFI booting, can I
+condition setting either 'vga=normal' or 'gfxpayload=text' depending on the
+context detected by grub? If yes, how?
 
-/Jacob
+Best,
+
+Didier
+
 
