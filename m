@@ -1,61 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hP3yh-0003Sl-JI
-	for mharc-grub-devel@gnu.org; Fri, 10 May 2019 07:46:16 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:41406)
+	id 1hP42V-0004qN-KK
+	for mharc-grub-devel@gnu.org; Fri, 10 May 2019 07:50:11 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:41871)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <vincent.legoll@gmail.com>) id 1hP3yf-0003Sd-BE
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:46:14 -0400
+	(envelope-from <jacob.kroon@gmail.com>) id 1hP42T-0004pJ-QF
+	for grub-devel@gnu.org; Fri, 10 May 2019 07:50:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <vincent.legoll@gmail.com>) id 1hP3ye-0002bz-CW
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:46:13 -0400
-Received: from mail-it1-x136.google.com ([2607:f8b0:4864:20::136]:36664)
+	(envelope-from <jacob.kroon@gmail.com>) id 1hP42R-0004Gi-UR
+	for grub-devel@gnu.org; Fri, 10 May 2019 07:50:09 -0400
+Received: from mail-it1-x143.google.com ([2607:f8b0:4864:20::143]:53738)
 	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <vincent.legoll@gmail.com>)
-	id 1hP3yd-0002b7-Rb
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:46:12 -0400
-Received: by mail-it1-x136.google.com with SMTP id o190so8672790itc.1
-	for <grub-devel@gnu.org>; Fri, 10 May 2019 04:46:10 -0700 (PDT)
+	(Exim 4.71) (envelope-from <jacob.kroon@gmail.com>)
+	id 1hP42R-0004GE-Q8
+	for grub-devel@gnu.org; Fri, 10 May 2019 07:50:07 -0400
+Received: by mail-it1-x143.google.com with SMTP id m141so7499874ita.3
+	for <grub-devel@gnu.org>; Fri, 10 May 2019 04:50:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
 	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=CvO4p5N5Q6K20QijGRUDrrKzDCa3gsuK5VuM+KuDPlQ=;
-	b=khLkTjvgbxOHHosK+FfaPQ7u34HAOiR2vx/HF1rl6+mkMwma3b6DpiLdxliMaJ1VQu
-	icD0qH2+kVTzZWi1LqeM2eMfmrzXJ715XxmPMizGf1nN4xR6wO8xgPpbCB74+yRwRU8w
-	SzKei+LtCQSq+/T9xFZ0hR0uqmqHn1IJPQaYjvuPUJRiNo1uM3fMNAbYzkz9ZgAfzgC1
-	AJng/wzp+vlzStIlH0/gkD36e+V48IgJiY0+7RZq292blcttUmUBIqvRIGtPFveEaO5U
-	wjnAXmjSQWcYhtjc0L2Us/Vb6sdI2UKtAwo/N/4ZZ3YQBn6mUTJhDd7qWgCVMLSgvnYC
-	9JXA==
+	:cc; bh=AzhnjOjlHQM2IdSS9nnu597utcc8noZ2xmin7A8cPb8=;
+	b=MOD/bpylv5S7aEkRttGDD3q1zGRb6fgJoVDmVNnIJ7957NeIEP0UJJjtWgPr10NiZA
+	/eKjxKliGGgL8R1wOv6KxWyWmrO4fo4IfNPJHwZJQLNe1i3I3/De7mA70r/pVN3HSWql
+	VA9LzKNH/cVG7igFU5NzQD546WcoOcrcKX5ixeyUL/7invIVDGdxFA7xRAbshaCZGG/x
+	hJ68LUWoVhq/e9BDz4a2h0L8rBFz8rkwkAfW2eQ2jMIW8uNF1PXSFLIBL9z1qxAsT0iw
+	lsTe8wmFd7d8la5H1Fa+Ws1IlLT71wxWVieyHkPEm+sS10MTKXRXRkPk0oSGPK2EkYKf
+	9IBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=1e100.net; s=20161025;
 	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
 	:message-id:subject:to:cc;
-	bh=CvO4p5N5Q6K20QijGRUDrrKzDCa3gsuK5VuM+KuDPlQ=;
-	b=hevzeOrKi8IL4I+E0ytSqlLwq5JRvY2MeAQIfSlTuRm3kzkJqdTrUin9krV3u1IBbQ
-	UTca0w+pY+qoWOKT3/I+BwWz4lBqXiLqVArZ9CXo81CowgBhbrDfSyVfmJz1oYvdFTbg
-	1czQlASW+Y5/qs9dNe/CXpZNixC/FUW11/qnaoyr1Ubrhot70efkaOme2VqZDCSVfoYC
-	M6INMFBzN48FZm1eDXaRWYxDEWE3DvhEF0sRkXxpTN9NKc73/BVijyRhSSfOcUnGX/0a
-	OpduBE4+Jo1VRG5DncFaWKDp3IIEBIEhPjozpEw4jroLNj+uyPMitdV9HzBmgTe2J0FH
-	iZmw==
-X-Gm-Message-State: APjAAAXmZ2++EaUuk/cvzHNRKtHh2Hf9XAea107aNwosa1d9y1GdiHcq
-	cwXKa2VLiM2FIbdAm26Uhq52CwgGu1RQzRi8nbAbX604
-X-Google-Smtp-Source: APXvYqzJ2J1xxrqX0t3jPkkZzNf9yA7ioNB4GBytl1gLKOwvhpM0JIgVZ4XUFefGSlsFB5XT+TjZeyb1K5UcNuw59NQ=
-X-Received: by 2002:a05:660c:78e:: with SMTP id
-	h14mr7031866itk.49.1557488769738; 
-	Fri, 10 May 2019 04:46:09 -0700 (PDT)
+	bh=AzhnjOjlHQM2IdSS9nnu597utcc8noZ2xmin7A8cPb8=;
+	b=cgfmeETPKM30v4h1z+Qb19IvhhnenGIdvcam2MNC641zlXLWF4laHZflOIwqQMIsA+
+	nrOMBqnOgpnVHu6EruOIxt7NZgKp0Q4BR+YawfK3ucbWDZIeWMNzUcydfMraXkfbNpbF
+	Mm4L9FhrjYWfjiCdWumYe6/2Uvbz5KFRMob/mOBeGhFHay45QGWEEkHoIFSTgkrqv3an
+	7jTf5RLF8vDhtawOw7gCA7b4zKszh4eSAglCDSyk3mM2M1dqWBRjEIpU32zSF+D7wG1s
+	+m8YT6f1NfjscWE5/jbg79KF+lzuOqt8Qa9NtEuTzUwk4jDI0Sn0Pphj+cMPexa21bm2
+	A7pA==
+X-Gm-Message-State: APjAAAVAtNEzNhWRQBFUX2kH5d/EZcD5qHfq7ohSa6otq3bpj/1lZp9E
+	hfWt4Q8JxlYSHuaiY0k8ix6CLsHaU6hMEq29ji3izg==
+X-Google-Smtp-Source: APXvYqxDp91ZgY8sNBe8WovAZkEshyXNy9qzWLu3MYu37+M/c9FkAZ4bQAQPk4HPpEp3Bbm5rYJfHW5GmFZq2vg5wF0=
+X-Received: by 2002:a02:a083:: with SMTP id g3mr7525994jah.44.1557489006429;
+	Fri, 10 May 2019 04:50:06 -0700 (PDT)
 MIME-Version: 1.0
-References: <20190427232149.29609-1-vincent.legoll@gmail.com>
-	<20190510114039.bkw6dfbbooqr6rg7@tomti.i.net-space.pl>
-In-Reply-To: <20190510114039.bkw6dfbbooqr6rg7@tomti.i.net-space.pl>
-From: Vincent Legoll <vincent.legoll@gmail.com>
-Date: Fri, 10 May 2019 13:45:58 +0200
-Message-ID: <CAEwRq=qE7JLpMTo2cmwY3HtiKRMB1TwAz+gc4N=_uMywuptBFA@mail.gmail.com>
-Subject: Re: [PATCH] Fix error message about the wrong command having failed:
-	mformat instead of mcopy
+References: <20190508065140.27635-1-jacob.kroon@gmail.com>
+	<20190510103258.4fxls7xn5rvnemxt@tomti.i.net-space.pl>
+In-Reply-To: <20190510103258.4fxls7xn5rvnemxt@tomti.i.net-space.pl>
+From: Jacob Kroon <jacob.kroon@gmail.com>
+Date: Fri, 10 May 2019 13:49:55 +0200
+Message-ID: <CAPbeDC=0Lspw08H6YR6qxgLJKe84H73p0krgwfDSakt=GVDNFQ@mail.gmail.com>
+Subject: Re: [PATCH v2] probe: Support probing for GPT partition uuid with -q
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: grub-devel@gnu.org
 Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2607:f8b0:4864:20::136
+X-Received-From: 2607:f8b0:4864:20::143
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -67,14 +65,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 May 2019 11:46:14 -0000
+X-List-Received-Date: Fri, 10 May 2019 11:50:10 -0000
 
-Hello,
+On Fri, May 10, 2019 at 12:33 PM Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+> On Wed, May 08, 2019 at 08:51:40AM +0200, Jacob Kroon wrote:
+> > Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
+> > ---
+> >  grub-core/commands/probe.c | 32 ++++++++++++++++++++++++++++++++
+> >  1 file changed, 32 insertions(+)
+>
+> Could you explain in the commit message why this patch is needed?
+>
 
-> May I add your SOB? If yes then Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Will do, I think I also need to fix endianess handling, so I'll send a v3.
 
-Yes, and sorry to have forgotten to add it
-
--- 
-Vincent Legoll
+/Jacob
 
