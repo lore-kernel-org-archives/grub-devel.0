@@ -1,38 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hP3tX-0001IV-36
-	for mharc-grub-devel@gnu.org; Fri, 10 May 2019 07:40:55 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:40604)
+	id 1hP3yh-0003Sl-JI
+	for mharc-grub-devel@gnu.org; Fri, 10 May 2019 07:46:16 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:41406)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hP3tT-0001FS-NT
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:40:52 -0400
+	(envelope-from <vincent.legoll@gmail.com>) id 1hP3yf-0003Sd-BE
+	for grub-devel@gnu.org; Fri, 10 May 2019 07:46:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hP3tQ-0007l3-LD
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:40:49 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:38916)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hP3tP-0007Xr-Iy
-	for grub-devel@gnu.org; Fri, 10 May 2019 07:40:47 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:34116 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1906288AbfEJLkl (ORCPT <rfc822;grub-devel@gnu.org>);
-	Fri, 10 May 2019 13:40:41 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Fri, 10 May 2019 13:40:39 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Vincent Legoll <vincent.legoll@gmail.com>
-Cc: grub-devel@gnu.org
+	(envelope-from <vincent.legoll@gmail.com>) id 1hP3ye-0002bz-CW
+	for grub-devel@gnu.org; Fri, 10 May 2019 07:46:13 -0400
+Received: from mail-it1-x136.google.com ([2607:f8b0:4864:20::136]:36664)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <vincent.legoll@gmail.com>)
+	id 1hP3yd-0002b7-Rb
+	for grub-devel@gnu.org; Fri, 10 May 2019 07:46:12 -0400
+Received: by mail-it1-x136.google.com with SMTP id o190so8672790itc.1
+	for <grub-devel@gnu.org>; Fri, 10 May 2019 04:46:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+	:cc; bh=CvO4p5N5Q6K20QijGRUDrrKzDCa3gsuK5VuM+KuDPlQ=;
+	b=khLkTjvgbxOHHosK+FfaPQ7u34HAOiR2vx/HF1rl6+mkMwma3b6DpiLdxliMaJ1VQu
+	icD0qH2+kVTzZWi1LqeM2eMfmrzXJ715XxmPMizGf1nN4xR6wO8xgPpbCB74+yRwRU8w
+	SzKei+LtCQSq+/T9xFZ0hR0uqmqHn1IJPQaYjvuPUJRiNo1uM3fMNAbYzkz9ZgAfzgC1
+	AJng/wzp+vlzStIlH0/gkD36e+V48IgJiY0+7RZq292blcttUmUBIqvRIGtPFveEaO5U
+	wjnAXmjSQWcYhtjc0L2Us/Vb6sdI2UKtAwo/N/4ZZ3YQBn6mUTJhDd7qWgCVMLSgvnYC
+	9JXA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+	:message-id:subject:to:cc;
+	bh=CvO4p5N5Q6K20QijGRUDrrKzDCa3gsuK5VuM+KuDPlQ=;
+	b=hevzeOrKi8IL4I+E0ytSqlLwq5JRvY2MeAQIfSlTuRm3kzkJqdTrUin9krV3u1IBbQ
+	UTca0w+pY+qoWOKT3/I+BwWz4lBqXiLqVArZ9CXo81CowgBhbrDfSyVfmJz1oYvdFTbg
+	1czQlASW+Y5/qs9dNe/CXpZNixC/FUW11/qnaoyr1Ubrhot70efkaOme2VqZDCSVfoYC
+	M6INMFBzN48FZm1eDXaRWYxDEWE3DvhEF0sRkXxpTN9NKc73/BVijyRhSSfOcUnGX/0a
+	OpduBE4+Jo1VRG5DncFaWKDp3IIEBIEhPjozpEw4jroLNj+uyPMitdV9HzBmgTe2J0FH
+	iZmw==
+X-Gm-Message-State: APjAAAXmZ2++EaUuk/cvzHNRKtHh2Hf9XAea107aNwosa1d9y1GdiHcq
+	cwXKa2VLiM2FIbdAm26Uhq52CwgGu1RQzRi8nbAbX604
+X-Google-Smtp-Source: APXvYqzJ2J1xxrqX0t3jPkkZzNf9yA7ioNB4GBytl1gLKOwvhpM0JIgVZ4XUFefGSlsFB5XT+TjZeyb1K5UcNuw59NQ=
+X-Received: by 2002:a05:660c:78e:: with SMTP id
+	h14mr7031866itk.49.1557488769738; 
+	Fri, 10 May 2019 04:46:09 -0700 (PDT)
+MIME-Version: 1.0
+References: <20190427232149.29609-1-vincent.legoll@gmail.com>
+	<20190510114039.bkw6dfbbooqr6rg7@tomti.i.net-space.pl>
+In-Reply-To: <20190510114039.bkw6dfbbooqr6rg7@tomti.i.net-space.pl>
+From: Vincent Legoll <vincent.legoll@gmail.com>
+Date: Fri, 10 May 2019 13:45:58 +0200
+Message-ID: <CAEwRq=qE7JLpMTo2cmwY3HtiKRMB1TwAz+gc4N=_uMywuptBFA@mail.gmail.com>
 Subject: Re: [PATCH] Fix error message about the wrong command having failed:
 	mformat instead of mcopy
-Message-ID: <20190510114039.bkw6dfbbooqr6rg7@tomti.i.net-space.pl>
-References: <20190427232149.29609-1-vincent.legoll@gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20190427232149.29609-1-vincent.legoll@gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2607:f8b0:4864:20::136
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -44,28 +67,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 10 May 2019 11:40:52 -0000
+X-List-Received-Date: Fri, 10 May 2019 11:46:14 -0000
 
-On Sun, Apr 28, 2019 at 01:21:49AM +0200, Vincent Legoll wrote:
-> ---
->  util/grub-mkrescue.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/util/grub-mkrescue.c b/util/grub-mkrescue.c
-> index 21e5ce4e4..ce2cbc4f1 100644
-> --- a/util/grub-mkrescue.c
-> +++ b/util/grub-mkrescue.c
-> @@ -815,7 +815,7 @@ main (int argc, char *argv[])
->  	grub_util_error ("`%s` invocation failed\n", "mformat");
->        rv = grub_util_exec ((const char * []) { "mcopy", "-s", "-i", efiimgfat, efidir_efi, "::/", NULL });
->        if (rv != 0)
-> -	grub_util_error ("`%s` invocation failed\n", "mformat");
-> +	grub_util_error ("`%s` invocation failed\n", "mcopy");
->        xorriso_push ("--efi-boot");
->        xorriso_push ("efi.img");
->        xorriso_push ("-efi-boot-part");
+Hello,
 
-May I add your SOB? If yes then Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> May I add your SOB? If yes then Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Daniel
+Yes, and sorry to have forgotten to add it
+
+-- 
+Vincent Legoll
 
