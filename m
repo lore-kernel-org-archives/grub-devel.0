@@ -1,30 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hPLAF-0001Ej-5V
-	for mharc-grub-devel@gnu.org; Sat, 11 May 2019 02:07:19 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:57116)
+	id 1hPLPQ-0006PC-U1
+	for mharc-grub-devel@gnu.org; Sat, 11 May 2019 02:23:00 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:58774)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hPLAC-0001EQ-Tb
-	for grub-devel@gnu.org; Sat, 11 May 2019 02:07:18 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hPLPO-0006Nq-PH
+	for grub-devel@gnu.org; Sat, 11 May 2019 02:22:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hPLAB-0003Py-KK
-	for grub-devel@gnu.org; Sat, 11 May 2019 02:07:16 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:35115)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hPLPN-0003DV-Pw
+	for grub-devel@gnu.org; Sat, 11 May 2019 02:22:58 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:44489)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hPLAB-0003OS-CQ
-	for grub-devel@gnu.org; Sat, 11 May 2019 02:07:15 -0400
+	id 1hPLPN-0003CU-JI
+	for grub-devel@gnu.org; Sat, 11 May 2019 02:22:57 -0400
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
 	by outpost.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hPLA8-001xcW-ST>; Sat, 11 May 2019 08:07:12 +0200
+	id <1hPLPL-0020YT-Bn>; Sat, 11 May 2019 08:22:55 +0200
 Received: from p57bd9bb3.dip0.t-ipconnect.de ([87.189.155.179]
 	helo=[192.168.178.95]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
 	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hPLA8-002A8U-IU>; Sat, 11 May 2019 08:07:12 +0200
+	id <1hPLPL-002C2v-1R>; Sat, 11 May 2019 08:22:55 +0200
 Subject: Re: Debian Installer GRUB test image available
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 To: debian-powerpc@lists.debian.org
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 References: <304142f4-7393-7051-98b8-46da6f6dcade@physik.fu-berlin.de>
 	<41AF1373-3EE4-4DC9-831A-079186F994CE@gmail.com>
 	<e1bbc145-ee9b-e916-6151-20d9755b00a2@physik.fu-berlin.de>
@@ -35,7 +37,7 @@ References: <304142f4-7393-7051-98b8-46da6f6dcade@physik.fu-berlin.de>
 	<87pnoxyi7a.fsf@lonestar.fn.ogness.net>
 	<2546f533-3454-b116-b3be-c34851d034ca@physik.fu-berlin.de>
 	<871s15ki8z.fsf@lonestar.fn.ogness.net>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+	<ea160111-971c-25ef-ddf7-55fc9bc6b8b9@physik.fu-berlin.de>
 Openpgp: preference=signencrypt
 Autocrypt: addr=glaubitz@physik.fu-berlin.de; prefer-encrypt=mutual; keydata=
 	mQINBE3JE9wBEADMrYGNfz3oz6XLw9XcWvuIxIlPWoTyw9BxTicfGAv0d87wngs9U+d52t/R
@@ -81,13 +83,12 @@ Autocrypt: addr=glaubitz@physik.fu-berlin.de; prefer-encrypt=mutual; keydata=
 	jEF9ImTPcYZpw5vhdyPwBdXW2lSjV3EAqknWujRgcsm84nycuJnImwJptR481EWmtuH6ysj5
 	YhRVGbQPfdsjVUQfZdRdkEv4CZ90pdscBi1nRqcqANtzC+WQFwekDzk2lGqNRDg56s+q0KtY
 	scOkTAZQGVpD/8AaLH4v1w==
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <ea160111-971c-25ef-ddf7-55fc9bc6b8b9@physik.fu-berlin.de>
-Date: Sat, 11 May 2019 08:07:12 +0200
+Message-ID: <593e66d4-e468-fa87-8c06-4ef756c5061b@physik.fu-berlin.de>
+Date: Sat, 11 May 2019 08:22:54 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.6.1
 MIME-Version: 1.0
-In-Reply-To: <871s15ki8z.fsf@lonestar.fn.ogness.net>
+In-Reply-To: <ea160111-971c-25ef-ddf7-55fc9bc6b8b9@physik.fu-berlin.de>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
@@ -105,75 +106,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 May 2019 06:07:18 -0000
+X-List-Received-Date: Sat, 11 May 2019 06:22:59 -0000
 
-CC-ing GRUB upstream.
-
-The context are the new Debian installation ISOs which are now using GRUB
-instead of Yaboot for booting the installer.
-
-The debian-cd script which generates the ISO image with xorriso can be found
-here:
-
-> https://salsa.debian.org/images-team/debian-cd/blob/master/tools/boot/buster/boot-powerpc
-
-This script uses files from the debian-cd_info.tar.gz tarball which has
-been created in debian-installer natively on powerpc with the help of
-this Makefile:
-
-> https://salsa.debian.org/installer-team/debian-installer/blob/master/build/config/powerpc.cfg
-
-It was noticed that the files bootinfo.txt.in and grub.chrp.in from GRUB
-upstream have one interesting difference. The grub.chrp.in script defines
-a partition in the boot-script tag while the bootinfo.txt.in does not
-(see below).
-
-On 5/11/19 1:22 AM, John Ogness wrote:
-> On 2019-05-05, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de> wrote:
->> If just removing the extra colon fixes the problem *and* also does not
->> break the boot using a CD-ROM (which currently works so it should be
->> tested it still does with the change), we should fix the bug upstream.
+On 5/11/19 8:07 AM, John Paul Adrian Glaubitz wrote:
+>> If you find some time, I think it would be interesting if we had a
+>> grub-boot test image where BootX is using:
+>>
+>> <BOOT-SCRIPT>
+>> boot &device;:,\System\Library\CoreServices\grub.elf
+>> </BOOT-SCRIPT>
+>>
+>> I suspect Apple users would then be able to "properly" boot from USB
+>> with:
+>>
+>> boot usb0/disk:,\\:tbxi
 > 
-> I would like to point out that ppc/bootinfo.txt does _not_ specify
-> "&partition;". So I really wonder why System/Library/CoreServices/BootX
-> is specifying it.
-
-Both these files come from GRUB upstream. If you think those need to
-be corrected, I would appreciate if you send a patch upstream. Since
-GRUB 2.04 is due to be released within the next weeks, it probably
-makes sense to include the fix for the release.
-
-The bootinfo.txt is generated from bootinfo.txt.in which can be found
-here:
-
-> http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/boot/powerpc/bootinfo.txt.in
-
-The BootX comes from the grub.chrp.in located in the same folder:
-
-> http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/boot/powerpc/grub.chrp.in
-
-> When I get some free time I'll try to find out where &partition; came
-> from and why BootX is using it.
+> Well, I can do a test build if you like with the file manually edited.
 > 
-> If you find some time, I think it would be interesting if we had a
-> grub-boot test image where BootX is using:
-> 
-> <BOOT-SCRIPT>
-> boot &device;:,\System\Library\CoreServices\grub.elf
-> </BOOT-SCRIPT>
-> 
-> I suspect Apple users would then be able to "properly" boot from USB
-> with:
-> 
-> boot usb0/disk:,\\:tbxi
+> If that fixes the USB issue, we can just send a patch to GRUB upstream
+> to fix the issue just before the release.
 
-Well, I can do a test build if you like with the file manually edited.
+I have done this now. Please try the following test image:
 
-If that fixes the USB issue, we can just send a patch to GRUB upstream
-to fix the issue just before the release.
+> https://cdimage.debian.org/cdimage/ports/grub-test/debian-10.0-powerpc-grub-new-NETINST-1.iso
 
 Adrian
-
 
 -- 
  .''`.  John Paul Adrian Glaubitz
