@@ -1,100 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hPLPQ-0006PC-U1
-	for mharc-grub-devel@gnu.org; Sat, 11 May 2019 02:23:00 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:58774)
+	id 1hPPqo-0006n5-JD
+	for mharc-grub-devel@gnu.org; Sat, 11 May 2019 07:07:34 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:37247)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hPLPO-0006Nq-PH
-	for grub-devel@gnu.org; Sat, 11 May 2019 02:22:59 -0400
+	(envelope-from <pelzflorian@pelzflorian.de>) id 1hPPqm-0006hg-1K
+	for grub-devel@gnu.org; Sat, 11 May 2019 07:07:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hPLPN-0003DV-Pw
-	for grub-devel@gnu.org; Sat, 11 May 2019 02:22:58 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:44489)
+	(envelope-from <pelzflorian@pelzflorian.de>) id 1hPPc0-0008A5-RL
+	for grub-devel@gnu.org; Sat, 11 May 2019 06:52:17 -0400
+Received: from pelzflorian.de ([5.45.111.108]:36262 helo=mail.pelzflorian.de)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hPLPN-0003CU-JI
-	for grub-devel@gnu.org; Sat, 11 May 2019 02:22:57 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hPLPL-0020YT-Bn>; Sat, 11 May 2019 08:22:55 +0200
-Received: from p57bd9bb3.dip0.t-ipconnect.de ([87.189.155.179]
-	helo=[192.168.178.95]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hPLPL-002C2v-1R>; Sat, 11 May 2019 08:22:55 +0200
-Subject: Re: Debian Installer GRUB test image available
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-To: debian-powerpc@lists.debian.org
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-References: <304142f4-7393-7051-98b8-46da6f6dcade@physik.fu-berlin.de>
-	<41AF1373-3EE4-4DC9-831A-079186F994CE@gmail.com>
-	<e1bbc145-ee9b-e916-6151-20d9755b00a2@physik.fu-berlin.de>
-	<8D07108B-9A27-4989-AA9F-5CC588F88B4A@gmail.com>
-	<8aafed57-0e23-ad87-0540-ee297d228b25@physik.fu-berlin.de>
-	<87ftptapiv.fsf@lonestar.fn.ogness.net>
-	<5a638697-bb76-4ab0-5638-6a19be321679@physik.fu-berlin.de>
-	<87pnoxyi7a.fsf@lonestar.fn.ogness.net>
-	<2546f533-3454-b116-b3be-c34851d034ca@physik.fu-berlin.de>
-	<871s15ki8z.fsf@lonestar.fn.ogness.net>
-	<ea160111-971c-25ef-ddf7-55fc9bc6b8b9@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; prefer-encrypt=mutual; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <593e66d4-e468-fa87-8c06-4ef756c5061b@physik.fu-berlin.de>
-Date: Sat, 11 May 2019 08:22:54 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
+	(Exim 4.71) (envelope-from <pelzflorian@pelzflorian.de>)
+	id 1hPPc0-0007xH-6D
+	for grub-devel@gnu.org; Sat, 11 May 2019 06:52:16 -0400
+Received: from pelzflorian.localdomain (unknown [5.45.111.108])
+	by mail.pelzflorian.de (Postfix) with ESMTPSA id 5775D360038
+	for <grub-devel@gnu.org>; Sat, 11 May 2019 12:51:49 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=pelzflorian.de;
+	s=mail; t=1557571909;
+	bh=WVK0ieKStSwn4Rl0uHJF/3gIZVI/r9mHn7gfoqZ9qP4=;
+	h=Date:From:To:Subject:References:In-Reply-To;
+	b=PzWntFEo89Vd+RMNIad/hTeoik4+8jG4kmcqlmUUe70c/xkpGJAsXQzoR5oqoASWM
+	08lV0oBXkJ+Tot7Ui9U07DHcMERf3tqitB/ZeRql782Atzt9uCNt8UJJJ5K2sl+VxE
+	1Qz+D9KeGv2yBCtT/UKV48YvbKhodP7Dil5DHVW0=
+Date: Sat, 11 May 2019 12:51:49 +0200
+From: "pelzflorian (Florian Pelz)" <pelzflorian@pelzflorian.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
+	partition
+Message-ID: <20190511105149.ju2q76l5dgpaajrj@pelzflorian.localdomain>
+References: <20190510161208.njs55mwqmgaaguqm@pelzflorian.localdomain>
+	<8500678464857229488@scdbackup.webframe.org>
 MIME-Version: 1.0
-In-Reply-To: <ea160111-971c-25ef-ddf7-55fc9bc6b8b9@physik.fu-berlin.de>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 87.189.155.179
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8500678464857229488@scdbackup.webframe.org>
+User-Agent: NeoMutt/20180716
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+X-Received-From: 5.45.111.108
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -106,35 +49,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 May 2019 06:22:59 -0000
+X-List-Received-Date: Sat, 11 May 2019 11:07:33 -0000
 
-On 5/11/19 8:07 AM, John Paul Adrian Glaubitz wrote:
->> If you find some time, I think it would be interesting if we had a
->> grub-boot test image where BootX is using:
->>
->> <BOOT-SCRIPT>
->> boot &device;:,\System\Library\CoreServices\grub.elf
->> </BOOT-SCRIPT>
->>
->> I suspect Apple users would then be able to "properly" boot from USB
->> with:
->>
->> boot usb0/disk:,\\:tbxi
+On Fri, May 10, 2019 at 06:27:17PM +0200, Thomas Schmitt wrote:
+> Hi,
 > 
-> Well, I can do a test build if you like with the file manually edited.
+> Florian Pelz wrote:
+> > This is not an install ISO but a USB install medium.  The USB drive
+> > was written by the Windows Media Creation Tool.  Copying instead a
+> > Windows ISO created by the Windows Media Creation Tool to a USB drive
+> > does *not* yield a bootable USB drive; it does not even boot on other
+> > computers.
 > 
-> If that fixes the USB issue, we can just send a patch to GRUB upstream
-> to fix the issue just before the release.
+> This would bring the MS-World back in sync with my understanding of UEFI
+> specs and other info sources.
+> 
+> But there are substantial rumors that the ISO boots from USB stick.
+> Microsoft is said to advertise it for DVD+R DL and USB stick.
+> (I could not get my hands on ISO or advertising yet ...)
+> 
+> 
 
-I have done this now. Please try the following test image:
+The Windows 8.1 ISO image that I downloaded from Microsoft yesterday
+also cannot be booted from a USB drive on neither this Macbook or
+another computer.  I will continue testing the Windows 10 USB install
+medium:
 
-> https://cdimage.debian.org/cdimage/ports/grub-test/debian-10.0-powerpc-grub-new-NETINST-1.iso
+On Fri, May 10, 2019 at 03:46:56PM +0200, Thomas Schmitt wrote:
+> Hi,
+> 
+> Florian Pelz wrote:
+> > I would like to test but on this bootable German Windows 10
+> > 32-bit+64-bit USB install medium, the content is different.  How would
+> > I find the offset in the USB image (you call it offset 454) which I
+> > should zero out to break Windows?
+> 
+> That would be offset 454 in the EFI boot image: Start LBA field of MBR
+> partition 1.
+> 
+> You may learn the block address of the image from xorriso:
+> 
+>   xorriso -indev "$ISO" -report_el_torito plain 2>/dev/null \
+>   | grep 'El Torito boot img : .* UEFI'
+> 
+> should say something like
+> 
+>   El Torito boot img :   2  UEFI  y   none  0x0000  0x00   1     515
+> 
+> The last number 515 is the 2048-byte block address of the EFI image.
+> (That's from the japanese ISO mentioned at debian-user.)
+> 
+> If you write four zero bytes at byte 515 * 2048 + 454 = 1055174, then
+> there is start LBA 0 in the slot of partition 1. This should trigger
+> the stalled boot process of the Macbook.
+> 
 
-Adrian
+florian@florianmacbook ~$ sudo fdisk -l /dev/sdb
+Disk /dev/sdb: 7.5 GiB, 8053063680 bytes, 15728640 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0x3093e6cb
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Device     Boot Start      End  Sectors  Size Id Type
+/dev/sdb1  *     2048 15728639 15726592  7.5G  c W95 FAT32 (LBA)
+florian@florianmacbook ~$ sudo dd if=/dev/sdb of=windoof
+Password: 
+15728640+0 records in
+15728640+0 records out
+8053063680 bytes (8.1 GB, 7.5 GiB) copied, 324.929 s, 24.8 MB/s
+
+So I calculate 512*2048+454=1049030.
+
+I do:
+
+florian@florianmacbook ~$ sudo dd if=/dev/zero bs=1 count=16 seek=1049030 of=/dev/sdb
+
+It still boots.  I believe what I calculated was wrong.  I do not continue.
+
+
+
+> But maybe the other bytes from 446 to 461 hamper recognition as partition
+> table entry. So more similar to the mformat image would be to zeroize
+> bytes 446 to 509 to clear the partition table, and then to write to bytes
+> 446 to 461 what we see as partition slot 1 in the grub-mkrescue EFI
+> partition:
+> 
+>   80  00  01  00  01  01  12  4f  00  00  00  00  40  0b  00  00
+> 
+
+Regards,
+Florian
 
