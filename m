@@ -1,52 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hPRno-0003Kx-JU
-	for mharc-grub-devel@gnu.org; Sat, 11 May 2019 09:12:36 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:36959)
+	id 1hPSrf-0006oE-PV
+	for mharc-grub-devel@gnu.org; Sat, 11 May 2019 10:20:39 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:37660)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <powerpc@ogness.net>) id 1hPMGA-0002uv-Rg
-	for grub-devel@gnu.org; Sat, 11 May 2019 03:17:31 -0400
+	(envelope-from <pelzflorian@pelzflorian.de>) id 1hPSrd-0006lr-An
+	for grub-devel@gnu.org; Sat, 11 May 2019 10:20:38 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <powerpc@ogness.net>) id 1hPMG9-0001YE-Rv
-	for grub-devel@gnu.org; Sat, 11 May 2019 03:17:30 -0400
-Received: from langrock.org ([178.77.97.68]:37848)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <powerpc@ogness.net>) id 1hPMG9-0001Tw-ME
-	for grub-devel@gnu.org; Sat, 11 May 2019 03:17:29 -0400
-Received: from p54a4d294.dip0.t-ipconnect.de ([84.164.210.148]
-	helo=lonestar.fn.ogness.net)
-	by langrock.org with esmtpsa (TLS1.2:DHE_RSA_AES_256_CBC_SHA256:256)
-	(Exim 4.80) (envelope-from <powerpc@ogness.net>)
-	id 1hPMEt-0006lZ-JA; Sat, 11 May 2019 09:16:11 +0200
-Received: from lonestar.fn.ogness.net (lonestar.fn.ogness.net [192.168.0.1])
-	by lonestar.fn.ogness.net (8.14.4/8.14.4/Debian-8+deb8u2) with ESMTP id
-	x4B7G4pk030451; Sat, 11 May 2019 09:16:05 +0200
-From: John Ogness <powerpc@ogness.net>
-To: debian-powerpc@lists.debian.org
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Debian Installer GRUB test image available
-References: <304142f4-7393-7051-98b8-46da6f6dcade@physik.fu-berlin.de>
-	<41AF1373-3EE4-4DC9-831A-079186F994CE@gmail.com>
-	<e1bbc145-ee9b-e916-6151-20d9755b00a2@physik.fu-berlin.de>
-	<8D07108B-9A27-4989-AA9F-5CC588F88B4A@gmail.com>
-	<8aafed57-0e23-ad87-0540-ee297d228b25@physik.fu-berlin.de>
-	<87ftptapiv.fsf@lonestar.fn.ogness.net>
-	<5a638697-bb76-4ab0-5638-6a19be321679@physik.fu-berlin.de>
-	<87pnoxyi7a.fsf@lonestar.fn.ogness.net>
-	<2546f533-3454-b116-b3be-c34851d034ca@physik.fu-berlin.de>
-	<871s15ki8z.fsf@lonestar.fn.ogness.net>
-	<ea160111-971c-25ef-ddf7-55fc9bc6b8b9@physik.fu-berlin.de>
-	<593e66d4-e468-fa87-8c06-4ef756c5061b@physik.fu-berlin.de>
-Date: Sat, 11 May 2019 09:16:00 +0200
-In-Reply-To: <593e66d4-e468-fa87-8c06-4ef756c5061b@physik.fu-berlin.de> (John
-	Paul Adrian Glaubitz's message of "Sat,
-	11 May 2019 08:22:54 +0200")
-Message-ID: <87sgtlpikv.fsf@lonestar.fn.ogness.net>
-User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/23.4 (gnu/linux)
+	(envelope-from <pelzflorian@pelzflorian.de>) id 1hPSrc-000482-EI
+	for grub-devel@gnu.org; Sat, 11 May 2019 10:20:37 -0400
+Received: from pelzflorian.de ([5.45.111.108]:36478 helo=mail.pelzflorian.de)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <pelzflorian@pelzflorian.de>)
+	id 1hPSrc-00047b-8R
+	for grub-devel@gnu.org; Sat, 11 May 2019 10:20:36 -0400
+Received: from pelzflorian.localdomain (unknown [5.45.111.108])
+	by mail.pelzflorian.de (Postfix) with ESMTPSA id 27AF0360038
+	for <grub-devel@gnu.org>; Sat, 11 May 2019 16:20:11 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=pelzflorian.de;
+	s=mail; t=1557584411;
+	bh=Db1BHi7d19xdkmYXDsBu6+VjZXA8D363ZTHdoFONqMk=;
+	h=Date:From:To:Subject:References:In-Reply-To;
+	b=SuAZxMHyH0bzvzQOSd5ROpRfG8qs37uS+KLmHv27slZIT3Jb+3WC86QfYycSUSvIc
+	SNt3OYfs2dZYWYtiyt1Pq+I/2QF8MYc7+OcUd0dLUeoqk43RDzP5TAnjqi0b40Nm4O
+	+EmGS7V65+zr9ZmYqzHItf6Q0c69WKvahNs7fz0g=
+Date: Sat, 11 May 2019 16:20:11 +0200
+From: "pelzflorian (Florian Pelz)" <pelzflorian@pelzflorian.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
+	partition
+Message-ID: <20190511142010.wwddbacurjzi542i@pelzflorian.localdomain>
+References: <20190511105149.ju2q76l5dgpaajrj@pelzflorian.localdomain>
+	<25430678662585939681@scdbackup.webframe.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 178.77.97.68
-X-Mailman-Approved-At: Sat, 11 May 2019 09:12:35 -0400
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <25430678662585939681@scdbackup.webframe.org>
+User-Agent: NeoMutt/20180716
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 5.45.111.108
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -58,67 +50,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 May 2019 07:17:31 -0000
+X-List-Received-Date: Sat, 11 May 2019 14:20:38 -0000
 
-On 2019-05-11, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de> wrote:
->>> If you find some time, I think it would be interesting if we had a
->>> grub-boot test image where BootX is using:
->>>
->>> <BOOT-SCRIPT>
->>> boot &device;:,\System\Library\CoreServices\grub.elf
->>> </BOOT-SCRIPT>
->>>
->>> I suspect Apple users would then be able to "properly" boot from USB
->>> with:
->>>
->>> boot usb0/disk:,\\:tbxi
->> 
->> Well, I can do a test build if you like with the file manually edited.
->> 
->> If that fixes the USB issue, we can just send a patch to GRUB upstream
->> to fix the issue just before the release.
->
-> I have done this now. Please try the following test image:
->
->> https://cdimage.debian.org/cdimage/ports/grub-test/debian-10.0-powerpc-grub-new-NETINST-1.iso
+On Sat, May 11, 2019 at 02:05:25PM +0200, Thomas Schmitt wrote:
+> > I will continue testing the Windows 10 USB install medium:
+> > /dev/sdb1  *     2048 15728639 15726592  7.5G  c W95 FAT32 (LBA)
+>=20
+> That's not an EFI System Partition.
+> So i assume the USB stick boots by BIOS and x86 machine code in the MBR=
+.
+> Unless we believe in EFI firmware that hops on arbitrary partitions ...
+>=20
+>=20
 
-Thank you for creating that image. Unfortunately it does not do as I
-expected on my iBook G4. Despite the BootX boot script containing:
+This is strange indeed.  The Macbook displays =E2=80=9CEFI Boot=E2=80=9D =
+in the boot
+selection menu.  efi/boot/bootia32.efi and efi/boot/bootx64.efi exist.
+It could be a decoy though.  I do not know how to verify on Windows if
+the boot used UEFI.  Shall I continue testing?
 
-<BOOT-SCRIPT>
-boot &device;:,\System\Library\CoreServices\grub.elf
-</BOOT-SCRIPT>
-
-When trying to boot the ISO from USB stick using the OF command:
-
-boot usb0/disk:,\\:tbxi
-   or
-boot usb0/disk:,\\BootX
-
-it still yields an error and shows that it tried:
-
-boot usb0/disk::,\System\Library\CoreServices\grub.elf
-
-(notice the double ":").
-
-Manually booting grub with the OF command:
-
-boot usb0/disk:,\System\Library\CoreServices\grub.elf
-    or
-boot usb0/disk:,\\grub.elf
-
-works. I had assumed that the extra ":" was coming from "&partition;"
-but that does not seem to be the case.
-
-I still believe specifying "&partition;" for an MSDOS partition table is
-incorrect because specifying a partition number invokes mac-parts, which
-is then unable to read the MSDOS partition table. (Using &partition; for
-the _installed_ grub works correctly because in that case we have an
-Apple partition table.)
-
-I will continue to investigate why the double colon is showing up and do
-some experimentation with different values to better understand how the
-iBook G4 firmware is handling the MSDOS partition table.
-
-John Ogness
+Regards,
+Florian
 
