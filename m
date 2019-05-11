@@ -1,59 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hPQmd-0003Uf-6J
-	for mharc-grub-devel@gnu.org; Sat, 11 May 2019 08:07:19 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:45405)
+	id 1hPRno-0003Kx-JU
+	for mharc-grub-devel@gnu.org; Sat, 11 May 2019 09:12:36 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:36959)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1hPQmb-0003UV-F9
-	for grub-devel@gnu.org; Sat, 11 May 2019 08:07:18 -0400
+	(envelope-from <powerpc@ogness.net>) id 1hPMGA-0002uv-Rg
+	for grub-devel@gnu.org; Sat, 11 May 2019 03:17:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1hPQmZ-0007Kc-Iw
-	for grub-devel@gnu.org; Sat, 11 May 2019 08:07:17 -0400
-Received: from mout.gmx.net ([212.227.17.22]:40463)
+	(envelope-from <powerpc@ogness.net>) id 1hPMG9-0001YE-Rv
+	for grub-devel@gnu.org; Sat, 11 May 2019 03:17:30 -0400
+Received: from langrock.org ([178.77.97.68]:37848)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1hPQmW-0007GK-75
-	for grub-devel@gnu.org; Sat, 11 May 2019 08:07:14 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
-	s=badeba3b8450; t=1557576423;
-	bh=zy/RM1e+moRnyTg7+29Uf6/j2iIn4E+ZCfVVbJFtC0A=;
-	h=X-UI-Sender-Class:Date:From:To:Subject:References:In-Reply-To;
-	b=CwOvbOLQRnBPQpemK5y7kP8yu4DEjn5z94QaRpFeg9sk4L/nHA15Leg2/e4kYs3PS
-	ZvzMhSjenOx1tuNUXGKn/sI5IlfIv1AgWoKazpV4tmuO5HGUH48skCb/jj+rgatlQp
-	NtSFaNTvj5yg9QrKUIklI5t47doO5D826CbqCVAk=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from scdbackup.webframe.org ([79.222.46.132]) by mail.gmx.com
-	(mrgmx105 [212.227.17.168]) with ESMTPSA (Nemesis) id
-	1M59GG-1hOKqh1Tdc-001BV3 for <grub-devel@gnu.org>;
-	Sat, 11 May 2019 14:07:03 +0200
-Date: Sat, 11 May 2019 14:05:25 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
-	partition
-Content-Type: text/plain; charset="utf-8"
-References: <20190511105149.ju2q76l5dgpaajrj@pelzflorian.localdomain>
-In-Reply-To: <20190511105149.ju2q76l5dgpaajrj@pelzflorian.localdomain>
-Message-Id: <25430678662585939681@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:AsXEJIJpdPg3Y78wTXTyA1G6RMDE1+ZW9tkeNRplvLwloh+Il0P
-	Z3SRWp+FejZ5aNQPDQLdftUO5/agtXtopf5QFlb+YQArK7JCQM2WFfYQT97ZD5RyJ+0RJqF
-	htXdZpSyWhOrt/QObr1RKuro+txN4YSXIsVDzBfzED8VtaANEyNqHg2fpM6hEX2n31WQxFL
-	pO3TUvpzmwCyWC7kdEOHw==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:YnJWXt3sswk=:u/2dNV1O6GacJSGzIaG9nN
-	+XomtCkfGWP2fXDeDUti/uSzlcmRcb8zKm0tArX3F9wS1JcWgl0DoO0LzA6pN4QrQc9hMkafK
-	Y32MLf4DYk+SUBG2lvzDxRvN9v/CwH/roJmCWkgNkDceckWPSBV9P7GsmN3WNMb2tvFAnzaUt
-	T5dMym5Nwa1Kk0I2mdkwUICcUmLy4cJBKuKDv7eSqiezRIXGIZSCTztHtGzCLAPXP41lcGWey
-	ARzA2/CJQUoA3BNInJ/Xgn4K/v0rm9KTAd4GTu9evRM6dYDNQFLrTRFvF8D3tbx3WuLQd0BpL
-	8690YRqn+cYVi+GISNLx2yUn7fYftniFa66UVIQhsUzmEIrDQZZwfEoaVIelFQO3K6BLS0Lkn
-	kIt/EZwUvSwqSr8aHbcxhiyhn7S/5iiMQzZZQmF7MB0goiqA4dy86kb3I2wJguphKgGqlHobW
-	wBZD2Pd2JFFK2M51LLJScwkR9pUP+Wbe8JDY0h8j4J9P4v+7WkU5MZkba9yMOTbqVT2hRuCJt
-	8a59UkxbOEQoOzQDuw7SZ0uS9+oE7Fh99k96OAPPsxs1e2zAL5bQPc7iNFhMmkI11RTWPnxnA
-	oYeVQujukuERNfjANIiXAPyNLqUFJt/2IJUBSRODYbHsMZQFHGoEuXi50Bi3981SrfXLE4ZCk
-	4/KAnURrQj+IX/cv1i+i3xKtUEa7fZjpwWeQWDYor6djxRHFh1/lDce0byj8k5s0FwhlfDnjk
-	3NrDNkh1GsEHpNJViw8pUM+wXgeESRNNfbyMiqZsodC/3EWsbv2K05qJ9ua15+ZVUruOarG2r
-	zu9kV9xZOjWgghuZOGTnYL6wjmT5YDXJflswUEA6ba3+VK5C2d/00wqcqmuoeuQIXpbg11x6H
-	/4fIKKxcmU6CHltJD+BR8hRjRau1057559N4noOjDcwGP+bP1Ur54p/Xzrz7dKDwlslf+lBaC
-	lSslKVQKmcw==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 212.227.17.22
+	(Exim 4.71) (envelope-from <powerpc@ogness.net>) id 1hPMG9-0001Tw-ME
+	for grub-devel@gnu.org; Sat, 11 May 2019 03:17:29 -0400
+Received: from p54a4d294.dip0.t-ipconnect.de ([84.164.210.148]
+	helo=lonestar.fn.ogness.net)
+	by langrock.org with esmtpsa (TLS1.2:DHE_RSA_AES_256_CBC_SHA256:256)
+	(Exim 4.80) (envelope-from <powerpc@ogness.net>)
+	id 1hPMEt-0006lZ-JA; Sat, 11 May 2019 09:16:11 +0200
+Received: from lonestar.fn.ogness.net (lonestar.fn.ogness.net [192.168.0.1])
+	by lonestar.fn.ogness.net (8.14.4/8.14.4/Debian-8+deb8u2) with ESMTP id
+	x4B7G4pk030451; Sat, 11 May 2019 09:16:05 +0200
+From: John Ogness <powerpc@ogness.net>
+To: debian-powerpc@lists.debian.org
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Debian Installer GRUB test image available
+References: <304142f4-7393-7051-98b8-46da6f6dcade@physik.fu-berlin.de>
+	<41AF1373-3EE4-4DC9-831A-079186F994CE@gmail.com>
+	<e1bbc145-ee9b-e916-6151-20d9755b00a2@physik.fu-berlin.de>
+	<8D07108B-9A27-4989-AA9F-5CC588F88B4A@gmail.com>
+	<8aafed57-0e23-ad87-0540-ee297d228b25@physik.fu-berlin.de>
+	<87ftptapiv.fsf@lonestar.fn.ogness.net>
+	<5a638697-bb76-4ab0-5638-6a19be321679@physik.fu-berlin.de>
+	<87pnoxyi7a.fsf@lonestar.fn.ogness.net>
+	<2546f533-3454-b116-b3be-c34851d034ca@physik.fu-berlin.de>
+	<871s15ki8z.fsf@lonestar.fn.ogness.net>
+	<ea160111-971c-25ef-ddf7-55fc9bc6b8b9@physik.fu-berlin.de>
+	<593e66d4-e468-fa87-8c06-4ef756c5061b@physik.fu-berlin.de>
+Date: Sat, 11 May 2019 09:16:00 +0200
+In-Reply-To: <593e66d4-e468-fa87-8c06-4ef756c5061b@physik.fu-berlin.de> (John
+	Paul Adrian Glaubitz's message of "Sat,
+	11 May 2019 08:22:54 +0200")
+Message-ID: <87sgtlpikv.fsf@lonestar.fn.ogness.net>
+User-Agent: Gnus/5.13 (Gnus v5.13) Emacs/23.4 (gnu/linux)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 178.77.97.68
+X-Mailman-Approved-At: Sat, 11 May 2019 09:12:35 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,47 +58,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 11 May 2019 12:07:18 -0000
+X-List-Received-Date: Sat, 11 May 2019 07:17:31 -0000
 
-Hi,
+On 2019-05-11, John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de> wrote:
+>>> If you find some time, I think it would be interesting if we had a
+>>> grub-boot test image where BootX is using:
+>>>
+>>> <BOOT-SCRIPT>
+>>> boot &device;:,\System\Library\CoreServices\grub.elf
+>>> </BOOT-SCRIPT>
+>>>
+>>> I suspect Apple users would then be able to "properly" boot from USB
+>>> with:
+>>>
+>>> boot usb0/disk:,\\:tbxi
+>> 
+>> Well, I can do a test build if you like with the file manually edited.
+>> 
+>> If that fixes the USB issue, we can just send a patch to GRUB upstream
+>> to fix the issue just before the release.
+>
+> I have done this now. Please try the following test image:
+>
+>> https://cdimage.debian.org/cdimage/ports/grub-test/debian-10.0-powerpc-grub-new-NETINST-1.iso
 
-> The Windows 8.1 ISO image that I downloaded from Microsoft yesterday
-> also cannot be booted from a USB drive on neither this Macbook or
-> another computer.
+Thank you for creating that image. Unfortunately it does not do as I
+expected on my iBook G4. Despite the BootX boot script containing:
 
-I wonder how other people can get to the impression that their attempts
-succeeded. (Will have to wait for somebody who is willing to go on with
-experiments after perceived success.)
+<BOOT-SCRIPT>
+boot &device;:,\System\Library\CoreServices\grub.elf
+</BOOT-SCRIPT>
 
+When trying to boot the ISO from USB stick using the OF command:
 
-> I will continue testing the Windows 10 USB install medium:
-> /dev/sdb1  *     2048 15728639 15726592  7.5G  c W95 FAT32 (LBA)
+boot usb0/disk:,\\:tbxi
+   or
+boot usb0/disk:,\\BootX
 
-That's not an EFI System Partition.
-So i assume the USB stick boots by BIOS and x86 machine code in the MBR.
-Unless we believe in EFI firmware that hops on arbitrary partitions ...
+it still yields an error and shows that it tried:
 
+boot usb0/disk::,\System\Library\CoreServices\grub.elf
 
-> So I calculate 512*2048+454=1049030.
-> florian@florianmacbook ~$ sudo dd if=/dev/zero bs=1 count=16 seek=1049030
-> of=/dev/sdb
-> It still boots.  I believe what I calculated was wrong.
+(notice the double ":").
 
-You zeroized the LBA field but also the block count field.
+Manually booting grub with the OF command:
 
-It should have been count=4 for the most minimal surgery (LBA=0x00000000).
-With count=16 you would have to seek to 512*2048+446 and afterwards would
-have to write a new partition table entry with LBA=0, non-zero block count,
-and probably a non-zero partition type.
+boot usb0/disk:,\System\Library\CoreServices\grub.elf
+    or
+boot usb0/disk:,\\grub.elf
 
+works. I had assumed that the extra ":" was coming from "&partition;"
+but that does not seem to be the case.
 
->  I do not continue.
+I still believe specifying "&partition;" for an MSDOS partition table is
+incorrect because specifying a partition number invokes mac-parts, which
+is then unable to read the MSDOS partition table. (Using &partition; for
+the _installed_ grub works correctly because in that case we have an
+Apple partition table.)
 
-Then let's disinfect our brains and go on with some useful work. :))
+I will continue to investigate why the double colon is showing up and do
+some experimentation with different values to better understand how the
+iBook G4 firmware is handling the MSDOS partition table.
 
-
-Have a nice day :)
-
-Thomas
-
+John Ogness
 
