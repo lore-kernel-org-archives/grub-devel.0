@@ -1,29 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hQQZE-0008NU-IJ
-	for mharc-grub-devel@gnu.org; Tue, 14 May 2019 02:05:36 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:44648)
+	id 1hQRgy-0003yN-6x
+	for mharc-grub-devel@gnu.org; Tue, 14 May 2019 03:17:40 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:59578)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1hQQZC-0008NG-OJ
-	for grub-devel@gnu.org; Tue, 14 May 2019 02:05:35 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1hQRgw-0003x4-DB
+	for grub-devel@gnu.org; Tue, 14 May 2019 03:17:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1hQQZB-0003Zr-S6
-	for grub-devel@gnu.org; Tue, 14 May 2019 02:05:34 -0400
-Received: from mout.gmx.net ([212.227.15.15]:41809)
+	(envelope-from <scdbackup@gmx.net>) id 1hQRgv-0004Aq-Bp
+	for grub-devel@gnu.org; Tue, 14 May 2019 03:17:38 -0400
+Received: from mout.gmx.net ([212.227.17.21]:50843)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1hQQZB-0003Y0-Ir
-	for grub-devel@gnu.org; Tue, 14 May 2019 02:05:33 -0400
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1hQIwE-0006x9-52
+	for grub-devel@gnu.org; Mon, 13 May 2019 17:56:54 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
-	s=badeba3b8450; t=1557813931;
+	s=badeba3b8450; t=1557784597;
 	bh=5hZixP5sPxgmWdciLCMoJvOauyWcN40cqtjdPatWWjg=;
 	h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
-	b=Y9B2KWen5E6rIIYKJRExDASpeJwB0ZC2wGt27shq7sKsmCsKybZLBdEnUPlnrNbHg
-	iNbQ2Mty1KtxX/ME/zcDqcDTJpkoLRaTMEBgX9DSnwFFyH3DU42+3yAfT95WYjVSS5
-	Gk784oW/7Um6BJ/J05uO0wBDiN2PYllRbJsA0Ykk=
+	b=JzsWt9V2bQ8ymtd5+0nY3jug7qQE+6KnOJBrN6b2B2ld2ie3BXDzng/2ZARyonYjv
+	b+TK/rVcSb18BheOLYSwjuluD7MGRH8xyXaY0fhZDVRdfKiu4lyrQvEFBhFV1Ggov8
+	42yyeCGSAdQ1XWmUDxXFwS+scx44P5HfgxZriupw=
 X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
 Received: from scdbackup.webframe.org ([79.222.46.132]) by mail.gmx.com
-	(mrgmx003 [212.227.17.190]) with ESMTPSA (Nemesis) id
-	0MgL1q-1h4tZt1qEg-00NfA0; Tue, 14 May 2019 08:05:31 +0200
-Date: Tue, 14 May 2019 08:04:01 +0200
+	(mrgmx102 [212.227.17.168]) with ESMTPSA (Nemesis) id
+	0M6P5z-1gSzPi15v1-00yQ7T; Mon, 13 May 2019 23:56:37 +0200
+Date: Mon, 13 May 2019 23:55:06 +0200
 From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
 Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
@@ -32,28 +32,28 @@ Content-Type: text/plain; charset="utf-8"
 Cc: <schierlm@gmx.de>
 References: <20190513210436.wdtmjtrertczuwf7@tomti.i.net-space.pl>
 In-Reply-To: <20190513210436.wdtmjtrertczuwf7@tomti.i.net-space.pl>
-Message-Id: <281286794407496054@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:hHNqw10lwIx4D3vmpk+qM/NWtdXhaQII4MbmJWodV8Y6LSemC5W
-	kE07a3Jiw1kUL3/mNcTSiI7iW6ACWoKIVnappiAGkoATi+GbyjtZaaj+Wy0cRXS1fw4xDv2
-	NpIeaMzabl8qyevnuL16pqeNqP9j7LsZcNsVN2UqN4nqnc5TsgfjSTywOFeG/+4HrKts+zZ
-	9l2hdV2rWlwTt47UuaE6Q==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:DzY2buqzd4w=:Nffs+OT7w97n1aWgkcligh
-	JDP6xdXVYvut1UkI4SriBcylbHQAjTicCk/AN9NhIw8oQTaRkorT7G9zpwAbRIlybrXGgDpsd
-	1uTG0DkNBzUBJBw7E+6jDEknZ2pGxVyrPYRZi1QlxQd+rzjnjwgedte25zR6DMLg0l7mJ/BkV
-	6NCQ5WXsuiO1rI13iuHOoNydVl+AxzZ6l1SmwxeQt16Yq26SMm2Ll+udo9HBtjZv45LLZme9N
-	R+omR3ch1m8cSke8dorj9F5uJdl+FkfN0A8DsjppiwjTwdjIsnGG6Wh4mvwCWpSNeU2NFVlJe
-	35sfjZKVjAIOxyHWFKc9wxHqDYFQmLBObHzzRyIW7mMwbvBT//Do+vE6O1fpmYhK9K4AFsFJb
-	Z4RbqVy10GtgACufe00UtrPzY4dEUdYe6k5eZobUHNTejya6a9SCD+vLtADcc9xl0azH9SQ5/
-	DF+i3q0B79j0wuEw/1RcZmGGY6d3Qpb3+Dpnn56+iwsRVFjTdeW6RiezcbA/pNpoJWfWKgEX8
-	KrFtYDbRPdK1Q63cV57gCNOYizvcWQ0lAiP9MPAK3nFZwm0Huuo9+ZMeB0L4IXE8CgIH76OsP
-	5U4qZk3An1Vx0CL+tCCoeTg2gk8YbvWZZ8bO1nM/jno4pAvHGpORL7lvLrJLav2Jt8kbvk2CI
-	WCi5JcTt02htGhQqKP7VjV1mL0hq9zeakltNVjHYq6bZLMpEb4SLTlxy7X3HNoMVc+4tMu7vs
-	t4qxc14bxaJrL3KjcGU3wY3UUSha+f+4mJkWHwJrspSsgmSYfo/VgkLKTD+l+weLD4MD+8W3b
-	kYQfaOe2eiA5yhx/P3iGWEvTS7I5IIF9jUJlWp1FhMdB5FCQ5KgGH6HwAYUuV0xYR7RJbMeXq
-	baDBlylVn58en7F5jI6vnQMez09bVrc6XczslEN3eglDwM3vle9QQ8DBeq+BNzmMzvrB3+Toy
-	Dhg5hLvRInw==
+Message-Id: <11182679267462435257@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:sh9Wibf8g3AXaANGnRuRKqO4ZKDU2cswaV+RXXUrMWGQ5fayptb
+	6wUtg+urk+U0rfS7HS6WQDYUu6I4ZtI+y7+LjYmoHFQ6lzLr/1M+QLoVNv2nGEaEP0iv1RU
+	0P3DYEYG0Nu48RQZmomerp/iTQcEoJWx6dAPwae3DVLdM5r6uX1WDxF0f4tFSrirVdr1VhA
+	f91mKUahY61xtFStPvOFQ==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:KWWWGhtzze0=:Pig7RmENVsb9FauwaAORjs
+	+ChSzGDB+Ysb+85OZnDflgedqlTBSLabiTH0MDAnnqaAuPy8c66M3oQ0uxKPF+BOfG/YatnHr
+	c6I3L2Sb0Aonhaq7rbpj3Pflx73IeJocPNOURKPLb0/VU5lLBvxulVaBUfPlSNR2Ow/moFJpd
+	IOUIYUrth4X096NFiOcozDAC2REsFhc8Qasl9Wdxu8NLpGfAsg8XryPrO3DTQIu9N6ZZLhsMP
+	L2B8nxT+wAAbOTK7RUAbFmnm/BchToiJQEhHPpMzX2K8RQVAnVLp7dH2tTodzLjcgAhyNQvbe
+	ZAkL0d0EaBP43z7FteBj2oDrLQs5dGvYZBzBYOTPPvBD5r4zJvlDnumbTEU6Ol7cS9ZmLzYzS
+	8ho8FNgpviQkgNQ3HbXKfaj6kUZkocNRDzsAyq5wwt4nzL5z91L5qq1o6Zjr9/8hqipLlhWN3
+	lHzBv9ukNphQ2qbiTziAz9YUvD/74C0qKvc9JW2T4IlyrQkBPJ8h2wnR5134ia/+zJH0rmXBo
+	gBMRxg+0bY24vNd+MmH69aBAYwxswgmcDAf93Ayw53MGjhlHY+i8ovEvfEWXsgZRfkhd8k7Zz
+	UcSnktqbAwyBBuHJEnWLJhil8c6LTuC9S+cpvA4u5HB2ZJFmtfWiGfp1Lkq5Xynd16FK+nJbE
+	ucTSE/p78PsHj9o1AEY9SRwHuxmkNlmrC08jY4rj304vClNBwvqv3usoFHX1JiH2SEKdOKWjK
+	MEaZh1MEjANtVCAC5m4aACXMIWIn42tdG8GgAxYg0VWfbFuj6hFO3x6DXq3g69H7yUX3EUf7y
+	9LbcgYKvLhE+Hba/Cn//GWan48yjf4jqTexJhJO6zSofM1ZAe0M6zW3GcenFkFnzc1HF4D1UV
+	uLIFvB1yiIubs4YuDW+Cyv5llFAVYBMQUkhWDRQ6lDFxL68jk/0L3MFlwz7JgFUH/B7wampJ7
+	g0o8wab2F4g==
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 212.227.15.15
+X-Received-From: 212.227.17.21
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,7 +65,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 May 2019 06:05:35 -0000
+X-List-Received-Date: Tue, 14 May 2019 07:17:39 -0000
 
 Hi,
 
