@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hQXKV-0003fz-FD
-	for mharc-grub-devel@gnu.org; Tue, 14 May 2019 09:18:51 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:49575)
+	id 1hQXXW-0005ww-G4
+	for mharc-grub-devel@gnu.org; Tue, 14 May 2019 09:32:18 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:52409)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hQXKT-0003fQ-1U
-	for grub-devel@gnu.org; Tue, 14 May 2019 09:18:50 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hQXXT-0005vr-AG
+	for grub-devel@gnu.org; Tue, 14 May 2019 09:32:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hQXKR-0008PK-6C
-	for grub-devel@gnu.org; Tue, 14 May 2019 09:18:49 -0400
-Received: from mail.csgraf.de ([188.138.100.120]:33814
+	(envelope-from <agraf@csgraf.de>) id 1hQXXP-0005kv-8T
+	for grub-devel@gnu.org; Tue, 14 May 2019 09:32:15 -0400
+Received: from mail.csgraf.de ([188.138.100.120]:33824
 	helo=zulu616.server4you.de) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hQXKP-0008No-4K
-	for grub-devel@gnu.org; Tue, 14 May 2019 09:18:47 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hQXXP-0005ie-1a
+	for grub-devel@gnu.org; Tue, 14 May 2019 09:32:11 -0400
 Received: from macbook-2.local (unknown [70.102.71.89])
-	by csgraf.de (Postfix) with ESMTPSA id 3309B39003D0;
-	Tue, 14 May 2019 15:18:43 +0200 (CEST)
-Subject: Re: [PATCH v2 8/8] travis: Test module loading from tftp as well
+	by csgraf.de (Postfix) with ESMTPSA id 0F7AB390054D;
+	Tue, 14 May 2019 15:32:08 +0200 (CEST)
+Subject: Re: [PATCH v2 7/8] travis: Add ARM thumb target to tests
 To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <dkiper@net-space.pl>
+	Leif Lindholm <leif.lindholm@linaro.org>
 References: <20190502065537.25636-1-agraf@csgraf.de>
-	<20190502065537.25636-9-agraf@csgraf.de>
-	<20190510112452.xis6j4aetn6hizbs@tomti.i.net-space.pl>
+	<20190502065537.25636-8-agraf@csgraf.de>
+	<20190514100504.glgnspe26wkf3vet@bivouac.eciton.net>
 From: Alexander Graf <agraf@csgraf.de>
-Message-ID: <572e844b-7711-4b10-45fe-eddb01d2e8f5@csgraf.de>
-Date: Tue, 14 May 2019 06:18:41 -0700
+Message-ID: <b3ea0618-ffa4-1f1d-cd71-29c7e68848cf@csgraf.de>
+Date: Tue, 14 May 2019 06:32:06 -0700
 User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:60.0)
 	Gecko/20100101 Thunderbird/60.6.1
 MIME-Version: 1.0
-In-Reply-To: <20190510112452.xis6j4aetn6hizbs@tomti.i.net-space.pl>
+In-Reply-To: <20190514100504.glgnspe26wkf3vet@bivouac.eciton.net>
 Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
 Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 188.138.100.120
 X-BeenThere: grub-devel@gnu.org
@@ -44,74 +44,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 May 2019 13:18:50 -0000
+X-List-Received-Date: Tue, 14 May 2019 13:32:16 -0000
 
 
-On 10.05.19 13:24, Daniel Kiper wrote:
-> On Thu, May 02, 2019 at 08:55:37AM +0200, Alexander Graf wrote:
->> The travis test today only uses modules that are delivered with the
->> grub.efi binary. Let's drop echo and reboot and see if grub can load
->> them dynamically.
->>
->> For this, we need to ensure that all modules required to load additional
->> modules are included in the grub binary. Some of these are target
->> specific (like efinet), so only include them conditionally.
->>
->> Furthermore, the iPXE option rom included in Ubuntu Xenial seems to be
->> broken, so we need to ensure that we only use the OVMF built-in network
->> driver and not pass in an option rom.
->>
+On 14.05.19 12:05, Leif Lindholm wrote:
+> Comment here as well:
+>
+> On Thu, May 02, 2019 at 08:55:36AM +0200, Alexander Graf wrote:
+>> We hit an error case which only got triggered on ARM Thumb code. So
+>> let's make sure we test that combination as well.
+> This is the default for at least several and possibly most ARMv7-A
+> distributions/prebuilt toolchains.
+>
+> So while a good idea, if you want to specifically force instruction
+> set use, the opposite case needs to be set up with -marm.
+>
 >> Signed-off-by: Alexander Graf <agraf@csgraf.de>
->>
 >> ---
->>
->> v1 -> v2:
->>
->>   - new patch
->> ---
->>  .travis.yml | 22 +++++++++++++++++-----
->>  1 file changed, 17 insertions(+), 5 deletions(-)
+>>  .travis.yml | 5 +++++
+>>  1 file changed, 5 insertions(+)
 >>
 >> diff --git a/.travis.yml b/.travis.yml
->> index d8f6170e6..9bed42ac5 100644
+>> index 8571d9f1c..d8f6170e6 100644
 >> --- a/.travis.yml
 >> +++ b/.travis.yml
->> @@ -67,15 +67,27 @@ script:
->>      done
->>
->>    # Our test canary.
->> -  - echo -e "insmod echo\\ninsmod reboot\\necho hello world\\nreboot" > grub.cfg
->> +  - echo -e "insmod echo\\ninsmod reboot\\necho hello world\\nreboot" > /tmp/grub/lib/grub/grub.cfg
->>
->>    # Assemble images and possibly run them.
->> -  - ( for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal || exit; done )
->> +  - ( for target in $GRUB_TARGETS; do
->> +        pushd /tmp/grub/lib/grub/;
->> +        if [ -f $target/efinet.mod ]; then
->> +          EXTMODULES="efinet";
->> +        else
->> +          EXTMODULES="";
->> +        fi;
->> +        grub-mkimage -p / -O $target -o grub-$target normal tftp $EXTMODULES || exit;
->> +        popd;
->> +      done )
->>
->>    # Run images we know how to run.
->> -  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64                          -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
->> -  - if [[ "$GRUB_TARGETS" == *"arm64-efi"* ]];  then qemu-system-aarch64 -M virt -cpu cortex-a57 -bios QEMU_EFI.aarch64.fd     -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-arm64-efi  | tee grub.log && grep "hello world" grub.log; fi
->> -  - if [[ "$GRUB_TARGETS" == *"arm-efi"* ]];    then qemu-system-arm     -M virt -cpu cortex-a15 -bios QEMU_EFI.arm.fd         -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-arm-efi    | tee grub.log && grep "hello world" grub.log; fi
->> +  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64                          -bios /usr/share/ovmf/OVMF.fd
->> +                         -m 512 -no-reboot -nographic -net none -netdev user,id=nd,tftp=/tmp/grub/lib/grub/,bootfile=grub-x86_64-efi -device virtio-net-pci,netdev=nd,romfile="" | tee grub.log && grep "hello world" grub.log; fi
->> +  - if [[ "$GRUB_TARGETS" == *"arm64-efi"* ]];  then qemu-system-aarch64 -M virt -cpu cortex-a57 -bios QEMU_EFI.aarch64.fd
->> +                         -m 512 -no-reboot -nographic -net none -netdev user,id=nd,tftp=/tmp/grub/lib/grub/,bootfile=grub-arm64-efi  -device virtio-net-pci,netdev=nd,romfile="" | tee grub.log && grep "hello world" grub.log; fi
->> +  - if [[ "$GRUB_TARGETS" == *"arm-efi"* ]];    then qemu-system-arm     -M virt -cpu cortex-a15 -bios QEMU_EFI.arm.fd
->> +                         -m 512 -no-reboot -nographic -net none -netdev user,id=nd,tftp=/tmp/grub/lib/grub/,bootfile=grub-arm-efi    -device virtio-net-pci,netdev=nd,romfile="" | tee grub.log && grep "hello world" grub.log; fi
-> I am not sure why you do not use grep directly on the output.
-> Could you drop tee? If yes please drop it from all commands.
+>> @@ -106,6 +106,11 @@ matrix:
+>>        env:
+>>          - GRUB_TARGETS=3D"arm-coreboot-vexpress arm-efi arm-uboot"
+>>          - CROSS_TARGETS=3D"arm-linux-gnueabi"
+> But, wait...
+> arm-linux-gnueabi is the softfloat (v5te) toolchain - if we want to
+> test that, fine - but we definitely need to test arm-linux-gnueabihf.
+>
+> First of all, I would expect that this toolchain will not use T32
+> (Thumb-2) instructions by default, so much of the code will end up
+> being compiled as A32 anyway.
 
 
-This way you can see the VM output on the log. Without that, it becomes
-really hard to debug when something goes wrong.
+Yeah, that's why we don't need to pass in -marm I guess. But I also
+don't see an explicit hardfloat cross gcc on kernel.org?
+
+=C2=A0 https://mirrors.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.=
+1.0/
 
 
 Alex
