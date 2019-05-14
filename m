@@ -1,59 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hQRgy-0003yN-6x
-	for mharc-grub-devel@gnu.org; Tue, 14 May 2019 03:17:40 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:59578)
+	id 1hQTqj-0005RE-VX
+	for mharc-grub-devel@gnu.org; Tue, 14 May 2019 05:35:54 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:40791)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1hQRgw-0003x4-DB
-	for grub-devel@gnu.org; Tue, 14 May 2019 03:17:39 -0400
+	(envelope-from <Ovidiu.Panait@windriver.com>) id 1hQTqh-0005OP-CY
+	for grub-devel@gnu.org; Tue, 14 May 2019 05:35:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <scdbackup@gmx.net>) id 1hQRgv-0004Aq-Bp
-	for grub-devel@gnu.org; Tue, 14 May 2019 03:17:38 -0400
-Received: from mout.gmx.net ([212.227.17.21]:50843)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1hQIwE-0006x9-52
-	for grub-devel@gnu.org; Mon, 13 May 2019 17:56:54 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
-	s=badeba3b8450; t=1557784597;
-	bh=5hZixP5sPxgmWdciLCMoJvOauyWcN40cqtjdPatWWjg=;
-	h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
-	b=JzsWt9V2bQ8ymtd5+0nY3jug7qQE+6KnOJBrN6b2B2ld2ie3BXDzng/2ZARyonYjv
-	b+TK/rVcSb18BheOLYSwjuluD7MGRH8xyXaY0fhZDVRdfKiu4lyrQvEFBhFV1Ggov8
-	42yyeCGSAdQ1XWmUDxXFwS+scx44P5HfgxZriupw=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from scdbackup.webframe.org ([79.222.46.132]) by mail.gmx.com
-	(mrgmx102 [212.227.17.168]) with ESMTPSA (Nemesis) id
-	0M6P5z-1gSzPi15v1-00yQ7T; Mon, 13 May 2019 23:56:37 +0200
-Date: Mon, 13 May 2019 23:55:06 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
-	partition
-Content-Type: text/plain; charset="utf-8"
-Cc: <schierlm@gmx.de>
-References: <20190513210436.wdtmjtrertczuwf7@tomti.i.net-space.pl>
-In-Reply-To: <20190513210436.wdtmjtrertczuwf7@tomti.i.net-space.pl>
-Message-Id: <11182679267462435257@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:sh9Wibf8g3AXaANGnRuRKqO4ZKDU2cswaV+RXXUrMWGQ5fayptb
-	6wUtg+urk+U0rfS7HS6WQDYUu6I4ZtI+y7+LjYmoHFQ6lzLr/1M+QLoVNv2nGEaEP0iv1RU
-	0P3DYEYG0Nu48RQZmomerp/iTQcEoJWx6dAPwae3DVLdM5r6uX1WDxF0f4tFSrirVdr1VhA
-	f91mKUahY61xtFStPvOFQ==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:KWWWGhtzze0=:Pig7RmENVsb9FauwaAORjs
-	+ChSzGDB+Ysb+85OZnDflgedqlTBSLabiTH0MDAnnqaAuPy8c66M3oQ0uxKPF+BOfG/YatnHr
-	c6I3L2Sb0Aonhaq7rbpj3Pflx73IeJocPNOURKPLb0/VU5lLBvxulVaBUfPlSNR2Ow/moFJpd
-	IOUIYUrth4X096NFiOcozDAC2REsFhc8Qasl9Wdxu8NLpGfAsg8XryPrO3DTQIu9N6ZZLhsMP
-	L2B8nxT+wAAbOTK7RUAbFmnm/BchToiJQEhHPpMzX2K8RQVAnVLp7dH2tTodzLjcgAhyNQvbe
-	ZAkL0d0EaBP43z7FteBj2oDrLQs5dGvYZBzBYOTPPvBD5r4zJvlDnumbTEU6Ol7cS9ZmLzYzS
-	8ho8FNgpviQkgNQ3HbXKfaj6kUZkocNRDzsAyq5wwt4nzL5z91L5qq1o6Zjr9/8hqipLlhWN3
-	lHzBv9ukNphQ2qbiTziAz9YUvD/74C0qKvc9JW2T4IlyrQkBPJ8h2wnR5134ia/+zJH0rmXBo
-	gBMRxg+0bY24vNd+MmH69aBAYwxswgmcDAf93Ayw53MGjhlHY+i8ovEvfEWXsgZRfkhd8k7Zz
-	UcSnktqbAwyBBuHJEnWLJhil8c6LTuC9S+cpvA4u5HB2ZJFmtfWiGfp1Lkq5Xynd16FK+nJbE
-	ucTSE/p78PsHj9o1AEY9SRwHuxmkNlmrC08jY4rj304vClNBwvqv3usoFHX1JiH2SEKdOKWjK
-	MEaZh1MEjANtVCAC5m4aACXMIWIn42tdG8GgAxYg0VWfbFuj6hFO3x6DXq3g69H7yUX3EUf7y
-	9LbcgYKvLhE+Hba/Cn//GWan48yjf4jqTexJhJO6zSofM1ZAe0M6zW3GcenFkFnzc1HF4D1UV
-	uLIFvB1yiIubs4YuDW+Cyv5llFAVYBMQUkhWDRQ6lDFxL68jk/0L3MFlwz7JgFUH/B7wampJ7
-	g0o8wab2F4g==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 212.227.17.21
+	(envelope-from <Ovidiu.Panait@windriver.com>) id 1hQTqf-0006Q5-Ar
+	for grub-devel@gnu.org; Tue, 14 May 2019 05:35:50 -0400
+Received: from mail5.windriver.com ([192.103.53.11]:36896 helo=mail5.wrs.com)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <Ovidiu.Panait@windriver.com>)
+	id 1hQTqf-0006Lj-0A
+	for grub-devel@gnu.org; Tue, 14 May 2019 05:35:49 -0400
+Received: from ALA-HCB.corp.ad.wrs.com (ala-hcb.corp.ad.wrs.com
+	[147.11.189.41])
+	by mail5.wrs.com (8.15.2/8.15.2) with ESMTPS id x4E8ftFe013255
+	(version=TLSv1 cipher=AES128-SHA bits=128 verify=FAIL)
+	for <grub-devel@gnu.org>; Tue, 14 May 2019 01:42:20 -0700
+Received: from otp-opanait-l1.corp.ad.wrs.com (128.224.124.169) by
+	ALA-HCB.corp.ad.wrs.com (147.11.189.41) with Microsoft SMTP Server id
+	14.3.439.0; Tue, 14 May 2019 01:42:13 -0700
+From: Ovidiu Panait <ovidiu.panait@windriver.com>
+To: <grub-devel@gnu.org>
+Subject: [PATCH] grub-mkconfig: Use -c instead of --printf for stat
+Date: Tue, 14 May 2019 11:40:55 +0300
+Message-ID: <20190514084055.12123-1-ovidiu.panait@windriver.com>
+X-Mailer: git-send-email 2.17.1
+MIME-Version: 1.0
+Content-Type: text/plain
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 192.103.53.11
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -65,54 +42,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 May 2019 07:17:39 -0000
+X-List-Received-Date: Tue, 14 May 2019 09:35:52 -0000
 
-Hi,
+"--printf" only works with the stat variant provided by coreutils.
 
-Daniel Kiper wrote:
-> may I ask you to write a summary of your findings,
+With busybox, stat will fail with the following error:
+stat: unrecognized option '--printf=%T'
 
-A Macbook took offense from the MBR partition table entry in the EFI FAT
-image which grub-mkrescue produces by help of mformat(1).
-Vladimir stated that this partition table entry is not intentional and
-that the information in block 0, which would be missing after using mformat
-option -k, is probably not needed.
+Usage: stat [OPTIONS] FILE...
 
-Vladimir's proposal to look into the EFI partitions of MS-Windows ISOs
-led to the insight that their MBR partition table space is filled with
-cleartext. I.e. not-zero is usual. Credibly looking partition table entry
-starting at LBA 0 is not usual.
+Signed-off-by: Ovidiu Panait <ovidiu.panait@windriver.com>
+---
+ util/grub-mkconfig.in | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-(Further we learned that Microsoft has its own protocol implemented in EFIs
- by which they boot USB sticks with MBR partitioning and no partition of
- type 0xEF.)
-
-
-> what works and what does not
-
-The only thing that was found to not work is a MBR partition entry 1 which
-starts at LBA 0. Probably it needs to have non-zero block count and non-zero
-type.
-
-
-> how the issue should be fixed
-
-Safest seems to be not to change the mformat run in grub-mkrescue but
-rather to postprocess its result, e.g. before the run of mcopy which
-populates the image.
-Postprocessing would mean to zeroize the whole range of MBR partition
-table entries. That's bytes 446 to 509 of the FAT image.
-
-
-> why this fix should land in the upcoming release.
-
-It may well wait until the start of the next release cycle, although i deem
-it easy to test and of low risk. Most Linux distros have zeros where i
-propose to put them. They make their EFI images by mkfs.fat(8).
-
-
-Have a nice day :)
-
-Thomas
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index 33332360e..9f477ff05 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -145,7 +145,7 @@ GRUB_DEVICE_BOOT_UUID="`${grub_probe} --device ${GRUB_DEVICE_BOOT} --target=fs_u
+ GRUB_FS="`${grub_probe} --device ${GRUB_DEVICE} --target=fs 2> /dev/null || echo unknown`"
+ 
+ if [ x"$GRUB_FS" = xunknown ]; then
+-    GRUB_FS="$(stat -f --printf=%T / || echo unknown)"
++    GRUB_FS="$(stat -f -c %T / || echo unknown)"
+ fi
+ 
+ # Provide a default set of stock linux early initrd images.
+-- 
+2.20.1
 
 
