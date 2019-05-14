@@ -1,62 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hQQMV-0004tM-3D
-	for mharc-grub-devel@gnu.org; Tue, 14 May 2019 01:52:27 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:60075)
+	id 1hQQZE-0008NU-IJ
+	for mharc-grub-devel@gnu.org; Tue, 14 May 2019 02:05:36 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:44648)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jacob.kroon@gmail.com>) id 1hQQMS-0004tC-TF
-	for grub-devel@gnu.org; Tue, 14 May 2019 01:52:25 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1hQQZC-0008NG-OJ
+	for grub-devel@gnu.org; Tue, 14 May 2019 02:05:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jacob.kroon@gmail.com>) id 1hQQMR-0000YA-SZ
-	for grub-devel@gnu.org; Tue, 14 May 2019 01:52:24 -0400
-Received: from mail-it1-x144.google.com ([2607:f8b0:4864:20::144]:52800)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jacob.kroon@gmail.com>)
-	id 1hQQMR-0000XR-He
-	for grub-devel@gnu.org; Tue, 14 May 2019 01:52:23 -0400
-Received: by mail-it1-x144.google.com with SMTP id q65so3006691itg.2
-	for <grub-devel@gnu.org>; Mon, 13 May 2019 22:52:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=mime-version:references:in-reply-to:from:date:message-id:subject:to
-	:cc; bh=3jNH4HKjNuK1yZbcqFSMz+j2pkSHvb1yBPahgLGn1Ps=;
-	b=N3Y2Cw3XalYL5uGGovc7Lpra7oX/lmqi+EeH2oTmnkE3y5feavccU+EsANkhYEM1ok
-	va0s2wDorumOOy9negYxZoeu8nI3VRksLvEqp2WLt/syRnJ/CKvD9ivmV6Xmh1V7rSsW
-	MsDpw2FLI1+y33MfUCuWU/1GJRe6MMwMJPjcHXB6Iq4bEIYpjwfSK6dMDrPxXH+f9hdY
-	9hIcCikHMJ0y8tkTR1D45UasPX28S2g2cO27SRB3ZFg6/2nIfAxO1XEpzH9ehDAEjk8a
-	ItenK6kHZrn41qF7FPXeSPL731G4+ZvPqc883LMbe2VsZqO0iFi37hdEazHFwl54R63G
-	sSMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:mime-version:references:in-reply-to:from:date
-	:message-id:subject:to:cc;
-	bh=3jNH4HKjNuK1yZbcqFSMz+j2pkSHvb1yBPahgLGn1Ps=;
-	b=LzfAR61VJaPmNMabObEy4Tx13MVCAxVTyzzjrmP1xuGaI8HWsz3GZfkQNRv8JdKbH1
-	ZxiXChixYzFGKp/nOsMS5iNxyPFWQVO9vv+Md1z1lnbKamvj/0Lp51uStlxYq3DaP1hf
-	IFRVKHZHBN/zZ2ZMWgAZNtVb8oihuq11snz/yYMGp5Ot+yu734fCXPDvY/PbK59IAR+j
-	jIZaa2ZR+a5pP4VeF5ZpQOqunj6aUMeM4jSwXv1yXRjCebzYQN4dgwU49DwfdAGzx2g5
-	mJMNDcNxjweYiuQ3rg9Y3ykfmlFEzv6Feh07GRlHNJXodh47zfJOOsnNsTyFSMQ/u6bm
-	+7+Q==
-X-Gm-Message-State: APjAAAXWDUT5iobNDXDf1xeVCxElhglfjBTRV6k9VfjZ2KZUKBza/EqA
-	NBYi/sZvqgzh4jlCe9Rx6Xgy3N28twkKi0Wt5cqtZw==
-X-Google-Smtp-Source: APXvYqxGygzbhvC8VaxVQj3LJxSmOnCV6asah4zIpNCXHYegSEGLQ+qcfebbJJlqGJi4RRXBO5zr5HKg9reMrwWkDqM=
-X-Received: by 2002:a05:660c:404:: with SMTP id
-	c4mr2281615itk.60.1557813142604; 
-	Mon, 13 May 2019 22:52:22 -0700 (PDT)
-MIME-Version: 1.0
-References: <20190513133222.2373-1-jacob.kroon@gmail.com>
-	<CAEaD8JOnMmhq4qR979iwu2Pr1AvBACSDZuZ5Dhe_5=o3KPgEVw@mail.gmail.com>
-	<CAPbeDCmdi0x4QQtz5nj4kTU5=6oKGDAbUbXTZb9QtkysKCsReg@mail.gmail.com>
-	<62a5e303-8b83-4b67-0b76-b7372970cf36@slint.fr>
-In-Reply-To: <62a5e303-8b83-4b67-0b76-b7372970cf36@slint.fr>
-From: Jacob Kroon <jacob.kroon@gmail.com>
-Date: Tue, 14 May 2019 07:52:11 +0200
-Message-ID: <CAPbeDCnJMdTKeobXHANkP8dQRBFoGHs2COoVsHUx8qLNhErrkQ@mail.gmail.com>
-Subject: Re: [PATCH v5] probe: Support probing for GPT partition UUID with -g
-To: Didier Spaier <didier@slint.fr>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4864:20::144
+	(envelope-from <scdbackup@gmx.net>) id 1hQQZB-0003Zr-S6
+	for grub-devel@gnu.org; Tue, 14 May 2019 02:05:34 -0400
+Received: from mout.gmx.net ([212.227.15.15]:41809)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1hQQZB-0003Y0-Ir
+	for grub-devel@gnu.org; Tue, 14 May 2019 02:05:33 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+	s=badeba3b8450; t=1557813931;
+	bh=5hZixP5sPxgmWdciLCMoJvOauyWcN40cqtjdPatWWjg=;
+	h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+	b=Y9B2KWen5E6rIIYKJRExDASpeJwB0ZC2wGt27shq7sKsmCsKybZLBdEnUPlnrNbHg
+	iNbQ2Mty1KtxX/ME/zcDqcDTJpkoLRaTMEBgX9DSnwFFyH3DU42+3yAfT95WYjVSS5
+	Gk784oW/7Um6BJ/J05uO0wBDiN2PYllRbJsA0Ykk=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([79.222.46.132]) by mail.gmx.com
+	(mrgmx003 [212.227.17.190]) with ESMTPSA (Nemesis) id
+	0MgL1q-1h4tZt1qEg-00NfA0; Tue, 14 May 2019 08:05:31 +0200
+Date: Tue, 14 May 2019 08:04:01 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
+	partition
+Content-Type: text/plain; charset="utf-8"
+Cc: <schierlm@gmx.de>
+References: <20190513210436.wdtmjtrertczuwf7@tomti.i.net-space.pl>
+In-Reply-To: <20190513210436.wdtmjtrertczuwf7@tomti.i.net-space.pl>
+Message-Id: <281286794407496054@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:hHNqw10lwIx4D3vmpk+qM/NWtdXhaQII4MbmJWodV8Y6LSemC5W
+	kE07a3Jiw1kUL3/mNcTSiI7iW6ACWoKIVnappiAGkoATi+GbyjtZaaj+Wy0cRXS1fw4xDv2
+	NpIeaMzabl8qyevnuL16pqeNqP9j7LsZcNsVN2UqN4nqnc5TsgfjSTywOFeG/+4HrKts+zZ
+	9l2hdV2rWlwTt47UuaE6Q==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:DzY2buqzd4w=:Nffs+OT7w97n1aWgkcligh
+	JDP6xdXVYvut1UkI4SriBcylbHQAjTicCk/AN9NhIw8oQTaRkorT7G9zpwAbRIlybrXGgDpsd
+	1uTG0DkNBzUBJBw7E+6jDEknZ2pGxVyrPYRZi1QlxQd+rzjnjwgedte25zR6DMLg0l7mJ/BkV
+	6NCQ5WXsuiO1rI13iuHOoNydVl+AxzZ6l1SmwxeQt16Yq26SMm2Ll+udo9HBtjZv45LLZme9N
+	R+omR3ch1m8cSke8dorj9F5uJdl+FkfN0A8DsjppiwjTwdjIsnGG6Wh4mvwCWpSNeU2NFVlJe
+	35sfjZKVjAIOxyHWFKc9wxHqDYFQmLBObHzzRyIW7mMwbvBT//Do+vE6O1fpmYhK9K4AFsFJb
+	Z4RbqVy10GtgACufe00UtrPzY4dEUdYe6k5eZobUHNTejya6a9SCD+vLtADcc9xl0azH9SQ5/
+	DF+i3q0B79j0wuEw/1RcZmGGY6d3Qpb3+Dpnn56+iwsRVFjTdeW6RiezcbA/pNpoJWfWKgEX8
+	KrFtYDbRPdK1Q63cV57gCNOYizvcWQ0lAiP9MPAK3nFZwm0Huuo9+ZMeB0L4IXE8CgIH76OsP
+	5U4qZk3An1Vx0CL+tCCoeTg2gk8YbvWZZ8bO1nM/jno4pAvHGpORL7lvLrJLav2Jt8kbvk2CI
+	WCi5JcTt02htGhQqKP7VjV1mL0hq9zeakltNVjHYq6bZLMpEb4SLTlxy7X3HNoMVc+4tMu7vs
+	t4qxc14bxaJrL3KjcGU3wY3UUSha+f+4mJkWHwJrspSsgmSYfo/VgkLKTD+l+weLD4MD+8W3b
+	kYQfaOe2eiA5yhx/P3iGWEvTS7I5IIF9jUJlWp1FhMdB5FCQ5KgGH6HwAYUuV0xYR7RJbMeXq
+	baDBlylVn58en7F5jI6vnQMez09bVrc6XczslEN3eglDwM3vle9QQ8DBeq+BNzmMzvrB3+Toy
+	Dhg5hLvRInw==
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 212.227.15.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,94 +65,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 May 2019 05:52:26 -0000
+X-List-Received-Date: Tue, 14 May 2019 06:05:35 -0000
 
-Hi Didier,
+Hi,
 
-On Mon, May 13, 2019 at 10:53 PM Didier Spaier <didier@slint.fr> wrote:
->
-> Hello,
->
-> On 13/05/2019 22:35, Jacob Kroon wrote:
-> > Hi Vladimir,
-> >
-> > On Mon, May 13, 2019 at 10:11 PM Vladimir 'phcoder' Serbinenko
-> > <phcoder@gmail.com> wrote:
-> >>
-> >> Ideally the option shouldn't be specific to GPT as other partmaps also have stable IDs. I think it's better not to have short option at all
-> >>
-> >
-> > Ok, I have some questions below.
-> >
-> >> On Mon, 13 May 2019, 20:33 Jacob Kroon, <jacob.kroon@gmail.com> wrote:
-> >>>
-> >>> Linux supports root=PARTUUID=<partuuid> boot argument, so add
-> >>> support for probing it. Compared to the fs UUID, the partition
-> >>> UUID does not change when reformatting a partition.
-> >>>
-> >>> Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
-> >>> ---
-> >>>  docs/grub.texi             |  2 +-
-> >>>  grub-core/commands/probe.c | 34 ++++++++++++++++++++++++++++++++++
-> >>>  2 files changed, 35 insertions(+), 1 deletion(-)
-> >>>
-> >>> Changes since v4:
-> >>>  * Do endianess byte-swapping on the fly when formatting string
-> >>>
-> >>> diff --git a/docs/grub.texi b/docs/grub.texi
-> >>> index 308b25074..d85818744 100644
-> >>> --- a/docs/grub.texi
-> >>> +++ b/docs/grub.texi
-> >>> @@ -4771,7 +4771,7 @@ a rest.
-> >>>  @node probe
-> >>>  @subsection probe
-> >>>
-> >>> -@deffn Command probe [@option{--set} var] @option{--driver}|@option{--partmap}|@option{--fs}|@option{--fs-uuid}|@option{--label} device
-> >>> +@deffn Command probe [@option{--set} var] @option{--driver}|@option{--partmap}|@option{--fs}|@option{--fs-uuid}|@option{--label}|@option{--part-uuid} device
-> >>>  Retrieve device information. If option @option{--set} is given, assign result
-> >>>  to variable @var{var}, otherwise print information on the screen.
-> >>>  @end deffn
-> >>> diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
-> >>> index 95d272287..b26cbe2cc 100644
-> >>> --- a/grub-core/commands/probe.c
-> >>> +++ b/grub-core/commands/probe.c
-> >>> @@ -24,6 +24,7 @@
-> >>>  #include <grub/device.h>
-> >>>  #include <grub/disk.h>
-> >>>  #include <grub/partition.h>
-> >>> +#include <grub/gpt_partition.h>
-> >>>  #include <grub/net.h>
-> >>>  #include <grub/fs.h>
-> >>>  #include <grub/file.h>
-> >>> @@ -45,6 +46,7 @@ static const struct grub_arg_option options[] =
-> >>>      {"fs",             'f', 0, N_("Determine filesystem type."), 0, 0},
-> >>>      {"fs-uuid",                'u', 0, N_("Determine filesystem UUID."), 0, 0},
-> >>>      {"label",          'l', 0, N_("Determine filesystem label."), 0, 0},
-> >>> +    {"part-uuid",      'g', 0, N_("Determine GPT partition UUID."), 0, 0},
-> >
-> > Is "part-uuid" ok ? I guess I should remove "GPT" from the help text ?
->
-> If I may interfere, lsblk names it PARTUUID (actually the case doesn't matter)
-> so I'd suggest partuuidn withjout a hyphen.
->
+Daniel Kiper wrote:
+> may I ask you to write a summary of your findings,
 
-I opted for "--part-uuid" since there already is "--fs-uuid", but I
-don't have a strong opinion on the matter.
+A Macbook took offense from the MBR partition table entry in the EFI FAT
+image which grub-mkrescue produces by help of mformat(1).
+Vladimir stated that this partition table entry is not intentional and
+that the information in block 0, which would be missing after using mformat
+option -k, is probably not needed.
 
-> And yes, this field exists also with a 'dos' partition label (or 'msdos"
-> as parted calls it), not only a 'gpt'.
->
-> I can't say for other partition labels than those two, having only
-> used these.
->
->
-> > I've seen both 0 and -1 being passed as short option, do they both
-> > mean "no short option", or is there a preference which to use in this
-> > case ?
-> >
-> > /Jacob
->
-> Best,
->
-> Didier
+Vladimir's proposal to look into the EFI partitions of MS-Windows ISOs
+led to the insight that their MBR partition table space is filled with
+cleartext. I.e. not-zero is usual. Credibly looking partition table entry
+starting at LBA 0 is not usual.
+
+(Further we learned that Microsoft has its own protocol implemented in EFIs
+ by which they boot USB sticks with MBR partitioning and no partition of
+ type 0xEF.)
+
+
+> what works and what does not
+
+The only thing that was found to not work is a MBR partition entry 1 which
+starts at LBA 0. Probably it needs to have non-zero block count and non-zero
+type.
+
+
+> how the issue should be fixed
+
+Safest seems to be not to change the mformat run in grub-mkrescue but
+rather to postprocess its result, e.g. before the run of mcopy which
+populates the image.
+Postprocessing would mean to zeroize the whole range of MBR partition
+table entries. That's bytes 446 to 509 of the FAT image.
+
+
+> why this fix should land in the upcoming release.
+
+It may well wait until the start of the next release cycle, although i deem
+it easy to test and of low risk. Most Linux distros have zeros where i
+propose to put them. They make their EFI images by mkfs.fat(8).
+
+
+Have a nice day :)
+
+Thomas
+
 
