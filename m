@@ -1,40 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hQrcL-0004NJ-0y
-	for mharc-grub-devel@gnu.org; Wed, 15 May 2019 06:58:37 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:43487)
+	id 1hQrdG-000550-4v
+	for mharc-grub-devel@gnu.org; Wed, 15 May 2019 06:59:34 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:43920)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1hQrcE-0004Fv-Ts
-	for grub-devel@gnu.org; Wed, 15 May 2019 06:58:31 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1hQrdD-00052J-9t
+	for grub-devel@gnu.org; Wed, 15 May 2019 06:59:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <pmenzel@molgen.mpg.de>) id 1hQrPy-0004Jn-07
-	for grub-devel@gnu.org; Wed, 15 May 2019 06:45:51 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:56247 helo=mx1.molgen.mpg.de)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
-	id 1hQrPx-0004Ag-LJ
-	for grub-devel@gnu.org; Wed, 15 May 2019 06:45:49 -0400
-Received: from keineahnung.molgen.mpg.de (keineahnung.molgen.mpg.de
-	[141.14.17.193])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
-	(No client certificate requested) (Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 5B065200AA0DA;
-	Wed, 15 May 2019 12:45:36 +0200 (CEST)
-Subject: Re: [PATCH v6] probe: Support probing for partition UUID with
-	--part-uuid
-To: Jacob Kroon <jacob.kroon@gmail.com>
-References: <20190515052056.19992-1-jacob.kroon@gmail.com>
-Cc: grub-devel@gnu.org
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Message-ID: <ecd70f59-d1a2-2879-6b12-672da5a3d6be@molgen.mpg.de>
-Date: Wed, 15 May 2019 12:45:36 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:52.0) Gecko/20100101
-	Thunderbird/52.9.1
-MIME-Version: 1.0
-In-Reply-To: <20190515052056.19992-1-jacob.kroon@gmail.com>
-Content-Type: multipart/signed; protocol="application/pkcs7-signature";
-	micalg=sha-256; boundary="------------ms020307010903030601010406"
+	(envelope-from <scdbackup@gmx.net>) id 1hQrdB-00066U-71
+	for grub-devel@gnu.org; Wed, 15 May 2019 06:59:30 -0400
+Received: from mout.gmx.net ([212.227.17.21]:58859)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1hQrdA-00060m-Sr
+	for grub-devel@gnu.org; Wed, 15 May 2019 06:59:29 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+	s=badeba3b8450; t=1557917965;
+	bh=qyTtROqX7rQ0bjVwdcOzAsL0qcyL/oWfWw23om+cuKI=;
+	h=X-UI-Sender-Class:Date:From:To:Subject:References:In-Reply-To;
+	b=iLDFu8tcTXvoxE8IbYTu1nBxIdV5SuoROuKsX3665PhrfWchakqfcQi7dirA2HymA
+	uFEL9RMSMcgrZ9Z+257ia13NQSCl+iqB2JujZYi0XA8+QCVlU9+ElnfUAXbo2G+yiz
+	ITyi2+kgL/dLhokVxQ2wTgf0ZZkhHJGxuTgxh0ng=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([79.222.46.132]) by mail.gmx.com
+	(mrgmx102 [212.227.17.168]) with ESMTPSA (Nemesis) id
+	0LhCDT-1gw9rG09It-00oY2Q for <grub-devel@gnu.org>;
+	Wed, 15 May 2019 12:59:25 +0200
+Date: Wed, 15 May 2019 12:57:58 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
+	partition
+Content-Type: text/plain; charset="utf-8"
+References: <20190515094523.tsuvvfl6zig7tgru@tomti.i.net-space.pl>
+In-Reply-To: <20190515094523.tsuvvfl6zig7tgru@tomti.i.net-space.pl>
+Message-Id: <11341679402378519464@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:Qm4AufY46NTHnc67qag1xYM1pQr8vdrxcSow9wX0SaS3ToRGEH/
+	0V7vjqeHp5fRwimDRvpxB+sPPsQZ7Q8P6msNxQwKYw55trZ0NtYzumNUjYKD5Fo+jhNdkNq
+	NHy/sfrz1ECDmbC9fNXdMYneJOuf7JfAZ1HCmWbLpQVUpc4Rv9XvIK1lgsWieOB/4oJb1xe
+	iSJKNXNVZ7W8UNayI4ikg==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:/g6YsunMp3o=:6cHkHVXKuXQixWgjRW9ett
+	kpeRHDwYK83B2rQfAwWDs5lvOqevMwKb4iKFZ1eCz6xP0fM1gPcE0Ph/+JrvVN1uO111VU9/O
+	fU1UN4pgIQl9T1m7xhW7MPpvSHeEXTbc25ju9qkn7cMeKKtckrXaSpiEKVatZUr39ARAXGnmo
+	mhO2sDhcr9f1GezcwCqATS4dtpG7pJDCm0n+yCPOR3GzvCG2v3xIjq3Eez4oDUjuf7loLpt0C
+	szIByFt5As3bPnEU2Vht3NIwSM+Av9m3gbaORiKDl7Q6VEH5hfmWBj+wXj2Aaym+58ifAfB3D
+	5msYmyizOZJUdElUJnBCxOrUVkhNBsUB0G6lMew9yjkFOK2234z6MfYwy1z7wE0kvQClbyXhu
+	0ZTQfMBkpfKDm2vBbiGV2iO5fE471AcbMvYqpdmWc9dNlJdyU7FWASob6jEJ6M7F3oF12MD2v
+	aZH8VA/v4PngtBbFusFShYEFOVmaWX4IqOpJ0zitcL5xczZW6gLe8k1fcRevM1ql+EZbuxAIU
+	ZDTMl1aaBTOshohog09+6X8skQ9M7t+pvtulO+sehPKH2cyu+1o1uKWopv9FX6JJgjyugkQiS
+	AA6wzQwDnG0yOU8RsVBF3EUN2ob0fFujkqrt92HUQVqxxEQq4LHqZXdMxEEZdmXHmtdbixLsU
+	2mNioDMlA2+adKxtIaLqLLHblKHUGbmqAEXmkVE6Dxxhp/TEtNbiJk7CKE1KEUXgoNehhCj6L
+	SlR3cVd5wXu05pKtpnPj5Ar/CFd8wXDq59GIBFzFU3WiucuRM8QXqurtlWDGZhSA8AXhteNE5
+	f/x4AimXldVuclG2XK2U9zjc8nJBxTNPNADFQE6hjkN0uNtjWlxJrZ7YIAftP1RmYtzpC2lEh
+	Ti1d40agQKJrMjIWcyb0JJJyfk9FiVPpb5fvuLApsQ4wHp3E/nRlkb1aYYpQehip9IvlF2KmE
+	mkrPxPjKR8w==
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 141.14.17.11
+X-Received-From: 212.227.17.21
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -46,152 +65,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 May 2019 10:58:32 -0000
+X-List-Received-Date: Wed, 15 May 2019 10:59:32 -0000
 
-This is a cryptographically signed message in MIME format.
+Hi,
 
---------------ms020307010903030601010406
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
+> Again, this is an FDD 2880K image and there is no MBR there. Your
+> interpretation is wrong.
 
-Dear Jacob,
+In respect to MBR partition table, mformat source has at
+  https://sources.debian.org/src/mtools/4.0.23-1/mformat.c/#L1375
+code with this comment:
 
-
-On 05/15/2019 07:20 AM, Jacob Kroon wrote:
-> Linux supports root=3DPARTUUID=3D<partuuid> boot argument, so add
-> support for probing it. Compared to the fs UUID, the partition
-> UUID does not change when reformatting a partition.
->=20
-> For now, only disks using a GPT partition table are supported.
-
-Should that be also mentioned in the documentation?
-
-> Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
-> ---
->  docs/grub.texi             |  2 +-
->  grub-core/commands/probe.c | 34 ++++++++++++++++++++++++++++++++++
->  2 files changed, 35 insertions(+), 1 deletion(-)
->=20
-> Changes since v5:
->  * Remove short option
->  * partition UUID is not necessarily restricted to GPT, so clarify that=
-
->    in the help text and commit message
-
-Thank you very much for going through the reviews so quickly.
-
-This looks good to me, and the support can be extended later on.
-
-Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
+  /* install fake partition table pointing to itself */
 
 
-Kind regards,
+> What kind of image is used on MS ISO Win image? FDD or HDD one?
 
-Paul
+Probably FDD (however this might be exactly defined).
+There is a 0xaa 0x55 signature, piossibly x86 boot code, and clearly
+no partition table.
+
+Chris Murphy exposed on
+  https://drive.google.com/open?id=1JgPv8EBHDn5A7hTEwewGK1MuFHvHbJnr
+as block 0 of the Microsoft El Torito boot image for EFI:
+
+00103800  eb 3c 90 4d 53 44 4f 53  35 2e 30 00 02 01 01 00  |.<.MSDOS5.0.....|
+00103810  02 e0 00 40 0b f0 09 00  12 00 02 00 00 00 00 00  |...@............|
+00103820  00 00 00 00 00 00 29 c0  56 ef 00 45 46 49 53 45  |......).V..EFISE|
+00103830  43 54 4f 52 20 20 46 41  54 31 32 20 20 20 fa 33  |CTOR  FAT12   .3|
+00103840  c0 8e d0 bc 00 7c 16 07  bb 78 00 36 c5 37 1e 56  |.....|...x.6.7.V|
+00103850  16 53 bf 3e 7c b9 0b 00  fc f3 a4 06 1f c6 45 fe  |.S.>|.........E.|
+00103860  0f 8b 0e 18 7c 88 4d f9  89 47 02 c7 07 3e 7c fb  |....|.M..G...>|.|
+00103870  cd 13 72 79 33 c0 39 06  13 7c 74 08 8b 0e 13 7c  |..ry3.9..|t....||
+00103880  89 0e 20 7c a0 10 7c f7  26 16 7c 03 06 1c 7c 13  |.. |..|.&.|...|.|
+00103890  16 1e 7c 03 06 0e 7c 83  d2 00 a3 50 7c 89 16 52  |..|...|....P|..R|
+001038a0  7c a3 49 7c 89 16 4b 7c  b8 20 00 f7 26 11 7c 8b  ||.I|..K|. ..&.|.|
+001038b0  1e 0b 7c 03 c3 48 f7 f3  01 06 49 7c 83 16 4b 7c  |..|..H....I|..K||
+001038c0  00 bb 00 05 8b 16 52 7c  a1 50 7c e8 92 00 72 1d  |......R|.P|...r.|
+001038d0  b0 01 e8 ac 00 72 16 8b  fb b9 0b 00 be e6 7d f3  |.....r........}.|
+001038e0  a6 75 0a 8d 7f 20 b9 0b  00 f3 a6 74 18 be 9e 7d  |.u... .....t...}|
+001038f0  e8 5f 00 33 c0 cd 16 5e  1f 8f 04 8f 44 02 cd 19  |._.3...^....D...|
+00103900  58 58 58 eb e8 8b 47 1a  48 48 8a 1e 0d 7c 32 ff  |XXX...G.HH...|2.|
+00103910  f7 e3 03 06 49 7c 13 16  4b 7c bb 00 07 b9 03 00  |....I|..K|......|
+00103920  50 52 51 e8 3a 00 72 d8  b0 01 e8 54 00 59 5a 58  |PRQ.:.r....T.YZX|
+00103930  72 bb 05 01 00 83 d2 00  03 1e 0b 7c e2 e2 8a 2e  |r..........|....|
+00103940  15 7c 8a 16 24 7c 8b 1e  49 7c a1 4b 7c ea 00 00  |.|..$|..I|.K|...|
+00103950  70 00 ac 0a c0 74 29 b4  0e bb 07 00 cd 10 eb f2  |p....t).........|
+00103960  3b 16 18 7c 73 19 f7 36  18 7c fe c2 88 16 4f 7c  |;..|s..6.|....O||
+00103970  33 d2 f7 36 1a 7c 88 16  25 7c a3 4d 7c f8 c3 f9  |3..6.|..%|.M|...|
+00103980  c3 b4 02 8b 16 4d 7c b1  06 d2 e6 0a 36 4f 7c 8b  |.....M|.....6O|.|
+00103990  ca 86 e9 8a 16 24 7c 8a  36 25 7c cd 13 c3 0d 0a  |.....$|.6%|.....|
+001039a0  4e 6f 6e 2d 53 79 73 74  65 6d 20 64 69 73 6b 20  |Non-System disk |
+001039b0  6f 72 20 64 69 73 6b 20  65 72 72 6f 72 0d 0a 52  |or disk error..R|
+001039c0  65 70 6c 61 63 65 20 61  6e 64 20 70 72 65 73 73  |eplace and press|
+001039d0  20 61 6e 79 20 6b 65 79  20 77 68 65 6e 20 72 65  | any key when re|
+001039e0  61 64 79 0d 0a 00 49 4f  20 20 20 20 20 20 53 59  |ady...IO      SY|
+001039f0  53 4d 53 44 4f 53 20 20  20 53 59 53 00 00 55 aa  |SMSDOS   SYS..U.|
 
 
---------------ms020307010903030601010406
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+> If FDD then you cannot interpret boot sector as MBR. This is wrong.
 
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCC
-EFowggUSMIID+qADAgECAgkA4wvV+K8l2YEwDQYJKoZIhvcNAQELBQAwgYIxCzAJBgNVBAYT
-AkRFMSswKQYDVQQKDCJULVN5c3RlbXMgRW50ZXJwcmlzZSBTZXJ2aWNlcyBHbWJIMR8wHQYD
-VQQLDBZULVN5c3RlbXMgVHJ1c3QgQ2VudGVyMSUwIwYDVQQDDBxULVRlbGVTZWMgR2xvYmFs
-Um9vdCBDbGFzcyAyMB4XDTE2MDIyMjEzMzgyMloXDTMxMDIyMjIzNTk1OVowgZUxCzAJBgNV
-BAYTAkRFMUUwQwYDVQQKEzxWZXJlaW4genVyIEZvZXJkZXJ1bmcgZWluZXMgRGV1dHNjaGVu
-IEZvcnNjaHVuZ3NuZXR6ZXMgZS4gVi4xEDAOBgNVBAsTB0RGTi1QS0kxLTArBgNVBAMTJERG
-Ti1WZXJlaW4gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkgMjCCASIwDQYJKoZIhvcNAQEBBQAD
-ggEPADCCAQoCggEBAMtg1/9moUHN0vqHl4pzq5lN6mc5WqFggEcVToyVsuXPztNXS43O+FZs
-FVV2B+pG/cgDRWM+cNSrVICxI5y+NyipCf8FXRgPxJiZN7Mg9mZ4F4fCnQ7MSjLnFp2uDo0p
-eQcAIFTcFV9Kltd4tjTTwXS1nem/wHdN6r1ZB+BaL2w8pQDcNb1lDY9/Mm3yWmpLYgHurDg0
-WUU2SQXaeMpqbVvAgWsRzNI8qIv4cRrKO+KA3Ra0Z3qLNupOkSk9s1FcragMvp0049ENF4N1
-xDkesJQLEvHVaY4l9Lg9K7/AjsMeO6W/VRCrKq4Xl14zzsjz9AkH4wKGMUZrAcUQDBHHWekC
-AwEAAaOCAXQwggFwMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUk+PYMiba1fFKpZFK4OpL
-4qIMz+EwHwYDVR0jBBgwFoAUv1kgNgB5oKAia4zV8mHSuCzLgkowEgYDVR0TAQH/BAgwBgEB
-/wIBAjAzBgNVHSAELDAqMA8GDSsGAQQBga0hgiwBAQQwDQYLKwYBBAGBrSGCLB4wCAYGZ4EM
-AQICMEwGA1UdHwRFMEMwQaA/oD2GO2h0dHA6Ly9wa2kwMzM2LnRlbGVzZWMuZGUvcmwvVGVs
-ZVNlY19HbG9iYWxSb290X0NsYXNzXzIuY3JsMIGGBggrBgEFBQcBAQR6MHgwLAYIKwYBBQUH
-MAGGIGh0dHA6Ly9vY3NwMDMzNi50ZWxlc2VjLmRlL29jc3ByMEgGCCsGAQUFBzAChjxodHRw
-Oi8vcGtpMDMzNi50ZWxlc2VjLmRlL2NydC9UZWxlU2VjX0dsb2JhbFJvb3RfQ2xhc3NfMi5j
-ZXIwDQYJKoZIhvcNAQELBQADggEBAIcL/z4Cm2XIVi3WO5qYi3FP2ropqiH5Ri71sqQPrhE4
-eTizDnS6dl2e6BiClmLbTDPo3flq3zK9LExHYFV/53RrtCyD2HlrtrdNUAtmB7Xts5et6u5/
-MOaZ/SLick0+hFvu+c+Z6n/XUjkurJgARH5pO7917tALOxrN5fcPImxHhPalR6D90Bo0fa3S
-PXez7vTXTf/D6OWST1k+kEcQSrCFWMBvf/iu7QhCnh7U3xQuTY+8npTD5+32GPg8SecmqKc2
-2CzeIs2LgtjZeOJVEqM7h0S2EQvVDFKvaYwPBt/QolOLV5h7z/0HJPT8vcP9SpIClxvyt7bP
-ZYoaorVyGTkwggWNMIIEdaADAgECAgwcOtRQhH7u81j4jncwDQYJKoZIhvcNAQELBQAwgZUx
-CzAJBgNVBAYTAkRFMUUwQwYDVQQKEzxWZXJlaW4genVyIEZvZXJkZXJ1bmcgZWluZXMgRGV1
-dHNjaGVuIEZvcnNjaHVuZ3NuZXR6ZXMgZS4gVi4xEDAOBgNVBAsTB0RGTi1QS0kxLTArBgNV
-BAMTJERGTi1WZXJlaW4gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkgMjAeFw0xNjExMDMxNTI0
-NDhaFw0zMTAyMjIyMzU5NTlaMGoxCzAJBgNVBAYTAkRFMQ8wDQYDVQQIDAZCYXllcm4xETAP
-BgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxhbmNrLUdlc2VsbHNjaGFmdDEVMBMG
-A1UEAwwMTVBHIENBIC0gRzAyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnhx4
-59Lh4WqgOs/Md04XxU2yFtfM15ZuJV0PZP7BmqSJKLLPyqmOrADfNdJ5PIGBto2JBhtRRBHd
-G0GROOvTRHjzOga95WOTeura79T21FWwwAwa29OFnD3ZplQs6HgdwQrZWNi1WHNJxn/4mA19
-rNEBUc5urSIpZPvZi5XmlF3v3JHOlx3KWV7mUteB4pwEEfGTg4npPAJbp2o7arxQdoIq+Pu2
-OsvqhD7Rk4QeaX+EM1QS4lqd1otW4hE70h/ODPy1xffgbZiuotWQLC6nIwa65Qv6byqlIX0q
-Zuu99Vsu+r3sWYsL5SBkgecNI7fMJ5tfHrjoxfrKl/ErTAt8GQIDAQABo4ICBTCCAgEwEgYD
-VR0TAQH/BAgwBgEB/wIBATAOBgNVHQ8BAf8EBAMCAQYwKQYDVR0gBCIwIDANBgsrBgEEAYGt
-IYIsHjAPBg0rBgEEAYGtIYIsAQEEMB0GA1UdDgQWBBTEiKUH7rh7qgwTv9opdGNSG0lwFjAf
-BgNVHSMEGDAWgBST49gyJtrV8UqlkUrg6kviogzP4TCBjwYDVR0fBIGHMIGEMECgPqA8hjpo
-dHRwOi8vY2RwMS5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1Yi9jcmwvY2Fjcmwu
-Y3JsMECgPqA8hjpodHRwOi8vY2RwMi5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1
-Yi9jcmwvY2FjcmwuY3JsMIHdBggrBgEFBQcBAQSB0DCBzTAzBggrBgEFBQcwAYYnaHR0cDov
-L29jc3AucGNhLmRmbi5kZS9PQ1NQLVNlcnZlci9PQ1NQMEoGCCsGAQUFBzAChj5odHRwOi8v
-Y2RwMS5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1Yi9jYWNlcnQvY2FjZXJ0LmNy
-dDBKBggrBgEFBQcwAoY+aHR0cDovL2NkcDIucGNhLmRmbi5kZS9nbG9iYWwtcm9vdC1nMi1j
-YS9wdWIvY2FjZXJ0L2NhY2VydC5jcnQwDQYJKoZIhvcNAQELBQADggEBABLpeD5FygzqOjj+
-/lAOy20UQOGWlx0RMuPcI4nuyFT8SGmK9lD7QCg/HoaJlfU/r78ex+SEide326evlFAoJXIF
-jVyzNltDhpMKrPIDuh2N12zyn1EtagqPL6hu4pVRzcBpl/F2HCvtmMx5K4WN1L1fmHWLcSap
-dhXLvAZ9RG/B3rqyULLSNN8xHXYXpmtvG0VGJAndZ+lj+BH7uvd3nHWnXEHC2q7iQlDUqg0a
-wIqWJgdLlx1Q8Dg/sodv0m+LN0kOzGvVDRCmowBdWGhhusD+duKV66pBl+qhC+4LipariWaM
-qK5ppMQROATjYeNRvwI+nDcEXr2vDaKmdbxgDVwwggWvMIIEl6ADAgECAgweKlJIhfynPMVG
-/KIwDQYJKoZIhvcNAQELBQAwajELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJheWVybjERMA8G
-A1UEBwwITXVlbmNoZW4xIDAeBgNVBAoMF01heC1QbGFuY2stR2VzZWxsc2NoYWZ0MRUwEwYD
-VQQDDAxNUEcgQ0EgLSBHMDIwHhcNMTcxMTE0MTEzNDE2WhcNMjAxMTEzMTEzNDE2WjCBizEL
-MAkGA1UEBhMCREUxIDAeBgNVBAoMF01heC1QbGFuY2stR2VzZWxsc2NoYWZ0MTQwMgYDVQQL
-DCtNYXgtUGxhbmNrLUluc3RpdHV0IGZ1ZXIgbW9sZWt1bGFyZSBHZW5ldGlrMQ4wDAYDVQQL
-DAVNUElNRzEUMBIGA1UEAwwLUGF1bCBNZW56ZWwwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw
-ggEKAoIBAQDIh/UR/AX/YQ48VWWDMLTYtXjYJyhRHMc81ZHMMoaoG66lWB9MtKRTnB5lovLZ
-enTIUyPsCrMhTqV9CWzDf6v9gOTWVxHEYqrUwK5H1gx4XoK81nfV8oGV4EKuVmmikTXiztGz
-peyDmOY8o/EFNWP7YuRkY/lPQJQBeBHYq9AYIgX4StuXu83nusq4MDydygVOeZC15ts0tv3/
-6WmibmZd1OZRqxDOkoBbY3Djx6lERohs3IKS6RKiI7e90rCSy9rtidJBOvaQS9wvtOSKPx0a
-+2pAgJEVzZFjOAfBcXydXtqXhcpOi2VCyl+7+LnnTz016JJLsCBuWEcB3kP9nJYNAgMBAAGj
-ggIxMIICLTAJBgNVHRMEAjAAMA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcD
-AgYIKwYBBQUHAwQwHQYDVR0OBBYEFHM0Mc3XjMLlhWpp4JufRELL4A/qMB8GA1UdIwQYMBaA
-FMSIpQfuuHuqDBO/2il0Y1IbSXAWMCAGA1UdEQQZMBeBFXBtZW56ZWxAbW9sZ2VuLm1wZy5k
-ZTB9BgNVHR8EdjB0MDigNqA0hjJodHRwOi8vY2RwMS5wY2EuZGZuLmRlL21wZy1nMi1jYS9w
-dWIvY3JsL2NhY3JsLmNybDA4oDagNIYyaHR0cDovL2NkcDIucGNhLmRmbi5kZS9tcGctZzIt
-Y2EvcHViL2NybC9jYWNybC5jcmwwgc0GCCsGAQUFBwEBBIHAMIG9MDMGCCsGAQUFBzABhido
-dHRwOi8vb2NzcC5wY2EuZGZuLmRlL09DU1AtU2VydmVyL09DU1AwQgYIKwYBBQUHMAKGNmh0
-dHA6Ly9jZHAxLnBjYS5kZm4uZGUvbXBnLWcyLWNhL3B1Yi9jYWNlcnQvY2FjZXJ0LmNydDBC
-BggrBgEFBQcwAoY2aHR0cDovL2NkcDIucGNhLmRmbi5kZS9tcGctZzItY2EvcHViL2NhY2Vy
-dC9jYWNlcnQuY3J0MEAGA1UdIAQ5MDcwDwYNKwYBBAGBrSGCLAEBBDARBg8rBgEEAYGtIYIs
-AQEEAwYwEQYPKwYBBAGBrSGCLAIBBAMGMA0GCSqGSIb3DQEBCwUAA4IBAQCQs6bUDROpFO2F
-Qz2FMgrdb39VEo8P3DhmpqkaIMC5ZurGbbAL/tAR6lpe4af682nEOJ7VW86ilsIJgm1j0ueY
-aOuL8jrN4X7IF/8KdZnnNnImW3QVni6TCcc+7+ggci9JHtt0IDCj5vPJBpP/dKXLCN4M+exl
-GXYpfHgxh8gclJPY1rquhQrihCzHfKB01w9h9tWZDVMtSoy9EUJFhCXw7mYUsvBeJwZesN2B
-fndPkrXx6XWDdU3S1LyKgHlLIFtarLFm2Hb5zAUR33h+26cN6ohcGqGEEzgIG8tXS8gztEaj
-1s2RyzmKd4SXTkKR3GhkZNVWy+gM68J7jP6zzN+cMYIDmjCCA5YCAQEwejBqMQswCQYDVQQG
-EwJERTEPMA0GA1UECAwGQmF5ZXJuMREwDwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4
-LVBsYW5jay1HZXNlbGxzY2hhZnQxFTATBgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzF
-RvyiMA0GCWCGSAFlAwQCAQUAoIIB8TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqG
-SIb3DQEJBTEPFw0xOTA1MTUxMDQ1MzZaMC8GCSqGSIb3DQEJBDEiBCDx4KjFs1GzNR98cTzB
-9ooE6IxNCGnvbk/UPYeiqIx2jTBsBgkqhkiG9w0BCQ8xXzBdMAsGCWCGSAFlAwQBKjALBglg
-hkgBZQMEAQIwCgYIKoZIhvcNAwcwDgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcG
-BSsOAwIHMA0GCCqGSIb3DQMCAgEoMIGJBgkrBgEEAYI3EAQxfDB6MGoxCzAJBgNVBAYTAkRF
-MQ8wDQYDVQQIDAZCYXllcm4xETAPBgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxh
-bmNrLUdlc2VsbHNjaGFmdDEVMBMGA1UEAwwMTVBHIENBIC0gRzAyAgweKlJIhfynPMVG/KIw
-gYsGCyqGSIb3DQEJEAILMXygejBqMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmF5ZXJuMREw
-DwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4LVBsYW5jay1HZXNlbGxzY2hhZnQxFTAT
-BgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzFRvyiMA0GCSqGSIb3DQEBAQUABIIBAAcB
-PgEOUQ1d5UwoIBFLrIrTednTlMMmcajhDqixHLjh2AUwidBqKq/POp6BvEScdGJCrMhA5Z3C
-ke77FhEmuEigt1NQno7WpeP1odyhgmf/M4lbfkjFVVUm8iL6JKG3yHEIZpCVLm/+WRTlciA7
-D+ATP5FtSsEVUAWPAETQfj3r/WxYdqD1D+kjC7Hz8rAT3oJBUc1jTjqZnstueZOawL/I9bU3
-psOc50/K2Y7nEmPogFvzt8vvTHBMIe5HVD21FDmhIo4CcU4nzCbR0nc51w03/d+51ZCfdq0g
-Tbabey8PH2Mhth0h86C/PZHXi8ua2aISwiTPOovPDb2QCBpXqy0AAAAAAAA=
---------------ms020307010903030601010406--
+It's others who interpret it and at least one takes the "fake" partition
+table entry by mformat for a reason to early stall its boot process.
+
+I just have to explain users of grub-mkrescue ISOs why they don't work.
+The plight of the programmer whose software was the last to touch it.
+
+
+> > The only thing that was found to not work is a MBR partition entry 1 which
+> > starts at LBA 0. Probably it needs to have non-zero block count and non-zero
+> > type.
+
+> Again, on what type of image? FDD or HDD?
+
+Made by the mformat run of grub-mkrescue.
+Vladimir can probably tell you more about what kind of image he expects.
+
+
+> First of all look at mformat code
+
+I did before starting this thread.
+The bytes in question are intended as "fake" partition table.
+
+
+> If mkfs.fat images work on Macbooks then I would leave mformat as
+> default and add an option to switch between mformat and mkfs.fat.
+
+Why that ? Either mformat's result is ok or it is not.
+Offering an alternative could start a new branch of cargo cult. Explaining
+the differences will quickly raise the question why staying with the
+unusual block0 bytes from mformat at all.
+
+I understand that GRUB wants to use a GNU program, and i am careful not
+to spoil anything that works. Thus my proposal as it is.
+
+
+I will not be overly sad if the proposal is rejected. After all it is
+quite easy to override the ideas of grub-mkrescue before the ISO gets
+packed up. In practice, it's preference for GPT makes more problems than
+its preference for mformat.
+
+
+Have a nice day :)
+
+Thomas
+
 
