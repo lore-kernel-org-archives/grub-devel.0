@@ -1,63 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hQmLs-0002Vz-U6
-	for mharc-grub-devel@gnu.org; Wed, 15 May 2019 01:21:16 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:40663)
+	id 1hQqTi-0000n5-M8
+	for mharc-grub-devel@gnu.org; Wed, 15 May 2019 05:45:38 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:57730)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <jacob.kroon@gmail.com>) id 1hQmLq-0002Vq-VX
-	for grub-devel@gnu.org; Wed, 15 May 2019 01:21:16 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1hQqTf-0000kx-Ip
+	for grub-devel@gnu.org; Wed, 15 May 2019 05:45:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <jacob.kroon@gmail.com>) id 1hQmLp-0004wW-TK
-	for grub-devel@gnu.org; Wed, 15 May 2019 01:21:14 -0400
-Received: from mail-lj1-x244.google.com ([2a00:1450:4864:20::244]:39598)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <jacob.kroon@gmail.com>)
-	id 1hQmLp-0004rS-IY
-	for grub-devel@gnu.org; Wed, 15 May 2019 01:21:13 -0400
-Received: by mail-lj1-x244.google.com with SMTP id a10so1286933ljf.6
-	for <grub-devel@gnu.org>; Tue, 14 May 2019 22:21:12 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=from:to:subject:date:message-id:mime-version
-	:content-transfer-encoding;
-	bh=HS3BTZG387iFwQ4U5hgXBfaeIKkA4YtCiEi3qkB6UOY=;
-	b=LhPg3Ff6FD046taBxz2tOHx2eJAvKupKqJXvdBDtaMdaVTOa4ou48rghYKcrKohJEe
-	CxeF6/pt4mOLwqS32o0+vS/4s01rdJQU0IaPqu+WZxblj79L1oXdLB9jDtrMIWjzpsbx
-	tgbEoqh8Cm9fsESkkaUCKBdpsmAHwG57UYSaWPUCNXx+Bz4unpbdJFhVwWa9WIT9QWSF
-	sXL2S7IBP57X6LM4biKu8q3dpZ/xgEWZ5DHZcvxkbsAKZhw4aMDjM+zHx2bCgMKJkcwn
-	dtzRqbtsjVcp62QOeTtDprEvPtPWt9B+JrXYn2mtqr+tO+19YOzv9MuwGhW9TJ+JnQaD
-	3rUg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:subject:date:message-id:mime-version
-	:content-transfer-encoding;
-	bh=HS3BTZG387iFwQ4U5hgXBfaeIKkA4YtCiEi3qkB6UOY=;
-	b=IpVybrojZrmjQjydshCWIeKCQKiahS30c/uwxaGFSijY9VOVrhlpTHvbHtRuciK5b8
-	bSSS/WpR1UhGDtFaadtSv1OdoJMSQjegyO0i506c/RYgvTfsTGzVLL8za1+JHS86AgaU
-	o/9Wf+qvW3sdksvLG7lciPhp4qOeabFRCYy6YoVEZCASYNzFrJjSE+C8A88HER+oTtRx
-	1DChOdiPIX8HqFSOUzrrfY0+Cilpzeyh+RwONT4XNDJL4kij3KCKtULhg2aJROFU6ky3
-	m339dEEupG4t1+sbCM60cndP39IPevUfGYXIZn2jyJY+tNGS/DkhhAP+9ACnWLLiXNqF
-	eqnw==
-X-Gm-Message-State: APjAAAXEAEqp81vQJ4f+k4bfMLAI0bZj0NhW3zeWDiXVOqCWJIvPd+dj
-	+KuHof7oy9RJ7s4PhRtOaQpQXc18
-X-Google-Smtp-Source: APXvYqw1l3PGXTTlAyyvW/f6a92ihe1AdOJxg+BKGLNUpgeyimTMt2uuFzjB+9sCMQo+M4PxFkNp9A==
-X-Received: by 2002:a2e:89cc:: with SMTP id c12mr14899670ljk.90.1557897670780; 
-	Tue, 14 May 2019 22:21:10 -0700 (PDT)
-Received: from localhost.localdomain (37-247-29-68.customers.ownit.se.
-	[37.247.29.68])
-	by smtp.gmail.com with ESMTPSA id p14sm182231lfk.24.2019.05.14.22.21.09
-	for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Tue, 14 May 2019 22:21:09 -0700 (PDT)
-From: Jacob Kroon <jacob.kroon@gmail.com>
-To: grub-devel@gnu.org
-Subject: [PATCH v6] probe: Support probing for partition UUID with --part-uuid
-Date: Wed, 15 May 2019 07:20:56 +0200
-Message-Id: <20190515052056.19992-1-jacob.kroon@gmail.com>
-X-Mailer: git-send-email 2.20.1
+	(envelope-from <dkiper@net-space.pl>) id 1hQqTe-0000wU-5V
+	for grub-devel@gnu.org; Wed, 15 May 2019 05:45:35 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:48827)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hQqTd-0000p8-RV
+	for grub-devel@gnu.org; Wed, 15 May 2019 05:45:34 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:42318 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1900661AbfEOJpZ (ORCPT <rfc822;grub-devel@gnu.org>);
+	Wed, 15 May 2019 11:45:25 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Wed, 15 May 2019 11:45:23 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Thomas Schmitt <scdbackup@gmx.net>
+Cc: grub-devel@gnu.org, schierlm@gmx.de
+Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
+	partition
+Message-ID: <20190515094523.tsuvvfl6zig7tgru@tomti.i.net-space.pl>
+References: <20190513210436.wdtmjtrertczuwf7@tomti.i.net-space.pl>
+	<281286794407496054@scdbackup.webframe.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::244
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <281286794407496054@scdbackup.webframe.org>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,98 +45,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 May 2019 05:21:16 -0000
+X-List-Received-Date: Wed, 15 May 2019 09:45:36 -0000
 
-Linux supports root=PARTUUID=<partuuid> boot argument, so add
-support for probing it. Compared to the fs UUID, the partition
-UUID does not change when reformatting a partition.
+On Tue, May 14, 2019 at 08:04:01AM +0200, Thomas Schmitt wrote:
+> Hi,
+>
+> Daniel Kiper wrote:
+> > may I ask you to write a summary of your findings,
+>
+> A Macbook took offense from the MBR partition table entry in the EFI FAT
+> image which grub-mkrescue produces by help of mformat(1).
+> Vladimir stated that this partition table entry is not intentional and
+> that the information in block 0, which would be missing after using mformat
+> option -k, is probably not needed.
 
-For now, only disks using a GPT partition table are supported.
+Again, this is an FDD 2880K image and there is no MBR there. Your
+interpretation is wrong. I think that simply some Macbooks have issues
+with such FDD images.
 
-Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
----
- docs/grub.texi             |  2 +-
- grub-core/commands/probe.c | 34 ++++++++++++++++++++++++++++++++++
- 2 files changed, 35 insertions(+), 1 deletion(-)
+> Vladimir's proposal to look into the EFI partitions of MS-Windows ISOs
+> led to the insight that their MBR partition table space is filled with
+> cleartext. I.e. not-zero is usual. Credibly looking partition table entry
+> starting at LBA 0 is not usual.
+>
+> (Further we learned that Microsoft has its own protocol implemented in EFIs
+>  by which they boot USB sticks with MBR partitioning and no partition of
+>  type 0xEF.)
 
-Changes since v5:
- * Remove short option
- * partition UUID is not necessarily restricted to GPT, so clarify that
-   in the help text and commit message
+What kind of image is used on MS ISO Win image? FDD or HDD one? If FDD
+then you cannot interpret boot sector as MBR. This is wrong.
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 308b25074..d85818744 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -4771,7 +4771,7 @@ a rest.
- @node probe
- @subsection probe
- 
--@deffn Command probe [@option{--set} var] @option{--driver}|@option{--partmap}|@option{--fs}|@option{--fs-uuid}|@option{--label} device
-+@deffn Command probe [@option{--set} var] @option{--driver}|@option{--partmap}|@option{--fs}|@option{--fs-uuid}|@option{--label}|@option{--part-uuid} device
- Retrieve device information. If option @option{--set} is given, assign result
- to variable @var{var}, otherwise print information on the screen.
- @end deffn
-diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
-index 95d272287..d2e7f662e 100644
---- a/grub-core/commands/probe.c
-+++ b/grub-core/commands/probe.c
-@@ -24,6 +24,7 @@
- #include <grub/device.h>
- #include <grub/disk.h>
- #include <grub/partition.h>
-+#include <grub/gpt_partition.h>
- #include <grub/net.h>
- #include <grub/fs.h>
- #include <grub/file.h>
-@@ -45,6 +46,7 @@ static const struct grub_arg_option options[] =
-     {"fs",		'f', 0, N_("Determine filesystem type."), 0, 0},
-     {"fs-uuid",		'u', 0, N_("Determine filesystem UUID."), 0, 0},
-     {"label",		'l', 0, N_("Determine filesystem label."), 0, 0},
-+    {"part-uuid",	0,   0, N_("Determine partition UUID."), 0, 0},
-     {0, 0, 0, 0, 0, 0}
-   };
- 
-@@ -98,6 +100,38 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, char **args)
-       grub_device_close (dev);
-       return GRUB_ERR_NONE;
-     }
-+  if (state[6].set)
-+    {
-+      /* AAAABBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF + null terminator */
-+      char val[37] = "none";
-+      if (dev->disk && dev->disk->partition &&
-+	  grub_strcmp(dev->disk->partition->partmap->name, "gpt") == 0)
-+	{
-+	  struct grub_gpt_partentry entry;
-+	  struct grub_partition *p = dev->disk->partition;
-+	  grub_disk_t disk = grub_disk_open(dev->disk->name);
-+	  if (!disk)
-+	    return grub_errno;
-+	  if (grub_disk_read(disk, p->offset, p->index, sizeof(entry), &entry))
-+	    return grub_errno;
-+	  grub_disk_close(disk);
-+	  grub_gpt_part_guid_t *guid = &entry.guid;
-+	  grub_snprintf (val, sizeof(val),
-+			 "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
-+			 grub_le_to_cpu32 (guid->data1),
-+			 grub_le_to_cpu16 (guid->data2),
-+			 grub_le_to_cpu16 (guid->data3),
-+			 guid->data4[0], guid->data4[1], guid->data4[2],
-+			 guid->data4[3], guid->data4[4], guid->data4[5],
-+			 guid->data4[6], guid->data4[7]);
-+	}
-+      if (state[0].set)
-+	grub_env_set (state[0].arg, val);
-+      else
-+	grub_printf ("%s", val);
-+      grub_device_close (dev);
-+      return GRUB_ERR_NONE;
-+    }
-   fs = grub_fs_probe (dev);
-   if (! fs)
-     return grub_errno;
--- 
-2.20.1
+> > what works and what does not
+>
+> The only thing that was found to not work is a MBR partition entry 1 which
+> starts at LBA 0. Probably it needs to have non-zero block count and non-zero
+> type.
 
+Again, on what type of image? FDD or HDD?
+
+> > how the issue should be fixed
+>
+> Safest seems to be not to change the mformat run in grub-mkrescue but
+> rather to postprocess its result, e.g. before the run of mcopy which
+> populates the image.
+> Postprocessing would mean to zeroize the whole range of MBR partition
+> table entries. That's bytes 446 to 509 of the FAT image.
+
+I would not do that blindly. First of all look at mformat code and check
+why above mentioned data is not zeroed. If this is not obvious ask
+authors about that. Please CC grub-devel then too.
+
+> > why this fix should land in the upcoming release.
+>
+> It may well wait until the start of the next release cycle, although i deem
+> it easy to test and of low risk. Most Linux distros have zeros where i
+> propose to put them. They make their EFI images by mkfs.fat(8).
+
+If mkfs.fat images work on Macbooks then I would leave mformat as
+default and add an option to switch between mformat and mkfs.fat.
+Or we can try to create HDD image using mformat. Or both.
+
+Daniel
 
