@@ -1,38 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hSgdu-0002yV-35
-	for mharc-grub-devel@gnu.org; Mon, 20 May 2019 07:39:46 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:54399)
+	id 1hSgkC-00058A-So
+	for mharc-grub-devel@gnu.org; Mon, 20 May 2019 07:46:16 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:55386)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hSgdr-0002yP-Mz
-	for grub-devel@gnu.org; Mon, 20 May 2019 07:39:44 -0400
+	(envelope-from <pmenzel@molgen.mpg.de>) id 1hSgkA-000572-Vs
+	for grub-devel@gnu.org; Mon, 20 May 2019 07:46:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hSgdp-0007ev-MM
-	for grub-devel@gnu.org; Mon, 20 May 2019 07:39:43 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:60779)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hSgdn-0007Yr-Pu
-	for grub-devel@gnu.org; Mon, 20 May 2019 07:39:40 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54202 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1908516AbfETLj2 (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 20 May 2019 13:39:28 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Mon, 20 May 2019 13:39:25 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Jacob Kroon <jacob.kroon@gmail.com>
-Cc: grub-devel@gnu.org, pmenzel@molgen.mpg.de
+	(envelope-from <pmenzel@molgen.mpg.de>) id 1hSgk8-0002vg-Vc
+	for grub-devel@gnu.org; Mon, 20 May 2019 07:46:14 -0400
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:54513 helo=mx1.molgen.mpg.de)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
+	id 1hSgk7-0002oU-0Y
+	for grub-devel@gnu.org; Mon, 20 May 2019 07:46:12 -0400
+Received: from [10.215.86.165] (unknown [88.128.80.128])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+	(No client certificate requested) (Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 6CDAB202254E0;
+	Mon, 20 May 2019 13:46:00 +0200 (CEST)
 Subject: Re: [PATCH v7] probe: Support probing for partition UUID with
 	--part-uuid
-Message-ID: <20190520113925.cesn6vdum5pa7ek5@tomti.i.net-space.pl>
+To: Daniel Kiper <dkiper@net-space.pl>
 References: <20190515190443.15702-1-jacob.kroon@gmail.com>
+	<20190520113925.cesn6vdum5pa7ek5@tomti.i.net-space.pl>
+Cc: grub-devel@gnu.org, Jacob Kroon <jacob.kroon@gmail.com>
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Message-ID: <df916ab3-a6e7-5c5b-e0ed-5ac5dd42acf9@molgen.mpg.de>
+Date: Mon, 20 May 2019 13:45:59 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.6.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20190515190443.15702-1-jacob.kroon@gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
+In-Reply-To: <20190520113925.cesn6vdum5pa7ek5@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: de-DE
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+X-Received-From: 141.14.17.11
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -44,107 +47,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 May 2019 11:39:44 -0000
+X-List-Received-Date: Mon, 20 May 2019 11:46:16 -0000
 
-CC-ing Paul.
+Dear Daniel,
 
-On Wed, May 15, 2019 at 09:04:43PM +0200, Jacob Kroon wrote:
-> Linux supports root=PARTUUID=<partuuid> boot argument, so add
-> support for probing it. Compared to the fs UUID, the partition
-> UUID does not change when reformatting a partition.
->
-> For now, only disks using a GPT partition table are supported.
->
-> Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+On 20.05.19 13:39, Daniel Kiper wrote:
+> CC-ing Paul.
+> 
+> On Wed, May 15, 2019 at 09:04:43PM +0200, Jacob Kroon wrote:
+>> Linux supports root=PARTUUID=<partuuid> boot argument, so add
+>> support for probing it. Compared to the fs UUID, the partition
+>> UUID does not change when reformatting a partition.
+>>
+>> For now, only disks using a GPT partition table are supported.
+>>
+>> Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
+> 
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> 
+> Paul, is your RB valid for v7?
 
-Paul, is your RB valid for v7?
+Yes, it is.
 
-> ---
->  docs/grub.texi             |  4 +++-
->  grub-core/commands/probe.c | 34 ++++++++++++++++++++++++++++++++++
->  2 files changed, 37 insertions(+), 1 deletion(-)
->
-> Changes since v6:
->  * Mention GPT restriction in manual
->
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index 308b25074..fc12fc775 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -4771,9 +4771,11 @@ a rest.
->  @node probe
->  @subsection probe
->
-> -@deffn Command probe [@option{--set} var] @option{--driver}|@option{--partmap}|@option{--fs}|@option{--fs-uuid}|@option{--label} device
-> +@deffn Command probe [@option{--set} var] @option{--driver}|@option{--partmap}|@option{--fs}|@option{--fs-uuid}|@option{--label}|@option{--part-uuid} device
->  Retrieve device information. If option @option{--set} is given, assign result
->  to variable @var{var}, otherwise print information on the screen.
-> +
-> +The option @option{--part-uuid} is currently only implemented for GPT-formatted disks.
->  @end deffn
->
->
-> diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
-> index 95d272287..d2e7f662e 100644
-> --- a/grub-core/commands/probe.c
-> +++ b/grub-core/commands/probe.c
-> @@ -24,6 +24,7 @@
->  #include <grub/device.h>
->  #include <grub/disk.h>
->  #include <grub/partition.h>
-> +#include <grub/gpt_partition.h>
->  #include <grub/net.h>
->  #include <grub/fs.h>
->  #include <grub/file.h>
-> @@ -45,6 +46,7 @@ static const struct grub_arg_option options[] =
->      {"fs",		'f', 0, N_("Determine filesystem type."), 0, 0},
->      {"fs-uuid",		'u', 0, N_("Determine filesystem UUID."), 0, 0},
->      {"label",		'l', 0, N_("Determine filesystem label."), 0, 0},
-> +    {"part-uuid",	0,   0, N_("Determine partition UUID."), 0, 0},
->      {0, 0, 0, 0, 0, 0}
->    };
->
-> @@ -98,6 +100,38 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, char **args)
->        grub_device_close (dev);
->        return GRUB_ERR_NONE;
->      }
-> +  if (state[6].set)
-> +    {
-> +      /* AAAABBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF + null terminator */
-> +      char val[37] = "none";
-> +      if (dev->disk && dev->disk->partition &&
-> +	  grub_strcmp(dev->disk->partition->partmap->name, "gpt") == 0)
-> +	{
-> +	  struct grub_gpt_partentry entry;
-> +	  struct grub_partition *p = dev->disk->partition;
-> +	  grub_disk_t disk = grub_disk_open(dev->disk->name);
-> +	  if (!disk)
-> +	    return grub_errno;
-> +	  if (grub_disk_read(disk, p->offset, p->index, sizeof(entry), &entry))
-> +	    return grub_errno;
-> +	  grub_disk_close(disk);
-> +	  grub_gpt_part_guid_t *guid = &entry.guid;
-> +	  grub_snprintf (val, sizeof(val),
-> +			 "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
-> +			 grub_le_to_cpu32 (guid->data1),
-> +			 grub_le_to_cpu16 (guid->data2),
-> +			 grub_le_to_cpu16 (guid->data3),
-> +			 guid->data4[0], guid->data4[1], guid->data4[2],
-> +			 guid->data4[3], guid->data4[4], guid->data4[5],
-> +			 guid->data4[6], guid->data4[7]);
-> +	}
-> +      if (state[0].set)
-> +	grub_env_set (state[0].arg, val);
-> +      else
-> +	grub_printf ("%s", val);
-> +      grub_device_close (dev);
-> +      return GRUB_ERR_NONE;
-> +    }
->    fs = grub_fs_probe (dev);
->    if (! fs)
->      return grub_errno;
-> --
-> 2.20.1
+
+Kind regards,
+
+Paul
 
