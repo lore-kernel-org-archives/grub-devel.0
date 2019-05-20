@@ -1,71 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hRgPP-0007K2-RM
-	for mharc-grub-devel@gnu.org; Fri, 17 May 2019 13:12:39 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:43612)
+	id 1hSgdu-0002yV-35
+	for mharc-grub-devel@gnu.org; Mon, 20 May 2019 07:39:46 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:54399)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1hRgPN-0007Jv-Ce
-	for grub-devel@gnu.org; Fri, 17 May 2019 13:12:38 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1hSgdr-0002yP-Mz
+	for grub-devel@gnu.org; Mon, 20 May 2019 07:39:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <bruce.dubbs@gmail.com>) id 1hRgPM-0003LA-FO
-	for grub-devel@gnu.org; Fri, 17 May 2019 13:12:37 -0400
-Received: from mail-ot1-x343.google.com ([2607:f8b0:4864:20::343]:43618)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <bruce.dubbs@gmail.com>)
-	id 1hRgPM-0003JU-AN
-	for grub-devel@gnu.org; Fri, 17 May 2019 13:12:36 -0400
-Received: by mail-ot1-x343.google.com with SMTP id i8so7356692oth.10
-	for <grub-devel@gnu.org>; Fri, 17 May 2019 10:12:35 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
-	h=subject:to:references:from:message-id:date:user-agent:mime-version
-	:in-reply-to:content-language:content-transfer-encoding;
-	bh=BXjhSqWRm+7enQNhJ8mbpFMCWlqcy5qn977PVT7ZVAo=;
-	b=pR51WI9xNGyMmq3l4B3oydV/hDEJuNppH+7C+PnRMeVA4eKjZDPU5zKzF/rixxKNuA
-	g2lkWnZrG6CFbjfB2bLrrnO1FJkytbu5v8pbW+kWsBqbG7kkPMA0z1xCJM6QaB01wICX
-	hFqMWEnSzpGNsYYZNq1OYsLb2e0lmudw1GND1nX8Xjxgnp+tUAxHjG1YICniyxU0Q/cx
-	T4z3flmoaddzBa1NscxJ6D9HjXioXrmD89SaexyzBRMXDi3I7CroRTAe0OBVK0nNprIp
-	7VlaTzXPNv6exLQN7B0CPbUg7+AHc8x0TWhbKmvgrVBt+J3CZjhngjW8Urc2u4cIRdmu
-	XPUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:subject:to:references:from:message-id:date
-	:user-agent:mime-version:in-reply-to:content-language
-	:content-transfer-encoding;
-	bh=BXjhSqWRm+7enQNhJ8mbpFMCWlqcy5qn977PVT7ZVAo=;
-	b=RrnkkST4R5nKc4rXnWu3Ka3SQ4X96TvcshujS1z0uQSoU64CJAiZ2+YLkRDlh0hjhO
-	gax3SPMCXEKqx1QuMqsg4Dxtz0Ow9YNgZ078RNHIU60r6qWntm01xSsQZN1J+iet4ep0
-	2AVN2NB4WwXOwMUz7jVMxfciGQOOHBi4xl/p6SAbuVD/BvHN3RGSFXg+rvUfKkGcCvYZ
-	jk5ynfwksCy4dQx7OXhF7XDVeNepguxxsuvQcDSXqRAUdLPFELgWcDrSbVpmLRMTJpRr
-	NX8aRLTKnQ+AyffY/FvpcooixWgcz2tUj52sMJ8Qg3ccZVeC80mzuREdK9Dj00aqFjGG
-	iIvQ==
-X-Gm-Message-State: APjAAAUq5kFPC2T+gCO8IrvXaTFtXmEdK65oUynFo/qjoR42IPFDrfpw
-	jQXv67iNwzNlCVjfzvH5xCHd1qoy
-X-Google-Smtp-Source: APXvYqwuS5O5QCHJVjoNMwvgFCyHoe0ZPKvTG1wyLMdmntAQYQydHeZZsKng+OUIMIM+1TqCrNlOpw==
-X-Received: by 2002:a9d:5912:: with SMTP id t18mr6661577oth.252.1558113154387; 
-	Fri, 17 May 2019 10:12:34 -0700 (PDT)
-Received: from [192.168.0.84] (cpe-70-123-227-116.satx.res.rr.com.
-	[70.123.227.116])
-	by smtp.gmail.com with ESMTPSA id 92sm725828otw.7.2019.05.17.10.12.32
-	for <grub-devel@gnu.org>
-	(version=TLS1_3 cipher=AEAD-AES128-GCM-SHA256 bits=128/128);
-	Fri, 17 May 2019 10:12:33 -0700 (PDT)
-Subject: Re: gcc9.1 and f2fs
-To: grub-devel@gnu.org
-References: <CAFbqK8kGy1RuMOBMsqRRiOjX-eVYfru7WKyV27p+MqNpBAxWZQ@mail.gmail.com>
-	<cb630a6f-4fcf-435e-c277-dae749661ba1@physik.fu-berlin.de>
-	<20190517071320.GC31228@mazu>
-From: Bruce Dubbs <bruce.dubbs@gmail.com>
-Message-ID: <52c54c16-1e5e-2fc4-7d67-cc01857f68d9@gmail.com>
-Date: Fri, 17 May 2019 12:12:31 -0500
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.5.0
+	(envelope-from <dkiper@net-space.pl>) id 1hSgdp-0007ev-MM
+	for grub-devel@gnu.org; Mon, 20 May 2019 07:39:43 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:60779)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hSgdn-0007Yr-Pu
+	for grub-devel@gnu.org; Mon, 20 May 2019 07:39:40 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54202 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1908516AbfETLj2 (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 20 May 2019 13:39:28 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Mon, 20 May 2019 13:39:25 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Jacob Kroon <jacob.kroon@gmail.com>
+Cc: grub-devel@gnu.org, pmenzel@molgen.mpg.de
+Subject: Re: [PATCH v7] probe: Support probing for partition UUID with
+	--part-uuid
+Message-ID: <20190520113925.cesn6vdum5pa7ek5@tomti.i.net-space.pl>
+References: <20190515190443.15702-1-jacob.kroon@gmail.com>
 MIME-Version: 1.0
-In-Reply-To: <20190517071320.GC31228@mazu>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2607:f8b0:4864:20::343
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20190515190443.15702-1-jacob.kroon@gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -77,58 +44,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 May 2019 17:12:38 -0000
+X-List-Received-Date: Mon, 20 May 2019 11:39:44 -0000
 
-On 5/17/19 2:13 AM, Michael Chang wrote:
-> Hello John,
-> 
-> Except for lacking commit message and SOB, the fix is LGTM.
+CC-ing Paul.
 
-[snip]
+On Wed, May 15, 2019 at 09:04:43PM +0200, Jacob Kroon wrote:
+> Linux supports root=PARTUUID=<partuuid> boot argument, so add
+> support for probing it. Compared to the fs UUID, the partition
+> UUID does not change when reformatting a partition.
+>
+> For now, only disks using a GPT partition table are supported.
+>
+> Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
 
->> ---
->>   grub-core/fs/f2fs.c | 10 ++++++++++
->>   1 file changed, 10 insertions(+)
->>
->> diff --git a/grub-core/fs/f2fs.c b/grub-core/fs/f2fs.c
->> index 1cad2615f..0dd09bc23 100644
->> --- a/grub-core/fs/f2fs.c
->> +++ b/grub-core/fs/f2fs.c
->> @@ -1235,6 +1235,12 @@ grub_f2fs_utf16_to_utf8 (grub_uint16_t *in_buf_le)
->>     return out_buf;
->>   }
->>   
->> +
->> +#if __GNUC__ >= 9
->> +#pragma GCC diagnostic push
->> +#pragma GCC diagnostic ignored "-Waddress-of-packed-member"
->> +#endif
->> +
->>   static grub_err_t
->>   grub_f2fs_label (grub_device_t device, char **label)
->>   {
->> @@ -1255,6 +1261,10 @@ grub_f2fs_label (grub_device_t device, char **label)
->>     return grub_errno;
->>   }
->>   
->> +#if __GNUC__ >= 9
->> +#pragma GCC diagnostic pop
->> +#endif
->> +
->>   static grub_err_t
->>   grub_f2fs_uuid (grub_device_t device, char **uuid)
->>   {
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-I would like to point out that it is not a good idea to make a stable 
-release using -Werror as a default.  It is fine for development, but 
-grub has traditionally taken a long time between stable releases 
-(version 2.00 was in 2012 and version 2.02 was in 2017).   After 
-release, a new version of a compiler has a high probability of producing 
-more warnings, which will break the build if using -Werrror.
+Paul, is your RB valid for v7?
 
-At linuxfromscratch we add --disable-werror, but it really shouldn't be 
-needed.
-
-   -- Bruce
-
+> ---
+>  docs/grub.texi             |  4 +++-
+>  grub-core/commands/probe.c | 34 ++++++++++++++++++++++++++++++++++
+>  2 files changed, 37 insertions(+), 1 deletion(-)
+>
+> Changes since v6:
+>  * Mention GPT restriction in manual
+>
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index 308b25074..fc12fc775 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -4771,9 +4771,11 @@ a rest.
+>  @node probe
+>  @subsection probe
+>
+> -@deffn Command probe [@option{--set} var] @option{--driver}|@option{--partmap}|@option{--fs}|@option{--fs-uuid}|@option{--label} device
+> +@deffn Command probe [@option{--set} var] @option{--driver}|@option{--partmap}|@option{--fs}|@option{--fs-uuid}|@option{--label}|@option{--part-uuid} device
+>  Retrieve device information. If option @option{--set} is given, assign result
+>  to variable @var{var}, otherwise print information on the screen.
+> +
+> +The option @option{--part-uuid} is currently only implemented for GPT-formatted disks.
+>  @end deffn
+>
+>
+> diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
+> index 95d272287..d2e7f662e 100644
+> --- a/grub-core/commands/probe.c
+> +++ b/grub-core/commands/probe.c
+> @@ -24,6 +24,7 @@
+>  #include <grub/device.h>
+>  #include <grub/disk.h>
+>  #include <grub/partition.h>
+> +#include <grub/gpt_partition.h>
+>  #include <grub/net.h>
+>  #include <grub/fs.h>
+>  #include <grub/file.h>
+> @@ -45,6 +46,7 @@ static const struct grub_arg_option options[] =
+>      {"fs",		'f', 0, N_("Determine filesystem type."), 0, 0},
+>      {"fs-uuid",		'u', 0, N_("Determine filesystem UUID."), 0, 0},
+>      {"label",		'l', 0, N_("Determine filesystem label."), 0, 0},
+> +    {"part-uuid",	0,   0, N_("Determine partition UUID."), 0, 0},
+>      {0, 0, 0, 0, 0, 0}
+>    };
+>
+> @@ -98,6 +100,38 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, char **args)
+>        grub_device_close (dev);
+>        return GRUB_ERR_NONE;
+>      }
+> +  if (state[6].set)
+> +    {
+> +      /* AAAABBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF + null terminator */
+> +      char val[37] = "none";
+> +      if (dev->disk && dev->disk->partition &&
+> +	  grub_strcmp(dev->disk->partition->partmap->name, "gpt") == 0)
+> +	{
+> +	  struct grub_gpt_partentry entry;
+> +	  struct grub_partition *p = dev->disk->partition;
+> +	  grub_disk_t disk = grub_disk_open(dev->disk->name);
+> +	  if (!disk)
+> +	    return grub_errno;
+> +	  if (grub_disk_read(disk, p->offset, p->index, sizeof(entry), &entry))
+> +	    return grub_errno;
+> +	  grub_disk_close(disk);
+> +	  grub_gpt_part_guid_t *guid = &entry.guid;
+> +	  grub_snprintf (val, sizeof(val),
+> +			 "%08x-%04x-%04x-%02x%02x-%02x%02x%02x%02x%02x%02x",
+> +			 grub_le_to_cpu32 (guid->data1),
+> +			 grub_le_to_cpu16 (guid->data2),
+> +			 grub_le_to_cpu16 (guid->data3),
+> +			 guid->data4[0], guid->data4[1], guid->data4[2],
+> +			 guid->data4[3], guid->data4[4], guid->data4[5],
+> +			 guid->data4[6], guid->data4[7]);
+> +	}
+> +      if (state[0].set)
+> +	grub_env_set (state[0].arg, val);
+> +      else
+> +	grub_printf ("%s", val);
+> +      grub_device_close (dev);
+> +      return GRUB_ERR_NONE;
+> +    }
+>    fs = grub_fs_probe (dev);
+>    if (! fs)
+>      return grub_errno;
+> --
+> 2.20.1
 
