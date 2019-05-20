@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hSgtI-0008BV-Ty
-	for mharc-grub-devel@gnu.org; Mon, 20 May 2019 07:55:40 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:57020)
+	id 1hSh8L-0004Wp-6N
+	for mharc-grub-devel@gnu.org; Mon, 20 May 2019 08:11:13 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:60052)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hSgtG-0008B7-9r
-	for grub-devel@gnu.org; Mon, 20 May 2019 07:55:39 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1hSh8I-0004W5-7I
+	for grub-devel@gnu.org; Mon, 20 May 2019 08:11:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hSgtF-0000Kd-AP
-	for grub-devel@gnu.org; Mon, 20 May 2019 07:55:38 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:60826)
+	(envelope-from <dkiper@net-space.pl>) id 1hSh8H-0001JF-Cs
+	for grub-devel@gnu.org; Mon, 20 May 2019 08:11:10 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:60887)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hSgtE-0000JH-P7
-	for grub-devel@gnu.org; Mon, 20 May 2019 07:55:37 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54238 "EHLO
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hSh8H-0001I9-2b
+	for grub-devel@gnu.org; Mon, 20 May 2019 08:11:09 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54266 "EHLO
 	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1904234AbfETLzd (ORCPT <rfc822;grub-devel@gnu.org>);
-	Mon, 20 May 2019 13:55:33 +0200
+	id S1908516AbfETMLD (ORCPT <rfc822;grub-devel@gnu.org>);
+	Mon, 20 May 2019 14:11:03 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
 	as: dkiper
-Date: Mon, 20 May 2019 13:55:31 +0200
+Date: Mon, 20 May 2019 14:11:00 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Bruce Dubbs <bruce.dubbs@gmail.com>
-Cc: grub-devel@gnu.org
-Subject: Re: gcc9.1 and f2fs
-Message-ID: <20190520115531.jad533jnklxfeo5o@tomti.i.net-space.pl>
-References: <CAFbqK8kGy1RuMOBMsqRRiOjX-eVYfru7WKyV27p+MqNpBAxWZQ@mail.gmail.com>
-	<cb630a6f-4fcf-435e-c277-dae749661ba1@physik.fu-berlin.de>
-	<20190517071320.GC31228@mazu>
-	<52c54c16-1e5e-2fc4-7d67-cc01857f68d9@gmail.com>
+To: Paul Menzel <pmenzel@molgen.mpg.de>
+Cc: grub-devel@gnu.org, Jacob Kroon <jacob.kroon@gmail.com>
+Subject: Re: [PATCH v7] probe: Support probing for partition UUID with
+	--part-uuid
+Message-ID: <20190520121100.syre4upemcxxelej@tomti.i.net-space.pl>
+References: <20190515190443.15702-1-jacob.kroon@gmail.com>
+	<20190520113925.cesn6vdum5pa7ek5@tomti.i.net-space.pl>
+	<df916ab3-a6e7-5c5b-e0ed-5ac5dd42acf9@molgen.mpg.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <52c54c16-1e5e-2fc4-7d67-cc01857f68d9@gmail.com>
+In-Reply-To: <df916ab3-a6e7-5c5b-e0ed-5ac5dd42acf9@molgen.mpg.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -46,59 +46,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 20 May 2019 11:55:39 -0000
+X-List-Received-Date: Mon, 20 May 2019 12:11:11 -0000
 
-On Fri, May 17, 2019 at 12:12:31PM -0500, Bruce Dubbs wrote:
-> On 5/17/19 2:13 AM, Michael Chang wrote:
-> > Hello John,
+On Mon, May 20, 2019 at 01:45:59PM +0200, Paul Menzel wrote:
+> Dear Daniel,
+>
+> On 20.05.19 13:39, Daniel Kiper wrote:
+> > CC-ing Paul.
 > >
-> > Except for lacking commit message and SOB, the fix is LGTM.
->
-> [snip]
->
-> > > ---
-> > >   grub-core/fs/f2fs.c | 10 ++++++++++
-> > >   1 file changed, 10 insertions(+)
+> > On Wed, May 15, 2019 at 09:04:43PM +0200, Jacob Kroon wrote:
+> > > Linux supports root=PARTUUID=<partuuid> boot argument, so add
+> > > support for probing it. Compared to the fs UUID, the partition
+> > > UUID does not change when reformatting a partition.
 > > >
-> > > diff --git a/grub-core/fs/f2fs.c b/grub-core/fs/f2fs.c
-> > > index 1cad2615f..0dd09bc23 100644
-> > > --- a/grub-core/fs/f2fs.c
-> > > +++ b/grub-core/fs/f2fs.c
-> > > @@ -1235,6 +1235,12 @@ grub_f2fs_utf16_to_utf8 (grub_uint16_t *in_buf_le)
-> > >     return out_buf;
-> > >   }
-> > > +
-> > > +#if __GNUC__ >= 9
-> > > +#pragma GCC diagnostic push
-> > > +#pragma GCC diagnostic ignored "-Waddress-of-packed-member"
-> > > +#endif
-> > > +
-> > >   static grub_err_t
-> > >   grub_f2fs_label (grub_device_t device, char **label)
-> > >   {
-> > > @@ -1255,6 +1261,10 @@ grub_f2fs_label (grub_device_t device, char **label)
-> > >     return grub_errno;
-> > >   }
-> > > +#if __GNUC__ >= 9
-> > > +#pragma GCC diagnostic pop
-> > > +#endif
-> > > +
-> > >   static grub_err_t
-> > >   grub_f2fs_uuid (grub_device_t device, char **uuid)
-> > >   {
+> > > For now, only disks using a GPT partition table are supported.
+> > >
+> > > Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
+> >
+> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> >
+> > Paul, is your RB valid for v7?
 >
-> I would like to point out that it is not a good idea to make a stable
-> release using -Werror as a default.  It is fine for development, but grub
-> has traditionally taken a long time between stable releases (version 2.00
-> was in 2012 and version 2.02 was in 2017).   After release, a new version of
-> a compiler has a high probability of producing more warnings, which will
-> break the build if using -Werrror.
->
-> At linuxfromscratch we add --disable-werror, but it really shouldn't be
-> needed.
+> Yes, it is.
 
-Thank you for your notice but there was no plan to make -Werror as
-a default. Michael sent better fix and now it is in the tree.
+Thanks.
+
+By the way, this is not a release material and it will be take into the
+tree after the release.
 
 Daniel
 
