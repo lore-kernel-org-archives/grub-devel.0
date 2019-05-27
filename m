@@ -1,62 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hTvJ7-0006xM-1w
-	for mharc-grub-devel@gnu.org; Thu, 23 May 2019 17:31:25 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:47605)
+	id 1hVAfJ-0001wM-UA
+	for mharc-grub-devel@gnu.org; Mon, 27 May 2019 04:07:29 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:54022)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dimitri.ledkov@surgut.co.uk>) id 1hTvJ4-0006v3-M0
-	for grub-devel@gnu.org; Thu, 23 May 2019 17:31:23 -0400
+	(envelope-from <mgr@pengutronix.de>) id 1hVAfF-0001st-Gm
+	for grub-devel@gnu.org; Mon, 27 May 2019 04:07:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dimitri.ledkov@surgut.co.uk>) id 1hTvJ2-0006Bf-Md
-	for grub-devel@gnu.org; Thu, 23 May 2019 17:31:22 -0400
-Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f]:37786)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <dimitri.ledkov@surgut.co.uk>)
-	id 1hTvIz-00066Y-WD
-	for grub-devel@gnu.org; Thu, 23 May 2019 17:31:19 -0400
-Received: by mail-wr1-x42f.google.com with SMTP id e15so7815569wrs.4
-	for <grub-devel@gnu.org>; Thu, 23 May 2019 14:31:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=surgut.co.uk; s=google;
-	h=sender:from:to:subject:date:message-id:mime-version
-	:content-transfer-encoding;
-	bh=Csj4GjnptqjnFJS/awEmzi7GZcfTOHtqcvP1HmYqFOo=;
-	b=ZGlH52qPVQTO/WMAkAPdouQZb3vTirhmoYuOhHKcowYrSODuZ6EKFVYmnYNw3MLY6l
-	PYSU60XwIt/m+r3SZRYsS9N3Igh8Dte49osDbdGMmBgrCrG25hpLbaEcZ9Kis8XEdEfe
-	yeRR6/TJ4NDslmnX7XyKHZ1Ys07jmeHt+ICZk=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:sender:from:to:subject:date:message-id
-	:mime-version:content-transfer-encoding;
-	bh=Csj4GjnptqjnFJS/awEmzi7GZcfTOHtqcvP1HmYqFOo=;
-	b=f7uMiuJosLP1+G/5tRTMRr7ZuPpTuTfdJA0dY1VIJ8APMbYLGPXwLBJjd1JzeQLh1L
-	74A7ZIXE8NjdR0kIJvdyT1Zm1jG3Y3hCRnJN2s74IW4QKVu5VE59Hn+BeMxMGTTO9iQ8
-	d/he4Pd0eDwGXwnwsE4q+m9UDjNlnaoRB+3NViwMxeU79a6vevcjl5NEAsinjrdrHyEh
-	keXicmfgbR7wIStsP9YaCU3H6IH9T1wH5JE1uXHAQtlzDuT5oaCjpJmllYeh8E3UaDPs
-	79DyIhZqtWOMIyOiOsFHAGShaPr+4WT8lA74KqUQOj0kjqLNl1fY0lMk0b7Mha+FJzCg
-	Zj5g==
-X-Gm-Message-State: APjAAAWtSYC88ZQt6UcmFJbfZV5sXOJoWVxcrwhjIS8TDw4VYJq2Xcpw
-	IOKtA+uPqJqRdF/j6b4S9+S51CYWGhQ=
-X-Google-Smtp-Source: APXvYqyNBqfHBcxe9xDkG8aBNOLIAT48wmJdOMBsm+wezT3aej+krWjCrNuvZJfSUhXOmsBu0wKTag==
-X-Received: by 2002:adf:c807:: with SMTP id d7mr33376802wrh.112.1558647074452; 
-	Thu, 23 May 2019 14:31:14 -0700 (PDT)
-Received: from localhost
-	(9.a.8.f.7.f.e.f.f.f.2.3.f.4.a.1.1.4.e.1.c.6.e.d.0.b.8.0.1.0.0.2.ip6.arpa.
-	[2001:8b0:de6c:1e41:1a4f:32ff:fef7:f8a9])
-	by smtp.gmail.com with ESMTPSA id t13sm812801wra.81.2019.05.23.14.31.13
-	for <grub-devel@gnu.org>
-	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
-	Thu, 23 May 2019 14:31:13 -0700 (PDT)
-Sender: Dimitri John Ledkov <dimitri.ledkov@surgut.co.uk>
-From: Dimitri John Ledkov <xnox@ubuntu.com>
+	(envelope-from <mgr@pengutronix.de>) id 1hVAfE-0004ce-CD
+	for grub-devel@gnu.org; Mon, 27 May 2019 04:07:25 -0400
+Received: from metis.ext.pengutronix.de
+	([2001:67c:670:201:290:27ff:fe1d:cc33]:43849)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <mgr@pengutronix.de>) id 1hVAfE-0004aP-2G
+	for grub-devel@gnu.org; Mon, 27 May 2019 04:07:24 -0400
+Received: from dude.hi.pengutronix.de ([2001:67c:670:100:1d::7])
+	by metis.ext.pengutronix.de with esmtps
+	(TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256) (Exim 4.89)
+	(envelope-from <mgr@pengutronix.de>)
+	id 1hVAf9-0005Xh-IP; Mon, 27 May 2019 10:07:19 +0200
+Received: from mgr by dude.hi.pengutronix.de with local (Exim 4.92)
+	(envelope-from <mgr@pengutronix.de>)
+	id 1hVAf8-0000Pp-TF; Mon, 27 May 2019 10:07:18 +0200
+From: Michael Grzeschik <m.grzeschik@pengutronix.de>
 To: grub-devel@gnu.org
-Subject: [PATCH] 10_linux: Add devicetree command, if a dtb is present.
-Date: Thu, 23 May 2019 22:31:13 +0100
-Message-Id: <20190523213113.1457-1-xnox@ubuntu.com>
+Cc: kernel@pengutronix.de
+Subject: [PATCH] grub2: setup root in grub-setup and grub-install
+Date: Mon, 27 May 2019 10:07:15 +0200
+Message-Id: <20190527080715.26987-1-m.grzeschik@pengutronix.de>
 X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-SA-Exim-Connect-IP: 2001:67c:670:100:1d::7
+X-SA-Exim-Mail-From: mgr@pengutronix.de
+X-SA-Exim-Scanned: No (on metis.ext.pengutronix.de);
+	SAEximRunCond expanded to false
+X-PTX-Original-Recipient: grub-devel@gnu.org
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
 	recognized.
-X-Received-From: 2a00:1450:4864:20::42f
+X-Received-From: 2001:67c:670:201:290:27ff:fe1d:cc33
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -68,59 +49,153 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 May 2019 21:31:23 -0000
+X-List-Received-Date: Mon, 27 May 2019 08:07:29 -0000
 
-Specifically support dtb paths as created by flash-kernel package on
-Debian/Ubuntu systems, and a generic one. Possibly this needs to be
-extended to support other devicetree blob paths as installed on other
-distributions (similar to how multiple initrd paths are
-supported).
+With this feature it is now possible to set the root
+device in userspace preperation like grub-mkimage.
 
-This is particularly useful during new platforms bring up, which may
-not yet be fully supported by Linux kernel. Currently I have tested
-this patch, on top of Debian grub2 packaging/distro-patches to
-successfully boot Asus Novago TP3700QL. Similarly other laptops would
-find this useful, like Lenovo Mixx 630, Lenovo Yoga C630, and HP Envy
-X2.
-
-Signed-off-by: Dimitri John Ledkov <xnox@ubuntu.com>
+Signed-off-by: Michael Grzeschik <m.grzeschik@pengutronix.de>
 ---
- util/grub.d/10_linux.in | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ include/grub/util/install.h |  4 ++--
+ util/grub-install.c         |  4 ++--
+ util/grub-setup.c           | 12 +++++++++++-
+ util/setup.c                | 11 +++++++----
+ 4 files changed, 22 insertions(+), 9 deletions(-)
 
-diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
-index 4532266be..bb6c8912f 100644
---- a/util/grub.d/10_linux.in
-+++ b/util/grub.d/10_linux.in
-@@ -153,6 +153,13 @@ EOF
-     sed "s/^/$submenu_indentation/" << EOF
- 	echo	'$(echo "$message" | grub_quote)'
- 	initrd	$(echo $initrd_path)
-+EOF
-+  fi
-+  if test -n "${dtb}" ; then
-+    message="$(gettext_printf "Loading device tree blob...")"
-+    sed "s/^/$submenu_indentation/" << EOF
-+	echo	'$(echo "$message" | grub_quote)'
-+	devicetree  ${rel_dirname}/${dtb}
- EOF
-   fi
-   sed "s/^/$submenu_indentation/" << EOF
-@@ -236,6 +243,14 @@ while [ "x$list" != "x" ] ; do
-     gettext_printf "Found initrd image: %s\n" "$(echo $initrd_display)" >&2
-   fi
+diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+index 2631b1074..ff02c365c 100644
+--- a/include/grub/util/install.h
++++ b/include/grub/util/install.h
+@@ -191,13 +191,13 @@ grub_install_get_image_target (const char *arg);
+ void
+ grub_util_bios_setup (const char *dir,
+ 		      const char *boot_file, const char *core_file,
+-		      const char *dest, int force,
++		      const char *root, const char *dest, int force,
+ 		      int fs_probe, int allow_floppy,
+ 		      int add_rs_codes);
+ void
+ grub_util_sparc_setup (const char *dir,
+ 		       const char *boot_file, const char *core_file,
+-		       const char *dest, int force,
++		       const char *root, const char *dest, int force,
+ 		       int fs_probe, int allow_floppy,
+ 		       int add_rs_codes);
  
-+  dtb=
-+  for i in "dtb-${version}" "dtb-${alt_version}" "dtb"; do
-+    if test -e "${dirname}/${i}" ; then
-+      dtb="$i"
-+      break
-+    fi
-+  done
+diff --git a/util/grub-install.c b/util/grub-install.c
+index 8a55ad4b8..f90cf2cf7 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -1712,7 +1712,7 @@ main (int argc, char *argv[])
+ 	/*  Now perform the installation.  */
+ 	if (install_bootsector)
+ 	  grub_util_bios_setup (platdir, "boot.img", "core.img",
+-				install_drive, force,
++				NULL, install_drive, force,
+ 				fs_probe, allow_floppy, add_rs_codes);
+ 	break;
+       }
+@@ -1738,7 +1738,7 @@ main (int argc, char *argv[])
+ 	/*  Now perform the installation.  */
+ 	if (install_bootsector)
+ 	  grub_util_sparc_setup (platdir, "boot.img", "core.img",
+-				 install_drive, force,
++				 NULL, install_device, force,
+ 				 fs_probe, allow_floppy,
+ 				 0 /* unused */ );
+ 	break;
+diff --git a/util/grub-setup.c b/util/grub-setup.c
+index 42b98ad3c..ae1f98f75 100644
+--- a/util/grub-setup.c
++++ b/util/grub-setup.c
+@@ -87,6 +87,8 @@ static struct argp_option options[] = {
+    N_("install even if problems are detected"), 0},
+   {"skip-fs-probe",'s',0,      0,
+    N_("do not probe for filesystems in DEVICE"), 0},
++  {"root-device", 'r', N_("DEVICE"), 0,
++   N_("use DEVICE as the root device"), 0},
+   {"verbose",     'v', 0,      0, N_("print verbose messages."), 0},
+   {"allow-floppy", 'a', 0,      0,
+    /* TRANSLATORS: The potential breakage isn't limited to floppies but it's
+@@ -130,6 +132,7 @@ struct arguments
+   char *core_file;
+   char *dir;
+   char *dev_map;
++  char *root_dev;
+   int  force;
+   int  fs_probe;
+   int allow_floppy;
+@@ -178,6 +181,13 @@ argp_parser (int key, char *arg, struct argp_state *state)
+         arguments->dev_map = xstrdup (arg);
+         break;
+ 
++      case 'r':
++        if (arguments->root_dev)
++          free (arguments->root_dev);
 +
-   config=
-   for i in "${dirname}/config-${version}" "${dirname}/config-${alt_version}" "/etc/kernels/kernel-config-${version}" ; do
-     if test -e "${i}" ; then
++        arguments->root_dev = xstrdup (arg);
++        break;
++
+       case 'f':
+         arguments->force = 1;
+         break;
+@@ -313,7 +323,7 @@ main (int argc, char *argv[])
+   GRUB_SETUP_FUNC (arguments.dir ? : DEFAULT_DIRECTORY,
+ 		   arguments.boot_file ? : DEFAULT_BOOT_FILE,
+ 		   arguments.core_file ? : DEFAULT_CORE_FILE,
+-		   dest_dev, arguments.force,
++		   arguments.root_dev, dest_dev, arguments.force,
+ 		   arguments.fs_probe, arguments.allow_floppy,
+ 		   arguments.add_rs_codes);
+ 
+diff --git a/util/setup.c b/util/setup.c
+index 6f88f3cc4..9bef0a8a1 100644
+--- a/util/setup.c
++++ b/util/setup.c
+@@ -252,13 +252,12 @@ identify_partmap (grub_disk_t disk __attribute__ ((unused)),
+ void
+ SETUP (const char *dir,
+        const char *boot_file, const char *core_file,
+-       const char *dest, int force,
++       const char *root, const char *dest, int force,
+        int fs_probe, int allow_floppy,
+        int add_rs_codes __attribute__ ((unused))) /* unused on sparc64 */
+ {
+   char *core_path;
+   char *boot_img, *core_img, *boot_path;
+-  char *root = 0;
+   size_t boot_size, core_size;
+   grub_uint16_t core_sectors;
+   grub_device_t root_dev = 0, dest_dev, core_dev;
+@@ -307,7 +306,10 @@ SETUP (const char *dir,
+ 
+   core_dev = dest_dev;
+ 
+-  {
++  if (root)
++    root_dev = grub_device_open(root);
++
++  if (!root_dev) {
+     char **root_devices = grub_guess_root_devices (dir);
+     char **cur;
+     int found = 0;
+@@ -320,6 +322,8 @@ SETUP (const char *dir,
+ 	char *drive;
+ 	grub_device_t try_dev;
+ 
++	if (root_dev)
++	  break;
+ 	drive = grub_util_get_grub_dev (*cur);
+ 	if (!drive)
+ 	  continue;
+@@ -334,7 +338,6 @@ SETUP (const char *dir,
+ 	  {
+ 	    if (root_dev)
+ 	      grub_device_close (root_dev);
+-	    free (root);
+ 	    root_dev = try_dev;
+ 	    root = drive;
+ 	    found = 1;
 -- 
 2.20.1
 
