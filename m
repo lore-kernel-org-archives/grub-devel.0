@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hVSPl-0001f1-K8
-	for mharc-grub-devel@gnu.org; Mon, 27 May 2019 23:04:37 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:34251)
+	id 1hVYBY-0005yl-IN
+	for mharc-grub-devel@gnu.org; Tue, 28 May 2019 05:14:20 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:34915)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <stevendoesstuffs@protonmail.com>) id 1hVSPi-0001eW-O5
-	for grub-devel@gnu.org; Mon, 27 May 2019 23:04:35 -0400
+	(envelope-from <dkiper@net-space.pl>) id 1hVYBS-0005yc-Ol
+	for grub-devel@gnu.org; Tue, 28 May 2019 05:14:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <stevendoesstuffs@protonmail.com>) id 1hVSPd-0005UH-SQ
-	for grub-devel@gnu.org; Mon, 27 May 2019 23:04:32 -0400
-Received: from mail-40136.protonmail.ch ([185.70.40.136]:53878)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <stevendoesstuffs@protonmail.com>)
-	id 1hVSPa-0005HJ-1P
-	for grub-devel@gnu.org; Mon, 27 May 2019 23:04:27 -0400
-Date: Tue, 28 May 2019 03:04:09 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=default; t=1559012658;
-	bh=h3tl31p/KH/31bWzzfzLklpQrOG+7fcVFDAt3tk7l/c=;
-	h=Date:To:From:Reply-To:Subject:Feedback-ID:From;
-	b=gUZY8oc5P+iRYUJ59SryPiug0cUcTdIdw/pBO4WR9PndZnrPv+FNmJzSomgijUc5S
-	oWYYv/KUHzNvHEJGia2MIAEFaFNKVCvVOXxhH4d2ZD8i/6heSVwQcIdIMWppxkUehc
-	yhu/bwAQs+/i21Zz/PSgqGu4UWs9eHUafu/5wiXw=
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-From: StevenDoesStuffs <stevendoesstuffs@protonmail.com>
-Reply-To: StevenDoesStuffs <stevendoesstuffs@protonmail.com>
-Subject: LUKS 2 support
-Message-ID: <TzJZcH9rCmfg_DY82lVioqnU1ykfK9l0CJ3t73Re2oDiFJnTjWrexL_IiElZg0Eg4F8-nby8Rq1ILasksQhynXVWH3pYGkYxpFoLv7gNRUo=@protonmail.com>
-Feedback-ID: 6iI2At_T8_jSCUvdpcY6VJsEyexTiKJMEozrkT_PKNN3dH3ll4LFuZvgZt4CYN6MueGbCmDWegcJK8pFkNzyqA==:Ext:ProtonMail
+	(envelope-from <dkiper@net-space.pl>) id 1hVYBS-0008OP-2K
+	for grub-devel@gnu.org; Tue, 28 May 2019 05:14:14 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:50508)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hVYBR-0008JD-PD
+	for grub-devel@gnu.org; Tue, 28 May 2019 05:14:14 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41142 "EHLO
+	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+	id S1909427AbfE1JOK (ORCPT <rfc822;grub-devel@gnu.org>);
+	Tue, 28 May 2019 11:14:10 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+	as: dkiper
+Date: Tue, 28 May 2019 11:14:06 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: StevenDoesStuffs <stevendoesstuffs@protonmail.com>
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>,
+	philip.b.tricca@intel.com
+Subject: Re: LUKS 2 support
+Message-ID: <20190528091406.hyectzyqrlitlgz3@tomti.i.net-space.pl>
+References: <TzJZcH9rCmfg_DY82lVioqnU1ykfK9l0CJ3t73Re2oDiFJnTjWrexL_IiElZg0Eg4F8-nby8Rq1ILasksQhynXVWH3pYGkYxpFoLv7gNRUo=@protonmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
-	boundary="b1_4ae719a08ca7b10fe040829f4364b7fd"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <TzJZcH9rCmfg_DY82lVioqnU1ykfK9l0CJ3t73Re2oDiFJnTjWrexL_IiElZg0Eg4F8-nby8Rq1ILasksQhynXVWH3pYGkYxpFoLv7gNRUo=@protonmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 185.70.40.136
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,37 +44,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 May 2019 03:04:35 -0000
+X-List-Received-Date: Tue, 28 May 2019 09:14:15 -0000
 
-This is a multi-part message in MIME format.
+On Tue, May 28, 2019 at 03:04:09AM +0000, StevenDoesStuffs wrote:
+> I was just wondering would y'all be open to taking patches for luks2
+> support (and maybe a few other crypto enhancements), or if someone
 
---b1_4ae719a08ca7b10fe040829f4364b7fd
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: base64
+Yes, please...
 
-SSB3YXMganVzdCB3b25kZXJpbmcgd291bGQgeSdhbGwgYmUgb3BlbiB0byB0YWtpbmcgcGF0Y2hl
-cyBmb3IgbHVrczIgc3VwcG9ydCAoYW5kIG1heWJlIGEgZmV3IG90aGVyIGNyeXB0byBlbmhhbmNl
-bWVudHMpLCBvciBpZiBzb21lb25lIGVsc2Ugd2FzIGFscmVhZHkgd29ya2luZyBvbiB0aG9zZSB0
-aGluZ3MuCgpTZW50IHdpdGggW1Byb3Rvbk1haWxdKGh0dHBzOi8vcHJvdG9ubWFpbC5jb20pIFNl
-Y3VyZSBFbWFpbC4=
+> else was already working on those things.
 
+CC-ing Philip. AFAICT he was thinking about LUKS support at some point.
 
---b1_4ae719a08ca7b10fe040829f4364b7fd
-Content-Type: text/html; charset=UTF-8
-Content-Transfer-Encoding: base64
-
-PGRpdj5JIHdhcyBqdXN0IHdvbmRlcmluZyB3b3VsZCB5J2FsbCBiZSBvcGVuIHRvIHRha2luZyBw
-YXRjaGVzIGZvciBsdWtzMiBzdXBwb3J0IChhbmQgbWF5YmUgYSBmZXcgb3RoZXIgY3J5cHRvIGVu
-aGFuY2VtZW50cyksIG9yIGlmIHNvbWVvbmUgZWxzZSB3YXMgYWxyZWFkeSB3b3JraW5nIG9uIHRo
-b3NlIHRoaW5ncy48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2IGNsYXNzPSJwcm90b25tYWlsX3Np
-Z25hdHVyZV9ibG9jayI+PGRpdiBjbGFzcz0icHJvdG9ubWFpbF9zaWduYXR1cmVfYmxvY2stdXNl
-ciBwcm90b25tYWlsX3NpZ25hdHVyZV9ibG9jay1lbXB0eSI+PGJyPjwvZGl2PjxkaXYgY2xhc3M9
-InByb3Rvbm1haWxfc2lnbmF0dXJlX2Jsb2NrLXByb3RvbiI+U2VudCB3aXRoIDxhIGhyZWY9Imh0
-dHBzOi8vcHJvdG9ubWFpbC5jb20iIHRhcmdldD0iX2JsYW5rIj5Qcm90b25NYWlsPC9hPiBTZWN1
-cmUgRW1haWwuPGJyPjwvZGl2PjwvZGl2PjxkaXY+PGJyPjwvZGl2Pg==
-
-
-
---b1_4ae719a08ca7b10fe040829f4364b7fd--
-
+Daniel
 
