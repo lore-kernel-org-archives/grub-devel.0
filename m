@@ -1,37 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hVZPq-00050T-M5
-	for mharc-grub-devel@gnu.org; Tue, 28 May 2019 06:33:10 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:55508)
+	id 1hVZr3-0001Xd-Qz
+	for mharc-grub-devel@gnu.org; Tue, 28 May 2019 07:01:17 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:35514)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hVZPo-00050N-NE
-	for grub-devel@gnu.org; Tue, 28 May 2019 06:33:09 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1hVZr0-0001XG-R1
+	for grub-devel@gnu.org; Tue, 28 May 2019 07:01:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <dkiper@net-space.pl>) id 1hVZL5-0000D8-HB
-	for grub-devel@gnu.org; Tue, 28 May 2019 06:28:21 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:50858)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
-	(Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hVZL2-0008BL-T3
-	for grub-devel@gnu.org; Tue, 28 May 2019 06:28:13 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:41370 "EHLO
-	tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
-	id S1000201AbfE1K1q (ORCPT <rfc822;grub-devel@gnu.org>);
-	Tue, 28 May 2019 12:27:46 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
-	as: dkiper
-Date: Tue, 28 May 2019 12:27:42 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Grzeschik <m.grzeschik@pengutronix.de>
-Cc: grub-devel@gnu.org, kernel@pengutronix.de, phcoder@gmail.com
-Subject: Re: [PATCH] grub2: add support to search for partuuid
-Message-ID: <20190528102742.hvgpsdguqzyxevnr@tomti.i.net-space.pl>
-References: <20190527080739.13208-1-m.grzeschik@pengutronix.de>
+	(envelope-from <leif.lindholm@linaro.org>) id 1hVZqt-0002Fw-K7
+	for grub-devel@gnu.org; Tue, 28 May 2019 07:01:12 -0400
+Received: from mail-wr1-x441.google.com ([2a00:1450:4864:20::441]:38705)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1hVZqt-0002FC-Bw
+	for grub-devel@gnu.org; Tue, 28 May 2019 07:01:07 -0400
+Received: by mail-wr1-x441.google.com with SMTP id d18so19719565wrs.5
+	for <grub-devel@gnu.org>; Tue, 28 May 2019 04:01:06 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=Wui/nOS6cf+lLXqk+Xp6xJe8BJEM/vvt3ji/CEnpV+g=;
+	b=Io/pAsoG6Z38Dzj/NyXfADEfi9iougvUuuJIR7sdHlhxGWgqORTNqpips8bAeyLUz4
+	wBVDN963k89Qg0CUXG+f7nJaAXz3xgTAeDTW24t6lCQs/Mdc9954WBGAOnlQDajXngP8
+	WU1y5B07HwCfURkCmVE8rLz6ykUM9lvl4uWFz8/WOy0yyWiXTts4succaiNnUoDj0sMA
+	F3oZQjt7o3ovdt1T2K70iJ6T2Pt9si4CMvYOvkzNfm95k89NO//v4Sc00ss8qHaIpA4m
+	rMmBlvvejxUdjlGjWEnhTxE7DYE0L1HrV/nfbPfQgirqtdBDcWeNNUgT8kq48qZ5eKWD
+	05eA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=Wui/nOS6cf+lLXqk+Xp6xJe8BJEM/vvt3ji/CEnpV+g=;
+	b=KV+7iSc8hTXARFbHY8O693Q6AUdDPbswaEthn2Yf2INQ2SqXYATEJ0n+40e4X7kF64
+	9wH1C/qTPmBLPPILk/B9ScYeqMzQPPRBhtQjqEzCC9lGXiJS2BgbfaoUSeTYZTekV/LD
+	m4oD3ijuOysUrlJoydLIKkKw5jTN6gNogAKr7f+kiX1tfJFSE0Zp1JmKaIiz8MFVnJP1
+	kiQ8d+3ZHW4i76FV2ilxG0Mnx/ru2K02bqsyHcXYgfsZPzEIgNRBu3lbOsKBi5p/AVuv
+	Uxy0oYLpeQTBQjIhvTpFkGP59o6plkgvHGCb0qamM3wqVEpqq611Yx+9/9yb9AKNuz3t
+	K69w==
+X-Gm-Message-State: APjAAAXL9341l0OjICJ6kfRAEQZmiqEBjHqi4rWgArLX1DNlbWxVav4C
+	cWWRzB8SSQR/jTl0OytlsV9MOQ==
+X-Google-Smtp-Source: APXvYqw5Ssyp/GJmQBjcD/i58DKt5dmlHYqQzD10g7RZX0B0YNXN30FDWs5Fw6mEbrKHxENhWgYYyA==
+X-Received: by 2002:adf:d4c2:: with SMTP id w2mr15172821wrk.167.1559041265456; 
+	Tue, 28 May 2019 04:01:05 -0700 (PDT)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	i185sm2159849wmg.32.2019.05.28.04.01.04
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Tue, 28 May 2019 04:01:04 -0700 (PDT)
+Date: Tue, 28 May 2019 12:01:02 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Dimitri John Ledkov <xnox@ubuntu.com>, grub-devel@gnu.org, agraf@csgraf.de
+Subject: Re: [PATCH] 10_linux: Add devicetree command, if a dtb is present.
+Message-ID: <20190528110102.jmllsinsvcj46wk5@bivouac.eciton.net>
+References: <20190523213113.1457-1-xnox@ubuntu.com>
+	<20190528092708.p5bvug222mppi56w@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20190527080739.13208-1-m.grzeschik@pengutronix.de>
+In-Reply-To: <20190528092708.p5bvug222mppi56w@tomti.i.net-space.pl>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::441
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -43,191 +73,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 28 May 2019 10:33:10 -0000
+X-List-Received-Date: Tue, 28 May 2019 11:01:16 -0000
 
-CC-ing Vladimir.
+On Tue, May 28, 2019 at 11:27:08AM +0200, Daniel Kiper wrote:
+> On Thu, May 23, 2019 at 10:31:13PM +0100, Dimitri John Ledkov wrote:
+> > Specifically support dtb paths as created by flash-kernel package on
+> > Debian/Ubuntu systems, and a generic one. Possibly this needs to be
+> > extended to support other devicetree blob paths as installed on other
+> > distributions (similar to how multiple initrd paths are
+> > supported).
+> >
+> > This is particularly useful during new platforms bring up, which may
+> > not yet be fully supported by Linux kernel. Currently I have tested
+> > this patch, on top of Debian grub2 packaging/distro-patches to
+> > successfully boot Asus Novago TP3700QL. Similarly other laptops would
+> > find this useful, like Lenovo Mixx 630, Lenovo Yoga C630, and HP Envy
+> > X2.
+> >
+> > Signed-off-by: Dimitri John Ledkov <xnox@ubuntu.com>
+> 
+> LGTM but I would like to hear Leif and/or Alex (CC-ed) opinion here.
 
-On Mon, May 27, 2019 at 10:07:39AM +0200, Michael Grzeschik wrote:
-> With this feature the grub-shell is able to search for partuuid strings.
-> This reduces the complexity to find the correct boot partition on
-> systems with unspecified device connectivity.
+This is not my preferred solution to this problem (Dimitri, I'll ping
+you offline regarding this).
 
-What is an usage case for this feature?
+Also it is fundamentally incompatible with UEFI Secure Boot (see
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=927888).
 
-> Signed-off-by: Michael Grzeschik <m.grzeschik@pengutronix.de>
-> ---
->  grub-core/Makefile.core.def          |  5 +++++
->  grub-core/commands/search.c          | 25 ++++++++++++++++++++++++-
->  grub-core/commands/search_partuuid.c |  5 +++++
->  grub-core/commands/search_wrap.c     |  8 +++++++-
->  grub-core/partmap/msdos.c            |  9 +++++++++
->  include/grub/disk.h                  |  2 ++
->  6 files changed, 52 insertions(+), 2 deletions(-)
->  create mode 100644 grub-core/commands/search_partuuid.c
->
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 474a63e68..208feb934 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -1070,6 +1070,11 @@ module = {
->    common = commands/search_file.c;
->  };
->
-> +module = {
-> +  name = search_partuuid;
-> +  common = commands/search_partuuid.c;
-> +};
-> +
->  module = {
->    name = search_fs_uuid;
->    common = commands/search_uuid.c;
-> diff --git a/grub-core/commands/search.c b/grub-core/commands/search.c
-> index ed090b3af..3ac93943b 100644
-> --- a/grub-core/commands/search.c
-> +++ b/grub-core/commands/search.c
-> @@ -72,7 +72,26 @@ iterate_device (const char *name, void *data)
->  #define compare_fn grub_strcmp
->  #endif
+We should probably look into disabling the devicetree command by
+default for the UEFI port. I'll revisit that point post release.
 
-Should not you "#define compare_fn grub_strcasecmp" a few lines above?
+Regards,
 
-Otherwise LGTM.
+Leif
 
-Daniel
-
-> -#ifdef DO_SEARCH_FILE
-> +#ifdef (DO_SEARCH_PARTUUID)
-> +    {
-> +      grub_disk_t disk;
-> +      char *part_uuid;
-> +      char *uuid;
-> +
-> +      disk = grub_disk_open (name);
-> +      if (disk && disk->partition)
-> +	{
-> +          part_uuid = grub_xasprintf ("%08x-%02x", disk->nt_disk_sig,
-> +                                      disk->partition->index + 1);
-> +          if (compare_fn (part_uuid, ctx->key) == 0)
-> +		    found = 1;
-> +          if (part_uuid)
-> +            grub_free (part_uuid);
-> +        }
-> +      if (disk)
-> +        grub_disk_close (disk);
-> +    }
-> +#elif defined (DO_SEARCH_FILE)
->      {
->        char *buf;
->        grub_file_t file;
-> @@ -313,6 +332,8 @@ static grub_command_t cmd;
->
->  #ifdef DO_SEARCH_FILE
->  GRUB_MOD_INIT(search_fs_file)
-> +#elif defined (DO_SEARCH_PARTUUID)
-> +GRUB_MOD_INIT(search_partuuid)
->  #elif defined (DO_SEARCH_FS_UUID)
->  GRUB_MOD_INIT(search_fs_uuid)
->  #else
-> @@ -327,6 +348,8 @@ GRUB_MOD_INIT(search_label)
->
->  #ifdef DO_SEARCH_FILE
->  GRUB_MOD_FINI(search_fs_file)
-> +#elif defined (DO_SEARCH_PARTUUID)
-> +GRUB_MOD_FINI(search_partuuid)
->  #elif defined (DO_SEARCH_FS_UUID)
->  GRUB_MOD_FINI(search_fs_uuid)
->  #else
-> diff --git a/grub-core/commands/search_partuuid.c b/grub-core/commands/search_partuuid.c
-> new file mode 100644
-> index 000000000..e4aa20b5f
-> --- /dev/null
-> +++ b/grub-core/commands/search_partuuid.c
-> @@ -0,0 +1,5 @@
-> +#define DO_SEARCH_PARTUUID 1
-> +#define FUNC_NAME grub_search_partuuid
-> +#define COMMAND_NAME "search.partuuid"
-> +#define HELP_MESSAGE N_("Search devices by PARTUUID. If VARIABLE is specified, the first device found is set to a variable.")
-> +#include "search.c"
-> diff --git a/grub-core/commands/search_wrap.c b/grub-core/commands/search_wrap.c
-> index d7fd26b94..ba36dbac2 100644
-> --- a/grub-core/commands/search_wrap.c
-> +++ b/grub-core/commands/search_wrap.c
-> @@ -36,6 +36,8 @@ static const struct grub_arg_option options[] =
->       0, 0},
->      {"fs-uuid",		'u', 0, N_("Search devices by a filesystem UUID."),
->       0, 0},
-> +    {"partuuid",	'p', 0, N_("Search devices by a PARTUUID."),
-> +     0, 0},
->      {"set",		's', GRUB_ARG_OPTION_OPTIONAL,
->       N_("Set a variable to the first device found."), N_("VARNAME"),
->       ARG_TYPE_STRING},
-> @@ -71,6 +73,7 @@ enum options
->      SEARCH_FILE,
->      SEARCH_LABEL,
->      SEARCH_FS_UUID,
-> +    SEARCH_PARTUUID,
->      SEARCH_SET,
->      SEARCH_NO_FLOPPY,
->      SEARCH_HINT,
-> @@ -186,6 +189,9 @@ grub_cmd_search (grub_extcmd_context_t ctxt, int argc, char **args)
->    else if (state[SEARCH_FS_UUID].set)
->      grub_search_fs_uuid (id, var, state[SEARCH_NO_FLOPPY].set,
->  			 hints, nhints);
-> +  else if (state[SEARCH_PARTUUID].set)
-> +    grub_search_partuuid (id, var, state[SEARCH_NO_FLOPPY].set,
-> +			 hints, nhints);
->    else if (state[SEARCH_FILE].set)
->      grub_search_fs_file (id, var, state[SEARCH_NO_FLOPPY].set,
->  			 hints, nhints);
-> @@ -207,7 +213,7 @@ GRUB_MOD_INIT(search)
->  			  N_("[-f|-l|-u|-s|-n] [--hint HINT [--hint HINT] ...]"
->  			     " NAME"),
->  			  N_("Search devices by file, filesystem label"
-> -			     " or filesystem UUID."
-> +			     " PARTUUID or filesystem UUID."
->  			     " If --set is specified, the first device found is"
->  			     " set to a variable. If no variable name is"
->  			     " specified, `root' is used."),
-> diff --git a/grub-core/partmap/msdos.c b/grub-core/partmap/msdos.c
-> index 7b8e45076..8a4af5931 100644
-> --- a/grub-core/partmap/msdos.c
-> +++ b/grub-core/partmap/msdos.c
-> @@ -19,6 +19,7 @@
->
->  #include <grub/partition.h>
->  #include <grub/msdos_partition.h>
-> +#include <grub/i386/pc/boot.h>
->  #include <grub/disk.h>
->  #include <grub/mm.h>
->  #include <grub/misc.h>
-> @@ -134,6 +135,14 @@ grub_partition_msdos_iterate (grub_disk_t disk,
->       first loop.  */
->    lastaddr = !p.offset;
->
-> +  if (!disk->nt_disk_sig) {
-> +    grub_uint32_t nt_disk_sig;
-> +
-> +    if (grub_disk_read (disk, 0, GRUB_BOOT_MACHINE_WINDOWS_NT_MAGIC,
-> +                     sizeof(nt_disk_sig), &nt_disk_sig) == 0)
-> +      disk->nt_disk_sig = grub_le_to_cpu32(nt_disk_sig);
-> +  }
-> +
->    while (1)
->      {
->        int i;
-> diff --git a/include/grub/disk.h b/include/grub/disk.h
-> index 316659fee..b489f957b 100644
-> --- a/include/grub/disk.h
-> +++ b/include/grub/disk.h
-> @@ -133,6 +133,8 @@ struct grub_disk
->    /* The id used by the disk cache manager.  */
->    unsigned long id;
->
-> +  grub_uint32_t nt_disk_sig;
-> +
->    /* The partition information. This is machine-specific.  */
->    struct grub_partition *partition;
->
-> --
-> 2.20.1
+> And this is not a release material.
+> 
+> Daniel
+> 
+> > ---
+> >  util/grub.d/10_linux.in | 15 +++++++++++++++
+> >  1 file changed, 15 insertions(+)
+> >
+> > diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+> > index 4532266be..bb6c8912f 100644
+> > --- a/util/grub.d/10_linux.in
+> > +++ b/util/grub.d/10_linux.in
+> > @@ -153,6 +153,13 @@ EOF
+> >      sed "s/^/$submenu_indentation/" << EOF
+> >  	echo	'$(echo "$message" | grub_quote)'
+> >  	initrd	$(echo $initrd_path)
+> > +EOF
+> > +  fi
+> > +  if test -n "${dtb}" ; then
+> > +    message="$(gettext_printf "Loading device tree blob...")"
+> > +    sed "s/^/$submenu_indentation/" << EOF
+> > +	echo	'$(echo "$message" | grub_quote)'
+> > +	devicetree  ${rel_dirname}/${dtb}
+> >  EOF
+> >    fi
+> >    sed "s/^/$submenu_indentation/" << EOF
+> > @@ -236,6 +243,14 @@ while [ "x$list" != "x" ] ; do
+> >      gettext_printf "Found initrd image: %s\n" "$(echo $initrd_display)" >&2
+> >    fi
+> >
+> > +  dtb=
+> > +  for i in "dtb-${version}" "dtb-${alt_version}" "dtb"; do
+> > +    if test -e "${dirname}/${i}" ; then
+> > +      dtb="$i"
+> > +      break
+> > +    fi
+> > +  done
+> > +
+> >    config=
+> >    for i in "${dirname}/config-${version}" "${dirname}/config-${alt_version}" "/etc/kernels/kernel-config-${version}" ; do
+> >      if test -e "${i}" ; then
+> > --
+> > 2.20.1
 
