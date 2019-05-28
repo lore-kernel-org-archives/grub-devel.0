@@ -1,96 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hVCXR-00028c-FS
-	for mharc-grub-devel@gnu.org; Mon, 27 May 2019 06:07:29 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:48704)
+	id 1hVSPl-0001f1-K8
+	for mharc-grub-devel@gnu.org; Mon, 27 May 2019 23:04:37 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:34251)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hVCXP-00028V-W4
-	for grub-devel@gnu.org; Mon, 27 May 2019 06:07:28 -0400
+	(envelope-from <stevendoesstuffs@protonmail.com>) id 1hVSPi-0001eW-O5
+	for grub-devel@gnu.org; Mon, 27 May 2019 23:04:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hVCXP-00006L-39
-	for grub-devel@gnu.org; Mon, 27 May 2019 06:07:27 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:59773)
+	(envelope-from <stevendoesstuffs@protonmail.com>) id 1hVSPd-0005UH-SQ
+	for grub-devel@gnu.org; Mon, 27 May 2019 23:04:32 -0400
+Received: from mail-40136.protonmail.ch ([185.70.40.136]:53878)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hVCXN-0008Tl-5W
-	for grub-devel@gnu.org; Mon, 27 May 2019 06:07:27 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hVCXI-002XRG-MG>; Mon, 27 May 2019 12:07:20 +0200
-Received: from z92e7.pia.fu-berlin.de ([87.77.146.231] helo=[10.146.231.3])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hVCXI-0013vW-Hx>; Mon, 27 May 2019 12:07:20 +0200
-Subject: Re: [PATCH] f2fs: Fix gcc9 error -Werror=maybe-uninitialized
-To: Daniel Kiper <dkiper@net-space.pl>, Neil MacLeod <neil@nmacleod.com>,
-	The development of GNU GRUB <grub-devel@gnu.org>
-References: <20190517090019.8357-1-mchang@suse.com>
-	<20190517122632.7u5ee25qlcycdxoz@tomti.i.net-space.pl>
-	<CAFbqK8nsPKn9M6dRND8JDnPGj3WXwx+NdZDzWAf0HRFuyzzmKw@mail.gmail.com>
-	<20190520114923.rbc4nr57uut4cd3h@tomti.i.net-space.pl>
-	<CAFbqK8ktoT0Jkk=v6XAOiLD3iqeCCujAo7a0Xy6Rr4QK-bCeJA@mail.gmail.com>
-	<20190523074028.GB19758@mazu>
-	<20190527100234.ifojnzcnupmtyttg@tomti.i.net-space.pl>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <2e206062-5137-a84d-1f65-226b2d84493b@physik.fu-berlin.de>
-Date: Mon, 27 May 2019 12:07:19 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
+	(Exim 4.71) (envelope-from <stevendoesstuffs@protonmail.com>)
+	id 1hVSPa-0005HJ-1P
+	for grub-devel@gnu.org; Mon, 27 May 2019 23:04:27 -0400
+Date: Tue, 28 May 2019 03:04:09 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=default; t=1559012658;
+	bh=h3tl31p/KH/31bWzzfzLklpQrOG+7fcVFDAt3tk7l/c=;
+	h=Date:To:From:Reply-To:Subject:Feedback-ID:From;
+	b=gUZY8oc5P+iRYUJ59SryPiug0cUcTdIdw/pBO4WR9PndZnrPv+FNmJzSomgijUc5S
+	oWYYv/KUHzNvHEJGia2MIAEFaFNKVCvVOXxhH4d2ZD8i/6heSVwQcIdIMWppxkUehc
+	yhu/bwAQs+/i21Zz/PSgqGu4UWs9eHUafu/5wiXw=
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+From: StevenDoesStuffs <stevendoesstuffs@protonmail.com>
+Reply-To: StevenDoesStuffs <stevendoesstuffs@protonmail.com>
+Subject: LUKS 2 support
+Message-ID: <TzJZcH9rCmfg_DY82lVioqnU1ykfK9l0CJ3t73Re2oDiFJnTjWrexL_IiElZg0Eg4F8-nby8Rq1ILasksQhynXVWH3pYGkYxpFoLv7gNRUo=@protonmail.com>
+Feedback-ID: 6iI2At_T8_jSCUvdpcY6VJsEyexTiKJMEozrkT_PKNN3dH3ll4LFuZvgZt4CYN6MueGbCmDWegcJK8pFkNzyqA==:Ext:ProtonMail
 MIME-Version: 1.0
-In-Reply-To: <20190527100234.ifojnzcnupmtyttg@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 87.77.146.231
+Content-Type: multipart/alternative;
+	boundary="b1_4ae719a08ca7b10fe040829f4364b7fd"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+X-Received-From: 185.70.40.136
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -102,21 +43,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 May 2019 10:07:29 -0000
+X-List-Received-Date: Tue, 28 May 2019 03:04:35 -0000
 
-On 5/27/19 12:02 PM, Daniel Kiper wrote:
->> http://lists.gnu.org/archive/html/grub-devel/2019-05/msg00099.html
-> 
-> John, ping? Could you send us the patch soon? IMO this is the last thing
-> which blocks the release.
+This is a multi-part message in MIME format.
 
-Just a second, I will send the patch today. Sorry for the delay.
+--b1_4ae719a08ca7b10fe040829f4364b7fd
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
 
-Adrian
+SSB3YXMganVzdCB3b25kZXJpbmcgd291bGQgeSdhbGwgYmUgb3BlbiB0byB0YWtpbmcgcGF0Y2hl
+cyBmb3IgbHVrczIgc3VwcG9ydCAoYW5kIG1heWJlIGEgZmV3IG90aGVyIGNyeXB0byBlbmhhbmNl
+bWVudHMpLCBvciBpZiBzb21lb25lIGVsc2Ugd2FzIGFscmVhZHkgd29ya2luZyBvbiB0aG9zZSB0
+aGluZ3MuCgpTZW50IHdpdGggW1Byb3Rvbk1haWxdKGh0dHBzOi8vcHJvdG9ubWFpbC5jb20pIFNl
+Y3VyZSBFbWFpbC4=
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+
+--b1_4ae719a08ca7b10fe040829f4364b7fd
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+PGRpdj5JIHdhcyBqdXN0IHdvbmRlcmluZyB3b3VsZCB5J2FsbCBiZSBvcGVuIHRvIHRha2luZyBw
+YXRjaGVzIGZvciBsdWtzMiBzdXBwb3J0IChhbmQgbWF5YmUgYSBmZXcgb3RoZXIgY3J5cHRvIGVu
+aGFuY2VtZW50cyksIG9yIGlmIHNvbWVvbmUgZWxzZSB3YXMgYWxyZWFkeSB3b3JraW5nIG9uIHRo
+b3NlIHRoaW5ncy48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2IGNsYXNzPSJwcm90b25tYWlsX3Np
+Z25hdHVyZV9ibG9jayI+PGRpdiBjbGFzcz0icHJvdG9ubWFpbF9zaWduYXR1cmVfYmxvY2stdXNl
+ciBwcm90b25tYWlsX3NpZ25hdHVyZV9ibG9jay1lbXB0eSI+PGJyPjwvZGl2PjxkaXYgY2xhc3M9
+InByb3Rvbm1haWxfc2lnbmF0dXJlX2Jsb2NrLXByb3RvbiI+U2VudCB3aXRoIDxhIGhyZWY9Imh0
+dHBzOi8vcHJvdG9ubWFpbC5jb20iIHRhcmdldD0iX2JsYW5rIj5Qcm90b25NYWlsPC9hPiBTZWN1
+cmUgRW1haWwuPGJyPjwvZGl2PjwvZGl2PjxkaXY+PGJyPjwvZGl2Pg==
+
+
+
+--b1_4ae719a08ca7b10fe040829f4364b7fd--
+
 
