@@ -1,63 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hXMNj-0001my-0L
-	for mharc-grub-devel@gnu.org; Sun, 02 Jun 2019 05:02:23 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:37107)
+	id 1hXVJu-0001jT-Rr
+	for mharc-grub-devel@gnu.org; Sun, 02 Jun 2019 14:35:02 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:58295)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <alain@knaff.lu>) id 1hXKXA-0001hr-M9
-	for grub-devel@gnu.org; Sun, 02 Jun 2019 03:04:02 -0400
+	(envelope-from <scdbackup@gmx.net>) id 1hXVJs-0001j0-Rg
+	for grub-devel@gnu.org; Sun, 02 Jun 2019 14:35:01 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <alain@knaff.lu>) id 1hXKX8-0005OW-Og
-	for grub-devel@gnu.org; Sun, 02 Jun 2019 03:04:00 -0400
-Received: from lucifer.abilit.eu ([85.93.218.208]:47562 helo=lll.lu)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <alain@knaff.lu>) id 1hXKX6-0005GU-57
-	for grub-devel@gnu.org; Sun, 02 Jun 2019 03:03:56 -0400
-Received: from [192.168.178.21] ([85.93.194.142]) (authenticated bits=0)
-	by lll.lu (8.15.2/8.15.2/Debian-8) with ESMTPSA id x5273gdb001813
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
-	Sun, 2 Jun 2019 09:03:42 +0200
+	(envelope-from <scdbackup@gmx.net>) id 1hXVJn-0007Dz-PI
+	for grub-devel@gnu.org; Sun, 02 Jun 2019 14:35:00 -0400
+Received: from mout.gmx.net ([212.227.15.19]:46643)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1hXVJn-00076y-4t
+	for grub-devel@gnu.org; Sun, 02 Jun 2019 14:34:55 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+	s=badeba3b8450; t=1559500483;
+	bh=Ge2O8WgAQUPtj4v4OGtD6eMaKWpNlYL6OdVstkRcxpU=;
+	h=X-UI-Sender-Class:Date:From:To:Subject:References:In-Reply-To:Cc;
+	b=C2e3Kw6ZutfSuufvKAujwX8/N3HgmalIOZjbS4viCHw+e8EunU/xIOOHbmjOZqGfA
+	C4SMtwrbeyGpotiPzRy76sSwLgMjshwob8nyYW4kRsIz3qP3apvbbO0KCjq8JFlRhv
+	3hkTQIPJmToh30blJa6PXHJ4bzmxZQ6OrznoqRQU=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([84.179.250.52]) by mail.gmx.com
+	(mrgmx002 [212.227.17.190]) with ESMTPSA (Nemesis) id
+	0MaIPo-1hIBMB2ITA-00JpvU; Sun, 02 Jun 2019 20:34:43 +0200
+Date: Sun, 02 Jun 2019 20:34:05 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: alain@knaff.lu
 Subject: Re: Several GNU projects wondering about the reason for mformat
 	partition table
-To: Thomas Schmitt <scdbackup@gmx.net>
-Cc: grub-devel@gnu.org
-References: <2969675803234862362@scdbackup.webframe.org>
-From: Alain Knaff <alain@knaff.lu>
-Openpgp: preference=signencrypt
-Autocrypt: addr=alain@knaff.lu; prefer-encrypt=mutual; keydata=
-	mQGiBEk9qFcRBADO4trPtib39qvAEBlkAIcBGnZ137EmmNLU1pFZC5acLyJ4wYhVdcol97lC
-	4ZkD0DJek6DVidQfz4hA7JbZy2W8l6O/o2k/Ja2bWkb8qtrcUNVDJzdJjNqXmmxdsyLd5QVt
-	uCHgi3Zz0kq9aJnRCVuAyfrjMdaUsOThi07u1EyEywCgjxVKODAifumqfdjVxS5NoV7x7TkD
-	/0k2F3/5/NYchgLz6Qu3As5MVtPs7NkJ0Mpal4Gy8CaKefHcynY+zCziM/oBw0+PIFxyFud0
-	uT9HRIdEp1DlaTTUYlt95HeDYmCUh0Wt1PwNNRWcm+vTUuK7tOxzYadUqbzO+F6C+WN8msxA
-	hcxzUgsL/YyXVilvL8XqB+RlS5bBA/9OxXc2mJs01nWu5khvVFNwUCDS8FRYyoHeodVZFGLC
-	UG1PrV9nHva5vYJk1QlZP3qEotnK+6l4708X9yhdw2+UCtxvseTQ6JWBtIdJyo+Qv7apSQA3
-	kkau6Om7SOyW1i/2LcCZU84SC923uBH7VNeUzCnzelVFubk6eRwzjNvrj7QcQUxBSU4gS05B
-	RkYgPGFsYWluQGtuYWZmLmx1PohgBBMRAgAgBQJJPahXAhsDBgsJCAcDAgQVAggDBBYCAwEC
-	HgECF4AACgkQyAYxsm9DGWFEsgCeOSavzyOp8Bj3nOP8hC6XeCX/3k4Anj0KegsyeIVxuj5X
-	TUnh535vXfZvuQINBEk9qFoQCACt2vctXYAr+ndRbaeR4ygJ8rKH8ARu68nDuQuxOKCasaQr
-	xm8+/RxvmTfriP00tYZAca2tmCjwntKVsK4eNSivvo6c7BwziCnQx/vW+kJK4ctckMHSZPqe
-	4a1HWYURg5oxaqGo4f06YAn9O0yDo6xdGGNUMpYHv2O1/jsAEgAM/c/US+gNctzsNKQ4lVwp
-	HH4NEabev+zlisnTO3V39iXijZbe9AYlD4qZH/0nFBDCCt9EDTe+/6IFfvIrnVx7o367U9XL
-	SCLVQt4k7xqCIow7RP5BlOYLDV50yMva8c62yhWpDYKSyJsQGn/nGiiv6P4Ye/monfkQD+PC
-	nKPXDYCjAAMFB/9D2FSYHyikvOoXXMTfjGHUyIQK6FCtKINTFfBPuwlWOWCukrQrzH0BmTVC
-	/WuMOrrmxl0IFHGtOV2Zp+bdsjhlzgZ4kXAmqw1Qiphb/YLD6VY5TQ59Tkl7+nCQ0wjcRim1
-	Sg6OzmoNttHpTt9eAvLZMz7yi9Nq40yKXh+zXZtzHIgdsXG+tO9+LEWojdbXgIdZin2yUKYt
-	KxbpwyM0qCN9oGtKTAi0GX+tuHdAqWwYEgVnd27LcBGLTs6QJPsjQKHiAtYJwu6MWiF7bvCr
-	iBNyVG3yU3inZcQvIdYxO0VUN3wVSEIbRHcNzG2u1UD6ZuF+3bv39dh54m1CQzbzzRepiEkE
-	GBECAAkFAkk9qFoCGwwACgkQyAYxsm9DGWHNLwCfWr4DLrBZMktv9RTGbcIZ+/NgTswAn3aG
-	LBuTFPDEO0bfA+7PlpCctCJT
-Message-ID: <c549cd13-ae40-c3ac-7129-4d78c864faab@knaff.lu>
-Date: Sun, 2 Jun 2019 09:03:44 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.6.1
-MIME-Version: 1.0
-In-Reply-To: <2969675803234862362@scdbackup.webframe.org>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+References: <c549cd13-ae40-c3ac-7129-4d78c864faab@knaff.lu>
+In-Reply-To: <c549cd13-ae40-c3ac-7129-4d78c864faab@knaff.lu>
+Cc: <grub-devel@gnu.org>
+Message-Id: <29131676412833610017@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:a/3aSMsk69VkA13PbX8VP0wFXk55GJ6eKAzydfkeRdcBIgo0a3y
+	ol7q7SSyfxv9ce82oky+9CGLJpsy4b9slZUE240TaQ+H7PWYkKkg5dACyak+inZwM9jghcg
+	+aS2eftZBv43Zncj/1VRSAt8nK4rhxLnSxWdSPpvM1zBaKtK8XS2yjkWi0CWUBtajnD4ETo
+	AZuOjGodt8lEYRAaP9fhw==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:QhV/WA5o6Fk=:nLeOsBaEpIyTI3e7z+7iHR
+	OMt+OXwd8BqtoG8V7AA/6Ptuk6ONJAwjbHuYo2BKQ5oAiIaxmt1HtlvEJJHr9fuDucPWP6ji7
+	F0fOfwEoQvTP4mTCrFV81rpO9/aheru7Ts7UYfMI0MIouLf4X78EXLdMUVqreiquPV74hJG9K
+	e6OXIDrFB9TgtGt/l2bNlFeavCnLrB64YEZMv0PZELH2QTsvpd7S0BHAw9Pue8HUyyK2O/rNI
+	JVOuTw/r2M2lQDy+Mvm9NJz4hhX4hAs5Bv8VtcSO3lorzsS6P9QeXSJ2cIYdMyXBuI1RrGaYN
+	Ta7bjLCYJRy+zwUS5grMJ9rG1OYv3BwOzHZB4kKmBlsPSrxOuv+4CTJvetNVk2HUTjyGxi22g
+	UgwixnYUCGhowvTT1kfMNxEiQUXM39mvyhLGjEhArk1rrFCr14p5xoJMFVeqct8apLJMwRSFz
+	2KW4zqEuHOyoCaULVKwhHadTBZ2ApjO85jqumSsL87GiPPsXk7qVjeMBajabqS22vVSArVPFN
+	ySqZNrohxHBu/j7XrRwHeixkWFKEbKT5lfzCxCdpIIkEiB+r44b5vSC8EEZINWuEDOc7fDt9y
+	yIQfh5UMDhlZchMqTbv2mmk40wy/Prz7TDaecdnGKBHPyfBK/fdui9DkyWkqmLHHf45iM3lA2
+	WMNthke2C6wNDAo3pGqvf3nB8RCLrRYEFM2ACb0kX8PPdWLmXYBHFKKd4yH6hAbjt+bgfiDif
+	KHvY/8ngNv3c9pBzBVe0A5FuU9i+ZfhY6rJ6q0eoGUT+KJdQSBG9X4qqxgjnOUVIrKX8EfaZr
+	fMdT1W8zY35etqy9nGig7kT9gF6QNv461FoadSjLzm+sJlmis6FkZz6MXrBNHxK/LIqNViLPI
+	1LFrTD3xqv82H+F0weZ5rKzBTbs7/QD//Y9eZQf6loLxOC/byOaiavEHknl4jGHD+oHoAGEfn
+	Mv8VN8fc8Qp/zRphln2B6NU2YXc+A8V4jme3SypmBD5Y8GuWX/cdh
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 85.93.218.208
-X-Mailman-Approved-At: Sun, 02 Jun 2019 05:02:21 -0400
+X-Received-From: 212.227.15.19
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -69,89 +65,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 02 Jun 2019 07:04:02 -0000
+X-List-Received-Date: Sun, 02 Jun 2019 18:35:02 -0000
 
 Hi,
 
-On 20/05/2019 18:52, Thomas Schmitt wrote:
-> Hi,
-> 
-> in the course of a problem search between GRUB, Guix, and xorriso we found
-> the trigger of a problem with some old Macbook EFI firmware in a gesture
-> of mformat.
-> Line 1375 of
->   http://svn.savannah.gnu.org/viewvc/mtools/trunk/mformat.c?revision=506&view=markup
-> has
-> 
->   /* install fake partition table pointing to itself */
-> 
-> Now we are wondering for which use case there is this MBR partition table
-> entry starting with LBA 0 and claiming the whole device.
-> 
-> The SVN at savannah shows that this gesture was introduced with revision 4
-> in may 2002 by "aknaff". My hope is that this was you and that you can tell
-> grub-devel (Cc'ed) more about the motivation.
-> 
+thanks a lot for the background info.
 
-This was indeed me.
+Alain Knaff wrote:
+> A platform that expects the disk to be unpartitioned would just ignore
+> this mini partition table.
 
-As far as I remember this was indeed intended as a convenience when
-moving removable disks (Zip, Jaz or similar) from platforms that expect
-the device to be partitions to platforms that expect it to be unpartitioned.
+The EFI platform encounters the mformat-produced image in a partition.
+Nearly all implementations indeed ignore the MBR-ish table in the
+partition. But one wanted to be smart, obviously.
+(The disk device, a USB stick, was partitioned by GPT.)
 
-A platform that expects the disk to be unpartitioned would just ignore
-this mini partition table.
+If you see any other potential problem with using a mformat image
+as content of a partition, then please tell.
 
-A platform that expects the disk to be partitioned would see this
-partition table, follow the "link" to the first partition, and then
-again fall on the same sector and continue.
 
-> ---------------------------------------------------------------------------
-> In case you are curious about the motivation of this mail:
-> 
-> Our particular use case is to create a FAT filesystem image for use as EFI
-> system partition in ISO 9660 images on USB sticks.
-> grub-mkrescue runs mformat to create this image and then uses mcopy to
-> populate it with EFI start programs. See
->   http://git.savannah.gnu.org/cgit/grub.git/tree/util/grub-mkrescue.c#n812
-> 
-> The partition entry with start LBA 0 caused the EFI firmware to get stuck,
-> probably looping endlessly. Experiments with dd reveiled that the partition
-> entry was to blame, and in it the start LBA 0.
-> 
-> This is clearly a firmware bug and obviously fixed in later models of
-> Macbooks. Nevertheless we care for old oddball hardware.
-> 
-> So the question is which of these alternatives to choose:
-> 
-> - Keep the partition entry because its removal could break some other
->   EFI firmware's boot process.
-> 
-> - Overwrite the partition table in bytes 446 to 509 of the mformat result
->   by zeros before populating it with files.
-> 
-> - Use mformat option -k to avoid production of the partition table.
-> 
-> I personally have scruples to omit the other fields which get written
-> if option -k is not present. Is there anything written with (!keepBoot)
-> which we need for a vanilla FAT filesystem to be recognizable or usable ?
+> In the next release I'll provide a new option to just skip this
+> partition table [...]
+>
+> If all goes well, I expect to make this new release by the end of the month
 
-In the next release I'll provide a new option to just skip this
-partition table, but still initialize the other fields (jump at
-beginning of boot sector, mformat "banner", 0xaa55 boot signature,
-physdrive, mtools boot code, zeroing out unused bytes)
+Good move.
 
-If all goes well, I expect to make this new release by the end of the month
+------------------------------------------------------------------------
 
-> 
-> ---------------------------------------------------------------------------
-> 
-> Have a nice day :)
-> 
-> Thomas
-> 
+I assume that grub-mkrescue will have to wait a while before it can
+unconditionally use a new option of mformat, or that it will need a
+function like check_xorriso()
+  http://git.savannah.gnu.org/cgit/grub.git/tree/util/grub-mkrescue.c#n316
+which is used to look for a five year old option in the help text of xorriso:
+  http://git.savannah.gnu.org/cgit/grub.git/tree/util/grub-mkrescue.c#n608
 
-Thanks, same to you.
 
-Alain
+The three alternatives for grub-mkrescue now look like this:
+
+> > - Keep the partition entry because its removal could break some other
+> >   EFI firmware's boot process.
+
+No objections are known yet against partition table removal. Its purpose
+has nothing to do with the use case as EFI System Partition.
+I am out of ideas whom else to ask for an opinion.
+
+
+So i think grub-mkrescue should dare to choose one of the other two:
+
+> > - Overwrite the partition table in bytes 446 to 509 of the mformat result
+> >   by zeros before populating it with files.
+
+If i am not mistaken, then this is equivalent to the new option of mformat.
+grub-mkrescue could anticipate this option by own postprocessing after the
+mformat run.
+
+
+> > - Use mformat option -k to avoid production of the partition table.
+
+Alain Knaff wrote about the new option probably in contrast to -k:
+> [...] but still initialize the other fields (jump at
+> beginning of boot sector, mformat "banner", 0xaa55 boot signature,
+> physdrive, mtools boot code, zeroing out unused bytes)
+
+None of the items in this list looks like it would be necessary for a
+partition image which gets created as new file. I assume that no non-zero
+bytes can sneak in, if the image file does not exist before it gets
+written by mformat.
+
+
+Have a nice day :)
+
+Thomas
+
 
