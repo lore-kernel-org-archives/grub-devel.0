@@ -1,47 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hWfcO-0006P6-IL
-	for mharc-grub-devel@gnu.org; Fri, 31 May 2019 07:22:40 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:36870)
+	id 1hXMNj-0001my-0L
+	for mharc-grub-devel@gnu.org; Sun, 02 Jun 2019 05:02:23 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:37107)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric@metricspace.net>) id 1hWfcI-0006Or-6K
-	for grub-devel@gnu.org; Fri, 31 May 2019 07:22:36 -0400
+	(envelope-from <alain@knaff.lu>) id 1hXKXA-0001hr-M9
+	for grub-devel@gnu.org; Sun, 02 Jun 2019 03:04:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <eric@metricspace.net>) id 1hWfcG-0007E6-3K
-	for grub-devel@gnu.org; Fri, 31 May 2019 07:22:34 -0400
-Received: from static-108-31-38-18.washdc.fios.verizon.net
-	([108.31.38.18]:59529 helo=mail.metricspace.net)
-	by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <eric@metricspace.net>) id 1hWfcF-0007D0-QS
-	for grub-devel@gnu.org; Fri, 31 May 2019 07:22:32 -0400
-Received: from [IPv6:2001:470:1f11:617:3210:b3ff:fe77:ca3f] (unknown
-	[IPv6:2001:470:1f11:617:3210:b3ff:fe77:ca3f])
-	(using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
-	(Client did not present a certificate) (Authenticated sender: eric)
-	by mail.metricspace.net (Postfix) with ESMTPSA id 3496219C3
-	for <grub-devel@gnu.org>; Fri, 31 May 2019 11:22:30 +0000 (UTC)
-To: grub-devel@gnu.org
-From: Eric McCorkle <eric@metricspace.net>
+	(envelope-from <alain@knaff.lu>) id 1hXKX8-0005OW-Og
+	for grub-devel@gnu.org; Sun, 02 Jun 2019 03:04:00 -0400
+Received: from lucifer.abilit.eu ([85.93.218.208]:47562 helo=lll.lu)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <alain@knaff.lu>) id 1hXKX6-0005GU-57
+	for grub-devel@gnu.org; Sun, 02 Jun 2019 03:03:56 -0400
+Received: from [192.168.178.21] ([85.93.194.142]) (authenticated bits=0)
+	by lll.lu (8.15.2/8.15.2/Debian-8) with ESMTPSA id x5273gdb001813
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
+	Sun, 2 Jun 2019 09:03:42 +0200
+Subject: Re: Several GNU projects wondering about the reason for mformat
+	partition table
+To: Thomas Schmitt <scdbackup@gmx.net>
+Cc: grub-devel@gnu.org
+References: <2969675803234862362@scdbackup.webframe.org>
+From: Alain Knaff <alain@knaff.lu>
 Openpgp: preference=signencrypt
-Autocrypt: addr=eric@metricspace.net; prefer-encrypt=mutual; keydata=
-	mDMEXMXabRYJKwYBBAHaRw8BAQdAJ2yzSUUR7u7H/bLAFOzhPII7vvJ45zQeB60TxyCoio20
-	JEVyaWMgTWNDb3JrbGUgPGVyaWNAbWV0cmljc3BhY2UubmV0PoiWBBMWCAA+FiEEG/v8wt9b
-	D9+AxsV/6Y4m2LfgVbIFAlzF2m0CGwMFCQHhM4AFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AA
-	CgkQ6Y4m2LfgVbJ9mwD/YpSeQ5F9gpvKFS5Bs5w1Bw7zTOfO7zJQrh9NzDbWtd0BAOSGr/i5
-	zJer2pAjwambsyU0bhgHNy9IDQ7AGnidIyMHuDgEXMXabRIKKwYBBAGXVQEFAQEHQEBwYuBK
-	iJPJEDtS6hbLgcDSUSbfUNA2rGp3TJ1G+7EqAwEIB4h+BBgWCAAmFiEEG/v8wt9bD9+AxsV/
-	6Y4m2LfgVbIFAlzF2m0CGwwFCQHhM4AACgkQ6Y4m2LfgVbJ2kwEAlJj1z3zRJm3mmi6N81by
-	nuwAxk3qcKa67WX2/F3C4soA/iwVuPMnx5RWaoX3i2eKXVNzNwzvTFfeGKxfQBOzMocM
-Subject: FreeBSD port work
-Message-ID: <da0b5dcc-8365-6698-3024-eaec4e794e5f@metricspace.net>
-Date: Fri, 31 May 2019 07:22:26 -0400
-User-Agent: Mozilla/5.0 (X11; FreeBSD amd64; rv:60.0) Gecko/20100101
-	Thunderbird/60.7.0
+Autocrypt: addr=alain@knaff.lu; prefer-encrypt=mutual; keydata=
+	mQGiBEk9qFcRBADO4trPtib39qvAEBlkAIcBGnZ137EmmNLU1pFZC5acLyJ4wYhVdcol97lC
+	4ZkD0DJek6DVidQfz4hA7JbZy2W8l6O/o2k/Ja2bWkb8qtrcUNVDJzdJjNqXmmxdsyLd5QVt
+	uCHgi3Zz0kq9aJnRCVuAyfrjMdaUsOThi07u1EyEywCgjxVKODAifumqfdjVxS5NoV7x7TkD
+	/0k2F3/5/NYchgLz6Qu3As5MVtPs7NkJ0Mpal4Gy8CaKefHcynY+zCziM/oBw0+PIFxyFud0
+	uT9HRIdEp1DlaTTUYlt95HeDYmCUh0Wt1PwNNRWcm+vTUuK7tOxzYadUqbzO+F6C+WN8msxA
+	hcxzUgsL/YyXVilvL8XqB+RlS5bBA/9OxXc2mJs01nWu5khvVFNwUCDS8FRYyoHeodVZFGLC
+	UG1PrV9nHva5vYJk1QlZP3qEotnK+6l4708X9yhdw2+UCtxvseTQ6JWBtIdJyo+Qv7apSQA3
+	kkau6Om7SOyW1i/2LcCZU84SC923uBH7VNeUzCnzelVFubk6eRwzjNvrj7QcQUxBSU4gS05B
+	RkYgPGFsYWluQGtuYWZmLmx1PohgBBMRAgAgBQJJPahXAhsDBgsJCAcDAgQVAggDBBYCAwEC
+	HgECF4AACgkQyAYxsm9DGWFEsgCeOSavzyOp8Bj3nOP8hC6XeCX/3k4Anj0KegsyeIVxuj5X
+	TUnh535vXfZvuQINBEk9qFoQCACt2vctXYAr+ndRbaeR4ygJ8rKH8ARu68nDuQuxOKCasaQr
+	xm8+/RxvmTfriP00tYZAca2tmCjwntKVsK4eNSivvo6c7BwziCnQx/vW+kJK4ctckMHSZPqe
+	4a1HWYURg5oxaqGo4f06YAn9O0yDo6xdGGNUMpYHv2O1/jsAEgAM/c/US+gNctzsNKQ4lVwp
+	HH4NEabev+zlisnTO3V39iXijZbe9AYlD4qZH/0nFBDCCt9EDTe+/6IFfvIrnVx7o367U9XL
+	SCLVQt4k7xqCIow7RP5BlOYLDV50yMva8c62yhWpDYKSyJsQGn/nGiiv6P4Ye/monfkQD+PC
+	nKPXDYCjAAMFB/9D2FSYHyikvOoXXMTfjGHUyIQK6FCtKINTFfBPuwlWOWCukrQrzH0BmTVC
+	/WuMOrrmxl0IFHGtOV2Zp+bdsjhlzgZ4kXAmqw1Qiphb/YLD6VY5TQ59Tkl7+nCQ0wjcRim1
+	Sg6OzmoNttHpTt9eAvLZMz7yi9Nq40yKXh+zXZtzHIgdsXG+tO9+LEWojdbXgIdZin2yUKYt
+	KxbpwyM0qCN9oGtKTAi0GX+tuHdAqWwYEgVnd27LcBGLTs6QJPsjQKHiAtYJwu6MWiF7bvCr
+	iBNyVG3yU3inZcQvIdYxO0VUN3wVSEIbRHcNzG2u1UD6ZuF+3bv39dh54m1CQzbzzRepiEkE
+	GBECAAkFAkk9qFoCGwwACgkQyAYxsm9DGWHNLwCfWr4DLrBZMktv9RTGbcIZ+/NgTswAn3aG
+	LBuTFPDEO0bfA+7PlpCctCJT
+Message-ID: <c549cd13-ae40-c3ac-7129-4d78c864faab@knaff.lu>
+Date: Sun, 2 Jun 2019 09:03:44 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.6.1
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature";
-	boundary="QVmKkbjyUhgBBTarJi2FIo9eOSRDSMhwb"
-X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
-X-Received-From: 108.31.38.18
+In-Reply-To: <2969675803234862362@scdbackup.webframe.org>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 85.93.218.208
+X-Mailman-Approved-At: Sun, 02 Jun 2019 05:02:21 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -53,438 +69,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 May 2019 11:22:36 -0000
+X-List-Received-Date: Sun, 02 Jun 2019 07:04:02 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---QVmKkbjyUhgBBTarJi2FIo9eOSRDSMhwb
-Content-Type: multipart/mixed; boundary="ju6MJWVTuCNn8i8ZuJwGtQYtTkgFUnEC2";
- protected-headers="v1"
-From: Eric McCorkle <eric@metricspace.net>
-To: grub-devel@gnu.org
-Message-ID: <da0b5dcc-8365-6698-3024-eaec4e794e5f@metricspace.net>
-Subject: FreeBSD port work
+Hi,
 
---ju6MJWVTuCNn8i8ZuJwGtQYtTkgFUnEC2
-Content-Type: multipart/mixed;
- boundary="------------346BD2223AEB4C1D19E713BF"
-Content-Language: en-US
+On 20/05/2019 18:52, Thomas Schmitt wrote:
+> Hi,
+> 
+> in the course of a problem search between GRUB, Guix, and xorriso we found
+> the trigger of a problem with some old Macbook EFI firmware in a gesture
+> of mformat.
+> Line 1375 of
+>   http://svn.savannah.gnu.org/viewvc/mtools/trunk/mformat.c?revision=506&view=markup
+> has
+> 
+>   /* install fake partition table pointing to itself */
+> 
+> Now we are wondering for which use case there is this MBR partition table
+> entry starting with LBA 0 and claiming the whole device.
+> 
+> The SVN at savannah shows that this gesture was introduced with revision 4
+> in may 2002 by "aknaff". My hope is that this was you and that you can tell
+> grub-devel (Cc'ed) more about the motivation.
+> 
 
-This is a multi-part message in MIME format.
---------------346BD2223AEB4C1D19E713BF
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+This was indeed me.
 
-Hi folks,
+As far as I remember this was indeed intended as a convenience when
+moving removable disks (Zip, Jaz or similar) from platforms that expect
+the device to be partitions to platforms that expect it to be unpartitioned.
 
-I've been doing some work to refurbish the FreeBSD port, and I may take
-over maintaining it.  I also want to modify GRUB to pass GELI keys into
-the kernel using the newer keybuf mechanism, but that's later (I posted
-about this a while back).
+A platform that expects the disk to be unpartitioned would just ignore
+this mini partition table.
 
-Attached are some quick-and-dirty patches I created for getting the
-updated port to build in the FreeBSD ports tree.  Note: there's a
-"force-label" flag in the grub-install utility which is currently
-unimplemented; the old version used a kind of script, but the newer one
-is a C file, and I need to do more investigation to figure out how to
-implement it in the C file.
+A platform that expects the disk to be partitioned would see this
+partition table, follow the "link" to the first partition, and then
+again fall on the same sector and continue.
 
-If people think any of these patches should go into the main tree, let
-me know what I need to do, or how I need to polish them up first and
-I'll get it done
+> ---------------------------------------------------------------------------
+> In case you are curious about the motivation of this mail:
+> 
+> Our particular use case is to create a FAT filesystem image for use as EFI
+> system partition in ISO 9660 images on USB sticks.
+> grub-mkrescue runs mformat to create this image and then uses mcopy to
+> populate it with EFI start programs. See
+>   http://git.savannah.gnu.org/cgit/grub.git/tree/util/grub-mkrescue.c#n812
+> 
+> The partition entry with start LBA 0 caused the EFI firmware to get stuck,
+> probably looping endlessly. Experiments with dd reveiled that the partition
+> entry was to blame, and in it the start LBA 0.
+> 
+> This is clearly a firmware bug and obviously fixed in later models of
+> Macbooks. Nevertheless we care for old oddball hardware.
+> 
+> So the question is which of these alternatives to choose:
+> 
+> - Keep the partition entry because its removal could break some other
+>   EFI firmware's boot process.
+> 
+> - Overwrite the partition table in bytes 446 to 509 of the mformat result
+>   by zeros before populating it with files.
+> 
+> - Use mformat option -k to avoid production of the partition table.
+> 
+> I personally have scruples to omit the other fields which get written
+> if option -k is not present. Is there anything written with (!keepBoot)
+> which we need for a vanilla FAT filesystem to be recognizable or usable ?
 
---------------346BD2223AEB4C1D19E713BF
-Content-Type: text/plain; charset=UTF-8;
- name="patch-build-aux_test-driver"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="patch-build-aux_test-driver"
+In the next release I'll provide a new option to just skip this
+partition table, but still initialize the other fields (jump at
+beginning of boot sector, mformat "banner", 0xaa55 boot signature,
+physdrive, mtools boot code, zeroing out unused bytes)
 
-LS0tIGJ1aWxkLWF1eC90ZXN0LWRyaXZlci5vCTIwMTMtMDctMjkgMDg6MzY6MzMuNzc1ODc1
-MDIwIC0wNDAwCisrKyBidWlsZC1hdXgvdGVzdC1kcml2ZXIJMjAxMy0wNy0yOSAwODozNTow
-NC4wODU4NzAzMTEgLTA0MDAKQEAgLTAsMCArMSwxMjcgQEAKKyMhIC9iaW4vc2gKKyMgdGVz
-dC1kcml2ZXIgLSBiYXNpYyB0ZXN0c3VpdGUgZHJpdmVyIHNjcmlwdC4KKworc2NyaXB0dmVy
-c2lvbj0yMDEyLTA2LTI3LjEwOyAjIFVUQworCisjIENvcHlyaWdodCAoQykgMjAxMS0yMDEz
-IEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgSW5jLgorIworIyBUaGlzIHByb2dyYW0gaXMg
-ZnJlZSBzb2Z0d2FyZTsgeW91IGNhbiByZWRpc3RyaWJ1dGUgaXQgYW5kL29yIG1vZGlmeQor
-IyBpdCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNl
-IGFzIHB1Ymxpc2hlZCBieQorIyB0aGUgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9uOyBlaXRo
-ZXIgdmVyc2lvbiAyLCBvciAoYXQgeW91ciBvcHRpb24pCisjIGFueSBsYXRlciB2ZXJzaW9u
-LgorIworIyBUaGlzIHByb2dyYW0gaXMgZGlzdHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBp
-dCB3aWxsIGJlIHVzZWZ1bCwKKyMgYnV0IFdJVEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0
-IGV2ZW4gdGhlIGltcGxpZWQgd2FycmFudHkgb2YKKyMgTUVSQ0hBTlRBQklMSVRZIG9yIEZJ
-VE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRoZQorIyBHTlUgR2VuZXJh
-bCBQdWJsaWMgTGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLgorIworIyBZb3Ugc2hvdWxkIGhh
-dmUgcmVjZWl2ZWQgYSBjb3B5IG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZQor
-IyBhbG9uZyB3aXRoIHRoaXMgcHJvZ3JhbS4gIElmIG5vdCwgc2VlIDxodHRwOi8vd3d3Lmdu
-dS5vcmcvbGljZW5zZXMvPi4KKworIyBBcyBhIHNwZWNpYWwgZXhjZXB0aW9uIHRvIHRoZSBH
-TlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSwgaWYgeW91CisjIGRpc3RyaWJ1dGUgdGhpcyBm
-aWxlIGFzIHBhcnQgb2YgYSBwcm9ncmFtIHRoYXQgY29udGFpbnMgYQorIyBjb25maWd1cmF0
-aW9uIHNjcmlwdCBnZW5lcmF0ZWQgYnkgQXV0b2NvbmYsIHlvdSBtYXkgaW5jbHVkZSBpdCB1
-bmRlcgorIyB0aGUgc2FtZSBkaXN0cmlidXRpb24gdGVybXMgdGhhdCB5b3UgdXNlIGZvciB0
-aGUgcmVzdCBvZiB0aGF0IHByb2dyYW0uCisKKyMgVGhpcyBmaWxlIGlzIG1haW50YWluZWQg
-aW4gQXV0b21ha2UsIHBsZWFzZSByZXBvcnQKKyMgYnVncyB0byA8YnVnLWF1dG9tYWtlQGdu
-dS5vcmc+IG9yIHNlbmQgcGF0Y2hlcyB0bworIyA8YXV0b21ha2UtcGF0Y2hlc0BnbnUub3Jn
-Pi4KKworIyBNYWtlIHVuY29uZGl0aW9uYWwgZXhwYW5zaW9uIG9mIHVuZGVmaW5lZCB2YXJp
-YWJsZXMgYW4gZXJyb3IuICBUaGlzCisjIGhlbHBzIGEgbG90IGluIHByZXZlbnRpbmcgdHlw
-by1yZWxhdGVkIGJ1Z3MuCitzZXQgLXUKKwordXNhZ2VfZXJyb3IgKCkKK3sKKyAgZWNobyAi
-JDA6ICQqIiA+JjIKKyAgcHJpbnRfdXNhZ2UgPiYyCisgIGV4aXQgMgorfQorCitwcmludF91
-c2FnZSAoKQoreworICBjYXQgPDxFTkQKK1VzYWdlOgorICB0ZXN0LWRyaXZlciAtLXRlc3Qt
-bmFtZT1OQU1FIC0tbG9nLWZpbGU9UEFUSCAtLXRycy1maWxlPVBBVEgKKyAgICAgICAgICAg
-ICAgWy0tZXhwZWN0LWZhaWx1cmU9e3llc3xub31dIFstLWNvbG9yLXRlc3RzPXt5ZXN8bm99
-XQorICAgICAgICAgICAgICBbLS1lbmFibGUtaGFyZC1lcnJvcnM9e3llc3xub31dIFstLV0g
-VEVTVC1TQ1JJUFQKK1RoZSAnLS10ZXN0LW5hbWUnLCAnLS1sb2ctZmlsZScgYW5kICctLXRy
-cy1maWxlJyBvcHRpb25zIGFyZSBtYW5kYXRvcnkuCitFTkQKK30KKworIyBUT0RPOiBiZXR0
-ZXIgZXJyb3IgaGFuZGxpbmcgaW4gb3B0aW9uIHBhcnNpbmcgKGluIHBhcnRpY3VsYXIsIGVu
-c3VyZQorIyBUT0RPOiAkbG9nX2ZpbGUsICR0cnNfZmlsZSBhbmQgJHRlc3RfbmFtZSBhcmUg
-ZGVmaW5lZCkuCit0ZXN0X25hbWU9ICMgVXNlZCBmb3IgcmVwb3J0aW5nLgorbG9nX2ZpbGU9
-ICAjIFdoZXJlIHRvIHNhdmUgdGhlIG91dHB1dCBvZiB0aGUgdGVzdCBzY3JpcHQuCit0cnNf
-ZmlsZT0gICMgV2hlcmUgdG8gc2F2ZSB0aGUgbWV0YWRhdGEgb2YgdGhlIHRlc3QgcnVuLgor
-ZXhwZWN0X2ZhaWx1cmU9bm8KK2NvbG9yX3Rlc3RzPW5vCitlbmFibGVfaGFyZF9lcnJvcnM9
-eWVzCit3aGlsZSB0ZXN0ICQjIC1ndCAwOyBkbworICBjYXNlICQxIGluCisgIC0taGVscCkg
-cHJpbnRfdXNhZ2U7IGV4aXQgJD87OworICAtLXZlcnNpb24pIGVjaG8gInRlc3QtZHJpdmVy
-ICRzY3JpcHR2ZXJzaW9uIjsgZXhpdCAkPzs7CisgIC0tdGVzdC1uYW1lKSB0ZXN0X25hbWU9
-JDI7IHNoaWZ0OzsKKyAgLS1sb2ctZmlsZSkgbG9nX2ZpbGU9JDI7IHNoaWZ0OzsKKyAgLS10
-cnMtZmlsZSkgdHJzX2ZpbGU9JDI7IHNoaWZ0OzsKKyAgLS1jb2xvci10ZXN0cykgY29sb3Jf
-dGVzdHM9JDI7IHNoaWZ0OzsKKyAgLS1leHBlY3QtZmFpbHVyZSkgZXhwZWN0X2ZhaWx1cmU9
-JDI7IHNoaWZ0OzsKKyAgLS1lbmFibGUtaGFyZC1lcnJvcnMpIGVuYWJsZV9oYXJkX2Vycm9y
-cz0kMjsgc2hpZnQ7OworICAtLSkgc2hpZnQ7IGJyZWFrOzsKKyAgLSopIHVzYWdlX2Vycm9y
-ICJpbnZhbGlkIG9wdGlvbjogJyQxJyI7OworICBlc2FjCisgIHNoaWZ0Citkb25lCisKK2lm
-IHRlc3QgJGNvbG9yX3Rlc3RzID0geWVzOyB0aGVuCisgICMgS2VlcCB0aGlzIGluIHN5bmMg
-d2l0aCAnbGliL2FtL2NoZWNrLmFtOiQoYW1fX3R0eV9jb2xvcnMpJy4KKyAgcmVkPScbWzA7
-MzFtJyAjIFJlZC4KKyAgZ3JuPScbWzA7MzJtJyAjIEdyZWVuLgorICBsZ249JxtbMTszMm0n
-ICMgTGlnaHQgZ3JlZW4uCisgIGJsdT0nG1sxOzM0bScgIyBCbHVlLgorICBtZ249JxtbMDsz
-NW0nICMgTWFnZW50YS4KKyAgc3RkPScbW20nICAgICAjIE5vIGNvbG9yLgorZWxzZQorICBy
-ZWQ9IGdybj0gbGduPSBibHU9IG1nbj0gc3RkPQorZmkKKworZG9fZXhpdD0ncm0gLWYgJGxv
-Z19maWxlICR0cnNfZmlsZTsgKGV4aXQgJHN0KTsgZXhpdCAkc3QnCit0cmFwICJzdD0xMjk7
-ICRkb19leGl0IiAxCit0cmFwICJzdD0xMzA7ICRkb19leGl0IiAyCit0cmFwICJzdD0xNDE7
-ICRkb19leGl0IiAxMwordHJhcCAic3Q9MTQzOyAkZG9fZXhpdCIgMTUKKworIyBUZXN0IHNj
-cmlwdCBpcyBydW4gaGVyZS4KKyIkQCIgPiRsb2dfZmlsZSAyPiYxCitlc3RhdHVzPSQ/Citp
-ZiB0ZXN0ICRlbmFibGVfaGFyZF9lcnJvcnMgPSBubyAmJiB0ZXN0ICRlc3RhdHVzIC1lcSA5
-OTsgdGhlbgorICBlc3RhdHVzPTEKK2ZpCisKK2Nhc2UgJGVzdGF0dXM6JGV4cGVjdF9mYWls
-dXJlIGluCisgIDA6eWVzKSBjb2w9JHJlZCByZXM9WFBBU1MgcmVjaGVjaz15ZXMgZ2NvcHk9
-eWVzOzsKKyAgMDoqKSAgIGNvbD0kZ3JuIHJlcz1QQVNTICByZWNoZWNrPW5vICBnY29weT1u
-bzs7CisgIDc3OiopICBjb2w9JGJsdSByZXM9U0tJUCAgcmVjaGVjaz1ubyAgZ2NvcHk9eWVz
-OzsKKyAgOTk6KikgIGNvbD0kbWduIHJlcz1FUlJPUiByZWNoZWNrPXllcyBnY29weT15ZXM7
-OworICAqOnllcykgY29sPSRsZ24gcmVzPVhGQUlMIHJlY2hlY2s9bm8gIGdjb3B5PXllczs7
-CisgICo6KikgICBjb2w9JHJlZCByZXM9RkFJTCAgcmVjaGVjaz15ZXMgZ2NvcHk9eWVzOzsK
-K2VzYWMKKworIyBSZXBvcnQgb3V0Y29tZSB0byBjb25zb2xlLgorZWNobyAiJHtjb2x9JHty
-ZXN9JHtzdGR9OiAkdGVzdF9uYW1lIgorCisjIFJlZ2lzdGVyIHRoZSB0ZXN0IHJlc3VsdCwg
-YW5kIG90aGVyIHJlbGV2YW50IG1ldGFkYXRhLgorZWNobyAiOnRlc3QtcmVzdWx0OiAkcmVz
-IiA+ICR0cnNfZmlsZQorZWNobyAiOmdsb2JhbC10ZXN0LXJlc3VsdDogJHJlcyIgPj4gJHRy
-c19maWxlCitlY2hvICI6cmVjaGVjazogJHJlY2hlY2siID4+ICR0cnNfZmlsZQorZWNobyAi
-OmNvcHktaW4tZ2xvYmFsLWxvZzogJGdjb3B5IiA+PiAkdHJzX2ZpbGUKKworIyBMb2NhbCBW
-YXJpYWJsZXM6CisjIG1vZGU6IHNoZWxsLXNjcmlwdAorIyBzaC1pbmRlbnRhdGlvbjogMgor
-IyBldmFsOiAoYWRkLWhvb2sgJ3dyaXRlLWZpbGUtaG9va3MgJ3RpbWUtc3RhbXApCisjIHRp
-bWUtc3RhbXAtc3RhcnQ6ICJzY3JpcHR2ZXJzaW9uPSIKKyMgdGltZS1zdGFtcC1mb3JtYXQ6
-ICIlOnktJTAybS0lMDJkLiUwMkgiCisjIHRpbWUtc3RhbXAtdGltZS16b25lOiAiVVRDIgor
-IyB0aW1lLXN0YW1wLWVuZDogIjsgIyBVVEMiCisjIEVuZDoK
---------------346BD2223AEB4C1D19E713BF
-Content-Type: text/plain; charset=UTF-8;
- name="patch-configure.ac"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="patch-configure.ac"
+If all goes well, I expect to make this new release by the end of the month
 
-LS0tIGNvbmZpZ3VyZS5hYy5vcmlnCTIwMTctMDQtMjQgMDc6MzA6MTUuMDAwMDAwMDAwIC0w
-NDAwCisrKyBjb25maWd1cmUuYWMJMjAxOS0wNS0yNyAxMzowMzozOS42MTU5NjIwMDAgLTA0
-MDAKQEAgLTE3ODcsMTkgKzE3ODcsMjYgQEAKIAogaWYgdGVzdCB4IiRsaWJ6ZnNfZXhjdXNl
-IiA9IHggOyB0aGVuCiAgICMgT25seSBjaGVjayBmb3Igc3lzdGVtIGhlYWRlcnMgaWYgbGli
-emZzIHN1cHBvcnQgaGFzIG5vdCBiZWVuIGRpc2FibGVkLgotICBBQ19DSEVDS19IRUFERVJT
-KGxpYnpmcy5oIGxpYm52cGFpci5oKQorICBBQ19DSEVDS19IRUFERVJTKGxpYnpmcy5oIGxp
-Ym52cGFpci5oLCBbXSwgW10sIFsKKyNpbmNsdWRlIDxzdGRpbnQuaD4KKwordHlwZWRlZiB1
-bnNpZ25lZCBpbnQgdWludF90OwordHlwZWRlZiB1aW50NjRfdCBocnRpbWVfdDsKK3R5cGVk
-ZWYgdW5zaWduZWQgY2hhciB1Y2hhcl90OwordHlwZWRlZiBpbnQgYm9vbGVhbl90OworXSkK
-IGZpCiAKIGlmIHRlc3QgeCIkbGliemZzX2V4Y3VzZSIgPSB4IDsgdGhlbgogICBBQ19DSEVD
-S19MSUIoW3pmc10sIFtsaWJ6ZnNfaW5pdF0sCiAgICAgICAgICAgICAgICBbXSwKLSAgICAg
-ICAgICAgICAgIFtsaWJ6ZnNfZXhjdXNlPSJuZWVkIHpmcyBsaWJyYXJ5Il0pCisgICAgICAg
-ICAgICAgICBbbGliemZzX2V4Y3VzZT0ibmVlZCB6ZnMgbGlicmFyeSJdLCBbLWxhdmwgLWxu
-dnBhaXIgLWx1dXRpbCAtbG1dKQogZmkKIAogaWYgdGVzdCB4IiRsaWJ6ZnNfZXhjdXNlIiA9
-IHggOyB0aGVuCiAgIEFDX0NIRUNLX0xJQihbbnZwYWlyXSwgW252bGlzdF9sb29rdXBfc3Ry
-aW5nXSwKICAgICAgICAgICAgICAgIFtdLAotICAgICAgICAgICAgICAgW2xpYnpmc19leGN1
-c2U9Im5lZWQgbnZwYWlyIGxpYnJhcnkiXSkKKyAgICAgICAgICAgICAgIFtsaWJ6ZnNfZXhj
-dXNlPSJuZWVkIG52cGFpciBsaWJyYXJ5Il0sIFstbGF2bCAtbG52cGFpciAtbHV1dGlsIC1s
-bV0pCiBmaQogCiBpZiB0ZXN0IHgiJGVuYWJsZV9saWJ6ZnMiID0geHllcyAmJiB0ZXN0IHgi
-JGxpYnpmc19leGN1c2UiICE9IHggOyB0aGVuCkBAIC0xODEyLDYgKzE4MTksOSBAQAogICBB
-Q19ERUZJTkUoW0hBVkVfTElCWkZTXSwgWzFdLAogICAgICAgICAgICAgW0RlZmluZSB0byAx
-IGlmIHlvdSBoYXZlIHRoZSBaRlMgbGlicmFyeS5dKQogICBMSUJOVlBBSVI9Ii1sbnZwYWly
-IgorICBpZiB0ZXN0IHgkaG9zdF9rZXJuZWwgPSB4a2ZyZWVic2Q7IHRoZW4KKyAgICBMSUJO
-VlBBSVI9IiRMSUJOVlBBSVIgLWxhdmwgLWx1dXRpbCAtbG0iCisgIGZpCiAgIEFDX0RFRklO
-RShbSEFWRV9MSUJOVlBBSVJdLCBbMV0sCiAgICAgICAgICAgICBbRGVmaW5lIHRvIDEgaWYg
-eW91IGhhdmUgdGhlIE5WUEFJUiBsaWJyYXJ5Ll0pCiBmaQo=
---------------346BD2223AEB4C1D19E713BF
-Content-Type: text/x-csrc;
- name="patch-grub-core-gnulib-argp-fmtstream.c"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="patch-grub-core-gnulib-argp-fmtstream.c"
+> 
+> ---------------------------------------------------------------------------
+> 
+> Have a nice day :)
+> 
+> Thomas
+> 
 
---- grub-core/gnulib/argp-fmtstream.c.orig
-+++ grub-core/gnulib/argp-fmtstream.c
-@@ -47,7 +47,11 @@
- #endif
-=20
- #define INIT_BUF_SIZE 200
-+#ifdef __FreeBSD__
-+#define PRINTF_SIZE_GUESS 32767
-+#else
- #define PRINTF_SIZE_GUESS 150
-+#endif
- =0C
- /* Return an argp_fmtstream that outputs to STREAM, and which prefixes l=
-ines
-    written on it with LMARGIN spaces and limits them to RMARGIN columns
+Thanks, same to you.
 
---------------346BD2223AEB4C1D19E713BF
-Content-Type: text/plain; charset=UTF-8;
- name="patch-grub-core-gnulib-Makefile.am"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="patch-grub-core-gnulib-Makefile.am"
-
-LS0tIGdydWItY29yZS9nbnVsaWIvTWFrZWZpbGUuYW0ub3JpZwkyMDE5LTA1LTI3IDExOjUy
-OjI5LjExMDg1MDAwMCAtMDQwMAorKysgZ3J1Yi1jb3JlL2dudWxpYi9NYWtlZmlsZS5hbQky
-MDE5LTA1LTI3IDExOjUyOjU4LjgxNjk4NTAwMCAtMDQwMApAQCAtMzk0LDcgKzM5NCw3IEBA
-CiAJICBjYXNlICckKGhvc3Rfb3MpJyBpbiBcCiAJICAgIGRhcndpbls1Nl0qKSBcCiAJICAg
-ICAgbmVlZF9jaGFyc2V0X2FsaWFzPXRydWUgOzsgXAotCSAgICBkYXJ3aW4qIHwgY3lnd2lu
-KiB8IG1pbmd3KiB8IHB3MzIqIHwgY2VnY2MqKSBcCisJICAgIGRhcndpbiogfCBjeWd3aW4q
-IHwgbWluZ3cqIHwgcHczMiogfCBjZWdjYyogfCBmcmVlYnNkKikgXAogCSAgICAgIG5lZWRf
-Y2hhcnNldF9hbGlhcz1mYWxzZSA7OyBcCiAJICAgICopIFwKIAkgICAgICBuZWVkX2NoYXJz
-ZXRfYWxpYXM9dHJ1ZSA7OyBcCg==
---------------346BD2223AEB4C1D19E713BF
-Content-Type: text/x-chdr;
- name="patch-grub-core-lib-libgcrypt-wrap-cipher_wrap.h"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="patch-grub-core-lib-libgcrypt-wrap-cipher_wrap.h"
-
---- grub-core/lib/libgcrypt_wrap/cipher_wrap.h.orig	2019-05-27 20:34:31.4=
-65879000 -0400
-+++ grub-core/lib/libgcrypt_wrap/cipher_wrap.h	2019-05-27 20:34:45.184492=
-000 -0400
-@@ -41,6 +41,8 @@
-=20
- #define CIPHER_INFO_NO_WEAK_KEY    1
-=20
-+typedef uint64_t u64;
-+
- #define HAVE_U64_TYPEDEF 1
-=20
- /* Selftests are in separate modules.  */
-
---------------346BD2223AEB4C1D19E713BF
-Content-Type: text/x-csrc;
- name="patch-grub-core-osdep-unix-getroot.c"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="patch-grub-core-osdep-unix-getroot.c"
-
---- grub-core/osdep/unix/getroot.c.orig	2019-05-27 20:10:57.082707000 -04=
-00
-+++ grub-core/osdep/unix/getroot.c	2019-05-27 20:11:08.847003000 -0400
-@@ -57,6 +57,11 @@
- #include <sys/sysmacros.h>
- #endif
-=20
-+typedef unsigned int uint_t;
-+typedef unsigned char uchar_t;
-+typedef int boolean_t;
-+typedef uint64_t hrtime_t;
-+
- #if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
- # include <grub/util/libzfs.h>
- # include <grub/util/libnvpair.h>
-
-
---------------346BD2223AEB4C1D19E713BF
-Content-Type: text/x-chdr;
- name="patch-include-grub-util-libzfs.h"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="patch-include-grub-util-libzfs.h"
-
---- include/grub/util/libzfs.h.orig
-+++ include/grub/util/libzfs.h
-@@ -22,6 +22,9 @@
- #include <config.h>
-=20
- #ifdef HAVE_LIBZFS_H
-+#ifdef __FreeBSD__
-+typedef int boolean_t;
-+#endif
- #include <libzfs.h>
- #else /* ! HAVE_LIBZFS_H */
-=20
-
---------------346BD2223AEB4C1D19E713BF
-Content-Type: text/plain; charset=UTF-8;
- name="patch-po-POTFILES.in"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment;
- filename="patch-po-POTFILES.in"
-
-LS0tIHBvL1BPVEZJTEVTLmluLm9yaWcJMjAxNy0wNC0yNCAwNzozMDoxOS4wMDAwMDAwMDAg
-LTA0MDAKKysrIHBvL1BPVEZJTEVTLmluCTIwMTktMDUtMjcgMTI6MTg6MzkuODA3ODY1MDAw
-IC0wNDAwCkBAIC0xOTUsNiArMTk1LDcgQEAKIC4vZ3J1Yi1jb3JlL2ZzL3pmcy96ZnNfZmxl
-dGNoZXIuYwogLi9ncnViLWNvcmUvZnMvemZzL3pmc19sejQuYwogLi9ncnViLWNvcmUvZnMv
-emZzL3pmc19sempiLmMKKy4vZ3J1Yi1jb3JlL2ZzL3pmcy96ZnNfbHo0LmMKIC4vZ3J1Yi1j
-b3JlL2ZzL3pmcy96ZnNfc2hhMjU2LmMKIC4vZ3J1Yi1jb3JlL2ZzL3pmcy96ZnNjcnlwdC5j
-CiAuL2dydWItY29yZS9mcy96ZnMvemZzaW5mby5jCg==
---------------346BD2223AEB4C1D19E713BF
-Content-Type: text/x-csrc;
- name="patch-util-getroot.c"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="patch-util-getroot.c"
-
---- util/getroot.c.orig	2019-05-27 20:08:06.552358000 -0400
-+++ util/getroot.c	2019-05-27 20:08:26.241007000 -0400
-@@ -47,6 +47,11 @@
-=20
- #include <sys/types.h>
-=20
-+typedef unsigned int uint_t;
-+typedef unsigned char uchar_t;
-+typedef int boolean_t;
-+typedef uint64_t hrtime_t;
-+
- #if defined(HAVE_LIBZFS) && defined(HAVE_LIBNVPAIR)
- # include <grub/util/libzfs.h>
- # include <grub/util/libnvpair.h>
-
---------------346BD2223AEB4C1D19E713BF
-Content-Type: text/x-csrc;
- name="patch-util-grub-install.c"
-Content-Transfer-Encoding: quoted-printable
-Content-Disposition: attachment;
- filename="patch-util-grub-install.c"
-
---- util/grub-install.c.orig	2019-05-27 19:38:03.316491000 -0400
-+++ util/grub-install.c	2019-05-27 19:48:33.778506000 -0400
-@@ -45,6 +45,8 @@
-=20
- #include <string.h>
-=20
-+#include <sys/utsname.h>
-+
- #pragma GCC diagnostic ignored "-Wmissing-prototypes"
- #pragma GCC diagnostic ignored "-Wmissing-declarations"
- #include <argp.h>
-@@ -63,6 +65,7 @@
- static char *bootdir =3D NULL;
- static int allow_floppy =3D 0;
- static int force_file_id =3D 0;
-+static int force_fs_label =3D 0;
- static char *disk_module =3D NULL;
- static char *efidir =3D NULL;
- static char *macppcdir =3D NULL;
-@@ -86,17 +89,18 @@
-     OPTION_ROOT_DIRECTORY,
-     OPTION_TARGET,
-     OPTION_SETUP,
--    OPTION_MKRELPATH,=20
--    OPTION_MKDEVICEMAP,=20
--    OPTION_PROBE,=20
--    OPTION_EDITENV,=20
--    OPTION_ALLOW_FLOPPY,=20
--    OPTION_RECHECK,=20
-+    OPTION_MKRELPATH,
-+    OPTION_MKDEVICEMAP,
-+    OPTION_PROBE,
-+    OPTION_EDITENV,
-+    OPTION_ALLOW_FLOPPY,
-+    OPTION_RECHECK,
-     OPTION_FORCE,
-     OPTION_FORCE_FILE_ID,
--    OPTION_NO_NVRAM,=20
--    OPTION_REMOVABLE,=20
--    OPTION_BOOTLOADER_ID,=20
-+    OPTION_FORCE_LABEL,
-+    OPTION_NO_NVRAM,
-+    OPTION_REMOVABLE,
-+    OPTION_BOOTLOADER_ID,
-     OPTION_EFI_DIRECTORY,
-     OPTION_FONT,
-     OPTION_DEBUG,
-@@ -114,13 +118,16 @@
-=20
- static int fs_probe =3D 1;
-=20
--static error_t=20
-+static error_t
- argp_parser (int key, char *arg, struct argp_state *state)
- {
-   if (grub_install_parse (key, arg))
-     return 0;
-   switch (key)
-     {
-+    case OPTION_FORCE_LABEL:
-+      force_fs_label =3D 1;
-+      return 0;
-     case OPTION_FORCE_FILE_ID:
-       force_file_id =3D 1;
-       return 0;
-@@ -272,6 +279,8 @@
-    N_("install even if problems are detected"), 2},
-   {"force-file-id", OPTION_FORCE_FILE_ID, 0, 0,
-    N_("use identifier file even if UUID is available"), 2},
-+  {"force-label", OPTION_FORCE_LABEL, 0, 0,
-+   N_("use filesystem label even if UUID is available"), 2},
-   {"disk-module", OPTION_DISK_MODULE, N_("MODULE"), 0,
-    N_("disk module to use (biosdisk or native). "
-       "This option is only available on BIOS target."), 2},
-@@ -362,7 +371,7 @@
-   N_("Install GRUB on your drive.")"\v"
-   N_("INSTALL_DEVICE must be system device filename.\n"
-      "%s copies GRUB images into %s.  On some platforms, it"
--     " may also install GRUB into the boot sector."),=20
-+     " may also install GRUB into the boot sector."),
-   NULL, help_filter, NULL
- };
-=20
-@@ -389,13 +398,20 @@
- push_partmap_module (const char *map, void *data __attribute__ ((unused)=
-))
- {
-   char buf[50];
-+  struct utsname name;
-=20
--  if (strcmp (map, "openbsd") =3D=3D 0 || strcmp (map, "netbsd") =3D=3D =
-0)
-+  if (strcmp (map, "openbsd") =3D=3D 0 || strcmp (map, "netbsd") =3D=3D =
-0 ||
-+      strcmp (map, "freebsd") =3D=3D 0)
-     {
-       grub_install_push_module ("part_bsd");
-       return;
-     }
-=20
-+  if (uname (&name) =3D=3D 0 && strcmp (name.sysname, "FreeBSD") =3D=3D =
-0)
-+    {
-+      grub_install_push_module ("part_bsd");
-+    }
-+
-   snprintf (buf, sizeof (buf), "part_%s", map);
-   grub_install_push_module (buf);
- }
-
-
---------------346BD2223AEB4C1D19E713BF--
-
---ju6MJWVTuCNn8i8ZuJwGtQYtTkgFUnEC2--
-
---QVmKkbjyUhgBBTarJi2FIo9eOSRDSMhwb
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEARYIAB0WIQQb+/zC31sP34DGxX/pjibYt+BVsgUCXPEOcgAKCRDpjibYt+BV
-sqEgAP0aal8CXzY60OmoZu9jy0VMfdpNqcmYjSGRWIeJksdOHwEAtfeE5TD8gwVt
-TDmM26lWxlWKUd4kBrOa0/99flIbrgU=
-=zrJr
------END PGP SIGNATURE-----
-
---QVmKkbjyUhgBBTarJi2FIo9eOSRDSMhwb--
+Alain
 
