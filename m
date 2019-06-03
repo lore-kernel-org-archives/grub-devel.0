@@ -1,89 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hXmdU-0003Rx-LI
-	for mharc-grub-devel@gnu.org; Mon, 03 Jun 2019 09:04:24 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:43157)
+	id 1hXn9z-0003iA-IH
+	for mharc-grub-devel@gnu.org; Mon, 03 Jun 2019 09:37:59 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:50530)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hXmdR-0003Rp-RE
-	for grub-devel@gnu.org; Mon, 03 Jun 2019 09:04:22 -0400
+	(envelope-from <sonnie.hook@gmail.com>) id 1hXn9x-0003ho-Do
+	for grub-devel@gnu.org; Mon, 03 Jun 2019 09:37:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hXmdO-00031s-U9
-	for grub-devel@gnu.org; Mon, 03 Jun 2019 09:04:21 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:49275)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hXmdM-0002JB-V2
-	for grub-devel@gnu.org; Mon, 03 Jun 2019 09:04:17 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	for grub-devel@gnu.org with esmtps
-	(TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hXmd2-002K29-S0>; Mon, 03 Jun 2019 15:03:56 +0200
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	for grub-devel@gnu.org with esmtpsa
-	(TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hXmd2-001y8X-JV>; Mon, 03 Jun 2019 15:03:56 +0200
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Subject: Build test report on all supported targets
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <760e45f6-9392-3d80-3a24-9abf262860f7@physik.fu-berlin.de>
-Date: Mon, 3 Jun 2019 15:03:56 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.7.0
+	(envelope-from <sonnie.hook@gmail.com>) id 1hXn9w-0002K9-AJ
+	for grub-devel@gnu.org; Mon, 03 Jun 2019 09:37:57 -0400
+Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e]:44480)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <sonnie.hook@gmail.com>)
+	id 1hXn9w-0002GD-3N
+	for grub-devel@gnu.org; Mon, 03 Jun 2019 09:37:56 -0400
+Received: by mail-ed1-x52e.google.com with SMTP id b8so26951546edm.11
+	for <grub-devel@gnu.org>; Mon, 03 Jun 2019 06:37:55 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+	h=mime-version:from:date:message-id:subject:to;
+	bh=iFOZ5lAt915Y9M8y4LPNY5xGmJ0QnE5wWLtXLacs4S4=;
+	b=bL5/cK27X514zDsMPLmBZG2xWsKOu9rAQB5vCdQj8zHfy/qrznAdCr/rUduKm5ILcB
+	rcpSSAGfc+qff8A6VCHreBx1y0l/g8QSNgECXx2fEC4lrXxZt94+Xun60ebJguba8NfN
+	cmWJcm8C/EEdYsZ1PBfU8U6awKhGi6llycsevPvZtOWkR5mLtXBZWsBlPa5ymJluF4WT
+	GEKaOhMKpFENAjpBRdwhmDdbE3b14AS1AHRYJdzoPKOiJeIie5bzSo6nbAgHW7JVhZYs
+	2QFlRE7q5YeXtfZSVzZVrqtKccVkhd8Inn8hPntoswoB5OpOhPEAfa74rpL9Ju53apFI
+	atcw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+	bh=iFOZ5lAt915Y9M8y4LPNY5xGmJ0QnE5wWLtXLacs4S4=;
+	b=t77XxLwHu4HFOXfF8YWJ28uj766EeLeYj5CF0odkqTMcu1//rvAs4FAc0KxoJb8kzk
+	l7klwBYCEZJO4CjJLxMkAqvv2lEMtmi9gSfOIAbo1yY9klPki0SwLeGT6/G/0i+Uw/R7
+	2wT+i2HUk1eR1tI8eIhJGgSLvrJwcBgYaV+laeBeAJlTLPBo7Ykk8Ys4US8AN4+UPcli
+	ACwV/1+ygMeP9fG0iP3AihKq875md492IO3VnPUPvJ82AowJ9MtLcZTxi5EkuUIqgnJN
+	wdQ0GBCLrzHx9at9hZGVKrdlCo6XAG6v/wzb4sqR9AR82qbR2GfkTNvsAQw32GbzeCzm
+	7O5w==
+X-Gm-Message-State: APjAAAU66kQxetBJgg6W5cMxEbyOCcgvzcwptflfi4sOk06u1w05LNH7
+	3uQN6tCmSa4jnKjYRncT4r4fkRXq/2zzFcWbgJ8d2/xtLtM=
+X-Google-Smtp-Source: APXvYqz0jAeRoXJN+sUh7Xn3k4Qas3CO0ENv0QxeQUN42lOXl6ZUdQ5JlguG17VPYsHDqkQM2HmtrOs5jpeaJAzpG6w=
+X-Received: by 2002:a50:9164:: with SMTP id f33mr3908684eda.288.1559569074226; 
+	Mon, 03 Jun 2019 06:37:54 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+From: Sonnie Hook <sonnie.hook@gmail.com>
+Date: Mon, 3 Jun 2019 21:37:42 +0800
+Message-ID: <CAKKxTjT5v-KqyxMV6ew=gEGZ+LBJO85=emAQqCNPvBXZTK5J2g@mail.gmail.com>
+Subject: GRUB failed to install on Fujitsu M10-4
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="000000000000ac07f9058a6b7821"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::52e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -95,38 +60,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Jun 2019 13:04:23 -0000
+X-List-Received-Date: Mon, 03 Jun 2019 13:37:58 -0000
 
-Hello!
+--000000000000ac07f9058a6b7821
+Content-Type: text/plain; charset="UTF-8"
 
-I just performed test builds with the latest HEAD of grub.git (g8e8723a6b)
-on the following Debian target architectures in Debian unstable with
-gcc-8 and glibc-2.28 and the latest set of build dependencies:
+When installing Debian SPARC 10.0(2019-05-24) on Fujitsu M10-4, everything
+seemed OK except that the GRUB installation reported an EFI warning. I
+forced to install GRUB on /dev/sda, finally the installation finished
+without any error...but failed to boot with "Can't open boot device".
 
- * amd64    - OK
- * armel    - OK
- * armhf    - OK
- * arm64    - OK
- * i386     - OK
- * ia64     - OK
- * mipsel   - OK
- * mips     - OK
- * mips64el - OK
- * powerpc  - OK
- * ppc64    - OK
- * ppc64el  - OK
- * s390x    - OK
- * sparc64  - OK
- * x32      - OK
+Then I re-installed the whole OS and before rebooting, I executed a shell
+and tried to find the real OBP boot path.
+# chroot /target grub-ofpathname /dev/sda
+grub-ofpathname: error: failed to get canonical path of `/sys/block/sda'.
 
-So, from my side there is no objection against releasing GRUB 2.04 now.
+It seemed that there was something wrong with GRUB installation , so I
+manually executed:
+# chroot /target grub-install  --force-extra-removable --force "/dev/sda"
+Installing for sparc64-ieee1275 platform.
+/proc/devices: fopen failed: No such file or directory
+Unknown device "/dev/sda2": No such device
+Unknown device "/dev/sda1": No such device
+Unknown device "/dev/sda1": No such device
+Unknown device "/dev/sda2": No such device
+Unknown device "/dev/sda1": No such device
+Unknown device "/dev/sda2": No such device
+Unknown device "/dev/sda3": No such device
+Unknown device "/dev/sda2": No such device
+/proc/devices: fopen failed: No such file or directory
+Unknown device "/dev/sda2": No such device
+/proc/devices: fopen failed: No such file or directory
+Unknown device "/dev/sda2": No such device
+/proc/devices: fopen failed: No such file or directory
+Unknown device "/dev/sda2": No such device
+Installation finished. No error reported.
 
-Thanks,
-Adrian
+I have spent several days on the installation. Please help me!
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+--000000000000ac07f9058a6b7821
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">When installing Debian SPARC 10.0(2019-05-24) on=C2=A0Fuji=
+tsu M10-4, everything seemed OK except that the GRUB installation reported =
+an EFI warning. I forced to install GRUB on /dev/sda, finally the installat=
+ion finished without any error...but failed to boot with &quot;Can&#39;t op=
+en boot device&quot;.<div><br></div><div>Then I re-installed the whole OS a=
+nd before rebooting, I executed a shell and tried to find the real OBP boot=
+ path.=C2=A0</div># chroot /target grub-ofpathname /dev/sda<br>grub-ofpathn=
+ame: error: failed to get canonical path of `/sys/block/sda&#39;.<div><br><=
+/div><div>It seemed that there was something wrong with GRUB installation ,=
+ so I manually executed:</div># chroot /target grub-install =C2=A0--force-e=
+xtra-removable --force &quot;/dev/sda&quot;<br>Installing for sparc64-ieee1=
+275 platform.<br>/proc/devices: fopen failed: No such file or directory<br>=
+Unknown device &quot;/dev/sda2&quot;: No such device<br>Unknown device &quo=
+t;/dev/sda1&quot;: No such device<br>Unknown device &quot;/dev/sda1&quot;: =
+No such device<br>Unknown device &quot;/dev/sda2&quot;: No such device<br>U=
+nknown device &quot;/dev/sda1&quot;: No such device<br>Unknown device &quot=
+;/dev/sda2&quot;: No such device<br>Unknown device &quot;/dev/sda3&quot;: N=
+o such device<br>Unknown device &quot;/dev/sda2&quot;: No such device<br>/p=
+roc/devices: fopen failed: No such file or directory<br>Unknown device &quo=
+t;/dev/sda2&quot;: No such device<br>/proc/devices: fopen failed: No such f=
+ile or directory<br>Unknown device &quot;/dev/sda2&quot;: No such device<br=
+>/proc/devices: fopen failed: No such file or directory<br>Unknown device &=
+quot;/dev/sda2&quot;: No such device<br>Installation finished. No error rep=
+orted.<div><br></div><div>I have spent several days on the installation. Pl=
+ease help me!</div></div>
+
+--000000000000ac07f9058a6b7821--
 
