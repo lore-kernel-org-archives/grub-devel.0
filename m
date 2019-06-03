@@ -1,37 +1,32 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hXkmV-0000eG-Qs
-	for mharc-grub-devel@gnu.org; Mon, 03 Jun 2019 07:05:35 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:46479)
+	id 1hXmdU-0003Rx-LI
+	for mharc-grub-devel@gnu.org; Mon, 03 Jun 2019 09:04:24 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:43157)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hXkmU-0000e0-60
-	for grub-devel@gnu.org; Mon, 03 Jun 2019 07:05:35 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hXmdR-0003Rp-RE
+	for grub-devel@gnu.org; Mon, 03 Jun 2019 09:04:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hXkmQ-0000Za-0P
-	for grub-devel@gnu.org; Mon, 03 Jun 2019 07:05:32 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:53113)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hXmdO-00031s-U9
+	for grub-devel@gnu.org; Mon, 03 Jun 2019 09:04:21 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:49275)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hXkmL-0000Em-0C
-	for grub-devel@gnu.org; Mon, 03 Jun 2019 07:05:26 -0400
+	id 1hXmdM-0002JB-V2
+	for grub-devel@gnu.org; Mon, 03 Jun 2019 09:04:17 -0400
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
 	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	for grub-devel@gnu.org with esmtps
+	(TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hXkmB-0019BN-C0>; Mon, 03 Jun 2019 13:05:15 +0200
+	id <1hXmd2-002K29-S0>; Mon, 03 Jun 2019 15:03:56 +0200
 Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
 	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+	for grub-devel@gnu.org with esmtpsa
+	(TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hXkmB-001dzD-7h>; Mon, 03 Jun 2019 13:05:15 +0200
-Subject: Re: [PATCH] f2fs: Disable gcc9 -Waddress-of-packed-member
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Daniel Kiper <dkiper@net-space.pl>, Neil MacLeod <neil@nmacleod.com>
-Cc: Michael Chang <mchang@suse.com>
-References: <20190529063454.32016-1-glaubitz@physik.fu-berlin.de>
-	<20190529111751.2kdragltox7dbzjw@tomti.i.net-space.pl>
-	<CAFbqK8mk4Mv+cAVggH97brnQwb3OLKG3SBeLfgmDomYx1o2aEQ@mail.gmail.com>
-	<20190603110342.f37muhay3fiqq6gw@tomti.i.net-space.pl>
+	id <1hXmd2-001y8X-JV>; Mon, 03 Jun 2019 15:03:56 +0200
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Subject: Build test report on all supported targets
 Openpgp: preference=signencrypt
 Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
 	mQINBE3JE9wBEADMrYGNfz3oz6XLw9XcWvuIxIlPWoTyw9BxTicfGAv0d87wngs9U+d52t/R
@@ -77,12 +72,12 @@ Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
 	jEF9ImTPcYZpw5vhdyPwBdXW2lSjV3EAqknWujRgcsm84nycuJnImwJptR481EWmtuH6ysj5
 	YhRVGbQPfdsjVUQfZdRdkEv4CZ90pdscBi1nRqcqANtzC+WQFwekDzk2lGqNRDg56s+q0KtY
 	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <6911902f-840b-5ab0-9977-126b57ba04ed@physik.fu-berlin.de>
-Date: Mon, 3 Jun 2019 13:05:14 +0200
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <760e45f6-9392-3d80-3a24-9abf262860f7@physik.fu-berlin.de>
+Date: Mon, 3 Jun 2019 15:03:56 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.7.0
 MIME-Version: 1.0
-In-Reply-To: <20190603110342.f37muhay3fiqq6gw@tomti.i.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
@@ -100,13 +95,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 03 Jun 2019 11:05:35 -0000
+X-List-Received-Date: Mon, 03 Jun 2019 13:04:23 -0000
 
-On 6/3/19 1:03 PM, Daniel Kiper wrote:
-> John, could you do your test builds?
+Hello!
 
-Yes, can do.
+I just performed test builds with the latest HEAD of grub.git (g8e8723a6b)
+on the following Debian target architectures in Debian unstable with
+gcc-8 and glibc-2.28 and the latest set of build dependencies:
 
+ * amd64    - OK
+ * armel    - OK
+ * armhf    - OK
+ * arm64    - OK
+ * i386     - OK
+ * ia64     - OK
+ * mipsel   - OK
+ * mips     - OK
+ * mips64el - OK
+ * powerpc  - OK
+ * ppc64    - OK
+ * ppc64el  - OK
+ * s390x    - OK
+ * sparc64  - OK
+ * x32      - OK
+
+So, from my side there is no objection against releasing GRUB 2.04 now.
+
+Thanks,
 Adrian
 
 -- 
