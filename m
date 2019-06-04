@@ -1,97 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hY8O0-0000V4-Qr
-	for mharc-grub-devel@gnu.org; Tue, 04 Jun 2019 08:17:52 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:33819)
+	id 1hY9a4-0008I5-6l
+	for mharc-grub-devel@gnu.org; Tue, 04 Jun 2019 09:34:24 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:54380)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hY8Ny-0000Tg-RE
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 08:17:51 -0400
+	(envelope-from <leif.lindholm@linaro.org>) id 1hY9a0-0008H3-W6
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 09:34:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hY8Nx-0004eO-TO
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 08:17:50 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:50211)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hY8Nx-0004dM-Mx
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 08:17:49 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hY8Nu-003BAx-Ob>; Tue, 04 Jun 2019 14:17:46 +0200
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hY8Nu-001JVZ-Ig>; Tue, 04 Jun 2019 14:17:46 +0200
-Subject: Re: [PATCH v3 09/10] travis: Disable MIPS target
-To: Alexander Graf <agraf@csgraf.de>,
-	The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Leif Lindholm <leif.lindholm@linaro.org>,
-	Daniel Kiper <dkiper@net-space.pl>
+	(envelope-from <leif.lindholm@linaro.org>) id 1hY9Zw-00009X-96
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 09:34:18 -0400
+Received: from mail-wm1-x343.google.com ([2a00:1450:4864:20::343]:54280)
+	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+	id 1hY9Zu-00005Y-7y
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 09:34:14 -0400
+Received: by mail-wm1-x343.google.com with SMTP id g135so69524wme.4
+	for <grub-devel@gnu.org>; Tue, 04 Jun 2019 06:34:13 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+	h=date:from:to:cc:subject:message-id:references:mime-version
+	:content-disposition:in-reply-to:user-agent;
+	bh=luHl1kGzn38zlNTp2Zl+Wug/NREkFQ6Qf2NVexAH4yw=;
+	b=DppRBJ5cxIehqxf8MhIyUJsBz86Ab4f80x8eeECk7gBx9mQbmyhTnQFMRNYAR4PBC9
+	YtCvWwDoWFithXHnmzFuqrTQnrKORNLd/ZG1tPjH6AxNgB4T3/G+Lkv8cGpoMcVYR+DJ
+	40uMROvtH23iQmmeNY94Lo1oL6xZziz2QXHKfjcw6wsLAfs4XRcbeBYFgRMbj8uFw6X/
+	XGdsbEieNjkdjzdGHyEhNaUNuktlI0BZtA9VyDxMAYe/nXjumvbhPJU1uJF1jfc+19hP
+	o4JjP5cCclJGawqSPPLrIkkqp4mfJUfT30HeFUk9f4JF40B0Nn05J5O6idPh9LHI/aFE
+	X/Pw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=1e100.net; s=20161025;
+	h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+	:mime-version:content-disposition:in-reply-to:user-agent;
+	bh=luHl1kGzn38zlNTp2Zl+Wug/NREkFQ6Qf2NVexAH4yw=;
+	b=eLQXSIgYJC2FE9KhdEi/awnzzCh6Kt4ue/on5N6XSQU+fHxo2xU+e/BbR3bZV6Wnoa
+	2uZLfI5axLQYFysVP1N2BDwCNUmN/MjoDvSSoqPXNQbAt8H81l1tKwaMK2FxkTu+HFTF
+	VZa1qsGSgQhd1LRIHfcAAHgelroaOm9U/phdexd1WcSXyS7UlCAitG76/NwBpHm3IiRX
+	gVwfsjJm8DYIqdLT/epMXX9kEesYPEw7Tl+rAuene1CmpRDfhDxYC8xUoMPbWOcrU90M
+	Vn7ePQSFRo4uihW0MV3TOFGKUZheOHMOINywF+mxaIhmqHRr+w65q8L/lI0r89yRTMuU
+	mUfw==
+X-Gm-Message-State: APjAAAWPbi6ERbfBrz/VYGQ8refSgCBSB88+RFn5BzQizeje0VNtPK/O
+	PNBaBfyy6WLRuP9OFihxsYE9Og==
+X-Google-Smtp-Source: APXvYqwg0WPLhNYUIfs39f8BqXlI5VcXrICrL7m9nUpRoczbQI3zLAGUWKLyo/ndyhqZBR2vlN1Lww==
+X-Received: by 2002:a1c:cc0d:: with SMTP id h13mr8570121wmb.119.1559655252321; 
+	Tue, 04 Jun 2019 06:34:12 -0700 (PDT)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+	[2a00:1098:0:86:1000:23:0:2]) by smtp.gmail.com with ESMTPSA id
+	s10sm12561356wrt.66.2019.06.04.06.34.11
+	(version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
+	Tue, 04 Jun 2019 06:34:11 -0700 (PDT)
+Date: Tue, 4 Jun 2019 14:34:09 +0100
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: Alexander Graf <agraf@csgraf.de>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v3 10/10] travis: Disable IA64 target
+Message-ID: <20190604133409.baortrczp2dwmgbw@bivouac.eciton.net>
 References: <20190604102734.1525-1-agraf@csgraf.de>
-	<20190604102734.1525-10-agraf@csgraf.de>
-	<929d3974-b47b-1720-652c-0ec59a70089c@physik.fu-berlin.de>
-	<d6892714-6445-a4aa-80a5-246d99cbcfb8@csgraf.de>
-	<443bc855-172a-55e1-3b84-bffa1b9f4556@physik.fu-berlin.de>
-	<c99f6739-7aad-9793-6544-55c5cde9b888@csgraf.de>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <75733992-6cfe-0317-0078-ba4016b72375@physik.fu-berlin.de>
-Date: Tue, 4 Jun 2019 14:17:46 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.7.0
+	<20190604102734.1525-11-agraf@csgraf.de>
 MIME-Version: 1.0
-In-Reply-To: <c99f6739-7aad-9793-6544-55c5cde9b888@csgraf.de>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20190604102734.1525-11-agraf@csgraf.de>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+	recognized.
+X-Received-From: 2a00:1450:4864:20::343
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -103,36 +73,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Jun 2019 12:17:51 -0000
+X-List-Received-Date: Tue, 04 Jun 2019 13:34:22 -0000
 
-On 6/4/19 2:07 PM, Alexander Graf wrote:
-> Yes, it does. I did try back when I first added the cross compiler
-> support, but for some reason did not manage to make use of the built-in
-> cross compilers. Maybe the versions in that Ubuntu version were just too
-> old? I really don't remember.
-
-Those compilers all come from Debian, so it might be a better idea to use
-a Debian container anyway. The maintainer of those compilers maintains them
-in Debian, they just get imported into Ubuntu at some point.
-
-> I'll be more than happy to see you make them work though :).
-
-I'll give it a try. Native builds are 100% fine in any case.
-
->> The cross-compilers from kernel.org are bare-bone and can't be used to build
->> anything but the kernel and a few other utilities due to missing std libraries.
+On Tue, Jun 04, 2019 at 12:27:34PM +0200, Alexander Graf wrote:
+> The IA64 target currently does not compile due to the following error
+> message:
 > 
+>   grub-mkimage: error: undefined symbol grub_arch_sync_dma_caches.
+>
+> If anyone cares enough about IA64 to fix it up, be my guest and revert
+> this commit afterwards. For now, we really need to move forward with
+> a fully successful travis run to ensure that we catch regressions early
+> on.
+
+I am reasonably convinced this was simply neglected when d8901e3ba1
+("cache: Fix compilation for ppc, sparc and arm64") was pushed.
+(And I don't believe ia64 has been buildable since.)
+
+Adding (__ia64__) to that conditional makes the mkimage step work.
+Unless someone convinces me differently, I'll submit that as a patch.
+
+/
+    Leif
+
+> Signed-off-by: Alexander Graf <agraf@csgraf.de>
+> ---
+>  .travis.yml | 11 +++++++----
+>  1 file changed, 7 insertions(+), 4 deletions(-)
 > 
-> They seem to work surprisingly well for grub, given that we're even
-> doing execution tests against a few of the resulting binaries ;).
-
-Interesting.
-
-Adrian
-
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+> diff --git a/.travis.yml b/.travis.yml
+> index b63a992aa..5367ca15b 100644
+> --- a/.travis.yml
+> +++ b/.travis.yml
+> @@ -108,10 +108,13 @@ matrix:
+>        env:
+>          - GRUB_TARGETS="sparc64-ieee1275-aout"
+>          - CROSS_TARGETS="sparc64-linux"
+> -    - name: "ia64"
+> -      env:
+> -        - GRUB_TARGETS="ia64-efi"
+> -        - CROSS_TARGETS="ia64-linux"
+> +    # IA fails with the following error currently. If anyone cares about IA64
+> +    # testing, please reenable it after resolving the problem:
+> +    #    grub-mkimage: error: undefined symbol grub_arch_sync_dma_caches.
+> +    #- name: "ia64"
+> +    #  env:
+> +    #    - GRUB_TARGETS="ia64-efi"
+> +    #    - CROSS_TARGETS="ia64-linux"
+>      # MIPS fails with the following error currently. If anyone cares about MIPS
+>      # testing, please reenable it after resolving the problem:
+>      #    configure: error: could not force big-endian
+> -- 
+> 2.16.4
+> 
 
