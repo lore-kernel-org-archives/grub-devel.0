@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hY7jD-0003Zm-Tw
-	for mharc-grub-devel@gnu.org; Tue, 04 Jun 2019 07:35:43 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:52633)
+	id 1hY7jq-0003xb-9r
+	for mharc-grub-devel@gnu.org; Tue, 04 Jun 2019 07:36:22 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:52760)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hY7jC-0003Zc-Cq
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 07:35:43 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hY7jl-0003wc-IP
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 07:36:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hY7jB-00050u-Eq
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 07:35:42 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:46725)
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hY7jk-0005e2-LH
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 07:36:17 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:42619)
 	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
 	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hY7jB-0004xz-8W
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 07:35:41 -0400
+	id 1hY7jk-0005dk-Em
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 07:36:16 -0400
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
 	by outpost.zedat.fu-berlin.de (Exim 4.85)
 	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hY7j5-0026JR-4H>; Tue, 04 Jun 2019 13:35:35 +0200
+	id <1hY7jj-0027Z1-16>; Tue, 04 Jun 2019 13:36:15 +0200
 Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
 	by inpost2.zedat.fu-berlin.de (Exim 4.85)
 	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
 	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hY7j4-0019jl-Eu>; Tue, 04 Jun 2019 13:35:35 +0200
-Subject: Re: [PATCH v3 10/10] travis: Disable IA64 target
+	id <1hY7ji-0019sA-OR>; Tue, 04 Jun 2019 13:36:14 +0200
+Subject: Re: [PATCH v3 09/10] travis: Disable MIPS target
 To: The development of GNU GRUB <grub-devel@gnu.org>,
 	Alexander Graf <agraf@csgraf.de>
 Cc: Leif Lindholm <leif.lindholm@linaro.org>,
 	Daniel Kiper <dkiper@net-space.pl>
 References: <20190604102734.1525-1-agraf@csgraf.de>
-	<20190604102734.1525-11-agraf@csgraf.de>
+	<20190604102734.1525-10-agraf@csgraf.de>
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Openpgp: preference=signencrypt
 Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
@@ -76,12 +76,12 @@ Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
 	jEF9ImTPcYZpw5vhdyPwBdXW2lSjV3EAqknWujRgcsm84nycuJnImwJptR481EWmtuH6ysj5
 	YhRVGbQPfdsjVUQfZdRdkEv4CZ90pdscBi1nRqcqANtzC+WQFwekDzk2lGqNRDg56s+q0KtY
 	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <a73b6a4f-7f67-6551-5bdd-81aacf3b3c7e@physik.fu-berlin.de>
-Date: Tue, 4 Jun 2019 13:35:34 +0200
+Message-ID: <929d3974-b47b-1720-652c-0ec59a70089c@physik.fu-berlin.de>
+Date: Tue, 4 Jun 2019 13:36:14 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
 	Thunderbird/60.7.0
 MIME-Version: 1.0
-In-Reply-To: <20190604102734.1525-11-agraf@csgraf.de>
+In-Reply-To: <20190604102734.1525-10-agraf@csgraf.de>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
@@ -99,20 +99,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Jun 2019 11:35:43 -0000
+X-List-Received-Date: Tue, 04 Jun 2019 11:36:20 -0000
 
 On 6/4/19 12:27 PM, Alexander Graf wrote:
-> The IA64 target currently does not compile due to the following error
+> The MIPS target currently does not compile due to the following error
 > message:
 > 
->   grub-mkimage: error: undefined symbol grub_arch_sync_dma_caches.
+>   configure: error: could not force big-endian
 > 
-> If anyone cares enough about IA64 to fix it up, be my guest and revert
+> If anyone cares enough about MIPS to fix it up, be my guest and revert
 > this commit afterwards. For now, we really need to move forward with
 > a fully successful travis run to ensure that we catch regressions early
 > on.
+Same here, builds fine on Debian unstable. Just tested yesterday.
 
-This can't be. GRUB builds just fine on ia64, I just tested that yesterday.
+In fact, all supported targets build fine.
 
 Adrian
 
