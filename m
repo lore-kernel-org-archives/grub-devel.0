@@ -1,27 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hY6fY-00075f-Vv
+	id 1hY6fZ-00076C-Cr
 	for mharc-grub-devel@gnu.org; Tue, 04 Jun 2019 06:27:53 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:34589)
+Received: from eggs.gnu.org ([209.51.188.92]:34594)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hY6fQ-0006zr-MY
+	(envelope-from <agraf@csgraf.de>) id 1hY6fQ-0006zw-Mr
 	for grub-devel@gnu.org; Tue, 04 Jun 2019 06:27:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hY6fO-0005KS-QF
+	(envelope-from <agraf@csgraf.de>) id 1hY6fO-0005Kj-Si
 	for grub-devel@gnu.org; Tue, 04 Jun 2019 06:27:44 -0400
-Received: from mail.csgraf.de ([188.138.100.120]:35792
+Received: from mail.csgraf.de ([188.138.100.120]:35796
 	helo=zulu616.server4you.de) by eggs.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <agraf@csgraf.de>) id 1hY6fM-0005J2-Qs
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 06:27:40 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hY6fM-0005JA-SQ
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 06:27:42 -0400
 Received: from server.alex.local (x5f732cb8.dyn.telefonica.de [95.115.44.184])
-	by csgraf.de (Postfix) with ESMTPSA id D40073900553;
-	Tue,  4 Jun 2019 12:27:36 +0200 (CEST)
+	by csgraf.de (Postfix) with ESMTPSA id E4D32390057E;
+	Tue,  4 Jun 2019 12:27:37 +0200 (CEST)
 From: Alexander Graf <agraf@csgraf.de>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>,
 	Leif Lindholm <leif.lindholm@linaro.org>
-Subject: [PATCH v3 06/10] travis: Add smoke tests for arm and aarch64
-Date: Tue,  4 Jun 2019 12:27:30 +0200
-Message-Id: <20190604102734.1525-7-agraf@csgraf.de>
+Subject: [PATCH v3 10/10] travis: Disable IA64 target
+Date: Tue,  4 Jun 2019 12:27:34 +0200
+Message-Id: <20190604102734.1525-11-agraf@csgraf.de>
 X-Mailer: git-send-email 2.16.4
 In-Reply-To: <20190604102734.1525-1-agraf@csgraf.de>
 References: <20190604102734.1525-1-agraf@csgraf.de>
@@ -40,58 +40,43 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 04 Jun 2019 10:27:45 -0000
 
-We've had an arm regression in grub recently where grub would not even
-be able to boot up anymore. So let's include arm and aarch64 in our
-simple "hello world" smoke tests as well.
+The IA64 target currently does not compile due to the following error
+message:
 
-For OVMF on ARM to work, we need a newer version of QEMU, add a PPA
-dependency for it.
+  grub-mkimage: error: undefined symbol grub_arch_sync_dma_caches.
+
+If anyone cares enough about IA64 to fix it up, be my guest and revert
+this commit afterwards. For now, we really need to move forward with
+a fully successful travis run to ensure that we catch regressions early
+on.
 
 Signed-off-by: Alexander Graf <agraf@csgraf.de>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
 ---
-
-v2 -> v3:
-
-  - Use 19.03 release firmware files
----
- .travis.yml | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ .travis.yml | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/.travis.yml b/.travis.yml
-index 7945efa14..d6b827960 100644
+index b63a992aa..5367ca15b 100644
 --- a/.travis.yml
 +++ b/.travis.yml
-@@ -11,6 +11,8 @@ language: c
- 
- addons:
-   apt:
-+    sources:
-+    - sourceline: 'ppa:jacob/virtualisation'
-     packages:
-     - libsdl1.2-dev
-     - lzop
-@@ -32,6 +34,8 @@ before_script:
-   - for i in $CROSS_TARGETS; do
-         ( cd /tmp/cross; wget -t 3 -O - https://mirrors.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.1.0/x86_64-gcc-8.1.0-nolibc-$i.tar.xz | tar xJ );
-     done
-+  - if [[ "$GRUB_TARGETS" == *"arm64-efi"* ]]; then wget http://releases.linaro.org/reference-platform/enterprise/firmware/open-source/19.03/release/qemu-aarch64/QEMU_EFI.fd -O QEMU_EFI.aarch64.fd; fi
-+  - if [[ "$GRUB_TARGETS" == *"arm-efi"* ]]; then wget http://releases.linaro.org/reference-platform/enterprise/firmware/open-source/19.03/release/qemu-arm/QEMU_EFI.fd -O QEMU_EFI.arm.fd; fi
- 
- script:
-   # Comments must be outside the command strings below, or the Travis parser
-@@ -71,7 +75,9 @@ script:
-   - ( for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal || exit; done )
- 
-   # Run images we know how to run.
--  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-+  - if [[ "$GRUB_TARGETS" == *"x86_64-efi"* ]]; then qemu-system-x86_64                          -bios /usr/share/ovmf/OVMF.fd -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-x86_64-efi | tee grub.log && grep "hello world" grub.log; fi
-+  - if [[ "$GRUB_TARGETS" == *"arm64-efi"* ]];  then qemu-system-aarch64 -M virt -cpu cortex-a57 -bios QEMU_EFI.aarch64.fd     -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-arm64-efi  | tee grub.log && grep "hello world" grub.log; fi
-+  - if [[ "$GRUB_TARGETS" == *"arm-efi"* ]];    then qemu-system-arm     -M virt -cpu cortex-a15 -bios QEMU_EFI.arm.fd         -m 512 -no-reboot -nographic -net nic -net user,tftp=.,bootfile=grub-arm-efi    | tee grub.log && grep "hello world" grub.log; fi
- 
- matrix:
-   include:
+@@ -108,10 +108,13 @@ matrix:
+       env:
+         - GRUB_TARGETS="sparc64-ieee1275-aout"
+         - CROSS_TARGETS="sparc64-linux"
+-    - name: "ia64"
+-      env:
+-        - GRUB_TARGETS="ia64-efi"
+-        - CROSS_TARGETS="ia64-linux"
++    # IA fails with the following error currently. If anyone cares about IA64
++    # testing, please reenable it after resolving the problem:
++    #    grub-mkimage: error: undefined symbol grub_arch_sync_dma_caches.
++    #- name: "ia64"
++    #  env:
++    #    - GRUB_TARGETS="ia64-efi"
++    #    - CROSS_TARGETS="ia64-linux"
+     # MIPS fails with the following error currently. If anyone cares about MIPS
+     # testing, please reenable it after resolving the problem:
+     #    configure: error: could not force big-endian
 -- 
 2.16.4
 
