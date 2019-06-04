@@ -1,95 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hY84U-0007x3-Fb
-	for mharc-grub-devel@gnu.org; Tue, 04 Jun 2019 07:57:42 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:57247)
+	id 1hY84V-0007y3-88
+	for mharc-grub-devel@gnu.org; Tue, 04 Jun 2019 07:57:43 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:57276)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hY84S-0007u9-1d
+	(envelope-from <agraf@csgraf.de>) id 1hY84S-0007vE-FL
 	for grub-devel@gnu.org; Tue, 04 Jun 2019 07:57:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hY81Z-0004SC-MX
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 07:54:42 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:35243)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hY81Z-0004Ma-Ez
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 07:54:41 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hY81V-002hf8-50>; Tue, 04 Jun 2019 13:54:37 +0200
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hY81U-001DTr-TD>; Tue, 04 Jun 2019 13:54:37 +0200
+	(envelope-from <agraf@csgraf.de>) id 1hY80V-0002Kh-O8
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 07:53:37 -0400
+Received: from mail.csgraf.de ([188.138.100.120]:35882
+	helo=zulu616.server4you.de) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <agraf@csgraf.de>) id 1hY80V-0002Ju-GW
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 07:53:35 -0400
+Received: from macbook-2.local (x5f732cb8.dyn.telefonica.de [95.115.44.184])
+	by csgraf.de (Postfix) with ESMTPSA id 91ADC3900148;
+	Tue,  4 Jun 2019 13:53:33 +0200 (CEST)
 Subject: Re: [PATCH v3 10/10] travis: Disable IA64 target
-To: Alexander Graf <agraf@csgraf.de>,
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
 	The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Leif Lindholm <leif.lindholm@linaro.org>,
 	Daniel Kiper <dkiper@net-space.pl>
 References: <20190604102734.1525-1-agraf@csgraf.de>
 	<20190604102734.1525-11-agraf@csgraf.de>
 	<a73b6a4f-7f67-6551-5bdd-81aacf3b3c7e@physik.fu-berlin.de>
-	<f1da90d5-7ae1-c162-81a7-b1b067e93857@csgraf.de>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <3e55819b-e2cc-4095-a740-a02796830b34@physik.fu-berlin.de>
-Date: Tue, 4 Jun 2019 13:54:36 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.7.0
+From: Alexander Graf <agraf@csgraf.de>
+Message-ID: <d2309cd0-ccbe-bfc7-6f42-cc32bdc008fb@csgraf.de>
+Date: Tue, 4 Jun 2019 13:53:32 +0200
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:60.0)
+	Gecko/20100101 Thunderbird/60.7.0
 MIME-Version: 1.0
-In-Reply-To: <f1da90d5-7ae1-c162-81a7-b1b067e93857@csgraf.de>
+In-Reply-To: <a73b6a4f-7f67-6551-5bdd-81aacf3b3c7e@physik.fu-berlin.de>
 Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
+Content-Language: en-US
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+X-Received-From: 188.138.100.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -103,38 +48,39 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 04 Jun 2019 11:57:41 -0000
 
-On 6/4/19 1:46 PM, Alexander Graf wrote:
-> Travis doesn't lie :). Maybe it's something about the toolchain used?
-> 
-> https://travis-ci.org/agraf/grub/jobs/541099309
 
-I don't lie either :P. Toolchain and kernel are recent:
+On 04.06.19 13:35, John Paul Adrian Glaubitz wrote:
+> On 6/4/19 12:27 PM, Alexander Graf wrote:
+>> The IA64 target currently does not compile due to the following error
+>> message:
+>>
+>>   grub-mkimage: error: undefined symbol grub_arch_sync_dma_caches.
+>>
+>> If anyone cares enough about IA64 to fix it up, be my guest and revert
+>> this commit afterwards. For now, we really need to move forward with
+>> a fully successful travis run to ensure that we catch regressions early
+>> on.
+> This can't be. GRUB builds just fine on ia64, I just tested that yesterday.
 
-root@titanium:~# gcc -v
-Using built-in specs.
-COLLECT_GCC=gcc
-COLLECT_LTO_WRAPPER=/usr/lib/gcc/ia64-linux-gnu/8/lto-wrapper
-Target: ia64-linux-gnu
-Configured with: ../src/configure -v --with-pkgversion='Debian 8.3.0-10~ia64.1' --with-bugurl=file:///usr/share/doc/gcc-8/README.Bugs --enable-languages=c,ada,c++,go,d,fortran,objc,obj-c++ --prefix=/usr --with-gcc-major-version-only --program-suffix=-8 --program-prefix=ia64-linux-gnu- --enable-shared --enable-linker-build-id --libexecdir=/usr/lib --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-gnu-unique-object --disable-libssp --disable-libitm --disable-libsanitizer --enable-plugin --with-system-zlib --disable-libphobos --enable-objc-gc=auto --enable-multiarch --disable-werror --with-system-libunwind --enable-checking=release --build=ia64-linux-gnu --host=ia64-linux-gnu --target=ia64-linux-gnu
-Thread model: posix
-gcc version 8.3.0 (Debian 8.3.0-10~ia64.1) 
-root@titanium:~# ld --version
-GNU ld (GNU Binutils for Debian) 2.31.1
-Copyright (C) 2018 Free Software Foundation, Inc.
-This program is free software; you may redistribute it under the terms of
-the GNU General Public License version 3 or (at your option) a later version.
-This program has absolutely no warranty.
-root@titanium:~# uname -a
-Linux titanium 4.19.0-5-mckinley #1 SMP Debian 4.19.37-3 (2019-05-18) ia64 GNU/Linux
-root@titanium:~#
 
-This is built natively on ia64. I'll try on one of SUSE's own ia64 boxes now.
+Actually, the IA64 error is not a build error but a runtime error.
+Mkimage fails.
 
-Adrian
+My main motivation with this patch set is to get us into green travis
+state. If that means we only cover 80% ground today, so be it. It's
+still much better than the 0% we have today.
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Going forward, I would *really* like to see a policy put into place that
+mandates every upstream merge to succeed in Travis. Any commit that
+breaks the CI should simply not land in master. That way we can
+guarantee that base functionality is always available.
+
+That also means that once you have time to enable MIPS and IA64, we have
+a good regression test in place to ensure that they won't break going
+forward from that point on :).
+
+
+Alex
+
+
 
