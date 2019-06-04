@@ -1,93 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hY9dL-00011k-Dq
-	for mharc-grub-devel@gnu.org; Tue, 04 Jun 2019 09:37:47 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:55181)
+	id 1hY9g1-0001hE-A9
+	for mharc-grub-devel@gnu.org; Tue, 04 Jun 2019 09:40:33 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:55780)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hY9dJ-00010o-8Y
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 09:37:46 -0400
+	(envelope-from <agraf@csgraf.de>) id 1hY9fz-0001ft-AY
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 09:40:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hY9dI-0003Wm-2G
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 09:37:45 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:38793)
-	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
-	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
-	id 1hY9dH-0003Vi-Rr
-	for grub-devel@gnu.org; Tue, 04 Jun 2019 09:37:44 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
-	by outpost.zedat.fu-berlin.de (Exim 4.85)
-	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hY9dD-003ukR-Ir>; Tue, 04 Jun 2019 15:37:39 +0200
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
-	by inpost2.zedat.fu-berlin.de (Exim 4.85)
-	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
-	(envelope-from <glaubitz@physik.fu-berlin.de>)
-	id <1hY9dD-001YRw-B0>; Tue, 04 Jun 2019 15:37:39 +0200
+	(envelope-from <agraf@csgraf.de>) id 1hY9fy-0006U9-AN
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 09:40:31 -0400
+Received: from mail.csgraf.de ([188.138.100.120]:35976
+	helo=zulu616.server4you.de) by eggs.gnu.org with esmtp (Exim 4.71)
+	(envelope-from <agraf@csgraf.de>) id 1hY9fy-0006Sz-4J
+	for grub-devel@gnu.org; Tue, 04 Jun 2019 09:40:30 -0400
+Received: from macbook-2.local (x5f732cb8.dyn.telefonica.de [95.115.44.184])
+	by csgraf.de (Postfix) with ESMTPSA id C7D36390024B;
+	Tue,  4 Jun 2019 15:40:28 +0200 (CEST)
 Subject: Re: [PATCH v3 10/10] travis: Disable IA64 target
-To: The development of GNU GRUB <grub-devel@gnu.org>,
-	Leif Lindholm <leif.lindholm@linaro.org>, Alexander Graf <agraf@csgraf.de>
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	The development of GNU GRUB <grub-devel@gnu.org>,
+	Leif Lindholm <leif.lindholm@linaro.org>
 Cc: Daniel Kiper <dkiper@net-space.pl>
 References: <20190604102734.1525-1-agraf@csgraf.de>
 	<20190604102734.1525-11-agraf@csgraf.de>
 	<20190604133409.baortrczp2dwmgbw@bivouac.eciton.net>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
-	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
-	scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <30a09574-6b3b-2a4c-3fbd-e7a24d7ab606@physik.fu-berlin.de>
-Date: Tue, 4 Jun 2019 15:37:39 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
-	Thunderbird/60.7.0
+	<30a09574-6b3b-2a4c-3fbd-e7a24d7ab606@physik.fu-berlin.de>
+From: Alexander Graf <agraf@csgraf.de>
+Message-ID: <38341b04-9e30-f8ac-07d9-51adf3e28e72@csgraf.de>
+Date: Tue, 4 Jun 2019 15:40:28 +0200
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:60.0)
+	Gecko/20100101 Thunderbird/60.7.0
 MIME-Version: 1.0
-In-Reply-To: <20190604133409.baortrczp2dwmgbw@bivouac.eciton.net>
+In-Reply-To: <30a09574-6b3b-2a4c-3fbd-e7a24d7ab606@physik.fu-berlin.de>
 Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
+Content-Language: en-US
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+X-Received-From: 188.138.100.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -99,29 +47,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 04 Jun 2019 13:37:46 -0000
+X-List-Received-Date: Tue, 04 Jun 2019 13:40:32 -0000
 
-On 6/4/19 3:34 PM, Leif Lindholm wrote:
-> I am reasonably convinced this was simply neglected when d8901e3ba1
-> ("cache: Fix compilation for ppc, sparc and arm64") was pushed.
-> (And I don't believe ia64 has been buildable since.)
 
-*cross*-buildable. It's build absolutely fine naively.
+On 04.06.19 15:37, John Paul Adrian Glaubitz wrote:
+> On 6/4/19 3:34 PM, Leif Lindholm wrote:
+>> I am reasonably convinced this was simply neglected when d8901e3ba1
+>> ("cache: Fix compilation for ppc, sparc and arm64") was pushed.
+>> (And I don't believe ia64 has been buildable since.)
+> *cross*-buildable. It's build absolutely fine naively.
+>
+> Daniel explicitly asked me to test build GRUB on all supported architectures
+> and I did that natively on all those targets:
+>
+>> http://lists.gnu.org/archive/html/grub-devel/2019-06/msg00005.html
 
-Daniel explicitly asked me to test build GRUB on all supported architectures
-and I did that natively on all those targets:
 
-> http://lists.gnu.org/archive/html/grub-devel/2019-06/msg00005.html
+Did you run mkimage on all targets as part of these tests?
 
-> Adding (__ia64__) to that conditional makes the mkimage step work.
-> Unless someone convinces me differently, I'll submit that as a patch.
-I would have to test that on an actual ia64 machine.
+Alex
 
-Adrian
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
