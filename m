@@ -1,61 +1,90 @@
 Received: from list by lists.gnu.org with archive (Exim 4.71)
-	id 1hYoSK-0000Kq-BC
-	for mharc-grub-devel@gnu.org; Thu, 06 Jun 2019 05:13:08 -0400
-Received: from eggs.gnu.org ([209.51.188.92]:35298)
+	id 1hYoTi-0000xN-Ew
+	for mharc-grub-devel@gnu.org; Thu, 06 Jun 2019 05:14:34 -0400
+Received: from eggs.gnu.org ([209.51.188.92]:35568)
 	by lists.gnu.org with esmtp (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1hYoSI-0000Kf-2Z
-	for grub-devel@gnu.org; Thu, 06 Jun 2019 05:13:07 -0400
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hYoTf-0000tu-Mb
+	for grub-devel@gnu.org; Thu, 06 Jun 2019 05:14:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
-	(envelope-from <leif.lindholm@linaro.org>) id 1hYoSH-00035R-5n
-	for grub-devel@gnu.org; Thu, 06 Jun 2019 05:13:06 -0400
-Received: from mail-wr1-x443.google.com ([2a00:1450:4864:20::443]:39793)
-	by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
-	(Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
-	id 1hYoSG-00031r-Uc
-	for grub-devel@gnu.org; Thu, 06 Jun 2019 05:13:05 -0400
-Received: by mail-wr1-x443.google.com with SMTP id x4so1580950wrt.6
-	for <grub-devel@gnu.org>; Thu, 06 Jun 2019 02:13:04 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
-	h=from:to:cc:subject:date:message-id;
-	bh=rJuezCA/FvH9Z4MCnjpUpgHY4mfv/SJ/hdGWS43jTUw=;
-	b=mKWOzBqba7SNzJIrpE2ue5k05c2Hv/LpeIKqgZyK2Dl9lcAIMM3/EJ78ketM+PslpG
-	lky+lu3hKxumP63X4RIvrtmrnTnUyeK6214OrGQ1pWPPiaY2JGkCIB2QjIzFdi7oIbUe
-	zcCGTQS6ms1ybuw7f0K39uHwPkp+jRAYUv4XecvIpeZHZvlQk7zaTyPmFJHl86bR9hdD
-	sWTX64Tpe5MRMIP5Cm8TY9RsLA4quLwfI9dY857oYT8Kd/EWRaHg8ax4LA6aLQuBQ6pO
-	R+0s+a30SJP+AJirhh/Gsxu+KIr6BAiwJYBlv1gvK2iIcQI0FHXThr9yjLpltrXtvqbB
-	k9iw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=1e100.net; s=20161025;
-	h=x-gm-message-state:from:to:cc:subject:date:message-id;
-	bh=rJuezCA/FvH9Z4MCnjpUpgHY4mfv/SJ/hdGWS43jTUw=;
-	b=uMNx0yZUKmGzCrviCxECreh/LmHlvi2uSeJAUMMs8LEOVCz8y10fdh3RyQl9rXFKd7
-	8/qp28wGugwCBZa2X3qxzYCS8L0DnZU9tbq9J1zlYafur0YK0NtC0aScYqbLCfXEeFhr
-	Cbpijo9g3d9TX6zEbgR4Z5wYoJ2oW7jXpOSDUWigpeP2ijPgfcrJr4OOlQDFXFqLREX6
-	EKn7NeufwfuGPyf38ExkfaMhzHkA18PXoemOkkoeqOjrMHn5AD1TZU5F5H0GJArS6kEn
-	LQ9vOfEsd6Qz/j7JSMAz7jvDV8NN+Fa8PqMMb8UjtF/ROHmG3hDOPhKTeN9DenOtxJtC
-	4++A==
-X-Gm-Message-State: APjAAAX6kP/DtUhFfp0/FP7kLFlRAD1ObkRYzo5E0VBfFaCfmmFVlGqs
-	TysfAyZV0pSBc0dzzijqJ5VCs3QoNJY/Aw==
-X-Google-Smtp-Source: APXvYqxas++n6q1Wt24fCeikwOP3Fvf7jSfKdwwHIgOwmu9JhRYXSb+61uW8/EOoa6FxWgLxOBHtGg==
-X-Received: by 2002:adf:f3cc:: with SMTP id g12mr27159057wrp.149.1559812382395;
-	Thu, 06 Jun 2019 02:13:02 -0700 (PDT)
-Received: from vanye.hemma.eciton.net
-	(cpc92302-cmbg19-2-0-cust304.5-4.cable.virginm.net. [82.1.209.49])
-	by smtp.gmail.com with ESMTPSA id
-	h23sm1245400wmb.25.2019.06.06.02.13.01
-	(version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
-	Thu, 06 Jun 2019 02:13:01 -0700 (PDT)
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: grub-devel@gnu.org
-Cc: Alexander Graf <agraf@csgraf.de>, Daniel Kiper <dkiper@net-space.pl>,
-	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Subject: [PATCH v2] ia64: build fix in cache.h
-Date: Thu,  6 Jun 2019 10:13:00 +0100
-Message-Id: <20190606091300.2291-1-leif.lindholm@linaro.org>
-X-Mailer: git-send-email 2.11.0
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
-	recognized.
-X-Received-From: 2a00:1450:4864:20::443
+	(envelope-from <glaubitz@physik.fu-berlin.de>) id 1hYoTe-0004v4-Qe
+	for grub-devel@gnu.org; Thu, 06 Jun 2019 05:14:31 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:43521)
+	by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+	(Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+	id 1hYoTe-0004tS-Je
+	for grub-devel@gnu.org; Thu, 06 Jun 2019 05:14:30 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+	by outpost.zedat.fu-berlin.de (Exim 4.85)
+	with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hYoTa-001IlZ-PE>; Thu, 06 Jun 2019 11:14:26 +0200
+Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
+	by inpost2.zedat.fu-berlin.de (Exim 4.85)
+	with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+	(envelope-from <glaubitz@physik.fu-berlin.de>)
+	id <1hYoTa-00495R-GL>; Thu, 06 Jun 2019 11:14:26 +0200
+Subject: Re: [PATCH v2] ia64: build fix in cache.h
+To: Leif Lindholm <leif.lindholm@linaro.org>, grub-devel@gnu.org
+Cc: Alexander Graf <agraf@csgraf.de>, Daniel Kiper <dkiper@net-space.pl>
+References: <20190606091300.2291-1-leif.lindholm@linaro.org>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+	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
+	scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <170e15c6-c609-1714-43ec-7bca05d3e639@physik.fu-berlin.de>
+Date: Thu, 6 Jun 2019 11:14:25 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+	Thunderbird/60.7.0
+MIME-Version: 1.0
+In-Reply-To: <20190606091300.2291-1-leif.lindholm@linaro.org>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 160.45.32.140
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.21
 Precedence: list
@@ -67,45 +96,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
 	<mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Jun 2019 09:13:07 -0000
+X-List-Received-Date: Thu, 06 Jun 2019 09:14:32 -0000
 
-Add ia64 to the architectures excluding a declaration for
-grub_arch_sync_dma_caches.
+On 6/6/19 11:13 AM, Leif Lindholm wrote:
+> Changes in v2:
+> - Alphabetically sort macros in conditional.
+> - Add Adrian's T-b.
 
-IA64 does not include any of the source files that require the function,
-but was overlooked for d8901e3ba115 ("cache: Fix compilation for ppc,
-sparc and arm64").
+Superb, thanks a lot ;).
 
-Add it to the list of excluding architectures in order to not get
-missing symbol errors when running grub-mkimage.
+Adrian
 
-Reported-by: Alexander Graf <agraf@csgraf.de>
-Signed-off-by: Leif Lindholm <leif.lindholm@linaro.org>
-Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
----
-
-Changes in v2:
-- Alphabetically sort macros in conditional.
-- Add Adrian's T-b.
-
- include/grub/cache.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/include/grub/cache.h b/include/grub/cache.h
-index ccfa717e6..7aa8d7933 100644
---- a/include/grub/cache.h
-+++ b/include/grub/cache.h
-@@ -34,7 +34,8 @@ void EXPORT_FUNC(grub_arch_sync_caches) (void *address, grub_size_t len);
- #endif
- 
- #ifndef GRUB_MACHINE_EMU
--#if defined (__aarch64__) || defined (__powerpc__) || defined (__sparc__)
-+#if defined (__aarch64__) || defined (__ia64__) || defined (__powerpc__) || \
-+    defined (__sparc__)
- 
- #elif defined (__i386__) || defined (__x86_64__)
- static inline void
 -- 
-2.11.0
-
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
