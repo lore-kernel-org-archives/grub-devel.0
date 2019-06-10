@@ -1,51 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hZkcX-0007Y3-6V
-	for mharc-grub-devel@gnu.org; Sat, 08 Jun 2019 19:19:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56703)
+	id 1haHIP-0002gD-OQ
+	for mharc-grub-devel@gnu.org; Mon, 10 Jun 2019 06:12:57 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54672)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <eric@metricspace.net>) id 1hZkcU-0007VW-Va
- for grub-devel@gnu.org; Sat, 08 Jun 2019 19:19:31 -0400
+ (envelope-from <sslayer@gmx.de>) id 1haHIN-0002g1-Ge
+ for grub-devel@gnu.org; Mon, 10 Jun 2019 06:12:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <eric@metricspace.net>) id 1hZkcU-0005LS-5m
- for grub-devel@gnu.org; Sat, 08 Jun 2019 19:19:30 -0400
-Received: from mail.metricspace.net ([2001:470:1f11:617::107]:55236)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <eric@metricspace.net>) id 1hZkcU-0005LJ-14
- for grub-devel@gnu.org; Sat, 08 Jun 2019 19:19:30 -0400
-Received: from [IPv6:2001:470:1f11:617:3210:b3ff:fe77:ca3f] (unknown
- [IPv6:2001:470:1f11:617:3210:b3ff:fe77:ca3f])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (Client did not present a certificate) (Authenticated sender: eric)
- by mail.metricspace.net (Postfix) with ESMTPSA id 97A151D76
- for <grub-devel@gnu.org>; Sat,  8 Jun 2019 23:19:29 +0000 (UTC)
-Subject: Re: FreeBSD port work
-To: grub-devel@gnu.org
-References: <da0b5dcc-8365-6698-3024-eaec4e794e5f@metricspace.net>
- <20190603100504.arsbmwrwiofoy5mk@bivouac.eciton.net>
- <2393a5a6-5452-c82e-c0dd-5ba97e76d9c3@metricspace.net>
-From: Eric McCorkle <eric@metricspace.net>
-Openpgp: preference=signencrypt
-Autocrypt: addr=eric@metricspace.net; prefer-encrypt=mutual; keydata=
- mDMEXMXabRYJKwYBBAHaRw8BAQdAJ2yzSUUR7u7H/bLAFOzhPII7vvJ45zQeB60TxyCoio20
- JEVyaWMgTWNDb3JrbGUgPGVyaWNAbWV0cmljc3BhY2UubmV0PoiWBBMWCAA+FiEEG/v8wt9b
- D9+AxsV/6Y4m2LfgVbIFAlzF2m0CGwMFCQHhM4AFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AA
- CgkQ6Y4m2LfgVbJ9mwD/YpSeQ5F9gpvKFS5Bs5w1Bw7zTOfO7zJQrh9NzDbWtd0BAOSGr/i5
- zJer2pAjwambsyU0bhgHNy9IDQ7AGnidIyMHuDgEXMXabRIKKwYBBAGXVQEFAQEHQEBwYuBK
- iJPJEDtS6hbLgcDSUSbfUNA2rGp3TJ1G+7EqAwEIB4h+BBgWCAAmFiEEG/v8wt9bD9+AxsV/
- 6Y4m2LfgVbIFAlzF2m0CGwwFCQHhM4AACgkQ6Y4m2LfgVbJ2kwEAlJj1z3zRJm3mmi6N81by
- nuwAxk3qcKa67WX2/F3C4soA/iwVuPMnx5RWaoX3i2eKXVNzNwzvTFfeGKxfQBOzMocM
-Message-ID: <80e2d001-eee2-3a61-9090-c4fe87c2b01a@metricspace.net>
-Date: Sat, 8 Jun 2019 19:19:26 -0400
-User-Agent: Mozilla/5.0 (X11; FreeBSD amd64; rv:60.0) Gecko/20100101
- Thunderbird/60.7.0
+ (envelope-from <sslayer@gmx.de>) id 1haHIL-0006e8-Dn
+ for grub-devel@gnu.org; Mon, 10 Jun 2019 06:12:55 -0400
+Received: from mout.gmx.net ([212.227.17.21]:38451)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <sslayer@gmx.de>) id 1haHIF-0006X0-Ka
+ for grub-devel@gnu.org; Mon, 10 Jun 2019 06:12:49 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1560161561;
+ bh=paqB2YQL1RId3TI6EAs2wEUp1QQD9RHALUiJU14YCLU=;
+ h=X-UI-Sender-Class:From:To:Subject:Date;
+ b=TBFWEwv2wT95H38GMZuyM4Mb+dhlefRkU9j75eGructZoPc1aLaW3+Axb8kFM7o6o
+ lGc5ikSPDCr/nt7z7NlQLcwymDNdHOpxwiPJ3K287RGirQV6PxjcjHKK9Y4dxLTDMY
+ gUH0lBC4fR7hj168ssMKzF8i45vc/ViqeALT6T/k=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from [185.53.157.182] ([185.53.157.182]) by web-mail.gmx.net
+ (3c-app-gmx-bs78.server.lan [172.19.170.226]) (via HTTP); Mon, 10 Jun 2019
+ 12:12:41 +0200
 MIME-Version: 1.0
-In-Reply-To: <2393a5a6-5452-c82e-c0dd-5ba97e76d9c3@metricspace.net>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="AjL6CCjEAihxLdJmQP7naDbmK5BsyVnQA"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2001:470:1f11:617::107
+Message-ID: <trinity-aecb0855-409c-49d1-88b6-e385a7165fa2-1560161561623@3c-app-gmx-bs78>
+From: "Steffen Sobiech" <sslayer@gmx.de>
+To: grub-devel@gnu.org
+Subject: APFS support
+Content-Type: text/html; charset=UTF-8
+Date: Mon, 10 Jun 2019 12:12:41 +0200
+Importance: normal
+Sensitivity: Normal
+X-Priority: 3
+X-Provags-ID: V03:K1:fi7cidyuTLRDuSZI7O7YcQZFp/u/O1uaGpA2nhevFDkepJpxU24BTVS7QrObF8ZLJ58RT
+ OROXfoX3rMa4tvJctuLvgCbCxYMZ81DKBzb2JAAeCdZTMJgg3OKhbTJm0ohOVi3X/Cfu7k0SN/Jg
+ BMSmC1G+E1uYwT9+D1SiA6AugKQw3YpcXDc/AiVT9oLDVm+LRjbbdsSlsrQMC2lYY3HOguyhboTK
+ eUlCugoQNokd7LgDetL+3ZYebLTYh6p6l7CUJY4AfCeP5K11ilxwyX0Hu5dCE3GElYB+gW88h6dm
+ IM=
+X-UI-Out-Filterresults: notjunk:1;V03:K0:SB6msE47C1k=:0YjcXepmkwLgzLCpsF6lZ9
+ X+Aufntq0Bb4vrBN6qV6xtS9x0oh/stH0oTNcSDpbYVoG7posC2BfGMLbyZM2eElySSHilEm5
+ 6abp5pyb8uCFk6kL1qpMwzXZVHhpduOyLjvTrfnqyXMf2ihypMGQj0RsKOviMLOUQpG9NOL3I
+ 4WORQcvYLYMqbNMpZ4zAQqcv6mhUjKi3nEOwtrXgfqyLP8jkXIF2BHXpCVDa11tElLQc/fLlL
+ 9KByDNGLSwG8LEIfUF6+7nd/nu0ZUf/m8QWxqKqdiSjsqkFo1K6Ox5GU9Z7Jg/YTb8VB7vrl2
+ vYySLMHlTtD3yK+t4ZLmEzh/dzBa4jMC+U8LEE4ez0m3XGY0lRsWkpYrq4d9V3HnybhAotgtW
+ ccZgADW39ePmvZh2A5tgdcU9y34qwKNQNc5zqxDlFATSBHmg2eulsOWCNceAYU52zCDP9jL20
+ 7/RFg+1tFzCzrLfJ5RJTWUwCC1XfU0cNESVFNFIF5WhoGny0F/Hw70ikBmMYq7/9Eb+ciiUA7
+ wYG1FH90qb+CLmbbGujgmHD0s8C7VAtBYwSWmZEqFTiV2sduj2YE5QEvltGgTj5KvNDnMMV03
+ +ghW/yo9WeI3Ll8ZAlj4raq4A6iymTKeqTSFR9fiyvk2wxStDY3qoqhA==
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 212.227.17.21
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -57,48 +61,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Jun 2019 23:19:31 -0000
+X-List-Received-Date: Mon, 10 Jun 2019 10:12:56 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---AjL6CCjEAihxLdJmQP7naDbmK5BsyVnQA
-Content-Type: multipart/mixed; boundary="MWsVRooq0endRf1LqsLfaRUogmJ9PuH5i";
- protected-headers="v1"
-From: Eric McCorkle <eric@metricspace.net>
-To: grub-devel@gnu.org
-Message-ID: <80e2d001-eee2-3a61-9090-c4fe87c2b01a@metricspace.net>
-Subject: Re: FreeBSD port work
-References: <da0b5dcc-8365-6698-3024-eaec4e794e5f@metricspace.net>
- <20190603100504.arsbmwrwiofoy5mk@bivouac.eciton.net>
- <2393a5a6-5452-c82e-c0dd-5ba97e76d9c3@metricspace.net>
-In-Reply-To: <2393a5a6-5452-c82e-c0dd-5ba97e76d9c3@metricspace.net>
+<html><head></head><body><div style="font-family: Verdana;font-size: 12.0px;"><div>Hi all,</div>
 
---MWsVRooq0endRf1LqsLfaRUogmJ9PuH5i
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
+<div>&nbsp;</div>
 
-On 6/8/19 8:53 AM, Eric McCorkle wrote:
+<div>is there anything planned to add support for Apple&#39;s APFS file system to grub2?</div>
 
-> Basically, you have to treat R_X86_64_PLT32 linker symbols as R_X86_64_=
-32.
+<div>&nbsp;</div>
 
-I'm sorry, I meant R_X86_64_PC32.
+<div>Best Regards</div>
 
+<div>Steffen</div>
 
---MWsVRooq0endRf1LqsLfaRUogmJ9PuH5i--
-
---AjL6CCjEAihxLdJmQP7naDbmK5BsyVnQA
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEARYIAB0WIQQb+/zC31sP34DGxX/pjibYt+BVsgUCXPxCfgAKCRDpjibYt+BV
-stDkAP99z7hyBDYlDIH2PEJxGLR8b6ElzGczTfSeI6Vvip7AtwD+Mm4TYDiQQNgQ
-H+9KWAUkbxI+ocgYNqhDQk5E0CLI0AU=
-=25CD
------END PGP SIGNATURE-----
-
---AjL6CCjEAihxLdJmQP7naDbmK5BsyVnQA--
+<div>&nbsp;</div></div></body></html>
 
