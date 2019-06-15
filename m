@@ -1,44 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hc1lO-0005gx-8l
-	for mharc-grub-devel@gnu.org; Sat, 15 Jun 2019 02:02:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57673)
+	id 1hc44s-0003X8-Rz
+	for mharc-grub-devel@gnu.org; Sat, 15 Jun 2019 04:30:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52441)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <pelzflorian@pelzflorian.de>) id 1hc1lL-0005gb-De
- for grub-devel@gnu.org; Sat, 15 Jun 2019 02:02:04 -0400
+ (envelope-from <scdbackup@gmx.net>) id 1hc44q-0003T9-M4
+ for grub-devel@gnu.org; Sat, 15 Jun 2019 04:30:21 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <pelzflorian@pelzflorian.de>) id 1hc1lK-00017Y-9R
- for grub-devel@gnu.org; Sat, 15 Jun 2019 02:02:03 -0400
-Received: from pelzflorian.de ([5.45.111.108]:34050 helo=mail.pelzflorian.de)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <pelzflorian@pelzflorian.de>)
- id 1hc1lJ-00015O-IK
- for grub-devel@gnu.org; Sat, 15 Jun 2019 02:02:01 -0400
-Received: from pelzflorian.localdomain (unknown [5.45.111.108])
- by mail.pelzflorian.de (Postfix) with ESMTPSA id C886F36007F
- for <grub-devel@gnu.org>; Sat, 15 Jun 2019 08:01:58 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=pelzflorian.de;
- s=mail; t=1560578518;
- bh=bh4p58SDoegOqEYa7+R1WIQnXmLly9fR074u7z1kWlk=;
- h=Date:From:To:Subject:References:In-Reply-To;
- b=daiAh1BS5GUVXUf8/aM1ZPfUHF7DOlCJFB0vEixArk2L3UaFmMZGUE19zmd//cIBO
- cboNCViShBdOt5yuzB90XW1d1pWdPDGMQFYQ8x1zrZAttal09UfhcGchIjpGbDqO4+
- AEahEY6gbPS8exPOVe0UXM96J8Mo1OdwoVtEKR/Q=
-Date: Sat, 15 Jun 2019 08:01:58 +0200
-From: "pelzflorian (Florian Pelz)" <pelzflorian@pelzflorian.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub-mkrescue: Problem with MBR partition table at start of EFI
- partition
-Message-ID: <20190615060158.eprrbbfsifx5m2ux@pelzflorian.localdomain>
-References: <20190520123555.qvmguvdqygefujbz@tomti.i.net-space.pl>
- <6703675778695817334@scdbackup.webframe.org>
- <CAJCQCtTp3WZBDU5Sb+xH3pi9YApgSVwQ3eRH5JzBK0j5_f043w@mail.gmail.com>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAJCQCtTp3WZBDU5Sb+xH3pi9YApgSVwQ3eRH5JzBK0j5_f043w@mail.gmail.com>
-User-Agent: NeoMutt/20180716
+ (envelope-from <scdbackup@gmx.net>) id 1hc44p-0007pf-Io
+ for grub-devel@gnu.org; Sat, 15 Jun 2019 04:30:20 -0400
+Received: from mout.gmx.net ([212.227.15.19]:33747)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1hc44p-0007n7-9d
+ for grub-devel@gnu.org; Sat, 15 Jun 2019 04:30:19 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1560587416;
+ bh=oangNKkSqMCfP5YR5wEXeIIjDrzYTh+TDdXtFebG/K0=;
+ h=X-UI-Sender-Class:Date:From:To:Subject;
+ b=gOb+glG42ScTr6QjdtT+PxwbKsWX+JoxMo2nVVUsb+EUeWkT979g/3vZAX9MhTkqL
+ LBPJHoSBkwvfPzgquRVQsExwD+DtEjNL7Uc66EC6sgVm6clzuKMbmF9M/QPOxs+wMW
+ mkPII6nulnBfRYOoQAPNs6g2eVuGga1bNGLaqcP8=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([84.179.239.28]) by mail.gmx.com
+ (mrgmx004 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1MMobO-1hsd1Y0kVA-00InkG for <grub-devel@gnu.org>; Sat, 15 Jun 2019 10:30:16
+ +0200
+Date: Sat, 15 Jun 2019 10:30:11 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Problem to reply to an off-list mail of Daniel Kiper
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <91686984518871048524@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:mEzqDWXts1QydEPFOzOaKQGeXTjUaOnk+hmdjI8mMSGsfgFDNHv
+ Lf8k+kk30TqTSni8Hi0vsHG2t1UKu6viGXB5PjWt49iNLd9MogbrdJXBD5fm38PgKAzzcLK
+ PkOF6HfYth5RIE0TV73ydvXHeXuz5LYkch8uu1Tlkg2UnZKsvmDI3/VZN3w46tsi6GXCvvr
+ FdmPMHEvaLrUXE96bAxoA==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:XC6PW5ueaTo=:7zq1R4JKA0yUnIBLWOcbIR
+ np1fKyYyupnbBtLxsLmgo5x64jShktx7ngDrnAWdQ0ev7Bg1WuRGPtmoaW2gv5o0cn2PRg0M9
+ 9u+wU9pwRLaKqsf0biHKQgnMLdqAJYbdP9uUG8fJCJJoBUAYu2g1j5c1XQhWDFLkqnKSaM8vh
+ uhgwWjV9Hg5acZD22cVRP/Z+QKatz1AFsht/vsyH4jP3hA2YIH+ViK2HovvwwIwkA//8qezbx
+ nWN0zuOawm0enA6Bxn0RtFnD8xzKqiwzETY71QYHWkNMKM6u/uckGGvApLFTAfp3wPpoRrb6A
+ qTLzUx0twyDa/wZbtcP51tjqN41T8l15MCzfNvvCUhw5+baU0SKaC7IHb+gbKJLlV+UBdGRm9
+ pZR3DT7sLomOP9pOxm0JkwTntd8+4Jl5jI6i82TS9kqpgsoXdl5m48hpi4PQbpHoM8H28kdVQ
+ wSUeHwDHNeVgPW8Ir4cIIya1QSWoGNVViku00UyE6kp2MGUprc20/xDo2YrsgyttK49e3TQpN
+ xsVQ1qs5ElOVMvBt8rlyctOhz1Ax3mOAC2stHVabD392QUubJ1QmDuISC8jvsg7mF+x9KbalN
+ QDSB4Xrz5nysagai23q4/LUfY08ig8Pvue97V5j+Xyog+C87ivlInI7EJoO0yswQqS+YAfyS8
+ scazsqZhpxKp7Mf1s5eiVP6KESd7AVCR/WNqUUY+pnQ0XfZl7o5sYECe92tKerR+OUPkTbI2r
+ lVEYRM549uwitEAuMBxzb+aaUyvzfTE5oTxHk8IDQUJ3NNRHWCY7P2EZW/Mmgteopvo92uKg5
+ 81abyTi9Rog+KrXt5vSdastHD3s9MA9WC6HZrpxWzTmPIbqoa3L8KjfuL7QfHE3ACriUhU1b0
+ D6J+09QyE+k0KRJnVDz7Mhw7GnjgOuaaU8AaeC/u/U7Ef+q0xAw59fBMjR2wrjiAsZ3yOMFah
+ v1I9E0LNfAl9YsEWKUnnQiUDIWvFDcS2sPhNzZw+jaAAaA9Es5EBK
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 5.45.111.108
+X-Received-From: 212.227.15.19
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -50,24 +62,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 15 Jun 2019 06:02:04 -0000
+X-List-Received-Date: Sat, 15 Jun 2019 08:30:21 -0000
 
-On Fri, Jun 14, 2019 at 06:15:00PM -0600, Chris Murphy wrote:
-> I would not be surprised if there are either bugs or intentional
-> oddity with the firmware in Apple hardware. Only recently is it based
-> on UEFI 2.x, for a long time it was based on Intel EFI 1.10 with a lot
-> of Apple only stuff added on top of that. It would not at all surprise
-> me if much of this is non-standard, not documented, and varies from
-> model to model. In fact it would not surprise me if it varied quite a
-> lot based on firmware revision for the same model.
->
+Hi,
 
-The changes recommended by Thomas Schmitt not only made the iso image
-created by grub-mkrescue work for my Mid 2010 Macbook Pro, they also
-made it work on a Late 2009 iMac (irrelevant details see
-<https://bugs.gnu.org/35856>).  It appears post-2010 Macs boot all
-grub-mkrescue iso images without issue.
+@Daniel Kiper:
+I am trying to answer your mail from yesterday.
+  (Offlist) Re: grub-mkrescue: Problem with MBR partition table at
+  start of EFI partition
 
-Regards,
-Florian
+But my mail provider's server forwards to me this rejection:
+
+  dkiper@net-space.pl:
+  SMTP error from remote server for MAIL FROM command, host:
+  dibed.net-space.pl (84.10.22.86) reason: 553 5.7.1 Hello [212.227.17.20],
+  for MAIL FROM address <scdbackup@gmx.net>
+   access is denied by the policy analysis functions.
+
+Shall i answer to this list instead ?
+
+
+Have a nice day :)
+
+Thomas
+
 
