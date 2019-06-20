@@ -1,71 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hdkJd-00063P-6u
-	for mharc-grub-devel@gnu.org; Wed, 19 Jun 2019 19:48:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54166)
+	id 1hdsjI-0007dO-3h
+	for mharc-grub-devel@gnu.org; Thu, 20 Jun 2019 04:47:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35918)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <eric.snowberg@oracle.com>) id 1hdkJY-000546-0S
- for grub-devel@gnu.org; Wed, 19 Jun 2019 19:48:31 -0400
+ (envelope-from <scdbackup@gmx.net>) id 1hdsjF-0006s8-7u
+ for grub-devel@gnu.org; Thu, 20 Jun 2019 04:47:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <eric.snowberg@oracle.com>) id 1hdk5L-00011o-Qx
- for grub-devel@gnu.org; Wed, 19 Jun 2019 19:33:51 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:58298)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <eric.snowberg@oracle.com>)
- id 1hdk5L-0000si-H6
- for grub-devel@gnu.org; Wed, 19 Jun 2019 19:33:47 -0400
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
- by userp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x5JNTJhY054513
- for <grub-devel@gnu.org>; Wed, 19 Jun 2019 23:33:41 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=from : to : cc :
- subject : date : message-id; s=corp-2018-07-02;
- bh=BafU0wmH5eGl7Xgg7BmSuFwQF5FphkuaW4dVI1r/Cl4=;
- b=tfX1SZjzkXsILebboz57pAZu8h+BHMps9RKZnUEjle8b98je3plswyineQQyd4V2uRzr
- TdrudIvjzEjuVzpjx9yyf3lkVRmzADVRBM6E/fSAkrpLLIdGB9LRvjTErn3oVFS/lF31
- ngjqcydGS5q5Jcjb4DgFaAmi4FOPVYiZWEjcJwR55cEx9MadMNHiZks3uz9hGFSGsV40
- gywsUjXyfO6xPcyDZCIWeEe94BwJA25XEh70hxUnpNVBu1EJzdHt8zgLJsvguYKc43fB
- eaRfCLFIv2FxMJ18YqAZLjy+8dxr1Svckf0TRbNFbUm8bd57Grf3ygcJDYMvKx32UUV+ /Q== 
-Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by userp2130.oracle.com with ESMTP id 2t7809e3r1-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Wed, 19 Jun 2019 23:33:41 +0000
-Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x5JNXMAi006979
- for <grub-devel@gnu.org>; Wed, 19 Jun 2019 23:33:40 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
- by aserp3030.oracle.com with ESMTP id 2t7rdww8vf-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
- for <grub-devel@gnu.org>; Wed, 19 Jun 2019 23:33:40 +0000
-Received: from abhmp0011.oracle.com (abhmp0011.oracle.com [141.146.116.17])
- by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x5JNXbwf032679
- for <grub-devel@gnu.org>; Wed, 19 Jun 2019 23:33:40 GMT
-Received: from localhost.us.oracle.com (/10.147.27.110)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Wed, 19 Jun 2019 16:33:37 -0700
-From: Eric Snowberg <eric.snowberg@oracle.com>
+ (envelope-from <scdbackup@gmx.net>) id 1hdsYh-0008EN-DC
+ for grub-devel@gnu.org; Thu, 20 Jun 2019 04:36:40 -0400
+Received: from mout.gmx.net ([212.227.15.18]:36985)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1hdsYh-0008CT-0R
+ for grub-devel@gnu.org; Thu, 20 Jun 2019 04:36:39 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1561019794;
+ bh=9RZ1pKEZ/YfYgRyD4TmH5DMyBo0CXECpqhHnCu0Y/Gg=;
+ h=X-UI-Sender-Class:Date:From:To:Subject;
+ b=ELvVfXPmH//v1s3TNSEmPwEGk96Uo83VB1WhMfJxOO3D4PzFMqZz8GFiRo7erbKrA
+ hbZKd47Zu59xSa74Hsexj2catzWyggfj2MpbHTXfX5+9fBuUwzhI+fCF047iQTWSvj
+ 55dLPoy/e8VC4JcAB365nNqmbCAc3NT6Z1xOagII=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([84.179.239.28]) by mail.gmx.com
+ (mrgmx003 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 0Lymoh-1iiGak3jgl-016Bjf for <grub-devel@gnu.org>; Thu, 20 Jun 2019 10:36:33
+ +0200
+Date: Thu, 20 Jun 2019 10:36:42 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
 To: grub-devel@gnu.org
-Cc: daniel.kiper@oracle.com, eric.snowberg@oracle.com
-Subject: [PATCH] docs: bootstrap changes required for older distros
-Date: Wed, 19 Jun 2019 17:13:23 -0600
-Message-Id: <1560986003-45432-1-git-send-email-eric.snowberg@oracle.com>
-X-Mailer: git-send-email 1.8.3.1
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9293
- signatures=668687
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=1
- malwarescore=0
- phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
- adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.0.1-1810050000 definitions=main-1906190191
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9293
- signatures=668687
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
- priorityscore=1501 malwarescore=0
- suspectscore=1 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
- lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999 adultscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1810050000
- definitions=main-1906190191
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.86
+Subject: [PATCH] docs: workaround for grub-mkrescue with older MacBooks
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Message-Id: <12458699297446906318@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:ULRi6nacaFn2ZhRy3wWX4UvDrdqAJ+MzNjK2DgeMeLWFF8c+vnB
+ h0hjEicc1SPn2c7VG5QP1AoW8yWM9t9Miswv1TWifcFa2yYyC08X49zDOavtqc6eNI8P0Lt
+ 6xup3GAErVgTllswqOWfjnn+YcrKlxQuk/Bisc0MwHEEsswWaSYMuohBmYcW4HD7y8AlDqx
+ 1Vlk/2Wf/kL33KxY3yL/w==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:dMq1KY1TxoA=:ObeMP5LI2gt2DnJx2IngyY
+ kZu20QXMyTkpuixGpjtSanVgHAsUIVb34hgiIRJGsz+t1W27P6uvg34k4Y+0A+nALakUtwVNW
+ yPI9d6xdigSJGHAU8KVuFr6BaUtReoiCrV2lIVF+vGnDolKslATCbvsdn/Rn0mdsqrglvaqn/
+ h4LWMCJQ/YJj/sOOy8abznlQSB54okMegIJ0XIrRlHRPUyYUgzYcrRaefcUZ/I2o3tc6APtk+
+ OqGGAlmLs0AhWhT8xC+iK+w/nNB0qUDDcLMGgJ8tElkDA6+P6czBrZki5H6dI59etOi0e6lcq
+ LvMTBisvX5hi/Vir7EPxneD/QtLDCRAxtzrsOdOrZI9WPpmMVyZmPOlp9Vt9KtD0kwMNox8Vx
+ F4pzDxXf3WUsuwms24dba7cTQxKv6yAZ9G0i8eQPAiXjaA3e0Aqq6XwA9LNFVDi+ZmhYLCHts
+ HvmV09ao2Oj9Zk+ECmX8dAHTVAxWFNdOtTPqYFSaSpguDHT2B6GVgF4xAN3hqp0Lnu2YmvaGS
+ M9yBQV04IGHN4m5+xyUMHnIKKkFqo82vCnlQ9bqn46oVkuWIzPaIG/1aWa50ARrpuW9HfwBhp
+ RQq3wc5BwFt6hEAQmuzdMXEpMGLNYwXrEDwec/r8tzIjSX9MYi/k4yA5wlgStu9bpkTsLlp9K
+ S+Tjj+MRMENmdfvvF2ZIXkU+LwGKYuechBkb9Ju19zOx6SQzOlajUdjZabLnWfx4plYxb7v9U
+ +b9q5usZMGZ7BdyUgVMYmWb1MIuDgvSV8X30qBbhei66m1tVNpRNfLF+L0ft7zwR7IeHuIaQi
+ FKWWT6WJjHKfGx4v6faQ68y8L+JmeBVG05vjXF2owsc/tHHRMlt8y3pPIBbx+c6Jkz95iCBRm
+ SDKZ02/1/io4Xkx2dmOvfESYl8fu+lG/D0Xm4Wr0AnMsF1ZrMKfhPE8qz79HeuIHXSplzwM+1
+ pRNALJ296ytI6qzd6LhkkOpUq2eR8tDXdWThjkpt7Af5q6CM0hOK4
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 212.227.15.18
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -77,62 +63,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Jun 2019 23:48:32 -0000
+X-List-Received-Date: Thu, 20 Jun 2019 08:47:34 -0000
 
-Some older distros do not contain gettext 0.18. Document the workaround
-to use the bootstrap utility on these systems.
 
-Signed-off-by: Eric Snowberg <eric.snowberg@oracle.com>
----
- docs/grub-dev.texi | 34 ++++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+Description of the workaround for firmware of older MacBooks which
+stalls with a grub-mkrescue ISO image for platform "x86_64-efi" on
+a USB stick.
 
-diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-index 862a677..2945877 100644
---- a/docs/grub-dev.texi
-+++ b/docs/grub-dev.texi
-@@ -511,6 +511,40 @@ To add a new Gnulib module or remove one that is no longer needed, change
- @code{gnulib_modules} in @file{bootstrap.conf}.  Again, run @kbd{./bootstrap}
- and whatever else you need to make sure it works.
- 
-+Bootstrapping from an older distribution containing gettext version < 0.18.3, 
-+will require a patch similar to this to be applied first before running the 
-+@command{./bootstrap} utility:
+Signed-off-by: Thomas Schmitt <scdbackup@gmx.net>
+=2D--
+
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 308b250..a9b38e9 100644
+=2D-- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -6131,6 +6131,7 @@ Required files are:
+
+ @menu
+ * GRUB only offers a rescue shell::
++* Firmware stalls instead of booting GRUB::
+ @end menu
+
+
+@@ -6201,6 +6202,17 @@ support has not yet been added to GRUB.
+ @end itemize
+
+
++@node Firmware stalls instead of booting GRUB
++@section Firmware stalls instead of booting GRUB
 +
-+@example
-+diff --git a/bootstrap.conf b/bootstrap.conf
-+index 988dda0..a3193a9 100644
-+--- a/bootstrap.conf
-++++ b/bootstrap.conf
-+@@ -67,7 +67,7 @@ SKIP_PO=t
-+buildreq="\
-+autoconf   2.63
-+automake   1.11
-+-gettext    0.18.3
-++gettext    0.17
-+git        1.5.5
-+tar        -
-+"
-+diff --git a/configure.ac b/configure.ac
-+index 08b518f..99f5b36 100644
-+--- a/configure.ac
-++++ b/configure.ac
-+@@ -362,7 +362,7 @@ AC_CHECK_PROG(HAVE_CXX, $CXX, yes, no)
++The EFI implementation of some older MacBook laptops stalls when it gets
++presented a grub-mkrescue ISO image for platform "x86_64-efi" on a
++USB stick. Affected are models of year 2010 or earlier.
++Workaround is to zeroize the bytes 446 to 461 of the EFI partition, where
++mformat has put a partition table entry which claims partition start at
++block 0. This change will not hamper bootability on other machines.
 +
-+AC_GNU_SOURCE
-+AM_GNU_GETTEXT([external])
-+-AM_GNU_GETTEXT_VERSION([0.18.3])
-++AM_GNU_GETTEXT_VERSION([0.17])
-+AC_SYS_LARGEFILE
 +
-+# Identify characteristics of the host architecture.
-+
-+@end example
-+
- @node Porting
- @chapter Porting
- 
--- 
-1.8.3.1
+ @node Invoking grub-install
+ @chapter Invoking grub-install
 
 
