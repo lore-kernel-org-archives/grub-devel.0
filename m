@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hjW9u-0008Sd-Nl
-	for mharc-grub-devel@gnu.org; Fri, 05 Jul 2019 17:54:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51578)
+	id 1hjWIx-0001n8-JO
+	for mharc-grub-devel@gnu.org; Fri, 05 Jul 2019 18:03:43 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52941)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <dkiper@net-space.pl>) id 1hjW9r-0008O4-OV
- for grub-devel@gnu.org; Fri, 05 Jul 2019 17:54:20 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1hjWIv-0001mM-Ki
+ for grub-devel@gnu.org; Fri, 05 Jul 2019 18:03:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1hjW9p-0001Ch-AC
- for grub-devel@gnu.org; Fri, 05 Jul 2019 17:54:19 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:48609)
+ (envelope-from <dkiper@net-space.pl>) id 1hjWIu-0005Zj-MI
+ for grub-devel@gnu.org; Fri, 05 Jul 2019 18:03:41 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:48648)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hjW9m-00019l-4H
- for grub-devel@gnu.org; Fri, 05 Jul 2019 17:54:15 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:38570 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hjWIu-0005Z5-BY
+ for grub-devel@gnu.org; Fri, 05 Jul 2019 18:03:40 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:38600 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1914276AbfGEVyI (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 5 Jul 2019 23:54:08 +0200
+ id S1914265AbfGEWDh convert rfc822-to-quoted-printable (ORCPT
+ <rfc822;grub-devel@gnu.org>); Sat, 6 Jul 2019 00:03:37 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 5 Jul 2019 23:54:06 +0200
+Date: Sat, 6 Jul 2019 00:03:33 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: grub-devel@gnu.org
-Subject: Re: GRUB 2.04 release
-Message-ID: <20190705215406.uhravo2eyogfim4d@tomti.i.net-space.pl>
-References: <20190705101240.ktv37pjwb2pkbmc5@tomti.i.net-space.pl>
+To: David Michael <fedora.dm0@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] generic/blocklist: Fix flag name
+Message-ID: <20190705220333.glk3mm3hr6yzr5xx@tomti.i.net-space.pl>
+References: <87bly8r9fs.fsf@gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="7xuw3wzbfmsglndj"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20190705101240.ktv37pjwb2pkbmc5@tomti.i.net-space.pl>
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+In-Reply-To: <87bly8r9fs.fsf@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 84.10.22.86
@@ -43,66 +44,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Jul 2019 21:54:21 -0000
+X-List-Received-Date: Fri, 05 Jul 2019 22:03:42 -0000
 
+On Fri, Jul 05, 2019 at 07:45:59AM -0400, David Michael wrote:
+> Signed-off-by: David Michael <fedora.dm0@gmail.com>
+> ---
+>
+> Hi,
+>
+> I tried to test the new release and hit this build failure:
+>
+> In file included from ../grub-core/osdep/blocklist.c:6:0:
+> ../grub-core/osdep/generic/blocklist.c: In function =E2=80=98grub_ins=
+tall_get_blocklist=E2=80=99:
+> ../grub-core/osdep/generic/blocklist.c:62:67: error: =E2=80=98FILE_TY=
+PE_NO_DECOMPRESS=E2=80=99 undeclared (first use in this function); did =
+you mean =E2=80=98GRUB_FILE_TYPE_NO_DECOMPRESS=E2=80=99?
+>        file =3D grub_file_open (core_path_dev, GRUB_FILE_TYPE_NONE | =
+=46ILE_TYPE_NO_DECOMPRESS);
+>                                                                    ^~=
+~~~~~~~~~~~~~~~~~~~~~
+>                                                                    GR=
+UB_FILE_TYPE_NO_DECOMPRESS
+> ../grub-core/osdep/generic/blocklist.c:62:67: note: each undeclared i=
+dentifier is reported only once for each function it appears in
+>
+> It seems to be fixed by this change.  Can it be applied for the next =
+release?
 
---7xuw3wzbfmsglndj
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-
-On Fri, Jul 05, 2019 at 12:12:40PM +0200, Daniel Kiper wrote:
-> Hi all,
->
-> GRUB maintainers are proud to announce GRUB 2.04 that has been just released.
-> You can find list of new features and major fixes since release 2.02 in the
-> NEWS file.
->
-> We would like to thank all the people who have contributed to the project.
->
-> The tarball is available at https://ftp.gnu.org/gnu/grub/grub-2.04.tar.xz
-> and its signature at https://ftp.gnu.org/gnu/grub/grub-2.04.tar.xz.sig
->
-> Release is signed with the following fingerprint:
->   BE5C 2320 9ACD DACE B20D  B0A2 8C81 89F1 988C 2166
->
-> It's also available as a signed grub-2.04 tag in official git repository.
->
-> If you do not have xz support alternatively you may consider file
-> https://ftp.gnu.org/gnu/grub/grub-2.04.tar.gz and its signature at
-> https://ftp.gnu.org/gnu/grub/grub-2.04.tar.gz.sig
->
-> If you want a binary version for Windows (i386-pc, i386-efi and x86_64-efi
-> flavors) it is available under https://ftp.gnu.org/gnu/grub/grub-2.04-for-windows.zip
-> and its signature at https://ftp.gnu.org/gnu/grub/grub-2.04-for-windows.zip.sig
-
-I have just added GRUB2 Developers Manual to the
-https://www.gnu.org/software/grub/grub-documentation.html
-and updated the rest of the documentation. And also did
-some minor changes at the GRUB web page, e.g. http:// -> https://
-
-Have a nice weekend,
+Hmmm... How come? Several people at least build tested GRUB before
+release and this did not surface. Could you tell us which options you
+use with configure script? Anyway, patch LGTM but I want to know why th=
+e
+breakage did not appeared earlier.
 
 Daniel
-
---7xuw3wzbfmsglndj
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEvlwjIJrN2s6yDbCijIGJ8ZiMIWYFAl0fxvMACgkQjIGJ8ZiM
-IWbIYg//ese6MBG1tFjY/l/BJteVIM1eICWgGgck0OO/zK0TMrxzTd2gaXLF2l2P
-zzNvpblgSInPD6dmE/5wi1NKkocvb5k8xXcsFrg42Vqvolj8+fGqEISlObBJVWBo
-5S2BLrxBqOvLMHz0xe2QMmOlggqGRzQGTuwabCLmNuGU286N37Kgz3qi1OGYjYSS
-q+QlZn475vGP2wK+IOWb4nRa2H+KD4A23nTH+peu0FHVQkZ0HvfkzHqC4T1HaCIa
-RiG+TCAtoDqIpKAujcJs+qv6xPsuMFGYSNro7OJAss9qqP36VHQy5yNSAY+ffn7C
-F3MqQOhcV6g49W2uuXFptOXaFlf3Aa1tA7jW1/WLq3AZ8XfQ3rW+kr6mRefhMyvX
-ma8e9LAxM/KOdkK5qd2B44ghLoIdU2NtDajpwA2TZkR8DLIXePCJP7208nzPVhor
-nP6S4NlQGjmgDarBZFCdi/7vU8UUP37bmN6FqnIHHSjDj+sWh9bjFhhsqKmyqAOi
-mH+YDR8Oe5oo5vSxmKwwlPqja8mC+r5zi8bqlN5nIDQ4Wsg8YQwazq6Rb/m34vw2
-nna8Bg3hiVEexP/3N69DYu1U5qgRKxLrlcSTRcqqdBagZFD7saikjtOBbzqAPtb6
-ht4KykGwGyVbZJMAcXCPaQu0hlBNIf20fgSOepn6g4BjEYtiwxA=
-=srUe
------END PGP SIGNATURE-----
-
---7xuw3wzbfmsglndj--
 
