@@ -1,66 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hjigy-0002OL-0H
-	for mharc-grub-devel@gnu.org; Sat, 06 Jul 2019 07:17:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51975)
+	id 1hjimw-0006s1-3Z
+	for mharc-grub-devel@gnu.org; Sat, 06 Jul 2019 07:23:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53233)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <leif.lindholm@linaro.org>) id 1hjigv-0002OF-Tf
- for grub-devel@gnu.org; Sat, 06 Jul 2019 07:17:19 -0400
+ (envelope-from <leif.lindholm@linaro.org>) id 1hjimp-0006pO-Ud
+ for grub-devel@gnu.org; Sat, 06 Jul 2019 07:23:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <leif.lindholm@linaro.org>) id 1hjigu-0004cl-Pb
- for grub-devel@gnu.org; Sat, 06 Jul 2019 07:17:17 -0400
-Received: from mail-wm1-x342.google.com ([2a00:1450:4864:20::342]:52498)
+ (envelope-from <leif.lindholm@linaro.org>) id 1hjimo-0008OM-OJ
+ for grub-devel@gnu.org; Sat, 06 Jul 2019 07:23:23 -0400
+Received: from mail-wr1-x442.google.com ([2a00:1450:4864:20::442]:38419)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
  (Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
- id 1hjigu-0004c7-Hs
- for grub-devel@gnu.org; Sat, 06 Jul 2019 07:17:16 -0400
-Received: by mail-wm1-x342.google.com with SMTP id s3so11443503wms.2
- for <grub-devel@gnu.org>; Sat, 06 Jul 2019 04:17:16 -0700 (PDT)
+ id 1hjimo-0008NN-Fs
+ for grub-devel@gnu.org; Sat, 06 Jul 2019 07:23:22 -0400
+Received: by mail-wr1-x442.google.com with SMTP id g17so2149149wrr.5
+ for <grub-devel@gnu.org>; Sat, 06 Jul 2019 04:23:20 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
  h=date:from:to:cc:subject:message-id:references:mime-version
  :content-disposition:in-reply-to:user-agent;
- bh=LlcWHPw0iCis475gumHACj9nsravrPZ62kfz0gJTKzs=;
- b=ad7EggH3z79tg21czG4R73JLjJOFNoYYSrAeRt4Ne5zZLuiPBsOuTZ0fQxAcRv8Y0v
- mtRrR7bIR3g3h4PvYffVh3/IwVsk7a4Ryd+SnRm0pilTG9CmKFm2jERXyw7FcrwQFKQB
- gtsLmVDIiEDdTz9SBPJhe2+PomEE827NbBRPBbAgSLVNOZJl6OJ4EVNOMW/iK55x1ZyU
- rqPABQB6WU33ZL0V8kfQWQqd8UXwyuwIsdKcRJw1pBs2Pu0GO4x8cPe0oRwz+Wknw7my
- vIlbfTH2OWKmKqfN2EJ0A/G5yGUf5v9Q50eeY0bz1HIVje2UkNH4bCGmXT1ncKgfauna
- QpOg==
+ bh=n5Y39x0eObnghugo79zow5GqT7Q314k7OP18+2iZkcE=;
+ b=Q3AfNewBtiMsJDxgpCGIlKXnMfVH2VUBKyh/mcGGINzD+SF64uWKBl8jy7hoi/VExq
+ 7nutk1QBWH34SIwr3U7MmB2cA2sQ469XDJpytPMHTRIxVjPAsrHxZ7iFheXq+Wg3vfP3
+ ZRUQCp9LbO2UgkOypiZ+yihl3fbjUMTOxovD04LUF9yGbN2kp4TCfFdMQE70UfFuSigB
+ +DjFVPI1I9NvStSU9L+Ui0qVR1cW9P8K7f7MMNcgtllJLPFckM8bFoDWKIZ5Q5vfX+zW
+ PQhYG8bL1JZZghtYg9FhBBkkayzStkYKNpNUwtlDnoKCW88z8gGMCs34xXc26RygrEYS
+ c9LA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:references
  :mime-version:content-disposition:in-reply-to:user-agent;
- bh=LlcWHPw0iCis475gumHACj9nsravrPZ62kfz0gJTKzs=;
- b=l0y72cnRvoM0sr3szLPimiPbOf3hZRa5kz1c5xtmc2Dd5pqUxWKRaHIcn5lDSDNvBi
- 6HzL+cu+83lL+Pd5TvKA0vGf/U7JpsOip97xYCfOCfU/lfnHi9fWMXVfH/DWbEDpEczd
- KtEinAwdoAAh7Yd/F3WrHkKlIQkQEQGaARmJMEzy+2By+wByW2qpJgyYemvi8JYCalvw
- vzBeiB0SY7+2m5x0GU4NUMl5jXVYHUMSlxZzqTdf42Uydgj8yszLTZ5bFTOzA54t7tuw
- AITh6W0eSenlh34Y/5mxmzNAwIITrHGTWYNOggPXtDlXy5oOeg2bVWfoJJ63uI2G+gge
- DLvQ==
-X-Gm-Message-State: APjAAAUxNHMqnErqZgbK6dc+x9v1GXcMvoXSPIRIQWvjpovP5t5suAfv
- eXvTw4BK6wnZ01B6E+5LsOeIWCmzbIU=
-X-Google-Smtp-Source: APXvYqyotuX8xRJ+4iYXqGLXlUBpAYHg6gdDwOxphiUkpAWZ1buSg27TycJ21rY6iVtJDIEtsRuRDg==
-X-Received: by 2002:a1c:407:: with SMTP id 7mr8356786wme.113.1562411834542;
- Sat, 06 Jul 2019 04:17:14 -0700 (PDT)
+ bh=n5Y39x0eObnghugo79zow5GqT7Q314k7OP18+2iZkcE=;
+ b=p3gc4YeTwEay9sFRA8MUl3LlvkokEdA5MzBNs7hPTw0NPvkjVcgM2pdqEA5NSkX8gH
+ c2Td1blEoX0nO2VGUqYlfZsHuIVKAVN80mE4CKFS6B2cueZbAs5ex4KiXHYFRQQp+a6F
+ dwdoV/fQehQCaRoyQpXX0A0k36VkFRwUGbT/kn8IkMzqY8lRB7h5yPWVwuaVsc3bqlGp
+ KeM14/0UEqOymXXLpnGvCeNCVQIIPAu74tVjGdhShbldsLXSP4MaHeLtD5jGKU38f1iV
+ +06+SpbEB9oOEmWgerbuPHoDt44nifTCRy9ao2yBwEB21PXe8kSspgUS6zNA9cVnKc2g
+ h81Q==
+X-Gm-Message-State: APjAAAV/5Z1PH8vCgmzL+pgJAhOiWxHVdhW7pzt6HJaP5TWaL0IXbo9t
+ x+1qOy29hh0rlI+5IgbaxzZ/wg==
+X-Google-Smtp-Source: APXvYqxIi/eafQa4GtXmi+9Ldrh0HPxvQ+XdCA/+9VUaxeKysvInsuzd/0eiPUrjpAbDQTFWL3JDjQ==
+X-Received: by 2002:adf:c613:: with SMTP id n19mr8861390wrg.109.1562412199508; 
+ Sat, 06 Jul 2019 04:23:19 -0700 (PDT)
 Received: from bivouac.eciton.net (bivouac.eciton.net.
  [2a00:1098:0:86:1000:23:0:2])
- by smtp.gmail.com with ESMTPSA id c65sm10772204wma.44.2019.07.06.04.17.13
+ by smtp.gmail.com with ESMTPSA id v15sm11217742wru.61.2019.07.06.04.23.18
  (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
- Sat, 06 Jul 2019 04:17:13 -0700 (PDT)
-Date: Sat, 6 Jul 2019 12:17:11 +0100
+ Sat, 06 Jul 2019 04:23:18 -0700 (PDT)
+Date: Sat, 6 Jul 2019 12:23:17 +0100
 From: Leif Lindholm <leif.lindholm@linaro.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: paravoid@debian.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v7 1/2] Define SMBIOS3 entry point structures for EFI
-Message-ID: <20190706111711.vp3ffrvgeueieg2t@bivouac.eciton.net>
-References: <87ftnkzm0p.fsf@gmail.com>
+To: Dimitri John Ledkov <xnox@ubuntu.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, paravoid@debian.org,
+ aarch64-laptops@lists.linaro.org
+Subject: Re: [Aarch64-laptops] [PATCH v7 2/2] Add a module for retrieving
+ SMBIOS information
+Message-ID: <20190706112317.nmwg7i7cm76c4zjo@bivouac.eciton.net>
+References: <87ef34zm0i.fsf@gmail.com>
+ <CANBHLUjjJNVFXmPnNkTh9_p+J96_eMAtweM4O=eahj768g96HA@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <87ftnkzm0p.fsf@gmail.com>
+In-Reply-To: <CANBHLUjjJNVFXmPnNkTh9_p+J96_eMAtweM4O=eahj768g96HA@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2a00:1450:4864:20::342
+X-Received-From: 2a00:1450:4864:20::442
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -72,61 +75,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Jul 2019 11:17:19 -0000
+X-List-Received-Date: Sat, 06 Jul 2019 11:23:25 -0000
 
-On Fri, Jul 05, 2019 at 08:47:02AM -0400, David Michael wrote:
-> This adds the GUID, and includes it in lsefisystab output.
+On Fri, Jul 05, 2019 at 01:58:59PM +0100, Dimitri John Ledkov wrote:
+> On Fri, 5 Jul 2019 at 13:48, David Michael <fedora.dm0@gmail.com> wrote:
+> >
+> > The following are two use cases from Rajat Jain <rajatjain@juniper.net>:
+> >
+> > 1) We have a board that boots Linux and this board itself can be
+> >    plugged into one of different chassis types. We need to pass
+> >    different parameters to the kernel based on the "CHASSIS_TYPE"
+> >    information that is passed by the bios in the DMI / SMBIOS
+> >    tables.
+> >
+> > 2) We may have a USB stick that can go into multiple boards, and
+> >    the exact kernel to be loaded depends on the machine
+> >    information (PRODUCT_NAME etc) passed via the DMI.
+> >
+> > Signed-off-by: David Michael <fedora.dm0@gmail.com>
 > 
-> Signed-off-by: David Michael <fedora.dm0@gmail.com>
+> Another use case is aarch64 laptops effort. We have the same kernel,
+> and the same image bootable and usable across 4 different laptop
+> models, with the only difference between them being the DTB to load.
+> I was looking at how I can distinguish between the four models and
+> automatically pick the right dtb. I did see these patches and was very
+> sad when I found out that they didn't get merged.
 
-Oh, and here we already have the SMBIOS 3.0 entry, splendid.
-Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
+I very much don't want us to depend on aarch64-laptops-special-sauce
+though, so while I want this functionality in GRUB, I do not consider
+the aarch64-laptops project an argument for that.
 
-Daniel: please consider merging this one independently on 2/2, if that
-isn't going in straightaway.
+I am working on extending the standalone DtbLoader driver to do this
+selection instead, meaning we won't need to roll special installers.
+https://git.linaro.org/people/leif.lindholm/edk2.git/log/?h=dtbloader
 
-> ---
+/
+    Leif
+
+> Thank you for rebasing these on top of v2.04. I will try to cherrypick
+> them on top of Debian's experimental 2.04 grub and try to build an
+> installer "that just boots" without requiring users to pick a
+> particular dtb menuentry by hand. There are only dtbs in these images,
+> and only one right one for each model.
 > 
-> No changes since v6, just rebased onto 2.04
+> (Post install, we have flash-kernel mechanisms to continuously flash
+> and use the right dtb, this is needed for the installer's grub to be
+> able to detect models and thus boot the right dtb)
 > 
->  grub-core/commands/efi/lsefisystab.c | 1 +
->  include/grub/efi/api.h               | 5 +++++
->  2 files changed, 6 insertions(+)
+> Whilst these laptops might become dtb-free in the future, I expect new
+> hardware to come out which would need dtb picker based on SMBIOS info
+> again.
 > 
-> diff --git a/grub-core/commands/efi/lsefisystab.c b/grub-core/commands/efi/lsefisystab.c
-> index df1030221..7c039c509 100644
-> --- a/grub-core/commands/efi/lsefisystab.c
-> +++ b/grub-core/commands/efi/lsefisystab.c
-> @@ -48,6 +48,7 @@ static const struct guid_mapping guid_mappings[] =
->      { GRUB_EFI_MPS_TABLE_GUID, "MPS"},
->      { GRUB_EFI_SAL_TABLE_GUID, "SAL"},
->      { GRUB_EFI_SMBIOS_TABLE_GUID, "SMBIOS"},
-> +    { GRUB_EFI_SMBIOS3_TABLE_GUID, "SMBIOS3"},
->      { GRUB_EFI_SYSTEM_RESOURCE_TABLE_GUID, "SYSTEM RESOURCE TABLE"},
->      { GRUB_EFI_TIANO_CUSTOM_DECOMPRESS_GUID, "TIANO CUSTOM DECOMPRESS"},
->      { GRUB_EFI_TSC_FREQUENCY_GUID, "TSC FREQUENCY"},
-> diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-> index addcbfa8f..576074384 100644
-> --- a/include/grub/efi/api.h
-> +++ b/include/grub/efi/api.h
-> @@ -314,6 +314,11 @@
->      { 0x9a, 0x16, 0x0, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
->    }
->  
-> +#define GRUB_EFI_SMBIOS3_TABLE_GUID	\
-> +  { 0xf2fd1544, 0x9794, 0x4a2c, \
-> +    { 0x99, 0x2e, 0xe5, 0xbb, 0xcf, 0x20, 0xe3, 0x94 } \
-> +  }
-> +
->  #define GRUB_EFI_SAL_TABLE_GUID \
->    { 0xeb9d2d32, 0x2d88, 0x11d3, \
->        { 0x9a, 0x16, 0x0, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
 > -- 
-> 2.20.1
+> Regards,
 > 
-> 
+> Dimitri.
 > _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> Aarch64-laptops mailing list
+> Aarch64-laptops@lists.linaro.org
+> https://lists.linaro.org/mailman/listinfo/aarch64-laptops
 
