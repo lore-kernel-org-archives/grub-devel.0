@@ -1,66 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hjiWH-0000VE-1z
-	for mharc-grub-devel@gnu.org; Sat, 06 Jul 2019 07:06:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50178)
+	id 1hjigy-0002OL-0H
+	for mharc-grub-devel@gnu.org; Sat, 06 Jul 2019 07:17:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51975)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <leif.lindholm@linaro.org>) id 1hjiWF-0000V6-2c
- for grub-devel@gnu.org; Sat, 06 Jul 2019 07:06:15 -0400
+ (envelope-from <leif.lindholm@linaro.org>) id 1hjigv-0002OF-Tf
+ for grub-devel@gnu.org; Sat, 06 Jul 2019 07:17:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <leif.lindholm@linaro.org>) id 1hjiWD-00066A-U9
- for grub-devel@gnu.org; Sat, 06 Jul 2019 07:06:15 -0400
-Received: from mail-wm1-x341.google.com ([2a00:1450:4864:20::341]:37940)
+ (envelope-from <leif.lindholm@linaro.org>) id 1hjigu-0004cl-Pb
+ for grub-devel@gnu.org; Sat, 06 Jul 2019 07:17:17 -0400
+Received: from mail-wm1-x342.google.com ([2a00:1450:4864:20::342]:52498)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
  (Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
- id 1hjiWD-00063I-MQ
- for grub-devel@gnu.org; Sat, 06 Jul 2019 07:06:13 -0400
-Received: by mail-wm1-x341.google.com with SMTP id s15so11987952wmj.3
- for <grub-devel@gnu.org>; Sat, 06 Jul 2019 04:06:12 -0700 (PDT)
+ id 1hjigu-0004c7-Hs
+ for grub-devel@gnu.org; Sat, 06 Jul 2019 07:17:16 -0400
+Received: by mail-wm1-x342.google.com with SMTP id s3so11443503wms.2
+ for <grub-devel@gnu.org>; Sat, 06 Jul 2019 04:17:16 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
  h=date:from:to:cc:subject:message-id:references:mime-version
  :content-disposition:in-reply-to:user-agent;
- bh=K2gOGVmty81B0y+phHnCrAfYCgGndvtOyzohe+ZP7Us=;
- b=HDxtiDOvBCazrkskcIyd60HKCzTCrpP/Wqns8eXMbQFbPAqnEggn50gvv/bgRi5BdX
- MZTyCiaHKp78hz8SzFNQ5XYldv61vJEIA4xO5dgu0M8n3l/zASdiGBeYdCNs+OpDeixZ
- mNoG+lziAniKe8QbRZ1sS3uc71b//Ox5Vd/a4IVv+FEjtQctOcJvYs2VwUb6qGu3CmpQ
- A5a8xtKPUFywbAOpvh16IAh9km2G1JCMBzJ07ms05ewrR5hnSJ4f5D8OWvskC5lhtHMA
- d+UtVqHx6Yx+PfD4WXT5PdvXC7RVQpLCePH/hMA2FtTKlfQhUThmBvKJmpBJU3d+p+c7
- CbPQ==
+ bh=LlcWHPw0iCis475gumHACj9nsravrPZ62kfz0gJTKzs=;
+ b=ad7EggH3z79tg21czG4R73JLjJOFNoYYSrAeRt4Ne5zZLuiPBsOuTZ0fQxAcRv8Y0v
+ mtRrR7bIR3g3h4PvYffVh3/IwVsk7a4Ryd+SnRm0pilTG9CmKFm2jERXyw7FcrwQFKQB
+ gtsLmVDIiEDdTz9SBPJhe2+PomEE827NbBRPBbAgSLVNOZJl6OJ4EVNOMW/iK55x1ZyU
+ rqPABQB6WU33ZL0V8kfQWQqd8UXwyuwIsdKcRJw1pBs2Pu0GO4x8cPe0oRwz+Wknw7my
+ vIlbfTH2OWKmKqfN2EJ0A/G5yGUf5v9Q50eeY0bz1HIVje2UkNH4bCGmXT1ncKgfauna
+ QpOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:references
  :mime-version:content-disposition:in-reply-to:user-agent;
- bh=K2gOGVmty81B0y+phHnCrAfYCgGndvtOyzohe+ZP7Us=;
- b=CV9Y5bedbsUw2hVTpXOpr8vPjISeV+rKsNEe2LvGmCgiEgPCm/FbE/6VP7qOECyJXQ
- s/X6TuNG0KZInTnPS7Im3d4VboWbdOj+M18r91x46xXOJtMXrZ4tZqVXLsJ/WmdwrqT2
- NX8htTv9GSxahPPTYHJAfxFZqo8srlYjsnMqC8nBzTXk8TVYp/7ieyBQLeWpZI3VrlV1
- i4yF7ZuRdwNrtL9UrQjamB+4lQS9ItD8m/xZVEpH3o6/sL1/ItBMKYwI47EehgaixDdA
- Cjjr7BwtZIH7iB40OJCm0/jKDNkRYpsFw/zEegetTLfiIp2u1b71yWfTHrd9CvDMsDyR
- 5eOw==
-X-Gm-Message-State: APjAAAV5woBZP/zR0XDq+7MjWX6h+YoHYEPI2yc+QZHhYT2ahvU/xDZJ
- 3W5tOOwJXGPtOmYlm7IAd9fIDg==
-X-Google-Smtp-Source: APXvYqx/13k5KCb2pazquR6DPT/HSkuCbFpqPLMJNxVIQqZjOD1PVX33I67LNJOKTwTGuazdpMbkgw==
-X-Received: by 2002:a1c:7304:: with SMTP id d4mr7743184wmb.39.1562411169642;
- Sat, 06 Jul 2019 04:06:09 -0700 (PDT)
+ bh=LlcWHPw0iCis475gumHACj9nsravrPZ62kfz0gJTKzs=;
+ b=l0y72cnRvoM0sr3szLPimiPbOf3hZRa5kz1c5xtmc2Dd5pqUxWKRaHIcn5lDSDNvBi
+ 6HzL+cu+83lL+Pd5TvKA0vGf/U7JpsOip97xYCfOCfU/lfnHi9fWMXVfH/DWbEDpEczd
+ KtEinAwdoAAh7Yd/F3WrHkKlIQkQEQGaARmJMEzy+2By+wByW2qpJgyYemvi8JYCalvw
+ vzBeiB0SY7+2m5x0GU4NUMl5jXVYHUMSlxZzqTdf42Uydgj8yszLTZ5bFTOzA54t7tuw
+ AITh6W0eSenlh34Y/5mxmzNAwIITrHGTWYNOggPXtDlXy5oOeg2bVWfoJJ63uI2G+gge
+ DLvQ==
+X-Gm-Message-State: APjAAAUxNHMqnErqZgbK6dc+x9v1GXcMvoXSPIRIQWvjpovP5t5suAfv
+ eXvTw4BK6wnZ01B6E+5LsOeIWCmzbIU=
+X-Google-Smtp-Source: APXvYqyotuX8xRJ+4iYXqGLXlUBpAYHg6gdDwOxphiUkpAWZ1buSg27TycJ21rY6iVtJDIEtsRuRDg==
+X-Received: by 2002:a1c:407:: with SMTP id 7mr8356786wme.113.1562411834542;
+ Sat, 06 Jul 2019 04:17:14 -0700 (PDT)
 Received: from bivouac.eciton.net (bivouac.eciton.net.
  [2a00:1098:0:86:1000:23:0:2])
- by smtp.gmail.com with ESMTPSA id f70sm2864923wme.22.2019.07.06.04.06.07
+ by smtp.gmail.com with ESMTPSA id c65sm10772204wma.44.2019.07.06.04.17.13
  (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
- Sat, 06 Jul 2019 04:06:08 -0700 (PDT)
-Date: Sat, 6 Jul 2019 12:06:06 +0100
+ Sat, 06 Jul 2019 04:17:13 -0700 (PDT)
+Date: Sat, 6 Jul 2019 12:17:11 +0100
 From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Heinrich Schuchardt <xypron.glpk@gmx.de>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
-Subject: Re: [PATCH 1/1] lsefisystab: support device tree
-Message-ID: <20190706110605.oytkat3bfpspdoxz@bivouac.eciton.net>
-References: <20190706091102.12127-1-xypron.glpk@gmx.de>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: paravoid@debian.org, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v7 1/2] Define SMBIOS3 entry point structures for EFI
+Message-ID: <20190706111711.vp3ffrvgeueieg2t@bivouac.eciton.net>
+References: <87ftnkzm0p.fsf@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20190706091102.12127-1-xypron.glpk@gmx.de>
+In-Reply-To: <87ftnkzm0p.fsf@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2a00:1450:4864:20::341
+X-Received-From: 2a00:1450:4864:20::342
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -72,53 +72,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Jul 2019 11:06:16 -0000
+X-List-Received-Date: Sat, 06 Jul 2019 11:17:19 -0000
 
-On Sat, Jul 06, 2019 at 11:11:02AM +0200, Heinrich Schuchardt wrote:
-> The device tree may passed by the firmware as UEFI configuration table.
+On Fri, Jul 05, 2019 at 08:47:02AM -0400, David Michael wrote:
+> This adds the GUID, and includes it in lsefisystab output.
 > 
-> Let lsefisystab display a short text and not only the GUID for the device
-> tree.
-> 
-> Here is an example output:
-> 
-> grub> lsefisystab
-> Address: 0xbff694d8
-> Signature: 5453595320494249 revision: 00020046
-> Vendor: Das U-Boot, Version=20190700
-> 2 tables:
-> 0xbe741000  eb9d2d31-2d88-11d3-9a160090273fc14d   SMBIOS
-> 0x87f00000  b1b621d5-f19c-41a5-830bd9152c69aae0   DEVICE TREE
-> 
-> Signed-off-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
+> Signed-off-by: David Michael <fedora.dm0@gmail.com>
 
-Good idea!
+Oh, and here we already have the SMBIOS 3.0 entry, splendid.
 Reviewed-by: Leif Lindholm <leif.lindholm@linaro.org>
 
-This is also a good nudge that I ought to go through and update that
-table in general. SMBIOS 3.0, ESRT and MEMATTR are missing - and some
-of the others are architecture-specific.
-
-/
-    Leif
+Daniel: please consider merging this one independently on 2/2, if that
+isn't going in straightaway.
 
 > ---
+> 
+> No changes since v6, just rebased onto 2.04
+> 
 >  grub-core/commands/efi/lsefisystab.c | 1 +
->  1 file changed, 1 insertion(+)
+>  include/grub/efi/api.h               | 5 +++++
+>  2 files changed, 6 insertions(+)
 > 
 > diff --git a/grub-core/commands/efi/lsefisystab.c b/grub-core/commands/efi/lsefisystab.c
-> index df1030221..97a838541 100644
+> index df1030221..7c039c509 100644
 > --- a/grub-core/commands/efi/lsefisystab.c
 > +++ b/grub-core/commands/efi/lsefisystab.c
-> @@ -40,6 +40,7 @@ static const struct guid_mapping guid_mappings[] =
->      { GRUB_EFI_CRC32_GUIDED_SECTION_EXTRACTION_GUID,
->        "CRC32 GUIDED SECTION EXTRACTION"},
->      { GRUB_EFI_DEBUG_IMAGE_INFO_TABLE_GUID, "DEBUG IMAGE INFO"},
-> +    { GRUB_EFI_DEVICE_TREE_GUID, "DEVICE TREE"},
->      { GRUB_EFI_DXE_SERVICES_TABLE_GUID, "DXE SERVICES"},
->      { GRUB_EFI_HCDP_TABLE_GUID, "HCDP"},
->      { GRUB_EFI_HOB_LIST_GUID, "HOB LIST"},
-> --
+> @@ -48,6 +48,7 @@ static const struct guid_mapping guid_mappings[] =
+>      { GRUB_EFI_MPS_TABLE_GUID, "MPS"},
+>      { GRUB_EFI_SAL_TABLE_GUID, "SAL"},
+>      { GRUB_EFI_SMBIOS_TABLE_GUID, "SMBIOS"},
+> +    { GRUB_EFI_SMBIOS3_TABLE_GUID, "SMBIOS3"},
+>      { GRUB_EFI_SYSTEM_RESOURCE_TABLE_GUID, "SYSTEM RESOURCE TABLE"},
+>      { GRUB_EFI_TIANO_CUSTOM_DECOMPRESS_GUID, "TIANO CUSTOM DECOMPRESS"},
+>      { GRUB_EFI_TSC_FREQUENCY_GUID, "TSC FREQUENCY"},
+> diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+> index addcbfa8f..576074384 100644
+> --- a/include/grub/efi/api.h
+> +++ b/include/grub/efi/api.h
+> @@ -314,6 +314,11 @@
+>      { 0x9a, 0x16, 0x0, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
+>    }
+>  
+> +#define GRUB_EFI_SMBIOS3_TABLE_GUID	\
+> +  { 0xf2fd1544, 0x9794, 0x4a2c, \
+> +    { 0x99, 0x2e, 0xe5, 0xbb, 0xcf, 0x20, 0xe3, 0x94 } \
+> +  }
+> +
+>  #define GRUB_EFI_SAL_TABLE_GUID \
+>    { 0xeb9d2d32, 0x2d88, 0x11d3, \
+>        { 0x9a, 0x16, 0x0, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
+> -- 
 > 2.20.1
 > 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
