@@ -1,70 +1,87 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hjiq5-0001tj-Ly
-	for mharc-grub-devel@gnu.org; Sat, 06 Jul 2019 07:26:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53904)
+	id 1hkpqI-0003FQ-EO
+	for mharc-grub-devel@gnu.org; Tue, 09 Jul 2019 09:07:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41332)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <leif.lindholm@linaro.org>) id 1hjiq2-0001qX-OS
- for grub-devel@gnu.org; Sat, 06 Jul 2019 07:26:44 -0400
+ (envelope-from <chester.lin@suse.com>) id 1hkkEh-0005ZX-7o
+ for grub-devel@gnu.org; Tue, 09 Jul 2019 03:08:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <leif.lindholm@linaro.org>) id 1hjiq1-00024T-1q
- for grub-devel@gnu.org; Sat, 06 Jul 2019 07:26:42 -0400
-Received: from mail-wm1-x344.google.com ([2a00:1450:4864:20::344]:40713)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
- id 1hjipz-00020J-IQ
- for grub-devel@gnu.org; Sat, 06 Jul 2019 07:26:40 -0400
-Received: by mail-wm1-x344.google.com with SMTP id v19so11988668wmj.5
- for <grub-devel@gnu.org>; Sat, 06 Jul 2019 04:26:38 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
- h=date:from:to:cc:subject:message-id:references:mime-version
- :content-disposition:in-reply-to:user-agent;
- bh=z2IlflU6GCr602KpzhCA2gce/JC5CYFPmU8MAkCak38=;
- b=NHxlMFXLc4VDU9qk8t5kadU1wh2hP98SJFkJxvqLOFmd6Ntz2GvRKQ0DYHdUgbYeTt
- DHHNvlY8l9VKIqQnGJeFyKqIMfRYOu1l6ezn176VLHTE/k4s28N5k7vkpykm6yPvhpVq
- 6qH+bTRl68N8yvUxuHK9jA8RhdBAFruTz932WkTx/wI+PPEsVfQAiRliIngqxAsdrUa7
- Ewl3uYELMZe9DXGgbLD8yeDSDHvptjDE2VIBhEiMHvoinVSQBJJyDoTxbDCLN8z0nyAO
- CzSd78/clF/RzQJuX7DUj2gxdIDtNSBfNPFR3dcKgeqamb4bnQ6r/q/lxWVLP2CplHwg
- BR1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:references
- :mime-version:content-disposition:in-reply-to:user-agent;
- bh=z2IlflU6GCr602KpzhCA2gce/JC5CYFPmU8MAkCak38=;
- b=JyJyi8YHMVvtSX8peAjFhpEm478b5V3cJYA2s15dy/ca9db4dr7h/tE9HvHXBur+/k
- xFFHC9kYKNeD+cQRriGj0waw2UcSuBVQeB3/khEe54Ow2RSrwp07m2vBM+tOa1t3wneM
- xJInNwJSkzTuZf5UT3qFWdSUYjmhwRLd5w3godEmISxEaQJdAJIc5Bbva2rfWHN2v1BJ
- leibIQLUP4w4fIYLmhvl/11qkM6Nyv7HqQ0yUExUOlHYaj6AhLO3JAx/vpRf6dXVp7xf
- bJusmcaTq03X8M9/Jn11eZcaUE4dO4dVsTR0j7gh2OrCiZMHyrzkvc/IG04nmg9T1o1V
- 2k4g==
-X-Gm-Message-State: APjAAAWjPftLHfrUf9PXYlI0baStkZcedVaEHFUeZJ9W8lUFCYpADH6h
- jxIX8ltCybnhaLHzqqRERh58dw==
-X-Google-Smtp-Source: APXvYqzbeuyDfuqnqVMYrxRyAsC+GPf9R3hfhglaBjlhk2ahY7XPngdQWYob3jU5pxKIdKNVGDRs5w==
-X-Received: by 2002:a1c:345:: with SMTP id 66mr8126000wmd.8.1562412397727;
- Sat, 06 Jul 2019 04:26:37 -0700 (PDT)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
- [2a00:1098:0:86:1000:23:0:2])
- by smtp.gmail.com with ESMTPSA id c6sm11126968wma.25.2019.07.06.04.26.37
- (version=TLS1_2 cipher=ECDHE-RSA-CHACHA20-POLY1305 bits=256/256);
- Sat, 06 Jul 2019 04:26:37 -0700 (PDT)
-Date: Sat, 6 Jul 2019 12:26:35 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Dimitri John Ledkov <xnox@ubuntu.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, paravoid@debian.org,
- aarch64-laptops@lists.linaro.org
-Subject: Re: [Aarch64-laptops] [PATCH v7 2/2] Add a module for retrieving
- SMBIOS information
-Message-ID: <20190706112635.buosuvdyivtqnqdr@bivouac.eciton.net>
-References: <87ef34zm0i.fsf@gmail.com>
- <CANBHLUjjJNVFXmPnNkTh9_p+J96_eMAtweM4O=eahj768g96HA@mail.gmail.com>
- <20190706112317.nmwg7i7cm76c4zjo@bivouac.eciton.net>
+ (envelope-from <chester.lin@suse.com>) id 1hkkEg-0001f9-7T
+ for grub-devel@gnu.org; Tue, 09 Jul 2019 03:08:23 -0400
+Received: from m9a0001g.houston.softwaregrp.com ([15.124.64.66]:44283)
+ by eggs.gnu.org with esmtp (Exim 4.71)
+ (envelope-from <chester.lin@suse.com>) id 1hkkEg-0001TO-0m
+ for grub-devel@gnu.org; Tue, 09 Jul 2019 03:08:22 -0400
+Received: FROM m9a0001g.houston.softwaregrp.com (15.121.0.191) BY
+ m9a0001g.houston.softwaregrp.com WITH ESMTP FOR grub-devel@gnu.org;
+ Tue,  9 Jul 2019 07:08:20 +0000
+Received: from M4W0335.microfocus.com (2002:f78:1193::f78:1193) by
+ M9W0068.microfocus.com (2002:f79:bf::f79:bf) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
+ 15.1.1591.10; Tue, 9 Jul 2019 07:06:46 +0000
+Received: from NAM02-SN1-obe.outbound.protection.outlook.com (15.124.8.10) by
+ M4W0335.microfocus.com (15.120.17.147) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
+ 15.1.1591.10 via Frontend Transport; Tue, 9 Jul 2019 07:06:46 +0000
+Received: from BY5PR18MB3283.namprd18.prod.outlook.com (10.255.139.203) by
+ BY5PR18MB3282.namprd18.prod.outlook.com (10.255.138.79) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.2052.18; Tue, 9 Jul 2019 07:06:45 +0000
+Received: from BY5PR18MB3283.namprd18.prod.outlook.com
+ ([fe80::b587:8197:fcb2:bcd8]) by BY5PR18MB3283.namprd18.prod.outlook.com
+ ([fe80::b587:8197:fcb2:bcd8%6]) with mapi id 15.20.2052.019; Tue, 9 Jul 2019
+ 07:06:45 +0000
+From: Chester Lin <chester.lin@suse.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Re: [PATCH] riscv: fix computation of pc-relative relocation offset
+Thread-Topic: [PATCH] riscv: fix computation of pc-relative relocation offset
+Thread-Index: AQHVNiTednw1hpTNo0WuoPz0B3ht0A==
+Date: Tue, 9 Jul 2019 07:06:45 +0000
+Message-ID: <20190709070627.GA1465@linux-8mug>
+In-Reply-To: <mvm7e98v1t0.fsf@suse.de>
+Accept-Language: zh-TW, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-clientproxiedby: DB6PR05CA0010.eurprd05.prod.outlook.com
+ (2603:10a6:6:14::23) To BY5PR18MB3283.namprd18.prod.outlook.com
+ (2603:10b6:a03:196::11)
+authentication-results: spf=none (sender IP is )
+ smtp.mailfrom=chester.lin@suse.com; 
+x-originating-ip: [202.47.205.198]
+x-ms-publictraffictype: Email
+x-ms-office365-filtering-correlation-id: 717ed119-1dd9-45fb-3d33-08d7043c008c
+x-microsoft-antispam: BCL:0; PCL:0;
+ RULEID:(2390118)(7020095)(4652040)(8989299)(4534185)(4627221)(201703031133081)(201702281549075)(8990200)(5600148)(711020)(4605104)(1401327)(2017052603328)(7193020);
+ SRVR:BY5PR18MB3282; 
+x-ms-traffictypediagnostic: BY5PR18MB3282:
+x-microsoft-antispam-prvs: <BY5PR18MB32829B4D74E1682ED147E0C39EF10@BY5PR18MB3282.namprd18.prod.outlook.com>
+x-ms-oob-tlc-oobclassifiers: OLM:6430;
+x-forefront-prvs: 0093C80C01
+x-forefront-antispam-report: SFV:NSPM;
+ SFS:(10019020)(4636009)(7916004)(366004)(39860400002)(136003)(396003)(376002)(346002)(189003)(199004)(44832011)(66066001)(3846002)(476003)(7736002)(68736007)(25786009)(11346002)(14454004)(6116002)(486006)(2501003)(33656002)(2351001)(478600001)(71190400001)(2906002)(5660300002)(71200400001)(52116002)(81166006)(102836004)(66446008)(26005)(66946007)(6506007)(6512007)(256004)(66476007)(53546011)(64756008)(186003)(66556008)(81156014)(5640700003)(99286004)(9686003)(6436002)(8676002)(386003)(53936002)(6246003)(305945005)(73956011)(229853002)(316002)(86362001)(6916009)(6486002)(33716001)(1076003)(8936002);
+ DIR:OUT; SFP:1102; SCL:1; SRVR:BY5PR18MB3282;
+ H:BY5PR18MB3283.namprd18.prod.outlook.com; FPR:; SPF:None; LANG:en;
+ PTR:InfoNoRecords; MX:1; A:1; 
+received-spf: None (protection.outlook.com: suse.com does not designate
+ permitted sender hosts)
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam-message-info: izCTo+N6OvZEUOd7C0FEXCLKIWWCqEZS52WRkBr3pmZ/jaGWl8rfxOz67cEtjZBrj85NXSbMyVCP4MBqDZwca6o2g3xQYLzO5ewL3MNOcBLpwWbITMcMIwsR5rETrzKQKBwitV394l5+bg0xRE14wnKB+3SpGsq3zFg+ZgWGTeRSYCVWU4XSwaadT3gaLEDC9AlgcKUGlTlf5FDB6OZG/rUVnxzg6g8QMWInPfEU4v+M0FXCwDyn4orlDDzZvf7ProU1h2Ja1ttZyTZ4+2RVvlZdJ3G3Pf+KFd5JMlFtGYd83of4U1Kld7kix1d2MUaOVkOafazDGl4uy/vBA808sgzjAgX70js7WC3NkzmnTLSeHBjJfJnhdKJW0BVrerzeNWK01HvRgGvNNSOqWL/UJvSUuICsnZMizLejROlmB90=
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <FDCB3AB75AF644419C0B463A4F16DC67@namprd18.prod.outlook.com>
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20190706112317.nmwg7i7cm76c4zjo@bivouac.eciton.net>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2a00:1450:4864:20::344
+X-MS-Exchange-CrossTenant-Network-Message-Id: 717ed119-1dd9-45fb-3d33-08d7043c008c
+X-MS-Exchange-CrossTenant-originalarrivaltime: 09 Jul 2019 07:06:45.1842 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 856b813c-16e5-49a5-85ec-6f081e13b527
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: chester.lin@suse.com
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3282
+X-OriginatorOrg: suse.com
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 15.124.64.66
+X-Mailman-Approved-At: Tue, 09 Jul 2019 09:07:33 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -76,24 +93,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 06 Jul 2019 11:26:44 -0000
+X-List-Received-Date: Tue, 09 Jul 2019 07:08:24 -0000
 
-On Sat, Jul 06, 2019 at 12:23:17PM +0100, Leif Lindholm wrote:
-> > Another use case is aarch64 laptops effort. We have the same kernel,
-> > and the same image bootable and usable across 4 different laptop
-> > models, with the only difference between them being the DTB to load.
-> > I was looking at how I can distinguish between the four models and
-> > automatically pick the right dtb. I did see these patches and was very
-> > sad when I found out that they didn't get merged.
-> 
-> I very much don't want us to depend on aarch64-laptops-special-sauce
-> though, so while I want this functionality in GRUB, I do not consider
-> the aarch64-laptops project an argument for that.
+On Wed, Jun 26, 2019 at 16:50:03 +0200, Andreas Schwab wrote:
+> The offset calculation was missing the relocation addend.
+>=20
+> Signed-off-by: Andreas Schwab <schwab@suse.de>
+> ---
+>  util/grub-mkimagexx.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+> index bc087c2b5..d16ec63a1 100644
+> --- a/util/grub-mkimagexx.c
+> +++ b/util/grub-mkimagexx.c
+> @@ -1232,8 +1232,7 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct sectio=
+n_metadata *smd,
+>  		 grub_uint32_t *t32 =3D (grub_uint32_t *) target;
+>  		 grub_uint16_t *t16 =3D (grub_uint16_t *) target;
+>  		 grub_uint8_t *t8 =3D (grub_uint8_t *) target;
+> -		 grub_int64_t off =3D (long)sym_addr - target_section_addr - offset
+> -				    - image_target->vaddr_offset;
+> +		 grub_int64_t off;
+> =20
+>  		 /*
+>  		  * Instructions and instruction encoding are documented in the RISC-V
+> @@ -1243,6 +1242,7 @@ SUFFIX (relocate_addrs) (Elf_Ehdr *e, struct sectio=
+n_metadata *smd,
+>  		  */
+> =20
+>  		 sym_addr +=3D addend;
+> +		 off =3D sym_addr - target_section_addr - offset - image_target->vaddr=
+_offset;
+> =20
+>  		 switch (ELF_R_TYPE (info))
+>  		   {
 
-Sorry, the above may have come across more arrogantly than intended:
-I mean it is not an argument for that *for me*, clearly others may
-have different opinions.
+This patch can fix a grub abort issue which randomly shows 'unaligned point=
+er'
+warnings on console. I tried this patch on QEMU v4.0.50 + grub-2.0.4-rc1.
 
-/
-    Leif
+Tested-by: Chester Lin <clin@suse.com>
 
