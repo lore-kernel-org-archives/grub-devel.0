@@ -1,38 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hkuW6-0004IG-Mf
-	for mharc-grub-devel@gnu.org; Tue, 09 Jul 2019 14:07:02 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49935)
+	id 1hl9PG-0007ru-Re
+	for mharc-grub-devel@gnu.org; Wed, 10 Jul 2019 06:01:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33171)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <dkiper@net-space.pl>) id 1hkuW4-0004Hv-Cg
- for grub-devel@gnu.org; Tue, 09 Jul 2019 14:07:01 -0400
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1hl9PA-0007re-3u
+ for grub-devel@gnu.org; Wed, 10 Jul 2019 06:00:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1hkuW0-00065J-ID
- for grub-devel@gnu.org; Tue, 09 Jul 2019 14:06:58 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58683)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1hkuVy-0005yP-E7
- for grub-devel@gnu.org; Tue, 09 Jul 2019 14:06:54 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:48962 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1909410AbfGISGq (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 9 Jul 2019 20:06:46 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 9 Jul 2019 20:06:44 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: grub-devel@gnu.org
-Cc: drummer@pobox.com, phcoder@gmail.com
-Subject: Re: GRUB 2.04 release
-Message-ID: <20190709180644.dfp3oww3ea6wdr53@tomti.i.net-space.pl>
-References: <20190705101240.ktv37pjwb2pkbmc5@tomti.i.net-space.pl>
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1hl9P4-0001Xz-W9
+ for grub-devel@gnu.org; Wed, 10 Jul 2019 06:00:52 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:54223)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1hl9P4-0001RJ-P9
+ for grub-devel@gnu.org; Wed, 10 Jul 2019 06:00:46 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.85)
+ with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id <1hl9P0-003dPW-D0>; Wed, 10 Jul 2019 12:00:42 +0200
+Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
+ by inpost2.zedat.fu-berlin.de (Exim 4.85)
+ with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id <1hl9P0-000jui-73>; Wed, 10 Jul 2019 12:00:42 +0200
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Eric Snowberg <eric.snowberg@oracle.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Subject: Debian's GRUB fails to load on sparc64 with GPT
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+ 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
+ scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <7a0a746f-4f35-1f45-acf2-da051fa03ccc@physik.fu-berlin.de>
+Date: Wed, 10 Jul 2019 12:00:42 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+ Thunderbird/60.7.2
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="4agjtkukvud2wjwv"
-Content-Disposition: inline
-In-Reply-To: <20190705101240.ktv37pjwb2pkbmc5@tomti.i.net-space.pl>
-User-Agent: NeoMutt/20170113 (1.7.2)
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 160.45.32.140
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -44,73 +94,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 09 Jul 2019 18:07:01 -0000
+X-List-Received-Date: Wed, 10 Jul 2019 10:00:54 -0000
 
+Hi!
 
---4agjtkukvud2wjwv
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Debian's grub2 package has now been updated to 2.04 and while it works fine
+on sparc64 machines with Sun partition tables, it bails out on those with GPT
+partition tables with:
 
-On Fri, Jul 05, 2019 at 12:12:40PM +0200, Daniel Kiper wrote:
-> Hi all,
->
-> GRUB maintainers are proud to announce GRUB 2.04 that has been just released.
-> You can find list of new features and major fixes since release 2.02 in the
-> NEWS file.
->
-> We would like to thank all the people who have contributed to the project.
->
-> The tarball is available at https://ftp.gnu.org/gnu/grub/grub-2.04.tar.xz
-> and its signature at https://ftp.gnu.org/gnu/grub/grub-2.04.tar.xz.sig
->
-> Release is signed with the following fingerprint:
->   BE5C 2320 9ACD DACE B20D  B0A2 8C81 89F1 988C 2166
->
-> It's also available as a signed grub-2.04 tag in official git repository.
->
-> If you do not have xz support alternatively you may consider file
-> https://ftp.gnu.org/gnu/grub/grub-2.04.tar.gz and its signature at
-> https://ftp.gnu.org/gnu/grub/grub-2.04.tar.gz.sig
->
-> If you want a binary version for Windows (i386-pc, i386-efi and x86_64-efi
-> flavors) it is available under https://ftp.gnu.org/gnu/grub/grub-2.04-for-windows.zip
-> and its signature at https://ftp.gnu.org/gnu/grub/grub-2.04-for-windows.zip.sig
+{0} ok boot
+Boot device: disk  File and args: 
+WARNING: Unsupported bootblk image, can not extract fcode
 
-We had to rebuild GRUB for Windows due to bug discovered in i386-pc
-targets. The issue manifests more or less in the following way:
+WARNING: Bootblk fcode extraction failed
+GRUB 
+ERROR: Last Trap: Illegal Instruction
 
-  ...
-  grub-mkimage: info: reading
-  C:\Temp\Download\Generate\grub-2.04-for-windows/i386-pc/lzma_decompress.img.
-  grub-mkimage: error: Decompressor is too big.
-  ...
+{0} ok
 
-New Windows ZIP archive contains a workaround for the bug. Proper fix
-will be posted and merged into GRUB upstream code.
+GRUB was installed with "grub-install /dev/vdiska". Interestingly, building
+GRUB from git source from upstream and installing it, doesn't show this
+problem, so it must be something Debian-specific.
 
-I want thank Dave for notifying us about the problem.
+The debian/rules file can be found in [1].
 
-Daniel
+@Eric: Do you have any suggestion what could be wrong with the Debian package?
 
---4agjtkukvud2wjwv
-Content-Type: application/pgp-signature; name="signature.asc"
+Adrian
 
------BEGIN PGP SIGNATURE-----
+> [1] https://salsa.debian.org/grub-team/grub/blob/master/debian/rules
 
-iQIzBAABCAAdFiEEvlwjIJrN2s6yDbCijIGJ8ZiMIWYFAl0k16sACgkQjIGJ8ZiM
-IWaNjhAAj4sHuCP4W2GBKr01oOzmAiscNNmbb55HmNps+iBSkTp3mwW9zLHRC6Fh
-5+Ep6IjueRBafJM1E2CtaqO2SU+I8pFuQLER8tNYdTQZmcdyczXlL9peFBtj6MuK
-69PhARPjsXCy60ZpxbsnJCQTEgdjpNaWmUxoi3DFxWEYSTa4OmsrhWtiWF1zLhEw
-PqozfA1Yf9wR1dKNglGv/CgvmOdld6bjbLkAN+cVItWjecYRJqQKLWCHK2kY8r56
-lTwN/+O22FvffOdljxguq0FduNCJIqBWILTvD0ZiF1KpAN0h9HoqarX/pWEKdUzA
-zVtPmeH7r4d9XEEiuAqyvB9g4qS4d4cYWNo53likCplJ0BuqvK4XgklWs238vkpp
-LWkzAPQCewt5/m028EeqQ166akHtcQJWQ/0//BlZlxHVduJguSjEZSYQwTj1hXF2
-emwhvcD3siPqBdcaHtzrPUnoH9Wsmm/TYtkpe6gr/8sz7vdtypCQQpFApTAtQWrO
-lbSwfBvfO6B1i5FZ+Ks+i9XzOJkGQGIqmgoHru4Icb0JAbWCRv5x4+WlrCBuVii9
-l5GH+UHAGh3WFfH3elu+dTYT0R0wSIjfwDcBi/TJJCJcudCC0Ydp1iMxxvpBZA2+
-XfCIs567iqSXzWYjnpVy4brKWBo9tma2bwnCl71j+3EzGmzB1R4=
-=a3mc
------END PGP SIGNATURE-----
-
---4agjtkukvud2wjwv--
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
