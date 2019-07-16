@@ -1,54 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hn7XM-0000U5-UR
-	for mharc-grub-devel@gnu.org; Mon, 15 Jul 2019 16:25:28 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56265)
+	id 1hnEe5-0001dC-AN
+	for mharc-grub-devel@gnu.org; Tue, 16 Jul 2019 00:00:53 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57511)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <pozharovartyom@gmail.com>) id 1hn7XK-0000Ty-Ph
- for grub-devel@gnu.org; Mon, 15 Jul 2019 16:25:27 -0400
+ (envelope-from <anon.amish@gmail.com>) id 1hnEe2-0001d2-S3
+ for grub-devel@gnu.org; Tue, 16 Jul 2019 00:00:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <pozharovartyom@gmail.com>) id 1hn7XJ-000221-Oi
- for grub-devel@gnu.org; Mon, 15 Jul 2019 16:25:26 -0400
-Received: from mail-yb1-xb32.google.com ([2607:f8b0:4864:20::b32]:38144)
+ (envelope-from <anon.amish@gmail.com>) id 1hnEe0-0000uD-QQ
+ for grub-devel@gnu.org; Tue, 16 Jul 2019 00:00:50 -0400
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633]:35259)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <pozharovartyom@gmail.com>)
- id 1hn7XJ-000217-KN
- for grub-devel@gnu.org; Mon, 15 Jul 2019 16:25:25 -0400
-Received: by mail-yb1-xb32.google.com with SMTP id j199so6632127ybg.5
- for <grub-devel@gnu.org>; Mon, 15 Jul 2019 13:25:25 -0700 (PDT)
+ (Exim 4.71) (envelope-from <anon.amish@gmail.com>)
+ id 1hnEe0-0000sL-BZ
+ for grub-devel@gnu.org; Tue, 16 Jul 2019 00:00:48 -0400
+Received: by mail-pl1-x633.google.com with SMTP id w24so9383559plp.2
+ for <grub-devel@gnu.org>; Mon, 15 Jul 2019 21:00:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to;
- bh=BxWwVaINgVzurbKxhAkB+8dsNfqCACSGD+tqp2eiV50=;
- b=DDD5okn3oZJTlbgDRFKkXk+3H34UC7/Hmj3YiOzR32ShJukJq0ZdSFb7uCZXybAC9I
- aSJyXqwd3AsyEShHNZWOQL4mZ/L6CaQDJgCd/bt00MebdXjqngsUxXXOkl8J5G9a+AN7
- RHVA8g20r5PgV3w5xgpQcdDRP7gIqEuIv6CPOurtk0epy+VAIkNkc8vHfoWHW+EMOlWE
- viR514IHwY5CVZqJq+P6DiCUASxWkliHcKrF5yalxLSV/wCvbBfvZRUD0T8GOJCpPrPS
- 34Ac75Pv52p+oJ0C9a5AUI92gWORByb7kuuHi1DrniTmN2bgOyv09FzVfV6UwduOOsiF
- 3XpQ==
+ h=from:subject:to:message-id:date:user-agent:mime-version
+ :content-transfer-encoding:content-language;
+ bh=9U9Ml1Xy3sjDe+HaprFBjdLXIVikuhEXjfg1DHM+/yU=;
+ b=CCrK8YnAJPQxo0stLG1KJiLp4JEWn5CDna9P2KSXIrHcDJxblrLilh5uDtNfs0lqRt
+ FDexH2U6Wy4rsYwA4SqgKTVtDQsQA+IJ4dwMxDimHjfMb9TciyjSURRiFaJLa0WDeFDY
+ MqNiGgk1d3Qa42kzGmZ4EdH3gTyJg7/PYN/60NNo9aHAnBsnzGlvOo0CUoM7GEj5f8re
+ tW5775n1fCaU32BHG6kV98wW5/eVUBYiU6cBdPrRIr+ydJjAty1xWE6CeLMtNm/dgZ52
+ MI1t3XZgOGzrxpi+MnmgrgZ6fksMn2JGrYEyyAvoZ/9a014AycemBULYSCdnPo4769kJ
+ EVVg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=BxWwVaINgVzurbKxhAkB+8dsNfqCACSGD+tqp2eiV50=;
- b=HxNZp5JTFNarBv0UwfFmvv3LnIPTBs6WXXj0scLgTRrWuTTtOBjqyBjjgYFR8iY/LF
- dKBrZX7gM3SKz7RQRd08mIvzbBMO5MoqNcSUhw/BPmlYaOxECErBjnuwbeuKqgK0jTAD
- WmfWQd60zpO5b/Wz+7IbV+kfQ/5tH3/HN7MF8vLOMZX6XtKh2ozNkGLqxNh1/tYsbLMi
- RotVNz7nYnrqfnAgzLokxo+nzdZdtNJ4WcUGBf+DUbW/d2ix46mPQc/7VDCxbCPXNtO8
- xyxg3uOdkVviPICceMP3Bwi+W8IciTxVdm5JZ2b7iNablWBNjgMsHoZ/r+R9xMVSwY5J
- wKfQ==
-X-Gm-Message-State: APjAAAXDaOLy0eh0mA3ey2kthCnZ3/sGGRVDeCKuVhGfw10U9zfJ2ATm
- N/yKKZ7c9YAg0oxgvG1LqL4sfpbZdSlwcTx6DTSSNN4HLqU=
-X-Google-Smtp-Source: APXvYqwd8588OF+Z/rSrKLTL5QTT8RgQC2eKPyqp4yHcVwO9V6O0mQw6zlwxVDWnuDDRdxVJrey+SMsc9AEY5xnufGw=
-X-Received: by 2002:a25:5744:: with SMTP id l65mr12186084ybb.467.1563222323200; 
- Mon, 15 Jul 2019 13:25:23 -0700 (PDT)
-MIME-Version: 1.0
-From: Artyom Pozharov <pozharovartyom@gmail.com>
-Date: Mon, 15 Jul 2019 23:25:11 +0300
-Message-ID: <CANrL=y9yHdmaYQLC5FffiC80JE2KO4QrBWjygAtYWspzw0Z1hA@mail.gmail.com>
-Subject: GRUB bug with UEFI mode on HP 250 G6 Notebook
+ h=x-gm-message-state:from:subject:to:message-id:date:user-agent
+ :mime-version:content-transfer-encoding:content-language;
+ bh=9U9Ml1Xy3sjDe+HaprFBjdLXIVikuhEXjfg1DHM+/yU=;
+ b=udp2y9hkG/B5D1349oWFd5HgkBE3Gb9U46XBhqJCxn4TEDbdFDp0Rd2Y/3CuOiiCzO
+ xznfsay4xB3LNP8fvHAYSWaskW6VnUdA4nWH30REv24ZVp+EWHcQgiI9/zv4MAz43Fdt
+ If2NgYxV985bZvtbXeH/T9qaJFlfZoZSdVORnSP46tbGF+7ndvZ2SNUWRfSSlGcZweIi
+ Hkfh4dkoJDkDETPr8Ts48ntz+2YhoSFMG5BTZkQqXfkMjUrYHQX2ICrEABdiwTzxo/no
+ u5/ydDREV5ZIZ28yt4tFuYJpy11n3B37GhV+sJe4vISyzbWobjW78upVlRhyTHsNCJdF
+ lOaA==
+X-Gm-Message-State: APjAAAXjJsns4nF1WncE/A4q5qJNkUSthOEfTEJBXqLKUwQt78LAC5nm
+ QBlRhJLINFZqWfr45k24/Rpbiyg4
+X-Google-Smtp-Source: APXvYqxRtjQmu6gYmiqKML2CNhhv/09/SpQWdZp9Tzdn7xgj0iz1Zf8Gr7ph92Veh2D3Adav6DqPAw==
+X-Received: by 2002:a17:902:be03:: with SMTP id
+ r3mr32873247pls.156.1563249645105; 
+ Mon, 15 Jul 2019 21:00:45 -0700 (PDT)
+Received: from [192.168.1.5] ([120.63.20.132])
+ by smtp.gmail.com with ESMTPSA id 33sm25367220pgy.22.2019.07.15.21.00.43
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=AEAD-AES128-GCM-SHA256 bits=128/128);
+ Mon, 15 Jul 2019 21:00:44 -0700 (PDT)
+From: Amish <anon.amish@gmail.com>
+Subject: grub-mkconfig - pick local defaults from /etc/default/grub.local
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary="000000000000478648058dbe0f72"
+Message-ID: <36de4afe-c9be-03e4-e39f-6a92f15c488d@gmail.com>
+Date: Tue, 16 Jul 2019 09:30:40 +0530
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+ Thunderbird/60.8.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+Content-Language: en-US
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2607:f8b0:4864:20::b32
+X-Received-From: 2607:f8b0:4864:20::633
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -60,31 +72,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Jul 2019 20:25:27 -0000
+X-List-Received-Date: Tue, 16 Jul 2019 04:00:52 -0000
 
---000000000000478648058dbe0f72
-Content-Type: text/plain; charset="UTF-8"
+Hello,
 
-Hello, GRUB2 Developers. I noticed the critical error with GRUB-installer
-package. Please, take attention to it. I can't install GNU/Linux
-distributions in UEFI, because this error appears. There are no problems
-with BIOS-compability mode. Thanks in advance!
-https://bugs.launchpad.net/ubuntu/+source/grub-installer/+bug/1835664
-Yours sincerely, Artyom!
+Now-a-days many softwares have 3 levels of configuration.
 
---000000000000478648058dbe0f72
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+1) Software's own default configuration
+2) Vendor / Distribution specific configuration
+3) Administrator's own configuration (mostly called as local configuration)
 
-<div dir=3D"ltr"><div>Hello, GRUB2 Developers. I=20
-noticed the critical error with GRUB-installer package. Please, take=20
-attention to it. I can&#39;t install GNU/Linux distributions in UEFI, becau=
-se this error appears. There are no problems with BIOS-compability mode. Th=
-anks in advance!=C2=A0<a href=3D"https://bugs.launchpad.net/ubuntu/+source/=
-grub-installer/+bug/1835664" target=3D"_blank">https://bugs.launchpad.net/u=
-buntu/+source/grub-installer/+bug/1835664</a></div><div>Yours sincerely, Ar=
-tyom!<br></div><div class=3D"gmail_quote">
-</div></div>
+grub-mkconfig:
 
---000000000000478648058dbe0f72--
+1) has own defaults
+2) which can be overridden by /etc/default/grub (by vendor / distributions)
+3) local config is missing (administrators are expected to modify vendor 
+config instead)
+
+I am using Arch Linux and they have their own set of defaults placed in 
+/etc/default/grub
+
+I modify it with my own preferences for grub menu.
+
+But my problem is that everytime Arch Linux makes any modification to 
+/etc/default/grub, I have to diff-merge or update my changes again.
+
+But if grub-mkconfig also sources /etc/default/grub.local in addition to 
+/etc/default/grub then Administrators (like me) can have their own 
+config without need to edit vendor specific configuration file everytime.
+
+It is 3 line addition as follows:
+
+--- grub-mkconfig       2019-07-05 15:44:43.000000000 +0530
++++ grub-mkconfig   2019-07-16 09:13:31.020769527 +0530
+@@ -158,6 +158,10 @@
+    . ${sysconfdir}/default/grub
+  fi
+
++if test -f ${sysconfdir}/default/grub.local ; then
++  . ${sysconfdir}/default/grub.local
++fi
++
+  # XXX: should this be deprecated at some point?
+  if [ "x${GRUB_TERMINAL}" != "x" ] ; then
+    GRUB_TERMINAL_INPUT="${GRUB_TERMINAL}"
+
+
+Please do consider.
+
+Thank you,
+
+Amish.
+
+PS: I had filed feature request to Arch linux but they refused to source 
+grub.local from /etc/default/grub. They want that everytime they change 
+the file, administrator should manually handle it. But when you have 
+15-20 machines to handle, it becomes too much unnecessary work.
+
 
