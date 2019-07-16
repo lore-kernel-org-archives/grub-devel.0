@@ -1,57 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hnTQS-0002oQ-K7
-	for mharc-grub-devel@gnu.org; Tue, 16 Jul 2019 15:47:48 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55271)
+	id 1hnTRq-0003L0-Pe
+	for mharc-grub-devel@gnu.org; Tue, 16 Jul 2019 15:49:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55698)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <phcoder@gmail.com>) id 1hnTQO-0002ai-Sm
- for grub-devel@gnu.org; Tue, 16 Jul 2019 15:47:46 -0400
+ (envelope-from <phcoder@gmail.com>) id 1hnTRn-0003Kq-8U
+ for grub-devel@gnu.org; Tue, 16 Jul 2019 15:49:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <phcoder@gmail.com>) id 1hnTQM-0001N0-Ux
- for grub-devel@gnu.org; Tue, 16 Jul 2019 15:47:44 -0400
-Received: from mail-ed1-x544.google.com ([2a00:1450:4864:20::544]:41706)
+ (envelope-from <phcoder@gmail.com>) id 1hnTRj-0002Kt-EO
+ for grub-devel@gnu.org; Tue, 16 Jul 2019 15:49:09 -0400
+Received: from mail-ed1-x533.google.com ([2a00:1450:4864:20::533]:40570)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1hnTQM-0001Ka-Gm
- for grub-devel@gnu.org; Tue, 16 Jul 2019 15:47:42 -0400
-Received: by mail-ed1-x544.google.com with SMTP id p15so21718661eds.8
- for <grub-devel@gnu.org>; Tue, 16 Jul 2019 12:47:42 -0700 (PDT)
+ (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1hnTRi-0002Ic-Df
+ for grub-devel@gnu.org; Tue, 16 Jul 2019 15:49:07 -0400
+Received: by mail-ed1-x533.google.com with SMTP id k8so21721214eds.7
+ for <grub-devel@gnu.org>; Tue, 16 Jul 2019 12:49:04 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
  h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=V5r4x+jFVikpzcbS20aqR8M7VzlnUfUKQ3zFfN6+GRw=;
- b=LYXDVf0MxXn3+6n0hs06/wTBqxCfCAE7LJRxyk/dAEvP2FBP6lpwL5K/7ZvHOjXGwp
- afQOuywiCy2A2JUglQXVn6WXD7Eqijc4UDkEarnpmZBE5b2p0xHyTQDVPx8EmKDPIJPv
- GvKIA+KsevqN+Km7/QyGrUsR7xO3L8hZ9J+9EhqamREGQlL+e7pRslXCJmWsHznHFd/h
- X34Xobu4ZWyignuztOIlvpdwcV2VLir5ja7k0nagiEMT876yi/L6eFRbILPXLV/5gxmu
- gnkuiJrFiFUkCgsRPLdFhDCLApMNEa9jLT8t4/ZEx1bmMOCdI4UkIwn9/4itW5q6jJIt
- Sh+g==
+ bh=2A0+AlNjP5Zz1ve0BI3alRq1ziWNOfNwEer/1ultxnQ=;
+ b=B5dWCzcFYZHMFpUY/EaCLExkaQMdgU4Vi+S1P5YDbHKfuazfSfiAUMql2EplraTGOP
+ qMw75K9SCLaZLkUNKUE53nB0dDQt78hV3o2wikwnf81YIV2wfeuDO86aG05Yyy+hYA0G
+ czAqVgJClYBJIzY+RCCnGFu+ukJlQgdj35nOTPz1w07Fu1esXebzgTWpi/gbMbGbL0O9
+ p+DhMFGMKN8jZR/ynnmD30/QntcZRnAe0U2v+jQPCD68E+5ySk4guYYYE+SjVh2PcotI
+ tJ6lmC7hGtNjaGGzgYd6kfmYGZQxwDo/pGfZkQw5TO0nlQKgb8ePBDC9MkBulBg8YLBL
+ s4yg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:mime-version:references:in-reply-to:from:date
  :message-id:subject:to;
- bh=V5r4x+jFVikpzcbS20aqR8M7VzlnUfUKQ3zFfN6+GRw=;
- b=jxPLsS5sr2XxU3cQEhLAfpvV2tbqG5i0YnHg3EBOU9Kh91xJNRGW3zCDg8JW0JtmS6
- YpuSE/vUTpPookzSj4EcoUc1XgG9TNz/3DHCpqiCaAKijRd4GdfqN19HydrEjA5kq/RD
- 4lW+1WTTROpsNTzf2WYZlREPkg8nV93y9NDkU9wH+cyEnEdPzT7wUkxnvGlGnOxjpq31
- NA4Y1hrPlAu7JbyhbzNSKjxNcSDkp75UpQoLjdDVamTZNvTshng9YrqlpEOdCJYZhOIa
- wXpnuzhTYdE1SGe0vKtJpyjAks/Arg2P+BD48tm4puA1BSgnNSgE3HTF/LBnk3NY3joA
- bRrw==
-X-Gm-Message-State: APjAAAXBddt6z/gNgJ8kMS0Opyz6CcpG9T48oDM5q47SpWdtTZ0FoveB
- p+u3z98I+RON/6yHSJe8x1MFufHtHZPqCZ3CJDwvkg==
-X-Google-Smtp-Source: APXvYqz6Y0aldye3hzJ+yDvDoof1QU3oeX209TPZQ4v3ccppfNHLbRpm4nAHwJhFztCBFuZ01fD6KWQYyHOgdmm8HN0=
-X-Received: by 2002:a50:8825:: with SMTP id b34mr31151338edb.22.1563306460533; 
- Tue, 16 Jul 2019 12:47:40 -0700 (PDT)
+ bh=2A0+AlNjP5Zz1ve0BI3alRq1ziWNOfNwEer/1ultxnQ=;
+ b=na2nDsxjGu0JEr+t8wwfx1jvpduCAWM5De0DQuYHrMxHAqbVjPHOSkZ+cAfrUMiepD
+ JOaCFKp/1cwla98CR6ZStVqe2OWRwH7J9RIgRN+zX+BDKcnVBszxnWqEP0kZPHX5kU3s
+ hTcw/7SpIBUqlO+2ltZPi/VJO7qkUaeI0+7aXWIQkD1KvmiSXDBd1B94GPg+Yj3r/hSK
+ VDfKM0FLVOLVYMcjEobnvtbHtwGQtTof8OBOBX5EYN+fA/faKFIasUi9woEjcqOBGIMb
+ EZGgLkCCr1iSbpCuQB5dylnKjVBAWgLDxiVfkAvlPR3uztej0gJYLN5VYJKl/0mTyZ4D
+ QJwg==
+X-Gm-Message-State: APjAAAX73aH08la8VQgvn63jP7UneU39QkpFd4dazJEQDYu4OxjeVtCh
+ a0nmZR44Zcdc9C+8O42fjS79OaBeK9sH/9K2zoyIGw==
+X-Google-Smtp-Source: APXvYqwde0bp27Y90/Zfs8SjjWaClX9E471F1KkR1PVpDUhQUUlcXICCIOUgRM3axTG7qCnfFGuw7HtdaJhRBs+qVzM=
+X-Received: by 2002:a17:906:7c8d:: with SMTP id
+ w13mr26968305ejo.264.1563306541948; 
+ Tue, 16 Jul 2019 12:49:01 -0700 (PDT)
 MIME-Version: 1.0
 References: <CAEXYV_ZkzDQUAzSb_s8kn5eTSmbUybjXtZZzdpf7XLRO-=XY_A@mail.gmail.com>
 In-Reply-To: <CAEXYV_ZkzDQUAzSb_s8kn5eTSmbUybjXtZZzdpf7XLRO-=XY_A@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Tue, 16 Jul 2019 21:47:29 +0200
-Message-ID: <CAEaD8JOB8gfx7NMmSFod0UL5kJB0k8URi67NrXH8_=U9ebBNTg@mail.gmail.com>
+Date: Tue, 16 Jul 2019 21:48:51 +0200
+Message-ID: <CAEaD8JOTj9yDJMFSJKiWaHH4kJt1fgGoH+BqM-00626NkLsYyA@mail.gmail.com>
 Subject: Re: [PATCH] grub-core/commands/basic_math.c: New commands to perform
  basic math operations on variables
 To: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000415651058dd1a679"
+Content-Type: multipart/alternative; boundary="0000000000001ba4de058dd1abcd"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2a00:1450:4864:20::544
+X-Received-From: 2a00:1450:4864:20::533
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -63,13 +64,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Jul 2019 19:47:47 -0000
+X-List-Received-Date: Tue, 16 Jul 2019 19:49:14 -0000
 
---000000000000415651058dd1a679
+--0000000000001ba4de058dd1abcd
 Content-Type: text/plain; charset="UTF-8"
-
-We should rather have $[...] syntax in parser rather than ad-hoc math
-commands
 
 On Tue, 16 Jul 2019, 19:15 glenn tanner, <glenntanner3@gmail.com> wrote:
 
@@ -148,6 +146,9 @@ On Tue, 16 Jul 2019, 19:15 glenn tanner, <glenntanner3@gmail.com> wrote:
 > +    if (grub_isdigit((int)value[i])) {
 > +      digit = value[i] - '0';
 > +      value_int = (10*value_int) + digit;
+>
+This should be grub_strtol and not custom loop
+
 > +    }
 > +  }
 > +
@@ -250,22 +251,21 @@ On Tue, 16 Jul 2019, 19:15 glenn tanner, <glenntanner3@gmail.com> wrote:
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---000000000000415651058dd1a679
+--0000000000001ba4de058dd1abcd
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">We should rather have $[...] syntax in parser rather than=
- ad-hoc math commands</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">On Tue, 16 Jul 2019, 19:15 glenn tanner, &lt;<a href=
-=3D"mailto:glenntanner3@gmail.com">glenntanner3@gmail.com</a>&gt; wrote:<br=
-></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-=
-left:1px #ccc solid;padding-left:1ex"><div dir=3D"ltr"><div><font color=3D"=
-#000000" face=3D"monospace">Added new commands to add and subtract values f=
-rom grub variables, was desirable=C2=A0for automated testing. Compiled and =
-tested under x86_64-efi.</font></div><div><span style=3D"font-family:monosp=
-ace"><span style=3D"color:rgb(0,0,0)"><br></span></span></div><div><span st=
-yle=3D"font-family:monospace"><span style=3D"color:rgb(0,0,0)">diff --git a=
-/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+<div dir=3D"auto"><div><br><div class=3D"gmail_quote"><div dir=3D"ltr" clas=
+s=3D"gmail_attr">On Tue, 16 Jul 2019, 19:15 glenn tanner, &lt;<a href=3D"ma=
+ilto:glenntanner3@gmail.com">glenntanner3@gmail.com</a>&gt; wrote:<br></div=
+><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
+px #ccc solid;padding-left:1ex"><div dir=3D"ltr"><div><font color=3D"#00000=
+0" face=3D"monospace">Added new commands to add and subtract values from gr=
+ub variables, was desirable=C2=A0for automated testing. Compiled and tested=
+ under x86_64-efi.</font></div><div><span style=3D"font-family:monospace"><=
+span style=3D"color:rgb(0,0,0)"><br></span></span></div><div><span style=3D=
+"font-family:monospace"><span style=3D"color:rgb(0,0,0)">diff --git a/grub-=
+core/Makefile.core.def b/grub-core/Makefile.core.def
 </span><br>index 474a63e68..c383f0157 100644
 <br>--- a/grub-core/Makefile.core.def
 <br>+++ b/grub-core/Makefile.core.def
@@ -342,7 +342,11 @@ Variable must be defined&quot;));
 <br>+ =C2=A0=C2=A0=C2=A0if (grub_isdigit((int)value[i])) {
 <br>+ =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0digit =3D value[i] - &#39;0&#39;;
 <br>+ =C2=A0=C2=A0=C2=A0=C2=A0=C2=A0value_int =3D (10*value_int) + digit;
-<br>+ =C2=A0=C2=A0=C2=A0}
+<br></span></div></div></blockquote></div></div><div dir=3D"auto">This shou=
+ld be grub_strtol and not custom loop</div><div dir=3D"auto"><div class=3D"=
+gmail_quote"><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;b=
+order-left:1px #ccc solid;padding-left:1ex"><div dir=3D"ltr"><div><span sty=
+le=3D"font-family:monospace">+ =C2=A0=C2=A0=C2=A0}
 <br>+ =C2=A0}
 <br>+ =C2=A0=C2=A0<br>+ =C2=A0for (i=3D0;i&lt;grub_strlen(args[1]);i++) {
 <br>+ =C2=A0=C2=A0=C2=A0if (grub_isdigit((int)args[1][i])) {
@@ -449,7 +453,7 @@ Grub-devel@gnu.org</a><br>
 <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
 rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
 rub-devel</a><br>
-</blockquote></div>
+</blockquote></div></div></div>
 
---000000000000415651058dd1a679--
+--0000000000001ba4de058dd1abcd--
 
