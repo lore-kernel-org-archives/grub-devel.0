@@ -1,56 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hnR2p-0003rF-HB
-	for mharc-grub-devel@gnu.org; Tue, 16 Jul 2019 13:15:15 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56955)
+	id 1hnTQS-0002oQ-K7
+	for mharc-grub-devel@gnu.org; Tue, 16 Jul 2019 15:47:48 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55271)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <glenntanner3@gmail.com>) id 1hnQYw-0004BZ-8S
- for grub-devel@gnu.org; Tue, 16 Jul 2019 12:44:23 -0400
+ (envelope-from <phcoder@gmail.com>) id 1hnTQO-0002ai-Sm
+ for grub-devel@gnu.org; Tue, 16 Jul 2019 15:47:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <glenntanner3@gmail.com>) id 1hnQYu-0003A9-HV
- for grub-devel@gnu.org; Tue, 16 Jul 2019 12:44:22 -0400
-Received: from mail-qt1-x844.google.com ([2607:f8b0:4864:20::844]:39602)
+ (envelope-from <phcoder@gmail.com>) id 1hnTQM-0001N0-Ux
+ for grub-devel@gnu.org; Tue, 16 Jul 2019 15:47:44 -0400
+Received: from mail-ed1-x544.google.com ([2a00:1450:4864:20::544]:41706)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <glenntanner3@gmail.com>)
- id 1hnQYu-00038y-BD
- for grub-devel@gnu.org; Tue, 16 Jul 2019 12:44:20 -0400
-Received: by mail-qt1-x844.google.com with SMTP id l9so20257106qtu.6
- for <grub-devel@gnu.org>; Tue, 16 Jul 2019 09:44:19 -0700 (PDT)
+ (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1hnTQM-0001Ka-Gm
+ for grub-devel@gnu.org; Tue, 16 Jul 2019 15:47:42 -0400
+Received: by mail-ed1-x544.google.com with SMTP id p15so21718661eds.8
+ for <grub-devel@gnu.org>; Tue, 16 Jul 2019 12:47:42 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to;
- bh=+GNnT/EyqaOSPxSyKsMU91UniAcqVvXD9MwSPPjTHvo=;
- b=vCvksCnaQYNsmksnIYsI1gBC8QjYiTC/8oVypIyhYGs8I4I5/AcKDXcMwYuAKrS9Ga
- qqFjoLyWN9rE+4uH7DYIgHDKBYGzJQ1HbKKo3KP8WzstvgeSAMSVG3p3Tw+KlO43yWeY
- FvgLfH9K7yB50iozEd964VPn3opBPzFq8N9f5yXN/6863oSM3J6W+p72rRgOKyXGlaRZ
- XZsmAfoBwECUq+uJ2KSfXhWoOz1HFC3SGoQi75Vhh8Yoe5rIQXnuLq06KfU8Q8siUmy4
- cloF4gIr3+cXPoOd/mImo+KTKqUcm68kZekBeStAMZVFtDGday0QKsu+zx+v3Xg5UB2x
- Hl7w==
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=V5r4x+jFVikpzcbS20aqR8M7VzlnUfUKQ3zFfN6+GRw=;
+ b=LYXDVf0MxXn3+6n0hs06/wTBqxCfCAE7LJRxyk/dAEvP2FBP6lpwL5K/7ZvHOjXGwp
+ afQOuywiCy2A2JUglQXVn6WXD7Eqijc4UDkEarnpmZBE5b2p0xHyTQDVPx8EmKDPIJPv
+ GvKIA+KsevqN+Km7/QyGrUsR7xO3L8hZ9J+9EhqamREGQlL+e7pRslXCJmWsHznHFd/h
+ X34Xobu4ZWyignuztOIlvpdwcV2VLir5ja7k0nagiEMT876yi/L6eFRbILPXLV/5gxmu
+ gnkuiJrFiFUkCgsRPLdFhDCLApMNEa9jLT8t4/ZEx1bmMOCdI4UkIwn9/4itW5q6jJIt
+ Sh+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=+GNnT/EyqaOSPxSyKsMU91UniAcqVvXD9MwSPPjTHvo=;
- b=ijyt8JlMHTLClGluk6GThlMLWVuwTE7ufdPXCw63WT1go1JJpHNXOUbKWzFAKeYW4o
- nL8WjMeIahmehZn9X0sgdOSntjCBriBgj0hbAEUuO0yEG0hu9g/fERaJCxeg+Nk6lXBs
- A+2y/+1Ag6+yQgQWA+agXhp6UJYPxhVi/6ul5aJFtV9T5QRnC8KRmQC1lu/FqV3vYTQx
- 71Ha6S0tfnlWcRf9kmB8QZrSHHhK0TGgQCWIYQrfgezqEzdWd+7Ij+f2D+Kl4RCmxrp7
- K8dfbu55qwZTOiwBaA4XY1xWdWxgccpyB6Jd0xY2Ad2x6Z9DWmUq2Yp/FpsYQijK3TTg
- zRhw==
-X-Gm-Message-State: APjAAAV8y6g2FVSo70/ToNPTc6IbXCj8Ej+SayZ2hWPVQXHY/O8CMBou
- yBwdnGqRq12L9QkWJWOeMZHES5HHvoAz0DEGQMyFtFmf
-X-Google-Smtp-Source: APXvYqxI7cRBfzvCj7WjHd7D8HXaFy4l0GOeGvvU5TeyC25RKwz/HvOIaHAPfVf1ygY5myYXEa5WFbmPtEutZBQKwMw=
-X-Received: by 2002:ac8:27db:: with SMTP id x27mr24930425qtx.4.1563295458811; 
- Tue, 16 Jul 2019 09:44:18 -0700 (PDT)
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=V5r4x+jFVikpzcbS20aqR8M7VzlnUfUKQ3zFfN6+GRw=;
+ b=jxPLsS5sr2XxU3cQEhLAfpvV2tbqG5i0YnHg3EBOU9Kh91xJNRGW3zCDg8JW0JtmS6
+ YpuSE/vUTpPookzSj4EcoUc1XgG9TNz/3DHCpqiCaAKijRd4GdfqN19HydrEjA5kq/RD
+ 4lW+1WTTROpsNTzf2WYZlREPkg8nV93y9NDkU9wH+cyEnEdPzT7wUkxnvGlGnOxjpq31
+ NA4Y1hrPlAu7JbyhbzNSKjxNcSDkp75UpQoLjdDVamTZNvTshng9YrqlpEOdCJYZhOIa
+ wXpnuzhTYdE1SGe0vKtJpyjAks/Arg2P+BD48tm4puA1BSgnNSgE3HTF/LBnk3NY3joA
+ bRrw==
+X-Gm-Message-State: APjAAAXBddt6z/gNgJ8kMS0Opyz6CcpG9T48oDM5q47SpWdtTZ0FoveB
+ p+u3z98I+RON/6yHSJe8x1MFufHtHZPqCZ3CJDwvkg==
+X-Google-Smtp-Source: APXvYqz6Y0aldye3hzJ+yDvDoof1QU3oeX209TPZQ4v3ccppfNHLbRpm4nAHwJhFztCBFuZ01fD6KWQYyHOgdmm8HN0=
+X-Received: by 2002:a50:8825:: with SMTP id b34mr31151338edb.22.1563306460533; 
+ Tue, 16 Jul 2019 12:47:40 -0700 (PDT)
 MIME-Version: 1.0
-From: glenn tanner <glenntanner3@gmail.com>
-Date: Tue, 16 Jul 2019 12:44:07 -0400
-Message-ID: <CAEXYV_ZkzDQUAzSb_s8kn5eTSmbUybjXtZZzdpf7XLRO-=XY_A@mail.gmail.com>
-Subject: [PATCH] grub-core/commands/basic_math.c: New commands to perform
+References: <CAEXYV_ZkzDQUAzSb_s8kn5eTSmbUybjXtZZzdpf7XLRO-=XY_A@mail.gmail.com>
+In-Reply-To: <CAEXYV_ZkzDQUAzSb_s8kn5eTSmbUybjXtZZzdpf7XLRO-=XY_A@mail.gmail.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Tue, 16 Jul 2019 21:47:29 +0200
+Message-ID: <CAEaD8JOB8gfx7NMmSFod0UL5kJB0k8URi67NrXH8_=U9ebBNTg@mail.gmail.com>
+Subject: Re: [PATCH] grub-core/commands/basic_math.c: New commands to perform
  basic math operations on variables
-To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary="000000000000806634058dcf163b"
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="000000000000415651058dd1a679"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2607:f8b0:4864:20::844
-X-Mailman-Approved-At: Tue, 16 Jul 2019 13:15:13 -0400
+X-Received-From: 2a00:1450:4864:20::544
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -62,194 +63,209 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 16 Jul 2019 16:44:24 -0000
+X-List-Received-Date: Tue, 16 Jul 2019 19:47:47 -0000
 
---000000000000806634058dcf163b
+--000000000000415651058dd1a679
 Content-Type: text/plain; charset="UTF-8"
 
-Added new commands to add and subtract values from grub variables, was
-desirable for automated testing. Compiled and tested under x86_64-efi.
+We should rather have $[...] syntax in parser rather than ad-hoc math
+commands
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 474a63e68..c383f0157 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -2503,3 +2503,8 @@ module = {
-  common = commands/i386/wrmsr.c;
-  enable = x86;
-};
-+
-+module = {
-+  name = basic_math;
-+  common = commands/basic_math.c;
-+};
-diff --git a/grub-core/commands/basic_math.c
-b/grub-core/commands/basic_math.c
-new file mode 100644
-index 000000000..9337cd5b1
---- /dev/null
-+++ b/grub-core/commands/basic_math.c
-@@ -0,0 +1,134 @@
-+/* basic_math.c - basic math functions.  */
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2008,2009,2010  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+/* what any module needs */
-+#include <grub/dl.h>
-+#include <grub/misc.h>
-+#include <grub/extcmd.h>
-+#include <grub/i18n.h>
-+#include <grub/mm.h>
-+/* what my module needs */
-+#include <grub/env.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+static grub_err_t
-+grub_cmd_add (grub_extcmd_context_t ctxt __attribute__ ((unused)), int
-argc, char **args)
-+{
-+  unsigned int i;
-+  int ret, value_int=0, arg_int=0, digit;
-+  const char *value;
-+  char buf[512];
-+
-+  if (argc != 2)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Variable and value
-required"));
-+
-+  value = grub_env_get (args[0]);
-+  if (!value)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Variable must be
-defined"));
-+
-+  for (i=0;i<grub_strlen(value);i++) {
-+    if (grub_isdigit((int)value[i])) {
-+      digit = value[i] - '0';
-+      value_int = (10*value_int) + digit;
-+    }
-+  }
-+
-+  for (i=0;i<grub_strlen(args[1]);i++) {
-+    if (grub_isdigit((int)args[1][i])) {
-+      digit = args[1][i] - '0';
-+      arg_int = (10*arg_int) + digit;
-+    } else {
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Value must be a
-positive interger"));
-+    }
-+  }
-+
-+  ret=value_int+arg_int;
-+  /* grub_printf ("%d\n", ret); */
-+
-+  grub_snprintf (buf, sizeof (buf), "%d", ret);
-+  /* grub_printf ("%s\n", buf); */
-+  grub_env_set (args[0], buf);
-+  return 0;
-+}
-+
-+static grub_err_t
-+grub_cmd_sub (grub_extcmd_context_t ctxt __attribute__ ((unused)), int
-argc, char **args)
-+{
-+  unsigned int i;
-+  int ret, value_int=0, arg_int=0, digit;
-+  const char *value;
-+  char buf[512];
-+
-+  if (argc != 2)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Variable and value
-required"));
-+
-+  value = grub_env_get (args[0]);
-+  if (!value)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Variable must be
-defined"));
-+
-+  for (i=0;i<grub_strlen(value);i++) {
-+    if (grub_isdigit((int)value[i])) {
-+      digit = value[i] - '0';
-+      value_int = (10*value_int) + digit;
-+    }
-+  }
-+
-+  for (i=0;i<grub_strlen(args[1]);i++) {
-+    if (grub_isdigit((int)args[1][i])) {
-+      digit = args[1][i] - '0';
-+      arg_int = (10*arg_int) + digit;
-+    } else {
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Value must be a
-positive interger"));
-+    }
-+  }
-+
-+  if (arg_int > value_int)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Result may not be
-negitive"));
-+
-+  ret=value_int-arg_int;
-+  /* grub_printf ("%d\n", ret); */
-+
-+  grub_snprintf (buf, sizeof (buf), "%d", ret);
-+  /* grub_printf ("%s\n", buf); */
-+  grub_env_set (args[0], buf);
-+  return 0;
-+}
-+
-+static grub_extcmd_t cmd_add, cmd_sub;
-+
+On Tue, 16 Jul 2019, 19:15 glenn tanner, <glenntanner3@gmail.com> wrote:
 
-+GRUB_MOD_INIT(basic_math)
-+{
-+  cmd_add =
-+    grub_register_extcmd ("add", grub_cmd_add, 0,
-+                         N_("<variable_name> <value>"),
-+                         N_("Add value to variable."),
-+                         0);
-+  cmd_sub =
-+    grub_register_extcmd ("sub", grub_cmd_sub, 0,
-+                         N_("<variable_name> <value>"),
-+                         N_("Subtract value from variable."),
-+                         0);
-+}
-+
-+GRUB_MOD_FINI(basic_math)
-+{
-+  grub_unregister_extcmd (cmd_add);
-+  grub_unregister_extcmd (cmd_sub);
-+}
+> Added new commands to add and subtract values from grub variables, was
+> desirable for automated testing. Compiled and tested under x86_64-efi.
+>
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 474a63e68..c383f0157 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -2503,3 +2503,8 @@ module = {
+>   common = commands/i386/wrmsr.c;
+>   enable = x86;
+> };
+> +
+> +module = {
+> +  name = basic_math;
+> +  common = commands/basic_math.c;
+> +};
+> diff --git a/grub-core/commands/basic_math.c
+> b/grub-core/commands/basic_math.c
+> new file mode 100644
+> index 000000000..9337cd5b1
+> --- /dev/null
+> +++ b/grub-core/commands/basic_math.c
+> @@ -0,0 +1,134 @@
+> +/* basic_math.c - basic math functions.  */
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2008,2009,2010  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +/* what any module needs */
+> +#include <grub/dl.h>
+> +#include <grub/misc.h>
+> +#include <grub/extcmd.h>
+> +#include <grub/i18n.h>
+> +#include <grub/mm.h>
+> +/* what my module needs */
+> +#include <grub/env.h>
+> +
+> +GRUB_MOD_LICENSE ("GPLv3+");
+> +
+> +static grub_err_t
+> +grub_cmd_add (grub_extcmd_context_t ctxt __attribute__ ((unused)), int
+> argc, char **args)
+> +{
+> +  unsigned int i;
+> +  int ret, value_int=0, arg_int=0, digit;
+> +  const char *value;
+> +  char buf[512];
+> +
+> +  if (argc != 2)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Variable and value
+> required"));
+> +
+> +  value = grub_env_get (args[0]);
+> +  if (!value)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Variable must be
+> defined"));
+> +
+> +  for (i=0;i<grub_strlen(value);i++) {
+> +    if (grub_isdigit((int)value[i])) {
+> +      digit = value[i] - '0';
+> +      value_int = (10*value_int) + digit;
+> +    }
+> +  }
+> +
+> +  for (i=0;i<grub_strlen(args[1]);i++) {
+> +    if (grub_isdigit((int)args[1][i])) {
+> +      digit = args[1][i] - '0';
+> +      arg_int = (10*arg_int) + digit;
+> +    } else {
+> +      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Value must be a
+> positive interger"));
+> +    }
+> +  }
+> +
+> +  ret=value_int+arg_int;
+> +  /* grub_printf ("%d\n", ret); */
+> +
+> +  grub_snprintf (buf, sizeof (buf), "%d", ret);
+> +  /* grub_printf ("%s\n", buf); */
+> +  grub_env_set (args[0], buf);
+> +  return 0;
+> +}
+> +
+> +static grub_err_t
+> +grub_cmd_sub (grub_extcmd_context_t ctxt __attribute__ ((unused)), int
+> argc, char **args)
+> +{
+> +  unsigned int i;
+> +  int ret, value_int=0, arg_int=0, digit;
+> +  const char *value;
+> +  char buf[512];
+> +
+> +  if (argc != 2)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Variable and value
+> required"));
+> +
+> +  value = grub_env_get (args[0]);
+> +  if (!value)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Variable must be
+> defined"));
+> +
+> +  for (i=0;i<grub_strlen(value);i++) {
+> +    if (grub_isdigit((int)value[i])) {
+> +      digit = value[i] - '0';
+> +      value_int = (10*value_int) + digit;
+> +    }
+> +  }
+> +
+> +  for (i=0;i<grub_strlen(args[1]);i++) {
+> +    if (grub_isdigit((int)args[1][i])) {
+> +      digit = args[1][i] - '0';
+> +      arg_int = (10*arg_int) + digit;
+> +    } else {
+> +      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Value must be a
+> positive interger"));
+> +    }
+> +  }
+> +
+> +  if (arg_int > value_int)
+> +    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Result may not be
+> negitive"));
+> +
+> +  ret=value_int-arg_int;
+> +  /* grub_printf ("%d\n", ret); */
+> +
+> +  grub_snprintf (buf, sizeof (buf), "%d", ret);
+> +  /* grub_printf ("%s\n", buf); */
+> +  grub_env_set (args[0], buf);
+> +  return 0;
+> +}
+> +
+> +static grub_extcmd_t cmd_add, cmd_sub;
+> +
+>
+> +GRUB_MOD_INIT(basic_math)
+> +{
+> +  cmd_add =
+> +    grub_register_extcmd ("add", grub_cmd_add, 0,
+> +                         N_("<variable_name> <value>"),
+> +                         N_("Add value to variable."),
+> +                         0);
+> +  cmd_sub =
+> +    grub_register_extcmd ("sub", grub_cmd_sub, 0,
+> +                         N_("<variable_name> <value>"),
+> +                         N_("Subtract value from variable."),
+> +                         0);
+> +}
+> +
+> +GRUB_MOD_FINI(basic_math)
+> +{
+> +  grub_unregister_extcmd (cmd_add);
+> +  grub_unregister_extcmd (cmd_sub);
+> +}
+>
+> --
+> Regards,
+> Glenn Tanner
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
---
-Regards,
-Glenn Tanner
-
---000000000000806634058dcf163b
+--000000000000415651058dd1a679
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"ltr"><div><font color=3D"#000000" face=3D"monospace">Added new =
-commands to add and subtract values from grub variables, was desirable=C2=
-=A0for automated testing. Compiled and tested under x86_64-efi.</font></div=
-><div><span style=3D"font-family:monospace"><span style=3D"color:rgb(0,0,0)=
-"><br></span></span></div><div><span style=3D"font-family:monospace"><span =
-style=3D"color:rgb(0,0,0)">diff --git a/grub-core/Makefile.core.def b/grub-=
-core/Makefile.core.def
+<div dir=3D"auto">We should rather have $[...] syntax in parser rather than=
+ ad-hoc math commands</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">On Tue, 16 Jul 2019, 19:15 glenn tanner, &lt;<a href=
+=3D"mailto:glenntanner3@gmail.com">glenntanner3@gmail.com</a>&gt; wrote:<br=
+></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-=
+left:1px #ccc solid;padding-left:1ex"><div dir=3D"ltr"><div><font color=3D"=
+#000000" face=3D"monospace">Added new commands to add and subtract values f=
+rom grub variables, was desirable=C2=A0for automated testing. Compiled and =
+tested under x86_64-efi.</font></div><div><span style=3D"font-family:monosp=
+ace"><span style=3D"color:rgb(0,0,0)"><br></span></span></div><div><span st=
+yle=3D"font-family:monospace"><span style=3D"color:rgb(0,0,0)">diff --git a=
+/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
 </span><br>index 474a63e68..c383f0157 100644
 <br>--- a/grub-core/Makefile.core.def
 <br>+++ b/grub-core/Makefile.core.def
@@ -292,7 +308,8 @@ e the
 <br>+ * =C2=A0You should have received a copy of the GNU General Public Lic=
 ense
 <br>+ * =C2=A0along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www.=
-gnu.org/licenses/">http://www.gnu.org/licenses/</a>&gt;.
+gnu.org/licenses/" target=3D"_blank" rel=3D"noreferrer">http://www.gnu.org/=
+licenses/</a>&gt;.
 <br>+ */
 <br>+
 <br>+/* what any module needs */
@@ -422,9 +439,17 @@ N_(&quot;Subtract value from variable.&quot;),
 <br>+{
 <br>+ =C2=A0grub_unregister_extcmd (cmd_add);
 <br>+ =C2=A0grub_unregister_extcmd (cmd_sub);
-<br>+}</span></div><div><div dir=3D"ltr" class=3D"gmail_signature" data-sma=
-rtmail=3D"gmail_signature"><div dir=3D"ltr"><div><br>--<br>Regards,<br>Glen=
-n Tanner</div></div></div></div></div>
+<br>+}</span></div><div><div dir=3D"ltr" class=3D"m_2431333766601762890gmai=
+l_signature" data-smartmail=3D"gmail_signature"><div dir=3D"ltr"><div><br>-=
+-<br>Regards,<br>Glenn Tanner</div></div></div></div></div>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
 
---000000000000806634058dcf163b--
+--000000000000415651058dd1a679--
 
