@@ -1,56 +1,91 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1ho9jv-0001U3-TT
-	for mharc-grub-devel@gnu.org; Thu, 18 Jul 2019 12:58:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46110)
+	id 1hoBGH-0006WH-65
+	for mharc-grub-devel@gnu.org; Thu, 18 Jul 2019 14:36:13 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47788)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <phcoder@gmail.com>) id 1ho9jt-0001QQ-GU
- for grub-devel@gnu.org; Thu, 18 Jul 2019 12:58:42 -0400
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1hoBGE-0006Uq-Fg
+ for grub-devel@gnu.org; Thu, 18 Jul 2019 14:36:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <phcoder@gmail.com>) id 1ho9js-0002Pd-Bo
- for grub-devel@gnu.org; Thu, 18 Jul 2019 12:58:41 -0400
-Received: from mail-ed1-x544.google.com ([2a00:1450:4864:20::544]:42179)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ho9js-0002P0-2F
- for grub-devel@gnu.org; Thu, 18 Jul 2019 12:58:40 -0400
-Received: by mail-ed1-x544.google.com with SMTP id v15so31080975eds.9
- for <grub-devel@gnu.org>; Thu, 18 Jul 2019 09:58:39 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=q24Nlym4pwIy2/Y8wd0CGulfKfQ465ZMmLjiZjJflpc=;
- b=j0Ddu9jL+eqjaZX0d5Xqo8K2Bc7bOe5x0/tf9zVo3WnRYotAbPYEgkVOfyAlr0fuk9
- fojQsqDePtShc28WfZDIzdYLrcShEKplYT5jyCeFpwhjWNSob21Np7xDDnCSJJ6RIz/F
- m16st5Cd34I8v7wzyJl90vE+cQ0HLVrKrpVjsqYu+HISXUMLRWOL1Dtruvgoe/TR0Sd2
- QP/BXfZEKPP37S9mGsKW3yTyMTLDvCg9Ro1ya5ifnR7pZgSmRfA4c1fzBvXJMQFEisTo
- ZV4hlRQh1cwT2g85tNKTjbWbAP8JJLJ142eZqlxDFtJ5876p228pnjOdUKC7M+HyUpmq
- bLdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=q24Nlym4pwIy2/Y8wd0CGulfKfQ465ZMmLjiZjJflpc=;
- b=qAo/JLCn5t0LF0d+Phm7j0/fSym4tijMXk8UWdiuz9Stn54S4rNUH6yUouqvhhTkA1
- qAEFZpoUKl5hqA3GIj58VfOLX8HN30wwzicqkif11YoAu773PIToOR9RwpD8vJlWCcyu
- LkXY6rU5CytxMgxPgiF81L6Y2MdGD1VqVj1F3yQO56MFaaA4gsd86r+Cbtb4iPAKSANX
- o7pEcERMm5pcAy8vrBpA/1wJzAZePfC+CrYWFBFa81PZb4Z/F5aaxj655n7VrAp+Bt0x
- 7SdRUVGbhEXqihWcaNmUD5yQx4ijlNe4mERsCiBPmdHXo31UdfATkuFKl7nPfm+cSjKz
- 5p0w==
-X-Gm-Message-State: APjAAAVpTcFh+AaskX7ATWcV1R9tHcDr6PCZqmFuCyeEfKNdgVaVFDIH
- lwvlICMurOQY1OSB6ycHDdOQ+Pb++lYwi1ZXVAfCO4Mw
-X-Google-Smtp-Source: APXvYqwQr8mq1ZsfmPsPpMpx74QDBB0qVZRajV0rL4ee5TsJIHJbO17QuJYEmCMqMCKjs8Fd0mX7EeNowRJ7XHWOCkA=
-X-Received: by 2002:a50:b6c7:: with SMTP id f7mr40833106ede.275.1563469118359; 
- Thu, 18 Jul 2019 09:58:38 -0700 (PDT)
-MIME-Version: 1.0
-References: <20190604102734.1525-1-agraf@csgraf.de>
-In-Reply-To: <20190604102734.1525-1-agraf@csgraf.de>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Thu, 18 Jul 2019 18:58:27 +0200
-Message-ID: <CAEaD8JMqfAQRaidBJiYK=pqdatuBsn02HJQVurTsiJr-95XgoA@mail.gmail.com>
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1hoBGC-0002W8-ON
+ for grub-devel@gnu.org; Thu, 18 Jul 2019 14:36:10 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:46883)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1hoBGC-0002Ry-F9
+ for grub-devel@gnu.org; Thu, 18 Jul 2019 14:36:08 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.85)
+ with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id <1hoBG8-000PhV-TK>; Thu, 18 Jul 2019 20:36:04 +0200
+Received: from p57bd90d0.dip0.t-ipconnect.de ([87.189.144.208]
+ helo=[192.168.178.40]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
+ with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id <1hoBG8-000MFV-Mc>; Thu, 18 Jul 2019 20:36:04 +0200
 Subject: Re: [PATCH v3 00/10] Travis fixes
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2a00:1450:4864:20::544
+References: <20190604102734.1525-1-agraf@csgraf.de>
+ <CAEaD8JMqfAQRaidBJiYK=pqdatuBsn02HJQVurTsiJr-95XgoA@mail.gmail.com>
+Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Openpgp: preference=signencrypt
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+ mQINBE3JE9wBEADMrYGNfz3oz6XLw9XcWvuIxIlPWoTyw9BxTicfGAv0d87wngs9U+d52t/R
+ EggPePf34gb7/k8FBY1IgyxnZEB5NxUb1WtW0M3GUxpPx6gBZqOm7SK1ZW3oSORw+T7Aezl3
+ Zq4Nr4Nptqx7fnLpXfRDs5iYO/GX8WuL8fkGS/gIXtxKewd0LkTlb6jq9KKq8qn8/BN5YEKq
+ JlM7jsENyA5PIe2npN3MjEg6p+qFrmrzJRuFjjdf5vvGfzskrXCAKGlNjMMA4TgZvugOFmBI
+ /iSyV0IOaj0uKhes0ZNX+lQFrOB4j6I5fTBy7L/T3W/pCWo3wVkknNYa8TDYT73oIZ7Aimv+
+ k7OzRfnxsSOAZT8Re1Yt8mvzr6FHVFjr/VdyTtO5JgQZ6LEmvo4Ro+2ByBmCHORCQ0NJhD1U
+ 3avjGfvfslG999W0WEZLTeaGkBAN1yG/1bgGAytQQkD9NsVXqBy7S3LVv9bB844ysW5Aj1nv
+ tgIz14E2WL8rbpfjJMXi7B5ha6Lxf3rFOgxpr6ZoEn+bGG4hmrO+/ReA4SerfMqwSTnjZsZv
+ xMJsx2B9c8DaZE8GsA4I6lsihbJmXhw8i7Cta8Dx418wtEbXhL6m/UEk60O7QD1VBgGqDMnJ
+ DFSlvKa9D+tZde/kHSNmQmLLzxtDbNgBgmR0jUlmxirijnm8bwARAQABtFRKb2huIFBhdWwg
+ QWRyaWFuIEdsYXViaXR6IChGcmVpZSBVbml2ZXJzaXRhZXQgQmVybGluKSA8Z2xhdWJpdHpA
+ cGh5c2lrLmZ1LWJlcmxpbi5kZT6JAlEEEwEIADsCGwMFCwkIBwMFFQoJCAsFFgIDAQACHgEC
+ F4AWIQRi/4p1hOApVpVGAAZ0Jjs39bX5EwUCWhQoUgIZAQAKCRB0Jjs39bX5Ez/ID/98r9c4
+ WUSgOHVPSMVcOVziMOi+zPWfF1OhOXW+atpTM4LSSp66196xOlDFHOdNNmO6kxckXAX9ptvp
+ Bc0mRxa7OrC168fKzqR7P75eTsJnVaOu+uI/vvgsbUIosYdkkekCxDAbYCUwmzNotIspnFbx
+ iSPMNrpw7Ud/yQkS9TDYeXnrZDhBp7p5+naWCD/yMvh7yVCA4Ea8+xDVoX+kjv6EHJrwVupO
+ pMa39cGs2rKYZbWTazcflKH+bXG3FHBrwh9XRjA6A1CTeC/zTVNgGF6wvw/qT2x9tS7WeeZ1
+ jvBCJub2cb07qIfuvxXiGcYGr+W4z9GuLCiWsMmoff/Gmo1aeMZDRYKLAZLGlEr6zkYh1Abt
+ iz0YLqIYVbZAnf8dCjmYhuwPq77IeqSjqUqI2Cb0oOOlwRKVWDlqAeo0Bh8DrvZvBAojJf4H
+ nQZ/pSz0yaRed/0FAmkVfV+1yR6BtRXhkRF6NCmguSITC96IzE26C6n5DBb43MR7Ga/mof4M
+ UufnKADNG4qz57CBwENHyx6ftWJeWZNdRZq10o0NXuCJZf/iulHCWS/hFOM5ygfONq1Vsj2Z
+ DSWvVpSLj+Ufd2QnmsnrCr1ZGcl72OC24AmqFWJY+IyReHWpuABEVZVeVDQooJ0K4yqucmrF
+ R7HyH7oZGgR0CgYHCI+9yhrXHrQpyLkCDQRNyRQuARAArCaWhVbMXw9iHmMH0BN/TuSmeKtV
+ h/+QOT5C5Uw+XJ3A+OHr9rB+SpndJEcDIhv70gLrpEuloXhZI9VYazfTv6lrkCZObXq/NgDQ
+ Mnu+9E/E/PE9irqnZZOMWpurQRh41MibRii0iSr+AH2IhRL6CN2egZID6f93Cdu7US53ZqIx
+ bXoguqGB2CK115bcnsswMW9YiVegFA5J9dAMsCI9/6M8li+CSYICi9gq0LdpODdsVfaxmo4+
+ xYFdXoDN33b8Yyzhbh/I5gtVIRpfL+Yjfk8xAsfz78wzifSDckSB3NGPAXvs6HxKc50bvf+P
+ 6t2tLpmB/KrpozlZazq16iktY97QulyEY9JWCiEgDs6EKb4wTx+lUe4yS9eo95cBV+YlL+BX
+ kJSAMyxgSOy35BeBaeUSIrYqfHpbNn6/nidwDhg/nxyJs8mPlBvHiCLwotje2AhtYndDEhGQ
+ KEtEaMQEhDi9MsCGHe+00QegCv3FRveHwzGphY1YlRItLjF4TcFz1SsHn30e7uLTDe/pUMZU
+ Kd1xU73WWr0NlWG1g49ITyaBpwdv/cs/RQ5laYYeivnag81TcPCDbTm7zXiwo53aLQOZj4u3
+ gSQvAUhgYTQUstMdkOMOn0PSIpyVAq3zrEFEYf7bNSTcdGrgwCuCBe4DgI3Vu4LOoAeI428t
+ 2dj1K1EAEQEAAYkCHwQYAQgACQUCTckULgIbDAAKCRB0Jjs39bX5E683EAC1huywL4BlxTj7
+ FTm7FiKd5/KEH5/oaxLQN26mn8yRkP/L3xwiqXxdd0hnrPyUe8mUOrSg7KLMul+pSRxPgaHA
+ xt1I1hQZ30cJ1j/SkDIV2ImSf75Yzz5v72fPiYLq9+H3qKZwrgof9yM/s0bfsSX/GWyFatvo
+ Koo+TgrE0rmtQw82vv7/cbDAYceQm1bRB8Nr8agPyGXYcjohAj7NJcra4hnu1wUw3yD05p/B
+ Rntv7NvPWV3Oo7DKCWIS4RpEd6I6E+tN3GCePqROeK1nDv+FJWLkyvwLigfNaCLro6/292YK
+ VMdBISNYN4s6IGPrXGGvoDwo9RVo6kBhlYEfg6+2eaPCwq40IVfKbYNwLLB2MR2ssL4yzmDo
+ OR3rQFDPj+QcDvH4/0gCQ+qRpYATIegS8zU5xQ8nPL8lba9YNejaOMzw8RB80g+2oPOJ3Wzx
+ oMsmw8taUmd9TIw/bJ2VO1HniiJUGUXCqoeg8homvBOQ0PmWAWIwjC6nf6CIuIM4Egu2I5Kl
+ jEF9ImTPcYZpw5vhdyPwBdXW2lSjV3EAqknWujRgcsm84nycuJnImwJptR481EWmtuH6ysj5
+ YhRVGbQPfdsjVUQfZdRdkEv4CZ90pdscBi1nRqcqANtzC+WQFwekDzk2lGqNRDg56s+q0KtY
+ scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <31f4a226-cdbe-3e48-1634-5ed70a5c4e09@physik.fu-berlin.de>
+Date: Thu, 18 Jul 2019 20:36:03 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+ Thunderbird/60.7.2
+MIME-Version: 1.0
+In-Reply-To: <CAEaD8JMqfAQRaidBJiYK=pqdatuBsn02HJQVurTsiJr-95XgoA@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 87.189.144.208
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -62,68 +97,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Jul 2019 16:58:42 -0000
+X-List-Received-Date: Thu, 18 Jul 2019 18:36:11 -0000
 
-LGTM for the whole series. I do care about mips and ia64 but I think
-it's fine to disable them for now and iterate from there
+On 7/18/19 6:58 PM, Vladimir 'phcoder' Serbinenko wrote:
+> LGTM for the whole series. I do care about mips and ia64 but I think
+> it's fine to disable them for now and iterate from there
+Unless I am missing something, ia64 should be fine as the issue in question
+has been fixed. So, it's only mips that needs to be disabled due to the toolchain
+being used not being able to build all mips targets.
 
-On Tue, Jun 4, 2019 at 12:30 PM Alexander Graf <agraf@csgraf.de> wrote:
->
-> This patch set collects a few fixes for Travis CI since the initial
-> commit was applied:
->
->   - catch up with the tree
->   - fix targets that need a board specified
->   - make mkimage loop more robust
->   - add QEMU tests for ARM and AArch64 EFI targets
->   - add ARM Thumb mode tests
->   - verify that on demand module and config loading from TFTP works
->   - disable MIPS/IA64 tests
->   - add arm_thumb test
->
-> That way we should hopefully catch even more problems going forward.
->
-> v1 -> v2:
->
->   - add ARM Thumb mode tests
->   - verify that on demand module and config loading from TFTP works
->   - use local gnulib (saves ~3m git checkout time)
->
-> v2 -> v3:
->
->   - add arm_thumb target
->   - disable MIPS/IA64
->   - Use 19.03 release firmware files
->   - add comments to why we still use the system gnulib
->
-> Alexander Graf (10):
->   travis: Run bootstrap instead of autogen.sh
->   travis: Fix sparc64 test
->   travis: Fix mips QEMU target
->   travis: Fix arm coreboot test and make loop more robus
->   arm coreboot: Use common directory path
->   travis: Add smoke tests for arm and aarch64
->   travis: Add ARM thumb target to tests
->   travis: Test module loading from tftp as well
->   travis: Disable MIPS target
->   travis: Disable IA64 target
->
->  .travis.yml    | 67 +++++++++++++++++++++++++++++++++++++++++++++-------------
->  util/mkimage.c |  4 ++--
->  2 files changed, 54 insertions(+), 17 deletions(-)
->
-> --
-> 2.16.4
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
-
+Adrian
 
 -- 
-Regards
-Vladimir 'phcoder' Serbinenko
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
