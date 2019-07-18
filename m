@@ -1,60 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1ho5bk-0003mc-Hx
-	for mharc-grub-devel@gnu.org; Thu, 18 Jul 2019 08:34:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43995)
+	id 1ho5iC-0008R4-V9
+	for mharc-grub-devel@gnu.org; Thu, 18 Jul 2019 08:40:40 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46208)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <phcoder@gmail.com>) id 1ho5bh-0003mW-J9
- for grub-devel@gnu.org; Thu, 18 Jul 2019 08:33:58 -0400
+ (envelope-from <phcoder@gmail.com>) id 1ho5iA-0008Pr-BD
+ for grub-devel@gnu.org; Thu, 18 Jul 2019 08:40:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <phcoder@gmail.com>) id 1ho5bg-0008Fr-J4
- for grub-devel@gnu.org; Thu, 18 Jul 2019 08:33:57 -0400
-Received: from mail-ed1-x542.google.com ([2a00:1450:4864:20::542]:42210)
+ (envelope-from <phcoder@gmail.com>) id 1ho5i9-0004FE-8Q
+ for grub-devel@gnu.org; Thu, 18 Jul 2019 08:40:38 -0400
+Received: from mail-ed1-x530.google.com ([2a00:1450:4864:20::530]:36926)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ho5bg-0008F2-8s
- for grub-devel@gnu.org; Thu, 18 Jul 2019 08:33:56 -0400
-Received: by mail-ed1-x542.google.com with SMTP id v15so30072365eds.9
- for <grub-devel@gnu.org>; Thu, 18 Jul 2019 05:33:55 -0700 (PDT)
+ (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ho5i9-0004Eo-1p
+ for grub-devel@gnu.org; Thu, 18 Jul 2019 08:40:37 -0400
+Received: by mail-ed1-x530.google.com with SMTP id w13so30095107eds.4
+ for <grub-devel@gnu.org>; Thu, 18 Jul 2019 05:40:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
  h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=J4XVwSbeg2m9yfhzBJKqjaHC7P8t6xU3I/Yc7i23FQs=;
- b=Zsu0mlz2X8npgorz+kUsk8vkgqPKERlaD+vmepjsSqQ6Meeo3M46SMJ7ZOy0nhG4X6
- T8CqjCINLGzo7EPgx3CKFzge7S+dFS5DTaVZOnmjm54njzteN0vA5B8Oc8XbCor8sHjF
- uspXVz/GlqY5onY6NblX8kcSVWAa+LRyHDjGHZSCqqzORq6nZ6UMrixtD2oktq/Bgeh3
- E5yDNre8DMyP3zXTYGoCb5zbTG9YZkTKWiGP35F0s55+z3TPbGbybTv89zZA/Og23d8Q
- pg4++Ufev3q6aaNfyB4qwDiACRGytSQWKE7w412WWIP+jkJ6GYFxiKqYnsRhcZWwR/Ow
- DpkA==
+ :content-transfer-encoding;
+ bh=3JrC0ADSon2173JtoWAkmK9UMF7zA1fneTwpLdLWXWs=;
+ b=VdP/MGS/nG7k3tKFMQFnJykAp2osSuh4lPZEsCRKiBNUzTnBRvbPv7xfUElkfvZXqQ
+ OMuuua4xEK075A4GSV4QO7rmaZSxMnDCm961aglIrFY1Ezi2LjEIqTfPBa3V9lnDWGUm
+ GxGCMWRfCWGxEvEipgrz56rtXu/QGLpFi8k3gCPNHAueZ3A/LGj7rUmTz13etigEQL/j
+ 6x5Xhy7BylQlAB3j69pePApIa2cJgU+NXl0yoNIJi0+lmOl8Ra+kgJhkRKNrKfd3izLi
+ EL6m88rn2PRvLn2nGSrC3lEmetAYCLUVQjL+We8MfMsoTRwFbuYuhKStr+GYndw7S/ff
+ 55qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=J4XVwSbeg2m9yfhzBJKqjaHC7P8t6xU3I/Yc7i23FQs=;
- b=h8S2VOXVHAmkVkYxY/OeBBCtoNJTTNlGcvKcl0W4BjKspchebyKqVXZ7YAr4cIlsts
- pWUhaxCBMHKDkvkBEnxr0Db/HJfiRmE24CKanT14x568RwMh16YIXBWyH3Z/7Pt1B4xv
- O3YcbzFf8J6HtFVeFSlSJA64nUnFtifTLPw6Or49NarbOsVL27VyNlVR3KNtdWdWJB4L
- zzOkOFae9BF5Jm17gc6gMO4T6WmMZ4LiLqZx+2aJAk31kBnYK89WSPR7eFW8AVKgVcIt
- R7OOFLCOIK0r2JuIpc7hr9OI7DudCTgQ3Q9nZWPGHzdMlVTuh50JqGUOcWyoNBD9ECzf
- EC5w==
-X-Gm-Message-State: APjAAAUKkCufGQuNP0PN2OUXs319SnCy7XqivxqLPcciEYhm+aCMcdcn
- CTEZ5wSzyjP+D+Rbp85IYiMrqLpqmVlGGjnK980=
-X-Google-Smtp-Source: APXvYqxWgU/JKb1VRbKqtrLElCYYepL0aPq+K7jUwHegXXO77H0KXpwz0NTM1NjRRUNJAPqSKMYhBUHyg2xh8WTimNE=
-X-Received: by 2002:a17:906:7c8d:: with SMTP id
- w13mr34925968ejo.264.1563453234356; 
- Thu, 18 Jul 2019 05:33:54 -0700 (PDT)
+ :message-id:subject:to:content-transfer-encoding;
+ bh=3JrC0ADSon2173JtoWAkmK9UMF7zA1fneTwpLdLWXWs=;
+ b=aIwg1+mi3/LNt/bLKKXEGK6uRYyYhZ38fWHVEpLez3H+Zi020MRBUiKSgdzPejicAX
+ e5Dg+S3jXyaLpSxwBNv6uvc0IJVj+nz7xviDA2jyIjuV50ARtN0WWtAor3B9NQ2su/1e
+ NxP4v7g3TNwzVkwMj9NnGKezwCFX5T5OPpbTcskOgrAjrT7J9Zq28d0qEV/W/T1cROrI
+ 8f3jmdYkP88J28QHeMyhjkk9sIthtaZSfx+arYi9wz0QemCgl9U956MtQ+N16EeLefYQ
+ VYV+1bzzfOnuwK7uHvhAq8Mu7xxxTqfPInYmpNY/C1XQFMc3VMdHVwG8444CSyQ08TRF
+ pszg==
+X-Gm-Message-State: APjAAAWcbUxXryJyTVPuNPg5vQx5yxYpbBj7TtlCnxpDiu3D9aA9+S1P
+ AkHFy5KXWFm4fxp5E/OKhdXUxUBhMYgyQW5BwBuarbSF
+X-Google-Smtp-Source: APXvYqxXUO3hwuKstADSdgygf/0UDjPoLwGpXFy/h9Jk9Gut+o8gestva3+hAmVoYa36soqtAM2vg4dZZW4/yapw0Ps=
+X-Received: by 2002:aa7:d28a:: with SMTP id w10mr40212636edq.251.1563453635447; 
+ Thu, 18 Jul 2019 05:40:35 -0700 (PDT)
 MIME-Version: 1.0
-References: <20190714224025.22959-1-jrtc27@jrtc27.com>
- <CAEaD8JPYZF-w1LXANjuqm7LaMHGGFFLUEmrUwo36UiuE51gWpw@mail.gmail.com>
- <65391e55-6610-127e-f84c-2276a3889303@physik.fu-berlin.de>
-In-Reply-To: <65391e55-6610-127e-f84c-2276a3889303@physik.fu-berlin.de>
+References: <CANrL=y9yHdmaYQLC5FffiC80JE2KO4QrBWjygAtYWspzw0Z1hA@mail.gmail.com>
+In-Reply-To: <CANrL=y9yHdmaYQLC5FffiC80JE2KO4QrBWjygAtYWspzw0Z1hA@mail.gmail.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Thu, 18 Jul 2019 14:33:39 +0200
-Message-ID: <CAEaD8JPnAGauCADYZsJxBNw2kY4mKvxJ2SGb0pbrhm-JVDoeOA@mail.gmail.com>
-Subject: Re: [PATCH] sparc64: Fix BIOS Boot Partition support
-To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Date: Thu, 18 Jul 2019 14:40:21 +0200
+Message-ID: <CAEaD8JMs=uyyF8qcAiyh1X9CmjjZz72_G67-tg4aj0J77DrbDA@mail.gmail.com>
+Subject: Re: GRUB bug with UEFI mode on HP 250 G6 Notebook
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2a00:1450:4864:20::542
+X-Received-From: 2a00:1450:4864:20::530
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -66,28 +64,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Jul 2019 12:33:58 -0000
+X-List-Received-Date: Thu, 18 Jul 2019 12:40:39 -0000
 
-Committed
+We don't manage grub-installer. It's Ubuntu-specific wrapper
 
-On Thu, Jul 18, 2019 at 12:03 AM John Paul Adrian Glaubitz
-<glaubitz@physik.fu-berlin.de> wrote:
+On Mon, Jul 15, 2019 at 10:25 PM Artyom Pozharov
+<pozharovartyom@gmail.com> wrote:
 >
-> On 7/16/19 2:02 PM, Vladimir 'phcoder' Serbinenko wrote:
-> > LGTM. Let's give it another day on ML, then I'll commit it
-> Friendly reminder ;-).
->
-> Adrian
->
-> --
->  .''`.  John Paul Adrian Glaubitz
-> : :' :  Debian Developer - glaubitz@debian.org
-> `. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
->   `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+> Hello, GRUB2 Developers. I noticed the critical error with GRUB-installer=
+ package. Please, take attention to it. I can't install GNU/Linux distribut=
+ions in UEFI, because this error appears. There are no problems with BIOS-c=
+ompability mode. Thanks in advance! https://bugs.launchpad.net/ubuntu/+sour=
+ce/grub-installer/+bug/1835664
+> Yours sincerely, Artyom!
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
 
--- 
+--=20
 Regards
 Vladimir 'phcoder' Serbinenko
 
