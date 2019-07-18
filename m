@@ -1,58 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1ho9Sd-0004QH-Jk
-	for mharc-grub-devel@gnu.org; Thu, 18 Jul 2019 12:40:51 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40983)
+	id 1ho9jv-0001U3-TT
+	for mharc-grub-devel@gnu.org; Thu, 18 Jul 2019 12:58:43 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46110)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <phcoder@gmail.com>) id 1ho9Sb-0004PR-3T
- for grub-devel@gnu.org; Thu, 18 Jul 2019 12:40:50 -0400
+ (envelope-from <phcoder@gmail.com>) id 1ho9jt-0001QQ-GU
+ for grub-devel@gnu.org; Thu, 18 Jul 2019 12:58:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <phcoder@gmail.com>) id 1ho9Sa-000403-4y
- for grub-devel@gnu.org; Thu, 18 Jul 2019 12:40:49 -0400
-Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529]:40672)
+ (envelope-from <phcoder@gmail.com>) id 1ho9js-0002Pd-Bo
+ for grub-devel@gnu.org; Thu, 18 Jul 2019 12:58:41 -0400
+Received: from mail-ed1-x544.google.com ([2a00:1450:4864:20::544]:42179)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ho9SZ-0003yX-Nb
- for grub-devel@gnu.org; Thu, 18 Jul 2019 12:40:47 -0400
-Received: by mail-ed1-x529.google.com with SMTP id k8so30968751eds.7
- for <grub-devel@gnu.org>; Thu, 18 Jul 2019 09:40:47 -0700 (PDT)
+ (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ho9js-0002P0-2F
+ for grub-devel@gnu.org; Thu, 18 Jul 2019 12:58:40 -0400
+Received: by mail-ed1-x544.google.com with SMTP id v15so31080975eds.9
+ for <grub-devel@gnu.org>; Thu, 18 Jul 2019 09:58:39 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=xqnn7kk9mBw3Y0XsKXZvX2EQmzpI1fGlLEsIKXDh97s=;
- b=S0Vp0dPEXlw4LtPOdliZ4Mdq2rGNWwENZFAHl9Zey8Fd43SAOJW209I2/1q8qzucVu
- 7aVnRtBcLj8xl0XPPar5Rza+SPFUIafahxIyJgKPq8JZ8BlvVwpyw6QNssD7qLJr/4/h
- 7hHyfTM9PC6+tI7IG1voTUSbHwK9g8u3yyvKpzRVLFJFhQGDLt6dhxxv5AAMV5GcGB41
- ZM3pd6npOoD+8X2i+kFq9/uhfzVRUOWgluP92roCoLja0hMR8vHuEHkcb8pAoSM+QVDl
- iFs73l9zgsNeygHirX4gWQzuqVYQJa2OnXxnbiyW5zyQxQ+WhVtXdpZdXboS3385MHmx
- R1FQ==
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=q24Nlym4pwIy2/Y8wd0CGulfKfQ465ZMmLjiZjJflpc=;
+ b=j0Ddu9jL+eqjaZX0d5Xqo8K2Bc7bOe5x0/tf9zVo3WnRYotAbPYEgkVOfyAlr0fuk9
+ fojQsqDePtShc28WfZDIzdYLrcShEKplYT5jyCeFpwhjWNSob21Np7xDDnCSJJ6RIz/F
+ m16st5Cd34I8v7wzyJl90vE+cQ0HLVrKrpVjsqYu+HISXUMLRWOL1Dtruvgoe/TR0Sd2
+ QP/BXfZEKPP37S9mGsKW3yTyMTLDvCg9Ro1ya5ifnR7pZgSmRfA4c1fzBvXJMQFEisTo
+ ZV4hlRQh1cwT2g85tNKTjbWbAP8JJLJ142eZqlxDFtJ5876p228pnjOdUKC7M+HyUpmq
+ bLdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=xqnn7kk9mBw3Y0XsKXZvX2EQmzpI1fGlLEsIKXDh97s=;
- b=fD2m8oVX4eHwKkhsJrcSFPtlprLmg0pO/Rct8gqOxyElZh+8xFRlDGUiXdjf3ym9fZ
- 0GChmgiDlUhQ8rAUGWsvVdZVZwgoV1Mtk9fiCScvS0+tVNSZssC9SW+zws8VwUGJadma
- r33/zj7nR0jX24OgFmb/OvLkMFvgr7yx5E+YlPptltOkn2PDcLG96IFwSpQGoGUgf1Qr
- 7mneoONJzvloXDqO2HkSgZopA07ThEgtRZa2ah7CcRAHNdh3UCxbsX3r4BV+LKlxi/h/
- ntHfZdQp9SaWplQqaNgiImQO3c1hN749iykZo0D7aatXs3ocjzXQgjq6hNb5K2JGwhCF
- +5zQ==
-X-Gm-Message-State: APjAAAWElVBymxpAHesseVn2af8klV1uSLgt0xw8G++0SZtvczUdoOxq
- MsaMqsUd6XsfZC4aSQgtekoiywdYWc840hZW3n4INNFW
-X-Google-Smtp-Source: APXvYqz+/DZgkUjV42WL7ARNMjAxnjXHLQpQMexenYVW91PdjftTYAGWxUv6mCmEvZDIoJmUg3f1aWINYOGvBDMpiXA=
-X-Received: by 2002:a50:8825:: with SMTP id b34mr41623223edb.22.1563468045721; 
- Thu, 18 Jul 2019 09:40:45 -0700 (PDT)
+ :message-id:subject:to;
+ bh=q24Nlym4pwIy2/Y8wd0CGulfKfQ465ZMmLjiZjJflpc=;
+ b=qAo/JLCn5t0LF0d+Phm7j0/fSym4tijMXk8UWdiuz9Stn54S4rNUH6yUouqvhhTkA1
+ qAEFZpoUKl5hqA3GIj58VfOLX8HN30wwzicqkif11YoAu773PIToOR9RwpD8vJlWCcyu
+ LkXY6rU5CytxMgxPgiF81L6Y2MdGD1VqVj1F3yQO56MFaaA4gsd86r+Cbtb4iPAKSANX
+ o7pEcERMm5pcAy8vrBpA/1wJzAZePfC+CrYWFBFa81PZb4Z/F5aaxj655n7VrAp+Bt0x
+ 7SdRUVGbhEXqihWcaNmUD5yQx4ijlNe4mERsCiBPmdHXo31UdfATkuFKl7nPfm+cSjKz
+ 5p0w==
+X-Gm-Message-State: APjAAAVpTcFh+AaskX7ATWcV1R9tHcDr6PCZqmFuCyeEfKNdgVaVFDIH
+ lwvlICMurOQY1OSB6ycHDdOQ+Pb++lYwi1ZXVAfCO4Mw
+X-Google-Smtp-Source: APXvYqwQr8mq1ZsfmPsPpMpx74QDBB0qVZRajV0rL4ee5TsJIHJbO17QuJYEmCMqMCKjs8Fd0mX7EeNowRJ7XHWOCkA=
+X-Received: by 2002:a50:b6c7:: with SMTP id f7mr40833106ede.275.1563469118359; 
+ Thu, 18 Jul 2019 09:58:38 -0700 (PDT)
 MIME-Version: 1.0
-References: <trinity-aecb0855-409c-49d1-88b6-e385a7165fa2-1560161561623@3c-app-gmx-bs78>
- <20190618125429.kqp4k3btbainjpnk@tomti.i.net-space.pl>
-In-Reply-To: <20190618125429.kqp4k3btbainjpnk@tomti.i.net-space.pl>
+References: <20190604102734.1525-1-agraf@csgraf.de>
+In-Reply-To: <20190604102734.1525-1-agraf@csgraf.de>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Thu, 18 Jul 2019 18:40:34 +0200
-Message-ID: <CAEaD8JNGHw=yBd5eeLpkZu5f3mYOY=qzOjKKR-LOW5qRCY=R_A@mail.gmail.com>
-Subject: Re: APFS support
+Date: Thu, 18 Jul 2019 18:58:27 +0200
+Message-ID: <CAEaD8JMqfAQRaidBJiYK=pqdatuBsn02HJQVurTsiJr-95XgoA@mail.gmail.com>
+Subject: Re: [PATCH v3 00/10] Travis fixes
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Steffen Sobiech <sslayer@gmx.de>
 Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2a00:1450:4864:20::529
+X-Received-From: 2a00:1450:4864:20::544
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -64,21 +62,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Jul 2019 16:40:50 -0000
+X-List-Received-Date: Thu, 18 Jul 2019 16:58:42 -0000
 
-Same here. I'm curious as to how it differs from ZFS. It looks a bit
-like ZFS rip-off and I know that Apple has experimented with ZFS in
-the past
+LGTM for the whole series. I do care about mips and ia64 but I think
+it's fine to disable them for now and iterate from there
 
-On Tue, Jun 18, 2019 at 2:57 PM Daniel Kiper <dkiper@net-space.pl> wrote:
+On Tue, Jun 4, 2019 at 12:30 PM Alexander Graf <agraf@csgraf.de> wrote:
 >
-> On Mon, Jun 10, 2019 at 12:12:41PM +0200, Steffen Sobiech wrote:
-> > is there anything planned to add support for Apple's APFS file system to grub2?
+> This patch set collects a few fixes for Travis CI since the initial
+> commit was applied:
 >
-> I have not heard about any such plans. However, if somebody sends patches
-> then I will be happy to review them.
+>   - catch up with the tree
+>   - fix targets that need a board specified
+>   - make mkimage loop more robust
+>   - add QEMU tests for ARM and AArch64 EFI targets
+>   - add ARM Thumb mode tests
+>   - verify that on demand module and config loading from TFTP works
+>   - disable MIPS/IA64 tests
+>   - add arm_thumb test
 >
-> Daniel
+> That way we should hopefully catch even more problems going forward.
+>
+> v1 -> v2:
+>
+>   - add ARM Thumb mode tests
+>   - verify that on demand module and config loading from TFTP works
+>   - use local gnulib (saves ~3m git checkout time)
+>
+> v2 -> v3:
+>
+>   - add arm_thumb target
+>   - disable MIPS/IA64
+>   - Use 19.03 release firmware files
+>   - add comments to why we still use the system gnulib
+>
+> Alexander Graf (10):
+>   travis: Run bootstrap instead of autogen.sh
+>   travis: Fix sparc64 test
+>   travis: Fix mips QEMU target
+>   travis: Fix arm coreboot test and make loop more robus
+>   arm coreboot: Use common directory path
+>   travis: Add smoke tests for arm and aarch64
+>   travis: Add ARM thumb target to tests
+>   travis: Test module loading from tftp as well
+>   travis: Disable MIPS target
+>   travis: Disable IA64 target
+>
+>  .travis.yml    | 67 +++++++++++++++++++++++++++++++++++++++++++++-------------
+>  util/mkimage.c |  4 ++--
+>  2 files changed, 54 insertions(+), 17 deletions(-)
+>
+> --
+> 2.16.4
+>
 >
 > _______________________________________________
 > Grub-devel mailing list
