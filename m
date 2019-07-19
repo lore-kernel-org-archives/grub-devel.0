@@ -1,91 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hoBGH-0006WH-65
-	for mharc-grub-devel@gnu.org; Thu, 18 Jul 2019 14:36:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47788)
+	id 1hoLjp-00027O-0o
+	for mharc-grub-devel@gnu.org; Fri, 19 Jul 2019 01:47:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34950)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <glaubitz@physik.fu-berlin.de>) id 1hoBGE-0006Uq-Fg
- for grub-devel@gnu.org; Thu, 18 Jul 2019 14:36:11 -0400
+ (envelope-from <pozharovartyom@gmail.com>) id 1hoLjm-00027B-HM
+ for grub-devel@gnu.org; Fri, 19 Jul 2019 01:47:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <glaubitz@physik.fu-berlin.de>) id 1hoBGC-0002W8-ON
- for grub-devel@gnu.org; Thu, 18 Jul 2019 14:36:10 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:46883)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1hoBGC-0002Ry-F9
- for grub-devel@gnu.org; Thu, 18 Jul 2019 14:36:08 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.85)
- with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id <1hoBG8-000PhV-TK>; Thu, 18 Jul 2019 20:36:04 +0200
-Received: from p57bd90d0.dip0.t-ipconnect.de ([87.189.144.208]
- helo=[192.168.178.40]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
- with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id <1hoBG8-000MFV-Mc>; Thu, 18 Jul 2019 20:36:04 +0200
-Subject: Re: [PATCH v3 00/10] Travis fixes
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20190604102734.1525-1-agraf@csgraf.de>
- <CAEaD8JMqfAQRaidBJiYK=pqdatuBsn02HJQVurTsiJr-95XgoA@mail.gmail.com>
-Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Openpgp: preference=signencrypt
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
- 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
- scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <31f4a226-cdbe-3e48-1634-5ed70a5c4e09@physik.fu-berlin.de>
-Date: Thu, 18 Jul 2019 20:36:03 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
- Thunderbird/60.7.2
+ (envelope-from <pozharovartyom@gmail.com>) id 1hoLjl-0005Ei-6o
+ for grub-devel@gnu.org; Fri, 19 Jul 2019 01:47:22 -0400
+Received: from mail-yb1-xb29.google.com ([2607:f8b0:4864:20::b29]:34866)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <pozharovartyom@gmail.com>)
+ id 1hoLjl-0005E4-0I
+ for grub-devel@gnu.org; Fri, 19 Jul 2019 01:47:21 -0400
+Received: by mail-yb1-xb29.google.com with SMTP id p85so5295149yba.2
+ for <grub-devel@gnu.org>; Thu, 18 Jul 2019 22:47:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=tICUAIRTjYqqGrsuPM5aMJWv6bAqosYAtZ+hI5FA0dU=;
+ b=TS1vm6ohsHvwsouSxsLqFBj0Vg/0Hgk6LyQcfr7eCH58t/YqxMu0uRwG/vhhKLkIX+
+ ZIvxaNfQ1p7VWhgFTUiljZZ8nyqhtqriJu/d29bRO+vO51m2juieBt4x4IiIAN6/XfYo
+ cKOpBWf034RnkUZQSSkMy1BT7Ru+lTIfe1pj8rL67xLtvwIaWgboKki+3+lNPXfOOTdP
+ fuQFkU83rSpI8XvNHli1WuZ+3DuTSWlH1H3PSFpi2ZXIBOa9YXI2G4c/em9J9LX6h8fa
+ bFQdUXF4AzvHYrsJXYtzJXsfgjvbhapqCSJXbvHMPA7FAey5faRcoh6mLWwblXl6jU0B
+ JmnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=tICUAIRTjYqqGrsuPM5aMJWv6bAqosYAtZ+hI5FA0dU=;
+ b=qCVn392gGfcslICEfQ8zMhEUJ8uJrBjDQTL7MgCiVse0lPCr3jobmmSoq8yutYkAC1
+ G1FcoRYrM/n8nbCgBEiri13rKvVkOuY6PlgPuMsgno/JHAVM+byt5m9LJX2HdnCQWM/W
+ usilpG/bu9RJG3et42yrJZKyTGCz2A1CbY+WsqM3YUoPcBbstokp1V26CdZFA1MvdqkK
+ Gz00OJD0aeR1VAPMg6FZuTIJ1M5Xry7pago9Krmm3NUnzzr0h2dHxR8vvTc99zhjRlnN
+ aTKF/j8uDwRIPUaWZYhBilRgwjN6BzeTA2zefnSDPdS8Z1fNdL+su5FRry8/rZyhcsrA
+ n16Q==
+X-Gm-Message-State: APjAAAVGxfKRhhOw4rZa8xSMK2iHq5ZkohsjQ6RBOSg/gclYi/Ihw/8z
+ Y4/GETHQ5C/xRgFzKkur3ykbE0emVvlPsuumaa3t34cThDQ=
+X-Google-Smtp-Source: APXvYqzSAMYCirFcyfFX2Wp64q0tiy9fvtFA7iaJi05UjaCiCQkx+yOOQ8UcrfsL2irfbt+ylm3tmtSwk/1WxWEux+w=
+X-Received: by 2002:a5b:b41:: with SMTP id b1mr25697215ybr.277.1563515239461; 
+ Thu, 18 Jul 2019 22:47:19 -0700 (PDT)
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JMqfAQRaidBJiYK=pqdatuBsn02HJQVurTsiJr-95XgoA@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 87.189.144.208
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+References: <mailman.71.1563465608.14516.grub-devel@gnu.org>
+In-Reply-To: <mailman.71.1563465608.14516.grub-devel@gnu.org>
+From: Artyom Pozharov <pozharovartyom@gmail.com>
+Date: Fri, 19 Jul 2019 08:47:06 +0300
+Message-ID: <CANrL=y_1hEZj5-j-E9Ur4aHDFgx-VVqiKj9W0Ct-FvMSuwjUsQ@mail.gmail.com>
+Subject: Re: Grub-devel Digest, Vol 185, Issue 15
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="00000000000072f5af058e02424c"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2607:f8b0:4864:20::b29
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -97,20 +63,200 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 18 Jul 2019 18:36:11 -0000
+X-List-Received-Date: Fri, 19 Jul 2019 05:47:23 -0000
 
-On 7/18/19 6:58 PM, Vladimir 'phcoder' Serbinenko wrote:
-> LGTM for the whole series. I do care about mips and ia64 but I think
-> it's fine to disable them for now and iterate from there
-Unless I am missing something, ia64 should be fine as the issue in question
-has been fixed. So, it's only mips that needs to be disabled due to the toolchain
-being used not being able to build all mips targets.
+--00000000000072f5af058e02424c
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Adrian
+Why Ubuntu?  On Fedora, Debian, Deepin, Mint, Solus, etc. I have the same
+problem. So problem connected with GRUB. I don't see this problem with
+Chromium OS forks (FydeOS, ATB, but nit Cloudready), because GRUB is
+modified there (I guess).So it's your problem.
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+=D1=87=D1=82, 18 =D0=B8=D1=8E=D0=BB. 2019 =D0=B3., 19:01 <grub-devel-reques=
+t@gnu.org>:
+
+> Send Grub-devel mailing list submissions to
+>         grub-devel@gnu.org
+>
+> To subscribe or unsubscribe via the World Wide Web, visit
+>         https://lists.gnu.org/mailman/listinfo/grub-devel
+> or, via email, send a message with subject or body 'help' to
+>         grub-devel-request@gnu.org
+>
+> You can reach the person managing the list at
+>         grub-devel-owner@gnu.org
+>
+> When replying, please edit your Subject line so it is more specific
+> than "Re: Contents of Grub-devel digest..."
+>
+>
+> Today's Topics:
+>
+>    1. Re: GRUB bug with UEFI mode on HP 250 G6 Notebook
+>       (Vladimir 'phcoder' Serbinenko)
+>
+>
+> ----------------------------------------------------------------------
+>
+> Message: 1
+> Date: Thu, 18 Jul 2019 14:40:21 +0200
+> From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+> To: The development of GNU GRUB <grub-devel@gnu.org>
+> Subject: Re: GRUB bug with UEFI mode on HP 250 G6 Notebook
+> Message-ID:
+>         <CAEaD8JMs=3D
+> uyyF8qcAiyh1X9CmjjZz72_G67-tg4aj0J77DrbDA@mail.gmail.com>
+> Content-Type: text/plain; charset=3D"UTF-8"
+>
+> We don't manage grub-installer. It's Ubuntu-specific wrapper
+>
+> On Mon, Jul 15, 2019 at 10:25 PM Artyom Pozharov
+> <pozharovartyom@gmail.com> wrote:
+> >
+> > Hello, GRUB2 Developers. I noticed the critical error with
+> GRUB-installer package. Please, take attention to it. I can't install
+> GNU/Linux distributions in UEFI, because this error appears. There are no
+> problems with BIOS-compability mode. Thanks in advance!
+> https://bugs.launchpad.net/ubuntu/+source/grub-installer/+bug/1835664
+> > Yours sincerely, Artyom!
+> > _______________________________________________
+> > Grub-devel mailing list
+> > Grub-devel@gnu.org
+> > https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+>
+> --
+> Regards
+> Vladimir 'phcoder' Serbinenko
+>
+>
+>
+> ------------------------------
+>
+> Subject: Digest Footer
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+>
+> ------------------------------
+>
+> End of Grub-devel Digest, Vol 185, Issue 15
+> *******************************************
+>
+
+--00000000000072f5af058e02424c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div dir=3D"auto">Why Ubuntu?=C2=A0 On Fedora, Debian, De=
+epin, Mint, Solus, etc. I have the same problem. So problem connected with =
+GRUB. I don&#39;t see this problem with Chromium OS forks (FydeOS, ATB, but=
+ nit Cloudready), because GRUB is modified there (I guess).So it&#39;s your=
+ problem.</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gma=
+il_attr">=D1=87=D1=82, 18 =D0=B8=D1=8E=D0=BB. 2019 =D0=B3., 19:01  &lt;<a h=
+ref=3D"mailto:grub-devel-request@gnu.org" target=3D"_blank" rel=3D"noreferr=
+er">grub-devel-request@gnu.org</a>&gt;:<br></div><blockquote class=3D"gmail=
+_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:=
+1ex">Send Grub-devel mailing list submissions to<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 <a href=3D"mailto:grub-devel@gnu.org" rel=3D"no=
+referrer noreferrer" target=3D"_blank">grub-devel@gnu.org</a><br>
+<br>
+To subscribe or unsubscribe via the World Wide Web, visit<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 <a href=3D"https://lists.gnu.org/mailman/listin=
+fo/grub-devel" rel=3D"noreferrer noreferrer noreferrer" target=3D"_blank">h=
+ttps://lists.gnu.org/mailman/listinfo/grub-devel</a><br>
+or, via email, send a message with subject or body &#39;help&#39; to<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 <a href=3D"mailto:grub-devel-request@gnu.org" r=
+el=3D"noreferrer noreferrer" target=3D"_blank">grub-devel-request@gnu.org</=
+a><br>
+<br>
+You can reach the person managing the list at<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 <a href=3D"mailto:grub-devel-owner@gnu.org" rel=
+=3D"noreferrer noreferrer" target=3D"_blank">grub-devel-owner@gnu.org</a><b=
+r>
+<br>
+When replying, please edit your Subject line so it is more specific<br>
+than &quot;Re: Contents of Grub-devel digest...&quot;<br>
+<br>
+<br>
+Today&#39;s Topics:<br>
+<br>
+=C2=A0 =C2=A01. Re: GRUB bug with UEFI mode on HP 250 G6 Notebook<br>
+=C2=A0 =C2=A0 =C2=A0 (Vladimir &#39;phcoder&#39; Serbinenko)<br>
+<br>
+<br>
+----------------------------------------------------------------------<br>
+<br>
+Message: 1<br>
+Date: Thu, 18 Jul 2019 14:40:21 +0200<br>
+From: &quot;Vladimir &#39;phcoder&#39; Serbinenko&quot; &lt;<a href=3D"mail=
+to:phcoder@gmail.com" rel=3D"noreferrer noreferrer" target=3D"_blank">phcod=
+er@gmail.com</a>&gt;<br>
+To: The development of GNU GRUB &lt;<a href=3D"mailto:grub-devel@gnu.org" r=
+el=3D"noreferrer noreferrer" target=3D"_blank">grub-devel@gnu.org</a>&gt;<b=
+r>
+Subject: Re: GRUB bug with UEFI mode on HP 250 G6 Notebook<br>
+Message-ID:<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &lt;CAEaD8JMs=3D<a href=3D"mailto:uyyF8qcAiyh1X=
+9CmjjZz72_G67-tg4aj0J77DrbDA@mail.gmail.com" rel=3D"noreferrer noreferrer" =
+target=3D"_blank">uyyF8qcAiyh1X9CmjjZz72_G67-tg4aj0J77DrbDA@mail.gmail.com<=
+/a>&gt;<br>
+Content-Type: text/plain; charset=3D&quot;UTF-8&quot;<br>
+<br>
+We don&#39;t manage grub-installer. It&#39;s Ubuntu-specific wrapper<br>
+<br>
+On Mon, Jul 15, 2019 at 10:25 PM Artyom Pozharov<br>
+&lt;<a href=3D"mailto:pozharovartyom@gmail.com" rel=3D"noreferrer noreferre=
+r" target=3D"_blank">pozharovartyom@gmail.com</a>&gt; wrote:<br>
+&gt;<br>
+&gt; Hello, GRUB2 Developers. I noticed the critical error with GRUB-instal=
+ler package. Please, take attention to it. I can&#39;t install GNU/Linux di=
+stributions in UEFI, because this error appears. There are no problems with=
+ BIOS-compability mode. Thanks in advance! <a href=3D"https://bugs.launchpa=
+d.net/ubuntu/+source/grub-installer/+bug/1835664" rel=3D"noreferrer norefer=
+rer noreferrer" target=3D"_blank">https://bugs.launchpad.net/ubuntu/+source=
+/grub-installer/+bug/1835664</a><br>
+&gt; Yours sincerely, Artyom!<br>
+&gt; _______________________________________________<br>
+&gt; Grub-devel mailing list<br>
+&gt; <a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" ta=
+rget=3D"_blank">Grub-devel@gnu.org</a><br>
+&gt; <a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"n=
+oreferrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/ma=
+ilman/listinfo/grub-devel</a><br>
+<br>
+<br>
+<br>
+-- <br>
+Regards<br>
+Vladimir &#39;phcoder&#39; Serbinenko<br>
+<br>
+<br>
+<br>
+------------------------------<br>
+<br>
+Subject: Digest Footer<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer noreferrer" target=
+=3D"_blank">Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman=
+/listinfo/grub-devel</a><br>
+<br>
+<br>
+------------------------------<br>
+<br>
+End of Grub-devel Digest, Vol 185, Issue 15<br>
+*******************************************<br>
+</blockquote></div></div>
+
+--00000000000072f5af058e02424c--
 
