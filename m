@@ -1,32 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hoMS9-00080E-Nx
-	for mharc-grub-devel@gnu.org; Fri, 19 Jul 2019 02:33:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46858)
+	id 1hoNnr-0001W3-Ri
+	for mharc-grub-devel@gnu.org; Fri, 19 Jul 2019 03:59:43 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42691)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <glaubitz@physik.fu-berlin.de>) id 1hoMS6-0007zs-QW
- for grub-devel@gnu.org; Fri, 19 Jul 2019 02:33:11 -0400
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1hoNnp-0001Vx-GO
+ for grub-devel@gnu.org; Fri, 19 Jul 2019 03:59:42 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <glaubitz@physik.fu-berlin.de>) id 1hoMS5-0006g2-LA
- for grub-devel@gnu.org; Fri, 19 Jul 2019 02:33:10 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:41197)
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1hoNno-0003JB-DW
+ for grub-devel@gnu.org; Fri, 19 Jul 2019 03:59:41 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:40337)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
  (Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1hoMS5-0006de-Eu
- for grub-devel@gnu.org; Fri, 19 Jul 2019 02:33:09 -0400
+ id 1hoNno-00038L-5s
+ for grub-devel@gnu.org; Fri, 19 Jul 2019 03:59:40 -0400
 Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
  by outpost.zedat.fu-berlin.de (Exim 4.85)
  with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
  (envelope-from <glaubitz@physik.fu-berlin.de>)
- id <1hoMS0-002k2l-JD>; Fri, 19 Jul 2019 08:33:04 +0200
+ id <1hoNnl-003BZW-NE>; Fri, 19 Jul 2019 09:59:37 +0200
 Received: from p5b13a0ed.dip0.t-ipconnect.de ([91.19.160.237]
  helo=[192.168.178.40]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
  with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
  (envelope-from <glaubitz@physik.fu-berlin.de>)
- id <1hoMS0-0024i2-5u>; Fri, 19 Jul 2019 08:33:04 +0200
+ id <1hoNnl-002GaF-DC>; Fri, 19 Jul 2019 09:59:37 +0200
 Subject: Re: Grub-devel Digest, Vol 185, Issue 15
 To: Artyom Pozharov <pozharovartyom@gmail.com>
 References: <mailman.71.1563465608.14516.grub-devel@gnu.org>
  <CANrL=y_1hEZj5-j-E9Ur4aHDFgx-VVqiKj9W0Ct-FvMSuwjUsQ@mail.gmail.com>
+ <8ad2ab09-cb49-38fa-cd48-4eb099497188@physik.fu-berlin.de>
+ <CANrL=y9vU0xHOQ0FpNAy3_yBmCb0YGAFQNFS0g--SeHZoTdaKQ@mail.gmail.com>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
 From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 Openpgp: preference=signencrypt
@@ -74,15 +76,15 @@ Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
  jEF9ImTPcYZpw5vhdyPwBdXW2lSjV3EAqknWujRgcsm84nycuJnImwJptR481EWmtuH6ysj5
  YhRVGbQPfdsjVUQfZdRdkEv4CZ90pdscBi1nRqcqANtzC+WQFwekDzk2lGqNRDg56s+q0KtY
  scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <8ad2ab09-cb49-38fa-cd48-4eb099497188@physik.fu-berlin.de>
-Date: Fri, 19 Jul 2019 08:33:03 +0200
+Message-ID: <243b3f62-84d1-1ac8-076d-aae76d8a5a55@physik.fu-berlin.de>
+Date: Fri, 19 Jul 2019 09:59:36 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
- Thunderbird/60.7.2
+ Thunderbird/60.8.0
 MIME-Version: 1.0
-In-Reply-To: <CANrL=y_1hEZj5-j-E9Ur4aHDFgx-VVqiKj9W0Ct-FvMSuwjUsQ@mail.gmail.com>
+In-Reply-To: <CANrL=y9vU0xHOQ0FpNAy3_yBmCb0YGAFQNFS0g--SeHZoTdaKQ@mail.gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Originating-IP: 91.19.160.237
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 130.133.4.66
@@ -97,23 +99,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 19 Jul 2019 06:33:12 -0000
+X-List-Received-Date: Fri, 19 Jul 2019 07:59:42 -0000
 
-On 7/19/19 7:47 AM, Artyom Pozharov wrote:
-> Why Ubuntu?  On Fedora, Debian, Deepin, Mint, Solus, etc. I have the
-> same problem. So problem connected with GRUB. I don't see this problem
-> with Chromium OS forks (FydeOS, ATB, but nit Cloudready), because GRUB
-> is modified there (I guess).
-I have looked at your bug report and it's not possible to tell from the
-information you provided what the problem is. It seems though that while
-grub-installer is being run, a kernel panic occurs which might cause
-the GRUB installation to be interrupted [1].
+On 7/19/19 9:52 AM, Artyom Pozharov wrote:
+> Am I impolite?
 
-> So it's your problem.
+Yes. You are phrasing your mails rather harsh, this shouldn't be necessary.
 
-Please try to be a bit more polite. We're mostly volunteers here.
+We're all volunteers here, so it should to be up to everyone to decide what
+they work on and what not. We're also not sitting at the computer all the
+time.
 
-> [1] https://photos.app.goo.gl/4Pimhpr8SwPerA1h7
+> I don't understand from your words it's my problem or kernel panic?
+
+Your screenshot which I linked shows a kernel panic/OOPS in the details window.
+
+> I don't have any problems with GNU/Linux with BIOS-compability session.
+
+That doesn't mean there isn't a bug in the kernel. When run in EFI mode, the
+whole system is booted in a different mode, it's not just the bootloader
+
+> So it's problem with GRUB, because installation will go normally, while GRUB is not installed.
+That doesn't automatically mean it's a GRUB problem. The GRUB installation
+failure may just be a result of the kernel panic/OOPS that's happening in
+the background while running grub-install.
+
+Adrian
 
 -- 
  .''`.  John Paul Adrian Glaubitz
