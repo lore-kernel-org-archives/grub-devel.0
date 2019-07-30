@@ -1,33 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hr0M6-00017a-PE
-	for mharc-grub-devel@gnu.org; Fri, 26 Jul 2019 09:33:54 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36556)
+	id 1hsISU-0002NG-LC
+	for mharc-grub-devel@gnu.org; Mon, 29 Jul 2019 23:05:50 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54779)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <lsorense@csclub.uwaterloo.ca>) id 1hr0M4-00017R-Gy
- for grub-devel@gnu.org; Fri, 26 Jul 2019 09:33:53 -0400
+ (envelope-from <zhang_uestc1@163.com>) id 1hsISQ-0002Lk-Iv
+ for grub-devel@gnu.org; Mon, 29 Jul 2019 23:05:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <lsorense@csclub.uwaterloo.ca>) id 1hr0M3-0001Ab-H1
- for grub-devel@gnu.org; Fri, 26 Jul 2019 09:33:52 -0400
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:35249)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <lsorense@csclub.uwaterloo.ca>)
- id 1hr0M3-00017S-9f
- for grub-devel@gnu.org; Fri, 26 Jul 2019 09:33:51 -0400
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
- id 6A533460FBA; Fri, 26 Jul 2019 09:33:48 -0400 (EDT)
-Date: Fri, 26 Jul 2019 09:33:48 -0400
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: grub2.02 can boot the linux kernel with 64-bit boot protocol
-Message-ID: <20190726133348.5rzcc7uyonkaqptp@csclub.uwaterloo.ca>
-References: <2b9caa4b6e7a4faca60ab23fb49dedb3@zhaoxin.com>
+ (envelope-from <zhang_uestc1@163.com>) id 1hsISP-0007lv-Fu
+ for grub-devel@gnu.org; Mon, 29 Jul 2019 23:05:46 -0400
+Received: from m13-140.163.com ([220.181.13.140]:43080)
+ by eggs.gnu.org with esmtp (Exim 4.71)
+ (envelope-from <zhang_uestc1@163.com>) id 1hsISN-0007gR-Mx
+ for grub-devel@gnu.org; Mon, 29 Jul 2019 23:05:44 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=Date:From:Subject:MIME-Version:Message-ID; bh=In6LH
+ f+GULN0o2Bhie5mYAlHyfcmTGNiBPbsUNeiOjQ=; b=QQyKQP9lIRb77nr2nmGsR
+ 61Bb4HtII+N2+ewcBCYHZt48sCmc4x5SbeQU2s8M7jOC7UDML1oSSxPARMzQvumH
+ YrPixDoaadvrlF4MkuE3yD6y0zg0nF2yYaxuCaYgv8fSMi+uL46NKGZjOtFcWOX7
+ 1/hLX+aOXvSLbfTDPU6EEc=
+Received: from zhang_uestc1$163.com ( [210.12.195.129] ) by
+ ajax-webmail-wmsvr140 (Coremail) ; Tue, 30 Jul 2019 10:50:23 +0800 (CST)
+X-Originating-IP: [210.12.195.129]
+Date: Tue, 30 Jul 2019 10:50:23 +0800 (CST)
+From: =?GBK?B?tefX07/GvLy089GnLdXF0PHPvA==?= <zhang_uestc1@163.com>
+To: grub-devel@gnu.org
+Subject: Can the grub2.02 improve the limit of initrd size in 64-bit system?
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version SP_ntes V3.5 build
+ 20190614(cb3344cf) Copyright (c) 2002-2019 www.mailtech.cn 163com
+X-CM-CTRLDATA: A3n31GZvb3Rlcl9odG09NDE1Njo1Ng==
+Content-Type: multipart/alternative; 
+ boundary="----=_Part_88805_418450800.1564455023215"
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2b9caa4b6e7a4faca60ab23fb49dedb3@zhaoxin.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 129.97.134.17
+Message-ID: <4cad5943.5a92.16c40c9326f.Coremail.zhang_uestc1@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID: jMGowADHIE1wsD9dUjz5AA--.63615W
+X-CM-SenderInfo: x2kd0wpbxh23jfr6il2tof0z/1tbiDhcC81XltD4bTwABsH
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 220.181.13.140
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -39,19 +50,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 26 Jul 2019 13:33:53 -0000
+X-List-Received-Date: Tue, 30 Jul 2019 03:05:48 -0000
 
-On Fri, Jul 26, 2019 at 08:09:11AM +0000, Sherry Zhang(BJ-RD) wrote:
-> Hi All,
-> I use the grub2.02 to boot the 64-bit kernel of Kernel 3.16.0. The grub2.02 use the 32-bit boot protocol and the grub is also 32-bit.
-> But I see that grub can use the 64-bit boot protocol in the Documents/x86/boot.txt. So I want to know how to realize it?
+------=_Part_88805_418450800.1564455023215
+Content-Type: text/plain; charset=GBK
+Content-Transfer-Encoding: base64
 
-I thought it only used 64 bit when running in EFI mode on 64 bit UEFI.
-Maybe I am mistaken.
+SGkgQWxsLAoKZW52aXJvbm1lbnQgOiBYODYtNjQgLCBrZXJuZWwgMy4xNi4wKDY0LWJpdCBzdXBw
+b3J0KSxncnViMi4wMgoKIAoKSSBjb21waWxlIHRoZSBncnViMi4wMiBieSBkZWZhdWx0LiBBbmQg
+dGhlIGdydWIgYm9vdHMgdGhlIGxpbnV4IGtlcm5lbCB3aXRoIDMyLWJpdCBib290IHByb3RvY29s
+LihEb2N1bWVudHMvWDg2L2Jvb3QudHh0KQoKIAoKSSB3YW50IHRvIHVzZSB0aGUgaW5pdHJkIGFz
+IGJpZyBhcyBwb3NzaWJsZSwgYnV0IGl0IGlzIGxpbWl0ZWQgYXMgZm9sbG93cy4KCkJ1dCB3aGVu
+IEkgbWFrZSBhIGltYWdlLWluaXRyZCB0aGF0IHNpemUgaXMgMS43NUcobm8gY29tcHJlc3Npb24p
+LCB0aGUgZ3J1YiBjYW4gYm9vdCBsaW51eCBub3JtYWwgLgoKSXQgc2VlbXMgZ29vZCBmb3IgaW5p
+dHJkIHNpemUgYmV0d2VlbiAweDM3ZmVmZmZmLTB4M2ZmZmZmZmYuQnV0IHRoZSBncnViIHNlZW1z
+IGl0IGlzIGFnYWluc3QgdGhhdC4KCiAKClNvIEkgaGF2ZSBzb21lIHF1ZXN0aW9uczoKCjGholdo
+eSBpdCBpcyBuZWNlc3NhcnkgdG8gbWFrZSBzdXJlIHRoYXQgQUREUl9NQVggZG9lcyBub3QgZXhj
+ZWVkIDB4M2ZmZmZmZmYgPyBIYXMgaXQgYSByZWxhdGlvbnNoaXAgYWJvdXQgdGhlIDMyLWJpdCBr
+ZXJuZWw/CgoyoaJDYW4gSSAgc2V0IGFkZHJfbWF4PTB4M2ZGRkZGRkYgd2hlbiAoZ3J1Yl9sZV90
+b19jcHUxNiAobGludXhfcGFyYW1zLnZlcnNpb24pID49IDB4MDIwMz8KCiAKCiAKCmluY2x1ZGUv
+Z3J1Yi9pMzg2L2xpbnV4LmgKCiNkZWZpbmUgR1JVQl9MSU5VWF9JTklUUkRfTUFYX0FERFJFU1Mg
+ICAweDM3RkZGRkZGCgogCgpncnViLWNvcmUvbG9hZGVyL2kzODYvbGludXguYwoKZ3J1Yl9jbWRf
+aW5pdHJkOgoKICAvKiBHZXQgdGhlIGhpZ2hlc3QgYWRkcmVzcyBhdmFpbGFibGUgZm9yIHRoZSBp
+bml0cmQuICAqLwoKICBpZiAoZ3J1Yl9sZV90b19jcHUxNiAobGludXhfcGFyYW1zLnZlcnNpb24p
+ID49IDB4MDIwMykKCiAgICB7CgogICAgICBhZGRyX21heCA9IGdydWJfY3B1X3RvX2xlMzIgKGxp
+bnV4X3BhcmFtcy5pbml0cmRfYWRkcl9tYXgpOwoKICAgICAgLyogWFhYIGluIHJlYWxpdHksIExp
+bnV4IHNwZWNpZmllcyBhIGJvZ3VzIHZhbHVlLCBzbwoKICAgICAgICAgaXQgaXMgbmVjZXNzYXJ5
+IHRvIG1ha2Ugc3VyZSB0aGF0IEFERFJfTUFYIGRvZXMgbm90IGV4Y2VlZAoKICAgICAgICAgMHgz
+ZmZmZmZmZi4gICovCgogICAgIGlmIChhZGRyX21heCA+IEdSVUJfTElOVVhfSU5JVFJEX01BWF9B
+RERSRVNTKQoKICAgICAgICBhZGRyX21heCA9IEdSVUJfTElOVVhfSU5JVFJEX01BWF9BRERSRVNT
+OwoKICAgIH0KCiAgZWxzZQoKICAgIGFkZHJfbWF4ID0gR1JVQl9MSU5VWF9JTklUUkRfTUFYX0FE
+RFJFU1M7
+------=_Part_88805_418450800.1564455023215
+Content-Type: text/html; charset=GBK
+Content-Transfer-Encoding: base64
 
-After all if grub is running in 32bit mode, it isn't going to be loading
-anything to memory above 4GB and hence has no need for 64 bit pointers.
+PGRpdiBzdHlsZT0ibGluZS1oZWlnaHQ6MS43O2NvbG9yOiMwMDAwMDA7Zm9udC1zaXplOjE0cHg7
+Zm9udC1mYW1pbHk6QXJpYWwiPjxwIGNsYXNzPSJNc29Ob3JtYWwiPjxzcGFuIGxhbmc9IkVOLVVT
+Ij5IaSBBbGwsPG86cD48L286cD48L3NwYW4+PC9wPgoKPHAgY2xhc3M9Ik1zb05vcm1hbCI+PGVt
+PjxzcGFuIGxhbmc9IkVOLVVTIiBzdHlsZT0iZm9udC1zaXplOjEwLjBwdDtmb250LWZhbWlseToK
+JnF1b3Q7QXJpYWwmcXVvdDssc2Fucy1zZXJpZjtjb2xvcjojNUY2MjY2O2JhY2tncm91bmQ6I0Y5
+RkJGQztmb250LXN0eWxlOm5vcm1hbCI+PGEgaHJlZj0iP2tleXdvcmQ9ZW52aXJvbm1lbnQiPjxz
+cGFuIHN0eWxlPSJjb2xvcjojNDI4NUNDIj5lbnZpcm9ubWVudDwvc3Bhbj48L2E+CjogPC9zcGFu
+PjwvZW0+PHNwYW4gbGFuZz0iRU4tVVMiPlg4Ni02NCAsIGtlcm5lbCAzLjE2LjAoNjQtYml0IHN1
+cHBvcnQpLGdydWIyLjAyPG86cD48L286cD48L3NwYW4+PC9wPgoKPHAgY2xhc3M9Ik1zb05vcm1h
+bCI+PHNwYW4gbGFuZz0iRU4tVVMiPjxvOnA+Jm5ic3A7PC9vOnA+PC9zcGFuPjwvcD4KCjxwIGNs
+YXNzPSJNc29Ob3JtYWwiPjxzcGFuIGxhbmc9IkVOLVVTIj5JIGNvbXBpbGUgdGhlIGdydWIyLjAy
+IGJ5IGRlZmF1bHQuIEFuZCB0aGUKZ3J1YiBib290cyB0aGUgbGludXgga2VybmVsIHdpdGggMzIt
+Yml0IGJvb3QgcHJvdG9jb2wuKERvY3VtZW50cy9YODYvYm9vdC50eHQpPG86cD48L286cD48L3Nw
+YW4+PC9wPgoKPHAgY2xhc3M9Ik1zb05vcm1hbCI+PHNwYW4gbGFuZz0iRU4tVVMiPjxvOnA+Jm5i
+c3A7PC9vOnA+PC9zcGFuPjwvcD4KCjxwIGNsYXNzPSJNc29Ob3JtYWwiPjxzcGFuIGxhbmc9IkVO
+LVVTIj5JIHdhbnQgdG8gdXNlIHRoZSBpbml0cmQgYXMgYmlnIGFzCnBvc3NpYmxlLCBidXQgaXQg
+aXMgbGltaXRlZCBhcyBmb2xsb3dzLjxvOnA+PC9vOnA+PC9zcGFuPjwvcD4KCjxwIGNsYXNzPSJN
+c29Ob3JtYWwiPjxzcGFuIGxhbmc9IkVOLVVTIj5CdXQgd2hlbiBJIG1ha2UgYSBpbWFnZS1pbml0
+cmQgdGhhdCBzaXplIGlzCjEuNzVHKG5vIGNvbXByZXNzaW9uKSwgdGhlIGdydWIgY2FuIGJvb3Qg
+bGludXggbm9ybWFsIC48bzpwPjwvbzpwPjwvc3Bhbj48L3A+Cgo8cCBjbGFzcz0iTXNvTm9ybWFs
+Ij48c3BhbiBsYW5nPSJFTi1VUyI+SXQgc2VlbXMgZ29vZCBmb3IgaW5pdHJkIHNpemUgYmV0d2Vl
+bgoweDM3ZmVmZmZmLTB4M2ZmZmZmZmYuQnV0IHRoZSBncnViIHNlZW1zIGl0IGlzIGFnYWluc3Qg
+dGhhdC48bzpwPjwvbzpwPjwvc3Bhbj48L3A+Cgo8cCBjbGFzcz0iTXNvTm9ybWFsIj48c3BhbiBs
+YW5nPSJFTi1VUyI+PG86cD4mbmJzcDs8L286cD48L3NwYW4+PC9wPgoKPHAgY2xhc3M9Ik1zb05v
+cm1hbCI+PHNwYW4gbGFuZz0iRU4tVVMiPlNvIEkgaGF2ZSBzb21lIHF1ZXN0aW9uczo8bzpwPjwv
+bzpwPjwvc3Bhbj48L3A+Cgo8cCBjbGFzcz0iTXNvTm9ybWFsIj48c3BhbiBsYW5nPSJFTi1VUyI+
+MTwvc3Bhbj6hojxzcGFuIGxhbmc9IkVOLVVTIj5XaHkgPGI+aXQgaXMKbmVjZXNzYXJ5IHRvIG1h
+a2Ugc3VyZSB0aGF0IEFERFJfTUFYIGRvZXMgbm90IGV4Y2VlZCAweDNmZmZmZmZmPC9iPiA/IEhh
+cyBpdCBhCnJlbGF0aW9uc2hpcCBhYm91dCB0aGUgMzItYml0IGtlcm5lbD88bzpwPjwvbzpwPjwv
+c3Bhbj48L3A+Cgo8cCBjbGFzcz0iTXNvTm9ybWFsIj48c3BhbiBsYW5nPSJFTi1VUyI+Mjwvc3Bh
+bj6hojxzcGFuIGxhbmc9IkVOLVVTIj5DYW4gSSAmbmJzcDtzZXQKYWRkcl9tYXg9MHgzZkZGRkZG
+RiB3aGVuIChncnViX2xlX3RvX2NwdTE2IChsaW51eF9wYXJhbXMudmVyc2lvbikgJmd0Oz0gMHgw
+MjAzPzxvOnA+PC9vOnA+PC9zcGFuPjwvcD4KCjxwIGNsYXNzPSJNc29Ob3JtYWwiPjxzcGFuIGxh
+bmc9IkVOLVVTIj48bzpwPiZuYnNwOzwvbzpwPjwvc3Bhbj48L3A+Cgo8cCBjbGFzcz0iTXNvTm9y
+bWFsIj48c3BhbiBsYW5nPSJFTi1VUyI+PG86cD4mbmJzcDs8L286cD48L3NwYW4+PC9wPgoKPHAg
+Y2xhc3M9Ik1zb05vcm1hbCI+PHNwYW4gbGFuZz0iRU4tVVMiPmluY2x1ZGUvZ3J1Yi9pMzg2L2xp
+bnV4Lmg8bzpwPjwvbzpwPjwvc3Bhbj48L3A+Cgo8cCBjbGFzcz0iTXNvTm9ybWFsIj48c3BhbiBs
+YW5nPSJFTi1VUyI+I2RlZmluZQpHUlVCX0xJTlVYX0lOSVRSRF9NQVhfQUREUkVTUyZuYnNwOyZu
+YnNwOyAweDM3RkZGRkZGPG86cD48L286cD48L3NwYW4+PC9wPgoKPHAgY2xhc3M9Ik1zb05vcm1h
+bCI+PHNwYW4gbGFuZz0iRU4tVVMiPjxvOnA+Jm5ic3A7PC9vOnA+PC9zcGFuPjwvcD4KCjxwIGNs
+YXNzPSJNc29Ob3JtYWwiPjxzcGFuIGxhbmc9IkVOLVVTIj5ncnViLWNvcmUvbG9hZGVyL2kzODYv
+bGludXguYzxvOnA+PC9vOnA+PC9zcGFuPjwvcD4KCjxwIGNsYXNzPSJNc29Ob3JtYWwiPjxzcGFu
+IGxhbmc9IkVOLVVTIj5ncnViX2NtZF9pbml0cmQ6PG86cD48L286cD48L3NwYW4+PC9wPgoKPHAg
+Y2xhc3M9Ik1zb05vcm1hbCI+PHNwYW4gbGFuZz0iRU4tVVMiPiZuYnNwOyAvKiBHZXQgdGhlIGhp
+Z2hlc3QgYWRkcmVzcyBhdmFpbGFibGUKZm9yIHRoZSBpbml0cmQuJm5ic3A7ICovPG86cD48L286
+cD48L3NwYW4+PC9wPgoKPHAgY2xhc3M9Ik1zb05vcm1hbCI+PHNwYW4gbGFuZz0iRU4tVVMiPiZu
+YnNwOyBpZiAoZ3J1Yl9sZV90b19jcHUxNgoobGludXhfcGFyYW1zLnZlcnNpb24pICZndDs9IDB4
+MDIwMyk8bzpwPjwvbzpwPjwvc3Bhbj48L3A+Cgo8cCBjbGFzcz0iTXNvTm9ybWFsIj48c3BhbiBs
+YW5nPSJFTi1VUyI+Jm5ic3A7Jm5ic3A7Jm5ic3A7IHs8bzpwPjwvbzpwPjwvc3Bhbj48L3A+Cgo8
+cCBjbGFzcz0iTXNvTm9ybWFsIj48c3BhbiBsYW5nPSJFTi1VUyI+Jm5ic3A7Jm5ic3A7Jm5ic3A7
+Jm5ic3A7Jm5ic3A7IGFkZHJfbWF4ID0KZ3J1Yl9jcHVfdG9fbGUzMiAobGludXhfcGFyYW1zLmlu
+aXRyZF9hZGRyX21heCk7PG86cD48L286cD48L3NwYW4+PC9wPgoKPHAgY2xhc3M9Ik1zb05vcm1h
+bCI+PHNwYW4gbGFuZz0iRU4tVVMiPiZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyAvKiBY
+WFggaW4KcmVhbGl0eSwgTGludXggc3BlY2lmaWVzIGEgYm9ndXMgdmFsdWUsIHNvPG86cD48L286
+cD48L3NwYW4+PC9wPgoKPHAgY2xhc3M9Ik1zb05vcm1hbCI+PHNwYW4gbGFuZz0iRU4tVVMiPiZu
+YnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyA8Yj48c3BhbiBzdHlsZT0i
+Y29sb3I6cmVkIj4mbmJzcDs8c3BhbiBzdHlsZT0iYmFja2dyb3VuZDp5ZWxsb3c7bXNvLWhpZ2hs
+aWdodDp5ZWxsb3ciPml0CmlzIG5lY2Vzc2FyeSB0byBtYWtlIHN1cmUgdGhhdCBBRERSX01BWCBk
+b2VzIG5vdCBleGNlZWQ8bzpwPjwvbzpwPjwvc3Bhbj48L3NwYW4+PC9iPjwvc3Bhbj48L3A+Cgo8
+cCBjbGFzcz0iTXNvTm9ybWFsIj48Yj48c3BhbiBsYW5nPSJFTi1VUyIgc3R5bGU9ImNvbG9yOnJl
+ZDtiYWNrZ3JvdW5kOnllbGxvdzsKbXNvLWhpZ2hsaWdodDp5ZWxsb3ciPiZuYnNwOyZuYnNwOwom
+bmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsmbmJzcDsweDNmZmZmZmZmPC9zcGFuPjwvYj48
+c3BhbiBsYW5nPSJFTi1VUyI+LiZuYnNwOwoqLzxvOnA+PC9vOnA+PC9zcGFuPjwvcD4KCjxwIGNs
+YXNzPSJNc29Ob3JtYWwiPjxzcGFuIGxhbmc9IkVOLVVTIj4mbmJzcDsmbmJzcDsmbmJzcDsmbmJz
+cDsgaWYgKGFkZHJfbWF4ICZndDsKR1JVQl9MSU5VWF9JTklUUkRfTUFYX0FERFJFU1MpPG86cD48
+L286cD48L3NwYW4+PC9wPgoKPHAgY2xhc3M9Ik1zb05vcm1hbCI+PHNwYW4gbGFuZz0iRU4tVVMi
+PiZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOyZuYnNwOwphZGRyX21heCA9IEdS
+VUJfTElOVVhfSU5JVFJEX01BWF9BRERSRVNTOzxvOnA+PC9vOnA+PC9zcGFuPjwvcD4KCjxwIGNs
+YXNzPSJNc29Ob3JtYWwiPjxzcGFuIGxhbmc9IkVOLVVTIj4mbmJzcDsmbmJzcDsmbmJzcDsgfTxv
+OnA+PC9vOnA+PC9zcGFuPjwvcD4KCjxwIGNsYXNzPSJNc29Ob3JtYWwiPjxzcGFuIGxhbmc9IkVO
+LVVTIj4mbmJzcDsgZWxzZTxvOnA+PC9vOnA+PC9zcGFuPjwvcD4KCjxwIGNsYXNzPSJNc29Ob3Jt
+YWwiPjxzcGFuIGxhbmc9IkVOLVVTIj4mbmJzcDsmbmJzcDsmbmJzcDsgYWRkcl9tYXggPQpHUlVC
+X0xJTlVYX0lOSVRSRF9NQVhfQUREUkVTUzs8bzpwPjwvbzpwPjwvc3Bhbj48L3A+PC9kaXY+PGJy
+Pjxicj48c3BhbiB0aXRsZT0ibmV0ZWFzZWZvb3RlciI+PHA+Jm5ic3A7PC9wPjwvc3Bhbj4=
+------=_Part_88805_418450800.1564455023215--
 
--- 
-Len Sorensen
 
