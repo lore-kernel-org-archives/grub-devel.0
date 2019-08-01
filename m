@@ -1,45 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1ht1dt-0000Dj-Ik
-	for mharc-grub-devel@gnu.org; Wed, 31 Jul 2019 23:20:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55388)
+	id 1ht6eR-0005hi-VA
+	for mharc-grub-devel@gnu.org; Thu, 01 Aug 2019 04:41:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55247)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <zhang_uestc1@163.com>) id 1ht1dq-0000Db-Ey
- for grub-devel@gnu.org; Wed, 31 Jul 2019 23:20:35 -0400
+ (envelope-from <phcoder@gmail.com>) id 1ht6eP-0005bZ-ED
+ for grub-devel@gnu.org; Thu, 01 Aug 2019 04:41:30 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <zhang_uestc1@163.com>) id 1ht1dp-000650-5z
- for grub-devel@gnu.org; Wed, 31 Jul 2019 23:20:34 -0400
-Received: from m13-140.163.com ([220.181.13.140]:64871)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <zhang_uestc1@163.com>) id 1ht1dn-0005w1-Mp
- for grub-devel@gnu.org; Wed, 31 Jul 2019 23:20:33 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=Date:From:Subject:MIME-Version:Message-ID; bh=/eIWE
- VbsMvkx4OEsyUf2FTOxueegZu8vq0j+WPletc8=; b=SqaqPclDmXCNT8/NpacWV
- 64wVrFP6Q3Be1gF+aFUXevyadjoalISspXGy6qxQPldMXL3VS8HnphkHS6SfKrGz
- uRBr+50HtkDg/DP9XNW31FemkwElQFsfdf1mpqrvFvN3Zb71/rjJtu36IdhPWZ0J
- 4hCkdIFozdMaHDt+FcsdnA=
-Received: from zhang_uestc1$163.com ( [210.12.195.129] ) by
- ajax-webmail-wmsvr140 (Coremail) ; Thu, 1 Aug 2019 11:20:22 +0800 (CST)
-X-Originating-IP: [210.12.195.129]
-Date: Thu, 1 Aug 2019 11:20:22 +0800 (CST)
-From: Zhang <zhang_uestc1@163.com>
-To: grub-devel@gnu.org
-Subject: Re: Can the grub2.02 improve the limit of initrd size in  64-bit
- system? (Lennart Sorensen)
-X-Priority: 3
-X-Mailer: Coremail Webmail Server Version SP_ntes V3.5 build
- 20190614(cb3344cf) Copyright (c) 2002-2019 www.mailtech.cn 163com
-X-CM-CTRLDATA: o2Aw0WZvb3Rlcl9odG09NDIyMjo1Ng==
-Content-Type: multipart/alternative; 
- boundary="----=_Part_78960_1415892107.1564629622304"
+ (envelope-from <phcoder@gmail.com>) id 1ht6eO-0000cT-IX
+ for grub-devel@gnu.org; Thu, 01 Aug 2019 04:41:29 -0400
+Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e]:43984)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1ht6eO-0000c2-CF
+ for grub-devel@gnu.org; Thu, 01 Aug 2019 04:41:28 -0400
+Received: by mail-ed1-x52e.google.com with SMTP id e3so68384743edr.10
+ for <grub-devel@gnu.org>; Thu, 01 Aug 2019 01:41:28 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=MwBgGRAVeONsTx8ydNTjKQJtvhIJL5C5YBzIycffApo=;
+ b=Ig2wCjJyvTejbT3RXuxuPPMsPWU238LwiHiAwtqF2LtWnvR2T6SAQFwZ2covZxZv1J
+ dS2iR3topRANe74fNoIs6vdeSjMjpeh4/41pktGcEBZVGkYp8TcTvHhaLtwfQApe0qsD
+ RY+2NjS/dWrN6qkG2gBdVQpTarAGZ883lOBBO35ibeUE9h6NDJKk8DuzjWs0xALN9HW/
+ 1DdORy+GMtT4iRK50XyQPibpMPATxVVEDH2Cupe0IRF5JEeVsajcY9bAR2GCLSGXC7rl
+ 3T2SChVI8hYt7KDC3mvaapeePW8kpJrobV/bTOtQVMF0EsiPihhbeuwYDpmJJy1i1B/Y
+ w/uQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=MwBgGRAVeONsTx8ydNTjKQJtvhIJL5C5YBzIycffApo=;
+ b=TZRu/bVD5bgMyPVqDMnpabnvPyAApV9PqiCxah7aOORmOINSz5ThxSTPYcKpVMi7VM
+ fnyJtZxszbRkawQ0JM5PiYR7zpeYPx02k8hBU/fW6/B06eVZv+AD4IcHZ7npufzkpJeX
+ P6Vcc+RdrCgwZaF0CGKyGTvqovIdpsHj260RZ2287IW7m8AnCk+TKM1Saxr93b1qpA7v
+ ZF+tnxdUWy4cDIl2NO6htItIopEKqS6f8n+n0yClLjc8be1P3wdZtlV1l0Y4dy8344s6
+ 8gu1PGbdUCrrKiq6uG6+/TGMTdQjX1R4LMX2cuAHVtxw8QY/NUfCA0N/YF2thTsmgKbZ
+ 43Yg==
+X-Gm-Message-State: APjAAAXygf7yvnBbV2UefMYj5yB+V49Co3w6knIvGLCOfnf1mPAeNtnu
+ I3O9vPxCoyojcrpAtBiZwtaAIaMYPw/2c86F2EnVVk1hAAk=
+X-Google-Smtp-Source: APXvYqyE+XIoBRxX0WkitqOQd+eQkwtfwJJnBb6vYmOecIrvaMRH5kAZmpYYtktJfaP+hVyRHsK52M3CywrzxXdGvTc=
+X-Received: by 2002:a50:8a04:: with SMTP id i4mr111663523edi.301.1564648886566; 
+ Thu, 01 Aug 2019 01:41:26 -0700 (PDT)
 MIME-Version: 1.0
-Message-ID: <4097a05e.5117.16c4b315e20.Coremail.zhang_uestc1@163.com>
-X-Coremail-Locale: zh_CN
-X-CM-TRANSID: jMGowACH0k52WkJd0mn8AA--.58038W
-X-CM-SenderInfo: x2kd0wpbxh23jfr6il2tof0z/1tbiVAYE81UMJqQpagABs8
-X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 220.181.13.140
+References: <4097a05e.5117.16c4b315e20.Coremail.zhang_uestc1@163.com>
+In-Reply-To: <4097a05e.5117.16c4b315e20.Coremail.zhang_uestc1@163.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Thu, 1 Aug 2019 10:41:15 +0200
+Message-ID: <CAEaD8JPxKqQdJRcous65BLL2iJdBNhGrp+S4amNq0n2Cs-p4TQ@mail.gmail.com>
+Subject: Re: Can the grub2.02 improve the limit of initrd size in 64-bit
+ system? (Lennart Sorensen)
+To: The development of GRUB 2 <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="000000000000150285058f0a350a"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::52e
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -51,131 +63,39 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 01 Aug 2019 03:20:35 -0000
+X-List-Received-Date: Thu, 01 Aug 2019 08:41:30 -0000
 
-------=_Part_78960_1415892107.1564629622304
-Content-Type: text/plain; charset=GBK
-Content-Transfer-Encoding: base64
+--000000000000150285058f0a350a
+Content-Type: text/plain; charset="UTF-8"
 
-CgpZZXMsSSB3YW50IHRvIGFuIGluaXRyZCAgYXMgYmlnIGFzIHBvc3NpYmxlIG9uICB0aGUgc2Vy
-dmljZSB3aGVyZSByYW0gc2l6ZSBpcyBsYXJnZS4KSSBhbSBzb3JyeSB0aGF0IEkgaGF2ZSBhIG1p
-c3Rha2UuVGhlIHJpZ2h0IGlzIGFzIGZvbGxvd3M6Cng4Nl82NDoKSXQgc2VlbXMgZ29vZCBmb3Ig
-aW5pdHJkIHNpemUgYmV0d2VlbiAweDM3ZmVmZmZmLTB4N2ZmZmZmZmajqDJHQqOpLkJ1dCB0aGUg
-Z3J1YiBzZWVtcyBpdCBpcyBhZ2FpbnN0IHRoYXQuCgoKMaGiQklPUyBpbiBsZWdhY3kgbW9kZSA6
-CkkgY2FuIGxvYWQgYSAxLjc1RyBpbWFnZS1pbml0cmQgaW4gdGhlIHg4Nl82NCBzeXN0ZW0gYW5k
-IHRoZSBsaW51eCBib290IG5vcm1hbC4gIEluIG15IGV4cGVyaW1lbnQsICB0aGUgaW1hZ2UtaW5p
-dHJkIG9mIHNpemUgaXMgbiAweDM3ZmVmZmZmLTB4N2ZmZmZmZmajqDJHQqOpCmJvb3Qgbm9ybWFs
-LgoKClRoZSBsaW1pdCB2YWx1ZSAweDdmZmZmZmZmIGlzIHRoYXQgZ3J1Yl9yZWFkX2ZpbGUgdXNl
-cyB0aGUgbGVuIGlzIHNpbmdlZCBpbnQgd2hlbiBJIHVzZSB0aGUgIEJJT1MgaW4gbGVnYWN5IG1v
-ZGUgdG8gYm9vdCBsaW51eC4KSSBzZWUgdGhhdCAweDM3ZmZmZmZmKDg5Nk0pIGlzIGEgbGluZSBi
-ZXR3ZWVuIHRoZSBub3JtYWwgem9uZSBhbmQgaGlnaG1lbSB6b25lIGluIHRoZSAzMi1iaXQgc3lz
-dGVtLiBUaGUgZ3J1YiBpcyAzMi1iaXQgbW9kZSBhbmQgdGhlIGxpbnV4IGNoYW5nZSB0aGUgMzIt
-Yml0IHRvIDY0LWJpdC4gU28gaXMgdGhlIHJlYXNvbiB0aGUgZ3J1YiBzZXQgR1JVQl9MSU5VWF9J
-TklUUkRfTUFYX0FERFJFU1MgPTB4MzdGRkZGRkYgIGJlY2F1c2UgZ3J1YiBhbmQga2VybmVsIG5l
-ZWQgMzItYml0IG1vZGU/Ckkga25vdyBJIGhhdmUgZW5vdWdoIHJhbSBzaXplICBhbmQgNjQtYml0
-IGtlcm5lbCAsIHNvIGNhbiBJIHNldCBHUlVCX0xJTlVYX0lOSVRSRF9NQVhfQUREUkVTUyA9MHg3
-RkZGRkZGRiA/CgoKICBpZiAoZ3J1Yl9sZV90b19jcHUxNiAobGludXhfcGFyYW1zLnZlcnNpb24p
-ID49IDB4MDIwMykKICAgIHsKICAgICAgYWRkcl9tYXggPSBncnViX2NwdV90b19sZTMyIChsaW51
-eF9wYXJhbXMuaW5pdHJkX2FkZHJfbWF4KTsKICAgICAgLyogWFhYIGluIHJlYWxpdHksIExpbnV4
-IHNwZWNpZmllcyBhIGJvZ3VzIHZhbHVlLCBzbwogICAgICAgICBpdCBpcyBuZWNlc3NhcnkgdG8g
-bWFrZSBzdXJlIHRoYXQgQUREUl9NQVggZG9lcyBub3QgZXhjZWVkCiAgICAgICAgIDB4M2ZmZmZm
-ZmYuICAqLwogICAgIGlmIChhZGRyX21heCA+IEdSVUJfTElOVVhfSU5JVFJEX01BWF9BRERSRVNT
-KQogICAgICAgICAgICAgIGFkZHJfbWF4ID0gR1JVQl9MSU5VWF9JTklUUkRfTUFYX0FERFJFU1M7
-CiAgZWxzZQogICAgYWRkcl9tYXggPSBHUlVCX0xJTlVYX0lOSVRSRF9NQVhfQUREUkVTUzsKICBp
-ZiAobGludXhfbWVtX3NpemUgIT0gMCAmJiBsaW51eF9tZW1fc2l6ZSA8IGFkZHJfbWF4KQogICAg
-YWRkcl9tYXggPSBsaW51eF9tZW1fc2l6ZTsKCiAgLyogTGludXggMi4zLnh4IGhhcyBhIGJ1ZyBp
-biB0aGUgbWVtb3J5IHJhbmdlIGNoZWNrLCBzbyBhdm9pZAogICAgIHRoZSBsYXN0IHBhZ2UuCiAg
-ICAgTGludXggMi4yLnh4IGhhcyBhIGJ1ZyBpbiB0aGUgbWVtb3J5IHJhbmdlIGNoZWNrLCB3aGlj
-aCBpcwogICAgIHdvcnNlIHRoYW4gdGhhdCBvZiBMaW51eCAyLjMueHgsIHNvIGF2b2lkIHRoZSBs
-YXN0IDY0a2IuICAqLwogIGFkZHJfbWF4IC09IDB4MTAwMDA7CgoKCjMyLWJpdCBzeXN0ZW06CkRN
-QSB6b25lIDAtMTZNCk5vcm1hbCB6b25lOjE2TS04OTZNCmhpZ2htZW5tIHpvbmUgOjg5Nk0tMUcK
-CgoKCjKhokRvZXMgRUZJIHN1cHBvcnQgdGhlIDY0LWJpdCBib290IHByb3RvY29sPwpVRUZJICBi
-b290OgpJdCBzZWVtcyB0aGF0IHRoZSBncnViMi4wMiBpcyA2NC1iaXQgYmVjYXVzZSB0aGUgZ3J1
-YiBzdXBwb3J0IDY0LWJpdCBkYXRhLiBUaGUgZnVuY3Rpb24gb2YgZ3J1Yl9yZWFkX2ZpbGUgY2Fu
-IHJlYWQgdGhlIGZpbGUgYWJvdmUgMkdCLgp3aGVuIEkgdXNlIGEgMkcgaW1hZ2UtaW5pdHJkICxp
-dCBib290cyBub3JtYWwuIEJ1dCB3aGVuIEkgdXNlIGEgM0cgaW1hZ2UtaW5pdHJkLCBpdCBzaG93
-cyAiZXJyb3I6IG91dCBvZiBtZW1vcnkiLgpTbyBpcyBpdCBhIGxpbWl0IGluIG1hbGxvY19pbl9y
-YW5nIGZ1bmN0aW9uPwoKCgoKCg==
-------=_Part_78960_1415892107.1564629622304
-Content-Type: text/html; charset=GBK
-Content-Transfer-Encoding: base64
+On Thu, 1 Aug 2019, 05:20 Zhang, <zhang_uestc1@163.com> wrote:
 
-PGRpdiBzdHlsZT0ibGluZS1oZWlnaHQ6MS43O2NvbG9yOiMwMDAwMDA7Zm9udC1zaXplOjE0cHg7
-Zm9udC1mYW1pbHk6QXJpYWwiPjxkaXY+PGJyPjwvZGl2PjxkaXY+WWVzLEkgd2FudCB0byBhbiBp
-bml0cmQmbmJzcDsgYXMgYmlnIGFzIHBvc3NpYmxlIG9uJm5ic3A7IHRoZSBzZXJ2aWNlIHdoZXJl
-IHJhbSBzaXplIGlzIGxhcmdlLjwvZGl2PjxkaXY+SSBhbSBzb3JyeSB0aGF0IEkgaGF2ZSBhIG1p
-c3Rha2UuVGhlIHJpZ2h0IGlzIGFzIGZvbGxvd3M6PC9kaXY+PGRpdj54ODZfNjQ6PC9kaXY+PGRp
-dj48cHJlPjxpPkl0IHNlZW1zIGdvb2QgZm9yIGluaXRyZCBzaXplIGJldHdlZW4gMHgzN2ZlZmZm
-Zi0weDdmZmZmZmZmo6gyR0KjqS5CdXQgdGhlIGdydWIgPC9pPgo8aT5zZWVtcyBpdCBpcyBhZ2Fp
-bnN0IHRoYXQuPC9pPjwvcHJlPjxwcmU+PGJyPjwvcHJlPjxwcmU+PGIgc3R5bGU9ImZvbnQtZmFt
-aWx5OiBBcmlhbDsiPjxzcGFuIGxhbmc9IkVOLVVTIiBzdHlsZT0iZm9udC1zaXplOiAxMC41cHQ7
-IGZvbnQtZmFtaWx5OiC1yM/fOyI+MaGiQklPUyBpbiBsZWdhY3kgbW9kZSA6PC9zcGFuPjwvYj48
-L3ByZT48cHJlPjxiIHN0eWxlPSJmb250LWZhbWlseTogQXJpYWw7Ij48c3BhbiBsYW5nPSJFTi1V
-UyIgc3R5bGU9ImZvbnQtc2l6ZTogMTAuNXB0OyBmb250LWZhbWlseTogtcjP3zsiPkkgY2FuIGxv
-YWQgYSAxLjc1RyBpbWFnZS1pbml0cmQgaW4gdGhlIHg4Nl82NCBzeXN0ZW0gYW5kIHRoZSBsaW51
-eCBib290IG5vcm1hbC4gIEluIG15IGV4cGVyaW1lbnQsICB0aGUgaW1hZ2UtaW5pdHJkIG9mIHNp
-emUgaXMgPC9zcGFuPjwvYj48aT5uIDB4MzdmZWZmZmYtMHg3ZmZmZmZmZqOoMkdCo6k8L2k+PC9w
-cmU+PHByZT48Zm9udCBmYWNlPSK1yM/fIj48Yj5ib290IG5vcm1hbC48L2I+PC9mb250PjwvcHJl
-PjxwcmU+PGZvbnQgZmFjZT0itcjP3yI+PGI+PGJyPjwvYj48L2ZvbnQ+PC9wcmU+PHByZT48aT5U
-aGUgbGltaXQgdmFsdWUgPC9pPjxiIHN0eWxlPSJmb250LWZhbWlseTogQXJpYWw7Ij48c3BhbiBs
-YW5nPSJFTi1VUyIgc3R5bGU9ImZvbnQtc2l6ZTogMTAuNXB0OyBmb250LWZhbWlseTogtcjP3zsi
-PjB4N2ZmZmZmZmYgaXMgdGhhdCBncnViX3JlYWRfZmlsZSB1c2VzIHRoZSBsZW4gaXMgc2luZ2Vk
-IGludCB3aGVuIEkgdXNlIHRoZSAgQklPUyBpbiBsZWdhY3kgbW9kZSB0byBib290IGxpbnV4Ljwv
-c3Bhbj48L2I+PC9wcmU+PHByZT48Zm9udCBmYWNlPSK1yM/fIj48Yj5JIHNlZSB0aGF0IDB4Mzdm
-ZmZmZmYoODk2TSkgaXMgYSBsaW5lIGJldHdlZW4gdGhlIG5vcm1hbCB6b25lIGFuZCBoaWdobWVt
-IHpvbmUgaW4gdGhlIDMyLWJpdCBzeXN0ZW0uIDwvYj48L2ZvbnQ+PGZvbnQgZmFjZT0itcjP3yI+
-PGI+IDwvYj48L2ZvbnQ+PGIgc3R5bGU9ImZvbnQtZmFtaWx5OiBBcmlhbDsiPjxzcGFuIGxhbmc9
-IkVOLVVTIiBzdHlsZT0iZm9udC1zaXplOiAxMC41cHQ7IGZvbnQtZmFtaWx5OiC1yM/fOyI+VGhl
-IGdydWIgaXMgMzItYml0IG1vZGUgYW5kIHRoZSBsaW51eCBjaGFuZ2UgdGhlIDMyLWJpdCB0byA2
-NC1iaXQuIDwvc3Bhbj48L2I+PGZvbnQgZmFjZT0itcjP3yI+PGI+U28gaXMgdGhlIHJlYXNvbiB0
-aGUgZ3J1YiBzZXQgPC9iPjwvZm9udD48aT5HUlVCX0xJTlVYX0lOSVRSRF9NQVhfQUREUkVTUyA9
-MHgzN0ZGRkZGRiAgYmVjYXVzZSBncnViIGFuZCBrZXJuZWwgbmVlZCAzMi1iaXQgbW9kZT88L2k+
-PC9wcmU+PHByZT48aT48Yj5JIGtub3cgSSBoYXZlIGVub3VnaCByYW0gc2l6ZSAgYW5kIDY0LWJp
-dCBrZXJuZWwgLCBzbyBjYW4gSSBzZXQgPC9iPjwvaT48aT48Yj5HUlVCX0xJTlVYX0lOSVRSRF9N
-QVhfQUREUkVTUyA9MHg3RkZGRkZGRiA/PC9iPjwvaT48L3ByZT48cHJlPjxicj48L3ByZT48cHJl
-PiAgaWYgKGdydWJfbGVfdG9fY3B1MTYgKGxpbnV4X3BhcmFtcy52ZXJzaW9uKSAmZ3Q7PSAweDAy
-MDMpCiAgICB7CiAgICAgIGFkZHJfbWF4ID0gZ3J1Yl9jcHVfdG9fbGUzMiAobGludXhfcGFyYW1z
-LmluaXRyZF9hZGRyX21heCk7CiAgICAgIC8qIFhYWCBpbiByZWFsaXR5LCBMaW51eCBzcGVjaWZp
-ZXMgYSBib2d1cyB2YWx1ZSwgc28KICAgICAgICAgaXQgaXMgbmVjZXNzYXJ5IHRvIG1ha2Ugc3Vy
-ZSB0aGF0IEFERFJfTUFYIGRvZXMgbm90IGV4Y2VlZAogICAgICAgICAweDNmZmZmZmZmLiAgKi8K
-ICAgICBpZiAoYWRkcl9tYXggJmd0OyBHUlVCX0xJTlVYX0lOSVRSRF9NQVhfQUREUkVTUykKICAg
-ICAgICAgICAgICBhZGRyX21heCA9IEdSVUJfTElOVVhfSU5JVFJEX01BWF9BRERSRVNTOwogIGVs
-c2UKICAgIGFkZHJfbWF4ID0gR1JVQl9MSU5VWF9JTklUUkRfTUFYX0FERFJFU1M7CiAgaWYgKGxp
-bnV4X21lbV9zaXplICE9IDAgJmFtcDsmYW1wOyBsaW51eF9tZW1fc2l6ZSAmbHQ7IGFkZHJfbWF4
-KQogICAgYWRkcl9tYXggPSBsaW51eF9tZW1fc2l6ZTsKCiAgLyogTGludXggMi4zLnh4IGhhcyBh
-IGJ1ZyBpbiB0aGUgbWVtb3J5IHJhbmdlIGNoZWNrLCBzbyBhdm9pZAogICAgIHRoZSBsYXN0IHBh
-Z2UuCiAgICAgTGludXggMi4yLnh4IGhhcyBhIGJ1ZyBpbiB0aGUgbWVtb3J5IHJhbmdlIGNoZWNr
-LCB3aGljaCBpcwogICAgIHdvcnNlIHRoYW4gdGhhdCBvZiBMaW51eCAyLjMueHgsIHNvIGF2b2lk
-IHRoZSBsYXN0IDY0a2IuICAqLwogIGFkZHJfbWF4IC09IDB4MTAwMDA7CjwvcHJlPjxkaXY+PGJy
-PjwvZGl2PjxwcmU+PGIgc3R5bGU9ImZvbnQtZmFtaWx5OiBBcmlhbDsiPjxzcGFuIGxhbmc9IkVO
-LVVTIiBzdHlsZT0iZm9udC1zaXplOiAxMC41cHQ7IGZvbnQtZmFtaWx5OiC1yM/fOyI+MzItYml0
-IHN5c3RlbTo8L3NwYW4+PC9iPjwvcHJlPjxwcmU+PGIgc3R5bGU9ImZvbnQtZmFtaWx5OiBBcmlh
-bDsiPjxzcGFuIGxhbmc9IkVOLVVTIiBzdHlsZT0iZm9udC1zaXplOiAxMC41cHQ7IGZvbnQtZmFt
-aWx5OiC1yM/fOyI+RE1BIHpvbmUgMC0xNk08L3NwYW4+PC9iPjwvcHJlPjxwcmU+PGIgc3R5bGU9
-ImZvbnQtZmFtaWx5OiBBcmlhbDsiPjxzcGFuIGxhbmc9IkVOLVVTIiBzdHlsZT0iZm9udC1zaXpl
-OiAxMC41cHQ7IGZvbnQtZmFtaWx5OiC1yM/fOyI+Tm9ybWFsIHpvbmU6MTZNLTg5Nk08L3NwYW4+
-PC9iPjwvcHJlPjxwcmU+PGIgc3R5bGU9ImZvbnQtZmFtaWx5OiBBcmlhbDsiPjxzcGFuIGxhbmc9
-IkVOLVVTIiBzdHlsZT0iZm9udC1zaXplOiAxMC41cHQ7IGZvbnQtZmFtaWx5OiC1yM/fOyI+aGln
-aG1lbm0gem9uZSA6ODk2TS0xRzwvc3Bhbj48L2I+PC9wcmU+PHByZT48YiBzdHlsZT0iZm9udC1m
-YW1pbHk6IEFyaWFsOyI+PHNwYW4gbGFuZz0iRU4tVVMiIHN0eWxlPSJmb250LXNpemU6IDEwLjVw
-dDsgZm9udC1mYW1pbHk6ILXIz987Ij48YnI+PC9zcGFuPjwvYj48L3ByZT48cHJlPjxiIHN0eWxl
-PSJmb250LWZhbWlseTogQXJpYWw7Ij48c3BhbiBsYW5nPSJFTi1VUyIgc3R5bGU9ImZvbnQtc2l6
-ZTogMTAuNXB0OyBmb250LWZhbWlseTogtcjP3zsiPjxicj48L3NwYW4+PC9iPjwvcHJlPjxwcmU+
-PGIgc3R5bGU9ImZvbnQtZmFtaWx5OiBBcmlhbDsiPjxzcGFuIGxhbmc9IkVOLVVTIiBzdHlsZT0i
-Zm9udC1zaXplOiAxMC41cHQ7IGZvbnQtZmFtaWx5OiC1yM/fOyI+MqGiRG9lcyBFRkkgc3VwcG9y
-dCB0aGUgNjQtYml0IGJvb3QgcHJvdG9jb2w/PC9zcGFuPjwvYj48L3ByZT48cHJlPlVFRkkgIGJv
-b3Q6PC9wcmU+PHByZT5JdCBzZWVtcyB0aGF0IHRoZSBncnViMi4wMiBpcyA2NC1iaXQgYmVjYXVz
-ZSB0aGUgZ3J1YiBzdXBwb3J0IDY0LWJpdCBkYXRhLiBUaGUgZnVuY3Rpb24gb2YgZ3J1Yl9yZWFk
-X2ZpbGUgY2FuIHJlYWQgdGhlIGZpbGUgYWJvdmUgMkdCLjwvcHJlPjxwcmU+d2hlbiBJIHVzZSBh
-IDJHIGltYWdlLWluaXRyZCAsaXQgYm9vdHMgbm9ybWFsLiBCdXQgd2hlbiBJIHVzZSBhIDNHIGlt
-YWdlLWluaXRyZCwgaXQgc2hvd3MgImVycm9yOiBvdXQgb2YgbWVtb3J5Ii48L3ByZT48cHJlPjxi
-IHN0eWxlPSJmb250LWZhbWlseTogQXJpYWw7Ij48c3BhbiBsYW5nPSJFTi1VUyIgc3R5bGU9ImZv
-bnQtc2l6ZTogMTAuNXB0OyBmb250LWZhbWlseTogtcjP3zsiPlNvIGlzIGl0IGEgbGltaXQgaW4g
-bWFsbG9jX2luX3JhbmcgZnVuY3Rpb24/PC9zcGFuPjwvYj48L3ByZT48cHJlPjxicj48L3ByZT48
-cHJlPjxiIHN0eWxlPSJmb250LWZhbWlseTogQXJpYWw7Ij48c3BhbiBsYW5nPSJFTi1VUyIgc3R5
-bGU9ImZvbnQtc2l6ZTogMTAuNXB0OyBmb250LWZhbWlseTogtcjP3zsiPiA8L3NwYW4+PC9iPjwv
-cHJlPjxwcmU+PGJyPjwvcHJlPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjwvZGl2Pjxicj48YnI+PHNw
-YW4gdGl0bGU9Im5ldGVhc2Vmb290ZXIiPjxwPiZuYnNwOzwvcD48L3NwYW4+
-------=_Part_78960_1415892107.1564629622304--
+>
+> Yes,I want to an initrd  as big as possible on  the service where ram size
+> is large.
+>
+Why? Please detail your usecase
 
+>
+>
+
+--000000000000150285058f0a350a
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">On Thu, 1 Aug 2019, 05:20 Zhang, &lt;<a href=3D"mailto=
+:zhang_uestc1@163.com">zhang_uestc1@163.com</a>&gt; wrote:<br></div><blockq=
+uote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc =
+solid;padding-left:1ex"><div style=3D"line-height:1.7;color:#000000;font-si=
+ze:14px;font-family:Arial"><div><br></div><div>Yes,I want to an initrd=C2=
+=A0 as big as possible on=C2=A0 the service where ram size is large.</div><=
+div></div></div></blockquote></div></div><div dir=3D"auto">Why? Please deta=
+il your usecase</div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquo=
+te class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc so=
+lid;padding-left:1ex"><div style=3D"line-height:1.7;color:#000000;font-size=
+:14px;font-family:Arial"><div><br></div></div>
+</blockquote></div></div></div>
+
+--000000000000150285058f0a350a--
 
