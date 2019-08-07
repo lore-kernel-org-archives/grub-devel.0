@@ -1,80 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.86_2)
-	id 1hv5FG-0005Q4-IK
-	for mharc-grub-devel@gnu.org; Tue, 06 Aug 2019 15:35:42 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54868)
+	id 1hvBmG-0002eS-66
+	for mharc-grub-devel@gnu.org; Tue, 06 Aug 2019 22:34:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50884)
  by lists.gnu.org with esmtp (Exim 4.86_2)
- (envelope-from <leif.lindholm@linaro.org>) id 1hv5FD-0005Os-42
- for grub-devel@gnu.org; Tue, 06 Aug 2019 15:35:40 -0400
+ (envelope-from <zhang_uestc1@163.com>) id 1hvBmE-0002eL-BQ
+ for grub-devel@gnu.org; Tue, 06 Aug 2019 22:34:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <leif.lindholm@linaro.org>) id 1hv5FB-0003ox-PR
- for grub-devel@gnu.org; Tue, 06 Aug 2019 15:35:38 -0400
-Received: from mail-wm1-x341.google.com ([2a00:1450:4864:20::341]:52372)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
- id 1hv5FB-0003mj-Hr
- for grub-devel@gnu.org; Tue, 06 Aug 2019 15:35:37 -0400
-Received: by mail-wm1-x341.google.com with SMTP id s3so79339634wms.2
- for <grub-devel@gnu.org>; Tue, 06 Aug 2019 12:35:37 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
- h=date:from:to:cc:subject:message-id:references:mime-version
- :content-disposition:in-reply-to:user-agent;
- bh=JF46c0ZWt8nsgg7syotmNbFrSFUZa8bG2EgbRkvgyYY=;
- b=AxKjsJFekaGC+6dBFV8eoO5MInhFcAtPP9Aq26kAK03OJxg9wLhVxe9nKxJY6fXfJc
- q9PvgykHcJJzjLVCsPdfHSTnL6TU4zYpDATpYuDF5jhomO278tr3MihCTFpvo/6vY0si
- 2oorpsDYN59G48rCwmYNew9AAPmF/0bWp7sAsMjEC2Fv5c2YPvJF1Grk6McGIeHHiNxY
- tOw6WPsGnr/SlZ5XSZwNmQe4pPE0C3hUx8W97uuYqtggfLQM6sYt1MzVo7434p+G6JKv
- ueg+RrsChiAZJuX1hu7IvnWaWE+pF3uOjDXuSgl4yXM3ZHNuAjj7hQD4lDNh834j3ZgB
- rVEQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:references
- :mime-version:content-disposition:in-reply-to:user-agent;
- bh=JF46c0ZWt8nsgg7syotmNbFrSFUZa8bG2EgbRkvgyYY=;
- b=SgOVVApOwWYDEMW2P1oHn046ssUQ7RdUzUQ8+cOHnDHVEEUI35uYQlslR0vovuIH37
- gREB6iCn3uQIy+kgynEIzOn04xbP6aGwfREifJvWyzGaygNkJdS7aK44s2R7fTy55WRN
- /XvfLFo4HWdSWTdqp7M/EQ9K8ESFt4foWRp4xXz5soc8o4VEQv6OMcGZQuCwmhYA/IpW
- ivKuLRCQkrqx6ZByWrA3pxqBzfDCBf5XaHwurY1yCnWxnqcFUylGVRgZy+rzW/72Z6Zc
- 6ZkQDIelFNU3dDXftx6G0MaNUQkTyrdQf7pSTu0FZfN1OMXJlg4eRjRAAApbZjYzo1u/
- OlXw==
-X-Gm-Message-State: APjAAAUe8nB7E+8w1sREOdrsHIuTcd8LwiJO9B3HK/fBE0YvJfmY7udq
- Mj1dL2qnQWGdKZLv/tPnJ1WvwA==
-X-Google-Smtp-Source: APXvYqw5uJF4mamoZcyeRFuYhJQFpG/RspcuqRnwqB4g0wjlBTPaXkQc8Q7aIzkdas4z7Y2J590Vpw==
-X-Received: by 2002:a7b:c30f:: with SMTP id k15mr1125622wmj.11.1565120135761; 
- Tue, 06 Aug 2019 12:35:35 -0700 (PDT)
-Received: from bivouac.eciton.net (bivouac.eciton.net.
- [2a00:1098:0:86:1000:23:0:2])
- by smtp.gmail.com with ESMTPSA id w7sm103865721wrn.11.2019.08.06.12.35.34
- (version=TLS1_3 cipher=AEAD-AES256-GCM-SHA384 bits=256/256);
- Tue, 06 Aug 2019 12:35:34 -0700 (PDT)
-Date: Tue, 6 Aug 2019 20:35:33 +0100
-From: Leif Lindholm <leif.lindholm@linaro.org>
-To: Heinrich Schuchardt <xypron.glpk@gmx.de>
-Cc: Peter Jones <pjones@redhat.com>, Patrick Wildt <patrick@blueri.se>,
- Alexander Graf <agraf@csgraf.de>, u-boot@lists.denx.de,
- Simon Glass <sjg@chromium.org>,
- AKASHI Takahiro <takahiro.akashi@linaro.org>,
- GRUB development mailing list <grub-devel@gnu.org>,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: Re: EFI_PXE_BASE_CODE_PROTOCOL
-Message-ID: <20190806193533.GL25813@bivouac.eciton.net>
-References: <12c99515-030e-3cd6-1eca-cb839d47b00b@gmx.de>
- <20190410092035.GA96616@thor.local>
- <20190410092453.GA96737@thor.local>
- <20190802192639.GA4631@nyx.fritz.box>
- <bdf6659f-6cf4-2b83-5d5b-954377145f8a@gmx.de>
- <e1486b62-0be1-4e3c-9d74-9ffda89cbb4d@gmx.de>
- <3b958976-1801-c3cc-196d-606293a06938@gmx.de>
- <20190806084414.GD25813@bivouac.eciton.net>
- <20190806170202.tcav77l3a764wqxv@redhat.com>
- <ce5d2304-78a1-65cf-b26e-c66d93dd5dd8@gmx.de>
+ (envelope-from <zhang_uestc1@163.com>) id 1hvBmD-0008Rj-Ex
+ for grub-devel@gnu.org; Tue, 06 Aug 2019 22:34:10 -0400
+Received: from m13-116.163.com ([220.181.13.116]:16328)
+ by eggs.gnu.org with esmtp (Exim 4.71)
+ (envelope-from <zhang_uestc1@163.com>) id 1hvBmC-0008O0-A9
+ for grub-devel@gnu.org; Tue, 06 Aug 2019 22:34:09 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+ s=s110527; h=Date:From:Subject:MIME-Version:Message-ID; bh=Z014t
+ gFZfNXvcWsEQ3isKDn0a1m8BGg6lhLYtRVTJWo=; b=LnIr8jxAsZdlbaappGFVi
+ EtF3T6GReKKC0U9FIScknA8Jx3W/4ES/WYl2N4+TwrwZzsOWdLB6e1yzmeWCWp0e
+ k4366CsTM5ku/1B89U3SFw2aGxnk2okbrB9F6+b/05IjHrTxHUxjW1bU1GqxUAbP
+ Gl84XFiKvSYnZfnawEuMOk=
+Received: from zhang_uestc1$163.com ( [210.12.195.129] ) by
+ ajax-webmail-wmsvr116 (Coremail) ; Wed, 7 Aug 2019 10:18:52 +0800 (CST)
+X-Originating-IP: [210.12.195.129]
+Date: Wed, 7 Aug 2019 10:18:52 +0800 (CST)
+From: Zhang <zhang_uestc1@163.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: How can I debug the function of malloc_in_range?
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version XT5.0.10 build 20190724(ac680a23)
+ Copyright (c) 2002-2019 www.mailtech.cn 163com
+X-CM-CTRLDATA: /9QZuGZvb3Rlcl9odG09MTg2Nzo1Ng==
+Content-Type: multipart/alternative; 
+ boundary="----=_Part_69030_810473842.1565144332670"
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ce5d2304-78a1-65cf-b26e-c66d93dd5dd8@gmx.de>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2a00:1450:4864:20::341
+Message-ID: <472760a9.4623.16c69df397f.Coremail.zhang_uestc1@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID: dMGowACHpjQNNUpdca0TAQ--.47408W
+X-CM-SenderInfo: x2kd0wpbxh23jfr6il2tof0z/1tbiDh0J81XltKSHLwADsi
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 220.181.13.116
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -86,52 +50,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 06 Aug 2019 19:35:40 -0000
+X-List-Received-Date: Wed, 07 Aug 2019 02:34:11 -0000
 
-On Tue, Aug 06, 2019 at 08:52:09PM +0200, Heinrich Schuchardt wrote:
-> > > > EFI_PXE_BASE_CODE_PACKET DhcpAck is a union:
-> > > > 
-> > > > typedef union {
-> > > >   UINT8                             Raw[1472];
-> > > >   EFI_PXE_BASE_CODE_DHCPV4_PACKET   Dhcpv4;
-> > > >   EFI_PXE_BASE_CODE_DHCPV6_PACKET   Dhcpv6;
-> > > > } EFI_PXE_BASE_CODE_PACKET;
-> > > > 
-> > > > Should the check be done in grub_efi_net_config_real()?
-> > > 
-> > > Possibly. I've cc:d Peter since he's the last person I know who took a
-> > > proper look at this.
-> > 
-> > That's actually what we've got in our current patch set, based on
-> > Michael Chang at SuSE's https work.  Javier Martinez (cc'd) is working
-> > on getting those ready for upstream, but in the mean time, check out the
-> > patches nearby to:
-> > 
-> > https://github.com/rhboot/grub2/commit/4f977935a9271727bf21889526fdf82f0fc8fed9
-> 
-> Thank you for the link.
-> 
-> There are currently no plans to implement these device paths in U-Boot:
-> 
-> * IPv4 Device Path
-> * IPv6 Device Path
-> * Uniform Resource Identifiers (URI) Device Path
-> 
-> I assume that these device paths would only be installed on handles
-> implementing the EFI DHCPv4 Protocol or the EFI DHCPv6 Protocol but
-> could not identify the relevant information in the specification.
+------=_Part_69030_810473842.1565144332670
+Content-Type: text/plain; charset=GBK
+Content-Transfer-Encoding: base64
 
-10.3.4.12/13 (UEFI 2.8 spec) for IPv4/IPv6.
-10.3.4.23 for URI.
-(And 10.3.4.21 for iSCSI.)
+SGkgQWxsLApJIHdhbnQgdG8gc3R1ZHkgdGhlIGZ1bmN0aW9uIG1hbGxvY19pbl9yYW5nZSBvZiB0
+aGUgZ3J1YjIuMDIuClNvIEkgc2V0IHRoZSBmb2xsb3dpbmdzIGluIHRoZSBncnViLmNmZy4KCnNl
+cmlhbCAtLXVuaXQ9MCAtLXNwZWVkPTExNTIwMCAtLXdvcmQ9OCAgLS1wYXJpdHk9bm8gLS1zdG9w
+PTEKCnRlcm1pbmFsX2lucHV0IHNlcmlhbCBjb25zb2xlCgp0ZXJtaW5hbF9vdXRwdXQgc2VyaWFs
+IGNvbnNvbGUKCnNldCBkZWJ1Zz1hbGwKCkJ1dCB3aGVuIEkgYWRkIHNvbWUgIGdydWJfcHJpbnRm
+IHRvIHRoZSBmdW5jdGlvbiBvZiBtYWxsb2NfaW5fcmFuZ2UsIHRoZSBzZXJpYWwgYW5kIFZHQSBi
+b3RoIGRpc3BsYXkgbWVzc3kgY29kZS4KClNvIGhvdyBjYW4gSSBkZWJ1ZyB0aGUgZnVuY3Rpb24g
+b2YgbWFsbG9jX2luX3JhbmdlCgoK
+------=_Part_69030_810473842.1565144332670
+Content-Type: text/html; charset=GBK
+Content-Transfer-Encoding: base64
 
-But if you are only asking because you found the (NULLed-out) PXE
-protocol implemented, then I would suggest we can ignore this for now.
+PGRpdiBzdHlsZT0ibGluZS1oZWlnaHQ6MS43O2NvbG9yOiMwMDAwMDA7Zm9udC1zaXplOjE0cHg7
+Zm9udC1mYW1pbHk6QXJpYWwiPjxkaXY+SGkgQWxsLDwvZGl2PjxkaXY+SSB3YW50IHRvIHN0dWR5
+IHRoZSBmdW5jdGlvbiBtYWxsb2NfaW5fcmFuZ2Ugb2YgdGhlIGdydWIyLjAyLjwvZGl2PjxkaXY+
+U28gSSBzZXQgdGhlIGZvbGxvd2luZ3MgaW4gdGhlIGdydWIuY2ZnLjwvZGl2PjxkaXY+PHAgY2xh
+c3M9Ik1zb0xpc3RQYXJhZ3JhcGgiIGFsaWduPSJsZWZ0IiBzdHlsZT0ibWFyZ2luLWxlZnQ6MTgu
+MHB0O3RleHQtYWxpZ246bGVmdDsKdGV4dC1pbmRlbnQ6MGNtO21zby1jaGFyLWluZGVudC1jb3Vu
+dDowIj48YiBzdHlsZT0ibXNvLWJpZGktZm9udC13ZWlnaHQ6bm9ybWFsIj48c3BhbiBsYW5nPSJF
+Ti1VUyIgc3R5bGU9ImNvbG9yOiNDMDAwMDAiPnNlcmlhbCAtLXVuaXQ9MCAtLXNwZWVkPTExNTIw
+MCAtLXdvcmQ9OCZuYnNwOyAtLXBhcml0eT1ubyAtLXN0b3A9MTxvOnA+PC9vOnA+PC9zcGFuPjwv
+Yj48L3A+Cgo8cCBjbGFzcz0iTXNvTGlzdFBhcmFncmFwaCIgYWxpZ249ImxlZnQiIHN0eWxlPSJt
+YXJnaW4tbGVmdDoxOC4wcHQ7dGV4dC1hbGlnbjpsZWZ0Owp0ZXh0LWluZGVudDowY207bXNvLWNo
+YXItaW5kZW50LWNvdW50OjAiPjxiIHN0eWxlPSJtc28tYmlkaS1mb250LXdlaWdodDpub3JtYWwi
+PjxzcGFuIGxhbmc9IkVOLVVTIiBzdHlsZT0iY29sb3I6I0MwMDAwMCI+dGVybWluYWxfaW5wdXQg
+c2VyaWFsIGNvbnNvbGU8bzpwPjwvbzpwPjwvc3Bhbj48L2I+PC9wPgoKPHAgY2xhc3M9Ik1zb0xp
+c3RQYXJhZ3JhcGgiIGFsaWduPSJsZWZ0IiBzdHlsZT0ibWFyZ2luLWxlZnQ6MTguMHB0O3RleHQt
+YWxpZ246bGVmdDsKdGV4dC1pbmRlbnQ6MGNtO21zby1jaGFyLWluZGVudC1jb3VudDowIj48YiBz
+dHlsZT0ibXNvLWJpZGktZm9udC13ZWlnaHQ6bm9ybWFsIj48c3BhbiBsYW5nPSJFTi1VUyIgc3R5
+bGU9ImNvbG9yOiNDMDAwMDAiPnRlcm1pbmFsX291dHB1dCBzZXJpYWwgY29uc29sZTwvc3Bhbj48
+L2I+PC9wPjxwIGNsYXNzPSJNc29MaXN0UGFyYWdyYXBoIiBhbGlnbj0ibGVmdCIgc3R5bGU9Im1h
+cmdpbi1sZWZ0OjE4LjBwdDt0ZXh0LWFsaWduOmxlZnQ7CnRleHQtaW5kZW50OjBjbTttc28tY2hh
+ci1pbmRlbnQtY291bnQ6MCI+PGIgc3R5bGU9Im1zby1iaWRpLWZvbnQtd2VpZ2h0Om5vcm1hbCI+
+PHNwYW4gbGFuZz0iRU4tVVMiIHN0eWxlPSJjb2xvcjojQzAwMDAwIj5zZXQgZGVidWc9YWxsPC9z
+cGFuPjwvYj48L3A+PHAgY2xhc3M9Ik1zb0xpc3RQYXJhZ3JhcGgiIGFsaWduPSJsZWZ0IiBzdHls
+ZT0ibWFyZ2luLWxlZnQ6MTguMHB0O3RleHQtYWxpZ246bGVmdDsKdGV4dC1pbmRlbnQ6MGNtO21z
+by1jaGFyLWluZGVudC1jb3VudDowIj48c3BhbiBzdHlsZT0iYmFja2dyb3VuZC1jb2xvcjogcmdi
+KDI1NSwgMjU1LCAyNTUpOyBjb2xvcjogcmdiKDAsIDAsIDApOyI+QnV0IHdoZW4gSSBhZGQgc29t
+ZSZuYnNwOyBncnViX3ByaW50ZiB0byB0aGUgZnVuY3Rpb24gb2YgbWFsbG9jX2luX3JhbmdlLCB0
+aGUgc2VyaWFsIGFuZCBWR0EgYm90aCBkaXNwbGF5IG1lc3N5IGNvZGUuPC9zcGFuPjwvcD48cCBj
+bGFzcz0iTXNvTGlzdFBhcmFncmFwaCIgYWxpZ249ImxlZnQiIHN0eWxlPSJtYXJnaW4tbGVmdDox
+OC4wcHQ7dGV4dC1hbGlnbjpsZWZ0Owp0ZXh0LWluZGVudDowY207bXNvLWNoYXItaW5kZW50LWNv
+dW50OjAiPjxzcGFuIHN0eWxlPSJiYWNrZ3JvdW5kLWNvbG9yOiByZ2IoMjU1LCAyNTUsIDI1NSk7
+IGNvbG9yOiByZ2IoMCwgMCwgMCk7Ij5TbyBob3cgY2FuIEkgZGVidWcgdGhlIGZ1bmN0aW9uIG9m
+IG1hbGxvY19pbl9yYW5nZTwvc3Bhbj48L3A+PGJyPjwvZGl2PjwvZGl2Pjxicj48YnI+PHNwYW4g
+dGl0bGU9Im5ldGVhc2Vmb290ZXIiPjxwPiZuYnNwOzwvcD48L3NwYW4+
+------=_Part_69030_810473842.1565144332670--
 
-I guess it could be useful for netbooting GRUB (the device paths, and
-passing DHCP information retrieved by U-Boot into GRUB), not the
-EFI_PXE_BASE_CODE_PROTOCOL).
-
-/
-    Leif
 
