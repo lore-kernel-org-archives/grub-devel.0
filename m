@@ -1,37 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1i57Dc-0002QH-SF
-	for mharc-grub-devel@gnu.org; Tue, 03 Sep 2019 07:43:28 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54510)
+	id 1i57In-0006Ga-TI
+	for mharc-grub-devel@gnu.org; Tue, 03 Sep 2019 07:48:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55336)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <pmenzel@molgen.mpg.de>) id 1i57Da-0002Q6-7s
- for grub-devel@gnu.org; Tue, 03 Sep 2019 07:43:27 -0400
+ (envelope-from <pmenzel@molgen.mpg.de>) id 1i57Ij-0006AS-M9
+ for grub-devel@gnu.org; Tue, 03 Sep 2019 07:48:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <pmenzel@molgen.mpg.de>) id 1i57DZ-0003NR-5t
- for grub-devel@gnu.org; Tue, 03 Sep 2019 07:43:26 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:59631 helo=mx1.molgen.mpg.de)
+ (envelope-from <pmenzel@molgen.mpg.de>) id 1i57Ii-0006fW-8L
+ for grub-devel@gnu.org; Tue, 03 Sep 2019 07:48:45 -0400
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:46993 helo=mx1.molgen.mpg.de)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
  (Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1i57DY-0003H5-Ry
- for grub-devel@gnu.org; Tue, 03 Sep 2019 07:43:25 -0400
+ id 1i57Ih-0006ed-UD
+ for grub-devel@gnu.org; Tue, 03 Sep 2019 07:48:44 -0400
 Received: from rabammel.molgen.mpg.de (rabammel.molgen.mpg.de [141.14.30.220])
  (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128
  bits)) (No client certificate requested)
  (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id EE32820225736;
- Tue,  3 Sep 2019 13:43:13 +0200 (CEST)
-Subject: Re: Error in docs
-To: Clayton Voges <vogesclayton@gmail.com>
-References: <CAP9r_ay77Z6FZuS-Xun4ZfEdiXMqjkLbo5aBhrvnvdsoTKXPFA@mail.gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id 87E0E20225736;
+ Tue,  3 Sep 2019 13:48:42 +0200 (CEST)
+Subject: Re: Patch that fixes an 'at_keyboard' module issue (unreliable key
+ presses)
+To: Michael Bideau <mica.perso@gmail.com>
+References: <9AF3595C-1B98-4368-82AE-29EC48B4030B@gmail.com>
+ <81599555-612e-fb2d-84d6-708f5c38c6fa@molgen.mpg.de>
+ <918AA3F4-727E-4715-A06A-74C864249F82@gmail.com>
 From: Paul Menzel <pmenzel@molgen.mpg.de>
-Message-ID: <54fe9225-7f49-f999-e4b3-9d9472b4d8b2@molgen.mpg.de>
-Date: Tue, 3 Sep 2019 13:43:13 +0200
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Message-ID: <b4c4749b-7d07-bf5a-54ce-7a21cfc39b4c@molgen.mpg.de>
+Date: Tue, 3 Sep 2019 13:48:42 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
  Thunderbird/68.0
 MIME-Version: 1.0
-In-Reply-To: <CAP9r_ay77Z6FZuS-Xun4ZfEdiXMqjkLbo5aBhrvnvdsoTKXPFA@mail.gmail.com>
+In-Reply-To: <918AA3F4-727E-4715-A06A-74C864249F82@gmail.com>
 Content-Type: multipart/signed; protocol="application/pkcs7-signature";
- micalg=sha-256; boundary="------------ms060405070202030801020603"
+ micalg=sha-256; boundary="------------ms010700060703050700080803"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
 X-Received-From: 141.14.17.11
 X-BeenThere: grub-devel@gnu.org
@@ -45,27 +48,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Sep 2019 11:43:27 -0000
+X-List-Received-Date: Tue, 03 Sep 2019 11:48:48 -0000
 
 This is a cryptographically signed message in MIME format.
 
---------------ms060405070202030801020603
+--------------ms010700060703050700080803
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: quoted-printable
 
-Dear Clayton,
+Dear Michael,
 
 
-On 2019-08-30 23:03, Clayton Voges wrote:
+I am sorry for the late reply.
 
-> I found a type error in grub's manual/document on section 16.3.19. What=
 
-> action should I take to fix this?
+On 2019-08-29 00:24, Michael Bideau wrote:
 
-Please check out the source code, make the change, create the commit, and=
+> Le mardi 27 ao=C3=BBt 2019 =C3=A0 11:57 +0200, Paul Menzel a =C3=A9crit=
+ :
 
-send that to this mailing list.
+>> On 8/24/19 9:09 PM, Michael Bideau wrote:
+>>
+>>> This patch fixes an issue that prevented the 'at_keyboard' module
+>>> to work (for me).
+>>>
+>>> The cause is a bad/wrong return value in the function
+>>> 'grub_at_keyboard_getkey()' in file=20
+>>> 'grub-core/term/at_keyboard.c' at line 234.
+>>>
+>>> ///////// patch /////////
+>>> diff --git a/grub-core/term/at_keyboard.c b/grub-
+>>> core/term/at_keyboard.c
+>>> index f0a986eb1..597111077 100644
+>>> --- a/grub-core/term/at_keyboard.c
+>>> +++ b/grub-core/term/at_keyboard.c
+>>> @@ -234,7 +234,7 @@ grub_at_keyboard_getkey (struct grub_term_input
+>>> *term __attribute__ ((unused)))
+>>>      return GRUB_TERM_NO_KEY;
+>>> =20
+>>>    if (! KEYBOARD_ISREADY (grub_inb (KEYBOARD_REG_STATUS)))
+>>> -    return -1;
+>>> +    return GRUB_TERM_NO_KEY;
+>>>    at_key =3D grub_inb (KEYBOARD_REG_DATA);
+>>>    old_led =3D ps2_state.led_status;
+>>> ///////// end of patch /////////
+>>>
+>>>
+>>> My symptoms were to have an unresponsive keyboard: keys needed
+>>> to be pressed 10x and more to effectively be printed, sometimes
+>>> generating multiple key presses (after 1 or 2 sec of no
+>>> printing). Very problematic for typing passphrase in early stage
+>>> (with GRUB_ENABLE_CRYPTODISK). When switching to 'console'
+>>> terminal input, keyboard works perfectly. It also worked great
+>>> with grub 2.02 packaged by Debian (2.02+dfsg1- 20). It was not an
+>>> output issue, but an input one.
+>>
+>> [=E2=80=A6]
+
+>> I think I had a similar issue and tried to fix it in commit d3a3543a
+>> (normal/menu: Do not treat error values as key presses) [1], present
+>> in GRUB 2.04. Do you have that commit in your tree?
+>=20
+> Yes I have this/your commit in my tree.
+>=20
+> ///////// your patch d3a3543a /////////
+> diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
+> index e7a83c2d6..d5e0c79a7 100644
+> --- a/grub-core/normal/menu.c
+> +++ b/grub-core/normal/menu.c
+> @@ -698,7 +698,8 @@ run_menu (grub_menu_t menu, int nested, int *auto_b=
+oot)
+> =20
+>        c =3D grub_getkey_noblock ();
+> =20
+> -      if (c !=3D GRUB_TERM_NO_KEY)
+> +      /* Negative values are returned on error. */
+> +      if ((c !=3D GRUB_TERM_NO_KEY) && (c > 0))
+>         {
+>           if (timeout >=3D 0)
+>             {
+> ///////// end of your patch d3a3543a /////////
+>=20
+> For what I understand, your patch seems to "only" address normal/menu
+> timeout issue (but I might be wrong, I'm still very new to grub2 code),=
+
+> but mine fixes the keyboard (if input is 'at_keyboard') wherever it is
+> used in the normal/menu or in the grub terminal/shell or even with the
+> cryptomount utility (typing passphrase was my issue at the beginning).
+>=20
+> To be clear, with the last checkout (commit 4e75b2ae3), that includes
+> your commit d3a3543a, I have my keyboard not working reliably (as
+> described previously), and with my patch it works perfectly (meaning
+> in the grub terminal/shell I can type commands seamlessly and even
+> use different keyboard layouts).
+You are correct. Thank you for the analysis. Could you please create a
+=E2=80=9Cproper=E2=80=9D commit with a commit message (most can be taken =
+from your
+mail), and send that to this list?
+
+By the way, do you only have this problem on one machine or all? Can it
+be reproduced in QEMU?
+
+> PS: there is a typo in my introduction of my patch: it is at the line
+> 237 and not 234 as mentioned. Do you think I should answer to my first
+> email to say it (so people not reading this sub-thread will know)?
+
+You can fix that in the commit message.
+
+Please ask if you need further help.
 
 
 Kind regards,
@@ -73,7 +164,11 @@ Kind regards,
 Paul
 
 
---------------ms060405070202030801020603
+>> [1]: https://git.savannah.gnu.org/cgit/grub.git/commit/?id=3Dd3a3543a5=
+666c1dd180ae6027948ca753dcffc18
+
+
+--------------ms010700060703050700080803
 Content-Type: application/pkcs7-signature; name="smime.p7s"
 Content-Transfer-Encoding: base64
 Content-Disposition: attachment; filename="smime.p7s"
@@ -161,19 +256,19 @@ fndPkrXx6XWDdU3S1LyKgHlLIFtarLFm2Hb5zAUR33h+26cN6ohcGqGEEzgIG8tXS8gztEaj
 EwJERTEPMA0GA1UECAwGQmF5ZXJuMREwDwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4
 LVBsYW5jay1HZXNlbGxzY2hhZnQxFTATBgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzF
 RvyiMA0GCWCGSAFlAwQCAQUAoIIB8TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqG
-SIb3DQEJBTEPFw0xOTA5MDMxMTQzMTNaMC8GCSqGSIb3DQEJBDEiBCAv9wbHwFnPY2zWKY7t
-7/T4mwENvj+dI0B2OYU6Zmb+UjBsBgkqhkiG9w0BCQ8xXzBdMAsGCWCGSAFlAwQBKjALBglg
+SIb3DQEJBTEPFw0xOTA5MDMxMTQ4NDJaMC8GCSqGSIb3DQEJBDEiBCBQ2QIXvHF4O5B3ENTq
+VVq2Nz23Ex1O43pBDWewVYiYajBsBgkqhkiG9w0BCQ8xXzBdMAsGCWCGSAFlAwQBKjALBglg
 hkgBZQMEAQIwCgYIKoZIhvcNAwcwDgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcG
 BSsOAwIHMA0GCCqGSIb3DQMCAgEoMIGJBgkrBgEEAYI3EAQxfDB6MGoxCzAJBgNVBAYTAkRF
 MQ8wDQYDVQQIDAZCYXllcm4xETAPBgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxh
 bmNrLUdlc2VsbHNjaGFmdDEVMBMGA1UEAwwMTVBHIENBIC0gRzAyAgweKlJIhfynPMVG/KIw
 gYsGCyqGSIb3DQEJEAILMXygejBqMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmF5ZXJuMREw
 DwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4LVBsYW5jay1HZXNlbGxzY2hhZnQxFTAT
-BgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzFRvyiMA0GCSqGSIb3DQEBAQUABIIBAIQI
-5jq7Lr9DwidAhaxTCD5HTwrcv81L3d82M1eUyIRqdlWEC0SAi/yC742yag5XhEsFUAjWZuIO
-pkO53jv0LLvaheJbP4KNQ7jbbCg6lQJBctHQ01smAqtg8SZecnLPJ9gnVqnMGk6DWhxo0pmZ
-UCDIpFxN9Q/FYjYxYAiIOw6X5ORFgOCFqsResZ05W0GRzgKPI9VCaxHd4tEvoFmS8/ThU8J3
-MndOvTAT+K/V/A3cSDu5qU24t6sz7bYKejbXx7jE/XfIWRCyG6zT+cJMvi8XzSwX9K0CXxLF
-fBeiHzHD+xAVRYNx4KbMLKRR7Iqu3OdQdpXa68ho8S/s6uSpen0AAAAAAAA=
---------------ms060405070202030801020603--
+BgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzFRvyiMA0GCSqGSIb3DQEBAQUABIIBAFGS
+fzbgMAfr+jex5s0Nul7IoDps77ubaF2PXSCWf8moQCfekKsFlV878eLCFf+D//Qv+cfa2dJz
+jGzOImpuwDUJz1qBXLipwMmobZ720gZNxIe9Fhbg2wmyw5rFF2nWMDuFHK6/TgLt8ItlI48F
+qngtMkOODs4q46HCuBnkaVoO74hGeqt3horaRD0M3G5jYZOeikL0L2bGForBhifvB8uyQyWE
+sjxveapFFGs8CtBtCF/HWN4GOeXRcOxjqLy4jpZ1Y0XjZ8qqhNUVLJC7Ltmqc3/xZxCJApJ3
+qvqviulP1seF4d896Q2W+RwsGVzCHLVu4EHnLLSxUAkAqGizLmcAAAAAAAA=
+--------------ms010700060703050700080803--
 
