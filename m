@@ -1,84 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1i9iR9-0005WC-7X
-	for mharc-grub-devel@gnu.org; Mon, 16 Sep 2019 00:16:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60951)
+	id 1iAFfJ-0005ZE-GZ
+	for mharc-grub-devel@gnu.org; Tue, 17 Sep 2019 11:45:17 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37026)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <wangziheng@outlook.com>) id 1i9iR6-0005US-4T
- for grub-devel@gnu.org; Mon, 16 Sep 2019 00:16:24 -0400
+ (envelope-from <javierm@redhat.com>) id 1iAFfG-0005W1-3r
+ for grub-devel@gnu.org; Tue, 17 Sep 2019 11:45:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <wangziheng@outlook.com>) id 1i9iR4-0002sY-CS
- for grub-devel@gnu.org; Mon, 16 Sep 2019 00:16:23 -0400
-Received: from mail-oln040092004080.outbound.protection.outlook.com
- ([40.92.4.80]:40965 helo=NAM02-CY1-obe.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <wangziheng@outlook.com>)
- id 1i9iR2-0002rj-2t; Mon, 16 Sep 2019 00:16:20 -0400
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=d257MTsm45RCbBgjdxqeDlDsPXQqbAX/cwmGaEWVmKCf6ZniRMU2qAC0hgcDqgSnCgkwQIg0AKT4RNp4OjmiE1NMvWrb2CQiqTiu7obOxDOgCFkX3wRKvPVOngnDa90wcm4MYaepPlmmeEvB+bP5XlOIikTy2M44hkLJdbkil8kZhY9ruIPoNJBWLkZ6BZbMP0l/qmjvg24SLtRbg/RvZjR6MJb+irnwmMoYyzAFEYO86mQzRY0YV5VhGaRJA12M9+/eIL5PRtg/+xDKz3qPjKq6OLxHOtG8gZd3cH95zCZQmFj+yrXl08LQMQZ2W4+k2D8xjynzooeVILp7WkemWg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=U2AhOnVGSMozuYawZlz/UfXo0vdpwbKYTez/wyuQEC4=;
- b=myuZUwecCH4C9luIV4arKIh14ZW0yviz45Q/p6j3dymj9hZayKOZDaJatr77HOcu71q6uKZxmqZlLIZd5V6+zutzaLsUf3f6vSAQwRpNwNthW7FAxhtlkNG3XuTKCvWhXcDKccZfA0YeOMhaj9G75irNpIg7FEXg20xng+UWXgt7pOaJiTeN16VLNt9QKqX1NwYUzOPSWis27XW5zc8DEW2UBMq4TIF3uj/vqiuqP+VhKMb6bhGChOwfXx2KSacn9/8Le9dbbqLD+cEsYA0vXAkpReh2VNsIO6UMEIiI/U2rkQjj7FuR1JXjLHkAJsQl1BuiN+4p1GnNQdanL7TpBQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=U2AhOnVGSMozuYawZlz/UfXo0vdpwbKYTez/wyuQEC4=;
- b=iDfeao1HB80WR82YgLHEVMEhVOP7rKZe+w+Pj9T7qijDPtoqJcYXZ0bJsMRlVz8HPELp0sMIZ35rRY2oZoO9LnQfocUGiF6Fbu0/zJ9AvOi9EMOnJ0Lyte1Gngao4RTJ/0l2aj1oignnJs75Gz14RcsiZ5KUHq737jt8S2Ww258twhpvp43EkF9YIFyqRMqTfMei4f1eFJtDbWSSsphmgvWEi1JNT6w8p2JGXpzRUwxuQK3kxlIS7iLWtf3KEJahlD9V0YRArbBlhoWKvvxRM141KYs8DE9ZZDvxKEIA56pYu8/xancSF6JAnRxkywN689qKQGBB087YR34Ri7WbyA==
-Received: from BL2NAM02FT033.eop-nam02.prod.protection.outlook.com
- (10.152.76.55) by BL2NAM02HT060.eop-nam02.prod.protection.outlook.com
- (10.152.76.207) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id 15.20.2263.17; Mon, 16 Sep
- 2019 04:16:17 +0000
-Received: from MWHPR0201MB3514.namprd02.prod.outlook.com (10.152.76.58) by
- BL2NAM02FT033.mail.protection.outlook.com (10.152.77.163) with Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id
- 15.20.2263.17 via Frontend Transport; Mon, 16 Sep 2019 04:16:17 +0000
-Received: from MWHPR0201MB3514.namprd02.prod.outlook.com
- ([fe80::7c90:d6d9:6827:fa18]) by MWHPR0201MB3514.namprd02.prod.outlook.com
- ([fe80::7c90:d6d9:6827:fa18%5]) with mapi id 15.20.2263.023; Mon, 16 Sep 2019
- 04:16:17 +0000
-From: microsoft gaofei <wangziheng@outlook.com>
-To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-CC: "IFRFSX@protonmail.com" <IFRFSX@protonmail.com>, "rms@gnu.org"
- <rms@gnu.org>
-Subject: need 3 more features
-Thread-Topic: need 3 more features
-Thread-Index: AQHVbENgbIiXI6ccyEuUx+AJkfYrZg==
-Date: Mon, 16 Sep 2019 04:16:17 +0000
-Message-ID: <MWHPR0201MB3514CB7888C76E068697B23CD48C0@MWHPR0201MB3514.namprd02.prod.outlook.com>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-incomingtopheadermarker: OriginalChecksum:C46A2FFF1468C408D6489ECE5FA38249B43AADB5FD9F8DFBDF1376F8D98DAECC;
- UpperCasedChecksum:E046420D54366245E025C1E9A7E4D59B7BC7EC5AED8085EF5107639C248F2741;
- SizeAsReceived:6614; Count:41
-x-tmn: [8aWhN7C4fc9bgkKUXfkpfmmNCt5EpGBB]
-x-ms-publictraffictype: Email
-x-incomingheadercount: 41
-x-eopattributedmessage: 0
-x-microsoft-antispam: BCL:0; PCL:0;
- RULEID:(2390118)(5050001)(7020095)(20181119110)(201702061078)(5061506573)(5061507331)(1603103135)(2017031320274)(2017031322404)(2017031323274)(2017031324274)(1601125500)(1603101475)(1701031045);
- SRVR:BL2NAM02HT060; 
-x-ms-traffictypediagnostic: BL2NAM02HT060:
-x-microsoft-antispam-message-info: +qhVYN46AU7RoVELYh/E4PE3CO9sdcSjYpWsEooG5HOzjIEr1T+5Q58QgBMsNNOxrmMDgMEFBmBbtANLiPPrLcB99uF6BItrX+tVHJ5cmueSjqiutCWC61YQCAv51sDrhMCamxoSxU5Gd6EfxlbmZ18jBVPIJMsVJLB9KaoGUk6wzwnsiOLfh1CktaVm7Kyk
-x-ms-exchange-transport-forked: True
-Content-Type: multipart/alternative;
- boundary="_000_MWHPR0201MB3514CB7888C76E068697B23CD48C0MWHPR0201MB3514_"
+ (envelope-from <javierm@redhat.com>) id 1iAFfD-0004sm-IJ
+ for grub-devel@gnu.org; Tue, 17 Sep 2019 11:45:12 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:50264)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iAFfD-0004s9-D9
+ for grub-devel@gnu.org; Tue, 17 Sep 2019 11:45:11 -0400
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+ (No client certificate requested)
+ by mx1.redhat.com (Postfix) with ESMTPS id E9218C049D59
+ for <grub-devel@gnu.org>; Tue, 17 Sep 2019 15:45:09 +0000 (UTC)
+Received: by mail-wm1-f69.google.com with SMTP id 4so1029104wmj.6
+ for <grub-devel@gnu.org>; Tue, 17 Sep 2019 08:45:09 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=6ebcGHVCD/f8L8ec4r/x8i4XYg4o1HMTvCYFzlWGjEc=;
+ b=dn/tEvF55G8lXZe2YpyHExjmeQkCEA//15ird9D0jabxBfdAb8DDbhDaqlynzZoqwH
+ GlzjxAALiSswGgVsI3gE7XdzaEF5Oopr+/mLu+ixpBAx1/5Kfp19nLJH+h3aI1hY0sFr
+ 2pHLmnZm7yN2UN6YzagXTL4EsQHkI9t8+iPsxn1lA1bV2DdoeswhcYFYftqsoGAdE2jF
+ zMLu8TTEcJoO0JpiWXFrhRZkfKi+M2Xxj+DmrOAfy5mpzDADLj+6cm66Tn9OM9E7/gCc
+ v3enRpav4hrqEgEqI46lWj2BRj/+tBpbXNBFYB4exBDfOpw88p97CTgjJrHLBKKL3MZk
+ onYA==
+X-Gm-Message-State: APjAAAVyNqB1HfsfTi31+hSflSfK6Q2Fvk7ZJsffmUFXCW62jmDAL4JA
+ 02auMRvpFYN/X9c0/G9IT9H4Sp6tEx2gDDjAy7tQyg9aY8sexY97rdxIAwiWCHfR77CrihP0BEO
+ YrQoKDnpL1u8=
+X-Received: by 2002:adf:f502:: with SMTP id q2mr3285506wro.186.1568735108452; 
+ Tue, 17 Sep 2019 08:45:08 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqzH3C1WwnW/CdszhG+cRCforgM4LWWnjS5s6+Zqn5+HbBPD0sODGkn2FJw+M2d2E1/cY43DmQ==
+X-Received: by 2002:adf:f502:: with SMTP id q2mr3285491wro.186.1568735108272; 
+ Tue, 17 Sep 2019 08:45:08 -0700 (PDT)
+Received: from minerva.redhat.com ([90.168.169.92])
+ by smtp.gmail.com with ESMTPSA id c6sm3814159wrb.60.2019.09.17.08.45.07
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 17 Sep 2019 08:45:07 -0700 (PDT)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: grub-devel@gnu.org
+Cc: Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Vladimir Serbinenko <phcoder@gmail.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH] Fix crash on http
+Date: Tue, 17 Sep 2019 17:44:58 +0200
+Message-Id: <20190917154458.31932-1-javierm@redhat.com>
+X-Mailer: git-send-email 2.21.0
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 32bb3a40-8dae-4fd8-146e-08d73a5c9ed1
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Sep 2019 04:16:17.0839 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Internet
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL2NAM02HT060
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 40.92.4.80
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -90,32 +68,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Sep 2019 04:16:25 -0000
+X-List-Received-Date: Tue, 17 Sep 2019 15:45:15 -0000
 
---_000_MWHPR0201MB3514CB7888C76E068697B23CD48C0MWHPR0201MB3514_
-Content-Type: text/plain; charset="gb2312"
-Content-Transfer-Encoding: base64
+From: Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>
 
-otkgVG8gdXBkYXRlIENQVSBtaWNyb2NvZGUgYmVmb3JlIGRlY3J5cHRpbmcgL2Jvb3QgcGFydGl0
-aW9uLiBJZiB1cGRhdGUgZmFpbGVkLCByZXBvcnQgdGhlIGZhaWx1cmUgdG8gdGhlIHVzZXIuDQqi
-2iBUbyBkZWNyeXB0IExVS1MyIHBhcnRpdGlvbnMuDQqi2yBUbyBsb2FkIGtleWZpbGUgZnJvbSBh
-biBleHRlcm5hbCBVU0IgdG8gZGVjcnlwdCBwYXJ0aXRpb25zLg0K
+Don't free file->data on receiving FIN flag since it is used all over
+without checking. http_close() will be called later to free that memory.
 
---_000_MWHPR0201MB3514CB7888C76E068697B23CD48C0MWHPR0201MB3514_
-Content-Type: text/html; charset="gb2312"
-Content-Transfer-Encoding: quoted-printable
+https://bugzilla.redhat.com/show_bug.cgi?id=3D860834
 
-<html>
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dgb2312">
-</head>
-<body>
-=A2=D9 To update CPU microcode before decrypting /boot partition. If update=
- failed, report the failure to the user.<br>
-=A2=DA To decrypt LUKS2 partitions.<br>
-=A2=DB To load keyfile from an external USB to decrypt partitions.
-</body>
-</html>
+Signed-off-by: Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+---
 
---_000_MWHPR0201MB3514CB7888C76E068697B23CD48C0MWHPR0201MB3514_--
+ grub-core/net/http.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+index 5aa4ad3befc..ec3647f9a0c 100644
+--- a/grub-core/net/http.c
++++ b/grub-core/net/http.c
+@@ -392,7 +392,7 @@ http_establish (struct grub_file *file, grub_off_t of=
+fset, int initial)
+=20
+   data->sock =3D grub_net_tcp_open (file->device->net->server,
+ 				  HTTP_PORT, http_receive,
+-				  http_err, http_err,
++				  http_err, NULL,
+ 				  file);
+   if (!data->sock)
+     {
+--=20
+2.21.0
+
 
