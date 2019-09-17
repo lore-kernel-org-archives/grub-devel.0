@@ -1,57 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iAFfJ-0005ZE-GZ
-	for mharc-grub-devel@gnu.org; Tue, 17 Sep 2019 11:45:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37026)
+	id 1iAFhu-00078M-AF
+	for mharc-grub-devel@gnu.org; Tue, 17 Sep 2019 11:47:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37399)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iAFfG-0005W1-3r
- for grub-devel@gnu.org; Tue, 17 Sep 2019 11:45:15 -0400
+ (envelope-from <javierm@redhat.com>) id 1iAFhh-000766-8r
+ for grub-devel@gnu.org; Tue, 17 Sep 2019 11:47:46 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iAFfD-0004sm-IJ
- for grub-devel@gnu.org; Tue, 17 Sep 2019 11:45:12 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:50264)
+ (envelope-from <javierm@redhat.com>) id 1iAFhg-0006Mi-8B
+ for grub-devel@gnu.org; Tue, 17 Sep 2019 11:47:45 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:56590)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iAFfD-0004s9-D9
- for grub-devel@gnu.org; Tue, 17 Sep 2019 11:45:11 -0400
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69])
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iAFhe-0006MK-OH
+ for grub-devel@gnu.org; Tue, 17 Sep 2019 11:47:43 -0400
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71])
  (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
  (No client certificate requested)
- by mx1.redhat.com (Postfix) with ESMTPS id E9218C049D59
- for <grub-devel@gnu.org>; Tue, 17 Sep 2019 15:45:09 +0000 (UTC)
-Received: by mail-wm1-f69.google.com with SMTP id 4so1029104wmj.6
- for <grub-devel@gnu.org>; Tue, 17 Sep 2019 08:45:09 -0700 (PDT)
+ by mx1.redhat.com (Postfix) with ESMTPS id F14DC86679
+ for <grub-devel@gnu.org>; Tue, 17 Sep 2019 15:47:41 +0000 (UTC)
+Received: by mail-wr1-f71.google.com with SMTP id z8so1462254wrs.14
+ for <grub-devel@gnu.org>; Tue, 17 Sep 2019 08:47:41 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=6ebcGHVCD/f8L8ec4r/x8i4XYg4o1HMTvCYFzlWGjEc=;
- b=dn/tEvF55G8lXZe2YpyHExjmeQkCEA//15ird9D0jabxBfdAb8DDbhDaqlynzZoqwH
- GlzjxAALiSswGgVsI3gE7XdzaEF5Oopr+/mLu+ixpBAx1/5Kfp19nLJH+h3aI1hY0sFr
- 2pHLmnZm7yN2UN6YzagXTL4EsQHkI9t8+iPsxn1lA1bV2DdoeswhcYFYftqsoGAdE2jF
- zMLu8TTEcJoO0JpiWXFrhRZkfKi+M2Xxj+DmrOAfy5mpzDADLj+6cm66Tn9OM9E7/gCc
- v3enRpav4hrqEgEqI46lWj2BRj/+tBpbXNBFYB4exBDfOpw88p97CTgjJrHLBKKL3MZk
- onYA==
-X-Gm-Message-State: APjAAAVyNqB1HfsfTi31+hSflSfK6Q2Fvk7ZJsffmUFXCW62jmDAL4JA
- 02auMRvpFYN/X9c0/G9IT9H4Sp6tEx2gDDjAy7tQyg9aY8sexY97rdxIAwiWCHfR77CrihP0BEO
- YrQoKDnpL1u8=
-X-Received: by 2002:adf:f502:: with SMTP id q2mr3285506wro.186.1568735108452; 
- Tue, 17 Sep 2019 08:45:08 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqzH3C1WwnW/CdszhG+cRCforgM4LWWnjS5s6+Zqn5+HbBPD0sODGkn2FJw+M2d2E1/cY43DmQ==
-X-Received: by 2002:adf:f502:: with SMTP id q2mr3285491wro.186.1568735108272; 
- Tue, 17 Sep 2019 08:45:08 -0700 (PDT)
+ bh=QkMoIu/t0XCQcZ49fwLlCUbqxTyd2hq01F0zsfsUHSg=;
+ b=tmncIXwFxGQH4d9hHCLHiiIdDGqJS2/3BlEqbseBpZCUHT+Jkm0bBdkC0yqL9FRACH
+ viIrk+69BOFsD3NWANtdrxQCtxyyaWuJhmRqHg0bGs9YrM96wgxBWZmuq0B6T21BtGR3
+ Zq4Umb44UneSIj5Dh9mmGYV+xqD8lMXKFj9XCf3ykpKi0Y89NYnzkLuKmKrsXckB4y9o
+ k9jrGwoq6E9iAhLEOKOIXfRE2yoVQuQVlkFwxYODYNpxKhO4CHR9nxhPnhkyevKM0x3s
+ V2D1vMsobCCCX/4QPTjL8n1E0zrvUWIFflZ1t6gVbEp1p+3+F/+kGkbsAAXMCJbHXkC4
+ 4f1A==
+X-Gm-Message-State: APjAAAVQeSOlDGKPL/cjs0omN3QL855KoHmq08QdFF+L8jzxSRLLSVfg
+ +YkwAy4mLnOXC/xoKLoVPXmwOzf1G66X47DFJZvT2JFKnipjC9CSW53BjrWdrTAlt6KVYGpMiBV
+ Zfa6l6Src0M8=
+X-Received: by 2002:a05:600c:2911:: with SMTP id
+ i17mr1549852wmd.68.1568735260238; 
+ Tue, 17 Sep 2019 08:47:40 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqxmcLP71jfWuOOo4SIRnSxT92nhC+FpTco0WmErVELDGUDtdO3fahw3Uqv7NB1HKweMZ3hLOQ==
+X-Received: by 2002:a05:600c:2911:: with SMTP id
+ i17mr1549846wmd.68.1568735260080; 
+ Tue, 17 Sep 2019 08:47:40 -0700 (PDT)
 Received: from minerva.redhat.com ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id c6sm3814159wrb.60.2019.09.17.08.45.07
+ by smtp.gmail.com with ESMTPSA id i74sm3259607wmg.44.2019.09.17.08.47.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 17 Sep 2019 08:45:07 -0700 (PDT)
+ Tue, 17 Sep 2019 08:47:39 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
-Cc: Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>,
+Cc: Marcel Kolaja <mkolaja@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>,
  Vladimir Serbinenko <phcoder@gmail.com>,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH] Fix crash on http
-Date: Tue, 17 Sep 2019 17:44:58 +0200
-Message-Id: <20190917154458.31932-1-javierm@redhat.com>
+Subject: [PATCH] Honor a symlink when generating configuration by
+ grub2-mkconfig
+Date: Tue, 17 Sep 2019 17:47:36 +0200
+Message-Id: <20190917154736.962-1-javierm@redhat.com>
 X-Mailer: git-send-email 2.21.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
@@ -68,36 +71,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Sep 2019 15:45:15 -0000
+X-List-Received-Date: Tue, 17 Sep 2019 15:47:46 -0000
 
-From: Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>
+From: Marcel Kolaja <mkolaja@redhat.com>
 
-Don't free file->data on receiving FIN flag since it is used all over
-without checking. http_close() will be called later to free that memory.
+Honor a symlink when generating configuration by grub2-mkconfig, so that
+the -o option follows it rather than overwriting it with a regular file.
 
-https://bugzilla.redhat.com/show_bug.cgi?id=3D860834
-
-Signed-off-by: Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>
+Signed-off-by: Marcel Kolaja <mkolaja@redhat.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
 
- grub-core/net/http.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ util/grub-mkconfig.in | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-index 5aa4ad3befc..ec3647f9a0c 100644
---- a/grub-core/net/http.c
-+++ b/grub-core/net/http.c
-@@ -392,7 +392,7 @@ http_establish (struct grub_file *file, grub_off_t of=
-fset, int initial)
+diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+index 9f477ff0546..523d4e029bb 100644
+--- a/util/grub-mkconfig.in
++++ b/util/grub-mkconfig.in
+@@ -287,7 +287,8 @@ and /etc/grub.d/* files or please file a bug report w=
+ith
+     exit 1
+   else
+     # none of the children aborted with error, install the new grub.cfg
+-    mv -f ${grub_cfg}.new ${grub_cfg}
++    cat ${grub_cfg}.new > ${grub_cfg}
++    rm -f ${grub_cfg}.new
+   fi
+ fi
 =20
-   data->sock =3D grub_net_tcp_open (file->device->net->server,
- 				  HTTP_PORT, http_receive,
--				  http_err, http_err,
-+				  http_err, NULL,
- 				  file);
-   if (!data->sock)
-     {
 --=20
 2.21.0
 
