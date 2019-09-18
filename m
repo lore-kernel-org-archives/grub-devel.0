@@ -1,62 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iAFol-00043O-TK
-	for mharc-grub-devel@gnu.org; Tue, 17 Sep 2019 11:55:03 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38595)
+	id 1iAZ2b-0008NE-8R
+	for mharc-grub-devel@gnu.org; Wed, 18 Sep 2019 08:26:37 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53097)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iAFoi-0003zY-Tz
- for grub-devel@gnu.org; Tue, 17 Sep 2019 11:55:01 -0400
+ (envelope-from <daniel.kiper@oracle.com>) id 1iAZ2Y-0008KA-Bk
+ for grub-devel@gnu.org; Wed, 18 Sep 2019 08:26:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iAFoh-0001om-R0
- for grub-devel@gnu.org; Tue, 17 Sep 2019 11:55:00 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:61240)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iAFoh-0001oV-JK
- for grub-devel@gnu.org; Tue, 17 Sep 2019 11:54:59 -0400
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (No client certificate requested)
- by mx1.redhat.com (Postfix) with ESMTPS id 6F29859451
- for <grub-devel@gnu.org>; Tue, 17 Sep 2019 15:54:58 +0000 (UTC)
-Received: by mail-wm1-f70.google.com with SMTP id r187so883589wme.0
- for <grub-devel@gnu.org>; Tue, 17 Sep 2019 08:54:58 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=QcbIc2URnUJjaTnKsDfLOymM6dS+g+QkZBTFEAkfGdg=;
- b=ZLugXhl75zSkLwJxh37cyOoTqCEAQP64hCbKrHErOFtMWHuzs2GIX05o39FjU4miEK
- xZpearOcpikHQxi6gODpf3hogj2vZWaF0BG+I5jh41wkWG3bwBFN4SHWY5IAdLzp1dm1
- xM+TI8xk9mcU5UxJ8GB2TMxXBv/UyITCtukc3dgQftG+qUhOs0IUkw0q9fdYzNVw+92W
- S/IgeSCwZxPgkIESEF87QmiwISdpfIebfJs8pEIF0PrLLHUVyQUR+W+sBVDdgqYLh9pH
- k8PSitBmi6V7i2Q21K/F7uan08q+qfA3anm/wXZHzwPi7yzMoE9vr9RHCCvjnnSCtk4V
- m5Kw==
-X-Gm-Message-State: APjAAAXvd8aDUl7FOSIRRDsP7Mcg84i15Frgo1RCb4lytsAb1JdkoqOY
- s/dJafIdxPUsYFGhvah2pFOIZ1IAwtV01ZXA5PNqRIJJV4tjBUmBmrks/knJVs12HIX3pIvGFyn
- 72ztiOqbsdcA=
-X-Received: by 2002:a7b:ce91:: with SMTP id q17mr4068132wmj.25.1568735696751; 
- Tue, 17 Sep 2019 08:54:56 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqyfGYil2Vo6cihE9KscOa+4FRTPoYYxfr0q4rYregIsnP71Hf5hsR93ZxqSu6vey+aMquYQOg==
-X-Received: by 2002:a7b:ce91:: with SMTP id q17mr4068118wmj.25.1568735696589; 
- Tue, 17 Sep 2019 08:54:56 -0700 (PDT)
-Received: from minerva.redhat.com ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id m11sm2725618wrn.59.2019.09.17.08.54.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 17 Sep 2019 08:54:55 -0700 (PDT)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: grub-devel@gnu.org
-Cc: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
- Javier Martinez Canillas <javierm@redhat.com>,
- Vladimir Serbinenko <phcoder@gmail.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH] Add %X option to printf functions.
-Date: Tue, 17 Sep 2019 17:54:44 +0200
-Message-Id: <20190917155444.5691-1-javierm@redhat.com>
-X-Mailer: git-send-email 2.21.0
+ (envelope-from <daniel.kiper@oracle.com>) id 1iAZ2W-000741-Px
+ for grub-devel@gnu.org; Wed, 18 Sep 2019 08:26:33 -0400
+Received: from aserp2120.oracle.com ([141.146.126.78]:43688)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+ id 1iAZ2W-00072D-J1
+ for grub-devel@gnu.org; Wed, 18 Sep 2019 08:26:32 -0400
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+ by aserp2120.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x8ICNuFA144322;
+ Wed, 18 Sep 2019 12:26:25 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : mime-version : content-type :
+ in-reply-to; s=corp-2019-08-05;
+ bh=7IvgI8whPoOtH1MROMz9kQbpZFCd7TCvR8A0sJaDjxQ=;
+ b=D3QVsQk3vUutcSXTiL53dBAyJQ8sVrSTSHSBx5QaV87RyMmpxZ+sy+mSp/DTZcivRBMu
+ 9L0Zp1HDdHAYZVDt5Mb3yWeXGpwE0xylwVdUlY4Zn9WYa7A4NjnUHgnduqkZplWRzRHM
+ oLiFRtuYj25cYQHWvi8Bm+BXujbH92jClWh5zWZKqwhstd7H9xH89FHO1IyvGotjl7Rp
+ a2lHv7GB0j5nsEkQ8hm1N4mxrjzC2y5AJcD2JP61cGf82wT/XD7jGijfZZYGh6dcub2F
+ 4Jo8epqFoZkgLe5f+z6CAOs4NTY2i3URUzPz9NhCrEPIhMveLHIYMqlzZmCjm5b8eHO1 wA== 
+Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
+ by aserp2120.oracle.com with ESMTP id 2v385e3e5k-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Wed, 18 Sep 2019 12:26:25 +0000
+Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
+ by userp3020.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x8ICMhYq096371;
+ Wed, 18 Sep 2019 12:24:24 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+ by userp3020.oracle.com with ESMTP id 2v37ma91ye-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Wed, 18 Sep 2019 12:24:24 +0000
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+ by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x8ICOMYM005997;
+ Wed, 18 Sep 2019 12:24:22 GMT
+Received: from tomti.i.net-space.pl (/10.175.215.175)
+ by default (Oracle Beehive Gateway v4.0)
+ with ESMTP ; Wed, 18 Sep 2019 05:24:21 -0700
+Date: Wed, 18 Sep 2019 14:24:18 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: grub-devel@gnu.org, Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>,
+ Vladimir Serbinenko <phcoder@gmail.com>
+Subject: Re: [PATCH] Fix crash on http
+Message-ID: <20190918122418.y3jhgz336muzwlfc@tomti.i.net-space.pl>
+References: <20190917154458.31932-1-javierm@redhat.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 209.132.183.28
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20190917154458.31932-1-javierm@redhat.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9383
+ signatures=668685
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+ malwarescore=0
+ phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+ adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.0.1-1908290000 definitions=main-1909180126
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9383
+ signatures=668685
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+ priorityscore=1501 malwarescore=0
+ suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
+ lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999 adultscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1908290000
+ definitions=main-1909180126
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 141.146.126.78
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -68,68 +84,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Sep 2019 15:55:02 -0000
+X-List-Received-Date: Wed, 18 Sep 2019 12:26:35 -0000
 
-From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+On Tue, Sep 17, 2019 at 05:44:58PM +0200, Javier Martinez Canillas wrote:
+> From: Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>
+>
+> Don't free file->data on receiving FIN flag since it is used all over
+> without checking. http_close() will be called later to free that memory.
+>
+> https://bugzilla.redhat.com/show_bug.cgi?id=860834
+>
+> Signed-off-by: Gustavo Luiz Duarte <gustavold@linux.vnet.ibm.com>
+> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 
-Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
----
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
- grub-core/kern/misc.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+If there are no objections I will push that patch, together with the
+patches reviewed this week and earlier, on the beginning of next week.
+Well, sounds weird but I hope that you know what I mean... :-)))
 
-diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-index 3b633d51f4c..76e7fb22872 100644
---- a/grub-core/kern/misc.c
-+++ b/grub-core/kern/misc.c
-@@ -588,7 +588,7 @@ grub_divmod64 (grub_uint64_t n, grub_uint64_t d, grub=
-_uint64_t *r)
- static inline char *
- grub_lltoa (char *str, int c, unsigned long long n)
- {
--  unsigned base =3D (c =3D=3D 'x') ? 16 : 10;
-+  unsigned base =3D ((c =3D=3D 'x') || (c =3D=3D 'X')) ? 16 : 10;
-   char *p;
-=20
-   if ((long long) n < 0 && c =3D=3D 'd')
-@@ -603,7 +603,7 @@ grub_lltoa (char *str, int c, unsigned long long n)
-     do
-       {
- 	unsigned d =3D (unsigned) (n & 0xf);
--	*p++ =3D (d > 9) ? d + 'a' - 10 : d + '0';
-+	*p++ =3D (d > 9) ? d + ((c =3D=3D 'x') ? 'a' : 'A') - 10 : d + '0';
-       }
-     while (n >>=3D 4);
-   else
-@@ -676,6 +676,7 @@ parse_printf_args (const char *fmt0, struct printf_ar=
-gs *args,
- 	{
- 	case 'p':
- 	case 'x':
-+	case 'X':
- 	case 'u':
- 	case 'd':
- 	case 'c':
-@@ -762,6 +763,7 @@ parse_printf_args (const char *fmt0, struct printf_ar=
-gs *args,
-       switch (c)
- 	{
- 	case 'x':
-+	case 'X':
- 	case 'u':
- 	  args->ptr[curn].type =3D UNSIGNED_INT + longfmt;
- 	  break;
-@@ -900,6 +902,7 @@ grub_vsnprintf_real (char *str, grub_size_t max_len, =
-const char *fmt0,
- 	  c =3D 'x';
- 	  /* Fall through. */
- 	case 'x':
-+	case 'X':
- 	case 'u':
- 	case 'd':
- 	  {
---=20
-2.21.0
-
+Daniel
 
