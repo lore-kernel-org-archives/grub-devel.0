@@ -1,79 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iAZ5b-0001H5-Ng
-	for mharc-grub-devel@gnu.org; Wed, 18 Sep 2019 08:29:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53325)
+	id 1iAZF4-0006ak-DV
+	for mharc-grub-devel@gnu.org; Wed, 18 Sep 2019 08:39:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55490)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <daniel.kiper@oracle.com>) id 1iAZ5Z-0001FG-2D
- for grub-devel@gnu.org; Wed, 18 Sep 2019 08:29:42 -0400
+ (envelope-from <daniel.kiper@oracle.com>) id 1iAZEw-0006Zv-7U
+ for grub-devel@gnu.org; Wed, 18 Sep 2019 08:39:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <daniel.kiper@oracle.com>) id 1iAZ5Y-0000GW-4N
- for grub-devel@gnu.org; Wed, 18 Sep 2019 08:29:40 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:40622)
+ (envelope-from <daniel.kiper@oracle.com>) id 1iAZEt-0004fj-2P
+ for grub-devel@gnu.org; Wed, 18 Sep 2019 08:39:21 -0400
+Received: from userp2120.oracle.com ([156.151.31.85]:54138)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
  (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
- id 1iAZ5X-0000Fv-Ss
- for grub-devel@gnu.org; Wed, 18 Sep 2019 08:29:40 -0400
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
- by userp2130.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x8ICT7Ur005578;
- Wed, 18 Sep 2019 12:29:37 GMT
+ id 1iAZEs-0004fI-Nv
+ for grub-devel@gnu.org; Wed, 18 Sep 2019 08:39:19 -0400
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+ by userp2120.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x8ICcrqX196435;
+ Wed, 18 Sep 2019 12:39:16 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=date : from : to : cc
  : subject : message-id : references : mime-version : content-type :
  in-reply-to; s=corp-2019-08-05;
- bh=XsyCg0iZv2Iy6Zdxw/KHo9JrasHMERtIyXe2Cv1he7o=;
- b=ZBwNGrMywhWbI5fKqhzgGlyeLAuCW981NrmH/Ummgm7fWuivKoG940wh+fkV3BnimBv5
- 813ctnKgj1RjTxs4tm9NESKuMV7MGzyYT9lEC0MISj7ioop/lUqv8lZyAj5Xk1Sj7skF
- nb0qzmg+b8UxSwOvJrMCVnrjLseNVEfTlj6FNsnKAxdP6VskmcpJWtZpUGrK7E3wxP7Y
- ztAdpXH/47vhDN52wdVUNcOYk5ApILev6yT6q2ITNVlFhlm/i03bwcS54XS8TrU/8ezz
- uosu1S7wpBAS4B88zu7/NDmgJkmsF4DHmyVj8TI/LG4G+bh1Lb62kGyKnwjk3S+wGr/r DA== 
+ bh=jYlnFDb5RwHQI7m9hQa3kdq6AlqdWILBcn9TPPFNlrI=;
+ b=HlI9oD58cbLG5bDAFZPqXirUvHi94A1DG/UpBqNhX4uKLm6UsebwsPPPLVg4Y979QQRF
+ WJ/WJVSBFmwdxe0drvQmlNF4l0ezKQi76QBH4/TpWArstHleGPNtEshYzy2k5q34L+4z
+ rDtVoSNjbLmrGJoZ9hSIbdyxrxX7HEjIDq0XUsFsP0NtlmwDp6PhbKHQ9pakcDE5G7gU
+ aEgBYdW0RD8rzsisZwLD0eMIJOQpWgWNc6fkiv+S8gUCqWkFyXTg4CuUVAi2XCjYkwia
+ 2X2gRaqkrwFm30xacIPVNWZeK42I4t/17GYalfnv3wWA5mHi8Z59OvkV16TJOpVdbk9m gA== 
 Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by userp2130.oracle.com with ESMTP id 2v385dueem-1
+ by userp2120.oracle.com with ESMTP id 2v385duhh3-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 18 Sep 2019 12:29:37 +0000
+ Wed, 18 Sep 2019 12:39:16 +0000
 Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x8ICTREV082861;
- Wed, 18 Sep 2019 12:29:36 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
- by aserp3020.oracle.com with ESMTP id 2v37mmgs9q-1
+ by aserp3020.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x8ICcmcA107481;
+ Wed, 18 Sep 2019 12:39:15 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+ by aserp3020.oracle.com with ESMTP id 2v37mmh8gq-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 18 Sep 2019 12:29:31 +0000
-Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
- by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x8ICSpVr029024;
- Wed, 18 Sep 2019 12:28:51 GMT
+ Wed, 18 Sep 2019 12:39:15 +0000
+Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
+ by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x8ICdDhZ014164;
+ Wed, 18 Sep 2019 12:39:13 GMT
 Received: from tomti.i.net-space.pl (/10.175.215.175)
  by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Wed, 18 Sep 2019 05:28:50 -0700
-Date: Wed, 18 Sep 2019 14:28:47 +0200
+ with ESMTP ; Wed, 18 Sep 2019 05:39:12 -0700
+Date: Wed, 18 Sep 2019 14:39:09 +0200
 From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: grub-devel@gnu.org, Marcel Kolaja <mkolaja@redhat.com>,
+To: Javier Martinez Canillas <javierm@redhat.com>, nvinson234@gmail.com
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
  Vladimir Serbinenko <phcoder@gmail.com>
-Subject: Re: [PATCH] Honor a symlink when generating configuration by
- grub2-mkconfig
-Message-ID: <20190918122847.56hgd4ruij6qtgij@tomti.i.net-space.pl>
-References: <20190917154736.962-1-javierm@redhat.com>
+Subject: Re: [PATCH] Add GRUB_DISABLE_UUID.
+Message-ID: <20190918123909.gkwdjrlqj65jcrkn@tomti.i.net-space.pl>
+References: <20190917154845.1937-1-javierm@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20190917154736.962-1-javierm@redhat.com>
+In-Reply-To: <20190917154845.1937-1-javierm@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9383
  signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=9
  malwarescore=0
  phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
  adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.0.1-1908290000 definitions=main-1909180127
+ engine=8.0.1-1908290000 definitions=main-1909180129
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9383
  signatures=668685
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
  priorityscore=1501 malwarescore=0
- suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
+ suspectscore=9 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
  lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999 adultscore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1908290000
- definitions=main-1909180127
+ definitions=main-1909180129
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 156.151.31.86
+X-Received-From: 156.151.31.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -85,18 +84,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Sep 2019 12:29:42 -0000
+X-List-Received-Date: Wed, 18 Sep 2019 12:39:25 -0000
 
-On Tue, Sep 17, 2019 at 05:47:36PM +0200, Javier Martinez Canillas wrote:
-> From: Marcel Kolaja <mkolaja@redhat.com>
+Adding Nicholas...
+
+On Tue, Sep 17, 2019 at 05:48:45PM +0200, Javier Martinez Canillas wrote:
+> From: Peter Jones <pjones@redhat.com>
 >
-> Honor a symlink when generating configuration by grub2-mkconfig, so that
-> the -o option follows it rather than overwriting it with a regular file.
+> This will cause "search --fs-uuid --set=root ..." not to be generated by
+> grub2-mkconfig, and instead simply attempt to use the grub device name
+> as it understands it.
 >
-> Signed-off-by: Marcel Kolaja <mkolaja@redhat.com>
+> Signed-off-by: Peter Jones <pjones@redhat.com>
 > Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+We have this functionality in GRUB upstream. Please take a look at
+commit 51be3372e (templates: Update grub script template files).
+Could you pick it up in RH/Fedora?
 
 Daniel
+
+> ---
+>
+>  docs/grub.texi            |  7 +++++++
+>  util/grub-mkconfig.in     | 22 +++++++++++++++++++---
+>  util/grub-mkconfig_lib.in |  4 ++--
+>  3 files changed, 28 insertions(+), 5 deletions(-)
+>
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index 3d50b16ba4c..132e56a7b44 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -1441,6 +1441,13 @@ enable the use of partition UUIDs, set this option to @samp{false}.
+>  If this option is set to @samp{true}, disable the generation of recovery
+>  mode menu entries.
+>
+> +@item GRUB_DISABLE_UUID
+> +Normally, @command{grub-mkconfig} will generate menu entries that use
+> +universally-unique identifiers (UUIDs) to identify various filesystems to
+> +search for files.  This is usually more reliable, but in some cases it may
+> +not be appropriate.  To disable this use of UUIDs, set this option to
+> +@samp{true}.
+> +
+>  @item GRUB_VIDEO_BACKEND
+>  If graphical video support is required, either because the @samp{gfxterm}
+>  graphical terminal is in use or because @samp{GRUB_GFXPAYLOAD_LINUX} is set,
+> diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+> index 523d4e029bb..9ecbcfb5b43 100644
+> --- a/util/grub-mkconfig.in
+> +++ b/util/grub-mkconfig.in
+> @@ -133,12 +133,12 @@ fi
+>
+>  # Device containing our userland.  Typically used for root= parameter.
+>  GRUB_DEVICE="`${grub_probe} --target=device /`"
+> -GRUB_DEVICE_UUID="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_uuid 2> /dev/null`" || true
+> -GRUB_DEVICE_PARTUUID="`${grub_probe} --device ${GRUB_DEVICE} --target=partuuid 2> /dev/null`" || true
+> +GRUB_DEVICE_UUID_GENERATED="`${grub_probe} --device ${GRUB_DEVICE} --target=fs_uuid 2> /dev/null`" || true
+> +GRUB_DEVICE_PARTUUID_GENERATED="`${grub_probe} --device ${GRUB_DEVICE} --target=partuuid 2> /dev/null`" || true
+>
+>  # Device containing our /boot partition.  Usually the same as GRUB_DEVICE.
+>  GRUB_DEVICE_BOOT="`${grub_probe} --target=device /boot`"
+> -GRUB_DEVICE_BOOT_UUID="`${grub_probe} --device ${GRUB_DEVICE_BOOT} --target=fs_uuid 2> /dev/null`" || true
+> +GRUB_DEVICE_BOOT_UUID_GENERATED="`${grub_probe} --device ${GRUB_DEVICE_BOOT} --target=fs_uuid 2> /dev/null`" || true
+>
+>  # Filesystem for the device containing our userland.  Used for stuff like
+>  # choosing Hurd filesystem module.
+> @@ -158,6 +158,21 @@ if test -f ${sysconfdir}/default/grub ; then
+>    . ${sysconfdir}/default/grub
+>  fi
+>
+> +if [ "x$GRUB_DISABLE_UUID" != "xtrue" ]; then
+> +  if [ -z "$GRUB_DEVICE_UUID" ]; then
+> +    GRUB_DEVICE_UUID="$GRUB_DEVICE_UUID_GENERATED"
+> +  fi
+> +  if [ -z "$GRUB_DEVICE_BOOT_UUID" ]; then
+> +    GRUB_DEVICE_BOOT_UUID="$GRUB_DEVICE_BOOT_UUID_GENERATED"
+> +  fi
+> +  if [ -z "$GRUB_DEVICE_UUID" ]; then
+> +    GRUB_DEVICE_UUID="$GRUB_DEVICE_UUID_GENERATED"
+> +  fi
+> +  if [ -z "$GRUB_DEVICE_PART_UUID" ]; then
+> +    GRUB_DEVICE_PART_UUID="$GRUB_DEVICE_PART_UUID_GENERATED"
+> +  fi
+> +fi
+> +
+>  # XXX: should this be deprecated at some point?
+>  if [ "x${GRUB_TERMINAL}" != "x" ] ; then
+>    GRUB_TERMINAL_INPUT="${GRUB_TERMINAL}"
+> @@ -227,6 +242,7 @@ export GRUB_DEFAULT \
+>    GRUB_DISABLE_LINUX_UUID \
+>    GRUB_DISABLE_LINUX_PARTUUID \
+>    GRUB_DISABLE_RECOVERY \
+> +  GRUB_DISABLE_UUID \
+>    GRUB_VIDEO_BACKEND \
+>    GRUB_GFXMODE \
+>    GRUB_BACKGROUND \
+> diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
+> index 0f801cab3e4..1001a12232b 100644
+> --- a/util/grub-mkconfig_lib.in
+> +++ b/util/grub-mkconfig_lib.in
+> @@ -156,7 +156,7 @@ prepare_grub_to_access_device ()
+>    if [ "x$fs_hint" != x ]; then
+>      echo "set root='$fs_hint'"
+>    fi
+> -  if fs_uuid="`"${grub_probe}" --device $@ --target=fs_uuid 2> /dev/null`" ; then
+> +  if [ "x$GRUB_DISABLE_UUID" != "xtrue" ] && fs_uuid="`"${grub_probe}" --device $@ --target=fs_uuid 2> /dev/null`" ; then
+>      hints="`"${grub_probe}" --device $@ --target=hints_string 2> /dev/null`" || hints=
+>      echo "if [ x\$feature_platform_search_hint = xy ]; then"
+>      echo "  search --no-floppy --fs-uuid --set=root ${hints} ${fs_uuid}"
+> @@ -173,7 +173,7 @@ grub_get_device_id ()
+>    IFS='
+>  '
+>    device="$1"
+> -  if fs_uuid="`"${grub_probe}" --device ${device} --target=fs_uuid 2> /dev/null`" ; then
+> +  if [ "x$GRUB_DISABLE_UUID" != "xtrue" ] && fs_uuid="`"${grub_probe}" --device ${device} --target=fs_uuid 2> /dev/null`" ; then
+>      echo "$fs_uuid";
+>    else
+>      echo $device |sed 's, ,_,g'
+> --
+> 2.21.0
+>
 
