@@ -1,78 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iAZa2-0000S9-Hg
-	for mharc-grub-devel@gnu.org; Wed, 18 Sep 2019 09:01:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57813)
+	id 1iAecN-0002cI-6Y
+	for mharc-grub-devel@gnu.org; Wed, 18 Sep 2019 14:23:55 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49684)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <daniel.kiper@oracle.com>) id 1iAZa0-0000R5-1u
- for grub-devel@gnu.org; Wed, 18 Sep 2019 09:01:08 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1iAecJ-0002cB-U4
+ for grub-devel@gnu.org; Wed, 18 Sep 2019 14:23:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <daniel.kiper@oracle.com>) id 1iAZZy-0005RD-PH
- for grub-devel@gnu.org; Wed, 18 Sep 2019 09:01:07 -0400
-Received: from aserp2120.oracle.com ([141.146.126.78]:49870)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
- id 1iAZZy-0005PC-GZ
- for grub-devel@gnu.org; Wed, 18 Sep 2019 09:01:06 -0400
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
- by aserp2120.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x8ICwrtF174614;
- Wed, 18 Sep 2019 13:01:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : mime-version : content-type :
- in-reply-to; s=corp-2019-08-05;
- bh=VntCc0CgQaUK1XWMzSneioQamgguh0rjNZdq6NQHQJg=;
- b=Qjye5czb1v1+jiHcGJDAZC/uqN+lpG9SXtEXNb2eaSpSVBBWDzQ1tWAWnoehPU8qYEWk
- +BgQRzNvjJ3LDYkFsh3kn+4IT8xrZPGFzzfYU6Rdg/oi2FUOo/7Enp/dhlZJDGPsbqGk
- PRtUD2qadcSXm54ZTlBvd9ZT2y77gz23StPWQdeZXk5WzDXVTPSM11bh3AOObbvZ+5IP
- WRnee2lDDsdt28ZIXOHaGpDjiAu0UaiIo6fcyNKNrpTKbeKqxjR8mLGgkhH1x9jWahS6
- HeHnYiJhXo0V+tC1Oq52XoeFAzzUoj6aM0vbk4yXJJK9ldlI/Dja0hhn2WLCq7SpUgJ8 Ow== 
-Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by aserp2120.oracle.com with ESMTP id 2v385e3md5-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 18 Sep 2019 13:01:01 +0000
-Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x8ICrs9o109065;
- Wed, 18 Sep 2019 13:01:00 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
- by aserp3030.oracle.com with ESMTP id 2v37m9j2qr-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 18 Sep 2019 13:01:00 +0000
-Received: from abhmp0020.oracle.com (abhmp0020.oracle.com [141.146.116.26])
- by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x8ID10RV024488;
- Wed, 18 Sep 2019 13:01:00 GMT
-Received: from tomti.i.net-space.pl (/10.175.215.175)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Wed, 18 Sep 2019 06:00:59 -0700
-Date: Wed, 18 Sep 2019 15:00:56 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: grub-devel@gnu.org, Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
- Vladimir Serbinenko <phcoder@gmail.com>
-Subject: Re: [PATCH] Add %X option to printf functions.
-Message-ID: <20190918130048.smkyfpy54kjyzyow@tomti.i.net-space.pl>
-References: <20190917155444.5691-1-javierm@redhat.com>
+ (envelope-from <dkiper@net-space.pl>) id 1iAecF-00006P-VI
+ for grub-devel@gnu.org; Wed, 18 Sep 2019 14:23:51 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:38522)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iAecD-0008Rj-7l
+ for grub-devel@gnu.org; Wed, 18 Sep 2019 14:23:47 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:51752 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1915667AbfIRSXb (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 18 Sep 2019 20:23:31 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 18 Sep 2019 20:23:26 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: schwab@suse.de, agraf@csgraf.de, eric.snowberg@oracle.com
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] riscv64-emu: add __clzdi2 symbol
+Message-ID: <20190918182326.q65de75r6ucy5hca@tomti.i.net-space.pl>
+References: <mvmk1ahsl66.fsf@suse.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20190917155444.5691-1-javierm@redhat.com>
+In-Reply-To: <mvmk1ahsl66.fsf@suse.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9383
- signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- malwarescore=0
- phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=940
- adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.0.1-1908290000 definitions=main-1909180132
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9383
- signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
- priorityscore=1501 malwarescore=0
- suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
- lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999 adultscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1908290000
- definitions=main-1909180133
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 141.146.126.78
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -84,16 +43,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Sep 2019 13:01:09 -0000
+X-List-Received-Date: Wed, 18 Sep 2019 18:23:53 -0000
 
-On Tue, Sep 17, 2019 at 05:54:44PM +0200, Javier Martinez Canillas wrote:
-> From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+Adding Alex and Eric...
+
+On Mon, Sep 09, 2019 at 02:34:25PM +0200, Andreas Schwab wrote:
+> This is needed for the zstd module.
 >
-> Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> Signed-off-by: Andreas Schwab <schwab@suse.de>
+> ---
+>  configure.ac                   | 2 +-
+>  include/grub/compiler-rt-emu.h | 5 +++++
+>  2 files changed, 6 insertions(+), 1 deletion(-)
+>
+> diff --git a/configure.ac b/configure.ac
+> index e07ba4b56..7d74eba66 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -1370,7 +1370,7 @@ fi
+>
+>  # Check for libgcc symbols
+>  if test x"$platform" = xemu; then
+> -AC_CHECK_FUNCS(__udivsi3 __umodsi3 __divsi3 __modsi3 __divdi3 __moddi3 __udivdi3 __umoddi3 __ctzdi2 __ctzsi2 __aeabi_uidiv __aeabi_uidivmod __aeabi_idiv __aeabi_idivmod __aeabi_ulcmp __muldi3 __aeabi_lmul __aeabi_memcpy __aeabi_memcpy4 __aeabi_memcpy8 __aeabi_memclr __aeabi_memclr4 __aeabi_memclr8 __aeabi_memset __aeabi_lasr __aeabi_llsl __aeabi_llsr _restgpr_14_x __ucmpdi2 __ashldi3 __ashrdi3 __lshrdi3 __bswapsi2 __bswapdi2 __bzero __register_frame_info __deregister_frame_info ___chkstk_ms __chkstk_ms)
+> +AC_CHECK_FUNCS(__udivsi3 __umodsi3 __divsi3 __modsi3 __divdi3 __moddi3 __udivdi3 __umoddi3 __ctzdi2 __ctzsi2 __clzdi2 __aeabi_uidiv __aeabi_uidivmod __aeabi_idiv __aeabi_idivmod __aeabi_ulcmp __muldi3 __aeabi_lmul __aeabi_memcpy __aeabi_memcpy4 __aeabi_memcpy8 __aeabi_memclr __aeabi_memclr4 __aeabi_memclr8 __aeabi_memset __aeabi_lasr __aeabi_llsl __aeabi_llsr _restgpr_14_x __ucmpdi2 __ashldi3 __ashrdi3 __lshrdi3 __bswapsi2 __bswapdi2 __bzero __register_frame_info __deregister_frame_info ___chkstk_ms __chkstk_ms)
+>  fi
+>
+>  if test "x$TARGET_APPLE_LINKER" = x1 ; then
+> diff --git a/include/grub/compiler-rt-emu.h b/include/grub/compiler-rt-emu.h
+> index b21425d9e..661f9876f 100644
+> --- a/include/grub/compiler-rt-emu.h
+> +++ b/include/grub/compiler-rt-emu.h
+> @@ -74,6 +74,11 @@ unsigned
+>  EXPORT_FUNC (__ctzsi2) (grub_uint32_t x);
+>  #endif
+>
+> +#ifdef HAVE___CLZDI2
+> +unsigned
+> +EXPORT_FUNC (__clzdi2) (grub_uint64_t x);
+> +#endif
+> +
 
-May I ask you to add an explanation to the commit message why?
-If you do that you can add "Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>".
+Hmmm... Is __clzdi2() declaration correct? Please take a look at
+grub-core/kern/compiler-rt.c. __clzdi2() returns int instead of
+unsigned there. Hence, it should be fixed here or there.
 
 Daniel
 
