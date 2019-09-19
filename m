@@ -1,77 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iAv7A-0008DR-LX
-	for mharc-grub-devel@gnu.org; Thu, 19 Sep 2019 08:00:48 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34934)
+	id 1iAvQ0-0006H7-2s
+	for mharc-grub-devel@gnu.org; Thu, 19 Sep 2019 08:20:16 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37903)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iAv76-00088g-7c
- for grub-devel@gnu.org; Thu, 19 Sep 2019 08:00:45 -0400
+ (envelope-from <javierm@redhat.com>) id 1iAvPv-00069w-QB
+ for grub-devel@gnu.org; Thu, 19 Sep 2019 08:20:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iAv72-0004Yb-Jq
- for grub-devel@gnu.org; Thu, 19 Sep 2019 08:00:43 -0400
-Received: from us-smtp-2.mimecast.com ([207.211.31.81]:30212
- helo=us-smtp-1.mimecast.com)
+ (envelope-from <javierm@redhat.com>) id 1iAvPu-0005Iz-LR
+ for grub-devel@gnu.org; Thu, 19 Sep 2019 08:20:11 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:39778)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iAv70-0004V4-V1
- for grub-devel@gnu.org; Thu, 19 Sep 2019 08:00:39 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1568894436;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=H4SCHxAPgxmiZXnBR5+7zgAstrdRCli5dFLSh2QZpwg=;
- b=eMQSoKWi54OJJdNiWBApVYth+Aznf8olxWJ9iPs6PpES4IONYne5PsFPhDa3mBg52PbB5M
- 4C4W1bO0xGQPasyQNLdKxGSN0CzGF9kZNgkAAL8D4u2PWe8qks7lAU9CXG/klJQwfqvqrO
- JdFiHQn3u2JsjC/BsRDfRWgjh/9zgPo=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-21-V_zQj7wsNeq4zbrWHGgCEQ-1; Thu, 19 Sep 2019 08:00:34 -0400
-Received: by mail-wr1-f69.google.com with SMTP id f11so919354wrt.18
- for <grub-devel@gnu.org>; Thu, 19 Sep 2019 05:00:34 -0700 (PDT)
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iAvPu-0005HQ-Dg
+ for grub-devel@gnu.org; Thu, 19 Sep 2019 08:20:10 -0400
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+ (No client certificate requested)
+ by mx1.redhat.com (Postfix) with ESMTPS id 78138C057F20
+ for <grub-devel@gnu.org>; Thu, 19 Sep 2019 12:20:09 +0000 (UTC)
+Received: by mail-wm1-f71.google.com with SMTP id c188so1495699wmd.9
+ for <grub-devel@gnu.org>; Thu, 19 Sep 2019 05:20:09 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:subject:to:cc:references:from:message-id:date
  :user-agent:mime-version:in-reply-to:content-language
  :content-transfer-encoding;
- bh=M2osvEVsoAN/L+6+G40wjx8pCvt3qTFp0DFz9iWquK0=;
- b=CIYpOjEFavhum5ht1tzUcQrF0Y3/bZQCnMkipAWrOz9hHdcHsnmnCJ65n1RcsdEvNm
- 5xzTsOAyonf36GEcj+BshGTMSG6VZgM0GV0avltS4O4IZDam+BqxOiYUfdzTbO7vB2MT
- j1HcMVuHCODMeRSVy5Zc7xuRROyrpcHR1Hwxk7Ies2vjo7Ll1dp0cefkNP43tOAobAJv
- HMIwbSwoGPUChWWcnkJnkq2NqryhQQKjHYBul1lEekVox6ZCRfQSw9JI+K/GvEh8Szd6
- JRYForx+fE5yN9cuCCvCDj/a//21qhqNhh/kjtDVoKjSLyaQBWbmm05zWyrwppLsYyyz
- n1yA==
-X-Gm-Message-State: APjAAAXXzY4jtE+nJUFdmCypyNzPGigCIvjoFNQARTckcuK161f9QnW3
- 3rBvsUU1Wt8znV7ayDV6OQvUFymC932IqScjRqOyfytAzWZ2TG1SbZiFLdC60r6+IQaM6FvcxLY
- AOdk0b3kWQ2I=
-X-Received: by 2002:a1c:c189:: with SMTP id r131mr2570939wmf.153.1568894433788; 
- Thu, 19 Sep 2019 05:00:33 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqw/l+wHv7JUff29NSuhRmhxuU6IZzD0QqjL3n8zyKuydUn1OMuOptfAq/uImOEuYfgKZ71sUQ==
-X-Received: by 2002:a1c:c189:: with SMTP id r131mr2570925wmf.153.1568894433576; 
- Thu, 19 Sep 2019 05:00:33 -0700 (PDT)
+ bh=TV2WflQKc9HyH9Ack0XjJUk5wqMyxO0DXJLS0TEMk9Q=;
+ b=bHG45CH60aq3yjrN67N1/L6wMrbcsk7eQZKRwBm6gEOQWtioFfvinD+Ab1zzEAW75z
+ E7bBycqPdMT1qyzzjRT5Dj5cj3GclJxdnxNM040bd10uS1R/U1WZO00qgVqLTsYVaouT
+ 0Kt66Z12TvMjBdWIo82qZDgJiWd4jKp+EeLUsMxGCHfFLBlX35NO9i5F8XLOV7t3aB03
+ EJvXxJcGsjV3FN8mWXTG1uA3DaIvC1Oev03mCWUqPuQPKUJKGVjvV9k50vDd/x3ogIKL
+ nXmpOrHQQnzXgjNNgYU2aHgj3ihscNHka+fbooXZqAHYwtoZu1EiKD/qc1hsTU19LUhw
+ i6XQ==
+X-Gm-Message-State: APjAAAXmMhPzP7/kCoGLDriPz1dCxjNed0iU0YQQP0o7MLox6GaNii+I
+ DiSNa5xs2WSEhlUoAGZmRJd6mw6/6th0CIwyf+Vt0M5ZiJrqIO9Gy1bWdcx04YvXJdAYl/zotmW
+ z0GsY1fo2Wa8=
+X-Received: by 2002:a5d:4a03:: with SMTP id m3mr6874790wrq.182.1568895608226; 
+ Thu, 19 Sep 2019 05:20:08 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqzYVU9InmVY5hJZYpBFlfAk2k35npBBYuyrh2PxWKqz/6It4pO38TUEMc+p+pv1pYcTEfH7AA==
+X-Received: by 2002:a5d:4a03:: with SMTP id m3mr6874766wrq.182.1568895608004; 
+ Thu, 19 Sep 2019 05:20:08 -0700 (PDT)
 Received: from [192.168.1.13] ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id b194sm9370548wmg.46.2019.09.19.05.00.32
+ by smtp.gmail.com with ESMTPSA id f3sm6511495wmh.9.2019.09.19.05.20.07
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 19 Sep 2019 05:00:32 -0700 (PDT)
-Subject: Re: [PATCH] Add %X option to printf functions.
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
+ Thu, 19 Sep 2019 05:20:07 -0700 (PDT)
+Subject: Re: [PATCH] Add GRUB_DISABLE_UUID.
+To: Daniel Kiper <daniel.kiper@oracle.com>, nvinson234@gmail.com
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
  Vladimir Serbinenko <phcoder@gmail.com>
-References: <20190917155444.5691-1-javierm@redhat.com>
- <20190918130048.smkyfpy54kjyzyow@tomti.i.net-space.pl>
+References: <20190917154845.1937-1-javierm@redhat.com>
+ <20190918123909.gkwdjrlqj65jcrkn@tomti.i.net-space.pl>
 From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <a84d1f36-b146-bd3b-6b9a-255e7dedcd66@redhat.com>
-Date: Thu, 19 Sep 2019 14:00:31 +0200
+Message-ID: <07dd1b5f-797b-627a-d47d-28b0048ac204@redhat.com>
+Date: Thu, 19 Sep 2019 14:20:06 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
  Thunderbird/60.8.0
 MIME-Version: 1.0
-In-Reply-To: <20190918130048.smkyfpy54kjyzyow@tomti.i.net-space.pl>
+In-Reply-To: <20190918123909.gkwdjrlqj65jcrkn@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-X-MC-Unique: V_zQj7wsNeq4zbrWHGgCEQ-1
-X-Mimecast-Spam-Score: 0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 207.211.31.81
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -83,35 +73,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Sep 2019 12:00:47 -0000
+X-List-Received-Date: Thu, 19 Sep 2019 12:20:13 -0000
 
 Hello Daniel,
 
-Thanks for the quick feedback.
-
-On 9/18/19 3:00 PM, Daniel Kiper wrote:
-> On Tue, Sep 17, 2019 at 05:54:44PM +0200, Javier Martinez Canillas wrote:
->> From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+On 9/18/19 2:39 PM, Daniel Kiper wrote:
+> Adding Nicholas...
+> 
+> On Tue, Sep 17, 2019 at 05:48:45PM +0200, Javier Martinez Canillas wrote:
+>> From: Peter Jones <pjones@redhat.com>
 >>
->> Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+>> This will cause "search --fs-uuid --set=root ..." not to be generated by
+>> grub2-mkconfig, and instead simply attempt to use the grub device name
+>> as it understands it.
+>>
+>> Signed-off-by: Peter Jones <pjones@redhat.com>
 >> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
->=20
-> May I ask you to add an explanation to the commit message why?
-> If you do that you can add "Reviewed-by: Daniel Kiper <daniel.kiper@oracl=
-e.com>".
+> 
+> We have this functionality in GRUB upstream. Please take a look at
+> commit 51be3372e (templates: Update grub script template files).
+> Could you pick it up in RH/Fedora?
 >
 
-The reason why we had this patch is that a following patch was using this
-%X format specifier to print IP addresses as uppercase hexadecimal.
+That commit does something different if I'm reading it correctly. It's about
+allowing to set the root kernel command line parameter to a PARTUUID instead
+of a UUID or a device name, by using the grub-probe --target=partuuid option.
 
-But as Vladimir suggested, we could just use %x and grub_toupper(). So If
-adding an %X format specifier seems unnecessary and would only make grub
-core bigger, then I'll just change the other patch and drop this one.
+But Peter's patch is about setting the root param to a device name instead
+of a UUID.
+
+And also about not adding search commands in the grub.cfg to set the $root
+and $boot grub environment variables by searching using a UUID.
+
+Now digging more I found that there's already a GRUB_DISABLE_LINUX_UUID option
+for the first part, so we only need to add an option for the second part.
+
+Since this is not about Linux not using a UUID but grub not using it, I think
+that we should add another option as this patch does. So GRUB_DISABLE_LINUX_UUID
+would disable using a UUID for the root param and GRUB_DISABLE_UUID would be
+about disabling using a UUID to set the $root (and $boot) variables in grub.
+
+GRUB_DISABLE_UUID=true probably should imply GRUB_DISABLE_LINUX_UUID=true also
+I think. But I guess is OK to have separate options and the user could set both
+if want to disable using the UUID for Linux and grub.
+
+Another option is to extend GRUB_DISABLE_LINUX_UUID semantics and don't add
+search commands if this is set to true, but I'm not sure if that's correct.
+
+> Daniel
+> 
 
 Best regards,
---=20
+-- 
 Javier Martinez Canillas
 Software Engineer - Desktop Hardware Enablement
 Red Hat
-
 
