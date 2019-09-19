@@ -1,62 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iAvQ0-0006H7-2s
-	for mharc-grub-devel@gnu.org; Thu, 19 Sep 2019 08:20:16 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37903)
+	id 1iAvt2-00078b-Hc
+	for mharc-grub-devel@gnu.org; Thu, 19 Sep 2019 08:50:16 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41468)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iAvPv-00069w-QB
- for grub-devel@gnu.org; Thu, 19 Sep 2019 08:20:12 -0400
+ (envelope-from <javierm@redhat.com>) id 1iAvsc-0006KH-9M
+ for grub-devel@gnu.org; Thu, 19 Sep 2019 08:49:51 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iAvPu-0005Iz-LR
- for grub-devel@gnu.org; Thu, 19 Sep 2019 08:20:11 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:39778)
+ (envelope-from <javierm@redhat.com>) id 1iAvlB-0000Pj-A8
+ for grub-devel@gnu.org; Thu, 19 Sep 2019 08:42:10 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:46580)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iAvPu-0005HQ-Dg
- for grub-devel@gnu.org; Thu, 19 Sep 2019 08:20:10 -0400
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
- [209.85.128.71])
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iAvlB-0000Ob-2o
+ for grub-devel@gnu.org; Thu, 19 Sep 2019 08:42:09 -0400
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72])
  (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
  (No client certificate requested)
- by mx1.redhat.com (Postfix) with ESMTPS id 78138C057F20
- for <grub-devel@gnu.org>; Thu, 19 Sep 2019 12:20:09 +0000 (UTC)
-Received: by mail-wm1-f71.google.com with SMTP id c188so1495699wmd.9
- for <grub-devel@gnu.org>; Thu, 19 Sep 2019 05:20:09 -0700 (PDT)
+ by mx1.redhat.com (Postfix) with ESMTPS id 17775C05FF87
+ for <grub-devel@gnu.org>; Thu, 19 Sep 2019 12:42:08 +0000 (UTC)
+Received: by mail-wm1-f72.google.com with SMTP id g82so1716306wmg.9
+ for <grub-devel@gnu.org>; Thu, 19 Sep 2019 05:42:08 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:subject:to:cc:references:from:message-id:date
  :user-agent:mime-version:in-reply-to:content-language
  :content-transfer-encoding;
- bh=TV2WflQKc9HyH9Ack0XjJUk5wqMyxO0DXJLS0TEMk9Q=;
- b=bHG45CH60aq3yjrN67N1/L6wMrbcsk7eQZKRwBm6gEOQWtioFfvinD+Ab1zzEAW75z
- E7bBycqPdMT1qyzzjRT5Dj5cj3GclJxdnxNM040bd10uS1R/U1WZO00qgVqLTsYVaouT
- 0Kt66Z12TvMjBdWIo82qZDgJiWd4jKp+EeLUsMxGCHfFLBlX35NO9i5F8XLOV7t3aB03
- EJvXxJcGsjV3FN8mWXTG1uA3DaIvC1Oev03mCWUqPuQPKUJKGVjvV9k50vDd/x3ogIKL
- nXmpOrHQQnzXgjNNgYU2aHgj3ihscNHka+fbooXZqAHYwtoZu1EiKD/qc1hsTU19LUhw
- i6XQ==
-X-Gm-Message-State: APjAAAXmMhPzP7/kCoGLDriPz1dCxjNed0iU0YQQP0o7MLox6GaNii+I
- DiSNa5xs2WSEhlUoAGZmRJd6mw6/6th0CIwyf+Vt0M5ZiJrqIO9Gy1bWdcx04YvXJdAYl/zotmW
- z0GsY1fo2Wa8=
-X-Received: by 2002:a5d:4a03:: with SMTP id m3mr6874790wrq.182.1568895608226; 
- Thu, 19 Sep 2019 05:20:08 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqzYVU9InmVY5hJZYpBFlfAk2k35npBBYuyrh2PxWKqz/6It4pO38TUEMc+p+pv1pYcTEfH7AA==
-X-Received: by 2002:a5d:4a03:: with SMTP id m3mr6874766wrq.182.1568895608004; 
- Thu, 19 Sep 2019 05:20:08 -0700 (PDT)
+ bh=4Cw0WASaOApkzO9HsoD6/sM9LRg1eg/nDFoc29tG6vM=;
+ b=VSJh4yvSgCu7D++rdCsL/sH3uRg/9+YV80wMTTi5586VxqOCJNCta+StYoNahT17hv
+ lo2CuO7esZHCoJLGU65kJ7/cXEItORpIEOu2rp2pRKH2V9rfwQZEUijjd2lms5Qn20dE
+ taPpOPRMpUVg1asd+3v5BAOUf7++Gna11Qpa2S952Vdn50vJzH6YggG/0eY5O6Q/Csha
+ vajomOolpRR9w+UK1y41tM98w7HGL/vpiHzRGg1O0quKu3v5sNwpzMtqPLl7qMhxzuGr
+ a/pd4JSEfvOYla/Mc6x8wbf3WIGLHfh34HAeJ4YNU22wrXc+Cr7n/zm3d5ZzqpL10d9/
+ YgdQ==
+X-Gm-Message-State: APjAAAWunbWnoHT7hjYKc7Ld60LxRSiV9mFDQ+oylKPsTNPkC02aEMgl
+ Po6i2oxWuh3Igb8pMIfhSE+eLwnTaLfI4miDF0o+8dIAQ8H/GXA5f3VwByjN3EbMECVSoFLSTSf
+ reLjJx0zy1Tg=
+X-Received: by 2002:adf:e7ca:: with SMTP id e10mr2694799wrn.234.1568896926829; 
+ Thu, 19 Sep 2019 05:42:06 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqzltX7hDLom2NGB/itd6539ZXf297ShoFMq0A7AhD3yfQhwS9iq5ltt5M0221Ouqt0od56ZiA==
+X-Received: by 2002:adf:e7ca:: with SMTP id e10mr2694788wrn.234.1568896926621; 
+ Thu, 19 Sep 2019 05:42:06 -0700 (PDT)
 Received: from [192.168.1.13] ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id f3sm6511495wmh.9.2019.09.19.05.20.07
+ by smtp.gmail.com with ESMTPSA id s12sm14664693wra.82.2019.09.19.05.42.05
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 19 Sep 2019 05:20:07 -0700 (PDT)
-Subject: Re: [PATCH] Add GRUB_DISABLE_UUID.
-To: Daniel Kiper <daniel.kiper@oracle.com>, nvinson234@gmail.com
-Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
+ Thu, 19 Sep 2019 05:42:05 -0700 (PDT)
+Subject: Re: [PATCH] Fix bad test on GRUB_DISABLE_SUBMENU.
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, Prarit Bhargava <prarit@redhat.com>,
  Vladimir Serbinenko <phcoder@gmail.com>
-References: <20190917154845.1937-1-javierm@redhat.com>
- <20190918123909.gkwdjrlqj65jcrkn@tomti.i.net-space.pl>
+References: <20190917155210.4062-1-javierm@redhat.com>
+ <20190918125327.icxk7ww4l3tolp3e@tomti.i.net-space.pl>
 From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <07dd1b5f-797b-627a-d47d-28b0048ac204@redhat.com>
-Date: Thu, 19 Sep 2019 14:20:06 +0200
+Message-ID: <fb3a24a4-a695-5260-6594-33697e9584ae@redhat.com>
+Date: Thu, 19 Sep 2019 14:42:05 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
  Thunderbird/60.8.0
 MIME-Version: 1.0
-In-Reply-To: <20190918123909.gkwdjrlqj65jcrkn@tomti.i.net-space.pl>
+In-Reply-To: <20190918125327.icxk7ww4l3tolp3e@tomti.i.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 7bit
@@ -73,55 +73,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 19 Sep 2019 12:20:13 -0000
+X-List-Received-Date: Thu, 19 Sep 2019 12:49:54 -0000
 
 Hello Daniel,
 
-On 9/18/19 2:39 PM, Daniel Kiper wrote:
-> Adding Nicholas...
-> 
-> On Tue, Sep 17, 2019 at 05:48:45PM +0200, Javier Martinez Canillas wrote:
->> From: Peter Jones <pjones@redhat.com>
+On 9/18/19 2:53 PM, Daniel Kiper wrote:
+> On Tue, Sep 17, 2019 at 05:52:10PM +0200, Javier Martinez Canillas wrote:
+>> From: Prarit Bhargava <prarit@redhat.com>
 >>
->> This will cause "search --fs-uuid --set=root ..." not to be generated by
->> grub2-mkconfig, and instead simply attempt to use the grub device name
->> as it understands it.
+>> The file /etc/grub.d/10_linux does
 >>
->> Signed-off-by: Peter Jones <pjones@redhat.com>
+>> if [ "x$is_top_level" = xtrue ] && [ "x${GRUB_DISABLE_SUBMENU}" != xy ]; then
+>>
+>> when it should do
+>>
+>> if [ "x$is_top_level" = xtrue ] && [ "x${GRUB_DISABLE_SUBMENU}" != xtrue ]; then
+>>
+>> which results in submenus in /boot/grub2/grub.cfg when
+>> GRUB_DISABLE_SUBMENU="yes".
+>>
+>> Resolves: rhbz#1063414
+>>
+>> Signed-off-by: Prarit Bhargava <prarit@redhat.com>
 >> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+>> ---
+>>
+>>  util/grub.d/10_linux.in | 6 +++++-
+>>  1 file changed, 5 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/util/grub.d/10_linux.in b/util/grub.d/10_linux.in
+>> index 4532266be68..58defdbd83f 100644
+>> --- a/util/grub.d/10_linux.in
+>> +++ b/util/grub.d/10_linux.in
+>> @@ -261,7 +261,11 @@ while [ "x$list" != "x" ] ; do
+>>      fi
+>>    fi
+>>
+>> -  if [ "x$is_top_level" = xtrue ] && [ "x${GRUB_DISABLE_SUBMENU}" != xy ]; then
+>> +  if [ "x${GRUB_DISABLE_SUBMENU}" = "xyes" ] || [ "x${GRUB_DISABLE_SUBMENU}" = "xy" ]; then
+>> +    GRUB_DISABLE_SUBMENU="true"
+>> +  fi
+>> +
+>> +  if [ "x$is_top_level" = xtrue ] && [ "x${GRUB_DISABLE_SUBMENU}" != xtrue ]; then
+>>      linux_entry "${OS}" "${version}" simple \
+>>      "${GRUB_CMDLINE_LINUX} ${GRUB_CMDLINE_LINUX_DEFAULT}"
 > 
-> We have this functionality in GRUB upstream. Please take a look at
-> commit 51be3372e (templates: Update grub script template files).
-> Could you pick it up in RH/Fedora?
+> Well, I understand the problem but I do not like the patch. Why do you
+> introduce "yes" and do not use "true"? Except GRUB_BUTTON_CMOS_ADDRESS,
+> which is wrong IMO, all variables accept only true/false. So, if you
+> want to add "yes" then do that for all. Otherwise you make only confusion.
+
+Right, the problem is that as you said GRUB_DISABLE_SUBMENU is inconsistent
+with all the other options.
+
+But since most variables use "true", someone who's reading the docs might
+wrongly assume that by "y" it really meant "yes" (since for all others a
+word is used and not a letter). That's what happened in the bug reported.
+
+So this patch makes the option to support all of "y", "yes" and "true" to
+make sure that even if a user gets confused by the documentation, will be
+able to set it.
+
+I don't think that will cause confusion if we fix the doc to mention that
+GRUB_DISABLE_SUBMENU has to be set to "true" like all the other options and
+add a comment in 10_linux.in explaining why it checks for the three values.
+
+At the very least we need to keep supporting "y" besides "true" to avoid
+regressions for users that set to what the documentation used to mention.
+
+> And there are more files which has the same issue, e.g. util/grub.d/10_hurd.in
 >
 
-That commit does something different if I'm reading it correctly. It's about
-allowing to set the root kernel command line parameter to a PARTUUID instead
-of a UUID or a device name, by using the grub-probe --target=partuuid option.
-
-But Peter's patch is about setting the root param to a device name instead
-of a UUID.
-
-And also about not adding search commands in the grub.cfg to set the $root
-and $boot grub environment variables by searching using a UUID.
-
-Now digging more I found that there's already a GRUB_DISABLE_LINUX_UUID option
-for the first part, so we only need to add an option for the second part.
-
-Since this is not about Linux not using a UUID but grub not using it, I think
-that we should add another option as this patch does. So GRUB_DISABLE_LINUX_UUID
-would disable using a UUID for the root param and GRUB_DISABLE_UUID would be
-about disabling using a UUID to set the $root (and $boot) variables in grub.
-
-GRUB_DISABLE_UUID=true probably should imply GRUB_DISABLE_LINUX_UUID=true also
-I think. But I guess is OK to have separate options and the user could set both
-if want to disable using the UUID for Linux and grub.
-
-Another option is to extend GRUB_DISABLE_LINUX_UUID semantics and don't add
-search commands if this is set to true, but I'm not sure if that's correct.
+You are right, I'll change this in util/grub.d/10_hurd.in as well.
 
 > Daniel
-> 
+>
 
 Best regards,
 -- 
