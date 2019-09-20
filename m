@@ -1,78 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iBIxI-0006BD-2r
-	for mharc-grub-devel@gnu.org; Fri, 20 Sep 2019 09:28:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54395)
+	id 1iBKS8-0003ez-5x
+	for mharc-grub-devel@gnu.org; Fri, 20 Sep 2019 11:04:08 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40257)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iBIxF-00068n-8D
- for grub-devel@gnu.org; Fri, 20 Sep 2019 09:28:10 -0400
+ (envelope-from <didier@slint.fr>) id 1iBKS3-0003cv-Lb
+ for grub-devel@gnu.org; Fri, 20 Sep 2019 11:04:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iBIxE-0000yQ-2O
- for grub-devel@gnu.org; Fri, 20 Sep 2019 09:28:09 -0400
-Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:41539
- helo=us-smtp-1.mimecast.com)
+ (envelope-from <didier@slint.fr>) id 1iBKRz-0001Jg-TC
+ for grub-devel@gnu.org; Fri, 20 Sep 2019 11:04:01 -0400
+Received: from burger.jabatus.com ([109.234.162.15]:50598)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iBIxD-0000xj-Rw
- for grub-devel@gnu.org; Fri, 20 Sep 2019 09:28:08 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1568986087;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=CcIffrKeQ+DD/uzgu6DDsBB6yUNyzODzkWANfg/6R/0=;
- b=RxxXUC7Z7raI0k+x588zcb5jPBDSW7BVo89oSx62OT5163eRDGpzXnzqH6DF8yE2asUaO+
- QGmEG5nW9OFjx8kMFblYgu2478dEV+TXKgmzK4cvQUHNKOSUACTMbA2jp9/lBzoEoxdgMp
- GVkfzizKzVQCrVgXSxpLw/WN8m62r/Q=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-329-W4Dr3nNQNRqg57YmFRMXjQ-1; Fri, 20 Sep 2019 09:28:05 -0400
-Received: by mail-wr1-f69.google.com with SMTP id v13so2280325wrq.23
- for <grub-devel@gnu.org>; Fri, 20 Sep 2019 06:28:05 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:cc:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=0MGFnfOlITYyIOeeVzCHHCf0pw8xnMgNBis6bPk3X48=;
- b=Samb+hHwHe/pivne1RO2UUafnknhqytHNfy3tWAW/2j6Bn5cSOEH3CJClqMCDMfpnb
- 4DWn5hW4KgvnXwCy8d4Vs0S8fcJubGumJh/r5KOYmYMQjysHyjhnI2e18mjsdD2YKSIp
- mUw5F3AHFUZkjdha7Zzk0I6lbBCgp4UPcCsg/MFMCg92kvzTIvJ+rFyVtlYHsJPVxejb
- 0c0lezMWUcIKKprPrglRLVbctwUsALe5nB6eXQujm6M/V1b9b43e5bRoMmXeLXDzvu8u
- 1EpFhGsKVSu8ORZPkeYqLAS43DiEtszAHCerfmE+S7J6RCXlnlHN3i4rfju7BZHJuPpd
- 9TjA==
-X-Gm-Message-State: APjAAAVAmG8L2fqkyxNC8Y916vE7JJlF7YK4nsLFJejq2G7qHNrV43AB
- B6M2qdZme7f/eI2zEOOgIWXHw4KZhlj0/XZDhHQAmav5YQmbf52usHdDHta3qEXlp5o0pCa0D8c
- qbUVGrgj1od0=
-X-Received: by 2002:a1c:ed04:: with SMTP id l4mr3671456wmh.81.1568986084697;
- Fri, 20 Sep 2019 06:28:04 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqzB1dzaT+/YrnGbqfmfjOWHa2dSthhFZg+T/6I1V6aaVAeYOd9pVlGEOu2Sm0RBOYEj+u9cnA==
-X-Received: by 2002:a1c:ed04:: with SMTP id l4mr3671445wmh.81.1568986084508;
- Fri, 20 Sep 2019 06:28:04 -0700 (PDT)
-Received: from [192.168.1.13] ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id l9sm1808155wme.45.2019.09.20.06.28.03
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 20 Sep 2019 06:28:03 -0700 (PDT)
-Subject: Re: [PATCH] Add %X option to printf functions.
-To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, Vladimir Serbinenko <phcoder@gmail.com>
-References: <20190917155444.5691-1-javierm@redhat.com>
- <20190918130048.smkyfpy54kjyzyow@tomti.i.net-space.pl>
- <a84d1f36-b146-bd3b-6b9a-255e7dedcd66@redhat.com>
- <20190920125758.ofrjivllxsge6pyr@tomti.i.net-space.pl>
-From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <b9b4655d-d41c-fc53-673b-b2458faeb683@redhat.com>
-Date: Fri, 20 Sep 2019 15:28:02 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
- Thunderbird/60.8.0
+ (Exim 4.71) (envelope-from <didier@slint.fr>) id 1iBKRt-0001I3-VH
+ for grub-devel@gnu.org; Fri, 20 Sep 2019 11:03:56 -0400
+X-MailPropre-MailScanner-From: didier@slint.fr
+X-MailPropre-MailScanner-SpamCheck: not spam, SpamAssassin (cached,
+ score=0.002, required 5, autolearn=disabled, SPF_HELO_NONE 0.00,
+ SPF_NONE 0.00)
+X-MailPropre-MailScanner: Not scanned: please contact your Internet E-Mail
+ Service Provider for details
+X-MailPropre-MailScanner-ID: B8889100ACA.AE2C3
+X-MailPropre-MailScanner-Information: Please contact the ISP for more
+ information
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=slint.fr;
+ s=default; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:MIME-Version
+ :Date:Message-ID:Cc:From:References:To:Subject:Sender:Reply-To:Content-ID:
+ Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+ :Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+ List-Post:List-Owner:List-Archive;
+ bh=Ieqh/6Fexy4WsCoeqRkT46JOSFr1bFPVhGEtbrVLHFQ=; b=GqCd4+TQW2r/attEngfsoERlfj
+ wdRfZzd0O8IP9Di6WPDsq/VWqgdHcknyXl0inMJKj44QYyFmMEzIdSOOohTK6jDmR0jH3BPtYHp+x
+ 6icRV5ZoOYxVx5Z96TBqz0TMxH+F1s7eBlBio2BYXCbLNqrBla0I1gA5x8kocwtj/RfY=;
+Subject: Re: [PATCH] Add GRUB_DISABLE_UUID.
+To: grub-devel@gnu.org
+References: <20190917154845.1937-1-javierm@redhat.com>
+ <20190918123909.gkwdjrlqj65jcrkn@tomti.i.net-space.pl>
+ <07dd1b5f-797b-627a-d47d-28b0048ac204@redhat.com>
+ <20190920124219.6gflaua6od6jjexw@tomti.i.net-space.pl>
+ <e884f6de-2fc0-b65b-e82d-6ec6cb1d85c5@redhat.com>
+From: Didier Spaier <didier@slint.fr>
+Cc: Jacob Kroon <jacob.kroon@gmail.com>
+Message-ID: <981d70e1-62c4-5a82-254c-f6198a94c880@slint.fr>
+Date: Fri, 20 Sep 2019 17:03:46 +0200
 MIME-Version: 1.0
-In-Reply-To: <20190920125758.ofrjivllxsge6pyr@tomti.i.net-space.pl>
+In-Reply-To: <e884f6de-2fc0-b65b-e82d-6ec6cb1d85c5@redhat.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
-X-MC-Unique: W4Dr3nNQNRqg57YmFRMXjQ-1
-X-Mimecast-Spam-Score: 0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse,
+ please include it with any abuse report
+X-AntiAbuse: Primary Hostname - fox.o2switch.net
+X-AntiAbuse: Original Domain - gnu.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - slint.fr
+X-Get-Message-Sender-Via: fox.o2switch.net: authenticated_id: didier@slint.fr
+X-Authenticated-Sender: fox.o2switch.net: didier@slint.fr
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 207.211.31.120
+X-Received-From: 109.234.162.15
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -84,60 +70,102 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Sep 2019 13:28:10 -0000
+X-List-Received-Date: Fri, 20 Sep 2019 15:04:05 -0000
 
-On 9/20/19 2:57 PM, Daniel Kiper wrote:
-> On Thu, Sep 19, 2019 at 02:00:31PM +0200, Javier Martinez Canillas wrote:
->> Hello Daniel,
->>
->> Thanks for the quick feedback.
->>
->> On 9/18/19 3:00 PM, Daniel Kiper wrote:
->>> On Tue, Sep 17, 2019 at 05:54:44PM +0200, Javier Martinez Canillas wrot=
-e:
->>>> From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+On 20/09/2019 15:23, Javier Martinez Canillas wrote:
+> On 9/20/19 2:42 PM, Daniel Kiper wrote:
+>> On Thu, Sep 19, 2019 at 02:20:06PM +0200, Javier Martinez Canillas wrote:
+>>> Hello Daniel,
+>>>
+>>> On 9/18/19 2:39 PM, Daniel Kiper wrote:
+>>>> Adding Nicholas...
 >>>>
->>>> Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
->>>> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+>>>> On Tue, Sep 17, 2019 at 05:48:45PM +0200, Javier Martinez Canillas wrote:
+>>>>> From: Peter Jones <pjones@redhat.com>
+>>>>>
+>>>>> This will cause "search --fs-uuid --set=root ..." not to be generated by
+>>>>> grub2-mkconfig, and instead simply attempt to use the grub device name
+>>>>> as it understands it.
+>>>>>
+>>>>> Signed-off-by: Peter Jones <pjones@redhat.com>
+>>>>> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+>>>>
+>>>> We have this functionality in GRUB upstream. Please take a look at
+>>>> commit 51be3372e (templates: Update grub script template files).
+>>>> Could you pick it up in RH/Fedora?
+>>>>
 >>>
->>> May I ask you to add an explanation to the commit message why?
->>> If you do that you can add "Reviewed-by: Daniel Kiper <daniel.kiper@ora=
-cle.com>".
+>>> That commit does something different if I'm reading it correctly. It's about
+>>> allowing to set the root kernel command line parameter to a PARTUUID instead
+>>> of a UUID or a device name, by using the grub-probe --target=partuuid option.
 >>>
+>>> But Peter's patch is about setting the root param to a device name instead
+>>> of a UUID.
+>>>
+>>> And also about not adding search commands in the grub.cfg to set the $root
+>>> and $boot grub environment variables by searching using a UUID.
+>>>
+>>> Now digging more I found that there's already a GRUB_DISABLE_LINUX_UUID option
 >>
->> The reason why we had this patch is that a following patch was using thi=
-s
->> %X format specifier to print IP addresses as uppercase hexadecimal.
->=20
-> OK but then I would like to see patch using "%X" immediately following th=
-is one.
-> So, both have to be posted together.
->
-> And please add similar explanation as you did above to the commit message=
-.
+>> There are two variables: GRUB_DISABLE_LINUX_UUID and GRUB_DISABLE_LINUX_PARTUUID.
+>>
+> 
+> Yes. I didn't mention the GRUB_DISABLE_LINUX_PARTUUID variable because the search
+> command only has support to search using the UUID and not the PARTUUID.
 
-Ok, I'll re-post with a better commit message as a series when posting the
-other patch that's using the %X specifier then.
+It has support to search using the PARTUUID in case of a GPT, cf. commit
+f2b9083f859c7dbf44a7a8e96ee0cf202f9a4187
 
->=20
->> But as Vladimir suggested, we could just use %x and grub_toupper(). So I=
-f
->> adding an %X format specifier seems unnecessary and would only make grub
->> core bigger, then I'll just change the other patch and drop this one.
->=20
-> TBH I prefer to have grub_printf() behavior similar to regular printf().
-> And I do not think that this change will increase core image size much.
->
+As an aside, it would be very useful to extend this support to dos
+partition tables. I believe that all partition tools create a disk
+identifier when creating a dos partition table (at least fdisk, cfdisk
+and parted do) so if I am not mislead-ed all dos partitions should have
+a partuuid in the form DisklabelPartitionnumber.
 
-Yes, agreed.
-=20
-> Daniel
->=20
+This would allow e.g. to find the root Linux partitions from a rescue
+media, even if the kernel has no associated initrd.
+
+Maybe Jacob could propose a patch for that, as he did for gpt?
+
+>>> for the first part, so we only need to add an option for the second part.
+>>
+>> OK.
+>>
+>>> Since this is not about Linux not using a UUID but grub not using it, I think
+>>> that we should add another option as this patch does. So GRUB_DISABLE_LINUX_UUID
+>>> would disable using a UUID for the root param and GRUB_DISABLE_UUID would be
+>>> about disabling using a UUID to set the $root (and $boot) variables in grub.
+>>>
+>>> GRUB_DISABLE_UUID=true probably should imply GRUB_DISABLE_LINUX_UUID=true also
+>>
+>> OK but only if GRUB_DISABLE_LINUX_UUID is not set explicitly. And what
+>> about GRUB_DISABLE_LINUX_PARTUUID?
+>>
+> 
+> That's a good question. Would disabling using UUID mean "always use device name
+> for both GRUB and Linux" or "don't use the filesystem UUID for both GRUB and
+> Linux but allow Linux to use the partition UUID" ?
+> 
+> Peter's patch does the former. And yes, agreed that setting GRUB_DISABLE_LINUX*
+> to true should only be done if they weren't explicitly set.
+>   
+>>> I think. But I guess is OK to have separate options and the user could set both
+>>> if want to disable using the UUID for Linux and grub.
+>>>
+>>> Another option is to extend GRUB_DISABLE_LINUX_UUID semantics and don't add
+>>> search commands if this is set to true, but I'm not sure if that's correct.
+>>
+>> Hmmm... Probably I prefer former approach...
+> 
+> Agreed. I also prefer to introduce a new variable for this.
+> 
+>>
+>> Daniel
+>>
+> 
+> Best regards,
 
 Best regards,
---=20
-Javier Martinez Canillas
-Software Engineer - Desktop Hardware Enablement
-Red Hat
 
+Didier
 
