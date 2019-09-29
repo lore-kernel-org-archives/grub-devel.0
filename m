@@ -1,40 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iCO4h-0007UG-JO
-	for mharc-grub-devel@gnu.org; Mon, 23 Sep 2019 09:08:19 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54464)
+	id 1iEYm4-0003jK-9U
+	for mharc-grub-devel@gnu.org; Sun, 29 Sep 2019 08:58:04 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56714)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iCO4e-0007TT-Qn
- for grub-devel@gnu.org; Mon, 23 Sep 2019 09:08:17 -0400
+ (envelope-from <tsodingbiz@gmail.com>) id 1iEYlz-0003j7-TU
+ for grub-devel@gnu.org; Sun, 29 Sep 2019 08:58:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iCO4d-0005K7-Iz
- for grub-devel@gnu.org; Mon, 23 Sep 2019 09:08:16 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:51003)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iCO4d-0005Fa-8Q
- for grub-devel@gnu.org; Mon, 23 Sep 2019 09:08:15 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:40500 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1919159AbfIWNEx (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 23 Sep 2019 15:04:53 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Mon, 23 Sep 2019 15:04:50 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Andre Przywara <andre.przywara@arm.com>
-Cc: Andrei Borzenkov <arvidjaar@gmail.com>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>, grub-devel@gnu.org
-Subject: Re: [PATCH] docs: Document newly introduced  net_dhcp command
-Message-ID: <20190923130450.yw6b4bv72zxghyfb@tomti.i.net-space.pl>
-References: <20190821155834.114424-1-andre.przywara@arm.com>
- <20190830132019.fi25qw4pt2ij5iqv@tomti.i.net-space.pl>
- <20190902105334.1df29674@donnerap.cambridge.arm.com>
+ (envelope-from <tsodingbiz@gmail.com>) id 1iEYlx-0004IM-80
+ for grub-devel@gnu.org; Sun, 29 Sep 2019 08:57:59 -0400
+Received: from mail-ed1-x543.google.com ([2a00:1450:4864:20::543]:35416)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <tsodingbiz@gmail.com>)
+ id 1iEYlw-0004GG-TR
+ for grub-devel@gnu.org; Sun, 29 Sep 2019 08:57:57 -0400
+Received: by mail-ed1-x543.google.com with SMTP id v8so6185013eds.2
+ for <grub-devel@gnu.org>; Sun, 29 Sep 2019 05:57:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:from:date:message-id:subject:to;
+ bh=/m6Ycv/Ncz7L6KjE7ilSXh90B7maPCM7jJA30gSR4m8=;
+ b=rBA/TdWWJWIrXPMtp5Dlju9RcrmlqObGVz0XdsYrMwasRhP1qTsxw0uIcUBOTqK6ey
+ F7nR1rdd04DIcMlvSQNexd0MgSelqfzLcu4FBu7CXbSMfvARwFdT/tSZg9HxQc0rDCqy
+ uXb1AvgTqJTD0+sGVLsQsNOgrzEbzqVS7E8/n6bjE1lhHIVPyfeZmfzY2Vf1Oh2CCPSS
+ 929WJezcyiRd+a8PslqJxuLQeGiEx176ty2rv9l8laHKuSmdEFB4Vu9kRtG1UN2vyrNC
+ wf1mTRXjwIhVg5RSxNacZov5EdvaKzp6iTEUM04Kf4mbm3ADfltw0AAN85aQD+QMcINb
+ rAoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+ bh=/m6Ycv/Ncz7L6KjE7ilSXh90B7maPCM7jJA30gSR4m8=;
+ b=Qsm022nFvwJYBYzPCfFsv0ppXH4DVoDiqogtVmdDBuCrzGl8jFLBLDI8UXbAyMcLhs
+ sIzF9EtRBUwgXCcZeuUtnnTsVvyj/LSsWs0ALLoP0n9UXBPx6ID/3zEAtvkJqefnWTr+
+ Ven5STsFtfA2NhKSlLPudDnQh76srp0YSXaB6vj/1if+Awn3LFVnRea3HkH/8smw18V7
+ NbENvYS9JEr8IHg8V38+pz3LNZ3p71awTfkeQrVUWuxLxQhnOHU9gzNKhgnmhGsrmRjo
+ 0exSwTodJiIfCTO4pYOB73CEeOdFu8ZBn466mkBVZESnmAuEzLXDx+gZeDXIF1+9pVHi
+ 9eUA==
+X-Gm-Message-State: APjAAAUQY+NPxrD3M4PKIqHfRDGOIgwdOK7pAGeN5KJpGSksEUtd/QU6
+ I6nj6Ewv7YSgBSphT3wzBnE6iTYmV1rdEpCCFHG/hl/Uvcw=
+X-Google-Smtp-Source: APXvYqzG6urPwXGvGcezSL5ETh8fFHDvQHAeuE0pO9KAu/bV+yMk2y1To9KsJjGjJMvcF5xLbuTVTQ9BI0jgTcx+sTM=
+X-Received: by 2002:a17:906:cf82:: with SMTP id
+ um2mr15311853ejb.254.1569761874207; 
+ Sun, 29 Sep 2019 05:57:54 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20190902105334.1df29674@donnerap.cambridge.arm.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 84.10.22.86
+From: Alexey Kutepov <tsodingbiz@gmail.com>
+Date: Sun, 29 Sep 2019 19:57:43 +0700
+Message-ID: <CAFR2wo5OnRkzy0mQnCErKdYUhov4iHDXqxjur1i++z_ME=GKww@mail.gmail.com>
+Subject: [PATCH] usb_gamepad: Add support for Logitech Rumble Gamepad F510
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::543
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -46,38 +61,786 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Sep 2019 13:08:17 -0000
+X-List-Received-Date: Sun, 29 Sep 2019 12:58:02 -0000
 
-On Mon, Sep 02, 2019 at 10:53:34AM +0100, Andre Przywara wrote:
-> On Fri, 30 Aug 2019 15:20:19 +0200 Daniel Kiper <dkiper@net-space.pl> wrote:
-> > On Wed, Aug 21, 2019 at 04:58:34PM +0100, Andre Przywara wrote:
-> > > Commit 5bc41db756c5 ("net/dhcp: Add explicit net_dhcp command")
-> > > introduced the new command "net_dhcp", which (for now) is an alias for
-> > > the existing "net_bootp". Unfortunately the TEXI documentation was not
-> > > adjusted accordingly.
-> > >
-> > > Rename the existing paragraph about net_bootp to read net_dhcp instead,
-> > > and make the net_bootp stanza point to this new command.
-> > >
-> > > On the way add the newly parsed TFTP_SERVER_NAME and BOOTFILE_NAME
-> > > packets to the list of supported DHCP options.
-> > >
-> > > Signed-off-by: Andre Przywara <andre.przywara@arm.com>
-> > > Reported-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
-> >
-> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
->
-> Thanks!
+Hello!
 
-Pushed together with other patches...
+I have a little bit of a strange patch to propose. Some time ago I saw
+an interesting thread on Steam asking if it's possible to control GRUB
+with a Gamepad https://steamcommunity.com/groups/steamuniverse/discussions/0/558751660797029626/
+and I thought "this is a pretty interesting use case for some kind of
+custom multimedia stations where you control everything (down to the
+bootloader) with a gamepad!" So I implemented usb_gamepad module
+hoping that it could be useful to somebody.
 
-> > Daniel
-> >
-> > PS Sorry for late reply but I was on vacation and later traveling.
->
-> Please don't apologise for having a life ;-)
+The idea behind the module is very simple:
 
-...and this time I will not apologise for having a life and travel... :-)))
+- Attach to an HID USB device that is gamepad
+- Create a GRUB terminal input
+- Map actions from the gamepad to GRUB terminal input keys
 
-Daniel
+The module registers a bunch of commands to configure the mapping. A
+basic usb_gamepad configuration in grub.cfg looks like this:
+
+```
+insmod usb_gamepad
+terminal_input --append usb_gamepad0
+gamepad_dpad U name up
+gamepad_dpad D name down
+gamepad_btn  1 code 13
+```
+
+It maps D-pad up/down directions to up/down keys correspondingly and
+the first button to Enter key, so you can select an OS to boot in a
+pretty conventional way.
+
+Unfortunately, it only works with Logitech Rumble Gamepad F510
+[046d:c218] in DirectInput mode, because this is the only Gamepad I
+have and I don't understand how XInput works. But I made a genuine
+effort to structure the module so it's relatively easy to extend. So
+if anybody later needs support for a different gamepad they can try to
+extend/modify usb_gamepad module instead of implementing everything
+from scratch.
+
+If this is too "out of scope" for the GRUB project, I'm ok with this
+patch being rejected. If this is something useful I'm ready for your
+feedback and critisim to get this patch to acceptable state.
+
+Regards,
+Alexey
+---
+ grub-core/Makefile.core.def  |   6 +
+ grub-core/term/usb_gamepad.c | 683 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 689 insertions(+)
+ create mode 100644 grub-core/term/usb_gamepad.c
+
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 474a63e68..8046918e9 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -599,6 +599,12 @@ module = {
+   enable = usb;
+ };
+
++module = {
++  name = usb_gamepad;
++  common = term/usb_gamepad.c;
++  enable = usb;
++};
++
+ module = {
+   name = usbserial_common;
+   common = bus/usb/serial/common.c;
+diff --git a/grub-core/term/usb_gamepad.c b/grub-core/term/usb_gamepad.c
+new file mode 100644
+index 000000000..c7bb25969
+--- /dev/null
++++ b/grub-core/term/usb_gamepad.c
+@@ -0,0 +1,683 @@
++#include <grub/dl.h>
++#include <grub/term.h>
++#include <grub/usb.h>
++#include <grub/command.h>
++
++GRUB_MOD_LICENSE ("GPLv3");
++
++typedef enum {
++    DIR_UP = 0x0,
++    DIR_UPRIGHT,
++    DIR_RIGHT,
++    DIR_DOWNRIGHT,
++    DIR_DOWN,
++    DIR_DOWNLEFT,
++    DIR_LEFT,
++    DIR_UPLEFT,
++    DIR_CENTERED,
++
++    DIR_COUNT
++} dir_t;
++
++typedef enum {
++    SIDE_LEFT = 0x0,
++    SIDE_RIGHT,
++
++    SIDE_COUNT
++} side_t;
++
++#define BUTTONS_COUNT 4
++#define GAMEPADS_CAPACITY 16
++#define KEY_QUEUE_CAPACITY 32
++#define USB_REPORT_SIZE 8
++
++#define LOGITECH_VENDORID 0x046d
++#define RUMBLEPAD_PRODUCTID 0xc218
++
++static int dpad_mapping[DIR_COUNT] = { GRUB_TERM_NO_KEY };
++static int button_mapping[BUTTONS_COUNT] = { GRUB_TERM_NO_KEY };
++static int bumper_mapping[SIDE_COUNT] = { GRUB_TERM_NO_KEY };
++static int trigger_mapping[SIDE_COUNT] = { GRUB_TERM_NO_KEY };
++static int stick_mapping[SIDE_COUNT][DIR_COUNT] = { GRUB_TERM_NO_KEY };
++static int stick_press_mapping[SIDE_COUNT] = { GRUB_TERM_NO_KEY };
++static int options_mapping[SIDE_COUNT] = { GRUB_TERM_NO_KEY };
++
++struct logitech_rumble_f510_report
++{
++    grub_uint8_t stick_axes[SIDE_COUNT * 2];
++    grub_uint8_t dpad: 4;
++    grub_uint8_t buttons: 4;
++    grub_uint8_t bumpers: 2;
++    grub_uint8_t triggers: 2;
++    grub_uint8_t options: 2;
++    grub_uint8_t sticks: 2;
++    grub_uint8_t mode;
++    grub_uint8_t padding;
++};
++
++struct grub_usb_gamepad_data
++{
++    grub_usb_device_t usbdev;
++    int configno;
++    int interfno;
++    struct grub_usb_desc_endp *endp;
++    grub_usb_transfer_t transfer;
++    grub_uint8_t prev_report[USB_REPORT_SIZE];
++    grub_uint8_t report[USB_REPORT_SIZE];
++    int key_queue[KEY_QUEUE_CAPACITY];
++    int key_queue_begin;
++    int key_queue_size;
++};
++
++static grub_uint8_t initial_logitech_rumble_f510_report[USB_REPORT_SIZE] = {
++    0x00, 0x00, 0x00, 0x00, 0x08, 0x00, 0x04, 0xff
++};
++
++static struct grub_term_input gamepads[GAMEPADS_CAPACITY];
++
++static inline
++void key_queue_push(struct grub_usb_gamepad_data *data, int key)
++{
++    data->key_queue[(data->key_queue_begin + data->key_queue_size) %
+KEY_QUEUE_CAPACITY] = key;
++
++    if (data->key_queue_size < KEY_QUEUE_CAPACITY) {
++        data->key_queue_size++;
++    } else {
++        data->key_queue_begin = (data->key_queue_begin + 1) %
+KEY_QUEUE_CAPACITY;
++    }
++}
++
++static inline
++int key_queue_pop(struct grub_usb_gamepad_data *data)
++{
++    if (data->key_queue_size <= 0) {
++        return GRUB_TERM_NO_KEY;
++    }
++
++    int key = data->key_queue[data->key_queue_begin];
++    data->key_queue_begin = (data->key_queue_begin + 1) % KEY_QUEUE_CAPACITY;
++    data->key_queue_size--;
++
++    return key;
++}
++
++static dir_t
++dir_by_coords(grub_uint8_t x0, grub_uint8_t y0)
++{
++    grub_int32_t x = x0;
++    grub_int32_t y = y0;
++    x -= 127;
++    y -= 127;
++
++    const grub_int32_t t = 3276;
++
++    if (x * x + y * y > t) {
++        const grub_int32_t d = 40;
++#define POS(a) ((a) > (d))
++#define ZERO(a) ((grub_int32_t)grub_abs(a) <= (d))
++#define NEG(a) ((a) < -(d))
++        if (POS(x) && ZERO(y)) {
++            return DIR_RIGHT;
++        } else if (POS(x) && NEG(y)) {
++            return DIR_UPRIGHT;
++        } else if (ZERO(x) && NEG(y)) {
++            return DIR_UP;
++        } else if (NEG(x) && NEG(y)) {
++            return DIR_UPLEFT;
++        } else if (NEG(x) && ZERO(y)) {
++            return DIR_LEFT;
++        } else if (NEG(x) && POS(y)) {
++            return DIR_DOWNLEFT;
++        } else if (ZERO(x) && POS(y)) {
++            return DIR_DOWN;
++        } else if (POS(x) && POS(y)) {
++            return DIR_DOWNRIGHT;
++        }
++#undef POS
++#undef ZERO
++#undef NEG
++    }
++
++    return DIR_CENTERED;
++}
++
++static void logitech_rumble_f510_generate_keys(struct
+grub_usb_gamepad_data *data)
++{
++#define IS_PRESSED(buttons, i) ((buttons) & (1 << (i)))
++    struct logitech_rumble_f510_report *prev_report = (struct
+logitech_rumble_f510_report *)data->prev_report;
++    struct logitech_rumble_f510_report *report = (struct
+logitech_rumble_f510_report *)data->report;
++
++    if (prev_report->dpad != report->dpad) {
++        key_queue_push(data, dpad_mapping[report->dpad]);
++    }
++
++    for (int i = 0; i < BUTTONS_COUNT; ++i) {
++        if (!IS_PRESSED(prev_report->buttons, i)
++            && IS_PRESSED(report->buttons, i)) {
++            key_queue_push(data, button_mapping[i]);
++        }
++    }
++
++    for (int side = 0; side < SIDE_COUNT; ++side) {
++        if (!IS_PRESSED(prev_report->bumpers, side)
++            && IS_PRESSED(report->bumpers, side)) {
++            key_queue_push(data, bumper_mapping[side]);
++        }
++
++        if (!IS_PRESSED(prev_report->triggers, side)
++            && IS_PRESSED(report->triggers, side)) {
++            key_queue_push(data, trigger_mapping[side]);
++        }
++
++        dir_t prev_dir = dir_by_coords(
++            prev_report->stick_axes[side * 2],
++            prev_report->stick_axes[side * 2 + 1]);
++
++        dir_t dir = dir_by_coords(
++            report->stick_axes[side * 2],
++            report->stick_axes[side * 2 + 1]);
++
++        if (prev_dir != dir) {
++            key_queue_push(data, stick_mapping[side][dir]);
++        }
++
++        if (!IS_PRESSED(prev_report->sticks, side)
++            && IS_PRESSED(report->sticks, side)) {
++            key_queue_push(data, stick_press_mapping[side]);
++        }
++
++        if (!IS_PRESSED(prev_report->options, side)
++            && IS_PRESSED(report->options, side)) {
++            key_queue_push(data, options_mapping[side]);
++        }
++    }
++#undef IS_PRESSED
++}
++
++static int
++usb_gamepad_getkey (struct grub_term_input *term)
++{
++    struct grub_usb_gamepad_data *termdata = term->data;
++    grub_size_t actual;
++
++    grub_usb_err_t err = grub_usb_check_transfer (termdata->transfer, &actual);
++
++    if (err != GRUB_USB_ERR_WAIT) {
++        logitech_rumble_f510_generate_keys(termdata);
++        grub_memcpy(termdata->prev_report, termdata->report, USB_REPORT_SIZE);
++
++        termdata->transfer = grub_usb_bulk_read_background (
++            termdata->usbdev,
++            termdata->endp,
++            sizeof (termdata->report),
++            (char *) &termdata->report);
++
++        if (!termdata->transfer)
++        {
++            grub_print_error ();
++        }
++    }
++
++    return key_queue_pop(termdata);
++}
++
++static int
++usb_gamepad_getkeystatus (struct grub_term_input *term __attribute__
+((unused)))
++{
++    return 0;
++}
++
++static void
++grub_usb_gamepad_detach (grub_usb_device_t usbdev,
++                         int config __attribute__ ((unused)),
++                         int interface __attribute__ ((unused)))
++{
++    grub_dprintf("usb_gamepad", "Detaching usb_gamepad...\n");
++
++    for (grub_size_t i = 0; i < ARRAY_SIZE(gamepads); ++i) {
++        if (!gamepads[i].data) {
++            continue;
++        }
++
++        struct grub_usb_gamepad_data *data = gamepads[i].data;
++
++        if (data->usbdev != usbdev) {
++            continue;
++        }
++
++        if (data->transfer) {
++            grub_usb_cancel_transfer(data->transfer);
++        }
++
++        grub_term_unregister_input(&gamepads[i]);
++        grub_free((char *) gamepads[i].name);
++        gamepads[i].name = NULL;
++        grub_free(gamepads[i].data);
++        gamepads[i].data = NULL;
++    }
++}
++
++
++static int
++grub_usb_gamepad_attach(grub_usb_device_t usbdev, int configno, int interfno)
++{
++    if ((usbdev->descdev.vendorid != LOGITECH_VENDORID)
++        || (usbdev->descdev.prodid != RUMBLEPAD_PRODUCTID)) {
++        grub_dprintf("usb_gamepad",
++                     "Ignoring vendor %x, product %x. "
++                     "Only vendor %x and product %x are supported\n",
++                     usbdev->descdev.vendorid,
++                     usbdev->descdev.prodid,
++                     LOGITECH_VENDORID,
++                     RUMBLEPAD_PRODUCTID);
++        return 0;
++    }
++
++    grub_dprintf("usb_gamepad", "usb_gamepad configno: %d, interfno:
+%d\n", configno, interfno);
++
++    unsigned curnum = 0;
++    for (curnum = 0; curnum < ARRAY_SIZE(gamepads); ++curnum)
++        if (gamepads[curnum].data == 0)
++            break;
++
++    if (curnum >= ARRAY_SIZE(gamepads)) {
++        grub_dprintf("usb_gamepad",
++                     "Reached limit of attached gamepads. The limit is %d.\n",
++                     GAMEPADS_CAPACITY);
++        return 0;
++    }
++
++    grub_dprintf("usb_gamepad", "Endpoints: %d\n",
++
+usbdev->config[configno].interf[interfno].descif->endpointcnt);
++
++    struct grub_usb_desc_endp *endp = NULL;
++    int j = 0;
++    for (j = 0;
++         j < usbdev->config[configno].interf[interfno].descif->endpointcnt;
++         j++)
++    {
++        endp = &usbdev->config[configno].interf[interfno].descendp[j];
++
++        if ((endp->endp_addr & 128) && grub_usb_get_ep_type(endp)
++            == GRUB_USB_EP_INTERRUPT)
++            break;
++    }
++
++    if (j == usbdev->config[configno].interf[interfno].descif->endpointcnt) {
++        grub_dprintf("usb_gamepad", "No fitting endpoints found.\n");
++        return 0;
++    }
++
++    grub_dprintf ("usb_gamepad", "HID usb_gamepad found! Endpoint: %d\n", j);
++
++    struct grub_usb_gamepad_data *data = grub_malloc(sizeof(struct
+grub_usb_gamepad_data));
++    if (!data) {
++        grub_print_error();
++        return 0;
++    }
++
++    gamepads[curnum].name = grub_xasprintf("usb_gamepad%d", curnum);
++    gamepads[curnum].getkey = usb_gamepad_getkey;
++    gamepads[curnum].getkeystatus = usb_gamepad_getkeystatus;
++    gamepads[curnum].data = data;
++    gamepads[curnum].next = 0;
++
++    usbdev->config[configno].interf[interfno].detach_hook =
+grub_usb_gamepad_detach;
++    data->usbdev = usbdev;
++    data->configno = configno;
++    data->interfno = interfno;
++    data->endp = endp;
++    data->key_queue_begin = 0;
++    data->key_queue_size = 0;
++    grub_memcpy(data->prev_report,
+initial_logitech_rumble_f510_report, USB_REPORT_SIZE);
++    data->transfer = grub_usb_bulk_read_background (
++        usbdev,
++        data->endp,
++        sizeof (data->report),
++        (char *) &data->report);
++
++    if (!data->transfer) {
++        grub_print_error ();
++        return 0;
++    }
++
++    grub_term_register_input_active("usb_gamepad", &gamepads[curnum]);
++
++    return 0;
++}
++
++struct dir_name_t
++{
++    const char *name;
++    dir_t value;
++};
++
++static struct dir_name_t dir_names[] = {
++    {"U",  DIR_UP},
++    {"UR", DIR_UPRIGHT},
++    {"RU", DIR_UPRIGHT},
++    {"R",  DIR_RIGHT},
++    {"DR", DIR_DOWNRIGHT},
++    {"RD", DIR_DOWNRIGHT},
++    {"D",  DIR_DOWN},
++    {"DL", DIR_DOWNLEFT},
++    {"LD", DIR_DOWNLEFT},
++    {"L",  DIR_LEFT},
++    {"UL", DIR_UPLEFT},
++    {"LU", DIR_UPLEFT},
++    {"C" , DIR_CENTERED}
++};
++
++static grub_err_t
++parse_dir_by_name(const char *name,
++                  dir_t *dir)
++{
++    for (grub_size_t i = 0; i < ARRAY_SIZE(dir_names); ++i) {
++        if (grub_strcmp(name, dir_names[i].name) == 0) {
++            *dir = dir_names[i].value;
++            return GRUB_ERR_NONE;
++        }
++    }
++
++    return grub_error(
++        GRUB_ERR_BAD_ARGUMENT,
++        N_("%s is not a valid direction name"),
++        name);
++}
++
++typedef struct {
++    const char *name;
++    int keycode;
++} key_mapping_t;
++
++static key_mapping_t key_mapping[] = {
++    {"up",       GRUB_TERM_KEY_UP},
++    {"down",     GRUB_TERM_KEY_DOWN},
++    {"left",     GRUB_TERM_KEY_LEFT},
++    {"right",    GRUB_TERM_KEY_RIGHT},
++    {"home",     GRUB_TERM_KEY_HOME},
++    {"end",      GRUB_TERM_KEY_END},
++    {"dc",       GRUB_TERM_KEY_DC},
++    {"ppage",    GRUB_TERM_KEY_PPAGE},
++    {"npage",    GRUB_TERM_KEY_NPAGE},
++    {"f1",       GRUB_TERM_KEY_F1},
++    {"f2",       GRUB_TERM_KEY_F2},
++    {"f3",       GRUB_TERM_KEY_F3},
++    {"f4",       GRUB_TERM_KEY_F4},
++    {"f5",       GRUB_TERM_KEY_F5},
++    {"f6",       GRUB_TERM_KEY_F6},
++    {"f7",       GRUB_TERM_KEY_F7},
++    {"f8",       GRUB_TERM_KEY_F8},
++    {"f9",       GRUB_TERM_KEY_F9},
++    {"f10",      GRUB_TERM_KEY_F10},
++    {"f11",      GRUB_TERM_KEY_F11},
++    {"f12",      GRUB_TERM_KEY_F12},
++    {"insert",   GRUB_TERM_KEY_INSERT},
++    {"center",   GRUB_TERM_KEY_CENTER},
++    {"esc",      GRUB_TERM_ESC},
++    {"tab",      GRUB_TERM_TAB},
++    {"bspace",   GRUB_TERM_BACKSPACE},
++    {"space",    32},
++};
++
++static
++grub_err_t parse_keycode_name(const char *type,
++                              const char *input,
++                              int *keycode)
++{
++    if (grub_strcmp(type, "code") == 0) {
++        *keycode = grub_strtol(input, 0, 10);
++
++        if (grub_errno) {
++            return grub_error(grub_errno, N_("`%s` is not a number"), input);
++        }
++    } else if (grub_strcmp(type, "char") == 0) {
++        if (grub_strlen(input) <= 0) {
++            return grub_error(
++                GRUB_ERR_BAD_ARGUMENT,
++                N_("Cannot accept an empty string as character for mapping"));
++        }
++
++        *keycode = input[0];
++    } else if (grub_strcmp(type, "name") == 0) {
++        const int n = sizeof(key_mapping) / sizeof(key_mapping[0]);
++        for (int i = 0; i < n; ++i) {
++            if (grub_strcmp(input, key_mapping[i].name) == 0) {
++                *keycode = key_mapping[i].keycode;
++                return GRUB_ERR_NONE;
++            }
++        }
++
++        return grub_error(
++            GRUB_ERR_BAD_ARGUMENT,
++            N_("`%s` is not a correct key name"),
++            input);
++    } else {
++        return grub_error(
++            GRUB_ERR_BAD_ARGUMENT,
++            N_("`%s` is not a correct keycode mapping type"),
++            type);
++    }
++
++    return GRUB_ERR_NONE;
++}
++
++#define ASSERT_ARGC(argc, N)                            \
++    do {                                                \
++        if (argc < N) {                                 \
++            return grub_error(                          \
++                GRUB_ERR_BAD_ARGUMENT,                  \
++                N_("Expected at least %d arguments"),   \
++                N);                                     \
++        }                                               \
++    } while(0)
++
++static grub_err_t
++grub_cmd_gamepad_btn(grub_command_t cmd __attribute__((unused)),
++                     int argc, char **args)
++{
++    ASSERT_ARGC(argc, 3);
++
++    long button_number = grub_strtol(args[0], 0, 10);
++    if (grub_errno) {
++        return grub_error(
++            grub_errno,
++            N_("Expected button number. `%s` is not a number."),
++            args[0]);
++    }
++
++    if (!(0 <= button_number && button_number < 4)) {
++        return grub_error(
++            GRUB_ERR_BAD_ARGUMENT,
++            N_("Button number should be within the range of 0-3."));
++    }
++
++    int keycode = 0;
++    grub_err_t err = parse_keycode_name(args[1], args[2], &keycode);
++    if (err) {
++        return err;
++    }
++
++    button_mapping[button_number] = keycode;
++
++    return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_cmd_gamepad_dpad(grub_command_t cmd __attribute__((unused)),
++                      int argc, char **args)
++{
++    ASSERT_ARGC(argc, 3);
++
++    dir_t dpad_dir = 0;
++    grub_err_t err = parse_dir_by_name(args[0], &dpad_dir);
++    if (err) {
++        return err;
++    }
++
++    int keycode = 0;
++    err = parse_keycode_name(args[1], args[2], &keycode);
++    if (err) {
++        return err;
++    }
++
++    dpad_mapping[dpad_dir] = keycode;
++
++    return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_cmd_gamepad_sided(grub_command_t cmd, int argc, char **args)
++{
++    side_t side =
++        cmd->name[8] == 'l'
++        ? SIDE_LEFT
++        : SIDE_RIGHT;
++
++    dir_t dir = DIR_CENTERED;
++    int keycode = 0;
++    grub_err_t err = GRUB_ERR_NONE;
++
++    switch (cmd->name[9]) {
++    case 'b': {
++        ASSERT_ARGC(argc, 2);
++
++        err = parse_keycode_name(args[0], args[1], &keycode);
++        if (err) {
++            return err;
++        }
++
++        bumper_mapping[side] = keycode;
++    } break;
++
++    case 't': {
++        ASSERT_ARGC(argc, 2);
++
++        err = parse_keycode_name(args[0], args[1], &keycode);
++        if (err) {
++            return err;
++        }
++
++        trigger_mapping[side] = keycode;
++    } break;
++
++    case 's': {
++        ASSERT_ARGC(argc, 3);
++
++        if (grub_strcmp(args[0], "P") == 0) {
++            err = parse_keycode_name(args[1], args[2], &keycode);
++            if (err) {
++                return err;
++            }
++
++            stick_press_mapping[side] = keycode;
++        } else {
++            err = parse_dir_by_name(args[0], &dir);
++            if (err) {
++                return err;
++            }
++
++            err = parse_keycode_name(args[1], args[2], &keycode);
++            if (err) {
++                return err;
++            }
++
++            stick_mapping[side][dir] = keycode;
++        }
++    } break;
++    }
++
++    return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_cmd_gamepad_options(grub_command_t cmd, int argc, char **args)
++{
++    ASSERT_ARGC(argc, 2);
++
++    int keycode = 0;
++    grub_err_t err = parse_keycode_name(args[0], args[1], &keycode);
++    if (err) {
++        return err;
++    }
++
++    if (cmd->name[8] == 'b') {
++        options_mapping[SIDE_LEFT] = keycode;
++    } else if (cmd->name[8] == 's') {
++        options_mapping[SIDE_RIGHT] = keycode;
++    }
++
++    return GRUB_ERR_NONE;
++}
++
++static struct grub_usb_attach_desc attach_hook =
++{
++    .class = GRUB_USB_CLASS_HID,
++    .hook = grub_usb_gamepad_attach
++};
++
++struct command_proto {
++    const char *name;
++    grub_command_func_t func;
++    const char *summary;
++    const char *description;
++};
++
++static struct command_proto cmds_proto[] = {
++    {"gamepad_dpad",grub_cmd_gamepad_dpad,N_("<dpad-direction>
+<key>"),N_("Map gamepad dpad direction to a key")},
++    {"gamepad_btn",grub_cmd_gamepad_btn,N_("<button-number>
+<key>"),N_("Map gamepad button to a key")},
++    {"gamepad_lb",grub_cmd_gamepad_sided,N_("<key>"),N_("Map gamepad
+Left Bumper to a key")},
++    {"gamepad_rb",grub_cmd_gamepad_sided,N_("<key>"),N_("Map gamepad
+Right Bumper to a key")},
++    {"gamepad_lt",grub_cmd_gamepad_sided,N_("<key>"),N_("Map gamepad
+Left Trigger to a key")},
++    {"gamepad_rt",grub_cmd_gamepad_sided,N_("<key>"),N_("Map gamepad
+Right Trigger to a key")},
++    {"gamepad_ls",grub_cmd_gamepad_sided,N_("<direction|P>
+<key>"),N_("Map gamepad Left Stick Action to a key")},
++    {"gamepad_rs",grub_cmd_gamepad_sided,N_("<direction|P>
+<key>"),N_("Map gamepad Right Stick Action to a key")},
++    {"gamepad_back",grub_cmd_gamepad_options,N_("<key>"),N_("Map
+gamepad Back button to a key")},
++    {"gamepad_start",grub_cmd_gamepad_options,N_("<key>"),N_("Map
+gamepad Start button to a key")}
++};
++
++static grub_command_t cmds[ARRAY_SIZE(cmds_proto)];
++
++GRUB_MOD_INIT(usb_gamepad)
++{
++    grub_dprintf("usb_gamepad", "Usb_Gamepad module loaded\n");
++
++    for (grub_size_t i = 0; i < ARRAY_SIZE(cmds); ++i) {
++        cmds[i] = grub_register_command(
++            cmds_proto[i].name,
++            cmds_proto[i].func,
++            cmds_proto[i].summary,
++            cmds_proto[i].description);
++    }
++
++    grub_usb_register_attach_hook_class(&attach_hook);
++}
++
++GRUB_MOD_FINI(usb_gamepad)
++{
++    for (grub_size_t i = 0; i < ARRAY_SIZE(cmds); ++i) {
++        grub_unregister_command(cmds[i]);
++    }
++
++    for (grub_size_t i = 0; i < ARRAY_SIZE(gamepads); ++i) {
++        if (!gamepads[i].data) {
++            continue;
++        }
++
++        struct grub_usb_gamepad_data *data = gamepads[i].data;
++
++        if (data->transfer) {
++            grub_usb_cancel_transfer(data->transfer);
++        }
++
++        grub_term_unregister_input(&gamepads[i]);
++        grub_free((char *) gamepads[i].name);
++        gamepads[i].name = NULL;
++        grub_free(gamepads[i].data);
++        gamepads[i].data = NULL;
++    }
++
++    grub_usb_unregister_attach_hook_class (&attach_hook);
++
++    grub_dprintf("usb_gamepad", "usb_gamepad fini-ed\n");
++}
+--
+2.19.2
 
