@@ -1,34 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iFdgH-0005hC-Ni
-	for mharc-grub-devel@gnu.org; Wed, 02 Oct 2019 08:24:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45181)
+	id 1iFdsT-0007OU-CP
+	for mharc-grub-devel@gnu.org; Wed, 02 Oct 2019 08:37:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47034)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iFdgF-0005gn-NM
- for grub-devel@gnu.org; Wed, 02 Oct 2019 08:24:32 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1iFdsQ-0007LU-CF
+ for grub-devel@gnu.org; Wed, 02 Oct 2019 08:37:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iFdgE-0008Pl-M4
- for grub-devel@gnu.org; Wed, 02 Oct 2019 08:24:31 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:47187)
+ (envelope-from <dkiper@net-space.pl>) id 1iFdsP-00075T-2J
+ for grub-devel@gnu.org; Wed, 02 Oct 2019 08:37:05 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:47209)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iFdgE-0008NY-B4
- for grub-devel@gnu.org; Wed, 02 Oct 2019 08:24:30 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:58730 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iFdsO-000747-OL
+ for grub-devel@gnu.org; Wed, 02 Oct 2019 08:37:05 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58748 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1927396AbfJBMYY (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 2 Oct 2019 14:24:24 +0200
+ id S1680768AbfJBMhC convert rfc822-to-quoted-printable (ORCPT
+ <rfc822;grub-devel@gnu.org>); Wed, 2 Oct 2019 14:37:02 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 2 Oct 2019 14:24:21 +0200
+Date: Wed, 2 Oct 2019 14:37:00 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Nicholas Vinson <nvinson234@gmail.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] probe: Support probing for msdos PARTUUID
-Message-ID: <20191002122421.76hotiq3m6ceud3i@tomti.i.net-space.pl>
-References: <20190930122759.11249-1-nvinson234@gmail.com>
+To: ERIC MARCEAU <ericmarceau@rogers.com>
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Re: Grub Menu - tweak to identify hostname associated with bootable
+ system
+Message-ID: <20191002123700.eabg4ua3w2zjqyd5@tomti.i.net-space.pl>
+References: <741685204.734176.1569809780728.ref@mail.yahoo.com>
+ <741685204.734176.1569809780728@mail.yahoo.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20190930122759.11249-1-nvinson234@gmail.com>
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+In-Reply-To: <741685204.734176.1569809780728@mail.yahoo.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -44,59 +47,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Oct 2019 12:24:32 -0000
+X-List-Received-Date: Wed, 02 Oct 2019 12:37:07 -0000
 
-On Mon, Sep 30, 2019 at 08:27:59AM -0400, Nicholas Vinson wrote:
-> Extend partition UUID probing support in GRUB core to display pseudo partition
-> UUIDs for MBR (MSDOS) partitions.
+On Mon, Sep 30, 2019 at 02:16:20AM +0000, ERIC MARCEAU wrote:
+> Hello, I was wondering if someone could incorporate the logic to
+> extract the hostname on each bootable partition and report those in
+> the appropriate menu options presented by grub.  I have hard coded
+> this with simple shell logic based on a case statement matching UUID.
+> Attached are the files (10_linux, 30_os-prober) which I have tweaked
+> to achieve the UUID match and reporting.
 >
-> Signed-off-by: Nicholas Vinson <nvinson234@gmail.com>
+> I also include a snapshot of what the menu looks like.=A0 I currently
+> use Grub 2.
+>
+> But I recognize that is not logic which is dynamic to report correctl=
+y
+> for anyone installing the distros, and that it would be better to
+> probe each of the detected partition to locate the=A0=A0
+> "${PartROOT}/etc/hostname" =A0 file to create the appropriate entries=
+ in
+> 10_linux and 30_os-prober scripts by the grub-install script
+>
+> I hope that someone will be able to implement the more generalized
+> logic some time in the near future.
 
-In general "Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>" but one nit below...
-
-> ---
->  grub-core/commands/probe.c | 43 +++++++++++++++++++++++++-------------
->  1 file changed, 29 insertions(+), 14 deletions(-)
->
-> diff --git a/grub-core/commands/probe.c b/grub-core/commands/probe.c
-> index d2e7f662e..6d79810b4 100644
-> --- a/grub-core/commands/probe.c
-> +++ b/grub-core/commands/probe.c
-> @@ -32,6 +32,7 @@
->  #include <grub/env.h>
->  #include <grub/extcmd.h>
->  #include <grub/i18n.h>
-> +#include <grub/i386/pc/boot.h>
->
->  GRUB_MOD_LICENSE ("GPLv3+");
->
-> @@ -104,26 +105,40 @@ grub_cmd_probe (grub_extcmd_context_t ctxt, int argc, char **args)
->      {
->        /* AAAABBBB-CCCC-DDDD-EEEE-FFFFFFFFFFFF + null terminator */
->        char val[37] = "none";
-> -      if (dev->disk && dev->disk->partition &&
-> -	  grub_strcmp(dev->disk->partition->partmap->name, "gpt") == 0)
-> +      if (dev->disk && dev->disk->partition)
->  	{
-> -	  struct grub_gpt_partentry entry;
->  	  struct grub_partition *p = dev->disk->partition;
->  	  grub_disk_t disk = grub_disk_open(dev->disk->name);
-> +
->  	  if (!disk)
->  	    return grub_errno;
-> -	  if (grub_disk_read(disk, p->offset, p->index, sizeof(entry), &entry))
-> -	    return grub_errno;
-> +	  if (grub_strcmp(dev->disk->partition->partmap->name, "gpt") == 0)
-> +	    {
-> +	      struct grub_gpt_partentry entry;
-> +
-> +	      if (grub_disk_read(disk,
-> +				 p->offset, p->index, sizeof(entry), &entry))
-> +		return grub_errno;
-> +	      grub_gpt_part_guid_t *guid = &entry.guid;
-
-I do not like variable definitions intermixed with the code. Please do
-not do that. This time I will fix this before committing.
+In general idea looks interesting but code requires more work.
+=46irst of all please use "git format-patch" and "git send-email"
+to send the patches. If we have your code in that form then we
+can suggest what should be changed/improved.
 
 Daniel
 
