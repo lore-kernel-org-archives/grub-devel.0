@@ -1,68 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iFpOb-0003rz-L3
-	for mharc-grub-devel@gnu.org; Wed, 02 Oct 2019 20:55:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40539)
+	id 1iFqtL-0006W1-5I
+	for mharc-grub-devel@gnu.org; Wed, 02 Oct 2019 22:30:55 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39729)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <mica.devel@gmail.com>) id 1iFmTs-0000zU-7M
- for grub-devel@gnu.org; Wed, 02 Oct 2019 17:48:21 -0400
+ (envelope-from <nvinson234@gmail.com>) id 1iFqtH-0006Vi-Pd
+ for grub-devel@gnu.org; Wed, 02 Oct 2019 22:30:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <mica.devel@gmail.com>) id 1iFmTr-00088O-0F
- for grub-devel@gnu.org; Wed, 02 Oct 2019 17:48:19 -0400
-Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434]:45352)
+ (envelope-from <nvinson234@gmail.com>) id 1iFqtF-0006XS-Ow
+ for grub-devel@gnu.org; Wed, 02 Oct 2019 22:30:51 -0400
+Received: from mail-qt1-x844.google.com ([2607:f8b0:4864:20::844]:36890)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <mica.devel@gmail.com>)
- id 1iFmTq-00087M-QJ
- for grub-devel@gnu.org; Wed, 02 Oct 2019 17:48:18 -0400
-Received: by mail-wr1-x434.google.com with SMTP id r5so602556wrm.12
- for <grub-devel@gnu.org>; Wed, 02 Oct 2019 14:48:18 -0700 (PDT)
+ (Exim 4.71) (envelope-from <nvinson234@gmail.com>)
+ id 1iFqtF-0006X3-IX
+ for grub-devel@gnu.org; Wed, 02 Oct 2019 22:30:49 -0400
+Received: by mail-qt1-x844.google.com with SMTP id l3so1513439qtr.4
+ for <grub-devel@gnu.org>; Wed, 02 Oct 2019 19:30:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=akaNOzOZz/d+PZWgDDOIDo0WhUktBHZD1DJMLQeObBs=;
- b=UpclF/cySB44OhgsngtUCG42xirCp1ov3Odj3NvmcY+D6hF1QnRA+fSEI1nnXRVXTV
- +ApiALaqMHS3UeglJOyj+E4myWqv6B5VVph8NtjMeA5jotZ91idzh19WLxKk3DsDNGtK
- zrzj8EK+eKkXLO7Oz81Tnevu0TQKBOiTgNRufBgtI1sZIt1x619SmZgRSq1MkperKnSF
- GcfL9elr7z+DVJviCHQKiKUszMXobbG3KzJZHsR94us3dwCRCwH/e95HMa8028844Q69
- MknpkHthAYv8S53dUWEiRSWqjEavVqjE0HL9diTQFoAQYX9YiG25Y77vYX2k1DL58pA6
- Pn3A==
+ h=subject:to:cc:references:from:message-id:date:user-agent
+ :mime-version:in-reply-to:content-language:content-transfer-encoding;
+ bh=i6DLNNAFwlllkuRhrOZtMIKwFj2McCIFShDYt1jYwXU=;
+ b=RJFJoSSt7llpZ0FqJd5qL2OPomxR0n/PEudZQfqxM2QxjpQx8zc7Yy8cuGhM5MxyjR
+ f0jinkiziB0podnAr9GnM7u5xH089peBKRyUpdKP3ez5+OO8C+pzZqSfX1RPPaTj6mgZ
+ pq1HVDXmN8d/WncvgGMCNkVVKskFhzBHhQT6fN/Pk94qP6I8NrfqEADezeKdoRgCebgJ
+ QLGaaLkf7xJyLgel9t81yWu5yIQNiyPQCLOttaSdJ2r0bzKq4HLfo0Ku2VevvI2AoZDN
+ 2flpMtbNstQiPN+RmmJTZfKlJ/o2TgMFXeg6DTyR312OysoRXt/SaErGsWPyWD5pYVY4
+ 0dlw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=akaNOzOZz/d+PZWgDDOIDo0WhUktBHZD1DJMLQeObBs=;
- b=MHFVKY/ZglnNAASpbEZkPiOOstzXGl2n34uWxJ9HX83TR3UwfmVHYdTW3y6k2Wz/YS
- Izqs4sI0JFj3fB/YYug+OysJZ/NBhSSfWGMSz4+vp2RQ+1xLmad4HjhmBivt5xsHcexe
- B0A+7MiJYM6VAMsA8PrMSNjHTUH3NpOGXD9XOdERuE5j56VNxEGJBpeWLBL2PZuxr7JW
- oebJCpnmJZYcawh1Dc10fhLR7Ypq+Dv6GrsAQctFyQzt5pPFAi7aTb3eODE425QPSSWr
- EHrUzlP+wb393R8rHAFYloiRV+96I/Ap1cTkC58NqT6WyDvcGTrFcbTF20CmTyWJ4xOk
- /PtA==
-X-Gm-Message-State: APjAAAV3AYEauH7Qlgpqu8krgY+lBbYig4EtDEaN9HKPhkUyiWoCymzq
- F7C2mBTumY1OClIMHtt/dlnveBoW5fS2Kw==
-X-Google-Smtp-Source: APXvYqwWcGM4vZdoFlJIQxMl4+9ghfXXvWRPHStLmRFKIOWDWJ94ELamu/I1ykWWajORxUzWQw17jw==
-X-Received: by 2002:a5d:4944:: with SMTP id r4mr4165563wrs.283.1570052896602; 
- Wed, 02 Oct 2019 14:48:16 -0700 (PDT)
-Received: from localhost.localdomain (143.224.15.109.rev.sfr.net.
- [109.15.224.143])
- by smtp.gmail.com with ESMTPSA id f143sm932950wme.40.2019.10.02.14.48.15
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Oct 2019 14:48:16 -0700 (PDT)
-From: Michael Bideau <mica.devel@gmail.com>
-To: grub-devel@gnu.org
-Cc: Michael Bideau <mica.devel@gmail.com>
-Subject: [PATCH] at_keyboard: fix unreliable key presses
-Date: Wed,  2 Oct 2019 23:48:10 +0200
-Message-Id: <20191002214810.21347-1-mica.devel@gmail.com>
-X-Mailer: git-send-email 2.20.1
-In-Reply-To: <Re: Patch that fixes an 'at_keyboard' module issue (unreliable
- key presses)>
-References: <Re: Patch that fixes an 'at_keyboard' module issue (unreliable
- key presses)>
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=i6DLNNAFwlllkuRhrOZtMIKwFj2McCIFShDYt1jYwXU=;
+ b=FCTqh75/N3mtgbnT9/HbazfnjIKetNsL1zB+HdqkocPl8uf4uWiMtWi2vaUT0odE3/
+ 5Mj0cZfIxbTRUJlsWHZ2uUnGdff6OJAzHkY6kU41YTa3VzrLoUgIOIlANkUOhM4Nx1xh
+ Xngny0GKeGqSxJ+661chL2iQ2bPHEdtEneVr5rswVcSVCpcakihKhkD0DKQO5jiuBAsP
+ P1JuDyi6PCO9cbyREzDCCcBzAfN+bN3KjeFFrunpdp3q4ZGpI0BMj9jwE3JYCuqgVcwX
+ i0M9l3bA+3Wd3NVNIqxhRayrOybOKt02JW/Hk+m7k2JE/8OEEgMZiYPc8lHWaVvzbBFR
+ s4kQ==
+X-Gm-Message-State: APjAAAU23volVGlVZcEUetXPYjfWRc6VwZboVEir2kIjx+ExPi15ahFR
+ j0PEhjphcHowYqjGrlNXRy0=
+X-Google-Smtp-Source: APXvYqwpdcrEwgqVlFwhn2Qe5oz0HzlVc8o0STdiQpgGpFk2FyZ9s3HuLRA+faiBbIuTSqWqOgbD5g==
+X-Received: by 2002:ac8:554a:: with SMTP id o10mr8066999qtr.0.1570069847587;
+ Wed, 02 Oct 2019 19:30:47 -0700 (PDT)
+Received: from ?IPv6:2606:a000:111d:3fe:6cd4:66eb:afaa:1c9c?
+ (cpe-2606-A000-111D-3FE-6CD4-66EB-AFAA-1C9C.dyn6.twc.com.
+ [2606:a000:111d:3fe:6cd4:66eb:afaa:1c9c])
+ by smtp.gmail.com with ESMTPSA id c185sm543916qkf.122.2019.10.02.19.30.46
+ (version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
+ Wed, 02 Oct 2019 19:30:46 -0700 (PDT)
+Subject: Re: [PATCH v2] Add GRUB_DISABLE_UUID
+To: Daniel Kiper <daniel.kiper@oracle.com>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
+ Vladimir Serbinenko <phcoder@gmail.com>
+References: <20190930145912.20375-1-javierm@redhat.com>
+ <20191002120955.5qkvrjqsnpmmwcyy@tomti.i.net-space.pl>
+From: Nicholas Vinson <nvinson234@gmail.com>
+Message-ID: <85453966-4f9d-39c0-ccb7-310dfd23d537@gmail.com>
+Date: Wed, 2 Oct 2019 22:29:41 -0400
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+ Thunderbird/60.8.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+In-Reply-To: <20191002120955.5qkvrjqsnpmmwcyy@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2a00:1450:4864:20::434
-X-Mailman-Approved-At: Wed, 02 Oct 2019 20:55:05 -0400
+X-Received-From: 2607:f8b0:4864:20::844
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -74,53 +79,146 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Oct 2019 21:48:21 -0000
+X-List-Received-Date: Thu, 03 Oct 2019 02:30:53 -0000
 
-This patch fixes an issue that prevented the 'at_keyboard' module to work (for me).
 
-The cause is a bad/wrong return value in the function 'grub_at_keyboard_getkey()' in file 'grub-core/term/at_keyboard.c' at line 237.
 
-My symptoms were to have an unresponsive keyboard: keys needed to be pressed 10x and more to
-effectively be printed, sometimes generating multiple key presses (after 1 or 2 sec of no printing).
-Very problematic for typing passphrase in early stage (with GRUB_ENABLE_CRYPTODISK).
-When switching to 'console' terminal input, keyboard works perfectly.
-It also worked great with grub 2.02 packaged by Debian (2.02+dfsg1-20).
-It was not an output issue, but an input one.
+On 10/2/19 08:09, Daniel Kiper wrote:
+> Adding Nicholas...
+> 
+> On Mon, Sep 30, 2019 at 04:59:12PM +0200, Javier Martinez Canillas wrote:
+>> From: Peter Jones <pjones@redhat.com>
+>>
+>> The grub-mkconfig and 10_linux scripts by default attempt to use a UUID to
+>> set the root kernel command line parameter and the $root GRUB environment
+>> variable.
+>>
+>> The former can be disabled by setting the GRUB_DISABLE_LINUX_UUID variable
+>> to "true", but there is currently no way to disable the latter.
+>>
+>> The generated grub config uses the search command with the --fs-uuid option
+>> to find the device that has to be set as $root, i.e:
+>>
+>>   search --no-floppy --fs-uuid --set=root ...
+>>
+>> This is usually more reliable but in some cases it may not be appropriate,
+>> so this patch introduces a new GRUB_DISABLE_UUID variable that can be used
+>> to disable searching for the $root device by filesystem UUID.
+>>
+>> When disabled, the $root device will be set to the value specified in the
+>> device.map as found by the grub-probe --target=compatibility_hint option.
+>>
+>> When setting GRUB_DISABLE_UUID=true, the GRUB_DISABLE_LINUX_UUID and
+>> GRUB_DISABLE_LINUX_PARTUUID variables will also be set to "true" unless
+>> these have been explicitly set to "false".
+>>
+>> That way, the GRUB_DISABLE_UUID variable can be used to force using the
+>> device names for both GRUB and Linux.
+>>
+>> Signed-off-by: Peter Jones <pjones@redhat.com>
+>> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> 
+> In general "Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>" but I would
+> like to hear Nicholas opinions here too >
+> Daniel
+> 
+>> ---
+>>
+>> Changes since v1 (suggested by Daniel Kiper):
+>>
+>> - Explain better in the commit message why the GRUB_DISABLE_UUID variable
+>>    is needed and the difference with the existing GRUB_DISABLE_LINUX_UUID/
+>>    GRUB_DISABLE_LINUX_PARTUUID variables.
+>> - Remove logic that disabled setting the root cmdline param to either the
+>>    filesystem UUID or partition UUID and instead use the existing variables
+>>    to disable this.
+>>
+>>   docs/grub.texi            |  9 +++++++++
+>>   util/grub-mkconfig.in     | 10 ++++++++++
+>>   util/grub-mkconfig_lib.in |  4 ++--
+>>   3 files changed, 21 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/docs/grub.texi b/docs/grub.texi
+>> index 5ac61c09d1b..2fe0e1b83bb 100644
+>> --- a/docs/grub.texi
+>> +++ b/docs/grub.texi
+>> @@ -1441,6 +1441,15 @@ enable the use of partition UUIDs, set this option to @samp{false}.
+>>   If this option is set to @samp{true}, disable the generation of recovery
+>>   mode menu entries.
+>>
+>> +@item GRUB_DISABLE_UUID
+>> +Normally, @command{grub-mkconfig} will generate menu entries that use
+>> +universally-unique identifiers (UUIDs) to identify various filesystems to
+>> +search for files.  This is usually more reliable, but in some cases it may
+>> +not be appropriate.  To disable this use of UUIDs, set this option to
+>> +@samp{true}. Setting this option to @samp{true}, will also set the options
+>> +@samp{GRUB_DISABLE_LINUX_UUID} and @samp{GRUB_DISABLE_LINUX_PARTUUID} to
+>> +@samp{true}, unless they have been explicilty set to @samp{false}.
+>> +
+>>   @item GRUB_VIDEO_BACKEND
+>>   If graphical video support is required, either because the @samp{gfxterm}
+>>   graphical terminal is in use or because @samp{GRUB_GFXPAYLOAD_LINUX} is set,
+>> diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+>> index a6ce375ed18..2537dbca2f9 100644
+>> --- a/util/grub-mkconfig.in
+>> +++ b/util/grub-mkconfig.in
+>> @@ -158,6 +158,15 @@ if test -f ${sysconfdir}/default/grub ; then
+>>     . ${sysconfdir}/default/grub
+>>   fi
+>>
+>> +if [ "x${GRUB_DISABLE_UUID}" = "xtrue" ]; then
+>> +  if [ "x${GRUB_DISABLE_LINUX_UUID}" != "xfalse" ]; then
+>> +    GRUB_DISABLE_LINUX_UUID="true"
+>> +  fi
+>> +  if [ "x${GRUB_DISABLE_LINUX_PARTUUID}" != "xfalse" ]; then
+>> +    GRUB_DISABLE_LINUX_PARTUUID="true"
+>> +  fi
+>> +fi
 
-I've managed to analyse the issue and found where it came from: the following commit:
-///////// commit /////////
-Commit: 216950a4eea1a1ead1c28eaca94e34ea2ef2ad19
-Author: Vladimir Serbinenko <phcoder@gmail.com>
-Date: Mon May 8 21:41:22 2017 +0200
+I don't think this logic is exactly consistent with 
+51be3372ec8ba07ef68a409956ea0eefa89fe7c5.  That commit assumes any value 
+other than 'true' is false.  It also sets the default values for 
+GRUB_DISABLE_LINUX_PARTUUID in 10_linux.in and 20_linux_xen.in.
 
-at_keyboard: Split protocol from controller code.
+Both minor issues, but I do wonder if they should be addressed.
 
-On vexpress controller is different but protocol is the same, so reuse the code.
-///////// end of commit /////////
+Thanks,
+Nicholas Vinson
 
-3 lines where moved from the function 'fetch_key()' in file 'grub-core/term/at_keyboard.c', to the begining of function 'grub_at_keyboard_getkey()' (same file).
-But returning '-1' made sense when in function 'fetch_key()' but not anymore in function 'grub_at_keyboard_getkey()', which should return 'GRUB_TERM_NO_KEY'.
-
-I think it was just an incomplete cut-paste, missing a small manual correction.
-Better fix it.
----
- grub-core/term/at_keyboard.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/grub-core/term/at_keyboard.c b/grub-core/term/at_keyboard.c
-index f0a986eb1..597111077 100644
---- a/grub-core/term/at_keyboard.c
-+++ b/grub-core/term/at_keyboard.c
-@@ -234,7 +234,7 @@ grub_at_keyboard_getkey (struct grub_term_input *term __attribute__ ((unused)))
-     return GRUB_TERM_NO_KEY;
- 
-   if (! KEYBOARD_ISREADY (grub_inb (KEYBOARD_REG_STATUS)))
--    return -1;
-+    return GRUB_TERM_NO_KEY;
-   at_key = grub_inb (KEYBOARD_REG_DATA);
-   old_led = ps2_state.led_status;
- 
--- 
-2.20.1
-
+>> +
+>>   # XXX: should this be deprecated at some point?
+>>   if [ "x${GRUB_TERMINAL}" != "x" ] ; then
+>>     GRUB_TERMINAL_INPUT="${GRUB_TERMINAL}"
+>> @@ -227,6 +236,7 @@ export GRUB_DEFAULT \
+>>     GRUB_DISABLE_LINUX_UUID \
+>>     GRUB_DISABLE_LINUX_PARTUUID \
+>>     GRUB_DISABLE_RECOVERY \
+>> +  GRUB_DISABLE_UUID \
+>>     GRUB_VIDEO_BACKEND \
+>>     GRUB_GFXMODE \
+>>     GRUB_BACKGROUND \
+>> diff --git a/util/grub-mkconfig_lib.in b/util/grub-mkconfig_lib.in
+>> index 0f801cab3e4..3e12b2c0e6a 100644
+>> --- a/util/grub-mkconfig_lib.in
+>> +++ b/util/grub-mkconfig_lib.in
+>> @@ -156,7 +156,7 @@ prepare_grub_to_access_device ()
+>>     if [ "x$fs_hint" != x ]; then
+>>       echo "set root='$fs_hint'"
+>>     fi
+>> -  if fs_uuid="`"${grub_probe}" --device $@ --target=fs_uuid 2> /dev/null`" ; then
+>> +  if [ "x${GRUB_DISABLE_UUID}" != "xtrue" ] && fs_uuid="`"${grub_probe}" --device $@ --target=fs_uuid 2> /dev/null`" ; then
+>>       hints="`"${grub_probe}" --device $@ --target=hints_string 2> /dev/null`" || hints=
+>>       echo "if [ x\$feature_platform_search_hint = xy ]; then"
+>>       echo "  search --no-floppy --fs-uuid --set=root ${hints} ${fs_uuid}"
+>> @@ -173,7 +173,7 @@ grub_get_device_id ()
+>>     IFS='
+>>   '
+>>     device="$1"
+>> -  if fs_uuid="`"${grub_probe}" --device ${device} --target=fs_uuid 2> /dev/null`" ; then
+>> +  if [ "x${GRUB_DISABLE_UUID}" != "xtrue" ] && fs_uuid="`"${grub_probe}" --device ${device} --target=fs_uuid 2> /dev/null`" ; then
+>>       echo "$fs_uuid";
+>>     else
+>>       echo $device |sed 's, ,_,g'
+>> --
+>> 2.21.0
 
