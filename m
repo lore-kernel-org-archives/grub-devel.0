@@ -1,65 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iGWJh-0000jz-VH
-	for mharc-grub-devel@gnu.org; Fri, 04 Oct 2019 18:44:53 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48826)
+	id 1iGYbX-0007z6-BG
+	for mharc-grub-devel@gnu.org; Fri, 04 Oct 2019 21:11:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58510)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iGWJe-0000hV-R3
- for grub-devel@gnu.org; Fri, 04 Oct 2019 18:44:52 -0400
+ (envelope-from <jasonkushmaul@gmail.com>) id 1iGYbU-0007xf-5a
+ for grub-devel@gnu.org; Fri, 04 Oct 2019 21:11:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iGWJd-0004kk-DT
- for grub-devel@gnu.org; Fri, 04 Oct 2019 18:44:50 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:38010)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iGWJd-0004kV-5l
- for grub-devel@gnu.org; Fri, 04 Oct 2019 18:44:49 -0400
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (No client certificate requested)
- by mx1.redhat.com (Postfix) with ESMTPS id 224702D6A04
- for <grub-devel@gnu.org>; Fri,  4 Oct 2019 22:44:48 +0000 (UTC)
-Received: by mail-wr1-f70.google.com with SMTP id b6so3395282wrw.2
- for <grub-devel@gnu.org>; Fri, 04 Oct 2019 15:44:48 -0700 (PDT)
+ (envelope-from <jasonkushmaul@gmail.com>) id 1iGYbS-0003uG-7a
+ for grub-devel@gnu.org; Fri, 04 Oct 2019 21:11:24 -0400
+Received: from mail-io1-xd36.google.com ([2607:f8b0:4864:20::d36]:42142)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <jasonkushmaul@gmail.com>)
+ id 1iGYbS-0003tZ-1a
+ for grub-devel@gnu.org; Fri, 04 Oct 2019 21:11:22 -0400
+Received: by mail-io1-xd36.google.com with SMTP id n197so17323169iod.9
+ for <grub-devel@gnu.org>; Fri, 04 Oct 2019 18:11:21 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=YNB0X4W7umOTy2DGcvaZGd3Gzh5HNuuCqRFh84/Bp0s=;
+ b=X+dqcYh3mFQ9hvqTWU9/28LqcIazDFgtDuFVE0d2ZDuFpEWfQbVdgQZyR3cPyDzckZ
+ Oy6P+v6EUYf3MuB42EZVq/CqXbTS+htsP4QVXaW032fH8ZUOrMf9H6+n+1KbPgnydyag
+ 9IcDAxUz/1bMZccQOwZoLynYJD+/wX36VK5ZdRA4qlX9550iH3YuM8HwR+v5J4gb1LIP
+ SCqf5mRPGs0Xb3zGlom8EnGB3EaKDzXwTBPz8iQrgjGNylYCiWP3JfKQMDUvH36AehUT
+ G9SMx4OmENo749rqaJefzyuMQJHOSUCZ7dDnbHyxfMkH4wIN76nnqS9PmCSrP1y2US0i
+ OOGg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=iMCVPF+EHjYHljAnIues1ODR52S90i/mGNoxYId/KB8=;
- b=SEhQ/7z90DHnRS2w1v66++rLzCiWSPgT3En4YxY4Ha9QSAxT5AIRxao33oyBCDAVn7
- dn0INgIeIwqTzr8LBRrZ0tY2mHqSZz15Op+lgYVXVYiphv71us/mrJqdVmqjuV5Urdte
- we25R1JCAEszEtCvkZO74smoRyoHIaHmLLwp8JknPrXd+ZMfbjmKxxEl+Rndf0d0jga4
- /pdFhgjgn7Qshjival556CVrHO+OfNo3173wB19GobI9DWuizrDp9uvXwzPZi9u2hFAP
- uhzz8GufGhU22v87FWBvsE5fX3Dd0Z7c/Rb7LEAlstskm7qwyN8oeub2U1x7hWvl/UGn
- AEOA==
-X-Gm-Message-State: APjAAAWmdnMn/rgjLQbppMOtVoTg5nDgXLH6V7Ums//lHgCR2miL1PY9
- LzRjVTikbwyYw1vodYGhb3y7WPWrTkOLeNmIm6Zcb8qgjgWeRO35LUT3GEGFH6bJ8Oqq+V6y2ue
- +EiKeR8yTzAs=
-X-Received: by 2002:adf:ce86:: with SMTP id r6mr13492026wrn.57.1570229086638; 
- Fri, 04 Oct 2019 15:44:46 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqwsAa9ackchSntWXVCUfcsUr0VB2fSoQvyo1X6kigbCk17d4WEP9JHBRGdIEYcv+g1uyI8hgA==
-X-Received: by 2002:adf:ce86:: with SMTP id r6mr13492018wrn.57.1570229086410; 
- Fri, 04 Oct 2019 15:44:46 -0700 (PDT)
-Received: from minerva.home ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id a204sm13033256wmh.21.2019.10.04.15.44.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Oct 2019 15:44:45 -0700 (PDT)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: grub-devel@gnu.org
-Cc: Vladimir Serbinenko <phcoder@gmail.com>,
- Daniel Kiper <daniel.kiper@oracle.com>,
- Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH 3/3] Search for specific config files for netboot
-Date: Sat,  5 Oct 2019 00:44:27 +0200
-Message-Id: <20191004224427.22480-4-javierm@redhat.com>
-X-Mailer: git-send-email 2.21.0
-In-Reply-To: <20191004224427.22480-1-javierm@redhat.com>
-References: <20191004224427.22480-1-javierm@redhat.com>
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=YNB0X4W7umOTy2DGcvaZGd3Gzh5HNuuCqRFh84/Bp0s=;
+ b=U37Igjhr1Rsb6gPuxeAyvG9td9j3zpRxi88HXU9RuVH+dBzNYn0VN1R9VoZzJMN0Hk
+ anYUTrz+18F4UqcDhPBWkY+xf0ynT4l0XGHiATqN2vxZF2Yc+GWkC2jvEfB7sfO0TrHE
+ BErALQEaHpcFNBO2si83U0QxirZ28KBMsxCHlVPbz0MIf8tgAWGiGmm6+a7SYILcQPV5
+ NMlhNkgZz0pUh6Yjg+ssuMn/iWWcJ65kLdovYBOkxDTsrFgZkGUPdc2bt7ZlnAEX+u9F
+ 0nSC2M/8sNWtnch42LHM0ROnX2L3g1TPcshTtpVvnhxN2uNh173zx8eI3DJesQMvvZW9
+ TUhw==
+X-Gm-Message-State: APjAAAXO/YIE+usMZ2Qx9kOOmHWq+BoAnOtZQuL8bHwszGGLcRvbQ/wJ
+ Ivtr62dbM+8kSU/EmpaCuEcNB7yHL9uGGZ0uA5jXvg==
+X-Google-Smtp-Source: APXvYqyTBP4hkoFcbRMYIb4Xei/gtXSHPc4XU7CXO9I7JWP2dIOcD8rJcdFHsOSpJhkKiVU8gOvD+sfgR4btQ1ro2sc=
+X-Received: by 2002:a92:1a01:: with SMTP id a1mr18815916ila.265.1570237880497; 
+ Fri, 04 Oct 2019 18:11:20 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 209.132.183.28
+References: <CAOvZ_VjWjfKrK_OYk6jMi-zVG0u9FaGXSqs_f=FqY0KaY=riBA@mail.gmail.com>
+ <20190711131727.upwzxfzsisfwq5wh@tomti.i.net-space.pl>
+ <CAOvZ_VitkYiq98CK1-eMm2=AsTMERXOH491NWNdi0ppOK68H8w@mail.gmail.com>
+ <CAOvZ_ViZf2b4nffOXUqRXdvDCoKEWe0ZK6DdOfmYQfrJVgqZbw@mail.gmail.com>
+In-Reply-To: <CAOvZ_ViZf2b4nffOXUqRXdvDCoKEWe0ZK6DdOfmYQfrJVgqZbw@mail.gmail.com>
+From: Jason Kushmaul <jasonkushmaul@gmail.com>
+Date: Fri, 4 Oct 2019 21:11:09 -0400
+Message-ID: <CAOvZ_ViMvX_+jE_CYGZP90KVE18XbN6-aokVU26F0jV0gr7gQQ@mail.gmail.com>
+Subject: [PATCH] cryptodisk: add luks_recover_key attempts option
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2607:f8b0:4864:20::d36
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -71,212 +66,396 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Oct 2019 22:44:52 -0000
+X-List-Received-Date: Sat, 05 Oct 2019 01:11:26 -0000
 
-From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+Hello,
 
-This patch implements a search for a specific configuration when the conf=
-ig
-file is on a remoteserver. It uses the following order:
-   1) DHCP client UUID option.
-   2) MAC address (in lower case hexadecimal with dash separators);
-   3) IP (in upper case hexadecimal) or IPv6;
-   4) The original grub.cfg file.
+Daniel or other reviewer,
 
-This procedure is similar to what is used by pxelinux and yaboot:
-http://www.syslinux.org/wiki/index.php/PXELINUX#config
+I was hoping to get a review for my accessibility patch offering motor
+impaired individuals more access to full disk encrypted disks, by
+allowing a configurable retry option.
 
-Fixes: https://bugzilla.redhat.com/show_bug.cgi?id=3D873406
+I've addressed the review items from before from Daniel
 
-Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+From d135f9f6b7d1503f551e8cced9ffe43a30af31d3 Mon Sep 17 00:00:00 2001
+From: "Jason J. Kushmaul" <jasonkushmaul@gmail.com>
+Date: Sat, 20 Jul 2019 17:03:01 -0400
+Subject: [PATCH] cryptodisk: add luks_recover_key attempts option
 
+Those with motor impairments have a barrier preventing
+them from enjoying LUKS full disk encryption with
+strong passphrases due to no retry behavior.
+
+This patch adds an accessibility configuration where
+one may configure an arbitrary number of attempts
+via the "-t" option.
+
+Existing users will observe the original behavior
+with a default of 1 attempt.
+
+Reported-by: Jason J. Kushmaul <jasonkushmaul@gmail.com>
+Signed-off-by: Daniel Kiper <dkiper@net-space.pl>
 ---
+ docs/grub.texi                   | 10 +++++++--
+ grub-core/disk/cryptodisk.c      | 18 ++++++++++++++--
+ grub-core/disk/luks.c            | 36 +++++++++++++++++++++++++-------
+ grub-core/osdep/aros/config.c    |  2 ++
+ grub-core/osdep/unix/config.c    |  6 ++++--
+ grub-core/osdep/windows/config.c |  2 ++
+ include/grub/cryptodisk.h        |  1 +
+ include/grub/emu/config.h        |  1 +
+ include/grub/util/misc.h         |  2 ++
+ util/config.c                    | 29 +++++++++++++++++++++++++
+ util/grub-install.c              | 12 +++++------
+ 11 files changed, 100 insertions(+), 19 deletions(-)
 
- grub-core/net/net.c     | 117 ++++++++++++++++++++++++++++++++++++++++
- grub-core/normal/main.c |  17 ++++--
- include/grub/net.h      |   3 ++
- 3 files changed, 133 insertions(+), 4 deletions(-)
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 3d50b16ba..01dc1114c 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -1508,6 +1508,11 @@ check for encrypted disks and generate
+additional commands needed to access
+ them during boot.  Note that in this case unattended boot is not possible
+ because GRUB will wait for passphrase to unlock encrypted container.
 
-diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-index d5d726a315e..6492bb74274 100644
---- a/grub-core/net/net.c
-+++ b/grub-core/net/net.c
-@@ -1735,6 +1735,123 @@ grub_net_restore_hw (void)
-   return GRUB_ERR_NONE;
- }
-=20
-+grub_err_t
-+grub_net_search_configfile (char *config)
-+{
-+  grub_size_t config_len;
-+  char *suffix;
++@item GRUB_CRYPTODISK_ATTEMPTS
++If set, @command{grub-install} will allow the provided number of attempts
++on key recovery.  The default if not present or zero is 1 to match original
++behavior.  Currently only support with LUKS cryptodisks.
 +
-+  auto int search_through (grub_size_t num_tries, grub_size_t slice_size=
-);
-+  int search_through (grub_size_t num_tries, grub_size_t slice_size)
-+  {
-+    while (num_tries-- > 0)
-+      {
-+        grub_dprintf ("net", "attempt to fetch config %s\n", config);
-+
-+        grub_file_t file;
-+        file =3D grub_file_open (config, GRUB_FILE_TYPE_CONFIG);
-+
-+        if (file)
-+          {
-+            grub_file_close (file);
-+            return 0;
-+          }
-+        else
-+          {
-+            if (grub_errno =3D=3D GRUB_ERR_IO)
-+              grub_errno =3D GRUB_ERR_NONE;
-+          }
-+
-+        if (grub_strlen (suffix) < slice_size)
-+          break;
-+
-+        config[grub_strlen (config) - slice_size] =3D '\0';
-+      }
-+
-+    return 1;
-+  }
-+
-+  config_len =3D grub_strlen (config);
-+  config[config_len] =3D '-';
-+  suffix =3D config + config_len + 1;
-+
-+  struct grub_net_network_level_interface *inf;
-+  FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
+ @item GRUB_INIT_TUNE
+ Play a tune on the speaker when GRUB starts.  This is particularly useful
+ for users unable to see the screen.  The value of this option is passed
+@@ -4195,12 +4200,13 @@ Alias for @code{hashsum --hash crc32 arg
+@dots{}}. See command @command{hashsum}
+ @node cryptomount
+ @subsection cryptomount
+
+-@deffn Command cryptomount device|@option{-u} uuid|@option{-a}|@option{-b}
++@deffn Command cryptomount [@option{-t} tries] device|@option{-u}
+uuid|@option{-a}|@option{-b}
+ Setup access to encrypted device. If necessary, passphrase
+ is requested interactively. Option @var{device} configures specific grub device
+ (@pxref{Naming convention}); option @option{-u} @var{uuid} configures device
+ with specified @var{uuid}; option @option{-a} configures all detected encrypted
+-devices; option @option{-b} configures all geli containers that have
+boot flag set.
++devices; option @option{-b} configures all geli containers that have
+boot flag set;
++option @option{-t}, LUKS only, configures passphrase retry attempts,
+defaulting to 1.
+
+ GRUB suports devices encrypted using LUKS and geli. Note that
+necessary modules (@var{luks} and @var{geli}) have to be loaded
+manually before this command can
+ be used.
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index 5037768fc..a3f0fa44d 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -33,6 +33,7 @@
+
+ GRUB_MOD_LICENSE ("GPLv3+");
+
++unsigned long max_attempts;
+ grub_cryptodisk_dev_t grub_cryptodisk_list;
+
+ static const struct grub_arg_option options[] =
+@@ -41,6 +42,7 @@ static const struct grub_arg_option options[] =
+     /* TRANSLATORS: It's still restricted to cryptodisks only.  */
+     {"all", 'a', 0, N_("Mount all."), 0, 0},
+     {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
++    {"tries", 't', 0, N_("Max passphrase attempts."), 0, GRUB_KEY_ARG},
+     {0, 0, 0, 0, 0, 0}
+   };
+
+@@ -934,6 +936,18 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt,
+int argc, char **args)
+   if (argc < 1 && !state[1].set && !state[2].set)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, "device name required");
+
++  /* Default to original behavior of 1 attempt */
++  max_attempts = 1;
++  if (state[3].set)
 +    {
-+      /* By the Client UUID. */
-+
-+      char client_uuid_var[sizeof ("net_") + grub_strlen (inf->name) +
-+                           sizeof ("_clientuuid") + 1];
-+      grub_snprintf (client_uuid_var, sizeof (client_uuid_var),
-+                     "net_%s_clientuuid", inf->name);
-+
-+      const char *client_uuid;
-+      client_uuid =3D grub_env_get (client_uuid_var);
-+
-+      if (client_uuid)
-+        {
-+          grub_strcpy (suffix, client_uuid);
-+          if (search_through (1, 0) =3D=3D 0) return GRUB_ERR_NONE;
-+        }
-+
-+      /* By the MAC address. */
-+
-+      /* Add ethernet type */
-+      grub_strcpy (suffix, "01-");
-+
-+      grub_net_hwaddr_to_str (&inf->hwaddress, suffix + 3);
-+
-+      char *ptr;
-+      for (ptr =3D suffix; *ptr; ptr++)
-+        if (*ptr =3D=3D ':')
-+          *ptr =3D '-';
-+
-+      if (search_through (1, 0) =3D=3D 0) return GRUB_ERR_NONE;
-+
-+      /* By IP address */
-+
-+      switch ((&inf->address)->type)
-+        {
-+        case GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4:
-+          {
-+            grub_uint32_t n =3D grub_be_to_cpu32 ((&inf->address)->ipv4)=
-;
-+            grub_snprintf (suffix, GRUB_NET_MAX_STR_ADDR_LEN, "%02X%02X%=
-02X%02X", \
-+                           ((n >> 24) & 0xff), ((n >> 16) & 0xff),      =
-\
-+                           ((n >> 8) & 0xff), ((n >> 0) & 0xff));
-+
-+            if (search_through (8, 1) =3D=3D 0) return GRUB_ERR_NONE;
-+            break;
-+          }
-+        case GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6:
-+          {
-+            char buf[GRUB_NET_MAX_STR_ADDR_LEN];
-+            struct grub_net_network_level_address base;
-+            base.type =3D GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
-+            grub_memcpy (&base.ipv6, ((&inf->address)->ipv6), 16);
-+            grub_net_addr_to_str (&base, buf);
-+
-+            for (ptr =3D buf; *ptr; ptr++)
-+              if (*ptr =3D=3D ':')
-+                *ptr =3D '-';
-+
-+            grub_snprintf (suffix, GRUB_NET_MAX_STR_ADDR_LEN, "%s", buf)=
-;
-+            if (search_through (1, 0) =3D=3D 0) return GRUB_ERR_NONE;
-+            break;
-+          }
-+        case GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV:
-+          return grub_error (GRUB_ERR_BUG, "shouldn't reach here");
-+        default:
-+          return grub_error (GRUB_ERR_BUG,
-+                             "unsupported address type %d", (&inf->addre=
-ss)->type);
-+        }
++      const char *max_attempts_str = state[3].arg;
++      if (max_attempts_str)
++        max_attempts = grub_strtoul (max_attempts_str, NULL, 10);
 +    }
 +
-+  /* Remove the remaining minus sign at the end. */
-+  config[config_len] =3D '\0';
++  if (max_attempts == 0)
++    max_attempts = 1;
 +
-+  return GRUB_ERR_NONE;
+   have_it = 0;
+   if (state[0].set)
+     {
+@@ -1141,8 +1155,8 @@ GRUB_MOD_INIT (cryptodisk)
+ {
+   grub_disk_dev_register (&grub_cryptodisk_dev);
+   cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount, 0,
+-                  N_("SOURCE|-u UUID|-a|-b"),
+-                  N_("Mount a crypto device."), options);
++                              N_("[-t TRIES]SOURCE|-u UUID|-a|-b"),
++                              N_("Mount a crypto device."), options);
+   grub_procfs_register ("luks_script", &luks_script);
+ }
+
+diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
+index 86c50c612..b7c9d72ec 100644
+--- a/grub-core/disk/luks.c
++++ b/grub-core/disk/luks.c
+@@ -308,10 +308,10 @@ configure_ciphers (grub_disk_t disk, const char
+*check_uuid,
+ }
+
+ static grub_err_t
+-luks_recover_key (grub_disk_t source,
+-          grub_cryptodisk_t dev)
++luks_recover_key_attempt (grub_disk_t source,
++                          grub_cryptodisk_t dev,
++                          struct grub_luks_phdr header)
+ {
+-  struct grub_luks_phdr header;
+   grub_size_t keysize;
+   grub_uint8_t *split_key = NULL;
+   char passphrase[MAX_PASSPHRASE] = "";
+@@ -322,10 +322,6 @@ luks_recover_key (grub_disk_t source,
+   grub_size_t max_stripes = 1;
+   char *tmp;
+
+-  err = grub_disk_read (source, 0, 0, sizeof (header), &header);
+-  if (err)
+-    return err;
+-
+   grub_puts_ (N_("Attempting to decrypt master key..."));
+   keysize = grub_be_to_cpu32 (header.keyBytes);
+   if (keysize > GRUB_CRYPTODISK_MAX_KEYLEN)
+@@ -467,6 +463,32 @@ luks_recover_key (grub_disk_t source,
+   return GRUB_ACCESS_DENIED;
+ }
+
++static grub_err_t
++luks_recover_key (grub_disk_t source,
++                  grub_cryptodisk_t dev)
++{
++    grub_err_t err;
++    struct grub_luks_phdr header;
++    unsigned long i;
++
++    err = grub_disk_read (source, 0, 0, sizeof (header), &header);
++    if (err)
++        return err;
++
++    err = GRUB_ERR_FILE_NOT_FOUND;
++    for (i  = 0; i < max_attempts; i++)
++      {
++        /* clear last failed attempt which assigns
++            grub_errno = GRUB_ERR_ACCESS_DENIED.
++           if the last attempt fails, grub_errno is not reset. */
++        grub_errno = GRUB_ERR_NONE;
++        err = luks_recover_key_attempt(source, dev, header);
++        if (err != GRUB_ERR_ACCESS_DENIED)
++            break;
++      }
++    return err;
 +}
 +
- static struct grub_preboot *fini_hnd;
-=20
- static grub_command_t cmd_addaddr, cmd_deladdr, cmd_addroute, cmd_delrou=
-te;
-diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-index 1b03dfd57b9..62ad546f4f7 100644
---- a/grub-core/normal/main.c
-+++ b/grub-core/normal/main.c
-@@ -323,10 +323,19 @@ grub_cmd_normal (struct grub_command *cmd __attribu=
-te__ ((unused)),
-=20
-       prefix =3D grub_env_get ("prefix");
-       if (prefix)
--	{
--	  config =3D grub_xasprintf ("%s/grub.cfg", prefix);
--	  if (! config)
--	    goto quit;
-+        {
-+          grub_size_t config_len;
-+          config_len =3D grub_strlen (prefix) +
-+                      sizeof ("/grub.cfg-XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXX=
-XXXXX");
-+          config =3D grub_malloc (config_len);
-+
-+          if (! config)
-+            goto quit;
-+
-+          grub_snprintf (config, config_len, "%s/grub.cfg", prefix);
-+
-+          if (grub_strncmp (prefix + 1, "tftp", sizeof ("tftp") - 1) =3D=
-=3D 0)
-+            grub_net_search_configfile (config);
-=20
- 	  grub_enter_normal_mode (config);
- 	  grub_free (config);
-diff --git a/include/grub/net.h b/include/grub/net.h
-index 556c54e579f..ff6d347f7da 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -578,4 +578,7 @@ extern char *grub_net_default_server;
-=20
- #define VLANTAG_IDENTIFIER 0x8100
-=20
-+grub_err_t
-+grub_net_search_configfile (char *config);
-+
- #endif /* ! GRUB_NET_HEADER */
---=20
-2.21.0
+ struct grub_cryptodisk_dev luks_crypto = {
+   .scan = configure_ciphers,
+   .recover_key = luks_recover_key
+diff --git a/grub-core/osdep/aros/config.c b/grub-core/osdep/aros/config.c
+index c82d0ea8e..2bd23951e 100644
+--- a/grub-core/osdep/aros/config.c
++++ b/grub-core/osdep/aros/config.c
+@@ -74,6 +74,8 @@ grub_util_load_config (struct grub_util_config *cfg)
+   if (v && v[0] == 'y' && v[1] == '\0')
+     cfg->is_cryptodisk_enabled = 1;
 
++  cfg->cryptodisk_attempts =
+grub_util_strtoul_with_default(getenv("GRUB_CRYPTODISK_ATTEMPTS"), 1);
++
+   v = getenv ("GRUB_DISTRIBUTOR");
+   if (v)
+     cfg->grub_distributor = xstrdup (v);
+diff --git a/grub-core/osdep/unix/config.c b/grub-core/osdep/unix/config.c
+index 65effa9f3..00ca5c854 100644
+--- a/grub-core/osdep/unix/config.c
++++ b/grub-core/osdep/unix/config.c
+@@ -78,6 +78,8 @@ grub_util_load_config (struct grub_util_config *cfg)
+   if (v && v[0] == 'y' && v[1] == '\0')
+     cfg->is_cryptodisk_enabled = 1;
+
++  cfg->cryptodisk_attempts =
+grub_util_strtoul_with_default(getenv("GRUB_CRYPTODISK_ATTEMPTS"), 1);
++
+   v = getenv ("GRUB_DISTRIBUTOR");
+   if (v)
+     cfg->grub_distributor = xstrdup (v);
+@@ -105,8 +107,8 @@ grub_util_load_config (struct grub_util_config *cfg)
+       *ptr++ = *iptr;
+     }
+
+-  strcpy (ptr, "'; printf
+\"GRUB_ENABLE_CRYPTODISK=%s\\nGRUB_DISTRIBUTOR=%s\\n\" "
+-      "\"$GRUB_ENABLE_CRYPTODISK\" \"$GRUB_DISTRIBUTOR\"");
++  strcpy (ptr, "'; printf
+\"GRUB_CRYPTODISK_ATTEMPTS=%s\\nGRUB_ENABLE_CRYPTODISK=%s\\nGRUB_DISTRIBUTOR=%s\\n\"
+"
++  "\"$GRUB_CRYPTODISK_ATTEMPTS\" \"$GRUB_ENABLE_CRYPTODISK\"
+\"$GRUB_DISTRIBUTOR\"");
+
+   argv[2] = script;
+   argv[3] = '\0';
+diff --git a/grub-core/osdep/windows/config.c b/grub-core/osdep/windows/config.c
+index 928ab1a49..765e1b7fb 100644
+--- a/grub-core/osdep/windows/config.c
++++ b/grub-core/osdep/windows/config.c
+@@ -41,6 +41,8 @@ grub_util_load_config (struct grub_util_config *cfg)
+   if (v && v[0] == 'y' && v[1] == '\0')
+     cfg->is_cryptodisk_enabled = 1;
+
++  cfg->cryptodisk_attempts =
+grub_util_strtoul_with_default(getenv("GRUB_CRYPTODISK_ATTEMPTS"), 1);
++
+   v = getenv ("GRUB_DISTRIBUTOR");
+   if (v)
+     cfg->grub_distributor = xstrdup (v);
+diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+index 32f564ae0..5ad759a70 100644
+--- a/include/grub/cryptodisk.h
++++ b/include/grub/cryptodisk.h
+@@ -112,6 +112,7 @@ struct grub_cryptodisk_dev
+ };
+ typedef struct grub_cryptodisk_dev *grub_cryptodisk_dev_t;
+
++extern unsigned long EXPORT_VAR (max_attempts);
+ extern grub_cryptodisk_dev_t EXPORT_VAR (grub_cryptodisk_list);
+
+ #ifndef GRUB_LST_GENERATOR
+diff --git a/include/grub/emu/config.h b/include/grub/emu/config.h
+index 875d5896c..7b5563378 100644
+--- a/include/grub/emu/config.h
++++ b/include/grub/emu/config.h
+@@ -37,6 +37,7 @@ struct grub_util_config
+ {
+   int is_cryptodisk_enabled;
+   char *grub_distributor;
++  unsigned long cryptodisk_attempts;
+ };
+
+ void
+diff --git a/include/grub/util/misc.h b/include/grub/util/misc.h
+index e9e0a6724..dd51f3956 100644
+--- a/include/grub/util/misc.h
++++ b/include/grub/util/misc.h
+@@ -49,4 +49,6 @@ void grub_util_host_init (int *argc, char ***argv);
+
+ int grub_qsort_strcmp (const void *, const void *);
+
++unsigned long grub_util_strtoul_with_default(const char *str,
+unsigned long def);
++
+ #endif /* ! GRUB_UTIL_MISC_HEADER */
+diff --git a/util/config.c b/util/config.c
+index ebcdd8f5e..ed8b8357a 100644
+--- a/util/config.c
++++ b/util/config.c
+@@ -23,6 +23,27 @@
+ #include <grub/emu/config.h>
+ #include <grub/util/misc.h>
+
++unsigned long
++grub_util_strtoul_with_default(const char *str, unsigned long def)
++{
++    unsigned long result = 0;
++
++    if (str)
++      {
++        /* avoid grub_errno=GRUB_ERR_BAD_NUMBER in grub_strtoul on empty */
++        while (grub_isspace (*str))
++            str++;
++        if (*str != '\0')
++            result = grub_strtoul(str, NULL, 10);
++      }
++
++    if (result == 0)
++        result = def;
++
++    return result;
++}
++
++
+ void
+ grub_util_parse_config (FILE *f, struct grub_util_config *cfg, int simple)
+ {
+@@ -32,6 +53,14 @@ grub_util_parse_config (FILE *f, struct
+grub_util_config *cfg, int simple)
+     {
+       const char *ptr;
+       for (ptr = buffer; *ptr && grub_isspace (*ptr); ptr++);
++      if (grub_strncmp (ptr, "GRUB_CRYPTODISK_ATTEMPTS=",
++            sizeof ("GRUB_CRYPTODISK_ATTEMPTS=") - 1) == 0)
++        {
++          ptr += sizeof ("GRUB_CRYPTODISK_ATTEMPTS=") - 1;
++          cfg->cryptodisk_attempts = grub_util_strtoul_with_default(ptr, 1);
++          continue;
++        }
++
+       if (grub_strncmp (ptr, "GRUB_ENABLE_CRYPTODISK=",
+             sizeof ("GRUB_ENABLE_CRYPTODISK=") - 1) == 0)
+     {
+diff --git a/util/grub-install.c b/util/grub-install.c
+index 8a55ad4b8..081fcc446 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -509,7 +509,7 @@ have_bootdev (enum grub_install_plat pl)
+ }
+
+ static void
+-probe_cryptodisk_uuid (grub_disk_t disk)
++probe_cryptodisk_uuid (grub_disk_t disk, unsigned attempts)
+ {
+   grub_disk_memberlist_t list = NULL, tmp;
+
+@@ -520,7 +520,7 @@ probe_cryptodisk_uuid (grub_disk_t disk)
+     }
+   while (list)
+     {
+-      probe_cryptodisk_uuid (list->disk);
++      probe_cryptodisk_uuid (list->disk, attempts);
+       tmp = list->next;
+       free (list);
+       list = tmp;
+@@ -532,8 +532,8 @@ probe_cryptodisk_uuid (grub_disk_t disk)
+     load_cfg_f = grub_util_fopen (load_cfg, "wb");
+       have_load_cfg = 1;
+
+-      fprintf (load_cfg_f, "cryptomount -u %s\n",
+-          uuid);
++      fprintf (load_cfg_f, "cryptomount -u %s -t %u\n",
++               uuid, attempts);
+     }
+ }
+
+@@ -1531,7 +1531,7 @@ main (int argc, char *argv[])
+       if (config.is_cryptodisk_enabled)
+     {
+       if (grub_dev->disk)
+-        probe_cryptodisk_uuid (grub_dev->disk);
++        probe_cryptodisk_uuid (grub_dev->disk, config.cryptodisk_attempts);
+
+       for (curdrive = grub_drives + 1; *curdrive; curdrive++)
+         {
+@@ -1539,7 +1539,7 @@ main (int argc, char *argv[])
+           if (!dev)
+         continue;
+           if (dev->disk)
+-        probe_cryptodisk_uuid (dev->disk);
++        probe_cryptodisk_uuid (dev->disk, config.cryptodisk_attempts);
+           grub_device_close (dev);
+         }
+     }
+-- 
+2.22.0
 
