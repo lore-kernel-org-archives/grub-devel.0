@@ -1,40 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iKOPg-00052G-Ma
-	for mharc-grub-devel@gnu.org; Tue, 15 Oct 2019 11:07:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44072)
+	id 1iKOPh-00054i-FV
+	for mharc-grub-devel@gnu.org; Tue, 15 Oct 2019 11:07:05 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44086)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iKOPd-0004yo-Vs
+ (envelope-from <dkiper@net-space.pl>) id 1iKOPe-0004zD-Ns
  for grub-devel@gnu.org; Tue, 15 Oct 2019 11:07:03 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iKOPc-0005Xv-L5
- for grub-devel@gnu.org; Tue, 15 Oct 2019 11:07:01 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1iKOPd-0005Z8-LL
+ for grub-devel@gnu.org; Tue, 15 Oct 2019 11:07:02 -0400
 Received: from dibed.net-space.pl ([84.10.22.86]:42686)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iKOPc-0005X5-A7
- for grub-devel@gnu.org; Tue, 15 Oct 2019 11:07:00 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52198 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iKOPd-0005X5-8C
+ for grub-devel@gnu.org; Tue, 15 Oct 2019 11:07:01 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52210 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1928521AbfJOO0t (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 15 Oct 2019 16:26:49 +0200
+ id S1928608AbfJOOhK (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 15 Oct 2019 16:37:10 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 15 Oct 2019 16:26:47 +0200
+Date: Tue, 15 Oct 2019 16:37:08 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Steve McIntyre <steve@einval.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Vladimir Serbinenko <phcoder@gmail.com>,
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: grub-devel@gnu.org, Vladimir Serbinenko <phcoder@gmail.com>,
  Daniel Kiper <daniel.kiper@oracle.com>,
- Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: Re: [PATCH 2/3] Add %X option to printf functions
-Message-ID: <20191015142647.y27plmamlosyc2qa@tomti.i.net-space.pl>
+ Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+Subject: Re: [PATCH 0/3] Search for specific config files using UUID, MAC and
+ IP
+Message-ID: <20191015143708.6ntmcbglxno7aiur@tomti.i.net-space.pl>
 References: <20191004224427.22480-1-javierm@redhat.com>
- <20191004224427.22480-3-javierm@redhat.com>
- <20191005014716.GV5783@tack.einval.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20191005014716.GV5783@tack.einval.com>
+In-Reply-To: <20191004224427.22480-1-javierm@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -52,80 +49,29 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 15 Oct 2019 15:07:03 -0000
 
-On Sat, Oct 05, 2019 at 02:47:23AM +0100, Steve McIntyre wrote:
-> On Sat, Oct 05, 2019 at 12:44:26AM +0200, Javier Martinez Canillas wrote:
-> >From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
-> >
-> >The printf(3) function has support for the %X format specifier, to output
-> >an unsigned hexadecimal integer in uppercase.
-> >
-> >This can be achived in GRUB using the %x format specifier in grub_printf()
-> >and calling grub_toupper(), but it is more convenient if there is support
-> >for %X in grub_printf().
-> >
-> >Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
-> >Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> >---
-> >
-> > grub-core/kern/misc.c | 7 +++++--
-> > 1 file changed, 5 insertions(+), 2 deletions(-)
-> >
-> >diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-> >index 3b633d51f4c..76e7fb22872 100644
-> >--- a/grub-core/kern/misc.c
-> >+++ b/grub-core/kern/misc.c
-> >@@ -588,7 +588,7 @@ grub_divmod64 (grub_uint64_t n, grub_uint64_t d, grub_uint64_t *r)
-> > static inline char *
-> > grub_lltoa (char *str, int c, unsigned long long n)
-> > {
-> >-  unsigned base = (c == 'x') ? 16 : 10;
-> >+  unsigned base = ((c == 'x') || (c == 'X')) ? 16 : 10;
-> >   char *p;
-> >
-> >   if ((long long) n < 0 && c == 'd')
-> >@@ -603,7 +603,7 @@ grub_lltoa (char *str, int c, unsigned long long n)
-> >     do
-> >       {
-> > 	unsigned d = (unsigned) (n & 0xf);
-> >-	*p++ = (d > 9) ? d + 'a' - 10 : d + '0';
-> >+	*p++ = (d > 9) ? d + ((c == 'x') ? 'a' : 'A') - 10 : d + '0';
-> >       }
-> >     while (n >>= 4);
-> >   else
-> >@@ -676,6 +676,7 @@ parse_printf_args (const char *fmt0, struct printf_args *args,
-> > 	{
-> > 	case 'p':
-> > 	case 'x':
-> >+	case 'X':
-> > 	case 'u':
-> > 	case 'd':
-> > 	case 'c':
-> >@@ -762,6 +763,7 @@ parse_printf_args (const char *fmt0, struct printf_args *args,
-> >       switch (c)
-> > 	{
-> > 	case 'x':
-> >+	case 'X':
-> > 	case 'u':
-> > 	  args->ptr[curn].type = UNSIGNED_INT + longfmt;
-> > 	  break;
-> >@@ -900,6 +902,7 @@ grub_vsnprintf_real (char *str, grub_size_t max_len, const char *fmt0,
-> > 	  c = 'x';
-> > 	  /* Fall through. */
-> > 	case 'x':
-> >+	case 'X':
-> > 	case 'u':
-> > 	case 'd':
-> > 	  {
+On Sat, Oct 05, 2019 at 12:44:24AM +0200, Javier Martinez Canillas wrote:
+> Hello,
 >
-> Ummm, isn't this exactly the same patch that Colin Watson proposed and
-> I reviewed back in March, as part of his changeset for UEFI?
+> This series contains some patches that have been carried in Fedora (and
+> other distros) for a long time. It allows to fetch GRUB configurations
+> that are customized for each machine by using the client UUID, MAC and
+> IP addresses as suffixes for the grub.cfg file.
 >
-> https://lists.gnu.org/archive/html/grub-devel/2019-03/msg00121.html
+> This procedure is similar to what is used by pxelinux and yaboot:
+> http://www.syslinux.org/wiki/index.php/PXELINUX#config
 >
-> Oh, that never got applied. :-(
+> Patch #1 sets net_<interface>_client{id,uuid} environment variables by
+> using the DHCP client ID and UUID options if these are found.
+>
+> Patch #2 adds a %X format specifier to make the grub_printf() function
+> more similar to printf() and not require to use %x plus grub_toupper().
+>
+> Finally Patch #3 adds the support to fetch the config files using the
+> UUID, MAC and IP as suffixes. If these aren't found, the default GRUB
+> config filename is used as a fallback.
 
-Well, IIRC because the whole patch series was not taken... :-(((
-I hope that this time we will take it.
+Except some nitpicks LGTM. You can repost the patch series or I can
+fix these minor things before applying.
 
 Daniel
 
