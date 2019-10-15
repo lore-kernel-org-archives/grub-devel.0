@@ -1,48 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iJHeg-0002Aj-S8
-	for mharc-grub-devel@gnu.org; Sat, 12 Oct 2019 09:41:59 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34739)
+	id 1iKLPI-0000l5-DB
+	for mharc-grub-devel@gnu.org; Tue, 15 Oct 2019 07:54:28 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33399)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <eric@metricspace.net>) id 1iJHee-000288-P4
- for grub-devel@gnu.org; Sat, 12 Oct 2019 09:41:57 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1iKLPG-0000ky-3s
+ for grub-devel@gnu.org; Tue, 15 Oct 2019 07:54:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <eric@metricspace.net>) id 1iJHed-0004w9-Oi
- for grub-devel@gnu.org; Sat, 12 Oct 2019 09:41:56 -0400
-Received: from static-108-31-38-18.washdc.fios.verizon.net
- ([108.31.38.18]:31581 helo=mail.metricspace.net)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <eric@metricspace.net>) id 1iJHed-0004w1-Kc
- for grub-devel@gnu.org; Sat, 12 Oct 2019 09:41:55 -0400
-Received: from [IPv6:2001:470:1f11:617:3210:b3ff:fe77:ca3f] (unknown
- [IPv6:2001:470:1f11:617:3210:b3ff:fe77:ca3f])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (Client did not present a certificate)
- (Authenticated sender: eric)
- by mail.metricspace.net (Postfix) with ESMTPSA id C1779DF28
- for <grub-devel@gnu.org>; Sat, 12 Oct 2019 13:41:54 +0000 (UTC)
-To: The development of GNU GRUB <grub-devel@gnu.org>
-From: Eric McCorkle <eric@metricspace.net>
-Autocrypt: addr=eric@metricspace.net; prefer-encrypt=mutual; keydata=
- mDMEXMXabRYJKwYBBAHaRw8BAQdAJ2yzSUUR7u7H/bLAFOzhPII7vvJ45zQeB60TxyCoio20
- JEVyaWMgTWNDb3JrbGUgPGVyaWNAbWV0cmljc3BhY2UubmV0PoiWBBMWCAA+FiEEG/v8wt9b
- D9+AxsV/6Y4m2LfgVbIFAlzF2m0CGwMFCQHhM4AFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AA
- CgkQ6Y4m2LfgVbJ9mwD/YpSeQ5F9gpvKFS5Bs5w1Bw7zTOfO7zJQrh9NzDbWtd0BAOSGr/i5
- zJer2pAjwambsyU0bhgHNy9IDQ7AGnidIyMHuDgEXMXabRIKKwYBBAGXVQEFAQEHQEBwYuBK
- iJPJEDtS6hbLgcDSUSbfUNA2rGp3TJ1G+7EqAwEIB4h+BBgWCAAmFiEEG/v8wt9bD9+AxsV/
- 6Y4m2LfgVbIFAlzF2m0CGwwFCQHhM4AACgkQ6Y4m2LfgVbJ2kwEAlJj1z3zRJm3mmi6N81by
- nuwAxk3qcKa67WX2/F3C4soA/iwVuPMnx5RWaoX3i2eKXVNzNwzvTFfeGKxfQBOzMocM
-Subject: FreeBSD support
-Message-ID: <9fba1095-3b4e-e1d4-33cd-04655833ea91@metricspace.net>
-Date: Sat, 12 Oct 2019 09:41:50 -0400
-User-Agent: Mozilla/5.0 (X11; FreeBSD amd64; rv:68.0) Gecko/20100101
- Thunderbird/68.0
+ (envelope-from <dkiper@net-space.pl>) id 1iKLPF-0001TO-1X
+ for grub-devel@gnu.org; Tue, 15 Oct 2019 07:54:26 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:42475)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iKLPE-0001RO-N1
+ for grub-devel@gnu.org; Tue, 15 Oct 2019 07:54:24 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52058 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1928274AbfJOLyS (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 15 Oct 2019 13:54:18 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Tue, 15 Oct 2019 13:54:15 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Michael Bideau <mica.devel@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] at_keyboard: fix unreliable key presses
+Message-ID: <20191015115415.xfhuckiliguizp5p@tomti.i.net-space.pl>
+References: <20191002214810.21347-1-mica.devel@gmail.com>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="JQ6XngJpUbdNMFyNFy4hcgX5V54vGjG4t"
-X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
-X-Received-From: 108.31.38.18
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20191002214810.21347-1-mica.devel@gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -54,71 +44,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 12 Oct 2019 13:41:57 -0000
+X-List-Received-Date: Tue, 15 Oct 2019 11:54:27 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---JQ6XngJpUbdNMFyNFy4hcgX5V54vGjG4t
-Content-Type: multipart/mixed; boundary="AX95D8tDulEdgWEayjjwHQYAdhsxU6jCc";
- protected-headers="v1"
-From: Eric McCorkle <eric@metricspace.net>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <9fba1095-3b4e-e1d4-33cd-04655833ea91@metricspace.net>
-Subject: FreeBSD support
+On Wed, Oct 02, 2019 at 11:48:10PM +0200, Michael Bideau wrote:
+> This patch fixes an issue that prevented the 'at_keyboard' module to work (for me).
+>
+> The cause is a bad/wrong return value in the function 'grub_at_keyboard_getkey()' in file 'grub-core/term/at_keyboard.c' at line 237.
+>
+> My symptoms were to have an unresponsive keyboard: keys needed to be pressed 10x and more to
+> effectively be printed, sometimes generating multiple key presses (after 1 or 2 sec of no printing).
+> Very problematic for typing passphrase in early stage (with GRUB_ENABLE_CRYPTODISK).
+> When switching to 'console' terminal input, keyboard works perfectly.
+> It also worked great with grub 2.02 packaged by Debian (2.02+dfsg1-20).
+> It was not an output issue, but an input one.
+>
+> I've managed to analyse the issue and found where it came from: the following commit:
+> ///////// commit /////////
+> Commit: 216950a4eea1a1ead1c28eaca94e34ea2ef2ad19
+> Author: Vladimir Serbinenko <phcoder@gmail.com>
+> Date: Mon May 8 21:41:22 2017 +0200
+>
+> at_keyboard: Split protocol from controller code.
+>
+> On vexpress controller is different but protocol is the same, so reuse the code.
+> ///////// end of commit /////////
+>
+> 3 lines where moved from the function 'fetch_key()' in file 'grub-core/term/at_keyboard.c', to the begining of function 'grub_at_keyboard_getkey()' (same file).
+> But returning '-1' made sense when in function 'fetch_key()' but not anymore in function 'grub_at_keyboard_getkey()', which should return 'GRUB_TERM_NO_KEY'.
+>
+> I think it was just an incomplete cut-paste, missing a small manual correction.
+> Better fix it.
 
---AX95D8tDulEdgWEayjjwHQYAdhsxU6jCc
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
+Missing SOB. I can add it in behalf of you if it is not a problem
+for you. And I will tweak a commit message a bit before committing.
+Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-Hi all,
-
-I finally got a chance to resume work on FreeBSD support recently.
-Here's where things are:
-
-* I can boot on an EFI platform, however, the efifb driver never turns
-the screen on, so the screen is blank until the X11 DRM driver takes
-over (I know why this is, see below)
-
-* grub_install doesn't properly detect what modules to link into the
-image, so you have to manually tell it to load whatever you need to
-detect the filesystem (ex: zfs, ufs, bsd, etc)
-
-
-Other than that, everything is fine as far as I can tell.
-
-As for the screen issue, it comes down to a change that I'm looking into
-making.  The FreeBSD kernel has the ability to send data into the kernel
-using what amounts to synthetic loadable modules.  It creates ELF images
-containing the data synthetically in memory.
-
-This capacity is used in two ways with an EFI boot: to send EFI terminal
-data to the efifb driver, and to pass keys from the loader to the
-kernel.  The latter is only used for GELI for now, with the older
-environment variable method being supported but deprecated.  The EFI
-terminal data used to be send in via environment variables, but that was
-replaced with the synthetic modules method.
-
-So basically, I need to implement the synthetic modules functionality in
-GRUB, assuming it already doesn't exist.
-
-As for the grub_install problem, I suspect that's just a matter of
-debugging it on FreeBSD.
-
-
---AX95D8tDulEdgWEayjjwHQYAdhsxU6jCc--
-
---JQ6XngJpUbdNMFyNFy4hcgX5V54vGjG4t
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEARYIAB0WIQQb+/zC31sP34DGxX/pjibYt+BVsgUCXaHYIgAKCRDpjibYt+BV
-sonyAQCuGs1m0aV6WHsWJjZNObKSuTR4HVxUEWc16TyPkyQ4WQEArIsVhY2bnNWu
-RH/jLSv+Oe6Mp1BjcVMfcfJWsSPonAk=
-=U8cQ
------END PGP SIGNATURE-----
-
---JQ6XngJpUbdNMFyNFy4hcgX5V54vGjG4t--
+Daniel
 
