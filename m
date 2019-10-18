@@ -1,68 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iLNDL-0004Ya-07
-	for mharc-grub-devel@gnu.org; Fri, 18 Oct 2019 04:02:23 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34610)
+	id 1iLRXJ-0005AN-Ey
+	for mharc-grub-devel@gnu.org; Fri, 18 Oct 2019 08:39:17 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42417)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iLNDA-0004G9-RT
- for grub-devel@gnu.org; Fri, 18 Oct 2019 04:02:18 -0400
+ (envelope-from <javierm@redhat.com>) id 1iLRXH-00058U-Fi
+ for grub-devel@gnu.org; Fri, 18 Oct 2019 08:39:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iLND5-0006tR-RI
- for grub-devel@gnu.org; Fri, 18 Oct 2019 04:02:12 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:34164)
+ (envelope-from <javierm@redhat.com>) id 1iLRXG-0005N3-89
+ for grub-devel@gnu.org; Fri, 18 Oct 2019 08:39:15 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:36260)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iLND5-0006s2-IL
- for grub-devel@gnu.org; Fri, 18 Oct 2019 04:02:07 -0400
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72])
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iLRXG-0005Mt-1I
+ for grub-devel@gnu.org; Fri, 18 Oct 2019 08:39:14 -0400
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70])
  (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
  (No client certificate requested)
- by mx1.redhat.com (Postfix) with ESMTPS id A7E3111A22
- for <grub-devel@gnu.org>; Fri, 18 Oct 2019 08:02:06 +0000 (UTC)
-Received: by mail-wr1-f72.google.com with SMTP id w10so2211187wrl.5
- for <grub-devel@gnu.org>; Fri, 18 Oct 2019 01:02:06 -0700 (PDT)
+ by mx1.redhat.com (Postfix) with ESMTPS id E942383F45
+ for <grub-devel@gnu.org>; Fri, 18 Oct 2019 12:39:12 +0000 (UTC)
+Received: by mail-wr1-f70.google.com with SMTP id e25so2031230wra.9
+ for <grub-devel@gnu.org>; Fri, 18 Oct 2019 05:39:12 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:from:to:cc:references:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=UiU6qhhezBtwIrlOvPcQWjm3kUEaWXg3GgeTqYe+7L8=;
- b=VxMLmb7E9Sy7q4Prsosftm67I/xkfLGYZUZw6jA2v0iKMNP/heWaMovcJGYFfIko7u
- 5ripnW5mmtkx1wOc71BVkkWm3MusL8JeQUS3grl304Ug2fkIQF2NIbxbTcklCb5nWyxx
- 54NjTdrTH+KdafSnZXQPqHn/F5ybythYFzbN1EBaaRmvSFAg3cR0KQKhIzPEe+4EZjP6
- PCequE+ssai7s71xrO4qod1LxH8m5Ys0O9EOcygkBorcUmVWYewm1o5l1oAGoqvddclO
- uAC9BiimnruSNIy1lQlZkBoiNyEBYfCm/7AntBW2xM2VNdr6JWTYgPjOTY6pEmn6Ynys
- EliQ==
-X-Gm-Message-State: APjAAAWvTyp9N9MFMQ8GWhAqObLwM+MHaGMD3YiW+i6Mb5bXrvHJ5SEC
- HKezos96SZbeQYZub5HW0AFbtqdqhkY4POSPJo5qwV3yJ/cm/vM4bfwbukHXf67MXhNM5YC+v/u
- 8157JOn9qxMw=
-X-Received: by 2002:a1c:a651:: with SMTP id p78mr6483730wme.53.1571385725377; 
- Fri, 18 Oct 2019 01:02:05 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqyQ5DGBstph8G1b2UUWHYCJlV/WD/KFnZLIwgB/xm2+KbZE+dtQrHmmX96vK0hkd8xxfnAzQA==
-X-Received: by 2002:a1c:a651:: with SMTP id p78mr6483699wme.53.1571385725106; 
- Fri, 18 Oct 2019 01:02:05 -0700 (PDT)
-Received: from [192.168.1.13] ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id q22sm4264343wmj.5.2019.10.18.01.02.04
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 18 Oct 2019 01:02:04 -0700 (PDT)
-Subject: Re: [PATCH v2] Add GRUB_DISABLE_UUID
+ bh=xm7eJGG+a4xg+CNC8yYYp5atsGWY/hCYEZTsWof6eis=;
+ b=rK7R78hOYdQabobexTmT8sX1cYY5TfEjfbRH2CQnhpMKYQVjkEZd21CVplutSwB5x/
+ ADTgxGeqnhLjBsxqVj7xYZH1fw+cboLpHKobEcUVIT6EE1MjKv1olB6KePZcUARLUQyX
+ bGdEwa2S6SxHUSvKLCflVNof6hzzVZrP0dHWjq60+UhFDcUEAG+ROV7AvQ8RiASZFuCQ
+ oBBNeN20tGknAMqEa5cpPF5pfHDkaqoJmkrIiAsLgwJP3fwqaQPgP1uHtAJv+PjeipXe
+ SdRFa6lhlYKoSE25snReq//RwKu5ImjbDbsrDUeD0E74PtM0EN7MybSAT+OazfviNewW
+ qPXw==
+X-Gm-Message-State: APjAAAV+JXmfMAPzQ8XxlpykvpcuDW75kqhzCZ8y6llzbTO7QQUZokUO
+ /zGA96kGmZFz+nBe5d2F6H05Se5HMgF81vFPTt084ln41JS1X8juHKp4ntdunBkvv5lZcRSlK3o
+ 1b6Tt/k4xHq4=
+X-Received: by 2002:a7b:caa9:: with SMTP id r9mr7081934wml.133.1571402351431; 
+ Fri, 18 Oct 2019 05:39:11 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqzKSDlIl2WlPoFDGq8lKYfoKtwvqEm+X3HIEZTvlXjXo8I3AG3yZj7SpsCCqf8vfJKRlEFODQ==
+X-Received: by 2002:a7b:caa9:: with SMTP id r9mr7081921wml.133.1571402351215; 
+ Fri, 18 Oct 2019 05:39:11 -0700 (PDT)
+Received: from minerva.redhat.com ([90.168.169.92])
+ by smtp.gmail.com with ESMTPSA id n15sm6466917wrw.47.2019.10.18.05.39.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 18 Oct 2019 05:39:10 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
-To: Nicholas Vinson <nvinson234@gmail.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
- Vladimir Serbinenko <phcoder@gmail.com>
-References: <20190930145912.20375-1-javierm@redhat.com>
- <20191002120955.5qkvrjqsnpmmwcyy@tomti.i.net-space.pl>
- <85453966-4f9d-39c0-ccb7-310dfd23d537@gmail.com>
- <422ba861-a9fc-2f0e-751b-b23326491ce9@redhat.com>
-Message-ID: <63f76dbd-4b5b-6e48-c9ff-1deecf341d4c@redhat.com>
-Date: Fri, 18 Oct 2019 10:02:03 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.1.0
+To: grub-devel@gnu.org
+Cc: Hector Marco-Gisbert <hecmargi@upv.es>,
+ Ismael Ripoll-Ripoll <iripoll@disca.upv.es>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Subject: [PATCH] Fix security issue when reading username and password
+Date: Fri, 18 Oct 2019 14:39:01 +0200
+Message-Id: <20191018123901.13945-1-javierm@redhat.com>
+X-Mailer: git-send-email 2.21.0
 MIME-Version: 1.0
-In-Reply-To: <422ba861-a9fc-2f0e-751b-b23326491ce9@redhat.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
 X-Received-From: 209.132.183.28
@@ -77,58 +68,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Oct 2019 08:02:19 -0000
+X-List-Received-Date: Fri, 18 Oct 2019 12:39:16 -0000
 
-Hello Daniel and Nicolas,
+From: Hector Marco-Gisbert <hecmargi@upv.es>
 
-On 10/4/19 12:57 PM, Javier Martinez Canillas wrote:
-> Hello Nicolas,
-> 
-> Thanks a lot for the feedback.
-> 
-> On 10/3/19 4:29 AM, Nicholas Vinson wrote:
-> 
-> [snip]
-> 
->>>>
->>>> +if [ "x${GRUB_DISABLE_UUID}" = "xtrue" ]; then
->>>> +  if [ "x${GRUB_DISABLE_LINUX_UUID}" != "xfalse" ]; then
->>>> +    GRUB_DISABLE_LINUX_UUID="true"
->>>> +  fi
->>>> +  if [ "x${GRUB_DISABLE_LINUX_PARTUUID}" != "xfalse" ]; then
->>>> +    GRUB_DISABLE_LINUX_PARTUUID="true"
->>>> +  fi
->>>> +fi
->>
->> I don't think this logic is exactly consistent with 
->> 51be3372ec8ba07ef68a409956ea0eefa89fe7c5.  That commit assumes any value
->> other than 'true' is false.  It also sets the default values for 
-> 
-> I'm not sure how we could make it more consistent with the mentioned commit
-> while only setting it to 'true' if the user haven't explicitly set the var
-> as Dan asked in the previous version of the patch.
->
+  This patch fixes two integer underflows at:
+    * grub-core/lib/crypto.c
+    * grub-core/normal/auth.c
 
-Any comments on this?
- 
->> GRUB_DISABLE_LINUX_PARTUUID in 10_linux.in and 20_linux_xen.in.
->>
-> 
-> This isn't an issue since that's only when GRUB_DISABLE_LINUX_PARTUUID
-> hasn't been set, but it will be set to 'true' if GRUB_DISABLE_UUID=true.
-> 
->> Both minor issues, but I do wonder if they should be addressed.
->>
->> Thanks,
->> Nicholas Vinson
->>
-> 
-> Best regards,
-> 
+Resolves: CVE-2015-8370
 
-Best regards,
--- 
-Javier Martinez Canillas
-Software Engineer - Desktop Hardware Enablement
-Red Hat
+Signed-off-by: Hector Marco-Gisbert <hecmargi@upv.es>
+Signed-off-by: Ismael Ripoll-Ripoll <iripoll@disca.upv.es>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+---
+
+ grub-core/lib/crypto.c  | 2 +-
+ grub-core/normal/auth.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/grub-core/lib/crypto.c b/grub-core/lib/crypto.c
+index ca334d5a40e..e6c78d16d39 100644
+--- a/grub-core/lib/crypto.c
++++ b/grub-core/lib/crypto.c
+@@ -468,7 +468,7 @@ grub_password_get (char buf[], unsigned buf_size)
+ 	  break;
+ 	}
+=20
+-      if (key =3D=3D '\b')
++      if (key =3D=3D '\b' && cur_len)
+ 	{
+ 	  if (cur_len)
+ 	    cur_len--;
+diff --git a/grub-core/normal/auth.c b/grub-core/normal/auth.c
+index 6be678c0de1..c35ce972473 100644
+--- a/grub-core/normal/auth.c
++++ b/grub-core/normal/auth.c
+@@ -172,7 +172,7 @@ grub_username_get (char buf[], unsigned buf_size)
+ 	  break;
+ 	}
+=20
+-      if (key =3D=3D GRUB_TERM_BACKSPACE)
++      if (key =3D=3D GRUB_TERM_BACKSPACE && cur_len)
+ 	{
+ 	  if (cur_len)
+ 	    {
+--=20
+2.21.0
+
 
