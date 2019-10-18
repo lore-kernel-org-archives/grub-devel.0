@@ -1,57 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iLNAV-00029l-LW
-	for mharc-grub-devel@gnu.org; Fri, 18 Oct 2019 03:59:29 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34115)
+	id 1iLNAZ-0002B5-Cv
+	for mharc-grub-devel@gnu.org; Fri, 18 Oct 2019 03:59:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34133)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iLNAQ-00027Y-Fl
- for grub-devel@gnu.org; Fri, 18 Oct 2019 03:59:23 -0400
+ (envelope-from <javierm@redhat.com>) id 1iLNAT-00029T-Ax
+ for grub-devel@gnu.org; Fri, 18 Oct 2019 03:59:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iLNAP-0005JA-CN
- for grub-devel@gnu.org; Fri, 18 Oct 2019 03:59:22 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:57506)
+ (envelope-from <javierm@redhat.com>) id 1iLNAR-0005KC-Ah
+ for grub-devel@gnu.org; Fri, 18 Oct 2019 03:59:25 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:42282)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iLNAP-0005Ir-44
- for grub-devel@gnu.org; Fri, 18 Oct 2019 03:59:21 -0400
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70])
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iLNAR-0005Ji-0P
+ for grub-devel@gnu.org; Fri, 18 Oct 2019 03:59:23 -0400
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72])
  (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
  (No client certificate requested)
- by mx1.redhat.com (Postfix) with ESMTPS id 3760EC05AA63
- for <grub-devel@gnu.org>; Fri, 18 Oct 2019 07:59:20 +0000 (UTC)
-Received: by mail-wr1-f70.google.com with SMTP id m14so2200785wru.17
- for <grub-devel@gnu.org>; Fri, 18 Oct 2019 00:59:20 -0700 (PDT)
+ by mx1.redhat.com (Postfix) with ESMTPS id DEC2FC028320
+ for <grub-devel@gnu.org>; Fri, 18 Oct 2019 07:59:21 +0000 (UTC)
+Received: by mail-wm1-f72.google.com with SMTP id z205so2320708wmb.7
+ for <grub-devel@gnu.org>; Fri, 18 Oct 2019 00:59:21 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=3tJiO8w9A8DmAE1/lXFvjxUUsb5Ap8+VLYmr1dZt0us=;
- b=mztIkZEDcMV2acNj6x8TCAz4D6ZDDU7eprrtNTLi9e3ZX38ka9r+c6bRvjItPfrUqp
- 10Q8YeLN6OImJfaPkxSlXL7+TMUn5EbDnOGYc51Vta+qZdFyIDN0UkFcz7zvPHu0+CSd
- qukX7KULWCoImyCnVc/w8ui5eO+ZSlDTMHtt3upOlq3rH7qlEkEjzXZavJTG9AbRiz0h
- M38E6dOpJre+S0VgrIae4YxRfvMkVdYEAWHhKClJgqg2FPtRXAlUNnPVLuwoIsFNCSa8
- k1fPBcC9mZ524NLhLy6ybHFqiHM2vYbP2Drb5OCYR3kjYmhRzh7n/gCXkUnUE054o2qr
- xVTw==
-X-Gm-Message-State: APjAAAUoxOC/LdEkTXP7WSSomsZ2ejgQfF0t6vAbHwn1NwsuuBjHV01Q
- X+WJBYkY1ACLs0oMlnYp7zHcPT06MAt4oN46S5sR4J3zFTB0euaImpmLsjciB6AIN187CBnSMSD
- RSRPxBSTdV7o=
-X-Received: by 2002:adf:de84:: with SMTP id w4mr1399048wrl.342.1571385558565; 
- Fri, 18 Oct 2019 00:59:18 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqwk3aJeZrVhXhJwpnXItcEaApKWrzhEemxHnNUWWsCtQn5SXsKOF89GIevwiOEd/2Vivhczqw==
-X-Received: by 2002:adf:de84:: with SMTP id w4mr1399033wrl.342.1571385558347; 
- Fri, 18 Oct 2019 00:59:18 -0700 (PDT)
+ bh=RqV2MWQC55vumHDysn6ptPUUA5jbsAh4ZSV5ZzU5V7E=;
+ b=sZ79AY34dSDTyT46C4EUpZbz/Soouz3ss2KdWRP7kDJibKorN0sjhw/ukKRxvp3JMX
+ UEQm72e7LVQMQOlKe7UZ/l4qdDqCf5/bXi5KXGpceZYO5LB4HDAPLZFETB4ljOJsPs0f
+ QTwlCY3VcavynYSFfwKnHzh/rfyesU1kFS0fMOHcRraByln0l4T4IzltKUSIbGP5b4VV
+ jeA9ArruIqX4qtzxB2J4y2UW3ry4PFQTO0+xwmjCl8tupATH5YOcsTElzBVX7LfsRwuO
+ XqLdUJSC0VbTOuUljs27VoB9JTyXy8NRqk95Wa1zntjSGv3dFLpuvslzpi9XieiKtkXN
+ /+Kg==
+X-Gm-Message-State: APjAAAVbBlpkkQ34U9mu2YD5QYr434lMVi+JZoXaoYL12RI7GnJl+kaw
+ wRTGqfqOJ2iNgcRD8JpwFwmukj3Q9L91jehJVUPQeRMrBrceI1Qe1QcjFaddtMu8J21ikBbAOsf
+ N7bpxi6DJU0o=
+X-Received: by 2002:adf:da4a:: with SMTP id r10mr6840028wrl.356.1571385559993; 
+ Fri, 18 Oct 2019 00:59:19 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqysXmlD2t4W7tPzT6ugIQfES2ZA8xCmCUh1JWUuV1zj2me8vIw5hDZ4h+yBWsHTA4FLHytdPg==
+X-Received: by 2002:adf:da4a:: with SMTP id r10mr6840006wrl.356.1571385559732; 
+ Fri, 18 Oct 2019 00:59:19 -0700 (PDT)
 Received: from minerva.redhat.com ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id z22sm5198245wmf.2.2019.10.18.00.59.17
+ by smtp.gmail.com with ESMTPSA id z22sm5198245wmf.2.2019.10.18.00.59.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Oct 2019 00:59:17 -0700 (PDT)
+ Fri, 18 Oct 2019 00:59:18 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
 Cc: Vladimir Serbinenko <phcoder@gmail.com>,
  Daniel Kiper <daniel.kiper@oracle.com>,
  Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH v2 1/3] Add %X option to printf functions
-Date: Fri, 18 Oct 2019 09:59:08 +0200
-Message-Id: <20191018075910.31263-2-javierm@redhat.com>
+Subject: [PATCH v2 2/3] Set net_<interface>_client{id,
+ uuid} variables from DHCP options
+Date: Fri, 18 Oct 2019 09:59:09 +0200
+Message-Id: <20191018075910.31263-3-javierm@redhat.com>
 X-Mailer: git-send-email 2.21.0
 In-Reply-To: <20191018075910.31263-1-javierm@redhat.com>
 References: <20191018075910.31263-1-javierm@redhat.com>
@@ -71,17 +72,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Oct 2019 07:59:23 -0000
+X-List-Received-Date: Fri, 18 Oct 2019 07:59:27 -0000
 
 From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
 
-The printf(3) function has support for the %X format specifier, to output
-an unsigned hexadecimal integer in uppercase.
+This patch sets a net_<interface>_clientid and net_<interface>_clientuuid
+GRUB environment variables, using the DHCP client ID and UUID options if
+these are found.
 
-This can be achived in GRUB using the %x format specifier in grub_printf(=
-)
-and calling grub_toupper(), but it is more convenient if there is support
-for %X in grub_printf().
+In the same way than net_<interface>_<option> variables are set for other
+options such domain name, boot file, next server, etc.
 
 Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
@@ -90,61 +90,114 @@ Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
 
 Changes in v2:
-- Put patch that adds the %X format specifier first in the series.
+- Use the existing grub_env_set_net_property() and remove duplicated code=
+.
 
- grub-core/kern/misc.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ grub-core/net/bootp.c | 48 +++++++++++++++++++++++++++++++++++--------
+ include/grub/net.h    |  2 ++
+ 2 files changed, 42 insertions(+), 8 deletions(-)
 
-diff --git a/grub-core/kern/misc.c b/grub-core/kern/misc.c
-index 3b633d51f4c..76e7fb22872 100644
---- a/grub-core/kern/misc.c
-+++ b/grub-core/kern/misc.c
-@@ -588,7 +588,7 @@ grub_divmod64 (grub_uint64_t n, grub_uint64_t d, grub=
-_uint64_t *r)
- static inline char *
- grub_lltoa (char *str, int c, unsigned long long n)
- {
--  unsigned base =3D (c =3D=3D 'x') ? 16 : 10;
-+  unsigned base =3D ((c =3D=3D 'x') || (c =3D=3D 'X')) ? 16 : 10;
-   char *p;
+diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
+index 04cfbb04504..377006da938 100644
+--- a/grub-core/net/bootp.c
++++ b/grub-core/net/bootp.c
+@@ -95,6 +95,14 @@ enum
+ /* Max timeout when waiting for BOOTP/DHCP reply */
+ #define GRUB_DHCP_MAX_PACKET_TIMEOUT 32
 =20
-   if ((long long) n < 0 && c =3D=3D 'd')
-@@ -603,7 +603,7 @@ grub_lltoa (char *str, int c, unsigned long long n)
-     do
-       {
- 	unsigned d =3D (unsigned) (n & 0xf);
--	*p++ =3D (d > 9) ? d + 'a' - 10 : d + '0';
-+	*p++ =3D (d > 9) ? d + ((c =3D=3D 'x') ? 'a' : 'A') - 10 : d + '0';
-       }
-     while (n >>=3D 4);
-   else
-@@ -676,6 +676,7 @@ parse_printf_args (const char *fmt0, struct printf_ar=
-gs *args,
++static char
++hexdigit (grub_uint8_t val)
++{
++  if (val < 10)
++    return val + '0';
++  return val + 'a' - 10;
++}
++
+ static const void *
+ find_dhcp_option (const struct grub_net_bootp_packet *bp, grub_size_t si=
+ze,
+ 		  grub_uint8_t opt_code, grub_uint8_t *opt_len)
+@@ -152,6 +160,9 @@ again:
+       if (i + taglength >=3D size)
+ 	return NULL;
+=20
++      grub_dprintf("net", "DHCP option %u (0x%02x) found with length %u.=
+\n",
++                   tagtype, tagtype, taglength);
++
+       /* FIXME RFC 3396 options concatentation */
+       if (tagtype =3D=3D opt_code)
  	{
- 	case 'p':
- 	case 'x':
-+	case 'X':
- 	case 'u':
- 	case 'd':
- 	case 'c':
-@@ -762,6 +763,7 @@ parse_printf_args (const char *fmt0, struct printf_ar=
-gs *args,
-       switch (c)
- 	{
- 	case 'x':
-+	case 'X':
- 	case 'u':
- 	  args->ptr[curn].type =3D UNSIGNED_INT + longfmt;
- 	  break;
-@@ -900,6 +902,7 @@ grub_vsnprintf_real (char *str, grub_size_t max_len, =
-const char *fmt0,
- 	  c =3D 'x';
- 	  /* Fall through. */
- 	case 'x':
-+	case 'X':
- 	case 'u':
- 	case 'd':
- 	  {
+@@ -406,6 +417,35 @@ grub_net_configure_by_dhcp_ack (const char *name,
+   if (opt && opt_len)
+     grub_env_set_net_property (name, "extensionspath", (const char *) op=
+t, opt_len);
+  =20
++  opt =3D find_dhcp_option (bp, size, GRUB_NET_BOOTP_CLIENT_ID, &opt_len=
+);
++  if (opt && opt_len)
++    grub_env_set_net_property (name, "clientid", (const char *) opt, opt=
+_len);
++
++  opt =3D find_dhcp_option (bp, size, GRUB_NET_BOOTP_CLIENT_UUID, &opt_l=
+en);
++  if (opt && opt_len =3D=3D 17)
++    {
++      /* The format is 9cfe245e-d0c8-bd45-a79f-54ea5fbd3d97 */
++
++      opt +=3D 1;
++      opt_len -=3D 1;
++
++      char *val =3D grub_malloc (2 * opt_len + 4 + 1);
++      int i =3D 0;
++      int j =3D 0;
++      for (i =3D 0; i < opt_len; i++)
++        {
++          val[2 * i + j] =3D hexdigit (opt[i] >> 4);
++          val[2 * i + 1 + j] =3D hexdigit (opt[i] & 0xf);
++
++          if ((i =3D=3D 3) || (i =3D=3D 5) || (i =3D=3D 7) || (i =3D=3D =
+9))
++            {
++              j++;
++              val[2 * i + 1+ j] =3D '-';
++            }
++        }
++      grub_env_set_net_property (name, "clientuuid", (char *) val, 2 * o=
+pt_len + 4);
++    }
++
+   inter->dhcp_ack =3D grub_malloc (size);
+   if (inter->dhcp_ack)
+     {
+@@ -631,14 +671,6 @@ grub_net_process_dhcp (struct grub_net_buff *nb,
+     }
+ }
+=20
+-static char
+-hexdigit (grub_uint8_t val)
+-{
+-  if (val < 10)
+-    return val + '0';
+-  return val + 'a' - 10;
+-}
+-
+ static grub_err_t
+ grub_cmd_dhcpopt (struct grub_command *cmd __attribute__ ((unused)),
+ 		  int argc, char **args)
+diff --git a/include/grub/net.h b/include/grub/net.h
+index 4a9069a1474..556c54e579f 100644
+--- a/include/grub/net.h
++++ b/include/grub/net.h
+@@ -462,6 +462,8 @@ enum
+     GRUB_NET_BOOTP_DOMAIN =3D 0x0f,
+     GRUB_NET_BOOTP_ROOT_PATH =3D 0x11,
+     GRUB_NET_BOOTP_EXTENSIONS_PATH =3D 0x12,
++    GRUB_NET_BOOTP_CLIENT_ID =3D 0x3d,
++    GRUB_NET_BOOTP_CLIENT_UUID =3D 0x61,
+     GRUB_NET_DHCP_REQUESTED_IP_ADDRESS =3D 50,
+     GRUB_NET_DHCP_OVERLOAD =3D 52,
+     GRUB_NET_DHCP_MESSAGE_TYPE =3D 53,
 --=20
 2.21.0
 
