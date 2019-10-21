@@ -1,62 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iMYhl-0001fl-Pw
-	for mharc-grub-devel@gnu.org; Mon, 21 Oct 2019 10:30:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48483)
+	id 1iMYrU-0001mg-G8
+	for mharc-grub-devel@gnu.org; Mon, 21 Oct 2019 10:40:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49809)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <rosen644835@gmail.com>) id 1iMYhd-0001en-Nc
- for grub-devel@gnu.org; Mon, 21 Oct 2019 10:30:35 -0400
+ (envelope-from <daniel.kiper@oracle.com>) id 1iMYrO-0001kw-1d
+ for grub-devel@gnu.org; Mon, 21 Oct 2019 10:40:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <rosen644835@gmail.com>) id 1iMYha-0002M2-C7
- for grub-devel@gnu.org; Mon, 21 Oct 2019 10:30:33 -0400
-Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333]:33402)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <rosen644835@gmail.com>)
- id 1iMYhW-0002HJ-V9; Mon, 21 Oct 2019 10:30:27 -0400
-Received: by mail-wm1-x333.google.com with SMTP id 6so1503964wmf.0;
- Mon, 21 Oct 2019 07:30:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=date:from:to:cc:subject:message-id:mime-version
- :content-transfer-encoding;
- bh=pp8oDdcPsEo12jd5hJcBoCOzsRk3giDDeCtXxnDV2V4=;
- b=eLbGRpH/pqAA4L6t47MstSfoUelYMLNHR+1Foilg43cmSOoNGD/8Hgecyb4IBF24F9
- 5uQdV7KEYyqripMPyBVGyk4wS6EJsKpoyxaoCWScelnOMNo7pT6xmXu8MxbKm3p9HqJz
- kGE+JrV63imn0QCh/K+8MXHQyygHCwQHh48grlGmaNaFJ8cczk3r0EnabUqLmmoeDRe5
- ROklr3vSHpep00/f3sNIT040lXcGHH5tNGsqvm4NCCvyDEL/i5bcp1bZMUapK6fwOlQS
- hszU2jphb0e2sMWRVgMAWzaUbUVmvEIkqZ+Hls8KO1PxUwTNMVhB7yrkGwC20H9Bl29V
- XBHw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:mime-version
- :content-transfer-encoding;
- bh=pp8oDdcPsEo12jd5hJcBoCOzsRk3giDDeCtXxnDV2V4=;
- b=NNDG6udEfJFiyHThQ6x5XiHLmAMgEV2QqkFSazgyiM22zzwjDF3vZ4U2dkUmxW6tCa
- V4oRftJyV5OTQH3NP29F9i7989mFSp4JSWeSzNOHKxpbx+G64t/t/+YIJ6G2zVE9YzOh
- 2C9MFKsNExorN8/a845+g+RxnKliW39zw/bc6AUq1RiSFY1zC3BuesjgQCUM8w4Wv1Gq
- aY0HNcgfTwlfNPWdhjnyDDLKs2WB8W5o61iSAFuFMIRn6dJbgjcSZDS+RuGwSoM3Yb8r
- G8SyPP5pRXWVJcJ+OEm7cIILY0C9geoVG67d/3IDlypZK1tn+lG9aCenOqwRCKbh6JjP
- Oq7w==
-X-Gm-Message-State: APjAAAUs3sqSUHgXZmYWsY8Vko7BVpPuh21GgCQCpYppMdj8O8jNx6xW
- dWVPDXq0gdleM8O+DsiRFEJu5CgP
-X-Google-Smtp-Source: APXvYqwCgGYOaaF2KrVWndtyU3a1wrapB3QekwQ24Q3of6Zy82hMC1sJMre0GymY/rwoejhgCC3sbg==
-X-Received: by 2002:a1c:a791:: with SMTP id q139mr5925747wme.155.1571668225100; 
- Mon, 21 Oct 2019 07:30:25 -0700 (PDT)
-Received: from localhost (115.201.218.87.dynamic.jazztel.es. [87.218.201.115])
- by smtp.gmail.com with ESMTPSA id
- t16sm14744123wrq.52.2019.10.21.07.30.24
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Oct 2019 07:30:24 -0700 (PDT)
-Date: Mon, 21 Oct 2019 16:30:21 +0200
-From: Miguel Arruga Vivas <rosen644835@gmail.com>
-To: guix-devel@gnu.org
-Cc: grub-devel@gnu.org
-Subject: Reproducible grub-install
-Message-ID: <20191021163021.1a3ca543@gmail.com>
+ (envelope-from <daniel.kiper@oracle.com>) id 1iMYrM-0005wW-DV
+ for grub-devel@gnu.org; Mon, 21 Oct 2019 10:40:37 -0400
+Received: from aserp2120.oracle.com ([141.146.126.78]:50640)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+ id 1iMYrM-0005wO-4F
+ for grub-devel@gnu.org; Mon, 21 Oct 2019 10:40:36 -0400
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+ by aserp2120.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x9LEYNtk046067;
+ Mon, 21 Oct 2019 14:40:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : mime-version : content-type :
+ in-reply-to; s=corp-2019-08-05;
+ bh=i28zGdxo3vHnIPcEsJFAVsLbe0ETOmlNZBxSEJnEKmQ=;
+ b=NelUIerdDcVKopgtOxrpsnNa8NaQD0IX7Ur5HXKfVXqJr2Jbva/JRXO1nmjcREwnWxvo
+ +Tvsa1TYUDcuWlv8QPnT615c6L1j6cBftHC0R7KuIywjtEr+duqAWT4x2Rx2Za0Gm/EH
+ qt21U37D6hVR/WhqVlrrCY6okhPwvVnUmxqeoQ5Lgpao9pspeMldShiCMVYDUKbpyskv
+ Y5Uu6Pk9Mz9Y3LnDs/3wBr2LmOYeO3DpatwD3odMSdgEZPrS0K+JCx3CfSLEToxtYH59
+ ircWXfwYfHr2YpG1VEAHRmgq5WktHA3JLkRIJ65cBBrpFa9FjTttMAPf7l04BAZlE/+x ZQ== 
+Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
+ by aserp2120.oracle.com with ESMTP id 2vqtepg4p2-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 21 Oct 2019 14:40:33 +0000
+Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
+ by userp3020.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x9LEd0im001344;
+ Mon, 21 Oct 2019 14:40:32 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+ by userp3020.oracle.com with ESMTP id 2vrcmn7e9q-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 21 Oct 2019 14:40:32 +0000
+Received: from abhmp0007.oracle.com (abhmp0007.oracle.com [141.146.116.13])
+ by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x9LEeUKn008431;
+ Mon, 21 Oct 2019 14:40:31 GMT
+Received: from tomti.i.net-space.pl (/10.175.219.206)
+ by default (Oracle Beehive Gateway v4.0)
+ with ESMTP ; Mon, 21 Oct 2019 07:40:30 -0700
+Date: Mon, 21 Oct 2019 16:40:20 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: grub-devel@gnu.org, Vladimir Serbinenko <phcoder@gmail.com>
+Subject: Re: [PATCH v2 2/3] Set net_<interface>_client{id,uuid} variables
+ from DHCP options
+Message-ID: <20191021144020.hmfuj6aecbrb3h43@tomti.i.net-space.pl>
+References: <20191018075910.31263-1-javierm@redhat.com>
+ <20191018075910.31263-3-javierm@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2a00:1450:4864:20::333
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20191018075910.31263-3-javierm@redhat.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9416
+ signatures=668684
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+ malwarescore=0
+ phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+ adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.0.1-1908290000 definitions=main-1910210139
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9416
+ signatures=668684
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+ priorityscore=1501 malwarescore=0
+ suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
+ lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999 adultscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1908290000
+ definitions=main-1910210139
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 141.146.126.78
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -68,53 +85,132 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Oct 2019 14:30:37 -0000
+X-List-Received-Date: Mon, 21 Oct 2019 14:40:39 -0000
 
-Hi, everybody!
+On Fri, Oct 18, 2019 at 09:59:09AM +0200, Javier Martinez Canillas wrote:
+> From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+>
+> This patch sets a net_<interface>_clientid and net_<interface>_clientuuid
+> GRUB environment variables, using the DHCP client ID and UUID options if
+> these are found.
+>
+> In the same way than net_<interface>_<option> variables are set for other
+> options such domain name, boot file, next server, etc.
+>
+> Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-After taking a deeper look into our (guix's) grub installation
-procedure, I have the thought that it could be a neat idea to make the
-boot directory an actual derivation instead something of the global
-status.
+It seems to me that this RB should land in patch #3. Does not it?
+Anyway, Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> :-)
+except one thing...
 
-=46rom what I currently understand:
+> ---
+>
+> Changes in v2:
+> - Use the existing grub_env_set_net_property() and remove duplicated code.
+>
+>  grub-core/net/bootp.c | 48 +++++++++++++++++++++++++++++++++++--------
+>  include/grub/net.h    |  2 ++
+>  2 files changed, 42 insertions(+), 8 deletions(-)
+>
+> diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
+> index 04cfbb04504..377006da938 100644
+> --- a/grub-core/net/bootp.c
+> +++ b/grub-core/net/bootp.c
+> @@ -95,6 +95,14 @@ enum
+>  /* Max timeout when waiting for BOOTP/DHCP reply */
+>  #define GRUB_DHCP_MAX_PACKET_TIMEOUT 32
+>
+> +static char
+> +hexdigit (grub_uint8_t val)
+> +{
+> +  if (val < 10)
+> +    return val + '0';
+> +  return val + 'a' - 10;
+> +}
+> +
+>  static const void *
+>  find_dhcp_option (const struct grub_net_bootp_packet *bp, grub_size_t size,
+>  		  grub_uint8_t opt_code, grub_uint8_t *opt_len)
+> @@ -152,6 +160,9 @@ again:
+>        if (i + taglength >= size)
+>  	return NULL;
+>
+> +      grub_dprintf("net", "DHCP option %u (0x%02x) found with length %u.\n",
+> +                   tagtype, tagtype, taglength);
+> +
+>        /* FIXME RFC 3396 options concatentation */
+>        if (tagtype == opt_code)
+>  	{
+> @@ -406,6 +417,35 @@ grub_net_configure_by_dhcp_ack (const char *name,
+>    if (opt && opt_len)
+>      grub_env_set_net_property (name, "extensionspath", (const char *) opt, opt_len);
+>
+> +  opt = find_dhcp_option (bp, size, GRUB_NET_BOOTP_CLIENT_ID, &opt_len);
+> +  if (opt && opt_len)
+> +    grub_env_set_net_property (name, "clientid", (const char *) opt, opt_len);
+> +
+> +  opt = find_dhcp_option (bp, size, GRUB_NET_BOOTP_CLIENT_UUID, &opt_len);
+> +  if (opt && opt_len == 17)
+> +    {
+> +      /* The format is 9cfe245e-d0c8-bd45-a79f-54ea5fbd3d97 */
+> +
+> +      opt += 1;
+> +      opt_len -= 1;
+> +
+> +      char *val = grub_malloc (2 * opt_len + 4 + 1);
+> +      int i = 0;
+> +      int j = 0;
+> +      for (i = 0; i < opt_len; i++)
+> +        {
+> +          val[2 * i + j] = hexdigit (opt[i] >> 4);
+> +          val[2 * i + 1 + j] = hexdigit (opt[i] & 0xf);
+> +
+> +          if ((i == 3) || (i == 5) || (i == 7) || (i == 9))
+> +            {
+> +              j++;
+> +              val[2 * i + 1+ j] = '-';
+> +            }
+> +        }
+> +      grub_env_set_net_property (name, "clientuuid", (char *) val, 2 * opt_len + 4);
+> +    }
+> +
+>    inter->dhcp_ack = grub_malloc (size);
+>    if (inter->dhcp_ack)
+>      {
+> @@ -631,14 +671,6 @@ grub_net_process_dhcp (struct grub_net_buff *nb,
+>      }
+>  }
+>
+> -static char
+> -hexdigit (grub_uint8_t val)
+> -{
+> -  if (val < 10)
+> -    return val + '0';
+> -  return val + 'a' - 10;
+> -}
+> -
+>  static grub_err_t
+>  grub_cmd_dhcpopt (struct grub_command *cmd __attribute__ ((unused)),
+>  		  int argc, char **args)
+> diff --git a/include/grub/net.h b/include/grub/net.h
+> index 4a9069a1474..556c54e579f 100644
+> --- a/include/grub/net.h
+> +++ b/include/grub/net.h
+> @@ -462,6 +462,8 @@ enum
+>      GRUB_NET_BOOTP_DOMAIN = 0x0f,
+>      GRUB_NET_BOOTP_ROOT_PATH = 0x11,
+>      GRUB_NET_BOOTP_EXTENSIONS_PATH = 0x12,
+> +    GRUB_NET_BOOTP_CLIENT_ID = 0x3d,
+> +    GRUB_NET_BOOTP_CLIENT_UUID = 0x61,
+>      GRUB_NET_DHCP_REQUESTED_IP_ADDRESS = 50,
+>      GRUB_NET_DHCP_OVERLOAD = 52,
+>      GRUB_NET_DHCP_MESSAGE_TYPE = 53,
 
-  - boot.img/core.img and load.cfg: The written images must be replaced
-    on each installation.  This is one task performed by grub-install.
+I have just realized that this enum is a mixture of decimals and hexes.
+This is a mess. Could you add a patch before that patch changing all
+decimals to hexes and sort them properly?
 
-  - /boot/grub/*: The contents of these folders should be reproducible,
-    such as the modules or the localization binaries, as currently
-    grub.cfg is.  This is the other task performed by grub-install.
-
-  - /boot/grub/grubenv: IIUC, this file must be writable by grub.  This
-    should not be on the store, and not sharing the path may be the
-    main problem right now to implement this.
-
-AFAIK, the grubenv problem requires a modification of the grub code if
-we try to use a different path for this kind-of-modifiable file, so this
-would require modify grub to being able to lookup for that file
-somewhere else.  This way the global state can be made explicit.
-
-The image installation into the device is a separate issue from the
-binaries installation, that could be separated into two separate
-binaries, or two steps/flags for grub-install, one for binaries
-installation into ${boot-directory}/grub and the other one for load.cfg
-generation and core/boot.img installation.
-
-To everyone: Are you aware of any other way to achieve this?  What do
-you think?
-
-To grub-devel: I'd be able to send patches for the latter if you think
-it is a good idea without help, but I guess that the first kind of
-modification would need some and deeper study of grub code.
-
-To guix-devel: Even though the procedure I have in mind needs
-changes in grub, there are alternative ways to achieve this with the
-current tools, as copying the files and using the installation as an
-"implicit" guix-challenge, but they are not as neat an clean as the
-split between reproducible binaries installation and global state,
-which includes the disk preparation for the load of the bootloader.
-
-Happy hacking to all!
-Miguel
+Daniel
 
