@@ -1,81 +1,97 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iMv7P-0002h9-Oy
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2019 10:26:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46754)
+	id 1iMvHS-00065K-OR
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2019 10:37:02 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48323)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <daniel.kiper@oracle.com>) id 1iMv7H-0002cm-VB
- for grub-devel@gnu.org; Tue, 22 Oct 2019 10:26:35 -0400
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1iMvHO-00061E-Pl
+ for grub-devel@gnu.org; Tue, 22 Oct 2019 10:36:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <daniel.kiper@oracle.com>) id 1iMv7G-0003Pb-Dw
- for grub-devel@gnu.org; Tue, 22 Oct 2019 10:26:31 -0400
-Received: from aserp2120.oracle.com ([141.146.126.78]:57490)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
- id 1iMv7G-0003Ox-4X
- for grub-devel@gnu.org; Tue, 22 Oct 2019 10:26:30 -0400
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
- by aserp2120.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x9MEJno9041730;
- Tue, 22 Oct 2019 14:26:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : mime-version : content-type :
- in-reply-to; s=corp-2019-08-05;
- bh=DXWQKsHBc+JtNQeFv7E/BOSbuedh8yputTc+F2uz4xY=;
- b=G44nAnOA5qJVSflsm0/gnNIkrpnUvFvj2lILvJxZRZvvC6wD0HTlH+FwX+y6QLiE2zfx
- UYA08ckDUWecuhxWQ+HxTgsAAwa5H8HbMsn5aQLu6JRQGkSr+xIG5agn+gRCBV68aLJb
- vY6zjxDIoJFP/CjXIDjadP2syGOfRu3fpA+8uzBUGT2H75iMlGcTURrx4XCgfK67LbXC
- Gu5oSLTfpqd76QpFUMiOSXObAwI4uEQegA2X9a3LQGbuP4WqQozf7snyZyVlRWf1bPz8
- PKqnSwIJUAnt09GuCE27x4H9NsPfXE5wO+dEmGqdkY8oOoSIxcPo9P8/BFQxPO+0qQ0t cA== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by aserp2120.oracle.com with ESMTP id 2vqtepq2gk-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 22 Oct 2019 14:26:26 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x9MEIgjs070119;
- Tue, 22 Oct 2019 14:26:26 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
- by aserp3020.oracle.com with ESMTP id 2vt2hd3rgk-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 22 Oct 2019 14:26:26 +0000
-Received: from abhmp0009.oracle.com (abhmp0009.oracle.com [141.146.116.15])
- by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id x9MEQOFS008066;
- Tue, 22 Oct 2019 14:26:25 GMT
-Received: from tomti.i.net-space.pl (/10.175.193.241)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Tue, 22 Oct 2019 07:26:23 -0700
-Date: Tue, 22 Oct 2019 16:26:19 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: grub-devel@gnu.org, Vladimir Serbinenko <phcoder@gmail.com>,
- Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
- Robert Marshall <rmarshall@redhat.com>
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1iMvHN-0004O8-F7
+ for grub-devel@gnu.org; Tue, 22 Oct 2019 10:36:58 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:39063)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1iMvHN-0004K2-8f
+ for grub-devel@gnu.org; Tue, 22 Oct 2019 10:36:57 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.85)
+ with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id <1iMvHD-003tTa-SC>; Tue, 22 Oct 2019 16:36:47 +0200
+Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
+ by inpost2.zedat.fu-berlin.de (Exim 4.85)
+ with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id <1iMvHC-002Q96-UC>; Tue, 22 Oct 2019 16:36:47 +0200
 Subject: Re: [PATCH v3 5/5] docs: Update info with grub.cfg netboot selection
  order
-Message-ID: <20191022142619.fssmpp6aczdik2hh@tomti.i.net-space.pl>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Cc: Vladimir Serbinenko <phcoder@gmail.com>,
+ Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
+ Robert Marshall <rmarshall@redhat.com>
 References: <20191022084814.8071-1-javierm@redhat.com>
  <20191022084814.8071-6-javierm@redhat.com>
+ <20191022142619.fssmpp6aczdik2hh@tomti.i.net-space.pl>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+ mQINBE3JE9wBEADMrYGNfz3oz6XLw9XcWvuIxIlPWoTyw9BxTicfGAv0d87wngs9U+d52t/R
+ EggPePf34gb7/k8FBY1IgyxnZEB5NxUb1WtW0M3GUxpPx6gBZqOm7SK1ZW3oSORw+T7Aezl3
+ Zq4Nr4Nptqx7fnLpXfRDs5iYO/GX8WuL8fkGS/gIXtxKewd0LkTlb6jq9KKq8qn8/BN5YEKq
+ JlM7jsENyA5PIe2npN3MjEg6p+qFrmrzJRuFjjdf5vvGfzskrXCAKGlNjMMA4TgZvugOFmBI
+ /iSyV0IOaj0uKhes0ZNX+lQFrOB4j6I5fTBy7L/T3W/pCWo3wVkknNYa8TDYT73oIZ7Aimv+
+ k7OzRfnxsSOAZT8Re1Yt8mvzr6FHVFjr/VdyTtO5JgQZ6LEmvo4Ro+2ByBmCHORCQ0NJhD1U
+ 3avjGfvfslG999W0WEZLTeaGkBAN1yG/1bgGAytQQkD9NsVXqBy7S3LVv9bB844ysW5Aj1nv
+ tgIz14E2WL8rbpfjJMXi7B5ha6Lxf3rFOgxpr6ZoEn+bGG4hmrO+/ReA4SerfMqwSTnjZsZv
+ xMJsx2B9c8DaZE8GsA4I6lsihbJmXhw8i7Cta8Dx418wtEbXhL6m/UEk60O7QD1VBgGqDMnJ
+ DFSlvKa9D+tZde/kHSNmQmLLzxtDbNgBgmR0jUlmxirijnm8bwARAQABtFRKb2huIFBhdWwg
+ QWRyaWFuIEdsYXViaXR6IChGcmVpZSBVbml2ZXJzaXRhZXQgQmVybGluKSA8Z2xhdWJpdHpA
+ cGh5c2lrLmZ1LWJlcmxpbi5kZT6JAlEEEwEIADsCGwMFCwkIBwMFFQoJCAsFFgIDAQACHgEC
+ F4AWIQRi/4p1hOApVpVGAAZ0Jjs39bX5EwUCWhQoUgIZAQAKCRB0Jjs39bX5Ez/ID/98r9c4
+ WUSgOHVPSMVcOVziMOi+zPWfF1OhOXW+atpTM4LSSp66196xOlDFHOdNNmO6kxckXAX9ptvp
+ Bc0mRxa7OrC168fKzqR7P75eTsJnVaOu+uI/vvgsbUIosYdkkekCxDAbYCUwmzNotIspnFbx
+ iSPMNrpw7Ud/yQkS9TDYeXnrZDhBp7p5+naWCD/yMvh7yVCA4Ea8+xDVoX+kjv6EHJrwVupO
+ pMa39cGs2rKYZbWTazcflKH+bXG3FHBrwh9XRjA6A1CTeC/zTVNgGF6wvw/qT2x9tS7WeeZ1
+ jvBCJub2cb07qIfuvxXiGcYGr+W4z9GuLCiWsMmoff/Gmo1aeMZDRYKLAZLGlEr6zkYh1Abt
+ iz0YLqIYVbZAnf8dCjmYhuwPq77IeqSjqUqI2Cb0oOOlwRKVWDlqAeo0Bh8DrvZvBAojJf4H
+ nQZ/pSz0yaRed/0FAmkVfV+1yR6BtRXhkRF6NCmguSITC96IzE26C6n5DBb43MR7Ga/mof4M
+ UufnKADNG4qz57CBwENHyx6ftWJeWZNdRZq10o0NXuCJZf/iulHCWS/hFOM5ygfONq1Vsj2Z
+ DSWvVpSLj+Ufd2QnmsnrCr1ZGcl72OC24AmqFWJY+IyReHWpuABEVZVeVDQooJ0K4yqucmrF
+ R7HyH7oZGgR0CgYHCI+9yhrXHrQpyLkCDQRNyRQuARAArCaWhVbMXw9iHmMH0BN/TuSmeKtV
+ h/+QOT5C5Uw+XJ3A+OHr9rB+SpndJEcDIhv70gLrpEuloXhZI9VYazfTv6lrkCZObXq/NgDQ
+ Mnu+9E/E/PE9irqnZZOMWpurQRh41MibRii0iSr+AH2IhRL6CN2egZID6f93Cdu7US53ZqIx
+ bXoguqGB2CK115bcnsswMW9YiVegFA5J9dAMsCI9/6M8li+CSYICi9gq0LdpODdsVfaxmo4+
+ xYFdXoDN33b8Yyzhbh/I5gtVIRpfL+Yjfk8xAsfz78wzifSDckSB3NGPAXvs6HxKc50bvf+P
+ 6t2tLpmB/KrpozlZazq16iktY97QulyEY9JWCiEgDs6EKb4wTx+lUe4yS9eo95cBV+YlL+BX
+ kJSAMyxgSOy35BeBaeUSIrYqfHpbNn6/nidwDhg/nxyJs8mPlBvHiCLwotje2AhtYndDEhGQ
+ KEtEaMQEhDi9MsCGHe+00QegCv3FRveHwzGphY1YlRItLjF4TcFz1SsHn30e7uLTDe/pUMZU
+ Kd1xU73WWr0NlWG1g49ITyaBpwdv/cs/RQ5laYYeivnag81TcPCDbTm7zXiwo53aLQOZj4u3
+ gSQvAUhgYTQUstMdkOMOn0PSIpyVAq3zrEFEYf7bNSTcdGrgwCuCBe4DgI3Vu4LOoAeI428t
+ 2dj1K1EAEQEAAYkCHwQYAQgACQUCTckULgIbDAAKCRB0Jjs39bX5E683EAC1huywL4BlxTj7
+ FTm7FiKd5/KEH5/oaxLQN26mn8yRkP/L3xwiqXxdd0hnrPyUe8mUOrSg7KLMul+pSRxPgaHA
+ xt1I1hQZ30cJ1j/SkDIV2ImSf75Yzz5v72fPiYLq9+H3qKZwrgof9yM/s0bfsSX/GWyFatvo
+ Koo+TgrE0rmtQw82vv7/cbDAYceQm1bRB8Nr8agPyGXYcjohAj7NJcra4hnu1wUw3yD05p/B
+ Rntv7NvPWV3Oo7DKCWIS4RpEd6I6E+tN3GCePqROeK1nDv+FJWLkyvwLigfNaCLro6/292YK
+ VMdBISNYN4s6IGPrXGGvoDwo9RVo6kBhlYEfg6+2eaPCwq40IVfKbYNwLLB2MR2ssL4yzmDo
+ OR3rQFDPj+QcDvH4/0gCQ+qRpYATIegS8zU5xQ8nPL8lba9YNejaOMzw8RB80g+2oPOJ3Wzx
+ oMsmw8taUmd9TIw/bJ2VO1HniiJUGUXCqoeg8homvBOQ0PmWAWIwjC6nf6CIuIM4Egu2I5Kl
+ jEF9ImTPcYZpw5vhdyPwBdXW2lSjV3EAqknWujRgcsm84nycuJnImwJptR481EWmtuH6ysj5
+ YhRVGbQPfdsjVUQfZdRdkEv4CZ90pdscBi1nRqcqANtzC+WQFwekDzk2lGqNRDg56s+q0KtY
+ scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <95198a49-fab4-4dc7-840d-916e2fc4ab7d@physik.fu-berlin.de>
+Date: Tue, 22 Oct 2019 16:36:45 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.1.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20191022084814.8071-6-javierm@redhat.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9417
- signatures=668684
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- malwarescore=0
- phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
- adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.0.1-1908290000 definitions=main-1910220132
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9417
- signatures=668684
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
- priorityscore=1501 malwarescore=0
- suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
- lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999 adultscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1908290000
- definitions=main-1910220132
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 141.146.126.78
+In-Reply-To: <20191022142619.fssmpp6aczdik2hh@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 160.45.32.140
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -87,89 +103,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2019 14:26:36 -0000
+X-List-Received-Date: Tue, 22 Oct 2019 14:37:01 -0000
 
-On Tue, Oct 22, 2019 at 10:48:14AM +0200, Javier Martinez Canillas wrote:
-> From: Robert Marshall <rmarshall@redhat.com>
->
-> Add documentation to the grub info page that specifies the order
-> netboot clients use to select a grub configuration file.
->
-> Signed-off-by: Robert Marshall <rmarshall@redhat.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+On 10/22/19 4:26 PM, Daniel Kiper wrote:
+> On Tue, Oct 22, 2019 at 10:48:14AM +0200, Javier Martinez Canillas wrote:
+>> From: Robert Marshall <rmarshall@redhat.com>
+>>
+>> Add documentation to the grub info page that specifies the order
+>> netboot clients use to select a grub configuration file.
+>>
+>> Signed-off-by: Robert Marshall <rmarshall@redhat.com>
+>> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> 
+> Wow! We have a doc! Nice!
+That reminds me: Google has actually a project like GSoC these days, just
+for documentation. It's called "Google Season of Docs" [1].
 
-Wow! We have a doc! Nice!
+It seems an interesting option for paying technical writers to work on
+documentation which is often lacking in many open source projects.
 
->
-> ---
->
-> Changes in v3:
-> - Add a patch documenting the grub.cfg netboot selection order.
->
-> Changes in v2: None
->
->  docs/grub.texi | 42 ++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 42 insertions(+)
->
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index 5ac61c09d1b..e7c5b1968b3 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -2486,6 +2486,48 @@ grub-mknetdir --net-directory=/srv/tftp --subdir=/boot/grub -d /usr/lib/grub/i38
->  Then follow instructions printed out by grub-mknetdir on configuring your DHCP
->  server.
->
-> +The grub.cfg file is placed in the same directory as the path output by
-> +grub-mknetdir hereafter referred to as FWPATH. GRUB will search for its
-> +configuration files in order using the following rules where the appended
-> +value corresponds to a value on the client machine.
-> +
-> +@example
-> +@group
-> +@samp{(FWPATH)}/grub.cfg-@samp{(UUID OF NIC)}
+Adrian
 
-Hmmm... May each NIC have different UUID? I thought that UUID
-is assigned to the machine not to the NIC. However, there is
-a chance that I am missing something...
+> [1] https://developers.google.com/season-of-docs
 
-> +@samp{(FWPATH)}/grub.cfg-@samp{(MAC ADDRESS OF NIC)}
-> +@samp{(FWPATH)}/grub.cfg-@samp{(IPv4 OR IPv6 ADDRESS)}
-> +@samp{(FWPATH)}/grub.cfg
-> +@end group
-> +@end example
-> +
-> +The client will only attempt to look up an IPv6 address config once, however,
-> +it will try the IPv4 multiple times. The concrete example below shows what
-> +would happen under the IPv4 case.
-> +
-> +@example
-> +@group
-> +UUID: 7726a678-7fc0-4853-a4f6-c85ac36a120a
-> +MAC:  52:54:00:ec:33:81
-> +IPV4: 10.0.0.130 (0A000082)
-> +@end group
-> +@end example
-> +
-> +@example
-> +@group
-> +@samp{(FWPATH)}/grub.cfg-7726a678-7fc0-4853-a4f6-c85ac36a120a
-> +@samp{(FWPATH)}/grub.cfg-52-54-00-ec-33-81
-> +@samp{(FWPATH)}/grub.cfg-0A000082
-> +@samp{(FWPATH)}/grub.cfg-0A00008
-> +@samp{(FWPATH)}/grub.cfg-0A0000
-> +@samp{(FWPATH)}/grub.cfg-0A000
-> +@samp{(FWPATH)}/grub.cfg-0A00
-> +@samp{(FWPATH)}/grub.cfg-0A0
-> +@samp{(FWPATH)}/grub.cfg-0A
-> +@samp{(FWPATH)}/grub.cfg-0
-> +@samp{(FWPATH)}/grub.cfg
-> +@end group
-> +@end example
-> +
-
-Is it possible to assign both IPv6 and IPv4 addresses at once to the NIC?
-What will happen if both are assigned? And first of all: does GRUB at
-this point support IPv6?
-
-Daniel
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
