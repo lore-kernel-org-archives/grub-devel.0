@@ -1,58 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iMpqD-0006s5-CX
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2019 04:48:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48881)
+	id 1iMpqI-0006xh-I5
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2019 04:48:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48896)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iMpqA-0006nN-3u
- for grub-devel@gnu.org; Tue, 22 Oct 2019 04:48:31 -0400
+ (envelope-from <javierm@redhat.com>) id 1iMpqB-0006oq-51
+ for grub-devel@gnu.org; Tue, 22 Oct 2019 04:48:36 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iMpq8-0004sP-Nn
- for grub-devel@gnu.org; Tue, 22 Oct 2019 04:48:30 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:41194)
+ (envelope-from <javierm@redhat.com>) id 1iMpq9-0004sl-V6
+ for grub-devel@gnu.org; Tue, 22 Oct 2019 04:48:31 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:59084)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iMpq8-0004s7-Fb
- for grub-devel@gnu.org; Tue, 22 Oct 2019 04:48:28 -0400
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71])
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iMpq9-0004sT-NB
+ for grub-devel@gnu.org; Tue, 22 Oct 2019 04:48:29 -0400
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70])
  (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
  (No client certificate requested)
- by mx1.redhat.com (Postfix) with ESMTPS id 790695AFE9
- for <grub-devel@gnu.org>; Tue, 22 Oct 2019 08:48:27 +0000 (UTC)
-Received: by mail-wr1-f71.google.com with SMTP id s9so8755517wrw.23
- for <grub-devel@gnu.org>; Tue, 22 Oct 2019 01:48:27 -0700 (PDT)
+ by mx1.redhat.com (Postfix) with ESMTPS id CCEFD5AFE9
+ for <grub-devel@gnu.org>; Tue, 22 Oct 2019 08:48:28 +0000 (UTC)
+Received: by mail-wr1-f70.google.com with SMTP id s17so3131034wrp.17
+ for <grub-devel@gnu.org>; Tue, 22 Oct 2019 01:48:28 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=Zts8RLi/RJ/MZ5c2ibRew6MFKLk3drqG157sxvpIC9c=;
- b=VPYkROx8AsqdyH1u7kOQe1SVFRFu2ve/pyoq/Tq84dCbGerF85RmRv/dPHm8FOzNeD
- MKMWrkjlrGV2L3PPPSsYnmoA3DH+S9W6FeEpxfKD++tQRYITqURdd85FRCXQpM0pZtr5
- hxLd0zHo0YtFcGmOkB3RJQfFuntVgy0TKg8vnRSAiHh3FQfHURK/dZwwIsNk9dgVMW+m
- wM84Qjlvw8+eiCSlbV15/EkDVJwF6X5YWQ640TLAoy/DijlzukpQ2UYL493NnlOY91xI
- iEsQM/zUT0CdL7rtskkzvxHAW/bL8wsCtpPdN/EdEvnMiYKyCrVspb4GUMrIfjcPowRN
- pDJw==
-X-Gm-Message-State: APjAAAXJ6uxOA1djhPZ8JUFlSZfP/Rwji2u6pevCZHwF7xiiau+yDNyQ
- 92g4/ssRrNWWjRvLT23UKSPRYwdjcdxxCswLczbGDt7pIDlLqXk6IR0N14hTV4USd5yKQ09bWWN
- uc0/LwPbIqd8=
-X-Received: by 2002:adf:e302:: with SMTP id b2mr2240518wrj.298.1571734105856; 
- Tue, 22 Oct 2019 01:48:25 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqzhGJ0E2FrogtiNX7iqGJNkeYYAKC7nPX2ihopraU2Q3XIGq5zu/UEuo4JOSaV3cHnBR0rjFg==
-X-Received: by 2002:adf:e302:: with SMTP id b2mr2240494wrj.298.1571734105553; 
- Tue, 22 Oct 2019 01:48:25 -0700 (PDT)
+ bh=Wjr7v+2m8ftb+TWuzK6nm03GgXGVmHFU6rJR5ZoNPoI=;
+ b=XBcNyyfa955+i4kicY/t9jBxZXRRPCcGF4puozwCubi5bC6JDa01bDJxULMuYpdNKX
+ wm0xlRGQMPd2wruz0yHXlhAjs/G6POW72xZP1PDZMT0kGbKXG9bgq0GgpAS0XNcljO34
+ 2J1m8TeIfapfoaTHh1X9lTVyMj5NGomNpVcQZ0p58+0HW3lyjZYSofie5iyzeHnhVP+j
+ T9R7C2ILZ0EuzIu71OePXzt0nK46KaspOowiPsGmD3ut0dioE0qtIIYFcnbuS8lrOogY
+ VdpEyVk5B+C1U2eST8uGBvCnahcxgcN22K+YFEdhht3WZ7OU2j6rYn9c0KYJEXX6tAPc
+ ynCA==
+X-Gm-Message-State: APjAAAVgPf9PZzC4BbDBPHQ1sosAIAQ29+jEeOT5txQCW6t+k9xEUZsY
+ +QS9hAcXu45Nl5EPMm0uLiqNy+PO0B+8r3g8IpEhdMcx4v+DiehBJldlj17B6XBJ/+xmGko+nX/
+ 371W4Q28Wplw=
+X-Received: by 2002:a5d:678e:: with SMTP id v14mr2289844wru.393.1571734107243; 
+ Tue, 22 Oct 2019 01:48:27 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqwhWyVJWuCcU8g+gP1ORkxteIXM+Vper5EI8Lh702M9ONWVwFsMB7HYIIWsRKvpzje/v93a7g==
+X-Received: by 2002:a5d:678e:: with SMTP id v14mr2289825wru.393.1571734106993; 
+ Tue, 22 Oct 2019 01:48:26 -0700 (PDT)
 Received: from minerva.redhat.com ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id u1sm28276092wru.90.2019.10.22.01.48.24
+ by smtp.gmail.com with ESMTPSA id u1sm28276092wru.90.2019.10.22.01.48.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Oct 2019 01:48:24 -0700 (PDT)
+ Tue, 22 Oct 2019 01:48:26 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
 Cc: Vladimir Serbinenko <phcoder@gmail.com>,
  Daniel Kiper <daniel.kiper@oracle.com>,
  Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
+ Robert Marshall <rmarshall@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH v3 4/5] normal/main: Search for specific config files for
- netboot
-Date: Tue, 22 Oct 2019 10:48:13 +0200
-Message-Id: <20191022084814.8071-5-javierm@redhat.com>
+Subject: [PATCH v3 5/5] docs: Update info with grub.cfg netboot selection order
+Date: Tue, 22 Oct 2019 10:48:14 +0200
+Message-Id: <20191022084814.8071-6-javierm@redhat.com>
 X-Mailer: git-send-email 2.21.0
 In-Reply-To: <20191022084814.8071-1-javierm@redhat.com>
 References: <20191022084814.8071-1-javierm@redhat.com>
@@ -72,217 +72,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2019 08:48:32 -0000
+X-List-Received-Date: Tue, 22 Oct 2019 08:48:36 -0000
 
-From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+From: Robert Marshall <rmarshall@redhat.com>
 
-This patch implements a search for a specific configuration when the conf=
-ig
-file is on a remoteserver. It uses the following order:
-   1) DHCP client UUID option.
-   2) MAC address (in lower case hexadecimal with dash separators);
-   3) IP (in upper case hexadecimal) or IPv6;
-   4) The original grub.cfg file.
+Add documentation to the grub info page that specifies the order
+netboot clients use to select a grub configuration file.
 
-This procedure is similar to what is used by pxelinux and yaboot:
-http://www.syslinux.org/wiki/index.php/PXELINUX#config
-
-Fixes: https://bugzilla.redhat.com/show_bug.cgi?id=3D873406
-
-Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+Signed-off-by: Robert Marshall <rmarshall@redhat.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 ---
 
 Changes in v3:
-- Add Reviewed-by tag from Daniel Kiper.
+- Add a patch documenting the grub.cfg netboot selection order.
 
 Changes in v2: None
 
- grub-core/net/net.c     | 117 ++++++++++++++++++++++++++++++++++++++++
- grub-core/normal/main.c |  17 ++++--
- include/grub/net.h      |   3 ++
- 3 files changed, 133 insertions(+), 4 deletions(-)
+ docs/grub.texi | 42 ++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
 
-diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-index d5d726a315e..f066b02ebad 100644
---- a/grub-core/net/net.c
-+++ b/grub-core/net/net.c
-@@ -1735,6 +1735,123 @@ grub_net_restore_hw (void)
-   return GRUB_ERR_NONE;
- }
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 5ac61c09d1b..e7c5b1968b3 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -2486,6 +2486,48 @@ grub-mknetdir --net-directory=3D/srv/tftp --subdir=
+=3D/boot/grub -d /usr/lib/grub/i38
+ Then follow instructions printed out by grub-mknetdir on configuring you=
+r DHCP
+ server.
 =20
-+grub_err_t
-+grub_net_search_config_file (char *config)
-+{
-+  grub_size_t config_len;
-+  char *suffix;
++The grub.cfg file is placed in the same directory as the path output by
++grub-mknetdir hereafter referred to as FWPATH. GRUB will search for its
++configuration files in order using the following rules where the appende=
+d
++value corresponds to a value on the client machine.
 +
-+  auto int search_through (grub_size_t num_tries, grub_size_t slice_size=
-);
-+  int search_through (grub_size_t num_tries, grub_size_t slice_size)
-+  {
-+    while (num_tries-- > 0)
-+      {
-+        grub_dprintf ("net", "attempt to fetch config %s\n", config);
++@example
++@group
++@samp{(FWPATH)}/grub.cfg-@samp{(UUID OF NIC)}
++@samp{(FWPATH)}/grub.cfg-@samp{(MAC ADDRESS OF NIC)}
++@samp{(FWPATH)}/grub.cfg-@samp{(IPv4 OR IPv6 ADDRESS)}
++@samp{(FWPATH)}/grub.cfg
++@end group
++@end example
 +
-+        grub_file_t file;
-+        file =3D grub_file_open (config, GRUB_FILE_TYPE_CONFIG);
++The client will only attempt to look up an IPv6 address config once, how=
+ever,
++it will try the IPv4 multiple times. The concrete example below shows wh=
+at
++would happen under the IPv4 case.
 +
-+        if (file)
-+          {
-+            grub_file_close (file);
-+            return 0;
-+          }
-+        else
-+          {
-+            if (grub_errno =3D=3D GRUB_ERR_IO)
-+              grub_errno =3D GRUB_ERR_NONE;
-+          }
++@example
++@group
++UUID: 7726a678-7fc0-4853-a4f6-c85ac36a120a
++MAC:  52:54:00:ec:33:81
++IPV4: 10.0.0.130 (0A000082)
++@end group
++@end example
 +
-+        if (grub_strlen (suffix) < slice_size)
-+          break;
++@example
++@group
++@samp{(FWPATH)}/grub.cfg-7726a678-7fc0-4853-a4f6-c85ac36a120a
++@samp{(FWPATH)}/grub.cfg-52-54-00-ec-33-81
++@samp{(FWPATH)}/grub.cfg-0A000082
++@samp{(FWPATH)}/grub.cfg-0A00008
++@samp{(FWPATH)}/grub.cfg-0A0000
++@samp{(FWPATH)}/grub.cfg-0A000
++@samp{(FWPATH)}/grub.cfg-0A00
++@samp{(FWPATH)}/grub.cfg-0A0
++@samp{(FWPATH)}/grub.cfg-0A
++@samp{(FWPATH)}/grub.cfg-0
++@samp{(FWPATH)}/grub.cfg
++@end group
++@end example
 +
-+        config[grub_strlen (config) - slice_size] =3D '\0';
-+      }
-+
-+    return 1;
-+  }
-+
-+  config_len =3D grub_strlen (config);
-+  config[config_len] =3D '-';
-+  suffix =3D config + config_len + 1;
-+
-+  struct grub_net_network_level_interface *inf;
-+  FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
-+    {
-+      /* By the Client UUID. */
-+
-+      char client_uuid_var[sizeof ("net_") + grub_strlen (inf->name) +
-+                           sizeof ("_clientuuid") + 1];
-+      grub_snprintf (client_uuid_var, sizeof (client_uuid_var),
-+                     "net_%s_clientuuid", inf->name);
-+
-+      const char *client_uuid;
-+      client_uuid =3D grub_env_get (client_uuid_var);
-+
-+      if (client_uuid)
-+        {
-+          grub_strcpy (suffix, client_uuid);
-+          if (search_through (1, 0) =3D=3D 0) return GRUB_ERR_NONE;
-+        }
-+
-+      /* By the MAC address. */
-+
-+      /* Add ethernet type */
-+      grub_strcpy (suffix, "01-");
-+
-+      grub_net_hwaddr_to_str (&inf->hwaddress, suffix + 3);
-+
-+      char *ptr;
-+      for (ptr =3D suffix; *ptr; ptr++)
-+        if (*ptr =3D=3D ':')
-+          *ptr =3D '-';
-+
-+      if (search_through (1, 0) =3D=3D 0) return GRUB_ERR_NONE;
-+
-+      /* By IP address */
-+
-+      switch ((&inf->address)->type)
-+        {
-+        case GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4:
-+          {
-+            grub_uint32_t n =3D grub_be_to_cpu32 ((&inf->address)->ipv4)=
-;
-+            grub_snprintf (suffix, GRUB_NET_MAX_STR_ADDR_LEN, "%02X%02X%=
-02X%02X", \
-+                           ((n >> 24) & 0xff), ((n >> 16) & 0xff),      =
-\
-+                           ((n >> 8) & 0xff), ((n >> 0) & 0xff));
-+
-+            if (search_through (8, 1) =3D=3D 0) return GRUB_ERR_NONE;
-+            break;
-+          }
-+        case GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6:
-+          {
-+            char buf[GRUB_NET_MAX_STR_ADDR_LEN];
-+            struct grub_net_network_level_address base;
-+            base.type =3D GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
-+            grub_memcpy (&base.ipv6, ((&inf->address)->ipv6), 16);
-+            grub_net_addr_to_str (&base, buf);
-+
-+            for (ptr =3D buf; *ptr; ptr++)
-+              if (*ptr =3D=3D ':')
-+                *ptr =3D '-';
-+
-+            grub_snprintf (suffix, GRUB_NET_MAX_STR_ADDR_LEN, "%s", buf)=
-;
-+            if (search_through (1, 0) =3D=3D 0) return GRUB_ERR_NONE;
-+            break;
-+          }
-+        case GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV:
-+          return grub_error (GRUB_ERR_BUG, "shouldn't reach here");
-+        default:
-+          return grub_error (GRUB_ERR_BUG,
-+                             "unsupported address type %d", (&inf->addre=
-ss)->type);
-+        }
-+    }
-+
-+  /* Remove the remaining minus sign at the end. */
-+  config[config_len] =3D '\0';
-+
-+  return GRUB_ERR_NONE;
-+}
-+
- static struct grub_preboot *fini_hnd;
+ After GRUB has started, files on the TFTP server will be accessible via =
+the
+ @samp{(tftp)} device.
 =20
- static grub_command_t cmd_addaddr, cmd_deladdr, cmd_addroute, cmd_delrou=
-te;
-diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-index 1b03dfd57b9..cdeb58f1a1e 100644
---- a/grub-core/normal/main.c
-+++ b/grub-core/normal/main.c
-@@ -323,10 +323,19 @@ grub_cmd_normal (struct grub_command *cmd __attribu=
-te__ ((unused)),
-=20
-       prefix =3D grub_env_get ("prefix");
-       if (prefix)
--	{
--	  config =3D grub_xasprintf ("%s/grub.cfg", prefix);
--	  if (! config)
--	    goto quit;
-+        {
-+          grub_size_t config_len;
-+          config_len =3D grub_strlen (prefix) +
-+                      sizeof ("/grub.cfg-XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXX=
-XXXXX");
-+          config =3D grub_malloc (config_len);
-+
-+          if (! config)
-+            goto quit;
-+
-+          grub_snprintf (config, config_len, "%s/grub.cfg", prefix);
-+
-+          if (grub_strncmp (prefix + 1, "tftp", sizeof ("tftp") - 1) =3D=
-=3D 0)
-+            grub_net_search_config_file (config);
-=20
- 	  grub_enter_normal_mode (config);
- 	  grub_free (config);
-diff --git a/include/grub/net.h b/include/grub/net.h
-index 3b9fb74453c..b37155bce34 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -578,4 +578,7 @@ extern char *grub_net_default_server;
-=20
- #define VLANTAG_IDENTIFIER 0x8100
-=20
-+grub_err_t
-+grub_net_search_configfile (char *config);
-+
- #endif /* ! GRUB_NET_HEADER */
 --=20
 2.21.0
 
