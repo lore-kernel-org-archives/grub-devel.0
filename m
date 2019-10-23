@@ -1,97 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iMvHS-00065K-OR
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2019 10:37:02 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48323)
+	id 1iN4kk-0004D7-Hm
+	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2019 20:43:54 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39058)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <glaubitz@physik.fu-berlin.de>) id 1iMvHO-00061E-Pl
- for grub-devel@gnu.org; Tue, 22 Oct 2019 10:36:59 -0400
+ (envelope-from <eschwartz@archlinux.org>) id 1iN4kh-0004Cs-UF
+ for grub-devel@gnu.org; Tue, 22 Oct 2019 20:43:53 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <glaubitz@physik.fu-berlin.de>) id 1iMvHN-0004O8-F7
- for grub-devel@gnu.org; Tue, 22 Oct 2019 10:36:58 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:39063)
+ (envelope-from <eschwartz@archlinux.org>) id 1iN4kg-0000vk-FD
+ for grub-devel@gnu.org; Tue, 22 Oct 2019 20:43:51 -0400
+Received: from orion.archlinux.org ([2a01:4f8:160:6087::1]:53274)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1iMvHN-0004K2-8f
- for grub-devel@gnu.org; Tue, 22 Oct 2019 10:36:57 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.85)
- with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id <1iMvHD-003tTa-SC>; Tue, 22 Oct 2019 16:36:47 +0200
-Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
- by inpost2.zedat.fu-berlin.de (Exim 4.85)
- with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id <1iMvHC-002Q96-UC>; Tue, 22 Oct 2019 16:36:47 +0200
-Subject: Re: [PATCH v3 5/5] docs: Update info with grub.cfg netboot selection
- order
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <daniel.kiper@oracle.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Cc: Vladimir Serbinenko <phcoder@gmail.com>,
- Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
- Robert Marshall <rmarshall@redhat.com>
-References: <20191022084814.8071-1-javierm@redhat.com>
- <20191022084814.8071-6-javierm@redhat.com>
- <20191022142619.fssmpp6aczdik2hh@tomti.i.net-space.pl>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
- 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
- scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <95198a49-fab4-4dc7-840d-916e2fc4ab7d@physik.fu-berlin.de>
-Date: Tue, 22 Oct 2019 16:36:45 +0200
+ (Exim 4.71) (envelope-from <eschwartz@archlinux.org>)
+ id 1iN4kf-0000rg-Sa
+ for grub-devel@gnu.org; Tue, 22 Oct 2019 20:43:50 -0400
+Received: from orion.archlinux.org (localhost [127.0.0.1])
+ by orion.archlinux.org (Postfix) with ESMTP id E4EA2160962D2B
+ for <grub-devel@gnu.org>; Wed, 23 Oct 2019 00:43:33 +0000 (UTC)
+Received: from [IPv6:2600:1700:57f0:ca20:763a:c795:fcf6:91ea] (unknown
+ [IPv6:2600:1700:57f0:ca20:763a:c795:fcf6:91ea])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: eschwartz)
+ by orion.archlinux.org (Postfix) with ESMTPSA id 8E31C160962D2A
+ for <grub-devel@gnu.org>; Wed, 23 Oct 2019 00:43:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=archlinux.org;
+ s=orion; t=1571791413;
+ bh=HHvHeJkWP1YLuagQmcLLEDHsVcCsqHhq+/zpZzxdK8o=;
+ h=Subject:To:References:From:Date:In-Reply-To;
+ b=NYvXg8OHMaupBaXrZ64QvKQU008BFdhKiO9PSVP8Win/abmet66aQA80ec+GsXuvH
+ GQ+S9QVNbrkeqf8E2Np58f+3nT+PLsMOTMEB3s/LaU7pUktfq6NmsBkCcDoVW6KXEP
+ K61QgZwpbS5tUELF8cBanojUtZR0YzZ0GJ55UdfBEGsll/RuEL6V5X/tfDC9M6grmD
+ +S648mIF/FZcD3Ffr5vPh6it/wXlflc5RbsxMlreO6BSIbd/iHVG2PBn3gTvLf1rvm
+ QNnQjbHe04t49CqZ0+B5msWTBlxjmAKSKV0GGti+1b1c/jIEbopeLYlS6QEfittfDy
+ ajapJYoAiXRGcISDWwtBiPyWuSmGpTxMB/g/zUnlfzqgRDiSMDksjsg4082G4Tjj8V
+ Q05s3i3caE3Q9JWrSrYN+0JeOdb1jyktb2kiODPM/t5g8fd5rzYEMVsYu80KSGM5N9
+ 4zZKP2YlUt4/W6GGYwkiK46Mki2ri7S/cF8eT47sH8oOnMWDvctskHvdFXrD5K8HqA
+ 0u6y2LvTiVgKv6u7H4tM7dqjAjqf5TmUyCBndLW+po5C+BUMm/0x7hw7mgO4Y3Thr+
+ gmLYkZ94jhRFhXA9eN/EfQGT5lb5BqcH9yC1xHWdmL0r6B4/sLo2gD4IcxKh6FA+MR
+ DfCIgCdVzh4OoxlCTfEbB+uQ=
+Subject: Re: [PATCH] grub-mkconfig: use portable 'command -v' to detect
+ installed programs
+To: grub-devel@gnu.org
+References: <20191017030306.369509-1-eschwartz@archlinux.org>
+ <20191021150915.f4zqxv6uqrjfj3hs@tomti.i.net-space.pl>
+From: Eli Schwartz <eschwartz@archlinux.org>
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <f438aeb4-147a-7d47-b064-9299f8f69985@archlinux.org>
+Date: Tue, 22 Oct 2019 20:43:29 -0400
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
  Thunderbird/68.1.1
 MIME-Version: 1.0
-In-Reply-To: <20191022142619.fssmpp6aczdik2hh@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 160.45.32.140
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 130.133.4.66
+In-Reply-To: <20191021150915.f4zqxv6uqrjfj3hs@tomti.i.net-space.pl>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature";
+ boundary="HcJ0o2bg7a2U7Gg0yVXedNtnFUhSErOPN"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a01:4f8:160:6087::1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -103,32 +69,87 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Oct 2019 14:37:01 -0000
+X-List-Received-Date: Wed, 23 Oct 2019 00:43:53 -0000
 
-On 10/22/19 4:26 PM, Daniel Kiper wrote:
-> On Tue, Oct 22, 2019 at 10:48:14AM +0200, Javier Martinez Canillas wrote:
->> From: Robert Marshall <rmarshall@redhat.com>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--HcJ0o2bg7a2U7Gg0yVXedNtnFUhSErOPN
+Content-Type: multipart/mixed; boundary="lQVOd1x3yPJsvQjyGaEc63u9gctrbgK3b"
+
+--lQVOd1x3yPJsvQjyGaEc63u9gctrbgK3b
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US-large
+Content-Transfer-Encoding: quoted-printable
+
+On 10/21/19 11:09 AM, Daniel Kiper wrote:
+> On Wed, Oct 16, 2019 at 11:03:06PM -0400, Eli Schwartz wrote:
+>> The 'which' utility is not guaranteed to be installed either, and if i=
+t
+>> is, its behavior is not portable either.
 >>
->> Add documentation to the grub info page that specifies the order
->> netboot clients use to select a grub configuration file.
+>> Conversely, the 'command -v' shell builtin is required to exist in all=
+
+>> POSIX 2008 compliant shells, and is thus guaranteed to work everywhere=
+=2E
 >>
->> Signed-off-by: Robert Marshall <rmarshall@redhat.com>
->> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> 
-> Wow! We have a doc! Nice!
-That reminds me: Google has actually a project like GSoC these days, just
-for documentation. It's called "Google Season of Docs" [1].
+>> Examples of open-source shells likely to be installed as /bin/sh on
+>> linux, which implement the 11-year-old standard:
+>> bash, dash, busybox ash, ksh, mksh, zsh
+>>
+>> A side benefit of using the POSIX portable option is that it requires
+>> neither an external disk executable, nor (because unlike 'which', the
+>> exit code is reliable) a subshell fork. This therefore represents a mi=
+ld
+>> speedup.
+>=20
+> Missing SOB. I can add it in your behalf if this not a problem for you.=
 
-It seems an interesting option for paying technical writers to work on
-documentation which is often lacking in many open source projects.
+> Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+My apologies for the missing Signed-off-by, I did not realize that this
+project expects to see them and I usually configure that per-repository.
 
-Adrian
+You are more than welcome to add it on my behalf, and I hereby confirm
+my Developer Certificate of Origin
 
-> [1] https://developers.google.com/season-of-docs
+--=20
+Eli Schwartz
+Arch Linux Bug Wrangler and Trusted User
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+
+--lQVOd1x3yPJsvQjyGaEc63u9gctrbgK3b--
+
+--HcJ0o2bg7a2U7Gg0yVXedNtnFUhSErOPN
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEvSewel70XCra9w4EhIGKaBmvSpsFAl2vojEACgkQhIGKaBmv
+SpsVQw/+IgwgsT93Ox6LOdvVNB39XmnLCqAN07yKJd1bD/6kCqroEG6v0cSbu5TR
+lQWev+UJA+90MEuS3vQ/CIZa7kUJPLgCdpPA5yd4f1da0G2FEmhfsfJv1ZjLeuUm
+xvTUAewN75j1EFrvPFqqzaOtjC1y6s2+HwsnT4mWQOEKuwy1fpsdxbLF7snlqThp
+KuZNzjcoZ8I2qXyUjeFKQF1sZiVG6djOfmLqQUdgguttQqsMkhj8osv+2t2MljKA
+cVN+VnLPekab7erduiWkEqhCHW9PYh30Q+UK9dZ2VzumIUgG9/J0eOAue3RtL8UC
+GXg4XcgyN3yajzeFBuImqmxUKspLQA1JkYoaGN5izucXykAv5AXzvEqHTLpF/a0J
+oXasb0e7+fulASOiKLoLvQNmlQ8CEIslZfi6DkcG+69kO5uJcDWp7TIZ8Xd+0MxI
+aZPqtwqZbFnaR+zCRHBjlQw6Fi8ZJfAPIJyHVOIHup5wUxM89hxgmawS3toQpzXN
+m4mEytfNXZADHcBMSoB2nHz/15X6thLe8q+hgV3ZSHm45E3QS4sDOkAu3Hq/Kaa7
+adUu5U+3FYlPaKNy2vP6Cxx0wRTbgF/ySRNAX4f8Fia/JJkc9TuXYGEg7voLAIGa
+gbZD0jcXd4xObp/d0m6vN/TpWAlasQvJaPlVZ0jmFtO3G1CKj4KJAjMEAQEKAB0W
+IQRgQRMEwJ02YoNA7v/OsWfvtXIr1gUCXa+iMQAKCRDOsWfvtXIr1hbtEADfbyhy
+FPvdpvhel/ZbwRVba+JH9IR3KU9D3ToMo45GjUkLdKmo4SCdP4+UwPR6Np+QcGIS
+rFlq/VBeo/ikPU/DD9uqmZ3KeBasN2UPYCiNtu2k5WhKVruIHtl8Hgw/T7P4JTmP
+dhP0HgB/3I/yzFnsTb7AHVpccYjnTmkfWq9bm22N2afO8M4o1FJ4hLBcRf2a32DR
+q5iyAV1ccYVOTPoQ5oPMbLFvjPhfK3sE0BqL/AW0WsjcXArB1dW+iqBYQNPN2LhB
++ggwjGOZQDgpK/OwwbY2FwAss2yA2C8GtFL/WrdiyumOyIW0dk1e2vdgiBBnRj0y
+cXDANt5rc6VYH2JB9A0NMxyl4XcqqdyHDT0mr/6XzJS0t2uOYcNzoxnlcL9r0X/3
+NAKxR28EvyHyG5Efec/rJXcADr1zriURWQKGcB2xRgccAyhPrxumMw7enk3SO/hv
+a1FhsLbbc8geS0Wdi8bmqQC/QSaqTI3K7/3NMZutsveVWez56hGbYQ7pLxVJySc0
+FkD8KZPR2kt+yDb5BtH7VTSL04fIzz7n8pOShVJFoyj0v4+mbfJ/63rlWgo750tA
+CQUtSC6SBA8J80w3Zzho/g5UEdNUOnsuK7uycqhVNPZ1xnORjhL0QuOEcJecsXd1
+Bf9MGZmDCBZHMVPDG011g/JK9MQCLI7LwAE2EQ==
+=GTE/
+-----END PGP SIGNATURE-----
+
+--HcJ0o2bg7a2U7Gg0yVXedNtnFUhSErOPN--
 
