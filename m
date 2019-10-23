@@ -1,73 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iN5mz-0006Fw-UW
-	for mharc-grub-devel@gnu.org; Tue, 22 Oct 2019 21:50:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43775)
+	id 1iNCQK-00030d-6a
+	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2019 04:55:26 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51881)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <nvinson234@gmail.com>) id 1iN5mw-0006Ew-TR
- for grub-devel@gnu.org; Tue, 22 Oct 2019 21:50:16 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1iNCQF-0002tE-El
+ for grub-devel@gnu.org; Wed, 23 Oct 2019 04:55:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <nvinson234@gmail.com>) id 1iN5mv-0003ap-QY
- for grub-devel@gnu.org; Tue, 22 Oct 2019 21:50:14 -0400
-Received: from mail-qt1-x844.google.com ([2607:f8b0:4864:20::844]:40417)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <nvinson234@gmail.com>)
- id 1iN5mv-0003ab-M5
- for grub-devel@gnu.org; Tue, 22 Oct 2019 21:50:13 -0400
-Received: by mail-qt1-x844.google.com with SMTP id o49so22152117qta.7
- for <grub-devel@gnu.org>; Tue, 22 Oct 2019 18:50:13 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=subject:to:references:from:message-id:date:user-agent:mime-version
- :in-reply-to:content-language:content-transfer-encoding;
- bh=C5swkvsntRqP6vbhXOtDde39qZTDysuzWZjMfHG0pQ8=;
- b=Rsx0sLyEwAgrge4tEBx8fgy7/BGcH48J/DQr+DB6d7aaVjlQrA/2yT2srHFmosVMwU
- JsKJ+FLa4jULcSJnCFQaYYtXa5j9DzxtGg3XhhSjCwJZtoWs5YoZ52eSPFHT3P3uvjOf
- iUOyn0lLCoTYuDfnqTVBAivHJlZqDOxpW8OeR/7t+WAbCybiypggeEFZe2NsoNgRnBzG
- 5xm7jMgD47YYDjmRc6eJmxQeKxLzW5OyvPtRMXwvOIJMdBPlaYa3K3qH5xrdRjK+RLYa
- 7zr5v0q16IWOK9o6qa7/dQ1lzfcL5bCUQ8nhoHMzXa+ryYRiKAwSKxQY9hXfJDn2t1MO
- YX0g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=C5swkvsntRqP6vbhXOtDde39qZTDysuzWZjMfHG0pQ8=;
- b=e/++Ov1LtD2DUpCAKa9RNzHBrwB3b0WPCo0v/ZmQW+k4n7Mujptno1P3B0koNyUPsI
- HEW0t7tclaL+VMbfzUAMJqmsSKzdVl7ePVkKHy7mWxQd1wpHY5tKOYPVZ3VMKVIUo18H
- ze0y8mveND1KfR/DuPCaIps02xJEJXBU1+4b8/nLvQcASTnMvoZqsJh6Sqp/+akJNh6I
- WgeJr9NOVsXdSX5UrY43lC/ak93lkmj8O8mmXo4fYMGK9GfFu+ujk3dipLz3MvMGqna8
- C8AMDo1iaPpzJf7frp0sT2MCIf5TvtklYv4D12VcDbmImVZyOzdgQvKtq9aAUqyqNYzT
- 0YJQ==
-X-Gm-Message-State: APjAAAWoYFCltyqigYSNm/SIzg/sjPcGa/KR0y7gYzbulv84k9dxd+2o
- mSL+B9KJGx7TWDoU0QtvtfhGSDYR
-X-Google-Smtp-Source: APXvYqwQjPhyQ12aVEI1Y6s0NDA+LWuhaVDjY7FX5BdJbaxWiYdOMiPdI5vkpGGVUPLJb2ZDbYSrMQ==
-X-Received: by 2002:ac8:b42:: with SMTP id m2mr6721233qti.174.1571795412288;
- Tue, 22 Oct 2019 18:50:12 -0700 (PDT)
-Received: from ?IPv6:2606:a000:111d:3fe:4433:f3cf:2119:ef54?
- (cpe-2606-A000-111D-3FE-4433-F3CF-2119-EF54.dyn6.twc.com.
- [2606:a000:111d:3fe:4433:f3cf:2119:ef54])
- by smtp.gmail.com with ESMTPSA id f21sm8919740qte.36.2019.10.22.18.50.11
- for <grub-devel@gnu.org>
- (version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
- Tue, 22 Oct 2019 18:50:11 -0700 (PDT)
-Subject: Re: [PATCH] Enable pager by default
-To: grub-devel@gnu.org
-References: <20191018124318.16361-1-javierm@redhat.com>
- <20191021145619.gewxm5eys4qu2ahp@tomti.i.net-space.pl>
- <6569e1ee-36e9-b774-0332-b746d591843b@redhat.com>
- <20191022140428.ignbsxgngmq4bm6x@tomti.i.net-space.pl>
-From: Nicholas Vinson <nvinson234@gmail.com>
-Message-ID: <736b99b7-0b90-c820-227f-e86ce440c509@gmail.com>
-Date: Tue, 22 Oct 2019 21:50:10 -0400
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
- Thunderbird/60.9.0
+ (envelope-from <dkiper@net-space.pl>) id 1iNCQD-0000YO-DM
+ for grub-devel@gnu.org; Wed, 23 Oct 2019 04:55:15 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:56096)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iNCQB-0000VC-Ia
+ for grub-devel@gnu.org; Wed, 23 Oct 2019 04:55:13 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:33614 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1929494AbfJWIzC (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 23 Oct 2019 10:55:02 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 23 Oct 2019 10:55:00 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>,
+ Vladimir Serbinenko <phcoder@gmail.com>
+Subject: Re: [PATCH v3] Add GRUB_DISABLE_UUID
+Message-ID: <20191023085500.7a36kkljuliufsgt@tomti.i.net-space.pl>
+References: <20191022084428.5974-1-javierm@redhat.com>
 MIME-Version: 1.0
-In-Reply-To: <20191022140428.ignbsxgngmq4bm6x@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2607:f8b0:4864:20::844
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20191022084428.5974-1-javierm@redhat.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -79,51 +46,114 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Oct 2019 01:50:16 -0000
+X-List-Received-Date: Wed, 23 Oct 2019 08:55:17 -0000
 
+Adding Nicholas...
 
+On Tue, Oct 22, 2019 at 10:44:28AM +0200, Javier Martinez Canillas wrote:
+> From: Peter Jones <pjones@redhat.com>
+>
+> The grub-mkconfig and 10_linux scripts by default attempt to use a UUID to
+> set the root kernel command line parameter and the $root GRUB environment
+> variable.
+>
+> The former can be disabled by setting the GRUB_DISABLE_LINUX_UUID variable
+> to "true", but there is currently no way to disable the latter.
+>
+> The generated grub config uses the search command with the --fs-uuid option
+> to find the device that has to be set as $root, i.e:
+>
+>  search --no-floppy --fs-uuid --set=root ...
+>
+> This is usually more reliable but in some cases it may not be appropriate,
+> so this patch introduces a new GRUB_DISABLE_UUID variable that can be used
+> to disable searching for the $root device by filesystem UUID.
+>
+> When disabled, the $root device will be set to the value specified in the
+> device.map as found by the grub-probe --target=compatibility_hint option.
+>
+> When setting GRUB_DISABLE_UUID=true, the GRUB_DISABLE_LINUX_UUID and
+> GRUB_DISABLE_LINUX_PARTUUID variables will also be set to "true" unless
+> these have been explicitly set to "false".
+>
+> That way, the GRUB_DISABLE_UUID variable can be used to force using the
+> device names for both GRUB and Linux.
+>
+> Signed-off-by: Peter Jones <pjones@redhat.com>
+> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-On 10/22/19 10:04, Daniel Kiper wrote:
-> On Tue, Oct 22, 2019 at 10:30:20AM +0200, Javier Martinez Canillas wrote:
->> Hello Daniel,
->>
->> On 10/21/19 4:56 PM, Daniel Kiper wrote:
->>> On Fri, Oct 18, 2019 at 02:43:18PM +0200, Javier Martinez Canillas wrote:
->>>> From: Peter Jones <pjones@redhat.com>
->>>>
->>>> When user enters into the GRUB shell and tries to use help command, lot of
->>>> information is scrolled out of screen and the user doesn't have chance to
->>>> read it. Also, there isn't any information about 'set pager=1' at the end
->>>> of the help output, to tell the user how scrolling could be enabled.
->>>>
->>>> So just enable pager by default which leads to a much better experience.
->>>
->>> Hmmm... What will happen if a command produce tons of output during boot
->>> process? I am afraid that it will hang indefinitely waiting for an user
->>> input. This should not happen. So, I tend to agree that current help
->>> command behavior is annoying but I do not like the solution.
->>
->> Ok. I'll then explore having a paginated output only for the help command
->> instead of globally enabling it by default.
-> 
-> Great! Though I would think about something which can be used also in
-> other commands producing a lot of output. Maybe we should introduce "-p"
-> (pause) command line option for such commands. And I am not against
-> using existing code to do a pause. We just have to do it carefully.
+Nicholas, are you OK with that patch right now? If yes and you could
+add your RB that would be perfect.
 
-I think default paging behavior could be handled by an environment 
-variable with paging disabled by default. GRUB's console could then 
-print a very short message instructing people to set the variable to 
-enable command paging.  I believe this would handle both concerns.
+> ---
+>
+> Changes in v3:
+> - Make the patch more consistent with the logic in commit 51be3372ec8
+>   ("templates: Update grub script template files").
+> - Add Reviewed-by tag from Daniel Kiper.
+>
+> Changes in v2:
+> - Explain better in the commit message why the GRUB_DISABLE_UUID variable
+>   is needed and the difference with the existing GRUB_DISABLE_LINUX_UUID/
+>   GRUB_DISABLE_LINUX_PARTUUID variables.
+> - Remove logic that disabled setting the root cmdline param to either the
+>   filesystem UUID or partition UUID and instead use the existing variables
+>   to disable this.
+>
+>  docs/grub.texi            |  9 +++++++++
+>  util/grub-mkconfig.in     | 10 ++++++++++
+>  util/grub-mkconfig_lib.in |  4 ++--
+>  3 files changed, 21 insertions(+), 2 deletions(-)
+>
+> diff --git a/docs/grub.texi b/docs/grub.texi
+> index d788efe440f..c25ab7a5fe7 100644
+> --- a/docs/grub.texi
+> +++ b/docs/grub.texi
+> @@ -1441,6 +1441,15 @@ enable the use of partition UUIDs, set this option to @samp{false}.
+>  If this option is set to @samp{true}, disable the generation of recovery
+>  mode menu entries.
+>
+> +@item GRUB_DISABLE_UUID
+> +Normally, @command{grub-mkconfig} will generate menu entries that use
+> +universally-unique identifiers (UUIDs) to identify various filesystems to
+> +search for files.  This is usually more reliable, but in some cases it may
+> +not be appropriate.  To disable this use of UUIDs, set this option to
+> +@samp{true}. Setting this option to @samp{true}, will also set the options
+> +@samp{GRUB_DISABLE_LINUX_UUID} and @samp{GRUB_DISABLE_LINUX_PARTUUID} to
+> +@samp{true}, unless they have been explicilty set to @samp{false}.
+> +
+>  @item GRUB_VIDEO_BACKEND
+>  If graphical video support is required, either because the @samp{gfxterm}
+>  graphical terminal is in use or because @samp{GRUB_GFXPAYLOAD_LINUX} is set,
+> diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+> index a6ce375ed18..fb7fd4902f4 100644
+> --- a/util/grub-mkconfig.in
+> +++ b/util/grub-mkconfig.in
+> @@ -158,6 +158,15 @@ if test -f ${sysconfdir}/default/grub ; then
+>    . ${sysconfdir}/default/grub
+>  fi
+>
+> +if [ "x${GRUB_DISABLE_UUID}" = "xtrue" ]; then
+> +  if [ -z "${GRUB_DISABLE_LINUX_UUID}" ]; then
+> +    GRUB_DISABLE_LINUX_UUID="true"
+> +  fi
+> +  if [ -z "${GRUB_DISABLE_LINUX_PARTUUID}" ]; then
+> +    GRUB_DISABLE_LINUX_PARTUUID="true"
+> +  fi
+> +fi
+> +
+>  # XXX: should this be deprecated at some point?
+>  if [ "x${GRUB_TERMINAL}" != "x" ] ; then
+>    GRUB_TERMINAL_INPUT="${GRUB_TERMINAL}"
+> @@ -227,6 +236,7 @@ export GRUB_DEFAULT \
+>    GRUB_DISABLE_LINUX_UUID \
+>    GRUB_DISABLE_LINUX_PARTUUID \
+>    GRUB_DISABLE_RECOVERY \
+> +  GRUB_DISABLE_UUID \
 
-Nicholas Vinson
+I will move this before GRUB_DISABLE_LINUX_UUID before committing.
+I hope this is not a problem for you.
 
-> 
-> Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-> 
+Daniel
 
