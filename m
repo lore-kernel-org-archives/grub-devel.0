@@ -1,65 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iNGG8-0006M6-8g
-	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2019 09:01:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41066)
+	id 1iNGeK-00029G-QI
+	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2019 09:26:06 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46329)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iNGFu-0006Hb-UF
- for grub-devel@gnu.org; Wed, 23 Oct 2019 09:00:56 -0400
+ (envelope-from <javierm@redhat.com>) id 1iNGeH-00027X-GV
+ for grub-devel@gnu.org; Wed, 23 Oct 2019 09:26:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iNGFt-0004pU-O4
- for grub-devel@gnu.org; Wed, 23 Oct 2019 09:00:50 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:43314)
+ (envelope-from <javierm@redhat.com>) id 1iNGeE-0006zG-4R
+ for grub-devel@gnu.org; Wed, 23 Oct 2019 09:25:59 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:51206)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iNGFt-0004ok-Cw
- for grub-devel@gnu.org; Wed, 23 Oct 2019 09:00:49 -0400
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69])
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iNGeC-0006yn-QC
+ for grub-devel@gnu.org; Wed, 23 Oct 2019 09:25:57 -0400
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71])
  (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
  (No client certificate requested)
- by mx1.redhat.com (Postfix) with ESMTPS id 5CBBA5AFE9
- for <grub-devel@gnu.org>; Wed, 23 Oct 2019 13:00:48 +0000 (UTC)
-Received: by mail-wm1-f69.google.com with SMTP id q22so7248869wmc.1
- for <grub-devel@gnu.org>; Wed, 23 Oct 2019 06:00:48 -0700 (PDT)
+ by mx1.redhat.com (Postfix) with ESMTPS id 4DD5FC04AC69
+ for <grub-devel@gnu.org>; Wed, 23 Oct 2019 13:25:55 +0000 (UTC)
+Received: by mail-wr1-f71.google.com with SMTP id 7so11029923wrl.2
+ for <grub-devel@gnu.org>; Wed, 23 Oct 2019 06:25:55 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=bxQjMaQhwyLpQYJJd4dB/5m9WrRzyeb/aPnJaTvtCTY=;
- b=EiVWcE4qyIpzJpSVw5cu0ifAqobl8+aZKPcyBaZ5biTpPcXGxrFwKqllcywZkUMCOT
- KuYp3Iff8L8OHb6Wd/kGRrCHoGTybymWp5OM09pyu6dLaBa7D/wlOUpD/FevPLOq+q48
- eFuCJYZzMUZdOzGHbYw+dvQRZiukf/hkYhDjfxFTr6AQacAz+m/0rQ4QzvhgMMPC2r2z
- qocBx3F1DNs/I56RW/abe9Z8iU3np0rug6SWHkGdx6l1WE5ZPpIRtmu+jrIrS7Pu+p4e
- YowGkYXoQecnNKg/Pi5Yr4hg2bFKe5HMU0jaYg/tFOvGj9W7icWm2nX7xOXSm6o4Q/Z8
- iSVw==
-X-Gm-Message-State: APjAAAXUmJVIf19Ce+9qJ/zHdOcGenBKqNBMsfX7NQFlbc4RiFP4vZ8i
- n+FDZiBdLqexNapo/jlqVDLbtcloteOBRAfdGpxAn791QTOqJV6QTf4ZvGCVi6UgOfe8MNICBfR
- vx9Z0VUYHO8Q=
-X-Received: by 2002:a05:6000:11cd:: with SMTP id
- i13mr8105143wrx.197.1571835646785; 
- Wed, 23 Oct 2019 06:00:46 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqzLpIeDPYP6YrUZuKY05mI/ZuydUU7EJvcl72409hunYGVjYQ8W2G60fzkSIXSbC0bLbLg5og==
-X-Received: by 2002:a05:6000:11cd:: with SMTP id
- i13mr8105098wrx.197.1571835646386; 
- Wed, 23 Oct 2019 06:00:46 -0700 (PDT)
-Received: from minerva.redhat.com ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id t123sm27423301wma.40.2019.10.23.06.00.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Oct 2019 06:00:45 -0700 (PDT)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: grub-devel@gnu.org
-Cc: Vladimir Serbinenko <phcoder@gmail.com>,
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=LSZjxrBMXbj5kLL5wDt6d3MsMNaetOtSpzSJ5sSP6yo=;
+ b=hLgkyyAUD44gMfjwAVUWTWBmCVeMVFTy6aLjl01pHWTpZ1gPW6BdEEMl5Ek6q9lI9P
+ 2Tn7ZtMmYT3p3V/mBY7kytvH0qVnmj9UQLnja0Fna9P1amLSz+dDp3BdFX8Xo/id6fq3
+ F+zQUsqZYLMnN2101SS8ZASd8oRqNwuUZ7QlWwV4nBgoLkMViQZx67HxgBI+oBTdyb+j
+ J9nptVKi8RGyw26d4BQBKR03kgqO79gD/1PhZJgkW30QHqN1yQguMHNySt4iSvJ5Cx3p
+ zgT7PsKpKuGup/Dp+Fm7AaOZ30i6vS1ibV7eh2ouDlZHCIy7UaRAkg6aHROaiLazl6zE
+ Odjw==
+X-Gm-Message-State: APjAAAWmBbntZYob9DdiFbJejasOoMG7XS6BwzkSU7vpS7zgp64JBLhp
+ V5appJMSDUA6P/6pnAgBxzolDhBjsFdDcWytq83sVYr84YgxznbxeqEtK8WajQqp+IIK+rZXoqL
+ I7VsZnsrh6qo=
+X-Received: by 2002:adf:ffc5:: with SMTP id x5mr5766439wrs.93.1571837153994;
+ Wed, 23 Oct 2019 06:25:53 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqxev1Ikt3+tJLXwCzUM1qe1ZNv1aRKbzas5+Gc2+X1rPrXHkETyJStN1msZpxRfUagC4xPB+g==
+X-Received: by 2002:adf:ffc5:: with SMTP id x5mr5766415wrs.93.1571837153695;
+ Wed, 23 Oct 2019 06:25:53 -0700 (PDT)
+Received: from [192.168.1.13] ([90.168.169.92])
+ by smtp.gmail.com with ESMTPSA id n17sm10002612wrt.25.2019.10.23.06.25.52
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 23 Oct 2019 06:25:52 -0700 (PDT)
+Subject: Re: [PATCH v3] Add GRUB_DISABLE_UUID
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
  Daniel Kiper <daniel.kiper@oracle.com>,
- Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
- Robert Marshall <rmarshall@redhat.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH v4 5/5] docs: Update info with grub.cfg netboot selection order
-Date: Wed, 23 Oct 2019 15:00:33 +0200
-Message-Id: <20191023130034.12834-6-javierm@redhat.com>
-X-Mailer: git-send-email 2.21.0
-In-Reply-To: <20191023130034.12834-1-javierm@redhat.com>
-References: <20191023130034.12834-1-javierm@redhat.com>
+ Vladimir Serbinenko <phcoder@gmail.com>
+References: <20191022084428.5974-1-javierm@redhat.com>
+ <20191023085500.7a36kkljuliufsgt@tomti.i.net-space.pl>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <41b85113-85aa-af8b-1e1e-061176684973@redhat.com>
+Date: Wed, 23 Oct 2019 15:25:51 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.1.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20191023085500.7a36kkljuliufsgt@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
 X-Received-From: 209.132.183.28
@@ -74,96 +75,128 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Oct 2019 13:00:57 -0000
+X-List-Received-Date: Wed, 23 Oct 2019 13:26:03 -0000
 
-From: Robert Marshall <rmarshall@redhat.com>
+On 10/23/19 10:55 AM, Daniel Kiper wrote:
+> Adding Nicholas...
+>
 
-Add documentation to the grub info page that specifies the order
-netboot clients use to select a grub configuration file.
+I thought that updated my CC list adding him but that wasn't the case...
+ 
+> On Tue, Oct 22, 2019 at 10:44:28AM +0200, Javier Martinez Canillas wrote:
+>> From: Peter Jones <pjones@redhat.com>
+>>
+>> The grub-mkconfig and 10_linux scripts by default attempt to use a UUID to
+>> set the root kernel command line parameter and the $root GRUB environment
+>> variable.
+>>
+>> The former can be disabled by setting the GRUB_DISABLE_LINUX_UUID variable
+>> to "true", but there is currently no way to disable the latter.
+>>
+>> The generated grub config uses the search command with the --fs-uuid option
+>> to find the device that has to be set as $root, i.e:
+>>
+>>  search --no-floppy --fs-uuid --set=root ...
+>>
+>> This is usually more reliable but in some cases it may not be appropriate,
+>> so this patch introduces a new GRUB_DISABLE_UUID variable that can be used
+>> to disable searching for the $root device by filesystem UUID.
+>>
+>> When disabled, the $root device will be set to the value specified in the
+>> device.map as found by the grub-probe --target=compatibility_hint option.
+>>
+>> When setting GRUB_DISABLE_UUID=true, the GRUB_DISABLE_LINUX_UUID and
+>> GRUB_DISABLE_LINUX_PARTUUID variables will also be set to "true" unless
+>> these have been explicitly set to "false".
+>>
+>> That way, the GRUB_DISABLE_UUID variable can be used to force using the
+>> device names for both GRUB and Linux.
+>>
+>> Signed-off-by: Peter Jones <pjones@redhat.com>
+>> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+>> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> 
+> Nicholas, are you OK with that patch right now? If yes and you could
+> add your RB that would be perfect.
+> 
+>> ---
+>>
+>> Changes in v3:
+>> - Make the patch more consistent with the logic in commit 51be3372ec8
+>>   ("templates: Update grub script template files").
+>> - Add Reviewed-by tag from Daniel Kiper.
+>>
+>> Changes in v2:
+>> - Explain better in the commit message why the GRUB_DISABLE_UUID variable
+>>   is needed and the difference with the existing GRUB_DISABLE_LINUX_UUID/
+>>   GRUB_DISABLE_LINUX_PARTUUID variables.
+>> - Remove logic that disabled setting the root cmdline param to either the
+>>   filesystem UUID or partition UUID and instead use the existing variables
+>>   to disable this.
+>>
+>>  docs/grub.texi            |  9 +++++++++
+>>  util/grub-mkconfig.in     | 10 ++++++++++
+>>  util/grub-mkconfig_lib.in |  4 ++--
+>>  3 files changed, 21 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/docs/grub.texi b/docs/grub.texi
+>> index d788efe440f..c25ab7a5fe7 100644
+>> --- a/docs/grub.texi
+>> +++ b/docs/grub.texi
+>> @@ -1441,6 +1441,15 @@ enable the use of partition UUIDs, set this option to @samp{false}.
+>>  If this option is set to @samp{true}, disable the generation of recovery
+>>  mode menu entries.
+>>
+>> +@item GRUB_DISABLE_UUID
+>> +Normally, @command{grub-mkconfig} will generate menu entries that use
+>> +universally-unique identifiers (UUIDs) to identify various filesystems to
+>> +search for files.  This is usually more reliable, but in some cases it may
+>> +not be appropriate.  To disable this use of UUIDs, set this option to
+>> +@samp{true}. Setting this option to @samp{true}, will also set the options
+>> +@samp{GRUB_DISABLE_LINUX_UUID} and @samp{GRUB_DISABLE_LINUX_PARTUUID} to
+>> +@samp{true}, unless they have been explicilty set to @samp{false}.
+>> +
+>>  @item GRUB_VIDEO_BACKEND
+>>  If graphical video support is required, either because the @samp{gfxterm}
+>>  graphical terminal is in use or because @samp{GRUB_GFXPAYLOAD_LINUX} is set,
+>> diff --git a/util/grub-mkconfig.in b/util/grub-mkconfig.in
+>> index a6ce375ed18..fb7fd4902f4 100644
+>> --- a/util/grub-mkconfig.in
+>> +++ b/util/grub-mkconfig.in
+>> @@ -158,6 +158,15 @@ if test -f ${sysconfdir}/default/grub ; then
+>>    . ${sysconfdir}/default/grub
+>>  fi
+>>
+>> +if [ "x${GRUB_DISABLE_UUID}" = "xtrue" ]; then
+>> +  if [ -z "${GRUB_DISABLE_LINUX_UUID}" ]; then
+>> +    GRUB_DISABLE_LINUX_UUID="true"
+>> +  fi
+>> +  if [ -z "${GRUB_DISABLE_LINUX_PARTUUID}" ]; then
+>> +    GRUB_DISABLE_LINUX_PARTUUID="true"
+>> +  fi
+>> +fi
+>> +
+>>  # XXX: should this be deprecated at some point?
+>>  if [ "x${GRUB_TERMINAL}" != "x" ] ; then
+>>    GRUB_TERMINAL_INPUT="${GRUB_TERMINAL}"
+>> @@ -227,6 +236,7 @@ export GRUB_DEFAULT \
+>>    GRUB_DISABLE_LINUX_UUID \
+>>    GRUB_DISABLE_LINUX_PARTUUID \
+>>    GRUB_DISABLE_RECOVERY \
+>> +  GRUB_DISABLE_UUID \
+> 
+> I will move this before GRUB_DISABLE_LINUX_UUID before committing.
+> I hope this is not a problem for you.
+> 
 
-Signed-off-by: Robert Marshall <rmarshall@redhat.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+Yes, I'm OK with that. Thanks.
 
----
+> Daniel
+> 
 
-Changes in v4:
-- Mention that the UUID is unique to the machine and not the NIC and also
-  refer to the RFC 4578 where the client UUID DHCP option is specified.
-
-Changes in v3:
-- Add a patch documenting the grub.cfg netboot selection order.
-
-Changes in v2: None
-
- docs/grub.texi | 46 ++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
-
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 5ac61c09d1b..2f69c47175e 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -2486,6 +2486,52 @@ grub-mknetdir --net-directory=3D/srv/tftp --subdir=
-=3D/boot/grub -d /usr/lib/grub/i38
- Then follow instructions printed out by grub-mknetdir on configuring you=
-r DHCP
- server.
-=20
-+The grub.cfg file is placed in the same directory as the path output by
-+grub-mknetdir hereafter referred to as FWPATH. GRUB will search for its
-+configuration files in order using the following rules where the appende=
-d
-+value corresponds to a value on the client machine.
-+
-+@example
-+@group
-+@samp{(FWPATH)}/grub.cfg-@samp{(UUID OF MACHINE)}
-+@samp{(FWPATH)}/grub.cfg-@samp{(MAC ADDRESS OF NIC)}
-+@samp{(FWPATH)}/grub.cfg-@samp{(IPv4 OR IPv6 ADDRESS)}
-+@samp{(FWPATH)}/grub.cfg
-+@end group
-+@end example
-+
-+The UUID is the Client Machine Identifier Option Definition as specified=
- in
-+RFC 4578. The client will only attempt to loouk up a UUID config file if=
- it
-+was provided by the DHCP server.
-+
-+The client will only attempt to look up an IPv6 address config once, how=
-ever,
-+it will try the IPv4 multiple times. The concrete example below shows wh=
-at
-+would happen under the IPv4 case.
-+
-+@example
-+@group
-+UUID: 7726a678-7fc0-4853-a4f6-c85ac36a120a
-+MAC:  52:54:00:ec:33:81
-+IPV4: 10.0.0.130 (0A000082)
-+@end group
-+@end example
-+
-+@example
-+@group
-+@samp{(FWPATH)}/grub.cfg-7726a678-7fc0-4853-a4f6-c85ac36a120a
-+@samp{(FWPATH)}/grub.cfg-52-54-00-ec-33-81
-+@samp{(FWPATH)}/grub.cfg-0A000082
-+@samp{(FWPATH)}/grub.cfg-0A00008
-+@samp{(FWPATH)}/grub.cfg-0A0000
-+@samp{(FWPATH)}/grub.cfg-0A000
-+@samp{(FWPATH)}/grub.cfg-0A00
-+@samp{(FWPATH)}/grub.cfg-0A0
-+@samp{(FWPATH)}/grub.cfg-0A
-+@samp{(FWPATH)}/grub.cfg-0
-+@samp{(FWPATH)}/grub.cfg
-+@end group
-+@end example
-+
- After GRUB has started, files on the TFTP server will be accessible via =
-the
- @samp{(tftp)} device.
-=20
---=20
-2.21.0
-
+Best regards,
+-- 
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
 
