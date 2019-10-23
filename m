@@ -1,34 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iNCdo-0002el-VO
-	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2019 05:09:16 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53364)
+	id 1iNCib-00059x-DK
+	for mharc-grub-devel@gnu.org; Wed, 23 Oct 2019 05:14:13 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54594)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iNCdm-0002dQ-8l
- for grub-devel@gnu.org; Wed, 23 Oct 2019 05:09:15 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1iNCiX-00056W-TV
+ for grub-devel@gnu.org; Wed, 23 Oct 2019 05:14:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iNCdk-0005Bq-UT
- for grub-devel@gnu.org; Wed, 23 Oct 2019 05:09:14 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:56142)
+ (envelope-from <dkiper@net-space.pl>) id 1iNCiS-0006fc-AO
+ for grub-devel@gnu.org; Wed, 23 Oct 2019 05:14:07 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:56159)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>)
- id 1iNCdk-0005BY-JS; Wed, 23 Oct 2019 05:09:12 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:33626 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iNCiO-0006e6-NY
+ for grub-devel@gnu.org; Wed, 23 Oct 2019 05:14:02 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:33632 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1925328AbfJWJJJ (ORCPT <rfc822;grub-devel@gnu.org> + 1 other);
- Wed, 23 Oct 2019 11:09:09 +0200
+ id S1910957AbfJWJN5 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 23 Oct 2019 11:13:57 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 23 Oct 2019 11:09:07 +0200
+Date: Wed, 23 Oct 2019 11:13:55 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Miguel Arruga Vivas <rosen644835@gmail.com>
-Cc: guix-devel@gnu.org, grub-devel@gnu.org
-Subject: Re: Reproducible grub-install
-Message-ID: <20191023090907.6sfuq6ne5mipdc5r@tomti.i.net-space.pl>
-References: <20191021163021.1a3ca543@gmail.com>
+To: Nicholas Vinson <nvinson234@gmail.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] Enable pager by default
+Message-ID: <20191023091355.jwojcerqrfgtwlta@tomti.i.net-space.pl>
+References: <20191018124318.16361-1-javierm@redhat.com>
+ <20191021145619.gewxm5eys4qu2ahp@tomti.i.net-space.pl>
+ <6569e1ee-36e9-b774-0332-b746d591843b@redhat.com>
+ <20191022140428.ignbsxgngmq4bm6x@tomti.i.net-space.pl>
+ <736b99b7-0b90-c820-227f-e86ce440c509@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20191021163021.1a3ca543@gmail.com>
+In-Reply-To: <736b99b7-0b90-c820-227f-e86ce440c509@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -44,68 +48,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Oct 2019 09:09:15 -0000
+X-List-Received-Date: Wed, 23 Oct 2019 09:14:12 -0000
 
-On Mon, Oct 21, 2019 at 04:30:21PM +0200, Miguel Arruga Vivas wrote:
-> Hi, everybody!
+On Tue, Oct 22, 2019 at 09:50:10PM -0400, Nicholas Vinson wrote:
+> On 10/22/19 10:04, Daniel Kiper wrote:
+> > On Tue, Oct 22, 2019 at 10:30:20AM +0200, Javier Martinez Canillas wrote:
+> > > Hello Daniel,
+> > >
+> > > On 10/21/19 4:56 PM, Daniel Kiper wrote:
+> > > > On Fri, Oct 18, 2019 at 02:43:18PM +0200, Javier Martinez Canillas wrote:
+> > > > > From: Peter Jones <pjones@redhat.com>
+> > > > >
+> > > > > When user enters into the GRUB shell and tries to use help command, lot of
+> > > > > information is scrolled out of screen and the user doesn't have chance to
+> > > > > read it. Also, there isn't any information about 'set pager=1' at the end
+> > > > > of the help output, to tell the user how scrolling could be enabled.
+> > > > >
+> > > > > So just enable pager by default which leads to a much better experience.
+> > > >
+> > > > Hmmm... What will happen if a command produce tons of output during boot
+> > > > process? I am afraid that it will hang indefinitely waiting for an user
+> > > > input. This should not happen. So, I tend to agree that current help
+> > > > command behavior is annoying but I do not like the solution.
+> > >
+> > > Ok. I'll then explore having a paginated output only for the help command
+> > > instead of globally enabling it by default.
+> >
+> > Great! Though I would think about something which can be used also in
+> > other commands producing a lot of output. Maybe we should introduce "-p"
+> > (pause) command line option for such commands. And I am not against
+> > using existing code to do a pause. We just have to do it carefully.
 >
-> After taking a deeper look into our (guix's) grub installation
-> procedure, I have the thought that it could be a neat idea to make the
-> boot directory an actual derivation instead something of the global
-> status.
+> I think default paging behavior could be handled by an environment variable
+> with paging disabled by default. GRUB's console could then print a very
 
-I do not understand what you mean by "make the boot directory an actual
-derivation instead something of the global status". Could you elaborate
-more about that?
+Well, it is handled in that way. So?
 
-> From what I currently understand:
->
->   - boot.img/core.img and load.cfg: The written images must be replaced
->     on each installation.  This is one task performed by grub-install.
+> short message instructing people to set the variable to enable command
+> paging.  I believe this would handle both concerns.
 
-Yep.
-
->   - /boot/grub/*: The contents of these folders should be reproducible,
->     such as the modules or the localization binaries, as currently
->     grub.cfg is.  This is the other task performed by grub-install.
-
-I am not sure why grub.cfg have to be reproducible. OK, to some extent
-it has but...
-
->
->   - /boot/grub/grubenv: IIUC, this file must be writable by grub.  This
->     should not be on the store, and not sharing the path may be the
->     main problem right now to implement this.
-
-I do not understand this.
-
-> AFAIK, the grubenv problem requires a modification of the grub code if
-> we try to use a different path for this kind-of-modifiable file, so this
-> would require modify grub to being able to lookup for that file
-> somewhere else.  This way the global state can be made explicit.
-
-What do you mean by "This way the global state can be made explicit."?
-
-> The image installation into the device is a separate issue from the
-> binaries installation, that could be separated into two separate
-> binaries, or two steps/flags for grub-install, one for binaries
-> installation into ${boot-directory}/grub and the other one for load.cfg
-> generation and core/boot.img installation.
-
-Why do you need to separate this thing into two steps?
-
-> To everyone: Are you aware of any other way to achieve this?  What do
-> you think?
->
-> To grub-devel: I'd be able to send patches for the latter if you think
-
-Patches are always welcome...
-
-> it is a good idea without help, but I guess that the first kind of
-> modification would need some and deeper study of grub code.
->
-
-Yep...
+This is an option too. Though I am not convinced to change the global
+variable to change the behavior of one command.
 
 Daniel
 
