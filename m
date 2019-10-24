@@ -1,40 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iNevL-0004Aa-7f
-	for mharc-grub-devel@gnu.org; Thu, 24 Oct 2019 11:21:15 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46839)
+	id 1iNfKo-00041q-Pm
+	for mharc-grub-devel@gnu.org; Thu, 24 Oct 2019 11:47:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50606)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iNevG-00043k-Tm
- for grub-devel@gnu.org; Thu, 24 Oct 2019 11:21:11 -0400
+ (envelope-from <phcoder@gmail.com>) id 1iNfKm-0003x9-0Q
+ for grub-devel@gnu.org; Thu, 24 Oct 2019 11:47:33 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iNevF-0003I3-N9
- for grub-devel@gnu.org; Thu, 24 Oct 2019 11:21:10 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:59471)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iNevF-0003Hr-Bo
- for grub-devel@gnu.org; Thu, 24 Oct 2019 11:21:09 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:35634 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1927604AbfJXPVG (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 24 Oct 2019 17:21:06 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 24 Oct 2019 17:21:04 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <MChang@suse.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] lvm: add lvm cache logical volume handling
-Message-ID: <20191024152104.u3uywhpknw2sjwmi@tomti.i.net-space.pl>
-References: <20191016061516.32129-1-mchang@suse.com>
- <20191023104823.uxaqf5uxkr6jr3lx@tomti.i.net-space.pl>
- <20191024044351.GA8270@mazu>
+ (envelope-from <phcoder@gmail.com>) id 1iNfKk-0003NL-Q1
+ for grub-devel@gnu.org; Thu, 24 Oct 2019 11:47:31 -0400
+Received: from mail-ed1-x542.google.com ([2a00:1450:4864:20::542]:41465)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1iNfKk-0003N8-Jz
+ for grub-devel@gnu.org; Thu, 24 Oct 2019 11:47:30 -0400
+Received: by mail-ed1-x542.google.com with SMTP id a21so1984380edj.8
+ for <grub-devel@gnu.org>; Thu, 24 Oct 2019 08:47:30 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=p7SVU7qYGW/2WU27+Mnw5MwG81q9+0R53BN+s6EFs2A=;
+ b=D7/jY9qAi2C9gv/eQNRQyOplYMJ/CI+G1aUgHK49jNmlQhulaDzYBrJHVUKzc/0Hjg
+ v17E3AtijEPiqLWVg0H+mBxHONItJ726yzfmxkb/bNXjMluf8xRwNQhWaRoE05oeLpTw
+ BJT2qQ8qLhkVVpUcNU9ar20wreKRZXVgFpctoeRjt7GRqavMKS1jNcjnZbcs6zXZUAhW
+ KAS7NEd8KqsZ37OooGcMBzmUnakRJAiXSv7PdS4bBmMR577ns4wT9CxiOBidXMZ41dAs
+ rSnTV3sF34rmq8gMKp2FDFuJc+jdgCQMadeDj/CD0ACT+KULZJNquz7fgMtzlzUJFoQG
+ x7Hg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=p7SVU7qYGW/2WU27+Mnw5MwG81q9+0R53BN+s6EFs2A=;
+ b=hez1aIBnqHLPcuOMVJwDToVacixRmC7FfvLL9XL+iBSkeS3Hg6O6+KVdg0DuAsbs/2
+ LYkMqKg8DWtdaBYgghIKaRXHIBQYtSDaDcHWtm5Yo8G8GheSvNep5D6POmDStOHp5hvj
+ zf7RXsG6r6E6ZkZaUwuHLMAKwA1S8pHFtxUly6yqCgSqKMkN+L/W0W9xcDidHuDtzFx9
+ oP0Do+T0Y0tUJTUhrx2wEGy58E1DuYalQGaoioG9YyVsXG17VmWLZpQgGTHL2D1YzHuT
+ xvugoWwHig4gDR8W74E0ufRii3POLIzMKXyO/4y6yq0cVvnPHy5hjyYOtjTPUoiNuO1n
+ ajhw==
+X-Gm-Message-State: APjAAAUReuVmetPURgJqOx7he+eS+lmB+/fAIhCNI5Z1cg6Jv1if3JeS
+ ILd3jENZBQNEdqrtXPkdJB8l47mr/sJa4JRlJG/uo0i/DH/nvA==
+X-Google-Smtp-Source: APXvYqy5BdCjVyhIXMXn/f6uqnN+R2pvPXejDfPQcyLRuqvbe2d9gyBV8QH/YuSuOFI3fd0yMsvolD/CGHRNINYs9os=
+X-Received: by 2002:a50:90a6:: with SMTP id c35mr3011004eda.22.1571932048050; 
+ Thu, 24 Oct 2019 08:47:28 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20191024044351.GA8270@mazu>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 84.10.22.86
+References: <20191018123901.13945-1-javierm@redhat.com>
+In-Reply-To: <20191018123901.13945-1-javierm@redhat.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Thu, 24 Oct 2019 17:47:15 +0200
+Message-ID: <CAEaD8JPXCTqJBKRZ-0aN28i7-AVPGTMqoN35QTZLoJaZCb6HYA@mail.gmail.com>
+Subject: Re: [PATCH] Fix security issue when reading username and password
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::542
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -46,44 +62,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Oct 2019 15:21:12 -0000
+X-List-Received-Date: Thu, 24 Oct 2019 15:47:33 -0000
 
-On Thu, Oct 24, 2019 at 04:43:58AM +0000, Michael Chang wrote:
-> On Wed, Oct 23, 2019 at 12:48:23PM +0200, Daniel Kiper wrote:
-> > On Wed, Oct 16, 2019 at 06:15:30AM +0000, Michael Chang wrote:
-> > > The lvm cache logical volume is the logical volume consisting of the
-> > > original and the cache pool logical volume. The original is usually on a
-> > > larger and slower storage device while the cache pool is on a smaller
-> > > and faster one. The performance of the original volume can be improved
-> > > by storing the frequently used data on the cache pool to utilize the
-> > > greater performance of faster device.
-> > >
-> > > The default cache mode "writethrough" ensures that any data written will
-> > > be stored both in the cache and on the origin LV, therefore grub can go
-> > > straight to read the original lv as no data loss is guarenteed.
-> > >
-> > > The second cache mode is "writeback", which delays writing from the
-> > > cache pool back to the origin LV to have increased performance. The
-> > > drawback is potential data loss if losing the associated cache device.
-> > >
-> > > During the boot time grub reads the LVM offline i.e. LVM volumes are not
-> > > activated and mounted, IMHO it should be fine to read directly from
-> > > original lv since all cached data should have been flushed back in the
-> > > process of taking it offline.
-> >
-> > Is it possible to enforce all GRUB writes to the original device instead
-> > of cache during installation process?
+This has been committed years ago:
+https://git.savannah.gnu.org/cgit/grub.git/commit/grub-core/lib/crypto.c?id=451d80e52d851432e109771bb8febafca7a5f1f2
+Please contact whoever you got your GRUB from
+
+On Fri, Oct 18, 2019 at 2:39 PM Javier Martinez Canillas
+<javierm@redhat.com> wrote:
 >
-> I couldn't give concrete answer whether it is possible, but it sounds to
-> me not good idea because in general bypassing the cache could
-> potentially break the consistency of data and the data being cached.
+> From: Hector Marco-Gisbert <hecmargi@upv.es>
 >
-> Perhaps some system calls could help to sync the data out of the lvm
-> cache to the original LV during installation process. It seems fsync
-> does it for us, but I didn't have good idea either if it is enough.
+>   This patch fixes two integer underflows at:
+>     * grub-core/lib/crypto.c
+>     * grub-core/normal/auth.c
+>
+> Resolves: CVE-2015-8370
+>
+> Signed-off-by: Hector Marco-Gisbert <hecmargi@upv.es>
+> Signed-off-by: Ismael Ripoll-Ripoll <iripoll@disca.upv.es>
+> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> ---
+>
+>  grub-core/lib/crypto.c  | 2 +-
+>  grub-core/normal/auth.c | 2 +-
+>  2 files changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/grub-core/lib/crypto.c b/grub-core/lib/crypto.c
+> index ca334d5a40e..e6c78d16d39 100644
+> --- a/grub-core/lib/crypto.c
+> +++ b/grub-core/lib/crypto.c
+> @@ -468,7 +468,7 @@ grub_password_get (char buf[], unsigned buf_size)
+>           break;
+>         }
+>
+> -      if (key == '\b')
+> +      if (key == '\b' && cur_len)
+>         {
+>           if (cur_len)
+>             cur_len--;
+> diff --git a/grub-core/normal/auth.c b/grub-core/normal/auth.c
+> index 6be678c0de1..c35ce972473 100644
+> --- a/grub-core/normal/auth.c
+> +++ b/grub-core/normal/auth.c
+> @@ -172,7 +172,7 @@ grub_username_get (char buf[], unsigned buf_size)
+>           break;
+>         }
+>
+> -      if (key == GRUB_TERM_BACKSPACE)
+> +      if (key == GRUB_TERM_BACKSPACE && cur_len)
+>         {
+>           if (cur_len)
+>             {
+> --
+> 2.21.0
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
-May I ask you to investigate that and if it is needed add required
-install code. I mean fsync(), etc.
 
-Daniel
+
+-- 
+Regards
+Vladimir 'phcoder' Serbinenko
 
