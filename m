@@ -1,79 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iNdrV-0000VL-5l
-	for mharc-grub-devel@gnu.org; Thu, 24 Oct 2019 10:13:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36434)
+	id 1iNdwe-00040b-8d
+	for mharc-grub-devel@gnu.org; Thu, 24 Oct 2019 10:18:32 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36544)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <daniel.kiper@oracle.com>) id 1iNdrN-0000FM-NP
- for grub-devel@gnu.org; Thu, 24 Oct 2019 10:13:10 -0400
+ (envelope-from <hecmargi@upv.es>) id 1iNdsN-0002g3-DK
+ for grub-devel@gnu.org; Thu, 24 Oct 2019 10:14:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <daniel.kiper@oracle.com>) id 1iNdrM-0002go-8N
- for grub-devel@gnu.org; Thu, 24 Oct 2019 10:13:05 -0400
-Received: from userp2120.oracle.com ([156.151.31.85]:47730)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
- id 1iNdrM-0002Pa-0U
- for grub-devel@gnu.org; Thu, 24 Oct 2019 10:13:04 -0400
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
- by userp2120.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x9ODugNP145763;
- Thu, 24 Oct 2019 14:12:00 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : mime-version : content-type :
- in-reply-to; s=corp-2019-08-05;
- bh=IbOn9yvHUxgaMijszk7C7sxCnm6bndZrTsMGD/uFNng=;
- b=duUECgdNk3744Y1OOP5QIr508N+kJSHRThQP8mQmec/TtpgcS6T/Gg4aGHuPqA5uoqMj
- 5VCpP3ALX0eBGbi+4md9fsFKZgNTN3an9OqPhBbaJi+73LgVMk0JYXki2x/heR8QzbKL
- 33JQATP0m/PQ5bH2x463sKMxqVmlJ/qe7vApVTSc3VVyFMD1eOftX3QZDfcSOfFv+Ono
- nHjR0g2qeipqeX/Y1JPKtoSc59tth6VgswaU8ZszXAtdIaOM35Z7GObHPzv1bDx50G76
- mKhGTHWtVkJRqAdFCQ9l3u5C9H1fdcbrvrOG9ce7BCajfwha2tmWDi1tOiI4WgZVzSWI MQ== 
-Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
- by userp2120.oracle.com with ESMTP id 2vqu4r3rcp-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 24 Oct 2019 14:12:00 +0000
-Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
- by userp3020.oracle.com (8.16.0.27/8.16.0.27) with SMTP id x9ODqw5f110264;
- Thu, 24 Oct 2019 14:12:00 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
- by userp3020.oracle.com with ESMTP id 2vtsk4vx0b-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 24 Oct 2019 14:12:00 +0000
-Received: from abhmp0019.oracle.com (abhmp0019.oracle.com [141.146.116.25])
- by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id x9OEBxMa029762;
- Thu, 24 Oct 2019 14:11:59 GMT
-Received: from tomti.i.net-space.pl (/10.175.165.209)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Thu, 24 Oct 2019 07:11:59 -0700
-Date: Thu, 24 Oct 2019 16:11:55 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: grub-devel@gnu.org, Vladimir Serbinenko <phcoder@gmail.com>
-Subject: Re: [PATCH v4 2/5] net/dhcp: Consistently use decimal numbers for
- DHCP/BOOTP options enum
-Message-ID: <20191024141155.2ut6fcdxcbluy7an@tomti.i.net-space.pl>
-References: <20191023130034.12834-1-javierm@redhat.com>
- <20191023130034.12834-3-javierm@redhat.com>
+ (envelope-from <hecmargi@upv.es>) id 1iNdsI-00034u-6q
+ for grub-devel@gnu.org; Thu, 24 Oct 2019 10:14:03 -0400
+Received: from smtpsal1.cc.upv.es ([158.42.249.61]:44362 helo=smtpsalv.upv.es)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <hecmargi@upv.es>) id 1iNdsD-00030u-CF
+ for grub-devel@gnu.org; Thu, 24 Oct 2019 10:13:59 -0400
+Received: from smtpx.upv.es (smtpxv.cc.upv.es [158.42.249.46])
+ by smtpsalv.upv.es (8.14.7/8.14.7) with ESMTP id x9OEDl4a011143
+ (version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
+ Thu, 24 Oct 2019 16:13:47 +0200
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=upv.es; s=default;
+ t=1571926427; bh=6qo6sev/L3ZM9QKxMqfKMtj3UT358meh2ZuL010pGTY=;
+ h=Subject:To:Cc:References:From:Date:In-Reply-To:From;
+ b=Ng7xQbCHMXHsj32KjEmhLYjuKYVfSIfawFrkrGkCIL9I4of2oqNP2bRkcc+gQBG95
+ KSiTqC4G0XhVRGniJDqTn7Nm62TCoCRvPcMy4R6PhY/dsBa1p5dIvhUAnlMP9kqg75
+ pMuGFb2W1+uCpn2lbxsWW9ZwVVVCHkB5epCaOrgR8rUyK8h0oxwZLQ2zSeSYTjHJtV
+ +D+i2B2aslxPqcVcgT0uPkgABztuWglBo4WR7pRDFojXmOJQLSXc5GI723qXlbuIO+
+ 7oC9bj1GX0XLhdQct6e/RwRs23xXQMGNi/uaZxutzPtSDFBO4fS3E0MIdpv/e1h2y4
+ 4HwU9GPYkMpkQ==
+Received: from smtp.upv.es (smtpv.cc.upv.es [158.42.249.16])
+ by smtpx.upv.es (8.14.7/8.14.7) with ESMTP id x9OEDlMY023023;
+ Thu, 24 Oct 2019 16:13:47 +0200
+Received: from [10.16.13.226] ([146.191.95.1]) (authenticated bits=0)
+ by smtp.upv.es (8.14.7/8.14.7) with ESMTP id x9OEDikN019354
+ (version=TLSv1/SSLv3 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT); 
+ Thu, 24 Oct 2019 16:13:46 +0200
+Subject: Re: [PATCH] Fix security issue when reading username and password
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Javier Martinez Canillas <javierm@redhat.com>, grub-devel@gnu.org,
+ Ismael Ripoll-Ripoll <iripoll@disca.upv.es>
+References: <20191018123901.13945-1-javierm@redhat.com>
+ <20191023101406.yrrlihinqlblkmyx@tomti.i.net-space.pl>
+From: Hector Marco <hecmargi@upv.es>
+Openpgp: preference=signencrypt
+Message-ID: <183c3cc5-cf99-ceae-49d7-a80834495221@upv.es>
+Date: Thu, 24 Oct 2019 15:13:44 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:60.0) Gecko/20100101
+ Thunderbird/60.9.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20191023130034.12834-3-javierm@redhat.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9419
- signatures=668684
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- malwarescore=0
- phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
- adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.0.1-1908290000 definitions=main-1910240133
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9419
- signatures=668684
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
- priorityscore=1501 malwarescore=0
- suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
- lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999 adultscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1908290000
- definitions=main-1910240133
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 156.151.31.85
+In-Reply-To: <20191023101406.yrrlihinqlblkmyx@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 158.42.249.61
+X-Mailman-Approved-At: Thu, 24 Oct 2019 10:18:31 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -85,17 +64,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 24 Oct 2019 14:13:12 -0000
+X-List-Received-Date: Thu, 24 Oct 2019 14:14:10 -0000
 
-On Wed, Oct 23, 2019 at 03:00:30PM +0200, Javier Martinez Canillas wrote:
-> The DHCP Options and BOOTP Vendor Extensions enum values are a mixture of
-> decimal and hexadecimal numbers. Change this to consistently use decimal
-> numbers for all since that's how these values are defined by RFC 2132.
->
-> Suggested-by: Daniel Kiper <daniel.kiper@oracle.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+Hello Daniel,
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+The patch prevents that "cur_len" underflows. No negative values for
+"cur_len" so way to underflow the "cur_len" variable and therefore
 
-Daniel
+I hope this helps,
+
+Hector.
+
+
+
+On 23/10/2019 11:14, Daniel Kiper wrote:
+> On Fri, Oct 18, 2019 at 02:39:01PM +0200, Javier Martinez Canillas wrote:
+>> From: Hector Marco-Gisbert <hecmargi@upv.es>
+>>
+>>   This patch fixes two integer underflows at:
+>>     * grub-core/lib/crypto.c
+>>     * grub-core/normal/auth.c
+>>
+>> Resolves: CVE-2015-8370
+>>
+>> Signed-off-by: Hector Marco-Gisbert <hecmargi@upv.es>
+>> Signed-off-by: Ismael Ripoll-Ripoll <iripoll@disca.upv.es>
+>> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+>> ---
+>>
+>>  grub-core/lib/crypto.c  | 2 +-
+>>  grub-core/normal/auth.c | 2 +-
+>>  2 files changed, 2 insertions(+), 2 deletions(-)
+>>
+>> diff --git a/grub-core/lib/crypto.c b/grub-core/lib/crypto.c
+>> index ca334d5a40e..e6c78d16d39 100644
+>> --- a/grub-core/lib/crypto.c
+>> +++ b/grub-core/lib/crypto.c
+>> @@ -468,7 +468,7 @@ grub_password_get (char buf[], unsigned buf_size)
+>>  	  break;
+>>  	}
+>>
+>> -      if (key == '\b')
+>> +      if (key == '\b' && cur_len)
+>>  	{
+>>  	  if (cur_len)
+>>  	    cur_len--;
+>> diff --git a/grub-core/normal/auth.c b/grub-core/normal/auth.c
+>> index 6be678c0de1..c35ce972473 100644
+>> --- a/grub-core/normal/auth.c
+>> +++ b/grub-core/normal/auth.c
+>> @@ -172,7 +172,7 @@ grub_username_get (char buf[], unsigned buf_size)
+>>  	  break;
+>>  	}
+>>
+>> -      if (key == GRUB_TERM_BACKSPACE)
+>> +      if (key == GRUB_TERM_BACKSPACE && cur_len)
+>>  	{
+>>  	  if (cur_len)
+>>  	    {
+> 
+> TBH, I do not understand how this patch helps. It only delays continue
+> execution to the next "if (!grub_isprint (key))" if cur_len == 0.
+> 
+> Daniel
+> 
+
 
