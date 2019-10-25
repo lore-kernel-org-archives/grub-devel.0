@@ -1,66 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iO0ZV-0008Pw-Eu
-	for mharc-grub-devel@gnu.org; Fri, 25 Oct 2019 10:28:09 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45673)
+	id 1iO0tj-00082F-HD
+	for mharc-grub-devel@gnu.org; Fri, 25 Oct 2019 10:49:03 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49662)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <mathieu.tl@gmail.com>) id 1iO0ZR-0008Ef-Tx
- for grub-devel@gnu.org; Fri, 25 Oct 2019 10:28:06 -0400
+ (envelope-from <mathieu.trudel-lapierre@canonical.com>)
+ id 1iO0tf-0007v8-6W
+ for grub-devel@gnu.org; Fri, 25 Oct 2019 10:49:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <mathieu.tl@gmail.com>) id 1iO0ZQ-0004s4-Dz
- for grub-devel@gnu.org; Fri, 25 Oct 2019 10:28:05 -0400
-Received: from mail-qt1-x843.google.com ([2607:f8b0:4864:20::843]:34840)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <mathieu.tl@gmail.com>)
- id 1iO0ZQ-0004rg-A7
- for grub-devel@gnu.org; Fri, 25 Oct 2019 10:28:04 -0400
-Received: by mail-qt1-x843.google.com with SMTP id m15so3539876qtq.2
- for <grub-devel@gnu.org>; Fri, 25 Oct 2019 07:28:04 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=Y9pO1ipxzKc0HY0WPi4BXJAay11fybt71ledl1xPUa0=;
- b=tFhq3Eg5DIhLj6UOR54CvVoJv4MLY/7nTQwkCqV0aJ9fNhiogINJhjDm3Chc/VVO7r
- u88mjclEOg6iK8zei02P+e3S+2gfbyk+qUPV8txi3rwXY4VOAe65x1q7lHnnNs9HjwfW
- L6fM5Y9PeaCH9eJVUmQ+qqjw4wS/jeZsna315F6DSzNh3OHcIE0RW/XbVIwU96SQdXvH
- D11DDtpyZr+3ql5u88X63IAZOUhAzRaIxtpO4P5kHoVd6GcjgwF3+KE4qO5n1iR5BAxt
- or/Gpx8HFjHGzR584n8K76/vnY/hO4w6krfkmwIr3nihhnCw5mdorwhpT5sYYLwWJvHY
- XvYQ==
+ (envelope-from <mathieu.trudel-lapierre@canonical.com>)
+ id 1iO0td-000653-Og
+ for grub-devel@gnu.org; Fri, 25 Oct 2019 10:48:59 -0400
+Received: from youngberry.canonical.com ([91.189.89.112]:33090)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <mathieu.trudel-lapierre@canonical.com>)
+ id 1iO0td-000645-Gy
+ for grub-devel@gnu.org; Fri, 25 Oct 2019 10:48:57 -0400
+Received: from mail-io1-f71.google.com ([209.85.166.71])
+ by youngberry.canonical.com with esmtps
+ (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.86_2)
+ (envelope-from <mathieu.trudel-lapierre@canonical.com>)
+ id 1iO0tb-0000p3-Jt
+ for grub-devel@gnu.org; Fri, 25 Oct 2019 14:48:55 +0000
+Received: by mail-io1-f71.google.com with SMTP id g126so1903337iof.3
+ for <grub-devel@gnu.org>; Fri, 25 Oct 2019 07:48:55 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=Y9pO1ipxzKc0HY0WPi4BXJAay11fybt71ledl1xPUa0=;
- b=s7HLadywQBYCLoFrU8614MryIm2/w3VBaCipDtExGK+XYAw0C28jPVO9vTBf1hD9L5
- EkAhTEeVp2oA7FUxYtigMR/REyll4xkHiBXgm9517giiGUruarRk1cNjwD7OtN4O+M7+
- 3/1lAWlqxQX8NrzQxDwTGZwoLDvQVYNPr02oCXY9z4spIBQXsQ15dZQVD+PDDZ5KsImW
- lJQ4bV81wQ+GQpgy3eO1l1HSI0noCXLJdrDYiao96ErkuDd6k8IHj9km0aMHJAWyxx4l
- 1tfYX6GoiUOFA7OjfkP504elLWbqhvVBJQ2jquohoOcmzAw2bNjufMJEncXp1rSRyF2w
- rUGw==
-X-Gm-Message-State: APjAAAVFq9i4UDqtma6YJW/rtOVmkH6X4VXhSWeKorJhS0LFAdXvkpct
- ynNii88ZkYpKKrVn6nD/SCmKMNlrDCA=
-X-Google-Smtp-Source: APXvYqwbUISJjKSoR299NyvhymRg1qNIDTeByiVEJvJCMnpZSTPcOIF1VpLM8H8RVDzLlcFCSM37GA==
-X-Received: by 2002:a0c:92e3:: with SMTP id c32mr3534526qvc.165.1572013683120; 
- Fri, 25 Oct 2019 07:28:03 -0700 (PDT)
-Received: from vaporeon.home.cyphermox.net
- (modemcable166.96-83-70.mc.videotron.ca. [70.83.96.166])
- by smtp.googlemail.com with ESMTPSA id g8sm1585129qta.67.2019.10.25.07.28.02
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Oct 2019 07:28:02 -0700 (PDT)
-From: Mathieu Trudel-Lapierre <mathieu.tl@gmail.com>
-X-Google-Original-From: Mathieu Trudel-Lapierre
- <mathieu.trudel-lapierre@canonical.com>
-To: grub-devel@gnu.org
-Cc: Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>
-Subject: [PATCH] tpm: Pass unknown error as non-fatal,
- but debug print the error we got
-Date: Fri, 25 Oct 2019 10:27:54 -0400
-Message-Id: <20191025142754.1514-1-mathieu.trudel-lapierre@canonical.com>
-X-Mailer: git-send-email 2.20.1
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=baqM5N93L/5V40l6MbR9WF640z2ZdPIpFB6woUduiHI=;
+ b=Yls968jfl5Osib+JiuwjAIqScyhC9kkKAyZXg+44BbEnRiZ8r9o2vbihqyHS7G8S6H
+ 5M/Ag/+csEvSLuluxe+6WRXUqRaMoVe/k7glk4sMzHjH3JwXgFCtRNoryLs/E4gMTQD5
+ qE7/GkId8o3+3wyoVeqv7N5ZlDiTJEkja0nmVfkXWA2mN9mxkHG0q1/ZRtSBQTD+kpvu
+ dOpSSnA+Kob3+awW9QJVJpLxou8Ox/mlQNPRoBC+cnJilsZbCZdXkyHofh07hefGgHy+
+ zpeY7l2/p1JR9hyBZ9HEKQrW5JIR7VMye3DMKJw7qtcOnPj5jsJDLU9Xtz1ZllAGXqp8
+ XBvA==
+X-Gm-Message-State: APjAAAVc8X13Q+x4aHZ0o+vDGQ49+AZ6JBYlPb0Ynq6jS0frtHvaSlBd
+ LZG9cAGFrqOW9hDD6P6wA615sx9rSXi/MF7VgVFjZih/k4K+jj3egTxsgguYxzbeWiRRwZKOviQ
+ 982Uu7UFlIGEwKbVMrLgm+ynkDlAyHOFktRvHeoUS9TRO
+X-Received: by 2002:a6b:8b0a:: with SMTP id n10mr3987969iod.280.1572014934675; 
+ Fri, 25 Oct 2019 07:48:54 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqwFx6UKASWlNnhcR18MFvnIB3xzdA+Hte40TzNQObsF297/nqA1U5rVpA9iiCBlqrAju5Zzi41zkON0T6mXk3w=
+X-Received: by 2002:a6b:8b0a:: with SMTP id n10mr3987946iod.280.1572014934343; 
+ Fri, 25 Oct 2019 07:48:54 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2607:f8b0:4864:20::843
+References: <20191025142754.1514-1-mathieu.trudel-lapierre@canonical.com>
+In-Reply-To: <20191025142754.1514-1-mathieu.trudel-lapierre@canonical.com>
+From: Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>
+Date: Fri, 25 Oct 2019 10:48:43 -0400
+Message-ID: <CAF_rnBTmaYMpAK9SfRvv1t+HwpRznuctjKUK=34a3vJJZcQ3xQ@mail.gmail.com>
+Subject: Re: [PATCH] tpm: Pass unknown error as non-fatal, but debug print the
+ error we got
+To: Mathieu Trudel-Lapierre <mathieu.tl@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [fuzzy]
+X-Received-From: 91.189.89.112
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -72,59 +66,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Oct 2019 14:28:08 -0000
+X-List-Received-Date: Fri, 25 Oct 2019 14:49:02 -0000
 
-Signed-off-by: Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>
-Patch-Name: ubuntu-tpm-unknown-error-non-fatal.patch
----
- grub-core/commands/efi/tpm.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+On Fri, Oct 25, 2019 at 10:28 AM Mathieu Trudel-Lapierre
+<mathieu.tl@gmail.com> wrote:
+>
+> Signed-off-by: Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>
+> Patch-Name: ubuntu-tpm-unknown-error-non-fatal.patch
+> ---
+>  grub-core/commands/efi/tpm.c | 12 ++++++++----
+>  1 file changed, 8 insertions(+), 4 deletions(-)
+>
 
-diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
-index 32909c192..fdbaaee19 100644
---- a/grub-core/commands/efi/tpm.c
-+++ b/grub-core/commands/efi/tpm.c
-@@ -155,7 +155,8 @@ grub_tpm1_execute (grub_efi_handle_t tpm_handle,
-     case GRUB_EFI_NOT_FOUND:
-       return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
-     default:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
-+      grub_dprintf("tpm", "Unknown TPM error: %" PRIdGRUB_SSIZE, status);
-+      return 0;
-     }
- }
- 
-@@ -195,7 +196,8 @@ grub_tpm2_execute (grub_efi_handle_t tpm_handle,
-     case GRUB_EFI_NOT_FOUND:
-       return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
-     default:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
-+      grub_dprintf("tpm", "Unknown TPM error: %" PRIdGRUB_SSIZE, status);
-+      return 0;
-     }
- }
- 
-@@ -262,7 +264,8 @@ grub_tpm1_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
-     case GRUB_EFI_NOT_FOUND:
-       return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
-     default:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
-+      grub_dprintf("tpm", "Unknown TPM error: %" PRIdGRUB_SSIZE, status);
-+      return 0;
-     }
- }
- 
-@@ -312,7 +315,8 @@ grub_tpm2_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
-     case GRUB_EFI_NOT_FOUND:
-       return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
-     default:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
-+      grub_dprintf("tpm", "Unknown TPM error: %" PRIdGRUB_SSIZE, status);
-+      return 0;
-     }
- }
- 
+I see I omitted to explain why I'm proposing this.
+
+I've seen a couple of reports so far of issues with booting with TPM
+measurement enabled, when the firmware has TPM enabled, on some
+hardware.
+
+In particular, this has happened on a Dell laptop at Plumbers this
+year (an older model XPS15 IIRC), and a few different models of
+laptops/motherboards. Some report having a TPM, and some do not:
+
+HP EliteBook 820 G4 (Infineon SLB9670?)
+ASUS M32CD4-K motherboard (unknown)
+ASUS ROG GL553VE Laptop (unknown)
+ASUS ZenBook 3 UX390UA (unknown)
+ASUS Zenbook UX305FA (unspecified TPM)
+ASUS ZenBook UX303UA (unknown)
+ASUS 2O7HSV6 ??
+
+See https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1848892.
+
+Unfortunately the reports are not of great quality, but I'm starting
+to worry about what exactly is wrong, if it's really a firmware / TPM
+issue or a bug in the TPM code.
+
+For now, it seems like the best is to get more information as to what
+exactly the failure is (hence grub_dprintf()), and treating these
+errors as non-fatal so people can still boot.
+
+After briefly discussing this with others, it's not clear whether all
+the affected systems really do have a TPM, but they might still report
+in firmware that they do. Are we running into a case where the
+firmware wrongly reports there is a TPM, but fails to do any
+measurements?
+
+Kindly,
+
 -- 
-2.20.1
 
+Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>
+Freenode: cyphermox, Jabber: mathieu.tl@gmail.com
+4096R/65B58DA1 818A D123 0992 275B 23C2  CF89 C67B B4D6 65B5 8DA1
 
