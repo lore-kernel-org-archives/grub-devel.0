@@ -1,63 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iNtOd-0002Iw-Hu
-	for mharc-grub-devel@gnu.org; Fri, 25 Oct 2019 02:48:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37233)
+	id 1iNvUB-0004pj-KW
+	for mharc-grub-devel@gnu.org; Fri, 25 Oct 2019 05:02:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54553)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <phcoder@gmail.com>) id 1iNtOY-0002AU-To
- for grub-devel@gnu.org; Fri, 25 Oct 2019 02:48:24 -0400
+ (envelope-from <javierm@redhat.com>) id 1iNvU7-0004bK-Jz
+ for grub-devel@gnu.org; Fri, 25 Oct 2019 05:02:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <phcoder@gmail.com>) id 1iNtOW-0003xC-V9
- for grub-devel@gnu.org; Fri, 25 Oct 2019 02:48:22 -0400
-Received: from mail-ed1-x542.google.com ([2a00:1450:4864:20::542]:42327)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1iNtOW-0003vx-Le
- for grub-devel@gnu.org; Fri, 25 Oct 2019 02:48:20 -0400
-Received: by mail-ed1-x542.google.com with SMTP id s20so947544edq.9
- for <grub-devel@gnu.org>; Thu, 24 Oct 2019 23:48:20 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=HGQFjUvjoBRl3juS10EMyY/CkuWESYIp8KFaN5o+VYg=;
- b=nuRY7r8bSuvIMu9+xc2MWjJfloGqqMZfsFAvTcngeXe5TqQ/9Z5GeQX505XdsSojq3
- kO02nr+P2LHr4DlcCjg8zv3sNsgdRohOXs0W8kWF6vr1s0y19TRs6aJrRR2w4aaJ0gDW
- 7PZ2Y25AM2585WV5DmEAr3j5qIwn4j3LVf3aVpNBB30pLBOjFy349gzY9OOTjUuXconM
- SNN3xeXCDDTeA913tz89rbPizyJdczJrxEs5qDYRs+0xIlg6nWh/r2SobPhCAdNNn5XE
- xb7ns626RQTHFK5DbRlv9U6L87EqzrXr50RxEdb1kOlwlbYxdG4aYKa28TJiriQw+ahx
- S5Ag==
+ (envelope-from <javierm@redhat.com>) id 1iNvU3-0002bh-6j
+ for grub-devel@gnu.org; Fri, 25 Oct 2019 05:02:13 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:48898)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iNvU2-0002ag-Tw
+ for grub-devel@gnu.org; Fri, 25 Oct 2019 05:02:11 -0400
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+ (No client certificate requested)
+ by mx1.redhat.com (Postfix) with ESMTPS id 2B131C049E10
+ for <grub-devel@gnu.org>; Fri, 25 Oct 2019 09:02:09 +0000 (UTC)
+Received: by mail-wr1-f71.google.com with SMTP id q14so695890wrw.4
+ for <grub-devel@gnu.org>; Fri, 25 Oct 2019 02:02:09 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=HGQFjUvjoBRl3juS10EMyY/CkuWESYIp8KFaN5o+VYg=;
- b=K4JSxYQxU7ja6o9gBBCuuRjh8p0669e3o5Bu3nKqhx/fTmHshE9GDleOul/OxkfJYY
- eR10H5lSOAfh+F22dwIT2u6ITxqkeZTV10nkRcVRD7/HHR4rGLpeNwHBti3E3dQGAOo1
- ih/klkl1+UCvI5HLthiMUWGO+lHDxZYM/pA1Hp5QMBq/lJFhynOWNppMpqFeC5tXEcnV
- UJEbQs08XIq5bZgg62/NEkp44sPfRMrIdRPu9eI3L0Z5bzTQsAuz+K/Kp6AP9bVZngqV
- b8R7/C/jRyUYkWBdITInuJwNcJsDCeiTb1LelFviezrW8EwRZsf65fdWaWbmM4PgY+Rw
- OyRg==
-X-Gm-Message-State: APjAAAUHakU9sOCzDtXPyYihqM5dzCIx1BwYeND4nhlBZbZ0FYd3Nrgk
- KpaMjMwE4g2TyNfIRdyR/lb/GQEbyxT8gQU4t7+bCJik
-X-Google-Smtp-Source: APXvYqxoVxwOGvRLG7UtLcYbbjvU0ZFcAvmp/7/7eiTl7grAXYNJYcppbOPLEr14INTKDCrEEIEpeDC4fjS/Os7cyog=
-X-Received: by 2002:a05:6402:1614:: with SMTP id
- f20mr2211405edv.202.1571986098797; 
- Thu, 24 Oct 2019 23:48:18 -0700 (PDT)
-MIME-Version: 1.0
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=9shKX74ywKpGBiRWE1Boc9AH6FBd4orbczfbFgqggu4=;
+ b=rn0HNGE2vLFeIssNeJgArwvHbo3jLPPQIdbdQ7dRpMJ7mKyhqFNiUfFzbp8UyiRsSR
+ ANKbIeBsXNGjR25fokTw//mFUMZDRO1qIh2ynZoD2rA6qRk75D+o8SS7pVkHtI5dIMuM
+ L2AgV1823CENJuIGodyIfWi20NXgwOTP58i+pOPvJmzyOK/IU/tb6mQHFb1OzxGubH25
+ stbH2NUdCi2NhLQTRzGZ/AnjWnhqR1bvf2pR2Al0al9/I0mUxNzs9cjnOdrZ/f5NIuBV
+ goF1kT4G4WKXAKYh4x1p5gpwh/urmSu0ZhjlrMwOKvTDYKMoTUVwBEb5Medfi05lK4TD
+ NEVg==
+X-Gm-Message-State: APjAAAWShi70kRvTkZjz8OdLwRheaMNecXpB7fJFgfGNKi2DSXiimRLx
+ mJLuGSzT/vgqNBQHjovjmh4WOJr3cCGFTc2AXE0VXzaCa3BA5d8z/xMbeWjjYCrqy2O4/8LiUqS
+ whQ7d+daQGi0=
+X-Received: by 2002:a1c:9894:: with SMTP id a142mr2358239wme.135.1571994127773; 
+ Fri, 25 Oct 2019 02:02:07 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqwR30q1nXEHbhOFvtrIZUsi/f20hbRhmXA4tw4XMYW/4P45t6NvDzs1zaU5ZesZBwIRJ7mRfA==
+X-Received: by 2002:a1c:9894:: with SMTP id a142mr2358218wme.135.1571994127496; 
+ Fri, 25 Oct 2019 02:02:07 -0700 (PDT)
+Received: from [192.168.1.13] ([90.168.169.92])
+ by smtp.gmail.com with ESMTPSA id c8sm1361657wml.44.2019.10.25.02.02.05
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 25 Oct 2019 02:02:06 -0700 (PDT)
+Subject: Re: [PATCH] Enable pager by default
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>
 References: <20191018124318.16361-1-javierm@redhat.com>
  <20191021145619.gewxm5eys4qu2ahp@tomti.i.net-space.pl>
  <6569e1ee-36e9-b774-0332-b746d591843b@redhat.com>
  <20191022140428.ignbsxgngmq4bm6x@tomti.i.net-space.pl>
- <20191024065440.GB8270@mazu>
- <20191024143909.ebhal3kbt2nt43qg@tomti.i.net-space.pl>
- <20191025061632.GA16881@mazu>
-In-Reply-To: <20191025061632.GA16881@mazu>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 25 Oct 2019 08:48:05 +0200
-Message-ID: <CAEaD8JMfb1mJ_d27b0ii5zXcWsb21TX7m4z9hGqR+jkxQb-acg@mail.gmail.com>
-Subject: Re: [PATCH] Enable pager by default
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="00000000000002bf130595b6897b"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2a00:1450:4864:20::542
+ <59a34f9e-2fa2-2702-6896-b176e2b4ad79@redhat.com>
+ <20191024145042.k3zybdll6cqiydz2@tomti.i.net-space.pl>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <f8f4ab5f-e9be-9182-5dd0-ed2bc130f9b8@redhat.com>
+Date: Fri, 25 Oct 2019 11:02:04 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.1.0
+MIME-Version: 1.0
+In-Reply-To: <20191024145042.k3zybdll6cqiydz2@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 209.132.183.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -69,194 +77,211 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Oct 2019 06:48:25 -0000
+X-List-Received-Date: Fri, 25 Oct 2019 09:02:18 -0000
 
---00000000000002bf130595b6897b
-Content-Type: text/plain; charset="UTF-8"
+Hello Daniel,
 
-On Fri, 25 Oct 2019, 08:20 Michael Chang, <MChang@suse.com> wrote:
+On 10/24/19 4:50 PM, Daniel Kiper wrote:
 
-> On Thu, Oct 24, 2019 at 04:39:09PM +0200, Daniel Kiper wrote:
-> > On Thu, Oct 24, 2019 at 06:54:53AM +0000, Michael Chang wrote:
-> > > On Tue, Oct 22, 2019 at 04:04:28PM +0200, Daniel Kiper wrote:
-> > > > On Tue, Oct 22, 2019 at 10:30:20AM +0200, Javier Martinez Canillas
-> wrote:
-> > > > > Hello Daniel,
-> > > > >
-> > > > > On 10/21/19 4:56 PM, Daniel Kiper wrote:
-> > > > > > On Fri, Oct 18, 2019 at 02:43:18PM +0200, Javier Martinez
-> Canillas wrote:
-> > > > > >> From: Peter Jones <pjones@redhat.com>
-> > > > > >>
-> > > > > >> When user enters into the GRUB shell and tries to use help
-> command, lot of
-> > > > > >> information is scrolled out of screen and the user doesn't have
-> chance to
-> > > > > >> read it. Also, there isn't any information about 'set pager=1'
-> at the end
-> > > > > >> of the help output, to tell the user how scrolling could be
-> enabled.
-> > > > > >>
-> > > > > >> So just enable pager by default which leads to a much better
-> experience.
-> > > > > >
-> > > > > > Hmmm... What will happen if a command produce tons of output
-> during boot
-> > > > > > process? I am afraid that it will hang indefinitely waiting for
-> an user
-> > > > > > input. This should not happen. So, I tend to agree that current
-> help
-> > > > > > command behavior is annoying but I do not like the solution.
-> > > > >
-> > > > > Ok. I'll then explore having a paginated output only for the help
-> command
-> > > > > instead of globally enabling it by default.
-> > > >
-> > > > Great! Though I would think about something which can be used also in
-> > > > other commands producing a lot of output. Maybe we should introduce
-> "-p"
-> > > > (pause) command line option for such commands. And I am not against
-> > > > using existing code to do a pause. We just have to do it carefully.
-> > >
-> > > I'd like to add option to the list, which is grub could provide the
-> > > information to have the commands able to tell they are executed in
-> > > shell's interactive (aka command-line) or batch mode. After they could
-> > > turn on/off paginated output according to the shell mode they are with.
-> >
-> > Sounds interesting. However, I would go further. If pager == 1 and we are
-> > in batch mode then paging is inactive. If pager == 2 and we are in batch
-> > mode then paging is active. If we are in interactive mode then if
-> > pager != 0 then paging is active.
->
-> I agree completely. In this way we no longer have to worry about setting
-> page=1 would disrupt boot process as some command output could go overly
-> log and at the same time setting page=2 could enforce paginated output
-> everywhere, like what is working now. :)
->
-This increases complexity. Like what is batch mode. Is running sourcefile
-batch or no? There will be edge cases like this. More complexity is more
-risk. Moreover in this case the risk is not contained unlike in e.g.
-filesystem modules that are not even loaded unless needed. Also it fails at
-informing the user. In fact it does the opposite by making it more
-confusing at first glance. Informing the user on welcome message is better
+[snip]
 
->
-> Thanks,
-> Michael
->
-> >
-> > Daniel
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+>>
+>> From 7c4da6295ebd3a034d1f7e32099eab33efa465d4 Mon Sep 17 00:00:00 2001
+>> From: Javier Martinez Canillas <javierm@redhat.com>
+>> Date: Tue, 22 Oct 2019 15:35:12 +0200
+>> Subject: [PATCH v2] Add a GRUB_COMMAND_FLAG_PAGINATED to request paginated
+>>  output for commands
+>>
+>> When user enters into the GRUB shell and tries to use help command, lot of
+>> information is scrolled out of screen and the user doesn't have chance to
+>> read it. Also, there isn't any information about 'set pager=1' at the end
+>> of the help output, to tell the user how scrolling could be enabled.
+>>
+>> Since the out for some commands may not fit into a screen, add a new flag
+>> GRUB_COMMAND_FLAG_PAGINATED that can be used when registering commands that
+>> can be used to request the pager to be enabled while executing the handler.
+>>
+>> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> 
+> In general I like the idea but I think patch requires some polishing...
+> 
+> Hmmm... Still thinking about "-p" flag which allows user to choose
+> between pager on/off. Or something which I proposed in the email to
+> Michael...
 >
 
---00000000000002bf130595b6897b
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+I'm OK with any of the other two approaches too. But it seems that Vladimir
+is worried about the added complexity for these.
 
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">On Fri, 25 Oct 2019, 08:20 Michael Chang, &lt;<a href=
-=3D"mailto:MChang@suse.com">MChang@suse.com</a>&gt; wrote:<br></div><blockq=
-uote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc =
-solid;padding-left:1ex">On Thu, Oct 24, 2019 at 04:39:09PM +0200, Daniel Ki=
-per wrote:<br>
-&gt; On Thu, Oct 24, 2019 at 06:54:53AM +0000, Michael Chang wrote:<br>
-&gt; &gt; On Tue, Oct 22, 2019 at 04:04:28PM +0200, Daniel Kiper wrote:<br>
-&gt; &gt; &gt; On Tue, Oct 22, 2019 at 10:30:20AM +0200, Javier Martinez Ca=
-nillas wrote:<br>
-&gt; &gt; &gt; &gt; Hello Daniel,<br>
-&gt; &gt; &gt; &gt;<br>
-&gt; &gt; &gt; &gt; On 10/21/19 4:56 PM, Daniel Kiper wrote:<br>
-&gt; &gt; &gt; &gt; &gt; On Fri, Oct 18, 2019 at 02:43:18PM +0200, Javier M=
-artinez Canillas wrote:<br>
-&gt; &gt; &gt; &gt; &gt;&gt; From: Peter Jones &lt;<a href=3D"mailto:pjones=
-@redhat.com" target=3D"_blank" rel=3D"noreferrer">pjones@redhat.com</a>&gt;=
-<br>
-&gt; &gt; &gt; &gt; &gt;&gt;<br>
-&gt; &gt; &gt; &gt; &gt;&gt; When user enters into the GRUB shell and tries=
- to use help command, lot of<br>
-&gt; &gt; &gt; &gt; &gt;&gt; information is scrolled out of screen and the =
-user doesn&#39;t have chance to<br>
-&gt; &gt; &gt; &gt; &gt;&gt; read it. Also, there isn&#39;t any information=
- about &#39;set pager=3D1&#39; at the end<br>
-&gt; &gt; &gt; &gt; &gt;&gt; of the help output, to tell the user how scrol=
-ling could be enabled.<br>
-&gt; &gt; &gt; &gt; &gt;&gt;<br>
-&gt; &gt; &gt; &gt; &gt;&gt; So just enable pager by default which leads to=
- a much better experience.<br>
-&gt; &gt; &gt; &gt; &gt;<br>
-&gt; &gt; &gt; &gt; &gt; Hmmm... What will happen if a command produce tons=
- of output during boot<br>
-&gt; &gt; &gt; &gt; &gt; process? I am afraid that it will hang indefinitel=
-y waiting for an user<br>
-&gt; &gt; &gt; &gt; &gt; input. This should not happen. So, I tend to agree=
- that current help<br>
-&gt; &gt; &gt; &gt; &gt; command behavior is annoying but I do not like the=
- solution.<br>
-&gt; &gt; &gt; &gt;<br>
-&gt; &gt; &gt; &gt; Ok. I&#39;ll then explore having a paginated output onl=
-y for the help command<br>
-&gt; &gt; &gt; &gt; instead of globally enabling it by default.<br>
-&gt; &gt; &gt;<br>
-&gt; &gt; &gt; Great! Though I would think about something which can be use=
-d also in<br>
-&gt; &gt; &gt; other commands producing a lot of output. Maybe we should in=
-troduce &quot;-p&quot;<br>
-&gt; &gt; &gt; (pause) command line option for such commands. And I am not =
-against<br>
-&gt; &gt; &gt; using existing code to do a pause. We just have to do it car=
-efully.<br>
-&gt; &gt;<br>
-&gt; &gt; I&#39;d like to add option to the list, which is grub could provi=
-de the<br>
-&gt; &gt; information to have the commands able to tell they are executed i=
-n<br>
-&gt; &gt; shell&#39;s interactive (aka command-line) or batch mode. After t=
-hey could<br>
-&gt; &gt; turn on/off paginated output according to the shell mode they are=
- with.<br>
-&gt; <br>
-&gt; Sounds interesting. However, I would go further. If pager =3D=3D 1 and=
- we are<br>
-&gt; in batch mode then paging is inactive. If pager =3D=3D 2 and we are in=
- batch<br>
-&gt; mode then paging is active. If we are in interactive mode then if<br>
-&gt; pager !=3D 0 then paging is active.<br>
-<br>
-I agree completely. In this way we no longer have to worry about setting<br=
->
-page=3D1 would disrupt boot process as some command output could go overly<=
-br>
-log and at the same time setting page=3D2 could enforce paginated output<br=
->
-everywhere, like what is working now. :)<br></blockquote></div></div><div d=
-ir=3D"auto">This increases complexity. Like what is batch mode. Is running =
-sourcefile batch or no? There will be edge cases like this. More complexity=
- is more risk. Moreover in this case the risk is not contained unlike in e.=
-g. filesystem modules that are not even loaded unless needed. Also it fails=
- at informing the user. In fact it does the opposite by making it more conf=
-using at first glance. Informing the user on welcome message is better</div=
-><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail_qu=
-ote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex=
-">
-<br>
-Thanks,<br>
-Michael<br>
-<br>
-&gt; <br>
-&gt; Daniel<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div></div></div>
+I honestly think that the approach in this patch is the least bad option since
+it doesn't require a special configuration or the user to do anything, just
+execute the command printing a lot of stuff and get paginated output by default.
 
---00000000000002bf130595b6897b--
+Can't think why users would want to execute commands that print a lot of messages
+without the output being paginated, or why they would want to execute a command
+like help in in batch mode. It's only useful in interactive mode.
+
+And also the patch is quite trivial, it already uses all the existing code for
+the pager option.
+
+But I'll wait for the discussion to settle and a solution to be agreed upon,
+before posting a new patch for this.
+
+>> ---
+>>
+>> Changes in v2:
+>> - Only enable pager temporarily while printing output for commands that asked
+>>   for paginated output instead of doing it globally using the pager variable.
+>>
+>>  grub-core/commands/help.c    |  3 ++-
+>>  grub-core/commands/minicmd.c | 13 ++++++++-----
+>>  grub-core/normal/dyncmd.c    |  7 +++++++
+>>  grub-core/normal/term.c      | 17 +++++++++++++++++
+>>  grub-core/script/execute.c   |  7 +++++++
+>>  include/grub/command.h       |  4 +++-
+>>  include/grub/normal.h        |  3 +++
+>>  7 files changed, 47 insertions(+), 7 deletions(-)
+>>
+>> diff --git a/grub-core/commands/help.c b/grub-core/commands/help.c
+>> index f0be89baa19..6e20e1447a8 100644
+>> --- a/grub-core/commands/help.c
+>> +++ b/grub-core/commands/help.c
+>> @@ -142,7 +142,8 @@ static grub_extcmd_t cmd;
+>>  
+>>  GRUB_MOD_INIT(help)
+>>  {
+>> -  cmd = grub_register_extcmd ("help", grub_cmd_help, 0,
+>> +  cmd = grub_register_extcmd ("help", grub_cmd_help,
+>> +			      GRUB_COMMAND_FLAG_PAGINATED,
+>>  			      N_("[PATTERN ...]"),
+>>  			      N_("Show a help message."), 0);
+>>  }
+>> diff --git a/grub-core/commands/minicmd.c b/grub-core/commands/minicmd.c
+>> index 6bbce3128cf..e6a9242bfa6 100644
+>> --- a/grub-core/commands/minicmd.c
+>> +++ b/grub-core/commands/minicmd.c
+>> @@ -21,6 +21,7 @@
+>>  #include <grub/mm.h>
+>>  #include <grub/err.h>
+>>  #include <grub/env.h>
+>> +#include <grub/extcmd.h>
+>>  #include <grub/misc.h>
+>>  #include <grub/file.h>
+>>  #include <grub/disk.h>
+>> @@ -75,7 +76,7 @@ grub_mini_cmd_cat (struct grub_command *cmd __attribute__ ((unused)),
+>>
+>>  /* help */
+>>  static grub_err_t
+>> -grub_mini_cmd_help (struct grub_command *cmd __attribute__ ((unused)),
+>> +grub_mini_cmd_help (grub_extcmd_context_t ctxt __attribute__ ((unused)),
+>>  		    int argc __attribute__ ((unused)),
+>>  		    char *argv[] __attribute__ ((unused)))
+>>  {
+>> @@ -188,7 +189,8 @@ grub_mini_cmd_exit (struct grub_command *cmd __attribute__ ((unused)),
+>>    /* Not reached.  */
+>>  }
+>>
+>> -static grub_command_t cmd_cat, cmd_help;
+>> +static grub_command_t cmd_cat;
+>> +static grub_extcmd_t cmd_help;
+>>  static grub_command_t cmd_dump, cmd_rmmod, cmd_lsmod, cmd_exit;
+>>
+>>  GRUB_MOD_INIT(minicmd)
+>> @@ -197,8 +199,9 @@ GRUB_MOD_INIT(minicmd)
+>>      grub_register_command ("cat", grub_mini_cmd_cat,
+>>  			   N_("FILE"), N_("Show the contents of a file."));
+>>    cmd_help =
+>> -    grub_register_command ("help", grub_mini_cmd_help,
+>> -			   0, N_("Show this message."));
+>> +    grub_register_extcmd ("help", grub_mini_cmd_help,
+>> +                          GRUB_COMMAND_FLAG_PAGINATED,
+>> +                          0, N_("Show this message."), 0);
+>>    cmd_dump =
+>>      grub_register_command ("dump", grub_mini_cmd_dump,
+>>  			   N_("ADDR [SIZE]"), N_("Show memory contents."));
+>> @@ -216,7 +219,7 @@ GRUB_MOD_INIT(minicmd)
+>>  GRUB_MOD_FINI(minicmd)
+>>  {
+>>    grub_unregister_command (cmd_cat);
+>> -  grub_unregister_command (cmd_help);
+>> +  grub_unregister_extcmd (cmd_help);
+>>    grub_unregister_command (cmd_dump);
+>>    grub_unregister_command (cmd_rmmod);
+>>    grub_unregister_command (cmd_lsmod);
+>> diff --git a/grub-core/normal/dyncmd.c b/grub-core/normal/dyncmd.c
+>> index 719ebf477f2..1ef52cbe43b 100644
+>> --- a/grub-core/normal/dyncmd.c
+>> +++ b/grub-core/normal/dyncmd.c
+>> @@ -78,11 +78,18 @@ grub_dyncmd_dispatcher (struct grub_extcmd_context *ctxt,
+>>    cmd = grub_command_find (name);
+>>    if (cmd)
+>>      {
+>> +      /* Temporarily enable paginated output for commands that asked for it */
+>> +      if (cmd->flags & GRUB_COMMAND_FLAG_PAGINATED)
+>> +        grub_enable_temp_more ();
+>> +
+>>        if (cmd->flags & GRUB_COMMAND_FLAG_BLOCKS &&
+>>  	  cmd->flags & GRUB_COMMAND_FLAG_EXTCMD)
+>>  	ret = grub_extcmd_dispatcher (cmd, argc, args, ctxt->script);
+>>        else
+>>  	ret = (cmd->func) (cmd, argc, args);
+>> +
+>> +      if (cmd->flags & GRUB_COMMAND_FLAG_PAGINATED)
+>> +        grub_disable_temp_more ();
+>>      }
+>>    else
+>>      ret = grub_errno;
+>> diff --git a/grub-core/normal/term.c b/grub-core/normal/term.c
+>> index a1e5c5a0daf..7d4021ff8be 100644
+>> --- a/grub-core/normal/term.c
+>> +++ b/grub-core/normal/term.c
+>> @@ -57,6 +57,7 @@ static struct term_state *term_states = NULL;
+>>
+>>  /* If the more pager is active.  */
+>>  static int grub_more;
+>> +static int temp_more;
+>>
+>>  static void
+>>  putcode_real (grub_uint32_t code, struct grub_term_output *term, int fixed_tab);
+>> @@ -128,6 +129,22 @@ grub_set_more (int onoff)
+>>    grub_normal_reset_more ();
+>>  }
+>>
+>> +void
+>> +grub_enable_temp_more (void)
+>> +{
+>> +  temp_more = grub_more;
+>> +
+>> +  if (!temp_more)
+>> +    grub_set_more (1);
+> 
+> Does it change pager variable value? If yes I think
+> that you should store its original value here and
+> restore below.
+>
+
+Yes it does and that's why I added the temp_more variable.
+
+It only calls to gru_set_more() if pager is disabled, since if is already
+enabled, then there's no need to call grub_set_more(1).
+
+>> +}
+>> +
+>> +void
+>> +grub_disable_temp_more (void)
+>> +{
+>> +  if (!temp_more)
+>> +    grub_set_more (0);
+>
+
+Same here, the pager only needs to be disabled if it wasn't enabled before.
+
+> Daniel
+> 
+
+Best regards,
+-- 
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
 
