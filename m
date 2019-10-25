@@ -1,102 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iNt9L-00009n-RQ
-	for mharc-grub-devel@gnu.org; Fri, 25 Oct 2019 02:32:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34823)
+	id 1iNtOd-0002Iw-Hu
+	for mharc-grub-devel@gnu.org; Fri, 25 Oct 2019 02:48:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37233)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <MChang@suse.com>) id 1iNt95-0008VH-49
- for grub-devel@gnu.org; Fri, 25 Oct 2019 02:32:29 -0400
+ (envelope-from <phcoder@gmail.com>) id 1iNtOY-0002AU-To
+ for grub-devel@gnu.org; Fri, 25 Oct 2019 02:48:24 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1iNt90-0007Oi-CI
- for grub-devel@gnu.org; Fri, 25 Oct 2019 02:32:20 -0400
-Received: from m9a0002g.houston.softwaregrp.com ([15.124.64.67]:38273)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1iNt8y-0007O8-7V
- for grub-devel@gnu.org; Fri, 25 Oct 2019 02:32:17 -0400
-Received: FROM m9a0002g.houston.softwaregrp.com (15.121.0.190) BY
- m9a0002g.houston.softwaregrp.com WITH ESMTP FOR grub-devel@gnu.org;
- Fri, 25 Oct 2019 06:31:33 +0000
-Received: from M4W0335.microfocus.com (2002:f78:1193::f78:1193) by
- M9W0067.microfocus.com (2002:f79:be::f79:be) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10; Fri, 25 Oct 2019 06:32:03 +0000
-Received: from NAM04-BN3-obe.outbound.protection.outlook.com (15.124.8.14) by
- M4W0335.microfocus.com (15.120.17.147) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10 via Frontend Transport; Fri, 25 Oct 2019 06:32:03 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=nJy+LH6j4ddP/69fdMm7T8GLZ11yfj0L4K682LEcJ0ClV9XYWYkvoKMPEcVeqCgnsN9EjW1k7gjLRZMH1QyQdMiCZJisyDdQQ50koKaCJf7UbPiPGtFzu2ZsuUvo3zV8GVOwrUJeQ3UBIjuyJmYSA0sgDzpuENNgqAzC/6qfeCvz+mVZKgCRhG29So/2+1YBhBPrNp8kf7g4iz9y8pA+goYwNas7eKtE6RqEOhk4ud1MQ1SQwKhmcqAXvgbah8B+bOGL6JZEMy1UjWMHMOE4BRgYEbThqy8UOCx2uXS1WAlJF6SsLghE9yMMLESzsrO2WhNuHj5QTY6QCWSGdwkEaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZdrrzJjE4kLhopN3GzchpojinVCHkcAg6S227erRtCU=;
- b=eTmdDalddOXObpMtlAZrHgNrAPJ1KWh7zbvTRf8PIRGIi6pvt/z5MJMvvi0r7VdxxutsEa5bjBzj5PSHqDj+SDDABvk5OlqhCJpiEn7/O6DuRkWB7DZbQ0WeITmgza5vAs9aMFxXNmKdlKIpAvlukvM/5bd/zggoOpQTMc1x+rN7165qMxt1+mwVww6ISj3cG1zmISpCi7QC+SOGyGB6BNOIwwhWxI0U9VPrjIH9HRcvOjMVYPnQMH1eUkuVyEzui8e8gecI3H5MMyZ1WCnMLW3+d5bbg29AT2AB9APQT49LhChh+h548npwYdYPsx1nlkytUIQVTUKcgfszpnN88w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Received: from MN2PR18MB3133.namprd18.prod.outlook.com (10.255.238.143) by
- MN2PR18MB3165.namprd18.prod.outlook.com (10.255.236.86) with Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2367.24; Fri, 25 Oct 2019 06:31:56 +0000
-Received: from MN2PR18MB3133.namprd18.prod.outlook.com
- ([fe80::44df:626d:415c:a44]) by MN2PR18MB3133.namprd18.prod.outlook.com
- ([fe80::44df:626d:415c:a44%7]) with mapi id 15.20.2387.021; Fri, 25 Oct 2019
- 06:31:56 +0000
-From: Michael Chang <MChang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] lvm: add lvm cache logical volume handling
-Thread-Topic: [PATCH] lvm: add lvm cache logical volume handling
-Thread-Index: AQHVg+kcyQnYrvfSdkigs0DupfD//KdoFvWAgAEsfICAALIJAIAA/nGA
-Date: Fri, 25 Oct 2019 06:31:56 +0000
-Message-ID: <20191025063145.GB16881@mazu>
-References: <20191016061516.32129-1-mchang@suse.com>
- <20191023104823.uxaqf5uxkr6jr3lx@tomti.i.net-space.pl>
- <20191024044351.GA8270@mazu>
- <20191024152104.u3uywhpknw2sjwmi@tomti.i.net-space.pl>
-In-Reply-To: <20191024152104.u3uywhpknw2sjwmi@tomti.i.net-space.pl>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-clientproxiedby: LO2P123CA0029.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600::17)
- To MN2PR18MB3133.namprd18.prod.outlook.com
- (2603:10b6:208:16b::15)
-authentication-results: spf=none (sender IP is )
- smtp.mailfrom=MChang@suse.com; 
-x-ms-exchange-messagesentrepresentingtype: 1
-x-originating-ip: [60.251.47.116]
-x-ms-publictraffictype: Email
-x-ms-office365-filtering-correlation-id: 2e1f8df4-f889-4d7f-12ba-08d75915080b
-x-ms-traffictypediagnostic: MN2PR18MB3165:
-x-ms-exchange-purlcount: 1
-x-ms-exchange-transport-forked: True
-x-microsoft-antispam-prvs: <MN2PR18MB31654D2CB2C140183C8EE393AB650@MN2PR18MB3165.namprd18.prod.outlook.com>
-x-ms-oob-tlc-oobclassifiers: OLM:10000;
-x-forefront-prvs: 02015246A9
-x-forefront-antispam-report: SFV:NSPM;
- SFS:(10019020)(4636009)(7916004)(376002)(346002)(136003)(396003)(39860400002)(366004)(199004)(189003)(6506007)(6512007)(9686003)(55236004)(229853002)(80792005)(2906002)(6246003)(5660300002)(99286004)(6306002)(186003)(26005)(102836004)(6116002)(446003)(6436002)(11346002)(305945005)(386003)(476003)(6486002)(1076003)(486006)(7736002)(3846002)(14454004)(66476007)(33656002)(66946007)(33716001)(66556008)(71190400001)(64756008)(8936002)(966005)(71200400001)(14444005)(86362001)(66446008)(256004)(66066001)(6916009)(52116002)(76176011)(316002)(25786009)(8676002)(81156014)(81166006)(478600001);
- DIR:OUT; SFP:1102; SCL:1; SRVR:MN2PR18MB3165;
- H:MN2PR18MB3133.namprd18.prod.outlook.com; FPR:; SPF:None; LANG:en;
- PTR:InfoNoRecords; A:1; MX:1; 
-received-spf: None (protection.outlook.com: suse.com does not designate
- permitted sender hosts)
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam: BCL:0;
-x-microsoft-antispam-message-info: 6CsCBJCcQu8oa9YrL85lil9BnrKijKJyUNOqoF2MiQDJLSaXafnPw/QjOqwu7bbjnr1TWRxuogDMzRiu+I+nTKazQb29CFrGuEqxR+Nmbskjvv6nOYaILjy95qeNfleB3QD6mVqcrxeTUHzb0Rrn4LfZcy6z+U383IMhl5t8uQhOxAKlmC6+AVe69aXZp+DLn2t4uYKim4BuKDKOT/KMjGUgWZUrDEvUrvrd3ApAzaYcJusp1LrYxl1NA90MpehuNAz1sFlMA3AItFRwjNU3Hv3nXtGDRYKneWcC6ZFzbKkeSs3XXAO2AVM+JQrWFO7k8szt4Rb7tmkM2+8YAycfmmMZRUZiQhgXx65UbiY8rd8uo9VhUcAB4gkZj8m35P6IAQd/wt//Vz86wBCVIYvBKQtzAPRcvopTnRQq1vOk2DxB3a1zsUreHGMAqPYYFROINQT+U+NhK5ArRy04VhbxxyWVtdVNaqPhVadx1ZXT4OE=
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <D9C8ABFEA6017E4F9C13AD0689706AFB@namprd18.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
+ (envelope-from <phcoder@gmail.com>) id 1iNtOW-0003xC-V9
+ for grub-devel@gnu.org; Fri, 25 Oct 2019 02:48:22 -0400
+Received: from mail-ed1-x542.google.com ([2a00:1450:4864:20::542]:42327)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1iNtOW-0003vx-Le
+ for grub-devel@gnu.org; Fri, 25 Oct 2019 02:48:20 -0400
+Received: by mail-ed1-x542.google.com with SMTP id s20so947544edq.9
+ for <grub-devel@gnu.org>; Thu, 24 Oct 2019 23:48:20 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=HGQFjUvjoBRl3juS10EMyY/CkuWESYIp8KFaN5o+VYg=;
+ b=nuRY7r8bSuvIMu9+xc2MWjJfloGqqMZfsFAvTcngeXe5TqQ/9Z5GeQX505XdsSojq3
+ kO02nr+P2LHr4DlcCjg8zv3sNsgdRohOXs0W8kWF6vr1s0y19TRs6aJrRR2w4aaJ0gDW
+ 7PZ2Y25AM2585WV5DmEAr3j5qIwn4j3LVf3aVpNBB30pLBOjFy349gzY9OOTjUuXconM
+ SNN3xeXCDDTeA913tz89rbPizyJdczJrxEs5qDYRs+0xIlg6nWh/r2SobPhCAdNNn5XE
+ xb7ns626RQTHFK5DbRlv9U6L87EqzrXr50RxEdb1kOlwlbYxdG4aYKa28TJiriQw+ahx
+ S5Ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=HGQFjUvjoBRl3juS10EMyY/CkuWESYIp8KFaN5o+VYg=;
+ b=K4JSxYQxU7ja6o9gBBCuuRjh8p0669e3o5Bu3nKqhx/fTmHshE9GDleOul/OxkfJYY
+ eR10H5lSOAfh+F22dwIT2u6ITxqkeZTV10nkRcVRD7/HHR4rGLpeNwHBti3E3dQGAOo1
+ ih/klkl1+UCvI5HLthiMUWGO+lHDxZYM/pA1Hp5QMBq/lJFhynOWNppMpqFeC5tXEcnV
+ UJEbQs08XIq5bZgg62/NEkp44sPfRMrIdRPu9eI3L0Z5bzTQsAuz+K/Kp6AP9bVZngqV
+ b8R7/C/jRyUYkWBdITInuJwNcJsDCeiTb1LelFviezrW8EwRZsf65fdWaWbmM4PgY+Rw
+ OyRg==
+X-Gm-Message-State: APjAAAUHakU9sOCzDtXPyYihqM5dzCIx1BwYeND4nhlBZbZ0FYd3Nrgk
+ KpaMjMwE4g2TyNfIRdyR/lb/GQEbyxT8gQU4t7+bCJik
+X-Google-Smtp-Source: APXvYqxoVxwOGvRLG7UtLcYbbjvU0ZFcAvmp/7/7eiTl7grAXYNJYcppbOPLEr14INTKDCrEEIEpeDC4fjS/Os7cyog=
+X-Received: by 2002:a05:6402:1614:: with SMTP id
+ f20mr2211405edv.202.1571986098797; 
+ Thu, 24 Oct 2019 23:48:18 -0700 (PDT)
 MIME-Version: 1.0
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2e1f8df4-f889-4d7f-12ba-08d75915080b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 25 Oct 2019 06:31:56.3231 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 856b813c-16e5-49a5-85ec-6f081e13b527
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Ny847xwoJv+qsJAGhc+eKsZyF3bIT4JzKruPkVWHsbcm49juUU9RBT6wC/jUjO6l
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR18MB3165
-X-OriginatorOrg: suse.com
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 15.124.64.67
+References: <20191018124318.16361-1-javierm@redhat.com>
+ <20191021145619.gewxm5eys4qu2ahp@tomti.i.net-space.pl>
+ <6569e1ee-36e9-b774-0332-b746d591843b@redhat.com>
+ <20191022140428.ignbsxgngmq4bm6x@tomti.i.net-space.pl>
+ <20191024065440.GB8270@mazu>
+ <20191024143909.ebhal3kbt2nt43qg@tomti.i.net-space.pl>
+ <20191025061632.GA16881@mazu>
+In-Reply-To: <20191025061632.GA16881@mazu>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Fri, 25 Oct 2019 08:48:05 +0200
+Message-ID: <CAEaD8JMfb1mJ_d27b0ii5zXcWsb21TX7m4z9hGqR+jkxQb-acg@mail.gmail.com>
+Subject: Re: [PATCH] Enable pager by default
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="00000000000002bf130595b6897b"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::542
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -108,69 +69,194 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 25 Oct 2019 06:32:35 -0000
+X-List-Received-Date: Fri, 25 Oct 2019 06:48:25 -0000
 
-On Thu, Oct 24, 2019 at 05:21:04PM +0200, Daniel Kiper wrote:
-> On Thu, Oct 24, 2019 at 04:43:58AM +0000, Michael Chang wrote:
-> > On Wed, Oct 23, 2019 at 12:48:23PM +0200, Daniel Kiper wrote:
-> > > On Wed, Oct 16, 2019 at 06:15:30AM +0000, Michael Chang wrote:
-> > > > The lvm cache logical volume is the logical volume consisting of th=
-e
-> > > > original and the cache pool logical volume. The original is usually=
- on a
-> > > > larger and slower storage device while the cache pool is on a small=
-er
-> > > > and faster one. The performance of the original volume can be impro=
-ved
-> > > > by storing the frequently used data on the cache pool to utilize th=
-e
-> > > > greater performance of faster device.
+--00000000000002bf130595b6897b
+Content-Type: text/plain; charset="UTF-8"
+
+On Fri, 25 Oct 2019, 08:20 Michael Chang, <MChang@suse.com> wrote:
+
+> On Thu, Oct 24, 2019 at 04:39:09PM +0200, Daniel Kiper wrote:
+> > On Thu, Oct 24, 2019 at 06:54:53AM +0000, Michael Chang wrote:
+> > > On Tue, Oct 22, 2019 at 04:04:28PM +0200, Daniel Kiper wrote:
+> > > > On Tue, Oct 22, 2019 at 10:30:20AM +0200, Javier Martinez Canillas
+> wrote:
+> > > > > Hello Daniel,
+> > > > >
+> > > > > On 10/21/19 4:56 PM, Daniel Kiper wrote:
+> > > > > > On Fri, Oct 18, 2019 at 02:43:18PM +0200, Javier Martinez
+> Canillas wrote:
+> > > > > >> From: Peter Jones <pjones@redhat.com>
+> > > > > >>
+> > > > > >> When user enters into the GRUB shell and tries to use help
+> command, lot of
+> > > > > >> information is scrolled out of screen and the user doesn't have
+> chance to
+> > > > > >> read it. Also, there isn't any information about 'set pager=1'
+> at the end
+> > > > > >> of the help output, to tell the user how scrolling could be
+> enabled.
+> > > > > >>
+> > > > > >> So just enable pager by default which leads to a much better
+> experience.
+> > > > > >
+> > > > > > Hmmm... What will happen if a command produce tons of output
+> during boot
+> > > > > > process? I am afraid that it will hang indefinitely waiting for
+> an user
+> > > > > > input. This should not happen. So, I tend to agree that current
+> help
+> > > > > > command behavior is annoying but I do not like the solution.
+> > > > >
+> > > > > Ok. I'll then explore having a paginated output only for the help
+> command
+> > > > > instead of globally enabling it by default.
 > > > >
-> > > > The default cache mode "writethrough" ensures that any data written=
- will
-> > > > be stored both in the cache and on the origin LV, therefore grub ca=
-n go
-> > > > straight to read the original lv as no data loss is guarenteed.
-> > > >
-> > > > The second cache mode is "writeback", which delays writing from the
-> > > > cache pool back to the origin LV to have increased performance. The
-> > > > drawback is potential data loss if losing the associated cache devi=
-ce.
-> > > >
-> > > > During the boot time grub reads the LVM offline i.e. LVM volumes ar=
-e not
-> > > > activated and mounted, IMHO it should be fine to read directly from
-> > > > original lv since all cached data should have been flushed back in =
-the
-> > > > process of taking it offline.
+> > > > Great! Though I would think about something which can be used also in
+> > > > other commands producing a lot of output. Maybe we should introduce
+> "-p"
+> > > > (pause) command line option for such commands. And I am not against
+> > > > using existing code to do a pause. We just have to do it carefully.
 > > >
-> > > Is it possible to enforce all GRUB writes to the original device inst=
-ead
-> > > of cache during installation process?
+> > > I'd like to add option to the list, which is grub could provide the
+> > > information to have the commands able to tell they are executed in
+> > > shell's interactive (aka command-line) or batch mode. After they could
+> > > turn on/off paginated output according to the shell mode they are with.
 > >
-> > I couldn't give concrete answer whether it is possible, but it sounds t=
-o
-> > me not good idea because in general bypassing the cache could
-> > potentially break the consistency of data and the data being cached.
+> > Sounds interesting. However, I would go further. If pager == 1 and we are
+> > in batch mode then paging is inactive. If pager == 2 and we are in batch
+> > mode then paging is active. If we are in interactive mode then if
+> > pager != 0 then paging is active.
+>
+> I agree completely. In this way we no longer have to worry about setting
+> page=1 would disrupt boot process as some command output could go overly
+> log and at the same time setting page=2 could enforce paginated output
+> everywhere, like what is working now. :)
+>
+This increases complexity. Like what is batch mode. Is running sourcefile
+batch or no? There will be edge cases like this. More complexity is more
+risk. Moreover in this case the risk is not contained unlike in e.g.
+filesystem modules that are not even loaded unless needed. Also it fails at
+informing the user. In fact it does the opposite by making it more
+confusing at first glance. Informing the user on welcome message is better
+
+>
+> Thanks,
+> Michael
+>
 > >
-> > Perhaps some system calls could help to sync the data out of the lvm
-> > cache to the original LV during installation process. It seems fsync
-> > does it for us, but I didn't have good idea either if it is enough.
->=20
-> May I ask you to investigate that and if it is needed add required
-> install code. I mean fsync(), etc.
-
-Sure. And please bear with me if it takes long to answer as other task
-was sidetracking.=20
-
-Thanks,
-Michael
-
->=20
-> Daniel
->=20
+> > Daniel
+>
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--00000000000002bf130595b6897b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
+class=3D"gmail_attr">On Fri, 25 Oct 2019, 08:20 Michael Chang, &lt;<a href=
+=3D"mailto:MChang@suse.com">MChang@suse.com</a>&gt; wrote:<br></div><blockq=
+uote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc =
+solid;padding-left:1ex">On Thu, Oct 24, 2019 at 04:39:09PM +0200, Daniel Ki=
+per wrote:<br>
+&gt; On Thu, Oct 24, 2019 at 06:54:53AM +0000, Michael Chang wrote:<br>
+&gt; &gt; On Tue, Oct 22, 2019 at 04:04:28PM +0200, Daniel Kiper wrote:<br>
+&gt; &gt; &gt; On Tue, Oct 22, 2019 at 10:30:20AM +0200, Javier Martinez Ca=
+nillas wrote:<br>
+&gt; &gt; &gt; &gt; Hello Daniel,<br>
+&gt; &gt; &gt; &gt;<br>
+&gt; &gt; &gt; &gt; On 10/21/19 4:56 PM, Daniel Kiper wrote:<br>
+&gt; &gt; &gt; &gt; &gt; On Fri, Oct 18, 2019 at 02:43:18PM +0200, Javier M=
+artinez Canillas wrote:<br>
+&gt; &gt; &gt; &gt; &gt;&gt; From: Peter Jones &lt;<a href=3D"mailto:pjones=
+@redhat.com" target=3D"_blank" rel=3D"noreferrer">pjones@redhat.com</a>&gt;=
+<br>
+&gt; &gt; &gt; &gt; &gt;&gt;<br>
+&gt; &gt; &gt; &gt; &gt;&gt; When user enters into the GRUB shell and tries=
+ to use help command, lot of<br>
+&gt; &gt; &gt; &gt; &gt;&gt; information is scrolled out of screen and the =
+user doesn&#39;t have chance to<br>
+&gt; &gt; &gt; &gt; &gt;&gt; read it. Also, there isn&#39;t any information=
+ about &#39;set pager=3D1&#39; at the end<br>
+&gt; &gt; &gt; &gt; &gt;&gt; of the help output, to tell the user how scrol=
+ling could be enabled.<br>
+&gt; &gt; &gt; &gt; &gt;&gt;<br>
+&gt; &gt; &gt; &gt; &gt;&gt; So just enable pager by default which leads to=
+ a much better experience.<br>
+&gt; &gt; &gt; &gt; &gt;<br>
+&gt; &gt; &gt; &gt; &gt; Hmmm... What will happen if a command produce tons=
+ of output during boot<br>
+&gt; &gt; &gt; &gt; &gt; process? I am afraid that it will hang indefinitel=
+y waiting for an user<br>
+&gt; &gt; &gt; &gt; &gt; input. This should not happen. So, I tend to agree=
+ that current help<br>
+&gt; &gt; &gt; &gt; &gt; command behavior is annoying but I do not like the=
+ solution.<br>
+&gt; &gt; &gt; &gt;<br>
+&gt; &gt; &gt; &gt; Ok. I&#39;ll then explore having a paginated output onl=
+y for the help command<br>
+&gt; &gt; &gt; &gt; instead of globally enabling it by default.<br>
+&gt; &gt; &gt;<br>
+&gt; &gt; &gt; Great! Though I would think about something which can be use=
+d also in<br>
+&gt; &gt; &gt; other commands producing a lot of output. Maybe we should in=
+troduce &quot;-p&quot;<br>
+&gt; &gt; &gt; (pause) command line option for such commands. And I am not =
+against<br>
+&gt; &gt; &gt; using existing code to do a pause. We just have to do it car=
+efully.<br>
+&gt; &gt;<br>
+&gt; &gt; I&#39;d like to add option to the list, which is grub could provi=
+de the<br>
+&gt; &gt; information to have the commands able to tell they are executed i=
+n<br>
+&gt; &gt; shell&#39;s interactive (aka command-line) or batch mode. After t=
+hey could<br>
+&gt; &gt; turn on/off paginated output according to the shell mode they are=
+ with.<br>
+&gt; <br>
+&gt; Sounds interesting. However, I would go further. If pager =3D=3D 1 and=
+ we are<br>
+&gt; in batch mode then paging is inactive. If pager =3D=3D 2 and we are in=
+ batch<br>
+&gt; mode then paging is active. If we are in interactive mode then if<br>
+&gt; pager !=3D 0 then paging is active.<br>
+<br>
+I agree completely. In this way we no longer have to worry about setting<br=
+>
+page=3D1 would disrupt boot process as some command output could go overly<=
+br>
+log and at the same time setting page=3D2 could enforce paginated output<br=
+>
+everywhere, like what is working now. :)<br></blockquote></div></div><div d=
+ir=3D"auto">This increases complexity. Like what is batch mode. Is running =
+sourcefile batch or no? There will be edge cases like this. More complexity=
+ is more risk. Moreover in this case the risk is not contained unlike in e.=
+g. filesystem modules that are not even loaded unless needed. Also it fails=
+ at informing the user. In fact it does the opposite by making it more conf=
+using at first glance. Informing the user on welcome message is better</div=
+><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=3D"gmail_qu=
+ote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex=
+">
+<br>
+Thanks,<br>
+Michael<br>
+<br>
+&gt; <br>
+&gt; Daniel<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div></div></div>
+
+--00000000000002bf130595b6897b--
 
