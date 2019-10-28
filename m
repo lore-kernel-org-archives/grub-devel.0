@@ -1,77 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iP2jG-0006jJ-QI
-	for mharc-grub-devel@gnu.org; Mon, 28 Oct 2019 06:58:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42735)
+	id 1iP3C2-00013u-9P
+	for mharc-grub-devel@gnu.org; Mon, 28 Oct 2019 07:28:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45866)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <mtottenh@akamai.com>) id 1iP2jE-0006aL-3P
- for grub-devel@gnu.org; Mon, 28 Oct 2019 06:58:29 -0400
+ (envelope-from <rosen644835@gmail.com>) id 1iP3Bv-00010W-Ay
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 07:28:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <mtottenh@akamai.com>) id 1iP2jC-0004wG-5F
- for grub-devel@gnu.org; Mon, 28 Oct 2019 06:58:27 -0400
-Received: from mx0b-00190b01.pphosted.com ([2620:100:9005:57f::1]:17314)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <mtottenh@akamai.com>) id 1iP2jB-0004w1-Nh
- for grub-devel@gnu.org; Mon, 28 Oct 2019 06:58:26 -0400
-Received: from pps.filterd (m0122331.ppops.net [127.0.0.1])
- by mx0b-00190b01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
- x9SAvQaW020458
- for <grub-devel@gnu.org>; Mon, 28 Oct 2019 10:58:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akamai.com;
- h=date : from : to :
- subject : message-id : mime-version : content-type; s=jan2016.eng;
- bh=zfQ79eUrcOhf0rWOV3GfcNhNvTWl5dLXt5+Fzy+S36w=;
- b=jboDsAxR7G4Lc9cuhPyLFuoLH8C2SpVp6kUL/yfyF44ONo5qcRD4ZnNneUwMYSHhNtJ1
- pwtD8FDFt/X6A0yT8lUM4gf9nWg7O9qNlUeJl5JbcmZ/MwqhcmmOc87jXlcfesc0UxNm
- qFMc+tdL2G4vd36TccFohB2IL5V1cwbxKc5mShVMDF68oArFPJaT4O/aKq/IWMnmUrT7
- xUWiG4RoXJPFsN7TJ0N7RagzvlzYm7bWMQNYxT+PItExQytKaGJAExD7AsorI+MNMNB6
- Sus0K6h0myNkpojt+YkBTBIJXumeopFTHgaUE5IeE5y4k5K3YHwDb3Ki2+lKujziPb+p 6A== 
-Received: from prod-mail-ppoint5 (prod-mail-ppoint5.akamai.com [184.51.33.60]
- (may be forged))
- by mx0b-00190b01.pphosted.com with ESMTP id 2vvb0u1wrh-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
- for <grub-devel@gnu.org>; Mon, 28 Oct 2019 10:58:22 +0000
-Received: from pps.filterd (prod-mail-ppoint5.akamai.com [127.0.0.1])
- by prod-mail-ppoint5.akamai.com (8.16.0.27/8.16.0.27) with SMTP id
- x9SAlY2q024744
- for <grub-devel@gnu.org>; Mon, 28 Oct 2019 03:58:22 -0700
-Received: from email.msg.corp.akamai.com ([172.27.123.34])
- by prod-mail-ppoint5.akamai.com with ESMTP id 2vvm48abyj-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NOT)
- for <grub-devel@gnu.org>; Mon, 28 Oct 2019 03:58:22 -0700
-Received: from USMA1EX-CAS3.msg.corp.akamai.com (172.27.123.32) by
- usma1ex-dag3mb1.msg.corp.akamai.com (172.27.123.60) with Microsoft SMTP
- Server (TLS) id 15.0.1473.3; Mon, 28 Oct 2019 06:58:21 -0400
-Received: from lon-lp55b.london.corp.akamai.com (172.29.67.77) by
- USMA1EX-CAS3.msg.corp.akamai.com (172.27.123.32) with Microsoft SMTP Server
- id 15.0.1473.3 via Frontend Transport; Mon, 28 Oct 2019 06:58:21 -0400
-Received: by lon-lp55b.london.corp.akamai.com (Postfix, from userid 37336)
- id 1DA53DFEF8; Mon, 28 Oct 2019 10:58:21 +0000 (GMT)
-Date: Mon, 28 Oct 2019 10:58:21 +0000
-From: Max Tottenham <mtottenh@akamai.com>
-To: <grub-devel@gnu.org>
-Subject: Transfering Data from GRUB to userspace?
-Message-ID: <20191028105820.GC11778@akamai.com>
+ (envelope-from <rosen644835@gmail.com>) id 1iP3Bu-0007nZ-6B
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 07:28:07 -0400
+Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331]:32828)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <rosen644835@gmail.com>)
+ id 1iP3Bs-0007n7-FU
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 07:28:06 -0400
+Received: by mail-wm1-x331.google.com with SMTP id 6so9337281wmf.0
+ for <grub-devel@gnu.org>; Mon, 28 Oct 2019 04:28:03 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references
+ :mime-version; bh=FUOkUY69v94yW+6V/4UMi0AQd5dcnfsS10TZHkJ9AH0=;
+ b=R68fy0ZWXKw0+QnuYy/iTdyRMNkJHJFwPtCNGv5cQPpeP9wvFihOftks4nA3wnfl9U
+ uNgfl5K7FBL21WagyVlmVFTRBXHANKrvtyekK5M6Ei5/hxWbi3MTbIOQWyPd9bPBEp9V
+ mxuSW4MUK67xREhIbZjmggq2cS6bYsqP10uK3hJcSEm/YJ36RB/kwu70NO4Anurv/dtJ
+ zw575oqssJ7ImHScDpzYMGh5cB6Mr8f5XdnN/SmtsM1+gu7N6cJVqPv0aaHWKZCdFnyv
+ JZR5iFa927K/x9NHyZGI4IoYnfwl6PBeWA/G4Xc6ahQpLodA651Xp4GSSC2eF9Cyddfg
+ bCmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:mime-version;
+ bh=FUOkUY69v94yW+6V/4UMi0AQd5dcnfsS10TZHkJ9AH0=;
+ b=ksDzbCyBEOsI1aGPFXeXBm16Y0/LvtM1LfRl9B4sLLFfvThuiobvytS2DULJ3OO4S0
+ fNQICDo+RErC38ujuj7bA3eeFEGLR2+mQUxqrUiU+CQLSVaekzbBmICozEtpj5TK+DZ3
+ SZsQ1QBFlDvAcaEJM7NgC9l71jkS3SzfSfTIt9vFprZYyDCLOjKVcG6Bc0w2R79ryxrm
+ C4JqIWGy4J3VWqj3fVDcTsCL1R+2bFUJdKNOZJuylECTSwGkrKz4mQegm3jSXMDvPTND
+ LOSMPVS47+MuA58H4THSrMufG5olZaord8GmNPlt45/Zn7SvIotSSjvNnkUyLHDETG5I
+ bDFA==
+X-Gm-Message-State: APjAAAXeJ2ISInw8rQYnVfzGn8WFrhl4szT7whipY+vHJGPSwlKBmlhq
+ RlIdJk3DLy2XLAeltPEoFHE=
+X-Google-Smtp-Source: APXvYqzFlBKGTmaI+OO7HEgxz87Dp2ykF5gX+G0OOXXGwGpCaEOQdQ6n9BSGEpaeLsr/Qc9D6peoig==
+X-Received: by 2002:a7b:c01a:: with SMTP id c26mr13603770wmb.45.1572262082484; 
+ Mon, 28 Oct 2019 04:28:02 -0700 (PDT)
+Received: from localhost (115.201.218.87.dynamic.jazztel.es. [87.218.201.115])
+ by smtp.gmail.com with ESMTPSA id
+ u1sm15087290wru.90.2019.10.28.04.28.01
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 28 Oct 2019 04:28:02 -0700 (PDT)
+Date: Mon, 28 Oct 2019 12:27:43 +0100
+From: Miguel Arruga Vivas <rosen644835@gmail.com>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <dkiper@net-space.pl>
+Subject: [PATCH] install: Free allocated path for grub.efi.
+Message-ID: <20191028122743.098fcb72@gmail.com>
+In-Reply-To: <20191028122531.188744b3@gmail.com>
+References: <20191021163021.1a3ca543@gmail.com>
+ <20191023090907.6sfuq6ne5mipdc5r@tomti.i.net-space.pl>
+ <20191028122531.188744b3@gmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-User-Agent: Mutt/1.9.4 (2018-02-28)
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
- definitions=2019-10-28_05:, , signatures=0
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=1
- malwarescore=0
- phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=667
- adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.0.1-1908290000 definitions=main-1910280110
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.95,1.0.8
- definitions=2019-10-28_05:2019-10-25,2019-10-28 signatures=0
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- mlxscore=0 clxscore=1011
- spamscore=0 bulkscore=0 phishscore=0 impostorscore=0 malwarescore=0
- priorityscore=1501 suspectscore=1 mlxlogscore=660 lowpriorityscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-1908290000
- definitions=main-1910280112
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
-X-Received-From: 2620:100:9005:57f::1
+Content-Type: multipart/mixed; boundary="MP_/raiLu7tnNJHl1G33+Uy+c9+"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::331
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -83,52 +71,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Oct 2019 10:58:29 -0000
+X-List-Received-Date: Mon, 28 Oct 2019 11:28:10 -0000
 
-Hi Folks
+--MP_/raiLu7tnNJHl1G33+Uy+c9+
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
-I've often found myself in a position where I've needed to perform some
-debugging of remote hardware that does not have a network accessible KVM
-attached. To that end, being able to remotely log into a machine and
-have some method of accessing GRUB2 boot time debug messages from
-userspace (in my case linux), would be rather useful. It also dawned on
-me that this capability might be the sort of thing that folks upstream
-might be keen on.
+Hi,
 
-I have done a little thinking and have thought of two possible
-approaches:
+This patch is a minor issue, but in terms of correctness I think this
+free is missing.
 
+Happy hacking,
+Miguel
 
-1. Perform some hacking of the grub environment block (load/save env)
-handling to be able to write log data to either the same file in /boot,
-or perhaps a separate distinct debug log file.
+--MP_/raiLu7tnNJHl1G33+Uy+c9+
+Content-Type: text/x-patch
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename=0001-install-Free-allocated-path-for-grub.efi.patch
 
-2. Export the debug log to a running kernel as another initrd image. In
-other words, have GRUB2 buffer a bunch of log messages and then append
-that log data as a separate initrd archive. Some early userspace program
-would then be able to copy that archive to the real filesystem, or
-stick it into the kernel log buffer. The logfile in the
-initrd that GRUB generates could have either a configurable name based
-on some setting in grub.cfg, or some well known default name (like
-/grub2-debug.log)
+From 1720e89de777fd3a30a6824797d97855b7bb8b68 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Miguel=20=C3=81ngel=20Arruga=20Vivas?=
+ <rosen644835@gmail.com>
+Date: Mon, 28 Oct 2019 10:08:25 +0100
+Subject: [PATCH 1/2] install: Free allocated path for grub.efi.
 
+* util/grub-install.c (main): Free local variable allocated with
+grub_util_path_concat.
+---
+ util/grub-install.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-I initially started with 1, but I dislike the approach of having GRUB2
-write to the filesystem, it's also a little cumbersome to setup,
-
-
-Approach 2 seems like it would work (at least for linux, I've no
-experience with the BSDs but presumably any OS that can load multiple
-initrd's would be able to use this approach too), and has the advantage
-that it doesn't have to touch any data on disk.
-
-If there is no objection I can whip up a POC patch for 2 and post it to
-the list?
-
-Regards
-
+diff --git a/util/grub-install.c b/util/grub-install.c
+index 8970b73aa..8f84bf8cd 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -1664,6 +1664,7 @@ main (int argc, char *argv[])
+ 				       /* memdisk */ NULL,
+ 				      have_load_cfg ? load_cfg : NULL,
+ 				       /* image target */ mkimage_target, 0);
++	free (dst);
+       }
+       break;
+     case GRUB_INSTALL_PLATFORM_ARM_EFI:
 -- 
-Max Tottenham       | mtottenh@akamai.com
-Senior Software Engineer, Server Platform Engineering
-/(* Akamai Technologies
+2.23.0
+
+
+--MP_/raiLu7tnNJHl1G33+Uy+c9+--
 
