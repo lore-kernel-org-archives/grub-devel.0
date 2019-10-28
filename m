@@ -1,106 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iOyPm-0002nr-5u
-	for mharc-grub-devel@gnu.org; Mon, 28 Oct 2019 02:22:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39688)
+	id 1iP2jG-0006jJ-QI
+	for mharc-grub-devel@gnu.org; Mon, 28 Oct 2019 06:58:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42735)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <MChang@suse.com>) id 1iOyPj-0002ni-Lt
- for grub-devel@gnu.org; Mon, 28 Oct 2019 02:22:05 -0400
+ (envelope-from <mtottenh@akamai.com>) id 1iP2jE-0006aL-3P
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 06:58:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1iOyPg-0008F1-Lj
- for grub-devel@gnu.org; Mon, 28 Oct 2019 02:22:02 -0400
-Received: from m9a0002g.houston.softwaregrp.com ([15.124.64.67]:45794)
+ (envelope-from <mtottenh@akamai.com>) id 1iP2jC-0004wG-5F
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 06:58:27 -0400
+Received: from mx0b-00190b01.pphosted.com ([2620:100:9005:57f::1]:17314)
  by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1iOyPg-0008Cq-F8
- for grub-devel@gnu.org; Mon, 28 Oct 2019 02:22:00 -0400
-Received: FROM m9a0002g.houston.softwaregrp.com (15.121.0.190) BY
- m9a0002g.houston.softwaregrp.com WITH ESMTP FOR grub-devel@gnu.org;
- Mon, 28 Oct 2019 06:21:19 +0000
-Received: from M9W0068.microfocus.com (2002:f79:bf::f79:bf) by
- M9W0067.microfocus.com (2002:f79:be::f79:be) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10; Mon, 28 Oct 2019 06:21:39 +0000
-Received: from NAM05-DM3-obe.outbound.protection.outlook.com (15.124.72.13) by
- M9W0068.microfocus.com (15.121.0.191) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10 via Frontend Transport; Mon, 28 Oct 2019 06:21:39 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=dcU5RhQ7GE96jT6luMQeobGvSeTsMGxB0biiJm4krDzzSV78JSIfEqZ2dr52vAlXAb4DOqv9XVQ6V8Hp+kYixztzsPzqCCHp1FGBbvzJCfb3wM8d34ERa1N5GysOG0RDuyOEdwQuPf38/ETEukXOZXuNI5AuFgNDVXCCmEI8Tr2RKt7Z4i8HJZ/U0eTP/ooxnZ4WWQfLPfuJiorPuXUQrwVW8ajsHRcbO+HE05YoocpGb5+6u8Omm0rYZKdOXyD+Mey7LmKHyALBo65CNWqp7MqXOsOP/ll9rYdDS2A4OT+OjV/TU6YJB0AQcvE5hdLuaD6T8NpMG4Ft5p09Pb8UdA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=y4Hwq6WX1h5UdlBfhfN0bbGpn2MhNlMeLZ2Nk/FveDg=;
- b=QEIlquV0+Rm0x3WdB6mgWGVgpUcN5mKH0OhjhPwqBy00BXn2jaJ2yEPlaemfAeWzmbOAqjXZRqkSytSAOOAufOfy8HoXqS50qU2teOcy0yA1xh+nbmR9Xnz7BmrIKNk+EUW67selXihQn1B/hXEkMUD6UZDCX+iVNmSFT+tDgvM2YiE6ss9P1p20rT2jiLy3O3AYbNwZb1mJNOutS57I8P6A3smdSg7495QbdzQuRp1hSUPA/VEmhRBRJjThaGT+5QA3wmiPEbUYfqxTirSQ0aCVO2hTIdaAmtTGfMcEh6Qn+zxZXr69ujGHUhKyC5qSkgKdTLAEH5fog4fq1v4JUA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Received: from BY5PR18MB3122.namprd18.prod.outlook.com (10.255.139.11) by
- BY5PR18MB3268.namprd18.prod.outlook.com (10.255.137.203) with Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2387.24; Mon, 28 Oct 2019 06:21:33 +0000
-Received: from BY5PR18MB3122.namprd18.prod.outlook.com
- ([fe80::297d:fc41:ae2a:13d9]) by BY5PR18MB3122.namprd18.prod.outlook.com
- ([fe80::297d:fc41:ae2a:13d9%5]) with mapi id 15.20.2387.025; Mon, 28 Oct 2019
- 06:21:33 +0000
-From: Michael Chang <MChang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Enable pager by default
-Thread-Topic: [PATCH] Enable pager by default
-Thread-Index: AQHVhbHR4EwPnH/tAECTdh/EmdMy46dlNACAgAEmfQCAAF1bAIACrJQAgACBx4CAAQXmAIAACNGAgASvhoA=
-Date: Mon, 28 Oct 2019 06:21:33 +0000
-Message-ID: <20191028062121.GA4715@mazu>
-References: <20191018124318.16361-1-javierm@redhat.com>
- <20191021145619.gewxm5eys4qu2ahp@tomti.i.net-space.pl>
- <6569e1ee-36e9-b774-0332-b746d591843b@redhat.com>
- <20191022140428.ignbsxgngmq4bm6x@tomti.i.net-space.pl>
- <20191024065440.GB8270@mazu>
- <20191024143909.ebhal3kbt2nt43qg@tomti.i.net-space.pl>
- <20191025061632.GA16881@mazu>
- <CAEaD8JMfb1mJ_d27b0ii5zXcWsb21TX7m4z9hGqR+jkxQb-acg@mail.gmail.com>
-In-Reply-To: <CAEaD8JMfb1mJ_d27b0ii5zXcWsb21TX7m4z9hGqR+jkxQb-acg@mail.gmail.com>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-clientproxiedby: LO2P265CA0019.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:62::31) To BY5PR18MB3122.namprd18.prod.outlook.com
- (2603:10b6:a03:1af::11)
-authentication-results: spf=none (sender IP is )
- smtp.mailfrom=MChang@suse.com; 
-x-ms-exchange-messagesentrepresentingtype: 1
-x-originating-ip: [60.251.47.116]
-x-ms-publictraffictype: Email
-x-ms-office365-filtering-correlation-id: 8bfde82a-6453-42df-8719-08d75b6f141a
-x-ms-traffictypediagnostic: BY5PR18MB3268:
-x-ms-exchange-purlcount: 1
-x-ms-exchange-transport-forked: True
-x-microsoft-antispam-prvs: <BY5PR18MB3268E5F9E3195AF63B7C4390AB660@BY5PR18MB3268.namprd18.prod.outlook.com>
-x-ms-oob-tlc-oobclassifiers: OLM:10000;
-x-forefront-prvs: 0204F0BDE2
-x-forefront-antispam-report: SFV:NSPM;
- SFS:(10019020)(7916004)(4636009)(396003)(136003)(39860400002)(376002)(366004)(346002)(199004)(189003)(80792005)(229853002)(486006)(305945005)(476003)(6436002)(6486002)(1076003)(53546011)(64756008)(6506007)(66556008)(14444005)(66446008)(55236004)(256004)(102836004)(186003)(99286004)(7736002)(3846002)(66946007)(6116002)(6246003)(446003)(11346002)(52116002)(386003)(66476007)(25786009)(76176011)(478600001)(2906002)(966005)(81166006)(81156014)(6916009)(8936002)(66066001)(26005)(8676002)(86362001)(33716001)(33656002)(5660300002)(6306002)(14454004)(9686003)(316002)(6512007)(71200400001)(71190400001);
- DIR:OUT; SFP:1102; SCL:1; SRVR:BY5PR18MB3268;
- H:BY5PR18MB3122.namprd18.prod.outlook.com; FPR:; SPF:None; LANG:en;
- PTR:InfoNoRecords; A:3; MX:1; 
-received-spf: None (protection.outlook.com: suse.com does not designate
- permitted sender hosts)
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam: BCL:0;
-x-microsoft-antispam-message-info: luySGV+hZWIk6FDrEP97xfqHjdhzMq8yxRVR7qTSejevNm3ATOQimkKw12ydPGONrrchgwnaIeWhjJuqttdWKVNKGMTLsW8e5+NeeBWJsdgL8rggURZsBiGygz0zStpJyVTOhCN+2iYg2z9e4Jzx5Tcz8enmUtmT9Vb7gtGuiAlzSEH/Y/FCLcN2m0eVaFWFqhX8lSFzdzDcM1AMdCJhWt2E8wJ91t3ESs5Mg4kqrG88f1XDQJLjn1/+X8lLuKw799nPJaAvuo4U+bp9rtQHxLEuiSFe+y05AL3B3zub0OBDiDbju9uZJu6yn19w7YdfR8rBFlC8m8hag4qptfar7KqP7kw4nrnd2naP9nvT1LrYr4YL8VNMi6aIb97B6Fx+oi+GeA/4fwPDzwkHKGnd6485D4hQj8uxgnfoRU7ywt0DBDpiLxPsoZ1CvrZXI9hKk6Wlf4CC7nT3pPIL1pH70bMaU3JOphTgpn4ElOAzoCg=
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <CA61E89044B75D44BCD75FBE093228C3@namprd18.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
+ (envelope-from <mtottenh@akamai.com>) id 1iP2jB-0004w1-Nh
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 06:58:26 -0400
+Received: from pps.filterd (m0122331.ppops.net [127.0.0.1])
+ by mx0b-00190b01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
+ x9SAvQaW020458
+ for <grub-devel@gnu.org>; Mon, 28 Oct 2019 10:58:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akamai.com;
+ h=date : from : to :
+ subject : message-id : mime-version : content-type; s=jan2016.eng;
+ bh=zfQ79eUrcOhf0rWOV3GfcNhNvTWl5dLXt5+Fzy+S36w=;
+ b=jboDsAxR7G4Lc9cuhPyLFuoLH8C2SpVp6kUL/yfyF44ONo5qcRD4ZnNneUwMYSHhNtJ1
+ pwtD8FDFt/X6A0yT8lUM4gf9nWg7O9qNlUeJl5JbcmZ/MwqhcmmOc87jXlcfesc0UxNm
+ qFMc+tdL2G4vd36TccFohB2IL5V1cwbxKc5mShVMDF68oArFPJaT4O/aKq/IWMnmUrT7
+ xUWiG4RoXJPFsN7TJ0N7RagzvlzYm7bWMQNYxT+PItExQytKaGJAExD7AsorI+MNMNB6
+ Sus0K6h0myNkpojt+YkBTBIJXumeopFTHgaUE5IeE5y4k5K3YHwDb3Ki2+lKujziPb+p 6A== 
+Received: from prod-mail-ppoint5 (prod-mail-ppoint5.akamai.com [184.51.33.60]
+ (may be forged))
+ by mx0b-00190b01.pphosted.com with ESMTP id 2vvb0u1wrh-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+ for <grub-devel@gnu.org>; Mon, 28 Oct 2019 10:58:22 +0000
+Received: from pps.filterd (prod-mail-ppoint5.akamai.com [127.0.0.1])
+ by prod-mail-ppoint5.akamai.com (8.16.0.27/8.16.0.27) with SMTP id
+ x9SAlY2q024744
+ for <grub-devel@gnu.org>; Mon, 28 Oct 2019 03:58:22 -0700
+Received: from email.msg.corp.akamai.com ([172.27.123.34])
+ by prod-mail-ppoint5.akamai.com with ESMTP id 2vvm48abyj-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NOT)
+ for <grub-devel@gnu.org>; Mon, 28 Oct 2019 03:58:22 -0700
+Received: from USMA1EX-CAS3.msg.corp.akamai.com (172.27.123.32) by
+ usma1ex-dag3mb1.msg.corp.akamai.com (172.27.123.60) with Microsoft SMTP
+ Server (TLS) id 15.0.1473.3; Mon, 28 Oct 2019 06:58:21 -0400
+Received: from lon-lp55b.london.corp.akamai.com (172.29.67.77) by
+ USMA1EX-CAS3.msg.corp.akamai.com (172.27.123.32) with Microsoft SMTP Server
+ id 15.0.1473.3 via Frontend Transport; Mon, 28 Oct 2019 06:58:21 -0400
+Received: by lon-lp55b.london.corp.akamai.com (Postfix, from userid 37336)
+ id 1DA53DFEF8; Mon, 28 Oct 2019 10:58:21 +0000 (GMT)
+Date: Mon, 28 Oct 2019 10:58:21 +0000
+From: Max Tottenham <mtottenh@akamai.com>
+To: <grub-devel@gnu.org>
+Subject: Transfering Data from GRUB to userspace?
+Message-ID: <20191028105820.GC11778@akamai.com>
 MIME-Version: 1.0
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8bfde82a-6453-42df-8719-08d75b6f141a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 28 Oct 2019 06:21:33.6912 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 856b813c-16e5-49a5-85ec-6f081e13b527
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: hbv4pnOCZKmzUSfsXa7REVBJlR12luL8/Hz5mHdYp9VUelqjRGplJu+jCKjHm/CO
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3268
-X-OriginatorOrg: suse.com
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 15.124.64.67
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+User-Agent: Mutt/1.9.4 (2018-02-28)
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
+ definitions=2019-10-28_05:, , signatures=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=1
+ malwarescore=0
+ phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=667
+ adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.0.1-1908290000 definitions=main-1910280110
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.95,1.0.8
+ definitions=2019-10-28_05:2019-10-25,2019-10-28 signatures=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
+ mlxscore=0 clxscore=1011
+ spamscore=0 bulkscore=0 phishscore=0 impostorscore=0 malwarescore=0
+ priorityscore=1501 suspectscore=1 mlxlogscore=660 lowpriorityscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-1908290000
+ definitions=main-1910280112
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 2620:100:9005:57f::1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -112,125 +83,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Oct 2019 06:22:05 -0000
+X-List-Received-Date: Mon, 28 Oct 2019 10:58:29 -0000
 
-On Fri, Oct 25, 2019 at 08:48:05AM +0200, Vladimir 'phcoder' Serbinenko wro=
-te:
-> On Fri, 25 Oct 2019, 08:20 Michael Chang, <MChang@suse.com> wrote:
->=20
-> > On Thu, Oct 24, 2019 at 04:39:09PM +0200, Daniel Kiper wrote:
-> > > On Thu, Oct 24, 2019 at 06:54:53AM +0000, Michael Chang wrote:
-> > > > On Tue, Oct 22, 2019 at 04:04:28PM +0200, Daniel Kiper wrote:
-> > > > > On Tue, Oct 22, 2019 at 10:30:20AM +0200, Javier Martinez Canilla=
-s
-> > wrote:
-> > > > > > Hello Daniel,
-> > > > > >
-> > > > > > On 10/21/19 4:56 PM, Daniel Kiper wrote:
-> > > > > > > On Fri, Oct 18, 2019 at 02:43:18PM +0200, Javier Martinez
-> > Canillas wrote:
-> > > > > > >> From: Peter Jones <pjones@redhat.com>
-> > > > > > >>
-> > > > > > >> When user enters into the GRUB shell and tries to use help
-> > command, lot of
-> > > > > > >> information is scrolled out of screen and the user doesn't h=
-ave
-> > chance to
-> > > > > > >> read it. Also, there isn't any information about 'set pager=
-=3D1'
-> > at the end
-> > > > > > >> of the help output, to tell the user how scrolling could be
-> > enabled.
-> > > > > > >>
-> > > > > > >> So just enable pager by default which leads to a much better
-> > experience.
-> > > > > > >
-> > > > > > > Hmmm... What will happen if a command produce tons of output
-> > during boot
-> > > > > > > process? I am afraid that it will hang indefinitely waiting f=
-or
-> > an user
-> > > > > > > input. This should not happen. So, I tend to agree that curre=
-nt
-> > help
-> > > > > > > command behavior is annoying but I do not like the solution.
-> > > > > >
-> > > > > > Ok. I'll then explore having a paginated output only for the he=
-lp
-> > command
-> > > > > > instead of globally enabling it by default.
-> > > > >
-> > > > > Great! Though I would think about something which can be used als=
-o in
-> > > > > other commands producing a lot of output. Maybe we should introdu=
-ce
-> > "-p"
-> > > > > (pause) command line option for such commands. And I am not again=
-st
-> > > > > using existing code to do a pause. We just have to do it carefull=
-y.
-> > > >
-> > > > I'd like to add option to the list, which is grub could provide the
-> > > > information to have the commands able to tell they are executed in
-> > > > shell's interactive (aka command-line) or batch mode. After they co=
-uld
-> > > > turn on/off paginated output according to the shell mode they are w=
-ith.
-> > >
-> > > Sounds interesting. However, I would go further. If pager =3D=3D 1 an=
-d we are
-> > > in batch mode then paging is inactive. If pager =3D=3D 2 and we are i=
-n batch
-> > > mode then paging is active. If we are in interactive mode then if
-> > > pager !=3D 0 then paging is active.
-> >
-> > I agree completely. In this way we no longer have to worry about settin=
-g
-> > page=3D1 would disrupt boot process as some command output could go ove=
-rly
-> > log and at the same time setting page=3D2 could enforce paginated outpu=
-t
-> > everywhere, like what is working now. :)
-> >
-> This increases complexity. Like what is batch mode. Is running sourcefile
-> batch or no?
+Hi Folks
 
-Yes, any running script (via source or similar) from interactive shell
-is also batch mode, only the command directly read from user's input in
-grub's command shell is considered interactive.
+I've often found myself in a position where I've needed to perform some
+debugging of remote hardware that does not have a network accessible KVM
+attached. To that end, being able to remotely log into a machine and
+have some method of accessing GRUB2 boot time debug messages from
+userspace (in my case linux), would be rather useful. It also dawned on
+me that this capability might be the sort of thing that folks upstream
+might be keen on.
 
-> There will be edge cases like this. More complexity is more
-> risk. Moreover in this case the risk is not contained unlike in e.g.
-> filesystem modules that are not even loaded unless needed. Also it fails =
-at
-> informing the user. In fact it does the opposite by making it more
-> confusing at first glance. Informing the user on welcome message is bette=
-r
+I have done a little thinking and have thought of two possible
+approaches:
 
-OK. Adimttedly new behavior is more complex and more difficult to tell
-would inadvertantly enable interactive output. I am fine going with
-either way being discussed in this thread. :)
 
-Thanks,
-Michael
+1. Perform some hacking of the grub environment block (load/save env)
+handling to be able to write log data to either the same file in /boot,
+or perhaps a separate distinct debug log file.
 
->=20
-> >
-> > Thanks,
-> > Michael
-> >
-> > >
-> > > Daniel
-> >
-> > _______________________________________________
-> > Grub-devel mailing list
-> > Grub-devel@gnu.org
-> > https://lists.gnu.org/mailman/listinfo/grub-devel
-> >
+2. Export the debug log to a running kernel as another initrd image. In
+other words, have GRUB2 buffer a bunch of log messages and then append
+that log data as a separate initrd archive. Some early userspace program
+would then be able to copy that archive to the real filesystem, or
+stick it into the kernel log buffer. The logfile in the
+initrd that GRUB generates could have either a configurable name based
+on some setting in grub.cfg, or some well known default name (like
+/grub2-debug.log)
 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 
+I initially started with 1, but I dislike the approach of having GRUB2
+write to the filesystem, it's also a little cumbersome to setup,
+
+
+Approach 2 seems like it would work (at least for linux, I've no
+experience with the BSDs but presumably any OS that can load multiple
+initrd's would be able to use this approach too), and has the advantage
+that it doesn't have to touch any data on disk.
+
+If there is no objection I can whip up a POC patch for 2 and post it to
+the list?
+
+Regards
+
+-- 
+Max Tottenham       | mtottenh@akamai.com
+Senior Software Engineer, Server Platform Engineering
+/(* Akamai Technologies
 
