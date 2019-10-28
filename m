@@ -1,37 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iP7dT-0004lI-H8
-	for mharc-grub-devel@gnu.org; Mon, 28 Oct 2019 12:12:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37672)
+	id 1iP8AE-00026L-KS
+	for mharc-grub-devel@gnu.org; Mon, 28 Oct 2019 12:46:43 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42953)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iP7dQ-0004hv-IM
- for grub-devel@gnu.org; Mon, 28 Oct 2019 12:12:49 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1iP8A5-00024p-D0
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 12:46:35 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iP7dP-0000ZT-5G
- for grub-devel@gnu.org; Mon, 28 Oct 2019 12:12:48 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:39311)
+ (envelope-from <dkiper@net-space.pl>) id 1iP8A3-0006qC-Ba
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 12:46:33 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:39366)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iP7dO-0000Z4-OU
- for grub-devel@gnu.org; Mon, 28 Oct 2019 12:12:47 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:41346 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iP8A2-0006nX-Vg
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 12:46:31 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41352 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1930156AbfJ1QMn (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 28 Oct 2019 17:12:43 +0100
+ id S1909284AbfJ1QqQ (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 28 Oct 2019 17:46:16 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 28 Oct 2019 17:12:40 +0100
+Date: Mon, 28 Oct 2019 17:46:13 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
- Jonathan Lebon <jlebon@redhat.com>, Adam Jackson <ajax@redhat.com>
-Subject: Re: [PATCH v2 2/2] Make editenv chase symlinks including those
- across devices
-Message-ID: <20191028161240.kf6ljjdr5bs3rjdz@tomti.i.net-space.pl>
-References: <20191028131110.17464-1-javierm@redhat.com>
- <20191028131110.17464-2-javierm@redhat.com>
+To: Max Tottenham via Grub-devel <grub-devel@gnu.org>
+Cc: Max Tottenham <mtottenh@akamai.com>
+Subject: Re: Transfering Data from GRUB to userspace?
+Message-ID: <20191028164613.tfklmvw3k7wxf46l@tomti.i.net-space.pl>
+References: <20191028105820.GC11778@akamai.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20191028131110.17464-2-javierm@redhat.com>
+In-Reply-To: <20191028105820.GC11778@akamai.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -47,147 +44,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Oct 2019 16:12:50 -0000
+X-List-Received-Date: Mon, 28 Oct 2019 16:46:35 -0000
 
-On Mon, Oct 28, 2019 at 02:11:10PM +0100, Javier Martinez Canillas wrote:
-> From: Peter Jones <pjones@redhat.com>
->
-> The grub-editenv create command will wrongly overwrite /boot/grub2/grubenv
-> with a regular file if grubenv is a symbolic link. But instead, it should
-> create a new file in the path the symlink points to.
->
-> This lets /boot/grub2/grubenv be a symlink to /boot/efi/EFI/fedora/grubenv
-> even when they're different mount points, which allows grub2-editenv to be
-> the same across platforms (i.e. UEFI vs BIOS).
->
-> For example, in Fedora the GRUB EFI builds have prefix set to /EFI/fedora
-> (on the EFI System Partition), but for BIOS machine it'll be /boot/grub2
-> (which may or may not be its own mountpoint).
->
-> With this patch, on EFI machines we can make /boot/grub2/grubenv a symlink
-> to /boot/efi/EFI/fedora/grubenv, and the same copy of grub-set-default will
-> work on both kinds of systems.
->
-> Signed-off-by: Peter Jones <pjones@redhat.com>
-> Signed-off-by: Jonathan Lebon <jlebon@redhat.com>
-> Reviewed-by: Adam Jackson <ajax@redhat.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
->
-> ---
->
-> Changes in v2:
-> - Address issues pointed out by Daniel Kiper in the previous version.
->
->  Makefile.util.def | 11 +++++++++
->  util/editenv.c    | 59 +++++++++++++++++++++++++++++++++++++++++++++--
->  2 files changed, 68 insertions(+), 2 deletions(-)
->
-> diff --git Makefile.util.def Makefile.util.def
-> index 969d32f0097..733a397cb2b 100644
-> --- Makefile.util.def
-> +++ Makefile.util.def
-> @@ -240,8 +240,19 @@ program = {
->
->    common = util/grub-editenv.c;
->    common = util/editenv.c;
-> +  common = util/grub-install-common.c;
->    common = grub-core/osdep/init.c;
-> +  common = grub-core/osdep/compress.c;
-> +  extra_dist = grub-core/osdep/unix/compress.c;
-> +  extra_dist = grub-core/osdep/basic/compress.c;
-> +  common = util/mkimage.c;
-> +  common = util/grub-mkimage32.c;
-> +  common = util/grub-mkimage64.c;
-> +  common = grub-core/osdep/config.c;
-> +  common = util/config.c;
-> +  common = util/resolve.c;
->
-> +  ldadd = '$(LIBLZMA)';
->    ldadd = libgrubmods.a;
->    ldadd = libgrubgcry.a;
->    ldadd = libgrubkern.a;
-> diff --git util/editenv.c util/editenv.c
-> index eb2d0c03a98..accc08407d9 100644
-> --- util/editenv.c
-> +++ util/editenv.c
-> @@ -28,15 +28,19 @@
->
->  #include <errno.h>
->  #include <string.h>
-> +#include <libgen.h>
->
->  #define DEFAULT_ENVBLK_SIZE	1024
->
->  void
->  grub_util_create_envblk_file (const char *name)
->  {
-> +  int rc;
->    FILE *fp;
->    char *buf;
->    char *namenew;
-> +  ssize_t size = 1;
-> +  char *rename_target = xstrdup (name);
+Hi Max,
 
-What will happen if rename_target is NULL?
-
->    buf = xmalloc (DEFAULT_ENVBLK_SIZE);
+On Mon, Oct 28, 2019 at 10:58:21AM +0000, Max Tottenham via Grub-devel wrote:
+> Hi Folks
 >
-> @@ -60,7 +64,58 @@ grub_util_create_envblk_file (const char *name)
->    free (buf);
->    fclose (fp);
+> I've often found myself in a position where I've needed to perform some
+> debugging of remote hardware that does not have a network accessible KVM
+> attached. To that end, being able to remotely log into a machine and
+> have some method of accessing GRUB2 boot time debug messages from
+> userspace (in my case linux), would be rather useful. It also dawned on
+> me that this capability might be the sort of thing that folks upstream
+> might be keen on.
 >
-> -  if (grub_util_rename (namenew, name) < 0)
-> -    grub_util_error (_("cannot rename the file %s to %s"), namenew, name);
-> +  while (1)
-> +    {
-> +      char *linkbuf;
-> +      ssize_t retsize;
-> +
-> +      linkbuf = xmalloc (size+1);
+> I have done a little thinking and have thought of two possible
+> approaches:
+>
+> 1. Perform some hacking of the grub environment block (load/save env)
+> handling to be able to write log data to either the same file in /boot,
+> or perhaps a separate distinct debug log file.
 
-Please check for NULL here. And "size + 1". In general I will not accept
-any patch which does not check for NULL for malloc() et consortes.
+This can be difficult and unreliable.
 
-> +      retsize = grub_util_readlink (rename_target, linkbuf, size);
-> +      if (retsize < 0 && (errno == ENOENT || errno == EINVAL))
-> +	{
-> +	  free (linkbuf);
-> +	  break;
-> +	}
-> +      else if (retsize < 0)
-> +	{
-> +	  grub_util_error (_("cannot rename the file %s to %s: %m"), namenew, name);
-> +	  free (linkbuf);
-> +	  free (namenew);
-> +	  return;
-> +	}
-> +      else if (retsize == size)
-> +	{
-> +	  free (linkbuf);
-> +	  size += 128;
-> +	  continue;
-> +	}
-> +
-> +      linkbuf[retsize] = '\0';
-> +      if (linkbuf[0] == '/')
-> +        {
-> +          free (rename_target);
-> +          rename_target = linkbuf;
-> +        }
-> +      else
-> +        {
-> +          char *dbuf = xstrdup (rename_target);
+> 2. Export the debug log to a running kernel as another initrd image. In
+> other words, have GRUB2 buffer a bunch of log messages and then append
+> that log data as a separate initrd archive. Some early userspace program
+> would then be able to copy that archive to the real filesystem, or
+> stick it into the kernel log buffer. The logfile in the
+> initrd that GRUB generates could have either a configurable name based
+> on some setting in grub.cfg, or some well known default name (like
+> /grub2-debug.log)
+>
+> I initially started with 1, but I dislike the approach of having GRUB2
+> write to the filesystem, it's also a little cumbersome to setup,
+>
+> Approach 2 seems like it would work (at least for linux, I've no
+> experience with the BSDs but presumably any OS that can load multiple
+> initrd's would be able to use this approach too), and has the advantage
+> that it doesn't have to touch any data on disk.
 
-What happens if dbuf is NULL?
+Yeah, I think you are right. Additionally, please take a look at [1] and
+especially at [2]. The series is about to commit and setup_indirect part
+can be very useful for you. And I would like to see similar feature in the
+Multiboot2 protocol [3].
 
-> +          const char *dir = dirname (dbuf);
-
-Empty line please...
-
-> +          free (rename_target);
-> +          rename_target = xasprintf ("%s/%s", dir, linkbuf);
-
-NULL?
+Additionally, I think you can take a look at ACPI ERST and UEFI variables.
+Both can be interesting for you and are used in Linux kernel by something
+called pstore (in general "grep -Ir pstore Documentation" will show you
+some interesting things, e.g. ramoops). Though this stuff is limited in size.
 
 Daniel
+
+[1] https://lkml.org/lkml/2019/10/24/378
+[2] https://lkml.org/lkml/2019/10/24/387
+[3] https://www.gnu.org/software/grub/manual/multiboot2/
 
