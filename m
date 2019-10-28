@@ -1,39 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iP6qv-0000Gp-Pl
-	for mharc-grub-devel@gnu.org; Mon, 28 Oct 2019 11:22:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47424)
+	id 1iP7dT-0004lI-H8
+	for mharc-grub-devel@gnu.org; Mon, 28 Oct 2019 12:12:52 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37672)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iP6qm-0007u9-P5
- for grub-devel@gnu.org; Mon, 28 Oct 2019 11:22:35 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1iP7dQ-0004hv-IM
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 12:12:49 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iP6ho-0002uc-R9
- for grub-devel@gnu.org; Mon, 28 Oct 2019 11:13:18 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:39179)
+ (envelope-from <dkiper@net-space.pl>) id 1iP7dP-0000ZT-5G
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 12:12:48 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:39311)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iP6ho-0002tl-Ap
- for grub-devel@gnu.org; Mon, 28 Oct 2019 11:13:16 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:41298 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iP7dO-0000Z4-OU
+ for grub-devel@gnu.org; Mon, 28 Oct 2019 12:12:47 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:41346 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1930227AbfJ1PNH convert rfc822-to-quoted-printable (ORCPT
- <rfc822;grub-devel@gnu.org>); Mon, 28 Oct 2019 16:13:07 +0100
+ id S1930156AbfJ1QMn (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 28 Oct 2019 17:12:43 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 28 Oct 2019 16:13:05 +0100
+Date: Mon, 28 Oct 2019 17:12:40 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: grub-devel@gnu.org, Vladimir Serbinenko <phcoder@gmail.com>,
- Daniel Kiper <daniel.kiper@oracle.com>,
- Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
-Subject: Re: [PATCH v4 4/5] normal/main: Search for specific config files for
- netboot
-Message-ID: <20191028151305.kvsq5trw6g5p5ffd@tomti.i.net-space.pl>
-References: <20191023130034.12834-1-javierm@redhat.com>
- <20191023130034.12834-5-javierm@redhat.com>
+Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
+ Jonathan Lebon <jlebon@redhat.com>, Adam Jackson <ajax@redhat.com>
+Subject: Re: [PATCH v2 2/2] Make editenv chase symlinks including those
+ across devices
+Message-ID: <20191028161240.kf6ljjdr5bs3rjdz@tomti.i.net-space.pl>
+References: <20191028131110.17464-1-javierm@redhat.com>
+ <20191028131110.17464-2-javierm@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-In-Reply-To: <20191023130034.12834-5-javierm@redhat.com>
+In-Reply-To: <20191028131110.17464-2-javierm@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -49,268 +47,147 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Oct 2019 15:22:37 -0000
+X-List-Received-Date: Mon, 28 Oct 2019 16:12:50 -0000
 
-On Wed, Oct 23, 2019 at 03:00:32PM +0200, Javier Martinez Canillas wrot=
-e:
-> From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+On Mon, Oct 28, 2019 at 02:11:10PM +0100, Javier Martinez Canillas wrote:
+> From: Peter Jones <pjones@redhat.com>
 >
-> This patch implements a search for a specific configuration when the =
-config
-> file is on a remoteserver. It uses the following order:
->    1) DHCP client UUID option.
->    2) MAC address (in lower case hexadecimal with dash separators);
->    3) IP (in upper case hexadecimal) or IPv6;
->    4) The original grub.cfg file.
+> The grub-editenv create command will wrongly overwrite /boot/grub2/grubenv
+> with a regular file if grubenv is a symbolic link. But instead, it should
+> create a new file in the path the symlink points to.
 >
-> This procedure is similar to what is used by pxelinux and yaboot:
-> http://www.syslinux.org/wiki/index.php/PXELINUX#config
+> This lets /boot/grub2/grubenv be a symlink to /boot/efi/EFI/fedora/grubenv
+> even when they're different mount points, which allows grub2-editenv to be
+> the same across platforms (i.e. UEFI vs BIOS).
 >
-> Fixes: https://bugzilla.redhat.com/show_bug.cgi?id=3D873406
+> For example, in Fedora the GRUB EFI builds have prefix set to /EFI/fedora
+> (on the EFI System Partition), but for BIOS machine it'll be /boot/grub2
+> (which may or may not be its own mountpoint).
 >
-> Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+> With this patch, on EFI machines we can make /boot/grub2/grubenv a symlink
+> to /boot/efi/EFI/fedora/grubenv, and the same copy of grub-set-default will
+> work on both kinds of systems.
+>
+> Signed-off-by: Peter Jones <pjones@redhat.com>
+> Signed-off-by: Jonathan Lebon <jlebon@redhat.com>
+> Reviewed-by: Adam Jackson <ajax@redhat.com>
 > Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-Did you at least build test whole patchset? I do not think so.
-Please do that before posting any patch on grub-devel. I do not
-accept any patch which at least does not build. Details below...
-Plus some nitpicks...
-
+>
 > ---
 >
-> Changes in v4: None
-> Changes in v3:
-> - Add Reviewed-by tag from Daniel Kiper.
+> Changes in v2:
+> - Address issues pointed out by Daniel Kiper in the previous version.
 >
-> Changes in v2: None
+>  Makefile.util.def | 11 +++++++++
+>  util/editenv.c    | 59 +++++++++++++++++++++++++++++++++++++++++++++--
+>  2 files changed, 68 insertions(+), 2 deletions(-)
 >
->  grub-core/net/net.c     | 117 ++++++++++++++++++++++++++++++++++++++=
-++
->  grub-core/normal/main.c |  17 ++++--
->  include/grub/net.h      |   3 ++
->  3 files changed, 133 insertions(+), 4 deletions(-)
+> diff --git Makefile.util.def Makefile.util.def
+> index 969d32f0097..733a397cb2b 100644
+> --- Makefile.util.def
+> +++ Makefile.util.def
+> @@ -240,8 +240,19 @@ program = {
 >
-> diff --git a/grub-core/net/net.c b/grub-core/net/net.c
-> index d5d726a315e..f066b02ebad 100644
-> --- a/grub-core/net/net.c
-> +++ b/grub-core/net/net.c
-> @@ -1735,6 +1735,123 @@ grub_net_restore_hw (void)
->    return GRUB_ERR_NONE;
->  }
+>    common = util/grub-editenv.c;
+>    common = util/editenv.c;
+> +  common = util/grub-install-common.c;
+>    common = grub-core/osdep/init.c;
+> +  common = grub-core/osdep/compress.c;
+> +  extra_dist = grub-core/osdep/unix/compress.c;
+> +  extra_dist = grub-core/osdep/basic/compress.c;
+> +  common = util/mkimage.c;
+> +  common = util/grub-mkimage32.c;
+> +  common = util/grub-mkimage64.c;
+> +  common = grub-core/osdep/config.c;
+> +  common = util/config.c;
+> +  common = util/resolve.c;
 >
-> +grub_err_t
-> +grub_net_search_config_file (char *config)
-> +{
-> +  grub_size_t config_len;
-> +  char *suffix;
-> +
-> +  auto int search_through (grub_size_t num_tries, grub_size_t slice_=
-size);
-> +  int search_through (grub_size_t num_tries, grub_size_t slice_size)
-> +  {
-> +    while (num_tries-- > 0)
-> +      {
-> +        grub_dprintf ("net", "attempt to fetch config %s\n", config)=
-;
-> +
-> +        grub_file_t file;
-> +        file =3D grub_file_open (config, GRUB_FILE_TYPE_CONFIG);
-> +
-> +        if (file)
-> +          {
-> +            grub_file_close (file);
-> +            return 0;
-> +          }
-> +        else
-> +          {
-> +            if (grub_errno =3D=3D GRUB_ERR_IO)
-> +              grub_errno =3D GRUB_ERR_NONE;
-> +          }
-> +
-> +        if (grub_strlen (suffix) < slice_size)
-> +          break;
-> +
-> +        config[grub_strlen (config) - slice_size] =3D '\0';
-> +      }
-> +
-> +    return 1;
-> +  }
-> +
-> +  config_len =3D grub_strlen (config);
-> +  config[config_len] =3D '-';
-> +  suffix =3D config + config_len + 1;
-> +
-> +  struct grub_net_network_level_interface *inf;
-> +  FOR_NET_NETWORK_LEVEL_INTERFACES (inf)
+> +  ldadd = '$(LIBLZMA)';
+>    ldadd = libgrubmods.a;
+>    ldadd = libgrubgcry.a;
+>    ldadd = libgrubkern.a;
+> diff --git util/editenv.c util/editenv.c
+> index eb2d0c03a98..accc08407d9 100644
+> --- util/editenv.c
+> +++ util/editenv.c
+> @@ -28,15 +28,19 @@
+>
+>  #include <errno.h>
+>  #include <string.h>
+> +#include <libgen.h>
+>
+>  #define DEFAULT_ENVBLK_SIZE	1024
+>
+>  void
+>  grub_util_create_envblk_file (const char *name)
+>  {
+> +  int rc;
+>    FILE *fp;
+>    char *buf;
+>    char *namenew;
+> +  ssize_t size = 1;
+> +  char *rename_target = xstrdup (name);
+
+What will happen if rename_target is NULL?
+
+>    buf = xmalloc (DEFAULT_ENVBLK_SIZE);
+>
+> @@ -60,7 +64,58 @@ grub_util_create_envblk_file (const char *name)
+>    free (buf);
+>    fclose (fp);
+>
+> -  if (grub_util_rename (namenew, name) < 0)
+> -    grub_util_error (_("cannot rename the file %s to %s"), namenew, name);
+> +  while (1)
 > +    {
-> +      /* By the Client UUID. */
+> +      char *linkbuf;
+> +      ssize_t retsize;
 > +
-> +      char client_uuid_var[sizeof ("net_") + grub_strlen (inf->name)=
- +
-> +                           sizeof ("_clientuuid") + 1];
+> +      linkbuf = xmalloc (size+1);
 
-net/net.c:1784:28: error: ISO C90 forbids variable length array =E2=80=98=
-client_uuid_var=E2=80=99 [-Werror=3Dvla]
-                            sizeof ("_clientuuid") + 1];
-                            ^~~~~~
+Please check for NULL here. And "size + 1". In general I will not accept
+any patch which does not check for NULL for malloc() et consortes.
 
-Well, message looks misleading. I think that it complains about
-grub_strlen(). Anyway, could you use grub_malloc() or something
-like that here?
-
-> +      grub_snprintf (client_uuid_var, sizeof (client_uuid_var),
-> +                     "net_%s_clientuuid", inf->name);
+> +      retsize = grub_util_readlink (rename_target, linkbuf, size);
+> +      if (retsize < 0 && (errno == ENOENT || errno == EINVAL))
+> +	{
+> +	  free (linkbuf);
+> +	  break;
+> +	}
+> +      else if (retsize < 0)
+> +	{
+> +	  grub_util_error (_("cannot rename the file %s to %s: %m"), namenew, name);
+> +	  free (linkbuf);
+> +	  free (namenew);
+> +	  return;
+> +	}
+> +      else if (retsize == size)
+> +	{
+> +	  free (linkbuf);
+> +	  size += 128;
+> +	  continue;
+> +	}
 > +
-> +      const char *client_uuid;
-
-Please put all variables in one place... E.g. just before or behind cli=
-ent_uuid_var.
-
-> +      client_uuid =3D grub_env_get (client_uuid_var);
-> +
-> +      if (client_uuid)
+> +      linkbuf[retsize] = '\0';
+> +      if (linkbuf[0] == '/')
 > +        {
-> +          grub_strcpy (suffix, client_uuid);
-> +          if (search_through (1, 0) =3D=3D 0) return GRUB_ERR_NONE;
+> +          free (rename_target);
+> +          rename_target = linkbuf;
 > +        }
-> +
-> +      /* By the MAC address. */
-> +
-> +      /* Add ethernet type */
-> +      grub_strcpy (suffix, "01-");
-> +
-> +      grub_net_hwaddr_to_str (&inf->hwaddress, suffix + 3);
-> +
-> +      char *ptr;
-> +      for (ptr =3D suffix; *ptr; ptr++)
-> +        if (*ptr =3D=3D ':')
-> +          *ptr =3D '-';
-> +
-> +      if (search_through (1, 0) =3D=3D 0) return GRUB_ERR_NONE;
-
-Wrong syntax here and below... Please fix as below...
-
-if (search_through (1, 0) =3D=3D 0)
-  return GRUB_ERR_NONE;
-
-> +
-> +      /* By IP address */
-> +
-> +      switch ((&inf->address)->type)
+> +      else
 > +        {
-> +        case GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV4:
-> +          {
-> +            grub_uint32_t n =3D grub_be_to_cpu32 ((&inf->address)->i=
-pv4);
+> +          char *dbuf = xstrdup (rename_target);
 
-I would like to see empty line here.
+What happens if dbuf is NULL?
 
-> +            grub_snprintf (suffix, GRUB_NET_MAX_STR_ADDR_LEN, "%02X%=
-02X%02X%02X", \
-> +                           ((n >> 24) & 0xff), ((n >> 16) & 0xff),  =
-    \
-> +                           ((n >> 8) & 0xff), ((n >> 0) & 0xff));
-> +
-> +            if (search_through (8, 1) =3D=3D 0) return GRUB_ERR_NONE=
-;
+> +          const char *dir = dirname (dbuf);
 
-Ditto...
+Empty line please...
 
-> +            break;
-> +          }
-> +        case GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6:
-> +          {
-> +            char buf[GRUB_NET_MAX_STR_ADDR_LEN];
-> +            struct grub_net_network_level_address base;
+> +          free (rename_target);
+> +          rename_target = xasprintf ("%s/%s", dir, linkbuf);
 
-Ditto...
-
-> +            base.type =3D GRUB_NET_NETWORK_LEVEL_PROTOCOL_IPV6;
-> +            grub_memcpy (&base.ipv6, ((&inf->address)->ipv6), 16);
-> +            grub_net_addr_to_str (&base, buf);
-> +
-> +            for (ptr =3D buf; *ptr; ptr++)
-> +              if (*ptr =3D=3D ':')
-> +                *ptr =3D '-';
-> +
-> +            grub_snprintf (suffix, GRUB_NET_MAX_STR_ADDR_LEN, "%s", =
-buf);
-> +            if (search_through (1, 0) =3D=3D 0) return GRUB_ERR_NONE=
-;
-
-Ditto...
-
-> +            break;
-> +          }
-> +        case GRUB_NET_NETWORK_LEVEL_PROTOCOL_DHCP_RECV:
-> +          return grub_error (GRUB_ERR_BUG, "shouldn't reach here");
-> +        default:
-> +          return grub_error (GRUB_ERR_BUG,
-> +                             "unsupported address type %d", (&inf->a=
-ddress)->type);
-> +        }
-> +    }
-> +
-> +  /* Remove the remaining minus sign at the end. */
-> +  config[config_len] =3D '\0';
-> +
-> +  return GRUB_ERR_NONE;
-> +}
-> +
->  static struct grub_preboot *fini_hnd;
->
->  static grub_command_t cmd_addaddr, cmd_deladdr, cmd_addroute, cmd_de=
-lroute;
-> diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-> index 1b03dfd57b9..cdeb58f1a1e 100644
-> --- a/grub-core/normal/main.c
-> +++ b/grub-core/normal/main.c
-
-Missing "#include <grub/net.h>".
-
-> @@ -323,10 +323,19 @@ grub_cmd_normal (struct grub_command *cmd __att=
-ribute__ ((unused)),
->
->        prefix =3D grub_env_get ("prefix");
->        if (prefix)
-> -	{
-> -	  config =3D grub_xasprintf ("%s/grub.cfg", prefix);
-> -	  if (! config)
-> -	    goto quit;
-> +        {
-> +          grub_size_t config_len;
-> +          config_len =3D grub_strlen (prefix) +
-> +                      sizeof ("/grub.cfg-XXXXXXXX-XXXX-XXXX-XXXX-XXX=
-XXXXXXXXX");
-> +          config =3D grub_malloc (config_len);
-> +
-> +          if (! config)
-> +            goto quit;
-> +
-> +          grub_snprintf (config, config_len, "%s/grub.cfg", prefix);
-> +
-> +          if (grub_strncmp (prefix + 1, "tftp", sizeof ("tftp") - 1)=
- =3D=3D 0)
-> +            grub_net_search_config_file (config);
->
->  	  grub_enter_normal_mode (config);
->  	  grub_free (config);
-> diff --git a/include/grub/net.h b/include/grub/net.h
-> index 9668808dbca..d7a89bd39d1 100644
-> --- a/include/grub/net.h
-> +++ b/include/grub/net.h
-> @@ -579,4 +579,7 @@ extern char *grub_net_default_server;
->
->  #define VLANTAG_IDENTIFIER 0x8100
->
-> +grub_err_t
-> +grub_net_search_configfile (char *config);
-
-s/grub_net_search_configfile/grub_net_search_config_file/g
-
-And I want to ask you to put this prototype behind
-grub_net_remove_dns_server() after one empty line.
+NULL?
 
 Daniel
 
