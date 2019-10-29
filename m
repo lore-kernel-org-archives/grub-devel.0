@@ -1,67 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iPQrJ-00075I-9U
-	for mharc-grub-devel@gnu.org; Tue, 29 Oct 2019 08:44:25 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48004)
+	id 1iPSIN-000822-I3
+	for mharc-grub-devel@gnu.org; Tue, 29 Oct 2019 10:16:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60390)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iPQrG-00074b-Kj
- for grub-devel@gnu.org; Tue, 29 Oct 2019 08:44:23 -0400
+ (envelope-from <javierm@redhat.com>) id 1iPSIK-0007y4-Rt
+ for grub-devel@gnu.org; Tue, 29 Oct 2019 10:16:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iPQrD-0006mK-Qi
- for grub-devel@gnu.org; Tue, 29 Oct 2019 08:44:21 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:58698)
+ (envelope-from <javierm@redhat.com>) id 1iPSIJ-00012b-Kb
+ for grub-devel@gnu.org; Tue, 29 Oct 2019 10:16:24 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:57804)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iPQrD-0006le-I1
- for grub-devel@gnu.org; Tue, 29 Oct 2019 08:44:19 -0400
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69])
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iPSIJ-00011z-Ay
+ for grub-devel@gnu.org; Tue, 29 Oct 2019 10:16:23 -0400
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com
+ [209.85.128.71])
  (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
  (No client certificate requested)
- by mx1.redhat.com (Postfix) with ESMTPS id 074094FCD9
- for <grub-devel@gnu.org>; Tue, 29 Oct 2019 12:44:18 +0000 (UTC)
-Received: by mail-wr1-f69.google.com with SMTP id e25so8303742wra.9
- for <grub-devel@gnu.org>; Tue, 29 Oct 2019 05:44:17 -0700 (PDT)
+ by mx1.redhat.com (Postfix) with ESMTPS id 63CA885550
+ for <grub-devel@gnu.org>; Tue, 29 Oct 2019 14:16:22 +0000 (UTC)
+Received: by mail-wm1-f71.google.com with SMTP id k9so938268wmb.0
+ for <grub-devel@gnu.org>; Tue, 29 Oct 2019 07:16:22 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:cc:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=pwzMhqUN/0c8WyudS5WFsdKrxKaw80Sctt90nDAQsFY=;
- b=XLohNcY7ChIN8MpZGj9vNvmIi8MonfidRtmaMRM8JMdVqL0lS4ilUxIBwUnzpnvxDV
- K+ZMTHjmtqUxrLTzs0/zAnMHWhwuDEEjEF4DAoCGUOje3Bm+oto26iA9dpn2vhCNZVSU
- kenf9nYzqPECoNdlWBhc+xf4pGgBGti8QYD9vU34vgUefT7/Usdr1umqftSs2V8vSgNm
- 3fNdyEotE7B5fYh1QpC9YzHpIzYi+kXz88ifAMLVXuaLr2JNwg6d8NFYmjMS2DWV/JJ/
- rwZjiH8YkcZKLBhRnN6TkYX0pN42t1U0ibxRtbEt+aP0RnCbgaWVHQPOhKJdYRUyfm/w
- oIWg==
-X-Gm-Message-State: APjAAAWTC9NHF95Vr7olli9zOYDhYxjRxIWrPaVP2ZqeQvXfke3J7o5i
- mzhXvjQejYAx/8xfVhQSsFVhUpJ+Ci2Ytp+XVX9EKwlehBIqPAI2Y9d8UE8DPpYP5uzVBTccTYC
- WLBuhNtYxWOA=
-X-Received: by 2002:adf:fe90:: with SMTP id l16mr19351736wrr.81.1572353056702; 
- Tue, 29 Oct 2019 05:44:16 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqyzK6PG/JgwWzq2jc0a6mStntu7QL6962tlbUvmzqtoczKV+d8ROMoMnnlzHmwgcm+YVkIgnw==
-X-Received: by 2002:adf:fe90:: with SMTP id l16mr19351709wrr.81.1572353056480; 
- Tue, 29 Oct 2019 05:44:16 -0700 (PDT)
-Received: from [192.168.1.13] ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id p12sm15030388wrm.62.2019.10.29.05.44.15
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 29 Oct 2019 05:44:15 -0700 (PDT)
-Subject: Re: [PATCH v2 2/2] Make editenv chase symlinks including those across
- devices
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Peter Jones <pjones@redhat.com>,
- Jonathan Lebon <jlebon@redhat.com>, Adam Jackson <ajax@redhat.com>
-References: <20191028131110.17464-1-javierm@redhat.com>
- <20191028131110.17464-2-javierm@redhat.com>
- <20191028161240.kf6ljjdr5bs3rjdz@tomti.i.net-space.pl>
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=SmmEsncejetbX1yFFqBvE70vQQ+zL4em6FELp8adcbo=;
+ b=s9qXRS5PEgnap+ZJwMRjOpWaUCjpnohUVg1KkmgxkQ15RaYZxUKUuDH95jKsieAZH9
+ PF7DaZIYWXKT0xoplE+tx4pVHmg+zBw6VKUgwc1gTZG9AU/C+wbQpl2VB7lPJHeOUXsa
+ lXxNBLOHTOrtOLEZpLTlwT7xwKKTWv+o7crMpXqC3MbY/j1XY6sNjWmJhyk4AI0P0bPj
+ qnBpF9wQx7awpmoVLmyBg+iegg6eyOGRVATZIzPXU1gehakrQwEww6Et8S6Q6oKqNfCd
+ qr/SVebu7lFxrI/C85VxuijT7HGNog0pVPbwYQkkfs32KobtBZXwrQ6f/XbKwByERd90
+ 6Dhw==
+X-Gm-Message-State: APjAAAUV+H6k8gxtUPghcr6k28MKqPd1P8S2sKub+CFbA04O1G1NvJcP
+ DFO57QL/lbcd7nQOZC+osF5QVGJ36tQrkg/H3Sudk/te6bTbWYg00QDLR4tRZG/md5j03ArW6lZ
+ Dx3JtVvgdlCA=
+X-Received: by 2002:a05:600c:c7:: with SMTP id
+ u7mr4489941wmm.141.1572358580658; 
+ Tue, 29 Oct 2019 07:16:20 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqyKrAobohyw79NCTZd6m/p2woBwi6zmC6EuMXJYaBklmyMecLFY5pZ9WPeuU16tY6O12h6aMg==
+X-Received: by 2002:a05:600c:c7:: with SMTP id
+ u7mr4489920wmm.141.1572358580440; 
+ Tue, 29 Oct 2019 07:16:20 -0700 (PDT)
+Received: from minerva.redhat.com ([90.168.169.92])
+ by smtp.gmail.com with ESMTPSA id s17sm2965808wmh.3.2019.10.29.07.16.18
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Oct 2019 07:16:19 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <1f7717d8-1e47-cce9-1da9-2ae476d54045@redhat.com>
-Date: Tue, 29 Oct 2019 13:44:14 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.1.0
+To: grub-devel@gnu.org
+Cc: Vladimir Serbinenko <phcoder@gmail.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>,
+ Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Subject: [PATCH v5 1/5] Add %X option to printf functions
+Date: Tue, 29 Oct 2019 15:16:08 +0100
+Message-Id: <20191029141612.29488-2-javierm@redhat.com>
+X-Mailer: git-send-email 2.21.0
+In-Reply-To: <20191029141612.29488-1-javierm@redhat.com>
+References: <20191029141612.29488-1-javierm@redhat.com>
 MIME-Version: 1.0
-In-Reply-To: <20191028161240.kf6ljjdr5bs3rjdz@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
 X-Received-From: 209.132.183.28
@@ -76,117 +73,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 29 Oct 2019 12:44:23 -0000
+X-List-Received-Date: Tue, 29 Oct 2019 14:16:26 -0000
 
-Hello Daniel,
+From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
 
-On 10/28/19 5:12 PM, Daniel Kiper wrote:
-> On Mon, Oct 28, 2019 at 02:11:10PM +0100, Javier Martinez Canillas wrote:
->> From: Peter Jones <pjones@redhat.com>
+The printf(3) function has support for the %X format specifier, to output
+an unsigned hexadecimal integer in uppercase.
 
-[snip]
+This can be achived in GRUB using the %x format specifier in grub_printf(=
+)
+and calling grub_toupper(), but it is more convenient if there is support
+for %X in grub_printf().
 
->>  grub_util_create_envblk_file (const char *name)
->>  {
->> +  int rc;
->>    FILE *fp;
->>    char *buf;
->>    char *namenew;
->> +  ssize_t size = 1;
->> +  char *rename_target = xstrdup (name);
-> 
-> What will happen if rename_target is NULL?
->
+Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-I've looked at this and it's not possible for rename_target to be NULL since
-xstrdup() calls xmalloc() to allocate memory and this function already checks
-if the returned pointer is NULL and calls grub_util_error() if that's the case
-which exits after printing an error message.
+---
 
-So the code is correct and in fact I see that all xstrdup() callers (or for
-any other x* function that makes allocations) don't check the return value.
+Changes in v5: None
+Changes in v4: None
+Changes in v3: None
+Changes in v2:
+- Put patch that adds the %X format specifier first in the series.
 
->>    buf = xmalloc (DEFAULT_ENVBLK_SIZE);
->>
->> @@ -60,7 +64,58 @@ grub_util_create_envblk_file (const char *name)
->>    free (buf);
->>    fclose (fp);
->>
->> -  if (grub_util_rename (namenew, name) < 0)
->> -    grub_util_error (_("cannot rename the file %s to %s"), namenew, name);
->> +  while (1)
->> +    {
->> +      char *linkbuf;
->> +      ssize_t retsize;
->> +
->> +      linkbuf = xmalloc (size+1);
-> 
-> Please check for NULL here. And "size + 1". In general I will not accept
+ grub-core/kern/misc.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-Ok, will add spaces around the + operator.
+diff --git grub-core/kern/misc.c grub-core/kern/misc.c
+index 3b633d51f4c..76e7fb22872 100644
+--- grub-core/kern/misc.c
++++ grub-core/kern/misc.c
+@@ -588,7 +588,7 @@ grub_divmod64 (grub_uint64_t n, grub_uint64_t d, grub=
+_uint64_t *r)
+ static inline char *
+ grub_lltoa (char *str, int c, unsigned long long n)
+ {
+-  unsigned base =3D (c =3D=3D 'x') ? 16 : 10;
++  unsigned base =3D ((c =3D=3D 'x') || (c =3D=3D 'X')) ? 16 : 10;
+   char *p;
+=20
+   if ((long long) n < 0 && c =3D=3D 'd')
+@@ -603,7 +603,7 @@ grub_lltoa (char *str, int c, unsigned long long n)
+     do
+       {
+ 	unsigned d =3D (unsigned) (n & 0xf);
+-	*p++ =3D (d > 9) ? d + 'a' - 10 : d + '0';
++	*p++ =3D (d > 9) ? d + ((c =3D=3D 'x') ? 'a' : 'A') - 10 : d + '0';
+       }
+     while (n >>=3D 4);
+   else
+@@ -676,6 +676,7 @@ parse_printf_args (const char *fmt0, struct printf_ar=
+gs *args,
+ 	{
+ 	case 'p':
+ 	case 'x':
++	case 'X':
+ 	case 'u':
+ 	case 'd':
+ 	case 'c':
+@@ -762,6 +763,7 @@ parse_printf_args (const char *fmt0, struct printf_ar=
+gs *args,
+       switch (c)
+ 	{
+ 	case 'x':
++	case 'X':
+ 	case 'u':
+ 	  args->ptr[curn].type =3D UNSIGNED_INT + longfmt;
+ 	  break;
+@@ -900,6 +902,7 @@ grub_vsnprintf_real (char *str, grub_size_t max_len, =
+const char *fmt0,
+ 	  c =3D 'x';
+ 	  /* Fall through. */
+ 	case 'x':
++	case 'X':
+ 	case 'u':
+ 	case 'd':
+ 	  {
+--=20
+2.21.0
 
-> any patch which does not check for NULL for malloc() et consortes.
->
-
-Same, all callers of xmalloc() don't check this since as mentioned the function
-already takes care of this.
-
->> +      retsize = grub_util_readlink (rename_target, linkbuf, size);
->> +      if (retsize < 0 && (errno == ENOENT || errno == EINVAL))
->> +	{
->> +	  free (linkbuf);
->> +	  break;
->> +	}
->> +      else if (retsize < 0)
->> +	{
->> +	  grub_util_error (_("cannot rename the file %s to %s: %m"), namenew, name);
->> +	  free (linkbuf);
->> +	  free (namenew);
->> +	  return;
->> +	}
->> +      else if (retsize == size)
->> +	{
->> +	  free (linkbuf);
->> +	  size += 128;
->> +	  continue;
->> +	}
->> +
->> +      linkbuf[retsize] = '\0';
->> +      if (linkbuf[0] == '/')
->> +        {
->> +          free (rename_target);
->> +          rename_target = linkbuf;
->> +        }
->> +      else
->> +        {
->> +          char *dbuf = xstrdup (rename_target);
-> 
-> What happens if dbuf is NULL?
->
-
-Same than above.
-
->> +          const char *dir = dirname (dbuf);
-> 
-> Empty line please...
->
-
-Ok.
-
->> +          free (rename_target);
->> +          rename_target = xasprintf ("%s/%s", dir, linkbuf);
-> 
-> NULL?
->
-
-Same than above.
-
-> Daniel
-> 
-
-Best regards,
--- 
-Javier Martinez Canillas
-Software Engineer - Desktop Hardware Enablement
-Red Hat
 
