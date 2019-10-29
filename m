@@ -1,66 +1,83 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iPCA9-00053S-NK
-	for mharc-grub-devel@gnu.org; Mon, 28 Oct 2019 17:02:53 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37537)
+	id 1iPP40-0007EH-6c
+	for mharc-grub-devel@gnu.org; Tue, 29 Oct 2019 06:49:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33242)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <rosen644835@gmail.com>) id 1iPCA5-0004yB-K4
- for grub-devel@gnu.org; Mon, 28 Oct 2019 17:02:51 -0400
+ (envelope-from <mtottenh@akamai.com>) id 1iPP3t-0007DX-O2
+ for grub-devel@gnu.org; Tue, 29 Oct 2019 06:49:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <rosen644835@gmail.com>) id 1iPCA3-0000Gf-R3
- for grub-devel@gnu.org; Mon, 28 Oct 2019 17:02:49 -0400
-Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c]:35894)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <rosen644835@gmail.com>)
- id 1iPCA3-0000G5-GD
- for grub-devel@gnu.org; Mon, 28 Oct 2019 17:02:47 -0400
-Received: by mail-wr1-x42c.google.com with SMTP id w18so11399132wrt.3
- for <grub-devel@gnu.org>; Mon, 28 Oct 2019 14:02:47 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=date:from:to:cc:subject:message-id:in-reply-to:references
- :mime-version; bh=LiBKGB1IGtAxqC2f1hqBrnkFF5B8JyX/WABzbNtGuDo=;
- b=YINpfrNPW6WI6KKBU+lkjUuQGPjeazugEQchtzLSfc7fzeF5OSKy8MW/Gv7aqGljDA
- bAXw8p9/5vKyXWDO0HQp+mlTae/uxlCZIh6nNmNdR1JeZnE2LPeR0x/b9R+gxVwpnxl0
- AuHUiFMinxS7HkN8z/CNftaVdLgkK7iw1ipJaCuOsNQwlKPUMXPxkz+4yluHh7m2oL6s
- oNXMHwUkMY3vVWJcwROhCQ7FOxOfMYzDnHJnqe8fj+5VjyU/6X0VHOpMBUm8HdRHEpFp
- RJMR/QIl3cXwtXYU7b4/2ivc00ourMG2kZCNQF6tp9eGNaGJb53BU4h8r5dNCqiqSHbS
- 2Uig==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:mime-version;
- bh=LiBKGB1IGtAxqC2f1hqBrnkFF5B8JyX/WABzbNtGuDo=;
- b=our6krw+iQzmPA44i5ZSxC4DGX2OZouCWf9CBdVs9NZv1bb+8McduhOEt7qHa5fWoY
- /dXDh8Dj8yH6N++TQjw4KOqXZI4TO4S4OES0G2D4tFEySYwm6OK09mk+UkTaiNMmipqy
- BIMauMEBiH8ZgNsBwhSpYBkqGD9W152Yn/+Utj/UD6+87Mj2G/CbyNW+su6sGUU3tBOx
- fwJ9kkB5yK/fH04gmbS6iRHli1zGvNqHorHZVLKGTcaGhTTL50/rKrWA1Se2Czqu0YG/
- i7WyUYUFF4R4mFGzNsHj/zx/TpM/mhhAbSBEvXlhl13E78C3LH0L6B+FnYAJVwPLjpre
- KAUA==
-X-Gm-Message-State: APjAAAX3xXAAe9o6hptqwvZo2apsb6FxvokeLnK0mm5Qc93F+WZpopyX
- Ax9RdgBwworeHFVDK7K4BILiNJetBA4=
-X-Google-Smtp-Source: APXvYqwW/MY1UT8TsySGBRK0eseF0RIDoLxC9riHgZSJ5Vpo+GRq3SmiCh7T3ZiIs89a/N6pffTV6A==
-X-Received: by 2002:a5d:4eca:: with SMTP id s10mr17016924wrv.161.1572296566100; 
- Mon, 28 Oct 2019 14:02:46 -0700 (PDT)
-Received: from localhost (115.201.218.87.dynamic.jazztel.es. [87.218.201.115])
- by smtp.gmail.com with ESMTPSA id
- x12sm830725wmc.4.2019.10.28.14.02.45
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Oct 2019 14:02:45 -0700 (PDT)
-Date: Mon, 28 Oct 2019 22:01:01 +0100
-From: Miguel Arruga Vivas <rosen644835@gmail.com>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH 2/2] install: Add only-platform-installation option.
-Message-ID: <20191028220101.7b4f4e3b@gmail.com>
-In-Reply-To: <20191028122743.098fcb72@gmail.com>
-References: <20191021163021.1a3ca543@gmail.com>
- <20191023090907.6sfuq6ne5mipdc5r@tomti.i.net-space.pl>
- <20191028122531.188744b3@gmail.com>
- <20191028122743.098fcb72@gmail.com>
+ (envelope-from <mtottenh@akamai.com>) id 1iPP3q-0005nb-A5
+ for grub-devel@gnu.org; Tue, 29 Oct 2019 06:49:15 -0400
+Received: from mx0a-00190b01.pphosted.com ([2620:100:9001:583::1]:63462)
+ by eggs.gnu.org with esmtp (Exim 4.71)
+ (envelope-from <mtottenh@akamai.com>) id 1iPP3p-0005jp-NJ
+ for grub-devel@gnu.org; Tue, 29 Oct 2019 06:49:14 -0400
+Received: from pps.filterd (m0050093.ppops.net [127.0.0.1])
+ by m0050093.ppops.net-00190b01. (8.16.0.42/8.16.0.42) with SMTP id
+ x9TAks8U007245; Tue, 29 Oct 2019 10:49:06 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=akamai.com;
+ h=date : from : to : cc
+ : subject : message-id : references : mime-version : content-type :
+ in-reply-to; s=jan2016.eng;
+ bh=muG1MVrF0MB8BeaN2w1X/wnsplwWmutLEHONL9X8NFw=;
+ b=HhKNCOCpY/0GSvYchLfdzQwltb+xRQO6LqXGbV7DyIeckz/WUDD983g2Q0e9OTMYLR0o
+ uyP8AtTyZThdQu+sft2uFC+uAezySp0UZph0lSq1mSfEtFGwgqpqznlPTVZG0Kq6i365
+ Lu9p/Scsl5bduCcJdhvd/ebCEARluUJz/YYYyHHV4wUcgvnyi4DdFTpawSj4zByC3f9S
+ xW8lMULm52A5avxLdvpJuYJ67qs8V7uXAa+z41bJSpDYiuBQnO96x6gFP4q38ZE3PJm8
+ hNcdQc2hN0Ks9yHvP/FD+fe4vsYnyxbCgAKeGY23zCSUkDl8wDpGkwTpdg6d9NTHslkb 1A== 
+Received: from prod-mail-ppoint5 (prod-mail-ppoint5.akamai.com [184.51.33.60]
+ (may be forged))
+ by m0050093.ppops.net-00190b01. with ESMTP id 2vvddpxx4r-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Tue, 29 Oct 2019 10:49:06 +0000
+Received: from pps.filterd (prod-mail-ppoint5.akamai.com [127.0.0.1])
+ by prod-mail-ppoint5.akamai.com (8.16.0.27/8.16.0.27) with SMTP id
+ x9TAkunP025055; Tue, 29 Oct 2019 03:49:05 -0700
+Received: from email.msg.corp.akamai.com ([172.27.123.31])
+ by prod-mail-ppoint5.akamai.com with ESMTP id 2vvm48c5dt-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NOT);
+ Tue, 29 Oct 2019 03:49:04 -0700
+Received: from USMA1EX-CAS3.msg.corp.akamai.com (172.27.123.32) by
+ usma1ex-dag3mb6.msg.corp.akamai.com (172.27.123.54) with Microsoft SMTP
+ Server (TLS) id 15.0.1473.3; Tue, 29 Oct 2019 06:49:03 -0400
+Received: from lon-lp55b.london.corp.akamai.com (172.29.67.77) by
+ USMA1EX-CAS3.msg.corp.akamai.com (172.27.123.32) with Microsoft SMTP Server
+ id 15.0.1473.3 via Frontend Transport; Tue, 29 Oct 2019 06:49:03 -0400
+Received: by lon-lp55b.london.corp.akamai.com (Postfix, from userid 37336)
+ id 90E7FDFCE7; Tue, 29 Oct 2019 10:49:03 +0000 (GMT)
+Date: Tue, 29 Oct 2019 10:49:03 +0000
+From: Max Tottenham <mtottenh@akamai.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+CC: Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>, Mathieu
+ Trudel-Lapierre <mathieu.tl@gmail.com>
+Subject: Re: [PATCH] tpm: Pass unknown error as non-fatal, but debug print
+ the error we got
+Message-ID: <20191029104903.GD11778@akamai.com>
+References: <20191025142754.1514-1-mathieu.trudel-lapierre@canonical.com>
+ <CAF_rnBTmaYMpAK9SfRvv1t+HwpRznuctjKUK=34a3vJJZcQ3xQ@mail.gmail.com>
+ <7bc13635-52bd-9caa-14f5-312bffe682e2@redhat.com>
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="MP_/DBmwFpF.uYTDfPl3_1MlWm_"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2a00:1450:4864:20::42c
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <7bc13635-52bd-9caa-14f5-312bffe682e2@redhat.com>
+User-Agent: Mutt/1.9.4 (2018-02-28)
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:, ,
+ definitions=2019-10-29_03:, , signatures=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+ malwarescore=0
+ phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+ adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.0.1-1908290000 definitions=main-1910290113
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.95,1.0.8
+ definitions=2019-10-29_03:2019-10-28,2019-10-29 signatures=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
+ mlxlogscore=999
+ impostorscore=0 spamscore=0 bulkscore=0 lowpriorityscore=0 malwarescore=0
+ phishscore=0 priorityscore=1501 suspectscore=0 clxscore=1011 adultscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-1908290000
+ definitions=main-1910290113
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 2620:100:9001:583::1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -72,284 +89,104 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 28 Oct 2019 21:02:51 -0000
+X-List-Received-Date: Tue, 29 Oct 2019 10:49:21 -0000
 
---MP_/DBmwFpF.uYTDfPl3_1MlWm_
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+On 10/25, Javier Martinez Canillas wrote:
+> Hello Mathieu,
+> 
+> On 10/25/19 4:48 PM, Mathieu Trudel-Lapierre wrote:
+> > On Fri, Oct 25, 2019 at 10:28 AM Mathieu Trudel-Lapierre
+> > <mathieu.tl@gmail.com> wrote:
+> >>
+> >> Signed-off-by: Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>
+> >> Patch-Name: ubuntu-tpm-unknown-error-non-fatal.patch
+> >> ---
+> >>  grub-core/commands/efi/tpm.c | 12 ++++++++----
+> >>  1 file changed, 8 insertions(+), 4 deletions(-)
+> >>
+> > 
+> > I see I omitted to explain why I'm proposing this.
+> > 
+> > I've seen a couple of reports so far of issues with booting with TPM
+> > measurement enabled, when the firmware has TPM enabled, on some
+> > hardware.
+> > 
+> > In particular, this has happened on a Dell laptop at Plumbers this
+> > year (an older model XPS15 IIRC), and a few different models of
+> > laptops/motherboards. Some report having a TPM, and some do not:
+> > 
+> > HP EliteBook 820 G4 (Infineon SLB9670?)
+> > ASUS M32CD4-K motherboard (unknown)
+> > ASUS ROG GL553VE Laptop (unknown)
+> > ASUS ZenBook 3 UX390UA (unknown)
+> > ASUS Zenbook UX305FA (unspecified TPM)
+> > ASUS ZenBook UX303UA (unknown)
+> > ASUS 2O7HSV6 ??
+> > 
+> > See https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1848892.
+> >
+> 
+> Yes, we also got similar reports for Fedora, i.e:
+> 
+> https://bugzilla.redhat.com/show_bug.cgi?id=1645903
+>  
+> > Unfortunately the reports are not of great quality, but I'm starting
+> > to worry about what exactly is wrong, if it's really a firmware / TPM
+> > issue or a bug in the TPM code.
+> > 
+> > For now, it seems like the best is to get more information as to what
+> > exactly the failure is (hence grub_dprintf()), and treating these
+> 
+> Agreed. It would be good to get know the exact EFI status code returned by
+> the firmware in the case of a failure.
+> 
+> > errors as non-fatal so people can still boot.
+> >
+> 
+> I think that we should go even further and make all the TPM measurement
+> errors to be non-fatal. For example something like the following patch [0].
+> 
 
-Hello again,
+This poses a slight problem. For folks who rely on TPM sealed values
+this would potentially make the issue harder to address. 
 
-I've tested this patch on BIOS x86 (on a vm) and x86_64 EFI.  Surely it
-does extra work, plenty of checks and string allocations are not needed
-at all, because it skips only calls that write files into grubdir or
-platdir (not macppcdir nor efidir).
+Maybe a compile time (or install time) option that allows a strictness
+policy to be set - those who don't care about TPM capability can let it
+default to printing warnings, those who rely on keying material sealed
+to TPM state can explicitly configure GRUB to halt the boot process on
+error?
 
-What do you think?  Refactoring the main method may help clarify the
-flow (checks for the actual hardware/partition configuration -> write
-files into grub's directory for boot, including early-boot related
-files -> platform dependant installation), but I'd like to hear some
-comments on the minimal change before moving code around.
+> > After briefly discussing this with others, it's not clear whether all
+> > the affected systems really do have a TPM, but they might still report
+> > in firmware that they do. Are we running into a case where the
+> > firmware wrongly reports there is a TPM, but fails to do any
+> > measurements?
+> > 
+> 
+> That's interesting. I see that EFI_TCG2_PROTOCOL.GetCapability() is called
+> and the EFI_TCG2_BOOT_SERVICE_CAPABILITY.TPMPresentFlag checked to know if
+> a TPM is present or not. So would be very weird that the firmware reported
+> that a TPM is present but that's not the case.
+> 
+> Maybe the machines did have a TPM but the reporter just didn't know?
+> 
 
-Happy hacking!
-Miguel
+It's possible that they do have a TPM but measurements are failing for a
+different reason, I see that the TPM patches use HashLogExtendEvent -
+Looking at the EDKII source it looks like this could succeed in
+extending a PCR but fail to record the event in the event log (for
+example if the structure is full). This would provide a different return
+code (EFI_VOLUME_FULL), to any of the return codes that are being
+checked currently.
 
---MP_/DBmwFpF.uYTDfPl3_1MlWm_
-Content-Type: text/x-patch
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
- filename=0002-install-Add-only-platform-installation-option.patch
+In line with the above about allowing configurable policy around fatal
+measurement errors, it might be an idea to allow said flexibility to
+extend to which errors are deemed fatal (e.g. Measurement failure could
+be fatal but a failure to log the subsequent event could be dealt with a
+simple warning).
 
-From 1c6dd7b456d9efc6fdd30cc5c170817cddb361ce Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Miguel=20=C3=81ngel=20Arruga=20Vivas?=
- <rosen644835@gmail.com>
-Date: Mon, 28 Oct 2019 09:56:06 +0100
-Subject: [PATCH 2/2] install: Add only-platform-installation option.
-
-* util/grub-install.c (only_platform_installation): New variable.
-(unnamed enum): Add OPTION_ONLY_PLATFORM_INSTALLATION.
-(argp_parser)<OPTION_NO_NVRAM, OPTION_NO_BOOTSECTOR>: Add check.
-<OPTION_ONLY_PLATFORM_INSTALLATION>: New case.
-(options): Add only-platform-installation option.
-(main): Do not write into grubdir and platdir when
-only-platform-installation option is seleted.
----
- util/grub-install.c | 105 ++++++++++++++++++++++++++++----------------
- 1 file changed, 66 insertions(+), 39 deletions(-)
-
-diff --git a/util/grub-install.c b/util/grub-install.c
-index 8f84bf8cd..2b446717e 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -79,6 +79,7 @@ static char *label_color;
- static char *label_bgcolor;
- static char *product_version;
- static int add_rs_codes = 1;
-+static int only_platform_installation = 0;
- 
- enum
-   {
-@@ -109,7 +110,8 @@ enum
-     OPTION_LABEL_FONT,
-     OPTION_LABEL_COLOR,
-     OPTION_LABEL_BGCOLOR,
--    OPTION_PRODUCT_VERSION
-+    OPTION_PRODUCT_VERSION,
-+    OPTION_ONLY_PLATFORM_INSTALLATION
-   };
- 
- static int fs_probe = 1;
-@@ -197,6 +199,9 @@ argp_parser (int key, char *arg, struct argp_state *state)
-       return 0;
- 
-     case OPTION_NO_NVRAM:
-+      if (only_platform_installation)
-+	grub_util_error ("%s", _("Option --only-platform-installation is "
-+				 "incompatible with --no-bootsector/nvram."));
-       update_nvram = 0;
-       return 0;
- 
-@@ -217,6 +222,9 @@ argp_parser (int key, char *arg, struct argp_state *state)
-       return 0;
- 
-     case OPTION_NO_BOOTSECTOR:
-+      if (only_platform_installation)
-+	grub_util_error ("%s", _("Option --only-platform-installation is "
-+				 "incompatible with --no-bootsector/nvram."));
-       install_bootsector = 0;
-       return 0;
- 
-@@ -233,6 +241,13 @@ argp_parser (int key, char *arg, struct argp_state *state)
-       bootloader_id = xstrdup (arg);
-       return 0;
- 
-+    case OPTION_ONLY_PLATFORM_INSTALLATION:
-+      if (!install_bootsector && !update_nvram)
-+	grub_util_error ("%s", _("Option --only-platform-installation is "
-+				 "incompatible with --no-bootsector/nvram."));
-+      only_platform_installation = 1;
-+      return 0;
-+
-     case ARGP_KEY_ARG:
-       if (install_device)
- 	grub_util_error ("%s", _("More than one install device?"));
-@@ -275,6 +290,8 @@ static struct argp_option options[] = {
-   {"disk-module", OPTION_DISK_MODULE, N_("MODULE"), 0,
-    N_("disk module to use (biosdisk or native). "
-       "This option is only available on BIOS target."), 2},
-+  {"only-platform-installation", OPTION_ONLY_PLATFORM_INSTALLATION, 0, 0,
-+   N_("only perform the platform-dependant installation."), 0},
-   {"no-nvram", OPTION_NO_NVRAM, 0, 0,
-    N_("don't update the `boot-device'/`Boot*' NVRAM variables. "
-       "This option is only available on EFI and IEEE1275 targets."), 2},
-@@ -533,7 +550,8 @@ probe_cryptodisk_uuid (grub_disk_t disk)
-       free (list);
-       list = tmp;
-     }
--  if (disk->dev->id == GRUB_DISK_DEVICE_CRYPTODISK_ID)
-+  if (disk->dev->id == GRUB_DISK_DEVICE_CRYPTODISK_ID
-+      && !only_platform_installation)
-     {
-       const char *uuid = grub_util_cryptodisk_get_uuid (disk);
-       if (!load_cfg_f)
-@@ -1247,11 +1265,12 @@ main (int argc, char *argv[])
- 	}
-     }
- 
--  grub_install_copy_files (grub_install_source_directory,
--			   grubdir, platform);
-+  if (!only_platform_installation)
-+    grub_install_copy_files (grub_install_source_directory,
-+			     grubdir, platform);
- 
-   char *envfile = grub_util_path_concat (2, grubdir, "grubenv");
--  if (!grub_util_is_regular (envfile))
-+  if (!grub_util_is_regular (envfile) && !only_platform_installation)
-     grub_util_create_envblk_file (envfile);
- 
-   size_t ndev = 0;
-@@ -1343,9 +1362,10 @@ main (int argc, char *argv[])
-   load_cfg = grub_util_path_concat (2, platdir,
- 				  "load.cfg");
- 
--  grub_util_unlink (load_cfg);
-+  if (!only_platform_installation)
-+    grub_util_unlink (load_cfg);
- 
--  if (debug_image && debug_image[0])
-+  if (debug_image && debug_image[0] && !only_platform_installation)
-     {
-       load_cfg_f = grub_util_fopen (load_cfg, "wb");
-       have_load_cfg = 1;
-@@ -1375,7 +1395,7 @@ main (int argc, char *argv[])
- 	}
-     }
- 
--  if (!have_abstractions)
-+  if (!have_abstractions && !only_platform_installation)
-     {
-       if ((disk_module && grub_strcmp (disk_module, "biosdisk") != 0)
- 	  || grub_drives[1]
-@@ -1418,8 +1438,9 @@ main (int argc, char *argv[])
- 		grub_util_error (_("Can't create file: %s"), strerror (errno));
- 	      fclose (flf);
- 	      relfl = grub_make_system_path_relative_to_its_root (fl);
--	      fprintf (load_cfg_f, "search.file %s root ",
--		       relfl);
-+	      if (!only_platform_installation)
-+		fprintf (load_cfg_f, "search.file %s root ",
-+			 relfl);
- 	      grub_install_push_module ("search_fs_file");
- 	    }
- 	  for (curdev = grub_devices, curdrive = grub_drives; *curdev; curdev++,
-@@ -1534,7 +1555,7 @@ main (int argc, char *argv[])
- 	  prefix_drive = xasprintf ("(%s)", p);
- 	}
-     }
--  else
-+  else if (!only_platform_installation)
-     {
-       if (config.is_cryptodisk_enabled)
- 	{
-@@ -1628,44 +1649,48 @@ main (int argc, char *argv[])
- 				       core_name);
-   char *prefix = xasprintf ("%s%s", prefix_drive ? : "",
- 			    relative_grubdir);
--  grub_install_make_image_wrap (/* source dir  */ grub_install_source_directory,
--				/*prefix */ prefix,
--				/* output */ imgfile,
--				/* memdisk */ NULL,
--				have_load_cfg ? load_cfg : NULL,
--				/* image target */ mkimage_target, 0);
-+  if (!only_platform_installation)
-+    grub_install_make_image_wrap (/* source dir  */ grub_install_source_directory,
-+				  /*prefix */ prefix,
-+				  /* output */ imgfile,
-+				  /* memdisk */ NULL,
-+				  have_load_cfg ? load_cfg : NULL,
-+				  /* image target */ mkimage_target, 0);
-   /* Backward-compatibility kludges.  */
-   switch (platform)
-     {
-     case GRUB_INSTALL_PLATFORM_MIPSEL_LOONGSON:
--      {
--	char *dst = grub_util_path_concat (2, bootdir, "grub.elf");
--	grub_install_copy_file (imgfile, dst, 1);
--	free (dst);
--      }
-+      if (!only_platform_installation)
-+	{
-+	  char *dst = grub_util_path_concat (2, bootdir, "grub.elf");
-+	  grub_install_copy_file (imgfile, dst, 1);
-+	  free (dst);
-+	}
-       break;
- 
-     case GRUB_INSTALL_PLATFORM_I386_IEEE1275:
-     case GRUB_INSTALL_PLATFORM_POWERPC_IEEE1275:
--      {
--	char *dst = grub_util_path_concat (2, grubdir, "grub");
--	grub_install_copy_file (imgfile, dst, 1);
--	free (dst);
--      }
-+      if (!only_platform_installation)
-+	{
-+	  char *dst = grub_util_path_concat (2, grubdir, "grub");
-+	  grub_install_copy_file (imgfile, dst, 1);
-+	  free (dst);
-+	}
-       break;
- 
-     case GRUB_INSTALL_PLATFORM_I386_EFI:
-     case GRUB_INSTALL_PLATFORM_X86_64_EFI:
--      {
--	char *dst = grub_util_path_concat (2, platdir, "grub.efi");
--	grub_install_make_image_wrap (/* source dir  */ grub_install_source_directory,
--				      /* prefix */ "",
--				       /* output */ dst,
--				       /* memdisk */ NULL,
--				      have_load_cfg ? load_cfg : NULL,
--				       /* image target */ mkimage_target, 0);
--	free (dst);
--      }
-+      if (!only_platform_installation)
-+	{
-+	  char *dst = grub_util_path_concat (2, platdir, "grub.efi");
-+	  grub_install_make_image_wrap (/* source dir  */ grub_install_source_directory,
-+					/* prefix */ "",
-+					/* output */ dst,
-+					/* memdisk */ NULL,
-+					have_load_cfg ? load_cfg : NULL,
-+					/* image target */ mkimage_target, 0);
-+	  free (dst);
-+	}
-       break;
-     case GRUB_INSTALL_PLATFORM_ARM_EFI:
-     case GRUB_INSTALL_PLATFORM_ARM64_EFI:
-@@ -1703,7 +1728,8 @@ main (int argc, char *argv[])
- 						  "boot.img");
- 	char *boot_img = grub_util_path_concat (2, platdir,
- 					      "boot.img");
--	grub_install_copy_file (boot_img_src, boot_img, 1);
-+	if (!only_platform_installation)
-+	  grub_install_copy_file (boot_img_src, boot_img, 1);
- 
- 	grub_util_info ("%sgrub-bios-setup %s %s %s %s %s --directory='%s' --device-map='%s' '%s'",
- 			/* TRANSLATORS: This is a prefix in the log to indicate that usually
-@@ -1732,7 +1758,8 @@ main (int argc, char *argv[])
- 						  "boot.img");
- 	char *boot_img = grub_util_path_concat (2, platdir,
- 					      "boot.img");
--	grub_install_copy_file (boot_img_src, boot_img, 1);
-+        if (!only_platform_installation)
-+	  grub_install_copy_file (boot_img_src, boot_img, 1);
- 
- 	grub_util_info ("%sgrub-sparc64-setup %s %s %s %s --directory='%s' --device-map='%s' '%s'",
- 			install_bootsector ? "" : "NOT RUNNING: ",
 -- 
-2.23.0
-
-
---MP_/DBmwFpF.uYTDfPl3_1MlWm_--
+Max Tottenham       | mtottenh@akamai.com
+Senior Software Engineer, Server Platform Engineering
+/(* Akamai Technologies
 
