@@ -1,54 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iQ9Cj-0001vc-J2
-	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2019 08:05:29 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54181)
+	id 1iQ9E7-0003V6-C5
+	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2019 08:06:55 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54344)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <phcoder@gmail.com>) id 1iQ9Cf-0001oT-Vj
- for grub-devel@gnu.org; Thu, 31 Oct 2019 08:05:27 -0400
+ (envelope-from <phcoder@gmail.com>) id 1iQ9E3-0003QX-68
+ for grub-devel@gnu.org; Thu, 31 Oct 2019 08:06:52 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <phcoder@gmail.com>) id 1iQ9Ce-000384-BP
- for grub-devel@gnu.org; Thu, 31 Oct 2019 08:05:25 -0400
-Received: from mail-ed1-x544.google.com ([2a00:1450:4864:20::544]:44375)
+ (envelope-from <phcoder@gmail.com>) id 1iQ9E1-0003wm-AE
+ for grub-devel@gnu.org; Thu, 31 Oct 2019 08:06:50 -0400
+Received: from mail-ed1-x544.google.com ([2a00:1450:4864:20::544]:44397)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1iQ9Ce-000373-3o
- for grub-devel@gnu.org; Thu, 31 Oct 2019 08:05:24 -0400
-Received: by mail-ed1-x544.google.com with SMTP id b18so4541479edr.11
- for <grub-devel@gnu.org>; Thu, 31 Oct 2019 05:05:23 -0700 (PDT)
+ (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1iQ9E1-0003wU-1h
+ for grub-devel@gnu.org; Thu, 31 Oct 2019 08:06:49 -0400
+Received: by mail-ed1-x544.google.com with SMTP id b18so4544986edr.11
+ for <grub-devel@gnu.org>; Thu, 31 Oct 2019 05:06:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
  h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=d3VVu2NQvHDWjKCOVaCQa607d1lHe+52S++zuXWxcbc=;
- b=jznCgI+2/eYBx9PfMSBXGaGMcM+hiZhfiPR6uOdDEre53uu1X6bPXvbaCmuLWJwcOY
- fCfmAqbZsBfh+OQ0utMhUR0E+3X8A1yK9AzJtguMsK7wzb2pv7VcSjPRhSkFvH2krkud
- Z+kuRNJfmCtIWWi5IkQHKxvHL5o2AKY1fdSp26bXfqHKE9ahFY9CUQOBb14KBKxx2Qb6
- A2KmWgwDR07n80BU5XBdmF0V1PjBL6eyTDu1HFBsBKK0XNBJnanpuWSbuxRIlpGMXmmE
- 5hyWEQMR5YDHFmVUxY0082jH241/vji5X6QoM1wkVXYj5NQtUuH9CXwBiqGIFBUeTTlH
- QGmw==
+ bh=26WQ/6dTZRSaVEt5OUzV0xaSIhx+ZN6uRIfnk5Ai5Rw=;
+ b=A5IU++3lflWYBqNHg5i624CSXXsDkE/SnGYPVvsLsiPF+FksHq0tpu/OOTCjGNnacI
+ EQzSvWg056QSzeqnglHePjnErcK8CfsRG8aDiTxREMMxknJFk8rbn4jQlhFPQae9PDbi
+ jB2xioBU5IqRI0Rv98qHV0aUKthdLwGl0XPAhb2WwJrudl5BJjr8BBL6S0GPQYnTAWBQ
+ RWqEOCnwfXxtIYlu0jMD5q0RV+VK49TQmZE5PImCvPLY/ovwAb8elAbRN4vMwd/wekMk
+ wVItI30dGowCpKBxFDIKqFLfCpRiJpy1ZD/LeRSnxChaC48KtOS+GcVluf7DmCvOHP3M
+ wvuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:mime-version:references:in-reply-to:from:date
  :message-id:subject:to;
- bh=d3VVu2NQvHDWjKCOVaCQa607d1lHe+52S++zuXWxcbc=;
- b=G3qC3cbFbcCQwcHy3SSDdVOdHt5nt622z9eYJqt5I4iaGY7r48I9LgZWyd9jz7QQRH
- 1vhJFvpPNBi3IEQlLNdsDoWpZVaOdjEw34VWBeNmTi1zMzGWZy6niTCEEeKGngeMikSE
- w9AvlJBrHfF2UhVHBw36b50rKkySYzTGykN7D3s3cqFOV17op/E/tXIneCLwi4uDUR7i
- t3KPGP5NNr3hVJAVFYU6fa7Un0SMLJacbzxRwrOJ4wP3RgMXQvzE93I8QEb+KPmhnr1Z
- pmCcl2Ps8g8s+kQCpn4Mf7PCrI0bU8lqyTqTfsCg3b+uhOqrSzfgBmxNtvkwQG7+Fcji
- JMEA==
-X-Gm-Message-State: APjAAAXWfqpenvPlq8OLZ6wLyQTd1wKRV8s7gpfX9szK77bxj/r/ULtH
- BBwvEM5zJsEmitl2KXnIZd7RsbyeO3375vtpdarYw+szb1I=
-X-Google-Smtp-Source: APXvYqwdme/cfhnFDP3Faeqvq9EI+GHDVnvI2lWOOmFEWwQGzGNcSKb5rM4OI6BjlMGF8ZPf5SwhSSVVfHo8YNQgQ5Y=
-X-Received: by 2002:a17:906:6083:: with SMTP id
- t3mr3527945ejj.145.1572523521951; 
- Thu, 31 Oct 2019 05:05:21 -0700 (PDT)
+ bh=26WQ/6dTZRSaVEt5OUzV0xaSIhx+ZN6uRIfnk5Ai5Rw=;
+ b=hy1djW12KYtMChzh98+dPSCsC0xjpqPCOECg/eHJ9GL5BFx/iUD/1G+lnwboJdMqIy
+ b/D/FxDYCtDKKUKfBGrxa361b/GtmRgvS+MddW5I+Z+2s+/9ASrwQM+TOSQ4hROvq7fd
+ Pq81UG0B1elymU+QeqVc64MHYDKnSAMfHDaV4KDta2aiovKgIuclNUSlmcQGd2JfugG9
+ b9swz0p0z4tUNrYQDXU8KSwJJU4aCU3bhbJlh8B4hUvVt1ZPjLGHzY//sk7qP2lakdQ0
+ YQekiNpRBAw5ybZ3t7niW9jQtvHGNaJaTP/UrHJ1Y5L/0krap5/4CYknw4PHGNaHTYHK
+ u/fg==
+X-Gm-Message-State: APjAAAVB/ttAkDgQia3aDb1R1mvHLaTSg8ii6sZf3dweMLL6YSW5jLAy
+ Ri0sdHDp+HgMJIB3l4YxsdDYBbV8587BU77Lnm7RmaCms9E=
+X-Google-Smtp-Source: APXvYqzc0bEU3W7P/d9PVzHdsRlSy8yK/XUpZyEyFIF91Cgbcd8tVtEoZC2VVzvtEfvqvbFIDIEr9eoqCFovGs8V6pg=
+X-Received: by 2002:a17:906:8288:: with SMTP id
+ h8mr3561089ejx.251.1572523607469; 
+ Thu, 31 Oct 2019 05:06:47 -0700 (PDT)
 MIME-Version: 1.0
-References: <20191031103339.2682-1-javierm@redhat.com>
-In-Reply-To: <20191031103339.2682-1-javierm@redhat.com>
+References: <20191030104815.25837-1-javierm@redhat.com>
+In-Reply-To: <20191030104815.25837-1-javierm@redhat.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Thu, 31 Oct 2019 13:05:09 +0100
-Message-ID: <CAEaD8JNmgKcfUK0dRiLBy7sy+-C+-e2WZ_4_=9rr0EEgsdreWQ@mail.gmail.com>
-Subject: Re: [PATCH] tftp: Normalize slashes in tftp paths
+Date: Thu, 31 Oct 2019 13:06:35 +0100
+Message-ID: <CAEaD8JPKvm4Ln=3z2wHpP8wtf1vqCzxkkhzet6KqnUNkq7S7jw@mail.gmail.com>
+Subject: Re: [PATCH v3 1/2] Add grub_util_readlink()
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000ed4a69059633a9f9"
+Content-Type: multipart/alternative; boundary="0000000000000632b0059633aff8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
 X-Received-From: 2a00:1450:4864:20::544
@@ -63,78 +63,116 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Oct 2019 12:05:27 -0000
+X-List-Received-Date: Thu, 31 Oct 2019 12:06:53 -0000
 
---000000000000ed4a69059633a9f9
+--0000000000000632b0059633aff8
 Content-Type: text/plain; charset="UTF-8"
 
-Having // at the beginning of the path may have special meaning according
-to posix. I don't know if it applies in particular case and if the special
-meaning is useful for grub to begin with, just something to check
+This patch LGTM
 
-On Thu, 31 Oct 2019, 11:37 Javier Martinez Canillas, <javierm@redhat.com>
+On Wed, 30 Oct 2019, 11:49 Javier Martinez Canillas, <javierm@redhat.com>
 wrote:
 
-> From: Lenny Szubowicz <lszubowi@redhat.com>
+> From: Peter Jones <pjones@redhat.com>
 >
-> Some tftp servers do not handle multiple consecutive slashes correctly;
-> this patch avoids sending tftp requests with non-normalized paths.
+> Currently grub-editenv and related tools are not able to follow symbolic
+> links when finding their config file. For example the grub-editenv create
+> command will wrongly overwrite a symlink in /boot/grub2/grubenv with a new
+> regular file, instead of creating a file in the path the symlink points to.
 >
-> Signed-off-by: Lenny Szubowicz <lszubowi@redhat.com>
-> Signed-off-by: Mark Salter <msalter@redhat.com>
+> A following patch will change that and add support in grub-editenv to
+> follow symbolic links when finding the grub environment variables file.
+>
+> Add a grub_util_readlink() helper function that is just a wrapper around
+> the platform specific function to read the value of a symbolic link. This
+> helper function will be used by the following patch for grub-editenv.
+>
+> Signed-off-by: Peter Jones <pjones@redhat.com>
+> Reviewed-by: Adam Jackson <ajax@redhat.com>
 > Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+>
 > ---
 >
->  grub-core/net/tftp.c | 28 +++++++++++++++++++++++++---
->  1 file changed, 25 insertions(+), 3 deletions(-)
+> Changes in v3: None
+> Changes in v2:
+> - Add a better commit message explaining why the change is needed.
+> - Add Reviewed-by tag from Daniel Kiper.
 >
-> diff --git grub-core/net/tftp.c grub-core/net/tftp.c
-> index 7d90bf66e76..6dbb9cdbb7a 100644
-> --- grub-core/net/tftp.c
-> +++ grub-core/net/tftp.c
-> @@ -300,6 +300,25 @@ destroy_pq (tftp_data_t data)
->    grub_priority_queue_destroy (data->pq);
+>  grub-core/osdep/windows/hostdisk.c    | 6 ++++++
+>  include/grub/osdep/hostfile_aros.h    | 6 ++++++
+>  include/grub/osdep/hostfile_unix.h    | 6 ++++++
+>  include/grub/osdep/hostfile_windows.h | 2 ++
+>  4 files changed, 20 insertions(+)
+>
+> diff --git grub-core/osdep/windows/hostdisk.c
+> grub-core/osdep/windows/hostdisk.c
+> index 355100789a7..87a106c9b82 100644
+> --- grub-core/osdep/windows/hostdisk.c
+> +++ grub-core/osdep/windows/hostdisk.c
+> @@ -365,6 +365,12 @@ grub_util_mkdir (const char *dir)
+>    free (windows_name);
 >  }
 >
-> +/* Create a normalized copy of the filename.
-> +   Compress any string of consecutive forward slashes to a single forward
-> +   slash. */
-> +static void
-> +grub_normalize_filename (char *normalized, const char *filename)
+> +ssize_t
+> +grub_util_readlink (const char *name, char *buf, size_t bufsize)
 > +{
-> +  char *dest = normalized;
-> +  const char *src = filename;
-> +
-> +  while (*src != '\0')
-> +    {
-> +      if (src[0] == '/' && src[1] == '/')
-> +        src++;
-> +      else
-> +        *dest++ = *src++;
-> +    }
-> +  *dest = '\0';
+> +  return readlink(name, buf, bufsize);
 > +}
 > +
->  static grub_err_t
->  tftp_open (struct grub_file *file, const char *filename)
+>  int
+>  grub_util_rename (const char *from, const char *to)
 >  {
-> @@ -337,9 +356,12 @@ tftp_open (struct grub_file *file, const char
-> *filename)
->    rrqlen = 0;
+> diff --git include/grub/osdep/hostfile_aros.h
+> include/grub/osdep/hostfile_aros.h
+> index a059c0fa40a..161fbb7bdfd 100644
+> --- include/grub/osdep/hostfile_aros.h
+> +++ include/grub/osdep/hostfile_aros.h
+> @@ -68,6 +68,12 @@ grub_util_rename (const char *from, const char *to)
+>    return rename (from, to);
+>  }
 >
->    tftph->opcode = grub_cpu_to_be16_compile_time (TFTP_RRQ);
-> -  grub_strcpy (rrq, filename);
-> -  rrqlen += grub_strlen (filename) + 1;
-> -  rrq += grub_strlen (filename) + 1;
+> +static inline ssize_t
+> +grub_util_readlink (const char *name, char *buf, size_t bufsize)
+> +{
+> +  return readlink(name, buf, bufsize);
+> +}
 > +
-> +  /* Copy and normalize the filename to work-around issues on some tftp
-> +     servers when file names are being matched for remapping. */
-> +  grub_normalize_filename (rrq, filename);
-> +  rrqlen += grub_strlen (rrq) + 1;
-> +  rrq += grub_strlen (rrq) + 1;
+>  #define grub_util_mkdir(a) mkdir ((a), 0755)
 >
->    grub_strcpy (rrq, "octet");
->    rrqlen += grub_strlen ("octet") + 1;
+>  struct grub_util_fd
+> diff --git include/grub/osdep/hostfile_unix.h
+> include/grub/osdep/hostfile_unix.h
+> index 9ffe46fa3ca..17cd3aa8b30 100644
+> --- include/grub/osdep/hostfile_unix.h
+> +++ include/grub/osdep/hostfile_unix.h
+> @@ -71,6 +71,12 @@ grub_util_rename (const char *from, const char *to)
+>    return rename (from, to);
+>  }
+>
+> +static inline ssize_t
+> +grub_util_readlink (const char *name, char *buf, size_t bufsize)
+> +{
+> +  return readlink(name, buf, bufsize);
+> +}
+> +
+>  #define grub_util_mkdir(a) mkdir ((a), 0755)
+>
+>  #if defined (__NetBSD__)
+> diff --git include/grub/osdep/hostfile_windows.h
+> include/grub/osdep/hostfile_windows.h
+> index bf6451b6db4..8c92d0591bb 100644
+> --- include/grub/osdep/hostfile_windows.h
+> +++ include/grub/osdep/hostfile_windows.h
+> @@ -41,6 +41,8 @@ typedef struct grub_util_fd_dir *grub_util_fd_dir_t;
+>
+>  int
+>  grub_util_rename (const char *from, const char *to);
+> +ssize_t
+> +grub_util_readlink (const char *name, char *buf, size_t bufsize);
+>  int
+>  grub_util_unlink (const char *name);
+>  void
 > --
 > 2.21.0
 >
@@ -145,87 +183,126 @@ wrote:
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---000000000000ed4a69059633a9f9
+--0000000000000632b0059633aff8
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">Having // at the beginning of the path may have special m=
-eaning according to posix. I don&#39;t know if it applies in particular cas=
-e and if the special meaning is useful for grub to begin with, just somethi=
-ng to check</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"g=
-mail_attr">On Thu, 31 Oct 2019, 11:37 Javier Martinez Canillas, &lt;<a href=
-=3D"mailto:javierm@redhat.com">javierm@redhat.com</a>&gt; wrote:<br></div><=
-blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px=
- #ccc solid;padding-left:1ex">From: Lenny Szubowicz &lt;<a href=3D"mailto:l=
-szubowi@redhat.com" target=3D"_blank" rel=3D"noreferrer">lszubowi@redhat.co=
-m</a>&gt;<br>
+<div dir=3D"auto">This patch LGTM</div><br><div class=3D"gmail_quote"><div =
+dir=3D"ltr" class=3D"gmail_attr">On Wed, 30 Oct 2019, 11:49 Javier Martinez=
+ Canillas, &lt;<a href=3D"mailto:javierm@redhat.com">javierm@redhat.com</a>=
+&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 =
+0 .8ex;border-left:1px #ccc solid;padding-left:1ex">From: Peter Jones &lt;<=
+a href=3D"mailto:pjones@redhat.com" target=3D"_blank" rel=3D"noreferrer">pj=
+ones@redhat.com</a>&gt;<br>
 <br>
-Some tftp servers do not handle multiple consecutive slashes correctly;<br>
-this patch avoids sending tftp requests with non-normalized paths.<br>
+Currently grub-editenv and related tools are not able to follow symbolic<br=
+>
+links when finding their config file. For example the grub-editenv create<b=
+r>
+command will wrongly overwrite a symlink in /boot/grub2/grubenv with a new<=
+br>
+regular file, instead of creating a file in the path the symlink points to.=
 <br>
-Signed-off-by: Lenny Szubowicz &lt;<a href=3D"mailto:lszubowi@redhat.com" t=
-arget=3D"_blank" rel=3D"noreferrer">lszubowi@redhat.com</a>&gt;<br>
-Signed-off-by: Mark Salter &lt;<a href=3D"mailto:msalter@redhat.com" target=
-=3D"_blank" rel=3D"noreferrer">msalter@redhat.com</a>&gt;<br>
+<br>
+A following patch will change that and add support in grub-editenv to<br>
+follow symbolic links when finding the grub environment variables file.<br>
+<br>
+Add a grub_util_readlink() helper function that is just a wrapper around<br=
+>
+the platform specific function to read the value of a symbolic link. This<b=
+r>
+helper function will be used by the following patch for grub-editenv.<br>
+<br>
+Signed-off-by: Peter Jones &lt;<a href=3D"mailto:pjones@redhat.com" target=
+=3D"_blank" rel=3D"noreferrer">pjones@redhat.com</a>&gt;<br>
+Reviewed-by: Adam Jackson &lt;<a href=3D"mailto:ajax@redhat.com" target=3D"=
+_blank" rel=3D"noreferrer">ajax@redhat.com</a>&gt;<br>
 Signed-off-by: Javier Martinez Canillas &lt;<a href=3D"mailto:javierm@redha=
 t.com" target=3D"_blank" rel=3D"noreferrer">javierm@redhat.com</a>&gt;<br>
+Reviewed-by: Daniel Kiper &lt;<a href=3D"mailto:daniel.kiper@oracle.com" ta=
+rget=3D"_blank" rel=3D"noreferrer">daniel.kiper@oracle.com</a>&gt;<br>
+<br>
 ---<br>
 <br>
-=C2=A0grub-core/net/tftp.c | 28 +++++++++++++++++++++++++---<br>
-=C2=A01 file changed, 25 insertions(+), 3 deletions(-)<br>
+Changes in v3: None<br>
+Changes in v2:<br>
+- Add a better commit message explaining why the change is needed.<br>
+- Add Reviewed-by tag from Daniel Kiper.<br>
 <br>
-diff --git grub-core/net/tftp.c grub-core/net/tftp.c<br>
-index 7d90bf66e76..6dbb9cdbb7a 100644<br>
---- grub-core/net/tftp.c<br>
-+++ grub-core/net/tftp.c<br>
-@@ -300,6 +300,25 @@ destroy_pq (tftp_data_t data)<br>
-=C2=A0 =C2=A0grub_priority_queue_destroy (data-&gt;pq);<br>
+=C2=A0grub-core/osdep/windows/hostdisk.c=C2=A0 =C2=A0 | 6 ++++++<br>
+=C2=A0include/grub/osdep/hostfile_aros.h=C2=A0 =C2=A0 | 6 ++++++<br>
+=C2=A0include/grub/osdep/hostfile_unix.h=C2=A0 =C2=A0 | 6 ++++++<br>
+=C2=A0include/grub/osdep/hostfile_windows.h | 2 ++<br>
+=C2=A04 files changed, 20 insertions(+)<br>
+<br>
+diff --git grub-core/osdep/windows/hostdisk.c grub-core/osdep/windows/hostd=
+isk.c<br>
+index 355100789a7..87a106c9b82 100644<br>
+--- grub-core/osdep/windows/hostdisk.c<br>
++++ grub-core/osdep/windows/hostdisk.c<br>
+@@ -365,6 +365,12 @@ grub_util_mkdir (const char *dir)<br>
+=C2=A0 =C2=A0free (windows_name);<br>
 =C2=A0}<br>
 <br>
-+/* Create a normalized copy of the filename.<br>
-+=C2=A0 =C2=A0Compress any string of consecutive forward slashes to a singl=
-e forward<br>
-+=C2=A0 =C2=A0slash. */<br>
-+static void<br>
-+grub_normalize_filename (char *normalized, const char *filename)<br>
++ssize_t<br>
++grub_util_readlink (const char *name, char *buf, size_t bufsize)<br>
 +{<br>
-+=C2=A0 char *dest =3D normalized;<br>
-+=C2=A0 const char *src =3D filename;<br>
-+<br>
-+=C2=A0 while (*src !=3D &#39;\0&#39;)<br>
-+=C2=A0 =C2=A0 {<br>
-+=C2=A0 =C2=A0 =C2=A0 if (src[0] =3D=3D &#39;/&#39; &amp;&amp; src[1] =3D=
-=3D &#39;/&#39;)<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 src++;<br>
-+=C2=A0 =C2=A0 =C2=A0 else<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 *dest++ =3D *src++;<br>
-+=C2=A0 =C2=A0 }<br>
-+=C2=A0 *dest =3D &#39;\0&#39;;<br>
++=C2=A0 return readlink(name, buf, bufsize);<br>
 +}<br>
 +<br>
-=C2=A0static grub_err_t<br>
-=C2=A0tftp_open (struct grub_file *file, const char *filename)<br>
+=C2=A0int<br>
+=C2=A0grub_util_rename (const char *from, const char *to)<br>
 =C2=A0{<br>
-@@ -337,9 +356,12 @@ tftp_open (struct grub_file *file, const char *filenam=
-e)<br>
-=C2=A0 =C2=A0rrqlen =3D 0;<br>
+diff --git include/grub/osdep/hostfile_aros.h include/grub/osdep/hostfile_a=
+ros.h<br>
+index a059c0fa40a..161fbb7bdfd 100644<br>
+--- include/grub/osdep/hostfile_aros.h<br>
++++ include/grub/osdep/hostfile_aros.h<br>
+@@ -68,6 +68,12 @@ grub_util_rename (const char *from, const char *to)<br>
+=C2=A0 =C2=A0return rename (from, to);<br>
+=C2=A0}<br>
 <br>
-=C2=A0 =C2=A0tftph-&gt;opcode =3D grub_cpu_to_be16_compile_time (TFTP_RRQ);=
-<br>
--=C2=A0 grub_strcpy (rrq, filename);<br>
--=C2=A0 rrqlen +=3D grub_strlen (filename) + 1;<br>
--=C2=A0 rrq +=3D grub_strlen (filename) + 1;<br>
++static inline ssize_t<br>
++grub_util_readlink (const char *name, char *buf, size_t bufsize)<br>
++{<br>
++=C2=A0 return readlink(name, buf, bufsize);<br>
++}<br>
 +<br>
-+=C2=A0 /* Copy and normalize the filename to work-around issues on some tf=
-tp<br>
-+=C2=A0 =C2=A0 =C2=A0servers when file names are being matched for remappin=
-g. */<br>
-+=C2=A0 grub_normalize_filename (rrq, filename);<br>
-+=C2=A0 rrqlen +=3D grub_strlen (rrq) + 1;<br>
-+=C2=A0 rrq +=3D grub_strlen (rrq) + 1;<br>
+=C2=A0#define grub_util_mkdir(a) mkdir ((a), 0755)<br>
 <br>
-=C2=A0 =C2=A0grub_strcpy (rrq, &quot;octet&quot;);<br>
-=C2=A0 =C2=A0rrqlen +=3D grub_strlen (&quot;octet&quot;) + 1;<br>
+=C2=A0struct grub_util_fd<br>
+diff --git include/grub/osdep/hostfile_unix.h include/grub/osdep/hostfile_u=
+nix.h<br>
+index 9ffe46fa3ca..17cd3aa8b30 100644<br>
+--- include/grub/osdep/hostfile_unix.h<br>
++++ include/grub/osdep/hostfile_unix.h<br>
+@@ -71,6 +71,12 @@ grub_util_rename (const char *from, const char *to)<br>
+=C2=A0 =C2=A0return rename (from, to);<br>
+=C2=A0}<br>
+<br>
++static inline ssize_t<br>
++grub_util_readlink (const char *name, char *buf, size_t bufsize)<br>
++{<br>
++=C2=A0 return readlink(name, buf, bufsize);<br>
++}<br>
++<br>
+=C2=A0#define grub_util_mkdir(a) mkdir ((a), 0755)<br>
+<br>
+=C2=A0#if defined (__NetBSD__)<br>
+diff --git include/grub/osdep/hostfile_windows.h include/grub/osdep/hostfil=
+e_windows.h<br>
+index bf6451b6db4..8c92d0591bb 100644<br>
+--- include/grub/osdep/hostfile_windows.h<br>
++++ include/grub/osdep/hostfile_windows.h<br>
+@@ -41,6 +41,8 @@ typedef struct grub_util_fd_dir *grub_util_fd_dir_t;<br>
+<br>
+=C2=A0int<br>
+=C2=A0grub_util_rename (const char *from, const char *to);<br>
++ssize_t<br>
++grub_util_readlink (const char *name, char *buf, size_t bufsize);<br>
+=C2=A0int<br>
+=C2=A0grub_util_unlink (const char *name);<br>
+=C2=A0void<br>
 -- <br>
 2.21.0<br>
 <br>
@@ -239,5 +316,5 @@ rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
 rub-devel</a><br>
 </blockquote></div>
 
---000000000000ed4a69059633a9f9--
+--0000000000000632b0059633aff8--
 
