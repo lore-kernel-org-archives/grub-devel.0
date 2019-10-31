@@ -1,55 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iQ7nD-0003f5-Hj
-	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2019 06:35:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42390)
+	id 1iQ7py-0001F6-Db
+	for mharc-grub-devel@gnu.org; Thu, 31 Oct 2019 06:37:54 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42698)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iQ7n8-0003XL-NP
- for grub-devel@gnu.org; Thu, 31 Oct 2019 06:34:59 -0400
+ (envelope-from <javierm@redhat.com>) id 1iQ7pt-0000r3-I6
+ for grub-devel@gnu.org; Thu, 31 Oct 2019 06:37:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iQ7n6-00011f-Tc
- for grub-devel@gnu.org; Thu, 31 Oct 2019 06:34:57 -0400
-Received: from mx1.redhat.com ([209.132.183.28]:52698)
+ (envelope-from <javierm@redhat.com>) id 1iQ7pr-0003YS-Q4
+ for grub-devel@gnu.org; Thu, 31 Oct 2019 06:37:48 -0400
+Received: from mx1.redhat.com ([209.132.183.28]:38056)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iQ7n6-00010e-Kz
- for grub-devel@gnu.org; Thu, 31 Oct 2019 06:34:56 -0400
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iQ7pr-0003T5-Hw
+ for grub-devel@gnu.org; Thu, 31 Oct 2019 06:37:47 -0400
 Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
  [209.85.128.69])
  (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
  (No client certificate requested)
- by mx1.redhat.com (Postfix) with ESMTPS id C07EA81105
- for <grub-devel@gnu.org>; Thu, 31 Oct 2019 10:34:55 +0000 (UTC)
-Received: by mail-wm1-f69.google.com with SMTP id z5so1776190wma.5
- for <grub-devel@gnu.org>; Thu, 31 Oct 2019 03:34:55 -0700 (PDT)
+ by mx1.redhat.com (Postfix) with ESMTPS id 1903383F3B
+ for <grub-devel@gnu.org>; Thu, 31 Oct 2019 10:37:46 +0000 (UTC)
+Received: by mail-wm1-f69.google.com with SMTP id t203so2230381wmt.7
+ for <grub-devel@gnu.org>; Thu, 31 Oct 2019 03:37:46 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=tBOzriQO2bXchBJuVs6mKaZD8NEjpNBHELxgT5zfn5U=;
- b=jOuUp40hyYFTqWixbgRV9FCP8r36+lSbzFGSaOgLuc5HBmjHIg1xNiCsxHHn7t3k8A
- 1PpeqOUQiAprfCC1UpYym7E19ZtTfwPoygiyk2I7pgmOr0yUp4D+rW3z0Nof/Ye1disW
- amoWe8ZKwIrx3kZvORMQgFnk7YxrTAhR5PxiovkhK5Lq0iKyy815dqDnlr3Yv3jH+rGE
- L8sOq6hiSe59kpUQyLHBOwMAl01Silaa/lLkxn0HcfgL4t5hNCDUhrr3qYdeXcNNVoJU
- Jx5BOr3FWIBaTRPqbAvHbf0wQVD9kcM91FJ7tcbfkO4kNvhpeLCR3QSu2xKxvoQeRSN1
- SaHA==
-X-Gm-Message-State: APjAAAWyY1RB9nDcZ9enCiWlUljji5JnWeQ3ZUerZ01E7jHv3N+sSOVY
- MOXC6NHcXGBCbAZ1FCY7lXNv7ax8WzWw85QVFkks7Ins0xRMdjtAfhfdcGPtjcs8kbV7hlx+ryr
- nJThZSbulQ9s=
-X-Received: by 2002:a1c:9c82:: with SMTP id f124mr4711151wme.25.1572518094272; 
- Thu, 31 Oct 2019 03:34:54 -0700 (PDT)
-X-Google-Smtp-Source: APXvYqwgvbA3AxRzJuinzMMB95Ua0QkBDXnvOTbKmat+tED94bt34bpYRGPlj614iN1xnyVQZZx+Fw==
-X-Received: by 2002:a1c:9c82:: with SMTP id f124mr4711127wme.25.1572518094040; 
- Thu, 31 Oct 2019 03:34:54 -0700 (PDT)
+ bh=UDbb5OFNxJLvPPw/pvraEYehasBI0NFpaCSnOt+PLjA=;
+ b=LbEG+Fis49NAxQ90HphOu32uqCESHm5YeAvyeQLwc8S2dK/ChgbHt9X0wjYSBx0z5b
+ CWkP57LaPySRp5QIHuOla1OLoYUYGAmCq09mkYLk79MrZxpz49KKuaepSXbAJgxn3Vn+
+ bl2XQSWgll4EINUE788/1uh4eQCTyJFg+io7A3/hunsJtc0ZeMIoYsmEOlHmfABNndXy
+ NGL2FMCIBLHZ/kwpg+NZw2adPp2dOQOgiYdAp1RSG8uvQEJog2gt5oGnSgwcQJk6Dm5W
+ W1KMF7CmhwvkOrBzgq5MSyQxMeuJAzCQ6tBArkRyfoA7PaymgErmxf9Q4liE9ETZ2HX5
+ ADZw==
+X-Gm-Message-State: APjAAAXoYZDjJBr+jNMJwPYYiLJkdypvrNDNar7bn6JGzonEF++6vX/E
+ qtSKkKgfcjN5o38vmh5LHi50PVjdqGwYXudSR0WvGhRRLYw72Yj2SEMiowbyIFGUiTdHq8vnm5b
+ bFDb5hVnYpuA=
+X-Received: by 2002:a5d:6b0e:: with SMTP id v14mr4773798wrw.280.1572518264545; 
+ Thu, 31 Oct 2019 03:37:44 -0700 (PDT)
+X-Google-Smtp-Source: APXvYqzuVyUBHVpzcvQY6b1y8sNTxMATaTnQ5VY5VvTR6LnmMgLuG9pKlhsoFgLGgxUJ2BgqjyMfsA==
+X-Received: by 2002:a5d:6b0e:: with SMTP id v14mr4773782wrw.280.1572518264363; 
+ Thu, 31 Oct 2019 03:37:44 -0700 (PDT)
 Received: from minerva.redhat.com ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id e9sm3428562wrr.13.2019.10.31.03.34.52
+ by smtp.gmail.com with ESMTPSA id d11sm390727wrn.28.2019.10.31.03.37.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 31 Oct 2019 03:34:53 -0700 (PDT)
+ Thu, 31 Oct 2019 03:37:43 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
-Cc: Masahiro Matsuya <mmatsuya@redhat.com>,
+Cc: Mark Salter <msalter@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH] ofnet: Fix incorrect mask for ppc64
-Date: Thu, 31 Oct 2019 11:34:50 +0100
-Message-Id: <20191031103450.3436-1-javierm@redhat.com>
+Subject: [PATCH] arm64: make sure fdt has #address-cells and #size-cells
+ properties
+Date: Thu, 31 Oct 2019 11:37:40 +0100
+Message-Id: <20191031103740.5400-1-javierm@redhat.com>
 X-Mailer: git-send-email 2.21.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
@@ -67,72 +68,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 31 Oct 2019 10:35:01 -0000
+X-List-Received-Date: Thu, 31 Oct 2019 10:37:53 -0000
 
-From: Masahiro Matsuya <mmatsuya@redhat.com>
+From: Mark Salter <msalter@redhat.com>
 
-The netmask configured in firmware is not respected on ppc64 (big endian)=
-.
-When 255.255.252.0 is set as netmask in firmware, the following is the
-value of bootpath string in grub_ieee1275_parse_bootpath().
+Recent upstream changes to kexec-tools relies on #address-cells
+and #size-cells properties in the FDT. If grub2 needs to create
+a chosen node, it is likely because firmware did not provide one.
+In that case, set #address-cells and #size-cells properties to
+make sure they exist.
 
- /vdevice/l-lan@30000002:speed=3Dauto,duplex=3Dauto,192.168.88.10,,192.16=
-8.89.113,192.168.88.1,5,5,255.255.252.0,512
-
-The netmask in this bootpath is no problem, since it's a value specified
-in firmware. But, The value of 'subnet_mask.ipv4' was set with 0xfffffc00=
-,
-and __builtin_ctz (~grub_le_to_cpu32 (subnet_mask.ipv4)) returned 16 (not=
- 22).
-As a result, 16 was used for netmask wrongly.
-
-1111 1111 1111 1111 1111 1100 0000 0000 # subnet_mask.ipv4 (=3D0xfffffc00=
-)
-0000 0000 1111 1100 1111 1111 1111 1111 # grub_le_to_cpu32 (subnet_mask.i=
-pv4)
-1111 1111 0000 0011 0000 0000 0000 0000 # ~grub_le_to_cpu32 (subnet_mask.=
-ipv4)
-
-And, the count of zero with __builtin_ctz can be 16.
-This patch changes it as below.
-
-1111 1111 1111 1111 1111 1100 0000 0000 # subnet_mask.ipv4 (=3D0xfffffc00=
-)
-0000 0000 1111 1100 1111 1111 1111 1111 # grub_le_to_cpu32 (subnet_mask.i=
-pv4)
-1111 1111 1111 1111 1111 1100 0000 0000 # grub_swap_bytes32(grub_le_to_cp=
-u32 (subnet_mask.ipv4))
-0000 0000 0000 0000 0000 0011 1111 1111 # ~grub_swap_bytes32(grub_le_to_c=
-pu32 (subnet_mask.ipv4))
-
-The count of zero with __builtin_clz can be 22. (clz counts the number of
-one bits preceding the most significant zero bit)
-
-Signed-off-by: Masahiro Matsuya <mmatsuya@redhat.com>
+Signed-off-by: Mark Salter <msalter@redhat.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
 
- grub-core/net/drivers/ieee1275/ofnet.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ grub-core/loader/arm64/linux.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git grub-core/net/drivers/ieee1275/ofnet.c grub-core/net/drivers/i=
-eee1275/ofnet.c
-index ac4e62a95c9..3860b6f78d8 100644
---- grub-core/net/drivers/ieee1275/ofnet.c
-+++ grub-core/net/drivers/ieee1275/ofnet.c
-@@ -220,8 +220,7 @@ grub_ieee1275_parse_bootpath (const char *devpath, ch=
-ar *bootpath,
-                                  flags);
-       inter->vlantag =3D vlantag;
-       grub_net_add_ipv4_local (inter,
--                          __builtin_ctz (~grub_le_to_cpu32 (subnet_mask.=
-ipv4)));
--
-+                          __builtin_clz (~grub_swap_bytes32(grub_le_to_c=
-pu32 (subnet_mask.ipv4))));
-     }
+diff --git grub-core/loader/arm64/linux.c grub-core/loader/arm64/linux.c
+index ef3e9f9444c..24d73732d89 100644
+--- grub-core/loader/arm64/linux.c
++++ grub-core/loader/arm64/linux.c
+@@ -78,7 +78,21 @@ finalize_params_linux (void)
 =20
-   if (gateway_addr.ipv4 !=3D 0)
+   node =3D grub_fdt_find_subnode (fdt, 0, "chosen");
+   if (node < 0)
+-    node =3D grub_fdt_add_subnode (fdt, 0, "chosen");
++    {
++      /*
++       * If we have to create a chosen node, Make sure we
++       * have #address-cells and #size-cells properties.
++       */
++      retval =3D grub_fdt_set_prop32(fdt, 0, "#address-cells", 2);
++      if (retval)
++        goto failure;
++
++      retval =3D grub_fdt_set_prop32(fdt, 0, "#size-cells", 2);
++      if (retval)
++        goto failure;
++
++      node =3D grub_fdt_add_subnode (fdt, 0, "chosen");
++    }
+=20
+   if (node < 1)
+     goto failure;
 --=20
 2.21.0
 
