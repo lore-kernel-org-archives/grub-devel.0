@@ -1,75 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iQxo7-00073v-6L
-	for mharc-grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51718)
- by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1iQxo2-0006vv-Dr
- for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:25 -0400
+	id 1iR1oW-000411-70
+	for mharc-grub-devel@gnu.org; Sat, 02 Nov 2019 18:24:08 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56406)
+ by lists.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <jasonkushmaul@gmail.com>) id 1iR1oS-00040N-PW
+ for grub-devel@gnu.org; Sat, 02 Nov 2019 18:24:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1iQxny-0002xk-8s
- for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:21 -0400
-Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:50477)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1iQxny-0002wY-0Y
- for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:18 -0400
-Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.west.internal (Postfix) with ESMTP id 24A2441B
- for <grub-devel@gnu.org>; Sat,  2 Nov 2019 14:07:17 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute1.internal (MEProxy); Sat, 02 Nov 2019 14:07:17 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
- :to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding; s=fm2; bh=Bn3qDumdTaJ+Z
- bY+R0GKktt8UMXGwRLUhtRnipX5aNk=; b=CrPR2ZXYhC86ggLi2QVJXqT/m77H/
- wvasydM4cxLgb+9LXYcEILsZnVEJhnE9KOiPMIDalbLKJeeOb7pZ9pYotnXs+YZ3
- OkHbPtMdN7WXZfazBYD8E7iFHx/xx58RkBWsZK2n6UFx2MvREHJW/n1OKPyL9QDV
- u0GNYj3JemjFF6EruNnIQXA3P78eL7UyANcruWEnRTT4bPitl6Ad8C7YWVFpMVkc
- qbdK7bXM9yxqAZkuV0Z+kCoMiDOzfeaTOWUjkd666cd8nfcDBsxbutvzwoJBaf3X
- qIUDloLsRAfxs0Zkk3ToTKIs7EKpXLzJ+l11wxGVv8PPTxrGzZUN5/xGQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-transfer-encoding:date:from
- :in-reply-to:message-id:mime-version:references:subject:to
- :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm1; bh=Bn3qDumdTaJ+ZbY+R0GKktt8UMXGwRLUhtRnipX5aNk=; b=nqx/+njc
- XqalzgOKAZKnErt3hPcNbL1wdy4P2uJcMf0tQl++0eH92GKkBi4/Gw5fXv+eq5/e
- 9Dds/5P1rucDy/Ih3A+3S063qOMj0JhDmNuvGj8FBtUxj1D7jrttAd7RQbYr5wA1
- +KhKK6QEuVRXPTtDcY5ERp5wJ9MuukvwdH4zmBl95XIHO6NqfZMQ4vRJPuNVRXgS
- v1vyT0RYKoKDjF3tllkTr4NzLuQBU8JaSFj4ZAx2wy7mZ9kMHt5UciOYR6dAPQpd
- q4l3WKZeHtIVXuumh4gUJOIyDLy7WVx1lhY2rQlJEU3ZlcTLhMBMBdQ2Iq3XXhKM
- kuj9J5Yh2W0hQQ==
-X-ME-Sender: <xms:1MW9XeRhD-uvYP56iwceqghnB_gIVV-QpFnCzoQ8PxLiIKpBL4dhWQ>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedruddtledguddtjecutefuodetggdotefrod
- ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
- necuuegrihhlohhuthemuceftddtnecunecujfgurhephffvufffkffojghfggfgsedtke
- ertdertddtnecuhfhrohhmpefrrghtrhhitghkucfuthgvihhnhhgrrhguthcuoehpshes
- phhkshdrihhmqeenucffohhmrghinhepghhnuhdrohhrghenucfkphepjeejrddukeefrd
- dvtddvrdejfeenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimhenucev
- lhhushhtvghrufhiiigvpedt
-X-ME-Proxy: <xmx:1MW9XQHALyXIWD2JVogDHrHJZb9wSmo6Buy2QG2IqFl_eloiJqbb_Q>
- <xmx:1MW9XQjsnF0lN3e8F5QG40BaEO304Q8frD-oe7GvK8BuuP7sIuBrZw>
- <xmx:1MW9Xeilnge-FiKtLuyC0ljBZCY3GxGo9uwlpqmr31jaY32xWLkOOA>
- <xmx:1MW9XV9QDjuSx8ywlWHgjRCYz7MVtKWo-M0PKoSdFRk5N-pRYKKjLg>
-Received: from NSJAIL (x4db7ca49.dyn.telefonica.de [77.183.202.73])
- by mail.messagingengine.com (Postfix) with ESMTPA id EF96280060
- for <grub-devel@gnu.org>; Sat,  2 Nov 2019 14:07:15 -0400 (EDT)
-Received: from localhost (10.192.0.11 [10.192.0.11])
- by NSJAIL (OpenSMTPD) with ESMTPSA id 643472db
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sat, 2 Nov 2019 18:07:15 +0000 (UTC)
-From: Patrick Steinhardt <ps@pks.im>
-To: grub-devel@gnu.org
-Cc: Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH 6/6] disk: Implement support for LUKS2
-Date: Sat,  2 Nov 2019 19:06:55 +0100
-Message-Id: <efd1d6d680b317e721133c62d53d44e50449e5fc.1572717208.git.ps@pks.im>
-X-Mailer: git-send-email 2.23.0
-In-Reply-To: <cover.1572717208.git.ps@pks.im>
-References: <cover.1572717208.git.ps@pks.im>
+ (envelope-from <jasonkushmaul@gmail.com>) id 1iR1oQ-0000ZT-OH
+ for grub-devel@gnu.org; Sat, 02 Nov 2019 18:24:04 -0400
+Received: from mail-io1-xd44.google.com ([2607:f8b0:4864:20::d44]:42772)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <jasonkushmaul@gmail.com>)
+ id 1iR1oQ-0000TD-Da
+ for grub-devel@gnu.org; Sat, 02 Nov 2019 18:24:02 -0400
+Received: by mail-io1-xd44.google.com with SMTP id k1so14583874iom.9
+ for <grub-devel@gnu.org>; Sat, 02 Nov 2019 15:24:01 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=S65x7Xv7FSPEhrTSvLnuL4efavO3hDq8WbeLIk6eAlg=;
+ b=jUMDiDNbhPWK896/5OsVQE85qZy/xYR4cYFt6fm5l+W41KyQDQNFtJKXCSlfyOmcqA
+ V+1rpJ6P+tfXQWNI00S2VZPZfEWY0mXfXpiMu3awS64mPPQbcDe8F7bceOcpF5+iwHeW
+ efzPlxqW3ikCurmRPK9EA6go/hxBhpU4S8zSWd6PpmEW2ALz2CtwUx3YGT61VFG6fSoF
+ 6fbxDyIj6XJDKicclg9zW2z7sG0wtj1fgExvbMIheV82EYHKzIysfTTcGQohB3k0/y3q
+ 9aDgXjRspwbcJ4ZiFDYVfRdT83ga6HZI6hgS9byVyX4pfu0eaNASxPkAKmFtEU98vZjQ
+ 33Yg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=S65x7Xv7FSPEhrTSvLnuL4efavO3hDq8WbeLIk6eAlg=;
+ b=ARew/P1p6JCp0bWhK5Q0s5RT8UeTKLuDstMzCl4XkfycKSKiZKYi8FIKz+Oepb6CQF
+ BHmY6FnZE+J2mV8skMxiKwGhgDGWTiRio6+qMwakld0YDLhmp4K5KYJ/GWOJzSZe3Y5R
+ J2NKPbAdU75kHdhrfGUHYk8FQQtOuX/siw9akiIqEjex/bJLY2AjXB6jWkqUFhZk3eOy
+ zXa2S/2qvCxi90X3surszCAswfVOH2Y/Svk8PkRiwJbyMoOQ6ew/I5dSGoaFgucJFL06
+ OO2J654ZGkGBk4M1zEb/+30Xzi15Z/QA4Fbb4EXCoTMfN/EDb2SgY6A+JY/6JaXX1fR2
+ T+NQ==
+X-Gm-Message-State: APjAAAXWg4y+IH2wTkpzuD84ypZ0+FXjLA5TUUkLOmK7NyOsQCWo8fD6
+ 4aWipnibWyKoBlEGK+M5HTOs5BezznMjImcoM7Ex8Fbj
+X-Google-Smtp-Source: APXvYqzzY6TbC92ba95w87iSZaMryqAgtaFfdFseZZhAM8nNE9wYrVyvry0RfFU1i2zMP9LgweNZXtugVWHhJgbYzZ8=
+X-Received: by 2002:a05:6602:258b:: with SMTP id
+ p11mr935108ioo.265.1572733440580; 
+ Sat, 02 Nov 2019 15:24:00 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 64.147.123.21
+References: <CAOvZ_VjWjfKrK_OYk6jMi-zVG0u9FaGXSqs_f=FqY0KaY=riBA@mail.gmail.com>
+ <20190711131727.upwzxfzsisfwq5wh@tomti.i.net-space.pl>
+ <CAOvZ_VitkYiq98CK1-eMm2=AsTMERXOH491NWNdi0ppOK68H8w@mail.gmail.com>
+ <CAOvZ_ViZf2b4nffOXUqRXdvDCoKEWe0ZK6DdOfmYQfrJVgqZbw@mail.gmail.com>
+ <CAOvZ_ViMvX_+jE_CYGZP90KVE18XbN6-aokVU26F0jV0gr7gQQ@mail.gmail.com>
+ <20191015135754.g6nf6366z7spux26@tomti.i.net-space.pl>
+In-Reply-To: <20191015135754.g6nf6366z7spux26@tomti.i.net-space.pl>
+From: Jason Kushmaul <jasonkushmaul@gmail.com>
+Date: Sat, 2 Nov 2019 18:23:49 -0400
+Message-ID: <CAOvZ_ViZtfYQYrSBXXSaRYPw0An+V=AdRJmnEd9A3zCVvEyckw@mail.gmail.com>
+Subject: Re: [PATCH] cryptodisk: add luks_recover_key attempts option
+To: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
+Content-Type: multipart/mixed; boundary="0000000000000d9b2c0596648a59"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2607:f8b0:4864:20::d44
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -81,782 +69,233 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Nov 2019 18:07:26 -0000
+X-List-Received-Date: Sat, 02 Nov 2019 22:24:06 -0000
 
-With cryptsetup 2.0, a new version of LUKS was introduced that breaks
-compatibility with the previous version due to various reasons. GRUB
-currently lacks any support for LUKS2, making it impossible to decrypt
-disks encrypted with that version. This commit implements support for
-this new format.
+--0000000000000d9b2c0596648a59
+Content-Type: text/plain; charset="UTF-8"
 
-Note that LUKS1 and LUKS2 are quite different data formats. While they
-do share the same disk signature in the first few bytes, representation
-of encryption parameters is completely different between both versions.
-While the former version one relied on a single binary header, only,
-LUKS2 uses the binary header only in order to locate the actual metadata
-which is encoded in JSON. Furthermore, the new data format is a lot more
-complex to allow for more flexible setups, like e.g. having multiple
-encrypted segments and other features that weren't previously possible.
-Because of this, it was decided that it doesn't make sense to keep both
-LUKS1 and LUKS2 support in the same module and instead to implement it
-in two different modules "luks" and "luks2".
+Hi Daniel,
 
-The proposed support for LUKS2 is able to make use of the metadata to
-decrypt such disks. Note though that in the current version, only the
-PBKDF2 key derival function is supported. This can mostly attributed to
-the fact that the libgcrypt library currently has no support for either
-Argon2i or Argon2id, which are the remaining KDFs supported by LUKS2. It
-wouldn't have been much of a problem to bundle those algorithms with
-GRUB itself, but it was decided against that in order to keep down the
-number of patches required for initial LUKS2 support. Adding it in the
-future would be trivial, given that the code structure is already in
-place.
+Please see revised patch addressing all of your comments in the
+attached patch file.
 
-Signed-off-by: Patrick Steinhardt <ps@pks.im>
----
- Makefile.util.def           |   1 +
- docs/grub.texi              |   2 +-
- grub-core/Makefile.core.def |   8 +
- grub-core/disk/luks2.c      | 685 ++++++++++++++++++++++++++++++++++++
- 4 files changed, 695 insertions(+), 1 deletion(-)
- create mode 100644 grub-core/disk/luks2.c
+Jason
 
-diff --git a/Makefile.util.def b/Makefile.util.def
-index 969d32f00..300dfcc54 100644
---- a/Makefile.util.def
-+++ b/Makefile.util.def
-@@ -37,6 +37,7 @@ library = {
-   common = grub-core/kern/partition.c;
-   common = grub-core/lib/crypto.c;
-   common = grub-core/disk/luks.c;
-+  common = grub-core/disk/luks2.c;
-   common = grub-core/disk/geli.c;
-   common = grub-core/disk/cryptodisk.c;
-   common = grub-core/disk/AFSplitter.c;
-diff --git a/docs/grub.texi b/docs/grub.texi
-index c25ab7a5f..ee28fd7e1 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -4211,7 +4211,7 @@ is requested interactively. Option @var{device} configures specific grub device
- with specified @var{uuid}; option @option{-a} configures all detected encrypted
- devices; option @option{-b} configures all geli containers that have boot flag set.
- 
--GRUB suports devices encrypted using LUKS and geli. Note that necessary modules (@var{luks} and @var{geli}) have to be loaded manually before this command can
-+GRUB suports devices encrypted using LUKS and geli. Note that necessary modules (@var{luks}, @var{luks2} and @var{geli}) have to be loaded manually before this command can
- be used.
- @end deffn
- 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 5f5cc78b4..bf132ddb9 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1186,6 +1186,14 @@ module = {
-   common = disk/luks.c;
- };
- 
-+module = {
-+  name = luks2;
-+  common = disk/luks2.c;
-+  common = lib/gnulib/base64.c;
-+  cflags = '$(CFLAGS_POSIX) $(CFLAGS_GNULIB)';
-+  cppflags = '-I$(srcdir)/lib/posix_wrap $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB)';
-+};
-+
- module = {
-   name = geli;
-   common = disk/geli.c;
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-new file mode 100644
-index 000000000..8e0fd1d54
---- /dev/null
-+++ b/grub-core/disk/luks2.c
-@@ -0,0 +1,685 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2019  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/cryptodisk.h>
-+#include <grub/types.h>
-+#include <grub/misc.h>
-+#include <grub/mm.h>
-+#include <grub/dl.h>
-+#include <grub/err.h>
-+#include <grub/disk.h>
-+#include <grub/crypto.h>
-+#include <grub/partition.h>
-+#include <grub/i18n.h>
-+#include <grub/jsmn.h>
-+
-+#include <base64.h>
-+
-+#define MAX_PASSPHRASE 256
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+gcry_err_code_t AF_merge (const gcry_md_spec_t * hash, grub_uint8_t * src,
-+			  grub_uint8_t * dst, grub_size_t blocksize,
-+			  grub_size_t blocknumbers);
-+
-+enum grub_luks2_kdf_type
-+{
-+  LUKS2_KDF_TYPE_ARGON2I,
-+  LUKS2_KDF_TYPE_PBKDF2
-+};
-+typedef enum grub_luks2_kdf_type grub_luks2_kdf_type_t;
-+
-+/* On disk LUKS header */
-+struct grub_luks2_header
-+{
-+  char magic[6];
-+#define LUKS_MAGIC_1ST    "LUKS\xBA\xBE"
-+#define LUKS_MAGIC_2ND    "SKUL\xBA\xBE"
-+  grub_uint16_t version;
-+  grub_uint64_t hdr_size;
-+  grub_uint64_t seqid;
-+  char label[48];
-+  char csum_alg[32];
-+  grub_uint8_t salt[64];
-+  char uuid[40];
-+  char subsystem[48];
-+  grub_uint64_t hdr_offset;
-+  char _padding[184];
-+  grub_uint8_t csum[64];
-+  char _padding4096[7*512];
-+} GRUB_PACKED;
-+typedef struct grub_luks2_header grub_luks2_header_t;
-+
-+struct grub_luks2_keyslot
-+{
-+  grub_int64_t key_size;
-+  grub_int64_t priority;
-+  struct
-+  {
-+    const char *encryption;
-+    grub_uint64_t offset;
-+    grub_uint64_t size;
-+    grub_int64_t key_size;
-+  } area;
-+  struct
-+  {
-+    const char *hash;
-+    grub_int64_t stripes;
-+  } af;
-+  struct
-+  {
-+    grub_luks2_kdf_type_t type;
-+    const char *salt;
-+    union
-+    {
-+      struct
-+      {
-+	grub_int64_t time;
-+	grub_int64_t memory;
-+	grub_int64_t cpus;
-+      } argon2i;
-+      struct
-+      {
-+	const char *hash;
-+	grub_int64_t iterations;
-+      } pbkdf2;
-+    } u;
-+  } kdf;
-+};
-+typedef struct grub_luks2_keyslot grub_luks2_keyslot_t;
-+
-+struct grub_luks2_segment
-+{
-+  grub_uint64_t offset;
-+  const char *size;
-+  const char *encryption;
-+  grub_int64_t sector_size;
-+};
-+typedef struct grub_luks2_segment grub_luks2_segment_t;
-+
-+struct grub_luks2_digest
-+{
-+  /* Both keyslots and segments are interpreted as bitfields here */
-+  grub_uint64_t keyslots;
-+  grub_uint64_t segments;
-+  const char *salt;
-+  const char *digest;
-+  const char *hash;
-+  grub_int64_t iterations;
-+};
-+typedef struct grub_luks2_digest grub_luks2_digest_t;
-+
-+static grub_err_t
-+luks2_parse_keyslot (grub_luks2_keyslot_t *out, char *json, const jsmntok_t *keyslot)
-+{
-+  const jsmntok_t *area, *af, *kdf;
-+  const char *type;
-+
-+  if (keyslot->type != JSMN_OBJECT)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot type");
-+
-+  if (jsmn_get_string (&type, json, keyslot, "type"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing or invalid keyslot");
-+  else if (grub_strcmp (type, "luks2"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported keyslot type %s", type);
-+  else if (jsmn_get_int64 (&out->key_size, json, keyslot, "key_size"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing keyslot information");
-+  if (jsmn_get_int64 (&out->priority, json, keyslot, "priority"))
-+    out->priority = 1;
-+
-+  if (jsmn_get_object (&area, json, keyslot, "area") ||
-+      jsmn_get_string (&type, json, area, "type"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing or invalid key area");
-+  else if (grub_strcmp (type, "raw"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported key area type: %s", type);
-+  else if (jsmn_get_uint64 (&out->area.offset, json, area, "offset") ||
-+      jsmn_get_uint64 (&out->area.size, json, area, "size") ||
-+      jsmn_get_string (&out->area.encryption, json, area, "encryption") ||
-+      jsmn_get_int64 (&out->area.key_size, json, area, "key_size"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing key area information");
-+
-+  if (jsmn_get_object (&kdf, json, keyslot, "kdf") ||
-+      jsmn_get_string (&type, json, kdf, "type") ||
-+      jsmn_get_string (&out->kdf.salt, json, kdf, "salt"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing or invalid KDF");
-+  else if (!grub_strcmp (type, "argon2i") || !grub_strcmp (type, "argon2id"))
-+    {
-+      out->kdf.type = LUKS2_KDF_TYPE_ARGON2I;
-+      if (jsmn_get_int64 (&out->kdf.u.argon2i.time, json, kdf, "time") ||
-+	  jsmn_get_int64 (&out->kdf.u.argon2i.memory, json, kdf, "memory") ||
-+	  jsmn_get_int64 (&out->kdf.u.argon2i.cpus, json, kdf, "cpus"))
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing Argon2i parameters");
-+    }
-+  else if (!grub_strcmp (type, "pbkdf2"))
-+    {
-+      out->kdf.type = LUKS2_KDF_TYPE_PBKDF2;
-+      if (jsmn_get_string (&out->kdf.u.pbkdf2.hash, json, kdf, "hash") ||
-+	  jsmn_get_int64 (&out->kdf.u.pbkdf2.iterations, json, kdf, "iterations"))
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing PBKDF2 parameters");
-+    }
-+  else
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported KDF type %s", type);
-+
-+  if (jsmn_get_object (&af, json, keyslot, "af") ||
-+      jsmn_get_string (&type, json, af, "type"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "missing or invalid area");
-+  if (grub_strcmp (type, "luks1"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported AF type %s", type);
-+  if (
-+      jsmn_get_int64 (&out->af.stripes, json, af, "stripes") ||
-+      jsmn_get_string (&out->af.hash, json, af, "hash"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing AF parameters");
-+
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+luks2_parse_segment (grub_luks2_segment_t *out, char *json, const jsmntok_t *segment)
-+{
-+  const char *type;
-+
-+  if (segment->type != JSMN_OBJECT || jsmn_get_string (&type, json, segment, "type"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid segment type");
-+  else if (grub_strcmp (type, "crypt"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported segment type %s", type);
-+
-+  if (jsmn_get_uint64 (&out->offset, json, segment, "offset") ||
-+      jsmn_get_string (&out->size, json, segment, "size") ||
-+      jsmn_get_string (&out->encryption, json, segment, "encryption") ||
-+      jsmn_get_int64 (&out->sector_size, json, segment, "sector_size"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing segment parameters", type);
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+luks2_parse_digest (grub_luks2_digest_t *out, char *json, const jsmntok_t *digest)
-+{
-+  const jsmntok_t *segments, *keyslots, *o;
-+  const char *type;
-+  unsigned bit;
-+  int i;
-+
-+  if (digest->type != JSMN_OBJECT || jsmn_get_string (&type, json, digest, "type"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest type");
-+  else if (grub_strcmp (type, "pbkdf2"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported digest type %s", type);
-+
-+  if (jsmn_get_object (&segments, json, digest, "segments") ||
-+      jsmn_get_object (&keyslots, json, digest, "keyslots") ||
-+      jsmn_get_string (&out->salt, json, digest, "salt") ||
-+      jsmn_get_string (&out->digest, json, digest, "digest") ||
-+      jsmn_get_string (&out->hash, json, digest, "hash") ||
-+      jsmn_get_int64 (&out->iterations, json, digest, "iterations"))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing digest parameters");
-+
-+  if (segments->type != JSMN_ARRAY)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+		       "Digest references no segments", type);
-+  if (keyslots->type != JSMN_ARRAY)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+		       "Digest references no keyslots", type);
-+
-+  for (i = 0; i < segments->size; i++)
-+    {
-+      o = segments + i + 1;
-+      if (o->type != JSMN_STRING)
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid segment");
-+
-+      json[o->end] = '\0';
-+      bit = grub_strtoul (json + o->start, NULL, 10);
-+      if (bit > 63)
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+			   "Digest's segment reference is too big");
-+
-+      out->segments |= (1 << bit);
-+    }
-+
-+  for (i = 0; i < keyslots->size; i++)
-+    {
-+      o = keyslots + i + 1;
-+      if (o->type != JSMN_STRING)
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot");
-+
-+      json[o->end] = '\0';
-+      bit = grub_strtoul (json + o->start, NULL, 10);
-+      if (bit > 63)
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+			   "Digest's keyslot reference is too big");
-+
-+      out->keyslots |= (1 << bit);
-+    }
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_segment_t *s,
-+		   char *json, const jsmntok_t *root, int i)
-+{
-+  const jsmntok_t *keyslots, *keyslot, *digests, *digest, *segments, *segment;
-+  grub_uint64_t keyslot_number, segment_number;
-+  int j;
-+
-+  /* Get nth keyslot */
-+  if (jsmn_get_object (&keyslots, json, root, "keyslots") ||
-+      jsmn_get_child (&keyslot, keyslots, i) ||
-+      jsmn_get_uint64(&keyslot_number, json, keyslot, NULL) ||
-+      luks2_parse_keyslot (k, json, keyslot + 1))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse keyslot %d", i);
-+
-+  /* Get digest that matches the keyslot. */
-+  if (jsmn_get_object (&digests, json, root, "digests") || !digests->size)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get digests");
-+  for (j = 0; j < digests->size; j++) {
-+      if (jsmn_get_child (&digest, digests, i) ||
-+          luks2_parse_digest (d, json, digest + 1))
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %d", i);
-+
-+      if ((d->keyslots & (1 << keyslot_number)))
-+	break;
-+  }
-+  if (j == digests->size)
-+      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot %d");
-+
-+  /* Get segment that matches the digest. */
-+  if (jsmn_get_object (&segments, json, root, "segments") || !segments->size)
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get segments");
-+  for (j = 0; j < segments->size; j++) {
-+      if (jsmn_get_child (&segment, segments, i) ||
-+	  jsmn_get_uint64(&segment_number, json, segment, NULL) ||
-+          luks2_parse_segment (s, json, segment + 1))
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %d", i);
-+
-+      if ((d->segments & (1 << segment_number)))
-+	break;
-+  }
-+  if (j == segments->size)
-+    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %d");
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+/* Determine whether to use primary or secondary header */
-+static grub_err_t
-+luks2_read_header (grub_disk_t disk, grub_luks2_header_t *outhdr)
-+{
-+  grub_luks2_header_t primary, secondary, *header = &primary;
-+  grub_err_t err;
-+
-+  /* Read the primary LUKS header. */
-+  err = grub_disk_read (disk, 0, 0, sizeof (primary), &primary);
-+  if (err)
-+    return err;
-+
-+  /* Look for LUKS magic sequence.  */
-+  if (grub_memcmp (primary.magic, LUKS_MAGIC_1ST, sizeof (primary.magic))
-+      || grub_be_to_cpu16 (primary.version) != 2)
-+    return GRUB_ERR_BAD_SIGNATURE;
-+
-+  /* Read the secondary header. */
-+  err = grub_disk_read (disk, 0, grub_be_to_cpu64 (primary.hdr_size), sizeof (secondary), &secondary);
-+  if (err)
-+    return err;
-+
-+  /* Look for LUKS magic sequence.  */
-+  if (grub_memcmp (secondary.magic, LUKS_MAGIC_2ND, sizeof (secondary.magic))
-+      || grub_be_to_cpu16 (secondary.version) != 2)
-+    return GRUB_ERR_BAD_SIGNATURE;
-+
-+  if (grub_be_to_cpu64 (primary.seqid) < grub_be_to_cpu64 (secondary.seqid))
-+      header = &secondary;
-+  grub_memcpy (outhdr, header, sizeof (*header));
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_cryptodisk_t
-+luks2_scan (grub_disk_t disk, const char *check_uuid, int check_boot)
-+{
-+  grub_cryptodisk_t cryptodisk;
-+  grub_luks2_header_t header;
-+  grub_err_t err;
-+
-+  if (check_boot)
-+    return NULL;
-+
-+  err = luks2_read_header (disk, &header);
-+  if (err)
-+    {
-+      grub_errno = GRUB_ERR_NONE;
-+      return NULL;
-+    }
-+
-+  if (check_uuid && grub_strcasecmp (check_uuid, header.uuid) != 0)
-+    return NULL;
-+
-+  cryptodisk = grub_zalloc (sizeof (*cryptodisk));
-+  if (!cryptodisk)
-+    return NULL;
-+  COMPILE_TIME_ASSERT (sizeof (cryptodisk->uuid) >= sizeof (header.uuid));
-+  grub_memcpy (cryptodisk->uuid, header.uuid, sizeof (header.uuid));
-+  cryptodisk->modname = "luks2";
-+  return cryptodisk;
-+}
-+
-+static grub_err_t
-+luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
-+		  grub_size_t candidate_key_len)
-+{
-+  grub_uint8_t candidate_digest[GRUB_CRYPTODISK_MAX_KEYLEN];
-+  grub_uint8_t digest[GRUB_CRYPTODISK_MAX_KEYLEN], salt[GRUB_CRYPTODISK_MAX_KEYLEN];
-+  grub_size_t saltlen = sizeof (salt), digestlen = sizeof (digest);
-+  const gcry_md_spec_t *hash;
-+  gcry_err_code_t gcry_err;
-+
-+  /* Decdoe both digest and salt */
-+  if (!base64_decode(d->digest, grub_strlen (d->digest), (char *)digest, &digestlen))
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest");
-+  if (!base64_decode(d->salt, grub_strlen (d->salt), (char *)salt, &saltlen))
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest salt");
-+
-+  /* Configure the hash used for the digest. */
-+  hash = grub_crypto_lookup_md_by_name (d->hash);
-+  if (!hash)
-+      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "Couldn't load %s hash", d->hash);
-+
-+  /* Calculate the candidate key's digest */
-+  gcry_err = grub_crypto_pbkdf2 (hash,
-+				 candidate_key, candidate_key_len,
-+				 salt, saltlen,
-+				 d->iterations,
-+				 candidate_digest, digestlen);
-+  if (gcry_err)
-+      return grub_crypto_gcry_error (gcry_err);
-+
-+  if (grub_memcmp (candidate_digest, digest, digestlen) != 0)
-+      return grub_error (GRUB_ERR_ACCESS_DENIED, "Mismatching digests");
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+luks2_decrypt_key (grub_uint8_t *out_key,
-+		   grub_disk_t disk, grub_cryptodisk_t crypt,
-+		   grub_luks2_keyslot_t *k,
-+		   const grub_uint8_t *passphrase, grub_size_t passphraselen)
-+{
-+  grub_uint8_t area_key[GRUB_CRYPTODISK_MAX_KEYLEN];
-+  grub_uint8_t salt[GRUB_CRYPTODISK_MAX_KEYLEN];
-+  grub_uint8_t *split_key = NULL;
-+  grub_size_t saltlen = sizeof (salt);
-+  char cipher[32], *p;;
-+  const gcry_md_spec_t *hash;
-+  gcry_err_code_t gcry_err;
-+  grub_err_t err;
-+
-+  if (!base64_decode(k->kdf.salt, grub_strlen (k->kdf.salt),
-+		     (char *)salt, &saltlen))
-+    {
-+      err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot salt");
-+      goto err;
-+    }
-+
-+  /* Calculate the binary area key of the user supplied passphrase. */
-+  switch (k->kdf.type)
-+    {
-+      case LUKS2_KDF_TYPE_ARGON2I:
-+	err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Argon2 not supported");
-+	goto err;
-+      case LUKS2_KDF_TYPE_PBKDF2:
-+	hash = grub_crypto_lookup_md_by_name (k->kdf.u.pbkdf2.hash);
-+	if (!hash)
-+	  {
-+	    err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "Couldn't load %s hash",
-+			      k->kdf.u.pbkdf2.hash);
-+	    goto err;
-+	  }
-+
-+	gcry_err = grub_crypto_pbkdf2 (hash, (grub_uint8_t *) passphrase,
-+				       passphraselen,
-+				       salt, saltlen,
-+				       k->kdf.u.pbkdf2.iterations,
-+				       area_key, k->area.key_size);
-+	if (gcry_err)
-+	  {
-+	    err = grub_crypto_gcry_error (gcry_err);
-+	    goto err;
-+	  }
-+
-+	break;
-+    }
-+
-+  /* Set up disk encryption parameters for the key area */
-+  grub_strncpy (cipher, k->area.encryption, sizeof(cipher));
-+  p = grub_memchr (cipher, '-', grub_strlen (cipher));
-+  if (!p)
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid encryption");
-+  *p = '\0';
-+
-+  err = grub_cryptodisk_setcipher (crypt, cipher, p + 1);
-+  if (err)
-+      return err;
-+
-+  gcry_err = grub_cryptodisk_setkey (crypt, area_key, k->area.key_size);
-+  if (gcry_err)
-+    {
-+      err = grub_crypto_gcry_error (gcry_err);
-+      goto err;
-+    }
-+
-+ /* Read and decrypt the binary key area with the area key. */
-+  split_key = grub_malloc (k->area.size);
-+  if (!split_key)
-+    {
-+      err = grub_errno;
-+      goto err;
-+    }
-+
-+  grub_errno = GRUB_ERR_NONE;
-+  err = grub_disk_read (disk, 0, k->area.offset, k->area.size, split_key);
-+  if (err)
-+    {
-+      grub_dprintf ("luks2", "Read error: %s\n", grub_errmsg);
-+      goto err;
-+    }
-+
-+  gcry_err = grub_cryptodisk_decrypt (crypt, split_key, k->area.size, 0);
-+  if (gcry_err)
-+    {
-+      err = grub_crypto_gcry_error (gcry_err);
-+      goto err;
-+    }
-+
-+  /* Configure the hash used for anti-forensic merging. */
-+  hash = grub_crypto_lookup_md_by_name (k->af.hash);
-+  if (!hash)
-+    {
-+      err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "Couldn't load %s hash",
-+			k->af.hash);
-+      goto err;
-+    }
-+
-+  /* Merge the decrypted key material to get the candidate master key. */
-+  gcry_err = AF_merge (hash, split_key, out_key, k->key_size, k->af.stripes);
-+  if (gcry_err)
-+    {
-+      err = grub_crypto_gcry_error (gcry_err);
-+      goto err;
-+    }
-+
-+  grub_dprintf ("luks2", "Candidate key recovered\n");
-+
-+err:
-+  grub_free (split_key);
-+  return err;
-+}
-+
-+static grub_err_t
-+luks2_recover_key (grub_disk_t disk,
-+		   grub_cryptodisk_t crypt)
-+{
-+  grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
-+  char passphrase[MAX_PASSPHRASE], cipher[32];
-+  char *json = NULL, *part = NULL, *ptr;
-+  grub_luks2_header_t header;
-+  grub_luks2_keyslot_t keyslot;
-+  grub_luks2_digest_t digest;
-+  grub_luks2_segment_t segment;
-+  grub_size_t candidate_key_len = 0;
-+  gcry_err_code_t gcry_err;
-+  const jsmntok_t *keyslots;
-+  jsmntok_t tokens[512];
-+  jsmn_parser parser;
-+  grub_err_t err;
-+  int i;
-+
-+  err = luks2_read_header (disk, &header);
-+  if (err)
-+    return err;
-+
-+  json = grub_zalloc (grub_be_to_cpu64 (header.hdr_size) - sizeof (header));
-+  if (!json)
-+      return GRUB_ERR_OUT_OF_MEMORY;
-+
-+  /* Read the JSON area. */
-+  err = grub_disk_read (disk, 0, grub_be_to_cpu64 (header.hdr_offset) + sizeof (header),
-+			grub_be_to_cpu64 (header.hdr_size) - sizeof (header), json);
-+  if (err)
-+      goto err;
-+
-+  ptr = grub_memchr(json, 0, grub_be_to_cpu64 (header.hdr_size) - sizeof (header));
-+  if (!ptr)
-+    goto err;
-+
-+  jsmn_init(&parser);
-+  if (jsmn_parse (&parser, json, grub_be_to_cpu64 (header.hdr_size), tokens, ARRAY_SIZE(tokens)) < 0)
-+    {
-+      err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid LUKS2 JSON header");
-+      goto err;
-+    }
-+
-+  /* Get the passphrase from the user. */
-+  if (disk->partition)
-+    part = grub_partition_get_name (disk->partition);
-+  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), disk->name,
-+		disk->partition ? "," : "", part ? : "",
-+		crypt->uuid);
-+  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-+    {
-+      err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
-+      goto err;
-+    }
-+
-+  err = jsmn_get_object (&keyslots, json, &tokens[0], "keyslots");
-+  if (err)
-+      goto err;
-+
-+  /* Try all keyslot */
-+  for (i = 0; i < keyslots->size; i++)
-+    {
-+      err = luks2_get_keyslot(&keyslot, &digest, &segment, json, tokens, i);
-+      if (err)
-+	goto err;
-+
-+      if (keyslot.priority == 0)
-+	{
-+	  grub_dprintf ("luks2", "Ignoring keyslot %d due to priority\n", i);
-+	  continue;
-+        }
-+
-+      grub_dprintf ("luks2", "Trying keyslot %d\n", i);
-+
-+      /* Set up disk according to keyslot's segment. */
-+      crypt->offset = segment.offset / segment.sector_size;
-+      crypt->log_sector_size = sizeof (unsigned int) * 8
-+		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
-+      if (grub_strcmp (segment.size, "dynamic") == 0)
-+	crypt->total_length = grub_disk_get_size (disk) - crypt->offset;
-+      else
-+	crypt->total_length = grub_strtoull(segment.size, NULL, 10);
-+
-+      err = luks2_decrypt_key (candidate_key, disk, crypt, &keyslot,
-+			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
-+      if (err)
-+	{
-+	  grub_dprintf ("luks2", "Decryption with keyslot %d failed", i);
-+	  continue;
-+	}
-+
-+      err = luks2_verify_key (&digest, candidate_key, keyslot.key_size);
-+      if (err)
-+	{
-+	  grub_dprintf ("luks2", "Could not open keyslot %d\n", i);
-+	  continue;
-+	}
-+
-+      /* TRANSLATORS: It's a cryptographic key slot: one element of an array
-+	 where each element is either empty or holds a key. */
-+      grub_printf_ (N_("Slot %d opened\n"), i);
-+
-+      candidate_key_len = keyslot.key_size;
-+      break;
-+    }
-+  if (candidate_key_len == 0)
-+    {
-+      err = grub_error (GRUB_ERR_ACCESS_DENIED, "Invalid passphrase");
-+      goto err;
-+    }
-+
-+  /* Set up disk cipher. */
-+  grub_strncpy (cipher, segment.encryption, sizeof(cipher));
-+  ptr = grub_memchr (cipher, '-', grub_strlen (cipher));
-+  if (!ptr)
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid encryption");
-+  *ptr = '\0';
-+
-+  err = grub_cryptodisk_setcipher (crypt, cipher, ptr + 1);
-+  if (err)
-+      goto err;
-+
-+  /* Set the master key. */
-+  gcry_err = grub_cryptodisk_setkey (crypt, candidate_key, candidate_key_len);
-+  if (gcry_err)
-+    {
-+      err = grub_crypto_gcry_error (gcry_err);
-+      goto err;
-+    }
-+
-+err:
-+  grub_free (part);
-+  grub_free (json);
-+  return err;
-+}
-+
-+static struct grub_cryptodisk_dev luks2_crypto = {
-+  .scan = luks2_scan,
-+  .recover_key = luks2_recover_key
-+};
-+
-+GRUB_MOD_INIT (luks2)
-+{
-+  grub_cryptodisk_dev_register (&luks2_crypto);
-+}
-+
-+GRUB_MOD_FINI (luks2)
-+{
-+  grub_cryptodisk_dev_unregister (&luks2_crypto);
-+}
--- 
-2.23.0
+--0000000000000d9b2c0596648a59
+Content-Type: text/x-patch; charset="US-ASCII"; 
+	name="0001-cryptodisk-add-luks_recover_key-attempts-option.patch"
+Content-Disposition: attachment; 
+	filename="0001-cryptodisk-add-luks_recover_key-attempts-option.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <f_k2i4mz1h0>
+X-Attachment-Id: f_k2i4mz1h0
 
+RnJvbSA3YTJiODQ1ZjQyMWQ4NjA1ZTEzOWIyYTdlNDFjMmQ3NzIyYzk2OWMzIE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiAiSmFzb24gSi4gS3VzaG1hdWwiIDxqYXNvbmt1c2htYXVsQGdt
+YWlsLmNvbT4KRGF0ZTogU2F0LCAyMCBKdWwgMjAxOSAxNzowMzowMSAtMDQwMApTdWJqZWN0OiBb
+UEFUQ0hdIGNyeXB0b2Rpc2s6IGFkZCBsdWtzX3JlY292ZXJfa2V5IGF0dGVtcHRzIG9wdGlvbgoK
+VGhvc2Ugd2l0aCBtb3RvciBpbXBhaXJtZW50cyBoYXZlIGEgYmFycmllciBwcmV2ZW50aW5nCnRo
+ZW0gZnJvbSBlbmpveWluZyBMVUtTIGZ1bGwgZGlzayBlbmNyeXB0aW9uIHdpdGgKc3Ryb25nIHBh
+c3NwaHJhc2VzIGR1ZSB0byBubyByZXRyeSBiZWhhdmlvci4KClRoaXMgcGF0Y2ggYWRkcyBhbiBh
+Y2Nlc3NpYmlsaXR5IGNvbmZpZ3VyYXRpb24gd2hlcmUKb25lIG1heSBjb25maWd1cmUgYW4gYXJi
+aXRyYXJ5IG51bWJlciBvZiBhdHRlbXB0cwp2aWEgdGhlICItdCIgb3B0aW9uLgoKRXhpc3Rpbmcg
+dXNlcnMgd2lsbCBvYnNlcnZlIHRoZSBvcmlnaW5hbCBiZWhhdmlvcgp3aXRoIGEgZGVmYXVsdCBv
+ZiAxIGF0dGVtcHQuCgpTaWduZWQtb2ZmLWJ5OiBKYXNvbiBKLiBLdXNobWF1bCA8amFzb25rdXNo
+bWF1bEBnbWFpbC5jb20+Ci0tLQogZG9jcy9ncnViLnRleGkgICAgICAgICAgICAgICAgICAgfCAg
+OSArKysrKystLQogZ3J1Yi1jb3JlL2Rpc2svY3J5cHRvZGlzay5jICAgICAgfCAxNSArKysrKysr
+KysrLS0KIGdydWItY29yZS9kaXNrL2x1a3MuYyAgICAgICAgICAgIHwgMzkgKysrKysrKysrKysr
+KysrKysrKysrKysrKystLS0tLS0KIGdydWItY29yZS9vc2RlcC9hcm9zL2NvbmZpZy5jICAgIHwg
+IDQgKysrKwogZ3J1Yi1jb3JlL29zZGVwL3VuaXgvY29uZmlnLmMgICAgfCAgOSArKysrKystLQog
+Z3J1Yi1jb3JlL29zZGVwL3dpbmRvd3MvY29uZmlnLmMgfCAgNCArKysrCiBpbmNsdWRlL2dydWIv
+ZW11L2NvbmZpZy5oICAgICAgICB8ICAxICsKIHV0aWwvY29uZmlnLmMgICAgICAgICAgICAgICAg
+ICAgIHwgMTggKysrKysrKysrKysrKysrCiB1dGlsL2dydWItaW5zdGFsbC5jICAgICAgICAgICAg
+ICB8IDEyICsrKysrLS0tLS0KIDkgZmlsZXMgY2hhbmdlZCwgOTIgaW5zZXJ0aW9ucygrKSwgMTkg
+ZGVsZXRpb25zKC0pCgpkaWZmIC0tZ2l0IGEvZG9jcy9ncnViLnRleGkgYi9kb2NzL2dydWIudGV4
+aQppbmRleCAzZDUwYjE2YmEuLjllNmQ3YWQ0ZSAxMDA2NDQKLS0tIGEvZG9jcy9ncnViLnRleGkK
+KysrIGIvZG9jcy9ncnViLnRleGkKQEAgLTE1MDgsNiArMTUwOCwxMCBAQCBjaGVjayBmb3IgZW5j
+cnlwdGVkIGRpc2tzIGFuZCBnZW5lcmF0ZSBhZGRpdGlvbmFsIGNvbW1hbmRzIG5lZWRlZCB0byBh
+Y2Nlc3MKIHRoZW0gZHVyaW5nIGJvb3QuICBOb3RlIHRoYXQgaW4gdGhpcyBjYXNlIHVuYXR0ZW5k
+ZWQgYm9vdCBpcyBub3QgcG9zc2libGUKIGJlY2F1c2UgR1JVQiB3aWxsIHdhaXQgZm9yIHBhc3Nw
+aHJhc2UgdG8gdW5sb2NrIGVuY3J5cHRlZCBjb250YWluZXIuCiAKK0BpdGVtIEdSVUJfQ1JZUFRP
+RElTS19BVFRFTVBUUworSWYgbm90IHByZXNlbnQgb3IgemVybyB0aGUgZGVmYXVsdCBpcyAxLiBD
+dXJyZW50bHkgb25seSBMVUtTCitjcnlwdG9kaXNrcyBzdXBwb3J0IHRoYXQgb3B0aW9uLgorCiBA
+aXRlbSBHUlVCX0lOSVRfVFVORQogUGxheSBhIHR1bmUgb24gdGhlIHNwZWFrZXIgd2hlbiBHUlVC
+IHN0YXJ0cy4gIFRoaXMgaXMgcGFydGljdWxhcmx5IHVzZWZ1bAogZm9yIHVzZXJzIHVuYWJsZSB0
+byBzZWUgdGhlIHNjcmVlbi4gIFRoZSB2YWx1ZSBvZiB0aGlzIG9wdGlvbiBpcyBwYXNzZWQKQEAg
+LTQxOTUsMTIgKzQxOTksMTMgQEAgQWxpYXMgZm9yIEBjb2Rle2hhc2hzdW0gLS1oYXNoIGNyYzMy
+IGFyZyBAZG90c3t9fS4gU2VlIGNvbW1hbmQgQGNvbW1hbmR7aGFzaHN1bX0KIEBub2RlIGNyeXB0
+b21vdW50CiBAc3Vic2VjdGlvbiBjcnlwdG9tb3VudAogCi1AZGVmZm4gQ29tbWFuZCBjcnlwdG9t
+b3VudCBkZXZpY2V8QG9wdGlvbnstdX0gdXVpZHxAb3B0aW9uey1hfXxAb3B0aW9uey1ifQorQGRl
+ZmZuIENvbW1hbmQgY3J5cHRvbW91bnQgW0BvcHRpb257LXR9IHRyaWVzXSBkZXZpY2V8QG9wdGlv
+bnstdX0gdXVpZHxAb3B0aW9uey1hfXxAb3B0aW9uey1ifQogU2V0dXAgYWNjZXNzIHRvIGVuY3J5
+cHRlZCBkZXZpY2UuIElmIG5lY2Vzc2FyeSwgcGFzc3BocmFzZQogaXMgcmVxdWVzdGVkIGludGVy
+YWN0aXZlbHkuIE9wdGlvbiBAdmFye2RldmljZX0gY29uZmlndXJlcyBzcGVjaWZpYyBncnViIGRl
+dmljZQogKEBweHJlZntOYW1pbmcgY29udmVudGlvbn0pOyBvcHRpb24gQG9wdGlvbnstdX0gQHZh
+cnt1dWlkfSBjb25maWd1cmVzIGRldmljZQogd2l0aCBzcGVjaWZpZWQgQHZhcnt1dWlkfTsgb3B0
+aW9uIEBvcHRpb257LWF9IGNvbmZpZ3VyZXMgYWxsIGRldGVjdGVkIGVuY3J5cHRlZAotZGV2aWNl
+czsgb3B0aW9uIEBvcHRpb257LWJ9IGNvbmZpZ3VyZXMgYWxsIGdlbGkgY29udGFpbmVycyB0aGF0
+IGhhdmUgYm9vdCBmbGFnIHNldC4KK2RldmljZXM7IG9wdGlvbiBAb3B0aW9uey1ifSBjb25maWd1
+cmVzIGFsbCBnZWxpIGNvbnRhaW5lcnMgdGhhdCBoYXZlIGJvb3QgZmxhZyBzZXQ7CitvcHRpb24g
+QG9wdGlvbnstdH0sIExVS1Mgb25seSwgY29uZmlndXJlcyBwYXNzcGhyYXNlIHJldHJ5IGF0dGVt
+cHRzLCBkZWZhdWx0aW5nIHRvIDEuCiAKIEdSVUIgc3Vwb3J0cyBkZXZpY2VzIGVuY3J5cHRlZCB1
+c2luZyBMVUtTIGFuZCBnZWxpLiBOb3RlIHRoYXQgbmVjZXNzYXJ5IG1vZHVsZXMgKEB2YXJ7bHVr
+c30gYW5kIEB2YXJ7Z2VsaX0pIGhhdmUgdG8gYmUgbG9hZGVkIG1hbnVhbGx5IGJlZm9yZSB0aGlz
+IGNvbW1hbmQgY2FuCiBiZSB1c2VkLgpkaWZmIC0tZ2l0IGEvZ3J1Yi1jb3JlL2Rpc2svY3J5cHRv
+ZGlzay5jIGIvZ3J1Yi1jb3JlL2Rpc2svY3J5cHRvZGlzay5jCmluZGV4IDUwMzc3NjhmYy4uMmYz
+ZTBlODUxIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvZGlzay9jcnlwdG9kaXNrLmMKKysrIGIvZ3J1
+Yi1jb3JlL2Rpc2svY3J5cHRvZGlzay5jCkBAIC0zMyw2ICszMyw3IEBACiAKIEdSVUJfTU9EX0xJ
+Q0VOU0UgKCJHUEx2MysiKTsKIAordW5zaWduZWQgbG9uZyBtYXhfYXR0ZW1wdHM7CiBncnViX2Ny
+eXB0b2Rpc2tfZGV2X3QgZ3J1Yl9jcnlwdG9kaXNrX2xpc3Q7CiAKIHN0YXRpYyBjb25zdCBzdHJ1
+Y3QgZ3J1Yl9hcmdfb3B0aW9uIG9wdGlvbnNbXSA9CkBAIC00MSw2ICs0Miw3IEBAIHN0YXRpYyBj
+b25zdCBzdHJ1Y3QgZ3J1Yl9hcmdfb3B0aW9uIG9wdGlvbnNbXSA9CiAgICAgLyogVFJBTlNMQVRP
+UlM6IEl0J3Mgc3RpbGwgcmVzdHJpY3RlZCB0byBjcnlwdG9kaXNrcyBvbmx5LiAgKi8KICAgICB7
+ImFsbCIsICdhJywgMCwgTl8oIk1vdW50IGFsbC4iKSwgMCwgMH0sCiAgICAgeyJib290IiwgJ2In
+LCAwLCBOXygiTW91bnQgYWxsIHZvbHVtZXMgd2l0aCBgYm9vdCcgZmxhZyBzZXQuIiksIDAsIDB9
+LAorICAgIHsidHJpZXMiLCAndCcsIDAsIE5fKCJNYXggcGFzc3BocmFzZSBhdHRlbXB0cy4iKSwg
+MCwgR1JVQl9LRVlfQVJHfSwKICAgICB7MCwgMCwgMCwgMCwgMCwgMH0KICAgfTsKIApAQCAtOTM0
+LDYgKzkzNiwxNSBAQCBncnViX2NtZF9jcnlwdG9tb3VudCAoZ3J1Yl9leHRjbWRfY29udGV4dF90
+IGN0eHQsIGludCBhcmdjLCBjaGFyICoqYXJncykKICAgaWYgKGFyZ2MgPCAxICYmICFzdGF0ZVsx
+XS5zZXQgJiYgIXN0YXRlWzJdLnNldCkKICAgICByZXR1cm4gZ3J1Yl9lcnJvciAoR1JVQl9FUlJf
+QkFEX0FSR1VNRU5ULCAiZGV2aWNlIG5hbWUgcmVxdWlyZWQiKTsKIAorICAvKiBEZWZhdWx0IHRv
+IG9yaWdpbmFsIGJlaGF2aW9yIG9mIDEgYXR0ZW1wdCAqLworICBtYXhfYXR0ZW1wdHMgPSAxOwor
+ICBpZiAoc3RhdGVbM10uc2V0KQorICAgIHsKKyAgICAgIGlmIChzdGF0ZVszXS5hcmcpCisJbWF4
+X2F0dGVtcHRzID0gZ3J1Yl9zdHJ0b3VsIChzdGF0ZVszXS5hcmcsIE5VTEwsIDEwKTsKKyAgICB9
+CisgIG1heF9hdHRlbXB0cyA9IG1heF9hdHRlbXB0cyA/IG1heF9hdHRlbXB0cyA6IDE7CisKICAg
+aGF2ZV9pdCA9IDA7CiAgIGlmIChzdGF0ZVswXS5zZXQpCiAgICAgewpAQCAtMTE0MSw4ICsxMTUy
+LDggQEAgR1JVQl9NT0RfSU5JVCAoY3J5cHRvZGlzaykKIHsKICAgZ3J1Yl9kaXNrX2Rldl9yZWdp
+c3RlciAoJmdydWJfY3J5cHRvZGlza19kZXYpOwogICBjbWQgPSBncnViX3JlZ2lzdGVyX2V4dGNt
+ZCAoImNyeXB0b21vdW50IiwgZ3J1Yl9jbWRfY3J5cHRvbW91bnQsIDAsCi0JCQkgICAgICBOXygi
+U09VUkNFfC11IFVVSUR8LWF8LWIiKSwKLQkJCSAgICAgIE5fKCJNb3VudCBhIGNyeXB0byBkZXZp
+Y2UuIiksIG9wdGlvbnMpOworICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgTl8oIlNPVVJD
+RXwtdSBVVUlEfC1hfC1iIFstdCBUUklFU10iKSwKKyAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgIE5fKCJNb3VudCBhIGNyeXB0byBkZXZpY2UuIiksIG9wdGlvbnMpOwogICBncnViX3Byb2Nm
+c19yZWdpc3RlciAoImx1a3Nfc2NyaXB0IiwgJmx1a3Nfc2NyaXB0KTsKIH0KIApkaWZmIC0tZ2l0
+IGEvZ3J1Yi1jb3JlL2Rpc2svbHVrcy5jIGIvZ3J1Yi1jb3JlL2Rpc2svbHVrcy5jCmluZGV4IDg2
+YzUwYzYxMi4uNjBkNmRjNzZiIDEwMDY0NAotLS0gYS9ncnViLWNvcmUvZGlzay9sdWtzLmMKKysr
+IGIvZ3J1Yi1jb3JlL2Rpc2svbHVrcy5jCkBAIC0zMyw2ICszMyw4IEBAIEdSVUJfTU9EX0xJQ0VO
+U0UgKCJHUEx2MysiKTsKIAogI2RlZmluZSBMVUtTX0tFWV9FTkFCTEVEICAweDAwQUM3MUYzCiAK
+K2V4dGVybiB1bnNpZ25lZCBsb25nIG1heF9hdHRlbXB0czsKKwogLyogT24gZGlzayBMVUtTIGhl
+YWRlciAqLwogc3RydWN0IGdydWJfbHVrc19waGRyCiB7CkBAIC0zMDgsMTAgKzMxMCwxMCBAQCBj
+b25maWd1cmVfY2lwaGVycyAoZ3J1Yl9kaXNrX3QgZGlzaywgY29uc3QgY2hhciAqY2hlY2tfdXVp
+ZCwKIH0KIAogc3RhdGljIGdydWJfZXJyX3QKLWx1a3NfcmVjb3Zlcl9rZXkgKGdydWJfZGlza190
+IHNvdXJjZSwKLQkJICBncnViX2NyeXB0b2Rpc2tfdCBkZXYpCitsdWtzX3JlY292ZXJfa2V5X2F0
+dGVtcHQgKGdydWJfZGlza190IHNvdXJjZSwKKyAgICAgICAgICAgICAgICAgICAgICAgICAgZ3J1
+Yl9jcnlwdG9kaXNrX3QgZGV2LAorICAgICAgICAgICAgICAgICAgICAgICAgICBzdHJ1Y3QgZ3J1
+Yl9sdWtzX3BoZHIgaGVhZGVyKQogewotICBzdHJ1Y3QgZ3J1Yl9sdWtzX3BoZHIgaGVhZGVyOwog
+ICBncnViX3NpemVfdCBrZXlzaXplOwogICBncnViX3VpbnQ4X3QgKnNwbGl0X2tleSA9IE5VTEw7
+CiAgIGNoYXIgcGFzc3BocmFzZVtNQVhfUEFTU1BIUkFTRV0gPSAiIjsKQEAgLTMyMiwxMCArMzI0
+LDYgQEAgbHVrc19yZWNvdmVyX2tleSAoZ3J1Yl9kaXNrX3Qgc291cmNlLAogICBncnViX3NpemVf
+dCBtYXhfc3RyaXBlcyA9IDE7CiAgIGNoYXIgKnRtcDsKIAotICBlcnIgPSBncnViX2Rpc2tfcmVh
+ZCAoc291cmNlLCAwLCAwLCBzaXplb2YgKGhlYWRlciksICZoZWFkZXIpOwotICBpZiAoZXJyKQot
+ICAgIHJldHVybiBlcnI7Ci0KICAgZ3J1Yl9wdXRzXyAoTl8oIkF0dGVtcHRpbmcgdG8gZGVjcnlw
+dCBtYXN0ZXIga2V5Li4uIikpOwogICBrZXlzaXplID0gZ3J1Yl9iZV90b19jcHUzMiAoaGVhZGVy
+LmtleUJ5dGVzKTsKICAgaWYgKGtleXNpemUgPiBHUlVCX0NSWVBUT0RJU0tfTUFYX0tFWUxFTikK
+QEAgLTQ2Nyw2ICs0NjUsMzMgQEAgbHVrc19yZWNvdmVyX2tleSAoZ3J1Yl9kaXNrX3Qgc291cmNl
+LAogICByZXR1cm4gR1JVQl9BQ0NFU1NfREVOSUVEOwogfQogCitzdGF0aWMgZ3J1Yl9lcnJfdAor
+bHVrc19yZWNvdmVyX2tleSAoZ3J1Yl9kaXNrX3Qgc291cmNlLAorICAgICAgICAgICAgICAgICAg
+Z3J1Yl9jcnlwdG9kaXNrX3QgZGV2KQoreworICAgIGdydWJfZXJyX3QgZXJyOworICAgIHN0cnVj
+dCBncnViX2x1a3NfcGhkciBoZWFkZXI7CisgICAgdW5zaWduZWQgbG9uZyBpOworCisgICAgZXJy
+ID0gZ3J1Yl9kaXNrX3JlYWQgKHNvdXJjZSwgMCwgMCwgc2l6ZW9mIChoZWFkZXIpLCAmaGVhZGVy
+KTsKKyAgICBpZiAoZXJyKQorICAgICAgICByZXR1cm4gZXJyOworCisgICAgbWF4X2F0dGVtcHRz
+ID0gbWF4X2F0dGVtcHRzID8gbWF4X2F0dGVtcHRzIDogMTsKKyAgICBmb3IgKGkgPSAwOyBpIDwg
+bWF4X2F0dGVtcHRzOyBpKyspCisgICAgICB7CisgICAgICAgIC8qIFdoZW4gaSA+IDAsIHRoZSBw
+cmV2aW91cyBmYWlsZWQgYXR0ZW1wdCB3aWxsIGhhdmUgCisgICAgICAgICAqIGEgZ3J1Yl9lcnJu
+byA9PSBHUlVCX0VSUl9BQ0NFU1NfREVOSUVECisgICAgICAgICAqLworICAgICAgICBncnViX2Vy
+cm5vID0gR1JVQl9FUlJfTk9ORTsKKyAgICAgICAgZXJyID0gbHVrc19yZWNvdmVyX2tleV9hdHRl
+bXB0KHNvdXJjZSwgZGV2LCBoZWFkZXIpOworICAgICAgICAvKiBBbnl0aGluZyBvdGhlciB0aGFu
+IEdSVUJfRVJSX0FDQ0VTU19ERU5JRUQgaXMgc3VjY2Vzcywgb3IgdW5yZWNvdmVyYWJsZS4gKi8K
+KyAgICAgICAgaWYgKGVyciAhPSBHUlVCX0VSUl9BQ0NFU1NfREVOSUVEICYmIGVyciAhPSBHUlVC
+X0VSUl9CQURfQVJHVU1FTlQpCisgICAgICAgICAgICByZXR1cm4gZXJyOworICAgICAgfQorICAg
+IHJldHVybiBlcnI7Cit9CisKIHN0cnVjdCBncnViX2NyeXB0b2Rpc2tfZGV2IGx1a3NfY3J5cHRv
+ID0gewogICAuc2NhbiA9IGNvbmZpZ3VyZV9jaXBoZXJzLAogICAucmVjb3Zlcl9rZXkgPSBsdWtz
+X3JlY292ZXJfa2V5CmRpZmYgLS1naXQgYS9ncnViLWNvcmUvb3NkZXAvYXJvcy9jb25maWcuYyBi
+L2dydWItY29yZS9vc2RlcC9hcm9zL2NvbmZpZy5jCmluZGV4IGM4MmQwZWE4ZS4uNDg5NTkyODdm
+IDEwMDY0NAotLS0gYS9ncnViLWNvcmUvb3NkZXAvYXJvcy9jb25maWcuYworKysgYi9ncnViLWNv
+cmUvb3NkZXAvYXJvcy9jb25maWcuYwpAQCAtNzQsNiArNzQsMTAgQEAgZ3J1Yl91dGlsX2xvYWRf
+Y29uZmlnIChzdHJ1Y3QgZ3J1Yl91dGlsX2NvbmZpZyAqY2ZnKQogICBpZiAodiAmJiB2WzBdID09
+ICd5JyAmJiB2WzFdID09ICdcMCcpCiAgICAgY2ZnLT5pc19jcnlwdG9kaXNrX2VuYWJsZWQgPSAx
+OwogCisgIHYgPSBnZXRlbnYoIkdSVUJfQ1JZUFRPRElTS19BVFRFTVBUUyIpOworICBpZiAodikg
+CisgICAgY2ZnLT5jcnlwdG9kaXNrX2F0dGVtcHRzID0gZ3J1Yl9zdHJ0b3VsKHYsIDAsIDApOyAg
+CisKICAgdiA9IGdldGVudiAoIkdSVUJfRElTVFJJQlVUT1IiKTsKICAgaWYgKHYpCiAgICAgY2Zn
+LT5ncnViX2Rpc3RyaWJ1dG9yID0geHN0cmR1cCAodik7CmRpZmYgLS1naXQgYS9ncnViLWNvcmUv
+b3NkZXAvdW5peC9jb25maWcuYyBiL2dydWItY29yZS9vc2RlcC91bml4L2NvbmZpZy5jCmluZGV4
+IDY1ZWZmYTlmMy4uZDFjNWVhMWY4IDEwMDY0NAotLS0gYS9ncnViLWNvcmUvb3NkZXAvdW5peC9j
+b25maWcuYworKysgYi9ncnViLWNvcmUvb3NkZXAvdW5peC9jb25maWcuYwpAQCAtNzgsNiArNzgs
+MTAgQEAgZ3J1Yl91dGlsX2xvYWRfY29uZmlnIChzdHJ1Y3QgZ3J1Yl91dGlsX2NvbmZpZyAqY2Zn
+KQogICBpZiAodiAmJiB2WzBdID09ICd5JyAmJiB2WzFdID09ICdcMCcpCiAgICAgY2ZnLT5pc19j
+cnlwdG9kaXNrX2VuYWJsZWQgPSAxOwogCisgIHYgPSBnZXRlbnYoIkdSVUJfQ1JZUFRPRElTS19B
+VFRFTVBUUyIpOworICBpZiAodikgCisgICAgY2ZnLT5jcnlwdG9kaXNrX2F0dGVtcHRzID0gZ3J1
+Yl9zdHJ0b3VsKHYsIDAsIDApOworICAKICAgdiA9IGdldGVudiAoIkdSVUJfRElTVFJJQlVUT1Ii
+KTsKICAgaWYgKHYpCiAgICAgY2ZnLT5ncnViX2Rpc3RyaWJ1dG9yID0geHN0cmR1cCAodik7CkBA
+IC0xMDUsOCArMTA5LDkgQEAgZ3J1Yl91dGlsX2xvYWRfY29uZmlnIChzdHJ1Y3QgZ3J1Yl91dGls
+X2NvbmZpZyAqY2ZnKQogICAgICAgKnB0cisrID0gKmlwdHI7CiAgICAgfQogCi0gIHN0cmNweSAo
+cHRyLCAiJzsgcHJpbnRmIFwiR1JVQl9FTkFCTEVfQ1JZUFRPRElTSz0lc1xcbkdSVUJfRElTVFJJ
+QlVUT1I9JXNcXG5cIiAiCi0JICAiXCIkR1JVQl9FTkFCTEVfQ1JZUFRPRElTS1wiIFwiJEdSVUJf
+RElTVFJJQlVUT1JcIiIpOworICBzdHJjcHkgKHB0ciwKKyAgICAiJzsgcHJpbnRmIFwiR1JVQl9F
+TkFCTEVfQ1JZUFRPRElTSz0lc1xcbkdSVUJfQ1JZUFRPRElTS19BVFRFTVBUUz0lc1xcbkdSVUJf
+RElTVFJJQlVUT1I9JXNcXG5cIiAiCisgICAgIlwiJEdSVUJfRU5BQkxFX0NSWVBUT0RJU0tcIiBc
+IiRHUlVCX0NSWVBUT0RJU0tfQVRURU1QVFNcIiBcIiRHUlVCX0RJU1RSSUJVVE9SXCIiKTsKIAog
+ICBhcmd2WzJdID0gc2NyaXB0OwogICBhcmd2WzNdID0gJ1wwJzsKZGlmZiAtLWdpdCBhL2dydWIt
+Y29yZS9vc2RlcC93aW5kb3dzL2NvbmZpZy5jIGIvZ3J1Yi1jb3JlL29zZGVwL3dpbmRvd3MvY29u
+ZmlnLmMKaW5kZXggOTI4YWIxYTQ5Li45Mzk3YmM4ZTMgMTAwNjQ0Ci0tLSBhL2dydWItY29yZS9v
+c2RlcC93aW5kb3dzL2NvbmZpZy5jCisrKyBiL2dydWItY29yZS9vc2RlcC93aW5kb3dzL2NvbmZp
+Zy5jCkBAIC00MSw2ICs0MSwxMCBAQCBncnViX3V0aWxfbG9hZF9jb25maWcgKHN0cnVjdCBncnVi
+X3V0aWxfY29uZmlnICpjZmcpCiAgIGlmICh2ICYmIHZbMF0gPT0gJ3knICYmIHZbMV0gPT0gJ1ww
+JykKICAgICBjZmctPmlzX2NyeXB0b2Rpc2tfZW5hYmxlZCA9IDE7CiAKKyAgdiA9IGdldGVudigi
+R1JVQl9DUllQVE9ESVNLX0FUVEVNUFRTIik7CisgIGlmICh2KSAKKyAgICBjZmctPmNyeXB0b2Rp
+c2tfYXR0ZW1wdHMgPSBncnViX3N0cnRvdWwodiwgMCwgMCk7CisKICAgdiA9IGdldGVudiAoIkdS
+VUJfRElTVFJJQlVUT1IiKTsKICAgaWYgKHYpCiAgICAgY2ZnLT5ncnViX2Rpc3RyaWJ1dG9yID0g
+eHN0cmR1cCAodik7CmRpZmYgLS1naXQgYS9pbmNsdWRlL2dydWIvZW11L2NvbmZpZy5oIGIvaW5j
+bHVkZS9ncnViL2VtdS9jb25maWcuaAppbmRleCA4NzVkNTg5NmMuLjdiNTU2MzM3OCAxMDA2NDQK
+LS0tIGEvaW5jbHVkZS9ncnViL2VtdS9jb25maWcuaAorKysgYi9pbmNsdWRlL2dydWIvZW11L2Nv
+bmZpZy5oCkBAIC0zNyw2ICszNyw3IEBAIHN0cnVjdCBncnViX3V0aWxfY29uZmlnCiB7CiAgIGlu
+dCBpc19jcnlwdG9kaXNrX2VuYWJsZWQ7CiAgIGNoYXIgKmdydWJfZGlzdHJpYnV0b3I7CisgIHVu
+c2lnbmVkIGxvbmcgY3J5cHRvZGlza19hdHRlbXB0czsKIH07CiAKIHZvaWQKZGlmZiAtLWdpdCBh
+L3V0aWwvY29uZmlnLmMgYi91dGlsL2NvbmZpZy5jCmluZGV4IGViY2RkOGY1ZS4uNTcyY2I4YTkw
+IDEwMDY0NAotLS0gYS91dGlsL2NvbmZpZy5jCisrKyBiL3V0aWwvY29uZmlnLmMKQEAgLTIzLDYg
+KzIzLDcgQEAKICNpbmNsdWRlIDxncnViL2VtdS9jb25maWcuaD4KICNpbmNsdWRlIDxncnViL3V0
+aWwvbWlzYy5oPgogCisKIHZvaWQKIGdydWJfdXRpbF9wYXJzZV9jb25maWcgKEZJTEUgKmYsIHN0
+cnVjdCBncnViX3V0aWxfY29uZmlnICpjZmcsIGludCBzaW1wbGUpCiB7CkBAIC00Miw2ICs0Mywy
+MyBAQCBncnViX3V0aWxfcGFyc2VfY29uZmlnIChGSUxFICpmLCBzdHJ1Y3QgZ3J1Yl91dGlsX2Nv
+bmZpZyAqY2ZnLCBpbnQgc2ltcGxlKQogCSAgICBjZmctPmlzX2NyeXB0b2Rpc2tfZW5hYmxlZCA9
+IDE7CiAJICBjb250aW51ZTsKIAl9CisgICAgICBpZiAoZ3J1Yl9zdHJuY21wIChwdHIsICJHUlVC
+X0NSWVBUT0RJU0tfQVRURU1QVFM9IiwKKwkJCXNpemVvZiAoIkdSVUJfQ1JZUFRPRElTS19BVFRF
+TVBUUz0iKSAtIDEpID09IDApCisJeworCSAgcHRyICs9IHNpemVvZiAoIkdSVUJfQ1JZUFRPRElT
+S19BVFRFTVBUUz0iKSAtIDE7CisJICBpZiAoZ3J1Yl9zdHJsZW4ocHRyKSA+IDEpCisJICAgIHsK
+KwkgICAgICBjZmctPmNyeXB0b2Rpc2tfYXR0ZW1wdHMgPSBncnViX3N0cnRvdWwocHRyLCAwLCAw
+KTsKKwkgICAgICBpZiAoZ3J1Yl9lcnJubyA9PSBHUlVCX0VSUl9CQURfTlVNQkVSKQorCQl7CisJ
+CSAgZ3J1Yl91dGlsX3dhcm4oIkJhZCBudW1iZXIgZm9yIEdSVUJfQ1JZUFRPRElTS19BVFRFTVBU
+UywgZGVmYXVsdGluZyB0byAxIik7CisJCSAgY2ZnLT5jcnlwdG9kaXNrX2F0dGVtcHRzID0gMTsK
+KwkJICAvKiB0aGVyZSBpcyBubyBjb252ZW5pZW50IHdheSB0byByZXBvcnQgdGhpcyAqLworCQkg
+IGdydWJfZXJybm8gPSBHUlVCX0VSUl9OT05FOworCQl9CisJICAgIH0KKwkgIGNvbnRpbnVlOwor
+CX0KICAgICAgIGlmIChncnViX3N0cm5jbXAgKHB0ciwgIkdSVUJfRElTVFJJQlVUT1I9IiwKIAkJ
+CXNpemVvZiAoIkdSVUJfRElTVFJJQlVUT1I9IikgLSAxKSA9PSAwKQogCXsKZGlmZiAtLWdpdCBh
+L3V0aWwvZ3J1Yi1pbnN0YWxsLmMgYi91dGlsL2dydWItaW5zdGFsbC5jCmluZGV4IDhhNTVhZDRi
+OC4uOWUzOWRjNGY5IDEwMDY0NAotLS0gYS91dGlsL2dydWItaW5zdGFsbC5jCisrKyBiL3V0aWwv
+Z3J1Yi1pbnN0YWxsLmMKQEAgLTUwOSw3ICs1MDksNyBAQCBoYXZlX2Jvb3RkZXYgKGVudW0gZ3J1
+Yl9pbnN0YWxsX3BsYXQgcGwpCiB9CiAKIHN0YXRpYyB2b2lkCi1wcm9iZV9jcnlwdG9kaXNrX3V1
+aWQgKGdydWJfZGlza190IGRpc2spCitwcm9iZV9jcnlwdG9kaXNrX3V1aWQgKGdydWJfZGlza190
+IGRpc2ssIHVuc2lnbmVkIGF0dGVtcHRzKQogewogICBncnViX2Rpc2tfbWVtYmVybGlzdF90IGxp
+c3QgPSBOVUxMLCB0bXA7CiAKQEAgLTUyMCw3ICs1MjAsNyBAQCBwcm9iZV9jcnlwdG9kaXNrX3V1
+aWQgKGdydWJfZGlza190IGRpc2spCiAgICAgfQogICB3aGlsZSAobGlzdCkKICAgICB7Ci0gICAg
+ICBwcm9iZV9jcnlwdG9kaXNrX3V1aWQgKGxpc3QtPmRpc2spOworICAgICAgcHJvYmVfY3J5cHRv
+ZGlza191dWlkIChsaXN0LT5kaXNrLCBhdHRlbXB0cyk7CiAgICAgICB0bXAgPSBsaXN0LT5uZXh0
+OwogICAgICAgZnJlZSAobGlzdCk7CiAgICAgICBsaXN0ID0gdG1wOwpAQCAtNTMyLDggKzUzMiw4
+IEBAIHByb2JlX2NyeXB0b2Rpc2tfdXVpZCAoZ3J1Yl9kaXNrX3QgZGlzaykKIAlsb2FkX2NmZ19m
+ID0gZ3J1Yl91dGlsX2ZvcGVuIChsb2FkX2NmZywgIndiIik7CiAgICAgICBoYXZlX2xvYWRfY2Zn
+ID0gMTsKIAotICAgICAgZnByaW50ZiAobG9hZF9jZmdfZiwgImNyeXB0b21vdW50IC11ICVzXG4i
+LAotCSAgICAgIHV1aWQpOworICAgICAgZnByaW50ZiAobG9hZF9jZmdfZiwgImNyeXB0b21vdW50
+IC11ICVzIC10ICV1XG4iLAorCSAgICAgICB1dWlkLCBhdHRlbXB0cyk7CiAgICAgfQogfQogCkBA
+IC0xNTMxLDcgKzE1MzEsNyBAQCBtYWluIChpbnQgYXJnYywgY2hhciAqYXJndltdKQogICAgICAg
+aWYgKGNvbmZpZy5pc19jcnlwdG9kaXNrX2VuYWJsZWQpCiAJewogCSAgaWYgKGdydWJfZGV2LT5k
+aXNrKQotCSAgICBwcm9iZV9jcnlwdG9kaXNrX3V1aWQgKGdydWJfZGV2LT5kaXNrKTsKKwkgICAg
+cHJvYmVfY3J5cHRvZGlza191dWlkIChncnViX2Rldi0+ZGlzaywgY29uZmlnLmNyeXB0b2Rpc2tf
+YXR0ZW1wdHMpOwogCiAJICBmb3IgKGN1cmRyaXZlID0gZ3J1Yl9kcml2ZXMgKyAxOyAqY3VyZHJp
+dmU7IGN1cmRyaXZlKyspCiAJICAgIHsKQEAgLTE1MzksNyArMTUzOSw3IEBAIG1haW4gKGludCBh
+cmdjLCBjaGFyICphcmd2W10pCiAJICAgICAgaWYgKCFkZXYpCiAJCWNvbnRpbnVlOwogCSAgICAg
+IGlmIChkZXYtPmRpc2spCi0JCXByb2JlX2NyeXB0b2Rpc2tfdXVpZCAoZGV2LT5kaXNrKTsKKwkJ
+cHJvYmVfY3J5cHRvZGlza191dWlkIChkZXYtPmRpc2ssIGNvbmZpZy5jcnlwdG9kaXNrX2F0dGVt
+cHRzKTsKIAkgICAgICBncnViX2RldmljZV9jbG9zZSAoZGV2KTsKIAkgICAgfQogCX0KLS0gCjIu
+MjAuMQoK
+--0000000000000d9b2c0596648a59--
 
