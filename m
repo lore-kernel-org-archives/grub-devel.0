@@ -1,66 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iQxnu-0006p0-GB
-	for mharc-grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51654)
+	id 1iQxnv-0006pa-Mz
+	for mharc-grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51676)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1iQxnr-0006oc-FL
- for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:12 -0400
+ id 1iQxns-0006oq-T9
+ for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:14 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1iQxnq-0002b1-4j
- for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:11 -0400
-Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:47687)
+ (envelope-from <ps@pks.im>) id 1iQxnq-0002br-IC
+ for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:12 -0400
+Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:52357)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1iQxnp-0002Rm-Dl
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1iQxnq-0002Tb-Ap
  for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:10 -0400
 Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.west.internal (Postfix) with ESMTP id B9B0B41B
- for <grub-devel@gnu.org>; Sat,  2 Nov 2019 14:07:06 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute1.internal (MEProxy); Sat, 02 Nov 2019 14:07:06 -0400
+ by mailout.west.internal (Postfix) with ESMTP id 641D5423
+ for <grub-devel@gnu.org>; Sat,  2 Nov 2019 14:07:07 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute1.internal (MEProxy); Sat, 02 Nov 2019 14:07:07 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
- :to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding; s=fm2; bh=ucRNA+gvwBSGH3xivfIlkh34JI
- dxeuJlKiWIuwuOLWs=; b=A+cTsOMS2AcGZxbFxjtp6j9Dh35ICfQDwVrvTtlJHu
- bkuLE/pE2rhlg9pq4SWCHqpPLgf8CUxuYCxYHfN+V/Vi5G6OcSSUWEBDj/6t67yY
- YYa2HMwi17wZN3bSzV7Jhs/+EEgpqKVkU2Hv0yd3qia0M2Nuro2qPZ6F0hXxgdbe
- bGI1OpjT5qU0HUxqdBxj9QX/XGGsBUsCwRQIVf4G0QxSqxBYHeIrrPYfMVL1sgjD
- D401RM34+cI8mF3GUFYi9W6V46A9poaiKnPAjR6d8X3kI7jyCN9F9LHhyEs60NUT
- 9tkgsgXM67eyiqushT3X0bgPisjw6mOJucObYUffVWtg==
+ :to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding; s=fm2; bh=3zXtpIqk4/uNv
+ Hmh/1uSwq5Dbutp5/JRUKJ11bYtyb4=; b=MyzPO4I/pWDBd2DJIv9cvB8PXhpI4
+ sH8QZc0OyK8KQ0c2iP7lhnMXoxLvmg24Oa1DA3EiTc1idtzTL97Oigd73jXB0DZK
+ v6YOtY9IM5fe2cRZjfeUtl5s/MUdQEgyO4vw7LE6aoXHqOrKybu2TQD2WHKVy8eL
+ agmdns46SWUfHJFhv1yQPLX3AcUfgDc3AkHxxgQakpxwSZysIHyl0nrD4xWIRfJX
+ 8DPy8aGY8SejTVV1H5Zyvo96n38pBYBSvN4wJvsF1jvvlC7P42f5sFSnw/6vp2w5
+ kMLnQdjGuF/XtFyv9nuZS4OSvP7g6KA3eji20Q2tK5vbURgtvPledUJQw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-transfer-encoding:date:from
- :message-id:mime-version:subject:to:x-me-proxy:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=ucRNA+gvwBSGH3xiv
- fIlkh34JIdxeuJlKiWIuwuOLWs=; b=htMAhAQUkhkAoU+tTL0GeOFYrkORdEmxc
- QKO0jMf2DVu/B7eECLBg4LDPQZtm/LHZR2Pbo0HUn2Y6k4RZ9TCgKNjvXNV408DD
- 0fLscGGwVeea/UXz64MlbQkjjhUZ38ot7eSj1BAuLqmdJZ4BLYTiV5FNqOaqb3+L
- tHZofs6uoClnwklzOhv264rxxFu/bCTGn3gCMNYOrRf4e+fXY3ermmGTFMwdN4l0
- jlEmn/DRnuSwsupR6zPpTwMNL/G9pr9IzFW0nV2ok8GmlymoQL0KEiZwMxwiwNGN
- 2AIV/H/XZLsv/Ihn9bc5EolCWLlMzY42QqAHtFae/N959AXnK+bFA==
-X-ME-Sender: <xms:ysW9XcTN9OpqJoSEw631KY_6-SzbhGDO27kJkBNWv1SMsasc_kJ8wg>
+ :in-reply-to:message-id:mime-version:references:subject:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm1; bh=3zXtpIqk4/uNvHmh/1uSwq5Dbutp5/JRUKJ11bYtyb4=; b=w99VYMaL
+ pKi0UII4bU1IY3/zk1+ZVdfgFdkvC0T+Su8WqdTZ53/TSX6xQCzN5C/7W4Hqe/lP
+ EqTEduc2Q3DF4s3Oqrooy5JRtzYGAg7cGnCJVpX96efi5OSXbRq8yqJLTMx46NAY
+ 70O73HsLzVTb8B3eRKyDYAPKpUpB4aVISlgaZ6GOUfovxuTgK+K3krjfoaQIrIrf
+ s03c16i66ztpB1D0jY9F8SfVvw8LjSYlnOI2mdVJKyGgXmPytPH1uuNk8RdwsDeK
+ QfgAag+2zfHsPlwH3M+qgYV0VaQwT8ENRLUxsPjFYsB1W9EzFaBcNJ5AFxufpvY+
+ P1l4bWAqN3wEOQ==
+X-ME-Sender: <xms:ysW9XY0P_kc1Y8-mnwrAmCbScm84eo7tuSBVmUxMYHsgCTXXrAFACw>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedruddtledguddtjecutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
- necuuegrihhlohhuthemuceftddtnecunecujfgurhephffvufffkffoggfgsedtkeertd
- ertddtnecuhfhrohhmpefrrghtrhhitghkucfuthgvihhnhhgrrhguthcuoehpshesphhk
- shdrihhmqeenucfkphepjeejrddukeefrddvtddvrdejfeenucfrrghrrghmpehmrghilh
- hfrhhomhepphhssehpkhhsrdhimhenucevlhhushhtvghrufhiiigvpedt
-X-ME-Proxy: <xmx:ysW9XYi2b3rl1o1KoWRi1ML6vXce40jX27S5n9DamxN2DpioNbUK1Q>
- <xmx:ysW9XcCgQSVG7QW3-JWx27NehhNdKF1LlMI246iDQP6sVlcsL-i7XQ>
- <xmx:ysW9XUiHIYY5k2pL9jRsTEJ2qOvTUpsygNX-UTv0-HTFJ8N2CfT4Fw>
- <xmx:ysW9XY40xHFrmEi15eMaIm5HHFWb4zJ9Qo0O8BwMnnQvfRmLP7SVTQ>
+ necuuegrihhlohhuthemuceftddtnecunecujfgurhephffvufffkffojghfggfgsedtke
+ ertdertddtnecuhfhrohhmpefrrghtrhhitghkucfuthgvihhnhhgrrhguthcuoehpshes
+ phhkshdrihhmqeenucfkphepjeejrddukeefrddvtddvrdejfeenucfrrghrrghmpehmrg
+ hilhhfrhhomhepphhssehpkhhsrdhimhenucevlhhushhtvghrufhiiigvpedt
+X-ME-Proxy: <xmx:ysW9XTy0GLRDvUT30jbhSo7zEAiu_UC9zqGlt46vojlVl_4Jn3tFNA>
+ <xmx:ysW9XVZ3k3JKL75hj2n0KOauZzQGD4vnOsjtTS5KXkhefu4VTLp4PQ>
+ <xmx:ysW9XSWdm--iIrFiUfF59didClcSW7CVJM4vPSQSLRDn3PLGQc4kEA>
+ <xmx:y8W9XSswzRh-ciBvPqbCiBPLpX9TMRDk9CcQDiJI4ACYbyFvOAzKOg>
 Received: from NSJAIL (x4db7ca49.dyn.telefonica.de [77.183.202.73])
- by mail.messagingengine.com (Postfix) with ESMTPA id B0642306005E
- for <grub-devel@gnu.org>; Sat,  2 Nov 2019 14:07:05 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 867EA80069
+ for <grub-devel@gnu.org>; Sat,  2 Nov 2019 14:07:06 -0400 (EDT)
 Received: from localhost (10.192.0.11 [10.192.0.11])
- by NSJAIL (OpenSMTPD) with ESMTPSA id 5a307b73
+ by NSJAIL (OpenSMTPD) with ESMTPSA id 542e70a6
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
  Sat, 2 Nov 2019 18:07:03 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH 0/6] Support for LUKS2 disc encryption
-Date: Sat,  2 Nov 2019 19:06:49 +0100
-Message-Id: <cover.1572717208.git.ps@pks.im>
+Subject: [PATCH 2/6] jsmn: Add convenience functions
+Date: Sat,  2 Nov 2019 19:06:51 +0100
+Message-Id: <d734ff069484db2862b16e55d622a0d2a8243c02.1572717208.git.ps@pks.im>
 X-Mailer: git-send-email 2.23.0
+In-Reply-To: <cover.1572717208.git.ps@pks.im>
+References: <cover.1572717208.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
@@ -77,61 +80,145 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Nov 2019 18:07:12 -0000
+X-List-Received-Date: Sat, 02 Nov 2019 18:07:14 -0000
 
-Hi,
+The newly added jsmn library is a really bare-bones library that
+focusses on simplicity. Because of that, it is lacking some functions
+for convenience to abstract away some of its inner workings and to make
+code easier to read. As such, we're now adding some functions that are
+going to be used by the LUKS2 implementation later on.
 
-as you probably know, the cryptsetup project has introduced a new
-format LUKS2 in 2017 which is incompatible with the previous
-format. GRUB is thus currently not able to boot from disks
-encrypted with the newer format.
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
+---
+ include/grub/jsmn.h | 108 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
 
-Both formats do in fact differ quite a lot. While the old one
-used a single binary header, LUKS2 one uses a binary header to
-identify a JSON header that contains all encryption parameters.
-The intent of the cryptsetup project is to be more flexible than
-they have previously been with the binary header, but that also
-required me to pull in a JSON parser. I hope to have found one
-that doesn't generate too much controversy, but let's see.
-
-Anyway. This patch set implements support for key derival via
-PBKDF2, only. LUKS2 has also introduced the Argon2i/Argon2id
-KDFs, but as libgcrypt does not currently support these I've
-decided to first go the simple route of adding PBKDF2, only. GRUB
-could probably pull in Argon2i as another dependency, but I
-focussed on getting basic support for LUKS2 ready first.
-
-So the result is a new module "luks2" that is able to decrypt and
-read LUKS2-encrypted partitions that use PBKDF2 as KDF.
-
-Regards
-Patrick
-
-Patrick Steinhardt (6):
-  jsmn: Add JSON parser
-  jsmn: Add convenience functions
-  bootstrap: Add gnulib's base64 module
-  afsplitter: Move into its own module
-  luks: Move configuration of ciphers into cryptodisk
-  disk: Implement support for LUKS2
-
- Makefile.util.def                             |   1 +
- bootstrap.conf                                |   3 +-
- conf/Makefile.extra-dist                      |   1 +
- docs/grub.texi                                |   2 +-
- grub-core/Makefile.core.def                   |  14 +-
- grub-core/disk/AFSplitter.c                   |   3 +
- grub-core/disk/cryptodisk.c                   | 163 ++++-
- grub-core/disk/luks.c                         | 188 +----
- grub-core/disk/luks2.c                        | 685 ++++++++++++++++++
- grub-core/lib/gnulib-patches/fix-base64.patch |  26 +
- include/grub/cryptodisk.h                     |   3 +
- include/grub/jsmn.h                           | 579 +++++++++++++++
- 12 files changed, 1491 insertions(+), 177 deletions(-)
- create mode 100644 grub-core/disk/luks2.c
- create mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
- create mode 100644 include/grub/jsmn.h
-
+diff --git a/include/grub/jsmn.h b/include/grub/jsmn.h
+index cb27ca112..cd47c07fe 100644
+--- a/include/grub/jsmn.h
++++ b/include/grub/jsmn.h
+@@ -99,6 +99,34 @@ JSMN_API void jsmn_init(jsmn_parser *parser);
+ JSMN_API int jsmn_parse(jsmn_parser *parser, const char *js, const size_t len,
+                         jsmntok_t *tokens, const unsigned int num_tokens);
+ 
++/**
++ * Get child of an object or array.
++ */
++JSMN_API int jsmn_get_child(const jsmntok_t **out, const jsmntok_t *object, int n);
++
++/**
++ * Get token with given key from the given JSON object.
++ */
++JSMN_API int jsmn_get_object(const jsmntok_t **out, const char *json, const jsmntok_t *object, const char *key);
++
++/**
++ * Get string of a given key of a JSON object. This modifies the original
++ * json string.
++ */
++JSMN_API int jsmn_get_string(const char **out, char *json, const jsmntok_t *object, const char *key);
++
++/**
++ * Get uint64 for a given key of a JSON object. This modifies the original
++ * json string.
++ */
++JSMN_API int jsmn_get_uint64(grub_uint64_t *out, char *json, const jsmntok_t *object, const char *key);
++
++/**
++ * Get uint64 for a given key of a JSON object. This modifies the original
++ * json string.
++ */
++JSMN_API int jsmn_get_int64(grub_int64_t *out, char *json, const jsmntok_t *object, const char *key);
++
+ #ifndef JSMN_HEADER
+ /**
+  * Allocates a fresh unused token from the token pool.
+@@ -462,6 +490,86 @@ JSMN_API void jsmn_init(jsmn_parser *parser) {
+   parser->toksuper = -1;
+ }
+ 
++JSMN_API int jsmn_get_object(const jsmntok_t **out, const char *json,
++			     const jsmntok_t *object, const char *key) {
++  int i, n = object->size, skip;
++
++  if (object->type != JSMN_OBJECT)
++    return 1;
++
++  object++;
++
++  for (i = 0; i < n; i++) {
++    if (object->type == JSMN_STRING &&
++	!grub_strncmp (json + object->start, key, object->end - object->start))
++      {
++	*out = object + 1;
++	return 0;
++      }
++
++    /* We need to skip over all immediate children of both key and value */
++    for (skip = 1; skip; skip--)
++      skip += (object++)->size;
++  }
++
++  return 1;
++}
++
++JSMN_API int jsmn_get_child(const jsmntok_t **out, const jsmntok_t *object, int n) {
++  int i, skip;
++
++  if (object->type != JSMN_OBJECT || n >= object->size)
++    return 1;
++
++  object++;
++
++  for (i = 0; i < n; i++)
++    for (skip = 1; skip; skip--)
++      skip += (object++)->size;
++
++  *out = object;
++  return 0;
++}
++
++JSMN_API int jsmn_get_string(const char **out, char *json, const jsmntok_t *object, const char *key) {
++  const jsmntok_t *o = object;
++
++  if (key && jsmn_get_object (&o, json, object, key))
++    return 1;
++  if (o->type != JSMN_STRING)
++    return 1;
++
++  json[o->end] = '\0';
++  *out = json + o->start;
++  return 0;
++}
++
++JSMN_API int jsmn_get_uint64(grub_uint64_t *out, char *json, const jsmntok_t *object, const char *key) {
++  const jsmntok_t *o = object;
++
++  if (key && jsmn_get_object (&o, json, object, key))
++    return 1;
++  if (o->type != JSMN_STRING && o->type != JSMN_PRIMITIVE)
++    return 1;
++
++  json[o->end] = '\0';
++  *out = grub_strtoul (json + o->start, NULL, 10);
++  return 0;
++}
++
++JSMN_API int jsmn_get_int64(grub_int64_t *out, char *json, const jsmntok_t *object, const char *key) {
++  const jsmntok_t *o = object;
++
++  if (key && jsmn_get_object (&o, json, object, key))
++    return 1;
++  if (o->type != JSMN_STRING && o->type != JSMN_PRIMITIVE)
++    return 1;
++
++  json[o->end] = '\0';
++  *out = grub_strtol (json + o->start, NULL, 10);
++  return 0;
++}
++
+ #endif /* JSMN_HEADER */
+ 
+ #ifdef __cplusplus
 -- 
 2.23.0
 
