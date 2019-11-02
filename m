@@ -1,66 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iQxnu-0006pK-Tz
-	for mharc-grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51652)
+	id 1iQxo7-00073v-6L
+	for mharc-grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51718)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1iQxnr-0006ob-Du
- for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:12 -0400
+ id 1iQxo2-0006vv-Dr
+ for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1iQxnq-0002at-4b
- for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:11 -0400
-Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:35369)
+ (envelope-from <ps@pks.im>) id 1iQxny-0002xk-8s
+ for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:21 -0400
+Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:50477)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1iQxnp-0002Ug-OY
- for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:10 -0400
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1iQxny-0002wY-0Y
+ for grub-devel@gnu.org; Sat, 02 Nov 2019 14:07:18 -0400
 Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.west.internal (Postfix) with ESMTP id BBC45425
- for <grub-devel@gnu.org>; Sat,  2 Nov 2019 14:07:07 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute1.internal (MEProxy); Sat, 02 Nov 2019 14:07:07 -0400
+ by mailout.west.internal (Postfix) with ESMTP id 24A2441B
+ for <grub-devel@gnu.org>; Sat,  2 Nov 2019 14:07:17 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute1.internal (MEProxy); Sat, 02 Nov 2019 14:07:17 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
  :to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding; s=fm2; bh=seaSw+MdATnoc
- WcJiQTJ0TUNZdGxVn7lrxAMY/pFWi0=; b=1a1VYNiZOSLVs55DHpJKUm7FWQWjY
- JImpbTK/RXfihK3qNQdo4B913f+BJ7V9H1QWI9yV1CzAaLHdZ1g3YiK9hrvoPbHT
- O8T/5ggI/R7LOKvxe/k5kIxkP3FG45waC5NAEUU8lY2N/Ku7L0gUOkrbbpoQBy2z
- 00iDdSTBfq1oMk8Tm37TkrVtcE0nxq09ujKCRItf0fPgdNBJYajR2sav6AhT0+oY
- oOqdQ6DFRsxZtkz2xn8DhV+bc48o5gQoR66DT8ec1r4n69yBEn6GwWpKbxiobcKJ
- otK5FV5dV3xdvxmnzPnsVvSemZ5gtlC4IafKEkdTgmToNFQs8y6/2zM7Q==
+ :mime-version:content-transfer-encoding; s=fm2; bh=Bn3qDumdTaJ+Z
+ bY+R0GKktt8UMXGwRLUhtRnipX5aNk=; b=CrPR2ZXYhC86ggLi2QVJXqT/m77H/
+ wvasydM4cxLgb+9LXYcEILsZnVEJhnE9KOiPMIDalbLKJeeOb7pZ9pYotnXs+YZ3
+ OkHbPtMdN7WXZfazBYD8E7iFHx/xx58RkBWsZK2n6UFx2MvREHJW/n1OKPyL9QDV
+ u0GNYj3JemjFF6EruNnIQXA3P78eL7UyANcruWEnRTT4bPitl6Ad8C7YWVFpMVkc
+ qbdK7bXM9yxqAZkuV0Z+kCoMiDOzfeaTOWUjkd666cd8nfcDBsxbutvzwoJBaf3X
+ qIUDloLsRAfxs0Zkk3ToTKIs7EKpXLzJ+l11wxGVv8PPTxrGzZUN5/xGQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-transfer-encoding:date:from
  :in-reply-to:message-id:mime-version:references:subject:to
  :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm1; bh=seaSw+MdATnocWcJiQTJ0TUNZdGxVn7lrxAMY/pFWi0=; b=kRJpybsS
- /hiZ46S+wWVkjsXmjSPXV+8WAZyBdl6iLbNj/Z6te/Da1/kSG5mHWJ23ZkQ8XW2D
- N9chB0AUsUzqmaf/HJpmizjEHdWlieMLfmQanT77wMhylpAPcoY0I6Fw7HsJfsLT
- 1efbVTiYzRtXyPH+RRA4BlieUTWgVKWVi85IeRLtX47Ig/P1VhhkOK2KFeSDmIYf
- hPpccf+NxJrrEHk9qjZmNyJ5ysMJjHaTkkq+Xzfsjx8NM9PAyA+DZPnX1p5qfEv1
- 7St7NB47SmUj8Kx1IccERn73U0znks3OyijL9LYGH4ynNSYvthkM9g7yTb2B9WOQ
- sLgUB2UAuHFVVw==
-X-ME-Sender: <xms:y8W9XXoxH70TG3SxPJmPlZ-Wh95HMZMNJHw74UE57jAh4eQkRjXztA>
+ fm1; bh=Bn3qDumdTaJ+ZbY+R0GKktt8UMXGwRLUhtRnipX5aNk=; b=nqx/+njc
+ XqalzgOKAZKnErt3hPcNbL1wdy4P2uJcMf0tQl++0eH92GKkBi4/Gw5fXv+eq5/e
+ 9Dds/5P1rucDy/Ih3A+3S063qOMj0JhDmNuvGj8FBtUxj1D7jrttAd7RQbYr5wA1
+ +KhKK6QEuVRXPTtDcY5ERp5wJ9MuukvwdH4zmBl95XIHO6NqfZMQ4vRJPuNVRXgS
+ v1vyT0RYKoKDjF3tllkTr4NzLuQBU8JaSFj4ZAx2wy7mZ9kMHt5UciOYR6dAPQpd
+ q4l3WKZeHtIVXuumh4gUJOIyDLy7WVx1lhY2rQlJEU3ZlcTLhMBMBdQ2Iq3XXhKM
+ kuj9J5Yh2W0hQQ==
+X-ME-Sender: <xms:1MW9XeRhD-uvYP56iwceqghnB_gIVV-QpFnCzoQ8PxLiIKpBL4dhWQ>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedruddtledguddtjecutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
  necuuegrihhlohhuthemuceftddtnecunecujfgurhephffvufffkffojghfggfgsedtke
  ertdertddtnecuhfhrohhmpefrrghtrhhitghkucfuthgvihhnhhgrrhguthcuoehpshes
- phhkshdrihhmqeenucfkphepjeejrddukeefrddvtddvrdejfeenucfrrghrrghmpehmrg
- hilhhfrhhomhepphhssehpkhhsrdhimhenucevlhhushhtvghrufhiiigvpedt
-X-ME-Proxy: <xmx:y8W9XVvatFgpa9OaRH_bU_7hSPFfjAPCU6OmLhTK7c82Ft17n8yJTA>
- <xmx:y8W9Xe4yJZZXsXQZu6B7BYbyQuGBrdYDb51rsIF5FLMPweSEq4kTJg>
- <xmx:y8W9XaMZY12oL4o-zCj5z_YVrpVNIqL2GaIKh3zrWdi1orQkja-hqQ>
- <xmx:y8W9XWaF_7MP7gsm25lg_3aRtbnghEoSP9rYhQv6dnIyCoOlQpnVow>
+ phhkshdrihhmqeenucffohhmrghinhepghhnuhdrohhrghenucfkphepjeejrddukeefrd
+ dvtddvrdejfeenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimhenucev
+ lhhushhtvghrufhiiigvpedt
+X-ME-Proxy: <xmx:1MW9XQHALyXIWD2JVogDHrHJZb9wSmo6Buy2QG2IqFl_eloiJqbb_Q>
+ <xmx:1MW9XQjsnF0lN3e8F5QG40BaEO304Q8frD-oe7GvK8BuuP7sIuBrZw>
+ <xmx:1MW9Xeilnge-FiKtLuyC0ljBZCY3GxGo9uwlpqmr31jaY32xWLkOOA>
+ <xmx:1MW9XV9QDjuSx8ywlWHgjRCYz7MVtKWo-M0PKoSdFRk5N-pRYKKjLg>
 Received: from NSJAIL (x4db7ca49.dyn.telefonica.de [77.183.202.73])
- by mail.messagingengine.com (Postfix) with ESMTPA id BAFE13060062
- for <grub-devel@gnu.org>; Sat,  2 Nov 2019 14:07:06 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id EF96280060
+ for <grub-devel@gnu.org>; Sat,  2 Nov 2019 14:07:15 -0400 (EDT)
 Received: from localhost (10.192.0.11 [10.192.0.11])
- by NSJAIL (OpenSMTPD) with ESMTPSA id a992116b
+ by NSJAIL (OpenSMTPD) with ESMTPSA id 643472db
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sat, 2 Nov 2019 18:07:04 +0000 (UTC)
+ Sat, 2 Nov 2019 18:07:15 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH 3/6] bootstrap: Add gnulib's base64 module
-Date: Sat,  2 Nov 2019 19:06:52 +0100
-Message-Id: <886d2a055eed285759cff7cc9272116a8934f3d3.1572717208.git.ps@pks.im>
+Subject: [PATCH 6/6] disk: Implement support for LUKS2
+Date: Sat,  2 Nov 2019 19:06:55 +0100
+Message-Id: <efd1d6d680b317e721133c62d53d44e50449e5fc.1572717208.git.ps@pks.im>
 X-Mailer: git-send-email 2.23.0
 In-Reply-To: <cover.1572717208.git.ps@pks.im>
 References: <cover.1572717208.git.ps@pks.im>
@@ -80,96 +81,781 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 02 Nov 2019 18:07:12 -0000
+X-List-Received-Date: Sat, 02 Nov 2019 18:07:26 -0000
 
-The upcoming support for LUKS2 disc encryption requires us to include a
-parser for base64-encoded data, as it is used to represent salts and
-digests. As gnulib already has code to decode such data, we can just
-add it to the boostrapping configuration in order to make it available
-in GRUB.
+With cryptsetup 2.0, a new version of LUKS was introduced that breaks
+compatibility with the previous version due to various reasons. GRUB
+currently lacks any support for LUKS2, making it impossible to decrypt
+disks encrypted with that version. This commit implements support for
+this new format.
 
-The gnulib module makes use of booleans via the <stdbool.h> header. As
-GRUB does not provide any POSIX wrapper header for this, but instead
-implements support for `bool` in <sys/types.h>, we need to patch
-base64.h to not use <stdbool.h> anymore. We unfortunately cannot include
-<sys/types.h> instead, as it would then use gnulib's internal header
-while compiling the gnulib object but our own <sys/types.h> when
-including it in a GRUB module. Because of this, the patch replaces the
-include with a direct typedef.
+Note that LUKS1 and LUKS2 are quite different data formats. While they
+do share the same disk signature in the first few bytes, representation
+of encryption parameters is completely different between both versions.
+While the former version one relied on a single binary header, only,
+LUKS2 uses the binary header only in order to locate the actual metadata
+which is encoded in JSON. Furthermore, the new data format is a lot more
+complex to allow for more flexible setups, like e.g. having multiple
+encrypted segments and other features that weren't previously possible.
+Because of this, it was decided that it doesn't make sense to keep both
+LUKS1 and LUKS2 support in the same module and instead to implement it
+in two different modules "luks" and "luks2".
+
+The proposed support for LUKS2 is able to make use of the metadata to
+decrypt such disks. Note though that in the current version, only the
+PBKDF2 key derival function is supported. This can mostly attributed to
+the fact that the libgcrypt library currently has no support for either
+Argon2i or Argon2id, which are the remaining KDFs supported by LUKS2. It
+wouldn't have been much of a problem to bundle those algorithms with
+GRUB itself, but it was decided against that in order to keep down the
+number of patches required for initial LUKS2 support. Adding it in the
+future would be trivial, given that the code structure is already in
+place.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- bootstrap.conf                                |  3 ++-
- conf/Makefile.extra-dist                      |  1 +
- grub-core/lib/gnulib-patches/fix-base64.patch | 26 +++++++++++++++++++
- 3 files changed, 29 insertions(+), 1 deletion(-)
- create mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
+ Makefile.util.def           |   1 +
+ docs/grub.texi              |   2 +-
+ grub-core/Makefile.core.def |   8 +
+ grub-core/disk/luks2.c      | 685 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 695 insertions(+), 1 deletion(-)
+ create mode 100644 grub-core/disk/luks2.c
 
-diff --git a/bootstrap.conf b/bootstrap.conf
-index 988dda099..22b908f36 100644
---- a/bootstrap.conf
-+++ b/bootstrap.conf
-@@ -23,6 +23,7 @@ GNULIB_REVISION=d271f868a8df9bbec29049d01e056481b7a1a263
- # directly.
- gnulib_modules="
-   argp
-+  base64
-   error
-   fnmatch
-   getdelim
-@@ -78,7 +79,7 @@ cp -a INSTALL INSTALL.grub
+diff --git a/Makefile.util.def b/Makefile.util.def
+index 969d32f00..300dfcc54 100644
+--- a/Makefile.util.def
++++ b/Makefile.util.def
+@@ -37,6 +37,7 @@ library = {
+   common = grub-core/kern/partition.c;
+   common = grub-core/lib/crypto.c;
+   common = grub-core/disk/luks.c;
++  common = grub-core/disk/luks2.c;
+   common = grub-core/disk/geli.c;
+   common = grub-core/disk/cryptodisk.c;
+   common = grub-core/disk/AFSplitter.c;
+diff --git a/docs/grub.texi b/docs/grub.texi
+index c25ab7a5f..ee28fd7e1 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4211,7 +4211,7 @@ is requested interactively. Option @var{device} configures specific grub device
+ with specified @var{uuid}; option @option{-a} configures all detected encrypted
+ devices; option @option{-b} configures all geli containers that have boot flag set.
  
- bootstrap_post_import_hook () {
-   set -e
--  for patchname in fix-null-deref fix-width no-abort; do
-+  for patchname in fix-base64 fix-null-deref fix-width no-abort; do
-     patch -d grub-core/lib/gnulib -p2 \
-       < "grub-core/lib/gnulib-patches/$patchname.patch"
-   done
-diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-index 46c4e95e2..32b217853 100644
---- a/conf/Makefile.extra-dist
-+++ b/conf/Makefile.extra-dist
-@@ -28,6 +28,7 @@ EXTRA_DIST += grub-core/gensymlist.sh
- EXTRA_DIST += grub-core/genemuinit.sh
- EXTRA_DIST += grub-core/genemuinitheader.sh
+-GRUB suports devices encrypted using LUKS and geli. Note that necessary modules (@var{luks} and @var{geli}) have to be loaded manually before this command can
++GRUB suports devices encrypted using LUKS and geli. Note that necessary modules (@var{luks}, @var{luks2} and @var{geli}) have to be loaded manually before this command can
+ be used.
+ @end deffn
  
-+EXTRA_DIST += grub-core/lib/gnulib-patches/fix-base64.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-deref.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-width.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/no-abort.patch
-diff --git a/grub-core/lib/gnulib-patches/fix-base64.patch b/grub-core/lib/gnulib-patches/fix-base64.patch
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 5f5cc78b4..bf132ddb9 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1186,6 +1186,14 @@ module = {
+   common = disk/luks.c;
+ };
+ 
++module = {
++  name = luks2;
++  common = disk/luks2.c;
++  common = lib/gnulib/base64.c;
++  cflags = '$(CFLAGS_POSIX) $(CFLAGS_GNULIB)';
++  cppflags = '-I$(srcdir)/lib/posix_wrap $(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB)';
++};
++
+ module = {
+   name = geli;
+   common = disk/geli.c;
+diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
 new file mode 100644
-index 000000000..392f21fb1
+index 000000000..8e0fd1d54
 --- /dev/null
-+++ b/grub-core/lib/gnulib-patches/fix-base64.patch
-@@ -0,0 +1,26 @@
-+diff --git a/lib/base64.h b/lib/base64.h
-+index 9cd0183b8..7b06e03df 100644
-+--- a/lib/base64.h
-++++ b/lib/base64.h
-+@@ -21,8 +21,10 @@
-+ /* Get size_t. */
-+ # include <stddef.h>
-+ 
-+-/* Get bool. */
-+-# include <stdbool.h>
-++#ifndef GRUB_POSIX_BOOL_DEFINED
-++typedef enum { false = 0, true = 1 } bool;
-++#define GRUB_POSIX_BOOL_DEFINED 1
-++#endif
-+ 
-+ # ifdef __cplusplus
-+ extern "C" {
-+@@ -38,7 +40,7 @@ struct base64_decode_context
-+   char buf[4];
-+ };
-+ 
-+-extern bool isbase64 (char ch) _GL_ATTRIBUTE_CONST;
-++extern bool isbase64 (char ch);
-+ 
-+ extern void base64_encode (const char *restrict in, size_t inlen,
-+                            char *restrict out, size_t outlen);
++++ b/grub-core/disk/luks2.c
+@@ -0,0 +1,685 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2019  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/cryptodisk.h>
++#include <grub/types.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++#include <grub/dl.h>
++#include <grub/err.h>
++#include <grub/disk.h>
++#include <grub/crypto.h>
++#include <grub/partition.h>
++#include <grub/i18n.h>
++#include <grub/jsmn.h>
++
++#include <base64.h>
++
++#define MAX_PASSPHRASE 256
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++gcry_err_code_t AF_merge (const gcry_md_spec_t * hash, grub_uint8_t * src,
++			  grub_uint8_t * dst, grub_size_t blocksize,
++			  grub_size_t blocknumbers);
++
++enum grub_luks2_kdf_type
++{
++  LUKS2_KDF_TYPE_ARGON2I,
++  LUKS2_KDF_TYPE_PBKDF2
++};
++typedef enum grub_luks2_kdf_type grub_luks2_kdf_type_t;
++
++/* On disk LUKS header */
++struct grub_luks2_header
++{
++  char magic[6];
++#define LUKS_MAGIC_1ST    "LUKS\xBA\xBE"
++#define LUKS_MAGIC_2ND    "SKUL\xBA\xBE"
++  grub_uint16_t version;
++  grub_uint64_t hdr_size;
++  grub_uint64_t seqid;
++  char label[48];
++  char csum_alg[32];
++  grub_uint8_t salt[64];
++  char uuid[40];
++  char subsystem[48];
++  grub_uint64_t hdr_offset;
++  char _padding[184];
++  grub_uint8_t csum[64];
++  char _padding4096[7*512];
++} GRUB_PACKED;
++typedef struct grub_luks2_header grub_luks2_header_t;
++
++struct grub_luks2_keyslot
++{
++  grub_int64_t key_size;
++  grub_int64_t priority;
++  struct
++  {
++    const char *encryption;
++    grub_uint64_t offset;
++    grub_uint64_t size;
++    grub_int64_t key_size;
++  } area;
++  struct
++  {
++    const char *hash;
++    grub_int64_t stripes;
++  } af;
++  struct
++  {
++    grub_luks2_kdf_type_t type;
++    const char *salt;
++    union
++    {
++      struct
++      {
++	grub_int64_t time;
++	grub_int64_t memory;
++	grub_int64_t cpus;
++      } argon2i;
++      struct
++      {
++	const char *hash;
++	grub_int64_t iterations;
++      } pbkdf2;
++    } u;
++  } kdf;
++};
++typedef struct grub_luks2_keyslot grub_luks2_keyslot_t;
++
++struct grub_luks2_segment
++{
++  grub_uint64_t offset;
++  const char *size;
++  const char *encryption;
++  grub_int64_t sector_size;
++};
++typedef struct grub_luks2_segment grub_luks2_segment_t;
++
++struct grub_luks2_digest
++{
++  /* Both keyslots and segments are interpreted as bitfields here */
++  grub_uint64_t keyslots;
++  grub_uint64_t segments;
++  const char *salt;
++  const char *digest;
++  const char *hash;
++  grub_int64_t iterations;
++};
++typedef struct grub_luks2_digest grub_luks2_digest_t;
++
++static grub_err_t
++luks2_parse_keyslot (grub_luks2_keyslot_t *out, char *json, const jsmntok_t *keyslot)
++{
++  const jsmntok_t *area, *af, *kdf;
++  const char *type;
++
++  if (keyslot->type != JSMN_OBJECT)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot type");
++
++  if (jsmn_get_string (&type, json, keyslot, "type"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing or invalid keyslot");
++  else if (grub_strcmp (type, "luks2"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported keyslot type %s", type);
++  else if (jsmn_get_int64 (&out->key_size, json, keyslot, "key_size"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing keyslot information");
++  if (jsmn_get_int64 (&out->priority, json, keyslot, "priority"))
++    out->priority = 1;
++
++  if (jsmn_get_object (&area, json, keyslot, "area") ||
++      jsmn_get_string (&type, json, area, "type"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing or invalid key area");
++  else if (grub_strcmp (type, "raw"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported key area type: %s", type);
++  else if (jsmn_get_uint64 (&out->area.offset, json, area, "offset") ||
++      jsmn_get_uint64 (&out->area.size, json, area, "size") ||
++      jsmn_get_string (&out->area.encryption, json, area, "encryption") ||
++      jsmn_get_int64 (&out->area.key_size, json, area, "key_size"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing key area information");
++
++  if (jsmn_get_object (&kdf, json, keyslot, "kdf") ||
++      jsmn_get_string (&type, json, kdf, "type") ||
++      jsmn_get_string (&out->kdf.salt, json, kdf, "salt"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing or invalid KDF");
++  else if (!grub_strcmp (type, "argon2i") || !grub_strcmp (type, "argon2id"))
++    {
++      out->kdf.type = LUKS2_KDF_TYPE_ARGON2I;
++      if (jsmn_get_int64 (&out->kdf.u.argon2i.time, json, kdf, "time") ||
++	  jsmn_get_int64 (&out->kdf.u.argon2i.memory, json, kdf, "memory") ||
++	  jsmn_get_int64 (&out->kdf.u.argon2i.cpus, json, kdf, "cpus"))
++	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing Argon2i parameters");
++    }
++  else if (!grub_strcmp (type, "pbkdf2"))
++    {
++      out->kdf.type = LUKS2_KDF_TYPE_PBKDF2;
++      if (jsmn_get_string (&out->kdf.u.pbkdf2.hash, json, kdf, "hash") ||
++	  jsmn_get_int64 (&out->kdf.u.pbkdf2.iterations, json, kdf, "iterations"))
++	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing PBKDF2 parameters");
++    }
++  else
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported KDF type %s", type);
++
++  if (jsmn_get_object (&af, json, keyslot, "af") ||
++      jsmn_get_string (&type, json, af, "type"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "missing or invalid area");
++  if (grub_strcmp (type, "luks1"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported AF type %s", type);
++  if (
++      jsmn_get_int64 (&out->af.stripes, json, af, "stripes") ||
++      jsmn_get_string (&out->af.hash, json, af, "hash"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing AF parameters");
++
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++luks2_parse_segment (grub_luks2_segment_t *out, char *json, const jsmntok_t *segment)
++{
++  const char *type;
++
++  if (segment->type != JSMN_OBJECT || jsmn_get_string (&type, json, segment, "type"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid segment type");
++  else if (grub_strcmp (type, "crypt"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported segment type %s", type);
++
++  if (jsmn_get_uint64 (&out->offset, json, segment, "offset") ||
++      jsmn_get_string (&out->size, json, segment, "size") ||
++      jsmn_get_string (&out->encryption, json, segment, "encryption") ||
++      jsmn_get_int64 (&out->sector_size, json, segment, "sector_size"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing segment parameters", type);
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++luks2_parse_digest (grub_luks2_digest_t *out, char *json, const jsmntok_t *digest)
++{
++  const jsmntok_t *segments, *keyslots, *o;
++  const char *type;
++  unsigned bit;
++  int i;
++
++  if (digest->type != JSMN_OBJECT || jsmn_get_string (&type, json, digest, "type"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest type");
++  else if (grub_strcmp (type, "pbkdf2"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported digest type %s", type);
++
++  if (jsmn_get_object (&segments, json, digest, "segments") ||
++      jsmn_get_object (&keyslots, json, digest, "keyslots") ||
++      jsmn_get_string (&out->salt, json, digest, "salt") ||
++      jsmn_get_string (&out->digest, json, digest, "digest") ||
++      jsmn_get_string (&out->hash, json, digest, "hash") ||
++      jsmn_get_int64 (&out->iterations, json, digest, "iterations"))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing digest parameters");
++
++  if (segments->type != JSMN_ARRAY)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++		       "Digest references no segments", type);
++  if (keyslots->type != JSMN_ARRAY)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++		       "Digest references no keyslots", type);
++
++  for (i = 0; i < segments->size; i++)
++    {
++      o = segments + i + 1;
++      if (o->type != JSMN_STRING)
++	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid segment");
++
++      json[o->end] = '\0';
++      bit = grub_strtoul (json + o->start, NULL, 10);
++      if (bit > 63)
++	return grub_error (GRUB_ERR_BAD_ARGUMENT,
++			   "Digest's segment reference is too big");
++
++      out->segments |= (1 << bit);
++    }
++
++  for (i = 0; i < keyslots->size; i++)
++    {
++      o = keyslots + i + 1;
++      if (o->type != JSMN_STRING)
++	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot");
++
++      json[o->end] = '\0';
++      bit = grub_strtoul (json + o->start, NULL, 10);
++      if (bit > 63)
++	return grub_error (GRUB_ERR_BAD_ARGUMENT,
++			   "Digest's keyslot reference is too big");
++
++      out->keyslots |= (1 << bit);
++    }
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_segment_t *s,
++		   char *json, const jsmntok_t *root, int i)
++{
++  const jsmntok_t *keyslots, *keyslot, *digests, *digest, *segments, *segment;
++  grub_uint64_t keyslot_number, segment_number;
++  int j;
++
++  /* Get nth keyslot */
++  if (jsmn_get_object (&keyslots, json, root, "keyslots") ||
++      jsmn_get_child (&keyslot, keyslots, i) ||
++      jsmn_get_uint64(&keyslot_number, json, keyslot, NULL) ||
++      luks2_parse_keyslot (k, json, keyslot + 1))
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse keyslot %d", i);
++
++  /* Get digest that matches the keyslot. */
++  if (jsmn_get_object (&digests, json, root, "digests") || !digests->size)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get digests");
++  for (j = 0; j < digests->size; j++) {
++      if (jsmn_get_child (&digest, digests, i) ||
++          luks2_parse_digest (d, json, digest + 1))
++	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %d", i);
++
++      if ((d->keyslots & (1 << keyslot_number)))
++	break;
++  }
++  if (j == digests->size)
++      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot %d");
++
++  /* Get segment that matches the digest. */
++  if (jsmn_get_object (&segments, json, root, "segments") || !segments->size)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get segments");
++  for (j = 0; j < segments->size; j++) {
++      if (jsmn_get_child (&segment, segments, i) ||
++	  jsmn_get_uint64(&segment_number, json, segment, NULL) ||
++          luks2_parse_segment (s, json, segment + 1))
++	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %d", i);
++
++      if ((d->segments & (1 << segment_number)))
++	break;
++  }
++  if (j == segments->size)
++    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %d");
++
++  return GRUB_ERR_NONE;
++}
++
++/* Determine whether to use primary or secondary header */
++static grub_err_t
++luks2_read_header (grub_disk_t disk, grub_luks2_header_t *outhdr)
++{
++  grub_luks2_header_t primary, secondary, *header = &primary;
++  grub_err_t err;
++
++  /* Read the primary LUKS header. */
++  err = grub_disk_read (disk, 0, 0, sizeof (primary), &primary);
++  if (err)
++    return err;
++
++  /* Look for LUKS magic sequence.  */
++  if (grub_memcmp (primary.magic, LUKS_MAGIC_1ST, sizeof (primary.magic))
++      || grub_be_to_cpu16 (primary.version) != 2)
++    return GRUB_ERR_BAD_SIGNATURE;
++
++  /* Read the secondary header. */
++  err = grub_disk_read (disk, 0, grub_be_to_cpu64 (primary.hdr_size), sizeof (secondary), &secondary);
++  if (err)
++    return err;
++
++  /* Look for LUKS magic sequence.  */
++  if (grub_memcmp (secondary.magic, LUKS_MAGIC_2ND, sizeof (secondary.magic))
++      || grub_be_to_cpu16 (secondary.version) != 2)
++    return GRUB_ERR_BAD_SIGNATURE;
++
++  if (grub_be_to_cpu64 (primary.seqid) < grub_be_to_cpu64 (secondary.seqid))
++      header = &secondary;
++  grub_memcpy (outhdr, header, sizeof (*header));
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_cryptodisk_t
++luks2_scan (grub_disk_t disk, const char *check_uuid, int check_boot)
++{
++  grub_cryptodisk_t cryptodisk;
++  grub_luks2_header_t header;
++  grub_err_t err;
++
++  if (check_boot)
++    return NULL;
++
++  err = luks2_read_header (disk, &header);
++  if (err)
++    {
++      grub_errno = GRUB_ERR_NONE;
++      return NULL;
++    }
++
++  if (check_uuid && grub_strcasecmp (check_uuid, header.uuid) != 0)
++    return NULL;
++
++  cryptodisk = grub_zalloc (sizeof (*cryptodisk));
++  if (!cryptodisk)
++    return NULL;
++  COMPILE_TIME_ASSERT (sizeof (cryptodisk->uuid) >= sizeof (header.uuid));
++  grub_memcpy (cryptodisk->uuid, header.uuid, sizeof (header.uuid));
++  cryptodisk->modname = "luks2";
++  return cryptodisk;
++}
++
++static grub_err_t
++luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
++		  grub_size_t candidate_key_len)
++{
++  grub_uint8_t candidate_digest[GRUB_CRYPTODISK_MAX_KEYLEN];
++  grub_uint8_t digest[GRUB_CRYPTODISK_MAX_KEYLEN], salt[GRUB_CRYPTODISK_MAX_KEYLEN];
++  grub_size_t saltlen = sizeof (salt), digestlen = sizeof (digest);
++  const gcry_md_spec_t *hash;
++  gcry_err_code_t gcry_err;
++
++  /* Decdoe both digest and salt */
++  if (!base64_decode(d->digest, grub_strlen (d->digest), (char *)digest, &digestlen))
++      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest");
++  if (!base64_decode(d->salt, grub_strlen (d->salt), (char *)salt, &saltlen))
++      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest salt");
++
++  /* Configure the hash used for the digest. */
++  hash = grub_crypto_lookup_md_by_name (d->hash);
++  if (!hash)
++      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "Couldn't load %s hash", d->hash);
++
++  /* Calculate the candidate key's digest */
++  gcry_err = grub_crypto_pbkdf2 (hash,
++				 candidate_key, candidate_key_len,
++				 salt, saltlen,
++				 d->iterations,
++				 candidate_digest, digestlen);
++  if (gcry_err)
++      return grub_crypto_gcry_error (gcry_err);
++
++  if (grub_memcmp (candidate_digest, digest, digestlen) != 0)
++      return grub_error (GRUB_ERR_ACCESS_DENIED, "Mismatching digests");
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++luks2_decrypt_key (grub_uint8_t *out_key,
++		   grub_disk_t disk, grub_cryptodisk_t crypt,
++		   grub_luks2_keyslot_t *k,
++		   const grub_uint8_t *passphrase, grub_size_t passphraselen)
++{
++  grub_uint8_t area_key[GRUB_CRYPTODISK_MAX_KEYLEN];
++  grub_uint8_t salt[GRUB_CRYPTODISK_MAX_KEYLEN];
++  grub_uint8_t *split_key = NULL;
++  grub_size_t saltlen = sizeof (salt);
++  char cipher[32], *p;;
++  const gcry_md_spec_t *hash;
++  gcry_err_code_t gcry_err;
++  grub_err_t err;
++
++  if (!base64_decode(k->kdf.salt, grub_strlen (k->kdf.salt),
++		     (char *)salt, &saltlen))
++    {
++      err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid keyslot salt");
++      goto err;
++    }
++
++  /* Calculate the binary area key of the user supplied passphrase. */
++  switch (k->kdf.type)
++    {
++      case LUKS2_KDF_TYPE_ARGON2I:
++	err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Argon2 not supported");
++	goto err;
++      case LUKS2_KDF_TYPE_PBKDF2:
++	hash = grub_crypto_lookup_md_by_name (k->kdf.u.pbkdf2.hash);
++	if (!hash)
++	  {
++	    err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "Couldn't load %s hash",
++			      k->kdf.u.pbkdf2.hash);
++	    goto err;
++	  }
++
++	gcry_err = grub_crypto_pbkdf2 (hash, (grub_uint8_t *) passphrase,
++				       passphraselen,
++				       salt, saltlen,
++				       k->kdf.u.pbkdf2.iterations,
++				       area_key, k->area.key_size);
++	if (gcry_err)
++	  {
++	    err = grub_crypto_gcry_error (gcry_err);
++	    goto err;
++	  }
++
++	break;
++    }
++
++  /* Set up disk encryption parameters for the key area */
++  grub_strncpy (cipher, k->area.encryption, sizeof(cipher));
++  p = grub_memchr (cipher, '-', grub_strlen (cipher));
++  if (!p)
++      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid encryption");
++  *p = '\0';
++
++  err = grub_cryptodisk_setcipher (crypt, cipher, p + 1);
++  if (err)
++      return err;
++
++  gcry_err = grub_cryptodisk_setkey (crypt, area_key, k->area.key_size);
++  if (gcry_err)
++    {
++      err = grub_crypto_gcry_error (gcry_err);
++      goto err;
++    }
++
++ /* Read and decrypt the binary key area with the area key. */
++  split_key = grub_malloc (k->area.size);
++  if (!split_key)
++    {
++      err = grub_errno;
++      goto err;
++    }
++
++  grub_errno = GRUB_ERR_NONE;
++  err = grub_disk_read (disk, 0, k->area.offset, k->area.size, split_key);
++  if (err)
++    {
++      grub_dprintf ("luks2", "Read error: %s\n", grub_errmsg);
++      goto err;
++    }
++
++  gcry_err = grub_cryptodisk_decrypt (crypt, split_key, k->area.size, 0);
++  if (gcry_err)
++    {
++      err = grub_crypto_gcry_error (gcry_err);
++      goto err;
++    }
++
++  /* Configure the hash used for anti-forensic merging. */
++  hash = grub_crypto_lookup_md_by_name (k->af.hash);
++  if (!hash)
++    {
++      err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "Couldn't load %s hash",
++			k->af.hash);
++      goto err;
++    }
++
++  /* Merge the decrypted key material to get the candidate master key. */
++  gcry_err = AF_merge (hash, split_key, out_key, k->key_size, k->af.stripes);
++  if (gcry_err)
++    {
++      err = grub_crypto_gcry_error (gcry_err);
++      goto err;
++    }
++
++  grub_dprintf ("luks2", "Candidate key recovered\n");
++
++err:
++  grub_free (split_key);
++  return err;
++}
++
++static grub_err_t
++luks2_recover_key (grub_disk_t disk,
++		   grub_cryptodisk_t crypt)
++{
++  grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
++  char passphrase[MAX_PASSPHRASE], cipher[32];
++  char *json = NULL, *part = NULL, *ptr;
++  grub_luks2_header_t header;
++  grub_luks2_keyslot_t keyslot;
++  grub_luks2_digest_t digest;
++  grub_luks2_segment_t segment;
++  grub_size_t candidate_key_len = 0;
++  gcry_err_code_t gcry_err;
++  const jsmntok_t *keyslots;
++  jsmntok_t tokens[512];
++  jsmn_parser parser;
++  grub_err_t err;
++  int i;
++
++  err = luks2_read_header (disk, &header);
++  if (err)
++    return err;
++
++  json = grub_zalloc (grub_be_to_cpu64 (header.hdr_size) - sizeof (header));
++  if (!json)
++      return GRUB_ERR_OUT_OF_MEMORY;
++
++  /* Read the JSON area. */
++  err = grub_disk_read (disk, 0, grub_be_to_cpu64 (header.hdr_offset) + sizeof (header),
++			grub_be_to_cpu64 (header.hdr_size) - sizeof (header), json);
++  if (err)
++      goto err;
++
++  ptr = grub_memchr(json, 0, grub_be_to_cpu64 (header.hdr_size) - sizeof (header));
++  if (!ptr)
++    goto err;
++
++  jsmn_init(&parser);
++  if (jsmn_parse (&parser, json, grub_be_to_cpu64 (header.hdr_size), tokens, ARRAY_SIZE(tokens)) < 0)
++    {
++      err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid LUKS2 JSON header");
++      goto err;
++    }
++
++  /* Get the passphrase from the user. */
++  if (disk->partition)
++    part = grub_partition_get_name (disk->partition);
++  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), disk->name,
++		disk->partition ? "," : "", part ? : "",
++		crypt->uuid);
++  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
++    {
++      err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
++      goto err;
++    }
++
++  err = jsmn_get_object (&keyslots, json, &tokens[0], "keyslots");
++  if (err)
++      goto err;
++
++  /* Try all keyslot */
++  for (i = 0; i < keyslots->size; i++)
++    {
++      err = luks2_get_keyslot(&keyslot, &digest, &segment, json, tokens, i);
++      if (err)
++	goto err;
++
++      if (keyslot.priority == 0)
++	{
++	  grub_dprintf ("luks2", "Ignoring keyslot %d due to priority\n", i);
++	  continue;
++        }
++
++      grub_dprintf ("luks2", "Trying keyslot %d\n", i);
++
++      /* Set up disk according to keyslot's segment. */
++      crypt->offset = segment.offset / segment.sector_size;
++      crypt->log_sector_size = sizeof (unsigned int) * 8
++		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
++      if (grub_strcmp (segment.size, "dynamic") == 0)
++	crypt->total_length = grub_disk_get_size (disk) - crypt->offset;
++      else
++	crypt->total_length = grub_strtoull(segment.size, NULL, 10);
++
++      err = luks2_decrypt_key (candidate_key, disk, crypt, &keyslot,
++			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
++      if (err)
++	{
++	  grub_dprintf ("luks2", "Decryption with keyslot %d failed", i);
++	  continue;
++	}
++
++      err = luks2_verify_key (&digest, candidate_key, keyslot.key_size);
++      if (err)
++	{
++	  grub_dprintf ("luks2", "Could not open keyslot %d\n", i);
++	  continue;
++	}
++
++      /* TRANSLATORS: It's a cryptographic key slot: one element of an array
++	 where each element is either empty or holds a key. */
++      grub_printf_ (N_("Slot %d opened\n"), i);
++
++      candidate_key_len = keyslot.key_size;
++      break;
++    }
++  if (candidate_key_len == 0)
++    {
++      err = grub_error (GRUB_ERR_ACCESS_DENIED, "Invalid passphrase");
++      goto err;
++    }
++
++  /* Set up disk cipher. */
++  grub_strncpy (cipher, segment.encryption, sizeof(cipher));
++  ptr = grub_memchr (cipher, '-', grub_strlen (cipher));
++  if (!ptr)
++      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid encryption");
++  *ptr = '\0';
++
++  err = grub_cryptodisk_setcipher (crypt, cipher, ptr + 1);
++  if (err)
++      goto err;
++
++  /* Set the master key. */
++  gcry_err = grub_cryptodisk_setkey (crypt, candidate_key, candidate_key_len);
++  if (gcry_err)
++    {
++      err = grub_crypto_gcry_error (gcry_err);
++      goto err;
++    }
++
++err:
++  grub_free (part);
++  grub_free (json);
++  return err;
++}
++
++static struct grub_cryptodisk_dev luks2_crypto = {
++  .scan = luks2_scan,
++  .recover_key = luks2_recover_key
++};
++
++GRUB_MOD_INIT (luks2)
++{
++  grub_cryptodisk_dev_register (&luks2_crypto);
++}
++
++GRUB_MOD_FINI (luks2)
++{
++  grub_cryptodisk_dev_unregister (&luks2_crypto);
++}
 -- 
 2.23.0
 
