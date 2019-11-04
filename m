@@ -1,75 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iRa6e-0001Na-Sh
-	for mharc-grub-devel@gnu.org; Mon, 04 Nov 2019 06:01:08 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57309)
+	id 1iRa8J-0002HK-E0
+	for mharc-grub-devel@gnu.org; Mon, 04 Nov 2019 06:02:51 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57478)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1iRa6b-0001L6-Jf
- for grub-devel@gnu.org; Mon, 04 Nov 2019 06:01:07 -0500
+ id 1iRa8G-0002F1-N9
+ for grub-devel@gnu.org; Mon, 04 Nov 2019 06:02:49 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1iRa6W-00064F-Hj
- for grub-devel@gnu.org; Mon, 04 Nov 2019 06:01:05 -0500
-Received: from wout3-smtp.messagingengine.com ([64.147.123.19]:38709)
+ (envelope-from <ps@pks.im>) id 1iRa8F-0006Rh-Mf
+ for grub-devel@gnu.org; Mon, 04 Nov 2019 06:02:48 -0500
+Received: from wout3-smtp.messagingengine.com ([64.147.123.19]:40817)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1iRa6V-00063Z-ST
- for grub-devel@gnu.org; Mon, 04 Nov 2019 06:01:00 -0500
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1iRa8F-0006RV-Et
+ for grub-devel@gnu.org; Mon, 04 Nov 2019 06:02:47 -0500
 Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.west.internal (Postfix) with ESMTP id 5DB945B8;
- Mon,  4 Nov 2019 06:00:56 -0500 (EST)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute1.internal (MEProxy); Mon, 04 Nov 2019 06:00:56 -0500
+ by mailout.west.internal (Postfix) with ESMTP id 741535C1;
+ Mon,  4 Nov 2019 06:02:46 -0500 (EST)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute1.internal (MEProxy); Mon, 04 Nov 2019 06:02:46 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=fT/HI3GBKYweZXLk+OPBae+7bDB
- 6sVkY17IZD2sH+XI=; b=YuREMKGBk/DluTKN5bT1eGcak1MR0VZG5UZa82GQvjT
- J+++qL5UVJpbSlmBuutY/BWo8EHVpyJKzVoDgBm1/Wkviz/am96jeXi6F12babmd
- dGlJ3cMiWqAmj99EBaFuyhSkUpXJ8Df7tcx/EvF8M+je4E1ZPUrVZ1gE7d+fZOsE
- X/t/qNFzFfaWAVBCmFmOq+neVQgfZLg5YbO3xU5Pmn7l5dNq9swvjxNxDcDkt+8v
- TWU7eVfIyoJlTG1IBI06u0iBT8EjZbiOTGAx+KHHqbikG9ba9At8n1SuBMJN3S3n
- VdPgV6aCbl0uIwEtMxQMWbFMU3hR2dKXrkiyzd+tg4A==
+ :content-type:in-reply-to; s=fm2; bh=pU5VUfPsBRchJGTb6lJHWlu1HgU
+ IYUL/R1H9S0RnjWs=; b=NhLMVe6gNgOcLmWO8yQ6+hsdhpeCLQ8qB5p0SgQp3+b
+ okBpLHby5ZnrU3t8EoILDLCovdR8HBZZRXtT2RmPeC4eT+NSs1wbP6eRVHAOyL8i
+ XZ+yJq8xqWm8GbNUHzEwjQnKH4b0kvialS6CFqxRey2WtdYJAGIgctcga0G856z7
+ IwyYuqsTxf6eHbjYzwp82C8MmE1mx6lOBQKDX/SfSAUNIa7QTuVuUAYy/ixSaki6
+ 7Sg91XrT1JyLQDcjoWofFJGazHT1goSL86+EBz4tUXHVLNzaLPB2IHG0GFaivNn/
+ P8ip2OoY0DrhouHRTOL7fOUpv6oVPzajspStQuA+P4w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=fT/HI3
- GBKYweZXLk+OPBae+7bDB6sVkY17IZD2sH+XI=; b=NgVSlzITox+1+nlfEtOLeR
- kEikp7zMnwN5raLbzjJve71LfKO9Zmd33wh0wkcSUGeLDSxSCD+L4TcgVxKX5hYX
- wRkbvKl62qJvktmr1xte6xhVRN8eD6y6L1gmFcB17WDEaO7K0aYkJTf077mQQA1J
- 5uQmJ0O27B9r9OAqsZ7xqETU4mgG/SgMg8Whti+a9fdjbpu/U4ycQKViGMJjtPef
- fqCo7VbN4+ORb8xuBoU3POQsY1SBT5MXtrAETRLwzXv1bQN4aO/AEnRQwloTcg2L
- jPOZMtXXibdNhuE3OJhf42VO25M6lkBaJUmgiqYnrFFI7hqTYn+BP+VP7rfMbUgA
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=pU5VUf
+ PsBRchJGTb6lJHWlu1HgUIYUL/R1H9S0RnjWs=; b=pc3qHWeXQY2n2D5DIB3bu2
+ PScLzmx1AReZEhn4QI3C43hyLjizlxaOXFYJ2tiT9LQg4/Nq0iHODDCa0UB04A6V
+ pl25qeOaPBv+cDNzjW+pihhPF3ch0Xm34Rs1FYTo4Z1s0bW1Mle2TyV8ovP+A6Li
+ 37x/sNwe8eCh2uNMmG5TZvTPCcAbdohNSbng1eXxkYkFa3P96yq43fl4B5Myf44w
+ +gvgc5sYObEI/TIG0mFLvffLhuhkzuIyjbAMKCh/duBQnBTaHUCATeNp+awz+JHR
+ hDB8PDP2gRsSKtYrKvoqu9crnyB7i9p0JmOB0XH/Wwsq5weFia8vVaSSsk0k76cQ
  ==
-X-ME-Sender: <xms:5wTAXZfpjBXD4zLcRMVGI2BYzIjmhBhvzeJCANk9AZNvsv1lsC_ZYA>
+X-ME-Sender: <xms:VQXAXdGc-YVcmmdQcIdjU4trQ1QWebbW9VMqW_9Hp1DSzDFqwQICCw>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedruddufedgvdefucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
  cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
  tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucfkphepkeelrdduvd
  drheelrdegheenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimhenucev
- lhhushhtvghrufhiiigvpedt
-X-ME-Proxy: <xmx:5wTAXQGRdNv_5LpZjj1KrkH8cM4BX45agQThgfZRpAEMt4ZLAuU6BA>
- <xmx:5wTAXRdUIXIG0OdbZDFiN6oG_8hwdfuiYk1GxMXPIEGsWko8FxhcLQ>
- <xmx:5wTAXdArRjV0t0Tk001QOYqe9DFYht5gT0NcFD-vsYeOHAVRWKzWVg>
- <xmx:5wTAXfnE2DIqhvZsSaflKyKyt3BlT4pSfGNoPyE7wyGX7e6ZAfimwQ>
+ lhhushhtvghrufhiiigvpedu
+X-ME-Proxy: <xmx:VQXAXclhb-B_nM9akmhq9HSburvvJOBE67to25neeyxRsNPCZQvspA>
+ <xmx:VQXAXYfb1K0gOEW23AKh8g8jGN4MFtuHE0VQRC--KhioYZsF4b_gNQ>
+ <xmx:VQXAXWawS6JyyJbK0X54o-CpNd1rNwJCmkp3a0lTDYxglzINGOILgg>
+ <xmx:VgXAXXgstPHVN67CMpsQDJRwMk0chJWlc_IMnDWxn7A_rCwax2NpBw>
 Received: from NSJAIL (x590c3b2d.dyn.telefonica.de [89.12.59.45])
- by mail.messagingengine.com (Postfix) with ESMTPA id 2630E80064;
- Mon,  4 Nov 2019 06:00:55 -0500 (EST)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 29A053060057;
+ Mon,  4 Nov 2019 06:02:45 -0500 (EST)
 Received: from localhost (10.192.0.11 [10.192.0.11])
- by NSJAIL (OpenSMTPD) with ESMTPSA id 3e663348
+ by NSJAIL (OpenSMTPD) with ESMTPSA id cf0c6d13
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Mon, 4 Nov 2019 11:00:53 +0000 (UTC)
-Date: Mon, 4 Nov 2019 12:00:53 +0100
+ Mon, 4 Nov 2019 11:02:43 +0000 (UTC)
+Date: Mon, 4 Nov 2019 12:02:42 +0100
 From: Patrick Steinhardt <ps@pks.im>
 To: Max Tottenham <mtottenh@akamai.com>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH 2/6] jsmn: Add convenience functions
-Message-ID: <20191104110053.GA2673@ncase>
+Subject: Re: [PATCH 3/6] bootstrap: Add gnulib's base64 module
+Message-ID: <20191104110242.GB2673@ncase>
 References: <cover.1572717208.git.ps@pks.im>
- <d734ff069484db2862b16e55d622a0d2a8243c02.1572717208.git.ps@pks.im>
- <20191104102620.GA923@akamai.com>
+ <886d2a055eed285759cff7cc9272116a8934f3d3.1572717208.git.ps@pks.im>
+ <20191104103000.GB923@akamai.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="vtzGhvizbBRQ85DL"
+ protocol="application/pgp-signature"; boundary="EuxKj2iCbKjpUGkD"
 Content-Disposition: inline
-In-Reply-To: <20191104102620.GA923@akamai.com>
+In-Reply-To: <20191104103000.GB923@akamai.com>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
 X-Received-From: 64.147.123.19
@@ -84,78 +84,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Nov 2019 11:01:07 -0000
+X-List-Received-Date: Mon, 04 Nov 2019 11:02:49 -0000
 
 
---vtzGhvizbBRQ85DL
+--EuxKj2iCbKjpUGkD
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 04, 2019 at 10:26:21AM +0000, Max Tottenham wrote:
+On Mon, Nov 04, 2019 at 10:30:01AM +0000, Max Tottenham wrote:
 > On 11/02, Patrick Steinhardt wrote:
-> > The newly added jsmn library is a really bare-bones library that
-> > focusses on simplicity. Because of that, it is lacking some functions
-> > for convenience to abstract away some of its inner workings and to make
-> > code easier to read. As such, we're now adding some functions that are
-> > going to be used by the LUKS2 implementation later on.
-> >=20
-> > Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> > ---
-> >  include/grub/jsmn.h | 108 ++++++++++++++++++++++++++++++++++++++++++++
-> >  1 file changed, 108 insertions(+)
-> >=20
+[snip]
+> > --- /dev/null
+> > +++ b/grub-core/lib/gnulib-patches/fix-base64.patch
+> > @@ -0,0 +1,26 @@
+> > +diff --git a/lib/base64.h b/lib/base64.h
+> > +index 9cd0183b8..7b06e03df 100644
+> > +--- a/lib/base64.h
+> > ++++ b/lib/base64.h
+> > +@@ -21,8 +21,10 @@
+> > + /* Get size_t. */
+> > + # include <stddef.h>
+> > +=20
+> > +-/* Get bool. */
+> > +-# include <stdbool.h>
+> > ++#ifndef GRUB_POSIX_BOOL_DEFINED
+> > ++typedef enum { false =3D 0, true =3D 1 } bool;
+> > ++#define GRUB_POSIX_BOOL_DEFINED 1
+> > ++#endif
+> > +=20
+> > + # ifdef __cplusplus
+> > + extern "C" {
+> > +@@ -38,7 +40,7 @@ struct base64_decode_context
+> > +   char buf[4];
+> > + };
+> > +=20
+> > +-extern bool isbase64 (char ch) _GL_ATTRIBUTE_CONST;
+> > ++extern bool isbase64 (char ch);
 >=20
-> Would it not make sense to keep the additions in a separate header from
-> the vendored upstream library? That way it'll likely be easier to pull
-> in any updates.
+> Is there a reason the const attribute has been removed from this
+> function in this patch? If so then I think you should add a rationale
+> for that in your commit message.
 
-Yeah, I thought about that, too. I wasn't sure about where
-"jsmn.h" and our own extension should live, though, which is why
-I just bailed for now and waited on some feedback. I could
-imagine two things:
-
-    - We create "include/grub/json.h" with an API that uses
-      GRUB's coding style. It would thus work as a wrapper around
-      the jsmn API and contain functions like "grub_json_parse",
-      "grub_json_get_object" and also a struct "grub_json_t" that
-      contains all things required to work with the parsed JSON
-      object. The implementation would be contained in
-      "gurb-core/lib/json.c" and use "grub-core/lib/jsmn.h",
-      which would be the unmodified upstream library. This would
-      allow us to swap out the JSON parser in the future more
-      easily without breaking any users and also make the API
-      feel less foreign.
-
-    - Or there is both a "include/grub/jsmn.h" and
-      "include/grub/json.h", where the former one is the
-      unmodified JSMN dependency and the latter one provides our
-      own extended functions.
-
-I feel like the first one would be much cleaner, but I'd love
-to hear what you think about this first.
+Fair. I remember that the attribute wasn't defined when it's been
+included by others, probably due to a missing include. I'll make
+sure to add some more details to the commit message.
 
 Patrick
 
---vtzGhvizbBRQ85DL
+--EuxKj2iCbKjpUGkD
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCAAdFiEEtmscHsieVjl9VyNUEXxntp6r8SwFAl3ABOMACgkQEXxntp6r
-8Szi2hAAj1jiTLeEM+1+3jgx/72CO1gmr2Y4qFGAuN9/3kk+hxYN8fbsUb+R70Zp
-UPjgCArahXhuulec8tSbN8EXUAkCyAKHdD59QPKPuiDicZze+w59Uh0n6sA0Ssin
-UBT9/pPZshzOmmH+YaoeEiIavs9OrpoXEvC+AqvIm+F8mlGudy2CIryxCkZu77SJ
-b6jRnx2VUIKYwuB7d9Io/1HzAWwtu3FQ4DEegcYXeNEojsOOBQ2HM20wipYEfr+U
-z3up2xDRYqJlC2YE4doWNzLrrraK5Mj6pIi53UqfdQIH1BOfrJnWrbsK1cNzakpM
-C2kheybzCW2yzUVsCGR08jZemyhi7hlCqm0Pi6DQS0z5nq2ZWQlIonQxu6cvj3sg
-Mc7298jM7vtpIZRLutayaulQU9I/FfMVg/9ItfV48XQyY7Fq4V1AYLypaFgGIYVe
-IzHynKWq9UwRPE0xneeUPOfLK79e+lvULH0Iv88RkXliYwJ51axC102Lk3WvbwL3
-MAiVRKqmLRGT7pm3cwsAz/QzzflBa9UHJsMIsnqGKeZox5X2bXZNacPVSaWFsjn4
-KO2qGUq+OFh/ztGC8XII8I38Qqamify0DIn2xyuFibwe8t7IyTUSSI7H0klNQWFc
-WBqA+bMO9UlJh0ELC72zskYYiq6MlnMM5ab2430/O/uiW0lGm0c=
-=T1DU
+iQIzBAABCAAdFiEEtmscHsieVjl9VyNUEXxntp6r8SwFAl3ABVIACgkQEXxntp6r
+8Sw2yQ//fh6mNFM8RWdbnpcPz/aA5EA1qPdObUADWLIrQ6egCZFbm6wiTwq1xS8k
+q5My+GTT6+vStPLh8cZ1cTDuLIiW/2liZt/zXiBZvA33ruG4bquOXbtL6RTMuOhL
+r4KSm7Faw0vWSOy4m/XHTom6/uCpsMoWhu8RyBxqRNY7JV/7weVS318EJmAc/a3M
+xfUjiqfDXWHe8QXOL6hMxycHxjAM3HRQ04+kTnPbOhMpcVaLsE4ywM6jrBzuKliK
+7lXTOM3ai5Z78iOqMGRYtfJVKqgGnT/0jMSqTHEavXXrZhA+ITOsOAuL6Dy6fEhw
+j8Q0txQ6RrsiX025k0ZcUQeEZwqWbWYjwkohp+Lwk3xOiUJhhV/3soFY4fmNpeim
+xqCpaxN2InZcXdeltMg/bR7I3nW38xCnYib+PIUJ+ZYr19T9sg+F0K8XMJuZfjkL
+65oH3xIL7p+cyFnxZrvscHl5Tjeut6qClzbq9R6812uAWqVARRri1tmKZs4gSA1Q
+zps9fJj2CsGJNDP/ib8Ip9ui1sFwcEeYR49hoGV9XesnVCo4r+vYjev12aMhg6ni
+Bjsd6SYV0eWl9ljA/cN+9Sqk9AwpuNZsvRiASnOtx1xy1J7VJNf9xWlUnVUjx5Sw
+z0zG/L7QmiSHn9Nl1YExBVqojmjcOf6w4omAkmfe8RrDIlFcmjc=
+=4eeu
 -----END PGP SIGNATURE-----
 
---vtzGhvizbBRQ85DL--
+--EuxKj2iCbKjpUGkD--
 
