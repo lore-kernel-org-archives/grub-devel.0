@@ -1,37 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iRf8d-0008UL-Sk
-	for mharc-grub-devel@gnu.org; Mon, 04 Nov 2019 11:23:31 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52020)
+	id 1iRgNq-0004Uh-IN
+	for mharc-grub-devel@gnu.org; Mon, 04 Nov 2019 12:43:18 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35759)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dave@twin.jikos.cz>) id 1iRf8a-0008SG-Qv
- for grub-devel@gnu.org; Mon, 04 Nov 2019 11:23:29 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1iRgNk-0004U2-2R
+ for grub-devel@gnu.org; Mon, 04 Nov 2019 12:43:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dave@twin.jikos.cz>) id 1iRf8Z-0006Vn-L2
- for grub-devel@gnu.org; Mon, 04 Nov 2019 11:23:28 -0500
-Received: from twin.jikos.cz ([91.219.245.39]:39012)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <dave@twin.jikos.cz>) id 1iRf8Z-0006VQ-Ak
- for grub-devel@gnu.org; Mon, 04 Nov 2019 11:23:27 -0500
-Received: from twin.jikos.cz (dave@[127.0.0.1])
- by twin.jikos.cz (8.13.6/8.13.6) with ESMTP id xA4GNMXL011921
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-SHA bits=256 verify=NO);
- Mon, 4 Nov 2019 17:23:23 +0100
-Received: (from dave@localhost)
- by twin.jikos.cz (8.13.6/8.13.6/Submit) id xA4GNMnS011920;
- Mon, 4 Nov 2019 17:23:22 +0100
-Date: Mon, 4 Nov 2019 17:23:22 +0100
-From: David Sterba <dave@jikos.cz>
-To: grub-devel@gnu.org
-Subject: [PATCH 1/1] btrfs: add support for new raid1c34 profiles
-Message-ID: <b69361bef0534a348a498ea51d655b02fcf4a550.1572879417.git.dsterba@suse.com>
-Reply-To: dave@jikos.cz
-Mime-Version: 1.0
+ (envelope-from <dkiper@net-space.pl>) id 1iRgNi-0005vI-7p
+ for grub-devel@gnu.org; Mon, 04 Nov 2019 12:43:11 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:51286)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iRgNh-0005qu-RS
+ for grub-devel@gnu.org; Mon, 04 Nov 2019 12:43:10 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:49622 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1927644AbfKDRmy (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 4 Nov 2019 18:42:54 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Mon, 4 Nov 2019 18:42:51 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Max Tottenham <mtottenh@akamai.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 2/6] jsmn: Add convenience functions
+Message-ID: <20191104174251.u2y7dtkj4rvg5zkt@tomti.i.net-space.pl>
+References: <cover.1572717208.git.ps@pks.im>
+ <d734ff069484db2862b16e55d622a0d2a8243c02.1572717208.git.ps@pks.im>
+ <20191104102620.GA923@akamai.com> <20191104110053.GA2673@ncase>
+MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1572879417.git.dsterba@suse.com>
-User-Agent: Mutt/1.4.2.2i
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.4.x [fuzzy]
-X-Received-From: 91.219.245.39
+In-Reply-To: <20191104110053.GA2673@ncase>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -43,55 +47,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 04 Nov 2019 16:23:30 -0000
+X-List-Received-Date: Mon, 04 Nov 2019 17:43:14 -0000
 
-There are new 3- and 4-copy variants of RAID1, estimated to be merged to
-kernel 5.5. Add the two new profiles to the list of recognized ones. As
-this builds on the same code as RAID1, only the redundancy level needs
-to be adjusted, the rest is done by the existing code.
+On Mon, Nov 04, 2019 at 12:00:53PM +0100, Patrick Steinhardt wrote:
+> On Mon, Nov 04, 2019 at 10:26:21AM +0000, Max Tottenham wrote:
+> > On 11/02, Patrick Steinhardt wrote:
+> > > The newly added jsmn library is a really bare-bones library that
+> > > focusses on simplicity. Because of that, it is lacking some functions
+> > > for convenience to abstract away some of its inner workings and to make
+> > > code easier to read. As such, we're now adding some functions that are
+> > > going to be used by the LUKS2 implementation later on.
+> > >
+> > > Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> > > ---
+> > >  include/grub/jsmn.h | 108 ++++++++++++++++++++++++++++++++++++++++++++
+> > >  1 file changed, 108 insertions(+)
+> > >
+> >
+> > Would it not make sense to keep the additions in a separate header from
+> > the vendored upstream library? That way it'll likely be easier to pull
+> > in any updates.
+>
+> Yeah, I thought about that, too. I wasn't sure about where
+> "jsmn.h" and our own extension should live, though, which is why
+> I just bailed for now and waited on some feedback. I could
+> imagine two things:
+>
+>     - We create "include/grub/json.h" with an API that uses
+>       GRUB's coding style. It would thus work as a wrapper around
+>       the jsmn API and contain functions like "grub_json_parse",
+>       "grub_json_get_object" and also a struct "grub_json_t" that
+>       contains all things required to work with the parsed JSON
+>       object. The implementation would be contained in
+>       "gurb-core/lib/json.c" and use "grub-core/lib/jsmn.h",
+>       which would be the unmodified upstream library. This would
+>       allow us to swap out the JSON parser in the future more
+>       easily without breaking any users and also make the API
+>       feel less foreign.
+>
+>     - Or there is both a "include/grub/jsmn.h" and
+>       "include/grub/json.h", where the former one is the
+>       unmodified JSMN dependency and the latter one provides our
+>       own extended functions.
 
-Signed-off-by: David Sterba <dsterba@suse.com>
----
- grub-core/fs/btrfs.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+I would like to see JSON functionality in a module. Good example is
+in commit 461f1d8af (zstd: Import upstream zstd-1.3.6). So, please
+create grub-core/lib/json and put jsmn.h there in unmodified form.
+Then create json.c and put all required module and convenience
+functions there. If you need some globally available stuff please
+put it into include/grub/json.h. Last but not least, I want to ask
+you to describe jsmn.h import steps in docs/grub-dev.texi. Good example
+is in commit 35b909062 (gnulib: Upgrade Gnulib and switch to bootstrap
+tool).
 
-diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index 48bd3d04a5e6..66e301b3f13c 100644
---- a/grub-core/fs/btrfs.c
-+++ b/grub-core/fs/btrfs.c
-@@ -136,6 +136,8 @@ struct grub_btrfs_chunk_item
- #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
- #define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
- #define GRUB_BTRFS_CHUNK_TYPE_RAID6         0x100
-+#define GRUB_BTRFS_CHUNK_TYPE_RAID1C3       0x200
-+#define GRUB_BTRFS_CHUNK_TYPE_RAID1C4       0x400
-   grub_uint8_t dummy2[0xc];
-   grub_uint16_t nstripes;
-   grub_uint16_t nsubstripes;
-@@ -964,14 +966,20 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
- 	      csize = (stripen + 1) * stripe_length - off;
- 	      break;
- 	    }
-+	  case GRUB_BTRFS_CHUNK_TYPE_RAID1C4:
-+	    redundancy++;
-+	    /* fall through */
-+	  case GRUB_BTRFS_CHUNK_TYPE_RAID1C3:
-+	    redundancy++;
-+	    /* fall through */
- 	  case GRUB_BTRFS_CHUNK_TYPE_DUPLICATED:
- 	  case GRUB_BTRFS_CHUNK_TYPE_RAID1:
- 	    {
--	      grub_dprintf ("btrfs", "RAID1\n");
-+	      redundancy++;
-+	      grub_dprintf ("btrfs", "RAID1 (copies: %d)\n", redundancy);
- 	      stripen = 0;
- 	      stripe_offset = off;
- 	      csize = grub_le_to_cpu64 (chunk->size) - off;
--	      redundancy = 2;
- 	      break;
- 	    }
- 	  case GRUB_BTRFS_CHUNK_TYPE_RAID0:
--- 
-2.23.0
+I will send you more comments in the following days...
 
+Daniel
 
