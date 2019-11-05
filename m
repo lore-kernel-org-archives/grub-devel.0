@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iRxcj-0008Lx-M0
-	for mharc-grub-devel@gnu.org; Tue, 05 Nov 2019 07:07:49 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52616)
+	id 1iRxnO-0004er-ID
+	for mharc-grub-devel@gnu.org; Tue, 05 Nov 2019 07:18:50 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55242)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iRxcg-0008LK-Rg
- for grub-devel@gnu.org; Tue, 05 Nov 2019 07:07:47 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1iRxnM-0004cG-5M
+ for grub-devel@gnu.org; Tue, 05 Nov 2019 07:18:49 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iRxcf-00011M-8Y
- for grub-devel@gnu.org; Tue, 05 Nov 2019 07:07:46 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:52624)
+ (envelope-from <dkiper@net-space.pl>) id 1iRxnK-0007U6-Ow
+ for grub-devel@gnu.org; Tue, 05 Nov 2019 07:18:48 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:52644)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iRxce-0000yI-TX
- for grub-devel@gnu.org; Tue, 05 Nov 2019 07:07:45 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:50736 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iRxnK-0007Ta-EE
+ for grub-devel@gnu.org; Tue, 05 Nov 2019 07:18:46 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50748 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1844240AbfKEMHm (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 5 Nov 2019 13:07:42 +0100
+ id S1835119AbfKEMSo (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 5 Nov 2019 13:18:44 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 5 Nov 2019 13:07:40 +0100
+Date: Tue, 5 Nov 2019 13:18:41 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <MChang@suse.com>
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: Re: [PATCH] set linux file descriptor to O_CLOEXEC as default
-Message-ID: <20191105120740.nzucxjfxuq5qkjur@tomti.i.net-space.pl>
-References: <20191105091915.29462-1-mchang@suse.com>
+To: David Sterba <dave@jikos.cz>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 1/1] btrfs: add support for new raid1c34 profiles
+Message-ID: <20191105121841.hikaxyfj3dh46rvm@tomti.i.net-space.pl>
+References: <cover.1572879417.git.dsterba@suse.com>
+ <b69361bef0534a348a498ea51d655b02fcf4a550.1572879417.git.dsterba@suse.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20191105091915.29462-1-mchang@suse.com>
+In-Reply-To: <b69361bef0534a348a498ea51d655b02fcf4a550.1572879417.git.dsterba@suse.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -44,37 +45,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Nov 2019 12:07:48 -0000
+X-List-Received-Date: Tue, 05 Nov 2019 12:18:49 -0000
 
-On Tue, Nov 05, 2019 at 09:19:26AM +0000, Michael Chang wrote:
-> We are often bothered by this sort of lvm warning while running grub-install or
-> grub-install every now and then.
+On Mon, Nov 04, 2019 at 05:23:22PM +0100, David Sterba wrote:
+> There are new 3- and 4-copy variants of RAID1, estimated to be merged to
+> kernel 5.5. Add the two new profiles to the list of recognized ones. As
+> this builds on the same code as RAID1, only the redundancy level needs
+> to be adjusted, the rest is done by the existing code.
 >
-> File descriptor 4 (/dev/vda1) leaked on vgs invocation. Parent PID 1991: /usr/sbin/grub2-install
->
-> The requirement related to the warning is dictated in the lvm man page.
->
-> "On invocation, lvm requires that only the standard file descriptors stdin,
-> stdout and stderr are available.  If others are found, they get closed and
-> messages are issued warning about the leak.  This warning can be suppressed by
-> setting the environment variable LVM_SUPPRESS_FD_WARNINGS."
->
-> While it coulde be disabled through settings, most linux distributions seem to
-> enable it by default and the justification provided by the developer looks to
-> be valid to me.
->
-> https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=466138#15
->
-> Rather than trying to close and reopen the file descriptor to the same file
-> multiple times, which is rather cumbersome, for the sake of no vgs invocation
-> could happen in between. This patch enables the close-on-exec flag (O_CLOEXEC)
-> for new file descriptor returned by the open() system call, making it closed
-> thus not inherited by the child process forked and executed by the exec()
-> family of functions.
->
-> Signed-off-by: Michael Chang <mchang@suse.com>
+> Signed-off-by: David Sterba <dsterba@suse.com>
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> but I will apply it
+if patches are in Linux kernel 5.5 (or later). So, please drop me a line
+when it happens.
 
 Daniel
+
+> ---
+>  grub-core/fs/btrfs.c | 12 ++++++++++--
+>  1 file changed, 10 insertions(+), 2 deletions(-)
+>
+> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+> index 48bd3d04a5e6..66e301b3f13c 100644
+> --- a/grub-core/fs/btrfs.c
+> +++ b/grub-core/fs/btrfs.c
+> @@ -136,6 +136,8 @@ struct grub_btrfs_chunk_item
+>  #define GRUB_BTRFS_CHUNK_TYPE_RAID10        0x40
+>  #define GRUB_BTRFS_CHUNK_TYPE_RAID5         0x80
+>  #define GRUB_BTRFS_CHUNK_TYPE_RAID6         0x100
+> +#define GRUB_BTRFS_CHUNK_TYPE_RAID1C3       0x200
+> +#define GRUB_BTRFS_CHUNK_TYPE_RAID1C4       0x400
+>    grub_uint8_t dummy2[0xc];
+>    grub_uint16_t nstripes;
+>    grub_uint16_t nsubstripes;
+> @@ -964,14 +966,20 @@ grub_btrfs_read_logical (struct grub_btrfs_data *data, grub_disk_addr_t addr,
+>  	      csize = (stripen + 1) * stripe_length - off;
+>  	      break;
+>  	    }
+> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID1C4:
+> +	    redundancy++;
+> +	    /* fall through */
+> +	  case GRUB_BTRFS_CHUNK_TYPE_RAID1C3:
+> +	    redundancy++;
+> +	    /* fall through */
+>  	  case GRUB_BTRFS_CHUNK_TYPE_DUPLICATED:
+>  	  case GRUB_BTRFS_CHUNK_TYPE_RAID1:
+>  	    {
+> -	      grub_dprintf ("btrfs", "RAID1\n");
+> +	      redundancy++;
+> +	      grub_dprintf ("btrfs", "RAID1 (copies: %d)\n", redundancy);
+>  	      stripen = 0;
+>  	      stripe_offset = off;
+>  	      csize = grub_le_to_cpu64 (chunk->size) - off;
+> -	      redundancy = 2;
+>  	      break;
+>  	    }
+>  	  case GRUB_BTRFS_CHUNK_TYPE_RAID0:
+> --
+> 2.23.0
 
