@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iRv2Q-0000nl-6Y
-	for mharc-grub-devel@gnu.org; Tue, 05 Nov 2019 04:22:10 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45479)
+	id 1iRvDz-000222-QM
+	for mharc-grub-devel@gnu.org; Tue, 05 Nov 2019 04:34:07 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47698)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <MChang@suse.com>) id 1iRv2N-0000hl-3F
- for grub-devel@gnu.org; Tue, 05 Nov 2019 04:22:08 -0500
+ (envelope-from <MChang@suse.com>) id 1iRvDx-000212-Bt
+ for grub-devel@gnu.org; Tue, 05 Nov 2019 04:34:06 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1iRv2L-0006OY-0N
- for grub-devel@gnu.org; Tue, 05 Nov 2019 04:22:06 -0500
-Received: from m4a0041g.houston.softwaregrp.com ([15.124.2.87]:47456)
+ (envelope-from <MChang@suse.com>) id 1iRvDs-0005sp-Am
+ for grub-devel@gnu.org; Tue, 05 Nov 2019 04:34:01 -0500
+Received: from m9a0002g.houston.softwaregrp.com ([15.124.64.67]:37741)
  by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1iRv2J-0006M9-Ur
- for grub-devel@gnu.org; Tue, 05 Nov 2019 04:22:04 -0500
-Received: FROM m4a0041g.houston.softwaregrp.com (15.120.17.147) BY
- m4a0041g.houston.softwaregrp.com WITH ESMTP FOR grub-devel@gnu.org;
- Tue,  5 Nov 2019 09:21:09 +0000
-Received: from M9W0068.microfocus.com (2002:f79:bf::f79:bf) by
- M4W0335.microfocus.com (2002:f78:1193::f78:1193) with Microsoft SMTP Server
+ (envelope-from <MChang@suse.com>) id 1iRvDs-0005sX-49
+ for grub-devel@gnu.org; Tue, 05 Nov 2019 04:34:00 -0500
+Received: FROM m9a0002g.houston.softwaregrp.com (15.121.0.190) BY
+ m9a0002g.houston.softwaregrp.com WITH ESMTP FOR grub-devel@gnu.org;
+ Tue,  5 Nov 2019 09:33:21 +0000
+Received: from M9W0067.microfocus.com (2002:f79:be::f79:be) by
+ M9W0067.microfocus.com (2002:f79:be::f79:be) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10; Tue, 5 Nov 2019 09:20:00 +0000
-Received: from NAM01-SN1-obe.outbound.protection.outlook.com (15.124.72.14) by
- M9W0068.microfocus.com (15.121.0.191) with Microsoft SMTP Server
+ 15.1.1591.10; Tue, 5 Nov 2019 09:33:01 +0000
+Received: from NAM03-CO1-obe.outbound.protection.outlook.com (15.124.72.11) by
+ M9W0067.microfocus.com (15.121.0.190) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10 via Frontend Transport; Tue, 5 Nov 2019 09:20:00 +0000
+ 15.1.1591.10 via Frontend Transport; Tue, 5 Nov 2019 09:33:01 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=MhVZCIFKIftYA17I5fKf46AZ0oRlc8Yjn0/UCKsy1ukbUSnmSV7EKuCyzoBR7dkIRhHui2dZyzLxh87y9P2RyUtMrMImL/ck7ifTNN0qo/T9Mj5XZTe58GDuzkKcWeM+nClg3Gu8aKvcD6SXeBX/W9gN+ydXX/f3S8BaQTTWx6X9aCC+aOznxq7D1sudsrK8H5q4uNsLTHWUBptKQc6LJMQeHSJTvRRR4EOr0sFSk6nZ5olwgz8S5YLQBetrHzy1L5l92BJfuGmJBvqtlQJq0CrwdpkUdhdVEr2Aq9/93h8nnNcH44vZsN+V8xW7576SP7I0EVfxhLetc7shFXhM3A==
+ b=EM5Dv/XxbF1lSNKr3rfNu64C1dLQ4umHPelzH/YOzhR5ic3yMF5GKP7vk3oTHr3a7L7FTSDw4r7+dyzXiH+3FpmQ2ysW7gq/ilByY3drQAlVse6cjzdA4SUix+jDtikdHg5yJcLKRzjjftPWe4rWMdLgjq0PMchniy4RUzeobXqOCszg39NEvKbhEQWXUvNzBBV5pzLiCzmdtqy5ytYbS9MMus3tc9MKPNc97vvDI1y7C1WtYaEbMnObRbjQzPaDPQrmHPHCZYJPtMUI9z7nYWPaf3wc5dyPQcuyufd5Yc5JdZxaMPwzsngqQhFjRU33oYQMHQpviGPlLE28FgQ9fg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=C6Z2DyTOFQHVSrVl59dF2nhPcs2ucDV4bYseMnCgN2g=;
- b=G5GJX9yjeP3CIJG5HmpeY7hsMd6T5usIGkUPsRwZRzq8020FoKNBZoiZXhXy6IuvcLXe1oea8tv+FOZ+6wWsxgHn8WPq/kcyQPbce+ehsnG4KXDygyKq7FvcKS4bg1F/0WGtgTHo8p4UmYyQGp+FpvrRvPzzxo0onVLHav0IQSNhYkxJ3UDECb+OcEOgUjyNLoZb7FY+UukGza0QYa84S8GksRJS/tnnlTwrKBxL+faRnI/puDIiB7xvyHTkiMi4AcMaRTp6vKqkjCchaQwpLjHxyhCE5UWCdNVaX+qWaXg5xlMdUPR15WZISlbIQWa3eMBoSAF3mysWUTo0gfq1Sw==
+ bh=TZEbBhmDMV+2WKpoCD/rwshfrTFx/Xxp5jdijFknCCc=;
+ b=UbVJ7fG/F4/p66EDuDl86zGdIiXCYUIA3wKbdDvBdPKR4jZfNJsbGeraqk6LFyUYPBqa4gTI6oaBAwzgxGlWdfjU1JgXW6HXJutUFUUQf0VgZ65HzMHMdy/sgUDEFI2EQL9xmRMTbX5qF8osJCdg1/LxRbno0VjQL13ZdiBx173+a52BSQf7ZmMfuDu2B5K4sfFPTLMNRIP2f2W5p6D1o2I0EpAgU9eEKdGd9ImcBdqCPCLJZBPrNeXd4DSezxIpeWRxwBfv1I0Znya8IeqQzMXcIvjxBxSLviWJvo5CIq4cMwIMN75gzPymzfDhXBdBHCW+XFHwmVWxaZovM66pJw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
 Received: from BY5PR18MB3122.namprd18.prod.outlook.com (10.255.139.11) by
- BY5PR18MB3249.namprd18.prod.outlook.com (10.255.138.28) with Microsoft SMTP
+ BY5PR18MB3283.namprd18.prod.outlook.com (10.255.139.203) with Microsoft SMTP
  Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2430.20; Tue, 5 Nov 2019 09:19:59 +0000
+ 15.20.2408.24; Tue, 5 Nov 2019 09:33:00 +0000
 Received: from BY5PR18MB3122.namprd18.prod.outlook.com
  ([fe80::297d:fc41:ae2a:13d9]) by BY5PR18MB3122.namprd18.prod.outlook.com
  ([fe80::297d:fc41:ae2a:13d9%5]) with mapi id 15.20.2408.024; Tue, 5 Nov 2019
- 09:19:59 +0000
+ 09:33:00 +0000
 From: Michael Chang <MChang@suse.com>
 To: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: [PATCH] btrfs: disable zstd support for i386-pc
-Thread-Topic: [PATCH] btrfs: disable zstd support for i386-pc
-Thread-Index: AQHVk7oyIbCUx3tbMUWvt7qXiTPxAA==
-Date: Tue, 5 Nov 2019 09:19:59 +0000
-Message-ID: <20191105091949.29559-1-mchang@suse.com>
+Subject: [PATCH v2] lvm: add lvm cache logical volume handling
+Thread-Topic: [PATCH v2] lvm: add lvm cache logical volume handling
+Thread-Index: AQHVk7wDMbTUyTUE90KAo75e0VEgMw==
+Date: Tue, 5 Nov 2019 09:33:00 +0000
+Message-ID: <20191105093249.29959-1-mchang@suse.com>
 Accept-Language: zh-TW, en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
-x-clientproxiedby: HK2PR04CA0063.apcprd04.prod.outlook.com
- (2603:1096:202:14::31) To BY5PR18MB3122.namprd18.prod.outlook.com
+x-clientproxiedby: HK0PR03CA0085.apcprd03.prod.outlook.com
+ (2603:1096:203:72::25) To BY5PR18MB3122.namprd18.prod.outlook.com
  (2603:10b6:a03:1af::11)
 authentication-results: spf=none (sender IP is )
  smtp.mailfrom=MChang@suse.com; 
@@ -61,37 +61,36 @@ x-ms-exchange-messagesentrepresentingtype: 1
 x-mailer: git-send-email 2.16.4
 x-originating-ip: [60.251.47.116]
 x-ms-publictraffictype: Email
-x-ms-office365-filtering-correlation-id: 1ceeb55b-40d4-4ce6-37b4-08d761d154cb
-x-ms-traffictypediagnostic: BY5PR18MB3249:
-x-ms-exchange-purlcount: 1
-x-microsoft-antispam-prvs: <BY5PR18MB3249CE9B6CCA7BCA19C1843CAB7E0@BY5PR18MB3249.namprd18.prod.outlook.com>
-x-ms-oob-tlc-oobclassifiers: OLM:7691;
+x-ms-office365-filtering-correlation-id: ec12ec24-beea-4b15-679a-08d761d3263d
+x-ms-traffictypediagnostic: BY5PR18MB3283:
+x-microsoft-antispam-prvs: <BY5PR18MB3283BFB1A8361B196465DE5BAB7E0@BY5PR18MB3283.namprd18.prod.outlook.com>
+x-ms-oob-tlc-oobclassifiers: OLM:8273;
 x-forefront-prvs: 0212BDE3BE
 x-forefront-antispam-report: SFV:NSPM;
- SFS:(10019020)(4636009)(396003)(39860400002)(376002)(136003)(366004)(346002)(199004)(189003)(99286004)(66066001)(66476007)(25786009)(66946007)(5660300002)(50226002)(52116002)(71200400001)(8936002)(71190400001)(316002)(305945005)(7736002)(2906002)(256004)(14454004)(8676002)(14444005)(81166006)(6486002)(5640700003)(81156014)(6916009)(486006)(66556008)(2351001)(6436002)(2501003)(1076003)(186003)(66446008)(6512007)(55236004)(36756003)(80792005)(86362001)(102836004)(6506007)(386003)(26005)(6306002)(64756008)(478600001)(476003)(2616005)(6116002)(3846002);
- DIR:OUT; SFP:1102; SCL:1; SRVR:BY5PR18MB3249;
+ SFS:(10019020)(4636009)(376002)(366004)(346002)(396003)(39860400002)(136003)(189003)(199004)(6116002)(3846002)(14454004)(186003)(1076003)(6436002)(64756008)(66446008)(66946007)(7736002)(5660300002)(2906002)(25786009)(478600001)(305945005)(66066001)(2351001)(86362001)(316002)(81166006)(8676002)(81156014)(476003)(5640700003)(14444005)(8936002)(50226002)(36756003)(99286004)(6916009)(52116002)(102836004)(2616005)(6506007)(55236004)(486006)(6512007)(80792005)(2501003)(71200400001)(71190400001)(66476007)(256004)(6486002)(66556008)(26005)(386003)(403724002);
+ DIR:OUT; SFP:1102; SCL:1; SRVR:BY5PR18MB3283;
  H:BY5PR18MB3122.namprd18.prod.outlook.com; FPR:; SPF:None; LANG:en;
- PTR:InfoNoRecords; A:1; MX:1; 
+ PTR:InfoNoRecords; MX:1; A:1; 
 received-spf: None (protection.outlook.com: suse.com does not designate
  permitted sender hosts)
 x-ms-exchange-senderadcheck: 1
 x-microsoft-antispam: BCL:0;
-x-microsoft-antispam-message-info: TtWfywBqKniC5O8joBCYsZWnQ/oSyVJu7LwbGttUDbIL0QDutNJedDIOAX7U0S9eoXP0VDy8IYbv97Dk0xI9LFgjXlU6eMbZN098/AAcl/TqKkR346xqbwdH5Run7nX/3DKdggsx9AON39Es0KFeELg3UHNiOpa+HajwRWA/QquqcusrCHS6eUR5d483g/WbSXO0cXgn1WQoJmAfQPzLEZjevfd7JRGUER/MOOTMkpWGN8M6g7TPgLNcdPbKbJ1H1TRK22kycaAYJO9PPg8RSOtkbr1BVzvI60grbCdawUzWNtoBaccJzHKNu33+G0KyQvOv0XDyZTTFEaIZ/X24ExDFJSDn9Plz61MKrqc9h7eBwkMzd6wMcJHv9fc76/VCPoU0pK9/pR/un+TbBFG+cV6IYfRzEN6wA8NsslHHDqj5G+6NaKkvUNtDKvXjSuXXSqMfhERKIqOhWFUJaCU7q8Rhg9hU3bB/phcbLzRyfkA=
+x-microsoft-antispam-message-info: 0l3sXV6/vdluwxA0lTtjk77edVC0UQWJFY0dory44jejYbttlxHZ7og/X2hB7U/jPmewA8ZP7Y9VwUHVyatpzyoGijDt8EUdTrWnrMAY7UOZ4y6dQy9/YoVrnefb4DF6+JGi9ec+K9Bhx+0C57J2zy3h+RnpqtIyNcz0QmV+DQNhHkB5KPeZL1buSelWD4y0VoPh7RycgiGOtN2gKhSaqc8V3WmwZHDYnKWNfAjafTPAVrEh5dIG0h596SqhwcrbI+5P8Y4GK2l6u1M8JtBPXL/hpo4ng/sDX7o3+DtPiO6Nkl4zx8yq+MR3G5n9RhInqqkq66dVY4AeFFQxyc66SYFq4bIE1NwFd7qM4HeO39unq9lgZXklNkmHR1OE1CUkPTFIKVQ7K020wqJfcf2ZVnNK9SMn/Jq+isWzYJdZ0MHcmRvYKiE7eU+sWKYXzTet
 x-ms-exchange-transport-forked: True
 Content-Type: text/plain; charset="iso-8859-1"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1ceeb55b-40d4-4ce6-37b4-08d761d154cb
-X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Nov 2019 09:19:59.7386 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: ec12ec24-beea-4b15-679a-08d761d3263d
+X-MS-Exchange-CrossTenant-originalarrivaltime: 05 Nov 2019 09:33:00.6095 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 856b813c-16e5-49a5-85ec-6f081e13b527
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Xt0hs/tHaHt4qL8cqp1ivjM2t9HS+nQwDkea3kJ9zy/N7hzI0MXm+ScdWH4bN6Bm
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3249
+X-MS-Exchange-CrossTenant-userprincipalname: 3wzY43v/4xvPN76NZmXGUCZsOV/6oD6vAWT2bPUeDmPtROk0XDwP9CX7j9Ba0WI3
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3283
 X-OriginatorOrg: suse.com
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 15.124.2.87
+X-Received-From: 15.124.64.67
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -103,144 +102,224 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Nov 2019 09:22:09 -0000
+X-List-Received-Date: Tue, 05 Nov 2019 09:34:06 -0000
 
-The zstd support in btrfs has dependenciy to zstd module and core.img
-grows its size significantly to 75KB on my system. The resulted image
-cannot be installed into btrfs bootloader area in the size of 64KB and
-eventually fails with following message.
+The lvm cache logical volume is the logical volume consisting of the
+original and the cache pool logical volume. The original is usually on a
+larger and slower storage device while the cache pool is on a smaller
+and faster one. The performance of the original volume can be improved
+by storing the frequently used data on the cache pool to utilize the
+greater performance of faster device.
 
-/usr/sbin/grub-install: warning: your core.img is unusually large.  It
-won't fit in the embedding area.
-/usr/sbin/grub-install: error: filesystem `btrfs' doesn't support
-blocklists.
+The default cache mode "writethrough" ensures that any data written will
+be stored both in the cache and on the origin LV, therefore grub can go
+straight to read the original lv as no data loss is guarenteed.
 
-The patch disabled the zstd support of btrfs in pc-bios platform to
-avoid the regression. The resulting size is 56KB, albeit a bit too close
-to the 64KB but works. This is simple workaround until a proper fix
-landed upstream.
+The second cache mode is "writeback", which delays writing from the
+cache pool back to the origin LV to have increased performance. The
+drawback is potential data loss if losing the associated cache device.
+
+During the boot time grub reads the LVM offline i.e. LVM volumes are not
+activated and mounted, IMHO it should be fine to read directly from
+original lv since all cached data should have been flushed back in the
+process of taking it offline.
 
 Signed-off-by: Michael Chang <mchang@suse.com>
 ---
- grub-core/fs/btrfs.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
 
-diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-index 48bd3d04a..8f98892d3 100644
---- a/grub-core/fs/btrfs.c
-+++ b/grub-core/fs/btrfs.c
-@@ -17,6 +17,7 @@
-  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-  */
+Changes since v2:
+ * Move struct cache_lv definition to the beginning of file
+ * Add handling when grub_(zalloc|malloc|strdup) etc failed
+
+ grub-core/disk/lvm.c | 149 +++++++++++++++++++++++++++++++++++++++++++++++=
+++++
+ 1 file changed, 149 insertions(+)
+
+diff --git a/grub-core/disk/lvm.c b/grub-core/disk/lvm.c
+index 7b265c780..e296b49e3 100644
+--- a/grub-core/disk/lvm.c
++++ b/grub-core/disk/lvm.c
+@@ -33,6 +33,14 @@
 =20
-+#ifndef GRUB_MACHINE_PCBIOS
- /*
-  * Tell zstd to expose functions that aren't part of the stable API, which
-  * aren't safe to use when linking against a dynamic library. We vendor in=
- a
-@@ -24,6 +25,7 @@
-  * functions to provide our own allocator, which uses grub_malloc(), to zs=
-td.
-  */
- #define ZSTD_STATIC_LINKING_ONLY
-+#endif
+ GRUB_MOD_LICENSE ("GPLv3+");
 =20
- #include <grub/err.h>
- #include <grub/file.h>
-@@ -35,7 +37,9 @@
- #include <grub/lib/crc.h>
- #include <grub/deflate.h>
- #include <minilzo.h>
-+#ifndef GRUB_MACHINE_PCBIOS
- #include <zstd.h>
-+#endif
- #include <grub/i18n.h>
- #include <grub/btrfs.h>
- #include <grub/crypto.h>
-@@ -56,8 +60,10 @@ GRUB_MOD_LICENSE ("GPLv3+");
- #define GRUB_BTRFS_LZO_BLOCK_MAX_CSIZE (GRUB_BTRFS_LZO_BLOCK_SIZE + \
- 				     (GRUB_BTRFS_LZO_BLOCK_SIZE / 16) + 64 + 3)
++struct cache_lv
++{
++  struct grub_diskfilter_lv *lv;
++  char *cache_pool;
++  char *origin;
++  struct cache_lv *next;
++};
++
+ =0C
+ /* Go the string STR and return the number after STR.  *P will point
+    at the number.  In case STR is not found, *P will be NULL and the
+@@ -242,6 +250,8 @@ grub_lvm_detect (grub_disk_t disk,
 =20
-+#ifndef GRUB_MACHINE_PCBIOS
- #define ZSTD_BTRFS_MAX_WINDOWLOG 17
- #define ZSTD_BTRFS_MAX_INPUT     (1 << ZSTD_BTRFS_MAX_WINDOWLOG)
-+#endif
-=20
- typedef grub_uint8_t grub_btrfs_checksum_t[0x20];
- typedef grub_uint16_t grub_btrfs_uuid_t[8];
-@@ -229,7 +235,9 @@ struct grub_btrfs_extent_data
- #define GRUB_BTRFS_COMPRESSION_NONE 0
- #define GRUB_BTRFS_COMPRESSION_ZLIB 1
- #define GRUB_BTRFS_COMPRESSION_LZO  2
-+#ifndef GRUB_MACHINE_PCBIOS
- #define GRUB_BTRFS_COMPRESSION_ZSTD 3
-+#endif
-=20
- #define GRUB_BTRFS_OBJECT_ID_CHUNK 0x100
-=20
-@@ -1229,6 +1237,7 @@ grub_btrfs_read_inode (struct grub_btrfs_data *data,
-   return grub_btrfs_read_logical (data, elemaddr, inode, sizeof (*inode), =
-0);
- }
-=20
-+#ifndef GRUB_MACHINE_PCBIOS
- static void *grub_zstd_malloc (void *state __attribute__((unused)), size_t=
- size)
- {
-   return grub_malloc (size);
-@@ -1318,6 +1327,7 @@ err:
-=20
-   return ret;
- }
-+#endif
-=20
- static grub_ssize_t
- grub_btrfs_lzo_decompress(char *ibuf, grub_size_t isize, grub_off_t off,
-@@ -1494,8 +1504,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data=
-,
-=20
-       if (data->extent->compression !=3D GRUB_BTRFS_COMPRESSION_NONE
- 	  && data->extent->compression !=3D GRUB_BTRFS_COMPRESSION_ZLIB
-+#ifndef GRUB_MACHINE_PCBIOS
- 	  && data->extent->compression !=3D GRUB_BTRFS_COMPRESSION_LZO
- 	  && data->extent->compression !=3D GRUB_BTRFS_COMPRESSION_ZSTD)
-+#else
-+	  && data->extent->compression !=3D GRUB_BTRFS_COMPRESSION_LZO)
-+#endif
- 	{
- 	  grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
- 		      "compression type 0x%x not supported",
-@@ -1535,6 +1549,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
- 		  !=3D (grub_ssize_t) csize)
- 		return -1;
- 	    }
-+#ifndef GRUB_MACHINE_PCBIOS
- 	  else if (data->extent->compression =3D=3D GRUB_BTRFS_COMPRESSION_ZSTD)
- 	    {
- 	      if (grub_btrfs_zstd_decompress (data->extent->inl, data->extsize -
-@@ -1544,6 +1559,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
- 		  !=3D (grub_ssize_t) csize)
- 		return -1;
- 	    }
-+#endif
- 	  else
- 	    grub_memcpy (buf, data->extent->inl + extoff, csize);
- 	  break;
-@@ -1581,10 +1597,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data *dat=
-a,
- 		ret =3D grub_btrfs_lzo_decompress (tmp, zsize, extoff
- 				    + grub_le_to_cpu64 (data->extent->offset),
- 				    buf, csize);
-+#ifndef GRUB_MACHINE_PCBIOS
- 	      else if (data->extent->compression =3D=3D GRUB_BTRFS_COMPRESSION_ZS=
-TD)
- 		ret =3D grub_btrfs_zstd_decompress (tmp, zsize, extoff
- 				    + grub_le_to_cpu64 (data->extent->offset),
- 				    buf, csize);
-+#endif
- 	      else
- 		ret =3D -1;
-=20
+   if (! vg)
+     {
++      struct cache_lv *cache_lvs =3D NULL;
++
+       /* First time we see this volume group. We've to create the
+ 	 whole volume group structure. */
+       vg =3D grub_malloc (sizeof (*vg));
+@@ -671,6 +681,79 @@ grub_lvm_detect (grub_disk_t disk,
+ 			  seg->nodes[seg->node_count - 1].name =3D tmp;
+ 			}
+ 		    }
++		  else if (grub_memcmp (p, "cache\"",
++				   sizeof ("cache\"") - 1) =3D=3D 0)
++		    {
++		      struct cache_lv *cache;
++
++		      char *p2, *p3;
++		      grub_ssize_t sz;
++
++		      if (!(cache =3D grub_zalloc (sizeof (*cache))))
++			goto cache_lv_fail;
++		      if (!(cache->lv =3D grub_zalloc (sizeof (*cache->lv))))
++			goto cache_lv_fail;
++		      grub_memcpy (cache->lv, lv, sizeof (*cache->lv));
++
++		      if (lv->fullname)
++			if (!(cache->lv->fullname =3D grub_strdup (lv->fullname)))
++			  goto cache_lv_fail;
++		      if (lv->idname)
++			if (!(cache->lv->idname =3D grub_strdup (lv->idname)))
++			  goto cache_lv_fail;
++		      if (lv->name)
++			if (!(cache->lv->name =3D grub_strdup (lv->name)))
++			  goto cache_lv_fail;
++
++		      skip_lv =3D 1;
++
++		      if (!(p2 =3D grub_strstr (p, "cache_pool =3D \"")))
++			goto cache_lv_fail;
++
++		      if (!(p2 =3D grub_strchr (p2, '"')))
++			goto cache_lv_fail;
++
++		      p3 =3D ++p2;
++		      if (!(p3 =3D grub_strchr (p3, '"')))
++			goto cache_lv_fail;
++
++		      sz =3D p3 - p2;
++
++		      if (!(cache->cache_pool =3D grub_malloc (sz + 1)))
++			goto cache_lv_fail;
++		      grub_memcpy (cache->cache_pool, p2, sz);
++		      cache->cache_pool[sz] =3D '\0';
++
++		      if (!(p2 =3D grub_strstr (p, "origin =3D \"")))
++			goto cache_lv_fail;
++
++		      if (!(p2 =3D grub_strchr (p2, '"')))
++			goto cache_lv_fail;
++
++		      p3 =3D ++p2;
++		      if (!(p3 =3D grub_strchr (p3, '"')))
++			goto cache_lv_fail;
++
++		      sz =3D p3 - p2;
++
++		      if (!(cache->origin =3D grub_malloc (sz + 1)))
++			goto cache_lv_fail;
++		      grub_memcpy (cache->origin, p2, sz);
++		      cache->origin[sz] =3D '\0';
++
++		      cache->next =3D cache_lvs;
++		      cache_lvs =3D cache;
++		      break;
++
++		    cache_lv_fail:
++		      grub_free (cache->origin);
++		      grub_free (cache->cache_pool);
++		      grub_free (cache->lv->fullname);
++		      grub_free (cache->lv->idname);
++		      grub_free (cache->lv->name);
++		      grub_free (cache);
++		      break;
++		    }
+ 		  else
+ 		    {
+ #ifdef GRUB_UTIL
+@@ -747,6 +830,72 @@ grub_lvm_detect (grub_disk_t disk,
+ 	      }
+ =09
+       }
++
++      {
++	struct cache_lv *cache;
++
++	for (cache =3D cache_lvs; cache; cache =3D cache->next)
++	  {
++	    struct grub_diskfilter_lv *lv;
++
++	    for (lv =3D vg->lvs; lv; lv =3D lv->next)
++	      {
++		if (grub_strcmp (lv->name, cache->origin) =3D=3D 0)
++		  break;
++	      }
++	    if (lv)
++	      {
++		if (!(cache->lv->segments =3D grub_malloc (lv->segment_count * sizeof (*=
+lv->segments))))
++		  continue;
++		grub_memcpy (cache->lv->segments, lv->segments, lv->segment_count * size=
+of (*lv->segments));
++
++		for (i =3D 0; i < lv->segment_count; ++i)
++		  {
++		    struct grub_diskfilter_node *nodes =3D lv->segments[i].nodes;
++		    grub_size_t node_count =3D lv->segments[i].node_count;
++		    if (!(cache->lv->segments[i].nodes =3D grub_malloc (node_count * siz=
+eof (*nodes))))
++		      {
++			for (j =3D 0; j < i; ++j)
++			  grub_free (cache->lv->segments[j].nodes);
++			grub_free (cache->lv->segments);
++			cache->lv->segments =3D NULL;
++			break;
++		      }
++		    grub_memcpy (cache->lv->segments[i].nodes, nodes, node_count * sizeo=
+f (*nodes));
++		  }
++
++		if (cache->lv->segments)
++		  {
++		    cache->lv->segment_count =3D lv->segment_count;
++		    cache->lv->vg =3D vg;
++		    cache->lv->next =3D vg->lvs;
++		    vg->lvs =3D cache->lv;
++		    cache->lv =3D NULL;
++		  }
++	      }
++	  }
++
++	  while ((cache =3D cache_lvs))
++	    {
++	      cache_lvs =3D cache_lvs->next;
++
++	      if (cache->lv)
++		{
++		  for (i =3D 0; i < cache->lv->segment_count; ++i)
++		    if (cache->lv->segments)
++		      grub_free (cache->lv->segments[i].nodes);
++		  grub_free (cache->lv->segments);
++		  grub_free (cache->lv->fullname);
++		  grub_free (cache->lv->idname);
++		  grub_free (cache->lv->name);
++		}
++	      grub_free (cache->lv);
++	      grub_free (cache->origin);
++	      grub_free (cache->cache_pool);
++	      grub_free (cache);
++	    }
++      }
++
+       if (grub_diskfilter_vg_register (vg))
+ 	goto fail4;
+     }
 --=20
 2.16.4
 
