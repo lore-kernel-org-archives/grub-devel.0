@@ -1,66 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iRsnt-0005xk-8t
+	id 1iRsnt-0005y6-GE
 	for mharc-grub-devel@gnu.org; Tue, 05 Nov 2019 01:59:01 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51281)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51313)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1iRsno-0005tH-2Z
- for grub-devel@gnu.org; Tue, 05 Nov 2019 01:58:57 -0500
+ id 1iRsnp-0005tu-3R
+ for grub-devel@gnu.org; Tue, 05 Nov 2019 01:58:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1iRsnm-0004wO-On
- for grub-devel@gnu.org; Tue, 05 Nov 2019 01:58:55 -0500
-Received: from out1-smtp.messagingengine.com ([66.111.4.25]:57227)
+ (envelope-from <ps@pks.im>) id 1iRsnn-0004wm-5X
+ for grub-devel@gnu.org; Tue, 05 Nov 2019 01:58:57 -0500
+Received: from out1-smtp.messagingengine.com ([66.111.4.25]:37319)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1iRsnl-0004sx-7J
- for grub-devel@gnu.org; Tue, 05 Nov 2019 01:58:54 -0500
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1iRsnn-0004sz-0i
+ for grub-devel@gnu.org; Tue, 05 Nov 2019 01:58:55 -0500
 Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.nyi.internal (Postfix) with ESMTP id B5E1321F16
+ by mailout.nyi.internal (Postfix) with ESMTP id E51E421F5A
  for <grub-devel@gnu.org>; Tue,  5 Nov 2019 01:58:49 -0500 (EST)
-Received: from mailfrontend2 ([10.202.2.163])
+Received: from mailfrontend1 ([10.202.2.162])
  by compute1.internal (MEProxy); Tue, 05 Nov 2019 01:58:49 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
  :to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding; s=fm2; bh=AEDdkcDu0iI5x
- zBwyTTQ6Grv+0IdTpYlla3PHGZdZz0=; b=MZ63NIRFyT1fdEOL5sehlKihH1Ws+
- eZb5ggY6GAuDD5hqynTRLGuE2Pvpz9Q8VmFEyoUTo1GT5yDvdUgYzTBcioVeDQxP
- z36vOhEn1A/0mLfXdeLGZUNLsGwZrK8fiL7R2kmIA18c7SNGtCPWYqzf07RGKHkj
- 2BXiPCig6qGsR0xRIpIvTUXpKfnztXVhHMEU1aLjGVS2HWFoddJbPNj9WsI1eUTe
- 5/9iy+NFn5Y46Bctu28Ci+GbT8M5cjj7s8a/M4WXzUOXdDjk0rMyAZTutV6gfW24
- LxkuynzRmjfF30Ju/2Lfs43OyozSwIYztUj9QLJbV8Hfm4em2RNiWZwVw==
+ :mime-version:content-transfer-encoding; s=fm2; bh=CEK+Uav5D5dzU
+ gdfwS3+zdq52dMCVzP5pDjEbgVoB/I=; b=0SToaTyAe9VQVgtxQOzd6UkxrGAQN
+ jivoYOb+mj3qepbGF+SH3z+A1VKtYoQMruewYAKfA961zLLy0xkAYaSk/5fTbkR3
+ KBz39emkoAq2XBosBOPvFzQpLRKmn8OpeSnkljCURCM/K3/7kExXSgSPn+X1eStM
+ jF/xGrtIx8uZ+mEQwTNL0ujLcpuLV9HsCEgEwxDwdUBfcvXE54Ac8T1nEXt3ds8G
+ cJGUvWFWLIbD8xVPNrWgiKaUUZuKET5/Nil7a6tKWEiXRrtvYgYcLbT/rID+ol35
+ Ixx1D9YDEb6WaMKIky3ndqXW/JiwOE8IGkm0+eQwkCbtSnJoKXcpPan/w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-transfer-encoding:date:from
  :in-reply-to:message-id:mime-version:references:subject:to
  :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm1; bh=AEDdkcDu0iI5xzBwyTTQ6Grv+0IdTpYlla3PHGZdZz0=; b=h0M5pdKr
- ylM6slgCzaRzftCvjkE0tQAVwiTN5qlMNAG/FqlvfIiLf8c96X3gSlnhEVPlMgdp
- 2VP0Y6mb6B4zN/LbNx6oqMggEIR+ztV+//caf6oi6RbzLhyZL9jRtE8/RqtY5b0M
- 4PVNh3dEr6zLQ5Vt3qQvKY6L9M2Z5rYU/GZdIKPoG+RNZ4anbOg/FO9KKED/I38x
- knZwWGl/8d1oSAH+fxmdhDSo7+onKdSZTbt+nPAXOBSHRbcsEDQb2RlUVUCSFBGP
- /0GmXZvM+Diq/eC8nF4Cx+9lzlhdxWomwEPBrkwgo43cT5bopBaXpBTqtrS2xLLO
- josFnabUA5OBBg==
-X-ME-Sender: <xms:qR3BXfp41IjLzq-ofxpPCwTEmmC-7rMUp_tm8qSBMJJ_6CFyE-4Ovw>
+ fm1; bh=CEK+Uav5D5dzUgdfwS3+zdq52dMCVzP5pDjEbgVoB/I=; b=yYsz2ynN
+ RwNvzS0Z0z+d0HuJiBjqkNpx741IzCcLv4k5Y68srYUptvXWFQH4gCqVCF9MlGUe
+ xnUHsQoaQHkT3mar3L+NMH20gzH2d9+AgIJpfBKuU/uXPyJICnnOfikPgqbNEOJu
+ ffvBDhPsPKHV33qm/rpqETqJVF7nBdHc9mIKBVEjWoEsXG/Ale17SxTKhWmv9K+c
+ HshpBc0RBxQoBAvIpMp05U3d7//2ZxvgwtmhDCkqgxn2rA7nOKaykPakoZnRr4j1
+ 2PyLDDiQ8lLS0bhBOwoUM2EMjgxL527O2MxHDe8yNehP89vzU4GV1gkWe+0dTFp9
+ NNPiaMWjXc3Rcw==
+X-ME-Sender: <xms:qR3BXXa8O7wo6Gz7gDJww6LRL6-vyQzN8vwOgxVKzQvl3LISoz7PgA>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedruddugedguddtvdcutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
  necuuegrihhlohhuthemuceftddtnecunecujfgurhephffvufffkffojghfggfgsedtke
  ertdertddtnecuhfhrohhmpefrrghtrhhitghkucfuthgvihhnhhgrrhguthcuoehpshes
- phhkshdrihhmqeenucfkphepkeelrdduvddrudektddrjeefnecurfgrrhgrmhepmhgrih
- hlfhhrohhmpehpshesphhkshdrihhmnecuvehluhhsthgvrhfuihiivgeptd
-X-ME-Proxy: <xmx:qR3BXd47ZOugAoJw_q__Tp2MdiJJnVjlRpGYc5wEVY4JNQSbOkZung>
- <xmx:qR3BXXnPDBPzW9ZEGXSq_s2suzM0EL2TiU8h08UTF0OJmvNBr3ihhA>
- <xmx:qR3BXfzEGSb6oP2YGyGSV0KT5-cF0TorWvvksCgfG_KXVwI-nsAmzA>
- <xmx:qR3BXUzZSsJC8LIMPkU_C9N4ndrDfiaHQfcnbiGT9xmh3YoXAM0Dsw>
+ phhkshdrihhmqeenucffohhmrghinhepghhnuhdrohhrghenucfkphepkeelrdduvddrud
+ ektddrjeefnecurfgrrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhmnecuvehl
+ uhhsthgvrhfuihiivgeptd
+X-ME-Proxy: <xmx:qR3BXakPRLT5v_TqNlkL6eJbRRV2pStUtGy3487Ax-geuP9A612ajw>
+ <xmx:qR3BXen3Rwv9LYIpquhgRcKNfLgIfIIlPRe-kPA4DBNIofDKe8JXYw>
+ <xmx:qR3BXUN_RGYhBFmA_G2QrSzZ8UbVib4el4RDKHCis1fFJR2L3ps5MA>
+ <xmx:qR3BXQDi-taLWdYGJTuNLcl9f2Fyl6U9wwMCLVNBFalg_71ram27ww>
 Received: from NSJAIL (x590cb449.dyn.telefonica.de [89.12.180.73])
- by mail.messagingengine.com (Postfix) with ESMTPA id 3FE0B3060061
+ by mail.messagingengine.com (Postfix) with ESMTPA id 3B9D18005C
  for <grub-devel@gnu.org>; Tue,  5 Nov 2019 01:58:49 -0500 (EST)
 Received: from localhost (10.192.0.11 [10.192.0.11])
- by NSJAIL (OpenSMTPD) with ESMTPSA id a945a442
+ by NSJAIL (OpenSMTPD) with ESMTPSA id 599ecd62
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
  Tue, 5 Nov 2019 06:58:46 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH v2 3/6] bootstrap: Add gnulib's base64 module
-Date: Tue,  5 Nov 2019 07:58:37 +0100
-Message-Id: <fad8325da21388a51f2b6bee43219d58fff26057.1572936505.git.ps@pks.im>
+Subject: [PATCH v2 2/6] json: Implement wrapping interface
+Date: Tue,  5 Nov 2019 07:58:36 +0100
+Message-Id: <90099e5eebbc073b82b5027d8a76d0722f79938b.1572936505.git.ps@pks.im>
 X-Mailer: git-send-email 2.23.0
 In-Reply-To: <cover.1572936505.git.ps@pks.im>
 References: <cover.1572717208.git.ps@pks.im> <cover.1572936505.git.ps@pks.im>
@@ -80,98 +81,331 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 05 Nov 2019 06:58:57 -0000
+X-List-Received-Date: Tue, 05 Nov 2019 06:58:59 -0000
 
-The upcoming support for LUKS2 disc encryption requires us to include a
-parser for base64-encoded data, as it is used to represent salts and
-digests. As gnulib already has code to decode such data, we can just
-add it to the boostrapping configuration in order to make it available
-in GRUB.
+While the newly added jsmn library provides the parsing interface, it
+does not provide any kind of interface to act on parsed tokens. Instead,
+the caller is expected to handle pointer arithmetics inside of the token
+array in order to extract required information. While simple, this
+requires users to know some of the inner workings of the library and is
+thus quite an unintuitive interface.
 
-The gnulib module makes use of booleans via the <stdbool.h> header. As
-GRUB does not provide any POSIX wrapper header for this, but instead
-implements support for `bool` in <sys/types.h>, we need to patch
-base64.h to not use <stdbool.h> anymore. We unfortunately cannot include
-<sys/types.h> instead, as it would then use gnulib's internal header
-while compiling the gnulib object but our own <sys/types.h> when
-including it in a GRUB module. Because of this, the patch replaces the
-include with a direct typedef.
-
-A second fix is required to make available `_GL_ATTRIBUTE_CONST`, which
-is provided by the configure script. As "base64.h" does not include
-<config.h>, it is thus not available and results in a compile error.
-This is fixed by adding an include of <config-util.h>.
+This commit adds a new interface on top of the jsmn parser that provides
+convenience functions to retrieve values from the parsed json type,
+`grub_json_t`.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- bootstrap.conf                                |  3 ++-
- conf/Makefile.extra-dist                      |  1 +
- grub-core/lib/gnulib-patches/fix-base64.patch | 23 +++++++++++++++++++
- 3 files changed, 26 insertions(+), 1 deletion(-)
- create mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
+ grub-core/lib/json/json.c | 218 ++++++++++++++++++++++++++++++++++++++
+ include/grub/json.h       |  69 ++++++++++++
+ 2 files changed, 287 insertions(+)
+ create mode 100644 include/grub/json.h
 
-diff --git a/bootstrap.conf b/bootstrap.conf
-index 988dda099..22b908f36 100644
---- a/bootstrap.conf
-+++ b/bootstrap.conf
-@@ -23,6 +23,7 @@ GNULIB_REVISION=d271f868a8df9bbec29049d01e056481b7a1a263
- # directly.
- gnulib_modules="
-   argp
-+  base64
-   error
-   fnmatch
-   getdelim
-@@ -78,7 +79,7 @@ cp -a INSTALL INSTALL.grub
+diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
+index 2bddd8c46..6a6da8fd8 100644
+--- a/grub-core/lib/json/json.c
++++ b/grub-core/lib/json/json.c
+@@ -17,7 +17,225 @@
+  */
  
- bootstrap_post_import_hook () {
-   set -e
--  for patchname in fix-null-deref fix-width no-abort; do
-+  for patchname in fix-base64 fix-null-deref fix-width no-abort; do
-     patch -d grub-core/lib/gnulib -p2 \
-       < "grub-core/lib/gnulib-patches/$patchname.patch"
-   done
-diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
-index 46c4e95e2..32b217853 100644
---- a/conf/Makefile.extra-dist
-+++ b/conf/Makefile.extra-dist
-@@ -28,6 +28,7 @@ EXTRA_DIST += grub-core/gensymlist.sh
- EXTRA_DIST += grub-core/genemuinit.sh
- EXTRA_DIST += grub-core/genemuinitheader.sh
+ #include <grub/dl.h>
++#include <grub/json.h>
++#include <grub/mm.h>
  
-+EXTRA_DIST += grub-core/lib/gnulib-patches/fix-base64.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-null-deref.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/fix-width.patch
- EXTRA_DIST += grub-core/lib/gnulib-patches/no-abort.patch
-diff --git a/grub-core/lib/gnulib-patches/fix-base64.patch b/grub-core/lib/gnulib-patches/fix-base64.patch
++#define JSMN_STATIC
+ #include "jsmn.h"
+ 
+ GRUB_MOD_LICENSE ("GPLv3");
++
++grub_err_t
++grub_json_parse (grub_json_t **out, const char *string, grub_size_t string_len)
++{
++  grub_size_t ntokens = 128;
++  grub_json_t *json = NULL;
++  jsmn_parser parser;
++  grub_err_t err;
++  int jsmn_err;
++
++  json = grub_zalloc (sizeof (*json));
++  if (!json)
++    return GRUB_ERR_OUT_OF_MEMORY;
++  json->idx = 0;
++  json->string = grub_strndup (string, string_len);
++  if (!json->string)
++    {
++      err = GRUB_ERR_OUT_OF_MEMORY;
++      goto out;
++    }
++
++  jsmn_init(&parser);
++
++  while (1)
++    {
++      json->tokens = grub_realloc (json->tokens, sizeof (jsmntok_t) * ntokens);
++      if (!json->tokens)
++	{
++	  err = GRUB_ERR_OUT_OF_MEMORY;
++	  goto out;
++	}
++
++      jsmn_err = jsmn_parse (&parser, string, string_len, json->tokens, ntokens);
++      if (jsmn_err >= 0)
++	break;
++      if (jsmn_err != JSMN_ERROR_NOMEM)
++	{
++	  err = GRUB_ERR_BAD_ARGUMENT;
++	  goto out;
++	}
++
++      ntokens <<= 1;
++    }
++
++  err = GRUB_ERR_NONE;
++  *out = json;
++out:
++  if (err && json)
++    {
++      grub_free (json->string);
++      grub_free (json->tokens);
++      grub_free (json);
++    }
++  return err;
++}
++
++void
++grub_json_free (grub_json_t *json)
++{
++  if (json)
++    {
++      grub_free (json->string);
++      grub_free (json->tokens);
++      grub_free (json);
++    }
++}
++
++grub_size_t
++grub_json_getsize (const grub_json_t *json)
++{
++  jsmntok_t *p = &((jsmntok_t *)json->tokens)[json->idx];
++  return p->size;
++}
++
++grub_json_type_t
++grub_json_gettype (const grub_json_t *json)
++{
++  jsmntok_t *p = &((jsmntok_t *)json->tokens)[json->idx];
++  switch (p->type)
++    {
++    case JSMN_OBJECT:
++      return GRUB_JSON_OBJECT;
++    case JSMN_ARRAY:
++      return GRUB_JSON_ARRAY;
++    case JSMN_STRING:
++      return GRUB_JSON_STRING;
++    case JSMN_PRIMITIVE:
++      return GRUB_JSON_PRIMITIVE;
++    default:
++      break;
++    }
++  return GRUB_JSON_UNDEFINED;
++}
++
++grub_err_t
++grub_json_getchild(grub_json_t *out, const grub_json_t *parent, grub_size_t n)
++{
++  jsmntok_t *p = &((jsmntok_t *)parent->tokens)[parent->idx];
++  grub_size_t offset = 1;
++
++  if (n >= (unsigned) p->size)
++    return GRUB_ERR_BAD_ARGUMENT;
++
++  while (n--)
++    n += p[offset++].size;
++
++  out->string = parent->string;
++  out->tokens = parent->tokens;
++  out->idx = parent->idx + offset;
++
++  return GRUB_ERR_NONE;
++}
++
++grub_err_t
++grub_json_getvalue(grub_json_t *out, const grub_json_t *parent, const char *key)
++{
++  grub_size_t i;
++
++  if (grub_json_gettype (parent) != GRUB_JSON_OBJECT)
++    return GRUB_ERR_BAD_ARGUMENT;
++
++  for (i = 0; i < grub_json_getsize (parent); i++)
++    {
++      grub_json_t child;
++      const char *s;
++
++      if (grub_json_getchild (&child, parent, i) ||
++	  grub_json_getstring (&s, &child, NULL) ||
++          grub_strcmp (s, key) != 0)
++	continue;
++
++      out->string = child.string;
++      out->tokens = child.tokens;
++      out->idx = child.idx + 1;
++
++      return GRUB_ERR_NONE;
++    }
++
++  return GRUB_ERR_FILE_NOT_FOUND;
++}
++
++static grub_err_t
++get_value (grub_json_type_t *out_type, const char **out_string, const grub_json_t *parent, const char *key)
++{
++  const grub_json_t *p = parent;
++  grub_json_t child;
++  jsmntok_t *tok;
++
++  if (key)
++    {
++      grub_err_t err = grub_json_getvalue (&child, parent, key);
++      if (err)
++	return err;
++      p = &child;
++    }
++
++  tok = &((jsmntok_t *) p->tokens)[p->idx];
++  p->string[tok->end] = '\0';
++
++  *out_string = p->string + tok->start;
++  *out_type = grub_json_gettype (p);
++
++  return GRUB_ERR_NONE;
++}
++
++grub_err_t
++grub_json_getstring (const char **out, const grub_json_t *parent, const char *key)
++{
++  grub_json_type_t type;
++  const char *value;
++  grub_err_t err;
++
++  err = get_value(&type, &value, parent, key);
++  if (err)
++    return err;
++  if (type != GRUB_JSON_STRING)
++    return GRUB_ERR_BAD_ARGUMENT;
++
++  *out = value;
++  return GRUB_ERR_NONE;
++}
++
++grub_err_t
++grub_json_getuint64(grub_uint64_t *out, const grub_json_t *parent, const char *key)
++{
++  grub_json_type_t type;
++  const char *value;
++  grub_err_t err;
++
++  err = get_value(&type, &value, parent, key);
++  if (err)
++    return err;
++  if (type != GRUB_JSON_STRING && type != GRUB_JSON_PRIMITIVE)
++    return GRUB_ERR_BAD_ARGUMENT;
++
++  *out = grub_strtoul (value, NULL, 10);
++  return GRUB_ERR_NONE;
++}
++
++grub_err_t
++grub_json_getint64(grub_int64_t *out, const grub_json_t *parent, const char *key)
++{
++  grub_json_type_t type;
++  const char *value;
++  grub_err_t err;
++
++  err = get_value(&type, &value, parent, key);
++  if (err)
++    return err;
++  if (type != GRUB_JSON_STRING && type != GRUB_JSON_PRIMITIVE)
++    return GRUB_ERR_BAD_ARGUMENT;
++
++  *out = grub_strtol (value, NULL, 10);
++  return GRUB_ERR_NONE;
++}
+diff --git a/include/grub/json.h b/include/grub/json.h
 new file mode 100644
-index 000000000..e075b6fab
+index 000000000..a59f0393d
 --- /dev/null
-+++ b/grub-core/lib/gnulib-patches/fix-base64.patch
-@@ -0,0 +1,23 @@
-+diff --git a/lib/base64.h b/lib/base64.h
-+index 9cd0183b8..a2aaa2d4a 100644
-+--- a/lib/base64.h
-++++ b/lib/base64.h
-+@@ -18,11 +18,16 @@
-+ #ifndef BASE64_H
-+ # define BASE64_H
-+ 
-++/* Get _GL_ATTRIBUTE_CONST */
-++# include <config-util.h>
-++
-+ /* Get size_t. */
-+ # include <stddef.h>
-+ 
-+-/* Get bool. */
-+-# include <stdbool.h>
-++#ifndef GRUB_POSIX_BOOL_DEFINED
-++typedef enum { false = 0, true = 1 } bool;
-++#define GRUB_POSIX_BOOL_DEFINED 1
-++#endif
-+ 
-+ # ifdef __cplusplus
-+ extern "C" {
++++ b/include/grub/json.h
+@@ -0,0 +1,69 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2019  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_JSON_JSON_H
++#define GRUB_JSON_JSON_H	1
++
++#include <grub/types.h>
++
++enum grub_json_type
++{
++  GRUB_JSON_OBJECT,
++  GRUB_JSON_ARRAY,
++  GRUB_JSON_STRING,
++  GRUB_JSON_PRIMITIVE,
++  GRUB_JSON_UNDEFINED,
++};
++typedef enum grub_json_type grub_json_type_t;
++
++struct grub_json
++{
++  void *tokens;
++  char *string;
++  grub_size_t idx;
++};
++typedef struct grub_json grub_json_t;
++
++grub_err_t
++grub_json_parse (grub_json_t **out, const char *string, grub_size_t string_len);
++
++void
++grub_json_free (grub_json_t *json);
++
++grub_size_t
++grub_json_getsize (const grub_json_t *json);
++
++grub_json_type_t
++grub_json_gettype (const grub_json_t *json);
++
++grub_err_t
++grub_json_getchild (grub_json_t *out, const grub_json_t *parent, grub_size_t n);
++
++grub_err_t
++grub_json_getvalue (grub_json_t *out, const grub_json_t *parent, const char *key);
++
++grub_err_t
++grub_json_getstring (const char **out, const grub_json_t *parent, const char *key);
++
++grub_err_t
++grub_json_getuint64 (grub_uint64_t *out, const grub_json_t *parent, const char *key);
++
++grub_err_t
++grub_json_getint64 (grub_int64_t *out, const grub_json_t *parent, const char *key);
++
++#endif
 -- 
 2.23.0
 
