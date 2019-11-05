@@ -1,68 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iRsnu-00060I-OJ
-	for mharc-grub-devel@gnu.org; Tue, 05 Nov 2019 01:59:02 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51323)
+	id 1iRsnv-00062N-Va
+	for mharc-grub-devel@gnu.org; Tue, 05 Nov 2019 01:59:03 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51341)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1iRsnp-0005uB-O6
+ id 1iRsnq-0005uU-PK
  for grub-devel@gnu.org; Tue, 05 Nov 2019 01:59:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1iRsnn-0004wY-1H
- for grub-devel@gnu.org; Tue, 05 Nov 2019 01:58:57 -0500
-Received: from out1-smtp.messagingengine.com ([66.111.4.25]:52229)
+ (envelope-from <ps@pks.im>) id 1iRsno-0004xj-Gb
+ for grub-devel@gnu.org; Tue, 05 Nov 2019 01:58:58 -0500
+Received: from out1-smtp.messagingengine.com ([66.111.4.25]:43511)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1iRsnl-0004sr-N5
- for grub-devel@gnu.org; Tue, 05 Nov 2019 01:58:54 -0500
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1iRsno-0004xK-Bu
+ for grub-devel@gnu.org; Tue, 05 Nov 2019 01:58:56 -0500
 Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.nyi.internal (Postfix) with ESMTP id 53C2421F76
- for <grub-devel@gnu.org>; Tue,  5 Nov 2019 01:58:49 -0500 (EST)
+ by mailout.nyi.internal (Postfix) with ESMTP id 1809B21D73
+ for <grub-devel@gnu.org>; Tue,  5 Nov 2019 01:58:56 -0500 (EST)
 Received: from mailfrontend2 ([10.202.2.163])
- by compute1.internal (MEProxy); Tue, 05 Nov 2019 01:58:49 -0500
+ by compute1.internal (MEProxy); Tue, 05 Nov 2019 01:58:56 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
  :to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding; s=fm2; bh=5LJ64uVNihAHQ
- hf0zJrmcqrFlhqxTXMD7vjfc1+Dftk=; b=YYv+bODVKkzoYCpiooOZ3GI8ycFHB
- A/fgJtIiKityy6jSDtmJ0msgurcPC/HEObqyzdxEiD3YaQrckUZ7RSQNPCjPL3E1
- 8jzzsbIhUr6S5ofHx+1aRwJ+qjgYN4tkrt1NJjHgs95/3Zo0Xpg/kNMzuIkxszHv
- 6nya8aRaxefPQABew7OsSTfzCiQzZD9kToxHZ2Dg7J2uKvg8yJydbYbVe6IbeVO3
- opKTzGhuJBA/sUIGh4UQ2YCBvCoP3jQ3H4KTp//RzVK1WoT77zGrAu6++JAXSL+m
- g2m5+Z7lBzBsTqD26hAXuLvQ0kz8fjheYtYUJHBWRIT5lbA71wZjyJcAg==
+ :mime-version:content-transfer-encoding; s=fm2; bh=NFqhFA5/11/oa
+ IlOwyKizbkVSCEfDpEgOUwTVr+kiQI=; b=pQyK3sSHIt+52FmqYLPo8Se2FQKTO
+ 4LQf2HZav89Zb1RqkrSmJMnhQLo5Me0I09vXp0ow+JbSQF6DDjWhbjDafx66LoLU
+ TRNF+qya0UaZf9Kyxv3Sjsi3ADyRI4zOGt7LYXOZKhkkWwtO4/zVBOhWWnkvR4y0
+ DE4dlnSfcVU46zLHW+HmX0hLfaLxex0HUaQeaC9KQwnWQML+y2esugDSxTpZHTKR
+ IYUSU8PuDgHF2WGlY+RIVJSYyUYIlT9WT1u1PYKmanMLpXlmN0wgjSN3R9nfz/iD
+ ZsGwfrpjwGBQE6JbJ0s4JFmR1xpWfigWc21Oz2ns4KmGt+pjc42AtKhbg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-transfer-encoding:date:from
  :in-reply-to:message-id:mime-version:references:subject:to
  :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm1; bh=5LJ64uVNihAHQhf0zJrmcqrFlhqxTXMD7vjfc1+Dftk=; b=gaZKeB7S
- RYmFFgR0OE1NgXDQ5CUH9lOvhD7iNPZSj5VVIAjGZ7ei1UhGEWn0fUIIDx5b9jAj
- Zb2QYw/eWWYpjQq7J2YG+FyTJoUo2hCstVdeW99LVuv/cc070vyD+wsSZTsf49YB
- tVL9M8QBomXxqE1fI75B3lHYuUlfotjQ/0FuOCOBRrPn5wPCUxyE2B7uOLJdpQHm
- BZUpN9O2NUq/Fog1ePLsXT6zD9cB6tTFnydtCtxhpVD5MmrXuNJOTLHWIS4vSSoQ
- 0FBtv23iT8CiSMfCqTwE3SprmfevJx4bHObfDngLzeSSoCi0pBPq3nP/WEyXj/HK
- ja5qz+ZFzHp4Ow==
-X-ME-Sender: <xms:qR3BXUU0QFt67tJMTyV44tXjKZ3VZq_KZypkAXLm5IIMm0KtPbJBeQ>
+ fm1; bh=NFqhFA5/11/oaIlOwyKizbkVSCEfDpEgOUwTVr+kiQI=; b=OtCru3uZ
+ 7x91qFbvLyKju79ln0bF2jOI6d1Sq37UHuq7PYViIbDsQbnLBf1Szo4ZNp5EO+NI
+ RdXVsjG3Edyvdh3mV0zA9tdmuyTbLaItUdiTIrDEKrFklO409lBYdmb1PHqBSXRS
+ yHj9XYdplW9Ko/dVHdJ6gJhWmsXCRwqyjhJyI3yIFNNChAljB0iSJhCXypLl18nd
+ ua9slPSJddsDhCjUPbOwyI0LeV8vZuVnXzZrO+VQfSETmOHGvKrlCVj3jPjcVJo7
+ jGP0akSHKByvJbaktlhMu/ZJPxLMLHyyoPikwdj5cKc/UKtaSOv+wqCarFdtBcOU
+ hlzMBHHj8zQUHQ==
+X-ME-Sender: <xms:rx3BXXOXu3HDGB0FNC53okfKGbRw7tNKx6JJIU-qvz9_xgqd_SFJFQ>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedruddugedguddtvdcutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
  necuuegrihhlohhuthemuceftddtnecunecujfgurhephffvufffkffojghfggfgsedtke
  ertdertddtnecuhfhrohhmpefrrghtrhhitghkucfuthgvihhnhhgrrhguthcuoehpshes
- phhkshdrihhmqeenucffohhmrghinhepghhithhhuhgsuhhsvghrtghonhhtvghnthdrtg
- homhdpghhithhhuhgsrdgtohhmpdhgnhhurdhorhhgnecukfhppeekledruddvrddukedt
- rdejfeenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimhenucevlhhush
- htvghrufhiiigvpedt
-X-ME-Proxy: <xmx:qR3BXYQBYxgIVJKO6pmFZtL2GxPT5sLp3T1UFJIIEfCA2EtIz07Vww>
- <xmx:qR3BXUDDrJVAClCaOLfUZEvjMyU8gWtjlXq9eRFVpJVfiGDaiZ5UDQ>
- <xmx:qR3BXfLlSGge8VhnsAulbxvW9eH3w8eP6Q5D5YQoyB0h7I-0MbwzBg>
- <xmx:qR3BXbLu__YtwDzpMGy47laMAPG82Lrgw_CR8Owczod-xj9OmTLHKQ>
+ phhkshdrihhmqeenucfkphepkeelrdduvddrudektddrjeefnecurfgrrhgrmhepmhgrih
+ hlfhhrohhmpehpshesphhkshdrihhmnecuvehluhhsthgvrhfuihiivgepfe
+X-ME-Proxy: <xmx:rx3BXbUZWyCS47o-mHvaEV0PC-ihQzmXjKqSgTda7S5c8x2c9M6xdA>
+ <xmx:rx3BXezNvRiIbDuecsRXEThQLTtsKrOVN1JzcufSUmwRRZh3edb6yg>
+ <xmx:rx3BXbMzm8mSjtMxZ12BjiXLeqfNByjb4BspJ7ka-WJbsC4fwPLRXg>
+ <xmx:sB3BXVC8x2LT0JKifGCw4gYH70_V321W9TyADaeTFgebBvuynk9g4Q>
 Received: from NSJAIL (x590cb449.dyn.telefonica.de [89.12.180.73])
- by mail.messagingengine.com (Postfix) with ESMTPA id A9237306005F
- for <grub-devel@gnu.org>; Tue,  5 Nov 2019 01:58:48 -0500 (EST)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 68BDB306005B
+ for <grub-devel@gnu.org>; Tue,  5 Nov 2019 01:58:55 -0500 (EST)
 Received: from localhost (10.192.0.11 [10.192.0.11])
- by NSJAIL (OpenSMTPD) with ESMTPSA id c6cffd67
+ by NSJAIL (OpenSMTPD) with ESMTPSA id 0ff1e885
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Tue, 5 Nov 2019 06:58:46 +0000 (UTC)
+ Tue, 5 Nov 2019 06:58:54 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH v2 1/6] json: Import upstream jsmn-1.1.0
-Date: Tue,  5 Nov 2019 07:58:35 +0100
-Message-Id: <7bd619827efedbf0d633d1d3ed941ee25980078e.1572936505.git.ps@pks.im>
+Subject: [PATCH v2 5/6] luks: Move configuration of ciphers into cryptodisk
+Date: Tue,  5 Nov 2019 07:58:39 +0100
+Message-Id: <ca7c0334e51f7b886dbb6822c8831d96e8775c49.1572936505.git.ps@pks.im>
 X-Mailer: git-send-email 2.23.0
 In-Reply-To: <cover.1572936505.git.ps@pks.im>
 References: <cover.1572717208.git.ps@pks.im> <cover.1572936505.git.ps@pks.im>
@@ -84,600 +82,444 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 05 Nov 2019 06:59:01 -0000
 
-The upcoming support for LUKS2 encryption will require a JSON parser to
-decode all parameters required for decryption of a drive. As there is
-currently no other tool that requires JSON, and as gnulib does not
-provide a parser, we need to introduce a new one into the code base. The
-backend for the JSON implementation is going to be the jsmn library [1].
-It has several benefits that make it a very good fit for inclusion in
-GRUB:
-
-    - It is licensed under MIT.
-    - It is written in C89.
-    - It has no dependencies, not even libc.
-    - It is small with only about 500 lines of code.
-    - It doesn't do any dynamic memory allocation.
-    - It is testen on x86, amd64, ARM and AVR.
-
-The library itself comes as a single header, only, that contains both
-declarations and definitions. The exposed interface is kind of
-simplistic, though, and does not provide any convenience features
-whatsoever. Thus there will be a separate interface provided by GRUB
-around this parser that is going to be implemented in the following
-commit. This change only imports "jsmn.h" from tag v1.1.0 and adds it
-unmodified to a new "json" module with the following command:
-
-```
-curl -L https://raw.githubusercontent.com/zserge/jsmn/v1.1.0/jsmn.h \
-    -o grub-core/lib/json/jsmn.h
-```
-
-Upstream jsmn commit hash: fdcef3ebf886fa210d14956d3c068a653e76a24e
-Upstream jsmn commit name: Modernize (#149), 2019-04-20
-
-[1]: https://github.com/zserge/jsmn
+The luks module contains quite a lot of logic to parse cipher and
+cipher-mode strings like "aes-xts-plain64" into constants to apply them
+to the `grub_cryptodisk_t` structure. This code will be required by the
+upcoming luks2 module, as well, which is why this commit moves it into
+its own function `grub_cryptodisk_setcipher` in the cryptodisk module.
+While the strings are probably rather specific to the LUKS modules, it
+certainly does make sense that the cryptodisk module houses code to set
+up its own internal ciphers instead of hosting that code in the luks
+module.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- docs/grub-dev.texi          |  14 ++
- grub-core/Makefile.core.def |   5 +
- grub-core/lib/json/jsmn.h   | 468 ++++++++++++++++++++++++++++++++++++
- grub-core/lib/json/json.c   |  23 ++
- 4 files changed, 510 insertions(+)
- create mode 100644 grub-core/lib/json/jsmn.h
- create mode 100644 grub-core/lib/json/json.c
+ grub-core/disk/cryptodisk.c | 163 ++++++++++++++++++++++++++++++-
+ grub-core/disk/luks.c       | 190 +++---------------------------------
+ include/grub/cryptodisk.h   |   3 +
+ 3 files changed, 181 insertions(+), 175 deletions(-)
 
-diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-index ee389fd83..df2350be0 100644
---- a/docs/grub-dev.texi
-+++ b/docs/grub-dev.texi
-@@ -490,6 +490,7 @@ to update it.
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index 5037768fc..7dcf21008 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -1,6 +1,6 @@
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2003,2007,2010,2011  Free Software Foundation, Inc.
++ *  Copyright (C) 2003,2007,2010,2011,2019  Free Software Foundation, Inc.
+  *
+  *  GRUB is free software: you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -404,6 +404,167 @@ grub_cryptodisk_decrypt (struct grub_cryptodisk *dev,
+   return grub_cryptodisk_endecrypt (dev, data, len, sector, 0);
+ }
  
- @menu
- * Gnulib::
-+* jsmn::
- @end menu
- 
- @node Gnulib
-@@ -545,6 +546,19 @@ AC_SYS_LARGEFILE
- 
- @end example
- 
-+@node jsmn
-+@section jsmn
++grub_err_t
++grub_cryptodisk_setcipher (grub_cryptodisk_t crypt, const char *ciphername, const char *ciphermode)
++{
++  const char *cipheriv = NULL;
++  grub_crypto_cipher_handle_t cipher = NULL, secondary_cipher = NULL;
++  grub_crypto_cipher_handle_t essiv_cipher = NULL;
++  const gcry_md_spec_t *essiv_hash = NULL;
++  const struct gcry_cipher_spec *ciph;
++  grub_cryptodisk_mode_t mode;
++  grub_cryptodisk_mode_iv_t mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN64;
++  int benbi_log = 0;
++  grub_err_t err = GRUB_ERR_NONE;
 +
-+jsmn is a minimalistic JSON parser which is implemented in a single header file
-+@file{jsmn.h}. To import a different version of the jsmn parser, you may simply
-+download the @file{jsmn.h} header from the desired tag or commit to the target
-+directory:
-+
-+@example
-+curl -L https://raw.githubusercontent.com/zserge/jsmn/v1.1.0/jsmn.h \
-+    -o grub-core/lib/json/jsmn.h
-+@end example
-+
- @node Porting
- @chapter Porting
- 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 269370417..037de4023 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1176,6 +1176,11 @@ module = {
-   common = disk/cryptodisk.c;
- };
- 
-+module = {
-+  name = json;
-+  common = lib/json/json.c;
-+};
-+
- module = {
-   name = luks;
-   common = disk/luks.c;
-diff --git a/grub-core/lib/json/jsmn.h b/grub-core/lib/json/jsmn.h
-new file mode 100644
-index 000000000..b95368a20
---- /dev/null
-+++ b/grub-core/lib/json/jsmn.h
-@@ -0,0 +1,468 @@
-+/*
-+ * MIT License
-+ *
-+ * Copyright (c) 2010 Serge Zaitsev
-+ *
-+ * Permission is hereby granted, free of charge, to any person obtaining a copy
-+ * of this software and associated documentation files (the "Software"), to deal
-+ * in the Software without restriction, including without limitation the rights
-+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-+ * copies of the Software, and to permit persons to whom the Software is
-+ * furnished to do so, subject to the following conditions:
-+ *
-+ * The above copyright notice and this permission notice shall be included in
-+ * all copies or substantial portions of the Software.
-+ *
-+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-+ * SOFTWARE.
-+ */
-+#ifndef JSMN_H
-+#define JSMN_H
-+
-+#include <stddef.h>
-+
-+#ifdef __cplusplus
-+extern "C" {
-+#endif
-+
-+#ifdef JSMN_STATIC
-+#define JSMN_API static
-+#else
-+#define JSMN_API extern
-+#endif
-+
-+/**
-+ * JSON type identifier. Basic types are:
-+ * 	o Object
-+ * 	o Array
-+ * 	o String
-+ * 	o Other primitive: number, boolean (true/false) or null
-+ */
-+typedef enum {
-+  JSMN_UNDEFINED = 0,
-+  JSMN_OBJECT = 1,
-+  JSMN_ARRAY = 2,
-+  JSMN_STRING = 3,
-+  JSMN_PRIMITIVE = 4
-+} jsmntype_t;
-+
-+enum jsmnerr {
-+  /* Not enough tokens were provided */
-+  JSMN_ERROR_NOMEM = -1,
-+  /* Invalid character inside JSON string */
-+  JSMN_ERROR_INVAL = -2,
-+  /* The string is not a full JSON packet, more bytes expected */
-+  JSMN_ERROR_PART = -3
-+};
-+
-+/**
-+ * JSON token description.
-+ * type		type (object, array, string etc.)
-+ * start	start position in JSON data string
-+ * end		end position in JSON data string
-+ */
-+typedef struct {
-+  jsmntype_t type;
-+  int start;
-+  int end;
-+  int size;
-+#ifdef JSMN_PARENT_LINKS
-+  int parent;
-+#endif
-+} jsmntok_t;
-+
-+/**
-+ * JSON parser. Contains an array of token blocks available. Also stores
-+ * the string being parsed now and current position in that string.
-+ */
-+typedef struct {
-+  unsigned int pos;     /* offset in the JSON string */
-+  unsigned int toknext; /* next token to allocate */
-+  int toksuper;         /* superior token node, e.g. parent object or array */
-+} jsmn_parser;
-+
-+/**
-+ * Create JSON parser over an array of tokens
-+ */
-+JSMN_API void jsmn_init(jsmn_parser *parser);
-+
-+/**
-+ * Run JSON parser. It parses a JSON data string into and array of tokens, each
-+ * describing
-+ * a single JSON object.
-+ */
-+JSMN_API int jsmn_parse(jsmn_parser *parser, const char *js, const size_t len,
-+                        jsmntok_t *tokens, const unsigned int num_tokens);
-+
-+#ifndef JSMN_HEADER
-+/**
-+ * Allocates a fresh unused token from the token pool.
-+ */
-+static jsmntok_t *jsmn_alloc_token(jsmn_parser *parser, jsmntok_t *tokens,
-+                                   const size_t num_tokens) {
-+  jsmntok_t *tok;
-+  if (parser->toknext >= num_tokens) {
-+    return NULL;
-+  }
-+  tok = &tokens[parser->toknext++];
-+  tok->start = tok->end = -1;
-+  tok->size = 0;
-+#ifdef JSMN_PARENT_LINKS
-+  tok->parent = -1;
-+#endif
-+  return tok;
-+}
-+
-+/**
-+ * Fills token type and boundaries.
-+ */
-+static void jsmn_fill_token(jsmntok_t *token, const jsmntype_t type,
-+                            const int start, const int end) {
-+  token->type = type;
-+  token->start = start;
-+  token->end = end;
-+  token->size = 0;
-+}
-+
-+/**
-+ * Fills next available token with JSON primitive.
-+ */
-+static int jsmn_parse_primitive(jsmn_parser *parser, const char *js,
-+                                const size_t len, jsmntok_t *tokens,
-+                                const size_t num_tokens) {
-+  jsmntok_t *token;
-+  int start;
-+
-+  start = parser->pos;
-+
-+  for (; parser->pos < len && js[parser->pos] != '\0'; parser->pos++) {
-+    switch (js[parser->pos]) {
-+#ifndef JSMN_STRICT
-+    /* In strict mode primitive must be followed by "," or "}" or "]" */
-+    case ':':
-+#endif
-+    case '\t':
-+    case '\r':
-+    case '\n':
-+    case ' ':
-+    case ',':
-+    case ']':
-+    case '}':
-+      goto found;
-+    }
-+    if (js[parser->pos] < 32 || js[parser->pos] >= 127) {
-+      parser->pos = start;
-+      return JSMN_ERROR_INVAL;
-+    }
-+  }
-+#ifdef JSMN_STRICT
-+  /* In strict mode primitive must be followed by a comma/object/array */
-+  parser->pos = start;
-+  return JSMN_ERROR_PART;
-+#endif
-+
-+found:
-+  if (tokens == NULL) {
-+    parser->pos--;
-+    return 0;
-+  }
-+  token = jsmn_alloc_token(parser, tokens, num_tokens);
-+  if (token == NULL) {
-+    parser->pos = start;
-+    return JSMN_ERROR_NOMEM;
-+  }
-+  jsmn_fill_token(token, JSMN_PRIMITIVE, start, parser->pos);
-+#ifdef JSMN_PARENT_LINKS
-+  token->parent = parser->toksuper;
-+#endif
-+  parser->pos--;
-+  return 0;
-+}
-+
-+/**
-+ * Fills next token with JSON string.
-+ */
-+static int jsmn_parse_string(jsmn_parser *parser, const char *js,
-+                             const size_t len, jsmntok_t *tokens,
-+                             const size_t num_tokens) {
-+  jsmntok_t *token;
-+
-+  int start = parser->pos;
-+
-+  parser->pos++;
-+
-+  /* Skip starting quote */
-+  for (; parser->pos < len && js[parser->pos] != '\0'; parser->pos++) {
-+    char c = js[parser->pos];
-+
-+    /* Quote: end of string */
-+    if (c == '\"') {
-+      if (tokens == NULL) {
-+        return 0;
-+      }
-+      token = jsmn_alloc_token(parser, tokens, num_tokens);
-+      if (token == NULL) {
-+        parser->pos = start;
-+        return JSMN_ERROR_NOMEM;
-+      }
-+      jsmn_fill_token(token, JSMN_STRING, start + 1, parser->pos);
-+#ifdef JSMN_PARENT_LINKS
-+      token->parent = parser->toksuper;
-+#endif
-+      return 0;
++  ciph = grub_crypto_lookup_cipher_by_name (ciphername);
++  if (!ciph)
++    {
++      err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "Cipher %s isn't available",
++		        ciphername);
++      goto err;
 +    }
 +
-+    /* Backslash: Quoted symbol expected */
-+    if (c == '\\' && parser->pos + 1 < len) {
-+      int i;
-+      parser->pos++;
-+      switch (js[parser->pos]) {
-+      /* Allowed escaped symbols */
-+      case '\"':
-+      case '/':
-+      case '\\':
-+      case 'b':
-+      case 'f':
-+      case 'r':
-+      case 'n':
-+      case 't':
-+        break;
-+      /* Allows escaped symbol \uXXXX */
-+      case 'u':
-+        parser->pos++;
-+        for (i = 0; i < 4 && parser->pos < len && js[parser->pos] != '\0';
-+             i++) {
-+          /* If it isn't a hex character we have an error */
-+          if (!((js[parser->pos] >= 48 && js[parser->pos] <= 57) ||   /* 0-9 */
-+                (js[parser->pos] >= 65 && js[parser->pos] <= 70) ||   /* A-F */
-+                (js[parser->pos] >= 97 && js[parser->pos] <= 102))) { /* a-f */
-+            parser->pos = start;
-+            return JSMN_ERROR_INVAL;
-+          }
-+          parser->pos++;
-+        }
-+        parser->pos--;
-+        break;
-+      /* Unexpected symbol */
-+      default:
-+        parser->pos = start;
-+        return JSMN_ERROR_INVAL;
-+      }
-+    }
-+  }
-+  parser->pos = start;
-+  return JSMN_ERROR_PART;
-+}
-+
-+/**
-+ * Parse JSON string and fill tokens.
-+ */
-+JSMN_API int jsmn_parse(jsmn_parser *parser, const char *js, const size_t len,
-+                        jsmntok_t *tokens, const unsigned int num_tokens) {
-+  int r;
-+  int i;
-+  jsmntok_t *token;
-+  int count = parser->toknext;
-+
-+  for (; parser->pos < len && js[parser->pos] != '\0'; parser->pos++) {
-+    char c;
-+    jsmntype_t type;
-+
-+    c = js[parser->pos];
-+    switch (c) {
-+    case '{':
-+    case '[':
-+      count++;
-+      if (tokens == NULL) {
-+        break;
-+      }
-+      token = jsmn_alloc_token(parser, tokens, num_tokens);
-+      if (token == NULL) {
-+        return JSMN_ERROR_NOMEM;
-+      }
-+      if (parser->toksuper != -1) {
-+        jsmntok_t *t = &tokens[parser->toksuper];
-+#ifdef JSMN_STRICT
-+        /* In strict mode an object or array can't become a key */
-+        if (t->type == JSMN_OBJECT) {
-+          return JSMN_ERROR_INVAL;
-+        }
-+#endif
-+        t->size++;
-+#ifdef JSMN_PARENT_LINKS
-+        token->parent = parser->toksuper;
-+#endif
-+      }
-+      token->type = (c == '{' ? JSMN_OBJECT : JSMN_ARRAY);
-+      token->start = parser->pos;
-+      parser->toksuper = parser->toknext - 1;
-+      break;
-+    case '}':
-+    case ']':
-+      if (tokens == NULL) {
-+        break;
-+      }
-+      type = (c == '}' ? JSMN_OBJECT : JSMN_ARRAY);
-+#ifdef JSMN_PARENT_LINKS
-+      if (parser->toknext < 1) {
-+        return JSMN_ERROR_INVAL;
-+      }
-+      token = &tokens[parser->toknext - 1];
-+      for (;;) {
-+        if (token->start != -1 && token->end == -1) {
-+          if (token->type != type) {
-+            return JSMN_ERROR_INVAL;
-+          }
-+          token->end = parser->pos + 1;
-+          parser->toksuper = token->parent;
-+          break;
-+        }
-+        if (token->parent == -1) {
-+          if (token->type != type || parser->toksuper == -1) {
-+            return JSMN_ERROR_INVAL;
-+          }
-+          break;
-+        }
-+        token = &tokens[token->parent];
-+      }
-+#else
-+      for (i = parser->toknext - 1; i >= 0; i--) {
-+        token = &tokens[i];
-+        if (token->start != -1 && token->end == -1) {
-+          if (token->type != type) {
-+            return JSMN_ERROR_INVAL;
-+          }
-+          parser->toksuper = -1;
-+          token->end = parser->pos + 1;
-+          break;
-+        }
-+      }
-+      /* Error if unmatched closing bracket */
-+      if (i == -1) {
-+        return JSMN_ERROR_INVAL;
-+      }
-+      for (; i >= 0; i--) {
-+        token = &tokens[i];
-+        if (token->start != -1 && token->end == -1) {
-+          parser->toksuper = i;
-+          break;
-+        }
-+      }
-+#endif
-+      break;
-+    case '\"':
-+      r = jsmn_parse_string(parser, js, len, tokens, num_tokens);
-+      if (r < 0) {
-+        return r;
-+      }
-+      count++;
-+      if (parser->toksuper != -1 && tokens != NULL) {
-+        tokens[parser->toksuper].size++;
-+      }
-+      break;
-+    case '\t':
-+    case '\r':
-+    case '\n':
-+    case ' ':
-+      break;
-+    case ':':
-+      parser->toksuper = parser->toknext - 1;
-+      break;
-+    case ',':
-+      if (tokens != NULL && parser->toksuper != -1 &&
-+          tokens[parser->toksuper].type != JSMN_ARRAY &&
-+          tokens[parser->toksuper].type != JSMN_OBJECT) {
-+#ifdef JSMN_PARENT_LINKS
-+        parser->toksuper = tokens[parser->toksuper].parent;
-+#else
-+        for (i = parser->toknext - 1; i >= 0; i--) {
-+          if (tokens[i].type == JSMN_ARRAY || tokens[i].type == JSMN_OBJECT) {
-+            if (tokens[i].start != -1 && tokens[i].end == -1) {
-+              parser->toksuper = i;
-+              break;
-+            }
-+          }
-+        }
-+#endif
-+      }
-+      break;
-+#ifdef JSMN_STRICT
-+    /* In strict mode primitives are: numbers and booleans */
-+    case '-':
-+    case '0':
-+    case '1':
-+    case '2':
-+    case '3':
-+    case '4':
-+    case '5':
-+    case '6':
-+    case '7':
-+    case '8':
-+    case '9':
-+    case 't':
-+    case 'f':
-+    case 'n':
-+      /* And they must not be keys of the object */
-+      if (tokens != NULL && parser->toksuper != -1) {
-+        const jsmntok_t *t = &tokens[parser->toksuper];
-+        if (t->type == JSMN_OBJECT ||
-+            (t->type == JSMN_STRING && t->size != 0)) {
-+          return JSMN_ERROR_INVAL;
-+        }
-+      }
-+#else
-+    /* In non-strict mode every unquoted value is a primitive */
-+    default:
-+#endif
-+      r = jsmn_parse_primitive(parser, js, len, tokens, num_tokens);
-+      if (r < 0) {
-+        return r;
-+      }
-+      count++;
-+      if (parser->toksuper != -1 && tokens != NULL) {
-+        tokens[parser->toksuper].size++;
-+      }
-+      break;
-+
-+#ifdef JSMN_STRICT
-+    /* Unexpected char in strict mode */
-+    default:
-+      return JSMN_ERROR_INVAL;
-+#endif
-+    }
++  /* Configure the cipher used for the bulk data.  */
++  cipher = grub_crypto_cipher_open (ciph);
++  if (!cipher)
++  {
++      err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "Cipher %s could not be initialized",
++		        ciphername);
++      goto err;
 +  }
 +
-+  if (tokens != NULL) {
-+    for (i = parser->toknext - 1; i >= 0; i--) {
-+      /* Unmatched opened object or array */
-+      if (tokens[i].start != -1 && tokens[i].end == -1) {
-+        return JSMN_ERROR_PART;
-+      }
++  /* Configure the cipher mode.  */
++  if (grub_strcmp (ciphermode, "ecb") == 0)
++    {
++      mode = GRUB_CRYPTODISK_MODE_ECB;
++      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
++      cipheriv = NULL;
 +    }
-+  }
++  else if (grub_strcmp (ciphermode, "plain") == 0)
++    {
++      mode = GRUB_CRYPTODISK_MODE_CBC;
++      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
++      cipheriv = NULL;
++    }
++  else if (grub_memcmp (ciphermode, "cbc-", sizeof ("cbc-") - 1) == 0)
++    {
++      mode = GRUB_CRYPTODISK_MODE_CBC;
++      cipheriv = ciphermode + sizeof ("cbc-") - 1;
++    }
++  else if (grub_memcmp (ciphermode, "pcbc-", sizeof ("pcbc-") - 1) == 0)
++    {
++      mode = GRUB_CRYPTODISK_MODE_PCBC;
++      cipheriv = ciphermode + sizeof ("pcbc-") - 1;
++    }
++  else if (grub_memcmp (ciphermode, "xts-", sizeof ("xts-") - 1) == 0)
++    {
++      mode = GRUB_CRYPTODISK_MODE_XTS;
++      cipheriv = ciphermode + sizeof ("xts-") - 1;
++      secondary_cipher = grub_crypto_cipher_open (ciph);
++      if (!secondary_cipher)
++      {
++	  err = grub_error (GRUB_ERR_FILE_NOT_FOUND, "Secondary cipher %s isn't available",
++			    secondary_cipher);
++	  goto err;
++      }
++      if (cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
++	{
++	  err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported XTS block size: %d",
++			    cipher->cipher->blocksize);
++	  goto err;
++	}
++      if (secondary_cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
++	{
++	  err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported XTS block size: %d",
++			    secondary_cipher->cipher->blocksize);
++	  goto err;
++	}
++    }
++  else if (grub_memcmp (ciphermode, "lrw-", sizeof ("lrw-") - 1) == 0)
++    {
++      mode = GRUB_CRYPTODISK_MODE_LRW;
++      cipheriv = ciphermode + sizeof ("lrw-") - 1;
++      if (cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
++	{
++	  err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported LRW block size: %d",
++			    cipher->cipher->blocksize);
++	  goto err;
++	}
++    }
++  else
++    {
++      err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Unknown cipher mode: %s",
++		        ciphermode);
++      goto err;
++    }
 +
-+  return count;
++  if (cipheriv == NULL)
++      ;
++  else if (grub_memcmp (cipheriv, "plain", sizeof ("plain") - 1) == 0)
++      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
++  else if (grub_memcmp (cipheriv, "plain64", sizeof ("plain64") - 1) == 0)
++      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN64;
++  else if (grub_memcmp (cipheriv, "benbi", sizeof ("benbi") - 1) == 0)
++    {
++      if (cipher->cipher->blocksize & (cipher->cipher->blocksize - 1)
++	  || cipher->cipher->blocksize == 0)
++	grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported benbi blocksize: %d",
++		    cipher->cipher->blocksize);
++	/* FIXME should we return an error here? */
++      for (benbi_log = 0;
++	   (cipher->cipher->blocksize << benbi_log) < GRUB_DISK_SECTOR_SIZE;
++	   benbi_log++);
++      mode_iv = GRUB_CRYPTODISK_MODE_IV_BENBI;
++    }
++  else if (grub_memcmp (cipheriv, "null", sizeof ("null") - 1) == 0)
++      mode_iv = GRUB_CRYPTODISK_MODE_IV_NULL;
++  else if (grub_memcmp (cipheriv, "essiv:", sizeof ("essiv:") - 1) == 0)
++    {
++      const char *hash_str = cipheriv + 6;
++
++      mode_iv = GRUB_CRYPTODISK_MODE_IV_ESSIV;
++
++      /* Configure the hash and cipher used for ESSIV.  */
++      essiv_hash = grub_crypto_lookup_md_by_name (hash_str);
++      if (!essiv_hash)
++	{
++	  err = grub_error (GRUB_ERR_FILE_NOT_FOUND,
++			    "Couldn't load %s hash", hash_str);
++	  goto err;
++	}
++      essiv_cipher = grub_crypto_cipher_open (ciph);
++      if (!essiv_cipher)
++	{
++	  err = grub_error (GRUB_ERR_FILE_NOT_FOUND,
++			    "Couldn't load %s cipher", ciphername);
++	  goto err;
++	}
++    }
++  else
++    {
++      err = grub_error (GRUB_ERR_BAD_ARGUMENT, "Unknown IV mode: %s",
++		        cipheriv);
++      goto err;
++    }
++
++  crypt->cipher = cipher;
++  crypt->benbi_log = benbi_log;
++  crypt->mode = mode;
++  crypt->mode_iv = mode_iv;
++  crypt->secondary_cipher = secondary_cipher;
++  crypt->essiv_cipher = essiv_cipher;
++  crypt->essiv_hash = essiv_hash;
++
++err:
++  if (err)
++    {
++      grub_crypto_cipher_close (cipher);
++      grub_crypto_cipher_close (secondary_cipher);
++    }
++  return err;
 +}
 +
-+/**
-+ * Creates a new parser based over a given buffer with an array of tokens
-+ * available.
-+ */
-+JSMN_API void jsmn_init(jsmn_parser *parser) {
-+  parser->pos = 0;
-+  parser->toknext = 0;
-+  parser->toksuper = -1;
-+}
+ gcry_err_code_t
+ grub_cryptodisk_setkey (grub_cryptodisk_t dev, grub_uint8_t *key, grub_size_t keysize)
+ {
+diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
+index 86c50c612..410cd6f84 100644
+--- a/grub-core/disk/luks.c
++++ b/grub-core/disk/luks.c
+@@ -1,6 +1,6 @@
+ /*
+  *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2003,2007,2010,2011  Free Software Foundation, Inc.
++ *  Copyright (C) 2003,2007,2010,2011,2019  Free Software Foundation, Inc.
+  *
+  *  GRUB is free software: you can redistribute it and/or modify
+  *  it under the terms of the GNU General Public License as published by
+@@ -75,15 +75,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+   char uuid[sizeof (header.uuid) + 1];
+   char ciphername[sizeof (header.cipherName) + 1];
+   char ciphermode[sizeof (header.cipherMode) + 1];
+-  char *cipheriv = NULL;
+   char hashspec[sizeof (header.hashSpec) + 1];
+-  grub_crypto_cipher_handle_t cipher = NULL, secondary_cipher = NULL;
+-  grub_crypto_cipher_handle_t essiv_cipher = NULL;
+-  const gcry_md_spec_t *hash = NULL, *essiv_hash = NULL;
+-  const struct gcry_cipher_spec *ciph;
+-  grub_cryptodisk_mode_t mode;
+-  grub_cryptodisk_mode_iv_t mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN64;
+-  int benbi_log = 0;
+   grub_err_t err;
+ 
+   if (check_boot)
+@@ -126,183 +118,33 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+   grub_memcpy (hashspec, header.hashSpec, sizeof (header.hashSpec));
+   hashspec[sizeof (header.hashSpec)] = 0;
+ 
+-  ciph = grub_crypto_lookup_cipher_by_name (ciphername);
+-  if (!ciph)
+-    {
+-      grub_error (GRUB_ERR_FILE_NOT_FOUND, "Cipher %s isn't available",
+-		  ciphername);
+-      return NULL;
+-    }
+-
+-  /* Configure the cipher used for the bulk data.  */
+-  cipher = grub_crypto_cipher_open (ciph);
+-  if (!cipher)
+-    return NULL;
+-
+-  if (grub_be_to_cpu32 (header.keyBytes) > 1024)
+-    {
+-      grub_error (GRUB_ERR_BAD_ARGUMENT, "invalid keysize %d",
+-		  grub_be_to_cpu32 (header.keyBytes));
+-      grub_crypto_cipher_close (cipher);
+-      return NULL;
+-    }
+-
+-  /* Configure the cipher mode.  */
+-  if (grub_strcmp (ciphermode, "ecb") == 0)
+-    {
+-      mode = GRUB_CRYPTODISK_MODE_ECB;
+-      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
+-      cipheriv = NULL;
+-    }
+-  else if (grub_strcmp (ciphermode, "plain") == 0)
+-    {
+-      mode = GRUB_CRYPTODISK_MODE_CBC;
+-      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
+-      cipheriv = NULL;
+-    }
+-  else if (grub_memcmp (ciphermode, "cbc-", sizeof ("cbc-") - 1) == 0)
+-    {
+-      mode = GRUB_CRYPTODISK_MODE_CBC;
+-      cipheriv = ciphermode + sizeof ("cbc-") - 1;
+-    }
+-  else if (grub_memcmp (ciphermode, "pcbc-", sizeof ("pcbc-") - 1) == 0)
+-    {
+-      mode = GRUB_CRYPTODISK_MODE_PCBC;
+-      cipheriv = ciphermode + sizeof ("pcbc-") - 1;
+-    }
+-  else if (grub_memcmp (ciphermode, "xts-", sizeof ("xts-") - 1) == 0)
+-    {
+-      mode = GRUB_CRYPTODISK_MODE_XTS;
+-      cipheriv = ciphermode + sizeof ("xts-") - 1;
+-      secondary_cipher = grub_crypto_cipher_open (ciph);
+-      if (!secondary_cipher)
+-	{
+-	  grub_crypto_cipher_close (cipher);
+-	  return NULL;
+-	}
+-      if (cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
+-	{
+-	  grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported XTS block size: %d",
+-		      cipher->cipher->blocksize);
+-	  grub_crypto_cipher_close (cipher);
+-	  grub_crypto_cipher_close (secondary_cipher);
+-	  return NULL;
+-	}
+-      if (secondary_cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
+-	{
+-	  grub_crypto_cipher_close (cipher);
+-	  grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported XTS block size: %d",
+-		      secondary_cipher->cipher->blocksize);
+-	  grub_crypto_cipher_close (secondary_cipher);
+-	  return NULL;
+-	}
+-    }
+-  else if (grub_memcmp (ciphermode, "lrw-", sizeof ("lrw-") - 1) == 0)
+-    {
+-      mode = GRUB_CRYPTODISK_MODE_LRW;
+-      cipheriv = ciphermode + sizeof ("lrw-") - 1;
+-      if (cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
+-	{
+-	  grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported LRW block size: %d",
+-		      cipher->cipher->blocksize);
+-	  grub_crypto_cipher_close (cipher);
+-	  return NULL;
+-	}
+-    }
+-  else
+-    {
+-      grub_crypto_cipher_close (cipher);
+-      grub_error (GRUB_ERR_BAD_ARGUMENT, "Unknown cipher mode: %s",
+-		  ciphermode);
+-      return NULL;
+-    }
+-
+-  if (cipheriv == NULL);
+-  else if (grub_memcmp (cipheriv, "plain", sizeof ("plain") - 1) == 0)
+-      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
+-  else if (grub_memcmp (cipheriv, "plain64", sizeof ("plain64") - 1) == 0)
+-      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN64;
+-  else if (grub_memcmp (cipheriv, "benbi", sizeof ("benbi") - 1) == 0)
+-    {
+-      if (cipher->cipher->blocksize & (cipher->cipher->blocksize - 1)
+-	  || cipher->cipher->blocksize == 0)
+-	grub_error (GRUB_ERR_BAD_ARGUMENT, "Unsupported benbi blocksize: %d",
+-		    cipher->cipher->blocksize);
+-	/* FIXME should we return an error here? */
+-      for (benbi_log = 0; 
+-	   (cipher->cipher->blocksize << benbi_log) < GRUB_DISK_SECTOR_SIZE;
+-	   benbi_log++);
+-      mode_iv = GRUB_CRYPTODISK_MODE_IV_BENBI;
+-    }
+-  else if (grub_memcmp (cipheriv, "null", sizeof ("null") - 1) == 0)
+-      mode_iv = GRUB_CRYPTODISK_MODE_IV_NULL;
+-  else if (grub_memcmp (cipheriv, "essiv:", sizeof ("essiv:") - 1) == 0)
+-    {
+-      char *hash_str = cipheriv + 6;
+-
+-      mode_iv = GRUB_CRYPTODISK_MODE_IV_ESSIV;
+-
+-      /* Configure the hash and cipher used for ESSIV.  */
+-      essiv_hash = grub_crypto_lookup_md_by_name (hash_str);
+-      if (!essiv_hash)
+-	{
+-	  grub_crypto_cipher_close (cipher);
+-	  grub_crypto_cipher_close (secondary_cipher);
+-	  grub_error (GRUB_ERR_FILE_NOT_FOUND,
+-		      "Couldn't load %s hash", hash_str);
+-	  return NULL;
+-	}
+-      essiv_cipher = grub_crypto_cipher_open (ciph);
+-      if (!essiv_cipher)
+-	{
+-	  grub_crypto_cipher_close (cipher);
+-	  grub_crypto_cipher_close (secondary_cipher);
+-	  return NULL;
+-	}
+-    }
+-  else
+-    {
+-      grub_crypto_cipher_close (cipher);
+-      grub_crypto_cipher_close (secondary_cipher);
+-      grub_error (GRUB_ERR_BAD_ARGUMENT, "Unknown IV mode: %s",
+-		  cipheriv);
++  newdev = grub_zalloc (sizeof (struct grub_cryptodisk));
++  if (!newdev)
+       return NULL;
+-    }
++  newdev->offset = grub_be_to_cpu32 (header.payloadOffset);
++  newdev->source_disk = NULL;
++  newdev->log_sector_size = 9;
++  newdev->total_length = grub_disk_get_size (disk) - newdev->offset;
++  grub_memcpy (newdev->uuid, uuid, sizeof (newdev->uuid));
++  newdev->modname = "luks";
+ 
+   /* Configure the hash used for the AF splitter and HMAC.  */
+-  hash = grub_crypto_lookup_md_by_name (hashspec);
+-  if (!hash)
++  newdev->hash = grub_crypto_lookup_md_by_name (hashspec);
++  if (!newdev->hash)
+     {
+-      grub_crypto_cipher_close (cipher);
+-      grub_crypto_cipher_close (essiv_cipher);
+-      grub_crypto_cipher_close (secondary_cipher);
++      grub_free (newdev);
+       grub_error (GRUB_ERR_FILE_NOT_FOUND, "Couldn't load %s hash",
+ 		  hashspec);
+       return NULL;
+     }
+ 
+-  newdev = grub_zalloc (sizeof (struct grub_cryptodisk));
+-  if (!newdev)
++  err = grub_cryptodisk_setcipher (newdev, ciphername, ciphermode);
++  if (err)
+     {
+-      grub_crypto_cipher_close (cipher);
+-      grub_crypto_cipher_close (essiv_cipher);
+-      grub_crypto_cipher_close (secondary_cipher);
++      grub_free (newdev);
+       return NULL;
+     }
+-  newdev->cipher = cipher;
+-  newdev->offset = grub_be_to_cpu32 (header.payloadOffset);
+-  newdev->source_disk = NULL;
+-  newdev->benbi_log = benbi_log;
+-  newdev->mode = mode;
+-  newdev->mode_iv = mode_iv;
+-  newdev->secondary_cipher = secondary_cipher;
+-  newdev->essiv_cipher = essiv_cipher;
+-  newdev->essiv_hash = essiv_hash;
+-  newdev->hash = hash;
+-  newdev->log_sector_size = 9;
+-  newdev->total_length = grub_disk_get_size (disk) - newdev->offset;
+-  grub_memcpy (newdev->uuid, uuid, sizeof (newdev->uuid));
+-  newdev->modname = "luks";
 +
-+#endif /* JSMN_HEADER */
+   COMPILE_TIME_ASSERT (sizeof (newdev->uuid) >= sizeof (uuid));
+   return newdev;
+ }
+diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+index 32f564ae0..e1b21e785 100644
+--- a/include/grub/cryptodisk.h
++++ b/include/grub/cryptodisk.h
+@@ -130,6 +130,9 @@ grub_cryptodisk_dev_unregister (grub_cryptodisk_dev_t cr)
+ 
+ #define FOR_CRYPTODISK_DEVS(var) FOR_LIST_ELEMENTS((var), (grub_cryptodisk_list))
+ 
++grub_err_t
++grub_cryptodisk_setcipher (grub_cryptodisk_t crypt, const char *ciphername, const char *ciphermode);
 +
-+#ifdef __cplusplus
-+}
-+#endif
-+
-+#endif /* JSMN_H */
-diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
-new file mode 100644
-index 000000000..2bddd8c46
---- /dev/null
-+++ b/grub-core/lib/json/json.c
-@@ -0,0 +1,23 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2019  Free Software Foundation, Inc.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/dl.h>
-+
-+#include "jsmn.h"
-+
-+GRUB_MOD_LICENSE ("GPLv3");
+ gcry_err_code_t
+ grub_cryptodisk_setkey (grub_cryptodisk_t dev,
+ 			grub_uint8_t *key, grub_size_t keysize);
 -- 
 2.23.0
 
