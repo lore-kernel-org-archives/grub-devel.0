@@ -1,35 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iSXtZ-0005KW-4N
+	id 1iSXtZ-0005Kd-AQ
 	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2019 21:51:37 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41792)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41794)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <mtottenh@lon-mpk47.localdomain>) id 1iSXtW-0005KH-FM
+ (envelope-from <mtottenh@lon-mpk47.localdomain>) id 1iSXtW-0005KI-PD
  for grub-devel@gnu.org; Wed, 06 Nov 2019 21:51:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <mtottenh@lon-mpk47.localdomain>) id 1iSXtU-0007h4-Pz
+ (envelope-from <mtottenh@lon-mpk47.localdomain>) id 1iSXtU-0007hF-QW
  for grub-devel@gnu.org; Wed, 06 Nov 2019 21:51:34 -0500
-Received: from [37.152.232.210] (port=50682 helo=lon-mpk47.localdomain)
+Received: from [37.152.232.210] (port=50680 helo=lon-mpk47.localdomain)
  by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <mtottenh@lon-mpk47.localdomain>) id 1iSXtU-0007e4-GT
+ (envelope-from <mtottenh@lon-mpk47.localdomain>) id 1iSXtU-0007bM-GB
  for grub-devel@gnu.org; Wed, 06 Nov 2019 21:51:32 -0500
 Received: by lon-mpk47.localdomain (Postfix, from userid 510)
- id 994E520141936E; Thu,  7 Nov 2019 02:51:30 +0000 (GMT)
-Date: Thu, 7 Nov 2019 02:51:30 +0000
+ id 55A4F201410472; Tue,  5 Nov 2019 09:54:50 +0000 (GMT)
+Date: Tue, 5 Nov 2019 09:54:49 +0000
 From: Max Tottenham <mtottenh@akamai.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Daniel Kiper <dkiper@net-space.pl>,
- The development of GNU GRUB <grub-devel@gnu.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Patrick Steinhardt <ps@pks.im>
 Subject: Re: [PATCH v2 2/6] json: Implement wrapping interface
-Message-ID: <20191107025130.GA64831@lon-mpk47.lan>
-References: <20191105125438.GA20442@lon-lp55b.london.corp.akamai.com>
- <20191105131213.GA177916@ncase>
- <20191106115319.wx2qowxk22xo4zot@tomti.i.net-space.pl>
- <20191106145752.GE20442@lon-lp55b.london.corp.akamai.com>
- <20191106202052.GA93095@ncase>
+Message-ID: <20191105095449.GA51509@lon-mpk47.lan>
+References: <cover.1572717208.git.ps@pks.im> <cover.1572936505.git.ps@pks.im>
+ <90099e5eebbc073b82b5027d8a76d0722f79938b.1572936505.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20191106202052.GA93095@ncase>
+In-Reply-To: <90099e5eebbc073b82b5027d8a76d0722f79938b.1572936505.git.ps@pks.im>
 User-Agent: Mutt/1.12.1 (2019-06-15)
 X-detected-operating-system: by eggs.gnu.org: Mac OS X  [generic] [fuzzy]
 X-Received-From: 37.152.232.210
@@ -46,187 +42,394 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Thu, 07 Nov 2019 02:51:36 -0000
 
-On 11/06, Patrick Steinhardt wrote:
-> On Wed, Nov 06, 2019 at 02:57:52PM +0000, Max Tottenham wrote:
-> > On 11/06, Daniel Kiper wrote:
-> > > On Tue, Nov 05, 2019 at 02:12:13PM +0100, Patrick Steinhardt wrote:
-> > > > On Tue, Nov 05, 2019 at 12:54:38PM +0000, Max Tottenham via Grub-devel wrote:
-> > > > > On 11/05, Patrick Steinhardt wrote:
-> > > > > > +grub_err_t
-> > > > > > +grub_json_parse (grub_json_t **out, const char *string, grub_size_t string_len)
-> > > > > > +{
-> > > > > > +  grub_size_t ntokens = 128;
-> > > > > > +  grub_json_t *json = NULL;
-> > > > > > +  jsmn_parser parser;
-> > > > > > +  grub_err_t err;
-> > > > > > +  int jsmn_err;
-> > > > > > +
-> > > > > > +  json = grub_zalloc (sizeof (*json));
-> > > > > > +  if (!json)
-> > > > > > +    return GRUB_ERR_OUT_OF_MEMORY;
-> > > > > > +  json->idx = 0;
-> > > > > > +  json->string = grub_strndup (string, string_len);
-> > > > >
-> > > > > I'm assuming the idea here is to ensure that the lifetime of the
-> > > > > returned grub_json_t doesn't depend on the lifetime of the input string?
-> > > > >
-> > > > > This concerns me a little bit, from a quick scan - given your usage of
-> > > > > grub_json_parse in the luks2 module it appears that json_header (the
-> > > > > underlying input string) will always outlive the json object.
-> > > > >
-> > > > > In which case, as there are no other existing users, we may want to make
-> > > > > the API contract "The lifetime/validity of the returned object is bound
-> > > > > by that of the input string", if we can comment/document that clearly
-> > > > > then there is no need for this extra allocation and we can simply do:
-> > > > >
-> > > > >     json->string = string;
-> > > > >
-> > > > >
-> > > > > Thoughts?
-> > > >
-> > > > Thing is that the parser needs to modify the string. This is kind
-> > > > of an optimization in order to avoid the need for calling
-> > > > `strdup` when returning a string, e.g. in `grub_json_getstring`.
-> > > > We just modify the underlying string to have a '\0' in the right
-> > > > place and then return it directly. It might feel weird to callers
-> > > > that the parsed string is getting modified under their hands,
-> > > > which is why I decided to just `strdup` it.
-> > 
-> > Hmm I see, I suppose one final alternative would be to create a more
-> > difficult to use API that requires the caller to provide the memory for
-> > the resulting string (which would involve providing an interface to
-> > supply information about the length of memory required).
-> > 
-> > Something like:
-> > 
-> >     char buff[DEFAULT_LEN] = { 0 };
-> >     char *type;
-> >     grub_err_t err = grub_json_getstring(NULL, keyslot, "type", &size);
-> >     type = size < DEFAULT_LEN ? buff : grub_zmalloc(size);
-> >     grub_json_getstring(type, keyslot "type", &size);
-> >     ...
-> > 
-> > Although now that I mention that it seems like it's just a pain to get
-> > right/use, so I think we can probably just discount that one out of
-> > hand.
-> >     
+On 11/05, Patrick Steinhardt wrote:
+> While the newly added jsmn library provides the parsing interface, it
+> does not provide any kind of interface to act on parsed tokens. Instead,
+> the caller is expected to handle pointer arithmetics inside of the token
+> array in order to extract required information. While simple, this
+> requires users to know some of the inner workings of the library and is
+> thus quite an unintuitive interface.
 > 
-> Yeah, this looks a bit error prone to use. I'd say we should
-> agree either on using and modifying the string passed in by the
-> caller originally or a copy thereof. Advantage of using the
-> former is that the caller can decide for himself when a copy is
-> needed after all, which is not possible in the latter. So maybe
-> just avoid the copy and put some nice documentation into
-> "json.h"?
+> This commit adds a new interface on top of the jsmn parser that provides
+> convenience functions to retrieve values from the parsed json type,
+> `grub_json_t`.
 > 
-
-My preference would be the former but I'd be curious to hear what Daniel
-et. al think.
-
-> There are no hard feelings here on my side. For now, there's a
-> single user of this API, only, so we can still trivially change
-> this if we see the need arise.
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> ---
+>  grub-core/lib/json/json.c | 218 ++++++++++++++++++++++++++++++++++++++
+>  include/grub/json.h       |  69 ++++++++++++
+>  2 files changed, 287 insertions(+)
+>  create mode 100644 include/grub/json.h
 > 
-> > > > > > +  if (!json->string)
-> > > > > > +    {
-> > > > > > +      err = GRUB_ERR_OUT_OF_MEMORY;
-> > > > > > +      goto out;
-> > > > > > +    }
-> > > > > > +
-> > > > > > +  jsmn_init(&parser);
-> > > > > > +
-> > > > > > +  while (1)
-> > > > > > +    {
-> > > > > > +      json->tokens = grub_realloc (json->tokens, sizeof (jsmntok_t) * ntokens);
-> > > > >
-> > > > > According to the docs, calling jsmn_parse with tokens = NULL will return
-> > > > > the number of tokens required to properly parse the JSON, without trying
-> > > > > to 'allocate' them in the token buffer (with the 'ntokens' parameter
-> > > > > being ignored)
-> > > >
-> > > > jsmn's examples curiously have the same realloc-loop that I do.
-> > > > I'll check again and definitely convert to what you propose if
-> > > > supported.
-> > > 
-> > 
-> > I think that's because they have only two examples, one that expects a
-> > maximum of 128 tokens and doesn't bother performing any dynamic
-> > allocation, and another that reads from stdin in chunks - so the
-> > input string length isn't known in advance.
-> > 
-> > In our case, we know the total input string size ahead of time (as it's
-> > embedded in the binary header).
+> diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
+> index 2bddd8c46..6a6da8fd8 100644
+> --- a/grub-core/lib/json/json.c
+> +++ b/grub-core/lib/json/json.c
+> @@ -17,7 +17,225 @@
+>   */
+>  
+>  #include <grub/dl.h>
+> +#include <grub/json.h>
+> +#include <grub/mm.h>
+>  
+> +#define JSMN_STATIC
+>  #include "jsmn.h"
+>  
+>  GRUB_MOD_LICENSE ("GPLv3");
+> +
+> +grub_err_t
+> +grub_json_parse (grub_json_t **out, const char *string, grub_size_t string_len)
+> +{
+> +  grub_size_t ntokens = 128;
+> +  grub_json_t *json = NULL;
+> +  jsmn_parser parser;
+> +  grub_err_t err;
+> +  int jsmn_err;
+> +
+> +  json = grub_zalloc (sizeof (*json));
+> +  if (!json)
+> +    return GRUB_ERR_OUT_OF_MEMORY;
+> +  json->idx = 0;
+> +  json->string = grub_strndup (string, string_len);
+
+I'm assuming the idea here is to ensure that the lifetime of the
+returned grub_json_t doesn't depend on the lifetime of the input string?
+
+This concerns me a little bit, from a quick scan - given your usage of
+grub_json_parse in the luks2 module it appears that json_header (the
+underlying input string) will always outlive the json object.
+
+In which case, as there are no other existing users, we may want to make
+the API contract "The lifetime/validity of the returned object is bound
+by that of the input string", if we can comment/document that clearly
+then there is no need for this extra allocation and we can simply do:
+
+    json->string = string;
+
+
+Thoughts?
+
+> +  if (!json->string)
+> +    {
+> +      err = GRUB_ERR_OUT_OF_MEMORY;
+> +      goto out;
+> +    }
+> +
+> +  jsmn_init(&parser);
+> +
+> +  while (1)
+> +    {
+> +      json->tokens = grub_realloc (json->tokens, sizeof (jsmntok_t) * ntokens);
+
+According to the docs, calling jsmn_parse with tokens = NULL will return
+the number of tokens required to properly parse the JSON, without trying
+to 'allocate' them in the token buffer (with the 'ntokens' parameter
+being ignored)
+
+Therefore I think this entire loop could be replaced with something
+like:
+    ...
+    // Get number of tokens to allocate
+    int num_tokens = jsmn_parse (&parser, string, string_len, NULL, NULL);
+    json->tokens = grub_zalloc (json->tokens, sizeof (jsmntok_t) * ntokens);
+    if (!json->tokens)
+      {
+        err = GRUB_ERR_OUT_OF_MEMORY;
+        goto out;
+      }
+    jsmn_err = jsmn_parse (&parser, string, string_len, json->tokens,
+                           num_tokens);
+    if (jsmn_err < 0)
+      {
+        err = GRUB_ERR_BAD_ARGUMENT;
+        goto out;
+      }
+    err = GRUB_ERR_NONE;
+    *out = json;
+    out:
+    ...
+
+
+
+> +      if (!json->tokens)
+> +	{
+> +	  err = GRUB_ERR_OUT_OF_MEMORY;
+> +	  goto out;
+> +	}
+> +
+> +      jsmn_err = jsmn_parse (&parser, string, string_len, json->tokens, ntokens);
+> +      if (jsmn_err >= 0)
+> +	break;
+> +      if (jsmn_err != JSMN_ERROR_NOMEM)
+> +	{
+> +	  err = GRUB_ERR_BAD_ARGUMENT;
+> +	  goto out;
+> +	}
+> +
+> +      ntokens <<= 1;
+> +    }
+> +
+> +  err = GRUB_ERR_NONE;
+> +  *out = json;
+> +out:
+> +  if (err && json)
+> +    {
+> +      grub_free (json->string);
+> +      grub_free (json->tokens);
+
+Irrespective of the above - these two free's on
+json->string/json->tokens could be called on a NULL agrgment (e.g. if
+their initial allocation fails), I don't know whether it's common
+practice to allow grub_free (NULL), but I would encourage checking
+whether these are actually allocated before attempting to free them.
+
+> +      grub_free (json);
+> +    }
+> +  return err;
+> +}
+> +
+> +void
+> +grub_json_free (grub_json_t *json)
+> +{
+> +  if (json)
+> +    {
+> +      grub_free (json->string);
+> +      grub_free (json->tokens);
+> +      grub_free (json);
+> +    }
+> +}
+> +
+> +grub_size_t
+> +grub_json_getsize (const grub_json_t *json)
+> +{
+> +  jsmntok_t *p = &((jsmntok_t *)json->tokens)[json->idx];
+> +  return p->size;
+> +}
+> +
+> +grub_json_type_t
+> +grub_json_gettype (const grub_json_t *json)
+> +{
+> +  jsmntok_t *p = &((jsmntok_t *)json->tokens)[json->idx];
+> +  switch (p->type)
+> +    {
+> +    case JSMN_OBJECT:
+> +      return GRUB_JSON_OBJECT;
+> +    case JSMN_ARRAY:
+> +      return GRUB_JSON_ARRAY;
+> +    case JSMN_STRING:
+> +      return GRUB_JSON_STRING;
+> +    case JSMN_PRIMITIVE:
+> +      return GRUB_JSON_PRIMITIVE;
+> +    default:
+> +      break;
+> +    }
+> +  return GRUB_JSON_UNDEFINED;
+> +}
+> +
+> +grub_err_t
+> +grub_json_getchild(grub_json_t *out, const grub_json_t *parent, grub_size_t n)
+> +{
+> +  jsmntok_t *p = &((jsmntok_t *)parent->tokens)[parent->idx];
+> +  grub_size_t offset = 1;
+> +
+> +  if (n >= (unsigned) p->size)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  while (n--)
+> +    n += p[offset++].size;
+> +
+> +  out->string = parent->string;
+> +  out->tokens = parent->tokens;
+> +  out->idx = parent->idx + offset;
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +grub_err_t
+> +grub_json_getvalue(grub_json_t *out, const grub_json_t *parent, const char *key)
+> +{
+> +  grub_size_t i;
+> +
+> +  if (grub_json_gettype (parent) != GRUB_JSON_OBJECT)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  for (i = 0; i < grub_json_getsize (parent); i++)
+> +    {
+> +      grub_json_t child;
+> +      const char *s;
+> +
+> +      if (grub_json_getchild (&child, parent, i) ||
+> +	  grub_json_getstring (&s, &child, NULL) ||
+> +          grub_strcmp (s, key) != 0)
+> +	continue;
+> +
+> +      out->string = child.string;
+> +      out->tokens = child.tokens;
+> +      out->idx = child.idx + 1;
+> +
+> +      return GRUB_ERR_NONE;
+> +    }
+> +
+> +  return GRUB_ERR_FILE_NOT_FOUND;
+> +}
+> +
+> +static grub_err_t
+> +get_value (grub_json_type_t *out_type, const char **out_string, const grub_json_t *parent, const char *key)
+> +{
+> +  const grub_json_t *p = parent;
+> +  grub_json_t child;
+> +  jsmntok_t *tok;
+> +
+> +  if (key)
+> +    {
+> +      grub_err_t err = grub_json_getvalue (&child, parent, key);
+> +      if (err)
+> +	return err;
+> +      p = &child;
+> +    }
+> +
+> +  tok = &((jsmntok_t *) p->tokens)[p->idx];
+> +  p->string[tok->end] = '\0';
+> +
+> +  *out_string = p->string + tok->start;
+> +  *out_type = grub_json_gettype (p);
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +grub_err_t
+> +grub_json_getstring (const char **out, const grub_json_t *parent, const char *key)
+> +{
+> +  grub_json_type_t type;
+> +  const char *value;
+> +  grub_err_t err;
+> +
+> +  err = get_value(&type, &value, parent, key);
+> +  if (err)
+> +    return err;
+> +  if (type != GRUB_JSON_STRING)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  *out = value;
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +grub_err_t
+> +grub_json_getuint64(grub_uint64_t *out, const grub_json_t *parent, const char *key)
+> +{
+> +  grub_json_type_t type;
+> +  const char *value;
+> +  grub_err_t err;
+> +
+> +  err = get_value(&type, &value, parent, key);
+> +  if (err)
+> +    return err;
+> +  if (type != GRUB_JSON_STRING && type != GRUB_JSON_PRIMITIVE)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  *out = grub_strtoul (value, NULL, 10);
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +grub_err_t
+> +grub_json_getint64(grub_int64_t *out, const grub_json_t *parent, const char *key)
+> +{
+> +  grub_json_type_t type;
+> +  const char *value;
+> +  grub_err_t err;
+> +
+> +  err = get_value(&type, &value, parent, key);
+> +  if (err)
+> +    return err;
+> +  if (type != GRUB_JSON_STRING && type != GRUB_JSON_PRIMITIVE)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  *out = grub_strtol (value, NULL, 10);
+> +  return GRUB_ERR_NONE;
+> +}
+> diff --git a/include/grub/json.h b/include/grub/json.h
+> new file mode 100644
+> index 000000000..a59f0393d
+> --- /dev/null
+> +++ b/include/grub/json.h
+> @@ -0,0 +1,69 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2019  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +#ifndef GRUB_JSON_JSON_H
+> +#define GRUB_JSON_JSON_H	1
+> +
+> +#include <grub/types.h>
+> +
+> +enum grub_json_type
+> +{
+> +  GRUB_JSON_OBJECT,
+> +  GRUB_JSON_ARRAY,
+> +  GRUB_JSON_STRING,
+> +  GRUB_JSON_PRIMITIVE,
+> +  GRUB_JSON_UNDEFINED,
+> +};
+> +typedef enum grub_json_type grub_json_type_t;
+> +
+> +struct grub_json
+> +{
+> +  void *tokens;
+> +  char *string;
+> +  grub_size_t idx;
+> +};
+> +typedef struct grub_json grub_json_t;
+> +
+> +grub_err_t
+> +grub_json_parse (grub_json_t **out, const char *string, grub_size_t string_len);
+> +
+> +void
+> +grub_json_free (grub_json_t *json);
+> +
+> +grub_size_t
+> +grub_json_getsize (const grub_json_t *json);
+> +
+> +grub_json_type_t
+> +grub_json_gettype (const grub_json_t *json);
+> +
+> +grub_err_t
+> +grub_json_getchild (grub_json_t *out, const grub_json_t *parent, grub_size_t n);
+> +
+> +grub_err_t
+> +grub_json_getvalue (grub_json_t *out, const grub_json_t *parent, const char *key);
+> +
+> +grub_err_t
+> +grub_json_getstring (const char **out, const grub_json_t *parent, const char *key);
+> +
+> +grub_err_t
+> +grub_json_getuint64 (grub_uint64_t *out, const grub_json_t *parent, const char *key);
+> +
+> +grub_err_t
+> +grub_json_getint64 (grub_int64_t *out, const grub_json_t *parent, const char *key);
+> +
+> +#endif
+> -- 
+> 2.23.0
 > 
-> Yeah, I skipped over the example too quick. I've changed the code
-> locally already and will send it out with v3 as soon as some more
-> reviews come in. Thanks for noticing!
 > 
-> > I had one more comment about this patch which I forgot to send
-> > last time:
-> > 
-> > +struct grub_json
-> > +{
-> > +  void *tokens;
-> > +  char *string;
-> > +  grub_size_t idx;
-> > +};
-> > +typedef struct grub_json grub_json_t;
-> > 
-> > 
-> > Why is tokens declared as void* rather than jsmntok_t* ? There are a bunch of
-> > casts back to jsmntok_t * as part of your wrapper.
-> > 
-> > Is the idea to attempt to provide a separation between grub_json_* and jsmn (to
-> > allow other libraries to implement the JSON module?).  Or is there some sort of
-> > pointer arithmetic I'm missing that requires the use of void*?
-> > 
-> > If it's the former, why don't we just do:
-> > 
-> >   typedef jsmntok_t grub_json_tok_t;
-> >   struct grub_json
-> >   {
-> >     grub_json_tok_t *tokens;
-> >     char *string;
-> >     grub_size_t idx;
-> >   };
-> >   typedef struct grub_json grub_json_t;
-> > 
-> > 
-> > For now and worry about other libraries later?
-> 
-> The reason is that we'd have to include "jsmn.h" in
-> "include/grub/json.h" to make `jsmntok_t` available. I definitely
-> want to avoid this in order to not leak any decls from jsmn into
-> users of "json.h" and to be able to have "jsmn.h" live in
-> "grub-core/lib/json". It's also not possible to have a forward
-> declaration here due to how `jsmntok_t` is declared.
-> 
-> Patrick
-
-
-In which case, looking again at this patchset - grub_json_t
-is always used as an opaque value by consumers of json.h .
-
-Why not put a forward declaration of grub_json_t in include/grub/json.h,
-and stick the implementation in grub-core/lib/json.c :
-
-  include/grub/json.h:
-
-    typedef struct grub_json_t grub_json_t;
-  
-  grub-core/lib/json.c:
-  ...
-  #include <grub/json.h>
-  #include "jsmn.h"
-  ...
-  struct grub_json_t {
-        jsmntok_t* tokens;
-        ...
-  };
-
-
-Unless there is something I'm missing doesn't the above achieve the
-desired result? 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 -- 
 Max Tottenham       | mtottenh@akamai.com
