@@ -1,35 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iSJON-0006ZL-3w
-	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2019 06:22:27 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34718)
+	id 1iSJdr-00029v-QD
+	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2019 06:38:27 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39705)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iSJOK-0006WY-7r
- for grub-devel@gnu.org; Wed, 06 Nov 2019 06:22:25 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1iSJdo-00023A-6m
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 06:38:25 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iSJOI-0006uT-Qw
- for grub-devel@gnu.org; Wed, 06 Nov 2019 06:22:24 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:54685)
+ (envelope-from <dkiper@net-space.pl>) id 1iSJdm-00023g-T6
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 06:38:24 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:54725)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iSJOI-0006aA-FH
- for grub-devel@gnu.org; Wed, 06 Nov 2019 06:22:22 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52218 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iSJdm-00022l-IB
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 06:38:22 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52244 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1930813AbfKFLWP (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 6 Nov 2019 12:22:15 +0100
+ id S1925715AbfKFLhf (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 6 Nov 2019 12:37:35 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 6 Nov 2019 12:22:12 +0100
+Date: Wed, 6 Nov 2019 12:37:33 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] tftp: Normalize slashes in tftp paths
-Message-ID: <20191106112212.mjhffwoyr45bizah@tomti.i.net-space.pl>
-References: <20191031103339.2682-1-javierm@redhat.com>
- <CAEaD8JNmgKcfUK0dRiLBy7sy+-C+-e2WZ_4_=9rr0EEgsdreWQ@mail.gmail.com>
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Max Tottenham <mtottenh@akamai.com>,
+ Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>,
+ Mathieu Trudel-Lapierre <mathieu.tl@gmail.com>, mjg59@google.com
+Subject: Re: [PATCH] tpm: Pass unknown error as non-fatal, but debug print
+ the error we got
+Message-ID: <20191106113733.vrd5v2czqueyhbuv@tomti.i.net-space.pl>
+References: <20191025142754.1514-1-mathieu.trudel-lapierre@canonical.com>
+ <CAF_rnBTmaYMpAK9SfRvv1t+HwpRznuctjKUK=34a3vJJZcQ3xQ@mail.gmail.com>
+ <7bc13635-52bd-9caa-14f5-312bffe682e2@redhat.com>
+ <20191029104903.GD11778@akamai.com>
+ <9e889498-9c31-fd92-eaeb-9b107d440fce@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAEaD8JNmgKcfUK0dRiLBy7sy+-C+-e2WZ_4_=9rr0EEgsdreWQ@mail.gmail.com>
+In-Reply-To: <9e889498-9c31-fd92-eaeb-9b107d440fce@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -45,101 +52,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Nov 2019 11:22:25 -0000
+X-List-Received-Date: Wed, 06 Nov 2019 11:38:26 -0000
 
-On Thu, Oct 31, 2019 at 01:05:09PM +0100, Vladimir 'phcoder' Serbinenko wrote:
-> Having // at the beginning of the path may have special meaning according
-> to posix. I don't know if it applies in particular case and if the special
-> meaning is useful for grub to begin with, just something to check
+CC-ing Matthew...
 
-https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap04.html#tag_04_13
-
-"A pathname consisting of a single <slash> shall resolve to the root
-directory of the process. A null pathname shall not be successfully
-resolved. If a pathname begins with two successive <slash> characters,
-the first component following the leading <slash> characters may be
-interpreted in an implementation-defined manner, although more than two
-leading <slash> characters shall be treated as a single <slash>
-character."
-
-I do not see any reason to have "implementation-defined manner" for "//"
-in the GRUB. So, IMO we should replace any set of consecutive slashes
-with one slash.
-
-> On Thu, 31 Oct 2019, 11:37 Javier Martinez Canillas, <javierm@redhat.com>
-> wrote:
+On Tue, Oct 29, 2019 at 01:12:34PM +0100, Javier Martinez Canillas wrote:
+> Hello Max,
 >
-> > From: Lenny Szubowicz <lszubowi@redhat.com>
+> On 10/29/19 11:49 AM, Max Tottenham via Grub-devel wrote:
+> > On 10/25, Javier Martinez Canillas wrote:
+>
+> [snip]
+>
+> >>>
+> >>
+> >> I think that we should go even further and make all the TPM measurement
+> >> errors to be non-fatal. For example something like the following patch [0].
+> >>
 > >
-> > Some tftp servers do not handle multiple consecutive slashes correctly;
-> > this patch avoids sending tftp requests with non-normalized paths.
+> > This poses a slight problem. For folks who rely on TPM sealed values
+> > this would potentially make the issue harder to address.
 > >
-> > Signed-off-by: Lenny Szubowicz <lszubowi@redhat.com>
-> > Signed-off-by: Mark Salter <msalter@redhat.com>
-> > Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> > ---
-> >
-> >  grub-core/net/tftp.c | 28 +++++++++++++++++++++++++---
-> >  1 file changed, 25 insertions(+), 3 deletions(-)
-> >
-> > diff --git grub-core/net/tftp.c grub-core/net/tftp.c
-> > index 7d90bf66e76..6dbb9cdbb7a 100644
-> > --- grub-core/net/tftp.c
-> > +++ grub-core/net/tftp.c
-> > @@ -300,6 +300,25 @@ destroy_pq (tftp_data_t data)
-> >    grub_priority_queue_destroy (data->pq);
-> >  }
-> >
-> > +/* Create a normalized copy of the filename.
-> > +   Compress any string of consecutive forward slashes to a single forward
-> > +   slash. */
+>
+> I fail to see how making it a non-fatal error would make this harder for users
+> that rely on TPM sealed values.
+>
+> If the HashLogExtendEvent failed and the PCR were not extended, then the sealed
+> values won't be unsealed by the TPM. So it won't be less secure for users while
+> still allowing the system to boot for users that aren't relying on PCR values.
+>
+> And even for users that rely on it, I think that halting the boot is too extreme.
+> For example a user could have a LUKS volume key sealed with a TPM but still have
+> another key slot with a passphrase as fallback in case the PCR measurements fail.
+>
+> Even for the case you mentioned that EFI firmware could return an EFI_VOLUME_FULL
+> meaning that the extend operation occurred but the event could not be written to
+> the event log, then attestation software that not only check the PCR values but
+> also the event logs will determine that the logs are not correct and report that
+> the system is not healthy.
+>
+> Then you could reboot your machine enabling debug logs for grub and check if the
+> call to HashLogExtendEvent is failing and what error code is returning to address
+> the issue and troubleshoot.
+>
+> In other words, preventing the system from booting should be the last option in
+> my opinion and only for situations where there is really no other choice.
+>
+> > Maybe a compile time (or install time) option that allows a strictness
+> > policy to be set - those who don't care about TPM capability can let it
+> > default to printing warnings, those who rely on keying material sealed
+> > to TPM state can explicitly configure GRUB to halt the boot process on
+> > error?
+>
+> Yes, having a compile time or runtime option to choose this could work. But
+> I'm still not convinced that halting the boot process due a TPM measurement
+> failure is the correct thing to do.
 
-https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Multi_002dLine-Comments
-
-Please fix this comment...
-
-> > +static void
-> > +grub_normalize_filename (char *normalized, const char *filename)
-> > +{
-> > +  char *dest = normalized;
-> > +  const char *src = filename;
-> > +
-> > +  while (*src != '\0')
-> > +    {
-> > +      if (src[0] == '/' && src[1] == '/')
-> > +        src++;
-> > +      else
-> > +        *dest++ = *src++;
-> > +    }
-> > +  *dest = '\0';
-> > +}
-> > +
-> >  static grub_err_t
-> >  tftp_open (struct grub_file *file, const char *filename)
-> >  {
-> > @@ -337,9 +356,12 @@ tftp_open (struct grub_file *file, const char
-> > *filename)
-> >    rrqlen = 0;
-> >
-> >    tftph->opcode = grub_cpu_to_be16_compile_time (TFTP_RRQ);
-> > -  grub_strcpy (rrq, filename);
-> > -  rrqlen += grub_strlen (filename) + 1;
-> > -  rrq += grub_strlen (filename) + 1;
-> > +
-> > +  /* Copy and normalize the filename to work-around issues on some tftp
-> > +     servers when file names are being matched for remapping. */
-
-Ditto.
-
-> > +  grub_normalize_filename (rrq, filename);
-> > +  rrqlen += grub_strlen (rrq) + 1;
-> > +  rrq += grub_strlen (rrq) + 1;
-
-If you fix these minor issues feel free to add
-  Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-
-You can also add above excerpt from POSIX spec to the commit message.
-This way everybody will know that this is our deliberate decision.
+I full agree with Javier. So, I think that by default GRUB should print
+warning about TPM failures and continue booting. Though user should have
+a choice during installation to disable that behavior and enforce halt
+at boot. Maybe even he/she should be able to choose which kind of errors
+(numeric values) he/she is going to ignore if any. Of course we can
+suggest in the docs which errors are pretty safe to ignore at boot
+phase. Or even we can set a reasonable default in the GRUB config.
 
 Daniel
 
