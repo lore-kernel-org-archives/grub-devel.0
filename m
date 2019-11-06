@@ -1,56 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iSQm4-0007yo-Ro
-	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2019 14:15:24 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35623)
- by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <phcoder@gmail.com>) id 1iSQm0-0007yQ-OF
- for grub-devel@gnu.org; Wed, 06 Nov 2019 14:15:22 -0500
+	id 1iSRnf-0001re-HX
+	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2019 15:21:07 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45873)
+ by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
+ id 1iSRnb-0001qW-SD
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 15:21:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <phcoder@gmail.com>) id 1iSQly-0001xQ-Hg
- for grub-devel@gnu.org; Wed, 06 Nov 2019 14:15:20 -0500
-Received: from mail-ed1-x541.google.com ([2a00:1450:4864:20::541]:42815)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1iSQly-0001uf-8k
- for grub-devel@gnu.org; Wed, 06 Nov 2019 14:15:18 -0500
-Received: by mail-ed1-x541.google.com with SMTP id m13so13987912edv.9
- for <grub-devel@gnu.org>; Wed, 06 Nov 2019 11:15:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=1zRU3+nFmnoIGcSMr+zETI52BmItJoQqtMMlD2t0NZU=;
- b=SIkXi05ojjdYg7apoyu8PhmiBWXJ3L8OReoXu2W2F8eRtAg6cmWzuUGqJ7IE3yoNeV
- B8fpbyatrpqSp3hLDfQ7voB/PJDse2qnxDYJ2W5focK+TIj3FU+Iy6lECSVN/Ge+wIJs
- Em2o1m+RzmVhMpBeJOU7dIbTKZWgvS+/vFst+tEHAGtjm0VFTJCDhc1+15SkFuwKBVBp
- QdOHYE++uI6kgcc/ClreLv58b4fdGDVtgEZrM+rFpGKPYyG4IhAvzpkvOuSCZE53/1Pu
- 4HJU/tZLkqCzC9QWnm5wJQdsy4Dw0WS55FPlIL9m350mWNAVQIlA5ziCxBhEVf3HVUiE
- Vwlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=1zRU3+nFmnoIGcSMr+zETI52BmItJoQqtMMlD2t0NZU=;
- b=Wp4XwePqVkTS1R9AibmIamCdKcks7SlzWwvWQYrjVr6clfbx6jTw362lDMouWk13DX
- xrc7ALnzJZwBTI6V5uQhe/ddS+4hcrunahN2VxiEeYWpW306vin3bWMqv3an8Y108dfL
- njpPoDcaL3xaI+sX6xTw2B6G29jsDY2OoDhb5ZLZhctrqDk6imH9lw3AxUR1THO0iFJ3
- QvM8oYlaG8AxdqUOhb9+Ro372iFa34o1WzNuOdxWUXFmGpsR4f7NQITbqwVf/r2cDK0n
- Wmt7aJ6sa8aiSV3RFo3HytKNDC8zEoWK733D6Fv9PSg2PxE9IvD54WAOJc/hL8myrShK
- Mm1g==
-X-Gm-Message-State: APjAAAVVAW1WSVZO1AD7kJF8M4Q2tPt0K5s7wsn/QjOoS2JefYDrXM/q
- 3LU4GJdAegzUKP+ek/9wePLoC65X4WJxDQixkukNGzXz
-X-Google-Smtp-Source: APXvYqy517pfmekgepfLGWPzXTUGIWEfsA+ztrW8rMPc+6Qld6ng7ZJJnD1712as6f8bUDt+IrzSoBKfkP+mn4zxM6A=
-X-Received: by 2002:a50:d80c:: with SMTP id o12mr4553840edj.251.1573067715961; 
- Wed, 06 Nov 2019 11:15:15 -0800 (PST)
+ (envelope-from <ps@pks.im>) id 1iSRna-0006gU-8q
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 15:21:03 -0500
+Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:35131)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1iSRnY-0006eP-Ks
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 15:21:01 -0500
+Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
+ by mailout.west.internal (Postfix) with ESMTP id EC0F34E8;
+ Wed,  6 Nov 2019 15:20:56 -0500 (EST)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute1.internal (MEProxy); Wed, 06 Nov 2019 15:20:57 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm2; bh=FKCO/0tLjxjWG8umJH2f77xMw6c
+ s0pncdmwzoh50h4g=; b=zlnlG3IkwBX3jEL6FU5jjt7HTwN05GO7QFKI2ypGbBi
+ UOWB24tKXHtcRc5F+Wcy4Y3uq1favanTO472AeD3Y0lM/08rfN9Ts0Gk6pU+66ST
+ z7R8iFi0XIzNQ1nXa+H6B/5vM0qlz53z/s94PVI61PZ8daWlv04VcliUlZpKx07l
+ NLj5BhFC5dpIGIVan9Ick6NhcJdQpE2igOrfTdICnSQbXDiGGpvQakX02jzW+P4n
+ 6HVKUvjorRcxio6wcHpripp/IPjbAns7EjSUWHuy4q9N5Q61QazNMFN5XNEWpreA
+ xaeehb97jZsB2tOUhPPFvEB1cnEprKSZUQvG8H54o5g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=FKCO/0
+ tLjxjWG8umJH2f77xMw6cs0pncdmwzoh50h4g=; b=uBExG6QHT5WxjoDxEx8vRt
+ Y02alo+j6b2uEBy7zwJYxPTH5NlG18aQVb+9vnXJTwuke5Bl3ros/DtFTf0VcYsk
+ JLnvxy45emxuI7bp8dUSMH6mVgTWG5/XsjHCWnPR8KSrxTgztmj86BJj/wzkYRxl
+ uOBEAq0mE/Lzr5Uej0IZ01FuQhrYPBVtkTdChW1URxsb6Uk6Pg2A5Ec19LAa0QXZ
+ dU+uN6rD909CBGKeTOHRuKUflA+CNvYOs6mVRA7qSxAzZkf9dd7bPIY4uP1uhCBl
+ vsRn2u6IUiZ5/XFzhFGswTfsRBdfIS+v/RwWNEyaHLu+J/Y0yanW+gb5h6XGxmTQ
+ ==
+X-ME-Sender: <xms:KCvDXe2YGtPSu-qBROBGIrK4YlOLU0SWrASX7iyACyqwl7OpBfK_AA>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedruddujedgudefkecutefuodetggdotefrod
+ ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
+ necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
+ enucfjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
+ ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeekledrud
+ dvrdduudehrdduieenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimhen
+ ucevlhhushhtvghrufhiiigvpedt
+X-ME-Proxy: <xmx:KCvDXdZEtI_ZlJO46vxF2rkCKqHtHP68Y4K0E1vPqLS0cxKu6AhYaw>
+ <xmx:KCvDXbnYvPHMzcRHnry-VPmXXQK3sDrHIn0s3oVvWVKgkATMh7n-4w>
+ <xmx:KCvDXUVzCXl_Ot9vG4WX9f3blzf2jCo26F47JQxrKNr_e-gQN5pvsg>
+ <xmx:KCvDXe8T33wAqUQoTsKxSzY2MPxEXphwHfDEye9FI1CWqpmwgdf5JA>
+Received: from NSJAIL (x590c7310.dyn.telefonica.de [89.12.115.16])
+ by mail.messagingengine.com (Postfix) with ESMTPA id 691818005C;
+ Wed,  6 Nov 2019 15:20:55 -0500 (EST)
+Received: from localhost (10.192.0.11 [10.192.0.11])
+ by NSJAIL (OpenSMTPD) with ESMTPSA id 24a35b75
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Wed, 6 Nov 2019 20:20:52 +0000 (UTC)
+Date: Wed, 6 Nov 2019 21:20:52 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Max Tottenham <mtottenh@akamai.com>
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH v2 2/6] json: Implement wrapping interface
+Message-ID: <20191106202052.GA93095@ncase>
+References: <20191105125438.GA20442@lon-lp55b.london.corp.akamai.com>
+ <20191105131213.GA177916@ncase>
+ <20191106115319.wx2qowxk22xo4zot@tomti.i.net-space.pl>
+ <20191106145752.GE20442@lon-lp55b.london.corp.akamai.com>
 MIME-Version: 1.0
-References: <20191105091949.29559-1-mchang@suse.com>
-In-Reply-To: <20191105091949.29559-1-mchang@suse.com>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Wed, 6 Nov 2019 11:15:04 -0800
-Message-ID: <CAEaD8JOP8haYS3_ZatzNNGwfvKbHRq08kM1MmX2h4oSAMO_Wtg@mail.gmail.com>
-Subject: Re: [PATCH] btrfs: disable zstd support for i386-pc
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="0000000000006ae7b80596b25e54"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2a00:1450:4864:20::541
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature"; boundary="lrZ03NoBR/3+SXJZ"
+Content-Disposition: inline
+In-Reply-To: <20191106145752.GE20442@lon-lp55b.london.corp.akamai.com>
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 64.147.123.25
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -62,364 +86,199 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Nov 2019 19:15:22 -0000
+X-List-Received-Date: Wed, 06 Nov 2019 20:21:05 -0000
 
---0000000000006ae7b80596b25e54
-Content-Type: text/plain; charset="UTF-8"
 
-Please don't do it this way. The right solution is to move it to separate
-module and include zstd module when needed. Not everybody uses btrfs
-embedded area. I recommend not to use it. Using mbr gap or BBP is the
-recommended way.
-
-On Tue, 5 Nov 2019, 01:25 Michael Chang, <MChang@suse.com> wrote:
-
-> The zstd support in btrfs has dependenciy to zstd module and core.img
-> grows its size significantly to 75KB on my system. The resulted image
-> cannot be installed into btrfs bootloader area in the size of 64KB and
-> eventually fails with following message.
->
-> /usr/sbin/grub-install: warning: your core.img is unusually large.  It
-> won't fit in the embedding area.
-> /usr/sbin/grub-install: error: filesystem `btrfs' doesn't support
-> blocklists.
->
-> The patch disabled the zstd support of btrfs in pc-bios platform to
-> avoid the regression. The resulting size is 56KB, albeit a bit too close
-> to the 64KB but works. This is simple workaround until a proper fix
-> landed upstream.
->
-> Signed-off-by: Michael Chang <mchang@suse.com>
-> ---
->  grub-core/fs/btrfs.c | 18 ++++++++++++++++++
->  1 file changed, 18 insertions(+)
->
-> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> index 48bd3d04a..8f98892d3 100644
-> --- a/grub-core/fs/btrfs.c
-> +++ b/grub-core/fs/btrfs.c
-> @@ -17,6 +17,7 @@
->   *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
->   */
->
-> +#ifndef GRUB_MACHINE_PCBIOS
->  /*
->   * Tell zstd to expose functions that aren't part of the stable API, which
->   * aren't safe to use when linking against a dynamic library. We vendor
-> in a
-> @@ -24,6 +25,7 @@
->   * functions to provide our own allocator, which uses grub_malloc(), to
-> zstd.
->   */
->  #define ZSTD_STATIC_LINKING_ONLY
-> +#endif
->
->  #include <grub/err.h>
->  #include <grub/file.h>
-> @@ -35,7 +37,9 @@
->  #include <grub/lib/crc.h>
->  #include <grub/deflate.h>
->  #include <minilzo.h>
-> +#ifndef GRUB_MACHINE_PCBIOS
->  #include <zstd.h>
-> +#endif
->  #include <grub/i18n.h>
->  #include <grub/btrfs.h>
->  #include <grub/crypto.h>
-> @@ -56,8 +60,10 @@ GRUB_MOD_LICENSE ("GPLv3+");
->  #define GRUB_BTRFS_LZO_BLOCK_MAX_CSIZE (GRUB_BTRFS_LZO_BLOCK_SIZE + \
->                                      (GRUB_BTRFS_LZO_BLOCK_SIZE / 16) + 64
-> + 3)
->
-> +#ifndef GRUB_MACHINE_PCBIOS
->  #define ZSTD_BTRFS_MAX_WINDOWLOG 17
->  #define ZSTD_BTRFS_MAX_INPUT     (1 << ZSTD_BTRFS_MAX_WINDOWLOG)
-> +#endif
->
->  typedef grub_uint8_t grub_btrfs_checksum_t[0x20];
->  typedef grub_uint16_t grub_btrfs_uuid_t[8];
-> @@ -229,7 +235,9 @@ struct grub_btrfs_extent_data
->  #define GRUB_BTRFS_COMPRESSION_NONE 0
->  #define GRUB_BTRFS_COMPRESSION_ZLIB 1
->  #define GRUB_BTRFS_COMPRESSION_LZO  2
-> +#ifndef GRUB_MACHINE_PCBIOS
->  #define GRUB_BTRFS_COMPRESSION_ZSTD 3
-> +#endif
->
->  #define GRUB_BTRFS_OBJECT_ID_CHUNK 0x100
->
-> @@ -1229,6 +1237,7 @@ grub_btrfs_read_inode (struct grub_btrfs_data *data,
->    return grub_btrfs_read_logical (data, elemaddr, inode, sizeof (*inode),
-> 0);
->  }
->
-> +#ifndef GRUB_MACHINE_PCBIOS
->  static void *grub_zstd_malloc (void *state __attribute__((unused)),
-> size_t size)
->  {
->    return grub_malloc (size);
-> @@ -1318,6 +1327,7 @@ err:
->
->    return ret;
->  }
-> +#endif
->
->  static grub_ssize_t
->  grub_btrfs_lzo_decompress(char *ibuf, grub_size_t isize, grub_off_t off,
-> @@ -1494,8 +1504,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data
-> *data,
->
->        if (data->extent->compression != GRUB_BTRFS_COMPRESSION_NONE
->           && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZLIB
-> +#ifndef GRUB_MACHINE_PCBIOS
->           && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO
->           && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZSTD)
-> +#else
-> +         && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO)
-> +#endif
->         {
->           grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
->                       "compression type 0x%x not supported",
-> @@ -1535,6 +1549,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
->                   != (grub_ssize_t) csize)
->                 return -1;
->             }
-> +#ifndef GRUB_MACHINE_PCBIOS
->           else if (data->extent->compression ==
-> GRUB_BTRFS_COMPRESSION_ZSTD)
->             {
->               if (grub_btrfs_zstd_decompress (data->extent->inl,
-> data->extsize -
-> @@ -1544,6 +1559,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
->                   != (grub_ssize_t) csize)
->                 return -1;
->             }
-> +#endif
->           else
->             grub_memcpy (buf, data->extent->inl + extoff, csize);
->           break;
-> @@ -1581,10 +1597,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data
-> *data,
->                 ret = grub_btrfs_lzo_decompress (tmp, zsize, extoff
->                                     + grub_le_to_cpu64
-> (data->extent->offset),
->                                     buf, csize);
-> +#ifndef GRUB_MACHINE_PCBIOS
->               else if (data->extent->compression ==
-> GRUB_BTRFS_COMPRESSION_ZSTD)
->                 ret = grub_btrfs_zstd_decompress (tmp, zsize, extoff
->                                     + grub_le_to_cpu64
-> (data->extent->offset),
->                                     buf, csize);
-> +#endif
->               else
->                 ret = -1;
->
-> --
-> 2.16.4
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---0000000000006ae7b80596b25e54
-Content-Type: text/html; charset="UTF-8"
+--lrZ03NoBR/3+SXJZ
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">Please don&#39;t do it this way. The right solution is to=
- move it to separate module and include zstd module when needed. Not everyb=
-ody uses btrfs embedded area. I recommend not to use it. Using mbr gap or B=
-BP is the recommended way.</div><br><div class=3D"gmail_quote"><div dir=3D"=
-ltr" class=3D"gmail_attr">On Tue, 5 Nov 2019, 01:25 Michael Chang, &lt;<a h=
-ref=3D"mailto:MChang@suse.com">MChang@suse.com</a>&gt; wrote:<br></div><blo=
-ckquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #c=
-cc solid;padding-left:1ex">The zstd support in btrfs has dependenciy to zst=
-d module and core.img<br>
-grows its size significantly to 75KB on my system. The resulted image<br>
-cannot be installed into btrfs bootloader area in the size of 64KB and<br>
-eventually fails with following message.<br>
-<br>
-/usr/sbin/grub-install: warning: your core.img is unusually large.=C2=A0 It=
-<br>
-won&#39;t fit in the embedding area.<br>
-/usr/sbin/grub-install: error: filesystem `btrfs&#39; doesn&#39;t support<b=
-r>
-blocklists.<br>
-<br>
-The patch disabled the zstd support of btrfs in pc-bios platform to<br>
-avoid the regression. The resulting size is 56KB, albeit a bit too close<br=
->
-to the 64KB but works. This is simple workaround until a proper fix<br>
-landed upstream.<br>
-<br>
-Signed-off-by: Michael Chang &lt;<a href=3D"mailto:mchang@suse.com" target=
-=3D"_blank" rel=3D"noreferrer">mchang@suse.com</a>&gt;<br>
----<br>
-=C2=A0grub-core/fs/btrfs.c | 18 ++++++++++++++++++<br>
-=C2=A01 file changed, 18 insertions(+)<br>
-<br>
-diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c<br>
-index 48bd3d04a..8f98892d3 100644<br>
---- a/grub-core/fs/btrfs.c<br>
-+++ b/grub-core/fs/btrfs.c<br>
-@@ -17,6 +17,7 @@<br>
-=C2=A0 *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www=
-.gnu.org/licenses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://=
-www.gnu.org/licenses/</a>&gt;.<br>
-=C2=A0 */<br>
-<br>
-+#ifndef GRUB_MACHINE_PCBIOS<br>
-=C2=A0/*<br>
-=C2=A0 * Tell zstd to expose functions that aren&#39;t part of the stable A=
-PI, which<br>
-=C2=A0 * aren&#39;t safe to use when linking against a dynamic library. We =
-vendor in a<br>
-@@ -24,6 +25,7 @@<br>
-=C2=A0 * functions to provide our own allocator, which uses grub_malloc(), =
-to zstd.<br>
-=C2=A0 */<br>
-=C2=A0#define ZSTD_STATIC_LINKING_ONLY<br>
-+#endif<br>
-<br>
-=C2=A0#include &lt;grub/err.h&gt;<br>
-=C2=A0#include &lt;grub/file.h&gt;<br>
-@@ -35,7 +37,9 @@<br>
-=C2=A0#include &lt;grub/lib/crc.h&gt;<br>
-=C2=A0#include &lt;grub/deflate.h&gt;<br>
-=C2=A0#include &lt;minilzo.h&gt;<br>
-+#ifndef GRUB_MACHINE_PCBIOS<br>
-=C2=A0#include &lt;zstd.h&gt;<br>
-+#endif<br>
-=C2=A0#include &lt;grub/i18n.h&gt;<br>
-=C2=A0#include &lt;grub/btrfs.h&gt;<br>
-=C2=A0#include &lt;grub/crypto.h&gt;<br>
-@@ -56,8 +60,10 @@ GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
-=C2=A0#define GRUB_BTRFS_LZO_BLOCK_MAX_CSIZE (GRUB_BTRFS_LZO_BLOCK_SIZE + \=
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(GRUB_BTRFS_LZO_=
-BLOCK_SIZE / 16) + 64 + 3)<br>
-<br>
-+#ifndef GRUB_MACHINE_PCBIOS<br>
-=C2=A0#define ZSTD_BTRFS_MAX_WINDOWLOG 17<br>
-=C2=A0#define ZSTD_BTRFS_MAX_INPUT=C2=A0 =C2=A0 =C2=A0(1 &lt;&lt; ZSTD_BTRF=
-S_MAX_WINDOWLOG)<br>
-+#endif<br>
-<br>
-=C2=A0typedef grub_uint8_t grub_btrfs_checksum_t[0x20];<br>
-=C2=A0typedef grub_uint16_t grub_btrfs_uuid_t[8];<br>
-@@ -229,7 +235,9 @@ struct grub_btrfs_extent_data<br>
-=C2=A0#define GRUB_BTRFS_COMPRESSION_NONE 0<br>
-=C2=A0#define GRUB_BTRFS_COMPRESSION_ZLIB 1<br>
-=C2=A0#define GRUB_BTRFS_COMPRESSION_LZO=C2=A0 2<br>
-+#ifndef GRUB_MACHINE_PCBIOS<br>
-=C2=A0#define GRUB_BTRFS_COMPRESSION_ZSTD 3<br>
-+#endif<br>
-<br>
-=C2=A0#define GRUB_BTRFS_OBJECT_ID_CHUNK 0x100<br>
-<br>
-@@ -1229,6 +1237,7 @@ grub_btrfs_read_inode (struct grub_btrfs_data *data,<=
-br>
-=C2=A0 =C2=A0return grub_btrfs_read_logical (data, elemaddr, inode, sizeof =
-(*inode), 0);<br>
-=C2=A0}<br>
-<br>
-+#ifndef GRUB_MACHINE_PCBIOS<br>
-=C2=A0static void *grub_zstd_malloc (void *state __attribute__((unused)), s=
-ize_t size)<br>
-=C2=A0{<br>
-=C2=A0 =C2=A0return grub_malloc (size);<br>
-@@ -1318,6 +1327,7 @@ err:<br>
-<br>
-=C2=A0 =C2=A0return ret;<br>
-=C2=A0}<br>
-+#endif<br>
-<br>
-=C2=A0static grub_ssize_t<br>
-=C2=A0grub_btrfs_lzo_decompress(char *ibuf, grub_size_t isize, grub_off_t o=
-ff,<br>
-@@ -1494,8 +1504,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data=
-,<br>
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0if (data-&gt;extent-&gt;compression !=3D GRUB_BT=
-RFS_COMPRESSION_NONE<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &amp;&amp; data-&gt;extent-&gt;compressi=
-on !=3D GRUB_BTRFS_COMPRESSION_ZLIB<br>
-+#ifndef GRUB_MACHINE_PCBIOS<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &amp;&amp; data-&gt;extent-&gt;compressi=
-on !=3D GRUB_BTRFS_COMPRESSION_LZO<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &amp;&amp; data-&gt;extent-&gt;compressi=
-on !=3D GRUB_BTRFS_COMPRESSION_ZSTD)<br>
-+#else<br>
-+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&amp; data-&gt;extent-&gt;compressi=
-on !=3D GRUB_BTRFS_COMPRESSION_LZO)<br>
-+#endif<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET=
-,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 &quot;compression type 0x%x not supported&quot;,<br>
-@@ -1535,6 +1549,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,=
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 !=3D (grub_s=
-size_t) csize)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -1;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+#ifndef GRUB_MACHINE_PCBIOS<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else if (data-&gt;extent-&gt;compression=
- =3D=3D GRUB_BTRFS_COMPRESSION_ZSTD)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (grub_btrfs_zstd_decomp=
-ress (data-&gt;extent-&gt;inl, data-&gt;extsize -<br>
-@@ -1544,6 +1559,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,=
-<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 !=3D (grub_s=
-size_t) csize)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -1;<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
-+#endif<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_memcpy (buf, data-&gt;extent=
--&gt;inl + extoff, csize);<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;<br>
-@@ -1581,10 +1597,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data *dat=
-a,<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ret =3D grub_btrfs_=
-lzo_decompress (tmp, zsize, extoff<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 + grub_le_to_cpu64 (da=
-ta-&gt;extent-&gt;offset),<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 buf, csize);<br>
-+#ifndef GRUB_MACHINE_PCBIOS<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else if (data-&gt;extent-&=
-gt;compression =3D=3D GRUB_BTRFS_COMPRESSION_ZSTD)<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ret =3D grub_btrfs_=
-zstd_decompress (tmp, zsize, extoff<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 + grub_le_to_cpu64 (da=
-ta-&gt;extent-&gt;offset),<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
-=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 buf, csize);<br>
-+#endif<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
-=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ret =3D -1;<br>
-<br>
--- <br>
-2.16.4<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
+On Wed, Nov 06, 2019 at 02:57:52PM +0000, Max Tottenham wrote:
+> On 11/06, Daniel Kiper wrote:
+> > On Tue, Nov 05, 2019 at 02:12:13PM +0100, Patrick Steinhardt wrote:
+> > > On Tue, Nov 05, 2019 at 12:54:38PM +0000, Max Tottenham via Grub-deve=
+l wrote:
+> > > > On 11/05, Patrick Steinhardt wrote:
+> > > > > +grub_err_t
+> > > > > +grub_json_parse (grub_json_t **out, const char *string, grub_siz=
+e_t string_len)
+> > > > > +{
+> > > > > +  grub_size_t ntokens =3D 128;
+> > > > > +  grub_json_t *json =3D NULL;
+> > > > > +  jsmn_parser parser;
+> > > > > +  grub_err_t err;
+> > > > > +  int jsmn_err;
+> > > > > +
+> > > > > +  json =3D grub_zalloc (sizeof (*json));
+> > > > > +  if (!json)
+> > > > > +    return GRUB_ERR_OUT_OF_MEMORY;
+> > > > > +  json->idx =3D 0;
+> > > > > +  json->string =3D grub_strndup (string, string_len);
+> > > >
+> > > > I'm assuming the idea here is to ensure that the lifetime of the
+> > > > returned grub_json_t doesn't depend on the lifetime of the input st=
+ring?
+> > > >
+> > > > This concerns me a little bit, from a quick scan - given your usage=
+ of
+> > > > grub_json_parse in the luks2 module it appears that json_header (the
+> > > > underlying input string) will always outlive the json object.
+> > > >
+> > > > In which case, as there are no other existing users, we may want to=
+ make
+> > > > the API contract "The lifetime/validity of the returned object is b=
+ound
+> > > > by that of the input string", if we can comment/document that clear=
+ly
+> > > > then there is no need for this extra allocation and we can simply d=
+o:
+> > > >
+> > > >     json->string =3D string;
+> > > >
+> > > >
+> > > > Thoughts?
+> > >
+> > > Thing is that the parser needs to modify the string. This is kind
+> > > of an optimization in order to avoid the need for calling
+> > > `strdup` when returning a string, e.g. in `grub_json_getstring`.
+> > > We just modify the underlying string to have a '\0' in the right
+> > > place and then return it directly. It might feel weird to callers
+> > > that the parsed string is getting modified under their hands,
+> > > which is why I decided to just `strdup` it.
+>=20
+> Hmm I see, I suppose one final alternative would be to create a more
+> difficult to use API that requires the caller to provide the memory for
+> the resulting string (which would involve providing an interface to
+> supply information about the length of memory required).
+>=20
+> Something like:
+>=20
+>     char buff[DEFAULT_LEN] =3D { 0 };
+>     char *type;
+>     grub_err_t err =3D grub_json_getstring(NULL, keyslot, "type", &size);
+>     type =3D size < DEFAULT_LEN ? buff : grub_zmalloc(size);
+>     grub_json_getstring(type, keyslot "type", &size);
+>     ...
+>=20
+> Although now that I mention that it seems like it's just a pain to get
+> right/use, so I think we can probably just discount that one out of
+> hand.
+>    =20
 
---0000000000006ae7b80596b25e54--
+Yeah, this looks a bit error prone to use. I'd say we should
+agree either on using and modifying the string passed in by the
+caller originally or a copy thereof. Advantage of using the
+former is that the caller can decide for himself when a copy is
+needed after all, which is not possible in the latter. So maybe
+just avoid the copy and put some nice documentation into
+"json.h"?
+
+There are no hard feelings here on my side. For now, there's a
+single user of this API, only, so we can still trivially change
+this if we see the need arise.
+
+> > > > > +  if (!json->string)
+> > > > > +    {
+> > > > > +      err =3D GRUB_ERR_OUT_OF_MEMORY;
+> > > > > +      goto out;
+> > > > > +    }
+> > > > > +
+> > > > > +  jsmn_init(&parser);
+> > > > > +
+> > > > > +  while (1)
+> > > > > +    {
+> > > > > +      json->tokens =3D grub_realloc (json->tokens, sizeof (jsmnt=
+ok_t) * ntokens);
+> > > >
+> > > > According to the docs, calling jsmn_parse with tokens =3D NULL will=
+ return
+> > > > the number of tokens required to properly parse the JSON, without t=
+rying
+> > > > to 'allocate' them in the token buffer (with the 'ntokens' parameter
+> > > > being ignored)
+> > >
+> > > jsmn's examples curiously have the same realloc-loop that I do.
+> > > I'll check again and definitely convert to what you propose if
+> > > supported.
+> >=20
+>=20
+> I think that's because they have only two examples, one that expects a
+> maximum of 128 tokens and doesn't bother performing any dynamic
+> allocation, and another that reads from stdin in chunks - so the
+> input string length isn't known in advance.
+>=20
+> In our case, we know the total input string size ahead of time (as it's
+> embedded in the binary header).
+
+Yeah, I skipped over the example too quick. I've changed the code
+locally already and will send it out with v3 as soon as some more
+reviews come in. Thanks for noticing!
+
+> I had one more comment about this patch which I forgot to send
+> last time:
+>=20
+> +struct grub_json
+> +{
+> +  void *tokens;
+> +  char *string;
+> +  grub_size_t idx;
+> +};
+> +typedef struct grub_json grub_json_t;
+>=20
+>=20
+> Why is tokens declared as void* rather than jsmntok_t* ? There are a bunc=
+h of
+> casts back to jsmntok_t * as part of your wrapper.
+>=20
+> Is the idea to attempt to provide a separation between grub_json_* and js=
+mn (to
+> allow other libraries to implement the JSON module?).  Or is there some s=
+ort of
+> pointer arithmetic I'm missing that requires the use of void*?
+>=20
+> If it's the former, why don't we just do:
+>=20
+>   typedef jsmntok_t grub_json_tok_t;
+>   struct grub_json
+>   {
+>     grub_json_tok_t *tokens;
+>     char *string;
+>     grub_size_t idx;
+>   };
+>   typedef struct grub_json grub_json_t;
+>=20
+>=20
+> For now and worry about other libraries later?
+
+The reason is that we'd have to include "jsmn.h" in
+"include/grub/json.h" to make `jsmntok_t` available. I definitely
+want to avoid this in order to not leak any decls from jsmn into
+users of "json.h" and to be able to have "jsmn.h" live in
+"grub-core/lib/json". It's also not possible to have a forward
+declaration here due to how `jsmntok_t` is declared.
+
+Patrick
+
+--lrZ03NoBR/3+SXJZ
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCAAdFiEEtmscHsieVjl9VyNUEXxntp6r8SwFAl3DKyEACgkQEXxntp6r
+8SzelA/9GyXHXY0BymILSp2r7c4xjJk680pXL8/RCGMTUeiKVKAnEL7MFK4DnYcM
+Kom0DWp/8Rr7lwQbPA/yTax6SADafZ3k30CfTmE05mLXcQA8SZQy6EuIBKY0sepY
+6qLVm9+W+6e6tQQzluF4Jr0hEfyEX5TeK2wLqoccSHrmSCjdEjqx6eZMdqrpEthU
+F3bEoVoo3RpU5R0TF2e7yXo0cB7F0sg4ESSC9nGFLXhVjCJHwehbTYTZLTUkuPAZ
+kdyfAv7U2AGuRQVAu/fnVjBbck7LN8Ewa2RMloEWvd2kNgLia0V2IIU79+CsP+LL
+gusezwX0W0gPWPj6kPXRHHzNjz5uN1XYCfHmxR1XhEFUtBhHkI5rRq33VAX0VCg+
+3vTGfRGx/n/rsjO6Vhz5btjVK37EkyEMZxxf0NjtAlmjK47vxep6tEPc9B3GAcvx
+PQ8F+3T3vhsZvT21p79hEBGNsPbk9DdmUrpT5Jeh522jh/X/CjWGVQkayTmf46W1
+P4XfVPpozmHMCct2RhL0dOK/2t1dROt9OzooFR1LOjYI9nvnkjHje7ZRkxiTRcRg
+SfAZnV5zQ84i92P3VCjYW6kMvlgIYsxurkdjdm4ffeK08+Cmlp9HYZ6EbI/qYiAA
+V/J2b/7k+0DqsaEOq9hFSirwc9KrwP0feast3+Nj95SWTP+aKUo=
+=VRHC
+-----END PGP SIGNATURE-----
+
+--lrZ03NoBR/3+SXJZ--
 
