@@ -1,42 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iSJdr-00029v-QD
-	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2019 06:38:27 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39705)
+	id 1iSJqY-0008VB-Eo
+	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2019 06:51:34 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44031)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iSJdo-00023A-6m
- for grub-devel@gnu.org; Wed, 06 Nov 2019 06:38:25 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1iSJqV-0008Qw-OU
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 06:51:32 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iSJdm-00023g-T6
- for grub-devel@gnu.org; Wed, 06 Nov 2019 06:38:24 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:54725)
+ (envelope-from <dkiper@net-space.pl>) id 1iSJqU-00031G-Br
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 06:51:31 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:54746)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iSJdm-00022l-IB
- for grub-devel@gnu.org; Wed, 06 Nov 2019 06:38:22 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52244 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iSJqU-0002ze-0j
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 06:51:30 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52252 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1925715AbfKFLhf (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 6 Nov 2019 12:37:35 +0100
+ id S1931046AbfKFLpA (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 6 Nov 2019 12:45:00 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 6 Nov 2019 12:37:33 +0100
+Date: Wed, 6 Nov 2019 12:44:58 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Max Tottenham <mtottenh@akamai.com>,
- Mathieu Trudel-Lapierre <mathieu.trudel-lapierre@canonical.com>,
- Mathieu Trudel-Lapierre <mathieu.tl@gmail.com>, mjg59@google.com
-Subject: Re: [PATCH] tpm: Pass unknown error as non-fatal, but debug print
- the error we got
-Message-ID: <20191106113733.vrd5v2czqueyhbuv@tomti.i.net-space.pl>
-References: <20191025142754.1514-1-mathieu.trudel-lapierre@canonical.com>
- <CAF_rnBTmaYMpAK9SfRvv1t+HwpRznuctjKUK=34a3vJJZcQ3xQ@mail.gmail.com>
- <7bc13635-52bd-9caa-14f5-312bffe682e2@redhat.com>
- <20191029104903.GD11778@akamai.com>
- <9e889498-9c31-fd92-eaeb-9b107d440fce@redhat.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Max Tottenham <mtottenh@akamai.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 2/6] jsmn: Add convenience functions
+Message-ID: <20191106114458.a3452zya7p2nm3tt@tomti.i.net-space.pl>
+References: <cover.1572717208.git.ps@pks.im>
+ <d734ff069484db2862b16e55d622a0d2a8243c02.1572717208.git.ps@pks.im>
+ <20191104102620.GA923@akamai.com> <20191104110053.GA2673@ncase>
+ <20191104174251.u2y7dtkj4rvg5zkt@tomti.i.net-space.pl>
+ <20191104185648.GA2540@ncase>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <9e889498-9c31-fd92-eaeb-9b107d440fce@redhat.com>
+In-Reply-To: <20191104185648.GA2540@ncase>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -52,69 +49,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Nov 2019 11:38:26 -0000
+X-List-Received-Date: Wed, 06 Nov 2019 11:51:33 -0000
 
-CC-ing Matthew...
-
-On Tue, Oct 29, 2019 at 01:12:34PM +0100, Javier Martinez Canillas wrote:
-> Hello Max,
->
-> On 10/29/19 11:49 AM, Max Tottenham via Grub-devel wrote:
-> > On 10/25, Javier Martinez Canillas wrote:
->
-> [snip]
->
-> >>>
-> >>
-> >> I think that we should go even further and make all the TPM measurement
-> >> errors to be non-fatal. For example something like the following patch [0].
-> >>
+On Mon, Nov 04, 2019 at 07:56:48PM +0100, Patrick Steinhardt wrote:
+> On Mon, Nov 04, 2019 at 06:42:51PM +0100, Daniel Kiper wrote:
+> > On Mon, Nov 04, 2019 at 12:00:53PM +0100, Patrick Steinhardt wrote:
+> > > On Mon, Nov 04, 2019 at 10:26:21AM +0000, Max Tottenham wrote:
+> > > > On 11/02, Patrick Steinhardt wrote:
+> > > > > The newly added jsmn library is a really bare-bones library that
+> > > > > focusses on simplicity. Because of that, it is lacking some functions
+> > > > > for convenience to abstract away some of its inner workings and to make
+> > > > > code easier to read. As such, we're now adding some functions that are
+> > > > > going to be used by the LUKS2 implementation later on.
+> > > > >
+> > > > > Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> > > > > ---
+> > > > >  include/grub/jsmn.h | 108 ++++++++++++++++++++++++++++++++++++++++++++
+> > > > >  1 file changed, 108 insertions(+)
+> > > > >
+> > > >
+> > > > Would it not make sense to keep the additions in a separate header from
+> > > > the vendored upstream library? That way it'll likely be easier to pull
+> > > > in any updates.
+> > >
+> > > Yeah, I thought about that, too. I wasn't sure about where
+> > > "jsmn.h" and our own extension should live, though, which is why
+> > > I just bailed for now and waited on some feedback. I could
+> > > imagine two things:
+> > >
+> > >     - We create "include/grub/json.h" with an API that uses
+> > >       GRUB's coding style. It would thus work as a wrapper around
+> > >       the jsmn API and contain functions like "grub_json_parse",
+> > >       "grub_json_get_object" and also a struct "grub_json_t" that
+> > >       contains all things required to work with the parsed JSON
+> > >       object. The implementation would be contained in
+> > >       "gurb-core/lib/json.c" and use "grub-core/lib/jsmn.h",
+> > >       which would be the unmodified upstream library. This would
+> > >       allow us to swap out the JSON parser in the future more
+> > >       easily without breaking any users and also make the API
+> > >       feel less foreign.
+> > >
+> > >     - Or there is both a "include/grub/jsmn.h" and
+> > >       "include/grub/json.h", where the former one is the
+> > >       unmodified JSMN dependency and the latter one provides our
+> > >       own extended functions.
 > >
-> > This poses a slight problem. For folks who rely on TPM sealed values
-> > this would potentially make the issue harder to address.
-> >
+> > I would like to see JSON functionality in a module. Good example is
+> > in commit 461f1d8af (zstd: Import upstream zstd-1.3.6). So, please
+> > create grub-core/lib/json and put jsmn.h there in unmodified form.
+> > Then create json.c and put all required module and convenience
+> > functions there. If you need some globally available stuff please
+> > put it into include/grub/json.h. Last but not least, I want to ask
+> > you to describe jsmn.h import steps in docs/grub-dev.texi. Good example
+> > is in commit 35b909062 (gnulib: Upgrade Gnulib and switch to bootstrap
+> > tool).
 >
-> I fail to see how making it a non-fatal error would make this harder for users
-> that rely on TPM sealed values.
+> Thanks a lot for your advice.
 >
-> If the HashLogExtendEvent failed and the PCR were not extended, then the sealed
-> values won't be unsealed by the TPM. So it won't be less secure for users while
-> still allowing the system to boot for users that aren't relying on PCR values.
->
-> And even for users that rely on it, I think that halting the boot is too extreme.
-> For example a user could have a LUKS volume key sealed with a TPM but still have
-> another key slot with a passphrase as fallback in case the PCR measurements fail.
->
-> Even for the case you mentioned that EFI firmware could return an EFI_VOLUME_FULL
-> meaning that the extend operation occurred but the event could not be written to
-> the event log, then attestation software that not only check the PCR values but
-> also the event logs will determine that the logs are not correct and report that
-> the system is not healthy.
->
-> Then you could reboot your machine enabling debug logs for grub and check if the
-> call to HashLogExtendEvent is failing and what error code is returning to address
-> the issue and troubleshoot.
->
-> In other words, preventing the system from booting should be the last option in
-> my opinion and only for situations where there is really no other choice.
->
-> > Maybe a compile time (or install time) option that allows a strictness
-> > policy to be set - those who don't care about TPM capability can let it
-> > default to printing warnings, those who rely on keying material sealed
-> > to TPM state can explicitly configure GRUB to halt the boot process on
-> > error?
->
-> Yes, having a compile time or runtime option to choose this could work. But
-> I'm still not convinced that halting the boot process due a TPM measurement
-> failure is the correct thing to do.
+> Just to make sure we're on the same page about the globally
+> available stuff. I take you'd like to have "json.h" in
+> "include/grub/json.h", but "json.h" will need to include "jsmn.h"
+> with `#define JSMN_HEADER` in order to make struct and function
+> declarations available. I guess it's kind of backwards to have
+> headers in "include/" include headers from "grub-core/lib", but I
+> can't really see a way around it without either re-declaring the
+> same things as in "jsmn.h" or by creating a wrapping API around
+> "jsmn.h".
 
-I full agree with Javier. So, I think that by default GRUB should print
-warning about TPM failures and continue booting. Though user should have
-a choice during installation to disable that behavior and enforce halt
-at boot. Maybe even he/she should be able to choose which kind of errors
-(numeric values) he/she is going to ignore if any. Of course we can
-suggest in the docs which errors are pretty safe to ignore at boot
-phase. Or even we can set a reasonable default in the GRUB config.
+Yeah, you are right that looks strange. So, let's go zstd way and
+put everything into grub-core/lib/json. Then add required CC/CPP
+flags to the Makefile as zstd module does.
 
 Daniel
 
