@@ -1,120 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iSQRG-0008HM-DL
-	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2019 13:53:54 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60728)
+	id 1iSQm4-0007yo-Ro
+	for mharc-grub-devel@gnu.org; Wed, 06 Nov 2019 14:15:24 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35623)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <prvs=6213d6be38=terrelln@fb.com>) id 1iSQRD-0008HG-Ql
- for grub-devel@gnu.org; Wed, 06 Nov 2019 13:53:52 -0500
+ (envelope-from <phcoder@gmail.com>) id 1iSQm0-0007yQ-OF
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 14:15:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <prvs=6213d6be38=terrelln@fb.com>) id 1iSQRC-00047r-Gs
- for grub-devel@gnu.org; Wed, 06 Nov 2019 13:53:51 -0500
-Received: from mx0b-00082601.pphosted.com ([67.231.153.30]:53892
- helo=mx0a-00082601.pphosted.com)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <prvs=6213d6be38=terrelln@fb.com>)
- id 1iSQRC-00046y-82
- for grub-devel@gnu.org; Wed, 06 Nov 2019 13:53:50 -0500
-Received: from pps.filterd (m0001303.ppops.net [127.0.0.1])
- by m0001303.ppops.net (8.16.0.42/8.16.0.42) with SMTP id xA6IqE0s019133
- for <grub-devel@gnu.org>; Wed, 6 Nov 2019 10:53:47 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.com;
- h=from : to : subject :
- date : message-id : references : in-reply-to : content-type : content-id :
- content-transfer-encoding : mime-version; s=facebook;
- bh=jMTkXaVc1AYSPM7eeVnpwSNcc/AnJTpgBfyBsIHvEng=;
- b=O4q7gHfX9iaYQPpQnCpheGzeUiaJLmBAHiv4DCpyjqxTpU2YG63ppLlVZT92cdknk/qP
- VaT5lVgcf5zJwUJIBGjSV+pVnS9Enguc9/HP86D2Fz3OGgunEJUquE0WCUQTInt1UAi/
- nYeOzfxSfbjp5L4+P8xlTerLzDVAmWQfH4A= 
-Received: from mail.thefacebook.com (mailout.thefacebook.com [199.201.64.23])
- by m0001303.ppops.net with ESMTP id 2w41vc8pcy-2
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-SHA384 bits=256 verify=NOT)
- for <grub-devel@gnu.org>; Wed, 06 Nov 2019 10:53:47 -0800
-Received: from prn-hub04.TheFacebook.com (2620:10d:c081:35::128) by
- prn-hub05.TheFacebook.com (2620:10d:c081:35::129) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id
- 15.1.1713.5; Wed, 6 Nov 2019 10:53:46 -0800
-Received: from NAM04-CO1-obe.outbound.protection.outlook.com (192.168.54.28)
- by o365-in.thefacebook.com (192.168.16.28) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384) id 15.1.1713.5
- via Frontend Transport; Wed, 6 Nov 2019 10:53:46 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=fZpVICZO+mo5xbuSi2nn7cPJjn/j0c3L8IZ3Q7fgYEEQ+yojnqIWH0bjSRWxB2XyneCSPuavDSdxVhZrOMoEi2ReunaUxrJ22QaKyA+37YS5zVgKW+BY8yX24Aos4UoKCi9oYIPeLfHTgW4RP/Ms8cQ6rao9c9M/q+WhPnv5RAf1/ppCYAG59QNFjRMi65ESygq9dOT1qaL6CnuOFS6WQBG+yI8X2H2l4eyXAf7cHxDn7SsM2Kap/y/rlAGBVwFmMM1UzSAWU6SVbl6mC0B0Nc1dgiFj9uorBhjxfUpowsYQZQwAdr6zVFjrxpj5CJRfp4K4Zc9cpFH8cBHJOLL+OQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jMTkXaVc1AYSPM7eeVnpwSNcc/AnJTpgBfyBsIHvEng=;
- b=PxM8xvGL5kDwuhFl2c36xgDo38cHdje4Lsk1D038Ye6z5OQSpTOu0ClJjUfRLxm74bPiN5sh+pG/XSCTiMBXv+lL/sPBIIkea7NO1tQuxI7ZkgM0VYMBE5pKpNOIcUJFYpxn80gtj1eotZ8ewo/Dio4Vjvkcq7fsWeGmsQUSbPyMDnYi7M/hdRbd87EWPakSvpNTU4zcxCnFD4Ueot99ekXFBZioNvbpXbx7L1EfB8bwtZPTAo5//i+SHVnx3n3upY8uTUHF1Q1kvqe2tTBl5h4tnH65sASEFMm5KYh4YZbWTbsRr1N1Ex9lA6JRd7hgUdIENbYa5dzzc2H8MtOHNw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=fb.com; dmarc=pass action=none header.from=fb.com; dkim=pass
- header.d=fb.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fb.onmicrosoft.com;
- s=selector2-fb-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jMTkXaVc1AYSPM7eeVnpwSNcc/AnJTpgBfyBsIHvEng=;
- b=KVwNI61P7q+AT+bO+TKsPg5IUkZMRJXWH0SdH1mPNL6DZRps4QBOMIc9Njtq6lr2M/2L5KTahjUyn3wCE8effSpqIWA4bTYlK3kTAxnK1pOTT7yRJqDZB3tZ4E5Qq+HesM1m73ZsPhVszt/3CQqL/4/36MhG4Ets5eU2fyq4Rn0=
-Received: from MW2PR1501MB1993.namprd15.prod.outlook.com (52.132.151.13) by
- MW2PR1501MB2185.namprd15.prod.outlook.com (52.132.153.32) with Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2408.24; Wed, 6 Nov 2019 18:53:45 +0000
-Received: from MW2PR1501MB1993.namprd15.prod.outlook.com
- ([fe80::e449:d649:5e66:d638]) by MW2PR1501MB1993.namprd15.prod.outlook.com
- ([fe80::e449:d649:5e66:d638%7]) with mapi id 15.20.2408.024; Wed, 6 Nov 2019
- 18:53:45 +0000
-From: Nick Terrell <terrelln@fb.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] btrfs: disable zstd support for i386-pc
-Thread-Topic: [PATCH] btrfs: disable zstd support for i386-pc
-Thread-Index: AQHVk7oyIbCUx3tbMUWvt7qXiTPxAKd+F0oAgABoSYA=
-Date: Wed, 6 Nov 2019 18:53:45 +0000
-Message-ID: <BD3843EA-9670-462A-8D0C-95084D7CD1D7@fb.com>
-References: <20191105091949.29559-1-mchang@suse.com>
- <20191106124030.GB9344@twin.jikos.cz>
-In-Reply-To: <20191106124030.GB9344@twin.jikos.cz>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [2620:10d:c090:200::1:5a9e]
-x-ms-publictraffictype: Email
-x-ms-office365-filtering-correlation-id: bd2acb09-4056-4e47-27a7-08d762eaa6e9
-x-ms-traffictypediagnostic: MW2PR1501MB2185:
-x-microsoft-antispam-prvs: <MW2PR1501MB2185343C58E645D42186843AAB790@MW2PR1501MB2185.namprd15.prod.outlook.com>
-x-ms-oob-tlc-oobclassifiers: OLM:8882;
-x-forefront-prvs: 02135EB356
-x-forefront-antispam-report: SFV:NSPM;
- SFS:(10019020)(39860400002)(376002)(136003)(346002)(396003)(366004)(189003)(199004)(6436002)(86362001)(25786009)(256004)(6512007)(6116002)(14444005)(81156014)(7736002)(486006)(305945005)(8936002)(64756008)(33656002)(66476007)(76116006)(476003)(66556008)(99286004)(186003)(66446008)(66946007)(46003)(2616005)(446003)(36756003)(11346002)(316002)(478600001)(53546011)(6506007)(6246003)(2906002)(6486002)(8676002)(5660300002)(81166006)(6916009)(229853002)(71190400001)(14454004)(71200400001)(102836004)(76176011);
- DIR:OUT; SFP:1102; SCL:1; SRVR:MW2PR1501MB2185;
- H:MW2PR1501MB1993.namprd15.prod.outlook.com; FPR:; SPF:None; LANG:en;
- PTR:InfoNoRecords; MX:1; A:1; 
-received-spf: None (protection.outlook.com: fb.com does not designate
- permitted sender hosts)
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam: BCL:0;
-x-microsoft-antispam-message-info: K+24Mch7L7VCOkmi2vbW+gA29f1rrAS/j5k/d2pnKC3VkzG1UbqiGf9pvHs0jf9e3XdbFLwIq8mJGrreMjUB11u3Gz5o8WrsXN//4RiFLds+NeDh2zTU5vr7Ax8w1rieThM1vKCc++X/P4/9NomE2AZzMF7dgzclMHkta9R9nt4JgXgTJeKL+9CcfDB8WhdrpMoR8rBei8PyNV94H0qh6cArkqmf5MG2Q26bTPGA/OOGP40Vq1kRrqL/ko9ZTUlCOet2e36K4SWCKZtbzx81MCPhXEcA2PccayfGLXgvnovlh4cPOzZX+nav1OnCWwJOQH+clpyR5kP1IlBkDe9ANFswKGRdcFAvPWMyVN8N50grtsmwQRT46SOR+KlRdjf64bh2GiJCINjFTVpNdmREu49DW0vhRdemjymH0JFhfojXnb7ta4NCwuBKRyuwsdmi
-x-ms-exchange-transport-forked: True
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <FB944301D1406F4AAFFBAA77C45FE26F@namprd15.prod.outlook.com>
-Content-Transfer-Encoding: base64
+ (envelope-from <phcoder@gmail.com>) id 1iSQly-0001xQ-Hg
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 14:15:20 -0500
+Received: from mail-ed1-x541.google.com ([2a00:1450:4864:20::541]:42815)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1iSQly-0001uf-8k
+ for grub-devel@gnu.org; Wed, 06 Nov 2019 14:15:18 -0500
+Received: by mail-ed1-x541.google.com with SMTP id m13so13987912edv.9
+ for <grub-devel@gnu.org>; Wed, 06 Nov 2019 11:15:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=1zRU3+nFmnoIGcSMr+zETI52BmItJoQqtMMlD2t0NZU=;
+ b=SIkXi05ojjdYg7apoyu8PhmiBWXJ3L8OReoXu2W2F8eRtAg6cmWzuUGqJ7IE3yoNeV
+ B8fpbyatrpqSp3hLDfQ7voB/PJDse2qnxDYJ2W5focK+TIj3FU+Iy6lECSVN/Ge+wIJs
+ Em2o1m+RzmVhMpBeJOU7dIbTKZWgvS+/vFst+tEHAGtjm0VFTJCDhc1+15SkFuwKBVBp
+ QdOHYE++uI6kgcc/ClreLv58b4fdGDVtgEZrM+rFpGKPYyG4IhAvzpkvOuSCZE53/1Pu
+ 4HJU/tZLkqCzC9QWnm5wJQdsy4Dw0WS55FPlIL9m350mWNAVQIlA5ziCxBhEVf3HVUiE
+ Vwlg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=1zRU3+nFmnoIGcSMr+zETI52BmItJoQqtMMlD2t0NZU=;
+ b=Wp4XwePqVkTS1R9AibmIamCdKcks7SlzWwvWQYrjVr6clfbx6jTw362lDMouWk13DX
+ xrc7ALnzJZwBTI6V5uQhe/ddS+4hcrunahN2VxiEeYWpW306vin3bWMqv3an8Y108dfL
+ njpPoDcaL3xaI+sX6xTw2B6G29jsDY2OoDhb5ZLZhctrqDk6imH9lw3AxUR1THO0iFJ3
+ QvM8oYlaG8AxdqUOhb9+Ro372iFa34o1WzNuOdxWUXFmGpsR4f7NQITbqwVf/r2cDK0n
+ Wmt7aJ6sa8aiSV3RFo3HytKNDC8zEoWK733D6Fv9PSg2PxE9IvD54WAOJc/hL8myrShK
+ Mm1g==
+X-Gm-Message-State: APjAAAVVAW1WSVZO1AD7kJF8M4Q2tPt0K5s7wsn/QjOoS2JefYDrXM/q
+ 3LU4GJdAegzUKP+ek/9wePLoC65X4WJxDQixkukNGzXz
+X-Google-Smtp-Source: APXvYqy517pfmekgepfLGWPzXTUGIWEfsA+ztrW8rMPc+6Qld6ng7ZJJnD1712as6f8bUDt+IrzSoBKfkP+mn4zxM6A=
+X-Received: by 2002:a50:d80c:: with SMTP id o12mr4553840edj.251.1573067715961; 
+ Wed, 06 Nov 2019 11:15:15 -0800 (PST)
 MIME-Version: 1.0
-X-MS-Exchange-CrossTenant-Network-Message-Id: bd2acb09-4056-4e47-27a7-08d762eaa6e9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 06 Nov 2019 18:53:45.7082 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 8ae927fe-1255-47a7-a2af-5f3a069daaa2
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 4npXIE+Rl+pX2OyJ9XDNxMwh/Z/RgkZnjIOa9DwXbhoP+LFP2sJTSxV8OmPggG9w
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW2PR1501MB2185
-X-OriginatorOrg: fb.com
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.95,18.0.572
- definitions=2019-11-06_06:2019-11-06,2019-11-06 signatures=0
-X-Proofpoint-Spam-Details: rule=fb_default_notspam policy=fb_default score=0
- bulkscore=0
- mlxlogscore=910 impostorscore=0 adultscore=0 priorityscore=1501
- suspectscore=0 lowpriorityscore=0 spamscore=0 mlxscore=0 phishscore=0
- malwarescore=0 clxscore=1011 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.12.0-1910280000 definitions=main-1911060184
-X-FB-Internal: deliver
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 67.231.153.30
+References: <20191105091949.29559-1-mchang@suse.com>
+In-Reply-To: <20191105091949.29559-1-mchang@suse.com>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Wed, 6 Nov 2019 11:15:04 -0800
+Message-ID: <CAEaD8JOP8haYS3_ZatzNNGwfvKbHRq08kM1MmX2h4oSAMO_Wtg@mail.gmail.com>
+Subject: Re: [PATCH] btrfs: disable zstd support for i386-pc
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="0000000000006ae7b80596b25e54"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::541
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -126,42 +62,364 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 06 Nov 2019 18:53:53 -0000
+X-List-Received-Date: Wed, 06 Nov 2019 19:15:22 -0000
 
-DQo+IE9uIE5vdiA2LCAyMDE5LCBhdCA0OjQwIEFNLCBEYXZpZCBTdGVyYmEgPGRhdmVAamlrb3Mu
-Y3o+IHdyb3RlOg0KPiANCj4gT24gVHVlLCBOb3YgMDUsIDIwMTkgYXQgMDk6MTk6NTlBTSArMDAw
-MCwgTWljaGFlbCBDaGFuZyB3cm90ZToNCj4+IFRoZSB6c3RkIHN1cHBvcnQgaW4gYnRyZnMgaGFz
-IGRlcGVuZGVuY2l5IHRvIHpzdGQgbW9kdWxlIGFuZCBjb3JlLmltZw0KPj4gZ3Jvd3MgaXRzIHNp
-emUgc2lnbmlmaWNhbnRseSB0byA3NUtCIG9uIG15IHN5c3RlbS4gVGhlIHJlc3VsdGVkIGltYWdl
-DQo+PiBjYW5ub3QgYmUgaW5zdGFsbGVkIGludG8gYnRyZnMgYm9vdGxvYWRlciBhcmVhIGluIHRo
-ZSBzaXplIG9mIDY0S0IgYW5kDQo+PiBldmVudHVhbGx5IGZhaWxzIHdpdGggZm9sbG93aW5nIG1l
-c3NhZ2UuDQo+PiANCj4+IC91c3Ivc2Jpbi9ncnViLWluc3RhbGw6IHdhcm5pbmc6IHlvdXIgY29y
-ZS5pbWcgaXMgdW51c3VhbGx5IGxhcmdlLiAgSXQNCj4+IHdvbid0IGZpdCBpbiB0aGUgZW1iZWRk
-aW5nIGFyZWEuDQo+PiAvdXNyL3NiaW4vZ3J1Yi1pbnN0YWxsOiBlcnJvcjogZmlsZXN5c3RlbSBg
-YnRyZnMnIGRvZXNuJ3Qgc3VwcG9ydA0KPj4gYmxvY2tsaXN0cy4NCj4+IA0KPj4gVGhlIHBhdGNo
-IGRpc2FibGVkIHRoZSB6c3RkIHN1cHBvcnQgb2YgYnRyZnMgaW4gcGMtYmlvcyBwbGF0Zm9ybSB0
-bw0KPj4gYXZvaWQgdGhlIHJlZ3Jlc3Npb24uIFRoZSByZXN1bHRpbmcgc2l6ZSBpcyA1NktCLCBh
-bGJlaXQgYSBiaXQgdG9vIGNsb3NlDQo+PiB0byB0aGUgNjRLQiBidXQgd29ya3MuIFRoaXMgaXMg
-c2ltcGxlIHdvcmthcm91bmQgdW50aWwgYSBwcm9wZXIgZml4DQo+PiBsYW5kZWQgdXBzdHJlYW0u
-DQo+IA0KPiBTbyBjb21iaW5hdGlvbiB6c3RkK2J0cmZzK2kzODYtcGMgbmV2ZXIgd29ya2VkPyBS
-ZW1vdmluZyBzdXBwb3J0IGZvcg0KPiB6c3RkIGNvdWxkIGxlYWQgdG8gdW5ib290YWJsZSBzeXN0
-ZW0sIGJ1dCBpZiB0aGF0IGhhcyBuZXZlciB3b3JrZWQNCj4gYmVmb3JlIGl0J2QgYmUgb2sgdG8g
-bWFrZSB0aGUgYnVpbGQgY29uZGl0aW9uYWwuDQo+IA0KPiBMb29raW5nIGF0IHpzdGQgY29kZSwg
-ZG9lcyBub3Qgc2VlbSB0byBiZSBlYXN5IHRvIHNxdWVlemUgdGhlIGFzbSB0bw0KPiBzb21ldGhp
-bmcgbGlrZSA2NC01Nj04Sy4NCg0KWWVhaCwgdXBzdHJlYW0genN0ZCB3b27igJl0IGdldCBkb3du
-IHRvIDhLLiBXZSByZWNlbnRseSBkaWQgc29tZSB3b3JrIHRvDQptYWtlIHRoZSBkZWNvbXByZXNz
-b3Igc21hbGxlciBmb3IgbW9iaWxlIHJlZHVjaW5nIGlubGluaW5nIGFuZCBleGNsdWRpbmcNCnZh
-cmlhbnRzIG9mIHNvbWUgZnVuY3Rpb25zLiBPbiB4ODZfNjQgdGhlIHVwc3RyZWFtIGxpYnJhcnkg
-d2VudCBmcm9tDQo4NEtCIC0+IDYzS0IgdW5jb21wcmVzc2VkLCBhbmQgMzFLQiAtPiAyNUtCIGNv
-bXByZXNzZWQuIElmIHdlIHVwZGF0ZQ0KR1JVQiB0byB0aGUgbGF0ZXN0IHpzdGQgYW5kIGRlZmlu
-ZSBhIGZldyBtYWNyb3Mgd2UgY2FuIGdldCB0aGF0IGdhaW4uIEJ1dCBpdA0Kd29u4oCZdCBiZSA4
-S0IuDQoNCkEgY3VzdG9tIHpzdGQgZGVjb21wcmVzcyBvcHRpbWl6ZWQgZm9yIHNpemUgY291bGQg
-YmUgbWFkZSBtdWNoIHNtYWxsZXINCkJ1dCB0aGF0IHdvdWxkIGJlIGEgbGFyZ2UgbWFpbnRlbmFu
-Y2UgYnVyZGVuLiBGb3IgZXhhbXBsZSwgd2UgaGF2ZSBhbg0K4oCcZWR1Y2F0aW9uYWwgZGVjb2Rl
-cuKAnSB0aGF0IGlzIDE4IEtCIHVuY29tcHJlc3NlZCBhbmQgOCBLQiBjb21wcmVzc2VkLA0KYnV0
-IGl0IGNhbuKAmXQgYmUgdXNlZCBpbiBwcm9kdWN0aW9uLCBzaW5jZSBpdCBpc27igJl0IGhhcmRl
-bmVkIGFnYWluc3QgaW52YWxpZCBpbnB1dHMuDQpCdXQsIGl0IHNob3dzIHRoZSB6c3RkIGZvcm1h
-dCBjYW4gYmUgZGVjb21wcmVzc2VkIHdpdGggYSBzbWFsbCBsaWJyYXJ5Lg0KSWYgd2UgKHVwc3Ry
-ZWFtKSBhZGQgYSBzbWFsbGVyIHpzdGQgZGVjb21wcmVzc29yLCB3ZSB3aWxsIHB1dCBhIHBhdGNo
-IHVwIHRvDQp1c2UgaXQgaW4gR1JVQi4NCg0KLU5pY2s=
+--0000000000006ae7b80596b25e54
+Content-Type: text/plain; charset="UTF-8"
+
+Please don't do it this way. The right solution is to move it to separate
+module and include zstd module when needed. Not everybody uses btrfs
+embedded area. I recommend not to use it. Using mbr gap or BBP is the
+recommended way.
+
+On Tue, 5 Nov 2019, 01:25 Michael Chang, <MChang@suse.com> wrote:
+
+> The zstd support in btrfs has dependenciy to zstd module and core.img
+> grows its size significantly to 75KB on my system. The resulted image
+> cannot be installed into btrfs bootloader area in the size of 64KB and
+> eventually fails with following message.
+>
+> /usr/sbin/grub-install: warning: your core.img is unusually large.  It
+> won't fit in the embedding area.
+> /usr/sbin/grub-install: error: filesystem `btrfs' doesn't support
+> blocklists.
+>
+> The patch disabled the zstd support of btrfs in pc-bios platform to
+> avoid the regression. The resulting size is 56KB, albeit a bit too close
+> to the 64KB but works. This is simple workaround until a proper fix
+> landed upstream.
+>
+> Signed-off-by: Michael Chang <mchang@suse.com>
+> ---
+>  grub-core/fs/btrfs.c | 18 ++++++++++++++++++
+>  1 file changed, 18 insertions(+)
+>
+> diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+> index 48bd3d04a..8f98892d3 100644
+> --- a/grub-core/fs/btrfs.c
+> +++ b/grub-core/fs/btrfs.c
+> @@ -17,6 +17,7 @@
+>   *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+>   */
+>
+> +#ifndef GRUB_MACHINE_PCBIOS
+>  /*
+>   * Tell zstd to expose functions that aren't part of the stable API, which
+>   * aren't safe to use when linking against a dynamic library. We vendor
+> in a
+> @@ -24,6 +25,7 @@
+>   * functions to provide our own allocator, which uses grub_malloc(), to
+> zstd.
+>   */
+>  #define ZSTD_STATIC_LINKING_ONLY
+> +#endif
+>
+>  #include <grub/err.h>
+>  #include <grub/file.h>
+> @@ -35,7 +37,9 @@
+>  #include <grub/lib/crc.h>
+>  #include <grub/deflate.h>
+>  #include <minilzo.h>
+> +#ifndef GRUB_MACHINE_PCBIOS
+>  #include <zstd.h>
+> +#endif
+>  #include <grub/i18n.h>
+>  #include <grub/btrfs.h>
+>  #include <grub/crypto.h>
+> @@ -56,8 +60,10 @@ GRUB_MOD_LICENSE ("GPLv3+");
+>  #define GRUB_BTRFS_LZO_BLOCK_MAX_CSIZE (GRUB_BTRFS_LZO_BLOCK_SIZE + \
+>                                      (GRUB_BTRFS_LZO_BLOCK_SIZE / 16) + 64
+> + 3)
+>
+> +#ifndef GRUB_MACHINE_PCBIOS
+>  #define ZSTD_BTRFS_MAX_WINDOWLOG 17
+>  #define ZSTD_BTRFS_MAX_INPUT     (1 << ZSTD_BTRFS_MAX_WINDOWLOG)
+> +#endif
+>
+>  typedef grub_uint8_t grub_btrfs_checksum_t[0x20];
+>  typedef grub_uint16_t grub_btrfs_uuid_t[8];
+> @@ -229,7 +235,9 @@ struct grub_btrfs_extent_data
+>  #define GRUB_BTRFS_COMPRESSION_NONE 0
+>  #define GRUB_BTRFS_COMPRESSION_ZLIB 1
+>  #define GRUB_BTRFS_COMPRESSION_LZO  2
+> +#ifndef GRUB_MACHINE_PCBIOS
+>  #define GRUB_BTRFS_COMPRESSION_ZSTD 3
+> +#endif
+>
+>  #define GRUB_BTRFS_OBJECT_ID_CHUNK 0x100
+>
+> @@ -1229,6 +1237,7 @@ grub_btrfs_read_inode (struct grub_btrfs_data *data,
+>    return grub_btrfs_read_logical (data, elemaddr, inode, sizeof (*inode),
+> 0);
+>  }
+>
+> +#ifndef GRUB_MACHINE_PCBIOS
+>  static void *grub_zstd_malloc (void *state __attribute__((unused)),
+> size_t size)
+>  {
+>    return grub_malloc (size);
+> @@ -1318,6 +1327,7 @@ err:
+>
+>    return ret;
+>  }
+> +#endif
+>
+>  static grub_ssize_t
+>  grub_btrfs_lzo_decompress(char *ibuf, grub_size_t isize, grub_off_t off,
+> @@ -1494,8 +1504,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data
+> *data,
+>
+>        if (data->extent->compression != GRUB_BTRFS_COMPRESSION_NONE
+>           && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZLIB
+> +#ifndef GRUB_MACHINE_PCBIOS
+>           && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO
+>           && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZSTD)
+> +#else
+> +         && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO)
+> +#endif
+>         {
+>           grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+>                       "compression type 0x%x not supported",
+> @@ -1535,6 +1549,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
+>                   != (grub_ssize_t) csize)
+>                 return -1;
+>             }
+> +#ifndef GRUB_MACHINE_PCBIOS
+>           else if (data->extent->compression ==
+> GRUB_BTRFS_COMPRESSION_ZSTD)
+>             {
+>               if (grub_btrfs_zstd_decompress (data->extent->inl,
+> data->extsize -
+> @@ -1544,6 +1559,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
+>                   != (grub_ssize_t) csize)
+>                 return -1;
+>             }
+> +#endif
+>           else
+>             grub_memcpy (buf, data->extent->inl + extoff, csize);
+>           break;
+> @@ -1581,10 +1597,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data
+> *data,
+>                 ret = grub_btrfs_lzo_decompress (tmp, zsize, extoff
+>                                     + grub_le_to_cpu64
+> (data->extent->offset),
+>                                     buf, csize);
+> +#ifndef GRUB_MACHINE_PCBIOS
+>               else if (data->extent->compression ==
+> GRUB_BTRFS_COMPRESSION_ZSTD)
+>                 ret = grub_btrfs_zstd_decompress (tmp, zsize, extoff
+>                                     + grub_le_to_cpu64
+> (data->extent->offset),
+>                                     buf, csize);
+> +#endif
+>               else
+>                 ret = -1;
+>
+> --
+> 2.16.4
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
+
+--0000000000006ae7b80596b25e54
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">Please don&#39;t do it this way. The right solution is to=
+ move it to separate module and include zstd module when needed. Not everyb=
+ody uses btrfs embedded area. I recommend not to use it. Using mbr gap or B=
+BP is the recommended way.</div><br><div class=3D"gmail_quote"><div dir=3D"=
+ltr" class=3D"gmail_attr">On Tue, 5 Nov 2019, 01:25 Michael Chang, &lt;<a h=
+ref=3D"mailto:MChang@suse.com">MChang@suse.com</a>&gt; wrote:<br></div><blo=
+ckquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #c=
+cc solid;padding-left:1ex">The zstd support in btrfs has dependenciy to zst=
+d module and core.img<br>
+grows its size significantly to 75KB on my system. The resulted image<br>
+cannot be installed into btrfs bootloader area in the size of 64KB and<br>
+eventually fails with following message.<br>
+<br>
+/usr/sbin/grub-install: warning: your core.img is unusually large.=C2=A0 It=
+<br>
+won&#39;t fit in the embedding area.<br>
+/usr/sbin/grub-install: error: filesystem `btrfs&#39; doesn&#39;t support<b=
+r>
+blocklists.<br>
+<br>
+The patch disabled the zstd support of btrfs in pc-bios platform to<br>
+avoid the regression. The resulting size is 56KB, albeit a bit too close<br=
+>
+to the 64KB but works. This is simple workaround until a proper fix<br>
+landed upstream.<br>
+<br>
+Signed-off-by: Michael Chang &lt;<a href=3D"mailto:mchang@suse.com" target=
+=3D"_blank" rel=3D"noreferrer">mchang@suse.com</a>&gt;<br>
+---<br>
+=C2=A0grub-core/fs/btrfs.c | 18 ++++++++++++++++++<br>
+=C2=A01 file changed, 18 insertions(+)<br>
+<br>
+diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c<br>
+index 48bd3d04a..8f98892d3 100644<br>
+--- a/grub-core/fs/btrfs.c<br>
++++ b/grub-core/fs/btrfs.c<br>
+@@ -17,6 +17,7 @@<br>
+=C2=A0 *=C2=A0 along with GRUB.=C2=A0 If not, see &lt;<a href=3D"http://www=
+.gnu.org/licenses/" rel=3D"noreferrer noreferrer" target=3D"_blank">http://=
+www.gnu.org/licenses/</a>&gt;.<br>
+=C2=A0 */<br>
+<br>
++#ifndef GRUB_MACHINE_PCBIOS<br>
+=C2=A0/*<br>
+=C2=A0 * Tell zstd to expose functions that aren&#39;t part of the stable A=
+PI, which<br>
+=C2=A0 * aren&#39;t safe to use when linking against a dynamic library. We =
+vendor in a<br>
+@@ -24,6 +25,7 @@<br>
+=C2=A0 * functions to provide our own allocator, which uses grub_malloc(), =
+to zstd.<br>
+=C2=A0 */<br>
+=C2=A0#define ZSTD_STATIC_LINKING_ONLY<br>
++#endif<br>
+<br>
+=C2=A0#include &lt;grub/err.h&gt;<br>
+=C2=A0#include &lt;grub/file.h&gt;<br>
+@@ -35,7 +37,9 @@<br>
+=C2=A0#include &lt;grub/lib/crc.h&gt;<br>
+=C2=A0#include &lt;grub/deflate.h&gt;<br>
+=C2=A0#include &lt;minilzo.h&gt;<br>
++#ifndef GRUB_MACHINE_PCBIOS<br>
+=C2=A0#include &lt;zstd.h&gt;<br>
++#endif<br>
+=C2=A0#include &lt;grub/i18n.h&gt;<br>
+=C2=A0#include &lt;grub/btrfs.h&gt;<br>
+=C2=A0#include &lt;grub/crypto.h&gt;<br>
+@@ -56,8 +60,10 @@ GRUB_MOD_LICENSE (&quot;GPLv3+&quot;);<br>
+=C2=A0#define GRUB_BTRFS_LZO_BLOCK_MAX_CSIZE (GRUB_BTRFS_LZO_BLOCK_SIZE + \=
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0(GRUB_BTRFS_LZO_=
+BLOCK_SIZE / 16) + 64 + 3)<br>
+<br>
++#ifndef GRUB_MACHINE_PCBIOS<br>
+=C2=A0#define ZSTD_BTRFS_MAX_WINDOWLOG 17<br>
+=C2=A0#define ZSTD_BTRFS_MAX_INPUT=C2=A0 =C2=A0 =C2=A0(1 &lt;&lt; ZSTD_BTRF=
+S_MAX_WINDOWLOG)<br>
++#endif<br>
+<br>
+=C2=A0typedef grub_uint8_t grub_btrfs_checksum_t[0x20];<br>
+=C2=A0typedef grub_uint16_t grub_btrfs_uuid_t[8];<br>
+@@ -229,7 +235,9 @@ struct grub_btrfs_extent_data<br>
+=C2=A0#define GRUB_BTRFS_COMPRESSION_NONE 0<br>
+=C2=A0#define GRUB_BTRFS_COMPRESSION_ZLIB 1<br>
+=C2=A0#define GRUB_BTRFS_COMPRESSION_LZO=C2=A0 2<br>
++#ifndef GRUB_MACHINE_PCBIOS<br>
+=C2=A0#define GRUB_BTRFS_COMPRESSION_ZSTD 3<br>
++#endif<br>
+<br>
+=C2=A0#define GRUB_BTRFS_OBJECT_ID_CHUNK 0x100<br>
+<br>
+@@ -1229,6 +1237,7 @@ grub_btrfs_read_inode (struct grub_btrfs_data *data,<=
+br>
+=C2=A0 =C2=A0return grub_btrfs_read_logical (data, elemaddr, inode, sizeof =
+(*inode), 0);<br>
+=C2=A0}<br>
+<br>
++#ifndef GRUB_MACHINE_PCBIOS<br>
+=C2=A0static void *grub_zstd_malloc (void *state __attribute__((unused)), s=
+ize_t size)<br>
+=C2=A0{<br>
+=C2=A0 =C2=A0return grub_malloc (size);<br>
+@@ -1318,6 +1327,7 @@ err:<br>
+<br>
+=C2=A0 =C2=A0return ret;<br>
+=C2=A0}<br>
++#endif<br>
+<br>
+=C2=A0static grub_ssize_t<br>
+=C2=A0grub_btrfs_lzo_decompress(char *ibuf, grub_size_t isize, grub_off_t o=
+ff,<br>
+@@ -1494,8 +1504,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data=
+,<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0if (data-&gt;extent-&gt;compression !=3D GRUB_BT=
+RFS_COMPRESSION_NONE<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &amp;&amp; data-&gt;extent-&gt;compressi=
+on !=3D GRUB_BTRFS_COMPRESSION_ZLIB<br>
++#ifndef GRUB_MACHINE_PCBIOS<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &amp;&amp; data-&gt;extent-&gt;compressi=
+on !=3D GRUB_BTRFS_COMPRESSION_LZO<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 &amp;&amp; data-&gt;extent-&gt;compressi=
+on !=3D GRUB_BTRFS_COMPRESSION_ZSTD)<br>
++#else<br>
++=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0&amp;&amp; data-&gt;extent-&gt;compressi=
+on !=3D GRUB_BTRFS_COMPRESSION_LZO)<br>
++#endif<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET=
+,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 &quot;compression type 0x%x not supported&quot;,<br>
+@@ -1535,6 +1549,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,=
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 !=3D (grub_s=
+size_t) csize)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -1;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++#ifndef GRUB_MACHINE_PCBIOS<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else if (data-&gt;extent-&gt;compression=
+ =3D=3D GRUB_BTRFS_COMPRESSION_ZSTD)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 {<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 if (grub_btrfs_zstd_decomp=
+ress (data-&gt;extent-&gt;inl, data-&gt;extsize -<br>
+@@ -1544,6 +1559,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,=
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 !=3D (grub_s=
+size_t) csize)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 return -1;<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 }<br>
++#endif<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 grub_memcpy (buf, data-&gt;extent=
+-&gt;inl + extoff, csize);<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 break;<br>
+@@ -1581,10 +1597,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data *dat=
+a,<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ret =3D grub_btrfs_=
+lzo_decompress (tmp, zsize, extoff<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 + grub_le_to_cpu64 (da=
+ta-&gt;extent-&gt;offset),<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 buf, csize);<br>
++#ifndef GRUB_MACHINE_PCBIOS<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else if (data-&gt;extent-&=
+gt;compression =3D=3D GRUB_BTRFS_COMPRESSION_ZSTD)<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ret =3D grub_btrfs_=
+zstd_decompress (tmp, zsize, extoff<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 + grub_le_to_cpu64 (da=
+ta-&gt;extent-&gt;offset),<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 buf, csize);<br>
++#endif<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 else<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 ret =3D -1;<br>
+<br>
+-- <br>
+2.16.4<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--0000000000006ae7b80596b25e54--
 
