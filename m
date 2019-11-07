@@ -1,40 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iSgjl-0006fo-Tz
-	for mharc-grub-devel@gnu.org; Thu, 07 Nov 2019 07:18:06 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56211)
+	id 1iSkpw-0007ex-VN
+	for mharc-grub-devel@gnu.org; Thu, 07 Nov 2019 11:40:44 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43309)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iSgjf-0006fY-Rn
- for grub-devel@gnu.org; Thu, 07 Nov 2019 07:18:02 -0500
+ (envelope-from <leif.lindholm@linaro.org>) id 1iSkpt-0007Wl-0c
+ for grub-devel@gnu.org; Thu, 07 Nov 2019 11:40:42 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iSgjd-0003ox-9U
- for grub-devel@gnu.org; Thu, 07 Nov 2019 07:17:59 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:56683)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iSgjc-0003nW-U8
- for grub-devel@gnu.org; Thu, 07 Nov 2019 07:17:57 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54226 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1929835AbfKGLwi (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 7 Nov 2019 12:52:38 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 7 Nov 2019 12:52:35 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, dave@jikos.cz,
- mchang@suse.com, pmenzel@molgen.mpg.de, terrelln@fb.com
-Subject: Re: [PATCH] btrfs: disable zstd support for i386-pc
-Message-ID: <20191107115235.pxkvffcohbsho443@tomti.i.net-space.pl>
-References: <20191105091949.29559-1-mchang@suse.com>
- <CAEaD8JOP8haYS3_ZatzNNGwfvKbHRq08kM1MmX2h4oSAMO_Wtg@mail.gmail.com>
+ (envelope-from <leif.lindholm@linaro.org>) id 1iSkpr-0006vT-Oo
+ for grub-devel@gnu.org; Thu, 07 Nov 2019 11:40:40 -0500
+Received: from mail-wr1-x442.google.com ([2a00:1450:4864:20::442]:46001)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <leif.lindholm@linaro.org>)
+ id 1iSkpr-0006vD-Ga
+ for grub-devel@gnu.org; Thu, 07 Nov 2019 11:40:39 -0500
+Received: by mail-wr1-x442.google.com with SMTP id h3so3731940wrx.12
+ for <grub-devel@gnu.org>; Thu, 07 Nov 2019 08:40:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linaro.org; s=google;
+ h=date:from:to:cc:subject:message-id:references:mime-version
+ :content-disposition:in-reply-to:user-agent;
+ bh=XVHBn8KtUd7D+w8vUhe+Vyloj/Q7aSd3s3sBeQMW3xw=;
+ b=ti/J/dXsHVESKsa9lZz6uUfakEuFM2FumFJFQOx3ioCoHyTyF74LnmFLzPVehB08/W
+ eOfSEKYkWevjTnpRtRNU0ccaU2/VJBcMzEm0Ngm6sDGeLOk8H0lFXIsEkzrPt3xwUtQ1
+ 4ol+IYKKAIUUq+5HYkMS3XGDvCCI3ApzYPY+EDmoUnAPbIwGFKIOJJooY8lUOrQUYIs4
+ 8iYE5vs8uqyEFfAZezRqHF0tZuovc7j070JeWO+Bu2M2LeYigLhUN5N97fBS5saeyr/w
+ /MZszQCiQS+RurNRYjXAlQoRotJynFTUWsJXxyXnBTJD9WbH1M7Ldz4TdNbKan2TsyMT
+ qaMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+ :mime-version:content-disposition:in-reply-to:user-agent;
+ bh=XVHBn8KtUd7D+w8vUhe+Vyloj/Q7aSd3s3sBeQMW3xw=;
+ b=ExgFih2Upg25Wn5D/z9aSlfqHfcnLoc3Nav7yMEtshqRbf5ZCDc4nAh8BzNkQ0LQyx
+ XJ9REs3qjMPPxuMqQQRYNiytArBF9MxGZqJD3EFMcXaRrvUcoc70AhPyRxo/RDN/oD8P
+ ZWYeKBXI04hdvgmyIZDSFz6i6RUw/BT0WVGJN1+BXHSa2hpEGgWX/AwS4nucJpwxGJTr
+ SykTRIuVaH7/a/aLSMpQTns+iUQM34MK1Zavv68Xj5TobuhoDYIaPT+TjGTWbcn+gsRm
+ d3JjdeF/GVTUgSgxfB6Gp/Qyo6a9EwfDsDunpFb3gO9uiDxTNdV5pJlQSlOSjVwhIZ43
+ DfTQ==
+X-Gm-Message-State: APjAAAX4/IiuJ0OlaUnhpyhFg67vXmKttHgZReuPOSZbLiT+wRtRazg+
+ t247Ptpi996+RMK7trxMdJ4ijCqn/sI=
+X-Google-Smtp-Source: APXvYqy0F3rmJkcG5G+yrtDnk4PzH6gnvOusuy1p9CGr9mROvHJCGDlv7nZ5I2SkMuINkXBHtO7maA==
+X-Received: by 2002:adf:f80c:: with SMTP id s12mr3697413wrp.37.1573144837448; 
+ Thu, 07 Nov 2019 08:40:37 -0800 (PST)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+ [2a00:1098:0:86:1000:23:0:2])
+ by smtp.gmail.com with ESMTPSA id y189sm2196440wmb.13.2019.11.07.08.40.36
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 07 Nov 2019 08:40:36 -0800 (PST)
+Date: Thu, 7 Nov 2019 16:40:35 +0000
+From: Leif Lindholm <leif.lindholm@linaro.org>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Mark Salter <msalter@redhat.com>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH] arm64: make sure fdt has #address-cells and #size-cells
+ properties
+Message-ID: <20191107164035.GR16820@bivouac.eciton.net>
+References: <20191031103740.5400-1-javierm@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAEaD8JOP8haYS3_ZatzNNGwfvKbHRq08kM1MmX2h4oSAMO_Wtg@mail.gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 84.10.22.86
+In-Reply-To: <20191031103740.5400-1-javierm@redhat.com>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::442
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -46,163 +75,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Nov 2019 12:18:04 -0000
+X-List-Received-Date: Thu, 07 Nov 2019 16:40:43 -0000
 
-On Wed, Nov 06, 2019 at 11:15:04AM -0800, Vladimir 'phcoder' Serbinenko wrote:
-> Please don't do it this way. The right solution is to move it to separate
-> module and include zstd module when needed. Not everybody uses btrfs
-> embedded area. I recommend not to use it. Using mbr gap or BBP is the
-> recommended way.
+On Thu, Oct 31, 2019 at 11:37:40AM +0100, Javier Martinez Canillas wrote:
+> From: Mark Salter <msalter@redhat.com>
+> 
+> Recent upstream changes to kexec-tools relies on #address-cells
+> and #size-cells properties in the FDT. If grub2 needs to create
+> a chosen node, it is likely because firmware did not provide one.
+> In that case, set #address-cells and #size-cells properties to
+> make sure they exist.
 
-I will put the cat among the pigeons. Maybe we should finally stop
-pretending that the GRUB supports small MBR gaps. Otherwise we will
-be fighting with such issues endlessly.
+I assumed we fixed that in 347210a5d5ce
+("efi/fdt: Set address/size cells to 2 for empty tree")?
 
-Daniel
+If we didn't, I still think the fix should be in
+grub-core/loader/efi/fdt.c rather than here.
 
-> On Tue, 5 Nov 2019, 01:25 Michael Chang, <MChang@suse.com> wrote:
->
-> > The zstd support in btrfs has dependenciy to zstd module and core.img
-> > grows its size significantly to 75KB on my system. The resulted image
-> > cannot be installed into btrfs bootloader area in the size of 64KB and
-> > eventually fails with following message.
-> >
-> > /usr/sbin/grub-install: warning: your core.img is unusually large.  It
-> > won't fit in the embedding area.
-> > /usr/sbin/grub-install: error: filesystem `btrfs' doesn't support
-> > blocklists.
-> >
-> > The patch disabled the zstd support of btrfs in pc-bios platform to
-> > avoid the regression. The resulting size is 56KB, albeit a bit too close
-> > to the 64KB but works. This is simple workaround until a proper fix
-> > landed upstream.
-> >
-> > Signed-off-by: Michael Chang <mchang@suse.com>
-> > ---
-> >  grub-core/fs/btrfs.c | 18 ++++++++++++++++++
-> >  1 file changed, 18 insertions(+)
-> >
-> > diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> > index 48bd3d04a..8f98892d3 100644
-> > --- a/grub-core/fs/btrfs.c
-> > +++ b/grub-core/fs/btrfs.c
-> > @@ -17,6 +17,7 @@
-> >   *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> >   */
-> >
-> > +#ifndef GRUB_MACHINE_PCBIOS
-> >  /*
-> >   * Tell zstd to expose functions that aren't part of the stable API, which
-> >   * aren't safe to use when linking against a dynamic library. We vendor
-> > in a
-> > @@ -24,6 +25,7 @@
-> >   * functions to provide our own allocator, which uses grub_malloc(), to
-> > zstd.
-> >   */
-> >  #define ZSTD_STATIC_LINKING_ONLY
-> > +#endif
-> >
-> >  #include <grub/err.h>
-> >  #include <grub/file.h>
-> > @@ -35,7 +37,9 @@
-> >  #include <grub/lib/crc.h>
-> >  #include <grub/deflate.h>
-> >  #include <minilzo.h>
-> > +#ifndef GRUB_MACHINE_PCBIOS
-> >  #include <zstd.h>
-> > +#endif
-> >  #include <grub/i18n.h>
-> >  #include <grub/btrfs.h>
-> >  #include <grub/crypto.h>
-> > @@ -56,8 +60,10 @@ GRUB_MOD_LICENSE ("GPLv3+");
-> >  #define GRUB_BTRFS_LZO_BLOCK_MAX_CSIZE (GRUB_BTRFS_LZO_BLOCK_SIZE + \
-> >                                      (GRUB_BTRFS_LZO_BLOCK_SIZE / 16) + 64
-> > + 3)
-> >
-> > +#ifndef GRUB_MACHINE_PCBIOS
-> >  #define ZSTD_BTRFS_MAX_WINDOWLOG 17
-> >  #define ZSTD_BTRFS_MAX_INPUT     (1 << ZSTD_BTRFS_MAX_WINDOWLOG)
-> > +#endif
-> >
-> >  typedef grub_uint8_t grub_btrfs_checksum_t[0x20];
-> >  typedef grub_uint16_t grub_btrfs_uuid_t[8];
-> > @@ -229,7 +235,9 @@ struct grub_btrfs_extent_data
-> >  #define GRUB_BTRFS_COMPRESSION_NONE 0
-> >  #define GRUB_BTRFS_COMPRESSION_ZLIB 1
-> >  #define GRUB_BTRFS_COMPRESSION_LZO  2
-> > +#ifndef GRUB_MACHINE_PCBIOS
-> >  #define GRUB_BTRFS_COMPRESSION_ZSTD 3
-> > +#endif
-> >
-> >  #define GRUB_BTRFS_OBJECT_ID_CHUNK 0x100
-> >
-> > @@ -1229,6 +1237,7 @@ grub_btrfs_read_inode (struct grub_btrfs_data *data,
-> >    return grub_btrfs_read_logical (data, elemaddr, inode, sizeof (*inode),
-> > 0);
-> >  }
-> >
-> > +#ifndef GRUB_MACHINE_PCBIOS
-> >  static void *grub_zstd_malloc (void *state __attribute__((unused)),
-> > size_t size)
-> >  {
-> >    return grub_malloc (size);
-> > @@ -1318,6 +1327,7 @@ err:
-> >
-> >    return ret;
-> >  }
-> > +#endif
-> >
-> >  static grub_ssize_t
-> >  grub_btrfs_lzo_decompress(char *ibuf, grub_size_t isize, grub_off_t off,
-> > @@ -1494,8 +1504,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data
-> > *data,
-> >
-> >        if (data->extent->compression != GRUB_BTRFS_COMPRESSION_NONE
-> >           && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZLIB
-> > +#ifndef GRUB_MACHINE_PCBIOS
-> >           && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO
-> >           && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZSTD)
-> > +#else
-> > +         && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO)
-> > +#endif
-> >         {
-> >           grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-> >                       "compression type 0x%x not supported",
-> > @@ -1535,6 +1549,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
-> >                   != (grub_ssize_t) csize)
-> >                 return -1;
-> >             }
-> > +#ifndef GRUB_MACHINE_PCBIOS
-> >           else if (data->extent->compression ==
-> > GRUB_BTRFS_COMPRESSION_ZSTD)
-> >             {
-> >               if (grub_btrfs_zstd_decompress (data->extent->inl,
-> > data->extsize -
-> > @@ -1544,6 +1559,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
-> >                   != (grub_ssize_t) csize)
-> >                 return -1;
-> >             }
-> > +#endif
-> >           else
-> >             grub_memcpy (buf, data->extent->inl + extoff, csize);
-> >           break;
-> > @@ -1581,10 +1597,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data
-> > *data,
-> >                 ret = grub_btrfs_lzo_decompress (tmp, zsize, extoff
-> >                                     + grub_le_to_cpu64
-> > (data->extent->offset),
-> >                                     buf, csize);
-> > +#ifndef GRUB_MACHINE_PCBIOS
-> >               else if (data->extent->compression ==
-> > GRUB_BTRFS_COMPRESSION_ZSTD)
-> >                 ret = grub_btrfs_zstd_decompress (tmp, zsize, extoff
-> >                                     + grub_le_to_cpu64
-> > (data->extent->offset),
-> >                                     buf, csize);
-> > +#endif
-> >               else
-> >                 ret = -1;
-> >
-> > --
-> > 2.16.4
+/
+    Leif
+
+> Signed-off-by: Mark Salter <msalter@redhat.com>
+> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> ---
+> 
+>  grub-core/loader/arm64/linux.c | 16 +++++++++++++++-
+>  1 file changed, 15 insertions(+), 1 deletion(-)
+> 
+> diff --git grub-core/loader/arm64/linux.c grub-core/loader/arm64/linux.c
+> index ef3e9f9444c..24d73732d89 100644
+> --- grub-core/loader/arm64/linux.c
+> +++ grub-core/loader/arm64/linux.c
+> @@ -78,7 +78,21 @@ finalize_params_linux (void)
+>  
+>    node = grub_fdt_find_subnode (fdt, 0, "chosen");
+>    if (node < 0)
+> -    node = grub_fdt_add_subnode (fdt, 0, "chosen");
+> +    {
+> +      /*
+> +       * If we have to create a chosen node, Make sure we
+> +       * have #address-cells and #size-cells properties.
+> +       */
+> +      retval = grub_fdt_set_prop32(fdt, 0, "#address-cells", 2);
+> +      if (retval)
+> +        goto failure;
+> +
+> +      retval = grub_fdt_set_prop32(fdt, 0, "#size-cells", 2);
+> +      if (retval)
+> +        goto failure;
+> +
+> +      node = grub_fdt_add_subnode (fdt, 0, "chosen");
+> +    }
+>  
+>    if (node < 1)
+>      goto failure;
+> -- 
+> 2.21.0
+> 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
