@@ -1,81 +1,100 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iSbFt-0003w3-SK
-	for mharc-grub-devel@gnu.org; Thu, 07 Nov 2019 01:26:54 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36693)
- by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1iSbFq-0003vn-D8
- for grub-devel@gnu.org; Thu, 07 Nov 2019 01:26:51 -0500
+	id 1iSbNL-0005C3-Db
+	for mharc-grub-devel@gnu.org; Thu, 07 Nov 2019 01:34:35 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37962)
+ by lists.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <MChang@suse.com>) id 1iSbNJ-0005Bq-AA
+ for grub-devel@gnu.org; Thu, 07 Nov 2019 01:34:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1iSbFo-0002wp-MP
- for grub-devel@gnu.org; Thu, 07 Nov 2019 01:26:50 -0500
-Received: from out3-smtp.messagingengine.com ([66.111.4.27]:52777)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1iSbFn-0002w1-V1
- for grub-devel@gnu.org; Thu, 07 Nov 2019 01:26:48 -0500
-Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.nyi.internal (Postfix) with ESMTP id 31BBF21ADD;
- Thu,  7 Nov 2019 01:26:47 -0500 (EST)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute1.internal (MEProxy); Thu, 07 Nov 2019 01:26:47 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=GSGCIkoFdaUcPVRd29SGn3BGil1
- +yH8TzzJZvOuQY+8=; b=RQhEhWdB/BUVXQSdksjr+v45UobYhbJwgRThqGFiVcj
- lFuI8DIoHqVfwS8hQPUyljyVIdw2329s3ne5YvPWyvKUeXUM6KLaqt18G5yh4MOW
- Z991wpEBSCuV5WqT332+gd71WEPFxo2ThfgU7Olmsakf71vUH1Kc1Pln5Rd2b21D
- PwEEzJZazCJ4Pw/ALm3My09yjzR7AzyK7yg9NbUX1Mm/6N0Djr1xfdGewl9fXfFv
- zkLXiaPlt6HeKG4VeIq1NxWR3VRvKkcFaTwdu1Sfz61uSzy84+vtCUtD9DnibO3+
- cwL6aoMBwUEimU4jgT1/8pEiHmunhn4C9FJQEL3SVZg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=GSGCIk
- oFdaUcPVRd29SGn3BGil1+yH8TzzJZvOuQY+8=; b=aXcxL1mfRn3t3bQgE8o/30
- 8eyeVlX+M2q0imhMh7M/nC+vTGDY/LFokooTc8iPpWKyzpLqowyu1AVpj1VOm7Kl
- fuE2zvMcW6T2kHT+/JHg1S9x58qVsWnJ2mOC3yxHq5gQC4aN7lj1spMrwmJTKU0E
- Wwx5JTTT8mV+LXLL/bzlsyPRWWh9TFevK9PgCPRCMspYJByRrukeKkqvpzz4lxEL
- ldLJOrH2/zDsdYOXMw94cfU6eF7sp3UbHKuVSx4OhVN/45al993cqPOLUQfOny/3
- IA2RrOIyl99YrwJUhe1K6ts3912H2GBLXGpemV9ZAYDv3mX3xb86V5ntBWnPm3cA
- ==
-X-ME-Sender: <xms:JrnDXUyAsIiCbmOfOsU35xv7n-T8nZnolISwvlI7X_PjE8wV5xtJsA>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedruddukedgleeiucetufdoteggodetrfdotf
- fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
- uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
- tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucfkphepjeejrdduke
- efrdduiedvrdduvdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimhen
- ucevlhhushhtvghrufhiiigvpedt
-X-ME-Proxy: <xmx:JrnDXUnVJbZ1CzGCbb8-x0wIbRu_endjescGt_95tquT-XnrtX-InA>
- <xmx:JrnDXZFvBoimLDnLVd7DXhDySMQEp3I43dquoS1EaaxMYcG_NA-6ow>
- <xmx:JrnDXUVmOSOywSExcqcnXqrqjaAzgicVzFRgDnwygZuSL9quKlgf_g>
- <xmx:J7nDXSQHjqwG2hu1d9A189_PL7qsiEoVPZkyzI1c0iREWkGyu7-4iw>
-Received: from NSJAIL (x4db7a20c.dyn.telefonica.de [77.183.162.12])
- by mail.messagingengine.com (Postfix) with ESMTPA id 644E93060057;
- Thu,  7 Nov 2019 01:26:45 -0500 (EST)
-Received: from localhost (10.192.0.11 [10.192.0.11])
- by NSJAIL (OpenSMTPD) with ESMTPSA id 0fbb3eb2
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Thu, 7 Nov 2019 06:26:43 +0000 (UTC)
-Date: Thu, 7 Nov 2019 07:26:43 +0100
-From: Patrick Steinhardt <ps@pks.im>
+ (envelope-from <MChang@suse.com>) id 1iSbNG-00032M-IE
+ for grub-devel@gnu.org; Thu, 07 Nov 2019 01:34:31 -0500
+Received: from m4a0039g.houston.softwaregrp.com ([15.124.2.85]:44956)
+ by eggs.gnu.org with esmtp (Exim 4.71)
+ (envelope-from <MChang@suse.com>) id 1iSbNG-000313-4Q
+ for grub-devel@gnu.org; Thu, 07 Nov 2019 01:34:30 -0500
+Received: FROM m4a0039g.houston.softwaregrp.com (15.120.17.146) BY
+ m4a0039g.houston.softwaregrp.com WITH ESMTP FOR grub-devel@gnu.org;
+ Thu,  7 Nov 2019 06:33:21 +0000
+Received: from M4W0335.microfocus.com (2002:f78:1193::f78:1193) by
+ M4W0334.microfocus.com (2002:f78:1192::f78:1192) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
+ 15.1.1591.10; Thu, 7 Nov 2019 06:34:14 +0000
+Received: from NAM02-SN1-obe.outbound.protection.outlook.com (15.124.8.10) by
+ M4W0335.microfocus.com (15.120.17.147) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
+ 15.1.1591.10 via Frontend Transport; Thu, 7 Nov 2019 06:34:14 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=Equp6SUHDMugbSgPjJxTaPu2Z3unExuZlIWa8X3Ck8M8wvO5RZparzq9xdnpfokglWd2saoVkYGkAVh1K8U/xf3dQN/pNfER2U6zSG9xaS4kT5TKl0qm+0GG/b/DuN+vmg/MBvnvdzNEFSFcKhQTXOJ6llQoMB9EL2+KA8Schg46fAPu8vQBdzc1eaU98/w9mAc9aXsLZYuboebvtvsyuCnB0gp6+Sz/9QPjDxrd2jCU8w66cmdjh5D+mMqQ5MQ1iK2OCIzj80Czm5gTK+9e23/x1siI/KhP7yiDdwneVQ1Irxs3jCal+CzfQf/Bo1VoDUqEpycPjV7XScn/EV6HvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wUheOCS0SrZ8zgzJbXqOtxcswVUhpr0Dhv+63AxYsQs=;
+ b=A5GobyGIPO0Tkkw+mV0Csl/FD6cv20a/KpyqAadDdIj8BtuXelqj/dS0IKujAxJrC64yi0O2ARLxHzWBKuGG4V+oq5JIB0R4dQnGTXVTVUUka535Fp90UcRToP5retc5A9kgMH9xxUP3MrmvvKoK2NjGel26z3icpyBec7zpIF/Nr9nY3yDGRtaE8Sb6RIPB8UJt4hn42mQVcZChukFg+i+TaBHhV85gAhbyaL3wU+b61lOG3yI305A20BcPoPhoZnb/+aOe5UPqeaMAQ1cEpDdEjqdjidF3Wex7fTIL+9npOLdU4Zh9bFVU3YZemzI8778aRnY37RiMUGA21Z90dA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+Received: from BY5PR18MB3122.namprd18.prod.outlook.com (10.255.139.11) by
+ BY5PR18MB3204.namprd18.prod.outlook.com (10.255.137.151) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.2408.24; Thu, 7 Nov 2019 06:34:14 +0000
+Received: from BY5PR18MB3122.namprd18.prod.outlook.com
+ ([fe80::297d:fc41:ae2a:13d9]) by BY5PR18MB3122.namprd18.prod.outlook.com
+ ([fe80::297d:fc41:ae2a:13d9%5]) with mapi id 15.20.2408.025; Thu, 7 Nov 2019
+ 06:34:13 +0000
+From: Michael Chang <MChang@suse.com>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Max Tottenham <mtottenh@akamai.com>, Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH v2 2/6] json: Implement wrapping interface
-Message-ID: <20191107062643.GA2544@ncase>
-References: <20191105125438.GA20442@lon-lp55b.london.corp.akamai.com>
- <20191105131213.GA177916@ncase>
- <20191106115319.wx2qowxk22xo4zot@tomti.i.net-space.pl>
- <20191106145752.GE20442@lon-lp55b.london.corp.akamai.com>
- <20191106202052.GA93095@ncase>
- <20191107025130.GA64831@lon-mpk47.lan>
+Subject: Re: [PATCH] btrfs: disable zstd support for i386-pc
+Thread-Topic: [PATCH] btrfs: disable zstd support for i386-pc
+Thread-Index: AQHVk7oyIbCUx3tbMUWvt7qXiTPxAKd+F0oAgAEr9gA=
+Date: Thu, 7 Nov 2019 06:34:13 +0000
+Message-ID: <20191107063406.GB4084@mazu>
+References: <20191105091949.29559-1-mchang@suse.com>
+ <20191106124030.GB9344@twin.jikos.cz>
+In-Reply-To: <20191106124030.GB9344@twin.jikos.cz>
+Accept-Language: zh-TW, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-clientproxiedby: HK0PR03CA0109.apcprd03.prod.outlook.com
+ (2603:1096:203:b0::25) To BY5PR18MB3122.namprd18.prod.outlook.com
+ (2603:10b6:a03:1af::11)
+authentication-results: spf=none (sender IP is )
+ smtp.mailfrom=MChang@suse.com; 
+x-ms-exchange-messagesentrepresentingtype: 1
+x-originating-ip: [60.251.47.116]
+x-ms-publictraffictype: Email
+x-ms-office365-filtering-correlation-id: e64c7470-1824-4208-d536-08d7634c8163
+x-ms-traffictypediagnostic: BY5PR18MB3204:
+x-ms-exchange-purlcount: 1
+x-ms-exchange-transport-forked: True
+x-microsoft-antispam-prvs: <BY5PR18MB320457362BBAB5A9116BB995AB780@BY5PR18MB3204.namprd18.prod.outlook.com>
+x-ms-oob-tlc-oobclassifiers: OLM:9508;
+x-forefront-prvs: 0214EB3F68
+x-forefront-antispam-report: SFV:NSPM;
+ SFS:(10019020)(4636009)(7916004)(346002)(136003)(396003)(39860400002)(376002)(366004)(189003)(199004)(52116002)(8676002)(5660300002)(6512007)(99286004)(476003)(81156014)(66066001)(64756008)(66556008)(66476007)(26005)(6306002)(9686003)(66946007)(81166006)(66446008)(1076003)(386003)(229853002)(6506007)(11346002)(2906002)(76176011)(486006)(33716001)(186003)(6246003)(446003)(33656002)(102836004)(966005)(80792005)(6436002)(478600001)(6486002)(256004)(14444005)(14454004)(316002)(8936002)(86362001)(55236004)(6116002)(305945005)(6916009)(7736002)(71190400001)(3846002)(71200400001)(45080400002)(25786009);
+ DIR:OUT; SFP:1102; SCL:1; SRVR:BY5PR18MB3204;
+ H:BY5PR18MB3122.namprd18.prod.outlook.com; FPR:; SPF:None; LANG:en;
+ PTR:InfoNoRecords; MX:1; A:1; 
+received-spf: None (protection.outlook.com: suse.com does not designate
+ permitted sender hosts)
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam: BCL:0;
+x-microsoft-antispam-message-info: KAzpv1Bw8h0fWTvyC32KzJvaEHqjh17usfimhpB5hUqiZp2hBPLB8a+2FGNWxKmbiOlQ4w2wKcUY5MEfUIARBhZqUuJDoS5VqUXDraOqV7TNiqf7OhZwmCigaL6Lk5OgnEJlO4M2f5cgFTOQy0cJ+vzdXkQAwRM487ixJNUoEMJc+UaB/QneIfOZzJQGbGGUHvrJZU0S9nGyrXq5L6LOA1H8zv11hFUD7WMlBmkxOiq597q8jq30sP4mKNuniuBWyblSo4EKwToDX0tath8YsC7UMfijvCtpW2AIVOcKY8Hb+zidB0ci7X1XrTsFBJvnUIjl5hFP1E3Ak86N2XKBflVlk4aN4l7z3c5ke9iYIOcdxLSmCMX//X+YJ2jYWwAkh1/zNaokeq5TsozeUbSLkNLXIjSuFPKFCOr2vmfZjA8lbipD5MCnLkG2lYSxbgC0Qd3kT1pxN18lYLK7RJClbWkniGTl1I+91k4NzpAudj4=
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <5BD5D262DCE182439B95EC8FFCC69B8F@namprd18.prod.outlook.com>
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="0F1p//8PRICkK4MW"
-Content-Disposition: inline
-In-Reply-To: <20191107025130.GA64831@lon-mpk47.lan>
+X-MS-Exchange-CrossTenant-Network-Message-Id: e64c7470-1824-4208-d536-08d7634c8163
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Nov 2019 06:34:13.8010 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 856b813c-16e5-49a5-85ec-6f081e13b527
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 4q3Hv86YDVmye7z9PPeUwHlxajNj1SqTjNq7Tr5RotwX4xdD6Wom3q9kImbpImE+
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3204
+X-OriginatorOrg: suse.com
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 66.111.4.27
+X-Received-From: 15.124.2.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -87,117 +106,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Nov 2019 06:26:51 -0000
+X-List-Received-Date: Thu, 07 Nov 2019 06:34:34 -0000
 
-
---0F1p//8PRICkK4MW
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Thu, Nov 07, 2019 at 02:51:30AM +0000, Max Tottenham via Grub-devel wrot=
-e:
-> On 11/06, Patrick Steinhardt wrote:
-> > On Wed, Nov 06, 2019 at 02:57:52PM +0000, Max Tottenham wrote:
-> > > I had one more comment about this patch which I forgot to send
-> > > last time:
-> > >=20
-> > > +struct grub_json
-> > > +{
-> > > +  void *tokens;
-> > > +  char *string;
-> > > +  grub_size_t idx;
-> > > +};
-> > > +typedef struct grub_json grub_json_t;
-> > >=20
-> > >=20
-> > > Why is tokens declared as void* rather than jsmntok_t* ? There are a =
-bunch of
-> > > casts back to jsmntok_t * as part of your wrapper.
-> > >=20
-> > > Is the idea to attempt to provide a separation between grub_json_* an=
-d jsmn (to
-> > > allow other libraries to implement the JSON module?).  Or is there so=
-me sort of
-> > > pointer arithmetic I'm missing that requires the use of void*?
-> > >=20
-> > > If it's the former, why don't we just do:
-> > >=20
-> > >   typedef jsmntok_t grub_json_tok_t;
-> > >   struct grub_json
-> > >   {
-> > >     grub_json_tok_t *tokens;
-> > >     char *string;
-> > >     grub_size_t idx;
-> > >   };
-> > >   typedef struct grub_json grub_json_t;
-> > >=20
-> > >=20
-> > > For now and worry about other libraries later?
+On Wed, Nov 06, 2019 at 01:40:30PM +0100, David Sterba wrote:
+> On Tue, Nov 05, 2019 at 09:19:59AM +0000, Michael Chang wrote:
+> > The zstd support in btrfs has dependenciy to zstd module and core.img
+> > grows its size significantly to 75KB on my system. The resulted image
+> > cannot be installed into btrfs bootloader area in the size of 64KB and
+> > eventually fails with following message.
 > >=20
-> > The reason is that we'd have to include "jsmn.h" in
-> > "include/grub/json.h" to make `jsmntok_t` available. I definitely
-> > want to avoid this in order to not leak any decls from jsmn into
-> > users of "json.h" and to be able to have "jsmn.h" live in
-> > "grub-core/lib/json". It's also not possible to have a forward
-> > declaration here due to how `jsmntok_t` is declared.
+> > /usr/sbin/grub-install: warning: your core.img is unusually large.  It
+> > won't fit in the embedding area.
+> > /usr/sbin/grub-install: error: filesystem `btrfs' doesn't support
+> > blocklists.
 > >=20
-> > Patrick
+> > The patch disabled the zstd support of btrfs in pc-bios platform to
+> > avoid the regression. The resulting size is 56KB, albeit a bit too clos=
+e
+> > to the 64KB but works. This is simple workaround until a proper fix
+> > landed upstream.
 >=20
->=20
-> In which case, looking again at this patchset - grub_json_t
-> is always used as an opaque value by consumers of json.h .
->=20
-> Why not put a forward declaration of grub_json_t in include/grub/json.h,
-> and stick the implementation in grub-core/lib/json.c :
->=20
->   include/grub/json.h:
->=20
->     typedef struct grub_json_t grub_json_t;
->  =20
->   grub-core/lib/json.c:
->   ...
->   #include <grub/json.h>
->   #include "jsmn.h"
->   ...
->   struct grub_json_t {
->         jsmntok_t* tokens;
->         ...
->   };
->=20
->=20
-> Unless there is something I'm missing doesn't the above achieve the
-> desired result?=20
+> So combination zstd+btrfs+i386-pc never worked?
 
-If we'd do that, all calls to `grub_json_get{child,value}` would
-have to return a dynamically allocated `grub_json_t` structure as
-the storage size of `grub_json_t` would not be known at compile
-time and thus cannot be allocated on the caller's stack. Right
-now, the caller can just declare the structure on-stack and have
-the interface fill up these structures for him, without any need
-for dynamic memory allocation.
+It works for mbr gap, however we used to encounter some system shipped
+by Microsoft Windows still having its mbr gap aligned to cylinder
+boundary, which is usually 63 sectors. Therefore we could only fallback
+to btrfs bootloader area if mbr gap is found to be too small and now
+that the solution is no longer appropriate.
 
-Patrick
+> Removing support for
+> zstd could lead to unbootable system, but if that has never worked
+> before it'd be ok to make the build conditional.
 
---0F1p//8PRICkK4MW
-Content-Type: application/pgp-signature; name="signature.asc"
+So far didn't have the request to enable btrfs zstd compression for the
+root filesystem. But with new grub supporting it, the request might come
+up in the future and hope we could have solution for i386-pc at that
+time.
 
------BEGIN PGP SIGNATURE-----
+>=20
+> Looking at zstd code, does not seem to be easy to squeeze the asm to
+> something like 64-56=3D8K.
 
-iQIzBAABCAAdFiEEtmscHsieVjl9VyNUEXxntp6r8SwFAl3DuSEACgkQEXxntp6r
-8SykCRAApH03bdmnnr05GMa+VIpYcjrenbVs3RVVeoHQI9E4irk4L8yrh917Vtdr
-ws3WEO3ziVwPSDSMFliM+p1RlSkl8TVf9dwVidlY4V253M9EECbjVWqYYgEQPPyr
-2z19CEAzEl3RlgIJtjpAXl6Fb+VeW0tAzFfpXWV8m8IQQKZ32FCTLcbxcIdsKNF/
-lQBbN4CmmplhQDvMjs0X9X1UbvAiKaBMul6eMXXWdFTo7H187+/6lr09TR3LpYYT
-Y6RlVLbFjjp9fJ1MonAGgXIU0vYoTLHDWsIjM7PctJjaIoItNO4DoGNi5/KI4bpY
-CW52cNUTCftON/JSgPLP13POr/+chLcGaK5KBS1ZJROtcwUKfNNyCmo/CJ5CE2kY
-NZg6SX1QZgflC49esqF4acDc6Gg9arJDRcCuUBEc1Q2a/xEpj6RSYMlcynr5G6hY
-l+lb+WM5KwKK6meU4jERzOnwxDdAeR47dEdlk8UsMA5u80vQvPknseBhky1sWF6I
-czYi5P5wPXHir1DSreHkjn2g8SZ2gf8+ZKFzMgAQYtCZTCT34gw3XRWFZuCXTB7f
-iP2vkWv+9eeiy1vPuR34E9XNA5eGlSMt5X5425C5HhS3S9ioRuPRGsHsM8cfvtmW
-9zCziHBRZVYQCECs3t97bpaKW18XNyyHgqPOsxnBbIbq1obJnCw=
-=I8s8
------END PGP SIGNATURE-----
+Another solution from Vladmir is making the zstd support a separate
+module and loading on demand. I personally think it is better than
+reducing the size as the same situation could still come up in the
+future.
 
---0F1p//8PRICkK4MW--
+Thanks,
+Michael
+
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
