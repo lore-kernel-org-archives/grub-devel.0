@@ -1,101 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iSdUn-0000zv-LD
-	for mharc-grub-devel@gnu.org; Thu, 07 Nov 2019 03:50:25 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52571)
+	id 1iSgjl-0006fo-Tz
+	for mharc-grub-devel@gnu.org; Thu, 07 Nov 2019 07:18:06 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56211)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <MChang@suse.com>) id 1iSdUj-0000wo-CF
- for grub-devel@gnu.org; Thu, 07 Nov 2019 03:50:23 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1iSgjf-0006fY-Rn
+ for grub-devel@gnu.org; Thu, 07 Nov 2019 07:18:02 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1iSdUe-0007DZ-5M
- for grub-devel@gnu.org; Thu, 07 Nov 2019 03:50:17 -0500
-Received: from m9a0002g.houston.softwaregrp.com ([15.124.64.67]:39390)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1iSdUd-00076r-UD
- for grub-devel@gnu.org; Thu, 07 Nov 2019 03:50:16 -0500
-Received: FROM m9a0002g.houston.softwaregrp.com (15.121.0.190) BY
- m9a0002g.houston.softwaregrp.com WITH ESMTP; 
- Thu,  7 Nov 2019 08:49:36 +0000
-Received: from M4W0334.microfocus.com (2002:f78:1192::f78:1192) by
- M9W0067.microfocus.com (2002:f79:be::f79:be) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10; Thu, 7 Nov 2019 08:48:01 +0000
-Received: from NAM04-BN3-obe.outbound.protection.outlook.com (15.124.8.10) by
- M4W0334.microfocus.com (15.120.17.146) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10 via Frontend Transport; Thu, 7 Nov 2019 08:48:01 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=AGpFs7GtScgeo4MkqZ9294DaRSPHMpUtzO/pJsK8dWrFfT0RgEuBHDbsm5MWu6J+jIbDscnEyKWPpZuUw+8CfYUilcOK/ER3u5CIO02SSvpF8+PGOIUiaVSjC7viGHcVdEliZkqCPnA5lsCjtF8+xl50kDVIcb/Aaa7LEWY267BjSaSeNPUcmggo9pcJ5I1bK9NLqovyBrp1Ks0R4o6yg5zYR2+TIF2/AsQmXINCPqcDASDST8E1ve8ZCJXTaumt3ukimHjt9vnX6bVjy37mmAkLWN1KwTWGW1aNEGrF3xqnfq+IGHAmI65n7KBb+m1a4D0BSwSa+vHExz9OMVwWjg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=15vjV591rPV+SadOVTGqcgigRh5vrgo9aYQfetTyrB0=;
- b=eJDZbhhycytjxbFewi7oSeh1qphyPjQk9cKk+whxfEdRePmJa6eod7oLo6LXZuoVfIDIiEG3U9GSFfQoJn1iwsTZzFovd7NGNvmsOPfRGAiJmqP8a1W7fmGoVGbJ9wmCknoeT4/GzHGl68aEYH0gbH8GUoqORBBJdFNIw+2LjgbRSQY6sPzJGuyPTIf9USb3FPu15B9LnGcVinS/L2Qw5BZZG8R+T8rYMkAw0FOtLf7JwFgkpYn98xCI530yAwAxOGtoq7bwXVKqfGKlQaBFrwaySclMbZFB2xRCSinXH/YaU5lxvziaH8wv6BmlquXilvGbHzVYMg2zGawkT39ZsQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Received: from BY5PR18MB3122.namprd18.prod.outlook.com (10.255.139.11) by
- BY5PR18MB3363.namprd18.prod.outlook.com (10.255.139.24) with Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2430.22; Thu, 7 Nov 2019 08:48:00 +0000
-Received: from BY5PR18MB3122.namprd18.prod.outlook.com
- ([fe80::297d:fc41:ae2a:13d9]) by BY5PR18MB3122.namprd18.prod.outlook.com
- ([fe80::297d:fc41:ae2a:13d9%5]) with mapi id 15.20.2408.025; Thu, 7 Nov 2019
- 08:48:00 +0000
-From: Michael Chang <MChang@suse.com>
-To: Javier Martinez Canillas <javierm@redhat.com>
-CC: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] Warn the user to edit environment block by grub-editenv
-Thread-Topic: [PATCH] Warn the user to edit environment block by grub-editenv
-Thread-Index: AQHVk7o/DZpXh2WWoUSPNcKt1QLWkqd8dpsAgALyBoA=
-Date: Thu, 7 Nov 2019 08:48:00 +0000
-Message-ID: <20191107084753.GD4084@mazu>
-References: <20191105092010.29652-1-mchang@suse.com>
- <f2a0fd47-3603-ebf7-e618-559414d99d92@redhat.com>
-In-Reply-To: <f2a0fd47-3603-ebf7-e618-559414d99d92@redhat.com>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-clientproxiedby: HK0PR01CA0072.apcprd01.prod.exchangelabs.com
- (2603:1096:203:a6::36) To BY5PR18MB3122.namprd18.prod.outlook.com
- (2603:10b6:a03:1af::11)
-authentication-results: spf=none (sender IP is )
- smtp.mailfrom=MChang@suse.com; 
-x-ms-exchange-messagesentrepresentingtype: 1
-x-originating-ip: [60.251.47.116]
-x-ms-publictraffictype: Email
-x-ms-office365-filtering-correlation-id: 2a12de7c-baa5-4c8b-8615-08d7635f319e
-x-ms-traffictypediagnostic: BY5PR18MB3363:
-x-ms-exchange-purlcount: 1
-x-ms-exchange-transport-forked: True
-x-microsoft-antispam-prvs: <BY5PR18MB3363AB95AAF2DDED1B4387B1AB780@BY5PR18MB3363.namprd18.prod.outlook.com>
-x-ms-oob-tlc-oobclassifiers: OLM:8882;
-x-forefront-prvs: 0214EB3F68
-x-forefront-antispam-report: SFV:NSPM;
- SFS:(10019020)(4636009)(7916004)(396003)(346002)(366004)(39860400002)(376002)(136003)(199004)(189003)(305945005)(66556008)(7736002)(80792005)(86362001)(81166006)(316002)(6486002)(76176011)(33656002)(52116002)(1076003)(8676002)(66066001)(99286004)(6246003)(64756008)(4326008)(6116002)(3846002)(9686003)(6512007)(81156014)(8936002)(6916009)(6436002)(66446008)(6306002)(2906002)(229853002)(446003)(11346002)(486006)(5660300002)(476003)(66476007)(14454004)(102836004)(55236004)(71190400001)(256004)(14444005)(26005)(66946007)(186003)(386003)(6506007)(53546011)(33716001)(966005)(71200400001)(25786009)(478600001);
- DIR:OUT; SFP:1102; SCL:1; SRVR:BY5PR18MB3363;
- H:BY5PR18MB3122.namprd18.prod.outlook.com; FPR:; SPF:None; LANG:en;
- PTR:InfoNoRecords; A:1; MX:1; 
-received-spf: None (protection.outlook.com: suse.com does not designate
- permitted sender hosts)
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam: BCL:0;
-x-microsoft-antispam-message-info: u3xfeC/duq6lgkELQcU6EgPDXdzGiJSN8PLiU6qD+e1xwGybr3qcvmJYz+rnnWv/vMBy2elkltBOCSlES+K8MRBWKwwg60xkn7LhW6hba66vsFSlC40HkpTQeHEl7ao4k6daeLcpKjh7wkq4LzMUCeivb1pA7ke8p0fK7IjMcEffKROHNOWI27LlmjUgmdsBtvS5stPWTBFGhHzolot/SRd29IHei9riifQr/Kze6Q0tGj+5GUxIw1ioxEjV0v8MLVfW5mHgVwBvgawI6KrlGdtP5MQebp0JjfkIoOIQOz76mJvLTunI69krofkOlEwW6+3vPoytL9LmG23dMUChsP/47a+J8cAYCzr3mxbQmabsfvu3g6ADXFsDRTcs4O8sXNIeYRgwxJQEli/vZ3wnrYQmIBsRMWZYhx1slXrDKZjIZ3CuJKDpcDtrzVmGJb7P2Q5OZ8BGbWf0kQAoMcddf4MMG9+8T5VJGVjhBHi9uoI=
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <53E9691E62B115468E1CDE59D921035E@namprd18.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
+ (envelope-from <dkiper@net-space.pl>) id 1iSgjd-0003ox-9U
+ for grub-devel@gnu.org; Thu, 07 Nov 2019 07:17:59 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:56683)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iSgjc-0003nW-U8
+ for grub-devel@gnu.org; Thu, 07 Nov 2019 07:17:57 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54226 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1929835AbfKGLwi (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 7 Nov 2019 12:52:38 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 7 Nov 2019 12:52:35 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, dave@jikos.cz,
+ mchang@suse.com, pmenzel@molgen.mpg.de, terrelln@fb.com
+Subject: Re: [PATCH] btrfs: disable zstd support for i386-pc
+Message-ID: <20191107115235.pxkvffcohbsho443@tomti.i.net-space.pl>
+References: <20191105091949.29559-1-mchang@suse.com>
+ <CAEaD8JOP8haYS3_ZatzNNGwfvKbHRq08kM1MmX2h4oSAMO_Wtg@mail.gmail.com>
 MIME-Version: 1.0
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2a12de7c-baa5-4c8b-8615-08d7635f319e
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Nov 2019 08:48:00.5757 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 856b813c-16e5-49a5-85ec-6f081e13b527
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 1YjppZNQtQRsJqeJaC2AC9259LCwkXNp3akvd5/7q669Y6XN39L7my2X2BwVurWl
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3363
-X-OriginatorOrg: suse.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAEaD8JOP8haYS3_ZatzNNGwfvKbHRq08kM1MmX2h4oSAMO_Wtg@mail.gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 15.124.64.67
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -107,68 +46,163 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 Nov 2019 08:50:23 -0000
+X-List-Received-Date: Thu, 07 Nov 2019 12:18:04 -0000
 
-On Tue, Nov 05, 2019 at 12:49:08PM +0100, Javier Martinez Canillas wrote:
-> Hello Michael,
->=20
-> On 11/5/19 10:20 AM, Michael Chang wrote:
-> > The environment block is a preallocated 1024-byte file serves as persis=
-tent
-> > storage for environment variables. It has its own format which is sensi=
-tive to
-> > corruption if using editor doesn't know how to process it. Besides the =
-editor
-> > may inadvertantly change size allocation that could have it sparse the
-> > filesystem which could lead to unexpected outcome.
+On Wed, Nov 06, 2019 at 11:15:04AM -0800, Vladimir 'phcoder' Serbinenko wrote:
+> Please don't do it this way. The right solution is to move it to separate
+> module and include zstd module when needed. Not everybody uses btrfs
+> embedded area. I recommend not to use it. Using mbr gap or BBP is the
+> recommended way.
+
+I will put the cat among the pigeons. Maybe we should finally stop
+pretending that the GRUB supports small MBR gaps. Otherwise we will
+be fighting with such issues endlessly.
+
+Daniel
+
+> On Tue, 5 Nov 2019, 01:25 Michael Chang, <MChang@suse.com> wrote:
+>
+> > The zstd support in btrfs has dependenciy to zstd module and core.img
+> > grows its size significantly to 75KB on my system. The resulted image
+> > cannot be installed into btrfs bootloader area in the size of 64KB and
+> > eventually fails with following message.
 > >
->=20
-> Yes, we also get reports about this issue: https://bugzilla.redhat.com/sh=
-ow_bug.cgi?id=3D1625124
-> =20
-> > This patch adds message in grubenv file to warn the user from editing i=
-t by
-> > tools other than grub-editenv.
-> >=20
->=20
-> Agreed that users should be warned that the file should only be edited wi=
-th
-> the GRUB tools.
->=20
-> I also wonder if grub-editenv can't be made more robust and correct a gru=
-benv
-> file (i.e: filling the missing # characters / removing any extra # charac=
-ter)
-> if is found to be corrupted and not having the expected size.
-
-IMHO when people trying to read grubenv file they didn't expect the
-sanitization from happening, as that might be troublesome to describe
-problem if anyone wants to troubleshoot issue related to malformed
-grubenv which is just victim of filesystem corruption and like.
-
-I personally wouldn't mind if the function is provided as separate
-command and backup original file somewhere ..
-
->=20
+> > /usr/sbin/grub-install: warning: your core.img is unusually large.  It
+> > won't fit in the embedding area.
+> > /usr/sbin/grub-install: error: filesystem `btrfs' doesn't support
+> > blocklists.
+> >
+> > The patch disabled the zstd support of btrfs in pc-bios platform to
+> > avoid the regression. The resulting size is 56KB, albeit a bit too close
+> > to the 64KB but works. This is simple workaround until a proper fix
+> > landed upstream.
+> >
 > > Signed-off-by: Michael Chang <mchang@suse.com>
 > > ---
-> >  util/editenv.c | 12 +++++++++---
-> >  1 file changed, 9 insertions(+), 3 deletions(-)
-> >=20
->=20
-> The patch looks good to me.
->=20
-> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
-
-Thanks a lot for your feedback and review. :)
-
-Regards,
-Michael
-
->=20
-> Best regards,
-> --=20
-> Javier Martinez Canillas
-> Software Engineer - Desktop Hardware Enablement
-> Red Hat
+> >  grub-core/fs/btrfs.c | 18 ++++++++++++++++++
+> >  1 file changed, 18 insertions(+)
+> >
+> > diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
+> > index 48bd3d04a..8f98892d3 100644
+> > --- a/grub-core/fs/btrfs.c
+> > +++ b/grub-core/fs/btrfs.c
+> > @@ -17,6 +17,7 @@
+> >   *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> >   */
+> >
+> > +#ifndef GRUB_MACHINE_PCBIOS
+> >  /*
+> >   * Tell zstd to expose functions that aren't part of the stable API, which
+> >   * aren't safe to use when linking against a dynamic library. We vendor
+> > in a
+> > @@ -24,6 +25,7 @@
+> >   * functions to provide our own allocator, which uses grub_malloc(), to
+> > zstd.
+> >   */
+> >  #define ZSTD_STATIC_LINKING_ONLY
+> > +#endif
+> >
+> >  #include <grub/err.h>
+> >  #include <grub/file.h>
+> > @@ -35,7 +37,9 @@
+> >  #include <grub/lib/crc.h>
+> >  #include <grub/deflate.h>
+> >  #include <minilzo.h>
+> > +#ifndef GRUB_MACHINE_PCBIOS
+> >  #include <zstd.h>
+> > +#endif
+> >  #include <grub/i18n.h>
+> >  #include <grub/btrfs.h>
+> >  #include <grub/crypto.h>
+> > @@ -56,8 +60,10 @@ GRUB_MOD_LICENSE ("GPLv3+");
+> >  #define GRUB_BTRFS_LZO_BLOCK_MAX_CSIZE (GRUB_BTRFS_LZO_BLOCK_SIZE + \
+> >                                      (GRUB_BTRFS_LZO_BLOCK_SIZE / 16) + 64
+> > + 3)
+> >
+> > +#ifndef GRUB_MACHINE_PCBIOS
+> >  #define ZSTD_BTRFS_MAX_WINDOWLOG 17
+> >  #define ZSTD_BTRFS_MAX_INPUT     (1 << ZSTD_BTRFS_MAX_WINDOWLOG)
+> > +#endif
+> >
+> >  typedef grub_uint8_t grub_btrfs_checksum_t[0x20];
+> >  typedef grub_uint16_t grub_btrfs_uuid_t[8];
+> > @@ -229,7 +235,9 @@ struct grub_btrfs_extent_data
+> >  #define GRUB_BTRFS_COMPRESSION_NONE 0
+> >  #define GRUB_BTRFS_COMPRESSION_ZLIB 1
+> >  #define GRUB_BTRFS_COMPRESSION_LZO  2
+> > +#ifndef GRUB_MACHINE_PCBIOS
+> >  #define GRUB_BTRFS_COMPRESSION_ZSTD 3
+> > +#endif
+> >
+> >  #define GRUB_BTRFS_OBJECT_ID_CHUNK 0x100
+> >
+> > @@ -1229,6 +1237,7 @@ grub_btrfs_read_inode (struct grub_btrfs_data *data,
+> >    return grub_btrfs_read_logical (data, elemaddr, inode, sizeof (*inode),
+> > 0);
+> >  }
+> >
+> > +#ifndef GRUB_MACHINE_PCBIOS
+> >  static void *grub_zstd_malloc (void *state __attribute__((unused)),
+> > size_t size)
+> >  {
+> >    return grub_malloc (size);
+> > @@ -1318,6 +1327,7 @@ err:
+> >
+> >    return ret;
+> >  }
+> > +#endif
+> >
+> >  static grub_ssize_t
+> >  grub_btrfs_lzo_decompress(char *ibuf, grub_size_t isize, grub_off_t off,
+> > @@ -1494,8 +1504,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data
+> > *data,
+> >
+> >        if (data->extent->compression != GRUB_BTRFS_COMPRESSION_NONE
+> >           && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZLIB
+> > +#ifndef GRUB_MACHINE_PCBIOS
+> >           && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO
+> >           && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZSTD)
+> > +#else
+> > +         && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO)
+> > +#endif
+> >         {
+> >           grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
+> >                       "compression type 0x%x not supported",
+> > @@ -1535,6 +1549,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
+> >                   != (grub_ssize_t) csize)
+> >                 return -1;
+> >             }
+> > +#ifndef GRUB_MACHINE_PCBIOS
+> >           else if (data->extent->compression ==
+> > GRUB_BTRFS_COMPRESSION_ZSTD)
+> >             {
+> >               if (grub_btrfs_zstd_decompress (data->extent->inl,
+> > data->extsize -
+> > @@ -1544,6 +1559,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
+> >                   != (grub_ssize_t) csize)
+> >                 return -1;
+> >             }
+> > +#endif
+> >           else
+> >             grub_memcpy (buf, data->extent->inl + extoff, csize);
+> >           break;
+> > @@ -1581,10 +1597,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data
+> > *data,
+> >                 ret = grub_btrfs_lzo_decompress (tmp, zsize, extoff
+> >                                     + grub_le_to_cpu64
+> > (data->extent->offset),
+> >                                     buf, csize);
+> > +#ifndef GRUB_MACHINE_PCBIOS
+> >               else if (data->extent->compression ==
+> > GRUB_BTRFS_COMPRESSION_ZSTD)
+> >                 ret = grub_btrfs_zstd_decompress (tmp, zsize, extoff
+> >                                     + grub_le_to_cpu64
+> > (data->extent->offset),
+> >                                     buf, csize);
+> > +#endif
+> >               else
+> >                 ret = -1;
+> >
+> > --
+> > 2.16.4
 
