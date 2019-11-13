@@ -1,37 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iUqOj-0007yv-QN
-	for mharc-grub-devel@gnu.org; Wed, 13 Nov 2019 06:01:17 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55191)
+	id 1iUqdS-0003Rr-Vu
+	for mharc-grub-devel@gnu.org; Wed, 13 Nov 2019 06:16:31 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56746)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iUqOc-0007yd-Ul
- for grub-devel@gnu.org; Wed, 13 Nov 2019 06:01:16 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1iUqdQ-0003Rh-NG
+ for grub-devel@gnu.org; Wed, 13 Nov 2019 06:16:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iUqOb-0004vv-AM
- for grub-devel@gnu.org; Wed, 13 Nov 2019 06:01:10 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:40199)
+ (envelope-from <dkiper@net-space.pl>) id 1iUqdP-0004RO-Dd
+ for grub-devel@gnu.org; Wed, 13 Nov 2019 06:16:28 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:40232)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iUqOa-0004tG-Qx
- for grub-devel@gnu.org; Wed, 13 Nov 2019 06:01:09 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:36472 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iUqdP-0004QM-2V
+ for grub-devel@gnu.org; Wed, 13 Nov 2019 06:16:27 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:36504 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1926035AbfKMLAz (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 13 Nov 2019 12:00:55 +0100
+ id S1926035AbfKMLQT (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 13 Nov 2019 12:16:19 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 13 Nov 2019 12:00:50 +0100
+Date: Wed, 13 Nov 2019 12:16:17 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, dave@jikos.cz,
- mchang@suse.com, pmenzel@molgen.mpg.de, terrelln@fb.com
-Subject: Re: [PATCH] btrfs: disable zstd support for i386-pc
-Message-ID: <20191113110050.omph6xptgsc2ppe2@tomti.i.net-space.pl>
-References: <20191105091949.29559-1-mchang@suse.com>
- <CAEaD8JOP8haYS3_ZatzNNGwfvKbHRq08kM1MmX2h4oSAMO_Wtg@mail.gmail.com>
- <20191107115235.pxkvffcohbsho443@tomti.i.net-space.pl>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Max Tottenham <mtottenh@akamai.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH 2/6] jsmn: Add convenience functions
+Message-ID: <20191113111617.dufd7rruq74cmhm5@tomti.i.net-space.pl>
+References: <cover.1572717208.git.ps@pks.im>
+ <d734ff069484db2862b16e55d622a0d2a8243c02.1572717208.git.ps@pks.im>
+ <20191104102620.GA923@akamai.com> <20191104110053.GA2673@ncase>
+ <20191104174251.u2y7dtkj4rvg5zkt@tomti.i.net-space.pl>
+ <20191104185648.GA2540@ncase>
+ <20191106114458.a3452zya7p2nm3tt@tomti.i.net-space.pl>
+ <20191106130848.GA38529@ncase>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20191107115235.pxkvffcohbsho443@tomti.i.net-space.pl>
+In-Reply-To: <20191106130848.GA38529@ncase>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -47,166 +51,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Nov 2019 11:01:16 -0000
+X-List-Received-Date: Wed, 13 Nov 2019 11:16:30 -0000
 
-On Thu, Nov 07, 2019 at 12:52:35PM +0100, Daniel Kiper wrote:
-> On Wed, Nov 06, 2019 at 11:15:04AM -0800, Vladimir 'phcoder' Serbinenko wrote:
-> > Please don't do it this way. The right solution is to move it to separate
-> > module and include zstd module when needed. Not everybody uses btrfs
-> > embedded area. I recommend not to use it. Using mbr gap or BBP is the
-> > recommended way.
->
-> I will put the cat among the pigeons. Maybe we should finally stop
-> pretending that the GRUB supports small MBR gaps. Otherwise we will
-> be fighting with such issues endlessly.
-
-Bumping the thread... Nobody objects? Hmmm...
-
-> Daniel
->
-> > On Tue, 5 Nov 2019, 01:25 Michael Chang, <MChang@suse.com> wrote:
+On Wed, Nov 06, 2019 at 02:08:48PM +0100, Patrick Steinhardt wrote:
+> On Wed, Nov 06, 2019 at 12:44:58PM +0100, Daniel Kiper wrote:
+> > On Mon, Nov 04, 2019 at 07:56:48PM +0100, Patrick Steinhardt wrote:
+> > > On Mon, Nov 04, 2019 at 06:42:51PM +0100, Daniel Kiper wrote:
+> > > > On Mon, Nov 04, 2019 at 12:00:53PM +0100, Patrick Steinhardt wrote:
+> > > > > On Mon, Nov 04, 2019 at 10:26:21AM +0000, Max Tottenham wrote:
+> > > > > > On 11/02, Patrick Steinhardt wrote:
+> > > > > > > The newly added jsmn library is a really bare-bones library that
+> > > > > > > focusses on simplicity. Because of that, it is lacking some functions
+> > > > > > > for convenience to abstract away some of its inner workings and to make
+> > > > > > > code easier to read. As such, we're now adding some functions that are
+> > > > > > > going to be used by the LUKS2 implementation later on.
+> > > > > > >
+> > > > > > > Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> > > > > > > ---
+> > > > > > >  include/grub/jsmn.h | 108 ++++++++++++++++++++++++++++++++++++++++++++
+> > > > > > >  1 file changed, 108 insertions(+)
+> > > > > > >
+> > > > > >
+> > > > > > Would it not make sense to keep the additions in a separate header from
+> > > > > > the vendored upstream library? That way it'll likely be easier to pull
+> > > > > > in any updates.
+> > > > >
+> > > > > Yeah, I thought about that, too. I wasn't sure about where
+> > > > > "jsmn.h" and our own extension should live, though, which is why
+> > > > > I just bailed for now and waited on some feedback. I could
+> > > > > imagine two things:
+> > > > >
+> > > > >     - We create "include/grub/json.h" with an API that uses
+> > > > >       GRUB's coding style. It would thus work as a wrapper around
+> > > > >       the jsmn API and contain functions like "grub_json_parse",
+> > > > >       "grub_json_get_object" and also a struct "grub_json_t" that
+> > > > >       contains all things required to work with the parsed JSON
+> > > > >       object. The implementation would be contained in
+> > > > >       "gurb-core/lib/json.c" and use "grub-core/lib/jsmn.h",
+> > > > >       which would be the unmodified upstream library. This would
+> > > > >       allow us to swap out the JSON parser in the future more
+> > > > >       easily without breaking any users and also make the API
+> > > > >       feel less foreign.
+> > > > >
+> > > > >     - Or there is both a "include/grub/jsmn.h" and
+> > > > >       "include/grub/json.h", where the former one is the
+> > > > >       unmodified JSMN dependency and the latter one provides our
+> > > > >       own extended functions.
+> > > >
+> > > > I would like to see JSON functionality in a module. Good example is
+> > > > in commit 461f1d8af (zstd: Import upstream zstd-1.3.6). So, please
+> > > > create grub-core/lib/json and put jsmn.h there in unmodified form.
+> > > > Then create json.c and put all required module and convenience
+> > > > functions there. If you need some globally available stuff please
+> > > > put it into include/grub/json.h. Last but not least, I want to ask
+> > > > you to describe jsmn.h import steps in docs/grub-dev.texi. Good example
+> > > > is in commit 35b909062 (gnulib: Upgrade Gnulib and switch to bootstrap
+> > > > tool).
+> > >
+> > > Thanks a lot for your advice.
+> > >
+> > > Just to make sure we're on the same page about the globally
+> > > available stuff. I take you'd like to have "json.h" in
+> > > "include/grub/json.h", but "json.h" will need to include "jsmn.h"
+> > > with `#define JSMN_HEADER` in order to make struct and function
+> > > declarations available. I guess it's kind of backwards to have
+> > > headers in "include/" include headers from "grub-core/lib", but I
+> > > can't really see a way around it without either re-declaring the
+> > > same things as in "jsmn.h" or by creating a wrapping API around
+> > > "jsmn.h".
 > >
-> > > The zstd support in btrfs has dependenciy to zstd module and core.img
-> > > grows its size significantly to 75KB on my system. The resulted image
-> > > cannot be installed into btrfs bootloader area in the size of 64KB and
-> > > eventually fails with following message.
-> > >
-> > > /usr/sbin/grub-install: warning: your core.img is unusually large.  It
-> > > won't fit in the embedding area.
-> > > /usr/sbin/grub-install: error: filesystem `btrfs' doesn't support
-> > > blocklists.
-> > >
-> > > The patch disabled the zstd support of btrfs in pc-bios platform to
-> > > avoid the regression. The resulting size is 56KB, albeit a bit too close
-> > > to the 64KB but works. This is simple workaround until a proper fix
-> > > landed upstream.
-> > >
-> > > Signed-off-by: Michael Chang <mchang@suse.com>
-> > > ---
-> > >  grub-core/fs/btrfs.c | 18 ++++++++++++++++++
-> > >  1 file changed, 18 insertions(+)
-> > >
-> > > diff --git a/grub-core/fs/btrfs.c b/grub-core/fs/btrfs.c
-> > > index 48bd3d04a..8f98892d3 100644
-> > > --- a/grub-core/fs/btrfs.c
-> > > +++ b/grub-core/fs/btrfs.c
-> > > @@ -17,6 +17,7 @@
-> > >   *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-> > >   */
-> > >
-> > > +#ifndef GRUB_MACHINE_PCBIOS
-> > >  /*
-> > >   * Tell zstd to expose functions that aren't part of the stable API, which
-> > >   * aren't safe to use when linking against a dynamic library. We vendor
-> > > in a
-> > > @@ -24,6 +25,7 @@
-> > >   * functions to provide our own allocator, which uses grub_malloc(), to
-> > > zstd.
-> > >   */
-> > >  #define ZSTD_STATIC_LINKING_ONLY
-> > > +#endif
-> > >
-> > >  #include <grub/err.h>
-> > >  #include <grub/file.h>
-> > > @@ -35,7 +37,9 @@
-> > >  #include <grub/lib/crc.h>
-> > >  #include <grub/deflate.h>
-> > >  #include <minilzo.h>
-> > > +#ifndef GRUB_MACHINE_PCBIOS
-> > >  #include <zstd.h>
-> > > +#endif
-> > >  #include <grub/i18n.h>
-> > >  #include <grub/btrfs.h>
-> > >  #include <grub/crypto.h>
-> > > @@ -56,8 +60,10 @@ GRUB_MOD_LICENSE ("GPLv3+");
-> > >  #define GRUB_BTRFS_LZO_BLOCK_MAX_CSIZE (GRUB_BTRFS_LZO_BLOCK_SIZE + \
-> > >                                      (GRUB_BTRFS_LZO_BLOCK_SIZE / 16) + 64
-> > > + 3)
-> > >
-> > > +#ifndef GRUB_MACHINE_PCBIOS
-> > >  #define ZSTD_BTRFS_MAX_WINDOWLOG 17
-> > >  #define ZSTD_BTRFS_MAX_INPUT     (1 << ZSTD_BTRFS_MAX_WINDOWLOG)
-> > > +#endif
-> > >
-> > >  typedef grub_uint8_t grub_btrfs_checksum_t[0x20];
-> > >  typedef grub_uint16_t grub_btrfs_uuid_t[8];
-> > > @@ -229,7 +235,9 @@ struct grub_btrfs_extent_data
-> > >  #define GRUB_BTRFS_COMPRESSION_NONE 0
-> > >  #define GRUB_BTRFS_COMPRESSION_ZLIB 1
-> > >  #define GRUB_BTRFS_COMPRESSION_LZO  2
-> > > +#ifndef GRUB_MACHINE_PCBIOS
-> > >  #define GRUB_BTRFS_COMPRESSION_ZSTD 3
-> > > +#endif
-> > >
-> > >  #define GRUB_BTRFS_OBJECT_ID_CHUNK 0x100
-> > >
-> > > @@ -1229,6 +1237,7 @@ grub_btrfs_read_inode (struct grub_btrfs_data *data,
-> > >    return grub_btrfs_read_logical (data, elemaddr, inode, sizeof (*inode),
-> > > 0);
-> > >  }
-> > >
-> > > +#ifndef GRUB_MACHINE_PCBIOS
-> > >  static void *grub_zstd_malloc (void *state __attribute__((unused)),
-> > > size_t size)
-> > >  {
-> > >    return grub_malloc (size);
-> > > @@ -1318,6 +1327,7 @@ err:
-> > >
-> > >    return ret;
-> > >  }
-> > > +#endif
-> > >
-> > >  static grub_ssize_t
-> > >  grub_btrfs_lzo_decompress(char *ibuf, grub_size_t isize, grub_off_t off,
-> > > @@ -1494,8 +1504,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data
-> > > *data,
-> > >
-> > >        if (data->extent->compression != GRUB_BTRFS_COMPRESSION_NONE
-> > >           && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZLIB
-> > > +#ifndef GRUB_MACHINE_PCBIOS
-> > >           && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO
-> > >           && data->extent->compression != GRUB_BTRFS_COMPRESSION_ZSTD)
-> > > +#else
-> > > +         && data->extent->compression != GRUB_BTRFS_COMPRESSION_LZO)
-> > > +#endif
-> > >         {
-> > >           grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-> > >                       "compression type 0x%x not supported",
-> > > @@ -1535,6 +1549,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
-> > >                   != (grub_ssize_t) csize)
-> > >                 return -1;
-> > >             }
-> > > +#ifndef GRUB_MACHINE_PCBIOS
-> > >           else if (data->extent->compression ==
-> > > GRUB_BTRFS_COMPRESSION_ZSTD)
-> > >             {
-> > >               if (grub_btrfs_zstd_decompress (data->extent->inl,
-> > > data->extsize -
-> > > @@ -1544,6 +1559,7 @@ grub_btrfs_extent_read (struct grub_btrfs_data *data,
-> > >                   != (grub_ssize_t) csize)
-> > >                 return -1;
-> > >             }
-> > > +#endif
-> > >           else
-> > >             grub_memcpy (buf, data->extent->inl + extoff, csize);
-> > >           break;
-> > > @@ -1581,10 +1597,12 @@ grub_btrfs_extent_read (struct grub_btrfs_data
-> > > *data,
-> > >                 ret = grub_btrfs_lzo_decompress (tmp, zsize, extoff
-> > >                                     + grub_le_to_cpu64
-> > > (data->extent->offset),
-> > >                                     buf, csize);
-> > > +#ifndef GRUB_MACHINE_PCBIOS
-> > >               else if (data->extent->compression ==
-> > > GRUB_BTRFS_COMPRESSION_ZSTD)
-> > >                 ret = grub_btrfs_zstd_decompress (tmp, zsize, extoff
-> > >                                     + grub_le_to_cpu64
-> > > (data->extent->offset),
-> > >                                     buf, csize);
-> > > +#endif
-> > >               else
-> > >                 ret = -1;
-> > >
-> > > --
-> > > 2.16.4
+> > Yeah, you are right that looks strange. So, let's go zstd way and
+> > put everything into grub-core/lib/json. Then add required CC/CPP
+> > flags to the Makefile as zstd module does.
+> >
+> > Daniel
+>
+> Well, since writing this I've posted v2, which implements a
+> complete wrapper around jsmn that looks and feels more like
+> GRUB-style functions (as proposed above in my first bullet
+> point). This actually does allow us to move "jsmn.h" into lib/
+> and the "json.h" lives in include/grub now. So while it does add
+> a few more lines compared to v1, it seems a lot cleaner to me.
+
+I am OK with the wrapper. However, after some thinking and checking
+currently existing code I would like to have all JSON related files,
+including json.h, in one place, i.e. grub-core/lib/json. So, please
+move json.h there too.
+
+Daniel
 
