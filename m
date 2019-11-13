@@ -1,38 +1,110 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iUtMH-0005WH-3s
-	for mharc-grub-devel@gnu.org; Wed, 13 Nov 2019 09:10:57 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51298)
+	id 1iV3ea-0007cS-0M
+	for mharc-grub-devel@gnu.org; Wed, 13 Nov 2019 20:10:32 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51725)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iUtME-0005Uw-1f
- for grub-devel@gnu.org; Wed, 13 Nov 2019 09:10:55 -0500
+ (envelope-from <mpartap@gmx.net>) id 1iV1pl-00059p-Ob
+ for grub-devel@gnu.org; Wed, 13 Nov 2019 18:13:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iUtMC-0006v3-38
- for grub-devel@gnu.org; Wed, 13 Nov 2019 09:10:53 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:41232)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iUtM8-0006tA-Bx
- for grub-devel@gnu.org; Wed, 13 Nov 2019 09:10:52 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:37078 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1903907AbfKMOKn (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 13 Nov 2019 15:10:43 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 13 Nov 2019 15:10:41 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <MChang@suse.com>
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
-Subject: Re: [PATCH v2] lvm: add lvm cache logical volume handling
-Message-ID: <20191113141041.ti7rybl7ot5vbigy@tomti.i.net-space.pl>
-References: <20191105093249.29959-1-mchang@suse.com>
+ (envelope-from <mpartap@gmx.net>) id 1iV1pk-0006DB-Ir
+ for grub-devel@gnu.org; Wed, 13 Nov 2019 18:13:57 -0500
+Received: from mout.gmx.net ([212.227.15.19]:51559)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <mpartap@gmx.net>) id 1iV1pk-0006B9-5f
+ for grub-devel@gnu.org; Wed, 13 Nov 2019 18:13:56 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1573686831;
+ bh=md2nJ84/MpNftY9GNP1JjS3xfNR0zAfsKRYL9zbaMH4=;
+ h=X-UI-Sender-Class:From:Subject:To:Date;
+ b=ORsfJ7e473IgptxxS2JV00xLts5NosL5Bv1DuAaMwheeYoWz9/1SH2IEUB4plavBy
+ j2Vb6Ea+OjyOxoVxJGJPssT4G4DD80VaF51/rZS75iVyoJ9cdHe2mVclBmixY+KNjn
+ zrsrbI/eOCV+ypOdJdM9g49n6Xd6W0ehmseEW2+0=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from [192.168.1.201] ([89.16.157.93]) by mail.gmx.com (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MfYLa-1hxu0V1PgG-00g1lk for
+ <grub-devel@gnu.org>; Thu, 14 Nov 2019 00:13:51 +0100
+From: Marcel Partap <mpartap@gmx.net>
+Subject: workaround for MS Windows' insanity (ignores partition types / hidden
+ flag since 2018)
+To: grub-devel@gnu.org
+Autocrypt: addr=mpartap@gmx.net; prefer-encrypt=mutual; keydata=
+ mQINBFmPW1YBEAC/z0bdIgu3qRQurUnnNEJRac4w1b+82NiG1r4ELCE5BFLw44YO9l50WCQY
+ GtUFL46jzLVt46kOsQ/qWEzz8Y0BidQH6m3CHj0uPlucbFVj8nxevMCyRTGRkfwE0NV3cJ/5
+ FWZtd5qF1VS7ZnEKaC8SaV5VIVBxz2ZuU47xbbOmihWsMipI2IkTLWHh6q05h0Zzy/Cf+MfZ
+ NgQxIOTd0oNdhlgpmCvMPyXZm7ONSDEZTmfsAyBYJFKLNokhc5AprHrRh83UuDQiSmuQjIjm
+ 3rJKE80Hx0WchFgBPP+shdAalGSCBDzj52V6xPmLqO58FTofGXNVh4gSa77geFJHTsB1n2mr
+ EmtsH/r43y4QOAFASqAdq0O4QseSUtKhdK/hXG1ZiGiqM6npHwPQRVJLQPvadFS0mmOOti/d
+ RmRnHNNuEVE/LeKbWhr4kZb20fM8Wrt36nkzKlyyXuyXuialP+W9DM15zGZD+dpBonG2aytE
+ 38vctWdmJgGrPCNN3JQIRd7mGVC2sK2me+fJpka/9yTnQzu+e2lfvwuO5Bz6FfTB8RAHUc1J
+ dIXD5p9fv5sfHmnWVV4LyPzrlCNVJ4z6TTuQ56Y56voYcFH4feLTAtox4PgkFcntG2bXutNW
+ mgTSaDDbfxQTnKuWJvfX8iXX9zVlRxoPpMjbiSQ8cYOF5Af1TwARAQABtB9NYXJjZWwgUGFy
+ dGFwIDxtcGFydGFwQGdteC5uZXQ+iQJUBBMBCAA+FiEExMDhYSCW1Ak6OO0ED5ZMbakKS+MF
+ AlmPW1YCGyMFCQlmAYAFCwkIBwMFFQoJCAsFFgIDAQACHgECF4AACgkQD5ZMbakKS+MgQBAA
+ v86O+vlb5DAo89UdVCWr4r4isGJ7TVTvtRiwY/F07WsYTiOZ3TMtTmFMwIu1tikR8JS8vwmL
+ FCGUpSLUijGTpoB/c1f/562hBltpUNluSSm13vmB9wChv7BiB7Vy+Oz8K98//bB+it+F4zdT
+ hCjBg5kNzmLe3YBzePKqwzY4Mrg0ZHH0sFTZvbmeKaJmlZHIHN2632fW2WaKIemScmYzLhmo
+ EOv6vvHBdJZ/u8dm5ZnRZGFXqAkte333Jcbg5Z6u5QCt3t7WvkpKCfuBmVmT8jox1btpX8RY
+ 5Zkx0ayuSmy84NbSq4NvVzYK4DGxh96pEAt2ArcvwPxGGPmCbO6PDt4o04Ct4iPEdbKJDMll
+ o0lqbjEhBhXNFlZ5+Jdt8tnjZPwyYMTolhonsb5qQHZ4GpcLB2t0br86Mi9qI5xuN6TrAln7
+ yZn+jxJNZKAucq67fSHbrEqw2HQAEvr/wbR3hM9WfYjAavURnn4g0dOpDK+HL51J8yAUriSV
+ yShXVPvhZGAxh+Kkpvl44nPLkBs1zsdbG4cE80O7z6oMaA7zT6xhtB2wsj4j0yP94MFI/hNL
+ m4tQI/ODsCKN5Vf9zsgX+jOHjUjyls0MQWdY80b23pT2tlRVCmPqaF8YrArEmMxUmY8BP6Gv
+ A9mJQLlfBx/dIb90Cjxzg9hTawB6X2ePr+S5Ag0EWY9bVgEQAN24V9lQLMLgVSaddh6wkyD7
+ dj/lw0oCQ8XeOeWV2XNDiOkispwexOTKwFTYiAVqefSuJ3B8qyuVe6GC932OQuSYyFL7e9lS
+ TejgF9lIQAIRs4FzvoDQGlfZnXNNTY9Kl5z7boYqpwhsWxylADngEVk7u4izg5E5Ho3fMKg6
+ tCicQme9HsUmt+fZmWy3fg3Ae4Y3BUpz5Y2X+JqUIN6Kky7m0yIAnEW9PAu6j6wyhtHE/CPO
+ qtKhste6OaOJ2+rwCdI2zsptTQsPvl8TZkizDtJO81ov7OslAeAGA78YQasnrX87pgYQL4lf
+ TmncKgd2soOzcGRYTU8LkVaKmuRdy3bLOndQiVmgvvuslRSjUAEmf/inUYaxvKkQxdHS9M2S
+ PuQHfI9TiWxW2t0GOB6RF4+ByK7XzU4f+fRH4BkMRdvdLflG6JzWedVZEuNzGO7O0bJhNAfI
+ QUHrB9tfEnxuH9Bvqcktz8jvX2rdTzdYfK1AlwQmmk4kru/926ErhmscdUvz76hTvHEEtwjc
+ DrhGNhENg5KHiixEfQLZi0y+cvld1uvENT5TsgSWKcgYywdcSAE1IxbSRa/6jW2wWnFKuDkT
+ z6B1D6KaDBEVL8/hTQZX0hrzuc6Es9LAc7UHJsYqdlAq9T4WK/LgoJKzkLOncg8TccohsJ3X
+ GD7gehlMZf95ABEBAAGJAjwEGAEIACYWIQTEwOFhIJbUCTo47QQPlkxtqQpL4wUCWY9bVgIb
+ DAUJCWYBgAAKCRAPlkxtqQpL44SgD/wMggNXSX1AI8mvL9kumtaeHHJ6ULC0Us+fT1Q5g73q
+ /qtAwXZ1MPj3RzAgUxSMb3ccA3bi9JGTbuk2GBXztGgsAvWlFs3kaZAnumGiVuhc8NJ+iHdr
+ CH893+k/Tbf7m+1wDTcRMdKfkY9WTWfYPRe0YXoqmbgdGyUOkSegl9E8F6KIFu/bk4bGFrNe
+ cMlmaoiJPzbP79PnjfraRQ1txuUTRmnyLPxDn5w6nvGDayympB8vDjMygLo1mwMiGRg2hRFW
+ StPtjMhcjNK6K99tQjhB2BlGdr4oTnMEG3E1IeAqF48mszleicKZhY8U0CYZrVCWshmhZNFE
+ ySo4UB0rsTcclhf0jDxCGRCb1YmaZ3wnELu5J3dOSI/NJcfCY709a6JwxmWce7JdC3zavxzQ
+ O3TYQybc71WQYyiIXtLp5kVoMb+DXn/HpjNzpARWZ75d6mIEm9VH6p+a7BLb/844ppsF8SwF
+ 22iG1q1YHus4WAEdRKVSW/wQNc9xCPhrSSrGpY9oZVAoNZH60KVh3prBO5+PzKAX6j/ag6Hy
+ nQIdF7WC82jtprQWaVdrhc2ztv5VkxO/bwxQhe6gj9lO5uXmxo6tH9uiRmyF9TfZ9Dn3u2Np
+ CNZKtzt8HcZwLB0CHHGFgMyFOeflLitf2HNy0JYCp6KDbIEbITV1N41AnkCIrkFB6w==
+Message-ID: <3c882104-2e32-41a2-ee51-71c91a773d37@gmx.net>
+Date: Thu, 14 Nov 2019 00:13:48 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.2.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20191105093249.29959-1-mchang@suse.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: base64
+X-Provags-ID: V03:K1:nzqa/nYdcCqh6lMwSxWuUN3ygXEsm8jWARKlwiU8+ukrrqHeI+G
+ Q6EA8RUyP0TLDCeudRRC4xFnDd3VHwgq+OBE/1iSXm0ccM18B46nTw9Izrap9MUsRn0l1W6
+ Dshi4o9PX5XlaSYW0tdl71egX30K32V/WVvDflgwJYb6SWDaW5sTBiu6HLkjNqL6McWzN2L
+ Jr3Ce1shhQktBrv4gggWw==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:orKdrhS6iSc=:LT51hc3s3M8tqJlQKshkXm
+ t5dlN5+1VUe+AMenw6+CCExk1yIeMwPgqZQO7vRLjEmvh5Vj3Rektw4lhSPkNTPD8cUJy2A7Y
+ nDl/qMRkmB23EC+nWyiVXjUmorJIqMHTwZDozaHNzSmH6SW+ixtwtE6fI63dslsozBrCIdnkp
+ hTqOV+gBLZATVo3/9yF8iejJspoONxZ8BYo42ts6NiMKSBSzAPS0o7JHFJ0GmrYPE5SCeUXSs
+ ze+73y864MZNa8YlRagtUHSK2vBfpOaDSbDDAYUHVZVX3RMS30Jth8O7PanZbnfIee3+dT8ws
+ +zYAda6r87o8O5NxKx9y5ShCVyYTy9+CR9q/syiNLG5WEGiWI5b3cxouTCKL2otLazTCAzu0z
+ 1Zuv5kGNm52wC26l9+pydYDHpNy8YNaKrUMYTVbKdR5c8pasPN1NcieUjx5+OukIDoIgL7oD2
+ Q8eOGxBGdDwvryIsqXPujHkU+ukLuncP105EY/X4sBSoTbkkd9C2ohWy7T+zyvGvYqqk3hkN9
+ 3oXj4NI0Z0sISjpC/CJFhfaB8kjDzHDNo6fw9HE+3ClhTo3wLev94bJ3T6eSQ4YDpRdDTDaei
+ qcR3j3XzncXG07mauIiAzg0Z+yKIy30mDeak4qlQdJfWl6gVGuoqy9AbUKE8+22wBS/eymNub
+ WDi82XuVWV32UhGy53uyiuTE4Vw5L1CKLM7iTdq7udBrMKXU0vkPbWKazClb+xzhQxnFlzWWO
+ wRf+7bgZ9lB2AaaQnjfEcHbxv0IYOhlk/Lgd5IwHBno6Tc3PtyEC7ePs0l6o1t4Eqn1wlty2G
+ gMPTOfTZW/qg2jyQ17iiQsnwtsPqhMQAVZLoPoeZmAMfthUUgxiLnnhlWT9GTc2OvWk6Gnl1k
+ ujd43isCMycoM6VbuiO0Lce7ZFxBAcI2+hMEw3KeTcJySdCm/lyzmTNt9qinLuIKi/STMTXLb
+ 320VyzFVuQ47cw0Q3UV8NO0MTqb+LzOhdECNI6m3mrHPlQbq5LDDhBB9x07TIKMnICei2SWzP
+ R5NwheRndSjrPdNa4ue9WT2YoWqukaWsdYyLWqI887pWCqKM943RegPNRhpmjBp+OD5loGT63
+ ExNgKE2QpFT7hCYa45obt3gXOLu0ajvioHbOYQ2MKWk+2GOa10qgogH98SPrueFB4RUjskNU+
+ BCWPqzO/4e7Gh91RJvr0y5CTgRJra8pfmaw8NxyDnY0O1NwJhSu7RrhoUdbSD8MNk3fMVwOZE
+ RSaXgf2CMqnIWAGj5ZsDL9HnfD0Y07cXt238zCR83NmsJvaZOgMsJTI6Qp1Y=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 84.10.22.86
+X-Received-From: 212.227.15.19
+X-Mailman-Approved-At: Wed, 13 Nov 2019 20:10:30 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -44,246 +116,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 Nov 2019 14:10:55 -0000
+X-List-Received-Date: Wed, 13 Nov 2019 23:13:59 -0000
 
-On Tue, Nov 05, 2019 at 09:33:00AM +0000, Michael Chang wrote:
-> The lvm cache logical volume is the logical volume consisting of the
-> original and the cache pool logical volume. The original is usually on a
-> larger and slower storage device while the cache pool is on a smaller
-> and faster one. The performance of the original volume can be improved
-> by storing the frequently used data on the cache pool to utilize the
-> greater performance of faster device.
->
-> The default cache mode "writethrough" ensures that any data written will
-> be stored both in the cache and on the origin LV, therefore grub can go
-> straight to read the original lv as no data loss is guarenteed.
->
-> The second cache mode is "writeback", which delays writing from the
-> cache pool back to the origin LV to have increased performance. The
-> drawback is potential data loss if losing the associated cache device.
->
-> During the boot time grub reads the LVM offline i.e. LVM volumes are not
-> activated and mounted, IMHO it should be fine to read directly from
-> original lv since all cached data should have been flushed back in the
-> process of taking it offline.
-
-s/, IMHO/. Hence,/?
-
-> Signed-off-by: Michael Chang <mchang@suse.com>
-> ---
->
-> Changes since v2:
->  * Move struct cache_lv definition to the beginning of file
->  * Add handling when grub_(zalloc|malloc|strdup) etc failed
->
->  grub-core/disk/lvm.c | 149 +++++++++++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 149 insertions(+)
->
-> diff --git a/grub-core/disk/lvm.c b/grub-core/disk/lvm.c
-> index 7b265c780..e296b49e3 100644
-> --- a/grub-core/disk/lvm.c
-> +++ b/grub-core/disk/lvm.c
-> @@ -33,6 +33,14 @@
->
->  GRUB_MOD_LICENSE ("GPLv3+");
->
-> +struct cache_lv
-> +{
-> +  struct grub_diskfilter_lv *lv;
-> +  char *cache_pool;
-> +  char *origin;
-> +  struct cache_lv *next;
-> +};
-> +
->  
->  /* Go the string STR and return the number after STR.  *P will point
->     at the number.  In case STR is not found, *P will be NULL and the
-> @@ -242,6 +250,8 @@ grub_lvm_detect (grub_disk_t disk,
->
->    if (! vg)
->      {
-> +      struct cache_lv *cache_lvs = NULL;
-> +
->        /* First time we see this volume group. We've to create the
->  	 whole volume group structure. */
->        vg = grub_malloc (sizeof (*vg));
-> @@ -671,6 +681,79 @@ grub_lvm_detect (grub_disk_t disk,
->  			  seg->nodes[seg->node_count - 1].name = tmp;
->  			}
->  		    }
-> +		  else if (grub_memcmp (p, "cache\"",
-> +				   sizeof ("cache\"") - 1) == 0)
-> +		    {
-> +		      struct cache_lv *cache;
-> +
-> +		      char *p2, *p3;
-> +		      grub_ssize_t sz;
-> +
-> +		      if (!(cache = grub_zalloc (sizeof (*cache))))
-> +			goto cache_lv_fail;
-
-cache = grub_zalloc (sizeof (*cache));
-if (!cache)
-  goto cache_lv_fail;
-
-...and below please...
-
-> +		      if (!(cache->lv = grub_zalloc (sizeof (*cache->lv))))
-> +			goto cache_lv_fail;
-> +		      grub_memcpy (cache->lv, lv, sizeof (*cache->lv));
-> +
-> +		      if (lv->fullname)
-> +			if (!(cache->lv->fullname = grub_strdup (lv->fullname)))
-> +			  goto cache_lv_fail;
-> +		      if (lv->idname)
-> +			if (!(cache->lv->idname = grub_strdup (lv->idname)))
-> +			  goto cache_lv_fail;
-> +		      if (lv->name)
-> +			if (!(cache->lv->name = grub_strdup (lv->name)))
-> +			  goto cache_lv_fail;
-> +
-> +		      skip_lv = 1;
-> +
-> +		      if (!(p2 = grub_strstr (p, "cache_pool = \"")))
-> +			goto cache_lv_fail;
-> +
-> +		      if (!(p2 = grub_strchr (p2, '"')))
-> +			goto cache_lv_fail;
-> +
-> +		      p3 = ++p2;
-> +		      if (!(p3 = grub_strchr (p3, '"')))
-> +			goto cache_lv_fail;
-> +
-> +		      sz = p3 - p2;
-> +
-> +		      if (!(cache->cache_pool = grub_malloc (sz + 1)))
-> +			goto cache_lv_fail;
-> +		      grub_memcpy (cache->cache_pool, p2, sz);
-> +		      cache->cache_pool[sz] = '\0';
-> +
-> +		      if (!(p2 = grub_strstr (p, "origin = \"")))
-> +			goto cache_lv_fail;
-> +
-> +		      if (!(p2 = grub_strchr (p2, '"')))
-> +			goto cache_lv_fail;
-> +
-> +		      p3 = ++p2;
-> +		      if (!(p3 = grub_strchr (p3, '"')))
-> +			goto cache_lv_fail;
-> +
-> +		      sz = p3 - p2;
-> +
-> +		      if (!(cache->origin = grub_malloc (sz + 1)))
-> +			goto cache_lv_fail;
-> +		      grub_memcpy (cache->origin, p2, sz);
-> +		      cache->origin[sz] = '\0';
-> +
-> +		      cache->next = cache_lvs;
-> +		      cache_lvs = cache;
-> +		      break;
-> +
-> +		    cache_lv_fail:
-> +		      grub_free (cache->origin);
-
-This will crash the GRUB if first grub_zalloc() fails...
-
-> +		      grub_free (cache->cache_pool);
-> +		      grub_free (cache->lv->fullname);
-> +		      grub_free (cache->lv->idname);
-> +		      grub_free (cache->lv->name);
-> +		      grub_free (cache);
-> +		      break;
-> +		    }
->  		  else
->  		    {
->  #ifdef GRUB_UTIL
-> @@ -747,6 +830,72 @@ grub_lvm_detect (grub_disk_t disk,
->  	      }
->
->        }
-> +
-> +      {
-> +	struct cache_lv *cache;
-> +
-> +	for (cache = cache_lvs; cache; cache = cache->next)
-> +	  {
-> +	    struct grub_diskfilter_lv *lv;
-> +
-> +	    for (lv = vg->lvs; lv; lv = lv->next)
-> +	      {
-> +		if (grub_strcmp (lv->name, cache->origin) == 0)
-> +		  break;
-> +	      }
-
-You can drop these curly brackets.
-
-> +	    if (lv)
-> +	      {
-> +		if (!(cache->lv->segments = grub_malloc (lv->segment_count * sizeof (*lv->segments))))
-> +		  continue;
-
-Why do you silently ignore grub_malloc() failure?
-
-> +		grub_memcpy (cache->lv->segments, lv->segments, lv->segment_count * sizeof (*lv->segments));
-> +
-> +		for (i = 0; i < lv->segment_count; ++i)
-> +		  {
-> +		    struct grub_diskfilter_node *nodes = lv->segments[i].nodes;
-> +		    grub_size_t node_count = lv->segments[i].node_count;
-
-Please add an empty line here.
-
-> +		    if (!(cache->lv->segments[i].nodes = grub_malloc (node_count * sizeof (*nodes))))
-> +		      {
-
-I think that you should print an error here too.
-
-> +			for (j = 0; j < i; ++j)
-> +			  grub_free (cache->lv->segments[j].nodes);
-> +			grub_free (cache->lv->segments);
-> +			cache->lv->segments = NULL;
-> +			break;
-> +		      }
-> +		    grub_memcpy (cache->lv->segments[i].nodes, nodes, node_count * sizeof (*nodes));
-> +		  }
-> +
-> +		if (cache->lv->segments)
-> +		  {
-> +		    cache->lv->segment_count = lv->segment_count;
-> +		    cache->lv->vg = vg;
-> +		    cache->lv->next = vg->lvs;
-> +		    vg->lvs = cache->lv;
-> +		    cache->lv = NULL;
-
-Why do you need to set cache->lv to NULL?
-
-> +		  }
-> +	      }
-> +	  }
-> +
-> +	  while ((cache = cache_lvs))
-> +	    {
-> +	      cache_lvs = cache_lvs->next;
-> +
-> +	      if (cache->lv)
-> +		{
-> +		  for (i = 0; i < cache->lv->segment_count; ++i)
-> +		    if (cache->lv->segments)
-> +		      grub_free (cache->lv->segments[i].nodes);
-> +		  grub_free (cache->lv->segments);
-> +		  grub_free (cache->lv->fullname);
-> +		  grub_free (cache->lv->idname);
-> +		  grub_free (cache->lv->name);
-> +		}
-> +	      grub_free (cache->lv);
-> +	      grub_free (cache->origin);
-> +	      grub_free (cache->cache_pool);
-> +	      grub_free (cache);
-> +	    }
-> +      }
-> +
->        if (grub_diskfilter_vg_register (vg))
->  	goto fail4;
-
-Daniel
+RGVhciBncnViIGRldnMsDQphcyB3ZSBoYXZlIGp1c3QgbGFzdCB3ZWVrIHJlbGVhc2VkIGEg
+aHVuZHJlZCBvZiBvdXIgZGViaWFuLWJhc2VkIGh0dHBzOi8vZ2l0aHViLmNvbS9mc2Z3LWRy
+ZXNkZW4vdXNiLWxpdmUtbGludXgvIHN0aWNrcyAuLiBhbmQgYXQgdGhlIG1vbWVudCBhcmUg
+cm9sbGluZyBvdXQgYSB2ZXJzaW9uIGZvciBwcmltYXJ5IHNjaG9vbHMsIEkgaGF2ZSBzdHVt
+YmxlZCBvdmVyIHRoZSBwdXJlIHN0dXBpZGl0eSB0aGF0IGlzIFdpbmRvd3MgMTAncyBoYW5k
+bGluZyBvZiBwYXJ0aXRpb25lZCB1c2IgZHJpdmVzLiBBcyBzZWVtcyBhYnVuZGFudGx5IGRv
+Y3VtZW50ZWQsIHdpbmRvd3MgY2hhbmdlZCBpdHMgYmVoYXZpb3VyIHNvbWV0aW1lIGxhc3Qg
+eWVhciBhbmQgbm93IGJsYXRhbnRseSBpZ25vcmVzIHRoZSBoaWRkZW4gZmxhZywgZGlzcGxh
+eWluZyBwYXJ0aXRpb25zIHJlZ2FyZGxlc3Mgb2YgdHlwZSBhbmQgcHJvbWluZW50bHkgb2Zm
+ZXJpbmcgdG8gZm9ybWF0IG5vbi13aW5kb3dzIGZpbGVzeXN0ZW1zLiBJIHdhcyBzb21ld2hh
+dCBzaG9ja2VkIGF0IHRoaXMgcmlkaWN1bG91cyBkZW1lYW5vdXIuLiBBZnRlciBhbiBob3Vy
+IG9mIGludmVzdGlnYXRpbmcgdGhpcyBJIGZvdW5kIHRoZSB2ZXJ5IHNvbGUgd29ya2Fyb3Vu
+ZCB3YXMgdG8gc2V0IHRoZSBwYXJ0aXRpb24gdHlwZSB0byAwIC0gZW1wdHkvbm9uZS4gVGhp
+cyB3YXMgdGhlIG9ubHkgd2F5IHRvIHdpbmRvd3Mgbm90IHNob3cgYW5kIG9mZmVyIHRvIGZv
+cm1hdCBwYXJ0aXRpb25zIGJleW9uZCB0aGUgZXhjaGFuZ2UgRkFUIHBhcnRpdGlvbi4gUmVq
+b2ljaW5nLCBvbiByZXN0YXJ0IEkgZm91bmQgb3V0IHRoYXQgZ3J1YiB3b3VsZCBub3QgcHJv
+Y2VlZCBib290aW5nIGZyb20gYSBwYXJ0aXRpb24gb2YgdHlwZSAiZW1wdHkiLiBOb3cgc2Vt
+YW50aWNhbGx5LCB0aGF0IGlzIHRvdGFsbHkgY29ycmVjdC4gSG93ZXZlciwgaW4gb3JkZXIg
+dG8gcHJvdmlkZSB1cyB3aXRoIGEgY29waW5nIG1lY2hhbmlzbSBmb3Igc3VjaCBsaXZlIGxp
+bnV4IHVzZSBzY2VuYXJpb3MsIEkgcHJvcG9zZSB0byBhZGQgYSBmbGFnIHRoYXQgb3ZlcnJp
+ZGVzIHRoaXMgY29kZToNCj4gICBzdGF0aWMgaW5saW5lIGludA0KPiAgIGdydWJfbXNkb3Nf
+cGFydGl0aW9uX2lzX2VtcHR5IChpbnQgdHlwZSkNCj4gICB7DQo+ICAgICByZXR1cm4gKHR5
+cGUgPT0gR1JVQl9QQ19QQVJUSVRJT05fVFlQRV9OT05FKTsNCj4gICB9DQp0byBhbGxvdyBi
+b290aW5nIGZyb20gcGFydGl0aW9ucyBvZiB0eXBlIDAgZW1wdHkvbm9uZS4NClRoaXMgc2hv
+dWxkIGNhdXNlIGxlc3MgY29uZnVzaW9uIHRvIHRoZSBodW5kcmVkcyBvZiB5b3VuZyBzdHVk
+ZW50cyBhdG0gd29uZGVyaW5nIGFib3V0ICJ3aGF0IHRoZSBoZWxsIGlzIGZvcm1hdHRpbmci
+IC4uDQoNCkJlc3QgUmVnYXJkcywNCiNtYXJjZWwNCg==
 
