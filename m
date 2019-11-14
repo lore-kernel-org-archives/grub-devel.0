@@ -1,80 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iVETn-0007vQ-I0
-	for mharc-grub-devel@gnu.org; Thu, 14 Nov 2019 07:44:07 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52384)
- by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <hdegoede@redhat.com>) id 1iVETl-0007ut-7A
- for grub-devel@gnu.org; Thu, 14 Nov 2019 07:44:06 -0500
+	id 1iVEvY-0000CZ-Dx
+	for mharc-grub-devel@gnu.org; Thu, 14 Nov 2019 08:12:48 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58154)
+ by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
+ id 1iVEvV-0000Aq-M6
+ for grub-devel@gnu.org; Thu, 14 Nov 2019 08:12:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <hdegoede@redhat.com>) id 1iVETj-0005AU-34
- for grub-devel@gnu.org; Thu, 14 Nov 2019 07:44:04 -0500
-Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:49532
- helo=us-smtp-1.mimecast.com)
+ (envelope-from <ps@pks.im>) id 1iVEvU-0002Bc-BA
+ for grub-devel@gnu.org; Thu, 14 Nov 2019 08:12:45 -0500
+Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:43423)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <hdegoede@redhat.com>) id 1iVETi-0005AE-VK
- for grub-devel@gnu.org; Thu, 14 Nov 2019 07:44:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1573735442;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=qDEC6rOdaHLG6C4PSkBsEeOZqD4mcg1JQwre139Zej0=;
- b=fpvsh2HNKxn4Tz3MmVLgDSAsaTI29WaYmQhMNlvPXAHZc03/WMZ+meR4ICXxiDJVJ5cdeJ
- 6mhN2GC3/3xM1jEqwiAh+06JX6O2Q3GwifRaJVKqVDVGsQ9GEc+119JG8/6XtKgN0uYf5D
- eyH47gUCzr3+3c42SjXiuaq3zwidNuM=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-14-Bb1HsA3EP6mFE3-hFBx-6A-1; Thu, 14 Nov 2019 07:42:38 -0500
-Received: by mail-wr1-f69.google.com with SMTP id m17so4329276wrb.20
- for <grub-devel@gnu.org>; Thu, 14 Nov 2019 04:42:38 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:cc:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=KzTmJtxyE6tMzUFW7H1TGECkd1mp9xKupX+WpilxmfM=;
- b=iqkvOMmVhv3xYZHh1eqYlsp7eBXbSq7md4mRL1jR4ENmUlMBKJNjY4UqRPUyR3iNzr
- PPLDq19QYsUwJXEukAyMS6CSpMzibV9Mh7K1WF+HlFb3Cqk5uR75wkUEiGU3fknuhr8B
- Bx1qBQSXcp6j963YLqUbQ2Gz7ox/+tuqjD7pTpstsu26oHnphubdpIE0EGfVio6FuMak
- oCsrl59lHqJB59iEYBWMWfyvqgduoLlYzcTUQA8b7GSrBS3Dpxfzhy/TstNrA+2ytQA4
- wX/nMPxQmK7e4lUkuS568G+y28X5H0Sp3k3d2gRnZqcUaSAlJnePAnp5i4hnmrRTi2Z3
- xOMg==
-X-Gm-Message-State: APjAAAX0ysKPqqdQ0fsfkqRmulz1rh4GuLPSwPkIYMbaY333i+f7I5hM
- fF8wcZyx4MyHF7qah1j8ym+r7bA1heFWd7IUDa3d0FxTzoHBv3LC7IwTXiMYJZ3pwCTq1SDPCoU
- vETVqyVOz4lg=
-X-Received: by 2002:adf:c649:: with SMTP id u9mr8507110wrg.20.1573735357622;
- Thu, 14 Nov 2019 04:42:37 -0800 (PST)
-X-Google-Smtp-Source: APXvYqwHm9xL9woOZx2YqwNE5KCUjMJvYU3J71oeIRwA7zfvFHK5aB3DfV3p/WbDaTRkszTC/AvRPg==
-X-Received: by 2002:adf:c649:: with SMTP id u9mr8507091wrg.20.1573735357353;
- Thu, 14 Nov 2019 04:42:37 -0800 (PST)
-Received: from shalem.localdomain (84-106-84-65.cable.dynamic.v4.ziggo.nl.
- [84.106.84.65])
- by smtp.gmail.com with ESMTPSA id s9sm5693897wmj.22.2019.11.14.04.42.36
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 14 Nov 2019 04:42:36 -0800 (PST)
-Subject: Re: Transfering Data from GRUB to userspace?
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>
-Cc: Max Tottenham <mtottenh@akamai.com>
-References: <20191028105820.GC11778@akamai.com>
- <20191028164613.tfklmvw3k7wxf46l@tomti.i.net-space.pl>
- <20191114102710.GA31359@lon-lp55b.london.corp.akamai.com>
-From: Hans de Goede <hdegoede@redhat.com>
-Message-ID: <44de79b3-0941-a5cb-3472-a7d29df36315@redhat.com>
-Date: Thu, 14 Nov 2019 13:42:35 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.2.0
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1iVEvT-0002Ao-O4
+ for grub-devel@gnu.org; Thu, 14 Nov 2019 08:12:44 -0500
+Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
+ by mailout.west.internal (Postfix) with ESMTP id E98B337A;
+ Thu, 14 Nov 2019 08:12:41 -0500 (EST)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute1.internal (MEProxy); Thu, 14 Nov 2019 08:12:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm2; bh=QLTrcxB/l35E5kV1xYvF7zkSUf5
+ 19c7XWYAEn4zpv74=; b=j/PXmlxQ6IRLnWkjE0RshEV6fKtcIhcpo3PlFyY3oPc
+ nOaSe4V58uvrTlmQp7yPL1LDc8JYNI4AB/elyOf+z9otMCuoKF7EYKbv/FuM4gHR
+ 0f6hAR0ZDxO+TSbZNeHQM93k5FQBlUkI2G4LhlhSyenWm/x9JY6YVGPKnLDy7/pP
+ LwDe/CAPX44jTXkEm6ypPx4jg/MN2yCqo2iuYXJhfW0n1eUVy8mILWpgQl1Cx/vn
+ My62tCD+oY4+stjyu7c4NSDCoxx4KBxl2/rGO3ju6MpEt3309VDdc48Tgt2YbS1A
+ 58Nou5XVL1CLw1Vw9jm682xgdNLpvqF1ThDfQJhvcoA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=QLTrcx
+ B/l35E5kV1xYvF7zkSUf519c7XWYAEn4zpv74=; b=HvUEFcArlWwUKIwjVjkthf
+ OElSB7Tjf5U886LMBD07IDjWdUAqCcdRyl6YfXHjzTQ8vQT9xgRU2JWvjUWrpebe
+ pMtNDw4hnQFvTzNc8RneHCgBTHRyiDdMfn0alZutgMuH+DvNEDGUUCv1jc4W+q/R
+ qRRNmH7aJpgfcKTSwK7xUS4vHBnZN1NNXeQjSq6yke6vEu4Zp52r+rmdCvfm9D6N
+ scfRX0nn+Wj8XhMSnS+6DGzpoxOlkbyBSVt78XAEianFou9XiAt70KVWsjga91Rm
+ Qnlzm0dPrAPHAq+QhsFFpjiUnF9scRl4fBKzhpODS5lVnQC3ZOaY2cfw+Z5wg6vw
+ ==
+X-ME-Sender: <xms:yVLNXT2x4o8LFEfJ3v2Z6_qWlvTLfvSwD1EALGWrFQ1YFSky0taM3A>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedrudeffedghedtucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucfkphepjeejrddufe
+ drudelgedruddufeenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimhen
+ ucevlhhushhtvghrufhiiigvpedt
+X-ME-Proxy: <xmx:yVLNXW8c0LUv_UUNMW4v5Etrx8rnar0tahCKPXSJD7OAXH0HlFXOuQ>
+ <xmx:yVLNXccdyA5dwSSWPT5bkLe1sPnygBde3j1pQGdxXcTD0mA8WQUD0Q>
+ <xmx:yVLNXaHGbPfYoyn3Bc9AkoeIZ4B6FHfXZXIVfiQQmrinqNPIR74gSA>
+ <xmx:yVLNXS-U87fxVU93PUWy_F4afbCScpv69sl_3nm8xVQ516ZqyAKQww>
+Received: from NSJAIL (x4d0dc271.dyn.telefonica.de [77.13.194.113])
+ by mail.messagingengine.com (Postfix) with ESMTPA id 873FE3060061;
+ Thu, 14 Nov 2019 08:12:40 -0500 (EST)
+Received: from localhost (<unknown> [10.192.0.11])
+ by NSJAIL (OpenSMTPD) with ESMTPSA id 26af8937
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Thu, 14 Nov 2019 13:12:37 +0000 (UTC)
+Date: Thu, 14 Nov 2019 14:12:39 +0100
+From: Patrick Steinhardt <ps@pks.im>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Max Tottenham <mtottenh@akamai.com>
+Subject: Re: [PATCH v3 2/6] json: Implement wrapping interface
+Message-ID: <20191114131239.GA3036@ncase>
+References: <cover.1572717208.git.ps@pks.im> <cover.1573651222.git.ps@pks.im>
+ <680b5add59a40fbe3dc77f8ef5eb826849fe0d37.1573651222.git.ps@pks.im>
+ <20191114123718.bzps5ucvdqvxivcu@tomti.i.net-space.pl>
 MIME-Version: 1.0
-In-Reply-To: <20191114102710.GA31359@lon-lp55b.london.corp.akamai.com>
-Content-Language: en-US
-X-MC-Unique: Bb1HsA3EP6mFE3-hFBx-6A-1
-X-Mimecast-Spam-Score: 0
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature"; boundary="r5Pyd7+fXNt84Ff3"
+Content-Disposition: inline
+In-Reply-To: <20191114123718.bzps5ucvdqvxivcu@tomti.i.net-space.pl>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 207.211.31.120
+X-Received-From: 64.147.123.25
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -86,74 +84,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 14 Nov 2019 12:44:06 -0000
-
-Hi,
-
-<snip>
-
-Sorry for jumping in mid thread, but I just noticed this and some functiona=
-lity
-like this has my interest too. I especially triggered on the cpio / initrd
-proposal.
-
-I have been discussing something similar with the systemd folks, see
-some background see:
-
-https://lists.freedesktop.org/archives/systemd-devel/2019-September/043498.=
-html
-https://lists.freedesktop.org/archives/systemd-devel/2019-September/043515.=
-html
-https://lists.freedesktop.org/archives/systemd-devel/2019-September/043520.=
-html
-https://lists.freedesktop.org/archives/systemd-devel/2019-September/043521.=
-html
-
-Where the last one goed into the cpio / appended initrd concept.
-
-What we were discussing there is a way to pass the kbd-layout to the bootlo=
-ader
-and then having the bootloader pass it back to the initrd (so userspace in
-a way).
-
-The problem is that localectl updates /etc/vconsole.conf but that does not
-influence that file in existing initrds so the initrd has a wrong value
-after changing the kbd layout and regenerating the initrd is undesirable,
-since we keep old kernel + initrds around as a fallback in case something
-breaks and if it is the initrd which broke then regenerating it will
-break the fallback.
-
-So Lennart said that we should really also pass the kbdmap to the bootloade=
-r
-in case the bootloader supports it (for the cmdline mode). Lennart suggeste=
-d
-dropping a kbdmap file next to say grubenv which contains the kbdmap info.
-I instead am suggesting a "config" file which contains
-key-value pairs to make the mechanism more generic.
-
-Now the problem is, we still need to get this info to the initrd. Typically
-the initrd does not mount /boot or the ESP, so it cannot directly get
-to the kbdmap or config file. Lennart suggested simply passing it on
-the kernel cmdline which will work for the kbdmap case, but again is not
-very generic.
-
-I instead suggested making the "config" (or whatever we are going to name i=
-r)
-file available to the initrd variant by append an on the fly generated cpio
-archive to the initrd with that file in it. Which is why I triggered on the
-mentioning of using cpio to pass info from the bootloader to userspace.
-
-Please keep in mind that what I'm looking for is a bootloader agnostic
-solution. Requiring changes to the bootloader is fine, but it is something
-which should not be grub specific.
-
-Anyways TL;DR: I think that being able to pass an extra on the fly
-generated cpio archive appended to the initrd when booting is something
-which would be useful to have.
-
-Regards,
-
-Hans
+X-List-Received-Date: Thu, 14 Nov 2019 13:12:47 -0000
 
 
+--r5Pyd7+fXNt84Ff3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Thu, Nov 14, 2019 at 01:37:18PM +0100, Daniel Kiper wrote:
+> On Wed, Nov 13, 2019 at 02:22:34PM +0100, Patrick Steinhardt wrote:
+[snip]
+> > +  json->string =3D string;
+> > +  if (!json->string)
+> > +    {
+> > +      err =3D GRUB_ERR_OUT_OF_MEMORY;
+>=20
+> Hmmm??? GRUB_ERR_BAD_ARGUMENT??? And please check string instead of
+> json->string. Additionally, if you check it just at the beginning of
+> the function you can do "return GRUB_ERR_BAD_ARGUMENT" immediately.
+
+Yeah, that's a leftover of the previous call to `grub_strndup`.
+Fixed and moved the check to the front.
+
+> > +      goto out;
+> > +    }
+> > +
+> > +  jsmn_init(&parser);
+> > +  jsmn_err =3D jsmn_parse (&parser, string, string_len, NULL, 0);
+> > +  if (jsmn_err <=3D 0)
+> > +    {
+> > +      err =3D GRUB_ERR_BAD_ARGUMENT;
+> > +      goto out;
+> > +    }
+> > +
+> > +  json->tokens =3D grub_malloc (sizeof (jsmntok_t) * jsmn_err);
+> > +  if (!json->tokens)
+> > +    {
+> > +      err =3D GRUB_ERR_OUT_OF_MEMORY;
+> > +      goto out;
+> > +    }
+> > +
+> > +  jsmn_init(&parser);
+>=20
+> Do you need to run jsmn_init() twice? By the way, missing space before "(=
+".
+
+Yup, indeed. jsmn allows streaming of data, which is why the
+parser contains the current parsing state which needs to be reset
+before doing the second pass.
+
+[snip]
+> > +  switch (p->type)
+> > +    {
+> > +    case JSMN_OBJECT:
+> > +      return GRUB_JSON_OBJECT;
+> > +    case JSMN_ARRAY:
+> > +      return GRUB_JSON_ARRAY;
+> > +    case JSMN_STRING:
+> > +      return GRUB_JSON_STRING;
+> > +    case JSMN_PRIMITIVE:
+> > +      return GRUB_JSON_PRIMITIVE;
+> > +    default:
+> > +      break;
+>=20
+> You do not need break here.
+
+The compiler complains if I don't though. Same for just leaving
+out the default case as GCC will complain that certain enum
+values aren't handled at all.
+
+> > +    }
+> > +  return GRUB_JSON_UNDEFINED;
+> > +}
+> > +
+> > +grub_err_t
+> > +grub_json_getchild(grub_json_t *out, const grub_json_t *parent, grub_s=
+ize_t n)
+> > +{
+> > +  jsmntok_t *p =3D &((jsmntok_t *)parent->tokens)[parent->idx];
+>=20
+> Should not you check parent for NULL first? Same thing for functions
+> above and below.
+
+I'm not too sure about this. Calling with a NULL pointer wouldn't
+make any sense whatsoever, as you cannot get anything from
+nothing. It would certainly be the more defensive approach to
+check for NULL here, and if that's GRUB's coding style then I'm
+fine with that. If not, I'd say we should just crash with NPE to
+detect misuse of the API early on.
+
+> > +  grub_size_t offset =3D 1;
+> > +
+> > +  if (n >=3D (unsigned) p->size)
+>=20
+> Should not you cast to grub_size_t? Or should n be type of p->size?
+> Then you would avoid a cast.
+
+I find the choice of `int` quite weird on jsmn's side: there's
+not a single place where the size field is getting a negative
+assignment. So if you ask me, `size_t` or even just `unsigned
+int` would have been the better choice here, which is why I just
+opted for `grub_size_t` instead in our wrapping interface.
+
+But you're right, I should cast to `grub_size_t` instead of
+`unsigned` to make it a bit clearer here.
+
+[snip]
+
+Thanks a lot for your review. I've addressed all of your comments
+and will send them out with v4. I'll wait a few more days until I
+do so in order to wait for some more reviews.
+
+Patrick
+
+--r5Pyd7+fXNt84Ff3
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCAAdFiEEtmscHsieVjl9VyNUEXxntp6r8SwFAl3NUsUACgkQEXxntp6r
+8SziqxAAoyUuNkypcWKURFuZU0wGzmpqsxpxjAQ7kzyisxIk/vYCDYDmuZETiUTY
+J08ILvzkfaQigqwLoWTfkXWCtLRf1dGS8mdmEeOyqYF2NnPq9OHrB8H3S7VKpold
+GP0k8JuVDGxx7UrmspuR0ZJZk98XcpexQ50etFwcUMYdM7gKcDJ2AC5Y2LRSAWqE
+7UI9hCbTluRO1AWevk1Laun9xSXeNmNyFMiWsBi7iMEEzWAyP7bMkHOhLRs6u8OE
+OFRb2UcAuTozhM5mKmLgt0YiIEUV7zQ4K3tGHHeawhaJu1WqFA5kLRWZ/4RZWcsL
+hWTKiOIqW1kuNOj6lWB0OVwX9+rubjA7CdUInc2MN9yUMRbhU7eOeEB+mr+2XLtr
+hHMNpH9Aysdsdme6PMqM2rwAYOdx6nTTtDZlJyUN/QiL7UPjul6S51bqMXgOHYaS
+Cptli4iZqCrfzvQd3SiV6B1niqXBSlUc2Avjc508JM6oejdEsEensw8q0q7KegTf
+7QP3C5Y8ccnpKnf/cYko4ZNIO3eZQsbKHTJHjds3wDFZZHMwxo+sSObpW7FKDoj7
+EmChSfxWY3sY5Sc+qVteVsIwpv73+WEgJCKb6IZ+ZIzjIqDdQqA6gbF1Ig2Y92xP
+NA1Pee8NKAVIBHFZMR5uYVoVtMItOW5mQdp7t27BI13FPzO4VTs=
+=aIMi
+-----END PGP SIGNATURE-----
+
+--r5Pyd7+fXNt84Ff3--
 
