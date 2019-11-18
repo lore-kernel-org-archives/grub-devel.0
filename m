@@ -1,111 +1,101 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iWbht-0002E8-Mr
-	for mharc-grub-devel@gnu.org; Mon, 18 Nov 2019 02:44:22 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45333)
+	id 1iWc3O-0003x8-TX
+	for mharc-grub-devel@gnu.org; Mon, 18 Nov 2019 03:06:35 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47990)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <mpartap@gmx.net>) id 1iWbhq-0002Ds-6f
- for grub-devel@gnu.org; Mon, 18 Nov 2019 02:44:19 -0500
+ (envelope-from <MChang@suse.com>) id 1iWc3J-0003u3-9X
+ for grub-devel@gnu.org; Mon, 18 Nov 2019 03:06:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <mpartap@gmx.net>) id 1iWbhn-0002aC-UV
- for grub-devel@gnu.org; Mon, 18 Nov 2019 02:44:17 -0500
-Received: from mout.gmx.net ([212.227.15.19]:42063)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <mpartap@gmx.net>) id 1iWbhn-0002ZR-7o
- for grub-devel@gnu.org; Mon, 18 Nov 2019 02:44:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1574063052;
- bh=Y8tw/ba7c3aZPaT7M0XxV+UweRg5qu270sxwdEp1rSw=;
- h=X-UI-Sender-Class:To:References:Subject:Cc:From:Date;
- b=hSBBZLO3syd5nEr6YRG6A4qrsLGvamji6q5dimkpNAKVAFS3PJv7jo0mYzK6+CBlJ
- rCTzLYW3Btz3pHNPNGyTXJLM4lj7SNHRJ8PuC0JFJ9thLnplKU3Uhk1Osy/8nyxZQE
- PZtQkkjQrywgAmAKka5hJoFc6lFtaYAWxLZWACUA=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.1.201] ([89.16.157.93]) by mail.gmx.com (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1Mf0BM-1hunqb37hi-00gYPX; Mon, 18
- Nov 2019 08:44:12 +0100
-To: phcoder@gmail.com
-References: 
-Subject: Re: workaround for MS Windows' insanity (ignores partition types /
- hidden flag since 2018)
-Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
-From: Marcel Partap <mpartap@gmx.net>
-Autocrypt: addr=mpartap@gmx.net; prefer-encrypt=mutual; keydata=
- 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
-Message-ID: <45a8636c-1265-f2dd-f6b1-c3a5a444b2d6@gmx.net>
-Date: Mon, 18 Nov 2019 08:44:06 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.2.2
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+ (envelope-from <MChang@suse.com>) id 1iWc3G-0004ZA-Rz
+ for grub-devel@gnu.org; Mon, 18 Nov 2019 03:06:28 -0500
+Received: from m4a0039g.houston.softwaregrp.com ([15.124.2.85]:48583)
+ by eggs.gnu.org with esmtp (Exim 4.71)
+ (envelope-from <MChang@suse.com>) id 1iWc3G-0003jz-LB
+ for grub-devel@gnu.org; Mon, 18 Nov 2019 03:06:26 -0500
+Received: FROM m4a0039g.houston.softwaregrp.com (15.120.17.146) BY
+ m4a0039g.houston.softwaregrp.com WITH ESMTP FOR grub-devel@gnu.org;
+ Mon, 18 Nov 2019 08:05:04 +0000
+Received: from M9W0068.microfocus.com (2002:f79:bf::f79:bf) by
+ M4W0334.microfocus.com (2002:f78:1192::f78:1192) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
+ 15.1.1591.10; Mon, 18 Nov 2019 08:05:24 +0000
+Received: from NAM01-SN1-obe.outbound.protection.outlook.com (15.124.72.13) by
+ M9W0068.microfocus.com (15.121.0.191) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
+ 15.1.1591.10 via Frontend Transport; Mon, 18 Nov 2019 08:05:24 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=eX3ziCioRpNVqN63H1rceER8VfCW3H7J4oUwAMdC1kqZSj9N2Y6ug0N6cGiQgQjXDK1cKurU7UK7ERsE4CoAVpS7Bp8iJOPHo3sYGGaPcFRqbdZC1G39cppLIEDUO46kp/Y2P3WGL/cnS03E5wLr60aFkkSvL0VLIi3Itwko38gGDF3vq7jQ8mIzqXgZjAmHj6IRK/r8046IPwu0TTwt5921gPDnlpV25/8++uXasNBgA9w2A7eID61h64wtSq3cgt0qidp2iRyXfCRDxfLFz8QyPO3OB1DmbBfPre8NVKCjGk1Av8HlBX8pUQ/Tdqir3qFptmMILgC+enssQdP0RQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=s5D/oUPiETSKXhrfeL/EXY0OD++OmNjxRho1+YjDso0=;
+ b=BuGvUTDNC1KgOCswTUwTh8RxikjfQqio5u66ougKb8G0ORhsv9nk8GnMOthfdoTHAPBksS5kGMFyq4Mpzdw2UV6tCql0UIoY84jcsrneaqhOg9WnpuVnp+T745xWy8ctcVYrJd7HCXiJ6hvlVwPzAb1L8jQj1AvdmDvZBA5f67/T/7CDgMtuyXhHhAECgibD4f9C9yQb8uEMsKKxg106X2P9D11B1q5WFp/ZBAroomJocDTANGZPwRb9kHYIxd/skF7bnlzHo7KSlbhdFmBsoxftuqoA74f+rFEYCiVXL6mplNPLzljz3iwVxzvAxP8D/ibBzHhJ01pJwvs/YS65+A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+Received: from BY5PR18MB3122.namprd18.prod.outlook.com (10.255.139.11) by
+ BY5PR18MB3364.namprd18.prod.outlook.com (10.255.136.138) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.2451.28; Mon, 18 Nov 2019 08:05:23 +0000
+Received: from BY5PR18MB3122.namprd18.prod.outlook.com
+ ([fe80::297d:fc41:ae2a:13d9]) by BY5PR18MB3122.namprd18.prod.outlook.com
+ ([fe80::297d:fc41:ae2a:13d9%5]) with mapi id 15.20.2451.029; Mon, 18 Nov 2019
+ 08:05:23 +0000
+From: Michael Chang <MChang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] lvm: add lvm cache logical volume handling
+Thread-Topic: [PATCH] lvm: add lvm cache logical volume handling
+Thread-Index: AQHVg+kcyQnYrvfSdkigs0DupfD//KdoFvWAgAEsfICAALIJAIAm0IWA
+Date: Mon, 18 Nov 2019 08:05:22 +0000
+Message-ID: <20191118080515.GA22406@mazu>
+References: <20191016061516.32129-1-mchang@suse.com>
+ <20191023104823.uxaqf5uxkr6jr3lx@tomti.i.net-space.pl>
+ <20191024044351.GA8270@mazu>
+ <20191024152104.u3uywhpknw2sjwmi@tomti.i.net-space.pl>
+In-Reply-To: <20191024152104.u3uywhpknw2sjwmi@tomti.i.net-space.pl>
+Accept-Language: zh-TW, en-US
 Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-clientproxiedby: HK0PR03CA0035.apcprd03.prod.outlook.com
+ (2603:1096:203:2f::23) To BY5PR18MB3122.namprd18.prod.outlook.com
+ (2603:10b6:a03:1af::11)
+authentication-results: spf=none (sender IP is )
+ smtp.mailfrom=MChang@suse.com; 
+x-ms-exchange-messagesentrepresentingtype: 1
+x-originating-ip: [60.251.47.116]
+x-ms-publictraffictype: Email
+x-ms-office365-filtering-correlation-id: 6ddfa169-640e-481a-b14c-08d76bfe0fae
+x-ms-traffictypediagnostic: BY5PR18MB3364:
+x-ms-exchange-transport-forked: True
+x-microsoft-antispam-prvs: <BY5PR18MB33649D60510D8BF288767D47AB4D0@BY5PR18MB3364.namprd18.prod.outlook.com>
+x-ms-oob-tlc-oobclassifiers: OLM:8882;
+x-forefront-prvs: 0225B0D5BC
+x-forefront-antispam-report: SFV:NSPM;
+ SFS:(10019020)(4636009)(7916004)(39860400002)(376002)(346002)(396003)(136003)(366004)(189003)(199004)(11346002)(446003)(486006)(6916009)(66946007)(14454004)(66476007)(66556008)(66446008)(478600001)(64756008)(33656002)(81166006)(81156014)(80792005)(6246003)(316002)(25786009)(99286004)(5660300002)(8676002)(1076003)(186003)(386003)(6506007)(55236004)(3846002)(305945005)(102836004)(26005)(7736002)(476003)(2906002)(86362001)(66066001)(6116002)(8936002)(966005)(33716001)(229853002)(6486002)(14444005)(6512007)(6436002)(9686003)(6306002)(256004)(71190400001)(52116002)(76176011)(71200400001);
+ DIR:OUT; SFP:1102; SCL:1; SRVR:BY5PR18MB3364;
+ H:BY5PR18MB3122.namprd18.prod.outlook.com; FPR:; SPF:None; LANG:en;
+ PTR:InfoNoRecords; MX:1; A:1; 
+received-spf: None (protection.outlook.com: suse.com does not designate
+ permitted sender hosts)
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam: BCL:0;
+x-microsoft-antispam-message-info: oEzQk6iCJmMGLg7TBmafGg2jyft22uZzKlOYyLQ+CtHhrRyQRIm2jfMUnfWJyU4+ww38oS45Ftl4SBEu/c74mlhDNlDrVbD8bYG7BXBmnEvyjthduY/ZAzHhMT2Pc5qV45nST560pQZE0Rk5CJUVbe3mLJ+awvf99CH8/v94buNIvp8pS5cM7yEgnuEp9WaXo7Cm8NptTC3Ir2tFERUag+SWbYwHSJP5HQ0bHVu9hg50msYEZobqG9MAZjseeG/P/1SubMij0rRBXLx/cYPUIGdjXHhWbGqFgGLdkeeTazMb2SqPhn2hP6b2yaWGnwMxyKvkmneQG7aG9YLacr95pTq+L8ApM9MIIWM2kaT6A1rShOpsWFZnem0hityZsp1+4FCzUcEGW20BKzN/F5Nmt87qhChLMsCMK6Ax9iuoDhoaSNnz4UQ578bLcxt6fSrZ
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <1AE7D5AAD6DFC5489FE0EE240ED10659@namprd18.prod.outlook.com>
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:fc4X+u0mcnBZSEq8E3CTEGb5C25g15NVBSngE4ZNToIqN1h2kDs
- PXzkX5Knqv8bAItAVJpTW8p+AfwOoOAcON8YexwX73t0vpER3efMSJlznExsIGn915AqRdU
- HFORbla6vkkXJaCpzke/7000mRSQriRxv0ijYaWltNy1ZkdFtpKjByXXnXbUhUNaXkLtqEx
- 3UjpCHcDifLJpm2Y/WV8Q==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:qtkwJytoJZE=:n86EF1ddIRY758mIbLSiDx
- uxnJzKOfhtA25a8opN6PW8TEdPDlAiERQE0WSokkNftPxxopM0cu6GYW8qhQxJVaBAOmVEOJa
- 2AbgRMxKKgI6YsKBubbTWHBk1NdSg/K9PacVIGdGKihmbTqS2qCoUjEjqtvIroEJCTCCpdtvT
- 0iaA+U+sJejSaeqQ1hK5u4shpFI4RxF0vINvBSi18icVnKcwD6FJ65LATiMCp1qeehArw1aPL
- CYRG/plkb6O/iJpbZjS5tGqeHGxMCdKTHQb7k0CaPZD3R27Rhz1/WJDre1SpHG90CD9399Kvl
- vhXsMdO0dQ3IBLBcsu07atnO9EIguUb52I559g3HFfWhDxPDD+uGoG0XJP1PABEIaITz3JKJs
- qDi9aD3i5TVEN2WbWXIsGhRgot4f309JHWCOQujy2xI7TRm7SGHBPE4M1FzeNamIdPdRdG3Fi
- Yk/IXnxSwz5F4Nb/bJRHQhd+h4Mc3FnTd8BRHAmgo52TQI2bZsY26KsVUGSysBOodeGpwz39X
- CQ3yRdYUyd4YNctM78XRiv0Qclg1QLtw67dvXl8HuRDNA+0Cn7UEVdSHw19jrq0bqUWnJGwLB
- BWZAdGsu6NBwHZNB1L37D+E19onzpx+xplIxrUs1nbY4C1NIU1cPggREZ5yh+yTuOxyI5S0oR
- jZao19wOn4LqZzPAu5/Iq1hu6q6iifnNSStiCF8fRKjcyzQfrgUk1dT3W/AzYY6xHWBv/R+8i
- aY/gi+BMNIv4dwI3pl/isXwpKukdxq3rXqSZS15szTe4MmWqYMWtYDWF356nPSLYm9zRhTpjo
- U+4ESb4lOyE3jNf0S4SFrMwM9Xs+9sqjXLK70Nk+KZwZpObueMc54Z2bGogUo/Tyl1Yfein88
- T19T8I7AKfolW00j8WtE5sCcmsJyapTMss/ugFomsaqT5DNvUvKZUJWiahjoUOMRNprOQcXYT
- W0u7zSzIkO8E4ToeTMUkm07oOILw+lnQfKpUU5slorTNTXe0ldjLFozvcHWRVNOQO52qvYdRo
- hIkoA65wVb12KqMxC2tkb6z3kiTq6OonWzV2K/Mv+y/6BvqaEmcQhfy9us69kXplg3PpD+6nk
- bjiehaeU8oxPkyr6H8CCd/8hnh+0E93rqAZIw/PwbbnlEaMdXxMXdVc7TlOduJuvYUuG64dkQ
- xOlK9+4Vm0qIkKR7xkvuwepw5uLyn2sN0wtWyhq4L34Eb9OkkJncJEG+NiBzMS6FlpIl+/nxX
- 6AWouVWawhVq09W/+xfzHtmKUX5S3L9ptBlzNW5PntZx11U4dxuCEUedApw8=
+MIME-Version: 1.0
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6ddfa169-640e-481a-b14c-08d76bfe0fae
+X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Nov 2019 08:05:22.7885 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 856b813c-16e5-49a5-85ec-6f081e13b527
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: SahH/c4OrS6O0U60niTWg4UUaaRumlDbB+s4LK6cj8TfDGMohL0oDUF7eDox7AIo
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3364
+X-OriginatorOrg: suse.com
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 212.227.15.19
+X-Received-From: 15.124.2.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -117,43 +107,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Nov 2019 07:44:19 -0000
+X-List-Received-Date: Mon, 18 Nov 2019 08:06:30 -0000
 
->> On Wed, 13 Nov 2019, 17:12 Marcel Partap, <address@hidden> wrote:
->> [=E2=80=A6] I propose to add a flag that overrides this code:
->>     >   static inline int
->>     >   grub_msdos_partition_is_empty (int type)
->>     >   {
->>     >     return (type =3D=3D GRUB_PC_PARTITION_TYPE_NONE);
->>     >   }
->>     to allow booting from partitions of type 0 empty/none.
->>
-From my limited impact analysis (rg -pzLuuC50 partition_is_empty), the on=
-ly change in behaviour would be grub not failing to boot from such a parti=
-tion.
-Other opinions on this?
+On Thu, Oct 24, 2019 at 05:21:04PM +0200, Daniel Kiper wrote:
+> On Thu, Oct 24, 2019 at 04:43:58AM +0000, Michael Chang wrote:
+> > On Wed, Oct 23, 2019 at 12:48:23PM +0200, Daniel Kiper wrote:
+> > > On Wed, Oct 16, 2019 at 06:15:30AM +0000, Michael Chang wrote:
+> > > > The lvm cache logical volume is the logical volume consisting of th=
+e
+> > > > original and the cache pool logical volume. The original is usually=
+ on a
+> > > > larger and slower storage device while the cache pool is on a small=
+er
+> > > > and faster one. The performance of the original volume can be impro=
+ved
+> > > > by storing the frequently used data on the cache pool to utilize th=
+e
+> > > > greater performance of faster device.
+> > > >
+> > > > The default cache mode "writethrough" ensures that any data written=
+ will
+> > > > be stored both in the cache and on the origin LV, therefore grub ca=
+n go
+> > > > straight to read the original lv as no data loss is guarenteed.
+> > > >
+> > > > The second cache mode is "writeback", which delays writing from the
+> > > > cache pool back to the origin LV to have increased performance. The
+> > > > drawback is potential data loss if losing the associated cache devi=
+ce.
+> > > >
+> > > > During the boot time grub reads the LVM offline i.e. LVM volumes ar=
+e not
+> > > > activated and mounted, IMHO it should be fine to read directly from
+> > > > original lv since all cached data should have been flushed back in =
+the
+> > > > process of taking it offline.
+> > >
+> > > Is it possible to enforce all GRUB writes to the original device inst=
+ead
+> > > of cache during installation process?
+> >
+> > I couldn't give concrete answer whether it is possible, but it sounds t=
+o
+> > me not good idea because in general bypassing the cache could
+> > potentially break the consistency of data and the data being cached.
+> >
+> > Perhaps some system calls could help to sync the data out of the lvm
+> > cache to the original LV during installation process. It seems fsync
+> > does it for us, but I didn't have good idea either if it is enough.
+>=20
+> May I ask you to investigate that and if it is needed add required
+> install code. I mean fsync(), etc.
 
-> Type 0 means that entry is empty and changing this is to expose bunch of=
- garbage partition
-Where would these come from? I never encountered a partition of type 0 in =
-the wild.. No software seems to put partitions into the part table, then f=
-lag them as empty.. which is why this should be a no-impact fix, especiall=
-y when it is a grub config flag.
+As far as what I learned, the fsync did not write back dirty cache to
+the orginal device, instead it would update associated cache metadata to
+complete the write transaction with the cache device and then having the
+write cache up to date. Without the operation, metadata is commited
+every second and data would be completely lost/evaporated if power
+failure happened in between.=20
 
-> and this is behavior followed by other consumers like Linux and BSD.
-Yes of course the current behaviour is default because it is sane. But in =
-a world where insane software still plays a dominating rule, sometimes con=
-scious non-sane workarounds can be an apt kludge.
+To write back dirty cache, as lvm cache did not support dirty cache
+flush per block range, there'no way to do it for file. Instead the
+"cleaner" policy is implemented and can be used to write back "all"
+dirty blocks in a cache, which effectively drain all dirty cache
+gradually to attain and last in the "clean" state, which can be useful
+for shrinking or decommissioning a cache. The result and effect is not
+what we are looking for here.=20
 
-> However we can assist you in finding a better solution. Did you already =
-consider alternative partition maps? I'd try msdos+gpt or msdos+BSD or msd=
-os+sunpc.
+In conclusion, it seems no way to enforce all grub writes to the
+original device. That means grub may suffer from power failure that
+leads to dirty cache not being flushed and is inept reading data flagged
+as dirty in cache. But even though, as long as such case is only
+subjected to writeback mode that is generally difficult to deal with
+data lost whenever accident comes up, I'd still like to propose my
+(relatively simple) patch and treat reading dirty data in cache as an
+enhancement to be more resilience to potential data loss.
 
-Yes I tried with hybrid DOS/GPT partition scheme, no dice.
+Thanks,
+Michael
 
-> Another workaround is to put some fake FAT structures that will end up a=
-s showing as a FS. You can even put some explanation files there
-
-That might be a way, but I would have no idea how to do that and it is som=
-ewhat more complex to apply..
+>=20
+> Daniel
+>=20
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
