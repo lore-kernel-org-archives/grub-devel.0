@@ -1,101 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iWc3O-0003x8-TX
-	for mharc-grub-devel@gnu.org; Mon, 18 Nov 2019 03:06:35 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47990)
- by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <MChang@suse.com>) id 1iWc3J-0003u3-9X
- for grub-devel@gnu.org; Mon, 18 Nov 2019 03:06:30 -0500
+	id 1iWcfF-0003Tr-BI
+	for mharc-grub-devel@gnu.org; Mon, 18 Nov 2019 03:45:41 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52441)
+ by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
+ id 1iWcfC-0003TY-QX
+ for grub-devel@gnu.org; Mon, 18 Nov 2019 03:45:40 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1iWc3G-0004ZA-Rz
- for grub-devel@gnu.org; Mon, 18 Nov 2019 03:06:28 -0500
-Received: from m4a0039g.houston.softwaregrp.com ([15.124.2.85]:48583)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1iWc3G-0003jz-LB
- for grub-devel@gnu.org; Mon, 18 Nov 2019 03:06:26 -0500
-Received: FROM m4a0039g.houston.softwaregrp.com (15.120.17.146) BY
- m4a0039g.houston.softwaregrp.com WITH ESMTP FOR grub-devel@gnu.org;
- Mon, 18 Nov 2019 08:05:04 +0000
-Received: from M9W0068.microfocus.com (2002:f79:bf::f79:bf) by
- M4W0334.microfocus.com (2002:f78:1192::f78:1192) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10; Mon, 18 Nov 2019 08:05:24 +0000
-Received: from NAM01-SN1-obe.outbound.protection.outlook.com (15.124.72.13) by
- M9W0068.microfocus.com (15.121.0.191) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10 via Frontend Transport; Mon, 18 Nov 2019 08:05:24 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=eX3ziCioRpNVqN63H1rceER8VfCW3H7J4oUwAMdC1kqZSj9N2Y6ug0N6cGiQgQjXDK1cKurU7UK7ERsE4CoAVpS7Bp8iJOPHo3sYGGaPcFRqbdZC1G39cppLIEDUO46kp/Y2P3WGL/cnS03E5wLr60aFkkSvL0VLIi3Itwko38gGDF3vq7jQ8mIzqXgZjAmHj6IRK/r8046IPwu0TTwt5921gPDnlpV25/8++uXasNBgA9w2A7eID61h64wtSq3cgt0qidp2iRyXfCRDxfLFz8QyPO3OB1DmbBfPre8NVKCjGk1Av8HlBX8pUQ/Tdqir3qFptmMILgC+enssQdP0RQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=s5D/oUPiETSKXhrfeL/EXY0OD++OmNjxRho1+YjDso0=;
- b=BuGvUTDNC1KgOCswTUwTh8RxikjfQqio5u66ougKb8G0ORhsv9nk8GnMOthfdoTHAPBksS5kGMFyq4Mpzdw2UV6tCql0UIoY84jcsrneaqhOg9WnpuVnp+T745xWy8ctcVYrJd7HCXiJ6hvlVwPzAb1L8jQj1AvdmDvZBA5f67/T/7CDgMtuyXhHhAECgibD4f9C9yQb8uEMsKKxg106X2P9D11B1q5WFp/ZBAroomJocDTANGZPwRb9kHYIxd/skF7bnlzHo7KSlbhdFmBsoxftuqoA74f+rFEYCiVXL6mplNPLzljz3iwVxzvAxP8D/ibBzHhJ01pJwvs/YS65+A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Received: from BY5PR18MB3122.namprd18.prod.outlook.com (10.255.139.11) by
- BY5PR18MB3364.namprd18.prod.outlook.com (10.255.136.138) with Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2451.28; Mon, 18 Nov 2019 08:05:23 +0000
-Received: from BY5PR18MB3122.namprd18.prod.outlook.com
- ([fe80::297d:fc41:ae2a:13d9]) by BY5PR18MB3122.namprd18.prod.outlook.com
- ([fe80::297d:fc41:ae2a:13d9%5]) with mapi id 15.20.2451.029; Mon, 18 Nov 2019
- 08:05:23 +0000
-From: Michael Chang <MChang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] lvm: add lvm cache logical volume handling
-Thread-Topic: [PATCH] lvm: add lvm cache logical volume handling
-Thread-Index: AQHVg+kcyQnYrvfSdkigs0DupfD//KdoFvWAgAEsfICAALIJAIAm0IWA
-Date: Mon, 18 Nov 2019 08:05:22 +0000
-Message-ID: <20191118080515.GA22406@mazu>
-References: <20191016061516.32129-1-mchang@suse.com>
- <20191023104823.uxaqf5uxkr6jr3lx@tomti.i.net-space.pl>
- <20191024044351.GA8270@mazu>
- <20191024152104.u3uywhpknw2sjwmi@tomti.i.net-space.pl>
-In-Reply-To: <20191024152104.u3uywhpknw2sjwmi@tomti.i.net-space.pl>
-Accept-Language: zh-TW, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-clientproxiedby: HK0PR03CA0035.apcprd03.prod.outlook.com
- (2603:1096:203:2f::23) To BY5PR18MB3122.namprd18.prod.outlook.com
- (2603:10b6:a03:1af::11)
-authentication-results: spf=none (sender IP is )
- smtp.mailfrom=MChang@suse.com; 
-x-ms-exchange-messagesentrepresentingtype: 1
-x-originating-ip: [60.251.47.116]
-x-ms-publictraffictype: Email
-x-ms-office365-filtering-correlation-id: 6ddfa169-640e-481a-b14c-08d76bfe0fae
-x-ms-traffictypediagnostic: BY5PR18MB3364:
-x-ms-exchange-transport-forked: True
-x-microsoft-antispam-prvs: <BY5PR18MB33649D60510D8BF288767D47AB4D0@BY5PR18MB3364.namprd18.prod.outlook.com>
-x-ms-oob-tlc-oobclassifiers: OLM:8882;
-x-forefront-prvs: 0225B0D5BC
-x-forefront-antispam-report: SFV:NSPM;
- SFS:(10019020)(4636009)(7916004)(39860400002)(376002)(346002)(396003)(136003)(366004)(189003)(199004)(11346002)(446003)(486006)(6916009)(66946007)(14454004)(66476007)(66556008)(66446008)(478600001)(64756008)(33656002)(81166006)(81156014)(80792005)(6246003)(316002)(25786009)(99286004)(5660300002)(8676002)(1076003)(186003)(386003)(6506007)(55236004)(3846002)(305945005)(102836004)(26005)(7736002)(476003)(2906002)(86362001)(66066001)(6116002)(8936002)(966005)(33716001)(229853002)(6486002)(14444005)(6512007)(6436002)(9686003)(6306002)(256004)(71190400001)(52116002)(76176011)(71200400001);
- DIR:OUT; SFP:1102; SCL:1; SRVR:BY5PR18MB3364;
- H:BY5PR18MB3122.namprd18.prod.outlook.com; FPR:; SPF:None; LANG:en;
- PTR:InfoNoRecords; MX:1; A:1; 
-received-spf: None (protection.outlook.com: suse.com does not designate
- permitted sender hosts)
-x-ms-exchange-senderadcheck: 1
-x-microsoft-antispam: BCL:0;
-x-microsoft-antispam-message-info: oEzQk6iCJmMGLg7TBmafGg2jyft22uZzKlOYyLQ+CtHhrRyQRIm2jfMUnfWJyU4+ww38oS45Ftl4SBEu/c74mlhDNlDrVbD8bYG7BXBmnEvyjthduY/ZAzHhMT2Pc5qV45nST560pQZE0Rk5CJUVbe3mLJ+awvf99CH8/v94buNIvp8pS5cM7yEgnuEp9WaXo7Cm8NptTC3Ir2tFERUag+SWbYwHSJP5HQ0bHVu9hg50msYEZobqG9MAZjseeG/P/1SubMij0rRBXLx/cYPUIGdjXHhWbGqFgGLdkeeTazMb2SqPhn2hP6b2yaWGnwMxyKvkmneQG7aG9YLacr95pTq+L8ApM9MIIWM2kaT6A1rShOpsWFZnem0hityZsp1+4FCzUcEGW20BKzN/F5Nmt87qhChLMsCMK6Ax9iuoDhoaSNnz4UQ578bLcxt6fSrZ
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <1AE7D5AAD6DFC5489FE0EE240ED10659@namprd18.prod.outlook.com>
-Content-Transfer-Encoding: quoted-printable
+ (envelope-from <ps@pks.im>) id 1iWcfB-0001GC-Le
+ for grub-devel@gnu.org; Mon, 18 Nov 2019 03:45:38 -0500
+Received: from out4-smtp.messagingengine.com ([66.111.4.28]:49953)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1iWcfB-0001Fo-Hg
+ for grub-devel@gnu.org; Mon, 18 Nov 2019 03:45:37 -0500
+Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
+ by mailout.nyi.internal (Postfix) with ESMTP id 4B94222475;
+ Mon, 18 Nov 2019 03:45:37 -0500 (EST)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute1.internal (MEProxy); Mon, 18 Nov 2019 03:45:37 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
+ :to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding; s=fm2; bh=QNq9vci4mJ43/
+ dGuNW+BQmtScaOsw9g7YubXPjnKBDQ=; b=ReNjJTVTDcXqWt8KOeDO/lNwWBtyD
+ 518BvgXVoI5iz+RqadMTT2L42HFRNGQAhPV7K3eY9UnOXx7/acAk7soNRz1LT+UO
+ TJXuZchML/Wt3nRJAUCLPcS1JddiUlzv6cZqOQXodlCidPoKcO5az+THJKFThKPE
+ rI8wkNn8f2Bjz5JY/ESjuGkrBxHhZ36Q7vR5Q4nQRTD5NbzlYpZdgnlj9/w/w3VX
+ R6f/7NZ+/xT2hIyXk0wROUA2bU5dVc/+qIUj756JvIBKPOwbIPNocbt7R3+mdvch
+ X6qJ+FkuGE0b97iQeeMswdN5YjAcHHgHMZ8Bin3u8RDu1ECEpFmuXEvRw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-transfer-encoding:date:from
+ :in-reply-to:message-id:mime-version:references:subject:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm1; bh=QNq9vci4mJ43/dGuNW+BQmtScaOsw9g7YubXPjnKBDQ=; b=MNEtq4PR
+ bCVOdbH1cndrV/5IkvPaypG6xSbBPwWN//3n+J/o+uRtAvB7RnnUytpvImc+gYNH
+ 4u7lZdTzYGHI9fqzb0DmfguoUSXKn2ULJBuq9gji3448c7UtQkkEcFX4KxYwRW78
+ 1h5lkzCQYUvSu9g902xBhvxsK0HuDW+mInkujZjTdg/MKqa4nCsdocAnBdbdtr7M
+ yHmsgyU9zVDtiJtRZmiJLIZLenknkEXgu6re7jGAatFBl7RRTwdXWZkrH6nEdhln
+ AynxroO4bdZghIeiP8rAY9DIVvv+xU00dGCiKYtAwTVwRRwMOaeCdf7L709VRV05
+ gfp5yRcAgW/j4w==
+X-ME-Sender: <xms:MVrSXcReSX98K8EjSAaDyE4b28HihTiKcRVeB4RZzCaR7NdUOndCmw>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedrudeggedguddvgecutefuodetggdotefrod
+ ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
+ necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
+ enucfjughrpefhvffufffkofgjfhgggfestdekredtredttdenucfhrhhomheprfgrthhr
+ ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeekledrud
+ egrddvvdelrddukedunecurfgrrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
+ necuvehluhhsthgvrhfuihiivgeptd
+X-ME-Proxy: <xmx:MVrSXXRU_-s7BxMDywHunNNCnmiD17mwsMq5FLfmI2gBmOSwyvjdIw>
+ <xmx:MVrSXccgTfK0nE99IRpKoMapP4fEVhBABjRpiKEj6J9GJ1KxRTtU0g>
+ <xmx:MVrSXVcMNQe-sXQqxFjrlHeT-e6hzJqvB5Yb3P62Mqt9jwEfc9-M2g>
+ <xmx:MVrSXYoRCLK2zmErSDxiY92DebngRimRY0A0EPmbeObdzZyg8HwQKQ>
+Received: from NSJAIL (x590ee5b5.dyn.telefonica.de [89.14.229.181])
+ by mail.messagingengine.com (Postfix) with ESMTPA id 3BA618005C;
+ Mon, 18 Nov 2019 03:45:36 -0500 (EST)
+Received: from localhost (<unknown> [10.192.0.11])
+ by NSJAIL (OpenSMTPD) with ESMTPSA id 39146235
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Mon, 18 Nov 2019 08:45:32 +0000 (UTC)
+From: Patrick Steinhardt <ps@pks.im>
+To: grub-devel@gnu.org
+Cc: Patrick Steinhardt <ps@pks.im>, Max Tottenham <mtottenh@akamai.com>,
+ Daniel Kiper <dkiper@net-space.pl>, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v4 4/6] afsplitter: Move into its own module
+Date: Mon, 18 Nov 2019 09:45:15 +0100
+Message-Id: <f95f7b1c20baf4d9be0e755bdf84b9dfc159d941.1574066413.git.ps@pks.im>
+X-Mailer: git-send-email 2.24.0
+In-Reply-To: <cover.1574066413.git.ps@pks.im>
+References: <cover.1572717208.git.ps@pks.im> <cover.1574066413.git.ps@pks.im>
 MIME-Version: 1.0
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6ddfa169-640e-481a-b14c-08d76bfe0fae
-X-MS-Exchange-CrossTenant-originalarrivaltime: 18 Nov 2019 08:05:22.7885 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 856b813c-16e5-49a5-85ec-6f081e13b527
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: SahH/c4OrS6O0U60niTWg4UUaaRumlDbB+s4LK6cj8TfDGMohL0oDUF7eDox7AIo
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3364
-X-OriginatorOrg: suse.com
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 15.124.2.85
+X-Received-From: 66.111.4.28
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -107,90 +82,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 Nov 2019 08:06:30 -0000
+X-List-Received-Date: Mon, 18 Nov 2019 08:45:40 -0000
 
-On Thu, Oct 24, 2019 at 05:21:04PM +0200, Daniel Kiper wrote:
-> On Thu, Oct 24, 2019 at 04:43:58AM +0000, Michael Chang wrote:
-> > On Wed, Oct 23, 2019 at 12:48:23PM +0200, Daniel Kiper wrote:
-> > > On Wed, Oct 16, 2019 at 06:15:30AM +0000, Michael Chang wrote:
-> > > > The lvm cache logical volume is the logical volume consisting of th=
-e
-> > > > original and the cache pool logical volume. The original is usually=
- on a
-> > > > larger and slower storage device while the cache pool is on a small=
-er
-> > > > and faster one. The performance of the original volume can be impro=
-ved
-> > > > by storing the frequently used data on the cache pool to utilize th=
-e
-> > > > greater performance of faster device.
-> > > >
-> > > > The default cache mode "writethrough" ensures that any data written=
- will
-> > > > be stored both in the cache and on the origin LV, therefore grub ca=
-n go
-> > > > straight to read the original lv as no data loss is guarenteed.
-> > > >
-> > > > The second cache mode is "writeback", which delays writing from the
-> > > > cache pool back to the origin LV to have increased performance. The
-> > > > drawback is potential data loss if losing the associated cache devi=
-ce.
-> > > >
-> > > > During the boot time grub reads the LVM offline i.e. LVM volumes ar=
-e not
-> > > > activated and mounted, IMHO it should be fine to read directly from
-> > > > original lv since all cached data should have been flushed back in =
-the
-> > > > process of taking it offline.
-> > >
-> > > Is it possible to enforce all GRUB writes to the original device inst=
-ead
-> > > of cache during installation process?
-> >
-> > I couldn't give concrete answer whether it is possible, but it sounds t=
-o
-> > me not good idea because in general bypassing the cache could
-> > potentially break the consistency of data and the data being cached.
-> >
-> > Perhaps some system calls could help to sync the data out of the lvm
-> > cache to the original LV during installation process. It seems fsync
-> > does it for us, but I didn't have good idea either if it is enough.
->=20
-> May I ask you to investigate that and if it is needed add required
-> install code. I mean fsync(), etc.
+While the AFSplitter code is currently used only by the luks module,
+upcoming support for luks2 will add a second module that depends on it.
+To avoid any linker errors when adding the code to both modules because
+of duplicated symbols, this commit moves it into its own standalone
+module "afsplitter" as a preparatory step.
 
-As far as what I learned, the fsync did not write back dirty cache to
-the orginal device, instead it would update associated cache metadata to
-complete the write transaction with the cache device and then having the
-write cache up to date. Without the operation, metadata is commited
-every second and data would be completely lost/evaporated if power
-failure happened in between.=20
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+ grub-core/Makefile.core.def | 6 +++++-
+ grub-core/disk/AFSplitter.c | 3 +++
+ 2 files changed, 8 insertions(+), 1 deletion(-)
 
-To write back dirty cache, as lvm cache did not support dirty cache
-flush per block range, there'no way to do it for file. Instead the
-"cleaner" policy is implemented and can be used to write back "all"
-dirty blocks in a cache, which effectively drain all dirty cache
-gradually to attain and last in the "clean" state, which can be useful
-for shrinking or decommissioning a cache. The result and effect is not
-what we are looking for here.=20
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 037de4023..db346a9f4 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1181,10 +1181,14 @@ module = {
+   common = lib/json/json.c;
+ };
+ 
++module = {
++  name = afsplitter;
++  common = disk/AFSplitter.c;
++};
++
+ module = {
+   name = luks;
+   common = disk/luks.c;
+-  common = disk/AFSplitter.c;
+ };
+ 
+ module = {
+diff --git a/grub-core/disk/AFSplitter.c b/grub-core/disk/AFSplitter.c
+index f5a8ddc61..249163ff0 100644
+--- a/grub-core/disk/AFSplitter.c
++++ b/grub-core/disk/AFSplitter.c
+@@ -21,9 +21,12 @@
+  */
+ 
+ #include <grub/crypto.h>
++#include <grub/dl.h>
+ #include <grub/mm.h>
+ #include <grub/misc.h>
+ 
++GRUB_MOD_LICENSE ("GPLv2+");
++
+ gcry_err_code_t AF_merge (const gcry_md_spec_t * hash, grub_uint8_t * src,
+ 			  grub_uint8_t * dst, grub_size_t blocksize,
+ 			  grub_size_t blocknumbers);
+-- 
+2.24.0
 
-In conclusion, it seems no way to enforce all grub writes to the
-original device. That means grub may suffer from power failure that
-leads to dirty cache not being flushed and is inept reading data flagged
-as dirty in cache. But even though, as long as such case is only
-subjected to writeback mode that is generally difficult to deal with
-data lost whenever accident comes up, I'd still like to propose my
-(relatively simple) patch and treat reading dirty data in cache as an
-enhancement to be more resilience to potential data loss.
-
-Thanks,
-Michael
-
->=20
-> Daniel
->=20
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
 
