@@ -1,37 +1,111 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iVcfg-0007ze-5R
-	for mharc-grub-devel@gnu.org; Fri, 15 Nov 2019 09:34:00 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33525)
+	id 1iWbht-0002E8-Mr
+	for mharc-grub-devel@gnu.org; Mon, 18 Nov 2019 02:44:22 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45333)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <pmenzel@molgen.mpg.de>) id 1iVcfc-0007u4-UN
- for grub-devel@gnu.org; Fri, 15 Nov 2019 09:33:58 -0500
+ (envelope-from <mpartap@gmx.net>) id 1iWbhq-0002Ds-6f
+ for grub-devel@gnu.org; Mon, 18 Nov 2019 02:44:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <pmenzel@molgen.mpg.de>) id 1iVcfa-0005Rf-1U
- for grub-devel@gnu.org; Fri, 15 Nov 2019 09:33:55 -0500
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:48853 helo=mx1.molgen.mpg.de)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1iVcfZ-0004os-5P
- for grub-devel@gnu.org; Fri, 15 Nov 2019 09:33:53 -0500
-Received: from rabammel.molgen.mpg.de (rabammel.molgen.mpg.de [141.14.30.220])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128
- bits)) (No client certificate requested)
- (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id 4A7D120643CC9
- for <grub-devel@gnu.org>; Fri, 15 Nov 2019 15:33:36 +0100 (CET)
-To: grub-devel@gnu.org
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: error: the initrd is too big
-Message-ID: <1f0f4e3d-bef5-4b58-05f9-76163efa8ad0@molgen.mpg.de>
-Date: Fri, 15 Nov 2019 15:33:35 +0100
+ (envelope-from <mpartap@gmx.net>) id 1iWbhn-0002aC-UV
+ for grub-devel@gnu.org; Mon, 18 Nov 2019 02:44:17 -0500
+Received: from mout.gmx.net ([212.227.15.19]:42063)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <mpartap@gmx.net>) id 1iWbhn-0002ZR-7o
+ for grub-devel@gnu.org; Mon, 18 Nov 2019 02:44:15 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1574063052;
+ bh=Y8tw/ba7c3aZPaT7M0XxV+UweRg5qu270sxwdEp1rSw=;
+ h=X-UI-Sender-Class:To:References:Subject:Cc:From:Date;
+ b=hSBBZLO3syd5nEr6YRG6A4qrsLGvamji6q5dimkpNAKVAFS3PJv7jo0mYzK6+CBlJ
+ rCTzLYW3Btz3pHNPNGyTXJLM4lj7SNHRJ8PuC0JFJ9thLnplKU3Uhk1Osy/8nyxZQE
+ PZtQkkjQrywgAmAKka5hJoFc6lFtaYAWxLZWACUA=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from [192.168.1.201] ([89.16.157.93]) by mail.gmx.com (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1Mf0BM-1hunqb37hi-00gYPX; Mon, 18
+ Nov 2019 08:44:12 +0100
+To: phcoder@gmail.com
+References: 
+Subject: Re: workaround for MS Windows' insanity (ignores partition types /
+ hidden flag since 2018)
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
+From: Marcel Partap <mpartap@gmx.net>
+Autocrypt: addr=mpartap@gmx.net; prefer-encrypt=mutual; keydata=
+ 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
+Message-ID: <45a8636c-1265-f2dd-f6b1-c3a5a444b2d6@gmx.net>
+Date: Mon, 18 Nov 2019 08:44:06 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.0
+ Thunderbird/68.2.2
 MIME-Version: 1.0
-Content-Type: multipart/signed; protocol="application/pkcs7-signature";
- micalg=sha-256; boundary="------------ms070505080307060507010105"
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:fc4X+u0mcnBZSEq8E3CTEGb5C25g15NVBSngE4ZNToIqN1h2kDs
+ PXzkX5Knqv8bAItAVJpTW8p+AfwOoOAcON8YexwX73t0vpER3efMSJlznExsIGn915AqRdU
+ HFORbla6vkkXJaCpzke/7000mRSQriRxv0ijYaWltNy1ZkdFtpKjByXXnXbUhUNaXkLtqEx
+ 3UjpCHcDifLJpm2Y/WV8Q==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:qtkwJytoJZE=:n86EF1ddIRY758mIbLSiDx
+ uxnJzKOfhtA25a8opN6PW8TEdPDlAiERQE0WSokkNftPxxopM0cu6GYW8qhQxJVaBAOmVEOJa
+ 2AbgRMxKKgI6YsKBubbTWHBk1NdSg/K9PacVIGdGKihmbTqS2qCoUjEjqtvIroEJCTCCpdtvT
+ 0iaA+U+sJejSaeqQ1hK5u4shpFI4RxF0vINvBSi18icVnKcwD6FJ65LATiMCp1qeehArw1aPL
+ CYRG/plkb6O/iJpbZjS5tGqeHGxMCdKTHQb7k0CaPZD3R27Rhz1/WJDre1SpHG90CD9399Kvl
+ vhXsMdO0dQ3IBLBcsu07atnO9EIguUb52I559g3HFfWhDxPDD+uGoG0XJP1PABEIaITz3JKJs
+ qDi9aD3i5TVEN2WbWXIsGhRgot4f309JHWCOQujy2xI7TRm7SGHBPE4M1FzeNamIdPdRdG3Fi
+ Yk/IXnxSwz5F4Nb/bJRHQhd+h4Mc3FnTd8BRHAmgo52TQI2bZsY26KsVUGSysBOodeGpwz39X
+ CQ3yRdYUyd4YNctM78XRiv0Qclg1QLtw67dvXl8HuRDNA+0Cn7UEVdSHw19jrq0bqUWnJGwLB
+ BWZAdGsu6NBwHZNB1L37D+E19onzpx+xplIxrUs1nbY4C1NIU1cPggREZ5yh+yTuOxyI5S0oR
+ jZao19wOn4LqZzPAu5/Iq1hu6q6iifnNSStiCF8fRKjcyzQfrgUk1dT3W/AzYY6xHWBv/R+8i
+ aY/gi+BMNIv4dwI3pl/isXwpKukdxq3rXqSZS15szTe4MmWqYMWtYDWF356nPSLYm9zRhTpjo
+ U+4ESb4lOyE3jNf0S4SFrMwM9Xs+9sqjXLK70Nk+KZwZpObueMc54Z2bGogUo/Tyl1Yfein88
+ T19T8I7AKfolW00j8WtE5sCcmsJyapTMss/ugFomsaqT5DNvUvKZUJWiahjoUOMRNprOQcXYT
+ W0u7zSzIkO8E4ToeTMUkm07oOILw+lnQfKpUU5slorTNTXe0ldjLFozvcHWRVNOQO52qvYdRo
+ hIkoA65wVb12KqMxC2tkb6z3kiTq6OonWzV2K/Mv+y/6BvqaEmcQhfy9us69kXplg3PpD+6nk
+ bjiehaeU8oxPkyr6H8CCd/8hnh+0E93rqAZIw/PwbbnlEaMdXxMXdVc7TlOduJuvYUuG64dkQ
+ xOlK9+4Vm0qIkKR7xkvuwepw5uLyn2sN0wtWyhq4L34Eb9OkkJncJEG+NiBzMS6FlpIl+/nxX
+ 6AWouVWawhVq09W/+xfzHtmKUX5S3L9ptBlzNW5PntZx11U4dxuCEUedApw8=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 141.14.17.11
+X-Received-From: 212.227.15.19
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -43,135 +117,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 Nov 2019 14:33:58 -0000
+X-List-Received-Date: Mon, 18 Nov 2019 07:44:19 -0000
 
-This is a cryptographically signed message in MIME format.
+>> On Wed, 13 Nov 2019, 17:12 Marcel Partap, <address@hidden> wrote:
+>> [=E2=80=A6] I propose to add a flag that overrides this code:
+>>     >   static inline int
+>>     >   grub_msdos_partition_is_empty (int type)
+>>     >   {
+>>     >     return (type =3D=3D GRUB_PC_PARTITION_TYPE_NONE);
+>>     >   }
+>>     to allow booting from partitions of type 0 empty/none.
+>>
+From my limited impact analysis (rg -pzLuuC50 partition_is_empty), the on=
+ly change in behaviour would be grub not failing to boot from such a parti=
+tion.
+Other opinions on this?
 
---------------ms070505080307060507010105
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
+> Type 0 means that entry is empty and changing this is to expose bunch of=
+ garbage partition
+Where would these come from? I never encountered a partition of type 0 in =
+the wild.. No software seems to put partitions into the part table, then f=
+lag them as empty.. which is why this should be a no-impact fix, especiall=
+y when it is a grub config flag.
 
-Dear GRUB folks,
+> and this is behavior followed by other consumers like Linux and BSD.
+Yes of course the current behaviour is default because it is sane. But in =
+a world where insane software still plays a dominating rule, sometimes con=
+scious non-sane workarounds can be an apt kludge.
 
+> However we can assist you in finding a better solution. Did you already =
+consider alternative partition maps? I'd try msdos+gpt or msdos+BSD or msd=
+os+sunpc.
 
-I built Linux 5.4-rc7 with an initrd and additional options
-like KASAN selected. When starting the 9.8 MB LZ4 compressed
-initrd on a Dell Latitude E7250 with 16 GB RAM GRUB shows:
+Yes I tried with hybrid DOS/GPT partition scheme, no dice.
 
-    error: the initrd is too big
+> Another workaround is to put some fake FAT structures that will end up a=
+s showing as a FS. You can even put some explanation files there
 
-UEFI is used and GRUB 2.04 from Debian Sid/unstable.
-
-Any idea, how to debug this?
-
-
-Kind regards,
-
-Paul
-
-
---------------ms070505080307060507010105
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
-
-MIAGCSqGSIb3DQEHAqCAMIACAQExDzANBglghkgBZQMEAgEFADCABgkqhkiG9w0BBwEAAKCC
-EFowggUSMIID+qADAgECAgkA4wvV+K8l2YEwDQYJKoZIhvcNAQELBQAwgYIxCzAJBgNVBAYT
-AkRFMSswKQYDVQQKDCJULVN5c3RlbXMgRW50ZXJwcmlzZSBTZXJ2aWNlcyBHbWJIMR8wHQYD
-VQQLDBZULVN5c3RlbXMgVHJ1c3QgQ2VudGVyMSUwIwYDVQQDDBxULVRlbGVTZWMgR2xvYmFs
-Um9vdCBDbGFzcyAyMB4XDTE2MDIyMjEzMzgyMloXDTMxMDIyMjIzNTk1OVowgZUxCzAJBgNV
-BAYTAkRFMUUwQwYDVQQKEzxWZXJlaW4genVyIEZvZXJkZXJ1bmcgZWluZXMgRGV1dHNjaGVu
-IEZvcnNjaHVuZ3NuZXR6ZXMgZS4gVi4xEDAOBgNVBAsTB0RGTi1QS0kxLTArBgNVBAMTJERG
-Ti1WZXJlaW4gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkgMjCCASIwDQYJKoZIhvcNAQEBBQAD
-ggEPADCCAQoCggEBAMtg1/9moUHN0vqHl4pzq5lN6mc5WqFggEcVToyVsuXPztNXS43O+FZs
-FVV2B+pG/cgDRWM+cNSrVICxI5y+NyipCf8FXRgPxJiZN7Mg9mZ4F4fCnQ7MSjLnFp2uDo0p
-eQcAIFTcFV9Kltd4tjTTwXS1nem/wHdN6r1ZB+BaL2w8pQDcNb1lDY9/Mm3yWmpLYgHurDg0
-WUU2SQXaeMpqbVvAgWsRzNI8qIv4cRrKO+KA3Ra0Z3qLNupOkSk9s1FcragMvp0049ENF4N1
-xDkesJQLEvHVaY4l9Lg9K7/AjsMeO6W/VRCrKq4Xl14zzsjz9AkH4wKGMUZrAcUQDBHHWekC
-AwEAAaOCAXQwggFwMA4GA1UdDwEB/wQEAwIBBjAdBgNVHQ4EFgQUk+PYMiba1fFKpZFK4OpL
-4qIMz+EwHwYDVR0jBBgwFoAUv1kgNgB5oKAia4zV8mHSuCzLgkowEgYDVR0TAQH/BAgwBgEB
-/wIBAjAzBgNVHSAELDAqMA8GDSsGAQQBga0hgiwBAQQwDQYLKwYBBAGBrSGCLB4wCAYGZ4EM
-AQICMEwGA1UdHwRFMEMwQaA/oD2GO2h0dHA6Ly9wa2kwMzM2LnRlbGVzZWMuZGUvcmwvVGVs
-ZVNlY19HbG9iYWxSb290X0NsYXNzXzIuY3JsMIGGBggrBgEFBQcBAQR6MHgwLAYIKwYBBQUH
-MAGGIGh0dHA6Ly9vY3NwMDMzNi50ZWxlc2VjLmRlL29jc3ByMEgGCCsGAQUFBzAChjxodHRw
-Oi8vcGtpMDMzNi50ZWxlc2VjLmRlL2NydC9UZWxlU2VjX0dsb2JhbFJvb3RfQ2xhc3NfMi5j
-ZXIwDQYJKoZIhvcNAQELBQADggEBAIcL/z4Cm2XIVi3WO5qYi3FP2ropqiH5Ri71sqQPrhE4
-eTizDnS6dl2e6BiClmLbTDPo3flq3zK9LExHYFV/53RrtCyD2HlrtrdNUAtmB7Xts5et6u5/
-MOaZ/SLick0+hFvu+c+Z6n/XUjkurJgARH5pO7917tALOxrN5fcPImxHhPalR6D90Bo0fa3S
-PXez7vTXTf/D6OWST1k+kEcQSrCFWMBvf/iu7QhCnh7U3xQuTY+8npTD5+32GPg8SecmqKc2
-2CzeIs2LgtjZeOJVEqM7h0S2EQvVDFKvaYwPBt/QolOLV5h7z/0HJPT8vcP9SpIClxvyt7bP
-ZYoaorVyGTkwggWNMIIEdaADAgECAgwcOtRQhH7u81j4jncwDQYJKoZIhvcNAQELBQAwgZUx
-CzAJBgNVBAYTAkRFMUUwQwYDVQQKEzxWZXJlaW4genVyIEZvZXJkZXJ1bmcgZWluZXMgRGV1
-dHNjaGVuIEZvcnNjaHVuZ3NuZXR6ZXMgZS4gVi4xEDAOBgNVBAsTB0RGTi1QS0kxLTArBgNV
-BAMTJERGTi1WZXJlaW4gQ2VydGlmaWNhdGlvbiBBdXRob3JpdHkgMjAeFw0xNjExMDMxNTI0
-NDhaFw0zMTAyMjIyMzU5NTlaMGoxCzAJBgNVBAYTAkRFMQ8wDQYDVQQIDAZCYXllcm4xETAP
-BgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxhbmNrLUdlc2VsbHNjaGFmdDEVMBMG
-A1UEAwwMTVBHIENBIC0gRzAyMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnhx4
-59Lh4WqgOs/Md04XxU2yFtfM15ZuJV0PZP7BmqSJKLLPyqmOrADfNdJ5PIGBto2JBhtRRBHd
-G0GROOvTRHjzOga95WOTeura79T21FWwwAwa29OFnD3ZplQs6HgdwQrZWNi1WHNJxn/4mA19
-rNEBUc5urSIpZPvZi5XmlF3v3JHOlx3KWV7mUteB4pwEEfGTg4npPAJbp2o7arxQdoIq+Pu2
-OsvqhD7Rk4QeaX+EM1QS4lqd1otW4hE70h/ODPy1xffgbZiuotWQLC6nIwa65Qv6byqlIX0q
-Zuu99Vsu+r3sWYsL5SBkgecNI7fMJ5tfHrjoxfrKl/ErTAt8GQIDAQABo4ICBTCCAgEwEgYD
-VR0TAQH/BAgwBgEB/wIBATAOBgNVHQ8BAf8EBAMCAQYwKQYDVR0gBCIwIDANBgsrBgEEAYGt
-IYIsHjAPBg0rBgEEAYGtIYIsAQEEMB0GA1UdDgQWBBTEiKUH7rh7qgwTv9opdGNSG0lwFjAf
-BgNVHSMEGDAWgBST49gyJtrV8UqlkUrg6kviogzP4TCBjwYDVR0fBIGHMIGEMECgPqA8hjpo
-dHRwOi8vY2RwMS5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1Yi9jcmwvY2Fjcmwu
-Y3JsMECgPqA8hjpodHRwOi8vY2RwMi5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1
-Yi9jcmwvY2FjcmwuY3JsMIHdBggrBgEFBQcBAQSB0DCBzTAzBggrBgEFBQcwAYYnaHR0cDov
-L29jc3AucGNhLmRmbi5kZS9PQ1NQLVNlcnZlci9PQ1NQMEoGCCsGAQUFBzAChj5odHRwOi8v
-Y2RwMS5wY2EuZGZuLmRlL2dsb2JhbC1yb290LWcyLWNhL3B1Yi9jYWNlcnQvY2FjZXJ0LmNy
-dDBKBggrBgEFBQcwAoY+aHR0cDovL2NkcDIucGNhLmRmbi5kZS9nbG9iYWwtcm9vdC1nMi1j
-YS9wdWIvY2FjZXJ0L2NhY2VydC5jcnQwDQYJKoZIhvcNAQELBQADggEBABLpeD5FygzqOjj+
-/lAOy20UQOGWlx0RMuPcI4nuyFT8SGmK9lD7QCg/HoaJlfU/r78ex+SEide326evlFAoJXIF
-jVyzNltDhpMKrPIDuh2N12zyn1EtagqPL6hu4pVRzcBpl/F2HCvtmMx5K4WN1L1fmHWLcSap
-dhXLvAZ9RG/B3rqyULLSNN8xHXYXpmtvG0VGJAndZ+lj+BH7uvd3nHWnXEHC2q7iQlDUqg0a
-wIqWJgdLlx1Q8Dg/sodv0m+LN0kOzGvVDRCmowBdWGhhusD+duKV66pBl+qhC+4LipariWaM
-qK5ppMQROATjYeNRvwI+nDcEXr2vDaKmdbxgDVwwggWvMIIEl6ADAgECAgweKlJIhfynPMVG
-/KIwDQYJKoZIhvcNAQELBQAwajELMAkGA1UEBhMCREUxDzANBgNVBAgMBkJheWVybjERMA8G
-A1UEBwwITXVlbmNoZW4xIDAeBgNVBAoMF01heC1QbGFuY2stR2VzZWxsc2NoYWZ0MRUwEwYD
-VQQDDAxNUEcgQ0EgLSBHMDIwHhcNMTcxMTE0MTEzNDE2WhcNMjAxMTEzMTEzNDE2WjCBizEL
-MAkGA1UEBhMCREUxIDAeBgNVBAoMF01heC1QbGFuY2stR2VzZWxsc2NoYWZ0MTQwMgYDVQQL
-DCtNYXgtUGxhbmNrLUluc3RpdHV0IGZ1ZXIgbW9sZWt1bGFyZSBHZW5ldGlrMQ4wDAYDVQQL
-DAVNUElNRzEUMBIGA1UEAwwLUGF1bCBNZW56ZWwwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAw
-ggEKAoIBAQDIh/UR/AX/YQ48VWWDMLTYtXjYJyhRHMc81ZHMMoaoG66lWB9MtKRTnB5lovLZ
-enTIUyPsCrMhTqV9CWzDf6v9gOTWVxHEYqrUwK5H1gx4XoK81nfV8oGV4EKuVmmikTXiztGz
-peyDmOY8o/EFNWP7YuRkY/lPQJQBeBHYq9AYIgX4StuXu83nusq4MDydygVOeZC15ts0tv3/
-6WmibmZd1OZRqxDOkoBbY3Djx6lERohs3IKS6RKiI7e90rCSy9rtidJBOvaQS9wvtOSKPx0a
-+2pAgJEVzZFjOAfBcXydXtqXhcpOi2VCyl+7+LnnTz016JJLsCBuWEcB3kP9nJYNAgMBAAGj
-ggIxMIICLTAJBgNVHRMEAjAAMA4GA1UdDwEB/wQEAwIF4DAdBgNVHSUEFjAUBggrBgEFBQcD
-AgYIKwYBBQUHAwQwHQYDVR0OBBYEFHM0Mc3XjMLlhWpp4JufRELL4A/qMB8GA1UdIwQYMBaA
-FMSIpQfuuHuqDBO/2il0Y1IbSXAWMCAGA1UdEQQZMBeBFXBtZW56ZWxAbW9sZ2VuLm1wZy5k
-ZTB9BgNVHR8EdjB0MDigNqA0hjJodHRwOi8vY2RwMS5wY2EuZGZuLmRlL21wZy1nMi1jYS9w
-dWIvY3JsL2NhY3JsLmNybDA4oDagNIYyaHR0cDovL2NkcDIucGNhLmRmbi5kZS9tcGctZzIt
-Y2EvcHViL2NybC9jYWNybC5jcmwwgc0GCCsGAQUFBwEBBIHAMIG9MDMGCCsGAQUFBzABhido
-dHRwOi8vb2NzcC5wY2EuZGZuLmRlL09DU1AtU2VydmVyL09DU1AwQgYIKwYBBQUHMAKGNmh0
-dHA6Ly9jZHAxLnBjYS5kZm4uZGUvbXBnLWcyLWNhL3B1Yi9jYWNlcnQvY2FjZXJ0LmNydDBC
-BggrBgEFBQcwAoY2aHR0cDovL2NkcDIucGNhLmRmbi5kZS9tcGctZzItY2EvcHViL2NhY2Vy
-dC9jYWNlcnQuY3J0MEAGA1UdIAQ5MDcwDwYNKwYBBAGBrSGCLAEBBDARBg8rBgEEAYGtIYIs
-AQEEAwYwEQYPKwYBBAGBrSGCLAIBBAMGMA0GCSqGSIb3DQEBCwUAA4IBAQCQs6bUDROpFO2F
-Qz2FMgrdb39VEo8P3DhmpqkaIMC5ZurGbbAL/tAR6lpe4af682nEOJ7VW86ilsIJgm1j0ueY
-aOuL8jrN4X7IF/8KdZnnNnImW3QVni6TCcc+7+ggci9JHtt0IDCj5vPJBpP/dKXLCN4M+exl
-GXYpfHgxh8gclJPY1rquhQrihCzHfKB01w9h9tWZDVMtSoy9EUJFhCXw7mYUsvBeJwZesN2B
-fndPkrXx6XWDdU3S1LyKgHlLIFtarLFm2Hb5zAUR33h+26cN6ohcGqGEEzgIG8tXS8gztEaj
-1s2RyzmKd4SXTkKR3GhkZNVWy+gM68J7jP6zzN+cMYIDmjCCA5YCAQEwejBqMQswCQYDVQQG
-EwJERTEPMA0GA1UECAwGQmF5ZXJuMREwDwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4
-LVBsYW5jay1HZXNlbGxzY2hhZnQxFTATBgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzF
-RvyiMA0GCWCGSAFlAwQCAQUAoIIB8TAYBgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqG
-SIb3DQEJBTEPFw0xOTExMTUxNDMzMzVaMC8GCSqGSIb3DQEJBDEiBCCIuRxT9u/Z/N4tjDDu
-04FOrfev87hTUDkpEJr9ud6KWDBsBgkqhkiG9w0BCQ8xXzBdMAsGCWCGSAFlAwQBKjALBglg
-hkgBZQMEAQIwCgYIKoZIhvcNAwcwDgYIKoZIhvcNAwICAgCAMA0GCCqGSIb3DQMCAgFAMAcG
-BSsOAwIHMA0GCCqGSIb3DQMCAgEoMIGJBgkrBgEEAYI3EAQxfDB6MGoxCzAJBgNVBAYTAkRF
-MQ8wDQYDVQQIDAZCYXllcm4xETAPBgNVBAcMCE11ZW5jaGVuMSAwHgYDVQQKDBdNYXgtUGxh
-bmNrLUdlc2VsbHNjaGFmdDEVMBMGA1UEAwwMTVBHIENBIC0gRzAyAgweKlJIhfynPMVG/KIw
-gYsGCyqGSIb3DQEJEAILMXygejBqMQswCQYDVQQGEwJERTEPMA0GA1UECAwGQmF5ZXJuMREw
-DwYDVQQHDAhNdWVuY2hlbjEgMB4GA1UECgwXTWF4LVBsYW5jay1HZXNlbGxzY2hhZnQxFTAT
-BgNVBAMMDE1QRyBDQSAtIEcwMgIMHipSSIX8pzzFRvyiMA0GCSqGSIb3DQEBAQUABIIBAGyx
-vZwcM1zTR5TkqKJrKtStlep41VaOL0G48FGBi3R6sabHbxZxoNn5wLulnd+NalNsNO03LF/T
-R2FBH7UcdGmkmy9G1wPxDJIwJr458LLv0+NTD/8/aLodhqWyxwXX79eP0MTP46gFOgDteXAL
-jE72wzeGnKhGquS5hcIAv6mLxPOb6PTJnH6uwefeVgVZJs9E3IJVvVvMPqK3chLh1tuhGYow
-Nq6CQo9zXK1qXg+iXB9Q4xCWtUStt69zjpA8zu9YK/ixJnhk7xuwUkOjoK+hnL7UseYiR67u
-GQ60uamnKVhitZ+E4GKGpVII+Me+g3mH+Tt8iO26tZBt9dVk91AAAAAAAAA=
---------------ms070505080307060507010105--
+That might be a way, but I would have no idea how to do that and it is som=
+ewhat more complex to apply..
 
