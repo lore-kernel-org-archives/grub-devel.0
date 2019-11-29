@@ -1,43 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iaiTs-0008Nl-8D
-	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2019 10:46:52 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36081)
+	id 1iaiaN-0005Tt-1L
+	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2019 10:53:35 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46816)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iaiTo-0008H9-UF
- for grub-devel@gnu.org; Fri, 29 Nov 2019 10:46:50 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1iaiaF-0005N1-Ub
+ for grub-devel@gnu.org; Fri, 29 Nov 2019 10:53:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iaiTl-0007c8-VN
- for grub-devel@gnu.org; Fri, 29 Nov 2019 10:46:46 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:55751)
+ (envelope-from <dkiper@net-space.pl>) id 1iaiaC-0002dY-Mz
+ for grub-devel@gnu.org; Fri, 29 Nov 2019 10:53:26 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:55781)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iaiTl-0007Tv-2E
- for grub-devel@gnu.org; Fri, 29 Nov 2019 10:46:45 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:50534 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iaiaC-0002Sc-BB
+ for grub-devel@gnu.org; Fri, 29 Nov 2019 10:53:24 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50540 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1869428AbfK2Pqh (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 29 Nov 2019 16:46:37 +0100
+ id S1934004AbfK2PxU (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 29 Nov 2019 16:53:20 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 29 Nov 2019 16:46:35 +0100
+Date: Fri, 29 Nov 2019 16:53:18 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
- The development of GRUB 2 <grub-devel@gnu.org>,
- Daniel Kiper <daniel.kiper@oracle.com>,
- Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
-Subject: Re: [PATCH v5 4/5] normal/main: Search for specific config files for
- netboot
-Message-ID: <20191129154635.77b4gp2nyq3gfhq3@tomti.i.net-space.pl>
-References: <20191029141612.29488-1-javierm@redhat.com>
- <20191029141612.29488-5-javierm@redhat.com>
- <CAEaD8JOJXWuV+bBqK+ROjyKW3q-Hdc_nGHzDEfoEjs5=pRDUNw@mail.gmail.com>
- <8509c8d0-69f7-f207-e73b-47e666ebc7be@redhat.com>
- <CAEaD8JNcfawXb1esy+GKv0c-ueO_BaFuGyPPcGCh6EW_ukbi-g@mail.gmail.com>
- <b445aaf2-8324-5b9f-11bf-36099aef716a@redhat.com>
+Cc: grub-devel@gnu.org, Lenny Szubowicz <lszubowi@redhat.com>,
+ Mark Salter <msalter@redhat.com>
+Subject: Re: [PATCH] tftp: Normalize slashes in tftp paths
+Message-ID: <20191129155318.ipk5g4hbhcr32fqp@tomti.i.net-space.pl>
+References: <20191031103339.2682-1-javierm@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <b445aaf2-8324-5b9f-11bf-36099aef716a@redhat.com>
+In-Reply-To: <20191031103339.2682-1-javierm@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -53,26 +45,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Nov 2019 15:46:51 -0000
+X-List-Received-Date: Fri, 29 Nov 2019 15:53:30 -0000
 
-On Wed, Oct 30, 2019 at 06:02:35PM +0100, Javier Martinez Canillas wrote:
-> On 10/30/19 2:45 PM, Vladimir 'phcoder' Serbinenko wrote:
-> > We had a discussion with Daniel and agreed on following:
-> > 1) we accept the feature
+On Thu, Oct 31, 2019 at 11:33:39AM +0100, Javier Martinez Canillas wrote:
+> From: Lenny Szubowicz <lszubowi@redhat.com>
 >
-> Great, thanks.
+> Some tftp servers do not handle multiple consecutive slashes correctly;
+> this patch avoids sending tftp requests with non-normalized paths.
 >
-> > 2) we want to have an option to specify grub config file. And if this
-> > option is present, the scanning would be disabled
->
-> Sure, you mentioned that this should be a DHCP option. Which option were
-> you thinking that could be used for this?
+> Signed-off-by: Lenny Szubowicz <lszubowi@redhat.com>
+> Signed-off-by: Mark Salter <msalter@redhat.com>
+> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 
-We took closer look at DHCP RFC and it seems to us that it is more
-complicated than we expected. So, let's do this differently. Please add
-a variable which can be used to disable this feature. However, it should
-be noted in the GRUB doc that this variable has to be set in early
-config file.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+Except some nitpicks which I fix before committing...
+
+> ---
+>
+>  grub-core/net/tftp.c | 28 +++++++++++++++++++++++++---
+>  1 file changed, 25 insertions(+), 3 deletions(-)
+>
+> diff --git grub-core/net/tftp.c grub-core/net/tftp.c
+> index 7d90bf66e76..6dbb9cdbb7a 100644
+> --- grub-core/net/tftp.c
+> +++ grub-core/net/tftp.c
+> @@ -300,6 +300,25 @@ destroy_pq (tftp_data_t data)
+>    grub_priority_queue_destroy (data->pq);
+>  }
+>
+> +/* Create a normalized copy of the filename.
+> +   Compress any string of consecutive forward slashes to a single forward
+> +   slash. */
+
+https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Multi_002dLine-Comments
+
+> +static void
+> +grub_normalize_filename (char *normalized, const char *filename)
+> +{
+> +  char *dest = normalized;
+> +  const char *src = filename;
+> +
+> +  while (*src != '\0')
+> +    {
+> +      if (src[0] == '/' && src[1] == '/')
+> +        src++;
+> +      else
+> +        *dest++ = *src++;
+> +    }
+> +  *dest = '\0';
+> +}
+> +
+>  static grub_err_t
+>  tftp_open (struct grub_file *file, const char *filename)
+>  {
+> @@ -337,9 +356,12 @@ tftp_open (struct grub_file *file, const char *filename)
+>    rrqlen = 0;
+>
+>    tftph->opcode = grub_cpu_to_be16_compile_time (TFTP_RRQ);
+> -  grub_strcpy (rrq, filename);
+> -  rrqlen += grub_strlen (filename) + 1;
+> -  rrq += grub_strlen (filename) + 1;
+> +
+> +  /* Copy and normalize the filename to work-around issues on some tftp
+> +     servers when file names are being matched for remapping. */
+
+Ditto.
+
+> +  grub_normalize_filename (rrq, filename);
+> +  rrqlen += grub_strlen (rrq) + 1;
+> +  rrq += grub_strlen (rrq) + 1;
+>
+>    grub_strcpy (rrq, "octet");
+>    rrqlen += grub_strlen ("octet") + 1;
 
 Daniel
 
