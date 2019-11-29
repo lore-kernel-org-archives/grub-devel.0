@@ -1,68 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iaaFl-0000W6-TD
-	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2019 01:59:45 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53710)
+	id 1iaaG7-0000aV-Kt
+	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2019 02:00:07 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53750)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1iaaFi-0000Vk-8v
- for grub-devel@gnu.org; Fri, 29 Nov 2019 01:59:44 -0500
+ id 1iaaG3-0000Vm-1k
+ for grub-devel@gnu.org; Fri, 29 Nov 2019 02:00:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1iaa8G-0007sW-NY
- for grub-devel@gnu.org; Fri, 29 Nov 2019 01:52:03 -0500
-Received: from out4-smtp.messagingengine.com ([66.111.4.28]:46505)
+ (envelope-from <ps@pks.im>) id 1iaa8V-0008U3-Md
+ for grub-devel@gnu.org; Fri, 29 Nov 2019 01:52:18 -0500
+Received: from out4-smtp.messagingengine.com ([66.111.4.28]:38301)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1iaa8F-0007ew-4j
- for grub-devel@gnu.org; Fri, 29 Nov 2019 01:52:00 -0500
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1iaa8F-0007cy-5P
+ for grub-devel@gnu.org; Fri, 29 Nov 2019 01:52:15 -0500
 Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.nyi.internal (Postfix) with ESMTP id 8A7D022800;
- Fri, 29 Nov 2019 01:51:56 -0500 (EST)
+ by mailout.nyi.internal (Postfix) with ESMTP id BB138227A1;
+ Fri, 29 Nov 2019 01:51:55 -0500 (EST)
 Received: from mailfrontend1 ([10.202.2.162])
- by compute1.internal (MEProxy); Fri, 29 Nov 2019 01:51:56 -0500
+ by compute1.internal (MEProxy); Fri, 29 Nov 2019 01:51:55 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
  :to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding; s=fm2; bh=QNq9vci4mJ43/
- dGuNW+BQmtScaOsw9g7YubXPjnKBDQ=; b=R1+UPHY2wtY3NI7crBLeSmLqCPCsA
- pmLhVvdRtujnZXL6dRk8P292CiQ/uEbUzcCdKqOCQsBZ2twQwG+pFYfwUT28DgfZ
- X/bqvq8fYLbC/zkpQhMJg+aQUxOHuGMef7q9Goisjg+qCxd1DwERGDGAGqBLSfz1
- eEQQ5ay+snq/6o7v63a18VkS2QBzccj8eV1cgvqmWf3Eqld55e2a5JoVYsu7ZN1R
- XKHEZ02HFMQli7iGKuhV43KvevvoRsJ60fA0StT4+wktzgMP7BOsSuRXN8KW+qeO
- +8f8w2VhUHyrAeuFwmF3/z9Ldvhl6XP9qKg6/PuRjWqn/CIy0hDz9IiRg==
+ :mime-version:content-transfer-encoding; s=fm2; bh=IHTtYyTWQ29Gq
+ kfD3A9dosclT7DOOgcMJfwqCZURRcQ=; b=YKwEnM85eY5T+zYmWiYNWlE67QQRC
+ O81UjJT+EaszuMlKUbdmfPTdn0OSX3Eua9DmD9+Ghc5yqsMjWxNkUoZUg0+Hpp8t
+ mnllaDbLkSNrTYemn286tQHlugXqcWCfkmZoVIGcWwcgvBejIPV0U6qANBan9Jc6
+ 3Aurf6P30GN8TCg6Mj13CGFcshQvgrEcCKgSMgBkEaTvRhQJjldXKkkdMdMaTAqU
+ YJxOLbVNKT4X9f8PaGZensCKLanmeetgm3/Q29AJb7KodAPT0VPy7yPIN73KpQHZ
+ ORlriujUbiVaRqkF6GNPv0tyhbA828z/o/SOgKrA6oVUlT5mJxEJNKBvA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-transfer-encoding:date:from
  :in-reply-to:message-id:mime-version:references:subject:to
  :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm1; bh=QNq9vci4mJ43/dGuNW+BQmtScaOsw9g7YubXPjnKBDQ=; b=G6yXdyG6
- KJ5vOYRCcX0OyWT3J1MzLmEQSWNcJR+kXwu3jQ7X8UZKZKibssRskTMGvJ4B8bq9
- WAciWoeCURCiKcg8o78QL9QcLzdMNuUeTe4xW3v4UGZVxYKam1xPu/0UApEfbOv/
- 3yKiRZuYdkhTa8uSLD3oD6kjI9r2nuu4QVBTXZug5xXE6lLitrgolzBvQcBDrk9C
- /6woptJNUbgr7w+/XCNd7Qetw4A/SMPxYDY/L0Lnxd33gQ8uepkaL4BwyTncnlGn
- prpDctWkdj3VOtWV/JVPZfJ1eBjP3hRcSk93LCuzAVwb1Qy3rTOU9tEo9Hk40SRl
- Kik0Ok30Tb/Dow==
-X-ME-Sender: <xms:DMDgXYqE5vSLw2mvpwLxAaok2A1usNmUwAqFMEj39kyE1zcwDfH-tQ>
+ fm1; bh=IHTtYyTWQ29GqkfD3A9dosclT7DOOgcMJfwqCZURRcQ=; b=XAq2k1qr
+ KREmkQ77EWOFniOC0FoGDEOqHH1yS8y+qGKLqyZOOmzCGQCe4ueIscFkDAB+Gq2m
+ Wbc+v9f1PviVUCeVAXOLXZe+ezdjtpUNt3xw5p0XqyMEZfwW+GaR5hBGGdGjSgkM
+ fyfBju0c+peZTP9PU0/G2R5MPrrO9D6dltsqTpjtmJBLfSQFX535jI7M2xUN6Dat
+ YaFD+W8J2WFIriAQ2+/28RacsZzSoD+p/pWN6Qbwbvz+uKpBTvflaDY839qfoN3h
+ yqx3vnfU8SEv6pAwVD5eJl9YOAqjCy/r0+ApkQvJCjy7i44OwFHr5MI5gRfh0xl9
+ Ntw9Ev619CiZ1g==
+X-ME-Sender: <xms:C8DgXQ9rll2fO2iBEEOihAvwldAzQ9G5x94QB_4fod7kruhnzz33VQ>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedrudeikedguddttdcutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
  necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
  enucfjughrpefhvffufffkofgjfhgggfestdekredtredttdenucfhrhhomheprfgrthhr
- ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeejkedrhe
- ehrddvvdehrddvfeehnecurfgrrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
- necuvehluhhsthgvrhfuihiivgeptd
-X-ME-Proxy: <xmx:DMDgXfEAEYI2F0-dXjuhzwgBa4W0S3wnFJpzum5UoHoGeAVTJ9qLpg>
- <xmx:DMDgXUEvFF_AWzEpT1CTNMeZWOk1fPx4oWxex6YG-j0qXqqsbKZijA>
- <xmx:DMDgXWL0C-PV5g6VKGH0l_-9GVIwspbor_c8FmlZkyVxGGt_YaRxVQ>
- <xmx:DMDgXf0zMwkL7L55BaDal5TuacSGSp3tMgv9ajTuyCa7XK_KP0zxuw>
+ ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuffhomhgrihhnpe
+ hgihhthhhusghushgvrhgtohhnthgvnhhtrdgtohhmpdhgihhthhhusgdrtghomhdpghhn
+ uhdrohhrghenucfkphepjeekrdehhedrvddvhedrvdefheenucfrrghrrghmpehmrghilh
+ hfrhhomhepphhssehpkhhsrdhimhenucevlhhushhtvghrufhiiigvpedt
+X-ME-Proxy: <xmx:C8DgXaMr1nJxwONQ_kEoS8i8Hv0sW0dDdHctk3LTVVP1kn4Qo6nDBw>
+ <xmx:C8DgXeqUwZnmSuAR9CiJnWcpIHUEBUbX8cFsKoyAHSQH5TGiudyurA>
+ <xmx:C8DgXSe2R9yEquv5Ck6M2FQ-CGVsVHFosdL9Qs9PRrx7jbwXyLmOSA>
+ <xmx:C8DgXa5miQXgRpGUNBtru-Sk1Dp7Pl9weoiVF3S1KxNOvGogbwHMsA>
 Received: from NSJAIL (x4e37e1eb.dyn.telefonica.de [78.55.225.235])
- by mail.messagingengine.com (Postfix) with ESMTPA id 8384380059;
- Fri, 29 Nov 2019 01:51:55 -0500 (EST)
+ by mail.messagingengine.com (Postfix) with ESMTPA id A198C80063;
+ Fri, 29 Nov 2019 01:51:54 -0500 (EST)
 Received: from localhost (<unknown> [10.192.0.11])
- by NSJAIL (OpenSMTPD) with ESMTPSA id 9e3230c3
+ by NSJAIL (OpenSMTPD) with ESMTPSA id 699e4c60
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Fri, 29 Nov 2019 06:51:52 +0000 (UTC)
+ Fri, 29 Nov 2019 06:51:51 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>, Max Tottenham <mtottenh@akamai.com>,
  Daniel Kiper <dkiper@net-space.pl>, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v5 4/6] afsplitter: Move into its own module
-Date: Fri, 29 Nov 2019 07:51:48 +0100
-Message-Id: <11cf3594a36e3ec3355e9b3bdf3b78d55453bc78.1575010112.git.ps@pks.im>
+Subject: [PATCH v5 1/6] json: Import upstream jsmn-1.1.0
+Date: Fri, 29 Nov 2019 07:51:45 +0100
+Message-Id: <2469e96f940a14b3c6a6ead4e6fbe6fc4711c63f.1575010112.git.ps@pks.im>
 X-Mailer: git-send-email 2.24.0
 In-Reply-To: <cover.1575010112.git.ps@pks.im>
 References: <cover.1572717208.git.ps@pks.im> <cover.1575010112.git.ps@pks.im>
@@ -82,58 +83,603 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Nov 2019 06:59:44 -0000
+X-List-Received-Date: Fri, 29 Nov 2019 07:00:06 -0000
 
-While the AFSplitter code is currently used only by the luks module,
-upcoming support for luks2 will add a second module that depends on it.
-To avoid any linker errors when adding the code to both modules because
-of duplicated symbols, this commit moves it into its own standalone
-module "afsplitter" as a preparatory step.
+The upcoming support for LUKS2 encryption will require a JSON parser to
+decode all parameters required for decryption of a drive. As there is
+currently no other tool that requires JSON, and as gnulib does not
+provide a parser, we need to introduce a new one into the code base. The
+backend for the JSON implementation is going to be the jsmn library [1].
+It has several benefits that make it a very good fit for inclusion in
+GRUB:
+
+    - It is licensed under MIT.
+    - It is written in C89.
+    - It has no dependencies, not even libc.
+    - It is small with only about 500 lines of code.
+    - It doesn't do any dynamic memory allocation.
+    - It is testen on x86, amd64, ARM and AVR.
+
+The library itself comes as a single header, only, that contains both
+declarations and definitions. The exposed interface is kind of
+simplistic, though, and does not provide any convenience features
+whatsoever. Thus there will be a separate interface provided by GRUB
+around this parser that is going to be implemented in the following
+commit. This change only imports "jsmn.h" from tag v1.1.0 and adds it
+unmodified to a new "json" module with the following command:
+
+```
+curl -L https://raw.githubusercontent.com/zserge/jsmn/v1.1.0/jsmn.h \
+    -o grub-core/lib/json/jsmn.h
+```
+
+Upstream jsmn commit hash: fdcef3ebf886fa210d14956d3c068a653e76a24e
+Upstream jsmn commit name: Modernize (#149), 2019-04-20
+
+[1]: https://github.com/zserge/jsmn
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/Makefile.core.def | 6 +++++-
- grub-core/disk/AFSplitter.c | 3 +++
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ docs/grub-dev.texi          |  14 ++
+ grub-core/Makefile.core.def |   5 +
+ grub-core/lib/json/jsmn.h   | 468 ++++++++++++++++++++++++++++++++++++
+ grub-core/lib/json/json.c   |  23 ++
+ 4 files changed, 510 insertions(+)
+ create mode 100644 grub-core/lib/json/jsmn.h
+ create mode 100644 grub-core/lib/json/json.c
 
+diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+index ee389fd83..df2350be0 100644
+--- a/docs/grub-dev.texi
++++ b/docs/grub-dev.texi
+@@ -490,6 +490,7 @@ to update it.
+ 
+ @menu
+ * Gnulib::
++* jsmn::
+ @end menu
+ 
+ @node Gnulib
+@@ -545,6 +546,19 @@ AC_SYS_LARGEFILE
+ 
+ @end example
+ 
++@node jsmn
++@section jsmn
++
++jsmn is a minimalistic JSON parser which is implemented in a single header file
++@file{jsmn.h}. To import a different version of the jsmn parser, you may simply
++download the @file{jsmn.h} header from the desired tag or commit to the target
++directory:
++
++@example
++curl -L https://raw.githubusercontent.com/zserge/jsmn/v1.1.0/jsmn.h \
++    -o grub-core/lib/json/jsmn.h
++@end example
++
+ @node Porting
+ @chapter Porting
+ 
 diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index 037de4023..db346a9f4 100644
+index 269370417..037de4023 100644
 --- a/grub-core/Makefile.core.def
 +++ b/grub-core/Makefile.core.def
-@@ -1181,10 +1181,14 @@ module = {
-   common = lib/json/json.c;
+@@ -1176,6 +1176,11 @@ module = {
+   common = disk/cryptodisk.c;
  };
  
 +module = {
-+  name = afsplitter;
-+  common = disk/AFSplitter.c;
++  name = json;
++  common = lib/json/json.c;
 +};
 +
  module = {
    name = luks;
    common = disk/luks.c;
--  common = disk/AFSplitter.c;
- };
- 
- module = {
-diff --git a/grub-core/disk/AFSplitter.c b/grub-core/disk/AFSplitter.c
-index f5a8ddc61..249163ff0 100644
---- a/grub-core/disk/AFSplitter.c
-+++ b/grub-core/disk/AFSplitter.c
-@@ -21,9 +21,12 @@
-  */
- 
- #include <grub/crypto.h>
-+#include <grub/dl.h>
- #include <grub/mm.h>
- #include <grub/misc.h>
- 
-+GRUB_MOD_LICENSE ("GPLv2+");
+diff --git a/grub-core/lib/json/jsmn.h b/grub-core/lib/json/jsmn.h
+new file mode 100644
+index 000000000..b95368a20
+--- /dev/null
++++ b/grub-core/lib/json/jsmn.h
+@@ -0,0 +1,468 @@
++/*
++ * MIT License
++ *
++ * Copyright (c) 2010 Serge Zaitsev
++ *
++ * Permission is hereby granted, free of charge, to any person obtaining a copy
++ * of this software and associated documentation files (the "Software"), to deal
++ * in the Software without restriction, including without limitation the rights
++ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++ * copies of the Software, and to permit persons to whom the Software is
++ * furnished to do so, subject to the following conditions:
++ *
++ * The above copyright notice and this permission notice shall be included in
++ * all copies or substantial portions of the Software.
++ *
++ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++ * SOFTWARE.
++ */
++#ifndef JSMN_H
++#define JSMN_H
 +
- gcry_err_code_t AF_merge (const gcry_md_spec_t * hash, grub_uint8_t * src,
- 			  grub_uint8_t * dst, grub_size_t blocksize,
- 			  grub_size_t blocknumbers);
++#include <stddef.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++#ifdef JSMN_STATIC
++#define JSMN_API static
++#else
++#define JSMN_API extern
++#endif
++
++/**
++ * JSON type identifier. Basic types are:
++ * 	o Object
++ * 	o Array
++ * 	o String
++ * 	o Other primitive: number, boolean (true/false) or null
++ */
++typedef enum {
++  JSMN_UNDEFINED = 0,
++  JSMN_OBJECT = 1,
++  JSMN_ARRAY = 2,
++  JSMN_STRING = 3,
++  JSMN_PRIMITIVE = 4
++} jsmntype_t;
++
++enum jsmnerr {
++  /* Not enough tokens were provided */
++  JSMN_ERROR_NOMEM = -1,
++  /* Invalid character inside JSON string */
++  JSMN_ERROR_INVAL = -2,
++  /* The string is not a full JSON packet, more bytes expected */
++  JSMN_ERROR_PART = -3
++};
++
++/**
++ * JSON token description.
++ * type		type (object, array, string etc.)
++ * start	start position in JSON data string
++ * end		end position in JSON data string
++ */
++typedef struct {
++  jsmntype_t type;
++  int start;
++  int end;
++  int size;
++#ifdef JSMN_PARENT_LINKS
++  int parent;
++#endif
++} jsmntok_t;
++
++/**
++ * JSON parser. Contains an array of token blocks available. Also stores
++ * the string being parsed now and current position in that string.
++ */
++typedef struct {
++  unsigned int pos;     /* offset in the JSON string */
++  unsigned int toknext; /* next token to allocate */
++  int toksuper;         /* superior token node, e.g. parent object or array */
++} jsmn_parser;
++
++/**
++ * Create JSON parser over an array of tokens
++ */
++JSMN_API void jsmn_init(jsmn_parser *parser);
++
++/**
++ * Run JSON parser. It parses a JSON data string into and array of tokens, each
++ * describing
++ * a single JSON object.
++ */
++JSMN_API int jsmn_parse(jsmn_parser *parser, const char *js, const size_t len,
++                        jsmntok_t *tokens, const unsigned int num_tokens);
++
++#ifndef JSMN_HEADER
++/**
++ * Allocates a fresh unused token from the token pool.
++ */
++static jsmntok_t *jsmn_alloc_token(jsmn_parser *parser, jsmntok_t *tokens,
++                                   const size_t num_tokens) {
++  jsmntok_t *tok;
++  if (parser->toknext >= num_tokens) {
++    return NULL;
++  }
++  tok = &tokens[parser->toknext++];
++  tok->start = tok->end = -1;
++  tok->size = 0;
++#ifdef JSMN_PARENT_LINKS
++  tok->parent = -1;
++#endif
++  return tok;
++}
++
++/**
++ * Fills token type and boundaries.
++ */
++static void jsmn_fill_token(jsmntok_t *token, const jsmntype_t type,
++                            const int start, const int end) {
++  token->type = type;
++  token->start = start;
++  token->end = end;
++  token->size = 0;
++}
++
++/**
++ * Fills next available token with JSON primitive.
++ */
++static int jsmn_parse_primitive(jsmn_parser *parser, const char *js,
++                                const size_t len, jsmntok_t *tokens,
++                                const size_t num_tokens) {
++  jsmntok_t *token;
++  int start;
++
++  start = parser->pos;
++
++  for (; parser->pos < len && js[parser->pos] != '\0'; parser->pos++) {
++    switch (js[parser->pos]) {
++#ifndef JSMN_STRICT
++    /* In strict mode primitive must be followed by "," or "}" or "]" */
++    case ':':
++#endif
++    case '\t':
++    case '\r':
++    case '\n':
++    case ' ':
++    case ',':
++    case ']':
++    case '}':
++      goto found;
++    }
++    if (js[parser->pos] < 32 || js[parser->pos] >= 127) {
++      parser->pos = start;
++      return JSMN_ERROR_INVAL;
++    }
++  }
++#ifdef JSMN_STRICT
++  /* In strict mode primitive must be followed by a comma/object/array */
++  parser->pos = start;
++  return JSMN_ERROR_PART;
++#endif
++
++found:
++  if (tokens == NULL) {
++    parser->pos--;
++    return 0;
++  }
++  token = jsmn_alloc_token(parser, tokens, num_tokens);
++  if (token == NULL) {
++    parser->pos = start;
++    return JSMN_ERROR_NOMEM;
++  }
++  jsmn_fill_token(token, JSMN_PRIMITIVE, start, parser->pos);
++#ifdef JSMN_PARENT_LINKS
++  token->parent = parser->toksuper;
++#endif
++  parser->pos--;
++  return 0;
++}
++
++/**
++ * Fills next token with JSON string.
++ */
++static int jsmn_parse_string(jsmn_parser *parser, const char *js,
++                             const size_t len, jsmntok_t *tokens,
++                             const size_t num_tokens) {
++  jsmntok_t *token;
++
++  int start = parser->pos;
++
++  parser->pos++;
++
++  /* Skip starting quote */
++  for (; parser->pos < len && js[parser->pos] != '\0'; parser->pos++) {
++    char c = js[parser->pos];
++
++    /* Quote: end of string */
++    if (c == '\"') {
++      if (tokens == NULL) {
++        return 0;
++      }
++      token = jsmn_alloc_token(parser, tokens, num_tokens);
++      if (token == NULL) {
++        parser->pos = start;
++        return JSMN_ERROR_NOMEM;
++      }
++      jsmn_fill_token(token, JSMN_STRING, start + 1, parser->pos);
++#ifdef JSMN_PARENT_LINKS
++      token->parent = parser->toksuper;
++#endif
++      return 0;
++    }
++
++    /* Backslash: Quoted symbol expected */
++    if (c == '\\' && parser->pos + 1 < len) {
++      int i;
++      parser->pos++;
++      switch (js[parser->pos]) {
++      /* Allowed escaped symbols */
++      case '\"':
++      case '/':
++      case '\\':
++      case 'b':
++      case 'f':
++      case 'r':
++      case 'n':
++      case 't':
++        break;
++      /* Allows escaped symbol \uXXXX */
++      case 'u':
++        parser->pos++;
++        for (i = 0; i < 4 && parser->pos < len && js[parser->pos] != '\0';
++             i++) {
++          /* If it isn't a hex character we have an error */
++          if (!((js[parser->pos] >= 48 && js[parser->pos] <= 57) ||   /* 0-9 */
++                (js[parser->pos] >= 65 && js[parser->pos] <= 70) ||   /* A-F */
++                (js[parser->pos] >= 97 && js[parser->pos] <= 102))) { /* a-f */
++            parser->pos = start;
++            return JSMN_ERROR_INVAL;
++          }
++          parser->pos++;
++        }
++        parser->pos--;
++        break;
++      /* Unexpected symbol */
++      default:
++        parser->pos = start;
++        return JSMN_ERROR_INVAL;
++      }
++    }
++  }
++  parser->pos = start;
++  return JSMN_ERROR_PART;
++}
++
++/**
++ * Parse JSON string and fill tokens.
++ */
++JSMN_API int jsmn_parse(jsmn_parser *parser, const char *js, const size_t len,
++                        jsmntok_t *tokens, const unsigned int num_tokens) {
++  int r;
++  int i;
++  jsmntok_t *token;
++  int count = parser->toknext;
++
++  for (; parser->pos < len && js[parser->pos] != '\0'; parser->pos++) {
++    char c;
++    jsmntype_t type;
++
++    c = js[parser->pos];
++    switch (c) {
++    case '{':
++    case '[':
++      count++;
++      if (tokens == NULL) {
++        break;
++      }
++      token = jsmn_alloc_token(parser, tokens, num_tokens);
++      if (token == NULL) {
++        return JSMN_ERROR_NOMEM;
++      }
++      if (parser->toksuper != -1) {
++        jsmntok_t *t = &tokens[parser->toksuper];
++#ifdef JSMN_STRICT
++        /* In strict mode an object or array can't become a key */
++        if (t->type == JSMN_OBJECT) {
++          return JSMN_ERROR_INVAL;
++        }
++#endif
++        t->size++;
++#ifdef JSMN_PARENT_LINKS
++        token->parent = parser->toksuper;
++#endif
++      }
++      token->type = (c == '{' ? JSMN_OBJECT : JSMN_ARRAY);
++      token->start = parser->pos;
++      parser->toksuper = parser->toknext - 1;
++      break;
++    case '}':
++    case ']':
++      if (tokens == NULL) {
++        break;
++      }
++      type = (c == '}' ? JSMN_OBJECT : JSMN_ARRAY);
++#ifdef JSMN_PARENT_LINKS
++      if (parser->toknext < 1) {
++        return JSMN_ERROR_INVAL;
++      }
++      token = &tokens[parser->toknext - 1];
++      for (;;) {
++        if (token->start != -1 && token->end == -1) {
++          if (token->type != type) {
++            return JSMN_ERROR_INVAL;
++          }
++          token->end = parser->pos + 1;
++          parser->toksuper = token->parent;
++          break;
++        }
++        if (token->parent == -1) {
++          if (token->type != type || parser->toksuper == -1) {
++            return JSMN_ERROR_INVAL;
++          }
++          break;
++        }
++        token = &tokens[token->parent];
++      }
++#else
++      for (i = parser->toknext - 1; i >= 0; i--) {
++        token = &tokens[i];
++        if (token->start != -1 && token->end == -1) {
++          if (token->type != type) {
++            return JSMN_ERROR_INVAL;
++          }
++          parser->toksuper = -1;
++          token->end = parser->pos + 1;
++          break;
++        }
++      }
++      /* Error if unmatched closing bracket */
++      if (i == -1) {
++        return JSMN_ERROR_INVAL;
++      }
++      for (; i >= 0; i--) {
++        token = &tokens[i];
++        if (token->start != -1 && token->end == -1) {
++          parser->toksuper = i;
++          break;
++        }
++      }
++#endif
++      break;
++    case '\"':
++      r = jsmn_parse_string(parser, js, len, tokens, num_tokens);
++      if (r < 0) {
++        return r;
++      }
++      count++;
++      if (parser->toksuper != -1 && tokens != NULL) {
++        tokens[parser->toksuper].size++;
++      }
++      break;
++    case '\t':
++    case '\r':
++    case '\n':
++    case ' ':
++      break;
++    case ':':
++      parser->toksuper = parser->toknext - 1;
++      break;
++    case ',':
++      if (tokens != NULL && parser->toksuper != -1 &&
++          tokens[parser->toksuper].type != JSMN_ARRAY &&
++          tokens[parser->toksuper].type != JSMN_OBJECT) {
++#ifdef JSMN_PARENT_LINKS
++        parser->toksuper = tokens[parser->toksuper].parent;
++#else
++        for (i = parser->toknext - 1; i >= 0; i--) {
++          if (tokens[i].type == JSMN_ARRAY || tokens[i].type == JSMN_OBJECT) {
++            if (tokens[i].start != -1 && tokens[i].end == -1) {
++              parser->toksuper = i;
++              break;
++            }
++          }
++        }
++#endif
++      }
++      break;
++#ifdef JSMN_STRICT
++    /* In strict mode primitives are: numbers and booleans */
++    case '-':
++    case '0':
++    case '1':
++    case '2':
++    case '3':
++    case '4':
++    case '5':
++    case '6':
++    case '7':
++    case '8':
++    case '9':
++    case 't':
++    case 'f':
++    case 'n':
++      /* And they must not be keys of the object */
++      if (tokens != NULL && parser->toksuper != -1) {
++        const jsmntok_t *t = &tokens[parser->toksuper];
++        if (t->type == JSMN_OBJECT ||
++            (t->type == JSMN_STRING && t->size != 0)) {
++          return JSMN_ERROR_INVAL;
++        }
++      }
++#else
++    /* In non-strict mode every unquoted value is a primitive */
++    default:
++#endif
++      r = jsmn_parse_primitive(parser, js, len, tokens, num_tokens);
++      if (r < 0) {
++        return r;
++      }
++      count++;
++      if (parser->toksuper != -1 && tokens != NULL) {
++        tokens[parser->toksuper].size++;
++      }
++      break;
++
++#ifdef JSMN_STRICT
++    /* Unexpected char in strict mode */
++    default:
++      return JSMN_ERROR_INVAL;
++#endif
++    }
++  }
++
++  if (tokens != NULL) {
++    for (i = parser->toknext - 1; i >= 0; i--) {
++      /* Unmatched opened object or array */
++      if (tokens[i].start != -1 && tokens[i].end == -1) {
++        return JSMN_ERROR_PART;
++      }
++    }
++  }
++
++  return count;
++}
++
++/**
++ * Creates a new parser based over a given buffer with an array of tokens
++ * available.
++ */
++JSMN_API void jsmn_init(jsmn_parser *parser) {
++  parser->pos = 0;
++  parser->toknext = 0;
++  parser->toksuper = -1;
++}
++
++#endif /* JSMN_HEADER */
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* JSMN_H */
+diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
+new file mode 100644
+index 000000000..2bddd8c46
+--- /dev/null
++++ b/grub-core/lib/json/json.c
+@@ -0,0 +1,23 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2019  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/dl.h>
++
++#include "jsmn.h"
++
++GRUB_MOD_LICENSE ("GPLv3");
 -- 
 2.24.0
 
