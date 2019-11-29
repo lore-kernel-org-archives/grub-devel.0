@@ -1,57 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iaiIA-0008Ir-SA
-	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2019 10:34:47 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46215)
+	id 1iaiIi-0000J2-Vv
+	for mharc-grub-devel@gnu.org; Fri, 29 Nov 2019 10:35:23 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46700)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <phcoder@gmail.com>) id 1iaiI7-0008Go-S5
- for grub-devel@gnu.org; Fri, 29 Nov 2019 10:34:45 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1iaiIe-0008WM-5J
+ for grub-devel@gnu.org; Fri, 29 Nov 2019 10:35:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <phcoder@gmail.com>) id 1iaiI5-0008JJ-Gq
- for grub-devel@gnu.org; Fri, 29 Nov 2019 10:34:42 -0500
-Received: from mail-ed1-x52c.google.com ([2a00:1450:4864:20::52c]:42514)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1iaiI5-0008Bs-8J
- for grub-devel@gnu.org; Fri, 29 Nov 2019 10:34:41 -0500
-Received: by mail-ed1-x52c.google.com with SMTP id e10so5959469edv.9
- for <grub-devel@gnu.org>; Fri, 29 Nov 2019 07:34:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=cLrJV464PJLzgOxS+wtAOO7zVBUSU5BURCzerhQx8mE=;
- b=UmEZ9yAYRLfUC82qr3IX83IRTNgygozhNdrYGNgP4nZnQiw2zv1wtoTkM/+Fwy2+cZ
- y6L93gWpiy7KYMFFt6G+ClK0OFfsHiZ07yHGUx7NkBXfZAxd3sN1lCdb8SKGg573jR8F
- KBXJV+mnqpd/RiHSED65OqZWN922Y17ehfswt41cvlirpxUfAp81dzvmJ+ebDCSG7hIu
- CJKJPtgSVcgthBoqQZ9hiNd558UozzD/hqT9aGVC/43ycU/TKY3tOD0PEeyYK43qlTef
- uSpSJe2zTPSqwvTS3ngY0/y7He9TE3PsBbIVrz7MVJ0cRDhsIeziEl1Cw3TPgsY2sp4N
- cwVg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=cLrJV464PJLzgOxS+wtAOO7zVBUSU5BURCzerhQx8mE=;
- b=njFoglyjx7xK5Lzp4qS8N0uXwguEWzbJhti5BmpsepSaOSu/ANy0CpIzZ7abA1ywsr
- wRTbGx+XwUeXxu3hR43Mfp8x+nHKK3I+FWglbvh3QQA6kMqmmULn9me/dfZ/rku/pirE
- c5nCTVMqt9jhq5YTVAwQiqX0EnsbbLzSUl5drKVHyhYKGe4VflPY0jMZUSJTs3TJpaGG
- NNrr9lGIovoJvEPYVTu4sHjwHugEa8PUya4B/fEVBfJA/UaZA8qlW2CQdHWrux42sLl+
- YQAjiXrpPwZ5xnrX8vKIFcarDypEQMMyEpxPRtR5FHN7XLvtH86Yxu7H6b+6ddDXjrL4
- 9CPw==
-X-Gm-Message-State: APjAAAXk7eRM6ms4Ou/lpve9W54VVWPF/OFpS8NQqwagR9axsdZGV72A
- 8N01KLhGFFABeZE2/+cKSNz/DAxE1IyQ0VE26Cl/aKuRm94=
-X-Google-Smtp-Source: APXvYqyxitpD/eRSEfjmiayyKyq9sYcjUcnCS1yIe+n5zLpQKa2MbOAMKJtrlLknDDZm8BC/a8Zq8xzIG0/gmkMLtUw=
-X-Received: by 2002:a17:906:3ec2:: with SMTP id
- d2mr63108896ejj.251.1575041672243; 
- Fri, 29 Nov 2019 07:34:32 -0800 (PST)
+ (envelope-from <dkiper@net-space.pl>) id 1iaiIa-0000oN-Ot
+ for grub-devel@gnu.org; Fri, 29 Nov 2019 10:35:14 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:55722)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iaiIZ-0000ez-Vw
+ for grub-devel@gnu.org; Fri, 29 Nov 2019 10:35:12 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50522 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1862109AbfK2PfA (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 29 Nov 2019 16:35:00 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Fri, 29 Nov 2019 16:34:58 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org, Max Tottenham <mtottenh@akamai.com>
+Subject: Re: [PATCH v5 2/6] json: Implement wrapping interface
+Message-ID: <20191129153458.rwjhtjjxanbpqso3@tomti.i.net-space.pl>
+References: <cover.1572717208.git.ps@pks.im> <cover.1575010112.git.ps@pks.im>
+ <1859ff9824ecb60a8d5307a51ce7c0c938a7beba.1575010112.git.ps@pks.im>
 MIME-Version: 1.0
-References: <1c446f0e-cdc1-090e-7288-63ce16c70337@molgen.mpg.de>
-In-Reply-To: <1c446f0e-cdc1-090e-7288-63ce16c70337@molgen.mpg.de>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 29 Nov 2019 16:34:19 +0100
-Message-ID: <CAEaD8JNZZb2Ujc=2CCLPii0h_KW_5BDcFOA3g7S_E8yo3xYSCQ@mail.gmail.com>
-Subject: Re: Disable CLI in submenu but allow users to access it
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="0000000000006170ab05987df7bf"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2a00:1450:4864:20::52c
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <1859ff9824ecb60a8d5307a51ce7c0c938a7beba.1575010112.git.ps@pks.im>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -63,109 +45,363 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 Nov 2019 15:34:45 -0000
+X-List-Received-Date: Fri, 29 Nov 2019 15:35:18 -0000
 
---0000000000006170ab05987df7bf
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Fri, Nov 29, 2019 at 07:51:46AM +0100, Patrick Steinhardt wrote:
+> While the newly added jsmn library provides the parsing interface, it
+> does not provide any kind of interface to act on parsed tokens. Instead,
+> the caller is expected to handle pointer arithmetics inside of the token
+> array in order to extract required information. While simple, this
+> requires users to know some of the inner workings of the library and is
+> thus quite an unintuitive interface.
+>
+> This commit adds a new interface on top of the jsmn parser that provides
+> convenience functions to retrieve values from the parsed json type,
+> `grub_json_t`.
+>
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> ---
+>  grub-core/lib/json/json.c | 243 ++++++++++++++++++++++++++++++++++++++
+>  grub-core/lib/json/json.h | 105 ++++++++++++++++
+>  2 files changed, 348 insertions(+)
+>  create mode 100644 grub-core/lib/json/json.h
+>
+> diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
+> index 2bddd8c46..2093d7c98 100644
+> --- a/grub-core/lib/json/json.c
+> +++ b/grub-core/lib/json/json.c
+> @@ -17,7 +17,250 @@
+>   */
+>
+>  #include <grub/dl.h>
+> +#include <grub/mm.h>
+>
+> +#define JSMN_STATIC
+>  #include "jsmn.h"
+> +#include "json.h"
+>
+>  GRUB_MOD_LICENSE ("GPLv3");
+> +
+> +grub_err_t
+> +grub_json_parse (grub_json_t **out, char *string, grub_size_t string_len)
+> +{
+> +  grub_json_t *json = NULL;
+> +  jsmn_parser parser;
+> +  grub_err_t ret = GRUB_ERR_NONE;
+> +  int jsmn_ret;
+> +
+> +  if (!string)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  json = grub_zalloc (sizeof (*json));
+> +  if (!json)
+> +    return GRUB_ERR_OUT_OF_MEMORY;
+> +  json->string = string;
+> +
+> +  /*
+> +   * Parse the string twice: first to determine how many tokens
+> +   * we need to allocate, second to fill allocated tokens.
+> +   */
+> +  jsmn_init (&parser);
+> +  jsmn_ret = jsmn_parse (&parser, string, string_len, NULL, 0);
+> +  if (jsmn_ret <= 0)
+> +    {
+> +      ret = GRUB_ERR_BAD_ARGUMENT;
+> +      goto err;
+> +    }
+> +
+> +  json->tokens = grub_malloc (sizeof (jsmntok_t) * jsmn_ret);
+> +  if (!json->tokens)
+> +    {
+> +      ret = GRUB_ERR_OUT_OF_MEMORY;
+> +      goto err;
+> +    }
+> +
+> +  jsmn_init (&parser);
+> +  jsmn_ret = jsmn_parse (&parser, string, string_len, json->tokens, jsmn_ret);
+> +  if (jsmn_ret <= 0)
+> +    {
+> +      ret = GRUB_ERR_BAD_ARGUMENT;
+> +      goto err;
+> +    }
+> +
+> +  *out = json;
+> +
+> + err:
+> +  if (ret && json)
+> +    {
+> +      grub_free (json->string);
+> +      grub_free (json->tokens);
+> +      grub_free (json);
+> +    }
+> +  return ret;
+> +}
+> +
+> +void
+> +grub_json_free (grub_json_t *json)
+> +{
+> +  if (json)
+> +    {
+> +      grub_free (json->tokens);
+> +      grub_free (json);
+> +    }
+> +}
+> +
+> +grub_err_t
+> +grub_json_getsize (grub_size_t *out, const grub_json_t *json)
+> +{
+> +  int size;
 
-On Fri, 29 Nov 2019, 15:17 Paul Menzel, <pmenzel@molgen.mpg.de> wrote:
+I hope that ((jsmntok_t *)json->tokens)() returns int...
 
-> Dear GRUB folks,
->
->
-> Is it possible to allow unprivileged users to access a submenu but
-> not enter the command-line interface?
->
-> Reading the documentation [1] it=E2=80=99s not clear to me how to do that=
-,
-> and my tests to do that also failed.
->
-> The warning in [2] also hints that it=E2=80=99s not possible.
->
-You need to export variables related to security
+> +  if (!json)
+> +    return GRUB_ERR_BAD_ARGUMENT;
 
->
-> > Warning =E2=80=94 Adding --unrestricted to a menu entry with submenuent=
-ry
-> > will allow ANYONE gain superuser authority in the submenuentry ! So
-> > make sure the --unrestricted option is not used for a menu entry with
-> > submenuentry, Or add GRUB_DISABLE_SUBMENU=3Dy to /etc/default/grub /
-> > /etc/sysconfig/grub to disable submenu.
->
->
-> Kind regards,
->
-> Paul
->
->
-> [1]: https://www.gnu.org/software/grub/manual/grub/grub.html#Security
-> [2]:
-> https://philosophos.github.io/articles/20170304~Password-Protection-of-GR=
-UB-Menu/
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Hmmm... I am looking at this and I have a feeling that we are not
+consistent. If we want to be consistent we should check "out" for NULL
+too. Same below. However, this complicates the code needlessly. How jsmn
+copes with NULL? Does it care at all? Maybe we should just drop these
+checks and state clearly somewhere in docs/comments that the caller must
+provide valid pointers. Full stop!
 
---0000000000006170ab05987df7bf
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+> +  size = ((jsmntok_t *)json->tokens)[json->idx].size;
+> +  if (size < 0)
+> +    return GRUB_ERR_BAD_ARGUMENT;
 
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">On Fri, 29 Nov 2019, 15:17 Paul Menzel, &lt;<a href=3D=
-"mailto:pmenzel@molgen.mpg.de">pmenzel@molgen.mpg.de</a>&gt; wrote:<br></di=
-v><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:=
-1px #ccc solid;padding-left:1ex">Dear GRUB folks,<br>
-<br>
-<br>
-Is it possible to allow unprivileged users to access a submenu but<br>
-not enter the command-line interface?<br>
-<br>
-Reading the documentation [1] it=E2=80=99s not clear to me how to do that,<=
-br>
-and my tests to do that also failed.<br>
-<br>
-The warning in [2] also hints that it=E2=80=99s not possible.<br></blockquo=
-te></div></div><div dir=3D"auto">You need to export variables related to se=
-curity</div><div dir=3D"auto"><div class=3D"gmail_quote"><blockquote class=
-=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc solid;padd=
-ing-left:1ex">
-<br>
-&gt; Warning =E2=80=94 Adding --unrestricted to a menu entry with submenuen=
-try<br>
-&gt; will allow ANYONE gain superuser authority in the submenuentry ! So<br=
->
-&gt; make sure the --unrestricted option is not used for a menu entry with<=
-br>
-&gt; submenuentry, Or add GRUB_DISABLE_SUBMENU=3Dy to /etc/default/grub /<b=
-r>
-&gt; /etc/sysconfig/grub to disable submenu.<br>
-<br>
-<br>
-Kind regards,<br>
-<br>
-Paul<br>
-<br>
-<br>
-[1]: <a href=3D"https://www.gnu.org/software/grub/manual/grub/grub.html#Sec=
-urity" rel=3D"noreferrer noreferrer" target=3D"_blank">https://www.gnu.org/=
-software/grub/manual/grub/grub.html#Security</a><br>
-[2]: <a href=3D"https://philosophos.github.io/articles/20170304~Password-Pr=
-otection-of-GRUB-Menu/" rel=3D"noreferrer noreferrer" target=3D"_blank">htt=
-ps://philosophos.github.io/articles/20170304~Password-Protection-of-GRUB-Me=
-nu/</a><br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div></div></div>
+s/GRUB_ERR_BAD_ARGUMENT/GRUB_ERR_OUT_OF_RANGE/
 
---0000000000006170ab05987df7bf--
+> +  *out = (size_t) size;
+
+s/size_t/grub_size_t/
+
+However, TBH I would prefer grub_ssize_t here...
+
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +grub_err_t
+> +grub_json_gettype (grub_json_type_t *out, const grub_json_t *json)
+> +{
+> +  if (!json)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+
+Ditto and below...
+
+> +  switch (((jsmntok_t *)json->tokens)[json->idx].type)
+> +    {
+> +    case JSMN_OBJECT:
+> +      *out = GRUB_JSON_OBJECT;
+> +      break;
+> +    case JSMN_ARRAY:
+> +      *out = GRUB_JSON_ARRAY;
+> +      break;
+> +    case JSMN_STRING:
+> +      *out = GRUB_JSON_STRING;
+> +      break;
+> +    case JSMN_PRIMITIVE:
+> +      *out = GRUB_JSON_PRIMITIVE;
+> +      break;
+> +    default:
+> +      return GRUB_ERR_BAD_ARGUMENT;
+> +    }
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +grub_err_t
+> +grub_json_getchild (grub_json_t *out, const grub_json_t *parent, grub_size_t n)
+> +{
+> +  grub_size_t offset = 1, size;
+> +  jsmntok_t *p;
+> +
+> +  if (grub_json_getsize(&size, parent) || n >= size)
+
+Missing space between function name and "(".
+
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  /*
+> +   * Skip the first n children. For each of the children, we need
+> +   * to skip their own potential children (e.g. if it's an
+> +   * array), as well. We thus add the children's size to n on
+> +   * each iteration.
+> +   */
+> +  p = &((jsmntok_t *)parent->tokens)[parent->idx];
+> +  while (n--)
+> +    n += p[offset++].size;
+> +
+> +  out->string = parent->string;
+> +  out->tokens = parent->tokens;
+> +  out->idx = parent->idx + offset;
+> +
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +grub_err_t
+> +grub_json_getvalue (grub_json_t *out, const grub_json_t *parent, const char *key)
+> +{
+> +  grub_json_type_t type;
+> +  grub_size_t i, size;
+> +
+> +  if (grub_json_gettype (&type, parent) || type != GRUB_JSON_OBJECT)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  if (grub_json_getsize (&size, parent))
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  for (i = 0; i < size; i++)
+> +    {
+> +      grub_json_t child;
+> +      const char *s;
+> +
+> +      if (grub_json_getchild (&child, parent, i) ||
+> +	  grub_json_getstring (&s, &child, NULL) ||
+> +          grub_strcmp (s, key) != 0)
+> +	continue;
+> +
+> +      return grub_json_getchild (out, &child, 0);
+> +    }
+> +
+> +  return GRUB_ERR_FILE_NOT_FOUND;
+> +}
+> +
+> +static grub_err_t
+> +get_value (grub_json_type_t *out_type, const char **out_string, const grub_json_t *parent, const char *key)
+> +{
+> +  const grub_json_t *p = parent;
+> +  grub_json_t child;
+> +  grub_err_t ret;
+> +  jsmntok_t *tok;
+> +
+> +  if (!parent)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  if (key)
+> +    {
+> +      ret = grub_json_getvalue (&child, parent, key);
+> +      if (ret)
+> +	return ret;
+> +      p = &child;
+> +    }
+> +
+> +  tok = &((jsmntok_t *) p->tokens)[p->idx];
+> +  p->string[tok->end] = '\0';
+
+Are you sure that tok is never NULL?
+
+> +  *out_string = p->string + tok->start;
+> +
+> +  return grub_json_gettype (out_type, p);
+> +}
+> +
+> +grub_err_t
+> +grub_json_getstring (const char **out, const grub_json_t *parent, const char *key)
+> +{
+> +  grub_json_type_t type;
+> +  const char *value;
+> +  grub_err_t ret;
+> +
+> +  ret = get_value (&type, &value, parent, key);
+> +  if (ret)
+> +    return ret;
+> +  if (type != GRUB_JSON_STRING)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  *out = value;
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +grub_err_t
+> +grub_json_getuint64(grub_uint64_t *out, const grub_json_t *parent, const char *key)
+
+Missing space between function name and "(".
+
+> +{
+> +  grub_json_type_t type;
+> +  const char *value;
+> +  grub_err_t ret;
+> +
+> +  ret = get_value (&type, &value, parent, key);
+> +  if (ret)
+> +    return ret;
+> +  if (type != GRUB_JSON_STRING && type != GRUB_JSON_PRIMITIVE)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  *out = grub_strtoul (value, NULL, 10);
+
+Please check for errors here. And I would not ignore endptr. Anyway,
+"man strtoul" is your friend.
+
+> +  return GRUB_ERR_NONE;
+> +}
+> +
+> +grub_err_t
+> +grub_json_getint64(grub_int64_t *out, const grub_json_t *parent, const char *key)
+
+Ditto.
+
+> +{
+> +  grub_json_type_t type;
+> +  const char *value;
+> +  grub_err_t ret;
+> +
+> +  ret = get_value (&type, &value, parent, key);
+> +  if (ret)
+> +    return ret;
+> +  if (type != GRUB_JSON_STRING && type != GRUB_JSON_PRIMITIVE)
+> +    return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +  *out = grub_strtol (value, NULL, 10);
+
+Ditto.
+
+> +  return GRUB_ERR_NONE;
+> +}
+> diff --git a/grub-core/lib/json/json.h b/grub-core/lib/json/json.h
+> new file mode 100644
+> index 000000000..48ec68e4d
+> --- /dev/null
+> +++ b/grub-core/lib/json/json.h
+> @@ -0,0 +1,105 @@
+> +/*
+> + *  GRUB  --  GRand Unified Bootloader
+> + *  Copyright (C) 2019  Free Software Foundation, Inc.
+> + *
+> + *  GRUB is free software: you can redistribute it and/or modify
+> + *  it under the terms of the GNU General Public License as published by
+> + *  the Free Software Foundation, either version 3 of the License, or
+> + *  (at your option) any later version.
+> + *
+> + *  GRUB is distributed in the hope that it will be useful,
+> + *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+> + *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> + *  GNU General Public License for more details.
+> + *
+> + *  You should have received a copy of the GNU General Public License
+> + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> + */
+> +
+> +#ifndef GRUB_JSON_JSON_H
+> +#define GRUB_JSON_JSON_H	1
+> +
+> +#include <grub/types.h>
+> +
+> +enum grub_json_type
+> +{
+> +  /* Unordered collection of key-value pairs. */
+> +  GRUB_JSON_OBJECT,
+> +  /* Ordered list of zero or more values. */
+> +  GRUB_JSON_ARRAY,
+> +  /* Zero or more Unicode characters. */
+> +  GRUB_JSON_STRING,
+> +  /* Number, boolean or empty value. */
+> +  GRUB_JSON_PRIMITIVE,
+> +  /* Invalid token. */
+> +  GRUB_JSON_UNDEFINED,
+> +
+> +};
+
+Please drop redundant comma and empty line.
+
+Daniel
 
