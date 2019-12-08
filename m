@@ -1,57 +1,82 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1idItE-0001GH-0y
-	for mharc-grub-devel@gnu.org; Fri, 06 Dec 2019 14:03:44 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39771)
+	id 1ie5Hy-0007DQ-WB
+	for mharc-grub-devel@gnu.org; Sun, 08 Dec 2019 17:44:31 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43825)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <pryorm09@gmail.com>) id 1idIt7-0001Dd-D2
- for grub-devel@gnu.org; Fri, 06 Dec 2019 14:03:39 -0500
+ (envelope-from <daniel.kiper@oracle.com>) id 1ie5Hw-0007DE-6b
+ for grub-devel@gnu.org; Sun, 08 Dec 2019 17:44:29 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <pryorm09@gmail.com>) id 1idIt5-0002EQ-2p
- for grub-devel@gnu.org; Fri, 06 Dec 2019 14:03:37 -0500
-Received: from mail-io1-xd34.google.com ([2607:f8b0:4864:20::d34]:46297)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <pryorm09@gmail.com>) id 1idIt4-00029i-PA
- for grub-devel@gnu.org; Fri, 06 Dec 2019 14:03:34 -0500
-Received: by mail-io1-xd34.google.com with SMTP id i11so8319822iol.13
- for <grub-devel@gnu.org>; Fri, 06 Dec 2019 11:03:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to:cc;
- bh=eXYC8eiIjCudKyL5Kwa7DzM/03cVBtNxlLhzDnw4xOs=;
- b=ZjxQzeBwd7L3lcxjg8R3UIv+5K3yUIoye5zvXrN0DS5o9zl3onxkziw+7olY2Y2C/c
- Ifcq7DyL6ILdC5DMiOe9DTWUHxKOjhjH2bFbiR8sGSHOhjKJc0TuILGTmx/y5g5+vkez
- ozDbju6k9vFfr+54BU2gQuUueYHhCIhlOmiqjjch9q06B4cmaGt0q98GW9J16WgiEynu
- xW09T20lkzYAZsw21LQkdny+ffqNd4NnRN1849BPyPQW7PEUzQ46xTQSaeBuwFa+EP0Z
- 0342+y2TZijNLGWXtdCPBZmO4WiBJKV6QLjTtzLbkbL5n6eMOjwhlD+iVGpR5/cQw89e
- /e2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to:cc;
- bh=eXYC8eiIjCudKyL5Kwa7DzM/03cVBtNxlLhzDnw4xOs=;
- b=ilGl2a6ekQ6cW57yzenwu4AFXFuv0IVKnkIezjON3MpZtE+vDRd96VkeaOZ0P8HJl1
- C4685gznHkVcGI4XhNCC6PwQr9tG9QY383NZ83PSJOdlFNIgSxbGCAirrjC1vULve2YF
- wocw0SIKjKEpiGqJxwepCESz7BvrsKr5IRwgdmzc0B3cISJDAdayxsMuY6X1zyyzITU4
- 3S2fnPfr7IpFTyRGJmxFvP6uN+WV88WHdHXy23LzHLN6gE0Adcntx9KveU0F6JURUJ38
- SfrTHi7QAefTi8OZ+X2xb3oIwkdzGVAAtX2Sic3wX3Rjr2xZEk97ZtFXXK8pvqJA10Np
- 6byg==
-X-Gm-Message-State: APjAAAUR9oXxylg3nMHpLY2B4ogdFTeNab/LqFBLLfQDLX4TiOpOZJR/
- 0V6Sz1c3K9zR2wj/YJZ8ns3tbvg7pspfws9WGZoWDw==
-X-Google-Smtp-Source: APXvYqzR15ikAeXpSj/jWh20WQq3+xAu23wWv9voHhNItKILLvDK97jmCsWPvYPvddZ0uhyd915N34MBEJI0IU7xS30=
-X-Received: by 2002:a02:13c2:: with SMTP id 185mr8785823jaz.0.1575659013156;
- Fri, 06 Dec 2019 11:03:33 -0800 (PST)
+ (envelope-from <daniel.kiper@oracle.com>) id 1ie5Hu-0007f6-Mj
+ for grub-devel@gnu.org; Sun, 08 Dec 2019 17:44:27 -0500
+Received: from userp2120.oracle.com ([156.151.31.85]:47772)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
+ id 1ie5Hu-0007S4-C6
+ for grub-devel@gnu.org; Sun, 08 Dec 2019 17:44:26 -0500
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+ by userp2120.oracle.com (8.16.0.27/8.16.0.27) with SMTP id xB8Mg0ij028743;
+ Sun, 8 Dec 2019 22:44:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : mime-version : content-type :
+ in-reply-to; s=corp-2019-08-05;
+ bh=nxsTq9PHt+WagM7s2udxl+yc1ql+5pp2BlLlDniEgQk=;
+ b=GIYkM5V2vJe8H6U0JDX0MXzXKzR4oooR8yGdX8cDw2I9eOyHS+5FEXp0QoJKXvA4lDDs
+ 4nsHhlYAryK2I/wwKVq4BGLGRk2VZDBC58udi+FfdscGiN3NAr2UxB8RmLdZJuR9jnsk
+ N9gcOI+D8B9qmmFaS9paJIuZILMfTy0jneVoSsncRumNNMN2m0JmNSHAYB1vwHjNmYU5
+ e0l1tBUHbXpa2pZa6MK2TInQhBk0t4aeNOnJIwncPHO6hdfIgpoD3DALQ/DbjaSyw852
+ X7mZHSBZjd9s6zehDG/fgKBwGO0D3Xzg9LkhDB4Nj3QkFdoLDbMYHyHoiYnBVXCby4uW 7Q== 
+Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
+ by userp2120.oracle.com with ESMTP id 2wr4qr4ddb-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Sun, 08 Dec 2019 22:44:12 +0000
+Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
+ by aserp3030.oracle.com (8.16.0.27/8.16.0.27) with SMTP id xB8MeP1Z175563;
+ Sun, 8 Dec 2019 22:44:11 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+ by aserp3030.oracle.com with ESMTP id 2wrp84cr2d-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Sun, 08 Dec 2019 22:44:11 +0000
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+ by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id xB8Mi5hf006855;
+ Sun, 8 Dec 2019 22:44:05 GMT
+Received: from tomti.i.net-space.pl (/10.175.202.64)
+ by default (Oracle Beehive Gateway v4.0)
+ with ESMTP ; Sun, 08 Dec 2019 14:44:03 -0800
+Date: Sun, 8 Dec 2019 23:43:57 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: grub-devel@gnu.org, linux-kernel@vger.kernel.org, x86@kernel.org
+Cc: bp@alien8.de, eric.snowberg@oracle.com, hpa@zytor.com,
+ kanth.ghatraju@oracle.com, konrad.wilk@oracle.com, mingo@redhat.com,
+ phcoder@gmail.com, rdunlap@infradead.org, ross.philipson@oracle.com,
+ krystian.hebel@3mdeb.com, maciej.pijanowski@3mdeb.com,
+ michal.zygowski@3mdeb.com, piotr.krol@3mdeb.com
+Subject: Re: [GRUB PATCH 1/1] loader/i386/linux: Fix an underflow in the
+ setup_header length calculation
+Message-ID: <20191208224357.ex5uxseu45og7s37@tomti.i.net-space.pl>
+References: <20191202172939.29271-1-daniel.kiper@oracle.com>
 MIME-Version: 1.0
-Received: by 2002:a05:6638:41d:0:0:0:0 with HTTP; Fri, 6 Dec 2019 11:03:32
- -0800 (PST)
-From: Pry Mar <pryorm09@gmail.com>
-Date: Fri, 6 Dec 2019 11:03:32 -0800
-Message-ID: <CAHnBbQ9X=8-ay=1Ymymqnn77c5P6kSbBKjkEdsz1xzO06y5B3g@mail.gmail.com>
-Subject: feature request: please support direct kernel boot of recent ubuntu
- kernel, compressed with LZ4
-To: grub-devel <grub-devel@gnu.org>
-Cc: cjwatson@debian.org, phcoder@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2607:f8b0:4864:20::d34
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20191202172939.29271-1-daniel.kiper@oracle.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9465
+ signatures=668685
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+ malwarescore=0
+ phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=999
+ adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.0.1-1911140001 definitions=main-1912080195
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9465
+ signatures=668685
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+ priorityscore=1501 malwarescore=0
+ suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1011
+ lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999 adultscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1911140001
+ definitions=main-1912080195
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
+X-Received-From: 156.151.31.85
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -63,27 +88,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Dec 2019 19:03:39 -0000
+X-List-Received-Date: Sun, 08 Dec 2019 22:44:29 -0000
 
-hello,
+Hmmm... Nobody cares? Strange...
 
-Looking in tree: grub-core/io
+Adding 3mdeb folks...
 
-there is support for various compression types, except for LZ4.
+Daniel
 
-I would like to script a pvgrub2 kernel for x86_64-xen and
-i386-xen_pvh modules that can direct kernel boot the latest Ubuntu
-kernels. I believe that new LZ4 support is needed in grub-core/io to
-do this.
-
-It seems that Ubuntu has used LZ4 compression without any
-consideration for these changes in grub2. I have checked here too:
-
-https://salsa.debian.org/grub-team
-
-Since grub2 development is shared between both platforms: Debian & Ubuntu.
-
-cheers,
-PryMar56
-  ##xen-packaging Freenode IRC
+On Mon, Dec 02, 2019 at 06:29:39PM +0100, Daniel Kiper wrote:
+> Recent work around x86 Linux kernel loader revealed an underflow in the
+> setup_header length calculation and another related issue. Both lead to
+> the memory overwrite and later machine crash.
+>
+> Currently when the GRUB copies the setup_header into the linux_params
+> (struct boot_params, traditionally known as "zero page") it assumes the
+> setup_header size as sizeof(linux_i386_kernel_header/lh). This is
+> incorrect. It should use the value calculated accordingly to the Linux
+> kernel boot protocol. Otherwise in case of pretty old kernel, to be
+> exact Linux kernel boot protocol, the GRUB may write more into
+> linux_params than it was expected to. Fortunately this is not very big
+> issue. Though it has to be fixed. However, there is also an underflow
+> which is grave. It happens when
+>
+>   sizeof(linux_i386_kernel_header/lh) > "real size of the setup_header".
+>
+> Then len value wraps around and grub_file_read() reads whole kernel into
+> the linux_params overwriting memory past it. This leads to the GRUB
+> memory allocator breakage and finally to its crash during boot.
+>
+> The patch fixes both issues. Additionally, it moves the code not related to
+> grub_memset(linux_params)/grub_memcpy(linux_params)/grub_file_read(linux_params)
+> section outside of it to not confuse the reader.
+>
+> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> ---
+>  grub-core/loader/i386/linux.c | 15 ++++++++-------
+>  1 file changed, 8 insertions(+), 7 deletions(-)
+>
+> diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+> index d0501e229..ee95cd374 100644
+> --- a/grub-core/loader/i386/linux.c
+> +++ b/grub-core/loader/i386/linux.c
+> @@ -761,17 +761,12 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+>      goto fail;
+>
+>    grub_memset (&linux_params, 0, sizeof (linux_params));
+> -  grub_memcpy (&linux_params.setup_sects, &lh.setup_sects, sizeof (lh) - 0x1F1);
+> -
+> -  linux_params.code32_start = prot_mode_target + lh.code32_start - GRUB_LINUX_BZIMAGE_ADDR;
+> -  linux_params.kernel_alignment = (1 << align);
+> -  linux_params.ps_mouse = linux_params.padding10 =  0;
+>
+>    /*
+>     * The Linux 32-bit boot protocol defines the setup header end
+>     * to be at 0x202 + the byte value at 0x201.
+>     */
+> -  len = 0x202 + *((char *) &linux_params.jump + 1);
+> +  len = 0x202 + *((char *) &lh.jump + 1);
+>
+>    /* Verify the struct is big enough so we do not write past the end. */
+>    if (len > (char *) &linux_params.edd_mbr_sig_buffer - (char *) &linux_params) {
+> @@ -779,10 +774,13 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+>      goto fail;
+>    }
+>
+> +  grub_memcpy (&linux_params.setup_sects, &lh.setup_sects, len - 0x1F1);
+> +
+>    /* We've already read lh so there is no need to read it second time. */
+>    len -= sizeof(lh);
+>
+> -  if (grub_file_read (file, (char *) &linux_params + sizeof (lh), len) != len)
+> +  if ((len > 0) &&
+> +      (grub_file_read (file, (char *) &linux_params + sizeof (lh), len) != len))
+>      {
+>        if (!grub_errno)
+>  	grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"),
+> @@ -790,6 +788,9 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+>        goto fail;
+>      }
+>
+> +  linux_params.code32_start = prot_mode_target + lh.code32_start - GRUB_LINUX_BZIMAGE_ADDR;
+> +  linux_params.kernel_alignment = (1 << align);
+> +  linux_params.ps_mouse = linux_params.padding10 = 0;
+>    linux_params.type_of_loader = GRUB_LINUX_BOOT_LOADER_TYPE;
+>
+>    /* These two are used (instead of cmd_line_ptr) by older versions of Linux,
+> --
+> 2.11.0
 
