@@ -1,41 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ie5NG-0000LY-9d
-	for mharc-grub-devel@gnu.org; Sun, 08 Dec 2019 17:49:58 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50495)
- by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1ie5NC-0000LH-Mi
- for grub-devel@gnu.org; Sun, 08 Dec 2019 17:49:56 -0500
+	id 1iebmn-0007aj-1N
+	for mharc-grub-devel@gnu.org; Tue, 10 Dec 2019 04:26:29 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60909)
+ by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
+ id 1iebmj-0007YE-G3
+ for grub-devel@gnu.org; Tue, 10 Dec 2019 04:26:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1ie5NB-0000UO-Fi
- for grub-devel@gnu.org; Sun, 08 Dec 2019 17:49:54 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:48386)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1ie5NB-0000BN-3q
- for grub-devel@gnu.org; Sun, 08 Dec 2019 17:49:53 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:37884 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1932117AbfLHWtf (ORCPT <rfc822;grub-devel@gnu.org>);
- Sun, 8 Dec 2019 23:49:35 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Sun, 8 Dec 2019 23:49:32 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Max Tottenham <mtottenh@akamai.com>
-Subject: Re: [PATCH v5 2/6] json: Implement wrapping interface
-Message-ID: <20191208224932.gxoiufucouygw7fq@tomti.i.net-space.pl>
-References: <cover.1572717208.git.ps@pks.im> <cover.1575010112.git.ps@pks.im>
- <1859ff9824ecb60a8d5307a51ce7c0c938a7beba.1575010112.git.ps@pks.im>
- <20191129153458.rwjhtjjxanbpqso3@tomti.i.net-space.pl>
- <20191206172428.GA7418@ncase>
+ (envelope-from <ps@pks.im>) id 1iebmh-0005kG-Oo
+ for grub-devel@gnu.org; Tue, 10 Dec 2019 04:26:25 -0500
+Received: from wout1-smtp.messagingengine.com ([64.147.123.24]:39949)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1iebmh-0005jQ-5A
+ for grub-devel@gnu.org; Tue, 10 Dec 2019 04:26:23 -0500
+Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
+ by mailout.west.internal (Postfix) with ESMTP id 5DE3910B4;
+ Tue, 10 Dec 2019 04:26:20 -0500 (EST)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute1.internal (MEProxy); Tue, 10 Dec 2019 04:26:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
+ :to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding; s=fm2; bh=uo6sKnYUmV2k4
+ q1aFdyoVAMCBXjp/JZvHbl4fPqNp00=; b=1GXxkqqC2AJME7zQdLXbQ+zyC0Yla
+ dozMTqzsiJdnU77QJ6n3Ko6Yjs+XxqPTvYyVFy15JJrYoSllytWY96+UK6aQNcBQ
+ OdZA3PUG1U3GVLMfVGbjukLDAmisW+5ik/sRG8ynxHkV/Phol0T4+c7Ux6XEjSXp
+ ZY0PSmNQ0SSHfnYhvKXX1B5IpXAyZRsg1suz0QmGAfZUJmEvmf4/0vHrk5ovW28e
+ YxmSLIO9ye9pOGa7qNj9Hs848eow9AxPpX6rbLrpazjeiC7UtzZmlc95LLQadz2G
+ nxXEs6RTO5NejdbAKJ+TBusT5lpUoHZbzkrmE90/DcoVw5YrdYiUb1QpA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-transfer-encoding:date:from
+ :in-reply-to:message-id:mime-version:references:subject:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm1; bh=uo6sKnYUmV2k4q1aFdyoVAMCBXjp/JZvHbl4fPqNp00=; b=XXD03aJM
+ 5zNcDvCeVAkEvOdan7CeAsdy3QjLNL1C7cz7rqPWJ8Mva9M2mRbW9FxSDtDu1sjV
+ Mm97D5F3i+ML6e2TMndEJiRpN7nnCijlQuPjLovM8Od26u7FSy+mX3xoDHm/6dSH
+ wKx9RG/ntMG8NJcxul4R7W8OTw+l+s+qNBJSmTgYzzWnecWz/tBaJ8Ar4oJUOkWh
+ ajHWHIY4iRriFhYVyEnziJHMH2FpSRLK6no6JQ+XVw3sQFAeExwxwtfEXAGAsUYR
+ H5XAlT7dNcjpCzBSyoatTYVDm/JBcilsjH5/SAV2Bhu/RtDRNCOpnMKXoWAp4dWr
+ A6hS7lnhlbG9Pw==
+X-ME-Sender: <xms:u2TvXXB484KTZF7T6XWaUmbwqyv4HVMFGbk7ESEWo8V9ehHnQj0t3A>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedrudelfedgtdegucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhephffvufffkffojghfggfgsedtkeertdertddtnecuhfhrohhmpefrrghtrhhi
+ tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucfkphepkeelrdduvd
+ drudeftddrvddtfeenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimhen
+ ucevlhhushhtvghrufhiiigvpedt
+X-ME-Proxy: <xmx:u2TvXVxCg3pLtuGcyr1YUb-MwIkkUW34s1gVeMdfkYgquhWZA1VmPQ>
+ <xmx:u2TvXQZMvJN6WDQ3i57a4zcaXU4Qb_IMBY9U0C1dAx9wVXQ8nYTjhQ>
+ <xmx:u2TvXesG27FHvxmvA_2bc2GK5-RDZznAUQiltJOi13P2QHu-d3uXPw>
+ <xmx:vGTvXcjxYnpInba-istSUo5-Eh4bkpnj3zmpmzWCpFpWMRwGLeZhzw>
+Received: from vm-mail (x590c82cb.dyn.telefonica.de [89.12.130.203])
+ by mail.messagingengine.com (Postfix) with ESMTPA id F3C5A30600DB;
+ Tue, 10 Dec 2019 04:26:18 -0500 (EST)
+Received: from localhost (<unknown> [10.192.0.12])
+ by vm-mail (OpenSMTPD) with ESMTPSA id ab6dcbe8
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Tue, 10 Dec 2019 09:26:16 +0000 (UTC)
+From: Patrick Steinhardt <ps@pks.im>
+To: grub-devel@gnu.org
+Cc: Patrick Steinhardt <ps@pks.im>, Max Tottenham <mtottenh@akamai.com>,
+ Daniel Kiper <dkiper@net-space.pl>
+Subject: [PATCH v6 0/6] Support for LUKS2 disk encryption
+Date: Tue, 10 Dec 2019 10:26:15 +0100
+Message-Id: <cover.1575969933.git.ps@pks.im>
+X-Mailer: git-send-email 2.24.0
+In-Reply-To: <cover.1572717208.git.ps@pks.im>
+References: <cover.1572717208.git.ps@pks.im>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20191206172428.GA7418@ncase>
-User-Agent: NeoMutt/20170113 (1.7.2)
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 84.10.22.86
+X-Received-From: 64.147.123.24
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -47,84 +82,241 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 08 Dec 2019 22:49:56 -0000
+X-List-Received-Date: Tue, 10 Dec 2019 09:26:27 -0000
 
-On Fri, Dec 06, 2019 at 06:24:28PM +0100, Patrick Steinhardt wrote:
-> On Fri, Nov 29, 2019 at 04:34:58PM +0100, Daniel Kiper wrote:
-> > On Fri, Nov 29, 2019 at 07:51:46AM +0100, Patrick Steinhardt wrote:
-> [snip]
-> > > +grub_err_t
-> > > +grub_json_getsize (grub_size_t *out, const grub_json_t *json)
-> > > +{
-> > > +  int size;
-> >
-> > I hope that ((jsmntok_t *)json->tokens)() returns int...
->
-> Yeah, the JSON token's size is stored as an int.
+Hi,
 
-Great!
+this is the 6th version of this patchset aiming to implement
+support for LUKS2 disk encryption. All changes relate to the JSON
+interface, only:
 
-> > > +  if (!json)
-> > > +    return GRUB_ERR_BAD_ARGUMENT;
-> >
-> > Hmmm... I am looking at this and I have a feeling that we are not
-> > consistent. If we want to be consistent we should check "out" for NULL
-> > too. Same below. However, this complicates the code needlessly. How jsmn
-> > copes with NULL? Does it care at all? Maybe we should just drop these
-> > checks and state clearly somewhere in docs/comments that the caller must
-> > provide valid pointers. Full stop!
->
-> jsmn doesn't care at all, as it doesn't provide any accessing
-> functions but the parsing code, only. Thus every NULL pointer
-> handling needs to be done by the user.
->
-> I'm fine with just saying "Give us valid pointers" as it was in
-> my initial design.
+    - Some functions now return more specific error codes.
 
-Nice! ...and sorry for asking you to do it back and forth...
+    - NULL-pointer checks for arguments have been removed in the
+      JSON interface. Callers are expected to pass valid
+      pointers, which has been documented accordingly in the
+      respective function comments.
 
-> > > +  *out = (size_t) size;
-> >
-> > s/size_t/grub_size_t/
-> >
-> > However, TBH I would prefer grub_ssize_t here...
->
-> Instead of the error return code or in addition to that? It would
-> require the caller to always check the returned size for negative
-> values.
+    - The `key` parameter was documented for
+      grub_json_getstring(), grub_json_getuint64() and
+      grub_json_getint64().
 
-Yeah, you are right. So, please do s/size_t/grub_size_t/ only.
+    - Fixed a cast to `size_t` instead of `grub_size_t`.
 
-> > > +static grub_err_t
-> > > +get_value (grub_json_type_t *out_type, const char **out_string, const grub_json_t *parent, const char *key)
-> > > +{
-> > > +  const grub_json_t *p = parent;
-> > > +  grub_json_t child;
-> > > +  grub_err_t ret;
-> > > +  jsmntok_t *tok;
-> > > +
-> > > +  if (!parent)
-> > > +    return GRUB_ERR_BAD_ARGUMENT;
-> > > +
-> > > +  if (key)
-> > > +    {
-> > > +      ret = grub_json_getvalue (&child, parent, key);
-> > > +      if (ret)
-> > > +	return ret;
-> > > +      p = &child;
-> > > +    }
-> > > +
-> > > +  tok = &((jsmntok_t *) p->tokens)[p->idx];
-> > > +  p->string[tok->end] = '\0';
-> >
-> > Are you sure that tok is never NULL?
->
-> Yeah, it cannot be as we're directly taking the address after
-> indexing into the array. What _could_ happen is that somebody
-> provided an invalid parent with a bogus index, but that would
-> again only be possible by misuse of the API.
+    - Introduced proper error checking for grub_strtoul() and
+      grub_strtol().
 
-OK then. Looking forward for v6...
+    - Some stylistic fixes.
 
-Daniel
+As usual, you can find the range-diff relative to v5 at the end
+of this mail.
+
+Patrick
+
+Patrick Steinhardt (6):
+  json: Import upstream jsmn-1.1.0
+  json: Implement wrapping interface
+  bootstrap: Add gnulib's base64 module
+  afsplitter: Move into its own module
+  luks: Move configuration of ciphers into cryptodisk
+  disk: Implement support for LUKS2
+
+ Makefile.util.def                             |   4 +-
+ bootstrap.conf                                |   3 +-
+ conf/Makefile.extra-dist                      |   1 +
+ docs/grub-dev.texi                            |  14 +
+ docs/grub.texi                                |   5 +-
+ grub-core/Makefile.core.def                   |  19 +-
+ grub-core/disk/AFSplitter.c                   |   3 +
+ grub-core/disk/cryptodisk.c                   | 163 ++++-
+ grub-core/disk/luks.c                         | 190 +----
+ grub-core/disk/luks2.c                        | 676 ++++++++++++++++++
+ grub-core/lib/gnulib-patches/fix-base64.patch |  23 +
+ grub-core/lib/json/jsmn.h                     | 468 ++++++++++++
+ grub-core/lib/json/json.c                     | 267 +++++++
+ grub-core/lib/json/json.h                     | 122 ++++
+ include/grub/cryptodisk.h                     |   3 +
+ 15 files changed, 1781 insertions(+), 180 deletions(-)
+ create mode 100644 grub-core/disk/luks2.c
+ create mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
+ create mode 100644 grub-core/lib/json/jsmn.h
+ create mode 100644 grub-core/lib/json/json.c
+ create mode 100644 grub-core/lib/json/json.h
+
+Range-diff against v5:
+1:  1859ff982 ! 1:  88d2b083d json: Implement wrapping interface
+    @@ grub-core/lib/json/json.c
+     +{
+     +  int size;
+     +
+    -+  if (!json)
+    -+    return GRUB_ERR_BAD_ARGUMENT;
+    -+
+     +  size = ((jsmntok_t *)json->tokens)[json->idx].size;
+     +  if (size < 0)
+    -+    return GRUB_ERR_BAD_ARGUMENT;
+    ++    return GRUB_ERR_OUT_OF_RANGE;
+     +
+    -+  *out = (size_t) size;
+    ++  *out = (grub_size_t) size;
+     +  return GRUB_ERR_NONE;
+     +}
+     +
+     +grub_err_t
+     +grub_json_gettype (grub_json_type_t *out, const grub_json_t *json)
+     +{
+    -+  if (!json)
+    -+    return GRUB_ERR_BAD_ARGUMENT;
+    -+
+     +  switch (((jsmntok_t *)json->tokens)[json->idx].type)
+     +    {
+     +    case JSMN_OBJECT:
+    @@ grub-core/lib/json/json.c
+     +  grub_size_t offset = 1, size;
+     +  jsmntok_t *p;
+     +
+    -+  if (grub_json_getsize(&size, parent) || n >= size)
+    -+    return GRUB_ERR_BAD_ARGUMENT;
+    ++  if (grub_json_getsize (&size, parent) || n >= size)
+    ++    return GRUB_ERR_OUT_OF_RANGE;
+     +
+     +  /*
+     +   * Skip the first n children. For each of the children, we need
+    @@ grub-core/lib/json/json.c
+     +  grub_err_t ret;
+     +  jsmntok_t *tok;
+     +
+    -+  if (!parent)
+    -+    return GRUB_ERR_BAD_ARGUMENT;
+    -+
+     +  if (key)
+     +    {
+     +      ret = grub_json_getvalue (&child, parent, key);
+    @@ grub-core/lib/json/json.c
+     +}
+     +
+     +grub_err_t
+    -+grub_json_getuint64(grub_uint64_t *out, const grub_json_t *parent, const char *key)
+    ++grub_json_getuint64 (grub_uint64_t *out, const grub_json_t *parent, const char *key)
+     +{
+     +  grub_json_type_t type;
+     +  const char *value;
+    ++  char *end;
+     +  grub_err_t ret;
+     +
+     +  ret = get_value (&type, &value, parent, key);
+    @@ grub-core/lib/json/json.c
+     +  if (type != GRUB_JSON_STRING && type != GRUB_JSON_PRIMITIVE)
+     +    return GRUB_ERR_BAD_ARGUMENT;
+     +
+    -+  *out = grub_strtoul (value, NULL, 10);
+    ++  grub_errno = GRUB_ERR_NONE;
+    ++  *out = grub_strtoul (value, &end, 10);
+    ++  if (grub_errno != GRUB_ERR_NONE || *end)
+    ++    return GRUB_ERR_BAD_NUMBER;
+    ++
+     +  return GRUB_ERR_NONE;
+     +}
+     +
+     +grub_err_t
+    -+grub_json_getint64(grub_int64_t *out, const grub_json_t *parent, const char *key)
+    ++grub_json_getint64 (grub_int64_t *out, const grub_json_t *parent, const char *key)
+     +{
+     +  grub_json_type_t type;
+     +  const char *value;
+    ++  char *end;
+     +  grub_err_t ret;
+     +
+     +  ret = get_value (&type, &value, parent, key);
+    @@ grub-core/lib/json/json.c
+     +  if (type != GRUB_JSON_STRING && type != GRUB_JSON_PRIMITIVE)
+     +    return GRUB_ERR_BAD_ARGUMENT;
+     +
+    -+  *out = grub_strtol (value, NULL, 10);
+    ++  grub_errno = GRUB_ERR_NONE;
+    ++  *out = grub_strtol (value, &end, 10);
+    ++  if (grub_errno != GRUB_ERR_NONE || *end)
+    ++    return GRUB_ERR_BAD_NUMBER;
+    ++
+     +  return GRUB_ERR_NONE;
+     +}
+     
+    @@ grub-core/lib/json/json.h (new)
+     +extern void EXPORT_FUNC(grub_json_free) (grub_json_t *json);
+     +
+     +/*
+    -+ * Get the child count of the given JSON token. Children are
+    -+ * present for arrays, objects (dicts) and keys of a dict.
+    ++ * Get the child count of a valid grub_json_t instance. Children
+    ++ * are present for arrays, objects (dicts) and keys of a dict.
+     + */
+     +extern grub_err_t EXPORT_FUNC(grub_json_getsize) (grub_size_t *out,
+     +						  const grub_json_t *json);
+     +
+    -+/* Get the type of the given JSON token. */
+    ++/* Get the type of a valid grub_json_t instance. */
+     +extern grub_err_t EXPORT_FUNC(grub_json_gettype) (grub_json_type_t *out,
+     +						  const grub_json_t *json);
+     +
+     +/*
+    -+ * Get n'th child of object, array or key. Will return an error if no
+    -+ * such child exists. The result does not need to be free'd.
+    ++ * Get n'th child of a valid object, array or key. Will return an
+    ++ * error if no such child exists. The result does not need to be
+    ++ * free'd.
+     + */
+     +extern grub_err_t EXPORT_FUNC(grub_json_getchild) (grub_json_t *out,
+     +						   const grub_json_t *parent,
+     +						   grub_size_t n);
+     +
+     +/*
+    -+ * Get value of key from a JSON object. The result does not need
+    -+ * to be free'd.
+    ++ * Get value of key from a valid grub_json_t instance. The result
+    ++ * does not need to be free'd.
+     + */
+     +extern grub_err_t EXPORT_FUNC(grub_json_getvalue) (grub_json_t *out,
+     +						   const grub_json_t *parent,
+     +						   const char *key);
+     +
+    -+/* Get the string representation of a JSON object. */
+    ++/*
+    ++ * Get the string representation of a valid grub_json_t instance.
+    ++ * If a key is given and parent is a JSON object, this function
+    ++ * will return the string value of a child mapping to the key.
+    ++ * If no key is given, it will return the string value of the
+    ++ * parent itself.
+    ++ */
+     +extern grub_err_t EXPORT_FUNC(grub_json_getstring) (const char **out,
+     +						    const grub_json_t *parent,
+     +						    const char *key);
+     +
+    -+/* Get the uint64 representation of a JSON object. */
+    ++/*
+    ++ * Get the uint64 representation of a valid grub_json_t instance.
+    ++ * Returns an error if the value pointed to by `parent` cannot be
+    ++ * converted to an uint64. See grub_json_getstring() for details
+    ++ * on the key parameter.
+    ++ */
+     +extern grub_err_t EXPORT_FUNC(grub_json_getuint64) (grub_uint64_t *out,
+     +						    const grub_json_t *parent,
+     +						    const char *key);
+     +
+    -+/* Get the int64 representation of a JSON object. */
+    ++/*
+    ++ * Get the int64 representation of a valid grub_json_t instance.
+    ++ * Returns an error if the value pointed to by `parent` cannot be
+    ++ * converted to an int64. See grub_json_getstring() for
+    ++ * details on the key parameter.
+    ++ */
+     +extern grub_err_t EXPORT_FUNC(grub_json_getint64) (grub_int64_t *out,
+     +						   const grub_json_t *parent,
+     +						   const char *key);
+2:  e3acf44c0 = 2:  411a822b4 bootstrap: Add gnulib's base64 module
+3:  11cf3594a = 3:  be0859313 afsplitter: Move into its own module
+4:  9aa067876 = 4:  8535bb34a luks: Move configuration of ciphers into cryptodisk
+5:  593c1829b = 5:  f9b578487 disk: Implement support for LUKS2
+-- 
+2.24.0
+
 
