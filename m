@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ifqui-0005pc-F2
-	for mharc-grub-devel@gnu.org; Fri, 13 Dec 2019 14:47:48 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59880)
+	id 1ifquk-0005rc-0w
+	for mharc-grub-devel@gnu.org; Fri, 13 Dec 2019 14:47:50 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59886)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1ifque-0005nU-VW
+ (envelope-from <dkiper@net-space.pl>) id 1ifquf-0005nY-00
  for grub-devel@gnu.org; Fri, 13 Dec 2019 14:47:46 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1ifquc-0006bs-TI
+ (envelope-from <dkiper@net-space.pl>) id 1ifqud-0006dg-Bn
  for grub-devel@gnu.org; Fri, 13 Dec 2019 14:47:44 -0500
 Received: from dibed.net-space.pl ([84.10.22.86]:60579)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1ifquc-0006R9-HT
- for grub-devel@gnu.org; Fri, 13 Dec 2019 14:47:42 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:50286 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1ifqud-0006R9-0N
+ for grub-devel@gnu.org; Fri, 13 Dec 2019 14:47:43 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50320 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1935860AbfLMSkF (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 13 Dec 2019 19:40:05 +0100
+ id S1935650AbfLMS4Z (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 13 Dec 2019 19:56:25 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 13 Dec 2019 19:40:03 +0100
+Date: Fri, 13 Dec 2019 19:56:22 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
-	grub-devel@gnu.org
-Subject: Re: [PATCH] docs: Export `superusers` to apply to submenus
-Message-ID: <20191213184003.qp2mgp63zoob77xz@tomti.i.net-space.pl>
-References: <6c5ecc85-8ee9-ef92-8578-2a1bf5b7db30@molgen.mpg.de>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org, Max Tottenham <mtottenh@akamai.com>
+Subject: Re: [PATCH v6 2/6] json: Implement wrapping interface
+Message-ID: <20191213185622.erszru3ymhxg33kg@tomti.i.net-space.pl>
+References: <cover.1572717208.git.ps@pks.im> <cover.1575969933.git.ps@pks.im>
+ <88d2b083df54635411e0c60aa2728b1e6d528cc6.1575969933.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <6c5ecc85-8ee9-ef92-8578-2a1bf5b7db30@molgen.mpg.de>
+In-Reply-To: <88d2b083df54635411e0c60aa2728b1e6d528cc6.1575969933.git.ps@pks.im>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -45,35 +45,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Dec 2019 19:47:46 -0000
+X-List-Received-Date: Fri, 13 Dec 2019 19:47:47 -0000
 
-On Tue, Dec 10, 2019 at 01:04:05PM +0100, Paul Menzel wrote:
-> Date: Tue, 10 Dec 2019 12:52:22 +0100
-> Subject: [PATCH] docs: Export `superusers` to apply to submenus
+On Tue, Dec 10, 2019 at 10:26:17AM +0100, Patrick Steinhardt wrote:
+> While the newly added jsmn library provides the parsing interface, it
+> does not provide any kind of interface to act on parsed tokens. Instead,
+> the caller is expected to handle pointer arithmetics inside of the token
+> array in order to extract required information. While simple, this
+> requires users to know some of the inner workings of the library and is
+> thus quite an unintuitive interface.
 >
-> Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
-> ---
->  docs/grub.texi | 7 ++++---
->  1 file changed, 4 insertions(+), 3 deletions(-)
+> This commit adds a new interface on top of the jsmn parser that provides
+> convenience functions to retrieve values from the parsed json type,
+> `grub_json_t`.
 >
-> diff --git a/docs/grub.texi b/docs/grub.texi
-> index c25ab7a5f..615c32d99 100644
-> --- a/docs/grub.texi
-> +++ b/docs/grub.texi
-> @@ -5715,9 +5715,10 @@ variable must be set to a list of usernames, separated by any of spaces,
->  commas, semicolons, pipes, or ampersands.  Superusers are permitted to use
->  the GRUB command line, edit menu entries, and execute any menu entry.  If
->  @samp{superusers} is set, then use of the command line and editing of menu
-> -entries are automatically restricted to superusers. Setting @samp{superusers}
-> -to empty string effectively disables both access to CLI and editing of menu
-> -entries.
-> +entries are automatically restricted to superusers. Note, the environment
-> +variable needs to be exported to also affect the section defined by the
-> +@samp{submenu} command (@pxref{submenu}). Setting @samp{superusers} to empty
-> +string effectively disables both access to CLI and editing of menu entries.
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
 
-I would add that note at the end of the paragraph. If you want you can
-repost the patch. If not I will fix it before committing. Otherwise
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
