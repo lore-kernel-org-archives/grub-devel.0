@@ -1,82 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ifl3F-0005Bq-Mh
-	for mharc-grub-devel@gnu.org; Fri, 13 Dec 2019 08:32:14 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33679)
+	id 1iflw5-0001T3-5n
+	for mharc-grub-devel@gnu.org; Fri, 13 Dec 2019 09:28:53 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37013)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <fmartine@redhat.com>) id 1ifkWp-0001AP-7K
- for grub-devel@gnu.org; Fri, 13 Dec 2019 07:58:44 -0500
+ (envelope-from <javierm@redhat.com>) id 1iflvy-0001RI-UU
+ for grub-devel@gnu.org; Fri, 13 Dec 2019 09:28:47 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <fmartine@redhat.com>) id 1ifkWm-0003PV-0U
- for grub-devel@gnu.org; Fri, 13 Dec 2019 07:58:41 -0500
-Received: from us-smtp-delivery-1.mimecast.com ([205.139.110.120]:36363
+ (envelope-from <javierm@redhat.com>) id 1iflvx-0000Sy-Rv
+ for grub-devel@gnu.org; Fri, 13 Dec 2019 09:28:46 -0500
+Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:50052
  helo=us-smtp-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <fmartine@redhat.com>) id 1ifkWl-0003MI-Ha
- for grub-devel@gnu.org; Fri, 13 Dec 2019 07:58:39 -0500
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iflvx-0000Rk-NM
+ for grub-devel@gnu.org; Fri, 13 Dec 2019 09:28:45 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1576241917;
+ s=mimecast20190719; t=1576247324;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=b9VSUdKWho0AsMY5EAuNCRxldiXE6vz+eRj4A1RpznE=;
- b=imkRtc3sWgYdBrhPcLnjFB/he8/GKgZ86VSqeaJ3GMPQjio6YUbEeK6MdiM52skpfLGhFm
- t0gI1ok5BFwpNj5UlEOK2r/XaYoVimEDwtUcXjBYNuPNkfe/CBgBJly2r6ALznwNwrOg5F
- mM36BivM5/qd4frsgDOnq9TArAvkrPQ=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-5-hsX-C1z0N3GiT1AuWpWuHg-1; Fri, 13 Dec 2019 07:57:30 -0500
-Received: by mail-wr1-f70.google.com with SMTP id 90so2537467wrq.6
- for <grub-devel@gnu.org>; Fri, 13 Dec 2019 04:57:30 -0800 (PST)
+ bh=7zo6h8eKdLpaPXskpCXM0m/N7hJKN+vtKN6rbPr/G3w=;
+ b=dKhFj88iHXR3g90YRajqkBycONw/7uesYvEPx454XnwT3njr9yOkzaVZFTxS1uwjMKToxE
+ WwcUrmJ8EdMv5xSKv1kjHwQLzJWc4i47BQpqa06WSmv32ukMDd1NdCZcgKN5jXJGK0J4sH
+ SYobtvA65c2O8LOr0PK6e2RrnZsR6fQ=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-37-qlCCxLk5MFCFxzf4aDlQZg-1; Fri, 13 Dec 2019 09:28:41 -0500
+Received: by mail-wr1-f72.google.com with SMTP id f10so2652864wro.14
+ for <grub-devel@gnu.org>; Fri, 13 Dec 2019 06:28:41 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:subject:to:cc:references:from:message-id:date
  :user-agent:mime-version:in-reply-to:content-language
  :content-transfer-encoding;
- bh=b9VSUdKWho0AsMY5EAuNCRxldiXE6vz+eRj4A1RpznE=;
- b=PupWwxSSyxvmZ06kLhtnetfX18T4mdD/G2EfxXsBkWckDf5E5YaqL6TBv44B7aZn4U
- XjAb1aZB/+ecJLjiUfcYTjW3uTmjDVzy8cq6nCu0Js8whMtSqkCuUZPxRyKMZ6zsuP3T
- 2tthoDq8OpGmK49z1rK7l52h6P1rq0QrsCQ/oZhDCGBOnBH35u4La7Rm6cyTsFhom5nf
- ayE+tVSSmO0O1ECjINI3AEZ3fQmUAFrU5Dbz+WyTp0Gamv/W69DpUAaxzT3qk7OeDYLe
- 20+TDf1hhCWT4dh66uus7wr2LzqlK94UatHTmKvtgyC4LumSakChycqj8MXsaTa+sX4H
- 20HQ==
-X-Gm-Message-State: APjAAAVgBFadFDAnXGHqa2kS/4voFfjl1OJ96Eh89yy9w6eCPMfzhbdQ
- 8QVRsUenfXQ47p/fuCfNUmPWyI19MZ7Zm7WZPG/vH/4oXMsK3ZwgnoXIvuJwVtSK4ZGQWIrnH57
- N1A6gDD6OGZg=
-X-Received: by 2002:a5d:4847:: with SMTP id n7mr12782925wrs.30.1576241849424; 
- Fri, 13 Dec 2019 04:57:29 -0800 (PST)
-X-Google-Smtp-Source: APXvYqyooJsG59h/SK6I3qzEzqYCu18nX3AX3vzKAV9jTMjSRqTrZNGY7kFwDuyC2i72yIcBNrfkKg==
-X-Received: by 2002:a5d:4847:: with SMTP id n7mr12782893wrs.30.1576241849183; 
- Fri, 13 Dec 2019 04:57:29 -0800 (PST)
+ bh=7zo6h8eKdLpaPXskpCXM0m/N7hJKN+vtKN6rbPr/G3w=;
+ b=Dua7vzBc75cJcjOgJbiOBuP2yx3zB7XA8R31N2Bv3syA+UPmdiiFY7XLkbeQvJClX+
+ xztwO4jVn3JWiykcSLywd1i5cMvhlQQUl0in4rmX/BzsKh01wHBf0DUQVOuZKvyK6wHl
+ VTtxK1oyE4hJivV69ROyyn+Sv1An3YVw6TJqBMuvYM4m2e9ZlgUFcP+XjjEH9ZSfDaH6
+ DqZuQ3wvd8i0LbC8OzyBr32uwX1Xfl+p+POgG6X4iPj5UY7+HUw1QoJ2xUJbTMysrddo
+ CK9AugM1U/whLrkMYaxaLdhjDUAIbJI6ldlTXsGwmfTyfy9BFsMDDZnabQNCJXBSXZyR
+ 4BOg==
+X-Gm-Message-State: APjAAAUtPnGNI9oyqCK/2hcNpcAufqUkwdoEfLYGPqfMxPVm/ErrdG56
+ A0kD9KyF+ERmpO7p84cOzGGVtagNXhoyjgdYfDOvT86fqyJvasuXOQ5tSuoIJQw52eekREQhpmX
+ sA1RhkkZk3k8=
+X-Received: by 2002:a05:600c:a:: with SMTP id
+ g10mr13561844wmc.69.1576247320841; 
+ Fri, 13 Dec 2019 06:28:40 -0800 (PST)
+X-Google-Smtp-Source: APXvYqyyyHidx59H++vZi936X0+el03d41ihdycLufO8Y7qlhSsLgOnYgezisK2DFvxErW+L4eaHxw==
+X-Received: by 2002:a05:600c:a:: with SMTP id
+ g10mr13561818wmc.69.1576247320586; 
+ Fri, 13 Dec 2019 06:28:40 -0800 (PST)
 Received: from [192.168.1.14] ([90.168.169.92])
- by smtp.gmail.com with ESMTPSA id q15sm9897425wrr.11.2019.12.13.04.57.27
+ by smtp.gmail.com with ESMTPSA id q11sm10116739wrp.24.2019.12.13.06.28.38
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 13 Dec 2019 04:57:28 -0800 (PST)
-Subject: Re: [GRUB PATCH 1/1] loader/i386/linux: Fix an underflow in the
- setup_header length calculation
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <daniel.kiper@oracle.com>, linux-kernel@vger.kernel.org,
- x86@kernel.org
-Cc: bp@alien8.de, eric.snowberg@oracle.com, hpa@zytor.com,
- kanth.ghatraju@oracle.com, konrad.wilk@oracle.com, mingo@redhat.com,
- phcoder@gmail.com, rdunlap@infradead.org, ross.philipson@oracle.com
-References: <20191202172939.29271-1-daniel.kiper@oracle.com>
-From: Javier Martinez Canillas <fmartine@redhat.com>
-Message-ID: <74fdf9ed-814b-0fc8-d405-79eb1011b9ee@redhat.com>
-Date: Fri, 13 Dec 2019 13:57:26 +0100
+ Fri, 13 Dec 2019 06:28:39 -0800 (PST)
+Subject: Re: [PATCH v5 4/5] normal/main: Search for specific config files for
+ netboot
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
+ The development of GRUB 2 <grub-devel@gnu.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>,
+ Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+References: <20191029141612.29488-1-javierm@redhat.com>
+ <20191029141612.29488-5-javierm@redhat.com>
+ <CAEaD8JOJXWuV+bBqK+ROjyKW3q-Hdc_nGHzDEfoEjs5=pRDUNw@mail.gmail.com>
+ <8509c8d0-69f7-f207-e73b-47e666ebc7be@redhat.com>
+ <CAEaD8JNcfawXb1esy+GKv0c-ueO_BaFuGyPPcGCh6EW_ukbi-g@mail.gmail.com>
+ <b445aaf2-8324-5b9f-11bf-36099aef716a@redhat.com>
+ <20191129154635.77b4gp2nyq3gfhq3@tomti.i.net-space.pl>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <929b625e-8849-a364-3339-ffca1858ca55@redhat.com>
+Date: Fri, 13 Dec 2019 15:28:37 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
  Thunderbird/68.2.2
 MIME-Version: 1.0
-In-Reply-To: <20191202172939.29271-1-daniel.kiper@oracle.com>
+In-Reply-To: <20191129154635.77b4gp2nyq3gfhq3@tomti.i.net-space.pl>
 Content-Language: en-US
-X-MC-Unique: hsX-C1z0N3GiT1AuWpWuHg-1
+X-MC-Unique: qlCCxLk5MFCFxzf4aDlQZg-1
 X-Mimecast-Spam-Score: 0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=windows-1252
 Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 205.139.110.120
-X-Mailman-Approved-At: Fri, 13 Dec 2019 08:32:11 -0500
+X-Received-From: 207.211.31.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -88,46 +94,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Dec 2019 12:58:45 -0000
+X-List-Received-Date: Fri, 13 Dec 2019 14:28:48 -0000
 
-Hello Daniel,
-
-On 12/2/19 6:29 PM, Daniel Kiper wrote:
-> Recent work around x86 Linux kernel loader revealed an underflow in the
-> setup_header length calculation and another related issue. Both lead to
-> the memory overwrite and later machine crash.
+On 11/29/19 4:46 PM, Daniel Kiper wrote:
+> On Wed, Oct 30, 2019 at 06:02:35PM +0100, Javier Martinez Canillas wrote:
+>> On 10/30/19 2:45 PM, Vladimir 'phcoder' Serbinenko wrote:
+>>> We had a discussion with Daniel and agreed on following:
+>>> 1) we accept the feature
+>>
+>> Great, thanks.
+>>
+>>> 2) we want to have an option to specify grub config file. And if this
+>>> option is present, the scanning would be disabled
+>>
+>> Sure, you mentioned that this should be a DHCP option. Which option were
+>> you thinking that could be used for this?
 > 
-> Currently when the GRUB copies the setup_header into the linux_params
-> (struct boot_params, traditionally known as "zero page") it assumes the
-> setup_header size as sizeof(linux_i386_kernel_header/lh). This is
-> incorrect. It should use the value calculated accordingly to the Linux
-> kernel boot protocol. Otherwise in case of pretty old kernel, to be
-> exact Linux kernel boot protocol, the GRUB may write more into
-> linux_params than it was expected to. Fortunately this is not very big
-> issue. Though it has to be fixed. However, there is also an underflow
-> which is grave. It happens when
+> We took closer look at DHCP RFC and it seems to us that it is more
+> complicated than we expected. So, let's do this differently. Please add
+
+Yes, I also took a closer look at the RFC and didn't see how what you
+proposed could be done.
+
+> a variable which can be used to disable this feature. However, it should
+> be noted in the GRUB doc that this variable has to be set in early
+> config file.
 > 
->   sizeof(linux_i386_kernel_header/lh) > "real size of the setup_header".
+
+I don't know if that could work, since this logic is to fetch the config
+file where this variable could be set (or a load_env command invoked to
+load these from an env file).
+
+Another option is to have this feature under a configure flag that will
+be disabled by default. Then distros that want the feature can enable it.
+
+> Daniel
 > 
-> Then len value wraps around and grub_file_read() reads whole kernel into
-> the linux_params overwriting memory past it. This leads to the GRUB
-> memory allocator breakage and finally to its crash during boot.
-> 
-> The patch fixes both issues. Additionally, it moves the code not related to
-> grub_memset(linux_params)/grub_memcpy(linux_params)/grub_file_read(linux_params)
-> section outside of it to not confuse the reader.
->
-
-Maybe you should add the following tag?
-
-Fixes: e683cfb0cf5 ("loader/i386/linux: Calculate the setup_header length")
-
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> ---
-
-The patch looks good to me.
-
-Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
 
 Best regards,
 -- 
