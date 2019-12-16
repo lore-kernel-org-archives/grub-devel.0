@@ -1,78 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1igo1I-0001Tj-Vh
-	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2019 05:54:32 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46080)
+	id 1igpR9-0006N5-Qv
+	for mharc-grub-devel@gnu.org; Mon, 16 Dec 2019 07:25:19 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51415)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <daniel.kiper@oracle.com>) id 1igo1G-0001TR-Qy
- for grub-devel@gnu.org; Mon, 16 Dec 2019 05:54:31 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1igpR7-0006Mv-2S
+ for grub-devel@gnu.org; Mon, 16 Dec 2019 07:25:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <daniel.kiper@oracle.com>) id 1igo1E-0007da-OQ
- for grub-devel@gnu.org; Mon, 16 Dec 2019 05:54:30 -0500
-Received: from aserp2120.oracle.com ([141.146.126.78]:54064)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
- id 1igo1E-0007cj-B2
- for grub-devel@gnu.org; Mon, 16 Dec 2019 05:54:28 -0500
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
- by aserp2120.oracle.com (8.16.0.27/8.16.0.27) with SMTP id xBGAmjH4069307;
- Mon, 16 Dec 2019 10:54:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : mime-version : content-type :
- in-reply-to; s=corp-2019-08-05;
- bh=eBfyUGoYI57n+1seFnHmlAIuxWU9RdceY0cEDjDSZQc=;
- b=KqAKA452LmvZm1XSlOqpotI3rbcL/woW4+EEhTA9CvsfrrmV9bdOWrHi+OIKlPteEFCL
- GiKspHshtR5qzxdFdR/Fql0zzkT0eDUjWSoYz7UkKqHY1fSli2MnVfWyZ+K8KpW7zDsc
- JCP2T7a525Yy+efmdFLsxoR0xSZXkmOy1/NTzTayMO47BdubcefORlg0PmS89ahTeo1Z
- pgeJdI6RCIWyHSSYBD7tCpiQvbAAtYkwB23XxWH1+9S4P5XBzzztOd5+FNYZQizTB/AL
- Oy0dEfEyoNtn3KBirVcDtmTKWVkKJIbq2MO0vFv3sFvHGqaYn1n5/XHC/xIP8upFoMeW 0A== 
-Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
- by aserp2120.oracle.com with ESMTP id 2wvqppxt5d-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 16 Dec 2019 10:54:24 +0000
-Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
- by userp3020.oracle.com (8.16.0.27/8.16.0.27) with SMTP id xBGAmVcq016503;
- Mon, 16 Dec 2019 10:54:23 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
- by userp3020.oracle.com with ESMTP id 2ww9vp5jp4-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 16 Dec 2019 10:54:23 +0000
-Received: from abhmp0012.oracle.com (abhmp0012.oracle.com [141.146.116.18])
- by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id xBGAsMiD015251;
- Mon, 16 Dec 2019 10:54:22 GMT
-Received: from tomti.i.net-space.pl (/10.175.219.226)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Mon, 16 Dec 2019 02:54:21 -0800
-Date: Mon, 16 Dec 2019 11:54:18 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Lukasz Hawrylko <lukasz.hawrylko@linux.intel.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v2] multiboot2: set min address for mbi allocation to
- 0x1000
-Message-ID: <20191216105418.sm7lv2u24uiow5bg@tomti.i.net-space.pl>
-References: <20191216101555.30362-1-lukasz.hawrylko@linux.intel.com>
+ (envelope-from <dkiper@net-space.pl>) id 1igpR5-0000ud-CY
+ for grub-devel@gnu.org; Mon, 16 Dec 2019 07:25:16 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:39152)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1igpR5-0000hD-0R
+ for grub-devel@gnu.org; Mon, 16 Dec 2019 07:25:15 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58116 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1935897AbfLPMZE (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 16 Dec 2019 13:25:04 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Mon, 16 Dec 2019 13:25:01 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org, Max Tottenham <mtottenh@akamai.com>
+Subject: Re: [PATCH v6 6/6] disk: Implement support for LUKS2
+Message-ID: <20191216122501.kt4f2jzjk3h4r3la@tomti.i.net-space.pl>
+References: <cover.1572717208.git.ps@pks.im> <cover.1575969933.git.ps@pks.im>
+ <f9b5784875e96c66e8d8b7dc666f5b701f4a423f.1575969933.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20191216101555.30362-1-lukasz.hawrylko@linux.intel.com>
+In-Reply-To: <f9b5784875e96c66e8d8b7dc666f5b701f4a423f.1575969933.git.ps@pks.im>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9472
- signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- malwarescore=0
- phishscore=0 bulkscore=0 spamscore=0 mlxscore=0 mlxlogscore=920
- adultscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.0.1-1911140001 definitions=main-1912160096
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9472
- signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
- priorityscore=1501 malwarescore=0
- suspectscore=0 phishscore=0 bulkscore=0 spamscore=0 clxscore=1015
- lowpriorityscore=0 mlxscore=0 impostorscore=0 mlxlogscore=999 adultscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.0.1-1911140001
- definitions=main-1912160096
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 141.146.126.78
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -84,21 +45,154 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 16 Dec 2019 10:54:32 -0000
+X-List-Received-Date: Mon, 16 Dec 2019 12:25:18 -0000
 
-On Mon, Dec 16, 2019 at 11:15:55AM +0100, Lukasz Hawrylko wrote:
-> In some cases GRUB2 allocates multiboot2 structure at 0 address, that is
-> a confusing behavior. Consumers of that structure can have internal NULL-checks
-> that will throw an error when get a pointer to data allocated at address 0.
-> To prevent that, define min address for mbi allocation in x86 and x86_64
-> platforms.
+On Tue, Dec 10, 2019 at 10:26:21AM +0100, Patrick Steinhardt wrote:
+> With cryptsetup 2.0, a new version of LUKS was introduced that breaks
+> compatibility with the previous version due to various reasons. GRUB
+> currently lacks any support for LUKS2, making it impossible to decrypt
+> disks encrypted with that version. This commit implements support for
+> this new format.
 >
-> Signed-off-by: Lukasz Hawrylko <lukasz.hawrylko@linux.intel.com>
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> Note that LUKS1 and LUKS2 are quite different data formats. While they
+> do share the same disk signature in the first few bytes, representation
+> of encryption parameters is completely different between both versions.
+> While the former version one relied on a single binary header, only,
+> LUKS2 uses the binary header only in order to locate the actual metadata
+> which is encoded in JSON. Furthermore, the new data format is a lot more
+> complex to allow for more flexible setups, like e.g. having multiple
+> encrypted segments and other features that weren't previously possible.
+> Because of this, it was decided that it doesn't make sense to keep both
+> LUKS1 and LUKS2 support in the same module and instead to implement it
+> in two different modules "luks" and "luks2".
+>
+> The proposed support for LUKS2 is able to make use of the metadata to
+> decrypt such disks. Note though that in the current version, only the
+> PBKDF2 key derival function is supported. This can mostly attributed to
+> the fact that the libgcrypt library currently has no support for either
+> Argon2i or Argon2id, which are the remaining KDFs supported by LUKS2. It
+> wouldn't have been much of a problem to bundle those algorithms with
+> GRUB itself, but it was decided against that in order to keep down the
+> number of patches required for initial LUKS2 support. Adding it in the
+> future would be trivial, given that the code structure is already in
+> place.
+>
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
 
-LGTM. If there are no objections I will commit it by the end of this week.
+In general Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>...
+However, one question below...
 
-Thanks,
+[...]
+
+> +static grub_err_t
+> +luks2_recover_key (grub_disk_t disk,
+> +		   grub_cryptodisk_t crypt)
+> +{
+> +  grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
+> +  char passphrase[MAX_PASSPHRASE], cipher[32];
+> +  char *json_header = NULL, *part = NULL, *ptr;
+> +  grub_size_t candidate_key_len = 0, i, size;
+> +  grub_luks2_header_t header;
+> +  grub_luks2_keyslot_t keyslot;
+> +  grub_luks2_digest_t digest;
+> +  grub_luks2_segment_t segment;
+> +  gcry_err_code_t gcry_ret;
+> +  grub_json_t *json = NULL, keyslots;
+> +  grub_err_t ret;
+> +
+> +  ret = luks2_read_header (disk, &header);
+> +  if (ret)
+> +    return ret;
+> +
+> +  json_header = grub_zalloc (grub_be_to_cpu64 (header.hdr_size) - sizeof (header));
+> +  if (!json_header)
+> +      return GRUB_ERR_OUT_OF_MEMORY;
+> +
+> +  /* Read the JSON area. */
+> +  ret = grub_disk_read (disk, 0, grub_be_to_cpu64 (header.hdr_offset) + sizeof (header),
+> +			grub_be_to_cpu64 (header.hdr_size) - sizeof (header), json_header);
+> +  if (ret)
+> +      goto err;
+> +
+> +  ptr = grub_memchr (json_header, 0, grub_be_to_cpu64 (header.hdr_size) - sizeof (header));
+> +  if (!ptr)
+> +    goto err;
+> +
+> +  ret = grub_json_parse (&json, json_header, grub_be_to_cpu64 (header.hdr_size));
+> +  if (ret)
+> +    {
+> +      ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid LUKS2 JSON header");
+> +      goto err;
+> +    }
+> +
+> +  /* Get the passphrase from the user. */
+> +  if (disk->partition)
+> +    part = grub_partition_get_name (disk->partition);
+> +  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), disk->name,
+> +		disk->partition ? "," : "", part ? : "",
+> +		crypt->uuid);
+
+Why do you use grub_printf() instead of grub_printf()?
+
+> +  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
+> +    {
+> +      ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
+> +      goto err;
+> +    }
+> +
+> +  if (grub_json_getvalue (&keyslots, json, "keyslots") ||
+> +      grub_json_getsize (&size, &keyslots))
+> +    {
+> +      ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get keyslots");
+> +      goto err;
+> +    }
+> +
+> +  /* Try all keyslot */
+> +  for (i = 0; i < size; i++)
+> +    {
+> +      ret = luks2_get_keyslot (&keyslot, &digest, &segment, json, i);
+> +      if (ret)
+> +	goto err;
+> +
+> +      if (keyslot.priority == 0)
+> +	{
+> +	  grub_dprintf ("luks2", "Ignoring keyslot %"PRIuGRUB_SIZE" due to priority\n", i);
+> +	  continue;
+> +        }
+> +
+> +      grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_SIZE"\n", i);
+> +
+> +      /* Set up disk according to keyslot's segment. */
+> +      crypt->offset = segment.offset / segment.sector_size;
+> +      crypt->log_sector_size = sizeof (unsigned int) * 8
+> +		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
+> +      if (grub_strcmp (segment.size, "dynamic") == 0)
+> +	crypt->total_length = grub_disk_get_size (disk) - crypt->offset;
+> +      else
+> +	crypt->total_length = grub_strtoull (segment.size, NULL, 10);
+> +
+> +      ret = luks2_decrypt_key (candidate_key, disk, crypt, &keyslot,
+> +			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
+> +      if (ret)
+> +	{
+> +	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" failed", i);
+> +	  continue;
+> +	}
+> +
+> +      ret = luks2_verify_key (&digest, candidate_key, keyslot.key_size);
+> +      if (ret)
+> +	{
+> +	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE"\n", i);
+> +	  continue;
+> +	}
+> +
+> +      /*
+> +       * TRANSLATORS: It's a cryptographic key slot: one element of an array
+> +       * where each element is either empty or holds a key.
+> +       */
+> +      grub_printf_ (N_("Slot %"PRIuGRUB_SIZE" opened\n"), i);
+
+Ditto?
 
 Daniel
 
