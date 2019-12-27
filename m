@@ -1,39 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iiO1b-0006Zc-9s
-	for mharc-grub-devel@gnu.org; Fri, 20 Dec 2019 14:33:23 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43650)
+	id 1ikdAd-0003h5-Al
+	for mharc-grub-devel@gnu.org; Thu, 26 Dec 2019 19:07:59 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41448)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1iiO1X-0006ZD-6y
- for grub-devel@gnu.org; Fri, 20 Dec 2019 14:33:21 -0500
+ (envelope-from <DebBug@Think-Future.com>) id 1ikdAa-0003gc-Qz
+ for grub-devel@gnu.org; Thu, 26 Dec 2019 19:07:57 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1iiO1U-0003HK-WB
- for grub-devel@gnu.org; Fri, 20 Dec 2019 14:33:19 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:50260)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1iiO1U-00032V-K6
- for grub-devel@gnu.org; Fri, 20 Dec 2019 14:33:16 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:38518 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1932568AbfLTTdG convert rfc822-to-quoted-printable (ORCPT
- <rfc822;grub-devel@gnu.org>); Fri, 20 Dec 2019 20:33:06 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 20 Dec 2019 20:33:04 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Max Tottenham <mtottenh@akamai.com>
-Subject: Re: [PATCH v6 0/6] Support for LUKS2 disk encryption
-Message-ID: <20191220193304.6wo3xzsylckkawxo@tomti.i.net-space.pl>
-References: <cover.1572717208.git.ps@pks.im> <cover.1575969933.git.ps@pks.im>
+ (envelope-from <DebBug@Think-Future.com>) id 1ikdAZ-0001dR-OE
+ for grub-devel@gnu.org; Thu, 26 Dec 2019 19:07:56 -0500
+Received: from tf.think-future.com ([193.7.177.244]:33761
+ helo=think-future.com)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <DebBug@Think-Future.com>)
+ id 1ikdAZ-0001WU-E5
+ for grub-devel@gnu.org; Thu, 26 Dec 2019 19:07:55 -0500
+Received: by tf.think-future.de (Postfix, from userid 114)
+ id DF98140014; Fri, 27 Dec 2019 01:07:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=think-future.com;
+ s=mail; t=1577405264;
+ bh=GLOwKDTP1HODLPv/LKEe+MN/v3GpvhNI5CxNyX2OejE=;
+ h=Date:From:To:Subject:From;
+ b=3pDqua943kfMnJ372PXUCSUu2QO8WFKdja/xlL8yk7KczjJb1A27s56nfCTHAX7PU
+ GmOxWrzm/9/NdDDhRktohepiT4q3rW1dwHYo+Zu5hjYw85FgmJzZixXf2qbcRiXEOI
+ fuUsdUw/J+RGdpvqi2rJDkP/EMyCGDoaWS775jyU=
+Date: Fri, 27 Dec 2019 01:07:35 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=think-future.com;
+ s=mail; t=1577405264;
+ bh=GLOwKDTP1HODLPv/LKEe+MN/v3GpvhNI5CxNyX2OejE=;
+ h=Date:From:To:Subject:From;
+ b=GJYeuwEci9lNkgl32obLALr6uiif6GGUfmAWzC+R9KK/bJwt0WKPKI93XbBnOFMwS
+ GnOcBJWU3p9OrrNyxjyWffxiuK06Fz8SRprbFvfsEelX0ELr/vrXJc9X+G5un3C8L+
+ ZDM5m2d6jEe4nf3rvCe9JrztMV+cVGQmy+1KyrQY=
+From: DebBug <DebBug@Think-Future.com>
+To: grub-devel@gnu.org
+Subject: SSH into GRUB2
+Message-Id: <20191227000735.GJ27729@think-future.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="54ZiyWcDhi/7bWb8"
 Content-Disposition: inline
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-In-Reply-To: <cover.1575969933.git.ps@pks.im>
-User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 84.10.22.86
+X-Received-From: 193.7.177.244
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -45,95 +53,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Dec 2019 19:33:22 -0000
+X-List-Received-Date: Fri, 27 Dec 2019 00:07:58 -0000
 
-On Tue, Dec 10, 2019 at 10:26:15AM +0100, Patrick Steinhardt wrote:
-> Hi,
->
-> this is the 6th version of this patchset aiming to implement
-> support for LUKS2 disk encryption. All changes relate to the JSON
-> interface, only:
 
-Sadly your patchset brakes at least i386-pc and arm-coreboot builds.
-Compiler spits:
+--54ZiyWcDhi/7bWb8
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-  disk/luks2.c: In function =E2=80=98luks2_parse_digest=E2=80=99:
-  disk/luks2.c:235:25: error: passing argument 1 of =E2=80=98grub_json_=
-getuint64=E2=80=99 from incompatible pointer type [-Werror=3Dincompatib=
-le-pointer-types]
-      grub_json_getuint64 (&bit, &o, NULL))
-                           ^
-  In file included from ../include/grub/disk.h:24:0,
-                   from ../include/grub/cryptodisk.h:22,
-                   from disk/luks2.c:19:
-  ./lib/json/json.h:108:31: note: expected =E2=80=98grub_uint64_t * {ak=
-a long long unsigned int *}=E2=80=99 but argument is of type =E2=80=98g=
-rub_size_t * {aka unsigned int *}=E2=80=99
-   extern grub_err_t EXPORT_FUNC(grub_json_getuint64) (grub_uint64_t *o=
-ut,
-                                 ^
-  ../include/grub/symbol.h:68:25: note: in definition of macro =E2=80=98=
-EXPORT_FUNC=E2=80=99
-   # define EXPORT_FUNC(x) x
-                           ^
-  disk/luks2.c:247:25: error: passing argument 1 of =E2=80=98grub_json_=
-getuint64=E2=80=99 from incompatible pointer type [-Werror=3Dincompatib=
-le-pointer-types]
-      grub_json_getuint64 (&bit, &o, NULL))
-                           ^
-  In file included from ../include/grub/disk.h:24:0,
-                   from ../include/grub/cryptodisk.h:22,
-                   from disk/luks2.c:19:
-  ./lib/json/json.h:108:31: note: expected =E2=80=98grub_uint64_t * {ak=
-a long long unsigned int *}=E2=80=99 but argument is of type =E2=80=98g=
-rub_size_t * {aka unsigned int *}=E2=80=99
-   extern grub_err_t EXPORT_FUNC(grub_json_getuint64) (grub_uint64_t *o=
-ut,
-                                 ^
-  ../include/grub/symbol.h:68:25: note: in definition of macro =E2=80=98=
-EXPORT_FUNC=E2=80=99
-   # define EXPORT_FUNC(x) x
-                           ^
-  disk/luks2.c: In function =E2=80=98luks2_get_keyslot=E2=80=99:
-  disk/luks2.c:265:28: error: passing argument 1 of =E2=80=98grub_json_=
-getuint64=E2=80=99 from incompatible pointer type [-Werror=3Dincompatib=
-le-pointer-types]
-         grub_json_getuint64 (&idx, &keyslot, NULL) ||
-                              ^
-  In file included from ../include/grub/disk.h:24:0,
-                   from ../include/grub/cryptodisk.h:22,
-                   from disk/luks2.c:19:
-  ./lib/json/json.h:108:31: note: expected =E2=80=98grub_uint64_t * {ak=
-a long long unsigned int *}=E2=80=99 but argument is of type =E2=80=98g=
-rub_size_t * {aka unsigned int *}=E2=80=99
-   extern grub_err_t EXPORT_FUNC(grub_json_getuint64) (grub_uint64_t *o=
-ut,
-                                 ^
-  ../include/grub/symbol.h:68:25: note: in definition of macro =E2=80=98=
-EXPORT_FUNC=E2=80=99
-   # define EXPORT_FUNC(x) x
-                           ^
-  disk/luks2.c:294:25: error: passing argument 1 of =E2=80=98grub_json_=
-getuint64=E2=80=99 from incompatible pointer type [-Werror=3Dincompatib=
-le-pointer-types]
-      grub_json_getuint64 (&idx, &segment, NULL) ||
-                           ^
-  In file included from ../include/grub/disk.h:24:0,
-                   from ../include/grub/cryptodisk.h:22,
-                   from disk/luks2.c:19:
-  ./lib/json/json.h:108:31: note: expected =E2=80=98grub_uint64_t * {ak=
-a long long unsigned int *}=E2=80=99 but argument is of type =E2=80=98g=
-rub_size_t * {aka unsigned int *}=E2=80=99
-   extern grub_err_t EXPORT_FUNC(grub_json_getuint64) (grub_uint64_t *o=
-ut,
-                                 ^
-  ../include/grub/symbol.h:68:25: note: in definition of macro =E2=80=98=
-EXPORT_FUNC=E2=80=99
-   # define EXPORT_FUNC(x) x
-                           ^
-  cc1: all warnings being treated as errors
+Hello grub-devel,
 
-Please fix all of that and repost the patchset.
+Is there any support for or are there any=20
+intentions to support SSHing into GRUB2?
 
-Daniel
+I realize this would require a network stack=20
+to be integrated. Is this feasible with=20
+reasonable effort? Would it be accepted at all?
+
+The idea behind this is to be able to SSH into GRUB,=20
+having remote unlock capability for true Full Disk=20
+Encryption where /boot is equally encrypted.
+
+Thanks for your input. Evaluations welcome ;-)
+
+Happy holidays!
+
+Nils
+
+--54ZiyWcDhi/7bWb8
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQGzBAABCgAdFiEEwf9apxeQ2+h5ycNrZbuCk7AhYlEFAl4FS0UACgkQZbuCk7Ah
+YlHjqQwAsxbPXWz/r/F8stlvRH8K3QEwVoRioRRh4YM0dwIIzKGRSslp0bkLZj2x
+vc2B9aZ2NuYXSCOamBqVtQybRIoS52ft9kz5sRctnEUlC2NdqXANdugEkM5RA2Vb
+qRL/gUqKm/YKkeZFHyBMwXFWOD11UNjxr/DEKgq2jybOYE1ZtzSIAj5v4TS+/Ozi
+kDrhpt0ptbkVSmSf90ybIMZT7/50R532Z6svezwlXORd6GVnyU8UEW0PCOMCEoos
+xSdEGqqrBHmFO9+gpBOl+1uGMuEjU6iS8099ezso5GZWaVdXadUezkfO2PAG4/MX
+gMHezeh8UpzjpL1P5/GYDwSVDXELNnO7ULTn/NiA9XrnaBLl4zjXVGngtl10w7YM
+S2MScMymTWUl/HLqNza9rrMiSQ9PMo+2MfcQj/PYlbi/zny/x+NUFoYlKJmgENYj
+NOSNdERzGWPpl8Ts6bef4hS08nuiY716wIuXcl/vHFoxwX0AYdegInE5HTBCiDZJ
+f8ll9+ib
+=jCEa
+-----END PGP SIGNATURE-----
+
+--54ZiyWcDhi/7bWb8--
 
