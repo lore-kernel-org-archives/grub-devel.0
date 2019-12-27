@@ -1,74 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ikrNB-0002Ea-53
-	for mharc-grub-devel@gnu.org; Fri, 27 Dec 2019 10:17:53 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48393)
+	id 1ikrNk-0002fJ-OO
+	for mharc-grub-devel@gnu.org; Fri, 27 Dec 2019 10:18:28 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48920)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1ikrN6-0001mS-3k
- for grub-devel@gnu.org; Fri, 27 Dec 2019 10:17:50 -0500
+ id 1ikrNi-0002do-0y
+ for grub-devel@gnu.org; Fri, 27 Dec 2019 10:18:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1ikrE6-0003Ps-I6
- for grub-devel@gnu.org; Fri, 27 Dec 2019 10:08:31 -0500
-Received: from out2-smtp.messagingengine.com ([66.111.4.26]:35247)
+ (envelope-from <ps@pks.im>) id 1ikrNg-000071-Mo
+ for grub-devel@gnu.org; Fri, 27 Dec 2019 10:18:25 -0500
+Received: from out2-smtp.messagingengine.com ([66.111.4.26]:58273)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1ikrE6-0003Hm-52
- for grub-devel@gnu.org; Fri, 27 Dec 2019 10:08:30 -0500
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1ikrNg-0008VB-Iq
+ for grub-devel@gnu.org; Fri, 27 Dec 2019 10:18:24 -0500
 Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.nyi.internal (Postfix) with ESMTP id CC23122076;
- Fri, 27 Dec 2019 10:08:27 -0500 (EST)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute1.internal (MEProxy); Fri, 27 Dec 2019 10:08:27 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=kM76vAPgiBxl1jWnJCebst31Asn
- Hgm5PwCdWtl/Nwv0=; b=tasSCDAYd/swFXk6FLaDCGhQs7it+WbBWKoojgCbKAv
- zBX/iLRyv7iahVbISHxdzbrypgR0uKlooHi/An8ZzTwKzKzIhPpPHKR8GcVLaiZ4
- FiuXT0zPxmMkYYuCtnzHxxsj//VTNdwT23qjdB/976+fDdD5+ly2PeRmE6p7l3OE
- dpSNhlKYG4HA+qKqJ3T0zUZQK953UdFaM1hv7N7ASeK5nikqVAjdgbIRKGO8k/H6
- ZJUiO8PIq6NVjuccMO801snAZZPWsoy7qAYMRf4p8/Lk1s97nUPP0J5x1numb44I
- RKjiNdKtR6SlDKYd0abrq/XjqM5JTLns4/Ob/Q7iNGQ==
+ by mailout.nyi.internal (Postfix) with ESMTP id 276AA21F30;
+ Fri, 27 Dec 2019 10:18:23 -0500 (EST)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute1.internal (MEProxy); Fri, 27 Dec 2019 10:18:23 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
+ :to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding; s=fm2; bh=hvCHbXH1uFAs9
+ cEwWggC/ne19iucPqM6s/ZQNErUVtw=; b=JBFbdw8qWu2q3o3t/utPQV/38/dkO
+ xepHtmbmbbzKOJZvnXIuis5B834wLCedcOjHPz3QgG0GEaMCVaPGDz/n2+NiKpFg
+ yEz4TrxQZXPQ1UDJGRCVb62SU3P9lppRc55fkvJjORZikdJMm9UK8dciDSELCuKn
+ DNmus4bB1kesfadkFErAefwloy313MZd0fBkMvxKiqv6rGcSG21xwBrdjs8pZPFi
+ 7x4DidM9BX1zILcMMCSryqSU/u8C8Cf8wxlmwjdM68MRmE34Ya4AUkN2bAzdMar5
+ XMpCP1EZb0NQi1Fj1jnymaClUDYCf2xJMGXOY9ZhLUFcllRWNyVsYG02w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=kM76vA
- PgiBxl1jWnJCebst31AsnHgm5PwCdWtl/Nwv0=; b=k7RDW7TII7HM8saPFZydTl
- ma2IH5vhm5ePkUyDgezCtwQHSPQVk6xTvlZCfSgYir23R0B3py4KC5O8QD8AUbWv
- TdAg6yHPKEr0Pe1Uw3hA/uJzvIAH//XWGfvFIdEHaeSyWjw0205yKnVABilLplfd
- 419WwjoBBrXBTZR1cg22Phus59E4wqUWlnWU3FnfF2E5abuacrdWiMqD1RQ8p0g+
- 0YXW2+hWNxgAfBYOw88Kmkdqa6GeAVIlNEb8R82VBjq+inCEEpk/J1HmEEs1UxAS
- 3ynrPgD2Y1ikrc+Srhu/eXXzhY4IUj0G7eZ9F2fX6OgVXsCB/VhYYdA6P9AqjQ1w
- ==
-X-ME-Sender: <xms:ax4GXmrDgUJpImoQBDm2eH9aizkjdC3RZF65OvqImAacpz33IoJ94g>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedrvddvkedgjedvucetufdoteggodetrfdotf
+ messagingengine.com; h=cc:content-transfer-encoding:date:from
+ :in-reply-to:message-id:mime-version:references:subject:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm1; bh=hvCHbXH1uFAs9cEwWggC/ne19iucPqM6s/ZQNErUVtw=; b=pal3zjQd
+ 87FNQq9aKg0Yi4iaV/7TkN70WrA7DmaoKfux3aFxJsUBbZkZBvbZQuXKxQ7PHEIr
+ +ZjvBYFYKAN2gfHgAr9cLnTpkgC6h6wOUs42yOjuV2NtYODAE8gtGm3WS8yb8+7Z
+ 6IJOSq+AHtd6M/ccUP4+NhJ3AOmWvxdL2dmOKQHbSFf5BRZUNv8sXJD4aDZx2i1b
+ NwFMsPfH4zSQipwSMPbATHVCHx0SHPm59B+8OusSNjSsEFAPwj53F4v41JOXKen5
+ Reux3tsuEaK9cdeVB6Otmzc8RHifRQpLwhvp8tuw1T+c46Kk4fVSnhd4I4YPA707
+ q7eDRyLvgU/ZZw==
+X-ME-Sender: <xms:viAGXgpZ8w3L6E4pOkkb82AqXYPen7GsZun93IouZEeCwoe5vbR3_Q>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedufedrvddvkedgjeegucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ cujfgurhephffvufffkffojghfggfgsedtkeertdertddtnecuhfhrohhmpefrrghtrhhi
  tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucfkphepkeelrdduvd
  drudeifedrgeelnecurfgrrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhmnecu
  vehluhhsthgvrhfuihiivgeptd
-X-ME-Proxy: <xmx:ax4GXky_q1uciYag4mGepUQhqT6kcMa2hK0Ai80ASmodpzC5aLhPog>
- <xmx:ax4GXvWHoBl_UVqxdDQ8kFpw9FakG9p173nLbsOmubZrQLQeNkAasQ>
- <xmx:ax4GXuVJkT6GStWy6IhWAOXmbZrzGW0fuE2IdtlM1ZYayUuciSgDQg>
- <xmx:ax4GXjo7JoZ55G7E760lhSYeQJ8jEmiWA2AEYQrl9BKrjQf2t62cPQ>
+X-ME-Proxy: <xmx:viAGXhgB0MlilZCFAPO6pBK7DcFRz-zMWQjju3G_LWv0LKhB97pRnw>
+ <xmx:viAGXvZSEnJY1Gb1MdcswepQzZA-en7_0VBk9gPNj7s2SXlyA6WkRg>
+ <xmx:viAGXpmUHaemXbyrRAHqg5Ln1oMTogpWky34thdq1TWb61sv72evEA>
+ <xmx:vyAGXonT4K70k6VuLKOg9J7iw7ZPkKqur_VFbmjVYWEvLapVlzrRYA>
 Received: from vm-mail (x590ca331.dyn.telefonica.de [89.12.163.49])
- by mail.messagingengine.com (Postfix) with ESMTPA id AA8D230607D5;
- Fri, 27 Dec 2019 10:08:26 -0500 (EST)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 698B780060;
+ Fri, 27 Dec 2019 10:18:22 -0500 (EST)
 Received: from localhost (<unknown> [10.192.0.11])
- by vm-mail (OpenSMTPD) with ESMTPSA id bf268e3a
+ by vm-mail (OpenSMTPD) with ESMTPSA id 5a210174
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Fri, 27 Dec 2019 15:08:22 +0000 (UTC)
-Date: Fri, 27 Dec 2019 16:08:44 +0100
+ Fri, 27 Dec 2019 15:18:19 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Max Tottenham <mtottenh@akamai.com>
-Subject: Re: [PATCH v6 0/6] Support for LUKS2 disk encryption
-Message-ID: <20191227150837.GA209409@ncase>
-References: <cover.1572717208.git.ps@pks.im> <cover.1575969933.git.ps@pks.im>
- <20191220193304.6wo3xzsylckkawxo@tomti.i.net-space.pl>
+To: grub-devel@gnu.org
+Cc: Patrick Steinhardt <ps@pks.im>,
+	Daniel Kiper <dkiper@net-space.pl>
+Subject: [PATCH v7 0/6] Support for LUKS2 disk encryption
+Date: Fri, 27 Dec 2019 16:18:33 +0100
+Message-Id: <cover.1577459435.git.ps@pks.im>
+X-Mailer: git-send-email 2.24.1
+In-Reply-To: <cover.1572717208.git.ps@pks.im>
+References: <cover.1572717208.git.ps@pks.im>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="MfFXiAuoTsnnDAfZ"
-Content-Disposition: inline
-In-Reply-To: <20191220193304.6wo3xzsylckkawxo@tomti.i.net-space.pl>
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
 X-Received-From: 66.111.4.26
@@ -83,59 +82,103 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Dec 2019 15:17:51 -0000
+X-List-Received-Date: Fri, 27 Dec 2019 15:18:27 -0000
 
+Hi,
 
---MfFXiAuoTsnnDAfZ
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+this is hopefully the last version of this patchset. The previous
+version was rejected due to compile issues on 32 bit platforms,
+which I didn't test before. Anyway, this version should fix these
+issues by
 
-On Fri, Dec 20, 2019 at 08:33:04PM +0100, Daniel Kiper wrote:
-> On Tue, Dec 10, 2019 at 10:26:15AM +0100, Patrick Steinhardt wrote:
-> > Hi,
-> >
-> > this is the 6th version of this patchset aiming to implement
-> > support for LUKS2 disk encryption. All changes relate to the JSON
-> > interface, only:
->=20
-> Sadly your patchset brakes at least i386-pc and arm-coreboot builds.
-> Compiler spits:
-[snip]
+    - using correct types where appropriate (grub_uint64_t
+      instead of grub_size_t)
 
-Indeed, there's two issues on 32 bit platforms:
+    - using grub_divmod64() for 64 bit division
 
-    - Mismatch between 32/64 bit types due to misuse of
-      `grub_size_t` instead of `grub_uint64_t`. This is easily
-      fixed by using the correct type.
-
-    - Use 64-bit division when calculating the disk offset, which
-      isn't supported natively on 32 bit platforms. This is also
-      easily fixed by using `grub_divmod64`.
-
-I'll send an updated patch series in a few minutes.
+This got i386 working for me, but I didn't have any arm32
+platform available. Chances are good it's fixed on both
+platforms, though. As always, the range-diff against v6 can be
+found below.
 
 Patrick
 
---MfFXiAuoTsnnDAfZ
-Content-Type: application/pgp-signature; name="signature.asc"
+Patrick Steinhardt (6):
+  json: Import upstream jsmn-1.1.0
+  json: Implement wrapping interface
+  bootstrap: Add gnulib's base64 module
+  afsplitter: Move into its own module
+  luks: Move configuration of ciphers into cryptodisk
+  disk: Implement support for LUKS2
 
------BEGIN PGP SIGNATURE-----
+ Makefile.util.def                             |   4 +-
+ bootstrap.conf                                |   3 +-
+ conf/Makefile.extra-dist                      |   1 +
+ docs/grub-dev.texi                            |  14 +
+ docs/grub.texi                                |   5 +-
+ grub-core/Makefile.core.def                   |  19 +-
+ grub-core/disk/AFSplitter.c                   |   3 +
+ grub-core/disk/cryptodisk.c                   | 163 ++++-
+ grub-core/disk/luks.c                         | 190 +----
+ grub-core/disk/luks2.c                        | 678 ++++++++++++++++++
+ grub-core/lib/gnulib-patches/fix-base64.patch |  23 +
+ grub-core/lib/json/jsmn.h                     | 468 ++++++++++++
+ grub-core/lib/json/json.c                     | 267 +++++++
+ grub-core/lib/json/json.h                     | 122 ++++
+ include/grub/cryptodisk.h                     |   3 +
+ 15 files changed, 1783 insertions(+), 180 deletions(-)
+ create mode 100644 grub-core/disk/luks2.c
+ create mode 100644 grub-core/lib/gnulib-patches/fix-base64.patch
+ create mode 100644 grub-core/lib/json/jsmn.h
+ create mode 100644 grub-core/lib/json/json.c
+ create mode 100644 grub-core/lib/json/json.h
 
-iQIzBAABCAAdFiEEtmscHsieVjl9VyNUEXxntp6r8SwFAl4GHnwACgkQEXxntp6r
-8SxeLQ/+L5fdjyQ8VDEi+v6pu0UrVtSynSvvcP6HjSCihU7UzSp/YoGUfrzkbhxQ
-OPp+qcC2AfKnukh84s9uObIces26ZkcNa0ePoHFT2r+BOsCyUARX1Bp+IVWZUM4o
-OeCyzfgR/8zLfUNlGaicnfFk+2yyIsxjL7hHSaukZY7o9N18CS0Q5EaCXZ/hoC72
-8tGhkUvP36vLyRy4fj0wZQiQlYk7tZt8njdDbtpNsyqROqCog2PSgQe0ys/SJxps
-FY7wO/tiipQ15QDnLqnG8nQlJ/xldcrUlITnEvnng3qlxOPivGuGoLi3/sBuBMWt
-HCOqPna75yZkA5OToU9p1NSW8lbQ1H5sbroHiHhNfE9H4AMXc8cOwBki1l4NKL9m
-Vi3JCrHFghYW8CeJG0irOg3nenFqvQkRbJG7HxzD3bCHBg7EEyhy/ROOk3fBAsn8
-zBpN/9XA0KG0rriamaaxe3nnCkAUw3vDv7u6RWHrdnfK/Nbp3XemUIzyD2kzcbOi
-g3i1oUY2/6mTSL96RaHNt1JEUIJ4hMYqOBHac+yEGqJcvcTfYyp5LVclAqmidIuj
-SZ7K9zfHLRR9/pSKcROug891A7fJXFaRBftMNNOYTEDhtm3v6DZK0SfZSJFjBpoM
-fBl48LZGQQpG2jqhowYnq2cEIgF+Hz03Hz13ED8ThDuJocwLKHk=
-=ZzT3
------END PGP SIGNATURE-----
+Range-diff against v6:
+1:  2469e96f9 = 1:  2469e96f9 json: Import upstream jsmn-1.1.0
+2:  88d2b083d ! 2:  c67fda9fb json: Implement wrapping interface
+    @@ Commit message
+         `grub_json_t`.
+     
+         Signed-off-by: Patrick Steinhardt <ps@pks.im>
+    +    Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+     
+      ## grub-core/lib/json/json.c ##
+     @@
+3:  411a822b4 = 3:  dcca930de bootstrap: Add gnulib's base64 module
+4:  be0859313 = 4:  f922aabda afsplitter: Move into its own module
+5:  8535bb34a = 5:  3d397ac30 luks: Move configuration of ciphers into cryptodisk
+6:  f9b578487 ! 6:  59d36e0e9 disk: Implement support for LUKS2
+    @@ grub-core/disk/luks2.c (new)
+     +luks2_parse_digest (grub_luks2_digest_t *out, const grub_json_t *digest)
+     +{
+     +  grub_json_t segments, keyslots, o;
+    ++  grub_size_t i, size;
+    ++  grub_uint64_t bit;
+     +  const char *type;
+    -+  grub_size_t i, size, bit;
+     +
+     +  if (grub_json_getstring (&type, digest, "type"))
+     +    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Invalid digest type");
+    @@ grub-core/disk/luks2.c (new)
+     +		   const grub_json_t *root, grub_size_t i)
+     +{
+     +  grub_json_t keyslots, keyslot, digests, digest, segments, segment;
+    -+  grub_size_t j, idx, size;
+    ++  grub_size_t j, size;
+    ++  grub_uint64_t idx;
+     +
+     +  /* Get nth keyslot */
+     +  if (grub_json_getvalue (&keyslots, root, "keyslots") ||
+    @@ grub-core/disk/luks2.c (new)
+     +      grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_SIZE"\n", i);
+     +
+     +      /* Set up disk according to keyslot's segment. */
+    -+      crypt->offset = segment.offset / segment.sector_size;
+    ++      crypt->offset = grub_divmod64 (segment.offset, segment.sector_size, NULL);
+     +      crypt->log_sector_size = sizeof (unsigned int) * 8
+     +		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
+     +      if (grub_strcmp (segment.size, "dynamic") == 0)
+-- 
+2.24.1
 
---MfFXiAuoTsnnDAfZ--
 
