@@ -1,37 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1ipvL4-0001jh-Bd
-	for mharc-grub-devel@gnu.org; Fri, 10 Jan 2020 09:32:38 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45001)
+	id 1ipvL5-0001mC-K9
+	for mharc-grub-devel@gnu.org; Fri, 10 Jan 2020 09:32:39 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45007)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1ipvL1-0001gc-N1
+ (envelope-from <dkiper@net-space.pl>) id 1ipvL1-0001gu-RX
  for grub-devel@gnu.org; Fri, 10 Jan 2020 09:32:36 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1ipvL0-0000Kn-FU
+ (envelope-from <dkiper@net-space.pl>) id 1ipvL0-0000LH-VA
  for grub-devel@gnu.org; Fri, 10 Jan 2020 09:32:35 -0500
 Received: from dibed.net-space.pl ([84.10.22.86]:35913)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1ipvL0-0000H1-4I
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1ipvL0-0000H1-Ix
  for grub-devel@gnu.org; Fri, 10 Jan 2020 09:32:34 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:46354 "EHLO
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46396 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1938427AbgAJNvC convert rfc822-to-quoted-printable (ORCPT
- <rfc822;grub-devel@gnu.org>); Fri, 10 Jan 2020 14:51:02 +0100
+ id S1915770AbgAJOXk (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 10 Jan 2020 15:23:40 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 10 Jan 2020 14:50:59 +0100
+Date: Fri, 10 Jan 2020 15:23:38 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Steve McIntyre <steve@einval.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [ANNOUNCEMENT] FOSDEM 2020 Open Source Firmware, BMC and
- Bootloader Devroom Call for Participation
-Message-ID: <20200110135059.v7xv2tqbvwbfafyd@tomti.i.net-space.pl>
-References: <20191125101952.biqlknjrbkfmk2dx@tomti.i.net-space.pl>
- <20200103182334.GM22811@tack.einval.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v7 0/6] Support for LUKS2 disk encryption
+Message-ID: <20200110142338.ar6ppz5mgaylmr3b@tomti.i.net-space.pl>
+References: <cover.1572717208.git.ps@pks.im> <cover.1577459435.git.ps@pks.im>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-In-Reply-To: <20200103182334.GM22811@tack.einval.com>
+In-Reply-To: <cover.1577459435.git.ps@pks.im>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -49,39 +46,16 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Fri, 10 Jan 2020 14:32:37 -0000
 
-Hi Steve,
+Hi Patrick,
 
-On Fri, Jan 03, 2020 at 06:23:34PM +0000, Steve McIntyre wrote:
-> Hi Daniel!
+On Fri, Dec 27, 2019 at 04:18:33PM +0100, Patrick Steinhardt wrote:
+> Hi,
 >
-> On Mon, Nov 25, 2019 at 11:19:52AM +0100, Daniel Kiper wrote:
-> >
-> >Some of you may already know but we think that it is worth posting t=
-his thing
-> >here too. Piotr Kr=F3l from 3mdeb and I are looking for papers for F=
-OSDEM 2020
-> >Open Source Firmware, BMC and Bootloader Devroom. If you want to hel=
-p us
-> >to make this room interesting please send us your proposal until Sat=
-urday,
-> >1st December 2019 23:59:59 UTC. You can find full CfP here:
-> >  https://lists.fosdem.org/pipermail/fosdem/2019q4/002933.html
-> >
-> >We will be more than happy if you forward this email to interesting
-> >parties too.
-> >
-> >If you have any questions please do not hesitate to ask us here or
-> >in private.
->
-> Are you planning a meetup to talk about Grub development again this
-> year, please?
+> this is hopefully the last version of this patchset. The previous
 
-Yes, "GRUB upstream and distros cooperation" session will be held at
-Distributions devroom on Sunday at 14:30 LMT [1]. I decided to stick
-with distro guys because it seems to me that people used to get GRUB
-session there. At least for time being...
+Yes, it is. Everything builds. Patchset pushed.
+
+Thank you for your work!
 
 Daniel
-
-[1] https://fosdem.org/2020/schedule/event/guadc/
 
