@@ -1,43 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1irOeB-0004DB-2O
-	for mharc-grub-devel@gnu.org; Tue, 14 Jan 2020 11:02:27 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48740)
+	id 1is3vC-0006gR-IW
+	for mharc-grub-devel@gnu.org; Thu, 16 Jan 2020 07:06:46 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59683)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <steve@einval.com>) id 1irOe5-00045Y-OP
- for grub-devel@gnu.org; Tue, 14 Jan 2020 11:02:25 -0500
+ (envelope-from <agraf@csgraf.de>) id 1is3v7-0006g8-Bb
+ for grub-devel@gnu.org; Thu, 16 Jan 2020 07:06:45 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <steve@einval.com>) id 1irOe0-0004Se-3c
- for grub-devel@gnu.org; Tue, 14 Jan 2020 11:02:19 -0500
-Received: from cheddar.halon.org.uk ([93.93.131.118]:40622)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <steve@einval.com>) id 1irOdz-0004Mw-U9
- for grub-devel@gnu.org; Tue, 14 Jan 2020 11:02:16 -0500
-Received: from bsmtp by cheddar.halon.org.uk with local-bsmtp (Exim 4.89)
- (envelope-from <steve@einval.com>)
- id 1irOdu-0004N6-QR; Tue, 14 Jan 2020 16:02:10 +0000
-Received: from steve by tack.einval.org with local (Exim 4.92)
- (envelope-from <steve@einval.com>)
- id 1irOdV-0004bh-I9; Tue, 14 Jan 2020 16:01:45 +0000
-Date: Tue, 14 Jan 2020 16:01:45 +0000
-From: Steve McIntyre <steve@einval.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [ANNOUNCEMENT] FOSDEM 2020 Open Source Firmware, BMC and
- Bootloader Devroom Call for Participation
-Message-ID: <20200114160145.GG18934@tack.einval.com>
-References: <20191125101952.biqlknjrbkfmk2dx@tomti.i.net-space.pl>
- <20200103182334.GM22811@tack.einval.com>
- <20200110135059.v7xv2tqbvwbfafyd@tomti.i.net-space.pl>
+ (envelope-from <agraf@csgraf.de>) id 1is3v3-0005Ag-AH
+ for grub-devel@gnu.org; Thu, 16 Jan 2020 07:06:41 -0500
+Received: from mail.csgraf.de ([188.138.100.120]:34152
+ helo=zulu616.server4you.de) by eggs.gnu.org with esmtp (Exim 4.71)
+ (envelope-from <agraf@csgraf.de>) id 1is3v3-00059v-4C
+ for grub-devel@gnu.org; Thu, 16 Jan 2020 07:06:37 -0500
+Received: from 38f9d3867b82.ant.amazon.com (unknown [3.122.114.9])
+ by csgraf.de (Postfix) with ESMTPSA id 5FABC390024F;
+ Thu, 16 Jan 2020 13:06:34 +0100 (CET)
+Subject: Re: [PATCH 0/2] Implement a grub loader for RISC-V LINUX
+To: Chester Lin <clin@suse.com>, "grub-devel@gnu.org" <grub-devel@gnu.org>
+Cc: "daniel.kiper@oracle.com" <daniel.kiper@oracle.com>,
+ "alistair.francis@wdc.com" <alistair.francis@wdc.com>,
+ Anup Patel <Anup.Patel@wdc.com>, Atish Patra <Atish.Patra@wdc.com>,
+ leif@nuviainc.com
+References: <20200116102106.25136-1-clin@suse.com>
+From: Alexander Graf <agraf@csgraf.de>
+Message-ID: <7c83c37a-dcf7-a45f-0d9a-bc0afa2d0841@csgraf.de>
+Date: Thu, 16 Jan 2020 13:06:33 +0100
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.14; rv:68.0)
+ Gecko/20100101 Thunderbird/68.3.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20200110135059.v7xv2tqbvwbfafyd@tomti.i.net-space.pl>
-X-attached: unknown
-User-Agent: Mutt/1.10.1 (2018-07-13)
+In-Reply-To: <20200116102106.25136-1-clin@suse.com>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
+Content-Language: en-US
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 93.93.131.118
+X-Received-From: 188.138.100.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -49,43 +46,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 14 Jan 2020 16:02:25 -0000
+X-List-Received-Date: Thu, 16 Jan 2020 12:06:45 -0000
 
-On Fri, Jan 10, 2020 at 02:50:59PM +0100, Daniel Kiper wrote:
->Hi Steve,
+Hi Chester,
+
+On 16.01.20 11:21, Chester Lin wrote:
+> Implement an initial version of riscv loader and related commands to load
+> and run linux kernel and initrd on RISC-V. I tested this series based on
+> the following configuration:
 >
->On Fri, Jan 03, 2020 at 06:23:34PM +0000, Steve McIntyre wrote:
->> Hi Daniel!
->>
->> On Mon, Nov 25, 2019 at 11:19:52AM +0100, Daniel Kiper wrote:
->> >
->> >Some of you may already know but we think that it is worth posting this thing
->> >here too. Piotr Król from 3mdeb and I are looking for papers for FOSDEM 2020
->> >Open Source Firmware, BMC and Bootloader Devroom. If you want to help us
->> >to make this room interesting please send us your proposal until Saturday,
->> >1st December 2019 23:59:59 UTC. You can find full CfP here:
->> >  https://lists.fosdem.org/pipermail/fosdem/2019q4/002933.html
->> >
->> >We will be more than happy if you forward this email to interesting
->> >parties too.
->> >
->> >If you have any questions please do not hesitate to ask us here or
->> >in private.
->>
->> Are you planning a meetup to talk about Grub development again this
->> year, please?
->
->Yes, "GRUB upstream and distros cooperation" session will be held at
->Distributions devroom on Sunday at 14:30 LMT [1]. I decided to stick
->with distro guys because it seems to me that people used to get GRUB
->session there. At least for time being...
+>    - QEMU 4.2.50 (machine: virt)
+>    - OpenSBI v0.5-51
+>    - U-Boot 2020.01-rc5
+>    - grub 2.04
+>    - linux-kernel v5.4
+>    - openSUSE-Tumbleweed-20191103
 
-Cool. See you there!
 
--- 
-Steve McIntyre, Cambridge, UK.                                steve@einval.com
-"Managing a volunteer open source project is a lot like herding
- kittens, except the kittens randomly appear and disappear because they
- have day jobs." -- Matt Mackall
+Thanks a lot for tackling this problem - it's been on the back burner 
+for way too long :). Unfortunately this patch set loads grub via UEFI, 
+but then does not execute Linux using the UEFI protocol. While that's a 
+nice hack for starters, it severely limits the extensibility of the boot 
+flow going forward.
+
+IIRC either Anup or Atish wanted to work on a UEFI boot stub for Linux. 
+We could then just unify the ARM and RISC-V UEFI boot paths in grub and 
+use that common code to run Linux via the UEFI stub.
+
+
+Thanks,
+
+Alex
+
 
 
