@@ -1,39 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1isRx8-0000Pa-EP
-	for mharc-grub-devel@gnu.org; Fri, 17 Jan 2020 08:46:22 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50685)
+	id 1isTg7-0000l6-Ex
+	for mharc-grub-devel@gnu.org; Fri, 17 Jan 2020 10:36:55 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37778)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1isRx3-0000Jo-7n
- for grub-devel@gnu.org; Fri, 17 Jan 2020 08:46:20 -0500
+ (envelope-from <scdbackup@gmx.net>) id 1isTg1-0000hi-PA
+ for grub-devel@gnu.org; Fri, 17 Jan 2020 10:36:53 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1isRwy-0001EU-Vl
- for grub-devel@gnu.org; Fri, 17 Jan 2020 08:46:16 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:50802)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1isRwy-0001Cr-IF
- for grub-devel@gnu.org; Fri, 17 Jan 2020 08:46:12 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:33756 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1936353AbgAQNqH (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 17 Jan 2020 14:46:07 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 17 Jan 2020 14:46:02 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: "C. Masloch" <pushbx@ulukai.org>
-Cc: grub-devel@gnu.org, phcoder@gmail.com
-Subject: Re: [PATCH] Fix FreeDOS command booting large files (near or above
- 64 KiB)
-Message-ID: <20200117134602.7rdcyiukq4y4vaju@tomti.i.net-space.pl>
-References: <5ab066e2-caca-b6d4-b4c5-4459d50afeea@ulukai.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5ab066e2-caca-b6d4-b4c5-4459d50afeea@ulukai.org>
-User-Agent: NeoMutt/20170113 (1.7.2)
+ (envelope-from <scdbackup@gmx.net>) id 1isTfx-00081t-MD
+ for grub-devel@gnu.org; Fri, 17 Jan 2020 10:36:49 -0500
+Received: from mout.gmx.net ([212.227.15.19]:52875)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1isTfx-0007yq-8T
+ for grub-devel@gnu.org; Fri, 17 Jan 2020 10:36:45 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1579275402;
+ bh=QGGswZkeoGJj05O0DNIGlePzF5PjbQ7oujXwa0gZGtg=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=RH27c+NlNRwO67G4IXSlNlJXuk1aeVTEZlO/t1V1JzPHcB7J1Udac3eRvV7id9hH4
+ FTPLNDIvQ2RvTBF6+FodaEDMCNZDfP1Z/anol/2lx7nMMlLbfOmIA6tV/p6nV7qt5c
+ u3k/8kXe2EN9f8CJoYUa+BZNV5NPQkZg1cnAfkeU=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([91.8.168.145]) by mail.gmx.com
+ (mrgmx004 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1MC34h-1imk7Q3WRx-00CPTK; Fri, 17 Jan 2020 16:36:41 +0100
+Date: Fri, 17 Jan 2020 16:36:51 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: grub-mkrescue: The blkid LABELs of its ISO 9660, HFS+,
+ FAT filesystems
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Cc: phcoder@gmail.com, dkiper@net-space.pl
+References: <20200117132547.elmaeehbyypwwznz@tomti.i.net-space.pl>
+In-Reply-To: <20200117132547.elmaeehbyypwwznz@tomti.i.net-space.pl>
+Message-Id: <17113713359279175539@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:lFrl2MaOOjaTrS95B4pc4lxzCxWKdna+yM6ToBYETE5Ee1XszOo
+ rsnfNbEAoRDlNs//8618LlC6OotU1ME88JWAC+FvBS3QXD7pmjrmG94lj7qrxOOlsF7IPrs
+ Iqbskmb0Oi31AkSdi1P3C3nZfifIOJwV0IsBZdYObVzcqcFI7htTMKdXi9iJKqIokXOT3av
+ si8B78PvPQocFUTodyTiA==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:pY4YJV1SM1E=:knFQZmDfGK/arGB5epdju3
+ C4zYo6Wiwnjo6/HCpPiKp95lfEsqxDyJ724Oj7xRhQtcPMaQTyREcWN39URFFRAzFWe2bcYs7
+ yRMDa3mWwz0pleVI6aEPKSt4Rb4YgJl1VKUOU7P7LPlJC7oMI5PuYonYfej2zKXSKvtTdQVKg
+ 1+LSWwqoALl8brCye7T3EbnHfFaignHH49HNplMLdTpPG1v6UyOmOOMW1I862FOY0M2zShOfE
+ ee5GuCh5kYTKUd5bGpjrKQd86CSdLG9ADozhF2cMss70LXYvkQEg2/Kt043Zx3/sClfFJFl9t
+ ZQEgl3Fa8QJ79HDhGj6jNkDuOo6MsGhPTXLy48FBWiSV2zAUy/FBpnoei6asB71pz+moOCjJ+
+ pMSR15I4nyYiVKRfpe17mQabhugKsRlU+ZW75TgUP1M5Orq1OqiiP3+ELyp9BMrev7jKZN0+C
+ T1SdBYt8lDMshx64/eQy3jiliZpY3mWTaFG0tcitWxR+A9eqJWlqEOYCU1/T/iYHR8Jmb5dbm
+ Rttv/PqkOB2szMLeuvY/nGBCUJRhNoepqZ+6zia3cA+n3a3Ko8F4JF5lvbtHIOCTIy5fHuZt+
+ xvWAiKb9F5BlHjKvt4FQK2pb/DVLkgF/+32DAc+TqLlI8wquWlLpFS+QdCdyJHmsmT0EyFSPT
+ JIFvmRMMLGy+tOMNOwHsacG4VfTmd/3UQMxJVpnkRR7oezwsr8AI44gRFTVxY8NE2lQcSOyqj
+ +0b1Yvm1oh5xzypdDItPhjzfs3rjXdZbyc91wx7kdg742eSLOQUaomtclDFJfLTXWZtsuORER
+ i1GgYNzizNLbv4RTJVaa/oVU/f51W8pZM4DZtPY2RMap0fFc7+lP4YLvFBdI7bk8Hte/MDAQK
+ QVCRct/bC4+1qqHlTvq056NkSaj6s2hPAW3i9LLH2GVsYyBFYXdoK9GS65bs5GnXc+k3vnKdL
+ GFgMXXTrXIphzAjR64DdJWg8yIbElaZrN51lvzsXBQOhSsd1jz+QCiMJlC+eaO0v0Vz/bwf5A
+ FE1TPBy+tB1tHG9zP93kdYnCNiOQ/2eCyJcULrcoHNupYFGS31ypkrRUFinymuTlM0fFPkSUP
+ smkNT0exAcpUMe3YZ4iTDYwvQr91hbg65yQSsh8TucDdpKYKJ8LiY8C5D19hZlrHxHicSv4DW
+ DTX4Uqqy19/IRrMrYnpk3XMpSimEHva8fFaD+69LImvmxf4xj/XnXiTHWTRCyxjh6YsETkZos
+ c8MQuG8QFI7LawJixB7xmDGNyvtnUiWgzE3Mo0dpHR2PA1LWYDUwVzTJ1grM=
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 84.10.22.86
+X-Received-From: 212.227.15.19
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -45,144 +71,155 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 17 Jan 2020 13:46:21 -0000
+X-List-Received-Date: Fri, 17 Jan 2020 15:36:54 -0000
 
-Adding Vladimir...
+Hi,
 
-On Fri, Dec 20, 2019 at 04:04:21PM +0100, C. Masloch wrote:
-> While testing the 86-DOS lDebug [1] booting from GRUB2, newer versions of the
-> debugger would fail to load when booted using GRUB's freedos command. The
-> behaviour observed in a qemu i386 machine was that the ROM-BIOS's boot load
-> would start anew, instead of loading the selected debugger as kernel.
->
-> It came to light that there was a size limit: Kernel files that were 58880
-> bytes (E600h) long or shorter succeeded to boot, while files that were 64000
-> bytes or longer failed in the manner described.
->
-> Eventually it turned out that the relocator16 stub succeeded whenever it was
-> placed completely within the first 64 KiB of the Low Memory Area. The chunk
-> for the relocator is allocated with a minimum address of 0x8010 and a maximum
-> address just below 0xA0000 [2]. That means if the kernel is, for instance,
-> E600h bytes long, then the kernel will be allocated memory starting at 00600h
-> (the fixed FreeDOS kernel load address) up to E600h + 00600h = 0EC00h, which
-> leaves 1400h (5120) bytes for the relocator to stay in the first 64 KiB.
-> If the kernel is 64000 bytes (FA00h) long, then the relocator must go to
-> FA00h + 00600h = 10000h at least which is outside the first 64 KiB.
->
-> The problem is that the relocator16 initialises the DS register with a
-> "pseudo real mode" descriptor, which is defined with a segment limit of
-> 64 KiB and a segment base of zero. After that, the relocator addressed
-> parts of itself (implicitly) using the DS register, with an offset from
-> ESI, which holds the linear address of the relocator's base [3]. With the
-> larger kernel files this would lead to accessing data beyond the 64 KiB
-> segment limit, presumably leading to a fault and perhaps a subsequent
-> triple-fault or such.
->
-> This patch fixes the relocator to set the segment base of the descriptors
-> to the base address of the relocator; then, the subsequent accesses to
-> the relocator's variables are done without the ESI register as an index.
-> This does not interfere with the relocator's or its target's normal
-> operation; the segment limits are still loaded with 64 KiB and all the
-> segment bases are subsequently reset by the relocator anyway.
->
-> Current versions of the debugger to test are uploaded to [4]. The file
-> ldebugnh.com (LZ4-compressed and built with -D_EXTHELP=0) at 58368 bytes
-> loads successfully, whereas ldebug.com at 64000 bytes fails. Loading one
-> of these files requires setting root to a FAT FS partition and using the
-> freedos command to specify the file as kernel:
->
-> set root='(hd0,msdos1)'
-> freedos /ldebug.com
-> boot
->
-> Booting the file using the multiboot command (which uses a WIP entrypoint
-> of the debugger) works, as it does not use GRUB's relocator16 but instead
-> includes a loader in the kernel itself, which drops it back to 86 Mode.
->
-> [1]: https://hg.ulukai.org/ecm/ldebug
-> [2]: http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/lib/i386/relocator.c?id=495781f5ed1b48bf27f16c53940d6700c181c74c#n127
-> [3]: http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/lib/i386/relocator16.S?id=495781f5ed1b48bf27f16c53940d6700c181c74c#n97
-> [4]: https://ulukai.org/ecm/lDebug-5479a7988d21-nohelp.zip
->
-> Signed-off-by: C. Masloch <pushbx@ulukai.org>
+i wrote:
+> > [ ] Change HFS+ LABEL automatically by adding "_HFSPLUS" to the upto 3=
+2
+> >     characters of Volume Id.
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Daniel Kiper wrote:
+> Where this automatic change should happen? grub-mkrescue or libisofs?
 
-If there are no objections in a week or so I will push it.
+In libisofs. The decisive code gesture is in Vladimir's contribution
+  https://sources.debian.org/src/libisofs/1.5.2-1/libisofs/hfsplus.c/#L163=
+2
 
-Daniel
+If agreed on, i would change
 
-> ---
->  grub-core/lib/i386/relocator16.S | 26 +++++++++++++++++++-------
->  1 file changed, 19 insertions(+), 7 deletions(-)
->
-> diff --git a/grub-core/lib/i386/relocator16.S b/grub-core/lib/i386/relocator16.S
-> index 371a2ed69..e9238119b 100644
-> --- a/grub-core/lib/i386/relocator16.S
-> +++ b/grub-core/lib/i386/relocator16.S
-> @@ -38,15 +38,21 @@ VARIABLE(grub_relocator16_start)
->  #ifdef __APPLE__
->  	LOCAL(cs_base_bytes12_offset) = LOCAL (cs_base_bytes12) - LOCAL (base)
->  	LOCAL(cs_base_byte3_offset) = LOCAL (cs_base_byte3) - LOCAL (base)
-> +	LOCAL(ds_base_bytes12_offset) = LOCAL (ds_base_bytes12) - LOCAL (base)
-> +	LOCAL(ds_base_byte3_offset) = LOCAL (ds_base_byte3) - LOCAL (base)
->  	movl 	%esi, %eax
->  	movw	%ax, (LOCAL(cs_base_bytes12_offset)) (RSI, 1)
-> +	movw	%ax, (LOCAL(ds_base_bytes12_offset)) (RSI, 1)
->  	shrl	$16, %eax
->  	movb	%al, (LOCAL (cs_base_byte3_offset)) (RSI, 1)
-> +	movb	%al, (LOCAL (ds_base_byte3_offset)) (RSI, 1)
->  #else
->  	movl 	%esi, %eax
->  	movw	%ax, (LOCAL (cs_base_bytes12) - LOCAL (base)) (RSI, 1)
-> +	movw	%ax, (LOCAL (ds_base_bytes12) - LOCAL (base)) (RSI, 1)
->  	shrl	$16, %eax
->  	movb	%al, (LOCAL (cs_base_byte3) - LOCAL (base)) (RSI, 1)
-> +	movb	%al, (LOCAL (ds_base_byte3) - LOCAL (base)) (RSI, 1)
->  #endif
->
->  	RELOAD_GDT
-> @@ -88,15 +94,15 @@ VARIABLE(grub_relocator16_start)
->  	LOCAL(segment_offset) = LOCAL (segment) - LOCAL (base)
->  	LOCAL(idt_offset) = LOCAL(relocator16_idt) - LOCAL (base)
->  	LOCAL(cont2_offset) = LOCAL (cont2) - LOCAL(base)
-> -	movw	%ax, LOCAL(segment_offset) (%esi, 1)
-> -	lidt LOCAL(idt_offset) (%esi, 1)
-> +	movw	%ax, (LOCAL(segment_offset))
-> +	lidt (LOCAL(idt_offset))
->
->  	/* jump to a 16 bit segment */
->  	ljmp	$PSEUDO_REAL_CSEG, $(LOCAL(cont2_offset))
->  #else
-> -	movw	%ax, (LOCAL (segment) - LOCAL (base)) (%esi, 1)
-> +	movw	%ax, (LOCAL (segment) - LOCAL (base))
->
-> -	lidt (EXT_C(grub_relocator16_idt) - LOCAL (base)) (%esi, 1)
-> +	lidt (EXT_C(grub_relocator16_idt) - LOCAL (base))
->
->  	/* jump to a 16 bit segment */
->  	ljmp	$PSEUDO_REAL_CSEG, $(LOCAL (cont2) - LOCAL(base))
-> @@ -311,11 +317,17 @@ LOCAL(cs_base_byte3):
->  	.byte	0x9E, 0, 0
->
->  	/* -- 16 bit real mode DS --
-> -	 * base = 0x00000000, limit 0x0FFFF (1 B Granularity), present
-> +	 * base = filled by code, limit 0x0FFFF (1 B Granularity), present
->  	 * type = 16 bit data read/write, DPL = 0
->  	 */
-> -	.word	0xFFFF, 0
-> -	.byte	0, 0x92, 0, 0
-> +	.word	0xFFFF
-> +LOCAL(ds_base_bytes12):
-> +	.word	0
-> +LOCAL(ds_base_byte3):
-> +	.byte	0
-> +
-> +	.byte	0x92, 0, 0
-> +
->  LOCAL(gdt_end):
->
->  #ifdef __APPLE__
-> --
-> 2.11.0
+  ret =3D set_hfsplus_name (target, target->image->volume_id,
+                          &target->hfsp_leafs[target->hfsp_curleaf]);
+
+to something like
+
+  char *hfs_label;
+  hfs_label =3D calloc(1, strlen(target->image->volume_id) + 8 + 1);
+  sprintf(hfs_label, "%s%s", target->image->volume_id, "_HFSPLUS");
+  ret =3D set_hfsplus_name (target, hfs_label,
+                          &target->hfsp_leafs[target->hfsp_curleaf]);
+  free(hfs_label);
+
+and publish a new development snapshot of GNU xorriso so that interested
+grub-mkrescue users can immediately make use of the change.
+
+
+> > [ ] Have independent setting and default of HFS+ LABEL in libisofs.
+> >     This is most flexible but also creates new duties for the users of
+> >     grub-mkrescue, if both LABELs have to be unique in comparison to o=
+ther
+> >     filesystems on other devices.
+
+> What kind of duties do you think about?
+
+The duty of creating a separate label for the HFS+ aspect, of which they m=
+ight
+not even be aware.
+Users of grub-mkrescue can set the ISO 9660 label (Volume Id) by xorrisofs
+option -V. If the HFS+ label shall become independent of this, then they n=
+eed
+to care for using a version of xorriso to which they can submit their desi=
+red
+HFS+ label. (The new option would probably be named "-hfsplus-label".)
+
+
+> I do not see any reason to have labels for EFI FAT filesystem. Do you?
+
+I got new insight and unexpected influence on that topic.
+It might be better to have a non-empty label. Overall the situation is mes=
+sy
+but with good hope for improval.
+
+The current versions of udev in the wild misattribute the label of the
+filesystem on the "parent" device (e.g. /dev/sdd) to any partition device
+which bears no own filesystem label.
+Since a few years, program lsblk uses the udev results for its own display=
+.
+So what should currently look like
+
+  NAME    SIZE FSTYPE  TRAN LABEL
+  sdc     1.9G iso9660 usb  ISOIMAGE
+  |-sdc1  136K
+  |-sdc2  2.8M vfat
+  |-sdc3 11.8M hfsplus      ISOIMAGE
+  `-sdc4  300K
+
+rather looks like
+
+  NAME    SIZE FSTYPE  TRAN LABEL
+  sdc     1.9G iso9660 usb  ISOIMAGE
+  |-sdc1  136K              ISOIMAGE
+  |-sdc2  2.8M vfat         ISOIMAGE
+  |-sdc3 11.8M hfsplus      ISOIMAGE
+  `-sdc4  300K              ISOIMAGE
+
+All five are racing for becomming target of the /dev/disk/by-label/ISOIMAG=
+E
+link. /dev/sdc never wins.
+
+The race between ISO 9660 and HFS+ is the least harmful, because both
+filesystems are supposed to present the same file tree. Nevertheless i
+propose to end it.
+The race between ISO 9660/HFS+ and VFAT is more problematic, because the
+tree in the EFI partition differs completely from the ISO's.
+The race between the not-mountable partitions and the others is of course
+the worst.
+
+We can take HFS+ and VFAT out of the race and thus sanitize their
+presentation by udev and its dependends. We cannot take ISO 9660 out of
+the race. This can only be done by an improved udev rule.
+
+By my complaint on systemd's GitHub appearance and the substantial help of
+Daniel Drake this improved rule is in systemd/udev upstream now:
+  https://github.com/systemd/systemd/commit/19212f27816686a5cac2c965301cea=
+8624ac467f
+This led to the reversion of last december's workarounds in blkid, which
+first were potentially harmful for grub-mkrescue's payload and later would
+not have corrected the misperception of its partitions without label:
+  https://github.com/karelzak/util-linux/pull/913
+
+But for a few years we have to expect the old buggy udev rule to be around=
+.
+It might be a nice gesture to grub-mkrescue users to take the vfat partiti=
+on
+out of the inappropriate race by giving it some label. E.g. some character=
+s
+out of existing grub-mkreacue.c variable "iso_uuid", which is a timestamp.
+
+HFS+ will be out of the race after it got a label that differs from ISO 96=
+60.
+
+I think the following would be the best preparation for current udev:
+
+  NAME    SIZE FSTYPE  TRAN LABEL
+  sdc     1.9G iso9660 usb  ISOIMAGE
+  |-sdc1  136K              ISOIMAGE
+  |-sdc2  2.8M vfat         60206114747
+  |-sdc3 11.8M hfsplus      ISOIMAGE_HFSPLUS
+  `-sdc4  300K              ISOIMAGE
+
+(The iso_uuid of this image is "2016-02-06-11-47-47-00". man mformat says
+that option -v takes up to 11 characters. I propose to use the last digit
+of the year and then all digits of month, day, hour, minute, seconds.)
+
+In this proposal, "ISOIMAGE" would be a parameter set by the user of
+grub-mkrescue via xorrisofs option -V.
+
+The VFAT label would of course have to be set by grub-mkrescue's run of
+program mformat. One could introduce a grub-mkrescue option which
+overrides the automatic setting of iso_uuid from time(), or one could
+let environment variable SOURCE_DATE_EPOCH override time().
+  https://reproducible-builds.org/docs/source-date-epoch/
+
+xorriso is prepared to obey this variable as default value, but overrides
+it by own options if they are given.
+(E.g. the --modification-date=3D set by grub-mkrescue currently overrides
+ the SOURCE_DATE_EPOCH time.)
+
+
+Have a nice day :)
+
+Thomas
+
 
