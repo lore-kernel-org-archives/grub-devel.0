@@ -1,72 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1iuDmE-0007AO-70
-	for mharc-grub-devel@gnu.org; Wed, 22 Jan 2020 06:02:26 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33916)
+	id 1iuDmG-0007Ce-Jt
+	for mharc-grub-devel@gnu.org; Wed, 22 Jan 2020 06:02:28 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33952)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1iuDmA-00076O-1Y
- for grub-devel@gnu.org; Wed, 22 Jan 2020 06:02:23 -0500
+ (envelope-from <javierm@redhat.com>) id 1iuDmD-00079N-Fu
+ for grub-devel@gnu.org; Wed, 22 Jan 2020 06:02:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1iuDm8-0001HT-RV
- for grub-devel@gnu.org; Wed, 22 Jan 2020 06:02:21 -0500
-Received: from us-smtp-delivery-1.mimecast.com ([205.139.110.120]:51624
+ (envelope-from <javierm@redhat.com>) id 1iuDmC-0001Kb-4G
+ for grub-devel@gnu.org; Wed, 22 Jan 2020 06:02:25 -0500
+Received: from us-smtp-delivery-1.mimecast.com ([205.139.110.120]:50527
  helo=us-smtp-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iuDm8-0001HG-NK
- for grub-devel@gnu.org; Wed, 22 Jan 2020 06:02:20 -0500
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1iuDmC-0001KL-0J
+ for grub-devel@gnu.org; Wed, 22 Jan 2020 06:02:24 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1579690940;
+ s=mimecast20190719; t=1579690943;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=u0D7WP5n8jh4UDyZWtpFNBXUGClISD2R4/SyExcCXNA=;
- b=DLxIIbfSitjIcWGGCND4vpcoowRk3LOT8UBNpwyQEZCALboPW8a2Ln1hppdzjqSJ0SnpyH
- MKPu+BrTARpUrx0jC99ojBAcLRn4PkVGatgIFcGPUXLIC0y5zZdRlmNaVmNlXqMEq1vn6Q
- Rjhefxl0+gPPCSFBcxfmzak8IJc2Qv0=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-172-7KrnEfMiPEyVNf_GnfxgXQ-1; Wed, 22 Jan 2020 06:02:18 -0500
-Received: by mail-wr1-f72.google.com with SMTP id h30so2848237wrh.5
- for <grub-devel@gnu.org>; Wed, 22 Jan 2020 03:02:18 -0800 (PST)
+ bh=6/FwDq0bKQuYApYVB6dZWNifFpctD/dZQJZTT3JuyzI=;
+ b=iLhs6P7CvcFn1/F5whKyQfU97354YgtrHpMW2LvUz77xZWqj7cPXcx3c0ixreVKjv9sXJW
+ TCvJjYhEoNSLjTRnJjrGkZHVtCABSFJy4shMZmVc7usCjNEMY9+LILI0q7nmB9nQk81DS3
+ NS4NnWdDxMruGS7ro8q0fkpJ8F3VG94=
+Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
+ [209.85.221.69]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-44-dHtHof_ZOWqEHniUwxVmHg-1; Wed, 22 Jan 2020 06:02:21 -0500
+Received: by mail-wr1-f69.google.com with SMTP id z14so2894313wrs.4
+ for <grub-devel@gnu.org>; Wed, 22 Jan 2020 03:02:21 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=4XBqMfB9wUv3aOVDMTYEX1qY/JTVhOchJaOQMN8z6oA=;
- b=TFHKbyFmQIEthwoTAv7MB//ySxXvWl3Li6foMFWq7rHcuT0iq7OxRaSW5k/uii1Ko/
- dEqC/HJ3f6ZEkASjZyE0QrxPNLrH5ghpWToJX635d+Yk3n9T/DhBg4IUjLtXOBqm4tXr
- ZMzempxhdLcni+LON0FCX96LHLmWPbprOoVyUGA6T7gOjVEvquZeblnh2/V4xdvYtGx3
- jX+5laIlSZ1cJG7B6jV23noK9/5n0wOgWafB6drsnqPyAD1R60swXsk5amJz66qwr9lz
- EX+VENd+Ox0jkmTUzgiu96DI2glty6iDlPAYwAzMgB34sB0bd6jlGSpn5hLrCdD0o/Mi
- 9u2g==
-X-Gm-Message-State: APjAAAXxf/a41JhJbyA+dtVC9AI8YDqpOslS2iovBO9ylagw68yCfFqk
- vUBPlHIuGyuVR33d/Tnm2x6jgdB4l0GCdeI468ys6rBqmETcnFreDzr6x/4HgV8fJoZWmW15Bfp
- plZgLHlADWpE=
-X-Received: by 2002:a5d:6692:: with SMTP id l18mr10196784wru.382.1579690936865; 
- Wed, 22 Jan 2020 03:02:16 -0800 (PST)
-X-Google-Smtp-Source: APXvYqyCz/yb7+Xorx2pxrjwyZYBkILZCpH/OgdfkgUU8vwKxHixuyBwd/eYIzxshijENq8moBRjUw==
-X-Received: by 2002:a5d:6692:: with SMTP id l18mr10196761wru.382.1579690936598; 
- Wed, 22 Jan 2020 03:02:16 -0800 (PST)
+ bh=CIcaW/j+gjErlD5uMo1OqSq4FpK/CRXiM4g+6dIEbXE=;
+ b=f/iimSi/UO5do51mdhRnNMxtyIvOvfFE9cqYfHLhyZ/6nnPTMUYFpiCzEtysOYp2k6
+ 2GgIky59NsgN0wRbbc7EDAiTfMzCXwHFDSnHczSyfkGnUvEY6GUz416L4reStagW5qSB
+ ifXvhwaRO696nVp5mLpehTLu7tXRS7ga8a5rYezDacNyBRKTVxg/AmO4ypFdpz71dnQX
+ fOtylXS0vMWC4RO7aXAPv8s/IJbaHbeCpAPXQKAb6snzwwhSpjM2puSb8NyaTN0nqn9P
+ xqR+kjfcn/l7DTHuJHui7mUyH4Ov3iLlg8OZKE2UyH6SWYTs3auRg6Mk2VumHnGCQ82a
+ 9Ngg==
+X-Gm-Message-State: APjAAAXEjNUplTNXIHDEbklHJS+yOxfdulQKkU01Qd5fXUACVWmQkODW
+ Jcfvl42mf4+qc4I2Isujld0dE1rR0BB6nUnT34nT70UI8lTUAQJDlHCgHvBe+clySX/SRrfMqQr
+ 5XsaBMiRx8yk=
+X-Received: by 2002:a5d:42c5:: with SMTP id t5mr11035518wrr.73.1579690940357; 
+ Wed, 22 Jan 2020 03:02:20 -0800 (PST)
+X-Google-Smtp-Source: APXvYqzqbHjsvqTZKdc9IZDtY/Knoh0IAvbKxvSrnVtJjyhhp+n06y+Jsi2tyocVc/TOmZwQpldEnQ==
+X-Received: by 2002:a5d:42c5:: with SMTP id t5mr11035493wrr.73.1579690940102; 
+ Wed, 22 Jan 2020 03:02:20 -0800 (PST)
 Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
  by smtp.gmail.com with ESMTPSA id
- c2sm56546692wrp.46.2020.01.22.03.02.15
+ c2sm56546692wrp.46.2020.01.22.03.02.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 22 Jan 2020 03:02:15 -0800 (PST)
+ Wed, 22 Jan 2020 03:02:19 -0800 (PST)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <daniel.kiper@oracle.com>,
  Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>,
  Vladimir Serbinenko <phcoder@gmail.com>,
+ Robert Marshall <rmarshall@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH v6 3/5] net/dhcp: Set net_<interface>_client{id,
- uuid} variables from DHCP options
-Date: Wed, 22 Jan 2020 12:01:54 +0100
-Message-Id: <20200122110157.1062269-4-javierm@redhat.com>
+Subject: [PATCH v6 5/5] docs: Update info with grub.cfg netboot selection order
+Date: Wed, 22 Jan 2020 12:01:56 +0100
+Message-Id: <20200122110157.1062269-6-javierm@redhat.com>
 X-Mailer: git-send-email 2.24.1
 In-Reply-To: <20200122110157.1062269-1-javierm@redhat.com>
 References: <20200122110157.1062269-1-javierm@redhat.com>
 MIME-Version: 1.0
-X-MC-Unique: 7KrnEfMiPEyVNf_GnfxgXQ-1
+X-MC-Unique: dHtHof_ZOWqEHniUwxVmHg-1
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=US-ASCII
@@ -85,146 +85,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Jan 2020 11:02:24 -0000
+X-List-Received-Date: Wed, 22 Jan 2020 11:02:27 -0000
 
-From: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+From: Robert Marshall <rmarshall@redhat.com>
 
-This patch sets a net_<interface>_clientid and net_<interface>_clientuuid
-GRUB environment variables, using the DHCP client ID and UUID options if
-these are found.
+Add documentation to the GRUB manual that specifies the order netboot
+clients use to select a GRUB configuration file.
 
-In the same way than net_<interface>_<option> variables are set for other
-options such domain name, boot file, next server, etc.
+Also explain that the feature is enabled by default but can be disabled
+by setting the 'feature_net_search_cfg' environment variable to 'n' in
+an embedded configuration file.
 
-Signed-off-by: Paulo Flabiano Smorigo <pfsmorigo@br.ibm.com>
+Signed-off-by: Robert Marshall <rmarshall@redhat.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 ---
 
-Changes in v6: None
+Changes in v6:
+- Explain in the GRUB manual that the feature is enabled by default and how
+  can be disabled by setting a variable in an embedded configuration file.
+
 Changes in v5:
-- Don't mix variable declaration and code.
-- Don't initialize variable without need.
-- Check for memory allocation failure.
-- Add missing grub_free().
+- Add Reviewed-by tag from Daniel Kiper to patch #5.
 
-Changes in v4: None
+Changes in v4:
+- Mention that the UUID is unique to the machine and not the NIC and also
+  refer to the RFC 4578 where the client UUID DHCP option is specified.
+
 Changes in v3:
-- Use decimal numbers for the newly added DHCP client ID and UUID options.
+- Add a patch documenting the grub.cfg netboot selection order.
 
-Changes in v2:
-- Use the existing grub_env_set_net_property() and remove duplicated code.
+Changes in v2: None
 
- grub-core/net/bootp.c | 52 ++++++++++++++++++++++++++++++++++++-------
- include/grub/net.h    |  2 ++
- 2 files changed, 46 insertions(+), 8 deletions(-)
+ docs/grub.texi | 51 ++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
-diff --git a/grub-core/net/bootp.c b/grub-core/net/bootp.c
-index 04cfbb04504..351ec2b4565 100644
---- a/grub-core/net/bootp.c
-+++ b/grub-core/net/bootp.c
-@@ -95,6 +95,14 @@ enum
- /* Max timeout when waiting for BOOTP/DHCP reply */
- #define GRUB_DHCP_MAX_PACKET_TIMEOUT 32
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 1b25466c735..83979af381d 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -2495,6 +2495,57 @@ grub-mknetdir --net-directory=3D/srv/tftp --subdir=
+=3D/boot/grub -d /usr/lib/grub/i38
+ Then follow instructions printed out by grub-mknetdir on configuring your =
+DHCP
+ server.
 =20
-+static char
-+hexdigit (grub_uint8_t val)
-+{
-+  if (val < 10)
-+    return val + '0';
-+  return val + 'a' - 10;
-+}
++The grub.cfg file is placed in the same directory as the path output by
++grub-mknetdir hereafter referred to as FWPATH. GRUB will search for its
++configuration files in order using the following rules where the appended
++value corresponds to a value on the client machine.
 +
- static const void *
- find_dhcp_option (const struct grub_net_bootp_packet *bp, grub_size_t size=
-,
- =09=09  grub_uint8_t opt_code, grub_uint8_t *opt_len)
-@@ -152,6 +160,9 @@ again:
-       if (i + taglength >=3D size)
- =09return NULL;
-=20
-+      grub_dprintf("net", "DHCP option %u (0x%02x) found with length %u.\n=
-",
-+                   tagtype, tagtype, taglength);
++@example
++@group
++@samp{(FWPATH)}/grub.cfg-@samp{(UUID OF MACHINE)}
++@samp{(FWPATH)}/grub.cfg-@samp{(MAC ADDRESS OF NIC)}
++@samp{(FWPATH)}/grub.cfg-@samp{(IPv4 OR IPv6 ADDRESS)}
++@samp{(FWPATH)}/grub.cfg
++@end group
++@end example
 +
-       /* FIXME RFC 3396 options concatentation */
-       if (tagtype =3D=3D opt_code)
- =09{
-@@ -406,6 +417,39 @@ grub_net_configure_by_dhcp_ack (const char *name,
-   if (opt && opt_len)
-     grub_env_set_net_property (name, "extensionspath", (const char *) opt,=
- opt_len);
-  =20
-+  opt =3D find_dhcp_option (bp, size, GRUB_NET_BOOTP_CLIENT_ID, &opt_len);
-+  if (opt && opt_len)
-+    grub_env_set_net_property (name, "clientid", (const char *) opt, opt_l=
-en);
++The UUID is the Client Machine Identifier Option Definition as specified i=
+n
++RFC 4578. The client will only attempt to loouk up a UUID config file if i=
+t
++was provided by the DHCP server.
 +
-+  opt =3D find_dhcp_option (bp, size, GRUB_NET_BOOTP_CLIENT_UUID, &opt_len=
-);
-+  if (opt && opt_len =3D=3D 17)
-+    {
-+      /* The format is 9cfe245e-d0c8-bd45-a79f-54ea5fbd3d97 */
-+      char *val;
-+      int i, j =3D 0;
++The client will only attempt to look up an IPv6 address config once, howev=
+er,
++it will try the IPv4 multiple times. The concrete example below shows what
++would happen under the IPv4 case.
 +
-+      opt +=3D 1;
-+      opt_len -=3D 1;
++@example
++@group
++UUID: 7726a678-7fc0-4853-a4f6-c85ac36a120a
++MAC:  52:54:00:ec:33:81
++IPV4: 10.0.0.130 (0A000082)
++@end group
++@end example
 +
-+      val =3D grub_malloc (2 * opt_len + 4 + 1);
-+      if (!val)
-+          return inter;
++@example
++@group
++@samp{(FWPATH)}/grub.cfg-7726a678-7fc0-4853-a4f6-c85ac36a120a
++@samp{(FWPATH)}/grub.cfg-52-54-00-ec-33-81
++@samp{(FWPATH)}/grub.cfg-0A000082
++@samp{(FWPATH)}/grub.cfg-0A00008
++@samp{(FWPATH)}/grub.cfg-0A0000
++@samp{(FWPATH)}/grub.cfg-0A000
++@samp{(FWPATH)}/grub.cfg-0A00
++@samp{(FWPATH)}/grub.cfg-0A0
++@samp{(FWPATH)}/grub.cfg-0A
++@samp{(FWPATH)}/grub.cfg-0
++@samp{(FWPATH)}/grub.cfg
++@end group
++@end example
 +
-+      for (i =3D 0; i < opt_len; i++)
-+        {
-+          val[2 * i + j] =3D hexdigit (opt[i] >> 4);
-+          val[2 * i + 1 + j] =3D hexdigit (opt[i] & 0xf);
++This feature is enabled by default but it can be disabled by setting the
++@samp{feature_net_search_cfg} to @samp{n}. Since this happens before the
++configuration file is read by GRUB, this option has to be disabled in an
++embedded configuration file (@pxref{Embedded configuration}).
 +
-+          if ((i =3D=3D 3) || (i =3D=3D 5) || (i =3D=3D 7) || (i =3D=3D 9)=
-)
-+            {
-+              j++;
-+              val[2 * i + 1+ j] =3D '-';
-+            }
-+        }
-+      grub_env_set_net_property (name, "clientuuid", (char *) val, 2 * opt=
-_len + 4);
-+      grub_free (val);
-+    }
-+
-   inter->dhcp_ack =3D grub_malloc (size);
-   if (inter->dhcp_ack)
-     {
-@@ -631,14 +675,6 @@ grub_net_process_dhcp (struct grub_net_buff *nb,
-     }
- }
-=20
--static char
--hexdigit (grub_uint8_t val)
--{
--  if (val < 10)
--    return val + '0';
--  return val + 'a' - 10;
--}
--
- static grub_err_t
- grub_cmd_dhcpopt (struct grub_command *cmd __attribute__ ((unused)),
- =09=09  int argc, char **args)
-diff --git a/include/grub/net.h b/include/grub/net.h
-index b5fedb28b9c..c00b0ab117c 100644
---- a/include/grub/net.h
-+++ b/include/grub/net.h
-@@ -467,8 +467,10 @@ enum
-     GRUB_NET_DHCP_MESSAGE_TYPE =3D 53,
-     GRUB_NET_DHCP_SERVER_IDENTIFIER =3D 54,
-     GRUB_NET_DHCP_PARAMETER_REQUEST_LIST =3D 55,
-+    GRUB_NET_BOOTP_CLIENT_ID =3D 61,
-     GRUB_NET_DHCP_TFTP_SERVER_NAME =3D 66,
-     GRUB_NET_DHCP_BOOTFILE_NAME =3D 67,
-+    GRUB_NET_BOOTP_CLIENT_UUID =3D 97,
-     GRUB_NET_BOOTP_END =3D 255
-   };
+ After GRUB has started, files on the TFTP server will be accessible via th=
+e
+ @samp{(tftp)} device.
 =20
 --=20
 2.24.1
