@@ -1,68 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1izi7g-0005Zz-Nr
-	for mharc-grub-devel@gnu.org; Thu, 06 Feb 2020 09:27:16 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54300)
+	id 1izi7h-0005ah-1V
+	for mharc-grub-devel@gnu.org; Thu, 06 Feb 2020 09:27:18 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54331)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1izi7Y-0005RL-0S
- for grub-devel@gnu.org; Thu, 06 Feb 2020 09:27:09 -0500
+ id 1izi7Z-0005SN-Ny
+ for grub-devel@gnu.org; Thu, 06 Feb 2020 09:27:11 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1izi7W-0000ie-L2
- for grub-devel@gnu.org; Thu, 06 Feb 2020 09:27:07 -0500
-Received: from out1-smtp.messagingengine.com ([66.111.4.25]:43317)
+ (envelope-from <ps@pks.im>) id 1izi7X-0000ng-Gf
+ for grub-devel@gnu.org; Thu, 06 Feb 2020 09:27:09 -0500
+Received: from out1-smtp.messagingengine.com ([66.111.4.25]:37847)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1izi7W-0000WJ-AN
- for grub-devel@gnu.org; Thu, 06 Feb 2020 09:27:06 -0500
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1izi7X-0000bw-BX
+ for grub-devel@gnu.org; Thu, 06 Feb 2020 09:27:07 -0500
 Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.nyi.internal (Postfix) with ESMTP id A72A92219C;
- Thu,  6 Feb 2020 09:27:04 -0500 (EST)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute1.internal (MEProxy); Thu, 06 Feb 2020 09:27:04 -0500
+ by mailout.nyi.internal (Postfix) with ESMTP id B105722148;
+ Thu,  6 Feb 2020 09:27:05 -0500 (EST)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute1.internal (MEProxy); Thu, 06 Feb 2020 09:27:05 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
- :to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding; s=fm3; bh=Frr2IjGzoml5YXOEcOTeZGaA0N
- a+1z1qzsbrtDHG70o=; b=mfT9hnEkS1khO4i+cCOWqlifOXvOOtcflx7lNXiGry
- Fablculug0suYcJYxYqAtdDtkMhVZnPaHSzlrXHwPfqO8j2XObQDi2oYlD0R5AY2
- bnBMW8baNHdJYKVv5i4p9HBnemUmrq7guWmK3S1lWx+2plIAnx+EzH6qjVAcTz2+
- aNK12oXiWNmqQZUeNDTBxvXrHVILXBjzcpzoBIlv92q3OguH0g0YJSF3UNc8Rscr
- xzMui6Zu6VATV1MFjChQJeLfP8qLixmC5Rm7CIDTUqoAlnrNuZ5fuUlPsFUQTZfx
- jSEff4WnqgYSCNfb/tsJMxlj3fXGIWagP5uSYFzE789A==
+ :to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding; s=fm3; bh=3lbIpPg35fwg3
+ MrX6STKA5k78VhfQII3IWDjQZbAc6w=; b=KHzA3i2Q9xTd3YrNsEU/FBGn06Ykh
+ HeEfoFuHVZ2INfrAsrO5ARMj5etOM9UWVfBPXUFJqkHfYYO5htE8H1vEC3qwMOWV
+ UK1MGdRZkREjEvZ7D5R9Oq/BDy2FGerhCPevxuRqM0coD8qBi8aYjH07lN/pBSpA
+ 8uAN+8HAb6OtpWse662iRgTFqg5qE94LzpkHBAj/3k1vYaqNBCsQ6TA9e7cn4bhe
+ zpfYGb7Xwhjc66gwQ27JqanfNJIwOqnkc44h6eGShEWpiw1sZFvKWyKEUZ7qv4TH
+ UmIM/pdhr5Pj27x9fNmbaxyAk0E41JCt8HZvlRDWKbcRvaaf/hW3QmXbQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-transfer-encoding:date:from
- :message-id:mime-version:subject:to:x-me-proxy:x-me-proxy
- :x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=Frr2IjGzoml5YXOEc
- OTeZGaA0Na+1z1qzsbrtDHG70o=; b=unvMncGcCIH/vnq8Az8hJEfar+m6s5I57
- l6kqCkxaw/KoOVrz66xn7EKRqaJCcGbIRBqMd7PFjYFAZnGBtPKR4V5jtbWgIofO
- CAjlSkDZyWfwbig8KtVwMGEiy5UKAx4vRJL8QheWkxOUpoaerpvc+KOJtqOLVIBP
- 4qwhkp0U9NVZgeNTPxx6CGKDwLrS5s81v++WsvenDi1JKrtOkud45YW4C1OJB6ob
- ROhc6Up7pl4RgammD0VBqhsYQRy3cfNB7+t/MQoTmBE1SeI59/uWUWU3rmvJGuyv
- Jb/Z45Qe7rWlouyEdJWB4p7limLa/QTYtTA9f5ipCS4FEzSYpopyA==
-X-ME-Sender: <xms:OCI8Xuw3Exq3-uo_sYJaKerlP--RWd1W78LMiHFhEmEkLZAqnEc0pw>
+ :in-reply-to:message-id:mime-version:references:subject:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm2; bh=3lbIpPg35fwg3MrX6STKA5k78VhfQII3IWDjQZbAc6w=; b=HaDj95wx
+ cYjKV+Nb3b1yvsRJ3H8XCLmEvS9W+G5yAZLuEqS2bncLFTcGy0OgcDAu/bWEQGUb
+ xXXVwlx1Mq88/fiEAzhlf3GECLFkgHbwKrN/qusdAotJbowgUvfvKY3fzimhArvZ
+ w1YWLtYMRbHTHgNg+6v8GWhI3Pk1A8859vhbGPBBVH6Zo/UVCex40bRdHn6D+/79
+ cavIH4QcbmS9K5+NJUJo04vHXcxXE7NsABX5Y1NUlGVw79Zt2fop4EZBcCyWrOC1
+ tXuR1mRPCQEyx22UYTlfC3cpsKvCl+SRz75D1L1V0oe695GSV9vCU6pcmcAxos2m
+ szuP9toevXjJHw==
+X-ME-Sender: <xms:OSI8XnVQKei2cyBqSyGQZbvn7MouHpjv3JeO48tfgVJ9U3V6EBl3Kg>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedugedrheefgdeigecutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
- fjughrpefhvffufffkofgggfestdekredtredttdenucfhrhhomheprfgrthhrihgtkhcu
- ufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeejjedrudekfedrud
- ekfedruddvnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhho
- mhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:OCI8XrA1047W9C0cC904LVP1bFAoGp9UJGwYi3_IdhbfUnI8T7UIGg>
- <xmx:OCI8XkI7X0RCBfh1uKrA5up_UuspQ2kQlMWJmaAZRRrRpoSMsK-N5g>
- <xmx:OCI8XmE1u-I7h03JYb1BZ4-4mvENrMl5ScKnp7LcXctNRu6nw3XbMQ>
- <xmx:OCI8Xns2U_4rbLTQ6tszIZfjqu5jMV3ADEd8K_xOsF-kxqeL0Rb0gQ>
+ fjughrpefhvffufffkofgjfhgggfestdekredtredttdenucfhrhhomheprfgrthhrihgt
+ khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeejjedrudekfe
+ drudekfedruddvnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhf
+ rhhomhepphhssehpkhhsrdhimh
+X-ME-Proxy: <xmx:OSI8XkhW_uFokg0TgaghVR6_s8r8QSx7DthMerPKQS96zy9umXOWcw>
+ <xmx:OSI8XuKvKLp06vX3ZP7xzNG66NePflR4smB7-jfxguvPkSke_qv6hQ>
+ <xmx:OSI8XtC09ZssC87aRYi56PhcMgA_EW5VnCIT7w6ZQwVaZyIAyWaubA>
+ <xmx:OSI8XsnknM7_cjBp_b0nv21MrjIQyd4gD2yWcUI6x8jbk9POoBD7PA>
 Received: from vm-mail (x4db7b70c.dyn.telefonica.de [77.183.183.12])
- by mail.messagingengine.com (Postfix) with ESMTPA id DAE563280065;
- Thu,  6 Feb 2020 09:27:03 -0500 (EST)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 4C8063060986;
+ Thu,  6 Feb 2020 09:27:05 -0500 (EST)
 Received: from localhost (<unknown> [10.192.0.11])
- by vm-mail (OpenSMTPD) with ESMTPSA id bf16be54
+ by vm-mail (OpenSMTPD) with ESMTPSA id 33bffcc5
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Thu, 6 Feb 2020 14:27:00 +0000 (UTC)
+ Thu, 6 Feb 2020 14:27:01 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>,
 	Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH 0/5] Support Argon2 KDF in LUKS2
-Date: Thu,  6 Feb 2020 15:27:28 +0100
-Message-Id: <cover.1580998938.git.ps@pks.im>
+Subject: [PATCH 4/5] disk: luks2: Discern Argon2i and Argon2id
+Date: Thu,  6 Feb 2020 15:27:32 +0100
+Message-Id: <390728cea99ad5202e956c679f5fcf5f6dcebbf2.1580998938.git.ps@pks.im>
 X-Mailer: git-send-email 2.25.0
+In-Reply-To: <cover.1580998938.git.ps@pks.im>
+References: <cover.1580998938.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
@@ -79,60 +82,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 06 Feb 2020 14:27:10 -0000
+X-List-Received-Date: Thu, 06 Feb 2020 14:27:11 -0000
 
-Hi,
+While GRUB is already able to parse both Argon2i and Argon2id parameters
+from the LUKS2 header, it doesn't discern both types. This commit
+introduces a new KDF type for Argon2id and sets up the parsed KDF's type
+accordingly.
 
-as promised back when LUKS2 support was merged, here's the code that
-enables decrypting LUKS2 partitions that use Argon2 as their key derival
-function. Most of this is simple legwork, but I expect two things to be
-potentially controversial:
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
+---
+ grub-core/disk/luks2.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-    - I've changed how EFI allocates memory. On my test systems, I was
-      only able to allocate roughly 800MB, which isn't enough for the
-      default of 1GB memory parameter that cryptsetup uses with Argon2.
-      Instead of taking a quarter of available memory, we now take half
-      of it, which amounts to ~1.6GB on 32 bit systems.
-
-    - The import of Argon2 itself. I've imported code from the
-      cryptsetup project, but I've modified it quite a bit to fit into
-      GRUB's codebase. This included both stripping off unneeded
-      functionality as well as converting the code to use our own coding
-      style. While it makes importing upstream fixes harder, I'd argue
-      the code is still very similar in its structure and thus
-      backporting should be easy enough.
-
-Anyway. With these changes I'm able to successfully decrypt LUKS2
-partitions making use of either PBKDF2, Argon2i or Argon2id.
-
-Regards
-Patrick
-
-Patrick Steinhardt (5):
-  efi: Allocate half of available memory by default
-  argon2: Import Argon2 from cryptsetup
-  disk: luks2: Add missing newline to debug message
-  disk: luks2: Discern Argon2i and Argon2id
-  disk: luks2: Support key derival via Argon2
-
- Makefile.util.def                             |   4 +-
- grub-core/Makefile.core.def                   |   8 +-
- grub-core/disk/luks2.c                        |  29 +-
- grub-core/kern/efi/mm.c                       |   4 +-
- grub-core/lib/argon2/argon2.c                 | 614 ++++++++++++++++++
- grub-core/lib/argon2/argon2.h                 |  65 ++
- grub-core/lib/argon2/blake2/blake2-impl.h     | 143 ++++
- grub-core/lib/argon2/blake2/blake2.h          |  81 +++
- grub-core/lib/argon2/blake2/blake2b.c         | 384 +++++++++++
- .../lib/argon2/blake2/blamka-round-ref.h      |  56 ++
- 10 files changed, 1376 insertions(+), 12 deletions(-)
- create mode 100644 grub-core/lib/argon2/argon2.c
- create mode 100644 grub-core/lib/argon2/argon2.h
- create mode 100644 grub-core/lib/argon2/blake2/blake2-impl.h
- create mode 100644 grub-core/lib/argon2/blake2/blake2.h
- create mode 100644 grub-core/lib/argon2/blake2/blake2b.c
- create mode 100644 grub-core/lib/argon2/blake2/blamka-round-ref.h
-
+diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+index 65c4f0aac..767631198 100644
+--- a/grub-core/disk/luks2.c
++++ b/grub-core/disk/luks2.c
+@@ -40,6 +40,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ enum grub_luks2_kdf_type
+ {
+   LUKS2_KDF_TYPE_ARGON2I,
++  LUKS2_KDF_TYPE_ARGON2ID,
+   LUKS2_KDF_TYPE_PBKDF2
+ };
+ typedef enum grub_luks2_kdf_type grub_luks2_kdf_type_t;
+@@ -90,7 +91,7 @@ struct grub_luks2_keyslot
+ 	grub_int64_t time;
+ 	grub_int64_t memory;
+ 	grub_int64_t cpus;
+-      } argon2i;
++      } argon2;
+       struct
+       {
+ 	const char   *hash;
+@@ -158,10 +159,11 @@ luks2_parse_keyslot (grub_luks2_keyslot_t *out, const grub_json_t *keyslot)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing or invalid KDF");
+   else if (!grub_strcmp (type, "argon2i") || !grub_strcmp (type, "argon2id"))
+     {
+-      out->kdf.type = LUKS2_KDF_TYPE_ARGON2I;
+-      if (grub_json_getint64 (&out->kdf.u.argon2i.time, &kdf, "time") ||
+-	  grub_json_getint64 (&out->kdf.u.argon2i.memory, &kdf, "memory") ||
+-	  grub_json_getint64 (&out->kdf.u.argon2i.cpus, &kdf, "cpus"))
++      out->kdf.type = !grub_strcmp (type, "argon2i")
++		      ? LUKS2_KDF_TYPE_ARGON2I : LUKS2_KDF_TYPE_ARGON2ID;
++      if (grub_json_getint64 (&out->kdf.u.argon2.time, &kdf, "time") ||
++	  grub_json_getint64 (&out->kdf.u.argon2.memory, &kdf, "memory") ||
++	  grub_json_getint64 (&out->kdf.u.argon2.cpus, &kdf, "cpus"))
+ 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing Argon2i parameters");
+     }
+   else if (!grub_strcmp (type, "pbkdf2"))
+@@ -432,6 +434,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+   switch (k->kdf.type)
+     {
+       case LUKS2_KDF_TYPE_ARGON2I:
++      case LUKS2_KDF_TYPE_ARGON2ID:
+ 	ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Argon2 not supported");
+ 	goto err;
+       case LUKS2_KDF_TYPE_PBKDF2:
 -- 
 2.25.0
 
