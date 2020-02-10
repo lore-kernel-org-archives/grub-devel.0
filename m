@@ -1,79 +1,84 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j0YWO-0002VH-U6
-	for mharc-grub-devel@gnu.org; Sat, 08 Feb 2020 17:24:16 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56790)
- by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1j0YWL-0002S3-My
- for grub-devel@gnu.org; Sat, 08 Feb 2020 17:24:15 -0500
+	id 1j15C6-0003te-CP
+	for mharc-grub-devel@gnu.org; Mon, 10 Feb 2020 04:17:30 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43006)
+ by lists.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <Profi_GMan@outlook.com>) id 1j15C3-0003ov-8z
+ for grub-devel@gnu.org; Mon, 10 Feb 2020 04:17:28 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1j0YWK-0007cg-8d
- for grub-devel@gnu.org; Sat, 08 Feb 2020 17:24:13 -0500
-Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:37717)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1j0YWJ-0007bw-Mf
- for grub-devel@gnu.org; Sat, 08 Feb 2020 17:24:12 -0500
-Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.west.internal (Postfix) with ESMTP id 3868F5A6;
- Sat,  8 Feb 2020 17:24:08 -0500 (EST)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute1.internal (MEProxy); Sat, 08 Feb 2020 17:24:08 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm3; bh=v3ni0AKPpYS15DN8rYrRBUn1JgL
- xAI237dixzCZtGog=; b=ZwTnUdUOU8dSat4wTa6e9u45/4xagwEJxV9kjB9cgkn
- nMd+Cnlz2Th0Y/cd/V+eXaCyc5k4y08pdYjvlv43r7VmEVG6rgulv7hYfnthzF0G
- QJLct+JwbkkHh16985Sd8mYuL/knHcbY/Q23++G1rIus8jExc88IlimCtZzqkOIV
- cn7ZRfm8s0KlVdxn3J8z/cqe2DQaOkxg7Hdx2jInz3yo+oFXm4N3EY9Y45Am1yuU
- pAqJKCIsd/MAQfAh9cD0Z6GQeF5I2oSi+JOtqIZ4xMb4WoqtjdN/uDOdJLdec++L
- FZHuBOtWHDFB6iP1+h46xrRa/WOxYb2xOB2hSa7q08Q==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=v3ni0A
- KPpYS15DN8rYrRBUn1JgLxAI237dixzCZtGog=; b=iRi95mSHMwTTsptOoWmT69
- HiARjvYL7O2/V2U6BSnO3nkgF6Y3Wo9dq8FQjOl78kt1MTlmYpy0Srklq70eVa5c
- vrqkvRs769d5Yn0ThXYiI65wViiHc0XznFAdA4+Ejxi3CZg0v+ncLeI7fBUCxXxw
- e6Stqon3u0pF1CGdv1ByMBQhyjiVHUkPeT2uJ+vCoQx7N++2nnG7ELUrUF3w6j0X
- p7dhrM8Sg4TV4WILBrEIODD79PB+Qm8FGePo61TH1TfIMus/N+I/xT72tXB/FwPR
- RbJJyezpNOzyfAQC2eNxFwoikVmuM0GDey+UDHjphCNuxD0SH07kaldBM+cQD3zw
- ==
-X-ME-Sender: <xms:BzU_XgxlW--ng5t_BBaxwbR1uwG2ZCNgy0Pep_WH9a53O4fL-sYQ8w>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedugedrheejgdduieefucetufdoteggodetrfdotf
- fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
- uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
- tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucffohhmrghinhepgh
- hithhhuhgsrdgtohhmnecukfhppeejkedrheehrddutddtrddvieenucevlhhushhtvghr
- ufhiiigvpedtnecurfgrrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:BzU_XtNLiX_W2ICxrONuxqPJIlB4QSdpwq6RsfkUMa8KmqxTxGTa0w>
- <xmx:BzU_XkTGsCVuGDgDmmbCE6bPqhXXqRamhiVc86z6roLnncHSBvCT2Q>
- <xmx:BzU_XrY1qng3bHWdfCOXuT8jku5WU41Ge_LQ30foW1uzVStAEfQDlQ>
- <xmx:BzU_XjffJ8F_38DDGszf9hWZ285aA0AyFQV-CZPcLsfFOEVYePgXIQ>
-Received: from vm-mail (x4e37641a.dyn.telefonica.de [78.55.100.26])
- by mail.messagingengine.com (Postfix) with ESMTPA id 09E8F328005D;
- Sat,  8 Feb 2020 17:24:06 -0500 (EST)
-Received: from localhost (<unknown> [10.192.0.12])
- by vm-mail (OpenSMTPD) with ESMTPSA id 4f4b4387
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sat, 8 Feb 2020 22:24:05 +0000 (UTC)
-Date: Sat, 8 Feb 2020 23:25:03 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Milan Broz <gmazyland@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 2/5] argon2: Import Argon2 from cryptsetup
-Message-ID: <20200208222503.GA33796@xps>
-References: <cover.1580998938.git.ps@pks.im>
- <c55946ca5cfbdf32967cbcc9c1012f783e210e77.1580998938.git.ps@pks.im>
- <ea1aef3b-832d-619d-0d33-883643af27f5@gmail.com>
+ (envelope-from <Profi_GMan@outlook.com>) id 1j15C0-0007mF-Rw
+ for grub-devel@gnu.org; Mon, 10 Feb 2020 04:17:25 -0500
+Received: from mail-oln040092255068.outbound.protection.outlook.com
+ ([40.92.255.68]:33872 helo=APC01-HK2-obe.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <Profi_GMan@outlook.com>)
+ id 1j15C0-0007hG-07
+ for grub-devel@gnu.org; Mon, 10 Feb 2020 04:17:24 -0500
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=Vi2C7RESIfP5o/f36B/iq/VnvQrUcxXevpPqaNW6R4QhiV2AIAlsgn5eipk+3HyeAyvSPBia5iaCWHgmzaYxo23XExkKHhk+zB1l88rDl9rMXhbvPWPBUpxJlHg4zKJHRzWPKOmL6he7WVVw12M4rr1RckJZBoR9NEPBvSNgLtUQusqmRfcJKpod4wp63i3fJQotPxw4lidcetL0MLg0QRAH4j9oKuC61tjdvWfstLppZsB4D4mrnZr+2R1aujr0LsXhGzub0VhTpELoqp+Zz7bPUlKlWYqKblwnzAa7AvV31H8sDjRY8xuqRO6U2erJuPJCk9nwldwUYwCiNRFwkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ht313SYnGZOhDpVw3mCHtRZZaWMUcqgLf0NIatAxqZQ=;
+ b=YL6xCwed4MiNWSjxAUGyiDwH+G6s2uvKC5l0xrU9/RTpdLFnX7Cm0M4lInVjxbYDR165BHJfDCRuTCf/JG51CpvI9Q4bfn5WFZCNSAtMuVPlSmPeapUt2s49ZywOMn2M4aOWNIPKrcqQ+83CGJGDDjJJZ7lashia4cCPUKhg71CoP89Rq3Gsv1dgocGSOVLRWlX+0fi1F+5kQoY//qmHiw1jUr1z9gwe5G8RD67X7csHGHV8QLLbycwiKKcY3w3dDessogDNfppnodIGDxMIt5GmLK2GrlUK/Bu0FwpNSl4p+A/TOuZ6BENru27Izd+jkWexxBEkePGlo+OZVWMMqg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ht313SYnGZOhDpVw3mCHtRZZaWMUcqgLf0NIatAxqZQ=;
+ b=aqzhWGClqBg6stF2X3osEVa3/MFH0LUiACfcKFggvNu4sK6f+DiFFPKSbhmih5h7ydK+pzMIAjq7fAjvROzJLeIcnQBfeYyO525KQziHITA8fmU8FxXTSfe2zA3yHjTO7TGaw8CSzVQmU48cP0+L9zipb0ATlEy1gxfglgvA/VPsMMUiDtAqN1/i2pxhcrxCtmTehZ1N0gqznaPqezL8UBTOYKbYVRPh6Lp5JfFUXNpL7PbyDM/5ZOZI/f+Gf/SBACvkNTTuPoPAc4usyVn+i2YtLsO48hzemPvc/125NWtlepty6f3/LhWflk+EnfOcldQUTs1h8xgbbRtkbQkrVw==
+Received: from SG2APC01FT048.eop-APC01.prod.protection.outlook.com
+ (2a01:111:e400:7ebd::34) by
+ SG2APC01HT055.eop-APC01.prod.protection.outlook.com (2a01:111:e400:7ebd::459)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.2707.21; Mon, 10 Feb
+ 2020 09:17:18 +0000
+Received: from SL2PR04MB3451.apcprd04.prod.outlook.com (10.152.250.53) by
+ SG2APC01FT048.mail.protection.outlook.com (10.152.251.160) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.2707.21 via Frontend Transport; Mon, 10 Feb 2020 09:17:18 +0000
+Received: from SL2PR04MB3451.apcprd04.prod.outlook.com
+ ([fe80::306e:f4f8:30b5:61a4]) by SL2PR04MB3451.apcprd04.prod.outlook.com
+ ([fe80::306e:f4f8:30b5:61a4%4]) with mapi id 15.20.2707.028; Mon, 10 Feb 2020
+ 09:17:18 +0000
+From: Workaround Profi_GMan <Profi_GMan@outlook.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Volume keys in grub2
+Thread-Topic: Volume keys in grub2
+Thread-Index: AQHV3/J10hAxUt4hmESIheYvPtXn/w==
+Date: Mon, 10 Feb 2020 09:17:18 +0000
+Message-ID: <SL2PR04MB3451F45F79FFFDF016DEEAAAE4190@SL2PR04MB3451.apcprd04.prod.outlook.com>
+Accept-Language: ru-RU, en-US
+Content-Language: ru-RU
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-incomingtopheadermarker: OriginalChecksum:4568A9A5D3F423B4FD3B959F6FC411EA226B377EF29C446309F2D0B21996D3B9;
+ UpperCasedChecksum:CD9F159BC0077DB30516662C32B6A19503D1934B40EDAB5F5BAC18A6112CBEDF;
+ SizeAsReceived:6643; Count:42
+x-tmn: [KvRPSSddj0hV+kI0A44govLxZNkl4dUM]
+x-ms-publictraffictype: Email
+x-incomingheadercount: 42
+x-eopattributedmessage: 0
+x-ms-office365-filtering-correlation-id: f25e4fe8-1648-447e-5849-08d7ae0a0721
+x-ms-traffictypediagnostic: SG2APC01HT055:
+x-microsoft-antispam: BCL:0;
+x-microsoft-antispam-message-info: h8lrXO/D4bpGUr5/AMDvVKtJMzTsnHzDM7zMNRQQ8+Z4DXz77TgRZDCXxwYhF3NyNgzZZc8Gc+B3HU1oSSEtosL1ReJPd1oPmd/NRxfrNb7mGdAdggxzalKgHk+NDvjhz8EC5oGsA8hAoPWe7dQLuaZlebn7aJtwNGFY4JYvH7GCmTcHgDsjuiyMXgucNTKa
+x-ms-exchange-antispam-messagedata: yKO/dICBO4F6viY80DtgYvGXcNhbCjcgDxnoOK63vC2zcA0iFNeX4TbTh8nDXjaaDOvCD9Gzaf6Ire8S4m91luSrAxeVt7rHs5GQgdV9semrWDukc8lRdN5FR0r08M6d3vJ0n8aDkHpq3Xrq36oRPg==
+x-ms-exchange-transport-forked: True
+Content-Type: multipart/alternative;
+ boundary="_000_SL2PR04MB3451F45F79FFFDF016DEEAAAE4190SL2PR04MB3451apcp_"
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="ZGiS0Q5IWpPtfppv"
-Content-Disposition: inline
-In-Reply-To: <ea1aef3b-832d-619d-0d33-883643af27f5@gmail.com>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 64.147.123.25
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-Network-Message-Id: f25e4fe8-1648-447e-5849-08d7ae0a0721
+X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Feb 2020 09:17:18.7768 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Internet
+X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SG2APC01HT055
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 40.92.255.68
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -85,85 +90,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 08 Feb 2020 22:24:15 -0000
+X-List-Received-Date: Mon, 10 Feb 2020 09:17:28 -0000
 
-
---ZGiS0Q5IWpPtfppv
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--_000_SL2PR04MB3451F45F79FFFDF016DEEAAAE4190SL2PR04MB3451apcp_
+Content-Type: text/plain; charset="koi8-r"
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Feb 08, 2020 at 12:30:54PM +0100, Milan Broz wrote:
-> On 06/02/2020 15:27, Patrick Steinhardt wrote:
-> > In order to support the Argon2 key derival function for LUKS2, we
-> > obviously need to implement Argon2. It doesn't make a lot of sense to
-> > hand-code any crypto, which is why this commit instead imports Argon2
-> > from the cryptsetup project. The cryptsetup project was chosen as
-> > upstream simply because it is the de-facto home of LUKS2, making us
-> > bug-to-bug compatible with their Argon2 implementation.
-> >=20
-> > As the cryptsetup project imported the code themselves from the
-> > repository hosted at https://github.com/P-H-C/phc-winner-argon2, it is
-> > licensed under a mixture of LGPLv2.1+ and CC0 1.0 Universal/Apache 2.0.
-> > Given that both LGPLv2.1+ and Apache 2.0 are compatible with GPLv3, it
-> > should be fine to import that code.
->=20
-> Well, it was a temporary solution as we (cryptsetup developers) are trying
-> to include Argon2 in OpenSSL (default crypto backend for cryptsetup) - and
-> perhaps in gcrypt later.
->=20
-> So if gcrypt includes Argon2 implementation in future, what is your plan?
-> Switch to it or keep this embedded copy still in place? Just asking :)
-> ...
+Hello!
+As far as I see, the volume keys are mapped to the normal "up" and "down" k=
+eys and they function just as up and down keys. So my aim to make them reco=
+gnized as different keys so I can adjust each of them separately (I want th=
+e volume up key to function as the enter key, but I want the normal down ke=
+y function as down key).
+So how do I do it?
+Thank you in advance!
 
-GRUB already uses libgcrypt for some stuff, so switching to an
-implementation provided by it would most likely be the way to go as soon
-as it got support for it.
+--_000_SL2PR04MB3451F45F79FFFDF016DEEAAAE4190SL2PR04MB3451apcp_
+Content-Type: text/html; charset="koi8-r"
+Content-Transfer-Encoding: quoted-printable
 
-> > diff --git a/grub-core/lib/argon2/argon2.c b/grub-core/lib/argon2/argon=
-2.c
-> > new file mode 100644
-> > index 000000000..1b8b092ae
-> > --- /dev/null
-> > +++ b/grub-core/lib/argon2/argon2.c
-> > @@ -0,0 +1,614 @@
-> > +/*
-> > + * Argon2 PBKDF2 library wrapper
-> > + *
-> > + * Copyright (C) 2016-2020 Red Hat, Inc. All rights reserved.
-> > + * Copyright (C) 2016-2020 Milan Broz
->=20
-> You are missing copyright of the original Argon2 authors here.
-> (This is apparently not the original wrapper code only but internal argon=
-2 implementation.)
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dkoi8-r">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
+ color: rgb(0, 0, 0);">
+Hello!</div>
+<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
+ color: rgb(0, 0, 0);">
+As far as I see, the volume keys are mapped to the normal &quot;up&quot; an=
+d &quot;down&quot; keys and they function just as up and down keys. So my a=
+im to make them recognized as different keys so I can adjust each of them s=
+eparately (I want the volume up key to function as the
+ enter key, but I want the normal down key function as down key).&nbsp;</di=
+v>
+<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
+ color: rgb(0, 0, 0);">
+So how do I do it?</div>
+<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
+ color: rgb(0, 0, 0);">
+Thank you in advance!</div>
+</body>
+</html>
 
-Oops, definitely, forgot to merge them in while collapsing files into
-one. Thanks for the hint.
-
-> Anyway, this is interesting addition to GRUB2 (and people often asks
-> cryptsetup upstream about this). Thanks!
->=20
-> Milan
-
---ZGiS0Q5IWpPtfppv
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEtmscHsieVjl9VyNUEXxntp6r8SwFAl4/NTwACgkQEXxntp6r
-8SwWIQ/8DHG3dLZOCk6/nPRNmtXn1EKFKFlkW3EHMQLCAOXucFEOapUoHuxRr38Y
-pWBUePZrhIq3o5l1++9ny5dvuKwZSIGuIkMbbjLwSZcb7U8jyhGwlWQJBL2NZkl4
-QKcSTaSddYsCMyViaMpv2iNf97Clj+63BoXgVHrVR99YI2O6x42vKSseBGlDl0Qy
-sb+uOxEhnG1WHSzCX++m+NixfO7JIKzHjJMFRBJrC2BuqFqh6wHdr04OgdrYv/BY
-9GYQve5qGvNSzX9pLa+MfGCgIzRdHvUiv4876FUcpAT5I+74ijhBqADFPzuvXQVZ
-GLEwjeg327mL2NbPkA7esDkpyhkex2e/yCR5DGiLxpVWCM5kAmT4m/a5xatqE59S
-2PWmrILTyrdDOAajooFaTvhJWdXCC/Ugc9mkaWQVVHp3RHZzQGZYtstfM/HNvYfe
-YzF6vTLhQtGUel4ZF4ieHXxJ44KmqnRAVVnUa3JDJYOB1dTjVEHUh9WH5fBmy4dg
-RYn9xid70OAXbQ37znE0ibRzAoW6hrNcFp1BwrjWCUmoP48L9op2fo0t8yYhriVc
-zkvT7Z3FSls04BcinC2QCW4Svt9VaZNj92mrxDBh5DBcSLe73vmh9DIPI3SenK9X
-rY5A7WiLhOxd8/Ig6jY+dkpmPbX+9mKWI+XyKi3yGqQBWN5eQ4Y=
-=uA5C
------END PGP SIGNATURE-----
-
---ZGiS0Q5IWpPtfppv--
+--_000_SL2PR04MB3451F45F79FFFDF016DEEAAAE4190SL2PR04MB3451apcp_--
 
