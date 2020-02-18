@@ -1,74 +1,93 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j2ZOe-0000VA-1H
-	for mharc-grub-devel@gnu.org; Fri, 14 Feb 2020 06:44:36 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54607)
+	id 1j3zwn-0006z9-Sz
+	for mharc-grub-devel@gnu.org; Tue, 18 Feb 2020 05:17:45 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49048)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1j2ZOc-0000V3-1b
- for grub-devel@gnu.org; Fri, 14 Feb 2020 06:44:35 -0500
+ (envelope-from <MChang@suse.com>) id 1j3zwl-0006rD-N6
+ for grub-devel@gnu.org; Tue, 18 Feb 2020 05:17:44 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1j2ZOa-0005ni-Bv
- for grub-devel@gnu.org; Fri, 14 Feb 2020 06:44:33 -0500
-Received: from us-smtp-2.mimecast.com ([205.139.110.61]:46402
- helo=us-smtp-delivery-1.mimecast.com)
+ (envelope-from <MChang@suse.com>) id 1j3zwj-0008Jv-PV
+ for grub-devel@gnu.org; Tue, 18 Feb 2020 05:17:42 -0500
+Received: from m9a0014g.houston.softwaregrp.com ([15.124.64.90]:52275)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1j2ZOa-0005c7-3C
- for grub-devel@gnu.org; Fri, 14 Feb 2020 06:44:32 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1581680670;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=Rf+s4UFcQ59AmCbBdMr0/AEw4elCwgRLZ1CGNbMamkw=;
- b=G2/trReTs5IAViAd37wyv3a3nDr/ZF0+ZWGv9X5ODW6kH9vUyKmUPvxn4ZuJoyUWXgY5qm
- WTsm4j+CFuJHxlad336OQiU2hfyfain5UZOe0J2fpoNctZ075LQZzwp/FqdW3HnWZea3NY
- rprNDdY2r4xucK9OEDQ+yxrpuqdO96k=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-428-wcRdstCCOluwjdqYHkJ4Gg-1; Fri, 14 Feb 2020 06:44:24 -0500
-Received: by mail-wr1-f72.google.com with SMTP id a12so3880664wrn.19
- for <grub-devel@gnu.org>; Fri, 14 Feb 2020 03:44:24 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=rmFB/79Swi91SASl619q0sSbxyJzg+q0zeIDu35Vog4=;
- b=INWv+ZHXZQBVd2caT2cQFvUPXMSsSBm4koc1/nBU4x7O6eNwzreTuRDsTRudsy2RZ0
- Hi+VCm8yEaNNvnawi453qWaBXxATc+vrJneKUGRzlhQ5nYcLCohCtTjTDvXHS1LhS3wT
- rzw1DHTIRvWw2NRkQ9bu5NDlPrTB/xl6AUFqI3DMqh2RFy6CbyjHMOs745fTLAEbDLoX
- w5luEAz4xqjr/z3Nq7nioJgyR73lgWn0iejWbtPIvxoV3ad23EBGNrkxOUgDKMiSTbkL
- +SjAXg3OsEXqCGsmgqFIXv7PnVpNWg5xqxBy7LADGp4clZ2F+bidnoMTFjpEcBPUdF1E
- KSPg==
-X-Gm-Message-State: APjAAAXHRSQZOH6sVSrK+bG/Huezn08oKzMO8lD2gFYW2QvIQXGR1ms8
- ClmOigCSEN6EgkOxQLp/U5ZXytwgKItsOzhKftzg0xRKNs1A0f45SqiWMCkHj7hRoLKm/KU2ZiF
- 8GuIcrzhbf6Q=
-X-Received: by 2002:adf:e742:: with SMTP id c2mr3700999wrn.346.1581680662623; 
- Fri, 14 Feb 2020 03:44:22 -0800 (PST)
-X-Google-Smtp-Source: APXvYqzblqvFdkstAlD4yoKvwJEsWuCXfEkQxCfeb8xsJ0aX3wvVH8sT8/om64djfILjc+wmsoXTwA==
-X-Received: by 2002:adf:e742:: with SMTP id c2mr3700978wrn.346.1581680662349; 
- Fri, 14 Feb 2020 03:44:22 -0800 (PST)
-Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
- by smtp.gmail.com with ESMTPSA id
- z25sm7029790wmf.14.2020.02.14.03.44.21
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 14 Feb 2020 03:44:21 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: grub-devel@gnu.org
-Cc: Juergen Gross <jgross@suse.com>, Vladimir Serbinenko <phcoder@gmail.com>,
- Daniel Kiper <daniel.kiper@oracle.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH] normal: Move common datetime functions out of the normal
- module
-Date: Fri, 14 Feb 2020 12:44:14 +0100
-Message-Id: <20200214114414.1843607-1-javierm@redhat.com>
-X-Mailer: git-send-email 2.24.1
+ (Exim 4.71) (envelope-from <MChang@suse.com>) id 1j3zwj-0008Ij-J5
+ for grub-devel@gnu.org; Tue, 18 Feb 2020 05:17:41 -0500
+Received: FROM m9a0014g.houston.softwaregrp.com (15.121.0.191) BY
+ m9a0014g.houston.softwaregrp.com WITH ESMTP FOR grub-devel@gnu.org;
+ Tue, 18 Feb 2020 10:17:03 +0000
+Received: from M4W0334.microfocus.com (2002:f78:1192::f78:1192) by
+ M9W0068.microfocus.com (2002:f79:bf::f79:bf) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
+ 15.1.1591.10; Tue, 18 Feb 2020 10:08:34 +0000
+Received: from NAM12-MW2-obe.outbound.protection.outlook.com (15.124.8.14) by
+ M4W0334.microfocus.com (15.120.17.146) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
+ 15.1.1591.10 via Frontend Transport; Tue, 18 Feb 2020 10:08:34 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=QOubvX3Fj3IWar0E3QHBH0fZxdS9pvTcXwJg1zVjoq6cf1m4zhqqJxaoi9uvFu1oG7QNfWqN5FnWMIoIv27MYx2n2Tv2GBwcZ9wudJMeHWsPpqk1TO6uKDc0lwKy9XzhHjoD48yihlH5ftc+DUCtwFq4Y3RGcZx9GgJ/H/b+b7HR81XxuOqK6XCr/sn55+rcy/hkcemJvedV/3tG16s+/ETVC2zXP9pmAsO5USzv2MQ4qCu4ofZaPI8kXFEWLn/d2lnjJFMK9Jn6uNbKTesbbDwNjb3yOD6hXkZ+Z4bM0Jjk83sf6P4UsQJicpyK1CALiEc3ZiD9skOj8qUSJKGoRA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6yairfOqkooTlXcgol5Se6ux4h6T6yQmk9Pi+UrwUEM=;
+ b=KQA2T4GcS6Y+rDbKmmr51oUQu4EXw4bHdjtWvihosRdZOsvhmzxTke8noXHjmONByAp/M+7Zq1Lm9JFxaBvk8X96lKHMx3PIt6/QMtG4ptLuJF3gLTXzZSIUM9so5wzOswaj3w6fE/aprElK4iIF4kiRNp8uQ09IY49v/3kbZ7Z/MAeL+cOz2KSS/x7qcx3fwN3C4CSUx7inMcUl3lhwiCNA9BMVJg92SUh8XFCv7PhAwLA3trtbBIHi5/kawz61YePD+VOT+axqlKC+lfIk1VwEsIvP5lmk8GitEwV5GGycEIlUw1MBVP8xB4vB0BeXmgTF/ljZBvlpQLOMLnK+OA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+Authentication-Results: spf=none (sender IP is )
+ smtp.mailfrom=MChang@suse.com; 
+Received: from BY5PR18MB3188.namprd18.prod.outlook.com (10.255.138.82) by
+ BY5PR18MB3106.namprd18.prod.outlook.com (10.255.154.215) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.2750.17; Tue, 18 Feb 2020 10:08:31 +0000
+Received: from BY5PR18MB3188.namprd18.prod.outlook.com
+ ([fe80::28ac:20e6:d692:e83]) by BY5PR18MB3188.namprd18.prod.outlook.com
+ ([fe80::28ac:20e6:d692:e83%5]) with mapi id 15.20.2729.032; Tue, 18 Feb 2020
+ 10:08:31 +0000
+From: Michael Chang <mchang@suse.com>
+To: <grub-devel@gnu.org>
+Subject: [PATCH] verifiers: fix calling uninitialized function pointer
+Date: Tue, 18 Feb 2020 18:08:18 +0800
+Message-ID: <20200218100818.28840-1-mchang@suse.com>
+X-Mailer: git-send-email 2.16.4
+Content-Type: text/plain
+X-ClientProxiedBy: HKAPR04CA0012.apcprd04.prod.outlook.com
+ (2603:1096:203:d0::22) To BY5PR18MB3188.namprd18.prod.outlook.com
+ (2603:10b6:a03:1ac::18)
 MIME-Version: 1.0
-X-MC-Unique: wcRdstCCOluwjdqYHkJ4Gg-1
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Received: from linux-9gqx.suse (60.251.47.115) by
+ HKAPR04CA0012.apcprd04.prod.outlook.com (2603:1096:203:d0::22) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.2729.22 via Frontend Transport; Tue, 18 Feb 2020 10:08:30 +0000
+X-Mailer: git-send-email 2.16.4
+X-Originating-IP: [60.251.47.115]
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 07782d57-b639-4fff-354f-08d7b45a8174
+X-MS-TrafficTypeDiagnostic: BY5PR18MB3106:
+X-Microsoft-Antispam-PRVS: <BY5PR18MB3106E75950AA9D2CA2CD22B3AB110@BY5PR18MB3106.namprd18.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:7691;
+X-Forefront-PRVS: 031763BCAF
+X-Forefront-Antispam-Report: SFV:NSPM;
+ SFS:(10019020)(4636009)(366004)(396003)(346002)(376002)(136003)(39860400002)(189003)(199004)(316002)(66946007)(6666004)(66476007)(66556008)(36756003)(55236004)(6506007)(8886007)(478600001)(86362001)(6916009)(2906002)(52116002)(8676002)(8936002)(81166006)(81156014)(6512007)(6486002)(26005)(186003)(16526019)(1076003)(5660300002)(2616005)(956004);
+ DIR:OUT; SFP:1102; SCL:1; SRVR:BY5PR18MB3106;
+ H:BY5PR18MB3188.namprd18.prod.outlook.com; FPR:; SPF:None; LANG:en;
+ PTR:InfoNoRecords; MX:1; A:1; 
+Received-SPF: None (protection.outlook.com: suse.com does not designate
+ permitted sender hosts)
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: tbRHMHiJSLzjo95cG754Jxq7lux8Ymi25YnQxEkjY1qoODOcQ84/LFf95V2iEY1DNf38GRHJqCEaU0l71VGK5uqI3lZRZQCbXyg5xsjh7rdrrst1ex0czkGom88FtM5eVQecXB5juFqcG6Y+WKCA/lArERmLaHvx81inmse+ki7+XODizERLMTm5MA2Sua65MeITnC/ZXgMNYM1djXIpNbdcigxQitZpcJ+sx+3yOGtKptSUnjmsC0j/7tNogVX0GfWMGefRXkoTgHFTYzfiBqYunbvMdyamW+lKR1RS4rBZiRogek/UfxJdnvgK4sTFqiG+NTkifEbSyrk88JhR53PP0H5zMS/NsnNIdve9hG+wcu3Au/5Q2RCP876Nyn/0lVT4h7vg8R2MV/+OOZ8oOktVfVwuOYSAGxB1QWpkZkatDq9m4XABTWncZqw2iaxh
+X-MS-Exchange-AntiSpam-MessageData: jA6b6jaHIhWUBS1SaK9+IdrTKMT+lKn8cS84HHFRjuMyqB9fQFbqjmNJoedJlY6v2XLA7Y+ux6n8W8Pp5y+iAHoEwGAQxLwNvAvJZXzZD331QQUvGQr97RpkzyiPSaJEoqKm94jnph4WqOz+pnSYxQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07782d57-b639-4fff-354f-08d7b45a8174
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Feb 2020 10:08:31.2564 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 856b813c-16e5-49a5-85ec-6f081e13b527
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fGGhFGymJgkZuA8EOv5jqrYDvujO7wFlE+cDkVZm335wouZw14leYBJDKtGgbI6E
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3106
+X-OriginatorOrg: suse.com
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 205.139.110.61
+ [fuzzy]
+X-Received-From: 15.124.64.90
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -80,106 +99,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 14 Feb 2020 11:44:35 -0000
+X-List-Received-Date: Tue, 18 Feb 2020 10:17:45 -0000
 
-The common datetime helper functions are currently included in the normal
-module, but this makes any other module that calls these functions to have
-a dependency with the normal module only for this reason.
+The necessary check for null before use of function ver->close is not
+taking place in the failure path. This patch simply adds the missing
+check and fixes the problem that grub hangs indefinitely after booting
+rogue image without valid signature if secure boot turned on.
 
-Since the normal module does a lot of stuff, it calls functions from other
-modules. But since other modules may depend on it for calling the datetime
-helpers, this could lead to circular dependencies between modules.
+Now it displays like this for booting rogue uefi image.
 
-As an example, when platform =3D=3D xen the grub_get_datetime() function fr=
-om
-the datetime module calls to the grub_unixtime2datetime() helper function
-from the normal module. Which leads to the following module dependency:
+error: bad shim signature
+error: you need to load the kernel first
 
-    datetime -> normal
+Press any key to continue...
 
-and send_dhcp_packet() from the net module calls the grub_get_datetime()
-function, which leads to the following module dependency:
+and then you can go back to boot menu by pressing any key or after a few
+seconds expired.
 
-    net -> datetime -> normal
-
-but that means that the normal module is not allowed to depend on net or
-any other module that depends on it due the transitive dependency caused
-by datetime. A recent patch attempted to add support to fetch the config
-file over the network, which leads to the following circular dependency:
-
-    normal -> net -> datetime -> normal
-
-So having the datetime helpers in the normal module makes it quite fragile
-and easy to add circular dependencies like these, that break the build due
-the genmoddep.awk script catching the issues.
-
-Fix this by taking the datetime helper functions out of the normal module
-and instead add them to the datetime module itself. Besides fixing these
-issues, it makes more sense to have these helper functions there anyways.
-
-Reported-by: Daniel Kiper <daniel.kiper@oracle.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-
+Signed-off-by: Michael Chang <mchang@suse.com>
 ---
-Hello Daniel,
+ grub-core/commands/verifiers.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-I dig into the error you mentioned was happening when trying to build the
-"[PATCH v6 0/5] Search for specific config files using UUID, MAC and IP"
-patch-set.
-
-This was caused by making the normal module to depend on the net module
-and this module in turn depending on normal through the datetime module.
-
-The patch fixes the issue for me, after this I can successufully build the
-patch-set with the --with-platform=3Dxen configure option.
-
-Best regards,
-Javier
-
- Makefile.util.def                    | 2 +-
- grub-core/Makefile.core.def          | 2 +-
- grub-core/{normal =3D> lib}/datetime.c | 0
- 3 files changed, 2 insertions(+), 2 deletions(-)
- rename grub-core/{normal =3D> lib}/datetime.c (100%)
-
-diff --git a/Makefile.util.def b/Makefile.util.def
-index 94336392b9e..174877c41b8 100644
---- a/Makefile.util.def
-+++ b/Makefile.util.def
-@@ -141,7 +141,7 @@ library =3D {
-   common =3D grub-core/lib/crc.c;
-   common =3D grub-core/lib/adler32.c;
-   common =3D grub-core/lib/crc64.c;
--  common =3D grub-core/normal/datetime.c;
-+  common =3D grub-core/lib/datetime.c;
-   common =3D grub-core/normal/misc.c;
-   common =3D grub-core/partmap/acorn.c;
-   common =3D grub-core/partmap/amiga.c;
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index a0507a1fa4c..91297e4ebfe 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -1687,6 +1687,7 @@ module =3D {
-=20
- module =3D {
-   name =3D datetime;
-+  common =3D lib/datetime.c;
-   cmos =3D lib/cmos_datetime.c;
-   efi =3D lib/efi/datetime.c;
-   uboot =3D lib/dummy/datetime.c;
-@@ -1926,7 +1927,6 @@ module =3D {
-   common =3D normal/autofs.c;
-   common =3D normal/color.c;
-   common =3D normal/completion.c;
--  common =3D normal/datetime.c;
-   common =3D normal/menu.c;
-   common =3D normal/menu_entry.c;
-   common =3D normal/menu_text.c;
-diff --git a/grub-core/normal/datetime.c b/grub-core/lib/datetime.c
-similarity index 100%
-rename from grub-core/normal/datetime.c
-rename to grub-core/lib/datetime.c
---=20
-2.24.1
+diff --git a/grub-core/commands/verifiers.c b/grub-core/commands/verifiers.c
+index 0dde48182..7b9297cd3 100644
+--- a/grub-core/commands/verifiers.c
++++ b/grub-core/commands/verifiers.c
+@@ -196,7 +196,8 @@ grub_verifiers_open (grub_file_t io, enum grub_file_type type)
+   return ret;
+ 
+  fail:
+-  ver->close (context);
++  if (ver->close)
++    ver->close (context);
+  fail_noclose:
+   verified_free (verified);
+   grub_free (ret);
+-- 
+2.16.4
 
 
