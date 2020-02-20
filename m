@@ -1,81 +1,91 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j4n9i-0002QN-NQ
-	for mharc-grub-devel@gnu.org; Thu, 20 Feb 2020 09:50:22 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43963)
- by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1j4n9e-0002NC-Vx
- for grub-devel@gnu.org; Thu, 20 Feb 2020 09:50:20 -0500
+	id 1j4oUz-0008Rd-Lo
+	for mharc-grub-devel@gnu.org; Thu, 20 Feb 2020 11:16:25 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55878)
+ by lists.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1j4oUw-0008Ke-EJ
+ for grub-devel@gnu.org; Thu, 20 Feb 2020 11:16:23 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1j4n9c-0000vv-Sr
- for grub-devel@gnu.org; Thu, 20 Feb 2020 09:50:18 -0500
-Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:59669)
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1j4oUt-0008AT-Rn
+ for grub-devel@gnu.org; Thu, 20 Feb 2020 11:16:22 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:33297)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1j4n9b-0000sd-R0
- for grub-devel@gnu.org; Thu, 20 Feb 2020 09:50:16 -0500
-Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.west.internal (Postfix) with ESMTP id 2CD4A5A5;
- Thu, 20 Feb 2020 09:50:11 -0500 (EST)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute1.internal (MEProxy); Thu, 20 Feb 2020 09:50:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm3; bh=G3AMdFOvR6F2uMKlGlnRgDBrb1m
- xMUmmqj+n2jSejXY=; b=q6xmFysyJQHPRsw2cOAphNS1ZeqknuFRG08kwx5J4hk
- ziwFQbcHUOqGo7LjdaC9oGc2HL6RnAk8x5ei51ctE+EH37biWxCvgaC111qSXWMk
- mhXcksoLy1/B0UXGYXyM4HZXunUH7EZAHYbQze4jZLg6YkOoAziYsEEnEylUsj1g
- 8K16jsefPee+DQFidkhGVl7ui8rd9S0iuVf9F7JNheD7k+f8K64/Yhl01uVPNcnt
- ors1X9QIwXFqQHAh1PEAP8QwmUBSlOWTQohE+IHW4cdPIlxdj2msHyaWCTCtN7pk
- Age0eRvGDvluCLkp7pwNiTxNsdHlDkio+ZGYmLQ+gUQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=G3AMdF
- OvR6F2uMKlGlnRgDBrb1mxMUmmqj+n2jSejXY=; b=sXF6B8dPPFx0HvOSLm7WWH
- YdutjXldwd+WArbHtk2j+fVsMy7fCN0pqR/JEdA+kO40VBY4eAfmAVI3/XYqyzfg
- PBFvn+bNHJ/yGIXi1ye5wHoB6r/BjoO8lRt8DxDPK5YpeEY5ZZTG54NW1KZbscq+
- U6peaILTRAIFhNHO19FFO8G0jrGQSCh11NC1dGnr2v9KD4U7bf5vAiYIoUVLKZye
- QKEmhD03iNn1Ki5Q8GOH23+oWAtmbTHbXIfy4NMEPdXsyXacL4BlRAl8N45L0lik
- PMOvS6A/LC48KGWPMQafMx4H+/EbpNyFmhwLyc5z5o68qgbBls4jveC5FHjrGbfA
- ==
-X-ME-Sender: <xms:oZxOXsuQyG_4OhXpblmAcPRpJbEgdSG8izwszaQQMU9PwkpM9BtalQ>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedugedrkedvgdejtdcutefuodetggdotefrodftvf
- curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
- uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
- fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
- khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeejkedrheehrd
- dvvddrudejnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhho
- mhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:oZxOXpBHvu2uuEIMRaNcrQE-4N6oBEfwp8w0PWxRvR6Zu0aKqg8W7w>
- <xmx:oZxOXsFri-lsufh82PWDHIk_wpz8q9NVnIf6vwB1qnQW5yzWVclEvg>
- <xmx:oZxOXhvH-KcRoAZsXTEJ4t70A0G5l227e3ciOxUJmiq5sFlaB5_ELg>
- <xmx:opxOXqhFnZ2Mgujy7RSaJoaafiZIiBliMUwlOmGXQ88rv2XcoBdcUQ>
-Received: from vm-mail (x4e371611.dyn.telefonica.de [78.55.22.17])
- by mail.messagingengine.com (Postfix) with ESMTPA id CAFFE3280059;
- Thu, 20 Feb 2020 09:50:08 -0500 (EST)
-Received: from localhost (ncase [10.192.0.11])
- by vm-mail (OpenSMTPD) with ESMTPSA id e95d49b4
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Thu, 20 Feb 2020 14:50:06 +0000 (UTC)
-Date: Thu, 20 Feb 2020 15:50:35 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, gmazyland@gmail.com,
- leif@nuviainc.com, agraf@csgraf.de, pjones@redhat.com,
- mjg59@google.com, phcoder@gmail.com
-Subject: Re: [PATCH 0/5] Support Argon2 KDF in LUKS2
-Message-ID: <20200220145035.GB4641@ncase>
-References: <cover.1580998938.git.ps@pks.im>
- <20200211215359.m7dpfsq45zssqvtq@tomti.i.net-space.pl>
- <20200212074749.GA4330@ncase>
- <20200213114259.j5oalczscie6unyr@tomti.i.net-space.pl>
+ (Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1j4oUt-0008A5-Kl
+ for grub-devel@gnu.org; Thu, 20 Feb 2020 11:16:19 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.85)
+ with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id <1j4oUq-000mZS-FX>; Thu, 20 Feb 2020 17:16:16 +0100
+Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
+ by inpost2.zedat.fu-berlin.de (Exim 4.85)
+ with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id <1j4oUn-0026Ca-0q>; Thu, 20 Feb 2020 17:16:16 +0100
+Subject: Re: [PATCH 2/2] build: Disable PIE in TARGET_CCASFLAGS if needed
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Matt Turner <mattst88@gmail.com>
+Cc: Mike Gilbert <floppym@gentoo.org>
+References: <20200220065142.869129-1-mattst88@gmail.com>
+ <20200220065142.869129-2-mattst88@gmail.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+ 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
+ scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <d6783be2-4e2c-d5ba-3f0b-19ac12c13c5a@physik.fu-berlin.de>
+Date: Thu, 20 Feb 2020 17:16:12 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.5.0
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="DSayHWYpDlRfCAAQ"
-Content-Disposition: inline
-In-Reply-To: <20200213114259.j5oalczscie6unyr@tomti.i.net-space.pl>
+In-Reply-To: <20200220065142.869129-2-mattst88@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 160.45.32.140
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 64.147.123.25
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -87,73 +97,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 20 Feb 2020 14:50:21 -0000
+X-List-Received-Date: Thu, 20 Feb 2020 16:16:23 -0000
 
+Hi Mike!
 
---DSayHWYpDlRfCAAQ
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 2/20/20 7:51 AM, Matt Turner wrote:
+> PIE should be disabled in assembly sources as well, or else grub will
+> fail to boot.
 
-On Thu, Feb 13, 2020 at 12:42:59PM +0100, Daniel Kiper wrote:
-> On Wed, Feb 12, 2020 at 08:47:49AM +0100, Patrick Steinhardt wrote:
-> > On Tue, Feb 11, 2020 at 10:53:59PM +0100, Daniel Kiper wrote:
-> > > >       GRUB's codebase. This included both stripping off unneeded
-> > > >       functionality as well as converting the code to use our own c=
-oding
-> > >
-> > > Stripping unneeded functionality is OK. However, I think that it does
-> > > not make sense to convert coding style to the GRUB one. Especially if=
- we
-> > > do not do that for other modules. So, I would leave coding style in
-> > > Argon2 module as is and save your precious minutes for something more
-> > > productive... ;-)
-> >
-> >
-> > Fair enough, I'll send out a v2 with the original coding style. I
-> > thought as much when I was ready with v1, but was too lazy to do the
-> > work and change back the coding style.
-> >
-> > Anyway, to save myself another roundtrip: would you prefer to merge
-> > Argon2 functionality into a single file like I've done it right now or
-> > to retain the original set of files? The reason why I've opted for the
-> > latter is mainly to be able to annotate more functions as static.
->=20
-> I think that you should retain original set of files. And please add
-> a description to the docs/grub-dev.texi how to update Argon2 lib in
-> the future.
->=20
-> Daniel
+Indeed. We have always passed -fno-PIE on Debian/sparc64 in the debian/rules
+file to TARGET_CCASFLAGS, but it makes more sense to fix the issue in the
+configure.ac.
 
-In the ideal case, we'd just compile Argon2 with the POSIX compat layer
-so that we wouldn't need to modify most of the types and functions used
-by it, like uint32, malloc, etc. As a result, libgrubkern.a would grow a
-dependency on C{,PP}FLAGS_POSIX, though. I did notice compilation errors
-in other modules when trying that, so my question is which path to go:
-fix resulting incompatibilities when adding POSIX includes or just
-replace types and function calls in Argon2 code?
+> Bug: https://bugs.gentoo.org/667852
+> ---
+>  configure.ac | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/configure.ac b/configure.ac
+> index b5e31c787..e2c783652 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -1263,6 +1263,7 @@ grub_CHECK_LINK_PIE
+>  # `-fPIE' or '-fpie' and '-pie' in the default specs.
+>  if [ x"$pie_possible" = xyes ]; then
+>    TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIE -fno-pie"
+> +  TARGET_CCASFLAGS="$TARGET_CCASFLAGS -fno-PIE -fno-pie"
+>  fi
+>  
+>  if [ x"$link_nopie_needed" = xyes ] || [ x"$pie_possible" = xyes ]; then
 
-Patrick
+I have not verified yet that fix yet but it makes sense for
+the aforementioned reasons.
 
---DSayHWYpDlRfCAAQ
-Content-Type: application/pgp-signature; name="signature.asc"
+Thanks for fixing this.
 
------BEGIN PGP SIGNATURE-----
+Adrian
 
-iQIzBAABCAAdFiEEtmscHsieVjl9VyNUEXxntp6r8SwFAl5OnLsACgkQEXxntp6r
-8SzV4Q/+OvEAUZ1jdALeo1JfZXb2GxKXu7YqivfGkqxNo8cuL5ZrlKdHIyapu9T1
-fiv+fNrOcg7K3lklHC2MjPklAyWdoei2JQIryKxCk+2Pk0xeluFbqY4xwfGPtVSQ
-Uv1qEOiu+ssKmMyDSbzIaZ4dNPa4SGvIIXAxva5PjGORI+luV4fXlrpg2gsb51eL
-1s3ePBab5O3H0y6sPGLB4r6y5qiW5+9yaLC/MvUCyELSvIWYrxpoqWgmJ2elnTBj
-oYgj+2Wuia0YF4qcRUZbACJaOugTOfQWP1CiUazJbZvy/wHd+7+kCxby9RmVoky3
-SoAaVPpBCtYbyvqnOkWD/oSUsT9ibYC2cFsc7zh/toMM8Dtwhn1vqQaEYwlVIDTq
-aZJtwILZU1BjUiJ2XljDXPZh2VXa1KviR7j2r5HBPkvagruz4nuE0RNYwvjPqoLQ
-UaQhPVnzalC+7MeFR2/ZoL0ay14rh+OfND2oU7F6ysKWxjUgmtaETZ6QGE6wIkj4
-NfXbAnS2nnIrShyAAoWan6cOQW/N5/LFw03oDsEelu4PE+2wiGsj+dS9NTAZYDLo
-V7qG3tdcEXEKA6P7Wy4wqB+xx6pFVA97InW3kNYOhsnLTvyhF6PfrXyIVOKT/n8j
-FgANCxj3GpLXe8RE8PXspcN8R2z0iGZftCYELuuZrQxmQR2WAvI=
-=4Rhs
------END PGP SIGNATURE-----
-
---DSayHWYpDlRfCAAQ--
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
