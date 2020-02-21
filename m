@@ -1,36 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j57OO-0007kF-Ui
-	for mharc-grub-devel@gnu.org; Fri, 21 Feb 2020 07:26:52 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47722)
+	id 1j57WF-0001PB-ST
+	for mharc-grub-devel@gnu.org; Fri, 21 Feb 2020 07:34:59 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49223)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1j57OL-0007ja-Qu
- for grub-devel@gnu.org; Fri, 21 Feb 2020 07:26:50 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1j57WD-0001Oo-U7
+ for grub-devel@gnu.org; Fri, 21 Feb 2020 07:34:58 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1j57OK-0008Cf-SC
- for grub-devel@gnu.org; Fri, 21 Feb 2020 07:26:49 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:48751)
+ (envelope-from <dkiper@net-space.pl>) id 1j57WC-0000fO-W2
+ for grub-devel@gnu.org; Fri, 21 Feb 2020 07:34:57 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:48776)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1j57OK-0008Bi-HY
- for grub-devel@gnu.org; Fri, 21 Feb 2020 07:26:48 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45018 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1j57WC-0000eR-LR
+ for grub-devel@gnu.org; Fri, 21 Feb 2020 07:34:56 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45020 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S29732AbgBUM0X (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 21 Feb 2020 13:26:23 +0100
+ id S1819797AbgBUM2o (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 21 Feb 2020 13:28:44 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 21 Feb 2020 13:26:20 +0100
+Date: Fri, 21 Feb 2020 13:28:42 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
- gmazyland@gmail.com, leif@nuviainc.com, agraf@csgraf.de,
- pjones@redhat.com, mjg59@google.com, phcoder@gmail.com
-Subject: Re: [PATCH v2 0/6] Support Argon2 KDF in LUKS2
-Message-ID: <20200221122620.nyejj7mpqdsdriil@tomti.i.net-space.pl>
-References: <cover.1580998938.git.ps@pks.im> <cover.1582221462.git.ps@pks.im>
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Paul Dagnelie <pcd@delphix.com>, luizluca@gmail.com,
+ Peter Jones <pjones@redhat.com>
+Subject: Re: ZFS grubenv write support
+Message-ID: <20200221122842.l7ly64zxx5fdc55z@tomti.i.net-space.pl>
+References: <CAJ-UWOfEWqU+01erPbZ5OSUrjCY7XqPWtFreRU-jOPToP5erWw@mail.gmail.com>
+ <20200117121006.irkljmsrp26wce3z@tomti.i.net-space.pl>
+ <f7133144-5c93-3ed0-4c13-cf21d4e76f0e@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1582221462.git.ps@pks.im>
+In-Reply-To: <f7133144-5c93-3ed0-4c13-cf21d4e76f0e@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -46,37 +48,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Feb 2020 12:26:50 -0000
+X-List-Received-Date: Fri, 21 Feb 2020 12:34:59 -0000
 
-Hi Patrick,
-
-On Thu, Feb 20, 2020 at 07:00:48PM +0100, Patrick Steinhardt wrote:
-> Hi,
+On Fri, Feb 21, 2020 at 11:14:25AM +0100, Javier Martinez Canillas wrote:
+> On 1/17/20 1:10 PM, Daniel Kiper wrote:
+> > Hi Paul,
+> >
 >
-> this is the second version of my patchset to add support for Argon2
-> encryption keys for LUKS2.
+> [snip]
 >
-> The most important change is that I've now verbosely imported the argon2
-> code from the official reference implementation instead of from the
-> cryptsetup project. The diff between both isn't that big in the end, and
-> including from crypsetup's upstream seems a bit cleaner to me. There
-> were several transformations required to use GRUB's types and functions
-> as well as stripping of unused stuff, which I've now documented the dev
-> manual. This also fixes my previously mistaken license headers.
+> >
+> > In general I like the idea. Though I would like to have this
+> > configurable by user if possible (some FSes may support traditional
+> > grubenv and special regions for boot loaders). I would also take into
+> > account Luiz's comments. UEFI variables? Seems interesting at first
+> > sight. Though it may have some limitations.
+> >
 >
-> One thing I'm not sure about here is whether it's fine to declare the
-> argon2 mod's license as GPLv3. The code is licensed under CC0/Apache
-> 2.0, where the latter is compatible with GPLv3. But I don't know whether
-> it's legit to just say "Yeah, this mod is a GPLv3 one".
+> Peter wrote support for this and we carry in our downstream patch-set. It
+> is very useful for debugging purposes or when doing network booting from
+> an EFI machine that has no grubenv file.
+>
+> The grubenv is stored in a GRUB_ENV-91376aff-cba6-42be-949d-06fde81128e8
+> EFI variable, can be loaded with an efi-load-env command and the current
+> grubenv exported to an EFI var with the efi-export-env command.
+>
+> The patches are [0] and [1]. If there's interest for this I can post to
+> the list properly.
 
-Could you give me a reference to the doc/spec or what not which says that
-it is legit to do that? I will consult this with GNU legal folks.
-
-> I didn't address the comment made by Leif yet with regards to grabbing
-> memory. I ain't got much of a clue of GRUB's memory subsystem, so I'd
-> gladly accept help there. Otherwise I'll have to dig a bit deeper.
-
-I will skip this part at this stage of review.
+Yes, please do...
 
 Daniel
 
