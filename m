@@ -1,39 +1,91 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j5Gqy-00046n-4u
-	for mharc-grub-devel@gnu.org; Fri, 21 Feb 2020 17:33:00 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58821)
+	id 1j5sDl-0005cs-Dp
+	for mharc-grub-devel@gnu.org; Sun, 23 Feb 2020 09:27:01 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48697)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <GNUtoo@cyberdimension.org>) id 1j5FYq-0002Wi-8V
- for Grub-devel@gnu.org; Fri, 21 Feb 2020 16:10:14 -0500
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1j5sDi-0005cj-Ko
+ for grub-devel@gnu.org; Sun, 23 Feb 2020 09:27:00 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <GNUtoo@cyberdimension.org>) id 1j5FYn-0006EY-Qb
- for Grub-devel@gnu.org; Fri, 21 Feb 2020 16:10:12 -0500
-Received: from cyberdimension.org ([2001:910:1314:ffff::1]:58564
- helo=gnutoo.cyberdimension.org)
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1j5sDf-000592-3h
+ for grub-devel@gnu.org; Sun, 23 Feb 2020 09:26:58 -0500
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:52973)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <GNUtoo@cyberdimension.org>)
- id 1j5FYn-0006Dk-H5
- for Grub-devel@gnu.org; Fri, 21 Feb 2020 16:10:09 -0500
-Received: from gnutoo.cyberdimension.org (localhost [127.0.0.1])
- by cyberdimension.org (OpenSMTPD) with ESMTP id 1c15a0e6;
- Fri, 21 Feb 2020 21:01:34 +0000 (UTC)
-Received: from primarylaptop.localdomain (localhost.localdomain [::1])
- by gnutoo.cyberdimension.org (OpenSMTPD) with ESMTP id d7b38927;
- Fri, 21 Feb 2020 21:01:34 +0000 (UTC)
-From: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-To: Grub-devel@gnu.org
-Cc: John Lane <john@lane.uk.net>,
- Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-Subject: [PATCH 1/2] Cryptomount support LUKS detached header
-Date: Fri, 21 Feb 2020 22:03:48 +0100
-Message-Id: <20200221210349.22490-1-GNUtoo@cyberdimension.org>
-X-Mailer: git-send-email 2.25.1
+ (Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1j5sDe-000577-TT
+ for grub-devel@gnu.org; Sun, 23 Feb 2020 09:26:55 -0500
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.85)
+ with esmtps (TLSv1.2:ECDHE-RSA-AES256-GCM-SHA384:256)
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id <1j5sDa-000TOB-7d>; Sun, 23 Feb 2020 15:26:50 +0100
+Received: from suse-laptop.physik.fu-berlin.de ([160.45.32.140])
+ by inpost2.zedat.fu-berlin.de (Exim 4.85)
+ with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id <1j5sDa-0024wv-23>; Sun, 23 Feb 2020 15:26:50 +0100
+Subject: Re: [PATCH 2/2] build: Disable PIE in TARGET_CCASFLAGS if needed
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Matt Turner <mattst88@gmail.com>
+Cc: Mike Gilbert <floppym@gentoo.org>
+References: <20200220065142.869129-1-mattst88@gmail.com>
+ <20200220065142.869129-2-mattst88@gmail.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+ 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
+ scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <55d76c0c-c742-d118-ff29-444622e3ca3d@physik.fu-berlin.de>
+Date: Sun, 23 Feb 2020 15:26:49 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.5.0
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2001:910:1314:ffff::1
-X-Mailman-Approved-At: Fri, 21 Feb 2020 17:32:58 -0500
+In-Reply-To: <20200220065142.869129-2-mattst88@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 160.45.32.140
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -45,267 +97,43 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Feb 2020 21:10:14 -0000
+X-List-Received-Date: Sun, 23 Feb 2020 14:27:00 -0000
 
-From: John Lane <john@lane.uk.net>
+On 2/20/20 7:51 AM, Matt Turner wrote:
+> From: Mike Gilbert <floppym@gentoo.org>
+> 
+> PIE should be disabled in assembly sources as well, or else grub will
+> fail to boot.
+> 
+> Bug: https://bugs.gentoo.org/667852
+> ---
+>  configure.ac | 1 +
+>  1 file changed, 1 insertion(+)
+> 
+> diff --git a/configure.ac b/configure.ac
+> index b5e31c787..e2c783652 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -1263,6 +1263,7 @@ grub_CHECK_LINK_PIE
+>  # `-fPIE' or '-fpie' and '-pie' in the default specs.
+>  if [ x"$pie_possible" = xyes ]; then
+>    TARGET_CFLAGS="$TARGET_CFLAGS -fno-PIE -fno-pie"
+> +  TARGET_CCASFLAGS="$TARGET_CCASFLAGS -fno-PIE -fno-pie"
+>  fi
+>  
+>  if [ x"$link_nopie_needed" = xyes ] || [ x"$pie_possible" = xyes ]; then
+> 
 
-Signed-off-by: John Lane <john@lane.uk.net>
-GNUtoo@cyberdimension.org: rebase
-Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
----
- grub-core/disk/cryptodisk.c | 22 ++++++++++++++----
- grub-core/disk/geli.c       |  7 ++++--
- grub-core/disk/luks.c       | 45 ++++++++++++++++++++++++++++++-------
- include/grub/cryptodisk.h   |  5 +++--
- include/grub/file.h         |  2 ++
- 5 files changed, 65 insertions(+), 16 deletions(-)
+This fixes the issue for me on sparc64 (Debian unstable).
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 1897acc4b..6d4befc6f 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -41,6 +41,7 @@ static const struct grub_arg_option options[] =
-     /* TRANSLATORS: It's still restricted to cryptodisks only.  */
-     {"all", 'a', 0, N_("Mount all."), 0, 0},
-     {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
-+    {"header", 'H', 0, N_("Read LUKS header from file"), 0, ARG_TYPE_STRING},
-     {0, 0, 0, 0, 0, 0}
-   };
- 
-@@ -970,6 +971,7 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
- 
- static int check_boot, have_it;
- static char *search_uuid;
-+static grub_file_t hdr;
- 
- static void
- cryptodisk_close (grub_cryptodisk_t dev)
-@@ -994,13 +996,13 @@ grub_cryptodisk_scan_device_real (const char *name, grub_disk_t source)
- 
-   FOR_CRYPTODISK_DEVS (cr)
-   {
--    dev = cr->scan (source, search_uuid, check_boot);
-+    dev = cr->scan (source, search_uuid, check_boot, hdr);
-     if (grub_errno)
-       return grub_errno;
-     if (!dev)
-       continue;
-     
--    err = cr->recover_key (source, dev);
-+    err = cr->recover_key (source, dev, hdr);
-     if (err)
-     {
-       cryptodisk_close (dev);
-@@ -1041,7 +1043,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev, const char *cheat)
- 
-   FOR_CRYPTODISK_DEVS (cr)
-   {
--    dev = cr->scan (source, search_uuid, check_boot);
-+    dev = cr->scan (source, search_uuid, check_boot,0);
-     if (grub_errno)
-       return grub_errno;
-     if (!dev)
-@@ -1095,6 +1097,18 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
-   if (argc < 1 && !state[1].set && !state[2].set)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "device name required");
- 
-+  if (state[3].set) /* LUKS detached header */
-+    {
-+      if (state[0].set) /* Cannot use UUID lookup with detached header */
-+        return GRUB_ERR_BAD_ARGUMENT;
-+
-+      hdr = grub_file_open (state[3].arg, GRUB_FILE_TYPE_LUKS_DETACHED_HEADER);
-+      if (!hdr)
-+        return grub_errno;
-+    }
-+  else
-+    hdr = NULL;
-+
-   have_it = 0;
-   if (state[0].set)
-     {
-@@ -1302,7 +1316,7 @@ GRUB_MOD_INIT (cryptodisk)
- {
-   grub_disk_dev_register (&grub_cryptodisk_dev);
-   cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount, 0,
--			      N_("SOURCE|-u UUID|-a|-b"),
-+			      N_("SOURCE|-u UUID|-a|-b|-H file"),
- 			      N_("Mount a crypto device."), options);
-   grub_procfs_register ("luks_script", &luks_script);
- }
-diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-index e9d23299a..f4394eb42 100644
---- a/grub-core/disk/geli.c
-+++ b/grub-core/disk/geli.c
-@@ -52,6 +52,7 @@
- #include <grub/dl.h>
- #include <grub/err.h>
- #include <grub/disk.h>
-+#include <grub/file.h>
- #include <grub/crypto.h>
- #include <grub/partition.h>
- #include <grub/i18n.h>
-@@ -243,7 +244,8 @@ grub_util_get_geli_uuid (const char *dev)
- 
- static grub_cryptodisk_t
- configure_ciphers (grub_disk_t disk, const char *check_uuid,
--		   int boot_only)
-+		   int boot_only,
-+		   grub_file_t hdr __attribute__ ((unused)) )
- {
-   grub_cryptodisk_t newdev;
-   struct grub_geli_phdr header;
-@@ -398,7 +400,8 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
- }
- 
- static grub_err_t
--recover_key (grub_disk_t source, grub_cryptodisk_t dev)
-+recover_key (grub_disk_t source, grub_cryptodisk_t dev,
-+	     grub_file_t hdr __attribute__ ((unused)) )
- {
-   grub_size_t keysize;
-   grub_uint8_t digest[GRUB_CRYPTO_MAX_MDLEN];
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 410cd6f84..950e89237 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -23,6 +23,7 @@
- #include <grub/dl.h>
- #include <grub/err.h>
- #include <grub/disk.h>
-+#include <grub/file.h>
- #include <grub/crypto.h>
- #include <grub/partition.h>
- #include <grub/i18n.h>
-@@ -66,7 +67,7 @@ gcry_err_code_t AF_merge (const gcry_md_spec_t * hash, grub_uint8_t * src,
- 
- static grub_cryptodisk_t
- configure_ciphers (grub_disk_t disk, const char *check_uuid,
--		   int check_boot)
-+		   int check_boot, grub_file_t hdr)
- {
-   grub_cryptodisk_t newdev;
-   const char *iptr;
-@@ -78,11 +79,21 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-   char hashspec[sizeof (header.hashSpec) + 1];
-   grub_err_t err;
- 
-+  err = GRUB_ERR_NONE;
-+
-   if (check_boot)
-     return NULL;
- 
-   /* Read the LUKS header.  */
--  err = grub_disk_read (disk, 0, 0, sizeof (header), &header);
-+  if (hdr)
-+  {
-+    grub_file_seek (hdr, 0);
-+    if (grub_file_read (hdr, &header, sizeof (header)) != sizeof (header))
-+        err = GRUB_ERR_READ_ERROR;
-+  }
-+  else
-+    err = grub_disk_read (disk, 0, 0, sizeof (header), &header);
-+
-   if (err)
-     {
-       if (err == GRUB_ERR_OUT_OF_RANGE)
-@@ -146,12 +157,14 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-     }
- 
-   COMPILE_TIME_ASSERT (sizeof (newdev->uuid) >= sizeof (uuid));
-+
-   return newdev;
- }
- 
- static grub_err_t
- luks_recover_key (grub_disk_t source,
--		  grub_cryptodisk_t dev)
-+		  grub_cryptodisk_t dev,
-+	          grub_file_t hdr)
- {
-   struct grub_luks_phdr header;
-   grub_size_t keysize;
-@@ -163,8 +176,19 @@ luks_recover_key (grub_disk_t source,
-   grub_err_t err;
-   grub_size_t max_stripes = 1;
-   char *tmp;
-+  grub_uint32_t sector;
-+
-+  err = GRUB_ERR_NONE;
-+
-+  if (hdr)
-+  {
-+    grub_file_seek (hdr, 0);
-+    if (grub_file_read (hdr, &header, sizeof (header)) != sizeof (header))
-+        err = GRUB_ERR_READ_ERROR;
-+  }
-+  else
-+    err = grub_disk_read (source, 0, 0, sizeof (header), &header);
- 
--  err = grub_disk_read (source, 0, 0, sizeof (header), &header);
-   if (err)
-     return err;
- 
-@@ -233,13 +257,18 @@ luks_recover_key (grub_disk_t source,
- 	  return grub_crypto_gcry_error (gcry_err);
- 	}
- 
-+      sector = grub_be_to_cpu32 (header.keyblock[i].keyMaterialOffset);
-       length = (keysize * grub_be_to_cpu32 (header.keyblock[i].stripes));
- 
-       /* Read and decrypt the key material from the disk.  */
--      err = grub_disk_read (source,
--			    grub_be_to_cpu32 (header.keyblock
--					      [i].keyMaterialOffset), 0,
--			    length, split_key);
-+      if (hdr)
-+        {
-+	  grub_file_seek (hdr, sector * 512);
-+          if (grub_file_read (hdr, split_key, length) != (grub_ssize_t)length)
-+            err = GRUB_ERR_READ_ERROR;
-+        }
-+      else
-+        err = grub_disk_read (source, sector, 0, length, split_key);
-       if (err)
- 	{
- 	  grub_free (split_key);
-diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-index e1b21e785..ccbe7ce93 100644
---- a/include/grub/cryptodisk.h
-+++ b/include/grub/cryptodisk.h
-@@ -20,6 +20,7 @@
- #define GRUB_CRYPTODISK_HEADER	1
- 
- #include <grub/disk.h>
-+#include <grub/file.h>
- #include <grub/crypto.h>
- #include <grub/list.h>
- #ifdef GRUB_UTIL
-@@ -107,8 +108,8 @@ struct grub_cryptodisk_dev
-   struct grub_cryptodisk_dev **prev;
- 
-   grub_cryptodisk_t (*scan) (grub_disk_t disk, const char *check_uuid,
--			     int boot_only);
--  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev);
-+			     int boot_only, grub_file_t hdr);
-+  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev, grub_file_t hdr);
- };
- typedef struct grub_cryptodisk_dev *grub_cryptodisk_dev_t;
- 
-diff --git a/include/grub/file.h b/include/grub/file.h
-index 31567483c..49428bf8d 100644
---- a/include/grub/file.h
-+++ b/include/grub/file.h
-@@ -90,6 +90,8 @@ enum grub_file_type
-     GRUB_FILE_TYPE_FONT,
-     /* File holding encryption key for encrypted ZFS.  */
-     GRUB_FILE_TYPE_ZFS_ENCRYPTION_KEY,
-+    /* LUKS detached (separated) metadata header */
-+    GRUB_FILE_TYPE_LUKS_DETACHED_HEADER,
-     /* File we open n grub-fstest.  */
-     GRUB_FILE_TYPE_FSTEST,
-     /* File we open n grub-mount.  */
+Tested-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+
+Thanks,
+Adrian
+
 -- 
-2.25.1
-
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
