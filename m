@@ -1,39 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j6DqG-0006FW-Kl
-	for mharc-grub-devel@gnu.org; Mon, 24 Feb 2020 08:32:14 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40538)
+	id 1j6IVY-0006Fu-5M
+	for mharc-grub-devel@gnu.org; Mon, 24 Feb 2020 13:31:08 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58068)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <pmenzel@molgen.mpg.de>) id 1j6Dq7-0006Ex-Fa
- for grub-devel@gnu.org; Mon, 24 Feb 2020 08:32:06 -0500
+ (envelope-from <paul.dagnelie@delphix.com>) id 1j6IVU-0006FN-K4
+ for Grub-devel@gnu.org; Mon, 24 Feb 2020 13:31:06 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <pmenzel@molgen.mpg.de>) id 1j6Dq4-0000s2-Tg
- for grub-devel@gnu.org; Mon, 24 Feb 2020 08:32:03 -0500
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:37799 helo=mx1.molgen.mpg.de)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1j6Dq4-0000rG-Dm
- for grub-devel@gnu.org; Mon, 24 Feb 2020 08:32:00 -0500
-Received: from [141.14.13.185] (g440.RadioFreeInternet.molgen.mpg.de
- [141.14.13.185])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (No client certificate requested) (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id B149D20643C46
- for <grub-devel@gnu.org>; Mon, 24 Feb 2020 14:31:56 +0100 (CET)
-Subject: Re: Anyone tried hooking up Link Time Optimization (LTO)
-To: grub-devel@gnu.org
-References: <51439537-5751-38cd-8099-d306d217d99a@molgen.mpg.de>
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Message-ID: <5d4f579f-af0f-9e54-a5d4-b6bc9425c704@molgen.mpg.de>
-Date: Mon, 24 Feb 2020 14:31:56 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.5.0
+ (envelope-from <paul.dagnelie@delphix.com>) id 1j6IVT-0007sD-30
+ for Grub-devel@gnu.org; Mon, 24 Feb 2020 13:31:04 -0500
+Received: from mail-ua1-x942.google.com ([2607:f8b0:4864:20::942]:39122)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <paul.dagnelie@delphix.com>)
+ id 1j6IVS-0007pQ-TT
+ for Grub-devel@gnu.org; Mon, 24 Feb 2020 13:31:03 -0500
+Received: by mail-ua1-x942.google.com with SMTP id 73so3580991uac.6
+ for <Grub-devel@gnu.org>; Mon, 24 Feb 2020 10:31:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delphix.com; s=google;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=dt2NXgykavQP5p83EMFZFpXyAcmR6+cveh/Jhfd/ahE=;
+ b=NYEfvJsuhISLJT3tS5VDU1y9fasv+AGJnHzo8ztUaVkTUZ5tUFN0u8xw+KczdG2lf2
+ jvfssxxNblJRuXAFFTYPjKwqp79BYIU2OO1gkROZYVoBOCrpLt/NCc3bTuJ74r1NBt4i
+ BUukce/FuZXpgopZXLL7cpPWGWA4AwBRMVYe4=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=dt2NXgykavQP5p83EMFZFpXyAcmR6+cveh/Jhfd/ahE=;
+ b=aiLZue1JSlXvrKmw61md6N0mahR/KbFV1ZVBTrgpkW1SNl/uRcHj8fTueGiz2hSBbG
+ 6mUR3+b8pn6undssnAY3mHVwlmY+APnJ4hP+2uyTGMLoIeeBvKeiiz8Kw8BPrwKYzuek
+ HvcBrfB/9jG5FkPR525h+TpZoW54InmsQkggayPTMWp0YRzwJcSxhIYDITAcscTlh7sk
+ SzK8rIYN9dCC0jBTDqP3EeBNFmO/Oz29ZMGZZB/bNqCsBWNYfSCfmZ8cjM8ARG8hvSqP
+ SYYZkr5qOPzORR/iNSVwcUahvW+PGwNJqzQvqeAZ8bHk98FnaODJDu+691pLYPu9YLcM
+ +0Nw==
+X-Gm-Message-State: APjAAAVF3w0VczDDblRkZAcMb7aT/gCjnVgITApZ5Sv4uLOCK127dwtS
+ iBfQoj5f9VdmcomV42jIcgJge19/n/4XudW72RLv5w==
+X-Google-Smtp-Source: APXvYqw+RBNLqPPychvB6/9IPQ/Bb1Ho3dHyLLbILWSXnBOZ7BBWp7RB/vOXSIbAUXEQRoGSU/c0OwuQhvBTq0awAdc=
+X-Received: by 2002:ab0:471a:: with SMTP id h26mr27044478uac.34.1582569062023; 
+ Mon, 24 Feb 2020 10:31:02 -0800 (PST)
 MIME-Version: 1.0
-In-Reply-To: <51439537-5751-38cd-8099-d306d217d99a@molgen.mpg.de>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: base64
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 141.14.17.11
+References: <CAJ-UWOfwYDB458WdvqEaFqyWt7v7eaSqJ5z58S8VOb9N7=AerA@mail.gmail.com>
+ <20200224110247.nxmpvzzsv66ggnqc@tomti.i.net-space.pl>
+In-Reply-To: <20200224110247.nxmpvzzsv66ggnqc@tomti.i.net-space.pl>
+From: Paul Dagnelie <pcd@delphix.com>
+Date: Mon, 24 Feb 2020 10:30:36 -0800
+Message-ID: <CAJ-UWOeZU1B2TRhE5B7ZbKRQhB_DQN-92WdQ1S6RmsBsRy5UNw@mail.gmail.com>
+Subject: Re: [PATCH] ZFS/other CoW FS save_env support
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Grub-devel@gnu.org, Matthew Ahrens <mahrens@delphix.com>, 
+ Brian Behlendorf <behlendorf1@llnl.gov>,
+ George Wilson <george.wilson@delphix.com>, 
+ Sebastien Roy <sebastien.roy@delphix.com>, javierm@redhat.com,
+ maciej.pijanowski@3mdeb.com, piotr.krol@3mdeb.com
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2607:f8b0:4864:20::942
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -45,121 +66,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Feb 2020 13:32:07 -0000
+X-List-Received-Date: Mon, 24 Feb 2020 18:31:06 -0000
 
-RGVhciBHUlVCIGZvbGtzLA0KDQoNCkFtIDI0LjAyLjIwIHVtIDEyOjU3IHNjaHJpZWIgUGF1
-bCBNZW56ZWw6DQo+IERlYXIgR1JVQiBmb2xrcywNCj4gDQo+IA0KPiBKYWNvYiBpbnRlZ3Jh
-dGVkIHN1cHBvcnQgZm9yIExUTyAoTGluayBUaW1lIE9wdGltaXphdGlvbikgdG8gY29yZWJv
-b3QgWzFdLA0KPiBsaWJwYXlsb2FkIFsyXSwgYW5kIHRoZSBwYXlsb2FkICpjb3JlaW5mbyog
-WzNdIHJlc3VsdGluZyBpbiBhIG5vdGljZWFibGUNCj4gcmVkdWN0aW9uIGluIHRoZSBzaXpl
-Lg0KPiANCj4gU28gbWF5YmUgR1JVQiB3b3VsZCBiZW5lZml0IHRvby4gSGFzIGFueW9uZSBs
-b29rZWQgaW50byB0aGlzIGFscmVhZHk/DQoNCkp1c3QgYWRkaW5nIGAtZmx0b2AgdG8gdGhl
-IEMgZmxhZ3MgZmFpbHMuDQoNCj4gJCBtYWtlIENGTEFHUz0iLWZsdG8iDQoNCj4gY3AgbGli
-L2xpYmdjcnlwdC1ncnViL2NpcGhlci9jcnlwdG8ubHN0IGNyeXB0by5sc3QNCj4gY2F0IGtl
-cm5lbF9zeW1zLmxzdCA+IHN5bWluZm8ubHN0Lm5ldw0KPiBmb3IgbSBpbiBkaXNrLm1vZHVs
-ZSB0cmlnLm1vZHVsZSAgICBjczU1MzYubW9kdWxlICAgICAgICB1c2IubW9kdWxlICAgICAg
-ICAgdXNic2VyaWFsX2NvbW1vbi5tb2R1bGUgICAgICAgICB1c2JzZXJpYWxfcGwyMzAzLm1v
-ZHVsZSAgICAgICAgIHVzYnNlcmlhbF9mdGRpLm1vZHVsZSAgICAgICAgIHVzYnNlcmlhbF91
-c2JkZWJ1Zy5tb2R1bGUgICAgICAgICB1aGNpLm1vZHVsZSAgICAgICAgb2hjaS5tb2R1bGUg
-ICAgICAgIGVoY2kubW9kdWxlICAgICAgIHBjaS5tb2R1bGUgICAgICBuYXRpdmVkaXNrLm1v
-ZHVsZSAgICAgICAgICAgIGNtb3N0ZXN0Lm1vZHVsZSAgICAgICAgIGNtb3NkdW1wLm1vZHVs
-ZSAgICAgICAgICBpb3J3Lm1vZHVsZSAgICAgICAgICAgICBjYnRpbWUubW9kdWxlICAgICAg
-IGNibHMubW9kdWxlICAgICAgIGNibWVtYy5tb2R1bGUgICAgcmVnZXhwLm1vZHVsZSAgIGFj
-cGkubW9kdWxlICAgICAgICAgIGxzYWNwaS5tb2R1bGUgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgYmxvY2tsaXN0Lm1vZHVsZSAgICAgYm9vdC5tb2R1bGUg
-ICAgICAgICAgICAgIGNhdC5tb2R1bGUgY21wLm1vZHVsZSBjb25maWdmaWxlLm1vZHVsZSAg
-ICBjcHVpZC5tb2R1bGUgICAgICAgZGF0ZS5tb2R1bGUgIGVjaG8ubW9kdWxlIGV2YWwubW9k
-dWxlICAgIGV4dGNtZC5tb2R1bGUgICAgICAgICAgIGdwdHN5bmMubW9kdWxlICAgICBoYWx0
-Lm1vZHVsZSAgICAgICAgICAgICAgICAgICAgICAgcmVib290Lm1vZHVsZSAgICAgICAgICAg
-ICAgICAgICBoYXNoc3VtLm1vZHVsZSBwZ3AubW9kdWxlIHZlcmlmaWVycy5tb2R1bGUgICAg
-IGhkcGFybS5tb2R1bGUgICAgICBoZWxwLm1vZHVsZSBoZXhkdW1wLm1vZHVsZSBrZXlzdGF0
-dXMubW9kdWxlICAgbG9hZGVudi5tb2R1bGUgbHMubW9kdWxlIGxzbW1hcC5tb2R1bGUgICAg
-bHNwY2kubW9kdWxlICAgICBtZW1ydy5tb2R1bGUgbWluaWNtZC5tb2R1bGUgcGFydHRvb2wu
-bW9kdWxlIHBhc3N3b3JkLm1vZHVsZSBwYXNzd29yZF9wYmtkZjIubW9kdWxlICAgIHBsYXku
-bW9kdWxlICAgICAgIHNwa21vZGVtLm1vZHVsZSAgICAgICBtb3JzZS5tb2R1bGUgICAgcHJv
-YmUubW9kdWxlIHJlYWQubW9kdWxlIHNlYXJjaC5tb2R1bGUgc2VhcmNoX2ZzX2ZpbGUubW9k
-dWxlIHNlYXJjaF9mc191dWlkLm1vZHVsZSBzZWFyY2hfbGFiZWwubW9kdWxlICAgIHNldHBj
-aS5tb2R1bGUgICAgICAgIHBjaWR1bXAubW9kdWxlICAgICBzbGVlcC5tb2R1bGUgICBzbWJp
-b3MubW9kdWxlICAgICAgICAgIHRlcm1pbmFsLm1vZHVsZSB0ZXN0Lm1vZHVsZSB0cnVlLm1v
-ZHVsZSAgICB1c2J0ZXN0Lm1vZHVsZSAgICAgIHZpZGVvaW5mby5tb2R1bGUgdmlkZW90ZXN0
-Lm1vZHVsZSB4bnVfdXVpZC5tb2R1bGUgZG1fbnYubW9kdWxlIGxvb3BiYWNrLm1vZHVsZSBj
-cnlwdG9kaXNrLm1vZHVsZSBqc29uLm1vZHVsZSBhZnNwbGl0dGVyLm1vZHVsZSBsdWtzLm1v
-ZHVsZSBsdWtzMi5tb2R1bGUgZ2VsaS5tb2R1bGUgbHZtLm1vZHVsZSBsZG0ubW9kdWxlIG1k
-cmFpZDA5Lm1vZHVsZSBtZHJhaWQwOV9iZS5tb2R1bGUgbWRyYWlkMXgubW9kdWxlIGRpc2tm
-aWx0ZXIubW9kdWxlIHJhaWQ1cmVjLm1vZHVsZSByYWlkNnJlYy5tb2R1bGUgc2NzaS5tb2R1
-bGUgbWVtZGlzay5tb2R1bGUgICAgYXRhLm1vZHVsZSAgICAgICAgIGFoY2kubW9kdWxlICAg
-ICAgICBwYXRhLm1vZHVsZSAgICAgICAgIHVzYm1zLm1vZHVsZSAgICAgICAgIGVmaWVtdS5t
-b2R1bGUgICAgICAgICAgICAgICAgICAgICAgIHByb2Nmcy5tb2R1bGUgYWZmcy5tb2R1bGUg
-YWZzLm1vZHVsZSBiZnMubW9kdWxlIHpzdGQubW9kdWxlIGJ0cmZzLm1vZHVsZSBhcmNoZWxw
-Lm1vZHVsZSBjYmZzLm1vZHVsZSBjcGlvLm1vZHVsZSBjcGlvX2JlLm1vZHVsZSBuZXdjLm1v
-ZHVsZSBvZGMubW9kdWxlIGV4dDIubW9kdWxlIGZhdC5tb2R1bGUgZXhmYXQubW9kdWxlIGYy
-ZnMubW9kdWxlIGZzaGVscC5tb2R1bGUgaGZzLm1vZHVsZSBoZnNwbHVzLm1vZHVsZSBoZnNw
-bHVzY29tcC5tb2R1bGUgaXNvOTY2MC5tb2R1bGUgamZzLm1vZHVsZSBtaW5peC5tb2R1bGUg
-bWluaXgyLm1vZHVsZSBtaW5peDMubW9kdWxlIG1pbml4X2JlLm1vZHVsZSBtaW5peDJfYmUu
-bW9kdWxlIG1pbml4M19iZS5tb2R1bGUgbmlsZnMyLm1vZHVsZSBudGZzLm1vZHVsZSBudGZz
-Y29tcC5tb2R1bGUgcmVpc2VyZnMubW9kdWxlIHJvbWZzLm1vZHVsZSBzZnMubW9kdWxlIHNx
-dWFzaDQubW9kdWxlIHRhci5tb2R1bGUgdWRmLm1vZHVsZSB1ZnMxLm1vZHVsZSB1ZnMxX2Jl
-Lm1vZHVsZSB1ZnMyLm1vZHVsZSB4ZnMubW9kdWxlIHpmcy5tb2R1bGUgemZzY3J5cHQubW9k
-dWxlIHpmc2luZm8ubW9kdWxlIG1hY2JsZXNzLm1vZHVsZSAgZ2V0dGV4dC5tb2R1bGUgZ2Z4
-bWVudS5tb2R1bGUgaGVsbG8ubW9kdWxlIGd6aW8ubW9kdWxlIG9mZnNldGlvLm1vZHVsZSAg
-ICAgICAgICAgICAgICAgICAgIGVsZi5tb2R1bGUgY3J5cHRvLm1vZHVsZSBwYmtkZjIubW9k
-dWxlICAgIHJlbG9jYXRvci5tb2R1bGUgICAgICAgICAgICAgIGRhdGV0aW1lLm1vZHVsZSAg
-ICAgICAgICAgICAgICAgICBzZXRqbXAubW9kdWxlICAgIGFvdXQubW9kdWxlICAgICAgIGJz
-ZC5tb2R1bGUgICAgICAgbGludXgxNi5tb2R1bGUgICAgICAgbXVsdGlib290Mi5tb2R1bGUg
-ICAgICAgICAgIG11bHRpYm9vdC5tb2R1bGUgICAgICAgICBsaW51eC5tb2R1bGUgICAgICAg
-ICAgICAgICAgICAgICAgICAgIHhudS5tb2R1bGUgICAgIHJhbmRvbS5tb2R1bGUgICBtYWNo
-by5tb2R1bGUgICAgIGNoYWluLm1vZHVsZSAgICAgICAgICBtbWFwLm1vZHVsZSAgICAgICAg
-ICAgICBub3JtYWwubW9kdWxlIHBhcnRfYWNvcm4ubW9kdWxlIHBhcnRfYW1pZ2EubW9kdWxl
-IHBhcnRfYXBwbGUubW9kdWxlIHBhcnRfZ3B0Lm1vZHVsZSBwYXJ0X21zZG9zLm1vZHVsZSBw
-YXJ0X3N1bi5tb2R1bGUgcGFydF9wbGFuLm1vZHVsZSBwYXJ0X2R2aC5tb2R1bGUgcGFydF9i
-c2QubW9kdWxlIHBhcnRfc3VucGMubW9kdWxlIHBhcnRfZGZseS5tb2R1bGUgbXNkb3NwYXJ0
-Lm1vZHVsZSAgICBhdF9rZXlib2FyZC5tb2R1bGUgICAgICAgICAgICAgICAgICAgICAgICBn
-Znh0ZXJtX2JhY2tncm91bmQubW9kdWxlICAgIHNlcmlhbC5tb2R1bGUgICAgICAgICAgICAg
-ICAgdGVybWluZm8ubW9kdWxlICAgICAgICAgICAgdXNiX2tleWJvYXJkLm1vZHVsZSAgICAg
-ICAgbWRhX3RleHQubW9kdWxlICAgICB2aWRlb19jaXJydXMubW9kdWxlICAgICAgIHZpZGVv
-X2JvY2hzLm1vZHVsZSAgICBmdW5jdGlvbmFsX3Rlc3QubW9kdWxlIGV4ZmN0ZXN0Lm1vZHVs
-ZSBzdHJ0b3VsbF90ZXN0Lm1vZHVsZSBzZXRqbXBfdGVzdC5tb2R1bGUgc2lnbmF0dXJlX3Rl
-c3QubW9kdWxlIHNsZWVwX3Rlc3QubW9kdWxlIHhudV91dWlkX3Rlc3QubW9kdWxlIHBia2Rm
-Ml90ZXN0Lm1vZHVsZSAgICAgICAgICAgIGRpdi5tb2R1bGUgICAgICAgICAgICAgIGRpdl90
-ZXN0Lm1vZHVsZSBtdWxfdGVzdC5tb2R1bGUgc2hpZnRfdGVzdC5tb2R1bGUgY21wX3Rlc3Qu
-bW9kdWxlIGN0el90ZXN0Lm1vZHVsZSBic3dhcF90ZXN0Lm1vZHVsZSB2aWRlb3Rlc3RfY2hl
-Y2tzdW0ubW9kdWxlIGdmeHRlcm1fbWVudS5tb2R1bGUgY21kbGluZV9jYXRfdGVzdC5tb2R1
-bGUgYml0bWFwLm1vZHVsZSBiaXRtYXBfc2NhbGUubW9kdWxlICAgICAgICAgIGpwZWcubW9k
-dWxlIHBuZy5tb2R1bGUgdGdhLm1vZHVsZSAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgIHZpZGVvX2NvbG9ycy5tb2R1bGUgICBkYXRlaG9vay5tb2R1bGUgbmV0
-Lm1vZHVsZSB0ZnRwLm1vZHVsZSBodHRwLm1vZHVsZSAgICAgICAgICAgICAgICAgICBzeXNs
-aW51eGNmZy5tb2R1bGUgdGVzdF9ibG9ja2FyZy5tb2R1bGUgeHppby5tb2R1bGUgbHpvcGlv
-Lm1vZHVsZSB0ZXN0bG9hZC5tb2R1bGUgICAgYmFja3RyYWNlLm1vZHVsZSAgICAgICAgICBr
-ZXlsYXlvdXRzLm1vZHVsZSAgICBwcmlvcml0eV9xdWV1ZS5tb2R1bGUgdGltZS5tb2R1bGUg
-ICBhZGxlcjMyLm1vZHVsZSBjcmM2NC5tb2R1bGUgbXBpLm1vZHVsZSBhbGxfdmlkZW8ubW9k
-dWxlICAgIGdkYi5tb2R1bGUgICB0ZXN0c3BlZWQubW9kdWxlICB0ci5tb2R1bGUgcHJvZ3Jl
-c3MubW9kdWxlIGZpbGUubW9kdWxlICAgIHJkbXNyLm1vZHVsZSAgICAgICB3cm1zci5tb2R1
-bGUgICAgZ2NyeV9hcmNmb3VyLm1vZHVsZSBnY3J5X2Jsb3dmaXNoLm1vZHVsZSBnY3J5X2Nh
-bWVsbGlhLm1vZHVsZSBnY3J5X2Nhc3Q1Lm1vZHVsZSBnY3J5X2NyYy5tb2R1bGUgZ2NyeV9k
-ZXMubW9kdWxlIGdjcnlfZHNhLm1vZHVsZSBnY3J5X2lkZWEubW9kdWxlIGdjcnlfbWQ0Lm1v
-ZHVsZSBnY3J5X21kNS5tb2R1bGUgZ2NyeV9yZmMyMjY4Lm1vZHVsZSBnY3J5X3Jpam5kYWVs
-Lm1vZHVsZSBnY3J5X3JtZDE2MC5tb2R1bGUgZ2NyeV9yc2EubW9kdWxlIGdjcnlfc2VlZC5t
-b2R1bGUgZ2NyeV9zZXJwZW50Lm1vZHVsZSBnY3J5X3NoYTEubW9kdWxlIGdjcnlfc2hhMjU2
-Lm1vZHVsZSBnY3J5X3NoYTUxMi5tb2R1bGUgZ2NyeV90aWdlci5tb2R1bGUgZ2NyeV90d29m
-aXNoLm1vZHVsZSBnY3J5X3doaXJscG9vbC5tb2R1bGU7IGRvIFwNCj4gICBzaCBnZW5zeW1p
-bmZvLnNoICRtID4+IHN5bWluZm8ubHN0Lm5ldyB8fCBleGl0IDE7IFwNCj4gZG9uZQ0KPiBu
-bTogYWxsX3ZpZGVvLm1vZHVsZTogbm8gc3ltYm9scw0KPiBubTogYWxsX3ZpZGVvLm1vZHVs
-ZTogbm8gc3ltYm9scw0KPiBtdiBzeW1pbmZvLmxzdC5uZXcgc3ltaW5mby5sc3QNCj4gY2F0
-IHN5bWluZm8ubHN0IHwgc29ydCB8IG1hd2sgLWYgLi9nZW5tb2RkZXAuYXdrID4gbW9kZGVw
-LmxzdCB8fCAocm0gLWYgbW9kZGVwLmxzdDsgZXhpdCAxKQ0KPiBncnViX3B1dGNvZGUgaW4g
-aGVscCBpcyBub3QgZGVmaW5lZA0KPiBncnViX2V4dHJhY3Rvcl9sZXZlbCBpbiBub3JtYWwg
-aXMgbm90IGRlZmluZWQNCj4gZ3J1Yl9nZXRzdHJpbmd3aWR0aCBpbiBub3JtYWwgaXMgbm90
-IGRlZmluZWQNCj4gZ3J1Yl9wcmludF91Y3M0X21lbnUgaW4gbm9ybWFsIGlzIG5vdCBkZWZp
-bmVkDQo+IGdydWJfcHV0Y29kZSBpbiBub3JtYWwgaXMgbm90IGRlZmluZWQNCj4gbWFrZVsz
-XTogKioqIFtNYWtlZmlsZTo0OTQwMTogbW9kZGVwLmxzdF0gRmVobGVyIDENCj4gbWFrZVsz
-XTogVmVyemVpY2huaXMg4oCeL2Rldi9zaG0vZ3J1Yi9ncnViLWNvcmXigJwgd2lyZCB2ZXJs
-YXNzZW4NCj4gbWFrZVsyXTogKioqIFtNYWtlZmlsZToyNzQzMDogYWxsXSBGZWhsZXIgMg0K
-PiBtYWtlWzJdOiBWZXJ6ZWljaG5pcyDigJ4vZGV2L3NobS9ncnViL2dydWItY29yZeKAnCB3
-aXJkIHZlcmxhc3Nlbg0KPiBtYWtlWzFdOiAqKiogW01ha2VmaWxlOjExOTE0OiBhbGwtcmVj
-dXJzaXZlXSBGZWhsZXIgMQ0KPiBtYWtlWzFdOiBWZXJ6ZWljaG5pcyDigJ4vZGV2L3NobS9n
-cnVi4oCcIHdpcmQgdmVybGFzc2VuDQo+IG1ha2U6ICoqKiBbTWFrZWZpbGU6Mzc2NjogYWxs
-XSBGZWhsZXIgMg0KDQoNCktpbmQgcmVnYXJkcywNCg0KUGF1bA0KDQoNCj4gWzFdOiBodHRw
-czovL3Jldmlldy5jb3JlYm9vdC5vcmcvYy9jb3JlYm9vdC8rLzM4OTg5DQo+IFsyXTogaHR0
-cHM6Ly9yZXZpZXcuY29yZWJvb3Qub3JnL2MvY29yZWJvb3QvKy8zODI5MQ0KPiBbM106IGh0
-dHBzOi8vcmV2aWV3LmNvcmVib290Lm9yZy9jL2NvcmVib290LysvMzgyOTMNCg==
+On Mon, Feb 24, 2020 at 3:03 AM Daniel Kiper <dkiper@net-space.pl> wrote:
+>
+>
+> Why "root" not "boot"?
+That was a typo on my part; the code uses grub_guess_root_device to
+find the devices backing the default grub directory, but in most
+configurations, this should attempt to locate the boot filesystem
+instead of the root. I was uncertain of a better way to consistently
+determine the boot filesystem, and this portion of the code was copied
+from another GRUB patch
+(https://build.opensuse.org/package/view_file/openSUSE:Factory/grub2/grub2-grubenv-in-btrfs-header.patch?expand=1).
+
+>
+> Yes, please split the patch into smaller patches. Please do one logical
+> change per patch.
+>
+> I quickly went through the patch and pointed things which I spotted at
+> first sight. I will provide more comments when you split the patch into
+> separate patches.
+>
+> Next time please CC following people too: javierm@redhat.com,
+> maciej.pijanowski@3mdeb.com and piotr.krol@3mdeb.com.
+Understood! I will post an updated version hopefully today or tomorrow.
+
+>
+> I think that you can drop parenthesis here. And please use NULL instead of 0.
+Will do. In general, this was one of my questions about writing new
+code in this code base. There are several things where I decided to go
+with consistency with surrounding code instead of what would commonly
+be preferred in modern coding standards or by the style guide (see
+also, the block comment style you mentioned further down). Is there a
+preference in this codebase against consistency when other
+considerations are also relevant?
+
+
+
+-- 
+Paul Dagnelie
 
