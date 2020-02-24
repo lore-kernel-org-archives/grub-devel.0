@@ -1,79 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j6AGv-0000MK-Qs
-	for mharc-grub-devel@gnu.org; Mon, 24 Feb 2020 04:43:29 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37264)
+	id 1j6BWC-0004Ag-6U
+	for mharc-grub-devel@gnu.org; Mon, 24 Feb 2020 06:03:20 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48795)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <daniel.kiper@oracle.com>) id 1j6AGs-0000Lx-Oy
- for grub-devel@gnu.org; Mon, 24 Feb 2020 04:43:28 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1j6BW7-00045r-Hv
+ for Grub-devel@gnu.org; Mon, 24 Feb 2020 06:03:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <daniel.kiper@oracle.com>) id 1j6AGr-0007JO-08
- for grub-devel@gnu.org; Mon, 24 Feb 2020 04:43:26 -0500
-Received: from aserp2120.oracle.com ([141.146.126.78]:56754)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
- id 1j6AGq-0007IV-Md
- for grub-devel@gnu.org; Mon, 24 Feb 2020 04:43:24 -0500
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
- by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 01O9XfGJ022420;
- Mon, 24 Feb 2020 09:43:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : mime-version : content-type :
- in-reply-to; s=corp-2020-01-29;
- bh=we6IKrDreHgLjVg64kJnbYZTQ4DDDg91FQJgoiqz1Qk=;
- b=QN5G8Y54kPqvaJ4CvsP6wWUDudDTqofRSE5VVTAw4k+VAbI0h66/UzVzG2viHZ6qOIiV
- h94iFST+wmBpG84foySTdt6myJSwftt9H7TUH9zH4HcBxiIlf9ADF7nx6wExyP0HA9QY
- PxD0wh2cxXXfT+v2cRpd+hI0AwhKdCxCFYDmTNj7ijafILVdPKGHgRzhj3vuESGXTlu+
- LuC9Iz8VATZS91BKv9JJiJn4tvBa1L9c7/edAg4OyUpMjbpyJcdatMG/tPWQrLf7G/Ww
- cir3NkZ/DN1SsO2OkRH9nsSgRFvgrJRSFM8x0I5xKc7RXD3kVSgu5/0dMvTsoLx5tD6d +w== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by aserp2120.oracle.com with ESMTP id 2ybvr4jeb3-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 24 Feb 2020 09:43:21 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 01O9g73t062696;
- Mon, 24 Feb 2020 09:43:21 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
- by aserp3020.oracle.com with ESMTP id 2yby5b85bm-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 24 Feb 2020 09:43:21 +0000
-Received: from abhmp0010.oracle.com (abhmp0010.oracle.com [141.146.116.16])
- by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 01O9hJ5P003200;
- Mon, 24 Feb 2020 09:43:20 GMT
-Received: from tomti.i.net-space.pl (/10.175.190.207)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Mon, 24 Feb 2020 01:43:19 -0800
-Date: Mon, 24 Feb 2020 10:42:45 +0100
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Peter Jones <pjones@redhat.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] Make grub_strtol() "end" pointers have safer const
- qualifiers. (v2)
-Message-ID: <20200224094245.rvqcexhgs5arbj3p@tomti.i.net-space.pl>
-References: <20200221213559.7s3slg3vjmr34g5c@redhat.com>
- <20200221213933.4037035-1-pjones@redhat.com>
+ (envelope-from <dkiper@net-space.pl>) id 1j6BW3-0005DR-Sy
+ for Grub-devel@gnu.org; Mon, 24 Feb 2020 06:03:15 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:32962)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1j6BW3-0005C7-DJ
+ for Grub-devel@gnu.org; Mon, 24 Feb 2020 06:03:11 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:38810 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S371328AbgBXLCu (ORCPT <rfc822;Grub-devel@gnu.org>);
+ Mon, 24 Feb 2020 12:02:50 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Mon, 24 Feb 2020 12:02:47 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Paul Dagnelie <pcd@delphix.com>
+Cc: Grub-devel@gnu.org, Matthew Ahrens <mahrens@delphix.com>,
+ Brian Behlendorf <behlendorf1@llnl.gov>,
+ George Wilson <george.wilson@delphix.com>,
+ Sebastien Roy <sebastien.roy@delphix.com>, javierm@redhat.com,
+ maciej.pijanowski@3mdeb.com, piotr.krol@3mdeb.com
+Subject: Re: [PATCH] ZFS/other CoW FS save_env support
+Message-ID: <20200224110247.nxmpvzzsv66ggnqc@tomti.i.net-space.pl>
+References: <CAJ-UWOfwYDB458WdvqEaFqyWt7v7eaSqJ5z58S8VOb9N7=AerA@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200221213933.4037035-1-pjones@redhat.com>
+In-Reply-To: <CAJ-UWOfwYDB458WdvqEaFqyWt7v7eaSqJ5z58S8VOb9N7=AerA@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9540
- signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
- mlxscore=0 bulkscore=0
- suspectscore=0 mlxlogscore=999 phishscore=0 adultscore=0 spamscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2001150001
- definitions=main-2002240083
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9540
- signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- spamscore=0
- clxscore=1011 adultscore=0 lowpriorityscore=0 malwarescore=0
- priorityscore=1501 mlxscore=0 impostorscore=0 suspectscore=0 phishscore=0
- bulkscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2001150001 definitions=main-2002240082
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 141.146.126.78
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -85,158 +48,172 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Feb 2020 09:43:28 -0000
+X-List-Received-Date: Mon, 24 Feb 2020 11:03:19 -0000
 
-On Fri, Feb 21, 2020 at 04:39:33PM -0500, Peter Jones wrote:
-> Currently the string functions grub_strtol(), grub_strtoul(), and
-> grub_strtoull() don't declare the "end" pointer in such a way as to
-> require the pointer itself or the character array to be immutable to the
-> implementation, nor does the C standard do so in its similar functions,
-> though it does require us not to change any of it.
+On Tue, Feb 18, 2020 at 11:10:07AM -0800, Paul Dagnelie wrote:
+> Hey all, I previously discussed my concept for this patch in my email
+> https://lists.gnu.org/archive/html/grub-devel/2020-01/msg00004.html .
+> I'm pleased to announce that I've gotten it into a working state and
+> it is ready to review.  There are a number of changes here, which I
+> will break down below.
 >
-> The typical declarations of these functions follow this pattern:
+> First, the concept of "special files" is introduced into grub. These
+> are files that are manipulated using different functions from the
+> remainder of the filesystem. A filesystem advertises its support for
+> these files by filling in new entries in the grub_fs struct.
 >
-> long
-> strtol(const char * restrict nptr, char ** restrict endptr, int base);
+> Second, the loadenv command was modified to use the special file
+> functions of the root filesystem if they are detected. If that
+> happens, these functions are used to open, read, and write to the
+> loadenv file instead of the normal grub file functions.  A variable
+> was also added that allows the user to force a file to be used instead
+> of the special files, or vice versa.
 >
-> Much of the reason for this is historic, and a discussion of that
-> follows below, after the explanation of this change.  (GRUB currently
-> does not include the "restrict" qualifiers, and we name the arguments a
-> bit differently.)
->
-> The implementation is semantically required to treat the character array
-> as immutable, but such accidental modifications aren't stopped by the
-> compiler, and the semantics for both the callers and the implementation
-> of these functions are sometimes also helped by adding that requirement.
->
-> This patch changes these declarations to follow this pattern instead:
->
-> long
-> strtol(const char * restrict nptr,
->        const char ** const restrict endptr,
->        int base);
->
-> This means that if any modification to these functions accidentally
-> introduces either an errant modification to the underlying character
-> array, or an accidental assignment to endptr rather than *endptr, the
-> compiler should generate an error.  (The two uses of "restrict" in this
-> case basically mean strtol() isn't allowed to modify the character array
-> by going through *endptr, and endptr isn't allowed to point inside the
-> array.)
->
-> It also means the typical use case changes to:
->
->   char *s = ...;
->   const char *end;
->   long l;
->
->   l = strtol(s, &end, 10);
->
-> Or even:
->
->   const char *p = str;
->   while (p && *p) {
-> 	  long l = strtol(p, &p, 10);
-> 	  ...
->   }
->
-> This fixes 26 places where we discard our attempts at treating the data
-> safely by doing:
->
->   const char *p = str;
->   long l;
->
->   l = strtol(p, (char **)&ptr, 10);
->
-> It also adds 5 places where we do:
->
->   char *p = str;
->   while (p && *p) {
-> 	  long l = strtol(p, (const char ** const)&p, 10);
-> 	  ...
-> 	  /* more calls that need p not to be pointer-to-const */
->   }
->
-> While moderately distasteful, this is a better problem to have.
->
-> With one minor exception, I have tested that all of this compiles
-> without relevant warnings or errors, and that /much/ of it behaves
-> correctly, with gcc 9 using 'gcc -W -Wall -Wextra'.  The one exception
-> is the changes in grub-core/osdep/aros/hostdisk.c , which I have no idea
-> how to build.
->
-> Because the C standard defined type-qualifiers in a way that can be
-> confusing, in the past there's been a slow but fairly regular stream of
-> churn within our patches, which add and remove the const qualifier in many
-> of the users of these functions.  This change should help avoid that in
-> the future, and in order to help ensure this, I've added an explanation
-> in misc.h so that when someone does get a compiler warning about a type
-> error, they have the fix at hand.
->
-> The reason we don't have "const" in these calls in the standard is
-> purely anachronistic: C78 (de facto) did not have type qualifiers in the
-> syntax, and the "const" type qualifier was added for C89 (I think; it
-> may have been later).  strtol() appears to date from 4.3BSD in 1986,
-> which means it could not be added to those functions in the standard
-> without breaking compatibility, which is usually avoided.
->
-> The syntax chosen for type qualifiers is what has led to the churn
-> regarding usage of const, and is especially confusing on string
-> functions due to the lack of a string type.  Quoting from C99, the
-> syntax is:
->
->  declarator:
->   pointer[opt] direct-declarator
->  direct-declarator:
->   identifier
->   ( declarator )
->   direct-declarator [ type-qualifier-list[opt] assignment-expression[opt] ]
->   ...
->   direct-declarator [ type-qualifier-list[opt] * ]
->   ...
->  pointer:
->   * type-qualifier-list[opt]
->   * type-qualifier-list[opt] pointer
->  type-qualifier-list:
->   type-qualifier
->   type-qualifier-list type-qualifier
->  ...
->  type-qualifier:
->   const
->   restrict
->   volatile
->
-> So the examples go like:
->
-> const char foo;			// immutable object
-> const char *foo;		// mutable pointer to object
-> char * const foo;		// immutable pointer to mutable object
-> const char * const foo;		// immutable pointer to immutable object
-> const char const * const foo; 	// XXX extra const keyword in the middle
-> const char * const * const foo; // immutable pointer to immutable
-> 				//   pointer to immutable object
-> const char ** const foo;	// immutable pointer to mutable pointer
-> 				//   to immutable object
->
-> Making const left-associative for * and right-associative for everything
-> else may not have been the best choice ever, but here we are, and the
-> inevitable result is people using trying to use const (as they should!),
-> putting it at the wrong place, fighting with the compiler for a bit, and
-> then either removing it or typecasting something in a bad way.  I won't
-> go into describing restrict, but its syntax has exactly the same issue
-> as with const.
->
-> Anyway, the last example above actually represents the *behavior* that's
-> required of strtol()-like functions, so that's our choice for the "end"
-> pointer.
->
-> Signed-off-by: Peter Jones <pjones@redhat.com>
+> Third, the grub-editenv command was modified to teach it to probe the
+> root filesystem and then check in an array of structures that contain
 
-I went through all the discussions for earlier version and v2 commit
-message. Even though it is not perfect solution I think the benefits
-outweigh the losses. So, Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-If there are no strong technical objections I will push the patch by the
-end of this week.
+Why "root" not "boot"?
+
+> functions that will read and modify the filesystem's special file in
+> userland. These functions are very similar to normal read and write
+> functions, and so don't result in a very different code flow.
+>
+> Finally, the GRUB ZFS logic was modified to have new special_file
+> functions. These functions manipulate the pad2 area of the ZFS label,
+> which was previously unused. It now stores a version number, the raw
+> contents of the grubenv file, and an embedded checksum for integrity
+> purposes. GRUB was taught to read and verify these areas, and also to
+> modify them, computing the embeddded checksum appropriately.  In
+> addition, if GRUB is build with libzfs support, an entry is added to
+> the grub-editenv table that points GRUB to the appropriate libzfs
+> functions, and init and fini functions are built into grub-editenv
+> itself.
+>
+> Future work:
+> * In the ZFS code could store a packed nvlist instead of a raw file,
+> but this would involve further changes to the grub environment file
+> code and was deferred for when it would be more useful and important.
+> * For the special files code, there is only one special file allowed
+> per filesystem, but a specification interface (using either an enum or
+> a set of names) could be added in the future.
+> * Other filesystem support was not built into this change, but
+> extensibility was a primary goal, so adding support for btrfs or other
+> filesystems should be relatively straightforward.
+> * I did not implement the proposed UEFI variable support, but I did
+> develop this with that future in mind, so adding it should be a
+> relatively simple extension of these changes.
+>
+> This patch has been tested on systems with and without ZFS as the boot
+> filesystem, and built with and without ZFS libraries installed. It
+> worked in each case I tried, including with manual corruption applied
+> to the ZFS labels to force GRUB to read from the other label.  This
+> was tested in conjunction with
+> https://github.com/zfsonlinux/zfs/pull/10009 , the ZoL patch that
+> enables ZFS to read from and write to the padding areas we reserved
+> for the data.
+>
+> Let me know if you have any feedback, I'm sure there's some stuff I'm
+> doing wrong or in a non-idiomatic fashion.  In addition, if you'd like
+> this patch divided into multiple smaller patches, I would also be
+> happy to oblige.
+
+Yes, please split the patch into smaller patches. Please do one logical
+change per patch.
+
+I quickly went through the patch and pointed things which I spotted at
+first sight. I will provide more comments when you split the patch into
+separate patches.
+
+Next time please CC following people too: javierm@redhat.com,
+maciej.pijanowski@3mdeb.com and piotr.krol@3mdeb.com.
+
+>   grub-core/commands/loadenv.c | 122 +++++++++++++++++---
+>  grub-core/fs/zfs/zfs.c       | 131 +++++++++++++++++++--
+>  grub-core/kern/file.c        |  74 ++++++++----
+>  grub-core/lib/envblk.c       |   2 +-
+>  include/grub/file.h          |  10 ++
+>  include/grub/fs.h            |  12 +-
+>  include/grub/lib/envblk.h    |   2 +
+>  include/grub/util/install.h  |   3 +
+>  include/grub/util/libzfs.h   |   5 +
+>  include/grub/zfs/vdev_impl.h |  33 +++---
+>  util/editenv.c               |  26 +++--
+>  util/grub-editenv.c          | 267 +++++++++++++++++++++++++++++++++++++++++--
+>  12 files changed, 603 insertions(+), 84 deletions(-)
+>
+> diff --git a/grub-core/commands/loadenv.c b/grub-core/commands/loadenv.c
+> index 3fd664aac..3553c2f94 100644
+> --- a/grub-core/commands/loadenv.c
+> +++ b/grub-core/commands/loadenv.c
+> @@ -79,6 +79,94 @@ open_envblk_file (char *filename,
+>    return file;
+>  }
+>
+> +static grub_file_t
+> +open_envblk_block (grub_fs_t fs, grub_device_t dev, enum grub_file_type type)
+> +{
+> +  if (!fs->fs_special_open)
+> +    return NULL;
+> +  return grub_file_special_open(fs, dev, type);
+
+I think more natural would be...
+
+   if (fs->fs_special_open)
+     return grub_file_special_open (fs, dev, type);
+   else
+     return NULL;
+
+...and it seems to me that "fs_special_open" name is too generic.
+What about "fs_envblk_open" or "fs_ext_data_open" (extra data) or
+something like that? Same for other functions...
+
+> +}
+> +
+> +static grub_file_t
+> +open_envblk (grub_extcmd_context_t ctxt, enum grub_file_type type)
+> +{
+> +  struct grub_arg_list *state = ctxt->state;
+> +  grub_file_t file = NULL;
+> +  grub_device_t device = NULL;
+> +  const char *force;
+> +  grub_fs_t fs = NULL;
+> +  char *filename = (state[0].set) ? state[0].arg : 0;
+
+I think that you can drop parenthesis here. And please use NULL instead of 0.
+
+> +  force = grub_env_get ("grubenv_force");
+
+"grubenv_src" instead of "grubenv_force"?
+
+[...]
+
+> diff --git a/include/grub/fs.h b/include/grub/fs.h
+> index 302e48d4b..99a1bf71e 100644
+> --- a/include/grub/fs.h
+> +++ b/include/grub/fs.h
+> @@ -65,7 +65,7 @@ struct grub_fs
+>    grub_err_t (*fs_open) (struct grub_file *file, const char *name);
+>
+>    /* Read LEN bytes data from FILE into BUF.  */
+> -  grub_ssize_t (*fs_read) (struct grub_file *file, char *buf, grub_size_t len);
+> +  grub_ssize_t (*fs_read) (struct grub_file *file, char *buf, grub_size_t len);
+>
+>    /* Close the file FILE.  */
+>    grub_err_t (*fs_close) (struct grub_file *file);
+> @@ -96,6 +96,16 @@ struct grub_fs
+>    /* Whether blocklist installs have a chance to work.  */
+>    int blocklist_install;
+>  #endif
+> +
+> +  /* The special file functions are defined on filesystems that need to
+> +     handle grub-writable files in a special way. This is most commonly the
+> +     case for CoW filesystems like btrfs and ZFS.  The normal read and close
+> +     functions should detect that they are being called on a special file and
+> +     act appropriately.  */
+
+This comment is incorrectly formatted. Please read this [1].
 
 Daniel
+
+[1] https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Comments
 
