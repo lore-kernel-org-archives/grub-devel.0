@@ -1,38 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j6BWC-0004Ag-6U
-	for mharc-grub-devel@gnu.org; Mon, 24 Feb 2020 06:03:20 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48795)
+	id 1j6Bfk-0007Gv-Ur
+	for mharc-grub-devel@gnu.org; Mon, 24 Feb 2020 06:13:13 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50134)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1j6BW7-00045r-Hv
- for Grub-devel@gnu.org; Mon, 24 Feb 2020 06:03:19 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1j6Bfg-0007G2-Ra
+ for Grub-devel@gnu.org; Mon, 24 Feb 2020 06:13:10 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1j6BW3-0005DR-Sy
- for Grub-devel@gnu.org; Mon, 24 Feb 2020 06:03:15 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:32962)
+ (envelope-from <dkiper@net-space.pl>) id 1j6Bff-0006xE-4v
+ for Grub-devel@gnu.org; Mon, 24 Feb 2020 06:13:08 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:32981)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1j6BW3-0005C7-DJ
- for Grub-devel@gnu.org; Mon, 24 Feb 2020 06:03:11 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:38810 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1j6Bfe-0006tK-Ko
+ for Grub-devel@gnu.org; Mon, 24 Feb 2020 06:13:07 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:38820 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S371328AbgBXLCu (ORCPT <rfc822;Grub-devel@gnu.org>);
- Mon, 24 Feb 2020 12:02:50 +0100
+ id S83163AbgBXLMk (ORCPT <rfc822;Grub-devel@gnu.org>);
+ Mon, 24 Feb 2020 12:12:40 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 24 Feb 2020 12:02:47 +0100
+Date: Mon, 24 Feb 2020 12:12:37 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Paul Dagnelie <pcd@delphix.com>
-Cc: Grub-devel@gnu.org, Matthew Ahrens <mahrens@delphix.com>,
- Brian Behlendorf <behlendorf1@llnl.gov>,
- George Wilson <george.wilson@delphix.com>,
- Sebastien Roy <sebastien.roy@delphix.com>, javierm@redhat.com,
- maciej.pijanowski@3mdeb.com, piotr.krol@3mdeb.com
-Subject: Re: [PATCH] ZFS/other CoW FS save_env support
-Message-ID: <20200224110247.nxmpvzzsv66ggnqc@tomti.i.net-space.pl>
-References: <CAJ-UWOfwYDB458WdvqEaFqyWt7v7eaSqJ5z58S8VOb9N7=AerA@mail.gmail.com>
+To: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+Cc: Grub-devel@gnu.org, John Lane <john@lane.uk.net>, ps@pks.im
+Subject: Re: [PATCH 1/2] Cryptomount support LUKS detached header
+Message-ID: <20200224111237.jqtefw7ms2ldpw66@tomti.i.net-space.pl>
+References: <20200221210349.22490-1-GNUtoo@cyberdimension.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAJ-UWOfwYDB458WdvqEaFqyWt7v7eaSqJ5z58S8VOb9N7=AerA@mail.gmail.com>
+In-Reply-To: <20200221210349.22490-1-GNUtoo@cyberdimension.org>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -48,172 +44,276 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Feb 2020 11:03:19 -0000
+X-List-Received-Date: Mon, 24 Feb 2020 11:13:10 -0000
 
-On Tue, Feb 18, 2020 at 11:10:07AM -0800, Paul Dagnelie wrote:
-> Hey all, I previously discussed my concept for this patch in my email
-> https://lists.gnu.org/archive/html/grub-devel/2020-01/msg00004.html .
-> I'm pleased to announce that I've gotten it into a working state and
-> it is ready to review.  There are a number of changes here, which I
-> will break down below.
->
-> First, the concept of "special files" is introduced into grub. These
-> are files that are manipulated using different functions from the
-> remainder of the filesystem. A filesystem advertises its support for
-> these files by filling in new entries in the grub_fs struct.
->
-> Second, the loadenv command was modified to use the special file
-> functions of the root filesystem if they are detected. If that
-> happens, these functions are used to open, read, and write to the
-> loadenv file instead of the normal grub file functions.  A variable
-> was also added that allows the user to force a file to be used instead
-> of the special files, or vice versa.
->
-> Third, the grub-editenv command was modified to teach it to probe the
-> root filesystem and then check in an array of structures that contain
+Adding Patrick...
 
-Why "root" not "boot"?
+On Fri, Feb 21, 2020 at 10:03:48PM +0100, Denis 'GNUtoo' Carikli wrote:
+> From: John Lane <john@lane.uk.net>
 
-> functions that will read and modify the filesystem's special file in
-> userland. These functions are very similar to normal read and write
-> functions, and so don't result in a very different code flow.
->
-> Finally, the GRUB ZFS logic was modified to have new special_file
-> functions. These functions manipulate the pad2 area of the ZFS label,
-> which was previously unused. It now stores a version number, the raw
-> contents of the grubenv file, and an embedded checksum for integrity
-> purposes. GRUB was taught to read and verify these areas, and also to
-> modify them, computing the embeddded checksum appropriately.  In
-> addition, if GRUB is build with libzfs support, an entry is added to
-> the grub-editenv table that points GRUB to the appropriate libzfs
-> functions, and init and fini functions are built into grub-editenv
-> itself.
->
-> Future work:
-> * In the ZFS code could store a packed nvlist instead of a raw file,
-> but this would involve further changes to the grub environment file
-> code and was deferred for when it would be more useful and important.
-> * For the special files code, there is only one special file allowed
-> per filesystem, but a specification interface (using either an enum or
-> a set of names) could be added in the future.
-> * Other filesystem support was not built into this change, but
-> extensibility was a primary goal, so adding support for btrfs or other
-> filesystems should be relatively straightforward.
-> * I did not implement the proposed UEFI variable support, but I did
-> develop this with that future in mind, so adding it should be a
-> relatively simple extension of these changes.
->
-> This patch has been tested on systems with and without ZFS as the boot
-> filesystem, and built with and without ZFS libraries installed. It
-> worked in each case I tried, including with manual corruption applied
-> to the ZFS labels to force GRUB to read from the other label.  This
-> was tested in conjunction with
-> https://github.com/zfsonlinux/zfs/pull/10009 , the ZoL patch that
-> enables ZFS to read from and write to the padding areas we reserved
-> for the data.
->
-> Let me know if you have any feedback, I'm sure there's some stuff I'm
-> doing wrong or in a non-idiomatic fashion.  In addition, if you'd like
-> this patch divided into multiple smaller patches, I would also be
-> happy to oblige.
+Both patches require explanation what they do and more importantly why
+they are needed... And it would be nice to have cover letter.
 
-Yes, please split the patch into smaller patches. Please do one logical
-change per patch.
-
-I quickly went through the patch and pointed things which I spotted at
-first sight. I will provide more comments when you split the patch into
-separate patches.
-
-Next time please CC following people too: javierm@redhat.com,
-maciej.pijanowski@3mdeb.com and piotr.krol@3mdeb.com.
-
->   grub-core/commands/loadenv.c | 122 +++++++++++++++++---
->  grub-core/fs/zfs/zfs.c       | 131 +++++++++++++++++++--
->  grub-core/kern/file.c        |  74 ++++++++----
->  grub-core/lib/envblk.c       |   2 +-
->  include/grub/file.h          |  10 ++
->  include/grub/fs.h            |  12 +-
->  include/grub/lib/envblk.h    |   2 +
->  include/grub/util/install.h  |   3 +
->  include/grub/util/libzfs.h   |   5 +
->  include/grub/zfs/vdev_impl.h |  33 +++---
->  util/editenv.c               |  26 +++--
->  util/grub-editenv.c          | 267 +++++++++++++++++++++++++++++++++++++++++--
->  12 files changed, 603 insertions(+), 84 deletions(-)
->
-> diff --git a/grub-core/commands/loadenv.c b/grub-core/commands/loadenv.c
-> index 3fd664aac..3553c2f94 100644
-> --- a/grub-core/commands/loadenv.c
-> +++ b/grub-core/commands/loadenv.c
-> @@ -79,6 +79,94 @@ open_envblk_file (char *filename,
->    return file;
->  }
->
-> +static grub_file_t
-> +open_envblk_block (grub_fs_t fs, grub_device_t dev, enum grub_file_type type)
-> +{
-> +  if (!fs->fs_special_open)
-> +    return NULL;
-> +  return grub_file_special_open(fs, dev, type);
-
-I think more natural would be...
-
-   if (fs->fs_special_open)
-     return grub_file_special_open (fs, dev, type);
-   else
-     return NULL;
-
-...and it seems to me that "fs_special_open" name is too generic.
-What about "fs_envblk_open" or "fs_ext_data_open" (extra data) or
-something like that? Same for other functions...
-
-> +}
-> +
-> +static grub_file_t
-> +open_envblk (grub_extcmd_context_t ctxt, enum grub_file_type type)
-> +{
-> +  struct grub_arg_list *state = ctxt->state;
-> +  grub_file_t file = NULL;
-> +  grub_device_t device = NULL;
-> +  const char *force;
-> +  grub_fs_t fs = NULL;
-> +  char *filename = (state[0].set) ? state[0].arg : 0;
-
-I think that you can drop parenthesis here. And please use NULL instead of 0.
-
-> +  force = grub_env_get ("grubenv_force");
-
-"grubenv_src" instead of "grubenv_force"?
-
-[...]
-
-> diff --git a/include/grub/fs.h b/include/grub/fs.h
-> index 302e48d4b..99a1bf71e 100644
-> --- a/include/grub/fs.h
-> +++ b/include/grub/fs.h
-> @@ -65,7 +65,7 @@ struct grub_fs
->    grub_err_t (*fs_open) (struct grub_file *file, const char *name);
->
->    /* Read LEN bytes data from FILE into BUF.  */
-> -  grub_ssize_t (*fs_read) (struct grub_file *file, char *buf, grub_size_t len);
-> +  grub_ssize_t (*fs_read) (struct grub_file *file, char *buf, grub_size_t len);
->
->    /* Close the file FILE.  */
->    grub_err_t (*fs_close) (struct grub_file *file);
-> @@ -96,6 +96,16 @@ struct grub_fs
->    /* Whether blocklist installs have a chance to work.  */
->    int blocklist_install;
->  #endif
-> +
-> +  /* The special file functions are defined on filesystems that need to
-> +     handle grub-writable files in a special way. This is most commonly the
-> +     case for CoW filesystems like btrfs and ZFS.  The normal read and close
-> +     functions should detect that they are being called on a special file and
-> +     act appropriately.  */
-
-This comment is incorrectly formatted. Please read this [1].
+...and please CC Patrick next time...
 
 Daniel
 
-[1] https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Comments
+> Signed-off-by: John Lane <john@lane.uk.net>
+> GNUtoo@cyberdimension.org: rebase
+> Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+> ---
+>  grub-core/disk/cryptodisk.c | 22 ++++++++++++++----
+>  grub-core/disk/geli.c       |  7 ++++--
+>  grub-core/disk/luks.c       | 45 ++++++++++++++++++++++++++++++-------
+>  include/grub/cryptodisk.h   |  5 +++--
+>  include/grub/file.h         |  2 ++
+>  5 files changed, 65 insertions(+), 16 deletions(-)
+>
+> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> index 1897acc4b..6d4befc6f 100644
+> --- a/grub-core/disk/cryptodisk.c
+> +++ b/grub-core/disk/cryptodisk.c
+> @@ -41,6 +41,7 @@ static const struct grub_arg_option options[] =
+>      /* TRANSLATORS: It's still restricted to cryptodisks only.  */
+>      {"all", 'a', 0, N_("Mount all."), 0, 0},
+>      {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
+> +    {"header", 'H', 0, N_("Read LUKS header from file"), 0, ARG_TYPE_STRING},
+>      {0, 0, 0, 0, 0, 0}
+>    };
+>
+> @@ -970,6 +971,7 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
+>
+>  static int check_boot, have_it;
+>  static char *search_uuid;
+> +static grub_file_t hdr;
+>
+>  static void
+>  cryptodisk_close (grub_cryptodisk_t dev)
+> @@ -994,13 +996,13 @@ grub_cryptodisk_scan_device_real (const char *name, grub_disk_t source)
+>
+>    FOR_CRYPTODISK_DEVS (cr)
+>    {
+> -    dev = cr->scan (source, search_uuid, check_boot);
+> +    dev = cr->scan (source, search_uuid, check_boot, hdr);
+>      if (grub_errno)
+>        return grub_errno;
+>      if (!dev)
+>        continue;
+>
+> -    err = cr->recover_key (source, dev);
+> +    err = cr->recover_key (source, dev, hdr);
+>      if (err)
+>      {
+>        cryptodisk_close (dev);
+> @@ -1041,7 +1043,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev, const char *cheat)
+>
+>    FOR_CRYPTODISK_DEVS (cr)
+>    {
+> -    dev = cr->scan (source, search_uuid, check_boot);
+> +    dev = cr->scan (source, search_uuid, check_boot,0);
+>      if (grub_errno)
+>        return grub_errno;
+>      if (!dev)
+> @@ -1095,6 +1097,18 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+>    if (argc < 1 && !state[1].set && !state[2].set)
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "device name required");
+>
+> +  if (state[3].set) /* LUKS detached header */
+> +    {
+> +      if (state[0].set) /* Cannot use UUID lookup with detached header */
+> +        return GRUB_ERR_BAD_ARGUMENT;
+> +
+> +      hdr = grub_file_open (state[3].arg, GRUB_FILE_TYPE_LUKS_DETACHED_HEADER);
+> +      if (!hdr)
+> +        return grub_errno;
+> +    }
+> +  else
+> +    hdr = NULL;
+> +
+>    have_it = 0;
+>    if (state[0].set)
+>      {
+> @@ -1302,7 +1316,7 @@ GRUB_MOD_INIT (cryptodisk)
+>  {
+>    grub_disk_dev_register (&grub_cryptodisk_dev);
+>    cmd = grub_register_extcmd ("cryptomount", grub_cmd_cryptomount, 0,
+> -			      N_("SOURCE|-u UUID|-a|-b"),
+> +			      N_("SOURCE|-u UUID|-a|-b|-H file"),
+>  			      N_("Mount a crypto device."), options);
+>    grub_procfs_register ("luks_script", &luks_script);
+>  }
+> diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
+> index e9d23299a..f4394eb42 100644
+> --- a/grub-core/disk/geli.c
+> +++ b/grub-core/disk/geli.c
+> @@ -52,6 +52,7 @@
+>  #include <grub/dl.h>
+>  #include <grub/err.h>
+>  #include <grub/disk.h>
+> +#include <grub/file.h>
+>  #include <grub/crypto.h>
+>  #include <grub/partition.h>
+>  #include <grub/i18n.h>
+> @@ -243,7 +244,8 @@ grub_util_get_geli_uuid (const char *dev)
+>
+>  static grub_cryptodisk_t
+>  configure_ciphers (grub_disk_t disk, const char *check_uuid,
+> -		   int boot_only)
+> +		   int boot_only,
+> +		   grub_file_t hdr __attribute__ ((unused)) )
+>  {
+>    grub_cryptodisk_t newdev;
+>    struct grub_geli_phdr header;
+> @@ -398,7 +400,8 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+>  }
+>
+>  static grub_err_t
+> -recover_key (grub_disk_t source, grub_cryptodisk_t dev)
+> +recover_key (grub_disk_t source, grub_cryptodisk_t dev,
+> +	     grub_file_t hdr __attribute__ ((unused)) )
+>  {
+>    grub_size_t keysize;
+>    grub_uint8_t digest[GRUB_CRYPTO_MAX_MDLEN];
+> diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
+> index 410cd6f84..950e89237 100644
+> --- a/grub-core/disk/luks.c
+> +++ b/grub-core/disk/luks.c
+> @@ -23,6 +23,7 @@
+>  #include <grub/dl.h>
+>  #include <grub/err.h>
+>  #include <grub/disk.h>
+> +#include <grub/file.h>
+>  #include <grub/crypto.h>
+>  #include <grub/partition.h>
+>  #include <grub/i18n.h>
+> @@ -66,7 +67,7 @@ gcry_err_code_t AF_merge (const gcry_md_spec_t * hash, grub_uint8_t * src,
+>
+>  static grub_cryptodisk_t
+>  configure_ciphers (grub_disk_t disk, const char *check_uuid,
+> -		   int check_boot)
+> +		   int check_boot, grub_file_t hdr)
+>  {
+>    grub_cryptodisk_t newdev;
+>    const char *iptr;
+> @@ -78,11 +79,21 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+>    char hashspec[sizeof (header.hashSpec) + 1];
+>    grub_err_t err;
+>
+> +  err = GRUB_ERR_NONE;
+> +
+>    if (check_boot)
+>      return NULL;
+>
+>    /* Read the LUKS header.  */
+> -  err = grub_disk_read (disk, 0, 0, sizeof (header), &header);
+> +  if (hdr)
+> +  {
+> +    grub_file_seek (hdr, 0);
+> +    if (grub_file_read (hdr, &header, sizeof (header)) != sizeof (header))
+> +        err = GRUB_ERR_READ_ERROR;
+> +  }
+> +  else
+> +    err = grub_disk_read (disk, 0, 0, sizeof (header), &header);
+> +
+>    if (err)
+>      {
+>        if (err == GRUB_ERR_OUT_OF_RANGE)
+> @@ -146,12 +157,14 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+>      }
+>
+>    COMPILE_TIME_ASSERT (sizeof (newdev->uuid) >= sizeof (uuid));
+> +
+>    return newdev;
+>  }
+>
+>  static grub_err_t
+>  luks_recover_key (grub_disk_t source,
+> -		  grub_cryptodisk_t dev)
+> +		  grub_cryptodisk_t dev,
+> +	          grub_file_t hdr)
+>  {
+>    struct grub_luks_phdr header;
+>    grub_size_t keysize;
+> @@ -163,8 +176,19 @@ luks_recover_key (grub_disk_t source,
+>    grub_err_t err;
+>    grub_size_t max_stripes = 1;
+>    char *tmp;
+> +  grub_uint32_t sector;
+> +
+> +  err = GRUB_ERR_NONE;
+> +
+> +  if (hdr)
+> +  {
+> +    grub_file_seek (hdr, 0);
+> +    if (grub_file_read (hdr, &header, sizeof (header)) != sizeof (header))
+> +        err = GRUB_ERR_READ_ERROR;
+> +  }
+> +  else
+> +    err = grub_disk_read (source, 0, 0, sizeof (header), &header);
+>
+> -  err = grub_disk_read (source, 0, 0, sizeof (header), &header);
+>    if (err)
+>      return err;
+>
+> @@ -233,13 +257,18 @@ luks_recover_key (grub_disk_t source,
+>  	  return grub_crypto_gcry_error (gcry_err);
+>  	}
+>
+> +      sector = grub_be_to_cpu32 (header.keyblock[i].keyMaterialOffset);
+>        length = (keysize * grub_be_to_cpu32 (header.keyblock[i].stripes));
+>
+>        /* Read and decrypt the key material from the disk.  */
+> -      err = grub_disk_read (source,
+> -			    grub_be_to_cpu32 (header.keyblock
+> -					      [i].keyMaterialOffset), 0,
+> -			    length, split_key);
+> +      if (hdr)
+> +        {
+> +	  grub_file_seek (hdr, sector * 512);
+> +          if (grub_file_read (hdr, split_key, length) != (grub_ssize_t)length)
+> +            err = GRUB_ERR_READ_ERROR;
+> +        }
+> +      else
+> +        err = grub_disk_read (source, sector, 0, length, split_key);
+>        if (err)
+>  	{
+>  	  grub_free (split_key);
+> diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+> index e1b21e785..ccbe7ce93 100644
+> --- a/include/grub/cryptodisk.h
+> +++ b/include/grub/cryptodisk.h
+> @@ -20,6 +20,7 @@
+>  #define GRUB_CRYPTODISK_HEADER	1
+>
+>  #include <grub/disk.h>
+> +#include <grub/file.h>
+>  #include <grub/crypto.h>
+>  #include <grub/list.h>
+>  #ifdef GRUB_UTIL
+> @@ -107,8 +108,8 @@ struct grub_cryptodisk_dev
+>    struct grub_cryptodisk_dev **prev;
+>
+>    grub_cryptodisk_t (*scan) (grub_disk_t disk, const char *check_uuid,
+> -			     int boot_only);
+> -  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev);
+> +			     int boot_only, grub_file_t hdr);
+> +  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev, grub_file_t hdr);
+>  };
+>  typedef struct grub_cryptodisk_dev *grub_cryptodisk_dev_t;
+>
+> diff --git a/include/grub/file.h b/include/grub/file.h
+> index 31567483c..49428bf8d 100644
+> --- a/include/grub/file.h
+> +++ b/include/grub/file.h
+> @@ -90,6 +90,8 @@ enum grub_file_type
+>      GRUB_FILE_TYPE_FONT,
+>      /* File holding encryption key for encrypted ZFS.  */
+>      GRUB_FILE_TYPE_ZFS_ENCRYPTION_KEY,
+> +    /* LUKS detached (separated) metadata header */
+> +    GRUB_FILE_TYPE_LUKS_DETACHED_HEADER,
+>      /* File we open n grub-fstest.  */
+>      GRUB_FILE_TYPE_FSTEST,
+>      /* File we open n grub-mount.  */
+> --
+> 2.25.1
 
