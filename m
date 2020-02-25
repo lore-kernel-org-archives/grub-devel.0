@@ -1,47 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j6frN-0000Ji-Rb
-	for mharc-grub-devel@gnu.org; Tue, 25 Feb 2020 14:27:13 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41520)
+	id 1j6frT-0000OE-1F
+	for mharc-grub-devel@gnu.org; Tue, 25 Feb 2020 14:27:19 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41793)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <paul.dagnelie@delphix.com>) id 1j6frK-0000Hi-Bx
- for Grub-devel@gnu.org; Tue, 25 Feb 2020 14:27:11 -0500
+ (envelope-from <paul.dagnelie@delphix.com>) id 1j6frO-0000L8-Kn
+ for Grub-devel@gnu.org; Tue, 25 Feb 2020 14:27:17 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <paul.dagnelie@delphix.com>) id 1j6frI-00053U-MR
- for Grub-devel@gnu.org; Tue, 25 Feb 2020 14:27:10 -0500
-Received: from mail-vs1-xe42.google.com ([2607:f8b0:4864:20::e42]:43576)
+ (envelope-from <paul.dagnelie@delphix.com>) id 1j6frN-0005CI-1f
+ for Grub-devel@gnu.org; Tue, 25 Feb 2020 14:27:14 -0500
+Received: from mail-vs1-xe43.google.com ([2607:f8b0:4864:20::e43]:46691)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
  (Exim 4.71) (envelope-from <paul.dagnelie@delphix.com>)
- id 1j6frI-000524-H5
- for Grub-devel@gnu.org; Tue, 25 Feb 2020 14:27:08 -0500
-Received: by mail-vs1-xe42.google.com with SMTP id 7so192265vsr.10
- for <Grub-devel@gnu.org>; Tue, 25 Feb 2020 11:27:08 -0800 (PST)
+ id 1j6frM-00059x-Sf
+ for Grub-devel@gnu.org; Tue, 25 Feb 2020 14:27:12 -0500
+Received: by mail-vs1-xe43.google.com with SMTP id t12so179707vso.13
+ for <Grub-devel@gnu.org>; Tue, 25 Feb 2020 11:27:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delphix.com; s=google;
  h=mime-version:from:date:message-id:subject:to:cc;
- bh=Ic4cn3+S5y3NzsJaAKTtuofUCW9ZeRmNCB5Np7swg+c=;
- b=eMPbCzPxmeM+buslL4Bs/aRa7sFKOd0rwLg3DVkrexOZoFbPVGB/uATxxJbfQbGe22
- TNqh1//0XjVtEiAndiAJ2q26zBo1aqRSBsQs2wALDdGTg9y9dC/0h0lALaC2JRhDsv2o
- GeeNLt5OngBkPzlGKFQ/lUV9Rg3cnUa3hteFs=
+ bh=F5MaGEkRjG0TbeFQG4ghnpZtFy+97Q9nE9CBj2c5Rhc=;
+ b=IhRl7trezfgKAvt46ur4K5q5ZrmLdXfkmJO1ZRn8YzA4pWgHzkTjcb7cYggeZYjpYr
+ cRoxRGzVGbNK8wHu6aQPxBCz1K9ibXddWZH9a9ss72mfetzY3wNa1tfkBzToZAwARiUX
+ 6RNrqOk9OrkyOzmIupMhd+hxcvSLo7xiQHBJI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:mime-version:from:date:message-id:subject:to:cc;
- bh=Ic4cn3+S5y3NzsJaAKTtuofUCW9ZeRmNCB5Np7swg+c=;
- b=XMAAJgXouKfB4jratcSKJuHuq386VcRFigYkTizp1YhKxipqlnWVqh19Ci3qVzzxFN
- 0WTJy6zzv8RG2U9gBYNnECDx6iw9IcX4wvqFeUwgcilYAGvSmUGl488/6srQACUtz9tx
- MjGiIr3l90qeX9S0hpyOCvy85PkxczkBVknkXyET/+gsNZzk+IQES+b/wKwpWX9jxmik
- Sd3Qe6QM2M5TBB+odNGv/IpKyAoVB/oyOCN7Mr6HXON/vPHE59FH0fEjPSaBjiiFIkXa
- NUlt2AKHfe165o23KPl1nsU8fAr0dy4ChaMqF3hhLNQ/nIE/asduzvL5IFJTRZ4hR4JM
- QVRg==
-X-Gm-Message-State: APjAAAV7Ane7BZqf5c/EdrjSr2t4ktGJoGL6ttd5QVGsf49X6VufjTmn
- zb2X7AM9JROwTQIK5kTl9a4oaQhUAiIV+GVv7XNbTBf+BZw=
-X-Google-Smtp-Source: APXvYqzkisUE9CleJj4jwu0XaY1lp8OAQd0iWXxHK2xiT8UaXrbCZN383Xi6Tg6W2uhmriWHlAz96LS+NLwR7lZvenE=
-X-Received: by 2002:a05:6102:402:: with SMTP id
- d2mr649694vsq.146.1582658827528; 
- Tue, 25 Feb 2020 11:27:07 -0800 (PST)
+ bh=F5MaGEkRjG0TbeFQG4ghnpZtFy+97Q9nE9CBj2c5Rhc=;
+ b=RcPw9YQcC8bg36Zd2bKDQwG7uZGTw8YtLX+EYvMGUmY1JJUFglhZOvOB1yzDd2J7H1
+ onGDsMsA2slC4rHvVaR+PMiB4EuMEVBuCvPbqruGl+ov6DfgCosG8yXzOUrsDivw7PZe
+ WLvjQrQkY7jZwh3qxD6CKs1j3LpjD+iSJ4tt/roZxY8zgPdbOigFxCGGhKCLADxuEv3Q
+ Phwg2P7rIurxfFIKzSMlUDtWGsNe3bArYsTECiZm1kpLL24Lic8DvUhTLKLLGFzc8CEv
+ zZrf9bJT6DiJM77q4KF0xziiBRFznzsmHRnPxFSDOYQz/+lcvArrboR94N8Pjmhrjcu1
+ pntA==
+X-Gm-Message-State: APjAAAVHbSiYnphEJ6nNZ4qRzhz55FT0YdxQVcm+6B7ZWs3BBFseLcFL
+ B5aM9X0o7XiWwPpf7Qrj0VxLn23ZGIrTSvz7BYzB3nLzvpPiAQ==
+X-Google-Smtp-Source: APXvYqxhKyLJQdjxgP5uTa0m4Ah3q3EhixA0aiwKQLfyC3kaAGg+/dY7ROmeknMGC2jMt7gazPikC+yAPZl0YlljEh4=
+X-Received: by 2002:a67:89c4:: with SMTP id l187mr543264vsd.31.1582658830880; 
+ Tue, 25 Feb 2020 11:27:10 -0800 (PST)
 MIME-Version: 1.0
 From: Paul Dagnelie <pcd@delphix.com>
-Date: Tue, 25 Feb 2020 11:26:41 -0800
-Message-ID: <CAJ-UWOf6vFXcUY---gZwWrWsmV9+w+aV+85sNeeh7gHYbY-QWw@mail.gmail.com>
-Subject: [PATCH 2/4] Add envblk reading/writing functionality to GRUB
+Date: Tue, 25 Feb 2020 11:26:45 -0800
+Message-ID: <CAJ-UWOdrXSaYazUO_3rUgcte1u5+Lm2Qafv_0DhGT=0gxfNq9Q@mail.gmail.com>
+Subject: [PATCH 3/4] Add ZFS envblock functions
 To: Grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, Brian Behlendorf <behlendorf1@llnl.gov>,
  Matthew Ahrens <mahrens@delphix.com>, George Wilson <george.wilson@delphix.com>,
@@ -50,7 +49,7 @@ Cc: Daniel Kiper <dkiper@net-space.pl>, Brian Behlendorf <behlendorf1@llnl.gov>,
 Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2607:f8b0:4864:20::e42
+X-Received-From: 2607:f8b0:4864:20::e43
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -62,295 +61,305 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Feb 2020 19:27:12 -0000
+X-List-Received-Date: Tue, 25 Feb 2020 19:27:17 -0000
 
-We leverage the grub envblk file and fs functions to read from and
-write to the envblk. We also tweak the editenv code by factoring out
-the logic that creates the buffer with the envblk contents so it can
-be reused.
+This patch adds a ZFS implementation of the new envblock functions,
+storing the data for the envblock in the second padding area of the
+label. This data is protected by an embedded checksum and is stored
+redundantly, so even though it is not part of the block tree it
+provides reasonable reliability.
 
-We also add the grubenv_src variable, which can be used to force grub
-to load the grubenv file from a file or from the envblk even if it
-would not automatically choose to do so.
-
-commit d9e66e27592ad83f4a90d0e231a9ffc679617cae
+commit 0f108fee27917afd72d834620db8f8b1e7ca1699
 Author:     Paul Dagnelie <pcd@delphix.com>
-AuthorDate: Mon Feb 24 13:40:55 2020 -0800
+AuthorDate: Mon Feb 24 14:29:35 2020 -0800
 Commit:     Paul Dagnelie <pcd@delphix.com>
-CommitDate: Tue Feb 25 10:08:07 2020 -0800
+CommitDate: Tue Feb 25 10:08:08 2020 -0800
 
-    Use envblk file and fs functions to implement reading the grubenv
-file from special FS regions
+    Add ZFS envblock functions
 ---
- grub-core/commands/loadenv.c | 122 +++++++++++++++++++++++++++++++++++++------
- include/grub/lib/envblk.h    |   2 +
- include/grub/util/install.h  |   3 ++
- util/editenv.c               |  26 +++++----
- 4 files changed, 129 insertions(+), 24 deletions(-)
+ grub-core/fs/zfs/zfs.c       | 129 +++++++++++++++++++++++++++++++++++++++----
+ include/grub/zfs/vdev_impl.h |  33 ++++++-----
+ 2 files changed, 134 insertions(+), 28 deletions(-)
 
-diff --git a/grub-core/commands/loadenv.c b/grub-core/commands/loadenv.c
-index 3fd664aac..0f20543a3 100644
---- a/grub-core/commands/loadenv.c
-+++ b/grub-core/commands/loadenv.c
-@@ -79,6 +79,94 @@ open_envblk_file (char *filename,
-   return file;
- }
+diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
+index 2f72e42bf..1ee9dd56b 100644
+--- a/grub-core/fs/zfs/zfs.c
++++ b/grub-core/fs/zfs/zfs.c
+@@ -30,6 +30,7 @@
+  *
+  */
 
-+static grub_file_t
-+open_envblk_block (grub_fs_t fs, grub_device_t dev, enum grub_file_type type)
-+{
-+  if (!fs->fs_envblk_open)
-+    return NULL;
-+  return grub_file_envblk_open(fs, dev, type);
-+}
-+
-+static grub_file_t
-+open_envblk (grub_extcmd_context_t ctxt, enum grub_file_type type)
-+{
-+  struct grub_arg_list *state = ctxt->state;
-+  grub_file_t file = NULL;
-+  grub_device_t device = NULL;
-+  const char *source;
-+  grub_fs_t fs = NULL;
-+  char *filename = state[0].set ? state[0].arg : NULL;
-+
-+  source = grub_env_get ("grubenv_src");
-+  if (! source || ! grub_strcmp (source, GRUB_ENVBLK_SRCBLK))
-+    {
-+      grub_dprintf ("loadenv", "checking for envblk\n");
-+      char *device_name;
-+      const char *prefix;
-+
-+      prefix = grub_env_get ("prefix");
-+      if (! prefix)
-+        {
-+          grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("variable `%s'
-isn't set"), "prefix");
-+          return NULL;
-+        }
-+
-+      device_name = grub_file_get_device_name (prefix);
-+      if (grub_errno)
-+    return NULL;
-+
-+      device = grub_device_open (device_name);
-+      if (! device)
-+    return NULL;
-+
-+      fs = grub_fs_probe (device);
-+      if (! fs) {
-+        grub_device_close (device);
-+    return NULL;
-+      }
-+
-+      /* We have to reopen the device here because it will be closed
-in grub_fs_probe. */
-+      device = grub_device_open (device_name);
-+      grub_free (device_name);
-+      if (! device)
-+    return NULL;
-+
-+    }
-+  if (! source)
-+    {
-+      if (fs->fs_envblk_open)
-+    {
-+      source = GRUB_ENVBLK_SRCBLK;
-+      grub_dprintf ("loadenv", "envblk support detected\n");
-+    }
-+      else
-+    {
-+      source = GRUB_ENVBLK_SRCFILE;
-+      grub_dprintf ("loadenv", "envblk support not detected\n");
-+    }
-+    }
-+
-+  if (! grub_strcmp (source, GRUB_ENVBLK_SRCFILE))
-+    {
-+      if (device)
-+        grub_device_close (device);
-+      file = open_envblk_file (filename, type);
-+
-+      if (! file)
-+    return NULL;
-+    }
-+  else if (! grub_strcmp (source, GRUB_ENVBLK_SRCBLK))
-+    {
-+      file = open_envblk_block (fs, device, type);
-+      if (! file)
-+    {
-+      grub_device_close (device);
-+      return NULL;
-+    }
-+    }
-+  return file;
-+}
-+
- static grub_envblk_t
- read_envblk_file (grub_file_t file)
++#include <stddef.h>
+ #include <grub/err.h>
+ #include <grub/file.h>
+ #include <grub/mm.h>
+@@ -1146,7 +1147,6 @@ scan_disk (grub_device_t dev, struct grub_zfs_data *data,
  {
-@@ -165,11 +253,10 @@ grub_cmd_load_env (grub_extcmd_context_t ctxt,
-int argc, char **args)
-   whitelist.len = argc;
-   whitelist.list = args;
-
--  /* state[0] is the -f flag; state[1] is the --skip-sig flag */
--  file = open_envblk_file ((state[0].set) ? state[0].arg : 0,
--               GRUB_FILE_TYPE_LOADENV
--               | (state[1].set
--                  ? GRUB_FILE_TYPE_SKIP_SIGNATURE : GRUB_FILE_TYPE_NONE));
-+  file = open_envblk (ctxt, GRUB_FILE_TYPE_LOADENV
-+                            | (state[1].set
-+                   ? GRUB_FILE_TYPE_SKIP_SIGNATURE :
-+                   GRUB_FILE_TYPE_NONE));
-   if (! file)
+   int label = 0;
+   uberblock_phys_t *ub_array, *ubbest = NULL;
+-  vdev_boot_header_t *bh;
+   grub_err_t err;
+   int vdevnum;
+   struct grub_zfs_device_desc desc;
+@@ -1155,13 +1155,6 @@ scan_disk (grub_device_t dev, struct grub_zfs_data *data,
+   if (!ub_array)
      return grub_errno;
 
-@@ -204,10 +291,9 @@ grub_cmd_list_env (grub_extcmd_context_t ctxt,
-   grub_file_t file;
-   grub_envblk_t envblk;
+-  bh = grub_malloc (VDEV_BOOT_HEADER_SIZE);
+-  if (!bh)
+-    {
+-      grub_free (ub_array);
+-      return grub_errno;
+-    }
+-
+   vdevnum = VDEV_LABELS;
 
--  file = open_envblk_file ((state[0].set) ? state[0].arg : 0,
--               GRUB_FILE_TYPE_LOADENV
--               | (state[1].set
--                  ? GRUB_FILE_TYPE_SKIP_SIGNATURE : GRUB_FILE_TYPE_NONE));
-+  file = open_envblk (ctxt, GRUB_FILE_TYPE_LOADENV
-+                | (state[1].set
-+                   ? GRUB_FILE_TYPE_SKIP_SIGNATURE : GRUB_FILE_TYPE_NONE));
-   if (! file)
-     return grub_errno;
-
-@@ -379,7 +465,6 @@ save_env_read_hook (grub_disk_addr_t sector,
-unsigned offset, unsigned length,
- static grub_err_t
- grub_cmd_save_env (grub_extcmd_context_t ctxt, int argc, char **args)
- {
--  struct grub_arg_list *state = ctxt->state;
-   grub_file_t file;
-   grub_envblk_t envblk;
-   struct grub_cmd_save_env_ctx ctx = {
-@@ -390,9 +475,8 @@ grub_cmd_save_env (grub_extcmd_context_t ctxt, int
-argc, char **args)
-   if (! argc)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "no variable is specified");
-
--  file = open_envblk_file ((state[0].set) ? state[0].arg : 0,
--               GRUB_FILE_TYPE_SAVEENV
--               | GRUB_FILE_TYPE_SKIP_SIGNATURE);
-+  file = open_envblk (ctxt, GRUB_FILE_TYPE_SAVEENV
-+                | GRUB_FILE_TYPE_SKIP_SIGNATURE);
-   if (! file)
-     return grub_errno;
-
-@@ -409,7 +493,7 @@ grub_cmd_save_env (grub_extcmd_context_t ctxt, int
-argc, char **args)
-   if (! envblk)
-     goto fail;
-
--  if (check_blocklists (envblk, ctx.head, file))
-+  if (! grub_file_envblk (file) && check_blocklists (envblk, ctx.head, file))
-     goto fail;
-
-   while (argc)
-@@ -432,7 +516,15 @@ grub_cmd_save_env (grub_extcmd_context_t ctxt,
-int argc, char **args)
-       args++;
+   desc.dev = dev;
+@@ -1175,7 +1168,7 @@ scan_disk (grub_device_t dev, struct grub_zfs_data *data,
+     {
+       desc.vdev_phys_sector
+     = label * (sizeof (vdev_label_t) >> SPA_MINBLOCKSHIFT)
+-    + ((VDEV_SKIP_SIZE + VDEV_BOOT_HEADER_SIZE) >> SPA_MINBLOCKSHIFT)
++    + ((VDEV_PAD_SIZE * 2) >> SPA_MINBLOCKSHIFT)
+     + (label < VDEV_LABELS / 2 ? 0 :
+        ALIGN_DOWN (grub_disk_get_size (dev->disk), sizeof (vdev_label_t))
+        - VDEV_LABELS * (sizeof (vdev_label_t) >> SPA_MINBLOCKSHIFT));
+@@ -1184,6 +1177,7 @@ scan_disk (grub_device_t dev, struct grub_zfs_data *data,
+       err = grub_disk_read (dev->disk, desc.vdev_phys_sector
+                 + (VDEV_PHYS_SIZE >> SPA_MINBLOCKSHIFT),
+                 0, VDEV_UBERBLOCK_RING, (char *) ub_array);
++      if (label == 0)
+       if (err)
+     {
+       grub_errno = GRUB_ERR_NONE;
+@@ -1219,12 +1213,10 @@ scan_disk (grub_device_t dev, struct
+grub_zfs_data *data,
+     continue;
+ #endif
+       grub_free (ub_array);
+-      grub_free (bh);
+       return GRUB_ERR_NONE;
      }
 
--  write_blocklists (envblk, ctx.head, file);
-+  if (grub_file_envblk (file))
-+    {
-+      grub_file_seek (file, 0);
-+      file->fs->fs_envblk_write (file, grub_envblk_buffer (envblk),
-grub_envblk_size (envblk));
-+    }
-+  else
-+    {
-+      write_blocklists (envblk, ctx.head, file);
-+    }
+   grub_free (ub_array);
+-  grub_free (bh);
 
-  fail:
-   if (envblk)
-diff --git a/include/grub/lib/envblk.h b/include/grub/lib/envblk.h
-index c3e655921..7bef0c601 100644
---- a/include/grub/lib/envblk.h
-+++ b/include/grub/lib/envblk.h
-@@ -21,6 +21,8 @@
+   return grub_error (GRUB_ERR_BAD_FS, "couldn't find a valid label");
+ }
+@@ -3765,6 +3757,58 @@ zfs_mtime (grub_device_t device, grub_int32_t *mt)
+   return GRUB_ERR_NONE;
+ }
 
- #define GRUB_ENVBLK_SIGNATURE    "# GRUB Environment Block\n"
- #define GRUB_ENVBLK_DEFCFG    "grubenv"
-+#define GRUB_ENVBLK_SRCBLK    "block"
-+#define GRUB_ENVBLK_SRCFILE    "file"
-
- #ifndef ASM_FILE
-
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index 2631b1074..2ca349503 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -246,6 +246,9 @@ grub_install_get_blocklist (grub_device_t root_dev,
-                           void *data),
-                 void *hook_data);
-
-+void
-+grub_util_create_envblk_buffer (char *, size_t);
-+
- void
- grub_util_create_envblk_file (const char *name);
-
-diff --git a/util/editenv.c b/util/editenv.c
-index 81f68bd10..45aeba259 100644
---- a/util/editenv.c
-+++ b/util/editenv.c
-@@ -32,13 +32,29 @@
- #define DEFAULT_ENVBLK_SIZE    1024
- #define GRUB_ENVBLK_MESSAGE    "# WARNING: Do not edit this file by
-tools other than "PACKAGE"-editenv!!!\n"
-
-+void
-+grub_util_create_envblk_buffer (char *buf, size_t size)
++static grub_err_t
++zfs_devs_read_zbt (struct grub_zfs_data *data, grub_uint64_t offset,
+char *buf, grub_size_t len)
 +{
-+  if (size < DEFAULT_ENVBLK_SIZE)
-+    grub_util_error (_("Envblock buffer too small"));
-+  char *pbuf;
-+  pbuf = buf;
-+  memcpy (pbuf, GRUB_ENVBLK_SIGNATURE, sizeof (GRUB_ENVBLK_SIGNATURE) - 1);
-+  pbuf += sizeof (GRUB_ENVBLK_SIGNATURE) - 1;
-+  memcpy (pbuf, GRUB_ENVBLK_MESSAGE, sizeof (GRUB_ENVBLK_MESSAGE) - 1);
-+  pbuf += sizeof (GRUB_ENVBLK_MESSAGE) - 1;
-+  memset (pbuf , '#',
-+          size - sizeof (GRUB_ENVBLK_SIGNATURE) - sizeof
-(GRUB_ENVBLK_MESSAGE) + 2);
++  grub_err_t err = GRUB_ERR_NONE;
++  zio_cksum_t zc;
++  unsigned int i;
++  ZIO_SET_CHECKSUM(&zc, offset, 0, 0, 0);
++
++  for (i = 0; i < data->n_devices_attached; i++)
++    {
++      err = grub_disk_read (data->devices_attached[i].dev->disk,
++                offset >> SPA_MINBLOCKSHIFT,
++                offset & ((1 << SPA_MINBLOCKSHIFT) - 1),
++                len, buf);
++      if (err)
++    continue;
++      ZIO_SET_CHECKSUM(&zc, offset, 0, 0, 0);
++      err = zio_checksum_verify (zc, ZIO_CHECKSUM_LABEL,
+GRUB_ZFS_LITTLE_ENDIAN,
++                 buf, len);
++      if (!err)
++    return GRUB_ERR_NONE;
++    }
++  return err;
 +}
 +
- void
- grub_util_create_envblk_file (const char *name)
++static grub_err_t
++grub_zfs_envblk_open (struct grub_file *file)
++{
++  grub_err_t err;
++  struct grub_zfs_data *data;
++  vdev_boot_envblock_t *vbe;
++  int l;
++  file->offset = 0;
++  data = zfs_mount (file->device);
++  file->data = data;
++  data->file_buf = grub_malloc (sizeof (vdev_boot_envblock_t));
++  for (l = 0; l < VDEV_LABELS / 2; l++)
++    {
++      grub_uint64_t offset = l * sizeof (vdev_label_t) + offsetof
+(vdev_label_t, vl_be);
++      err = zfs_devs_read_zbt (data, offset, data->file_buf,
++                   sizeof (vdev_boot_envblock_t));
++      if (err == GRUB_ERR_NONE)
++    {
++      vbe = (vdev_boot_envblock_t *)data->file_buf;
++      file->size = grub_strlen (vbe->vbe_bootenv);
++      return err;
++    }
++    }
++  zfs_unmount (data);
++  return err;
++}
++
+ /*
+  * zfs_open() locates a file in the rootpool by following the
+  * MOS and places the dnode of the file in the memory address DNODE.
+@@ -3850,6 +3894,19 @@ grub_zfs_open (struct grub_file *file, const
+char *fsfilename)
+   return GRUB_ERR_NONE;
+ }
+
++static grub_ssize_t
++grub_zfs_envblk_read (grub_file_t file, char *buf, grub_size_t len)
++{
++  struct grub_zfs_data *data = (struct grub_zfs_data *) file->data;
++  grub_ssize_t olen = len;
++  grub_uint64_t offset = file->offset + offsetof
+(vdev_boot_envblock_t, vbe_bootenv);
++
++  if (len + file->offset > file->size)
++    olen = file->size - file->offset;
++  grub_memmove (buf, data->file_buf + offset, olen);
++  return olen;
++}
++
+ static grub_ssize_t
+ grub_zfs_read (grub_file_t file, char *buf, grub_size_t len)
  {
-   FILE *fp;
--  char *buf, *pbuf, *namenew;
-+  char *buf, *namenew;
+@@ -3859,6 +3916,9 @@ grub_zfs_read (grub_file_t file, char *buf,
+grub_size_t len)
+   grub_size_t read;
+   grub_err_t err;
 
-   buf = xmalloc (DEFAULT_ENVBLK_SIZE);
-+  grub_util_create_envblk_buffer(buf, DEFAULT_ENVBLK_SIZE);
++  if (grub_file_envblk (file))
++      return grub_zfs_envblk_read (file, buf, len);
++
+   /*
+    * If offset is in memory, move it into the buffer provided and return.
+    */
+@@ -3924,6 +3984,49 @@ grub_zfs_read (grub_file_t file, char *buf,
+grub_size_t len)
+   return len;
+ }
 
-   namenew = xasprintf ("%s.new", name);
-   fp = grub_util_fopen (namenew, "wb");
-@@ -46,14 +62,6 @@ grub_util_create_envblk_file (const char *name)
-     grub_util_error (_("cannot open `%s': %s"), namenew,
-              strerror (errno));
++static grub_err_t
++grub_zfs_envblk_write (struct grub_file *file, char *buf, grub_size_t len)
++{
++  grub_uint64_t offset = file->offset + offsetof
+(vdev_boot_envblock_t, vbe_bootenv);
++  grub_err_t err = GRUB_ERR_NONE;
++  struct grub_zfs_data *data = file->data;
++  unsigned int i, l;
++  zio_cksum_t cksum;
++  vdev_boot_envblock_t *vbe = (vdev_boot_envblock_t *)data->file_buf;
++  if (len + file->offset > file->size)
++    return GRUB_ERR_OUT_OF_RANGE;
++
++  grub_memmove (data->file_buf + offset, buf, len);
++
++  for (l = 0; l < VDEV_LABELS / 2; l++)
++    {
++      offset = l * sizeof (vdev_label_t) + offsetof (vdev_label_t, vl_be);
++      vbe->vbe_zbt.zec_magic = ZEC_MAGIC;
++      ZIO_SET_CHECKSUM(&vbe->vbe_zbt.zec_cksum, offset, 0, 0, 0);
++      vbe->vbe_zbt.zec_magic = ZEC_MAGIC;
++      zio_checksum_SHA256(vbe, VDEV_PAD_SIZE, GRUB_ZFS_LITTLE_ENDIAN, &cksum);
++      vbe->vbe_zbt.zec_cksum = cksum;
++
++      for (i = 0; i < data->n_devices_attached; i++)
++    {
++      struct grub_zfs_device_desc *desc = &data->devices_attached[i];
++      int num_sectors = VDEV_PAD_SIZE >> desc->ashift;
++      int label_seek = l * sizeof (vdev_label_t) >> desc->ashift;
++      int j;
++      for (j = 0; j < num_sectors; j++)
++        {
++          grub_err_t err2;
++          err2 = grub_disk_write (desc->dev->disk, label_seek +
+num_sectors + j, 0,
++                      1 << desc->ashift,
++                      data->file_buf + (j << desc->ashift));
++          if (err2 != GRUB_ERR_NONE)
++        err = err2;
++        }
++    }
++    }
++  return err;
++}
++
+ static grub_err_t
+ grub_zfs_close (grub_file_t file)
+ {
+@@ -4360,6 +4463,10 @@ static struct grub_fs grub_zfs_fs = {
+   .reserved_first_sector = 1,
+   .blocklist_install = 0,
+ #endif
++  .fs_envblk_open = grub_zfs_envblk_open,
++  .fs_envblk_read = grub_zfs_read,
++  .fs_envblk_write = grub_zfs_envblk_write,
++  .fs_envblk_close = grub_zfs_close,
+   .next = 0
+ };
 
--  pbuf = buf;
--  memcpy (pbuf, GRUB_ENVBLK_SIGNATURE, sizeof (GRUB_ENVBLK_SIGNATURE) - 1);
--  pbuf += sizeof (GRUB_ENVBLK_SIGNATURE) - 1;
--  memcpy (pbuf, GRUB_ENVBLK_MESSAGE, sizeof (GRUB_ENVBLK_MESSAGE) - 1);
--  pbuf += sizeof (GRUB_ENVBLK_MESSAGE) - 1;
--  memset (pbuf , '#',
--          DEFAULT_ENVBLK_SIZE - sizeof (GRUB_ENVBLK_SIGNATURE) -
-sizeof (GRUB_ENVBLK_MESSAGE) + 2);
+diff --git a/include/grub/zfs/vdev_impl.h b/include/grub/zfs/vdev_impl.h
+index 9b5f0a7a8..48ec59003 100644
+--- a/include/grub/zfs/vdev_impl.h
++++ b/include/grub/zfs/vdev_impl.h
+@@ -23,34 +23,33 @@
+ #ifndef _SYS_VDEV_IMPL_H
+ #define    _SYS_VDEV_IMPL_H
+
+-#define    VDEV_SKIP_SIZE        (8 << 10)
+-#define    VDEV_BOOT_HEADER_SIZE    (8 << 10)
++#define    VDEV_PAD_SIZE        (8 << 10)
+ #define    VDEV_PHYS_SIZE        (112 << 10)
+ #define    VDEV_UBERBLOCK_RING    (128 << 10)
+
+-/* ZFS boot block */
+-#define    VDEV_BOOT_MAGIC        0x2f5b007b10cULL
+-#define    VDEV_BOOT_VERSION    1        /* version number    */
 -
-   if (fwrite (buf, 1, DEFAULT_ENVBLK_SIZE, fp) != DEFAULT_ENVBLK_SIZE)
-     grub_util_error (_("cannot write to `%s': %s"), namenew,
-              strerror (errno));
+-typedef struct vdev_boot_header {
+-    grub_uint64_t    vb_magic;        /* VDEV_BOOT_MAGIC    */
+-    grub_uint64_t    vb_version;        /* VDEV_BOOT_VERSION    */
+-    grub_uint64_t    vb_offset;        /* start offset    (bytes) */
+-    grub_uint64_t    vb_size;        /* size (bytes)        */
+-    char        vb_pad[VDEV_BOOT_HEADER_SIZE - 4 * sizeof (grub_uint64_t)];
+-} vdev_boot_header_t;
+-
+ typedef struct vdev_phys {
+     char        vp_nvlist[VDEV_PHYS_SIZE - sizeof (zio_eck_t)];
+     zio_eck_t    vp_zbt;
+ } vdev_phys_t;
+
++typedef enum vbe_vers {
++    VB_RAW,
++    VB_NVLIST
++} vb_evers_t;
++
++typedef struct vdev_boot_envblock {
++    grub_uint64_t    vbe_version;
++    char        vbe_bootenv[VDEV_PAD_SIZE - sizeof (grub_uint64_t) -
++            sizeof (zio_eck_t)];
++    zio_eck_t    vbe_zbt;
++} vdev_boot_envblock_t;
++
+ typedef struct vdev_label {
+-    char        vl_pad[VDEV_SKIP_SIZE];            /*   8K    */
+-    vdev_boot_header_t vl_boot_header;            /*   8K    */
++    char        vl_pad1[VDEV_PAD_SIZE];            /*  8K */
++    vdev_boot_envblock_t    vl_be;                /*  8K */
+     vdev_phys_t    vl_vdev_phys;                /* 112K    */
+     char        vl_uberblock[VDEV_UBERBLOCK_RING];    /* 128K    */
+-} vdev_label_t;                            /* 256K total */
++} vdev_label_t;                        /* 256K total */
+
+ /*
+  * Size and offset of embedded boot loader region on each label.
 
 
 -- 
