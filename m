@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j6ZI6-0004DI-6C
-	for mharc-grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:22 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55668)
+	id 1j6ZI8-0004It-DI
+	for mharc-grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:24 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55688)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1j6ZI2-00045Z-Ln
- for grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:19 -0500
+ (envelope-from <javierm@redhat.com>) id 1j6ZI5-0004Cf-71
+ for grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:22 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1j6ZI1-0006h4-9d
- for grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:18 -0500
-Received: from us-smtp-delivery-1.mimecast.com ([205.139.110.120]:56942
- helo=us-smtp-1.mimecast.com)
+ (envelope-from <javierm@redhat.com>) id 1j6ZI4-0006kV-0k
+ for grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:21 -0500
+Received: from us-smtp-1.mimecast.com ([207.211.31.81]:40545
+ helo=us-smtp-delivery-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1j6ZI1-0006eh-45
- for grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:17 -0500
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1j6ZI3-0006kI-T0
+ for grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:19 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1582633576;
+ s=mimecast20190719; t=1582633579;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=6IhV3k/3C79yEK3ISkpF/VtbqB0UEbpF8QalGNkfNaQ=;
- b=HC2X/B8jOiZWERhgqqaKREbJ1xpXqaN+L7QojS8XxHAJfOalkCXvzMHGVdO57fEjzpJzM8
- +PX4ZlAnFBy0/TNxlp0qmh+veQCu6VpcayDJcmhwSo3P07Gedcwv+C+TH8djKwEdKbywP2
- Uw/vY90uEfU1PFqfZavubCc9pPSvv5g=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-334-FZdZeufgOpCQjKddQa6AaQ-1; Tue, 25 Feb 2020 07:26:11 -0500
-X-MC-Unique: FZdZeufgOpCQjKddQa6AaQ-1
-Received: by mail-wr1-f72.google.com with SMTP id m15so7177777wrs.22
- for <grub-devel@gnu.org>; Tue, 25 Feb 2020 04:26:11 -0800 (PST)
+ bh=QgFI24oULjDUkUCyhgN6dy7SKvuk1EWg2asOsADYxdI=;
+ b=TcCp41ndfY6WhG7hA/dbAEIOU9lARdyPKWSZpkv/UBU6SD12jzyJnEpO+opgmu6G+7eo1b
+ +UE+LtSwY/U+gdyjno97wdgDYb5OrYsU8rOxLp5Lg4EI7rpffRyCXeqnIEBLn91+PMunET
+ wYquU9SvKg2lQzUx5/VHrFSm19NJhy8=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-347-2DGlAZVOM-WBHR7dnFvyPw-1; Tue, 25 Feb 2020 07:26:17 -0500
+X-MC-Unique: 2DGlAZVOM-WBHR7dnFvyPw-1
+Received: by mail-wr1-f71.google.com with SMTP id s13so7193341wru.7
+ for <grub-devel@gnu.org>; Tue, 25 Feb 2020 04:26:17 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=cbeCWkVldEVLAylo2aAwP4SCCXuqxp7HQkekRzI/1NI=;
- b=Fq9r1kO/P5tyUFA49JDddOftSga6qZWaFZmTYk56gS2FSiCy5CN1xYFuCxp4DVPxa7
- rtTWQVceCnieB3250gXagz78jk3GpW6m8uZjXBMNqJTNqjwOjFOth+/2rgxFBepXk4vD
- TfpE1VuL3ppOcFVo15ORzyhCeRSewx2LPLX0+RjW3JG8YWdaqU5fYA/10o7m3Hn4TT4c
- 7z+eQ8AZRnQy/WOY5IxlEenF8ifNn9wGSaBni9SjPowDht4pyNPLQPnwx4i4PfTZQrBP
- uxgLwfLzHIRh4w2hvMDwqr0kpJ/ZNN1hJ/4Ei/3i+9FmX0yoWzMlJF83fPrCQHi6l4ew
- c5+g==
-X-Gm-Message-State: APjAAAX/HOwLkOn8LBnhbgmz5+TQ05HwkVRW4YfQP4cC/VWngUNBF9pY
- zaqjrGM5bho7ivDq808lROTx9tHKGLwLx162DPiohmPc7uZRGVxPVdBFp3edhD8IDBSA/zn4aR2
- 2PJmzR8LmoTg=
-X-Received: by 2002:a1c:2645:: with SMTP id m66mr4974998wmm.98.1582633570519; 
- Tue, 25 Feb 2020 04:26:10 -0800 (PST)
-X-Google-Smtp-Source: APXvYqyk09UY1omaq9k1QprtBLt/maBjav/vTI9JPOQ03AGAOuZDTMI8X32i8pho9Rf/PqoWwM5OUQ==
-X-Received: by 2002:a1c:2645:: with SMTP id m66mr4974984wmm.98.1582633570277; 
- Tue, 25 Feb 2020 04:26:10 -0800 (PST)
+ bh=L4w588f8bih0hRTSyGujlyG80K28QG0ShMOicg/yoo0=;
+ b=ZJAZedfmBM7tT+aXFO1ZLSzTY2OjUEQ/rSY27zWboIAlkeKWrDVTTn7Qi2zz6cqlRx
+ 4mvYLaee2IlLPltnqZVVsHaCOjqyPAEgIbcgxc35EVdhOrkdCbB0Oi7W3uRHNea9ig+j
+ TQGyTLo807vOXyMpqnpxiw3vOenIdLmeCB6td44jNzT7XImpIQ2VU2roC3PHtKfOi3Ri
+ e8W7gxP0viWHqaWhy/xEuki0ZMOaDtE7TsxezhoLAD2tkyH1d0VHU+nDaEFqypaZx4I5
+ qlOJ6JzVU1SxAvYj2TBsX2LSJaKRSwbf97nVaHCrCCwvbuVLdrk8hVFngaoPV86uZNXN
+ Unlg==
+X-Gm-Message-State: APjAAAWAldHF8T/D96LltxroorhJWIwInOXueLKq5W35jb3lfStLR60w
+ mRwBO7mpO/5RsYk5ybS+fC4qWVKt8fMPvGp+b7BkJPKfkZjFCv/N1VZuTpAhJq0MbwC3Cjrw+xR
+ azUyeVAxTl8A=
+X-Received: by 2002:a5d:638f:: with SMTP id p15mr72155511wru.402.1582633576310; 
+ Tue, 25 Feb 2020 04:26:16 -0800 (PST)
+X-Google-Smtp-Source: APXvYqytF3nxOcWhpUUjazs/94vbO07Czs50CCOGpbOYgFVoWbWzw8pl5ZYUWGXIfNSUES+I5JQzpg==
+X-Received: by 2002:a5d:638f:: with SMTP id p15mr72155498wru.402.1582633576085; 
+ Tue, 25 Feb 2020 04:26:16 -0800 (PST)
 Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
  by smtp.gmail.com with ESMTPSA id
- q6sm17251653wrf.67.2020.02.25.04.26.09
+ q6sm17251653wrf.67.2020.02.25.04.26.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 25 Feb 2020 04:26:09 -0800 (PST)
+ Tue, 25 Feb 2020 04:26:15 -0800 (PST)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, Alexander Graf <agraf@suse.de>,
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH 06/10] efi/gop: Add support for BLT_ONLY adapters
-Date: Tue, 25 Feb 2020 13:25:49 +0100
-Message-Id: <20200225122553.1120216-7-javierm@redhat.com>
+Subject: [PATCH 10/10] efi: Fix the type of grub_efi_status_t
+Date: Tue, 25 Feb 2020 13:25:53 +0100
+Message-Id: <20200225122553.1120216-11-javierm@redhat.com>
 X-Mailer: git-send-email 2.24.1
 In-Reply-To: <20200225122553.1120216-1-javierm@redhat.com>
 References: <20200225122553.1120216-1-javierm@redhat.com>
@@ -69,7 +69,8 @@ X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 205.139.110.120
+ [fuzzy]
+X-Received-From: 207.211.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -81,65 +82,107 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Feb 2020 12:26:20 -0000
+X-List-Received-Date: Tue, 25 Feb 2020 12:26:22 -0000
 
-From: Alexander Graf <agraf@suse.de>
+From: Peter Jones <pjones@redhat.com>
 
-EFI GOP has support for multiple different bitness types of frame buffers
-and for a special "BLT only" type which is always defined to be RGBx.
+Currently, in some builds with some checkers, we see:
 
-Because grub2 doesn't ever directly access the frame buffer but instead
-only renders graphics via the BLT interface anyway, we can easily support
-these adapters.
+1. grub-core/disk/efi/efidisk.c:601: error[shiftTooManyBitsSigned]: Shiftin=
+g signed 64-bit value by 63 bits is undefined behaviour
 
-The reason this has come up now is the emerging support for virtio-gpu
-in OVMF. That adapter does not have the notion of a memory mapped frame
-buffer and thus is BLT only.
+This is because grub_efi_status_t is defined as grub_efi_intn_t, which is
+signed, and shifting into the sign bit is not defined behavior.  UEFI fixed
+this in the spec in 2.3:
 
-Signed-off-by: Alexander Graf <agraf@suse.de>
+2.3 | Change the defined type of EFI_STATUS from INTN to UINTN | May 7, 200=
+9
+
+And the current EDK2 code has:
+MdePkg/Include/Base.h-//
+MdePkg/Include/Base.h-// Status codes common to all execution phases
+MdePkg/Include/Base.h-//
+MdePkg/Include/Base.h:typedef UINTN RETURN_STATUS;
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-/**
+MdePkg/Include/Base.h-  Produces a RETURN_STATUS code with the highest bit =
+set.
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-  @param  StatusCode    The status code value to conv=
+ert into a warning code.
+MdePkg/Include/Base.h-                        StatusCode must be in the ran=
+ge 0x00000000..0x7FFFFFFF.
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-  @return The value specified by StatusCode with the =
+highest bit set.
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-**/
+MdePkg/Include/Base.h-#define ENCODE_ERROR(StatusCode)     ((RETURN_STATUS)=
+(MAX_BIT | (StatusCode)))
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-/**
+MdePkg/Include/Base.h-  Produces a RETURN_STATUS code with the highest bit =
+clear.
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-  @param  StatusCode    The status code value to conv=
+ert into a warning code.
+MdePkg/Include/Base.h-                        StatusCode must be in the ran=
+ge 0x00000000..0x7FFFFFFF.
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-  @return The value specified by StatusCode with the =
+highest bit clear.
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-**/
+MdePkg/Include/Base.h-#define ENCODE_WARNING(StatusCode)   ((RETURN_STATUS)=
+(StatusCode))
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-/**
+MdePkg/Include/Base.h-  Returns TRUE if a specified RETURN_STATUS code is a=
+n error code.
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-  This function returns TRUE if StatusCode has the hi=
+gh bit set.  Otherwise, FALSE is returned.
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-  @param  StatusCode    The status code value to eval=
+uate.
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-  @retval TRUE          The high bit of StatusCode is=
+ set.
+MdePkg/Include/Base.h-  @retval FALSE         The high bit of StatusCode is=
+ clear.
+MdePkg/Include/Base.h-
+MdePkg/Include/Base.h-**/
+MdePkg/Include/Base.h-#define RETURN_ERROR(StatusCode)     (((INTN)(RETURN_=
+STATUS)(StatusCode)) < 0)
+...
+Uefi/UefiBaseType.h:typedef RETURN_STATUS             EFI_STATUS;
+
+This patch makes grub's implementation match the Edk2 declaration with rega=
+rds
+to the signedness of the type.
+
+Signed-off-by: Peter Jones <pjones@redhat.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+
 ---
 
- grub-core/video/efi_gop.c          | 2 ++
- include/grub/efi/graphics_output.h | 3 ++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ include/grub/efi/api.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/grub-core/video/efi_gop.c b/grub-core/video/efi_gop.c
-index 7f9d1c2dfa1..c9e40e8d4e9 100644
---- a/grub-core/video/efi_gop.c
-+++ b/grub-core/video/efi_gop.c
-@@ -121,6 +121,7 @@ grub_video_gop_get_bpp (struct grub_efi_gop_mode_info *=
-in)
-     {
-     case GRUB_EFI_GOT_BGRA8:
-     case GRUB_EFI_GOT_RGBA8:
-+    case GRUB_EFI_GOT_BLT_ONLY:
-       return 32;
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index 57607438435..d6f4de17d63 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -531,7 +531,7 @@ typedef grub_uint64_t grub_efi_uint64_t;
+ typedef grub_uint8_t grub_efi_char8_t;
+ typedef grub_uint16_t grub_efi_char16_t;
 =20
-     case GRUB_EFI_GOT_BITMASK:
-@@ -187,6 +188,7 @@ grub_video_gop_fill_real_mode_info (unsigned mode,
-   switch (in->pixel_format)
-     {
-     case GRUB_EFI_GOT_RGBA8:
-+    case GRUB_EFI_GOT_BLT_ONLY:
-       out->red_mask_size =3D 8;
-       out->red_field_pos =3D 0;
-       out->green_mask_size =3D 8;
-diff --git a/include/grub/efi/graphics_output.h b/include/grub/efi/graphics=
-_output.h
-index 12977741192..e4388127c66 100644
---- a/include/grub/efi/graphics_output.h
-+++ b/include/grub/efi/graphics_output.h
-@@ -28,7 +28,8 @@ typedef enum
-   {
-     GRUB_EFI_GOT_RGBA8,
-     GRUB_EFI_GOT_BGRA8,
--    GRUB_EFI_GOT_BITMASK
-+    GRUB_EFI_GOT_BITMASK,
-+    GRUB_EFI_GOT_BLT_ONLY,
-   }
-   grub_efi_gop_pixel_format_t;
+-typedef grub_efi_intn_t grub_efi_status_t;
++typedef grub_efi_uintn_t grub_efi_status_t;
 =20
+ #define GRUB_EFI_ERROR_CODE(value)=09\
+   ((((grub_efi_status_t) 1) << (sizeof (grub_efi_status_t) * 8 - 1)) | (va=
+lue))
 --=20
 2.24.1
 
