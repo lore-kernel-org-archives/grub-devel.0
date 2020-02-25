@@ -1,17 +1,17 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j6ZI6-0004DE-0i
+	id 1j6ZI6-0004DI-6C
 	for mharc-grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:22 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55667)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55668)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1j6ZI2-00045X-LZ
+ (envelope-from <javierm@redhat.com>) id 1j6ZI2-00045Z-Ln
  for grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:19 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1j6ZI1-0006h9-AE
+ (envelope-from <javierm@redhat.com>) id 1j6ZI1-0006h4-9d
  for grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:18 -0500
-Received: from us-smtp-1.mimecast.com ([207.211.31.81]:26528
- helo=us-smtp-delivery-1.mimecast.com)
+Received: from us-smtp-delivery-1.mimecast.com ([205.139.110.120]:56942
+ helo=us-smtp-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1j6ZI1-0006fA-4G
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1j6ZI1-0006eh-45
  for grub-devel@gnu.org; Tue, 25 Feb 2020 07:26:17 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
  s=mimecast20190719; t=1582633576;
@@ -19,47 +19,47 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Q0cf5Eq8rAKmWQGebcaFpoVT2JSpeuKr7ORzv/tnjMg=;
- b=LPjw0UIHh7JtiKe/pMOr2/ZfsQuJ7SYCTMh16G11LVUhiQ4xx2NKhh+O3ZbqW8lS5roh7R
- AbID6aueX/myZXp+ysvnOwwUhNBRvEP5Qkhw95QBxNbocm0rgSqijcsrOc0fb/LC1EhXy0
- jez+PZGh+nAmy/ligoJSf7k/kj16jEs=
+ bh=6IhV3k/3C79yEK3ISkpF/VtbqB0UEbpF8QalGNkfNaQ=;
+ b=HC2X/B8jOiZWERhgqqaKREbJ1xpXqaN+L7QojS8XxHAJfOalkCXvzMHGVdO57fEjzpJzM8
+ +PX4ZlAnFBy0/TNxlp0qmh+veQCu6VpcayDJcmhwSo3P07Gedcwv+C+TH8djKwEdKbywP2
+ Uw/vY90uEfU1PFqfZavubCc9pPSvv5g=
 Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
  [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-63-_e8eCmIbPImfW6_9De9HaA-1; Tue, 25 Feb 2020 07:26:15 -0500
-X-MC-Unique: _e8eCmIbPImfW6_9De9HaA-1
-Received: by mail-wr1-f72.google.com with SMTP id n12so5323200wrp.19
- for <grub-devel@gnu.org>; Tue, 25 Feb 2020 04:26:14 -0800 (PST)
+ us-mta-334-FZdZeufgOpCQjKddQa6AaQ-1; Tue, 25 Feb 2020 07:26:11 -0500
+X-MC-Unique: FZdZeufgOpCQjKddQa6AaQ-1
+Received: by mail-wr1-f72.google.com with SMTP id m15so7177777wrs.22
+ for <grub-devel@gnu.org>; Tue, 25 Feb 2020 04:26:11 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=EWUu2fCNuqD74Pzhtt7Bn1EvrZb+huoahVPYVaAj45I=;
- b=hYAF87cdi0WO5ct2zxg3cNrGs22aKkGp7SnzwroER2FOdH3jpglvFv/qlTVz2njD7C
- aGuJfZVPDiFG7FYtiYf0EPaFY10hgXTUQMetDflkcyAMX1EfaYAWbi2rKSjS2ugpYdAF
- 9wGf0T7xhqOM59EkfcDu+YQz+3KaYe55ocYphSjnk0Xkm63Cxmz2Z1XZQ+8/cBuSefwc
- Ru+/IGsNnznvgZpPkdfX+NgpifWDas3qEK7L2RbaxPX56PzAGHcwAGui3haG7kFesuEF
- yHQOMW25iED42EF+BFrkJEha1UpIE+GD0sfE7Fn/KgeVFmoTISqFiVGMNgJfAKZo0qht
- GLQQ==
-X-Gm-Message-State: APjAAAXCeHRmlom9X35ON8aleavXS1jh5MpaRW8QZ8x2A8pwMDYrBchM
- Njj8Jyn6+F7wxUZ6l6/4unldwlcbFQmpharTXH3N8iPoyu36bq2I0SKe4NO6jbR7uusa8vRZZEt
- TafHpKDJHrIE=
-X-Received: by 2002:adf:f581:: with SMTP id f1mr73586981wro.264.1582633573735; 
- Tue, 25 Feb 2020 04:26:13 -0800 (PST)
-X-Google-Smtp-Source: APXvYqwrxCTq37f3OTEndH165R+LDcM7pJMlR99NkCjUUTv98WB71dhg+6lhT6orSmHGkloHQEXrcg==
-X-Received: by 2002:adf:f581:: with SMTP id f1mr73586964wro.264.1582633573538; 
- Tue, 25 Feb 2020 04:26:13 -0800 (PST)
+ bh=cbeCWkVldEVLAylo2aAwP4SCCXuqxp7HQkekRzI/1NI=;
+ b=Fq9r1kO/P5tyUFA49JDddOftSga6qZWaFZmTYk56gS2FSiCy5CN1xYFuCxp4DVPxa7
+ rtTWQVceCnieB3250gXagz78jk3GpW6m8uZjXBMNqJTNqjwOjFOth+/2rgxFBepXk4vD
+ TfpE1VuL3ppOcFVo15ORzyhCeRSewx2LPLX0+RjW3JG8YWdaqU5fYA/10o7m3Hn4TT4c
+ 7z+eQ8AZRnQy/WOY5IxlEenF8ifNn9wGSaBni9SjPowDht4pyNPLQPnwx4i4PfTZQrBP
+ uxgLwfLzHIRh4w2hvMDwqr0kpJ/ZNN1hJ/4Ei/3i+9FmX0yoWzMlJF83fPrCQHi6l4ew
+ c5+g==
+X-Gm-Message-State: APjAAAX/HOwLkOn8LBnhbgmz5+TQ05HwkVRW4YfQP4cC/VWngUNBF9pY
+ zaqjrGM5bho7ivDq808lROTx9tHKGLwLx162DPiohmPc7uZRGVxPVdBFp3edhD8IDBSA/zn4aR2
+ 2PJmzR8LmoTg=
+X-Received: by 2002:a1c:2645:: with SMTP id m66mr4974998wmm.98.1582633570519; 
+ Tue, 25 Feb 2020 04:26:10 -0800 (PST)
+X-Google-Smtp-Source: APXvYqyk09UY1omaq9k1QprtBLt/maBjav/vTI9JPOQ03AGAOuZDTMI8X32i8pho9Rf/PqoWwM5OUQ==
+X-Received: by 2002:a1c:2645:: with SMTP id m66mr4974984wmm.98.1582633570277; 
+ Tue, 25 Feb 2020 04:26:10 -0800 (PST)
 Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
  by smtp.gmail.com with ESMTPSA id
- q6sm17251653wrf.67.2020.02.25.04.26.12
+ q6sm17251653wrf.67.2020.02.25.04.26.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 25 Feb 2020 04:26:12 -0800 (PST)
+ Tue, 25 Feb 2020 04:26:09 -0800 (PST)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>,
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, Alexander Graf <agraf@suse.de>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH 08/10] kern: Make grub_error() more verbose
-Date: Tue, 25 Feb 2020 13:25:51 +0100
-Message-Id: <20200225122553.1120216-9-javierm@redhat.com>
+Subject: [PATCH 06/10] efi/gop: Add support for BLT_ONLY adapters
+Date: Tue, 25 Feb 2020 13:25:49 +0100
+Message-Id: <20200225122553.1120216-7-javierm@redhat.com>
 X-Mailer: git-send-email 2.24.1
 In-Reply-To: <20200225122553.1120216-1-javierm@redhat.com>
 References: <20200225122553.1120216-1-javierm@redhat.com>
@@ -69,8 +69,7 @@ X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 207.211.31.81
+X-Received-From: 205.139.110.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -84,115 +83,63 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 25 Feb 2020 12:26:20 -0000
 
-From: Peter Jones <pjones@redhat.com>
+From: Alexander Graf <agraf@suse.de>
 
-Add file and line to grub_error() output to make troubleshooting easier.
+EFI GOP has support for multiple different bitness types of frame buffers
+and for a special "BLT only" type which is always defined to be RGBx.
 
-Signed-off-by: Peter Jones <pjones@redhat.com>
+Because grub2 doesn't ever directly access the frame buffer but instead
+only renders graphics via the BLT interface anyway, we can easily support
+these adapters.
+
+The reason this has come up now is the emerging support for virtio-gpu
+in OVMF. That adapter does not have the notion of a memory mapped frame
+buffer and thus is BLT only.
+
+Signed-off-by: Alexander Graf <agraf@suse.de>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
 
- grub-core/kern/efi/mm.c | 17 ++++++++++++++---
- grub-core/kern/err.c    | 13 +++++++++++--
- include/grub/err.h      |  5 ++++-
- 3 files changed, 29 insertions(+), 6 deletions(-)
+ grub-core/video/efi_gop.c          | 2 ++
+ include/grub/efi/graphics_output.h | 3 ++-
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index b02fab1b102..457772d57f2 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -125,12 +125,20 @@ grub_efi_allocate_pages_real (grub_efi_physical_addre=
-ss_t address,
-=20
-   /* Limit the memory access to less than 4GB for 32-bit platforms.  */
-   if (address > GRUB_EFI_MAX_USABLE_ADDRESS)
--    return 0;
-+    {
-+      grub_error (GRUB_ERR_BAD_ARGUMENT,
-+=09=09  N_("invalid memory address (0x%llx > 0x%llx)"),
-+=09=09  address, GRUB_EFI_MAX_USABLE_ADDRESS);
-+      return NULL;
-+    }
-=20
-   b =3D grub_efi_system_table->boot_services;
-   status =3D efi_call_4 (b->allocate_pages, alloctype, memtype, pages, &ad=
-dress);
-   if (status !=3D GRUB_EFI_SUCCESS)
--    return 0;
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-+      return NULL;
-+    }
-=20
-   if (address =3D=3D 0)
+diff --git a/grub-core/video/efi_gop.c b/grub-core/video/efi_gop.c
+index 7f9d1c2dfa1..c9e40e8d4e9 100644
+--- a/grub-core/video/efi_gop.c
++++ b/grub-core/video/efi_gop.c
+@@ -121,6 +121,7 @@ grub_video_gop_get_bpp (struct grub_efi_gop_mode_info *=
+in)
      {
-@@ -140,7 +148,10 @@ grub_efi_allocate_pages_real (grub_efi_physical_addres=
-s_t address,
-       status =3D efi_call_4 (b->allocate_pages, alloctype, memtype, pages,=
- &address);
-       grub_efi_free_pages (0, pages);
-       if (status !=3D GRUB_EFI_SUCCESS)
--=09return 0;
-+=09{
-+=09  grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-+=09  return NULL;
-+=09}
-     }
+     case GRUB_EFI_GOT_BGRA8:
+     case GRUB_EFI_GOT_RGBA8:
++    case GRUB_EFI_GOT_BLT_ONLY:
+       return 32;
 =20
-   grub_efi_store_alloc (address, pages);
-diff --git a/grub-core/kern/err.c b/grub-core/kern/err.c
-index 53c734de70e..aebfe0cf839 100644
---- a/grub-core/kern/err.c
-+++ b/grub-core/kern/err.c
-@@ -33,15 +33,24 @@ static struct grub_error_saved grub_error_stack_items[G=
-RUB_ERROR_STACK_SIZE];
- static int grub_error_stack_pos;
- static int grub_error_stack_assert;
+     case GRUB_EFI_GOT_BITMASK:
+@@ -187,6 +188,7 @@ grub_video_gop_fill_real_mode_info (unsigned mode,
+   switch (in->pixel_format)
+     {
+     case GRUB_EFI_GOT_RGBA8:
++    case GRUB_EFI_GOT_BLT_ONLY:
+       out->red_mask_size =3D 8;
+       out->red_field_pos =3D 0;
+       out->green_mask_size =3D 8;
+diff --git a/include/grub/efi/graphics_output.h b/include/grub/efi/graphics=
+_output.h
+index 12977741192..e4388127c66 100644
+--- a/include/grub/efi/graphics_output.h
++++ b/include/grub/efi/graphics_output.h
+@@ -28,7 +28,8 @@ typedef enum
+   {
+     GRUB_EFI_GOT_RGBA8,
+     GRUB_EFI_GOT_BGRA8,
+-    GRUB_EFI_GOT_BITMASK
++    GRUB_EFI_GOT_BITMASK,
++    GRUB_EFI_GOT_BLT_ONLY,
+   }
+   grub_efi_gop_pixel_format_t;
 =20
-+#ifdef grub_error
-+#undef grub_error
-+#endif
-+
- grub_err_t
--grub_error (grub_err_t n, const char *fmt, ...)
-+grub_error (grub_err_t n, const char *file, const int line, const char *fm=
-t, ...)
- {
-   va_list ap;
-+  int m;
-=20
-   grub_errno =3D n;
-=20
-+  m =3D grub_snprintf (grub_errmsg, sizeof (grub_errmsg), "%s:%d:", file, =
-line);
-+  if (m < 0)
-+    m =3D 0;
-+
-   va_start (ap, fmt);
--  grub_vsnprintf (grub_errmsg, sizeof (grub_errmsg), _(fmt), ap);
-+  grub_vsnprintf (grub_errmsg + m, sizeof (grub_errmsg) - m, _(fmt), ap);
-   va_end (ap);
-=20
-   return n;
-diff --git a/include/grub/err.h b/include/grub/err.h
-index 24ba9f5f592..b68bbec3c72 100644
---- a/include/grub/err.h
-+++ b/include/grub/err.h
-@@ -85,7 +85,10 @@ struct grub_error_saved
- extern grub_err_t EXPORT_VAR(grub_errno);
- extern char EXPORT_VAR(grub_errmsg)[GRUB_MAX_ERRMSG];
-=20
--grub_err_t EXPORT_FUNC(grub_error) (grub_err_t n, const char *fmt, ...);
-+grub_err_t EXPORT_FUNC(grub_error) (grub_err_t n, const char *file, const =
-int line, const char *fmt, ...);
-+
-+#define grub_error(n, fmt, ...) grub_error (n, __FILE__, __LINE__, fmt, ##=
-__VA_ARGS__)
-+
- void EXPORT_FUNC(grub_fatal) (const char *fmt, ...) __attribute__ ((noretu=
-rn));
- void EXPORT_FUNC(grub_error_push) (void);
- int EXPORT_FUNC(grub_error_pop) (void);
 --=20
 2.24.1
 
