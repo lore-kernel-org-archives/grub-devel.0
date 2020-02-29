@@ -1,62 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j7kLI-0004HV-Mj
-	for mharc-grub-devel@gnu.org; Fri, 28 Feb 2020 13:26:32 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57782)
+	id 1j7r7K-0001O9-9B
+	for mharc-grub-devel@gnu.org; Fri, 28 Feb 2020 20:40:34 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38262)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <mattst88@gmail.com>) id 1j7kLG-0004HM-Rx
- for grub-devel@gnu.org; Fri, 28 Feb 2020 13:26:31 -0500
+ (envelope-from <floppym@gentoo.org>) id 1j7r7F-0001M2-Pi
+ for grub-devel@gnu.org; Fri, 28 Feb 2020 20:40:31 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <mattst88@gmail.com>) id 1j7kLF-0003uE-R5
- for grub-devel@gnu.org; Fri, 28 Feb 2020 13:26:30 -0500
-Received: from mail-io1-xd2e.google.com ([2607:f8b0:4864:20::d2e]:46064)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <mattst88@gmail.com>) id 1j7kLF-0003tn-L6
- for grub-devel@gnu.org; Fri, 28 Feb 2020 13:26:29 -0500
-Received: by mail-io1-xd2e.google.com with SMTP id w9so4408917iob.12
- for <grub-devel@gnu.org>; Fri, 28 Feb 2020 10:26:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=tapSeWMUJH2iGIS8qn+E8ovjBvG5dx2J6C6NUQnrN38=;
- b=VBiZHRnHJN7ZlsF1b33Aki9Zv5UNuZIJXXQQtXMXHLHLM2gooAuF+Cx0rffF1j0B7P
- 77sdAvCa6xp3pBfclqycvIj+RpwRQnJc9F5P3Ww57L8iebDAc0G1KK3tgj/EP5SAR907
- BVuQPF2fDIpAY+DDTMfM1ElpbIeqb/9NSWI2LsL8lqtvD85BoTSWCATDRtGA7gP1wmFP
- zwpN3H7S9XYXBoU/4z82DbNbZZZlESJnBjdOoy0HXkW4SO28suru2Icyth+ik4tl0JTb
- mB8lFaj0lVnFuypzUnMG+ZTDK3Hkfuqf0wV2clvPiCITfFwRuXabJKWYel/OdIxstQHm
- r8wQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=tapSeWMUJH2iGIS8qn+E8ovjBvG5dx2J6C6NUQnrN38=;
- b=HxGBuFL39a04EwajgDDAqF93EoDoG4EqebG2OyOwRkeTHa32hD0mLVZw118VCsLdCC
- ZDnXe+6ZtLxt/Eo/1fCWBKsWQUYyZ6tNFmKfdUZhivY3KEzhQ/sk6x8MNAjQMtvc9Pj2
- Dd48HjNuHpiHgwUSGwtcGgZ2zyx+v6NSk0t2Psru2yg7hhJbnLT6S1qzhwWeaHHEbRpx
- HbyuXLg1JS/p0N8v5j6D+IKQr7VBO+u2EaVMYqaDWoYG1UlOqNoYXjHzzGUu/0OGPXg2
- leeoG2TPKa5eE3lLalChZ05A6rWt2d3Tqs3Zeijc4lIOysZHTe48u6vQBsylQVEo/ZL/
- DGpA==
-X-Gm-Message-State: APjAAAUXTa5XwURsejLWQSyTF7gB8pHVzewdEcJrBMk3UukF+zK5PZ2P
- gSrte0IkDiYwLwIBhOTCi0o4ZiNLu6HfQWygHTY=
-X-Google-Smtp-Source: APXvYqysJZM0qy4Optr5EEXIMXd0MWBAXIga51LF9bTzClyDT7exLCieg+ZzhGyC3z4ATz0LPetHMJzUUqsXJgCoTdU=
-X-Received: by 2002:a02:144a:: with SMTP id 71mr3138154jag.68.1582914388745;
- Fri, 28 Feb 2020 10:26:28 -0800 (PST)
+ (envelope-from <floppym@gentoo.org>) id 1j7r7D-00024Y-Fx
+ for grub-devel@gnu.org; Fri, 28 Feb 2020 20:40:28 -0500
+Received: from mail.gentoo.org ([2001:470:ea4a:1:5054:ff:fec7:86e4]:57763
+ helo=smtp.gentoo.org)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <floppym@gentoo.org>) id 1j7r7D-00023h-Ag
+ for grub-devel@gnu.org; Fri, 28 Feb 2020 20:40:27 -0500
+Received: from mail-il1-f173.google.com (mail-il1-f173.google.com
+ [209.85.166.173])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+ (No client certificate requested) (Authenticated sender: floppym)
+ by smtp.gentoo.org (Postfix) with ESMTPSA id 70A5E34F3C0
+ for <grub-devel@gnu.org>; Sat, 29 Feb 2020 01:40:24 +0000 (UTC)
+Received: by mail-il1-f173.google.com with SMTP id o18so538782ilg.10
+ for <grub-devel@gnu.org>; Fri, 28 Feb 2020 17:40:24 -0800 (PST)
+X-Gm-Message-State: APjAAAWOelWiH8oD5m27yvl0xPfyXz+wJS4HspAX6cpmF9Oewr2ELLs1
+ L8fC61O7bvDwweMEuK7uyLmOc1ZXLtCNhi4ZaVo=
+X-Google-Smtp-Source: APXvYqwfqUp5XjWo8X1YPGdysPEZOKIzxJELlw5H6/mmAzqrZjgUOgfHUaNbH/GmJpacUMMxJGOcwoIPOlL0y2Z0xLU=
+X-Received: by 2002:a92:d244:: with SMTP id v4mr7244766ilg.114.1582940416366; 
+ Fri, 28 Feb 2020 17:40:16 -0800 (PST)
 MIME-Version: 1.0
 References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
  <19224b16-fc8d-814e-8190-df19d655f9c2@physik.fu-berlin.de>
  <c180d316-36ec-b3c2-00fe-d3680aad1dab@physik.fu-berlin.de>
  <20200228124619.bez2m3e5gggumv5s@tomti.i.net-space.pl>
 In-Reply-To: <20200228124619.bez2m3e5gggumv5s@tomti.i.net-space.pl>
-From: Matt Turner <mattst88@gmail.com>
-Date: Fri, 28 Feb 2020 10:26:17 -0800
-Message-ID: <CAEdQ38Gx3SsToAUkceReZYiC357Zd7x0VC=cGBaqrfCoeRRJ-g@mail.gmail.com>
+From: Mike Gilbert <floppym@gentoo.org>
+Date: Fri, 28 Feb 2020 19:40:05 -0600
+X-Gmail-Original-Message-ID: <CAJ0EP43DjS5Ku89Bv5gFnY3Tu6dGFBm2dMDyNcQABw1+7Go69w@mail.gmail.com>
+Message-ID: <CAJ0EP43DjS5Ku89Bv5gFnY3Tu6dGFBm2dMDyNcQABw1+7Go69w@mail.gmail.com>
 Subject: Re: GRUB 2.06 release
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
  The development of GNU GRUB <grub-devel@gnu.org>,
- Mike Gilbert <floppym@gentoo.org>
+ Matt Turner <mattst88@gmail.com>
 Content-Type: text/plain; charset="UTF-8"
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2607:f8b0:4864:20::d2e
+X-Received-From: 2001:470:ea4a:1:5054:ff:fec7:86e4
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -68,9 +56,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Feb 2020 18:26:31 -0000
+X-List-Received-Date: Sat, 29 Feb 2020 01:40:31 -0000
 
-On Fri, Feb 28, 2020 at 4:46 AM Daniel Kiper <dkiper@net-space.pl> wrote:
+On Fri, Feb 28, 2020 at 6:46 AM Daniel Kiper <dkiper@net-space.pl> wrote:
 >
 > On Tue, Feb 25, 2020 at 02:15:16PM +0100, John Paul Adrian Glaubitz wrote:
 > > Hi!
@@ -98,5 +86,5 @@ On Fri, Feb 28, 2020 at 4:46 AM Daniel Kiper <dkiper@net-space.pl> wrote:
 >
 > Matt, Mike, I added SOB on behalf of you. I hope this is not a problem for you.
 
-Thank you, Daniel. That's perfectly okay with me.
+Yes, that's fine. Thanks.
 
