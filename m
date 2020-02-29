@@ -1,50 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j7r7K-0001O9-9B
-	for mharc-grub-devel@gnu.org; Fri, 28 Feb 2020 20:40:34 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38262)
+	id 1j7thG-0004aw-Mm
+	for mharc-grub-devel@gnu.org; Fri, 28 Feb 2020 23:25:50 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51290)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <floppym@gentoo.org>) id 1j7r7F-0001M2-Pi
- for grub-devel@gnu.org; Fri, 28 Feb 2020 20:40:31 -0500
+ (envelope-from <fedora.dm0@gmail.com>) id 1j7thE-0004ak-LT
+ for grub-devel@gnu.org; Fri, 28 Feb 2020 23:25:49 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <floppym@gentoo.org>) id 1j7r7D-00024Y-Fx
- for grub-devel@gnu.org; Fri, 28 Feb 2020 20:40:28 -0500
-Received: from mail.gentoo.org ([2001:470:ea4a:1:5054:ff:fec7:86e4]:57763
- helo=smtp.gentoo.org)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <floppym@gentoo.org>) id 1j7r7D-00023h-Ag
- for grub-devel@gnu.org; Fri, 28 Feb 2020 20:40:27 -0500
-Received: from mail-il1-f173.google.com (mail-il1-f173.google.com
- [209.85.166.173])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (No client certificate requested) (Authenticated sender: floppym)
- by smtp.gentoo.org (Postfix) with ESMTPSA id 70A5E34F3C0
- for <grub-devel@gnu.org>; Sat, 29 Feb 2020 01:40:24 +0000 (UTC)
-Received: by mail-il1-f173.google.com with SMTP id o18so538782ilg.10
- for <grub-devel@gnu.org>; Fri, 28 Feb 2020 17:40:24 -0800 (PST)
-X-Gm-Message-State: APjAAAWOelWiH8oD5m27yvl0xPfyXz+wJS4HspAX6cpmF9Oewr2ELLs1
- L8fC61O7bvDwweMEuK7uyLmOc1ZXLtCNhi4ZaVo=
-X-Google-Smtp-Source: APXvYqwfqUp5XjWo8X1YPGdysPEZOKIzxJELlw5H6/mmAzqrZjgUOgfHUaNbH/GmJpacUMMxJGOcwoIPOlL0y2Z0xLU=
-X-Received: by 2002:a92:d244:: with SMTP id v4mr7244766ilg.114.1582940416366; 
- Fri, 28 Feb 2020 17:40:16 -0800 (PST)
+ (envelope-from <fedora.dm0@gmail.com>) id 1j7thD-00020x-L9
+ for grub-devel@gnu.org; Fri, 28 Feb 2020 23:25:48 -0500
+Received: from mail-qt1-x841.google.com ([2607:f8b0:4864:20::841]:33388)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <fedora.dm0@gmail.com>)
+ id 1j7thD-00020g-Fs
+ for grub-devel@gnu.org; Fri, 28 Feb 2020 23:25:47 -0500
+Received: by mail-qt1-x841.google.com with SMTP id x8so1549253qts.0
+ for <grub-devel@gnu.org>; Fri, 28 Feb 2020 20:25:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=from:to:subject:date:message-id:mime-version;
+ bh=OlFEQkXDZPYk/wxK10S/Wls2o3aQAviDBbKyQedtSCw=;
+ b=C3GZSOL9B0IV1qfCSUO7xq+0Jfdsi+tako4+kwSNgFtRCh0x87Gk5OBEWXkXT0d5iq
+ b+5X9W+KN1x6YPLOpsudZc6I5ZsvMBnQPUEUTBJ9JOSkaD7nG+K5WBRpLHnVaIqVNYwb
+ fj4N/RAPMDuKp1w+a28iIMGZWhc4eAKxtN2rv4/IELNFXhXT+URqskR6CkRz9p9b94vF
+ kpvrKJQtAMpZjioi0Gr9yGY0CeUVKelu7hDB3lrHOhSpeFofvANLyUfjoO0qbqqKDa78
+ 9WHZv220OgKW93jtmssnZ/d3zvMk0SCOxBfVwaSmvYhfHO5mqwrKZXlX7HmlxbO8xEqD
+ 5Qtg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:subject:date:message-id:mime-version;
+ bh=OlFEQkXDZPYk/wxK10S/Wls2o3aQAviDBbKyQedtSCw=;
+ b=bGoaVa5AGZZ9EIUEJQzMEDIqY/qSex11xDcNSHk1x8U3MQ96E8/9KQ5IE2JI0qgkLh
+ a7/Kzvwoz3uYcBQ1ixXRxcfRejmMdovHs7Jr2LKH4U+NyZ93guef1V1uiahsHgba3PRd
+ t+tjTjPfA+EuSFshvp0VsCD7304+X+/X8SRmN76GHQERgVvlDHgDquXLiKQ2D+GtyhFn
+ 0ffKc9HP/gVECrwbTC1cEoBIrMfaPD63odnRKbAqG9HSTSD8ucoGaCH0n1aKr4ap15ie
+ 5dNmU418emqkfbLWfBUSMupMgQlL9NA+0uu52QlEHu8yqyeztLZnqCZIPWXqTJdQWl2E
+ jc2w==
+X-Gm-Message-State: APjAAAWjZa77S/bXupOxbbkppkoJE7hy31D/vUaMaN+XVZmjxweImKut
+ V7RXKPhdCwnYQ4pJVpsbW0RGAL6t
+X-Google-Smtp-Source: APXvYqytB1WQ3qSTCHOp2icQ1EQsgkxlZwd0bmi7mYEtKoh3XYyvpirDzhcFYk7HsJonEJYajBJNqA==
+X-Received: by 2002:ac8:36dd:: with SMTP id b29mr7034393qtc.285.1582950344827; 
+ Fri, 28 Feb 2020 20:25:44 -0800 (PST)
+Received: from callisto ([2601:986:200:7341:384b:df90:fb2f:c5df])
+ by smtp.gmail.com with ESMTPSA id t13sm6238912qkm.60.2020.02.28.20.25.43
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 28 Feb 2020 20:25:44 -0800 (PST)
+From: David Michael <fedora.dm0@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] fat: Support file modification times
+Date: Fri, 28 Feb 2020 23:25:43 -0500
+Message-ID: <877e06yq7s.fsf@gmail.com>
 MIME-Version: 1.0
-References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
- <19224b16-fc8d-814e-8190-df19d655f9c2@physik.fu-berlin.de>
- <c180d316-36ec-b3c2-00fe-d3680aad1dab@physik.fu-berlin.de>
- <20200228124619.bez2m3e5gggumv5s@tomti.i.net-space.pl>
-In-Reply-To: <20200228124619.bez2m3e5gggumv5s@tomti.i.net-space.pl>
-From: Mike Gilbert <floppym@gentoo.org>
-Date: Fri, 28 Feb 2020 19:40:05 -0600
-X-Gmail-Original-Message-ID: <CAJ0EP43DjS5Ku89Bv5gFnY3Tu6dGFBm2dMDyNcQABw1+7Go69w@mail.gmail.com>
-Message-ID: <CAJ0EP43DjS5Ku89Bv5gFnY3Tu6dGFBm2dMDyNcQABw1+7Go69w@mail.gmail.com>
-Subject: Re: GRUB 2.06 release
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, 
- The development of GNU GRUB <grub-devel@gnu.org>,
- Matt Turner <mattst88@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2001:470:ea4a:1:5054:ff:fec7:86e4
+X-Received-From: 2607:f8b0:4864:20::841
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -56,35 +65,99 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Feb 2020 01:40:31 -0000
+X-List-Received-Date: Sat, 29 Feb 2020 04:25:49 -0000
 
-On Fri, Feb 28, 2020 at 6:46 AM Daniel Kiper <dkiper@net-space.pl> wrote:
->
-> On Tue, Feb 25, 2020 at 02:15:16PM +0100, John Paul Adrian Glaubitz wrote:
-> > Hi!
-> >
-> > On 2/20/20 9:46 AM, John Paul Adrian Glaubitz wrote:
-> > > On 2/19/20 4:01 PM, Daniel Kiper wrote:
-> > >> As I told during my FOSDEM 2020 presentation we are preparing for
-> > >> GRUB 2.06 release. Tentative schedule is below:
-> > >>   - code freeze: 15th of March, 23:59:59 UTC; everything posted after
-> > >>     that date will not be considered as a release material,
-> > >>   - release: taking into account last experience I think that it will
-> > >>     happen no later than June; hopefully earlier; exact date depends
-> > >>     on number of bugs found, etc.
-> > >>
-> > >> So, please plan accordingly...
-> > >
-> > > Let me know when you want me to start the build tests on all architectures.
-> >
-> > FWIW, it would be great if both these fixes could be included in the 2.06 release:
-> >
-> >       * build: Disable PIE in TARGET_CCASFLAGS if needed
-> >         * build: Move TARGET_* assignments earlier
->
-> All are in right now...
->
-> Matt, Mike, I added SOB on behalf of you. I hope this is not a problem for you.
+E.g. this allows comparing file ages on EFI system partitions.
 
-Yes, that's fine. Thanks.
+Signed-off-by: David Michael <fedora.dm0@gmail.com>
+---
+
+Hi,
+
+I tried to make a quick patch for #57621 based on the FAT timestamp
+format as described on Wikipedia.  Is there still a chance to fix this
+issue for 2.06?
+
+Thanks.
+
+David
+
+P.S.  I also made a timestamp conversion for exfat as well, but I didn't
+test it and it's outside the scope of my ESP issue, so I didn't include
+it.  I'll paste it here in case someone wants it in the future.
+
+static int
+grub_fat_timestamp (grub_uint32_t field, grub_uint8_t usec, grub_int32_t *nix) {
+  struct grub_datetime structured = {
+    .year   = (field >> 25) + 1980,
+    .month  = (field & 0x01E00000) >> 21,
+    .day    = (field & 0x001F0000) >> 16,
+    .hour   = (field & 0x0000F800) >> 11,
+    .minute = (field & 0x000007E0) >>  5,
+    .second = (field & 0x0000001F) * 2 + (usec >= 100 ? 1 : 0),
+  };
+
+  /* The conversion below allows seconds=60, so don't trust its validation.  */
+  if ((field & 0x1F) > 29)
+    return 0;
+
+  /* Validate the 10-msec field even though it is rounded down to seconds.  */
+  if (usec > 199)
+    return 0;
+
+  return grub_datetime2unixtime (&structured, nix);
+}
+
+ grub-core/fs/fat.c | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
+diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
+index d544e0af1..b0efb6cbf 100644
+--- a/grub-core/fs/fat.c
++++ b/grub-core/fs/fat.c
+@@ -26,6 +26,7 @@
+ #include <grub/err.h>
+ #include <grub/dl.h>
+ #include <grub/charset.h>
++#include <grub/datetime.h>
+ #ifndef MODE_EXFAT
+ #include <grub/fat.h>
+ #else
+@@ -856,6 +857,24 @@ grub_fat_iterate_dir_next (grub_fshelp_node_t node,
+   return grub_errno ? : GRUB_ERR_EOF;
+ }
+ 
++static int
++grub_fat_timestamp (grub_uint16_t time, grub_uint16_t date, grub_int32_t *nix) {
++  struct grub_datetime structured = {
++    .year   = (date >> 9) + 1980,
++    .month  = (date & 0x01E0) >> 5,
++    .day    = (date & 0x001F),
++    .hour   = (time >> 11),
++    .minute = (time & 0x07E0) >> 5,
++    .second = (time & 0x001F) * 2,
++  };
++
++  /* The conversion below allows seconds=60, so don't trust its validation.  */
++  if ((time & 0x1F) > 29)
++    return 0;
++
++  return grub_datetime2unixtime (&structured, nix);
++}
++
+ #endif
+ 
+ static grub_err_t lookup_file (grub_fshelp_node_t node,
+@@ -968,6 +987,9 @@ grub_fat_dir (grub_device_t device, const char *path, grub_fs_dir_hook_t hook,
+ #else
+       if (ctxt.dir.attr & GRUB_FAT_ATTR_VOLUME_ID)
+ 	continue;
++      info.mtimeset = grub_fat_timestamp (grub_le_to_cpu16 (ctxt.dir.w_time),
++                                          grub_le_to_cpu16 (ctxt.dir.w_date),
++                                          &info.mtime);
+ #endif
+ 
+       if (hook (ctxt.filename, &info, hook_data))
+-- 
+2.21.1
 
