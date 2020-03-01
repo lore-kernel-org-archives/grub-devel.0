@@ -1,78 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j8K8T-0005Nw-SM
-	for mharc-grub-devel@gnu.org; Sun, 01 Mar 2020 03:39:41 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43412)
- by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1j8K8Q-0005Ng-E0
- for grub-devel@gnu.org; Sun, 01 Mar 2020 03:39:39 -0500
+	id 1j8Sry-0000lR-KQ
+	for mharc-grub-devel@gnu.org; Sun, 01 Mar 2020 12:59:14 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34568)
+ by lists.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <cjwatson@ubuntu.com>) id 1j8Srv-0000hd-5t
+ for grub-devel@gnu.org; Sun, 01 Mar 2020 12:59:13 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1j8K8O-0000PZ-PH
- for grub-devel@gnu.org; Sun, 01 Mar 2020 03:39:38 -0500
-Received: from out4-smtp.messagingengine.com ([66.111.4.28]:35067)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1j8K8O-0000PQ-Av
- for grub-devel@gnu.org; Sun, 01 Mar 2020 03:39:36 -0500
-Received: from compute4.internal (compute4.nyi.internal [10.202.2.44])
- by mailout.nyi.internal (Postfix) with ESMTP id AA47C224E4;
- Sun,  1 Mar 2020 03:39:35 -0500 (EST)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute4.internal (MEProxy); Sun, 01 Mar 2020 03:39:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm3; bh=po+QFqgh2DU2f4WhjatpHFp3yI5
- 0zhGHizj8FSVyILA=; b=cHVEKCv0ROVll/8Mar5dG8nqNPV9bU8PU4dKFmkboFk
- FzHWgPawtLdSruJ0aNL6M/RYOSAfliqG7VVtORKflAkRARBwpqpPbPohc0VfZ4vp
- q33ugNFbTevCrqAcz8asxQe6D6Jo4IckIqtbQMagF4/lqOWBZh//TvgE70PirLww
- JaFwDZLDEFQ/W7kfn+xFatAEMCeUP2NR2vFNqFnS3/sujS60k1lW7IxtmciODRA2
- zIvOQ1Q1pK07e63H5yZ93P5WXybyE3BTZHxGkAsbtYkhqogt3jjrCMaJva+k73aL
- 6gie1d8yC7VU7fUjPbXXULZd3ieInclGPvNB4kC8pLw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=po+QFq
- gh2DU2f4WhjatpHFp3yI50zhGHizj8FSVyILA=; b=yZR31FgM8L1lmtSu3wYMhY
- z6R3r8Skk9z7mc+YdbzwGr4SEXWYlXSfN/7tuJzVn92uvjJnSTq2zaJBeR5Vbocr
- o/YfUHCmzP/+LRyUzbNOvXIR9N5FTxGTsxzyh6d/2TITgrpoTk1iTGDk7Ya7i5t4
- Cp+1AvB4dMz3LrXBjs0Z0GzlBU+588K4mUU1YzmyoCyGUC1qlNp7WUh1gapEjEsJ
- z2fK36BAncUztDKAZT1x4YM40aOdn0BnOi9L/aPqHt6e5ggjzUTHW2b9NMbUWHQi
- O4XSxLpukiPHwSG4tWRUN9tvJneSUF8ujJFBwyu7v0dP0L7d1Mbku3SiTTXf8IMw
- ==
-X-ME-Sender: <xms:x3RbXixoj2UgSLmMK4-CelNZyFyicWYKu6Yl2DUV3p2DiWC0ZJLo9w>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedugedruddtuddguddulecutefuodetggdotefrod
- ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
- necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
- enucfjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
- ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeejjedrud
- efrddvfeekrddunecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhf
- rhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:x3RbXszNmw-1R-TajoVv4qg8j6D-dO7V7vrnIERWc6NMBrExG7GfhA>
- <xmx:x3RbXqpswjSYkO8zJe2ldK-QkpFJF-vq7LfAhVm4ZjjsitQsc8Ox9Q>
- <xmx:x3RbXvE7ogJy7LFYEUlR0dc-ypsNiqMK-cgRYia20qSl1mWEmkHugA>
- <xmx:x3RbXv8n1LCVi8tg1Mu_Jqf9RJaEfeWDuEHW3OkMF101HOVCOPkCvg>
-Received: from vm-mail (x4d0dee01.dyn.telefonica.de [77.13.238.1])
- by mail.messagingengine.com (Postfix) with ESMTPA id 9C91D328005D;
- Sun,  1 Mar 2020 03:39:34 -0500 (EST)
-Received: from localhost (ncase [10.192.0.11])
- by vm-mail (OpenSMTPD) with ESMTPSA id 744403f9
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 1 Mar 2020 08:39:33 +0000 (UTC)
-Date: Sun, 1 Mar 2020 09:39:32 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: John Lane <john@lane.uk.net>,
- Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-Subject: Re: [PATCH 2/2] Cryptomount support key files
-Message-ID: <20200301083932.GB9034@ncase>
-References: <20200221210349.22490-1-GNUtoo@cyberdimension.org>
- <20200221210349.22490-2-GNUtoo@cyberdimension.org>
+ (envelope-from <cjwatson@ubuntu.com>) id 1j8Srr-0003IN-OY
+ for grub-devel@gnu.org; Sun, 01 Mar 2020 12:59:11 -0500
+Received: from youngberry.canonical.com ([91.189.89.112]:42252)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <cjwatson@ubuntu.com>) id 1j8Srr-0003I1-I8
+ for grub-devel@gnu.org; Sun, 01 Mar 2020 12:59:07 -0500
+Received: from 139.35.155.90.in-addr.arpa ([90.155.35.139]
+ helo=riva.pelham.vpn.ucam.org)
+ by youngberry.canonical.com with esmtpsa
+ (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.86_2)
+ (envelope-from <cjwatson@ubuntu.com>) id 1j8Srp-0005of-36
+ for grub-devel@gnu.org; Sun, 01 Mar 2020 17:59:05 +0000
+Received: from ns1.pelham.vpn.ucam.org ([172.20.153.2] helo=riva.ucam.org)
+ by riva.pelham.vpn.ucam.org with esmtp (Exim 4.92)
+ (envelope-from <cjwatson@ubuntu.com>) id 1j8Sro-0004fr-84
+ for grub-devel@gnu.org; Sun, 01 Mar 2020 17:59:04 +0000
+Date: Sun, 1 Mar 2020 17:59:04 +0000
+From: Colin Watson <cjwatson@ubuntu.com>
+To: grub-devel@gnu.org
+Subject: [PATCH] Restore patches to po/Makefile.in.in
+Message-ID: <20200301175904.GA17435@riva.ucam.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="7ZAtKRhVyVSsbBD2"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200221210349.22490-2-GNUtoo@cyberdimension.org>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 66.111.4.28
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
+X-Received-From: 91.189.89.112
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -84,261 +44,278 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 01 Mar 2020 08:39:40 -0000
+X-List-Received-Date: Sun, 01 Mar 2020 17:59:13 -0000
 
+These were inadvertently lost during the conversion to Gnulib.  The
+files in po/gettext-patches/ can be imported using "git am" on top of
+the gettext tag corresponding to AM_GNU_GETTEXT_VERSION in configure.ac
+(currently 0.18.3).  They handle translation of messages in shell files,
+make msgfmt output in little-endian format, and arrange to use @SHELL@
+rather than /bin/sh.
 
---7ZAtKRhVyVSsbBD2
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+There were some changes solely for the purpose of distributing extra
+files; for ease of maintenance, I've added these to
+conf/Makefile.extra-dist instead.
 
-On Fri, Feb 21, 2020 at 10:03:49PM +0100, Denis 'GNUtoo' Carikli wrote:
-> From: John Lane <john@lane.uk.net>
->=20
-> Signed-off-by: John Lane <john@lane.uk.net>
-> GNUtoo@cyberdimension.org: rebase
-> Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+Fixes: https://savannah.gnu.org/bugs/?57298
+Signed-off-by: Colin Watson <cjwatson@ubuntu.com>
+---
+ bootstrap.conf                                |  8 +++
+ conf/Makefile.extra-dist                      | 15 ++++++
+ docs/grub-dev.texi                            |  3 ++
+ .../0001-Support-POTFILES-shell.patch         | 54 +++++++++++++++++++
+ ...Handle-gettext_printf-shell-function.patch | 46 ++++++++++++++++
+ ...-Make-msgfmt-output-in-little-endian.patch | 34 ++++++++++++
+ .../0004-Use-SHELL-rather-than-bin-sh.patch   | 26 +++++++++
+ 7 files changed, 186 insertions(+)
+ create mode 100644 po/gettext-patches/0001-Support-POTFILES-shell.patch
+ create mode 100644 po/gettext-patches/0002-Handle-gettext_printf-shell-function.patch
+ create mode 100644 po/gettext-patches/0003-Make-msgfmt-output-in-little-endian.patch
+ create mode 100644 po/gettext-patches/0004-Use-SHELL-rather-than-bin-sh.patch
 
-Same remarks with regards to commit subject and message as for the other
-patch.
-
-> ---
->  grub-core/disk/cryptodisk.c | 46 ++++++++++++++++++++++++++++++++++++-
->  grub-core/disk/geli.c       |  4 +++-
->  grub-core/disk/luks.c       | 44 ++++++++++++++++++++++++-----------
->  include/grub/cryptodisk.h   |  5 +++-
->  include/grub/file.h         |  2 ++
->  5 files changed, 84 insertions(+), 17 deletions(-)
->=20
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index 6d4befc6f..ee2f300dd 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -42,6 +42,9 @@ static const struct grub_arg_option options[] =3D
->      {"all", 'a', 0, N_("Mount all."), 0, 0},
->      {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0=
-},
->      {"header", 'H', 0, N_("Read LUKS header from file"), 0, ARG_TYPE_STR=
-ING},
-> +    {"keyfile", 'k', 0, N_("Key file"), 0, ARG_TYPE_STRING},
-> +    {"keyfile-offset", 'O', 0, N_("Key file offset (bytes)"), 0, ARG_TYP=
-E_INT},
-> +    {"keyfile-size", 'S', 0, N_("Key file data size (bytes)"), 0, ARG_TY=
-PE_INT},
->      {0, 0, 0, 0, 0, 0}
->    };
-> =20
-> @@ -972,6 +975,8 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
->  static int check_boot, have_it;
->  static char *search_uuid;
->  static grub_file_t hdr;
-> +static grub_uint8_t *key, keyfile_buffer[GRUB_CRYPTODISK_MAX_KEYFILE_SIZ=
-E];
-> +static grub_size_t keyfile_size;
-> =20
->  static void
->  cryptodisk_close (grub_cryptodisk_t dev)
-> @@ -1002,7 +1007,7 @@ grub_cryptodisk_scan_device_real (const char *name,=
- grub_disk_t source)
->      if (!dev)
->        continue;
->     =20
-> -    err =3D cr->recover_key (source, dev, hdr);
-> +    err =3D cr->recover_key (source, dev, hdr, key, keyfile_size);
->      if (err)
->      {
->        cryptodisk_close (dev);
-> @@ -1110,6 +1115,45 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, =
-int argc, char **args)
->      hdr =3D NULL;
-> =20
->    have_it =3D 0;
-> +  key =3D NULL;
-> +
-> +  if (state[4].set) /* Key file; fails back to passphrase entry */
-> +    {
-> +      grub_file_t keyfile;
-> +      int keyfile_offset;
-> +      grub_size_t requested_keyfile_size;
-> +
-> +      requested_keyfile_size =3D state[6].set ? grub_strtoul(state[6].ar=
-g, 0, 0) : 0;
-
-I think we should check for conversion errors here when calling
-`grub_strtoul()`. Defaulting to `GRUB_CRYPTODISK_MAX_KEYFILE_SIZE` in
-case the user has typoed seems surprising to me.
-
-> +      if (requested_keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
-> +        grub_printf (N_("Key file size exceeds maximum (%llu)\n"), \
-> +	                     (unsigned long long) GRUB_CRYPTODISK_MAX_KEYFILE_S=
-IZE);
-
-Shouldn't we error out in this case? Same for the below error cases. If
-we do so then we could also get rid of the cascading if statements by
-returning early in case any error occurs.
-
-> +      else
-> +        {
-> +          keyfile_offset =3D state[5].set ? grub_strtoul (state[5].arg, =
-0, 0) : 0;
-> +          keyfile_size =3D requested_keyfile_size ? requested_keyfile_si=
-ze : \
-> +		                             GRUB_CRYPTODISK_MAX_KEYFILE_SIZE;
-
-Hum. So if we're given a keyfile size, then we obviously should read
-exactly that many bytes. I'd argue in the case where the user didn't
-pass a size that we should not use GRUB_CRYPTODISK_MAX_KEYFILE_SIZE, but
-instead stat the file and read it in full. The benefit would be that we
-know how many bytes to expect when calling `grub_file_read()`.
-
-> +          keyfile =3D grub_file_open (state[4].arg, GRUB_FILE_TYPE_LUKS_=
-KEY_FILE);
-> +          if (!keyfile)
-> +            grub_printf (N_("Unable to open key file %s\n"), state[4].ar=
-g);
-> +          else if (grub_file_seek (keyfile, keyfile_offset) =3D=3D (grub=
-_off_t)-1)
-> +            grub_printf (N_("Unable to seek to offset %d in key file\n")=
-, keyfile_offset);
-> +          else
-> +            {
-> +              keyfile_size =3D grub_file_read (keyfile, keyfile_buffer, =
-keyfile_size);
-> +              if (keyfile_size =3D=3D (grub_size_t)-1)
-> +                 grub_printf (N_("Error reading key file\n"));
-> +	      else if (requested_keyfile_size && (keyfile_size !=3D requested_k=
-eyfile_size))
-> +                 grub_printf (N_("Cannot read %llu bytes for key file (r=
-ead %llu bytes)\n"),
-> +                                                (unsigned long long) req=
-uested_keyfile_size,
-> +						(unsigned long long) keyfile_size);
-> +              else
-> +                key =3D keyfile_buffer;
-> +	    }
-> +        }
-> +    }
-> +
-
-Indentation in the above block is wrong, eight consecutive spaces should
-be converted to a tab.
-
->    if (state[0].set)
->      {
->        grub_cryptodisk_t dev;
-> diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-> index f4394eb42..da6aa6a63 100644
-> --- a/grub-core/disk/geli.c
-> +++ b/grub-core/disk/geli.c
-> @@ -401,7 +401,9 @@ configure_ciphers (grub_disk_t disk, const char *chec=
-k_uuid,
-> =20
->  static grub_err_t
->  recover_key (grub_disk_t source, grub_cryptodisk_t dev,
-> -	     grub_file_t hdr __attribute__ ((unused)) )
-> +	     grub_file_t hdr __attribute__ ((unused)),
-> +	     grub_uint8_t *key __attribute__ ((unused)),
-> +	     grub_size_t keyfile_size __attribute__ ((unused)) )
->  {
->    grub_size_t keysize;
->    grub_uint8_t digest[GRUB_CRYPTO_MAX_MDLEN];
-
-Same as with the other patch, you'll also have to adjust
-"grub-core/disk/luks2.c".
-
-> diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-> index 950e89237..54b1cfe70 100644
-> --- a/grub-core/disk/luks.c
-> +++ b/grub-core/disk/luks.c
-> @@ -164,12 +164,16 @@ configure_ciphers (grub_disk_t disk, const char *ch=
-eck_uuid,
->  static grub_err_t
->  luks_recover_key (grub_disk_t source,
->  		  grub_cryptodisk_t dev,
-> -	          grub_file_t hdr)
-> +		  grub_file_t hdr,
-> +		  grub_uint8_t *keyfile_bytes,
-> +		  grub_size_t keyfile_bytes_size)
->  {
->    struct grub_luks_phdr header;
->    grub_size_t keysize;
->    grub_uint8_t *split_key =3D NULL;
-> -  char passphrase[MAX_PASSPHRASE] =3D "";
-> +  char interactive_passphrase[MAX_PASSPHRASE] =3D "";
-> +  grub_uint8_t *passphrase;
-> +  grub_size_t passphrase_length;
->    grub_uint8_t candidate_digest[sizeof (header.mkDigest)];
->    unsigned i;
->    grub_size_t length;
-> @@ -206,18 +210,30 @@ luks_recover_key (grub_disk_t source,
->    if (!split_key)
->      return grub_errno;
-> =20
-> -  /* Get the passphrase from the user.  */
-> -  tmp =3D NULL;
-> -  if (source->partition)
-> -    tmp =3D grub_partition_get_name (source->partition);
-> -  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
-> -	       source->partition ? "," : "", tmp ? : "",
-> -	       dev->uuid);
-> -  grub_free (tmp);
-> -  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-> +  if (keyfile_bytes)
->      {
-> -      grub_free (split_key);
-> -      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied=
-");
-> +      /* Use bytestring from key file as passphrase */
-> +      passphrase =3D keyfile_bytes;
-> +      passphrase_length =3D keyfile_bytes_size;
-> +    }
-> +  else
-> +    {
-> +      /* Get the passphrase from the user.  */
-> +      tmp =3D NULL;
-> +      if (source->partition)
-> +        tmp =3D grub_partition_get_name (source->partition);
-> +      grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->na=
-me,
-> +		    source->partition ? "," : "", tmp ? : "", dev->uuid);
-> +      grub_free (tmp);
-> +      if (!grub_password_get (interactive_passphrase, MAX_PASSPHRASE))
-> +        {
-> +          grub_free (split_key);
-> +          return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supp=
-lied");
-> +        }
-> +
-> +      passphrase =3D (grub_uint8_t *)interactive_passphrase;
-> +      passphrase_length =3D grub_strlen (interactive_passphrase);
-> +
->      }
-
-Please remove the newline before the brace.
-
-The rest looks fine to me.
-
-Patrick
-
---7ZAtKRhVyVSsbBD2
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEtmscHsieVjl9VyNUEXxntp6r8SwFAl5bdMQACgkQEXxntp6r
-8SwbQxAAsa3/65HhqtsIY1Xtm223nXwC4D+GI5AcjM9YBet/lOsy4QZAwCLTd6ef
-Lfyb2PqLQIGPswoQIdbXaZrUa5t8XBrial3CakiCd/HJrL89N512DDz6JEPdxq7W
-Rm2Nl+rSoHa7E9uLDJu+jPLSey4V1TGNp5ZSfxQXbwvEX3CNIQwRb1Rvewci5tV0
-zkCVHtSg5qqG1CCZhbGahnIwNHejNwoHsuthcTWiruxxTQ6e/vsckDwYax+sTTFH
-SCXyNZnGPcijoyKdD8v4wp3m3h1i+no6LtAfLCuJXrdpcgMZ2b2xm2Ff+TD4+etl
-32YDVsDVVEc+FTyiEYsP4pfptDZV6SYY1+HPVSf1wY27YGAXG444wU7bb59qkcms
-F3K8f/lAYKZGBYw/7im3cxfYj+I7ySGQp2KaazXfWzSIu2e70VQUFFKb8vkiHhR6
-GS7AsXhuzzs1p9oo1IeLLfkNfdwzFpNP+fbwtPaVmZcOlrtlH3YoOa+FHk9qj4hp
-2Vu9GCelkvOjBENtJdgSl+dB7EBg/wcY9CT8+cmFpdmuDytC235gucSnqAwHsIhg
-IDy2m0B1QN0c00fYoNSvvivwc9kDOpsuLSvbW8jexjyR5Pue5nyAv+301hdy52ak
-3TMSiFm/wDY/yWji9p7bzJzLi1VWuxITf4wyeh0hf+vgAa84QtE=
-=z4v4
------END PGP SIGNATURE-----
-
---7ZAtKRhVyVSsbBD2--
+diff --git a/bootstrap.conf b/bootstrap.conf
+index 22b908f36..6d383240e 100644
+--- a/bootstrap.conf
++++ b/bootstrap.conf
+@@ -83,6 +83,14 @@ bootstrap_post_import_hook () {
+     patch -d grub-core/lib/gnulib -p2 \
+       < "grub-core/lib/gnulib-patches/$patchname.patch"
+   done
++  for patchname in \
++      0001-Support-POTFILES-shell \
++      0002-Handle-gettext_printf-shell-function \
++      0003-Make-msgfmt-output-in-little-endian \
++      0004-Use-SHELL-rather-than-bin-sh; do
++    patch -d po -p3 \
++      < "po/gettext-patches/$patchname.patch"
++  done
+   FROM_BOOTSTRAP=1 ./autogen.sh
+   set +e  # bootstrap expects this
+ }
+diff --git a/conf/Makefile.extra-dist b/conf/Makefile.extra-dist
+index 32b217853..37dc3aa10 100644
+--- a/conf/Makefile.extra-dist
++++ b/conf/Makefile.extra-dist
+@@ -111,6 +111,21 @@ EXTRA_DIST += grub-core/osdep/windows/password.c
+ EXTRA_DIST += grub-core/osdep/windows/random.c
+ EXTRA_DIST += grub-core/osdep/windows/sleep.c
+ 
++EXTRA_DIST += po/gettext-patches/0001-Support-POTFILES-shell.patch
++EXTRA_DIST += po/gettext-patches/0002-Handle-gettext_printf-shell-function.patch
++EXTRA_DIST += po/gettext-patches/0003-Make-msgfmt-output-in-little-endian.patch
++EXTRA_DIST += po/gettext-patches/0004-Use-SHELL-rather-than-bin-sh.patch
++
++EXTRA_DIST += po/POTFILES-shell.in
++EXTRA_DIST += po/README
++EXTRA_DIST += po/Rules-translit
++EXTRA_DIST += po/Rules-windowsdir
++EXTRA_DIST += po/arabic.sed
++EXTRA_DIST += po/cyrillic.sed
++EXTRA_DIST += po/greek.sed
++EXTRA_DIST += po/grub.d.sed
++EXTRA_DIST += po/hebrew.sed
++
+ EXTRA_DIST += tests/dfly-mbr-mbexample.mbr.img.gz
+ EXTRA_DIST += tests/dfly-mbr-mbexample.dfly.img.gz
+ 
+diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
+index 837873094..24d17b8ec 100644
+--- a/docs/grub-dev.texi
++++ b/docs/grub-dev.texi
+@@ -547,6 +547,9 @@ AC_SYS_LARGEFILE
+ 
+ @end example
+ 
++It will also be necessary to adjust the patches in
++@file{po/gettext-patches/} to apply to an older version of gettext.
++
+ @node jsmn
+ @section jsmn
+ 
+diff --git a/po/gettext-patches/0001-Support-POTFILES-shell.patch b/po/gettext-patches/0001-Support-POTFILES-shell.patch
+new file mode 100644
+index 000000000..5a5d1ec00
+--- /dev/null
++++ b/po/gettext-patches/0001-Support-POTFILES-shell.patch
+@@ -0,0 +1,54 @@
++From d5bbd8f60aacb0f73ea5a0bde999152c467d0e78 Mon Sep 17 00:00:00 2001
++From: Colin Watson <cjwatson@debian.org>
++Date: Sun, 1 Mar 2020 11:57:58 +0000
++Subject: [PATCH 1/4] Support POTFILES-shell
++
++---
++ gettext-runtime/po/Makefile.in.in | 24 ++++++++++++++++++++++--
++ 1 file changed, 22 insertions(+), 2 deletions(-)
++
++diff --git a/gettext-runtime/po/Makefile.in.in b/gettext-runtime/po/Makefile.in.in
++index fabdc76c9..32e9323d3 100644
++--- a/gettext-runtime/po/Makefile.in.in
+++++ b/gettext-runtime/po/Makefile.in.in
++@@ -142,7 +142,7 @@ stamp-po: $(srcdir)/$(DOMAIN).pot
++ # The determination of whether the package xyz is a GNU one is based on the
++ # heuristic whether some file in the top level directory mentions "GNU xyz".
++ # If GNU 'find' is available, we avoid grepping through monster files.
++-$(DOMAIN).pot-update: $(POTFILES) $(srcdir)/POTFILES.in remove-potcdate.sed
+++$(DOMAIN).pot-update: $(POTFILES) $(srcdir)/POTFILES.in $(srcdir)/POTFILES-shell.in remove-potcdate.sed
++ 	if { if (LC_ALL=C find --version) 2>/dev/null | grep GNU >/dev/null; then \
++ 	       LC_ALL=C find -L $(top_srcdir) -maxdepth 1 -type f -size -10000000c -exec grep 'GNU @PACKAGE@' /dev/null '{}' ';' 2>/dev/null; \
++ 	     else \
++@@ -175,7 +175,27 @@ $(DOMAIN).pot-update: $(POTFILES) $(srcdir)/POTFILES.in remove-potcdate.sed
++ 	      --package-version='@VERSION@' \
++ 	      --msgid-bugs-address="$$msgid_bugs_address" \
++ 	    ;; \
++-	esac
+++	esac; \
+++	case `$(XGETTEXT) --version | sed 1q | sed -e 's,^[^0-9]*,,'` in \
+++	  '' | 0.[0-9] | 0.[0-9].* | 0.1[0-5] | 0.1[0-5].* | 0.16 | 0.16.[0-1]*) \
+++	    $(XGETTEXT) --default-domain=$(DOMAIN) --directory=$(top_srcdir) \
+++	      --add-comments=TRANSLATORS: @XGETTEXT_EXTRA_OPTIONS@ \
+++	      --files-from=$(srcdir)/POTFILES-shell.in \
+++	      --copyright-holder='$(COPYRIGHT_HOLDER)' \
+++	      --msgid-bugs-address="$$msgid_bugs_address" \
+++	      --join-existing --language=Shell --keyword=gettext_quoted \
+++	    ;; \
+++	  *) \
+++	    $(XGETTEXT) --default-domain=$(DOMAIN) --directory=$(top_srcdir) \
+++	      --add-comments=TRANSLATORS: @XGETTEXT_EXTRA_OPTIONS@ \
+++	      --files-from=$(srcdir)/POTFILES-shell.in \
+++	      --copyright-holder='$(COPYRIGHT_HOLDER)' \
+++	      --package-name="$${package_gnu}@PACKAGE@" \
+++	      --package-version='@VERSION@' \
+++	      --msgid-bugs-address="$$msgid_bugs_address" \
+++	      --join-existing --language=Shell --keyword=gettext_quoted \
+++	    ;; \
+++	esac; \
++ 	test ! -f $(DOMAIN).po || { \
++ 	  if test -f $(srcdir)/$(DOMAIN).pot; then \
++ 	    sed -f remove-potcdate.sed < $(srcdir)/$(DOMAIN).pot > $(DOMAIN).1po && \
++-- 
++2.17.1
++
+diff --git a/po/gettext-patches/0002-Handle-gettext_printf-shell-function.patch b/po/gettext-patches/0002-Handle-gettext_printf-shell-function.patch
+new file mode 100644
+index 000000000..2767ed65e
+--- /dev/null
++++ b/po/gettext-patches/0002-Handle-gettext_printf-shell-function.patch
+@@ -0,0 +1,46 @@
++From fd17c51f2e6c87427679fbdfb5f6224ff48795db Mon Sep 17 00:00:00 2001
++From: Colin Watson <cjwatson@debian.org>
++Date: Sun, 1 Mar 2020 12:00:41 +0000
++Subject: [PATCH 2/4] Handle gettext_printf shell function
++
++Extract gettext_printf arguments.
++
++Run grub.d.sed over strings extracted from util/grub.d/, in order to set
++c-format flags (xgettext refuses to include these itself for strings it
++extracted from a shell file, but these really are c-format).
++---
++ gettext-runtime/po/Makefile.in.in | 8 ++++++--
++ 1 file changed, 6 insertions(+), 2 deletions(-)
++
++diff --git a/gettext-runtime/po/Makefile.in.in b/gettext-runtime/po/Makefile.in.in
++index 32e9323d3..32e0c99a2 100644
++--- a/gettext-runtime/po/Makefile.in.in
+++++ b/gettext-runtime/po/Makefile.in.in
++@@ -183,7 +183,8 @@ $(DOMAIN).pot-update: $(POTFILES) $(srcdir)/POTFILES.in $(srcdir)/POTFILES-shell
++ 	      --files-from=$(srcdir)/POTFILES-shell.in \
++ 	      --copyright-holder='$(COPYRIGHT_HOLDER)' \
++ 	      --msgid-bugs-address="$$msgid_bugs_address" \
++-	      --join-existing --language=Shell --keyword=gettext_quoted \
+++	      --join-existing --language=Shell \
+++	      --keyword=gettext_quoted --keyword=gettext_printf \
++ 	    ;; \
++ 	  *) \
++ 	    $(XGETTEXT) --default-domain=$(DOMAIN) --directory=$(top_srcdir) \
++@@ -193,10 +194,13 @@ $(DOMAIN).pot-update: $(POTFILES) $(srcdir)/POTFILES.in $(srcdir)/POTFILES-shell
++ 	      --package-name="$${package_gnu}@PACKAGE@" \
++ 	      --package-version='@VERSION@' \
++ 	      --msgid-bugs-address="$$msgid_bugs_address" \
++-	      --join-existing --language=Shell --keyword=gettext_quoted \
+++	      --join-existing --language=Shell \
+++	      --keyword=gettext_quoted --keyword=gettext_printf \
++ 	    ;; \
++ 	esac; \
++ 	test ! -f $(DOMAIN).po || { \
+++	  sed -f grub.d.sed < $(DOMAIN).po > $(DOMAIN).1po && \
+++	  mv $(DOMAIN).1po $(DOMAIN).po; \
++ 	  if test -f $(srcdir)/$(DOMAIN).pot; then \
++ 	    sed -f remove-potcdate.sed < $(srcdir)/$(DOMAIN).pot > $(DOMAIN).1po && \
++ 	    sed -f remove-potcdate.sed < $(DOMAIN).po > $(DOMAIN).2po && \
++-- 
++2.17.1
++
+diff --git a/po/gettext-patches/0003-Make-msgfmt-output-in-little-endian.patch b/po/gettext-patches/0003-Make-msgfmt-output-in-little-endian.patch
+new file mode 100644
+index 000000000..414161133
+--- /dev/null
++++ b/po/gettext-patches/0003-Make-msgfmt-output-in-little-endian.patch
+@@ -0,0 +1,34 @@
++From 156c523e2945c9b43c5500fb93988b0dd2f08d75 Mon Sep 17 00:00:00 2001
++From: Vladimir Serbinenko <phcoder@gmail.com>
++Date: Sun, 1 Mar 2020 12:09:25 +0000
++Subject: [PATCH 3/4] Make msgfmt output in little-endian
++
++GRUB expects this.
++---
++ gettext-runtime/po/Makefile.in.in | 6 +++---
++ 1 file changed, 3 insertions(+), 3 deletions(-)
++
++diff --git a/gettext-runtime/po/Makefile.in.in b/gettext-runtime/po/Makefile.in.in
++index 32e0c99a2..f3ef54c39 100644
++--- a/gettext-runtime/po/Makefile.in.in
+++++ b/gettext-runtime/po/Makefile.in.in
++@@ -84,13 +84,13 @@ CATALOGS = @CATALOGS@
++ 
++ .po.mo:
++ 	@echo "$(MSGFMT) -c -o $@ $<"; \
++-	$(MSGFMT) -c -o t-$@ $< && mv t-$@ $@
+++	$(MSGFMT) --endianness=little -c -o t-$@ $< && mv t-$@ $@
++ 
++ .po.gmo:
++ 	@lang=`echo $* | sed -e 's,.*/,,'`; \
++ 	test "$(srcdir)" = . && cdcmd="" || cdcmd="cd $(srcdir) && "; \
++-	echo "$${cdcmd}rm -f $${lang}.gmo && $(GMSGFMT) -c --statistics --verbose -o $${lang}.gmo $${lang}.po"; \
++-	cd $(srcdir) && rm -f $${lang}.gmo && $(GMSGFMT) -c --statistics --verbose -o t-$${lang}.gmo $${lang}.po && mv t-$${lang}.gmo $${lang}.gmo
+++	echo "$${cdcmd}rm -f $${lang}.gmo && $(GMSGFMT) --endianness=little -c --statistics --verbose -o $${lang}.gmo $${lang}.po"; \
+++	cd $(srcdir) && rm -f $${lang}.gmo && $(GMSGFMT) --endianness=little -c --statistics --verbose -o t-$${lang}.gmo $${lang}.po && mv t-$${lang}.gmo $${lang}.gmo
++ 
++ .sin.sed:
++ 	sed -e '/^#/d' $< > t-$@
++-- 
++2.17.1
++
+diff --git a/po/gettext-patches/0004-Use-SHELL-rather-than-bin-sh.patch b/po/gettext-patches/0004-Use-SHELL-rather-than-bin-sh.patch
+new file mode 100644
+index 000000000..790521d3f
+--- /dev/null
++++ b/po/gettext-patches/0004-Use-SHELL-rather-than-bin-sh.patch
+@@ -0,0 +1,26 @@
++From f36f12e77798223ee7ee882c0d09e0e63db11454 Mon Sep 17 00:00:00 2001
++From: Colin Watson <cjwatson@debian.org>
++Date: Sun, 1 Mar 2020 12:14:07 +0000
++Subject: [PATCH 4/4] Use @SHELL rather than /bin/sh
++
++/bin/sh might not exist.
++---
++ gettext-runtime/po/Makefile.in.in | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/gettext-runtime/po/Makefile.in.in b/gettext-runtime/po/Makefile.in.in
++index f3ef54c39..285a55a9d 100644
++--- a/gettext-runtime/po/Makefile.in.in
+++++ b/gettext-runtime/po/Makefile.in.in
++@@ -16,7 +16,7 @@ VERSION = @VERSION@
++ PACKAGE_BUGREPORT = @PACKAGE_BUGREPORT@
++ 
++ SED = @SED@
++-SHELL = /bin/sh
+++SHELL = @SHELL@
++ @SET_MAKE@
++ 
++ srcdir = @srcdir@
++-- 
++2.17.1
++
+-- 
+2.17.1
 
