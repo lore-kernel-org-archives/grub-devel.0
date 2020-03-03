@@ -1,91 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j9BQg-0001FW-WE
-	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2020 12:34:03 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38747)
+	id 1j9DPZ-0000v3-PH
+	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2020 14:41:01 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60840)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <glaubitz@physik.fu-berlin.de>) id 1j9BQf-0001DR-3B
- for grub-devel@gnu.org; Tue, 03 Mar 2020 12:34:02 -0500
+ (envelope-from <fedora.dm0@gmail.com>) id 1j9DPW-0000rO-Fl
+ for grub-devel@gnu.org; Tue, 03 Mar 2020 14:40:59 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <glaubitz@physik.fu-berlin.de>) id 1j9BQd-0000CQ-VZ
- for grub-devel@gnu.org; Tue, 03 Mar 2020 12:34:00 -0500
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:32877)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1j9BQd-00009q-PC
- for grub-devel@gnu.org; Tue, 03 Mar 2020 12:33:59 -0500
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.93) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1j9BQZ-003KEu-IQ; Tue, 03 Mar 2020 18:33:55 +0100
-Received: from p57bd9e8b.dip0.t-ipconnect.de ([87.189.158.139]
- helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.85)
- with esmtpsa (TLSv1.2:ECDHE-RSA-AES128-GCM-SHA256:128)
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id <1j9BQZ-001XOk-Bp>; Tue, 03 Mar 2020 18:33:55 +0100
-Subject: Re: GRUB 2.06 release
-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
- <20200303172603.2dm67gmy7ga7hj6k@tomti.i.net-space.pl>
-Cc: Daniel Kiper <dkiper@net-space.pl>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
- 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
- scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <5b96bf82-6029-34a4-5049-5458f1f117fe@physik.fu-berlin.de>
-Date: Tue, 3 Mar 2020 18:33:54 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.5.0
+ (envelope-from <fedora.dm0@gmail.com>) id 1j9DPV-0003dB-9a
+ for grub-devel@gnu.org; Tue, 03 Mar 2020 14:40:58 -0500
+Received: from mail-qt1-x843.google.com ([2607:f8b0:4864:20::843]:37305)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <fedora.dm0@gmail.com>)
+ id 1j9DPV-0003cb-3T
+ for grub-devel@gnu.org; Tue, 03 Mar 2020 14:40:57 -0500
+Received: by mail-qt1-x843.google.com with SMTP id j34so3796623qtk.4
+ for <grub-devel@gnu.org>; Tue, 03 Mar 2020 11:40:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=from:to:subject:date:message-id:mime-version;
+ bh=e7850NB8fQivv3HW1NGR7YU0mSyQll/KA3KDNMzAdfA=;
+ b=gPO8q4wpF6cFugp+6CvzAIESW+q/qr+4n+FrDKU/Njzv7o1EZklYzQ1sUdQQt79t2L
+ 3ygCntW6PI7jn5LmaQr9sWnKp8Zz+wmWIey6qd9i09PTQOCp9KcPkJgEHamBIUlJfp6u
+ sZ0+OGA5mMOr0KeWhrsEH0jspvU/nsgM9tu9eEosF5teVGKbWHfPSE8xgupOiZhDpAND
+ LG3NQCJnwjlwZpWv1HxSDdtCpCvtg0H3eSj6oxTGksrLYygVJY7tKytFSbN2azQN2GWG
+ sg2aAKYbwk65Ks2V5ArK8QkdayJBTMVxR948/Id/PB+6R6xSrcRHQoOSuPgeXTl3E4fK
+ PrSA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:subject:date:message-id:mime-version;
+ bh=e7850NB8fQivv3HW1NGR7YU0mSyQll/KA3KDNMzAdfA=;
+ b=C7RldTPfLt2HRsVXr8XVSclUhibdqeEGwaUjZaPh4t9emndYcsIkhLn8QEdrHBxhq+
+ TZ9t7CuLvX1odXEU/r3jV0xg5jw2Ahba3Qdj9H9lUdGlBmo/MD7KFjoGKHh0qoVEnqP2
+ NLmfAo/tW7Bs39VluDp/NJ/kQ0m7fcQLdMRUqucn1ha4uUgIZEPAxDuixLvcn404woOJ
+ pf0SUMyFwYRlMy26eWxtC87b7IUf6keNTSLWKIpCwDTX/hJaXx1OQ5oarKadFI06OeZ7
+ QrwnPIRZW3Extj3Zti7nrlzZw+ClRV5Ch4Ho2gY3xZgI0Yy1rfxevw/giGVZEm6Sn8aG
+ QAtA==
+X-Gm-Message-State: ANhLgQ0OXN+pOybqO9aXkYnI5hvROez9vwJJtsvrc5S4rLaZa5vizji6
+ TozWoo3pS1wKf7BYyEcjvWlYzHJg
+X-Google-Smtp-Source: ADFU+vv0BQpUiQ0+lm8oeAAd8Kba/9k1avG2ki8zS0L6hm6EV9VYOfo/mKwzaGZRn7tdHFowYMJVCw==
+X-Received: by 2002:ac8:108d:: with SMTP id a13mr469490qtj.230.1583264455915; 
+ Tue, 03 Mar 2020 11:40:55 -0800 (PST)
+Received: from callisto ([2601:986:200:7341:384b:df90:fb2f:c5df])
+ by smtp.gmail.com with ESMTPSA id 4sm8187649qky.106.2020.03.03.11.40.55
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 03 Mar 2020 11:40:55 -0800 (PST)
+From: David Michael <fedora.dm0@gmail.com>
+To: grub-devel@gnu.org
+Subject: [PATCH v2 1/2] exfat: Save the matching directory entry when iterating
+Date: Tue, 03 Mar 2020 14:40:54 -0500
+Message-ID: <87v9nl8bw9.fsf@gmail.com>
 MIME-Version: 1.0
-In-Reply-To: <20200303172603.2dm67gmy7ga7hj6k@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Originating-IP: 87.189.158.139
+Content-Type: text/plain
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 130.133.4.66
+X-Received-From: 2607:f8b0:4864:20::843
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -97,28 +65,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Mar 2020 17:34:02 -0000
+X-List-Received-Date: Tue, 03 Mar 2020 19:40:59 -0000
 
-On 3/3/20 6:26 PM, Daniel Kiper wrote:
-> On Wed, Feb 19, 2020 at 04:01:38PM +0100, Daniel Kiper wrote:
->> Hi all,
->>
->> As I told during my FOSDEM 2020 presentation we are preparing for
->> GRUB 2.06 release. Tentative schedule is below:
->>   - code freeze: 15th of March, 23:59:59 UTC; everything posted after
->>     that date will not be considered as a release material,
-> 
-> Just a kind reminder... Less than two weeks left...
+This provides the node's attributes outside the search function.
 
-I really appreciate the faster release cycle. Much appreciated!
+Signed-off-by: David Michael <fedora.dm0@gmail.com>
+---
 
-Thanks a lot for your efforts, Daniel!
+I had to copy an extra struct to support exfat mtimes, so I put it in a
+separate patch for readability.
 
-Adrian
+ grub-core/fs/fat.c | 31 ++++++++++++++++---------------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
 
+diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
+index d544e0af1..dc493add2 100644
+--- a/grub-core/fs/fat.c
++++ b/grub-core/fs/fat.c
+@@ -596,6 +596,7 @@ struct grub_fat_iterate_context
+ {
+ #ifdef MODE_EXFAT
+   struct grub_fat_dir_node dir;
++  struct grub_fat_dir_entry entry;
+ #else
+   struct grub_fat_dir_entry dir;
+ #endif
+@@ -642,27 +643,27 @@ grub_fat_iterate_dir_next (grub_fshelp_node_t node,
+   grub_memset (&ctxt->dir, 0, sizeof (ctxt->dir));
+   while (1)
+     {
+-      struct grub_fat_dir_entry dir;
++      struct grub_fat_dir_entry *dir = &ctxt->entry;
+ 
+-      ctxt->offset += sizeof (dir);
++      ctxt->offset += sizeof (*dir);
+ 
+-      if (grub_fat_read_data (node->disk, node, 0, 0, ctxt->offset, sizeof (dir),
+-			      (char *) &dir)
+-	   != sizeof (dir))
++      if (grub_fat_read_data (node->disk, node, 0, 0, ctxt->offset, sizeof (*dir),
++			      (char *) dir)
++	   != sizeof (*dir))
+ 	break;
+ 
+-      if (dir.entry_type == 0)
++      if (dir->entry_type == 0)
+ 	break;
+-      if (!(dir.entry_type & 0x80))
++      if (!(dir->entry_type & 0x80))
+ 	continue;
+ 
+-      if (dir.entry_type == 0x85)
++      if (dir->entry_type == 0x85)
+ 	{
+ 	  unsigned i, nsec, slots = 0;
+ 
+-	  nsec = dir.type_specific.file.secondary_count;
++	  nsec = dir->type_specific.file.secondary_count;
+ 
+-	  ctxt->dir.attr = grub_cpu_to_le16 (dir.type_specific.file.attr);
++	  ctxt->dir.attr = grub_cpu_to_le16 (dir->type_specific.file.attr);
+ 	  ctxt->dir.have_stream = 0;
+ 	  for (i = 0; i < nsec; i++)
+ 	    {
+@@ -705,7 +706,7 @@ grub_fat_iterate_dir_next (grub_fshelp_node_t node,
+ 
+ 	  if (i != nsec)
+ 	    {
+-	      ctxt->offset -= sizeof (dir);
++	      ctxt->offset -= sizeof (*dir);
+ 	      continue;
+ 	    }
+ 
+@@ -715,16 +716,16 @@ grub_fat_iterate_dir_next (grub_fshelp_node_t node,
+ 	  return 0;
+ 	}
+       /* Allocation bitmap. */
+-      if (dir.entry_type == 0x81)
++      if (dir->entry_type == 0x81)
+ 	continue;
+       /* Upcase table. */
+-      if (dir.entry_type == 0x82)
++      if (dir->entry_type == 0x82)
+ 	continue;
+       /* Volume label. */
+-      if (dir.entry_type == 0x83)
++      if (dir->entry_type == 0x83)
+ 	continue;
+       grub_dprintf ("exfat", "unknown primary type 0x%02x\n",
+-		    dir.entry_type);
++		    dir->entry_type);
+     }
+   return grub_errno ? : GRUB_ERR_EOF;
+ }
 -- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+2.21.1
+
 
