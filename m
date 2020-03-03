@@ -1,56 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j99fI-0001ex-Bb
+	id 1j99fI-0001fH-HG
 	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2020 10:41:00 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40857)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43882)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <julian.klode@canonical.com>) id 1j98w8-00074H-HI
- for grub-devel@gnu.org; Tue, 03 Mar 2020 09:54:21 -0500
+ (envelope-from <julian.klode@canonical.com>) id 1j99Ex-0005K3-7K
+ for grub-devel@gnu.org; Tue, 03 Mar 2020 10:13:48 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <julian.klode@canonical.com>) id 1j98w6-0005RM-91
- for grub-devel@gnu.org; Tue, 03 Mar 2020 09:54:20 -0500
-Received: from youngberry.canonical.com ([91.189.89.112]:58571)
+ (envelope-from <julian.klode@canonical.com>) id 1j99Ew-0003OI-35
+ for grub-devel@gnu.org; Tue, 03 Mar 2020 10:13:47 -0500
+Received: from youngberry.canonical.com ([91.189.89.112]:59350)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
  (Exim 4.71) (envelope-from <julian.klode@canonical.com>)
- id 1j98w6-0005Qz-3L
- for grub-devel@gnu.org; Tue, 03 Mar 2020 09:54:18 -0500
-Received: from mail-wm1-f69.google.com ([209.85.128.69])
+ id 1j99Ev-0003O2-UQ
+ for grub-devel@gnu.org; Tue, 03 Mar 2020 10:13:46 -0500
+Received: from mail-wr1-f72.google.com ([209.85.221.72])
  by youngberry.canonical.com with esmtps
  (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.86_2)
- (envelope-from <julian.klode@canonical.com>) id 1j98w4-0004Ur-0w
- for grub-devel@gnu.org; Tue, 03 Mar 2020 14:54:16 +0000
-Received: by mail-wm1-f69.google.com with SMTP id d129so1192010wmd.2
- for <grub-devel@gnu.org>; Tue, 03 Mar 2020 06:54:16 -0800 (PST)
+ (envelope-from <julian.klode@canonical.com>) id 1j99Eu-0005p9-Hs
+ for grub-devel@gnu.org; Tue, 03 Mar 2020 15:13:44 +0000
+Received: by mail-wr1-f72.google.com with SMTP id t14so1342622wrs.12
+ for <grub-devel@gnu.org>; Tue, 03 Mar 2020 07:13:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=2gtkQmVTu6DCnsY4QTXU+DcUz3c6k/3U8N+XCTyF1LQ=;
- b=IW6hJ19ePLjUttS/PuYa8dsU3kjyBlVIDB1HD1tP2RFVrVv/nXzKUeu8ylPPYUtMKO
- ZA5hcRrRPoTsZip2L4Mr7s7Gl2jvLcmFOcoYj/wDUG3bv7DDsFeGhEhU1IAak9qkzvDt
- ingTh8knAq+1Bhq+nVRSRZ/FIfJ5OZMDkgZS/XM27DWgwnr+oOcAPZO3GXor1T+iR1VU
- pIf9p4dyP1xVHUZHyAy8Rv3qojxcugp1uFGIiRaWdO9Era+qh1LovbcI6C2qJRfhJklp
- U6hn4yjs63FmH70YiHjJnqRbKNqzjVT0emUoq8xKDvmuujhC8KHTSKn++PKpCdxDV5Uz
- HryQ==
-X-Gm-Message-State: ANhLgQ02Gv7RBy+i66IZlbMzR2xsYxi1CTjiyVUJqeagTt+hWjA02cOy
- m1HpjS+LciS2gmkbqTVDKpiLpTjvacnn+gpaqXOEkDRt0YX+orMQb3Ttj6rVlvZRle3HaK79op2
- S36pEHLEPoehKwHstell3aDyL36hi
-X-Received: by 2002:a5d:42c8:: with SMTP id t8mr5680965wrr.261.1583247255668; 
- Tue, 03 Mar 2020 06:54:15 -0800 (PST)
-X-Google-Smtp-Source: ADFU+vvsNfBhZnFikyrx7sUL83DS7bxAUd/lzpnwntWFW9ieQhNkAsdIYDx8rzIVEB1F8LGBIV7dQg==
-X-Received: by 2002:a5d:42c8:: with SMTP id t8mr5680948wrr.261.1583247255404; 
- Tue, 03 Mar 2020 06:54:15 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=GOF6pubem27Ep8JW1qHh1AdWEdrnFiFOKdF7abcf6P8=;
+ b=D2bwNbERnOw+6HTd1SpFVThkvBcr/ggydLavbhN8Fi8AXYpIGv6ds20+xSRW1Anmc2
+ BVA9Ybn/bSk2Zj9JFGcZz+eAz34pgy7NJAaT7dM8wKmqEeVsNo1hwjNX9J4sSN/WmsPa
+ MMQgiVEncU41uenc97spTsz5cRrvXOa2U1Ipdi5Cff+pg1KfuylF2fKsskq+RjzKvjGj
+ vedil5NYgDS+GAZsuDMsC5Pr49A23WXcNoPHw/d+J3AYvKzpiIcHTeb7JTml7nEGqu2U
+ RS3V/NGBs/ovAbK3jPXUYZNs6LT/Q5v9QuVkeAVCO8fEcCeWTdfn4fGmToFEzciZlwoZ
+ ucbg==
+X-Gm-Message-State: ANhLgQ3NhFUschrHZKesyKBhm1/TVu3XkzF/fQ+6vKkUbD0uwwJEUQch
+ pcHoCK91454jqXH11rfUTPpRKSMdAVRKF69lry0e5knn35JL81dPD7Ly6LzxoVIughTosfA8IC9
+ S0F/ofRqy5nECSQIxVUG0zCEeVeoq
+X-Received: by 2002:a7b:c1cf:: with SMTP id a15mr4989534wmj.152.1583248037875; 
+ Tue, 03 Mar 2020 07:07:17 -0800 (PST)
+X-Google-Smtp-Source: ADFU+vtGY2DxgrGtJ4GUQfgpEYjZcaEJlTM8p87FGoPzbqb7VUgmEOBSspfASWZKyhykdFBoy6lr2w==
+X-Received: by 2002:a7b:c1cf:: with SMTP id a15mr4989515wmj.152.1583248037602; 
+ Tue, 03 Mar 2020 07:07:17 -0800 (PST)
 Received: from jak-t480s (b2b-5-147-251-51.unitymedia.biz. [5.147.251.51])
- by smtp.gmail.com with ESMTPSA id g206sm4347323wme.46.2020.03.03.06.54.14
+ by smtp.gmail.com with ESMTPSA id k65sm4728308wmf.1.2020.03.03.07.07.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 03 Mar 2020 06:54:14 -0800 (PST)
+ Tue, 03 Mar 2020 07:07:15 -0800 (PST)
 From: Julian Andres Klode <julian.klode@canonical.com>
 To: grub-devel@gnu.org
 Cc: Julian Andres Klode <julian.klode@canonical.com>
-Subject: [PATCH] smbios: Add a --linux argument to apply linux modalias-like
- filtering
-Date: Tue,  3 Mar 2020 15:54:06 +0100
-Message-Id: <20200303145406.852454-1-julian.klode@canonical.com>
+Subject: [PATCH v2] smbios: Add a --linux argument to apply linux
+ modalias-like filtering
+Date: Tue,  3 Mar 2020 16:06:34 +0100
+Message-Id: <20200303150633.942527-1-julian.klode@canonical.com>
 X-Mailer: git-send-email 2.25.0
+In-Reply-To: <20200303145406.852454-1-julian.klode@canonical.com>
+References: <20200303145406.852454-1-julian.klode@canonical.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
@@ -67,7 +69,7 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Mar 2020 14:54:21 -0000
+X-List-Received-Date: Tue, 03 Mar 2020 15:13:48 -0000
 
 Linux creates modalias strings by filtering out non-ASCII, space,
 and colon characters. Provide an option that does the same filtering
@@ -79,17 +81,21 @@ Signed-off-by: Julian Andres Klode <julian.klode@canonical.com>
  grub-core/commands/smbios.c | 24 ++++++++++++++++++++++++
  1 file changed, 24 insertions(+)
 
+v2: Coding style, sorry about first one - got too excited about getting
+this working, I guess.
+
 diff --git a/grub-core/commands/smbios.c b/grub-core/commands/smbios.c
-index 7a6a391fc..bb70af76c 100644
+index 7a6a391fc..1a9086ddd 100644
 --- a/grub-core/commands/smbios.c
 +++ b/grub-core/commands/smbios.c
-@@ -64,6 +64,20 @@ grub_smbios_get_eps3 (void)
+@@ -64,6 +64,21 @@ grub_smbios_get_eps3 (void)
    return eps;
  }
  
-+static char *linux_string(const char *value)
++static char *
++linux_string (const char *value)
 +{
-+  char *out = grub_malloc(grub_strlen(value) + 1);
++  char *out = grub_malloc( grub_strlen (value) + 1);
 +  const char *src = value;
 +  char *dst = out;
 +
@@ -104,7 +110,7 @@ index 7a6a391fc..bb70af76c 100644
  /*
   * These functions convert values from the various SMBIOS structure field types
   * into a string formatted to be returned to the user.  They expect that the
-@@ -176,6 +190,7 @@ static const struct {
+@@ -176,6 +191,7 @@ static const struct {
  /* List command options, with structure field getters ordered as above. */
  #define FIRST_GETTER_OPT (3)
  #define SETTER_OPT (FIRST_GETTER_OPT + ARRAY_SIZE(field_extractors))
@@ -112,7 +118,7 @@ index 7a6a391fc..bb70af76c 100644
  
  static const struct grub_arg_option options[] = {
    {"type",       't', 0, N_("Match structures with the given type."),
-@@ -198,6 +213,8 @@ static const struct grub_arg_option options[] = {
+@@ -198,6 +214,8 @@ static const struct grub_arg_option options[] = {
                           N_("offset"), ARG_TYPE_INT},
    {"set",       '\0', 0, N_("Store the value in the given variable name."),
                           N_("variable"), ARG_TYPE_STRING},
@@ -121,7 +127,7 @@ index 7a6a391fc..bb70af76c 100644
    {0, 0, 0, 0, 0, 0}
  };
  
-@@ -261,6 +278,7 @@ grub_cmd_smbios (grub_extcmd_context_t ctxt,
+@@ -261,6 +279,7 @@ grub_cmd_smbios (grub_extcmd_context_t ctxt,
  
    const grub_uint8_t *structure;
    const char *value;
@@ -129,13 +135,12 @@ index 7a6a391fc..bb70af76c 100644
    grub_int32_t option;
    grub_int8_t field_type = -1;
    grub_uint8_t i;
-@@ -334,12 +352,18 @@ grub_cmd_smbios (grub_extcmd_context_t ctxt,
+@@ -334,12 +353,17 @@ grub_cmd_smbios (grub_extcmd_context_t ctxt,
      return grub_error (GRUB_ERR_IO,
                         N_("failed to retrieve the structure field"));
  
-+  if (state[LINUX_OPT].set) {
-+    value = modified_value = linux_string(value);
-+  }
++  if (state[LINUX_OPT].set)
++    value = modified_value = linux_string (value);
 +
    /* Store or print the formatted value. */
    if (state[SETTER_OPT].set)
