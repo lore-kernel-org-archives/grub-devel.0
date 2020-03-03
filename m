@@ -1,24 +1,24 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j98hJ-0007wO-DJ
-	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2020 09:39:01 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37615)
+	id 1j999z-0007fL-3F
+	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2020 10:08:39 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42995)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1j98hG-0007qz-Fm
- for Grub-devel@gnu.org; Tue, 03 Mar 2020 09:38:59 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1j999v-0007VV-Kr
+ for Grub-devel@gnu.org; Tue, 03 Mar 2020 10:08:37 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1j98hE-0005Vr-Ua
- for Grub-devel@gnu.org; Tue, 03 Mar 2020 09:38:58 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:44618)
+ (envelope-from <dkiper@net-space.pl>) id 1j999t-00027D-Si
+ for Grub-devel@gnu.org; Tue, 03 Mar 2020 10:08:35 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:44675)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1j98hE-0005VO-Fd
- for Grub-devel@gnu.org; Tue, 03 Mar 2020 09:38:56 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:52894 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1j999t-00026x-AN
+ for Grub-devel@gnu.org; Tue, 03 Mar 2020 10:08:33 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:52946 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1944498AbgCCOik (ORCPT <rfc822;Grub-devel@gnu.org>);
- Tue, 3 Mar 2020 15:38:40 +0100
+ id S168242AbgCCPIP (ORCPT <rfc822;Grub-devel@gnu.org>);
+ Tue, 3 Mar 2020 16:08:15 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 3 Mar 2020 15:38:36 +0100
+Date: Tue, 3 Mar 2020 16:08:12 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Paul Dagnelie <pcd@delphix.com>
 Cc: Grub-devel@gnu.org, Brian Behlendorf <behlendorf1@llnl.gov>,
@@ -26,13 +26,13 @@ Cc: Grub-devel@gnu.org, Brian Behlendorf <behlendorf1@llnl.gov>,
  George Wilson <george.wilson@delphix.com>,
  Sebastien Roy <sebastien.roy@delphix.com>, javierm@redhat.com,
  maciej.pijanowski@3mdeb.com, piotr.krol@3mdeb.com
-Subject: Re: [PATCH 1/4] Add envblk open functions to grub file interface
-Message-ID: <20200303143836.qiy7r3tgvkwkmeky@tomti.i.net-space.pl>
-References: <CAJ-UWOcjwyZy2_KgO7S+=wCZy9WOfYJXXG09KQukBtM2r22mFA@mail.gmail.com>
+Subject: Re: [PATCH 2/4] Add envblk reading/writing functionality to GRUB
+Message-ID: <20200303150812.yw6fdeejn5dselmw@tomti.i.net-space.pl>
+References: <CAJ-UWOf6vFXcUY---gZwWrWsmV9+w+aV+85sNeeh7gHYbY-QWw@mail.gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAJ-UWOcjwyZy2_KgO7S+=wCZy9WOfYJXXG09KQukBtM2r22mFA@mail.gmail.com>
+In-Reply-To: <CAJ-UWOf6vFXcUY---gZwWrWsmV9+w+aV+85sNeeh7gHYbY-QWw@mail.gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -48,227 +48,317 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Mar 2020 14:39:00 -0000
+X-List-Received-Date: Tue, 03 Mar 2020 15:08:37 -0000
 
-On Tue, Feb 25, 2020 at 11:26:35AM -0800, Paul Dagnelie wrote:
-> These functions are added to support the remainder of this patch set.
-> In order to add these special functions we have to refactor out the
-> logic that applies file filters so that it can be applied to both the
-> normal and envblk open functions.
+On Tue, Feb 25, 2020 at 11:26:41AM -0800, Paul Dagnelie wrote:
+> We leverage the grub envblk file and fs functions to read from and
+> write to the envblk. We also tweak the editenv code by factoring out
+> the logic that creates the buffer with the envblk contents so it can
+> be reused.
+
+The commit message suggests that we need at least two patches here...
+
+> We also add the grubenv_src variable, which can be used to force grub
+> to load the grubenv file from a file or from the envblk even if it
+> would not automatically choose to do so.
 >
-> commit 45ee383e11ecd15ac2820131d410a434eeea47a1
+> commit d9e66e27592ad83f4a90d0e231a9ffc679617cae
 > Author:     Paul Dagnelie <pcd@delphix.com>
-> AuthorDate: Mon Feb 24 11:19:40 2020 -0800
+> AuthorDate: Mon Feb 24 13:40:55 2020 -0800
 > Commit:     Paul Dagnelie <pcd@delphix.com>
 > CommitDate: Tue Feb 25 10:08:07 2020 -0800
 >
->     Add support for special envblk functions in GRUB
-
-I am not sure how you generated this. Could you use "git format-patch"
-and "git send-email" to send your patches. And please do not forget
-about cover letter and SOB.
-
+>     Use envblk file and fs functions to implement reading the grubenv
+> file from special FS regions
 > ---
->  grub-core/kern/file.c | 76 +++++++++++++++++++++++++++++++++++++--------------
->  include/grub/file.h   | 10 +++++++
->  include/grub/fs.h     | 12 ++++++++
->  3 files changed, 77 insertions(+), 21 deletions(-)
+>  grub-core/commands/loadenv.c | 122 +++++++++++++++++++++++++++++++++++++------
+>  include/grub/lib/envblk.h    |   2 +
+>  include/grub/util/install.h  |   3 ++
+>  util/editenv.c               |  26 +++++----
+>  4 files changed, 129 insertions(+), 24 deletions(-)
 >
-> diff --git a/grub-core/kern/file.c b/grub-core/kern/file.c
-> index 58454458c..f929f61a0 100644
-> --- a/grub-core/kern/file.c
-> +++ b/grub-core/kern/file.c
-> @@ -57,14 +57,37 @@ grub_file_get_device_name (const char *name)
->    return 0;
+> diff --git a/grub-core/commands/loadenv.c b/grub-core/commands/loadenv.c
+> index 3fd664aac..0f20543a3 100644
+> --- a/grub-core/commands/loadenv.c
+> +++ b/grub-core/commands/loadenv.c
+> @@ -79,6 +79,94 @@ open_envblk_file (char *filename,
+>    return file;
 >  }
 >
 > +static grub_file_t
-> +grub_apply_file_filters (grub_file_t file, enum grub_file_type type,
-> const char *name)
+> +open_envblk_block (grub_fs_t fs, grub_device_t dev, enum grub_file_type type)
 > +{
-> +  grub_file_filter_id_t filter;
-> +  grub_file_t last_file = NULL;
+> +  if (!fs->fs_envblk_open)
+> +    return NULL;
+> +  return grub_file_envblk_open(fs, dev, type);
+
+Nit but...
+  if (fs->fs_envblk_open)
+    return grub_file_envblk_open (fs, dev, type);
+  return NULL;
+
+> +}
 > +
-> +  for (filter = 0; file && filter < ARRAY_SIZE (grub_file_filters);
-> +       filter++)
-> +    if (grub_file_filters[filter])
-> +      {
-> +    last_file = file;
-> +    file = grub_file_filters[filter] (file, type);
-> +    if (file && file != last_file)
-> +      {
-> +        file->name = grub_strdup (name);
-> +        grub_errno = GRUB_ERR_NONE;
-> +      }
-> +      }
-> +  if (!file)
-> +    grub_file_close (last_file);
+> +static grub_file_t
+> +open_envblk (grub_extcmd_context_t ctxt, enum grub_file_type type)
+> +{
+> +  struct grub_arg_list *state = ctxt->state;
+> +  grub_file_t file = NULL;
+> +  grub_device_t device = NULL;
+> +  const char *source;
+> +  grub_fs_t fs = NULL;
+> +  char *filename = state[0].set ? state[0].arg : NULL;
 > +
+> +  source = grub_env_get ("grubenv_src");
+> +  if (! source || ! grub_strcmp (source, GRUB_ENVBLK_SRCBLK))
+> +    {
+> +      grub_dprintf ("loadenv", "checking for envblk\n");
+> +      char *device_name;
+> +      const char *prefix;
+
+Please do not mix variable declarations with the code. The former should
+precede the latter.
+
+> +      prefix = grub_env_get ("prefix");
+> +      if (! prefix)
+> +        {
+> +          grub_error (GRUB_ERR_FILE_NOT_FOUND, N_("variable `%s'
+> isn't set"), "prefix");
+> +          return NULL;
+> +        }
+> +
+> +      device_name = grub_file_get_device_name (prefix);
+> +      if (grub_errno)
+> +    return NULL;
+> +
+> +      device = grub_device_open (device_name);
+> +      if (! device)
+> +    return NULL;
+> +
+> +      fs = grub_fs_probe (device);
+> +      if (! fs) {
+> +        grub_device_close (device);
+> +    return NULL;
+> +      }
+> +
+> +      /* We have to reopen the device here because it will be closed
+> in grub_fs_probe. */
+
+s/it will be/it was/?
+
+> +      device = grub_device_open (device_name);
+> +      grub_free (device_name);
+> +      if (! device)
+> +    return NULL;
+> +
+> +    }
+> +  if (! source)
+> +    {
+> +      if (fs->fs_envblk_open)
+> +    {
+> +      source = GRUB_ENVBLK_SRCBLK;
+> +      grub_dprintf ("loadenv", "envblk support detected\n");
+> +    }
+> +      else
+> +    {
+> +      source = GRUB_ENVBLK_SRCFILE;
+> +      grub_dprintf ("loadenv", "envblk support not detected\n");
+> +    }
+> +    }
+> +
+> +  if (! grub_strcmp (source, GRUB_ENVBLK_SRCFILE))
+> +    {
+> +      if (device)
+> +        grub_device_close (device);
+> +      file = open_envblk_file (filename, type);
+> +
+> +      if (! file)
+> +    return NULL;
+> +    }
+> +  else if (! grub_strcmp (source, GRUB_ENVBLK_SRCBLK))
+> +    {
+> +      file = open_envblk_block (fs, device, type);
+> +      if (! file)
+> +    {
+> +      grub_device_close (device);
+> +      return NULL;
+> +    }
+> +    }
 > +  return file;
 > +}
 > +
->  grub_file_t
->  grub_file_open (const char *name, enum grub_file_type type)
+>  static grub_envblk_t
+>  read_envblk_file (grub_file_t file)
 >  {
-> -  grub_device_t device = 0;
-> -  grub_file_t file = 0, last_file = 0;
-> +  grub_device_t device = NULL;
-> +  grub_file_t file = NULL;
->    char *device_name;
->    const char *file_name;
-> -  grub_file_filter_id_t filter;
+> @@ -165,11 +253,10 @@ grub_cmd_load_env (grub_extcmd_context_t ctxt,
+> int argc, char **args)
+>    whitelist.len = argc;
+>    whitelist.list = args;
 >
->    device_name = grub_file_get_device_name (name);
->    if (grub_errno)
-> @@ -113,22 +136,7 @@ grub_file_open (const char *name, enum grub_file_type type)
->    file->name = grub_strdup (name);
->    grub_errno = GRUB_ERR_NONE;
+> -  /* state[0] is the -f flag; state[1] is the --skip-sig flag */
+> -  file = open_envblk_file ((state[0].set) ? state[0].arg : 0,
+> -               GRUB_FILE_TYPE_LOADENV
+> -               | (state[1].set
+> -                  ? GRUB_FILE_TYPE_SKIP_SIGNATURE : GRUB_FILE_TYPE_NONE));
+> +  file = open_envblk (ctxt, GRUB_FILE_TYPE_LOADENV
+> +                            | (state[1].set
+> +                   ? GRUB_FILE_TYPE_SKIP_SIGNATURE :
+> +                   GRUB_FILE_TYPE_NONE));
+>    if (! file)
+>      return grub_errno;
 >
-> -  for (filter = 0; file && filter < ARRAY_SIZE (grub_file_filters);
-> -       filter++)
-> -    if (grub_file_filters[filter])
-> -      {
-> -    last_file = file;
-> -    file = grub_file_filters[filter] (file, type);
-> -    if (file && file != last_file)
-> -      {
-> -        file->name = grub_strdup (name);
-> -        grub_errno = GRUB_ERR_NONE;
-> -      }
-> -      }
-> -  if (!file)
-> -    grub_file_close (last_file);
-> -
-> -  return file;
-> +  return grub_apply_file_filters(file, type, name);
+> @@ -204,10 +291,9 @@ grub_cmd_list_env (grub_extcmd_context_t ctxt,
+>    grub_file_t file;
+>    grub_envblk_t envblk;
+>
+> -  file = open_envblk_file ((state[0].set) ? state[0].arg : 0,
+> -               GRUB_FILE_TYPE_LOADENV
+> -               | (state[1].set
+> -                  ? GRUB_FILE_TYPE_SKIP_SIGNATURE : GRUB_FILE_TYPE_NONE));
+> +  file = open_envblk (ctxt, GRUB_FILE_TYPE_LOADENV
+> +                | (state[1].set
+> +                   ? GRUB_FILE_TYPE_SKIP_SIGNATURE : GRUB_FILE_TYPE_NONE));
+>    if (! file)
+>      return grub_errno;
+>
+> @@ -379,7 +465,6 @@ save_env_read_hook (grub_disk_addr_t sector,
+> unsigned offset, unsigned length,
+>  static grub_err_t
+>  grub_cmd_save_env (grub_extcmd_context_t ctxt, int argc, char **args)
+>  {
+> -  struct grub_arg_list *state = ctxt->state;
+>    grub_file_t file;
+>    grub_envblk_t envblk;
+>    struct grub_cmd_save_env_ctx ctx = {
+> @@ -390,9 +475,8 @@ grub_cmd_save_env (grub_extcmd_context_t ctxt, int
+> argc, char **args)
+>    if (! argc)
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "no variable is specified");
+>
+> -  file = open_envblk_file ((state[0].set) ? state[0].arg : 0,
+> -               GRUB_FILE_TYPE_SAVEENV
+> -               | GRUB_FILE_TYPE_SKIP_SIGNATURE);
+> +  file = open_envblk (ctxt, GRUB_FILE_TYPE_SAVEENV
+> +                | GRUB_FILE_TYPE_SKIP_SIGNATURE);
+>    if (! file)
+>      return grub_errno;
+>
+> @@ -409,7 +493,7 @@ grub_cmd_save_env (grub_extcmd_context_t ctxt, int
+> argc, char **args)
+>    if (! envblk)
+>      goto fail;
+>
+> -  if (check_blocklists (envblk, ctx.head, file))
+> +  if (! grub_file_envblk (file) && check_blocklists (envblk, ctx.head, file))
+>      goto fail;
+>
+>    while (argc)
+> @@ -432,7 +516,15 @@ grub_cmd_save_env (grub_extcmd_context_t ctxt,
+> int argc, char **args)
+>        args++;
+>      }
+>
+> -  write_blocklists (envblk, ctx.head, file);
+> +  if (grub_file_envblk (file))
+> +    {
+> +      grub_file_seek (file, 0);
+> +      file->fs->fs_envblk_write (file, grub_envblk_buffer (envblk),
+> grub_envblk_size (envblk));
+> +    }
+> +  else
+> +    {
+> +      write_blocklists (envblk, ctx.head, file);
+> +    }
 >
 >   fail:
->    if (device)
-> @@ -141,6 +149,27 @@ grub_file_open (const char *name, enum grub_file_type type)
->    return 0;
->  }
+>    if (envblk)
+> diff --git a/include/grub/lib/envblk.h b/include/grub/lib/envblk.h
+> index c3e655921..7bef0c601 100644
+> --- a/include/grub/lib/envblk.h
+> +++ b/include/grub/lib/envblk.h
+> @@ -21,6 +21,8 @@
 >
-> +grub_file_t
-> +grub_file_envblk_open (grub_fs_t fs, grub_device_t device, enum
-> grub_file_type type)
+>  #define GRUB_ENVBLK_SIGNATURE    "# GRUB Environment Block\n"
+>  #define GRUB_ENVBLK_DEFCFG    "grubenv"
+> +#define GRUB_ENVBLK_SRCBLK    "block"
+
+s/GRUB_ENVBLK_SRCBLK/GRUB_ENVBLK_SRC_BLK/g
+
+> +#define GRUB_ENVBLK_SRCFILE    "file"
+
+s/GRUB_ENVBLK_SRCFILE/GRUB_ENVBLK_SRC_FILE/g
+
+>  #ifndef ASM_FILE
+>
+> diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+> index 2631b1074..2ca349503 100644
+> --- a/include/grub/util/install.h
+> +++ b/include/grub/util/install.h
+> @@ -246,6 +246,9 @@ grub_install_get_blocklist (grub_device_t root_dev,
+>                            void *data),
+>                  void *hook_data);
+>
+> +void
+> +grub_util_create_envblk_buffer (char *, size_t);
+> +
+>  void
+>  grub_util_create_envblk_file (const char *name);
+>
+> diff --git a/util/editenv.c b/util/editenv.c
+> index 81f68bd10..45aeba259 100644
+> --- a/util/editenv.c
+> +++ b/util/editenv.c
+> @@ -32,13 +32,29 @@
+>  #define DEFAULT_ENVBLK_SIZE    1024
+>  #define GRUB_ENVBLK_MESSAGE    "# WARNING: Do not edit this file by
+> tools other than "PACKAGE"-editenv!!!\n"
+>
+> +void
+> +grub_util_create_envblk_buffer (char *buf, size_t size)
 > +{
-> +  grub_file_t file = NULL;
-> +  file = (grub_file_t) grub_zalloc (sizeof (*file));
-> +  if (! file)
-> +    return NULL;
-> +  file->device = device;
-> +  file->envblk = 1;
-> +
-> +  if ((fs->fs_envblk_open) (file) != GRUB_ERR_NONE) {
-> +    grub_free(file);
-> +    return NULL;
-> +  }
-> +
-> +  file->fs = fs;
-> +  grub_errno = GRUB_ERR_NONE;
-> +
-> +  return grub_apply_file_filters(file, type, NULL);
+> +  if (size < DEFAULT_ENVBLK_SIZE)
+> +    grub_util_error (_("Envblock buffer too small"));
+> +  char *pbuf;
+> +  pbuf = buf;
+> +  memcpy (pbuf, GRUB_ENVBLK_SIGNATURE, sizeof (GRUB_ENVBLK_SIGNATURE) - 1);
+> +  pbuf += sizeof (GRUB_ENVBLK_SIGNATURE) - 1;
+> +  memcpy (pbuf, GRUB_ENVBLK_MESSAGE, sizeof (GRUB_ENVBLK_MESSAGE) - 1);
+> +  pbuf += sizeof (GRUB_ENVBLK_MESSAGE) - 1;
+> +  memset (pbuf , '#',
+> +          size - sizeof (GRUB_ENVBLK_SIGNATURE) - sizeof
+> (GRUB_ENVBLK_MESSAGE) + 2);
 > +}
 > +
-
-This change should land in separate patch...
-
->  grub_disk_read_hook_t grub_file_progress_hook;
->
->  grub_ssize_t
-> @@ -177,7 +206,10 @@ grub_file_read (grub_file_t file, void *buf,
-> grub_size_t len)
->        file->read_hook_data = file;
->        file->progress_offset = file->offset;
->      }
-> -  res = (file->fs->fs_read) (file, buf, len);
-> +  if (grub_file_envblk (file))
-> +    res = (file->fs->fs_envblk_read) (file, buf, len);
-> +  else
-> +    res = (file->fs->fs_read) (file, buf, len);
-
-??? Probably ditto...
-
->    file->read_hook = read_hook;
->    file->read_hook_data = read_hook_data;
->    if (res > 0)
-> @@ -189,7 +221,9 @@ grub_file_read (grub_file_t file, void *buf,
-> grub_size_t len)
->  grub_err_t
->  grub_file_close (grub_file_t file)
+>  void
+>  grub_util_create_envblk_file (const char *name)
 >  {
-> -  if (file->fs->fs_close)
-> +  if (grub_file_envblk (file) && file->fs->fs_envblk_close)
-> +    (file->fs->fs_envblk_close) (file);
-> +  else if (file->fs->fs_close)
+>    FILE *fp;
+> -  char *buf, *pbuf, *namenew;
+> +  char *buf, *namenew;
+>
+>    buf = xmalloc (DEFAULT_ENVBLK_SIZE);
+> +  grub_util_create_envblk_buffer(buf, DEFAULT_ENVBLK_SIZE);
+>
+>    namenew = xasprintf ("%s.new", name);
+>    fp = grub_util_fopen (namenew, "wb");
+> @@ -46,14 +62,6 @@ grub_util_create_envblk_file (const char *name)
+>      grub_util_error (_("cannot open `%s': %s"), namenew,
+>               strerror (errno));
+>
+> -  pbuf = buf;
+> -  memcpy (pbuf, GRUB_ENVBLK_SIGNATURE, sizeof (GRUB_ENVBLK_SIGNATURE) - 1);
+> -  pbuf += sizeof (GRUB_ENVBLK_SIGNATURE) - 1;
+> -  memcpy (pbuf, GRUB_ENVBLK_MESSAGE, sizeof (GRUB_ENVBLK_MESSAGE) - 1);
+> -  pbuf += sizeof (GRUB_ENVBLK_MESSAGE) - 1;
+> -  memset (pbuf , '#',
+> -          DEFAULT_ENVBLK_SIZE - sizeof (GRUB_ENVBLK_SIGNATURE) -
+> sizeof (GRUB_ENVBLK_MESSAGE) + 2);
+> -
+>    if (fwrite (buf, 1, DEFAULT_ENVBLK_SIZE, fp) != DEFAULT_ENVBLK_SIZE)
+>      grub_util_error (_("cannot write to `%s': %s"), namenew,
+>               strerror (errno));
 
-Same here and below...
-
->      (file->fs->fs_close) (file);
->
->    if (file->device)
-> diff --git a/include/grub/file.h b/include/grub/file.h
-> index 31567483c..1cc688f55 100644
-> --- a/include/grub/file.h
-> +++ b/include/grub/file.h
-> @@ -170,6 +170,9 @@ struct grub_file
->
->    /* Caller-specific data passed to the read hook.  */
->    void *read_hook_data;
-> +
-> +  /* If the file is an FS's envblk, which uses separate functions for
-> interaction. */
-> +  int envblk;
->  };
->  typedef struct grub_file *grub_file_t;
->
-> @@ -211,6 +214,7 @@ grub_ssize_t EXPORT_FUNC(grub_file_read)
-> (grub_file_t file, void *buf,
->                        grub_size_t len);
->  grub_off_t EXPORT_FUNC(grub_file_seek) (grub_file_t file, grub_off_t offset);
->  grub_err_t EXPORT_FUNC(grub_file_close) (grub_file_t file);
-> +grub_file_t EXPORT_FUNC(grub_file_envblk_open) (grub_fs_t fs,
-> grub_device_t device, enum grub_file_type type);
->
->  /* Return value of grub_file_size() in case file size is unknown. */
->  #define GRUB_FILE_SIZE_UNKNOWN     0xffffffffffffffffULL
-> @@ -233,6 +237,12 @@ grub_file_seekable (const grub_file_t file)
->    return !file->not_easily_seekable;
->  }
->
-> +static inline int
-> +grub_file_envblk (const grub_file_t file)
-> +{
-> +  return file->envblk;
-> +}
-> +
->  grub_file_t
->  grub_file_offset_open (grub_file_t parent, enum grub_file_type type,
->                 grub_off_t start, grub_off_t size);
-> diff --git a/include/grub/fs.h b/include/grub/fs.h
-> index 302e48d4b..ec1a7a50e 100644
-> --- a/include/grub/fs.h
-> +++ b/include/grub/fs.h
-> @@ -96,6 +96,18 @@ struct grub_fs
->    /* Whether blocklist installs have a chance to work.  */
->    int blocklist_install;
->  #endif
-> +
-> +  /*
-> +   * The envblk functions are defined on filesystems that need to handle
-> +   * grub-writable files in a special way. This is most commonly the case for
-> +   * CoW filesystems like btrfs and ZFS.  The normal read and close functions
-> +   * should detect that they are being called on the envblk file and act
-> +   * appropriately.
-> +   */
-> +  grub_err_t (*fs_envblk_open) (struct grub_file *file);
-> +  grub_ssize_t (*fs_envblk_read) (struct grub_file *file, char *buf,
-> grub_size_t len);
-> +  grub_err_t (*fs_envblk_write) (struct grub_file *file, char *buf,
-> grub_size_t len);
-> +  grub_err_t (*fs_envblk_close) (struct grub_file *file);
->  };
->  typedef struct grub_fs *grub_fs_t;
+Please provide util changes in separate patches.
 
 Daniel
 
