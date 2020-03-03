@@ -1,44 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j9AtB-00048I-5L
-	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2020 11:59:25 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60992)
+	id 1j9BHC-000534-AM
+	for mharc-grub-devel@gnu.org; Tue, 03 Mar 2020 12:24:14 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36998)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1j9At8-000481-Fd
- for grub-devel@gnu.org; Tue, 03 Mar 2020 11:59:23 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1j9BH9-0004yZ-Cb
+ for grub-devel@gnu.org; Tue, 03 Mar 2020 12:24:12 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1j9At7-0006J0-A5
- for grub-devel@gnu.org; Tue, 03 Mar 2020 11:59:22 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:44847)
+ (envelope-from <dkiper@net-space.pl>) id 1j9BH4-0002nM-Le
+ for grub-devel@gnu.org; Tue, 03 Mar 2020 12:24:07 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:44956)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1j9At6-0006Gm-VE
- for grub-devel@gnu.org; Tue, 03 Mar 2020 11:59:21 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:53278 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1j9BH4-0002mm-BG
+ for grub-devel@gnu.org; Tue, 03 Mar 2020 12:24:06 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:53364 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1941541AbgCCQ7O (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 3 Mar 2020 17:59:14 +0100
+ id S1944699AbgCCRYD (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 3 Mar 2020 18:24:03 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 3 Mar 2020 17:59:12 +0100
+Date: Tue, 3 Mar 2020 18:23:59 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <MChang@suse.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
- "dave@jikos.cz" <dave@jikos.cz>,
- "pmenzel@molgen.mpg.de" <pmenzel@molgen.mpg.de>,
- "terrelln@fb.com" <terrelln@fb.com>
-Subject: Re: [PATCH] btrfs: disable zstd support for i386-pc
-Message-ID: <20200303165912.oqj6ac662sbl4y2q@tomti.i.net-space.pl>
-References: <20191105091949.29559-1-mchang@suse.com>
- <CAEaD8JOP8haYS3_ZatzNNGwfvKbHRq08kM1MmX2h4oSAMO_Wtg@mail.gmail.com>
- <20191107115235.pxkvffcohbsho443@tomti.i.net-space.pl>
- <20191113110050.omph6xptgsc2ppe2@tomti.i.net-space.pl>
- <20191114095345.GA3688@mazu>
- <20191115114252.z5xxticja274cluq@tomti.i.net-space.pl>
- <20191119083404.GA7871@mazu>
+To: Julian Andres Klode <julian.klode@canonical.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v2] smbios: Add a --linux argument to apply linux
+ modalias-like filtering
+Message-ID: <20200303172359.l7d6pkdoqsfnljda@tomti.i.net-space.pl>
+References: <20200303145406.852454-1-julian.klode@canonical.com>
+ <20200303150633.942527-1-julian.klode@canonical.com>
+ <20200303164454.pvbyz5qahdue5qv4@tomti.i.net-space.pl>
+ <20200303165155.7soxaybubpd2l4d3@jak-t480s>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20191119083404.GA7871@mazu>
+In-Reply-To: <20200303165155.7soxaybubpd2l4d3@jak-t480s>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -54,49 +48,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 03 Mar 2020 16:59:23 -0000
+X-List-Received-Date: Tue, 03 Mar 2020 17:24:12 -0000
 
-On Tue, Nov 19, 2019 at 08:34:12AM +0000, Michael Chang wrote:
-> On Fri, Nov 15, 2019 at 12:42:52PM +0100, Daniel Kiper wrote:
-> > On Thu, Nov 14, 2019 at 09:53:54AM +0000, Michael Chang wrote:
-> > > On Wed, Nov 13, 2019 at 12:00:50PM +0100, Daniel Kiper wrote:
-> > > > On Thu, Nov 07, 2019 at 12:52:35PM +0100, Daniel Kiper wrote:
-> > > > > On Wed, Nov 06, 2019 at 11:15:04AM -0800, Vladimir 'phcoder' Serbinenko wrote:
-> > > > > > Please don't do it this way. The right solution is to move it to separate
-> > > > > > module and include zstd module when needed. Not everybody uses btrfs
-> > > > > > embedded area. I recommend not to use it. Using mbr gap or BBP is the
-> > > > > > recommended way.
-> > > > >
-> > > > > I will put the cat among the pigeons. Maybe we should finally stop
-> > > > > pretending that the GRUB supports small MBR gaps. Otherwise we will
-> > > > > be fighting with such issues endlessly.
-> > > >
-> > > > Bumping the thread... Nobody objects? Hmmm...
+On Tue, Mar 03, 2020 at 05:51:55PM +0100, Julian Andres Klode wrote:
+> On Tue, Mar 03, 2020 at 05:44:54PM +0100, Daniel Kiper wrote:
+> > On Tue, Mar 03, 2020 at 04:06:34PM +0100, Julian Andres Klode wrote:
+> > > @@ -261,6 +279,7 @@ grub_cmd_smbios (grub_extcmd_context_t ctxt,
 > > >
-> > > I don't think we are able to give up MBR gap support, simply because no
-> > > other way out in creating the area for bootloader embedding. However we
-> >
-> > Nope, I do not propose that...
-> >
-> > > should consider to correct this claim in manual.
+> > >    const grub_uint8_t *structure;
+> > >    const char *value;
+> > > +  char *modified_value = NULL;
+> > >    grub_int32_t option;
+> > >    grub_int8_t field_type = -1;
+> > >    grub_uint8_t i;
+> > > @@ -334,12 +353,17 @@ grub_cmd_smbios (grub_extcmd_context_t ctxt,
+> > >      return grub_error (GRUB_ERR_IO,
+> > >                         N_("failed to retrieve the structure field"));
 > > >
-> > >  "You must ensure that the first partition starts at least 31 KiB (63
-> > >  sectors) from the start of the disk"
+> > > +  if (state[LINUX_OPT].set)
+> > > +    value = modified_value = linux_string (value);
+> > > +
+> > >    /* Store or print the formatted value. */
+> > >    if (state[SETTER_OPT].set)
+> > >      grub_env_set (state[SETTER_OPT].arg, value);
+> > >    else
+> > >      grub_printf ("%s\n", value);
 > > >
-> > > to reflect the fact that 31 KiB is no longer applicable and the ideal
-> > > size should be above 1MB (or such). You should go check with your disk
-> > > tools to find the suitable parameter to fulfill the requirement, for eg,
-> > > the partition alignment would mostly affect this.
+> > > +  grub_free(modified_value);
 > >
-> > Exactly! However, there are some legacy systems which do not boot if MBR
-> > gap does not end at 63 sectors boundary. Hence, maybe we should suggest
-> > chainloading, using e.g. SYSLINUX, in a such cases. Anyway, may I ask
-> > you to prepare a patch for GRUB manual which describes the problem?
+> > I am not sure why we need modified_value if you free it immediately here...
 >
-> Alright, sounds good to me. :)
+> Because `value` is `const char *` that might point to static buffers or
+> other buffers, so we need to store this dynamically allocated string
+> somewhere else we can free later.
 
-Michael, ping? I would like to see this limitation documented in 2.06.
-Could you do that?
+Ahhh... Right, then Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
