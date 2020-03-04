@@ -1,109 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j9OzB-0003gy-Vq
-	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2020 03:02:33 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52484)
+	id 1j9SgL-0003CI-Mk
+	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:21 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50713)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <MChang@suse.com>) id 1j9Oz8-0003Zv-9p
- for grub-devel@gnu.org; Wed, 04 Mar 2020 03:02:31 -0500
+ (envelope-from <javierm@redhat.com>) id 1j9SgJ-0003C1-Hj
+ for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:20 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1j9Oz5-0003to-SI
- for grub-devel@gnu.org; Wed, 04 Mar 2020 03:02:29 -0500
-Received: from m9a0013g.houston.softwaregrp.com ([15.124.64.91]:44861)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1j9Oz5-0002im-Kn
- for grub-devel@gnu.org; Wed, 04 Mar 2020 03:02:27 -0500
-Received: FROM m9a0013g.houston.softwaregrp.com (15.121.0.190) BY
- m9a0013g.houston.softwaregrp.com WITH ESMTP; 
- Wed,  4 Mar 2020 08:01:39 +0000
-Received: from M4W0334.microfocus.com (2002:f78:1192::f78:1192) by
- M9W0067.microfocus.com (2002:f79:be::f79:be) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10; Wed, 4 Mar 2020 07:58:54 +0000
-Received: from NAM02-CY1-obe.outbound.protection.outlook.com (15.124.8.13) by
- M4W0334.microfocus.com (15.120.17.146) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10 via Frontend Transport; Wed, 4 Mar 2020 07:58:54 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=hqzyUo+tY40Vsry/ANwEqD/CtHEuFX7h9Vo2/IqDctQVNqzluG5POOGlkazCXTZbduRq6CC7ohqn4emZrNjZ8xtXM3aYWVD0FhKw6hRHL9NjNZIEuYSMiGhUX7RfK0ozs7OrynYOD3PLQsCTBlXa5x0v+l+ncOM1Xeo+LggfBNKCAiQ9pe0Yk0GNJex4vNpNJvgbjiXX+yFfAbHI8Bb45AyUmw3EothNrdeS0H6ao8lcSyMtyDRrkoEaNKqzcWTdzqzHJ+mFHtzTI4H+Sm7VNLq8KTYcvsBntWqT/cgsQSvuCmIl0woDm/5E2pPCFBHewZ2dV5kaZDAkNm/FvHNrAQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3CZwBOVKPcVB4/2po1EwBrt4G30XdPgzDLdl5XqUksI=;
- b=IjqxXjeyGYcJvWu1s3daahes87gLY2neV5zNE3l8+clj3heuKU7JnMFZ3mQIRLBebQNvvVljDUkDQBHtJe0PBE+LJoREalpWxBwRoBzx2Alec5QIWvwLO5Y0ApQXvVDnJ0u7lfJGo4okYAcTP1G0xVZz31eNIx2OoACO59M0rshd+gV4yoJCXN2Nqu8BMbsBJiuMivNiYV/NfyH+RHnf0EOawKsOHv151OMz6mVxawCMN5m8p1VSppzVw1eBmvkgk8agwj0Cj4IEC0o06cbXpKdUtbyxslAUyOwTnz90Pua7nRXWSNAur6ra3kVFlhjlNoxPJm2r6FrhUCcOl3LVPA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Authentication-Results: spf=none (sender IP is )
- smtp.mailfrom=MChang@suse.com; 
-Received: from BY5PR18MB3188.namprd18.prod.outlook.com (2603:10b6:a03:1ac::18)
- by BY5PR18MB3284.namprd18.prod.outlook.com (2603:10b6:a03:1a8::25)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.2772.18; Wed, 4 Mar
- 2020 07:58:53 +0000
-Received: from BY5PR18MB3188.namprd18.prod.outlook.com
- ([fe80::28ac:20e6:d692:e83]) by BY5PR18MB3188.namprd18.prod.outlook.com
- ([fe80::28ac:20e6:d692:e83%5]) with mapi id 15.20.2772.019; Wed, 4 Mar 2020
- 07:58:53 +0000
-Date: Wed, 4 Mar 2020 15:58:45 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-CC: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>, "dave@jikos.cz"
- <dave@jikos.cz>, "pmenzel@molgen.mpg.de" <pmenzel@molgen.mpg.de>,
- "terrelln@fb.com" <terrelln@fb.com>
-Subject: Re: [PATCH] btrfs: disable zstd support for i386-pc
-Message-ID: <20200304075845.GA26703@mazu>
-References: <20191105091949.29559-1-mchang@suse.com>
- <CAEaD8JOP8haYS3_ZatzNNGwfvKbHRq08kM1MmX2h4oSAMO_Wtg@mail.gmail.com>
- <20191107115235.pxkvffcohbsho443@tomti.i.net-space.pl>
- <20191113110050.omph6xptgsc2ppe2@tomti.i.net-space.pl>
- <20191114095345.GA3688@mazu>
- <20191115114252.z5xxticja274cluq@tomti.i.net-space.pl>
- <20191119083404.GA7871@mazu>
- <20200303165912.oqj6ac662sbl4y2q@tomti.i.net-space.pl>
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20200303165912.oqj6ac662sbl4y2q@tomti.i.net-space.pl>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-ClientProxiedBy: SN4PR0201CA0028.namprd02.prod.outlook.com
- (2603:10b6:803:2e::14) To BY5PR18MB3188.namprd18.prod.outlook.com
- (2603:10b6:a03:1ac::18)
+ (envelope-from <javierm@redhat.com>) id 1j9SgI-00037x-AQ
+ for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:19 -0500
+Received: from us-smtp-1.mimecast.com ([205.139.110.61]:30514
+ helo=us-smtp-delivery-1.mimecast.com)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1j9SgI-00037L-6E
+ for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:18 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1583323157;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=14sb1VN3Q0E2s6izjachy/zCSwrhov3QA8qieJr66/c=;
+ b=VtnCpctNyplG1U+EsxDZAyYZ7ckp3ASabXoM47vB+SChc8scYroeseM4Ghlt1usDYlNe2r
+ kUJS0rFPnx2gGQ6ObIz8wuJ9znMB5lmKx5J9nIH+EN5ioxQkY2mFO89cqTfrWhGd3+L7FU
+ rdXtJ6FV8ltfkTlhnKT8DI11xZr6C3k=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-168-EUJ8NENsP1qLoIgPZlV_-w-1; Wed, 04 Mar 2020 06:59:16 -0500
+X-MC-Unique: EUJ8NENsP1qLoIgPZlV_-w-1
+Received: by mail-wm1-f69.google.com with SMTP id q20so464433wmg.1
+ for <grub-devel@gnu.org>; Wed, 04 Mar 2020 03:59:15 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=bdt1XF2jvuUs9TDV+deJ9jc+KlHR8ejUU+4v7rQyHls=;
+ b=adXx7M6TA1riI5VbqTv1Muz4ruDNwZtSRR24u8e1VdfBm6saip0x5TRCGKE/+lxi7G
+ 3LCiUZJTrO3aqy4wSv+qjRGeAXgXPJSld218rc2WjZTZMNneoZ+VBB75MNYaTBQLTNUC
+ lLofWQluhcR9bL8liea8SGJl9PPe/t79u0fNYCy3iL4kPRgwSAvbDcGnSDSUEVOidpUF
+ g2qX5DGvdnhJc3ME405I7MHusUxrl7lm0+xS99zzQEblJ53k4tqA7kR4hcjh+f+WuS1N
+ EfN8GENAqB40n6c5l/nR+88dRwOOJ8gXIHlQc/dO22Z085Z8f+vPxlRCc9KkaRZPw73l
+ XosQ==
+X-Gm-Message-State: ANhLgQ2F1gugJ7X2WiCABpb1hZdp3XwSCzyvyQfoy1QBx1UrY9rwdL8W
+ HM1b4EqlD8gWnt14chpXDyZzOUKn8LWU1ZIg6xsFr7J1HLpnsftDxMPmU4xgblOupYkl0LG/68w
+ alkB+fmJXkqA=
+X-Received: by 2002:a7b:cd8e:: with SMTP id y14mr3380094wmj.150.1583323154397; 
+ Wed, 04 Mar 2020 03:59:14 -0800 (PST)
+X-Google-Smtp-Source: ADFU+vuQSWuCF8PP0m/+ThhU/y8Hcno7LYRI6YnhYpKoYEwz0oy7ib5VrpK2ugeF+f4UmOK4RkJ1Yw==
+X-Received: by 2002:a7b:cd8e:: with SMTP id y14mr3380081wmj.150.1583323154145; 
+ Wed, 04 Mar 2020 03:59:14 -0800 (PST)
+Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
+ by smtp.gmail.com with ESMTPSA id
+ t14sm5911207wrp.63.2020.03.04.03.59.12
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 04 Mar 2020 03:59:13 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Subject: [PATCH v2 01/12] linux/getroot: Handle rssd storage device names
+Date: Wed,  4 Mar 2020 12:58:40 +0100
+Message-Id: <20200304115851.3474263-2-javierm@redhat.com>
+X-Mailer: git-send-email 2.24.1
+In-Reply-To: <20200304115851.3474263-1-javierm@redhat.com>
+References: <20200304115851.3474263-1-javierm@redhat.com>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from mazu (60.251.47.115) by
- SN4PR0201CA0028.namprd02.prod.outlook.com (2603:10b6:803:2e::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.2772.19 via Frontend
- Transport; Wed, 4 Mar 2020 07:58:51 +0000
-X-Originating-IP: [60.251.47.115]
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: f2c5e9f3-b9d8-406c-7a34-08d7c011e18a
-X-MS-TrafficTypeDiagnostic: BY5PR18MB3284:
-X-MS-Exchange-Transport-Forked: True
-X-Microsoft-Antispam-PRVS: <BY5PR18MB3284D2B608BD081C7A3D2388ABE50@BY5PR18MB3284.namprd18.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:5516;
-X-Forefront-PRVS: 0332AACBC3
-X-Forefront-Antispam-Report: SFV:NSPM;
- SFS:(10019020)(4636009)(346002)(366004)(396003)(39860400002)(376002)(136003)(189003)(199004)(33716001)(6666004)(54906003)(8676002)(316002)(52116002)(81156014)(956004)(4326008)(9576002)(8936002)(55016002)(6496006)(5660300002)(86362001)(9686003)(81166006)(1076003)(966005)(26005)(16526019)(2906002)(55236004)(6916009)(66476007)(66556008)(186003)(66946007)(478600001)(33656002);
- DIR:OUT; SFP:1102; SCL:1; SRVR:BY5PR18MB3284;
- H:BY5PR18MB3188.namprd18.prod.outlook.com; FPR:; SPF:None; LANG:en;
- PTR:InfoNoRecords; MX:1; A:1; 
-Received-SPF: None (protection.outlook.com: suse.com does not designate
- permitted sender hosts)
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: ykBGshuKwshtmjdDg5vncBb7xXccJA9+Osljz5dOJRyzrt2mxsTWs9ZGezcESnW7wLXhzpqPL48Tir0kS3+2fjrPdZKedMXTpZVnrBy0le1ZKCyjATaX3Sr7gLVGz4RqIuZKwwXrRYoMOSFP3lhOAk8GQLdZDsUti9+igmbgY9ifBqbtZCrmK97O1uNElxrQe8Ty3OsPRH29P3GFRcjz+CiUmmyb7QnxLLNL0Iq7rZrEmj8pHg35MUokLEmJYrvCM8EGUsDJl7U0bUHeHtm4lbG9Ycq+4rtU6JRWEF8nIYPC0EiaNaTDbnR5FTg1Mz2vRBD73aLvoImMPRXLo9HE3uafGbZ9s3jwT43QtCVTu0nf4aaTzKpwHAnIbQJEaHgn2iK2vfPKQ12SuKNC5/B2X+VAfDc7dlu+LLM3/qfiLsKrH2TXVt569bhbH8newTfVLhkgeF+rS3jVi7I3iWXhB/DvHq2sXJDJBwe6cMZv01t2yLhIffz14AShN5tFz81BrYeGkcnbFartXOiG7YN+sA==
-X-MS-Exchange-AntiSpam-MessageData: HLlsucxEjFr/KqPTmeQrmqFz6tsRK8WxL2ihD/5uCzwwCctET4IuLFGXiTYn7x2UhCHcG+KmCbRRNOSI0f1bOiMmmUAo50fd7FT1zukbZ8ex9oauE0uUac5V6tTeYeil+mW3xqSaHzrTrhHGm7F+Jw==
-X-MS-Exchange-CrossTenant-Network-Message-Id: f2c5e9f3-b9d8-406c-7a34-08d7c011e18a
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Mar 2020 07:58:53.1168 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 856b813c-16e5-49a5-85ec-6f081e13b527
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3YYzvPhkp0VIjvXxMda81uApACNPLD0ZTxkxyT4q8b9adz5nYHeoGmz8/L6yj2+1
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3284
-X-OriginatorOrg: suse.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 15.124.64.91
+X-Received-From: 205.139.110.61
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -115,63 +81,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2020 08:02:31 -0000
+X-List-Received-Date: Wed, 04 Mar 2020 11:59:20 -0000
 
-On Tue, Mar 03, 2020 at 05:59:12PM +0100, Daniel Kiper wrote:
-> On Tue, Nov 19, 2019 at 08:34:12AM +0000, Michael Chang wrote:
-> > On Fri, Nov 15, 2019 at 12:42:52PM +0100, Daniel Kiper wrote:
-> > > On Thu, Nov 14, 2019 at 09:53:54AM +0000, Michael Chang wrote:
-> > > > On Wed, Nov 13, 2019 at 12:00:50PM +0100, Daniel Kiper wrote:
-> > > > > On Thu, Nov 07, 2019 at 12:52:35PM +0100, Daniel Kiper wrote:
-> > > > > > On Wed, Nov 06, 2019 at 11:15:04AM -0800, Vladimir 'phcoder' Serbinenko wrote:
-> > > > > > > Please don't do it this way. The right solution is to move it to separate
-> > > > > > > module and include zstd module when needed. Not everybody uses btrfs
-> > > > > > > embedded area. I recommend not to use it. Using mbr gap or BBP is the
-> > > > > > > recommended way.
-> > > > > >
-> > > > > > I will put the cat among the pigeons. Maybe we should finally stop
-> > > > > > pretending that the GRUB supports small MBR gaps. Otherwise we will
-> > > > > > be fighting with such issues endlessly.
-> > > > >
-> > > > > Bumping the thread... Nobody objects? Hmmm...
-> > > >
-> > > > I don't think we are able to give up MBR gap support, simply because no
-> > > > other way out in creating the area for bootloader embedding. However we
-> > >
-> > > Nope, I do not propose that...
-> > >
-> > > > should consider to correct this claim in manual.
-> > > >
-> > > >  "You must ensure that the first partition starts at least 31 KiB (63
-> > > >  sectors) from the start of the disk"
-> > > >
-> > > > to reflect the fact that 31 KiB is no longer applicable and the ideal
-> > > > size should be above 1MB (or such). You should go check with your disk
-> > > > tools to find the suitable parameter to fulfill the requirement, for eg,
-> > > > the partition alignment would mostly affect this.
-> > >
-> > > Exactly! However, there are some legacy systems which do not boot if MBR
-> > > gap does not end at 63 sectors boundary. Hence, maybe we should suggest
-> > > chainloading, using e.g. SYSLINUX, in a such cases. Anyway, may I ask
-> > > you to prepare a patch for GRUB manual which describes the problem?
-> >
-> > Alright, sounds good to me. :)
-> 
-> Michael, ping? I would like to see this limitation documented in 2.06.
-> Could you do that?
+From: Peter Jones <pjones@redhat.com>
 
-Hi Daniel,
+The Micron PCIe SSDs Linux driver (mtip32xx) exposes block devices
+as /dev/rssd[a-z]+[0-9]*. Add support for these rssd device names.
 
-OK. I'll come up with a patch later this week. I am sorry for the delay.
+Signed-off-by: Peter Jones <pjones@redhat.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
 
-Regards,
-Michael
+ grub-core/osdep/linux/getroot.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-> 
-> Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+diff --git a/grub-core/osdep/linux/getroot.c b/grub-core/osdep/linux/getroo=
+t.c
+index 90d92d3ad5c..6d9f4e5faa2 100644
+--- a/grub-core/osdep/linux/getroot.c
++++ b/grub-core/osdep/linux/getroot.c
+@@ -921,6 +921,19 @@ grub_util_part_to_disk (const char *os_dev, struct sta=
+t *st,
+ =09  return path;
+ =09}
+=20
++      /* If this is an rssd device. */
++      if ((strncmp ("rssd", p, 4) =3D=3D 0) && p[4] >=3D 'a' && p[4] <=3D =
+'z')
++=09{
++=09  char *pp =3D p + 4;
++=09  while (*pp >=3D 'a' && *pp <=3D 'z')
++=09    pp++;
++=09  if (*pp)
++=09    *is_part =3D 1;
++=09  /* /dev/rssd[a-z]+[0-9]* */
++=09  *pp =3D '\0';
++=09  return path;
++=09}
++
+       /* If this is a loop device */
+       if ((strncmp ("loop", p, 4) =3D=3D 0) && p[4] >=3D '0' && p[4] <=3D =
+'9')
+ =09{
+--=20
+2.24.1
+
 
