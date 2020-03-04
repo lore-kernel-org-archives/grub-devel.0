@@ -1,65 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j9SgV-0003XF-6e
-	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:31 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50803)
+	id 1j9SgZ-0003dR-7J
+	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:35 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50821)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1j9SgR-0003Ob-41
- for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:28 -0500
+ (envelope-from <javierm@redhat.com>) id 1j9SgT-0003T5-Bx
+ for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1j9SgQ-0003FH-1S
- for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:27 -0500
-Received: from us-smtp-delivery-1.mimecast.com ([205.139.110.120]:57162
- helo=us-smtp-1.mimecast.com)
+ (envelope-from <javierm@redhat.com>) id 1j9SgS-0003GL-6M
+ for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:29 -0500
+Received: from us-smtp-1.mimecast.com ([205.139.110.61]:56161
+ helo=us-smtp-delivery-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1j9SgP-0003EO-TY
- for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:25 -0500
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1j9SgR-0003GA-OI
+ for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:27 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1583323165;
+ s=mimecast20190719; t=1583323167;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Bv6lZAp4rK+ahUR5JOArjcBMIIKJml/nVo2XpoyKsjo=;
- b=EeyppRzpewVJIvERrIUi87H9tlKJNCbhqjaFyUAMdQLHraHPKAqit9XNsapUhgPZMfEyRX
- 9E1NQd2fL902mGw81VRlFl1DhdvK+E9G6HuUGrSK6WMKLcXGhBIsVI2Xy9dNwEUxNE6Hg4
- FXXNpOQ9PsB3DWSnOy+e1MljRTzJjTw=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-314-oNKY5kiGNVOD-xFpD9OWbQ-1; Wed, 04 Mar 2020 06:59:24 -0500
-X-MC-Unique: oNKY5kiGNVOD-xFpD9OWbQ-1
-Received: by mail-wr1-f70.google.com with SMTP id m13so758790wrw.3
- for <grub-devel@gnu.org>; Wed, 04 Mar 2020 03:59:23 -0800 (PST)
+ bh=y82Zzu+jNLt5iBCt6nHYCC+ArxDsBSAiA/UdqwyYH5k=;
+ b=Zkz9T3ph+g4FOzrgxXBZlZ52mc2znTHwVfrHhuWYs+GiRUrTxGTCvzx59621Yjgyr8UU9S
+ sb4sWiUD9Yk1o3fDRYFeAP+aoOynBYSCR6aS8xAwzjYXVRK2q0Wc6A7CrefjDeKItxkmWB
+ cDelYGARiQWcq4KbSVfOw2ZP2Ypu9Wo=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-422-LN24qyXnP1Wp74-YdedKww-1; Wed, 04 Mar 2020 06:59:26 -0500
+X-MC-Unique: LN24qyXnP1Wp74-YdedKww-1
+Received: by mail-wr1-f71.google.com with SMTP id m18so727969wro.22
+ for <grub-devel@gnu.org>; Wed, 04 Mar 2020 03:59:25 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=ztzZdZ6ake1QUdS3MNCWiBfikZYUftnxK1S9bMsGzJk=;
- b=s5Na93RTwqOuqjUQ/8ZxXScpyj2Kuel09agiYV7py6shflTBq7XHN0gVK4PP+fWolK
- t9nkrMka1u/t2yJxW7NcsMKd5Yil5qWBBfjRRIyzg8aQ8PuGOVtgR/SvsYWslhSKdoex
- UL3cwa2sRvkfb8CrQe1aR2828MigqHXaKGOHl10vb7S9o0eOpjI8GuTkB8HL4fLqHGOz
- rX7OpV5OrTAxJA/ChpKK1BVC4b0XlaQwRieUd6q033ilqt386An0btNWSkCz7oRzNMJD
- UulespdjOzeqcJZNt5Y1+Vy4ZzK6uN4d0lI7l0IG33I9txaVQVlMtPqynLdKyY+yXzuo
- H1QQ==
-X-Gm-Message-State: ANhLgQ3Qjf1PFBpED9bjpgt2TZ2AdGEpXKpiF5MHNSbEEkVDJhQ136A7
- aB9iwxHhYlvEBtxmFT3dne6H/KlJHQhm1NqXXvmwIatYUaLV+iL0ZYJ2o1evvINxUuEDC+56FCF
- POy2VH6UY7z8=
-X-Received: by 2002:adf:f4c9:: with SMTP id h9mr3864790wrp.168.1583323162523; 
- Wed, 04 Mar 2020 03:59:22 -0800 (PST)
-X-Google-Smtp-Source: ADFU+vsC5rPP6EhdnQJG5wKpslQW5NaTwiF3cAWNd7Q9stMqqYvy7gzqQ7hwox+GcJgzl44JK4b9Dg==
-X-Received: by 2002:adf:f4c9:: with SMTP id h9mr3864771wrp.168.1583323162206; 
- Wed, 04 Mar 2020 03:59:22 -0800 (PST)
+ bh=iMREM4Rm0rSmrX01SeD9kII8Qjko2ppmnaPrkGaM4GU=;
+ b=ucF76D8CgB8mvtOjUpuvFYrYj6AQIWTH3olTh5vzB5k+7lGkuxXfVwqHOAEACRmSix
+ XqOyXK4QEvvCqab1ltZmVWLMEWvAnkj+VBFqnnq/My+x1I5LEvGCvpv7pKkaupEmXfuT
+ sqTKd8YuP/3AmAa7yGN8JGvOnB5YgSDqAv1UquVkQcKERKc9PLaW5vt97p1RJNQieKAE
+ zmzK7ozNDwzo4gOamHcmCKB6PsJ0mjVutHBbGO60vhb2cSNM0gccTeCJtekps/SR2AJH
+ N+WS/EnQSdrof2hHzyonnM61ReuubReRArjM/zXGXkttvfKFsddk7dGZsT9NAeShg3xC
+ okFQ==
+X-Gm-Message-State: ANhLgQ296HsTKisigK8gFY5RuJPO/h5cj/iPDZSDCRN6xlTz1rJghGp7
+ KjAS+lEhyYnyhhrIo+4BAbiuqotLWc/V7hEHHodidJiUlQHj2fhsY4dxW0in/Bqn2qMbla/W98U
+ 9cbO1EVZ2eq0=
+X-Received: by 2002:adf:a304:: with SMTP id c4mr3639722wrb.186.1583323164238; 
+ Wed, 04 Mar 2020 03:59:24 -0800 (PST)
+X-Google-Smtp-Source: ADFU+vsudLr6r4FvLPuU6QMey+W+moj4lB/avRfn/0cphqrUylWVY+biV7CJEIRzhm74Q+agIM6AHg==
+X-Received: by 2002:adf:a304:: with SMTP id c4mr3639709wrb.186.1583323163968; 
+ Wed, 04 Mar 2020 03:59:23 -0800 (PST)
 Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
  by smtp.gmail.com with ESMTPSA id
- t14sm5911207wrp.63.2020.03.04.03.59.20
+ t14sm5911207wrp.63.2020.03.04.03.59.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 04 Mar 2020 03:59:21 -0800 (PST)
+ Wed, 04 Mar 2020 03:59:23 -0800 (PST)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, Alexander Graf <agraf@suse.de>,
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ Andrei Borzenkov <arvidjaar@gmail.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH v2 06/12] efi/gop: Add support for BLT_ONLY adapters
-Date: Wed,  4 Mar 2020 12:58:45 +0100
-Message-Id: <20200304115851.3474263-7-javierm@redhat.com>
+Subject: [PATCH v2 07/12] efi/uga: Use 64 bit for fb_base
+Date: Wed,  4 Mar 2020 12:58:46 +0100
+Message-Id: <20200304115851.3474263-8-javierm@redhat.com>
 X-Mailer: git-send-email 2.24.1
 In-Reply-To: <20200304115851.3474263-1-javierm@redhat.com>
 References: <20200304115851.3474263-1-javierm@redhat.com>
@@ -69,7 +70,7 @@ X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 205.139.110.120
+X-Received-From: 205.139.110.61
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -81,66 +82,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2020 11:59:28 -0000
+X-List-Received-Date: Wed, 04 Mar 2020 11:59:30 -0000
 
-From: Alexander Graf <agraf@suse.de>
+From: Andrei Borzenkov <arvidjaar@gmail.com>
 
-EFI GOP has support for multiple different bitness types of frame buffers
-and for a special "BLT only" type which is always defined to be RGBx.
+We get 64 bit from PCI BAR but then truncate by assigning to 32 bit.
+Make sure to check that pointer does not overflow on 32 bit platform.
 
-Because grub2 doesn't ever directly access the frame buffer but instead
-only renders graphics via the BLT interface anyway, we can easily support
-these adapters.
+Closes: 50931
 
-The reason this has come up now is the emerging support for virtio-gpu
-in OVMF. That adapter does not have the notion of a memory mapped frame
-buffer and thus is BLT only.
-
-Signed-off-by: Alexander Graf <agraf@suse.de>
+Signed-off-by: Andrei Borzenkov <arvidjaar@gmail.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
 
- grub-core/video/efi_gop.c          | 2 ++
- include/grub/efi/graphics_output.h | 3 ++-
- 2 files changed, 4 insertions(+), 1 deletion(-)
+ grub-core/video/efi_uga.c | 31 ++++++++++++++++---------------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/grub-core/video/efi_gop.c b/grub-core/video/efi_gop.c
-index 7f9d1c2dfa1..c9e40e8d4e9 100644
---- a/grub-core/video/efi_gop.c
-+++ b/grub-core/video/efi_gop.c
-@@ -121,6 +121,7 @@ grub_video_gop_get_bpp (struct grub_efi_gop_mode_info *=
-in)
-     {
-     case GRUB_EFI_GOT_BGRA8:
-     case GRUB_EFI_GOT_RGBA8:
-+    case GRUB_EFI_GOT_BLT_ONLY:
-       return 32;
+diff --git a/grub-core/video/efi_uga.c b/grub-core/video/efi_uga.c
+index 044af1d20d3..97a607c01a5 100644
+--- a/grub-core/video/efi_uga.c
++++ b/grub-core/video/efi_uga.c
+@@ -34,7 +34,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
 =20
-     case GRUB_EFI_GOT_BITMASK:
-@@ -187,6 +188,7 @@ grub_video_gop_fill_real_mode_info (unsigned mode,
-   switch (in->pixel_format)
-     {
-     case GRUB_EFI_GOT_RGBA8:
-+    case GRUB_EFI_GOT_BLT_ONLY:
-       out->red_mask_size =3D 8;
-       out->red_field_pos =3D 0;
-       out->green_mask_size =3D 8;
-diff --git a/include/grub/efi/graphics_output.h b/include/grub/efi/graphics=
-_output.h
-index 12977741192..e4388127c66 100644
---- a/include/grub/efi/graphics_output.h
-+++ b/include/grub/efi/graphics_output.h
-@@ -28,7 +28,8 @@ typedef enum
-   {
-     GRUB_EFI_GOT_RGBA8,
-     GRUB_EFI_GOT_BGRA8,
--    GRUB_EFI_GOT_BITMASK
-+    GRUB_EFI_GOT_BITMASK,
-+    GRUB_EFI_GOT_BLT_ONLY,
-   }
-   grub_efi_gop_pixel_format_t;
+ static grub_efi_guid_t uga_draw_guid =3D GRUB_EFI_UGA_DRAW_GUID;
+ static struct grub_efi_uga_draw_protocol *uga;
+-static grub_uint32_t uga_fb;
++static grub_uint64_t uga_fb;
+ static grub_uint32_t uga_pitch;
 =20
+ static struct
+@@ -52,7 +52,7 @@ static struct
+ #define FBTEST_COUNT=098
+=20
+ static int
+-find_line_len (grub_uint32_t *fb_base, grub_uint32_t *line_len)
++find_line_len (grub_uint64_t *fb_base, grub_uint32_t *line_len)
+ {
+   grub_uint32_t *base =3D (grub_uint32_t *) (grub_addr_t) *fb_base;
+   int i;
+@@ -67,7 +67,7 @@ find_line_len (grub_uint32_t *fb_base, grub_uint32_t *lin=
+e_len)
+ =09    {
+ =09      if ((base[j] & RGB_MASK) =3D=3D RGB_MAGIC)
+ =09=09{
+-=09=09  *fb_base =3D (grub_uint32_t) (grub_addr_t) base;
++=09=09  *fb_base =3D (grub_uint64_t) (grub_addr_t) base;
+ =09=09  *line_len =3D j << 2;
+=20
+ =09=09  return 1;
+@@ -84,7 +84,7 @@ find_line_len (grub_uint32_t *fb_base, grub_uint32_t *lin=
+e_len)
+ /* Context for find_framebuf.  */
+ struct find_framebuf_ctx
+ {
+-  grub_uint32_t *fb_base;
++  grub_uint64_t *fb_base;
+   grub_uint32_t *line_len;
+   int found;
+ };
+@@ -129,7 +129,9 @@ find_card (grub_pci_device_t dev, grub_pci_id_t pciid, =
+void *data)
+ =09      if (i =3D=3D 5)
+ =09=09break;
+=20
+-=09      old_bar2 =3D grub_pci_read (addr + 4);
++=09      i++;
++=09      addr +=3D 4;
++=09      old_bar2 =3D grub_pci_read (addr);
+ =09    }
+ =09  else
+ =09    old_bar2 =3D 0;
+@@ -138,10 +140,15 @@ find_card (grub_pci_device_t dev, grub_pci_id_t pciid=
+, void *data)
+ =09  base64 <<=3D 32;
+ =09  base64 |=3D (old_bar1 & GRUB_PCI_ADDR_MEM_MASK);
+=20
+-=09  grub_dprintf ("fb", "%s(%d): 0x%llx\n",
++=09  grub_dprintf ("fb", "%s(%d): 0x%" PRIxGRUB_UINT64_T "\n",
+ =09=09=09((old_bar1 & GRUB_PCI_ADDR_MEM_PREFETCH) ?
+-=09=09=09"VMEM" : "MMIO"), i,
+-=09=09       (unsigned long long) base64);
++=09=09=09"VMEM" : "MMIO"), type =3D=3D GRUB_PCI_ADDR_MEM_TYPE_64 ? i - 1 :=
+ i,
++=09=09=09base64);
++
++#if GRUB_CPU_SIZEOF_VOID_P =3D=3D 4
++=09  if (old_bar2)
++=09    continue;
++#endif
+=20
+ =09  if ((old_bar1 & GRUB_PCI_ADDR_MEM_PREFETCH) && (! ctx->found))
+ =09    {
+@@ -149,12 +156,6 @@ find_card (grub_pci_device_t dev, grub_pci_id_t pciid,=
+ void *data)
+ =09      if (find_line_len (ctx->fb_base, ctx->line_len))
+ =09=09ctx->found++;
+ =09    }
+-
+-=09  if (type =3D=3D GRUB_PCI_ADDR_MEM_TYPE_64)
+-=09    {
+-=09      i++;
+-=09      addr +=3D 4;
+-=09    }
+ =09}
+     }
+=20
+@@ -162,7 +163,7 @@ find_card (grub_pci_device_t dev, grub_pci_id_t pciid, =
+void *data)
+ }
+=20
+ static int
+-find_framebuf (grub_uint32_t *fb_base, grub_uint32_t *line_len)
++find_framebuf (grub_uint64_t *fb_base, grub_uint32_t *line_len)
+ {
+   struct find_framebuf_ctx ctx =3D {
+     .fb_base =3D fb_base,
 --=20
 2.24.1
 
