@@ -1,65 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j9Sga-0003h0-JO
-	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:36 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50899)
+	id 1j9Sgb-0003k0-QQ
+	for mharc-grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:37 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50838)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1j9SgY-0003c3-AI
- for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:35 -0500
+ (envelope-from <javierm@redhat.com>) id 1j9SgU-0003VF-7U
+ for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:31 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1j9SgX-0003Jd-BL
- for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:34 -0500
-Received: from us-smtp-1.mimecast.com ([205.139.110.61]:60253
- helo=us-smtp-delivery-1.mimecast.com)
+ (envelope-from <javierm@redhat.com>) id 1j9SgT-0003Gp-5k
+ for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:30 -0500
+Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:48750
+ helo=us-smtp-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1j9SgX-0003JL-7e
- for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:33 -0500
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1j9SgT-0003Ga-2I
+ for grub-devel@gnu.org; Wed, 04 Mar 2020 06:59:29 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1583323172;
+ s=mimecast20190719; t=1583323168;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=+xvlxY6BUzJlVaDFD31A6ziYgwWItBeC5eFdUjWSl3I=;
- b=Nnxmg8ud9WyRVrSbBc4aHZzSR3ZwuPJGf027cgzFJz5yOxXQ2InxTCK7z+Nh6lEM36ntm4
- DYHdD8VWoM7wBKJAX5MYt5p5MTHH/Evaw8fEkLBa5e+V+kITh/ZKREd288RwlcipA2EDLj
- ZAmZp5qeGdY+ZsEeVIr2wETbvrbyoNk=
+ bh=c6VVO8s0pc+EgmTpqd/+3hGknI8UHYAfOcLC89cPPlY=;
+ b=Ir6lG3p/nU2ukue6GyGMG5coBl3ms0nwFJ31e2RSuu6UWsN8RNEqsTwScy7DqSrhbH7dc2
+ hsq9/ddkldaUEdvErYj9tcSSNgqbr/MsKXwXpUeh3uap/zVTGetKboDU4GuiADUz5KWy2R
+ hZG408nIcPgg0wjWjf7WUpdOwxhu4ys=
 Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
  [209.85.128.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-272-h1S6TXk8Ppyj4m7Pe3ZWFA-1; Wed, 04 Mar 2020 06:59:31 -0500
-X-MC-Unique: h1S6TXk8Ppyj4m7Pe3ZWFA-1
-Received: by mail-wm1-f70.google.com with SMTP id r19so762411wmh.1
- for <grub-devel@gnu.org>; Wed, 04 Mar 2020 03:59:31 -0800 (PST)
+ us-mta-295-x6dYxKVoPt2xDiI166r5Nw-1; Wed, 04 Mar 2020 06:59:27 -0500
+X-MC-Unique: x6dYxKVoPt2xDiI166r5Nw-1
+Received: by mail-wm1-f70.google.com with SMTP id v21so456167wml.5
+ for <grub-devel@gnu.org>; Wed, 04 Mar 2020 03:59:27 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=FffcEcbIVaXe04/TVmZqWPCcNanfBRhs3pr6wtxE310=;
- b=H7lalGVrtWW3RkOqJVZIKkqLIPLUjdEjZZekvtHE46nvnEY60F1WCg7L0D2ioE901X
- Z4cHR1MXIeU6/0jcMlzkuWsU3sPx4X89yNrzYToFSLE7yww/y+JJNJQGJSm+ileWqSBN
- D2KoHL7iV54g9CvQ1evwlrWLZ3CdoWz83nCNDp6gzhlJBvmCJ7vKKSTan0EvTWMK4tyC
- JSS2j3LqBLLoqd4p3F0kmLQRWPRW86lfW18bT4OU8pVcDIYGptHsjxP369xne5oRqyt+
- 9qRA7aIyvKvm/0+X0G6GzH3IzxT8+J8RkFWwYFb2M5VHE/F15eKCqM+UYoxJ4xMiCTQJ
- uM7g==
-X-Gm-Message-State: ANhLgQ3NHUSLx5QlyMuip8Jsx/enCqZCxNTFl6d5gEwFCkyQ5lHAxgKs
- qn4/rrWw72FhHCwxcCX1iaYidrkQZKjEZYTYZuZ3IWAv4Bxgcrotxva0u0jzwELIraC+cG057nf
- xwO0DiW094vs=
-X-Received: by 2002:a7b:cc69:: with SMTP id n9mr3478314wmj.175.1583323170198; 
- Wed, 04 Mar 2020 03:59:30 -0800 (PST)
-X-Google-Smtp-Source: ADFU+vsQtPU74mNDlDLVkap+nAp2rsNHUMVFqkjO1IyM4MAMYjutvnjF8Qbf83EUVbvBa+QEGtIxJg==
-X-Received: by 2002:a7b:cc69:: with SMTP id n9mr3478299wmj.175.1583323169965; 
- Wed, 04 Mar 2020 03:59:29 -0800 (PST)
+ bh=+zDu4g1YIz/32xGp3+Sf4Mour21KUfereQSECGFtZx0=;
+ b=NxQzCoYTPsemY8IFPMastoQS2w/VE564JjDCCM4wtekvsESVNMLgE91nnfVD1xEB18
+ YmfvtxrE5can+Zlc0klZgAlkmDLAGu955fLXKsKm8+18K9fF1yD4Zvi9Jt5fhianpDkG
+ gffOntJVAXMoC2nLZGDyRcneJvTOD7j16tfNQ/T4xT2phn3tfPQZFzOiGfsSqjg66Yog
+ 8nqwJkpBfne/FyRiLO7GfvhYjZhr3cP0BiEJS5KDbYbA/FP9/tXgLTwfB4RRCEtfyxQv
+ RO9MuhYH/hJfVeL5B5gFkUPNyOkdyzb9EGjpUSsM7nu+REauRdJuTiLrWHUUihUhRrWD
+ GwRw==
+X-Gm-Message-State: ANhLgQ0vxIJ8NUKqr3lANhhv4SV9hpQCf0im4HerRsp+cmc09McXnOSs
+ aodvJDxhb0qC3dI0EmXxqzruCsQGeNIg0kIyYC4Y5JBiEUmTC9IRj4tmEqL8/nL57BIxz9v7t7n
+ yycQElNDjijo=
+X-Received: by 2002:a05:600c:2215:: with SMTP id
+ z21mr3363144wml.124.1583323165833; 
+ Wed, 04 Mar 2020 03:59:25 -0800 (PST)
+X-Google-Smtp-Source: ADFU+vv9MXxnvfcRW3gNLDfcouEI8deut0MANtomJSYVws4km/CDMtRpWuacKG1xjFIO2lPyjz1DcA==
+X-Received: by 2002:a05:600c:2215:: with SMTP id
+ z21mr3363125wml.124.1583323165642; 
+ Wed, 04 Mar 2020 03:59:25 -0800 (PST)
 Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
  by smtp.gmail.com with ESMTPSA id
- t14sm5911207wrp.63.2020.03.04.03.59.28
+ t14sm5911207wrp.63.2020.03.04.03.59.24
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 04 Mar 2020 03:59:28 -0800 (PST)
+ Wed, 04 Mar 2020 03:59:24 -0800 (PST)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH v2 11/12] efi/gop: Add debug output on GOP probing
-Date: Wed,  4 Mar 2020 12:58:50 +0100
-Message-Id: <20200304115851.3474263-12-javierm@redhat.com>
+Subject: [PATCH v2 08/12] kern: Make grub_error() more verbose
+Date: Wed,  4 Mar 2020 12:58:47 +0100
+Message-Id: <20200304115851.3474263-9-javierm@redhat.com>
 X-Mailer: git-send-email 2.24.1
 In-Reply-To: <20200304115851.3474263-1-javierm@redhat.com>
 References: <20200304115851.3474263-1-javierm@redhat.com>
@@ -69,7 +71,8 @@ X-Mimecast-Originator: redhat.com
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 205.139.110.61
+ [fuzzy]
+X-Received-From: 207.211.31.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -81,52 +84,73 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Mar 2020 11:59:35 -0000
+X-List-Received-Date: Wed, 04 Mar 2020 11:59:31 -0000
 
 From: Peter Jones <pjones@redhat.com>
 
-Add debug information to EFI GOP video driver probing function.
+Add file and line to grub_error() output to make troubleshooting easier.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
 
- grub-core/video/efi_gop.c | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ grub-core/kern/err.c | 13 +++++++++++--
+ include/grub/err.h   |  5 ++++-
+ 2 files changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/video/efi_gop.c b/grub-core/video/efi_gop.c
-index c9e40e8d4e9..be446f8d291 100644
---- a/grub-core/video/efi_gop.c
-+++ b/grub-core/video/efi_gop.c
-@@ -71,7 +71,10 @@ check_protocol (void)
-   handles =3D grub_efi_locate_handle (GRUB_EFI_BY_PROTOCOL,
- =09=09=09=09    &graphics_output_guid, NULL, &num_handles);
-   if (!handles || num_handles =3D=3D 0)
--    return 0;
-+    {
-+      grub_dprintf ("video", "GOP: no handles\n");
-+      return 0;
-+    }
+diff --git a/grub-core/kern/err.c b/grub-core/kern/err.c
+index 53c734de70e..aebfe0cf839 100644
+--- a/grub-core/kern/err.c
++++ b/grub-core/kern/err.c
+@@ -33,15 +33,24 @@ static struct grub_error_saved grub_error_stack_items[G=
+RUB_ERROR_STACK_SIZE];
+ static int grub_error_stack_pos;
+ static int grub_error_stack_assert;
 =20
-   for (i =3D 0; i < num_handles; i++)
-     {
-@@ -81,6 +84,7 @@ check_protocol (void)
-       grub_video_gop_iterate (check_protocol_hook, &have_usable_mode);
-       if (have_usable_mode)
- =09{
-+=09  grub_dprintf ("video", "GOP: found usable mode\n");
- =09  grub_free (handles);
- =09  return 1;
- =09}
-@@ -89,6 +93,8 @@ check_protocol (void)
-   gop =3D 0;
-   gop_handle =3D 0;
-=20
-+  grub_dprintf ("video", "GOP: no usable mode\n");
++#ifdef grub_error
++#undef grub_error
++#endif
 +
-   return 0;
- }
+ grub_err_t
+-grub_error (grub_err_t n, const char *fmt, ...)
++grub_error (grub_err_t n, const char *file, const int line, const char *fm=
+t, ...)
+ {
+   va_list ap;
++  int m;
 =20
+   grub_errno =3D n;
+=20
++  m =3D grub_snprintf (grub_errmsg, sizeof (grub_errmsg), "%s:%d:", file, =
+line);
++  if (m < 0)
++    m =3D 0;
++
+   va_start (ap, fmt);
+-  grub_vsnprintf (grub_errmsg, sizeof (grub_errmsg), _(fmt), ap);
++  grub_vsnprintf (grub_errmsg + m, sizeof (grub_errmsg) - m, _(fmt), ap);
+   va_end (ap);
+=20
+   return n;
+diff --git a/include/grub/err.h b/include/grub/err.h
+index 24ba9f5f592..b68bbec3c72 100644
+--- a/include/grub/err.h
++++ b/include/grub/err.h
+@@ -85,7 +85,10 @@ struct grub_error_saved
+ extern grub_err_t EXPORT_VAR(grub_errno);
+ extern char EXPORT_VAR(grub_errmsg)[GRUB_MAX_ERRMSG];
+=20
+-grub_err_t EXPORT_FUNC(grub_error) (grub_err_t n, const char *fmt, ...);
++grub_err_t EXPORT_FUNC(grub_error) (grub_err_t n, const char *file, const =
+int line, const char *fmt, ...);
++
++#define grub_error(n, fmt, ...) grub_error (n, __FILE__, __LINE__, fmt, ##=
+__VA_ARGS__)
++
+ void EXPORT_FUNC(grub_fatal) (const char *fmt, ...) __attribute__ ((noretu=
+rn));
+ void EXPORT_FUNC(grub_error_push) (void);
+ int EXPORT_FUNC(grub_error_pop) (void);
 --=20
 2.24.1
 
