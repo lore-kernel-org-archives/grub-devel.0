@@ -1,36 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1j9r0Y-0000OO-Q0
-	for mharc-grub-devel@gnu.org; Thu, 05 Mar 2020 08:57:50 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56949)
+	id 1j9r2l-0002WB-Jf
+	for mharc-grub-devel@gnu.org; Thu, 05 Mar 2020 09:00:07 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57417)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1j9r0W-0000Kj-Dk
- for grub-devel@gnu.org; Thu, 05 Mar 2020 08:57:49 -0500
+ (envelope-from <dkiper@net-space.pl>) id 1j9r2i-0002V8-LK
+ for grub-devel@gnu.org; Thu, 05 Mar 2020 09:00:05 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1j9r0V-0000EE-Fu
- for grub-devel@gnu.org; Thu, 05 Mar 2020 08:57:48 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:48004)
+ (envelope-from <dkiper@net-space.pl>) id 1j9r2h-0003V1-IZ
+ for grub-devel@gnu.org; Thu, 05 Mar 2020 09:00:04 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:48019)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1j9r0V-0007iO-43
- for grub-devel@gnu.org; Thu, 05 Mar 2020 08:57:47 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57046 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1j9r2h-0003RN-68
+ for grub-devel@gnu.org; Thu, 05 Mar 2020 09:00:03 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:57052 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S602945AbgCEN5o (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 5 Mar 2020 14:57:44 +0100
+ id S1941580AbgCEOAB (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 5 Mar 2020 15:00:01 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 5 Mar 2020 14:57:42 +0100
+Date: Thu, 5 Mar 2020 14:59:59 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
- Peter Jones <pjones@redhat.com>
-Subject: Re: [PATCH v2 11/12] efi/gop: Add debug output on GOP probing
-Message-ID: <20200305135742.rqq7n3zcyraorfpp@tomti.i.net-space.pl>
-References: <20200304115851.3474263-1-javierm@redhat.com>
- <20200304115851.3474263-12-javierm@redhat.com>
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] build: Add soft-float handling for SuperH (sh4)
+Message-ID: <20200305135959.vskomzvenvo6nujv@tomti.i.net-space.pl>
+References: <20200304133133.1315732-1-glaubitz@physik.fu-berlin.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200304115851.3474263-12-javierm@redhat.com>
+In-Reply-To: <20200304133133.1315732-1-glaubitz@physik.fu-berlin.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -46,15 +44,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 05 Mar 2020 13:57:49 -0000
+X-List-Received-Date: Thu, 05 Mar 2020 14:00:05 -0000
 
-On Wed, Mar 04, 2020 at 12:58:50PM +0100, Javier Martinez Canillas wrote:
-> From: Peter Jones <pjones@redhat.com>
+On Wed, Mar 04, 2020 at 02:31:34PM +0100, John Paul Adrian Glaubitz wrote:
+> While GRUB has no platform support for SuperH (sh4) yet, this change
+> adds the target-specific handling of soft-floats such that the GRUB
+> utilities can be built on this target.
 >
-> Add debug information to EFI GOP video driver probing function.
->
-> Signed-off-by: Peter Jones <pjones@redhat.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> Signed-off-by: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
