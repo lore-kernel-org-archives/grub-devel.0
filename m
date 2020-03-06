@@ -1,75 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jADY6-0001Ou-9Y
-	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2020 09:01:58 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39954)
+	id 1jAE7R-0006up-7q
+	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2020 09:38:29 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43691)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <didier@slint.fr>) id 1jADY3-0001Oj-Ko
- for grub-devel@gnu.org; Fri, 06 Mar 2020 09:01:57 -0500
+ (envelope-from <phcoder@gmail.com>) id 1jAE7O-0006uV-3V
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 09:38:27 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <didier@slint.fr>) id 1jADY2-0000jB-Cf
- for grub-devel@gnu.org; Fri, 06 Mar 2020 09:01:55 -0500
-Received: from darkstar.slint.fr ([172.105.89.79]:43622)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <didier@slint.fr>) id 1jADY1-0000KX-UX
- for grub-devel@gnu.org; Fri, 06 Mar 2020 09:01:54 -0500
-Received: from darkstar.slint.fr
- (men75-h08-176-172-247-100.dsl.sta.abo.bbox.fr [176.172.247.100])
- by darkstar.slint.fr (Postfix) with ESMTPSA id 7ED95BE791
- for <grub-devel@gnu.org>; Fri,  6 Mar 2020 14:01:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
- t=1583499699; bh=YA6cuO9qEwNHRakyDXJsPNJj98DdH7fP0f5g2BSQFiQ=;
- h=Subject:To:References:From:Date:In-Reply-To:From;
- b=PeTf14FAaICJQF6+3r53UAq7jCPiUnSwoC/8FHERTaTxrIbyc4mbCyvh3HKUAKfvi
- QMCZaPYjvpj5qp/p71UJcc8eUTJWMo5ac/ZYH1Hu+2Z6hZHU4Kee1sGB3lAQ0kiB7a
- XlfMIwLBm8c2pT8NaQ3mfilRqNyi2/47IVAK9yTl+AFPLN40y+/aIVAarTuJrRXsio
- 7PntRbFUch0jTq+x8G3GHuQ2NzLTbEXkqai2JIoMmIKLaPZZzYjm2TH1Uop75+hJ2f
- Bu/t5YAwHtN6efLUHMb0rI+lOC+Dxd98mQCbogJ1pqQTdhShmoJ0jk/s2mUpNzATO+
- pBnZ76HhIvc6Q==
-Subject: Re: [PATCH v2 08/12] kern: Make grub_error() more verbose
-To: grub-devel@gnu.org
+ (envelope-from <phcoder@gmail.com>) id 1jAE7M-0000Pl-Px
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 09:38:25 -0500
+Received: from mail-ed1-x541.google.com ([2a00:1450:4864:20::541]:38838)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1jAE7M-0000GR-JR
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 09:38:24 -0500
+Received: by mail-ed1-x541.google.com with SMTP id e25so2769867edq.5
+ for <grub-devel@gnu.org>; Fri, 06 Mar 2020 06:38:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :content-transfer-encoding;
+ bh=dg9MmAXeN37ymPhgzj2J2J4TZ7T8DB1baKeiHsCAvIs=;
+ b=BVBXGeu4bgzaSKefdwt78gh0BUJHR7TitulsWW/xf3mWxQ4qeMZaBvwuKMbEct7ip8
+ rC8dEgHznaTpMMswY5BbkuTcAaC6UHCeWNYWfI4lodpk9ceKfEg32+EI4RFhg27/39Ot
+ eBDIEnIBvyuQLFAK4MHrDcvUOfq9GnwS8AFrHdS9XVtJcjTz69igdP8eQERNyKYAIOPM
+ UyzwyElwRuqKWzE59FLKNLhnFiMnsVo5Gnh5jw6lJWaoFfrOCiad9gXN/YY8Mz4n+q+y
+ mDiGhejj8sRud/6mfdDiWWTfxBoI4vCiTUQek+/X2oXhaqwXkOmrMbp6dwEG5nKZ0a+N
+ D7yw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:content-transfer-encoding;
+ bh=dg9MmAXeN37ymPhgzj2J2J4TZ7T8DB1baKeiHsCAvIs=;
+ b=RaAxXQSoPnKeAseVSgXDyIZYqXDkrGKgfPeo3vU5lCPda3NidvGUw+f5LjFV3nWrBa
+ Fg2iKXZi6ForDhmvn8FX+x4+uwSC0Avdp2sRZzLW/yYx1gYS4vLpljGrB7EDm8H3FVYN
+ slT8eze0s/Rq0K/dSzzs63sG7RGKmmeY8Ei2EIHiYmJJbZYfD+4Ls2/nQY60jb8IJnib
+ U/JrNFocw7fwoN2dRMTROcWbYiKcl3/Ce+wbJfaHE74i5fYm+NirIdkF6uGltE1dQiqn
+ AHri2qDia3aSb1J1+LU6Gp1ypBI9zh4dT5zuOexgQ/A3cW8kv4xYyqPXIGYA3vtRRCLf
+ fwdg==
+X-Gm-Message-State: ANhLgQ36wJ02soX8yy53DBGL3bkosgJ29KOcdrdK6INz0GJzEPv6CYZP
+ 2I8BC019/A9SebQVo6NREE1Ccuc0xIzKAwmcEuNBJ8Nv
+X-Google-Smtp-Source: ADFU+vueQylbkaAqHmHS3xL/c2xOGuVvsPZBAD5RMuOiC0hUWmi5ZlWuy1xMgPz/pr+c8W/q61JFZ8z4sxTjOvjp+II=
+X-Received: by 2002:aa7:d2c1:: with SMTP id k1mr3573077edr.29.1583505502319;
+ Fri, 06 Mar 2020 06:38:22 -0800 (PST)
+MIME-Version: 1.0
 References: <20200304115851.3474263-1-javierm@redhat.com>
  <20200304115851.3474263-9-javierm@redhat.com>
  <CAEaD8JMuMU1KU_jpsmB=OX46ZPEa+owXxmDDL+bfdwGQ_m4nZg@mail.gmail.com>
  <20200306114206.gb7e5d5v5mwejviz@tomti.i.net-space.pl>
  <CAEaD8JOV4heW-NU1L=PTm3ycad6nwUX8PLmEjWoYgYBTm4d1QA@mail.gmail.com>
  <20200306124349.hveii6rg7ygzl5gs@tomti.i.net-space.pl>
-From: Didier Spaier <didier@slint.fr>
-Autocrypt: addr=didier@slint.fr; prefer-encrypt=mutual; keydata=
- xsBNBFY6fG8BCADH4Hf/OaE2MwXRFMrU/9oDd+YPqR/wkhmIv0veDio84fsWA5qMz1De7TEv
- dNuxIVYTznuVOd/9lpdfxQ1KV9rgD7yoBPLmjbQA1vVjB+1QylIQUV0B9AYFUsxZP32Ic2pg
- TS3US/WiZyx+/jS50ri4kvT9iDtIEu7WBWFr8YMOoq3oLkHI8Y7gBG0WsK9XYN09glhtI+bA
- jLPr/ezwEg5M3FDb4U7XFq7GcA6EEzanKMAOHdZl3lta7dv5gpgdj+38j5jPfV1cJW+J1fha
- 63X72xxXGs7V6J7NGpnW7SAKfTAMXsPXZwwGIuqMQs1Z89I+2ZPJPOoV8zMncTsWzHStABEB
- AAHNH0RpZGllciBTcGFpZXIgPGRpZGllckBzbGludC5mcj7CwH8EEwEKACkCGwMHCwkIBwMC
- AQYVCAIJCgsEFgIDAQIeAQIXgAUCXcBjnwUJGlHqEgAKCRDVAgLvYMA+6v/ICAC8Oa2zXOne
- zyuFrPtNsciJWYwWamW+g5TNaY9NPnyMRNKDi7IcP6PoDwHRI8YBgo+Z9w0qFKQ/WVSI/O6s
- gm7LnOX7OEHjnub4sjrr5PHcsPRjm6iJFIgGgD+waz0K5fxcc65ti3lgHLH1tkhORyiT5EFp
- 0VllWDQfPHw5avm9oopJv1FuPfZhSlFT6QhjD2ARmOrxfFBjELQZjDidckOYf/8Stoh+aK5F
- 5q69DpF+bSZzOtCht+S6LT+Im5zqMgq1Dfqb3FpnVO3MyhSLeGI2nB+OFNTBGByRFKHYRsHc
- VaQBjtfsr4HnC0UR2P/bDIk/oxLnIN9nHJuL6btcf9M6zsBNBFY6fG8BCACqDQKHSw0ElDkw
- PPpNguL0ujOyygO30xlLyfW9pWOEycHSLhLzvDTlFkvr5IxvyCDBIFBdzpkeQqh1+ZxrFliw
- Wyj+9/roJlIjxeAyNs2xQZ7tQM6K5xtbUs8O5YtkCCO3OegAiLgmzzgxes79Qy+V3ciKbl+v
- rsNu7T9ro3zZhyinci1eOCcKEtXFPQW5P4woB+6+JheN9pIiDkjojmdC+xkvDadP7kJYKp19
- Itys/CbNvxEoOLsgeJhsZSmNU2QNhXkLfr7+AC99fb/c5ZDTNPRBqgLJCp+gTxn1QVJrAbq2
- OP3refmSRxdA3yUDMjxEeHwDNZJL9aEtTDlTzPk5ABEBAAHCwGUEGAEKAA8CGwwFAl1EQo4F
- CQjq+XYACgkQ1QIC72DAPurGhAf+LKNM5AajZNNnccq3bWawqsY1P5ZtFvZLPxMbx2xsnYaM
- 8UPe/tGfuxp+q1ouCRKgvtefjd2eBLGXaysCA5r3Jv+hgdjPKEJut3rARhTJMaDwjKOcOTHG
- AhFtpsjBkVXuCBxEpNBEypyis3w4kQUCxP7nro4yzdXY7s6EbadNd8nG4B8qFt4JxnqJnZWl
- 97mBQFJjFXlkAM+0eAkpF+rYzL6QKCKydO2Xcz7UTSMe/blXtZUjHxyr8Nh1G+ywEbkmQP+l
- QhcxJYJbK+q4zNM0U64zzLRwIvVknpdEzJKiFXsydnm9VFE9tzC6a+h40du2OdhkoNDVuFSq
- aG2M5OmN/Q==
-Message-ID: <10c3d93a-ffd4-3cb0-07b3-776954c53d65@slint.fr>
-Date: Fri, 6 Mar 2020 15:01:51 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.5.0
-MIME-Version: 1.0
-In-Reply-To: <20200306124349.hveii6rg7ygzl5gs@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
+ <10c3d93a-ffd4-3cb0-07b3-776954c53d65@slint.fr>
+In-Reply-To: <10c3d93a-ffd4-3cb0-07b3-776954c53d65@slint.fr>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Fri, 6 Mar 2020 15:38:08 +0100
+Message-ID: <CAEaD8JOjGJoCODWzP4t_hWkd6048vZJmPYOg7KbfxbPXiqb4AQ@mail.gmail.com>
+Subject: Re: [PATCH v2 08/12] kern: Make grub_error() more verbose
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 172.105.89.79
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::541
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -81,36 +70,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Mar 2020 14:01:57 -0000
+X-List-Received-Date: Fri, 06 Mar 2020 14:38:27 -0000
 
-Le 06/03/2020 =C3=A0 13:43, Daniel Kiper a =C3=A9crit=C2=A0:
-> If we go that way then we have to care about them by the end of the
-> universe. And this means more and more issues like [1]. If somebody
-> wants to use new GRUB then he/she have to reinstall the machine or
-> something like that. IMO we should not care about users who do not want
-> upgrade their machines or whatnot. Or at least their choices cannot
-> impact GRUB development too much. And I think that this MBR constraint
-> is hindering the project too much at this point. So, as above...
->=20
-> Sorry for being blunt...
-
-Sorry to be off topic... In case of a GUID partition table, if I
-understand the UEFI specification[1], as the first usable LBA should be
-greater than or equal to 34 for a 512 bytes block size or 6 for a
-4096 bytes logical block size, it could begin after a gap of 24K.
-
-Then, if we assume that the first partition begins @ 1MiB, can't GRUB
-use the space unused between the first usable LBA and 1MiB instead of
-a Bios Boot partition, in case of "legacy" booting and a GPT? I ask as
-then a Bios Boot partition wouldn't be necessary any more.
-
-I just hope this question is not too silly...
-
-Best regards,
-Didier
-
-
-[1]https://uefi.org/sites/default/files/resources/UEFI_Spec_2_8_A_Feb14.p=
+On Fri, Mar 6, 2020 at 3:02 PM Didier Spaier <didier@slint.fr> wrote:
+>
+> Le 06/03/2020 =C3=A0 13:43, Daniel Kiper a =C3=A9crit :
+> > If we go that way then we have to care about them by the end of the
+> > universe. And this means more and more issues like [1]. If somebody
+> > wants to use new GRUB then he/she have to reinstall the machine or
+> > something like that. IMO we should not care about users who do not want
+> > upgrade their machines or whatnot. Or at least their choices cannot
+> > impact GRUB development too much. And I think that this MBR constraint
+> > is hindering the project too much at this point. So, as above...
+> >
+> > Sorry for being blunt...
+>
+> Sorry to be off topic... In case of a GUID partition table, if I
+> understand the UEFI specification[1], as the first usable LBA should be
+> greater than or equal to 34 for a 512 bytes block size or 6 for a
+> 4096 bytes logical block size, it could begin after a gap of 24K.
+>
+> Then, if we assume that the first partition begins @ 1MiB, can't GRUB
+> use the space unused between the first usable LBA and 1MiB instead of
+> a Bios Boot partition, in case of "legacy" booting and a GPT? I ask as
+> then a Bios Boot partition wouldn't be necessary any more.
+What's the problem with having bios boot partition? You can put it
+exactly in the spot you describe (in fact I do so) and it works as
+well, just additionally it marks this space as occupied
+>
+> I just hope this question is not too silly...
+>
+> Best regards,
+> Didier
+>
+>
+> [1]https://uefi.org/sites/default/files/resources/UEFI_Spec_2_8_A_Feb14.p=
 df
-=C2=A7 5.3.1 GPT overview
+> =C2=A7 5.3.1 GPT overview
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
+
+
+--=20
+Regards
+Vladimir 'phcoder' Serbinenko
 
