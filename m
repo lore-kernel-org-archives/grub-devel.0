@@ -1,40 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jAFXp-0005uL-0n
-	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2020 11:09:49 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42736)
+	id 1jAFrn-0003yJ-OP
+	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2020 11:30:27 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49029)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jAFXn-0005uF-3V
- for grub-devel@gnu.org; Fri, 06 Mar 2020 11:09:48 -0500
+ (envelope-from <didier@slint.fr>) id 1jAFrl-0003y3-P3
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 11:30:26 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1jAFXl-0005pc-TS
- for grub-devel@gnu.org; Fri, 06 Mar 2020 11:09:46 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:50544)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jAFXl-0005aB-IC
- for grub-devel@gnu.org; Fri, 06 Mar 2020 11:09:45 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:59096 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1945341AbgCFQJj (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 6 Mar 2020 17:09:39 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 6 Mar 2020 17:09:37 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: David Michael <fedora.dm0@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v2 2/2] fat: Support file modification times
-Message-ID: <20200306160937.xw5u7gwthzkccevi@tomti.i.net-space.pl>
-References: <87tv358bvv.fsf@gmail.com>
- <20200306121928.fnl7vbwilewm4qcd@tomti.i.net-space.pl>
- <CAEvUa7kEDZ+0FDetpBMrVEubBNWJPvOyU4Zgf+LS6AMtJtVbBw@mail.gmail.com>
+ (envelope-from <didier@slint.fr>) id 1jAFrk-0007ww-QK
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 11:30:25 -0500
+Received: from darkstar.slint.fr ([172.105.89.79]:43632)
+ by eggs.gnu.org with esmtp (Exim 4.71)
+ (envelope-from <didier@slint.fr>) id 1jAFrk-0007vm-Ic
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 11:30:24 -0500
+Received: from darkstar.slint.fr
+ (men75-h08-176-172-247-100.dsl.sta.abo.bbox.fr [176.172.247.100])
+ by darkstar.slint.fr (Postfix) with ESMTPSA id EEC31BE791
+ for <grub-devel@gnu.org>; Fri,  6 Mar 2020 16:30:10 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
+ t=1583508611; bh=BS7OjqPs8F7U7CbuqCOFhFLjg2nsJe1fnwIJjOiTo9k=;
+ h=Subject:To:References:From:Date:In-Reply-To:From;
+ b=cqz1wE0QI2nxWr1r5nlpi4Yhn3xfps122jf9olhU9mCKzQjjP6eoP0Le6gG8baE5Z
+ iouFRvR0cenUKGkfUQZG4twq7MIpJjysNGCZVsd+QO7kKjc9gIIP3KZr2O9PiS7teL
+ RkX2zozGWWuryPnRqcbF4DA3PXBzcHSd4d4QT7sqBV4IlGJ/CAAUxr7uj3JGPCmFA9
+ GKkyNupvqyJq2qeGYQN0JNIbhjb57/uD0QjmWF3PqplQmx24u90QYxZlyWZXzSwFCU
+ 06M2fPY5S0HlBhxlae1ouKV0I3UPBxU2QfgWWfMUFVKftqfbw8YhTfLlPqzBTNt2jY
+ c3vRCmp3fX2MA==
+Subject: Re: [PATCH v2 08/12] kern: Make grub_error() more verbose
+To: grub-devel@gnu.org
+References: <20200304115851.3474263-1-javierm@redhat.com>
+ <20200304115851.3474263-9-javierm@redhat.com>
+ <CAEaD8JMuMU1KU_jpsmB=OX46ZPEa+owXxmDDL+bfdwGQ_m4nZg@mail.gmail.com>
+ <20200306114206.gb7e5d5v5mwejviz@tomti.i.net-space.pl>
+ <CAEaD8JOV4heW-NU1L=PTm3ycad6nwUX8PLmEjWoYgYBTm4d1QA@mail.gmail.com>
+ <20200306124349.hveii6rg7ygzl5gs@tomti.i.net-space.pl>
+ <10c3d93a-ffd4-3cb0-07b3-776954c53d65@slint.fr>
+ <CAEaD8JOjGJoCODWzP4t_hWkd6048vZJmPYOg7KbfxbPXiqb4AQ@mail.gmail.com>
+From: Didier Spaier <didier@slint.fr>
+Autocrypt: addr=didier@slint.fr; prefer-encrypt=mutual; keydata=
+ xsBNBFY6fG8BCADH4Hf/OaE2MwXRFMrU/9oDd+YPqR/wkhmIv0veDio84fsWA5qMz1De7TEv
+ dNuxIVYTznuVOd/9lpdfxQ1KV9rgD7yoBPLmjbQA1vVjB+1QylIQUV0B9AYFUsxZP32Ic2pg
+ TS3US/WiZyx+/jS50ri4kvT9iDtIEu7WBWFr8YMOoq3oLkHI8Y7gBG0WsK9XYN09glhtI+bA
+ jLPr/ezwEg5M3FDb4U7XFq7GcA6EEzanKMAOHdZl3lta7dv5gpgdj+38j5jPfV1cJW+J1fha
+ 63X72xxXGs7V6J7NGpnW7SAKfTAMXsPXZwwGIuqMQs1Z89I+2ZPJPOoV8zMncTsWzHStABEB
+ AAHNH0RpZGllciBTcGFpZXIgPGRpZGllckBzbGludC5mcj7CwH8EEwEKACkCGwMHCwkIBwMC
+ AQYVCAIJCgsEFgIDAQIeAQIXgAUCXcBjnwUJGlHqEgAKCRDVAgLvYMA+6v/ICAC8Oa2zXOne
+ zyuFrPtNsciJWYwWamW+g5TNaY9NPnyMRNKDi7IcP6PoDwHRI8YBgo+Z9w0qFKQ/WVSI/O6s
+ gm7LnOX7OEHjnub4sjrr5PHcsPRjm6iJFIgGgD+waz0K5fxcc65ti3lgHLH1tkhORyiT5EFp
+ 0VllWDQfPHw5avm9oopJv1FuPfZhSlFT6QhjD2ARmOrxfFBjELQZjDidckOYf/8Stoh+aK5F
+ 5q69DpF+bSZzOtCht+S6LT+Im5zqMgq1Dfqb3FpnVO3MyhSLeGI2nB+OFNTBGByRFKHYRsHc
+ VaQBjtfsr4HnC0UR2P/bDIk/oxLnIN9nHJuL6btcf9M6zsBNBFY6fG8BCACqDQKHSw0ElDkw
+ PPpNguL0ujOyygO30xlLyfW9pWOEycHSLhLzvDTlFkvr5IxvyCDBIFBdzpkeQqh1+ZxrFliw
+ Wyj+9/roJlIjxeAyNs2xQZ7tQM6K5xtbUs8O5YtkCCO3OegAiLgmzzgxes79Qy+V3ciKbl+v
+ rsNu7T9ro3zZhyinci1eOCcKEtXFPQW5P4woB+6+JheN9pIiDkjojmdC+xkvDadP7kJYKp19
+ Itys/CbNvxEoOLsgeJhsZSmNU2QNhXkLfr7+AC99fb/c5ZDTNPRBqgLJCp+gTxn1QVJrAbq2
+ OP3refmSRxdA3yUDMjxEeHwDNZJL9aEtTDlTzPk5ABEBAAHCwGUEGAEKAA8CGwwFAl1EQo4F
+ CQjq+XYACgkQ1QIC72DAPurGhAf+LKNM5AajZNNnccq3bWawqsY1P5ZtFvZLPxMbx2xsnYaM
+ 8UPe/tGfuxp+q1ouCRKgvtefjd2eBLGXaysCA5r3Jv+hgdjPKEJut3rARhTJMaDwjKOcOTHG
+ AhFtpsjBkVXuCBxEpNBEypyis3w4kQUCxP7nro4yzdXY7s6EbadNd8nG4B8qFt4JxnqJnZWl
+ 97mBQFJjFXlkAM+0eAkpF+rYzL6QKCKydO2Xcz7UTSMe/blXtZUjHxyr8Nh1G+ywEbkmQP+l
+ QhcxJYJbK+q4zNM0U64zzLRwIvVknpdEzJKiFXsydnm9VFE9tzC6a+h40du2OdhkoNDVuFSq
+ aG2M5OmN/Q==
+Message-ID: <8e9fe552-1e47-f1f3-58b2-401abd77efec@slint.fr>
+Date: Fri, 6 Mar 2020 17:30:23 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.5.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAEvUa7kEDZ+0FDetpBMrVEubBNWJPvOyU4Zgf+LS6AMtJtVbBw@mail.gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
+In-Reply-To: <CAEaD8JOjGJoCODWzP4t_hWkd6048vZJmPYOg7KbfxbPXiqb4AQ@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: fr
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 84.10.22.86
+X-Received-From: 172.105.89.79
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -46,76 +83,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Mar 2020 16:09:48 -0000
+X-List-Received-Date: Fri, 06 Mar 2020 16:30:27 -0000
 
-On Fri, Mar 06, 2020 at 10:48:07AM -0500, David Michael wrote:
-> On Fri, Mar 6, 2020 at 7:19 AM Daniel Kiper <dkiper@net-space.pl> wrote:
-> > On Tue, Mar 03, 2020 at 02:41:08PM -0500, David Michael wrote:
-> > > This allows comparing file ages on EFI system partitions.
-> > >
-> > > Signed-off-by: David Michael <fedora.dm0@gmail.com>
-> > > ---
-> > >
-> > > Changes since v1:
-> > >   - Added the previous patch to help support exfat
-> > >   - Added exfat timestamp conversion + setting
-> > >   - Switched to datetime variable name for consistency with the header
-> > >   - Switched to tabs-for-alignment for consistency in the file
-> > >
-> > >  grub-core/fs/fat.c | 47 ++++++++++++++++++++++++++++++++++++++++++++++
-> > >  1 file changed, 47 insertions(+)
-> > >
-> > > diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
-> > > index dc493add2..bacf9e60f 100644
-> > > --- a/grub-core/fs/fat.c
-> > > +++ b/grub-core/fs/fat.c
-> > > @@ -26,6 +26,7 @@
-> > >  #include <grub/err.h>
-> > >  #include <grub/dl.h>
-> > >  #include <grub/charset.h>
-> > > +#include <grub/datetime.h>
-> > >  #ifndef MODE_EXFAT
-> > >  #include <grub/fat.h>
-> > >  #else
-> > > @@ -730,6 +731,28 @@ grub_fat_iterate_dir_next (grub_fshelp_node_t node,
-> > >    return grub_errno ? : GRUB_ERR_EOF;
-> > >  }
-> > >
-> > > +static int
-> > > +grub_exfat_timestamp (grub_uint32_t field, grub_uint8_t msec, grub_int32_t *nix) {
-> > > +  struct grub_datetime datetime = {
-> > > +    .year   = (field >> 25) + 1980,
-> > > +    .month  = (field & 0x01E00000) >> 21,
-> > > +    .day    = (field & 0x001F0000) >> 16,
-> > > +    .hour   = (field & 0x0000F800) >> 11,
-> > > +    .minute = (field & 0x000007E0) >>  5,
-> > > +    .second = (field & 0x0000001F) * 2 + (msec >= 100 ? 1 : 0),
-> > > +  };
-> > > +
-> > > +  /* The conversion below allows seconds=60, so don't trust its validation.  */
-> >
-> > 60 seconds is a valid value in case of leap second. Hence, the question
-> > is: Can 60 seconds be represented properly in exFAT somehow? OK, this
-> > does not happen often. So, if we want ignore that case then at least
-> > I would like to have an explanation that we ignore it due to...
->
-> I enforced the 0-59 range because that is what is declared valid in
-> the spec.  See 11.3.5 in ECMA-107[1] and 7.4.8 for exfat[2].
+Le 06/03/2020 =C3=A0 15:38, Vladimir 'phcoder' Serbinenko a =C3=A9crit=C2=
+=A0:
+> What's the problem with having bios boot partition? You can put it
+> exactly in the spot you describe (in fact I do so) and it works as
+> well, just additionally it marks this space as occupied
 
-OK, could you add references to these documents into the comments?
+That'd be just one less thing to care about for the Slint installer
+in case of  an 'automatic' installation, nothing major.
 
-> > > +  if ((field & 0x1F) > 29)
-> > > +    return 0;
-> >
-> > You silently ignore this error. Should not you spit something to the
-> > console in this case? Or maybe at least set grub_errno? This way
-> > user will know that result of comparison should not be trusted...
->
-> The functions also rely on the grub_datetime2unixtime field
-> validations, which do not print errors.  I can add a general
-> grub_error if info.mtimeset is zero so it warns of all failures.
+Do you confirm that a Bios Boot partition starting at 1 KiB
+and ending at 1 MiB won't overlap the GPT and is big enough?
 
-Works for me.
+Thanks,
+Didier
 
-Daniel
 
