@@ -1,24 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jAG0f-0007yi-3S
-	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2020 11:39:37 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53395)
+	id 1jAGNc-0005mV-E2
+	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2020 12:03:20 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38873)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <lsorense@csclub.uwaterloo.ca>) id 1jAG0c-0007xz-JW
- for grub-devel@gnu.org; Fri, 06 Mar 2020 11:39:35 -0500
+ (envelope-from <fedora.dm0@gmail.com>) id 1jAGNZ-0005hZ-Ev
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 12:03:18 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <lsorense@csclub.uwaterloo.ca>) id 1jAG0a-0002FS-DT
- for grub-devel@gnu.org; Fri, 06 Mar 2020 11:39:33 -0500
-Received: from caffeine.csclub.uwaterloo.ca ([129.97.134.17]:58803)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <lsorense@csclub.uwaterloo.ca>)
- id 1jAG0a-0002Cl-9s
- for grub-devel@gnu.org; Fri, 06 Mar 2020 11:39:32 -0500
-Received: by caffeine.csclub.uwaterloo.ca (Postfix, from userid 20367)
- id 261EF461096; Fri,  6 Mar 2020 11:39:31 -0500 (EST)
-Date: Fri, 6 Mar 2020 11:39:31 -0500
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH v2 08/12] kern: Make grub_error() more verbose
-Message-ID: <20200306163930.7nv4wzcd33squsci@csclub.uwaterloo.ca>
+ (envelope-from <fedora.dm0@gmail.com>) id 1jAGNY-0003Ym-3m
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 12:03:17 -0500
+Received: from mail-wr1-x441.google.com ([2a00:1450:4864:20::441]:34325)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <fedora.dm0@gmail.com>)
+ id 1jAGNX-0003Uj-QK
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 12:03:16 -0500
+Received: by mail-wr1-x441.google.com with SMTP id z15so3232943wrl.1
+ for <grub-devel@gnu.org>; Fri, 06 Mar 2020 09:03:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc:content-transfer-encoding;
+ bh=UG3zHSziscqO8W5WJ6xyRzrlGOECbhE/DI812zrZgjM=;
+ b=EPkSBzzTWv3DHkSmdHWBiA/iUSliJHrriFP0uTkP79KCse6c3xmFFS9xY5SxpCNqWx
+ 97wbhO0b3XTUL1dn24SWjiPRC4aG0m7aaK4jvqBLMhryWk9ffWXynxQtSwAehKqhRqol
+ sMqbFvzCM6htzoaH7waMqr+prxWc/GZo0o4lqJWgoOvTHd8HropKm/F2q1hgDxILltlz
+ BGF/CusV+8KC0eVSdACARREQ+IDTD9vFc7zR6llC5pLu27hCvfa356S7VHVzSffJjxUt
+ KF1ZyufJEvnU4EkQsyWcd9EfYd0LZ2FFYh+bBJzkfyW0uj2fXiUsrq9+OUxL3XwzFq0Q
+ lBjw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc:content-transfer-encoding;
+ bh=UG3zHSziscqO8W5WJ6xyRzrlGOECbhE/DI812zrZgjM=;
+ b=fhDw2CWw95unI2Q1NzmJYQJrCLcbO5q28MwvSnppIHR1Z36iZ98RlfyuyaaSRJtb3J
+ FUwAa3XyiWVOBSyAhEHQWjfJi2LIJbTOTwp123xqaOmAEL0dFMQNLLkDReSpYYxeq8n/
+ 9WgCmChz0cz8F0Maz0kmlZtZr2Me4Xzc+YVHRO3wDpHO3CUhrT7rHCjFZ6JbkDpVCXdg
+ 2lz6NCZw6wkJkErhcYaMPIqTs5R5dxr05UQhxqhpXKTsuFVvC03/GETWkcc1bwCu1eUi
+ zLNN+XgEuXsr1gQ0UgRYowGOeyJQEYXeeLnNtYB07Dyq5kz7W/wKhGOoEDADt9nc8loW
+ FWiQ==
+X-Gm-Message-State: ANhLgQ2U6J2LHyb2p3/l+CdYGw9/2T7tWgcuMUzrvNTlUm9AOzwyNVNg
+ kbCgBOQZfADRZ3eW8AyFWklfVUcYB9qFd1JcYG0=
+X-Google-Smtp-Source: ADFU+vuQD2VAXgTImoTAXpIlwx2wgj0wt6C+27sTqIK1+q57exr2XyKh06MwY0xMjSkymOgDxuJtB8OWXMUVFUL245Y=
+X-Received: by 2002:a5d:6688:: with SMTP id l8mr4848996wru.362.1583514194308; 
+ Fri, 06 Mar 2020 09:03:14 -0800 (PST)
+MIME-Version: 1.0
 References: <20200304115851.3474263-1-javierm@redhat.com>
  <20200304115851.3474263-9-javierm@redhat.com>
  <CAEaD8JMuMU1KU_jpsmB=OX46ZPEa+owXxmDDL+bfdwGQ_m4nZg@mail.gmail.com>
@@ -26,17 +49,18 @@ References: <20200304115851.3474263-1-javierm@redhat.com>
  <CAEaD8JOV4heW-NU1L=PTm3ycad6nwUX8PLmEjWoYgYBTm4d1QA@mail.gmail.com>
  <20200306124349.hveii6rg7ygzl5gs@tomti.i.net-space.pl>
  <10c3d93a-ffd4-3cb0-07b3-776954c53d65@slint.fr>
- <CAEaD8JOjGJoCODWzP4t_hWkd6048vZJmPYOg7KbfxbPXiqb4AQ@mail.gmail.com>
- <8e9fe552-1e47-f1f3-58b2-401abd77efec@slint.fr>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8e9fe552-1e47-f1f3-58b2-401abd77efec@slint.fr>
-User-Agent: NeoMutt/20170113 (1.7.2)
-From: lsorense@csclub.uwaterloo.ca (Lennart Sorensen)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 129.97.134.17
+In-Reply-To: <10c3d93a-ffd4-3cb0-07b3-776954c53d65@slint.fr>
+From: David Michael <fedora.dm0@gmail.com>
+Date: Fri, 6 Mar 2020 12:03:03 -0500
+Message-ID: <CAEvUa7=j=ebm2GMaQDBOAmOEHzF5kfjO+G=4+=b1zwg22T5YEQ@mail.gmail.com>
+Subject: Re: [PATCH v2 08/12] kern: Make grub_error() more verbose
+To: didier@slint.fr
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::441
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -48,18 +72,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Mar 2020 16:39:35 -0000
+X-List-Received-Date: Fri, 06 Mar 2020 17:03:18 -0000
 
-On Fri, Mar 06, 2020 at 05:30:23PM +0100, Didier Spaier wrote:
-> That'd be just one less thing to care about for the Slint installer
-> in case of  an 'automatic' installation, nothing major.
-> 
-> Do you confirm that a Bios Boot partition starting at 1 KiB
-> and ending at 1 MiB won't overlap the GPT and is big enough?
+On Fri, Mar 6, 2020 at 9:02 AM Didier Spaier <didier@slint.fr> wrote:
+> Le 06/03/2020 =C3=A0 13:43, Daniel Kiper a =C3=A9crit :
+> > If we go that way then we have to care about them by the end of the
+> > universe. And this means more and more issues like [1]. If somebody
+> > wants to use new GRUB then he/she have to reinstall the machine or
+> > something like that. IMO we should not care about users who do not want
+> > upgrade their machines or whatnot. Or at least their choices cannot
+> > impact GRUB development too much. And I think that this MBR constraint
+> > is hindering the project too much at this point. So, as above...
+> >
+> > Sorry for being blunt...
+>
+> Sorry to be off topic... In case of a GUID partition table, if I
+> understand the UEFI specification[1], as the first usable LBA should be
+> greater than or equal to 34 for a 512 bytes block size or 6 for a
+> 4096 bytes logical block size, it could begin after a gap of 24K.
+>
+> Then, if we assume that the first partition begins @ 1MiB, can't GRUB
+> use the space unused between the first usable LBA and 1MiB instead of
+> a Bios Boot partition, in case of "legacy" booting and a GPT? I ask as
+> then a Bios Boot partition wouldn't be necessary any more.
 
-It would absolutely overlap GPT since GPT usually starts at 512 bytes
-and goes up to 32KB or so.
+It would be best to use a boot partition so the core.img space is
+reserved by the GPT, but I once wanted to tack i386-pc GRUB onto an
+existing UEFI GPT disk, so I wrote the commands that do what you're
+describing here:
 
--- 
-Len Sorensen
+https://github.com/dm0-/installer/blob/master/examples/systems/fitpc.sh#L15=
+1-L178
+
+I may be misremembering, but I think the core.img size was limited to
+around half a megabyte, so it should be safe to write it to the unused
+~1MiB before the first partition after the GPT.  But yes, using the
+boot partition would probably be for the best if you are formatting a
+new disk.
+
+Thanks.
+
+David
 
