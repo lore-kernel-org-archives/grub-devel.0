@@ -1,64 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jAE7R-0006up-7q
-	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2020 09:38:29 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43691)
+	id 1jAFDE-0000dd-OW
+	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2020 10:48:32 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33474)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <phcoder@gmail.com>) id 1jAE7O-0006uV-3V
- for grub-devel@gnu.org; Fri, 06 Mar 2020 09:38:27 -0500
+ (envelope-from <fedora.dm0@gmail.com>) id 1jAFD8-0000cV-7E
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 10:48:30 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <phcoder@gmail.com>) id 1jAE7M-0000Pl-Px
- for grub-devel@gnu.org; Fri, 06 Mar 2020 09:38:25 -0500
-Received: from mail-ed1-x541.google.com ([2a00:1450:4864:20::541]:38838)
+ (envelope-from <fedora.dm0@gmail.com>) id 1jAFD3-0004f6-C7
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 10:48:26 -0500
+Received: from mail-wm1-x343.google.com ([2a00:1450:4864:20::343]:52670)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1jAE7M-0000GR-JR
- for grub-devel@gnu.org; Fri, 06 Mar 2020 09:38:24 -0500
-Received: by mail-ed1-x541.google.com with SMTP id e25so2769867edq.5
- for <grub-devel@gnu.org>; Fri, 06 Mar 2020 06:38:24 -0800 (PST)
+ (Exim 4.71) (envelope-from <fedora.dm0@gmail.com>)
+ id 1jAFD3-0004Wj-2y
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 10:48:21 -0500
+Received: by mail-wm1-x343.google.com with SMTP id p9so2978291wmc.2
+ for <grub-devel@gnu.org>; Fri, 06 Mar 2020 07:48:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
  h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :content-transfer-encoding;
- bh=dg9MmAXeN37ymPhgzj2J2J4TZ7T8DB1baKeiHsCAvIs=;
- b=BVBXGeu4bgzaSKefdwt78gh0BUJHR7TitulsWW/xf3mWxQ4qeMZaBvwuKMbEct7ip8
- rC8dEgHznaTpMMswY5BbkuTcAaC6UHCeWNYWfI4lodpk9ceKfEg32+EI4RFhg27/39Ot
- eBDIEnIBvyuQLFAK4MHrDcvUOfq9GnwS8AFrHdS9XVtJcjTz69igdP8eQERNyKYAIOPM
- UyzwyElwRuqKWzE59FLKNLhnFiMnsVo5Gnh5jw6lJWaoFfrOCiad9gXN/YY8Mz4n+q+y
- mDiGhejj8sRud/6mfdDiWWTfxBoI4vCiTUQek+/X2oXhaqwXkOmrMbp6dwEG5nKZ0a+N
- D7yw==
+ :cc; bh=KK3C9b8rYMHKt/xgwn31KTdUe4dufCYlYgV6hNfCU28=;
+ b=p2dAPeVy/Bjk45MIAcJKFuu166GNyB7wdVz/VXVBx/b6n64aaKtemby6St30Ium3Bc
+ HrY5HTYRnO5RHchctEdq+MrvIdLy3efyhsuO3hHUvz3cAqj085+QLE2qvzz+ud3xv9+Q
+ 48CUj5wPdwja0TadfcfsJGU5NQsTFSd/uxn5FFTbZ4EyvPvt79lpqHCFHAm7gB7rFBZJ
+ J1JjlNdmSc++Co/uLz9IB9tFuhOX1jvhSlOuSba2CCAxkP4qpvQqzqpjWQrQklwuOQWL
+ kCgkyP8vWw++S3cOq7BeZxlc+KQ4hYG2sUhJITFyTasbrKgveZzgOA6wiuwyU1K9s5OO
+ E2CA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:content-transfer-encoding;
- bh=dg9MmAXeN37ymPhgzj2J2J4TZ7T8DB1baKeiHsCAvIs=;
- b=RaAxXQSoPnKeAseVSgXDyIZYqXDkrGKgfPeo3vU5lCPda3NidvGUw+f5LjFV3nWrBa
- Fg2iKXZi6ForDhmvn8FX+x4+uwSC0Avdp2sRZzLW/yYx1gYS4vLpljGrB7EDm8H3FVYN
- slT8eze0s/Rq0K/dSzzs63sG7RGKmmeY8Ei2EIHiYmJJbZYfD+4Ls2/nQY60jb8IJnib
- U/JrNFocw7fwoN2dRMTROcWbYiKcl3/Ce+wbJfaHE74i5fYm+NirIdkF6uGltE1dQiqn
- AHri2qDia3aSb1J1+LU6Gp1ypBI9zh4dT5zuOexgQ/A3cW8kv4xYyqPXIGYA3vtRRCLf
- fwdg==
-X-Gm-Message-State: ANhLgQ36wJ02soX8yy53DBGL3bkosgJ29KOcdrdK6INz0GJzEPv6CYZP
- 2I8BC019/A9SebQVo6NREE1Ccuc0xIzKAwmcEuNBJ8Nv
-X-Google-Smtp-Source: ADFU+vueQylbkaAqHmHS3xL/c2xOGuVvsPZBAD5RMuOiC0hUWmi5ZlWuy1xMgPz/pr+c8W/q61JFZ8z4sxTjOvjp+II=
-X-Received: by 2002:aa7:d2c1:: with SMTP id k1mr3573077edr.29.1583505502319;
- Fri, 06 Mar 2020 06:38:22 -0800 (PST)
+ :message-id:subject:to:cc;
+ bh=KK3C9b8rYMHKt/xgwn31KTdUe4dufCYlYgV6hNfCU28=;
+ b=BDmc0acChdekenKgLVVvaaLlE0x1HoSoUZz74B0xlGkygX5dxEcDA9r1ZSMR1ifa+v
+ FEJlvssMs5lSPjETf/23RnYEaY9vTirGPLRryySl6ucut+KRoWf+zsJewbH3OXUC8/Be
+ 42nA8ty4ow8FpS8IvgcSzuPqs1y7khkgKUnxKx6SLxGl1TDVf0dtlGc7cM62kNkqF4cK
+ 2c5OrLJxHaltbeTBFC/QRiIyDfBcV/sFjE87UhGP3R6ZJ0g5nIE8HnnFhDy+gPb3Iebo
+ H+dTmhn8TNT3o0G/Q6tp+6T94KP/jPIKU+yQlNI71EJ+sNbJOiSV/fbd9YUnl+remfx+
+ SUGw==
+X-Gm-Message-State: ANhLgQ2LS6yD0b68H4UVBfI2Kjwr+sTrds8P+/hlqZtsaPBqAnpnRl2I
+ UiLg/264syqedgmEy2f61va5v3a9E9NXMqe6gDjUkQ5b
+X-Google-Smtp-Source: ADFU+vttiDTN7pl8DjbI8erOIl6F+TmOyXindhQcK8eGot5TvcyUgtPO7L4ekbEZA7766NHf2X5zB6X0fmPhvv8s27k=
+X-Received: by 2002:a1c:48c1:: with SMTP id v184mr4583677wma.5.1583509698160; 
+ Fri, 06 Mar 2020 07:48:18 -0800 (PST)
 MIME-Version: 1.0
-References: <20200304115851.3474263-1-javierm@redhat.com>
- <20200304115851.3474263-9-javierm@redhat.com>
- <CAEaD8JMuMU1KU_jpsmB=OX46ZPEa+owXxmDDL+bfdwGQ_m4nZg@mail.gmail.com>
- <20200306114206.gb7e5d5v5mwejviz@tomti.i.net-space.pl>
- <CAEaD8JOV4heW-NU1L=PTm3ycad6nwUX8PLmEjWoYgYBTm4d1QA@mail.gmail.com>
- <20200306124349.hveii6rg7ygzl5gs@tomti.i.net-space.pl>
- <10c3d93a-ffd4-3cb0-07b3-776954c53d65@slint.fr>
-In-Reply-To: <10c3d93a-ffd4-3cb0-07b3-776954c53d65@slint.fr>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 6 Mar 2020 15:38:08 +0100
-Message-ID: <CAEaD8JOjGJoCODWzP4t_hWkd6048vZJmPYOg7KbfxbPXiqb4AQ@mail.gmail.com>
-Subject: Re: [PATCH v2 08/12] kern: Make grub_error() more verbose
-To: The development of GNU GRUB <grub-devel@gnu.org>
+References: <87tv358bvv.fsf@gmail.com>
+ <20200306121928.fnl7vbwilewm4qcd@tomti.i.net-space.pl>
+In-Reply-To: <20200306121928.fnl7vbwilewm4qcd@tomti.i.net-space.pl>
+From: David Michael <fedora.dm0@gmail.com>
+Date: Fri, 6 Mar 2020 10:48:07 -0500
+Message-ID: <CAEvUa7kEDZ+0FDetpBMrVEubBNWJPvOyU4Zgf+LS6AMtJtVbBw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/2] fat: Support file modification times
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2a00:1450:4864:20::541
+X-Received-From: 2a00:1450:4864:20::343
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -70,52 +65,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Mar 2020 14:38:27 -0000
+X-List-Received-Date: Fri, 06 Mar 2020 15:48:30 -0000
 
-On Fri, Mar 6, 2020 at 3:02 PM Didier Spaier <didier@slint.fr> wrote:
->
-> Le 06/03/2020 =C3=A0 13:43, Daniel Kiper a =C3=A9crit :
-> > If we go that way then we have to care about them by the end of the
-> > universe. And this means more and more issues like [1]. If somebody
-> > wants to use new GRUB then he/she have to reinstall the machine or
-> > something like that. IMO we should not care about users who do not want
-> > upgrade their machines or whatnot. Or at least their choices cannot
-> > impact GRUB development too much. And I think that this MBR constraint
-> > is hindering the project too much at this point. So, as above...
+On Fri, Mar 6, 2020 at 7:19 AM Daniel Kiper <dkiper@net-space.pl> wrote:
+> On Tue, Mar 03, 2020 at 02:41:08PM -0500, David Michael wrote:
+> > This allows comparing file ages on EFI system partitions.
 > >
-> > Sorry for being blunt...
+> > Signed-off-by: David Michael <fedora.dm0@gmail.com>
+> > ---
+> >
+> > Changes since v1:
+> >   - Added the previous patch to help support exfat
+> >   - Added exfat timestamp conversion + setting
+> >   - Switched to datetime variable name for consistency with the header
+> >   - Switched to tabs-for-alignment for consistency in the file
+> >
+> >  grub-core/fs/fat.c | 47 ++++++++++++++++++++++++++++++++++++++++++++++
+> >  1 file changed, 47 insertions(+)
+> >
+> > diff --git a/grub-core/fs/fat.c b/grub-core/fs/fat.c
+> > index dc493add2..bacf9e60f 100644
+> > --- a/grub-core/fs/fat.c
+> > +++ b/grub-core/fs/fat.c
+> > @@ -26,6 +26,7 @@
+> >  #include <grub/err.h>
+> >  #include <grub/dl.h>
+> >  #include <grub/charset.h>
+> > +#include <grub/datetime.h>
+> >  #ifndef MODE_EXFAT
+> >  #include <grub/fat.h>
+> >  #else
+> > @@ -730,6 +731,28 @@ grub_fat_iterate_dir_next (grub_fshelp_node_t node,
+> >    return grub_errno ? : GRUB_ERR_EOF;
+> >  }
+> >
+> > +static int
+> > +grub_exfat_timestamp (grub_uint32_t field, grub_uint8_t msec, grub_int32_t *nix) {
+> > +  struct grub_datetime datetime = {
+> > +    .year   = (field >> 25) + 1980,
+> > +    .month  = (field & 0x01E00000) >> 21,
+> > +    .day    = (field & 0x001F0000) >> 16,
+> > +    .hour   = (field & 0x0000F800) >> 11,
+> > +    .minute = (field & 0x000007E0) >>  5,
+> > +    .second = (field & 0x0000001F) * 2 + (msec >= 100 ? 1 : 0),
+> > +  };
+> > +
+> > +  /* The conversion below allows seconds=60, so don't trust its validation.  */
 >
-> Sorry to be off topic... In case of a GUID partition table, if I
-> understand the UEFI specification[1], as the first usable LBA should be
-> greater than or equal to 34 for a 512 bytes block size or 6 for a
-> 4096 bytes logical block size, it could begin after a gap of 24K.
->
-> Then, if we assume that the first partition begins @ 1MiB, can't GRUB
-> use the space unused between the first usable LBA and 1MiB instead of
-> a Bios Boot partition, in case of "legacy" booting and a GPT? I ask as
-> then a Bios Boot partition wouldn't be necessary any more.
-What's the problem with having bios boot partition? You can put it
-exactly in the spot you describe (in fact I do so) and it works as
-well, just additionally it marks this space as occupied
->
-> I just hope this question is not too silly...
->
-> Best regards,
-> Didier
->
->
-> [1]https://uefi.org/sites/default/files/resources/UEFI_Spec_2_8_A_Feb14.p=
-df
-> =C2=A7 5.3.1 GPT overview
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+> 60 seconds is a valid value in case of leap second. Hence, the question
+> is: Can 60 seconds be represented properly in exFAT somehow? OK, this
+> does not happen often. So, if we want ignore that case then at least
+> I would like to have an explanation that we ignore it due to...
 
+I enforced the 0-59 range because that is what is declared valid in
+the spec.  See 11.3.5 in ECMA-107[1] and 7.4.8 for exfat[2].
 
+> > +  if ((field & 0x1F) > 29)
+> > +    return 0;
+>
+> You silently ignore this error. Should not you spit something to the
+> console in this case? Or maybe at least set grub_errno? This way
+> user will know that result of comparison should not be trusted...
 
---=20
-Regards
-Vladimir 'phcoder' Serbinenko
+The functions also rely on the grub_datetime2unixtime field
+validations, which do not print errors.  I can add a general
+grub_error if info.mtimeset is zero so it warns of all failures.
+
+Thanks.
+
+David
+
+[1] https://www.ecma-international.org/publications/files/ECMA-ST/Ecma-107.pdf
+[2] https://docs.microsoft.com/en-us/windows/win32/fileio/exfat-specification
 
