@@ -1,63 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jADAv-0003eg-DH
-	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2020 08:38:01 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39154)
+	id 1jADY6-0001Ou-9Y
+	for mharc-grub-devel@gnu.org; Fri, 06 Mar 2020 09:01:58 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39954)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <phcoder@gmail.com>) id 1jADAs-0003cS-TU
- for grub-devel@gnu.org; Fri, 06 Mar 2020 08:38:00 -0500
+ (envelope-from <didier@slint.fr>) id 1jADY3-0001Oj-Ko
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 09:01:57 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <phcoder@gmail.com>) id 1jADAr-0004AQ-H5
- for grub-devel@gnu.org; Fri, 06 Mar 2020 08:37:58 -0500
-Received: from mail-ed1-x543.google.com ([2a00:1450:4864:20::543]:41017)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1jADAr-00040V-99
- for grub-devel@gnu.org; Fri, 06 Mar 2020 08:37:57 -0500
-Received: by mail-ed1-x543.google.com with SMTP id m25so2529907edq.8
- for <grub-devel@gnu.org>; Fri, 06 Mar 2020 05:37:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=AJUCtuHsD+4qxqqMv5mv/B3cCcY15gqhZTK46hWrJDc=;
- b=TyGUG/2fh0A+KR9+oE2Diok9WnkUZx+J6Z52Q9dBgWDuqBDYsAvnStH22ohxSZflpo
- FEd91QvFj8X9NUaXiGOb+9sJ2uhI5XrBL5YYqtqqYCxRLOFBekUBoJ8al4MZYRYhhWGw
- UGQ5WZMuY0QhrySFjapZABmvBwzkeZ/yhTADdbQroyMWpyinGXb/wNhTSwNZE7Mikv17
- q62rVsPmOPg4ydug8hhWMD64Tt4aIi1efViGlp8POzOttFiLkZXQATK/CvcZdyZJdZa/
- QQ4prl17T9EQYhYoaJjbK6akh90PxsaNxXF5s64dKZIaqMR6IyqQNwMwgNFez5ebdObg
- nQdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=AJUCtuHsD+4qxqqMv5mv/B3cCcY15gqhZTK46hWrJDc=;
- b=ErTZY5zYqJCZNfovVtx6HK1IOk92CGf/VvLMnobLZGoIPFqHSq2uSrFJhZSdi9DGv0
- aUupJncIHfvj6i4+//+qMuPZiWrWolpWnskjcvVY4VOMDSW2LyjaaKBP00y9i9iCC+3k
- /waNJg9OkbvcLEnq/QMezl/ERAm7flWHJrNr0KyHhMqwsh96QJs8RuYLHhW4REF52/le
- dhOurylveElrUHyooAqu1Zv+3o2TpF06CI7sG26DE7Z3SL5gdBfKNAqw6p/YKpqrCfPT
- Qf5CDUSskT3k/BdBhoF76zgQiymkWx7AAJP+/byHmAs2gTBGNGm8Yg+UAn9KUy+nx/h+
- HsKQ==
-X-Gm-Message-State: ANhLgQ0H/UddW+tMA+MqTK7kZ72GV04gUhjSnTlzBr8EwkXmlyg6DXlM
- oz9HlpEQTx7dtAtc1uVhyknMNlEhHSmddeHAnAw=
-X-Google-Smtp-Source: ADFU+vtivscS6HPxDmUby/FxdViIdoV1WO9Ox94PtpG4j4/moqWlI43iof5I0KQKN1h12S9gR2FM+7oByVZL2DGA5Mg=
-X-Received: by 2002:a17:906:a59:: with SMTP id
- x25mr2288197ejf.50.1583501875390; 
- Fri, 06 Mar 2020 05:37:55 -0800 (PST)
-MIME-Version: 1.0
+ (envelope-from <didier@slint.fr>) id 1jADY2-0000jB-Cf
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 09:01:55 -0500
+Received: from darkstar.slint.fr ([172.105.89.79]:43622)
+ by eggs.gnu.org with esmtp (Exim 4.71)
+ (envelope-from <didier@slint.fr>) id 1jADY1-0000KX-UX
+ for grub-devel@gnu.org; Fri, 06 Mar 2020 09:01:54 -0500
+Received: from darkstar.slint.fr
+ (men75-h08-176-172-247-100.dsl.sta.abo.bbox.fr [176.172.247.100])
+ by darkstar.slint.fr (Postfix) with ESMTPSA id 7ED95BE791
+ for <grub-devel@gnu.org>; Fri,  6 Mar 2020 14:01:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=slint.fr; s=default;
+ t=1583499699; bh=YA6cuO9qEwNHRakyDXJsPNJj98DdH7fP0f5g2BSQFiQ=;
+ h=Subject:To:References:From:Date:In-Reply-To:From;
+ b=PeTf14FAaICJQF6+3r53UAq7jCPiUnSwoC/8FHERTaTxrIbyc4mbCyvh3HKUAKfvi
+ QMCZaPYjvpj5qp/p71UJcc8eUTJWMo5ac/ZYH1Hu+2Z6hZHU4Kee1sGB3lAQ0kiB7a
+ XlfMIwLBm8c2pT8NaQ3mfilRqNyi2/47IVAK9yTl+AFPLN40y+/aIVAarTuJrRXsio
+ 7PntRbFUch0jTq+x8G3GHuQ2NzLTbEXkqai2JIoMmIKLaPZZzYjm2TH1Uop75+hJ2f
+ Bu/t5YAwHtN6efLUHMb0rI+lOC+Dxd98mQCbogJ1pqQTdhShmoJ0jk/s2mUpNzATO+
+ pBnZ76HhIvc6Q==
+Subject: Re: [PATCH v2 08/12] kern: Make grub_error() more verbose
+To: grub-devel@gnu.org
 References: <20200304115851.3474263-1-javierm@redhat.com>
  <20200304115851.3474263-9-javierm@redhat.com>
  <CAEaD8JMuMU1KU_jpsmB=OX46ZPEa+owXxmDDL+bfdwGQ_m4nZg@mail.gmail.com>
  <20200306114206.gb7e5d5v5mwejviz@tomti.i.net-space.pl>
  <CAEaD8JOV4heW-NU1L=PTm3ycad6nwUX8PLmEjWoYgYBTm4d1QA@mail.gmail.com>
  <20200306124349.hveii6rg7ygzl5gs@tomti.i.net-space.pl>
+From: Didier Spaier <didier@slint.fr>
+Autocrypt: addr=didier@slint.fr; prefer-encrypt=mutual; keydata=
+ xsBNBFY6fG8BCADH4Hf/OaE2MwXRFMrU/9oDd+YPqR/wkhmIv0veDio84fsWA5qMz1De7TEv
+ dNuxIVYTznuVOd/9lpdfxQ1KV9rgD7yoBPLmjbQA1vVjB+1QylIQUV0B9AYFUsxZP32Ic2pg
+ TS3US/WiZyx+/jS50ri4kvT9iDtIEu7WBWFr8YMOoq3oLkHI8Y7gBG0WsK9XYN09glhtI+bA
+ jLPr/ezwEg5M3FDb4U7XFq7GcA6EEzanKMAOHdZl3lta7dv5gpgdj+38j5jPfV1cJW+J1fha
+ 63X72xxXGs7V6J7NGpnW7SAKfTAMXsPXZwwGIuqMQs1Z89I+2ZPJPOoV8zMncTsWzHStABEB
+ AAHNH0RpZGllciBTcGFpZXIgPGRpZGllckBzbGludC5mcj7CwH8EEwEKACkCGwMHCwkIBwMC
+ AQYVCAIJCgsEFgIDAQIeAQIXgAUCXcBjnwUJGlHqEgAKCRDVAgLvYMA+6v/ICAC8Oa2zXOne
+ zyuFrPtNsciJWYwWamW+g5TNaY9NPnyMRNKDi7IcP6PoDwHRI8YBgo+Z9w0qFKQ/WVSI/O6s
+ gm7LnOX7OEHjnub4sjrr5PHcsPRjm6iJFIgGgD+waz0K5fxcc65ti3lgHLH1tkhORyiT5EFp
+ 0VllWDQfPHw5avm9oopJv1FuPfZhSlFT6QhjD2ARmOrxfFBjELQZjDidckOYf/8Stoh+aK5F
+ 5q69DpF+bSZzOtCht+S6LT+Im5zqMgq1Dfqb3FpnVO3MyhSLeGI2nB+OFNTBGByRFKHYRsHc
+ VaQBjtfsr4HnC0UR2P/bDIk/oxLnIN9nHJuL6btcf9M6zsBNBFY6fG8BCACqDQKHSw0ElDkw
+ PPpNguL0ujOyygO30xlLyfW9pWOEycHSLhLzvDTlFkvr5IxvyCDBIFBdzpkeQqh1+ZxrFliw
+ Wyj+9/roJlIjxeAyNs2xQZ7tQM6K5xtbUs8O5YtkCCO3OegAiLgmzzgxes79Qy+V3ciKbl+v
+ rsNu7T9ro3zZhyinci1eOCcKEtXFPQW5P4woB+6+JheN9pIiDkjojmdC+xkvDadP7kJYKp19
+ Itys/CbNvxEoOLsgeJhsZSmNU2QNhXkLfr7+AC99fb/c5ZDTNPRBqgLJCp+gTxn1QVJrAbq2
+ OP3refmSRxdA3yUDMjxEeHwDNZJL9aEtTDlTzPk5ABEBAAHCwGUEGAEKAA8CGwwFAl1EQo4F
+ CQjq+XYACgkQ1QIC72DAPurGhAf+LKNM5AajZNNnccq3bWawqsY1P5ZtFvZLPxMbx2xsnYaM
+ 8UPe/tGfuxp+q1ouCRKgvtefjd2eBLGXaysCA5r3Jv+hgdjPKEJut3rARhTJMaDwjKOcOTHG
+ AhFtpsjBkVXuCBxEpNBEypyis3w4kQUCxP7nro4yzdXY7s6EbadNd8nG4B8qFt4JxnqJnZWl
+ 97mBQFJjFXlkAM+0eAkpF+rYzL6QKCKydO2Xcz7UTSMe/blXtZUjHxyr8Nh1G+ywEbkmQP+l
+ QhcxJYJbK+q4zNM0U64zzLRwIvVknpdEzJKiFXsydnm9VFE9tzC6a+h40du2OdhkoNDVuFSq
+ aG2M5OmN/Q==
+Message-ID: <10c3d93a-ffd4-3cb0-07b3-776954c53d65@slint.fr>
+Date: Fri, 6 Mar 2020 15:01:51 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.5.0
+MIME-Version: 1.0
 In-Reply-To: <20200306124349.hveii6rg7ygzl5gs@tomti.i.net-space.pl>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 6 Mar 2020 14:37:43 +0100
-Message-ID: <CAEaD8JN_gsJSEv=U0GxeBcVjZ8FY4Vt1pTkpgaERsS-28KVjRw@mail.gmail.com>
-Subject: Re: [PATCH v2 08/12] kern: Make grub_error() more verbose
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GRUB 2 <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="000000000000c8ad3905a02fc2cf"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2a00:1450:4864:20::543
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 172.105.89.79
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -69,38 +81,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Mar 2020 13:38:00 -0000
+X-List-Received-Date: Fri, 06 Mar 2020 14:01:57 -0000
 
---000000000000c8ad3905a02fc2cf
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Le ven. 6 mars 2020 =C3=A0 13:43, Daniel Kiper <dkiper@net-space.pl> a =C3=
-=A9crit :
-
-> Re-adding grub-devel@gnu.org...
->
-> On Fri, Mar 06, 2020 at 12:44:05PM +0100, Vladimir 'phcoder' Serbinenko
-> wrote:
-> > Le ven. 6 mars 2020 =C3=A0 12:42, Daniel Kiper <dkiper@net-space.pl> a =
-=C3=A9crit
-> :
-> >
-> > > On Thu, Mar 05, 2020 at 03:22:31PM +0100, Vladimir 'phcoder' Serbinen=
-ko
-> > > wrote:
-> > > > Please evaluate size increase for this. In the past passing file an=
-d
-> line
-> > > > number to grub_dprintf was a huge source of increased Kern and core
-> size
-> > >
-> > > I think it does not matter much if we stop pretending that we support
-> > > small MBR gaps right now [1]. Does it?
-> > >
-> > There are still a lot of installations that used older tools and never
-> > reformatted. We still care about them
->
+Le 06/03/2020 =C3=A0 13:43, Daniel Kiper a =C3=A9crit=C2=A0:
 > If we go that way then we have to care about them by the end of the
 > universe. And this means more and more issues like [1]. If somebody
 > wants to use new GRUB then he/she have to reinstall the machine or
@@ -108,71 +91,26 @@ d
 > upgrade their machines or whatnot. Or at least their choices cannot
 > impact GRUB development too much. And I think that this MBR constraint
 > is hindering the project too much at this point. So, as above...
->
+>=20
 > Sorry for being blunt...
->
-It does not. Core doesn't need to have everything and the kitchen sink.
-It's small by design.
 
->
-> Daniel
->
-> [1] https://lists.gnu.org/archive/html/grub-devel/2019-11/msg00025.html
->
+Sorry to be off topic... In case of a GUID partition table, if I
+understand the UEFI specification[1], as the first usable LBA should be
+greater than or equal to 34 for a 512 bytes block size or 6 for a
+4096 bytes logical block size, it could begin after a gap of 24K.
 
---000000000000c8ad3905a02fc2cf
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Then, if we assume that the first partition begins @ 1MiB, can't GRUB
+use the space unused between the first usable LBA and 1MiB instead of
+a Bios Boot partition, in case of "legacy" booting and a GPT? I ask as
+then a Bios Boot partition wouldn't be necessary any more.
 
-<div dir=3D"auto"><div><br><br><div class=3D"gmail_quote"><div dir=3D"ltr" =
-class=3D"gmail_attr">Le ven. 6 mars 2020 =C3=A0 13:43, Daniel Kiper &lt;<a =
-href=3D"mailto:dkiper@net-space.pl">dkiper@net-space.pl</a>&gt; a =C3=A9cri=
-t=C2=A0:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .=
-8ex;border-left:1px #ccc solid;padding-left:1ex">Re-adding grub-devel@gnu.o=
-rg...<br>
-<br>
-On Fri, Mar 06, 2020 at 12:44:05PM +0100, Vladimir &#39;phcoder&#39; Serbin=
-enko wrote:<br>
-&gt; Le ven. 6 mars 2020 =C3=A0 12:42, Daniel Kiper &lt;<a href=3D"mailto:d=
-kiper@net-space.pl" target=3D"_blank" rel=3D"noreferrer">dkiper@net-space.p=
-l</a>&gt; a =C3=A9crit :<br>
-&gt;<br>
-&gt; &gt; On Thu, Mar 05, 2020 at 03:22:31PM +0100, Vladimir &#39;phcoder&#=
-39; Serbinenko<br>
-&gt; &gt; wrote:<br>
-&gt; &gt; &gt; Please evaluate size increase for this. In the past passing =
-file and line<br>
-&gt; &gt; &gt; number to grub_dprintf was a huge source of increased Kern a=
-nd core size<br>
-&gt; &gt;<br>
-&gt; &gt; I think it does not matter much if we stop pretending that we sup=
-port<br>
-&gt; &gt; small MBR gaps right now [1]. Does it?<br>
-&gt; &gt;<br>
-&gt; There are still a lot of installations that used older tools and never=
-<br>
-&gt; reformatted. We still care about them<br>
-<br>
-If we go that way then we have to care about them by the end of the<br>
-universe. And this means more and more issues like [1]. If somebody<br>
-wants to use new GRUB then he/she have to reinstall the machine or<br>
-something like that. IMO we should not care about users who do not want<br>
-upgrade their machines or whatnot. Or at least their choices cannot<br>
-impact GRUB development too much. And I think that this MBR constraint<br>
-is hindering the project too much at this point. So, as above...<br>
-<br>
-Sorry for being blunt...<br></blockquote></div></div><div dir=3D"auto">It d=
-oes not. Core doesn&#39;t need to have everything and the kitchen sink. It&=
-#39;s small by design.</div><div dir=3D"auto"><div class=3D"gmail_quote"><b=
-lockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px =
-#ccc solid;padding-left:1ex">
-<br>
-Daniel<br>
-<br>
-[1] <a href=3D"https://lists.gnu.org/archive/html/grub-devel/2019-11/msg000=
-25.html" rel=3D"noreferrer noreferrer" target=3D"_blank">https://lists.gnu.=
-org/archive/html/grub-devel/2019-11/msg00025.html</a><br>
-</blockquote></div></div></div>
+I just hope this question is not too silly...
 
---000000000000c8ad3905a02fc2cf--
+Best regards,
+Didier
+
+
+[1]https://uefi.org/sites/default/files/resources/UEFI_Spec_2_8_A_Feb14.p=
+df
+=C2=A7 5.3.1 GPT overview
 
