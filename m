@@ -1,71 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jAcJY-0004Qj-5S
+	id 1jAcJY-0004RC-Aw
 	for mharc-grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:36 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44119)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44118)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1jAcJU-0004I6-4m
+ id 1jAcJU-0004I3-42
  for grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1jAcJQ-0003DS-LZ
+ (envelope-from <ps@pks.im>) id 1jAcJQ-0003DX-Li
  for grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:32 -0500
-Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:54767)
+Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:43535)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1jAcJQ-00038J-9E
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1jAcJQ-00038I-9B
  for grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:28 -0500
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id AE3D052C;
+ by mailout.west.internal (Postfix) with ESMTP id AE9A653A;
  Sat,  7 Mar 2020 11:28:24 -0500 (EST)
 Received: from mailfrontend1 ([10.202.2.162])
  by compute3.internal (MEProxy); Sat, 07 Mar 2020 11:28:25 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
- :to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding; s=fm3; bh=33IVrefP7Kpc7
- L+aIPT8E2bJoO1exvYZX7Xi9YcFGZs=; b=YZ/nPH57Tk9pnuJtVmMm+6epp1NFz
- G0rihKlz+BjXOmRI8iE626XrJgef+4Sw6FcKb1freN0hCV7uR+fSJZa6QHwi+jAs
- 1Iv6wTiBXouXmhSyg3WiSwzMimnzBuHMMEl4kguJN8VCabfsPnxC8NVOR3V2sJp9
- 61ESZLAa8P3pqZ1eaq1qbdHGLHZwrrK4Gaf/19jFcAdN9dzX0sSXpMsfuVG4iHAn
- ZDW1SlOe5TIpJ0HKqDMPnrJ3WcgH7OnbqWMPhxAAT6/Sh5pVbi2QpBdzFzXD0rIw
- 3U3Axal3qopD6UUNkNktdroXZ3KwrgY5Ll4X+EywJTVCADKhRC5T8hJQA==
+ :to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding; s=fm3; bh=sNQEVqoOKU0hnAEvpaCinpgh+3
+ cIsOg8DQ+9ue3FqWs=; b=nGm1lHqo2WSaQz/FavIaLLwWMfbdpS14kdBrTnUg3o
+ 1ctCgTrPrF9T0yCKqR0cqiwhA1f3rSxYDvkve0wGYEyGSHWEfhMemQJlnaoS2GTW
+ f+UJASQT1SuesjGjKWtDWhzA/ZIFO65zpkKIinf555+dVng4UuJeEUSxcWD9Bys/
+ P+hqhYwoHm7X+yPudXv50eGy7JyKH5XONXouc13AQ/EpVma2UsIWZLAy35mm2HOV
+ ThDvoJXNaa1B3NJxxP0t5JJGpjM8nfG2/q1r2tuRPuSXXclcdG2+yMLWFSlguOFV
+ 3iCbARX8QqRLqzPbq7Nhh9c49B0frWVcnBVaz/DIibdA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-transfer-encoding:date:from
- :in-reply-to:message-id:mime-version:references:subject:to
- :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm2; bh=33IVrefP7Kpc7L+aIPT8E2bJoO1exvYZX7Xi9YcFGZs=; b=gKpnTYKk
- 66dHiRwedH45IZlXstmNtFS+Ubm4eryKCaqIY+k3AA55k2MrhqOxBRTbJTwWrNzc
- z2xFcGd74f2k1TazdFEwwKVivgDEKn8QBi3AIqsdID88anDl8CaT5DrITdW/e4NR
- r9MtFxJOYGikIAyI9KTp7DmN7bQKPEBFK8eTtOCvClPCbc/kfXQwlc0BP79dmlYU
- wEcLDiS5MADHeCbCEwKl1rL81YHlVMoL2/LP4UhZtkqcvytQeeaUVopLiii1YLhC
- oTo5nw2Fjx4o99yjQMnI7rLgmuUR6sHaOg5PllWQyCcICkDCYTVhdPNlX9SD00qU
- 0Kqw2muya6R6tg==
-X-ME-Sender: <xms:qMtjXuLmqF9ske2dpLtNc6tHj_jGzhaNcSil8hD7UsRl3AkiCe_6EA>
+ :message-id:mime-version:subject:to:x-me-proxy:x-me-proxy
+ :x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=sNQEVqoOKU0hnAEvp
+ aCinpgh+3cIsOg8DQ+9ue3FqWs=; b=S9OdGEA8Ocs/2E3mWaLLz2wk/roI3oOTK
+ T+f8ssZH4Icozsrspuh9gJIlmcoy7mgaeo/CeZGR/bS5zPimBac4y0uz+hE9mxSt
+ GAeQ3hW5dzGo6HQSJhO021jjKainEBWDmcHOiZ7Wq4TndMujABK+1Nq7mDMMLWhV
+ i9Q7xBglhfuOkQdOP9snf7gvZAX4Lo20qv+AGPVxQGcNapzl0lI9Hg3B4K+PaA/7
+ 9k15QUxRK/8k18vx5gpG+D/qcHXBILHHKSCjHJ8ik02F5GfE4aTuxpRqON4NUx61
+ KCUGFbmbiRWlyxIB8GdvKgTx31NDVL6XvikCDJomQ9FkKKccmciDA==
+X-ME-Sender: <xms:p8tjXrSbnS_oamYCKP6xm2Fjydyi6cZGUCr0jyTf1dD1ri6j1CbwIw>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedugedruddugedgleduucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhephffvufffkffojghfggfgsedtkeertdertddtnecuhfhrohhmpefrrghtrhhi
- tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucfkphepjeejrddule
- durddvhedvrddugeenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhl
- fhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:qMtjXjo9n8jIeSiY1IOhbhQjIu1fE6wPszsS1MjYJZl6Oued1O_j2w>
- <xmx:qMtjXhUhDdihaj-VJdPk-JcHE6i5BxkgMRq3cnb1qd10YWKsCLPYzQ>
- <xmx:qMtjXo1BI0b0cPAQEuM32D1Oc7Te1z5bj1xHu3ZGJ3Skomh49ejXmw>
- <xmx:qMtjXpiNPg2KIyIIPtv8Mq0Ig4gED86gf-F4GhcFQSGXrwekDrXe7g>
+ cujfgurhephffvufffkffoggfgsedtkeertdertddtnecuhfhrohhmpefrrghtrhhitghk
+ ucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucfkphepjeejrdduledurd
+ dvhedvrddugeenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhlfhhr
+ ohhmpehpshesphhkshdrihhm
+X-ME-Proxy: <xmx:p8tjXp9WYH7hputHkoFtVidUpv7LTi5rPARVev2u-yGvB_MVLSs5pw>
+ <xmx:p8tjXo1K-beWcuWgsyKfC5EIWlsZwnYFYSbSfwSE5UXEkXKRgVSiNA>
+ <xmx:p8tjXruSjMG92NwGaDWBBTmj6D6GBvSLlEcM5wdiE4oE6pyYl9B2WA>
+ <xmx:qMtjXpZI_BOa37VaYNnGsCcNpcBwsYnUdklYhJAZ1yMDmkhJU98-Mg>
 Received: from vm-mail (x4dbffc0e.dyn.telefonica.de [77.191.252.14])
- by mail.messagingengine.com (Postfix) with ESMTPA id 85796328005D;
- Sat,  7 Mar 2020 11:28:23 -0500 (EST)
+ by mail.messagingengine.com (Postfix) with ESMTPA id B0A3E328005A;
+ Sat,  7 Mar 2020 11:28:22 -0500 (EST)
 Received: from localhost (xps [10.192.0.12])
- by vm-mail (OpenSMTPD) with ESMTPSA id 9f77864c
+ by vm-mail (OpenSMTPD) with ESMTPSA id 96c35b0f
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sat, 7 Mar 2020 16:28:22 +0000 (UTC)
+ Sat, 7 Mar 2020 16:28:19 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>, Olaf Hering <olaf@aepfle.de>,
  Paul Menzel <pmenzel@molgen.mpg.de>, Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH 1/2] build: Fix option to explicitly disable memory debugging
-Date: Sat,  7 Mar 2020 17:29:08 +0100
-Message-Id: <ac2ba1a933732086633927f7423002c928d7adff.1583584285.git.ps@pks.im>
+Subject: [PATCH 0/2] build: Fixes for memory-debugging builds
+Date: Sat,  7 Mar 2020 17:29:07 +0100
+Message-Id: <cover.1583584285.git.ps@pks.im>
 X-Mailer: git-send-email 2.25.1
-In-Reply-To: <cover.1583584285.git.ps@pks.im>
-References: <cover.1583584285.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
@@ -84,43 +81,33 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Sat, 07 Mar 2020 16:28:34 -0000
 
-The memory management system supports a debug mode that can be enabled
-at build time by passing "--enable-mm-debug" to the configure script.
-Passing the option will cause us define MM_DEBUG as expected, but in
-fact the reverse option "--disable-mm-deubg" will do the exact same
-thing and also set up the define. This currently causes the build of
-"lib/gnulib/base64.c" to fail as it tries to use `grub_debug_malloc()`
-and `grub_debug_free()` even though both symbols aren't defined.
+Hi,
 
-Seemingly, `AC_ARG_ENABLE()` will always execute the third argument if
-either the positive or negative option was passed. Let's thus fix the
-issue by moving the call to`AC_DEFINE()` into an explicit `if test
-$xenable_mm_debug` block, similar to how other defines work.
+this series fixes two issues I've found after investigating the build
+failures for LUKS2:
 
-Signed-off-by: Patrick Steinhardt <ps@pks.im>
----
- configure.ac | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+    - Including <config-util.h> in base64.h is the wrong thing to do as
+      it's also used in the luks2 module, which shouldn't include the
+      util header at all.
 
-diff --git a/configure.ac b/configure.ac
-index f19489418..9eeec2d76 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1448,9 +1448,11 @@ LIBS="$tmp_LIBS"
- # Memory manager debugging.
- AC_ARG_ENABLE([mm-debug],
- 	      AS_HELP_STRING([--enable-mm-debug],
--                             [include memory manager debugging]),
--              [AC_DEFINE([MM_DEBUG], [1],
--                         [Define to 1 if you enable memory manager debugging.])])
-+                             [include memory manager debugging]))
-+if test x$enable_mm_debug = xyes; then
-+    AC_DEFINE([MM_DEBUG], [1],
-+            [Define to 1 if you enable memory manager debugging.])
-+fi
- 
- AC_ARG_ENABLE([cache-stats],
- 	      AS_HELP_STRING([--enable-cache-stats],
+    - Ironically, explicitly disabling memory debugging enables memory
+      debugging while it would've been disabled if just passing no
+      option at all.
+
+These patches fix both issues so that GRUB now builds correctly with and
+without memory debugging on my system.
+
+Patrick
+
+
+Patrick Steinhardt (2):
+  build: Fix option to explicitly disable memory debugging
+  gnulib: Fix build of base64 when compiling with memory debugging
+
+ configure.ac                                  |  8 +++++---
+ grub-core/lib/gnulib-patches/fix-base64.patch | 14 ++++++--------
+ 2 files changed, 11 insertions(+), 11 deletions(-)
+
 -- 
 2.25.1
 
