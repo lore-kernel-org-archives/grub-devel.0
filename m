@@ -1,76 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jAcJV-0004Ji-Bq
-	for mharc-grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:33 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44109)
+	id 1jAcJY-0004Qj-5S
+	for mharc-grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:36 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44119)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1jAcJT-0004Gy-6p
- for grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:32 -0500
+ id 1jAcJU-0004I6-4m
+ for grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:34 -0500
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1jAcJS-0003Iv-7x
- for grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:31 -0500
-Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:46061)
+ (envelope-from <ps@pks.im>) id 1jAcJQ-0003DS-LZ
+ for grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:32 -0500
+Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:54767)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1jAcJR-0003H8-Vf
- for grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:30 -0500
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1jAcJQ-00038J-9E
+ for grub-devel@gnu.org; Sat, 07 Mar 2020 11:28:28 -0500
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id 0B636548;
- Sat,  7 Mar 2020 11:28:28 -0500 (EST)
+ by mailout.west.internal (Postfix) with ESMTP id AE3D052C;
+ Sat,  7 Mar 2020 11:28:24 -0500 (EST)
 Received: from mailfrontend1 ([10.202.2.162])
- by compute3.internal (MEProxy); Sat, 07 Mar 2020 11:28:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm3; bh=EAc646b3hdtyNQE2CCXj6+AUh/e
- mesjW/rxSkPhBgzo=; b=F9hTlC0mcHdtb3EaZktzXB2QszMKX8rd2XJS5ClbLtt
- pWySeBZ2POfQEcLbwb0D7N/OdlCB8dgN7SCnK/aVAHHeqQS8+0xb9fq++mXOBB7t
- aIasn1wC+rK8tDuC+ZkX/FwpJw60ksoQ52WUi25PJ4hqx5FCQoc/DxcMOG6DSKl4
- 1vlP1arangJ4xZ2arTQcFC8eFLds/LptPRu9Tj29KVdN+etgjwymr4wNymE5hEcm
- kwPYgi7XxEYylxf2lFKBy25yYeDq3DuFM8OS/CRNhRbUvXYYuZgeY/CkTyOi2yt2
- JOl1FH+6bFG5xnAYyE55HDs47VZzMfqNY5IgQb6RH2g==
+ by compute3.internal (MEProxy); Sat, 07 Mar 2020 11:28:25 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
+ :to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding; s=fm3; bh=33IVrefP7Kpc7
+ L+aIPT8E2bJoO1exvYZX7Xi9YcFGZs=; b=YZ/nPH57Tk9pnuJtVmMm+6epp1NFz
+ G0rihKlz+BjXOmRI8iE626XrJgef+4Sw6FcKb1freN0hCV7uR+fSJZa6QHwi+jAs
+ 1Iv6wTiBXouXmhSyg3WiSwzMimnzBuHMMEl4kguJN8VCabfsPnxC8NVOR3V2sJp9
+ 61ESZLAa8P3pqZ1eaq1qbdHGLHZwrrK4Gaf/19jFcAdN9dzX0sSXpMsfuVG4iHAn
+ ZDW1SlOe5TIpJ0HKqDMPnrJ3WcgH7OnbqWMPhxAAT6/Sh5pVbi2QpBdzFzXD0rIw
+ 3U3Axal3qopD6UUNkNktdroXZ3KwrgY5Ll4X+EywJTVCADKhRC5T8hJQA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=EAc646
- b3hdtyNQE2CCXj6+AUh/emesjW/rxSkPhBgzo=; b=BaygcZzREqNuu2t1R4eFSV
- BRf54NMNfu21sWci70O6gkw4iLrV4kQuH9cbN3thVhpOQwE3SQWT06YFYM+gC1jx
- pcdAhjXVMOwCYexFRFYZrniL4rD07nuv1SmFcQvhYWRpO3hceaOyDHsa5IMa0ypA
- ph16lEEaKUoV1YCIDECUIGsA9ZlbrgaRyyjzMb0NDXfzsC6xvAlbNkARMD0t7vo8
- 6Eajeqgu33fk6h19OYH0c8XxlzTnrRUWEgU9tTGgOOFyuABGt/9wiN5VnHbNmRAj
- y3r+vLWRcX3HYfX8xhr7F8Km/3mNcIwQU4otaXFmWdyZrE9wtCfzA4FVjK7dioSA
- ==
-X-ME-Sender: <xms:rMtjXtFQ6qOIcMeO4wRhVJ-1mzvS2olVgBfc-SfeOZDTzz0lthVaHA>
+ messagingengine.com; h=cc:content-transfer-encoding:date:from
+ :in-reply-to:message-id:mime-version:references:subject:to
+ :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+ fm2; bh=33IVrefP7Kpc7L+aIPT8E2bJoO1exvYZX7Xi9YcFGZs=; b=gKpnTYKk
+ 66dHiRwedH45IZlXstmNtFS+Ubm4eryKCaqIY+k3AA55k2MrhqOxBRTbJTwWrNzc
+ z2xFcGd74f2k1TazdFEwwKVivgDEKn8QBi3AIqsdID88anDl8CaT5DrITdW/e4NR
+ r9MtFxJOYGikIAyI9KTp7DmN7bQKPEBFK8eTtOCvClPCbc/kfXQwlc0BP79dmlYU
+ wEcLDiS5MADHeCbCEwKl1rL81YHlVMoL2/LP4UhZtkqcvytQeeaUVopLiii1YLhC
+ oTo5nw2Fjx4o99yjQMnI7rLgmuUR6sHaOg5PllWQyCcICkDCYTVhdPNlX9SD00qU
+ 0Kqw2muya6R6tg==
+X-ME-Sender: <xms:qMtjXuLmqF9ske2dpLtNc6tHj_jGzhaNcSil8hD7UsRl3AkiCe_6EA>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedugedruddugedgleduucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ cujfgurhephffvufffkffojghfggfgsedtkeertdertddtnecuhfhrohhmpefrrghtrhhi
  tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucfkphepjeejrddule
  durddvhedvrddugeenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhl
  fhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:rMtjXk-vttwRrEPSX7Xd-uQuO_YaW9GKFZZ0jAzRQvmEm3oOq96-bw>
- <xmx:rMtjXlNgsBfqS8q-NzZcJ8pFb8C4Yh8zPeI9V5FdH0UwLqSvFo62vw>
- <xmx:rMtjXvWxZLxMWnayqfbHPR2ZZ4UV_mNi0dxcoTLDH8b5Qdh9b3bFvg>
- <xmx:rMtjXntaWnBT-9EeknoHbp1LdxT7qVhyGR9ARYKLQzjfGFuFg5qghQ>
+X-ME-Proxy: <xmx:qMtjXjo9n8jIeSiY1IOhbhQjIu1fE6wPszsS1MjYJZl6Oued1O_j2w>
+ <xmx:qMtjXhUhDdihaj-VJdPk-JcHE6i5BxkgMRq3cnb1qd10YWKsCLPYzQ>
+ <xmx:qMtjXo1BI0b0cPAQEuM32D1Oc7Te1z5bj1xHu3ZGJ3Skomh49ejXmw>
+ <xmx:qMtjXpiNPg2KIyIIPtv8Mq0Ig4gED86gf-F4GhcFQSGXrwekDrXe7g>
 Received: from vm-mail (x4dbffc0e.dyn.telefonica.de [77.191.252.14])
- by mail.messagingengine.com (Postfix) with ESMTPA id 311B5328005A;
- Sat,  7 Mar 2020 11:28:28 -0500 (EST)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 85796328005D;
+ Sat,  7 Mar 2020 11:28:23 -0500 (EST)
 Received: from localhost (xps [10.192.0.12])
- by vm-mail (OpenSMTPD) with ESMTPSA id 413b9efa
+ by vm-mail (OpenSMTPD) with ESMTPSA id 9f77864c
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sat, 7 Mar 2020 16:28:27 +0000 (UTC)
-Date: Sat, 7 Mar 2020 17:29:20 +0100
+ Sat, 7 Mar 2020 16:28:22 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: GRUB 2.06 release
-Message-ID: <20200307162920.GA4325@xps>
-References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
- <20200303172603.2dm67gmy7ga7hj6k@tomti.i.net-space.pl>
- <20200304043910.GA9469@xps>
- <20200305135039.pyzcdnpx3psymh7p@tomti.i.net-space.pl>
+To: grub-devel@gnu.org
+Cc: Patrick Steinhardt <ps@pks.im>, Olaf Hering <olaf@aepfle.de>,
+ Paul Menzel <pmenzel@molgen.mpg.de>, Daniel Kiper <dkiper@net-space.pl>
+Subject: [PATCH 1/2] build: Fix option to explicitly disable memory debugging
+Date: Sat,  7 Mar 2020 17:29:08 +0100
+Message-Id: <ac2ba1a933732086633927f7423002c928d7adff.1583584285.git.ps@pks.im>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <cover.1583584285.git.ps@pks.im>
+References: <cover.1583584285.git.ps@pks.im>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature"; boundary="liOOAslEiF7prFVr"
-Content-Disposition: inline
-In-Reply-To: <20200305135039.pyzcdnpx3psymh7p@tomti.i.net-space.pl>
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
 X-Received-From: 64.147.123.21
@@ -85,60 +82,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 07 Mar 2020 16:28:32 -0000
+X-List-Received-Date: Sat, 07 Mar 2020 16:28:34 -0000
 
+The memory management system supports a debug mode that can be enabled
+at build time by passing "--enable-mm-debug" to the configure script.
+Passing the option will cause us define MM_DEBUG as expected, but in
+fact the reverse option "--disable-mm-deubg" will do the exact same
+thing and also set up the define. This currently causes the build of
+"lib/gnulib/base64.c" to fail as it tries to use `grub_debug_malloc()`
+and `grub_debug_free()` even though both symbols aren't defined.
 
---liOOAslEiF7prFVr
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Seemingly, `AC_ARG_ENABLE()` will always execute the third argument if
+either the positive or negative option was passed. Let's thus fix the
+issue by moving the call to`AC_DEFINE()` into an explicit `if test
+$xenable_mm_debug` block, similar to how other defines work.
 
-On Thu, Mar 05, 2020 at 02:50:39PM +0100, Daniel Kiper wrote:
-> On Wed, Mar 04, 2020 at 05:39:10AM +0100, Patrick Steinhardt wrote:
-> > Any chance to get the Arogn2 changes in? As far as I remember we were
->=20
-> Let's try... We will see how it goes. If you run over the freeze date
-> then I can give you an exception. However, not so long...
->=20
-> > pending some legal issues where you've reached out to GNU, right? Please
->=20
-> Yeah, I sent your question to FSF folks a few days ago. Sadly, still no r=
-eply...
->=20
-> > correct me if I'm wrong here and you're waiting for me on anything
-> > there.
->=20
-> What about this UEFI allocator thing? Anyway, I would suggest posting
-> next version for review now. Then we should have code quite quickly
-> hammered out. Legal stuff should not take long if we get a reply which
-> we more or less expect what it will be.
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
+---
+ configure.ac | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-I forgot about that, thanks for reminding me. I'll have a look tomorrow
-at whether I'm able to get it working as I interpret Leif's vision. By
-the way, do you happen to know if other platforms will be impacted by
-the increased memory requirement, too?
+diff --git a/configure.ac b/configure.ac
+index f19489418..9eeec2d76 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -1448,9 +1448,11 @@ LIBS="$tmp_LIBS"
+ # Memory manager debugging.
+ AC_ARG_ENABLE([mm-debug],
+ 	      AS_HELP_STRING([--enable-mm-debug],
+-                             [include memory manager debugging]),
+-              [AC_DEFINE([MM_DEBUG], [1],
+-                         [Define to 1 if you enable memory manager debugging.])])
++                             [include memory manager debugging]))
++if test x$enable_mm_debug = xyes; then
++    AC_DEFINE([MM_DEBUG], [1],
++            [Define to 1 if you enable memory manager debugging.])
++fi
+ 
+ AC_ARG_ENABLE([cache-stats],
+ 	      AS_HELP_STRING([--enable-cache-stats],
+-- 
+2.25.1
 
-Patrick
-
---liOOAslEiF7prFVr
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEtmscHsieVjl9VyNUEXxntp6r8SwFAl5jy94ACgkQEXxntp6r
-8SxHag//Ze1WkPi3145A7PHNTnysAr3e/tEN/vWDK5C7H3VD9Kmr2KsAf66Ez5cE
-Z6n1D7EI9BcDfVKr8Kdujy98MHnsW15ulAkk7XnFb8v0etEJZneIhtAKST11FflB
-YRAMWnurVd15zS8yHZUA9UaRSG4nK2eHvOYFu0utrSZfg/PoOwxCS4FDHXRy8Ome
-gJ9/qKwu/UNjabq+r5GySh1s8Ji3CdsvCkSImpMwnzOt67+fP3WsCIvPn1lSUDFZ
-rrcw6oYbYQ68SFn+axWdiry0yWsvMLTQb8mZnaz9XPPPnQWdZj+2l0+eplfMVh5b
-AdHO7hiPWHRf6buQtZT/AWIcGKoF68vWZ1RuIMwtiaBcM7yzuAQiKtMraaiKBvN0
-8GKAtSoGDkvgBt9LrgcWBO2PlB2Mrz13jUFXeC94xP19mTnjdhwUt0z4ik6i6wLs
-LJ++Hn2ZkqhEZanGwbYwM298mheAEzC5skRvDiT9JOWeCkw/j/FT8wFV+EMW7W6D
-PcxFGh/u4uNgLuGvafvmvzJBY+tAY7jvjmWnUFplyTLL6mAPiUXVrjULrf7pyppV
-EoE/4thwwSSroubg9BxHOL9TdDrZyjgdV8MwajZ3E5zy5NCd16UrBY1WeOJG3w29
-5BXIbpUnwa/7b5pibKUhWAg2le65V69ycsDzlmFikhDtX9zOcrQ=
-=i0iu
------END PGP SIGNATURE-----
-
---liOOAslEiF7prFVr--
 
