@@ -1,43 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jBk50-0004zC-Tj
-	for mharc-grub-devel@gnu.org; Tue, 10 Mar 2020 14:58:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55386)
+	id 1jBk51-0004zU-44
+	for mharc-grub-devel@gnu.org; Tue, 10 Mar 2020 14:58:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55396)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1jBk4y-0004xc-2Q
- for grub-devel@gnu.org; Tue, 10 Mar 2020 14:58:12 -0400
+ id 1jBk4y-0004xd-CH
+ for grub-devel@gnu.org; Tue, 10 Mar 2020 14:58:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1jBk4x-0006Q6-1N
- for grub-devel@gnu.org; Tue, 10 Mar 2020 14:58:11 -0400
-Received: from out3-smtp.messagingengine.com ([66.111.4.27]:50455)
+ (envelope-from <ps@pks.im>) id 1jBk4x-0006SY-9w
+ for grub-devel@gnu.org; Tue, 10 Mar 2020 14:58:12 -0400
+Received: from out3-smtp.messagingengine.com ([66.111.4.27]:51261)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1jBk4w-0006Bn-Sx
- for grub-devel@gnu.org; Tue, 10 Mar 2020 14:58:10 -0400
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1jBk4x-0006Pl-5Y
+ for grub-devel@gnu.org; Tue, 10 Mar 2020 14:58:11 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.nyi.internal (Postfix) with ESMTP id 880902219C;
- Tue, 10 Mar 2020 14:58:09 -0400 (EDT)
+ by mailout.nyi.internal (Postfix) with ESMTP id EA8A021F40;
+ Tue, 10 Mar 2020 14:58:10 -0400 (EDT)
 Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Tue, 10 Mar 2020 14:58:09 -0400
+ by compute3.internal (MEProxy); Tue, 10 Mar 2020 14:58:10 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=from
  :to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding; s=fm3; bh=we4ijU5FMcWKH
- Pjl9haJyEs9UjnLL7D0oD9kpWOEq3M=; b=Tp+0vnedzQKYQ39jVvqrRytNec7LG
- IANymxJZ9fA3bCFCeZZgnOvWxOLexDlzvD0x7EpXx1HCukPa06wyIMPX4jMLrjCh
- RT1rF9P5DBn2L8ImNLA0BSllTraFVjTSUnL9F5gXQPssruYwfVCFIF7jB0VDonNp
- rD7Pj4LRqrlVQtIshC3HvuNsUQ7xNykudP/0r/9mFXBack6Gu9MJw8KyAW4lIXG3
- m77YIXYL0uIgpJi86640hrTOSJ4VAUDv4mUZfGrtmz8u7nH8ygqNB350jC8ijgMW
- WvclKGTxqekTLLU+k+bH+EEg8hf0h/HF+uH9MPoCs0EPsDojQRQq7Q2wA==
+ :mime-version:content-transfer-encoding; s=fm3; bh=DZwEQanSirLBb
+ BI3vdHWWtATIUwYE+jbA5pH60tSlPw=; b=AeOudTuePVylJKjG5oIh/CaEkh50G
+ AzKCK6+DEpuIebj+kV91F3YL/+4GzEB71kDW8mND/Vtj4VEp689f9F0JHq0mdwQi
+ 6RGQ25eqtTgQlTsfhkW7cjhoKJQlmI0BuKoKktjoMvTWIYyf/Bjj9NBFUeDa2xQ0
+ TXTSqT1rYVwOHvEbSZrM0PWuWLh6v0vCJv5sWq6w2Oh3JdVvlyZFhltvbqFCRM1s
+ qGWpJRc6VRw30I0ecvBVAoIAmKsynN1/XvdMgTduyptun5Q8u3mZIj7+e49GE86n
+ R/rmmJJ2XpkC/zmC/NnFa8dIBUpBq1/on52c1EIRoRFI6TeC6wuKOb7Ow==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-transfer-encoding:date:from
  :in-reply-to:message-id:mime-version:references:subject:to
  :x-me-proxy:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
- fm2; bh=we4ijU5FMcWKHPjl9haJyEs9UjnLL7D0oD9kpWOEq3M=; b=TEn8wMAG
- qGawSt61fAk4Y/CrS4ZldeCekOqOhy2kC+ajYcgyDYQK4Xxxbf/XSWeCLIOEsMiO
- Ks9x5fLmHAKPaLjLCnglWKdK2lv0rrGqLuRktXIcrp/Fw7Iu+kg13VKNwjKYQekB
- J5qmKP2rBzBsOWRsFp+x1uFlXa5Po6bDYekMPuJFQWkJOdkzkLh9K5y767GTfi7i
- 9oqE9l7u/AwZ/2jFHyaNz3g1FAbiaCQsJzlwEqMC9XCG0dqKJ306CSxHytlmQP7b
- AoHkiO95ouWQOel+NwQumWVqr0/8V/ZQs+J/CxJJF3bZL4CmEjJlc2qHs8eRqShT
- 9ypXHTIg4ySTEw==
-X-ME-Sender: <xms:QeNnXuNVWcwjlsUtfg1nC8r_uKicNMC1nLiUVGGB2OPsUWLqrsHqCQ>
+ fm2; bh=DZwEQanSirLBbBI3vdHWWtATIUwYE+jbA5pH60tSlPw=; b=XauWAzO9
+ 8UIezm3tYXNzwx5qpXbhHuY+ifqOUX0yPA4QrjsrahuwWP2Q2G2y+YeQAZbP/lVG
+ thxFsA5D2R3MGL8jzIY5O1xmE4KyosOJuVkyGgbPPTgypGjPzsWGO9OEUXbcADNB
+ Y3juqMKTdEQ3iLzamLMYN2jglF67IvTcl8aB44BhUwo5bR8MsT/IVg4W7YvbHbYX
+ Zwop8+CXSyy/DcUbErazvym31M5iAS0xVNVyDFjl96SYGU95vOgadniPWe2m3U9h
+ fuXzEmSpquU17XT2hJ9hXQgFJR98TmcKy66c9QCH3k6GpTFFsQOeCRuWZbkRhTa8
+ UQda8vI5OPNBmA==
+X-ME-Sender: <xms:QuNnXm0JwSNHUG2JIJaW3Rs6bB7gSIBBpkoFSf54mAxhxVxiurcJZQ>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedugedruddvtddgudduudcutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
  necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
@@ -45,25 +45,26 @@ X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedugedruddvtddgudduudcutefuodetgg
  ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeekledrud
  dvrddvheegrddvheenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhl
  fhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:QeNnXretDNrReg0QrEvyRlyVk7snOD376GbDQ0btf4Li6b35wzeRKg>
- <xmx:QeNnXgGInBVsT-ebkOrS3SGYdkkw8Xsj_E-JqdhB_EhNUq-dhpsrfw>
- <xmx:QeNnXk5aOfqUvPWmcNo-kyfEXGnzZosICMdS7TE3Nd0xenJe1fAmHg>
- <xmx:QeNnXsieklugm-p72Wr2L2MFl6LtfzIzGlde987vNhKT85rMQEaCsw>
+X-ME-Proxy: <xmx:QuNnXhRE7axxcx2xZ7CLLwR4yrWX3xZIeZZLql9hm0qzG9jJBL5vtg>
+ <xmx:QuNnXmMG6eUkN1kMgtsM5PvvQK893fVRZfK-Th9gQR02zhammHycNA>
+ <xmx:QuNnXljQKU1mZrfZVUwpDFsxDqfGB7U1jtM8ldAn7Ky4xO6rmDjN5Q>
+ <xmx:QuNnXjbn84v0zZYfQ4A3q4kuLyP6aHABysJET65_JFf7WmRjEXCX2w>
 Received: from vm-mail (x590cfe19.dyn.telefonica.de [89.12.254.25])
- by mail.messagingengine.com (Postfix) with ESMTPA id 581F530612AF;
- Tue, 10 Mar 2020 14:58:08 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 8F14E3061363;
+ Tue, 10 Mar 2020 14:58:09 -0400 (EDT)
 Received: from localhost (xps [10.192.0.12])
- by vm-mail (OpenSMTPD) with ESMTPSA id a7efd621
+ by vm-mail (OpenSMTPD) with ESMTPSA id da06aaf5
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Tue, 10 Mar 2020 18:58:03 +0000 (UTC)
+ Tue, 10 Mar 2020 18:58:04 +0000 (UTC)
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
  Leif Lindholm <leif@nuviainc.com>, agraf@csgraf.de, pjones@redhat.com,
- mjg59@google.com, phcoder@gmail.com, Milan Broz <gmazyland@gmail.com>
-Subject: [PATCH v3 2/5] types.h: add UINT-related macros needed for Argon2
-Date: Tue, 10 Mar 2020 19:58:29 +0100
-Message-Id: <724713a8b7e33b8ea3869888c9f1651d1c5dbb9d.1583866610.git.ps@pks.im>
+ mjg59@google.com, phcoder@gmail.com, Milan Broz <gmazyland@gmail.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v3 4/5] luks2: Discern Argon2i and Argon2id
+Date: Tue, 10 Mar 2020 19:58:31 +0100
+Message-Id: <61bc6c0e5156f1699020a7802d7320a47440b4e1.1583866610.git.ps@pks.im>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1583866610.git.ps@pks.im>
 References: <cover.1583866610.git.ps@pks.im>
@@ -85,41 +86,62 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Tue, 10 Mar 2020 18:58:13 -0000
 
-For the upcoming import of the Argon2 library, we need the macros
-GRUB_UINT32_MAX, GRUB_UINT32_C and GRUB_UINT64_C. Add them as a
-preparatory step.
+While GRUB is already able to parse both Argon2i and Argon2id parameters
+from the LUKS2 header, it doesn't discern both types. This commit
+introduces a new KDF type for Argon2id and sets up the parsed KDF's type
+accordingly.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- include/grub/types.h | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ grub-core/disk/luks2.c | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/include/grub/types.h b/include/grub/types.h
-index 035a4b528..1e1463bea 100644
---- a/include/grub/types.h
-+++ b/include/grub/types.h
-@@ -137,6 +137,7 @@ typedef grub_int32_t	grub_ssize_t;
- #define GRUB_SHRT_MAX 0x7fff
- #define GRUB_SHRT_MIN (-GRUB_SHRT_MAX - 1)
- #define GRUB_UINT_MAX 4294967295U
-+#define GRUB_UINT32_MAX 4294967295U
- #define GRUB_INT_MAX 0x7fffffff
- #define GRUB_INT_MIN (-GRUB_INT_MAX - 1)
- #define GRUB_INT32_MAX 2147483647
-@@ -151,6 +152,13 @@ typedef grub_int32_t	grub_ssize_t;
- #endif
- # define GRUB_LONG_MIN (-GRUB_LONG_MAX - 1)
- 
-+#define GRUB_UINT32_C(x) x ## U
-+#if GRUB_ULONG_MAX >> 31 >> 31 >> 1 == 1
-+# define GRUB_UINT64_C(x) x##UL
-+#else
-+# define GRUB_UINT64_C(x) x##ULL
-+#endif
-+
- typedef grub_uint64_t grub_properly_aligned_t;
- 
- #define GRUB_PROPERLY_ALIGNED_ARRAY(name, size) grub_properly_aligned_t name[((size) + sizeof (grub_properly_aligned_t) - 1) / sizeof (grub_properly_aligned_t)]
+diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+index 65c4f0aac..767631198 100644
+--- a/grub-core/disk/luks2.c
++++ b/grub-core/disk/luks2.c
+@@ -40,6 +40,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ enum grub_luks2_kdf_type
+ {
+   LUKS2_KDF_TYPE_ARGON2I,
++  LUKS2_KDF_TYPE_ARGON2ID,
+   LUKS2_KDF_TYPE_PBKDF2
+ };
+ typedef enum grub_luks2_kdf_type grub_luks2_kdf_type_t;
+@@ -90,7 +91,7 @@ struct grub_luks2_keyslot
+ 	grub_int64_t time;
+ 	grub_int64_t memory;
+ 	grub_int64_t cpus;
+-      } argon2i;
++      } argon2;
+       struct
+       {
+ 	const char   *hash;
+@@ -158,10 +159,11 @@ luks2_parse_keyslot (grub_luks2_keyslot_t *out, const grub_json_t *keyslot)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing or invalid KDF");
+   else if (!grub_strcmp (type, "argon2i") || !grub_strcmp (type, "argon2id"))
+     {
+-      out->kdf.type = LUKS2_KDF_TYPE_ARGON2I;
+-      if (grub_json_getint64 (&out->kdf.u.argon2i.time, &kdf, "time") ||
+-	  grub_json_getint64 (&out->kdf.u.argon2i.memory, &kdf, "memory") ||
+-	  grub_json_getint64 (&out->kdf.u.argon2i.cpus, &kdf, "cpus"))
++      out->kdf.type = !grub_strcmp (type, "argon2i")
++		      ? LUKS2_KDF_TYPE_ARGON2I : LUKS2_KDF_TYPE_ARGON2ID;
++      if (grub_json_getint64 (&out->kdf.u.argon2.time, &kdf, "time") ||
++	  grub_json_getint64 (&out->kdf.u.argon2.memory, &kdf, "memory") ||
++	  grub_json_getint64 (&out->kdf.u.argon2.cpus, &kdf, "cpus"))
+ 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing Argon2i parameters");
+     }
+   else if (!grub_strcmp (type, "pbkdf2"))
+@@ -432,6 +434,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+   switch (k->kdf.type)
+     {
+       case LUKS2_KDF_TYPE_ARGON2I:
++      case LUKS2_KDF_TYPE_ARGON2ID:
+ 	ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Argon2 not supported");
+ 	goto err;
+       case LUKS2_KDF_TYPE_PBKDF2:
 -- 
 2.25.1
 
