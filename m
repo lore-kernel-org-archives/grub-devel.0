@@ -1,61 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jC5IR-00021X-Jk
-	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2020 13:37:31 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33225)
+	id 1jC5If-0002Gf-3I
+	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2020 13:37:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33335)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <pcd@delphix.com>) id 1jC5IO-0001z0-TY
- for grub-devel@gnu.org; Wed, 11 Mar 2020 13:37:30 -0400
+ (envelope-from <pcd@delphix.com>) id 1jC5Ic-0002DK-Cq
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 13:37:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <pcd@delphix.com>) id 1jC5IL-0008D6-1Q
- for grub-devel@gnu.org; Wed, 11 Mar 2020 13:37:28 -0400
-Received: from mail-pl1-x644.google.com ([2607:f8b0:4864:20::644]:38875)
+ (envelope-from <pcd@delphix.com>) id 1jC5Ib-0008UY-De
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 13:37:42 -0400
+Received: from mail-pl1-x642.google.com ([2607:f8b0:4864:20::642]:45950)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <pcd@delphix.com>) id 1jC5IK-0008Ae-Qh
- for grub-devel@gnu.org; Wed, 11 Mar 2020 13:37:24 -0400
-Received: by mail-pl1-x644.google.com with SMTP id w3so1421785plz.5
- for <grub-devel@gnu.org>; Wed, 11 Mar 2020 10:37:24 -0700 (PDT)
+ (Exim 4.71) (envelope-from <pcd@delphix.com>) id 1jC5Ib-0008TK-89
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 13:37:41 -0400
+Received: by mail-pl1-x642.google.com with SMTP id b22so1409852pls.12
+ for <grub-devel@gnu.org>; Wed, 11 Mar 2020 10:37:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=delphix.com; s=google;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=57ymH81gamdn9LhqFC0ICZl3/QJ+h/W2G09HAwFvAVk=;
- b=T+5EoxJy0lQTV1NLegJNgmxfo/DoIPRMO8NNc7xIu2og4fRrXCSoD+I0lifPl8ancz
- NLuW9QrYqA28x1ZqacLL6bcdyvKIfhP5PmeoV8llHbkWZmGhfjavy3AaED4a4kzXPm2r
- VZMO2cEZB88XhSl5WtIbIMcVbD2fJfWpo2NHQ=
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=7XS1AyuWO1LeWn89uyinT4ON+owL/rhISOka+HTK5xM=;
+ b=Lq0FwhbmMLEba6CKdasQZrnm3j9Iz6D40tGaMwXHIGAjxlulm3cUmFiaOK+G3a6M9B
+ /4ekkD7LixvV3gfRVdHCI7EHCreFkf+u/+p/w+wgauI3VoKKCgfHSysaaja+LJIqM1Ca
+ n/PcQhKmsvE/hq+DT6qfSmdlcpLMuCIcVgJZw=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=57ymH81gamdn9LhqFC0ICZl3/QJ+h/W2G09HAwFvAVk=;
- b=D+ipkmoUWIXk3E44f/lcLL0qpHh0swTLwrbchNNDr/g69BT2Ro3EU55tAD9EeODvmA
- DEtRSRszE9tx4cuEoKlplBC2E3YExdE7/t2rX14XyHhHD6YUAsqeNJ5qYSxK/+Pj6U83
- WVWB2N3pN+KRkOyZ5Gf87333DVjPIk3iNJxE2CW7rD+ej3wYixt9Qpiu2Vx1SwQNRlJq
- nbJhcn/WdNCS/p4irp1B4BSsDWh1CaXKzwUOMxDKH3pkZ1JHzyszafl+JZMHUwi4nURM
- ilLwCvyJI01Vk/wIaOQIZH/mEgNxHY0N2TVflWECPvMO5CIqj+Uog9nBvbWfxvITfJhK
- Wdaw==
-X-Gm-Message-State: ANhLgQ2Xl4vuSeGotEnw9Lx9Hqw4lqomnC3H4nyqE61jq3Iu9mnm0sbv
- XcsFsTYusc2Z3sWP7GQdl8hyCQMjHqGGyyxBvPDp9KhKtvDbGwbcWIdeOwHd/5EkfPz2fdzwLtM
- 1QkiPiSEQg2g5AOLl8GO3pQqHul2qgX4TCl5l4douDI2cjJkfJ/Hhuw==
-X-Google-Smtp-Source: ADFU+vstRo6OwRcJMvhinv1bG3rW9T1mxRsuzllSNun9bETnGV6xikBdsVdlTbiwmFJdbjZla2cXJA==
-X-Received: by 2002:a17:90a:2a06:: with SMTP id i6mr347421pjd.99.1583948242781; 
- Wed, 11 Mar 2020 10:37:22 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=7XS1AyuWO1LeWn89uyinT4ON+owL/rhISOka+HTK5xM=;
+ b=A0Hl8i2x8O1Ug66KpgIPK6f1HAxTwtSkAuJcaVoEUk8n2Ihrgfx1NAS+JLpg7mN5Oq
+ 81OKbG+aKgL5AXGs839q9xjUxYbPUNMg7QaoHiZ2aueg/AjXcxPnEJqXH/ZUYdkTCbNv
+ s+Q5U59pwm9vjp1D8TCGtI7ZN9Q3YOR6n9hBxWHYySw4WktKNbc2SAlzK5oOfYK/PUm7
+ 8z/Oym6BPchR9DwzsH/3mc2HJxtANmxrBQqM0o+E6opGP4mTTSz3/MWUHJ2+JoRaurhy
+ 63AYtUC2a8wmOWlirVwV0cxCCT/RQs5CzdSYwwB0Z+Feqc4fAgIqt5vbI0yN9T7IgW3f
+ BZYg==
+X-Gm-Message-State: ANhLgQ3j4Wc2mo2FHkqomBnTE0NUahWZNinzqI21yhctIqmkhYeHpi30
+ AqCMPuFq7/+/G8vR0eYVWVzJ59WZmOQvGavxK9uP6XSWP0F84UcHPUDGgm3QQBFQIbY5fDx/LsN
+ XgMXMlV7p1P6rWgt/kHD1UQzzJfcYSAFRYA5koVQbnPrswe0afKO8xA==
+X-Google-Smtp-Source: ADFU+vvn6L4FJcKagWvPXc4ifBtxkat9eZV+Fyp/6WQfiET+Iw1aUnycnSzjb1Fq2jZ+osEy/hmIvw==
+X-Received: by 2002:a17:90b:3888:: with SMTP id
+ mu8mr4362389pjb.33.1583948259242; 
+ Wed, 11 Mar 2020 10:37:39 -0700 (PDT)
 Received: from localhost.localdomain (c-73-162-153-225.hsd1.ca.comcast.net.
  [73.162.153.225])
- by smtp.gmail.com with ESMTPSA id b3sm6342060pjq.38.2020.03.11.10.37.21
+ by smtp.gmail.com with ESMTPSA id b3sm6342060pjq.38.2020.03.11.10.37.37
  (version=TLS1_2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128/128);
- Wed, 11 Mar 2020 10:37:22 -0700 (PDT)
+ Wed, 11 Mar 2020 10:37:38 -0700 (PDT)
 From: Paul Dagnelie <pcd@delphix.com>
 To: grub-devel@gnu.org
 Cc: mahrens@delphix.com, behlendorf1@llnl.gov, george.wilson@delphix.com,
  sebastien.roy@delphix.com, Paul Dagnelie <pcd@delphix.com>
-Subject: [PATCH 0/7] ZFS/other CoW FS save_env support
-Date: Wed, 11 Mar 2020 10:37:08 -0700
-Message-Id: <20200311173715.22274-1-pcd@delphix.com>
+Subject: [PATCH 1/7] Factor out file filter function for reuse
+Date: Wed, 11 Mar 2020 10:37:09 -0700
+Message-Id: <20200311173715.22274-2-pcd@delphix.com>
 X-Mailer: git-send-email 2.19.0
+In-Reply-To: <20200311173715.22274-1-pcd@delphix.com>
+References: <20200311173715.22274-1-pcd@delphix.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2607:f8b0:4864:20::644
+X-Received-From: 2607:f8b0:4864:20::642
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -67,91 +70,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Mar 2020 17:37:30 -0000
+X-List-Received-Date: Wed, 11 Mar 2020 17:37:43 -0000
 
-Hey all, I previously discussed my concept for this patch in my email
-https://lists.gnu.org/archive/html/grub-devel/2020-01/msg00004.html .
-I'm pleased to announce that I've gotten it into a working state and
-it is ready to review.  There are a number of changes here, which I
-will break down below.
+This patch refactors out the logic that applies filters to files for reuse in
+other code.
 
-First, the concept of "special files" is introduced into grub. These
-are files that are manipulated using different functions from the
-remainder of the filesystem. A filesystem advertises its support for
-these files by filling in new entries in the grub_fs struct.
+Signed-off-by: Paul Dagnelie <pcd@delphix.com>
+---
+ grub-core/kern/file.c | 46 +++++++++++++++++++++++++------------------
+ 1 file changed, 27 insertions(+), 19 deletions(-)
 
-Second, the loadenv command was modified to use the special file
-functions of the root filesystem if they are detected. If that
-happens, these functions are used to open, read, and write to the
-loadenv file instead of the normal grub file functions.  A variable
-was also added that allows the user to force a file to be used instead
-of the special files, or vice versa.
-
-Third, the grub-editenv command was modified to teach it to probe the
-root filesystem and then check in an array of structures that contain
-functions that will read and modify the filesystem's special file in
-userland. These functions are very similar to normal read and write
-functions, and so don't result in a very different code flow.
-
-Finally, the GRUB ZFS logic was modified to have new special_file
-functions. These functions manipulate the pad2 area of the ZFS label,
-which was previously unused. It now stores a version number, the raw
-contents of the grubenv file, and an embedded checksum for integrity
-purposes. GRUB was taught to read and verify these areas, and also to
-modify them, computing the embeddded checksum appropriately.  In
-addition, if GRUB is build with libzfs support, an entry is added to
-the grub-editenv table that points GRUB to the appropriate libzfs
-functions, and init and fini functions are built into grub-editenv
-itself.
-
-Future work:
-* In the ZFS code could store a packed nvlist instead of a raw file,
-but this would involve further changes to the grub environment file
-code and was deferred for when it would be more useful and important.
-* For the special files code, there is only one special file allowed
-per filesystem, but a specification interface (using either an enum or
-a set of names) could be added in the future.
-* Other filesystem support was not built into this change, but
-extensibility was a primary goal, so adding support for btrfs or other
-filesystems should be relatively straightforward.
-* I did not implement the proposed UEFI variable support, but I did
-develop this with that future in mind, so adding it should be a
-relatively simple extension of these changes.
-
-This patchset has been tested on systems with and without ZFS as the boot
-filesystem, and built with and without ZFS libraries installed. It
-worked in each case I tried, including with manual corruption applied
-to the ZFS labels to force GRUB to read from the other label.  This
-was tested in conjunction with
-https://github.com/zfsonlinux/zfs/pull/10009 , the ZoL patch that
-enables ZFS to read from and write to the padding areas we reserved
-for the data.
-
-Paul Dagnelie (7):
-  Factor out file filter function for reuse
-  Add support for special envblk functions in GRUB
-  Factor out envblk buffer creation for reuse
-  Use envblk file and fs functions to implement reading the grubenv file
-    from special FS regions
-  Add ZFS envblock functions
-  Refactor default envblk size out for reuse
-  Update editenv to support editing zfs envblock, fix whitespace, and
-    autodetect bootenv support in libzfs
-
- configure.ac                 |   8 +
- grub-core/commands/loadenv.c | 122 +++++++++++++--
- grub-core/fs/zfs/zfs.c       | 134 +++++++++++++++--
- grub-core/kern/file.c        |  76 +++++++---
- include/grub/file.h          |  10 ++
- include/grub/fs.h            |  12 ++
- include/grub/lib/envblk.h    |   3 +
- include/grub/util/install.h  |   3 +
- include/grub/util/libzfs.h   |   7 +
- include/grub/zfs/vdev_impl.h |  33 ++---
- util/editenv.c               |  31 ++--
- util/grub-editenv.c          | 278 +++++++++++++++++++++++++++++++++--
- 12 files changed, 632 insertions(+), 85 deletions(-)
-
+diff --git a/grub-core/kern/file.c b/grub-core/kern/file.c
+index 58454458c..75eb5e2fa 100644
+--- a/grub-core/kern/file.c
++++ b/grub-core/kern/file.c
+@@ -57,14 +57,37 @@ grub_file_get_device_name (const char *name)
+   return 0;
+ }
+ 
++static grub_file_t
++grub_apply_file_filters (grub_file_t file, enum grub_file_type type, const char *name)
++{
++  grub_file_filter_id_t filter;
++  grub_file_t last_file = NULL;
++
++  for (filter = 0; file && filter < ARRAY_SIZE (grub_file_filters);
++       filter++)
++    if (grub_file_filters[filter])
++      {
++	last_file = file;
++	file = grub_file_filters[filter] (file, type);
++	if (file && file != last_file)
++	  {
++	    file->name = grub_strdup (name);
++	    grub_errno = GRUB_ERR_NONE;
++	  }
++      }
++  if (!file)
++    grub_file_close (last_file);
++
++  return file;
++}
++
+ grub_file_t
+ grub_file_open (const char *name, enum grub_file_type type)
+ {
+-  grub_device_t device = 0;
+-  grub_file_t file = 0, last_file = 0;
++  grub_device_t device = NULL;
++  grub_file_t file = NULL;
+   char *device_name;
+   const char *file_name;
+-  grub_file_filter_id_t filter;
+ 
+   device_name = grub_file_get_device_name (name);
+   if (grub_errno)
+@@ -113,22 +136,7 @@ grub_file_open (const char *name, enum grub_file_type type)
+   file->name = grub_strdup (name);
+   grub_errno = GRUB_ERR_NONE;
+ 
+-  for (filter = 0; file && filter < ARRAY_SIZE (grub_file_filters);
+-       filter++)
+-    if (grub_file_filters[filter])
+-      {
+-	last_file = file;
+-	file = grub_file_filters[filter] (file, type);
+-	if (file && file != last_file)
+-	  {
+-	    file->name = grub_strdup (name);
+-	    grub_errno = GRUB_ERR_NONE;
+-	  }
+-      }
+-  if (!file)
+-    grub_file_close (last_file);
+-
+-  return file;
++  return grub_apply_file_filters(file, type, name);
+ 
+  fail:
+   if (device)
 -- 
 2.19.0
 
