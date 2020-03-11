@@ -1,80 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jBzZ1-0003fL-Ec
-	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2020 07:30:15 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59187)
+	id 1jC1Vr-0007fo-RK
+	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2020 09:35:07 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60549)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <fmartine@redhat.com>) id 1jBzYy-0003ea-0s
- for grub-devel@gnu.org; Wed, 11 Mar 2020 07:30:13 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1jC1Vo-0007cZ-BJ
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 09:35:06 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <fmartine@redhat.com>) id 1jBzYw-0006PT-7h
- for grub-devel@gnu.org; Wed, 11 Mar 2020 07:30:11 -0400
-Received: from us-smtp-1.mimecast.com ([205.139.110.61]:39435
- helo=us-smtp-delivery-1.mimecast.com)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <fmartine@redhat.com>) id 1jBzYw-0006PI-2p
- for grub-devel@gnu.org; Wed, 11 Mar 2020 07:30:10 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1583926209;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=U/RLkPCAoYHNY2nRXyafA6+nzVu/ZE4NpoTXJA+bdNA=;
- b=dX8S3FPRIqiMXV/fCOG7pkBQ/vyn+4Um4Q+FzIA/VMEfAdzcxu8y2sb26FYeHHubSzf9TF
- lt9R3U7zO3cgR7RaEVEAm7EOTFsIf+O4+xGt9BFqGod6yoX/S2TolvnWBsulhoxfVCPnVo
- hhn5em2w+ssgPKuhPciuwgLBCF8RkZo=
-Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
- [209.85.128.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-412-MAOV_5tJMGa92O5zf074GQ-1; Wed, 11 Mar 2020 07:30:07 -0400
-X-MC-Unique: MAOV_5tJMGa92O5zf074GQ-1
-Received: by mail-wm1-f72.google.com with SMTP id g26so539120wmk.6
- for <grub-devel@gnu.org>; Wed, 11 Mar 2020 04:30:07 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:cc:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=U/RLkPCAoYHNY2nRXyafA6+nzVu/ZE4NpoTXJA+bdNA=;
- b=jTuXw0lwJmefVsRMVA0LTtyrylXbp4cGBnxajFERvAJs7dIXIVaNHPSJEWde88g3PY
- 8IGigie+F6Knkk+90BBSROR92xrlXUdgafIzxKQdqCG8jGkPtsavW5yMaFgdU09S/9tI
- qut9SLRauBflAqukAVHUE7N8TAAiZeVrSsyh09o8SSWFA/VfueIGJM4u/r6TocIZOsPA
- vJcxqOqsKO73+rzsSPkZ2vpckrqk9zagKZ88ZSwUlnBusOqTqVjkX3sg01vbJvAKGZ7n
- a7XHc+WrRdzE9uaKFTaG4VVLibST10LeOaMMbsLL/S+HYMwyI99bOUD7wz15Rp617xrx
- Wtkw==
-X-Gm-Message-State: ANhLgQ3qiYhFbcMtIrTThc+eWmoBatgvGpYO4bg9fAOx4KgO1Gkc2qBs
- AAsvhTqMk/oKZcR0YEy3hjTJQ7gVNt1W63Tr8XFUtEKNl9kpVLU80J6KK3BRCMRMhWCfBk1FSU9
- YMGy8em5Sy04=
-X-Received: by 2002:a1c:a9d5:: with SMTP id s204mr3404368wme.172.1583926204313; 
- Wed, 11 Mar 2020 04:30:04 -0700 (PDT)
-X-Google-Smtp-Source: ADFU+vvOiuagPTikYTfbMTZ+0aAQmxgMGzI+k0cPB/iJkXN9dSoSOE7Znx8ZNZnd7J/Km4j+y8IziA==
-X-Received: by 2002:a1c:a9d5:: with SMTP id s204mr3404346wme.172.1583926204092; 
- Wed, 11 Mar 2020 04:30:04 -0700 (PDT)
-Received: from ?IPv6:2a01:c50f:ab80:6700:527f:85b3:5615:ff0b?
- ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
- by smtp.gmail.com with ESMTPSA id s13sm18995306wrw.29.2020.03.11.04.30.03
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 11 Mar 2020 04:30:03 -0700 (PDT)
-Subject: Re: compile error in master, restrict is missing
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Olaf Hering <olaf@aepfle.de>, Daniel Kiper <dkiper@net-space.pl>
-Cc: pjones@redhat.com
-References: <20200311084433.65e9d369.olaf@aepfle.de>
- <20200311103908.comjbljgbtyfrnsf@tomti.i.net-space.pl>
- <20200311115957.6aa21344.olaf@aepfle.de>
-From: Javier Martinez Canillas <fmartine@redhat.com>
-Message-ID: <c55d2220-f79a-803f-8681-7e57bfc7821b@redhat.com>
-Date: Wed, 11 Mar 2020 12:30:01 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.5.0
+ (envelope-from <dkiper@net-space.pl>) id 1jC1Vm-0006SH-Jk
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 09:35:04 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:59056)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jC1Vm-0006RC-3Z
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 09:35:02 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:40968 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S83163AbgCKMnR (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 11 Mar 2020 13:43:17 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 11 Mar 2020 13:43:14 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+Cc: The development of GRUB 2 <grub-devel@gnu.org>, mchang@suse.com,
+ ionic@ionic.de, javierm@redhat.com, pjones@redhat.com
+Subject: Re: [PATCH] Warn if MBR gap is small and user uses advanced modules
+Message-ID: <20200311124314.mvk3luylog4r2af6@tomti.i.net-space.pl>
+References: <CAEaD8JNeCdWj=roOc-i-MiVunq3WbjJF2c4tSexnqUZLzS4w-A@mail.gmail.com>
 MIME-Version: 1.0
-In-Reply-To: <20200311115957.6aa21344.olaf@aepfle.de>
-Content-Language: en-US
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=windows-1252
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAEaD8JNeCdWj=roOc-i-MiVunq3WbjJF2c4tSexnqUZLzS4w-A@mail.gmail.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 205.139.110.61
+ [fuzzy]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -86,56 +45,268 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Mar 2020 11:30:13 -0000
+X-List-Received-Date: Wed, 11 Mar 2020 13:35:06 -0000
 
-Hello Olaf,
+Adding Michael, Mihai, Javier and Peter...
 
-On 3/11/20 11:59 AM, Olaf Hering wrote:
-> Am Wed, 11 Mar 2020 11:39:08 +0100
-> schrieb Daniel Kiper <dkiper@net-space.pl>:
-> 
->> Nothing suspicious pooped out. I expect that the issues you are
->> hitting are related to set of configure flags which you are using.
-> 
-> It turned out --disable-mm-debug does for some reason fix the build with gcc7. But building with gcc48 does still trigger the failure. 
-> 
+Below you can find what more or less Vladimir and I agreed WRT small MBR
+gap. In general Vladimir convinced me to phase out small MBR gaps
+support gradually. This is first step in this journey. We think that we
+have to build some warnings into the code and extend documentation.
+Please chime in what you think about that...
 
-That's expected because unless specified, the default for GCC 4.8 is -std=gnu90
-(C90 with GNU extensions) but the restrict type qualifier was introduced in C99.
+On Tue, Mar 10, 2020 at 01:23:10PM +0100, Vladimir 'phcoder' Serbinenko wrote:
+> Daniel, do you want to adjust the whitelist?
+>
+> We don't want to support small MBR gap in pair with anything but
+> the simplest config of biosdisk+part_msdos+simple filesystem. In this
+> path "simple filesystems" are all current filesystems except zfs and
+> btrfs
 
-Does the following patch solve the issue?
+Missing SOB...
 
-From 2e9879df9ddd4744f7b6c55bac9cf335e5832243 Mon Sep 17 00:00:00 2001
-From: Javier Martinez Canillas <javierm@redhat.com>
-Date: Wed, 11 Mar 2020 12:03:54 +0100
-Subject: [PATCH] misc: Disable the restrict keyword when not building with C99
+> ---
+>  grub-core/partmap/gpt.c     |  9 ++++++++-
+>  grub-core/partmap/msdos.c   |  7 ++++++-
+>  include/grub/partition.h    |  3 ++-
+>  include/grub/util/install.h |  7 +++++--
+>  util/grub-install-common.c  | 24 ++++++++++++++++++++++++
+>  util/grub-install.c         | 10 +++++++---
+>  util/grub-setup.c           |  2 +-
+>  util/setup.c                |  5 +++--
+>  8 files changed, 56 insertions(+), 11 deletions(-)
+>
+> diff --git a/grub-core/partmap/gpt.c b/grub-core/partmap/gpt.c
+> index 103f6796f..25a5a1934 100644
+> --- a/grub-core/partmap/gpt.c
+> +++ b/grub-core/partmap/gpt.c
+> @@ -25,6 +25,9 @@
+>  #include <grub/msdos_partition.h>
+>  #include <grub/gpt_partition.h>
+>  #include <grub/i18n.h>
+> +#ifdef GRUB_UTIL
+> +#include <grub/emu/misc.h>
+> +#endif
+>
+>  GRUB_MOD_LICENSE ("GPLv3+");
+>
+> @@ -169,7 +172,8 @@ static grub_err_t
+>  gpt_partition_map_embed (struct grub_disk *disk, unsigned int *nsectors,
+>   unsigned int max_nsectors,
+>   grub_embed_type_t embed_type,
+> - grub_disk_addr_t **sectors)
+> + grub_disk_addr_t **sectors,
+> + int warn_short)
+>  {
+>    struct gpt_partition_map_embed_ctx ctx = {
+>      .start = 0,
+> @@ -191,6 +195,9 @@ gpt_partition_map_embed (struct grub_disk *disk,
+> unsigned int *nsectors,
+>          N_("this GPT partition label contains no BIOS Boot Partition;"
+>     " embedding won't be possible"));
+>
+> +  if (ctx.len < 450) {
 
-The restrict type qualifier was introduced in the C99 standard, so it will
-lead to a compile error if GRUB is not built with -std=c99 or newer.
+Could you define constant somewhere?
 
-This check comes from grub-core/lib/zstd/xxhash.h file that does the same.
+Is it in sectors? Why 450? Should not it be 2048 if 1 MiB below?
 
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
----
- include/grub/misc.h | 4 ++++
- 1 file changed, 4 insertions(+)
+...and missing "&& warn_short" check...
 
-diff --git a/include/grub/misc.h b/include/grub/misc.h
-index cd5a8b4ae82..878ac18da7e 100644
---- a/include/grub/misc.h
-+++ b/include/grub/misc.h
-@@ -27,6 +27,10 @@
- #include <grub/i18n.h>
- #include <grub/compiler.h>
- 
-+#if !(defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 199901L))   /* ! C99 */
-+#  define restrict   /* disable restrict */
-+#endif
-+
- #define ALIGN_UP(addr, align) \
- 	((addr + (typeof (addr)) align - 1) & ~((typeof (addr)) align - 1))
- #define ALIGN_UP_OVERHEAD(addr, align) ((-(addr)) & ((typeof (addr)) (align) - 1))
--- 
-2.24.1
+> +    grub_util_warn("Your BIOS Boot Partition is under 1 MiB, please
+> increase its size.");
+> +  }
+>    if (ctx.len < *nsectors)
 
+Could not we use this check somehow instead of adding new one?
+
+>      return grub_error (GRUB_ERR_OUT_OF_RANGE,
+>          N_("your BIOS Boot Partition is too small;"
+> diff --git a/grub-core/partmap/msdos.c b/grub-core/partmap/msdos.c
+> index 7b8e45076..402bce050 100644
+> --- a/grub-core/partmap/msdos.c
+> +++ b/grub-core/partmap/msdos.c
+> @@ -236,7 +236,8 @@ static grub_err_t
+>  pc_partition_map_embed (struct grub_disk *disk, unsigned int *nsectors,
+>   unsigned int max_nsectors,
+>   grub_embed_type_t embed_type,
+> - grub_disk_addr_t **sectors)
+> + grub_disk_addr_t **sectors,
+> + int warn_short)
+>  {
+>    grub_disk_addr_t end = ~0ULL;
+>    struct grub_msdos_partition_mbr mbr;
+> @@ -390,6 +391,10 @@ pc_partition_map_embed (struct grub_disk *disk,
+> unsigned int *nsectors,
+>        return GRUB_ERR_NONE;
+>      }
+>
+> +  if (end < 450 && warn_short) {
+> +    grub_util_warn("You have a short MBR gap and use advanced config.
+> Please increase post-MBR gap");
+
+Ditto?
+
+> +  }
+> +
+>    if (end <= 1)
+>      return grub_error (GRUB_ERR_FILE_NOT_FOUND,
+>          N_("this msdos-style partition label has no "
+> diff --git a/include/grub/partition.h b/include/grub/partition.h
+> index 7adb7ec6e..5697e28d5 100644
+> --- a/include/grub/partition.h
+> +++ b/include/grub/partition.h
+> @@ -55,7 +55,8 @@ struct grub_partition_map
+>    grub_err_t (*embed) (struct grub_disk *disk, unsigned int *nsectors,
+>          unsigned int max_nsectors,
+>          grub_embed_type_t embed_type,
+> -        grub_disk_addr_t **sectors);
+> +        grub_disk_addr_t **sectors,
+> +        int warn_short);
+>  #endif
+>  };
+>  typedef struct grub_partition_map *grub_partition_map_t;
+> diff --git a/include/grub/util/install.h b/include/grub/util/install.h
+> index 2631b1074..982115f57 100644
+> --- a/include/grub/util/install.h
+> +++ b/include/grub/util/install.h
+> @@ -193,13 +193,13 @@ grub_util_bios_setup (const char *dir,
+>         const char *boot_file, const char *core_file,
+>         const char *dest, int force,
+>         int fs_probe, int allow_floppy,
+> -       int add_rs_codes);
+> +       int add_rs_codes, int warn_short_mbr_gap);
+>  void
+>  grub_util_sparc_setup (const char *dir,
+>          const char *boot_file, const char *core_file,
+>          const char *dest, int force,
+>          int fs_probe, int allow_floppy,
+> -        int add_rs_codes);
+> +        int add_rs_codes, int warn_short_mbr_gap);
+>
+>  char *
+>  grub_install_get_image_targets_string (void);
+> @@ -265,4 +265,7 @@ grub_util_get_target_name (const struct
+> grub_install_image_target_desc *t);
+>  extern char *grub_install_copy_buffer;
+>  #define GRUB_INSTALL_COPY_BUFFER_SIZE 1048576
+>
+> +int
+
+extern int
+
+> +grub_install_is_short_mgrgap_supported(void);
+> +
+>  #endif
+> diff --git a/util/grub-install-common.c b/util/grub-install-common.c
+> index ca0ac612a..e4cff2871 100644
+> --- a/util/grub-install-common.c
+> +++ b/util/grub-install-common.c
+> @@ -234,6 +234,30 @@ char *grub_install_source_directory = NULL;
+>  char *grub_install_locale_directory = NULL;
+>  char *grub_install_themes_directory = NULL;
+>
+> +int
+> +grub_install_is_short_mgrgap_supported()
+> +{
+> +  int i, j;
+> +  static const char *whitelist[] =
+> +    {
+> +     "part_msdos", "biosdisk", "affs", "afs", "bfs", "archelp",
+> +     "cpio", "cpio_be", "newc", "odc", "ext2", "fat", "exfat",
+> +     "f2fs", "fshelp", "hfs", "hfsplus", "hfspluscomp",
+> +     "iso9660", "jfs", "minix", "minix2", "minix3", "minix_be",
+> +     "minix2_be", "minix2_be", "nilfs2", "ntfs", "ntfscomp",
+> +     "reiserfs", "romfs", "sfs", "squash4", "tar", "udf",
+> +     "ufs1", "ufs1_be", "ufs2", "xfs"
+> +    };
+
+The list LGTM...
+
+> +  for (i = 0; i < modules.n_entries; i++) {
+> +    for (j = 0; j < ARRAY_SIZE (whitelist); j++)
+> +      if (strcmp(modules.entries[i], whitelist[j]) == 0)
+> + break;
+> +    if (j == ARRAY_SIZE (whitelist))
+> +      return 0;
+> +  }
+> +  return 1;
+> +}
+> +
+>  void
+>  grub_install_push_module (const char *val)
+>  {
+> diff --git a/util/grub-install.c b/util/grub-install.c
+> index 8970b73aa..ba27657d9 100644
+> --- a/util/grub-install.c
+> +++ b/util/grub-install.c
+> @@ -1718,10 +1718,14 @@ main (int argc, char *argv[])
+>   install_device);
+>
+>   /*  Now perform the installation.  */
+> - if (install_bootsector)
+> + if (install_bootsector) {
+> +   int warn_short_mbr_gap = grub_install_is_short_mgrgap_supported();
+> +
+>     grub_util_bios_setup (platdir, "boot.img", "core.img",
+>   install_drive, force,
+> - fs_probe, allow_floppy, add_rs_codes);
+> + fs_probe, allow_floppy, add_rs_codes,
+> + warn_short_mbr_gap);
+> + }
+>   break;
+>        }
+>      case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:
+> @@ -1748,7 +1752,7 @@ main (int argc, char *argv[])
+>     grub_util_sparc_setup (platdir, "boot.img", "core.img",
+>   install_drive, force,
+>   fs_probe, allow_floppy,
+> - 0 /* unused */ );
+> + 0 /* unused */, 0 /* unused */ );
+>   break;
+>        }
+>
+> diff --git a/util/grub-setup.c b/util/grub-setup.c
+> index 42b98ad3c..1783224dd 100644
+> --- a/util/grub-setup.c
+> +++ b/util/grub-setup.c
+> @@ -315,7 +315,7 @@ main (int argc, char *argv[])
+>      arguments.core_file ? : DEFAULT_CORE_FILE,
+>      dest_dev, arguments.force,
+>      arguments.fs_probe, arguments.allow_floppy,
+> -    arguments.add_rs_codes);
+> +    arguments.add_rs_codes, 0);
+>
+>    /* Free resources.  */
+>    grub_fini_all ();
+> diff --git a/util/setup.c b/util/setup.c
+> index 3be88aae1..da5f2c07f 100644
+> --- a/util/setup.c
+> +++ b/util/setup.c
+> @@ -254,7 +254,8 @@ SETUP (const char *dir,
+>         const char *boot_file, const char *core_file,
+>         const char *dest, int force,
+>         int fs_probe, int allow_floppy,
+> -       int add_rs_codes __attribute__ ((unused))) /* unused on sparc64 */
+> +       int add_rs_codes __attribute__ ((unused)), /* unused on sparc64 */
+> +       int warn_small)
+>  {
+>    char *core_path;
+>    char *boot_img, *core_img, *boot_path;
+> @@ -530,7 +531,7 @@ SETUP (const char *dir,
+>   GRUB_EMBED_PCBIOS, &sectors);
+>      else if (ctx.dest_partmap)
+>        err = ctx.dest_partmap->embed (dest_dev->disk, &nsec, maxsec,
+> -      GRUB_EMBED_PCBIOS, &sectors);
+> +      GRUB_EMBED_PCBIOS, &sectors, warn_small);
+>      else
+>        err = fs->fs_embed (dest_dev, &nsec, maxsec,
+>     GRUB_EMBED_PCBIOS, &sectors);
+
+...plus some missing spaces in function names and other places...
+
+Additionally, please extend relevant doc section with explanation why we
+are doing that. And maybe with an schedule for phase out...
+
+Daniel
 
