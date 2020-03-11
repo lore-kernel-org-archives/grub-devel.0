@@ -1,93 +1,80 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jBz9o-0006lS-OO
-	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2020 07:04:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52456)
+	id 1jBzZ1-0003fL-Ec
+	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2020 07:30:15 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59187)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <glaubitz@physik.fu-berlin.de>) id 1jBz9h-0006lL-Gq
- for grub-devel@gnu.org; Wed, 11 Mar 2020 07:04:10 -0400
+ (envelope-from <fmartine@redhat.com>) id 1jBzYy-0003ea-0s
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 07:30:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <glaubitz@physik.fu-berlin.de>) id 1jBz9g-0004y6-Gb
- for grub-devel@gnu.org; Wed, 11 Mar 2020 07:04:05 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:44539)
+ (envelope-from <fmartine@redhat.com>) id 1jBzYw-0006PT-7h
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 07:30:11 -0400
+Received: from us-smtp-1.mimecast.com ([205.139.110.61]:39435
+ helo=us-smtp-delivery-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1jBz9g-0004vs-9S
- for grub-devel@gnu.org; Wed, 11 Mar 2020 07:04:04 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.93) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1jBz9c-003qZO-Bd; Wed, 11 Mar 2020 12:04:00 +0100
-Received: from p57bd9e8b.dip0.t-ipconnect.de ([87.189.158.139]
- helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.93)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1jBz9c-002NNx-5K; Wed, 11 Mar 2020 12:04:00 +0100
+ (Exim 4.71) (envelope-from <fmartine@redhat.com>) id 1jBzYw-0006PI-2p
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 07:30:10 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1583926209;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=U/RLkPCAoYHNY2nRXyafA6+nzVu/ZE4NpoTXJA+bdNA=;
+ b=dX8S3FPRIqiMXV/fCOG7pkBQ/vyn+4Um4Q+FzIA/VMEfAdzcxu8y2sb26FYeHHubSzf9TF
+ lt9R3U7zO3cgR7RaEVEAm7EOTFsIf+O4+xGt9BFqGod6yoX/S2TolvnWBsulhoxfVCPnVo
+ hhn5em2w+ssgPKuhPciuwgLBCF8RkZo=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-412-MAOV_5tJMGa92O5zf074GQ-1; Wed, 11 Mar 2020 07:30:07 -0400
+X-MC-Unique: MAOV_5tJMGa92O5zf074GQ-1
+Received: by mail-wm1-f72.google.com with SMTP id g26so539120wmk.6
+ for <grub-devel@gnu.org>; Wed, 11 Mar 2020 04:30:07 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=U/RLkPCAoYHNY2nRXyafA6+nzVu/ZE4NpoTXJA+bdNA=;
+ b=jTuXw0lwJmefVsRMVA0LTtyrylXbp4cGBnxajFERvAJs7dIXIVaNHPSJEWde88g3PY
+ 8IGigie+F6Knkk+90BBSROR92xrlXUdgafIzxKQdqCG8jGkPtsavW5yMaFgdU09S/9tI
+ qut9SLRauBflAqukAVHUE7N8TAAiZeVrSsyh09o8SSWFA/VfueIGJM4u/r6TocIZOsPA
+ vJcxqOqsKO73+rzsSPkZ2vpckrqk9zagKZ88ZSwUlnBusOqTqVjkX3sg01vbJvAKGZ7n
+ a7XHc+WrRdzE9uaKFTaG4VVLibST10LeOaMMbsLL/S+HYMwyI99bOUD7wz15Rp617xrx
+ Wtkw==
+X-Gm-Message-State: ANhLgQ3qiYhFbcMtIrTThc+eWmoBatgvGpYO4bg9fAOx4KgO1Gkc2qBs
+ AAsvhTqMk/oKZcR0YEy3hjTJQ7gVNt1W63Tr8XFUtEKNl9kpVLU80J6KK3BRCMRMhWCfBk1FSU9
+ YMGy8em5Sy04=
+X-Received: by 2002:a1c:a9d5:: with SMTP id s204mr3404368wme.172.1583926204313; 
+ Wed, 11 Mar 2020 04:30:04 -0700 (PDT)
+X-Google-Smtp-Source: ADFU+vvOiuagPTikYTfbMTZ+0aAQmxgMGzI+k0cPB/iJkXN9dSoSOE7Znx8ZNZnd7J/Km4j+y8IziA==
+X-Received: by 2002:a1c:a9d5:: with SMTP id s204mr3404346wme.172.1583926204092; 
+ Wed, 11 Mar 2020 04:30:04 -0700 (PDT)
+Received: from ?IPv6:2a01:c50f:ab80:6700:527f:85b3:5615:ff0b?
+ ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
+ by smtp.gmail.com with ESMTPSA id s13sm18995306wrw.29.2020.03.11.04.30.03
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 11 Mar 2020 04:30:03 -0700 (PDT)
 Subject: Re: compile error in master, restrict is missing
-To: Olaf Hering <olaf@aepfle.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>, pjones@redhat.com
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Olaf Hering <olaf@aepfle.de>, Daniel Kiper <dkiper@net-space.pl>
+Cc: pjones@redhat.com
 References: <20200311084433.65e9d369.olaf@aepfle.de>
  <20200311103908.comjbljgbtyfrnsf@tomti.i.net-space.pl>
- <f88b8a05-ab38-f213-c95b-f313834dff35@physik.fu-berlin.de>
- <20200311120116.1b3a1130.olaf@aepfle.de>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
- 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
- scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <bf51a223-21d7-3e8c-5272-887c42afc9b5@physik.fu-berlin.de>
-Date: Wed, 11 Mar 2020 12:03:59 +0100
+ <20200311115957.6aa21344.olaf@aepfle.de>
+From: Javier Martinez Canillas <fmartine@redhat.com>
+Message-ID: <c55d2220-f79a-803f-8681-7e57bfc7821b@redhat.com>
+Date: Wed, 11 Mar 2020 12:30:01 +0100
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
  Thunderbird/68.5.0
 MIME-Version: 1.0
-In-Reply-To: <20200311120116.1b3a1130.olaf@aepfle.de>
-Content-Type: text/plain; charset=windows-1252
+In-Reply-To: <20200311115957.6aa21344.olaf@aepfle.de>
 Content-Language: en-US
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=windows-1252
 Content-Transfer-Encoding: 7bit
-X-Originating-IP: 87.189.158.139
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+X-Received-From: 205.139.110.61
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -99,26 +86,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Mar 2020 11:04:10 -0000
+X-List-Received-Date: Wed, 11 Mar 2020 11:30:13 -0000
 
-On 3/11/20 12:01 PM, Olaf Hering wrote:
-> Am Wed, 11 Mar 2020 11:56:27 +0100
-> schrieb John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>:
+Hello Olaf,
+
+On 3/11/20 11:59 AM, Olaf Hering wrote:
+> Am Wed, 11 Mar 2020 11:39:08 +0100
+> schrieb Daniel Kiper <dkiper@net-space.pl>:
 > 
->> Which version of SUSE Linux is that, in case I want to reproduce that?
+>> Nothing suspicious pooped out. I expect that the issues you are
+>> hitting are related to set of configure flags which you are using.
 > 
-> SLE_12 and Leap 42.3, everything with gcc-4.8. I may be able to work around it by using a newer compiler.
+> It turned out --disable-mm-debug does for some reason fix the build with gcc7. But building with gcc48 does still trigger the failure. 
+> 
 
-Ok, thanks. FWIW, Leap 42.3 is no longer supported by us.
+That's expected because unless specified, the default for GCC 4.8 is -std=gnu90
+(C90 with GNU extensions) but the restrict type qualifier was introduced in C99.
 
-I happen to have a SLE-12 cloud instance running anyway now so I can help
-debug if necessary.
+Does the following patch solve the issue?
 
-Adrian
+From 2e9879df9ddd4744f7b6c55bac9cf335e5832243 Mon Sep 17 00:00:00 2001
+From: Javier Martinez Canillas <javierm@redhat.com>
+Date: Wed, 11 Mar 2020 12:03:54 +0100
+Subject: [PATCH] misc: Disable the restrict keyword when not building with C99
 
+The restrict type qualifier was introduced in the C99 standard, so it will
+lead to a compile error if GRUB is not built with -std=c99 or newer.
+
+This check comes from grub-core/lib/zstd/xxhash.h file that does the same.
+
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+---
+ include/grub/misc.h | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/include/grub/misc.h b/include/grub/misc.h
+index cd5a8b4ae82..878ac18da7e 100644
+--- a/include/grub/misc.h
++++ b/include/grub/misc.h
+@@ -27,6 +27,10 @@
+ #include <grub/i18n.h>
+ #include <grub/compiler.h>
+ 
++#if !(defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 199901L))   /* ! C99 */
++#  define restrict   /* disable restrict */
++#endif
++
+ #define ALIGN_UP(addr, align) \
+ 	((addr + (typeof (addr)) align - 1) & ~((typeof (addr)) align - 1))
+ #define ALIGN_UP_OVERHEAD(addr, align) ((-(addr)) & ((typeof (addr)) (align) - 1))
 -- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+2.24.1
+
 
