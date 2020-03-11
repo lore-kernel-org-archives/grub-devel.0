@@ -1,53 +1,83 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jC3Uo-0002Hi-5h
-	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2020 11:42:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59470)
+	id 1jC3jZ-0003hU-8z
+	for mharc-grub-devel@gnu.org; Wed, 11 Mar 2020 11:57:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33899)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <olaf@aepfle.de>) id 1jC3Uk-0002HY-Qc
- for grub-devel@gnu.org; Wed, 11 Mar 2020 11:42:08 -0400
+ (envelope-from <javierm@redhat.com>) id 1jC3jW-0003Wm-GI
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 11:57:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <olaf@aepfle.de>) id 1jC3Uj-0000h5-QX
- for grub-devel@gnu.org; Wed, 11 Mar 2020 11:42:06 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::12]:13395)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1jC3Uj-0000QD-4X
- for grub-devel@gnu.org; Wed, 11 Mar 2020 11:42:05 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1583941321;
- s=strato-dkim-0002; d=aepfle.de;
- h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:
- X-RZG-CLASS-ID:X-RZG-AUTH:From:Subject:Sender;
- bh=4gibs/qgtHh8MQMGxB7GcxNziCH8NRWIck+YMVHo+Mw=;
- b=JPxObBURckUw8OSW61TJO7dACzTjtMZFUs0rD9+SvhMshrL3PWtMLzKBnJ3vdn10uJ
- fEjxzTy3Tl7MbfAahRZe7ejdxPMO+J3/zgMiVm85pupVXVM8it08+g0UHnCtl8lF86V7
- 7xy0DUVbwNTWlj2ZZNcPOeqa4KeQrnNIO86Ze51fFS1rFIJHNRTCXSVPoAVv7MVB9yYf
- v7opTIDbEjGyCzuNMmZ/JQFuSPG3XwpNRC9mnGVoeUH0EuoIecmxc+M0yFHplqfCmHug
- 6VBnpVjp5Q0KsMpkS+tC+4kIH4zBhrYM4j1pKYYOeD+R2Qv+SAYZnifoQH0NSX3cAyKQ
- amsg==
-X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QED/SSGq+wjGiUC4kV1cX92EW4mFvNjTRB"
-X-RZG-CLASS-ID: mo00
-Received: from sender by smtp.strato.de (RZmta 46.2.0 AUTH)
- with ESMTPSA id u021a0w2BFfuovp
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
- (Client did not present a certificate);
- Wed, 11 Mar 2020 16:41:56 +0100 (CET)
-Date: Wed, 11 Mar 2020 16:41:49 +0100
-From: Olaf Hering <olaf@aepfle.de>
-To: Javier Martinez Canillas <fmartine@redhat.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Daniel Kiper
- <dkiper@net-space.pl>, pjones@redhat.com
+ (envelope-from <javierm@redhat.com>) id 1jC3jU-0008HY-KZ
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 11:57:22 -0400
+Received: from us-smtp-1.mimecast.com ([207.211.31.81]:38045
+ helo=us-smtp-delivery-1.mimecast.com)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jC3jU-0008HT-Gb
+ for grub-devel@gnu.org; Wed, 11 Mar 2020 11:57:20 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1583942240;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=CNZD9R4JfsvuTMfqIC0rRH9bWLYCSENtU8hfwFfYggg=;
+ b=L/9m4red5/BjBzdCfM3wpn4CVPmqkxfH2+aDkyhgNbc/d9fI4UJPy3jtOtlv30diOIT+R+
+ XtKJvUt5dij+sRboVuaIPo7R4zEYiSLutD/+OrlVMcQtLol5PSJvl08Tu9mJGfn7nnucu5
+ YklCAYUw3kacZPki/TE1Ub7Uc7B6A04=
+Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
+ [209.85.221.71]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-307-UwbjnWMOPzmXFCtKUkAnLA-1; Wed, 11 Mar 2020 11:57:16 -0400
+X-MC-Unique: UwbjnWMOPzmXFCtKUkAnLA-1
+Received: by mail-wr1-f71.google.com with SMTP id j17so1144136wru.19
+ for <grub-devel@gnu.org>; Wed, 11 Mar 2020 08:57:16 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=CNZD9R4JfsvuTMfqIC0rRH9bWLYCSENtU8hfwFfYggg=;
+ b=SjgQZrjG98j5wDejOU8YP6vmPupvbCBj8bDRU27FkCnlfqgwcKz2no3EXlXRCenSpA
+ zSrf0hdPOcsoPPln0ZNZKPDUuQbq8OsfsbQhBp96xzUzOGTNKgrOMgB0Rrg8Eem1k9I/
+ TvqIlScmRPppeVfupYzpv1KQ+LlntabRtF9S4MWVttiug1WvDGovoCC610dNujt2SvAP
+ T9PaHSAXCD0mMqvDKQPRqadWzqZ31YWomZsqzp/k5fRwvbHObCT5Ri+g0zaQKWYbxRBG
+ DzYdNOa8xHtr7vDOYMh55EeNOeN0WxqWZyCtcnZ0NZ65luJ9iqpFXqL615lVi4T4z9zz
+ 3Y/A==
+X-Gm-Message-State: ANhLgQ09f/Spz6IZ6o9OAioIfMEoR7lIVKm3cl01Kg+NWpxtfuk8ivar
+ KtT9qIKSeB2ZZ3PgCbJfx6j4Og5Fj+ODehTNBUbdtOJ4eM/fNoX4y7IFqOKuJX4coLP77But5oJ
+ VCXxxzVRA3fY=
+X-Received: by 2002:a1c:25c5:: with SMTP id l188mr4671114wml.105.1583942235290; 
+ Wed, 11 Mar 2020 08:57:15 -0700 (PDT)
+X-Google-Smtp-Source: ADFU+vsufT512eCSFUcrIoH1Us5oxpNaU7lWdrATiffCyJhfWx5ijPG+eo0J7x+fpcEPMbiu67QuWw==
+X-Received: by 2002:a1c:25c5:: with SMTP id l188mr4671100wml.105.1583942235041; 
+ Wed, 11 Mar 2020 08:57:15 -0700 (PDT)
+Received: from ?IPv6:2a01:c50f:ab80:6700:527f:85b3:5615:ff0b?
+ ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
+ by smtp.gmail.com with ESMTPSA id s7sm32794100wrm.13.2020.03.11.08.57.14
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 11 Mar 2020 08:57:14 -0700 (PDT)
 Subject: Re: compile error in master, restrict is missing
-Message-ID: <20200311164149.5763e1e5.olaf@aepfle.de>
-In-Reply-To: <c55d2220-f79a-803f-8681-7e57bfc7821b@redhat.com>
+To: Olaf Hering <olaf@aepfle.de>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>, pjones@redhat.com
 References: <20200311084433.65e9d369.olaf@aepfle.de>
  <20200311103908.comjbljgbtyfrnsf@tomti.i.net-space.pl>
  <20200311115957.6aa21344.olaf@aepfle.de>
  <c55d2220-f79a-803f-8681-7e57bfc7821b@redhat.com>
-X-Mailer: Claws Mail 2019.12.31 (GTK+ 2.24.32; x86_64-suse-linux-gnu)
+ <20200311164149.5763e1e5.olaf@aepfle.de>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <b4348893-c6e0-cb1a-3044-3fbfb1ccb5ef@redhat.com>
+Date: Wed, 11 Mar 2020 16:57:13 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.5.0
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- boundary="Sig_/s8+/tgZGW082mcXgHjyimwR"; protocol="application/pgp-signature"
+In-Reply-To: <20200311164149.5763e1e5.olaf@aepfle.de>
+Content-Language: en-US
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=windows-1252
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a01:238:20a:202:5300::12
+ [fuzzy]
+X-Received-From: 207.211.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -59,43 +89,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 11 Mar 2020 15:42:08 -0000
+X-List-Received-Date: Wed, 11 Mar 2020 15:57:23 -0000
 
---Sig_/s8+/tgZGW082mcXgHjyimwR
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+On 3/11/20 4:41 PM, Olaf Hering wrote:
+> Am Wed, 11 Mar 2020 12:30:01 +0100
+> schrieb Javier Martinez Canillas <fmartine@redhat.com>:
+> 
+>> +#if !(defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 199901L))   
+>
+> This does not help. I have seen similar code in one of the zstd headers.
+> 
 
-Am Wed, 11 Mar 2020 12:30:01 +0100
-schrieb Javier Martinez Canillas <fmartine@redhat.com>:
+Yes, I mentioned in the commit message that it was taken from there...
 
-> +#if !(defined(__STDC_VERSION__) && (__STDC_VERSION__ >=3D 199901L))  =20
+I would had expected that change to avoid the build failure. I wonder
+why it didn't help.
 
-This does not help. I have seen similar code in one of the zstd headers.
+> Whatever the outcome will be, it should get a 'Fixes commit d5a32255d' tag.
+>
 
-Whatever the outcome will be, it should get a 'Fixes commit d5a32255d' tag.
+Agreed.
 
-Olaf
+Daniel said that instead he will add a -std=gnu99 option so the compiler
+uses C99 even if is not its default.
+ 
+> Olaf
+> 
 
---Sig_/s8+/tgZGW082mcXgHjyimwR
-Content-Type: application/pgp-signature
-Content-Description: Digitale Signatur von OpenPGP
+Best regards,
+-- 
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
 
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAl5pBr0ACgkQ86SN7mm1
-DoAF8RAAkLkxCjB4DKrRtKd565IW6E/pSLkDLZAcn7lSALp140wKCTeN2wlL5e3L
-7H563HiJSYS5VbuCRALFMDYN5/NFQrdyNG3tLIYKUQolqr/ptu6u1hpnXWqj7igp
-MUBUEZlqp7wnS/6uAZCdZE84/pUbVnBJ0WflQIGGUFCrpIRNUuH8SNa84fBC2rMu
-Bxtu2GwTuWVDfgw/YFLS7lJm6aAoAo6B12bgBxs2IX2Ynu0OBzYTa+vqlt91xg7n
-EcAQOPuaNbWrSSfmr8wRfUEjtq9RFgOY1h1tyxPJzi8QCROMqLGKZoWapS+Dyu2V
-YUnxcAcjx/GrKvB7ri8GePLm8/yqa7Ds+EYYXr3t41kJe3TlFo5R4AJsXBQQuMyZ
-8F9TKALjzgC4fy/ClHzRr/a/8zGuS8XqLE9VAyonHuu06DNnVrEmk8S9QxwgDHi9
-DQo7yNh1LCcbjf3nDslIEYmX+J/fs2F7qzmUdHtFxzgF927ClDkrzn9ZYW6Rftlf
-3R/XMksZ/mcmz8+dF8FBlhYytFjqwm46QiublPcjmBKFYRPXsNBFIJnWB9MUdgab
-QN0yuxNEaDolyysRDgWHEYYo4/SuTINAVyI83VLQTJkU3tEgmWK0QFK4SUwwYxAu
-dyQWvIsnHiXE9NSPdMd8BUjNvCgdSbbGkcc/LuRcGx3ItOJF/2k=
-=NfCm
------END PGP SIGNATURE-----
-
---Sig_/s8+/tgZGW082mcXgHjyimwR--
 
