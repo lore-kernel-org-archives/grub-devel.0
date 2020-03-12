@@ -1,44 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jCS9X-0002cw-Cy
-	for mharc-grub-devel@gnu.org; Thu, 12 Mar 2020 14:01:51 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51724)
+	id 1jCSRj-0006it-7N
+	for mharc-grub-devel@gnu.org; Thu, 12 Mar 2020 14:20:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55830)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jCS9P-0002c3-8F
- for grub-devel@gnu.org; Thu, 12 Mar 2020 14:01:45 -0400
+ (envelope-from <olaf@aepfle.de>) id 1jCSRg-0006cS-2T
+ for grub-devel@gnu.org; Thu, 12 Mar 2020 14:20:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1jCS9M-0000KG-RJ
- for grub-devel@gnu.org; Thu, 12 Mar 2020 14:01:43 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:33315)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jCS9M-0008PQ-Ee
- for grub-devel@gnu.org; Thu, 12 Mar 2020 14:01:40 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44188 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S168242AbgCLSB2 (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 12 Mar 2020 19:01:28 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 12 Mar 2020 19:01:26 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: olaf@aepfle.de
+ (envelope-from <olaf@aepfle.de>) id 1jCSRf-000053-36
+ for grub-devel@gnu.org; Thu, 12 Mar 2020 14:20:35 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::4]:30128)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1jCSRe-0008Oq-Db
+ for grub-devel@gnu.org; Thu, 12 Mar 2020 14:20:35 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1584037229;
+ s=strato-dkim-0002; d=aepfle.de;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:
+ X-RZG-CLASS-ID:X-RZG-AUTH:From:Subject:Sender;
+ bh=sjElgDnLvhpcD+4gWPdWo6/cuzdEMTiSLRF0AH38lAM=;
+ b=qiyUnGHu3t2U6cCOuYPBQottCoobgqJRoRGXZLvg99J/ntaiQC/Lmun5MuNBT/rg02
+ S93BPdDPfV7venTRfY02ChH90+2dWBFq0ymLBJ/oCWMuy8LAchma+ZzpmfS7rtQs91Cm
+ nRd/WqoFCxS2HgH6GkQpL1Tc5n54NRhcOxxIk51ZXQ9wabogqtLHAcX4hxKupgRM+QJU
+ lPiy81a53vnDLq2a0n9GAQ7WosB6zHwaO3Wp9DNlAjySdrwqsfoTTCRPzqPBRJdPNgP5
+ PBQfCkpyWTtCGc2/obQO9r7wl4Uumkk3NwnTI9C036QM1B2+TrrqMUvFWpc6DAlFyMwQ
+ XpWA==
+X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QED/SSGq+wjGiUC44eztn93Z9OGdNZlwIP8Q=="
+X-RZG-CLASS-ID: mo00
+Received: from sender by smtp.strato.de (RZmta 46.2.0 SBL|AUTH)
+ with ESMTPSA id u021a0w2CIKSupL
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate);
+ Thu, 12 Mar 2020 19:20:28 +0100 (CET)
+Date: Thu, 12 Mar 2020 19:20:22 +0100
+From: Olaf Hering <olaf@aepfle.de>
+To: Daniel Kiper <dkiper@net-space.pl>
 Cc: javierm@redhat.com, The development of GNU GRUB <grub-devel@gnu.org>,
  pjones@redhat.com
 Subject: Re: compile error in master, restrict is missing
-Message-ID: <20200312180126.3am5lxggurokvffa@tomti.i.net-space.pl>
+Message-ID: <20200312192022.047df1d8.olaf@aepfle.de>
+In-Reply-To: <20200312180126.3am5lxggurokvffa@tomti.i.net-space.pl>
 References: <20200311084433.65e9d369.olaf@aepfle.de>
  <20200311103908.comjbljgbtyfrnsf@tomti.i.net-space.pl>
  <20200311115957.6aa21344.olaf@aepfle.de>
  <c55d2220-f79a-803f-8681-7e57bfc7821b@redhat.com>
  <20200311164149.5763e1e5.olaf@aepfle.de>
  <b4348893-c6e0-cb1a-3044-3fbfb1ccb5ef@redhat.com>
+ <20200312180126.3am5lxggurokvffa@tomti.i.net-space.pl>
+X-Mailer: Claws Mail 2019.12.31 (GTK+ 2.24.32; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="vjualxyrw6fqdpdk"
-Content-Disposition: inline
-In-Reply-To: <b4348893-c6e0-cb1a-3044-3fbfb1ccb5ef@redhat.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ boundary="Sig_/fWS_=S29qZyisjGsRhWxPH="; protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 84.10.22.86
+X-Received-From: 2a01:238:20a:202:5300::4
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -50,69 +62,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 12 Mar 2020 18:01:45 -0000
+X-List-Received-Date: Thu, 12 Mar 2020 18:20:37 -0000
 
+--Sig_/fWS_=S29qZyisjGsRhWxPH=
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
---vjualxyrw6fqdpdk
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Am Thu, 12 Mar 2020 19:01:26 +0100
+schrieb Daniel Kiper <dkiper@net-space.pl>:
 
-On Wed, Mar 11, 2020 at 04:57:13PM +0100, Javier Martinez Canillas wrote:
-> On 3/11/20 4:41 PM, Olaf Hering wrote:
-> > Am Wed, 11 Mar 2020 12:30:01 +0100
-> > schrieb Javier Martinez Canillas <fmartine@redhat.com>:
-> >
-> >> +#if !(defined(__STDC_VERSION__) && (__STDC_VERSION__ >= 199901L))
-> >
-> > This does not help. I have seen similar code in one of the zstd headers.
->
-> Yes, I mentioned in the commit message that it was taken from there...
->
-> I would had expected that change to avoid the build failure. I wonder
-> why it didn't help.
->
-> > Whatever the outcome will be, it should get a 'Fixes commit d5a32255d' tag.
->
-> Agreed.
->
-> Daniel said that instead he will add a -std=gnu99 option so the compiler
-> uses C99 even if is not its default.
+> Olaf, could you try the patch in the attachment?=20
 
-Olaf, could you try the patch in the attachment? Please rerun
-./autogen.sh and ./configure after applying it.
+Yes, this fixes the compile errors. Thanks.
 
-Daniel
+Olaf
 
---vjualxyrw6fqdpdk
-Content-Type: text/x-diff; charset=us-ascii
-Content-Disposition: attachment; filename="std.patch"
+--Sig_/fWS_=S29qZyisjGsRhWxPH=
+Content-Type: application/pgp-signature
+Content-Description: Digitale Signatur von OpenPGP
 
-diff --git a/configure.ac b/configure.ac
-index 88c0adbae..77175c94b 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -36,7 +36,7 @@ AC_INIT([GRUB],[2.05],[bug-grub@gnu.org])
- AC_CONFIG_AUX_DIR([build-aux])
- 
- # We don't want -g -O2 by default in CFLAGS
--: ${CFLAGS=""}
-+: ${CFLAGS='-std=gnu99'}
- 
- # Checks for build, host and target systems.
- AC_CANONICAL_BUILD
-@@ -80,6 +80,12 @@ if test "x$TARGET_CFLAGS" = x; then
-   TARGET_CFLAGS="$TARGET_CFLAGS -Os"
- fi
- 
-+TARGET_CFLAGS="$TARGET_CFLAGS -std=gnu99"
-+
-+BUILD_CFLAGS="$BUILD_CFLAGS -std=gnu99"
-+
-+HOST_CFLAGS="$HOST_CFLAGS -std=gnu99"
-+
- # Default HOST_CPPFLAGS
- HOST_CPPFLAGS="$HOST_CPPFLAGS -Wall -W"
- HOST_CPPFLAGS="$HOST_CPPFLAGS -DGRUB_UTIL=1"
+-----BEGIN PGP SIGNATURE-----
 
---vjualxyrw6fqdpdk--
+iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAl5qfWYACgkQ86SN7mm1
+DoBoWxAAkp+zdU6gm+Hc/gSW/SKBMie8ppkDg8+C1PYb+vlnPkYTM/oJOd4JUiV3
+5MdJNHp6sOabIdfYHWxWZ9JdjdH7CWTPilulAJYnZS21xFLBXecZGDEZe++zXzL6
+qEVIfDql0yqbhPzUnO/j8jdjRMDYL0j0PWlUvOjueA0U1CaQI9ZYRbbuhB0g/TYa
+O0HXq24QyDhV7kje0RfR/4DC9Kbdm2oQQ+SNXAzhhXy0Et450anLGT2zKGmHTNSL
+6o/pS3mPByX0AUXk966ZHMJJyNResP00ETR83zVJFP0jfkkxFK2/+YN3staRTuFP
+NgOrN+v6qu+XBfSSI5Rct7hoMC2QDg7yOzMhNRpzot+RCETxZMg4UNSQwyVrMvnO
+YyHg/pUKd+BMMLtlgiqem4kCz1STaRE3t06grctv3H4XyNGYpqfYBYW+GuC1XvPC
+vDJNEfPdGm3z/0udLnJkfufy4IQahIbIi/EoC4AcrB4GRc5V9eLI2esWIvnDaYi/
+OeQk46Euwmu07SHyW/Rz1un51jZd6Q72S/RpOFBZl+Iy7ZoUoCSFzy0kmZ0RxAoL
+808tiXnCqiFcVeJN9o1LhauE8xilnaoxamgfBiAagLd7g7aFL4FaXCtvJoQGlokD
+7EepUCjeTU+zc6K/3jgTzHnmLhMvWe+UZDZFiL8LrmNmibOKZH4=
+=uXcT
+-----END PGP SIGNATURE-----
+
+--Sig_/fWS_=S29qZyisjGsRhWxPH=--
 
