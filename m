@@ -1,50 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jCjUO-0004t1-3v
-	for mharc-grub-devel@gnu.org; Fri, 13 Mar 2020 08:32:32 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34626)
+	id 1jCje8-000190-8X
+	for mharc-grub-devel@gnu.org; Fri, 13 Mar 2020 08:42:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46491)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <olaf@aepfle.de>) id 1jCjUH-0004rb-6S
- for grub-devel@gnu.org; Fri, 13 Mar 2020 08:32:26 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1jCje5-00017o-Er
+ for grub-devel@gnu.org; Fri, 13 Mar 2020 08:42:34 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <olaf@aepfle.de>) id 1jCjUG-0006vx-4J
- for grub-devel@gnu.org; Fri, 13 Mar 2020 08:32:25 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::4]:10849)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1jCjUF-0006sC-Bq
- for grub-devel@gnu.org; Fri, 13 Mar 2020 08:32:24 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1584102741;
- s=strato-dkim-0002; d=aepfle.de;
- h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:
- X-RZG-CLASS-ID:X-RZG-AUTH:From:Subject:Sender;
- bh=OhhcI9T31eR++rjnMGVEl95n9/0TTghFlBLOuuu+0hE=;
- b=bsxj2Uqq2YgygvTf3+Qs6tvel7A3X56tBEWfX6Oi06LlvKjCk4AFM4bEx60FeD8xBb
- XY0y4nMqTTr3cHl6tkRffYDcl4fFns2lsw3cLUTVBEp8vwhUYpqRyDm4eTQJLwum9lpS
- bCa0CEQ5R4gvN6nJi9shAWiJh25rrki9WBiSU3kMnqYlvXgESxB9O924gJJyQivE88Ro
- ltyHmx8hdx3v4fTxl3kGPXr/eUenhEPtnt/y7iKd1j9Dit9vHo8pJg237PKwtDi3OkZX
- ayBaLL2Ee1ryVo6+SiNbyOcqU+txMshv3axlPwp4iGRsSm6pnyCFLCXxa19kteIC9xMI
- 2Fug==
-X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QED/SSGq+wjGiUC44eztn93Z9OGdNZlwIP8Q=="
-X-RZG-CLASS-ID: mo00
-Received: from sender by smtp.strato.de (RZmta 46.2.0 SBL|AUTH)
- with ESMTPSA id u021a0w2DCWKxlz
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
- (Client did not present a certificate);
- Fri, 13 Mar 2020 13:32:20 +0100 (CET)
-Date: Fri, 13 Mar 2020 13:32:12 +0100
-From: Olaf Hering <olaf@aepfle.de>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-Subject: Re: avoiding quotes in kernel cmdline
-Message-ID: <20200313133212.0671603c.olaf@aepfle.de>
-In-Reply-To: <20200313115932.4dgu3plhwdovmy7r@tomti.i.net-space.pl>
-References: <20200313120250.7d0eb886.olaf@aepfle.de>
- <20200313115932.4dgu3plhwdovmy7r@tomti.i.net-space.pl>
-X-Mailer: Claws Mail 2019.12.31 (GTK+ 2.24.32; x86_64-suse-linux-gnu)
+ (envelope-from <dkiper@net-space.pl>) id 1jCje1-0004Vf-73
+ for grub-devel@gnu.org; Fri, 13 Mar 2020 08:42:32 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:34874)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jCje0-0004Qw-SU
+ for grub-devel@gnu.org; Fri, 13 Mar 2020 08:42:29 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46096 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1942496AbgCMMmT (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 13 Mar 2020 13:42:19 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Fri, 13 Mar 2020 13:42:17 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org, Leif Lindholm <leif@nuviainc.com>,
+ agraf@csgraf.de, pjones@redhat.com, mjg59@google.com,
+ phcoder@gmail.com, Milan Broz <gmazyland@gmail.com>
+Subject: Re: [PATCH v3 1/5] efi: Always try to allocate heap size of 1.6GB
+Message-ID: <20200313124217.wzmyolxu7az2xtbu@tomti.i.net-space.pl>
+References: <cover.1583866610.git.ps@pks.im>
+ <c783f34d70e8ac236ed8b29d3a31967c64b79a0e.1583866610.git.ps@pks.im>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- boundary="Sig_/CzDW.+wVf0wbgVySsNsyPom"; protocol="application/pgp-signature"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <c783f34d70e8ac236ed8b29d3a31967c64b79a0e.1583866610.git.ps@pks.im>
+User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a01:238:20a:202:5300::4
+ [fuzzy]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -56,61 +47,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Mar 2020 12:32:26 -0000
+X-List-Received-Date: Fri, 13 Mar 2020 12:42:34 -0000
 
---Sig_/CzDW.+wVf0wbgVySsNsyPom
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+On Tue, Mar 10, 2020 at 07:58:28PM +0100, Patrick Steinhardt wrote:
+> By default, GRUB will allocate a quarter of the pages it got available
+> in the EFI subsystem. On many current systems, this will amount to
+> roughly 800MB of RAM assuming an address space of 32 bits. This is
+> plenty for most use cases, but it doesn't suffice when using full disk
+> encryption with a key derival function based on Argon2.
+>
+> Besides the usual iteration count known from PBKDF2, Argon2 introduces
+> two additional parameters "memory" and "parallelism". While the latter
+> doesn't really matter to us, the memory parameter is quite interesting.
+> If encrypting a partition with LUKS2 using Argon2 as KDF, then
+> cryptsetup will default to a memory parameter of 1GB. Meaning we need to
+> allocate a buffer of 1GB in size in order to be able to derive the key,
+> which definitely won't squeeze into the limit of 800MB.
+>
+> To prepare for Argon2, this commit reworks the memory allocation
+> algorithm for EFI platforms. Instead of trying to allocate a quarter of
+> memory available, let's instead introduce a constant target amount of
+> bytes that we try to allocate. The target is set to the previous value
+> of MAX_HEAP_SIZE, which amounts to 1.6GB and thus sufficiently high to
+> accomodate for both Argon2 as well as other functionality. The value is
+> then clamped to at most half of available memory but at least 100MB.
 
-Am Fri, 13 Mar 2020 12:59:32 +0100
-schrieb Daniel Kiper <dkiper@net-space.pl>:
+It seems to me that 0x100000 (MIN_HEAP_PAGES) equals to 1 MiB...
 
-> Both var=3D"\"str\"" and var=3D"'str'" should work. Does not they? Do you
-> still get backslashes in ${cmdline}?
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> ---
+>  grub-core/kern/efi/mm.c | 21 +++++++++++----------
+>  1 file changed, 11 insertions(+), 10 deletions(-)
+>
+> diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+> index b02fab1b1..367a726c6 100644
+> --- a/grub-core/kern/efi/mm.c
+> +++ b/grub-core/kern/efi/mm.c
+> @@ -39,8 +39,8 @@
+>  #define MEMORY_MAP_SIZE	0x3000
+>
+>  /* The minimum and maximum heap size for GRUB itself.  */
+> -#define MIN_HEAP_SIZE	0x100000
+> -#define MAX_HEAP_SIZE	(1600 * 0x100000)
+> +#define MIN_HEAP_PAGES		BYTES_TO_PAGES(       0x100000)
+> +#define TARGET_HEAP_PAGES	BYTES_TO_PAGES(1600 * 0x100000)
+>
+>  static void *finish_mmap_buf = 0;
+>  static grub_efi_uintn_t finish_mmap_size = 0;
+> @@ -559,7 +559,7 @@ grub_efi_mm_init (void)
+>    grub_efi_uintn_t map_size;
+>    grub_efi_uintn_t desc_size;
+>    grub_efi_uint64_t total_pages;
+> -  grub_efi_uint64_t required_pages;
+> +  grub_efi_uint64_t target_heap_pages;
+>    int mm_status;
+>
+>    /* Prepare a memory region to store two memory maps.  */
+> @@ -599,14 +599,15 @@ grub_efi_mm_init (void)
+>    filtered_memory_map_end = filter_memory_map (memory_map, filtered_memory_map,
+>  					       desc_size, memory_map_end);
+>
+> -  /* By default, request a quarter of the available memory.  */
+> +  /* By default, request TARGET_HEAP_PAGES pages. If that exceeds half of meory
+> +   * available, clamp it, but request at least MIN_HEAP_PAGES. */
+>    total_pages = get_total_pages (filtered_memory_map, desc_size,
+>  				 filtered_memory_map_end);
+> -  required_pages = (total_pages >> 2);
+> -  if (required_pages < BYTES_TO_PAGES (MIN_HEAP_SIZE))
+> -    required_pages = BYTES_TO_PAGES (MIN_HEAP_SIZE);
+> -  else if (required_pages > BYTES_TO_PAGES (MAX_HEAP_SIZE))
+> -    required_pages = BYTES_TO_PAGES (MAX_HEAP_SIZE);
+> +  target_heap_pages = TARGET_HEAP_PAGES;
+> +  if (target_heap_pages > (total_pages / 2))
+> +    target_heap_pages = total_pages / 2;
+> +  if (target_heap_pages < MIN_HEAP_PAGES)
+> +    target_heap_pages = MIN_HEAP_PAGES;
 
-Yes. I think the issue might be the "final expansion" in the menuentry and/=
-or linux command?
+target_heap_pages = grub_min (total_pages / 2, TARGET_HEAP_PAGES);
+target_heap_pages = grub_max (target_heap_pages, MIN_HEAP_PAGES);
 
-# grub.cfg=20
-insmod part_msdos
-insmod ext2
-serial --unit=3D0 --speed=3D115200
-terminal_input serial
-terminal_output serial
+Except that algorithm LGTM. Leif?
 
-var=3D"\"str\""
-cmdline=3D"${var} console=3DttyS0,115200 quiet"
-menuentry 'ROOT' {
- search --no-floppy --label --set=3Droot ROOT
-linux ($root)/boot/vmlinuz ${cmdline}
-initrd ($root)/boot/initrd
-}
-
-BOOT_IMAGE=3D(hd0,msdos2)/boot/vmlinuz \"str\" console=3DttyS0,115200 quiet
-
-
-Olaf
-
---Sig_/CzDW.+wVf0wbgVySsNsyPom
-Content-Type: application/pgp-signature
-Content-Description: Digitale Signatur von OpenPGP
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAl5rfUwACgkQ86SN7mm1
-DoBIDg/+K4F1eGVCb1B3q+D3ciO7T+XI6wTXXf1QPrOO9dtUEwiiF5PZu83w8hYb
-UEIUPK2owxivQtQR/1juaoPpSa13SakfGhKZ9q9tvy1oWf0n0ClPVrafV5fPE9Ue
-OCNl01SuQiQwtol3grsWRoKeN16bPBBqF9yPA1Shy/1ixl5IqnI6ySSQFNRdMLoU
-QapM1cuacfYmdLphmVoFcndnpFYC0MewV2hEh1BYFnXnrje1faX9c2VdS+z9FmSa
-ESi6z3/B6IQr61fxLFEMTUQZDA4fhkxhpFGtEehH/tKwzBRtuZlj5lfbavwAUPK9
-BKPlg5acPsmnjqLIkQhn7d1V6+h1BOSJXyvmczGPxfnxiCcRAnlVfZyhQLRC7gyg
-qbWTdzYw83cxKFEFvJFpVuJn3G7XN6cZCpDp/zyQkRrNdWkXphujWQkEC/1YOOeo
-3yljW3MOOO9/rWmqha+Wq7pMjZ9P++igtHP83Z3w5FsIOsC9Lj0+sWE31Jol795o
-oBPlfWGEPev8M9NE/PVzO9cz1n3QpYPKYNFQ/CSLexu3TifD4S+gb17yHba4bde7
-N/GqQggNSXOOWKG1H1+ZtTrMR80DEYfksufkC1SDOF72ZqPptVr3aNOMeabZnEz5
-2H9fXQx6A2hSTtCXX8ErcInWKmAUgjI3r+WfyU3l2c47A9tG6n8=
-=popu
------END PGP SIGNATURE-----
-
---Sig_/CzDW.+wVf0wbgVySsNsyPom--
+Daniel
 
