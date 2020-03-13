@@ -1,68 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jCpe8-0004gH-8n
-	for mharc-grub-devel@gnu.org; Fri, 13 Mar 2020 15:07:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59062)
+	id 1jCpeB-0004js-P6
+	for mharc-grub-devel@gnu.org; Fri, 13 Mar 2020 15:07:03 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59130)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1jCpe5-0004fY-Fo
- for grub-devel@gnu.org; Fri, 13 Mar 2020 15:06:58 -0400
+ (envelope-from <javierm@redhat.com>) id 1jCpe9-0004hD-1L
+ for grub-devel@gnu.org; Fri, 13 Mar 2020 15:07:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1jCpe3-00017N-Up
- for grub-devel@gnu.org; Fri, 13 Mar 2020 15:06:56 -0400
-Received: from us-smtp-1.mimecast.com ([207.211.31.81]:47424
- helo=us-smtp-delivery-1.mimecast.com)
+ (envelope-from <javierm@redhat.com>) id 1jCpe7-0001LL-HB
+ for grub-devel@gnu.org; Fri, 13 Mar 2020 15:07:00 -0400
+Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:26622
+ helo=us-smtp-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jCpe3-00011u-Qr
- for grub-devel@gnu.org; Fri, 13 Mar 2020 15:06:55 -0400
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jCpe7-0001Ix-DG
+ for grub-devel@gnu.org; Fri, 13 Mar 2020 15:06:59 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1584126414;
+ s=mimecast20190719; t=1584126418;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=L1LH5uvNTmNc2uPqK6n2lR07eREkrkLXXapL8aLO3c4=;
- b=KbMDCXDzCT47/JSd2041wRj/427Rp1rI5ZLFgtNNFIyMgcWuEiBdEkV8ldZHA16JDDGD0r
- psz2soCzHsekej9N9RfFbwahc6Lh6/OW2Ko1zwVn57vCrXaM13Rm9j+Yy97ucbnumhI2rE
- Lh/Fy49D+axmY59EBLS8w3V7Ks5Bzf0=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-493-xDyh5EJvPJCG9Kik3RuS4w-1; Fri, 13 Mar 2020 15:06:52 -0400
-X-MC-Unique: xDyh5EJvPJCG9Kik3RuS4w-1
-Received: by mail-wr1-f70.google.com with SMTP id h14so4051136wrv.12
- for <grub-devel@gnu.org>; Fri, 13 Mar 2020 12:06:52 -0700 (PDT)
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=CFxuCR1nRmcGZhA8LyF2P2ZrMsxFvtEfGcU7l9vs7s4=;
+ b=OLOZOdVWkFZWnjK4c7Lg5EXA5+Bp+ZSsMuiglAjrm+z9sdMMUI0eqd1cd3jFBKB0bI5lc5
+ z8dwEOEasUdys8D3iwu/sbm2okvgr1VFllcWP2G0/Op/82iyOH8U7+i73tOlzxmgMB9RIV
+ HTLedj74Q5YIB9Ex6wdihaLYLCrayLw=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-97-_9NOz7VYONeYV9e6T1pcCg-1; Fri, 13 Mar 2020 15:06:57 -0400
+X-MC-Unique: _9NOz7VYONeYV9e6T1pcCg-1
+Received: by mail-wr1-f72.google.com with SMTP id p5so4707885wrj.17
+ for <grub-devel@gnu.org>; Fri, 13 Mar 2020 12:06:57 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=7nbG7FUPUyuWiAD6MGYBXV44yUHGOmIY+egUP87XwPg=;
- b=mBLBURAVfNpfVK5csY/MkgvcB49vPNtnLlcQAlD2ElVqd8ngeagNKZ/a6OZacMaSv0
- JGcUWPNOWmyBXpyiWICVnkaEiosz/cTokPAIDlbKReuQPdQm8R7ReEzR/UzaGkTWRd4V
- eLolxYFRBEhuP5dl2jxjTi/iiX6Xn6mW4D8TiwL7xdxjasUpSIoJJ3kM3lYZmOyYFaJ0
- FrSKYP22lfnfs+2jmAa1v/nOFYg4vWgok7xVtVgbIqwMkxQ1FVO1R9at/We0F6JCT4j9
- q5xC1mw4JsmOyFGYa0hwTYzJHLLPokk9tsVYhbBqvq6oDViBzUJ42Fka1wPWs5fwlhGI
- twmQ==
-X-Gm-Message-State: ANhLgQ0qDfFFkWENluQcUZlJa5aCIq+tNUi6PhR3dQgL2bSI+5UKGznN
- WxXNCdAhA6wHRzcjqbNtZjc3bpFbUZAEjp+Q4Qo2/5i8Qks9hICqFKBpyKZ4ivCf5FVpm765BZu
- e4sNcl2AeaS0=
-X-Received: by 2002:a1c:7f10:: with SMTP id a16mr7328702wmd.1.1584126410856;
- Fri, 13 Mar 2020 12:06:50 -0700 (PDT)
-X-Google-Smtp-Source: ADFU+vvtUhagiceDU7qfGZFMDAUQ6DDmLKz9YWHBbMa8HzKxj2suzDV9izKLJdj1Nekb0yHdq5rRSg==
-X-Received: by 2002:a1c:7f10:: with SMTP id a16mr7328681wmd.1.1584126410527;
- Fri, 13 Mar 2020 12:06:50 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=s3It67Z/aDINM8E6RXFsWLT8GlEPtbXtHbKeHlN/ibQ=;
+ b=eTv+k5MOpfjf/J/rvIWS6+IC1R0ZAYFPTg/VGxgttFbhqFA4tHtgeKrFpps7Aw4dWd
+ 4Y3nKq1zGeaNrilpnpVd4qpuYD3mhrzIeuwp4hghnbTRVczs0H2SH0Yr/S5SbCvIbovN
+ mv3yuTq+yGv8v6AfLKgJ9edmCg8+P9BHYCKcxIsrS63y3XjTnAEgZkLtk42vHMcULYxK
+ snkcoVY3hPubNzAIowzfKWZbS0Ti8BlEAFdS4Oit1rnpkBu/5oWEX55RNHur1pr0+FbQ
+ 6HxoKFpsN0ABstNCcEZW/h0Zy38UcSs3UP0+FD/BCg7zWSLi1IZ7LXMDyOUX4CS5DSBV
+ k1MQ==
+X-Gm-Message-State: ANhLgQ25XV4/vhPIgxSvQKyzZXDE3MSS2gW5532sEhRdGyAgSyzTbHWB
+ Mk4xlyXRjbdAkgDCqHpfrzzIOtXLiElXMLmKk5wXwlffndBLNeDOeWhIxDS3C9TfIh4AaVTRRzR
+ ps7NdYoyVAe8=
+X-Received: by 2002:a1c:6605:: with SMTP id a5mr12340361wmc.32.1584126415023; 
+ Fri, 13 Mar 2020 12:06:55 -0700 (PDT)
+X-Google-Smtp-Source: ADFU+vuF+hIrVYFNkKloG1JbZ2qaYO0UCga1LsNxmA9T4JclrXq0nP0ciZ8RATOfoQNV3AGUgiHTOA==
+X-Received: by 2002:a1c:6605:: with SMTP id a5mr12340338wmc.32.1584126414798; 
+ Fri, 13 Mar 2020 12:06:54 -0700 (PDT)
 Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
  by smtp.gmail.com with ESMTPSA id
- z11sm1919763wmc.30.2020.03.13.12.06.48
+ z11sm1919763wmc.30.2020.03.13.12.06.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 13 Mar 2020 12:06:49 -0700 (PDT)
+ Fri, 13 Mar 2020 12:06:53 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <daniel.kiper@oracle.com>,
  Javier Martinez Canillas <javierm@redhat.com>,
- Hans de Goede <hdegoede@redhat.com>,
- "Patch-cc: Peter Jones" <pjones@redhat.com>,
- Steve Langasek <steve.langasek@ubuntu.com>
-Subject: [PATCH 00/10] Another set of patches from Fedora
-Date: Fri, 13 Mar 2020 20:06:32 +0100
-Message-Id: <20200313190642.822157-1-javierm@redhat.com>
+ Hans de Goede <hdegoede@redhat.com>
+Subject: [PATCH 02/10] efi/console: Move grub_console_set{colorstate,
+ cursor} higher in the file
+Date: Fri, 13 Mar 2020 20:06:34 +0100
+Message-Id: <20200313190642.822157-3-javierm@redhat.com>
 X-Mailer: git-send-email 2.24.1
+In-Reply-To: <20200313190642.822157-1-javierm@redhat.com>
+References: <20200313190642.822157-1-javierm@redhat.com>
 MIME-Version: 1.0
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
@@ -70,7 +72,7 @@ Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 207.211.31.81
+X-Received-From: 207.211.31.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -82,62 +84,125 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Mar 2020 19:06:58 -0000
+X-List-Received-Date: Fri, 13 Mar 2020 19:07:02 -0000
 
-Hello,
+This is just a preparatory patch to move the functions higher in the file,
+since these will be called by the grub_prepare_for_text_output() function
+that will be introduced in a subsequent patch.
 
-This is another set of somewhat small patches that we have been carrying in=
- the
-Fedora package. I found that some of them have already been posted to the l=
-ist,
-so for those patches I tried to address the issues pointed out in that vers=
-ion.
+Moving the functions will avoid a forward declaration in that next patch.
 
-I'm including all patches in the same set because I think that will make re=
-view
-easier but I can split in smaller patch series if that is preferred.
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 
-Best regards,
-Javier
+---
 
+ grub-core/term/efi/console.c | 82 ++++++++++++++++++------------------
+ 1 file changed, 41 insertions(+), 41 deletions(-)
 
-Hans de Goede (5):
-  efi/console: Do not set text-mode until we actually need it
-  efi/console: Add grub_console_read_key_stroke() helper function
-  efi/console: Implement getkeystatus() support
-  kern/term: Make grub_getkeystatus helper funtion available everywhere
-  kern/term: Accept ESC, F4 and holding SHIFT as user interrupt keys
-
-Javier Martinez Canillas (1):
-  efi/console: Move grub_console_set{colorstate,cursor} higher in the
-    file
-
-Peter Jones (3):
-  i386: Make pmtimer tsc calibration not take 51 seconds to fail
-  kern: Make it possible to subtract conditions from debug=3D
-  module-verifier: make it possible to run checkers on
-    grub-module-verifierxx.c
-
-Steve Langasek (1):
-  templates: Output a menu entry for firmware setup on UEFI FastBoot
-    systems
-
- Makefile.util.def                 |   6 +
- grub-core/commands/keystatus.c    |  18 ---
- grub-core/commands/sleep.c        |   2 +-
- grub-core/kern/i386/tsc_pmtimer.c | 109 +++++++++++---
- grub-core/kern/misc.c             |  14 +-
- grub-core/kern/term.c             |  34 +++++
- grub-core/normal/menu.c           |   2 +-
- grub-core/term/efi/console.c      | 241 ++++++++++++++++++++----------
- include/grub/term.h               |   6 +-
- util/grub-module-verifier32.c     |   2 +
- util/grub-module-verifier64.c     |   2 +
- util/grub-module-verifierXX.c     |   9 ++
- util/grub.d/30_uefi-firmware.in   |  46 ++++++
- 13 files changed, 371 insertions(+), 120 deletions(-)
- create mode 100644 util/grub.d/30_uefi-firmware.in
-
+diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
+index 4840cc59d3f..59d9604472a 100644
+--- a/grub-core/term/efi/console.c
++++ b/grub-core/term/efi/console.c
+@@ -65,6 +65,47 @@ map_char (grub_uint32_t c)
+   return c;
+ }
+=20
++static void
++grub_console_setcolorstate (struct grub_term_output *term
++=09=09=09    __attribute__ ((unused)),
++=09=09=09    grub_term_color_state state)
++{
++  grub_efi_simple_text_output_interface_t *o;
++
++  if (grub_efi_is_finished)
++    return;
++
++  o =3D grub_efi_system_table->con_out;
++
++  switch (state) {
++    case GRUB_TERM_COLOR_STANDARD:
++      efi_call_2 (o->set_attributes, o, GRUB_TERM_DEFAULT_STANDARD_COLOR
++=09=09  & 0x7f);
++      break;
++    case GRUB_TERM_COLOR_NORMAL:
++      efi_call_2 (o->set_attributes, o, grub_term_normal_color & 0x7f);
++      break;
++    case GRUB_TERM_COLOR_HIGHLIGHT:
++      efi_call_2 (o->set_attributes, o, grub_term_highlight_color & 0x7f);
++      break;
++    default:
++      break;
++  }
++}
++
++static void
++grub_console_setcursor (struct grub_term_output *term __attribute__ ((unus=
+ed)),
++=09=09=09int on)
++{
++  grub_efi_simple_text_output_interface_t *o;
++
++  if (grub_efi_is_finished)
++    return;
++
++  o =3D grub_efi_system_table->con_out;
++  efi_call_2 (o->enable_cursor, o, on);
++}
++
+ static void
+ grub_console_putchar (struct grub_term_output *term __attribute__ ((unused=
+)),
+ =09=09      const struct grub_unicode_glyph *c)
+@@ -281,47 +322,6 @@ grub_console_cls (struct grub_term_output *term __attr=
+ibute__ ((unused)))
+   efi_call_2 (o->set_attributes, o, orig_attr);
+ }
+=20
+-static void
+-grub_console_setcolorstate (struct grub_term_output *term
+-=09=09=09    __attribute__ ((unused)),
+-=09=09=09    grub_term_color_state state)
+-{
+-  grub_efi_simple_text_output_interface_t *o;
+-
+-  if (grub_efi_is_finished)
+-    return;
+-
+-  o =3D grub_efi_system_table->con_out;
+-
+-  switch (state) {
+-    case GRUB_TERM_COLOR_STANDARD:
+-      efi_call_2 (o->set_attributes, o, GRUB_TERM_DEFAULT_STANDARD_COLOR
+-=09=09  & 0x7f);
+-      break;
+-    case GRUB_TERM_COLOR_NORMAL:
+-      efi_call_2 (o->set_attributes, o, grub_term_normal_color & 0x7f);
+-      break;
+-    case GRUB_TERM_COLOR_HIGHLIGHT:
+-      efi_call_2 (o->set_attributes, o, grub_term_highlight_color & 0x7f);
+-      break;
+-    default:
+-      break;
+-  }
+-}
+-
+-static void
+-grub_console_setcursor (struct grub_term_output *term __attribute__ ((unus=
+ed)),
+-=09=09=09int on)
+-{
+-  grub_efi_simple_text_output_interface_t *o;
+-
+-  if (grub_efi_is_finished)
+-    return;
+-
+-  o =3D grub_efi_system_table->con_out;
+-  efi_call_2 (o->enable_cursor, o, on);
+-}
+-
+ static grub_err_t
+ grub_efi_console_output_init (struct grub_term_output *term)
+ {
 --=20
 2.24.1
 
