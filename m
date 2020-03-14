@@ -1,73 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jCpoK-00045O-9O
-	for mharc-grub-devel@gnu.org; Fri, 13 Mar 2020 15:17:32 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43642)
+	id 1jD70e-0007D6-7V
+	for mharc-grub-devel@gnu.org; Sat, 14 Mar 2020 09:39:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51656)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1jCpoH-00042d-JX
- for grub-devel@gnu.org; Fri, 13 Mar 2020 15:17:30 -0400
+ (envelope-from <javierm@redhat.com>) id 1jD70b-0007Cl-9C
+ for grub-devel@gnu.org; Sat, 14 Mar 2020 09:39:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1jCpoF-0005R5-Gl
- for grub-devel@gnu.org; Fri, 13 Mar 2020 15:17:29 -0400
-Received: from us-smtp-delivery-1.mimecast.com ([205.139.110.120]:47002
+ (envelope-from <javierm@redhat.com>) id 1jD70Z-0000hQ-PA
+ for grub-devel@gnu.org; Sat, 14 Mar 2020 09:39:20 -0400
+Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:48172
  helo=us-smtp-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jCpoF-0005Ok-Cb
- for grub-devel@gnu.org; Fri, 13 Mar 2020 15:17:27 -0400
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jD70Z-0000dn-KO
+ for grub-devel@gnu.org; Sat, 14 Mar 2020 09:39:19 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1584127047;
+ s=mimecast20190719; t=1584193158;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=YkZThtGw72dPP+BKlD54044tKwaQmlqUxyfXVlHIp48=;
- b=iM4+OmL94CW7Y4gzJvHdoAuV6JDcXaslpEks3gYEkBzByOztGhYg+lvJ0t4w8FeEg5RvyA
- qgxiUDvbn3dsHAoiNKd2jcw4/lqt0haOhbZOljVHx8Tx0O03/u6LHxReJ6JU/MYAF2uouB
- 7wwHSsC2oy/S2ayY6yp//dO0i+OPVlo=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-392-6qmd_YjgNOi4fvIOHMmMsQ-1; Fri, 13 Mar 2020 15:17:23 -0400
-X-MC-Unique: 6qmd_YjgNOi4fvIOHMmMsQ-1
-Received: by mail-wr1-f71.google.com with SMTP id 94so73460wrr.3
- for <grub-devel@gnu.org>; Fri, 13 Mar 2020 12:17:23 -0700 (PDT)
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=XSHmDH8tqJS5+Uy1weSG/+vnlaEGgjXfY6iaHpD8/uI=;
+ b=K02grww/I2n6xKX7aPSVzt1/VVw8ysa3KHjbm541//gkwGVNevyc6AOVXW3M2e/PG6zYtF
+ foopr2724/f2/JauSTECn+glmR5jI2HUd9TumwW7RKUD/bYhoSqzlmF82kffUVmSGUMUFP
+ 5AF9/Qd7ZVk2Wvd8F60rwBJIAXb0po4=
+Received: from mail-ed1-f70.google.com (mail-ed1-f70.google.com
+ [209.85.208.70]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-333-kq3MkItMOQ-v1KzMyuY7lg-1; Sat, 14 Mar 2020 09:39:15 -0400
+X-MC-Unique: kq3MkItMOQ-v1KzMyuY7lg-1
+Received: by mail-ed1-f70.google.com with SMTP id ck15so10597417edb.6
+ for <grub-devel@gnu.org>; Sat, 14 Mar 2020 06:39:14 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
  :content-transfer-encoding;
- bh=NsTzrE2+mLRxmNYQjfYXYYvVTFDf83FH9IGB3PPMIlk=;
- b=SijjHlxPyYoujkmR+Bi7+B5gNQlgCM9hIMz9w3LGghiL8cbrjaQjqTn/Fo0OHp8xGM
- P9iTyiWToG0UqfxLW1bZr4w6lDo2F2bkVVByGVOs9/IM+/61GdRX9G8tf/nx2meg12RF
- QfDBAC1RTPxyyGHQmfRejKl7vwqFaDh9eQvYl2ZW37h21uEAk/AiZfwjEYs+P4MhqsJ/
- ImC+MZUhj2Gc7g7fDTa+WKEiFmepyxq5anFGRkWrqDtUjUgRoCwhv5BIsuMzceC5X5wz
- /NZmEoIggsNcuCiZrMnTsaBVU5TUhLuUUnnIHiNnmKMyqHg/4e85MIUkpuE7PVQBlS7k
- MwGg==
-X-Gm-Message-State: ANhLgQ2N/5CTluLPwTl/i2dyJ2ylOQc05DNkgGCmYl5CK6gplVmK0OFw
- wYJJOPhr/HFzHDFCC7BLr2ZY0fvhtm80m4zuPToGI6hayzeisCSYgfndA8GdQCBUNLfpvU1heqO
- C3KbbO28Aum8=
-X-Received: by 2002:a1c:b686:: with SMTP id g128mr7399400wmf.75.1584127041828; 
- Fri, 13 Mar 2020 12:17:21 -0700 (PDT)
-X-Google-Smtp-Source: ADFU+vsw8n8TI1bqzqCp1BFuPEOwP+edvN6YZVy74iP7kkVTMWhSolaHkPiTfwZoINVFtPADNCEwqA==
-X-Received: by 2002:a1c:b686:: with SMTP id g128mr7399383wmf.75.1584127041556; 
- Fri, 13 Mar 2020 12:17:21 -0700 (PDT)
-Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
- by smtp.gmail.com with ESMTPSA id
- y80sm1044555wmc.45.2020.03.13.12.17.20
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 13 Mar 2020 12:17:21 -0700 (PDT)
-From: Javier Martinez Canillas <javierm@redhat.com>
+ bh=XSHmDH8tqJS5+Uy1weSG/+vnlaEGgjXfY6iaHpD8/uI=;
+ b=Z7lvHyHkc+/KnWVFcOvU8HaLUIRiAdB4qz10TjGwDsLaGnFDdhh9dKzFLRz3RwrzM9
+ Jl/p0lsru/mtQnPOUQX/d5JFlw8Ke0L8NKXETYsw7MDtdT2UymDCxMYlvYO7CIrQSgEp
+ +iROAjR/WWEFxuXxF4kZpBpPT7zZseRS8wCdDCtlT924F0s/WxJgmGeb79Fx1xbUYZ82
+ NARWe2RNs3Bn4p5/rx3C7NAVfNK3lZnoxi3lqj8ujdNvJbZ2sHpS/4oMkYuScfphhVRD
+ +vNkDjlEk8bczkdwqBhp0tZ0CFptD4qbr62SPDHIfIqhLMKcBiFI5XyCWs2r4L14j0fF
+ x7mg==
+X-Gm-Message-State: ANhLgQ2n08FdZ0ICRdSLts7AlnhKXx8vxXtKyuksM21uYUQpJVbH6uYa
+ P5I1FRQBmHnSp5JcZ6l2C/LXKJpM5vjelU+J4WkGCa0Ut1d71eQjOKQT28DPRrEJCJ282Wqc1Vd
+ GG2l76CJZlYU=
+X-Received: by 2002:a17:906:1504:: with SMTP id
+ b4mr6047775ejd.275.1584193153802; 
+ Sat, 14 Mar 2020 06:39:13 -0700 (PDT)
+X-Google-Smtp-Source: ADFU+vvN12W7JMDgRLT9p0JnyhF6+dsWdNupsMYftg1vg3TT/6XFwgdLKZFLyp2augdRfP0mfElW+g==
+X-Received: by 2002:a17:906:1504:: with SMTP id
+ b4mr6047761ejd.275.1584193153509; 
+ Sat, 14 Mar 2020 06:39:13 -0700 (PDT)
+Received: from ?IPv6:2a01:c50f:ab80:6700:527f:85b3:5615:ff0b?
+ ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
+ by smtp.gmail.com with ESMTPSA id e4sm2312560edy.30.2020.03.14.06.39.12
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sat, 14 Mar 2020 06:39:12 -0700 (PDT)
+Subject: Re: [PATCH 07/10] kern/term: Accept ESC, F4 and holding SHIFT as user
+ interrupt keys
 To: grub-devel@gnu.org
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH 10/10] module-verifier: make it possible to run checkers on
- grub-module-verifierxx.c
-Date: Fri, 13 Mar 2020 20:17:17 +0100
-Message-Id: <20200313191717.829225-1-javierm@redhat.com>
-X-Mailer: git-send-email 2.24.1
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, Hans de Goede <hdegoede@redhat.com>
+References: <20200313191502.827748-1-javierm@redhat.com>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <eb3a48a9-374c-1c35-74d8-ad1290c09a98@redhat.com>
+Date: Sat, 14 Mar 2020 14:39:10 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.5.0
 MIME-Version: 1.0
+In-Reply-To: <20200313191502.827748-1-javierm@redhat.com>
+Content-Language: en-US
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 205.139.110.120
+ [fuzzy]
+X-Received-From: 207.211.31.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -79,66 +87,47 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Mar 2020 19:17:30 -0000
+X-List-Received-Date: Sat, 14 Mar 2020 13:39:22 -0000
 
-From: Peter Jones <pjones@redhat.com>
+On 3/13/20 8:15 PM, Javier Martinez Canillas wrote:
+> From: Hans de Goede <hdegoede@redhat.com>
+> 
+> On some devices the ESC key is the hotkey to enter the BIOS/EFI setup
+> screen, making it really hard to time pressing it right. Besides that
+> ESC is also pretty hard to discover for a user who does not know it
+> will unhide the menu.
+> 
+> This commit makes F4, which used to be the hotkey to show the Windows
+> boot menu during boot for a long long time, also interrupt sleeps /
+> stop the menu countdown.
+>
 
-This makes it so you can treat grub-module-verifierxx.c as a file you can
-build directly, so syntax checkers like vim's "syntastic" plugin, which use=
-s
-"gcc -x c -fsyntax-only" to build it, will work.
+Hans pointed me out that this part of the commit message is wrong after
+I modified his patch to use F4 as a hotkey instead of F8. I did this
+because that was decided in the previous version of this patch:
 
-One still has to do whatever setup is required to make it pick the right
-include dirs, which -W options we use, etc., but this makes it so you can d=
-o
-the checking on the file you're editing, rather than on a different file.
+https://lists.gnu.org/archive/html/grub-devel/2018-03/msg00136.html
 
-Signed-off-by: Peter Jones <pjones@redhat.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+But F4 is not a hotkey used by Windows so this whole paragraph should be
+removed. And instead explain that F4 was chosen because is not used as a
+hotkey to enter the BIOS setup by any vendor.
 
----
+[snip]
+ 
+> +int
+> +grub_key_is_interrupt (int key)
+> +{
+> +  /* ESC sometimes is the BIOS setup hotkey and may be hard to discover, also
+> +     check F4, which was the key to get the Windows bootmenu for a long time. */
 
- util/grub-module-verifier32.c | 2 ++
- util/grub-module-verifier64.c | 2 ++
- util/grub-module-verifierXX.c | 9 +++++++++
- 3 files changed, 13 insertions(+)
+And this comment should also be fixed since is wrong now.
 
-diff --git a/util/grub-module-verifier32.c b/util/grub-module-verifier32.c
-index 257229f8f08..ba7d41aafea 100644
---- a/util/grub-module-verifier32.c
-+++ b/util/grub-module-verifier32.c
-@@ -1,2 +1,4 @@
- #define MODULEVERIFIER_ELF32 1
-+#ifndef GRUB_MODULE_VERIFIERXX
- #include "grub-module-verifierXX.c"
-+#endif
-diff --git a/util/grub-module-verifier64.c b/util/grub-module-verifier64.c
-index 4db6b4bedd1..fc23ef800b3 100644
---- a/util/grub-module-verifier64.c
-+++ b/util/grub-module-verifier64.c
-@@ -1,2 +1,4 @@
- #define MODULEVERIFIER_ELF64 1
-+#ifndef GRUB_MODULE_VERIFIERXX
- #include "grub-module-verifierXX.c"
-+#endif
-diff --git a/util/grub-module-verifierXX.c b/util/grub-module-verifierXX.c
-index ceb24309aec..a98e2f9b1ac 100644
---- a/util/grub-module-verifierXX.c
-+++ b/util/grub-module-verifierXX.c
-@@ -1,3 +1,12 @@
-+#define GRUB_MODULE_VERIFIERXX
-+#if !defined(MODULEVERIFIER_ELF32) && !defined(MODULEVERIFIER_ELF64)
-+#if __SIZEOF_POINTER__ =3D=3D 8
-+#include "grub-module-verifier64.c"
-+#else
-+#include "grub-module-verifier32.c"
-+#endif
-+#endif
-+
- #include <string.h>
-=20
- #include <grub/elf.h>
---=20
-2.24.1
+I'll fix both issues on v2 but will wait first for review before doing that.
+
+Best regards,
+-- 
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
 
 
