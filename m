@@ -1,80 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jDQiQ-0006nb-I1
-	for mharc-grub-devel@gnu.org; Sun, 15 Mar 2020 06:41:54 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39301)
+	id 1jDTpK-0001Hd-QT
+	for mharc-grub-devel@gnu.org; Sun, 15 Mar 2020 10:01:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46986)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1jDQiN-0006kg-9j
- for grub-devel@gnu.org; Sun, 15 Mar 2020 06:41:52 -0400
+ id 1jDTpH-0001HV-NL
+ for grub-devel@gnu.org; Sun, 15 Mar 2020 10:01:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1jDQiM-0007MF-4X
- for grub-devel@gnu.org; Sun, 15 Mar 2020 06:41:51 -0400
-Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:59173)
+ (envelope-from <ps@pks.im>) id 1jDTpG-0007Bj-JP
+ for grub-devel@gnu.org; Sun, 15 Mar 2020 10:01:11 -0400
+Received: from out1-smtp.messagingengine.com ([66.111.4.25]:42979)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1jDQiL-0007IG-Ld
- for grub-devel@gnu.org; Sun, 15 Mar 2020 06:41:50 -0400
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1jDTpG-000755-6h
+ for grub-devel@gnu.org; Sun, 15 Mar 2020 10:01:10 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id BE72B4E0;
- Sun, 15 Mar 2020 06:41:47 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Sun, 15 Mar 2020 06:41:48 -0400
+ by mailout.nyi.internal (Postfix) with ESMTP id 477A222195;
+ Sun, 15 Mar 2020 10:01:09 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute3.internal (MEProxy); Sun, 15 Mar 2020 10:01:09 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm3; bh=13saUzu20WDZcbb5lRGNd3ZRyxB
- pLgK7XMjHjqU4mu0=; b=Xkw99rJTKo8x7UsxWS/mak2hvyW542vg99XEImWxWcE
- zIcXAbRcIMm2vmSxWsRME4J7Y/faPk/CVZOoMlo9iC1gMH55wSN3uY2QpuGTPOvk
- WNTx0JFANTFZdRXjzFIgiKNVY0N0QXoHE0cWm8DLAfp2Yq+M+B5v6oSQy+L0EKDl
- 3RI0h9a2zmP+0dtIDSDfxvQyU24LewPGYSRdptL8KIwWjNMKurlnaGbo8ob3BBr9
- UDvXggbSR+Iph1Jf2rtQqYBAth9x941ykfueR/MvsuxH7hKUKYDjLEncU8eSD5Tw
- xelQkOHi+ob4yIXgZNaBltjdivREtUrkAyWStTqjQgw==
+ :content-type:in-reply-to; s=fm3; bh=6sP1tSL3VftG+kI6F/qpZnxrYyg
+ sc8SVbRFLt9MDy/k=; b=q3oQaR3liYhuwGcfafBeFnJ7QvdsXFQh03UTPRSN8Am
+ 42RSy211Uv2uIY+CpefTLGa+M/KaddklqelUYsDqmOHyQiwnzR4JC4QSzmtcK/Wo
+ FkZV9TuHbUDgFBe3BvPryiBsUhZHp0K/ZmLQJXPV0CCNb3nwoGRhNGO4SfoGwfQ/
+ ijNJEfp0Ha8NgzALFiuijjiZMtQi91l+wXecpLilRAnmcoOOsYbiAnOt+N8y5Ec4
+ RC56Kp3EsHj+02kzYkcvXcuiz0Lp19wSrik8dkqJNiku858AiT0QBdRzFn/CYzPL
+ ULC0opet+weQMD7MgJbVySkDHDdqjMBDfIadgH1TGLg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=13saUz
- u20WDZcbb5lRGNd3ZRyxBpLgK7XMjHjqU4mu0=; b=ylwSUwTdJKq7c5lrZzI1mi
- +FBL1onTe4YNEDmawNjxq/aeZJTJbqeeVAywSHnLvhNYJMOtXVAJ3JGzUomxngFd
- SCC4oy+4RmLe3BjVNnfoXzZvtoyYgH9nsDdSmY2gvO4a7PWyonQtc2OnC8oX4A4L
- sBaZWk3quYCVyjf5/0HOxuk5cuWm4Eo+1b/PsaPnMczOJSr2blR24/VZjUIlvBj4
- R+w+FQp+m1UMrtkQTnYWpMdThdQ7Z1INperiTYS8BUephS2h95vA8+YTCfvcOd+B
- sem4AQoFcaRXLL1anIwACS1tupx5v2DRHIui9VhPMm1o8era8H6aBqtJ5Mo65H0A
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=6sP1tS
+ L3VftG+kI6F/qpZnxrYygsc8SVbRFLt9MDy/k=; b=m0bbJ1pFUDVb32WBKsjwX/
+ QHvbHsRD3otJrSzTM/PcSXo/eTpdB4f1QRo0Uw5PtCdVe409y9hp0aTRyLCvDb7B
+ NxeRiOT3rX0r+9R8e8ESqeZHONKi9Rnj4Oz1azv/gzz0nMk/pEtkhzCcpdeyQ9vb
+ lsyZWmcklgR/d3vkTd3POikyi4vmYYN9S67L3iiWXylqeX7kKMqncPpsrmGFKmq6
+ eoyc1ZiU0k2Rc/x5kHIy3gFFVBUC/4LvKmd2gaotszgS2JJVA6OekHZ8sryZh3KW
+ jayyU0kNnJpXGh0LX3U3gxssUPK+JH2dQ/mEO+zHTywDWrXfSOFR062KgMV6XvkA
  ==
-X-ME-Sender: <xms:agZuXnS38rKDSywZtfori24JLRZiuB8343Ucxp_-HBz20rKNO8qtdw>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedugedrudeftddgudefkecutefuodetggdotefrod
+X-ME-Sender: <xms:JDVuXl0IRVOyK3KSSv8aWTB8Stzh06SgYIxCRl5a4cqvwpOiYSYieQ>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedugedrudeftddgudejiecutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
  necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
  enucfjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
  ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeejkedrhe
  egrddukeehrdduieenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhl
  fhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:agZuXsBcmC341tC9v3xtEm6R2GCEq1fjQaMc1_8JKsJWTgx32-sa9g>
- <xmx:agZuXmSB_jYG2MkPthmzSdCpjLM9EHKzE8OBNBKCxczboA-ks3KJ_A>
- <xmx:agZuXiprLn1YbOP9u4zA3b0pjTe_3WJ-nrZXoewU_4JO1a3nUICXWA>
- <xmx:awZuXmJGjCNxsHT4tb3sTWP9O624oThehu3xv23BTyNIyeB9vnQVhw>
+X-ME-Proxy: <xmx:JDVuXo-vyn483r2IHw9ftIVnt2tAzXZHDjea8R3bLzP0sCdCNN52KQ>
+ <xmx:JDVuXkpjRJWXHPF4PM5GAE2p1ndAY8n9MFMJvrTwJjc54MlzCJlnhw>
+ <xmx:JDVuXnHBvfKhPMKH1EzsBuk2AboO3VEz2pF35EQUFCFpOTRQtqht7g>
+ <xmx:JTVuXidErpHG63L5wOR1vzU_TnyxPGpN4amkdAD7CwqZ-uOIdiSTdw>
 Received: from vm-mail (x4e36b910.dyn.telefonica.de [78.54.185.16])
- by mail.messagingengine.com (Postfix) with ESMTPA id 200C03061856;
- Sun, 15 Mar 2020 06:41:45 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 3118E328005D;
+ Sun, 15 Mar 2020 10:01:07 -0400 (EDT)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail (OpenSMTPD) with ESMTPSA id 72a69433
+ by vm-mail (OpenSMTPD) with ESMTPSA id c37af1af
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 15 Mar 2020 10:41:40 +0000 (UTC)
-Date: Sun, 15 Mar 2020 11:41:43 +0100
+ Sun, 15 Mar 2020 14:01:02 +0000 (UTC)
+Date: Sun, 15 Mar 2020 15:01:05 +0100
 From: Patrick Steinhardt <ps@pks.im>
-To: Leif Lindholm <leif@nuviainc.com>
-Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>, agraf@csgraf.de,
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Leif Lindholm <leif@nuviainc.com>, grub-devel@gnu.org, agraf@csgraf.de,
  pjones@redhat.com, mjg59@google.com, phcoder@gmail.com,
  Milan Broz <gmazyland@gmail.com>
 Subject: Re: [PATCH v3 1/5] efi: Always try to allocate heap size of 1.6GB
-Message-ID: <20200315104143.GB13363@ncase>
+Message-ID: <20200315140105.GA4662@ncase>
 References: <cover.1583866610.git.ps@pks.im>
  <c783f34d70e8ac236ed8b29d3a31967c64b79a0e.1583866610.git.ps@pks.im>
  <20200313125508.GO23627@bivouac.eciton.net>
+ <20200313135946.cwfyzbmjkw2yy5q4@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="4SFOXa2GPu3tIq4H"
+ protocol="application/pgp-signature"; boundary="0F1p//8PRICkK4MW"
 Content-Disposition: inline
-In-Reply-To: <20200313125508.GO23627@bivouac.eciton.net>
+In-Reply-To: <20200313135946.cwfyzbmjkw2yy5q4@tomti.i.net-space.pl>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 64.147.123.25
+X-Received-From: 66.111.4.25
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -86,86 +87,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 Mar 2020 10:41:52 -0000
+X-List-Received-Date: Sun, 15 Mar 2020 14:01:13 -0000
 
 
---4SFOXa2GPu3tIq4H
+--0F1p//8PRICkK4MW
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Mar 13, 2020 at 12:55:08PM +0000, Leif Lindholm wrote:
-> My idea was something along the lines of (pseudocode - coding style,
-> macro use and naming may or may not be suitable):
->=20
->   target_heap_pages =3D MIN_HEAP_PAGES;
-> #ifdef GRUB_LUKS2_ARGON2_ENABLED
->   target_heap_pages +=3D GRUB_LUKS2_ARGON2_PAGES;
-> #endif
->=20
-> and then
->=20
->   if (target_heap_pages > (total_pages >> 2)
->     target_heap_pages =3D total_pages >> 2;
->=20
-> and then possibly
->=20
->   if (target_heap_pages > MAX_HEAP_PAGES)
->     target_heap_pages =3D MAX_HEAP_PAGES;
+On Fri, Mar 13, 2020 at 02:59:46PM +0100, Daniel Kiper wrote:
+> Patrick, please make Argon2 functionality enabled/disabled by the
+> ./configure. By default it have to be disabled. Additionally, please add
+> to the grub-dev.texi an explanation what is the impact of enabling Argon2.
 
-What do you think about the following algorithm:
+Is there any obvious way to conditionally build modules and libs into
+the kernel based on a feature flag? The only way I see it to be doable
+is by re-using groups as known by gentpl.py, so that I may do the
+following:
 
-  /* Aim to satisfy requirements posed by both GRUB and other modules.  */
-  target_pages =3D MIN_HEAP_PAGES;
-#ifdef GRUB_LUKS2_ARGON2_ENABLED
-  target_pages +=3D GRUB_LUKS2_ARGON2_PAGES;
-#endif
+# Makefile.util.def
 
-  total_pages =3D get_total_pages (filtered_memory_map, desc_size,
-				 filtered_memory_map_end);
+    library = {
+      name = libgrubkern.a;
+      cflags = '$(CFLAGS_GNULIB)';
+      cppflags = '$(CPPFLAGS_GNULIB) -I$(srcdir)/grub-core/lib/json';
+      argon2_cppflags = '$(CPPFLAGS_GNULIB) -I$(srcdir)/grub-core/lib/json -I$(srcdir)/grub-core/lib/argon2';
 
-  /* By default, request a quarter of the available memory.  */
-  required_pages =3D (total_pages >> 2);
-  /* But try to satisfy requirements set forth by modules.  */
-  required_pages =3D grub_max (required_pages, target_pages);
-  /* And clamp to MIN_HEAP_PAGES <=3D required_pages <=3D MAX_HEAP_PAGES.  =
-*/
-  required_pages =3D grub_max (required_pages, MIN_HEAP_PAGES);
-  required_pages =3D grub_min (required_pages, MAX_HEAP_PAGES);
+      common = util/misc.c;
+      common = grub-core/kern/command.c;
+      common = grub-core/kern/device.c;
+      ...
 
-In the general case where GRUB_LUKS2_ARGON2_ENABLED is not set, it will
-behave exactly the same as before: we request a quarter of available
-pages and clamp to MIN_HEAP_PAGES <=3D required_pages <=3D MAX_HEAP_PAGES.
-If GRUB_LUKS2_ARGON2_ENABLED is set, it will also behave that way,
-except for the case where `required_pages < target_pages`, where we just
-set `required_pages =3D target_pages`. As we're still doing the clamping,
-we will end up with at most MAX_HEAP_PAGES (1.6GB), which should be
-sufficient.
+      argon2 = grub-core/lib/argon2/argon2.c;
+      argon2 = grub-core/lib/argon2/core.c;
+      argon2 = grub-core/lib/argon2/ref.c;
+      argon2 = grub-core/lib/argon2/blake2/blake2b.c;
+    };
 
-I think this is the least invasive way this can be implemented with
-minimal risk: in the general case it is exactly the same as before.
+# grub-core/Makefile.core.def
+
+    module = {
+      name = argon2;
+      common = lib/argon2/argon2.c;
+      common = lib/argon2/core.c;
+      common = lib/argon2/ref.c;
+      common = lib/argon2/blake2/blake2b.c;
+      enable = argon2;
+    };
+
+    module = {
+      name = luks2;
+      common = disk/luks2.c;
+      common = lib/gnulib/base64.c;
+      cflags = '$(CFLAGS_POSIX) $(CFLAGS_GNULIB)';
+      cppflags = '$(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) -I$(srcdir)/lib/json';
+      argon2_cppflags = '$(CPPFLAGS_POSIX) $(CPPFLAGS_GNULIB) -I$(srcdir)/lib/json -I$(srcdir)/lib/argon2';
+    };
+
+I don't think that gentpl.py is currently able to act based on configure
+options, but only decides by build platforms. Please let me know I'm
+missing the bigger picture here, and if there's any module that already
+does that kind of stuff that'd be a great help.
 
 Patrick
 
---4SFOXa2GPu3tIq4H
+--0F1p//8PRICkK4MW
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl5uBmQACgkQVbJhu7ck
-PpSj3A//atQMnAt2CfiVBNdSW+fe9e+raxEGx7afgRZri/mtaphthABFYkmC9xqE
-G+tN4AOHW5kcm5sl5mJLyo9jhtnUcOdsD33qupLGMa4+z9GWEpbDFG8qkWL9VZZp
-qRzUNqOdb84Ew8EE6JPK1Ez4TMXhoAOZGp+7QuKl2org3m1ZmRFqvOdDx9gzDDbv
-LbPFyNrPM1s28644OM3ZLrTUUIYsIudTQtnZuvWwzXxSiPxMSHomKP56pMgFAlVN
-pgkCtm4ETdFKmspYvqg1tyEZjnuW55zCOllgkaYGZImersRrXe5c/X8I7rnV9HpK
-sw+kWgtkkUezEV2Pjz6fo4HIYnM0w+1N3ggr7ZUkX84EO8iRxS4/xLmvuGdJLQfE
-DAPQepFXIyGSdOheFTFBPj4jTvf94qKmWdRd1FbUNThXgTVNnrLUYQ32YRdVVUUA
-tfy6wjOkZ4VPen0v3n/au3qDO4QMqEdVuZYTTC8YyQb7ysoFwTOulgjuH3o3yv6a
-R9oOBd78X98xWRdOMUKALcqZkaUrX+dBdOs0BJu6VjDVvlzfrNd7VtnEtObcWE+y
-Hjtb/rojzrsF2W7F9UYk8uaA2bU26ftq57fIlNs7kCMRXn8tQTTdmAhSIfFqM2f1
-LcHcIDNdVwDMwm9CvQYeyM8XG8wxH540dALAqRqsyvN3qyY8UAQ=
-=DWTn
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl5uNR8ACgkQVbJhu7ck
+PpRWjQ/+PSsKV0hBQovKrM/iOnf4z2ug2UVXee9qbDLAxaHYK1DK11W4cLeTHGdq
+qTSMoFVM1Ij5Qi4xeSSp1tAPwOq8ivqB6XU4GmHRw3gzCrOL/8t6aa59EJDa5DEA
+5XtBYYjF80tZJufhcNxhG6WfzYwfB2T4Y11App5onfMHlNqr2w6oOUW6Kitb5sf+
+tTfp5D2e5eEYkVNxIbd3i7k3Rh4ugDf6ZQ1pTMast4PXldKdJblGlvm69/iYyui+
+fGY8iji+DCRr6lk3BrZ4LHfDhEWt0IxfepMgVoklgNQPVuULB4N28LPVYdnoaHJA
+sivsRMLJN6C386F3L/xao0QOgePibmEyPn9rcFIy8lG4v7ZFF+mdORTk9/iUUtCW
+4xcVzOZrFApNHWe8v++E8G4dun+LUMS5hPxDhxnTLsxobxt0bE1Y4VnoE5xK3B/k
+kDGshYWY0W+wDlrqEsxHODwpmAYoOVLXJeliGeBmgY1ym5sVNg9rJ5Ve1VdaWa86
+7Y3WHe5HaWyOr/QDZprTNzaKIhG1Eo+Z2G9xhSOZws4oj+cHuy8tEhVbO28mtItg
+mbmQFgLbA4KRuCX9Cwlw+u2MznlJ90o53WL27CuEPHpzLLPHY3ngTIPByfpfs3CT
+3UEZvSaCbZvARr+V8la6wquW6hi6nxTuE3jmBIxtMpHEjCblgyM=
+=pGK0
 -----END PGP SIGNATURE-----
 
---4SFOXa2GPu3tIq4H--
+--0F1p//8PRICkK4MW--
 
