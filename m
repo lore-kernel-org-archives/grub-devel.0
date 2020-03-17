@@ -1,41 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jE7IH-0004Zg-Ck
-	for mharc-grub-devel@gnu.org; Tue, 17 Mar 2020 04:09:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35176)
+	id 1jE9ik-0001tG-Hi
+	for mharc-grub-devel@gnu.org; Tue, 17 Mar 2020 06:45:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60945)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <GNUtoo@cyberdimension.org>) id 1jE7IE-0004VH-Ha
- for grub-devel@gnu.org; Tue, 17 Mar 2020 04:09:43 -0400
+ (envelope-from <leif@nuviainc.com>) id 1jE9ih-0001mq-27
+ for grub-devel@gnu.org; Tue, 17 Mar 2020 06:45:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <GNUtoo@cyberdimension.org>) id 1jE7ID-0005c9-Ew
- for grub-devel@gnu.org; Tue, 17 Mar 2020 04:09:42 -0400
-Received: from cyberdimension.org ([2001:910:1314:ffff::1]:53700
- helo=gnutoo.cyberdimension.org)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <GNUtoo@cyberdimension.org>)
- id 1jE7ID-0005Pa-4E
- for grub-devel@gnu.org; Tue, 17 Mar 2020 04:09:41 -0400
-Received: from gnutoo.cyberdimension.org (localhost [127.0.0.1])
- by cyberdimension.org (OpenSMTPD) with ESMTP id 76feade5;
- Tue, 17 Mar 2020 08:07:34 +0000 (UTC)
-Received: from primarylaptop.localdomain (localhost.localdomain [::1])
- by gnutoo.cyberdimension.org (OpenSMTPD) with ESMTP id 17b81573;
- Tue, 17 Mar 2020 08:07:34 +0000 (UTC)
-Date: Tue, 17 Mar 2020 09:10:02 +0100
-From: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-To: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <daniel.kiper@oracle.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCHv2][ 1/6] cryptodisk: luks: unify grub_cryptodisk_dev
- function names
-Message-ID: <20200317091002.58d716a1@primarylaptop.localdomain>
-In-Reply-To: <20200317075740.5430-1-GNUtoo@cyberdimension.org>
-References: <20200317075740.5430-1-GNUtoo@cyberdimension.org>
-X-Mailer: Claws Mail 3.17.5 (GTK+ 2.24.32; i686-pc-linux-gnu)
+ (envelope-from <leif@nuviainc.com>) id 1jE9if-00058w-Sk
+ for grub-devel@gnu.org; Tue, 17 Mar 2020 06:45:10 -0400
+Received: from mail-wr1-x442.google.com ([2a00:1450:4864:20::442]:43000)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <leif@nuviainc.com>) id 1jE9if-000509-D5
+ for grub-devel@gnu.org; Tue, 17 Mar 2020 06:45:09 -0400
+Received: by mail-wr1-x442.google.com with SMTP id v11so24991624wrm.9
+ for <grub-devel@gnu.org>; Tue, 17 Mar 2020 03:45:08 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=nuviainc-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:references:mime-version
+ :content-disposition:in-reply-to:user-agent;
+ bh=znyISUIfGV0vveS+gmA7Dz4xpDZV3Lvx/eTekjneauU=;
+ b=Xh5hr/PerLOiI6lImL91RBXk91UbFiTlm6K39HID/bp7FIAi6dYI8kOKoR4FsJcWeV
+ L2oU0ukTRCfBdgMiGsnozmCv7nC6BRE4rAFL9mK5u26Q5ZKVvBxAb4xAeP7si4Hk/tl4
+ 7GxOAtuRh8o9zs6sqtyJveWBXe3sU+7qUkWOROBJC9bgUyTw2S8O/srNB/hwBD4TGw2L
+ HLrkfYW3cHvi3SGR4/83wVsT8nMN4CHxipl1Z/Atmf82SxyQK/krQGFp4KkwrgJlcsRX
+ brE3w+WJEJnCtS44Ji7arxt8D18mxkJ+L/q6dwN192lnQXbkxQhvyh+essUU4lvXKp2+
+ WEnQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+ :mime-version:content-disposition:in-reply-to:user-agent;
+ bh=znyISUIfGV0vveS+gmA7Dz4xpDZV3Lvx/eTekjneauU=;
+ b=RmEsQR3O6sQT3S4Rxe2UA5tLKi7nJ2CYKfDJrUXNcuOxiEbkrJWpMygXZdwhYFg+Xm
+ RHEy2PRr4E93TAFCpjYDpPKQvwBuuJE8mmrweDLNFtM4pIeVsSD6y35IG8Dj/86zGdTO
+ yTWy6pBVYx+IV34bbEM3ADPJ07fcI+Qojo/SQ0/NlqtOWXN3CT8/BHj0MtjwX8ZxCmgl
+ 5gkmOIn23mGLZZXAf9Dgj4Azf316mB6ipsBRoS8EXnRnn5ZuL5NNk932CYjeKVW2BiF+
+ h8y+mRM2YeVhZNIpuu8uEFOmVr5cjQCPO8bZRQArH14IYdlbO4pxOcrYCXgxhzb3/iFf
+ rO6g==
+X-Gm-Message-State: ANhLgQ2Hg0sD+HecW8F1E0xdxgLGRoYpXKJi+92oJ+MRUiHorgzXZhXm
+ 42dH6SWu1IpBGN/JYlDtIo8qEg==
+X-Google-Smtp-Source: ADFU+vun7FJqjo7Rf3ySHwQPWFrK2WsxfGUsZ7T6Ta1iV7IO6hNa5ilIfcXo07Cf88Vgo3ceDRNafw==
+X-Received: by 2002:adf:fc82:: with SMTP id g2mr5649459wrr.117.1584441906910; 
+ Tue, 17 Mar 2020 03:45:06 -0700 (PDT)
+Received: from bivouac.eciton.net (bivouac.eciton.net.
+ [2a00:1098:0:86:1000:23:0:2])
+ by smtp.gmail.com with ESMTPSA id r28sm4185844wra.16.2020.03.17.03.45.06
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 17 Mar 2020 03:45:06 -0700 (PDT)
+Date: Tue, 17 Mar 2020 10:45:04 +0000
+From: Leif Lindholm <leif@nuviainc.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, agraf@csgraf.de,
+ pjones@redhat.com, mjg59@google.com, phcoder@gmail.com,
+ Milan Broz <gmazyland@gmail.com>
+Subject: Re: [PATCH v3 3/5] argon2: Import Argon2 from cryptsetup
+Message-ID: <20200317104504.GR23627@bivouac.eciton.net>
+References: <cover.1583866610.git.ps@pks.im>
+ <eadc4bcd89070ec5468a9224bbf5fdb708d3d269.1583866610.git.ps@pks.im>
+ <20200313131349.txdyacrwo4bexe4o@tomti.i.net-space.pl>
+ <20200316172106.qyfnfknrm4uiegtv@tomti.i.net-space.pl>
+ <20200316175230.GA4568@ncase>
+ <20200316200324.cdufx72f6icnurtu@tomti.i.net-space.pl>
+ <20200317055154.GA4784@ncase>
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="Sig_/tfJ7ZAJIZoUV=GEGZN3L+mA";
- protocol="application/pgp-signature"; micalg=pgp-sha256
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20200317055154.GA4784@ncase>
+User-Agent: Mutt/1.10.1 (2018-07-13)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
-X-Received-From: 2001:910:1314:ffff::1
+X-Received-From: 2a00:1450:4864:20::442
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -47,50 +80,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Mar 2020 08:09:43 -0000
+X-List-Received-Date: Tue, 17 Mar 2020 10:45:12 -0000
 
---Sig_/tfJ7ZAJIZoUV=GEGZN3L+mA
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+On Tue, Mar 17, 2020 at 06:51:54 +0100, Patrick Steinhardt wrote:
+> > > some open questions, and I'm not sure I feel comfortable with hitting
+> > > master so close to the pending release. Let me know if you feel
+> > > otherwise.
+> > 
+> > I have the same feeling. So, if it is not very critical for you to have
+> > this in 2.06 I would suggest to deffer development until the release.
+> > In the mean time I think we will be able to hammer out solutions for
+> > your open questions.
+> 
+> Not at all. I'm happy with LUKS2 support in the first place, and
+> initially one may just use a PBKDF2 keyslot. It's trivial enough to
+> migrate to Argon2 at a later point anyway. So let's defer it!
 
-I'm sorry to have taken so long.
+Yes, it would be nice if we could resolve the heap size issue in a
+permanent way for initial inclusion.
 
-I ended up being sidetracked with other functionalities I wanted to add
-as well along the way, which I'll probably address another time.
-
-I also forgot to use --compose for sending the patches.
-
-As for the changes between the V1 and this one, beside addressing the
-comments the main changes are that:
-- I've split the patch set between the generic part and the backend
-  specific part (like luks1).
-- I've renamed the GRUB_FILE_TYPE to match the fact that the file type
-  could also be used in geli if it's implemented there.
-- I've also added two tiny patches to unify function names as it makes
-  the code easier to read afterward.
-
-Denis.
-
---Sig_/tfJ7ZAJIZoUV=GEGZN3L+mA
-Content-Type: application/pgp-signature
-Content-Description: OpenPGP digital signature
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCAAdFiEEeC+d2+Nrp/PU3kkGX138wUF34mMFAl5whdoACgkQX138wUF3
-4mMhgg//Yd8QgDy9SVKnOc1Wpn/aZjaVs5q2Vi4Gi51W/OqhT0cXXxaNcCb+ubTT
-syUxU/ni4NHx0jDji8vM1S5eeSls/HMH5ABZfGspzj9WIyvdQVtswg9P1M5jzkz2
-g0ZY8Cy3v5GsKQGxasSyqNDzhiTkUS70SjjutuDgaH2PXJ1JKOXznOhM2td+bXSh
-VhEqg65tTEt1jGtFpfRFIhu2aj23j/FoyucYcQ96DB4oJPNQpINToXxicyAx9tqg
-QvFp3TzDl8w7tGwgxnnNocqEKPD+qol+xolhXTDhOHU7JLEahSB8OnuDZ5tfz9Wo
-bd+u10AIzjVXDbOKe23i+yFBaHR+PfUscJKLZImkfvmPJuGGYkZWQgpvfzumUXHx
-axNtlqHbWsxnYnPW91pd0kox1Yy/ZJg3x56UBcKbycsVvkfbSbGVs8yq/tARcIUk
-neu0xv37TOxq0+vn0fR4r9FSHCdCChSMB00Baqa0vq6vjPcmwRcPU4SgLwdRiwUx
-qDQlJ4GKDJV7+ZTeoCvjjyJs+qI56XRICY+cyNf2vfVhJE6+mf33nIGafFK/HrQY
-vkIXQID5yXwl6yUKT+JsUMLANaVNVJ64+DX68ZJS29wAxYoiCfhM2v8XjlskdL6i
-/7WniBALxFbUlCcopcQNMN2geyw/cs05+4aVSkM1dyG1isvR5SE=
-=r4lF
------END PGP SIGNATURE-----
-
---Sig_/tfJ7ZAJIZoUV=GEGZN3L+mA--
+/
+    Leif
 
