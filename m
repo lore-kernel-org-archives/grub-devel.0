@@ -1,84 +1,92 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jEXFw-000820-La
-	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2020 07:53:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56314)
- by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1jEXFt-0007zb-Uz
- for grub-devel@gnu.org; Wed, 18 Mar 2020 07:53:03 -0400
+	id 1jEb6D-0001B0-Gs
+	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2020 11:59:17 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49486)
+ by lists.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <simon.hardy@itdev.co.uk>) id 1jEb6A-00017K-LQ
+ for grub-devel@gnu.org; Wed, 18 Mar 2020 11:59:15 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1jEXFs-0003kp-FW
- for grub-devel@gnu.org; Wed, 18 Mar 2020 07:53:01 -0400
-Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:59715)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1jEXFr-0003V3-Vs
- for grub-devel@gnu.org; Wed, 18 Mar 2020 07:53:00 -0400
-Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id 9E5C1481;
- Wed, 18 Mar 2020 07:52:56 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute3.internal (MEProxy); Wed, 18 Mar 2020 07:52:57 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm3; bh=oOUS7x+LcbjiR8Ulb0qZTJgT+rR
- /ybJqsQe0NlBvmi0=; b=A1NrxAtxAz2zifLqyuPQCPo6W2u6YVy9MBcUVhZMJG1
- SEgpofJRf8imnAtwsc3o+vF/jGlv7U72nYR0sVfTbbzJ5fOEKJZvMXJZ7rVqpwqh
- rSlILfMgjMZq4aNb4kA60gglkRS5R47YyqMVwt5GhEgKzhlVd7U7nU0GxgixFStb
- 8MbF/sOA3+VpeI+GdCs0bBDxZDlGpYpAllz4rPL+2wKVofZDF6tSdaW2hiFJQSJn
- lYxN1w+sKNqLLJzCliW3ItEPwJTjkR787IO4ktzpYhMe4wB+QdzVUYQZ1bCJY2rE
- 2PbU17RtgRBsXK9UtLo5bEWn/GOuo8ZgfKBUcDGHNxw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=oOUS7x
- +LcbjiR8Ulb0qZTJgT+rR/ybJqsQe0NlBvmi0=; b=uC4VGd8FHmf8MfzU75+w2T
- AF9O1nL7z2+FEJwIEObUrI0404R+yJWUOv+z4teSFcUthOMcCEPySsvox3ivQhcC
- 7nXA//meQZR3f4ZBcKaXgvbIC4lemJaie+0cTr24ttFEftljeF1CoNJTWi4TAFAC
- wKv0GCPa+vfxUL+r6ZGg9MfdjthkVRw8jpQrF4jj32aAGqejOIu8xeE4Xd5vPKVV
- mjSL7utXQSVSF3A40SPktg0ee6CCMcOu1SQ3g1AJniZsuqe+9EB4JmT+OLmW911t
- oKSfMqAvfqNFWMsPWnam4laCmJFAIX84jYbe4HuU1QtbCK8rcIYFZZbUrcdR1IJQ
- ==
-X-ME-Sender: <xms:lwtyXmZiSfeoh1_J4BA1rfuOElMmWDpp2iw8rdXUOzJVSiDfhT2wQw>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedugedrudefjedgfedvucetufdoteggodetrfdotf
- fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
- uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
- tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucffohhmrghinhepgh
- hithhhuhgsrdgtohhmpdgtrhgvrghtihhvvggtohhmmhhonhhsrdhorhhgpdgrphgrtghh
- vgdrohhrghenucfkphepjeekrdehhedrudeikedrfeelnecuvehluhhsthgvrhfuihiivg
- eptdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:lwtyXq_GXJXGqtzojgHp2fUwQnGm8KhKD09f3SZ-oo92LX6CMnC5DA>
- <xmx:lwtyXgNp4CQthW1nR_3mJam8cKyy3PENPYqmj1fBDJb9auqGwKZXdQ>
- <xmx:lwtyXvE5qOVLfzxgGtT3Jpcjh2lE-Ba0TBdxHaFXf3Cp0bwbuGqqww>
- <xmx:mAtyXgsxDGkeEBgpNpbt8WdqaVTbbTUWyKZfiqI3n9vg3o3qp-aKKg>
-Received: from vm-mail (x4e37a827.dyn.telefonica.de [78.55.168.39])
- by mail.messagingengine.com (Postfix) with ESMTPA id 91100328005E;
- Wed, 18 Mar 2020 07:52:54 -0400 (EDT)
-Received: from localhost (ncase [10.192.0.11])
- by vm-mail (OpenSMTPD) with ESMTPSA id beb3ec5e
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Wed, 18 Mar 2020 11:52:49 +0000 (UTC)
-Date: Wed, 18 Mar 2020 12:52:56 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Leif Lindholm <leif@nuviainc.com>, agraf@csgraf.de,
- pjones@redhat.com, mjg59@google.com, phcoder@gmail.com,
- Milan Broz <gmazyland@gmail.com>
-Subject: Re: [PATCH v3 3/5] argon2: Import Argon2 from cryptsetup
-Message-ID: <20200318115256.GA5054@ncase>
-References: <cover.1583866610.git.ps@pks.im>
- <eadc4bcd89070ec5468a9224bbf5fdb708d3d269.1583866610.git.ps@pks.im>
- <20200313131349.txdyacrwo4bexe4o@tomti.i.net-space.pl>
- <20200316172106.qyfnfknrm4uiegtv@tomti.i.net-space.pl>
- <20200316195702.GB22934@char.us.oracle.com>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="jI8keyz6grp/JLjh"
+ (envelope-from <simon.hardy@itdev.co.uk>) id 1jEb69-0004r7-1o
+ for grub-devel@gnu.org; Wed, 18 Mar 2020 11:59:14 -0400
+Received: from mail-eopbgr30080.outbound.protection.outlook.com
+ ([40.107.3.80]:47075 helo=EUR03-AM5-obe.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <simon.hardy@itdev.co.uk>)
+ id 1jEb68-0004XU-MA
+ for grub-devel@gnu.org; Wed, 18 Mar 2020 11:59:12 -0400
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=j7S4BJXKgg4eq0gZ28zwWseVf0fCOQHvprGlEp7JDbox9B1Ouit6D/wRVBuneo9twY3B46YokDIKw/8+ZhOxOWT/S3HWiXKXbu+KBa+lgaytanMzIrvriEccqKPPutmPNfL8m18EwZvO++SMytoMphZcOcDDN4cYdkM6qAvKwEKYn12O3EZjwMjRkLrT25a916I1ozKqz7j8AwT+6ybDYO2BN5i2RNZgWVQNNns3a9tTJx/ztbACZ1hX2MZzSPKv4zhem2IHPDWpyZHGk0PoTXvTpBxScw2m8olJOmqRjX9wYThEFSgcB+wCo9CQDOY1vbnOYFDMJqG+dcczzpgCLA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3yVOe+JgXQhvwqY3SAZYE6BvFVyfRvn/pNfXEl4T6ZE=;
+ b=FlLo4opKErowcMPWMXjT2SpDLZw51KGP/ufc7eImb96kZtDlCGFoG2lf3Z1HqeGqz2Qtbd/qUXiifmPkUot9w4+wJ7La53mAsiK6yKD3SiNOyPq5/WHpuTE3+XQSJXIC1jr2HJh60bmhY4mOI8NsVs5h3E8uZ5r9p+yQb7F3iCQ2e2XmtH0Jdle2WxqrskZfo4MM9HoUuxqRFR4qKH8okgjH87Vts+LS+JiRcSGHC6CWmwg/t0h0S3RtyaLWQ8Px9Abr7cpsefPbJXdknmMtscVy8R+hoLbJ9crXw7AdKLu0TvGnUO9IkurbF2wvzAO+u3pUs5RgMubW1dej9o8PSw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=itdev.co.uk; dmarc=pass action=none header.from=itdev.co.uk;
+ dkim=pass header.d=itdev.co.uk; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=itdevltd.onmicrosoft.com; s=selector2-itdevltd-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3yVOe+JgXQhvwqY3SAZYE6BvFVyfRvn/pNfXEl4T6ZE=;
+ b=WKJT+oTCqUvz7LQ2zoYWzb/b3laL/sTMEBqIdvobMo+qYF/ZQjdVV7qxCeTeZiyKcEZNmSani5PnSqTFtaZ6CeVQsN+vRxn+K00mC3q/fCMGuEDMB/lEofQPOM1vioUH8SxcBHyU2As3WTVp0uvbfhjg0p+gCLq12CB+J4J3M9g=
+Authentication-Results: spf=none (sender IP is )
+ smtp.mailfrom=simon.hardy@itdev.co.uk; 
+Received: from DB8PR08MB5257.eurprd08.prod.outlook.com (10.255.18.14) by
+ DB8PR08MB4940.eurprd08.prod.outlook.com (10.255.18.138) with Microsoft SMTP
+ Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.2835.18; Wed, 18 Mar 2020 15:59:09 +0000
+Received: from DB8PR08MB5257.eurprd08.prod.outlook.com
+ ([fe80::ccae:4f34:1ab9:946e]) by DB8PR08MB5257.eurprd08.prod.outlook.com
+ ([fe80::ccae:4f34:1ab9:946e%6]) with mapi id 15.20.2814.021; Wed, 18 Mar 2020
+ 15:59:09 +0000
+Date: Wed, 18 Mar 2020 15:59:07 +0000
+From: Simon Hardy <simon.hardy@itdev.co.uk>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Verifier running out of memory on ieee1275/powerpc64
+Message-ID: <20200318155906.GC2186@itdev.co.uk>
+References: <a09d69a2-8e3d-54ba-394e-4c7090ce2df3@linux.ibm.com>
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20200316195702.GB22934@char.us.oracle.com>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 64.147.123.21
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <a09d69a2-8e3d-54ba-394e-4c7090ce2df3@linux.ibm.com>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-ClientProxiedBy: LNXP265CA0073.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:76::13) To DB8PR08MB5257.eurprd08.prod.outlook.com
+ (2603:10a6:10:e8::14)
+MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
+Received: from itdev.co.uk (82.24.20.222) by
+ LNXP265CA0073.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:76::13) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.2835.18 via Frontend Transport; Wed, 18 Mar 2020 15:59:09 +0000
+X-Originating-IP: [82.24.20.222]
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id: 69a42ca4-a9b0-4929-e1ac-08d7cb554b60
+X-MS-TrafficTypeDiagnostic: DB8PR08MB4940:
+X-Microsoft-Antispam-PRVS: <DB8PR08MB4940D89816DFE4BDDF2BED22BCF70@DB8PR08MB4940.eurprd08.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:8882;
+X-Forefront-PRVS: 03468CBA43
+X-Forefront-Antispam-Report: SFV:NSPM;
+ SFS:(10009020)(136003)(376002)(366004)(396003)(346002)(39830400003)(199004)(2616005)(6916009)(36756003)(956004)(2906002)(1076003)(316002)(44832011)(7696005)(8936002)(81166006)(8676002)(86362001)(81156014)(5660300002)(186003)(55016002)(16526019)(26005)(52116002)(33656002)(66556008)(66476007)(508600001)(66946007);
+ DIR:OUT; SFP:1101; SCL:1; SRVR:DB8PR08MB4940;
+ H:DB8PR08MB5257.eurprd08.prod.outlook.com; FPR:; SPF:None; LANG:en;
+ PTR:InfoNoRecords; A:1; 
+Received-SPF: None (protection.outlook.com: itdev.co.uk does not designate
+ permitted sender hosts)
+X-MS-Exchange-SenderADCheck: 1
+X-Microsoft-Antispam: BCL:0;
+X-Microsoft-Antispam-Message-Info: 7YztTWlROnidy4gBh/ItLY3BzmfUmMv3xU9ZwG8YRd6X6pEZ/3Puc8TZuoehTBahaXxioqiglXwwRKZxCZLgXQk/ASRPaLu1YbdxxCmZw6QubiXPpJWDFNvaiwNbq/0i0gAQRkGD+6SPtzAKoM8eLXvAr8NBT6NGjQLd8opL2/WSGVJpfCMFJJdK3TMpzvZQ3I7ocqg9J46dEj0jsatHMuRBku5eGX14hwlE8H+XnJHjDAqdLz95LvnUhJ0ZxuhLo2pWSu1TGroUJlvdwR0P+057d/hzUOXka2TyxYPZyzUNlXo01CjbAHiq9zhpn6wi1WflnaNNQv5giyLtKpkOcDUqO92o6wl74vhG2icoiZg2Za5OQxPkFNpmgD5lXXr9qk113fhUsJG2xkCTVPlEmVbV956aH0W8BgJ/jM70pEkfl4uDdt/3aGZwVudqEZNG
+X-MS-Exchange-AntiSpam-MessageData: xGJGOuepJCCdNs9Au4orX/1K1IvUIvXgx3ejGdPhFKB9IWZiChyAaoVMhTmwB290px43dv+hUuQDChMJpaq/+gp+V/QTmwmSoKr2g81e/uvodxUDCpkI7/ZqMsU/SjRdGdSAi7xGyWX/W7ooubKI7A==
+X-OriginatorOrg: itdev.co.uk
+X-MS-Exchange-CrossTenant-Network-Message-Id: 69a42ca4-a9b0-4929-e1ac-08d7cb554b60
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Mar 2020 15:59:09.5242 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 2d2930c4-2251-45b4-ad79-3582c5f41740
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: voFjcfVFNxK7qKPZToxtpr7InQdnnhdcefHLJ+nCs0+K4ou7LFoDjI9qkhTtjOAREdSvW5ZOawR2tkXFdR560A==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR08MB4940
+X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
+X-Received-From: 40.107.3.80
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -90,122 +98,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Mar 2020 11:53:03 -0000
+X-List-Received-Date: Wed, 18 Mar 2020 15:59:16 -0000
 
+The 2020/03/17 13:15, Stefan Berger wrote:
+> =C2=A0I trying to add (v)TPM support for the ieee1275/powerpc64 platform =
+to grub.
+> The issue I have been running into is that the verifier runs out of memor=
+y.
+> At that point it has loaded the (~ 32MB) Linux kernel and now the verifie=
+r
+> is invoked to load the file. Unfortunately it cannot load the file since =
+it
+> doesn't have enough memory to grub_malloc. I have played with increasing
+> heap size(es) but it still doesn't work. The kernel and initramfs files o=
+n
+> ppc64 can be rather big, thus we do not a lot of memory. The rescue
+> initramfs here is for example 78MB, a regular initramfs from Fedora 31 is
+> ~34MB. The kernel sizes on my system are 32MB, though a colleague was usi=
+ng
+> an unstripped kernel of 127MB, so lots of (unfragmented) memory needs to =
+be
+> available to run verifiers.
 
---jI8keyz6grp/JLjh
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+The verifiers framework has a flag, GRUB_VERIFY_FLAGS_SINGLE_CHUNK, that is
+used by the platform-independent TPM module. This could be deferred to the
+platform-specific TPM file (see point 3 below). With this flag unset for yo=
+ur
+platform, you could verify the files in small chunks. This requires three
+further elements:=20
 
-On Mon, Mar 16, 2020 at 03:57:02PM -0400, Konrad Rzeszutek Wilk wrote:
-> On Mon, Mar 16, 2020 at 06:21:06PM +0100, Daniel Kiper wrote:
-> > On Fri, Mar 13, 2020 at 02:13:49PM +0100, Daniel Kiper wrote:
-> > > On Tue, Mar 10, 2020 at 07:58:30PM +0100, Patrick Steinhardt wrote:
-> > > > In order to support the Argon2 key derival function for LUKS2, we
-> > > > obviously need to implement Argon2. It doesn't make a lot of sense =
-to
-> > > > hand-code any crypto, which is why this commit instead imports Argo=
-n2
-> > > > from the cryptsetup project. This commit thus imports the code from=
- the
-> > > > official reference implementation located at [1]. The code is licen=
-sed
-> > > > under CC0 1.0 Universal/Apache 2.0. Given that both LGPLv2.1+ and A=
-pache
-> > > > 2.0 are compatible with GPLv3, it should be fine to import that cod=
-e.
-> > > >
-> > > > The code is imported from commit 62358ba (Merge pull request #270 f=
-rom
-> > > > bitmark-property-system/master, 2019-05-20). To make it work for GR=
-UB,
-> > > > several adjustments were required that have beed documented in
-> > > > "grub-dev.texi".
-> > > >
-> > > > [1]: https://github.com/P-H-C/phc-winner-argon2
-> > > >
-> > > > Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> > >
-> > > [...]
-> > >
-> > > > diff --git a/grub-core/lib/argon2/argon2.c b/grub-core/lib/argon2/a=
-rgon2.c
-> > > > new file mode 100644
-> > > > index 000000000..c77f7f6ff
-> > > > --- /dev/null
-> > > > +++ b/grub-core/lib/argon2/argon2.c
-> > > > @@ -0,0 +1,232 @@
-> > > > +/*
-> > > > + * Argon2 reference source code package - reference C implementati=
-ons
-> > > > + *
-> > > > + * Copyright 2015
-> > > > + * Daniel Dinu, Dmitry Khovratovich, Jean-Philippe Aumasson, and S=
-amuel Neves
-> > > > + *
-> > > > + * You may use this work under the terms of a Creative Commons CC0=
- 1.0
-> > > > + * License/Waiver or the Apache Public License 2.0, at your option=
-=2E The terms of
-> > > > + * these licenses can be found at:
-> > > > + *
-> > > > + * - CC0 1.0 Universal : http://creativecommons.org/publicdomain/z=
-ero/1.0
-> > > > + * - Apache 2.0        : http://www.apache.org/licenses/LICENSE-2.0
-> > > > + *
-> > > > + * You should have received a copy of both of these licenses along=
- with this
-> > > > + * software. If not, they may be obtained at the above URLs.
-> > > > + */
-> > > > +
-> > > > +#include <grub/dl.h>
-> > > > +
-> > > > +#include "argon2.h"
-> > > > +#include "core.h"
-> > > > +
-> > > > +GRUB_MOD_LICENSE ("GPLv3");
-> > >
-> > > I think we should change that if the license above is different.
-> > > Anyway, I am trying to get in touch with FSF license team. I have not
-> > > got a reply yet... I will see what is possible in my company...
-> >=20
-> > Got an unofficial reply that we cannot remove current license from the
-> > Argon2 reference source code package. However, we can add GPLv3 header
-> > after current license header. Hence, I would suggest heading in that
-> > direction. Still waiting for final confirmation. Sadly usual turn around
-> > is about two weeks...
->=20
-> Sorry for asking this so late- but has anybody tried contacting the autho=
-rs
-> (Daniel Dinu, Dmitry Khovratovich, Jean-Philippe Aumasson, and Samuel Nev=
-es) and
-> asking if they would be willing to post their code under GPL-v3?
+1. You will need to implement the chunk-by-chunk behaviour in
+verifiers.c, it doesn't exist yet.
 
-Honestly I didn't even consider this, but you've certainly got a point.
-I will try and reach out to them later this week.
+2. You will need to add functionality to calculate a hash from chunks, or
+require that the crypto module is built into the core.
 
-Patrick
+3. The firmware interface needs to support HashLogExtend with a user suppli=
+ed
+hash instead of a memory buffer. For example the PC Conventional BIOS API h=
+as
+this, but the UEFI API does not.
 
---jI8keyz6grp/JLjh
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl5yC5UACgkQVbJhu7ck
-PpSmuA//Y+Zdqv6fyl6ifvGroHdhVnMxoHdX2wIbJswEC0ru5UT/V6tGRUP0AuQ3
-BUk+6Db6dELAVVatxOovcOOC6zeaQHkDcpCzumsGwYMu8fcnnzJ5D2DzvzROYA4Q
-ATgIHPdV2KrtrO0adNoKl0UH8lmcvRylaQ5xtYAKwYOC3ALlkzaTIfXW2toLz9EH
-/jm1swkZf4P6v4D8eGO+KTJRahMR2ijIqiVlw56v46JfAF4W31rPZmDSQtBQOgBO
-6KVrqRcGMu28bCfoaf6BT38YZeA2LvBbMSlCYkTTvKQ5GnjYXZkn+JJ4wXZGGMbf
-xnjjY+Lnhd5FgrprJdNd+XYZBSmn22TN3hn3SqNAUry8ZFtSzBNxNJfvuSGku5tC
-eIWdz76M7/H4A+VHUcPrbgAAJBo8i0mseo/1LtdNkJCeVfgeJ/mWsm5QMroU9GeG
-DpIlQMS/kUlvoI/Hp4MbiYWIHtUvEf7EjF7fbOUMNtNH/WDJOTVKHuUXulDzncYx
-agjVFgMhzRc2mWQgL8UedCVKks7LJvxr2cXaE+mt2i3sywKZN3Jg9ueqIGzatCmf
-nrW34BhTFSxZlUTL/6yYaxvG20sCidykLUWEEtHq1KUgslbJQKdU6xIqMNYQBCUt
-RFeev6DR3u3JxBfyvvFenLoFZGaIt/bW4e+aZv7yGKXRbatq3Wo=
-=pqJj
------END PGP SIGNATURE-----
-
---jI8keyz6grp/JLjh--
 
