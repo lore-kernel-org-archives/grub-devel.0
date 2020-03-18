@@ -1,92 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jEb6D-0001B0-Gs
-	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2020 11:59:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49486)
+	id 1jEeQy-0000gu-Ue
+	for mharc-grub-devel@gnu.org; Wed, 18 Mar 2020 15:32:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33045)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <simon.hardy@itdev.co.uk>) id 1jEb6A-00017K-LQ
- for grub-devel@gnu.org; Wed, 18 Mar 2020 11:59:15 -0400
+ (envelope-from <stefanb@linux.ibm.com>) id 1jEeQv-0000gn-Ax
+ for grub-devel@gnu.org; Wed, 18 Mar 2020 15:32:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <simon.hardy@itdev.co.uk>) id 1jEb69-0004r7-1o
- for grub-devel@gnu.org; Wed, 18 Mar 2020 11:59:14 -0400
-Received: from mail-eopbgr30080.outbound.protection.outlook.com
- ([40.107.3.80]:47075 helo=EUR03-AM5-obe.outbound.protection.outlook.com)
+ (envelope-from <stefanb@linux.ibm.com>) id 1jEeQt-0000um-LC
+ for grub-devel@gnu.org; Wed, 18 Mar 2020 15:32:53 -0400
+Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]:36062
+ helo=mx0a-001b2d01.pphosted.com)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <simon.hardy@itdev.co.uk>)
- id 1jEb68-0004XU-MA
- for grub-devel@gnu.org; Wed, 18 Mar 2020 11:59:12 -0400
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=j7S4BJXKgg4eq0gZ28zwWseVf0fCOQHvprGlEp7JDbox9B1Ouit6D/wRVBuneo9twY3B46YokDIKw/8+ZhOxOWT/S3HWiXKXbu+KBa+lgaytanMzIrvriEccqKPPutmPNfL8m18EwZvO++SMytoMphZcOcDDN4cYdkM6qAvKwEKYn12O3EZjwMjRkLrT25a916I1ozKqz7j8AwT+6ybDYO2BN5i2RNZgWVQNNns3a9tTJx/ztbACZ1hX2MZzSPKv4zhem2IHPDWpyZHGk0PoTXvTpBxScw2m8olJOmqRjX9wYThEFSgcB+wCo9CQDOY1vbnOYFDMJqG+dcczzpgCLA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3yVOe+JgXQhvwqY3SAZYE6BvFVyfRvn/pNfXEl4T6ZE=;
- b=FlLo4opKErowcMPWMXjT2SpDLZw51KGP/ufc7eImb96kZtDlCGFoG2lf3Z1HqeGqz2Qtbd/qUXiifmPkUot9w4+wJ7La53mAsiK6yKD3SiNOyPq5/WHpuTE3+XQSJXIC1jr2HJh60bmhY4mOI8NsVs5h3E8uZ5r9p+yQb7F3iCQ2e2XmtH0Jdle2WxqrskZfo4MM9HoUuxqRFR4qKH8okgjH87Vts+LS+JiRcSGHC6CWmwg/t0h0S3RtyaLWQ8Px9Abr7cpsefPbJXdknmMtscVy8R+hoLbJ9crXw7AdKLu0TvGnUO9IkurbF2wvzAO+u3pUs5RgMubW1dej9o8PSw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=itdev.co.uk; dmarc=pass action=none header.from=itdev.co.uk;
- dkim=pass header.d=itdev.co.uk; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=itdevltd.onmicrosoft.com; s=selector2-itdevltd-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3yVOe+JgXQhvwqY3SAZYE6BvFVyfRvn/pNfXEl4T6ZE=;
- b=WKJT+oTCqUvz7LQ2zoYWzb/b3laL/sTMEBqIdvobMo+qYF/ZQjdVV7qxCeTeZiyKcEZNmSani5PnSqTFtaZ6CeVQsN+vRxn+K00mC3q/fCMGuEDMB/lEofQPOM1vioUH8SxcBHyU2As3WTVp0uvbfhjg0p+gCLq12CB+J4J3M9g=
-Authentication-Results: spf=none (sender IP is )
- smtp.mailfrom=simon.hardy@itdev.co.uk; 
-Received: from DB8PR08MB5257.eurprd08.prod.outlook.com (10.255.18.14) by
- DB8PR08MB4940.eurprd08.prod.outlook.com (10.255.18.138) with Microsoft SMTP
- Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2835.18; Wed, 18 Mar 2020 15:59:09 +0000
-Received: from DB8PR08MB5257.eurprd08.prod.outlook.com
- ([fe80::ccae:4f34:1ab9:946e]) by DB8PR08MB5257.eurprd08.prod.outlook.com
- ([fe80::ccae:4f34:1ab9:946e%6]) with mapi id 15.20.2814.021; Wed, 18 Mar 2020
- 15:59:09 +0000
-Date: Wed, 18 Mar 2020 15:59:07 +0000
-From: Simon Hardy <simon.hardy@itdev.co.uk>
-To: The development of GNU GRUB <grub-devel@gnu.org>
+ (Exim 4.71) (envelope-from <stefanb@linux.ibm.com>)
+ id 1jEeQt-0000tD-G2
+ for grub-devel@gnu.org; Wed, 18 Mar 2020 15:32:51 -0400
+Received: from pps.filterd (m0098421.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
+ 02IJVam1009493; Wed, 18 Mar 2020 15:32:49 -0400
+Received: from ppma01wdc.us.ibm.com (fd.55.37a9.ip4.static.sl-reverse.com
+ [169.55.85.253])
+ by mx0a-001b2d01.pphosted.com with ESMTP id 2yu7d9y0na-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Wed, 18 Mar 2020 15:32:49 -0400
+Received: from pps.filterd (ppma01wdc.us.ibm.com [127.0.0.1])
+ by ppma01wdc.us.ibm.com (8.16.0.27/8.16.0.27) with SMTP id 02IJV5Vu032246;
+ Wed, 18 Mar 2020 19:32:48 GMT
+Received: from b03cxnp07028.gho.boulder.ibm.com
+ (b03cxnp07028.gho.boulder.ibm.com [9.17.130.15])
+ by ppma01wdc.us.ibm.com with ESMTP id 2yrpw6juyu-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Wed, 18 Mar 2020 19:32:48 +0000
+Received: from b03ledav005.gho.boulder.ibm.com
+ (b03ledav005.gho.boulder.ibm.com [9.17.130.236])
+ by b03cxnp07028.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 02IJWlxX19595726
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Wed, 18 Mar 2020 19:32:48 GMT
+Received: from b03ledav005.gho.boulder.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id DF34CBE056;
+ Wed, 18 Mar 2020 19:32:47 +0000 (GMT)
+Received: from b03ledav005.gho.boulder.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 9AC19BE053;
+ Wed, 18 Mar 2020 19:32:47 +0000 (GMT)
+Received: from sbct-3.pok.ibm.com (unknown [9.47.158.153])
+ by b03ledav005.gho.boulder.ibm.com (Postfix) with ESMTP;
+ Wed, 18 Mar 2020 19:32:47 +0000 (GMT)
 Subject: Re: Verifier running out of memory on ieee1275/powerpc64
-Message-ID: <20200318155906.GC2186@itdev.co.uk>
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Simon Hardy <simon.hardy@itdev.co.uk>
 References: <a09d69a2-8e3d-54ba-394e-4c7090ce2df3@linux.ibm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <a09d69a2-8e3d-54ba-394e-4c7090ce2df3@linux.ibm.com>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-ClientProxiedBy: LNXP265CA0073.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:76::13) To DB8PR08MB5257.eurprd08.prod.outlook.com
- (2603:10a6:10:e8::14)
+ <20200318155906.GC2186@itdev.co.uk>
+From: Stefan Berger <stefanb@linux.ibm.com>
+Message-ID: <7ba9fa0c-75ad-e3c7-77ab-08b983ccae30@linux.ibm.com>
+Date: Wed, 18 Mar 2020 15:32:47 -0400
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.4.1
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from itdev.co.uk (82.24.20.222) by
- LNXP265CA0073.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:76::13) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2835.18 via Frontend Transport; Wed, 18 Mar 2020 15:59:09 +0000
-X-Originating-IP: [82.24.20.222]
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 69a42ca4-a9b0-4929-e1ac-08d7cb554b60
-X-MS-TrafficTypeDiagnostic: DB8PR08MB4940:
-X-Microsoft-Antispam-PRVS: <DB8PR08MB4940D89816DFE4BDDF2BED22BCF70@DB8PR08MB4940.eurprd08.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:8882;
-X-Forefront-PRVS: 03468CBA43
-X-Forefront-Antispam-Report: SFV:NSPM;
- SFS:(10009020)(136003)(376002)(366004)(396003)(346002)(39830400003)(199004)(2616005)(6916009)(36756003)(956004)(2906002)(1076003)(316002)(44832011)(7696005)(8936002)(81166006)(8676002)(86362001)(81156014)(5660300002)(186003)(55016002)(16526019)(26005)(52116002)(33656002)(66556008)(66476007)(508600001)(66946007);
- DIR:OUT; SFP:1101; SCL:1; SRVR:DB8PR08MB4940;
- H:DB8PR08MB5257.eurprd08.prod.outlook.com; FPR:; SPF:None; LANG:en;
- PTR:InfoNoRecords; A:1; 
-Received-SPF: None (protection.outlook.com: itdev.co.uk does not designate
- permitted sender hosts)
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 7YztTWlROnidy4gBh/ItLY3BzmfUmMv3xU9ZwG8YRd6X6pEZ/3Puc8TZuoehTBahaXxioqiglXwwRKZxCZLgXQk/ASRPaLu1YbdxxCmZw6QubiXPpJWDFNvaiwNbq/0i0gAQRkGD+6SPtzAKoM8eLXvAr8NBT6NGjQLd8opL2/WSGVJpfCMFJJdK3TMpzvZQ3I7ocqg9J46dEj0jsatHMuRBku5eGX14hwlE8H+XnJHjDAqdLz95LvnUhJ0ZxuhLo2pWSu1TGroUJlvdwR0P+057d/hzUOXka2TyxYPZyzUNlXo01CjbAHiq9zhpn6wi1WflnaNNQv5giyLtKpkOcDUqO92o6wl74vhG2icoiZg2Za5OQxPkFNpmgD5lXXr9qk113fhUsJG2xkCTVPlEmVbV956aH0W8BgJ/jM70pEkfl4uDdt/3aGZwVudqEZNG
-X-MS-Exchange-AntiSpam-MessageData: xGJGOuepJCCdNs9Au4orX/1K1IvUIvXgx3ejGdPhFKB9IWZiChyAaoVMhTmwB290px43dv+hUuQDChMJpaq/+gp+V/QTmwmSoKr2g81e/uvodxUDCpkI7/ZqMsU/SjRdGdSAi7xGyWX/W7ooubKI7A==
-X-OriginatorOrg: itdev.co.uk
-X-MS-Exchange-CrossTenant-Network-Message-Id: 69a42ca4-a9b0-4929-e1ac-08d7cb554b60
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Mar 2020 15:59:09.5242 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 2d2930c4-2251-45b4-ad79-3582c5f41740
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: voFjcfVFNxK7qKPZToxtpr7InQdnnhdcefHLJ+nCs0+K4ou7LFoDjI9qkhTtjOAREdSvW5ZOawR2tkXFdR560A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB8PR08MB4940
-X-detected-operating-system: by eggs.gnu.org: Windows 7 or 8 [fuzzy]
-X-Received-From: 40.107.3.80
+In-Reply-To: <20200318155906.GC2186@itdev.co.uk>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+X-TM-AS-GCONF: 00
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.138, 18.0.645
+ definitions=2020-03-18_07:2020-03-18,
+ 2020-03-18 signatures=0
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 bulkscore=0
+ mlxscore=0 suspectscore=0 clxscore=1015 priorityscore=1501 impostorscore=0
+ adultscore=0 spamscore=0 phishscore=0 mlxlogscore=999 lowpriorityscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2003020000
+ definitions=main-2003180085
+Content-Transfer-Encoding: quoted-printable
+X-MIME-Autoconverted: from 8bit to quoted-printable by
+ mx0a-001b2d01.pphosted.com id 02IJVam1009493
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic]
+X-Received-From: 148.163.158.5
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -98,45 +85,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Mar 2020 15:59:16 -0000
+X-List-Received-Date: Wed, 18 Mar 2020 19:32:55 -0000
 
-The 2020/03/17 13:15, Stefan Berger wrote:
-> =C2=A0I trying to add (v)TPM support for the ieee1275/powerpc64 platform =
-to grub.
-> The issue I have been running into is that the verifier runs out of memor=
-y.
-> At that point it has loaded the (~ 32MB) Linux kernel and now the verifie=
-r
-> is invoked to load the file. Unfortunately it cannot load the file since =
-it
-> doesn't have enough memory to grub_malloc. I have played with increasing
-> heap size(es) but it still doesn't work. The kernel and initramfs files o=
-n
-> ppc64 can be rather big, thus we do not a lot of memory. The rescue
-> initramfs here is for example 78MB, a regular initramfs from Fedora 31 is
-> ~34MB. The kernel sizes on my system are 32MB, though a colleague was usi=
+On 3/18/20 11:59 AM, Simon Hardy wrote:
+> The 2020/03/17 13:15, Stefan Berger wrote:
+>>  =C2=A0I trying to add (v)TPM support for the ieee1275/powerpc64 platf=
+orm to grub.
+>> The issue I have been running into is that the verifier runs out of me=
+mory.
+>> At that point it has loaded the (~ 32MB) Linux kernel and now the veri=
+fier
+>> is invoked to load the file. Unfortunately it cannot load the file sin=
+ce it
+>> doesn't have enough memory to grub_malloc. I have played with increasi=
 ng
-> an unstripped kernel of 127MB, so lots of (unfragmented) memory needs to =
-be
-> available to run verifiers.
+>> heap size(es) but it still doesn't work. The kernel and initramfs file=
+s on
+>> ppc64 can be rather big, thus we do not a lot of memory. The rescue
+>> initramfs here is for example 78MB, a regular initramfs from Fedora 31=
+ is
+>> ~34MB. The kernel sizes on my system are 32MB, though a colleague was =
+using
+>> an unstripped kernel of 127MB, so lots of (unfragmented) memory needs =
+to be
+>> available to run verifiers.
+> The verifiers framework has a flag, GRUB_VERIFY_FLAGS_SINGLE_CHUNK, tha=
+t is
+> used by the platform-independent TPM module. This could be deferred to =
+the
+> platform-specific TPM file (see point 3 below). With this flag unset fo=
+r your
+> platform, you could verify the files in small chunks. This requires thr=
+ee
+> further elements:
+>
+> 1. You will need to implement the chunk-by-chunk behaviour in
+> verifiers.c, it doesn't exist yet.
+>
+> 2. You will need to add functionality to calculate a hash from chunks, =
+or
+> require that the crypto module is built into the core.
+>
+> 3. The firmware interface needs to support HashLogExtend with a user su=
+pplied
+> hash instead of a memory buffer. For example the PC Conventional BIOS A=
+PI has
+> this, but the UEFI API does not.
 
-The verifiers framework has a flag, GRUB_VERIFY_FLAGS_SINGLE_CHUNK, that is
-used by the platform-independent TPM module. This could be deferred to the
-platform-specific TPM file (see point 3 below). With this flag unset for yo=
-ur
-platform, you could verify the files in small chunks. This requires three
-further elements:=20
+Simon, thanks a lot for your reply.
 
-1. You will need to implement the chunk-by-chunk behaviour in
-verifiers.c, it doesn't exist yet.
+TPM 2's logging behavior is different than that of a TPM 1.2 and it's=20
+not clear whether hashing in grub will produce the right hash or hashes=20
+(for different PCR banks) as needed by the firmware. I would rather=20
+leave the hashing entirely up to the firmware because it knows which PCR=20
+banks are activate and what hashes it wants to use for logging and PCR=20
+extending.
 
-2. You will need to add functionality to calculate a hash from chunks, or
-require that the crypto module is built into the core.
+I was wondering whether it would not be possible to load the raw file=20
+into memory, pass it to the firmware for hashing (and logging) via the=20
+verifier, and if we do not trust that the firmware treated the file data=20
+as a read-only array, load the file again into the same array right=20
+after. This way we wouldn't need more memory. [*] However, I am not sure=20
+how it fits into the architecture with the verifiers or whether the TPM=20
+verifier would have to take on a special role (possibly with a flag) then.
 
-3. The firmware interface needs to support HashLogExtend with a user suppli=
-ed
-hash instead of a memory buffer. For example the PC Conventional BIOS API h=
-as
-this, but the UEFI API does not.
+You didn't pick up on the idea of a bigger heap. Is there a problem with=20
+the heap size somehow? My machine has GBs of memory, so it really=20
+shouldn't be a problem to get memory.
+
+
+[*] Obviously we can load the files. We can also load them while the TPM=20
+verifier is active but only when preventing the loading of those large=20
+files (actually allowing the grub_malloc() on the large size to occurr=20
+seems to cause issues booting). The memory allocations that are=20
+occurring due to the TPM verifier do not seem to cause memory=20
+fragmentation=C2=A0 that would prevent the loading of those large files. =
+So,=20
+makes me think, re-load the files into the same memory.
+
+
+ =C2=A0=C2=A0 Stefan
+
+
+
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+
 
 
