@@ -1,39 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jFCwx-0003DW-OD
-	for mharc-grub-devel@gnu.org; Fri, 20 Mar 2020 04:24:15 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44333)
+	id 1jFHLC-0005kE-Ls
+	for mharc-grub-devel@gnu.org; Fri, 20 Mar 2020 09:05:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37622)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <pmenzel@molgen.mpg.de>) id 1jFCwv-0003BU-OC
- for grub-devel@gnu.org; Fri, 20 Mar 2020 04:24:14 -0400
+ (envelope-from <scdbackup@gmx.net>) id 1jFHL9-0005k4-IY
+ for grub-devel@gnu.org; Fri, 20 Mar 2020 09:05:32 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <pmenzel@molgen.mpg.de>) id 1jFCwu-0001Rz-GO
- for grub-devel@gnu.org; Fri, 20 Mar 2020 04:24:13 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:56579 helo=mx1.molgen.mpg.de)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1jFCwu-0001Cq-7C
- for grub-devel@gnu.org; Fri, 20 Mar 2020 04:24:12 -0400
-Received: from [192.168.1.6] (x4d0bb118.dyn.telefonica.de [77.11.177.24])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (No client certificate requested) (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id D829320643C67
- for <grub-devel@gnu.org>; Fri, 20 Mar 2020 09:24:00 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: =?UTF-8?Q?disk/mdraid1x=5flinux=2ec=3a181=3a15=3a_warning=3a_array_?=
- =?UTF-8?Q?subscript_=3cunknown=3e_is_outside_array_bounds_of_=e2=80=98grub?=
- =?UTF-8?B?X3VpbnQxNl90WzBd4oCZIHtha2Eg4oCYc2hvcnQgdW5zaWduZWQgaW50WzBd4oCZ?=
- =?UTF-8?Q?=7d_=5b-Warray-bounds=5d?=
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <fda623d3-634d-dbc2-74e6-387bd7040a00@molgen.mpg.de>
-Date: Fri, 20 Mar 2020 09:24:00 +0100
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.6.0
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: base64
+ (envelope-from <scdbackup@gmx.net>) id 1jFHL8-0004L4-C6
+ for grub-devel@gnu.org; Fri, 20 Mar 2020 09:05:31 -0400
+Received: from mout.gmx.net ([212.227.15.18]:37185)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1jFHL7-0004HT-VN
+ for grub-devel@gnu.org; Fri, 20 Mar 2020 09:05:30 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1584709519;
+ bh=2g1yLiILtyz9YOzvn5o6PBkWMiwzBAxgEPq+md+rBm4=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=NqfXP8kx8Kcj2sdSnOe+sFYu+qIrboJwF7IU2bwiH+peOuEBz297tpaOvWtKnex3p
+ 663cCkLMIst6Slw+DfR0DyqX8ZKApXZd3k0fSSHpIkKCzeJUKHeZXEgBgaaIkGTFyX
+ 2qRsU//crBXIaiuj0V7deigxlh9769KubECyn/Oc=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([84.179.242.149]) by mail.gmx.com
+ (mrgmx005 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1MvK0R-1jX5Ac2J29-00rK3m; Fri, 20 Mar 2020 14:05:19 +0100
+Date: Fri, 20 Mar 2020 14:05:59 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: disk/mdraid1x_linux.c:181:15: warning: array subscript ...
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Cc: pmenzel@molgen.mpg.de
+References: <fda623d3-634d-dbc2-74e6-387bd7040a00@molgen.mpg.de>
+In-Reply-To: <fda623d3-634d-dbc2-74e6-387bd7040a00@molgen.mpg.de>
+Message-Id: <19348718378123487642@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:3kZ6D/u9nTiZ3xnSgsmpzmD8Dp9oyCysyKILy0RaF4PA//RV2c4
+ MwE87bkjeQuO1bzKSEjP+t89XJNtHLquUq3FVd+WE211HXwDtk0akIXyIBjL0LxdY+2gMUB
+ QLxKTeq15vb/49lIQqMb3h4z2o+S3udYb/Iyis27Ejr6+zXiZmfUwm92ZR16rGn265wY+xI
+ ZYfhn0PZ7yQH0j+1E5pDQ==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:/tOQHxPxRw8=:sOoYftVTIt4qvuaxk7lqMc
+ OZKt8N7mE1eiGeDNpTvmLjr+hPyqWF5h48ML3Ko0Bcd7Eoeps2iZCJ5NqUxPAtNYcOrkuCUpP
+ PTtuJ2oOh0tFaiNqZAT3R4edDwHou7xHXbDwV07sZjq2OjASTF6SqIaXAx58sHLsjQhNytWb1
+ tusYqVGrFN1gMZFFAhuniCho3Qt5cLUxmTYKTZX0VI69JMyOaQIWD7bgtAK/Z5WT3ZzPkxF6i
+ pV16nspKFRcSXubWvKAnfK+zmrwgMfhZh4VJ4HK3ID4wMGu7bzOC9ekgoqersY2mWDIvek+xT
+ I6z4W+u+jL+JVUZqhIfcvMYu2quVrHBSkxDNOPZjjJv7HlrMVfE8Qnzhu6D5PNG9YSrBpFnpg
+ 2P5TgtpRisKHp/qtPaVCdspf49y0Kd26OnBU3IEFL4KJVYJx/FPB9ylHduMZSbwgiA/BBYd/o
+ Z0dJT0fVyOxa85JluGPeVJwxeSfOj9n8MgaBUBhiCD8gf7en2hoU2XtxqtEUB3ri398+zDzSR
+ SFuwpZC/nZH/jH6XTdUhBbmpLiKvP2NFRlC7mKBNgAEWF1MtjTxiqHEUYyEgGDVFwEF9dkrw/
+ 09WXqpak/8Ap+43avzFahkmPbkxACHBU1BBeZIhVDyhrLJJUTXiJs1VJhr/jq43bUGSHQ3MnS
+ 2BcvwjOoIKkFU9b9YC2U51FbvSqrj1h5k0MLp6Sz2N2G5EeLGDdKDHLn49A6+a6En5c22Rkji
+ 6wu6sfiRoN2giLt/fQxdfoT0iOmKe0bk8eCqxODx3pHvzsjHBtNBKriN3ajBGBtOzTp280WUE
+ xVfmqScjfCjrBVk7d+bG5LAhaVbeJys0PCnaaCaaPt0ZtEi6eX1crBRMcpHdgUNusZnq5APr4
+ YXrkI/yz5FBmKUfVEZqv5JwTy4m/QcKKig9FqPOJe0nG7YxqiOKpExkzwgczhZEhzLezyEH3+
+ U82dTZllA7+iS1fDRnSZh5lx/zl/gXkWuqHuaewW56v/sMLNUZKyMEm/NKkQUy35UN+iDEUq5
+ YAptJ4S6DdLf0CBnKuZHA7u5pFJ72iuP+mExDGO6tue4gBOXolbpg05vPKhY7/ayg6QsBlK9J
+ UkBHKuJjTqSrHXoNplhHCFU6OCMGcoBjU1Fk8ceXb97ZggEDUdqz60wXXPoBeXR8aeLcJxEmu
+ b+zOMKu5XdV7gAeYmpEiHRzvd0jbjAldme5/HLMqhO5TDzUdDd+RWOM05i2Ij7PcWrwSs165T
+ +d+NAM7SoD7fYFfnf
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 141.14.17.11
+X-Received-From: 212.227.15.18
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -45,66 +69,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Mar 2020 08:24:15 -0000
+X-List-Received-Date: Fri, 20 Mar 2020 13:05:33 -0000
 
-RGVhciBHUlVCIGZvbGtzLA0KDQoNClVzaW5nIERlYmlhbiBTaWQvdW5zdGFibGUgd2l0aA0K
-DQogICAgIGdjYyAoRGViaWFuIDEwLTIwMjAwMzEyLTIpIDEwLjAuMSAyMDIwMDMxMiAoZXhw
-ZXJpbWVudGFsKSBbbWFzdGVyIA0KcmV2aXNpb24gYzU2ODcxZGQxNWE6N2JhNmU3ZjBmMjE6
-ZGFmMjg1MmI4ODM3NjJkOTIxMzYxNDYyZGFkMWY5OTMyMGZhY2EyYV0NCg0KYnVpbGRpbmcg
-R1JVQiBmYWlscyB3aXRoIHRoZSBlcnJvciBiZWxvdyBkdWUgdG8gdHJlYXRpbmcgd2Fybmlu
-Z3MgYXMgZXJyb3JzLg0KDQo+IGdjYyAtREhBVkVfQ09ORklHX0ggLUkuIC1JLi4gIC1XYWxs
-IC1XICAtREdSVUJfTUFDSElORV9FRkk9MSAtREdSVUJfTUFDSElORT1YODZfNjRfRUZJIC1t
-NjQgLW5vc3RkaW5jIC1pc3lzdGVtIC91c3IvbGliL2djYy94ODZfNjQtbGludXgtZ251LzEw
-L2luY2x1ZGUgLUkuLi9pbmNsdWRlIC1JLi4vaW5jbHVkZSAtREdSVUJfRklMRT1cImRpc2sv
-bWRyYWlkMXhfbGludXguY1wiIC1JLiAtSS4gLUkuLiAtSS4uIC1JLi4vaW5jbHVkZSAtSS4u
-L2luY2x1ZGUgLUkuLi9ncnViLWNvcmUvbGliL2xpYmdjcnlwdC1ncnViL3NyYy8gICAgLURf
-RklMRV9PRkZTRVRfQklUUz02NCAtT3MgLW02NCAtV2FsbCAtVyAtV3NoYWRvdyAtV3BvaW50
-ZXItYXJpdGggLVd1bmRlZiAtV2NoYXItc3Vic2NyaXB0cyAtV2NvbW1lbnQgLVdkZXByZWNh
-dGVkLWRlY2xhcmF0aW9ucyAtV2Rpc2FibGVkLW9wdGltaXphdGlvbiAtV2Rpdi1ieS16ZXJv
-IC1XZmxvYXQtZXF1YWwgLVdmb3JtYXQtZXh0cmEtYXJncyAtV2Zvcm1hdC1zZWN1cml0eSAt
-V2Zvcm1hdC15MmsgLVdpbXBsaWNpdCAtV2ltcGxpY2l0LWZ1bmN0aW9uLWRlY2xhcmF0aW9u
-IC1XaW1wbGljaXQtaW50IC1XbWFpbiAtV21pc3NpbmctYnJhY2VzIC1XbWlzc2luZy1mb3Jt
-YXQtYXR0cmlidXRlIC1XbXVsdGljaGFyIC1XcGFyZW50aGVzZXMgLVdyZXR1cm4tdHlwZSAt
-V3NlcXVlbmNlLXBvaW50IC1Xc2hhZG93IC1Xc2lnbi1jb21wYXJlIC1Xc3dpdGNoIC1XdHJp
-Z3JhcGhzIC1XdW5rbm93bi1wcmFnbWFzIC1XdW51c2VkIC1XdW51c2VkLWZ1bmN0aW9uIC1X
-dW51c2VkLWxhYmVsIC1XdW51c2VkLXBhcmFtZXRlciAtV3VudXNlZC12YWx1ZSAgLVd1bnVz
-ZWQtdmFyaWFibGUgLVd3cml0ZS1zdHJpbmdzIC1XbmVzdGVkLWV4dGVybnMgLVdzdHJpY3Qt
-cHJvdG90eXBlcyAtZyAtV3JlZHVuZGFudC1kZWNscyAtV21pc3NpbmctcHJvdG90eXBlcyAt
-V21pc3NpbmctZGVjbGFyYXRpb25zICAtV2V4dHJhIC1XYXR0cmlidXRlcyAtV2VuZGlmLWxh
-YmVscyAtV2luaXQtc2VsZiAtV2ludC10by1wb2ludGVyLWNhc3QgLVdpbnZhbGlkLXBjaCAt
-V21pc3NpbmctZmllbGQtaW5pdGlhbGl6ZXJzIC1Xbm9ubnVsbCAtV292ZXJmbG93IC1Xdmxh
-IC1XcG9pbnRlci10by1pbnQtY2FzdCAtV3N0cmljdC1hbGlhc2luZyAtV3ZhcmlhZGljLW1h
-Y3JvcyAtV3ZvbGF0aWxlLXJlZ2lzdGVyLXZhciAtV3BvaW50ZXItc2lnbiAtV21pc3Npbmct
-aW5jbHVkZS1kaXJzIC1XbWlzc2luZy1wcm90b3R5cGVzIC1XbWlzc2luZy1kZWNsYXJhdGlv
-bnMgLVdmb3JtYXQ9MiAtZnJlZy1zdHJ1Y3QtcmV0dXJuIC1tbm8tbW14IC1tbm8tc3NlIC1t
-bm8tc3NlMiAtbW5vLXNzZTMgLW1uby0zZG5vdyAtbXNvZnQtZmxvYXQgLWZuby1kd2FyZjIt
-Y2ZpLWFzbSAtbW5vLXN0YWNrLWFyZy1wcm9iZSAtZm5vLWFzeW5jaHJvbm91cy11bndpbmQt
-dGFibGVzIC1mbm8tdW53aW5kLXRhYmxlcyAtZm5vLWlkZW50IC1tY21vZGVsPWxhcmdlIC1t
-bm8tcmVkLXpvbmUgLWZuby1QSUUgLWZuby1waWUgLWZuby1zdGFjay1wcm90ZWN0b3IgLVd0
-cmFtcG9saW5lcyAgIC1mZnJlZXN0YW5kaW5nICAgLU1UIGRpc2svbWRyYWlkMXhfbW9kdWxl
-LW1kcmFpZDF4X2xpbnV4Lm8gLU1EIC1NUCAtTUYgZGlzay8uZGVwcy1jb3JlL21kcmFpZDF4
-X21vZHVsZS1tZHJhaWQxeF9saW51eC5UcG8gLWMgLW8gZGlzay9tZHJhaWQxeF9tb2R1bGUt
-bWRyYWlkMXhfbGludXgubyBgdGVzdCAtZiAnZGlzay9tZHJhaWQxeF9saW51eC5jJyB8fCBl
-Y2hvICcuLydgZGlzay9tZHJhaWQxeF9saW51eC5jDQo+IGRpc2svbWRyYWlkMXhfbGludXgu
-YzogSW4gZnVuY3Rpb24g4oCYZ3J1Yl9tZHJhaWRfZGV0ZWN04oCZOg0KPiBkaXNrL21kcmFp
-ZDF4X2xpbnV4LmM6MTgxOjE1OiB3YXJuaW5nOiBhcnJheSBzdWJzY3JpcHQgPHVua25vd24+
-IGlzIG91dHNpZGUgYXJyYXkgYm91bmRzIG9mIOKAmGdydWJfdWludDE2X3RbMF3igJkge2Fr
-YSDigJhzaG9ydCB1bnNpZ25lZCBpbnRbMF3igJl9IFstV2FycmF5LWJvdW5kc10NCj4gICAx
-ODEgfCAgICAgIChjaGFyICopICZzYi5kZXZfcm9sZXNbZ3J1Yl9sZV90b19jcHUzMiAoc2Iu
-ZGV2X251bWJlcildDQo+ICAgICAgIHwgICAgICAgICAgICAgICBefn5+fn5+fn5+fn5+fn5+
-fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fn5+fg0KPiBkaXNrL21kcmFpZDF4X2xpbnV4
-LmM6OTg6MTc6IG5vdGU6IHdoaWxlIHJlZmVyZW5jaW5nIOKAmGRldl9yb2xlc+KAmQ0KPiAg
-ICA5OCB8ICAgZ3J1Yl91aW50MTZfdCBkZXZfcm9sZXNbXTsgLyogUm9sZSBpbiBhcnJheSwg
-b3IgMHhmZmZmIGZvciBhIHNwYXJlLCBvciAweGZmZmUgZm9yIGZhdWx0eS4gICovDQo+ICAg
-ICAgIHwgICAgICAgICAgICAgICAgIF5+fn5+fn5+fg0KPiBkaXNrL21kcmFpZDF4X2xpbnV4
-LmM6MTI3OjMzOiBub3RlOiBkZWZpbmVkIGhlcmUg4oCYc2LigJkNCj4gICAxMjcgfCAgICAg
-ICBzdHJ1Y3QgZ3J1Yl9yYWlkX3N1cGVyXzF4IHNiOw0KPiAgICAgICB8DQoNCkNvZGUgaW4g
-cXVlc3Rpb24gc2VlbXMgdG8gYmU6DQoNCiAgICAgICBpZiAoZ3J1Yl9kaXNrX3JlYWQgKGRp
-c2ssIHNlY3RvciwNCiAgICAgICAgICAgICAgICAgICAgICAgICAgIChjaGFyICopICZzYi5k
-ZXZfcm9sZXNbZ3J1Yl9sZV90b19jcHUzMiANCihzYi5kZXZfbnVtYmVyKV0NCiAgICAgICAg
-ICAgICAgICAgICAgICAgICAgIC0gKGNoYXIgKikgJnNiLA0KICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgc2l6ZW9mIChyb2xlKSwgJnJvbGUpKQ0KICAgICAgICAgcmV0dXJuIE5VTEw7
-DQoNCk5vcm1hbGx5LCBpdCBzaG91bGQgYmUgZml4ZWQgYnkgdXNpbmcgYGdydWJfdWludDE2
-X3RbXWAgaW5zdGVhZCBvZiANCmBncnViX3VpbnQxNl90WzBdYCwgYnV0IEkgaGF2ZW7igJl0
-IGZvdW5kIG91dCB3aGVyZSB5ZXQuDQoNCg0KS2luZCByZWdhcmRzLA0KDQpQYXVsDQo=
+Hi,
+
+Paul Menzel wrote:
+>   181 |      (char *) &sb.dev_roles[grub_le_to_cpu32 (sb.dev_number)]
+>    98 |   grub_uint16_t dev_roles[]; /* Role in array, or 0xffff for a
+>   127 |       struct grub_raid_super_1x sb;
+> [...]
+> Normally, it should be fixed by using `grub_uint16_t[]` instead of
+> `grub_uint16_t[0]`, but I haven=E2=80=99t found out where yet.
+
+I rather propose to consider this untested and not properly styled
+change:
+
+=2D-- grub-core/disk/mdraid1x_linux.c	2018-09-05 11:41:09.690721520 +0200
++++ grub-core/disk/mdraid1x_linux.c.ts	2020-03-20 13:57:21.159675792 +0100
+@@ -178,8 +178,9 @@ grub_mdraid_detect (grub_disk_t disk,
+ 	return NULL;
+
+       if (grub_disk_read (disk, sector,
+-			  (char *) &sb.dev_roles[grub_le_to_cpu32 (sb.dev_number)]
+-			  - (char *) &sb,
++			  ((char *) &sb.dev_roles - (char *) sb)
++			  + grub_le_to_cpu32 (sb.dev_number) * sizeof(grub_uint16_t),
+ 			  sizeof (role), &role))
+ 	return NULL;
+
+=2D-----------------------------------------------------------------------
+Reasoning:
+
+I see
+  grub_uint16_t dev_roles[0];
+in
+  http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/disk/mdraid1x_l=
+inux.c#n98
+It's a gcc extension.
+  https://www.gnu.org/software/gnu-c-manual/gnu-c-manual.html#Declaring-Ar=
+rays
+  "As a GNU extension, the number of elements can be as small as zero.
+   Zero-length arrays are useful as the last element of a structure which
+   is really a header for a variable-length object"
+
+So isn't the problem rather about the allocation of the struct which
+hosts .dev_roles ?
+Currently there is in mdraid1x_linux.c:
+
+  struct grub_raid_super_1x
+  {
+    ...
+    grub_uint16_t dev_roles[0];   /* Role in array, or 0xffff for a spare,=
+ or 0xfffe for faulty.  */
+  };
+
+  ...
+
+  static struct grub_diskfilter_vg *
+  grub_mdraid_detect (grub_disk_t disk, ...
+    ...
+      struct grub_raid_super_1x sb;
+
+The allocation as local variable does not appear to provide this extra
+memory storage, which shall host the array members of dev_roles.
+I fail to see how sb could get enlarged later. The stack neighbors of sb
+do not look like they would provide their storage for an array.
+
+Now why didn't this fail earlier ?
+That's because the bad array index use is not for memory access but for
+pointer arithmetics:
+
+ http://git.savannah.gnu.org/cgit/grub.git/tree/grub-core/disk/mdraid1x_li=
+nux.c#n180
+
+ if (grub_disk_read (disk, sector,
+          (char *) &sb.dev_roles[grub_le_to_cpu32 (sb.dev_number)]
+           - (char *) &sb,
+          sizeof (role), &role))
+
+The code wants a number which shall be used as parameter grub_off_t offset
+of grub_disk_read() (in grub-core/kern/disk.c).
+
+I think that the following expression produces the same number without
+virtual access to a virtual array member:
+
+         (char *) &sb.dev_roles - (char *) sb
+         + grub_le_to_cpu32 (sb.dev_number) * sizeof(grub_uint16_t)
+
+
+Have a nice day :)
+
+Thomas
+
 
