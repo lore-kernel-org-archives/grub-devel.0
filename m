@@ -1,46 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jF5sv-00072W-CC
-	for mharc-grub-devel@gnu.org; Thu, 19 Mar 2020 20:51:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55692)
+	id 1jF5ym-0008Ay-77
+	for mharc-grub-devel@gnu.org; Thu, 19 Mar 2020 20:57:40 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56377)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <floppym@gentoo.org>) id 1jF5ss-00072L-DT
- for grub-devel@gnu.org; Thu, 19 Mar 2020 20:51:35 -0400
+ (envelope-from <dimitri.ledkov@surgut.co.uk>) id 1jF5yj-0008Ap-GF
+ for grub-devel@gnu.org; Thu, 19 Mar 2020 20:57:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <floppym@gentoo.org>) id 1jF5sq-0006c3-Ov
- for grub-devel@gnu.org; Thu, 19 Mar 2020 20:51:33 -0400
-Received: from woodpecker.gentoo.org
- ([2001:470:ea4a:1:5054:ff:fec7:86e4]:35313 helo=smtp.gentoo.org)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <floppym@gentoo.org>) id 1jF5sq-0006bh-K4
- for grub-devel@gnu.org; Thu, 19 Mar 2020 20:51:32 -0400
-Received: from mail-io1-f53.google.com (mail-io1-f53.google.com
- [209.85.166.53])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (No client certificate requested) (Authenticated sender: floppym)
- by smtp.gentoo.org (Postfix) with ESMTPSA id 6D5F034F066
- for <grub-devel@gnu.org>; Fri, 20 Mar 2020 00:51:30 +0000 (UTC)
-Received: by mail-io1-f53.google.com with SMTP id h18so4324424ioh.7
- for <grub-devel@gnu.org>; Thu, 19 Mar 2020 17:51:30 -0700 (PDT)
-X-Gm-Message-State: ANhLgQ09e6slcDU6D5LbokIkuUfQJSvQ4wnfgbBhJru2zhXVRfOtkktf
- R77PNxR1Z851mykByBEUcMl7QotHBvJmaNZfRA0=
-X-Google-Smtp-Source: ADFU+vvK6ckliIrydiInw4xoFmm5U1AeEp2Pkk1QrpnhbL1BHWh1oinh1eKqlOdjJJm0UJWTZ8uFEmdKSxTvUVH5rUo=
-X-Received: by 2002:a02:94cb:: with SMTP id x69mr5558615jah.19.1584665488608; 
- Thu, 19 Mar 2020 17:51:28 -0700 (PDT)
+ (envelope-from <dimitri.ledkov@surgut.co.uk>) id 1jF5yh-0002K5-UN
+ for grub-devel@gnu.org; Thu, 19 Mar 2020 20:57:37 -0400
+Received: from mail-oi1-f172.google.com ([209.85.167.172]:35733)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <dimitri.ledkov@surgut.co.uk>)
+ id 1jF5yh-0002Ha-Ob
+ for grub-devel@gnu.org; Thu, 19 Mar 2020 20:57:35 -0400
+Received: by mail-oi1-f172.google.com with SMTP id k8so4887331oik.2
+ for <grub-devel@gnu.org>; Thu, 19 Mar 2020 17:57:35 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=I/GU71Wvl9e75ixsYUzPCDZQUy/QbOmZCZljtwIJvms=;
+ b=qNXj7822Vj+FPJAFeZDp41xhJ13w3akS6qd40VOjjiDO73+RJMSu4JlTL3qYHZ3AOL
+ k7ToFg9EU3vl3ncXqDGpMbMb1uvo570qs2FygH0sVHtyikHHE8dpuApKetYJDY8EGp8e
+ sJFwdWUj68t3KfAbC5SeVBBJNegAnEacCoDMszRWnhpKgCnUi172RYawPDlfVGROn2nS
+ TrAn7ewxMcjbTkkxdgASCM7yV9ryrLbBj2+aCin52/wIoaTmZD2RK7BOsLBtQpf6hApH
+ aS+J50x3G9/N+zDwDp4YCo77761qxkCbFVpVRu5HJpoao5PC2PEbk73uFlT2NgTFfOUt
+ SfFA==
+X-Gm-Message-State: ANhLgQ07ZM5riPeSgs1r+rIhIKs6pWg2RRNNKHv07/0WWUpr9iRXYoAw
+ DtHU/67D5WL5/rkNFwxwbe5OkN6sWDf45Lj0+BoJCs93AHw=
+X-Google-Smtp-Source: ADFU+vuwPXEL5QUjjTgkxRrZxnpsZ6wDBR7haBINOLtfHxi9DA+ms4B6ey9vbFfihqifw/Z3iVoI/edUzxWAQQ9u4D4=
+X-Received: by 2002:aca:4d8:: with SMTP id 207mr4447479oie.70.1584665854277;
+ Thu, 19 Mar 2020 17:57:34 -0700 (PDT)
 MIME-Version: 1.0
 References: <e79db980-de26-ddba-0807-f0f9d5b0864a@gmail.com>
 In-Reply-To: <e79db980-de26-ddba-0807-f0f9d5b0864a@gmail.com>
-From: Mike Gilbert <floppym@gentoo.org>
-Date: Thu, 19 Mar 2020 20:51:17 -0400
-X-Gmail-Original-Message-ID: <CAJ0EP41FAwsYe=rEEUstAUb1ZLq=dwsWpqjfHnRso_M_gmezLw@mail.gmail.com>
-Message-ID: <CAJ0EP41FAwsYe=rEEUstAUb1ZLq=dwsWpqjfHnRso_M_gmezLw@mail.gmail.com>
+From: Dimitri John Ledkov <xnox@ubuntu.com>
+Date: Fri, 20 Mar 2020 00:57:21 +0000
+Message-ID: <CANBHLUjgZ90OauaNs+uZS8Ck2kC20SSqjiZR1=xU=tLxZOAMZQ@mail.gmail.com>
 Subject: Re: are posix-shell-compliant continuation lines valid/supported, or
  not, in /etc/default/grub ?
-To: PGNet Dev <pgnet.dev@gmail.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2001:470:ea4a:1:5054:ff:fec7:86e4
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="000000000000550ccd05a13ec5fa"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 209.85.167.172
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -52,34 +55,190 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Mar 2020 00:51:35 -0000
+X-List-Received-Date: Fri, 20 Mar 2020 00:57:39 -0000
 
-On Thu, Mar 19, 2020 at 5:19 PM PGNet Dev <pgnet.dev@gmail.com> wrote:
+--000000000000550ccd05a13ec5fa
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Have you opened a launchpad bug report against the grub2 package with both
+configs before and after? What is the bug number there?
+
+In general, we do parse and rewrite configs using debconf which is Perl / C
+/ Shell processing using tools external to grub. In general, we advise to
+customize via grub.d drop-in files instead of modifying etc/default/grub
+file itself.
+
+This is a bit out of scope for the upstream mailing list, as debconf
+integration is downstream specific on Ubuntu/Debian systems.
+
+On Thu, 19 Mar 2020, 21:20 PGNet Dev, <pgnet.dev@gmail.com> wrote:
+
+> a recent grub package update, in ubuntu 18LTS, is breaking
+> /etc/default/grub by mangling/overwriting users' entries, in the specific
+> case of using continuation lines in the file/config. and, subsequently, t=
+he
+> upgrade process on these servers.
 >
-> a recent grub package update, in ubuntu 18LTS, is breaking /etc/default/grub by mangling/overwriting users' entries, in the specific case of using continuation lines in the file/config. and, subsequently, the upgrade process on these servers.
-
-This sounds like an issue you should hash out with your distro
-maintainer. How Ubuntu manages package upgrades is not within the
-scope of this mailing list.
-
-> it'd be useful/helpful to get clear on what the 'official' grub project support for use of posix-shell-compliant continuation lines is ...
+> as stated clearly at
+>
+>
+> https://www.gnu.org/software/grub/manual/grub/html_node/Simple-configurat=
+ion.html#Simple-configuration-handling
+>
+>         "...
+>         The file /etc/default/grub controls the operation of
+> grub-mkconfig. It is sourced by a shell script, and so must be valid POSI=
+X
+> shell input; normally, it will just be a sequence of =E2=80=98KEY=3Dvalue=
+=E2=80=99 lines, but
+> if the value contains spaces or other special characters then it must be
+> quoted
+>         ..."
+>
+> per POSIX
+>
+>
+> https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html=
+#tag_18_02_01
+>
+>         "...
+>         Escape Character (Backslash)
+>
+>         A <backslash> that is not quoted shall preserve the literal value
+> of the following character, with the exception of a <newline>. If a
+> <newline> follows the <backslash>, the shell shall interpret this as line
+> continuation. The <backslash> and <newline> shall be removed before
+> splitting the input into tokens. Since the escaped <newline> is removed
+> entirely from the input and is not replaced by any white space, it cannot
+> serve as a token separator.
+>
+>         ..."
+>
+> all that's to say that continuation lines appear to be supported in
+> posix-shell-compliant /etc/default/grub
+>
+> they've been in use here, on 100s of servers, in grub configs for ages.
+>
+> with grub 2.04 on other, non Ubu OS, it continues to work fine.
+>
+> re: the use of continuation lines, ubu dev states that
+>
+>         "Regardless of what the POSIX spec says, this is highly unusual
+> abuse of POSIX shell semantics, and I do not see a need to support it"
+>
+> it'd be useful/helpful to get clear on what the 'official' grub project
+> support for use of posix-shell-compliant continuation lines is ...
+>
 > are they 'supported' as valid use in /etc/default/grub, or not?
+>
+> also useful to know/understand whether any grub update can/should mangle =
+a
+> user's /etc/default/grub.  allowed? expected?
+>
+> thx!
+>
+>
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
-The manual section you quoted seems pretty clear to me: it must be
-valid POSIX shell input. Backslash-escaped newlines are valid POSIX
-shell input.
+--000000000000550ccd05a13ec5fa
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Technically speaking, /etc/default/grub is sourced by grub-mkconfig,
-which is executed by /bin/sh. So long as /bin/sh is able to correctly
-process both grub-mkconfig and /etc/default/grub, you probably wont
-have a problem. If /bin/sh happens to be bash, you could probably get
-away with putting bash-specific code in /etc/default/grub if you
-really wanted to.
+<div dir=3D"auto">Have you opened a launchpad bug report against the grub2 =
+package with both configs before and after? What is the bug number there?<d=
+iv dir=3D"auto"><br></div><div dir=3D"auto">In general, we do parse and rew=
+rite configs using debconf which is Perl / C / Shell processing using tools=
+ external to grub. In general, we advise to customize via grub.d drop-in fi=
+les instead of modifying etc/default/grub file itself.</div><div dir=3D"aut=
+o"><br></div><div dir=3D"auto">This is a bit out of scope for the upstream =
+mailing list, as debconf integration is downstream specific on Ubuntu/Debia=
+n systems.</div></div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=
+=3D"gmail_attr">On Thu, 19 Mar 2020, 21:20 PGNet Dev, &lt;<a href=3D"mailto=
+:pgnet.dev@gmail.com">pgnet.dev@gmail.com</a>&gt; wrote:<br></div><blockquo=
+te class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc so=
+lid;padding-left:1ex">a recent grub package update, in ubuntu 18LTS, is bre=
+aking /etc/default/grub by mangling/overwriting users&#39; entries, in the =
+specific case of using continuation lines in the file/config. and, subseque=
+ntly, the upgrade process on these servers.<br>
+<br>
+as stated clearly at<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 <a href=3D"https://www.gnu.org/software/grub/ma=
+nual/grub/html_node/Simple-configuration.html#Simple-configuration-handling=
+" rel=3D"noreferrer noreferrer" target=3D"_blank">https://www.gnu.org/softw=
+are/grub/manual/grub/html_node/Simple-configuration.html#Simple-configurati=
+on-handling</a><br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;...<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 The file /etc/default/grub controls the operati=
+on of grub-mkconfig. It is sourced by a shell script, and so must be valid =
+POSIX shell input; normally, it will just be a sequence of =E2=80=98KEY=3Dv=
+alue=E2=80=99 lines, but if the value contains spaces or other special char=
+acters then it must be quoted<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 ...&quot;<br>
+<br>
+per POSIX<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 <a href=3D"https://pubs.opengroup.org/onlinepub=
+s/9699919799/utilities/V3_chap02.html#tag_18_02_01" rel=3D"noreferrer noref=
+errer" target=3D"_blank">https://pubs.opengroup.org/onlinepubs/9699919799/u=
+tilities/V3_chap02.html#tag_18_02_01</a><br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;...<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 Escape Character (Backslash)<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 A &lt;backslash&gt; that is not quoted shall pr=
+eserve the literal value of the following character, with the exception of =
+a &lt;newline&gt;. If a &lt;newline&gt; follows the &lt;backslash&gt;, the =
+shell shall interpret this as line continuation. The &lt;backslash&gt; and =
+&lt;newline&gt; shall be removed before splitting the input into tokens. Si=
+nce the escaped &lt;newline&gt; is removed entirely from the input and is n=
+ot replaced by any white space, it cannot serve as a token separator.<br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 ...&quot;<br>
+<br>
+all that&#39;s to say that continuation lines appear to be supported in pos=
+ix-shell-compliant /etc/default/grub<br>
+<br>
+they&#39;ve been in use here, on 100s of servers, in grub configs for ages.=
+<br>
+<br>
+with grub 2.04 on other, non Ubu OS, it continues to work fine.<br>
+<br>
+re: the use of continuation lines, ubu dev states that <br>
+<br>
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 &quot;Regardless of what the POSIX spec says, t=
+his is highly unusual abuse of POSIX shell semantics, and I do not see a ne=
+ed to support it&quot;<br>
+<br>
+it&#39;d be useful/helpful to get clear on what the &#39;official&#39; grub=
+ project support for use of posix-shell-compliant continuation lines is ...=
+<br>
+<br>
+are they &#39;supported&#39; as valid use in /etc/default/grub, or not? <br=
+>
+<br>
+also useful to know/understand whether any grub update can/should mangle a =
+user&#39;s /etc/default/grub.=C2=A0 allowed? expected?<br>
+<br>
+thx!<br>
+<br>
+<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
 
-What your distro chooses to support is really up to them, however.
-
-> also useful to know/understand whether any grub update can/should mangle a user's /etc/default/grub.  allowed? expected?
-
-I think this is not something the grub developers care about; work it
-out with your distro maintainer.
+--000000000000550ccd05a13ec5fa--
 
