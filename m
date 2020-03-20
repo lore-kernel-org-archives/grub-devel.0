@@ -1,73 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jF6sy-0008KL-IF
-	for mharc-grub-devel@gnu.org; Thu, 19 Mar 2020 21:55:44 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37624)
+	id 1jF701-0000oW-9x
+	for mharc-grub-devel@gnu.org; Thu, 19 Mar 2020 22:03:01 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38728)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <pgnet.dev@gmail.com>) id 1jF6sw-0008KE-2S
- for grub-devel@gnu.org; Thu, 19 Mar 2020 21:55:43 -0400
+ (envelope-from <dimitri.ledkov@surgut.co.uk>) id 1jF6zy-0000oO-7C
+ for grub-devel@gnu.org; Thu, 19 Mar 2020 22:02:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <pgnet.dev@gmail.com>) id 1jF6su-0005RC-OH
- for grub-devel@gnu.org; Thu, 19 Mar 2020 21:55:41 -0400
-Received: from mail-pj1-x1032.google.com ([2607:f8b0:4864:20::1032]:38278)
+ (envelope-from <dimitri.ledkov@surgut.co.uk>) id 1jF6zw-0006bB-Ne
+ for grub-devel@gnu.org; Thu, 19 Mar 2020 22:02:58 -0400
+Received: from mail-oi1-f179.google.com ([209.85.167.179]:36147)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <pgnet.dev@gmail.com>) id 1jF6su-0005Qo-Fw
- for grub-devel@gnu.org; Thu, 19 Mar 2020 21:55:40 -0400
-Received: by mail-pj1-x1032.google.com with SMTP id m15so1801171pje.3
- for <grub-devel@gnu.org>; Thu, 19 Mar 2020 18:55:40 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=reply-to:subject:to:references:from:message-id:date:user-agent
- :mime-version:in-reply-to:content-language:content-transfer-encoding;
- bh=YMOkkXEMnN9+55X56TRwV9kDbbekvDCCjzdxxwXANgM=;
- b=WxOQWhHAWkvxjs8fBHv/hof4KzUt+kDyD6fWKAOxHezQTu8bbC/gUudIG1x0sGMf3y
- foa4Mbts2xMDvV2BJL6goqsTZWzWAf27pFFMhA0v8SEmMTNpddfIqdxUOPRgdczVDi9F
- ZEz126/ALOywby+es0rIpL3oK9rV83e7vVQGLJFWe/QnLy+MHYbbjiLLslCWB83vkUtU
- Ct703zpLbALTrpLcqyZssbm4UD8+mU6guRehcP02XhJozqMSH0GOyDwDuhBdje2zz55+
- pO0AvVzU6YvsY5+g9kLxXbOojRs5l8rGuwCeuO/0NrWOBdqqgzWbBpSUK09+ewdD8/OV
- oVgA==
+ (Exim 4.71) (envelope-from <dimitri.ledkov@surgut.co.uk>)
+ id 1jF6zw-0006b1-JM
+ for grub-devel@gnu.org; Thu, 19 Mar 2020 22:02:56 -0400
+Received: by mail-oi1-f179.google.com with SMTP id k18so4996976oib.3
+ for <grub-devel@gnu.org>; Thu, 19 Mar 2020 19:02:56 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:reply-to:subject:to:references:from:message-id
- :date:user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=YMOkkXEMnN9+55X56TRwV9kDbbekvDCCjzdxxwXANgM=;
- b=q4BYKBjIhQts7eQXyBBQTTObFz8PXyaPB4mB0729iDBGXcveV2H55qkUqsSMOVI6kg
- nUG1NNFXHDG2iZ+A/CQGFvyDi6eapyBpDrpW1x+LNtS+CGHqtMV/Ef+14tMKvjj0Iaok
- kYIan24/pCdVqJ2Bq3dm+m+51iC0PV66rKQpT5jE+4ep1BJr6TaJ3aIdWIFqfibSuI8g
- QjCOZcZKXAOIZTDrrMjr1kxK0kCkA/25pmP/PzKWE3t0zG4nb9Nsxl5+DKRBN5c7BVvD
- +cSZGDiEEZkwenamqlJiNn1o0uGjFQ89+AwwDI/WJ+CTk3YRFOcec0FT+qn2UYdMQ25J
- 5SRg==
-X-Gm-Message-State: ANhLgQ1637GQFZzFett14g8ek9D9SgU/RV5ScWpVHQBjukzX8LJWcvN+
- 7qCG3SAJ7HsbNszuDvNZAmw=
-X-Google-Smtp-Source: ADFU+vueolFzI9/KjxAivgUZOuRUnrzLkeGFvYcLSFa7pJg7Gx+yoyToZpxwChaJq/zlndgXCiaglA==
-X-Received: by 2002:a17:90a:cb90:: with SMTP id
- a16mr7085266pju.80.1584669339348; 
- Thu, 19 Mar 2020 18:55:39 -0700 (PDT)
-Received: from mua.localhost (99-7-172-215.lightspeed.snmtca.sbcglobal.net.
- [99.7.172.215])
- by smtp.gmail.com with ESMTPSA id p6sm3593302pgb.0.2020.03.19.18.55.38
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 19 Mar 2020 18:55:39 -0700 (PDT)
-Reply-To: pgnet.dev@gmail.com
-Subject: Re: are posix-shell-compliant continuation lines valid/supported, or
- not, in /etc/default/grub ?
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Eli Schwartz <eschwartz@archlinux.org>
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=ezLK1gfzAXdX3ERZOXUidEWTWCs6/h48svqEW3xRKkY=;
+ b=pJMJ/q27KKQha7F9IccqT2Xyog/8vKcvo9+EBokCIGTFdL6gWF4sABheRhOghgmscN
+ GEe1iki4gEexJ7L64up7mbLzQCFqnZLMSGsAG04XIjnLFusWm+E2iROSxy/BZJT4Zi4y
+ YgDRZGMqa0dXp63S05T/W7DgciOWwokSeBnt72FRpl7ShQdqM56ArvUtw7EdAUydq+i8
+ DVMcbkhPXski8zoZk3XZaj/YaIjSgnvZrYY/uJnRTLGRvGiyTOPW2vwlGS3l7++o3LhE
+ NY4HCDnPghWSXtWfvXYag/zWnLQ6ctfX+S367UZ19JAW4qdR/RTUdXqLmUmwFWUlbBop
+ Sk1A==
+X-Gm-Message-State: ANhLgQ2VwbP31gR6RuDRXxW7SJO9yRVp1Vsj4HVh0u4JD0a7IL9qWLzk
+ qDtyit/8ZwK5QSUAlTEZSMMDCVkU5wKHjTpmosfoiA==
+X-Google-Smtp-Source: ADFU+vvPmK8inHjw2eO1wUmLVtRfXKzcVwR985F0NJ++fZgVE/lfgAp+mcWKjpS4EVdM4r7tfcw6yCLPp7h1vEvCjrA=
+X-Received: by 2002:aca:ddc4:: with SMTP id u187mr4857526oig.129.1584669775657; 
+ Thu, 19 Mar 2020 19:02:55 -0700 (PDT)
+MIME-Version: 1.0
 References: <e79db980-de26-ddba-0807-f0f9d5b0864a@gmail.com>
  <CANBHLUjgZ90OauaNs+uZS8Ck2kC20SSqjiZR1=xU=tLxZOAMZQ@mail.gmail.com>
- <429124a9-6de6-8937-361f-d54a48e7c3ba@archlinux.org>
-From: PGNet Dev <pgnet.dev@gmail.com>
-Message-ID: <8aa299c8-7133-369e-6efd-52275ca15e88@gmail.com>
-Date: Thu, 19 Mar 2020 18:55:37 -0700
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.6.0
-MIME-Version: 1.0
-In-Reply-To: <429124a9-6de6-8937-361f-d54a48e7c3ba@archlinux.org>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2607:f8b0:4864:20::1032
+ <045c36fa-2574-e2af-00c4-5b77ef59363f@gmail.com>
+In-Reply-To: <045c36fa-2574-e2af-00c4-5b77ef59363f@gmail.com>
+From: Dimitri John Ledkov <xnox@ubuntu.com>
+Date: Fri, 20 Mar 2020 02:02:43 +0000
+Message-ID: <CANBHLUit5LmbiCq9ymX9BS-9ZvcgcPTuFV2br9pqEeBzGVqAFw@mail.gmail.com>
+Subject: Re: are posix-shell-compliant continuation lines valid/supported, or
+ not, in /etc/default/grub ?
+To: pgnet.dev@gmail.com
+Cc: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="00000000000010929105a13fafbf"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 209.85.167.179
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -79,60 +58,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Mar 2020 01:55:43 -0000
+X-List-Received-Date: Fri, 20 Mar 2020 02:02:59 -0000
 
-hi,
+--00000000000010929105a13fafbf
+Content-Type: text/plain; charset="UTF-8"
 
-On 3/19/20 6:41 PM, Eli Schwartz wrote:
-> In general, other distros avoid parsing and rewriting configs because
-> this should be the user's responsibility. :p
-> 
-> The OP should consider that maybe such distros are more stable than Ubuntu?
+I am sorry which email are the "quoted" phrases from?
 
-I do. Where I directly control them, they're in use.  It includes my own spins ...
-All use Grub.  "Happily". ;-)
+Because that's nothing that I have said. I hope you do understand that it
+is intended for all of the Ubuntu installer & upgrade integrations to keep
+valid configs compatible. And in general, distros do not intentially break
+their users for no reason. I simply stated what are the most typical and
+the most tested customisation and integration point for grub configs on
+Ubuntu, without making any statements about supportability of the configs
+that you have observed getting malformed.
 
-Ubu's a not-infrequent reality nonetheless.
+On Fri, 20 Mar 2020, 01:08 PGNet Dev, <pgnet.dev@gmail.com> wrote:
 
-> The OP's question is
-> 
-> "Does the grub project consider /etc/default/grub as a shell-compatible
-> file which is sourced, to be the PUBLIC INTERFACE of this configuration
-> file?"
+> hi
+>
+> On 3/19/20 5:57 PM, Dimitri John Ledkov wrote:
+>
+>
+> > What is the bug number there?
+>
+>
+>
+>
+> https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1868138
+>
+>
+>
+> >  In general, we advise to customize via grub.d drop-in files instead of
+> modifying etc/default/grub file itself.
+>
+>
+>
+> Sure, that's fine as advice.  Fwiw, it's different for different distros.
+>
+>
+>
+> Declarations that using posix-compliant continuations is "highly unusual
+> abuse of POSIX shell semantics" is a different matter.
+>
+>
+>
+> Changing/breaking behavior in managing valid/working grub configs, and
+> rationalizing it by "I do not see a need to support it"
+>
+>  is ... unhelpful.
+>
+>
+>
+> Particularly if Grub project/devs say that its usage *is* OK & compliant.
+> Which is why I asked _here_; and, iiuc, seems that it *is*.
+>
+>
+>
+> Grub's stability, reproducibility and portability are critical.  It all
+> works great, particularly when the excellent docs are followed.
+>
+> Happy to take ongoing conversation to the bug.
+>
+>
+>
+>
 
-yep. well restated.
+--00000000000010929105a13fafbf
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> The conclusion is simple enough: if you are going to automatically
-> rewrite this grub file,
+<div dir=3D"auto">I am sorry which email are the &quot;quoted&quot; phrases=
+ from?<div dir=3D"auto"><br></div><div dir=3D"auto">Because that&#39;s noth=
+ing that I have said. I hope you do understand that it is intended for all =
+of the Ubuntu installer &amp; upgrade integrations to keep valid configs co=
+mpatible. And in general, distros do not intentially break their users for =
+no reason. I simply stated what are the most typical and the most tested cu=
+stomisation and integration point for grub configs on Ubuntu, without makin=
+g any statements about supportability of the configs that you have observed=
+ getting malformed.</div></div><br><div class=3D"gmail_quote"><div dir=3D"l=
+tr" class=3D"gmail_attr">On Fri, 20 Mar 2020, 01:08 PGNet Dev, &lt;<a href=
+=3D"mailto:pgnet.dev@gmail.com">pgnet.dev@gmail.com</a>&gt; wrote:<br></div=
+><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
+px #ccc solid;padding-left:1ex">hi<br>
+<br>
+On 3/19/20 5:57 PM, Dimitri John Ledkov wrote:<br>
+<br>
+<br>
+&gt; What is the bug number there?<br>
+<br>
+<br>
+<br>
+<br>
+<a href=3D"https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1868138" re=
+l=3D"noreferrer noreferrer" target=3D"_blank">https://bugs.launchpad.net/ub=
+untu/+source/grub2/+bug/1868138</a><br>
+<br>
+<br>
+<br>
+&gt;=C2=A0 In general, we advise to customize via grub.d drop-in files inst=
+ead of modifying etc/default/grub file itself.<br>
+<br>
+<br>
+<br>
+Sure, that&#39;s fine as advice.=C2=A0 Fwiw, it&#39;s different for differe=
+nt distros.<br>
+<br>
+<br>
+<br>
+Declarations that using posix-compliant continuations is &quot;highly unusu=
+al abuse of POSIX shell semantics&quot; is a different matter.<br>
+<br>
+<br>
+<br>
+Changing/breaking behavior in managing valid/working grub configs, and rati=
+onalizing it by &quot;I do not see a need to support it&quot;<br>
+<br>
+=C2=A0is ... unhelpful.<br>
+<br>
+<br>
+<br>
+Particularly if Grub project/devs say that its usage *is* OK &amp; complian=
+t.=C2=A0 Which is why I asked _here_; and, iiuc, seems that it *is*.<br>
+<br>
+<br>
+<br>
+Grub&#39;s stability, reproducibility and portability are critical.=C2=A0 I=
+t all works great, particularly when the excellent docs are followed.<br>
+<br>
+Happy to take ongoing conversation to the bug.<br>
+<br>
+<br>
+<br>
+</blockquote></div>
 
-i'd thought that non-mangling of it would be a reasonable position; that, apparently, is not a mandate, iiuc.
-
-
-
-tbh, i'm not clear _why_ it's being written at all.  i agree with the "this should be the user's responsibility", and would add "only the user's prerogative".
-
-but that's me.  well, maybe not JUST me ...
-
-> you must do so using a parser engine that
-> implements POSIX shell and knows how to properly tokenize and rewrite
-> the full range of language features permitted by POSIX shell.
-> 
-> Doing otherwise is YOLO, rash, buggy, and prone to breakage as
-> demonstrated by the OP's bug report.
-> 
-> If a downstream project making use of grub, then goes ahead and calls
-> the use of backslash escapes for the very simple purpose of line
-> continuation across multiple lines (of all the things one might do in a
-> POSIX sh formatted configuration file, this is pretty tame), an issue of
-> "highly unusual abuse of POSIX shell semantics", this is pretty bad I
-> have to say.
-
-+1
-
-> Just my $0.02 as a distro person (not a grub dev).
-
-heh. cheap at twice the price!  ;-)
-
-thx.
-
+--00000000000010929105a13fafbf--
 
