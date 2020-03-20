@@ -1,52 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jF701-0000oW-9x
-	for mharc-grub-devel@gnu.org; Thu, 19 Mar 2020 22:03:01 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38728)
+	id 1jF7y2-0007ha-Er
+	for mharc-grub-devel@gnu.org; Thu, 19 Mar 2020 23:05:02 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47343)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dimitri.ledkov@surgut.co.uk>) id 1jF6zy-0000oO-7C
- for grub-devel@gnu.org; Thu, 19 Mar 2020 22:02:59 -0400
+ (envelope-from <eschwartz@archlinux.org>) id 1jF7xz-0007hO-MY
+ for grub-devel@gnu.org; Thu, 19 Mar 2020 23:05:00 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dimitri.ledkov@surgut.co.uk>) id 1jF6zw-0006bB-Ne
- for grub-devel@gnu.org; Thu, 19 Mar 2020 22:02:58 -0400
-Received: from mail-oi1-f179.google.com ([209.85.167.179]:36147)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <dimitri.ledkov@surgut.co.uk>)
- id 1jF6zw-0006b1-JM
- for grub-devel@gnu.org; Thu, 19 Mar 2020 22:02:56 -0400
-Received: by mail-oi1-f179.google.com with SMTP id k18so4996976oib.3
- for <grub-devel@gnu.org>; Thu, 19 Mar 2020 19:02:56 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=ezLK1gfzAXdX3ERZOXUidEWTWCs6/h48svqEW3xRKkY=;
- b=pJMJ/q27KKQha7F9IccqT2Xyog/8vKcvo9+EBokCIGTFdL6gWF4sABheRhOghgmscN
- GEe1iki4gEexJ7L64up7mbLzQCFqnZLMSGsAG04XIjnLFusWm+E2iROSxy/BZJT4Zi4y
- YgDRZGMqa0dXp63S05T/W7DgciOWwokSeBnt72FRpl7ShQdqM56ArvUtw7EdAUydq+i8
- DVMcbkhPXski8zoZk3XZaj/YaIjSgnvZrYY/uJnRTLGRvGiyTOPW2vwlGS3l7++o3LhE
- NY4HCDnPghWSXtWfvXYag/zWnLQ6ctfX+S367UZ19JAW4qdR/RTUdXqLmUmwFWUlbBop
- Sk1A==
-X-Gm-Message-State: ANhLgQ2VwbP31gR6RuDRXxW7SJO9yRVp1Vsj4HVh0u4JD0a7IL9qWLzk
- qDtyit/8ZwK5QSUAlTEZSMMDCVkU5wKHjTpmosfoiA==
-X-Google-Smtp-Source: ADFU+vvPmK8inHjw2eO1wUmLVtRfXKzcVwR985F0NJ++fZgVE/lfgAp+mcWKjpS4EVdM4r7tfcw6yCLPp7h1vEvCjrA=
-X-Received: by 2002:aca:ddc4:: with SMTP id u187mr4857526oig.129.1584669775657; 
- Thu, 19 Mar 2020 19:02:55 -0700 (PDT)
-MIME-Version: 1.0
+ (envelope-from <eschwartz@archlinux.org>) id 1jF7xy-00046o-2r
+ for grub-devel@gnu.org; Thu, 19 Mar 2020 23:04:59 -0400
+Received: from orion.archlinux.org ([2a01:4f8:160:6087::1]:39614)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <eschwartz@archlinux.org>)
+ id 1jF7xx-00042L-Jq
+ for grub-devel@gnu.org; Thu, 19 Mar 2020 23:04:58 -0400
+Received: from orion.archlinux.org (localhost [127.0.0.1])
+ by orion.archlinux.org (Postfix) with ESMTP id F03631A3E01E58
+ for <grub-devel@gnu.org>; Fri, 20 Mar 2020 03:04:42 +0000 (UTC)
+Received: from [IPv6:2600:1700:57f0:ca20:763a:c795:fcf6:91ea] (unknown
+ [IPv6:2600:1700:57f0:ca20:763a:c795:fcf6:91ea])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ (Authenticated sender: eschwartz)
+ by orion.archlinux.org (Postfix) with ESMTPSA id 9E36F1A3E01E57
+ for <grub-devel@gnu.org>; Fri, 20 Mar 2020 03:04:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=archlinux.org;
+ s=orion; t=1584673482;
+ bh=iioj+lgXbo9RGz6UsfSZm1VYmCBgAL2RYboJ9uD9Bh0=;
+ h=Subject:To:References:From:Date:In-Reply-To;
+ b=vAoOg0yuDswE+Nrook09y6NdQhrVfu6EA1yO8H4yZAo8JRSMYKcUDFVzi21adpb0b
+ vS3LiZeqTTL7yduhcmussKj+dpJmYndm/hQtESYClRfsC5/6VCgazANZ+vGjc6VtpP
+ z3KvVriIdpOZhY9NSoPYevsXLL63dI/BbI+7vueVfksw6uSQcDts3hML+/pPMWjMiA
+ JX1yZZgqVpFkhwFIggr0Ro5PG/QRGbz1wNRFIIi3xShzVsXu1YcRMBOoIrQolYahzV
+ 4GhOWhMwVxS2NYxVBeIlP6xupDRYKA7Lt6CErRkbn8FCkFiG1iMleV/+9FUEFBfjLR
+ +kUnt7kIq7XQj7xoTiGHonmBQTeAhimUV0U8cz0nZm8VvmWGrSYN8Z79an5yN4fC6R
+ h0qhjkMarXzLluxf6YzV7AtNY86uFGj+e4QqS3bVbBASylyZwvA7AnnZQ93l/IDh2H
+ bOzGdl7BbsjQ5Na6QCEP5q21dcQtTw7rKwjZp0qfjTKM+NNXKHNWThy4TNR6GFMQ3t
+ FJNWkDl15zOgcV0SMwpN53KZIbPdAjWinKV5jJrhjvzrRSUaoamP087/Cyjq/Ma8hm
+ HiDxGIJH9NFgKY9lIspWw/Lupu64iWbD/49s2k7WFfFOrNP0qj6GnSl6xexPr9SUcM
+ lWeU2ESyYoiK4B83YN1uMWz4=
+Subject: Re: are posix-shell-compliant continuation lines valid/supported, or
+ not, in /etc/default/grub ?
+To: grub-devel@gnu.org
 References: <e79db980-de26-ddba-0807-f0f9d5b0864a@gmail.com>
  <CANBHLUjgZ90OauaNs+uZS8Ck2kC20SSqjiZR1=xU=tLxZOAMZQ@mail.gmail.com>
  <045c36fa-2574-e2af-00c4-5b77ef59363f@gmail.com>
-In-Reply-To: <045c36fa-2574-e2af-00c4-5b77ef59363f@gmail.com>
-From: Dimitri John Ledkov <xnox@ubuntu.com>
-Date: Fri, 20 Mar 2020 02:02:43 +0000
-Message-ID: <CANBHLUit5LmbiCq9ymX9BS-9ZvcgcPTuFV2br9pqEeBzGVqAFw@mail.gmail.com>
-Subject: Re: are posix-shell-compliant continuation lines valid/supported, or
- not, in /etc/default/grub ?
-To: pgnet.dev@gmail.com
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="00000000000010929105a13fafbf"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 209.85.167.179
+ <CANBHLUit5LmbiCq9ymX9BS-9ZvcgcPTuFV2br9pqEeBzGVqAFw@mail.gmail.com>
+From: Eli Schwartz <eschwartz@archlinux.org>
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <39432393-ddb4-cd59-947d-bb4f37abd6ab@archlinux.org>
+Date: Thu, 19 Mar 2020 23:04:39 -0400
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.5.0
+MIME-Version: 1.0
+In-Reply-To: <CANBHLUit5LmbiCq9ymX9BS-9ZvcgcPTuFV2br9pqEeBzGVqAFw@mail.gmail.com>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature";
+ boundary="LUpz5xXRkzzgFc0sXK6jpgvCvitOAFpuO"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a01:4f8:160:6087::1
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -58,139 +71,81 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Mar 2020 02:02:59 -0000
+X-List-Received-Date: Fri, 20 Mar 2020 03:05:01 -0000
 
---00000000000010929105a13fafbf
-Content-Type: text/plain; charset="UTF-8"
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--LUpz5xXRkzzgFc0sXK6jpgvCvitOAFpuO
+Content-Type: multipart/mixed; boundary="wIPvZymxT9IAuJwR7uNyLV8fo3USDjtmb"
 
-I am sorry which email are the "quoted" phrases from?
-
-Because that's nothing that I have said. I hope you do understand that it
-is intended for all of the Ubuntu installer & upgrade integrations to keep
-valid configs compatible. And in general, distros do not intentially break
-their users for no reason. I simply stated what are the most typical and
-the most tested customisation and integration point for grub configs on
-Ubuntu, without making any statements about supportability of the configs
-that you have observed getting malformed.
-
-On Fri, 20 Mar 2020, 01:08 PGNet Dev, <pgnet.dev@gmail.com> wrote:
-
-> hi
->
-> On 3/19/20 5:57 PM, Dimitri John Ledkov wrote:
->
->
-> > What is the bug number there?
->
->
->
->
-> https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1868138
->
->
->
-> >  In general, we advise to customize via grub.d drop-in files instead of
-> modifying etc/default/grub file itself.
->
->
->
-> Sure, that's fine as advice.  Fwiw, it's different for different distros.
->
->
->
-> Declarations that using posix-compliant continuations is "highly unusual
-> abuse of POSIX shell semantics" is a different matter.
->
->
->
-> Changing/breaking behavior in managing valid/working grub configs, and
-> rationalizing it by "I do not see a need to support it"
->
->  is ... unhelpful.
->
->
->
-> Particularly if Grub project/devs say that its usage *is* OK & compliant.
-> Which is why I asked _here_; and, iiuc, seems that it *is*.
->
->
->
-> Grub's stability, reproducibility and portability are critical.  It all
-> works great, particularly when the excellent docs are followed.
->
-> Happy to take ongoing conversation to the bug.
->
->
->
->
-
---00000000000010929105a13fafbf
-Content-Type: text/html; charset="UTF-8"
+--wIPvZymxT9IAuJwR7uNyLV8fo3USDjtmb
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US-large
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">I am sorry which email are the &quot;quoted&quot; phrases=
- from?<div dir=3D"auto"><br></div><div dir=3D"auto">Because that&#39;s noth=
-ing that I have said. I hope you do understand that it is intended for all =
-of the Ubuntu installer &amp; upgrade integrations to keep valid configs co=
-mpatible. And in general, distros do not intentially break their users for =
-no reason. I simply stated what are the most typical and the most tested cu=
-stomisation and integration point for grub configs on Ubuntu, without makin=
-g any statements about supportability of the configs that you have observed=
- getting malformed.</div></div><br><div class=3D"gmail_quote"><div dir=3D"l=
-tr" class=3D"gmail_attr">On Fri, 20 Mar 2020, 01:08 PGNet Dev, &lt;<a href=
-=3D"mailto:pgnet.dev@gmail.com">pgnet.dev@gmail.com</a>&gt; wrote:<br></div=
-><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1=
-px #ccc solid;padding-left:1ex">hi<br>
-<br>
-On 3/19/20 5:57 PM, Dimitri John Ledkov wrote:<br>
-<br>
-<br>
-&gt; What is the bug number there?<br>
-<br>
-<br>
-<br>
-<br>
-<a href=3D"https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1868138" re=
-l=3D"noreferrer noreferrer" target=3D"_blank">https://bugs.launchpad.net/ub=
-untu/+source/grub2/+bug/1868138</a><br>
-<br>
-<br>
-<br>
-&gt;=C2=A0 In general, we advise to customize via grub.d drop-in files inst=
-ead of modifying etc/default/grub file itself.<br>
-<br>
-<br>
-<br>
-Sure, that&#39;s fine as advice.=C2=A0 Fwiw, it&#39;s different for differe=
-nt distros.<br>
-<br>
-<br>
-<br>
-Declarations that using posix-compliant continuations is &quot;highly unusu=
-al abuse of POSIX shell semantics&quot; is a different matter.<br>
-<br>
-<br>
-<br>
-Changing/breaking behavior in managing valid/working grub configs, and rati=
-onalizing it by &quot;I do not see a need to support it&quot;<br>
-<br>
-=C2=A0is ... unhelpful.<br>
-<br>
-<br>
-<br>
-Particularly if Grub project/devs say that its usage *is* OK &amp; complian=
-t.=C2=A0 Which is why I asked _here_; and, iiuc, seems that it *is*.<br>
-<br>
-<br>
-<br>
-Grub&#39;s stability, reproducibility and portability are critical.=C2=A0 I=
-t all works great, particularly when the excellent docs are followed.<br>
-<br>
-Happy to take ongoing conversation to the bug.<br>
-<br>
-<br>
-<br>
-</blockquote></div>
+On 3/19/20 10:02 PM, Dimitri John Ledkov wrote:
+> I am sorry which email are the "quoted" phrases from?
+>=20
+> Because that's nothing that I have said. I hope you do understand that =
+it
+> is intended for all of the Ubuntu installer & upgrade integrations to k=
+eep
+> valid configs compatible. And in general, distros do not intentially br=
+eak
+> their users for no reason. I simply stated what are the most typical an=
+d
+> the most tested customisation and integration point for grub configs on=
 
---00000000000010929105a13fafbf--
+> Ubuntu, without making any statements about supportability of the confi=
+gs
+> that you have observed getting malformed.
+
+It is the position of the Ubuntu developer who responded to the OP's
+launchpad.net bug which motivated this cross-post to the grub-devel list.=
+
+
+Direct link to the quoted phrases:
+https://bugs.launchpad.net/ubuntu/+source/grub2/+bug/1868138/comments/4
+
+--=20
+Eli Schwartz
+Arch Linux Bug Wrangler and Trusted User
+
+
+--wIPvZymxT9IAuJwR7uNyLV8fo3USDjtmb--
+
+--LUpz5xXRkzzgFc0sXK6jpgvCvitOAFpuO
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEvSewel70XCra9w4EhIGKaBmvSpsFAl50MscACgkQhIGKaBmv
+SpsBtQ/+Mb3QGckSg4lcaug5Ajtyalzoi7tj1JNcZKu/yBRishDG6dkFIVO5hM0j
++I8JauW1XZpvgJMpxTX1xo+VcJ/FUTmZO5Igz/XEZrE65nuyySyd9oevcFmg3Nqg
+QeQFEKV+T/qWMURmwAz60OOr/dYKluyNRS1Xjl3ICGi4WAt2BK2PiETP7iKwRxtr
+NgDGjM5Ww/YJQp9o83w1cM9aJsjZC1kLAn0OtkiZuNdeQ/O5p8geXDWlFN8LyPMM
+son1nHHLbVAo5NS2b7oV3G1r9ZBadGrhp7f8LcZVgmu7EJwqjyQsK9jjJPMstmCD
+ZOJtIG8ueRGjWbIymQxVhSxSdpN5Pu5Hpz3tNtqWNpuQEFa/670jDrOucTNN39IM
+bPcLTNNMjPQJrt7odfl9+I71ABTn/LJXicFP1I1u2rvpDggoZ8syXVuFwpjhVFlW
+wtvIhZ2c6ndhU2Ku+91SGIc0kaBAGz7X/w9cKKfhpxsQfgooTrPkkfakuxGfF4cI
+HX8k11eK4f2SF/Zg4rtMC09mpx+XdY3J8K3NGzG87ZbyyizhFYIA4wszWR8dA7U8
+txEZttgMQGoRwizYCZ7eHWDi8LbctS2hVcMTcw3SyR1MA5sGok6d5j3eSfH85Xju
+eABqe/NckvV7W2nDcPONS5MhC7w+80VfOMkqg94TR6ZYcbARv7eJAjMEAQEKAB0W
+IQRgQRMEwJ02YoNA7v/OsWfvtXIr1gUCXnQyxwAKCRDOsWfvtXIr1iJ0D/97VKkc
+7lbjQbN3Su/1Z+hj4K7B2/5CCDXlnjqHc6Ck5dJHF+yAJi2NoQBc5rGQIujubpqT
+M7CZDlC6XNZ5B0ZmEiEz1p+5AqrucfpCxgFBQbkRrPyh3uxz7p/qYIWcp9YWDsUA
+doxVjUOcpu8iIXnEr+rKceR31dumuQdLZXcwQ+q2Q1V3G16D07zYZSRkEUhPBVy9
+rVJJWD+D2hduM18Ov6hber2k1bpMqj+En4OMu6mukj/AsnDHld0azNRF46sCeUDz
+K/XKdKvZQg0n/XJf1987js1nt3sdxxtq0vv3oQA088mrtpbgPezKUfFu0IIZLxDG
+UjeWjFGYB0E30Y2H51+OINILEJGNdl3rgoLlN4Bp6k/v8L7C19UrB2cij32k+KZ/
+1iJ6ikWtlOEi+HF52e3E9fxIkFS3LUcxBlKoAGIjtcSCxjT4+zf23KIsY6OMQ1qD
+83zFBRSVuN0emow+H6M7w1vV6r9g5Q/xrFb9wzZxSJQWu2PqiZGXB6Dk1lnIF2Tu
+A8ncMW9xMMD7Rd8nRtEUyRj004RPuKhYoxt9TG6eTisAOaOiloP2+tK6wD4I/Tq8
+M9EAybN3VaKR0mkRLqUTVsXX/rkTkiwH0IUcC8lmNmkHqkQBg6Pm+YPh1SU31hTu
+/QwJRrA6TU/ikX0d6DdAP3DbR2j21FyceqrQ8A==
+=wR/s
+-----END PGP SIGNATURE-----
+
+--LUpz5xXRkzzgFc0sXK6jpgvCvitOAFpuO--
 
