@@ -1,66 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jGRr8-0004du-MJ
-	for mharc-grub-devel@gnu.org; Mon, 23 Mar 2020 14:31:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35177)
+	id 1jGS9V-0000yg-MU
+	for mharc-grub-devel@gnu.org; Mon, 23 Mar 2020 14:50:21 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38158)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <julian.klode@canonical.com>) id 1jGRr6-0004c5-Eq
- for grub-devel@gnu.org; Mon, 23 Mar 2020 14:31:21 -0400
+ (envelope-from <javierm@redhat.com>) id 1jGS9T-0000yM-4N
+ for grub-devel@gnu.org; Mon, 23 Mar 2020 14:50:20 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <julian.klode@canonical.com>) id 1jGRr5-0002tl-9g
- for grub-devel@gnu.org; Mon, 23 Mar 2020 14:31:20 -0400
-Received: from youngberry.canonical.com ([91.189.89.112]:50190)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <julian.klode@canonical.com>)
- id 1jGRr5-0002sa-48
- for grub-devel@gnu.org; Mon, 23 Mar 2020 14:31:19 -0400
-Received: from mail-wr1-f69.google.com ([209.85.221.69])
- by youngberry.canonical.com with esmtps
- (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.86_2)
- (envelope-from <julian.klode@canonical.com>) id 1jGRr2-00088a-TV
- for grub-devel@gnu.org; Mon, 23 Mar 2020 18:31:16 +0000
-Received: by mail-wr1-f69.google.com with SMTP id v6so7704846wrg.22
- for <grub-devel@gnu.org>; Mon, 23 Mar 2020 11:31:16 -0700 (PDT)
+ (envelope-from <javierm@redhat.com>) id 1jGS9S-00078l-4w
+ for grub-devel@gnu.org; Mon, 23 Mar 2020 14:50:19 -0400
+Received: from us-smtp-delivery-74.mimecast.com ([216.205.24.74]:41638)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jGS9S-00078H-12
+ for grub-devel@gnu.org; Mon, 23 Mar 2020 14:50:18 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1584989417;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=lpWQ4HVhTeUAW6OUyoNNp9nYpxwiteIFUJl3VfkLWMQ=;
+ b=BsXlWzZm4NjjTyvvCNqVRWj+jn2Zrec8NJvSKJXkYFrGAliUSIGTOy1w3SvEZF2/x0bxBR
+ 1et5Oq6t/NkWvmFurY20p6zaFAHbm3++73nlpLMyID/4sp2RCpXfABLPTEWv50ECu2Z5Bk
+ gbruABlNrjaHcXht2uCqLPQqtR3Pypo=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-259-cY_u2bcHO7KPqG3QN7rSWw-1; Mon, 23 Mar 2020 14:50:15 -0400
+X-MC-Unique: cY_u2bcHO7KPqG3QN7rSWw-1
+Received: by mail-wr1-f72.google.com with SMTP id h14so1652513wrr.12
+ for <grub-devel@gnu.org>; Mon, 23 Mar 2020 11:50:14 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id
- :accept-language:references:mime-version:content-disposition
- :in-reply-to;
- bh=Svf+hATIWiZhy3kQfea55ZBjLjl8bmz8qcfULFjE58s=;
- b=TsWwOKU0/+uI/fMU93iIcL7xsqG94/xSExICQCfmWWm2GH1xaP4YrCwE3QHDCFPl8E
- fXrpzK7YtSo7J3sonew4CoMgnADMj7jycoO/z4TPkGiUAM5K1BUY+rNT8CzcoFcyJUTR
- esnkB2Z1AGwyMNgX9/tf+PjCWiAErawXa1roAhVZxmHXCn5Xm2zLaGxylmvzGlIK2HvJ
- 8OBnwXHfVGftm+rxJ/5UZZE6FIhP4P9o05pBixueJG1TbCG/j9lQx+GeknxwsNHhgpOz
- zI/1882zkJ6sLVFz6Sg+xwCI6zcXzU7ZA256kVPNGALdW35l7eQt3xZlO7DoJv5nFzqK
- IwNw==
-X-Gm-Message-State: ANhLgQ2k1UqbyVY8GFrX8sNv5GSEIoDbAjNiaPLfJHNhuFB5F+gHtutU
- B6nrD6UALT780t5OhXkwI7eghPcknoBGls5vuoSiA+EiSv8HVb/r667+1yr8BtFHwxbsb8ZGWUN
- 9JORqSqD5z7JoNprzaL5DBDl01f3+
-X-Received: by 2002:adf:a490:: with SMTP id g16mr31374079wrb.42.1584988275953; 
- Mon, 23 Mar 2020 11:31:15 -0700 (PDT)
-X-Google-Smtp-Source: ADFU+vtU/rpShgEhEvCgynPg1rYa7+QUqKmSRSkWil3FDbGPcfM0E0HnXv8GJZe9OmFW7cEsZ9DOjg==
-X-Received: by 2002:adf:a490:: with SMTP id g16mr31374058wrb.42.1584988275643; 
- Mon, 23 Mar 2020 11:31:15 -0700 (PDT)
-Received: from jak-t480s (dslb-188-107-024-243.188.107.pools.vodafone-ip.de.
- [188.107.24.243])
- by smtp.gmail.com with ESMTPSA id a192sm590764wme.5.2020.03.23.11.31.14
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 23 Mar 2020 11:31:14 -0700 (PDT)
-Date: Mon, 23 Mar 2020 19:31:12 +0100
-From: Julian Andres Klode <julian.klode@canonical.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=lpWQ4HVhTeUAW6OUyoNNp9nYpxwiteIFUJl3VfkLWMQ=;
+ b=tzCpgNrBg/j7efe37vyfQofxWjvgs3FJQvn1ehCQkynqzTWrwPJli2tJyDlOPT9Fc6
+ HvkziIhOgaXhVtfK3wn4w3lf9/Mkday3vLOBCFVDK3nDnVFRl/JIeb2MXIdcjUsQ4mOq
+ 7o/+Wup6hKMEIZCkNG9yBILSmli/ZpKeUhFxcuppbdvoF/GQXXBfPDLio05kcd38Xwgo
+ PRyY58P9MKScJfvsj0SIhqS/2GoSXQCgJgt4/EvLqyqkcnjmsMx3a9gIzvvHXI9iKvYQ
+ KhLRAwLBN5sGH5OC9o4KwPBDW87nN0lRTmOOqhEJGi6vKmhhjqahpt9zZcovWhr1kRrP
+ La5A==
+X-Gm-Message-State: ANhLgQ0vLWZuBBE3jCMd+V/hSSohCyiHH4GLAalFxU9ssMtkzdtKVs56
+ 8q84YYTHcFbzk4wRIyRZLD7wNzfW/lBBUMLldjmeyPNJSZ6kRjtVMH8VpFDok3KnkR5vmW2l6EC
+ bSX4t3FBp2QA=
+X-Received: by 2002:a7b:cb42:: with SMTP id v2mr822789wmj.170.1584989413367;
+ Mon, 23 Mar 2020 11:50:13 -0700 (PDT)
+X-Google-Smtp-Source: ADFU+vvGcdA0aodW0rPG+SaVNGoQ7Z6a00roZ6iuo7KzHWWb38F/zYiXqL7yWLm5sM+cfOm5oREVNg==
+X-Received: by 2002:a7b:cb42:: with SMTP id v2mr822761wmj.170.1584989413059;
+ Mon, 23 Mar 2020 11:50:13 -0700 (PDT)
+Received: from ?IPv6:2a01:c50f:ab80:6700:527f:85b3:5615:ff0b?
+ ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
+ by smtp.gmail.com with ESMTPSA id o9sm25403216wrw.20.2020.03.23.11.50.12
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 23 Mar 2020 11:50:12 -0700 (PDT)
 Subject: Re: [PATCH] grub.d: Use linuxefi and initrdefi commands if platform
  is efi
-Message-ID: <20200323183112.qkk6ilppt5iwz6fv@jak-t480s>
-Accept-Language: de-DE, de, en-GB, en-US, en
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Julian Andres Klode <julian.klode@canonical.com>
+Cc: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
 References: <20200323115315.5941-1-tianjia.zhang@linux.alibaba.com>
  <e9266352-2dd1-5093-3cec-aa08d4c82079@redhat.com>
+ <20200323183112.qkk6ilppt5iwz6fv@jak-t480s>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <d69f6905-4406-a041-511e-1fe9e16ddbf1@redhat.com>
+Date: Mon, 23 Mar 2020 19:50:11 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.5.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e9266352-2dd1-5093-3cec-aa08d4c82079@redhat.com>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x
-X-Received-From: 91.189.89.112
+In-Reply-To: <20200323183112.qkk6ilppt5iwz6fv@jak-t480s>
+Content-Language: en-US
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 216.205.24.74
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -72,28 +87,32 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Mar 2020 18:31:21 -0000
+X-List-Received-Date: Mon, 23 Mar 2020 18:50:20 -0000
 
-On Mon, Mar 23, 2020 at 07:26:59PM +0100, Javier Martinez Canillas wrote:
-> On 3/23/20 12:53 PM, Tianjia Zhang wrote:
-> > When the platform is EFI platform, use 'linuxefi' and 'initrdefi'
-> > commands instead of 'linux' and 'initrd'.
-> >
+On 3/23/20 7:31 PM, Julian Andres Klode wrote:
+> On Mon, Mar 23, 2020 at 07:26:59PM +0100, Javier Martinez Canillas wrote:
+>> On 3/23/20 12:53 PM, Tianjia Zhang wrote:
+>>> When the platform is EFI platform, use 'linuxefi' and 'initrdefi'
+>>> commands instead of 'linux' and 'initrd'.
+>>>
+>>
+>> These two commands are added by most distros as a part of their Secure Boot
+>> patch-set, but aren't present in upstream GRUB so this patch doesn't apply.
 > 
-> These two commands are added by most distros as a part of their Secure Boot
-> patch-set, but aren't present in upstream GRUB so this patch doesn't apply.
+> I was about to say that at least in Ubuntu, linux automatically loads
+> via EFI and then falls back to native grub kernel loading if that
+> does not work (and it's not on secure boot). Which IMO is the right
+> thing to do.
+> 
 
-I was about to say that at least in Ubuntu, linux automatically loads
-via EFI and then falls back to native grub kernel loading if that
-does not work (and it's not on secure boot). Which IMO is the right
-thing to do.
+In Fedora also always 'linux' and 'initrd' is used nowadays. There's no need to
+have separate linux16, linuxefi and linux commands although these are supported
+for backward compatibility.
 
-Also the other point is that this actually breaks stuff if you install
-both MBR and EFI bootloaders. Which is something you actually should
-be doing because you still want to be able to boot even if user switches
-their BIOS from UEFI to BIOS or vice versa or other shenanigans.
-
+Best regards,
 -- 
-debian developer - deb.li/jak | jak-linux.org - free software dev
-ubuntu core developer                              i speak de, en
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
+
 
