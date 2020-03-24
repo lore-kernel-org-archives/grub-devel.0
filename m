@@ -1,73 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jGmz3-0002cr-PQ
-	for mharc-grub-devel@gnu.org; Tue, 24 Mar 2020 13:04:57 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53617)
+	id 1jGnkc-00066o-Pq
+	for mharc-grub-devel@gnu.org; Tue, 24 Mar 2020 13:54:06 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60472)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <pgnet.dev@gmail.com>) id 1jGmz0-0002Ym-I3
- for grub-devel@gnu.org; Tue, 24 Mar 2020 13:04:55 -0400
+ (envelope-from <scdbackup@gmx.net>) id 1jGnkZ-00065D-Ls
+ for grub-devel@gnu.org; Tue, 24 Mar 2020 13:54:04 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <pgnet.dev@gmail.com>) id 1jGmyz-0007XC-DM
- for grub-devel@gnu.org; Tue, 24 Mar 2020 13:04:54 -0400
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629]:46838)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <pgnet.dev@gmail.com>) id 1jGmyz-0007Vv-4m
- for grub-devel@gnu.org; Tue, 24 Mar 2020 13:04:53 -0400
-Received: by mail-pl1-x629.google.com with SMTP id s23so577068plq.13
- for <grub-devel@gnu.org>; Tue, 24 Mar 2020 10:04:53 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=reply-to:subject:from:to:cc:references:message-id:date:user-agent
- :mime-version:in-reply-to:content-language:content-transfer-encoding;
- bh=7sTauK2wBTb2PEdA23fvMSdNd6644uexP4uBtSGY96s=;
- b=ZS2MqhZ9mTwLMXk785jlkO/dBOLLzN9um3hRlHaIe7eTZAX93WJcJOjaxd6XCoDYpI
- /oEuhck5+9n1RruXPFZqaCwD9VgSvyoGnrIYmERKnKX+o885SEPKhf2EN5C1fopWHRNy
- QWkmi8tMRkiHW12blbddtlwd2A/GPw5R+DG+N5NJlths6D4eRK8yMGclkuOOfiDFbrEy
- Qu2ehDN+OSyxXCA+0NUMQSF1U+GWnOzHBe9egYRUZoXSXuzttWR7qOaDfKe+I5KSlIHy
- nniGD8Q1ytiJpgFL399w5NAxoVcb1MplVkasOe++XT8WELoWt0vmSJPYT7bearJ1yvFs
- LWWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:reply-to:subject:from:to:cc:references
- :message-id:date:user-agent:mime-version:in-reply-to
- :content-language:content-transfer-encoding;
- bh=7sTauK2wBTb2PEdA23fvMSdNd6644uexP4uBtSGY96s=;
- b=eVlmDZpilUkv18KP1zrKHFjXTp5qLV/HNcW1v4+W+merNRS7erj+aiIUQGzhplivSH
- N8hhHR7GbGrJpATjHDCtwM6monkKVyGnrcZCwK0tX6aH8QgqGSR2QexyxXIp79LKUxat
- od2YznE3EiDoJp+Aue3+2eU3q9rdHTH6zr/PtkDjZplzMO/CspdhW53W4YOFxaD0sITh
- FQWexUDsoSLgrUzQVPfUSEyDiL3SCUX7kH8CgG2V1WVWyetmTtToiQRJgwTQMUwkqxK7
- gQQ9xizrBY0bi5c3r3wuKyCM61oNH/mFCy7QJ+s1UK/4MP7yvXbt2gChtTvkKmf69Lq/
- Dshw==
-X-Gm-Message-State: ANhLgQ24BR4nDcWKvwKEPG1ibIMhzY4qJRENOi721E/ffMKFhO4tSmqH
- Lsq6Mq8b4gDY7dVpN9MRDzY=
-X-Google-Smtp-Source: ADFU+vt6DL7jK0f2Zslzy3d1zTSFsy2QoG7MkqXnPzyL0WWfALrKrXi0pXdvMyiCo7gtrUIkjYDSYQ==
-X-Received: by 2002:a17:902:bc89:: with SMTP id
- bb9mr25121570plb.56.1585069491889; 
- Tue, 24 Mar 2020 10:04:51 -0700 (PDT)
-Received: from mua.localhost (99-7-172-215.lightspeed.snmtca.sbcglobal.net.
- [99.7.172.215])
- by smtp.gmail.com with ESMTPSA id s98sm2741319pjb.46.2020.03.24.10.04.51
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 24 Mar 2020 10:04:51 -0700 (PDT)
-Reply-To: pgnet.dev@gmail.com
-Subject: Re: grub/head build with pre-release GCC10 ; fail @
- "grub-core/disk/mdraid1x_linux.c:181:15: error: ..."
-From: PGNet Dev <pgnet.dev@gmail.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>, scdbackup@gmx.net
-References: <8eb2f510-0ec6-bb91-4833-1ecce54d7701@gmail.com>
- <cab14b20-17bb-fbb0-1cd7-aef9c101155f@molgen.mpg.de>
- <c9220057-3f5d-ae09-6c86-7d5c17356e86@gmail.com>
-Message-ID: <76f07e4b-cf9a-a152-68e0-0dadcc7a17e6@gmail.com>
-Date: Tue, 24 Mar 2020 10:04:50 -0700
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.6.0
-MIME-Version: 1.0
+ (envelope-from <scdbackup@gmx.net>) id 1jGnkY-0003O5-K8
+ for grub-devel@gnu.org; Tue, 24 Mar 2020 13:54:03 -0400
+Received: from mout.gmx.net ([212.227.17.20]:53741)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <scdbackup@gmx.net>) id 1jGnkY-0003NT-7c
+ for grub-devel@gnu.org; Tue, 24 Mar 2020 13:54:02 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1585072432;
+ bh=6juRHkAlZgANHW6zUvASvbpUdo9Ik+vuVdLFkqBS0vc=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:Cc:References:In-Reply-To;
+ b=kn00cmOtxtFWO4XsKo+dVVwrEEckoZCXqpYjeFLRjLSWaXzcEzMDe3sd2R/of4aQW
+ UAX63TtznRlAd+WWVHbbVwbzktrGtTplExze5kWd2hjq1xanjVdV7C3FxYKlwgv65w
+ ju8DMBZmwK3OZqJmds6YDmfZ39nTD2MkD5373I7I=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([91.8.163.58]) by mail.gmx.com
+ (mrgmx105 [212.227.17.168]) with ESMTPSA (Nemesis) id
+ 1MFKGP-1j1ie12Vuz-00FjFT; Tue, 24 Mar 2020 18:53:52 +0100
+Date: Tue, 24 Mar 2020 18:54:43 +0100
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: disk/mdraid1x_linux.c:181:15: warning: array subscript ...
+Content-Type: text/plain; charset="utf-8"
+Cc: pmenzel@molgen.mpg.de
+References: <c9220057-3f5d-ae09-6c86-7d5c17356e86@gmail.com>
 In-Reply-To: <c9220057-3f5d-ae09-6c86-7d5c17356e86@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2607:f8b0:4864:20::629
+Message-Id: <9634719282783168194@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:+b+upgKIDQoeOlMYeBGKUOGeFVwCRbZ6rwNl4l7z4xByLrI7OIR
+ 477W4iyMhC/cXTexvHWcBXXZZtUdwN12pt/YPIo/UEUlpfZ+dPixb/1/ebTG/ihE4O7SBx/
+ JXF41MUvWUe5ni/6YZ5zxEs3y/iFXFCDyyfyetmk0qq0WzlcUd+6nef9z9oOGSkiiNY018H
+ 75FPteO1PuvW0Rz0OjO3g==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:SDUEND5XkCA=:vCaBLDpuRjXmPvNR2GCTDu
+ h9TnnDU+bsko8MHE+sdo9epxOspkGS1iBMt6hAOcekbi4bIpsQ0fFkvyv+g6RUFVxtyLp81bN
+ c9lKDqvINY35WBtCd3MCgX2VSP848Lu61SCJyfSRP/HY8aYpnbTw2FH5EORSJKWj85VQ++zfy
+ BINI0jIGepPQgEs0Yz5TEgLQ3KJMa16l+lvHolrkrSCrXlGVrJ5uevYKt+a8qaon4hokfKq1O
+ aYK02BLEa252CLBJAnhnY2gdcsj2NGeXus1x4RMf+1eB0BH+yO8ZDcXbli6go/T2XbWP41CQL
+ jSMfxNXRxDpj0ilgVR+AMVthQKbjfDb4M4z7BfB3+PqkWsuTQsVy+ZKtw+ARGow1hkMKNhs9F
+ 4JsHQWYwYpLks2dx1fxPN5GApQnH936wZe13T4uKMDhnEk2FST5tKqcQw/ea2cWrFEiNASFjq
+ tUp/223FaFTFXQp3uqX3Uuk0LuCCW0aNZeb6t+hvGtKgk+uGVE6gwQcPkeUxfrhYUoqH7atJt
+ KrKHZ8Cp4325Oybs3oTUch16UVigREc7oZs2h4sMRqw+Wt5lwOuGS5DJo5sasx3SFsYW8hh9F
+ 7vshLk4Gcn7PVi6seu4oVP1DCpgBlUUlyxB0e+7+nejQ1VFfd8zTfewd/ytaVyaIrylW5YWae
+ xvlj7+5JcGjhVn1D0yuDeptDoOEVEqeFAoApE1bOZpXHr/CLHDGAZZTTeodkXox0j8k1blISu
+ zclT6nSnhGjPRrMzlryxGXpAQ3JcY3a8fFcm7BG3R0xZwno/Dz4kIKifLSZJicmCQPMDLhtXv
+ z8J1SpNGsjoeuM+LaGPWuRQlOQH19700/SY6DQuZVVTgkCPgXWH3U+KHzzI2+kokRLkjYJ6P5
+ RC39VTv+hOpeDRGetW1WtuUOAjNDZNqL8txExq4M+mvC30yJY5cpO5v7CTPt6TmlrmrP6pIrC
+ nvJcmhJ/Ei398ygx++xuOE/ENtQQSe5HfxjRU/Qi/tlT/KvjDdDeCK83lYKQEzJvsUARTHFo7
+ q30C3Xe1u1Bc1Z6qWt5+baozhuX0gG5dMvNK1qrI2AEbsxR8wB1wZShJhZ2R6sttzbiaRADY0
+ 7tMmhKmkXGKSyVEBKXq2kuYuauTcw6rk+ZWmpMFjqXG+ftZnj75U7dkvS1v+6TUDbSC3SakAB
+ teNPI9AtTWF959L5WZT0W9yeI/8/VsgIT8oreihgt/6JH1WJA0v2WGt2pjqpG9A4MwvEo36uJ
+ rQiw6ANzwJR8EzOAO
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 212.227.17.20
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -79,41 +68,56 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Mar 2020 17:04:55 -0000
+X-List-Received-Date: Tue, 24 Mar 2020 17:54:04 -0000
 
-my bad re: patch. pebkac (looking UP might help :-/ )
+Hi,
 
-with
+i wrote:
+> >                (char *) &sb.dev_roles - (char *) sb
+> >                + grub_le_to_cpu32 (sb.dev_number) * sizeof(grub_uint16_t)
 
-	diff -ur grub.ORIG/grub-core/disk/mdraid1x_linux.c grub/grub-core/disk/mdraid1x_linux.c
-	--- grub.ORIG/grub-core/disk/mdraid1x_linux.c	2020-03-24 09:24:08.656640265 -0700
-	+++ grub/grub-core/disk/mdraid1x_linux.c	2020-03-24 09:58:27.638619782 -0700
-	@@ -179,7 +179,8 @@
-	 
-	       if (grub_disk_read (disk, sector, 
-				  (char *) &sb.dev_roles[grub_le_to_cpu32 (sb.dev_number)]
-	-			  - (char *) &sb,
-	+			  ((char *) &sb.dev_roles - (char *) sb)
-	+			  + grub_le_to_cpu32 (sb.dev_number) * sizeof(grub_uint16_t),
-				  sizeof (role), &role))
-		return NULL;
+PGNet Dev wrote:
+> grub-core/disk/mdraid1x_linux.c:183:6: error: cannot convert to a
+> pointer type
 
-gcc10 build returns,
+My fault. I forgot the "&" before "sb".
 
-	...
-	make
-		...
-		grub-core/disk/mdraid1x_linux.c: In function ‘grub_mdraid_detect’:
-		grub-core/disk/mdraid1x_linux.c:182:6: error: cannot convert to a pointer type
-		  182 |      ((char *) &sb.dev_roles - (char *) sb)
-		      |      ^
-		grub-core/disk/mdraid1x_linux.c:181:16: error: called object is not a function or function pointer
-		  181 |      (char *) &sb.dev_roles[grub_le_to_cpu32 (sb.dev_number)]
-		      |                ^~
-		make[2]: *** [Makefile:7059: grub-core/disk/libgrubmods_a-mdraid1x_linux.o] Error 1
-		make[2]: Leaving directory '/usr/local/src/grub'
-		make[1]: *** [Makefile:11920: all-recursive] Error 1
-		make[1]: Leaving directory '/usr/local/src/grub'
-		make: *** [Makefile:3772: all] Error 2
+  (char *) &sb.dev_roles - (char *) &sb
+
+I invested time in examining the C riddle, not in testing my proposal
+by at least some dummy.
+
+Now this compiles for me without complaint by gcc -Wall
+
+ struct {
+   char a_array[10];
+   uint16_t dev_roles[0];
+ } sb;
+
+ printf("%u\n", (unsigned int) (((char *) &sb.dev_roles - (char *) &sb)
+                                + 2 * sizeof(uint16_t)));
+
+Running this program yields 14 as result. The same as with the equivalent
+of the old expression
+
+ printf("%u\n", (unsigned int) ((char *) &sb.dev_roles[2] - (char *) &sb));
+
+
+> not sure I'm reading your intent from your post,
+
+My observation is that not "dev_roles[0]" is to blame for the warning, but
+rather the computation which involves taking the address of an array
+element while not a single one is allocated.
+The resulting number is used as offset in a file, not in the sparsely
+allocated "struct grub_raid_super_1x sb".
+
+My proposal is to avoid "[...]" in the course of the computation.
+This should be valid for both ways to express an open ended struct:
+"dev_roles[0]" and "dev_roles[]".
+
+
+Have a nice day :)
+
+Thomas
 
 
