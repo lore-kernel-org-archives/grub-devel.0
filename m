@@ -1,36 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jH9Zx-00019R-LR
-	for mharc-grub-devel@gnu.org; Wed, 25 Mar 2020 13:12:34 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57886)
+	id 1jH9pp-0003Ez-Vy
+	for mharc-grub-devel@gnu.org; Wed, 25 Mar 2020 13:28:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60265)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jH9Zu-00018w-S1
- for grub-devel@gnu.org; Wed, 25 Mar 2020 13:12:31 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1jH9pn-0003En-0w
+ for grub-devel@gnu.org; Wed, 25 Mar 2020 13:28:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1jH9Zs-0001fr-Vn
- for grub-devel@gnu.org; Wed, 25 Mar 2020 13:12:30 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:34307)
+ (envelope-from <dkiper@net-space.pl>) id 1jH9pm-0007lU-2P
+ for grub-devel@gnu.org; Wed, 25 Mar 2020 13:28:54 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:34335)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jH9Zr-0001bA-L7
- for grub-devel@gnu.org; Wed, 25 Mar 2020 13:12:28 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:55190 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jH9pl-0007jK-MV
+ for grub-devel@gnu.org; Wed, 25 Mar 2020 13:28:54 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:55214 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1896276AbgCYRMP (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 25 Mar 2020 18:12:15 +0100
+ id S709108AbgCYR2u (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 25 Mar 2020 18:28:50 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 25 Mar 2020 18:12:13 +0100
+Date: Wed, 25 Mar 2020 18:28:47 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Leif Lindholm <leif@nuviainc.com>,
- agraf@csgraf.de, pjones@redhat.com, mjg59@google.com,
- phcoder@gmail.com, Milan Broz <gmazyland@gmail.com>
-Subject: Re: [PATCH v3 0/5] Support Argon2 KDF in LUKS2
-Message-ID: <20200325171213.rmkmiw5vydy4o5yp@tomti.i.net-space.pl>
-References: <cover.1583866610.git.ps@pks.im>
+To: Simon Hardy <simon.hardy@itdev.co.uk>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] Fix GRUB i386-pc build with Ubuntu gcc
+Message-ID: <20200325172847.vezsk3n5kwcvovqh@tomti.i.net-space.pl>
+References: <20200324132911.GA358144@itdev.co.uk>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1583866610.git.ps@pks.im>
+In-Reply-To: <20200324132911.GA358144@itdev.co.uk>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -46,33 +44,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 25 Mar 2020 17:12:32 -0000
+X-List-Received-Date: Wed, 25 Mar 2020 17:28:56 -0000
 
-Hi Patrick,
+On Tue, Mar 24, 2020 at 01:29:12PM +0000, Simon Hardy wrote:
+> With recent versions of gcc on Ubuntu a very large lzma_decompress.img file is
+> output. (e.g. 134479600 bytes instead of 2864.) This causes grub-mkimage to
+> fail with: "error: Decompressor is too big."
+>
+> This seems to be caused by a section .note.gnu.property that is placed at an
+> offset such that objcopy needs to pad the img file with zeros.
+>
+> This issue is present on:
+> Ubuntu 19.10 with gcc (Ubuntu 8.3.0-26ubuntu1~19.10) 8.3.0
+> Ubuntu 19.10 with gcc (Ubuntu 9.2.1-9ubuntu2) 9.2.1 20191008
+>
+> This issue is not present on:
+> Ubuntu 19.10 with gcc (Ubuntu 7.5.0-3ubuntu1~19.10) 7.5.0
+> RHEL 8.0 with gcc 8.3.1 20190507 (Red Hat 8.3.1-4)
+>
+> The issue can be fixed by removing the section using objcopy as shown in this
+> patch:
+>
+> Signed-off-by: Simon Hardy <simon.hardy@itdev.co.uk>
 
-On Tue, Mar 10, 2020 at 07:58:27PM +0100, Patrick Steinhardt wrote:
-> Hi,
->
-> this is the third version of my patchset to support the Argon2 KDF in
-> LUKS2. The following things have changed in comparison to v2:
->
->     - Improved the GRUB_UINT_C macros to not use `elif 1` and fixed
->       indentation.
->
->     - Dropped the upstreamed patch to fix a missing newline.
->
->     - Reworked how we allocate memory on EFI. Previously, we always
->       targeted to acquire 1/4 of available memory. Now we're always
->       trying to allocate MAX_HEAP_SIZE (1.6GB) but clamp it to at most
->       1/2 of available memory and at least MIN_HEAP_SIZE (100MB).
->
-> So especially the last part is the interesting one. I _think_ that it's
-> roughly what Leif had in mind, but please do correct me if I'm wrong.
-
-So, according to our earlier discussion I am not treating this patchset
-as a release material. However, I would like to merge fixed version of
-it after the release. In the meantime I am investigating the legal matter
-related to this patchset.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
