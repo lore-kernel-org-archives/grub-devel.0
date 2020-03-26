@@ -1,40 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jHa7o-0007V7-1Y
-	for mharc-grub-devel@gnu.org; Thu, 26 Mar 2020 17:33:16 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52904)
+	id 1jHbGe-0006HK-57
+	for mharc-grub-devel@gnu.org; Thu, 26 Mar 2020 18:46:28 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50550)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jHa7l-0007Pl-B4
- for grub-devel@gnu.org; Thu, 26 Mar 2020 17:33:14 -0400
+ (envelope-from <zide.chen@intel.com>) id 1jHbGb-0006HB-1U
+ for grub-devel@gnu.org; Thu, 26 Mar 2020 18:46:26 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1jHa7k-0005mw-5R
- for grub-devel@gnu.org; Thu, 26 Mar 2020 17:33:13 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:36564)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jHa7j-0005i0-Qe
- for grub-devel@gnu.org; Thu, 26 Mar 2020 17:33:12 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57818 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1943211AbgCZVdF (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 26 Mar 2020 22:33:05 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 26 Mar 2020 22:33:01 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Michael Chang <mchang@suse.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Olaf Hering <olaf@aepfle.de>, phcoder@gmail.com
-Subject: Re: [PATCH v1] fix kernel cmdline corruption
-Message-ID: <20200326213301.rkjeb3ljdlaywgmd@tomti.i.net-space.pl>
-References: <20200318111312.21684-1-olaf@aepfle.de>
- <20200319074828.GA3325@mazu>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20200319074828.GA3325@mazu>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 84.10.22.86
+ (envelope-from <zide.chen@intel.com>) id 1jHbGZ-0004O9-0w
+ for grub-devel@gnu.org; Thu, 26 Mar 2020 18:46:24 -0400
+Received: from mga06.intel.com ([134.134.136.31]:27826)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <zide.chen@intel.com>) id 1jHbGY-0004I9-OZ
+ for grub-devel@gnu.org; Thu, 26 Mar 2020 18:46:22 -0400
+IronPort-SDR: akfVWnye3RmCGb40NIC5duXoxzmaf1UAoGRYNOxUyoQyBSaRS6K9x6Ms5h+Cc44FwxnVoRYGRn
+ fB0wqA6uYglg==
+X-Amp-Result: SKIPPED(no attachment in message)
+X-Amp-File-Uploaded: False
+Received: from fmsmga001.fm.intel.com ([10.253.24.23])
+ by orsmga104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 26 Mar 2020 15:46:18 -0700
+IronPort-SDR: xMPoMRhpfsiWqBGzlQPiNEDZ1YEWUXGAzt02vb+/NNNtyGtQSDMcJz7hrEUhG+Zx+a+yXPSrOl
+ iEKSyCtFn9zA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="5.72,310,1580803200"; d="scan'208";a="358309329"
+Received: from nmnguye1-mobl.amr.corp.intel.com (HELO
+ zedchen-MOBL.amr.corp.intel.com) ([10.255.74.48])
+ by fmsmga001.fm.intel.com with ESMTP; 26 Mar 2020 15:46:17 -0700
+From: Zide Chen <zide.chen@intel.com>
+To: grub-devel@gnu.org
+Cc: Zide Chen <zide.chen@intel.com>
+Subject: [PATCH] multiboot2: enable quirk-modules-after-kernel
+Date: Thu, 26 Mar 2020 15:46:16 -0700
+Message-Id: <1585262776-191-1-git-send-email-zide.chen@intel.com>
+X-Mailer: git-send-email 1.9.1
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
+X-Received-From: 134.134.136.31
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -46,39 +46,190 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Mar 2020 21:33:14 -0000
+X-List-Received-Date: Thu, 26 Mar 2020 22:46:26 -0000
 
-CC-ing Vladimir...
+In multiboot2, currently there is no way to control where to load the
+modules. In case of user wants to reserve low address for specific
+usage, this quirk is useful.
 
-On Thu, Mar 19, 2020 at 03:48:28PM +0800, Michael Chang wrote:
-> Hi Olaf,
->
-> The patch rang a bell to me and eventually I figured out that I had
-> similar patch posted.
->
-> https://lists.gnu.org/archive/html/grub-devel/2018-04/msg00038.html
+Signed-off-by: Zide Chen <zide.chen@intel.com>
+---
+ grub-core/loader/i386/multiboot_mbi.c |  1 -
+ grub-core/loader/multiboot.c          | 23 ++++++++++++-----------
+ grub-core/loader/multiboot_elfxx.c    |  7 ++++---
+ grub-core/loader/multiboot_mbi2.c     |  2 ++
+ include/grub/multiboot.h              |  1 +
+ include/grub/multiboot2.h             |  8 ++++++++
+ 6 files changed, 27 insertions(+), 15 deletions(-)
 
-Yeah, it looks that it fell through the cracks...
+diff --git a/grub-core/loader/i386/multiboot_mbi.c b/grub-core/loader/i386/multiboot_mbi.c
+index ad3cc292fd18..18aaac847011 100644
+--- a/grub-core/loader/i386/multiboot_mbi.c
++++ b/grub-core/loader/i386/multiboot_mbi.c
+@@ -63,7 +63,6 @@ static int bootdev_set;
+ static grub_size_t elf_sec_num, elf_sec_entsize;
+ static unsigned elf_sec_shstrndx;
+ static void *elf_sections;
+-grub_multiboot_quirks_t grub_multiboot_quirks;
+ 
+ static grub_err_t
+ load_kernel (grub_file_t file, const char *filename,
+diff --git a/grub-core/loader/multiboot.c b/grub-core/loader/multiboot.c
+index 4a98d7082598..f9f66378dfb2 100644
+--- a/grub-core/loader/multiboot.c
++++ b/grub-core/loader/multiboot.c
+@@ -32,6 +32,8 @@
+ #include <grub/multiboot2.h>
+ #define GRUB_MULTIBOOT_CONSOLE_FRAMEBUFFER GRUB_MULTIBOOT2_CONSOLE_FRAMEBUFFER
+ #define GRUB_MULTIBOOT_CONSOLE_EGA_TEXT GRUB_MULTIBOOT2_CONSOLE_EGA_TEXT
++#define GRUB_MULTIBOOT_QUIRKS_NONE GRUB_MULTIBOOT2_QUIRKS_NONE
++#define GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL GRUB_MULTIBOOT2_QUIRK_MODULES_AFTER_KERNEL
+ #define GRUB_MULTIBOOT(x) grub_multiboot2_ ## x
+ #else
+ #include <grub/multiboot.h>
+@@ -210,7 +212,8 @@ grub_multiboot_unload (void)
+   return GRUB_ERR_NONE;
+ }
+ 
+-static grub_uint64_t highest_load;
++GRUB_MULTIBOOT (quirks_t) GRUB_MULTIBOOT (quirks);
++grub_uint64_t GRUB_MULTIBOOT (highest_load);
+ 
+ #define MULTIBOOT_LOAD_ELF64
+ #include "multiboot_elfxx.c"
+@@ -291,32 +294,32 @@ grub_cmd_multiboot (grub_command_t cmd __attribute__ ((unused)),
+ 
+   grub_loader_unset ();
+ 
+-  highest_load = 0;
++  GRUB_MULTIBOOT (highest_load) = 0;
+ 
+-#ifndef GRUB_USE_MULTIBOOT2
+-  grub_multiboot_quirks = GRUB_MULTIBOOT_QUIRKS_NONE;
++  GRUB_MULTIBOOT (quirks) = GRUB_MULTIBOOT_QUIRKS_NONE;
+   int option_found = 0;
+ 
+   do
+     {
+       option_found = 0;
++#ifndef GRUB_USE_MULTIBOOT2
+       if (argc != 0 && grub_strcmp (argv[0], "--quirk-bad-kludge") == 0)
+ 	{
+ 	  argc--;
+ 	  argv++;
+ 	  option_found = 1;
+-	  grub_multiboot_quirks |= GRUB_MULTIBOOT_QUIRK_BAD_KLUDGE;
++	  GRUB_MULTIBOOT (quirks) |= GRUB_MULTIBOOT_QUIRK_BAD_KLUDGE;
+ 	}
++#endif
+ 
+       if (argc != 0 && grub_strcmp (argv[0], "--quirk-modules-after-kernel") == 0)
+ 	{
+ 	  argc--;
+ 	  argv++;
+ 	  option_found = 1;
+-	  grub_multiboot_quirks |= GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL;
++	  GRUB_MULTIBOOT (quirks) |= GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL;
+ 	}
+     } while (option_found);
+-#endif
+ 
+   if (argc == 0)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+@@ -392,11 +395,9 @@ grub_cmd_module (grub_command_t cmd __attribute__ ((unused)),
+   if (! file)
+     return grub_errno;
+ 
+-#ifndef GRUB_USE_MULTIBOOT2
+   lowest_addr = 0x100000;
+-  if (grub_multiboot_quirks & GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL)
+-    lowest_addr = ALIGN_UP (highest_load + 1048576, 4096);
+-#endif
++  if (GRUB_MULTIBOOT (quirks) & GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL)
++    lowest_addr = ALIGN_UP (GRUB_MULTIBOOT (highest_load) + 1048576, 4096);
+ 
+   size = grub_file_size (file);
+   if (size)
+diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
+index 70cd1db513e6..8adce7b3489b 100644
+--- a/grub-core/loader/multiboot_elfxx.c
++++ b/grub-core/loader/multiboot_elfxx.c
+@@ -89,17 +89,18 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+     if (phdr(i)->p_type == PT_LOAD)
+       {
+ 	mld->link_base_addr = grub_min (mld->link_base_addr, phdr(i)->p_paddr);
+-	highest_load = grub_max (highest_load, phdr(i)->p_paddr + phdr(i)->p_memsz);
++	GRUB_MULTIBOOT (highest_load) = grub_max (GRUB_MULTIBOOT (highest_load),
++			phdr(i)->p_paddr + phdr(i)->p_memsz);
+       }
+ 
+ #ifdef MULTIBOOT_LOAD_ELF64
+-  if (highest_load >= 0x100000000)
++  if (GRUB_MULTIBOOT(highest_load) >= 0x100000000)
+     return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
+ #endif
+ 
+   if (mld->relocatable)
+     {
+-      load_size = highest_load - mld->link_base_addr;
++      load_size = GRUB_MULTIBOOT(highest_load) - mld->link_base_addr;
+ 
+       grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, "
+ 		    "load_size=0x%x, avoid_efi_boot_services=%d\n",
+diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
+index 18e766c7b31c..3883732df531 100644
+--- a/grub-core/loader/multiboot_mbi2.c
++++ b/grub-core/loader/multiboot_mbi2.c
+@@ -315,8 +315,10 @@ grub_multiboot2_load (grub_file_t file, const char *filename)
+ 	  grub_free (mld.buffer);
+ 	  return err;
+ 	}
++
+       mld.link_base_addr = load_addr;
+       mld.load_base_addr = get_physical_target_address (ch);
++      grub_multiboot2_highest_load = mld.load_base_addr + code_size;
+       source = get_virtual_current_address (ch);
+ 
+       grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, load_base_addr=0x%x, "
+diff --git a/include/grub/multiboot.h b/include/grub/multiboot.h
+index bd0a9873e6c1..3d7c5ad29318 100644
+--- a/include/grub/multiboot.h
++++ b/include/grub/multiboot.h
+@@ -107,6 +107,7 @@ grub_multiboot_load_elf (mbi_load_data_t *mld);
+ extern grub_size_t grub_multiboot_pure_size;
+ extern grub_size_t grub_multiboot_alloc_mbi;
+ extern grub_uint32_t grub_multiboot_payload_eip;
++extern grub_uint64_t grub_multiboot_highest_load;
+ 
+ 
+ #endif /* ! GRUB_MULTIBOOT_HEADER */
+diff --git a/include/grub/multiboot2.h b/include/grub/multiboot2.h
+index 502d34ef1804..fa74508afcda 100644
+--- a/include/grub/multiboot2.h
++++ b/include/grub/multiboot2.h
+@@ -27,6 +27,13 @@
+ #include <grub/types.h>
+ #include <grub/err.h>
+ 
++typedef enum
++  {
++    GRUB_MULTIBOOT2_QUIRKS_NONE = 0,
++    GRUB_MULTIBOOT2_QUIRK_MODULES_AFTER_KERNEL = 1
++  } grub_multiboot2_quirks_t;
++extern grub_multiboot2_quirks_t grub_multiboot2_quirks;
++
+ extern struct grub_relocator *grub_multiboot2_relocator;
+ 
+ void grub_multiboot2 (int argc, char *argv[]);
+@@ -99,6 +106,7 @@ grub_multiboot2_load_elf (mbi_load_data_t *mld);
+ extern grub_size_t grub_multiboot2_pure_size;
+ extern grub_size_t grub_multiboot2_alloc_mbi;
+ extern grub_uint32_t grub_multiboot2_payload_eip;
++extern grub_uint64_t grub_multiboot2_highest_load;
+ 
+ 
+ #endif /* ! GRUB_MULTIBOOT_HEADER */
+-- 
+2.17.1
 
-> In short, the issue is not only in the fix itself, but also to take care
-> and provide a measure to avoid incompatible grub.cfg before and after
-> the patch.
->
-> To recap, there were two options provided to deal with the compatibilty
-> issue.
->
-> 1. Introduce a shell variable to disable the change, whenever anything
-> goes wrong.
->
-> 2. Use readonly feature variable similar to $feature_menuentry_id that
-> can be used to detect capability and apply settings accordingly, thus
-> still fulfill the requirement of one grub.cfg can work for all versions
-> IMHO.
->
-> I am in favour of #2, but still they didn't seem to have upstream's
-> consent yet.
-
-Michael, please prepare a patch and CC Olaf and Vladimir on it.
-
-Daniel
 
