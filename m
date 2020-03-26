@@ -1,102 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jHJG4-0003W6-85
-	for mharc-grub-devel@gnu.org; Wed, 25 Mar 2020 23:32:40 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60060)
+	id 1jHJXZ-0007WE-QP
+	for mharc-grub-devel@gnu.org; Wed, 25 Mar 2020 23:50:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33961)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <MChang@suse.com>) id 1jHJFz-0003Vf-NL
- for grub-devel@gnu.org; Wed, 25 Mar 2020 23:32:37 -0400
+ (envelope-from <pgnet.dev@gmail.com>) id 1jHJXV-0007W6-TO
+ for grub-devel@gnu.org; Wed, 25 Mar 2020 23:50:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1jHJFw-0002BU-8I
- for grub-devel@gnu.org; Wed, 25 Mar 2020 23:32:34 -0400
-Received: from m4a0073g.houston.softwaregrp.com ([15.124.2.131]:52842)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1jHJFw-0002Ai-0t
- for grub-devel@gnu.org; Wed, 25 Mar 2020 23:32:32 -0400
-Received: FROM m4a0073g.houston.softwaregrp.com (15.120.17.147) BY
- m4a0073g.houston.softwaregrp.com WITH ESMTP; 
- Thu, 26 Mar 2020 03:29:55 +0000
-Received: from M4W0334.microfocus.com (2002:f78:1192::f78:1192) by
- M4W0335.microfocus.com (2002:f78:1193::f78:1193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10; Thu, 26 Mar 2020 03:29:48 +0000
-Received: from NAM10-MW2-obe.outbound.protection.outlook.com (15.124.8.13) by
- M4W0334.microfocus.com (15.120.17.146) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10 via Frontend Transport; Thu, 26 Mar 2020 03:29:48 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=cLoifbIGZ/MSO451SI1HV1yiI9hKxWEGqH4QAuJs5aEOL/bTzWfhCqCiaf2Rk+tTupG8hONWSMqp0nvtZyDbMZY+HTglY9Bbjqj1hv+RWqroGxAOUtYWyNDswki6fhNa7Nw39NNN+snxj2wAwHr5IEzu/NizFH90/TX0ZKqR9loU6uRUb12UIwSSJv61KARCJXZATIFAVyH0eEUVcJp6hTo13g2VB4jDtqWAcv66kXLJkBO0Vy9i0jyeFoaJieAMoCcx6lX2mkgaB0BRlF9JwRotxN+wZ3dYkrnlEEru8LQ9BVatlBhO2itMIcY7QphMfUNrZdm+oZxL4e05VMRQ1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EQiDfSa/erVJZTGYJr41CYf0fIM3JVtm853J7isW+gw=;
- b=i2/Aiti34f4jhveXgjFdxfEn6EvnJXco2LOweHzbqlFkhDuoQ5OXBoNzOF/5y9Kmqx9UPG53msrmaQXp6HaBVj0a4z7+7sf6JqAn1SSy3ii00PQzLfIivT7ZFkn1Ycpzb0COSi0IZgpOXRgMuOvzpdOjjpSf7Wguv4LRUAGC89W08ZXB9RxaIBDXJbzTOJKGU7TLr9VwRqFaNAOqgqHn7DEOrFDNBdT38tQ/T5RXslv7jdzBQmyfBd5JsaNngh7YP7kyR6aex/aCzST9HBzy960LX02IUcvdgtbmuMgpCkU8r8bMazuuxRE+p1nx0CHupwdm42XVyfii41EkfM84Zg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Authentication-Results: spf=none (sender IP is )
- smtp.mailfrom=MChang@suse.com; 
-Received: from BY5PR18MB3140.namprd18.prod.outlook.com (2603:10b6:a03:1a1::17)
- by BY5PR18MB3361.namprd18.prod.outlook.com (2603:10b6:a03:1ab::13)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.2856.19; Thu, 26 Mar
- 2020 03:29:46 +0000
-Received: from BY5PR18MB3140.namprd18.prod.outlook.com
- ([fe80::a404:f256:fbe8:c2d]) by BY5PR18MB3140.namprd18.prod.outlook.com
- ([fe80::a404:f256:fbe8:c2d%4]) with mapi id 15.20.2856.019; Thu, 26 Mar 2020
- 03:29:46 +0000
-Date: Thu, 26 Mar 2020 11:29:39 +0800
-From: Michael Chang <mchang@suse.com>
-To: PGNet Dev <pgnet.dev@gmail.com>
-CC: The development of GNU GRUB <grub-devel@gnu.org>, <pmenzel@molgen.mpg.de>
-Subject: Re: disk/mdraid1x_linux.c:181:15: warning: array subscript ...
-Message-ID: <20200326032939.GB4258@mercury>
-References: <c9220057-3f5d-ae09-6c86-7d5c17356e86@gmail.com>
- <9634719282783168194@scdbackup.webframe.org>
- <20200325072728.GA13446@mercury>
- <4529f884-f8d0-1cf5-0331-0c76d1b5e4bc@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <4529f884-f8d0-1cf5-0331-0c76d1b5e4bc@gmail.com>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-ClientProxiedBy: DM5PR07CA0061.namprd07.prod.outlook.com
- (2603:10b6:4:ad::26) To BY5PR18MB3140.namprd18.prod.outlook.com
- (2603:10b6:a03:1a1::17)
+ (envelope-from <pgnet.dev@gmail.com>) id 1jHJXT-0008R4-L1
+ for grub-devel@gnu.org; Wed, 25 Mar 2020 23:50:41 -0400
+Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432]:42070)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <pgnet.dev@gmail.com>) id 1jHJXT-0008Q3-Cu
+ for grub-devel@gnu.org; Wed, 25 Mar 2020 23:50:39 -0400
+Received: by mail-pf1-x432.google.com with SMTP id 22so2113804pfa.9
+ for <grub-devel@gnu.org>; Wed, 25 Mar 2020 20:50:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=reply-to:to:cc:from:subject:message-id:date:user-agent:mime-version
+ :content-language:content-transfer-encoding;
+ bh=2Kz3SDb7xuGgHgAajF2+KtzrBUYEBP6H6MVFv74SXZw=;
+ b=ll8CFuvhmTj58033qXjCe3ViUdJmegjLivR6S+LLhjDymyzvV6AyV/+K1hAtZJsU8f
+ CTVojT/YluWsfuTNKN78RL19emekeStQzPpYhRB+438f304S3l1oOkftOEPwaupPwFCY
+ q8J/ifYh3Epg+yM1PVDRbYCCNh7rEW/raFBLCQV99yI/QcDe+uoY1yzlPqZs/02UezXt
+ iPg0qU5ItfKWGNhdG4X7KtyqBJxZalvNIg5JULIpjBYMtCIuq1iMPcVI1QL6ch4uBMVH
+ 1g+G/eh9G13Lz/zqgpiyLckckj5Np2Wie23gugsaqL2X1o42A1gF2gYEu3Tz2rFCsWXx
+ 10wA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:reply-to:to:cc:from:subject:message-id:date
+ :user-agent:mime-version:content-language:content-transfer-encoding;
+ bh=2Kz3SDb7xuGgHgAajF2+KtzrBUYEBP6H6MVFv74SXZw=;
+ b=BhaAk40E4NTXNsHXHSToQa9f2pAi5NWizWbcqWeRnDHgFlKrI6VRK+4TO81EZXHpp8
+ Lh9TrHEaa06Qkzkde2KqaQKnGNFwAZ6qoakNZ5Bt9RX/SodY/cuBZ00laV46bfqYWy4n
+ 2M6SJ9iVOtm7JRYBn6WE9aJ9pk0eN/nELAn4Y4wG1af+8o5wYaBhAUb1RHcOLJYdjHWp
+ jYZRs8XiEwAie+w+TftOTjNsXqbWK+mb81y4wtEx/ax49KgYzNU+iIi5UEr/ziUAImAW
+ iVRLFyNoCGy7V06tGcwFg8jvPhylTqvQFWSOlKnbDfbrcusuATWIBJ39olCRmuKOVBWu
+ TRvw==
+X-Gm-Message-State: ANhLgQ09s7Tkb7WYUx2OC/gh8mJSvZFAqdyaGw5yMNnvRnnvptGCm5El
+ oyH1/jgvM3ulXrna2pDnaJY=
+X-Google-Smtp-Source: ADFU+vvbZxmeP5RMuzrHMLX+8DeiLCO3ybRB/M5yNEOWzheMDfYseo9fiE6lVZDZ0eOWBK23FM/Bnw==
+X-Received: by 2002:a62:834c:: with SMTP id h73mr6938207pfe.59.1585194637930; 
+ Wed, 25 Mar 2020 20:50:37 -0700 (PDT)
+Received: from mua.localhost (99-7-172-215.lightspeed.snmtca.sbcglobal.net.
+ [99.7.172.215])
+ by smtp.gmail.com with ESMTPSA id k1sm495760pgg.56.2020.03.25.20.50.37
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Wed, 25 Mar 2020 20:50:37 -0700 (PDT)
+Reply-To: pgnet.dev@gmail.com
+To: grub-devel@gnu.org
+Cc: mchang@suse.com
+From: PGNet Dev <pgnet.dev@gmail.com>
+Subject: =?UTF-8?B?ZnMvbnRmc2NvbXAuYzo4MjoxMTogZXJyb3I6IOKAmGZsZ+KAmSBtYXkg?=
+ =?UTF-8?Q?be_used_uninitialized_in_this_function_=5b-Werror=3dmaybe-uniniti?=
+ =?UTF-8?Q?alized=5d?=
+Message-ID: <bb19a213-63ee-3eb8-463c-3721f01f981d@gmail.com>
+Date: Wed, 25 Mar 2020 20:50:36 -0700
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.6.0
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from mercury (36.226.146.226) by
- DM5PR07CA0061.namprd07.prod.outlook.com (2603:10b6:4:ad::26) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2835.21 via Frontend Transport; Thu, 26 Mar 2020 03:29:44 +0000
-X-Originating-IP: [36.226.146.226]
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 59f333d9-c3b2-46df-a6f8-08d7d135ee5d
-X-MS-TrafficTypeDiagnostic: BY5PR18MB3361:
-X-Microsoft-Antispam-PRVS: <BY5PR18MB336104538A04243CFF4DA7DAABCF0@BY5PR18MB3361.namprd18.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:8882;
-X-Forefront-PRVS: 0354B4BED2
-X-Forefront-Antispam-Report: SFV:NSPM;
- SFS:(10019020)(4636009)(346002)(376002)(366004)(136003)(396003)(39860400002)(6496006)(52116002)(53546011)(9686003)(66946007)(2906002)(1076003)(66556008)(66476007)(33716001)(4326008)(5660300002)(6916009)(55016002)(26005)(956004)(9576002)(16526019)(478600001)(81166006)(81156014)(6666004)(186003)(86362001)(8676002)(8936002)(316002)(33656002);
- DIR:OUT; SFP:1102; SCL:1; SRVR:BY5PR18MB3361;
- H:BY5PR18MB3140.namprd18.prod.outlook.com; FPR:; SPF:None; LANG:en;
- PTR:InfoNoRecords; 
-Received-SPF: None (protection.outlook.com: suse.com does not designate
- permitted sender hosts)
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: mIIeRjuVWtphEfhYKAcpV/Ufx+Xp0UVumjz3UbPeedqO6H+4vL+vMxxi9ndYlhQN30it7YMLHmvsmgn87Axua2cvwTqLU12tU86kTycQjrEl8/dtjU8ecA5iAk866T1p8S2ZsZFcCZuG5WQRB77PUqI/QVRx91uCSjxQqPb0ri1nG/rxfxttXwFW3V3+mQ5tez1zXs5RqoGW3iIXGkWWu7Jqe4bE2tdgnIC9n1Kqu4lofaMxv2z9ol9la5sPqmKF7USfiIQ92cECWz528/TLiJWiVLlP9LhpVhMUv6i1eYIZ5cArA+t08yALFtF3DgjNQGgmk34HLBBJJHugP3zipFzIaC8lZXbuZ1VQN3kd5xQwNrono9z4mwPWw30D9todHSPMgvLYissuEUqTJ5KqAIqG5G4ayJzIeQR6hZsd68GNLvRaVHmHbat0v5MrejFV
-X-MS-Exchange-AntiSpam-MessageData: MEygDP1cufKWOGREHEqZnxSCTDaoeRfZsnPquwMlBXGLUdPJB9Qi54kxoo7qlp9r/PzrubOPuVb57nB15/63oRwUPQ2NQfvTDsB1M5pWBFagi/XU6Vps9sCm65UdQxsTj5T+M3xNulotOgMHAzsL0A==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 59f333d9-c3b2-46df-a6f8-08d7d135ee5d
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 26 Mar 2020 03:29:46.3818 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 856b813c-16e5-49a5-85ec-6f081e13b527
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: lHhkYUz+dIwyfp+xfCwsqEyck4cf2US5ROE7SG1xRZDASJnfhpG5+5bQObQ/2qrK
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3361
-X-OriginatorOrg: suse.com
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 15.124.2.131
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: base64
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2607:f8b0:4864:20::432
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -108,93 +74,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 26 Mar 2020 03:32:37 -0000
+X-List-Received-Date: Thu, 26 Mar 2020 03:50:44 -0000
 
-On Wed, Mar 25, 2020 at 08:35:58AM -0700, PGNet Dev wrote:
-> On 3/25/20 12:27 AM, Michael Chang wrote:
-> > It would be great if you can help to test patch to solve the build
-> > problem for gcc-10 in your system or not.
->=20
-> with your patches, no immediate mdraid1x or zfs build errors
-
-Thanks a lot for your test and validation.
-
-> one does surface, now, for ntfscomp ...
-
-I am also using openSUSE, somehow I didn't have the ntfscomp build error
-on my gcc-10 build test. :(
-
-Would you mind to start a new thread for it ?
-
-Thanks,
-Michael
-
->=20
-> gcc --version
-> 	gcc (SUSE Linux) 10.0.1 20200320 (experimental) [revision 7d4549b2cd209e=
-b621453ce13be7ffd84ffa720a]
->=20
-> cd grub
-> git log -n1
->       1 commit 552c9fd08122a3036c724ce96dfe68aa2f75705f (HEAD -> master, =
-origin/master, origin/HEAD)
->       2 Author: Patrick Steinhardt <ps@pks.im>
->       3 Date:   Sat Mar 7 17:29:09 2020 +0100
->=20
-> patch -p1 < /tmp/grub_patches/0001-mdraid1x_linux-Fix-gcc10-error-Werror-=
-array-bounds.patch
-> 	patching file grub-core/disk/mdraid1x_linux.c
-> patch -p1 < /tmp/grub_patches/0002-zfs-Fix-gcc10-error-Werror-zero-length=
--bounds.patch
-> 	patching file grub-core/fs/zfs/zfs.c
-> 	patching file include/grub/zfs/zap_leaf.h
->=20
-> unset CC CPP
-> ./bootstrap
-> ./autogen.sh
-> ./configure
-> make V=3D1 -j${CORES}
-> 	...
-> 	make[2]: Entering directory '/usr/local/src/grub'
-> 	gcc -DHAVE_CONFIG_H -I.  -Wall -W -DGRUB_UTIL=3D1 -D_FILE_OFFSET_BITS=3D=
-64 -I./include -DGRUB_FILE=3D\"grub-core/fs/ntfscomp.c\" -I. -I. -I. -I. -I=
-./include -I./include -I./grub-core/lib/libgcrypt-grub/src/  -I./grub-core/=
-lib/minilzo -I./grub-core/lib/xzembed -I./grub-core/lib/zstd -DMINILZO_HAVE=
-_CONFIG_H -O3 -Wall -fstack-protector-strong -funwind-tables -fasynchronous=
--unwind-tables -fmessage-length=3D0 -grecord-gcc-switches -march=3Dnative -=
-mtune=3Dnative -D_FORTIFY_SOURCE=3D2 -D_FILE_OFFSET_BITS=3D64 -Wall -W -Wsh=
-adow -Wpointer-arith -Wundef -Wchar-subscripts -Wcomment -Wdeprecated-decla=
-rations -Wdisabled-optimization -Wdiv-by-zero -Wfloat-equal -Wformat-extra-=
-args -Wformat-security -Wformat-y2k -Wimplicit -Wimplicit-function-declarat=
-ion -Wimplicit-int -Wmain -Wmissing-braces -Wmissing-format-attribute -Wmul=
-tichar -Wparentheses -Wreturn-type -Wsequence-point -Wshadow -Wsign-compare=
- -Wswitch -Wtrigraphs -Wunknown-pragmas -Wunused -Wunused-function -Wunused=
--label -Wunused-parameter -Wunused-value  -Wunused-variable -Wwrite-strings=
- -Wnested-externs -Wstrict-prototypes -Wcast-align  -Wextra -Wattributes -W=
-endif-labels -Winit-self -Wint-to-pointer-cast -Winvalid-pch -Wmissing-fiel=
-d-initializers -Wnonnull -Woverflow -Wvla -Wpointer-to-int-cast -Wstrict-al=
-iasing -Wvariadic-macros -Wvolatile-register-var -Wpointer-sign -Wmissing-i=
-nclude-dirs -Wmissing-prototypes -Wmissing-declarations -Wformat=3D2 -Werro=
-r  -fno-builtin -Wno-undef -O3 -Wall -fstack-protector-strong -funwind-tabl=
-es -fasynchronous-unwind-tables -fmessage-length=3D0 -grecord-gcc-switches =
--march=3Dnative -mtune=3Dnative -MT grub-core/fs/libgrubmods_a-ntfscomp.o -=
-MD -MP -MF grub-core/fs/.deps-util/libgrubmods_a-ntfscomp.Tpo -c -o grub-co=
-re/fs/libgrubmods_a-ntfscomp.o `test -f 'grub-core/fs/ntfscomp.c' || echo '=
-./'`grub-core/fs/ntfscomp.c
-> 	grub-core/fs/ntfscomp.c: In function =E2=80=98read_block=E2=80=99:
-> 	grub-core/fs/ntfscomp.c:82:11: error: =E2=80=98flg=E2=80=99 may be used =
-uninitialized in this function [-Werror=3Dmaybe-uninitialized]
-> 	   82 |       if (flg & 0x8000)
-> 	      |           ^~~
-> 	grub-core/fs/ntfscomp.c:74:17: note: =E2=80=98flg=E2=80=99 was declared =
-here
-> 	   74 |   grub_uint16_t flg, cnt;
-> 	      |                 ^~~
-> 	cc1: all warnings being treated as errors
-> 	make[2]: *** [Makefile:7647: grub-core/fs/libgrubmods_a-ntfscomp.o] Erro=
-r 1
-> 	make[2]: Leaving directory '/usr/local/src/grub'
-> 	make[1]: *** [Makefile:11920: all-recursive] Error 1
-> 	make[1]: Leaving directory '/usr/local/src/grub'
-> 	make: *** [Makefile:3772: all] Error 2
+YnVpbGRpbmcNCg0KCWNkIGdydWINCglnaXQgbG9nIHwgaGVhZCAtbjUNCgkJY29tbWl0IDU1
+MmM5ZmQwODEyMmEzMDM2YzcyNGNlOTZkZmU2OGFhMmY3NTcwNWYNCgkJQXV0aG9yOiBQYXRy
+aWNrIFN0ZWluaGFyZHQgPHBzQHBrcy5pbT4NCgkJRGF0ZTogICBTYXQgTWFyIDcgMTc6Mjk6
+MDkgMjAyMCArMDEwMA0KDQoJCSAgICBnbnVsaWI6IEZpeCBidWlsZCBvZiBiYXNlNjQgd2hl
+biBjb21waWxpbmcgd2l0aCBtZW1vcnkgZGVidWdnaW5nDQoNCndpdGgNCg0KCWdjYyAtLXZl
+cnNpb24NCgkJZ2NjIChTVVNFIExpbnV4KSAxMC4wLjEgMjAyMDAzMjQgKGV4cGVyaW1lbnRh
+bCkgW3JldmlzaW9uIDc1YzI0YTA4ZDY5N2Q2NDQyZmU2YzI2MTQyZjA1NTlmODAzYWY5Nzdd
+DQoNCnBhdGNoZWQNCg0KCXBhdGNoIC1wMSA8IC90bXAvZ3J1Yl9wYXRjaGVzL2dydWJfcGF0
+Y2hlcy8wMDAxLW1kcmFpZDF4X2xpbnV4LUZpeC1nY2MxMC1lcnJvci1XZXJyb3ItYXJyYXkt
+Ym91bmRzLnBhdGNoDQoJCXBhdGNoaW5nIGZpbGUgZ3J1Yi1jb3JlL2Rpc2svbWRyYWlkMXhf
+bGludXguYw0KCXBhdGNoIC1wMSA8IC90bXAvZ3J1Yl9wYXRjaGVzL2dydWJfcGF0Y2hlcy8w
+MDAyLXpmcy1GaXgtZ2NjMTAtZXJyb3ItV2Vycm9yLXplcm8tbGVuZ3RoLWJvdW5kcy5wYXRj
+aA0KCQlwYXRjaGluZyBmaWxlIGdydWItY29yZS9mcy96ZnMvemZzLmMNCgkJcGF0Y2hpbmcg
+ZmlsZSBpbmNsdWRlL2dydWIvemZzL3phcF9sZWFmLmgNCg0KZnJvbQ0KDQoJaHR0cHM6Ly9s
+aXN0cy5nbnUub3JnL2FyY2hpdmUvaHRtbC9ncnViLWRldmVsLzIwMjAtMDMvbXNnMDAyMjIu
+aHRtbA0KDQpjb25maWcncyBvaw0KDQoJdW5zZXQgQ0MgQ1BQDQoJLi9ib290c3RyYXANCgku
+L2F1dG9nZW4uc2gNCgkuL2NvbmZpZ3VyZQ0KDQpidWlsZCBGQUlMcw0KDQoJbWFrZSBWPTEN
+Cg0KCQlnY2MgLURIQVZFX0NPTkZJR19IIC1JLiAgLVdhbGwgLVcgLURHUlVCX1VUSUw9MSAt
+RF9GSUxFX09GRlNFVF9CSVRTPTY0IC1JLi9pbmNsdWRlIC1ER1JVQl9GSUxFPVwiZ3J1Yi1j
+b3JlL2ZzL250ZnNjb21wLmNcIiAtSS4gLUkuIC1JLiAtSS4gLUkuL2luY2x1ZGUgLUkuL2lu
+Y2x1ZGUgLUkuL2dydWItY29yZS9saWIvbGliZ2NyeXB0LWdydWIvc3JjLyAgLUkuL2dydWIt
+Y29yZS9saWIvbWluaWx6byAtSS4vZ3J1Yi1jb3JlL2xpYi94emVtYmVkIC1JLi9ncnViLWNv
+cmUvbGliL3pzdGQgLURNSU5JTFpPX0hBVkVfQ09ORklHX0ggLU8zIC1XYWxsIC1mc3RhY2st
+cHJvdGVjdG9yLXN0cm9uZyAtZnVud2luZC10YWJsZXMgLWZhc3luY2hyb25vdXMtdW53aW5k
+LXRhYmxlcyAtZm1lc3NhZ2UtbGVuZ3RoPTAgLWdyZWNvcmQtZ2NjLXN3aXRjaGVzIC1tYXJj
+aD1uYXRpdmUgLW10dW5lPW5hdGl2ZSAtRF9GT1JUSUZZX1NPVVJDRT0yIC1EX0ZJTEVfT0ZG
+U0VUX0JJVFM9NjQgLVdhbGwgLVcgLVdzaGFkb3cgLVdwb2ludGVyLWFyaXRoIC1XdW5kZWYg
+LVdjaGFyLXN1YnNjcmlwdHMgLVdjb21tZW50IC1XZGVwcmVjYXRlZC1kZWNsYXJhdGlvbnMg
+LVdkaXNhYmxlZC1vcHRpbWl6YXRpb24gLVdkaXYtYnktemVybyAtV2Zsb2F0LWVxdWFsIC1X
+Zm9ybWF0LWV4dHJhLWFyZ3MgLVdmb3JtYXQtc2VjdXJpdHkgLVdmb3JtYXQteTJrIC1XaW1w
+bGljaXQgLVdpbXBsaWNpdC1mdW5jdGlvbi1kZWNsYXJhdGlvbiAtV2ltcGxpY2l0LWludCAt
+V21haW4gLVdtaXNzaW5nLWJyYWNlcyAtV21pc3NpbmctZm9ybWF0LWF0dHJpYnV0ZSAtV211
+bHRpY2hhciAtV3BhcmVudGhlc2VzIC1XcmV0dXJuLXR5cGUgLVdzZXF1ZW5jZS1wb2ludCAt
+V3NoYWRvdyAtV3NpZ24tY29tcGFyZSAtV3N3aXRjaCAtV3RyaWdyYXBocyAtV3Vua25vd24t
+cHJhZ21hcyAtV3VudXNlZCAtV3VudXNlZC1mdW5jdGlvbiAtV3VudXNlZC1sYWJlbCAtV3Vu
+dXNlZC1wYXJhbWV0ZXIgLVd1bnVzZWQtdmFsdWUgIC1XdW51c2VkLXZhcmlhYmxlIC1Xd3Jp
+dGUtc3RyaW5ncyAtV25lc3RlZC1leHRlcm5zIC1Xc3RyaWN0LXByb3RvdHlwZXMgLVdjYXN0
+LWFsaWduICAtV2V4dHJhIC1XYXR0cmlidXRlcyAtV2VuZGlmLWxhYmVscyAtV2luaXQtc2Vs
+ZiAtV2ludC10by1wb2ludGVyLWNhc3QgLVdpbnZhbGlkLXBjaCAtV21pc3NpbmctZmllbGQt
+aW5pdGlhbGl6ZXJzIC1Xbm9ubnVsbCAtV292ZXJmbG93IC1XdmxhIC1XcG9pbnRlci10by1p
+bnQtY2FzdCAtV3N0cmljdC1hbGlhc2luZyAtV3ZhcmlhZGljLW1hY3JvcyAtV3ZvbGF0aWxl
+LXJlZ2lzdGVyLXZhciAtV3BvaW50ZXItc2lnbiAtV21pc3NpbmctaW5jbHVkZS1kaXJzIC1X
+bWlzc2luZy1wcm90b3R5cGVzIC1XbWlzc2luZy1kZWNsYXJhdGlvbnMgLVdmb3JtYXQ9MiAt
+V2Vycm9yICAtZm5vLWJ1aWx0aW4gLVduby11bmRlZiAtTzMgLVdhbGwgLWZzdGFjay1wcm90
+ZWN0b3Itc3Ryb25nIC1mdW53aW5kLXRhYmxlcyAtZmFzeW5jaHJvbm91cy11bndpbmQtdGFi
+bGVzIC1mbWVzc2FnZS1sZW5ndGg9MCAtZ3JlY29yZC1nY2Mtc3dpdGNoZXMgLW1hcmNoPW5h
+dGl2ZSAtbXR1bmU9bmF0aXZlIC1NVCBncnViLWNvcmUvZnMvbGliZ3J1Ym1vZHNfYS1udGZz
+Y29tcC5vIC1NRCAtTVAgLU1GIGdydWItY29yZS9mcy8uZGVwcy11dGlsL2xpYmdydWJtb2Rz
+X2EtbnRmc2NvbXAuVHBvIC1jIC1vIGdydWItY29yZS9mcy9saWJncnVibW9kc19hLW50ZnNj
+b21wLm8gYHRlc3QgLWYgJ2dydWItY29yZS9mcy9udGZzY29tcC5jJyB8fCBlY2hvICcuLydg
+Z3J1Yi1jb3JlL2ZzL250ZnNjb21wLmMNCgkJZ3J1Yi1jb3JlL2ZzL250ZnNjb21wLmM6IElu
+IGZ1bmN0aW9uIOKAmHJlYWRfYmxvY2vigJk6DQoJCWdydWItY29yZS9mcy9udGZzY29tcC5j
+OjgyOjExOiBlcnJvcjog4oCYZmxn4oCZIG1heSBiZSB1c2VkIHVuaW5pdGlhbGl6ZWQgaW4g
+dGhpcyBmdW5jdGlvbiBbLVdlcnJvcj1tYXliZS11bmluaXRpYWxpemVkXQ0KCQkgICA4MiB8
+ICAgICAgIGlmIChmbGcgJiAweDgwMDApDQoJCSAgICAgIHwgICAgICAgICAgIF5+fg0KCQln
+cnViLWNvcmUvZnMvbnRmc2NvbXAuYzo3NDoxNzogbm90ZTog4oCYZmxn4oCZIHdhcyBkZWNs
+YXJlZCBoZXJlDQoJCSAgIDc0IHwgICBncnViX3VpbnQxNl90IGZsZywgY250Ow0KCQkgICAg
+ICB8ICAgICAgICAgICAgICAgICBefn4NCgkJY2MxOiBhbGwgd2FybmluZ3MgYmVpbmcgdHJl
+YXRlZCBhcyBlcnJvcnMNCgkJbWFrZVsyXTogKioqIFtNYWtlZmlsZTo3NjQ3OiBncnViLWNv
+cmUvZnMvbGliZ3J1Ym1vZHNfYS1udGZzY29tcC5vXSBFcnJvciAxDQoJCW1ha2VbMl06IExl
+YXZpbmcgZGlyZWN0b3J5ICcvdXNyL2xvY2FsL3NyYy9ncnViJw0KCQltYWtlWzFdOiAqKiog
+W01ha2VmaWxlOjExOTIwOiBhbGwtcmVjdXJzaXZlXSBFcnJvciAxDQoJCW1ha2VbMV06IExl
+YXZpbmcgZGlyZWN0b3J5ICcvdXNyL2xvY2FsL3NyYy9ncnViJw0KCQltYWtlOiAqKiogW01h
+a2VmaWxlOjM3NzI6IGFsbF0gRXJyb3IgMg0K
 
