@@ -1,54 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jHizn-0004f7-8J
-	for mharc-grub-devel@gnu.org; Fri, 27 Mar 2020 03:01:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58803)
+	id 1jHmjE-0004rM-Qa
+	for mharc-grub-devel@gnu.org; Fri, 27 Mar 2020 07:00:44 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54995)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <bmeng.cn@gmail.com>) id 1jHizj-0004e4-B5
- for grub-devel@gnu.org; Fri, 27 Mar 2020 03:01:32 -0400
+ (envelope-from <f.suligoi@asem.it>) id 1jHmjB-0004oR-UJ
+ for grub-devel@gnu.org; Fri, 27 Mar 2020 07:00:43 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <bmeng.cn@gmail.com>) id 1jHizh-00016t-Bg
- for grub-devel@gnu.org; Fri, 27 Mar 2020 03:01:31 -0400
-Received: from mail-yb1-xb41.google.com ([2607:f8b0:4864:20::b41]:42659)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <bmeng.cn@gmail.com>) id 1jHizh-0000pT-2a
- for grub-devel@gnu.org; Fri, 27 Mar 2020 03:01:29 -0400
-Received: by mail-yb1-xb41.google.com with SMTP id c13so775359ybp.9
- for <grub-devel@gnu.org>; Fri, 27 Mar 2020 00:01:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to;
- bh=q17ev/AY7ELulMNpkhYp49BhBA4UkVEjsgrxfa9udhw=;
- b=oUoGddA56/NfsSfHGIHl03Te8cr167ugwMkvpUWKu9cyk2woB3cierGE5+FuoJDS5C
- ifdYlFSgFVCx5FplUyF+eoc6KNO2f+1p89cJ38grR+Q7xNX3tT1gm3RLQGy7si6czBMQ
- LqkIlZSNSC79WNGOmE0WFJXGpeU3lbd9f85GxX/8ugAFBDPXePUPtRr+WYt08RZfigvG
- ZVn8ku47c5FIR2ZkMxo17MvpQACrna7v/gF5MEQXtcOaexeIjJGEEUWCQCevx8MhIWgg
- PcCyHP+jfC/Rt8byksMw587E5KBfTgOrEpbUzoF8tkgMmL8EZ7hNNm/WU4Rr0P7j+U8G
- 6apw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=q17ev/AY7ELulMNpkhYp49BhBA4UkVEjsgrxfa9udhw=;
- b=U3O3ZJuyHZazKBmDUE5XEQS39nqnGzXmhRV668nOqoexnY52cbLp/Fp3qSpZ0cTxjS
- aSfnsrl9lqq3hNhrvRABeXR7msIDcJHoYa/ZNmYyWMhhIJXwUNxfThn27YTP2gKpBDDR
- UY9LWt5UWICmOG7HtjPG5iGfLl+PO6rE/x6g2Kpy7g0m3H7E1eB9yxGLOKsFoFHygwEH
- Q9WPLmZXKFBegc1j4k1KdD+7G4rSw2Mp6tNSgBCUg1hzMMNF2hfdvNY2C4CyTlG0lsP1
- FTO8qAnL88WYR9aAeDfqDV6yKTScZYGq3+BrPEYnGfgPAqWMVJttqHb7ZGTPc0ozjVyZ
- n/3Q==
-X-Gm-Message-State: ANhLgQ11lJX0ZnprYpcdE4Hyy9hS5qGvj59j88JW6Tx0XUfCeArILCRk
- 9fIu1NJz7lxL3fB8LpRQZURHHaAqpMP/ZR+8nXWhCuQ6
-X-Google-Smtp-Source: ADFU+vvZQuji8yPR8FsKr5v7pOmDwXLiCCNa+IHOQ25nC7ekwwRaXXaa3wHYK9QaS1ahcX0m1VIXz475dEZS09xkqiI=
-X-Received: by 2002:a5b:74e:: with SMTP id s14mr2756725ybq.56.1585292485839;
- Fri, 27 Mar 2020 00:01:25 -0700 (PDT)
+ (envelope-from <f.suligoi@asem.it>) id 1jHmj6-0005eD-0b
+ for grub-devel@gnu.org; Fri, 27 Mar 2020 07:00:41 -0400
+Received: from smtp.asem.it ([151.1.184.197]:56214)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <f.suligoi@asem.it>) id 1jHmj5-00049L-EF
+ for grub-devel@gnu.org; Fri, 27 Mar 2020 07:00:35 -0400
+Received: from webmail.asem.it by asem.it (smtp.asem.it)
+ (SecurityGateway 6.5.1) with ESMTP id SG000170908.MSG 
+ for <grub-devel@gnu.org>; Fri, 27 Mar 2020 11:55:11 +0100S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=s1024; d=asem.it;
+ h=from:to:cc:subject:date:message-id:mime-version:content-type;
+ bh=k6I4jl7dFmaMSnkNlZ402yrYqgwehyWfxF1iD6LxEsQ=;
+ b=LwwQDCvfHBlI2U8J/CK4OEZP5fHz1HHvB1vUrBNXvcVV8N45zCo+fF+ujsX24p
+ edPl+Qhh703r0wKZOps3Fm/wCDff+2QKkkPPLOrtwXRGsbViG4ht0+BaynycaV
+ VkYKCwC4w13rKgDGbW/qQPHKWc6ttc7E7b1BDrTb8Lgjs1M=
+Received: from ASAS044.asem.intra (172.16.16.44) by ASAS044.asem.intra
+ (172.16.16.44) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id 15.1.1261.35; Fri, 27
+ Mar 2020 11:55:09 +0100
+Received: from flavio-x.asem.intra (172.16.17.208) by ASAS044.asem.intra
+ (172.16.16.44) with Microsoft SMTP Server id 15.1.1261.35 via Frontend
+ Transport; Fri, 27 Mar 2020 11:55:09 +0100
+From: Flavio Suligoi <f.suligoi@asem.it>
+To: <grub-devel@gnu.org>
+CC: Flavio Suligoi <f.suligoi@asem.it>
+Subject: [PATCH] efi: add missed space in GRUB_EFI_GLOBAL_VARIABLE_GUID
+Date: Fri, 27 Mar 2020 11:54:49 +0100
+Message-ID: <1585306489-1220-1-git-send-email-f.suligoi@asem.it>
+X-Mailer: git-send-email 2.7.4
 MIME-Version: 1.0
-From: Bin Meng <bmeng.cn@gmail.com>
-Date: Fri, 27 Mar 2020 15:01:15 +0800
-Message-ID: <CAEUhbmWZrA15qWoCZ_nWO6r1ROB2HqoqWsb16DhBs_jqpeb_Rg@mail.gmail.com>
-Subject: Build RISC-V 32-bit UEFI target fails with kernel.org riscv64
- toolchain
-To: grub-devel@gnu.org
-Content-Type: text/plain; charset="UTF-8"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2607:f8b0:4864:20::b41
+Content-Type: text/plain
+X-SGHeloLookup-Result: pass smtp.helo=webmail.asem.it (ip=172.16.16.44)
+X-SGSPF-Result: none (smtp.asem.it)
+X-SGOP-RefID: str=0001.0A090205.5E7DDB8E.0020, ss=1, re=0.000, recu=0.000,
+ reip=0.000, cl=1, cld=1, fgs=0 (_st=1 _vt=0 _iwf=0)
+X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
+ [fuzzy]
+X-Received-From: 151.1.184.197
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -60,100 +55,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Mar 2020 07:01:33 -0000
+X-List-Received-Date: Fri, 27 Mar 2020 11:00:43 -0000
 
-Hi,
+Signed-off-by: Flavio Suligoi <f.suligoi@asem.it>
+---
+ include/grub/efi/api.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-I tried to build RISC-V 32-bit UEFI target using kernel.org riscv64 toolchain:
-https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/x86_64/7.3.0/x86_64-gcc-7.3.0-nolibc_riscv64-linux.tar.xz
+diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
+index d6f4de1..937058d 100644
+--- a/include/grub/efi/api.h
++++ b/include/grub/efi/api.h
+@@ -1295,7 +1295,7 @@ struct grub_efi_runtime_services
+   (*convert_pointer) (grub_efi_uintn_t debug_disposition, void **address);
+ 
+ #define GRUB_EFI_GLOBAL_VARIABLE_GUID \
+-  { 0x8BE4DF61, 0x93CA, 0x11d2, { 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03, 0x2B,0x8C }}
++  { 0x8BE4DF61, 0x93CA, 0x11d2, { 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03, 0x2B, 0x8C }}
+ 
+ 
+   grub_efi_status_t
+-- 
+2.7.4
 
-$ ./configure --target=riscv32 --with-platform=efi CC=gcc
-TARGET_CC=/share/toolchains/gcc-7.3.0-nolibc/riscv64-linux/bin/riscv64-linux-gcc
-TARGET_OBJCOPY=/share/toolchains/gcc-7.3.0-nolibc/riscv64-linux/bin/riscv64-linux-objcopy
-TARGET_STRIP=/share/toolchains/gcc-7.3.0-nolibc/riscv64-linux/bin/riscv64-linux-strip
-TARGET_NM=/share/toolchains/gcc-7.3.0-nolibc/riscv64-linux/bin/riscv64-linux-nm
-TARGET_RANLIB=/share/toolchains/gcc-7.3.0-nolibc/riscv64-linux/bin/riscv64-linux-ranlib;make
-
-It failed with the following message:
-
-cat syminfo.lst | sort | gawk -f ./genmoddep.awk > moddep.lst || (rm
--f moddep.lst; exit 1)
-__ashldi3 in affs is not defined
-__ashldi3 in afs is not defined
-__lshrdi3 in afs is not defined
-__ashldi3 in bfs is not defined
-__lshrdi3 in bfs is not defined
-__ucmpdi2 in btrfs is not defined
-__ashldi3 in crc64 is not defined
-__ashldi3 in cryptodisk is not defined
-__lshrdi3 in cryptodisk is not defined
-__ashldi3 in ctz_test is not defined
-__ctzsi2 in ctz_test is not defined
-__ashldi3 in disk is not defined
-__lshrdi3 in disk is not defined
-grub_divmod64s in div_test is not defined
-__ashldi3 in exfat is not defined
-__lshrdi3 in exfat is not defined
-__ashldi3 in ext2 is not defined
-__lshrdi3 in ext2 is not defined
-__ashldi3 in fat is not defined
-__lshrdi3 in fat is not defined
-__ashldi3 in fshelp is not defined
-__lshrdi3 in fshelp is not defined
-__ashldi3 in jfs is not defined
-__lshrdi3 in jfs is not defined
-__ashldi3 in minix is not defined
-__ashldi3 in minix2 is not defined
-__ashldi3 in minix2_be is not defined
-__ashldi3 in minix3 is not defined
-__ashldi3 in minix3_be is not defined
-__ashldi3 in minix_be is not defined
-__ashldi3 in mmap is not defined
-__lshrdi3 in mmap is not defined
-__ashldi3 in mul_test is not defined
-__ashldi3 in net is not defined
-__lshrdi3 in net is not defined
-__lshrdi3 in nilfs2 is not defined
-__ashldi3 in ntfs is not defined
-__lshrdi3 in ntfs is not defined
-__ashldi3 in ntfscomp is not defined
-__lshrdi3 in ntfscomp is not defined
-__ashldi3 in part_gpt is not defined
-__ashldi3 in part_msdos is not defined
-__ashldi3 in sfs is not defined
-__ashldi3 in shift_test is not defined
-__ashrdi3 in shift_test is not defined
-__lshrdi3 in shift_test is not defined
-__lshrdi3 in squash4 is not defined
-__ashldi3 in udf is not defined
-__lshrdi3 in udf is not defined
-__ashldi3 in ufs1 is not defined
-__lshrdi3 in ufs1 is not defined
-__ashldi3 in ufs1_be is not defined
-__lshrdi3 in ufs1_be is not defined
-__ashldi3 in ufs2 is not defined
-__lshrdi3 in ufs2 is not defined
-__ashldi3 in xfs is not defined
-__ashrdi3 in xfs is not defined
-__lshrdi3 in xfs is not defined
-__ashldi3 in xzio is not defined
-__lshrdi3 in xzio is not defined
-__ashldi3 in zfs is not defined
-__lshrdi3 in zfs is not defined
-__lshrdi3 in zfscrypt is not defined
-__ashldi3 in zstd is not defined
-Makefile:47234: recipe for target 'moddep.lst' failed
-
-If I switched to kernel.org riscv32 toolchain, the problem went away.
-https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/x86_64/7.3.0/x86_64-gcc-7.3.0-nolibc_riscv32-linux.tar.xz
-
-$ ./configure --target=riscv32 --with-platform=efi CC=gcc
-TARGET_CC=/share/toolchains/gcc-7.3.0-nolibc/riscv32-linux/bin/riscv32-linux-gcc
-TARGET_OBJCOPY=/share/toolchains/gcc-7.3.0-nolibc/riscv32-linux/bin/riscv32-linux-objcopy
-TARGET_STRIP=/share/toolchains/gcc-7.3.0-nolibc/riscv32-linux/bin/riscv32-linux-strip
-TARGET_NM=/share/toolchains/gcc-7.3.0-nolibc/riscv32-linux/bin/riscv32-linux-nm
-TARGET_RANLIB=/share/toolchains/gcc-7.3.0-nolibc/riscv32-linux/bin/riscv32-linux-ranlib;make
-
-Regards,
-Bin
 
