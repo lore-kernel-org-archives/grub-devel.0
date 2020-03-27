@@ -1,57 +1,90 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jHnqB-0006aN-NK
-	for mharc-grub-devel@gnu.org; Fri, 27 Mar 2020 08:11:59 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35737)
+	id 1jHnuN-0003Az-6U
+	for mharc-grub-devel@gnu.org; Fri, 27 Mar 2020 08:16:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40394)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <phcoder@gmail.com>) id 1jHnq9-0006T7-62
- for grub-devel@gnu.org; Fri, 27 Mar 2020 08:11:58 -0400
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1jHnuK-00038d-8C
+ for grub-devel@gnu.org; Fri, 27 Mar 2020 08:16:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <phcoder@gmail.com>) id 1jHnq4-0004ZB-TW
- for grub-devel@gnu.org; Fri, 27 Mar 2020 08:11:56 -0400
-Received: from mail-ed1-x533.google.com ([2a00:1450:4864:20::533]:37672)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <phcoder@gmail.com>) id 1jHnq4-0004U9-Jr
- for grub-devel@gnu.org; Fri, 27 Mar 2020 08:11:52 -0400
-Received: by mail-ed1-x533.google.com with SMTP id de14so10791807edb.4
- for <grub-devel@gnu.org>; Fri, 27 Mar 2020 05:11:52 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=rnyPPp5wxGWrVb41l9ztprOzWs5zrFcZkC/NF5S/EK0=;
- b=sJ+hWpVZkAeNzU/UPtiWy8i+jSab8FZm/BsNGSe77HBqjqNmmVxak01fW91b1WrcO5
- g7j2PITUIW0maiu9s7pbT4jsj9Zk6EjDobexkFO72CzmO0xpu0+t/Z4D5MdQkyq6IU6e
- aLyGyh/9VB6gYNk+Tvjeni9RmBrHlqvyTpChZk7edQT0HETF8p+sblj1z4mghd3XJDn/
- 1JmoO6x1vrlKI3hdqAw2aMouf3BDxzNxeIH0zr6eB38uMKHAxEkaZSpYEPS/Vivw5DyD
- HG7uNIA/UANzw6t17Hn0PNU2cDtam5f7EUTIkwGt8DUDELIKc7fm6MgfHTEG+p6BzW14
- XXxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=rnyPPp5wxGWrVb41l9ztprOzWs5zrFcZkC/NF5S/EK0=;
- b=lFJwR3wA1GWCjX0qkjse9LMo6YoPFIzlhyDP7Lf2e557Vs07bSdQ9FXYSM+GsNR9Lf
- s4A69zI7B9L5aTjCOMT39ed4oepzLn4pNNfS1zJjYABF2yCniuXILg38Smw9zOnqEQMO
- PHO/WxMUF9MQukaxflIUMY0DQvDdDZL2CMoYkZofdYuakEgf4DoX25a8K3ru+5l2t1Nl
- Ey4gRGXY+kZnt2fM2Q7B3YcxdhngYIl2qDztfvT5rqWd28r5o5tU5Eh5OpKqKQzqZ3lM
- GtG2cr/rgpyFSThR1MiqqQ38iWGA/TGratuu9h1SwJKp8ADGNi4hfugPQOrYAg78lb/4
- qG+Q==
-X-Gm-Message-State: ANhLgQ2RbcSH+c6bkp67Z97XDIpT/Wnt2yKvJhw/MtzcTR7ZWkFWbz2g
- eUX5ZjGkJ8pOp4qP7plJEi0DgpaK+KN6DeLOxQsgYA==
-X-Google-Smtp-Source: ADFU+vupwcaZTQkPRKxSVKk4L6dmJBRaUeQwEQ3cxg0Xh3CXGalOFnJjnMiZqkOlGJesf+JGEXfteUgyqqZRDb2YChc=
-X-Received: by 2002:a17:906:d209:: with SMTP id
- w9mr11790717ejz.315.1585311110459; 
- Fri, 27 Mar 2020 05:11:50 -0700 (PDT)
-MIME-Version: 1.0
-References: <1585306489-1220-1-git-send-email-f.suligoi@asem.it>
-In-Reply-To: <1585306489-1220-1-git-send-email-f.suligoi@asem.it>
-From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 27 Mar 2020 13:11:38 +0100
-Message-ID: <CAEaD8JN3OL4TEDD8mP+t1E=hmCm=5bGoXs4D5XEG0qSWmxHcPg@mail.gmail.com>
+ (envelope-from <glaubitz@physik.fu-berlin.de>) id 1jHnuJ-0002rL-2v
+ for grub-devel@gnu.org; Fri, 27 Mar 2020 08:16:15 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:33915)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1jHnuI-0002dC-Rl
+ for grub-devel@gnu.org; Fri, 27 Mar 2020 08:16:15 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.93) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1jHnuE-004C4M-R7; Fri, 27 Mar 2020 13:16:10 +0100
+Received: from p5b13a155.dip0.t-ipconnect.de ([91.19.161.85]
+ helo=[192.168.178.139]) by inpost2.zedat.fu-berlin.de (Exim 4.93)
+ with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1jHnuE-003rMV-HP; Fri, 27 Mar 2020 13:16:10 +0100
 Subject: Re: [PATCH] efi: add missed space in GRUB_EFI_GLOBAL_VARIABLE_GUID
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="00000000000098f55105a1d5010a"
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2a00:1450:4864:20::533
+References: <1585306489-1220-1-git-send-email-f.suligoi@asem.it>
+ <CAEaD8JN3OL4TEDD8mP+t1E=hmCm=5bGoXs4D5XEG0qSWmxHcPg@mail.gmail.com>
+Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+ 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
+ scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <00a3c0d0-9634-0b9b-bcf2-32424734eafd@physik.fu-berlin.de>
+Date: Fri, 27 Mar 2020 13:16:09 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.6.0
+MIME-Version: 1.0
+In-Reply-To: <CAEaD8JN3OL4TEDD8mP+t1E=hmCm=5bGoXs4D5XEG0qSWmxHcPg@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Originating-IP: 91.19.161.85
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 130.133.4.66
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -63,89 +96,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Mar 2020 12:11:58 -0000
+X-List-Received-Date: Fri, 27 Mar 2020 12:16:17 -0000
 
---00000000000098f55105a1d5010a
-Content-Type: text/plain; charset="UTF-8"
+On 3/27/20 1:11 PM, Vladimir 'phcoder' Serbinenko wrote:
+> Could you explain why we would need this patch? It changes nothing AFAICT
 
-Could you explain why we would need this patch? It changes nothing AFAICT
+It's a cosmetic change, there is one space character missing before the last
+value in the curly braces:
 
-On Fri, Mar 27, 2020, 12:01 Flavio Suligoi <f.suligoi@asem.it> wrote:
+>>  #define GRUB_EFI_GLOBAL_VARIABLE_GUID \
+>> -  { 0x8BE4DF61, 0x93CA, 0x11d2, { 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03,
+>> 0x2B,0x8C }}
+>> +  { 0x8BE4DF61, 0x93CA, 0x11d2, { 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03,
+>> 0x2B, 0x8C }}
+Adrian
 
-> Signed-off-by: Flavio Suligoi <f.suligoi@asem.it>
-> ---
->  include/grub/efi/api.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-> index d6f4de1..937058d 100644
-> --- a/include/grub/efi/api.h
-> +++ b/include/grub/efi/api.h
-> @@ -1295,7 +1295,7 @@ struct grub_efi_runtime_services
->    (*convert_pointer) (grub_efi_uintn_t debug_disposition, void **address);
->
->  #define GRUB_EFI_GLOBAL_VARIABLE_GUID \
-> -  { 0x8BE4DF61, 0x93CA, 0x11d2, { 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03,
-> 0x2B,0x8C }}
-> +  { 0x8BE4DF61, 0x93CA, 0x11d2, { 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03,
-> 0x2B, 0x8C }}
->
->
->    grub_efi_status_t
-> --
-> 2.7.4
->
->
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
-
---00000000000098f55105a1d5010a
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"auto">Could you explain why we would need this patch? It change=
-s nothing AFAICT</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=
-=3D"gmail_attr">On Fri, Mar 27, 2020, 12:01 Flavio Suligoi &lt;<a href=3D"m=
-ailto:f.suligoi@asem.it">f.suligoi@asem.it</a>&gt; wrote:<br></div><blockqu=
-ote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc s=
-olid;padding-left:1ex">Signed-off-by: Flavio Suligoi &lt;<a href=3D"mailto:=
-f.suligoi@asem.it" target=3D"_blank" rel=3D"noreferrer">f.suligoi@asem.it</=
-a>&gt;<br>
----<br>
-=C2=A0include/grub/efi/api.h | 2 +-<br>
-=C2=A01 file changed, 1 insertion(+), 1 deletion(-)<br>
-<br>
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h<br>
-index d6f4de1..937058d 100644<br>
---- a/include/grub/efi/api.h<br>
-+++ b/include/grub/efi/api.h<br>
-@@ -1295,7 +1295,7 @@ struct grub_efi_runtime_services<br>
-=C2=A0 =C2=A0(*convert_pointer) (grub_efi_uintn_t debug_disposition, void *=
-*address);<br>
-<br>
-=C2=A0#define GRUB_EFI_GLOBAL_VARIABLE_GUID \<br>
--=C2=A0 { 0x8BE4DF61, 0x93CA, 0x11d2, { 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03,=
- 0x2B,0x8C }}<br>
-+=C2=A0 { 0x8BE4DF61, 0x93CA, 0x11d2, { 0xAA, 0x0D, 0x00, 0xE0, 0x98, 0x03,=
- 0x2B, 0x8C }}<br>
-<br>
-<br>
-=C2=A0 =C2=A0grub_efi_status_t<br>
--- <br>
-2.7.4<br>
-<br>
-<br>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-
---00000000000098f55105a1d5010a--
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
