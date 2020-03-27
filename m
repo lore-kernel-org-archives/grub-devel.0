@@ -1,76 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jHr3k-0004wD-J5
-	for mharc-grub-devel@gnu.org; Fri, 27 Mar 2020 11:38:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49370)
+	id 1jHrLO-0004Tz-P5
+	for mharc-grub-devel@gnu.org; Fri, 27 Mar 2020 11:56:26 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57255)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <pgnet.dev@gmail.com>) id 1jHr3h-0004os-7C
- for grub-devel@gnu.org; Fri, 27 Mar 2020 11:38:10 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1jHrLK-0004PD-TD
+ for grub-devel@gnu.org; Fri, 27 Mar 2020 11:56:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <pgnet.dev@gmail.com>) id 1jHr3f-0000Nm-So
- for grub-devel@gnu.org; Fri, 27 Mar 2020 11:38:08 -0400
-Received: from mail-pl1-x641.google.com ([2607:f8b0:4864:20::641]:34588)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <pgnet.dev@gmail.com>) id 1jHr3f-0000EA-M8
- for grub-devel@gnu.org; Fri, 27 Mar 2020 11:38:07 -0400
-Received: by mail-pl1-x641.google.com with SMTP id a23so3588115plm.1
- for <grub-devel@gnu.org>; Fri, 27 Mar 2020 08:38:07 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=reply-to:subject:to:cc:references:from:message-id:date:user-agent
- :mime-version:in-reply-to:content-language:content-transfer-encoding;
- bh=1jR3q3HsPgkcEh9ox7NcRruTiOAozNt+nbgMgQiHM7k=;
- b=kySDQt2Szpg1xxpBL1pMb5KCkUOtOTFQ0/QZcWX6xmQ0gWHwq4IDK6eJE5V1H0WwVs
- 3t5VoOeI0M1ZxbHYSTFSPtbLfaWQmACY6dr38b07PwbHTILmXCM6nh9aeAE0Uj9UMhGb
- x8ggCquVeCx2icezzZOOmaaP3P5kYwb8z2bEmvkq6vpND4WUQFbvqdQp+UrAQrxyBqyi
- f9IUMWCiDsE5nL7S7mfNsOf0tEOkeglVXdyOuAZkCy+NxoDl+5+aO6tegiXXyR3YHCbl
- DErM3FjPa201I0ObpBt0XIqnAPe7SRNhgULmdXa/HaI3OQ0RA5vc1viPPEnR1KBQLNdd
- 4PqQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:reply-to:subject:to:cc:references:from
- :message-id:date:user-agent:mime-version:in-reply-to
- :content-language:content-transfer-encoding;
- bh=1jR3q3HsPgkcEh9ox7NcRruTiOAozNt+nbgMgQiHM7k=;
- b=deh7yz9Y8GLe5vm0ihi6MxKL4ogBkWsWbe7x7q543D9FnbS+h+Y4tmbxcbfS1qQ59A
- qzqPIrqga50ea1wKhXvI7hPr1QLv32Y5tFdhAXn/KPKaJfPTjOUggIBc6qEdoEO3yYto
- dUQuhfFarlu267m6x44whp3NzbzKSQTXCZGFnZPi4ehnHqzWlKnToQ64rj8oJmVl8bfG
- AmqANhh8wGgOrBh0ZLVxDioo88G+SewFcCvwema0Zmc8iStHcx8SaDPSrJBBiGjwZEQu
- jtc6jfRoUrcBWH1K2n9p4DAi3/sw7SSwwml+XYRQeqbywCi8+1uFARrUTSMKQjyP0HSQ
- usyA==
-X-Gm-Message-State: ANhLgQ3anvV5FtMd9nZs5lwJvmGRQl4UTgftNn14L3V4UbfAov+0jGSk
- FYopdEgAlT9Qc105BCn0xVJ2itFO
-X-Google-Smtp-Source: ADFU+vv8Mu/p3g5+SBeHNO+fDCCEZ0GevP9rtTD5UtLupgqmez24FecTNN2LeICPcjPL9+LBoFxQTQ==
-X-Received: by 2002:a17:90a:358e:: with SMTP id r14mr8681pjb.182.1585323486047; 
- Fri, 27 Mar 2020 08:38:06 -0700 (PDT)
-Received: from mua.localhost (99-7-172-215.lightspeed.snmtca.sbcglobal.net.
- [99.7.172.215])
- by smtp.gmail.com with ESMTPSA id s137sm4553087pfs.45.2020.03.27.08.38.05
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 27 Mar 2020 08:38:05 -0700 (PDT)
-Reply-To: pgnet.dev@gmail.com
-Subject: =?UTF-8?B?UmU6IGZzL250ZnNjb21wLmM6ODI6MTE6IGVycm9yOiDigJhmbGfigJkg?=
- =?UTF-8?Q?may_be_used_uninitialized_in_this_function_=5b-Werror=3dmaybe-uni?=
- =?UTF-8?Q?nitialized=5d?=
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Michael Chang <mchang@suse.com>,
- The development of GNU GRUB <grub-devel@gnu.org>, pmenzel@molgen.mpg.de
-References: <bb19a213-63ee-3eb8-463c-3721f01f981d@gmail.com>
- <67da1ace-cfc0-ac9d-5f65-5aac2ba38ca2@molgen.mpg.de>
- <20200326103901.GA31860@mercury>
- <7c3d6f54-acd2-46a4-7f16-8a79a8309b47@gmail.com>
- <20200327144519.cjmiftxrlaa47r4x@tomti.i.net-space.pl>
-From: PGNet Dev <pgnet.dev@gmail.com>
-Message-ID: <88fbedc2-3262-50c4-601c-5a3ef6047dff@gmail.com>
-Date: Fri, 27 Mar 2020 08:38:04 -0700
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.6.0
+ (envelope-from <dkiper@net-space.pl>) id 1jHrLJ-0004gw-Fk
+ for grub-devel@gnu.org; Fri, 27 Mar 2020 11:56:22 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:38092)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jHrLJ-0004Xk-4J
+ for grub-devel@gnu.org; Fri, 27 Mar 2020 11:56:21 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:59658 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S634031AbgC0P4S (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 27 Mar 2020 16:56:18 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Fri, 27 Mar 2020 16:56:16 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Michael Chang <mchang@suse.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH v4 1/2] lvm: add lvm cache logical volume handling
+Message-ID: <20200327155616.x3hm66ph6r2iph7l@tomti.i.net-space.pl>
+References: <20200319055614.6764-1-mchang@suse.com>
 MIME-Version: 1.0
-In-Reply-To: <20200327144519.cjmiftxrlaa47r4x@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2607:f8b0:4864:20::641
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20200319055614.6764-1-mchang@suse.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -82,32 +44,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Mar 2020 15:38:10 -0000
+X-List-Received-Date: Fri, 27 Mar 2020 15:56:25 -0000
 
-On 3/27/20 7:45 AM, Daniel Kiper wrote:
->> _is_ a 'clear' env expected/recommended/required for a grub2 build?
-> 
-> You control your own build environment. So, if you add options which are
-> not supported by the GRUB then there is pretty good chance that the
-> build or generated output will fall apart at some point. However, if you
-> think a given compiler option should be supported by the GRUB or even
-> used by default please provide a patch with good explanation why we
-> should take it.
+On Thu, Mar 19, 2020 at 01:56:13PM +0800, Michael Chang wrote:
+> The lvm cache logical volume is the logical volume consisting of the original
+> and the cache pool logical volume. The original is usually on a larger and
+> slower storage device while the cache pool is on a smaller and faster one. The
+> performance of the original volume can be improved by storing the frequently
+> used data on the cache pool to utilize the greater performance of faster
+> device.
+>
+> The default cache mode "writethrough" ensures that any data written will be
+> stored both in the cache and on the origin LV, therefore grub can be straight
+> to read the original lv as no data loss is guarenteed.
+>
+> The second cache mode is "writeback", which delays writing from the cache pool
+> back to the origin LV to have increased performance. The drawback is potential
+> data loss if losing the associated cache device.
+>
+> During the boot time grub reads the LVM offline i.e. LVM volumes are not
+> activated and mounted, hence it should be fine to read directly from original
+> lv since all cached data should have been flushed back in the process of taking
+> it offline.
+>
+> It is also not much helpful to the situation by adding fsync calls to the
+> install code. The fsync did not force to write back dirty cache to the original
+> device and rather it would update associated cache metadata to complete the
+> write transaction with the cache device. IOW the writes to cached blocks still
+> go only to the cache device.
+>
+> To write back dirty cache, as lvm cache did not support dirty cache flush per
+> block range, there'no way to do it for file. On the other hand the "cleaner"
+> policy is implemented and can be used to write back "all" dirty blocks in a
+> cache, which effectively drain all dirty cache gradually to attain and last in
+> the "clean" state, which can be useful for shrinking or decommissioning a
+> cache. The result and effect is not what we are looking for here.
+>
+> In conclusion, as it seems no way to enforce file writes to the original
+> device, grub may suffer from power failure as it cannot assemble the cache
+> device and read the dirty data from it. However since the case is only
+> applicable to writeback mode which is sensitive to data lost in nature, I'd
+> still like to propose my (relatively simple) patch and treat reading dirty
+> cache as improvement.
+>
+> Signed-off-by: Michael Chang <mchang@suse.com>
 
-sure.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-builds using opensuse buildservice online are currently failing using 'default' build env.
-
-atm, that appears to be just to due to the patches, discussed here, not yet landing in release used.
-
-i can't yet say what, if anything, of the default _flags_ in use cause a problem -- need to check again if optimization, as causing a problem here, is among them.
-
->> if so, does this need to be handled at config time?
-> 
-> I am not sure what do you mean by that.
-
-just a simple check at 'configure' ... e.g. if optimization is set, raise an error.
-
-thx
-
+Daniel
 
