@@ -1,46 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jIt0Y-0006xL-KP
-	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2020 07:55:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34347)
+	id 1jIvwf-0006xq-5Q
+	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2020 11:03:21 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34631)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <olaf@aepfle.de>) id 1jIt0W-0006x4-17
- for grub-devel@gnu.org; Mon, 30 Mar 2020 07:55:09 -0400
+ (envelope-from <f.suligoi@asem.it>) id 1jIvwb-0006x4-3i
+ for grub-devel@gnu.org; Mon, 30 Mar 2020 11:03:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <olaf@aepfle.de>) id 1jIt0U-0003Ns-UT
- for grub-devel@gnu.org; Mon, 30 Mar 2020 07:55:07 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::3]:21790)
+ (envelope-from <f.suligoi@asem.it>) id 1jIvwU-0004sQ-7X
+ for grub-devel@gnu.org; Mon, 30 Mar 2020 11:03:13 -0400
+Received: from smtp.asem.it ([151.1.184.197]:52612)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1jIt0U-0003IM-8k
- for grub-devel@gnu.org; Mon, 30 Mar 2020 07:55:06 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1585569301;
- s=strato-dkim-0002; d=aepfle.de;
- h=Message-ID:Subject:To:From:Date:X-RZG-CLASS-ID:X-RZG-AUTH:From:
- Subject:Sender;
- bh=9YLseYTbExIrfLLE9J3NprULPuZuwhpWvgqFpF/ZMxQ=;
- b=N8MoGf3142Ihq9Jsq8mBTDVN3WG5lRlvXM0Q/Wrxk2rxuizf1fbm4KNTnvx0kFubtV
- qSM0VdscDD0dAYVN0+Ow1o5uF3le+/UD0T5vgmVDOGxjuLWAfOrbvmDKgRXsWRfPVOQC
- qaPqgopxqd/hCj8dx1Sf/v3V6eTPBM/hAGoyjodRuwtq/jQKS3QbypQLH3dKLTUdTcz1
- ZJupF/ddOTkGZB3YuF3w3bfUZnDKSlWeeq9JqtIwsjyW8ivhkwYpNzMkMty30nsNwR3m
- NmUjwhh/A5YzJSV6DxsfeyhkhBnZJmB08VOrhTy6UA0CRQz2ZVI2v+iLVChyx186ZoZh
- G2rw==
-X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QED/SSGq+wjGiUC4AUztn93FPS2dyuacoK"
-X-RZG-CLASS-ID: mo00
-Received: from sender by smtp.strato.de (RZmta 46.2.1 DYNA|AUTH)
- with ESMTPSA id 204e5fw2UBt1CBV
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
- (Client did not present a certificate) for <grub-devel@gnu.org>;
- Mon, 30 Mar 2020 13:55:01 +0200 (CEST)
-Date: Mon, 30 Mar 2020 13:54:35 +0200
-From: Olaf Hering <olaf@aepfle.de>
-To: grub-devel@gnu.org
-Subject: does grub2 support proxy dhcp?
-Message-ID: <20200330135435.4ef9490d.olaf@aepfle.de>
-X-Mailer: Claws Mail 2019.12.31 (GTK+ 2.24.32; x86_64-suse-linux-gnu)
+ (Exim 4.71) (envelope-from <f.suligoi@asem.it>) id 1jIvwT-0004WG-LY
+ for grub-devel@gnu.org; Mon, 30 Mar 2020 11:03:10 -0400
+Received: from webmail.asem.it by asem.it (smtp.asem.it)
+ (SecurityGateway 6.5.2) with ESMTP id SG000174530.MSG 
+ for <grub-devel@gnu.org>; Mon, 30 Mar 2020 17:02:53 +0200S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=s1024; d=asem.it;
+ h=from:to:cc:subject:date:message-id:mime-version:content-type;
+ bh=gDv3wXr75KsFbVluC7nmT3ts65/UN+KyR9xFmK0sAHc=;
+ b=FJ54ooLbw2+qcm4DJ/a92+yaMqEFGazfNfI+arhlfCj8LmuszJSy0mCYuxI09A
+ zKII92RJB6J73pR74K00oH5l60ZvrkiZ6rN46UmrKX4EruSBFsaBgB+DLTeuvX
+ TzHlLBye2rL55mTB2NrDkzajoJSVnXVq1Zzl6dnSiNU8K4Y=
+Received: from ASAS044.asem.intra (172.16.16.44) by ASAS044.asem.intra
+ (172.16.16.44) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id 15.1.1261.35; Mon, 30
+ Mar 2020 17:02:51 +0200
+Received: from flavio-x.asem.intra (172.16.17.208) by ASAS044.asem.intra
+ (172.16.16.44) with Microsoft SMTP Server id 15.1.1261.35 via Frontend
+ Transport; Mon, 30 Mar 2020 17:02:51 +0200
+From: Flavio Suligoi <f.suligoi@asem.it>
+To: <grub-devel@gnu.org>
+CC: <f.suligoi@asem.it>
+Subject: [PATCH] version: add a module to get GRUB version
+Date: Mon, 30 Mar 2020 17:02:38 +0200
+Message-ID: <1585580558-5661-1-git-send-email-f.suligoi@asem.it>
+X-Mailer: git-send-email 2.7.4
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- boundary="Sig_//hl/3fIKwi=3l3rLnXC9omT"; protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a01:238:20a:202:5300::3
+Content-Type: text/plain
+X-SGHeloLookup-Result: pass smtp.helo=webmail.asem.it (ip=172.16.16.44)
+X-SGSPF-Result: none (smtp.asem.it)
+X-SGOP-RefID: str=0001.0A090210.5E820A1C.0020, ss=1, re=0.000, recu=0.000,
+ reip=0.000, cl=1, cld=1, fgs=0 (_st=1 _vt=0 _iwf=0)
+X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
+ [fuzzy]
+X-Received-From: 151.1.184.197
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -52,45 +55,229 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Mar 2020 11:55:09 -0000
+X-List-Received-Date: Mon, 30 Mar 2020 15:03:19 -0000
 
---Sig_//hl/3fIKwi=3l3rLnXC9omT
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+Sometimes, writing a custom grub.cfg configuration file,
+especially with embedded systems, it is indispensable
+to know the version of the running GRUB.
+This is essential for every automatic sw update procedure.
 
-According to dnsmasq(8) one host can act as a plain DHCP server, while anot=
-her one supplies TFTP. Apparently this is called "proxy-DHCP", and happens =
-to work just fine with the ordinary 'pxelinux.0' bootfile from syslinux.
+Additionaly to the standard GRUB version, I added a
+supplementary "OEM" version, to keep track of the OEM
+custom GRUB version.
+For further script test and processing, the version
+can be also saved in an environment variable.
 
-With grub2 it fails because all the relevant variables for TFTP point to th=
-e IP address of the DHCP server.
+Command syntax:
 
-Is this just a regression in grub.git#master, or does/did this work for any=
-one?
+grub> help version
+Usage: version [OPTIONS]
 
+Print GRUB or GRUB+OEM version.
+If --set is specified, the version is set to a variable
 
-Olaf
+-s, --set=VARNAME       Set a variable to return value.
+-o, --oem               Add OEM version
+-h, --help              Display this help and exit.
+-u, --usage             Display the usage of this command and exit.
+grub>
 
---Sig_//hl/3fIKwi=3l3rLnXC9omT
-Content-Type: application/pgp-signature
-Content-Description: Digitale Signatur von OpenPGP
+Signed-off-by: Flavio Suligoi <f.suligoi@asem.it>
+---
+ Makefile.am                  |  2 +-
+ docs/grub.texi               |  9 +++++
+ grub-core/Makefile.core.def  |  5 +++
+ grub-core/commands/version.c | 93 ++++++++++++++++++++++++++++++++++++++++++++
+ include/oem.h                | 25 ++++++++++++
+ 5 files changed, 133 insertions(+), 1 deletion(-)
+ create mode 100644 grub-core/commands/version.c
+ create mode 100644 include/oem.h
 
------BEGIN PGP SIGNATURE-----
+diff --git a/Makefile.am b/Makefile.am
+index bf9c1ba..151a437 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -425,7 +425,7 @@ if COND_i386_coreboot
+ FS_PAYLOAD_MODULES ?= $(shell cat grub-core/fs.lst)
+ default_payload.elf: grub-mkstandalone grub-mkimage FORCE
+ 	test -f $@ && rm $@ || true
+-	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu $(FS_PAYLOAD_MODULES) password_pbkdf2 $(EXTRA_PAYLOAD_MODULES)' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
++	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu $(FS_PAYLOAD_MODULES) password_pbkdf2 version $(EXTRA_PAYLOAD_MODULES)' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
+ endif
+ 
+ endif
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 83979af..b9302da 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4013,6 +4013,7 @@ you forget a command, you can run the command @command{help}
+ * uppermem::                    Set the upper memory size
+ @comment * vbeinfo::                     List available video modes
+ * verify_detached::             Verify detached digital signature
++* version::                     Show GRUB (or GRUB+OEM) version
+ * videoinfo::                   List available video modes
+ @comment * xen_*::              Xen boot commands for AArch64
+ * wrmsr::                       Write values to model-specific registers
+@@ -5374,6 +5375,14 @@ successfully.  If validation fails, it is set to a non-zero value.
+ @xref{Using digital signatures}, for more information.
+ @end deffn
+ 
++@node version
++@subsection version
++@deffn Command version [@option{--set} var] [@option{--oem}]
++Display GRUB version. If option @option{--oem} is given, display also
++the OEM version.
++If option @option{--set} is give, store the version instead of printing it.
++@end deffn
++
+ @node videoinfo
+ @subsection videoinfo
+ 
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 48b82e7..357d750 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -2534,3 +2534,8 @@ module = {
+   common = commands/i386/wrmsr.c;
+   enable = x86;
+ };
++
++module = {
++  name = version;
++  common = commands/version.c;
++};
+diff --git a/grub-core/commands/version.c b/grub-core/commands/version.c
+new file mode 100644
+index 0000000..07458be
+--- /dev/null
++++ b/grub-core/commands/version.c
+@@ -0,0 +1,93 @@
++/* version.c - command to print GRUB version and GRUB+OEM version  */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/dl.h>
++#include <grub/command.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++#include <grub/env.h>
++#include <grub/extcmd.h>
++#include <grub/i18n.h>
++#include <oem.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++static const struct grub_arg_option options[] =
++{
++  { "set", 's', 0, N_("Set a variable to return value."), N_("VARNAME"),
++    ARG_TYPE_STRING },
++  { "oem", 'o', 0, N_("Add OEM version"), 0, 0 },
++  { 0, 0, 0, 0, 0, 0 }
++};
++
++static grub_err_t
++grub_cmd_version (grub_extcmd_context_t ctxt,
++                  int argc,
++                  char **args __attribute__ ((unused)))
++{
++  char *buf = 0;
++  unsigned int package_len, oem_len;
++
++  if (argc > 0) {
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("no argument(s) required"));
++  }
++
++  package_len = sizeof (PACKAGE_VERSION);
++  oem_len = sizeof (PACKAGE_VERSION_OEM);
++
++  buf = grub_malloc (package_len + oem_len + 1);
++  if (!buf)
++    return grub_errno;
++
++  /* Package version */
++  grub_strcpy (buf, PACKAGE_VERSION);
++
++  /* OEM version required? */
++  if (ctxt->state[1].set) {
++    grub_strncpy (buf + package_len -1, "_", 1);
++    grub_strncpy (buf + package_len, PACKAGE_VERSION_OEM, oem_len);
++  }
++
++  /* Set env variable required? */
++  if (ctxt->state[0].set) {
++    grub_env_set (ctxt->state[0].arg, buf);
++  } else {
++    grub_printf ("%s", buf);
++  }
++
++  grub_free(buf);
++
++  return 0;
++}
++
++static grub_extcmd_t cmd;
++
++GRUB_MOD_INIT(version)
++{
++  cmd = grub_register_extcmd ("version", grub_cmd_version, 0,
++                              N_("[OPTIONS]"),
++                              N_("\nPrint GRUB or GRUB+OEM version.\n"
++                              N_("If --set is specified, the version is set "
++                              "to a variable")), options);
++}
++
++GRUB_MOD_FINI(version)
++{
++  grub_unregister_extcmd (cmd);
++}
+diff --git a/include/oem.h b/include/oem.h
+new file mode 100644
+index 0000000..1aa342d
+--- /dev/null
++++ b/include/oem.h
+@@ -0,0 +1,25 @@
++/* oem.h - Misc info for OEM customization  */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_OEM_CUSTOMIZATION_HEADER
++#define GRUB_OEM_CUSTOMIZATION_HEADER	1
++
++#define PACKAGE_VERSION_OEM	"v1.0.0"
++
++#endif	/* ! GRUB_OEM_CUSTOMIZATION_HEADER */
+\ No newline at end of file
+-- 
+2.7.4
 
-iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAl6B3fsACgkQ86SN7mm1
-DoCX6g/+IygbY6AD0x04ocDhF90po8+T6dTelEhKRnmElR0CAkGLPc0HoUCdYhM3
-DfRr2mCejw6DJArd3zfr39VOjvRnsQS+9O2tvzslx7cH2KJCQ2wgm2U94/QJSN3F
-reJIm7CslLAV2wwnaKNq1NRJiiKPPwBLp5a1BAxMBGyzZCgnAa7rRqwBFc8rlqYc
-glpbHjyw83PtbKrSmUV/qOYe20tqVLiZPrsnHWodGzAMVcfyKsiWywqFTBWl/2OB
-HR7bIXFSXLFiKlKWOuJkpo/RhFjagZkI0MoepqrbL30nuh9Klf7AhSWhrdLPLLwN
-JFznhZHVhoTX7pszeMtVlshK8nul91YIxIxJGlrXkj4XgbwJmBKnU4WIIWn0k0Xi
-Q3OV5/y+5/A3TyecbMo60u+wG45Wl2HyjxOrlpk985peFa6OXwOg66AdoScTSKxB
-dMQB4eAk43tjHPfljKBURNfATIMGd6oaBv4oAKl/Q3sD//VExGsae1EjYvk03P+A
-613Uml3MvlgNhuNSfHTymHMAU2GGsWD9RcqwT6PNk7IPOcE+cyXsxJ/ayVqIomvw
-JyHXuPa6/9aJdoGK6IeViae+5aqiyRQNWPX+klXfOQVAZm6w0hGe06B0c0batAW6
-9sbBfpDHTNDflCZyZoe1SgTtE7HJu+HT3rMwkBWUsB6v2w2Fha8=
-=/khA
------END PGP SIGNATURE-----
-
---Sig_//hl/3fIKwi=3l3rLnXC9omT--
 
