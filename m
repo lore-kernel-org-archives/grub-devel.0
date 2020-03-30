@@ -1,100 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jIqON-0002MH-QM
-	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2020 05:07:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37015)
+	id 1jIt0Y-0006xL-KP
+	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2020 07:55:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34347)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <MChang@suse.com>) id 1jIqOH-0002KV-1E
- for grub-devel@gnu.org; Mon, 30 Mar 2020 05:07:33 -0400
+ (envelope-from <olaf@aepfle.de>) id 1jIt0W-0006x4-17
+ for grub-devel@gnu.org; Mon, 30 Mar 2020 07:55:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1jIqOE-0000Bb-O2
- for grub-devel@gnu.org; Mon, 30 Mar 2020 05:07:27 -0400
-Received: from m4a0073g.houston.softwaregrp.com ([15.124.2.131]:55506)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1jIqOE-0008Ey-G8
- for grub-devel@gnu.org; Mon, 30 Mar 2020 05:07:26 -0400
-Received: FROM m4a0073g.houston.softwaregrp.com (15.120.17.147) BY
- m4a0073g.houston.softwaregrp.com WITH ESMTP; 
- Mon, 30 Mar 2020 09:05:21 +0000
-Received: from M9W0067.microfocus.com (2002:f79:be::f79:be) by
- M4W0335.microfocus.com (2002:f78:1193::f78:1193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10; Mon, 30 Mar 2020 09:04:53 +0000
-Received: from NAM10-BN7-obe.outbound.protection.outlook.com (15.124.72.12) by
- M9W0067.microfocus.com (15.121.0.190) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10 via Frontend Transport; Mon, 30 Mar 2020 09:04:53 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=BEnxVONIh6PQ22pXAehlVlEYewrH5kScaVVyHsEDsu0vWgsQuKBBnUVkSYyOTN1ShPowfA68Yf15gNN0OA6CPiyXQqZ5esQ9JMTlMAWfY2YE+2nnSlVWRjyTXqwCp3k1qSrcJ0J2dEnZn20YWzsLHRbYHmiAUJHJKfQ/uLFsi/3Wv23bErv/89BoPlLaE2cx+jJ3mI+GN6B1Jkabea5PiiCNlw7JCZSOMcv7G5eFu7fkscNCNswaBTmYwbfe5CW38UjsDV0GPQe53bwkWHpoaYI1JKWNTbvtzWwAJCYPwWjwruuik8bB1MWmTYqaMVenAqr1Vcr4DPTckwXedMRHLw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=sv1BtK1SmYZ2FN0JWc/rM5CB41+SrMmIW/25jaJTliQ=;
- b=cDEXFboTQrL4GSIEs0GuBrcUBbr7OHxP6e/ceGcusAlBmH1pW0FkOE3PwRCQWj07rFkbq5RHBe4/gOnlvkz6K1z4msp7bW/z+u+c2kI5OHFnr1Synvy0xN3dkoU8kMIOwHm6SuDT6h3B0r1TkGgs8uGE6aj7irapU3Ik4hqWcWKNP0A3/2VbJSh+FMtwqqX/tbcwVMae/1VXOBxd+0BYsJqyaVbY/CHoEDvDjURn4LeMRl/6dasi0AXZ49rUCBbYpzKGn+9J8mJK209O3Udw0VAninWCVKc+kps7VKpuBR+R75XR42UcZG/C69YJvlAX3N0qR7vnVNgRErI3eMa60g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Authentication-Results: spf=none (sender IP is )
- smtp.mailfrom=MChang@suse.com; 
-Received: from BY5PR18MB3140.namprd18.prod.outlook.com (2603:10b6:a03:1a1::17)
- by BY5PR18MB3329.namprd18.prod.outlook.com (2603:10b6:a03:1a7::30)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.2856.20; Mon, 30 Mar
- 2020 09:04:52 +0000
-Received: from BY5PR18MB3140.namprd18.prod.outlook.com
- ([fe80::a404:f256:fbe8:c2d]) by BY5PR18MB3140.namprd18.prod.outlook.com
- ([fe80::a404:f256:fbe8:c2d%4]) with mapi id 15.20.2856.019; Mon, 30 Mar 2020
- 09:04:52 +0000
-Date: Mon, 30 Mar 2020 17:04:42 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-CC: Olaf Hering <olaf@aepfle.de>, <phcoder@gmail.com>
-Subject: Re: [PATCH v1] fix kernel cmdline corruption
-Message-ID: <20200330090442.GC6065@mercury>
-References: <20200318111312.21684-1-olaf@aepfle.de>
- <20200319074828.GA3325@mazu>
- <20200326213301.rkjeb3ljdlaywgmd@tomti.i.net-space.pl>
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20200326213301.rkjeb3ljdlaywgmd@tomti.i.net-space.pl>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-ClientProxiedBy: HK2PR04CA0070.apcprd04.prod.outlook.com
- (2603:1096:202:15::14) To BY5PR18MB3140.namprd18.prod.outlook.com
- (2603:10b6:a03:1a1::17)
+ (envelope-from <olaf@aepfle.de>) id 1jIt0U-0003Ns-UT
+ for grub-devel@gnu.org; Mon, 30 Mar 2020 07:55:07 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::3]:21790)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1jIt0U-0003IM-8k
+ for grub-devel@gnu.org; Mon, 30 Mar 2020 07:55:06 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1585569301;
+ s=strato-dkim-0002; d=aepfle.de;
+ h=Message-ID:Subject:To:From:Date:X-RZG-CLASS-ID:X-RZG-AUTH:From:
+ Subject:Sender;
+ bh=9YLseYTbExIrfLLE9J3NprULPuZuwhpWvgqFpF/ZMxQ=;
+ b=N8MoGf3142Ihq9Jsq8mBTDVN3WG5lRlvXM0Q/Wrxk2rxuizf1fbm4KNTnvx0kFubtV
+ qSM0VdscDD0dAYVN0+Ow1o5uF3le+/UD0T5vgmVDOGxjuLWAfOrbvmDKgRXsWRfPVOQC
+ qaPqgopxqd/hCj8dx1Sf/v3V6eTPBM/hAGoyjodRuwtq/jQKS3QbypQLH3dKLTUdTcz1
+ ZJupF/ddOTkGZB3YuF3w3bfUZnDKSlWeeq9JqtIwsjyW8ivhkwYpNzMkMty30nsNwR3m
+ NmUjwhh/A5YzJSV6DxsfeyhkhBnZJmB08VOrhTy6UA0CRQz2ZVI2v+iLVChyx186ZoZh
+ G2rw==
+X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QED/SSGq+wjGiUC4AUztn93FPS2dyuacoK"
+X-RZG-CLASS-ID: mo00
+Received: from sender by smtp.strato.de (RZmta 46.2.1 DYNA|AUTH)
+ with ESMTPSA id 204e5fw2UBt1CBV
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate) for <grub-devel@gnu.org>;
+ Mon, 30 Mar 2020 13:55:01 +0200 (CEST)
+Date: Mon, 30 Mar 2020 13:54:35 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: grub-devel@gnu.org
+Subject: does grub2 support proxy dhcp?
+Message-ID: <20200330135435.4ef9490d.olaf@aepfle.de>
+X-Mailer: Claws Mail 2019.12.31 (GTK+ 2.24.32; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from mercury (36.226.140.151) by
- HK2PR04CA0070.apcprd04.prod.outlook.com (2603:1096:202:15::14) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2856.20 via Frontend Transport; Mon, 30 Mar 2020 09:04:50 +0000
-X-Originating-IP: [36.226.140.151]
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: b435a954-2a14-42e1-1d8a-08d7d4896811
-X-MS-TrafficTypeDiagnostic: BY5PR18MB3329:
-X-Microsoft-Antispam-PRVS: <BY5PR18MB33291AF48E2A635985FD02DBABCB0@BY5PR18MB3329.namprd18.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:10000;
-X-Forefront-PRVS: 0358535363
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BY5PR18MB3140.namprd18.prod.outlook.com; PTR:; CAT:NONE;
- SFTY:;
- SFS:(10019020)(4636009)(39860400002)(396003)(376002)(366004)(136003)(346002)(9686003)(8676002)(16526019)(6666004)(33656002)(81166006)(33716001)(316002)(81156014)(6916009)(1076003)(6496006)(52116002)(956004)(86362001)(8936002)(5660300002)(26005)(186003)(9576002)(55016002)(478600001)(66556008)(4326008)(2906002)(966005)(66476007)(66946007);
- DIR:OUT; SFP:1102; 
-Received-SPF: None (protection.outlook.com: suse.com does not designate
- permitted sender hosts)
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: BppG+KhMgMzlI/rbii1eXlPx+1te50fxBP1uQcqwSWfsAJJAY42hXHG37mFNHBVjQ2+xRnX/LOlSXPOBlVeK+wE4Bw+I3QLvM03pNkyQwisXXDE/2C++N8M+IWBdkmY5zbgix4a4RceqdYPGH6CPxZtRzfJRITeqFrERATpF+ZDbglB/6V9ldq7FiLxvHRurRxh0e7jnDWwzhFtf1pAOsVmuTGlE8wDmuUwV7JetIMhYto/Giop2G3G98/0o5KFGwg8eC0t0sEXb04X95EpXdVEBqQ14xzcwpgzOMDrpFnsT7LswHukRxFIkEb8ZDPIt3vwW0w+Fqz91T7n6TCBPLB9OkAftIbm0Nz0/r9SvxIWNk+CWJnLKOipVnrO6oTdtvoycRFgRP4ZqD+dmkYi1i7+kYPNJhfbCXTpfiR7VDYc0A1zdG9EfyeRgGBTCizijXji8A13QRGN5/9hSh4DAgieUNmBz03s20r/XXFkvw1v5rVDguYQk7kDhdWv6wrwmHoJyqag3hb2mR/GYCCLhaQ==
-X-MS-Exchange-AntiSpam-MessageData: pOr2s84h8heVmj+mSAGe8VSd+FdnzTTec3CBNlAzECCM7BoAX9DRrKaMvPwrIuYvedu7t+sJ6BaoAtNdZaRROYXQp++9VM4a3ia6MdOqy0yPs238s1eycjwQV+z30V+i26w6Fotr8lBguF89u0SZ8g==
-X-MS-Exchange-CrossTenant-Network-Message-Id: b435a954-2a14-42e1-1d8a-08d7d4896811
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Mar 2020 09:04:52.0583 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 856b813c-16e5-49a5-85ec-6f081e13b527
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Ung62VAoPjlrgvU5PkNT3AmTpRvXdI8RT4rkEn5ZBPcLobxW1JEMQCsg7bIb3g2j
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3329
-X-OriginatorOrg: suse.com
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ boundary="Sig_//hl/3fIKwi=3l3rLnXC9omT"; protocol="application/pgp-signature"
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 15.124.2.131
+X-Received-From: 2a01:238:20a:202:5300::3
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -106,52 +52,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Mar 2020 09:07:34 -0000
+X-List-Received-Date: Mon, 30 Mar 2020 11:55:09 -0000
 
-On Thu, Mar 26, 2020 at 10:33:01PM +0100, Daniel Kiper wrote:
-> CC-ing Vladimir...
-> 
-> On Thu, Mar 19, 2020 at 03:48:28PM +0800, Michael Chang wrote:
-> > Hi Olaf,
-> >
-> > The patch rang a bell to me and eventually I figured out that I had
-> > similar patch posted.
-> >
-> > https://lists.gnu.org/archive/html/grub-devel/2018-04/msg00038.html
-> 
-> Yeah, it looks that it fell through the cracks...
-> 
-> > In short, the issue is not only in the fix itself, but also to take care
-> > and provide a measure to avoid incompatible grub.cfg before and after
-> > the patch.
-> >
-> > To recap, there were two options provided to deal with the compatibilty
-> > issue.
-> >
-> > 1. Introduce a shell variable to disable the change, whenever anything
-> > goes wrong.
-> >
-> > 2. Use readonly feature variable similar to $feature_menuentry_id that
-> > can be used to detect capability and apply settings accordingly, thus
-> > still fulfill the requirement of one grub.cfg can work for all versions
-> > IMHO.
-> >
-> > I am in favour of #2, but still they didn't seem to have upstream's
-> > consent yet.
-> 
-> Michael, please prepare a patch and CC Olaf and Vladimir on it.
+--Sig_//hl/3fIKwi=3l3rLnXC9omT
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-OK. I will do so. May I ask is it for 2.06 release material or not ? As
-the deadline is drawing very near I'd better to have confirmation first.
+According to dnsmasq(8) one host can act as a plain DHCP server, while anot=
+her one supplies TFTP. Apparently this is called "proxy-DHCP", and happens =
+to work just fine with the ordinary 'pxelinux.0' bootfile from syslinux.
 
-Thanks,
-Michael
+With grub2 it fails because all the relevant variables for TFTP point to th=
+e IP address of the DHCP server.
 
-> 
-> Daniel
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Is this just a regression in grub.git#master, or does/did this work for any=
+one?
+
+
+Olaf
+
+--Sig_//hl/3fIKwi=3l3rLnXC9omT
+Content-Type: application/pgp-signature
+Content-Description: Digitale Signatur von OpenPGP
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAl6B3fsACgkQ86SN7mm1
+DoCX6g/+IygbY6AD0x04ocDhF90po8+T6dTelEhKRnmElR0CAkGLPc0HoUCdYhM3
+DfRr2mCejw6DJArd3zfr39VOjvRnsQS+9O2tvzslx7cH2KJCQ2wgm2U94/QJSN3F
+reJIm7CslLAV2wwnaKNq1NRJiiKPPwBLp5a1BAxMBGyzZCgnAa7rRqwBFc8rlqYc
+glpbHjyw83PtbKrSmUV/qOYe20tqVLiZPrsnHWodGzAMVcfyKsiWywqFTBWl/2OB
+HR7bIXFSXLFiKlKWOuJkpo/RhFjagZkI0MoepqrbL30nuh9Klf7AhSWhrdLPLLwN
+JFznhZHVhoTX7pszeMtVlshK8nul91YIxIxJGlrXkj4XgbwJmBKnU4WIIWn0k0Xi
+Q3OV5/y+5/A3TyecbMo60u+wG45Wl2HyjxOrlpk985peFa6OXwOg66AdoScTSKxB
+dMQB4eAk43tjHPfljKBURNfATIMGd6oaBv4oAKl/Q3sD//VExGsae1EjYvk03P+A
+613Uml3MvlgNhuNSfHTymHMAU2GGsWD9RcqwT6PNk7IPOcE+cyXsxJ/ayVqIomvw
+JyHXuPa6/9aJdoGK6IeViae+5aqiyRQNWPX+klXfOQVAZm6w0hGe06B0c0batAW6
+9sbBfpDHTNDflCZyZoe1SgTtE7HJu+HT3rMwkBWUsB6v2w2Fha8=
+=/khA
+-----END PGP SIGNATURE-----
+
+--Sig_//hl/3fIKwi=3l3rLnXC9omT--
 
