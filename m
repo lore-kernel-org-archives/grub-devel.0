@@ -1,58 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jIwhx-00085I-7t
-	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2020 11:52:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42671)
+	id 1jJ35G-0006LD-5K
+	for mharc-grub-devel@gnu.org; Mon, 30 Mar 2020 18:40:42 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54108)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <f.suligoi@asem.it>) id 1jIwhu-0007zs-HR
- for grub-devel@gnu.org; Mon, 30 Mar 2020 11:52:11 -0400
+ (envelope-from <cj@engelsted.org>) id 1jJ35D-0006L4-7k
+ for grub-devel@gnu.org; Mon, 30 Mar 2020 18:40:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <f.suligoi@asem.it>) id 1jIwhr-0003Ci-0m
- for grub-devel@gnu.org; Mon, 30 Mar 2020 11:52:10 -0400
-Received: from smtp.asem.it ([151.1.184.197]:62146)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <f.suligoi@asem.it>) id 1jIwho-0002v4-LS
- for grub-devel@gnu.org; Mon, 30 Mar 2020 11:52:06 -0400
-Received: from webmail.asem.it by asem.it (smtp.asem.it)
- (SecurityGateway 6.5.2) with ESMTP id SG000174721.MSG 
- for <grub-devel@gnu.org>; Mon, 30 Mar 2020 17:51:57 +0200S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=s1024; d=asem.it;
- h=from:to:cc:subject:date:message-id:in-reply-to:content-type:
- mime-version; bh=LsUyGP6Xec3Ot04DbaRjj9l06e7KeB06436oW0mgBfg=;
- b=XsoPdyKSZ1u+YIJ4RU3RcFYIk8bxkImdPMORBIk+LXBl0pSqBTISbxV6Pqe2kU
- ja1aO0JcMZ+S5A+dmXFsrqAwOTAkNJW2+MEtqSWIp6XplGRkIxJjZbEF/Uemvl
- 97pmkmBlX7EDrxREuOVnZtkl3JsTjJiOOiLEyMmImTn15Zg=
-Received: from ASAS044.asem.intra (172.16.16.44) by ASAS044.asem.intra
- (172.16.16.44) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id 15.1.1261.35; Mon, 30
- Mar 2020 17:51:55 +0200
-Received: from ASAS044.asem.intra ([::1]) by ASAS044.asem.intra ([::1]) with
- mapi id 15.01.1261.035; Mon, 30 Mar 2020 17:51:55 +0200
-From: Flavio Suligoi <f.suligoi@asem.it>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-CC: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: [PATCH] version: add a module to get GRUB version
-Thread-Topic: [PATCH] version: add a module to get GRUB version
-Thread-Index: AQHWBqRI6ICrnMKmy0GcVjMpnlKPpKhhIQKAgAAmcnA=
-Date: Mon, 30 Mar 2020 15:51:55 +0000
-Message-ID: <1413228160054e94bb2fbf047679af00@asem.it>
-References: <1585580558-5661-1-git-send-email-f.suligoi@asem.it>
- <6cd53201-0e0f-7981-12c4-787dd36dcd64@molgen.mpg.de>
-In-Reply-To: <6cd53201-0e0f-7981-12c4-787dd36dcd64@molgen.mpg.de>
-Accept-Language: it-IT, en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-originating-ip: [172.16.17.208]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ (envelope-from <cj@engelsted.org>) id 1jJ35C-0007BD-29
+ for grub-devel@gnu.org; Mon, 30 Mar 2020 18:40:38 -0400
+Received: from mail-lj1-x236.google.com ([2a00:1450:4864:20::236]:46493)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <cj@engelsted.org>) id 1jJ35B-0007Ad-JG
+ for grub-devel@gnu.org; Mon, 30 Mar 2020 18:40:38 -0400
+Received: by mail-lj1-x236.google.com with SMTP id r7so12257814ljg.13
+ for <grub-devel@gnu.org>; Mon, 30 Mar 2020 15:40:36 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=engelsted.org; s=google;
+ h=mime-version:from:date:message-id:subject:to;
+ bh=XF2dOUkDGNf8qrk9hfc+7jeFWXxgRNl6DNwu71L1sVM=;
+ b=T8yyVvnFU85UiCh9/VCEJrYeoBO7y9w2w2NvOcEmmUa7eIZwMsjMNGZjUyWN2RlXPr
+ qmG0of8qMLDbG2nO7lPay6jO5NgwuOUVBfpVs8Rc/Kjjq59/AA4iA62Jzv/Zcez3mSWn
+ MsG1zDnf6r2Hv94/Ta5Aelyhse4OttU16g+o8pKSZ9VYpvh4F3UCcwnbZwbwgXbWcJvh
+ KAVPu9v3OYhxHToroTSm+g5vgj2IYIhs7aAKuwvOHy32uIgi+fBSgoOuF2ySXRk3KN2K
+ Z8GvIzhssvmToPOK9K1AquCpENBC57H1HRgDy5aWb4T3ZlVrHB/T62gJ+Orbq73wnFxH
+ CFYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+ bh=XF2dOUkDGNf8qrk9hfc+7jeFWXxgRNl6DNwu71L1sVM=;
+ b=S50VPESsgNzEupEtlE33DYTmu65Dsl/pw/vCf5GxU7zmTMGL84VZ838qaNExOjHZRJ
+ vhJtdZSvM8L6+59Hn5WS2CuYOT8vOn12U59l928J202Me0Zn8AGbLkec08uXK952eKqM
+ jwj2O/ajBM76y9CntgEsHDiPyBZLE2dPUabqyHfejot+cdLjUYlds+bhBlorwlrKEBCN
+ +h7JClfI0WZp4Oytnx6UYjvB8Q9GN41Iq3WVdrpJ+JptOXTqm45/23c8+huaZ08HAlsa
+ 7pQoGK3FUGIHKxh8pOJdZ7iJR/FH8OYuEEljCTnmfqzq6LXUZSAeFTgFUcXjZClQBIZ0
+ B1Ig==
+X-Gm-Message-State: AGi0PuZwQ+QX1sjAW/NIXbwjxPhQNth8LeCXCCPyElfqiyqMCIFxmHPo
+ B/5Bkqud5FMt5ItwE1KOA2BH+QZaYDrwP3tCkD8ql+0h
+X-Google-Smtp-Source: APiQypIvJFYvXnE87LfdQmMyz4atCS/FBTaxMuyH7pGfOoHaUuh0mGWmThLIci7c3Pq4Xc7KQ/YyZ21/OpOO6rj1OP4=
+X-Received: by 2002:a2e:81cf:: with SMTP id s15mr8483969ljg.87.1585608034955; 
+ Mon, 30 Mar 2020 15:40:34 -0700 (PDT)
 MIME-Version: 1.0
-X-SGHeloLookup-Result: pass smtp.helo=webmail.asem.it (ip=172.16.16.44)
-X-SGSPF-Result: none (smtp.asem.it)
-X-SGOP-RefID: str=0001.0A090207.5E82159C.0040, ss=1, re=0.000, recu=0.000,
- reip=0.000, cl=1, cld=1, fgs=0 (_st=1 _vt=0 _iwf=0)
-X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
- [fuzzy]
-X-Received-From: 151.1.184.197
+From: =?UTF-8?Q?Christian_E=2E_J=C3=B8rgensen?= <cj+grub-devel@engelsted.org>
+Date: Tue, 31 Mar 2020 00:40:23 +0200
+Message-ID: <CADjYd4xo+7KycN4EpeW0xwFTiNc1ha=Ydih86F-RYv-N3r5Agg@mail.gmail.com>
+Subject: NVMe support
+To: grub-devel@gnu.org
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::236
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -64,12 +60,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 30 Mar 2020 15:52:11 -0000
+X-List-Received-Date: Mon, 30 Mar 2020 22:40:40 -0000
 
-SGkgUGF1bCwNCg0KPiANCj4gVGhhbmtzIGEgbG90IGZvciB0aGUgcGF0Y2guDQoNClRoYW5rcyBm
-b3IgeW91ciBzdWdnZXN0aW9ucyENCg0KLi4uDQoNCg0KPiANCj4gT3V0IG9mIGN1cmlvc2l0eSwg
-YXJlIHlvdSB1c2luZyBjb3JlYm9vdCBiYXNlZCBmaXJtd2FyZT8NCg0KTm8sIEknbSBub3QsIEkn
-bSB1c2luZyBhIGN1c3RvbSBQaG9lbml4IEJJT1MgKGN1c3RvbWl6ZWQNCmZvciBvdXIgb25lIG9m
-IG91ciBib2FyZHMpDQoNCi4uLg0KDQoNCj4gDQo+IA0KPiBLaW5kIHJlZ2FyZHMsDQo+IA0KPiBQ
-YXVsDQoNCkJlc3QgcmVnYXJkcywNCg0KRmxhdmlvDQo=
+Am I correct in assuming that GRUB relies on something like a BIOS for
+support of NVMe devices? I'm running coreboot with GRUB as the payload
+(on amd64 hardware) and GRUB does not seem to detect my NVMe device.
+
+If I use SeaBIOS instead of GRUB as the coreboot payload, then SeaBIOS
+detects the NVMe device without issue.
+
+
+Christian
 
