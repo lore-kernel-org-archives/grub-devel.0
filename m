@@ -1,42 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jJGro-0002IC-C6
-	for mharc-grub-devel@gnu.org; Tue, 31 Mar 2020 09:23:44 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42292)
+	id 1jJH1r-0002iL-04
+	for mharc-grub-devel@gnu.org; Tue, 31 Mar 2020 09:34:07 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43684)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jJGrk-0002F7-PQ
- for grub-devel@gnu.org; Tue, 31 Mar 2020 09:23:42 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1jJH1o-0002dc-Bx
+ for grub-devel@gnu.org; Tue, 31 Mar 2020 09:34:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1jJGrj-0006lI-P8
- for grub-devel@gnu.org; Tue, 31 Mar 2020 09:23:40 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:44280)
+ (envelope-from <dkiper@net-space.pl>) id 1jJH1n-000338-74
+ for grub-devel@gnu.org; Tue, 31 Mar 2020 09:34:04 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:44297)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jJGri-0006jh-RV
- for grub-devel@gnu.org; Tue, 31 Mar 2020 09:23:39 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39578 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jJH1m-00032T-S1
+ for grub-devel@gnu.org; Tue, 31 Mar 2020 09:34:03 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:39592 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1943117AbgCaNXe (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 31 Mar 2020 15:23:34 +0200
+ id S1948114AbgCaNd4 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 31 Mar 2020 15:33:56 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 31 Mar 2020 15:23:27 +0200
+Date: Tue, 31 Mar 2020 15:33:54 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: PGNet Dev <pgnet.dev@gmail.com>
-Cc: Michael Chang <mchang@suse.com>,
- The development of GNU GRUB <grub-devel@gnu.org>, pmenzel@molgen.mpg.de
-Subject: Re: fs/ntfscomp.c:82:11: =?utf-8?Q?error?=
- =?utf-8?B?OiDigJhmbGfigJkgbWF5IGJlIHVzZQ==?= =?utf-8?Q?d?= uninitialized in
- this function [-Werror=maybe-uninitialized]
-Message-ID: <20200331132327.2thyumkm4bcx6fob@tomti.i.net-space.pl>
-References: <bb19a213-63ee-3eb8-463c-3721f01f981d@gmail.com>
- <67da1ace-cfc0-ac9d-5f65-5aac2ba38ca2@molgen.mpg.de>
- <20200326103901.GA31860@mercury>
- <7c3d6f54-acd2-46a4-7f16-8a79a8309b47@gmail.com>
- <20200327144519.cjmiftxrlaa47r4x@tomti.i.net-space.pl>
- <88fbedc2-3262-50c4-601c-5a3ef6047dff@gmail.com>
+To: Michael Chang <mchang@suse.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Olaf Hering <olaf@aepfle.de>, phcoder@gmail.com
+Subject: Re: [PATCH v1] fix kernel cmdline corruption
+Message-ID: <20200331133354.m2sys2ozuc6uxwsg@tomti.i.net-space.pl>
+References: <20200318111312.21684-1-olaf@aepfle.de>
+ <20200319074828.GA3325@mazu>
+ <20200326213301.rkjeb3ljdlaywgmd@tomti.i.net-space.pl>
+ <20200330090442.GC6065@mercury>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <88fbedc2-3262-50c4-601c-5a3ef6047dff@gmail.com>
+In-Reply-To: <20200330090442.GC6065@mercury>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -52,26 +48,50 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 31 Mar 2020 13:23:43 -0000
+X-List-Received-Date: Tue, 31 Mar 2020 13:34:05 -0000
 
-On Fri, Mar 27, 2020 at 08:38:04AM -0700, PGNet Dev wrote:
-> On 3/27/20 7:45 AM, Daniel Kiper wrote:
-> >> _is_ a 'clear' env expected/recommended/required for a grub2 build?
+On Mon, Mar 30, 2020 at 05:04:42PM +0800, Michael Chang wrote:
+> On Thu, Mar 26, 2020 at 10:33:01PM +0100, Daniel Kiper wrote:
+> > CC-ing Vladimir...
 > >
-> > You control your own build environment. So, if you add options which are
-> > not supported by the GRUB then there is pretty good chance that the
-> > build or generated output will fall apart at some point. However, if you
-> > think a given compiler option should be supported by the GRUB or even
-> > used by default please provide a patch with good explanation why we
-> > should take it.
+> > On Thu, Mar 19, 2020 at 03:48:28PM +0800, Michael Chang wrote:
+> > > Hi Olaf,
+> > >
+> > > The patch rang a bell to me and eventually I figured out that I had
+> > > similar patch posted.
+> > >
+> > > https://lists.gnu.org/archive/html/grub-devel/2018-04/msg00038.html
+> >
+> > Yeah, it looks that it fell through the cracks...
+> >
+> > > In short, the issue is not only in the fix itself, but also to take care
+> > > and provide a measure to avoid incompatible grub.cfg before and after
+> > > the patch.
+> > >
+> > > To recap, there were two options provided to deal with the compatibilty
+> > > issue.
+> > >
+> > > 1. Introduce a shell variable to disable the change, whenever anything
+> > > goes wrong.
+> > >
+> > > 2. Use readonly feature variable similar to $feature_menuentry_id that
+> > > can be used to detect capability and apply settings accordingly, thus
+> > > still fulfill the requirement of one grub.cfg can work for all versions
+> > > IMHO.
+> > >
+> > > I am in favour of #2, but still they didn't seem to have upstream's
+> > > consent yet.
+> >
+> > Michael, please prepare a patch and CC Olaf and Vladimir on it.
 >
-> sure.
->
-> builds using opensuse buildservice online are currently failing using 'default' build env.
->
-> atm, that appears to be just to due to the patches, discussed here, not yet landing in release used.
+> OK. I will do so. May I ask is it for 2.06 release material or not ? As
+> the deadline is drawing very near I'd better to have confirmation first.
 
-Patches are in right now. Please test...
+I want to get it fixed in 2.06. Or let's say I would like to have an
+option for an user/distro/... to change current behavior if he/she/...
+wants to do that. Hence, the patch cannot change the default for 2.06.
+We can change that after the release. IMO it is too late for that kind of
+experiments...
 
 Daniel
 
