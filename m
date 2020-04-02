@@ -1,52 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jK4lk-0003Ol-Ct
-	for mharc-grub-devel@gnu.org; Thu, 02 Apr 2020 14:40:48 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57655)
+	id 1jK7wV-0005mv-6I
+	for mharc-grub-devel@gnu.org; Thu, 02 Apr 2020 18:04:07 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60390)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <olaf@aepfle.de>) id 1jK4ld-0003Nc-Qk
- for grub-devel@gnu.org; Thu, 02 Apr 2020 14:40:46 -0400
+ (envelope-from <floppym@gentoo.org>) id 1jK7wS-0005jp-Vc
+ for grub-devel@gnu.org; Thu, 02 Apr 2020 18:04:05 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <olaf@aepfle.de>) id 1jK4lc-0007Hm-Ns
- for grub-devel@gnu.org; Thu, 02 Apr 2020 14:40:41 -0400
-Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::4]:11768)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1jK4lc-0007EF-2S
- for grub-devel@gnu.org; Thu, 02 Apr 2020 14:40:40 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1585852837;
- s=strato-dkim-0002; d=aepfle.de;
- h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:
- X-RZG-CLASS-ID:X-RZG-AUTH:From:Subject:Sender;
- bh=H+fjmY/OoTKe0TgPWIb4n4/7Wv8p+4XeNTTo+ITpH98=;
- b=MhZoNOiQzgS9cy7vLHGX80HR4e7QeZh/tc/zs7G+F/tigO99tv1wjFy8qfCyqUMlZu
- QdXgU+oGPAJg8s46SY/nRbGwbv/AxTRb9Uuuozbg3fSr+6q3/MKmiLhqB1d8Sc2qrikC
- nX+9l1y5Z4jM/W/H5uB9QOEnWr/lDwAxI/hp/SplCd/1hLnKcJRcZE3YkHsJQ0LOWsdv
- ld0+46ClJH111DlzcMT+8ullAKOnVSDauvJLaMOw2sxxiJIhta0Z2TH5SauHzE3Y1XIS
- +ptPWhTydpp+CbFmdTCpORDuNLGhqdiPOwsTD8RnXvoVIBYzvoAVZ4+u+IhZrDUyQhtN
- piJA==
-X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QED/SSGq+wjGiUC4AUztn93FPS2dyuZssK"
-X-RZG-CLASS-ID: mo00
-Received: from sender by smtp.strato.de (RZmta 46.2.1 DYNA|AUTH)
- with ESMTPSA id 204e5fw32IeZR3y
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
- (Client did not present a certificate);
- Thu, 2 Apr 2020 20:40:35 +0200 (CEST)
-Date: Thu, 2 Apr 2020 20:40:28 +0200
-From: Olaf Hering <olaf@aepfle.de>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Thomas Frauendorfer <thomas.frauendorfer@gmail.com>, The development of
- GNU GRUB <grub-devel@gnu.org>
-Subject: Re: does grub2 support proxy dhcp?
-Message-ID: <20200402204028.3374598f.olaf@aepfle.de>
-In-Reply-To: <20200402173949.wvl3wmznrsxk4db6@tomti.i.net-space.pl>
-References: <20200330135435.4ef9490d.olaf@aepfle.de>
- <CAChj19PKz8uRcgtB3JgDAZZnUgD3g1wdui4ZRaAsCYuoPQBEgg@mail.gmail.com>
- <20200402173949.wvl3wmznrsxk4db6@tomti.i.net-space.pl>
-X-Mailer: Claws Mail 2019.12.31 (GTK+ 2.24.32; x86_64-suse-linux-gnu)
+ (envelope-from <floppym@gentoo.org>) id 1jK7wQ-0005b8-A8
+ for grub-devel@gnu.org; Thu, 02 Apr 2020 18:04:03 -0400
+Received: from dev.gentoo.org ([2001:470:ea4a:1:5054:ff:fec7:86e4]:33869
+ helo=smtp.gentoo.org)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <floppym@gentoo.org>) id 1jK7wQ-0005XP-51
+ for grub-devel@gnu.org; Thu, 02 Apr 2020 18:04:02 -0400
+Received: from mail-il1-f173.google.com (mail-il1-f173.google.com
+ [209.85.166.173])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+ (No client certificate requested) (Authenticated sender: floppym)
+ by smtp.gentoo.org (Postfix) with ESMTPSA id 4D52434EF43
+ for <grub-devel@gnu.org>; Thu,  2 Apr 2020 22:03:59 +0000 (UTC)
+Received: by mail-il1-f173.google.com with SMTP id n13so5276858ilm.5
+ for <grub-devel@gnu.org>; Thu, 02 Apr 2020 15:03:59 -0700 (PDT)
+X-Gm-Message-State: AGi0PuYPzZ4IED2WhZrSsN/HLu2K8s/MZmHN5iA0XxhQqDJYkho4/DTE
+ 7MwkpBMIlTaRG9AwEkVA1OmNr0lMySuc13kqPVI=
+X-Google-Smtp-Source: APiQypIEPs96ozxotnd/rxsaUdQQGbwurdnay7hxZhatKjyvxhkibTViwSH0aslTNcf9YIk+cOKfsK+lDNumEKGe+MM=
+X-Received: by 2002:a92:9149:: with SMTP id t70mr5922377ild.114.1585865037377; 
+ Thu, 02 Apr 2020 15:03:57 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
- boundary="Sig_/dzG6z6+2oS+sz4G/9=YIfWE"; protocol="application/pgp-signature"
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 2a01:238:20a:202:5300::4
+References: <20200402150750.6665-1-daniel.kiper@oracle.com>
+ <20200402150750.6665-2-daniel.kiper@oracle.com> <20200402162833.GQ7468@vanye>
+ <20200402170821.zxs3cl43g6tsxcy2@tomti.i.net-space.pl>
+ <20200402173835.GR7468@vanye>
+In-Reply-To: <20200402173835.GR7468@vanye>
+From: Mike Gilbert <floppym@gentoo.org>
+Date: Thu, 2 Apr 2020 18:03:46 -0400
+X-Gmail-Original-Message-ID: <CAJ0EP415b8+5T-_zYKraqiihbZD5mfMdgBPdZjzr2VrXGorQVQ@mail.gmail.com>
+Message-ID: <CAJ0EP415b8+5T-_zYKraqiihbZD5mfMdgBPdZjzr2VrXGorQVQ@mail.gmail.com>
+Subject: Re: [PATCH 1/3] configure: Enforce gnu99 C language standard
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, javierm@redhat.com, olaf@aepfle.de,
+ phcoder@gmail.com, pjones@redhat.com
+Content-Type: text/plain; charset="UTF-8"
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2001:470:ea4a:1:5054:ff:fec7:86e4
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -58,50 +55,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Apr 2020 18:40:47 -0000
+X-List-Received-Date: Thu, 02 Apr 2020 22:04:06 -0000
 
---Sig_/dzG6z6+2oS+sz4G/9=YIfWE
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
+On Thu, Apr 2, 2020 at 1:38 PM Leif Lindholm <leif@nuviainc.com> wrote:
+>
+> On Thu, Apr 02, 2020 at 19:08:21 +0200, Daniel Kiper wrote:
+> > > > -# Optimization flag.  Allow user to override.
+> > > > +if test "x$BUILD_CFLAGS" = x; then
+> > > > +  BUILD_CFLAGS='-std=gnu99'
+> > > > +fi
+> > > > +
+> > > > +if test "x$HOST_CFLAGS" = x; then
+> > > > +  HOST_CFLAGS='-std=gnu99'
+> > > > +fi
+> > > > +
+> > > >  if test "x$TARGET_CFLAGS" = x; then
+> > > > -  TARGET_CFLAGS="$TARGET_CFLAGS -Os"
+> > > > +  TARGET_CFLAGS='-Os -std=gnu99'
+> > > >  fi
+> > >
+> > > Do these not add -std=gnu99 only if *_CFLAGS are not specified?
+> >
+> > Exactly...
+> >
+> > > Would we not want to override these always?
+> > >
+> > > For example, Debian/Ubuntu override HOST_CFLAGS when building grub.
+> >
+> > I was not sure about it. So, after some thinking I decided to give
+> > a user a chance to override C language type using *_CFLAGS. However,
+> > I am not so strongly tied to that. If you think we should add
+> > "-std=gnu99" unconditionally I am OK with that.
+>
+> I think we should. As long as we permit overriding *_CFLAGS, and put
+> the user-provided flags last, that would still permit someone to
+> override the --std option witn an alternative one. (Works just like
+> the -O flags.)
 
-Am Thu, 2 Apr 2020 19:39:49 +0200
-schrieb Daniel Kiper <dkiper@net-space.pl>:
-
-> I use such configuration an UEFI platform and it works without any
-> issue. However, pxelinux.0 above suggests that you are playing with
-> legacy BIOS PC platform.
-
-This may depend on the firmware.
-With two BIOS systems grub does not load from the proxy DHCP.
-In Hyper-V Gen2 UEFI VMs not even the bootfile is loaded from proxy DHCP.
-I think my Dell laptop with UEFI does also not like proxy DHCP,
-here the real DHCP server has to provide the TFTP server address?!
-
-In the end I had to change my setup and removed the proxy DHCP from the net=
-work.
-
-Olaf
-
---Sig_/dzG6z6+2oS+sz4G/9=YIfWE
-Content-Type: application/pgp-signature
-Content-Description: Digitale Signatur von OpenPGP
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAl6GMZwACgkQ86SN7mm1
-DoBB8w//TiSpMjuEHgbQdA82vHSY68rVT2a7YBxXDGXem+KsOXJFmJSYJ69M7N8R
-Lwg2oXlz7Xy18VwdSaRcNPUVaDIsGNBDkzaWrRA1bj0u2pjbtxine0/UNcjJYDgi
-g+Iq9fb511+8nWBE7TvbogJbLlAoK6xCTjgXTKhpmbEiOAaw7LZ6k45i3vSNngsT
-+5vDzQIJ5F+rnlbT1pnS6ormUYmM4AJjmF9u5wnjZvv3+eQk4rEI6mVA8yzsWk2E
-Uc0RecLYWksBOOjAwzKjtbGCv+YnqXQMtMLXP+C0rbzGLkwHW72X5+w7LmIP9P1x
-5ETMUxLV/7T5Eg+1GhnLKz9bjRenhe9aszWvMo2bR6FmHAyFvtf5VS2fN2cPFpFd
-p37FpU1aD5/8c61KffQJprYtjaf/UP4rXjVbO5LrZW5lQzlrrVYs8hhBb9d0Vngn
-ixMaxQZAqlwNm8G8VHq4dLJMMss8ffTLWskDawCNBVZOHOHYnkODsiyD5YrMFAzA
-JHuXlme4kFooDmsmqEqga0JuIuTOl5saE7u7BuuOS6+kipO9gYOeJEIpmrJlZO8p
-7d6km2089Jw+aXVjSoJDNodLK290gGHGRdgAhWbN1TUmORx0B2lc3gnQvwRPQ9rz
-VdeIkh8vcBkqOirZ+7Sip8J9QCjUuijNLw3FXO2z0u9FdGXiBE4=
-=h/BJ
------END PGP SIGNATURE-----
-
---Sig_/dzG6z6+2oS+sz4G/9=YIfWE--
+Agreed.
 
