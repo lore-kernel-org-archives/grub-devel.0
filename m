@@ -1,74 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jK1UR-0002eh-Aw
-	for mharc-grub-devel@gnu.org; Thu, 02 Apr 2020 11:10:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46817)
+	id 1jK2ht-0007GT-MK
+	for mharc-grub-devel@gnu.org; Thu, 02 Apr 2020 12:28:41 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36644)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <daniel.kiper@oracle.com>) id 1jK1UN-0002WU-3M
- for grub-devel@gnu.org; Thu, 02 Apr 2020 11:10:41 -0400
+ (envelope-from <leif@nuviainc.com>) id 1jK2hr-0007G3-6X
+ for grub-devel@gnu.org; Thu, 02 Apr 2020 12:28:40 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <daniel.kiper@oracle.com>) id 1jK1UK-00049n-IV
- for grub-devel@gnu.org; Thu, 02 Apr 2020 11:10:38 -0400
-Received: from aserp2120.oracle.com ([141.146.126.78]:56958)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
- id 1jK1UK-00049K-8Y
- for grub-devel@gnu.org; Thu, 02 Apr 2020 11:10:36 -0400
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
- by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 032F9bdC119010;
- Thu, 2 Apr 2020 15:10:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=from : to : cc :
- subject : date : message-id : in-reply-to : references; s=corp-2020-01-29;
- bh=lNGxKGuFxcCxvGCEzJ9/x3jcnfd+667vLpKBIt2XwoU=;
- b=lRz1twoTV7suZq32GhQHJEnf+Ccqm+pfseFzd90e7neB9ONlHqlBmItLySh65h/I+keU
- D4O4i/T+qz6iIBPwFwnjkzAgVvqV5ojiSqWs0afGAtjUJ+7i6ah4HYtSjb3vgz0HFzkI
- F5phqhC4VsQ6rxnjWst/WjUc/w4T03I81NoZmHNtDEIsIWA7Ivn6btN48Uksxm9gZ2fu
- 5uKvP/iFW8e3UEmwkuNg6VKzx7aE/FPmtwJsZV4CSpsMD0450k4An/wGC4t0iB+CR5a2
- n5QbUs83TFGrEiJEUFEZYZPiTB3IKSycwkYhuqP8Nh6tvtvEDaB/YhvUlkhz5sxSW+c4 eQ== 
-Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by aserp2120.oracle.com with ESMTP id 303yunenn5-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 02 Apr 2020 15:10:32 +0000
-Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 032F8U9T188430;
- Thu, 2 Apr 2020 15:08:31 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
- by aserp3030.oracle.com with ESMTP id 302g4vpnf0-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 02 Apr 2020 15:08:31 +0000
-Received: from abhmp0003.oracle.com (abhmp0003.oracle.com [141.146.116.9])
- by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 032F8LoY007302;
- Thu, 2 Apr 2020 15:08:21 GMT
-Received: from tomti.i.net-space.pl (/10.175.171.156)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Thu, 02 Apr 2020 08:08:21 -0700
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: grub-devel@gnu.org
-Cc: javierm@redhat.com, leif@nuviainc.com, olaf@aepfle.de, phcoder@gmail.com, 
- pjones@redhat.com
-Subject: [PATCH 3/3] autogen: Replace -iname with -ipath in find command
-Date: Thu,  2 Apr 2020 17:07:50 +0200
-Message-Id: <20200402150750.6665-4-daniel.kiper@oracle.com>
-X-Mailer: git-send-email 2.11.0
-In-Reply-To: <20200402150750.6665-1-daniel.kiper@oracle.com>
+ (envelope-from <leif@nuviainc.com>) id 1jK2hq-0003uY-0V
+ for grub-devel@gnu.org; Thu, 02 Apr 2020 12:28:39 -0400
+Received: from mail-wm1-x341.google.com ([2a00:1450:4864:20::341]:37147)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <leif@nuviainc.com>) id 1jK2hp-0003sG-LM
+ for grub-devel@gnu.org; Thu, 02 Apr 2020 12:28:37 -0400
+Received: by mail-wm1-x341.google.com with SMTP id j19so4365625wmi.2
+ for <grub-devel@gnu.org>; Thu, 02 Apr 2020 09:28:37 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=nuviainc-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:references:mime-version
+ :content-disposition:in-reply-to:user-agent;
+ bh=IKIdAS/kdHKxDixiFigGGpubB5H4FLUoiFAshbDeRGc=;
+ b=F5254clnWOswCtc/pgWSWbJx/D0bUaqR4qr5BmhnJD88GzmxF/NeNCtgHnvs9Qurno
+ +J2ykhYd4HYpFkWVr6AgIY1r/YhU/R+AXrEH7V1hVq5Fbuip02NB+L3gRGEWknNDP++a
+ 34KeRM+ntn9+BN+fkVBb2tyiqX+uw/y5+jidMwtn7UMHQJofUsBL86fFgftPNvEyP42U
+ wOyerCfqNTD9TxFiDSsUshVxBAjoFC/rmJZepzUWwQ2smQAAOnR8XKEsB3PbdgfkrOS9
+ 5pCIZK1/3YTX4Rp/AQEEfsGmY/12KI3PWCKKcP8yx2CM8hRuS3rMa9iE9QZX4QTz+BPV
+ 7NDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+ :mime-version:content-disposition:in-reply-to:user-agent;
+ bh=IKIdAS/kdHKxDixiFigGGpubB5H4FLUoiFAshbDeRGc=;
+ b=udhjSeNM1DASjKfZ9VHWSgn5c2u5A5xNOSP7CavaXwG68C49XbNSNlNRpac7uPCauO
+ GEoj78KMSgqEmTL534WNRQO/hJVmcYmKEt5bnzyg2I0IKpKZGJy342xVQ3BVvoWAu7WG
+ F1sYkqTlmHMlrtk6ajMQVxCG/Aw6nMStMRsMLHDLQ3FqQ4QTykGchj+V4+EHq21BzXq7
+ 9ihZgN1+ABY9vbBuSRxXdDsKivvSlkL1DGFL7pkO7FJB9TPbJ1G7fljt2yHaccVGeGq2
+ qX7ROd7VrbejiUi7KyuKjlKb+2XE1EnbQjMglp06YN6wMyfsb8WD8tEerje9ckmM/ZCL
+ 5Zqg==
+X-Gm-Message-State: AGi0PuZINTXm81USThpY50vubzNJz5ty34c2YNYiYO2IhwR6+RBuhQid
+ gAmmE7pEbpNFubM8S+Yb2oHbRQ==
+X-Google-Smtp-Source: APiQypLgvAsw1AiyjYb9Lvri3dyiOmb6iCoAbgJQjXjsZU0F64sLdFFdU4akfkx9u+FUsfRPMQpamA==
+X-Received: by 2002:a05:600c:29a:: with SMTP id
+ 26mr4156126wmk.172.1585844916049; 
+ Thu, 02 Apr 2020 09:28:36 -0700 (PDT)
+Received: from vanye ([2001:470:1f09:12f0:b26e:bfff:fea9:f1b8])
+ by smtp.gmail.com with ESMTPSA id v7sm8060014wrs.96.2020.04.02.09.28.34
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 02 Apr 2020 09:28:35 -0700 (PDT)
+Date: Thu, 2 Apr 2020 17:28:33 +0100
+From: Leif Lindholm <leif@nuviainc.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, javierm@redhat.com, olaf@aepfle.de,
+ phcoder@gmail.com, pjones@redhat.com
+Subject: Re: [PATCH 1/3] configure: Enforce gnu99 C language standard
+Message-ID: <20200402162833.GQ7468@vanye>
 References: <20200402150750.6665-1-daniel.kiper@oracle.com>
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9579
- signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- bulkscore=0
- suspectscore=15 mlxscore=0 spamscore=0 malwarescore=0 mlxlogscore=999
- phishscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2003020000 definitions=main-2004020131
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9579
- signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
- lowpriorityscore=0
- malwarescore=0 adultscore=0 priorityscore=1501 mlxlogscore=999 bulkscore=0
- suspectscore=15 mlxscore=0 spamscore=0 impostorscore=0 clxscore=1015
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2003020000
- definitions=main-2004020131
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 141.146.126.78
+ <20200402150750.6665-2-daniel.kiper@oracle.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20200402150750.6665-2-daniel.kiper@oracle.com>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::341
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -80,29 +74,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Apr 2020 15:10:41 -0000
+X-List-Received-Date: Thu, 02 Apr 2020 16:28:40 -0000
 
-..because -iname cannot be used to match paths.
+On Thu, Apr 02, 2020 at 17:07:48 +0200, Daniel Kiper wrote:
+> Commit d5a32255d (misc: Make grub_strtol() "end" pointers have safer
+> const qualifiers) introduced "restrict" keyword into some functions
+> definitions. This keyword was introduced in C99 standard. However, some
+> compilers by default may use C89 or something different. This behavior
+> leads to the breakage during builds when c89 or gnu89 is in force. So,
+> let's enforce gnu99 C language standard for all compilers. This way
+> a bit random build issue will be fixed and the GRUB source will be
+> build consistently regardless of type and version of the compiler.
+> 
+> It was decided to use gnu99 C language standard because it fixes the
+> issue mentioned above and also provides some useful extensions which are
+> used here and there in the GRUB source. Potentially we can use gnu11 too.
+> However, this may reduce pool of older compilers which can be used to
+> build the GRUB. So, let's live with gnu99 until we do not discover that
+> we strongly require a feature from newer C standard.
+> 
+> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> ---
+>  configure.ac | 11 +++++++++--
+>  1 file changed, 9 insertions(+), 2 deletions(-)
+> 
+> diff --git a/configure.ac b/configure.ac
+> index 88c0adbae..b7f40a1c3 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -75,9 +75,16 @@ grub_TRANSFORM([grub-sparc64-setup])
+>  grub_TRANSFORM([grub-render-label])
+>  grub_TRANSFORM([grub-file])
+>  
+> -# Optimization flag.  Allow user to override.
+> +if test "x$BUILD_CFLAGS" = x; then
+> +  BUILD_CFLAGS='-std=gnu99'
+> +fi
+> +
+> +if test "x$HOST_CFLAGS" = x; then
+> +  HOST_CFLAGS='-std=gnu99'
+> +fi
+> +
+>  if test "x$TARGET_CFLAGS" = x; then
+> -  TARGET_CFLAGS="$TARGET_CFLAGS -Os"
+> +  TARGET_CFLAGS='-Os -std=gnu99'
+>  fi
 
-Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- autogen.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Do these not add -std=gnu99 only if *_CFLAGS are not specified?
+Would we not want to override these always?
 
-diff --git a/autogen.sh b/autogen.sh
-index ef43270fc..31b0ced7e 100755
---- a/autogen.sh
-+++ b/autogen.sh
-@@ -13,7 +13,7 @@ fi
- export LC_COLLATE=C
- unset LC_ALL
- 
--find . -iname '*.[ch]' ! -ipath './grub-core/lib/libgcrypt-grub/*' ! -ipath './build-aux/*' ! -ipath './grub-core/lib/libgcrypt/src/misc.c' ! -ipath './grub-core/lib/libgcrypt/src/global.c' ! -ipath './grub-core/lib/libgcrypt/src/secmem.c'  ! -ipath './util/grub-gen-widthspec.c' ! -ipath './util/grub-gen-asciih.c' ! -ipath './gnulib/*' ! -iname './grub-core/lib/gnulib/*' |sort > po/POTFILES.in
-+find . -iname '*.[ch]' ! -ipath './grub-core/lib/libgcrypt-grub/*' ! -ipath './build-aux/*' ! -ipath './grub-core/lib/libgcrypt/src/misc.c' ! -ipath './grub-core/lib/libgcrypt/src/global.c' ! -ipath './grub-core/lib/libgcrypt/src/secmem.c'  ! -ipath './util/grub-gen-widthspec.c' ! -ipath './util/grub-gen-asciih.c' ! -ipath './gnulib/*' ! -ipath './grub-core/lib/gnulib/*' |sort > po/POTFILES.in
- find util -iname '*.in' ! -name Makefile.in  |sort > po/POTFILES-shell.in
- 
- echo "Importing unicode..."
--- 
-2.11.0
+For example, Debian/Ubuntu override HOST_CFLAGS when building grub.
 
+/
+    Leif
+
+>  
+>  # Default HOST_CPPFLAGS
+> -- 
+> 2.11.0
+> 
 
