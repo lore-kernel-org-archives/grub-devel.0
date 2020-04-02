@@ -1,39 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jK3g2-0002iE-2K
-	for mharc-grub-devel@gnu.org; Thu, 02 Apr 2020 13:30:50 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47524)
+	id 1jK3ne-0007ub-JC
+	for mharc-grub-devel@gnu.org; Thu, 02 Apr 2020 13:38:42 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48752)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jK3fz-0002i1-9M
- for grub-devel@gnu.org; Thu, 02 Apr 2020 13:30:48 -0400
+ (envelope-from <leif@nuviainc.com>) id 1jK3nc-0007sz-Se
+ for grub-devel@gnu.org; Thu, 02 Apr 2020 13:38:41 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1jK3fy-0006lX-CF
- for grub-devel@gnu.org; Thu, 02 Apr 2020 13:30:47 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:48088)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jK3fy-0006gx-1l
- for grub-devel@gnu.org; Thu, 02 Apr 2020 13:30:46 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:44102 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1944438AbgDBRaj convert rfc822-to-quoted-printable (ORCPT
- <rfc822;grub-devel@gnu.org>); Thu, 2 Apr 2020 19:30:39 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 2 Apr 2020 19:30:36 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Christian =?iso-8859-1?Q?E=2E_J=F8rgensen?= <cj+grub-devel@engelsted.org>
-Cc: grub-devel@gnu.org
-Subject: Re: NVMe support
-Message-ID: <20200402173036.7dakh6ryhwb3yuqq@tomti.i.net-space.pl>
-References: <CADjYd4xo+7KycN4EpeW0xwFTiNc1ha=Ydih86F-RYv-N3r5Agg@mail.gmail.com>
+ (envelope-from <leif@nuviainc.com>) id 1jK3nb-0001TT-Q9
+ for grub-devel@gnu.org; Thu, 02 Apr 2020 13:38:40 -0400
+Received: from mail-wm1-x342.google.com ([2a00:1450:4864:20::342]:39390)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <leif@nuviainc.com>) id 1jK3nb-0001Sc-Gm
+ for grub-devel@gnu.org; Thu, 02 Apr 2020 13:38:39 -0400
+Received: by mail-wm1-x342.google.com with SMTP id e9so4614230wme.4
+ for <grub-devel@gnu.org>; Thu, 02 Apr 2020 10:38:39 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=nuviainc-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:references:mime-version
+ :content-disposition:in-reply-to:user-agent;
+ bh=1euaQ/j1fyu960VsI+qGnrKHZEzAX929Mh2qvxR256E=;
+ b=VXpqgDf4FYnxE0jGCe1/uQKSLKadwPZ18cXpqoIrx32DlOR3YN9BeKOogOY/ya8F2H
+ pr+NXRsONtgeJ68OrMCa9ok/eGZG0QQ4mAhUItzf1mP+BzaC18POCdR8Vl6CGq77uRuP
+ ex5HuUAN7HL1qhL/4mud91aybfVPcFRvcd0zEQphu37VbP5ET6gQs4W36Xd5FHy5JkLr
+ ziKaHGPmM2VNoPOCMd9iYvb9yoRb7ntgdQZKGOYjae2hS2ZyUdWfrKXSCwZKLxiBR+83
+ 8IEWIYlT7wvByWcNe/AfLmuL2KD36BAZ+ykqs5hUq5bzL1kZjY47VLT3PIXwTwzsK86N
+ Wzmg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+ :mime-version:content-disposition:in-reply-to:user-agent;
+ bh=1euaQ/j1fyu960VsI+qGnrKHZEzAX929Mh2qvxR256E=;
+ b=RY0vCAB81VoagwztibufiXRens7cExfmSdbXa5vcTzxZXjOBPLYjI1JvECzf0DTywu
+ +0Dnu3eaF695SaBzylz8f1gGwqsNyjNWM16nHPXNQMO/rnWnjKBFeDXZCSp/gh6HsRJy
+ IVkk6aL64P49JwzUcCEsU09ceHqMrXAsA9QQ91NhduV+EuoG4uZKH10weslhZTVcLqDI
+ +c8bTgiAV4ux0DoyWAJbKaeYbxovJ3NCVUwrCOfZKeSm+HckRvDbhzdazD+jPmc+tMRf
+ uiw+stqrevFWzbjui4Hy388qOPvM6NR/DUvePJMcYKfeY94c98zYJxnXFm0DtK9NV1xU
+ yXIg==
+X-Gm-Message-State: AGi0PuZnGZue3ITzrivFqUX/KcacB8IOs/c+Ex7yAHavBcZclBtxfTby
+ hMQMIUIYBm4JRgdRyhucmPOtgQ==
+X-Google-Smtp-Source: APiQypJOrfERwIl1t//LRSYTWB4hWh1okdLsptaG0xI3iIAAC78UGklPNVuzPNroywA+i7rR2Q90dw==
+X-Received: by 2002:a1c:9658:: with SMTP id y85mr4419879wmd.63.1585849118170; 
+ Thu, 02 Apr 2020 10:38:38 -0700 (PDT)
+Received: from vanye ([2001:470:1f09:12f0:b26e:bfff:fea9:f1b8])
+ by smtp.gmail.com with ESMTPSA id c85sm7974725wmd.48.2020.04.02.10.38.37
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 02 Apr 2020 10:38:37 -0700 (PDT)
+Date: Thu, 2 Apr 2020 18:38:35 +0100
+From: Leif Lindholm <leif@nuviainc.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, javierm@redhat.com, olaf@aepfle.de,
+ phcoder@gmail.com, pjones@redhat.com
+Subject: Re: [PATCH 1/3] configure: Enforce gnu99 C language standard
+Message-ID: <20200402173835.GR7468@vanye>
+References: <20200402150750.6665-1-daniel.kiper@oracle.com>
+ <20200402150750.6665-2-daniel.kiper@oracle.com>
+ <20200402162833.GQ7468@vanye>
+ <20200402170821.zxs3cl43g6tsxcy2@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: QUOTED-PRINTABLE
-In-Reply-To: <CADjYd4xo+7KycN4EpeW0xwFTiNc1ha=Ydih86F-RYv-N3r5Agg@mail.gmail.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 84.10.22.86
+In-Reply-To: <20200402170821.zxs3cl43g6tsxcy2@tomti.i.net-space.pl>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::342
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -45,26 +75,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 02 Apr 2020 17:30:48 -0000
+X-List-Received-Date: Thu, 02 Apr 2020 17:38:42 -0000
 
-On Tue, Mar 31, 2020 at 12:40:23AM +0200, Christian E. J=F8rgensen wrot=
-e:
-> Am I correct in assuming that GRUB relies on something like a BIOS fo=
-r
-> support of NVMe devices? I'm running coreboot with GRUB as the payloa=
-d
-> (on amd64 hardware) and GRUB does not seem to detect my NVMe device.
->
-> If I use SeaBIOS instead of GRUB as the coreboot payload, then SeaBIO=
-S
-> detects the NVMe device without issue.
+On Thu, Apr 02, 2020 at 19:08:21 +0200, Daniel Kiper wrote:
+> > > -# Optimization flag.  Allow user to override.
+> > > +if test "x$BUILD_CFLAGS" = x; then
+> > > +  BUILD_CFLAGS='-std=gnu99'
+> > > +fi
+> > > +
+> > > +if test "x$HOST_CFLAGS" = x; then
+> > > +  HOST_CFLAGS='-std=gnu99'
+> > > +fi
+> > > +
+> > >  if test "x$TARGET_CFLAGS" = x; then
+> > > -  TARGET_CFLAGS="$TARGET_CFLAGS -Os"
+> > > +  TARGET_CFLAGS='-Os -std=gnu99'
+> > >  fi
+> >
+> > Do these not add -std=gnu99 only if *_CFLAGS are not specified?
+> 
+> Exactly...
+> 
+> > Would we not want to override these always?
+> >
+> > For example, Debian/Ubuntu override HOST_CFLAGS when building grub.
+> 
+> I was not sure about it. So, after some thinking I decided to give
+> a user a chance to override C language type using *_CFLAGS. However,
+> I am not so strongly tied to that. If you think we should add
+> "-std=gnu99" unconditionally I am OK with that.
 
-In general GRUB tries to use BIOS/EFI/firmware calls to access all
-devices. However, it also contains some drivers for devices which are
-not accessible via BIOS/EFI/firmware or you find that BIOS/EFI/firmware
-is buggy in one way or another and you have to use the GRUB's own drive=
-r
-to access those devices, e.g. AHCI.
+I think we should. As long as we permit overriding *_CFLAGS, and put
+the user-provided flags last, that would still permit someone to
+override the --std option witn an alternative one. (Works just like
+the -O flags.)
 
-Daniel
+/
+    Leif
 
