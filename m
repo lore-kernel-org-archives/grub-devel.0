@@ -1,36 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jKQvd-0008Ku-Vk
-	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2020 14:20:29 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45104)
+	id 1jKRYM-0006rg-Gg
+	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2020 15:00:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40304)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jKQvb-0008I3-Bl
- for grub-devel@gnu.org; Fri, 03 Apr 2020 14:20:28 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1jKRYJ-0006oD-JK
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 15:00:29 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1jKQvZ-0002M0-U3
- for grub-devel@gnu.org; Fri, 03 Apr 2020 14:20:27 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:50066)
+ (envelope-from <dkiper@net-space.pl>) id 1jKRYI-0003qD-6l
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 15:00:27 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:50150)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jKQvZ-0002HQ-HK
- for grub-devel@gnu.org; Fri, 03 Apr 2020 14:20:25 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:46108 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jKRYH-0003mr-Q3
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 15:00:26 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46192 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1942841AbgDCSUX (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 3 Apr 2020 20:20:23 +0200
+ id S1944910AbgDCTAX (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 3 Apr 2020 21:00:23 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 3 Apr 2020 20:20:21 +0200
+Date: Fri, 3 Apr 2020 21:00:19 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Javier Martinez Canillas <javierm@redhat.com>
 Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>,
- Hans de Goede <hdegoede@redhat.com>
-Subject: Re: [PATCH 07/10] kern/term: Accept ESC, F4 and holding SHIFT as
- user interrupt keys
-Message-ID: <20200403182021.b6rgfqer7ffwva2e@tomti.i.net-space.pl>
-References: <20200313191502.827748-1-javierm@redhat.com>
+ Hans de Goede <hdegoede@redhat.com>,
+ Steve Langasek <steve.langasek@ubuntu.com>
+Subject: Re: [PATCH 08/10] templates: Output a menu entry for firmware setup
+ on UEFI FastBoot systems
+Message-ID: <20200403190019.vicgwacx3atby2rr@tomti.i.net-space.pl>
+References: <20200313191553.828329-1-javierm@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200313191502.827748-1-javierm@redhat.com>
+In-Reply-To: <20200313191553.828329-1-javierm@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -46,27 +47,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Apr 2020 18:20:28 -0000
+X-List-Received-Date: Fri, 03 Apr 2020 19:00:29 -0000
 
-On Fri, Mar 13, 2020 at 08:15:02PM +0100, Javier Martinez Canillas wrote:
-> From: Hans de Goede <hdegoede@redhat.com>
+On Fri, Mar 13, 2020 at 08:15:53PM +0100, Javier Martinez Canillas wrote:
+> From: Steve Langasek <steve.langasek@ubuntu.com>
 >
-> On some devices the ESC key is the hotkey to enter the BIOS/EFI setup
-> screen, making it really hard to time pressing it right. Besides that
-> ESC is also pretty hard to discover for a user who does not know it
-> will unhide the menu.
+> If fastboot is enabled in the BIOS then often it is not possible to
+> enter the firmware setup menu, add a menu entry for this.
 >
-> This commit makes F4, which used to be the hotkey to show the Windows
-> boot menu during boot for a long long time, also interrupt sleeps /
-> stop the menu countdown.
+> hdegoede: Cherry picked the Ubuntu patch from:
+> https://git.launchpad.net/~ubuntu-core-dev/grub/+git/ubuntu/tree/debian/patches/uefi_firmware_setup.patch
+> Into the Fedora / RH grub version
 >
-> This solves the ESC gets into the BIOS setup and also somewhat solves
-> the discoverability issue, but leaves the timing issue unresolved.
+> According to:
+> https://git.launchpad.net/~ubuntu-core-dev/grub/+git/ubuntu/tree/debian/copyright
+> The patch is licensed under GPL-3+
 >
-> This commit fixes the timing issue by also adding support for keeping
-> SHIFT pressed during boot to stop the menu countdown. This matches
-> what Ubuntu is doing, which should also help with discoverability.
->
+> Signed-off-by: Steve Langasek <steve.langasek@ubuntu.com>
+> [hdegoede: fix use with /sys/firmware/efi/efivars]
+
+Please drop this line or move somewhere else...
+
+...and in general this commit message formatting looks strange and makes
+reading quite difficult. Same applies to some other patches in this
+patchset...
+
 > Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 > Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 >
@@ -75,50 +80,94 @@ Please drop this empty line...
 
 > ---
 >
->  grub-core/commands/sleep.c |  2 +-
->  grub-core/kern/term.c      | 16 ++++++++++++++++
->  grub-core/normal/menu.c    |  2 +-
->  include/grub/term.h        |  1 +
->  4 files changed, 19 insertions(+), 2 deletions(-)
+>  Makefile.util.def               |  6 +++++
+>  util/grub.d/30_uefi-firmware.in | 46 +++++++++++++++++++++++++++++++++
+>  2 files changed, 52 insertions(+)
+>  create mode 100644 util/grub.d/30_uefi-firmware.in
 >
-> diff --git a/grub-core/commands/sleep.c b/grub-core/commands/sleep.c
-> index e77e7900fac..a1370b710c9 100644
-> --- a/grub-core/commands/sleep.c
-> +++ b/grub-core/commands/sleep.c
-> @@ -55,7 +55,7 @@ grub_interruptible_millisleep (grub_uint32_t ms)
->    start = grub_get_time_ms ();
+> diff --git a/Makefile.util.def b/Makefile.util.def
+> index 1e0799a68f9..d9e2bd84de8 100644
+> --- a/Makefile.util.def
+> +++ b/Makefile.util.def
+> @@ -515,6 +515,12 @@ script = {
+>    installdir = grubconf;
+>  };
 >
->    while (grub_get_time_ms () - start < ms)
-> -    if (grub_getkey_noblock () == GRUB_TERM_ESC)
-> +    if (grub_key_is_interrupt (grub_getkey_noblock ()))
->        return 1;
->
->    return 0;
-> diff --git a/grub-core/kern/term.c b/grub-core/kern/term.c
-> index 93bd3378d18..8b6ef0f3e26 100644
-> --- a/grub-core/kern/term.c
-> +++ b/grub-core/kern/term.c
-> @@ -138,6 +138,22 @@ grub_getkeystatus (void)
->    return status;
->  }
->
-> +int
-> +grub_key_is_interrupt (int key)
-> +{
-> +  /* ESC sometimes is the BIOS setup hotkey and may be hard to discover, also
-> +     check F4, which was the key to get the Windows bootmenu for a long time. */
-
-Incorrect comment formating...
-
-> +  if (key == GRUB_TERM_ESC || key == GRUB_TERM_KEY_F4)
-> +    return 1;
+> +script = {
+> +  name = '30_uefi-firmware';
+> +  common = util/grub.d/30_uefi-firmware.in;
+> +  installdir = grubconf;
+> +};
 > +
-> +  /* Pressing keys at the right time during boot is hard to time, also allow
-> +     interrupting sleeps / the menu countdown by keeping shift pressed. */
+>  script = {
+>    name = '40_custom';
+>    common = util/grub.d/40_custom.in;
+> diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmware.in
+> new file mode 100644
+> index 00000000000..93ececffea7
+> --- /dev/null
+> +++ b/util/grub.d/30_uefi-firmware.in
+> @@ -0,0 +1,46 @@
+> +#! /bin/sh
+> +set -e
+> +
+> +# grub-mkconfig helper script.
+> +# Copyright (C) 2012  Free Software Foundation, Inc.
+> +#
+> +# GRUB is free software: you can redistribute it and/or modify
+> +# it under the terms of the GNU General Public License as published by
+> +# the Free Software Foundation, either version 3 of the License, or
+> +# (at your option) any later version.
+> +#
+> +# GRUB is distributed in the hope that it will be useful,
+> +# but WITHOUT ANY WARRANTY; without even the implied warranty of
+> +# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+> +# GNU General Public License for more details.
+> +#
+> +# You should have received a copy of the GNU General Public License
+> +# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+> +
+> +prefix="@prefix@"
+> +exec_prefix="@exec_prefix@"
+> +datarootdir="@datarootdir@"
+> +
+> +export TEXTDOMAIN=@PACKAGE@
+> +export TEXTDOMAINDIR="@localedir@"
+> +
+> +. "@datadir@/@PACKAGE@/grub-mkconfig_lib"
 
-Ditto...
+. "$pkgdatadir/grub-mkconfig_lib"
 
-Otherwise LGTM == my RB.
+> +efi_vars_dir=/sys/firmware/efi/efivars
+
+s/efi_vars_dir/EFI_VARS_DIR/g
+
+> +EFI_GLOBAL_VARIABLE=8be4df61-93ca-11d2-aa0d-00e098032b8c
+> +OsIndications="$efi_vars_dir/OsIndicationsSupported-$EFI_GLOBAL_VARIABLE"
+
+s/OsIndications/OS_INDICATIONS/g
+
+> +if [ -e "$OsIndications" ] && \
+> +   [ "$(( $(printf 0x%x \'"$(cat $OsIndications | cut -b5)") & 1 ))" = 1 ]; then
+
+It seems to me that another \' is missing here...
+
+> +  LABEL="System setup"
+> +
+> +  gettext_printf "Adding boot menu entry for EFI firmware configuration\n" >&2
+
+s/configuration/configuration .../
+
+> +  onstr="$(gettext_printf "(on %s)" "${DEVICE}")"
+
+This probably can be dropped...
+
+> +  cat << EOF
+> +menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
+> +	fwsetup
+> +}
+> +EOF
+> +fi
 
 Daniel
 
