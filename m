@@ -1,68 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jKLk5-0002BU-8T
-	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55691)
+	id 1jKLk6-0002Dc-Ek
+	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55697)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <daniel.kiper@oracle.com>) id 1jKLk1-00025g-OD
- for grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:11 -0400
+ (envelope-from <daniel.kiper@oracle.com>) id 1jKLk2-00027Z-Pi
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <daniel.kiper@oracle.com>) id 1jKLjz-00019P-MM
- for grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:09 -0400
-Received: from aserp2120.oracle.com ([141.146.126.78]:42904)
+ (envelope-from <daniel.kiper@oracle.com>) id 1jKLk0-0001AI-Ij
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:10 -0400
+Received: from aserp2120.oracle.com ([141.146.126.78]:42918)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
  (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
- id 1jKLjz-00018d-ED
- for grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:07 -0400
+ id 1jKLk0-00019K-AU
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:08 -0400
 Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
- by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 033CleTk119037;
- Fri, 3 Apr 2020 12:47:48 GMT
+ by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 033ClffU119040;
+ Fri, 3 Apr 2020 12:47:50 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
- subject : date : message-id; s=corp-2020-01-29;
- bh=Z/JBLfxmtj84ym0fPEKXh4CkqRC/cpQsRsnELBmSTGY=;
- b=gjtYiIFfR5XgbSrDlT5ZsB1pZyOjs7P1QFM5K5cVrmldaUF9cE6WTpubJ7Nhu6a5h+gs
- VhNSnfzbOSDEr8f+fhrSaW830OCsk6eCC1Dd3k4Lm71fQ0T6exZkRj2ei7iJSBWQtxOz
- pSzxEskPBo6ioQkGBf0MSsjDxE1SCznz30UEtNvq8aB7xuYFD3S+L5Xx5TJ8L1FMM74F
- 6GvFF7CE2hSAD3kdBTShJOZBLNSnBGsPFW0Mcq/jMf+ICxYpNkRenXD15wM0CqltM1A5
- tw851rt3X5DZxDoWtMlKuhi67dB/dEJRirpRNV5Kox4lKj0yoSNd8QKGemmJn2+k6lcp mw== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by aserp2120.oracle.com with ESMTP id 303yunke54-1
+ subject : date : message-id : in-reply-to : references; s=corp-2020-01-29;
+ bh=lNGxKGuFxcCxvGCEzJ9/x3jcnfd+667vLpKBIt2XwoU=;
+ b=u/ybs8lmEWyUJ0RKVcJ4tDHw59ld1h+cF04keefGY2SpL16t9qCcw4Em+gXPl+DY8vmP
+ cdCcgzBJ+VF6EwWW/oFTFlqT7fzLMo7CmsaCOw9suRDsQlwCLSEI5rFsfG3Ulwz+lRwl
+ stEqrDJtVtDQZwdFZbq5SOAZEZhE7D3ssTMCUEWaytsxELOS+APxJVLdFYtJ1r0vICtF
+ or0Fv5YwfQHHwi9wI35DsrV/5lrxvrRzcxqMdgZ7He0WiC4i91ky6Kkoczx5WVgF+J8L
+ mprm/kt8CrXnAY2wW4RwHHdjZTG+labr7o6Srknwj6ihqUYeiUwZdxTiviLGW9S5lmOv FQ== 
+Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
+ by aserp2120.oracle.com with ESMTP id 303yunke59-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 03 Apr 2020 12:47:48 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 033ChEef023627;
- Fri, 3 Apr 2020 12:45:48 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
- by aserp3020.oracle.com with ESMTP id 304sjsq3yn-1
+ Fri, 03 Apr 2020 12:47:50 +0000
+Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
+ by userp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 033CgDdF055940;
+ Fri, 3 Apr 2020 12:45:49 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+ by userp3020.oracle.com with ESMTP id 302ga4n16f-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 03 Apr 2020 12:45:48 +0000
+ Fri, 03 Apr 2020 12:45:49 +0000
 Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
- by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 033Cjdri027758;
- Fri, 3 Apr 2020 12:45:39 GMT
+ by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 033CjltW004865;
+ Fri, 3 Apr 2020 12:45:47 GMT
 Received: from tomti.i.net-space.pl (/10.175.166.95)
  by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Fri, 03 Apr 2020 05:45:38 -0700
+ with ESMTP ; Fri, 03 Apr 2020 05:45:47 -0700
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
 Cc: eschwartz@archlinux.org, floppym@gentoo.org, javierm@redhat.com,
  leif@nuviainc.com, olaf@aepfle.de, phcoder@gmail.com, pjones@redhat.com
-Subject: [PATCH v2 0/4] Various build and doc fixes
-Date: Fri,  3 Apr 2020 14:44:59 +0200
-Message-Id: <20200403124503.12779-1-daniel.kiper@oracle.com>
+Subject: [PATCH v2 4/4] autogen: Replace -iname with -ipath in find command
+Date: Fri,  3 Apr 2020 14:45:03 +0200
+Message-Id: <20200403124503.12779-5-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
+In-Reply-To: <20200403124503.12779-1-daniel.kiper@oracle.com>
+References: <20200403124503.12779-1-daniel.kiper@oracle.com>
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9579
  signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
- adultscore=0 mlxscore=0
- malwarescore=0 phishscore=0 suspectscore=1 mlxlogscore=652 spamscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2003020000
- definitions=main-2004030112
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=15
+ malwarescore=0
+ mlxlogscore=999 bulkscore=0 mlxscore=0 spamscore=0 adultscore=0
+ phishscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2003020000 definitions=main-2004030112
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9579
  signatures=668685
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
  lowpriorityscore=0
- malwarescore=0 adultscore=0 priorityscore=1501 mlxlogscore=710 bulkscore=0
- suspectscore=1 mlxscore=0 spamscore=0 impostorscore=0 clxscore=1015
+ malwarescore=0 adultscore=0 priorityscore=1501 mlxlogscore=999 bulkscore=0
+ suspectscore=15 mlxscore=0 spamscore=0 impostorscore=0 clxscore=1015
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2003020000
  definitions=main-2004030113
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
@@ -78,23 +80,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Apr 2020 12:48:12 -0000
+X-List-Received-Date: Fri, 03 Apr 2020 12:48:13 -0000
 
-Hey,
+..because -iname cannot be used to match paths.
 
-As in subject... Please review...
+Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+---
+ autogen.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Daniel
-
- INSTALL      | 51 +++++++++++++++++++++++++++------------------------
- autogen.sh   |  2 +-
- configure.ac | 16 +++++++++++-----
- 3 files changed, 39 insertions(+), 30 deletions(-)
-
-Daniel Kiper (4):
-      configure: Drop unneeded TARGET_CFLAGS expansion
-      configure: Enforce gnu99 C language standard
-      INSTALL/configure: Update install doc and configure comment
-      autogen: Replace -iname with -ipath in find command
+diff --git a/autogen.sh b/autogen.sh
+index ef43270fc..31b0ced7e 100755
+--- a/autogen.sh
++++ b/autogen.sh
+@@ -13,7 +13,7 @@ fi
+ export LC_COLLATE=C
+ unset LC_ALL
+ 
+-find . -iname '*.[ch]' ! -ipath './grub-core/lib/libgcrypt-grub/*' ! -ipath './build-aux/*' ! -ipath './grub-core/lib/libgcrypt/src/misc.c' ! -ipath './grub-core/lib/libgcrypt/src/global.c' ! -ipath './grub-core/lib/libgcrypt/src/secmem.c'  ! -ipath './util/grub-gen-widthspec.c' ! -ipath './util/grub-gen-asciih.c' ! -ipath './gnulib/*' ! -iname './grub-core/lib/gnulib/*' |sort > po/POTFILES.in
++find . -iname '*.[ch]' ! -ipath './grub-core/lib/libgcrypt-grub/*' ! -ipath './build-aux/*' ! -ipath './grub-core/lib/libgcrypt/src/misc.c' ! -ipath './grub-core/lib/libgcrypt/src/global.c' ! -ipath './grub-core/lib/libgcrypt/src/secmem.c'  ! -ipath './util/grub-gen-widthspec.c' ! -ipath './util/grub-gen-asciih.c' ! -ipath './gnulib/*' ! -ipath './grub-core/lib/gnulib/*' |sort > po/POTFILES.in
+ find util -iname '*.in' ! -name Makefile.in  |sort > po/POTFILES-shell.in
+ 
+ echo "Importing unicode..."
+-- 
+2.11.0
 
 
