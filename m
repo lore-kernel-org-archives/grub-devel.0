@@ -1,60 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jKFyt-0005Rx-2G
-	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2020 02:39:07 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33026)
+	id 1jKGrn-00053M-CN
+	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2020 03:35:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39440)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <zide.chen@intel.com>) id 1jKFyq-0005Rm-H1
- for grub-devel@gnu.org; Fri, 03 Apr 2020 02:39:05 -0400
+ (envelope-from <zide.chen@intel.com>) id 1jKGrk-00053C-VV
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 03:35:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <zide.chen@intel.com>) id 1jKFyo-0003iA-Nf
- for grub-devel@gnu.org; Fri, 03 Apr 2020 02:39:03 -0400
-Received: from mga18.intel.com ([134.134.136.126]:38485)
+ (envelope-from <zide.chen@intel.com>) id 1jKGri-00018i-VL
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 03:35:48 -0400
+Received: from mga07.intel.com ([134.134.136.100]:19311)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <zide.chen@intel.com>) id 1jKFyo-0003No-G3
- for grub-devel@gnu.org; Fri, 03 Apr 2020 02:39:02 -0400
-IronPort-SDR: CIXWqFrl8QdrbC0pnNc87szgxG4WDEwdie3JYkDKwbrwGa0k1m/d0KQznr8aydWeA8CjcIjuJ5
- 1ZCY5DKb7Ebw==
+ (Exim 4.71) (envelope-from <zide.chen@intel.com>) id 1jKGri-000111-N6
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 03:35:46 -0400
+IronPort-SDR: 0gLQMUXEbX+xy1vSFBcw0uo4ukukcUn0U0rK9nd5YZs1/4pIBDxYXa7hi3ImwLz3l7C0+veIde
+ hMjvZcMnrayA==
 X-Amp-Result: SKIPPED(no attachment in message)
 X-Amp-File-Uploaded: False
-Received: from orsmga005.jf.intel.com ([10.7.209.41])
- by orsmga106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 02 Apr 2020 23:38:53 -0700
-IronPort-SDR: cXvtyhqYCX7mh7TjGfVCsOko0YLfORviwUDdNMsj2eU+1ulUDrblCOAslKELX8jE3EIFo+KPgC
- waTsDx+Cru0Q==
+Received: from orsmga001.jf.intel.com ([10.7.209.18])
+ by orsmga105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 03 Apr 2020 00:35:42 -0700
+IronPort-SDR: Sr0Ucy56AkAq0tvdWw6TUmfR2jNLLgMR19rdw6IcMGqPo6+H7OVawzQOQKA7myRW8Xt90wENcx
+ NNW/P/dRW0/w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="5.72,338,1580803200"; d="scan'208";a="423425982"
-Received: from orsmsx106.amr.corp.intel.com ([10.22.225.133])
- by orsmga005.jf.intel.com with ESMTP; 02 Apr 2020 23:38:53 -0700
-Received: from orsmsx115.amr.corp.intel.com (10.22.240.11) by
- ORSMSX106.amr.corp.intel.com (10.22.225.133) with Microsoft SMTP Server (TLS)
- id 14.3.439.0; Thu, 2 Apr 2020 23:38:52 -0700
-Received: from orsmsx102.amr.corp.intel.com ([169.254.3.165]) by
- ORSMSX115.amr.corp.intel.com ([169.254.4.102]) with mapi id 14.03.0439.000;
- Thu, 2 Apr 2020 23:38:52 -0700
-From: "Chen, Zide" <zide.chen@intel.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-CC: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: [PATCH] multiboot2: enable quirk-modules-after-kernel
-Thread-Topic: [PATCH] multiboot2: enable quirk-modules-after-kernel
-Thread-Index: AQHWA8BdcuKF6GTq70enh6M4X5YQ3KhmNNCAgABo0mA=
-Date: Fri, 3 Apr 2020 06:38:51 +0000
-Message-ID: <636297D5EBADD745BF4BDD83AA58243931FC7CB2@ORSMSX102.amr.corp.intel.com>
-References: <1585262776-191-1-git-send-email-zide.chen@intel.com>
- <2ca789bd-63d4-a231-6bd4-c95c3d790cf0@molgen.mpg.de>
-In-Reply-To: <2ca789bd-63d4-a231-6bd4-c95c3d790cf0@molgen.mpg.de>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-dlp-product: dlpe-windows
-dlp-version: 11.2.0.6
-dlp-reaction: no-action
-x-originating-ip: [10.22.254.138]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+X-IronPort-AV: E=Sophos;i="5.72,338,1580803200"; d="scan'208";a="329079548"
+Received: from bnataraj-mobl1.amr.corp.intel.com (HELO
+ zedchen-MOBL.amr.corp.intel.com) ([10.212.229.133])
+ by orsmga001.jf.intel.com with ESMTP; 03 Apr 2020 00:35:41 -0700
+From: Zide Chen <zide.chen@intel.com>
+To: grub-devel@gnu.org
+Cc: Zide Chen <zide.chen@intel.com>
+Subject: [PATCH] multiboot2: enable quirk-modules-after-kernel
+Date: Fri,  3 Apr 2020 00:35:39 -0700
+Message-Id: <20200403073539.110-1-zide.chen@intel.com>
+X-Mailer: git-send-email 2.26.0
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
-X-Received-From: 134.134.136.126
+X-Received-From: 134.134.136.100
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -66,40 +48,203 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Apr 2020 06:39:05 -0000
+X-List-Received-Date: Fri, 03 Apr 2020 07:35:50 -0000
 
-SGkgUGF1bCwNCg0KVGhhbmsgeW91IHZlcnkgbXVjaCBmb3IgeW91ciByZXBseSENCg0KV2UgYXJl
-IHVzaW5nIEdydWIgdG8gYm9vdCBBQ1JOIGh5cGVydmlzb3IuIEl0IGNvdWxkIHJ1biBpbnRvIHBy
-b2JsZW0gdG8gbGF1bmNoIGxhcmdlIGd1ZXN0IExpbnV4IGtlcm5lbC4NCg0KRm9yIGV4YW1wbGU6
-IA0KICAgICAgICBtdWx0aWJvb3QyIC9ib290L2Fjcm4uYmluDQogICAgICAgIG1vZHVsZTIgL2Jv
-b3QvYnpJbWFnZSANCg0KSW4gdGhpcyBjYXNlLCBBQ1JOIGltYWdlIGlzIGxvYWRlZCB0byBhZGRy
-ZXNzIDI1Nk0gYWNjb3JkaW5nIHRvIEFDUk4ncyBtdWx0aWJvb3QyIGFkZHJlc3MgdGFnLCBhbmQg
-dGhlIGd1ZXN0IFZNJ3MgYnpJbWFnZSBpcyBsb2FkZWQgdG8gYWRkcmVzcyAxTSBiZWNhdXNlIEdy
-dWIgYWxsb2NhdGVzIG1lbW9yeSBmb3IgbXVsdGlib290MiBtb2R1bGUgZnJvbSB0aGUgbG93ZXN0
-IGFkZHJlc3MgMC4gV2hlbiBBQ1JOIGlzIGxhdW5jaGluZyB0aGUgZ3Vlc3QgTGludXgsIGl0IHBy
-ZWZlcnMgdG8gcmVsb2NhdGUgZ3Vlc3QgYnpJbWFnZSB0byBhZGRyZXNzIDE2TSBhbmQgaXQgY291
-bGQgaGF2ZSBwcm9ibGVtIGlmIHRoZSBvcmlnaW5hbCBiekltYWdlIGlzIGxhcmdlciB0aGFuIDE1
-TUIgd2hpY2ggb3ZlcmxhcHMgd2l0aCBhZGRyZXNzIDE2TS4gDQoNCkFDUk4gaGFzIHZhcmlvdXMg
-Y2hvaWNlcyB0byByZXNvbHZlIHRoaXMgcHJvYmxlbS4gT3VyIGZpcnN0IGNob2ljZSBpcyB0byBh
-c2sgYm9vdCBsb2FkZXIgdG8gbG9hZCB0aGUgbW9kdWxlcyBhZnRlciB0aGUgQUNSTiBpbWFnZSBz
-aW5jZSBBQ1JOIGlzIGEgbGlnaHR3ZWlnaHQgaHlwZXJ2aXNvciBhbmQgaXQncyBhbHdheXMgYmV0
-dGVyIHRvIGhhdmUgc2ltcGxlciBsb2dpYyBhbmQgc21hbGxlciBmb290cHJpbnQuDQoNCkJUVywg
-SSB3aWxsIHVwZGF0ZSB0aGUgcGF0Y2ggd2l0aCBtb3JlIGRlc2NyaXB0aW9ucyBhcyB3ZWxsLg0K
-DQpCZXN0IFJlZ2FyZHMsDQpaaWRlDQoNCj4gLS0tLS1PcmlnaW5hbCBNZXNzYWdlLS0tLS0NCj4g
-RnJvbTogUGF1bCBNZW56ZWwgPHBtZW56ZWxAbW9sZ2VuLm1wZy5kZT4NCj4gU2VudDogVGh1cnNk
-YXksIEFwcmlsIDIsIDIwMjAgNDo0MCBBTQ0KPiBUbzogQ2hlbiwgWmlkZSA8emlkZS5jaGVuQGlu
-dGVsLmNvbT4NCj4gQ2M6IFRoZSBkZXZlbG9wbWVudCBvZiBHTlUgR1JVQiA8Z3J1Yi1kZXZlbEBn
-bnUub3JnPg0KPiBTdWJqZWN0OiBSZTogW1BBVENIXSBtdWx0aWJvb3QyOiBlbmFibGUgcXVpcmst
-bW9kdWxlcy1hZnRlci1rZXJuZWwNCj4gDQo+IERlYXIgWmlkZSwNCj4gDQo+IA0KPiBUaGFuayB5
-b3UgdmVyeSBtdWNoIGZvciB5b3VyIHBhdGNoLg0KPiANCj4gQW0gMjYuMDMuMjAgdW0gMjM6NDYg
-c2NocmllYiBaaWRlIENoZW46DQo+ID4gSW4gbXVsdGlib290MiwgY3VycmVudGx5IHRoZXJlIGlz
-IG5vIHdheSB0byBjb250cm9sIHdoZXJlIHRvIGxvYWQgdGhlDQo+ID4gbW9kdWxlcy4gSW4gY2Fz
-ZSBvZiB1c2VyIHdhbnRzIHRvIHJlc2VydmUgbG93IGFkZHJlc3MgZm9yIHNwZWNpZmljDQo+ID4g
-dXNhZ2UsIHRoaXMgcXVpcmsgaXMgdXNlZnVsLg0KPiANCj4gSXTigJlkIGJlIGdyZWF0IGlmIHlv
-dSBlbGFib3JhdGVkLCB3aGVyZSB0aGUgcXVpcmsgY29tZXMgZnJvbSwgYW5kIGhvdyB0aGUNCj4g
-dGhlIGNoYW5nZSBjYW4gYmUgdGVzdGVkIHRvIHJlcHJvZHVjZSB5b3VyIGlzc3VlLg0KPiANCj4g
-TGFzdGx5LCBpdOKAmWQgYmUgZ3JlYXQgdG8gYWxzbyBkZXNjcmliZSB5b3VyIGltcGxlbWVudGF0
-aW9uIGluIHRoZSBjb21taXQNCj4gbWVzc2FnZSwgc28gcmV2aWV3ZXJzIGNhbiB2ZXJpZnkgdGhh
-dCB0b28uDQo+IA0KPiBb4oCmXQ0KPiANCj4gDQo+IEtpbmQgcmVnYXJkcywNCj4gDQo+IFBhdWwN
-Cg==
+In multiboot2, currently there is no way to control where to load the
+modules. In case of user wants to reserve low address for particular
+usage, this quirk is useful to load the modules to higher address.
+
+This patch makes the quirk to multiboot2 by:
+
+- remove "ifndef GRUB_USE_MULTIBOOT2" that is related to this logic.
+- define separate variables for both multiboot and multiboot2, e.g.
+  grub_multiboot_quirks, highest_load, etc.
+- in grub_multiboot2_load(): calculate the highest load address of raw
+  image and assign it to grub_multiboot2_highest_load.
+- the existing code in multiboot_elfxx.c is able to calculate the
+  highest_load for mutiboot2 already.
+
+At the end, the adjusted GRUB_MULTIBOOT(highest_load) is used as the
+lowest address to allocate memory for loading modules.
+
+Signed-off-by: Zide Chen <zide.chen@intel.com>
+---
+ grub-core/loader/i386/multiboot_mbi.c |  1 -
+ grub-core/loader/multiboot.c          | 23 ++++++++++++-----------
+ grub-core/loader/multiboot_elfxx.c    |  7 ++++---
+ grub-core/loader/multiboot_mbi2.c     |  2 ++
+ include/grub/multiboot.h              |  1 +
+ include/grub/multiboot2.h             |  8 ++++++++
+ 6 files changed, 27 insertions(+), 15 deletions(-)
+
+diff --git a/grub-core/loader/i386/multiboot_mbi.c b/grub-core/loader/i386/multiboot_mbi.c
+index ad3cc292fd18..18aaac847011 100644
+--- a/grub-core/loader/i386/multiboot_mbi.c
++++ b/grub-core/loader/i386/multiboot_mbi.c
+@@ -63,7 +63,6 @@ static int bootdev_set;
+ static grub_size_t elf_sec_num, elf_sec_entsize;
+ static unsigned elf_sec_shstrndx;
+ static void *elf_sections;
+-grub_multiboot_quirks_t grub_multiboot_quirks;
+ 
+ static grub_err_t
+ load_kernel (grub_file_t file, const char *filename,
+diff --git a/grub-core/loader/multiboot.c b/grub-core/loader/multiboot.c
+index 4a98d7082598..f9f66378dfb2 100644
+--- a/grub-core/loader/multiboot.c
++++ b/grub-core/loader/multiboot.c
+@@ -32,6 +32,8 @@
+ #include <grub/multiboot2.h>
+ #define GRUB_MULTIBOOT_CONSOLE_FRAMEBUFFER GRUB_MULTIBOOT2_CONSOLE_FRAMEBUFFER
+ #define GRUB_MULTIBOOT_CONSOLE_EGA_TEXT GRUB_MULTIBOOT2_CONSOLE_EGA_TEXT
++#define GRUB_MULTIBOOT_QUIRKS_NONE GRUB_MULTIBOOT2_QUIRKS_NONE
++#define GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL GRUB_MULTIBOOT2_QUIRK_MODULES_AFTER_KERNEL
+ #define GRUB_MULTIBOOT(x) grub_multiboot2_ ## x
+ #else
+ #include <grub/multiboot.h>
+@@ -210,7 +212,8 @@ grub_multiboot_unload (void)
+   return GRUB_ERR_NONE;
+ }
+ 
+-static grub_uint64_t highest_load;
++GRUB_MULTIBOOT (quirks_t) GRUB_MULTIBOOT (quirks);
++grub_uint64_t GRUB_MULTIBOOT (highest_load);
+ 
+ #define MULTIBOOT_LOAD_ELF64
+ #include "multiboot_elfxx.c"
+@@ -291,32 +294,32 @@ grub_cmd_multiboot (grub_command_t cmd __attribute__ ((unused)),
+ 
+   grub_loader_unset ();
+ 
+-  highest_load = 0;
++  GRUB_MULTIBOOT (highest_load) = 0;
+ 
+-#ifndef GRUB_USE_MULTIBOOT2
+-  grub_multiboot_quirks = GRUB_MULTIBOOT_QUIRKS_NONE;
++  GRUB_MULTIBOOT (quirks) = GRUB_MULTIBOOT_QUIRKS_NONE;
+   int option_found = 0;
+ 
+   do
+     {
+       option_found = 0;
++#ifndef GRUB_USE_MULTIBOOT2
+       if (argc != 0 && grub_strcmp (argv[0], "--quirk-bad-kludge") == 0)
+ 	{
+ 	  argc--;
+ 	  argv++;
+ 	  option_found = 1;
+-	  grub_multiboot_quirks |= GRUB_MULTIBOOT_QUIRK_BAD_KLUDGE;
++	  GRUB_MULTIBOOT (quirks) |= GRUB_MULTIBOOT_QUIRK_BAD_KLUDGE;
+ 	}
++#endif
+ 
+       if (argc != 0 && grub_strcmp (argv[0], "--quirk-modules-after-kernel") == 0)
+ 	{
+ 	  argc--;
+ 	  argv++;
+ 	  option_found = 1;
+-	  grub_multiboot_quirks |= GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL;
++	  GRUB_MULTIBOOT (quirks) |= GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL;
+ 	}
+     } while (option_found);
+-#endif
+ 
+   if (argc == 0)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+@@ -392,11 +395,9 @@ grub_cmd_module (grub_command_t cmd __attribute__ ((unused)),
+   if (! file)
+     return grub_errno;
+ 
+-#ifndef GRUB_USE_MULTIBOOT2
+   lowest_addr = 0x100000;
+-  if (grub_multiboot_quirks & GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL)
+-    lowest_addr = ALIGN_UP (highest_load + 1048576, 4096);
+-#endif
++  if (GRUB_MULTIBOOT (quirks) & GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL)
++    lowest_addr = ALIGN_UP (GRUB_MULTIBOOT (highest_load) + 1048576, 4096);
+ 
+   size = grub_file_size (file);
+   if (size)
+diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
+index 70cd1db513e6..8adce7b3489b 100644
+--- a/grub-core/loader/multiboot_elfxx.c
++++ b/grub-core/loader/multiboot_elfxx.c
+@@ -89,17 +89,18 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+     if (phdr(i)->p_type == PT_LOAD)
+       {
+ 	mld->link_base_addr = grub_min (mld->link_base_addr, phdr(i)->p_paddr);
+-	highest_load = grub_max (highest_load, phdr(i)->p_paddr + phdr(i)->p_memsz);
++	GRUB_MULTIBOOT (highest_load) = grub_max (GRUB_MULTIBOOT (highest_load),
++			phdr(i)->p_paddr + phdr(i)->p_memsz);
+       }
+ 
+ #ifdef MULTIBOOT_LOAD_ELF64
+-  if (highest_load >= 0x100000000)
++  if (GRUB_MULTIBOOT(highest_load) >= 0x100000000)
+     return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
+ #endif
+ 
+   if (mld->relocatable)
+     {
+-      load_size = highest_load - mld->link_base_addr;
++      load_size = GRUB_MULTIBOOT(highest_load) - mld->link_base_addr;
+ 
+       grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, "
+ 		    "load_size=0x%x, avoid_efi_boot_services=%d\n",
+diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
+index 18e766c7b31c..3883732df531 100644
+--- a/grub-core/loader/multiboot_mbi2.c
++++ b/grub-core/loader/multiboot_mbi2.c
+@@ -315,8 +315,10 @@ grub_multiboot2_load (grub_file_t file, const char *filename)
+ 	  grub_free (mld.buffer);
+ 	  return err;
+ 	}
++
+       mld.link_base_addr = load_addr;
+       mld.load_base_addr = get_physical_target_address (ch);
++      grub_multiboot2_highest_load = mld.load_base_addr + code_size;
+       source = get_virtual_current_address (ch);
+ 
+       grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, load_base_addr=0x%x, "
+diff --git a/include/grub/multiboot.h b/include/grub/multiboot.h
+index bd0a9873e6c1..3d7c5ad29318 100644
+--- a/include/grub/multiboot.h
++++ b/include/grub/multiboot.h
+@@ -107,6 +107,7 @@ grub_multiboot_load_elf (mbi_load_data_t *mld);
+ extern grub_size_t grub_multiboot_pure_size;
+ extern grub_size_t grub_multiboot_alloc_mbi;
+ extern grub_uint32_t grub_multiboot_payload_eip;
++extern grub_uint64_t grub_multiboot_highest_load;
+ 
+ 
+ #endif /* ! GRUB_MULTIBOOT_HEADER */
+diff --git a/include/grub/multiboot2.h b/include/grub/multiboot2.h
+index 502d34ef1804..fa74508afcda 100644
+--- a/include/grub/multiboot2.h
++++ b/include/grub/multiboot2.h
+@@ -27,6 +27,13 @@
+ #include <grub/types.h>
+ #include <grub/err.h>
+ 
++typedef enum
++  {
++    GRUB_MULTIBOOT2_QUIRKS_NONE = 0,
++    GRUB_MULTIBOOT2_QUIRK_MODULES_AFTER_KERNEL = 1
++  } grub_multiboot2_quirks_t;
++extern grub_multiboot2_quirks_t grub_multiboot2_quirks;
++
+ extern struct grub_relocator *grub_multiboot2_relocator;
+ 
+ void grub_multiboot2 (int argc, char *argv[]);
+@@ -99,6 +106,7 @@ grub_multiboot2_load_elf (mbi_load_data_t *mld);
+ extern grub_size_t grub_multiboot2_pure_size;
+ extern grub_size_t grub_multiboot2_alloc_mbi;
+ extern grub_uint32_t grub_multiboot2_payload_eip;
++extern grub_uint64_t grub_multiboot2_highest_load;
+ 
+ 
+ #endif /* ! GRUB_MULTIBOOT_HEADER */
+-- 
+2.17.1
+
 
