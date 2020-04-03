@@ -1,75 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jKLiC-0000GQ-Sd
-	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2020 08:46:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55269)
+	id 1jKLk1-00024H-23
+	for mharc-grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55635)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <daniel.kiper@oracle.com>) id 1jKLi9-0000Dz-Cw
- for grub-devel@gnu.org; Fri, 03 Apr 2020 08:46:15 -0400
+ (envelope-from <daniel.kiper@oracle.com>) id 1jKLjx-0001zW-Vi
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:07 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <daniel.kiper@oracle.com>) id 1jKLi5-0007kn-Ts
- for grub-devel@gnu.org; Fri, 03 Apr 2020 08:46:13 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:37336)
+ (envelope-from <daniel.kiper@oracle.com>) id 1jKLjw-00016q-P1
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:05 -0400
+Received: from aserp2120.oracle.com ([141.146.126.78]:42800)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
  (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
- id 1jKLi5-0007iu-LG
- for grub-devel@gnu.org; Fri, 03 Apr 2020 08:46:09 -0400
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
- by userp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 033Ce8Bd136462;
- Fri, 3 Apr 2020 12:45:49 GMT
+ id 1jKLjw-000159-Gc
+ for grub-devel@gnu.org; Fri, 03 Apr 2020 08:48:04 -0400
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+ by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 033ClaNF119005;
+ Fri, 3 Apr 2020 12:47:48 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references; s=corp-2020-01-29;
- bh=eypkBScl+OhocyJl8EKDjVZPnMkBWYhE71a8M0O5a6c=;
- b=qWyvOj6Gu189a+pyUVVVkykRe0oQr2uQT++l5CGTyr/2yyFSYl0UmkBs++st956ovU4r
- C+P1Koy4BgZTXhsrt/4LkhEBIAG7w6r1zebUpQP0FaYwbWy073otB4XEhm6ycGMiL2fD
- r2ns2mNeQjBcFOrDJoZY5flQFrlOinY9dBTx350RFy/1d9wHkZl5FO7aB5kA30W4H46o
- XyifKf8ZtNB2KMI2NSAhCd9nLu6M8x1fPAC+Jy5wLBUAd1ljLKcdwISKJxD59jz2h0V8
- KIHUbmzJde86YsIBPKil/LijlOX5ux5AAUVJcUC3i68whCBjb7rOBQAi45TPjoRfwc/1 jw== 
-Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
- by userp2130.oracle.com with ESMTP id 303cevgtty-1
+ bh=ukXa/tzyB2dUKcT5CaeK4zHdC79DrWKhcnZNOhclJuk=;
+ b=bMwGOBA9FSvmmNL/stUYq2q5gPf+gDG0lVIq936PqAKIc4zLsUMebx7EKhuJGWNvrmbX
+ EzLOw3YLHNb0sG3i60Zaip1K3hhw7/YAhLRQ4obqb6LVUhUGuPASR7qu3XtTuOqt3Ywd
+ TqGbDmQAiZjjT/BKgAHrLgWjZWnL79VK13gFDzTY4A1CPH1suSQVoJ1Gjr2idIrwr/4r
+ muaKQWRoKgCFsRkwmEMRy34RsboL5X36/E1VaOcaZJK478Afngdi411ZgQMbaPJ0mgO/
+ Q/fLMCNqQ0pGKTiHiDXSNpMJDt7mZ+QqkeRgDHN5wwD2KdnDqdYT+siNzOGZM1Mgt834 Mw== 
+Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
+ by aserp2120.oracle.com with ESMTP id 303yunke53-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 03 Apr 2020 12:45:48 +0000
-Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
- by userp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 033Ch59H108751;
- Fri, 3 Apr 2020 12:45:48 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
- by userp3030.oracle.com with ESMTP id 302g2mvjha-1
+ Fri, 03 Apr 2020 12:47:48 +0000
+Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
+ by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 033CgNKd165035;
+ Fri, 3 Apr 2020 12:45:47 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+ by aserp3030.oracle.com with ESMTP id 302g4xe03y-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 03 Apr 2020 12:45:48 +0000
+ Fri, 03 Apr 2020 12:45:47 +0000
 Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
- by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 033CjjMR014274;
- Fri, 3 Apr 2020 12:45:45 GMT
+ by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 033CjhI8004835;
+ Fri, 3 Apr 2020 12:45:43 GMT
 Received: from tomti.i.net-space.pl (/10.175.166.95)
  by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Fri, 03 Apr 2020 05:45:45 -0700
+ with ESMTP ; Fri, 03 Apr 2020 05:45:42 -0700
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
 Cc: eschwartz@archlinux.org, floppym@gentoo.org, javierm@redhat.com,
  leif@nuviainc.com, olaf@aepfle.de, phcoder@gmail.com, pjones@redhat.com
-Subject: [PATCH v2 3/4] INSTALL/configure: Update install doc and configure
- comment
-Date: Fri,  3 Apr 2020 14:45:02 +0200
-Message-Id: <20200403124503.12779-4-daniel.kiper@oracle.com>
+Subject: [PATCH v2 2/4] configure: Enforce gnu99 C language standard
+Date: Fri,  3 Apr 2020 14:45:01 +0200
+Message-Id: <20200403124503.12779-3-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20200403124503.12779-1-daniel.kiper@oracle.com>
 References: <20200403124503.12779-1-daniel.kiper@oracle.com>
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9579
  signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- spamscore=0 mlxscore=0
- adultscore=0 phishscore=0 bulkscore=0 suspectscore=1 malwarescore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
+ bulkscore=0 suspectscore=1
+ mlxscore=0 spamscore=0 malwarescore=0 mlxlogscore=999 phishscore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2003020000
  definitions=main-2004030112
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9579
  signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
- priorityscore=1501 adultscore=0
- clxscore=1015 phishscore=0 lowpriorityscore=0 spamscore=0 malwarescore=0
- suspectscore=1 mlxscore=0 impostorscore=0 mlxlogscore=999 bulkscore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ lowpriorityscore=0
+ malwarescore=0 adultscore=0 priorityscore=1501 mlxlogscore=999 bulkscore=0
+ suspectscore=1 mlxscore=0 spamscore=0 impostorscore=0 clxscore=1015
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2003020000
- definitions=main-2004030110
+ definitions=main-2004030113
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 156.151.31.86
+X-Received-From: 141.146.126.78
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -81,112 +80,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 03 Apr 2020 12:46:15 -0000
+X-List-Received-Date: Fri, 03 Apr 2020 12:48:07 -0000
 
-..to reflect the GRUB build reality in them.
+Commit d5a32255d (misc: Make grub_strtol() "end" pointers have safer
+const qualifiers) introduced "restrict" keyword into some functions
+definitions. This keyword was introduced in C99 standard. However, some
+compilers by default may use C89 or something different. This behavior
+leads to the breakage during builds when c89 or gnu89 is in force. So,
+let's enforce gnu99 C language standard for all compilers. This way
+a bit random build issue will be fixed and the GRUB source will be
+build consistently regardless of type and version of the compiler.
 
-Additionally, fix ./configure command example formatting in INSTALL file.
+It was decided to use gnu99 C language standard because it fixes the
+issue mentioned above and also provides some useful extensions which are
+used here and there in the GRUB source. Potentially we can use gnu11 too.
+However, this may reduce pool of older compilers which can be used to
+build the GRUB. So, let's live with gnu99 until we do not discover that
+we strongly require a feature from newer C standard.
 
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- INSTALL      | 51 +++++++++++++++++++++++++++------------------------
- configure.ac | 10 ++++++----
- 2 files changed, 33 insertions(+), 28 deletions(-)
+v2 - suggestions/fixes:
+   - unconditionally enforce gnu99 C language standard
+     (suggested by Leif Lindholm).
+---
+ configure.ac | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/INSTALL b/INSTALL
-index 8acb40902..d1b3bb60e 100644
---- a/INSTALL
-+++ b/INSTALL
-@@ -160,12 +160,12 @@ For this example the configure line might look like (more details below)
- (some options are optional and included here for completeness but some rarely
- used options are omitted):
- 
--./configure BUILD_CC=gcc BUILD_PKG_CONFIG=pkg-config --host=amd64-linux-gnu
--CC=amd64-linux-gnu-gcc CFLAGS="-g -O2" PKG_CONFIG=amd64-linux-gnu-pkg-config
----target=arm --with-platform=uboot TARGET_CC=arm-elf-gcc
--TARGET_CFLAGS="-Os -march=armv6" TARGET_CCASFLAGS="-march=armv6"
--TARGET_OBJCOPY="arm-elf-objcopy" TARGET_STRIP="arm-elf-strip"
--TARGET_NM=arm-elf-nm TARGET_RANLIB=arm-elf-ranlib LEX=gflex
-+./configure BUILD_CC=gcc BUILD_PKG_CONFIG=pkg-config --host=amd64-linux-gnu \
-+  CC=amd64-linux-gnu-gcc CFLAGS="-g -O2" PKG_CONFIG=amd64-linux-gnu-pkg-config \
-+  --target=arm --with-platform=uboot TARGET_CC=arm-elf-gcc \
-+  TARGET_CFLAGS="-Os -march=armv6" TARGET_CCASFLAGS="-march=armv6" \
-+  TARGET_OBJCOPY="arm-elf-objcopy" TARGET_STRIP="arm-elf-strip" \
-+  TARGET_NM=arm-elf-nm TARGET_RANLIB=arm-elf-ranlib LEX=gflex
- 
- You need to use following options to specify tools and platforms. For minimum
- version look at prerequisites. All tools not mentioned in this section under
-@@ -182,28 +182,31 @@ corresponding platform are not needed for the platform in question.
- 
-   - For host
-     1. --host= to autoconf name of host.
--    2. CC= for gcc able to compile for host
--    3. HOST_CFLAGS= for C options for host.
--    4. HOST_CPPFLAGS= for C preprocessor options for host.
--    5. HOST_LDFLAGS= for linker options for host.
--    6. PKG_CONFIG= for pkg-config for host (optional).
--    7. Libdevmapper if any must be in standard linker folders (-ldevmapper) (optional).
--    8. Libfuse if any must be in standard linker folders (-lfuse) (optional).
--    9. Libzfs if any must be in standard linker folders (-lzfs) (optional).
--    10. Liblzma if any must be in standard linker folders (-llzma) (optional).
-+    2. CC= for gcc able to compile for host and target.
-+    3. CFLAGS= for C options for host and target.
-+    4. HOST_CFLAGS= for C options for host.
-+    5. HOST_CPPFLAGS= for C preprocessor options for host.
-+    6. HOST_LDFLAGS= for linker options for host.
-+    7. PKG_CONFIG= for pkg-config for host (optional).
-+    8. Libdevmapper if any must be in standard linker folders (-ldevmapper) (optional).
-+    9. Libfuse if any must be in standard linker folders (-lfuse) (optional).
-+    10. Libzfs if any must be in standard linker folders (-lzfs) (optional).
-+    11. Liblzma if any must be in standard linker folders (-llzma) (optional).
- 
-   - For target
-     1. --target= to autoconf cpu name of target.
-     2. --with-platform to choose firmware.
--    3. TARGET_CC= for gcc able to compile for target
--    4. TARGET_CFLAGS= for C options for target.
--    5. TARGET_CPPFLAGS= for C preprocessor options for target.
--    6. TARGET_CCASFLAGS= for assembler options for target.
--    7. TARGET_LDFLAGS= for linker options for target.
--    8. TARGET_OBJCOPY= for objcopy for target.
--    9. TARGET_STRIP= for strip for target.
--    10. TARGET_NM= for nm for target.
--    11. TARGET_RANLIB= for ranlib for target.
-+    3. CC= for gcc able to compile for host and target.
-+    4. CFLAGS= for C options for host and target.
-+    5. TARGET_CC= for gcc able to compile for target.
-+    6. TARGET_CFLAGS= for C options for target.
-+    7. TARGET_CPPFLAGS= for C preprocessor options for target.
-+    8. TARGET_CCASFLAGS= for assembler options for target.
-+    9. TARGET_LDFLAGS= for linker options for target.
-+    10. TARGET_OBJCOPY= for objcopy for target.
-+    11. TARGET_STRIP= for strip for target.
-+    12. TARGET_NM= for nm for target.
-+    13. TARGET_RANLIB= for ranlib for target.
- 
-   - Additionally for emu, for host and target.
-     1. SDL is looked for in standard linker directories (-lSDL) (optional)
 diff --git a/configure.ac b/configure.ac
-index fc74ee800..06bc4fb0c 100644
+index b2576b013..fc74ee800 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -26,10 +26,12 @@ dnl This is necessary because the target type in autoconf does not
- dnl describe such a system very well.
- dnl
- dnl The current strategy is to use variables with no prefix (such as
--dnl CC, CFLAGS, etc.) for the host type, variables with prefix "BUILD_"
--dnl (such as BUILD_CC, BUILD_CFLAGS, etc.) for the build type and variables
--dnl with the prefix "TARGET_" (such as TARGET_CC, TARGET_CFLAGS, etc.) are
--dnl used for the target type. See INSTALL for full list of variables.
-+dnl CC, CFLAGS, etc.) for the host and target type, variables with
-+dnl prefix "BUILD_" (such as BUILD_CC, BUILD_CFLAGS, etc.) for the
-+dnl build type, variables with prefix "HOST_" (such as HOST_CC,
-+dnl HOST_CFLAGS, etc.) for the host type and variables with the prefix
-+dnl "TARGET_" (such as TARGET_CC, TARGET_CFLAGS, etc.) are used for
-+dnl the target type. See INSTALL for full list of variables.
+@@ -80,6 +80,10 @@ if test "x$TARGET_CFLAGS" = x; then
+   TARGET_CFLAGS=-Os
+ fi
  
- AC_INIT([GRUB],[2.05],[bug-grub@gnu.org])
- 
++BUILD_CFLAGS="-std=gnu99 $BUILD_CFLAGS"
++HOST_CFLAGS="-std=gnu99 $HOST_CFLAGS"
++TARGET_CFLAGS="-std=gnu99 $TARGET_CFLAGS"
++
+ # Default HOST_CPPFLAGS
+ HOST_CPPFLAGS="$HOST_CPPFLAGS -Wall -W"
+ HOST_CPPFLAGS="$HOST_CPPFLAGS -DGRUB_UTIL=1"
 -- 
 2.11.0
 
