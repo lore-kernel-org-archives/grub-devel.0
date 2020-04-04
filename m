@@ -1,62 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jKgWH-0002ec-IH
-	for mharc-grub-devel@gnu.org; Sat, 04 Apr 2020 06:59:21 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43005)
+	id 1jKgc9-0004pt-BY
+	for mharc-grub-devel@gnu.org; Sat, 04 Apr 2020 07:05:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43718)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1jKgWF-0002eQ-A6
- for grub-devel@gnu.org; Sat, 04 Apr 2020 06:59:20 -0400
+ id 1jKgc6-0004oV-Pi
+ for grub-devel@gnu.org; Sat, 04 Apr 2020 07:05:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1jKgWE-0006uk-6U
- for grub-devel@gnu.org; Sat, 04 Apr 2020 06:59:19 -0400
-Received: from out1-smtp.messagingengine.com ([66.111.4.25]:60831)
+ (envelope-from <ps@pks.im>) id 1jKgc5-00051N-Nn
+ for grub-devel@gnu.org; Sat, 04 Apr 2020 07:05:22 -0400
+Received: from out1-smtp.messagingengine.com ([66.111.4.25]:50463)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1jKgWD-0006pI-Nh
- for grub-devel@gnu.org; Sat, 04 Apr 2020 06:59:18 -0400
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1jKgc5-000517-Ju
+ for grub-devel@gnu.org; Sat, 04 Apr 2020 07:05:21 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.nyi.internal (Postfix) with ESMTP id BF4B35C0230;
- Sat,  4 Apr 2020 06:59:15 -0400 (EDT)
+ by mailout.nyi.internal (Postfix) with ESMTP id E260B5C0238;
+ Sat,  4 Apr 2020 07:05:20 -0400 (EDT)
 Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Sat, 04 Apr 2020 06:59:15 -0400
+ by compute3.internal (MEProxy); Sat, 04 Apr 2020 07:05:20 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm3; bh=4LWVzhX0V73V4wTkracIoFOcZVx
- KcNfBthzyfjw4B9w=; b=XWYi2aQqsoEnNqWSxlGNAOFgwqwu4G2A9QYz17LaTQY
- 5pm21gJ6bd9adg2brajMPSf1+0mb2k+9lLY6eHJ5vYVQ07dnU7sWppAlAbYjHSvR
- x7zdoexa/P+Vb0AcWHyVmW5HhbcNlh2lN9p1723NzJJ6Icye4pIHbXPPglHAu6VF
- 1wFybgEP5n+74fea/Xp9ekmKzsJeKD3Zv/TFGCZKxa3sZRxEVsMsTOvTd7YgoM+s
- 7TBnp+ayuqgqJK0nowK4uEhAFSsos+Da3RAqGtMNonmWPH6kSxpozwhgEXkYEk5x
- ASgkna0aFO2mQaqHcT5PF9xjSFuPVpsd1uAOUMkCojg==
+ :content-type:in-reply-to; s=fm3; bh=TCfwim708jGjQq+CP93B7UdMId8
+ k9VQ/gx6ucFeLCkY=; b=Qb1hKZLjRtT+V1D+pR1RaYwiTvRGdq7QIvoBlByqH3L
+ FrM+l3WON4m1gmE5fyCBRtdZCn+BvnxWjwqLvnOcR7a0IXVV9Mcd2z/3/A5OER1B
+ hQYw+xTCFbKpS+HdUyfljNoaMvh0d6Y/jRV3FT8QXpBnjGZO0plaio6saknlbvoM
+ GAn8KhcpAfXk/bSUAV+It7ZglW7kMkOgl19KIXKJhwckk4PV6dtREYJY1LfhJXqQ
+ Z7L1NCCP7aF2aZtuXjh0hI8leXAIg9UjCnxhuO556DMU/Ad+tFz79OdchJLbR7NC
+ 932pBBOCGy9ALIk0mxEkcupwUfHYEwrqCJH/0t/QQ5w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=4LWVzh
- X0V73V4wTkracIoFOcZVxKcNfBthzyfjw4B9w=; b=hCpoPRRbxyzPSQpt5YFMQC
- CAdnzOvPcDOKkH5AcEZDQon4mda/8TeljTg3O+UdhaSdTZwBUzOOSAfG3sBV/fHP
- zbjEoQ6soHdCZGlI5l7jYuT6xP5nwG+yjqvi40qdSDh4qWKQmVvdN/iIldzSuNpl
- QZxoMlH9k4V57DitsU6KBQo/3aCAAI+FGA1Nw58I7MejLExe2kd5fIxW2uWQjpXr
- ZGEcdwX7sOnm16OmFClY8d0XVtuecLcZ3Z4ojhBn/3r5xD6L/78caz/74BTxIhCE
- vyR1Z5ePAVS7+Cfh9GPpRLsKuZDEF2khkFZgidLtg/ctgIYRqIEYZxcZT89JJ6ww
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=TCfwim
+ 708jGjQq+CP93B7UdMId8k9VQ/gx6ucFeLCkY=; b=nq+2ThKOAJpjssSa0wXlZp
+ AjkMMrEwXgZN29OeaIXMBUlFTqteZOSEU7pxtQy+9kyw7PTm12X84Lfb+J9L67YO
+ YsQaIpxI278xLlGxZjiOekvIBfFy6M6cuP/IrAvFNrk0FyTi6ClzDs18W27f3HAH
+ yTLn9mkQ71a0DwIxF6rQlaOF5/8Bl1NZbHa8UyUkJBm5a1NwIIzCXCwNulfnwKdU
+ j8LCYi6tzaGjIZf7fRKVhUGMeroDjlUxyFFhd5qUIu/9vZBAgXIdlqXV5L6WPkuy
+ ophowA23GO0e+ZsR6UNlhf3XvM8kxeZFBeIQWEv4cXD511ct70DKDb3pXsPCYa0A
  ==
-X-ME-Sender: <xms:gmiIXr7-zu77TEaurznXUck_8vmI6-E7K6XipCf5C7c8A34QHWpaJQ>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrtdekgdeffecutefuodetggdotefrodftvf
+X-ME-Sender: <xms:72mIXnht7uv086jZBz2etCTURiaQPXC0GFIK4egzYQlrVe3x81dY0Q>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrtdekgdefhecutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
  fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
  khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeejjedruddurd
  dugedvrddujeejnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhf
  rhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:gmiIXlIgTuNztlPxWoam4eW4ACnN45pZ6Dp5gqrGRElT_IYQsvKNQA>
- <xmx:gmiIXtdbkKLz6jkIAdwmwn3PDGNyJKUR4Nm-0cGXf7b9zkzG3etMPw>
- <xmx:gmiIXgdOLRW0XI_T-SYCRdei7MYkRfKjN3viKEvPslvik2h1M1yUTA>
- <xmx:g2iIXnKRYfSpQuaoZsymyF_5LyAo2Opo12tN2jl4hmokXmsn-o9DUA>
+X-ME-Proxy: <xmx:72mIXrruSEdxtT6BeiaCvhCcU1pDIYaeDyi3OpW2SoZhYD5c8tdV4g>
+ <xmx:72mIXiQNnXym3c3-O_ZZ4Ipd-WFTCvFwY0-CIP9py6KgArVKnOshzQ>
+ <xmx:72mIXulV_SHzhXSHmbgXTkmx1QyQk_i4Nl1lLWlKVpaFSXOSQ1kOwQ>
+ <xmx:8GmIXhBPbhjIeyvhuGfvSgyfKzXRN-1OakFQYPLK2PfaCG3IjVLTwg>
 Received: from vm-mail.pks.im (x4d0b8eb1.dyn.telefonica.de [77.11.142.177])
- by mail.messagingengine.com (Postfix) with ESMTPA id 52C10306D0AD;
- Sat,  4 Apr 2020 06:59:14 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id F2CC7306D0C8;
+ Sat,  4 Apr 2020 07:05:18 -0400 (EDT)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 5fb2303d
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 0f8cc628
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sat, 4 Apr 2020 10:59:09 +0000 (UTC)
-Date: Sat, 4 Apr 2020 12:59:10 +0200
+ Sat, 4 Apr 2020 11:05:18 +0000 (UTC)
+Date: Sat, 4 Apr 2020 13:05:18 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
 Cc: Daniel Kiper <daniel.kiper@oracle.com>,
@@ -64,12 +64,12 @@ Cc: Daniel Kiper <daniel.kiper@oracle.com>,
  John Lane <john@lane.uk.net>
 Subject: Re: [PATCHv2][ 3/6] cryptodisk: enable the backends to implement
  detached headers
-Message-ID: <20200404105910.GA33905@ncase.pks.im>
+Message-ID: <20200404110518.GA34655@ncase.pks.im>
 References: <20200317075740.5430-1-GNUtoo@cyberdimension.org>
  <20200317075740.5430-3-GNUtoo@cyberdimension.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="ew6BAiZeqk4r7MaW"
+ protocol="application/pgp-signature"; boundary="Nq2Wo0NMKNjxTN9z"
 Content-Disposition: inline
 In-Reply-To: <20200317075740.5430-3-GNUtoo@cyberdimension.org>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
@@ -86,39 +86,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 04 Apr 2020 10:59:20 -0000
+X-List-Received-Date: Sat, 04 Apr 2020 11:05:23 -0000
 
 
---ew6BAiZeqk4r7MaW
+--Nq2Wo0NMKNjxTN9z
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
 On Tue, Mar 17, 2020 at 08:57:37AM +0100, Denis 'GNUtoo' Carikli wrote:
-[snip]
-> @@ -1041,7 +1043,7 @@ grub_cryptodisk_cheat_mount (const char *sourcedev,=
- const char *cheat)
-> =20
->    FOR_CRYPTODISK_DEVS (cr)
->    {
-> -    dev =3D cr->scan (source, search_uuid, check_boot);
-> +    dev =3D cr->scan (source, search_uuid, check_boot, 0);
-
-The added argument is a pointer, right? In that case you should use
-`NULL` instead of `0`.
-
->      if (grub_errno)
->        return grub_errno;
->      if (!dev)
-[snip]
-> @@ -52,6 +52,7 @@
->  #include <grub/dl.h>
->  #include <grub/err.h>
->  #include <grub/disk.h>
-> +#include <grub/file.h>
->  #include <grub/crypto.h>
->  #include <grub/partition.h>
->  #include <grub/i18n.h>
+> From: John Lane <john@lane.uk.net>
 > @@ -242,7 +243,8 @@ grub_util_get_geli_uuid (const char *dev)
 >  #endif
 > =20
@@ -129,36 +106,33 @@ The added argument is a pointer, right? In that case you should use
 >  {
 >    grub_cryptodisk_t newdev;
 >    struct grub_geli_phdr header;
-> @@ -254,6 +256,7 @@ geli_scan (grub_disk_t disk, const char *check_uuid, =
-int boot_only)
->    grub_disk_addr_t sector;
->    grub_err_t err;
-> =20
-> +
 
-This added newline looks like an accidental change.
+Hmm. So in case any of the backends gets a non-NULL `hdr` that it can't
+support, shouldn't we return an error? Otherwise the backend might do
+something the user didn't intend to do when using `cryptomount -H` e.g.
+for LUKS2 or Geli.
 
 Patrick
 
---ew6BAiZeqk4r7MaW
+--Nq2Wo0NMKNjxTN9z
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl6IaH4ACgkQVbJhu7ck
-PpQERxAAm1lGoUBEeRGavewTdJKJ8jo/gBpbSYfQ9V6YQ8p2FawYmcgZDbhrJQkX
-JB5BT1J8DTQJRusaMtZMRG+aN1/9Y/Q9PeqJOyrJn2tgMjG/vthS1mqhnCaemXnE
-5vOTN59NBn0y6NcUDWjdFxsNa0BQn1BnFzIvxRBO2BKtwpwfoENPiFKA8DG2T1Qu
-PhWZ8qFc5IeDfbFdoVahOK4j3Jte0MKDsGTK+nYAHSrfxu8oit6mvuKapByK4x+J
-PcNa7BSdHOe0fQvopBrH3EJrGuLFiuyNsoVpXBFvsHJx12jCNcM9E3Pxlk5VI1eS
-nDdz1wsMBVn5qS+t6M2o/PMX1DC1SiczjcpNuzcR/wfgPlw/klkjHYYfwcXnSgQ1
-HYZH6GSA4041U2+7837ijw6SJzdfglLzbt93CPWIp2NQVlgvrIMnlL88ziClxSu2
-/HPrco4BbVoEKUWcD5xUTx0tQiaUykCCNp1TG4kBo3kOgb/lzMyKQlkDzG3bh9Fh
-39RLt5j4bDC+v2I+cAyFUemewahaoMTH7MKUTNktAif41fzk9eRTHceFJi5qQyhO
-wrcLCjrRP+EbuU1Rh6Hu7+oBxCq1w4xe/yA2LCtRYEm3Z6MqaVs9Er4Uo1KimE6g
-Lsx3h+ABa9B7jUMJLfwiVeTA4OZ2I4ULHQoTrlNM2KcoZnGDUdQ=
-=y2ko
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl6Iae4ACgkQVbJhu7ck
+PpQ1TQ/9GZv0tW/KxNbLBeWReOofIN4NefDz+jd5+870ndjPnX8ogPaC4F78Bp6v
+TA0Eu767xh4OUvYwPgwUyPvyJH2v1Tqo+UJIwoaIIuBIUEnj3EA2ZfY3kmGyIdDc
+D8iDhjuG/1R7lFgMP8/4u23FR2lfAcR8DUEJjofMr9tLpX9FTANqw8a7olN0hOyo
+o/mTuhR5uJTXQm0fOhbCZFCbCiyqvu01XRSj+2x4eU90IoPwNP6TUnvRTxQBBFya
++s4oIcRLplsa6LcTPOmcaWQ+QSHZf0ILyOVBsrjNoFrMm2xgNjfuO2aGn+oqnj/B
+KEYnFqxKo8frFvHTh//GLw7R5PYypVo7EcxOLv/QfmoEa4U0dg71DTAz6KKK/5tq
+rIllanQeudhCOpz0s8F6NrZwqE5kN2H/IeqPKEfEjn5J73C8L7JjOtYz3sP63Zm2
+WgwEo0Gon/+eu6Y5xu65RaAMTbCVoQS2VusTxt/7mV+6cARycQL2CTtRsSlbzmp4
+ZTYnr2LlAFXqT9bO5teLDTGO0MLLggIyvmbW21krg2gYr3laN9O3p8pwluvLzu6Y
+2jy7oHwNPJq0E3bIp9hBQLq05DXsfrSpd4fl13ALJidHlYGiLXPqYo+JAVmt1R4L
+Qfmio7w9J1mGeXSgDvYJmsXPVUGlrAgMgNmwLsWMAu6UmbLnDBY=
+=dYED
 -----END PGP SIGNATURE-----
 
---ew6BAiZeqk4r7MaW--
+--Nq2Wo0NMKNjxTN9z--
 
