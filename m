@@ -1,51 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jLCgs-0006vc-4f
-	for mharc-grub-devel@gnu.org; Sun, 05 Apr 2020 17:20:26 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54538)
+	id 1jLM28-0000XT-UK
+	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2020 03:19:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55164)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <eric@metricspace.net>) id 1jLCgp-0006sw-Hf
- for grub-devel@gnu.org; Sun, 05 Apr 2020 17:20:24 -0400
+ (envelope-from <olaf@aepfle.de>) id 1jLM26-0000Uk-1J
+ for grub-devel@gnu.org; Mon, 06 Apr 2020 03:18:59 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <eric@metricspace.net>) id 1jLCgn-00066M-6Y
- for grub-devel@gnu.org; Sun, 05 Apr 2020 17:20:23 -0400
-Received: from static-108-31-38-18.washdc.fios.verizon.net
- ([108.31.38.18]:47272 helo=mail.metricspace.net)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <eric@metricspace.net>) id 1jLCgm-00065o-PO
- for grub-devel@gnu.org; Sun, 05 Apr 2020 17:20:21 -0400
-Received: from [IPv6:2001:470:1f11:617:3210:b3ff:fe77:ca3f] (unknown
- [IPv6:2001:470:1f11:617:3210:b3ff:fe77:ca3f])
- (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
- key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (Client did not present a certificate)
- (Authenticated sender: eric)
- by mail.metricspace.net (Postfix) with ESMTPSA id 025845462
- for <grub-devel@gnu.org>; Sun,  5 Apr 2020 21:20:19 +0000 (UTC)
-To: grub-devel@gnu.org
-References: <20200405211005.28385-1-eric@metricspace.net>
-From: Eric McCorkle <eric@metricspace.net>
-Autocrypt: addr=eric@metricspace.net; prefer-encrypt=mutual; keydata=
- mDMEXMXabRYJKwYBBAHaRw8BAQdAJ2yzSUUR7u7H/bLAFOzhPII7vvJ45zQeB60TxyCoio20
- JEVyaWMgTWNDb3JrbGUgPGVyaWNAbWV0cmljc3BhY2UubmV0PoiWBBMWCAA+FiEEG/v8wt9b
- D9+AxsV/6Y4m2LfgVbIFAlzF2m0CGwMFCQHhM4AFCwkIBwIGFQoJCAsCBBYCAwECHgECF4AA
- CgkQ6Y4m2LfgVbJ9mwD/YpSeQ5F9gpvKFS5Bs5w1Bw7zTOfO7zJQrh9NzDbWtd0BAOSGr/i5
- zJer2pAjwambsyU0bhgHNy9IDQ7AGnidIyMHuDgEXMXabRIKKwYBBAGXVQEFAQEHQEBwYuBK
- iJPJEDtS6hbLgcDSUSbfUNA2rGp3TJ1G+7EqAwEIB4h+BBgWCAAmFiEEG/v8wt9bD9+AxsV/
- 6Y4m2LfgVbIFAlzF2m0CGwwFCQHhM4AACgkQ6Y4m2LfgVbJ2kwEAlJj1z3zRJm3mmi6N81by
- nuwAxk3qcKa67WX2/F3C4soA/iwVuPMnx5RWaoX3i2eKXVNzNwzvTFfeGKxfQBOzMocM
-Subject: Re: [PATCH] Add functionality for passing information to FreeBSD
- kernel
-Message-ID: <4b9932fb-eac9-2da4-6db8-41b9ad4901e1@metricspace.net>
-Date: Sun, 5 Apr 2020 17:20:16 -0400
-User-Agent: Mozilla/5.0 (X11; FreeBSD amd64; rv:68.0) Gecko/20100101
- Thunderbird/68.5.0
+ (envelope-from <olaf@aepfle.de>) id 1jLM25-0006lm-1W
+ for grub-devel@gnu.org; Mon, 06 Apr 2020 03:18:57 -0400
+Received: from mo6-p00-ob.smtp.rzone.de ([2a01:238:20a:202:5300::9]:13296)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <olaf@aepfle.de>) id 1jLM24-0006jk-Ce
+ for grub-devel@gnu.org; Mon, 06 Apr 2020 03:18:56 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1586157532;
+ s=strato-dkim-0002; d=aepfle.de;
+ h=References:In-Reply-To:Message-ID:Subject:Cc:To:From:Date:
+ X-RZG-CLASS-ID:X-RZG-AUTH:From:Subject:Sender;
+ bh=p06Sbj9QWJkjMxdMHanf1lGgAQI5ylrJB3Op9NytCiI=;
+ b=PMOB+4pOaQjY3EF28ulqA9eRjgutde03abnYrFsc7E4Nxo6wcXz/mkpRDd45sywDSb
+ YffhviQ5Qpq4NPrEN9SY/lVN1DJY8XLH6pifBTxagVL8ZNCn9wKZq5QtI93bdFYt4ya3
+ XHMl/shAqJd8QCdR5tBVbQwxoR+Z7nCTZeY+sKfB+49IIfUbhboqsD9o7ls7lKFzgo1q
+ cxBjXqOeAKhABKUE5t2V421ORxZJKb16tiFyVKQoGG6xAV/M2C6ZRUZnz/vSlI58pSGJ
+ oxBJucv6VSGAUVcQIi+O7aVUayjKSOjczh3LIxKgyXFR0S5oNMYblvivoeq0eS2oQV3q
+ Hl3Q==
+X-RZG-AUTH: ":P2EQZWCpfu+qG7CngxMFH1J+3q8wa/QED/SSGq+wjGiUC4AUztn93FPS2dyuYMluXQ=="
+X-RZG-CLASS-ID: mo00
+Received: from sender by smtp.strato.de (RZmta 46.2.1 DYNA|AUTH)
+ with ESMTPSA id 204e5fw367IbZz5
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate);
+ Mon, 6 Apr 2020 09:18:37 +0200 (CEST)
+Date: Mon, 6 Apr 2020 09:18:26 +0200
+From: Olaf Hering <olaf@aepfle.de>
+To: Michael Chang <mchang@suse.com>
+Cc: <grub-devel@gnu.org>, <phcoder@gmail.com>, Daniel Kiper
+ <dkiper@net-space.pl>
+Subject: Re: [PATCH] cmdline: pass kernel command line as verbatim
+Message-ID: <20200406091826.33f65f92.olaf@aepfle.de>
+In-Reply-To: <20200404053140.10296-1-mchang@suse.com>
+References: <20200404053140.10296-1-mchang@suse.com>
+X-Mailer: Claws Mail 2019.12.31 (GTK+ 2.24.32; x86_64-suse-linux-gnu)
 MIME-Version: 1.0
-In-Reply-To: <20200405211005.28385-1-eric@metricspace.net>
 Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="RELTFCIkANXO9f1nCD5m8SU57c0B5PLdV"
-X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
-X-Received-From: 108.31.38.18
+ boundary="Sig_/P+_ZO4VTJvtghQsVQfamEf3"; protocol="application/pgp-signature"
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+X-Received-From: 2a01:238:20a:202:5300::9
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -57,211 +56,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 05 Apr 2020 21:20:25 -0000
+X-List-Received-Date: Mon, 06 Apr 2020 07:18:59 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---RELTFCIkANXO9f1nCD5m8SU57c0B5PLdV
-Content-Type: multipart/mixed; boundary="BrPb80UcRFgdmx96ry2WD3VT8cPP0Gkci";
- protected-headers="v1"
-From: Eric McCorkle <eric@metricspace.net>
-To: grub-devel@gnu.org
-Message-ID: <4b9932fb-eac9-2da4-6db8-41b9ad4901e1@metricspace.net>
-Subject: Re: [PATCH] Add functionality for passing information to FreeBSD
- kernel
-References: <20200405211005.28385-1-eric@metricspace.net>
-In-Reply-To: <20200405211005.28385-1-eric@metricspace.net>
-
---BrPb80UcRFgdmx96ry2WD3VT8cPP0Gkci
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
+--Sig_/P+_ZO4VTJvtghQsVQfamEf3
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: quoted-printable
 
-A couple of things...
+Am Sat, 4 Apr 2020 13:31:40 +0800
+schrieb Michael Chang <mchang@suse.com>:
 
-First, these calls are in grub_cmd_freebsd, not grub_freebsd_boot.  They
-seem to get dropped on the floor when placed in the latter, and I'm not
-sure why.  This is going to cause some problems, because the EFI memory
-map (which is produced by exit_boot_services) needs to get written out
-as another metadata item, or else FreeBSD won't be able to use EFI
-runtime services.  From the looks of things, this is a larger
-restructuring than what I've done here.
+>  7 files changed, 229 insertions(+), 2 deletions(-)
 
-Also, the GELI keys need to get passed into the kernel via keybuf
-metadata.  I think I want to pull GELI code in from the FreeBSD loader,
-as it's structured to do that (the current implementation has some
-issues as well: it leaves key material on the stack).
+A lot of churn. It is called 'verbatim', yet it inserts extra characters in=
+ the output buffer.
 
+I'm still stunned why there is an argument about the obvious bugfix.
 
-On 4/5/20 5:10 PM, eric@metricspace.net wrote:
-> From: Eric McCorkle <eric@metricspace.net>
->=20
-> Fixes GRUB with FreeBSD to pass EFI frame buffer info into the kernel a=
-t boot.
->=20
-> ---
->  grub-core/loader/i386/bsd.c        | 81 ++++++++++++++++++++++++++++++=
+Good luck.
 
->  include/grub/i386/freebsd_linker.h |  9 ++++
->  2 files changed, 90 insertions(+)
->=20
-> diff --git a/grub-core/loader/i386/bsd.c b/grub-core/loader/i386/bsd.c
-> index eb82391db..d3dc1d27f 100644
-> --- a/grub-core/loader/i386/bsd.c
-> +++ b/grub-core/loader/i386/bsd.c
-> @@ -76,6 +76,21 @@ static grub_uint32_t openbsd_root;
->  static struct grub_relocator *relocator =3D NULL;
->  static struct grub_openbsd_ramdisk_descriptor openbsd_ramdisk;
-> =20
-> +#ifdef GRUB_MACHINE_EFI
-> +struct freebsd_efi_fb
-> +{
-> +  grub_uint64_t fb_addr;
-> +  grub_uint64_t fb_size;
-> +  grub_uint32_t fb_height;
-> +  grub_uint32_t fb_width;
-> +  grub_uint32_t fb_stride;
-> +  grub_uint32_t fb_mask_red;
-> +  grub_uint32_t fb_mask_green;
-> +  grub_uint32_t fb_mask_blue;
-> +  grub_uint32_t fb_mask_reserved;
-> +};
-> +#endif
-> +
->  struct bsd_tag
->  {
->    struct bsd_tag *next;
-> @@ -591,6 +606,63 @@ freebsd_get_zfs (void)
->    grub_free (uuid);
->  }
-> =20
-> +static grub_err_t
-> +grub_freebsd_setup_fw_handle (void)
-> +{
-> +  grub_err_t err =3D GRUB_ERR_NONE;
-> +#ifdef GRUB_MACHINE_EFI
-> +
-> +  /* Add EFI firmware handle */
-> +  err =3D grub_bsd_add_meta (FREEBSD_MODINFO_METADATA |
-> +                           FREEBSD_MODINFOMD_FW_HANDLE,
-> +                           &grub_efi_system_table,
-> +                           sizeof (grub_efi_system_table));
-> +#endif
-> +  return err;
-> +}
-> +
-> +static grub_err_t
-> +grub_freebsd_setup_video (void)
-> +{
-> +  grub_err_t err =3D GRUB_ERR_NONE;
-> +
-> +#ifdef GRUB_MACHINE_EFI
-> +
-> +  /* Add EFI frame buffer info */
-> +  struct freebsd_efi_fb efifb;
-> +  struct grub_video_mode_info mode_info;
-> +  void *framebuffer;
-> +
-> +  err =3D grub_video_get_info_and_fini (&mode_info, &framebuffer);
-> +
-> +  if (err)
-> +    return err;
-> +
-> +  efifb.fb_addr =3D (grub_addr_t) framebuffer;
-> +  efifb.fb_height =3D mode_info.height;
-> +  efifb.fb_width =3D mode_info.width;
-> +  efifb.fb_stride =3D mode_info.pitch / mode_info.bytes_per_pixel;
-> +  efifb.fb_size =3D mode_info.height * mode_info.pitch;
-> +  efifb.fb_mask_red =3D
-> +    ((1 << mode_info.red_mask_size) - 1) <<
-> +    mode_info.red_field_pos;
-> +  efifb.fb_mask_green =3D
-> +    ((1 << mode_info.green_mask_size) - 1) <<
-> +    mode_info.green_field_pos;
-> +  efifb.fb_mask_blue =3D
-> +    ((1 << mode_info.blue_mask_size) - 1) <<
-> +    mode_info.blue_field_pos;
-> +  efifb.fb_mask_reserved =3D
-> +    ((1 << mode_info.reserved_mask_size) - 1) <<
-> +    mode_info.reserved_field_pos;
-> +  err =3D grub_bsd_add_meta (FREEBSD_MODINFO_METADATA |
-> +                           FREEBSD_MODINFOMD_EFI_FB,
-> +                           &efifb, sizeof (efifb));
-> +#endif
-> +
-> +  return err;
-> +}
-> +
->  static grub_err_t
->  grub_freebsd_boot (void)
->  {
-> @@ -1563,11 +1635,20 @@ grub_cmd_freebsd (grub_extcmd_context_t ctxt, i=
-nt argc, char *argv[])
->  	  if (err)
->  	    return err;
-> =20
-> +          err =3D grub_freebsd_setup_fw_handle ();
-> +          if (err)
-> +            return err;
-> +
-> +          err =3D grub_freebsd_setup_video ();
-> +          if (err)
-> +            return err;
-> +
->  	  err =3D grub_bsd_add_meta (FREEBSD_MODINFO_METADATA |
->  				   FREEBSD_MODINFOMD_KERNEND, &data, len);
->  	  if (err)
->  	    return err;
->  	}
-> +
->        grub_bsd_get_device (&freebsd_biosdev, &unit, &slice, &part);
->        freebsd_zfsguid =3D 0;
->        if (!is_64bit)
-> diff --git a/include/grub/i386/freebsd_linker.h b/include/grub/i386/fre=
-ebsd_linker.h
-> index 3c1eb64b6..2dab21678 100644
-> --- a/include/grub/i386/freebsd_linker.h
-> +++ b/include/grub/i386/freebsd_linker.h
-> @@ -65,9 +65,18 @@
->  #define FREEBSD_MODINFOMD_HOWTO		0x0007	/* boothowto */
->  #define FREEBSD_MODINFOMD_KERNEND	0x0008	/* kernend */
->  #define FREEBSD_MODINFOMD_SHDR		0x0009	/* section header table */
-> +#define FREEBSD_MODINFOMD_CTORS_ADDR    0x000a  /* address of .ctors *=
-/
-> +#define FREEBSD_MODINFOMD_CTORS_SIZE    0x000b  /* size of .ctors */
-> +#define FREEBSD_MODINFOMD_FW_HANDLE     0x000c  /* firmware dependent =
-handle */
-> +#define FREEBSD_MODINFOMD_KEYBUF        0x000d  /* crypto key intake b=
-uffer */
->  #define FREEBSD_MODINFOMD_NOCOPY	0x8000	/* don't copy this metadata to=
- the kernel */
-> =20
->  #define FREEBSD_MODINFOMD_SMAP		0x1001
-> +#define FREEBSD_MODINFOMD_SMAP_XATTR    0x1002
-> +#define FREEBSD_MODINFOMD_DTBP          0x1003
-> +#define FREEBSD_MODINFOMD_EFI_MAP       0x1004
-> +#define FREEBSD_MODINFOMD_EFI_FB        0x1005
-> +#define FREEBSD_MODINFOMD_EFI_MODULEP   0x1006
-> =20
->  #define FREEBSD_MODINFOMD_DEPLIST	(0x4001 | FREEBSD_MODINFOMD_NOCOPY) =
- /* depends on */
-> =20
->=20
+Olaf
 
-
---BrPb80UcRFgdmx96ry2WD3VT8cPP0Gkci--
-
---RELTFCIkANXO9f1nCD5m8SU57c0B5PLdV
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
+--Sig_/P+_ZO4VTJvtghQsVQfamEf3
+Content-Type: application/pgp-signature
+Content-Description: Digitale Signatur von OpenPGP
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYIAB0WIQQb+/zC31sP34DGxX/pjibYt+BVsgUCXopLkwAKCRDpjibYt+BV
-sjOwAQCCaYAW6h7C+jbUg5OzD3ZK+djLb0GWKQkEaCAY9suVFwD/fua6GsajtpFS
-PPwt/wVI+KjIYPZN3EyfB18RCLEsBgE=
-=6adF
+iQIzBAEBCAAdFiEE97o7Um30LT3B+5b/86SN7mm1DoAFAl6K18IACgkQ86SN7mm1
+DoBpbQ/+LnvV1G4a9pIqt//+STEHv3J6UapTyDEFzg3iFZGTdGKSq+leTwxHOr1G
+EWo7ELKEqDSah/8DLYriSqjtdS0i/gFcRoDlnfZE/3DlI+0FozUwsvOk9C8leLZN
+2sNRq9z3NM2FtzcBkHsB5igWYD5uzPoOmLLwm/AkR3O/7+yWQJ781OJ9ZoqkQEP6
+41FRgm37J7psHstjm7ZpgLdoEt9c4WFLOpUCiFnYoUI2JDUg52/De//+6gWkxyBc
+a8FyuRR+akpcbmg8CJ768EDmUhcgvokrH7MZvr+HfZ+bw3d6JOW2hULetGijgf1g
+SlU+75aiX4jOJAEfnhRozHkxFrR3Pj6TKI/aQ8F/JemeXqPpEHaJmNgnVoE6iG5J
+cbDCi1yGBiG+ZqnVTwpBENd9Sc0ChMpPt2CogpabdBDAf/Cc5yRuGy/ywEGqFoB2
+84BpKF5vilQSpNcScO4pRBkWqnK/Jul9N1JUdk2c7jtTI415FTV546+Z0J7+Wzm4
+crOMNuNTuBK92rXlxGyFF8muW5QInGyt7A7Kl1JgLfRiaQYsplgSNLtiOnEnaCi+
+ZAg6Ziasi2GhG52JxVMnFQH+7Zkciln2e+cZPc7rhZ0M+m/vhiDvYDnFXZm9k6fD
+9Mjo2Un0F5T6/WDgXn0W9He624dgRDVZw0CoBun0GqIW0W8RynE=
+=95n3
 -----END PGP SIGNATURE-----
 
---RELTFCIkANXO9f1nCD5m8SU57c0B5PLdV--
+--Sig_/P+_ZO4VTJvtghQsVQfamEf3--
 
