@@ -1,100 +1,83 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jLNZO-0006Fv-Hc
-	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2020 04:57:26 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38444)
+	id 1jLO77-000367-Ea
+	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2020 05:32:17 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42896)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <MChang@suse.com>) id 1jLNZL-0006Dc-JD
- for grub-devel@gnu.org; Mon, 06 Apr 2020 04:57:24 -0400
+ (envelope-from <javierm@redhat.com>) id 1jLO73-00035k-5T
+ for grub-devel@gnu.org; Mon, 06 Apr 2020 05:32:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1jLNZJ-0003qR-Bt
- for grub-devel@gnu.org; Mon, 06 Apr 2020 04:57:22 -0400
-Received: from m9a0013g.houston.softwaregrp.com ([15.124.64.91]:36331)
- by eggs.gnu.org with esmtp (Exim 4.71)
- (envelope-from <MChang@suse.com>) id 1jLNZJ-0003k9-4D
- for grub-devel@gnu.org; Mon, 06 Apr 2020 04:57:21 -0400
-Received: FROM m9a0013g.houston.softwaregrp.com (15.121.0.191) BY
- m9a0013g.houston.softwaregrp.com WITH ESMTP; 
- Mon,  6 Apr 2020 08:56:10 +0000
-Received: from M9W0068.microfocus.com (2002:f79:bf::f79:bf) by
- M9W0068.microfocus.com (2002:f79:bf::f79:bf) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10; Mon, 6 Apr 2020 08:56:10 +0000
-Received: from NAM10-MW2-obe.outbound.protection.outlook.com (15.124.72.11) by
- M9W0068.microfocus.com (15.121.0.191) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10 via Frontend Transport; Mon, 6 Apr 2020 08:56:10 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=mdNexJaVe8eCxd4mn4nQfUn0MXmSzynUlmRhvC2U1kD55SiUwUzEVTKDzBdm57dE/ZUp0818O4nFHx/2jeYhG1PG1Fy8NVU3AP7Jh7Bd2XMnszBL6pDFFphVx0TZMam2sJeZRJt3+2uk1gEg2Gnwr0w/IAFjuwq6gLsVsykBV4rFuXmALOIlxwuIEkgGOaPjMdL8UgCokpihXYbQ8mUS21xSDCVla+mGgQIbKNeWfNBIinPkfRvPH71KX1eyAPzFFB97KQ4khmqlkUQrL9IVW7k3Of4GXuFtTh4/lQ3BqYcG8H55O8lK9MeyPXXgKO2SMKyQabnrUkSzSugaz+9CBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/zSZKGzo1ESWpKvW7tnwBLjZ/kxuTN44m0Z8TDDDbpQ=;
- b=bhqZRxUMSq6GfaTnZO5xjOYvvCahPHK9H1aDaff7fiIdlm9uPOznd3puSAO0I5I+pOjFfoSFBLZrxEvA0IfEUmJPk/7eMtaXgE/glf8nNDfNj+MesYlG/eZFojTI8w58yDcvbpERSI9w/T8LFXoz8NwZZ3B96KQUUW5q8NMvhIk36EoZ4e+gUG1+hwRZU0ud5yJQ/gipEmguVJKPojq/MRM5+o9w2jAFGpTkW8ZZ9KfkZkd3mvbSQJxXAv+2y09Z5pe1thdfbqagRMDgsP1XooTQeCeDkPsIG8+7GsPTsXHuN1I1N0NHwimMEcDAZV3oHUSAbftqrl2hszONXyU/eg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Authentication-Results: spf=none (sender IP is )
- smtp.mailfrom=MChang@suse.com; 
-Received: from BY5PR18MB3140.namprd18.prod.outlook.com (2603:10b6:a03:1a1::17)
- by BY5PR18MB3282.namprd18.prod.outlook.com (2603:10b6:a03:1ac::15)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.2878.15; Mon, 6 Apr
- 2020 08:56:09 +0000
-Received: from BY5PR18MB3140.namprd18.prod.outlook.com
- ([fe80::a404:f256:fbe8:c2d]) by BY5PR18MB3140.namprd18.prod.outlook.com
- ([fe80::a404:f256:fbe8:c2d%4]) with mapi id 15.20.2878.018; Mon, 6 Apr 2020
- 08:56:09 +0000
-Date: Mon, 6 Apr 2020 16:55:52 +0800
-From: Michael Chang <mchang@suse.com>
-To: Olaf Hering <olaf@aepfle.de>
-CC: <grub-devel@gnu.org>, <phcoder@gmail.com>, Daniel Kiper
- <dkiper@net-space.pl>
-Subject: Re: [PATCH] cmdline: pass kernel command line as verbatim
-Message-ID: <20200406085552.GA3819@mercury>
-References: <20200404053140.10296-1-mchang@suse.com>
- <20200406091826.33f65f92.olaf@aepfle.de>
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <20200406091826.33f65f92.olaf@aepfle.de>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-ClientProxiedBy: DM6PR12CA0033.namprd12.prod.outlook.com
- (2603:10b6:5:1c0::46) To BY5PR18MB3140.namprd18.prod.outlook.com
- (2603:10b6:a03:1a1::17)
+ (envelope-from <javierm@redhat.com>) id 1jLO70-0004wo-Dj
+ for grub-devel@gnu.org; Mon, 06 Apr 2020 05:32:12 -0400
+Received: from us-smtp-delivery-1.mimecast.com ([205.139.110.120]:32361
+ helo=us-smtp-1.mimecast.com)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jLO6z-0004vF-V7
+ for grub-devel@gnu.org; Mon, 06 Apr 2020 05:32:10 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1586165527;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=k3hBqKeKK2GyIrYpUEXZjdLWDXEPgyV59Tf8smyPZUA=;
+ b=C/bPmm6J81Za8U+tFikOHKEeDv8hwjbaWVBY7SRg4cobIWfaj0eli/iX4RyZR649YePccf
+ CNjJ2dlBtRmh07VszuDkrOVtXmrIlLt+gL9JU9jvqEJmHmqKsOVU8Wd1GWQmBde7zUlFZY
+ YmSdu+53N2odXSC4a2DZWMBwdN6J9F4=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-62-RKuUQHTyMuCxs2PQdtcFZw-1; Mon, 06 Apr 2020 05:32:04 -0400
+X-MC-Unique: RKuUQHTyMuCxs2PQdtcFZw-1
+Received: by mail-wm1-f69.google.com with SMTP id l13so4690089wme.7
+ for <grub-devel@gnu.org>; Mon, 06 Apr 2020 02:32:03 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=k3hBqKeKK2GyIrYpUEXZjdLWDXEPgyV59Tf8smyPZUA=;
+ b=kRAFLqf59LzxvpUB7JFTGRoN/pC3VpcbLgT6Gxfkdz7WfHqyIYQUPCjsA4yHfbVm7F
+ AieBxkCxJIAsjBDnMMyU88/63hKtfME7rXa4bCM9qvkrOz+U9hSe4xpjedNSkyHJJLB/
+ Too/C5853cEF3EdiI5DRy8Nl1fsj9T8AKbGeKkNunqymTWZ0fTn7m5pb+BtsrR8j5e1v
+ xUWNJc7HdiHBwVoZJkLGx4UDHvcwxvwPcR3F+ByCtOuQyZqbDvU1mbnrdRjUWVlHN059
+ a3hGWtpSrbUXovYs6tmS1NGJXQkWwto5Zsc0wNhsZcs38u/g9Pn4Rn8di4FwkwTgHgcZ
+ SbYw==
+X-Gm-Message-State: AGi0PuZI886P2+3ved60VzJdLKqlMfvoydoYpOT2YyY+KquXsl1Nkn7J
+ 7L7MN3aRsIhoAz1oHG1Z70TGwSEPF/JxAkaYHBgc5gVkk6fsr04FuCZ4m0nt4h8VvwDNHAPzqD4
+ 3sxhc0mThPk8=
+X-Received: by 2002:a05:600c:2046:: with SMTP id
+ p6mr8681990wmg.177.1586165522940; 
+ Mon, 06 Apr 2020 02:32:02 -0700 (PDT)
+X-Google-Smtp-Source: APiQypJ4jjvpnjhV4eEZaAsgHv8J7BMu80eiRiNsfWJ1vbN/isQT/8hkfYAemE8YXr+or1rvrQNTqw==
+X-Received: by 2002:a05:600c:2046:: with SMTP id
+ p6mr8681970wmg.177.1586165522692; 
+ Mon, 06 Apr 2020 02:32:02 -0700 (PDT)
+Received: from ?IPv6:2a01:c50f:ab80:6700:527f:85b3:5615:ff0b?
+ ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
+ by smtp.gmail.com with ESMTPSA id 91sm20070930wrf.79.2020.04.06.02.32.01
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 06 Apr 2020 02:32:02 -0700 (PDT)
+Subject: Re: [PATCH 01/10] i386: Make pmtimer tsc calibration not take 51
+ seconds to fail
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <dkiper@net-space.pl>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, Peter Jones <pjones@redhat.com>
+References: <20200313190642.822157-1-javierm@redhat.com>
+ <20200313190642.822157-2-javierm@redhat.com>
+ <20200403164018.anx6lb2coqiieoem@tomti.i.net-space.pl>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <32cb54f9-a0b9-9c77-46c0-92807cdcd32b@redhat.com>
+Date: Mon, 6 Apr 2020 11:32:01 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.6.0
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from mercury (36.226.140.14) by
- DM6PR12CA0033.namprd12.prod.outlook.com (2603:10b6:5:1c0::46) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2878.15 via Frontend Transport; Mon, 6 Apr 2020 08:56:07 +0000
-X-Originating-IP: [36.226.140.14]
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 0d94e5ce-8c3e-4813-2a24-08d7da085959
-X-MS-TrafficTypeDiagnostic: BY5PR18MB3282:
-X-Microsoft-Antispam-PRVS: <BY5PR18MB328251650242B4B12BA19698ABC20@BY5PR18MB3282.namprd18.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:10000;
-X-Forefront-PRVS: 0365C0E14B
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BY5PR18MB3140.namprd18.prod.outlook.com; PTR:; CAT:NONE;
- SFTY:;
- SFS:(10019020)(4636009)(39860400002)(136003)(366004)(396003)(346002)(376002)(52116002)(8936002)(478600001)(86362001)(956004)(5660300002)(33716001)(66476007)(2906002)(66946007)(6916009)(4744005)(316002)(66556008)(9576002)(81166006)(6666004)(6496006)(186003)(26005)(16526019)(1076003)(9686003)(55016002)(4326008)(81156014)(8676002)(33656002);
- DIR:OUT; SFP:1102; 
-Received-SPF: None (protection.outlook.com: suse.com does not designate
- permitted sender hosts)
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: gUJaD37H5Q1A62SQGcIt47hVyzbl9lnU24E+leJdRef8CNX1qGYSl5qHnOINLb8w/L0+TBOP3Lt4plJIhV/1ijcApbqZ+K1gXmshRppw663rW52gA8AbWn2gc7+08NqhSOzK2TVa30+beCVkRRAaBnVe8PolutCBum1aKgXNOzOTnztaABTBtG4xRi+cmKjg/xLVIyHAgmSTjvvzv/kpsLaeRbESXeKK1eWwrVN+Ha4RGNja0iiV3HYpIKXTfqGzzCr5AIZ0EAG80aBDY35gdhDxPRmQGJts71wxfZIM4150WMxnQHpUxWHeAFahVJQ6pAUjRNleO5YIe4/f32DAqQVdCzgwLFYBTyKYq+7XlyioUJ06zVAzdLRbsrfNAN7m3bgVER86hhhxfglS6Mgbd89vN0qyKvTqJh9MdHvb3TfLWaegK6WQLhMjCUA/P8uJ
-X-MS-Exchange-AntiSpam-MessageData: K+S6Eua2TwidfhqFGRL9gifFiD9dkD8DNU+eIyVjbIJeEDehiewY/w0R6lpyvuLLqs7Yqh8JAKzpmm2HArsxDiMgv7ccc/u+IzJq59wUyH/eYy1uQhj7bCHaJpt/FaDZoFvyVJAjtMOa8NsDswgm0w==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0d94e5ce-8c3e-4813-2a24-08d7da085959
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Apr 2020 08:56:09.2122 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 856b813c-16e5-49a5-85ec-6f081e13b527
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cMxShRfPaNNmKE7RqRRfpsLlpBAtqc1ql0MwdutKKwwrY9KQqXJ0RPKi+kgxX9Lc
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR18MB3282
-X-OriginatorOrg: suse.com
+In-Reply-To: <20200403164018.anx6lb2coqiieoem@tomti.i.net-space.pl>
+Content-Language: en-US
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 15.124.64.91
+X-Received-From: 205.139.110.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -106,34 +89,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 06 Apr 2020 08:57:24 -0000
+X-List-Received-Date: Mon, 06 Apr 2020 09:32:17 -0000
 
-On Mon, Apr 06, 2020 at 09:18:26AM +0200, Olaf Hering wrote:
-> Am Sat, 4 Apr 2020 13:31:40 +0800
-> schrieb Michael Chang <mchang@suse.com>:
+Hello Daniel,
+
+On 4/3/20 6:40 PM, Daniel Kiper wrote:
+
+[snip]
+
+>>
+>> I've also tested this outcome on a real Intel Xeon E3-1275v3 on an Intel
+>> Server Board S1200V3RPS using the SDV.RP.B8 "Release" build here:
+>> https://firmware.intel.com/sites/default/files/UEFIDevKit_S1200RP_vB8.zip
+>>
+>> Signed-off-by: Peter Jones <pjones@redhat.com>
+>> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 > 
-> >  7 files changed, 229 insertions(+), 2 deletions(-)
-> 
-> A lot of churn. It is called 'verbatim', yet it inserts extra characters in the output buffer.
+> It seems to me that this is very similar or even the same patch to
+>   https://lists.gnu.org/archive/html/grub-devel/2018-02/msg00067.html
+>
 
-What verbatim means when people read that from the manual is really not
-up to me. Here my attempt was merely to fix problem as you did but
-mostly reflecting my own point of view. Afterall the table provided in
-the description can easily be used as reason to turn down the patch if
-it really not making sense on the premise that we have agreed on a real
-fix would be looking like, be it yours, mine or anyone else's proposal.
+Yes. Since we have been carrying our patches for a long time, before
+posting any patch I search in the mailing list if it was previously
+proposed and try to address any issues that were pointed out there.
 
-> I'm still stunned why there is an argument about the obvious bugfix.
-
-It is absolutely bugfix, however any prospective impact on grub.cfg that
-a bugfix would introduce is always a thing for upstream to adopt it.
-
-Thanks,
-Michael
+In the future I'll explicit mention this and refer to the old thread
+if that's the case.
  
-> Good luck.
-> 
-> Olaf
+> If yes I had some comments which were never resolved:
+>   https://lists.gnu.org/archive/html/grub-devel/2018-02/msg00078.html
+>
+> If you take my comments into account I am happy to get it into 2.06.
+>
 
+I think that addressed most of them. I noticed now that I forgot to add
+some comments that you asked to explain why some values were chosen. I
+don't know the answer so I'll ask Peter about it and post a new version.
+ 
+> Daniel
+> 
+Best regards,
+-- 
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
 
 
