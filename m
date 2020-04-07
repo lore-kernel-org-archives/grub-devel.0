@@ -1,80 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jLli9-0004Mb-Ci
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 06:44:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45902)
+	id 1jLlq1-00060L-WA
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 06:52:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46739)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <daniel.kiper@oracle.com>) id 1jLli6-0004Ls-5t
- for grub-devel@gnu.org; Tue, 07 Apr 2020 06:44:03 -0400
+ (envelope-from <leif@nuviainc.com>) id 1jLlpz-000607-8p
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 06:52:12 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <daniel.kiper@oracle.com>) id 1jLli2-0007C7-QL
- for grub-devel@gnu.org; Tue, 07 Apr 2020 06:44:01 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:40908)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <daniel.kiper@oracle.com>)
- id 1jLli2-0007AN-HB
- for grub-devel@gnu.org; Tue, 07 Apr 2020 06:43:58 -0400
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
- by userp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 037Ae0qU070522;
- Tue, 7 Apr 2020 10:43:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : mime-version : content-type :
- in-reply-to; s=corp-2020-01-29;
- bh=caU2pZIHul+c56B83S8JdYdKR7XgErpSwblSpnNO5T0=;
- b=V2K9t5ezEQjyNV9GQ4MZH4SGY5F8H7r7YnmqIqkisi20nlp01Ag45bu3RLH/4fIRpaX8
- UvJZAPZjSN6N5qMfcMIuKg+E9MH7B6VkE2ETLgQiO4Qe+GeVMW+nl7UwZYTst7ZZIFkq
- krYpEG8ShI1sePLRQJwPe1pvhZ70co52WFZvQtpRo5b7GJslzl0aMon5et/w9CNWXOxO
- p9dchlPorF52TCO35ndVGkbTIEaAqFoJuN+LYYT2Oi6fL2Qc2yRklapdPnZkrwf1fJGz
- 65MakTOK0Ku54Opot/exMID8ZXuv/d9Ve1NifasSKYFmviKIQxxbwu9pFpwIB1nfkLsX Og== 
-Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
- by userp2130.oracle.com with ESMTP id 308ffda2td-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 07 Apr 2020 10:43:36 +0000
-Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
- by userp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 037AccG0196020;
- Tue, 7 Apr 2020 10:41:36 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
- by userp3020.oracle.com with ESMTP id 30839swnu0-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 07 Apr 2020 10:41:36 +0000
-Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
- by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 037AfPll012189;
- Tue, 7 Apr 2020 10:41:25 GMT
-Received: from tomti.i.net-space.pl (/10.175.168.176)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Tue, 07 Apr 2020 03:41:25 -0700
-Date: Tue, 7 Apr 2020 12:41:20 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Javier Martinez Canillas <javierm@redhat.com>
+ (envelope-from <leif@nuviainc.com>) id 1jLlpy-0004Tx-3f
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 06:52:11 -0400
+Received: from mail-wm1-x341.google.com ([2a00:1450:4864:20::341]:39579)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <leif@nuviainc.com>) id 1jLlpx-0004TD-Oe
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 06:52:10 -0400
+Received: by mail-wm1-x341.google.com with SMTP id y20so1313940wma.4
+ for <grub-devel@gnu.org>; Tue, 07 Apr 2020 03:52:09 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=nuviainc-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:references:mime-version
+ :content-disposition:in-reply-to:user-agent;
+ bh=mxJHmINekUqUtWlLhhqX592oCb2BvFOby+Q8WCjSvfI=;
+ b=kKL3pbwkUKpv1AERI2aSHTwWysxMr3A/ubJFXgRsccOO7yYNnYhK2lr6U5p0OdNcK/
+ 4vVk3/MTJv5jsdf5DQpxSin2Vw+EGWqBFfZwRdzBWynvcAFGaPycFrrdmOu7X8GvseBA
+ y4GvqJ1a12csxwa1GFsIz/N+PCqi8jsF3mft9g20QpaIjsDNDHefUaUMopaOOrCuSX2J
+ X2pQ2EFdztL9vS05YmAlfo72w8Apu1UUJWLNCrd/x9fv4HeBbk9QIDi17EfiiCfscgGR
+ niyzU3j/Gmx/wFPNfA/2KXVbq9iO2ODqbir6/+W9vJrVtm9XCMCGV3XXjomaxrhzkYa+
+ H4Ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+ :mime-version:content-disposition:in-reply-to:user-agent;
+ bh=mxJHmINekUqUtWlLhhqX592oCb2BvFOby+Q8WCjSvfI=;
+ b=t+1r6o15GTCtcEkQSUF6n5Zy9mDpM/0ZYYijSMvjzgbDTvskbitzW+Bi59SDGHOEN3
+ 1qEEqyF8kkNbL4XdPY/hhUg7ujKCB8/xH9TwCHUp/iUeTFi49knGq8Z1mkKH8UA7dioj
+ dhjBVsMuUt3lLhfFhIAeKD+QI1ramDvdIj9fXOY6NfZW71AmhcxphbbZWqOsBpVlf97U
+ nPEkPtR3STsyKoK+bKvZ1QY4hb3vV75g0SIn1+kUADWl8+x5L1jBwpBZlmQvn6oyJmci
+ fxx7/iGqQ4rOXTZo/w1/YbkGIldBncCyOgXYK9pu/zv7OL4HjN3bQwj0JHaEr6GPwMpV
+ GKcg==
+X-Gm-Message-State: AGi0Pubu71gTQ9rMF/D+XDRiphTOmDnPjDxNM2Sx8LJiBNsDXiMCe/Ey
+ 7adR+ewmqnFl99Gt9IDdtpp7wg==
+X-Google-Smtp-Source: APiQypJ1n5Kc+2fYoldIg14pRegz8AToOGGjGVxr/vSNKgRP/omMiTBNP0PWAZ3dr9+PfvFTGgJDfQ==
+X-Received: by 2002:a1c:2e4e:: with SMTP id u75mr1741662wmu.2.1586256728229;
+ Tue, 07 Apr 2020 03:52:08 -0700 (PDT)
+Received: from vanye ([2001:470:1f09:12f0:b26e:bfff:fea9:f1b8])
+ by smtp.gmail.com with ESMTPSA id c85sm1828152wmd.48.2020.04.07.03.52.07
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 07 Apr 2020 03:52:07 -0700 (PDT)
+Date: Tue, 7 Apr 2020 11:52:05 +0100
+From: Leif Lindholm <leif@nuviainc.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
 Cc: grub-devel@gnu.org, eschwartz@archlinux.org, floppym@gentoo.org,
- leif@nuviainc.com, olaf@aepfle.de, phcoder@gmail.com, pjones@redhat.com
+ javierm@redhat.com, olaf@aepfle.de, phcoder@gmail.com, pjones@redhat.com
 Subject: Re: [PATCH v2 2/4] configure: Enforce gnu99 C language standard
-Message-ID: <20200407104120.ky53dwbi2b3gvbtb@tomti.i.net-space.pl>
+Message-ID: <20200407105205.GL14075@vanye>
 References: <20200403124503.12779-1-daniel.kiper@oracle.com>
  <20200403124503.12779-3-daniel.kiper@oracle.com>
- <0d9659d3-dc03-9f50-8bd6-c62afe0848b2@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <0d9659d3-dc03-9f50-8bd6-c62afe0848b2@redhat.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9583
- signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
- spamscore=0 malwarescore=0
- mlxscore=0 mlxlogscore=999 bulkscore=0 suspectscore=0 adultscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2003020000
- definitions=main-2004070091
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9583
- signatures=668685
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
- priorityscore=1501
- impostorscore=0 malwarescore=0 mlxlogscore=999 lowpriorityscore=0
- clxscore=1015 phishscore=0 mlxscore=0 bulkscore=0 adultscore=0 spamscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2003020000
- definitions=main-2004070091
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 3.x [generic] [fuzzy]
-X-Received-From: 156.151.31.86
+In-Reply-To: <20200403124503.12779-3-daniel.kiper@oracle.com>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2a00:1450:4864:20::341
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -86,64 +73,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Apr 2020 10:44:03 -0000
+X-List-Received-Date: Tue, 07 Apr 2020 10:52:12 -0000
 
-On Tue, Apr 07, 2020 at 11:38:16AM +0200, Javier Martinez Canillas wrote:
-> On 4/3/20 2:45 PM, Daniel Kiper wrote:
-> > Commit d5a32255d (misc: Make grub_strtol() "end" pointers have safer
-> > const qualifiers) introduced "restrict" keyword into some functions
-> > definitions. This keyword was introduced in C99 standard. However, some
-> > compilers by default may use C89 or something different. This behavior
-> > leads to the breakage during builds when c89 or gnu89 is in force. So,
-> > let's enforce gnu99 C language standard for all compilers. This way
-> > a bit random build issue will be fixed and the GRUB source will be
-> > build consistently regardless of type and version of the compiler.
-> >
-> > It was decided to use gnu99 C language standard because it fixes the
-> > issue mentioned above and also provides some useful extensions which are
-> > used here and there in the GRUB source. Potentially we can use gnu11 too.
-> > However, this may reduce pool of older compilers which can be used to
-> > build the GRUB. So, let's live with gnu99 until we do not discover that
-> > we strongly require a feature from newer C standard.
-> >
-> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> > ---
-> > v2 - suggestions/fixes:
-> >    - unconditionally enforce gnu99 C language standard
-> >      (suggested by Leif Lindholm).
-> > ---
-> >  configure.ac | 4 ++++
-> >  1 file changed, 4 insertions(+)
-> >
-> > diff --git a/configure.ac b/configure.ac
-> > index b2576b013..fc74ee800 100644
-> > --- a/configure.ac
-> > +++ b/configure.ac
-> > @@ -80,6 +80,10 @@ if test "x$TARGET_CFLAGS" = x; then
-> >    TARGET_CFLAGS=-Os
-> >  fi
-> >
->
-> I would add a comment here explaining why gnu99 is enforced.
+On Fri, Apr 03, 2020 at 14:45:01 +0200, Daniel Kiper wrote:
+> Commit d5a32255d (misc: Make grub_strtol() "end" pointers have safer
+> const qualifiers) introduced "restrict" keyword into some functions
+> definitions. This keyword was introduced in C99 standard. However, some
+> compilers by default may use C89 or something different. This behavior
+> leads to the breakage during builds when c89 or gnu89 is in force. So,
+> let's enforce gnu99 C language standard for all compilers. This way
+> a bit random build issue will be fixed and the GRUB source will be
+> build consistently regardless of type and version of the compiler.
+> 
+> It was decided to use gnu99 C language standard because it fixes the
+> issue mentioned above and also provides some useful extensions which are
+> used here and there in the GRUB source. Potentially we can use gnu11 too.
+> However, this may reduce pool of older compilers which can be used to
+> build the GRUB. So, let's live with gnu99 until we do not discover that
 
-I am not convinced that we should repeat here what is said in the commit
-message...
+Drop "do not"?
 
-> > +BUILD_CFLAGS="-std=gnu99 $BUILD_CFLAGS"
-> > +HOST_CFLAGS="-std=gnu99 $HOST_CFLAGS"
-> > +TARGET_CFLAGS="-std=gnu99 $TARGET_CFLAGS"
-> > +
->
-> Do you want to allow distros to override the -std option or do you want to
-> always force to use gnu99? If the latter then I think instead it should be:
->
-> BUILD_CFLAGS="$BUILD_CFLAGS -std=gnu99"
-> HOST_CFLAGS="$HOST_CFLAGS -std=gnu99"
-> TARGET_CFLAGS="$TARGET_CFLAGS -std=gnu99"
+> we strongly require a feature from newer C standard.
+> 
+> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> ---
+> v2 - suggestions/fixes:
+>    - unconditionally enforce gnu99 C language standard
+>      (suggested by Leif Lindholm).
+> ---
+>  configure.ac | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> diff --git a/configure.ac b/configure.ac
+> index b2576b013..fc74ee800 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -80,6 +80,10 @@ if test "x$TARGET_CFLAGS" = x; then
+>    TARGET_CFLAGS=-Os
+>  fi
+>  
+> +BUILD_CFLAGS="-std=gnu99 $BUILD_CFLAGS"
+> +HOST_CFLAGS="-std=gnu99 $HOST_CFLAGS"
+> +TARGET_CFLAGS="-std=gnu99 $TARGET_CFLAGS"
 
-I want to allow everybody to override the defaults. In general I think
-that we should not impose any artificial limits. If user wants to shoot in
-his/her foot he/she should be allowed to do that... In most cases...
+Agree with Javier that it would be helpful to explain reason for
+enforcing gnu99 in a comment.
 
-Daniel
+"// Enable support for 'restrict' keyword"
+Would be enough.
+
+/
+    Leif
+
+> +
+>  # Default HOST_CPPFLAGS
+>  HOST_CPPFLAGS="$HOST_CPPFLAGS -Wall -W"
+>  HOST_CPPFLAGS="$HOST_CPPFLAGS -DGRUB_UTIL=1"
+> -- 
+> 2.11.0
+> 
 
