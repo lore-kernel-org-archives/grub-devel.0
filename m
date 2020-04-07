@@ -1,42 +1,77 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jLhla-0002Re-4g
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 02:31:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35340)
+	id 1jLk9R-0007a7-53
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 05:04:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55298)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <zide.chen@intel.com>) id 1jLhlV-0002Ok-Rl
- for grub-devel@gnu.org; Tue, 07 Apr 2020 02:31:19 -0400
+ (envelope-from <javierm@redhat.com>) id 1jLk9P-0007Yj-7i
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 05:04:08 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <zide.chen@intel.com>) id 1jLhlT-0004K1-FH
- for grub-devel@gnu.org; Tue, 07 Apr 2020 02:31:16 -0400
-Received: from mga04.intel.com ([192.55.52.120]:43968)
+ (envelope-from <javierm@redhat.com>) id 1jLk9N-0005b3-U6
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 05:04:07 -0400
+Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:57363
+ helo=us-smtp-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <zide.chen@intel.com>) id 1jLhlT-0004GF-5M
- for grub-devel@gnu.org; Tue, 07 Apr 2020 02:31:15 -0400
-IronPort-SDR: Y1WpO/Ro0WzUzwlDAbjr393oM/PHfp4hhx0uO1fTXBpUVO/oG5mWFpWi7e9LpeC32jLnw0Uvnj
- ZJdfGRrE77Ag==
-X-Amp-Result: SKIPPED(no attachment in message)
-X-Amp-File-Uploaded: False
-Received: from fmsmga006.fm.intel.com ([10.253.24.20])
- by fmsmga104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 06 Apr 2020 23:31:11 -0700
-IronPort-SDR: KUyLGlDwF40WaurcpRhdMzD9lm/Z/WMHvwq42SxDvU+DHr3iogmzFaWoMcabAIpccXtZRKempv
- uQQvlZhr1D5Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="5.72,353,1580803200"; d="scan'208";a="452333324"
-Received: from tenghu-mobl.amr.corp.intel.com (HELO
- zedchen-MOBL.amr.corp.intel.com) ([10.212.186.187])
- by fmsmga006.fm.intel.com with ESMTP; 06 Apr 2020 23:31:11 -0700
-From: Zide Chen <zide.chen@intel.com>
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jLk9N-0005YT-Qc
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 05:04:05 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1586250245;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=qp3GUmunqVVU+R9llp4js8oQfuE63heyU5fJxgE3XNM=;
+ b=VJ2zXRrDFgq52JZt6HPyd2hYHdUvbAVnQZzI0xQPf6EwpCedDYgpRw341B9t0jfrTvon1r
+ SZjmpBPvSQq0ikTAJflGAsnInLqK28jlXh1s4lzGKTQGDKbMT9ErdP/rLgsFWXA5w+zchP
+ EfHOTtEnTLGOQ8ZuxbRJUUgruRsuXAA=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-159-kry3slR0O8qN5njeqM6GPQ-1; Tue, 07 Apr 2020 05:04:03 -0400
+X-MC-Unique: kry3slR0O8qN5njeqM6GPQ-1
+Received: by mail-wm1-f69.google.com with SMTP id y1so330140wmj.3
+ for <grub-devel@gnu.org>; Tue, 07 Apr 2020 02:04:03 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=/GHCeWzQU7IK8vdLtnEjbIv5liweuEtFCNi3KVQlYrg=;
+ b=mpJyeBLVczgKFj6g1ihKbyK1gpQE/FVCR4tfpOGm2n5uoCdPM3I7WndZ7vaht275a5
+ 7fwpgGGeINgmuM0h0yI/IaD5e/1Iclk0BNlywNR3W7F9SmlXXqSN7ohPxfF1QX5VY21q
+ n7D/3M3n6OLXpl3o+/Wp2cgpZZ3ijDI5zyCgRPbTlGQkhhN53Z046F6roeHQNZ4nFKFe
+ mXbbA30QMhKg1lYgawiovK90aFS+1i7p/Qxj9RgsWyCBnu+LNhTd+l9ukr8Q1l32CI8s
+ viua1YU6vJ6ljMN7tLjCkFWlUm6J/InEL6G3v13KHlqk1Q7b2/mG0Y+Y+D0QlpYoyE9X
+ MayA==
+X-Gm-Message-State: AGi0Pubm3L4tb5uKZ7wXiJA0SNIJAFDx7Dcz11YH6lmjPtVorszz6fyk
+ gaLxVV9B/wO+c0Y4QRK3bdZDgnIJM4nHWW9MfaMjMTB/xU/L1E4pO30waKBBsKIZX/NhQpVKHSo
+ dUOOWC/zbhUg=
+X-Received: by 2002:a5d:474b:: with SMTP id o11mr1536198wrs.4.1586250241991;
+ Tue, 07 Apr 2020 02:04:01 -0700 (PDT)
+X-Google-Smtp-Source: APiQypKAq5HL8zT5dKXUJJ+kUkgX7iKl7Xffc7iEYHSuqcYqW4YTj9qKeBiTRJSoYsoZKCBBf5tnHw==
+X-Received: by 2002:a5d:474b:: with SMTP id o11mr1536180wrs.4.1586250241814;
+ Tue, 07 Apr 2020 02:04:01 -0700 (PDT)
+Received: from minerva.home ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
+ by smtp.gmail.com with ESMTPSA id o13sm7805444wrm.74.2020.04.07.02.04.00
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 07 Apr 2020 02:04:01 -0700 (PDT)
+From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
-Cc: Zide Chen <zide.chen@intel.com>
-Subject: [PATCH V3] multiboot2: Implement quirk-modules-after-kernel
-Date: Mon,  6 Apr 2020 23:30:51 -0700
-Message-Id: <20200407063051.149-1-zide.chen@intel.com>
-X-Mailer: git-send-email 2.26.0
+Cc: Hans de Goede <hdegoede@redhat.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Subject: [PATCH v2 2/6] kern/term: Make grub_getkeystatus helper function
+ available everywhere
+Date: Tue,  7 Apr 2020 11:03:47 +0200
+Message-Id: <20200407090351.50921-3-javierm@redhat.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20200407090351.50921-1-javierm@redhat.com>
+References: <20200407090351.50921-1-javierm@redhat.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
-X-Received-From: 192.55.52.120
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 207.211.31.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -48,207 +83,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Apr 2020 06:31:19 -0000
+X-List-Received-Date: Tue, 07 Apr 2020 09:04:08 -0000
 
-In contrast to Mulitboot, in Mulitboot2, there is currently no way to
-control where to load the modules to. This could be a problem, e.g., the
-OS loaded by Multiboot2 needs to reserve low address for some particular
-purposes and not for loading modules.
+From: Hans de Goede <hdegoede@redhat.com>
 
-This patch implements the quirk quirk-modules-after-kernel to load modules
-to address after the kernel for Multiboot2 by reusing the implementation
-for Multiboot:
+Move grub_getkeystatushelper function from grub-core/commands/keystatus.c
+to grub-core/kern/term.c and export it so that it can be used outside of
+the keystatus command code too.
 
-- remove "ifndef GRUB_USE_MULTIBOOT2" that is handling this quirk.
-- define separate variables for both Multiboot and Multiboot2, e.g.,
-  grub_multiboot_quirks, highest_load, etc.
-- in grub_multiboot2_load(): calculate the highest load address of raw
-  image and assign it to grub_multiboot2_highest_load.
-- the existing code in multiboot_elfxx.c is able to calculate the
-  highest_load for Mutiboot2 already.
+There's no logic change in this patch. The function definition is moved so
+it can be called from grub-core/kern/term.c in a subsequent patch. It will
+be used to determine if a SHIFT key has was held down and use that also to
+interrupt the countdown, without the need to press a key at the right time.
 
-Tested on KBL NUC loading ACRN Hypervisor.
-
-v3: update commit messages
-
-Signed-off-by: Zide Chen <zide.chen@intel.com>
+Signed-off-by: Hans de Goede <hdegoede@redhat.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
- grub-core/loader/i386/multiboot_mbi.c |  1 -
- grub-core/loader/multiboot.c          | 23 ++++++++++++-----------
- grub-core/loader/multiboot_elfxx.c    |  7 ++++---
- grub-core/loader/multiboot_mbi2.c     |  2 ++
- include/grub/multiboot.h              |  1 +
- include/grub/multiboot2.h             |  8 ++++++++
- 6 files changed, 27 insertions(+), 15 deletions(-)
 
-diff --git a/grub-core/loader/i386/multiboot_mbi.c b/grub-core/loader/i386/multiboot_mbi.c
-index ad3cc292fd18..18aaac847011 100644
---- a/grub-core/loader/i386/multiboot_mbi.c
-+++ b/grub-core/loader/i386/multiboot_mbi.c
-@@ -63,7 +63,6 @@ static int bootdev_set;
- static grub_size_t elf_sec_num, elf_sec_entsize;
- static unsigned elf_sec_shstrndx;
- static void *elf_sections;
--grub_multiboot_quirks_t grub_multiboot_quirks;
- 
+Changes in v2:
+- Also mention in commit message that logic is unchanged after patch #2.
+- Explain why the helper function needs to be available for other modules.
+- Move patch #2 earlier in the patch-set since is a proparatory change.
+
+ grub-core/commands/keystatus.c | 18 ------------------
+ grub-core/kern/term.c          | 18 ++++++++++++++++++
+ include/grub/term.h            |  1 +
+ 3 files changed, 19 insertions(+), 18 deletions(-)
+
+diff --git a/grub-core/commands/keystatus.c b/grub-core/commands/keystatus.=
+c
+index 460cf4e7e50..ff3f5878163 100644
+--- a/grub-core/commands/keystatus.c
++++ b/grub-core/commands/keystatus.c
+@@ -35,24 +35,6 @@ static const struct grub_arg_option options[] =3D
+     {0, 0, 0, 0, 0, 0}
+   };
+=20
+-static int
+-grub_getkeystatus (void)
+-{
+-  int status =3D 0;
+-  grub_term_input_t term;
+-
+-  if (grub_term_poll_usb)
+-    grub_term_poll_usb (0);
+-
+-  FOR_ACTIVE_TERM_INPUTS(term)
+-  {
+-    if (term->getkeystatus)
+-      status |=3D term->getkeystatus (term);
+-  }
+-
+-  return status;
+-}
+-
  static grub_err_t
- load_kernel (grub_file_t file, const char *filename,
-diff --git a/grub-core/loader/multiboot.c b/grub-core/loader/multiboot.c
-index 4a98d7082598..f9f66378dfb2 100644
---- a/grub-core/loader/multiboot.c
-+++ b/grub-core/loader/multiboot.c
-@@ -32,6 +32,8 @@
- #include <grub/multiboot2.h>
- #define GRUB_MULTIBOOT_CONSOLE_FRAMEBUFFER GRUB_MULTIBOOT2_CONSOLE_FRAMEBUFFER
- #define GRUB_MULTIBOOT_CONSOLE_EGA_TEXT GRUB_MULTIBOOT2_CONSOLE_EGA_TEXT
-+#define GRUB_MULTIBOOT_QUIRKS_NONE GRUB_MULTIBOOT2_QUIRKS_NONE
-+#define GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL GRUB_MULTIBOOT2_QUIRK_MODULES_AFTER_KERNEL
- #define GRUB_MULTIBOOT(x) grub_multiboot2_ ## x
- #else
- #include <grub/multiboot.h>
-@@ -210,7 +212,8 @@ grub_multiboot_unload (void)
-   return GRUB_ERR_NONE;
+ grub_cmd_keystatus (grub_extcmd_context_t ctxt,
+ =09=09    int argc __attribute__ ((unused)),
+diff --git a/grub-core/kern/term.c b/grub-core/kern/term.c
+index 07720ee6746..93bd3378d18 100644
+--- a/grub-core/kern/term.c
++++ b/grub-core/kern/term.c
+@@ -120,6 +120,24 @@ grub_getkey (void)
+     }
  }
- 
--static grub_uint64_t highest_load;
-+GRUB_MULTIBOOT (quirks_t) GRUB_MULTIBOOT (quirks);
-+grub_uint64_t GRUB_MULTIBOOT (highest_load);
- 
- #define MULTIBOOT_LOAD_ELF64
- #include "multiboot_elfxx.c"
-@@ -291,32 +294,32 @@ grub_cmd_multiboot (grub_command_t cmd __attribute__ ((unused)),
- 
-   grub_loader_unset ();
- 
--  highest_load = 0;
-+  GRUB_MULTIBOOT (highest_load) = 0;
- 
--#ifndef GRUB_USE_MULTIBOOT2
--  grub_multiboot_quirks = GRUB_MULTIBOOT_QUIRKS_NONE;
-+  GRUB_MULTIBOOT (quirks) = GRUB_MULTIBOOT_QUIRKS_NONE;
-   int option_found = 0;
- 
-   do
-     {
-       option_found = 0;
-+#ifndef GRUB_USE_MULTIBOOT2
-       if (argc != 0 && grub_strcmp (argv[0], "--quirk-bad-kludge") == 0)
- 	{
- 	  argc--;
- 	  argv++;
- 	  option_found = 1;
--	  grub_multiboot_quirks |= GRUB_MULTIBOOT_QUIRK_BAD_KLUDGE;
-+	  GRUB_MULTIBOOT (quirks) |= GRUB_MULTIBOOT_QUIRK_BAD_KLUDGE;
- 	}
-+#endif
- 
-       if (argc != 0 && grub_strcmp (argv[0], "--quirk-modules-after-kernel") == 0)
- 	{
- 	  argc--;
- 	  argv++;
- 	  option_found = 1;
--	  grub_multiboot_quirks |= GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL;
-+	  GRUB_MULTIBOOT (quirks) |= GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL;
- 	}
-     } while (option_found);
--#endif
- 
-   if (argc == 0)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
-@@ -392,11 +395,9 @@ grub_cmd_module (grub_command_t cmd __attribute__ ((unused)),
-   if (! file)
-     return grub_errno;
- 
--#ifndef GRUB_USE_MULTIBOOT2
-   lowest_addr = 0x100000;
--  if (grub_multiboot_quirks & GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL)
--    lowest_addr = ALIGN_UP (highest_load + 1048576, 4096);
--#endif
-+  if (GRUB_MULTIBOOT (quirks) & GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL)
-+    lowest_addr = ALIGN_UP (GRUB_MULTIBOOT (highest_load) + 1048576, 4096);
- 
-   size = grub_file_size (file);
-   if (size)
-diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
-index 70cd1db513e6..8adce7b3489b 100644
---- a/grub-core/loader/multiboot_elfxx.c
-+++ b/grub-core/loader/multiboot_elfxx.c
-@@ -89,17 +89,18 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
-     if (phdr(i)->p_type == PT_LOAD)
-       {
- 	mld->link_base_addr = grub_min (mld->link_base_addr, phdr(i)->p_paddr);
--	highest_load = grub_max (highest_load, phdr(i)->p_paddr + phdr(i)->p_memsz);
-+	GRUB_MULTIBOOT (highest_load) = grub_max (GRUB_MULTIBOOT (highest_load),
-+			phdr(i)->p_paddr + phdr(i)->p_memsz);
-       }
- 
- #ifdef MULTIBOOT_LOAD_ELF64
--  if (highest_load >= 0x100000000)
-+  if (GRUB_MULTIBOOT(highest_load) >= 0x100000000)
-     return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
- #endif
- 
-   if (mld->relocatable)
-     {
--      load_size = highest_load - mld->link_base_addr;
-+      load_size = GRUB_MULTIBOOT(highest_load) - mld->link_base_addr;
- 
-       grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, "
- 		    "load_size=0x%x, avoid_efi_boot_services=%d\n",
-diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
-index 18e766c7b31c..3883732df531 100644
---- a/grub-core/loader/multiboot_mbi2.c
-+++ b/grub-core/loader/multiboot_mbi2.c
-@@ -315,8 +315,10 @@ grub_multiboot2_load (grub_file_t file, const char *filename)
- 	  grub_free (mld.buffer);
- 	  return err;
- 	}
+=20
++int
++grub_getkeystatus (void)
++{
++  int status =3D 0;
++  grub_term_input_t term;
 +
-       mld.link_base_addr = load_addr;
-       mld.load_base_addr = get_physical_target_address (ch);
-+      grub_multiboot2_highest_load = mld.load_base_addr + code_size;
-       source = get_virtual_current_address (ch);
- 
-       grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, load_base_addr=0x%x, "
-diff --git a/include/grub/multiboot.h b/include/grub/multiboot.h
-index bd0a9873e6c1..3d7c5ad29318 100644
---- a/include/grub/multiboot.h
-+++ b/include/grub/multiboot.h
-@@ -107,6 +107,7 @@ grub_multiboot_load_elf (mbi_load_data_t *mld);
- extern grub_size_t grub_multiboot_pure_size;
- extern grub_size_t grub_multiboot_alloc_mbi;
- extern grub_uint32_t grub_multiboot_payload_eip;
-+extern grub_uint64_t grub_multiboot_highest_load;
- 
- 
- #endif /* ! GRUB_MULTIBOOT_HEADER */
-diff --git a/include/grub/multiboot2.h b/include/grub/multiboot2.h
-index 502d34ef1804..fa74508afcda 100644
---- a/include/grub/multiboot2.h
-+++ b/include/grub/multiboot2.h
-@@ -27,6 +27,13 @@
- #include <grub/types.h>
- #include <grub/err.h>
- 
-+typedef enum
++  if (grub_term_poll_usb)
++    grub_term_poll_usb (0);
++
++  FOR_ACTIVE_TERM_INPUTS(term)
 +  {
-+    GRUB_MULTIBOOT2_QUIRKS_NONE = 0,
-+    GRUB_MULTIBOOT2_QUIRK_MODULES_AFTER_KERNEL = 1
-+  } grub_multiboot2_quirks_t;
-+extern grub_multiboot2_quirks_t grub_multiboot2_quirks;
++    if (term->getkeystatus)
++      status |=3D term->getkeystatus (term);
++  }
 +
- extern struct grub_relocator *grub_multiboot2_relocator;
- 
- void grub_multiboot2 (int argc, char *argv[]);
-@@ -99,6 +106,7 @@ grub_multiboot2_load_elf (mbi_load_data_t *mld);
- extern grub_size_t grub_multiboot2_pure_size;
- extern grub_size_t grub_multiboot2_alloc_mbi;
- extern grub_uint32_t grub_multiboot2_payload_eip;
-+extern grub_uint64_t grub_multiboot2_highest_load;
- 
- 
- #endif /* ! GRUB_MULTIBOOT_HEADER */
--- 
-2.17.1
++  return status;
++}
++
+ void
+ grub_refresh (void)
+ {
+diff --git a/include/grub/term.h b/include/grub/term.h
+index 8117e2a24da..c215133383f 100644
+--- a/include/grub/term.h
++++ b/include/grub/term.h
+@@ -327,6 +327,7 @@ grub_term_unregister_output (grub_term_output_t term)
+ void grub_putcode (grub_uint32_t code, struct grub_term_output *term);
+ int EXPORT_FUNC(grub_getkey) (void);
+ int EXPORT_FUNC(grub_getkey_noblock) (void);
++int EXPORT_FUNC(grub_getkeystatus) (void);
+ void grub_cls (void);
+ void EXPORT_FUNC(grub_refresh) (void);
+ void grub_puts_terminal (const char *str, struct grub_term_output *term);
+--=20
+2.25.1
 
 
