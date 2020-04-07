@@ -1,64 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jLmDL-0000V1-64
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 07:16:19 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50164)
+	id 1jLmJy-000052-Jy
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 07:23:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51409)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <leif@nuviainc.com>) id 1jLmDH-0000U6-Fg
- for grub-devel@gnu.org; Tue, 07 Apr 2020 07:16:17 -0400
+ (envelope-from <leif@nuviainc.com>) id 1jLmJw-0008Vo-3A
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 07:23:09 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <leif@nuviainc.com>) id 1jLmDF-0001Ee-GZ
- for grub-devel@gnu.org; Tue, 07 Apr 2020 07:16:15 -0400
-Received: from mail-wm1-x343.google.com ([2a00:1450:4864:20::343]:36180)
+ (envelope-from <leif@nuviainc.com>) id 1jLmJu-0005US-Vw
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 07:23:07 -0400
+Received: from mail-wm1-x343.google.com ([2a00:1450:4864:20::343]:33982)
  by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <leif@nuviainc.com>) id 1jLmDF-0001EB-4X
- for grub-devel@gnu.org; Tue, 07 Apr 2020 07:16:13 -0400
-Received: by mail-wm1-x343.google.com with SMTP id d202so1404279wmd.1
- for <grub-devel@gnu.org>; Tue, 07 Apr 2020 04:16:13 -0700 (PDT)
+ (Exim 4.71) (envelope-from <leif@nuviainc.com>) id 1jLmJu-0005Ty-PS
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 07:23:06 -0400
+Received: by mail-wm1-x343.google.com with SMTP id c195so109785wme.1
+ for <grub-devel@gnu.org>; Tue, 07 Apr 2020 04:23:06 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=nuviainc-com.20150623.gappssmtp.com; s=20150623;
  h=date:from:to:cc:subject:message-id:references:mime-version
  :content-disposition:in-reply-to:user-agent;
- bh=gW97Q53IkbydsG17ZnFCiy4Bl2BsIEK4qkX/ZaeRsZ4=;
- b=vPLdVCobf5dABpS1WsUbHzBX/m+1w+KiWvpE3YSFfZPpAO2Ui8s6RHxWZSrtnzcTfy
- FVjw6BYHQ54xPL6HttoNntj++tNfIIajiHX3N8iiDXw65iulo4L1UEfXj3o44Tli2yoY
- 4lIgSnf4UXkUKN9zZeEve/Fte5s0zhrfZjdHawi+rwp4W2dN42J1DNvK0gQ5FBwSJpc6
- DSoV4DEZpyj6cIXvAVk5N/wi3fAY5JRIRZqd7acx4inJHxUPjR6GLgQc17448MMM5HGd
- e1oh1g+vMDOAs+CWFWpfg25Y62L6HEdiH/S1f9dVEyBXXu1JUYVCHFyw7xPC7RtHRRGS
- Pe2w==
+ bh=y0rj5R6MXq6ttEsLvHRQwIUU8rPcEq5Rec/BMgPvP98=;
+ b=Mh8Gn5Pwk6AQKJqNlGJxLUzs6ZvOz7UUFPV1C3BPvjgo92l6OMZhnUAAwWOL6k++8/
+ IN0AtkGbT/zEFQfq7f6qWTnqI5iDTcDuv868JhZ16j3Ek/UuW6iliG98Py3cUePp8PhS
+ ufK1oMSO9asY/X3CMy5QARONIIxRAXydQnLxrP7FcYqFFOwdMfOBppUXh8xA74ETdc5g
+ BsXWjRe85N0IznahTFso8IZPfpDsb8E3a5DomamLDbj+OMptyrVuBW2v4Q0of/r3VUF8
+ 1svFpqNNasaETTnK6FUGdOO216OgR8wNWVwPt3Q/HXsEsvFqrY0qzQEA+sOwOBe1YPAX
+ R+8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:references
  :mime-version:content-disposition:in-reply-to:user-agent;
- bh=gW97Q53IkbydsG17ZnFCiy4Bl2BsIEK4qkX/ZaeRsZ4=;
- b=fDyTRt1RrBhRDkfbcX0wS4jexoUQ2TFIWF5PlFlRXnCJCNqQDrziSO2NJbZZpup9Cu
- Da24ZZ9TbV6qdnxPCk5LFKGUuGdaMeCrMrDI0pLNA+aSIXQu/MOEadO77ZyvSVU5wlyd
- VDo0MpOcWWJAncZUUtEhSb32y2KyXigLTvrLbN9UUDIkvwUPHRmmc8OyG59aLa115TSm
- 62u+nGdhEObMuKN3rUUlItFlMEe65eJ/WsndAnY9uYoW+bJzNf4h1zV+ySnnsIaTV5J5
- hM70UKOFyJ6KGArcKF2vZOhDrN1y6CukKNu91UJu9reipb0jqw6IGMf2tpFZJuvAE8Sx
- 9sBw==
-X-Gm-Message-State: AGi0PuYV974JlgFHNKHiton5eYd1knEBaHusdfWfBUO5mvpD0dzD1hpA
- puGxXazCXzEL+No0DKbfphr10w==
-X-Google-Smtp-Source: APiQypICsTya4IhjT2tAAPGSP6tquHns189xKhFXPBg5P27SVFHgIF4lovKdMc0mDSvVlI6F8iA04A==
-X-Received: by 2002:a1c:2002:: with SMTP id g2mr1815902wmg.109.1586258171679; 
- Tue, 07 Apr 2020 04:16:11 -0700 (PDT)
+ bh=y0rj5R6MXq6ttEsLvHRQwIUU8rPcEq5Rec/BMgPvP98=;
+ b=VGe+Gpr+lYXM2O5TvWsrPwYwa65O6JBYLBXjNo1bPpZuxvOi/03nqicEPGxNU5LGuk
+ gfa9PV7qF96Zm3tRYAVziWIFtGzuD6VAYP0zkb4dhy2ScxJErBvoCV8pe7yCdmVRsVP6
+ SroFGUXn2nNa7PBwh5q8JQ5Wxb2i9Q9TXYUBVqeWonIPKufNkWQznhdjtW5mfdDkxLCq
+ NGLRNwBElGg2RVS97BcPSltV9HWQpOFtdpTlsdYuRqz0W1BXx7qDH0pQwDxVdrT5J3//
+ 5tNC4j5I/tK2DbjrzJhDewixwfq6tGeHf+utmYn3gPD6ggynBOTdk+mVXEvc1OcNdt00
+ QZUQ==
+X-Gm-Message-State: AGi0PuYuTYE9ofOCPM/NSFFRM9HpPkUFeLB406GXBevPJh4QmTXtR/GN
+ MdP7CVppSghpJH7BiStksL5y7g==
+X-Google-Smtp-Source: APiQypJ+rjtVy6wxMCnCLcpdG4sgc1h3B9x9JA9OoB4iMWcTExrEskLSB3/bLZsXe1msgFQpugo7KQ==
+X-Received: by 2002:a7b:cd89:: with SMTP id y9mr1971728wmj.102.1586258585496; 
+ Tue, 07 Apr 2020 04:23:05 -0700 (PDT)
 Received: from vanye ([2001:470:1f09:12f0:b26e:bfff:fea9:f1b8])
- by smtp.gmail.com with ESMTPSA id f187sm2062631wme.9.2020.04.07.04.16.10
+ by smtp.gmail.com with ESMTPSA id z17sm20499394wru.39.2020.04.07.04.23.04
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 07 Apr 2020 04:16:11 -0700 (PDT)
-Date: Tue, 7 Apr 2020 12:16:09 +0100
+ Tue, 07 Apr 2020 04:23:05 -0700 (PDT)
+Date: Tue, 7 Apr 2020 12:23:02 +0100
 From: Leif Lindholm <leif@nuviainc.com>
 To: Daniel Kiper <daniel.kiper@oracle.com>
-Cc: grub-devel@gnu.org, eschwartz@archlinux.org, floppym@gentoo.org,
- javierm@redhat.com, olaf@aepfle.de, phcoder@gmail.com, pjones@redhat.com
-Subject: Re: [PATCH v2 3/4] INSTALL/configure: Update install doc and
- configure comment
-Message-ID: <20200407111609.GM14075@vanye>
+Cc: Javier Martinez Canillas <javierm@redhat.com>, grub-devel@gnu.org,
+ eschwartz@archlinux.org, floppym@gentoo.org, olaf@aepfle.de,
+ phcoder@gmail.com, pjones@redhat.com
+Subject: Re: [PATCH v2 2/4] configure: Enforce gnu99 C language standard
+Message-ID: <20200407112302.GN14075@vanye>
 References: <20200403124503.12779-1-daniel.kiper@oracle.com>
- <20200403124503.12779-4-daniel.kiper@oracle.com>
+ <20200403124503.12779-3-daniel.kiper@oracle.com>
+ <0d9659d3-dc03-9f50-8bd6-c62afe0848b2@redhat.com>
+ <20200407104120.ky53dwbi2b3gvbtb@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200403124503.12779-4-daniel.kiper@oracle.com>
+In-Reply-To: <20200407104120.ky53dwbi2b3gvbtb@tomti.i.net-space.pl>
 User-Agent: Mutt/1.10.1 (2018-07-13)
 X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
  recognized.
@@ -74,150 +76,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Apr 2020 11:16:17 -0000
+X-List-Received-Date: Tue, 07 Apr 2020 11:23:09 -0000
 
-On Fri, Apr 03, 2020 at 14:45:02 +0200, Daniel Kiper wrote:
-> ..to reflect the GRUB build reality in them.
+On Tue, Apr 07, 2020 at 12:41:20 +0200, Daniel Kiper wrote:
+> On Tue, Apr 07, 2020 at 11:38:16AM +0200, Javier Martinez Canillas wrote:
+> > On 4/3/20 2:45 PM, Daniel Kiper wrote:
+> > > Commit d5a32255d (misc: Make grub_strtol() "end" pointers have safer
+> > > const qualifiers) introduced "restrict" keyword into some functions
+> > > definitions. This keyword was introduced in C99 standard. However, some
+> > > compilers by default may use C89 or something different. This behavior
+> > > leads to the breakage during builds when c89 or gnu89 is in force. So,
+> > > let's enforce gnu99 C language standard for all compilers. This way
+> > > a bit random build issue will be fixed and the GRUB source will be
+> > > build consistently regardless of type and version of the compiler.
+> > >
+> > > It was decided to use gnu99 C language standard because it fixes the
+> > > issue mentioned above and also provides some useful extensions which are
+> > > used here and there in the GRUB source. Potentially we can use gnu11 too.
+> > > However, this may reduce pool of older compilers which can be used to
+> > > build the GRUB. So, let's live with gnu99 until we do not discover that
+> > > we strongly require a feature from newer C standard.
+> > >
+> > > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> > > ---
+> > > v2 - suggestions/fixes:
+> > >    - unconditionally enforce gnu99 C language standard
+> > >      (suggested by Leif Lindholm).
+> > > ---
+> > >  configure.ac | 4 ++++
+> > >  1 file changed, 4 insertions(+)
+> > >
+> > > diff --git a/configure.ac b/configure.ac
+> > > index b2576b013..fc74ee800 100644
+> > > --- a/configure.ac
+> > > +++ b/configure.ac
+> > > @@ -80,6 +80,10 @@ if test "x$TARGET_CFLAGS" = x; then
+> > >    TARGET_CFLAGS=-Os
+> > >  fi
+> > >
+> >
+> > I would add a comment here explaining why gnu99 is enforced.
 > 
-> Additionally, fix ./configure command example formatting in INSTALL file.
+> I am not convinced that we should repeat here what is said in the commit
+> message...
 > 
-> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
-> ---
->  INSTALL      | 51 +++++++++++++++++++++++++++------------------------
->  configure.ac | 10 ++++++----
->  2 files changed, 33 insertions(+), 28 deletions(-)
+> > > +BUILD_CFLAGS="-std=gnu99 $BUILD_CFLAGS"
+> > > +HOST_CFLAGS="-std=gnu99 $HOST_CFLAGS"
+> > > +TARGET_CFLAGS="-std=gnu99 $TARGET_CFLAGS"
+> > > +
+> >
+> > Do you want to allow distros to override the -std option or do you want to
+> > always force to use gnu99? If the latter then I think instead it should be:
+> >
+> > BUILD_CFLAGS="$BUILD_CFLAGS -std=gnu99"
+> > HOST_CFLAGS="$HOST_CFLAGS -std=gnu99"
+> > TARGET_CFLAGS="$TARGET_CFLAGS -std=gnu99"
 > 
-> diff --git a/INSTALL b/INSTALL
-> index 8acb40902..d1b3bb60e 100644
-> --- a/INSTALL
-> +++ b/INSTALL
-> @@ -160,12 +160,12 @@ For this example the configure line might look like (more details below)
->  (some options are optional and included here for completeness but some rarely
->  used options are omitted):
->  
-> -./configure BUILD_CC=gcc BUILD_PKG_CONFIG=pkg-config --host=amd64-linux-gnu
-> -CC=amd64-linux-gnu-gcc CFLAGS="-g -O2" PKG_CONFIG=amd64-linux-gnu-pkg-config
-> ---target=arm --with-platform=uboot TARGET_CC=arm-elf-gcc
-> -TARGET_CFLAGS="-Os -march=armv6" TARGET_CCASFLAGS="-march=armv6"
-> -TARGET_OBJCOPY="arm-elf-objcopy" TARGET_STRIP="arm-elf-strip"
-> -TARGET_NM=arm-elf-nm TARGET_RANLIB=arm-elf-ranlib LEX=gflex
-> +./configure BUILD_CC=gcc BUILD_PKG_CONFIG=pkg-config --host=amd64-linux-gnu \
-> +  CC=amd64-linux-gnu-gcc CFLAGS="-g -O2" PKG_CONFIG=amd64-linux-gnu-pkg-config \
-> +  --target=arm --with-platform=uboot TARGET_CC=arm-elf-gcc \
-> +  TARGET_CFLAGS="-Os -march=armv6" TARGET_CCASFLAGS="-march=armv6" \
-> +  TARGET_OBJCOPY="arm-elf-objcopy" TARGET_STRIP="arm-elf-strip" \
-> +  TARGET_NM=arm-elf-nm TARGET_RANLIB=arm-elf-ranlib LEX=gflex
+> I want to allow everybody to override the defaults. In general I think
+> that we should not impose any artificial limits. If user wants to shoot in
+> his/her foot he/she should be allowed to do that... In most cases...
 
-So ... probably should have looked more properly at this round 1.
+If we were to prevent builders from overriding, we would also prevent
+them from overriding with a *higher* version. I think that would be
+undesirable.
 
-If we are updating this guidance, should we bring it up to date as
-well?
-
-Now we have uefi support in u-boot, the "uboot" platform is the
-exception rather than the norm. It'd be better to specify
---with-platform=efi.
-
-Secondly, these appear to be flags used when
-building GRUB for Raspberry Pi 1; -march-armv6 is quite outdated and
-could be dropped. (Although I guess it becomes more relevant when seen
-in combination with TARGET_CCASFLAGS.)
-
-Could we add a sentence here going (if switching to efi for the platform):
-"Normally, for building a grub on amd64 with tools to run on amd64 to
-generate images to run on arm, using your Linux distribution's
-packaged cross compiler, the following would suffice:
-
-./configure --target=arm-linux-gnueabihf --with-platform=efi"
-
->  
->  You need to use following options to specify tools and platforms. For minimum
->  version look at prerequisites. All tools not mentioned in this section under
-> @@ -182,28 +182,31 @@ corresponding platform are not needed for the platform in question.
->  
->    - For host
->      1. --host= to autoconf name of host.
-> -    2. CC= for gcc able to compile for host
-> -    3. HOST_CFLAGS= for C options for host.
-> -    4. HOST_CPPFLAGS= for C preprocessor options for host.
-> -    5. HOST_LDFLAGS= for linker options for host.
-> -    6. PKG_CONFIG= for pkg-config for host (optional).
-> -    7. Libdevmapper if any must be in standard linker folders (-ldevmapper) (optional).
-> -    8. Libfuse if any must be in standard linker folders (-lfuse) (optional).
-> -    9. Libzfs if any must be in standard linker folders (-lzfs) (optional).
-> -    10. Liblzma if any must be in standard linker folders (-llzma) (optional).
-> +    2. CC= for gcc able to compile for host and target.
-
-But this is incorrect? Apart from where HOST == TARGET? And goes
-against the example updated above.
-Am I missing something?
-
-> +    3. CFLAGS= for C options for host and target.
-> +    4. HOST_CFLAGS= for C options for host.
-> +    5. HOST_CPPFLAGS= for C preprocessor options for host.
-> +    6. HOST_LDFLAGS= for linker options for host.
-> +    7. PKG_CONFIG= for pkg-config for host (optional).
-> +    8. Libdevmapper if any must be in standard linker folders (-ldevmapper) (optional).
-> +    9. Libfuse if any must be in standard linker folders (-lfuse) (optional).
-> +    10. Libzfs if any must be in standard linker folders (-lzfs) (optional).
-> +    11. Liblzma if any must be in standard linker folders (-llzma) (optional).
->  
->    - For target
->      1. --target= to autoconf cpu name of target.
->      2. --with-platform to choose firmware.
-> -    3. TARGET_CC= for gcc able to compile for target
-> -    4. TARGET_CFLAGS= for C options for target.
-> -    5. TARGET_CPPFLAGS= for C preprocessor options for target.
-> -    6. TARGET_CCASFLAGS= for assembler options for target.
-> -    7. TARGET_LDFLAGS= for linker options for target.
-> -    8. TARGET_OBJCOPY= for objcopy for target.
-> -    9. TARGET_STRIP= for strip for target.
-> -    10. TARGET_NM= for nm for target.
-> -    11. TARGET_RANLIB= for ranlib for target.
-> +    3. CC= for gcc able to compile for host and target.
-
-Same again.
-
-> +    4. CFLAGS= for C options for host and target.
-> +    5. TARGET_CC= for gcc able to compile for target.
-> +    6. TARGET_CFLAGS= for C options for target.
-> +    7. TARGET_CPPFLAGS= for C preprocessor options for target.
-> +    8. TARGET_CCASFLAGS= for assembler options for target.
-> +    9. TARGET_LDFLAGS= for linker options for target.
-> +    10. TARGET_OBJCOPY= for objcopy for target.
-> +    11. TARGET_STRIP= for strip for target.
-> +    12. TARGET_NM= for nm for target.
-> +    13. TARGET_RANLIB= for ranlib for target.
->  
->    - Additionally for emu, for host and target.
->      1. SDL is looked for in standard linker directories (-lSDL) (optional)
-> diff --git a/configure.ac b/configure.ac
-> index fc74ee800..06bc4fb0c 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -26,10 +26,12 @@ dnl This is necessary because the target type in autoconf does not
->  dnl describe such a system very well.
->  dnl
->  dnl The current strategy is to use variables with no prefix (such as
-> -dnl CC, CFLAGS, etc.) for the host type, variables with prefix "BUILD_"
-> -dnl (such as BUILD_CC, BUILD_CFLAGS, etc.) for the build type and variables
-> -dnl with the prefix "TARGET_" (such as TARGET_CC, TARGET_CFLAGS, etc.) are
-> -dnl used for the target type. See INSTALL for full list of variables.
-> +dnl CC, CFLAGS, etc.) for the host and target type, variables with
-
-Same again.
+Whereas setting it by default and letting it be overridden means if it
+breaks the build, it's because the builder has requested options no
+longer supported by the codebase.
 
 /
     Leif
-
-> +dnl prefix "BUILD_" (such as BUILD_CC, BUILD_CFLAGS, etc.) for the
-> +dnl build type, variables with prefix "HOST_" (such as HOST_CC,
-> +dnl HOST_CFLAGS, etc.) for the host type and variables with the prefix
-> +dnl "TARGET_" (such as TARGET_CC, TARGET_CFLAGS, etc.) are used for
-> +dnl the target type. See INSTALL for full list of variables.
->  
->  AC_INIT([GRUB],[2.05],[bug-grub@gnu.org])
->  
-> -- 
-> 2.11.0
-> 
 
