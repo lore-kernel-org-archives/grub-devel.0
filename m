@@ -1,74 +1,58 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jLqfa-0002Z2-4g
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 12:01:46 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45955)
- by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1jLqfV-0002R9-VR
- for grub-devel@gnu.org; Tue, 07 Apr 2020 12:01:44 -0400
+	id 1jLrB4-0007zb-Uy
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 12:34:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52060)
+ by lists.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <zide.chen@intel.com>) id 1jLrB0-0007sp-I9
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 12:34:16 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1jLqfU-0007oV-LY
- for grub-devel@gnu.org; Tue, 07 Apr 2020 12:01:41 -0400
-Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:38639)
+ (envelope-from <zide.chen@intel.com>) id 1jLrAx-0002c0-6I
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 12:34:12 -0400
+Received: from mga05.intel.com ([192.55.52.43]:19053)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1jLqfU-0007hW-A6
- for grub-devel@gnu.org; Tue, 07 Apr 2020 12:01:40 -0400
-Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id 5E8B95B8
- for <grub-devel@gnu.org>; Tue,  7 Apr 2020 12:01:39 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute3.internal (MEProxy); Tue, 07 Apr 2020 12:01:39 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:subject:message-id:references:mime-version:content-type
- :in-reply-to; s=fm3; bh=bEYs/zn9kyeTpG9xuTSSouebA3seEGfFUcgFdBOb
- zDg=; b=tKHmLJ6kEUVn/5S4It1UON4QRcCdXPsgHC4iUjmtCYwP0Qw/eos2zb6e
- cbFHqXSv8ZHSXz0qJUTAj5SgCWdx40xCsxdrbZ5lLkFMaHtH9aaUa0K1hkCHve70
- iNViSOP8ndKPIeO/qVwSyvLsC8usnnWwHo62Qb8IYiqMasxasnceTtnhZWj039Ma
- 2+ZDtccfpgs0y4lhQISN+EppiA0weH3OgnMJvbYAKccggSvKtwFRxUEmP8ntsPBR
- DROgayREWnv284hpRNCdKIQl4guE3h29NFFaPqHMyix3vcjYFmlfOylPqMQUcxL3
- TiPWX/y0/d0FT71m1BtaS8YPJvPjxg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=bEYs/z
- n9kyeTpG9xuTSSouebA3seEGfFUcgFdBObzDg=; b=f9G3/U+KBHbeUvhXRv7Tjr
- JZaC+8ejWJLI0g9xWdSpJ6hgQG3SBd4sDiZxHwB04Y6RrxZruJWU8+iGxFmQyCRt
- Q/Nb8F9XhvBUHcjlF/x/zXm6HvQwQDKMosg5/vWnSsvGoF2lXGI7O9drqNAJosQH
- nJLLe35tD+vVA7yjPiqUHI0iSrQPHIqnYALKD6MiRfjgnG92B9O7FZrDb5ps+yla
- TpxZCZKeIShXCjoLoaAZXjH7YkwgOEtkEwUeRfgH07ITKTnKsKKjVLAUSmTKPi/o
- kE0DQKsYX03xMk2Qo7q2LVyHqB0+w6DxA490VGtTybpohkJRtKzUues0hkMxkwHg
- ==
-X-ME-Sender: <xms:4qOMXql_IbPi4pVp0CJ-dfA1W7oLk8B4FzZF-X7JPuEo7S76lf7aTQ>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrudehgdelhecutefuodetggdotefrodftvf
- curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
- uegrihhlohhuthemuceftddtnecunecujfgurhepfffhvffukfhfgggtuggjsehgtderre
- dttddvnecuhfhrohhmpefrrghtrhhitghkucfuthgvihhnhhgrrhguthcuoehpshesphhk
- shdrihhmqeenucfkphepjeejrdduledurddvfeekrdelvdenucevlhhushhtvghrufhiii
- gvpedunecurfgrrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:4qOMXlGGFFby2BaYZ5z0IxOEVmd9zeQrcU5gPwVnCQ7hZzAWnPHluQ>
- <xmx:4qOMXkG2vMSrHKvQ2Kcw1TK6pJnYT3otNvZbCDcZqVV4Ly_GPjvZcw>
- <xmx:4qOMXs7rQw0gswTC9qkSJCTlkwIC9K5mZLIDNATJg3KinZ8rImGYNg>
- <xmx:4qOMXgi-k9FZNm68557UYtquEEzP8OXIH9ATs0fyRhUa0QOVN6r3NA>
-Received: from vm-mail.pks.im (x4dbfee5c.dyn.telefonica.de [77.191.238.92])
- by mail.messagingengine.com (Postfix) with ESMTPA id 2141D328005D
- for <grub-devel@gnu.org>; Tue,  7 Apr 2020 12:01:38 -0400 (EDT)
-Received: from localhost (xps [10.192.0.12])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 73ab1494
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO) for <grub-devel@gnu.org>;
- Tue, 7 Apr 2020 16:01:37 +0000 (UTC)
-Date: Tue, 7 Apr 2020 18:02:29 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: grub-devel@gnu.org
-Subject: [PATCH 2/2] json: Update jsmn library to get rid of casts
-Message-ID: <b596084d45eec8d5b636b551362adb37c09536cd.1586274919.git.ps@pks.im>
-References: <cover.1586274919.git.ps@pks.im>
+ (Exim 4.71) (envelope-from <zide.chen@intel.com>) id 1jLrAw-0002N4-Tw
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 12:34:11 -0400
+IronPort-SDR: 9ruiOa0o9w/Bcg/XtHMaDtBqtze/GY+G2QUlMj9UwY8c3Z7S23DUKLvYEXiVumBaQc2rBfVTW0
+ oLgRrlqchs8A==
+X-Amp-Result: SKIPPED(no attachment in message)
+X-Amp-File-Uploaded: False
+Received: from orsmga002.jf.intel.com ([10.7.209.21])
+ by fmsmga105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 07 Apr 2020 09:34:06 -0700
+IronPort-SDR: 4pKeKDfpHrgVIG9h82O7np9h0S2MdpZuLNyTFurzHCGKz8Irg8p5uuRGNNw6RT1XrF5hC5pFOG
+ NVs3P9Bvqe7Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="5.72,355,1580803200"; d="scan'208";a="269478962"
+Received: from orsmsx105.amr.corp.intel.com ([10.22.225.132])
+ by orsmga002.jf.intel.com with ESMTP; 07 Apr 2020 09:34:06 -0700
+Received: from orsmsx102.amr.corp.intel.com ([169.254.3.165]) by
+ ORSMSX105.amr.corp.intel.com ([169.254.2.72]) with mapi id 14.03.0439.000;
+ Tue, 7 Apr 2020 09:34:06 -0700
+From: "Chen, Zide" <zide.chen@intel.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>, Paul Menzel
+ <pmenzel@molgen.mpg.de>
+Subject: RE: [PATCHv2] multiboot2: enable quirk-modules-after-kernel
+Thread-Topic: [PATCHv2] multiboot2: enable quirk-modules-after-kernel
+Thread-Index: AQHWDFXnIsUsZEELaEq5/KdMc9RZwahszcrwgABbGFA=
+Date: Tue, 7 Apr 2020 16:34:05 +0000
+Message-ID: <636297D5EBADD745BF4BDD83AA58243931FCB644@ORSMSX102.amr.corp.intel.com>
+References: <20200403073539.110-1-zide.chen@intel.com>
+ <30c37fec-cefb-80f7-6177-8fb6d758ea80@molgen.mpg.de>
+ <636297D5EBADD745BF4BDD83AA58243931FCAD04@ORSMSX102.amr.corp.intel.com>
+In-Reply-To: <636297D5EBADD745BF4BDD83AA58243931FCAD04@ORSMSX102.amr.corp.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+dlp-product: dlpe-windows
+dlp-version: 11.2.0.6
+dlp-reaction: no-action
+x-originating-ip: [10.22.254.140]
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="Dxnq1zWXvFF0Q93v"
-Content-Disposition: inline
-In-Reply-To: <cover.1586274919.git.ps@pks.im>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 64.147.123.25
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
+X-Received-From: 192.55.52.43
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -80,144 +64,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Apr 2020 16:01:44 -0000
+X-List-Received-Date: Tue, 07 Apr 2020 16:34:17 -0000
 
-
---Dxnq1zWXvFF0Q93v
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-Update our embedded version of the jsmn library to upstream commit
-053d3cd (Merge pull request #175 from pks-t/pks/struct-type,
-2020-04-02). The update adds a name for the `jsmntok` struct, which
-allows us to add a forward declaration for the struct's typedef. As a
-result, we can now convert the `void *` tokens member of `struct
-grub_json` to `jsmntok_t *` and remove all casts.
----
- grub-core/lib/json/jsmn.h | 7 +++++--
- grub-core/lib/json/json.c | 8 ++++----
- grub-core/lib/json/json.h | 4 +++-
- 3 files changed, 12 insertions(+), 7 deletions(-)
-
-diff --git a/grub-core/lib/json/jsmn.h b/grub-core/lib/json/jsmn.h
-index b95368a20..3178dcc97 100644
---- a/grub-core/lib/json/jsmn.h
-+++ b/grub-core/lib/json/jsmn.h
-@@ -66,7 +66,7 @@ enum jsmnerr {
-  * start	start position in JSON data string
-  * end		end position in JSON data string
-  */
--typedef struct {
-+typedef struct jsmntok {
-   jsmntype_t type;
-   int start;
-   int end;
-@@ -80,7 +80,7 @@ typedef struct {
-  * JSON parser. Contains an array of token blocks available. Also stores
-  * the string being parsed now and current position in that string.
-  */
--typedef struct {
-+typedef struct jsmn_parser {
-   unsigned int pos;     /* offset in the JSON string */
-   unsigned int toknext; /* next token to allocate */
-   int toksuper;         /* superior token node, e.g. parent object or arra=
-y */
-@@ -154,6 +154,9 @@ static int jsmn_parse_primitive(jsmn_parser *parser, co=
-nst char *js,
-     case ']':
-     case '}':
-       goto found;
-+    default:
-+                   /* to quiet a warning from gcc*/
-+      break;
-     }
-     if (js[parser->pos] < 32 || js[parser->pos] >=3D 127) {
-       parser->pos =3D start;
-diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
-index 15c0d9949..694af4f3a 100644
---- a/grub-core/lib/json/json.c
-+++ b/grub-core/lib/json/json.c
-@@ -95,7 +95,7 @@ grub_json_getsize (grub_size_t *out, const grub_json_t *j=
-son)
- {
-   int size;
-=20
--  size =3D ((jsmntok_t *)json->tokens)[json->idx].size;
-+  size =3D json->tokens[json->idx].size;
-   if (size < 0)
-     return GRUB_ERR_OUT_OF_RANGE;
-=20
-@@ -106,7 +106,7 @@ grub_json_getsize (grub_size_t *out, const grub_json_t =
-*json)
- grub_err_t
- grub_json_gettype (grub_json_type_t *out, const grub_json_t *json)
- {
--  switch (((jsmntok_t *)json->tokens)[json->idx].type)
-+  switch (json->tokens[json->idx].type)
-     {
-     case JSMN_OBJECT:
-       *out =3D GRUB_JSON_OBJECT;
-@@ -142,7 +142,7 @@ grub_json_getchild (grub_json_t *out, const grub_json_t=
- *parent, grub_size_t n)
-    * array), as well. We thus add the children's size to n on
-    * each iteration.
-    */
--  p =3D &((jsmntok_t *)parent->tokens)[parent->idx];
-+  p =3D &parent->tokens[parent->idx];
-   while (n--)
-     n +=3D p[offset++].size;
-=20
-@@ -197,7 +197,7 @@ get_value (grub_json_type_t *out_type, const char **out=
-_string, const grub_json_
-       p =3D &child;
-     }
-=20
--  tok =3D &((jsmntok_t *) p->tokens)[p->idx];
-+  tok =3D &p->tokens[p->idx];
-   p->string[tok->end] =3D '\0';
-=20
-   *out_string =3D p->string + tok->start;
-diff --git a/grub-core/lib/json/json.h b/grub-core/lib/json/json.h
-index 358e4bca3..d9f99454d 100644
---- a/grub-core/lib/json/json.h
-+++ b/grub-core/lib/json/json.h
-@@ -36,9 +36,11 @@ enum grub_json_type
- };
- typedef enum grub_json_type grub_json_type_t;
-=20
-+typedef struct jsmntok jsmntok_t;
-+
- struct grub_json
- {
--  void	      *tokens;
-+  jsmntok_t   *tokens;
-   char	      *string;
-   grub_size_t idx;
- };
---=20
-2.26.0
-
-
---Dxnq1zWXvFF0Q93v
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl6MpBQACgkQVbJhu7ck
-PpQw0g//eE0tFTfAAPToKGIX1DnyLGY0eEghcYmF2XEcZjZryVadvGNE6ZTS0DHo
-xB5Em+lhXHLihMq7dkpWzoAgnlGmGwaXeX4SVYBrEAr95uHljtAK3aJsVk/2jscJ
-l9mSLYiv5nwQD2IguMdXCLkRaYH/FADH03c4eKg18uD96VJDN+Iy2pMxGJ9Pm4yD
-DQN0YeMY1WxbQtaKNJ6K/1f33Ro0W6r2WwaxASfHAKevGfzyqXS9zYK66uxtQzhT
-qYEaTdzle7YGu8EjiJ5s71wKSINxcVvdmrb3VRFde/N9UI5XN8UTIHw/19Tq7Abb
-exDo1arHTG0ZfyjLBDjPWycOJDoWA+wCPiRZPeYCxNCYjSQJIeMCX4HShWATecXS
-XG0ka7t3VuhzZUDsFgM3qTJGBBCNGi2R0Ve7EDYFGpsdZAqWDZqmXVfePnED523V
-f67K0OweaCdXzjogmfyPansbJFj5Cd/y0j2tEFOmFlx5RGttIRLxfe9bLLeV05hk
-W4A4gs+bwyVbuHBOHJppQYdrocVM4RUHtWo1UwULjZaoxuA5+oLi7YIn8Z+m2VDL
-vV3peog+lH3J9xaU1ZWCzyNVo7yfk5FjXOgtcxO7KvLDThtMzfxeoIo32iirAEhS
-gYfGOmpNNrbUqZoov/oRQ37lZ0fwglUi5DZ982U6UBptQSN1Uq0=
-=6/qz
------END PGP SIGNATURE-----
-
---Dxnq1zWXvFF0Q93v--
+SGkgUGF1bCwNCg0KSSBpbnN0YWxsZWQgVk1XYXJlIEVTWGksIGJ1dCByZWFsaXplZCB0aGF0IGl0
+J3Mgbm90IGJvb3RlZCBieSBHUlVCLg0KDQpJIGhhdmUgdGVzdGVkIG9uIGEgS2FieUxha2UgTlVD
+LCB1c2luZyBNdWx0aWJvb3QyIHRvIGxvYWQgQUNSTiBoeXBlcnZpc29yLCBhbmQgY29uZmlybWVk
+IHRoYXQgZWl0aGVyIHRoZSBPUyBrZXJuZWwgaXMgYW4gRUxGIG9yIHJhdyBiaW5hcnksIHdpdGgg
+dGhpcyBwYXRjaCwgZ3J1Yl9jbWRfbW9kdWxlICgpIGNhbGN1bGF0ZXMgdGhlIGxvd2VzdF9hZGRy
+IGNvcnJlY3RseSBhbmQgYWxsb2NhdGVzIGhpZ2hlciBhZGRyZXNzIGZvciBtb2R1bGVzIGFzIGV4
+cGVjdGVkOg0KDQogICAgZXJyID0gZ3J1Yl9yZWxvY2F0b3JfYWxsb2NfY2h1bmtfYWxpZ24gKEdS
+VUJfTVVMVElCT09UIChyZWxvY2F0b3IpLCAmY2gsDQogICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgIGxvd2VzdF9hZGRyLCAoMHhmZmZmZmZmZiAtIHNpemUpICsgMSwN
+CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgc2l6ZSwgTVVMVElC
+T09UX01PRF9BTElHTiwNCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgR1JVQl9SRUxPQ0FUT1JfUFJFRkVSRU5DRV9OT05FLCAxKTsNCg0KVGhpcyBwYXRjaCBpcyBz
+dXBwb3NlZCB0byBoYXZlIG5vIGltcGFjdCB0byBleGlzdGluZyBNdWx0aWJvb3QsIGFuZCBJIGhh
+dmUgcGxheWVkIG9uIE11bHRpYm9vdCBmb3Igc2FuaXR5IHRlc3RzIGFzIHdlbGwuDQoNCkJlc3Qg
+UmVnYXJkcywNClppZGUNCg0KPiAtLS0tLU9yaWdpbmFsIE1lc3NhZ2UtLS0tLQ0KPiBGcm9tOiBH
+cnViLWRldmVsIDxncnViLWRldmVsLWJvdW5jZXMremlkZS5jaGVuPWludGVsLmNvbUBnbnUub3Jn
+PiBPbiBCZWhhbGYgT2YgQ2hlbiwgWmlkZQ0KPiBTZW50OiBNb25kYXksIEFwcmlsIDYsIDIwMjAg
+NTo0MSBQTQ0KPiBUbzogUGF1bCBNZW56ZWwgPHBtZW56ZWxAbW9sZ2VuLm1wZy5kZT4NCj4gQ2M6
+IFRoZSBkZXZlbG9wbWVudCBvZiBHTlUgR1JVQiA8Z3J1Yi1kZXZlbEBnbnUub3JnPg0KPiBTdWJq
+ZWN0OiBSRTogW1BBVENIdjJdIG11bHRpYm9vdDI6IGVuYWJsZSBxdWlyay1tb2R1bGVzLWFmdGVy
+LWtlcm5lbA0KPiANCj4gSGkgUGF1bCwNCj4gDQo+IFRoYW5rIHlvdSB2ZXJ5IG11Y2ggZm9yIHlv
+dXIgY29tbWVudHMhIFdpbGwgcmV2aXNlIHRoZSBjb21taXQgbWVzc2FnZXMgYmFzZSBvbiB5b3Vy
+IGNvbW1lbnRzLg0KPiBJIGhhdmUgdGVzdGVkIG9uIFZpcnR1YWxCb3ggYnV0IHdpbGwgdGVzdCBv
+biBWTVdhcmUgYmVmb3JlIHNlbmRpbmcgb3V0IFYzLg0KPiANCj4gQmVzdCBSZWdhcmRzLA0KPiBa
+aWRlDQo+IA0KPiA+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+ID4gRnJvbTogUGF1bCBN
+ZW56ZWwgPHBtZW56ZWxAbW9sZ2VuLm1wZy5kZT4NCj4gPiBTZW50OiBNb25kYXksIEFwcmlsIDYs
+IDIwMjAgMTo1NyBQTQ0KPiA+IFRvOiBDaGVuLCBaaWRlIDx6aWRlLmNoZW5AaW50ZWwuY29tPg0K
+PiA+IENjOiBUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUIgPGdydWItZGV2ZWxAZ251Lm9yZz4N
+Cj4gPiBTdWJqZWN0OiBSZTogW1BBVENIdjJdIG11bHRpYm9vdDI6IGVuYWJsZSBxdWlyay1tb2R1
+bGVzLWFmdGVyLWtlcm5lbA0KPiA+DQo+ID4gRGVhciBaaWRlLA0KPiA+DQo+ID4NCj4gPiBUaGFu
+ayB5b3UgZm9yIHBvc3RpbmcgdmVyc2lvbiAyIG9mIHlvdXIgcGF0Y2guIChQbGVhc2UgYWRkIHYy
+IHRvIHRoZQ0KPiA+IHBhdGNoIHRhZyBuZXh0IHRpbWUuKQ0KPiA+DQo+ID4gTWF5YmUgdXNlIHRo
+ZSBjb21taXQgbWVzc2FnZSBzdW1tYXJ5IGJlbG93Lg0KPiA+DQo+ID4gPiBtdWx0aWJvb3QyOiBJ
+bXBsZW1lbnQgcXVpcmstbW9kdWxlcy1hZnRlci1rZXJuZWwNCj4gPg0KPiA+IEFtIDAzLjA0LjIw
+IHVtIDA5OjM1IHNjaHJpZWIgWmlkZSBDaGVuOg0KPiA+ID4gSW4gbXVsdGlib290MiwgY3VycmVu
+dGx5IHRoZXJlIGlzIG5vIHdheSB0byBjb250cm9sIHdoZXJlIHRvIGxvYWQgdGhlDQo+ID4NCj4g
+PiBNYXliZSBzdGFydCB3aXRoOiBJbiBjb250cmFzdCB0byBNdWxpdGJvb3QgKHYxKSwgaW4gTXVs
+aXRib290IDIsIHRoZXJlDQo+ID4gaXMgY3VycmVudGx5IOKApg0KPiA+DQo+ID4gPiBtb2R1bGVz
+LiBJbiBjYXNlIG9mIHVzZXIgd2FudHMgdG8gcmVzZXJ2ZSBsb3cgYWRkcmVzcyBmb3IgcGFydGlj
+dWxhcg0KPiA+ID4gdXNhZ2UsIHRoaXMgcXVpcmsgaXMgdXNlZnVsIHRvIGxvYWQgdGhlIG1vZHVs
+ZXMgdG8gaGlnaGVyIGFkZHJlc3MuDQo+ID4gPg0KPiA+ID4gVGhpcyBwYXRjaCBtYWtlcyB0aGUg
+cXVpcmsgdG8gbXVsdGlib290MiBieToNCj4gPg0KPiA+IFNvLCBpbXBsZW1lbnQgdGhlIHF1aXJr
+IHF1aXJrLW1vZHVsZXMtYWZ0ZXIta2VybmVsIHRvIGxvYWQgbW9kdWxlcyBhZnRlcg0KPiA+IHRo
+ZSBrZXJuZWwgZm9yIE11bHRpYm9vdCAyIGJ5IHJldXNpbmcgdGhlIGltcGxlbWVudGF0aW9uIGZv
+ciBNdWx0aWJvb3QgKHYxKS4NCj4gPg0KPiA+ID4gLSByZW1vdmUgImlmbmRlZiBHUlVCX1VTRV9N
+VUxUSUJPT1QyIiB0aGF0IGlzIHJlbGF0ZWQgdG8gdGhpcyBsb2dpYy4NCj4gPiA+IC0gZGVmaW5l
+IHNlcGFyYXRlIHZhcmlhYmxlcyBmb3IgYm90aCBtdWx0aWJvb3QgYW5kIG11bHRpYm9vdDIsIGUu
+Zy4NCj4gPiA+ICAgIGdydWJfbXVsdGlib290X3F1aXJrcywgaGlnaGVzdF9sb2FkLCBldGMuDQo+
+ID4gPiAtIGluIGdydWJfbXVsdGlib290Ml9sb2FkKCk6IGNhbGN1bGF0ZSB0aGUgaGlnaGVzdCBs
+b2FkIGFkZHJlc3Mgb2YgcmF3DQo+ID4gPiAgICBpbWFnZSBhbmQgYXNzaWduIGl0IHRvIGdydWJf
+bXVsdGlib290Ml9oaWdoZXN0X2xvYWQuDQo+ID4gPiAtIHRoZSBleGlzdGluZyBjb2RlIGluIG11
+bHRpYm9vdF9lbGZ4eC5jIGlzIGFibGUgdG8gY2FsY3VsYXRlIHRoZQ0KPiA+ID4gICAgaGlnaGVz
+dF9sb2FkIGZvciBtdXRpYm9vdDIgYWxyZWFkeS4NCj4gPiA+DQo+ID4gPiBBdCB0aGUgZW5kLCB0
+aGUgYWRqdXN0ZWQgR1JVQl9NVUxUSUJPT1QoaGlnaGVzdF9sb2FkKSBpcyB1c2VkIGFzIHRoZQ0K
+PiA+ID4gbG93ZXN0IGFkZHJlc3MgdG8gYWxsb2NhdGUgbWVtb3J5IGZvciBsb2FkaW5nIG1vZHVs
+ZXMuDQo+ID4NCj4gPiBUZXN0ZWQgd2l0aCBWTXdhcmUuIDstKQ0KPiANCj4gX19fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18NCj4gR3J1Yi1kZXZlbCBtYWlsaW5n
+IGxpc3QNCj4gR3J1Yi1kZXZlbEBnbnUub3JnDQo+IGh0dHBzOi8vbGlzdHMuZ251Lm9yZy9tYWls
+bWFuL2xpc3RpbmZvL2dydWItZGV2ZWwNCg==
 
