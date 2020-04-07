@@ -1,60 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jLcIb-0007hv-CO
-	for mharc-grub-devel@gnu.org; Mon, 06 Apr 2020 20:41:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59056)
+	id 1jLhYL-0006q1-Hn
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 02:17:41 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34090)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <zide.chen@intel.com>) id 1jLcIY-0007fH-V4
- for grub-devel@gnu.org; Mon, 06 Apr 2020 20:41:03 -0400
+ (envelope-from <dja@axtens.net>) id 1jLhYI-0006my-FD
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 02:17:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <zide.chen@intel.com>) id 1jLcIW-0000KW-Or
- for grub-devel@gnu.org; Mon, 06 Apr 2020 20:41:02 -0400
-Received: from mga11.intel.com ([192.55.52.93]:59440)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <zide.chen@intel.com>) id 1jLcIW-0000Hi-Gd
- for grub-devel@gnu.org; Mon, 06 Apr 2020 20:41:00 -0400
-IronPort-SDR: rhQWrld/OQcY1RwynLmFtsBnSopE8kl5dvuPbSkf6yswxsAKr5lNQn5muKeLR+GAnV3RAo2Y/+
- iM4UJBpY8FuA==
-X-Amp-Result: SKIPPED(no attachment in message)
-X-Amp-File-Uploaded: False
-Received: from orsmga001.jf.intel.com ([10.7.209.18])
- by fmsmga102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 06 Apr 2020 17:40:52 -0700
-IronPort-SDR: EotpQwjoJpLobxgbxphqzIIsIC1fcyaW3d/i6BBagC5lwH1BQ2Qnj71zBRElTTDrFYKBjqglD3
- 3biHusaLdazA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="5.72,352,1580803200"; d="scan'208";a="330026407"
-Received: from orsmsx103.amr.corp.intel.com ([10.22.225.130])
- by orsmga001.jf.intel.com with ESMTP; 06 Apr 2020 17:40:52 -0700
-Received: from orsmsx158.amr.corp.intel.com (10.22.240.20) by
- ORSMSX103.amr.corp.intel.com (10.22.225.130) with Microsoft SMTP Server (TLS)
- id 14.3.439.0; Mon, 6 Apr 2020 17:40:52 -0700
-Received: from orsmsx102.amr.corp.intel.com ([169.254.3.165]) by
- ORSMSX158.amr.corp.intel.com ([169.254.10.99]) with mapi id 14.03.0439.000;
- Mon, 6 Apr 2020 17:40:52 -0700
-From: "Chen, Zide" <zide.chen@intel.com>
-To: Paul Menzel <pmenzel@molgen.mpg.de>
-CC: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: RE: [PATCHv2] multiboot2: enable quirk-modules-after-kernel
-Thread-Topic: [PATCHv2] multiboot2: enable quirk-modules-after-kernel
-Thread-Index: AQHWDFXnIsUsZEELaEq5/KdMc9RZwahszcrw
-Date: Tue, 7 Apr 2020 00:40:51 +0000
-Message-ID: <636297D5EBADD745BF4BDD83AA58243931FCAD04@ORSMSX102.amr.corp.intel.com>
-References: <20200403073539.110-1-zide.chen@intel.com>
- <30c37fec-cefb-80f7-6177-8fb6d758ea80@molgen.mpg.de>
-In-Reply-To: <30c37fec-cefb-80f7-6177-8fb6d758ea80@molgen.mpg.de>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-dlp-product: dlpe-windows
-dlp-version: 11.2.0.6
-dlp-reaction: no-action
-x-originating-ip: [10.22.254.139]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ (envelope-from <dja@axtens.net>) id 1jLhYH-0005XS-7F
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 02:17:38 -0400
+Received: from mail-pj1-x1042.google.com ([2607:f8b0:4864:20::1042]:38231)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
+ (Exim 4.71) (envelope-from <dja@axtens.net>) id 1jLhYH-0005Wi-0i
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 02:17:37 -0400
+Received: by mail-pj1-x1042.google.com with SMTP id m15so308156pje.3
+ for <grub-devel@gnu.org>; Mon, 06 Apr 2020 23:17:36 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=kpWa0ZhDOXHsDn53rO8HBEqYVjyN+9sV/jTeoTbMUIQ=;
+ b=qCp1ZWcdinl+us21UpPuwZtC6/WEm4JOg/Fpa0ZKrPs4UowxkVDHJT6aC6oyWIQ2pC
+ FtiofuPvJDFSXNKUe7x9xohuMdsWthFh0IyKrw8zBu0OhD6kfujIwApkEsLaTmy3Bv2S
+ /fkyuclhLHio94Nt/GMhJHu9BAE2SGPcPd5S8=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=kpWa0ZhDOXHsDn53rO8HBEqYVjyN+9sV/jTeoTbMUIQ=;
+ b=KpAYTxqg1qMDdQSm8saXC1s3xbMoMph4IrVG+7NiO16qHAFzTWWn5TAZdmsvQxovOa
+ p6kst1uTy48Yz69mCyWy5aYRNWUJC4SyiGbMvzBLrbr71F6w1OxEAWBhPHDZ3PI3E823
+ VSXCcN3JJydOCDHuacFVw7TuY+/aSbxeeguaAsxa4mTFVthw9NvUK5Eew66ZI56s7VZt
+ S9S8QvMIz1CE77gOGocHengAf4m0hIAbFmOVJhgVHZdFVBYiityhZ1EPXgRcfBIm7gmG
+ OtjY7dT0lj3tKwiSpXfHvn04rV/NpLmuQ9oM/bgAPqYgWBQqpjuMnbBVWS9A90FhtRjV
+ wFIA==
+X-Gm-Message-State: AGi0PubvoMoSeFz7+6VUOVMAhSy+8hohCuB13d6LsMVtkJX1WlgS4UCc
+ bKg4g0ZGUMKuCcI8u+qMsgirD6OvJWc=
+X-Google-Smtp-Source: APiQypL8c/7143HXiEQNxMBzSDU4KKMBnpbMCdSN4AjaajEoYsY2EmlQeJeVBuFykTEdJXC4xJ7nHQ==
+X-Received: by 2002:a17:90a:aa96:: with SMTP id l22mr398292pjq.1.1586240254916; 
+ Mon, 06 Apr 2020 23:17:34 -0700 (PDT)
+Received: from localhost
+ (2001-44b8-111e-5c00-ed8d-5978-7d9f-d028.static.ipv6.internode.on.net.
+ [2001:44b8:111e:5c00:ed8d:5978:7d9f:d028])
+ by smtp.gmail.com with ESMTPSA id my15sm665898pjb.28.2020.04.06.23.17.33
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 06 Apr 2020 23:17:34 -0700 (PDT)
+From: Daniel Axtens <dja@axtens.net>
+To: grub-devel@gnu.org
+Cc: Daniel Axtens <dja@axtens.net>
+Subject: [PATCH] mkimage: powerpc: fix CHRP note descsz
+Date: Tue,  7 Apr 2020 16:17:26 +1000
+Message-Id: <20200407061726.18460-1-dja@axtens.net>
+X-Mailer: git-send-email 2.20.1
 MIME-Version: 1.0
-X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
-X-Received-From: 192.55.52.93
+Content-Transfer-Encoding: 8bit
+X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
+ recognized.
+X-Received-From: 2607:f8b0:4864:20::1042
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -66,40 +66,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Apr 2020 00:41:04 -0000
+X-List-Received-Date: Tue, 07 Apr 2020 06:17:39 -0000
 
-SGkgUGF1bCwNCg0KVGhhbiBrIHlvdSB2ZXJ5IG11Y2ggZm9yIHlvdXIgY29tbWVudHMhIFdpbGwg
-cmV2aXNlIHRoZSBjb21taXQgbWVzc2FnZXMgYmFzZSBvbiB5b3VyIGNvbW1lbnRzLg0KSSBoYXZl
-IHRlc3RlZCBvbiBWaXJ0dWFsQm94IGJ1dCB3aWxsIHRlc3Qgb24gVk1XYXJlIGJlZm9yZSBzZW5k
-aW5nIG91dCBWMy4NCg0KQmVzdCBSZWdhcmRzLA0KWmlkZQ0KDQo+IC0tLS0tT3JpZ2luYWwgTWVz
-c2FnZS0tLS0tDQo+IEZyb206IFBhdWwgTWVuemVsIDxwbWVuemVsQG1vbGdlbi5tcGcuZGU+DQo+
-IFNlbnQ6IE1vbmRheSwgQXByaWwgNiwgMjAyMCAxOjU3IFBNDQo+IFRvOiBDaGVuLCBaaWRlIDx6
-aWRlLmNoZW5AaW50ZWwuY29tPg0KPiBDYzogVGhlIGRldmVsb3BtZW50IG9mIEdOVSBHUlVCIDxn
-cnViLWRldmVsQGdudS5vcmc+DQo+IFN1YmplY3Q6IFJlOiBbUEFUQ0h2Ml0gbXVsdGlib290Mjog
-ZW5hYmxlIHF1aXJrLW1vZHVsZXMtYWZ0ZXIta2VybmVsDQo+IA0KPiBEZWFyIFppZGUsDQo+IA0K
-PiANCj4gVGhhbmsgeW91IGZvciBwb3N0aW5nIHZlcnNpb24gMiBvZiB5b3VyIHBhdGNoLiAoUGxl
-YXNlIGFkZCB2MiB0byB0aGUNCj4gcGF0Y2ggdGFnIG5leHQgdGltZS4pDQo+IA0KPiBNYXliZSB1
-c2UgdGhlIGNvbW1pdCBtZXNzYWdlIHN1bW1hcnkgYmVsb3cuDQo+IA0KPiA+IG11bHRpYm9vdDI6
-IEltcGxlbWVudCBxdWlyay1tb2R1bGVzLWFmdGVyLWtlcm5lbA0KPiANCj4gQW0gMDMuMDQuMjAg
-dW0gMDk6MzUgc2NocmllYiBaaWRlIENoZW46DQo+ID4gSW4gbXVsdGlib290MiwgY3VycmVudGx5
-IHRoZXJlIGlzIG5vIHdheSB0byBjb250cm9sIHdoZXJlIHRvIGxvYWQgdGhlDQo+IA0KPiBNYXli
-ZSBzdGFydCB3aXRoOiBJbiBjb250cmFzdCB0byBNdWxpdGJvb3QgKHYxKSwgaW4gTXVsaXRib290
-IDIsIHRoZXJlDQo+IGlzIGN1cnJlbnRseSDigKYNCj4gDQo+ID4gbW9kdWxlcy4gSW4gY2FzZSBv
-ZiB1c2VyIHdhbnRzIHRvIHJlc2VydmUgbG93IGFkZHJlc3MgZm9yIHBhcnRpY3VsYXINCj4gPiB1
-c2FnZSwgdGhpcyBxdWlyayBpcyB1c2VmdWwgdG8gbG9hZCB0aGUgbW9kdWxlcyB0byBoaWdoZXIg
-YWRkcmVzcy4NCj4gPg0KPiA+IFRoaXMgcGF0Y2ggbWFrZXMgdGhlIHF1aXJrIHRvIG11bHRpYm9v
-dDIgYnk6DQo+IA0KPiBTbywgaW1wbGVtZW50IHRoZSBxdWlyayBxdWlyay1tb2R1bGVzLWFmdGVy
-LWtlcm5lbCB0byBsb2FkIG1vZHVsZXMgYWZ0ZXINCj4gdGhlIGtlcm5lbCBmb3IgTXVsdGlib290
-IDIgYnkgcmV1c2luZyB0aGUgaW1wbGVtZW50YXRpb24gZm9yIE11bHRpYm9vdCAodjEpLg0KPiAN
-Cj4gPiAtIHJlbW92ZSAiaWZuZGVmIEdSVUJfVVNFX01VTFRJQk9PVDIiIHRoYXQgaXMgcmVsYXRl
-ZCB0byB0aGlzIGxvZ2ljLg0KPiA+IC0gZGVmaW5lIHNlcGFyYXRlIHZhcmlhYmxlcyBmb3IgYm90
-aCBtdWx0aWJvb3QgYW5kIG11bHRpYm9vdDIsIGUuZy4NCj4gPiAgICBncnViX211bHRpYm9vdF9x
-dWlya3MsIGhpZ2hlc3RfbG9hZCwgZXRjLg0KPiA+IC0gaW4gZ3J1Yl9tdWx0aWJvb3QyX2xvYWQo
-KTogY2FsY3VsYXRlIHRoZSBoaWdoZXN0IGxvYWQgYWRkcmVzcyBvZiByYXcNCj4gPiAgICBpbWFn
-ZSBhbmQgYXNzaWduIGl0IHRvIGdydWJfbXVsdGlib290Ml9oaWdoZXN0X2xvYWQuDQo+ID4gLSB0
-aGUgZXhpc3RpbmcgY29kZSBpbiBtdWx0aWJvb3RfZWxmeHguYyBpcyBhYmxlIHRvIGNhbGN1bGF0
-ZSB0aGUNCj4gPiAgICBoaWdoZXN0X2xvYWQgZm9yIG11dGlib290MiBhbHJlYWR5Lg0KPiA+DQo+
-ID4gQXQgdGhlIGVuZCwgdGhlIGFkanVzdGVkIEdSVUJfTVVMVElCT09UKGhpZ2hlc3RfbG9hZCkg
-aXMgdXNlZCBhcyB0aGUNCj4gPiBsb3dlc3QgYWRkcmVzcyB0byBhbGxvY2F0ZSBtZW1vcnkgZm9y
-IGxvYWRpbmcgbW9kdWxlcy4NCj4gDQo+IFRlc3RlZCB3aXRoIFZNd2FyZS4gOy0pDQoNCg==
+Currently, an image generated with 'grub-mkimage -n' causes an error when
+read with 'readelf -a':
+
+Displaying notes found at file offset 0x000106f0 with length 0x0000002c:
+  Owner                Data size        Description
+readelf: Warning: note with invalid namesz and/or descsz found at offset 0x0
+readelf: Warning:  type: 0x1275, namesize: 0x00000008, descsize: 0x0000002c, alignment: 4
+
+This is because the descsz of the CHRP note is set to
+ sizeof (struct grub_ieee1275_note)
+which is the size of the entire note, including name and elf header. The
+desczs should contain only the contents, not the name and header sizes.
+
+Set the descsz instead to 'sizeof (struct grub_ieee1275_note_desc)'
+
+Resultant readelf output:
+
+Displaying notes found at file offset 0x00010710 with length 0x0000002c:
+  Owner                Data size        Description
+  PowerPC              0x00000018       Unknown note type: (0x00001275)
+   description data: ff ff ff ff 00 c0 00 00 ff ff ff ff ff ff ff ff ff ff ff ff 00 00 40 00
+
+So far as I can tell this issue has existed for as long as the note
+generation code has existed, but I guess nothing really checks descsz.
+
+Signed-off-by: Daniel Axtens <dja@axtens.net>
+
+---
+
+These days you can't (AFAICT) add a note section with grub-install, you
+have to use grub-mkimage and install the binary manually, so the change is
+unlikely to cause a regression. I also can't find any code in SLOF that
+would read this note, so I guess it's only the proprietary IBM hypervisor
+that looks for it. Nonetheless, it would be nice to have the fix: I ended
+up duplicating the bug into some new code I'm writing to add a different
+note section at the end of the binary and it cost me a fair bit of time.
+---
+ util/grub-mkimagexx.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
+index d16ec63a16ff..ab6dfab79242 100644
+--- a/util/grub-mkimagexx.c
++++ b/util/grub-mkimagexx.c
+@@ -463,7 +463,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
+       grub_util_info ("adding CHRP NOTE segment");
+ 
+       note_ptr->header.n_namesz = grub_host_to_target32 (sizeof (GRUB_IEEE1275_NOTE_NAME));
+-      note_ptr->header.n_descsz = grub_host_to_target32 (note_size);
++      note_ptr->header.n_descsz = grub_host_to_target32 (sizeof (struct grub_ieee1275_note_desc));
+       note_ptr->header.n_type = grub_host_to_target32 (GRUB_IEEE1275_NOTE_TYPE);
+       strcpy (note_ptr->name, GRUB_IEEE1275_NOTE_NAME);
+       note_ptr->descriptor.real_mode = grub_host_to_target32 (0xffffffff);
+-- 
+2.20.1
+
 
