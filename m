@@ -1,60 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jLhYL-0006q1-Hn
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 02:17:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34090)
+	id 1jLhla-0002Re-4g
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 02:31:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35340)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dja@axtens.net>) id 1jLhYI-0006my-FD
- for grub-devel@gnu.org; Tue, 07 Apr 2020 02:17:39 -0400
+ (envelope-from <zide.chen@intel.com>) id 1jLhlV-0002Ok-Rl
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 02:31:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dja@axtens.net>) id 1jLhYH-0005XS-7F
- for grub-devel@gnu.org; Tue, 07 Apr 2020 02:17:38 -0400
-Received: from mail-pj1-x1042.google.com ([2607:f8b0:4864:20::1042]:38231)
- by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_128_CBC_SHA1:16)
- (Exim 4.71) (envelope-from <dja@axtens.net>) id 1jLhYH-0005Wi-0i
- for grub-devel@gnu.org; Tue, 07 Apr 2020 02:17:37 -0400
-Received: by mail-pj1-x1042.google.com with SMTP id m15so308156pje.3
- for <grub-devel@gnu.org>; Mon, 06 Apr 2020 23:17:36 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=kpWa0ZhDOXHsDn53rO8HBEqYVjyN+9sV/jTeoTbMUIQ=;
- b=qCp1ZWcdinl+us21UpPuwZtC6/WEm4JOg/Fpa0ZKrPs4UowxkVDHJT6aC6oyWIQ2pC
- FtiofuPvJDFSXNKUe7x9xohuMdsWthFh0IyKrw8zBu0OhD6kfujIwApkEsLaTmy3Bv2S
- /fkyuclhLHio94Nt/GMhJHu9BAE2SGPcPd5S8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=kpWa0ZhDOXHsDn53rO8HBEqYVjyN+9sV/jTeoTbMUIQ=;
- b=KpAYTxqg1qMDdQSm8saXC1s3xbMoMph4IrVG+7NiO16qHAFzTWWn5TAZdmsvQxovOa
- p6kst1uTy48Yz69mCyWy5aYRNWUJC4SyiGbMvzBLrbr71F6w1OxEAWBhPHDZ3PI3E823
- VSXCcN3JJydOCDHuacFVw7TuY+/aSbxeeguaAsxa4mTFVthw9NvUK5Eew66ZI56s7VZt
- S9S8QvMIz1CE77gOGocHengAf4m0hIAbFmOVJhgVHZdFVBYiityhZ1EPXgRcfBIm7gmG
- OtjY7dT0lj3tKwiSpXfHvn04rV/NpLmuQ9oM/bgAPqYgWBQqpjuMnbBVWS9A90FhtRjV
- wFIA==
-X-Gm-Message-State: AGi0PubvoMoSeFz7+6VUOVMAhSy+8hohCuB13d6LsMVtkJX1WlgS4UCc
- bKg4g0ZGUMKuCcI8u+qMsgirD6OvJWc=
-X-Google-Smtp-Source: APiQypL8c/7143HXiEQNxMBzSDU4KKMBnpbMCdSN4AjaajEoYsY2EmlQeJeVBuFykTEdJXC4xJ7nHQ==
-X-Received: by 2002:a17:90a:aa96:: with SMTP id l22mr398292pjq.1.1586240254916; 
- Mon, 06 Apr 2020 23:17:34 -0700 (PDT)
-Received: from localhost
- (2001-44b8-111e-5c00-ed8d-5978-7d9f-d028.static.ipv6.internode.on.net.
- [2001:44b8:111e:5c00:ed8d:5978:7d9f:d028])
- by smtp.gmail.com with ESMTPSA id my15sm665898pjb.28.2020.04.06.23.17.33
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 06 Apr 2020 23:17:34 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
+ (envelope-from <zide.chen@intel.com>) id 1jLhlT-0004K1-FH
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 02:31:16 -0400
+Received: from mga04.intel.com ([192.55.52.120]:43968)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <zide.chen@intel.com>) id 1jLhlT-0004GF-5M
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 02:31:15 -0400
+IronPort-SDR: Y1WpO/Ro0WzUzwlDAbjr393oM/PHfp4hhx0uO1fTXBpUVO/oG5mWFpWi7e9LpeC32jLnw0Uvnj
+ ZJdfGRrE77Ag==
+X-Amp-Result: SKIPPED(no attachment in message)
+X-Amp-File-Uploaded: False
+Received: from fmsmga006.fm.intel.com ([10.253.24.20])
+ by fmsmga104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 06 Apr 2020 23:31:11 -0700
+IronPort-SDR: KUyLGlDwF40WaurcpRhdMzD9lm/Z/WMHvwq42SxDvU+DHr3iogmzFaWoMcabAIpccXtZRKempv
+ uQQvlZhr1D5Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="5.72,353,1580803200"; d="scan'208";a="452333324"
+Received: from tenghu-mobl.amr.corp.intel.com (HELO
+ zedchen-MOBL.amr.corp.intel.com) ([10.212.186.187])
+ by fmsmga006.fm.intel.com with ESMTP; 06 Apr 2020 23:31:11 -0700
+From: Zide Chen <zide.chen@intel.com>
 To: grub-devel@gnu.org
-Cc: Daniel Axtens <dja@axtens.net>
-Subject: [PATCH] mkimage: powerpc: fix CHRP note descsz
-Date: Tue,  7 Apr 2020 16:17:26 +1000
-Message-Id: <20200407061726.18460-1-dja@axtens.net>
-X-Mailer: git-send-email 2.20.1
+Cc: Zide Chen <zide.chen@intel.com>
+Subject: [PATCH V3] multiboot2: Implement quirk-modules-after-kernel
+Date: Mon,  6 Apr 2020 23:30:51 -0700
+Message-Id: <20200407063051.149-1-zide.chen@intel.com>
+X-Mailer: git-send-email 2.26.0
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-detected-operating-system: by eggs.gnu.org: Genre and OS details not
- recognized.
-X-Received-From: 2607:f8b0:4864:20::1042
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
+X-Received-From: 192.55.52.120
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -66,62 +48,207 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Apr 2020 06:17:39 -0000
+X-List-Received-Date: Tue, 07 Apr 2020 06:31:19 -0000
 
-Currently, an image generated with 'grub-mkimage -n' causes an error when
-read with 'readelf -a':
+In contrast to Mulitboot, in Mulitboot2, there is currently no way to
+control where to load the modules to. This could be a problem, e.g., the
+OS loaded by Multiboot2 needs to reserve low address for some particular
+purposes and not for loading modules.
 
-Displaying notes found at file offset 0x000106f0 with length 0x0000002c:
-  Owner                Data size        Description
-readelf: Warning: note with invalid namesz and/or descsz found at offset 0x0
-readelf: Warning:  type: 0x1275, namesize: 0x00000008, descsize: 0x0000002c, alignment: 4
+This patch implements the quirk quirk-modules-after-kernel to load modules
+to address after the kernel for Multiboot2 by reusing the implementation
+for Multiboot:
 
-This is because the descsz of the CHRP note is set to
- sizeof (struct grub_ieee1275_note)
-which is the size of the entire note, including name and elf header. The
-desczs should contain only the contents, not the name and header sizes.
+- remove "ifndef GRUB_USE_MULTIBOOT2" that is handling this quirk.
+- define separate variables for both Multiboot and Multiboot2, e.g.,
+  grub_multiboot_quirks, highest_load, etc.
+- in grub_multiboot2_load(): calculate the highest load address of raw
+  image and assign it to grub_multiboot2_highest_load.
+- the existing code in multiboot_elfxx.c is able to calculate the
+  highest_load for Mutiboot2 already.
 
-Set the descsz instead to 'sizeof (struct grub_ieee1275_note_desc)'
+Tested on KBL NUC loading ACRN Hypervisor.
 
-Resultant readelf output:
+v3: update commit messages
 
-Displaying notes found at file offset 0x00010710 with length 0x0000002c:
-  Owner                Data size        Description
-  PowerPC              0x00000018       Unknown note type: (0x00001275)
-   description data: ff ff ff ff 00 c0 00 00 ff ff ff ff ff ff ff ff ff ff ff ff 00 00 40 00
-
-So far as I can tell this issue has existed for as long as the note
-generation code has existed, but I guess nothing really checks descsz.
-
-Signed-off-by: Daniel Axtens <dja@axtens.net>
-
+Signed-off-by: Zide Chen <zide.chen@intel.com>
 ---
+ grub-core/loader/i386/multiboot_mbi.c |  1 -
+ grub-core/loader/multiboot.c          | 23 ++++++++++++-----------
+ grub-core/loader/multiboot_elfxx.c    |  7 ++++---
+ grub-core/loader/multiboot_mbi2.c     |  2 ++
+ include/grub/multiboot.h              |  1 +
+ include/grub/multiboot2.h             |  8 ++++++++
+ 6 files changed, 27 insertions(+), 15 deletions(-)
 
-These days you can't (AFAICT) add a note section with grub-install, you
-have to use grub-mkimage and install the binary manually, so the change is
-unlikely to cause a regression. I also can't find any code in SLOF that
-would read this note, so I guess it's only the proprietary IBM hypervisor
-that looks for it. Nonetheless, it would be nice to have the fix: I ended
-up duplicating the bug into some new code I'm writing to add a different
-note section at the end of the binary and it cost me a fair bit of time.
----
- util/grub-mkimagexx.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/util/grub-mkimagexx.c b/util/grub-mkimagexx.c
-index d16ec63a16ff..ab6dfab79242 100644
---- a/util/grub-mkimagexx.c
-+++ b/util/grub-mkimagexx.c
-@@ -463,7 +463,7 @@ SUFFIX (grub_mkimage_generate_elf) (const struct grub_install_image_target_desc
-       grub_util_info ("adding CHRP NOTE segment");
+diff --git a/grub-core/loader/i386/multiboot_mbi.c b/grub-core/loader/i386/multiboot_mbi.c
+index ad3cc292fd18..18aaac847011 100644
+--- a/grub-core/loader/i386/multiboot_mbi.c
++++ b/grub-core/loader/i386/multiboot_mbi.c
+@@ -63,7 +63,6 @@ static int bootdev_set;
+ static grub_size_t elf_sec_num, elf_sec_entsize;
+ static unsigned elf_sec_shstrndx;
+ static void *elf_sections;
+-grub_multiboot_quirks_t grub_multiboot_quirks;
  
-       note_ptr->header.n_namesz = grub_host_to_target32 (sizeof (GRUB_IEEE1275_NOTE_NAME));
--      note_ptr->header.n_descsz = grub_host_to_target32 (note_size);
-+      note_ptr->header.n_descsz = grub_host_to_target32 (sizeof (struct grub_ieee1275_note_desc));
-       note_ptr->header.n_type = grub_host_to_target32 (GRUB_IEEE1275_NOTE_TYPE);
-       strcpy (note_ptr->name, GRUB_IEEE1275_NOTE_NAME);
-       note_ptr->descriptor.real_mode = grub_host_to_target32 (0xffffffff);
+ static grub_err_t
+ load_kernel (grub_file_t file, const char *filename,
+diff --git a/grub-core/loader/multiboot.c b/grub-core/loader/multiboot.c
+index 4a98d7082598..f9f66378dfb2 100644
+--- a/grub-core/loader/multiboot.c
++++ b/grub-core/loader/multiboot.c
+@@ -32,6 +32,8 @@
+ #include <grub/multiboot2.h>
+ #define GRUB_MULTIBOOT_CONSOLE_FRAMEBUFFER GRUB_MULTIBOOT2_CONSOLE_FRAMEBUFFER
+ #define GRUB_MULTIBOOT_CONSOLE_EGA_TEXT GRUB_MULTIBOOT2_CONSOLE_EGA_TEXT
++#define GRUB_MULTIBOOT_QUIRKS_NONE GRUB_MULTIBOOT2_QUIRKS_NONE
++#define GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL GRUB_MULTIBOOT2_QUIRK_MODULES_AFTER_KERNEL
+ #define GRUB_MULTIBOOT(x) grub_multiboot2_ ## x
+ #else
+ #include <grub/multiboot.h>
+@@ -210,7 +212,8 @@ grub_multiboot_unload (void)
+   return GRUB_ERR_NONE;
+ }
+ 
+-static grub_uint64_t highest_load;
++GRUB_MULTIBOOT (quirks_t) GRUB_MULTIBOOT (quirks);
++grub_uint64_t GRUB_MULTIBOOT (highest_load);
+ 
+ #define MULTIBOOT_LOAD_ELF64
+ #include "multiboot_elfxx.c"
+@@ -291,32 +294,32 @@ grub_cmd_multiboot (grub_command_t cmd __attribute__ ((unused)),
+ 
+   grub_loader_unset ();
+ 
+-  highest_load = 0;
++  GRUB_MULTIBOOT (highest_load) = 0;
+ 
+-#ifndef GRUB_USE_MULTIBOOT2
+-  grub_multiboot_quirks = GRUB_MULTIBOOT_QUIRKS_NONE;
++  GRUB_MULTIBOOT (quirks) = GRUB_MULTIBOOT_QUIRKS_NONE;
+   int option_found = 0;
+ 
+   do
+     {
+       option_found = 0;
++#ifndef GRUB_USE_MULTIBOOT2
+       if (argc != 0 && grub_strcmp (argv[0], "--quirk-bad-kludge") == 0)
+ 	{
+ 	  argc--;
+ 	  argv++;
+ 	  option_found = 1;
+-	  grub_multiboot_quirks |= GRUB_MULTIBOOT_QUIRK_BAD_KLUDGE;
++	  GRUB_MULTIBOOT (quirks) |= GRUB_MULTIBOOT_QUIRK_BAD_KLUDGE;
+ 	}
++#endif
+ 
+       if (argc != 0 && grub_strcmp (argv[0], "--quirk-modules-after-kernel") == 0)
+ 	{
+ 	  argc--;
+ 	  argv++;
+ 	  option_found = 1;
+-	  grub_multiboot_quirks |= GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL;
++	  GRUB_MULTIBOOT (quirks) |= GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL;
+ 	}
+     } while (option_found);
+-#endif
+ 
+   if (argc == 0)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+@@ -392,11 +395,9 @@ grub_cmd_module (grub_command_t cmd __attribute__ ((unused)),
+   if (! file)
+     return grub_errno;
+ 
+-#ifndef GRUB_USE_MULTIBOOT2
+   lowest_addr = 0x100000;
+-  if (grub_multiboot_quirks & GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL)
+-    lowest_addr = ALIGN_UP (highest_load + 1048576, 4096);
+-#endif
++  if (GRUB_MULTIBOOT (quirks) & GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL)
++    lowest_addr = ALIGN_UP (GRUB_MULTIBOOT (highest_load) + 1048576, 4096);
+ 
+   size = grub_file_size (file);
+   if (size)
+diff --git a/grub-core/loader/multiboot_elfxx.c b/grub-core/loader/multiboot_elfxx.c
+index 70cd1db513e6..8adce7b3489b 100644
+--- a/grub-core/loader/multiboot_elfxx.c
++++ b/grub-core/loader/multiboot_elfxx.c
+@@ -89,17 +89,18 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t *mld)
+     if (phdr(i)->p_type == PT_LOAD)
+       {
+ 	mld->link_base_addr = grub_min (mld->link_base_addr, phdr(i)->p_paddr);
+-	highest_load = grub_max (highest_load, phdr(i)->p_paddr + phdr(i)->p_memsz);
++	GRUB_MULTIBOOT (highest_load) = grub_max (GRUB_MULTIBOOT (highest_load),
++			phdr(i)->p_paddr + phdr(i)->p_memsz);
+       }
+ 
+ #ifdef MULTIBOOT_LOAD_ELF64
+-  if (highest_load >= 0x100000000)
++  if (GRUB_MULTIBOOT(highest_load) >= 0x100000000)
+     return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
+ #endif
+ 
+   if (mld->relocatable)
+     {
+-      load_size = highest_load - mld->link_base_addr;
++      load_size = GRUB_MULTIBOOT(highest_load) - mld->link_base_addr;
+ 
+       grub_dprintf ("multiboot_loader", "align=0x%lx, preference=0x%x, "
+ 		    "load_size=0x%x, avoid_efi_boot_services=%d\n",
+diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
+index 18e766c7b31c..3883732df531 100644
+--- a/grub-core/loader/multiboot_mbi2.c
++++ b/grub-core/loader/multiboot_mbi2.c
+@@ -315,8 +315,10 @@ grub_multiboot2_load (grub_file_t file, const char *filename)
+ 	  grub_free (mld.buffer);
+ 	  return err;
+ 	}
++
+       mld.link_base_addr = load_addr;
+       mld.load_base_addr = get_physical_target_address (ch);
++      grub_multiboot2_highest_load = mld.load_base_addr + code_size;
+       source = get_virtual_current_address (ch);
+ 
+       grub_dprintf ("multiboot_loader", "link_base_addr=0x%x, load_base_addr=0x%x, "
+diff --git a/include/grub/multiboot.h b/include/grub/multiboot.h
+index bd0a9873e6c1..3d7c5ad29318 100644
+--- a/include/grub/multiboot.h
++++ b/include/grub/multiboot.h
+@@ -107,6 +107,7 @@ grub_multiboot_load_elf (mbi_load_data_t *mld);
+ extern grub_size_t grub_multiboot_pure_size;
+ extern grub_size_t grub_multiboot_alloc_mbi;
+ extern grub_uint32_t grub_multiboot_payload_eip;
++extern grub_uint64_t grub_multiboot_highest_load;
+ 
+ 
+ #endif /* ! GRUB_MULTIBOOT_HEADER */
+diff --git a/include/grub/multiboot2.h b/include/grub/multiboot2.h
+index 502d34ef1804..fa74508afcda 100644
+--- a/include/grub/multiboot2.h
++++ b/include/grub/multiboot2.h
+@@ -27,6 +27,13 @@
+ #include <grub/types.h>
+ #include <grub/err.h>
+ 
++typedef enum
++  {
++    GRUB_MULTIBOOT2_QUIRKS_NONE = 0,
++    GRUB_MULTIBOOT2_QUIRK_MODULES_AFTER_KERNEL = 1
++  } grub_multiboot2_quirks_t;
++extern grub_multiboot2_quirks_t grub_multiboot2_quirks;
++
+ extern struct grub_relocator *grub_multiboot2_relocator;
+ 
+ void grub_multiboot2 (int argc, char *argv[]);
+@@ -99,6 +106,7 @@ grub_multiboot2_load_elf (mbi_load_data_t *mld);
+ extern grub_size_t grub_multiboot2_pure_size;
+ extern grub_size_t grub_multiboot2_alloc_mbi;
+ extern grub_uint32_t grub_multiboot2_payload_eip;
++extern grub_uint64_t grub_multiboot2_highest_load;
+ 
+ 
+ #endif /* ! GRUB_MULTIBOOT_HEADER */
 -- 
-2.20.1
+2.17.1
 
 
