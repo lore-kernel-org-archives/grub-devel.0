@@ -1,45 +1,82 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jLkPH-0000Ur-NP
-	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 05:20:31 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:32836)
+	id 1jLkTP-0007FH-Bf
+	for mharc-grub-devel@gnu.org; Tue, 07 Apr 2020 05:24:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33696)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <lukasz.hawrylko@linux.intel.com>) id 1jLkPF-0000SM-Bi
- for grub-devel@gnu.org; Tue, 07 Apr 2020 05:20:30 -0400
+ (envelope-from <javierm@redhat.com>) id 1jLkTM-00079f-So
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 05:24:45 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <lukasz.hawrylko@linux.intel.com>) id 1jLkPE-0007Fw-Bi
- for grub-devel@gnu.org; Tue, 07 Apr 2020 05:20:29 -0400
-Received: from mga17.intel.com ([192.55.52.151]:36246)
+ (envelope-from <javierm@redhat.com>) id 1jLkTK-0002tl-QH
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 05:24:44 -0400
+Received: from us-smtp-1.mimecast.com ([207.211.31.81]:50394
+ helo=us-smtp-delivery-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <lukasz.hawrylko@linux.intel.com>)
- id 1jLkPE-0007B3-12
- for grub-devel@gnu.org; Tue, 07 Apr 2020 05:20:28 -0400
-IronPort-SDR: f+QYCR9Bk345oUn8ghTZGL0Vg7NrGN5RtgsKXPfvFMtaRUEWUqQjgnykAgDFbs4QXYVfltJauV
- X5Ru70GmqHPQ==
-X-Amp-Result: SKIPPED(no attachment in message)
-X-Amp-File-Uploaded: False
-Received: from orsmga005.jf.intel.com ([10.7.209.41])
- by fmsmga107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Apr 2020 02:20:21 -0700
-IronPort-SDR: 277oZuy7cWrI4vFiCRspiPrTEnuAq3R1Da/XAeqGh1Y4Tyjeoe/FqvCfrxLAAZKLl40aFTPZyd
- 7W3Zuw1JZSDw==
-X-IronPort-AV: E=Sophos;i="5.72,353,1580803200"; d="scan'208";a="424687055"
-Received: from lhawrylk-desk.ger.corp.intel.com ([10.213.22.18])
- by orsmga005-auth.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 07 Apr 2020 02:20:20 -0700
-Message-ID: <439f213dde627977b351422c5afd4a4f4fd0f8a4.camel@linux.intel.com>
-Subject: Re: [PATCH V3] multiboot2: Implement quirk-modules-after-kernel
-From: Lukasz Hawrylko <lukasz.hawrylko@linux.intel.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Zide Chen <zide.chen@intel.com>
-Date: Tue, 07 Apr 2020 11:20:18 +0200
-In-Reply-To: <20200407063051.149-1-zide.chen@intel.com>
-References: <20200407063051.149-1-zide.chen@intel.com>
-Content-Type: text/plain; charset="UTF-8"
-User-Agent: Evolution 3.34.4 (3.34.4-1.fc31) 
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jLkTK-0002tR-M0
+ for grub-devel@gnu.org; Tue, 07 Apr 2020 05:24:42 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1586251482;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=BoXREXgkSQ2Gh1ssstEw6TytBvnvZbPQgYRfEqXOGvM=;
+ b=e4gJx1IHusYB2JrFT24pJ0sPYRzixe2vQnfh5ZY0jrGEBczZS6vXNoMIauciXq9FZMuO9y
+ 7ZklBylzAMk2/Fg1ZOu5y19gcnSnS8AZDsC4TCOr1A/bW5NqwXDRskqhQKhVsugbYB7+Sr
+ G8Hi0mbB4fZE0vkQ8zquJfcx19mUQxw=
+Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com
+ [209.85.208.71]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-477-f5V-u240NKmCsyhxQ5ujqg-1; Tue, 07 Apr 2020 05:24:41 -0400
+X-MC-Unique: f5V-u240NKmCsyhxQ5ujqg-1
+Received: by mail-ed1-f71.google.com with SMTP id h12so2533159edv.11
+ for <grub-devel@gnu.org>; Tue, 07 Apr 2020 02:24:40 -0700 (PDT)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:subject:to:cc:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=BoXREXgkSQ2Gh1ssstEw6TytBvnvZbPQgYRfEqXOGvM=;
+ b=oP2hbZUPCzQBON7Bz4ojfPQPHjAdXSPNE9yj3oC61CzpxnjjFvOjIXS4igwCnnIg+W
+ BqZCY9HZHwnPXPcPbGnsCxYjFDpyVxEJUFA2N6XP4RJKOvqHCiGnqhyDhzzR+B3+Nlkv
+ Xe9m/3SiqZlA3//VFxb/5sgHnfxOKTijOiwNHo+uLa0nhXGw98sCK5LXV1kOFdsru9eJ
+ rp/42wOoHvtfpAtOqdwLp38j699QOQw+3JsL0jMSdqZhTI76OPEcBQPW3CZ8Ai2n7YeS
+ MJPO3AXT3BWns217k6SlsTeQlN+0zZwpIxMydL8IeNXMPtS1So+gxt1WCzlrVwvYgE5V
+ TgOQ==
+X-Gm-Message-State: AGi0PuYzYoBLQYsaXNS5ODNqqUUIUNECLZzi1CKWTeVCwzpbpoenZUQZ
+ 1YgwtRhJrspNJuz8kDd2TbnxhtXZBKMbFMNmVz/yWVvqw81JVxvOOvIoLocBQ7tH28Yaht48GXI
+ /BDLqzcQX4Uc=
+X-Received: by 2002:a17:906:b2c4:: with SMTP id
+ cf4mr1168569ejb.190.1586251479675; 
+ Tue, 07 Apr 2020 02:24:39 -0700 (PDT)
+X-Google-Smtp-Source: APiQypL7tBnpYQ3JoxdZwhH6s0JMIdBsLo7ItEcVo3n32binT4R8RX1FuIqF3WqeGsyPtIUROuL1jw==
+X-Received: by 2002:a17:906:b2c4:: with SMTP id
+ cf4mr1168559ejb.190.1586251479536; 
+ Tue, 07 Apr 2020 02:24:39 -0700 (PDT)
+Received: from ?IPv6:2a01:c50f:ab80:6700:527f:85b3:5615:ff0b?
+ ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
+ by smtp.gmail.com with ESMTPSA id w4sm3176126ejz.44.2020.04.07.02.24.38
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 07 Apr 2020 02:24:38 -0700 (PDT)
+Subject: Re: [PATCH v2 1/4] configure: Drop unneeded TARGET_CFLAGS expansion
+To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
+Cc: eschwartz@archlinux.org, floppym@gentoo.org, leif@nuviainc.com,
+ olaf@aepfle.de, phcoder@gmail.com, pjones@redhat.com
+References: <20200403124503.12779-1-daniel.kiper@oracle.com>
+ <20200403124503.12779-2-daniel.kiper@oracle.com>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <60db7d27-ece3-551d-eb7b-400a87fdd25e@redhat.com>
+Date: Tue, 7 Apr 2020 11:24:35 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.6.0
 MIME-Version: 1.0
+In-Reply-To: <20200403124503.12779-2-daniel.kiper@oracle.com>
+Content-Language: en-US
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=windows-1252
 Content-Transfer-Encoding: 7bit
-X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
-X-Received-From: 192.55.52.151
+X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
+ [fuzzy]
+X-Received-From: 207.211.31.81
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -51,37 +88,33 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 07 Apr 2020 09:20:30 -0000
+X-List-Received-Date: Tue, 07 Apr 2020 09:24:46 -0000
 
-On Mon, 2020-04-06 at 23:30 -0700, Zide Chen wrote:
-> @@ -392,11 +395,9 @@ grub_cmd_module (grub_command_t cmd __attribute__ ((unused)),
->    if (! file)
->      return grub_errno;
->  
-> -#ifndef GRUB_USE_MULTIBOOT2
->    lowest_addr = 0x100000;
-> -  if (grub_multiboot_quirks & GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL)
-> -    lowest_addr = ALIGN_UP (highest_load + 1048576, 4096);
-> -#endif
-> +  if (GRUB_MULTIBOOT (quirks) & GRUB_MULTIBOOT_QUIRK_MODULES_AFTER_KERNEL)
-> +    lowest_addr = ALIGN_UP (GRUB_MULTIBOOT (highest_load) + 1048576, 4096);
->  
->    size = grub_file_size (file);
->    if (size)
+On 4/3/20 2:45 PM, Daniel Kiper wrote:
+> Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> ---
+>  configure.ac | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
+> diff --git a/configure.ac b/configure.ac
+> index 88c0adbae..b2576b013 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -77,7 +77,7 @@ grub_TRANSFORM([grub-file])
+>  
+>  # Optimization flag.  Allow user to override.
+>  if test "x$TARGET_CFLAGS" = x; then
+> -  TARGET_CFLAGS="$TARGET_CFLAGS -Os"
+> +  TARGET_CFLAGS=-Os
+>  fi
+>
 
-Hi Zide
+Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
 
-Above modification changes another behavior. Before your patch, lowest
-address for multiboot2 modules allocation was 0x0, now, when you removed
-#ifndef, it is set to 1MB even if quirk is not enabled. I think that it
-is worth to mention than in commit message.
-
-To be honest, I was going to submit patch that sets lowest_addr to
-0x1000 by default, so from my perspective your 'undocumented' change is
-good, 1MB works for my project too.
-
-Thanks,
-Lukasz
+Best regards,
+-- 
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
 
 
