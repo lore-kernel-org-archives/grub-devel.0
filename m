@@ -1,77 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jOfLW-0007Ag-Uc
-	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2020 06:32:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44376)
+	id 1jOgn6-0001kL-2W
+	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2020 08:05:16 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54798)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1jOfLU-00077K-4g
- for grub-devel@gnu.org; Wed, 15 Apr 2020 06:32:41 -0400
+ (envelope-from <f.suligoi@asem.it>) id 1jOgn1-0001go-JA
+ for grub-devel@gnu.org; Wed, 15 Apr 2020 08:05:13 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1jOfLS-0008TL-CA
- for grub-devel@gnu.org; Wed, 15 Apr 2020 06:32:40 -0400
-Received: from us-smtp-2.mimecast.com ([205.139.110.61]:59865
- helo=us-smtp-delivery-1.mimecast.com)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jOfLS-0008SS-7o
- for grub-devel@gnu.org; Wed, 15 Apr 2020 06:32:38 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1586946757;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=4xx+GHRZ4j2HL4bG0oJH1gUSNokPcq1TzmRyA6MBKrg=;
- b=Nh6JUS17uJr1ZPrge42DMx7jQMD+JjUpTaJgkuVeZdysin05ewpxtIx15MvFMl86ibDzib
- sF6bDaFq7OWNvkZ93nuoBHETrK1yuVyUEunmG0k0YIB7B2J68Z1qkndMDo5u4GOWo+sidk
- wuLQaD4sDAo7YfSB+xMGB41klpFimuM=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-192-nzvbvQaXMJuDExYDxQmsrQ-1; Wed, 15 Apr 2020 06:32:33 -0400
-X-MC-Unique: nzvbvQaXMJuDExYDxQmsrQ-1
-Received: by mail-wr1-f70.google.com with SMTP id m15so10418790wrb.0
- for <grub-devel@gnu.org>; Wed, 15 Apr 2020 03:32:33 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=CFrTRE5c/DL3VjOz4apvJIfjkcPjoTZCP8CjrANn1zA=;
- b=V2GAAzTbFqzYYdx/eOPhp7ZnhXc0upRESwRgu+26HuvgWkuPDotGQH4vqn2gIxkdd5
- FUkWJsC4LyPOAQoH46h2VJ93PwzxEXUKEIq9XPgp6H1Ce5TjFiM2uOFipMzNAg4WpOmY
- RnJhRmmHrl+eplrWVpRXMP+E4MXtZO6xSqQgM0uR4alBgc2jtaSrl40puRF7r6vqlvkR
- gb0pjxvKftD3/i5cb2bKdqp51PjVKdfK2aERiPLLvUfCawL/SeBUqdS2I+h5s3Hq8nw9
- 2ZvAMUPncCVDDCORRLwRpH164UJHcLGkJd5i0fJiub8dmenVX9ClFxRb//vkJ6bCCH9j
- FCYA==
-X-Gm-Message-State: AGi0PubhdepOo/uUBZNNM49Dvl9BsZuDqAB8SEyv2IfjW2FTLQb+CRtZ
- hcxvRuACgTGQ27koy/giPd8DX7wMXg5qGgoFFXnYx2Md7QLYX5axUxERIWRQY/YW1FlzwWuvyUf
- O6s7GgIX3fFw=
-X-Received: by 2002:a05:6000:f:: with SMTP id
- h15mr4161856wrx.408.1586946752272; 
- Wed, 15 Apr 2020 03:32:32 -0700 (PDT)
-X-Google-Smtp-Source: APiQypK+Sp+NRTb93XwE2CvvHHL3OjCWApdX9kjAWkSqkjNE+7WVqAh6eZE0ypc8wMl+LEOYe7jZPA==
-X-Received: by 2002:a05:6000:f:: with SMTP id
- h15mr4161831wrx.408.1586946752020; 
- Wed, 15 Apr 2020 03:32:32 -0700 (PDT)
-Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
- by smtp.gmail.com with ESMTPSA id
- i16sm4898134wrm.8.2020.04.15.03.32.30
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 15 Apr 2020 03:32:31 -0700 (PDT)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: grub-devel@gnu.org
-Cc: Steve Langasek <steve.langasek@ubuntu.com>,
- Dimitri John Ledkov <xnox@ubuntu.com>, Hans de Goede <hdegoede@redhat.com>,
- Javier Martinez Canillas <javierm@redhat.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v3] templates: Output a menu entry for firmware setup on UEFI
- FastBoot systems
-Date: Wed, 15 Apr 2020 12:32:17 +0200
-Message-Id: <20200415103217.1894249-1-javierm@redhat.com>
-X-Mailer: git-send-email 2.25.1
+ (envelope-from <f.suligoi@asem.it>) id 1jOgmu-00032D-Qs
+ for grub-devel@gnu.org; Wed, 15 Apr 2020 08:05:08 -0400
+Received: from smtp.asem.it ([151.1.184.197]:62034)
+ by eggs.gnu.org with esmtps (TLS1.0:RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <f.suligoi@asem.it>) id 1jOgmu-0002kL-8r
+ for grub-devel@gnu.org; Wed, 15 Apr 2020 08:05:04 -0400
+Received: from webmail.asem.it by asem.it (smtp.asem.it)
+ (SecurityGateway 6.5.2) with ESMTP id SG000201280.MSG 
+ for <grub-devel@gnu.org>; Wed, 15 Apr 2020 14:04:45 +0200S
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=s1024; d=asem.it;
+ h=from:to:cc:subject:date:message-id:mime-version:content-type;
+ bh=z6wA6cpcRoOUFIx+qEx+RhtxoRCKzP3is9oUUYogvbg=;
+ b=MJqQCA2MIQSpynAk6hrDK26Vwxau+0xzQ90vKHT+RUkWWi5D+EvdHLetjAoRKB
+ 5kXsStbpeD93rTMBrFb1wzU4aV91QegxT94hwsNNXruew2OR5hHQzMqrPx/2Bf
+ ubYRv3cXQz7vIXL2V7/cwkW9xVwTD0knVt19XMKijCzBFSc=
+Received: from ASAS044.asem.intra (172.16.16.44) by ASAS044.asem.intra
+ (172.16.16.44) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id 15.1.1261.35; Wed, 15
+ Apr 2020 14:04:44 +0200
+Received: from flavio-x.asem.intra (172.16.17.208) by ASAS044.asem.intra
+ (172.16.16.44) with Microsoft SMTP Server id 15.1.1261.35 via Frontend
+ Transport; Wed, 15 Apr 2020 14:04:44 +0200
+From: Flavio Suligoi <f.suligoi@asem.it>
+To: The development of GNU GRUB <grub-devel@gnu.org>, Paul Menzel
+ <pmenzel@molgen.mpg.de>
+CC: Flavio Suligoi <f.suligoi@asem.it>
+Subject: [PATCH v2] version: add a module to get GRUB version
+Date: Wed, 15 Apr 2020 14:04:36 +0200
+Message-ID: <1586952276-27366-1-git-send-email-f.suligoi@asem.it>
+X-Mailer: git-send-email 2.7.4
 MIME-Version: 1.0
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: quoted-printable
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
-X-Received-From: 205.139.110.61
+Content-Type: text/plain
+X-SGHeloLookup-Result: pass smtp.helo=webmail.asem.it (ip=172.16.16.44)
+X-SGSPF-Result: none (smtp.asem.it)
+X-SGOP-RefID: str=0001.0A090212.5E96F85D.003C, ss=1, re=0.000, recu=0.000,
+ reip=0.000, cl=1, cld=1, fgs=0 (_st=1 _vt=0 _iwf=0)
+X-detected-operating-system: by eggs.gnu.org: Windows NT kernel [generic]
+ [fuzzy]
+X-Received-From: 151.1.184.197
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -83,114 +56,233 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Apr 2020 10:32:41 -0000
+X-List-Received-Date: Wed, 15 Apr 2020 12:05:13 -0000
 
-From: Steve Langasek <steve.langasek@ubuntu.com>
+Sometimes, writing a custom grub.cfg configuration file,
+especially with embedded systems, it is indispensable
+to know the version of the running GRUB.
+This is essential for every automatic sw update procedure.
 
-The fwsetup command allows to reboot into the EFI firmware setup menu, add
-a template to include a menu entry on EFI systems that makes use of that
-command to reboot into the EFI firmware settings.
+Additionally to the standard GRUB version, I added a
+supplementary "OEM" version, to keep track of the OEM
+custom GRUB version.
 
-This is useful for users since the hotkey to enter into the EFI setup menu
-may not be the same on all systems so users can use the menu entry without
-needing to figure out what key needs to be pressed.
+For further script test and processing, the version
+can be also saved in an environment variable.
 
-Also, if fastboot is enabled in the BIOS then often it is not possible to
-enter the firmware setup menu. So the entry is again useful for this case.
+Command syntax:
 
-Signed-off-by: Steve Langasek <steve.langasek@ubuntu.com>
-Signed-off-by: Dimitri John Ledkov <xnox@ubuntu.com>
-Signed-off-by: Hans de Goede <hdegoede@redhat.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+grub> help version
+Usage: version [OPTIONS]
+
+Print GRUB or GRUB+OEM version.
+If --set is specified, the version is assigned to variable.
+
+-s, --set=VARNAME       Assign return value to variable VARNAME.
+-o, --oem               Add OEM version.
+-h, --help              Display this help and exit.
+-u, --usage             Display the usage of this command and exit.
+grub>
+
+Signed-off-by: Flavio Suligoi <f.suligoi@asem.it>
+Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
 ---
 
-Changes in v3:
-- Fix date in copyright notice.
+Changes in v2: cosmetic changes
+Changes in v1: cosmetic changes
 
-Changes in v2:
-- Improve commit message.
-- Squash latest changes from the Ubuntu branch.
-- Address issues pointed out by Daniel Kiper in v1.
-Patch-cc: Daniel Kiper <daniel.kiper@oracle.com>
+ Makefile.am                  |  2 +-
+ docs/grub.texi               |  9 +++++
+ grub-core/Makefile.core.def  |  5 +++
+ grub-core/commands/version.c | 92 ++++++++++++++++++++++++++++++++++++++++++++
+ include/oem.h                | 25 ++++++++++++
+ 5 files changed, 132 insertions(+), 1 deletion(-)
+ create mode 100644 grub-core/commands/version.c
+ create mode 100644 include/oem.h
 
- Makefile.util.def               |  6 +++++
- util/grub.d/30_uefi-firmware.in | 44 +++++++++++++++++++++++++++++++++
- 2 files changed, 50 insertions(+)
- create mode 100644 util/grub.d/30_uefi-firmware.in
-
-diff --git a/Makefile.util.def b/Makefile.util.def
-index 1e0799a68f9..d9e2bd84de8 100644
---- a/Makefile.util.def
-+++ b/Makefile.util.def
-@@ -515,6 +515,12 @@ script =3D {
-   installdir =3D grubconf;
+diff --git a/Makefile.am b/Makefile.am
+index bf9c1ba..151a437 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -425,7 +425,7 @@ if COND_i386_coreboot
+ FS_PAYLOAD_MODULES ?= $(shell cat grub-core/fs.lst)
+ default_payload.elf: grub-mkstandalone grub-mkimage FORCE
+ 	test -f $@ && rm $@ || true
+-	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu $(FS_PAYLOAD_MODULES) password_pbkdf2 $(EXTRA_PAYLOAD_MODULES)' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
++	pkgdatadir=. ./grub-mkstandalone --grub-mkimage=./grub-mkimage -O i386-coreboot -o $@ --modules='ahci pata ehci uhci ohci usb_keyboard usbms part_msdos ext2 fat at_keyboard part_gpt usbserial_usbdebug cbfs' --install-modules='ls linux search configfile normal cbtime cbls memrw iorw minicmd lsmmap lspci halt reboot hexdump pcidump regexp setpci lsacpi chain test serial multiboot cbmemc linux16 gzio echo help syslinuxcfg xnu $(FS_PAYLOAD_MODULES) password_pbkdf2 version $(EXTRA_PAYLOAD_MODULES)' --fonts= --themes= --locales= -d grub-core/ /boot/grub/grub.cfg=$(srcdir)/coreboot.cfg
+ endif
+ 
+ endif
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 8e6f9ac..9c0b2d8 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -4034,6 +4034,7 @@ you forget a command, you can run the command @command{help}
+ * uppermem::                    Set the upper memory size
+ @comment * vbeinfo::                     List available video modes
+ * verify_detached::             Verify detached digital signature
++* version::                     Show GRUB (or GRUB+OEM) version
+ * videoinfo::                   List available video modes
+ @comment * xen_*::              Xen boot commands for AArch64
+ * wrmsr::                       Write values to model-specific registers
+@@ -5395,6 +5396,14 @@ successfully.  If validation fails, it is set to a non-zero value.
+ @xref{Using digital signatures}, for more information.
+ @end deffn
+ 
++@node version
++@subsection version
++@deffn Command version [@option{--set} var] [@option{--oem}]
++Display GRUB version. If option @option{--oem} is given, display also
++the OEM version.
++If option @option{--set} is given, store the version instead of printing it.
++@end deffn
++
+ @node videoinfo
+ @subsection videoinfo
+ 
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 48b82e7..357d750 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -2534,3 +2534,8 @@ module = {
+   common = commands/i386/wrmsr.c;
+   enable = x86;
  };
-=20
-+script =3D {
-+  name =3D '30_uefi-firmware';
-+  common =3D util/grub.d/30_uefi-firmware.in;
-+  installdir =3D grubconf;
++
++module = {
++  name = version;
++  common = commands/version.c;
++};
+diff --git a/grub-core/commands/version.c b/grub-core/commands/version.c
+new file mode 100644
+index 0000000..1581232
+--- /dev/null
++++ b/grub-core/commands/version.c
+@@ -0,0 +1,92 @@
++/* version.c - print GRUB version and GRUB+OEM version  */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/dl.h>
++#include <grub/command.h>
++#include <grub/misc.h>
++#include <grub/mm.h>
++#include <grub/env.h>
++#include <grub/extcmd.h>
++#include <grub/i18n.h>
++#include <oem.h>
++
++GRUB_MOD_LICENSE ("GPLv3+");
++
++static const struct grub_arg_option options[] =
++{
++  { "set", 's', 0, N_("Assign return value to variable VARNAME."),
++    N_("VARNAME"), ARG_TYPE_STRING },
++  { "oem", 'o', 0, N_("Add OEM version."), 0, 0 },
++  { 0, 0, 0, 0, 0, 0 }
 +};
 +
- script =3D {
-   name =3D '40_custom';
-   common =3D util/grub.d/40_custom.in;
-diff --git a/util/grub.d/30_uefi-firmware.in b/util/grub.d/30_uefi-firmware=
-.in
-new file mode 100644
-index 00000000000..d344d3883d7
---- /dev/null
-+++ b/util/grub.d/30_uefi-firmware.in
-@@ -0,0 +1,44 @@
-+#! /bin/sh
-+set -e
++static grub_err_t
++grub_cmd_version (grub_extcmd_context_t ctxt,
++                  int argc,
++                  char **args __attribute__ ((unused)))
++{
++  char *buf = 0;
++  unsigned int package_len, oem_len;
 +
-+# grub-mkconfig helper script.
-+# Copyright (C) 2020  Free Software Foundation, Inc.
-+#
-+# GRUB is free software: you can redistribute it and/or modify
-+# it under the terms of the GNU General Public License as published by
-+# the Free Software Foundation, either version 3 of the License, or
-+# (at your option) any later version.
-+#
-+# GRUB is distributed in the hope that it will be useful,
-+# but WITHOUT ANY WARRANTY; without even the implied warranty of
-+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+# GNU General Public License for more details.
-+#
-+# You should have received a copy of the GNU General Public License
-+# along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++  if (argc > 0)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("no argument(s) required"));
 +
-+prefix=3D"@prefix@"
-+exec_prefix=3D"@exec_prefix@"
-+datarootdir=3D"@datarootdir@"
++  package_len = sizeof (PACKAGE_VERSION);
++  oem_len = sizeof (PACKAGE_VERSION_OEM);
 +
-+export TEXTDOMAIN=3D@PACKAGE@
-+export TEXTDOMAINDIR=3D"@localedir@"
++  buf = grub_malloc (package_len + oem_len + 1);
++  if (!buf)
++    return grub_errno;
 +
-+. "$pkgdatadir/grub-mkconfig_lib"
++  /* Package version */
++  grub_strcpy (buf, PACKAGE_VERSION);
 +
-+EFI_VARS_DIR=3D/sys/firmware/efi/efivars
-+EFI_GLOBAL_VARIABLE=3D8be4df61-93ca-11d2-aa0d-00e098032b8c
-+OS_INDICATIONS=3D"$EFI_VARS_DIR/OsIndicationsSupported-$EFI_GLOBAL_VARIABL=
-E"
++  /* OEM version required? */
++  if (ctxt->state[1].set)
++    {
++      grub_strncpy (buf + package_len -1, "_", 1);
++      grub_strncpy (buf + package_len, PACKAGE_VERSION_OEM, oem_len);
++    }
 +
-+if [ -e "$OS_INDICATIONS" ] && \
-+   [ "$(( $(printf 0x%x \'"$(cat $OS_INDICATIONS | cut -b5)"\') & 1 ))" =
-=3D 1 ]; then
-+  LABEL=3D"UEFI Firmware Settings"
++  /* Set env variable required? */
++  if (ctxt->state[0].set)
++    grub_env_set (ctxt->state[0].arg, buf);
++  else
++    grub_printf ("%s", buf);
 +
-+  gettext_printf "Adding boot menu entry for UEFI Firmware Settings ...\n"=
- >&2
++  grub_free (buf);
 +
-+  cat << EOF
-+menuentry '$LABEL' \$menuentry_id_option 'uefi-firmware' {
-+=09fwsetup
++  return 0;
 +}
-+EOF
-+fi
---=20
-2.25.1
++
++static grub_extcmd_t cmd;
++
++GRUB_MOD_INIT(version)
++{
++  cmd = grub_register_extcmd ("version", grub_cmd_version, 0,
++                              N_("[OPTIONS]"),
++                              N_("\nPrint GRUB or GRUB+OEM version.\n"
++                              N_("If --set is specified, the version is "
++                              "assigned to variable.")), options);
++}
++
++GRUB_MOD_FINI(version)
++{
++  grub_unregister_extcmd (cmd);
++}
+diff --git a/include/oem.h b/include/oem.h
+new file mode 100644
+index 0000000..d38d589
+--- /dev/null
++++ b/include/oem.h
+@@ -0,0 +1,25 @@
++/* oem.h - Misc info for OEM customization  */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_OEM_CUSTOMIZATION_HEADER
++#define GRUB_OEM_CUSTOMIZATION_HEADER	1
++
++#define PACKAGE_VERSION_OEM	"v1.0.0"
++
++#endif	/* ! GRUB_OEM_CUSTOMIZATION_HEADER */
+-- 
+2.7.4
 
 
