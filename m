@@ -1,67 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jOfFt-00072W-EJ
-	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2020 06:26:53 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43680)
+	id 1jOfFw-00078W-L3
+	for mharc-grub-devel@gnu.org; Wed, 15 Apr 2020 06:26:57 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43702)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <javierm@redhat.com>) id 1jOfFq-0006va-Rv
- for grub-devel@gnu.org; Wed, 15 Apr 2020 06:26:52 -0400
+ (envelope-from <javierm@redhat.com>) id 1jOfFs-00070h-MW
+ for grub-devel@gnu.org; Wed, 15 Apr 2020 06:26:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <javierm@redhat.com>) id 1jOfFp-0005kt-AF
- for grub-devel@gnu.org; Wed, 15 Apr 2020 06:26:50 -0400
-Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:25368
+ (envelope-from <javierm@redhat.com>) id 1jOfFm-0005i1-SW
+ for grub-devel@gnu.org; Wed, 15 Apr 2020 06:26:52 -0400
+Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:41919
  helo=us-smtp-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jOfFp-0005jo-5t
- for grub-devel@gnu.org; Wed, 15 Apr 2020 06:26:49 -0400
+ (Exim 4.71) (envelope-from <javierm@redhat.com>) id 1jOfFm-0005hm-Oc
+ for grub-devel@gnu.org; Wed, 15 Apr 2020 06:26:46 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1586946408;
+ s=mimecast20190719; t=1586946406;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=Q/u3kovDW73jSoVcMwt6qEIAGKbSHImljK/pbC9ot7E=;
- b=WdV9+hnXKjADOyt2WKPAPZUhlwhACoPMwUwNmohKzPsYY2mwUgByyqNQkZ+piJ9ulrtIgX
- qzkhbph5YDanbn4oxczVECy9ryN1r+yNbSDjLZOjih2ouKjNJNlrPa6Bg8bl4KBgfH4ORF
- SFvlb7YjKqyhh9KyPm9uWaB7bw9sYcI=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-193-IV1qad32OUS7DmVg7cGFMQ-1; Wed, 15 Apr 2020 06:26:46 -0400
-X-MC-Unique: IV1qad32OUS7DmVg7cGFMQ-1
-Received: by mail-wr1-f69.google.com with SMTP id e5so1751485wrs.23
- for <grub-devel@gnu.org>; Wed, 15 Apr 2020 03:26:46 -0700 (PDT)
+ bh=9ziPGJL2avslhWY0Rvo1/Qk+1VQApCTSgVVQEO55Sog=;
+ b=MwXexTUkKxc8Tnxu9d/23ADkCsK9g6Bm8C71bjObsKDIvdXNYdplmYVzztBtJ10tw+9Bj1
+ /uddKtdnlNo0UI13pEGeepU6UBHspCaOtQpvKUxRCXHBLj/UawMhFUyKtcsH2PkDbL/jmr
+ bA1ufJfmNp42SUEoGm3qA4Y+LxxHPQc=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-459-KjSrShGnOX60NpO9ZaO5kg-1; Wed, 15 Apr 2020 06:26:45 -0400
+X-MC-Unique: KjSrShGnOX60NpO9ZaO5kg-1
+Received: by mail-wr1-f70.google.com with SMTP id h95so10302530wrh.11
+ for <grub-devel@gnu.org>; Wed, 15 Apr 2020 03:26:44 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=N59vcN+JhrmMBzG1rpNIP8OwQUVp9ADBiDmWFaGYizE=;
- b=jyrYxLkZNWID5ToRfbWHq/juX8ygOf3wIin1aZQQO4jGDbibGtvwkQP+PePIfodW1e
- BIuuNTpIH97n/1pzsZRlBuh3JcZ82nThXiWS/6yzw0dhG5iVtnbbgogD93knL+Fw5lsr
- GQ3F7KwONh03ceQSFoxlL22/Po5tP3qfbiqXwwQtnen5dfsmfN8D5+w3Xi9sktfgCsv1
- ZkSATXAxi8H1Sf8LmvCcSZA78PQ6mVOHe98lOqwiwXFw9gka8b2HCkF8j9pX1vm/M8II
- klu4wP8n8Bp+XdPsbe8DljB8RKaPVlXMgRcV0P2+iHxf/MlgkA4eQRgntuNxLEiaSF5H
- +rJg==
-X-Gm-Message-State: AGi0PuZDJepIUFyj/VIN5vBTpQIBstA43tHHTl+JdnQgl8r5kT8llxdc
- FNan4jTQiRbbF0q9ym96R7rSmOlJSjsIlCEkXu/GWxlmsr6M+F011emedslycF6wVqLpKiPwVKR
- tORxdnrxwtUc=
-X-Received: by 2002:adf:ce0a:: with SMTP id p10mr12871546wrn.89.1586946405163; 
- Wed, 15 Apr 2020 03:26:45 -0700 (PDT)
-X-Google-Smtp-Source: APiQypLlTu05XSuECQf1bUKpcy+MMXPWJ9MdJ2+R+2J8us31tx3086gubdpxYpTGNJQDvVkUzcjLsg==
-X-Received: by 2002:adf:ce0a:: with SMTP id p10mr12871520wrn.89.1586946404777; 
- Wed, 15 Apr 2020 03:26:44 -0700 (PDT)
+ bh=86o3dvNtzLayXY1UQpIeYR0t1f6aY22edVn+ZeJi9OI=;
+ b=BbW7OtWOOMKMde3HQMs5Kj44KZOqHX/0f71ycxA3wPcQP3OPMXxzmhFKBbERNSVcp4
+ KU5PJDQAI/aJLrT54Z8Cu8n1sxvRb5R61hgbTlVxVNXto35ylWgGoTvMp0ZEITBjatAK
+ n8aUQUDtQ2Ys3/9Ugdqh+L9k7OOfCH2vvpFuW+CItGhsg0+jVBalPZUmxzVStHVYXA1L
+ yUXS6jBpan4m+o1BB5CT7Xv/v0S0xSFUmJElQZvMDWMqMyH9RM8OqzfQ8onlEMyZdP1k
+ rCKuIyzzaKPwBaOjjh4Xf6cAigfz70qT84njJAhRuoVGamS55DvZUChoAlHuPTPBXoOw
+ p7Cw==
+X-Gm-Message-State: AGi0PuaPyiRp7eXh4h8WmS84lHMDm/ZVlTea3K3pmEdtfVdZmJvRpgKa
+ YDDSx2EKuNVaTYk8ZvXat32R8Te68kDBCpJfqiT8sQqDnVtzCZYSWoSjbbw4HGwx8Yd0vaHYIMN
+ SM0ljakDvj7U=
+X-Received: by 2002:adf:ed46:: with SMTP id u6mr1142673wro.327.1586946403539; 
+ Wed, 15 Apr 2020 03:26:43 -0700 (PDT)
+X-Google-Smtp-Source: APiQypJwBzwpa8ewo4M8Fv/pIESGKSkZmTsNzIzdLIdTPziGY9WMBdHbJw93t75QLxFp0wCncVp3CQ==
+X-Received: by 2002:adf:ed46:: with SMTP id u6mr1142649wro.327.1586946403224; 
+ Wed, 15 Apr 2020 03:26:43 -0700 (PDT)
 Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
  by smtp.gmail.com with ESMTPSA id
- n124sm22803517wma.11.2020.04.15.03.26.43
+ n124sm22803517wma.11.2020.04.15.03.26.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 15 Apr 2020 03:26:43 -0700 (PDT)
+ Wed, 15 Apr 2020 03:26:42 -0700 (PDT)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
 Cc: Hans de Goede <hdegoede@redhat.com>,
  Daniel Kiper <daniel.kiper@oracle.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH v3 6/6] kern/term: Accept ESC,
- F4 and holding SHIFT as user interrupt keys
-Date: Wed, 15 Apr 2020 12:26:22 +0200
-Message-Id: <20200415102622.1890550-7-javierm@redhat.com>
+Subject: [PATCH v3 5/6] efi/console: Do not set text-mode until we actually
+ need it
+Date: Wed, 15 Apr 2020 12:26:21 +0200
+Message-Id: <20200415102622.1890550-6-javierm@redhat.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20200415102622.1890550-1-javierm@redhat.com>
 References: <20200415102622.1890550-1-javierm@redhat.com>
@@ -84,25 +84,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 15 Apr 2020 10:26:52 -0000
+X-List-Received-Date: Wed, 15 Apr 2020 10:26:54 -0000
 
 From: Hans de Goede <hdegoede@redhat.com>
 
-On some devices the ESC key is the hotkey to enter the BIOS/EFI setup
-screen, making it really hard to time pressing it right. Besides that
-ESC is also pretty hard to discover for a user who does not know it
-will unhide the menu.
+If we're running with a hidden menu we may never need text mode, so do not
+change the video-mode to text until we actually need it.
 
-This commit makes F4, which was chosen because is not used as a hotkey
-to enter the BIOS setup by any vendor, also interrupt sleeps / stop the
-menu countdown.
-
-This solves the ESC gets into the BIOS setup and also somewhat solves
-the discoverability issue, but leaves the timing issue unresolved.
-
-This commit fixes the timing issue by also adding support for keeping
-SHIFT pressed during boot to stop the menu countdown. This matches
-what Ubuntu is doing, which should also help with discoverability.
+This allows to boot a machine without unnecessary graphical transitions and
+provide a seamless boot experience to users.
 
 Signed-off-by: Hans de Goede <hdegoede@redhat.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
@@ -110,177 +100,204 @@ Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
 
 Changes in v3:
-- Code style cleanups.
-- Fix a left over in the documentation.
+- Make grub_prepare_for_text_output() return GRUB_ERR_NONE instead of 0.
 
-Changes in v2:
-- Fix commit message that had left overs from when F8 was used instead of F=
-4.
-- Update documentation to explain that F4 and SHIFT are used now besides ES=
-C.
-- Also fix comments to reflect that F4 is used now and use proper style.
+Changes in v2: None
 
- docs/grub.texi             | 33 +++++++++++++++++----------------
- grub-core/commands/sleep.c |  2 +-
- grub-core/kern/term.c      | 21 +++++++++++++++++++++
- grub-core/normal/menu.c    |  2 +-
- include/grub/term.h        |  1 +
- 5 files changed, 41 insertions(+), 18 deletions(-)
+ grub-core/term/efi/console.c | 74 +++++++++++++++++++++++-------------
+ include/grub/term.h          |  4 +-
+ 2 files changed, 51 insertions(+), 27 deletions(-)
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 8e6f9acecfa..24d37421a23 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -1330,12 +1330,12 @@ menu and then wait for the timeout set by @samp{GRU=
-B_TIMEOUT} to expire
- before booting the default entry.  Pressing a key interrupts the timeout.
+diff --git a/grub-core/term/efi/console.c b/grub-core/term/efi/console.c
+index 64591b90aad..2f1ae85ba7d 100644
+--- a/grub-core/term/efi/console.c
++++ b/grub-core/term/efi/console.c
+@@ -24,6 +24,16 @@
+ #include <grub/efi/api.h>
+ #include <grub/efi/console.h>
 =20
- If this option is set to @samp{countdown} or @samp{hidden}, then, before
--displaying the menu, GRUB will wait for the timeout set by
--@samp{GRUB_TIMEOUT} to expire.  If @key{ESC} is pressed during that time, =
-it
--will display the menu and wait for input.  If a hotkey associated with a
--menu entry is pressed, it will boot the associated menu entry immediately.
--If the timeout expires before either of these happens, it will boot the
--default entry.  In the @samp{countdown} case, it will show a one-line
-+displaying the menu, GRUB will wait for the timeout set by @samp{GRUB_TIME=
-OUT}
-+to expire.  If @key{ESC} or @key{F4} are pressed, or @key{SHIFT} is held d=
-own
-+during that time, it will display the menu and wait for input.  If a hotke=
-y
-+associated with a menu entry is pressed, it will boot the associated menu =
-entry
-+immediately. If the timeout expires before either of these happens, it wil=
-l
-+boot the default entry.  In the @samp{countdown} case, it will show a one-=
-line
- indication of the remaining time.
-=20
- @item GRUB_DEFAULT_BUTTON
-@@ -1559,16 +1559,16 @@ configurations, but have better replacements:
-=20
- @table @samp
- @item GRUB_HIDDEN_TIMEOUT
--Wait this many seconds before displaying the menu.  If @key{ESC} is presse=
-d
--during that time, display the menu and wait for input according to
--@samp{GRUB_TIMEOUT}.  If a hotkey associated with a menu entry is pressed,
--boot the associated menu entry immediately.  If the timeout expires before
--either of these happens, display the menu for the number of seconds
--specified in @samp{GRUB_TIMEOUT} before booting the default entry.
-+Wait this many seconds before displaying the menu.  If @key{ESC} or @key{F=
-4} are
-+pressed, or @key{SHIFT} is held down during that time, display the menu an=
-d wait
-+for input according to @samp{GRUB_TIMEOUT}.  If a hotkey associated with a=
- menu
-+entry is pressed, boot the associated menu entry immediately.  If the time=
-out
-+expires before either of these happens, display the menu for the number of
-+seconds specified in @samp{GRUB_TIMEOUT} before booting the default entry.
-=20
- If you set @samp{GRUB_HIDDEN_TIMEOUT}, you should also set
- @samp{GRUB_TIMEOUT=3D0} so that the menu is not displayed at all unless
--@key{ESC} is pressed.
-+@key{ESC} or @key{F4} are pressed, or @key{SHIFT} is held down.
-=20
- This option is unset by default, and is deprecated in favour of the less
- confusing @samp{GRUB_TIMEOUT_STYLE=3Dcountdown} or
-@@ -5162,9 +5162,10 @@ Alias for @code{hashsum --hash sha512 arg @dots{}}. =
-See command @command{hashsum
-=20
- @deffn Command sleep [@option{--verbose}] [@option{--interruptible}] count
- Sleep for @var{count} seconds. If option @option{--interruptible} is given=
-,
--allow @key{ESC} to interrupt sleep. With @option{--verbose} show countdown
--of remaining seconds. Exit code is set to 0 if timeout expired and to 1
--if timeout was interrupted by @key{ESC}.
-+allow pressing @key{ESC}, @key{F4} or holding down @key{SHIFT} to interrup=
-t
-+sleep.  With @option{--verbose} show countdown of remaining seconds. Exit =
-code
-+is set to 0 if timeout expired and to 1 if timeout was interrupted using a=
-ny
-+of the mentioned keys.
- @end deffn
-=20
-=20
-diff --git a/grub-core/commands/sleep.c b/grub-core/commands/sleep.c
-index e77e7900fac..a1370b710c9 100644
---- a/grub-core/commands/sleep.c
-+++ b/grub-core/commands/sleep.c
-@@ -55,7 +55,7 @@ grub_interruptible_millisleep (grub_uint32_t ms)
-   start =3D grub_get_time_ms ();
-=20
-   while (grub_get_time_ms () - start < ms)
--    if (grub_getkey_noblock () =3D=3D GRUB_TERM_ESC)
-+    if (grub_key_is_interrupt (grub_getkey_noblock ()))
-       return 1;
-=20
-   return 0;
-diff --git a/grub-core/kern/term.c b/grub-core/kern/term.c
-index 93bd3378d18..14d59649832 100644
---- a/grub-core/kern/term.c
-+++ b/grub-core/kern/term.c
-@@ -138,6 +138,27 @@ grub_getkeystatus (void)
-   return status;
++typedef enum {
++    GRUB_TEXT_MODE_UNDEFINED =3D -1,
++    GRUB_TEXT_MODE_UNAVAILABLE =3D 0,
++    GRUB_TEXT_MODE_AVAILABLE
++}
++grub_text_mode;
++
++static grub_text_mode text_mode =3D GRUB_TEXT_MODE_UNDEFINED;
++static grub_term_color_state text_colorstate =3D GRUB_TERM_COLOR_UNDEFINED=
+;
++
+ static grub_uint32_t
+ map_char (grub_uint32_t c)
+ {
+@@ -106,15 +116,39 @@ grub_console_setcursor (struct grub_term_output *term=
+ __attribute__ ((unused)),
+   efi_call_2 (o->enable_cursor, o, on);
  }
 =20
-+int
-+grub_key_is_interrupt (int key)
++static grub_err_t
++grub_prepare_for_text_output (struct grub_term_output *term)
 +{
-+  /*
-+   * ESC sometimes is the BIOS setup hotkey and may be hard to discover, a=
-lso
-+   * check F4, which was chosen because is not used as a hotkey to enter t=
-he
-+   * BIOS setup by any vendor.
-+   */
-+  if (key =3D=3D GRUB_TERM_ESC || key =3D=3D GRUB_TERM_KEY_F4)
-+    return 1;
++  if (grub_efi_is_finished)
++    return GRUB_ERR_BAD_DEVICE;
 +
-+  /*
-+   * Pressing keys at the right time during boot is hard to time, also all=
-ow
-+   * interrupting sleeps / the menu countdown by keeping shift pressed.
-+   */
-+  if (grub_getkeystatus() & (GRUB_TERM_STATUS_LSHIFT | GRUB_TERM_STATUS_RS=
-HIFT))
-+    return 1;
++  if (text_mode !=3D GRUB_TEXT_MODE_UNDEFINED)
++    return text_mode ? GRUB_ERR_NONE : GRUB_ERR_BAD_DEVICE;
 +
-+  return 0;
++  if (! grub_efi_set_text_mode (1))
++    {
++      /* This really should never happen */
++      grub_error (GRUB_ERR_BAD_DEVICE, "cannot set text mode");
++      text_mode =3D GRUB_TEXT_MODE_UNAVAILABLE;
++      return GRUB_ERR_BAD_DEVICE;
++    }
++
++  grub_console_setcursor (term, 1);
++  if (text_colorstate !=3D GRUB_TERM_COLOR_UNDEFINED)
++    grub_console_setcolorstate (term, text_colorstate);
++  text_mode =3D GRUB_TEXT_MODE_AVAILABLE;
++  return GRUB_ERR_NONE;
 +}
 +
- void
- grub_refresh (void)
+ static void
+-grub_console_putchar (struct grub_term_output *term __attribute__ ((unused=
+)),
++grub_console_putchar (struct grub_term_output *term,
+ =09=09      const struct grub_unicode_glyph *c)
  {
-diff --git a/grub-core/normal/menu.c b/grub-core/normal/menu.c
-index da66ad89180..8397886fa05 100644
---- a/grub-core/normal/menu.c
-+++ b/grub-core/normal/menu.c
-@@ -623,7 +623,7 @@ run_menu (grub_menu_t menu, int nested, int *auto_boot)
- =09      if (entry >=3D 0)
- =09=09break;
- =09    }
--=09  if (key =3D=3D GRUB_TERM_ESC)
-+=09  if (grub_key_is_interrupt (key))
- =09    {
- =09      timeout =3D -1;
- =09      break;
+   grub_efi_char16_t str[2 + 30];
+   grub_efi_simple_text_output_interface_t *o;
+   unsigned i, j;
+=20
+-  if (grub_efi_is_finished)
++  if (grub_prepare_for_text_output (term) !=3D GRUB_ERR_NONE)
+     return;
+=20
+   o =3D grub_efi_system_table->con_out;
+@@ -327,14 +361,15 @@ grub_console_getkey (struct grub_term_input *term)
+ }
+=20
+ static struct grub_term_coordinate
+-grub_console_getwh (struct grub_term_output *term __attribute__ ((unused))=
+)
++grub_console_getwh (struct grub_term_output *term)
+ {
+   grub_efi_simple_text_output_interface_t *o;
+   grub_efi_uintn_t columns, rows;
+=20
+   o =3D grub_efi_system_table->con_out;
+-  if (grub_efi_is_finished || efi_call_4 (o->query_mode, o, o->mode->mode,
+-=09=09=09=09=09  &columns, &rows) !=3D GRUB_EFI_SUCCESS)
++  if (grub_prepare_for_text_output (term) !=3D GRUB_ERR_NONE ||
++      efi_call_4 (o->query_mode, o, o->mode->mode,
++=09=09  &columns, &rows) !=3D GRUB_EFI_SUCCESS)
+     {
+       /* Why does this fail?  */
+       columns =3D 80;
+@@ -349,7 +384,7 @@ grub_console_getxy (struct grub_term_output *term __att=
+ribute__ ((unused)))
+ {
+   grub_efi_simple_text_output_interface_t *o;
+=20
+-  if (grub_efi_is_finished)
++  if (grub_efi_is_finished || text_mode !=3D GRUB_TEXT_MODE_AVAILABLE)
+     return (struct grub_term_coordinate) { 0, 0 };
+=20
+   o =3D grub_efi_system_table->con_out;
+@@ -357,12 +392,12 @@ grub_console_getxy (struct grub_term_output *term __a=
+ttribute__ ((unused)))
+ }
+=20
+ static void
+-grub_console_gotoxy (struct grub_term_output *term __attribute__ ((unused)=
+),
++grub_console_gotoxy (struct grub_term_output *term,
+ =09=09     struct grub_term_coordinate pos)
+ {
+   grub_efi_simple_text_output_interface_t *o;
+=20
+-  if (grub_efi_is_finished)
++  if (grub_prepare_for_text_output (term) !=3D GRUB_ERR_NONE)
+     return;
+=20
+   o =3D grub_efi_system_table->con_out;
+@@ -375,7 +410,7 @@ grub_console_cls (struct grub_term_output *term __attri=
+bute__ ((unused)))
+   grub_efi_simple_text_output_interface_t *o;
+   grub_efi_int32_t orig_attr;
+=20
+-  if (grub_efi_is_finished)
++  if (grub_efi_is_finished || text_mode !=3D GRUB_TEXT_MODE_AVAILABLE)
+     return;
+=20
+   o =3D grub_efi_system_table->con_out;
+@@ -385,19 +420,15 @@ grub_console_cls (struct grub_term_output *term __att=
+ribute__ ((unused)))
+   efi_call_2 (o->set_attributes, o, orig_attr);
+ }
+=20
+-static grub_err_t
+-grub_efi_console_output_init (struct grub_term_output *term)
+-{
+-  grub_efi_set_text_mode (1);
+-  grub_console_setcursor (term, 1);
+-  return 0;
+-}
+-
+ static grub_err_t
+ grub_efi_console_output_fini (struct grub_term_output *term)
+ {
++  if (text_mode !=3D GRUB_TEXT_MODE_AVAILABLE)
++    return 0;
++
+   grub_console_setcursor (term, 0);
+   grub_efi_set_text_mode (0);
++  text_mode =3D GRUB_TEXT_MODE_UNDEFINED;
+   return 0;
+ }
+=20
+@@ -412,7 +443,6 @@ static struct grub_term_input grub_console_term_input =
+=3D
+ static struct grub_term_output grub_console_term_output =3D
+   {
+     .name =3D "console",
+-    .init =3D grub_efi_console_output_init,
+     .fini =3D grub_efi_console_output_fini,
+     .putchar =3D grub_console_putchar,
+     .getwh =3D grub_console_getwh,
+@@ -428,14 +458,6 @@ static struct grub_term_output grub_console_term_outpu=
+t =3D
+ void
+ grub_console_init (void)
+ {
+-  /* FIXME: it is necessary to consider the case where no console control
+-     is present but the default is already in text mode.  */
+-  if (! grub_efi_set_text_mode (1))
+-    {
+-      grub_error (GRUB_ERR_BAD_DEVICE, "cannot set text mode");
+-      return;
+-    }
+-
+   grub_term_register_output ("console", &grub_console_term_output);
+   grub_term_register_input ("console", &grub_console_term_input);
+ }
 diff --git a/include/grub/term.h b/include/grub/term.h
-index 9da03dc751e..3387cb0527c 100644
+index c215133383f..9da03dc751e 100644
 --- a/include/grub/term.h
 +++ b/include/grub/term.h
-@@ -330,6 +330,7 @@ void grub_putcode (grub_uint32_t code, struct grub_term=
-_output *term);
- int EXPORT_FUNC(grub_getkey) (void);
- int EXPORT_FUNC(grub_getkey_noblock) (void);
- int EXPORT_FUNC(grub_getkeystatus) (void);
-+int EXPORT_FUNC(grub_key_is_interrupt) (int key);
- void grub_cls (void);
- void EXPORT_FUNC(grub_refresh) (void);
- void grub_puts_terminal (const char *str, struct grub_term_output *term);
+@@ -75,9 +75,11 @@
+ /* These are used to represent the various color states we use.  */
+ typedef enum
+   {
++    /* Used for uninitialized grub_term_color_state variables */
++    GRUB_TERM_COLOR_UNDEFINED =3D -1,
+     /* The color used to display all text that does not use the
+        user defined colors below.  */
+-    GRUB_TERM_COLOR_STANDARD,
++    GRUB_TERM_COLOR_STANDARD =3D 0,
+     /* The user defined colors for normal text.  */
+     GRUB_TERM_COLOR_NORMAL,
+     /* The user defined colors for highlighted text.  */
 --=20
 2.25.1
 
