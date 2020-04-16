@@ -1,60 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jPBue-0001hb-Rq
-	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 17:19:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38224)
+	id 1jPDRs-0002Og-EI
+	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 18:57:32 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48849)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <zide.chen@intel.com>) id 1jPBuY-0001f6-R4
- for grub-devel@gnu.org; Thu, 16 Apr 2020 17:19:03 -0400
+ (envelope-from <zide.chen@intel.com>) id 1jPDRp-0002LE-RF
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 18:57:31 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <zide.chen@intel.com>) id 1jPBuX-0004Iy-0H
- for grub-devel@gnu.org; Thu, 16 Apr 2020 17:19:02 -0400
-Received: from mga06.intel.com ([134.134.136.31]:29976)
+ (envelope-from <zide.chen@intel.com>) id 1jPDRo-0001vi-8m
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 18:57:29 -0400
+Received: from mga17.intel.com ([192.55.52.151]:49722)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <zide.chen@intel.com>) id 1jPBuW-0004Gf-P9
- for grub-devel@gnu.org; Thu, 16 Apr 2020 17:19:00 -0400
-IronPort-SDR: UY+ILztHG8g9vUoYr7ZC1GzKeRHZN/Mcnes5b9Y8Cy2Ov2rU9+FIX3mx6d6PliaSu9RQQv33WM
- AsS23A8wb6mA==
+ (Exim 4.71) (envelope-from <zide.chen@intel.com>) id 1jPDRo-0001us-0g
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 18:57:28 -0400
+IronPort-SDR: MBqRbGhd+ELSgvjsoNh6W74+kkxNw5K9QGaLBBjz/+0J4ehS/hvW7HBaUaH+xHrjQA9AZtFqOf
+ E2FIbAaJU7yg==
 X-Amp-Result: SKIPPED(no attachment in message)
 X-Amp-File-Uploaded: False
-Received: from fmsmga008.fm.intel.com ([10.253.24.58])
- by orsmga104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 16 Apr 2020 14:18:57 -0700
-IronPort-SDR: gvhbfu9b5L4wJwZEp3MNHBVG4XgZuXpTL2FLwsymTe5ApLHe+c+kOHVfLbDfVG4fiLIQ/8gNTm
- GWkRvPQGLO4A==
+Received: from orsmga005.jf.intel.com ([10.7.209.41])
+ by fmsmga107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Apr 2020 15:57:26 -0700
+IronPort-SDR: wU7ki37KX1On0dwqTyw7A7qceXsSilNwS7YKoaaRKb54+e6M4JZu7HpvFxp95IJA2fIRqR9Tgd
+ 0Kt+oDk1bm0w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="5.72,392,1580803200"; d="scan'208";a="246108273"
-Received: from orsmsx108.amr.corp.intel.com ([10.22.240.6])
- by fmsmga008.fm.intel.com with ESMTP; 16 Apr 2020 14:18:56 -0700
-Received: from orsmsx161.amr.corp.intel.com (10.22.240.84) by
- ORSMSX108.amr.corp.intel.com (10.22.240.6) with Microsoft SMTP Server (TLS)
- id 14.3.439.0; Thu, 16 Apr 2020 14:18:56 -0700
-Received: from orsmsx102.amr.corp.intel.com ([169.254.3.107]) by
- ORSMSX161.amr.corp.intel.com ([169.254.4.226]) with mapi id 14.03.0439.000;
- Thu, 16 Apr 2020 14:18:56 -0700
-From: "Chen, Zide" <zide.chen@intel.com>
-To: Lukasz Hawrylko <lukasz.hawrylko@linux.intel.com>, "The development of
- GNU GRUB" <grub-devel@gnu.org>
-Subject: RE: [PATCH V3] multiboot2: Implement quirk-modules-after-kernel
-Thread-Topic: [PATCH V3] multiboot2: Implement quirk-modules-after-kernel
-Thread-Index: AQHWDKYqhriMtGntrk+qWsJDR8kb/6ht144AgA5GHFA=
-Date: Thu, 16 Apr 2020 21:18:55 +0000
-Message-ID: <636297D5EBADD745BF4BDD83AA58243931FE1FE6@ORSMSX102.amr.corp.intel.com>
-References: <20200407063051.149-1-zide.chen@intel.com>
- <439f213dde627977b351422c5afd4a4f4fd0f8a4.camel@linux.intel.com>
-In-Reply-To: <439f213dde627977b351422c5afd4a4f4fd0f8a4.camel@linux.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-dlp-product: dlpe-windows
-dlp-version: 11.2.0.6
-dlp-reaction: no-action
-x-originating-ip: [10.22.254.138]
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+X-IronPort-AV: E=Sophos;i="5.72,392,1580803200"; d="scan'208";a="428018786"
+Received: from zedchen-mobl.amr.corp.intel.com ([10.212.170.227])
+ by orsmga005.jf.intel.com with ESMTP; 16 Apr 2020 15:57:26 -0700
+From: Zide Chen <zide.chen@intel.com>
+To: grub-devel@gnu.org
+Cc: Zide Chen <zide.chen@intel.com>
+Subject: [PATCH] multiboot2: Add module relocatable tag to support modules
+ relocation
+Date: Thu, 16 Apr 2020 15:56:08 -0700
+Message-Id: <20200416225609.1049-1-zide.chen@intel.com>
+X-Mailer: git-send-email 2.26.0
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
-X-Received-From: 134.134.136.31
+X-Received-From: 192.55.52.151
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -66,36 +48,138 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Apr 2020 21:19:03 -0000
+X-List-Received-Date: Thu, 16 Apr 2020 22:57:31 -0000
 
-DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IEx1a2FzeiBIYXdyeWxrbyA8
-bHVrYXN6Lmhhd3J5bGtvQGxpbnV4LmludGVsLmNvbT4NCj4gU2VudDogVHVlc2RheSwgQXByaWwg
-NywgMjAyMCAyOjIwIEFNDQo+IFRvOiBUaGUgZGV2ZWxvcG1lbnQgb2YgR05VIEdSVUIgPGdydWIt
-ZGV2ZWxAZ251Lm9yZz4NCj4gQ2M6IENoZW4sIFppZGUgPHppZGUuY2hlbkBpbnRlbC5jb20+DQo+
-IFN1YmplY3Q6IFJlOiBbUEFUQ0ggVjNdIG11bHRpYm9vdDI6IEltcGxlbWVudCBxdWlyay1tb2R1
-bGVzLWFmdGVyLWtlcm5lbA0KPiANCj4gT24gTW9uLCAyMDIwLTA0LTA2IGF0IDIzOjMwIC0wNzAw
-LCBaaWRlIENoZW4gd3JvdGU6DQo+ID4gQEAgLTM5MiwxMSArMzk1LDkgQEAgZ3J1Yl9jbWRfbW9k
-dWxlIChncnViX2NvbW1hbmRfdCBjbWQgX19hdHRyaWJ1dGVfXyAoKHVudXNlZCkpLA0KPiA+ICAg
-IGlmICghIGZpbGUpDQo+ID4gICAgICByZXR1cm4gZ3J1Yl9lcnJubzsNCj4gPg0KPiA+IC0jaWZu
-ZGVmIEdSVUJfVVNFX01VTFRJQk9PVDINCj4gPiAgICBsb3dlc3RfYWRkciA9IDB4MTAwMDAwOw0K
-PiA+IC0gIGlmIChncnViX211bHRpYm9vdF9xdWlya3MgJiBHUlVCX01VTFRJQk9PVF9RVUlSS19N
-T0RVTEVTX0FGVEVSX0tFUk5FTCkNCj4gPiAtICAgIGxvd2VzdF9hZGRyID0gQUxJR05fVVAgKGhp
-Z2hlc3RfbG9hZCArIDEwNDg1NzYsIDQwOTYpOw0KPiA+IC0jZW5kaWYNCj4gPiArICBpZiAoR1JV
-Ql9NVUxUSUJPT1QgKHF1aXJrcykgJiBHUlVCX01VTFRJQk9PVF9RVUlSS19NT0RVTEVTX0FGVEVS
-X0tFUk5FTCkNCj4gPiArICAgIGxvd2VzdF9hZGRyID0gQUxJR05fVVAgKEdSVUJfTVVMVElCT09U
-IChoaWdoZXN0X2xvYWQpICsgMTA0ODU3NiwgNDA5Nik7DQo+ID4NCj4gPiAgICBzaXplID0gZ3J1
-Yl9maWxlX3NpemUgKGZpbGUpOw0KPiA+ICAgIGlmIChzaXplKQ0KPiA+DQo+IA0KPiBIaSBaaWRl
-DQo+IA0KPiBBYm92ZSBtb2RpZmljYXRpb24gY2hhbmdlcyBhbm90aGVyIGJlaGF2aW9yLiBCZWZv
-cmUgeW91ciBwYXRjaCwgbG93ZXN0DQo+IGFkZHJlc3MgZm9yIG11bHRpYm9vdDIgbW9kdWxlcyBh
-bGxvY2F0aW9uIHdhcyAweDAsIG5vdywgd2hlbiB5b3UgcmVtb3ZlZA0KPiAjaWZuZGVmLCBpdCBp
-cyBzZXQgdG8gMU1CIGV2ZW4gaWYgcXVpcmsgaXMgbm90IGVuYWJsZWQuIEkgdGhpbmsgdGhhdCBp
-dA0KPiBpcyB3b3J0aCB0byBtZW50aW9uIHRoYW4gaW4gY29tbWl0IG1lc3NhZ2UuDQo+IA0KPiBU
-byBiZSBob25lc3QsIEkgd2FzIGdvaW5nIHRvIHN1Ym1pdCBwYXRjaCB0aGF0IHNldHMgbG93ZXN0
-X2FkZHIgdG8NCj4gMHgxMDAwIGJ5IGRlZmF1bHQsIHNvIGZyb20gbXkgcGVyc3BlY3RpdmUgeW91
-ciAndW5kb2N1bWVudGVkJyBjaGFuZ2UgaXMNCj4gZ29vZCwgMU1CIHdvcmtzIGZvciBteSBwcm9q
-ZWN0IHRvby4NCj4gDQo+IFRoYW5rcywNCj4gTHVrYXN6DQoNCkhpIEx1a2FzeiwNCg0KSSB3aWxs
-IGFiYW5kb24gdGhpcyBwYXRjaCBmb3Igbm93IGFuZCBnbyB0byB0aGUgcGF0aCB0byBhZGQgYSBu
-ZXcgbW9kdWxlIHJlbG9jYXRhYmxlIHRhZy4NCklmIHlvdSB3YW50IHlvdSBjYW4gZ28gYWhlYWQg
-dG8gc3VibWl0IHlvdXIgcGF0Y2ggdG8gc2V0IGxvd2VzdF9hZGRyLCB3aGljaCBpcw0KaW5kZXBl
-bmRlbnQgdG8gbXkgbmV3IGFwcHJvYWNoLiANCg0KLVppZGUNCg==
+Also change the name from "relocatable header tag" to "kernel relocatable
+tag" to make it less confusing. These two tags are independent from each
+other.
+
+Signed-off-by: Zide Chen <zide.chen@intel.com>
+---
+ doc/multiboot.texi | 51 +++++++++++++++++++++++++++++++++++++++++-----
+ doc/multiboot2.h   | 11 ++++++++++
+ 2 files changed, 57 insertions(+), 5 deletions(-)
+
+diff --git a/doc/multiboot.texi b/doc/multiboot.texi
+index df8a0d056e76..bf0150dc86a0 100644
+--- a/doc/multiboot.texi
++++ b/doc/multiboot.texi
+@@ -355,7 +355,8 @@ executable header.
+ * Console header tags::
+ * Module alignment tag::
+ * EFI boot services tag::
+-* Relocatable header tag::
++* Kernel relocatable tag::
++* Module relocatable tag::
+ 
+ @end menu
+ 
+@@ -691,8 +692,8 @@ u32     | size = 8          |
+ This tag indicates that payload supports starting without
+ terminating boot services.
+ 
+-@node Relocatable header tag
+-@subsection Relocatable header tag
++@node Kernel relocatable tag
++@subsection Kernel relocatable tag
+ 
+ @example
+ @group
+@@ -708,7 +709,7 @@ u32     | preference        |
+ @end group
+ @end example
+ 
+-This tag indicates that image is relocatable.
++This tag indicates that kernel image is relocatable.
+ 
+ The meaning of each field is as follows:
+ 
+@@ -730,6 +731,46 @@ Boot loader should follow it. @samp{0} means none, @samp{1} means
+ load image at lowest possible address but not lower than min_addr
+ and @samp{2} means load image at highest possible address but not
+ higher than max_addr.
++
++@node Module relocatable tag
++@subsection Module relocatable tag
++
++@example
++@group
++        +-------------------+
++u16     | type = 11         |
++u16     | flags             |
++u32     | size = 20         |
++u32     | min_addr          |
++u32     | max_addr          |
++u32     | preference        |
++        +-------------------+
++@end group
++@end example
++
++This tag is independent to the kernel relocatable tag. All of the
++address fields in this tag are physical addresses.
++
++The meaning of each field is as follows:
++
++@table @code
++@item min_addr
++Lowest possible physical address at which any modules should be
++loaded. The bootloader cannot load any part of any modules below
++this address.
++
++@item max_addr
++Highest possible physical address at which any loaded modules should
++end. The bootloader cannot load any part of any modules above this
++address.
++
++@item preference
++It contains load address placement suggestion for Multiboot2 modules
++Boot loader should follow it. @samp{0} means load modules not lower
++than min_addr, and not higher than max_addr, but no preference on either
++lower or higher address; @samp{1} means load modules at lowest possible
++address but not lower than min_addr; @samp{2} means load modules at
++highest possible address but not higher than max_addr.
+ @end table
+ 
+ @node Machine state
+@@ -1399,7 +1440,7 @@ u32     | load_base_addr    |
+ @end example
+ 
+ This tag contains image load base physical address. It is
+-provided only if image has relocatable header tag.
++provided only if image has kernel relocatable tag.
+ 
+ @node Examples
+ @chapter Examples
+diff --git a/doc/multiboot2.h b/doc/multiboot2.h
+index b181607075b2..d97d10c2691a 100644
+--- a/doc/multiboot2.h
++++ b/doc/multiboot2.h
+@@ -75,6 +75,7 @@
+ #define MULTIBOOT_HEADER_TAG_ENTRY_ADDRESS_EFI32  8
+ #define MULTIBOOT_HEADER_TAG_ENTRY_ADDRESS_EFI64  9
+ #define MULTIBOOT_HEADER_TAG_RELOCATABLE  10
++#define MULTIBOOT_HEADER_TAG_MODULE_RELOCATABLE  11
+ 
+ #define MULTIBOOT_ARCHITECTURE_I386  0
+ #define MULTIBOOT_ARCHITECTURE_MIPS32  4
+@@ -179,6 +180,16 @@ struct multiboot_header_tag_relocatable
+   multiboot_uint32_t preference;
+ };
+ 
++struct multiboot_header_tag_module_relocatable
++{
++  multiboot_uint16_t type;
++  multiboot_uint16_t flags;
++  multiboot_uint32_t size;
++  multiboot_uint32_t min_addr;
++  multiboot_uint32_t max_addr;
++  multiboot_uint32_t preference;
++};
++
+ struct multiboot_color
+ {
+   multiboot_uint8_t red;
+-- 
+2.17.1
+
 
