@@ -1,77 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jP861-0002Bq-5V
-	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 13:14:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35914)
- by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1jP85y-00028r-6w
- for grub-devel@gnu.org; Thu, 16 Apr 2020 13:14:35 -0400
+	id 1jP8X2-0008KS-6B
+	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 13:42:32 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39199)
+ by lists.gnu.org with esmtp (Exim 4.90_1)
+ (envelope-from <zide.chen@intel.com>) id 1jP8Wv-0008HW-Vm
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 13:42:27 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1jP85w-0001JY-7u
- for grub-devel@gnu.org; Thu, 16 Apr 2020 13:14:34 -0400
-Received: from out3-smtp.messagingengine.com ([66.111.4.27]:35403)
+ (envelope-from <zide.chen@intel.com>) id 1jP8Wr-0008Dj-Rv
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 13:42:24 -0400
+Received: from mga02.intel.com ([134.134.136.20]:1121)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1jP85w-0001JJ-3P
- for grub-devel@gnu.org; Thu, 16 Apr 2020 13:14:32 -0400
-Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.nyi.internal (Postfix) with ESMTP id E58955C0312;
- Thu, 16 Apr 2020 13:14:31 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Thu, 16 Apr 2020 13:14:31 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm3; bh=W2Xul5gNV1fl9esq6l791/Z4ZIm
- OI7oJho93YLPOzQQ=; b=IxbR4VA5dx9x4dREWnmz5OL8bd9K59ypai/NWncOksE
- XzCAU0vH3UCI6W4wGHBeO+QFttgcS2eVuE5mSGxTS0LdwhVPX3ldgMK2g+4F5JcB
- XZmhMCSg+ABoUL7sUoj+W8MIoY+EMh3vxE0ahCz+atViOTpHe4+VN57Lm7Q+GFYI
- XmTSYy//kU9FLxZJIyFu+lg/mhimoCp4hBbp0wlSwjM/msi0n8N+ZTZne3Ftx878
- nPc2K0aMJRRcPUSiDAZab44TJcKENCZ0hpiS1jxYuMT6NnYD0Kyr7GhvjF6gNhQs
- acDFahEdQ0qbCwWqRNcx80xBlmzs9o67mCkJitEAVNg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=W2Xul5
- gNV1fl9esq6l791/Z4ZImOI7oJho93YLPOzQQ=; b=GcgVVo8uC8Bjxa10VnbSDX
- 58glqKAmLJcujnpMvduocbqpkFNYiVmJ6ylwGFjM3iPut0QTIsvfN0ZT4pBQaE2/
- FOgzPnhg7/n7X0LH0w5tYGwoMfSsweHCFubaCBJ078tsSFP9dhIVGXfN7ZGVSopX
- EOAWYPlOkxy8k6zUyXRrWYRx9FdCUW8+HJEMBf7nvzLOHkkK4mhDtx1kDScUdoSD
- hnYa0LPkqBhXu5bEaOJvSGfSP5dbHBL6kczYvIjZ0cWORvsPXzH/QH3gkvz7m0nF
- R71+81oO5pbTMEuA+Gx0VHxgXvl8sqvhm7DuFC/oHOYAdFG1Ou1NHhqo8Bc+e3XA
- ==
-X-ME-Sender: <xms:d5KYXta4nzxy7YX36EldicOt4DmZ9HF1ZAOdsALAUkeIDQQv3sta-w>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrfeehgdduuddtucetufdoteggodetrfdotf
- fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
- uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
- tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucfkphepjeekrdehhe
- drudekfedrjeeinecuvehluhhsthgvrhfuihiivgepudenucfrrghrrghmpehmrghilhhf
- rhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:d5KYXk2t-1qrNb5PWeUiKVUHnzPBW5ZeBnHq7RwOAn0qDGomNChr7Q>
- <xmx:d5KYXgr03iyZvW8O2IrrSpY9PPPg-Nb-LuUlUvGuy4duCvtBfpUiMA>
- <xmx:d5KYXjPLMof1R3D4JlE_lsr-GbSWLdAg3O41J0HULZdFtQXDqP8ZyA>
- <xmx:d5KYXjvIAEhG0aehySN4C3ATVvXi3ZFz_Wk-mSBDG5bNLf1hhe_ZQw>
-Received: from vm-mail.pks.im (x4e37b74c.dyn.telefonica.de [78.55.183.76])
- by mail.messagingengine.com (Postfix) with ESMTPA id 7FE6C306005E;
- Thu, 16 Apr 2020 13:14:31 -0400 (EDT)
-Received: from localhost (xps [10.192.0.12])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 2c1a827a
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Thu, 16 Apr 2020 17:14:31 +0000 (UTC)
-Date: Thu, 16 Apr 2020 19:15:17 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH v2 2/2] luks2: Improve error reporting when recovering keys
-Message-ID: <bb91bf5a4d9936a474526dbbaa22134a6a6b705d.1587057064.git.ps@pks.im>
-References: <af9432230fb85ee7c3b12b6115f860eaa1b16485.1587032245.git.ps@pks.im>
- <cover.1587057064.git.ps@pks.im>
+ (Exim 4.71) (envelope-from <zide.chen@intel.com>) id 1jP8Wr-00086j-Ji
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 13:42:21 -0400
+IronPort-SDR: vI8DyVl0mnJAAc36gK1u0W+zM3oUQbkeZmt5ER3HBOfBfqNw5vhZgsgFWOMn9bW1sQjHqJKLoZ
+ WeBhL7jZPWfA==
+X-Amp-Result: SKIPPED(no attachment in message)
+X-Amp-File-Uploaded: False
+Received: from fmsmga001.fm.intel.com ([10.253.24.23])
+ by orsmga101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 16 Apr 2020 10:42:12 -0700
+IronPort-SDR: 9GIa2+UkR60SmBNbzEuvw4zR2deyN1447djY7NkEUcOCKZk4pK2HL+91/TiCNNpdYZVgofSUZA
+ OCZ8rYtuJkhw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="5.72,391,1580803200"; d="scan'208";a="364066704"
+Received: from orsmsx108.amr.corp.intel.com ([10.22.240.6])
+ by fmsmga001.fm.intel.com with ESMTP; 16 Apr 2020 10:42:11 -0700
+Received: from orsmsx112.amr.corp.intel.com (10.22.240.13) by
+ ORSMSX108.amr.corp.intel.com (10.22.240.6) with Microsoft SMTP Server (TLS)
+ id 14.3.439.0; Thu, 16 Apr 2020 10:42:11 -0700
+Received: from orsmsx102.amr.corp.intel.com ([169.254.3.107]) by
+ ORSMSX112.amr.corp.intel.com ([169.254.3.76]) with mapi id 14.03.0439.000;
+ Thu, 16 Apr 2020 10:42:11 -0700
+From: "Chen, Zide" <zide.chen@intel.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+CC: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: RE: [PATCH V4] multiboot2: Implement quirk-modules-after-kernel
+Thread-Topic: [PATCH V4] multiboot2: Implement quirk-modules-after-kernel
+Thread-Index: AQHWDSDJ853BRFpcc06Ak4xciv/VK6h5jEoA//+dC+CAAxebgP//w14g
+Date: Thu, 16 Apr 2020 17:42:10 +0000
+Message-ID: <636297D5EBADD745BF4BDD83AA58243931FE1CF8@ORSMSX102.amr.corp.intel.com>
+References: <20200407210859.215-1-zide.chen@intel.com>
+ <20200414200928.mh3vqbkisqftxk2v@tomti.i.net-space.pl>
+ <636297D5EBADD745BF4BDD83AA58243931FDCD74@ORSMSX102.amr.corp.intel.com>
+ <20200416132833.icr4xqfjrrh36uhg@tomti.i.net-space.pl>
+In-Reply-To: <20200416132833.icr4xqfjrrh36uhg@tomti.i.net-space.pl>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+dlp-product: dlpe-windows
+dlp-version: 11.2.0.6
+dlp-reaction: no-action
+x-originating-ip: [10.22.254.140]
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="r5Pyd7+fXNt84Ff3"
-Content-Disposition: inline
-In-Reply-To: <cover.1587057064.git.ps@pks.im>
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 66.111.4.27
+X-detected-operating-system: by eggs.gnu.org: FreeBSD 9.x [fuzzy]
+X-Received-From: 134.134.136.20
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -83,75 +68,127 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Apr 2020 17:14:35 -0000
+X-List-Received-Date: Thu, 16 Apr 2020 17:42:27 -0000
 
 
---r5Pyd7+fXNt84Ff3
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> -----Original Message-----
+> From: Daniel Kiper <dkiper@net-space.pl>
+> Sent: Thursday, April 16, 2020 6:29 AM
+> To: Chen, Zide <zide.chen@intel.com>
+> Cc: grub-devel@gnu.org
+> Subject: Re: [PATCH V4] multiboot2: Implement quirk-modules-after-kernel
+>=20
+> > Yes, a new tag would give it more flexibility for loading modules. But =
+my main
+> > concern is don't know how to push the new tag to Multiboot2 spec, and n=
+ot sure
+>=20
+> The spec is in the multiboot2 branch in the GRUB repository.
+>=20
+> > will it take very long time, for example, months?
+>=20
+> It depends mostly on you and a bit on workload of folks here...
 
-While we already set up error messages in both `luks2_verify_key()` and
-`luks2_decrypt_key()`, we do not ever print them in the calling function
-`luks2_recover_key()`. This makes it really hard to discover why a given
-key actually failed to decrypt a disk.
+I see, sorry for my na=EFve question:  I need to send out a new patch dedic=
+ated for the new tag change and send to
+grub-devel@gnu.orgfor review, at the time it's accepted, you will merge it =
+to multiboot2 branch? Is it correct?
 
-Improve this by including the error message in the user-visible output.
+> > w.r.t. to the tag, how about the following draft which was almost borro=
+wed from
+> > the relocatable header tag? It seems this better covers the case for lo=
+ading multiple
+> > modules.
+> >
+> > Modules relocatable tag
+> >
+> >             +------------------+
+> > u16     | type =3D 22       |
+> > u16     | flags               |
+> > u32     | size =3D 20        |
+> > u32     | min_addr      |
+>=20
+> s/u32/u64/
 
-Signed-off-by: Patrick Steinhardt <ps@pks.im>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
- grub-core/disk/luks2.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Currently modules are loaded at 32bit address only. But yes, I agree that '=
+u64' would
+make it more flexible.
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index e3ff7c83d..a48bddf5d 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -610,14 +610,16 @@ luks2_recover_key (grub_disk_t disk,
- 			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
-       if (ret)
- 	{
--	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" failed=
-\n", i);
-+	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" failed=
-: %s\n",
-+			i, grub_errmsg);
- 	  continue;
- 	}
+> > u32     | max_addr     |
+>=20
+> s/u32/u64/
+>=20
+> > u32     | preference   |
+>=20
+> Please put preference immediately behind the size.
+
+Sure, will do.
+
+>=20
+> >             +------------------+
+> >
+> > This tag is independent to the relocatable header tag. All of the
+> > address fields in this tag are physical addresses.
+> >
+> > min_addr
+> > Lowest possible physical address at which any modules should be
+> > loaded. The bootloader cannot load any part of any modules below this
+> > address.
+>=20
+> OK.
+>=20
+> > max_addr
+> > Highest possible physical address at which loaded any modules should
+> > end. The bootloader cannot load any part of any modules above this
+> > address.
+>=20
+> OK.
+>=20
+> > preference
+> > It contains load address placement suggestion for modules. Boot loader
+> > should follow it. '0' means none, '1' means load image at lowest
+> > possible address but not lower than min_addr and '2' means load image
+> > at highest possible address but not higher than max_addr.
+>=20
+> I am OK with that. However, I would add something saying that the
+> min_addr and max_addr usage do not depend so strongly on preference
+> setting. I mean if preference is 0 then the bootloader still looks
+> at the min_addr and max_addr.
+>=20
+
+Sure, will do.=20
+
+> Hmmm... How would you want to use that tag to force the bootloader to
+> load the modules above/below the kernel?
+>=20
+> Daniel
+
+Either in my case, or the motivation to quirk-modules-after-kernel in Multi=
+boot, the
+problem was that it's preferred that the modules not be loaded at lower add=
+ress, and
+whether it's above/below the kernel is not important.
+
+However, if the user does want to the modules to be above/below kernel, it =
+still has
+options:
+
+Case 1: kernel relocatable tag is not present.=20
+Kernel will be loaded at known address, either through address tag, or ELF.=
 =20
-       ret =3D luks2_verify_key (&digest, candidate_key, keyslot.key_size);
-       if (ret)
- 	{
--	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE"\n", i);
-+	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE": %s\n",
-+			i, grub_errmsg);
- 	  continue;
- 	}
-=20
---=20
-2.26.1
+Then user can manipulate this modules relocatable tag to put modules above =
+or below kernel.
 
+Case 2: kernel relocatable tag is present.
+Yes, depending on the memory fragmentation situation, the kernel can't guar=
+anteed  to=20
+get address that is lower or higher addresses for modules. But the user may=
+ put different
+min/max_addr in this tag and the kernel relocatable tag. In this case, the =
+only issue is
+the gap between kernel load address and modules load addresses could be rel=
+ative large.
 
---r5Pyd7+fXNt84Ff3
-Content-Type: application/pgp-signature; name="signature.asc"
+-Zide
 
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl6YkqQACgkQVbJhu7ck
-PpSAFg/+IDDFipI+nSdsQb9RqdK8SgXhKUA8xCB85VG+BJ2+93ER7tiVnnGZ2aEo
-5SjbBSBkQLF62++qwbUFeDIgvRQKv05LeqkNj29r3SfHlgT831E2ZusThfIpc/6s
-g2Py1WlL6tX8lH5pwj9Ji9MqosrPe8S7hb5SHXkpHuEOzq0cCeRSspuMMRjD14Iv
-YXJqlkeWJiLoEyiX6ogdd+SdeeS0a4IKodvpj/ruKn3JZs7AdAsy9UifZWgY71Zm
-xu1l2geuu5VyIa8F2rLxTI4Ko+iwLdht84auhP8EFxuKCo1pMPWlZDzXE+Tvfl3p
-gP448iYr6C4EhxJODx5KZFyIztUAPApIhL9pig5wAuiqQTZM9KzIB7lj936hZgUj
-HlVDGQ6NA9IfKeHHAW/1pI1CGddS4qUoyiT1oLWTH/Cme8/rfQ3IG6uWPTCIsvdO
-6z1cJb2s3R9Vo29a0Qlg4VAbYfi8ZeKbG+rUsC3mZNrxIXiiyIFMb7v1lo/vaISf
-2PwzlYRvkQq2y4aEwmQRKr3B03OjQZoNkMYoFhdCvb5Sd2wfZ0SnMP/7hbT7FZ8P
-//vCvC2ZaCryGx8aKdzRQyuuMWE3MmrrLMaWslG0IIwuryqqBNhwZwXMHYrpkgKl
-9HTwQcMRz/+LpzkYK93VCeOw+bOKCMIteJeDUdMbiqeUDaLrz0M=
-=6kC9
------END PGP SIGNATURE-----
-
---r5Pyd7+fXNt84Ff3--
 
