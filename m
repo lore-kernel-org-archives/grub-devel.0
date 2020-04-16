@@ -1,70 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jP1cQ-00044D-5n
-	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 06:19:38 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34558)
+	id 1jP1ci-0004L3-C1
+	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 06:19:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34638)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1jP1cN-000440-8S
- for grub-devel@gnu.org; Thu, 16 Apr 2020 06:19:36 -0400
+ id 1jP1cf-0004IN-NX
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 06:19:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1jP1cD-00018o-4r
- for grub-devel@gnu.org; Thu, 16 Apr 2020 06:19:35 -0400
-Received: from wout1-smtp.messagingengine.com ([64.147.123.24]:47345)
+ (envelope-from <ps@pks.im>) id 1jP1ce-0001Ki-NV
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 06:19:53 -0400
+Received: from wout1-smtp.messagingengine.com ([64.147.123.24]:45293)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1jP1cC-00018P-Ir
- for grub-devel@gnu.org; Thu, 16 Apr 2020 06:19:25 -0400
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1jP1ce-0001KM-FL
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 06:19:52 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id 59A01727;
- Thu, 16 Apr 2020 06:19:23 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Thu, 16 Apr 2020 06:19:23 -0400
+ by mailout.west.internal (Postfix) with ESMTP id 861B071C;
+ Thu, 16 Apr 2020 06:19:51 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute3.internal (MEProxy); Thu, 16 Apr 2020 06:19:51 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:mime-version:content-type; s=fm3;
- bh=832rx+RMqAusGf2UJ19Q50S9gE3ZrilaEGzXoExirh0=; b=oda125X54G/0
- 47vBC6w3zd7FrmghOrqGKhMCugiqAHZS1ZFWduVgIQiAcHs/NYo8JSfOW7qXUzYd
- CQvb7myOEbmL6CBgTr88Q0Old8w0IiHWIALX0FtCshXvvTmbd/QR9jC8ZguuUNTc
- KkbSceeyBI8PSAe1Zwqdv0lz6vB78oBHEx26UVzgu0/P0CobPZ3hwNb+lgQStCJ8
- ZZXpDQECoEHbVdslIe4gm3Wn4FCZJ0A8gg3B8Swa45KV71VOTGXjlSoiZcUV0oai
- 99OjdIcVB2UWkdjaFVN56PsVSCF5fNatDNI1M0j/3OlF4V427dEpy9VdkSUl5hwX
- 2kD9qd/8fQ==
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm3; bh=xgV7IzeLou5AzwSM7DBLLKUd8sf
+ 3/oOK4exl3k3OOPw=; b=r5Ma1dbXRRlY2WmpjVp8HKVECEBRVPSd1zbQb8I3Gh5
+ 3SoDS3+H7M+QX051ItD96rk3/NsiMUTBqiBYVm/3RyLkedkVRjJ4PM4WlIVfAhaN
+ P/kk9rgE45o/ksgWGnlXDz1NbDP8tJusXK7lblKgg2jdCdgFbmwbF80PgtLTCzYR
+ mtLau4qTfu+66AGCTuVZ6VgE8hRJKnO8K8dOSppESu2FWu2qTusro552KAb/g23/
+ 4eq1Ua+heqPBqyCGgmAl3YLkyjOwyeughMpDNeUCG76J3oOe3lVHl48uFIDVRUQ7
+ xKsvl7lhwqJgO/9ox9NIzZEg5OiRXRhXXuNl2opifUA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:message-id
- :mime-version:subject:to:x-me-proxy:x-me-proxy:x-me-sender
- :x-me-sender:x-sasl-enc; s=fm2; bh=832rx+RMqAusGf2UJ19Q50S9gE3Zr
- ilaEGzXoExirh0=; b=0MzyUjcSHvsetucbjpWlZYmW765iv0uhK7/DjivQrLq1g
- vwlmejxnRR6hiwsjz+uoUr7w2J2XMKgNmV76nz3UdjlkPUqlb+JaXutMrB+2Ge1Z
- eaEF+KUrbIxGNh1qoduYKOmHyn/RUy9yW8ncWLpgIH9g7i7NXH7hHHUBsl/lis06
- EJmgZcvEY/wsIvA2Xuucx4BMOnN2j2JsWn6QpjaoSl4KEBoopyXXZG/LZExYSDJ4
- u0jOMxdLK/X24XvOVb4OjERc8NKFBEo1/r9gs3PV8VABQgGq0e+yS6Fc7AkFtvzJ
- 3oosTVJu/YyY16i5sxQzMApJ3um+JVpHK7VaYaWVQ==
-X-ME-Sender: <xms:KjGYXgoCJ_i5EBfMRlMNsOhteMsEbB4m_SeKVvcUzwS46WB8vqdPsA>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrfeehgddviecutefuodetggdotefrodftvf
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=xgV7Iz
+ eLou5AzwSM7DBLLKUd8sf3/oOK4exl3k3OOPw=; b=Hi9UeanarlunBhmpnjV5TH
+ QJvE3poy5yIe+hxigF35EOPo2lwXxTBDUKuRv3n7ULGC5axR6xewMksr0syfVFYB
+ SabOUtt+xLkgZiu1IUNb2e50YVdYsfAnAk2C21pjuJW8/GI0lvipLxJP53RdFAbn
+ qWLnD9Jq4znXnlwp+2BzMWI3N0wQeUeU/SdfpPtNXb0K+bv3BXuEGTUyIxQw3tmo
+ zPfsAK+B8kVI+nRr1t3pqmtWnT+bw3wPyYd2DGWWConCs8LWsiq/BhETgpsF3aL8
+ IYOm0wVdBSQ5dcm1nvqz6Tpd56cQ+nPhk8/TgsvTB86grjTHW+pXMr0l0hh8AZuw
+ ==
+X-ME-Sender: <xms:RzGYXs6jw0sc6kaj5g1pf1SmQUbvwIDa1W36d1Xrck0D7PQqMTgzIw>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrfeehgddvjecutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
- fjughrpeffhffvuffkgggtugesghdtreertddtvdenucfhrhhomheprfgrthhrihgtkhcu
- ufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeejkedrheehrdduke
- efrdejieenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhlfhhrohhm
- pehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:KjGYXhDCGeAn6_O9uCikuOVckds24fKu6bjpfjzKt-IJTnKwEsdX-Q>
- <xmx:KjGYXgyC6_HOQDqjDASb2bcZCtbaB731ZZPUiHbH_33VdHXbtAV8wQ>
- <xmx:KjGYXh7izDBuJZrGBSaef4evfTXgXLAThQvHFDlBTS7CMnvIJAkSZQ>
- <xmx:KzGYXkAzzum4TPG_5rh60nIZ5bHZ7rlPJ_W3wpBAygVYoJI63Rc7_A>
+ fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
+ khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeejkedrheehrd
+ dukeefrdejieenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhlfhhr
+ ohhmpehpshesphhkshdrihhm
+X-ME-Proxy: <xmx:RzGYXvElg-oUZhYILvgLPaOMoBgJ-nFT_JhoWqGs-JMC8ymLo63Yug>
+ <xmx:RzGYXr6X1IrxmMURLseMpyn4ED1KBL2hllOHRf1eDVUqw_b-K4RMIg>
+ <xmx:RzGYXqjTTECbx2uAsgRVpBTXwT63P8xhfM3TPU6OZusxGTx3yd0ebg>
+ <xmx:RzGYXnVfcv757nsa7EKpbWQRSbiMKl48cYVm0H1FVUM06cKZAah1BA>
 Received: from vm-mail.pks.im (x4e37b74c.dyn.telefonica.de [78.55.183.76])
- by mail.messagingengine.com (Postfix) with ESMTPA id 37DB43060062;
- Thu, 16 Apr 2020 06:19:22 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id AF87A3280067;
+ Thu, 16 Apr 2020 06:19:50 -0400 (EDT)
 Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 643179de
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id d42f58d5
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Thu, 16 Apr 2020 10:19:21 +0000 (UTC)
-Date: Thu, 16 Apr 2020 12:19:20 +0200
+ Thu, 16 Apr 2020 10:19:49 +0000 (UTC)
+Date: Thu, 16 Apr 2020 12:19:48 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH 0/2] Update jsmn library to get rid of casts
-Message-ID: <cover.1587032263.git.ps@pks.im>
+Subject: [PATCH 1/2] json: Update jsmn library to upstream commit 053d3cd
+Message-ID: <1930e9b2b0bc56cb13bb13197612260ee3c12503.1587032061.git.ps@pks.im>
+References: <cover.1587032061.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="azLHFNyN32YCQGCU"
+ protocol="application/pgp-signature"; boundary="fdj2RfSjLxBAspz7"
 Content-Disposition: inline
+In-Reply-To: <cover.1587032061.git.ps@pks.im>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
 X-Received-From: 64.147.123.24
@@ -79,56 +82,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Apr 2020 10:19:36 -0000
+X-List-Received-Date: Thu, 16 Apr 2020 10:19:54 -0000
 
 
---azLHFNyN32YCQGCU
+--fdj2RfSjLxBAspz7
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Update our embedded version of the jsmn library to upstream commit
+053d3cd (Merge pull request #175 from pks-t/pks/struct-type,
+2020-04-02).
 
-this is the first breakout of my previous patch series that updated jsmn
-and improved error reporting for luks2. I've split up the update of the
-embedded jsmn library header and our own changes to better explain why
-there's seemingly unrelated changes in the jsmn header that we don't
-really need to get rid of the casts.
-
-Patrick
-
-Patrick Steinhardt (2):
-  json: Update jsmn library to upstream commit 053d3cd
-  json: Get rid of casts for `jsmntok_t`
-
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
+---
  grub-core/lib/json/jsmn.h | 7 +++++--
- grub-core/lib/json/json.c | 8 ++++----
- grub-core/lib/json/json.h | 4 +++-
- 3 files changed, 12 insertions(+), 7 deletions(-)
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
+diff --git a/grub-core/lib/json/jsmn.h b/grub-core/lib/json/jsmn.h
+index b95368a20..3178dcc97 100644
+--- a/grub-core/lib/json/jsmn.h
++++ b/grub-core/lib/json/jsmn.h
+@@ -66,7 +66,7 @@ enum jsmnerr {
+  * start	start position in JSON data string
+  * end		end position in JSON data string
+  */
+-typedef struct {
++typedef struct jsmntok {
+   jsmntype_t type;
+   int start;
+   int end;
+@@ -80,7 +80,7 @@ typedef struct {
+  * JSON parser. Contains an array of token blocks available. Also stores
+  * the string being parsed now and current position in that string.
+  */
+-typedef struct {
++typedef struct jsmn_parser {
+   unsigned int pos;     /* offset in the JSON string */
+   unsigned int toknext; /* next token to allocate */
+   int toksuper;         /* superior token node, e.g. parent object or arra=
+y */
+@@ -154,6 +154,9 @@ static int jsmn_parse_primitive(jsmn_parser *parser, co=
+nst char *js,
+     case ']':
+     case '}':
+       goto found;
++    default:
++                   /* to quiet a warning from gcc*/
++      break;
+     }
+     if (js[parser->pos] < 32 || js[parser->pos] >=3D 127) {
+       parser->pos =3D start;
 --=20
 2.26.1
 
 
---azLHFNyN32YCQGCU
+--fdj2RfSjLxBAspz7
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl6YMScACgkQVbJhu7ck
-PpRyihAAiEwISJ5e/2paU7lyxkEFSabqfr4DL0FxUWKLUD+XglF+K9TYXlp7MySd
-zSVGee4gelayEteHXG+K7MWIdt7LIiJyccsjMWq1J0Vv/kQYpugCNShHN5N2NIqz
-bJZoP3/oQxzRErmhP47Taf9bgszrApcEBK6LpUf4EMzrBFGHg2Zy68lOrl/YUxi5
-cpJLnThij+EPDTGsv1ljRR0+jQDU9YVli49831c97qbMiQFO3QHw7kYDLq6bHSoE
-t6iQ1ZSdft5UsQXIFFu0p8PfwIV/Tc477C6wNmNAS50FeUeVbVvD5aXyj6E9yWK0
-toWfj8Y6Uk5/FGxAnn2BYM494/9NV2UBwgcM9h9f2dOYZLQ0mldNzgCi28GrDwVE
-4Pfoem1K53ANVdYlwBbv0jjUi8r/KikHuEdvg9bUPIX6knO43LyUN4YZbVroyrru
-OrJLHCoP56mX7GWCD3sRQAKSV8KeKGyayITO9WGBOp7ydZsJVHU8b7ObCf5eStYg
-Boxbqz5UvpkiN+SO2ec2BcMYKjmNAAJAzOGCDvIn6QzzJXSs2qVd15/M1GfPqtoQ
-EuTkbH91k9MEyfG5z4Rzi9ta/V2n8FEZdcKTbVWIGCKbWMwvtzpkdw9Caik4QMia
-JmCp+4JekyM5alf9Ca7VCFid32+5sKdnCxTsmd/NbyhgpkArde0=
-=YIrt
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl6YMUMACgkQVbJhu7ck
+PpQP7BAAoNrApiDrYd0Sw2P43QvQB86jt4xXhaHxHOUeCEelTj0ZnexHnu+aPCbi
+UDkd8F8dnlW+VknjLzq0crA0M06at7nUhe2PkN+9rzQZFdOYI3WXiznexwip6RbF
+D18a27SSE/iQcHOQNBXtayke6zEccoayEUVWSbhqXyXFb+2mwRunFk2LIEJSalfa
+IyAHUi24Vl/XRK6kKZAA3eJ7KVDGjgjxVy6/lQtpl8gyNEXmXq+EixyjpQ3iDiuG
+PMhiRrjCEYrkm8ttdXgn4KpDM7864s24gFBRHfeRNUMVv7nW5hLhdPNv+pRWNIec
+ge8i1bLL1SjQENzPAbZTm/tZgww78k8+8e7r2VHqwpKCuSAaF9C7rnASZsQ2YxqW
+LwklxAVUk3hV/8fczqmGSIdezcUc4v+PhM8e335IrJrEkH+cTLoiX0W/UG+/sUJ7
+Zq5J6kKlHitUa2DUeH5b+7KIRFrDENKd7P37qttRWI8AbudSNdxvMfd/XHCHUWfR
+l+QKDVbMWQNvQahb3vONNGnVIe+YONaWs8U0hYsnntD2qywTp2BHZy6igaC/dYf9
+utn+Lb8CaZfK5P+JVwS3RiwjahDk8R4yJ/NLGVbxq6DLXO567Pto1MH/Ji51oA07
+uNeHtVs7sU+yNSt5uguHwrPtDSG4Us//xBRE9Z4NJ8Do+BJwXUg=
+=LtDA
 -----END PGP SIGNATURE-----
 
---azLHFNyN32YCQGCU--
+--fdj2RfSjLxBAspz7--
 
