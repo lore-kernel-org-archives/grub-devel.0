@@ -1,70 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jP1cp-0004VJ-4g
-	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 06:20:03 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34677)
+	id 1jP1dA-0004xf-Bf
+	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 06:20:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34724)
  by lists.gnu.org with esmtp (Exim 4.90_1) (envelope-from <ps@pks.im>)
- id 1jP1cm-0004RI-A6
- for grub-devel@gnu.org; Thu, 16 Apr 2020 06:20:01 -0400
+ id 1jP1d7-0004tf-PA
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 06:20:22 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <ps@pks.im>) id 1jP1cl-0001Qh-Ab
- for grub-devel@gnu.org; Thu, 16 Apr 2020 06:20:00 -0400
-Received: from wout1-smtp.messagingengine.com ([64.147.123.24]:54373)
+ (envelope-from <ps@pks.im>) id 1jP1d5-0001aw-KD
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 06:20:21 -0400
+Received: from wout1-smtp.messagingengine.com ([64.147.123.24]:55699)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <ps@pks.im>) id 1jP1cl-0001QU-0q
- for grub-devel@gnu.org; Thu, 16 Apr 2020 06:19:59 -0400
+ (Exim 4.71) (envelope-from <ps@pks.im>) id 1jP1d5-0001ao-BB
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 06:20:19 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id 1D1586DC;
- Thu, 16 Apr 2020 06:19:58 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute3.internal (MEProxy); Thu, 16 Apr 2020 06:19:58 -0400
+ by mailout.west.internal (Postfix) with ESMTP id 60CD3727;
+ Thu, 16 Apr 2020 06:20:18 -0400 (EDT)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute3.internal (MEProxy); Thu, 16 Apr 2020 06:20:18 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:mime-version:content-type; s=fm3;
- bh=NmTst5Cin4a+/9RCbsWy5AgjCjeLodTl/e6T9oFgQp4=; b=BYBTGMjWhIDk
- 2hZCFI/ya1ws+CiovidJop6Ekvwc8mI+o2BDGH1eMS3gLqYmyYC3e0mYDwzKNzzX
- E1deNy89I9eOYMP9Abo6vhObpU++E27V4w8O2Y5RUw7BwUSXZbILzL1IKsRnSGnt
- Oh07OVTNfTYxi16KT7k5y7LG95vqQTSl4rvWkViLRp6K/63BN7iJ1X4v/awCdJ2h
- 44+dfsMl7S33GdOR7LySRqYHZlZqxuy9i4T9NjdYNjzJ7tk2hePuTl6lu5+8z+Ve
- hR7ZhI0zV7UccHLAdgX/kmZtSaGhaBwIdy2szgnpBKTuWrEdFNjgggl1WBH+tB2t
- MVl3aOww7A==
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm3; bh=+VHdDYfqlNz0GwhFgJf0FQe0gId
+ qHDTxRkg/5+ZlfAk=; b=C2WHXsKf34pK1MKT1V0nNJilcBbK5V6LFB/ZFvF2zBh
+ 2Wlc4iM0n63eENp0PgziwY+aEx/tIsJLDhfgtLiOS9SHWzE5aTOmPT2Vt0gA1oOw
+ Gml/Lf98jH0wE+cbvdZqclGOIzuBgVJALyap1kQvKwOJLlIttCptrv2XqaXMHpZg
+ ewfPjH68iamwwYzjbwJxz6VHmxzW6rZm/L8msZTmFIF0038lbMKFac70lXwwBNYH
+ jbEJq9PgEQjDh9TSIYKbcSzaw409IF+hbFNp9ge7FeT/cuERdmShQrL6CT9q2lHH
+ XEABhyYhfEGfRO0TeU20fna5MGoeur6E+YL4C8kTsSA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:message-id
- :mime-version:subject:to:x-me-proxy:x-me-proxy:x-me-sender
- :x-me-sender:x-sasl-enc; s=fm2; bh=NmTst5Cin4a+/9RCbsWy5AgjCjeLo
- dTl/e6T9oFgQp4=; b=2lITV9u2DNNwvi2T1DVfFGpqRkKNTmsGkgj0wjlHOqKV8
- FcZTpmAoGt1c7xvVLPyZmd91xgODScJxCYpoS7nhPRyxubXOldtZuR7EXQSRwQl0
- V/4CqDueRllD2i7cIGsJ7VfYpnxt26T01884S1Q+vIAqP/ZNSU2xVgv14B+H5Kcg
- a73gy6UstiTI1i5J4Yx1rG3gO0PMONsRcFbGWL5vEFzWWGeM2YCccaqEJjrBGSdp
- QVXOn7mkTpi55ka4i0aJYen5BubAJPASpjLaJeFtFo2GTooXFB+AT8csNNUmwKFa
- Z+Ny1RlQ19h/glCIa4ZHrw12WAhJm/WQqTsAkYctA==
-X-ME-Sender: <xms:TTGYXpd4BEH8XQfdQHaXBAUtH4PLemx3KZ0dJs0JWr-srj_3F-G5kQ>
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=+VHdDY
+ fqlNz0GwhFgJf0FQe0gIdqHDTxRkg/5+ZlfAk=; b=dGL10aZNAdUtDYfw3TOSq3
+ ScSWy7lrEKoeMkoi1tUgIi+INzfgyO6NRP8D4/j87XJUyTL83H2+vAHVOOJXxBMa
+ hw0rJipxIyrzLIH0AwzmOeOFkB+RUUJaXe1wqUbJ7yi0uLQW8qvElNlCYJGnZHsR
+ dB0XuHoeHN8ClgGKF04PNt4PRjS/pxQN4IG9EmgcjMx23HebidtYIQFphPJ9F8EN
+ aN5a3a2ECALtjpV0J82yJ6r3vq1/zB8fP/xT7+yVpHVq3TmA8MjTzbDi5x+3uvnH
+ QZm1oHaRl+whTt1Zasd/iWVKLosvs2RdI6YJjfRzd7p6t6/DYu3ZaP76ZXatIQ2w
+ ==
+X-ME-Sender: <xms:YTGYXmFWwrYj7yzez4t054SlW9dqBAnOgwKN0ssS5Iu-NgSbSo9_ig>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrfeehgddvjecutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
- fjughrpeffhffvuffkgggtugesghdtreertddtvdenucfhrhhomheprfgrthhrihgtkhcu
- ufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeejkedrheehrdduke
- efrdejieenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhgrihhlfhhrohhm
- pehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:TTGYXgJh17-ej4UsFfoQfFnOaAxdql_5HARZwfrD7SUQFyEdBXZBiw>
- <xmx:TTGYXv2HbPu2tVfktrvPeCJxBRuCjEhcxceQUhmYiJ1pxxqPBxs4nQ>
- <xmx:TTGYXmrnPEFR-IyW0nI5jylfV0y8Md2UZ9Q6hZFkXswO0iPvI4Y7lw>
- <xmx:TTGYXjXmJjfXAxDIA5CbPR1tZoW4UGcBmNbQ7HLmB4wbneELxdnnxw>
+ fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
+ khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecukfhppeejkedrheehrd
+ dukeefrdejieenucevlhhushhtvghrufhiiigvpedunecurfgrrhgrmhepmhgrihhlfhhr
+ ohhmpehpshesphhkshdrihhm
+X-ME-Proxy: <xmx:YTGYXo0JjetrO1Ol8cazTAgicR8LzlpOwx73BhCt2OPCh6wwuXzIdg>
+ <xmx:YTGYXoxNtsqwtlI1O_jkf2gEHCxI1i6KE3AurtKQf3TxN8x6Bb8HGQ>
+ <xmx:YTGYXiHfs0MIYU1_BFDsJaMdZVV-gcC7ytkYn7bPGO0-I9eSMoO1sg>
+ <xmx:YjGYXnMhCs7QMV8eP2WIDkQA7ADTg3TGuxD0-VmRmZIipUagpsT8iQ>
 Received: from vm-mail.pks.im (x4e37b74c.dyn.telefonica.de [78.55.183.76])
- by mail.messagingengine.com (Postfix) with ESMTPA id 41B3F3280067;
- Thu, 16 Apr 2020 06:19:57 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 702563060065;
+ Thu, 16 Apr 2020 06:20:17 -0400 (EDT)
 Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id f2e38302
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 7c69080c
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Thu, 16 Apr 2020 10:19:56 +0000 (UTC)
-Date: Thu, 16 Apr 2020 12:19:55 +0200
+ Thu, 16 Apr 2020 10:20:16 +0000 (UTC)
+Date: Thu, 16 Apr 2020 12:20:15 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>
-Subject: [PATCH] luks2: Improve error reporting when decrypting/verifying key
-Message-ID: <af9432230fb85ee7c3b12b6115f860eaa1b16485.1587032245.git.ps@pks.im>
+Subject: [PATCH 2/2] json: Get rid of casts for `jsmntok_t`
+Message-ID: <0403a1982c2a1dc07b78792cb713bc7e9e23b9f5.1587032061.git.ps@pks.im>
+References: <cover.1587032061.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="VbJkn9YxBvnuCH5J"
+ protocol="application/pgp-signature"; boundary="SLDf9lqlvOQaIe6s"
 Content-Disposition: inline
+In-Reply-To: <cover.1587032061.git.ps@pks.im>
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
 X-Received-From: 64.147.123.24
@@ -79,83 +82,111 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Apr 2020 10:20:01 -0000
+X-List-Received-Date: Thu, 16 Apr 2020 10:20:23 -0000
 
 
---VbJkn9YxBvnuCH5J
+--SLDf9lqlvOQaIe6s
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-While we already set up error messages in both `luks2_verify_key()` and
-`luks2_decrypt_key()`, we do not ever print them. This makes it really
-hard to discover why a given key actually failed to decrypt a disk.
-
-Improve this by including the error message in the user-visible output.
+With the upstream change having landed that adds a name to the
+previously anonymous `jsmntok` typedef, we can now add a forward
+declaration for that struct in our code. As a result, we no longer have
+to store the `tokens` member of `struct grub_json` as a void pointer but
+can instead use the forward declaration, allowing us to get rid of casts
+of that field.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- grub-core/disk/luks2.c | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ grub-core/lib/json/json.c | 8 ++++----
+ grub-core/lib/json/json.h | 4 +++-
+ 2 files changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 65c4f0aac..a48bddf5d 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -487,7 +487,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
-   ret =3D grub_disk_read (disk, 0, k->area.offset, k->area.size, split_key=
-);
-   if (ret)
+diff --git a/grub-core/lib/json/json.c b/grub-core/lib/json/json.c
+index 15c0d9949..694af4f3a 100644
+--- a/grub-core/lib/json/json.c
++++ b/grub-core/lib/json/json.c
+@@ -95,7 +95,7 @@ grub_json_getsize (grub_size_t *out, const grub_json_t *j=
+son)
+ {
+   int size;
+=20
+-  size =3D ((jsmntok_t *)json->tokens)[json->idx].size;
++  size =3D json->tokens[json->idx].size;
+   if (size < 0)
+     return GRUB_ERR_OUT_OF_RANGE;
+=20
+@@ -106,7 +106,7 @@ grub_json_getsize (grub_size_t *out, const grub_json_t =
+*json)
+ grub_err_t
+ grub_json_gettype (grub_json_type_t *out, const grub_json_t *json)
+ {
+-  switch (((jsmntok_t *)json->tokens)[json->idx].type)
++  switch (json->tokens[json->idx].type)
      {
--      grub_dprintf ("luks2", "Read error: %s\n", grub_errmsg);
-+      grub_error (GRUB_ERR_IO, "Read error: %s\n", grub_errmsg);
-       goto err;
+     case JSMN_OBJECT:
+       *out =3D GRUB_JSON_OBJECT;
+@@ -142,7 +142,7 @@ grub_json_getchild (grub_json_t *out, const grub_json_t=
+ *parent, grub_size_t n)
+    * array), as well. We thus add the children's size to n on
+    * each iteration.
+    */
+-  p =3D &((jsmntok_t *)parent->tokens)[parent->idx];
++  p =3D &parent->tokens[parent->idx];
+   while (n--)
+     n +=3D p[offset++].size;
+=20
+@@ -197,7 +197,7 @@ get_value (grub_json_type_t *out_type, const char **out=
+_string, const grub_json_
+       p =3D &child;
      }
 =20
-@@ -610,14 +610,16 @@ luks2_recover_key (grub_disk_t disk,
- 			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
-       if (ret)
- 	{
--	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" failed=
-\n", i);
-+	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" failed=
-: %s\n",
-+			i, grub_errmsg);
- 	  continue;
- 	}
+-  tok =3D &((jsmntok_t *) p->tokens)[p->idx];
++  tok =3D &p->tokens[p->idx];
+   p->string[tok->end] =3D '\0';
 =20
-       ret =3D luks2_verify_key (&digest, candidate_key, keyslot.key_size);
-       if (ret)
- 	{
--	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE"\n", i);
-+	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE": %s\n",
-+			i, grub_errmsg);
- 	  continue;
- 	}
+   *out_string =3D p->string + tok->start;
+diff --git a/grub-core/lib/json/json.h b/grub-core/lib/json/json.h
+index 358e4bca3..d9f99454d 100644
+--- a/grub-core/lib/json/json.h
++++ b/grub-core/lib/json/json.h
+@@ -36,9 +36,11 @@ enum grub_json_type
+ };
+ typedef enum grub_json_type grub_json_type_t;
 =20
++typedef struct jsmntok jsmntok_t;
++
+ struct grub_json
+ {
+-  void	      *tokens;
++  jsmntok_t   *tokens;
+   char	      *string;
+   grub_size_t idx;
+ };
 --=20
 2.26.1
 
 
---VbJkn9YxBvnuCH5J
+--SLDf9lqlvOQaIe6s
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl6YMUoACgkQVbJhu7ck
-PpSRXA/7B58gvB3r3KJO+U9+p2nvy08N5TzHXrrI4rexqEyfucUvtyx6Nr9YiTam
-w7wT61O/dS4wo2bxnNCxZWsWYcEMdh3IEzrk06gisXJA8QqOSlVyHvxM/L9orMWW
-AWehe/J5XCFYx1c74pCaTUuzdjeUA61u/6Gq5LhvHLEIYl3tTOfJ9YxtaT4sh0uv
-Gg46nrET4vSTR07kcWKt5FN3skimgrIWifF1s4ggOlP9NE7xV/WELdIzvdvfaPP3
-xWsKxWKpu6KyEGqPA12jyUpQFipEpV6Ey0dKimCdh/qj8n0KXmfnvUHRExItU4z7
-cGDWRuHKsE9FVbvC/ItDyWaTK10ctf0Uvr+qq3xIr78sFeB/xmGoN+jy3uLC5xAg
-cRx9zhtg4JIG4TMqEB8yikTFOMMguVaRhja48FiRsPa2PGggnchkZIgbigN7w1qe
-WmqFPpg55Qt9aEqXsbGKPM6omYp2TOglU/jvgHgCbDNIYsTvNdbXF9x10p9e3rcu
-iX5+YJIGttTz4a6KRHGcEmDDWM1xMyp1QYidG7CNdjPudxc32KCnpGTZCUHHT4cN
-HCqskPRCwoFRNqakDHFZrb3jeeHFcezdlaWuZ4LPLyZDNx3K9Nc9ePB5yZtdWFFC
-BQsLnVL45UVRk//i0RaibTvxvD96u8XMtpUHDnRNTVOyd3rae/o=
-=wl6c
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl6YMV4ACgkQVbJhu7ck
+PpQF7Q/7BwAJ0UVXp1UL/t35om2m6WBaH0N5HDs8kKyU/HqGX67sDul4iK4AC1F0
+j8SHQmMg0dfDgtOlPz05n7k3h+Rb0tLs+/fPB+17mFIha1WdmSr+gq2VLbT0WZZe
+ckqpR838djped6Mzaa6+NypMq1PJqlxnPAZR8I34kJUa4bAXUe/5xtifInsEIe9S
+LbHRZKK0wDjNOA06j9k8rUI/jlBNAZcNoiBUtUPQv0MjeTkqGZuE0x9SfvXk9Rbr
+oPEi5xJdhu/RKx4uaBX+AVKKnuGYZ8ymtjDUz/bruLMmdCjiSOybBXE8zpFZ9EO7
+lwMb6o3RmNW2Jkccxe5ZQO7lafbmTLNeeOhb8K4lHRo6Db1kwUnJ4ablswDkAtOq
+q+isqOZ3A3T1WZg01QzxwB0GNMSH58jgCr7D9ncZ+bFXkwlcdYQJADvimxBP9DkV
+oLprS2Rtbqfer3y4w5rK5ovlRWRpFcvAvM2AbH3hkTOxKtPhFKORGvJdOdwcNsd5
+BBjRB/6hmASjucgKuovLiZdX5IPmcflsB+GKgb0oSHN5IZX52HfWatg1F/3i1gS4
+QyhOi6Bf/EKMiQEanqKs7D8s4rdtpNviosTuo5pEePq/Y08FaNu7s8ADI4EfnkGL
+3VO9UCqCsqu3sWcCgkIi5qnSprTAIhlwv+SlGGR+eMfjrIlfd0E=
+=ZzMj
 -----END PGP SIGNATURE-----
 
---VbJkn9YxBvnuCH5J--
+--SLDf9lqlvOQaIe6s--
 
