@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jP14J-0004zc-DC
-	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 05:44:23 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57165)
+	id 1jP1C7-0008WN-KM
+	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 05:52:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58340)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jP14H-0004zU-45
- for grub-devel@gnu.org; Thu, 16 Apr 2020 05:44:22 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1jP1C4-0008Vd-RD
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 05:52:25 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1jP14G-0003U2-0K
- for grub-devel@gnu.org; Thu, 16 Apr 2020 05:44:21 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:42464)
+ (envelope-from <dkiper@net-space.pl>) id 1jP1C3-0007Vp-O7
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 05:52:24 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:42478)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jP14F-0003MV-JT
- for grub-devel@gnu.org; Thu, 16 Apr 2020 05:44:19 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:59298 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jP1C3-0007Uw-Dh
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 05:52:23 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:59312 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1949746AbgDPJoM (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 16 Apr 2020 11:44:12 +0200
+ id S1931489AbgDPJwU (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 16 Apr 2020 11:52:20 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 16 Apr 2020 11:44:09 +0200
+Date: Thu, 16 Apr 2020 11:52:17 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Patrick Steinhardt <ps@pks.im>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 2/2] json: Update jsmn library to get rid of casts
-Message-ID: <20200416094409.h73gblh5grsfl5pa@tomti.i.net-space.pl>
+Subject: Re: [PATCH 1/2] luks2: Improve error reporting when
+ decrypting/verifying key
+Message-ID: <20200416095217.cmjdbxtg4h4at2xo@tomti.i.net-space.pl>
 References: <cover.1586274919.git.ps@pks.im>
- <b596084d45eec8d5b636b551362adb37c09536cd.1586274919.git.ps@pks.im>
- <20200414181901.l3pvqrrnnzmbcqks@tomti.i.net-space.pl>
- <20200415205551.GB4561@xps.pks.im>
+ <fdee16fa3fb46032772c5cf0a454b9e175dc4c62.1586274919.git.ps@pks.im>
+ <20200414181222.dfbb7gjryewarcw2@tomti.i.net-space.pl>
+ <20200415205253.GA4561@xps.pks.im>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200415205551.GB4561@xps.pks.im>
+In-Reply-To: <20200415205253.GA4561@xps.pks.im>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -47,44 +48,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Apr 2020 09:44:22 -0000
+X-List-Received-Date: Thu, 16 Apr 2020 09:52:26 -0000
 
-On Wed, Apr 15, 2020 at 10:55:51PM +0200, Patrick Steinhardt wrote:
-> On Tue, Apr 14, 2020 at 08:19:01PM +0200, Daniel Kiper wrote:
-> > On Tue, Apr 07, 2020 at 06:02:29PM +0200, Patrick Steinhardt wrote:
-> > > @@ -80,7 +80,7 @@ typedef struct {
-> > >   * JSON parser. Contains an array of token blocks available. Also stores
-> > >   * the string being parsed now and current position in that string.
-> > >   */
-> > > -typedef struct {
-> > > +typedef struct jsmn_parser {
+On Wed, Apr 15, 2020 at 10:52:53PM +0200, Patrick Steinhardt wrote:
+> On Tue, Apr 14, 2020 at 08:12:22PM +0200, Daniel Kiper wrote:
+> > On Tue, Apr 07, 2020 at 06:02:23PM +0200, Patrick Steinhardt wrote:
+> > > While we already set up error messages in both `luks2_verify_key()` and
+> > > `luks2_decrypt_key()`, we do not ever print them. This makes it really
+> > > hard to discover why a given key actually failed to decrypt a disk.
+> > >
+> > > Improve this by including the error message in the user-visible output.
+> > > ---
+> > >  grub-core/disk/luks2.c | 8 +++++---
+> > >  1 file changed, 5 insertions(+), 3 deletions(-)
+> > >
+> > > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> > > index 65c4f0aac..58ac7bae1 100644
+> > > --- a/grub-core/disk/luks2.c
+> > > +++ b/grub-core/disk/luks2.c
+> > > @@ -487,7 +487,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+> > >    ret = grub_disk_read (disk, 0, k->area.offset, k->area.size, split_key);
+> > >    if (ret)
+> > >      {
+> > > -      grub_dprintf ("luks2", "Read error: %s\n", grub_errmsg);
+> > > +      grub_error (GRUB_ERR_IO, "luks2", "Read error: %s\n", grub_errmsg);
 > >
-> > Commit message says about jsmntok only. Here you add jsmn_parser too.
-> > If it is needed then it should go into separate patch.
+> > I think that you should drop "luks2" here.
 >
-> Note that this is pulled in by the upgrade to the newer jsmn library,
-> bringing in not only the changes I want to make sure of.
+> Oops, yes, obviously.
 >
-> > >    unsigned int pos;     /* offset in the JSON string */
-> > >    unsigned int toknext; /* next token to allocate */
-> > >    int toksuper;         /* superior token node, e.g. parent object or array */
-> > > @@ -154,6 +154,9 @@ static int jsmn_parse_primitive(jsmn_parser *parser, const char *js,
-> > >      case ']':
-> > >      case '}':
-> > >        goto found;
-> > > +    default:
-> > > +                   /* to quiet a warning from gcc*/
-> > > +      break;
+> > >        goto err;
+> > >      }
+> > >
+> > > @@ -610,14 +610,16 @@ luks2_recover_key (grub_disk_t disk,
+> > >  			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
+> > >        if (ret)
+> > >  	{
+> > > -	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" failed\n", i);
+> > > +	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" failed: %s\n",
+> > > +			i, grub_errmsg);
+> > >  	  continue;
+> > >  	}
+> > >
+> > >        ret = luks2_verify_key (&digest, candidate_key, keyslot.key_size);
+> > >        if (ret)
+> > >  	{
+> > > -	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE"\n", i);
+> > > +	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE": %s\n",
+> > > +			i, grub_errmsg);
 > >
-> > It seems to me that this belongs to separate patch.
+> > This messages will be printed only if debugging is enabled. Is it what
+> > you expect?
 >
-> See above. This is brought in by the update to 053d3cd. I could split
-> this up into two parts, though. First the update of "jsmn.h", followed
-> by our own changes in our wrapper. That would probably clear things up?
+> Well, I'm honestly not quite sure. The thing is that we potentially have
+> a number of different keyslots, not only one. So when we try keyslots in
+> turn, it's not unexpected for the first n-1 keyslots to not work if the
+> nth keyslot is the one we're trying to unlock.
+>
+> The above is probably just an edge case as I expect most users to use a
+> single keyslot, only. And in that case it would probably we useful to
+> always print those messages, not only in case debugging is turned on.
+>
+> What do you think?
 
-Yes, please split this patch into separate logical changes and post
-as a separate patchset with cover letter saying that this aligns the
-GRUB jsmn code with update 053d3cd.
+Should not we print an error unconditionally if all n slots failed?
+Then user will know that decryption is not possible but will not be
+bothered by subsequent keyslot failures. However, I would still print
+error for each keyslot if debugging is enabled. Then if you have some
+problems you can enable debugging and see which keyslots fail. Does it
+make sense?
 
 Daniel
 
