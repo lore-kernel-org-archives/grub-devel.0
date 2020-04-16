@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jP3bw-0001ZI-9F
-	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 08:27:16 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54178)
+	id 1jP3eR-0003vg-Lj
+	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 08:29:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54717)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jP3bt-0001YG-Cv
- for grub-devel@gnu.org; Thu, 16 Apr 2020 08:27:14 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1jP3eP-0003us-D2
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 08:29:50 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1jP3bs-0006kK-6q
- for grub-devel@gnu.org; Thu, 16 Apr 2020 08:27:13 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:42748)
+ (envelope-from <dkiper@net-space.pl>) id 1jP3eO-00081v-Ah
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 08:29:49 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:42763)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jP3br-0006if-T0
- for grub-devel@gnu.org; Thu, 16 Apr 2020 08:27:12 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:59640 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jP3eN-00080z-0i
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 08:29:48 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:59644 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S83351AbgDPM1J (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 16 Apr 2020 14:27:09 +0200
+ id S83351AbgDPM3p (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 16 Apr 2020 14:29:45 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 16 Apr 2020 14:27:02 +0200
+Date: Thu, 16 Apr 2020 14:29:43 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Patrick Steinhardt <ps@pks.im>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] luks2: Improve error reporting when decrypting/verifying
- key
-Message-ID: <20200416122702.pbr3r67ahrt65zcj@tomti.i.net-space.pl>
-References: <af9432230fb85ee7c3b12b6115f860eaa1b16485.1587032245.git.ps@pks.im>
+Subject: Re: [PATCH 1/2] json: Update jsmn library to upstream commit 053d3cd
+Message-ID: <20200416122943.xtc2cwtojlp6ztl7@tomti.i.net-space.pl>
+References: <cover.1587032061.git.ps@pks.im>
+ <1930e9b2b0bc56cb13bb13197612260ee3c12503.1587032061.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <af9432230fb85ee7c3b12b6115f860eaa1b16485.1587032245.git.ps@pks.im>
+In-Reply-To: <1930e9b2b0bc56cb13bb13197612260ee3c12503.1587032061.git.ps@pks.im>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -45,55 +45,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Apr 2020 12:27:14 -0000
+X-List-Received-Date: Thu, 16 Apr 2020 12:29:50 -0000
 
-On Thu, Apr 16, 2020 at 12:19:55PM +0200, Patrick Steinhardt wrote:
-> While we already set up error messages in both `luks2_verify_key()` and
-> `luks2_decrypt_key()`, we do not ever print them. This makes it really
-> hard to discover why a given key actually failed to decrypt a disk.
->
-> Improve this by including the error message in the user-visible output.
->
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> ---
->  grub-core/disk/luks2.c | 8 +++++---
->  1 file changed, 5 insertions(+), 3 deletions(-)
->
-> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> index 65c4f0aac..a48bddf5d 100644
-> --- a/grub-core/disk/luks2.c
-> +++ b/grub-core/disk/luks2.c
-> @@ -487,7 +487,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
->    ret = grub_disk_read (disk, 0, k->area.offset, k->area.size, split_key);
->    if (ret)
->      {
-> -      grub_dprintf ("luks2", "Read error: %s\n", grub_errmsg);
-> +      grub_error (GRUB_ERR_IO, "Read error: %s\n", grub_errmsg);
->        goto err;
->      }
+On Thu, Apr 16, 2020 at 12:19:48PM +0200, Patrick Steinhardt wrote:
+> Update our embedded version of the jsmn library to upstream commit
+> 053d3cd (Merge pull request #175 from pks-t/pks/struct-type,
+> 2020-04-02).
 
-AIUI the commit message says about this change but...
-
-> @@ -610,14 +610,16 @@ luks2_recover_key (grub_disk_t disk,
->  			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
->        if (ret)
->  	{
-> -	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" failed\n", i);
-> +	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" failed: %s\n",
-> +			i, grub_errmsg);
->  	  continue;
->  	}
->
->        ret = luks2_verify_key (&digest, candidate_key, keyslot.key_size);
->        if (ret)
->  	{
-> -	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE"\n", i);
-> +	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE": %s\n",
-> +			i, grub_errmsg);
->  	  continue;
-
-...it does not say anything about these changes. If you update commit
-message you can add Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Does this commit contain all changes listed below? No more no less?
+If yes Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
+
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> ---
+>  grub-core/lib/json/jsmn.h | 7 +++++--
+>  1 file changed, 5 insertions(+), 2 deletions(-)
+>
+> diff --git a/grub-core/lib/json/jsmn.h b/grub-core/lib/json/jsmn.h
+> index b95368a20..3178dcc97 100644
+> --- a/grub-core/lib/json/jsmn.h
+> +++ b/grub-core/lib/json/jsmn.h
+> @@ -66,7 +66,7 @@ enum jsmnerr {
+>   * start	start position in JSON data string
+>   * end		end position in JSON data string
+>   */
+> -typedef struct {
+> +typedef struct jsmntok {
+>    jsmntype_t type;
+>    int start;
+>    int end;
+> @@ -80,7 +80,7 @@ typedef struct {
+>   * JSON parser. Contains an array of token blocks available. Also stores
+>   * the string being parsed now and current position in that string.
+>   */
+> -typedef struct {
+> +typedef struct jsmn_parser {
+>    unsigned int pos;     /* offset in the JSON string */
+>    unsigned int toknext; /* next token to allocate */
+>    int toksuper;         /* superior token node, e.g. parent object or array */
+> @@ -154,6 +154,9 @@ static int jsmn_parse_primitive(jsmn_parser *parser, const char *js,
+>      case ']':
+>      case '}':
+>        goto found;
+> +    default:
+> +                   /* to quiet a warning from gcc*/
+> +      break;
+>      }
+>      if (js[parser->pos] < 32 || js[parser->pos] >= 127) {
+>        parser->pos = start;
+> --
+> 2.26.1
 
