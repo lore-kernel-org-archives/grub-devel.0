@@ -1,39 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jP5tb-0000gX-Hd
-	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 10:53:42 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45900)
+	id 1jP6B2-0006md-ED
+	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 11:11:40 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48487)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jP5tY-0000cg-S3
- for grub-devel@gnu.org; Thu, 16 Apr 2020 10:53:37 -0400
+ (envelope-from <hun@n-dimensional.de>) id 1jP6Az-0006mM-2w
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 11:11:39 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1jP5tX-000502-IX
- for grub-devel@gnu.org; Thu, 16 Apr 2020 10:53:36 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:43168)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jP5tX-0004zV-7l
- for grub-devel@gnu.org; Thu, 16 Apr 2020 10:53:35 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:59962 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1949813AbgDPOxY (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 16 Apr 2020 16:53:24 +0200
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Thu, 16 Apr 2020 16:53:21 +0200
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Flavio Suligoi <f.suligoi@asem.it>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: Re: [PATCH v2] version: add a module to get GRUB version
-Message-ID: <20200416145321.g3ncasucaiclfhvr@tomti.i.net-space.pl>
-References: <1586952276-27366-1-git-send-email-f.suligoi@asem.it>
+ (envelope-from <hun@n-dimensional.de>) id 1jP6Ax-000512-1z
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 11:11:37 -0400
+Received: from mailout03.mx.bawue.net ([193.7.176.64]:36700)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
+ (Exim 4.71) (envelope-from <hun@n-dimensional.de>)
+ id 1jP6Aw-00050J-Sg
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 11:11:35 -0400
+Received: from infty.fritz.box (p5B0825D9.dip0.t-ipconnect.de [91.8.37.217])
+ (Authenticated sender: pdim@bawue.de)
+ by smtp.bawue.net (Postfix) with ESMTPSA id C20E220485;
+ Thu, 16 Apr 2020 17:11:30 +0200 (CEST)
+From: Hans Ulrich Niedermann <hun@n-dimensional.de>
+To: grub-devel@gnu.org
+Cc: Hans Ulrich Niedermann <hun@n-dimensional.de>
+Subject: [PATCH 2/3] multiboot2: Use .gitignore files
+Date: Thu, 16 Apr 2020 17:09:56 +0200
+Message-Id: <20200416150958.207630-2-hun@n-dimensional.de>
+X-Mailer: git-send-email 2.25.2
+In-Reply-To: <20200416150958.207630-1-hun@n-dimensional.de>
+References: <20200416150958.207630-1-hun@n-dimensional.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1586952276-27366-1-git-send-email-f.suligoi@asem.it>
-User-Agent: NeoMutt/20170113 (1.7.2)
+X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.74
+ (23A484EE) on relay01.mx.bawue.net using milter-sssp 0.1.0
+X-Virus-Scan: Found to be clean.
+Content-Transfer-Encoding: quoted-printable
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
-X-Received-From: 84.10.22.86
+X-Received-From: 193.7.176.64
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -45,57 +45,116 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Apr 2020 14:53:38 -0000
+X-List-Received-Date: Thu, 16 Apr 2020 15:11:39 -0000
 
-On Wed, Apr 15, 2020 at 02:04:36PM +0200, Flavio Suligoi wrote:
-> Sometimes, writing a custom grub.cfg configuration file,
-> especially with embedded systems, it is indispensable
-> to know the version of the running GRUB.
-> This is essential for every automatic sw update procedure.
->
-> Additionally to the standard GRUB version, I added a
-> supplementary "OEM" version, to keep track of the OEM
-> custom GRUB version.
->
-> For further script test and processing, the version
-> can be also saved in an environment variable.
->
-> Command syntax:
->
-> grub> help version
-> Usage: version [OPTIONS]
->
-> Print GRUB or GRUB+OEM version.
-> If --set is specified, the version is assigned to variable.
->
-> -s, --set=VARNAME       Assign return value to variable VARNAME.
-> -o, --oem               Add OEM version.
-> -h, --help              Display this help and exit.
-> -u, --usage             Display the usage of this command and exit.
-> grub>
+Add /.gitignore file and remove the /.bzrignore file.
 
-Do we really need a module for that? I do not think so. I would prefer
-if the GRUB sets a number of variables immediately after load. Please
-take a look at grub_cpu or grub_platform variables currently available
-in the GRUB. They are good examples. Going that way we should have, e.g.
-grub_ver variable. Additionally, I would add for convenience grub_major,
-grub_minor, grub_commit and grub_oem. So, let's assume that we have 2.06
-version. Then grub_major should be "2" and grub_minor "06". grub_commit
-and grub_oem should not exists. If we have 2.06.d5a32255d then
-grub_major should be "2", grub_minor "06" and grub_commit "d5a32255d".
-grub_oem should not exists. If we have 2.06.d5a32255d_1.0.0, then ...
-and grub_oem should be "1.0.0". There should not be any requirement to
-have grub_commit nor grub_oem. So, e.g. 2.06_1.0.0 would be a valid
-version too.
+The /doc/.gitignore file is generated by gnulib-tool so we keep
+that file in addition to the top-level /.gitignore file which
+covers everything else in subdirectories as well.
 
-grub_commit and grub_oem should be enabled at ./configure call. By
-default grub_major and grub_minor should be set only. I think that
-AC_DEFINE() autoconf macro could be useful for you.
+Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional.de>
+---
+ .bzrignore     | 30 ------------------------------
+ .gitignore     | 41 +++++++++++++++++++++++++++++++++++++++++
+ doc/.gitignore |  2 ++
+ 3 files changed, 43 insertions(+), 30 deletions(-)
+ delete mode 100644 .bzrignore
+ create mode 100644 .gitignore
+ create mode 100644 doc/.gitignore
 
-Last but not, version displayed at the GRUB load have to be consistent
-with what is set in the variables.
+diff --git a/.bzrignore b/.bzrignore
+deleted file mode 100644
+index fda459816..000000000
+--- a/.bzrignore
++++ /dev/null
+@@ -1,30 +0,0 @@
+-gendocs.sh
+-lib
+-m4
+-.deps
+-Makefile
+-autom4te.cache
+-config.cache
+-config.h
+-config.log
+-config.status
+-stamp-h
+-stamp-h1
+-doc/Makefile
+-doc/*.info*
+-doc/.deps
+-doc/gendocs_template
+-doc/mdate-sh
+-doc/Makefile.in
+-doc/boot.S.texi
+-doc/kernel
+-doc/kernel.c.texi
+-doc/multiboot.h.texi
+-doc/texinfo.tex
+-Makefile.in
+-aclocal.m4
+-config.h.in
+-configure
+-depcomp
+-install-sh
+-missing
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 000000000..a2e66c27a
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,41 @@
++# Generated by autogen.sh
++/gendocs.sh
++/lib/
++/m4/
++
++/NEWS
++/README
++
++/aclocal.m4
++/autom4te.cache/
++/compile
++/config.h.in
++/configure
++/depcomp
++/doc/mdate-sh
++/doc/texinfo.tex
++/install-sh
++/INSTALL
++/missing
++
++Makefile.in
++
++# Generated by configure
++Makefile
++.deps/
++
++/config.h
++/config.log
++/config.status
++/stamp-h1
++
++# Generated by make
++/doc/*.c.texi
++/doc/*.h.texi
++/doc/*.S.texi
++/doc/multiboot.info*
++/doc/stamp-vti
++/doc/version.texi
++
++*.o
++/doc/kernel
+diff --git a/doc/.gitignore b/doc/.gitignore
+new file mode 100644
+index 000000000..847f66f4d
+--- /dev/null
++++ b/doc/.gitignore
+@@ -0,0 +1,2 @@
++/gendocs_template
++/gendocs_template_min
+--=20
+2.25.2
 
-If you have any questions drop me a line.
-
-Daniel
 
