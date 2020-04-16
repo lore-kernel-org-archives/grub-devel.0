@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jP5U4-00020I-Ud
-	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 10:27:16 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41377)
+	id 1jP5tb-0000gX-Hd
+	for mharc-grub-devel@gnu.org; Thu, 16 Apr 2020 10:53:42 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45900)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jP5Ty-0001rU-S8
- for grub-devel@gnu.org; Thu, 16 Apr 2020 10:27:15 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1jP5tY-0000cg-S3
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 10:53:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <dkiper@net-space.pl>) id 1jP5Tx-000212-FW
- for grub-devel@gnu.org; Thu, 16 Apr 2020 10:27:10 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:43092)
+ (envelope-from <dkiper@net-space.pl>) id 1jP5tX-000502-IX
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 10:53:36 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:43168)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:24)
- (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jP5Tx-000205-5J
- for grub-devel@gnu.org; Thu, 16 Apr 2020 10:27:09 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:59904 "EHLO
+ (Exim 4.71) (envelope-from <dkiper@net-space.pl>) id 1jP5tX-0004zV-7l
+ for grub-devel@gnu.org; Thu, 16 Apr 2020 10:53:35 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:59962 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1946467AbgDPO1G (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 16 Apr 2020 16:27:06 +0200
+ id S1949813AbgDPOxY (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 16 Apr 2020 16:53:24 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 16 Apr 2020 16:27:02 +0200
+Date: Thu, 16 Apr 2020 16:53:21 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Hans Ulrich Niedermann <hun@n-dimensional.de>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/1] docs: Fix numerous minor mistakes in grub.info
-Message-ID: <20200416142702.gnocfs5rfmsfru25@tomti.i.net-space.pl>
-References: <20200416130344.182637-1-hun@n-dimensional.de>
+To: Flavio Suligoi <f.suligoi@asem.it>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Paul Menzel <pmenzel@molgen.mpg.de>
+Subject: Re: [PATCH v2] version: add a module to get GRUB version
+Message-ID: <20200416145321.g3ncasucaiclfhvr@tomti.i.net-space.pl>
+References: <1586952276-27366-1-git-send-email-f.suligoi@asem.it>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200416130344.182637-1-hun@n-dimensional.de>
+In-Reply-To: <1586952276-27366-1-git-send-email-f.suligoi@asem.it>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
  [fuzzy]
@@ -44,40 +45,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 16 Apr 2020 14:27:15 -0000
+X-List-Received-Date: Thu, 16 Apr 2020 14:53:38 -0000
 
-Hi Hans,
-
-On Thu, Apr 16, 2020 at 03:03:43PM +0200, Hans Ulrich Niedermann wrote:
-> This patch does not change the intended meaning of the text
-> and only touches about the first 1300 of about 7000 lines
-> in docs/grub.texi. If there is interest in picking up this
-> patch, I intend to read through the rest of grub.texi as
-> well to find more of these easy fixes while adding remarks
-> for bigger issues which require actual text changes.
+On Wed, Apr 15, 2020 at 02:04:36PM +0200, Flavio Suligoi wrote:
+> Sometimes, writing a custom grub.cfg configuration file,
+> especially with embedded systems, it is indispensable
+> to know the version of the running GRUB.
+> This is essential for every automatic sw update procedure.
 >
-> Then, I can start (with some help) addressing the issues
-> pointed to by these remarks like undocumented commands,
-> renamed commands, wrong and outdated instructions, remarks
-> about a future which has become present a long time ago, etc.
+> Additionally to the standard GRUB version, I added a
+> supplementary "OEM" version, to keep track of the OEM
+> custom GRUB version.
+>
+> For further script test and processing, the version
+> can be also saved in an environment variable.
+>
+> Command syntax:
+>
+> grub> help version
+> Usage: version [OPTIONS]
+>
+> Print GRUB or GRUB+OEM version.
+> If --set is specified, the version is assigned to variable.
+>
+> -s, --set=VARNAME       Assign return value to variable VARNAME.
+> -o, --oem               Add OEM version.
+> -h, --help              Display this help and exit.
+> -u, --usage             Display the usage of this command and exit.
+> grub>
 
-It sounds like very interesting project! Nice to hear that you are
-taking a stab at it. I have a few comments. First of all, I will ask
-a few native speakers to make a review of your work. Then I want to ask
-you to continue your work on docs/grub.texi. If you want to go deeper in
-this I would like to ask you to take a look at additional documents like
-docs/grub-dev.texi or Multiboot and Multiboot2 specifications (you can
-find both of them in multiboot and multiboot branches of the GRUB git
-repository). Of course I would prefer if you work on one document at
-a time. This should ease our cooperation.
+Do we really need a module for that? I do not think so. I would prefer
+if the GRUB sets a number of variables immediately after load. Please
+take a look at grub_cpu or grub_platform variables currently available
+in the GRUB. They are good examples. Going that way we should have, e.g.
+grub_ver variable. Additionally, I would add for convenience grub_major,
+grub_minor, grub_commit and grub_oem. So, let's assume that we have 2.06
+version. Then grub_major should be "2" and grub_minor "06". grub_commit
+and grub_oem should not exists. If we have 2.06.d5a32255d then
+grub_major should be "2", grub_minor "06" and grub_commit "d5a32255d".
+grub_oem should not exists. If we have 2.06.d5a32255d_1.0.0, then ...
+and grub_oem should be "1.0.0". There should not be any requirement to
+have grub_commit nor grub_oem. So, e.g. 2.06_1.0.0 would be a valid
+version too.
 
-Last but not least, some lines in these documents are very long. I would
-like to have them wrapped at around 80th column to ease reading. If you
-could do that in separate patch that would be perfect. I think that this
-should be last step in doing docs cleanups.
+grub_commit and grub_oem should be enabled at ./configure call. By
+default grub_major and grub_minor should be set only. I think that
+AC_DEFINE() autoconf macro could be useful for you.
 
-...and if you could finish this work, at least for docs/grub.texi and
-docs/grub-dev.texi, before the 2.06 release that would be fantastic...
+Last but not, version displayed at the GRUB load have to be consistent
+with what is set in the variables.
+
+If you have any questions drop me a line.
 
 Daniel
 
