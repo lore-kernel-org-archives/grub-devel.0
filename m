@@ -1,37 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jPl6L-0001hk-3z
-	for mharc-grub-devel@gnu.org; Sat, 18 Apr 2020 06:53:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48612)
+	id 1jQ9MD-0001qC-ES
+	for mharc-grub-devel@gnu.org; Sun, 19 Apr 2020 08:47:33 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40542)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <hun@n-dimensional.de>) id 1jPl6G-0001ha-Tr
- for grub-devel@gnu.org; Sat, 18 Apr 2020 06:53:30 -0400
-Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.71)
- (envelope-from <hun@n-dimensional.de>) id 1jPl6F-0006wu-25
- for grub-devel@gnu.org; Sat, 18 Apr 2020 06:53:28 -0400
-Received: from mailout02.mx.bawue.net ([193.7.176.63]:49635)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_AES_256_CBC_SHA1:32)
- (Exim 4.71) (envelope-from <hun@n-dimensional.de>)
- id 1jPl6E-0006r9-Mp
- for grub-devel@gnu.org; Sat, 18 Apr 2020 06:53:27 -0400
-Received: from infty.fritz.box (p5B0825D9.dip0.t-ipconnect.de [91.8.37.217])
- (Authenticated sender: pdim@bawue.de)
- by smtp.bawue.net (Postfix) with ESMTPSA id AD61F20619
- for <grub-devel@gnu.org>; Sat, 18 Apr 2020 12:53:13 +0200 (CEST)
-Date: Sat, 18 Apr 2020 12:53:12 +0200
-From: Hans Ulrich Niedermann <hun@n-dimensional.de>
-To: grub-devel@gnu.org
-Subject: 119 grub commands not documented in grub.texi
-Message-ID: <20200418125312.2c32c52c@infty.fritz.box>
-X-Mailer: Claws Mail 3.17.5 (GTK+ 2.24.32; x86_64-redhat-linux-gnu)
-MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.74
- (36066360) on relay01.mx.bawue.net using milter-sssp 0.1.0
-X-Virus-Scan: Found to be clean.
-X-detected-operating-system: by eggs.gnu.org: GNU/Linux 2.2.x-3.x [generic]
- [fuzzy]
-X-Received-From: 193.7.176.63
+ (envelope-from <1907533164@qq.com>) id 1jQ9MB-0001q0-5Y
+ for grub-devel@gnu.org; Sun, 19 Apr 2020 08:47:31 -0400
+Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
+ (envelope-from <1907533164@qq.com>) id 1jQ9M5-0008B7-Mo
+ for grub-devel@gnu.org; Sun, 19 Apr 2020 08:47:29 -0400
+Received: from smtpbgbr2.qq.com ([54.207.22.56]:37327)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <1907533164@qq.com>) id 1jQ9M4-00081X-9Z
+ for grub-devel@gnu.org; Sun, 19 Apr 2020 08:47:25 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+ t=1587300429; bh=qr0iq/KJ2jtIApXyNgOG9P7HMuQUtXYpvfypmUIVYgA=;
+ h=From:To:Subject:Mime-Version:Date:Message-ID;
+ b=R5cMxGCap9QDSSTxNn0Hlo216W7MJXa7LjIXThN9+mGv2usek8goCSsgBehFrXyep
+ RvBJ5tgwL/31yT30wstpsryiuh9OhhA4T23SlenA9uPz2X1DyNJ4DLrtl8A4t53/4l
+ L98YV9yTQOGDRwJLAt9u90Ds9bwcMT3qHtzTFtIo=
+X-QQ-FEAT: AvVTtKLS+hkmw+d8yUv2TJwVX2XH472OrlaGLQ1qrWTL3tJ7VNMQEN5vl3S5a
+ aqMRcVmJjEXvLbPYJnlvuyNrXH6HQClr4UnqAPiPVv1qUVUG8qvptNJjzLEPodC1TBT2/+8
+ QyY4/CgdAe33jysxhgvttRIgYpxdbLB5Mg5H/cOCK7M0s1quRKMPghl2nfi01VH4ttnmh0u
+ UT8wPbO7zUV8tQZllCIs9/qYv8qBepQn5SlKLDAWMwrDCZvO2jiYSqyEQ50/bqmeQnaVqnq
+ xAgLoWys5w+utLJamck/8Pj3inXfu/YmzPbA==
+X-QQ-SSF: 000000000000000000000000000000Q
+X-HAS-ATTACH: no
+X-QQ-BUSINESS-ORIGIN: 2
+X-Originating-IP: 113.135.7.214
+In-Reply-To: <20200417143327.vkwjz5twkq4rn3jt@tomti.i.net-space.pl>
+References: <tencent_9274D92F340A5756848174BF6D7ED7DC8107@qq.com>
+ <20200417143327.vkwjz5twkq4rn3jt@tomti.i.net-space.pl>
+X-QQ-STYLE: 
+X-QQ-mid: webmail824t1587300428t8868282
+From: "=?gb18030?B?OS4=?=" <1907533164@qq.com>
+To: "=?gb18030?B?RGFuaWVsIEtpcGVy?=" <dkiper@net-space.pl>
+Cc: "=?gb18030?B?Z3J1Yi1kZXZlbA==?=" <grub-devel@gnu.org>
+Subject: Re: GRUB2,ECC
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="----=_NextPart_5E9C484C_12640A70_27AAE1F7"
+Content-Transfer-Encoding: 8Bit
+Date: Sun, 19 Apr 2020 20:47:08 +0800
+X-Priority: 3
+Message-ID: <tencent_B6850AEBDD8092DF0E7F65EE49FAC5970106@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+X-QQ-ReplyHash: 4268417128
+X-QQ-SENDSIZE: 520
+Received: from qq.com (unknown [127.0.0.1]) by smtp.qq.com (ESMTP) with SMTP
+ id ; Sun, 19 Apr 2020 20:47:09 +0800 (CST)
+Feedback-ID: webmail:qq.com:bgforeign:bgforeign12
+X-QQ-Bgrelay: 1
+Received-SPF: pass client-ip=54.207.22.56; envelope-from=1907533164@qq.com;
+ helo=smtpbgbr2.qq.com
+X-detected-operating-system: by eggs.gnu.org: Linux 3.1-3.10 [fuzzy]
+X-Received-From: 54.207.22.56
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -43,364 +67,80 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 18 Apr 2020 10:53:30 -0000
+X-List-Received-Date: Sun, 19 Apr 2020 12:47:31 -0000
 
-Hi,
+This is a multi-part message in MIME format.
 
-I have noticed that there are two commands documented in grub.texi
-which appear not to occur anywhere within the grub source code:
-'pxe_unload' and 'uppermem'.
+------=_NextPart_5E9C484C_12640A70_27AAE1F7
+Content-Type: text/plain;
+	charset="gb18030"
+Content-Transfer-Encoding: base64
 
-    @node pxe_unload
-    @subsection pxe_unload
+SGksIGhhdmUgeW91IGNvbnNpZGVyZWQgbWFraW5nIGdydWIyIHN1cHBvcnQgZWNjLCBhbmQg
+aWYgc28sIHdoZW4/DQpUaGFua3MgZm9yIHJlYWRpbmcgYW5kIGxvb2tpbmcgZm9yd2FyZCB0
+byB5b3VyIHJlcGx5Lg0KDQoNCkkgd291bGQgbGlrZSB0byBhZGQgYSBmZXcgd29yZHMgdG8g
+bXkgcXVlc3Rpb24NCkVDQyBpcyBhbiBhbGdvcml0aG0gZm9yIGVuY3J5cHRpb26hqqGqRWxs
+aXB0aWMgY3VydmUgZW5jcnlwdGlvbiBhbGdvcml0aG0NCg0KDQoNCg0KLS0tLS0tLS0tLS0t
+LS0tLS0tJm5ic3A7T3JpZ2luYWwmbmJzcDstLS0tLS0tLS0tLS0tLS0tLS0NCkZyb206ICJE
+YW5pZWwgS2lwZXIiPGRraXBlckBuZXQtc3BhY2UucGwmZ3Q7OyANCkRhdGU6IDIwMjDE6jTU
+wjE3yNUo0MfG2s7lKSDN7cnPMTA6MzMNClRvOiAiOS4iPDE5MDc1MzMxNjRAcXEuY29tJmd0
+OzsgDQpDYzogImdydWItZGV2ZWwiPGdydWItZGV2ZWxAZ251Lm9yZyZndDs7IA0KU3ViamVj
+dDogUmU6IEdSVUIyLEVDQw0KDQoNCg0KSGksDQoNCk9uIEZyaSwgQXByIDE3LCAyMDIwIGF0
+IDEyOjUyOjE1UE0gKzA4MDAsIDkuIHdyb3RlOg0KJmd0OyBIaSwgaGF2ZSB5b3UgY29uc2lk
+ZXJlZCBtYWtpbmcgZ3J1YjIgc3VwcG9ydCBlY2MsIGFuZCBpZiBzbywgd2hlbj8NCiZndDsg
+VGhhbmtzIGZvciByZWFkaW5nIGFuZCBsb29raW5nIGZvcndhcmQgdG8geW91ciByZXBseS4N
+Cg0KV2l0aG91dCBrbm93aW5nIHdoYXQgZXhhY3RseSB5b3UgbWVhbiBieSBFQ0MgSSBhbSBu
+b3QgYWJsZSB0byBzYXkNCmFueXRoaW5nIGFib3V0IG91ciBwbGFucyB3aXRoIHJlZ2FyZHMg
+dG8gdGhhdC4NCg0KRGFuaWVs
 
-    @deffn Command pxe_unload
-    Unload the PXE environment (@pxref{Network}).
+------=_NextPart_5E9C484C_12640A70_27AAE1F7
+Content-Type: text/html;
+	charset="gb18030"
+Content-Transfer-Encoding: base64
 
-    This command is only available on PC BIOS systems.
-    @end deffn
+PG1ldGEgaHR0cC1lcXVpdj0iQ29udGVudC1UeXBlIiBjb250ZW50PSJ0ZXh0L2h0bWw7IGNo
+YXJzZXQ9R0IxODAzMCI+PGRpdj48c3BhbiBzdHlsZT0iZm9udC1mYW1pbHk6ICZxdW90O2x1
+Y2lkYSBHcmFuZGUmcXVvdDssIFZlcmRhbmEsICZxdW90O01pY3Jvc29mdCBZYUhlaSZxdW90
+OzsiPjxicj48L3NwYW4+PC9kaXY+PGRpdj48c3BhbiBzdHlsZT0iZm9udC1mYW1pbHk6ICZx
+dW90O2x1Y2lkYSBHcmFuZGUmcXVvdDssIFZlcmRhbmEsICZxdW90O01pY3Jvc29mdCBZYUhl
+aSZxdW90OzsiPkhpLCBoYXZlIHlvdSBjb25zaWRlcmVkIG1ha2luZyBncnViMiBzdXBwb3J0
+IGVjYywgYW5kIGlmIHNvLCB3aGVuPzwvc3Bhbj48YnIgc3R5bGU9ImZvbnQtZmFtaWx5OiAm
+cXVvdDtsdWNpZGEgR3JhbmRlJnF1b3Q7LCBWZXJkYW5hLCAmcXVvdDtNaWNyb3NvZnQgWWFI
+ZWkmcXVvdDs7Ij48c3BhbiBzdHlsZT0iZm9udC1mYW1pbHk6ICZxdW90O2x1Y2lkYSBHcmFu
+ZGUmcXVvdDssIFZlcmRhbmEsICZxdW90O01pY3Jvc29mdCBZYUhlaSZxdW90OzsiPlRoYW5r
+cyBmb3IgcmVhZGluZyBhbmQgbG9va2luZyBmb3J3YXJkIHRvIHlvdXIgcmVwbHkuPC9zcGFu
+PjwvZGl2PjxkaXY+PGZvbnQgZmFjZT0ibHVjaWRhIEdyYW5kZSwgVmVyZGFuYSwgTWljcm9z
+b2Z0IFlhSGVpIj48YnI+PC9mb250PjwvZGl2PjxkaXY+PGZvbnQgZmFjZT0ibHVjaWRhIEdy
+YW5kZSwgVmVyZGFuYSwgTWljcm9zb2Z0IFlhSGVpIj5JIHdvdWxkIGxpa2UgdG8gYWRkIGEg
+ZmV3IHdvcmRzIHRvIG15IHF1ZXN0aW9uPC9mb250PjwvZGl2PjxkaXY+PHNwYW4gc3R5bGU9
+ImNvbG9yOiByZ2IoNTEsIDUxLCA1MSk7IGZvbnQtZmFtaWx5OiAmcXVvdDtNaWNyb3NvZnQg
+WWFIZWkmcXVvdDs7IGZvbnQtc2l6ZTogMjRweDsgYmFja2dyb3VuZC1jb2xvcjogcmdiKDI0
+NSwgMjQ1LCAyNDUpOyI+RUNDIGlzIGFuIGFsZ29yaXRobSBmb3IgZW5jcnlwdGlvbqGqoao8
+L3NwYW4+PHNwYW4gc3R5bGU9ImJhY2tncm91bmQtY29sb3I6IHJnYigyNDUsIDI0NSwgMjQ1
+KTsgY29sb3I6IHJnYig1MSwgNTEsIDUxKTsgZm9udC1mYW1pbHk6ICZxdW90O01pY3Jvc29m
+dCBZYUhlaSZxdW90OzsgZm9udC1zaXplOiAyNHB4OyI+RWxsaXB0aWMgY3VydmUgZW5jcnlw
+dGlvbiBhbGdvcml0aG08L3NwYW4+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj48YnI+PC9k
+aXY+PGRpdiBzdHlsZT0iZm9udC1zaXplOiAxMnB4O2ZvbnQtZmFtaWx5OiBBcmlhbCBOYXJy
+b3c7cGFkZGluZzoycHggMCAycHggMDsiPi0tLS0tLS0tLS0tLS0tLS0tLSZuYnNwO09yaWdp
+bmFsJm5ic3A7LS0tLS0tLS0tLS0tLS0tLS0tPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1zaXpl
+OiAxMnB4O2JhY2tncm91bmQ6I2VmZWZlZjtwYWRkaW5nOjhweDsiPjxkaXY+PGI+RnJvbTo8
+L2I+ICJEYW5pZWwgS2lwZXIiJmx0O2RraXBlckBuZXQtc3BhY2UucGwmZ3Q7OyA8L2Rpdj48
+ZGl2PjxiPkRhdGU6PC9iPiAyMDIwxOo01MIxN8jVKNDHxtrO5Skgze3JzzEwOjMzPC9kaXY+
+PGRpdj48Yj5Ubzo8L2I+ICI5LiImbHQ7MTkwNzUzMzE2NEBxcS5jb20mZ3Q7OyA8L2Rpdj48
+ZGl2PjxiID5DYzo8L2I+ICJncnViLWRldmVsIiZsdDtncnViLWRldmVsQGdudS5vcmcmZ3Q7
+OyA8L2Rpdj48ZGl2PjxiPlN1YmplY3Q6PC9iPiBSZTogR1JVQjIsRUNDPC9kaXY+PC9kaXY+
+PGRpdj48YnI+PC9kaXY+SGksPGJyPjxicj5PbiBGcmksIEFwciAxNywgMjAyMCBhdCAxMjo1
+MjoxNVBNICswODAwLCA5LiB3cm90ZTo8YnI+Jmd0OyBIaSwgaGF2ZSB5b3UgY29uc2lkZXJl
+ZCBtYWtpbmcgZ3J1YjIgc3VwcG9ydCBlY2MsIGFuZCBpZiBzbywgd2hlbj88YnI+Jmd0OyBU
+aGFua3MgZm9yIHJlYWRpbmcgYW5kIGxvb2tpbmcgZm9yd2FyZCB0byB5b3VyIHJlcGx5Ljxi
+cj48YnI+V2l0aG91dCBrbm93aW5nIHdoYXQgZXhhY3RseSB5b3UgbWVhbiBieSBFQ0MgSSBh
+bSBub3QgYWJsZSB0byBzYXk8YnI+YW55dGhpbmcgYWJvdXQgb3VyIHBsYW5zIHdpdGggcmVn
+YXJkcyB0byB0aGF0Ljxicj48YnI+RGFuaWVsPGJyPjxicj48c3R5bGUgdHlwZT0idGV4dC9j
+c3MiPi5xbWJveCBzdHlsZSwgLnFtYm94IHNjcmlwdCwgLnFtYm94IGhlYWQsIC5xbWJveCBs
+aW5rLCAucW1ib3ggbWV0YSB7ZGlzcGxheTogbm9uZSAhaW1wb3J0YW50O308L3N0eWxlPg==
 
-However, judging from the source code ("git grep pxe_unload"),
-pxe_unload is not available at all, so the documentation is wrong when
-it claims that the command were available on PC BIOS systems.
-
-Should 'pxe_unload' be removed from grub.texi, or does it need a notice
-that there are plans to implement it?
-
-Regarding 'uppermem', there is only
-
-    @node uppermem
-    @subsection uppermem
-
-    This command is not yet implemented for GRUB 2, although it is planned.
-
-This may be a valid state for the "uppermem" command.
-
-So far for those two commands.
-
-Then, a bit more surprisingly, there appear to be 119 (yes, more than
-100) grub commands which are registered within the grub source code but
-are not documented within grub.texi.
-
-  * When do I count a command as documented in grub.texi?
-    Every @node/@subsection in a "@section * commands" of
-    "@chapter Commands".
-
-  * What do I count as a command registered within grub source?
-    Whatever string appears as the first argument in a call to any of
-    the following functions:
-
-      * grub_register_command
-      * grub_register_command_p1
-      * grub_register_extcmd
-
-Some of these undocumented commands look like they could be relatively
-easily be grouped into a @section and described there (e.g. the 'break',
-'continue', 'exit', 'return' commands for a group of shell like
-commands, maybe together with '[').
-
-I am absolutely certain that I will not find the time to write useful
-documentation for a significant portion of these undocumented commands
-within the grub 2.06 release timeframe (i.e. until June 2020), or even
-just determine which ones I think actually need to or should be
-documented publically.
-
-So if someone wants their favourite commands documented for 2.06, they
-will need to write that documentation themselves. I will just try to
-add tentative documentation for @command{module2} and
-@command{multiboot2} so that booting of a multiboot2 kernel will at
-least be mentioned in grub.texi at all.
-
-If you want me to, I can submit a patch for the check-commands.py
-script to autogenerate a list of undocumented commands which should be
-documented which can then be auto-included in grub.texi and appear in
-the generated 'grub.info'. This would give a reader of the grub manual
-at least the knowledge that those command actually exist, and could be
-coupled with a call for help documenting those commands right inside
-grub.texi itself.
-
-Uli
+------=_NextPart_5E9C484C_12640A70_27AAE1F7--
 
 
-####################################################################
 
-
-check-commands.py - compare documented and implemented commands
-Commands documented in a grub.texi menu but not registered in grub source:
-  1. pxe_unload
-  2. uppermem
-Commands registered in grub source but not documented in a grub.texi node: 
-  1. all_functional_test
-  2. appleloader
-  3. backtrace
-  4. boottime
-  5. break
-  6. cacheinfo
-  7. cbmemc
-  8. cmosset
-  9. continue
-  10. coreboot_boottime
-  11. cutmem
-  12. dump
-  13. efiemu_loadcore
-  14. efiemu_prepare
-  15. efiemu_unload
-  16. exit
-  17. extract_entries_configfile
-  18. extract_entries_source
-  19. extract_legacy_entries_configfile
-  20. extract_legacy_entries_source
-  21. extract_syslinux_entries_configfile
-  22. extract_syslinux_entries_source
-  23. fakebios
-  24. file
-  25. fix_video
-  26. fpswa
-  27. freedos
-  28. functional_test
-  29. fwsetup
-  30. gdbstub
-  31. gdbstub_break
-  32. gdbstub_stop
-  33. hdparm
-  34. hello
-  35. hexdump
-  36. hexdump_random
-  37. inb
-  38. inl
-  39. inw
-  40. jpegtest
-  41. keymap
-  42. kfreebsd
-  43. kfreebsd_loadenv
-  44. kfreebsd_module
-  45. kfreebsd_module_elf
-  46. knetbsd
-  47. knetbsd_module
-  48. knetbsd_module_elf
-  49. kopenbsd
-  50. kopenbsd_ramdisk
-  51. legacy_check_password
-  52. legacy_configfile
-  53. legacy_initrd
-  54. legacy_initrd_nounzip
-  55. legacy_kernel
-  56. legacy_password
-  57. legacy_source
-  58. loadbios
-  59. lsacpi
-  60. lsapm
-  61. lscoreboot
-  62. lsdev
-  63. lsefi
-  64. lsefimmap
-  65. lsefisystab
-  66. lsmmap
-  67. lspci
-  68. lssal
-  69. lsspd
-  70. macppcbless
-  71. mactelbless
-  72. module2
-  73. multiboot2
-  74. ntldr
-  75. outb
-  76. outl
-  77. outw
-  78. pcidump
-  79. plan9
-  80. pngtest
-  81. pxechainloader
-  82. read_byte
-  83. read_dword
-  84. read_word
-  85. return
-  86. setparams
-  87. setpci
-  88. shift
-  89. suspend
-  90. syslinux_configfile
-  91. syslinux_source
-  92. test_blockarg
-  93. testload
-  94. testspeed
-  95. tgatest
-  96. time
-  97. tr
-  98. truecrypt
-  99. usb
-  100. vbeinfo
-  101. vbetest
-  102. videotest
-  103. write_byte
-  104. write_dword
-  105. write_word
-  106. xen_cat
-  107. xen_ls
-  108. xnu_devprop_load
-  109. xnu_kernel
-  110. xnu_kernel64
-  111. xnu_kext
-  112. xnu_kextdir
-  113. xnu_mkext
-  114. xnu_ramdisk
-  115. xnu_resume
-  116. xnu_splash
-  117. xnu_uuid
-  118. zfsinfo
-  119. zfskey
-
-
-####################################################################
-
-
-#!/usr/bin/env python
-
-from __future__ import print_function
-
-import os
-import re
-
-import sys
-
-
-class CommandChecker:
-
-    def __init__(self):
-        srcdir, self.prog = os.path.split(__file__)
-        self.top_srcdir = os.path.dirname(os.path.abspath(srcdir))
-
-    def read_texi_text_commands(self, texi_filename):
-        texi_pathname = os.path.join(self.top_srcdir, 'docs', texi_filename)
-        r = re.compile(r'@command\{([a-zA-Z0-9_-]+)\}')
-        commands = set()
-        with open(texi_pathname) as texi:
-            for line in texi.readlines():
-                for m in r.finditer(line):
-                    commands.add(m[1])
-        return commands
-
-    def read_texi_command_menu(self, texi_filename):
-        texi_pathname = os.path.join(self.top_srcdir, 'docs', texi_filename)
-        r = re.compile(r'\* ([^:]+)::')
-        n = re.compile(r'^@node .+ commands$')
-        commands = set()
-        waiting_for_node = True
-        waiting_for_menu = False
-        collecting_commands = False
-        with open(texi_pathname) as texi:
-            for line in texi.readlines():
-                line = line.strip()
-                if line.startswith('@comment'):
-                    continue
-                if waiting_for_node:
-                    if n.match(line):
-                        # print("@comment", line)
-                        waiting_for_node = False
-                        waiting_for_menu = True
-                        continue
-                if waiting_for_menu:
-                    if line == '@menu':
-                        waiting_for_menu = False
-                        collecting_commands = True
-                        continue
-                if collecting_commands:
-                    if line == '@end menu':
-                        collecting_commands = False
-                        waiting_for_node = True
-                        continue
-                    m = r.match(line)
-                    # print("@comment  ", m[1])
-                    commands.add(m.group(1))
-        return commands
-
-    def read_src_commands(self):
-        top = os.path.join(self.top_srcdir, 'grub-core')
-        r =
-        re.compile(r'grub_register_(command|command_p1|extcmd)\s*\("([a-z0-9A-Z_\[]+)",')
-        commands = set() for dirpath, dirnames, filenames in
-        os.walk(top): for fn in filenames:
-                fp = os.path.join(dirpath, fn)
-                fpe = os.path.splitext(fp)[1]
-                if fpe == '.c':
-                    with open(fp) as cfile:
-                        for line in cfile.readlines():
-                            for m in r.finditer(line):
-                                commands.add(m.group(2))
-        return commands
-
-
-def write_undocumented_commands(commands):
-    print("""\
-@node Undocumented commands
-@section The list of undocumented commands
-
-These commands still need to be documented and sorted into categories.
-""")
-
-    maxlen_str = sorted(list(commands), key=lambda cmd: len(cmd),
-                        reverse=True)[0]
-    fmt = '* %%-%ds %%s' % (2+len(maxlen_str))
-
-    print("@menu")
-    for cmd in sorted(list(commands)):
-        print(fmt % ("%s::" % cmd, "Undocumented command"))
-    print("@end menu")
-    print()
-
-    for cmd in sorted(list(commands)):
-        print("@node %s" % cmd)
-        print("@subsection %s" % cmd)
-        print()
-        print("The grub command @command{%s} has not been documented yet." % cmd)
-        print()
-
-
-def print_set(st):
-    for i, item in enumerate(sorted(list(st)), start=1):
-        print("@comment", "  %d." % i, item)
-
-
-def main():
-    cc = CommandChecker()
-    print("@comment",
-          "%s - compare documented and implemented commands" % cc.prog)
-
-    # texi_text_commands = cc.read_texi_text_commands('grub.texi')
-    # print("@comment", "Commands in grub.texi text:")
-    # print_set(texi_text_commands)
-
-    texi_menu_commands = cc.read_texi_command_menu('grub.texi')
-    # print("@comment", "Commands in grub.texi menu:")
-    # print_set(texi_menu_commands)
-
-    src_commands = cc.read_src_commands()
-    # print("@comment", "Commands in grub source:")
-    # print_set(src_commands)
-
-    doc_without_src = texi_menu_commands - src_commands
-    print("@comment",
-          "Commands documented in a grub.texi menu but not registered in grub source:")
-    print_set(doc_without_src)
-
-    src_without_doc = src_commands - texi_menu_commands
-    print("@comment",
-          "Commands registered in grub source but not documented in a grub.texi node:")
-    print_set(src_without_doc)
-
-    print()
-
-    write_undocumented_commands(src_without_doc)
-
-    if ((len(doc_without_src) > 0) or (len(src_without_doc) > 0)):
-        sys.exit(1)
-
-    sys.exit(0)
-
-
-if __name__ == '__main__':
-    main()
-
-
-####################################################################
 
