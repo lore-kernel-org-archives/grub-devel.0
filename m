@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jRL3z-0001GG-6L
-	for mharc-grub-devel@gnu.org; Wed, 22 Apr 2020 15:29:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45180)
+	id 1jRL79-000432-Rp
+	for mharc-grub-devel@gnu.org; Wed, 22 Apr 2020 15:32:55 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46544)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <hun@n-dimensional.de>) id 1jRL3u-0001E3-UU
- for grub-devel@gnu.org; Wed, 22 Apr 2020 15:29:37 -0400
+ (envelope-from <hun@n-dimensional.de>) id 1jRL77-00041J-BW
+ for grub-devel@gnu.org; Wed, 22 Apr 2020 15:32:54 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <hun@n-dimensional.de>) id 1jRL3s-0003gt-V7
- for grub-devel@gnu.org; Wed, 22 Apr 2020 15:29:34 -0400
-Received: from mailout03.mx.bawue.net ([193.7.176.64]:47517)
+ (envelope-from <hun@n-dimensional.de>) id 1jRL74-0006lW-Bg
+ for grub-devel@gnu.org; Wed, 22 Apr 2020 15:32:51 -0400
+Received: from mailout03.mx.bawue.net ([193.7.176.64]:47320)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jRL3q-0003Mb-PD
- for grub-devel@gnu.org; Wed, 22 Apr 2020 15:29:32 -0400
+ id 1jRL73-0006gp-IS
+ for grub-devel@gnu.org; Wed, 22 Apr 2020 15:32:50 -0400
 Received: from infty.fritz.box (p5B0825D9.dip0.t-ipconnect.de [91.8.37.217])
  (Authenticated sender: pdim@bawue.de)
- by smtp.bawue.net (Postfix) with ESMTPSA id C3A24205BD
- for <grub-devel@gnu.org>; Wed, 22 Apr 2020 21:29:14 +0200 (CEST)
-Date: Wed, 22 Apr 2020 21:29:13 +0200
+ by smtp.bawue.net (Postfix) with ESMTPSA id D414B204E7;
+ Wed, 22 Apr 2020 21:32:42 +0200 (CEST)
 From: Hans Ulrich Niedermann <hun@n-dimensional.de>
 To: grub-devel@gnu.org
-Subject: Re: 119 grub commands not documented in grub.texi
-Message-ID: <20200422212913.67453657@infty.fritz.box>
-In-Reply-To: <20200422101031.axc2drbjtuuwupks@tomti.i.net-space.pl>
-References: <20200418125312.2c32c52c@infty.fritz.box>
- <20200422101031.axc2drbjtuuwupks@tomti.i.net-space.pl>
-X-Mailer: Claws Mail 3.17.5 (GTK+ 2.24.32; x86_64-redhat-linux-gnu)
+Cc: Hans Ulrich Niedermann <hun@n-dimensional.de>
+Subject: [PATCH 1/3] docs: Add grub command documentation checks
+Date: Wed, 22 Apr 2020 21:32:40 +0200
+Message-Id: <20200422193241.319718-1-hun@n-dimensional.de>
+X-Mailer: git-send-email 2.25.3
+In-Reply-To: <20200422212913.67453657@infty.fritz.box>
+References: <20200422212913.67453657@infty.fritz.box>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.74
  (8B47E652) on relay01.mx.bawue.net using milter-sssp 0.1.0
 X-Virus-Scan: Found to be clean.
@@ -48,96 +47,300 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Apr 2020 19:29:37 -0000
+X-List-Received-Date: Wed, 22 Apr 2020 19:32:54 -0000
 
-On Wed, 22 Apr 2020 12:10:31 +0200
-Daniel Kiper <dkiper@net-space.pl> wrote:
+This adds the docs/check-commands.py script which checks whether
+grub commands implemented in the git source tree are documented
+in docs/grub.texi and vice versa.
 
-> On Sat, Apr 18, 2020 at 12:53:12PM +0200, Hans Ulrich Niedermann
-> wrote:
-> > I have noticed that there are two commands documented in grub.texi
-> > which appear not to occur anywhere within the grub source code:
-> > 'pxe_unload' and 'uppermem'.
-> >
-> >     @node pxe_unload
-> >     @subsection pxe_unload
-> >
-> >     @deffn Command pxe_unload
-> >     Unload the PXE environment (@pxref{Network}).
-> >
-> >     This command is only available on PC BIOS systems.
-> >     @end deffn
-> >
-> > However, judging from the source code ("git grep pxe_unload"),
-> > pxe_unload is not available at all, so the documentation is wrong
-> > when it claims that the command were available on PC BIOS systems.
-> >
-> > Should 'pxe_unload' be removed from grub.texi, or does it need a
-> > notice that there are plans to implement it?  
-> 
-> If it is not implemented please drop it.
+During a standard "make" command, BUILT_SOURCES makes sure that
+docs/undocumented-commands.texi will be created (if it does not
+exist yet) or updated (if it differs from what the script would
+generate) or be left alone otherwise.
 
-I could not find any traces in the current source tree: The string
-pxe_unload only appears in ChangeLog-2015 and docs/grub.texi:
+If you run "make grub.info" in the docs/ subdirectory, the
+BUILT_SOURCES trick to create or update undocumented-commands.texi
+will not work (this is an Automake limitation). So if you want
+to avoid the "all" make target, you need to explictly run
+"make update-undoc" first.
 
-$ git grep pxe_unload
-ChangeLog-2015: * include/grub/i386/pc/pxe.h (grub_pxe_unload): Removed.
-ChangeLog-2015: (pxe_unload): New section.
-ChangeLog-2015: (grub_cmd_pxe_unload): New function.
-docs/grub.texi:* pxe_unload::                  Unload the PXE environment
-docs/grub.texi:@node pxe_unload
-docs/grub.texi:@subsection pxe_unload
-docs/grub.texi:@deffn Command pxe_unload
-$
+The build time requirements are already required by other parts
+of the grub buildsystem:
 
-Looks like 671a78acb0648d3d73c95ab0f021f907499aacc0 from 2011-07-05
-removed the code. The removal of the 'pxe_unload' documentation will be
-in my patch set.
+  * $(CMP)
+    compare two files by content
 
-> > Regarding 'uppermem', there is only
-> >
-> >     @node uppermem
-> >     @subsection uppermem
-> >
-> >     This command is not yet implemented for GRUB 2, although it is
-> > planned.
-> >
-> > This may be a valid state for the "uppermem" command.  
-> 
-> Probably it is a remnant from ancient times. Please drop it too.
+  * $(PYTHON)
+    check-commands.py has been written to run on Python 2 and 3
+    (tested with Python 2.7 and Python 3.7)
 
-I have found the (non-existing) 'uppermem' command mentioned in the
-'GNU/Linux' node (info grub -n 'GNU/Linux') as well:
+The time docs/check-commands.py needs to read and basically grep
+through docs/grub.texi and all *.c source files is quick enough
+to not significantly slow down a "make" on the grub source tree.
 
-| @strong{Caution:} If you use an initrd and specify the @samp{mem=}
-| option to the kernel to let it use less than actual memory size, you
-| will also have to specify the same memory size to GRUB. To let GRUB
-| know the size, run the command @command{uppermem} @emph{before}
-| loading the kernel. @xref{uppermem}, for more information.
+Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional.de>
+---
+ .gitignore             |   1 +
+ Makefile.am            |   2 +-
+ docs/Makefile.am       |  16 +++-
+ docs/check-commands.py | 173 +++++++++++++++++++++++++++++++++++++++++
+ docs/grub.texi         |   4 +
+ 5 files changed, 192 insertions(+), 4 deletions(-)
+ create mode 100644 docs/check-commands.py
 
-Maybe someone with some familiarity with the code which implements the
-"linux" and "initrd" commands and how Linux kernels and Linux
-initrds are loaded could shed some light on the current status of
-the 'mem=' Linux kernel parameter and the non-existing 'uppermem' grub
-command.
+diff --git a/.gitignore b/.gitignore
+index 149b3713a..bdedd4e89 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -35,6 +35,7 @@ DISTLIST
+ docs/*.info
+ /docs/*.info-*
+ docs/stamp-vti
++/docs/undocumented-commands.texi
+ docs/version.texi
+ ehci_test
+ example_grub_script_test
+diff --git a/Makefile.am b/Makefile.am
+index bf9c1ba64..264e3f659 100644
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -412,7 +412,7 @@ endif
+ .PHONY: bootcheck-linux-i386 bootcheck-linux-x86_64 \
+        bootcheck-kfreebsd-i386 bootcheck-kfreebsd-x86_64 \
+        bootcheck-knetbsd-i386 bootcheck-knetbsd-x86_64 \
+-	bootcheck-linux-mips FORCE
++	bootcheck-linux-mips FORCE update-undoc
+ 
+ # Randomly generated
+ SUCCESSFUL_BOOT_STRING=3e49994fd5d82b7c9298d672d774080d
+diff --git a/docs/Makefile.am b/docs/Makefile.am
+index 93eb39627..8e8500226 100644
+--- a/docs/Makefile.am
++++ b/docs/Makefile.am
+@@ -2,8 +2,18 @@ AUTOMAKE_OPTIONS = subdir-objects
+ 
+ # AM_MAKEINFOFLAGS = --no-split --no-validate
+ info_TEXINFOS = grub.texi grub-dev.texi
+-grub_TEXINFOS = fdl.texi
+-
+-EXTRA_DIST = font_char_metrics.png font_char_metrics.txt
++grub_TEXINFOS = fdl.texi undocumented-commands.texi
+ 
++EXTRA_DIST = check-commands.py font_char_metrics.png font_char_metrics.txt
+ 
++CLEANFILES = undocumented-commands.texi
++BUILT_SOURCES = update-undoc
++update-undoc:
++	$(PYTHON) check-commands.py > undocumented-commands.texi.tmp
++	@if test -f $(srcdir)/undocumented-commands.texi && $(CMP) undocumented-commands.texi.tmp $(srcdir)/undocumented-commands.texi; then \
++		echo "Not updating undocumented-commands.texi: is up to date"; \
++		rm -f undocumented-commands.texi.tmp; \
++	else \
++		echo "Updating undocumented-commands.texi"; \
++		mv -f undocumented-commands.texi.tmp $(srcdir)/undocumented-commands.texi; \
++	fi
+diff --git a/docs/check-commands.py b/docs/check-commands.py
+new file mode 100644
+index 000000000..3c99bfbb2
+--- /dev/null
++++ b/docs/check-commands.py
+@@ -0,0 +1,173 @@
++#!/usr/bin/env python
++
++from __future__ import print_function
++
++import os
++import re
++
++import sys
++
++
++class CommandChecker:
++
++    def __init__(self):
++        srcdir, self.prog = os.path.split(__file__)
++        self.top_srcdir = os.path.dirname(os.path.abspath(srcdir))
++
++    def read_texi_text_commands(self, texi_filename):
++        texi_pathname = os.path.join(self.top_srcdir, 'docs', texi_filename)
++        r = re.compile(r'@command\{([a-zA-Z0-9_-]+)\}')
++        commands = set()
++        with open(texi_pathname) as texi:
++            for line in texi.readlines():
++                for m in r.finditer(line):
++                    commands.add(m[1])
++        return commands
++
++    def read_texi_command_menu(self, texi_filename):
++        texi_pathname = os.path.join(self.top_srcdir, 'docs', texi_filename)
++        r = re.compile(r'\* ([^:]+)::')
++        n = re.compile(r'^@node .+ commands$')
++        commands = set()
++        waiting_for_node = True
++        waiting_for_menu = False
++        collecting_commands = False
++        with open(texi_pathname) as texi:
++            for line in texi.readlines():
++                line = line.strip()
++                if line.startswith('@comment'):
++                    continue
++                if waiting_for_node:
++                    if n.match(line):
++                        # print("@comment", line)
++                        waiting_for_node = False
++                        waiting_for_menu = True
++                        continue
++                if waiting_for_menu:
++                    if line == '@menu':
++                        waiting_for_menu = False
++                        collecting_commands = True
++                        continue
++                if collecting_commands:
++                    if line == '@end menu':
++                        collecting_commands = False
++                        waiting_for_node = True
++                        continue
++                    m = r.match(line)
++                    # print("@comment  ", m[1])
++                    commands.add(m.group(1))
++        return commands
++
++    def read_src_commands(self):
++        top = os.path.join(self.top_srcdir, 'grub-core')
++        r = re.compile(r'grub_register_(command|command_p1|extcmd)\s*\("([a-z0-9A-Z_\[]+)",')
++        commands = set()
++        for dirpath, dirnames, filenames in os.walk(top):
++            for fn in filenames:
++                fp = os.path.join(dirpath, fn)
++                fpe = os.path.splitext(fp)[1]
++                if fpe == '.c':
++                    with open(fp) as cfile:
++                        for line in cfile.readlines():
++                            for m in r.finditer(line):
++                                commands.add(m.group(2))
++        return commands
++
++
++def write_undocumented_commands(commands):
++    print("""\
++@node Undocumented commands
++@section The list of undocumented commands
++""")
++
++    if not commands:
++        print("""
++There appear to be no undocumented commands at this time.
++""")
++        return
++
++    print("""\
++These commands are implemented in the grub software but still need to be
++documented and sorted into categories.
++""")
++
++    maxlen_str = sorted(list(commands), key=lambda cmd: len(cmd),
++                        reverse=True)[0]
++    fmt = '* %%-%ds %%s' % (2+len(maxlen_str))
++
++    print("@menu")
++    for cmd in sorted(list(commands)):
++        print(fmt % ("%s::" % cmd, "Undocumented command"))
++    print("@end menu")
++    print()
++
++    for cmd in sorted(list(commands)):
++        print("@node %s" % cmd)
++        print("@subsection %s" % cmd)
++        print()
++        print("The grub command @command{%s} has not been documented properly yet." % cmd)
++        print()
++
++
++def print_set(st):
++    for i, item in enumerate(sorted(list(st)), start=1):
++        print("@comment", "  %d." % i, item)
++
++
++def main():
++    cc = CommandChecker()
++    print("""\
++@comment Automatically generated by %(prog)s
++@comment Do not modify this generated file.
++@comment
++@comment If you want to document some of the commands listed below, feel
++@comment free to copy over some of the @nodes and @subsections below
++@comment into the grub.texi file proper and re-generate this file.
++@comment""" % {'prog': cc.prog})
++
++    # texi_text_commands = cc.read_texi_text_commands('grub.texi')
++    # print("@comment", "Commands in grub.texi text:")
++    # print_set(texi_text_commands)
++
++    texi_menu_commands = cc.read_texi_command_menu('grub.texi')
++    # print("@comment", "Commands in grub.texi menu:")
++    # print_set(texi_menu_commands)
++
++    src_commands = cc.read_src_commands()
++    # print("@comment", "Commands in grub source:")
++    # print_set(src_commands)
++
++    doc_without_src = texi_menu_commands - src_commands
++    if doc_without_src:
++        print("@comment",
++              "Commands documented in a grub.texi menu but not registered in grub source:")
++        print_set(doc_without_src)
++    else:
++        print("@comment",
++              "There appear to be no commands documented in a grub.texi menu but not")
++        print("@comment",
++              "registered in grub source. Congratulations!")
++
++    print("@comment")
++
++    src_without_doc = src_commands - texi_menu_commands
++    if src_without_doc:
++        print("@comment",
++              "Commands registered in grub source but not documented in a grub.texi node:")
++        print_set(src_without_doc)
++
++    print()
++
++    write_undocumented_commands(src_without_doc)
++
++    # Once grub.texi actually documents all commands, we can uncomment
++    # this and actually fail if the set of implemented commands and
++    # the set of documented commands differ in any way.
++    # if ((len(doc_without_src) > 0) or (len(src_without_doc) > 0)):
++    #     sys.exit(1)
++
++    sys.exit(0)
++
++
++if __name__ == '__main__':
++    main()
+diff --git a/docs/grub.texi b/docs/grub.texi
+index d6408d242..0865ffa17 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -3764,6 +3764,7 @@ shell}.
+ * General commands::
+ * Command-line and menu entry commands::
+ * Networking commands::
++* Undocumented commands::
+ @end menu
+ 
+ 
+@@ -5636,6 +5637,9 @@ is given, use default list of servers.
+ @end deffn
+ 
+ 
++@include undocumented-commands.texi
++
++
+ @node Internationalisation
+ @chapter Internationalisation
+ 
+-- 
+2.25.3
 
-Might this be the reason why 'uppermem' has been planned for Grub2 in
-the past?
-
-> > If you want me to, I can submit a patch for the check-commands.py  
-> 
-> I cannot find check-commands.py, anyway...
-> 
-> > script to autogenerate a list of undocumented commands which should
-> > be documented which can then be auto-included in grub.texi and
-> > appear in the generated 'grub.info'. This would give a reader of
-> > the grub manual at least the knowledge that those command actually
-> > exist, and could be coupled with a call for help documenting those
-> > commands right inside grub.texi itself.  
-> 
-> That would be perfect. Especially if it appears in 2.06 release.
-
-That patch is on its way.
-
-Uli
 
