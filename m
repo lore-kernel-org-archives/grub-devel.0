@@ -1,95 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jRME2-00038g-2f
-	for mharc-grub-devel@gnu.org; Wed, 22 Apr 2020 16:44:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57608)
+	id 1jRXsJ-0001jz-7U
+	for mharc-grub-devel@gnu.org; Thu, 23 Apr 2020 05:10:27 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38884)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <glaubitz@zedat.fu-berlin.de>) id 1jRMDz-00038X-B5
- for grub-devel@gnu.org; Wed, 22 Apr 2020 16:44:04 -0400
+ (envelope-from <matorola@gmail.com>) id 1jRXsE-0001hl-V3
+ for grub-devel@gnu.org; Thu, 23 Apr 2020 05:10:23 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <glaubitz@zedat.fu-berlin.de>) id 1jRMDn-0002KY-HS
- for grub-devel@gnu.org; Wed, 22 Apr 2020 16:44:03 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:59955)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1jRMDk-0001p3-Uq
- for grub-devel@gnu.org; Wed, 22 Apr 2020 16:43:49 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.93) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1jRMDh-002mzD-Pn; Wed, 22 Apr 2020 22:43:45 +0200
-Received: from x4e364339.dyn.telefonica.de ([78.54.67.57] helo=[192.168.1.6])
- by inpost2.zedat.fu-berlin.de (Exim 4.93) with esmtpsa (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1jRMDa-003bo6-Ec; Wed, 22 Apr 2020 22:43:45 +0200
-Subject: Re: [PATCH] gitignore: Add a few forgotten files
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Hans Ulrich Niedermann <hun@n-dimensional.de>
-References: <20200422194439.320988-1-hun@n-dimensional.de>
- <2acfbf19-fab9-65ce-2c64-65bc9376812f@physik.fu-berlin.de>
- <20200422223135.158a21da@n-dimensional.de>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
- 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
- scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <32714329-c15e-e4b1-686c-7773ec6e0120@physik.fu-berlin.de>
-Date: Wed, 22 Apr 2020 22:43:28 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+ (envelope-from <matorola@gmail.com>) id 1jRXsE-0007qX-CN
+ for grub-devel@gnu.org; Thu, 23 Apr 2020 05:10:22 -0400
+Received: from mail-ej1-x644.google.com ([2a00:1450:4864:20::644]:41825)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <matorola@gmail.com>)
+ id 1jRXsD-0007jg-TO
+ for grub-devel@gnu.org; Thu, 23 Apr 2020 05:10:22 -0400
+Received: by mail-ej1-x644.google.com with SMTP id x1so4148146ejd.8
+ for <grub-devel@gnu.org>; Thu, 23 Apr 2020 02:10:19 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=/4PEF7mtFZC1je0XbP9Qf+LYU9tuniZOU7+qsZpndN0=;
+ b=YkcC+kiPWIux4BX6Cijo84ZVn7LxK3HFdupArc4TewDuz272z7IPtQ/Xhj05z+p6ks
+ m49PlEGz2egZsggVFgckOIbh7/KCYTP/wmqdEPi/cPqf6Hu2YmS2VBicYY2OsJneVmbG
+ /kIj2Qm2c2lG4Ncnklp3YhkPmGzD08S4NYpdwzMdG5F+G3eSMK7sg2ScIS4WaEmmL3+w
+ qspJEfxya5RbWoVHz7xhwuAoRjIY/o862sA98yRSnQQrV38m16ZpQNQNkiY/kT+2fm7s
+ utl5n2up+MSUjN/5ppp9G4HpllV2Eincnky0YtNVC2nJpPGVYcQl7vdqGGmf8UNzyc7x
+ 3piA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=/4PEF7mtFZC1je0XbP9Qf+LYU9tuniZOU7+qsZpndN0=;
+ b=ZIJpOB0/CqoM16LDW5uatfSH++0weMRk0Big058ck9fUVePE/OhIfotjwv03csfM2l
+ gaXfDvJRkN+XymtzYlOpNm796jxfbhBfRn5N0XjYWNRnLgF4g1FiwsWhAxe0hci+r5us
+ M7A2cVLCzAr95XtC/RG+94QivwmKA9eYxxsZ7RcmVSo3qAwLQ8uugwJl2Kex2Y/c/35F
+ W9otOYfux3j/5s8uZOIQOSj/ORra8+tN14qeoCfw31FSufggqCPuXl73If0rbLpHBYhl
+ j5Z8dAqBZmQiY4+M5PLR1WdrfwNNhevcg5tHsYCHjrHFxnzGBZ0JJi6gBwssG6QmZAyW
+ zGjg==
+X-Gm-Message-State: AGi0PuZXo+bfb4LKjk3htWXIYWWqzFZn7bRqHBA5XXmNHvdFlrDGBGED
+ yiBIw030AOyuuqdTBHssxTT0605RvVSgv0Vlp+fmZQ==
+X-Google-Smtp-Source: APiQypKwyfF/VWTTMfZtkwZtI9zwrrTKFWaJEcAD7ChUAE+EGdheQm3Erw3EhVpK/uOhNcQ92cUa8C+Afe5gsYOkdvI=
+X-Received: by 2002:a17:906:3048:: with SMTP id
+ d8mr1843528ejd.97.1587633018282; 
+ Thu, 23 Apr 2020 02:10:18 -0700 (PDT)
 MIME-Version: 1.0
-In-Reply-To: <20200422223135.158a21da@n-dimensional.de>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 78.54.67.57
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/04/22 15:54:22
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic]
-X-Received-From: 130.133.4.66
+References: <20190730081105.GA19472@yogzotot>
+ <c428d464-416c-4d2e-4d57-e7a26f8c69dd@physik.fu-berlin.de>
+ <CADxRZqxsMWxdJDecGavZr4p0rNdhDEQ-shW=s0R1SNUUQcODEw@mail.gmail.com>
+In-Reply-To: <CADxRZqxsMWxdJDecGavZr4p0rNdhDEQ-shW=s0R1SNUUQcODEw@mail.gmail.com>
+From: Anatoly Pugachev <matorola@gmail.com>
+Date: Thu, 23 Apr 2020 12:10:07 +0300
+Message-ID: <CADxRZqyJms92WAFVdSWR-zBxFy4uC_xFZv0hbASLaZnASrv6RA@mail.gmail.com>
+Subject: Re: [PATCH] Don't run f2fs test on systems with PAGE_SIZE > 4KB
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2a00:1450:4864:20::644;
+ envelope-from=matorola@gmail.com; helo=mail-ej1-x644.google.com
+X-detected-operating-system: by eggs.gnu.org: Error: [-] PROGRAM ABORT :
+ Malformed IPv6 address (bad octet value).
+ Location : parse_addr6(), p0f-client.c:67
+X-Received-From: 2a00:1450:4864:20::644
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -101,36 +70,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 22 Apr 2020 20:44:04 -0000
+X-List-Received-Date: Thu, 23 Apr 2020 09:10:23 -0000
 
-On 4/22/20 10:31 PM, Hans Ulrich Niedermann wrote:
->> What's with the preceding slash in the filenames? Is it really
->> "/30_uefi-firmware"?
-> 
-> Yes.
-> 
-> If a ".gitignore" file contains
-> 
->     /ChangeLog
-> 
-> then git will only ignore a file named "ChangeLog" located in the same
-> directory where the .gitignore file is, i.e. a file like
-> "subdir/ChangeLog" will not match.
-> 
-> If a ".gitignore" file contains
-> 
->     Makefile
-> 
-> then git will ignore all files named Makefile located in the same
-> directory where the .gitignore file is _and_in_all_of_its_subdirs_.
+On Tue, Jul 30, 2019 at 3:10 PM Anatoly Pugachev <matorola@gmail.com> wrote:
+>
+> On Tue, Jul 30, 2019 at 1:00 PM John Paul Adrian Glaubitz
+> <glaubitz@physik.fu-berlin.de> wrote:
+> > On 7/30/19 10:11 AM, Anatoly Pugachev wrote:
+> > > don't run f2fs test on systems with PAGE_SIZE > 4096 bytes.
+> > > Since f2fs is not supported on this systems (can't mount f2fs filesystem).
+> >
+> > Some spelling fixes and re-phrasing suggestion:
+> >
+> > > Don't run f2fs tests on systems with PAGE_SIZE > 4096 bytes since f2fs
+> > > is not supported on these systems and mounting a f2fs filesystems fails.
+> >
+> > And:
+> >
+> > +PAGE_SIZE=$(getconf PAGE_SIZE)
+> > +F2FS_BLKSIZE=4096
+> > +if [ $PAGE_SIZE > $F2FS_BLKSIZE ]; then
+> > + printf "F2FS not supported on PAGE_SIZE(%d) != %d\n" $PAGE_SIZE $F2FS_BLKSIZE
+> >           ^^^^
+> >   I would write "f2fs" in lower case here for consistency with the rest of the script.
+> >
+> > + exit 77
+> > +fi
+>
+> Adrian,
+>
+> thanks. Attached v2 patch.
 
-Ah, I wasn't aware of that syntax. Thanks for the explanation.
 
-Adrian
-
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Any chance this could be merged ? Thanks.
 
