@@ -1,64 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jRdby-0000OE-OD
-	for mharc-grub-devel@gnu.org; Thu, 23 Apr 2020 11:17:58 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47028)
+	id 1jRdgo-00054I-8w
+	for mharc-grub-devel@gnu.org; Thu, 23 Apr 2020 11:22:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48200)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <eschwartz@archlinux.org>) id 1jRdbv-0000NF-SD
- for grub-devel@gnu.org; Thu, 23 Apr 2020 11:17:56 -0400
+ (envelope-from <dja@axtens.net>) id 1jRdgl-00053Y-Kw
+ for grub-devel@gnu.org; Thu, 23 Apr 2020 11:22:56 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <eschwartz@archlinux.org>) id 1jRdbr-0002ky-AM
- for grub-devel@gnu.org; Thu, 23 Apr 2020 11:17:54 -0400
-Received: from orion.archlinux.org ([2a01:4f8:160:6087::1]:47662)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eschwartz@archlinux.org>)
- id 1jRdbp-0002bu-Jm
- for grub-devel@gnu.org; Thu, 23 Apr 2020 11:17:50 -0400
-Received: from orion.archlinux.org (localhost [127.0.0.1])
- by orion.archlinux.org (Postfix) with ESMTP id 893441B335D35B
- for <grub-devel@gnu.org>; Thu, 23 Apr 2020 15:17:44 +0000 (UTC)
-Received: from [IPv6:2600:1700:57f0:ca20:763a:c795:fcf6:91ea] (unknown
- [IPv6:2600:1700:57f0:ca20:763a:c795:fcf6:91ea])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- (Authenticated sender: eschwartz)
- by orion.archlinux.org (Postfix) with ESMTPSA id 34F981B335D35A
- for <grub-devel@gnu.org>; Thu, 23 Apr 2020 15:17:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=archlinux.org;
- s=orion; t=1587655064;
- bh=yA4htJe6GJwas9XXHtLq12ctdoZC6ZRYUzUhv3lPnis=;
- h=Subject:To:References:From:Date:In-Reply-To;
- b=X1OePA2xIPxyDI7DmGgudxbMPXxRXX5VfsySoBlN8E2X5hubp+3KDcOXHDTBHB7tq
- WFTq4RqtKygqiioChdRg09/6FlUQO9CaoNs3mp+lI9q2vWO3j6zcALzKor4q8U2vgS
- VxrHmXYHrZs2UcvrEKb/gKRSiu/2doQbZty2UgBwV7i/aCT30Lx3HE3SSiQS1SjLjH
- h0Q5XOx9BKEF9/uLywrrHRAPGOAT0hSJuycMezDQOoxsUob1GmbBxBHTOQE+d8W0z3
- pYB5A4vm5dMO9y8l+XEUWtYTJUP4+gkx7OeJBEycFkiRr8eKAplvxADZd7bMZT8ZHb
- /XJ5t1ViUZlrfIujkfRsc5eT5kzgVI/0xwTgbVKxcQHROIbOcnv/rN3TqHF+dR+VAf
- JjQa8AB+z8Z5s1D+BqMoZZqN1oDYmd3W/vra6gX26OJ+6oWRbB9r/6e/eeLhJL+SY3
- /F2iYDNeVzkKZ6zmU2F0kyaNRw5EgPjW/kwFzM17yimXI6EiO0BverBx9VYgszygvl
- jaokX4IyvMpE/k7f9IRiLHFI9Oq9GCCZDb1qH6uw8jB36tvSyITlIQXEqCbqXsOYlr
- pOpN0B3XHBUTk/j5M/aa/Den8WYROklOfqLf3pc5cMdYBvWB5WernovMprIYUoJsUU
- YS64gV28raRB8ZWau5s6gfKA=
+ (envelope-from <dja@axtens.net>) id 1jRdgk-0008IP-GZ
+ for grub-devel@gnu.org; Thu, 23 Apr 2020 11:22:55 -0400
+Received: from mail-pl1-x631.google.com ([2607:f8b0:4864:20::631]:40302)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jRdgk-0008Gw-26
+ for grub-devel@gnu.org; Thu, 23 Apr 2020 11:22:54 -0400
+Received: by mail-pl1-x631.google.com with SMTP id t16so2473655plo.7
+ for <grub-devel@gnu.org>; Thu, 23 Apr 2020 08:22:53 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
+ h=from:to:subject:in-reply-to:references:date:message-id:mime-version;
+ bh=B4YUoqWZQUb8yQB7ndL/EI47R11v162ORkdsEPijPRw=;
+ b=eLvHOzy32CSfuElYU0lPSq2TkMo/+HcqGSdBLpR26COcQL3QKq3OBBDSqc9L3wrbA/
+ Q/B/9/uw2xlc3brRssmCl15+ZMnMLo7md0cgaqT2Qfll5BWZi4J7R+bO0WX8klfwjlGB
+ PEwRQAfw98EiXpJGN3/C2gJN5B73ot/ciwXD0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:subject:in-reply-to:references:date
+ :message-id:mime-version;
+ bh=B4YUoqWZQUb8yQB7ndL/EI47R11v162ORkdsEPijPRw=;
+ b=bT//1CoblbwZ19r4aKxgQHgw1NZkf5S85e+wMnwKhA4kaNNt/LSBTgjq2uUOyLg/UP
+ D8LNNrzmqxk0ExrPqbIvGth7TAly8Ob7DfC0aUkE2Q9U1ja11MwvP9SSQhOc6OKagvzq
+ 0yuBByJgY2DZQ2aWGf9TZ6xMYr8N5XvscwNu6I4V09k45DyUzXX89JzHqFmAS6oPWqMZ
+ x96go4sXnjKXzzIwfK1tn4d86u8bD/qMchTuwLeVFwvluW81r6VhmXfvqsGF4W4O94h3
+ OW9+R5wbkEtBb0Lr0sDAdZkCr5yRmwNH7smQqAlkoQWdlXlJiEwjqbPvhUoMUHIxNDyu
+ wtVg==
+X-Gm-Message-State: AGi0PuYh1IJv3LfXcrBe6l9GXMlCEuZPAuyb4HGq+TD1sbP26MnINnfx
+ tWh0+EWSo95QerNQcoTZr3rVGJwUbuk=
+X-Google-Smtp-Source: APiQypIKv2WLmIKsqYKjXgjf0Ko6Z5izfB6pzG2FRUC4rv6OnjxEQ5vtx2msixoGT9Doz7a2DoVQCg==
+X-Received: by 2002:a17:90a:ad02:: with SMTP id
+ r2mr1199010pjq.63.1587655371790; 
+ Thu, 23 Apr 2020 08:22:51 -0700 (PDT)
+Received: from localhost
+ (2001-44b8-111e-5c00-7979-720a-9390-aec6.static.ipv6.internode.on.net.
+ [2001:44b8:111e:5c00:7979:720a:9390:aec6])
+ by smtp.gmail.com with ESMTPSA id d126sm628967pfc.81.2020.04.23.08.22.50
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 23 Apr 2020 08:22:51 -0700 (PDT)
+From: Daniel Axtens <dja@axtens.net>
+To: Hans Ulrich Niedermann <hun@n-dimensional.de>, grub-devel@gnu.org
 Subject: Re: How to submit patches and patchsets via grub-devel
-To: grub-devel@gnu.org
-References: <20200423162048.4c7a4b19@n-dimensional.de>
-From: Eli Schwartz <eschwartz@archlinux.org>
-X-Clacks-Overhead: GNU Terry Pratchett
-Message-ID: <f3ad0122-a2b9-cdc4-dd31-56f1c64c4490@archlinux.org>
-Date: Thu, 23 Apr 2020 11:17:40 -0400
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
-MIME-Version: 1.0
 In-Reply-To: <20200423162048.4c7a4b19@n-dimensional.de>
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature";
- boundary="mj6sQWuPYXptUfGSol0a1eyjeXW8zwOlm"
-Received-SPF: pass client-ip=2a01:4f8:160:6087::1;
- envelope-from=eschwartz@archlinux.org; helo=orion.archlinux.org
+References: <20200423162048.4c7a4b19@n-dimensional.de>
+Date: Fri, 24 Apr 2020 01:22:47 +1000
+Message-ID: <87d07yteew.fsf@dja-thinkpad.axtens.net>
+MIME-Version: 1.0
+Content-Type: text/plain
+Received-SPF: pass client-ip=2607:f8b0:4864:20::631;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x631.google.com
 X-detected-operating-system: by eggs.gnu.org: Error: [-] PROGRAM ABORT :
  Malformed IPv6 address (bad octet value).
  Location : parse_addr6(), p0f-client.c:67
-X-Received-From: 2a01:4f8:160:6087::1
+X-Received-From: 2607:f8b0:4864:20::631
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -70,157 +69,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 23 Apr 2020 15:17:57 -0000
+X-List-Received-Date: Thu, 23 Apr 2020 15:22:56 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---mj6sQWuPYXptUfGSol0a1eyjeXW8zwOlm
-Content-Type: multipart/mixed; boundary="k9GsYlQhXOO1gBJUL6If6Xtq9JzhMrf0z"
+Hi Hans,
 
---k9GsYlQhXOO1gBJUL6If6Xtq9JzhMrf0z
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US-large
-Content-Transfer-Encoding: quoted-printable
-
-On 4/23/20 10:20 AM, Hans Ulrich Niedermann wrote:
 > Hello,
->=20
+>
 > as I am continuing to flood this mailing list with patches, I am
 > realizing that I am missing some general rules for how things work on
 > grub-devel. Sorry for the inconvenience caused by that.
->=20
+>
 > Anyway, here are a few questions I am beginning realize I should know
 > the answers to before posting patches to grub-devel:
->=20
+>
 >   * What to put into the cover letter (git send-email --compose)?
->=20
+>
 >   * How to format commit messages?
->=20
+>
 >   * What about those special lines within commit messages?
->=20
+>
 >       * Signed-off-by:
 >       * Reviewed-by:
->=20
+>
 >     Who adds these special lines and when? If Daniel replies to me
->     posting a patch with "Reviewed-by: Daniel", does that mean I should=
-
+>     posting a patch with "Reviewed-by: Daniel", does that mean I should
 >     include that in my next iteration of that patch? Does it mean
 >     Daniel approves of the patch and plans to merge it to master
 >     himself with or without adding the Reviewed-by by himself?
->=20
+>
 >     Are there other special lines I need to be aware of?
 
-https://git.wiki.kernel.org/index.php/CommitMessageConventions#Trailers
+I don't know about grub specifically but these lines are extremely
+common in the linux kernel community, where they're documented at:
+(picking v4.17 as it came up first in the google search results and it's
+still pretty current)
 
-Different projects mean different things, but Signed-off-by is a common
-one:
-https://www.kernel.org/doc/html/latest/process/submitting-patches.html#si=
-gn-your-work-the-developer-s-certificate-of-origin
+https://www.kernel.org/doc/html/v4.17/process/submitting-patches.html
 
-Reviewed-by is another convention originating in the kernel -- it
-indicates Daniel thinks the patch is good, and the person (in this case
-himself) who takes that patch and commits it to the project (or to the
-kernel subsystem for later merging into torvalds/linux.git) will include
-that line when committing -- there's no need to submit a v2/v3/etc patch
-with just this modification to the commit message.
+Specifically:
 
->   * How are reviews done? Is there a formal definition of preconditions=
+https://www.kernel.org/doc/html/v4.17/process/submitting-patches.html#sign-your-work-the-developer-s-certificate-of-origin
 
+https://www.kernel.org/doc/html/v4.17/process/submitting-patches.html#using-reported-by-tested-by-reviewed-by-suggested-by-and-fixes
+
+I generally follow the kernel patch guidelines across any project I
+contribute to where appropriate - obviously in this case there are
+things like the GNU coding style rather than the linux coding style, so
+it's not all applicable! But I think the kernel guidance on patch format
+is extremely good and generally applicable - that might answer your
+first two questions.
+
+>
+>   * How are reviews done? Is there a formal definition of preconditions
 >     which must be satisfied before something is actually committed to
 >     the master branch?
 
-I'm not entirely sure what you're asking, but I'd guess "one or more
-project maintainers will reply to the patch, either approving the patch
-or asking for changes". But of course they're unlikely to approve a
-non-documentation patch without giving it a trial run and seeing it work.=
+Again, just in terms of kernel practice, see
+https://www.kernel.org/doc/html/v4.17/process/submitting-patches.html#using-reported-by-tested-by-reviewed-by-suggested-by-and-fixes
 
-
-Is your question about what type of testing is done?
+Projects (and indeed different subsystems within the kernel) have
+different rules about what's formally required (e.g. is a Reviewed-by
+required, does the maintainer apply a reviewed-by tag or a signed-off-by
+tag) so I won't speak for Daniel K on this.
 
 > I presume a good place to write those down for grub would be
 > docs/grub-dev.texi. I had not intended to touch grub-dev.texi much
 > before 2.06, but apparently this needs to be done first so I can
 > properly do the other things for 2.06. Am I wrong in this presumption
-> and just missing the place where the general rules on how to contribute=
-
+> and just missing the place where the general rules on how to contribute
 > patches are written down?
+>
+> Anyway, when I am finding out what those rules are I can start
+> writing them down without much additional effort, starting with what
+> Daniel replied to me in
+> <20200423100837.jllsb57rjitmd2xl@tomti.i.net-space.pl>.
+>
+> Please add to this list if you notice something missing from it, so I
+> can collect all that, write it up for docs/grub-dev.texi and post a
+> patch updating docs/grub-dev.texi in a week or two.
+>
+> So, here are the "how to submit patches via grub-devel" rules so far:
+>
+>   * If you post more than one patch, create a cover email
+>     (git send-email --compose ...).
 
-I think it's more or less:
+I tend to use git format-patch --cover-letter and then look over
+everything first - but most of my colleagues do it the way you've
+suggested.
+>
+>   * Create a new email thread for a new patchset. Do not attach it
+>     to existing email threads.
+>
+>   * If you need to repost a patchset, repost the whole series of
+>     patches as a new email thread instead of just reposting some
+>     individual patches.
+>
 
-- Some of these rules are passed along by word of mouth due to being de
-  facto rules, and, while preferred, aren't hard requirements.
+My personal opinion is that these are all excellent rules for all
+involved.
 
-- Some of these rules are commonly used in various projects, so people
-  automatically assume everyone knows them, even though they don't. Then
-  when someone asks "but what are the rules, anyway" there's a mad
-  scramble to hunt down a description in someone else's documentation,
-  often from kernel.org
-
-- Often, documentation doesn't get written down because it's obvious
-  to the people who write documentation, and the people who need the
-  docs don't know it. And in the case of procedural rules this is even
-  more egregious, because you don't have code to point at to prove that
-  it isn't documented. Then eventually someone who was unfamiliar with
-  the process says "how about we document this" and everyone else is
-  like "oh uh, yeah, that makes sense, we probably should have done this
-  a long time ago".
-
-It's always nice to find a documentation file such as
-'doc/submitting-patches.asciidoc' (or reStructuredText or texinfo or
-whatever the project uses) documenting the conventions, as well as any
-project-specific guidance. It will also usually tell you the email
-address for the appropriate mailing list. One example can be found here:
-
-https://www.archlinux.org/pacman/submitting-patches.html
-
-source:
-https://git.archlinux.org/pacman.git/tree/doc/submitting-patches.asciidoc=
-
-
-Currently the grub-dev manual talks a lot about the coding style
-(similar in spirit to my HACKING.asciidoc/HACKING.html) and very little
-about how to submit patches. This information is definitely missing and
-I believe a patch to update it would be very appropriate.
-
---=20
-Eli Schwartz
-Arch Linux Bug Wrangler and Trusted User
+Regards,
+Daniel
 
 
---k9GsYlQhXOO1gBJUL6If6Xtq9JzhMrf0z--
-
---mj6sQWuPYXptUfGSol0a1eyjeXW8zwOlm
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCgAdFiEEvSewel70XCra9w4EhIGKaBmvSpsFAl6hsZQACgkQhIGKaBmv
-SptvOg//cF48K0N3V1yBF2PQo2nCxw2ZyAIjw4rkToZmvkQ2nYZl9sF+RTTXOWgm
-j77L3dOfDMjFW/i37iXDYWGKqaChveo7clBU9rgEABc5Ch2FlvMVWxjpw8cm1Hlk
-O9MKKgk9TCC9rHRJqtCQ2n9ASYOKwtHZ1LDrR+EWnMWb+NP79chvTWqnbChajxgC
-IbQpSyum7Ibre41FDBAmCeZ0vB94VqTePjjLPbxvXxEEwsYHZY26N0a9wJ+MBVYA
-YJo5TiNvzXIA5SQPP4jmF2lsVyR5BmBAP5W9MtAp3SqSGMYMmbY7Twl+OXls3UIY
-yM0x10bfH3FY+zVrN1c3sdOMusg0hbQWUu/ckdJXZzT/KHSyDLGcWu6F8Hh1BJso
-SnPD7uI+XZAzDK6Q4IiTmbJRi2e1cp+TXuIBGnw6H5u9KUwjuaqt4FCaKfQn2VqK
-cHEv4kjk9hHaTFwsrJAzVOxRRCHBOhstW0e64U/mwgTe2On9ihG/37ps+XAg9az1
-h7WAtsk+ZBLJ9JpJxbn1kuMfvpp7lZ9Zgs9zW0/dFPvI2YaOgytT9qnHaPRj8SiE
-mBS4nKfVWEOPhH9mshKtXUW8bV+Xyl7zMNjDrzcLKu3otX+S57Ax+QjCC37sIlrW
-UIk6xW6FRmbOpb9d2g4bGH/EHiC0KgP/AeYkz5JFYuwdHvgKpQSJAjMEAQEKAB0W
-IQRgQRMEwJ02YoNA7v/OsWfvtXIr1gUCXqGxlAAKCRDOsWfvtXIr1h+/D/4qrPAi
-y4RIe8ccbzH5K6j9s/DwdCmg84QmIwjbRJdMVhD42nlTLnlJ4kv5fb6A/ATXLLjM
-8DfR5c4MHEctxhk+sBqCb9Y+XVnyiyflPwp0EKle1IgtyQZUL+5huxWFBMua5DmS
-HRlFRJ81xuwGqYCUROI3nQdagX3RDG9n83bGCVi6EF3RNJzleA6YgwUdMpRkdd6+
-TFV3tOYOty396fdwvWO5TA7b5dL9j+PXmu5YJeUgDwhsfRZzTLvr36sX3TanGR0v
-j1sNShNS/v+BAiGaMiPdta6xg3rfHfUCDrXfF7J12j9rt0bkgIVesMMyJkVABmSB
-MPEqqnzRVJIvzZk4sGatl0BlQAu1imJdHYYcCDZsnyYKwfBFWSBHP3dxlS61iQaY
-yO6/E3jh3qQKSs9SFmoL4b+pYJ3PxZ83SRXgsekz2pgfByI8CrZ/KiOuIdONEk1z
-SapS3QgZQqD5kVrzkjd3D0usqCSX+OIlFRbMsZHQbz7ahBODV/Xm8Ejaqhx/HFqB
-SdvzsFC+zQOxusZEtJAf5kYoSh7OABLpFmIhdc4UcJ7hFO87GtL4K0nBo/e5JUeL
-QyX1SKngBH/GPQQnq3+OUjc0if4UcGQPsOx1nzTv9Z1BoMSN21DT+MLrvd2VfMIv
-bFCiDdszuPxsb2x9tARvVBezwSTC9JNjHG9jcg==
-=7zO8
------END PGP SIGNATURE-----
-
---mj6sQWuPYXptUfGSol0a1eyjeXW8zwOlm--
+> Thanks for your help.
+>
+> Uli
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
