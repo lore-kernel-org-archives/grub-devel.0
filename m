@@ -1,37 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jSqHg-0002LI-FN
-	for mharc-grub-devel@gnu.org; Sun, 26 Apr 2020 19:02:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43482)
+	id 1jSqHy-0002Wp-UC
+	for mharc-grub-devel@gnu.org; Sun, 26 Apr 2020 19:02:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43524)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <xypron.glpk@gmx.de>) id 1jSqHe-0002L6-VF
- for grub-devel@gnu.org; Sun, 26 Apr 2020 19:01:59 -0400
+ (envelope-from <xypron.glpk@gmx.de>) id 1jSqHw-0002VO-32
+ for grub-devel@gnu.org; Sun, 26 Apr 2020 19:02:17 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <xypron.glpk@gmx.de>) id 1jSqHd-0002nE-Vw
- for grub-devel@gnu.org; Sun, 26 Apr 2020 19:01:58 -0400
-Received: from mout.gmx.net ([212.227.15.18]:36071)
+ (envelope-from <xypron.glpk@gmx.de>) id 1jSqHv-0002pV-BJ
+ for grub-devel@gnu.org; Sun, 26 Apr 2020 19:02:15 -0400
+Received: from mout.gmx.net ([212.227.15.18]:51781)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1jSqHd-0002mz-9D
- for grub-devel@gnu.org; Sun, 26 Apr 2020 19:01:57 -0400
+ id 1jSqHu-0002pJ-N8
+ for grub-devel@gnu.org; Sun, 26 Apr 2020 19:02:15 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1587942104;
- bh=MoVe+kQLlvYMDBZuD4taqBDZhM2d1bNy4tpObldP0UA=;
+ s=badeba3b8450; t=1587942126;
+ bh=NbtKrOEO334FLyEYlecUghbVw8E+zL64dNpu3RJzqGE=;
  h=X-UI-Sender-Class:Subject:To:Cc:References:From:Date:In-Reply-To;
- b=WHepWyaDP3lNhFmJfvSuocA3cCIBubV780jFk4DQIlNOSJfgmKGtiNfAjZaenbzK/
- +oROAzxVBGTMT1QPxcY7FweihaHfgOq9PSiPUpvsBtdlsrUsWTMEBXZ0brkWL1vGj0
- oIsTZWBKn9n0kz8AIFZRMsLp+wlcFXuK0fT9FF8w=
+ b=B6iyONVW+Kj/DxZJsXNEUdm4hV1UgTok9L3oSh83/CF4rEMcNBXNeEWTM5xfueydk
+ jFaPKG32tWA5Dnl0OtO4oKHCI8YK1ERwgILQNtCF1st84aH1pC+Ia8ypfDKYkVSbkG
+ pZM7r1XNdTK7xVjjy0e5hyZ4mupcGUbQdXq66mjY=
 X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
 Received: from [192.168.123.51] ([84.119.33.226]) by mail.gmx.com (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MYeQr-1jfqpP0H91-00Vedz; Mon, 27
- Apr 2020 01:01:44 +0200
-Subject: Re: [PATCH RFC/RFT 1/3] loader: Move arm64 linux loader to common code
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1McpJg-1itEHk2E5a-00ZzlT; Mon, 27
+ Apr 2020 01:02:06 +0200
+Subject: Re: [PATCH RFC/RFT 2/3] RISC-V: Update image header
 To: Atish Patra <atish.patra@wdc.com>, grub-devel@gnu.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
  David Abdurachmanov <david.abdurachmanov@sifive.com>, leif@nuviainc.com,
  Alexander Graf <agraf@csgraf.de>, Daniel Kiper <dkiper@net-space.pl>,
  Chester Lin <clin@suse.com>
 References: <20200426194007.382925-1-atish.patra@wdc.com>
- <20200426194007.382925-2-atish.patra@wdc.com>
+ <20200426194007.382925-3-atish.patra@wdc.com>
 From: Heinrich Schuchardt <xypron.glpk@gmx.de>
 Autocrypt: addr=xypron.glpk@gmx.de; prefer-encrypt=mutual; keydata=
  mQINBE2g3goBEACaikqtClH8OarLlauqv9d9CPndgghjEmi3vvPZJi4jvgrhmIUKwl7q79wG
@@ -75,38 +75,38 @@ Autocrypt: addr=xypron.glpk@gmx.de; prefer-encrypt=mutual; keydata=
  DDw0aNy1mlCv6KmJBRENfOIZBFUqXCtODPvO5TcduJV/5XuxbTR/33Zj7ez2uZkOEuTs/pPN
  oKMATC28qfg0qM59YjDrrkdXi/+iDe7qCX93XxdIxpA5YM/ZiqgwziJX8ZOKV7UDV+Ph5KwF
  lTPJMPdQZYXDOt5DjG5l5j0cQWqE05QtYR/V6g8un6V2PqOs9WzaT/RB12YFcaeWlusa8Iqs Eg==
-Message-ID: <4ec20579-6113-7264-3dff-6823a0915161@gmx.de>
-Date: Mon, 27 Apr 2020 01:01:42 +0200
+Message-ID: <23e4fed8-b971-5317-2bf0-55ebd3880b82@gmx.de>
+Date: Mon, 27 Apr 2020 01:02:05 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
  Thunderbird/68.7.0
 MIME-Version: 1.0
-In-Reply-To: <20200426194007.382925-2-atish.patra@wdc.com>
+In-Reply-To: <20200426194007.382925-3-atish.patra@wdc.com>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:742vOxRP0BwsrzwLlAZPmGCQjFtJm2sJiuI/9IQXZa9F8Pcd9Zb
- snDYy+fwaaKi7/1hqven08XIV4lha/87PGJTdoFq+B5AS0y9PXSySWwfbd1Zpq8gGXQppOl
- jWTT+7trqm1i8P7h7FP8mJXUcW9C6aoki89p6fsjFxphQm+CbPf7JCb9IWHt5E5c0DoXGyh
- 7mFOLd5M1Xkp9HOYNBbDg==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:CCseqo/nQFc=:lTfpVujY9HNJ/04kkwfvgP
- riHhDYZHJ/+ahfHwkgczFm2BarmhEqxET/3Hfn4XGVo5ymqLDXEaixxWvPiusyZsvPw/1Ere9
- s25cikND9sZsJLg8oW1Y9oamp8zmhnq8mlQsnt5vDousnZ8F1aWWUdvteo5dzTCbBVCJ77d/R
- pg0U+zboOyRWo0qmG0xIZQy7VXyW8z8OdOU5pzZcyanLKrvJ8U0UtwB2LCIuCEZo/nVJC+AKV
- 9arvn1YoUeA5DYXD/jxXrPXb8pwnzACVCsvR5Sfg8kRp4MS9bf+SPFSufli1mLk/u/fZLaBqY
- Mi6L0kaOQ6CXyqe60KFSisCrxOlQCRAIHgsVgyrh94+6M2/tGh1sHS09tTQSPIT7sDtpyqtre
- yNHfJXOC2qbz15Afc7HXmI7jbuzVce0CDz88sDciZ8EjAaJuUXopsZ+d1V+Bh/tcaD6f5LNXu
- FNkPkrtnFiaMl7mtOlHp42EwHzccHDusHvegT4CuHF/4bi5lpNrZgMjgCFC1eyxA2m2av+NA9
- rul9YGbCS73t/gLuVIoicrBU7TV0L3HEO1t2F9+QvHp+KGWDj9XCTK/qVgvJILC8m4AGfkT8I
- dVi9CGXNFNolmtAMNO29JEFl/Ukqnj+cV9YN31VxZeA8bUtzN7h2k12ciGmTZLSFF/cj4hoaL
- quBODKKyA9ORRDtnpLx+upeSY1+WC4Obynzp0mnifbRt+nlY/qLkkwGoazEFJbTox6XuF8BQp
- WoaxBJQ+4ePgdSl+XZ9s0YDGYYNHnvRv/7qeY4Rd8Hs6vCBeP2SWihfjgQX3qp/QPtJTKRHJd
- ZXmsYDuZPf1Qcvew/Yf1G2XUAsMOz8FwOvTlR668hWIhBzkkJ+IIdt7au5e4fLqcPf6kcWm7f
- cXxvwHlNXmBYQEDADzHL5/uebShRUXvL9lwdgNRler0ch/WyO/Smg8cHkjFSyI07iN4HnZgH/
- tuxl6J4kSqj54cqTL3bhqiAqH4iJvsE5inEMDXcW2MKghSiehbgyF2trkAsFoOIDVix6jV+zA
- /3WbdyDATP6eqNJ8h3swc9L3krAF2G6U+vHoMhMEYhvPnkFZ8/1BUTxra3zDS/GCXWbP+w/WZ
- EtB6T+KcqFRWnSSz7ITmzJTJ0wHtPnZSRw/XWLEVI320li4tIzNvbuoGhst9mhzsOMEfwj8nv
- GojpkuzAhEXUunst3WwXm5g3p6gkxfL2y4AH1GWuOeGgK4twrAfPUv3mFmIdt1hFlLcDsjgjh
- 7yxdE6pBxHB1tkhnz
+X-Provags-ID: V03:K1:mRG3KvPHPG91V9BRLQstYbnVA7d3vTJ49xagVeXa4wpQmQrhxT+
+ wgFEXk9EuH0zzFDKvtpFvho+zHQ6qvdhWa9ru3XheKy9Ziid5zoJEewX/m30mi0tqhNdpuY
+ cFnSDterctYr8IYLcSbm0qpPV3wQROEzB9tb2KXcPbAv0ETHIGSXS6E+EFShHZ+7xurwXeQ
+ Wj0U6hhyUoJpk1RVyYxrw==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:BNGupzoCfts=:wb3mYFml9zBXPRHmZVAq73
+ cwy99YO+U4kPjTC6zCKEm+bKB9VaeL3Vg5CRrN/n69RCQg+fh9D52tGBEluK7F6CDOHnMO7kb
+ rWB753LNmumDglh2JUQlIo+EpyMi4dm33PlK7mm/XG/EpF4GtJjxsrSajDhxEkAwYGCb5a/vr
+ WYPdWYdAXXTVsKmgpfDmtJ4AhOjgCfuHFKY7jGi5g9j7gSRsFxJz8Vb9vU7/xeqzTxvzV9iTe
+ cyY6gCpgE+gvYh3creM0BhCYzx0eVdPC/NY9mLcgxStbrlWbqXHMwWg3HwUBqjiWcaQwLNN42
+ Pr15COF1CaBRIbyDte00RssDWAa2OkC2AcJQvG81O6XRzgqFxL0yx9+Ce2C1jkguk/KTJnQbT
+ KuBdJbuIrsP9RoVlFNU0/y9Hv6rcRaqd+sSRE6VwkeEpZYqhJUgt9f8JavoPc7xTR29nNNbH+
+ mj2knQ0bpoqHPXcel/Xq02OEwqh6KFcSBmFuXxe+NjsulCSpiWqhtZoa8TSH2iRV5AEch5Zft
+ i4zqQD/6SAEfmZh3kOeAzhtQuFd4QE3g03v3iB8dufnzJx02Cn6H5mSgPsMm/AG1ToHAzDVC+
+ RYbl0OkEGbwbXDFpu3R2tnCtyTKx6u9Lkf2C9j07OK85gVx/3bInMVd03znuIROmUjPofPG4r
+ B/BzQdMMN1u+yPjWnZzE3NfdoZXV43xdFeewa+zD4AGe/cuhBzwHHr9htSm6hsFJ/D7K4PAX/
+ oINuTQoSMRi4X+MbKES25XMdNVhEsTq39uDcdJXESFfi7NER+XubhjeTlz/XchUsSxe9VtxIJ
+ vuPpbX3cTfm8DSany0r9EjH0n/9dT7zuVl6hPxBJ14u1nbBuwLoTDvzPxR2y8imx2FfL35zOa
+ /gqjQWV3sKvREPVj3RlyB96HkYhJz4r4Kda2Tv/4068K1JQuHph2YnRaRIB0xQT+b3f+WT5qK
+ 8Wys5SLGneOOiK47xZSzMiE4T0m9kLuAWkUvgFoCm1y0rOjxXFfWYeYoLNJJsSfiguIOqAAxn
+ 1IoVTaI62jGhvRpq74zq3dnTSQEqQunD5vV0Rg/h9h6An8oVRLCVH0/A2O9d8LoFcnmtZHARH
+ h8rezj852jgON853p4nYch+19pL33TwM/YsczdNsZQgix4MN9TF6CCrAazKExmxaP8148YTnh
+ KJWqN4c7AAVR6+ZHUeVY/g0tq1mmVAqSLJAmWTHKbmOPHULLnRWCjtCs8OOsK8kamR5PHIqhL
+ Vadc4FQJ+RlzaCqUG
 Received-SPF: pass client-ip=212.227.15.18; envelope-from=xypron.glpk@gmx.de;
  helo=mout.gmx.net
 X-detected-operating-system: by eggs.gnu.org: First seen = 2020/04/26 19:01:54
@@ -123,12 +123,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 26 Apr 2020 23:01:59 -0000
+X-List-Received-Date: Sun, 26 Apr 2020 23:02:17 -0000
 
 On 4/26/20 9:40 PM, Atish Patra wrote:
-> ARM64 linux loader code is written in such a way that it can be reused
-> across different architectures without much change. Move it to common
-> code so that RISC-V doesn't have to define a separate loader.
+> Update the RISC-V Linux kernel image headers as per the current header.
+>
+> Reference:
+> <Linux kernel source>/Documentation/riscv/boot-image-header.rst
 >
 > Signed-off-by: Atish Patra <atish.patra@wdc.com>
 
@@ -138,74 +139,77 @@ patch series booting from U-Boot via GRUB to Debian Bullseye successfully.
 Tested-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
 
 > ---
->  grub-core/Makefile.core.def             | 4 ++--
->  grub-core/loader/{arm64 =3D> efi}/linux.c | 2 +-
->  include/grub/arm/linux.h                | 2 +-
->  include/grub/arm64/linux.h              | 2 +-
->  4 files changed, 5 insertions(+), 5 deletions(-)
->  rename grub-core/loader/{arm64 =3D> efi}/linux.c (99%)
+>  include/grub/riscv32/linux.h | 15 ++++++++-------
+>  include/grub/riscv64/linux.h | 15 ++++++++-------
+>  2 files changed, 16 insertions(+), 14 deletions(-)
 >
-> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-> index 48b82e76322f..57bb70d73764 100644
-> --- a/grub-core/Makefile.core.def
-> +++ b/grub-core/Makefile.core.def
-> @@ -1813,9 +1813,9 @@ module =3D {
->    sparc64_ieee1275 =3D loader/sparc64/ieee1275/linux.c;
->    ia64_efi =3D loader/ia64/efi/linux.c;
->    arm_coreboot =3D loader/arm/linux.c;
-> -  arm_efi =3D loader/arm64/linux.c;
-> +  arm_efi =3D loader/efi/linux.c;
->    arm_uboot =3D loader/arm/linux.c;
-> -  arm64 =3D loader/arm64/linux.c;
-> +  arm64 =3D loader/efi/linux.c;
->    riscv32 =3D loader/riscv/linux.c;
->    riscv64 =3D loader/riscv/linux.c;
->    common =3D loader/linux.c;
-> diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/efi/linux=
-.c
-> similarity index 99%
-> rename from grub-core/loader/arm64/linux.c
-> rename to grub-core/loader/efi/linux.c
-> index ef3e9f9444ca..8c7a4963f023 100644
-> --- a/grub-core/loader/arm64/linux.c
-> +++ b/grub-core/loader/efi/linux.c
-> @@ -51,7 +51,7 @@ static grub_addr_t initrd_end;
->  grub_err_t
->  grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
+> diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
+> index 512b777c8a41..de0dbdcd1be5 100644
+> --- a/include/grub/riscv32/linux.h
+> +++ b/include/grub/riscv32/linux.h
+> @@ -19,20 +19,21 @@
+>  #ifndef GRUB_RISCV32_LINUX_HEADER
+>  #define GRUB_RISCV32_LINUX_HEADER 1
+>
+> -#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
+> +#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x05435352 /* 'RSC\0x5' */
+>
+> -/* From linux/Documentation/riscv/booting.txt */
+> +/* From linux/Documentation/riscv/boot-image-header.rst */
+>  struct linux_riscv_kernel_header
 >  {
-> -  if (lh->magic !=3D GRUB_LINUX_ARMXX_MAGIC_SIGNATURE)
-> +  if (lh->magic !=3D GRUB_LINUX_ARCH_MAGIC_SIGNATURE)
->      return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
->
->    if ((lh->code0 & 0xffff) !=3D GRUB_PE32_MAGIC)
-> diff --git a/include/grub/arm/linux.h b/include/grub/arm/linux.h
-> index 2e98a6689696..c924d15446af 100644
-> --- a/include/grub/arm/linux.h
-> +++ b/include/grub/arm/linux.h
-> @@ -35,7 +35,7 @@ struct linux_arm_kernel_header {
+>    grub_uint32_t code0;		/* Executable code */
+>    grub_uint32_t code1;		/* Executable code */
+> -  grub_uint64_t text_offset;	/* Image load offset */
+> -  grub_uint64_t res0;		/* reserved */
+> -  grub_uint64_t res1;		/* reserved */
+> +  grub_uint64_t text_offset;	/* Image load offset, little endian */
+> +  grub_uint64_t image_size;	/* Effective Image size, little endian */
+> +  grub_uint64_t flags;		/* kernel flags, little endian */
+> +  grub_uint32_t version;	/* Version of this header */
+> +  grub_uint32_t res1;		/* reserved */
+>    grub_uint64_t res2;		/* reserved */
+>    grub_uint64_t res3;		/* reserved */
+> -  grub_uint64_t res4;		/* reserved */
+> -  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
+> +  grub_uint32_t magic;		/* Magic number, little endian, "RSC\x05" */
+>    grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
 >  };
 >
->  #if defined(__arm__)
-> -# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATUR=
-E
-> +# define GRUB_LINUX_ARCH_MAGIC_SIGNATURE GRUB_LINUX_ARM_MAGIC_SIGNATURE
->  # define linux_arch_kernel_header linux_arm_kernel_header
->  #endif
+> diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
+> index 3630c30fbf1a..7c28bc92278e 100644
+> --- a/include/grub/riscv64/linux.h
+> +++ b/include/grub/riscv64/linux.h
+> @@ -19,22 +19,23 @@
+>  #ifndef GRUB_RISCV64_LINUX_HEADER
+>  #define GRUB_RISCV64_LINUX_HEADER 1
 >
-> diff --git a/include/grub/arm64/linux.h b/include/grub/arm64/linux.h
-> index 4269adc6dae5..96aa3bae01ee 100644
-> --- a/include/grub/arm64/linux.h
-> +++ b/include/grub/arm64/linux.h
-> @@ -37,7 +37,7 @@ struct linux_arm64_kernel_header
+> -#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
+> +#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x05435352 /* 'RSC\0x5' */
+>
+>  #define GRUB_EFI_PE_MAGIC	0x5A4D
+>
+> -/* From linux/Documentation/riscv/booting.txt */
+> +/* From linux/Documentation/riscv/boot-image-header.rst */
+>  struct linux_riscv_kernel_header
+>  {
+>    grub_uint32_t code0;		/* Executable code */
+>    grub_uint32_t code1;		/* Executable code */
+> -  grub_uint64_t text_offset;	/* Image load offset */
+> -  grub_uint64_t res0;		/* reserved */
+> -  grub_uint64_t res1;		/* reserved */
+> +  grub_uint64_t text_offset;	/* Image load offset, little endian */
+> +  grub_uint64_t image_size;	/* Effective Image size, little endian */
+> +  grub_uint64_t flags;		/* kernel flags, little endian */
+> +  grub_uint32_t version;	/* Version of this header */
+> +  grub_uint32_t res1;		/* reserved */
+>    grub_uint64_t res2;		/* reserved */
+>    grub_uint64_t res3;		/* reserved */
+> -  grub_uint64_t res4;		/* reserved */
+> -  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
+> +  grub_uint32_t magic;		/* Magic number, little endian, "RSC\x05" */
+>    grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
 >  };
->
->  #if defined(__aarch64__)
-> -# define GRUB_LINUX_ARMXX_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNAT=
-URE
-> +# define GRUB_LINUX_ARCH_MAGIC_SIGNATURE GRUB_LINUX_ARM64_MAGIC_SIGNATU=
-RE
->  # define linux_arch_kernel_header linux_arm64_kernel_header
->  #endif
 >
 >
 
