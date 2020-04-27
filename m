@@ -1,40 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jT1W1-0005G3-Al
-	for mharc-grub-devel@gnu.org; Mon, 27 Apr 2020 07:01:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48516)
+	id 1jT1ob-0007N1-Qk
+	for mharc-grub-devel@gnu.org; Mon, 27 Apr 2020 07:20:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52846)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jT1Vy-0005Ff-PO
- for grub-devel@gnu.org; Mon, 27 Apr 2020 07:01:31 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1jT1oa-0007Mu-6j
+ for grub-devel@gnu.org; Mon, 27 Apr 2020 07:20:44 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <dkiper@net-space.pl>) id 1jT1Vx-0004fN-Qp
- for grub-devel@gnu.org; Mon, 27 Apr 2020 07:01:30 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:38587)
+ (envelope-from <dkiper@net-space.pl>) id 1jT1oY-00051K-SC
+ for grub-devel@gnu.org; Mon, 27 Apr 2020 07:20:43 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:38659)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jT1Vx-000461-Eb
- for grub-devel@gnu.org; Mon, 27 Apr 2020 07:01:29 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:37334 "EHLO
+ id 1jT1oY-0004zH-Fj
+ for grub-devel@gnu.org; Mon, 27 Apr 2020 07:20:42 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:37382 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1950752AbgD0LBK (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 27 Apr 2020 13:01:10 +0200
+ id S999162AbgD0LUj (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 27 Apr 2020 13:20:39 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 27 Apr 2020 13:01:06 +0200
+Date: Mon, 27 Apr 2020 13:20:35 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Ard Biesheuvel <ardb@kernel.org>
-Cc: Atish Patra <atish.patra@wdc.com>, grub-devel@gnu.org,
- David Abdurachmanov <david.abdurachmanov@sifive.com>,
- Leif Lindholm <leif@nuviainc.com>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>,
- Alexander Graf <agraf@csgraf.de>, Chester Lin <clin@suse.com>
-Subject: Re: [PATCH RFC/RFT 0/3] Add grub loader support for RISC-V Linux
-Message-ID: <20200427110106.r2jqkaeheiw3lunl@tomti.i.net-space.pl>
-References: <20200426194007.382925-1-atish.patra@wdc.com>
- <CAMj1kXHbK0FDgGM_krd9evY8AgyuOTuToyiiSj_EfrP3t4Nqtg@mail.gmail.com>
+To: Hans Ulrich Niedermann <hun@n-dimensional.de>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 1/5] gitignore: Group patterns with and without slash
+Message-ID: <20200427112035.6tezpaezkq5w65ta@tomti.i.net-space.pl>
+References: <20200423224351.413371-1-hun@n-dimensional.de>
+ <20200423224351.413371-2-hun@n-dimensional.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAMj1kXHbK0FDgGM_krd9evY8AgyuOTuToyiiSj_EfrP3t4Nqtg@mail.gmail.com>
+In-Reply-To: <20200423224351.413371-2-hun@n-dimensional.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,31 +48,188 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Apr 2020 11:01:31 -0000
+X-List-Received-Date: Mon, 27 Apr 2020 11:20:44 -0000
 
-On Mon, Apr 27, 2020 at 08:15:41AM +0200, Ard Biesheuvel wrote:
-> On Sun, 26 Apr 2020 at 21:40, Atish Patra <atish.patra@wdc.com> wrote:
-> >
-> > This series adds grub loader support for RISC-V Linux. Thanks to the awesome
-> > initial RISC-V support added by Alex, we just needed a loader for RISC-V to
-> > load and execute Linux using UEFI protocol.
-> >
-> > Fortunately, ARM64 Linux loader is written in an architecture agnostic manner
-> > so thatgeneric RISC-V can easily reuse the loader code. Thus, the first patch
-> > just moves the ARM64 code to common code. I have compile tested for
-> > ARM64/ARM32. Even though it doesn't introduce any functional change
-> > for ARM/ARM64, any real testing will be helpful.
+On Fri, Apr 24, 2020 at 12:43:47AM +0200, Hans Ulrich Niedermann wrote:
+> Group the .gitignore patterns into two groups:
 >
-> May I suggest that we not blindly adopt the ARM code here, but
-> instead, use the new initrd loading protocol that removes the need for
-> GRUB to modify or even know about the device tree at all?
+>   * Patterns including a slash, i.e. matching only relative to the
+>     .gitignore file's directory.
 >
-> The resulting code could serve as a legacy-free 'generic' EFI target,
-> that could work on all architectures, including x86, provided that the
-> kernel you are booting is recent enough (and that issue will solve
-> itself over time)
+>   * Pattern not including a slash, i.e. matching files anywhere in
+>     the .gitignore file's directory and all of its subdirectories.
 
-I fully agree with Ard, this is way to go...
+I would reverse order of these sentences to make them in line with the
+order in .gitignore file.
+
+> Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional.de>
+> ---
+>  .gitignore | 81 ++++++++++++++++++++++++++++--------------------------
+>  1 file changed, 42 insertions(+), 39 deletions(-)
+>
+> diff --git a/.gitignore b/.gitignore
+> index 819cd185d..87280ba24 100644
+> --- a/.gitignore
+> +++ b/.gitignore
+> @@ -1,3 +1,4 @@
+> +# Ignore patterns in this directory and all subdirectories
+>  *~
+>  00_header
+>  10_*
+> @@ -30,9 +31,6 @@ config.sub
+>  configure
+>  core_compress_test
+>  DISTLIST
+> -docs/*.info
+> -docs/stamp-vti
+> -docs/version.texi
+>  ehci_test
+>  example_grub_script_test
+>  example_scripted_test
+> @@ -45,25 +43,18 @@ gensymlist.sh
+>  gentrigtables
+>  gentrigtables.exe
+>  gettext_strings_test
+> -/gnulib
+>  grub-bin2h
+> -/grub-bios-setup
+> -/grub-bios-setup.exe
+>  grub_cmd_date
+>  grub_cmd_echo
+>  grub_cmd_regexp
+>  grub_cmd_set_date
+>  grub_cmd_sleep
+> -/grub-editenv
+> -/grub-editenv.exe
+>  grub-emu
+>  grub-emu-lite
+>  grub-emu.exe
+>  grub-emu-lite.exe
+>  grub_emu_init.c
+>  grub_emu_init.h
+> -/grub-file
+> -/grub-file.exe
+>  grub-fstest
+>  grub-fstest.exe
+>  grub_fstest_init.c
+> @@ -72,21 +63,10 @@ grub_func_test
+>  grub-install
+>  grub-install.exe
+>  grub-kbdcomp
+> -/grub-macbless
+> -/grub-macbless.exe
+>  grub-macho2img
+> -/grub-menulst2cfg
+> -/grub-menulst2cfg.exe
+> -/grub-mk*
+>  grub-mount
+> -/grub-ofpathname
+> -/grub-ofpathname.exe
+> -grub-core/build-grub-pe2elf.exe
+> -/grub-probe
+> -/grub-probe.exe
+>  grub_probe_init.c
+>  grub_probe_init.h
+> -/grub-reboot
+>  grub_script_blanklines
+>  grub_script_blockarg
+>  grub_script_break
+> @@ -128,26 +108,20 @@ grub-shell
+>  grub-shell-tester
+>  grub-sparc64-setup
+>  grub-sparc64-setup.exe
+> -/grub-syslinux2cfg
+> -/grub-syslinux2cfg.exe
+>  gzcompress_test
+>  hddboot_test
+>  help_test
+>  *.img
+>  *.image
+>  *.image.exe
+> -include/grub/cpu
+> -include/grub/machine
+>  INSTALL.grub
+>  install-sh
+> -lib/libgcrypt-grub
+>  libgrub_a_init.c
+>  *.log
+>  *.lst
+>  lzocompress_test
+>  *.marker
+>  Makefile
+> -/m4
+>  *.mod
+>  mod-*.c
+>  missing
+> @@ -159,14 +133,6 @@ partmap_test
+>  pata_test
+>  *.pf2
+>  *.pp
+> -po/*.mo
+> -po/grub.pot
+> -po/Makefile.in.in
+> -po/Makevars
+> -po/Makevars.template
+> -po/POTFILES
+> -po/Rules-quot
+> -po/stamp-po
+>  printf_test
+>  priority_queue_unit_test
+>  pseries_test
+> @@ -190,13 +156,53 @@ compile
+>  depcomp
+>  mdate-sh
+>  texinfo.tex
+> -grub-core/lib/libgcrypt-grub
+>  .deps
+>  .deps-util
+>  .deps-core
+>  .dirstamp
+>  Makefile.util.am
+>  contrib
+> +widthspec.bin
+> +widthspec.h
+> +Makefile.utilgcry.def
+> +
+> +# Ignore patterns relative to this .gitignore file's directory
+> +docs/*.info
+> +docs/stamp-vti
+> +docs/version.texi
+
+You are doing more in this patch than you said in the commit message.
+Please do not do that. Just one logical change per patch please. I would
+like to see only currently existing entries prefixed with "/" added here
+by this patch. One of subsequent patches should move relevant entries
+from above and add here with "/" prefix.
+
+> +/gnulib
+> +/grub-bios-setup
+> +/grub-bios-setup.exe
+> +/grub-editenv
+> +/grub-editenv.exe
+> +/grub-file
+> +/grub-file.exe
+> +/grub-macbless
+> +/grub-macbless.exe
+> +/grub-menulst2cfg
+> +/grub-menulst2cfg.exe
+> +/grub-mk*
+> +/grub-ofpathname
+> +/grub-ofpathname.exe
+> +grub-core/build-grub-pe2elf.exe
+
+Ditto...
+
+> +/grub-probe
+> +/grub-probe.exe
+> +/grub-reboot
+> +/grub-syslinux2cfg
+> +/grub-syslinux2cfg.exe
+> +include/grub/cpu
+> +include/grub/machine
+> +lib/libgcrypt-grub
+
+Ditto and below...
 
 Daniel
 
