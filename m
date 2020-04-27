@@ -1,52 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jT2MS-0008L8-OU
-	for mharc-grub-devel@gnu.org; Mon, 27 Apr 2020 07:55:44 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59298)
+	id 1jT2Mu-0000sG-35
+	for mharc-grub-devel@gnu.org; Mon, 27 Apr 2020 07:56:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59562)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <f.suligoi@asem.it>) id 1jT2ML-0008De-L1
- for grub-devel@gnu.org; Mon, 27 Apr 2020 07:55:40 -0400
+ (envelope-from <dkiper@net-space.pl>) id 1jT2Mr-0000kG-HL
+ for grub-devel@gnu.org; Mon, 27 Apr 2020 07:56:10 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <f.suligoi@asem.it>) id 1jT2MH-0006Ms-B8
- for grub-devel@gnu.org; Mon, 27 Apr 2020 07:55:36 -0400
-Received: from smtp.asem.it ([151.1.184.197]:58492)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <f.suligoi@asem.it>) id 1jT2MD-0005iJ-IT
- for grub-devel@gnu.org; Mon, 27 Apr 2020 07:55:33 -0400
-Received: from webmail.asem.it by asem.it (smtp.asem.it)
- (SecurityGateway 6.5.2) with ESMTP id SG000221859.MSG 
- for <grub-devel@gnu.org>; Mon, 27 Apr 2020 13:50:07 +0200S
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=s1024; d=asem.it;
- h=from:to:cc:subject:date:message-id:mime-version:content-type;
- bh=Czwi5nw8Or7nHjrvAqnxOBbqm7B1M4AU3bVKocLLCUY=;
- b=H1aC78BORSdx/fqQOBjO7tNzCjc5t2YPGzix4uOFu8LjT1QdebB6PcU5h9eT5i
- aBLWXeZdPr1lVVZ+jmzHh3z22FzPceu2xevnxtt8CW1eTly2Lkd+1I3L0u2lRf
- O7xgUR+6aHT5G5I7NTDTZ/5n8O+pQscarAsgI/FCtQ9uPM0=
-Received: from ASAS044.asem.intra (172.16.16.44) by ASAS044.asem.intra
- (172.16.16.44) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id 15.1.1261.35; Mon, 27
- Apr 2020 13:50:05 +0200
-Received: from flavio-x.asem.intra (172.16.17.208) by ASAS044.asem.intra
- (172.16.16.44) with Microsoft SMTP Server id 15.1.1261.35 via Frontend
- Transport; Mon, 27 Apr 2020 13:50:05 +0200
-From: Flavio Suligoi <f.suligoi@asem.it>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-CC: Paul Menzel <pmenzel@molgen.mpg.de>, Flavio Suligoi <f.suligoi@asem.it>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v3] version: add a module to get GRUB version
-Date: Mon, 27 Apr 2020 13:50:03 +0200
-Message-ID: <1587988203-13047-1-git-send-email-f.suligoi@asem.it>
-X-Mailer: git-send-email 2.7.4
+ (envelope-from <dkiper@net-space.pl>) id 1jT2Mp-0006iu-KO
+ for grub-devel@gnu.org; Mon, 27 Apr 2020 07:56:09 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:38725)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1jT2Mp-0006fu-6s
+ for grub-devel@gnu.org; Mon, 27 Apr 2020 07:56:07 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:37444 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1950774AbgD0L4A (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 27 Apr 2020 13:56:00 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Mon, 27 Apr 2020 13:55:57 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Eli Schwartz <eschwartz@archlinux.org>
+Cc: grub-devel@gnu.org, dja@axtens.net, eschwartz@archlinux.org
+Subject: Re: How to submit patches and patchsets via grub-devel
+Message-ID: <20200427115557.5h2ejw4tp4utygci@tomti.i.net-space.pl>
+References: <20200423162048.4c7a4b19@n-dimensional.de>
+ <f3ad0122-a2b9-cdc4-dd31-56f1c64c4490@archlinux.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-SGHeloLookup-Result: pass smtp.helo=webmail.asem.it (ip=172.16.16.44)
-X-SGSPF-Result: none (smtp.asem.it)
-X-SGOP-RefID: str=0001.0A09020E.5EA6C6EE.003F, ss=1, re=0.000, recu=0.000,
- reip=0.000, cl=1, cld=1, fgs=0 (_st=1 _vt=0 _iwf=0)
-Received-SPF: pass client-ip=151.1.184.197; envelope-from=f.suligoi@asem.it;
- helo=smtp.asem.it
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/04/27 07:50:08
-X-ACL-Warn: Detected OS   = Windows NT kernel [generic] [fuzzy]
-X-Received-From: 151.1.184.197
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <f3ad0122-a2b9-cdc4-dd31-56f1c64c4490@archlinux.org>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/04/27 07:01:20
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Received-From: 84.10.22.86
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -58,397 +48,120 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 27 Apr 2020 11:55:40 -0000
+X-List-Received-Date: Mon, 27 Apr 2020 11:56:10 -0000
 
-Sometimes, writing a custom grub.cfg configuration file, especially with
-embedded systems, it is indispensable to know the version of the running GRUB.
-This is essential for every automatic sw update procedure.
+Daniel and Eli, thank you for nice explanations. I would like to add
+just a thew things...
 
-The easier way to know the GRUB version is by dedicated environment variables.
-In this way any scripts in grub.cfg file can use it directly.
+On Thu, Apr 23, 2020 at 11:17:40AM -0400, Eli Schwartz wrote:
+> On 4/23/20 10:20 AM, Hans Ulrich Niedermann wrote:
+> > Hello,
+> >
+> > as I am continuing to flood this mailing list with patches, I am
+> > realizing that I am missing some general rules for how things work on
+> > grub-devel. Sorry for the inconvenience caused by that.
+> >
+> > Anyway, here are a few questions I am beginning realize I should know
+> > the answers to before posting patches to grub-devel:
+> >
+> >   * What to put into the cover letter (git send-email --compose)?
+> >
+> >   * How to format commit messages?
+> >
+> >   * What about those special lines within commit messages?
+> >
+> >       * Signed-off-by:
+> >       * Reviewed-by:
+> >
+> >     Who adds these special lines and when? If Daniel replies to me
+> >     posting a patch with "Reviewed-by: Daniel", does that mean I should
+> >     include that in my next iteration of that patch? Does it mean
+> >     Daniel approves of the patch and plans to merge it to master
+> >     himself with or without adding the Reviewed-by by himself?
+> >
+> >     Are there other special lines I need to be aware of?
+>
+> https://git.wiki.kernel.org/index.php/CommitMessageConventions#Trailers
+>
+> Different projects mean different things, but Signed-off-by is a common
+> one:
+> https://www.kernel.org/doc/html/latest/process/submitting-patches.html#sign-your-work-the-developer-s-certificate-of-origin
+>
+> Reviewed-by is another convention originating in the kernel -- it
+> indicates Daniel thinks the patch is good, and the person (in this case
+> himself) who takes that patch and commits it to the project (or to the
+> kernel subsystem for later merging into torvalds/linux.git) will include
+> that line when committing -- there's no need to submit a v2/v3/etc patch
+> with just this modification to the commit message.
 
-The classic GRUB version "major.minor" is now extended adding two additional
-items, called "git" and "oem", creating the following composed version string:
+Exactly! I would just add that I usually do not commit the patches
+immediately. I do it to leave some time for others to take a look and
+chime in if they find any issue. I usually commit a bunch of patches
+once per week. I try to not delay patches which fix grave bugs.
 
-                      major.minor[.git][-oem]
+> >   * How are reviews done? Is there a formal definition of preconditions
+> >     which must be satisfied before something is actually committed to
+> >     the master branch?
+>
+> I'm not entirely sure what you're asking, but I'd guess "one or more
+> project maintainers will reply to the patch, either approving the patch
+> or asking for changes". But of course they're unlikely to approve a
 
-  - major : the major version (mandatory and automatically added)
-  - minor : the minor version (mandatory and automatically added)
-  - git   : the GIT SHA-1 hash of the current commit in the GRUB repository
-            (optional)
-  - oem   : a custom number/string (max 256 chars) for special uses
+Everybody who feels that a given area is in his/her expertise can
+review/test patches. However, final word belongs to the maintainers,
+in this case me, Vladimir and Alex.
 
-For example a full version string could be: 2.05.c543d67-1.0.0
+> non-documentation patch without giving it a trial run and seeing it work.
 
-The above version items are readable by some dedicated environment variables:
+I reject all patches witch breaks anything in the GRUB. Usually I tell
+what is broken...
 
-  - grub_ver            : the full version (always set)
-  - grub_ver_major      : the major version (always set)
-  - grub_ver_minor      : the minor version (always set)
-  - grub_ver_git_commit : the SHA-1 hash of the current GIT commit (optional)
-  - grub_ver_oem        : the custom OEM number/string (optional)
+> Is your question about what type of testing is done?
+>
+> > I presume a good place to write those down for grub would be
+> > docs/grub-dev.texi. I had not intended to touch grub-dev.texi much
+> > before 2.06, but apparently this needs to be done first so I can
+> > properly do the other things for 2.06. Am I wrong in this presumption
+> > and just missing the place where the general rules on how to contribute
+> > patches are written down?
+>
+> I think it's more or less:
+>
+> - Some of these rules are passed along by word of mouth due to being de
+>   facto rules, and, while preferred, aren't hard requirements.
+>
+> - Some of these rules are commonly used in various projects, so people
+>   automatically assume everyone knows them, even though they don't. Then
+>   when someone asks "but what are the rules, anyway" there's a mad
+>   scramble to hunt down a description in someone else's documentation,
+>   often from kernel.org
+>
+> - Often, documentation doesn't get written down because it's obvious
+>   to the people who write documentation, and the people who need the
+>   docs don't know it. And in the case of procedural rules this is even
+>   more egregious, because you don't have code to point at to prove that
+>   it isn't documented. Then eventually someone who was unfamiliar with
+>   the process says "how about we document this" and everyone else is
+>   like "oh uh, yeah, that makes sense, we probably should have done this
+>   a long time ago".
+>
+> It's always nice to find a documentation file such as
+> 'doc/submitting-patches.asciidoc' (or reStructuredText or texinfo or
+> whatever the project uses) documenting the conventions, as well as any
+> project-specific guidance. It will also usually tell you the email
+> address for the appropriate mailing list. One example can be found here:
+>
+> https://www.archlinux.org/pacman/submitting-patches.html
+>
+> source:
+> https://git.archlinux.org/pacman.git/tree/doc/submitting-patches.asciidoc
+>
+> Currently the grub-dev manual talks a lot about the coding style
+> (similar in spirit to my HACKING.asciidoc/HACKING.html) and very little
+> about how to submit patches. This information is definitely missing and
+> I believe a patch to update it would be very appropriate.
 
-The four version items are managed using the new file "VERSION".
-In this file it is possible:
+Yeah, sadly that is missing. We have to improve that thing for sure.
 
-- change the value of each of the four version items
-- comment/uncomment the two new items "git" and "oem"
-
-Note: the two new items ("git" and "oem") can be enabled/disabled independently.
-
-Signed-off-by: Flavio Suligoi <f.suligoi@asem.it>
-Reviewed-by: Paul Menzel <pmenzel@molgen.mpg.de>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
----
-
-Changes in v3: patch fully revisited:
-               - remove "version" command
-               - add environment variables for version(s)
-               - add "VERSION" file for fersion number/string management
-Changes in v2: cosmetic changes
-Changes in v1: cosmetic changes
-
- VERSION                 | 61 +++++++++++++++++++++++++++++++++++++++++++++
- config.h.in             |  9 +++++++
- configure.ac            | 29 +++++++++++++++++++++-
- docs/grub-dev.texi      | 49 ++++++++++++++++++++++++++++++++++++
- docs/grub.texi          | 66 +++++++++++++++++++++++++++++++++++++++++++++++++
- grub-core/normal/main.c | 30 ++++++++++++++++++++++
- 6 files changed, 243 insertions(+), 1 deletion(-)
- create mode 100644 VERSION
-
-diff --git a/VERSION b/VERSION
-new file mode 100644
-index 0000000..30a2a9f
---- /dev/null
-+++ b/VERSION
-@@ -0,0 +1,61 @@
-+# VERSION - GRUB Version
-+#
-+# GRUB  --  GRand Unified Bootloader
-+#
-+# Copyright (C) 2020 Free Software Foundation, Inc.
-+#
-+# Copying and distribution of this file, with or without modification,
-+# are permitted in any medium without royalty provided the copyright
-+# notice and this notice are preserved.  This file is offered as-is,
-+# without warranty of any kind.
-+#
-+#
-+# This file contains the GRUB version, composed of four elements:
-+#
-+#   MAJOR.MINOR.GIT_COMMIT.OEM
-+#
-+# - MAJOR is the version major number (mandatory and automatically added)
-+# - MINOR is the version minor number (mandatory and automatically added)
-+# - GIT_COMMIT is the hash of the current git commit (optional)
-+# - OEM is the custom OEM version (optional)
-+#
-+#
-+# How to use the two optional version elements (GIT_COMMIT and OEM)
-+#
-+# The standard version is always automatically added with "./configure".
-+#
-+# The GIT_COMMIT version number can be added simply uncommenting
-+# the macro "GIT_COMMIT_ENABLE" in this file, i.e.:
-+#
-+#                              MAJOR 2
-+#                              MINOR 05
-+#                              GIT_COMMIT_ENABLE
-+#                              # OEM 1.0.0
-+#
-+# The OEM version number/string (256 chars max) can be added uncommenting
-+# the macro "OEM", followed by the OEM string/number custom version, i.e:
-+#
-+#                              MAJOR 2
-+#                              MINOR 05
-+#                              # GIT_COMMIT_ENABLE
-+#                              OEM 1.0.0
-+#
-+#
-+#
-+# NOTE: the GIT_COMMIT version and the OEM version are indipendent and can be
-+#       also enabled simultaneously.
-+#
-+# IMPORTANT: don't insert spaces inside any version number/string.
-+# IMPORTANT: run again the commands:
-+#
-+#              ./bootstrap
-+#              ./configure
-+#              ./autogen.sh
-+#
-+#            after changing also only one of the version elements.
-+#
-+
-+MAJOR 2
-+MINOR 05
-+# GIT_COMMIT_ENABLE
-+# OEM 1.0.0
-diff --git a/config.h.in b/config.h.in
-index 9e8f991..15c1947 100644
---- a/config.h.in
-+++ b/config.h.in
-@@ -52,6 +52,15 @@
- #define PACKAGE_STRING "@PACKAGE_STRING@"
- /* Define to the version of this package. */
- #define PACKAGE_VERSION "@PACKAGE_VERSION@"
-+/* Define the major version of this package. */
-+#define PACKAGE_VERSION_MAJOR "@PACKAGE_VERSION_MAJOR@"
-+/* Define the minor version of this package. */
-+#define PACKAGE_VERSION_MINOR "@PACKAGE_VERSION_MINOR@"
-+/* Define the GIT version of this package. */
-+#define PACKAGE_VERSION_GIT_COMMIT "@PACKAGE_VERSION_GIT_COMMIT@"
-+/* Define the custom OEM version of this package. */
-+#define PACKAGE_VERSION_OEM "@PACKAGE_VERSION_OEM@"
-+
- /* Define to the full name of this package. */
- #define PACKAGE_NAME "@PACKAGE_NAME@"
- /* Define to the address where bug reports for this package should be sent. */
-diff --git a/configure.ac b/configure.ac
-index 88c0adb..3bb85b5 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -31,7 +31,34 @@ dnl (such as BUILD_CC, BUILD_CFLAGS, etc.) for the build type and variables
- dnl with the prefix "TARGET_" (such as TARGET_CC, TARGET_CFLAGS, etc.) are
- dnl used for the target type. See INSTALL for full list of variables.
- 
--AC_INIT([GRUB],[2.05],[bug-grub@gnu.org])
-+# Create default version string as: major.minor (see VERSION file)
-+m4_define([version_major],
-+  m4_esyscmd([grep -o '^[^#]*' VERSION | grep MAJOR | tr -s [:space:] | cut -d ' ' -f2 | tr -d '\n']))
-+m4_define([version_minor],
-+  m4_esyscmd([grep -o '^[^#]*' VERSION | grep MINOR | tr -s [:space:] | cut -d ' ' -f2 | tr -d '\n']))
-+m4_define([version_full], [version_major.version_minor])
-+
-+# Add GIT version, if required (see VERSION file)
-+m4_define([version_git_commit_enable],
-+  m4_esyscmd([grep -o '^[^#]*' VERSION | grep GIT_COMMIT_ENABLE | tr -d '\n']))
-+m4_define([version_git_commit_hash], m4_esyscmd([git log -n1 --format=format:"%h"]))
-+m4_ifnblank(version_git_commit_enable,
-+  [m4_append([version_full], [version_git_commit_hash], [.])], )
-+
-+# Add custom OEM version, if required (see VERSION file)
-+m4_define([version_oem],
-+  m4_esyscmd([grep -o '^[^#]*' VERSION | grep OEM | tr -s [:space:] | cut -d ' ' -f2 | tr -d '\n']))
-+m4_ifnblank(version_oem,
-+  [m4_append([version_full], [version_oem], [-])], )
-+
-+AC_INIT([GRUB],[version_full],[bug-grub@gnu.org])
-+
-+# Set shell variables for single versions (major, minor, GIT commit, OEM)
-+AC_SUBST([PACKAGE_VERSION_MAJOR], ["version_major"])
-+AC_SUBST([PACKAGE_VERSION_MINOR], ["version_minor"])
-+AS_IF([test "version_git_commit_enable" = "GIT_COMMIT_ENABLE"],
-+  [AC_SUBST([PACKAGE_VERSION_GIT_COMMIT], ["version_git_commit_hash"])], [])
-+AC_SUBST([PACKAGE_VERSION_OEM], ["version_oem"])
- 
- AC_CONFIG_AUX_DIR([build-aux])
- 
-diff --git a/docs/grub-dev.texi b/docs/grub-dev.texi
-index 24d17b8..9b6e0d2 100644
---- a/docs/grub-dev.texi
-+++ b/docs/grub-dev.texi
-@@ -355,6 +355,7 @@ anymore.
- * Getting started::
- * Typical Developer Experience::
- * When you are approved for write access to project's files::
-+* Version::
- @end menu
- 
- @node Getting started
-@@ -482,6 +483,54 @@ If your intention is to just get started, please do not submit a inclusion
- request. Instead, please subscribe to the mailing list, and communicate first
- (e.g. sending a patch, asking a question, commenting on another message...).
- 
-+@node Version
-+@section Version
-+
-+The version of the GRUB source, in its complete form, is composed of four
-+parameters:
-+@itemize @bullet
-+@item
-+@samp{major}: the major version number (mandatory and automatically added)
-+@item
-+@samp{minor}: the minor version number (mandatory and automatically added)
-+@item
-+@samp{git}: the GIT current commit SHA-1 hash number (optional)
-+@item
-+@samp{oem}: the OEM custom number/string (optional)
-+@end itemize
-+
-+The above four parameters are assembled as:
-+
-+@samp{major.minor[.git][-oem]}
-+
-+This version is exposed in the main menu and also as the following single
-+environment variables (see the main GRUB user manual for details):
-+@itemize @bullet
-+@item
-+@samp{grub_ver}: the full complete GRUB version
-+@item
-+@samp{grub_ver_major}: the major version number (mandatory and automatically added)
-+@item
-+@samp{grub_ver_minor}: the minor version number (mandatory and automatically added)
-+@item
-+@samp{grub_ver_git_commit}: the GIT current commit SHA-1 hash number (optional)
-+@item
-+@samp{grub_ver_oem}: the OEM custom number/string (optional)
-+@end itemize
-+
-+To enable the two optional version items (@samp{git} and @samp{oem}), see the
-+file @file{VERSION} in the GRUB source code.
-+
-+In most cases, the default version configuration @samp{major.minor} is
-+sufficient.
-+The other two optional versions, expecially the @samp{oem}, can be useful
-+expecially in embedded systems, where GRUB can be heavily customized and an
-+automatic update tool is used (i.e. same OTA update systems. etc.). In these
-+cases, for example, the main version (@samp{major.minor} remains unchanged, but
-+the @samp{oem} version can evolve in the time (bugfixex, new features added,
-+...). Reading the @samp{oem} version, the automatic update tool can decide if
-+the GRUB binary updating is necessary.
-+
- @node Updating External Code
- @chapter Updating external code
- 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index d6408d2..e95cbba 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3214,6 +3214,12 @@ These variables have special meaning to GRUB.
- * gfxterm_font::
- * grub_cpu::
- * grub_platform::
-+* grub_ver::
-+* grub_ver_major::
-+* grub_ver_minor::
-+* grub_ver_git_commit::
-+* grub_ver_oem::
-+* grub_git
- * icondir::
- * lang::
- * locale_dir::
-@@ -3493,6 +3499,66 @@ In normal mode (@pxref{normal}), GRUB sets the @samp{grub_platform} variable
- to the platform for which GRUB was built (e.g. @samp{pc} or @samp{efi}).
- 
- 
-+@node grub_ver
-+@subsection grub_ver
-+
-+In normal mode (@pxref{normal}), GRUB sets the @samp{grub_ver} variable to the
-+current GRUB version (i.e. @value{VERSION}).
-+
-+In its complete form, the @samp{grub_ver} variable is composed of four
-+parameters:
-+@itemize @bullet
-+@item
-+@samp{major}: the major version number (mandatory and automatically added;
-+@pxref{grub_ver_major})
-+@item
-+@samp{minor}: the minor version number (mandatory and automatically added;
-+@pxref{grub_ver_minor})
-+@item
-+@samp{git}: the GIT current commit hash number (optional,
-+@pxref{grub_ver_git_commit})
-+@item
-+@samp{oem}: the OEM custom number/string (optional, @pxref{grub_ver_oem})
-+@end itemize
-+
-+The above four parameters are assembled as:
-+
-+@samp{major.minor[.git][-oem]}
-+
-+To enable the two optional version items (@samp{git} and @samp{oem}), see the
-+file @file{VERSION} in the GRUB source code.
-+
-+@node grub_ver_major
-+@subsection grub_ver_major
-+
-+In normal mode (@pxref{normal}), GRUB sets the @samp{grub_ver_major} variable to
-+the current GRUB major version (@pxref{grub_ver}).
-+
-+@node grub_ver_minor
-+@subsection grub_ver_minor
-+
-+In normal mode (@pxref{normal}), GRUB sets the @samp{grub_ver_minor} variable to
-+the current GRUB minor version (@pxref{grub_ver}).
-+
-+@node grub_ver_git_commit
-+@subsection grub_ver_git_commit
-+
-+In normal mode (@pxref{normal}), GRUB can sets the @samp{grub_ver_git_commit}
-+variable to the current GRUB commit (@pxref{grub_ver}). In other words, this version is
-+simply the GIT SHA-1 hash (in short form), of the current commit of the GRUB GIT
-+repository.
-+To enable @samp{grub_ver_git_commit}, see the file @file{VERSION} in the GRUB
-+source code.
-+
-+@node grub_ver_oem
-+@subsection grub_ver_oem
-+
-+In normal mode (@pxref{normal}), GRUB can sets the @samp{grub_ver_oem} variable
-+to a custom number/string (256 chars max) decided by the OEM who has customized
-+the GRUB source code (@pxref{grub_ver}).
-+To enable @samp{grub_ver_oem}, see the file @file{VERSION} in the GRUB
-+source code.
-+
- @node icondir
- @subsection icondir
- 
-diff --git a/grub-core/normal/main.c b/grub-core/normal/main.c
-index c4ebe9e..df5f6db 100644
---- a/grub-core/normal/main.c
-+++ b/grub-core/normal/main.c
-@@ -512,6 +512,7 @@ static const char *features[] = {
- GRUB_MOD_INIT(normal)
- {
-   unsigned i;
-+  char tmp_str[256];
- 
-   grub_boot_time ("Preparing normal module");
- 
-@@ -563,11 +564,40 @@ GRUB_MOD_INIT(normal)
-       grub_env_set (features[i], "y");
-       grub_env_export (features[i]);
-     }
-+
-+  /* Set env vars for cpu and platform names */
-   grub_env_set ("grub_cpu", GRUB_TARGET_CPU);
-   grub_env_export ("grub_cpu");
-   grub_env_set ("grub_platform", GRUB_PLATFORM);
-   grub_env_export ("grub_platform");
- 
-+  /* Set env var for complete version */
-+  grub_env_set ("grub_ver", PACKAGE_VERSION);
-+
-+  /* Set env vars for major and minor versions (see VERSION file) */
-+  grub_env_set ("grub_ver_major", PACKAGE_VERSION_MAJOR);
-+  grub_env_export ("grub_ver_major");
-+  grub_env_set ("grub_ver_minor", PACKAGE_VERSION_MINOR);
-+  grub_env_export ("grub_ver_minor");
-+
-+  /* Set env var for version about git commit hash (see VERSION file) */
-+  grub_memset (tmp_str, 0, sizeof(tmp_str));
-+  grub_strcpy (tmp_str, PACKAGE_VERSION_GIT_COMMIT);
-+  if (grub_strlen (tmp_str) != 0)
-+    {
-+      grub_env_set ("grub_ver_git_commit", PACKAGE_VERSION_GIT_COMMIT);
-+      grub_env_export ("grub_ver_git_commit");
-+    }
-+
-+  /* Set env var for OEM version */
-+  grub_memset (tmp_str, 0, sizeof(tmp_str));
-+  grub_strcpy (tmp_str, PACKAGE_VERSION_OEM);
-+  if (grub_strlen (tmp_str) != 0)
-+    {
-+      grub_env_set ("grub_ver_oem", PACKAGE_VERSION_OEM);
-+      grub_env_export ("grub_ver_oem");
-+    }
-+
-   grub_boot_time ("Normal module prepared");
- }
- 
--- 
-2.7.4
-
+Daniel
 
