@@ -1,97 +1,82 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jTkXy-0001Yw-2a
-	for mharc-grub-devel@gnu.org; Wed, 29 Apr 2020 07:06:34 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45118)
+	id 1jTkq9-0002Bk-IH
+	for mharc-grub-devel@gnu.org; Wed, 29 Apr 2020 07:25:21 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47846)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <MChang@suse.com>) id 1jTkXv-0001T0-C2
- for grub-devel@gnu.org; Wed, 29 Apr 2020 07:06:31 -0400
+ (envelope-from <leif@nuviainc.com>) id 1jTkpe-0001nR-GQ
+ for grub-devel@gnu.org; Wed, 29 Apr 2020 07:25:19 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <MChang@suse.com>) id 1jTkXt-00026T-NY
- for grub-devel@gnu.org; Wed, 29 Apr 2020 07:06:30 -0400
-Received: from m4a0073g.houston.softwaregrp.com ([15.124.2.131]:35834)
- by eggs.gnu.org with esmtps (TLS1.2:DHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <MChang@suse.com>) id 1jTkXt-00021l-4U
- for grub-devel@gnu.org; Wed, 29 Apr 2020 07:06:29 -0400
-Received: FROM m4a0073g.houston.softwaregrp.com (15.120.17.147) BY
- m4a0073g.houston.softwaregrp.com WITH ESMTP FOR grub-devel@gnu.org;
- Wed, 29 Apr 2020 11:04:18 +0000
-Received: from M9W0068.microfocus.com (2002:f79:bf::f79:bf) by
- M4W0335.microfocus.com (2002:f78:1193::f78:1193) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10; Wed, 29 Apr 2020 11:02:28 +0000
-Received: from NAM12-BN8-obe.outbound.protection.outlook.com (15.124.72.13) by
- M9W0068.microfocus.com (15.121.0.191) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256_P256) id
- 15.1.1591.10 via Frontend Transport; Wed, 29 Apr 2020 11:02:28 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=Xhjp6TtS7ymqDjZY3OVIU2fAdJBxfqY/q4pvHFK+ZXMaQiZMIHyQOVb3TkHe+vY1SCzfKLyuAEmIapCmYwc4E76bxn4fehPeItobiENWU0I1Oo8xapsi/UoFO37TW0P9ZYdpq6IB/ByzY3WENxNU0L4gLfv3FR5S3wgJXENE2LhZRosBWYqkYwCEDkY/8GYnl+XR4q91y3lrm/45Ie9grpywykI48rNoOLLf2lxtTo6U511HnA4W7TedUo5enZnSU1GgVS3dj1ndQt4V5DzkICNfIghhZPXY1jwlCuDIW14FRYDA/ZNY6Ypub4lqqX/F6KEj/2GYG7hX8HjFwDLXhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0/KjeqvOQv4LDYVhJmrTYadc9QNy5xEhZ+wkURFjSVQ=;
- b=bnKD/3F48pyZ43EpfjtBby08hAcFOr6/FkEwKojfy74tp8/IF1GxGIS4r56PEV3Ue4s/L/QzspL4e9wxPI4fx+I/aLjaP8drGs6QaMoQ40+Oq5gAjfl0gbY+1WrVK2da3KAKQp19LjgdhN49gqj3nC/hSb23Ej/5lPewg7pELqSboUMwWfOwVLH+Qmv25dK/BkruxvKnc3DMLVWeD6fSMLA7JS7wWYnuKh7Myv3khLvBuTC+OyU8tZZ1upK0RzeITacflBpeAEQXuNnHRqgBvIUS7P+zMJQ1GNv5P1tO3aAFH1UDP6tzpBogB0rhspwlZhGAK6frq6ekcsKeDsMiPg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Authentication-Results: gnu.org; dkim=none (message not signed)
- header.d=none;gnu.org; dmarc=none action=none header.from=suse.com;
-Received: from CH2PR18MB3142.namprd18.prod.outlook.com (2603:10b6:610:24::12)
- by CH2PR18MB3095.namprd18.prod.outlook.com (2603:10b6:610:2e::13)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.2937.22; Wed, 29 Apr
- 2020 11:02:27 +0000
-Received: from CH2PR18MB3142.namprd18.prod.outlook.com
- ([fe80::7166:12c3:1972:ea43]) by CH2PR18MB3142.namprd18.prod.outlook.com
- ([fe80::7166:12c3:1972:ea43%7]) with mapi id 15.20.2937.020; Wed, 29 Apr 2020
- 11:02:27 +0000
-Date: Wed, 29 Apr 2020 19:02:16 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: Feature request: Boot default subvolume in BTRFS
-Message-ID: <20200429110216.GA10228@mercury>
-References: <1518beea-7f51-fa2c-0da9-9e58c31724d5@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Disposition: inline
-In-Reply-To: <1518beea-7f51-fa2c-0da9-9e58c31724d5@gmail.com>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-ClientProxiedBy: LO2P265CA0220.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:b::16) To CH2PR18MB3142.namprd18.prod.outlook.com
- (2603:10b6:610:24::12)
+ (envelope-from <leif@nuviainc.com>) id 1jTknR-0008U2-TO
+ for grub-devel@gnu.org; Wed, 29 Apr 2020 07:24:50 -0400
+Received: from mail-wm1-x341.google.com ([2a00:1450:4864:20::341]:55474)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <leif@nuviainc.com>) id 1jTknR-0008TS-9m
+ for grub-devel@gnu.org; Wed, 29 Apr 2020 07:22:33 -0400
+Received: by mail-wm1-x341.google.com with SMTP id e26so1590273wmk.5
+ for <grub-devel@gnu.org>; Wed, 29 Apr 2020 04:22:32 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=nuviainc-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:references:mime-version
+ :content-disposition:in-reply-to:user-agent;
+ bh=u7+tMqa/IkgCRFjydwXRRpR/dLB8/LE9xm+VGD0a7co=;
+ b=PCj0uPPHnncRzYS0CAVoSygrHTSnJNHt7EvosFVItPTnloePN5N7XhmZ7xRsWCio4i
+ YmnGUP3ZtCCILrlu0nIVFyQ5EngVgMzte5JbUiJpk7Vac57WVdMH4Hd5DR5xnIf9JOBO
+ KX8s1VFVlc/zMqi9nKmAXYXYhwBylKd94hU62jaJmBZLpMiTijBTgpERGZFMavKwKS1V
+ eTnQ1StGKe4o26lrBoj89IFgRb4FG7yOyqvlqZgI52PMMJfRGG79RxBbI5CDe2JQ27RP
+ ob7cw0xZq7lxoXZKLiHJ3qKpChAs7X86tkfN2Z/wzmO72dvRitx4speGjPssrc1Bxc8l
+ Spaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+ :mime-version:content-disposition:in-reply-to:user-agent;
+ bh=u7+tMqa/IkgCRFjydwXRRpR/dLB8/LE9xm+VGD0a7co=;
+ b=FHSK2tSUE8f/+YQerMkRgvEUi52LWDX6NOB/OkmL1akFgN87knhD2Wjy9OsboOa0U5
+ c98z/AjV01JpXHvm71SDXocMJaHYysDtywbz9SgivE3a1nkxNxv9/Hn8Quac83JGp4a2
+ sMkNTPM4jhMcoFAxTLi42jsqWZHYjZASWyOkjGliNW89/BwC7p2T1Q3ipqVJuZujoIkU
+ BqU20Vht/HFZ5x4sIz9oVnGWSV5zM13yXA34aRRySYMHSJRaGL3EnQwaps3lMB+oJNxb
+ BRTLm4isKdfy+UuwTs4f/4EXWYJiF9WSV7XjbY9RZ/R2s55Ws/+r2lvoMAjHHC2JlV8W
+ 0dcw==
+X-Gm-Message-State: AGi0PubJ8czwUqZWeR0B1etGJyqL5D6TApIAvyYBv3JrfC+ecx+v801h
+ OjQbF38L03zEuMW20j2+3aMUwg==
+X-Google-Smtp-Source: APiQypIFtP59ab3pw4L1Z2AmdW6PmPw94xHwIV8DrIRtsW7L3kvX6tHFWP8zqax7ESTqnUN05vuusA==
+X-Received: by 2002:a1c:5403:: with SMTP id i3mr2947299wmb.10.1588159351093;
+ Wed, 29 Apr 2020 04:22:31 -0700 (PDT)
+Received: from vanye ([2001:470:1f09:12f0:b26e:bfff:fea9:f1b8])
+ by smtp.gmail.com with ESMTPSA id m8sm31126301wrx.54.2020.04.29.04.22.30
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 29 Apr 2020 04:22:30 -0700 (PDT)
+Date: Wed, 29 Apr 2020 12:22:28 +0100
+From: Leif Lindholm <leif@nuviainc.com>
+To: Atish Patra <atishp@atishpatra.org>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Heinrich Schuchardt <xypron.glpk@gmx.de>,
+ Daniel Kiper <dkiper@net-space.pl>, Atish Patra <atish.patra@wdc.com>,
+ David Abdurachmanov <david.abdurachmanov@sifive.com>,
+ Alexander Graf <agraf@csgraf.de>, Chester Lin <clin@suse.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Subject: Re: [PATCH RFC/RFT 0/3] Add grub loader support for RISC-V Linux
+Message-ID: <20200429112228.GG21486@vanye>
+References: <20200427110106.r2jqkaeheiw3lunl@tomti.i.net-space.pl>
+ <68c6f6a8-6c13-f2f4-f2ca-287c3f5330f4@gmx.de>
+ <CAMj1kXE7wyMb4nENAKxCqx+J7rZ9QdtB-Kv1qsvmayLn7z6B+g@mail.gmail.com>
+ <0C4E5FD2-6DE1-4A42-84E1-2202F62E04A5@gmx.de>
+ <CAMj1kXFF268icK-+5YeTFSZk+UfRZgYL3N-oB5ckZ4O_ErRsmg@mail.gmail.com>
+ <CAMj1kXGrpYG2jZCz8VFYnNz9SsjRZMV5aym=oKs5Hwek9oE7vQ@mail.gmail.com>
+ <28180641-DF47-48A2-A675-1351B83FA073@gmx.de>
+ <4A85F54A-DF7D-4178-9407-4A97E7529A9E@gmx.de>
+ <CAMj1kXEvZpdiN_dtt4saC9_USB_NaFA=3FG7E1zxq9q4tvXEpQ@mail.gmail.com>
+ <CAOnJCUKY8sfa5ph9qS42v1zuX4a1jYx3PHB7RbuNnL8XARmGrg@mail.gmail.com>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from mercury (2001:b400:e209:3320:a736:2e12:7da6:3e33) by
- LO2P265CA0220.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:b::16) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.2958.20 via Frontend Transport; Wed, 29 Apr 2020 11:02:25 +0000
-X-Originating-IP: [2001:b400:e209:3320:a736:2e12:7da6:3e33]
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: e5fc334e-b008-4b7c-4c22-08d7ec2ccda8
-X-MS-TrafficTypeDiagnostic: CH2PR18MB3095:
-X-Microsoft-Antispam-PRVS: <CH2PR18MB3095999BFF8938F7EDACF010ABAD0@CH2PR18MB3095.namprd18.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:9508;
-X-Forefront-PRVS: 03883BD916
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:CH2PR18MB3142.namprd18.prod.outlook.com; PTR:; CAT:NONE;
- SFTY:;
- SFS:(4636009)(396003)(376002)(346002)(39860400002)(366004)(136003)(86362001)(8676002)(6916009)(33716001)(5660300002)(8936002)(33656002)(316002)(55016002)(9686003)(2906002)(478600001)(66476007)(6496006)(66556008)(1076003)(52116002)(9576002)(16799955002)(6666004)(186003)(66946007)(16526019)(966005);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: 4VuD2C7QDvtWCydQadhPTPXColDl/9PpPyFstJGycuFd30DgV9YWFmwzWzGmgyST7YGSP6EHP9xsqxtrTpWk2qc3wj6IF5l+kBWthLcjNTlwTyFMh2AcOC2BhfKn8Y4MFrtx8N6hCM2X3pqaZEuzepF0Rq4Yqp5rhy1Czd3LXn4V2DIYGSp1wHPCW1H1MhiWw8IG7gSz/tzcyfD3WuqBpZfgVX1XlH2nuHfdCMQzGjDfcqKRhOvA9uts95yPJRzzLtG9NQB/lj8gp4/xHPhmx5ba1XKsf3XtYeDtj4l/TY7gfahwx2mz7hNTkOOZmkCvl0gi6G9S/f6Er3cKDU9cT/byF2oaL1yxvv5m2VfXZ6Ijdf5vUD+it09KZPY2YljuzVfX9xJwWutgJ7OrTHRjmU4NIteC8/au0oFSMBGfi1+yTi5qfqrNuJe4jug98MG8nqocANyWnG7/0Pq7Kh2eqxE2gWWKjiGXErIPEIMZXPtw7tRUnwZZWvDgUUXW1r1f0+DsX0/A/UyMpJyfGiWCTA==
-X-MS-Exchange-AntiSpam-MessageData: HdJ7HCJiDwnct3GTOLcsLR3kgqnVpLW2cJAN7wQN3+Dj4RCS3N+6IiHH6KZeG6no7su7zaB7Y14FM/ZeFG+ej+HlwHNgaEb/g9jOR3XuNcDXbEfc+oR7O3NYhWQQ08Wcl2L+YfYxJw/vya2FFZgEenfX2xS3pjtBdoH3EU8V4PlaFijJOQc96b769H6h4kc3PnRMXdWcjbLiNq8p0OQ1n9BNWcJpDCoN6yHsTLXf18a3QmSk6rFRrOzdMKo9Jd2QHpb5hSEzAwXjwFgtJvnNObEsZKyMqUnf0PPySrj5VBd+uIEQ6I5L4VJnWlJ84256OBWxBhEdNpl3CZZS4o6+vmR2/wF0P7EyzTQyIr0JvrOMnK+NsEN+x6Mj4rA1/6QAVOiLZQNeThbqBOjR/tvNXzSPj+NpTvIKSv6F3KQ8oyoyx3V+DfuUbgsbQCX4ZdVZ6G1MDxJcaIMRVnnhShrO93H1UMqRJBocllxNMj1cBaYjYJbj//0MR+2h58H+IYMGgMTRm4rRVArSXtUH/cKX1nlpxjmOwxB229Go+yi2OBwBn+fibCAfzr9WEDcEogR77l4og107CbtDr50RcHwYnczJCfZsN5JPpLNIlRgGEw8uiuUksgpLG7yONpEfrQ0jy9JD/KnIO0lUZC5MXwkBFSzXSMkm7Xr4LxzvbWBHQeRKenVp9x2bB+3Afp7BlpVfzumH2Dy0jLnvrwDFoDjmn0iFDgkI+p5csbSa9ByLHZSZjy5CXjQcBfSjVJcaF9GVCyVe9f/N4pTxuRLBkxfyI6x9mN8u+a3hJpxf5+p7awUpGd8T5ygRk7RFer+6Qa85PVCAuNX/Pzh+5lSuV3Df/S/XNSYk72gfQ+7Vd9le5K3GMS3TWpdSUpf64i2BiITs
-X-MS-Exchange-CrossTenant-Network-Message-Id: e5fc334e-b008-4b7c-4c22-08d7ec2ccda8
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Apr 2020 11:02:27.2987 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 856b813c-16e5-49a5-85ec-6f081e13b527
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0FwkqnqV8eDtTCtPTiH909MmVuZ5v4LbX1Kv/c0a4MJIMoh3PVdcQLFEYaCX6ujn
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR18MB3095
-X-OriginatorOrg: suse.com
-Received-SPF: pass client-ip=15.124.2.131; envelope-from=MChang@suse.com;
- helo=m4a0073g.houston.softwaregrp.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/04/29 06:53:19
-X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
-X-Received-From: 15.124.2.131
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAOnJCUKY8sfa5ph9qS42v1zuX4a1jYx3PHB7RbuNnL8XARmGrg@mail.gmail.com>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+Received-SPF: pass client-ip=2a00:1450:4864:20::341;
+ envelope-from=leif@nuviainc.com; helo=mail-wm1-x341.google.com
+X-detected-operating-system: by eggs.gnu.org: Error: [-] PROGRAM ABORT :
+ Malformed IPv6 address (bad octet value).
+ Location : parse_addr6(), p0f-client.c:67
+X-Received-From: 2a00:1450:4864:20::341
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -103,42 +88,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Apr 2020 11:06:32 -0000
+X-List-Received-Date: Wed, 29 Apr 2020 11:25:20 -0000
 
-On Tue, Apr 28, 2020 at 03:59:53PM +0200, Thomas wrote:
-> Hello,
+Hi Atish,
+
+On Tue, Apr 28, 2020 at 11:21:05 -0700, Atish Patra wrote:
+> > > Hello Ard,
+> > >
+> > > Did I misunderstand you and you want to provide a LOAD_FILE2
+> > > implementation in GRUB and not use the one in the firmware?
+> >
+> > Yes. If you use GRUB, it is provided by GRUB. Otherwise, it can be
+> > provided by U-Boot or EDK2.
 > 
-> this is the description of my feature request:
-> Grub is booting the default subvolume in BTRFS w/o any manual
-> modification in Grub configuration.
-> 
-> Current situation:
-> Booting a snapshot created with Snapper
-> <https://wiki.archlinux.org/index.php/Snapper> is not possible w/o
-> modifying the Grub entries.
-> This is related to the Snapper functionality that creates a ro snapshot
-> that must be booted and then creates another rw snapshot of the
-> currently booted ro snapshot. Then Grub configuration must be recreated
-> to reflect the newly created rw snapshot.
-> 
-> Available solution:
-> In OpenSuse Grub is always booting the default snapshot and hereby Grub
-> configuration must not be adjusted.
-> To my understanding OpenSuse uses a patched Grub.
+> Thanks for the discussion. I got clarification as well.
+> I will work on adding LOAD_FILE2 support in GRUB.
 
-I will send those patches to the mailing list once they are polished for
-review. 
+I had promised to look into that, but my paperwork with the FSF is
+still pending. Feel free to contact me for bouncing ideas or whatever.
 
-Thanks,
-Michael
+As for this set - the changes to the kernel header structs and naming
+should be non-controversial, and will be required for a final unified
+loader anyway. Could you possibly break those out as a separate set,
+which could then be merged earlier?
 
-> 
-> Regards
-> Thomas
+Best Regards,
 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
-
+Leif
 
