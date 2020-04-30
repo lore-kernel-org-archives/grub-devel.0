@@ -1,74 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jU2Me-0005SP-La
-	for mharc-grub-devel@gnu.org; Thu, 30 Apr 2020 02:08:04 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56188)
+	id 1jU2b6-0000ec-1P
+	for mharc-grub-devel@gnu.org; Thu, 30 Apr 2020 02:23:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56938)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <atishp@atishpatra.org>) id 1jU2M7-0005H0-62
- for grub-devel@gnu.org; Thu, 30 Apr 2020 02:08:02 -0400
+ (envelope-from <prvs=3828abc88=atish.patra@wdc.com>)
+ id 1jU2an-0000cN-E1
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 02:22:58 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <atishp@atishpatra.org>) id 1jU2Lu-0004O7-8d
- for grub-devel@gnu.org; Thu, 30 Apr 2020 02:07:30 -0400
-Received: from mail-wm1-x343.google.com ([2a00:1450:4864:20::343]:33065)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
- id 1jU2Lt-0004GM-Oc
- for grub-devel@gnu.org; Thu, 30 Apr 2020 02:07:17 -0400
-Received: by mail-wm1-x343.google.com with SMTP id v8so6589650wma.0
- for <grub-devel@gnu.org>; Wed, 29 Apr 2020 23:07:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=atishpatra.org; s=google;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to
- :cc; bh=Oo37jmKttJ0WVXGek6NrWKfSU2pUvR6NZiGcf1VGVPA=;
- b=WpmpldHVjZVGB3BXGyCnv2YXG8szO5p7hKj1C/Bas1e/f5mcUIoqzzApQ3eRDyURZ9
- UlgDoiifc3U15yaVLPzzUGMboOhx5eJZjBqCd6kFBMpVPll1QJqR9M6WiplRncUcIXfO
- rLOxfkF3eOb0ZfDflVsmdHoGnmIFvxvrrUqrs=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=Oo37jmKttJ0WVXGek6NrWKfSU2pUvR6NZiGcf1VGVPA=;
- b=mksugz+2DBIFsFyxsYfbXMBfUQ0q94kx8F9UOfsl4EZ5kMvnx8QQeT0vrMZWQexU9J
- Azjs0bGMVMmkAAuyLDeJM4JgZKHaeX79QeLab5pD6otM1T+Eo4JX9q8tNR+HLpz7uMb1
- tyw0tLbjKMNvx50Q7Ugf0pqe4kI1+ZWtE6shQ4DyUF2yjWmxesu0Q1qzi7HoozQ7B+s4
- M8cdN9pE8RSOvS0fcd+AXN6lceOoUS5PcSqD+Y453GJb5ST0dmatipl0TjueTKR1KlJc
- IFn4Sw6SnQHSpPPxpGSHExtGfLf9GUuUZqUiaMhpNiEszZ06P7bsudxRJtnemuMhtc8o
- 60Gg==
-X-Gm-Message-State: AGi0PuboDvTXijD81h9bthM1vvuDtAQsDmltIdpyMfy4DfCDm5KQw5T6
- U/jQmLtQMWRFsFrKnBsQ9YR91/bFkpBJZpZkJRv3
-X-Google-Smtp-Source: APiQypK2rVA5zu+Q9lGSQvssjULKK3HHzYn3impvHoQ/UptCktwTUfe7X+kIHoFJfL2Mku1CEhcuEfW8H65WmHo7ODQ=
-X-Received: by 2002:a7b:c10d:: with SMTP id w13mr1063731wmi.78.1588226835441; 
- Wed, 29 Apr 2020 23:07:15 -0700 (PDT)
+ (envelope-from <prvs=3828abc88=atish.patra@wdc.com>)
+ id 1jU2Xm-0004Fe-22
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 02:22:40 -0400
+Received: from esa5.hgst.iphmx.com ([216.71.153.144]:53646)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <prvs=3828abc88=atish.patra@wdc.com>)
+ id 1jU2Xl-0003xn-2i
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 02:19:33 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+ d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
+ t=1588227574; x=1619763574;
+ h=from:to:cc:subject:date:message-id:mime-version:
+ content-transfer-encoding;
+ bh=IzCfSCcgiL4Y8+kVQnMjgvd7XU6ytNYU8InsBK4lb/w=;
+ b=ZmDfIIUwM1sif2EB+7wIFctFR/a6yAuV9JsIfOIld3f/6Xd5lJMPFGqu
+ Je4uLH0WclXKDUpI7FLm19qJwnhETOOtpYxhYbYDxNE11A1KMszLwglzC
+ O0nPCfwaRP6BEKL+fD78lQgS8dvgq+PBylOkIIuc6d5GEJv94oNOHhBwe
+ bxi2fHbpFeQeiKpuy57wMNiWUqk/W66g8NiQ4uIZ3zA6PBOIFBWWyEOrf
+ xOTho4uQ/WdBvluVMMM6CJHQdptfGEe9r0gEkTW2j1CK1kIPdAK1JS0lg
+ xLDtDGY+CFl81PAsD3roCw4VFoV/52XkpgH4LS86zo9NPLxAySUAjgNZY A==;
+IronPort-SDR: fbwo3ckdebgQ2BHUtV/mqOX1bxcL9GvMBrd0OSylOTC2ya6rBEvZCyYbl6uBEoAqHPecS0MhCp
+ P7LmmvKWcEObLrBhYEC7/rKJyKVIjNtn0+7Qt+LbJjlp+I7AgQXYax+o8NXBiIRJ3PyLgPOgOR
+ svXahMeBxHZrVABSrUZHUOaUY95biDmjbxtSkZHaFXpY9UqGJ5mp++lsfbGOf+ap+h3dkJm7QT
+ qXAaskhanhye5hzDyuBi8bHFfyMBnK1o/WtxGwrJHMbjkrC4fCi65utLRHcSg1Wu/ZJNj90FuD
+ r8Q=
+X-IronPort-AV: E=Sophos;i="5.73,334,1583164800"; d="scan'208";a="136874616"
+Received: from h199-255-45-15.hgst.com (HELO uls-op-cesaep02.wdc.com)
+ ([199.255.45.15])
+ by ob1.hgst.iphmx.com with ESMTP; 30 Apr 2020 14:19:29 +0800
+IronPort-SDR: a34YltEI4ihLtuNWs/ofLi8x/Q1T1amC7JJ8SqkK6pWYfZL/q9VXf6ilXjFJqcx10eIqBMcCQG
+ DkG43tovrvFbc7nNL7REpFet2JSoZ1s+E=
+Received: from uls-op-cesaip02.wdc.com ([10.248.3.37])
+ by uls-op-cesaep02.wdc.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
+ 29 Apr 2020 23:09:31 -0700
+IronPort-SDR: 3izs/i/1yI9+cwXUnqQ4F0QaOuLxgaXkQ2WemSi4GlFSYizPyBjJ6z9frYavBEB3US8lA8lo9b
+ lwWj8DfT7fEw==
+WDCIronportException: Internal
+Received: from ushqq8cg2.ad.shared (HELO yoda.hgst.com) ([10.86.56.160])
+ by uls-op-cesaip02.wdc.com with ESMTP; 29 Apr 2020 23:19:27 -0700
+From: Atish Patra <atish.patra@wdc.com>
+To: grub-devel@gnu.org
+Cc: Atish Patra <atish.patra@wdc.com>, Ard Biesheuvel <ardb@kernel.org>,
+ leif@nuviainc.com, Heinrich Schuchardt <xypron.glpk@gmx.de>,
+ Alexander Graf <agraf@csgraf.de>, Daniel Kiper <dkiper@net-space.pl>,
+ Chester Lin <clin@suse.com>
+Subject: [PATCH] RISC-V: Update linux image header
+Date: Wed, 29 Apr 2020 23:17:05 -0700
+Message-Id: <20200430061705.94458-1-atish.patra@wdc.com>
+X-Mailer: git-send-email 2.26.2
 MIME-Version: 1.0
-References: <20200427110106.r2jqkaeheiw3lunl@tomti.i.net-space.pl>
- <68c6f6a8-6c13-f2f4-f2ca-287c3f5330f4@gmx.de>
- <CAMj1kXE7wyMb4nENAKxCqx+J7rZ9QdtB-Kv1qsvmayLn7z6B+g@mail.gmail.com>
- <0C4E5FD2-6DE1-4A42-84E1-2202F62E04A5@gmx.de>
- <CAMj1kXFF268icK-+5YeTFSZk+UfRZgYL3N-oB5ckZ4O_ErRsmg@mail.gmail.com>
- <CAMj1kXGrpYG2jZCz8VFYnNz9SsjRZMV5aym=oKs5Hwek9oE7vQ@mail.gmail.com>
- <28180641-DF47-48A2-A675-1351B83FA073@gmx.de>
- <4A85F54A-DF7D-4178-9407-4A97E7529A9E@gmx.de>
- <CAMj1kXEvZpdiN_dtt4saC9_USB_NaFA=3FG7E1zxq9q4tvXEpQ@mail.gmail.com>
- <CAOnJCUKY8sfa5ph9qS42v1zuX4a1jYx3PHB7RbuNnL8XARmGrg@mail.gmail.com>
- <20200429112228.GG21486@vanye>
-In-Reply-To: <20200429112228.GG21486@vanye>
-From: Atish Patra <atishp@atishpatra.org>
-Date: Wed, 29 Apr 2020 23:07:04 -0700
-Message-ID: <CAOnJCULGmq=fGYMgs0EFjQzNyyhf1ZD3Au63_76kCtqOh8dQZQ@mail.gmail.com>
-Subject: Re: [PATCH RFC/RFT 0/3] Add grub loader support for RISC-V Linux
-To: Leif Lindholm <leif@nuviainc.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>, 
- Daniel Kiper <dkiper@net-space.pl>, Atish Patra <atish.patra@wdc.com>, 
- David Abdurachmanov <david.abdurachmanov@sifive.com>,
- Alexander Graf <agraf@csgraf.de>, 
- Chester Lin <clin@suse.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2a00:1450:4864:20::343;
- envelope-from=atishp@atishpatra.org; helo=mail-wm1-x343.google.com
-X-detected-operating-system: by eggs.gnu.org: Error: [-] PROGRAM ABORT :
- Malformed IPv6 address (bad octet value).
- Location : parse_addr6(), p0f-client.c:67
-X-Received-From: 2a00:1450:4864:20::343
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=216.71.153.144;
+ envelope-from=prvs=3828abc88=atish.patra@wdc.com; helo=esa5.hgst.iphmx.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/04/30 02:19:28
+X-ACL-Warn: Detected OS   = FreeBSD 9.x or newer [fuzzy]
+X-Received-From: 216.71.153.144
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -80,46 +74,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Apr 2020 06:08:03 -0000
+X-List-Received-Date: Thu, 30 Apr 2020 06:22:58 -0000
 
-On Wed, Apr 29, 2020 at 4:22 AM Leif Lindholm <leif@nuviainc.com> wrote:
->
-> Hi Atish,
->
-> On Tue, Apr 28, 2020 at 11:21:05 -0700, Atish Patra wrote:
-> > > > Hello Ard,
-> > > >
-> > > > Did I misunderstand you and you want to provide a LOAD_FILE2
-> > > > implementation in GRUB and not use the one in the firmware?
-> > >
-> > > Yes. If you use GRUB, it is provided by GRUB. Otherwise, it can be
-> > > provided by U-Boot or EDK2.
-> >
-> > Thanks for the discussion. I got clarification as well.
-> > I will work on adding LOAD_FILE2 support in GRUB.
->
-> I had promised to look into that, but my paperwork with the FSF is
-> still pending. Feel free to contact me for bouncing ideas or whatever.
->
+Update the RISC-V Linux kernel image headers as per the current header
+defined in Linux kernel.
 
-Sure.
+Reference:
+<Linux kernel source>/Documentation/riscv/boot-image-header.rst
 
+Signed-off-by: Atish Patra <atish.patra@wdc.com>
+---
+ include/grub/riscv32/linux.h | 15 ++++++++-------
+ include/grub/riscv64/linux.h | 15 ++++++++-------
+ 2 files changed, 16 insertions(+), 14 deletions(-)
 
-> As for this set - the changes to the kernel header structs and naming
-> should be non-controversial, and will be required for a final unified
-> loader anyway. Could you possibly break those out as a separate set,
-> which could then be merged earlier?
->
+diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
+index 12f66dbee0ee..706c69087546 100644
+--- a/include/grub/riscv32/linux.h
++++ b/include/grub/riscv32/linux.h
+@@ -19,20 +19,21 @@
+ #ifndef GRUB_RISCV32_LINUX_HEADER
+ #define GRUB_RISCV32_LINUX_HEADER 1
+ 
+-#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
++#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x05435352 /* 'RSC\0x5' */
+ 
+-/* From linux/Documentation/riscv/booting.txt */
++/* From linux/Documentation/riscv/boot-image-header.rst */
+ struct linux_riscv_kernel_header
+ {
+   grub_uint32_t code0;		/* Executable code */
+   grub_uint32_t code1;		/* Executable code */
+-  grub_uint64_t text_offset;	/* Image load offset */
+-  grub_uint64_t res0;		/* reserved */
+-  grub_uint64_t res1;		/* reserved */
++  grub_uint64_t text_offset;	/* Image load offset, little endian */
++  grub_uint64_t image_size;	/* Effective Image size, little endian */
++  grub_uint64_t flags;		/* kernel flags, little endian */
++  grub_uint32_t version;	/* Version of this header */
++  grub_uint32_t res1;		/* reserved */
+   grub_uint64_t res2;		/* reserved */
+   grub_uint64_t res3;		/* reserved */
+-  grub_uint64_t res4;		/* reserved */
+-  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
++  grub_uint32_t magic;		/* Magic number, little endian, "RSC\x05" */
+   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
+ };
+ 
+diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
+index 682cd1812aa7..88d5df781899 100644
+--- a/include/grub/riscv64/linux.h
++++ b/include/grub/riscv64/linux.h
+@@ -19,22 +19,23 @@
+ #ifndef GRUB_RISCV64_LINUX_HEADER
+ #define GRUB_RISCV64_LINUX_HEADER 1
+ 
+-#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
++#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x05435352 /* 'RSC\0x5' */
+ 
+ #define GRUB_EFI_PE_MAGIC	0x5A4D
+ 
+-/* From linux/Documentation/riscv/booting.txt */
++/* From linux/Documentation/riscv/boot-image-header.rst */
+ struct linux_riscv_kernel_header
+ {
+   grub_uint32_t code0;		/* Executable code */
+   grub_uint32_t code1;		/* Executable code */
+-  grub_uint64_t text_offset;	/* Image load offset */
+-  grub_uint64_t res0;		/* reserved */
+-  grub_uint64_t res1;		/* reserved */
++  grub_uint64_t text_offset;	/* Image load offset, little endian */
++  grub_uint64_t image_size;	/* Effective Image size, little endian */
++  grub_uint64_t flags;		/* kernel flags, little endian */
++  grub_uint32_t version;	/* Version of this header */
++  grub_uint32_t res1;		/* reserved */
+   grub_uint64_t res2;		/* reserved */
+   grub_uint64_t res3;		/* reserved */
+-  grub_uint64_t res4;		/* reserved */
+-  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
++  grub_uint32_t magic;		/* Magic number, little endian, "RSC\x05" */
+   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
+ };
+ 
+-- 
+2.26.2
 
-Ok. I will send out riscv header changes separately.
-
-> Best Regards,
->
-> Leif
-
-
-
---
-Regards,
-Atish
 
