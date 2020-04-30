@@ -1,61 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jTzpo-0001KB-Ng
-	for mharc-grub-devel@gnu.org; Wed, 29 Apr 2020 23:26:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44948)
+	id 1jU2Me-0005SP-La
+	for mharc-grub-devel@gnu.org; Thu, 30 Apr 2020 02:08:04 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56188)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <dja@axtens.net>) id 1jTzpm-0001JQ-RC
- for grub-devel@gnu.org; Wed, 29 Apr 2020 23:25:59 -0400
+ (envelope-from <atishp@atishpatra.org>) id 1jU2M7-0005H0-62
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 02:08:02 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <dja@axtens.net>) id 1jTznB-00050o-R0
- for grub-devel@gnu.org; Wed, 29 Apr 2020 23:25:58 -0400
-Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a]:40790)
+ (envelope-from <atishp@atishpatra.org>) id 1jU2Lu-0004O7-8d
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 02:07:30 -0400
+Received: from mail-wm1-x343.google.com ([2a00:1450:4864:20::343]:33065)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jTznB-0004zn-Cc
- for grub-devel@gnu.org; Wed, 29 Apr 2020 23:23:17 -0400
-Received: by mail-pj1-x102a.google.com with SMTP id fu13so131819pjb.5
- for <grub-devel@gnu.org>; Wed, 29 Apr 2020 20:23:16 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:subject:date:message-id:mime-version;
- bh=4PnGo5oTv1gq2+ETUiETj2Zt2q0b62SQFD3eQPzQXYM=;
- b=fv5orH65v6Gye8aL9OB7doxX1WH0eH0ow80eXhQq/j8WmT3JuT1MQwosBye6xgvHAr
- g2Vn0ieeJsJFzpsJqZ4PO8QiOjKTSdscBJNqwqyqP+ND71WNc4I/3+OYPCrcIoSUD2Yy
- g2hCc+H7d6ia6pOK7Hu5eBiYvGD1JE3b/MA5Q=
+ (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
+ id 1jU2Lt-0004GM-Oc
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 02:07:17 -0400
+Received: by mail-wm1-x343.google.com with SMTP id v8so6589650wma.0
+ for <grub-devel@gnu.org>; Wed, 29 Apr 2020 23:07:16 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=atishpatra.org; s=google;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=Oo37jmKttJ0WVXGek6NrWKfSU2pUvR6NZiGcf1VGVPA=;
+ b=WpmpldHVjZVGB3BXGyCnv2YXG8szO5p7hKj1C/Bas1e/f5mcUIoqzzApQ3eRDyURZ9
+ UlgDoiifc3U15yaVLPzzUGMboOhx5eJZjBqCd6kFBMpVPll1QJqR9M6WiplRncUcIXfO
+ rLOxfkF3eOb0ZfDflVsmdHoGnmIFvxvrrUqrs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:subject:date:message-id:mime-version;
- bh=4PnGo5oTv1gq2+ETUiETj2Zt2q0b62SQFD3eQPzQXYM=;
- b=Y95ZishD1b3HXxVgNT4BVKt6vLzPz1Y1E+CYmqOo5Mxmpe0msmacy5ZVDEU2GJMPvT
- NrluX0Bg7iYA5rXY0acNYxTqPt8rKjHqBpVzZdHSCcoxwnsp1QNEDQuMLvnZOdp+q6Xc
- IHKqx0p0/0qYO9K/PoFL6QxoUWItko/dVq10yco4NNzwlDiAmXXr5v8C2UPi73DT901h
- VbMebhWv/okmElhTvvuUjRZNkYMJcl3eShobzOSXV1RBnYxCB7A3KL8umy/5yp8jtV1c
- rkyESl51kWHeAE6WLzV9b0bWTkRG8txllrBADzQ4NMIZJ+Wl3rEUnXJDrX0HEL9osWn8
- fo9Q==
-X-Gm-Message-State: AGi0PuZeO2jMXoqeXQ8QgJyQhY9RlYmRzmWaXa4/Tk0OcXnKSs80MRWV
- 5q88aG3IW/YEHVL2gy981R7qY6A6JIc=
-X-Google-Smtp-Source: APiQypKa4zoFZsPhvDX9asbsCHUcuslXP5E2u5gTRYg9yy60mbCM1k5bctTNm6gERHBbqjDqc2MFLQ==
-X-Received: by 2002:a17:902:7003:: with SMTP id
- y3mr1691458plk.18.1588216994924; 
- Wed, 29 Apr 2020 20:23:14 -0700 (PDT)
-Received: from localhost
- (2001-44b8-111e-5c00-2de2-77fd-5fca-2438.static.ipv6.internode.on.net.
- [2001:44b8:111e:5c00:2de2:77fd:5fca:2438])
- by smtp.gmail.com with ESMTPSA id g25sm2131672pfo.150.2020.04.29.20.23.13
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 29 Apr 2020 20:23:14 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org
-Subject: ASN.1 parsing for verifying appended signatures
-Date: Thu, 30 Apr 2020 13:23:10 +1000
-Message-ID: <87tv11sllt.fsf@dja-thinkpad.axtens.net>
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=Oo37jmKttJ0WVXGek6NrWKfSU2pUvR6NZiGcf1VGVPA=;
+ b=mksugz+2DBIFsFyxsYfbXMBfUQ0q94kx8F9UOfsl4EZ5kMvnx8QQeT0vrMZWQexU9J
+ Azjs0bGMVMmkAAuyLDeJM4JgZKHaeX79QeLab5pD6otM1T+Eo4JX9q8tNR+HLpz7uMb1
+ tyw0tLbjKMNvx50Q7Ugf0pqe4kI1+ZWtE6shQ4DyUF2yjWmxesu0Q1qzi7HoozQ7B+s4
+ M8cdN9pE8RSOvS0fcd+AXN6lceOoUS5PcSqD+Y453GJb5ST0dmatipl0TjueTKR1KlJc
+ IFn4Sw6SnQHSpPPxpGSHExtGfLf9GUuUZqUiaMhpNiEszZ06P7bsudxRJtnemuMhtc8o
+ 60Gg==
+X-Gm-Message-State: AGi0PuboDvTXijD81h9bthM1vvuDtAQsDmltIdpyMfy4DfCDm5KQw5T6
+ U/jQmLtQMWRFsFrKnBsQ9YR91/bFkpBJZpZkJRv3
+X-Google-Smtp-Source: APiQypK2rVA5zu+Q9lGSQvssjULKK3HHzYn3impvHoQ/UptCktwTUfe7X+kIHoFJfL2Mku1CEhcuEfW8H65WmHo7ODQ=
+X-Received: by 2002:a7b:c10d:: with SMTP id w13mr1063731wmi.78.1588226835441; 
+ Wed, 29 Apr 2020 23:07:15 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102a;
- envelope-from=dja@axtens.net; helo=mail-pj1-x102a.google.com
+References: <20200427110106.r2jqkaeheiw3lunl@tomti.i.net-space.pl>
+ <68c6f6a8-6c13-f2f4-f2ca-287c3f5330f4@gmx.de>
+ <CAMj1kXE7wyMb4nENAKxCqx+J7rZ9QdtB-Kv1qsvmayLn7z6B+g@mail.gmail.com>
+ <0C4E5FD2-6DE1-4A42-84E1-2202F62E04A5@gmx.de>
+ <CAMj1kXFF268icK-+5YeTFSZk+UfRZgYL3N-oB5ckZ4O_ErRsmg@mail.gmail.com>
+ <CAMj1kXGrpYG2jZCz8VFYnNz9SsjRZMV5aym=oKs5Hwek9oE7vQ@mail.gmail.com>
+ <28180641-DF47-48A2-A675-1351B83FA073@gmx.de>
+ <4A85F54A-DF7D-4178-9407-4A97E7529A9E@gmx.de>
+ <CAMj1kXEvZpdiN_dtt4saC9_USB_NaFA=3FG7E1zxq9q4tvXEpQ@mail.gmail.com>
+ <CAOnJCUKY8sfa5ph9qS42v1zuX4a1jYx3PHB7RbuNnL8XARmGrg@mail.gmail.com>
+ <20200429112228.GG21486@vanye>
+In-Reply-To: <20200429112228.GG21486@vanye>
+From: Atish Patra <atishp@atishpatra.org>
+Date: Wed, 29 Apr 2020 23:07:04 -0700
+Message-ID: <CAOnJCULGmq=fGYMgs0EFjQzNyyhf1ZD3Au63_76kCtqOh8dQZQ@mail.gmail.com>
+Subject: Re: [PATCH RFC/RFT 0/3] Add grub loader support for RISC-V Linux
+To: Leif Lindholm <leif@nuviainc.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Heinrich Schuchardt <xypron.glpk@gmx.de>, 
+ Daniel Kiper <dkiper@net-space.pl>, Atish Patra <atish.patra@wdc.com>, 
+ David Abdurachmanov <david.abdurachmanov@sifive.com>,
+ Alexander Graf <agraf@csgraf.de>, 
+ Chester Lin <clin@suse.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2a00:1450:4864:20::343;
+ envelope-from=atishp@atishpatra.org; helo=mail-wm1-x343.google.com
 X-detected-operating-system: by eggs.gnu.org: Error: [-] PROGRAM ABORT :
  Malformed IPv6 address (bad octet value).
  Location : parse_addr6(), p0f-client.c:67
-X-Received-From: 2607:f8b0:4864:20::102a
+X-Received-From: 2a00:1450:4864:20::343
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -67,66 +80,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Apr 2020 03:25:59 -0000
+X-List-Received-Date: Thu, 30 Apr 2020 06:08:03 -0000
 
-Hi,
+On Wed, Apr 29, 2020 at 4:22 AM Leif Lindholm <leif@nuviainc.com> wrote:
+>
+> Hi Atish,
+>
+> On Tue, Apr 28, 2020 at 11:21:05 -0700, Atish Patra wrote:
+> > > > Hello Ard,
+> > > >
+> > > > Did I misunderstand you and you want to provide a LOAD_FILE2
+> > > > implementation in GRUB and not use the one in the firmware?
+> > >
+> > > Yes. If you use GRUB, it is provided by GRUB. Otherwise, it can be
+> > > provided by U-Boot or EDK2.
+> >
+> > Thanks for the discussion. I got clarification as well.
+> > I will work on adding LOAD_FILE2 support in GRUB.
+>
+> I had promised to look into that, but my paperwork with the FSF is
+> still pending. Feel free to contact me for bouncing ideas or whatever.
+>
 
-I'd like to teach grub how to verify appended signatures. Appended
-signatures are a format used by the Linux kernel to cryptographically
-sign binaries. They're used to verify kernel modules on all platforms
-[1], and they're also used on some platforms (such as PowerPC) for
-signing the kernel itself [2]. The cryptographic content of an appended
-signature is a PKCS#7 message, which is in ASN.1 DER format.
+Sure.
 
-I have a proof-of-concept that adds a verifier much like the existing
-detached signature verifier. It uses libtasn1 to parse the appended
-signature and an x509 signing certificate and then uses the existing
-libgcrypt functionality to perform the cryptographic verification.
 
-I'd like to gradually upstream this verifier. As part of that, rather
-than writing a bespoke ASN.1 parser for grub, I'm hoping to include
-libtasn1 in grub. libtasn1 is LGPLv2.1+ licensed, which is the same as
-libgcrypt, so I believe it's a compatible license already.
+> As for this set - the changes to the kernel header structs and naming
+> should be non-controversial, and will be required for a final unified
+> loader anyway. Could you possibly break those out as a separate set,
+> which could then be merged earlier?
+>
 
-I have a couple of questions I was hoping to get some input on:
+Ok. I will send out riscv header changes separately.
 
-1) Would including libtasn1 into grub be acceptable? It has the
-   advantage of being extensively tried and tested, so I think it's
-   likely to be more reliable than a hand-rolled solution.
+> Best Regards,
+>
+> Leif
 
-2) If so, would it be better to write a script like import_gcry.py, or
-   to perform the import once manually?
 
-   I think the idea of import_gcry.py was to ease future upgrades of
-   libgcrypt, but it no longer works and we've taken to applying patches
-   directly [3].
 
-   My preference would be to import it manually in two commits - one
-   which brings in the unmodified libtasn1 source, and then one that
-   adapts it to grub. That way, we should be able to use git rebase to
-   help us apply future updates. But I'm happy to do whatever would be
-   most acceptable.
-
+--
 Regards,
-Daniel
-
-[1]: https://www.kernel.org/doc/html/v4.15/admin-guide/module-signing.html
-
-[2]: These signatures are verified by the kernel's Integrity Measurement
-     Architecture (IMA) when kexec()ing into a new kernel. Ubuntu
-     already ships powerpc kernels signed in this way, and the OpenPower
-     host bootloader (Petitboot) uses this for secure boot.
-
-[3]: See e.g. commit e5ba6b26181b ("libgcrypt: Import replacement CRC
-     operations"), which reads in part:
-
-         The ideal solution would be to update to a new version of libgcrypt, and
-         I spent some time trying to do that.  However, util/import_gcry.py
-         requires complex modifications to cope with the new version, and I
-         stalled part-way through; furthermore, GRUB's libgcrypt tree already
-         contains some backports of upstream changes.  Rather than allowing the
-         perfect to be the enemy of the good, I think it's best to backport this
-         single change to at least sort out the licensing situation.  Doing so
-         won't make things any harder for a future wholesale upgrade.
-
+Atish
 
