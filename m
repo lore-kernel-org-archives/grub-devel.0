@@ -1,41 +1,90 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jUFK2-0001aR-0o
-	for mharc-grub-devel@gnu.org; Thu, 30 Apr 2020 15:58:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39290)
+	id 1jUFsV-00025o-Qs
+	for mharc-grub-devel@gnu.org; Thu, 30 Apr 2020 16:33:51 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50918)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <hun@n-dimensional.de>) id 1jUFHx-0008Hu-Q6
- for grub-devel@gnu.org; Thu, 30 Apr 2020 15:58:11 -0400
+ (envelope-from <joonas.kylmala@iki.fi>) id 1jUFs2-0001X5-A3
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 16:33:48 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <hun@n-dimensional.de>) id 1jUFHS-0000wL-5x
- for grub-devel@gnu.org; Thu, 30 Apr 2020 15:56:05 -0400
-Received: from relay01.mx.bawue.net ([193.7.176.67]:55740 helo=smtp.bawue.net)
+ (envelope-from <joonas.kylmala@iki.fi>) id 1jUFry-00070A-HG
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 16:33:21 -0400
+Received: from mx1.riseup.net ([198.252.153.129]:56356)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jUFHQ-0000sU-PM
- for grub-devel@gnu.org; Thu, 30 Apr 2020 15:55:33 -0400
-Received: from infty.fritz.box (p5B0825D9.dip0.t-ipconnect.de [91.8.37.217])
- (Authenticated sender: pdim@bawue.de)
- by smtp.bawue.net (Postfix) with ESMTPSA id 30F3A2013D;
- Thu, 30 Apr 2020 21:55:28 +0200 (CEST)
-From: Hans Ulrich Niedermann <hun@n-dimensional.de>
-To: grub-devel@gnu.org
-Cc: Hans Ulrich Niedermann <hun@n-dimensional.de>
-Subject: [PATCH 5/5 v2] gitignore: Add a few forgotten file patterns
-Date: Thu, 30 Apr 2020 21:54:53 +0200
-Message-Id: <20200430195454.96888-6-hun@n-dimensional.de>
-X-Mailer: git-send-email 2.26.2
-In-Reply-To: <20200430195454.96888-1-hun@n-dimensional.de>
-References: <20200430195454.96888-1-hun@n-dimensional.de>
+ (Exim 4.90_1) (envelope-from <joonas.kylmala@iki.fi>)
+ id 1jUFrs-0006sd-0S
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 16:33:15 -0400
+Received: from bell.riseup.net (unknown [10.0.1.178])
+ (using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
+ (Client CN "*.riseup.net",
+ Issuer "Sectigo RSA Domain Validation Secure Server CA" (not verified))
+ by mx1.riseup.net (Postfix) with ESMTPS id 49CnBr4vqxzFg24;
+ Thu, 30 Apr 2020 13:33:08 -0700 (PDT)
+X-Riseup-User-ID: 2109ACF0DADAB6043F9CCFBF16AB5DEA52968DC9299F9498C17AF4D4392B97D3
+Received: from [127.0.0.1] (localhost [127.0.0.1])
+ by bell.riseup.net (Postfix) with ESMTPSA id 49CnBq2nr2zJmgy;
+ Thu, 30 Apr 2020 13:33:06 -0700 (PDT)
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Vladimir Serbinenko <phcoder@gmail.com>
+References: <20200430183651.535-1-joonas.kylmala@iki.fi>
+From: =?UTF-8?Q?Joonas_Kylm=c3=a4l=c3=a4?= <joonas.kylmala@iki.fi>
+Autocrypt: addr=joonas.kylmala@iki.fi; prefer-encrypt=mutual; keydata=
+ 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
+ gKPkEg==
+Subject: Re: [PATCH] coreboot: Remove GRUB_PACKED from
+ grub_linuxbios_mem_region struct
+Message-ID: <e43010ae-191c-1922-4d02-c5a8773da6dd@iki.fi>
+Date: Thu, 30 Apr 2020 23:33:04 +0300
 MIME-Version: 1.0
+In-Reply-To: <20200430183651.535-1-joonas.kylmala@iki.fi>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
 Content-Transfer-Encoding: 8bit
-X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.74
- (DBE9713B) on relay01.mx.bawue.net using milter-sssp 0.1.0
-X-Virus-Scan: Found to be clean.
-Received-SPF: pass client-ip=193.7.176.67; envelope-from=hun@n-dimensional.de;
- helo=smtp.bawue.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/04/30 15:55:27
+Received-SPF: neutral client-ip=198.252.153.129;
+ envelope-from=joonas.kylmala@iki.fi; helo=mx1.riseup.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/04/30 12:38:23
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
-X-Received-From: 193.7.176.67
+X-Received-From: 198.252.153.129
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -47,130 +96,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Apr 2020 19:58:12 -0000
+X-List-Received-Date: Thu, 30 Apr 2020 20:33:49 -0000
 
-Add a few patterns to .gitignore to cover files which are generated
-by building grub ("make", "make check", "make dist") but which have
-been forgotten to add to .gitignore in the past.
+Hi,
 
-Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional.de>
----
- .gitignore | 32 ++++++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
+I continued discussion about this patch on #coreboot IRC channel. As was
+brought up on that discussion there is still a theoretical possibility
+that the user compiled coreboot and grub with different compiler
+settings for alignment. In those probably rare cases (as I understood
+from the #coreboot discussion) the grub code would fail. As far as I
+know there is currently nothing we can do in grub code about that case
+of having different compiler settings. One solution proposed to the
+coreboot table ABI was to use some other data structure in coreboot
+instead of structs for conveying this information. There was more
+details but it was beyond my understanding so please join the IRC
+channel or be in contact some other way with the coreboot developers if
+you are interested in making the coreboot table ABI more reliable.
 
-diff --git a/.gitignore b/.gitignore
-index 6782ad188..89bd33f29 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -59,9 +59,11 @@ widthspec.bin
- /10_*
- /20_linux_xen
- /30_os-prober
-+/30_uefi-firmware
- /40_custom
- /41_custom
- /ABOUT-NLS
-+/ChangeLog
- /INSTALL.grub
- /Makefile.util.am
- /Makefile.utilgcry.def
-@@ -69,6 +71,7 @@ widthspec.bin
- /ahci_test
- /ascii.h
- /autom4te.cache/
-+/btrfs_test
- /build-aux/
- /build-grub-gen-asciih
- /build-grub-gen-widthspec
-@@ -86,8 +89,11 @@ widthspec.bin
- /config.sub
- /configure
- /core_compress_test
-+/cpio_test
-+/date_test
- /depcomp
- /docs/*.info
-+/docs/*.info-[0-9]*
- /docs/stamp-1
- /docs/stamp-vti
- /docs/version-dev.texi
-@@ -96,11 +102,18 @@ widthspec.bin
- /example_grub_script_test
- /example_scripted_test
- /example_unit_test
-+/exfat_test
-+/ext234_test
-+/f2fs_test
-+/fat_test
- /fddboot_test
-+/file_filter_test
- /garbage-gen
- /garbage-gen.exe
- /gettext_strings_test
- /gnulib/
-+/grub-2.[0-9]*/
-+/grub-2.[0-9]*.tar.gz
- /grub-bios-setup
- /grub-bios-setup.exe
- /grub-core/*.module
-@@ -167,6 +180,8 @@ widthspec.bin
- /grub_cmd_regexp
- /grub_cmd_set_date
- /grub_cmd_sleep
-+/grub_cmd_test
-+/grub_cmd_tr
- /grub_fstest_init.c
- /grub_fstest_init.h
- /grub_func_test
-@@ -199,11 +214,15 @@ widthspec.bin
- /gzcompress_test
- /hddboot_test
- /help_test
-+/hfs_test
-+/hfsplus_test
- /include/grub/cpu
- /include/grub/gcrypt/g10lib.h
- /include/grub/gcrypt/gcrypt.h
- /include/grub/machine
- /install-sh
-+/iso9660_test
-+/jfs_test
- /lib/libgcrypt-grub
- /libgrub_a_init.c
- /lzocompress_test
-@@ -211,6 +230,8 @@ widthspec.bin
- /minixfs_test
- /missing
- /netboot_test
-+/nilfs2_test
-+/ntfs_test
- /ohci_test
- /partmap_test
- /pata_test
-@@ -231,11 +252,22 @@ widthspec.bin
- /printf_test
- /priority_queue_unit_test
- /pseries_test
-+/reiserfs_test
-+/romfs_test
-+/squashfs_test
- /stamp-h
- /stamp-h.in
- /stamp-h1
-+/syslinux_test
-+/tar_test
-+/test_sha512sum
-+/test_unset
-+/tests/syslinux/ubuntu10.04_grub.cfg
- /texinfo.tex
-+/udf_test
- /uhci_test
- /util/bash-completion.d/grub
- /widthspec.h
-+/xfs_test
- /xzcompress_test
-+/zfs_test
--- 
-2.26.2
+So just to be clear: I would still like the patch to be applied to grub
+since there is no fix yet in coreboot and no plans to my knowledge for
+changing the coreboot table ABI. Also I'm working on the
+aarch64+coreboot port of grub so for that we will need this patch. I
+will slowly start sending those other patches too as I progress with the
+port.
 
+Joonas
+
+Joonas Kylmälä:
+> GRUB_PACKED allowed only using this struct with architectures
+> that use 4 byte or less aligned memory pointers. Coreboot doesn't use
+> the packed attribute when writing this to the coreboot table meaning
+> it is safe to remove GRUB_PACKED here.
+> 
+> This change makes it now possible to support 64 bit architectures that
+> expect 8 byte aligned pointers.
+> 
+> Signed-off-by: Joonas Kylmälä <joonas.kylmala@iki.fi>
+> ---
+>  include/grub/coreboot/lbio.h | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/include/grub/coreboot/lbio.h b/include/grub/coreboot/lbio.h
+> index 5076d36c7..3a640fcae 100644
+> --- a/include/grub/coreboot/lbio.h
+> +++ b/include/grub/coreboot/lbio.h
+> @@ -97,7 +97,7 @@ struct grub_linuxbios_mem_region
+>    grub_uint64_t size;
+>  #define GRUB_MACHINE_MEMORY_AVAILABLE		1
+>    grub_uint32_t type;
+> -} GRUB_PACKED;
+> +};
+>  typedef struct grub_linuxbios_mem_region *mem_region_t;
+>  
+>  grub_err_t
+> 
 
