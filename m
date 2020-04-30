@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jUFK1-0001a5-OW
-	for mharc-grub-devel@gnu.org; Thu, 30 Apr 2020 15:58:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39284)
+	id 1jUFK2-0001aR-0o
+	for mharc-grub-devel@gnu.org; Thu, 30 Apr 2020 15:58:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39290)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <hun@n-dimensional.de>) id 1jUFHx-0008Fz-Ei
+ (envelope-from <hun@n-dimensional.de>) id 1jUFHx-0008Hu-Q6
  for grub-devel@gnu.org; Thu, 30 Apr 2020 15:58:11 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <hun@n-dimensional.de>) id 1jUFHS-0000vg-1K
- for grub-devel@gnu.org; Thu, 30 Apr 2020 15:56:04 -0400
-Received: from relay01.mx.bawue.net ([193.7.176.67]:55718 helo=smtp.bawue.net)
+ (envelope-from <hun@n-dimensional.de>) id 1jUFHS-0000wL-5x
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 15:56:05 -0400
+Received: from relay01.mx.bawue.net ([193.7.176.67]:55740 helo=smtp.bawue.net)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jUFHO-0000oL-OB
- for grub-devel@gnu.org; Thu, 30 Apr 2020 15:55:32 -0400
+ id 1jUFHQ-0000sU-PM
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 15:55:33 -0400
 Received: from infty.fritz.box (p5B0825D9.dip0.t-ipconnect.de [91.8.37.217])
  (Authenticated sender: pdim@bawue.de)
- by smtp.bawue.net (Postfix) with ESMTPSA id BA0D720467;
- Thu, 30 Apr 2020 21:55:23 +0200 (CEST)
+ by smtp.bawue.net (Postfix) with ESMTPSA id 30F3A2013D;
+ Thu, 30 Apr 2020 21:55:28 +0200 (CEST)
 From: Hans Ulrich Niedermann <hun@n-dimensional.de>
 To: grub-devel@gnu.org
 Cc: Hans Ulrich Niedermann <hun@n-dimensional.de>
-Subject: [PATCH 4/5 v2] gitignore: Add leading slashes where appropriate
-Date: Thu, 30 Apr 2020 21:54:52 +0200
-Message-Id: <20200430195454.96888-5-hun@n-dimensional.de>
+Subject: [PATCH 5/5 v2] gitignore: Add a few forgotten file patterns
+Date: Thu, 30 Apr 2020 21:54:53 +0200
+Message-Id: <20200430195454.96888-6-hun@n-dimensional.de>
 X-Mailer: git-send-email 2.26.2
 In-Reply-To: <20200430195454.96888-1-hun@n-dimensional.de>
 References: <20200430195454.96888-1-hun@n-dimensional.de>
@@ -47,360 +47,129 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Apr 2020 19:58:11 -0000
+X-List-Received-Date: Thu, 30 Apr 2020 19:58:12 -0000
 
-Going through the list of gitignore patterns without a leading slash,
-this adds a leading slash where it appears to have been forgotten.
-
-Also, for patterns matching directories, add a trailing slash.
-
-Some gitignore patterns like ".deps/" or "Makefile" clearly should
-match everywhere, so those definitively need no leading slash.
-
-For some patterns like "contrib" or "ascii.bitmaps", it is unclear
-where in the source tree they should match. Those patterns are
-kept as they are, matching the patterns in the whole tree of
-subdirectories.
+Add a few patterns to .gitignore to cover files which are generated
+by building grub ("make", "make check", "make dist") but which have
+been forgotten to add to .gitignore in the past.
 
 Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional.de>
 ---
- .gitignore | 235 +++++++++++++++++++++++++++--------------------------
- 1 file changed, 118 insertions(+), 117 deletions(-)
+ .gitignore | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
 diff --git a/.gitignore b/.gitignore
-index 7e1d32df4..6782ad188 100644
+index 6782ad188..89bd33f29 100644
 --- a/.gitignore
 +++ b/.gitignore
-@@ -16,165 +16,91 @@
- *.pp
- *.trs
- *~
--.deps
--.deps-core
--.deps-util
-+.deps-core/
-+.deps-util/
-+.deps/
- .dirstamp
--00_header
--10_*
--20_linux_xen
--30_os-prober
--40_custom
--41_custom
--ABOUT-NLS
- DISTLIST
- GPATH
- GRTAGS
- GSYMS
- GTAGS
--INSTALL.grub
- Makefile
- Makefile.in
--Makefile.util.am
--Makefile.utilgcry.def
--aclocal.m4
--ahci_test
- ascii.bitmaps
--ascii.h
--autom4te.cache
--build-aux
--build-grub-gen-asciih
--build-grub-gen-widthspec
--build-grub-mkfont
--cdboot_test
--cmp_test
--compile
--config-util.h
--config-util.h.in
--config.cache
--config.guess
--config.h
--config.log
--config.status
--config.sub
--configure
- contrib
--core_compress_test
--depcomp
--ehci_test
--example_grub_script_test
--example_scripted_test
--example_unit_test
--fddboot_test
- genkernsyms.sh
- gensymlist.sh
--gentrigtables
--gentrigtables.exe
--gettext_strings_test
- grub-bin2h
- grub-emu
- grub-emu-lite
- grub-emu-lite.exe
- grub-emu.exe
--grub-fstest
--grub-fstest.exe
--grub-install
--grub-install.exe
--grub-kbdcomp
- grub-macho2img
--grub-mount
--grub-script-check
--grub-script-check.exe
--grub-set-default
--grub-shell
--grub-shell-tester
--grub-sparc64-setup
--grub-sparc64-setup.exe
--grub_cmd_date
--grub_cmd_echo
--grub_cmd_regexp
--grub_cmd_set_date
--grub_cmd_sleep
- grub_emu_init.c
- grub_emu_init.h
--grub_fstest_init.c
--grub_fstest_init.h
--grub_func_test
- grub_probe_init.c
- grub_probe_init.h
- grub_script.tab.c
- grub_script.tab.h
- grub_script.yy.c
- grub_script.yy.h
--grub_script_blanklines
--grub_script_blockarg
--grub_script_break
- grub_script_check_init.c
- grub_script_check_init.h
--grub_script_comments
--grub_script_continue
--grub_script_dollar
--grub_script_echo1
--grub_script_echo_keywords
--grub_script_escape_comma
--grub_script_eval
--grub_script_expansion
--grub_script_final_semicolon
--grub_script_for1
--grub_script_functions
--grub_script_gettext
--grub_script_if
--grub_script_leading_whitespace
--grub_script_no_commands
--grub_script_not
--grub_script_return
--grub_script_setparams
--grub_script_shift
--grub_script_strcmp
--grub_script_test
--grub_script_vars1
--grub_script_while1
- grub_setup_init.c
- grub_setup_init.h
--gzcompress_test
--hddboot_test
--help_test
--install-sh
--libgrub_a_init.c
--lzocompress_test
- mdate-sh
--missing
- mod-*.c
--netboot_test
--ohci_test
--partmap_test
--pata_test
--printf_test
--priority_queue_unit_test
--pseries_test
--stamp-h
--stamp-h.in
--stamp-h1
--symlist.c
--symlist.h
--texinfo.tex
--trigtables.c
--uhci_test
--unidata.c
- update-grub_lib
- widthspec.bin
--widthspec.h
--xzcompress_test
- 
- # Ignore patterns relative to this .gitignore file's directory
-+/00_header
-+/10_*
-+/20_linux_xen
-+/30_os-prober
-+/40_custom
-+/41_custom
-+/ABOUT-NLS
-+/INSTALL.grub
-+/Makefile.util.am
-+/Makefile.utilgcry.def
-+/aclocal.m4
-+/ahci_test
-+/ascii.h
-+/autom4te.cache/
-+/build-aux/
-+/build-grub-gen-asciih
-+/build-grub-gen-widthspec
-+/build-grub-mkfont
-+/cdboot_test
-+/cmp_test
-+/compile
-+/config-util.h
-+/config-util.h.in
-+/config.cache
-+/config.guess
-+/config.h
-+/config.log
-+/config.status
-+/config.sub
-+/configure
-+/core_compress_test
-+/depcomp
+@@ -59,9 +59,11 @@ widthspec.bin
+ /10_*
+ /20_linux_xen
+ /30_os-prober
++/30_uefi-firmware
+ /40_custom
+ /41_custom
+ /ABOUT-NLS
++/ChangeLog
+ /INSTALL.grub
+ /Makefile.util.am
+ /Makefile.utilgcry.def
+@@ -69,6 +71,7 @@ widthspec.bin
+ /ahci_test
+ /ascii.h
+ /autom4te.cache/
++/btrfs_test
+ /build-aux/
+ /build-grub-gen-asciih
+ /build-grub-gen-widthspec
+@@ -86,8 +89,11 @@ widthspec.bin
+ /config.sub
+ /configure
+ /core_compress_test
++/cpio_test
++/date_test
+ /depcomp
  /docs/*.info
++/docs/*.info-[0-9]*
  /docs/stamp-1
  /docs/stamp-vti
  /docs/version-dev.texi
- /docs/version.texi
-+/ehci_test
-+/example_grub_script_test
-+/example_scripted_test
-+/example_unit_test
-+/fddboot_test
+@@ -96,11 +102,18 @@ widthspec.bin
+ /example_grub_script_test
+ /example_scripted_test
+ /example_unit_test
++/exfat_test
++/ext234_test
++/f2fs_test
++/fat_test
+ /fddboot_test
++/file_filter_test
  /garbage-gen
  /garbage-gen.exe
--/gnulib
-+/gettext_strings_test
-+/gnulib/
+ /gettext_strings_test
+ /gnulib/
++/grub-2.[0-9]*/
++/grub-2.[0-9]*.tar.gz
  /grub-bios-setup
  /grub-bios-setup.exe
  /grub-core/*.module
-@@ -189,6 +115,8 @@ xzcompress_test
- /grub-core/gdb_grub
- /grub-core/genmod.sh
- /grub-core/gensyminfo.sh
-+/grub-core/gentrigtables
-+/grub-core/gentrigtables.exe
- /grub-core/gmodule.pl
- /grub-core/grub.chrp
- /grub-core/kernel.img.bin
-@@ -196,18 +124,28 @@ xzcompress_test
- /grub-core/lib/libgcrypt-grub
- /grub-core/modinfo.sh
- /grub-core/rs_decoder.h
-+/grub-core/symlist.c
-+/grub-core/symlist.h
-+/grub-core/trigtables.c
-+/grub-core/unidata.c
- /grub-editenv
- /grub-editenv.exe
- /grub-file
- /grub-file.exe
- /grub-fs-tester
-+/grub-fstest
-+/grub-fstest.exe
- /grub-glue-efi
- /grub-glue-efi.exe
-+/grub-install
-+/grub-install.exe
-+/grub-kbdcomp
- /grub-macbless
- /grub-macbless.exe
- /grub-menulst2cfg
- /grub-menulst2cfg.exe
- /grub-mk*
-+/grub-mount
- /grub-ofpathname
- /grub-ofpathname.exe
- /grub-probe
-@@ -215,14 +153,67 @@ xzcompress_test
- /grub-reboot
- /grub-render-label
- /grub-render-label.exe
-+/grub-script-check
-+/grub-script-check.exe
-+/grub-set-default
-+/grub-shell
-+/grub-shell-tester
-+/grub-sparc64-setup
-+/grub-sparc64-setup.exe
- /grub-syslinux2cfg
- /grub-syslinux2cfg.exe
-+/grub_cmd_date
-+/grub_cmd_echo
-+/grub_cmd_regexp
-+/grub_cmd_set_date
-+/grub_cmd_sleep
-+/grub_fstest_init.c
-+/grub_fstest_init.h
-+/grub_func_test
-+/grub_script_blanklines
-+/grub_script_blockarg
-+/grub_script_break
-+/grub_script_comments
-+/grub_script_continue
-+/grub_script_dollar
-+/grub_script_echo1
-+/grub_script_echo_keywords
-+/grub_script_escape_comma
-+/grub_script_eval
-+/grub_script_expansion
-+/grub_script_final_semicolon
-+/grub_script_for1
-+/grub_script_functions
-+/grub_script_gettext
-+/grub_script_if
-+/grub_script_leading_whitespace
-+/grub_script_no_commands
-+/grub_script_not
-+/grub_script_return
-+/grub_script_setparams
-+/grub_script_shift
-+/grub_script_strcmp
-+/grub_script_test
-+/grub_script_vars1
-+/grub_script_while1
-+/gzcompress_test
-+/hddboot_test
-+/help_test
+@@ -167,6 +180,8 @@ widthspec.bin
+ /grub_cmd_regexp
+ /grub_cmd_set_date
+ /grub_cmd_sleep
++/grub_cmd_test
++/grub_cmd_tr
+ /grub_fstest_init.c
+ /grub_fstest_init.h
+ /grub_func_test
+@@ -199,11 +214,15 @@ widthspec.bin
+ /gzcompress_test
+ /hddboot_test
+ /help_test
++/hfs_test
++/hfsplus_test
  /include/grub/cpu
  /include/grub/gcrypt/g10lib.h
  /include/grub/gcrypt/gcrypt.h
  /include/grub/machine
-+/install-sh
+ /install-sh
++/iso9660_test
++/jfs_test
  /lib/libgcrypt-grub
--/m4
-+/libgrub_a_init.c
-+/lzocompress_test
-+/m4/
-+/minixfs_test
-+/missing
-+/netboot_test
-+/ohci_test
-+/partmap_test
-+/pata_test
- /po/*.gmo
- /po/*.mo
- /po/*.po
-@@ -237,4 +228,14 @@ xzcompress_test
- /po/grub.pot
- /po/remove-potcdate.sed
- /po/stamp-po
-+/printf_test
-+/priority_queue_unit_test
-+/pseries_test
-+/stamp-h
-+/stamp-h.in
-+/stamp-h1
-+/texinfo.tex
-+/uhci_test
+ /libgrub_a_init.c
+ /lzocompress_test
+@@ -211,6 +230,8 @@ widthspec.bin
+ /minixfs_test
+ /missing
+ /netboot_test
++/nilfs2_test
++/ntfs_test
+ /ohci_test
+ /partmap_test
+ /pata_test
+@@ -231,11 +252,22 @@ widthspec.bin
+ /printf_test
+ /priority_queue_unit_test
+ /pseries_test
++/reiserfs_test
++/romfs_test
++/squashfs_test
+ /stamp-h
+ /stamp-h.in
+ /stamp-h1
++/syslinux_test
++/tar_test
++/test_sha512sum
++/test_unset
++/tests/syslinux/ubuntu10.04_grub.cfg
+ /texinfo.tex
++/udf_test
+ /uhci_test
  /util/bash-completion.d/grub
-+/widthspec.h
-+/xzcompress_test
+ /widthspec.h
++/xfs_test
+ /xzcompress_test
++/zfs_test
 -- 
 2.26.2
 
