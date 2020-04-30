@@ -1,68 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jU2b6-0000ec-1P
-	for mharc-grub-devel@gnu.org; Thu, 30 Apr 2020 02:23:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56938)
+	id 1jU7YU-0007YN-8k
+	for mharc-grub-devel@gnu.org; Thu, 30 Apr 2020 07:40:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60492)
  by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <prvs=3828abc88=atish.patra@wdc.com>)
- id 1jU2an-0000cN-E1
- for grub-devel@gnu.org; Thu, 30 Apr 2020 02:22:58 -0400
+ (envelope-from <leif@nuviainc.com>) id 1jU7YS-0007UN-Fd
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 07:40:37 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <prvs=3828abc88=atish.patra@wdc.com>)
- id 1jU2Xm-0004Fe-22
- for grub-devel@gnu.org; Thu, 30 Apr 2020 02:22:40 -0400
-Received: from esa5.hgst.iphmx.com ([216.71.153.144]:53646)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <prvs=3828abc88=atish.patra@wdc.com>)
- id 1jU2Xl-0003xn-2i
- for grub-devel@gnu.org; Thu, 30 Apr 2020 02:19:33 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
- d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
- t=1588227574; x=1619763574;
- h=from:to:cc:subject:date:message-id:mime-version:
- content-transfer-encoding;
- bh=IzCfSCcgiL4Y8+kVQnMjgvd7XU6ytNYU8InsBK4lb/w=;
- b=ZmDfIIUwM1sif2EB+7wIFctFR/a6yAuV9JsIfOIld3f/6Xd5lJMPFGqu
- Je4uLH0WclXKDUpI7FLm19qJwnhETOOtpYxhYbYDxNE11A1KMszLwglzC
- O0nPCfwaRP6BEKL+fD78lQgS8dvgq+PBylOkIIuc6d5GEJv94oNOHhBwe
- bxi2fHbpFeQeiKpuy57wMNiWUqk/W66g8NiQ4uIZ3zA6PBOIFBWWyEOrf
- xOTho4uQ/WdBvluVMMM6CJHQdptfGEe9r0gEkTW2j1CK1kIPdAK1JS0lg
- xLDtDGY+CFl81PAsD3roCw4VFoV/52XkpgH4LS86zo9NPLxAySUAjgNZY A==;
-IronPort-SDR: fbwo3ckdebgQ2BHUtV/mqOX1bxcL9GvMBrd0OSylOTC2ya6rBEvZCyYbl6uBEoAqHPecS0MhCp
- P7LmmvKWcEObLrBhYEC7/rKJyKVIjNtn0+7Qt+LbJjlp+I7AgQXYax+o8NXBiIRJ3PyLgPOgOR
- svXahMeBxHZrVABSrUZHUOaUY95biDmjbxtSkZHaFXpY9UqGJ5mp++lsfbGOf+ap+h3dkJm7QT
- qXAaskhanhye5hzDyuBi8bHFfyMBnK1o/WtxGwrJHMbjkrC4fCi65utLRHcSg1Wu/ZJNj90FuD
- r8Q=
-X-IronPort-AV: E=Sophos;i="5.73,334,1583164800"; d="scan'208";a="136874616"
-Received: from h199-255-45-15.hgst.com (HELO uls-op-cesaep02.wdc.com)
- ([199.255.45.15])
- by ob1.hgst.iphmx.com with ESMTP; 30 Apr 2020 14:19:29 +0800
-IronPort-SDR: a34YltEI4ihLtuNWs/ofLi8x/Q1T1amC7JJ8SqkK6pWYfZL/q9VXf6ilXjFJqcx10eIqBMcCQG
- DkG43tovrvFbc7nNL7REpFet2JSoZ1s+E=
-Received: from uls-op-cesaip02.wdc.com ([10.248.3.37])
- by uls-op-cesaep02.wdc.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 29 Apr 2020 23:09:31 -0700
-IronPort-SDR: 3izs/i/1yI9+cwXUnqQ4F0QaOuLxgaXkQ2WemSi4GlFSYizPyBjJ6z9frYavBEB3US8lA8lo9b
- lwWj8DfT7fEw==
-WDCIronportException: Internal
-Received: from ushqq8cg2.ad.shared (HELO yoda.hgst.com) ([10.86.56.160])
- by uls-op-cesaip02.wdc.com with ESMTP; 29 Apr 2020 23:19:27 -0700
-From: Atish Patra <atish.patra@wdc.com>
-To: grub-devel@gnu.org
-Cc: Atish Patra <atish.patra@wdc.com>, Ard Biesheuvel <ardb@kernel.org>,
- leif@nuviainc.com, Heinrich Schuchardt <xypron.glpk@gmx.de>,
- Alexander Graf <agraf@csgraf.de>, Daniel Kiper <dkiper@net-space.pl>,
- Chester Lin <clin@suse.com>
-Subject: [PATCH] RISC-V: Update linux image header
-Date: Wed, 29 Apr 2020 23:17:05 -0700
-Message-Id: <20200430061705.94458-1-atish.patra@wdc.com>
-X-Mailer: git-send-email 2.26.2
+ (envelope-from <leif@nuviainc.com>) id 1jU7YJ-0007qW-Du
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 07:40:36 -0400
+Received: from mail-wr1-x443.google.com ([2a00:1450:4864:20::443]:46845)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <leif@nuviainc.com>) id 1jU7YI-0007pb-T2
+ for grub-devel@gnu.org; Thu, 30 Apr 2020 07:40:27 -0400
+Received: by mail-wr1-x443.google.com with SMTP id f13so6431744wrm.13
+ for <grub-devel@gnu.org>; Thu, 30 Apr 2020 04:40:25 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=nuviainc-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:references:mime-version
+ :content-disposition:in-reply-to:user-agent;
+ bh=y9IJmYwFp9KmO+rLe3bhR21KA12Xt53V9s5dbBuiOgc=;
+ b=2P1pdQ/qppcSUOYB7THFh5C6a3oWjQ53i0AioM77ebl3WGGbhqsPtglo6FBHX6QxhK
+ 2WroK1tpf3nnmSyhajQcy48pGgePz3lxwNOmj4/yfcYamNwuCJA1HClun2Px2HKuWbnP
+ rIodtFbOImcMttpBpOMVAbw7euHQ8u9FRQCblHegAn+FlE18qJ0Hk/5a9Xz8tajJxmpi
+ ZKjB7RN4tYVg2ZaxPImETfcyOy7S8JUVK5IMUksUklp4LmFy6qy9Ygo5SEDhP69MLFic
+ LACj3b1jqYqd8siYRSBvqs7n0MSuWz2z30s/enzQ+C09M2av/hb7JcJa2APq2IbXgvb1
+ +N3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+ :mime-version:content-disposition:in-reply-to:user-agent;
+ bh=y9IJmYwFp9KmO+rLe3bhR21KA12Xt53V9s5dbBuiOgc=;
+ b=Au7Jt6AOuNBDi4TsGVsxbC1JQmSLCzLtroo3RogWAN6VqpZhBf+/MhM8uLhfVg9qvP
+ KTQjjcASIsrKJw3THKEGvh8zR9915jCpuTyHp4tVctWyzvkecLODtHUPovWgX3Bn1TwT
+ LmR2TrpcykSMUGAqSSBsRCF5GYzB6A8LO9P+qd0dP13QzQSdDCKKZ25ZkbJKDDemuWqo
+ mGctQ8sDDiI/qbA5NqCtCYyNzqVGRCX9mwThUQXvyWhZ3h7ME0V+o7tTw1zM2js2a0Jb
+ mdiVwBQfj+cciSA2sSH782zUhrMhNe0B3N7Oo9AiQ0Jt7FYBmA/saZZsrSq5gW9K0UNG
+ 6hGQ==
+X-Gm-Message-State: AGi0PuZjAZiXmws2+tJXIT+YLR5RLv/vKrB+B1o+QN28jDnox9MvBtRX
+ Qr939ikixY89zWZzByDg9nVIrg==
+X-Google-Smtp-Source: APiQypJj65pJB4ffkI7ztrwhOnLKsedxY3JtYiyGyaW7/IA/LFE5Er6i1YxkgbhBznrs4iaUn05UKA==
+X-Received: by 2002:adf:ea48:: with SMTP id j8mr3682311wrn.108.1588246824632; 
+ Thu, 30 Apr 2020 04:40:24 -0700 (PDT)
+Received: from vanye ([2001:470:1f09:12f0:b26e:bfff:fea9:f1b8])
+ by smtp.gmail.com with ESMTPSA id p7sm3684537wrf.31.2020.04.30.04.40.23
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 30 Apr 2020 04:40:24 -0700 (PDT)
+Date: Thu, 30 Apr 2020 12:40:21 +0100
+From: Leif Lindholm <leif@nuviainc.com>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: grub-devel@gnu.org, eschwartz@archlinux.org, floppym@gentoo.org,
+ javierm@redhat.com, olaf@aepfle.de, phcoder@gmail.com, pjones@redhat.com
+Subject: Re: [PATCH v2 3/4] INSTALL/configure: Update install doc and
+ configure comment
+Message-ID: <20200430114021.GR21486@vanye>
+References: <20200403124503.12779-1-daniel.kiper@oracle.com>
+ <20200403124503.12779-4-daniel.kiper@oracle.com>
+ <20200407111609.GM14075@vanye>
+ <20200410120548.wry6gvmjhr6paomw@tomti.i.net-space.pl>
+ <20200420130432.GH14075@vanye>
+ <20200421145525.d5pjzxewgiyxplgo@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=216.71.153.144;
- envelope-from=prvs=3828abc88=atish.patra@wdc.com; helo=esa5.hgst.iphmx.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/04/30 02:19:28
-X-ACL-Warn: Detected OS   = FreeBSD 9.x or newer [fuzzy]
-X-Received-From: 216.71.153.144
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20200421145525.d5pjzxewgiyxplgo@tomti.i.net-space.pl>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+Received-SPF: pass client-ip=2a00:1450:4864:20::443;
+ envelope-from=leif@nuviainc.com; helo=mail-wr1-x443.google.com
+X-detected-operating-system: by eggs.gnu.org: Error: [-] PROGRAM ABORT :
+ Malformed IPv6 address (bad octet value).
+ Location : parse_addr6(), p0f-client.c:67
+X-Received-From: 2a00:1450:4864:20::443
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -74,89 +81,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Apr 2020 06:22:58 -0000
+X-List-Received-Date: Thu, 30 Apr 2020 11:40:37 -0000
 
-Update the RISC-V Linux kernel image headers as per the current header
-defined in Linux kernel.
+On Tue, Apr 21, 2020 at 16:55:25 +0200, Daniel Kiper wrote:
+> > > > >  You need to use following options to specify tools and platforms. For minimum
+> > > > >  version look at prerequisites. All tools not mentioned in this section under
+> > > > > @@ -182,28 +182,31 @@ corresponding platform are not needed for the platform in question.
+> > > > >
+> > > > >    - For host
+> > > > >      1. --host= to autoconf name of host.
+> > > > > -    2. CC= for gcc able to compile for host
+> > > > > -    3. HOST_CFLAGS= for C options for host.
+> > > > > -    4. HOST_CPPFLAGS= for C preprocessor options for host.
+> > > > > -    5. HOST_LDFLAGS= for linker options for host.
+> > > > > -    6. PKG_CONFIG= for pkg-config for host (optional).
+> > > > > -    7. Libdevmapper if any must be in standard linker folders (-ldevmapper) (optional).
+> > > > > -    8. Libfuse if any must be in standard linker folders (-lfuse) (optional).
+> > > > > -    9. Libzfs if any must be in standard linker folders (-lzfs) (optional).
+> > > > > -    10. Liblzma if any must be in standard linker folders (-llzma) (optional).
+> > > > > +    2. CC= for gcc able to compile for host and target.
+> > > >
+> > > > But this is incorrect? Apart from where HOST == TARGET? And goes
+> > > > against the example updated above.
+> > > > Am I missing something?
+> > >
+> > > It is correct, CC applies for host and target...
+> >
+> > So why do we have TARGET_CC and HOST_CC?
+> >
+> > My understanding is:
+> > - CC sets the default compilet binary, used for BUILD, HOST and TARGET
+> >   unless overridden for each of these.
+> 
+> Nope, just HOST_CC and TARGET_CC. You can override CC using TARGET_CC and
+> HOST_CC respectively. Order in configure command line does not matter.
 
-Reference:
-<Linux kernel source>/Documentation/riscv/boot-image-header.rst
+I wasn't suggesting command line order mattered.
 
-Signed-off-by: Atish Patra <atish.patra@wdc.com>
----
- include/grub/riscv32/linux.h | 15 ++++++++-------
- include/grub/riscv64/linux.h | 15 ++++++++-------
- 2 files changed, 16 insertions(+), 14 deletions(-)
+> > - The value of BUILD_CC is used as default for HOST_CC unless
+> >   HOST_CC is explicitly specified.
+> 
+> Nope, it is not.
+> 
+> > - The value of HOST_CC is used as the default for TARGET_CC, where *it*
+> >   is not explicitly specified.
+> 
+> Nope, it is not.
+> 
+> > Either my understanding here is incorrect, or these changes make the
+> > text more rather than less misleading.
+> 
+> Sorry but I am not sure what is unclear after my changes.
 
-diff --git a/include/grub/riscv32/linux.h b/include/grub/riscv32/linux.h
-index 12f66dbee0ee..706c69087546 100644
---- a/include/grub/riscv32/linux.h
-+++ b/include/grub/riscv32/linux.h
-@@ -19,20 +19,21 @@
- #ifndef GRUB_RISCV32_LINUX_HEADER
- #define GRUB_RISCV32_LINUX_HEADER 1
- 
--#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-+#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x05435352 /* 'RSC\0x5' */
- 
--/* From linux/Documentation/riscv/booting.txt */
-+/* From linux/Documentation/riscv/boot-image-header.rst */
- struct linux_riscv_kernel_header
- {
-   grub_uint32_t code0;		/* Executable code */
-   grub_uint32_t code1;		/* Executable code */
--  grub_uint64_t text_offset;	/* Image load offset */
--  grub_uint64_t res0;		/* reserved */
--  grub_uint64_t res1;		/* reserved */
-+  grub_uint64_t text_offset;	/* Image load offset, little endian */
-+  grub_uint64_t image_size;	/* Effective Image size, little endian */
-+  grub_uint64_t flags;		/* kernel flags, little endian */
-+  grub_uint32_t version;	/* Version of this header */
-+  grub_uint32_t res1;		/* reserved */
-   grub_uint64_t res2;		/* reserved */
-   grub_uint64_t res3;		/* reserved */
--  grub_uint64_t res4;		/* reserved */
--  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
-+  grub_uint32_t magic;		/* Magic number, little endian, "RSC\x05" */
-   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
- };
- 
-diff --git a/include/grub/riscv64/linux.h b/include/grub/riscv64/linux.h
-index 682cd1812aa7..88d5df781899 100644
---- a/include/grub/riscv64/linux.h
-+++ b/include/grub/riscv64/linux.h
-@@ -19,22 +19,23 @@
- #ifndef GRUB_RISCV64_LINUX_HEADER
- #define GRUB_RISCV64_LINUX_HEADER 1
- 
--#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x52534356 /* 'RSCV' */
-+#define GRUB_LINUX_RISCV_MAGIC_SIGNATURE 0x05435352 /* 'RSC\0x5' */
- 
- #define GRUB_EFI_PE_MAGIC	0x5A4D
- 
--/* From linux/Documentation/riscv/booting.txt */
-+/* From linux/Documentation/riscv/boot-image-header.rst */
- struct linux_riscv_kernel_header
- {
-   grub_uint32_t code0;		/* Executable code */
-   grub_uint32_t code1;		/* Executable code */
--  grub_uint64_t text_offset;	/* Image load offset */
--  grub_uint64_t res0;		/* reserved */
--  grub_uint64_t res1;		/* reserved */
-+  grub_uint64_t text_offset;	/* Image load offset, little endian */
-+  grub_uint64_t image_size;	/* Effective Image size, little endian */
-+  grub_uint64_t flags;		/* kernel flags, little endian */
-+  grub_uint32_t version;	/* Version of this header */
-+  grub_uint32_t res1;		/* reserved */
-   grub_uint64_t res2;		/* reserved */
-   grub_uint64_t res3;		/* reserved */
--  grub_uint64_t res4;		/* reserved */
--  grub_uint32_t magic;		/* Magic number, little endian, "RSCV" */
-+  grub_uint32_t magic;		/* Magic number, little endian, "RSC\x05" */
-   grub_uint32_t hdr_offset;	/* Offset of PE/COFF header */
- };
- 
--- 
-2.26.2
+OK, I concede configure.ac completely ignores the value of CC for
+setting BUILD_CC. It tests for a hard-wired set of commands (which
+seems weird to me, but some googling suggests that is indeed default
+behaviour - I guess overriding the BUILD_ toolchain is the *least*
+common use case).
 
+But let me rewind:
+
+configure scripts support separate concepts of BUILD, HOST and TARGET
+to permit things like cross-compiling a tool on an AMD64 box (BUILD) to
+run on an armhf box (HOST) to generate images to run on SPARC
+(TARGET).
+
+CC is traditionally used to override just using the first "gcc"
+command to find a (apparently HOST_) toolchain.
+
+But if I set both HOST_ and TARGET_ options for my build, I expect the
+target to be built using the TARGET_ toolchain. If I specify CC and
+TARGET_CC, I expect the target to be built with TARGET_CC. Which is
+thankfully also what happens in reality.
+
+However, the proposed change now says that HOST_CC sets the host and
+target compiler and that TARGET_CC sets the target compiler. This is
+not even self-consistent.
+
+I get what the change is trying to say, but I feel it is only adding
+confusion. I think the same thing could be adequately conveyed by
+adding something along the lines of:
+"If no target options are given, these will default to be the same as
+the host options."
+immediately below the - "For target" line
+
+I don't think adding description of CC/CFLAGS to target section
+improves clarity. If CFLAGS should be separately speficied, I think
+that makes more sense next to HOST_CFLAGS.
+
+And I think if we're changing this, we should add an entry for HOST_CC
+- or add that to the existing CC option.
+
+Regards,
+
+Leif
 
