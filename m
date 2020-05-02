@@ -1,32 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jUFsV-00025o-Qs
-	for mharc-grub-devel@gnu.org; Thu, 30 Apr 2020 16:33:51 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50918)
- by lists.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <joonas.kylmala@iki.fi>) id 1jUFs2-0001X5-A3
- for grub-devel@gnu.org; Thu, 30 Apr 2020 16:33:48 -0400
+	id 1jUgKu-0008Gk-Lt
+	for mharc-grub-devel@gnu.org; Fri, 01 May 2020 20:48:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44214)
+ by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <joonas.kylmala@iki.fi>)
+ id 1jUgKo-0008F8-5E
+ for grub-devel@gnu.org; Fri, 01 May 2020 20:48:55 -0400
 Received: from Debian-exim by eggs.gnu.org with spam-scanned (Exim 4.90_1)
- (envelope-from <joonas.kylmala@iki.fi>) id 1jUFry-00070A-HG
- for grub-devel@gnu.org; Thu, 30 Apr 2020 16:33:21 -0400
-Received: from mx1.riseup.net ([198.252.153.129]:56356)
+ (envelope-from <joonas.kylmala@iki.fi>) id 1jUgJ5-0004jG-Ka
+ for grub-devel@gnu.org; Fri, 01 May 2020 20:48:49 -0400
+Received: from mx1.riseup.net ([198.252.153.129]:50332)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <joonas.kylmala@iki.fi>)
- id 1jUFrs-0006sd-0S
- for grub-devel@gnu.org; Thu, 30 Apr 2020 16:33:15 -0400
+ id 1jUgJ5-0004UC-3I
+ for grub-devel@gnu.org; Fri, 01 May 2020 20:47:03 -0400
 Received: from bell.riseup.net (unknown [10.0.1.178])
  (using TLSv1 with cipher ECDHE-RSA-AES256-SHA (256/256 bits))
  (Client CN "*.riseup.net",
  Issuer "Sectigo RSA Domain Validation Secure Server CA" (not verified))
- by mx1.riseup.net (Postfix) with ESMTPS id 49CnBr4vqxzFg24;
- Thu, 30 Apr 2020 13:33:08 -0700 (PDT)
-X-Riseup-User-ID: 2109ACF0DADAB6043F9CCFBF16AB5DEA52968DC9299F9498C17AF4D4392B97D3
+ by mx1.riseup.net (Postfix) with ESMTPS id 49DVnB5j1GzFcmw;
+ Fri,  1 May 2020 17:46:54 -0700 (PDT)
+X-Riseup-User-ID: 3C0D77F93838B5178E98D2CBD44BC4E21EB941B0BC86B159A55A4F3EACB5A9F7
 Received: from [127.0.0.1] (localhost [127.0.0.1])
- by bell.riseup.net (Postfix) with ESMTPSA id 49CnBq2nr2zJmgy;
- Thu, 30 Apr 2020 13:33:06 -0700 (PDT)
+ by bell.riseup.net (Postfix) with ESMTPSA id 49DVn941b0zJqZ9;
+ Fri,  1 May 2020 17:46:53 -0700 (PDT)
+From: =?UTF-8?Q?Joonas_Kylm=c3=a4l=c3=a4?= <joonas.kylmala@iki.fi>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Vladimir Serbinenko <phcoder@gmail.com>
+Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
 References: <20200430183651.535-1-joonas.kylmala@iki.fi>
-From: =?UTF-8?Q?Joonas_Kylm=c3=a4l=c3=a4?= <joonas.kylmala@iki.fi>
+ <e43010ae-191c-1922-4d02-c5a8773da6dd@iki.fi>
 Autocrypt: addr=joonas.kylmala@iki.fi; prefer-encrypt=mutual; keydata=
  mQINBFuAFyMBEACWAPtxMyFIyFCANHBamWWdV/TQ7OwGCjxv+18fxn88eMd5pwy9W00fbgQ1
  Hj54wckednit7BcksxwKkf7BDBF3HfGP7hohD34nH3Njf6a37kJA4UqHAQceam96pI9Vmn8n
@@ -73,16 +76,16 @@ Autocrypt: addr=joonas.kylmala@iki.fi; prefer-encrypt=mutual; keydata=
  gKPkEg==
 Subject: Re: [PATCH] coreboot: Remove GRUB_PACKED from
  grub_linuxbios_mem_region struct
-Message-ID: <e43010ae-191c-1922-4d02-c5a8773da6dd@iki.fi>
-Date: Thu, 30 Apr 2020 23:33:04 +0300
+Message-ID: <77535312-69a9-92d3-fdab-278a55c75ed8@iki.fi>
+Date: Sat, 2 May 2020 03:46:50 +0300
 MIME-Version: 1.0
-In-Reply-To: <20200430183651.535-1-joonas.kylmala@iki.fi>
+In-Reply-To: <e43010ae-191c-1922-4d02-c5a8773da6dd@iki.fi>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: 8bit
 Received-SPF: neutral client-ip=198.252.153.129;
  envelope-from=joonas.kylmala@iki.fi; helo=mx1.riseup.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/04/30 12:38:23
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/01 20:46:55
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
 X-Received-From: 198.252.153.129
 X-BeenThere: grub-devel@gnu.org
@@ -96,58 +99,78 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Apr 2020 20:33:49 -0000
+X-List-Received-Date: Sat, 02 May 2020 00:48:55 -0000
 
 Hi,
 
-I continued discussion about this patch on #coreboot IRC channel. As was
-brought up on that discussion there is still a theoretical possibility
-that the user compiled coreboot and grub with different compiler
-settings for alignment. In those probably rare cases (as I understood
-from the #coreboot discussion) the grub code would fail. As far as I
-know there is currently nothing we can do in grub code about that case
-of having different compiler settings. One solution proposed to the
-coreboot table ABI was to use some other data structure in coreboot
-instead of structs for conveying this information. There was more
-details but it was beyond my understanding so please join the IRC
-channel or be in contact some other way with the coreboot developers if
-you are interested in making the coreboot table ABI more reliable.
-
-So just to be clear: I would still like the patch to be applied to grub
-since there is no fix yet in coreboot and no plans to my knowledge for
-changing the coreboot table ABI. Also I'm working on the
-aarch64+coreboot port of grub so for that we will need this patch. I
-will slowly start sending those other patches too as I progress with the
-port.
+I will be sending a v2 for this, so please don't merge this. I studied
+more the coreboot table ABI and although this now fixes the unaligned
+access in coreboot table ABI for mem regions there is still another
+thing missing for proper 64 bit support: the coreboot table mem region
+struct constructs 64 bit unsigned integers from two 32 bit unsigned
+integers which places are then swapped (for compatibility reasons). So
+reconstructing the original 64 unsigned integer value needs to happen in
+code.
 
 Joonas
 
 Joonas Kylmälä:
-> GRUB_PACKED allowed only using this struct with architectures
-> that use 4 byte or less aligned memory pointers. Coreboot doesn't use
-> the packed attribute when writing this to the coreboot table meaning
-> it is safe to remove GRUB_PACKED here.
+> Hi,
 > 
-> This change makes it now possible to support 64 bit architectures that
-> expect 8 byte aligned pointers.
+> I continued discussion about this patch on #coreboot IRC channel. As was
+> brought up on that discussion there is still a theoretical possibility
+> that the user compiled coreboot and grub with different compiler
+> settings for alignment. In those probably rare cases (as I understood
+> from the #coreboot discussion) the grub code would fail. As far as I
+> know there is currently nothing we can do in grub code about that case
+> of having different compiler settings. One solution proposed to the
+> coreboot table ABI was to use some other data structure in coreboot
+> instead of structs for conveying this information. There was more
+> details but it was beyond my understanding so please join the IRC
+> channel or be in contact some other way with the coreboot developers if
+> you are interested in making the coreboot table ABI more reliable.
 > 
-> Signed-off-by: Joonas Kylmälä <joonas.kylmala@iki.fi>
-> ---
->  include/grub/coreboot/lbio.h | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> So just to be clear: I would still like the patch to be applied to grub
+> since there is no fix yet in coreboot and no plans to my knowledge for
+> changing the coreboot table ABI. Also I'm working on the
+> aarch64+coreboot port of grub so for that we will need this patch. I
+> will slowly start sending those other patches too as I progress with the
+> port.
 > 
-> diff --git a/include/grub/coreboot/lbio.h b/include/grub/coreboot/lbio.h
-> index 5076d36c7..3a640fcae 100644
-> --- a/include/grub/coreboot/lbio.h
-> +++ b/include/grub/coreboot/lbio.h
-> @@ -97,7 +97,7 @@ struct grub_linuxbios_mem_region
->    grub_uint64_t size;
->  #define GRUB_MACHINE_MEMORY_AVAILABLE		1
->    grub_uint32_t type;
-> -} GRUB_PACKED;
-> +};
->  typedef struct grub_linuxbios_mem_region *mem_region_t;
->  
->  grub_err_t
+> Joonas
+> 
+> Joonas Kylmälä:
+>> GRUB_PACKED allowed only using this struct with architectures
+>> that use 4 byte or less aligned memory pointers. Coreboot doesn't use
+>> the packed attribute when writing this to the coreboot table meaning
+>> it is safe to remove GRUB_PACKED here.
+>>
+>> This change makes it now possible to support 64 bit architectures that
+>> expect 8 byte aligned pointers.
+>>
+>> Signed-off-by: Joonas Kylmälä <joonas.kylmala@iki.fi>
+>> ---
+>>  include/grub/coreboot/lbio.h | 2 +-
+>>  1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> diff --git a/include/grub/coreboot/lbio.h b/include/grub/coreboot/lbio.h
+>> index 5076d36c7..3a640fcae 100644
+>> --- a/include/grub/coreboot/lbio.h
+>> +++ b/include/grub/coreboot/lbio.h
+>> @@ -97,7 +97,7 @@ struct grub_linuxbios_mem_region
+>>    grub_uint64_t size;
+>>  #define GRUB_MACHINE_MEMORY_AVAILABLE		1
+>>    grub_uint32_t type;
+>> -} GRUB_PACKED;
+>> +};
+>>  typedef struct grub_linuxbios_mem_region *mem_region_t;
+>>  
+>>  grub_err_t
+>>
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 > 
 
