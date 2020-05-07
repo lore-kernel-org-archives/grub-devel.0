@@ -1,94 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jWeOw-0002n0-G0
-	for mharc-grub-devel@gnu.org; Thu, 07 May 2020 07:09:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53896)
+	id 1jWfI0-0006Mz-AT
+	for mharc-grub-devel@gnu.org; Thu, 07 May 2020 08:06:08 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38840)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1jWeOv-0002lo-8B
- for grub-devel@gnu.org; Thu, 07 May 2020 07:09:13 -0400
-Received: from userp2120.oracle.com ([156.151.31.85]:39082)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1jWeOt-0004rm-6U
- for grub-devel@gnu.org; Thu, 07 May 2020 07:09:12 -0400
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
- by userp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 047B8r95082510;
- Thu, 7 May 2020 11:08:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : mime-version : content-type :
- content-transfer-encoding : in-reply-to; s=corp-2020-01-29;
- bh=7mBhKt7R0HJK03uDqsZJ/edFNvMPNhL8YPF5X0L3o6M=;
- b=QfiAafpJ6FeCyoZNm2fhjr/VsWXLzha0xKBWRnoG9RDNATLdgcYVn3MlCsARbWkPPuVU
- 7eTEITN7UAPgh3jSp6Rj9UgdLJfHwCGFqX2bePR4JzRofG2jDWaYPMmnd6oPaJv6tZlE
- BzJf8bZuYxzlvyYIjoUMathibNi2z25iKWWIU2XO1VFFsw2dozt9x02vB31fGstJF7nl
- YKpLmQLW6XeKYHVj913yFu/e9KmNt9sX/Vbdhm/FELVvVxH8YnQm8+BfQs04PHyTLmZX
- dWKlk/yanItG8O9i32ntDh6nqvhrIfW6aP/rWszaNAiP9emuCnLQ8pvlXXXq91oNVrRY Hw== 
-Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by userp2120.oracle.com with ESMTP id 30veckgun7-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 07 May 2020 11:08:55 +0000
-Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 047B6s8X013191;
- Thu, 7 May 2020 11:06:54 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
- by aserp3030.oracle.com with ESMTP id 30sjdxta5x-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Thu, 07 May 2020 11:06:54 +0000
-Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
- by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 047B6fTt031243;
- Thu, 7 May 2020 11:06:41 GMT
-Received: from tomti.i.net-space.pl (/10.175.171.83)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Thu, 07 May 2020 04:06:41 -0700
-Date: Thu, 7 May 2020 13:06:34 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Lukasz Hawrylko <lukasz.hawrylko@linux.intel.com>
-Cc: grub-devel@gnu.org, linux-kernel@vger.kernel.org,
- trenchboot-devel@googlegroups.com, x86@kernel.org,
- alexander.burmashev@oracle.com, andrew.cooper3@citrix.com,
- ard.biesheuvel@linaro.org, dpsmith@apertussolutions.com,
- eric.snowberg@oracle.com, javierm@redhat.com,
- kanth.ghatraju@oracle.com, konrad.wilk@oracle.com,
- krystian.hebel@3mdeb.com, michal.zygowski@3mdeb.com, mjg59@google.com,
- phcoder@gmail.com, piotr.krol@3mdeb.com, pjones@redhat.com,
- ross.philipson@oracle.com
-Subject: Re: [GRUB PATCH RFC 00/18] i386: Intel TXT secure launcher
-Message-ID: <20200507110634.2yvzirauq5md7d2q@tomti.i.net-space.pl>
-References: <20200504232132.23570-1-daniel.kiper@oracle.com>
- <2dad6366d2fceb0a9e36f284a8ed5a8ed86d8756.camel@linux.intel.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1jWfHy-0006Jw-TZ
+ for grub-devel@gnu.org; Thu, 07 May 2020 08:06:06 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58356)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1jWfHx-0006Pz-LV
+ for grub-devel@gnu.org; Thu, 07 May 2020 08:06:06 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:43752 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1948377AbgEGMF7 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 7 May 2020 14:05:59 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Thu, 7 May 2020 14:05:57 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Hans Ulrich Niedermann <hun@n-dimensional.de>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 4/5 v2] gitignore: Add leading slashes where appropriate
+Message-ID: <20200507120557.pt6tubzjhejadvfn@tomti.i.net-space.pl>
+References: <20200430195454.96888-1-hun@n-dimensional.de>
+ <20200430195454.96888-5-hun@n-dimensional.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <2dad6366d2fceb0a9e36f284a8ed5a8ed86d8756.camel@linux.intel.com>
+In-Reply-To: <20200430195454.96888-5-hun@n-dimensional.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9613
- signatures=668687
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
- suspectscore=0 mlxscore=0
- bulkscore=0 adultscore=0 phishscore=0 mlxlogscore=999 malwarescore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2003020000
- definitions=main-2005070092
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9613
- signatures=668687
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- mlxscore=0 bulkscore=0
- spamscore=0 malwarescore=0 impostorscore=0 clxscore=1015
- lowpriorityscore=0 phishscore=0 mlxlogscore=999 suspectscore=0
- priorityscore=1501 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2003020000 definitions=main-2005070092
-Received-SPF: pass client-ip=156.151.31.85;
- envelope-from=daniel.kiper@oracle.com; helo=userp2120.oracle.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/07 05:29:08
-X-ACL-Warn: Detected OS   = Linux 3.x [generic] [fuzzy]
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001,
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/07 08:06:00
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_PASS=-0.001,
  URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -102,125 +51,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 May 2020 11:09:13 -0000
+X-List-Received-Date: Thu, 07 May 2020 12:06:07 -0000
 
-Hi Łukasz,
-
-On Tue, May 05, 2020 at 04:38:02PM +0200, Lukasz Hawrylko wrote:
-> On Tue, 2020-05-05 at 01:21 +0200, Daniel Kiper wrote:
-> > Hi,
-> >
-> > This is an RFC patchset for the GRUB introducing the Intel TXT secure launcher.
-> > This is a part of larger work known as the TrenchBoot. Patchset can be split
-> > into two distinct parts:
-> >   - 01-12: preparatory patches,
-> >   - 13-18: the Intel TXT secure launcher itself.
-> >
-> > The initial implementation of the Intel TXT secure launcher works. However,
-> > there are still some missing bits and pieces, e.g.:
-> >   - SINIT ACM auto loader,
-> >   - lack of RMRR support,
-> >   - lack of support for MLEs larger than 1 GiB,
-> >   - lack of TPM 1.2 support.
-> >   - various fixes and cleanups.
-> >
-> > Commands introduced by this patchset: tpm_type, slaunch, slaunch_module (not
-> > required on server platforms) and slaunch_state (useful for checking platform
-> > configuration and state; based on tboot's txt-stat).
-> >
-> > Daniel
-> >
+On Thu, Apr 30, 2020 at 09:54:52PM +0200, Hans Ulrich Niedermann wrote:
+> Going through the list of gitignore patterns without a leading slash,
+> this adds a leading slash where it appears to have been forgotten.
 >
-> Hi Daniel
+> Also, for patterns matching directories, add a trailing slash.
+
+I would split this patch into two. Other patches looks good. So, if you
+split this patch you can add to all patches
+  Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+
+> Some gitignore patterns like ".deps/" or "Makefile" clearly should
+> match everywhere, so those definitively need no leading slash.
 >
-> Your patch looks promising, however I have few concerns.
-
-Below I will be referring to the Intel Trusted Execution Technology
-(Intel TXT), Software Development Guide, December 2019, Revision 016.
-So, the latest and greatest...
-
-> In OS-MLE table there is a buffer for TPM event log, however I see that
-> you are not using it, but instead allocate space somewhere in the
-
-I think that this part requires more discussion. In my opinion we should
-have this region dynamically allocated because it gives us more flexibility.
-Of course there is a question about the size of this buffer too. I am
-not sure about that because I have not checked yet how many log entries
-are created by the SINIT ACM. Though probably it should not be large...
-
-> memory. I am just wondering if, from security perspective, it will be
-> better to use memory from TXT heap for event log, like we do in TBOOT.
-
-Appendix F, TPM Event Log, has following sentence: There are no
-requirements for event log to be in DMA protected memory – SINIT will
-not enforce it.
-
-I was thinking about it and it seems to me that the TPM event log does
-not require any special protections. Any changes in it can be quickly
-detected by comparing hashes with the TPM PCRs. Does not it?
-
-> There is a function that verifies if platform is TXT capable
-> -grub_txt_verify_platform(), it only checks SMX and GETSEC features.
-> Although BIOS should enforce both VMX and VT-d enabled when enabling
-> TXT, I think that adding these check here as redundancy may be a good
-
-The TXT spec has the following pseudocode:
-
-  //
-  // Intel TXT detection
-  // Execute on all logical processors for compatibility with
-  // multiple processor systems
-  //
-  1. CPUID(EAX=1);
-  2. IF (SMX not supported) OR (VMX not supported) {
-  3. Fail measured environment startup;
-  4. }
-
-However, a few lines above you can find this:
-
-  Lines 1 - 4: Before attempting to launch the measured environment, the
-  system software should check that all logical processors support VMX and
-  SMX (the check for VMX support is not necessary if the environment to be
-  launched will not use VMX).
-
-Hence, AIUI, I am allowed to check SMX only. And I do not think that the
-bootloader should enforce VMX. If the kernel wants VMX then it should
-check the platform config. The booloader should just look for features
-which are really required to properly execute GETSEC[SENTER].
-
-> idea. The same situation is with TPM presence.
-
-The TPM presence is checked in init_txt_heap(). However, we can do it earlier.
-
-> I suggest to add possibility to skip TXT launch when last boot ended
-> with TXT error. This option can avoid boot loops when something goes
-> wrong.
-
-grub_txt_verify_platform() checks TXT_RESET.STS bit and fails if it is
-set. This produces an error during boot. Well, but it does not prevent
-it... :-( Probably I have to fix it...
-
-> How will you read LCP from storage? I see that there is slaunch_module
-> command that currently you are using only for loading SINIT. In the
-> future it can be expanded to support LCP file too, what do you think?
-
-I think that we should add e.g. slaunch_lcp command and do not overload
-slaunch_module command. However, I am not planning support for it in the
-near feature. I mean I will not be working on it...
-
-> Do not forget to apply changes required by latest Intel's platforms, you
-> should check following commits in TBOOT's repository: 2f03b57ffdba,
-> fe2dddd742dc.
-
-Sure, will take that into account.
-
-Thank you for your comments,
+> For some patterns like "contrib" or "ascii.bitmaps", it is unclear
+> where in the source tree they should match. Those patterns are
+> kept as they are, matching the patterns in the whole tree of
+> subdirectories.
+>
+> Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional.de>
 
 Daniel
-
-PS By the way, I found an issue in TXT spec. TXT.VER.FSBIF refers to
-   TXT.VER.EMIF which does not exist in spec. I suppose that it is
-   remnant from previous TXT spec versions. It seems to me that it
-   should be changed to TXT.VER.QPIIF. TXT.VER.QPIIF descriptions
-   properly, IMO, refers back to TXT.VER.FSBIF.
 
