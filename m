@@ -1,45 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jWpll-0007MP-8f
-	for mharc-grub-devel@gnu.org; Thu, 07 May 2020 19:17:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55634)
+	id 1jWuyb-0004qa-2e
+	for mharc-grub-devel@gnu.org; Fri, 08 May 2020 00:51:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49870)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
- id 1jWplh-0007E2-FZ
- for grub-devel@gnu.org; Thu, 07 May 2020 19:17:29 -0400
-Received: from cyberdimension.org ([2001:910:1314:ffff::1]:53960
- helo=gnutoo.cyberdimension.org)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
- (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
- id 1jWplf-0001Qk-ST
- for grub-devel@gnu.org; Thu, 07 May 2020 19:17:29 -0400
-Received: from gnutoo.cyberdimension.org (localhost [127.0.0.1])
- by cyberdimension.org (OpenSMTPD) with ESMTP id 76314b66;
- Thu, 7 May 2020 23:16:19 +0000 (UTC)
-Received: from primarylaptop.localdomain (localhost.localdomain [::1])
- by gnutoo.cyberdimension.org (OpenSMTPD) with ESMTP id 409f4088;
- Thu, 7 May 2020 23:16:18 +0000 (UTC)
-From: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-To: Patrick Steinhardt <ps@pks.im>,
-	Daniel Kiper <daniel.kiper@oracle.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
- John Lane <john@lane.uk.net>
-Subject: [Patchv3][ 6/6] cryptodisk: Add support for LUKS1 key files
-Date: Fri,  8 May 2020 01:19:43 +0200
-Message-Id: <20200507231943.6196-7-GNUtoo@cyberdimension.org>
+ (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
+ id 1jWuyZ-0004qQ-Hh
+ for grub-devel@gnu.org; Fri, 08 May 2020 00:51:07 -0400
+Received: from relay01.mx.bawue.net ([193.7.176.67]:47978 helo=smtp.bawue.net)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
+ id 1jWuyV-0007AD-41
+ for grub-devel@gnu.org; Fri, 08 May 2020 00:51:06 -0400
+Received: from infty.fritz.box (p5B175D6A.dip0.t-ipconnect.de [91.23.93.106])
+ (Authenticated sender: pdim@bawue.de)
+ by smtp.bawue.net (Postfix) with ESMTPSA id BD2A02261D;
+ Fri,  8 May 2020 06:50:55 +0200 (CEST)
+From: Hans Ulrich Niedermann <hun@n-dimensional.de>
+To: grub-devel@gnu.org
+Cc: Hans Ulrich Niedermann <hun@n-dimensional.de>
+Subject: [MULTIBOOT2 SPEC PATCH v3 0/4] multiboot2: Clean up the example kernel
+Date: Fri,  8 May 2020 06:50:45 +0200
+Message-Id: <20200508045049.397997-1-hun@n-dimensional.de>
 X-Mailer: git-send-email 2.26.2
-In-Reply-To: <20200507231943.6196-1-GNUtoo@cyberdimension.org>
-References: <20200507231943.6196-1-GNUtoo@cyberdimension.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2001:910:1314:ffff::1;
- envelope-from=GNUtoo@cyberdimension.org; helo=gnutoo.cyberdimension.org
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.74
+ (5BCEF015) on relay01.mx.bawue.net using milter-sssp 0.1.0
+X-Virus-Scan: Found to be clean.
+Received-SPF: pass client-ip=193.7.176.67; envelope-from=hun@n-dimensional.de;
+ helo=smtp.bawue.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/08 00:50:59
+X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
+X-Spam_score_int: -25
+X-Spam_score: -2.6
+X-Spam_bar: --
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
  SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -53,96 +48,277 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 07 May 2020 23:17:29 -0000
+X-List-Received-Date: Fri, 08 May 2020 04:51:07 -0000
 
-cryptsetup supports key files thourh the --key-file
---header command line argument for both LUKS1 and LUKS2.
+This cleans up the Multiboot2 example kernel in a few ways:
 
-This adds support for LUKS1 key files.
+  * It fixes the build with current gnulib.
 
-Signed-off-by: John Lane <john@lane.uk.net>
-GNUtoo@cyberdimension.org: rebase, fixes, commit message
-Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
----
- grub-core/disk/luks.c | 43 ++++++++++++++++++++++++++-----------------
- 1 file changed, 26 insertions(+), 17 deletions(-)
+  * Change from obsolete .bzrignore to .gitignore.
 
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 8dde70d8d..376895259 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -167,7 +167,9 @@ luks_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr,
-   struct grub_luks_phdr header;
-   grub_size_t keysize;
-   grub_uint8_t *split_key = NULL;
--  char passphrase[MAX_PASSPHRASE] = "";
-+  char interactive_passphrase[MAX_PASSPHRASE] = "";
-+  grub_uint8_t *passphrase;
-+  grub_size_t passphrase_length;
-   grub_uint8_t candidate_digest[sizeof (header.mkDigest)];
-   unsigned i;
-   grub_size_t length;
-@@ -176,10 +178,6 @@ luks_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr,
-   char *tmp;
-   grub_uint32_t sector;
+  * It fixes the build on non-MIPS systems such as x86.
+
+  * It fixes the Multiboot2 header tag alignment in the
+    assembly language boot_*.S files to 8 byte boundaries.
+
+  * It fixes the alignment in boot_mips.S to align to 8 byte
+    boundaries instead of 256 byte boundaries.
+
+This is v3 of a previous patch set. The differences mainly are
+
+  * improved .gitignore
+
+  * fix the case logic for the ix86 matching pattern ([[]])
+
+  * fix mb2 header tag alignment
+
+  * fix alignment on mips
+
+I am posting this right now to make clear that my previous patch
+set version v1/v2 had issues, but this v3 certainly can use some
+improvement as well. Also, this is not very urgent, so putting
+this off until after the next GRUB release is very reasonable.
+
+Hans Ulrich Niedermann (4):
+  multiboot2: Allow autogen.sh to run with current gnulib
+  multiboot2: Use .gitignore files
+  multiboot2: Make example kernel build at least for i386
+  multiboot2: fix example kernel header tag alignment
+
+ .bzrignore                  | 30 -------------------
+ .gitignore                  | 51 ++++++++++++++++++++++++++++++++
+ configure.ac                | 37 +++++++++++++++++++----
+ doc/.gitignore              |  2 ++
+ doc/Makefile.am             |  9 +++---
+ doc/{boot.S => boot_i386.S} |  9 ++++--
+ doc/boot_mips.S             | 17 +++++++----
+ doc/multiboot.texi          | 59 +++++++++++++++++++++++--------------
+ 8 files changed, 144 insertions(+), 70 deletions(-)
+ delete mode 100644 .bzrignore
+ create mode 100644 .gitignore
+ create mode 100644 doc/.gitignore
+ rename doc/{boot.S => boot_i386.S} (93%)
+
+Interdiff:
+diff --git a/.gitignore b/.gitignore
+index bd387ea77..4de19ceee 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -1,4 +1,4 @@
+-# Generated by autogen.sh
++# Generated by "autogen.sh"
+ /gendocs.sh
+ /lib/
+ /m4/
+@@ -6,6 +6,8 @@
+ /NEWS
+ /README
  
--  /* Keyfiles are not implemented yet */
--  if (keyfile_bytes || keyfile_bytes_size)
--     return GRUB_ERR_NOT_IMPLEMENTED_YET;
--
-   if (hdr)
-     {
-       if (grub_file_seek (hdr, 0) == (grub_off_t) -1)
-@@ -208,18 +206,29 @@ luks_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr,
-   if (!split_key)
-     return grub_errno;
- 
--  /* Get the passphrase from the user.  */
--  tmp = NULL;
--  if (source->partition)
--    tmp = grub_partition_get_name (source->partition);
--  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
--	       source->partition ? "," : "", tmp ? : "",
--	       dev->uuid);
--  grub_free (tmp);
--  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-+  if (keyfile_bytes)
-     {
--      grub_free (split_key);
--      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
-+      /* Use bytestring from key file as passphrase */
-+      passphrase = keyfile_bytes;
-+      passphrase_length = keyfile_bytes_size;
-+    }
-+  else
-+    {
-+      /* Get the passphrase from the user.  */
-+      tmp = NULL;
-+      if (source->partition)
-+        tmp = grub_partition_get_name (source->partition);
-+      grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
-+		    source->partition ? "," : "", tmp ? : "", dev->uuid);
-+      grub_free (tmp);
-+      if (!grub_password_get (interactive_passphrase, MAX_PASSPHRASE))
-+        {
-+          grub_free (split_key);
-+          return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
-+        }
++Makefile.in
 +
-+      passphrase = (grub_uint8_t *)interactive_passphrase;
-+      passphrase_length = grub_strlen (interactive_passphrase);
-     }
+ /aclocal.m4
+ /autom4te.cache/
+ /compile
+@@ -20,9 +22,7 @@
+ /INSTALL
+ /missing
  
-   /* Try to recover master key from each active keyslot.  */
-@@ -237,7 +246,7 @@ luks_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr,
+-Makefile.in
+-
+-# Generated by configure
++# Generated by "configure"
+ Makefile
+ .deps/
  
-       /* Calculate the PBKDF2 of the user supplied passphrase.  */
-       gcry_err = grub_crypto_pbkdf2 (dev->hash, (grub_uint8_t *) passphrase,
--				     grub_strlen (passphrase),
-+				     passphrase_length,
- 				     header.keyblock[i].passwordSalt,
- 				     sizeof (header.keyblock[i].passwordSalt),
- 				     grub_be_to_cpu32 (header.keyblock[i].
+@@ -31,7 +31,7 @@ Makefile
+ /config.status
+ /stamp-h1
+ 
+-# Generated by make
++# Generated by "make"
+ /doc/*.c.texi
+ /doc/*.h.texi
+ /doc/*.S.texi
+@@ -40,4 +40,12 @@ Makefile
+ /doc/version.texi
+ 
+ *.o
++
+ /doc/kernel
++
++# Generated by "make web-manual"
++/doc/manual/
++/doc/multiboot.aux
++/doc/multiboot.cp
++/doc/multiboot.log
++/doc/multiboot.toc
+diff --git a/configure.ac b/configure.ac
+index ee648f52a..5ddb16b72 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -34,17 +34,23 @@ AC_SUBST(CCAS)
+ 
+ dnl Build the example Multiboot kernel (if possible on this host)
+ AC_CANONICAL_HOST
+-case "$host" in #(
+-  i[3456]86-*) kernel_boot_arch=i386
+-               ;; #(
+-  x86_64-*)    kernel_boot_arch=i386
+-               kernel_ccasflags="-m32"
+-               kernel_cflags="-m32"
+-	       ;; #(
+-  mips-*)      kernel_boot_arch=mips
+-               ;; #(
+-  *)           kernel_boot_arch=unsupported
+-               ;;
++kernel_ccasflags=
++kernel_cflags=
++case "$host_cpu" in #(
++  i[[3456]]86)
++    kernel_boot_arch=i386
++    ;; #(
++  x86_64)
++    kernel_boot_arch=i386
++    kernel_ccasflags="-m32"
++    kernel_cflags="-m32"
++    ;; #(
++  mips*)
++    kernel_boot_arch=mips
++    ;; #(
++  *)
++    kernel_boot_arch=unsupported
++    ;;
+ esac
+ AC_SUBST([kernel_boot_arch])
+ AC_SUBST([kernel_ccasflags])
+diff --git a/doc/boot_i386.S b/doc/boot_i386.S
+index 9ab016612..1418afe1a 100644
+--- a/doc/boot_i386.S
++++ b/doc/boot_i386.S
+@@ -56,6 +56,7 @@ multiboot_header:
+ 	/* checksum */
+ 	.long	-(MULTIBOOT2_HEADER_MAGIC + MULTIBOOT_ARCHITECTURE_I386 + (multiboot_header_end - multiboot_header))
+ #ifndef __ELF__
++	.align	8
+ address_tag_start:	
+ 	.short MULTIBOOT_HEADER_TAG_ADDRESS
+ 	.short MULTIBOOT_HEADER_TAG_OPTIONAL
+@@ -69,6 +70,7 @@ address_tag_start:
+ 	/* bss_end_addr */
+ 	.long	_end
+ address_tag_end:
++	.align	8
+ entry_address_tag_start:	
+ 	.short MULTIBOOT_HEADER_TAG_ENTRY_ADDRESS
+ 	.short MULTIBOOT_HEADER_TAG_OPTIONAL
+@@ -77,6 +79,7 @@ entry_address_tag_start:
+ 	.long multiboot_entry
+ entry_address_tag_end:
+ #endif /* __ELF__ */
++	.align	8
+ framebuffer_tag_start:	
+ 	.short MULTIBOOT_HEADER_TAG_FRAMEBUFFER
+ 	.short MULTIBOOT_HEADER_TAG_OPTIONAL
+@@ -85,10 +88,12 @@ framebuffer_tag_start:
+ 	.long 768
+ 	.long 32
+ framebuffer_tag_end:
++	.align	8
+ 	.short MULTIBOOT_HEADER_TAG_END
+ 	.short 0
+ 	.long 8
+ multiboot_header_end:
++
+ multiboot_entry:
+ 	/* Initialize the stack pointer.  */
+ 	movl	$(stack + STACK_SIZE), %esp
+diff --git a/doc/boot_mips.S b/doc/boot_mips.S
+index ed604214d..e7bb7df9f 100644
+--- a/doc/boot_mips.S
++++ b/doc/boot_mips.S
+@@ -46,8 +46,8 @@ _start:
+ 	 nop
+ 
+ 	/* Align 64 bits boundary.  */
+-	.align	8
+-	
++	.balign	8
++
+ 	/* Multiboot header.  */
+ multiboot_header:
+ 	/* magic */
+@@ -59,7 +59,8 @@ multiboot_header:
+ 	/* checksum */
+ 	.long	-(MULTIBOOT2_HEADER_MAGIC + MULTIBOOT_ARCHITECTURE_MIPS32 + (multiboot_header_end - multiboot_header))
+ #ifndef __ELF__
+-address_tag_start:	
++	.balign	8
++address_tag_start:
+ 	.short MULTIBOOT_HEADER_TAG_ADDRESS
+ 	.short MULTIBOOT_HEADER_TAG_OPTIONAL
+ 	.long address_tag_end - address_tag_start
+@@ -72,7 +73,8 @@ address_tag_start:
+ 	/* bss_end_addr */
+ 	.long	_end
+ address_tag_end:
+-entry_address_tag_start:	
++	.balign	8
++entry_address_tag_start:
+ 	.short MULTIBOOT_HEADER_TAG_ENTRY_ADDRESS
+ 	.short MULTIBOOT_HEADER_TAG_OPTIONAL
+ 	.long entry_address_tag_end - entry_address_tag_start
+@@ -80,7 +82,8 @@ entry_address_tag_start:
+ 	.long multiboot_entry
+ entry_address_tag_end:
+ #endif /* __ELF__ */
+-framebuffer_tag_start:	
++	.balign	8
++framebuffer_tag_start:
+ 	.short MULTIBOOT_HEADER_TAG_FRAMEBUFFER
+ 	.short MULTIBOOT_HEADER_TAG_OPTIONAL
+ 	.long framebuffer_tag_end - framebuffer_tag_start
+@@ -88,10 +91,12 @@ framebuffer_tag_start:
+ 	.long 768
+ 	.long 32
+ framebuffer_tag_end:
++	.balign	8
+ 	.short MULTIBOOT_HEADER_TAG_END
+ 	.short 0
+ 	.long 8
+ multiboot_header_end:
++
+ multiboot_entry:
+ 	/* Initialize the stack pointer.  */
+ 	lui     $sp, %hi (stack + STACK_SIZE)
+@@ -114,6 +119,6 @@ loop:	nop
+ halt_message:
+ 	.asciz	"Halted."
+ 
+-	.align 8
++	.balign 8
+ 	/* Our stack area.  */
+ 	.comm	stack, STACK_SIZE
+diff --git a/doc/multiboot.texi b/doc/multiboot.texi
+index c70d9239e..827a5c08d 100644
+--- a/doc/multiboot.texi
++++ b/doc/multiboot.texi
+@@ -1566,12 +1566,12 @@ executes @file{boot_*.S}, it initializes the stack pointer and
+ 
+ If @code{cmain} returns to the callee, then it shows a message to
+ inform the user of the halt state and stops forever until you push the
+-reset key. The file @file{kernel.c} contains the function
++system reset button. The file @file{kernel.c} contains the function
+ @code{cmain}, which checks if the magic number passed by the boot
+ loader is valid and so on, and some functions to print messages on the
+-screen. The file @file{multiboot2.h} defines some macros, such as the
+-magic number for the Multiboot2 header, the Multiboot2 header
+-structure and the Multiboot2 information structure.
++screen. The file @file{multiboot2.h} defines some C preprocessor
++macros, such as the magic number for the Multiboot2 header, the
++Multiboot2 header structure and the Multiboot2 information structure.
+ 
+ @menu
+ * multiboot2.h::
 -- 
 2.26.2
 
