@@ -1,43 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jXv7v-0004xK-4Y
-	for mharc-grub-devel@gnu.org; Sun, 10 May 2020 19:12:55 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45798)
+	id 1jY9Lj-0001Ww-M3
+	for mharc-grub-devel@gnu.org; Mon, 11 May 2020 10:24:07 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57772)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jXv7u-0004vv-1l
- for grub-devel@gnu.org; Sun, 10 May 2020 19:12:54 -0400
-Received: from mailout01.mx.bawue.net ([193.7.176.62]:57857)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jXv7t-0006x4-3H
- for grub-devel@gnu.org; Sun, 10 May 2020 19:12:53 -0400
-Received: from infty.fritz.box (p5B17584C.dip0.t-ipconnect.de [91.23.88.76])
- (Authenticated sender: pdim@bawue.de)
- by smtp.bawue.net (Postfix) with ESMTPSA id 2F5F72047F;
- Mon, 11 May 2020 01:12:48 +0200 (CEST)
-From: Hans Ulrich Niedermann <hun@n-dimensional.de>
-To: grub-devel@gnu.org
-Cc: Hans Ulrich Niedermann <hun@n-dimensional.de>
-Subject: [PATCH v4 3/3] docs: Remove docs for non-existing uppermem command
-Date: Mon, 11 May 2020 01:12:31 +0200
-Message-Id: <20200510231232.269459-4-hun@n-dimensional.de>
-X-Mailer: git-send-email 2.26.2
-In-Reply-To: <20200510231232.269459-1-hun@n-dimensional.de>
-References: <20200510231232.269459-1-hun@n-dimensional.de>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1jY9Li-0001Wc-NT
+ for grub-devel@gnu.org; Mon, 11 May 2020 10:24:06 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:35636)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1jY9Lg-00009c-Bl
+ for grub-devel@gnu.org; Mon, 11 May 2020 10:24:06 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:50548 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1949239AbgEKOX7 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 11 May 2020 16:23:59 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Mon, 11 May 2020 16:23:56 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: "Chen, Zide" <zide.chen@intel.com>
+Cc: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Re: [PATCH] multiboot2: Add module relocatable tag to support
+ modules relocation
+Message-ID: <20200511142356.xfnudiut6ov7fukf@tomti.i.net-space.pl>
+References: <20200416225609.1049-1-zide.chen@intel.com>
+ <20200507125340.agjqjyz3dzt2akff@tomti.i.net-space.pl>
+ <636297D5EBADD745BF4BDD83AA58243931FF7572@ORSMSX102.amr.corp.intel.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.74
- (1EAE2D44) on relay01.mx.bawue.net using milter-sssp 0.1.0
-X-Virus-Scan: Found to be clean.
-Received-SPF: pass client-ip=193.7.176.62; envelope-from=hun@n-dimensional.de;
- helo=mailout01.mx.bawue.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/10 19:12:51
-X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
-X-Spam_score_int: -25
-X-Spam_score: -2.6
-X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
- SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <636297D5EBADD745BF4BDD83AA58243931FF7572@ORSMSX102.amr.corp.intel.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/11 10:23:59
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_PASS=-0.001,
+ URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -50,60 +53,98 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 10 May 2020 23:12:54 -0000
+X-List-Received-Date: Mon, 11 May 2020 14:24:06 -0000
 
-Remove all documentation of and mentions of the uppermem
-command from the docs/grub.texi file.
+On Thu, May 07, 2020 at 09:31:24PM +0000, Chen, Zide wrote:
+> Hi Daniel,
+>
+> Thank you very much for your review! Comments inline:
+>
+> Best Regards,
+> Zide
+>
+> > -----Original Message-----
+> > From: Daniel Kiper <dkiper@net-space.pl>
+> > Sent: Thursday, May 7, 2020 5:54 AM
+> > To: Chen, Zide <zide.chen@intel.com>
+> > Cc: grub-devel@gnu.org
+> > Subject: Re: [PATCH] multiboot2: Add module relocatable tag to support modules relocation
+> >
+> > On Thu, Apr 16, 2020 at 03:56:08PM -0700, Zide Chen wrote:
+> > > Also change the name from "relocatable header tag" to "kernel relocatable
+> > > tag" to make it less confusing. These two tags are independent from each
+> > > other.
+> >
+> > First of all, the commit message should say what the patch does and why.
+> > Just in a few words. You do not need to repeat everything from below.
+> > Though it have to be clear what happens without looking at the patch content.
+>
+> Yes, will do.
+>
+> > Additionally, may I ask you to send new patch for Multiboo2 spec with
+> > "[MULTIBOOT2 SPEC PATCH]" subject prefix instead of normal "[PATCH]" one?
+>
+> Yes, will do.
+>
+> > > Signed-off-by: Zide Chen <zide.chen@intel.com>
+> > > ---
+> > >  doc/multiboot.texi | 51 +++++++++++++++++++++++++++++++++++++++++-----
+> > >  doc/multiboot2.h   | 11 ++++++++++
+> > >  2 files changed, 57 insertions(+), 5 deletions(-)
+> > >
+> > > diff --git a/doc/multiboot.texi b/doc/multiboot.texi
+> > > index df8a0d056e76..bf0150dc86a0 100644
+> > > --- a/doc/multiboot.texi
+> > > +++ b/doc/multiboot.texi
+> > > @@ -355,7 +355,8 @@ executable header.
+> > >  * Console header tags::
+> > >  * Module alignment tag::
+> > >  * EFI boot services tag::
+> > > -* Relocatable header tag::
+> > > +* Kernel relocatable tag::
+> > > +* Module relocatable tag::
+> >
+> > IMO this is not "Module relocatable tag". It is rather "Module load
+> > preferences tag".
+>
+> Sure, I can change the name. I chose this name because the contain of this new tag is almost identical to the
+> relocatable header tag.
+>
+> > >  @end menu
+> > >
+> > > @@ -691,8 +692,8 @@ u32     | size = 8          |
+> > >  This tag indicates that payload supports starting without
+> > >  terminating boot services.
+> > >
+> > > -@node Relocatable header tag
+> > > -@subsection Relocatable header tag
+> > > +@node Kernel relocatable tag
+> > > +@subsection Kernel relocatable tag
+> >
+> > I am OK with this change. However, it should be done in separate patch.
+>
+> If this new tag is not named as "module relocatable tag", then I don't think it's needed to do this name changing any more,
+> since now these two names are not confusing any more.
 
-The uppermem command is not implemented in the GRUB source
-at all and appears to never have been implemented despite
-former plans to add an uppermem command.
+OK.
 
-To reduce user confusion, this even removes the paragraph
-describing how GRUB's uppermem command was supposed to
-complement the Linux kernel's mem= parameter.
+[...]
 
-Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional.de>
+> > > +highest possible address but not higher than max_addr.
+> >
+> > After reading all threads related to this change somehow I got an
+> > impression that you want to use this tag to ask the booloader to load
+> > the modules above the kernel. Am I right? If this is true then we should
+> > have another value, 4, which says: please load modules above the kernel.
+> > ...and maybe 8 for below the kernel... Or vice versa would be better.
+> > Otherwise IMO you will be playing games with relocatable tag and this
+> > new tag to gain what you want. This will be not nice and maybe not very
+> > reliable.
+>
+> Not really. My purpose is to load modules not in the lower address and it doesn't
+> Matter whether it's loaded before or after kernel image.
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 0f7886bb6..d51ad0e25 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -1114,12 +1114,6 @@ grub> @kbd{initrd16 /initrd}
- Finally, run the command @command{boot} (@pxref{boot}).
- @end enumerate
- 
--@strong{Caution:} If you use an initrd and specify the @samp{mem=}
--option to the kernel to let it use less than actual memory size, you
--will also have to specify the same memory size to GRUB. To let GRUB know
--the size, run the command @command{uppermem} @emph{before} loading the
--kernel. @xref{uppermem}, for more information.
--
- 
- @node NetBSD
- @subsection NetBSD
-@@ -4031,7 +4025,6 @@ you forget a command, you can run the command @command{help}
- * true::                        Do nothing, successfully
- * trust::                       Add public key to list of trusted keys
- * unset::                       Unset an environment variable
--* uppermem::                    Set the upper memory size
- @comment * vbeinfo::                     List available video modes
- * verify_detached::             Verify detached digital signature
- * videoinfo::                   List available video modes
-@@ -5349,12 +5342,6 @@ Unset the environment variable @var{envvar}.
- @end deffn
- 
- 
--@node uppermem
--@subsection uppermem
--
--This command is not yet implemented for GRUB 2, although it is planned.
--
--
- @ignore
- @node vbeinfo
- @subsection vbeinfo
--- 
-2.26.2
+Then you can ignore my comment above.
 
+Daniel
 
