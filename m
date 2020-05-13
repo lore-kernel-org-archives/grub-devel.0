@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jYuBT-0007Tu-CP
-	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 12:24:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46730)
+	id 1jYuLK-0005YD-6O
+	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 12:34:50 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48284)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jYuBS-0007Sj-Fl
- for grub-devel@gnu.org; Wed, 13 May 2020 12:24:38 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:39240)
+ id 1jYuLH-0005TI-VY
+ for grub-devel@gnu.org; Wed, 13 May 2020 12:34:48 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:39253)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jYuBN-0008Ou-TN
- for grub-devel@gnu.org; Wed, 13 May 2020 12:24:38 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54850 "EHLO
+ id 1jYuLG-0002uP-K2
+ for grub-devel@gnu.org; Wed, 13 May 2020 12:34:47 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54856 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1950828AbgEMQYb (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 13 May 2020 18:24:31 +0200
+ id S1950828AbgEMQem (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 13 May 2020 18:34:42 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 13 May 2020 18:24:28 +0200
+Date: Wed, 13 May 2020 18:34:40 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Hans Ulrich Niedermann <hun@n-dimensional.de>
 Cc: grub-devel@gnu.org
-Subject: Re: [MULTIBOOT2 SPEC PATCH v3 3/4] multiboot2: Make example kernel
- build at least for i386
-Message-ID: <20200513162428.o2fvck445yxiknwh@tomti.i.net-space.pl>
+Subject: Re: [MULTIBOOT2 SPEC PATCH v3 4/4] multiboot2: fix example kernel
+ header tag alignment
+Message-ID: <20200513163440.kdw3xasvupnjzpbi@tomti.i.net-space.pl>
 References: <20200508045049.397997-1-hun@n-dimensional.de>
- <20200508045049.397997-4-hun@n-dimensional.de>
+ <20200508045049.397997-5-hun@n-dimensional.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200508045049.397997-4-hun@n-dimensional.de>
+In-Reply-To: <20200508045049.397997-5-hun@n-dimensional.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -38,8 +38,8 @@ X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_PASS=-0.001,
- URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ SPF_PASS=-0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -52,42 +52,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 May 2020 16:24:38 -0000
+X-List-Received-Date: Wed, 13 May 2020 16:34:48 -0000
 
-On Fri, May 08, 2020 at 06:50:48AM +0200, Hans Ulrich Niedermann wrote:
-> The example kernel has assembly language boot code for both
-> i386 and mips, but the mips assembly code used to be built
-> unconditionally, even if the build is using non-mips build
-> tools such as for x86_64 or i386.
+On Fri, May 08, 2020 at 06:50:49AM +0200, Hans Ulrich Niedermann wrote:
+> Properly align all Multiboot2 header tags to 8 byte
+> boundaries as per the Multiboot2 specification.
 >
-> This makes the example kernel build at least for i386, both
-> on i386 and on x86_64 hosts.
+> Note that the assembler directive ".align 8" is machine
+> dependent: On i386, it means "align to 8 byte boundary".
+> On mips, it means that the lower 8 bits of address must
+> be zero, i.e. ".align 8" aligns to a 256 byte boundary!
 >
->   * renames the i386 boot code from boot.S to boot_i386.S
->     to go along with the mips boot code in boot_mips.S
+> Therefore, this changes boot_mips.S to use ".balign 8"
+> where it had mistakenly used ".align 8" before.
 >
->   * adds AC_CANONICAL_HOST to select the proper boot code:
->
->       * i386 if building on x86_64 (adds -m32) or on i[3456]86
->       * mips if building for mips*
->       * do not build the kernel if building for another system
->
->   * adds m4 quoting and uses AS_HELP_STRING use in configure.ac
->
->   * fixes the name of the constants used in boot_i386.S
->     to use the actual constant names from multiboot2.h
->
->   * documents both boot_i386.S and boot_mips.S in the
->     multiboot.texi page
+> The boot_i386.S file keeps using ".align 8".
 
-May I ask you to split this patch into logical parts?
+I would use ".balign 8" everywhere to avoid confusion.
 
-> Building the example kernel for mips still needs some work, as
-> I have not managed to build for mips yet with either my
-> mips64-linux-gnu cross-compilation toolchain on Fedora 32 or
-> on my Debian 10.3 MIPS install running in qemu-system-mips.
+> Note also that the Multiboot2 header termination tag
+> (unfortunately unlabeled in the source) actually needs
+> that extra alignment to an 8 byte boundary, as the
+> preceding tag (framebuffer_tag_start) is 20 bytes long
+> which is not a multiple of 8.
+>
+> You can add "-Wa,-adhlns=$(@:.o=.lst)" to kernel_CCASFLAGS
+> to generate a listing file which shows the offsets of the
+> labels in the boot_*.S files to verify the alignment issues.
+>
+> Note also that the "grub-file --is-x86-multiboot2" utility
+> does not recognize the wrong alignment of the Multiboot2
+> header tags, as it only considers the beginning of the
+> Multiboot2 header and completely ignores the Multiboot2
+> header tags.
 
-This is not big deal. We can fix it later.
+Please also mention here that you are additionally fixing
+some formatting errors.
 
 Daniel
 
