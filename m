@@ -1,37 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jYqec-0003zT-Sc
-	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 08:38:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38884)
+	id 1jYqhF-0004ss-Aq
+	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 08:41:13 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39160)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jYqeb-0003y8-Oh
- for grub-devel@gnu.org; Wed, 13 May 2020 08:38:29 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:38810)
+ id 1jYqhD-0004rr-9q
+ for grub-devel@gnu.org; Wed, 13 May 2020 08:41:11 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:38830)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jYqea-0006UN-Uj
- for grub-devel@gnu.org; Wed, 13 May 2020 08:38:29 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54582 "EHLO
+ id 1jYqhC-0006ym-KP
+ for grub-devel@gnu.org; Wed, 13 May 2020 08:41:11 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54586 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1947705AbgEMMiV (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 13 May 2020 14:38:21 +0200
+ id S392078AbgEMMlJ (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 13 May 2020 14:41:09 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 13 May 2020 14:38:13 +0200
+Date: Wed, 13 May 2020 14:41:07 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: grub-devel@gnu.org,
- Renaud =?iso-8859-1?Q?M=E9trich?= <rmetrich@redhat.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH] envblk: Fix buffer overrun when attempting to shrink a
- variable value
-Message-ID: <20200513123813.37enuxb5w3k3gnun@tomti.i.net-space.pl>
-References: <20200512123225.2910561-1-javierm@redhat.com>
+To: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] verifiers: Add verify string debug message
+Message-ID: <20200513124107.bycb7res2tlztxfo@tomti.i.net-space.pl>
+References: <20200513085341.50170-1-tianjia.zhang@linux.alibaba.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20200512123225.2910561-1-javierm@redhat.com>
+In-Reply-To: <20200513085341.50170-1-tianjia.zhang@linux.alibaba.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -54,42 +50,13 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 May 2020 12:38:30 -0000
+X-List-Received-Date: Wed, 13 May 2020 12:41:11 -0000
 
-On Tue, May 12, 2020 at 02:32:25PM +0200, Javier Martinez Canillas wrote:
-> If an existing variable is set with a value whose length is smaller than
-> the current value, a memory corruption can happen due copying padding '#'
-> characters outside of the environment block buffer.
+On Wed, May 13, 2020 at 04:53:41PM +0800, Tianjia Zhang wrote:
+> Like grub_verifiers_open(), the grub_verify_string() should also
+> display this debug message, which is very helpful for debugging.
 >
-> This is caused by a wrong calculation of the previous free space position
-> after moving backward the characters that followed the old variable value.
->
-> That position is calculated to fill the remaining of the buffer with the
-> padding '#' characters. But since isn't calculated correctly, it can lead
-> to copies outside of the buffer.
->
-> The issue can be reproduced by creating a variable with a large value and
-> then try to set a new value that is much smaller:
->
-> $ grub2-editenv --version
-> grub2-editenv (GRUB) 2.04
->
-> $ grub2-editenv env create
->
-> $ grub2-editenv env set a="$(for i in {1..500}; do var="b$var"; done; echo $var)"
->
-> $ wc -c env
-> 1024 grubenv
->
-> $ grub2-editenv env set a="$(for i in {1..50}; do var="b$var"; done; echo $var)"
-> malloc(): corrupted top size
-> Aborted (core dumped)
->
-> $ wc -c env
-> 0 grubenv
->
-> Reported-by: Renaud Métrich <rmetrich@redhat.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+> Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
