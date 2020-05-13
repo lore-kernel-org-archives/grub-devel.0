@@ -1,80 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jYq8r-0000m4-Rw
-	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 08:05:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34586)
+	id 1jYqec-0003zT-Sc
+	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 08:38:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38884)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1jYq8p-0000jk-Ux
- for grub-devel@gnu.org; Wed, 13 May 2020 08:05:39 -0400
-Received: from userp2120.oracle.com ([156.151.31.85]:49970)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1jYq8n-0007yZ-3v
- for grub-devel@gnu.org; Wed, 13 May 2020 08:05:39 -0400
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
- by userp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 04DC37vQ061230;
- Wed, 13 May 2020 12:05:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=from : to : cc :
- subject : date : message-id; s=corp-2020-01-29;
- bh=a+XDhTmbeddYxWbBL7h7psNxdrQVIVjPUss6uZX6OGk=;
- b=qI+oozflVsyeL5qJO1M9IPrjqHANFcOGxnVuz9H8LaPr7tcjKNQ3hEK6rBu0sNlvlGDY
- VciL9zStMfyva7U4GZBBZQe4aNzf+KVSIEEqut0ayPoTzkANoCttBIRVVVwBLFP/5kUU
- oE3Hdw5Q91PjNAqlEMX32Lob5z2R8Uvj65te/3oqhvocrK7ljCTzo8lV+g0sLpBv8Y5i
- eLu9jz0BFGRI6h1x7n96tVmIsHqT7hY9QplKdyaIpOR5KgGSI1tSnzrDJroYmgJUoRpx
- CRBBk5nQzS9wkfeh0Xfh7ka9/GrPwreJNPzYrG5HmqzXVJfXIYwaf8L/XnG4sVujM6Uz uw== 
-Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
- by userp2120.oracle.com with ESMTP id 3100xwkqyn-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
- Wed, 13 May 2020 12:05:24 +0000
-Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
- by userp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 04DBw1LY139575;
- Wed, 13 May 2020 12:03:24 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
- by userp3030.oracle.com with ESMTP id 3100yeefvn-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 13 May 2020 12:03:24 +0000
-Received: from abhmp0009.oracle.com (abhmp0009.oracle.com [141.146.116.15])
- by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 04DC3F4R019529;
- Wed, 13 May 2020 12:03:15 GMT
-Received: from tomti.i.net-space.pl (/10.175.212.163)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Wed, 13 May 2020 05:03:14 -0700
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: grub-devel@gnu.org
-Cc: eschwartz@archlinux.org, floppym@gentoo.org, glaubitz@physik.fu-berlin.de, 
- javierm@redhat.com, leif@nuviainc.com, olaf@aepfle.de,
- phcoder@gmail.com, pjones@redhat.com
-Subject: [PATCH v3 0/5] Various build and doc fixes
-Date: Wed, 13 May 2020 14:02:46 +0200
-Message-Id: <20200513120251.9861-1-daniel.kiper@oracle.com>
-X-Mailer: git-send-email 2.11.0
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9619
- signatures=668687
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
- malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=1 adultscore=0 mlxscore=0 mlxlogscore=759
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2004280000
- definitions=main-2005130109
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9619
- signatures=668687
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
- cotscore=-2147483648 bulkscore=0
- phishscore=0 adultscore=0 mlxlogscore=808 lowpriorityscore=0
- impostorscore=0 spamscore=0 malwarescore=0 priorityscore=1501 mlxscore=0
- suspectscore=1 clxscore=1015 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.12.0-2004280000 definitions=main-2005130109
-Received-SPF: pass client-ip=156.151.31.85;
- envelope-from=daniel.kiper@oracle.com; helo=userp2120.oracle.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/13 08:03:43
-X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001,
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1jYqeb-0003y8-Oh
+ for grub-devel@gnu.org; Wed, 13 May 2020 08:38:29 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:38810)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1jYqea-0006UN-Uj
+ for grub-devel@gnu.org; Wed, 13 May 2020 08:38:29 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54582 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1947705AbgEMMiV (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 13 May 2020 14:38:21 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 13 May 2020 14:38:13 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: grub-devel@gnu.org,
+ Renaud =?iso-8859-1?Q?M=E9trich?= <rmetrich@redhat.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH] envblk: Fix buffer overrun when attempting to shrink a
+ variable value
+Message-ID: <20200513123813.37enuxb5w3k3gnun@tomti.i.net-space.pl>
+References: <20200512123225.2910561-1-javierm@redhat.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20200512123225.2910561-1-javierm@redhat.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/13 08:38:22
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_PASS=-0.001,
  URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -88,24 +54,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 May 2020 12:05:40 -0000
+X-List-Received-Date: Wed, 13 May 2020 12:38:30 -0000
 
-Hey,
+On Tue, May 12, 2020 at 02:32:25PM +0200, Javier Martinez Canillas wrote:
+> If an existing variable is set with a value whose length is smaller than
+> the current value, a memory corruption can happen due copying padding '#'
+> characters outside of the environment block buffer.
+>
+> This is caused by a wrong calculation of the previous free space position
+> after moving backward the characters that followed the old variable value.
+>
+> That position is calculated to fill the remaining of the buffer with the
+> padding '#' characters. But since isn't calculated correctly, it can lead
+> to copies outside of the buffer.
+>
+> The issue can be reproduced by creating a variable with a large value and
+> then try to set a new value that is much smaller:
+>
+> $ grub2-editenv --version
+> grub2-editenv (GRUB) 2.04
+>
+> $ grub2-editenv env create
+>
+> $ grub2-editenv env set a="$(for i in {1..500}; do var="b$var"; done; echo $var)"
+>
+> $ wc -c env
+> 1024 grubenv
+>
+> $ grub2-editenv env set a="$(for i in {1..50}; do var="b$var"; done; echo $var)"
+> malloc(): corrupted top size
+> Aborted (core dumped)
+>
+> $ wc -c env
+> 0 grubenv
+>
+> Reported-by: Renaud Métrich <rmetrich@redhat.com>
+> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 
-As in subject... Please review...
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
-
- INSTALL      | 47 +++++++++++++++++++++++++++++++----------------
- autogen.sh   |  2 +-
- configure.ac | 19 ++++++++++++++-----
- 3 files changed, 46 insertions(+), 22 deletions(-)
-
-Daniel Kiper (5):
-      configure: Drop unneeded TARGET_CFLAGS expansion
-      configure: Set gnu99 C language standard by default
-      INSTALL/configure: Update install doc and configure comment
-      INSTALL: Update configure example
-      autogen: Replace -iname with -ipath in find command
-
 
