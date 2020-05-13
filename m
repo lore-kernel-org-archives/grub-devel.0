@@ -1,41 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jYr7p-0000sR-2H
-	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 09:08:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43226)
+	id 1jYrCk-000471-Oj
+	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 09:13:46 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44042)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1jYr7m-0000qn-9R
- for grub-devel@gnu.org; Wed, 13 May 2020 09:08:38 -0400
-Received: from out30-56.freemail.mail.aliyun.com ([115.124.30.56]:54525)
+ id 1jYrCi-00046g-Ol
+ for grub-devel@gnu.org; Wed, 13 May 2020 09:13:44 -0400
+Received: from out30-43.freemail.mail.aliyun.com ([115.124.30.43]:57475)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1jYr7h-0005cT-53
- for grub-devel@gnu.org; Wed, 13 May 2020 09:08:34 -0400
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R621e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=e01e01419;
+ id 1jYrCd-0006lN-P6
+ for grub-devel@gnu.org; Wed, 13 May 2020 09:13:41 -0400
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R171e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=e01e04407;
  MF=tianjia.zhang@linux.alibaba.com; NM=1; PH=DS; RN=2; SR=0;
- TI=SMTPD_---0TyRaRuo_1589375300; 
-Received: from 30.27.118.56(mailfrom:tianjia.zhang@linux.alibaba.com
- fp:SMTPD_---0TyRaRuo_1589375300) by smtp.aliyun-inc.com(127.0.0.1);
- Wed, 13 May 2020 21:08:20 +0800
-Subject: Re: [PATCH] tpm: Remove redundant function grub_tpm_measure
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-References: <20200513085353.50251-1-tianjia.zhang@linux.alibaba.com>
- <20200513124517.s57l36ajsn3iplua@tomti.i.net-space.pl>
+ TI=SMTPD_---0TyROO0b_1589375610; 
+Received: from localhost(mailfrom:tianjia.zhang@linux.alibaba.com
+ fp:SMTPD_---0TyROO0b_1589375610) by smtp.aliyun-inc.com(127.0.0.1);
+ Wed, 13 May 2020 21:13:30 +0800
 From: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
-Message-ID: <21b1e5fb-e611-21a9-dec1-2794e0662ad8@linux.alibaba.com>
-Date: Wed, 13 May 2020 21:08:19 +0800
-User-Agent: Mozilla/5.0 (Windows NT 6.1; WOW64; rv:68.0) Gecko/20100101
- Thunderbird/68.8.0
-MIME-Version: 1.0
-In-Reply-To: <20200513124517.s57l36ajsn3iplua@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=gbk; format=flowed
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=115.124.30.56;
+To: grub-devel@gnu.org
+Cc: tianjia.zhang@linux.alibaba.com
+Subject: [PATCH v2] tpm: Rename function grub_tpm_log_event to grub_tpm_measure
+Date: Wed, 13 May 2020 21:13:29 +0800
+Message-Id: <20200513131329.52233-1-tianjia.zhang@linux.alibaba.com>
+X-Mailer: git-send-email 2.17.1
+Received-SPF: pass client-ip=115.124.30.43;
  envelope-from=tianjia.zhang@linux.alibaba.com;
- helo=out30-56.freemail.mail.aliyun.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/13 09:08:26
+ helo=out30-43.freemail.mail.aliyun.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/13 09:13:32
 X-ACL-Warn: Detected OS   = Linux 3.x [generic] [fuzzy]
 X-Spam_score_int: -98
 X-Spam_score: -9.9
@@ -55,26 +48,62 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 May 2020 13:08:38 -0000
+X-List-Received-Date: Wed, 13 May 2020 13:13:44 -0000
 
+grub_tpm_log_event() and grub_tpm_measure() are two functions that
+have the same effect, so keep grub_tpm_log_event() and rename it
+to grub_tpm_measure(). There is also a more clear semantics.
 
+Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
+---
+ grub-core/commands/efi/tpm.c | 2 +-
+ grub-core/commands/tpm.c     | 7 -------
+ include/grub/tpm.h           | 2 --
+ 3 files changed, 1 insertion(+), 10 deletions(-)
 
-On 2020/5/13 20:45, Daniel Kiper wrote:
-> On Wed, May 13, 2020 at 04:53:53PM +0800, Tianjia Zhang wrote:
->> The grub_tpm_measure() is only used by tpm.c, and this function
->> is the simple wrapper of grub_tpm_event_log(). So remove it and
->> keep the code cleaner.
->>
->> Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
-> 
-> I would prefer if you drop existing grub_tpm_measure() and rename
-> grub_tpm_log_event() to grub_tpm_measure().
-> 
-> Daniel
-> 
+diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
+index 6a6cd0d83..3ea37a15e 100644
+--- a/grub-core/commands/efi/tpm.c
++++ b/grub-core/commands/efi/tpm.c
+@@ -319,7 +319,7 @@ grub_tpm2_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
+ }
+ 
+ grub_err_t
+-grub_tpm_log_event (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
++grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
+ 		    const char *description)
+ {
+   grub_efi_handle_t tpm_handle;
+diff --git a/grub-core/commands/tpm.c b/grub-core/commands/tpm.c
+index 1441c494d..2052c36ea 100644
+--- a/grub-core/commands/tpm.c
++++ b/grub-core/commands/tpm.c
+@@ -29,13 +29,6 @@
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+-grub_err_t
+-grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
+-		  const char *description)
+-{
+-  return grub_tpm_log_event (buf, size, pcr, description);
+-}
+-
+ static grub_err_t
+ grub_tpm_verify_init (grub_file_t io,
+ 		      enum grub_file_type type __attribute__ ((unused)),
+diff --git a/include/grub/tpm.h b/include/grub/tpm.h
+index dfcbe8372..304507957 100644
+--- a/include/grub/tpm.h
++++ b/include/grub/tpm.h
+@@ -77,6 +77,4 @@ grub_err_t grub_tpm_measure (unsigned char *buf, grub_size_t size,
+ grub_err_t grub_tpm_init (void);
+ grub_err_t grub_tpm_execute (PassThroughToTPM_InputParamBlock *inbuf,
+ 			     PassThroughToTPM_OutputParamBlock *outbuf);
+-grub_err_t grub_tpm_log_event (unsigned char *buf, grub_size_t size,
+-			       grub_uint8_t pcr, const char *description);
+ #endif
+-- 
+2.17.1
 
-Yes, this is a good idea, I will make another v2 patch.
-
-Thanks and best,
-Tianjia
 
