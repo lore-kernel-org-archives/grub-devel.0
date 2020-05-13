@@ -1,33 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jYqlN-0005dU-09
-	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 08:45:29 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39700)
+	id 1jYqpq-0007F9-V5
+	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 08:50:06 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40214)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jYqlK-0005bB-Lk
- for grub-devel@gnu.org; Wed, 13 May 2020 08:45:26 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:38840)
+ id 1jYqpp-0007Dy-J7
+ for grub-devel@gnu.org; Wed, 13 May 2020 08:50:05 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:38866)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jYqlJ-00082K-Q6
- for grub-devel@gnu.org; Wed, 13 May 2020 08:45:26 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54590 "EHLO
+ id 1jYqpo-0000RT-Uy
+ for grub-devel@gnu.org; Wed, 13 May 2020 08:50:05 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54610 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S392078AbgEMMpX (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 13 May 2020 14:45:23 +0200
+ id S392078AbgEMMuB (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 13 May 2020 14:50:01 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 13 May 2020 14:45:17 +0200
+Date: Wed, 13 May 2020 14:49:56 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
+To: Jacob Kroon <jacob.kroon@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] tpm: Remove redundant function grub_tpm_measure
-Message-ID: <20200513124517.s57l36ajsn3iplua@tomti.i.net-space.pl>
-References: <20200513085353.50251-1-tianjia.zhang@linux.alibaba.com>
+Subject: Re: [PATCH] docs/grub: Support for probing partition UUID on MSDOS
+ disks
+Message-ID: <20200513124956.ezoo4ceanjknv2qc@tomti.i.net-space.pl>
+References: <20200513090437.225936-1-jacob.kroon@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200513085353.50251-1-tianjia.zhang@linux.alibaba.com>
+In-Reply-To: <20200513090437.225936-1-jacob.kroon@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,17 +51,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 May 2020 12:45:26 -0000
+X-List-Received-Date: Wed, 13 May 2020 12:50:05 -0000
 
-On Wed, May 13, 2020 at 04:53:53PM +0800, Tianjia Zhang wrote:
-> The grub_tpm_measure() is only used by tpm.c, and this function
-> is the simple wrapper of grub_tpm_event_log(). So remove it and
-> keep the code cleaner.
+On Wed, May 13, 2020 at 11:04:37AM +0200, Jacob Kroon wrote:
+> Support was implemented in commit
 >
-> Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
+> c7cb11b2198a07098143ecc67b19497ba25df28f
 
-I would prefer if you drop existing grub_tpm_measure() and rename
-grub_tpm_log_event() to grub_tpm_measure().
+Next time please provide commit subject too. E.g. commit c7cb11b21
+(probe: Support probing for msdos PARTUUID).
+
+> Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
+
+...otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
