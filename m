@@ -1,35 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jYqwJ-00033P-AQ
-	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 08:56:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41268)
+	id 1jYqy3-0004Fj-KN
+	for mharc-grub-devel@gnu.org; Wed, 13 May 2020 08:58:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41546)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jYqwH-00031e-LW
- for grub-devel@gnu.org; Wed, 13 May 2020 08:56:45 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:38880)
+ id 1jYqy2-0004Fc-WE
+ for grub-devel@gnu.org; Wed, 13 May 2020 08:58:35 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:38885)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jYqwG-00038G-PE
- for grub-devel@gnu.org; Wed, 13 May 2020 08:56:45 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54622 "EHLO
+ id 1jYqy1-0003Ut-W5
+ for grub-devel@gnu.org; Wed, 13 May 2020 08:58:34 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54624 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S392078AbgEMM4m (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 13 May 2020 14:56:42 +0200
+ id S82923AbgEMM6c (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 13 May 2020 14:58:32 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 13 May 2020 14:56:40 +0200
+Date: Wed, 13 May 2020 14:58:30 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Hans Ulrich Niedermann <hun@n-dimensional.de>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH v4 2/3] docs: Remove docs for non-existing pxe_unload
- command
-Message-ID: <20200513125640.gfcdr7kwitheyr3e@tomti.i.net-space.pl>
+Subject: Re: [PATCH v4 3/3] docs: Remove docs for non-existing uppermem command
+Message-ID: <20200513125830.koy3z5zsh555s7fc@tomti.i.net-space.pl>
 References: <20200510231232.269459-1-hun@n-dimensional.de>
- <20200510231232.269459-3-hun@n-dimensional.de>
+ <20200510231232.269459-4-hun@n-dimensional.de>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200510231232.269459-3-hun@n-dimensional.de>
+In-Reply-To: <20200510231232.269459-4-hun@n-dimensional.de>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,19 +51,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 13 May 2020 12:56:45 -0000
+X-List-Received-Date: Wed, 13 May 2020 12:58:35 -0000
 
-On Mon, May 11, 2020 at 01:12:30AM +0200, Hans Ulrich Niedermann wrote:
-> Remove the documentation of the pxe_unload command from the
-> docs/grub.texi file.
+On Mon, May 11, 2020 at 01:12:31AM +0200, Hans Ulrich Niedermann wrote:
+> Remove all documentation of and mentions of the uppermem
+> command from the docs/grub.texi file.
 >
-> The pxe_unload command is not implemented in the grub source
-> at this time at all. It appears to have been removed in commit
-> 71a78acb0648d3d73c95ab0f021f907499aacc0 (from 2011-07-05).
-
-It seems to me you though about commit 671a78acb (cleanup pxe and efi
-network release). I will fix it before push...
-
+> The uppermem command is not implemented in the GRUB source
+> at all and appears to never have been implemented despite
+> former plans to add an uppermem command.
+>
+> To reduce user confusion, this even removes the paragraph
+> describing how GRUB's uppermem command was supposed to
+> complement the Linux kernel's mem= parameter.
+>
 > Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional.de>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
