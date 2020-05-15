@@ -1,87 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jZYs2-0007Ws-3i
-	for mharc-grub-devel@gnu.org; Fri, 15 May 2020 07:51:18 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34892)
+	id 1jZc2b-0002Fz-HY
+	for mharc-grub-devel@gnu.org; Fri, 15 May 2020 11:14:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50176)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1jZYrz-0007Wl-8k
- for grub-devel@gnu.org; Fri, 15 May 2020 07:51:16 -0400
-Received: from aserp2120.oracle.com ([141.146.126.78]:38028)
+ (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
+ id 1jZc2Z-0002Cs-6q
+ for grub-devel@gnu.org; Fri, 15 May 2020 11:14:23 -0400
+Received: from mailout01.mx.bawue.net ([193.7.176.62]:35150)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1jZYru-0002yB-VV
- for grub-devel@gnu.org; Fri, 15 May 2020 07:51:14 -0400
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
- by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 04FBWuVY045673;
- Fri, 15 May 2020 11:50:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : mime-version : content-type :
- in-reply-to; s=corp-2020-01-29;
- bh=ISHbIjI7hzwKueCMzbJ4q2TvmDy1poq8cl/6jxV4/wk=;
- b=XjDVislis5vU5XIMn3HbyqW7kJPYZ9e2YrpJQDfQBlIuS0FBscwYRnUO3edOXxKMXKVY
- roAsbstR+Dls6escupIjrA5HpwYUR5gFCOEa/QrLDeIPyWXZXN+rKjqtEbJKx5wMnDJK
- X09h5x56HQ5TZ36rsoL+6bSqAhbmC3qfVcsWeh6kg6VaT0F7FJuzJ1PTuOdjFWabWIrM
- l/yx99z13108Dz3H3UCxnM/REIGNrdUe6jpNvYVFDsd06JA2WxvOSKxFxb/X1Gz/FfLE
- iWVz8m+AZdKl9b/X9CiZGw3ByZeBWI8ELkTdyH2f+TRobAuLi7zGpRNOzCC4VST5o2JL 0w== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by aserp2120.oracle.com with ESMTP id 3100xwtffy-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
- Fri, 15 May 2020 11:50:46 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 04FBn2rH167540;
- Fri, 15 May 2020 11:50:45 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
- by aserp3020.oracle.com with ESMTP id 310vjw314n-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 15 May 2020 11:50:45 +0000
-Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
- by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 04FBob3T018094;
- Fri, 15 May 2020 11:50:37 GMT
-Received: from tomti.i.net-space.pl (/10.175.169.105)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Fri, 15 May 2020 04:50:36 -0700
-Date: Fri, 15 May 2020 13:50:32 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Leif Lindholm <leif@nuviainc.com>
-Cc: grub-devel@gnu.org, eschwartz@archlinux.org, floppym@gentoo.org,
- glaubitz@physik.fu-berlin.de, javierm@redhat.com, olaf@aepfle.de,
- phcoder@gmail.com, pjones@redhat.com
-Subject: Re: [PATCH v3 0/5] Various build and doc fixes
-Message-ID: <20200515115032.fynkdnyi4yanp6s7@tomti.i.net-space.pl>
-References: <20200513120251.9861-1-daniel.kiper@oracle.com>
- <20200513124959.GP21486@vanye>
+ (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
+ id 1jZc2U-0005hb-6k
+ for grub-devel@gnu.org; Fri, 15 May 2020 11:14:22 -0400
+Received: from ndim62.fritz.box (p5b17584c.dip0.t-ipconnect.de [91.23.88.76])
+ (Authenticated sender: pdim@bawue.de)
+ by smtp.bawue.net (Postfix) with ESMTPSA id 7DCF420961
+ for <grub-devel@gnu.org>; Fri, 15 May 2020 17:14:06 +0200 (CEST)
+Date: Fri, 15 May 2020 17:14:08 +0200
+User-Agent: K-9 Mail for Android
+In-Reply-To: <20200515034349.133092-24-hun@n-dimensional.de>
+References: <20200515034349.133092-1-hun@n-dimensional.de>
+ <20200515034349.133092-24-hun@n-dimensional.de>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20200513124959.GP21486@vanye>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9621
- signatures=668687
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- bulkscore=0 phishscore=0
- spamscore=0 mlxlogscore=872 malwarescore=0 suspectscore=0 mlxscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2004280000
- definitions=main-2005150102
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9621
- signatures=668687
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
- lowpriorityscore=0
- suspectscore=0 mlxlogscore=910 clxscore=1015 cotscore=-2147483648
- mlxscore=0 phishscore=0 adultscore=0 impostorscore=0 bulkscore=0
- malwarescore=0 priorityscore=1501 classifier=spam adjust=0 reason=mlx
- scancount=1 engine=8.12.0-2004280000 definitions=main-2005150101
-Received-SPF: pass client-ip=141.146.126.78;
- envelope-from=daniel.kiper@oracle.com; helo=aserp2120.oracle.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/15 07:51:07
-X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001,
+Content-Type: multipart/alternative;
+ boundary="----EVBRDC59FPIYRG69PJPXWDT6SVJA31"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [MULTIBOOT2 SPEC PATCH v4 23/27] multiboot2: Generate per object
+ file listings
+To: The development of GNU GRUB <grub-devel@gnu.org>
+From: Hans Ulrich Niedermann <hun@n-dimensional.de>
+Message-ID: <9E8AD7E5-A0C0-4031-8504-1A4DF7AC74DC@n-dimensional.de>
+X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.75
+ (68E3C7FA) on relay01.mx.bawue.net using milter-sssp 0.1.0
+X-Virus-Scan: Found to be clean.
+Received-SPF: pass client-ip=193.7.176.62; envelope-from=hun@n-dimensional.de;
+ helo=mailout01.mx.bawue.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/15 11:14:13
+X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
+X-Spam_score_int: -25
+X-Spam_score: -2.6
+X-Spam_bar: --
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, SPF_PASS=-0.001,
  URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -95,25 +54,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 May 2020 11:51:16 -0000
+X-List-Received-Date: Fri, 15 May 2020 15:14:23 -0000
 
-On Wed, May 13, 2020 at 01:49:59PM +0100, Leif Lindholm wrote:
-> On Wed, May 13, 2020 at 14:02:46 +0200, Daniel Kiper wrote:
-> > Hey,
-> >
-> > As in subject... Please review...
+------EVBRDC59FPIYRG69PJPXWDT6SVJA31
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+I have just noticed that when running the multiboot2 build with "configure =
+CC=3Dclang" instead of going with the default gcc, clang10 will not recogni=
+ze the "-Wa,-adhlns=3D$(@:=2Eo=3D=2Elst)" argument and abort=2E
+
+Ist clang support for the multiboot2 example kernel important? If so, I co=
+uld either comment out those parameter additions, or guard them with a chec=
+k for adhlns support and an AM_CONDITIONAL in configure=2Eac=2E
+
+Am 15=2E Mai 2020 05:43:46 MESZ schrieb Hans Ulrich Niedermann <hun@n-dime=
+nsional=2Ede>:
+>Generate one listing file *=2Elst per object file *=2Eo=2E
 >
-> Hi Daniel,
+>This allows easy examination of the generated machine code,
+>making the example kernel more educational=2E
 >
-> This looks good to me.
+>Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional=2Ede>
+>
+>diff --git a/=2Egitignore b/=2Egitignore
+>index e27a3e0e2=2E=2E7a035c267 100644
+>--- a/=2Egitignore
+>+++ b/=2Egitignore
+>@@ -30,6 +30,7 @@ Makefile
+> /stamp-h1
+>=20
+> # Generated by "make"
+>+*=2Elst
+> *=2Eo
+>=20
+> /doc/*=2ES=2Etexi
+>diff --git a/doc/Makefile=2Eam b/doc/Makefile=2Eam
+>index cb290a0cb=2E=2Ecc07ceec8 100644
+>--- a/doc/Makefile=2Eam
+>+++ b/doc/Makefile=2Eam
+>@@ -1,3 +1,4 @@
+>+CLEANFILES =3D
+> info_TEXINFOS =3D multiboot=2Etexi
+> arch_sources =3D boot_i386=2ES boot_mips=2ES
+>multiboot_TEXINFOS =3D boot_i386=2ES=2Etexi boot_mips=2ES=2Etexi kernel=
+=2Ec=2Etexi
+>multiboot2=2Eh=2Etexi
+>@@ -17,6 +18,10 @@ kernel_CFLAGS =3D $(kernel_cflags) -fno-builtin
+>-nostdinc -O -g -Wall \
+> 	-imacros $(top_builddir)/config=2Eh
+>kernel_LDFLAGS =3D -nostdlib -Wl,-N -Wl,-Ttext -Wl,80100000
+>-Wl,--build-id=3Dnone
+>=20
+>+CLEANFILES       +=3D *=2Elst
+>+kernel_CCASFLAGS +=3D -Wa,-adhlns=3D$(@:=2Eo=3D=2Elst)
+>+kernel_CFLAGS    +=3D -Wa,-adhlns=3D$(@:=2Eo=3D=2Elst)
+>+
+> EXTRA_DIST =3D $(man_MANS) $(noinst_SCRIPTS) \
+> 	$(arch_sources) $(multiboot_TEXINFOS)
+>=20
+>--=20
+>2=2E26=2E2
+>
+>
+>_______________________________________________
+>Grub-devel mailing list
+>Grub-devel@gnu=2Eorg
+>https://lists=2Egnu=2Eorg/mailman/listinfo/grub-devel
 
-Great!
+------EVBRDC59FPIYRG69PJPXWDT6SVJA31
+Content-Type: text/html;
+ charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-> For the series:
-> Reviewed-by: Leif Lindholm <leif@nuviainc.com>
-
-Thanks for review. It looks that patch #2 breaks builds with clang.
-So, I will do not push it this time. I will wait for a fix.
-
-Daniel
+<html><head></head><body>I have just noticed that when running the multiboo=
+t2 build with "configure CC=3Dclang" instead of going with the default gcc,=
+ clang10 will not recognize the "-Wa,-adhlns=3D$(@:=2Eo=3D=2Elst)" argument=
+ and abort=2E<br><br>Ist clang support for the multiboot2 example kernel im=
+portant? If so, I could either comment out those parameter additions, or gu=
+ard them with a check for adhlns support and an AM_CONDITIONAL in configure=
+=2Eac=2E<br><br><div class=3D"gmail_quote">Am 15=2E Mai 2020 05:43:46 MESZ =
+schrieb Hans Ulrich Niedermann &lt;hun@n-dimensional=2Ede&gt;:<blockquote c=
+lass=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt 0=2E8ex; border-left: 1px=
+ solid rgb(204, 204, 204); padding-left: 1ex;">
+<pre class=3D"k9mail">Generate one listing file *=2Elst per object file *=
+=2Eo=2E<br><br>This allows easy examination of the generated machine code,<=
+br>making the example kernel more educational=2E<br><br>Signed-off-by: Hans=
+ Ulrich Niedermann &lt;hun@n-dimensional=2Ede&gt;<br><br>diff --git a/=2Egi=
+tignore b/=2Egitignore<br>index e27a3e0e2=2E=2E7a035c267 100644<br>--- a/=
+=2Egitignore<br>+++ b/=2Egitignore<br>@@ -30,6 +30,7 @@ Makefile<br> /stamp=
+-h1<br> <br> # Generated by "make"<br>+*=2Elst<br> *=2Eo<br> <br> /doc/*=2E=
+S=2Etexi<br>diff --git a/doc/Makefile=2Eam b/doc/Makefile=2Eam<br>index cb2=
+90a0cb=2E=2Ecc07ceec8 100644<br>--- a/doc/Makefile=2Eam<br>+++ b/doc/Makefi=
+le=2Eam<br>@@ -1,3 +1,4 @@<br>+CLEANFILES =3D<br> info_TEXINFOS =3D multibo=
+ot=2Etexi<br> arch_sources =3D boot_i386=2ES boot_mips=2ES<br> multiboot_TE=
+XINFOS =3D boot_i386=2ES=2Etexi boot_mips=2ES=2Etexi kernel=2Ec=2Etexi mult=
+iboot2=2Eh=2Etexi<br>@@ -17,6 +18,10 @@ kernel_CFLAGS =3D $(kernel_cflags) =
+-fno-builtin -nostdinc -O -g -Wall \<br> 	-imacros $(top_builddir)/config=
+=2Eh<br> kernel_LDFLAGS =3D -nostdlib -Wl,-N -Wl,-Ttext -Wl,80100000 -Wl,--=
+build-id=3Dnone<br> <br>+CLEANFILES       +=3D *=2Elst<br>+kernel_CCASFLAGS=
+ +=3D -Wa,-adhlns=3D$(@:=2Eo=3D=2Elst)<br>+kernel_CFLAGS    +=3D -Wa,-adhln=
+s=3D$(@:=2Eo=3D=2Elst)<br>+<br> EXTRA_DIST =3D $(man_MANS) $(noinst_SCRIPTS=
+) \<br> 	$(arch_sources) $(multiboot_TEXINFOS)<br> </pre></blockquote></div=
+></body></html>
+------EVBRDC59FPIYRG69PJPXWDT6SVJA31--
 
