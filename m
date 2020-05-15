@@ -1,28 +1,26 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jZRIh-0002t5-5W
-	for mharc-grub-devel@gnu.org; Thu, 14 May 2020 23:46:19 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55804)
+	id 1jZRIn-00030p-PE
+	for mharc-grub-devel@gnu.org; Thu, 14 May 2020 23:46:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55844)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jZRIe-0002qB-CQ
- for grub-devel@gnu.org; Thu, 14 May 2020 23:46:16 -0400
-Received: from mailout01.mx.bawue.net ([193.7.176.62]:52729)
+ id 1jZRIl-0002xc-Mk
+ for grub-devel@gnu.org; Thu, 14 May 2020 23:46:23 -0400
+Received: from mailout03.mx.bawue.net ([193.7.176.64]:54282)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jZRIa-0000Hs-Hd
- for grub-devel@gnu.org; Thu, 14 May 2020 23:46:16 -0400
+ id 1jZRIh-0000Jm-Lp
+ for grub-devel@gnu.org; Thu, 14 May 2020 23:46:23 -0400
 Received: from infty.fritz.box (p5b17584c.dip0.t-ipconnect.de [91.23.88.76])
  (Authenticated sender: pdim@bawue.de)
- by smtp.bawue.net (Postfix) with ESMTPSA id 263842266F;
- Fri, 15 May 2020 05:46:06 +0200 (CEST)
+ by smtp.bawue.net (Postfix) with ESMTPSA id 1F14F22671;
+ Fri, 15 May 2020 05:46:10 +0200 (CEST)
 From: Hans Ulrich Niedermann <hun@n-dimensional.de>
 To: grub-devel@gnu.org
-Cc: Hans Ulrich Niedermann <hun@n-dimensional.de>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [MULTIBOOT2 SPEC PATCH v4 01/27] multiboot2: Allow autogen.sh to run
- with current gnulib
-Date: Fri, 15 May 2020 05:43:24 +0200
-Message-Id: <20200515034349.133092-2-hun@n-dimensional.de>
+Cc: Hans Ulrich Niedermann <hun@n-dimensional.de>
+Subject: [MULTIBOOT2 SPEC PATCH v4 02/27] multiboot2: Use .gitignore files
+Date: Fri, 15 May 2020 05:43:25 +0200
+Message-Id: <20200515034349.133092-3-hun@n-dimensional.de>
 X-Mailer: git-send-email 2.26.2
 In-Reply-To: <20200515034349.133092-1-hun@n-dimensional.de>
 References: <20200515034349.133092-1-hun@n-dimensional.de>
@@ -31,9 +29,9 @@ Content-Transfer-Encoding: 8bit
 X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.75
  (A93B943C) on relay01.mx.bawue.net using milter-sssp 0.1.0
 X-Virus-Scan: Found to be clean.
-Received-SPF: pass client-ip=193.7.176.62; envelope-from=hun@n-dimensional.de;
- helo=mailout01.mx.bawue.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/14 23:46:11
+Received-SPF: pass client-ip=193.7.176.64; envelope-from=hun@n-dimensional.de;
+ helo=mailout03.mx.bawue.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/14 23:46:17
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
 X-Spam_score_int: -25
 X-Spam_score: -2.6
@@ -52,31 +50,122 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 May 2020 03:46:16 -0000
+X-List-Received-Date: Fri, 15 May 2020 03:46:24 -0000
 
-Current gnulib's gnulib-tool (which is  called by autogen.sh)
-only runs if configure.ac contains at least AC_PREREQ(2.63).
+Add .gitignore file and remove the obsolete .bzrignore file.
 
-Requiring Autoconf 2.63 (release tagged in 2008-09) instead of
-Autoconf 2.59 (release 2.59 tagged in 2003-11, 2.59d in 2006-06)
-should not affect too many systems in 2020.
+As gnulib-tool (called from autogen.sh) insists on creating
+doc/.gitignore (if it does not exist) or updating it (if it is
+missing some patterns gnulib-tool wants ignored by git), we
+add a doc/.gitignore file and the gnulib patterns there.
+
+All other ignore patterns should be in the top-level
+.gitignore file.
 
 Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional.de>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-diff --git a/configure.ac b/configure.ac
-index 585b37a36..8f21b1852 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -12,7 +12,7 @@ dnl "AS IS" CONDITION.  THE FREE SOFTWARE FOUNDATION DISCLAIMS ANY
- dnl LIABILITY OF ANY KIND FOR ANY DAMAGES WHATSOEVER RESULTING FROM THE
- dnl USE OF THIS SOFTWARE.
- 
--AC_PREREQ(2.59)
-+AC_PREREQ(2.63)
- AC_INIT([Multiboot], [2.0], [bug-grub@gnu.org])
- AC_CONFIG_SRCDIR([doc/multiboot.texi])
- AC_CONFIG_HEADER([config.h])
+ delete mode 100644 .bzrignore
+ create mode 100644 .gitignore
+ create mode 100644 doc/.gitignore
+
+diff --git a/.bzrignore b/.bzrignore
+deleted file mode 100644
+index fda459816..000000000
+--- a/.bzrignore
++++ /dev/null
+@@ -1,30 +0,0 @@
+-gendocs.sh
+-lib
+-m4
+-.deps
+-Makefile
+-autom4te.cache
+-config.cache
+-config.h
+-config.log
+-config.status
+-stamp-h
+-stamp-h1
+-doc/Makefile
+-doc/*.info*
+-doc/.deps
+-doc/gendocs_template
+-doc/mdate-sh
+-doc/Makefile.in
+-doc/boot.S.texi
+-doc/kernel
+-doc/kernel.c.texi
+-doc/multiboot.h.texi
+-doc/texinfo.tex
+-Makefile.in
+-aclocal.m4
+-config.h.in
+-configure
+-depcomp
+-install-sh
+-missing
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 000000000..631ff668d
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,46 @@
++# Generated by "autogen.sh"
++Makefile.in
++
++/INSTALL
++/NEWS
++/README
++/aclocal.m4
++/autom4te.cache/
++/compile
++/config.h.in
++/configure
++/depcomp
++/doc/mdate-sh
++/doc/texinfo.tex
++/gendocs.sh
++/install-sh
++/lib/
++/m4/
++/missing
++
++# Generated by "configure"
++.deps/
++Makefile
++
++/config.h
++/config.log
++/config.status
++/stamp-h1
++
++# Generated by "make"
++*.o
++
++/doc/*.S.texi
++/doc/*.c.texi
++/doc/*.h.texi
++/doc/kernel
++/doc/multiboot.info*
++/doc/stamp-vti
++/doc/version.texi
++
++# Generated by "make web-manual"
++/doc/manual/
++/doc/multiboot.aux
++/doc/multiboot.cp
++/doc/multiboot.log
++/doc/multiboot.toc
+diff --git a/doc/.gitignore b/doc/.gitignore
+new file mode 100644
+index 000000000..c8f86161e
+--- /dev/null
++++ b/doc/.gitignore
+@@ -0,0 +1,4 @@
++# gnulib-tool insists on having these ignore patterns in this file.
++# We keep all other ignore patterns in the top-level .gitignore file.
++/gendocs_template
++/gendocs_template_min
 -- 
 2.26.2
 
