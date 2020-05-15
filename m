@@ -1,44 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jZRL1-0007an-1O
-	for mharc-grub-devel@gnu.org; Thu, 14 May 2020 23:48:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:56370)
+	id 1jZYs2-0007Ws-3i
+	for mharc-grub-devel@gnu.org; Fri, 15 May 2020 07:51:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34892)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jZRKz-0007Vh-30
- for grub-devel@gnu.org; Thu, 14 May 2020 23:48:41 -0400
-Received: from mailout01.mx.bawue.net ([193.7.176.62]:33691)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1jZYrz-0007Wl-8k
+ for grub-devel@gnu.org; Fri, 15 May 2020 07:51:16 -0400
+Received: from aserp2120.oracle.com ([141.146.126.78]:38028)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jZRKx-0000jb-7h
- for grub-devel@gnu.org; Thu, 14 May 2020 23:48:40 -0400
-Received: from infty.fritz.box (p5b17584c.dip0.t-ipconnect.de [91.23.88.76])
- (Authenticated sender: pdim@bawue.de)
- by smtp.bawue.net (Postfix) with ESMTPSA id 9081220942;
- Fri, 15 May 2020 05:48:32 +0200 (CEST)
-From: Hans Ulrich Niedermann <hun@n-dimensional.de>
-To: grub-devel@gnu.org
-Cc: Hans Ulrich Niedermann <hun@n-dimensional.de>
-Subject: [MULTIBOOT2 SPEC PATCH v4 27/27] multiboot2: Add labels around the
- termination tag
-Date: Fri, 15 May 2020 05:43:50 +0200
-Message-Id: <20200515034349.133092-28-hun@n-dimensional.de>
-X-Mailer: git-send-email 2.26.2
-In-Reply-To: <20200515034349.133092-1-hun@n-dimensional.de>
-References: <20200515034349.133092-1-hun@n-dimensional.de>
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1jZYru-0002yB-VV
+ for grub-devel@gnu.org; Fri, 15 May 2020 07:51:14 -0400
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+ by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 04FBWuVY045673;
+ Fri, 15 May 2020 11:50:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : mime-version : content-type :
+ in-reply-to; s=corp-2020-01-29;
+ bh=ISHbIjI7hzwKueCMzbJ4q2TvmDy1poq8cl/6jxV4/wk=;
+ b=XjDVislis5vU5XIMn3HbyqW7kJPYZ9e2YrpJQDfQBlIuS0FBscwYRnUO3edOXxKMXKVY
+ roAsbstR+Dls6escupIjrA5HpwYUR5gFCOEa/QrLDeIPyWXZXN+rKjqtEbJKx5wMnDJK
+ X09h5x56HQ5TZ36rsoL+6bSqAhbmC3qfVcsWeh6kg6VaT0F7FJuzJ1PTuOdjFWabWIrM
+ l/yx99z13108Dz3H3UCxnM/REIGNrdUe6jpNvYVFDsd06JA2WxvOSKxFxb/X1Gz/FfLE
+ iWVz8m+AZdKl9b/X9CiZGw3ByZeBWI8ELkTdyH2f+TRobAuLi7zGpRNOzCC4VST5o2JL 0w== 
+Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
+ by aserp2120.oracle.com with ESMTP id 3100xwtffy-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+ Fri, 15 May 2020 11:50:46 +0000
+Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
+ by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 04FBn2rH167540;
+ Fri, 15 May 2020 11:50:45 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+ by aserp3020.oracle.com with ESMTP id 310vjw314n-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Fri, 15 May 2020 11:50:45 +0000
+Received: from abhmp0005.oracle.com (abhmp0005.oracle.com [141.146.116.11])
+ by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 04FBob3T018094;
+ Fri, 15 May 2020 11:50:37 GMT
+Received: from tomti.i.net-space.pl (/10.175.169.105)
+ by default (Oracle Beehive Gateway v4.0)
+ with ESMTP ; Fri, 15 May 2020 04:50:36 -0700
+Date: Fri, 15 May 2020 13:50:32 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Leif Lindholm <leif@nuviainc.com>
+Cc: grub-devel@gnu.org, eschwartz@archlinux.org, floppym@gentoo.org,
+ glaubitz@physik.fu-berlin.de, javierm@redhat.com, olaf@aepfle.de,
+ phcoder@gmail.com, pjones@redhat.com
+Subject: Re: [PATCH v3 0/5] Various build and doc fixes
+Message-ID: <20200515115032.fynkdnyi4yanp6s7@tomti.i.net-space.pl>
+References: <20200513120251.9861-1-daniel.kiper@oracle.com>
+ <20200513124959.GP21486@vanye>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.75
- (A93B943C) on relay01.mx.bawue.net using milter-sssp 0.1.0
-X-Virus-Scan: Found to be clean.
-Received-SPF: pass client-ip=193.7.176.62; envelope-from=hun@n-dimensional.de;
- helo=mailout01.mx.bawue.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/14 23:46:11
-X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
-X-Spam_score_int: -25
-X-Spam_score: -2.6
-X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
- SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20200513124959.GP21486@vanye>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9621
+ signatures=668687
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
+ bulkscore=0 phishscore=0
+ spamscore=0 mlxlogscore=872 malwarescore=0 suspectscore=0 mlxscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2004280000
+ definitions=main-2005150102
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9621
+ signatures=668687
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ lowpriorityscore=0
+ suspectscore=0 mlxlogscore=910 clxscore=1015 cotscore=-2147483648
+ mlxscore=0 phishscore=0 adultscore=0 impostorscore=0 bulkscore=0
+ malwarescore=0 priorityscore=1501 classifier=spam adjust=0 reason=mlx
+ scancount=1 engine=8.12.0-2004280000 definitions=main-2005150101
+Received-SPF: pass client-ip=141.146.126.78;
+ envelope-from=daniel.kiper@oracle.com; helo=aserp2120.oracle.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/15 07:51:07
+X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001,
+ URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -51,52 +95,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 May 2020 03:48:41 -0000
+X-List-Received-Date: Fri, 15 May 2020 11:51:16 -0000
 
-For code consistency and more clarity as to what these .short
-and .long values actually are, use the same system for labeling
-the terminator header tag as for labeling all other header tags.
+On Wed, May 13, 2020 at 01:49:59PM +0100, Leif Lindholm wrote:
+> On Wed, May 13, 2020 at 14:02:46 +0200, Daniel Kiper wrote:
+> > Hey,
+> >
+> > As in subject... Please review...
+>
+> Hi Daniel,
+>
+> This looks good to me.
 
-This improves the readability of the code, without changing
-the actual output.
+Great!
 
-Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional.de>
+> For the series:
+> Reviewed-by: Leif Lindholm <leif@nuviainc.com>
 
-diff --git a/doc/boot_i386.S b/doc/boot_i386.S
-index 2aa2a92b6..67411b968 100644
---- a/doc/boot_i386.S
-+++ b/doc/boot_i386.S
-@@ -81,9 +81,11 @@ framebuffer_tag_start:
- 	.long 32
- framebuffer_tag_end:
- 	.balign	8
-+terminator_tag_start:
- 	.short MULTIBOOT_HEADER_TAG_END
- 	.short 0
--	.long 8
-+	.long  terminator_tag_end - terminator_tag_start
-+terminator_tag_end:
- multiboot_header_end:
- multiboot_entry:
- 	/* Initialize the stack pointer.  */
-diff --git a/doc/boot_mips.S b/doc/boot_mips.S
-index a6881528f..4d6ac1f67 100644
---- a/doc/boot_mips.S
-+++ b/doc/boot_mips.S
-@@ -85,9 +85,11 @@ framebuffer_tag_start:
- 	.long 32
- framebuffer_tag_end:
- 	.balign	8
-+terminator_tag_start:
- 	.short MULTIBOOT_HEADER_TAG_END
- 	.short 0
--	.long 8
-+	.long  terminator_tag_end - terminator_tag_start
-+terminator_tag_end:
- multiboot_header_end:
- multiboot_entry:
- 	/* Initialize the stack pointer.  */
--- 
-2.26.2
+Thanks for review. It looks that patch #2 breaks builds with clang.
+So, I will do not push it this time. I will wait for a fix.
 
+Daniel
 
