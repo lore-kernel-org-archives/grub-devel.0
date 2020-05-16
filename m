@@ -1,47 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jZc2b-0002Fz-HY
-	for mharc-grub-devel@gnu.org; Fri, 15 May 2020 11:14:25 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50176)
+	id 1jZoBq-0002oT-P9
+	for mharc-grub-devel@gnu.org; Sat, 16 May 2020 00:12:46 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53506)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jZc2Z-0002Cs-6q
- for grub-devel@gnu.org; Fri, 15 May 2020 11:14:23 -0400
-Received: from mailout01.mx.bawue.net ([193.7.176.62]:35150)
+ id 1jZoBp-0002lA-2D
+ for grub-devel@gnu.org; Sat, 16 May 2020 00:12:45 -0400
+Received: from mailout03.mx.bawue.net ([193.7.176.64]:42970)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jZc2U-0005hb-6k
- for grub-devel@gnu.org; Fri, 15 May 2020 11:14:22 -0400
-Received: from ndim62.fritz.box (p5b17584c.dip0.t-ipconnect.de [91.23.88.76])
+ id 1jZoBl-00033o-UH
+ for grub-devel@gnu.org; Sat, 16 May 2020 00:12:44 -0400
+Received: from infty.fritz.box (p5b17584c.dip0.t-ipconnect.de [91.23.88.76])
  (Authenticated sender: pdim@bawue.de)
- by smtp.bawue.net (Postfix) with ESMTPSA id 7DCF420961
- for <grub-devel@gnu.org>; Fri, 15 May 2020 17:14:06 +0200 (CEST)
-Date: Fri, 15 May 2020 17:14:08 +0200
-User-Agent: K-9 Mail for Android
-In-Reply-To: <20200515034349.133092-24-hun@n-dimensional.de>
-References: <20200515034349.133092-1-hun@n-dimensional.de>
- <20200515034349.133092-24-hun@n-dimensional.de>
-MIME-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="----EVBRDC59FPIYRG69PJPXWDT6SVJA31"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [MULTIBOOT2 SPEC PATCH v4 23/27] multiboot2: Generate per object
- file listings
-To: The development of GNU GRUB <grub-devel@gnu.org>
+ by smtp.bawue.net (Postfix) with ESMTPSA id D36AA20962;
+ Sat, 16 May 2020 06:12:32 +0200 (CEST)
 From: Hans Ulrich Niedermann <hun@n-dimensional.de>
-Message-ID: <9E8AD7E5-A0C0-4031-8504-1A4DF7AC74DC@n-dimensional.de>
+To: grub-devel@gnu.org
+Cc: Hans Ulrich Niedermann <hun@n-dimensional.de>
+Subject: [PATCH] docs: Fix build dependency for grub-dev.info
+Date: Sat, 16 May 2020 06:12:30 +0200
+Message-Id: <20200516041230.28124-1-hun@n-dimensional.de>
+X-Mailer: git-send-email 2.26.2
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.75
- (68E3C7FA) on relay01.mx.bawue.net using milter-sssp 0.1.0
+ (50D813E9) on relay01.mx.bawue.net using milter-sssp 0.1.0
 X-Virus-Scan: Found to be clean.
-Received-SPF: pass client-ip=193.7.176.62; envelope-from=hun@n-dimensional.de;
- helo=mailout01.mx.bawue.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/15 11:14:13
+Received-SPF: pass client-ip=193.7.176.64; envelope-from=hun@n-dimensional.de;
+ helo=mailout03.mx.bawue.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/16 00:12:35
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
 X-Spam_score_int: -25
 X-Spam_score: -2.6
 X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_PASS=-0.001,
- URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
+ SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -54,109 +48,28 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 15 May 2020 15:14:23 -0000
+X-List-Received-Date: Sat, 16 May 2020 04:12:45 -0000
 
-------EVBRDC59FPIYRG69PJPXWDT6SVJA31
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+The grub-dev.info target depends on fdl.texi just like grub.info
+does, so grub-dev.info also requires the definition of that
+dependency in grub_dev_TEXINFOS just as grub_TEXINFOS provides
+for grub.info.
 
-I have just noticed that when running the multiboot2 build with "configure =
-CC=3Dclang" instead of going with the default gcc, clang10 will not recogni=
-ze the "-Wa,-adhlns=3D$(@:=2Eo=3D=2Elst)" argument and abort=2E
+Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional.de>
 
-Ist clang support for the multiboot2 example kernel important? If so, I co=
-uld either comment out those parameter additions, or guard them with a chec=
-k for adhlns support and an AM_CONDITIONAL in configure=2Eac=2E
+diff --git a/docs/Makefile.am b/docs/Makefile.am
+index 93eb39627..e110ea9f9 100644
+--- a/docs/Makefile.am
++++ b/docs/Makefile.am
+@@ -3,6 +3,7 @@ AUTOMAKE_OPTIONS = subdir-objects
+ # AM_MAKEINFOFLAGS = --no-split --no-validate
+ info_TEXINFOS = grub.texi grub-dev.texi
+ grub_TEXINFOS = fdl.texi
++grub_dev_TEXINFOS = fdl.texi
+ 
+ EXTRA_DIST = font_char_metrics.png font_char_metrics.txt
+ 
+-- 
+2.26.2
 
-Am 15=2E Mai 2020 05:43:46 MESZ schrieb Hans Ulrich Niedermann <hun@n-dime=
-nsional=2Ede>:
->Generate one listing file *=2Elst per object file *=2Eo=2E
->
->This allows easy examination of the generated machine code,
->making the example kernel more educational=2E
->
->Signed-off-by: Hans Ulrich Niedermann <hun@n-dimensional=2Ede>
->
->diff --git a/=2Egitignore b/=2Egitignore
->index e27a3e0e2=2E=2E7a035c267 100644
->--- a/=2Egitignore
->+++ b/=2Egitignore
->@@ -30,6 +30,7 @@ Makefile
-> /stamp-h1
->=20
-> # Generated by "make"
->+*=2Elst
-> *=2Eo
->=20
-> /doc/*=2ES=2Etexi
->diff --git a/doc/Makefile=2Eam b/doc/Makefile=2Eam
->index cb290a0cb=2E=2Ecc07ceec8 100644
->--- a/doc/Makefile=2Eam
->+++ b/doc/Makefile=2Eam
->@@ -1,3 +1,4 @@
->+CLEANFILES =3D
-> info_TEXINFOS =3D multiboot=2Etexi
-> arch_sources =3D boot_i386=2ES boot_mips=2ES
->multiboot_TEXINFOS =3D boot_i386=2ES=2Etexi boot_mips=2ES=2Etexi kernel=
-=2Ec=2Etexi
->multiboot2=2Eh=2Etexi
->@@ -17,6 +18,10 @@ kernel_CFLAGS =3D $(kernel_cflags) -fno-builtin
->-nostdinc -O -g -Wall \
-> 	-imacros $(top_builddir)/config=2Eh
->kernel_LDFLAGS =3D -nostdlib -Wl,-N -Wl,-Ttext -Wl,80100000
->-Wl,--build-id=3Dnone
->=20
->+CLEANFILES       +=3D *=2Elst
->+kernel_CCASFLAGS +=3D -Wa,-adhlns=3D$(@:=2Eo=3D=2Elst)
->+kernel_CFLAGS    +=3D -Wa,-adhlns=3D$(@:=2Eo=3D=2Elst)
->+
-> EXTRA_DIST =3D $(man_MANS) $(noinst_SCRIPTS) \
-> 	$(arch_sources) $(multiboot_TEXINFOS)
->=20
->--=20
->2=2E26=2E2
->
->
->_______________________________________________
->Grub-devel mailing list
->Grub-devel@gnu=2Eorg
->https://lists=2Egnu=2Eorg/mailman/listinfo/grub-devel
-
-------EVBRDC59FPIYRG69PJPXWDT6SVJA31
-Content-Type: text/html;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-
-<html><head></head><body>I have just noticed that when running the multiboo=
-t2 build with "configure CC=3Dclang" instead of going with the default gcc,=
- clang10 will not recognize the "-Wa,-adhlns=3D$(@:=2Eo=3D=2Elst)" argument=
- and abort=2E<br><br>Ist clang support for the multiboot2 example kernel im=
-portant? If so, I could either comment out those parameter additions, or gu=
-ard them with a check for adhlns support and an AM_CONDITIONAL in configure=
-=2Eac=2E<br><br><div class=3D"gmail_quote">Am 15=2E Mai 2020 05:43:46 MESZ =
-schrieb Hans Ulrich Niedermann &lt;hun@n-dimensional=2Ede&gt;:<blockquote c=
-lass=3D"gmail_quote" style=3D"margin: 0pt 0pt 0pt 0=2E8ex; border-left: 1px=
- solid rgb(204, 204, 204); padding-left: 1ex;">
-<pre class=3D"k9mail">Generate one listing file *=2Elst per object file *=
-=2Eo=2E<br><br>This allows easy examination of the generated machine code,<=
-br>making the example kernel more educational=2E<br><br>Signed-off-by: Hans=
- Ulrich Niedermann &lt;hun@n-dimensional=2Ede&gt;<br><br>diff --git a/=2Egi=
-tignore b/=2Egitignore<br>index e27a3e0e2=2E=2E7a035c267 100644<br>--- a/=
-=2Egitignore<br>+++ b/=2Egitignore<br>@@ -30,6 +30,7 @@ Makefile<br> /stamp=
--h1<br> <br> # Generated by "make"<br>+*=2Elst<br> *=2Eo<br> <br> /doc/*=2E=
-S=2Etexi<br>diff --git a/doc/Makefile=2Eam b/doc/Makefile=2Eam<br>index cb2=
-90a0cb=2E=2Ecc07ceec8 100644<br>--- a/doc/Makefile=2Eam<br>+++ b/doc/Makefi=
-le=2Eam<br>@@ -1,3 +1,4 @@<br>+CLEANFILES =3D<br> info_TEXINFOS =3D multibo=
-ot=2Etexi<br> arch_sources =3D boot_i386=2ES boot_mips=2ES<br> multiboot_TE=
-XINFOS =3D boot_i386=2ES=2Etexi boot_mips=2ES=2Etexi kernel=2Ec=2Etexi mult=
-iboot2=2Eh=2Etexi<br>@@ -17,6 +18,10 @@ kernel_CFLAGS =3D $(kernel_cflags) =
--fno-builtin -nostdinc -O -g -Wall \<br> 	-imacros $(top_builddir)/config=
-=2Eh<br> kernel_LDFLAGS =3D -nostdlib -Wl,-N -Wl,-Ttext -Wl,80100000 -Wl,--=
-build-id=3Dnone<br> <br>+CLEANFILES       +=3D *=2Elst<br>+kernel_CCASFLAGS=
- +=3D -Wa,-adhlns=3D$(@:=2Eo=3D=2Elst)<br>+kernel_CFLAGS    +=3D -Wa,-adhln=
-s=3D$(@:=2Eo=3D=2Elst)<br>+<br> EXTRA_DIST =3D $(man_MANS) $(noinst_SCRIPTS=
-) \<br> 	$(arch_sources) $(multiboot_TEXINFOS)<br> </pre></blockquote></div=
-></body></html>
-------EVBRDC59FPIYRG69PJPXWDT6SVJA31--
 
