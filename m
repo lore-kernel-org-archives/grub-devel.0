@@ -1,55 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jb350-0001QT-LU
-	for mharc-grub-devel@gnu.org; Tue, 19 May 2020 10:18:50 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39192)
+	id 1jb3An-0000pc-Va
+	for mharc-grub-devel@gnu.org; Tue, 19 May 2020 10:24:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40212)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jb34z-0001Oo-8H
- for grub-devel@gnu.org; Tue, 19 May 2020 10:18:49 -0400
-Received: from mail-pg1-x52d.google.com ([2607:f8b0:4864:20::52d]:45614)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jb3Am-0000nB-LN
+ for grub-devel@gnu.org; Tue, 19 May 2020 10:24:48 -0400
+Received: from mail-pg1-x543.google.com ([2607:f8b0:4864:20::543]:45284)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jb34y-0003QS-Bf
- for grub-devel@gnu.org; Tue, 19 May 2020 10:18:48 -0400
-Received: by mail-pg1-x52d.google.com with SMTP id r22so6449946pga.12
- for <grub-devel@gnu.org>; Tue, 19 May 2020 07:18:47 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jb3Al-0004Tb-2M
+ for grub-devel@gnu.org; Tue, 19 May 2020 10:24:48 -0400
+Received: by mail-pg1-x543.google.com with SMTP id r22so6459744pga.12
+ for <grub-devel@gnu.org>; Tue, 19 May 2020 07:24:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:subject:in-reply-to:references:date:message-id:mime-version;
- bh=1DpgtLNyuJQ3/AaLHtAl6l0ovR0ENwcUZL6Pl+uKylY=;
- b=JkAP49TDY2OQ6icxIQK1cZoeLlLiEajhXkhrE2j36VTpCR6Gl+sF16TQBwT9BHlgiE
- GnmHRWpPij2zqdSvathockpuSlEitTpK64f/R8SLJx+6QCtFlTrQuketiUm9ZNDAvxat
- UZedC3RLc1xK+SGYiIJ5weEYn22x9WJc3n9I0=
+ h=from:to:cc:subject:in-reply-to:references:date:message-id
+ :mime-version; bh=dVcMqF0hnMRV5GKKbJohm1Nan3lkcYhhtN2s1Zd7+VY=;
+ b=i7KettXr74cGiIN/jLpILYC9qWCzp7UqhDbmoSUS37MIav9mIj61EPTcKzjjvPoard
+ e0hGYRPa2Rdfeb/w3eSIbgFh76CQBe6REPCVhFc4huYMY/IJfKhS63B8kZxv6X1i0+vc
+ w6KGSNyt0Rm6mEkxpm4eb4Mbz3/oFdvEJxB5U=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:subject:in-reply-to:references:date
+ h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
  :message-id:mime-version;
- bh=1DpgtLNyuJQ3/AaLHtAl6l0ovR0ENwcUZL6Pl+uKylY=;
- b=ojbBr8gjJrIszCal1ykJcfuW6aNJTTy8eiGrwOsw3KZ9e9+tCWUst+hiCqjI1DSHSl
- m+bTrRI6NbqfyisbT4kADmxMF6HfvplN57Cz2Jy5cnlSHQfG9VsA3aJSiPOUMfJwe9kO
- jIxWNKTBdFYFTE/SgHnZJ9odpEwUZq1twkBeuEsMMjPcVKDLxHtEQ8ky2+JmWdGdqiUn
- yKKQpyvDg1i/WSg/BM84HYKXJKMJzcqDfn0j25DfDo2pwr9fkVWbMT41+hhxe3AwFc3+
- PdTfbqi/Y9FhtEiimLz17zNOS3zubzxQVZOgQGaBJgbJsuNpJ9urrbQu7AimOSDWiWZV
- yg4Q==
-X-Gm-Message-State: AOAM5328VNCM2Nb9CttyLYJfRirDlt/Ds0Yxdoi96vvja5x5aAZ9l534
- IqvxgT1Ks5ojyR3PD4Ki5X0HdVwCSt/1Fg==
-X-Google-Smtp-Source: ABdhPJzuMzEgK3U0RN+rJI5QXxgap4wyXjVlZvwbVT868GoWyEzq/2WzZ2jr/6mCROZcOCjIizXttA==
-X-Received: by 2002:a63:3545:: with SMTP id c66mr5686433pga.82.1589897926202; 
- Tue, 19 May 2020 07:18:46 -0700 (PDT)
+ bh=dVcMqF0hnMRV5GKKbJohm1Nan3lkcYhhtN2s1Zd7+VY=;
+ b=Dsy86InxlpV/ssT9vEzqzWZtZCWPj/Rdu7nbiYHkMuVU4TBYzwCm5OTPPVRzFZkFNx
+ +XyxUGvah8d+fW3tX+vfrP6T3z2zKWkCz2sNMvHFK0M2i/XBX2UJjLozCxpHhywycJsd
+ s2sr7d5SYw7s9FzR+WPP4TW5wfDKdw8KirMcJB2JKvOCusbwqbffrPz9lg4Gqq+Q7x74
+ F+YTSlCyDjO3yAXbhC2FT1jPlDCht6u2sXVQigycmxLLIIODw5p5INIIq4V8fnScFNbD
+ rSgnVr+zr2ViQo8u2PCbnTZLckiatoJD/czh+2xuEvXOYGRwmaA4cebqWnpknV3zwYsu
+ TeXA==
+X-Gm-Message-State: AOAM532WkczpCXOWZFGpSlKmyHRlvX4dpnckXMjxPA+m3zlgJ1UF2jsk
+ J7AQad0bBAKztO9owWkttS8OcQ==
+X-Google-Smtp-Source: ABdhPJxZxYbRoX8xP4j6VFbd6mpx9GpBbSdNeub7GRexEaEEn4RoY98+NeRAMatT1mzEnfTOF8TAyQ==
+X-Received: by 2002:a63:7f48:: with SMTP id p8mr6554602pgn.440.1589898285517; 
+ Tue, 19 May 2020 07:24:45 -0700 (PDT)
 Received: from localhost
  (2001-44b8-111e-5c00-b5ed-d3ff-25d3-7e68.static.ipv6.internode.on.net.
  [2001:44b8:111e:5c00:b5ed:d3ff:25d3:7e68])
- by smtp.gmail.com with ESMTPSA id y7sm580357pjn.13.2020.05.19.07.18.44
+ by smtp.gmail.com with ESMTPSA id 196sm10981906pfx.105.2020.05.19.07.24.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 19 May 2020 07:18:45 -0700 (PDT)
+ Tue, 19 May 2020 07:24:44 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org, phcoder@gmail.com
-Subject: Re: make check / grub_func_test issues
-In-Reply-To: <871rnmroj2.fsf@dja-thinkpad.axtens.net>
-References: <871rnmroj2.fsf@dja-thinkpad.axtens.net>
-Date: Wed, 20 May 2020 00:18:42 +1000
-Message-ID: <87mu64hut9.fsf@dja-thinkpad.axtens.net>
+To: Javier Martinez Canillas <javierm@redhat.com>,
+ Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, eschwartz@archlinux.org, floppym@gentoo.org,
+ glaubitz@physik.fu-berlin.de, leif@nuviainc.com, olaf@aepfle.de,
+ phcoder@gmail.com, pjones@redhat.com, ps@pks.im
+Subject: Re: [PATCH v3 2/5] configure: Set gnu99 C language standard by default
+In-Reply-To: <1932a609-af11-4dc3-256c-a52ef65fbdc2@redhat.com>
+References: <20200513120251.9861-1-daniel.kiper@oracle.com>
+ <20200513120251.9861-3-daniel.kiper@oracle.com>
+ <87v9kyq7tj.fsf@dja-thinkpad.axtens.net>
+ <20200518154952.snfclj26ibmbbkk3@tomti.i.net-space.pl>
+ <bd3ee959-79a4-eb82-e828-59fe41b5e0d0@redhat.com>
+ <87sgfwr90h.fsf@dja-thinkpad.axtens.net>
+ <1932a609-af11-4dc3-256c-a52ef65fbdc2@redhat.com>
+Date: Wed, 20 May 2020 00:24:41 +1000
+Message-ID: <87k118huja.fsf@dja-thinkpad.axtens.net>
 MIME-Version: 1.0
 Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52d;
- envelope-from=dja@axtens.net; helo=mail-pg1-x52d.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::543;
+ envelope-from=dja@axtens.net; helo=mail-pg1-x543.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -20
@@ -71,46 +81,49 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 19 May 2020 14:18:49 -0000
+X-List-Received-Date: Tue, 19 May 2020 14:24:48 -0000
 
-Hi,
+Javier Martinez Canillas <javierm@redhat.com> writes:
 
-I've made a little progress on this.
-
-> I keep having failures with the cmdline_cat test and the gfxmenu tests
-> within grub_func_test - the video checksums don't match. The images all
-> look OK to me, so I'm not quite sure what the problem is, and we don't
-> ship known-good images for me to compare against.
+> Hello Daniel,
 >
-> Is this supposed to work? If so are there any tricks to getting it to
-> work?
+> On 5/19/20 3:47 AM, Daniel Axtens wrote:
+>> Javier Martinez Canillas <javierm@redhat.com> writes:
+>> 
+>>> Hello Daniel,
+>>>
+>>> On 5/18/20 5:49 PM, Daniel Kiper wrote:
+>>>
+>>> [snip]
+>>>
+>>>>>
+>>>>> Without this patch, clang-9 fails on the use of nested functions in
+>>>>> commit cb2f15c54489 ("normal/main: Search for specific config files for
+>>>>> netboot") - I'll send a fix for that shortly. If I revert that as a
+>>>>> temporary measure, clang will build.
+>>>>
+>>>> Javier, could you take a look at this too?
+>> 
+>> Javier,
+>> 
+>> I think this is as simple as un-nesting the function, but you know the
+>> code base better than me, so I'll leave it to you unless you
+>> particularly want me to handle it.
+>>
+>
+> Yes, that should be enough. I'll post a patch but I don't have a clang
+> build environment so I would appreciate if you can test it.
 
-I looked through the git history for unifont, which I noticed was 
-mentioned in commit 061258a05edd ("Regenerate checksum.h with newer unifont.")
+Will do.
 
-This allowed me to determine that the tests were run with a
-debian-packaged version of unifont, so I recreated that environment.
-
-I then noticed that if I checked out that commit, the cmdline_cat test
-started to pass, as well as a number of (but not all of!) the gfxmenu
-tests.
-
-Bisecting from that commit to grub-2.04 (where cmdline_cat is broken), I
-was able to find that the commit that breaks it is 94d9926a6640
-("Release 2.04~rc1") - which simply bumps the version number. That
-breaks things because the screenshots contain the version number.
-
-That understanding is reinforced by looking at
-  git log ./grub-core/tests/checksums.h
-which contains a number of commits regenerating the checksums.
-
-I'm still trying to figure out why some checksums are broken for me in a
-Debian Stretch environment with exactly the same Unifont, but it looks
-like we need to regenerate the checksums for the more recent version.
-
-phcoder, how do we do that? `git grep checksum` isn't especially
-revealing, nor is the commit history...
-
-Regards,
-Daniel
+>
+>> Regards,
+>> Daniel
+>> 
+>
+> Best regards,
+> -- 
+> Javier Martinez Canillas
+> Software Engineer - Desktop Hardware Enablement
+> Red Hat
 
