@@ -1,89 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jai93-0003wd-1q
-	for mharc-grub-devel@gnu.org; Mon, 18 May 2020 11:57:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53148)
+	id 1jarLj-0005du-Ji
+	for mharc-grub-devel@gnu.org; Mon, 18 May 2020 21:47:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40820)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1jai91-0003sC-Cv
- for grub-devel@gnu.org; Mon, 18 May 2020 11:57:35 -0400
-Received: from us-smtp-2.mimecast.com ([207.211.31.81]:48676
- helo=us-smtp-delivery-1.mimecast.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1jai8z-00012V-Tn
- for grub-devel@gnu.org; Mon, 18 May 2020 11:57:34 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1589817452;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=Xv1u4hka2iTMgC8OdwS5Ym6G5oPrS9xhaCajXsNhCqk=;
- b=RdCYnMuooaVWjFZObIFMDwBFtNTBt4pkZJ+jH69bnOAZFBPyFb3W5yKJUZZNpX0f2X0dbL
- 8HrIZmZCnWyrLu8RPHzjhvGGjEluZsz7CWL6tcfyr9R9rKKXAXNQzrp4OeuXnIPVPAmK7S
- spnuY1MqMmIcypGCq1g9cw5rUfIPzTM=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-41-bASCBlipPZW09t9c7OEBxQ-1; Mon, 18 May 2020 11:57:30 -0400
-X-MC-Unique: bASCBlipPZW09t9c7OEBxQ-1
-Received: by mail-wm1-f69.google.com with SMTP id t62so2514wmt.7
- for <grub-devel@gnu.org>; Mon, 18 May 2020 08:57:30 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jarLh-0005cD-PN
+ for grub-devel@gnu.org; Mon, 18 May 2020 21:47:17 -0400
+Received: from mail-pf1-x441.google.com ([2607:f8b0:4864:20::441]:40443)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jarLg-0002bE-T3
+ for grub-devel@gnu.org; Mon, 18 May 2020 21:47:17 -0400
+Received: by mail-pf1-x441.google.com with SMTP id x2so5796644pfx.7
+ for <grub-devel@gnu.org>; Mon, 18 May 2020 18:47:16 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
+ h=from:to:cc:subject:in-reply-to:references:date:message-id
+ :mime-version; bh=809TVSJdMCPRRScTvaDkBmZ+rbBE1V+xUtW8qSl1ghs=;
+ b=rbmlo8OOU6FjngbN1lGaq0kbFQaurxr343Ai4e2M10rGzhh6eaVT/V0APc5T5n0TE7
+ 6HelkUU/ANUOib7Tgiyb8x3NgtDheOztnrDts6GnLe7O2PIwL1BqeFUE4jrCsq2GMCMa
+ 8HoSIGmKDQkdffHcRVRgI9nCg8zISo3UogVuQ=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:cc:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=Xv1u4hka2iTMgC8OdwS5Ym6G5oPrS9xhaCajXsNhCqk=;
- b=S/BZiwk/mtoOwj97hQqYiYebuRGbCj+6duBXhWh5umyMFCREDgq9Y+DZpM1ykmWVR8
- buMZ7qKtY6k6/QWc6RoWa0xbjCv3F3gvFW6Y3WPQ1z038w3Z0cFRkfCDn4uOdRwBUOXJ
- 7gVxEb9HuoBvDFQ0ovhav67GBDdSUqpR9kDJx4Zzu4iOGaBsWuBdjqp9xIcg0c64nVEs
- uGgQktSqWrhE0rt/pO3HgaWe2eidV/otR2k20wr+6/e1nHjQuRjkAeinnftUNAlyf1cU
- wrmSLzaQGwxXqxQx1/EOqy9YO0gKIXH7zJxE3ENmdd1K264R5qSy6wJVQlg12pJbSUEB
- CfRw==
-X-Gm-Message-State: AOAM532BM8F5VNbiAATvu6gWCx+1MotKfrsQBqY8NjbkzZVGh9g3bgZF
- tt4QHWkvhSBcPP8lg1LDaGJe1Ww9WylC7zPXgNftNx5SbaUmZalY7Z1AWHRzeiGGRtvJOqHV+E/
- /t7xSWqB4GXI=
-X-Received: by 2002:adf:fdd0:: with SMTP id i16mr20599519wrs.389.1589817449442; 
- Mon, 18 May 2020 08:57:29 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJw9gtVVRtYjYE2kHIP4tjq8yp+Ko1oSs/wNE0QkiaELzvodjEcfHvzK9gCZlPKqJUzVSUUTdQ==
-X-Received: by 2002:adf:fdd0:: with SMTP id i16mr20599504wrs.389.1589817449232; 
- Mon, 18 May 2020 08:57:29 -0700 (PDT)
-Received: from ?IPv6:2a01:c50f:ab80:6700:527f:85b3:5615:ff0b?
- ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
- by smtp.gmail.com with ESMTPSA id v20sm19997246wrd.9.2020.05.18.08.57.27
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 18 May 2020 08:57:28 -0700 (PDT)
-Subject: Re: [PATCH v3 2/5] configure: Set gnu99 C language standard by default
-To: Daniel Kiper <dkiper@net-space.pl>, Daniel Axtens <dja@axtens.net>
+ h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
+ :message-id:mime-version;
+ bh=809TVSJdMCPRRScTvaDkBmZ+rbBE1V+xUtW8qSl1ghs=;
+ b=Jw//ywSRls9L/Zu53oFHsBgSlGT32KbrAZTrnwhLbXGV7w5ZIXivQHfgissy/sBb3x
+ rk+kqUXUOtynm+57VI/wvsbVcQIP7cjt6v+V8KmhDCaEy3U9EsDuPr7XE6FYtvCIDpLE
+ 51Qug/FAe8ASzSoEyYG+7GGbuKPxwWN2uM8vqlmmpT9Nkernkma6/sJHaHy5WQScgtE5
+ wW/4lQYj4brJBK6Ef5NlxgPZFBmiG2lbgWtCta0wzGI8eE1ohJuxMqBLVGCLMiLPJ3xZ
+ xrQbu6/MlDIk5VG09iAePo/82FVG3IBNbfCPtU17ovJtIkUpW7/JSOAcK7/kc+mz+wGm
+ S3lA==
+X-Gm-Message-State: AOAM530OHTlgRtCzzFAu49Q/qT2aCW9c6XzXOWCcv3QhgFJmnd/bZnOB
+ KVsJX+wYAq1SrisPE95u2y5GEA==
+X-Google-Smtp-Source: ABdhPJw0c1KVt5I6r7VYqv9mVJNW1QUl8J8QFudJgotw7F+2+o7ua5P9KQCLeN8YvWsjL1h3mXbCOQ==
+X-Received: by 2002:aa7:9a96:: with SMTP id w22mr20509498pfi.199.1589852834866; 
+ Mon, 18 May 2020 18:47:14 -0700 (PDT)
+Received: from localhost
+ (2001-44b8-1113-6700-6801-5cbb-a4bb-6735.static.ipv6.internode.on.net.
+ [2001:44b8:1113:6700:6801:5cbb:a4bb:6735])
+ by smtp.gmail.com with ESMTPSA id t21sm8617869pgu.39.2020.05.18.18.47.13
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 18 May 2020 18:47:13 -0700 (PDT)
+From: Daniel Axtens <dja@axtens.net>
+To: Javier Martinez Canillas <javierm@redhat.com>,
+ Daniel Kiper <dkiper@net-space.pl>
 Cc: grub-devel@gnu.org, eschwartz@archlinux.org, floppym@gentoo.org,
  glaubitz@physik.fu-berlin.de, leif@nuviainc.com, olaf@aepfle.de,
  phcoder@gmail.com, pjones@redhat.com, ps@pks.im
+Subject: Re: [PATCH v3 2/5] configure: Set gnu99 C language standard by default
+In-Reply-To: <bd3ee959-79a4-eb82-e828-59fe41b5e0d0@redhat.com>
 References: <20200513120251.9861-1-daniel.kiper@oracle.com>
  <20200513120251.9861-3-daniel.kiper@oracle.com>
  <87v9kyq7tj.fsf@dja-thinkpad.axtens.net>
  <20200518154952.snfclj26ibmbbkk3@tomti.i.net-space.pl>
-From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <bd3ee959-79a4-eb82-e828-59fe41b5e0d0@redhat.com>
-Date: Mon, 18 May 2020 17:57:27 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.7.0
+ <bd3ee959-79a4-eb82-e828-59fe41b5e0d0@redhat.com>
+Date: Tue, 19 May 2020 11:47:10 +1000
+Message-ID: <87sgfwr90h.fsf@dja-thinkpad.axtens.net>
 MIME-Version: 1.0
-In-Reply-To: <20200518154952.snfclj26ibmbbkk3@tomti.i.net-space.pl>
-Content-Language: en-US
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=207.211.31.81; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-1.mimecast.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/17 22:52:27
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+Content-Type: text/plain
+Received-SPF: pass client-ip=2607:f8b0:4864:20::441;
+ envelope-from=dja@axtens.net; helo=mail-pf1-x441.google.com
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_PASS=-0.001 autolearn=_AUTOLEARN
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_PASS=-0.001,
+ URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -96,29 +79,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 18 May 2020 15:57:35 -0000
+X-List-Received-Date: Tue, 19 May 2020 01:47:18 -0000
 
-Hello Daniel,
+Javier Martinez Canillas <javierm@redhat.com> writes:
 
-On 5/18/20 5:49 PM, Daniel Kiper wrote:
+> Hello Daniel,
+>
+> On 5/18/20 5:49 PM, Daniel Kiper wrote:
+>
+> [snip]
+>
+>>>
+>>> Without this patch, clang-9 fails on the use of nested functions in
+>>> commit cb2f15c54489 ("normal/main: Search for specific config files for
+>>> netboot") - I'll send a fix for that shortly. If I revert that as a
+>>> temporary measure, clang will build.
+>> 
+>> Javier, could you take a look at this too?
 
-[snip]
+Javier,
+
+I think this is as simple as un-nesting the function, but you know the
+code base better than me, so I'll leave it to you unless you
+particularly want me to handle it.
+
+Regards,
+Daniel
 
 >>
->> Without this patch, clang-9 fails on the use of nested functions in
->> commit cb2f15c54489 ("normal/main: Search for specific config files for
->> netboot") - I'll send a fix for that shortly. If I revert that as a
->> temporary measure, clang will build.
-> 
-> Javier, could you take a look at this too?
 >
-
-Sure, I'll take a look to this.
-
-Best regards,
--- 
-Javier Martinez Canillas
-Software Engineer - Desktop Hardware Enablement
-Red Hat
-
+> Sure, I'll take a look to this.
+>
+> Best regards,
+> -- 
+> Javier Martinez Canillas
+> Software Engineer - Desktop Hardware Enablement
+> Red Hat
 
