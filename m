@@ -1,47 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jcWks-0005wr-5T
-	for mharc-grub-devel@gnu.org; Sat, 23 May 2020 12:12:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40574)
+	id 1jcXLi-0003HK-Iu
+	for mharc-grub-devel@gnu.org; Sat, 23 May 2020 12:50:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44738)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fabian@debian.org>) id 1jcWbm-0001F1-LQ
- for grub-devel@gnu.org; Sat, 23 May 2020 12:02:46 -0400
-Received: from nbi-1386.nbiserv.net ([46.182.19.244]:52737)
+ (Exim 4.90_1) (envelope-from <jacob.paul@64epicks.com>)
+ id 1jcXLh-0003H6-Ea
+ for grub-devel@gnu.org; Sat, 23 May 2020 12:50:13 -0400
+Received: from 64epicks.com ([116.203.107.72]:47760)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fabian@debian.org>) id 1jcWbj-000117-1A
- for grub-devel@gnu.org; Sat, 23 May 2020 12:02:46 -0400
-Received: from brainbug.fritz.box
- (dslb-178-006-097-184.178.006.pools.vodafone-ip.de [178.6.97.184])
- by nbi-1386.nbiserv.net (Postfix) with ESMTPSA id CD6463C0FD0;
- Sat, 23 May 2020 18:02:35 +0200 (CEST)
-Message-ID: <0ab2edcc5fefea86c2db2423b905b2efe234d5fb.camel@debian.org>
-Subject: Re: Bug#912846: grub2: stop depending on ttf-dejavu-core
-From: Fabian Greffrath <fabian@debian.org>
+ (Exim 4.90_1) (envelope-from <jacob.paul@64epicks.com>)
+ id 1jcXLg-0001Py-IC
+ for grub-devel@gnu.org; Sat, 23 May 2020 12:50:13 -0400
+Received: from [85.224.11.194] (c-c20be055.019-252-73746f67.bbcust.telenor.se
+ [85.224.11.194])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by 64epicks.com (Postfix) with ESMTPSA id C9DA831F4175
+ for <grub-devel@gnu.org>; Sat, 23 May 2020 18:48:06 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=64epicks.com; s=mail;
+ t=1590252486; bh=Z3Vn3/87gzVEX85kZ0VR9gsjjGRLC0jxIDe2yQLS/PY=;
+ h=To:From:Subject:Date;
+ b=YzhpObWnpAeRSodqWZO03x+os+HaaOHVZdJD0wyYMz/qyI0qA/X9se0JWiREalvIP
+ grGLQYrk8tU6uTF/ygA8adkpNah6wMtG3ETRAyaT/u81doKknvIFJkOOTOq5TKrNGl
+ 6kAVyZIt964s6+U+72tyQBUem+OPOJwOt63BGdedx3RyNaZe9SOaTS8nMq9vYdK77g
+ alZs5dDzLY9Vl3Dnd8QIGFQvXX3gdK9hyKxS+XDWdfBDcZesMufnnXdWoRQRtf0XP7
+ bAGJnODyp43v5j5+3DiKL+RIgJ/Rf4nu6i2vD5HSdCZQFN5BPNLOV5l/FuzmfC5xDD
+ Bta2EUt3+wXvQ==
 To: grub-devel@gnu.org
-Cc: 912846@bugs.debian.org
-Date: Sat, 23 May 2020 18:02:35 +0200
-In-Reply-To: <20200522145955.GT17201@riva.ucam.org>
-References: <20181104145749.GA16468@alf.mars>
- <20181105002211.nlu2fnfgkxeipalf@riva.ucam.org>
- <20181105043757.GA25287@alf.mars>
- <662e5cf359555d811ca9177cf1a954da08e0cb1f.camel@debian.org>
- <20200522145955.GT17201@riva.ucam.org>
-Content-Type: multipart/signed; micalg="pgp-sha256";
- protocol="application/pgp-signature"; boundary="=-kfMzFu5vWEVm+SwRgfQb"
-User-Agent: Evolution 3.36.2-1 
+From: Jacob Paul <jacob.paul@64epicks.com>
+Subject: Multiboot 2 Header Alignment: implementation contradicts specification
+Message-ID: <dc887349-f54d-e619-21aa-2dacda2c8f52@64epicks.com>
+Date: Sat, 23 May 2020 18:50:09 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.8.0
 MIME-Version: 1.0
-X-Virus-Scanned: clamav-milter 0.102.2 at nbi-1386
-X-Virus-Status: Clean
-Received-SPF: none client-ip=46.182.19.244; envelope-from=fabian@debian.org;
- helo=nbi-1386.nbiserv.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/23 12:02:36
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic]
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
- URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=116.203.107.72;
+ envelope-from=jacob.paul@64epicks.com; helo=64epicks.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/23 11:30:34
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
-X-Mailman-Approved-At: Sat, 23 May 2020 12:12:08 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -53,84 +60,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 May 2020 16:02:47 -0000
+X-List-Received-Date: Sat, 23 May 2020 16:50:13 -0000
 
+The Multiboot2 specification specifies that the Multiboot2 header should
+be 8-byte (64-bit) aligned:
+ >An OS image must contain an additional header called Multiboot2 header,
+ >besides the headers of the format used by the OS image. The Multiboot2
+ >header must be contained completely within the first 32768 bytes of the
+ >OS image, and must be 64-bit aligned. In general, it should come as
+ >early as possible, and may be embedded in the beginning of the text
+ >segment after the real executable header.
 
---=-kfMzFu5vWEVm+SwRgfQb
-Content-Type: multipart/mixed; boundary="=-Y+5/o2uFuDFSVAvxI2Q5"
+However, the implementation of find_header() in multiboot_mbi2.c looks
+like this:
+ >static struct multiboot_header *
+ >find_header (grub_properly_aligned_t *buffer, grub_ssize_t len)
+ >{
+ >  struct multiboot_header *header;
+ >  /* Look for the multiboot header in the buffer.  The header should
+ >     be at least 12 bytes and aligned on a 4-byte boundary.  */
+ >  for (header = (struct multiboot_header *) buffer;
+ >       ((char *) header <= (char *) buffer + len - 12);
+ >       header = (struct multiboot_header *) ((grub_uint32_t *) header 
++ >MULTIBOOT_HEADER_ALIGN / 4))
+ >    {
+ >      if (header->magic == MULTIBOOT2_HEADER_MAGIC
+ >	  && !(header->magic + header->architecture
+ >	       + header->header_length + header->checksum)
+ >	  && header->architecture == MULTIBOOT2_ARCHITECTURE_CURRENT)
+ >	return header;
+ >    }
+ >  return NULL;
+ >}
 
+There are multiple things that doesn't look right to me.
+The comment says that the header should be 4-byte aligned while at the
+same time, the actual loop only increments header 2 bytes for every
+iteration (MULTIBOOT_HEADER_ALIGN=8).
+It seems like this was just copied over from multiboot_mbi.c since they
+basically are identical with even the same comment.
 
---=-Y+5/o2uFuDFSVAvxI2Q5
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Is there a genuine problem here, or am I missing something?
+If it actually is just lazy copy-pasting; should it be changed, as some
+people might actually rely on grub finding the Multiboot2 header even
+though it isn't 8-byte aligned?
 
-Control: forwarded -1 grub-devel@gnu.org
-Control: tags -1 upstream
-
-Hi grub devs,
-
-the attached patch adds /usr/share/fonts/truetype/dejavu to the DejaVu
-font search path in configure.ac. This is the directory where the
-fonts-dejavu-core package in Debian installs its fonts.
-
-Thanks!
-
- - Fabian
-
-
---=-Y+5/o2uFuDFSVAvxI2Q5
-Content-Disposition: attachment;
-	filename*0=0001-add-u-s-fonts-truetype-dejavu-to-the-DejaVu-fonts-se.pat;
-	filename*1=ch
-Content-Transfer-Encoding: base64
-Content-Type: text/x-patch;
-	name="0001-add-u-s-fonts-truetype-dejavu-to-the-DejaVu-fonts-se.patch";
-	charset="UTF-8"
-
-RnJvbSBhNjk2MjMzZjYyM2U5YzJiNDgwYWEzYWQxMGFlZDUzN2MyODkwYWY2IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBGYWJpYW4gR3JlZmZyYXRoIDxmYWJpYW5AZ3JlZmZyYXRoLmNv
-bT4KRGF0ZTogVHVlLCAxOSBNYXkgMjAyMCAxMjoxOToyNiArMDIwMApTdWJqZWN0OiBbUEFUQ0hd
-IGFkZCAvdS9zL2ZvbnRzL3RydWV0eXBlL2RlamF2dSB0byB0aGUgRGVqYVZ1IGZvbnRzIHNlYXJj
-aAogcGF0aHMKCi0tLQogY29uZmlndXJlLmFjIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5z
-ZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCgpkaWZmIC0tZ2l0IGEvY29uZmlndXJlLmFjIGIvY29u
-ZmlndXJlLmFjCmluZGV4IGIyNTc2YjAuLjQxYjg3NTggMTAwNjQ0Ci0tLSBhL2NvbmZpZ3VyZS5h
-YworKysgYi9jb25maWd1cmUuYWMKQEAgLTE2NjksNyArMTY2OSw3IEBAIGZpCiAKIGlmIHRlc3Qg
-eCIkc3RhcmZpZWxkX2V4Y3VzZSIgPSB4OyB0aGVuCiAgICBmb3IgZXh0IGluIHBjZiBwY2YuZ3og
-YmRmIGJkZi5neiB0dGYgdHRmLmd6OyBkbwotICAgICBmb3IgZGlyIGluIC4gL3Vzci9zcmMgL3Vz
-ci9zaGFyZS9mb250cy9YMTEvbWlzYyAvdXNyL3NoYXJlL2ZvbnRzL3RydWV0eXBlL3R0Zi1kZWph
-dnUgL3Vzci9zaGFyZS9mb250cy9kZWphdnUgL3Vzci9zaGFyZS9mb250cy90cnVldHlwZTsgZG8K
-KyAgICAgZm9yIGRpciBpbiAuIC91c3Ivc3JjIC91c3Ivc2hhcmUvZm9udHMvWDExL21pc2MgL3Vz
-ci9zaGFyZS9mb250cy90cnVldHlwZS9kZWphdnUgL3Vzci9zaGFyZS9mb250cy90cnVldHlwZS90
-dGYtZGVqYXZ1IC91c3Ivc2hhcmUvZm9udHMvZGVqYXZ1IC91c3Ivc2hhcmUvZm9udHMvdHJ1ZXR5
-cGU7IGRvCiAgICAgICAgIGlmIHRlc3QgLWYgIiRkaXIvRGVqYVZ1U2Fucy4kZXh0IjsgdGhlbgog
-ICAgICAgICAgIERKVlVfRk9OVF9TT1VSQ0U9IiRkaXIvRGVqYVZ1U2Fucy4kZXh0IgogICAgICAg
-ICAgIGJyZWFrIDIKLS0gCjIuMjYuMgoK
-
-
---=-Y+5/o2uFuDFSVAvxI2Q5--
-
---=-kfMzFu5vWEVm+SwRgfQb
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
-Content-Transfer-Encoding: 7bit
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCAAdFiEEIsF2SKlSa4TfGRyWy+qOlwzNWd8FAl7JSRsACgkQy+qOlwzN
-Wd9QUA/9G4u5RaPEjXIIW53vvLMltyKxjN08pMlo6vQYbVoOzRFwxxyaF8+wCyO7
-ncENtD8PIkv9Fq8gia7dbwG578NrzPOb2DH9eLc6Z6/LiAcEQYsxCC0uVS6HsqgN
-uNO2U2gB0zszgX82Q5iqNW1PnvBArutKD9GpK6IQKbS4rh3WxYfyunIVZ85fIld/
-eHDGOsUJ2r1oGIYZucpFU0hepBV5SsSS39VOg61Z4Hy42zQ5E3D7AlY90UfhH7jv
-L2B06dMUAWMjLsoTEGZmNBQBRgBznwCYptuBfCIihCMa2VrsJtQ2SY3dB7An7kPo
-+7HbxZAVEGghEuw6PaYLN21SmA3KlsP2iLxgRrMLHLUSTGAU4kNWGfE+Z4pHb980
-J9lTKLAyszJallMVWviQClXff7KFCodC6v6Lchtl7gRAfPY+S7UMrw/a/3mATxE3
-le1W7Pt4Yb96RW1X2D7HDjPh1jgHMA1ioqm4NI4/EDJhRdo2C1t4m2aMU9Y1yAB7
-QnKZxyqkb+10nNLoiV++E1mvos3L7CC3TGTpcI8HTF5q7HIRCEBsHaGVE3RbiknA
-bKrFAaSYH6r0PT+UqKZlCEeJfNNfs/iTH1wRDzgkE2OQy+WU2r3u6eK550AmmTtu
-4/osvqLL+bj8jU4NdpXF8RwyBTwUkRl8X4Ghmju3JfIKPmBZ5Ko=
-=pxyJ
------END PGP SIGNATURE-----
-
---=-kfMzFu5vWEVm+SwRgfQb--
+Jacob
 
 
