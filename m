@@ -1,45 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jcASV-0003L4-S1
-	for mharc-grub-devel@gnu.org; Fri, 22 May 2020 12:23:43 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41420)
+	id 1jcRED-0004ZD-V1
+	for mharc-grub-devel@gnu.org; Sat, 23 May 2020 06:18:05 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43236)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <chris@monkeyircd.org>)
- id 1jcAST-0003Da-K4
- for grub-devel@gnu.org; Fri, 22 May 2020 12:23:41 -0400
-Received: from hermes.monkeyircd.org ([52.18.162.189]:55048)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <chris@monkeyircd.org>) id 1jcASR-0007bg-8L
- for grub-devel@gnu.org; Fri, 22 May 2020 12:23:40 -0400
-Received: from zoidberg.local.monkeyircd.org (unknown [82.69.123.44])
- by hermes.monkeyircd.org (Postfix) with ESMTPSA id BBFE94451B
- for <grub-devel@gnu.org>; Fri, 22 May 2020 16:23:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=monkeyircd.org;
- s=default; t=1590164615;
- bh=40X+OGDDUXDKewe6D1D4gD09OwSmN2OTvL2zaeclzVk=;
- h=Message-ID:Subject:From:To:Date:Content-Type:MIME-Version:
- Content-Transfer-Encoding;
- b=RQP0eaflHbDelWQTFF1OP+a4ubzxRWzbwPY64J7RUGcHpJ17ZgPah0cY4zQ2PVCe8
- qSuDjKDGYhdcKiUWAU2FnM0ttP9UXzsqZ28FoYXsk0VxF5/ZXlCTuDthu8uIVoE5H1
- CWGCvcn5/qT2JoN3f5e8qZtDXjM/os2DfVSfswRI=
-Message-ID: <f280ace103ff8081e55b728e2be1ac41f64105c1.camel@monkeyircd.org>
-Subject: Multiboot2 on aarch64: Alignment of ELF Headers
-From: Chris Plant <chris@monkeyircd.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Date: Fri, 22 May 2020 17:23:35 +0100
-Content-Type: text/plain; charset="UTF-8"
-User-Agent: Evolution 3.30.5-1.1 
+ (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
+ id 1jcRED-0004Z5-3E
+ for grub-devel@gnu.org; Sat, 23 May 2020 06:18:05 -0400
+Received: from relay01.mx.bawue.net ([193.7.176.67]:58146 helo=smtp.bawue.net)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
+ id 1jcREB-0007zy-Sb
+ for grub-devel@gnu.org; Sat, 23 May 2020 06:18:04 -0400
+Received: from n-dimensional.de (p5b17584c.dip0.t-ipconnect.de [91.23.88.76])
+ (Authenticated sender: pdim@bawue.de)
+ by smtp.bawue.net (Postfix) with ESMTPSA id BF55C2013D
+ for <grub-devel@gnu.org>; Sat, 23 May 2020 12:17:25 +0200 (CEST)
+Date: Sat, 23 May 2020 12:17:24 +0200
+From: Hans Ulrich Niedermann <hun@n-dimensional.de>
+To: grub-devel@gnu.org
+Subject: Multiboot2 Header Tags: Unclear definition of type
+Message-ID: <20200523121725.5c7d355d@n-dimensional.de>
+X-Mailer: Claws Mail 3.17.5 (GTK+ 2.24.32; x86_64-redhat-linux-gnu)
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=52.18.162.189; envelope-from=chris@monkeyircd.org;
- helo=hermes.monkeyircd.org
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/22 12:23:36
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.75
+ (90A0ABD) on relay01.mx.bawue.net using milter-sssp 0.1.0
+X-Virus-Scan: Found to be clean.
+Received-SPF: pass client-ip=193.7.176.67; envelope-from=hun@n-dimensional.de;
+ helo=smtp.bawue.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/23 06:17:28
+X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
+X-Spam_score_int: -25
+X-Spam_score: -2.6
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_PASS=-0.001,
- URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
+ SPF_PASS=-0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -52,32 +48,42 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 22 May 2020 16:23:42 -0000
+X-List-Received-Date: Sat, 23 May 2020 10:18:05 -0000
 
-Hi,
+Quoting the Multiboot2 specification:
 
-I'm continuing to work on Multiboot2 support on aarch64, and I'm
-looking at the alignment of the ELF headers which are passed through
-MB2.
+> 3.1.3 General tag structure
+> ---------------------------
+> 
+> Tags constitutes a buffer of structures following each other padded
+> when necessary in order for each tag to start at 8-bytes aligned
+> address. Tags are terminated by a tag of type '0' and size '8'.
+> Every structure has following format:
+>
+>             +-------------------+
+>     u16     | type              |
+>     u16     | flags             |
+>     u32     | size              |
+>             +-------------------+
+>
+>   'type' is divided into 2 parts.  Lower contains an identifier of
+> contents of the rest of the tag.  'size' contains the size of tag
+> including header fields.  If bit '0' of 'flags' (also known as
+> 'optional') is set, the bootloader may ignore this tag if it lacks
+> relevant support.  Tags are terminated by a tag of type '0' and size
+> '8'.
 
-The alignment of the MB2 header's isn't the problem, the problem is in
-the ELF headers which are linked through.  Some of the 8 byte wide
-fields (specifically addr and size) in the ELF headers are not aligned
-on 8 byte boundaries, and instead can aligned on 4-byte boundaries.
+How is 'type' divided into two parts? The rest of the MB2 specification
+only defines some constants in the range of 0 to about 0x10 as values
+for 'type', but there is no mention of upper or lower parts at all.
 
-My question is, is it preferable to state that it is possible that the
-headers may be aligned on 4 byte boundaries (and manage that through
-reading two 4-byte chunks), or to change grub code to ensure that the
-ELF headers are aligned on 8 byte boundaries and state that 8 byte
-alignment is always the case?
+(And if there were, I would expect u8 fields for type and whatever the
+upper is supposed to be.)
 
-I think logically that it should be 8 byte aligned so that's my
-preference, but I thought I'd ask.
+I suspect the phrasing with parts and lower is a remnant of a previous
+iteration, and 'type' is just meant to be a 16 bit integer constant.
 
-Thanks,
+Does anyone have any insights into this?
 
-Chris
-
-
-
+Uli
 
