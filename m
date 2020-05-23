@@ -1,31 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jcacL-0006GG-5g
-	for mharc-grub-devel@gnu.org; Sat, 23 May 2020 16:19:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59364)
+	id 1jcajT-0000NF-Ah
+	for mharc-grub-devel@gnu.org; Sat, 23 May 2020 16:26:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59832)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jcacJ-0006DP-Lk
- for grub-devel@gnu.org; Sat, 23 May 2020 16:19:35 -0400
-Received: from mailout03.mx.bawue.net ([193.7.176.64]:48761)
+ id 1jcajS-0000N5-6Q
+ for grub-devel@gnu.org; Sat, 23 May 2020 16:26:58 -0400
+Received: from mailout03.mx.bawue.net ([193.7.176.64]:53532)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jcacI-0002jJ-MS
- for grub-devel@gnu.org; Sat, 23 May 2020 16:19:35 -0400
-Received: from infty.fritz.box (p5b17584c.dip0.t-ipconnect.de [91.23.88.76])
+ id 1jcajQ-0003zL-7Y
+ for grub-devel@gnu.org; Sat, 23 May 2020 16:26:56 -0400
+Received: from n-dimensional.de (p5b17584c.dip0.t-ipconnect.de [91.23.88.76])
  (Authenticated sender: pdim@bawue.de)
- by smtp.bawue.net (Postfix) with ESMTPSA id 720CB2013C;
- Sat, 23 May 2020 22:19:30 +0200 (CEST)
+ by smtp.bawue.net (Postfix) with ESMTPSA id 2431422611
+ for <grub-devel@gnu.org>; Sat, 23 May 2020 22:26:47 +0200 (CEST)
+Date: Sat, 23 May 2020 22:26:46 +0200
 From: Hans Ulrich Niedermann <hun@n-dimensional.de>
 To: grub-devel@gnu.org
-Cc: Hans Ulrich Niedermann <hun@n-dimensional.de>
-Subject: [PATCH RFC] mb2 loader: Use the same iteration code for MB2 as for MB1
-Date: Sat, 23 May 2020 22:19:23 +0200
-Message-Id: <20200523201923.648465-3-hun@n-dimensional.de>
-X-Mailer: git-send-email 2.26.2
-In-Reply-To: <20200523201923.648465-1-hun@n-dimensional.de>
-References: <20200523201923.648465-1-hun@n-dimensional.de>
+Subject: Re: Multiboot 2 Header Alignment: implementation contradicts
+ specification
+Message-ID: <20200523222646.212cef79@n-dimensional.de>
+In-Reply-To: <bd23b60e-19ba-7020-4c26-a5203b02a843@64epicks.com>
+References: <dc887349-f54d-e619-21aa-2dacda2c8f52@64epicks.com>
+ <20200523203317.491e85f8@n-dimensional.de>
+ <bd23b60e-19ba-7020-4c26-a5203b02a843@64epicks.com>
+X-Mailer: Claws Mail 3.17.5 (GTK+ 2.24.32; x86_64-redhat-linux-gnu)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.75
  (F8623BC6) on relay01.mx.bawue.net using milter-sssp 0.1.0
 X-Virus-Scan: Found to be clean.
@@ -37,7 +40,7 @@ X-Spam_score_int: -25
 X-Spam_score: -2.6
 X-Spam_bar: --
 X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
- SPF_PASS=-0.001 autolearn=_AUTOLEARN
+ SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -50,41 +53,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 May 2020 20:19:35 -0000
+X-List-Received-Date: Sat, 23 May 2020 20:26:58 -0000
 
-This avoids the divisions by 4 to compensate for using an
-array of 32bit values instead of bytes in MB2 find_header(),
-just like the MB1 find_header() does it.
+On Sat, 23 May 2020 21:24:32 +0200
+Jacob Paul via Grub-devel <grub-devel@gnu.org> wrote:
 
-Also uses the same principle for iterating through the MB2
-header tags.
+> On 2020-05-23 20:33, Hans Ulrich Niedermann wrote:
+> > The comment is valid for MB1, but not for MB2. Both regarding the
+> > alignment and regarding the size. And regarding the size, this
+> > actually means there is a bug in the code here: An MB2 header is at
+> > least 16 bytes for the header magic plus at least 8 bytes for the
+> > mb2 header termination tag. That adds up to 24 bytes for MB2, not
+> > 12 bytes as it did for MB1.  
+> 
+> I see, so there is at least that. Might be a good idea to fix it.
 
-Why not use the same code for iterating over memory locations in
-the Multiboot 2 loader as we do in the Multiboot 1 loader?
+See separate patch:
 
-diff --git a/grub-core/loader/multiboot_mbi2.c b/grub-core/loader/multiboot_mbi2.c
-index 026109e69..38ddea088 100644
---- a/grub-core/loader/multiboot_mbi2.c
-+++ b/grub-core/loader/multiboot_mbi2.c
-@@ -95,7 +95,7 @@ find_header (grub_properly_aligned_t *buffer, grub_ssize_t len)
-      magic plus terminator tag) and aligned on an 8-byte boundary. */
-   for (header = (struct multiboot_header *) buffer;
-        ((char *) header <= (char *) buffer + len - 24);
--       header = (struct multiboot_header *) ((grub_uint32_t *) header + MULTIBOOT_HEADER_ALIGN / 4))
-+       header = (struct multiboot_header *) ((char *) header + MULTIBOOT_HEADER_ALIGN))
-     {
-       if (header->magic == MULTIBOOT2_HEADER_MAGIC
- 	  && !(header->magic + header->architecture
-@@ -152,7 +152,7 @@ grub_multiboot2_load (grub_file_t file, const char *filename)
- 
-   for (tag = (struct multiboot_header_tag *) (header + 1);
-        tag->type != MULTIBOOT_TAG_TYPE_END;
--       tag = (struct multiboot_header_tag *) ((grub_uint32_t *) tag + ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN) / 4))
-+       tag = (struct multiboot_header_tag *) ((char *) tag + ALIGN_UP (tag->size, MULTIBOOT_TAG_ALIGN)))
-     switch (tag->type)
-       {
-       case MULTIBOOT_HEADER_TAG_INFORMATION_REQUEST:
--- 
-2.26.2
+Subject: [PATCH] mb2 loader: Fix header size, alignment for Multiboot 2
 
+> > I fear you have missed that bytes and grub_uint32_t array elements
+> > are not the same size.  
+> 
+> I unfortunately did not notice the (grub_uint32_t *), I apologize for 
+> assuming that it increments by 2 bytes and not u32's. Wouldn't it be
+> a lot cleaner if it just incremented it in bytes instead, since you
+> could then also remove the division by 4 and the cast? It wouldn't
+> make any difference runtime wise, just a bit easier to read.
+
+And it could be the same code as is in use elsewhere, namely in the
+Multiboot 1 loader.
+
+I have put that into a separate RFC patch:
+
+Subject: [PATCH RFC] mb2 loader: Use the same iteration code for MB2 as for MB1
 
