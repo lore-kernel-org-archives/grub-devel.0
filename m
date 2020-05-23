@@ -1,98 +1,47 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jcWD0-0005m5-G0
-	for mharc-grub-devel@gnu.org; Sat, 23 May 2020 11:37:11 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38502)
+	id 1jcWks-0005wr-5T
+	for mharc-grub-devel@gnu.org; Sat, 23 May 2020 12:12:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40574)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1jcWCy-0005kw-Gg
- for grub-devel@gnu.org; Sat, 23 May 2020 11:37:08 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:50641)
+ (Exim 4.90_1) (envelope-from <fabian@debian.org>) id 1jcWbm-0001F1-LQ
+ for grub-devel@gnu.org; Sat, 23 May 2020 12:02:46 -0400
+Received: from nbi-1386.nbiserv.net ([46.182.19.244]:52737)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1jcWCw-0004Cb-Il
- for grub-devel@gnu.org; Sat, 23 May 2020 11:37:08 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.93) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1jcWCr-0000ih-Fw; Sat, 23 May 2020 17:37:01 +0200
-Received: from p57ae58d6.dip0.t-ipconnect.de ([87.174.88.214]
- helo=[192.168.178.23]) by inpost2.zedat.fu-berlin.de (Exim 4.93)
- with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1jcWCr-003AEe-9I; Sat, 23 May 2020 17:37:01 +0200
-Subject: Re: [PATCH] multiboot: Add support for program headers at "strange"
- locations
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Jacob Paul <jacob.paul@64epicks.com>
-References: <627d68cf-ed60-4ec2-a70b-065dee1605e4@64epicks.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
- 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
- scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <dfe60c20-b178-9fb6-8eec-4b7fcacec110@physik.fu-berlin.de>
-Date: Sat, 23 May 2020 17:37:00 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.8.0
+ (Exim 4.90_1) (envelope-from <fabian@debian.org>) id 1jcWbj-000117-1A
+ for grub-devel@gnu.org; Sat, 23 May 2020 12:02:46 -0400
+Received: from brainbug.fritz.box
+ (dslb-178-006-097-184.178.006.pools.vodafone-ip.de [178.6.97.184])
+ by nbi-1386.nbiserv.net (Postfix) with ESMTPSA id CD6463C0FD0;
+ Sat, 23 May 2020 18:02:35 +0200 (CEST)
+Message-ID: <0ab2edcc5fefea86c2db2423b905b2efe234d5fb.camel@debian.org>
+Subject: Re: Bug#912846: grub2: stop depending on ttf-dejavu-core
+From: Fabian Greffrath <fabian@debian.org>
+To: grub-devel@gnu.org
+Cc: 912846@bugs.debian.org
+Date: Sat, 23 May 2020 18:02:35 +0200
+In-Reply-To: <20200522145955.GT17201@riva.ucam.org>
+References: <20181104145749.GA16468@alf.mars>
+ <20181105002211.nlu2fnfgkxeipalf@riva.ucam.org>
+ <20181105043757.GA25287@alf.mars>
+ <662e5cf359555d811ca9177cf1a954da08e0cb1f.camel@debian.org>
+ <20200522145955.GT17201@riva.ucam.org>
+Content-Type: multipart/signed; micalg="pgp-sha256";
+ protocol="application/pgp-signature"; boundary="=-kfMzFu5vWEVm+SwRgfQb"
+User-Agent: Evolution 3.36.2-1 
 MIME-Version: 1.0
-In-Reply-To: <627d68cf-ed60-4ec2-a70b-065dee1605e4@64epicks.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 87.174.88.214
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/23 11:37:01
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_PASS=-0.001,
+X-Virus-Scanned: clamav-milter 0.102.2 at nbi-1386
+X-Virus-Status: Clean
+Received-SPF: none client-ip=46.182.19.244; envelope-from=fabian@debian.org;
+ helo=nbi-1386.nbiserv.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/23 12:02:36
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic]
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
  URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
+X-Mailman-Approved-At: Sat, 23 May 2020 12:12:08 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -104,21 +53,84 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 May 2020 15:37:08 -0000
+X-List-Received-Date: Sat, 23 May 2020 16:02:47 -0000
 
-On 5/23/20 5:30 PM, Jacob Paul via Grub-devel wrote:
-> Currently, grub_multiboot_load_elf() will throw an error if the program header is at a too high offset (since it would be outside the allocated buffer space of MULTIBOOT_SEARCH bytes). It is understandable why it does this, since 99.99% of all cases e_phoff has a value of 0x34 or 0x40. So, to be able to support a (uncommon) circumstance like this, the program header can be loaded into a separate buffer if needed, and then freed at the end. The only downside to this is that grub_multiboot_load_elf() must at every return statement check if phdr_base is a separate buffer and if so de-allocate it.
 
-I would suggest adding newlines in the description as otherwise the text might
-end in one line in the actual commit message.
+--=-kfMzFu5vWEVm+SwRgfQb
+Content-Type: multipart/mixed; boundary="=-Y+5/o2uFuDFSVAvxI2Q5"
 
-Although I'm not sure whether "git-am" adds automatic line breaks.
 
-Adrian
+--=-Y+5/o2uFuDFSVAvxI2Q5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
--- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+Control: forwarded -1 grub-devel@gnu.org
+Control: tags -1 upstream
+
+Hi grub devs,
+
+the attached patch adds /usr/share/fonts/truetype/dejavu to the DejaVu
+font search path in configure.ac. This is the directory where the
+fonts-dejavu-core package in Debian installs its fonts.
+
+Thanks!
+
+ - Fabian
+
+
+--=-Y+5/o2uFuDFSVAvxI2Q5
+Content-Disposition: attachment;
+	filename*0=0001-add-u-s-fonts-truetype-dejavu-to-the-DejaVu-fonts-se.pat;
+	filename*1=ch
+Content-Transfer-Encoding: base64
+Content-Type: text/x-patch;
+	name="0001-add-u-s-fonts-truetype-dejavu-to-the-DejaVu-fonts-se.patch";
+	charset="UTF-8"
+
+RnJvbSBhNjk2MjMzZjYyM2U5YzJiNDgwYWEzYWQxMGFlZDUzN2MyODkwYWY2IE1vbiBTZXAgMTcg
+MDA6MDA6MDAgMjAwMQpGcm9tOiBGYWJpYW4gR3JlZmZyYXRoIDxmYWJpYW5AZ3JlZmZyYXRoLmNv
+bT4KRGF0ZTogVHVlLCAxOSBNYXkgMjAyMCAxMjoxOToyNiArMDIwMApTdWJqZWN0OiBbUEFUQ0hd
+IGFkZCAvdS9zL2ZvbnRzL3RydWV0eXBlL2RlamF2dSB0byB0aGUgRGVqYVZ1IGZvbnRzIHNlYXJj
+aAogcGF0aHMKCi0tLQogY29uZmlndXJlLmFjIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5z
+ZXJ0aW9uKCspLCAxIGRlbGV0aW9uKC0pCgpkaWZmIC0tZ2l0IGEvY29uZmlndXJlLmFjIGIvY29u
+ZmlndXJlLmFjCmluZGV4IGIyNTc2YjAuLjQxYjg3NTggMTAwNjQ0Ci0tLSBhL2NvbmZpZ3VyZS5h
+YworKysgYi9jb25maWd1cmUuYWMKQEAgLTE2NjksNyArMTY2OSw3IEBAIGZpCiAKIGlmIHRlc3Qg
+eCIkc3RhcmZpZWxkX2V4Y3VzZSIgPSB4OyB0aGVuCiAgICBmb3IgZXh0IGluIHBjZiBwY2YuZ3og
+YmRmIGJkZi5neiB0dGYgdHRmLmd6OyBkbwotICAgICBmb3IgZGlyIGluIC4gL3Vzci9zcmMgL3Vz
+ci9zaGFyZS9mb250cy9YMTEvbWlzYyAvdXNyL3NoYXJlL2ZvbnRzL3RydWV0eXBlL3R0Zi1kZWph
+dnUgL3Vzci9zaGFyZS9mb250cy9kZWphdnUgL3Vzci9zaGFyZS9mb250cy90cnVldHlwZTsgZG8K
+KyAgICAgZm9yIGRpciBpbiAuIC91c3Ivc3JjIC91c3Ivc2hhcmUvZm9udHMvWDExL21pc2MgL3Vz
+ci9zaGFyZS9mb250cy90cnVldHlwZS9kZWphdnUgL3Vzci9zaGFyZS9mb250cy90cnVldHlwZS90
+dGYtZGVqYXZ1IC91c3Ivc2hhcmUvZm9udHMvZGVqYXZ1IC91c3Ivc2hhcmUvZm9udHMvdHJ1ZXR5
+cGU7IGRvCiAgICAgICAgIGlmIHRlc3QgLWYgIiRkaXIvRGVqYVZ1U2Fucy4kZXh0IjsgdGhlbgog
+ICAgICAgICAgIERKVlVfRk9OVF9TT1VSQ0U9IiRkaXIvRGVqYVZ1U2Fucy4kZXh0IgogICAgICAg
+ICAgIGJyZWFrIDIKLS0gCjIuMjYuMgoK
+
+
+--=-Y+5/o2uFuDFSVAvxI2Q5--
+
+--=-kfMzFu5vWEVm+SwRgfQb
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: This is a digitally signed message part
+Content-Transfer-Encoding: 7bit
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCAAdFiEEIsF2SKlSa4TfGRyWy+qOlwzNWd8FAl7JSRsACgkQy+qOlwzN
+Wd9QUA/9G4u5RaPEjXIIW53vvLMltyKxjN08pMlo6vQYbVoOzRFwxxyaF8+wCyO7
+ncENtD8PIkv9Fq8gia7dbwG578NrzPOb2DH9eLc6Z6/LiAcEQYsxCC0uVS6HsqgN
+uNO2U2gB0zszgX82Q5iqNW1PnvBArutKD9GpK6IQKbS4rh3WxYfyunIVZ85fIld/
+eHDGOsUJ2r1oGIYZucpFU0hepBV5SsSS39VOg61Z4Hy42zQ5E3D7AlY90UfhH7jv
+L2B06dMUAWMjLsoTEGZmNBQBRgBznwCYptuBfCIihCMa2VrsJtQ2SY3dB7An7kPo
++7HbxZAVEGghEuw6PaYLN21SmA3KlsP2iLxgRrMLHLUSTGAU4kNWGfE+Z4pHb980
+J9lTKLAyszJallMVWviQClXff7KFCodC6v6Lchtl7gRAfPY+S7UMrw/a/3mATxE3
+le1W7Pt4Yb96RW1X2D7HDjPh1jgHMA1ioqm4NI4/EDJhRdo2C1t4m2aMU9Y1yAB7
+QnKZxyqkb+10nNLoiV++E1mvos3L7CC3TGTpcI8HTF5q7HIRCEBsHaGVE3RbiknA
+bKrFAaSYH6r0PT+UqKZlCEeJfNNfs/iTH1wRDzgkE2OQy+WU2r3u6eK550AmmTtu
+4/osvqLL+bj8jU4NdpXF8RwyBTwUkRl8X4Ghmju3JfIKPmBZ5Ko=
+=pxyJ
+-----END PGP SIGNATURE-----
+
+--=-kfMzFu5vWEVm+SwRgfQb--
+
 
