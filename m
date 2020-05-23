@@ -1,27 +1,25 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jcRcj-0005B4-HC
-	for mharc-grub-devel@gnu.org; Sat, 23 May 2020 06:43:25 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45232)
+	id 1jcRsu-00017a-4C
+	for mharc-grub-devel@gnu.org; Sat, 23 May 2020 07:00:08 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46322)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jcRch-0005Au-Nb
- for grub-devel@gnu.org; Sat, 23 May 2020 06:43:23 -0400
-Received: from mailout01.mx.bawue.net ([193.7.176.62]:39906)
+ id 1jcRss-00017U-NH
+ for grub-devel@gnu.org; Sat, 23 May 2020 07:00:06 -0400
+Received: from relay01.mx.bawue.net ([193.7.176.67]:34536 helo=smtp.bawue.net)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jcRcg-0004af-FK
- for grub-devel@gnu.org; Sat, 23 May 2020 06:43:23 -0400
+ id 1jcRsr-0006wW-Ax
+ for grub-devel@gnu.org; Sat, 23 May 2020 07:00:06 -0400
 Received: from n-dimensional.de (p5b17584c.dip0.t-ipconnect.de [91.23.88.76])
  (Authenticated sender: pdim@bawue.de)
- by smtp.bawue.net (Postfix) with ESMTPSA id C63D3222C8
- for <grub-devel@gnu.org>; Sat, 23 May 2020 12:43:16 +0200 (CEST)
-Date: Sat, 23 May 2020 12:43:16 +0200
+ by smtp.bawue.net (Postfix) with ESMTPSA id B5A47224F5
+ for <grub-devel@gnu.org>; Sat, 23 May 2020 12:59:59 +0200 (CEST)
+Date: Sat, 23 May 2020 12:59:58 +0200
 From: Hans Ulrich Niedermann <hun@n-dimensional.de>
 To: grub-devel@gnu.org
-Subject: Re: Multiboot2 on aarch64: Alignment of ELF Headers
-Message-ID: <20200523124316.68a51221@n-dimensional.de>
-In-Reply-To: <f280ace103ff8081e55b728e2be1ac41f64105c1.camel@monkeyircd.org>
-References: <f280ace103ff8081e55b728e2be1ac41f64105c1.camel@monkeyircd.org>
+Subject: MB2 spec: Endianness weirdness in definition of terms
+Message-ID: <20200523125958.39e2c2c0@n-dimensional.de>
 X-Mailer: Claws Mail 3.17.5 (GTK+ 2.24.32; x86_64-redhat-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -29,15 +27,15 @@ Content-Transfer-Encoding: 7bit
 X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.75
  (90A0ABD) on relay01.mx.bawue.net using milter-sssp 0.1.0
 X-Virus-Scan: Found to be clean.
-Received-SPF: pass client-ip=193.7.176.62; envelope-from=hun@n-dimensional.de;
- helo=mailout01.mx.bawue.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/23 06:43:19
+Received-SPF: pass client-ip=193.7.176.67; envelope-from=hun@n-dimensional.de;
+ helo=smtp.bawue.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/23 06:17:28
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
 X-Spam_score_int: -25
 X-Spam_score: -2.6
 X-Spam_bar: --
 X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
- SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+ SPF_PASS=-0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -50,54 +48,71 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 May 2020 10:43:23 -0000
+X-List-Received-Date: Sat, 23 May 2020 11:00:06 -0000
 
-On Fri, 22 May 2020 17:23:35 +0100
-Chris Plant via Grub-devel <grub-devel@gnu.org> wrote:
+The MB2 spec "definition of terms used through the specification"
+defines terms like "must", "should", but also "u8", "u16", "u32", and
+"u64":
 
-> I'm continuing to work on Multiboot2 support on aarch64, and I'm
-> looking at the alignment of the ELF headers which are passed through
-> MB2.
+> "u8"
+>     The type of unsigned 8-bit data.
+>
+> "u16"
+>     The type of unsigned 16-bit data.  Because the target architecture
+>     is little-endian, u16 is coded in little-endian.
+>
+> "u32"
+>     The type of unsigned 32-bit data.  Because the target architecture
+>     is little-endian, u32 is coded in little-endian.
+>
+> "u64"
+>     The type of unsigned 64-bit data.  Because the target architecture
+>     is little-endian, u64 is coded in little-endian.
 
-At the risk of me sounding stupid...
+Does the sentence about the target architecture being LE, and thusly
+the integer value being LE as well still make sense in Multiboot2?
 
-Having read the MB2 specs quite thoroughly in the past few months, I
-still have no idea what "ELF headers" being "passed through MB2" could
-be about. The MB2 spec defines a MB2 header consisting of a four MB2
-header magic fields and a set of MB2 header tags.
+To me this looks like a copy-and-paste error from the Multiboot1
+specification.
 
-The only thing ELF related I could find there is the MB2 header address
-tag which duplicates some information from ELF (if OS image is in ELF
-format) or contains address information (if OS image is in non-ELF
-format). Is that what you are talking about?
+The description of the MB2 header layout says that the values in the OS
+image are in native endianness, not LE:
 
-> The alignment of the MB2 header's isn't the problem, the problem is in
-> the ELF headers which are linked through.  Some of the 8 byte wide
-> fields (specifically addr and size) in the ELF headers are not aligned
-> on 8 byte boundaries, and instead can aligned on 4-byte boundaries.
+> 3.1.1 The layout of Multiboot2 header
+> -------------------------------------
 > 
-> My question is, is it preferable to state that it is possible that the
-> headers may be aligned on 4 byte boundaries (and manage that through
-> reading two 4-byte chunks), or to change grub code to ensure that the
-> ELF headers are aligned on 8 byte boundaries and state that 8 byte
-> alignment is always the case?
+> The layout of the Multiboot2 header must be as follows:
+> 
+> Offset  Type    Field Name     Note
+> 0       u32     magic          required
+> 4       u32     architecture   required
+> 8       u32     header_length  required
+> 12      u32     checksum       required
+> 16-XX           tags           required
+> 
+>    The fields 'magic', 'architecture', 'header_length' and 'checksum'
+> are defined in *note Header magic fields::, 'tags' are defined in
+> *note Header tags::.  All fields are in native endianness.  On
+> bi-endian platforms native-endianness means the endiannes OS image
+> starts in.
 
-As it is, the largest values in the MB2 header defined in the OS image
-are u32, there are no u64 values. Sorry if I am asking stupid questions,
-but where would u64 values come into play here in the MB2 spec? Are you
-redefining some MB2 header tags with u64 values instead of u32 values?
+And for the Boot Information, there appears to be no mention of
+endianness for the values the bootloader gives to the OS image.
 
-> I think logically that it should be 8 byte aligned so that's my
-> preference, but I thought I'd ask.
+If we were to take the existing definitions of u16, u32, u64 seriously,
+the values the bootloader gives to the OS image would be in little
+endian, even if the OS image with the MB2 header is big endian.
 
-If you happen to be speaking about MB2 Header Tags when you say "linked
-through ELF headers" and you have been modeling your boot code off the
-example boot.S and boot_mips.S and run into alignment issues there, be
-advised that the current example boot code does violate the MB2 spec:
+That appears to be somewhere between weird and wrong. If weird, it
+should be mentioned explicitly, and if wrong, it should be corrected.
 
-The MB2 spec and the grub2 code both agree on the MB2 header tags being
-aligned to 8 byte boundaries, while the example code (both for ia32 and
-for mips) does not align the MB2 header tags at all.
+AFAICT, the u16, u32, u64 definitions should be corrected to state
+that those values are in native endianness (maybe unless specifically
+stated otherwise).
+
+I have to admit I have not checked whether the grub code actually
+stores values for the OS image in little endian regardless of native
+endianness. That would surprise me very much, though.
 
 Uli
 
