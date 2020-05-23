@@ -1,44 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jcTL8-0003lc-FN
-	for mharc-grub-devel@gnu.org; Sat, 23 May 2020 08:33:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52936)
+	id 1jcW6g-0002FE-So
+	for mharc-grub-devel@gnu.org; Sat, 23 May 2020 11:30:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37862)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jcTL6-0003lP-I7
- for grub-devel@gnu.org; Sat, 23 May 2020 08:33:20 -0400
-Received: from relay01.mx.bawue.net ([193.7.176.67]:45328 helo=smtp.bawue.net)
+ (Exim 4.90_1) (envelope-from <jacob.paul@64epicks.com>)
+ id 1jcW6f-0002F4-5t
+ for grub-devel@gnu.org; Sat, 23 May 2020 11:30:37 -0400
+Received: from 64epicks.com ([116.203.107.72]:43850)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
- id 1jcTL5-0006Ak-0f
- for grub-devel@gnu.org; Sat, 23 May 2020 08:33:19 -0400
-Received: from n-dimensional.de (p5b17584c.dip0.t-ipconnect.de [91.23.88.76])
- (Authenticated sender: pdim@bawue.de)
- by smtp.bawue.net (Postfix) with ESMTPSA id F02232013D
- for <grub-devel@gnu.org>; Sat, 23 May 2020 14:33:12 +0200 (CEST)
-Date: Sat, 23 May 2020 14:33:11 +0200
-From: Hans Ulrich Niedermann <hun@n-dimensional.de>
+ (Exim 4.90_1) (envelope-from <jacob.paul@64epicks.com>)
+ id 1jcW6d-0002GA-WF
+ for grub-devel@gnu.org; Sat, 23 May 2020 11:30:36 -0400
+Received: from [85.224.11.194] (c-c20be055.019-252-73746f67.bbcust.telenor.se
+ [85.224.11.194])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by 64epicks.com (Postfix) with ESMTPSA id 9D8BD31F417E
+ for <grub-devel@gnu.org>; Sat, 23 May 2020 17:28:30 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=64epicks.com; s=mail;
+ t=1590247710; bh=iNQkZck0AT1C7EKEsVyJFk7rgb30DVaNMz0PY3KbEVc=;
+ h=To:From:Subject:Date;
+ b=j3Jlkc4dQtmt4/Xo1CphZQsIZiG/67ujUxPdbyW1MHyABprRe0KlJtZYC3/eVeRQ5
+ X4gB1bRpOQAVs8PQahU3nhW5Zlgf9v65Xy/ktL34eYedNUqucz5wuwzw63W5rEPP9t
+ I/vAS+vsCNZwEt0GwEhJkycwzIA/L2MGlbANyLUTS9qkZa+OqOv1TOZwgOBSzfyNBX
+ jWvkjt9WZN/VY1M45JxenDD2nO1TAHaeasvz/UXlL/nH7pCn3Bc2Ehc6PBLnwVVvts
+ RAD8WKL2gFdPgmUEGJ3f5zMzb6NxcAfIgSS4PYvgr9PIDZrEpJkN5Qia3FQz5H1sna
+ y0Aa/k/pQP0Kg==
 To: grub-devel@gnu.org
-Subject: Re: Multiboot2 on aarch64: Alignment of ELF Headers
-Message-ID: <20200523143311.59a4a174@n-dimensional.de>
-In-Reply-To: <137012c26d6e5be3fd7d95a2ebaa89167f3879a2.camel@monkeyircd.org>
-References: <f280ace103ff8081e55b728e2be1ac41f64105c1.camel@monkeyircd.org>
- <20200523124316.68a51221@n-dimensional.de>
- <137012c26d6e5be3fd7d95a2ebaa89167f3879a2.camel@monkeyircd.org>
-X-Mailer: Claws Mail 3.17.5 (GTK+ 2.24.32; x86_64-redhat-linux-gnu)
+From: Jacob Paul <jacob.paul@64epicks.com>
+Subject: [PATCH] multiboot: Add support for program headers at "strange"
+ locations
+Message-ID: <627d68cf-ed60-4ec2-a70b-065dee1605e4@64epicks.com>
+Date: Sat, 23 May 2020 17:30:33 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.8.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.75
- (90A0ABD) on relay01.mx.bawue.net using milter-sssp 0.1.0
-X-Virus-Scan: Found to be clean.
-Received-SPF: pass client-ip=193.7.176.67; envelope-from=hun@n-dimensional.de;
- helo=smtp.bawue.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/23 06:17:28
-X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
-X-Spam_score_int: -25
-X-Spam_score: -2.6
+Received-SPF: pass client-ip=116.203.107.72;
+ envelope-from=jacob.paul@64epicks.com; helo=64epicks.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/23 11:30:34
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
  SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -52,66 +61,275 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 23 May 2020 12:33:20 -0000
+X-List-Received-Date: Sat, 23 May 2020 15:30:37 -0000
 
-On Sat, 23 May 2020 12:21:27 +0100
-Chris Plant via Grub-devel <grub-devel@gnu.org> wrote:
+Currently, grub_multiboot_load_elf() will throw an error if the program 
+header is at a too high offset (since it would be outside the allocated 
+buffer space of MULTIBOOT_SEARCH bytes). It is understandable why it 
+does this, since 99.99% of all cases e_phoff has a value of 0x34 or 
+0x40. So, to be able to support a (uncommon) circumstance like this, the 
+program header can be loaded into a separate buffer if needed, and then 
+freed at the end. The only downside to this is that 
+grub_multiboot_load_elf() must at every return statement check if 
+phdr_base is a separate buffer and if so de-allocate it.
 
-> On Sat, 2020-05-23 at 12:43 +0200, Hans Ulrich Niedermann wrote:
-> > On Fri, 22 May 2020 17:23:35 +0100
-> > Chris Plant via Grub-devel <grub-devel@gnu.org> wrote:
-> >   
-> > > I'm continuing to work on Multiboot2 support on aarch64, and I'm
-> > > looking at the alignment of the ELF headers which are passed
-> > > through
-> > > MB2.  
-> > 
-> > At the risk of me sounding stupid...
-> > 
-> > Having read the MB2 specs quite thoroughly in the past few months, I
-> > still have no idea what "ELF headers" being "passed through MB2"
-> > could
-> > be about. The MB2 spec defines a MB2 header consisting of a four MB2
-> > header magic fields and a set of MB2 header tags.
-> > 
-> > The only thing ELF related I could find there is the MB2 header
-> > address
-> > tag which duplicates some information from ELF (if OS image is in
-> > ELF format) or contains address information (if OS image is in
-> > non-ELF format). Is that what you are talking about?  
-> 
-> Yes, this is what I'm talking about.  I'm using the MB2 tag (type 9)
-> to see where the ELF section headers are.
+Signed-off-by: Jacob Paul <jacob.paul@64epicks.com>
+---
+  grub-core/loader/multiboot_elfxx.c | 86 +++++++++++++++++++++++++-----
+  1 file changed, 74 insertions(+), 12 deletions(-)
 
-Ah. So the type 9 you are referring to is the "ELF-Symbols" boot
-information tag (i.e. information the bootloader communicates to the OS
-image), not an MB2 header tag (information the OS image communicates to
-the bootloader).
+diff --git a/grub-core/loader/multiboot_elfxx.c 
+b/grub-core/loader/multiboot_elfxx.c
+index 70cd1db51..a538d871a 100644
+--- a/grub-core/loader/multiboot_elfxx.c
++++ b/grub-core/loader/multiboot_elfxx.c
+@@ -75,12 +75,37 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t 
+*mld)
+    if (ehdr->e_type != ET_EXEC && ehdr->e_type != ET_DYN)
+      return grub_error (GRUB_ERR_UNKNOWN_OS, N_("this ELF file is not 
+of the right type"));
 
-I am catching up with you, finally.
+-  /* FIXME: Should we support program headers at strange locations?  */
++  /* Program header outside of the allocated buffer space. Weird, but 
+just work around it by allocating a new buffer for it */
+    if (ehdr->e_phoff + (grub_uint32_t) ehdr->e_phnum * 
+ehdr->e_phentsize > MULTIBOOT_SEARCH)
+-    return grub_error (GRUB_ERR_BAD_OS, "program header at a too high 
+offset");
++    {
++      phdr_base = grub_malloc ((grub_size_t) ehdr->e_phnum * 
+ehdr->e_phentsize);
++      if (!phdr_base)
++    return grub_errno;
++
++      if (grub_file_seek (mld->file, (grub_off_t) ehdr->e_phoff) == 
+(grub_off_t) -1)
++        {
++          grub_free(phdr_base);
++          return grub_error (GRUB_ERR_BAD_OS, "invalid program header 
+offset");
++        }
 
-> Apologies, I've not been clear enough and rambled too much.  The issue
-> I see is nothing to do with grub's MB2 implementation, but instead in
-> the way grub is loading the ELF section headers.
-> 
-> The ELF section headers appear to be loaded on a 4 byte alignment not
-> an 8 byte alignment.  You can read the 4 byte members of the ELF
-> header structure fine, but not the 8 byte members as they are aligned
-> to 4 bytes.
-> 
-> So, my question is, should grub load the ELF headers to an 8 byte
-> alignment, or should the OS be prepared for them to be aligned to 4
-> byte?
+-  phdr_base = (char *) mld->buffer + ehdr->e_phoff;
++      if (grub_file_read (mld->file, phdr_base, (grub_size_t) 
+ehdr->e_phnum * ehdr->e_phentsize)
++      != (grub_ssize_t) ehdr->e_phnum * ehdr->e_phentsize)
++        {
++          grub_free (phdr_base);
++          if (!grub_errno)
++            grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of 
+file %s"), mld->filename);
++          return grub_errno;
++        }
++    }
++  else
++    {
++      phdr_base = (char *) mld->buffer + ehdr->e_phoff;
++    }
++
+  #define phdr(i)			((Elf_Phdr *) (phdr_base + (i) * ehdr->e_phentsize))
++/* FIXME: find a better way to de-allocate phdr_base if an error occurs.
++    Putting this in front of every exit is probably not the prettiest 
+solution */
++#define phdr_free() if ((grub_size_t) phdr_base != (grub_size_t) 
+mld->buffer + ehdr->e_phoff) grub_free(phdr_base);
 
-The 64bit part of the ELF spec appears to specifically made such that
-64bit values are aligned to 64bit boundaries (I have taken a look at
-https://en.wikipedia.org/wiki/Executable_and_Linkable_Format for an
-overview).
+    mld->link_base_addr = ~0;
 
-Therefore, loading an ELF64 image with its many 64bit values to an
-address not aligned to 8 byte boundaries sounds to me like a probable
-oversight going back to ELF32 days and thus a bug for ELF64, unless
-someone has a very good argument to the contrary.
+@@ -94,7 +119,10 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t 
+*mld)
 
-Uli
+  #ifdef MULTIBOOT_LOAD_ELF64
+    if (highest_load >= 0x100000000)
+-    return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
++    {
++      phdr_free();
++      return grub_error (GRUB_ERR_BAD_OS, "segment crosses 4 GiB border");
++    }
+  #endif
+
+    if (mld->relocatable)
+@@ -107,7 +135,10 @@ CONCAT(grub_multiboot_load_elf, XX) 
+(mbi_load_data_t *mld)
+  		    mld->avoid_efi_boot_services);
+
+        if (load_size > mld->max_addr || mld->min_addr > mld->max_addr - 
+load_size)
+-	return grub_error (GRUB_ERR_BAD_OS, "invalid min/max address and/or 
+load size");
++        {
++          phdr_free();
++          return grub_error (GRUB_ERR_BAD_OS, "invalid min/max address 
+and/or load size");
++        }
+
+        err = grub_relocator_alloc_chunk_align (GRUB_MULTIBOOT 
+(relocator), &ch,
+  					      mld->min_addr, mld->max_addr - load_size,
+@@ -117,6 +148,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t 
+*mld)
+        if (err)
+          {
+            grub_dprintf ("multiboot_loader", "Cannot allocate memory 
+for OS image\n");
++          phdr_free();
+            return err;
+          }
+
+@@ -152,6 +184,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t 
+*mld)
+  	      if (err)
+  		{
+  		  grub_dprintf ("multiboot_loader", "Cannot allocate memory for OS 
+image\n");
++      phdr_free();
+  		  return err;
+  		}
+
+@@ -162,7 +195,10 @@ CONCAT(grub_multiboot_load_elf, XX) 
+(mbi_load_data_t *mld)
+  	    {
+  	      if (grub_file_seek (mld->file, (grub_off_t) phdr(i)->p_offset)
+  		  == (grub_off_t) -1)
+-		return grub_errno;
++    {
++      phdr_free();
++		  return grub_errno;
++    }
+
+  	      if (grub_file_read (mld->file, (grub_uint8_t *) source + 
+load_offset, phdr(i)->p_filesz)
+  		  != (grub_ssize_t) phdr(i)->p_filesz)
+@@ -170,6 +206,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t 
+*mld)
+  		  if (!grub_errno)
+  		    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file 
+%s"),
+  				mld->filename);
++      phdr_free();
+  		  return grub_errno;
+  		}
+  	    }
+@@ -191,19 +228,28 @@ CONCAT(grub_multiboot_load_elf, XX) 
+(mbi_load_data_t *mld)
+    /* We still in 32-bit mode.  */
+    if ((ehdr->e_entry - phdr(i)->p_vaddr)
+        + phdr(i)->p_paddr < 0xffffffff80000000ULL)
+-    return grub_error (GRUB_ERR_BAD_OS, "invalid entry point for ELF64");
++    {
++      phdr_free();
++      return grub_error (GRUB_ERR_BAD_OS, "invalid entry point for ELF64");
++    }
+  # else
+    /* We still in 32-bit mode.  */
+    if ((ehdr->e_entry - phdr(i)->p_vaddr)
+        + phdr(i)->p_paddr > 0xffffffff)
+-    return grub_error (GRUB_ERR_BAD_OS, "invalid entry point for ELF64");
++    {
++      phdr_free();
++      return grub_error (GRUB_ERR_BAD_OS, "invalid entry point for ELF64");
++    }
+  # endif
+  #endif
+  	break;
+        }
+
+    if (i == ehdr->e_phnum)
+-    return grub_error (GRUB_ERR_BAD_OS, "entry point isn't in a segment");
++    {
++      phdr_free();
++      return grub_error (GRUB_ERR_BAD_OS, "entry point isn't in a 
+segment");
++    }
+
+  #if defined (__i386__) || defined (__x86_64__)
+
+@@ -219,11 +265,15 @@ CONCAT(grub_multiboot_load_elf, XX) 
+(mbi_load_data_t *mld)
+
+        shdr = grub_malloc ((grub_uint32_t) ehdr->e_shnum * 
+ehdr->e_shentsize);
+        if (!shdr)
+-	return grub_errno;
++  {
++    phdr_free();
++	  return grub_errno;
++  }
+
+        if (grub_file_seek (mld->file, ehdr->e_shoff) == (grub_off_t) -1)
+  	{
+  	  grub_free (shdr);
++    phdr_free();
+  	  return grub_errno;
+  	}
+
+@@ -233,6 +283,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t 
+*mld)
+  	  if (!grub_errno)
+  	    grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
+  			mld->filename);
++    phdr_free();
+  	  return grub_errno;
+  	}
+
+@@ -244,7 +295,10 @@ CONCAT(grub_multiboot_load_elf, XX) 
+(mbi_load_data_t *mld)
+  	  grub_addr_t target;
+
+  	  if (mld->mbi_ver >= 2 && (sh->sh_type == SHT_REL || sh->sh_type == 
+SHT_RELA))
+-	    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "ELF files with 
+relocs are not supported yet");
++      {
++        phdr_free();
++	      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "ELF files with 
+relocs are not supported yet");
++      }
+
+  	  /* This section is a loaded section,
+  	     so we don't care.  */
+@@ -263,13 +317,17 @@ CONCAT(grub_multiboot_load_elf, XX) 
+(mbi_load_data_t *mld)
+  	  if (err)
+  	    {
+  	      grub_dprintf ("multiboot_loader", "Error loading shdr %d\n", i);
++        phdr_free();
+  	      return err;
+  	    }
+  	  src = get_virtual_current_address (ch);
+  	  target = get_physical_target_address (ch);
+
+  	  if (grub_file_seek (mld->file, sh->sh_offset) == (grub_off_t) -1)
+-	    return grub_errno;
++      {
++        phdr_free();
++	      return grub_errno;
++      }
+
+            if (grub_file_read (mld->file, src, sh->sh_size)
+                != (grub_ssize_t) sh->sh_size)
+@@ -277,6 +335,7 @@ CONCAT(grub_multiboot_load_elf, XX) (mbi_load_data_t 
+*mld)
+  	      if (!grub_errno)
+  		grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file %s"),
+  			    mld->filename);
++        phdr_free();
+  	      return grub_errno;
+  	    }
+  	  sh->sh_addr = target;
+@@ -285,7 +344,10 @@ CONCAT(grub_multiboot_load_elf, XX) 
+(mbi_load_data_t *mld)
+  				    ehdr->e_shstrndx, shdr);
+      }
+
++  phdr_free();
++
+  #undef phdr
++#undef phdr_free
+
+    return grub_errno;
+  }
+-- 
+2.26.2
+
 
