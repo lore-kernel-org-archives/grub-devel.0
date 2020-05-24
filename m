@@ -1,28 +1,28 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jcp2J-0006VH-8z
-	for mharc-grub-devel@gnu.org; Sun, 24 May 2020 07:43:23 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59818)
+	id 1jcp2K-0006XP-GO
+	for mharc-grub-devel@gnu.org; Sun, 24 May 2020 07:43:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59824)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ionic@ionic.de>) id 1jcp2H-0006Tp-Mb
- for grub-devel@gnu.org; Sun, 24 May 2020 07:43:21 -0400
-Received: from ionic.de ([2001:41d0:a:588b:1::2]:47801 helo=mail.ionic.de)
+ (Exim 4.90_1) (envelope-from <ionic@ionic.de>) id 1jcp2I-0006Ty-56
+ for grub-devel@gnu.org; Sun, 24 May 2020 07:43:22 -0400
+Received: from ionic.de ([2001:41d0:a:588b:1::2]:37571 helo=mail.ionic.de)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <ionic@ionic.de>) id 1jcp2F-0005r6-PE
+ (envelope-from <ionic@ionic.de>) id 1jcp2H-0005xA-CE
  for grub-devel@gnu.org; Sun, 24 May 2020 07:43:21 -0400
 Received: from apgunner.local.home.ionic.de (home.ionic.de [217.92.117.31])
- by mail.ionic.de (Postfix) with ESMTPSA id 573674F0BA12
+ by mail.ionic.de (Postfix) with ESMTPSA id E49234F0BA15
  for <grub-devel@gnu.org>; Sun, 24 May 2020 11:43:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=ionic.de; s=default;
- t=1590320596; bh=weigtzVoec6HUJmaUh0NOF3o/X3f31zLejvuUVBLn68=;
+ t=1590320597; bh=lvkM+CRvh3gVHpk1DG3K0c3SNz3633ksvBx1UaATd4o=;
  h=From:To:Subject:Date:In-Reply-To:References:From;
- b=WEq7dnZrkPIB6CCAgb7r08znuL7385nweEF2s8EQeryAAZRjM8m0jsGbjTFoHvBgN
- GchWlwjTtFYQGG+M/hOQ9EDYI6CjUWnd40xXROPwtq6QYNyRPGQzifAnkvZgdjMhh1
- v9o2BqcvW2yWXczCb0YlxGrJEIm1DVxE2tMntioA=
+ b=hJEmKgSAmRRdxYkoGEdKx2+myRR5X/kgGqqVRD7i39u4u7AoLTMbclaorgo7/KHQi
+ QNVyLQebMnF4ogFxGgRDbVkx3TNMdvb3JvbkX7uQ66I9OINBPFoNzGdsBwMVMsbj5a
+ UHMCHQvVeXpzFcf2T5xEM0jFUVCzsL08WbHVvLJ0=
 From: Mihai Moldovan <ionic@ionic.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH 2/7] biosdisk: restore LBA mode after read/write failures
-Date: Sun, 24 May 2020 13:43:03 +0200
-Message-Id: <20200524114308.1009-3-ionic@ionic.de>
+Subject: [PATCH 5/7] docs/grub: document --emu-512b install option
+Date: Sun, 24 May 2020 13:43:06 +0200
+Message-Id: <20200524114308.1009-6-ionic@ionic.de>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20200524114308.1009-1-ionic@ionic.de>
 References: <20200524114308.1009-1-ionic@ionic.de>
@@ -50,55 +50,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 24 May 2020 11:43:21 -0000
+X-List-Received-Date: Sun, 24 May 2020 11:43:22 -0000
 
-Falling back to the old-style CHS mode after read failures is a valid
-error recovery technique, but read failures can just happen. One
-prominent example of that is trying to read the (somewhat) inaccessible
-end sectors on newer disks with old, buggy system firmware.
-
-Restore LBA access mode after an old-style CHS mode read/write try
-again. This might lead to additional read/write operations (in case they
-fail again), but also fixes issues like the biosdisk constantly being
-unable to read data off sectors that are located behind the (shy of)
-8-GB-mark.
 ---
- grub-core/disk/i386/pc/biosdisk.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ docs/grub.texi | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/grub-core/disk/i386/pc/biosdisk.c b/grub-core/disk/i386/pc/biosdisk.c
-index 044bc48f3..3d55e68f8 100644
---- a/grub-core/disk/i386/pc/biosdisk.c
-+++ b/grub-core/disk/i386/pc/biosdisk.c
-@@ -990,11 +990,27 @@ grub_biosdisk_rw (int cmd, grub_disk_t disk,
- 	     * sectors, fall back to the CHS mode ...
- 	     */
- 	    grub_err_t chs_read = GRUB_ERR_NONE;
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 1ce9993a5..f071487d6 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -6433,6 +6433,21 @@ validate the contents of the bootloader embedding area, or in more
+ modern systems with GPT-style partition tables (@pxref{BIOS
+ installation}) where GRUB does not reside in any unpartitioned space
+ outside of the MBR.  Disable the Reed-Solomon codes with this option.
 +
-+	    /* Save old data first. */
-+	    grub_uint64_t old_total_sectors = disk->total_sectors;
-+
-+	    /*
-+	     * Switch into CHS mode and call the old-style reading code path.
-+	     */
- 	    data->flags &= ~GRUB_BIOSDISK_FLAG_LBA;
- 	    disk->total_sectors = data->cylinders * data->heads * data->sectors;
--
- 	    chs_read = grub_biosdisk_rw (cmd, disk, sector, size, segment);
++@item --emu-512b
++By default on x86 BIOS systems, @command{grub-install} assumes a 512
++bytes sector size when generating and writing the core image. This
++option makes grub use the disk's native sector size for addressing the
++core image's blocks and a 512 bytes read block size, as often found
++with old/buggy system firmware. To that effect, the core image is
++spread out so that each read block starts on a proper hardware sector.
++Additionally, it enables read block and sector size autodetection in
++the @samp{biosdisk} access module by setting the
++@samp{biosdisk_autodetect_sector_size} variable to @samp{1}. You should
++@emph{only} use this option if you @emph{know} that your system
++firmware is buggy and can't handle disks with sector sizes bigger than
++512 bytes correctly and your machine is trying to boot off such a disk.
++It @emph{will} otherwise break normal operation.
+ @end table
  
-+	    /*
-+	     * Whatever happened, restore LBA access.
-+	     *
-+	     * We don't want the biosdisk instance to permanently degrade into
-+	     * an old-style CHS access mode after a read failure. Read failures
-+	     * can happen, especially for the end sectors.
-+	     */
-+	    data->flags |= GRUB_BIOSDISK_FLAG_LBA;
-+	    disk->total_sectors = old_total_sectors;
-+
- 	    /* Pass CHS operation result through. */
- 	    return chs_read;
- 	  }
+ @node Invoking grub-mkconfig
 -- 
 2.25.1
 
