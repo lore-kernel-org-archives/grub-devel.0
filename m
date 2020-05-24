@@ -1,29 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jcp2L-0006ZO-Fd
+	id 1jcp2L-0006a5-MB
 	for mharc-grub-devel@gnu.org; Sun, 24 May 2020 07:43:25 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59840)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59838)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ionic@ionic.de>) id 1jcp2J-0006VF-6g
- for grub-devel@gnu.org; Sun, 24 May 2020 07:43:23 -0400
-Received: from ionic.de ([87.98.244.45]:47421 helo=mail.ionic.de)
+ (Exim 4.90_1) (envelope-from <ionic@ionic.de>) id 1jcp2I-0006Um-TV
+ for grub-devel@gnu.org; Sun, 24 May 2020 07:43:22 -0400
+Received: from ionic.de ([87.98.244.45]:53909 helo=mail.ionic.de)
  by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <ionic@ionic.de>) id 1jcp2F-0005qy-Pl
+ (envelope-from <ionic@ionic.de>) id 1jcp2I-0005yk-2G
  for grub-devel@gnu.org; Sun, 24 May 2020 07:43:22 -0400
 Received: from apgunner.local.home.ionic.de (home.ionic.de [217.92.117.31])
- by mail.ionic.de (Postfix) with ESMTPSA id E8F484F0BA0C
- for <grub-devel@gnu.org>; Sun, 24 May 2020 11:43:15 +0000 (UTC)
+ by mail.ionic.de (Postfix) with ESMTPSA id 3F7594F0BA17
+ for <grub-devel@gnu.org>; Sun, 24 May 2020 11:43:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=ionic.de; s=default;
- t=1590320596; bh=1k1lsV1WDg9TIWqCa/f9Pi7kHiMo2DB8m9PYqkzzIz4=;
- h=From:To:Subject:Date:From;
- b=AmFlq6cHTuuwuFZmDHyMtecREikV8061XoHQ7iw3MwsInjLHnCA8BTNKAPZ9MAHK4
- /N63CUP4z/PI0pQ2qHhJvxspP2GOoIxSEC3MyhE0Tskh9YZCY5pzQMdafm9E7GnFcf
- GkaD24n/tkZ8YbgUd8B56CC1C6SQ/X9WjJXEYiuc=
+ t=1590320597; bh=9R+8uHCM5QVEHL7A4GSPTjxWpmwVpPCVEkYArAsiOcA=;
+ h=From:To:Subject:Date:In-Reply-To:References:From;
+ b=TulmWQH85cqgBsnDF5Y3QyLZ0jtZk/CygRXF0o5tgEnQgpOIqZjzz3Wfkpx6iSCBz
+ 7VjlSk41v184FW2jahmjTHQT2e2xEhP+y2srouC6bWDbGeV/zpjD/201mP8Ajl+o3t
+ goRK22y9jGQhz/uID5bPDNnIiNiTJerbxQdSc0DQ=
 From: Mihai Moldovan <ionic@ionic.de>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Subject: [PATCH 0/7] support >512b sector disks with old/buggy firmware
-Date: Sun, 24 May 2020 13:43:01 +0200
-Message-Id: <20200524114308.1009-1-ionic@ionic.de>
+Subject: [PATCH 7/7] gpt: respect native sector size if set/detected
+Date: Sun, 24 May 2020 13:43:08 +0200
+Message-Id: <20200524114308.1009-8-ionic@ionic.de>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20200524114308.1009-1-ionic@ionic.de>
+References: <20200524114308.1009-1-ionic@ionic.de>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=87.98.244.45; envelope-from=ionic@ionic.de;
@@ -50,72 +52,78 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Sun, 24 May 2020 11:43:23 -0000
 
-This is a patch series enabling successful boots on machines with
-old/buggy system firmware that always assumes that hardware is using
-512-bytes sectors, but more modern disks (e.g., 4Kn disks).
+The GPT parsing code includes some autodetection magic for non-default
+sector sizes.
 
-I will not get into the details in that cover letter, since the commits
-themselves are supposed to be verbosely explaining what has been done
-and why exactly, including proper comments within the code,  but I will
-give a short summary of the user-visible features:
-  - it works for me (yay!)
-  - only x86 is supported, the SPARC core.img writing code is so
-    different and weird that was I not able to merge the changes to
-    both platforms (and OFW probably does not suffer from these
-    problems anyway)
-  - as a drive-by fix, stop allocating RS codes space on SPARC which
-    cannot use it
-  - adds disk sector size autodetection in the biosdisk module
-  - adds a new, documented command line option --emu-512b that spaces
-    out core.img in such a way that these buggy machines can read it
-    correctly and enables the former mentioned disk sector size
-    autodetection
-  - as another drive-by fix, make the diskfilter debug output more
-    usable.
+This is working fine if the underlaying disk abstraction uses the
+default sector size of 512 bytes, but will return wrong information (and
+read invalid data!) if it is not.
 
-This stuff is not perfect and it likely also cannot be:
-  - the disk sector size autodetection relies on content being
-    *different* in the first two sectors of a disk, so it will fail to
-    detect the sector size if, for example, the disk is empty
-  - the last few sectors on a disk will not be readable if the system
-    firmware is not very lenient.
+Fix this by skipping the sector size autodetection if the disk's sector
+size is not the default one and trust it to be correct for subsequent
+sector calculations.
+---
+ grub-core/partmap/gpt.c | 35 +++++++++++++++++++++++++++++------
+ 1 file changed, 29 insertions(+), 6 deletions(-)
 
-Lastly, most of this stuff is opt-in. Users will need to explicitly
-pass the new --emu-512b option to grub-install to get the new behavior.
-This will also automatically set the biosdisk_autodetect_sector_size
-environment variable in core.img's embedded config file. The
-environment variable seems to stick after loading the actual (menu)
-config file.
-
-
-Mihai Moldovan (7):
-  biosdisk: autodetect hardware sector size (opt-in)
-  biosdisk: restore LBA mode after read/write failures
-  setup: add support for native sector addressing w/ 512-bytes lengths
-  grub-install: hook up --emu-512b to sector size autodetection in
-    biosdisk
-  docs/grub: document --emu-512b install option
-  diskfilter: write out currently scanned partition
-  gpt: respect native sector size if set/detected
-
- docs/grub.texi                    |  15 +
- grub-core/disk/diskfilter.c       |  54 ++-
- grub-core/disk/i386/pc/biosdisk.c | 642 +++++++++++++++++++++++++++++-
- grub-core/disk/ldm.c              |  10 +-
- grub-core/fs/btrfs.c              |   9 +-
- grub-core/fs/zfs/zfs.c            |   9 +-
- grub-core/partmap/gpt.c           |  79 +++-
- grub-core/partmap/msdos.c         |  30 +-
- include/grub/emu/hostdisk.h       |   3 +-
- include/grub/fs.h                 |   3 +-
- include/grub/i386/pc/biosdisk.h   |   3 +
- include/grub/partition.h          |   3 +-
- include/grub/util/install.h       |   4 +-
- util/grub-install.c               |  44 +-
- util/grub-setup.c                 |  10 +-
- util/setup.c                      | 349 ++++++++++++++--
- 16 files changed, 1204 insertions(+), 63 deletions(-)
-
+diff --git a/grub-core/partmap/gpt.c b/grub-core/partmap/gpt.c
+index 4b968529a..51d752522 100644
+--- a/grub-core/partmap/gpt.c
++++ b/grub-core/partmap/gpt.c
+@@ -58,7 +58,7 @@ grub_gpt_partition_map_iterate (grub_disk_t disk,
+   grub_uint64_t entries;
+   unsigned int i;
+   int last_offset = 0;
+-  int sector_log = 0;
++  unsigned int sector_log = 0;
+ 
+   /* Read the protective MBR.  */
+   if (grub_disk_read (disk, 0, 0, sizeof (mbr), &mbr))
+@@ -76,16 +76,39 @@ grub_gpt_partition_map_iterate (grub_disk_t disk,
+     return grub_error (GRUB_ERR_BAD_PART_TABLE, "no GPT partition map found");
+ 
+   /* Read the GPT header.  */
+-  for (sector_log = 0; sector_log < MAX_SECTOR_LOG; sector_log++)
++  if (disk->log_sector_size > GRUB_DISK_SECTOR_BITS)
+     {
++      /*
++       * If the disk sector size has been set to value different from the
++       * default/internal one, it means that *something* autodetected the
++       * native sector size and we don't have to and shouldn't try to use a
++       * sector size heuristic.
++       */
++      sector_log = disk->log_sector_size - GRUB_DISK_SECTOR_BITS;
++
+       if (grub_disk_read (disk, 1 << sector_log, 0, sizeof (gpt), &gpt))
+ 	return grub_errno;
+ 
+-      if (grub_memcmp (gpt.magic, grub_gpt_magic, sizeof (grub_gpt_magic)) == 0)
+-	break;
++      if (grub_memcmp (gpt.magic, grub_gpt_magic, sizeof (grub_gpt_magic)) != 0)
++	return grub_error (GRUB_ERR_BAD_PART_TABLE, "no valid GPT header");
++    }
++  else
++    {
++      /*
++       * Otherwise, the native sector size might be wrong, so try to
++       * autodetect.
++       */
++      for (sector_log = 0; sector_log < MAX_SECTOR_LOG; sector_log++)
++	{
++	  if (grub_disk_read (disk, 1 << sector_log, 0, sizeof (gpt), &gpt))
++	    return grub_errno;
++
++	  if (grub_memcmp (gpt.magic, grub_gpt_magic, sizeof (grub_gpt_magic)) == 0)
++	    break;
++	}
++      if (sector_log == MAX_SECTOR_LOG)
++	return grub_error (GRUB_ERR_BAD_PART_TABLE, "no valid GPT header");
+     }
+-  if (sector_log == MAX_SECTOR_LOG)
+-    return grub_error (GRUB_ERR_BAD_PART_TABLE, "no valid GPT header");
+ 
+   grub_dprintf ("gpt", "Read a valid GPT header\n");
+ 
 -- 
 2.25.1
 
