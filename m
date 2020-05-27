@@ -1,224 +1,85 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jdqVj-0002Fo-01
-	for mharc-grub-devel@gnu.org; Wed, 27 May 2020 03:29:59 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43300)
+	id 1jdsBn-0008Ll-0B
+	for mharc-grub-devel@gnu.org; Wed, 27 May 2020 05:17:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40244)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ionic@ionic.de>) id 1jdqVg-0002FV-UX
- for grub-devel@gnu.org; Wed, 27 May 2020 03:29:56 -0400
-Received: from ionic.de ([2001:41d0:a:588b:1::2]:41905 helo=mail.ionic.de)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <ionic@ionic.de>) id 1jdqVf-0004i6-3y
- for grub-devel@gnu.org; Wed, 27 May 2020 03:29:56 -0400
-Received: from [192.168.0.40] (home.ionic.de [217.92.117.31])
- by mail.ionic.de (Postfix) with ESMTPSA id 779B34F00086
- for <grub-devel@gnu.org>; Wed, 27 May 2020 07:29:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=ionic.de; s=default;
- t=1590564588; bh=r0AbkM8voeEdS0sd0trMwqmNV3ngHdQ3dyHZV5AYEfo=;
- h=From:To:Reply-To:References:Subject:Date:In-Reply-To:From;
- b=Nlw4BBm6o6KBiDAhKJX9ewl9N5qKhAEPdbjA6u2edlACE65Uy1t1mwcPdG0qsBz/O
- +nCYoC/v2qE9dIxW5apaFL4JDtrPQQX+3goKR54dOUZThQSARH9OflIwrJZlqxMDSn
- x+9YM8RXLs9kt0nvPTYghINycT8FtFS/6BvPMH/4=
-From: Mihai Moldovan <ionic@ionic.de>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-References: <20200524122517.5010-1-ionic@ionic.de>
-Autocrypt: addr=ionic@ionic.de; prefer-encrypt=mutual; keydata=
- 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
- xmL71uywLbaBjpp0BqpZ3UCguw==
-Subject: Re: [PATCH v2 0/7] support >512b sector disks with old/buggy firmware
-Message-ID: <0b37c7b7-2c94-4173-2c68-5b5884e31800@ionic.de>
-Date: Wed, 27 May 2020 09:29:47 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.6.0
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jdsBl-0008LW-Mu
+ for grub-devel@gnu.org; Wed, 27 May 2020 05:17:29 -0400
+Received: from new2-smtp.messagingengine.com ([66.111.4.224]:34049)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jdsBk-0008MW-5i
+ for grub-devel@gnu.org; Wed, 27 May 2020 05:17:29 -0400
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailnew.nyi.internal (Postfix) with ESMTP id 5A8B158010B;
+ Wed, 27 May 2020 05:17:24 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute3.internal (MEProxy); Wed, 27 May 2020 05:17:24 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm1; bh=LPX24sHfs+NH4HVfUERaedQgN3g
+ CEQW1fWf/KnK2NII=; b=Z1vLz20Im2sAyF8ii1aEKp2d+fFV69kdm2ts+AAg/B2
+ /K+nxOL/43HwGghR1Jn2Wo447c2vzQanlB3EvHkZZUXMZ8B0qC3hEDan+gRscx0w
+ DSWXpfoIlkNCX4khdy2t4+7S8T2/PyytTJBsvztO899nhPkOA/GZiyqEhaYHWSF6
+ 9AADbxlgV0qzHL+L18Vx25jIMwl6TFcYfpe1SHAQqkT2g41T3klgSC52G87Z8s/J
+ q4hVMDsODcf7dIPDa88JdaVNSyiXD6GtMBNnyI0DYkdPTCl8MZMElV9U6oc1q7Ts
+ WQq0fTRg23eOfL2V/ONonfJOqcGA+ctSM0+eNGqlBcw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=LPX24s
+ Hfs+NH4HVfUERaedQgN3gCEQW1fWf/KnK2NII=; b=jddmtPbrEJfslR7lj1MsCW
+ zaNbDiiBZw68IbdyOuYAdM66aIRLm6d2J/TtxGdPKDMOQ7FO4KvkPjOcTwlFuNXZ
+ PAnGysp4Jf2tJhvQKL5oj/SR2SLBpTBmsxPmdkAxiCyAqpylj+2S3CD0yqN/Z/fb
+ daCRumLoEpKD5qOO79OdYOMl1jQuRlvW49R5EXHeo4DKEMyLsobT9M0+j6SNLyrk
+ 3zuoFIsqov4V7BaJwuWHlP67f9p9J4dDkQQZfzrEHLBpgWyCPDmWpJr9I2XRURUg
+ L4iTriDUUreuYezUkGi77jXFKJR6ecRTOpf8XpR/Cl1Tsnh6vZzS4mImCMMd+VxQ
+ ==
+X-ME-Sender: <xms:IjDOXowVlKXIqoigMjkbJKbS6ENUq-glunHB3ITSMOGuC8ezzygj5g>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedruddvgedguddtucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
+ hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
+ ucfkphepjeejrdduledurdelhedrvdegkeenucevlhhushhtvghrufhiiigvpedtnecurf
+ grrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
+X-ME-Proxy: <xmx:IjDOXsQQbxjNZ5KT0_TihJ0B8abiHtkzuteN3L-ubARNrGlxQWLTaw>
+ <xmx:IjDOXqWTapQEsSX2wkYahvviP1rWKbGzfaJu8_0PCoTKnO637i6s-g>
+ <xmx:IjDOXmiHBmlCQxQA1OPGzxYFhUzKeCdDUdWU3rJ9SwUJSqtCU6-_UA>
+ <xmx:JDDOXgBUjh1BGXPV9xQQjkuIal81oSc-iXd3nag8vrfn9wgsgwhIwQ>
+Received: from vm-mail.pks.im (x4dbf5ff8.dyn.telefonica.de [77.191.95.248])
+ by mail.messagingengine.com (Postfix) with ESMTPA id 1C996328005D;
+ Wed, 27 May 2020 05:17:21 -0400 (EDT)
+Received: from localhost (xps [10.192.0.12])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 2356e903
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Wed, 27 May 2020 09:17:11 +0000 (UTC)
+Date: Wed, 27 May 2020 11:18:24 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: Daniel Axtens <dja@axtens.net>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
+ eschwartz@archlinux.org, floppym@gentoo.org,
+ glaubitz@physik.fu-berlin.de, javierm@redhat.com, leif@nuviainc.com,
+ olaf@aepfle.de, phcoder@gmail.com, pjones@redhat.com
+Subject: [PATCH] json: Remove invalid typedef redefinition
+Message-ID: <8082aa62a53ff1f56c7edefbc8455e8b295bb76c.1590571037.git.ps@pks.im>
+References: <87v9kyq7tj.fsf@dja-thinkpad.axtens.net>
 MIME-Version: 1.0
-In-Reply-To: <20200524122517.5010-1-ionic@ionic.de>
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature";
- boundary="YLMnO1WhxgjrRXLK9TOuZSqn7t6ggiWGL"
-Received-SPF: pass client-ip=2001:41d0:a:588b:1::2;
- envelope-from=ionic@ionic.de; helo=mail.ionic.de
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+ protocol="application/pgp-signature"; boundary="h31gzZEtNLTqOjlF"
+Content-Disposition: inline
+In-Reply-To: <87v9kyq7tj.fsf@dja-thinkpad.axtens.net>
+Received-SPF: pass client-ip=66.111.4.224; envelope-from=ps@pks.im;
+ helo=new2-smtp.messagingengine.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/27 05:17:24
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_PASS=-0.001,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
  URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -232,80 +93,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 May 2020 07:29:57 -0000
+X-List-Received-Date: Wed, 27 May 2020 09:17:29 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---YLMnO1WhxgjrRXLK9TOuZSqn7t6ggiWGL
-Content-Type: multipart/mixed; boundary="izpkHizIzU9frNQYpjJdf8LkJl28vdMpD";
- protected-headers="v1"
-From: Mihai Moldovan <ionic@ionic.de>
-Reply-To: The development of GNU GRUB <grub-devel@gnu.org>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <0b37c7b7-2c94-4173-2c68-5b5884e31800@ionic.de>
-Subject: Re: [PATCH v2 0/7] support >512b sector disks with old/buggy firmware
-References: <20200524122517.5010-1-ionic@ionic.de>
-In-Reply-To: <20200524122517.5010-1-ionic@ionic.de>
 
---izpkHizIzU9frNQYpjJdf8LkJl28vdMpD
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
+--h31gzZEtNLTqOjlF
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-* On 5/24/20 2:25 PM, Mihai Moldovan wrote:
-> This is a patch series enabling successful boots on machines with
-> old/buggy system firmware that always assumes that hardware is using
-> 512-bytes sectors, but more modern disks (e.g., 4Kn disks).
-> [...]
+The C standard does not allow for typedef redefinitions, even if they
+map to the same underlying type. In order to avoid including the
+"jsmn.h" in "json.h" and thus exposing jsmn's internals, we have exactly
+such a forward-declaring typedef in "json.h". If enforcing the GNU99 C
+standard, clang may generate a warning about this non-standard
+construct.
 
-I know that these commits are missing a SOB line.
+Fix the issue by using a simple `struct jsmntok` forward declaration
+instead of using a typedef.
 
-Projects handle that differently; usually SOB is ignored or frowned upon.=
- I
-wasn't sure whether the GNU GRUB project requires it and a quick check on=
- the
-commit log revealed both commits with and without SOB, so I didn't add th=
-em.
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
+---
+
+Sorry for the late response, didn't notice at first that this directly
+impacts code I wrote. I don't have Clang available on my computer and
+GCC seems to lack the equivalent option for this, so I wasn't able to
+reproduce the warning. Below patch should fix the issue, though, as we
+simply avoid using a typedef for the forward declaration.
+
+ grub-core/lib/json/json.h | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/grub-core/lib/json/json.h b/grub-core/lib/json/json.h
+index d9f99454d..2e2b0bd07 100644
+--- a/grub-core/lib/json/json.h
++++ b/grub-core/lib/json/json.h
+@@ -36,13 +36,14 @@ enum grub_json_type
+ };
+ typedef enum grub_json_type grub_json_type_t;
+=20
+-typedef struct jsmntok jsmntok_t;
++/* Forward-declaration to avoid including "jsmn.h" */
++struct jsmntok;
+=20
+ struct grub_json
+ {
+-  jsmntok_t   *tokens;
+-  char	      *string;
+-  grub_size_t idx;
++  struct jsmntok *tokens;
++  char		 *string;
++  grub_size_t	 idx;
+ };
+ typedef struct grub_json grub_json_t;
+=20
+--=20
+2.26.2
 
 
-Reading further messages on the list, it appears that the project does ma=
-ke use
-of sign-offs, so I'll add them either a.) after a successful review prior=
- a
-merge or b.) on change requests that also require a revbump.
-
-
-No reason to spam the list with an identical V3 patch set just for SOBs. =
-:)
-
-
-
-Mihai
-
-
---izpkHizIzU9frNQYpjJdf8LkJl28vdMpD--
-
---YLMnO1WhxgjrRXLK9TOuZSqn7t6ggiWGL
+--h31gzZEtNLTqOjlF
 Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
-Comment: Using GnuPG with Thunderbird - https://www.enigmail.net/
 
-iQIzBAEBCgAdFiEEbhHQj3UzgcdE8cg8H9Yu2W4lOocFAl7OFusACgkQH9Yu2W4l
-Oodw0w//eCxW50e5Dyl2jHN4XgS24M30r9ZIl9X1By+sh0PKm2DcND82tcKjmYru
-dh7ulIpzcwKfiv2vhBwlrMPb5dXuo2uk9CV2q2NJN+fhaYL8UX0ugLvCb55Z+QgV
-b1RCNxwzRDkR/HDfhvX7vE6FDBANZRL7dp0HYvh47bwNZGOPlyQVlaOjuNwXZxEE
-xDeBlRLqaonGFgZfKhirqztbcWTcEQoXSq8c+SalVy87tb3lUfaA5FxZ8010dcEO
-za9mZj5HBMNbTMUMHNKeHGlo5IpnXwV/qbeVe15LTHBFAr0lcf3myLIBhTENx5kN
-z/tiwt0b58dPv/VH6eo3soPE38vbYY5HaYIDtDlKGlfTxvap93hWxmswbagoaIDQ
-vhjMqnxSO/bvRdbcx9pkplhk25n2WSRAt8PszEVq5/I2rtXxSs1G5F9K3xlugO7K
-sB916/yOQ5LP783vwVD14bR3iflVtfmMryNL7cRV5sfEBdnEj8Aw/c+4xKbR+8Fv
-GfhgZwXKpV928Ta1QLBTr0ewJ5e3OY2xv9Wn79/ltdL0wx2UCZaVcheXqDHht3gi
-RGg77KbZFH4OK03JlWOAh0KhPCbFrxdfT7TzD/Hh9HTeJTrPZ6PhRrVILrPQ2PBL
-0f/JiS/4DQYz1QgTujtCkgErtq0jdZ+eNKDrZJHXUNkFRSGbvT0=
-=yeaI
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl7OMF8ACgkQVbJhu7ck
+PpSuxg/9FOhqet5Coxj8CnnX7rrLbVNjc/mE81lwZ/iVi4iH+PuJVIbhfqP1MUPq
+3bb7yHmBYAXsm8W2D7sIOXl6UQW9JSr7a7wzloFalY/KXWSG0DngVAw4485XWb/c
+cNqozo/kc9lhqwZENjVWZanPE2bHurdSsircj/NMYNo7Vs6fK7dO3eizIE2w97NA
+fxEjbmEfgd0oJSy/YHBGapTq7h3rv2+SvqkFBRbqk+HP2AYsp24pw0nHbfYG3aDl
+6mrvIhEekjICqBDJ5bI9bV1hWKfhn+Ro1Rxlk3QKpWuhYM3vKYA3IkRosXZ2/Abe
+c03UPr9FifNAvvE4Ya7jU1zz+HmCjsDGNBczXc9ujNewra2zkuAmp1nRMlqwo8ui
+C4WSCRfLjtuuOMUTMSo4lDHTP5XONkf7jjKRFCEjWZb/L3BPpBRogoIXjXJXXYUQ
+roem4tMBXp6AQzM/zqv7UnkBIG5wsMCujkUfqbmItrRf++EDW0OAeWntgF2rHgoA
+1hZQ8eojjd3JLbiAUfghWz9O3K4XHWeW7HyUtqNluSEQgZ7ayZaNUz2SfzkZ2JF4
+PZ6XhHQnNWM9pR0SgzYkSXbFsULQafn7iqtCZmxlLXmoxL1B6VPXBLRZ6YSSGvgS
+FOpCc566ctn+RP3l9Nv6nWdYz29l7pbHu7Fd1lYN6RuoQbz9O9k=
+=LwJS
 -----END PGP SIGNATURE-----
 
---YLMnO1WhxgjrRXLK9TOuZSqn7t6ggiWGL--
+--h31gzZEtNLTqOjlF--
 
