@@ -1,72 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jeCh4-00089S-AK
-	for mharc-grub-devel@gnu.org; Thu, 28 May 2020 03:11:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48390)
+	id 1jeCi2-0000yw-Dz
+	for mharc-grub-devel@gnu.org; Thu, 28 May 2020 03:12:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48576)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1jeCh1-00088N-TP
- for grub-devel@gnu.org; Thu, 28 May 2020 03:11:07 -0400
-Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:54295
+ id 1jeCi1-0000yS-5j
+ for grub-devel@gnu.org; Thu, 28 May 2020 03:12:09 -0400
+Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:30020
  helo=us-smtp-1.mimecast.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1jeCh0-0003Qe-0P
- for grub-devel@gnu.org; Thu, 28 May 2020 03:11:07 -0400
+ id 1jeCi0-0003ly-CS
+ for grub-devel@gnu.org; Thu, 28 May 2020 03:12:08 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1590649864;
+ s=mimecast20190719; t=1590649927;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=fcb/iOyNYtjX8NQJx9eniyE0NARzCKVFZ/1o/ab3OrQ=;
- b=Z3yYF6bsUJ2W15+2AZ+dKV9E0BylHC3yrdDmV7am/YYzBh9z+i6zzLD0Np4K7mz+Xy/s7F
- tctx+XgfecLi62LgRrZITvY6AZn6+IHbY+Xs19xNyFeHBsdy6L0ru2YgrE2K2gN2973p9P
- G/yyHq40B2GFVtCyLiIfRcRl5Dvv9/g=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-253-s6qmVBMHPeSxEFvlkJR2tg-1; Thu, 28 May 2020 03:11:02 -0400
-X-MC-Unique: s6qmVBMHPeSxEFvlkJR2tg-1
-Received: by mail-wr1-f70.google.com with SMTP id e1so9756977wrm.3
- for <grub-devel@gnu.org>; Thu, 28 May 2020 00:11:02 -0700 (PDT)
+ bh=Jf6XS+lF+OpI9g3yquK+33tYW5HdX2M7VVmaA1n9M2Q=;
+ b=gjOLq/649RUqiPlkqi7G7WeJZRbxJAsT3yMLV8PNBf59cMzKSSXqKFhmWJNRSwoNQjNnXc
+ 9QXRqttyiSY63CkRQsNPZs6bSa6kl4VNQDvkql8pFJRph7cdbeG3aNEy0p3cTUKApGHpmd
+ 2dU+CVL82Dh/T8+xKxC+RZyePlIN7ks=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-381-0i6XXltWNdWZEgkDRWU3GA-1; Thu, 28 May 2020 03:12:04 -0400
+X-MC-Unique: 0i6XXltWNdWZEgkDRWU3GA-1
+Received: by mail-wm1-f72.google.com with SMTP id x11so407156wmc.9
+ for <grub-devel@gnu.org>; Thu, 28 May 2020 00:12:04 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:subject:to:cc:references:from:message-id:date
  :user-agent:mime-version:in-reply-to:content-language
  :content-transfer-encoding;
- bh=fcb/iOyNYtjX8NQJx9eniyE0NARzCKVFZ/1o/ab3OrQ=;
- b=nAYd2aiQQvrcmxCxULoY2nA5fjxWReKOUxN9ccAN/1yAjOa8kUjRUv/7k0nc4hXfTL
- M3SKLUZsGYBFsCh1igPOei9G7Wjgf6sRjCgdf+pD0dV+Aeu9Xqo7Dl3X11qI/QymCbq8
- rnCgk3+oOMm8M5n9zfSS9htlsoDHm5rslzUmqEGGUTc2gYwPMMxzbe+SO10iyMzM/W1P
- zWFkRqXQ2jvozvGCzoavZpW9uTmD8KY9qygJW5kUbJe2cyLRJHCcgtZq0UCUqBjjEqij
- kI2MuEquXKH7d3TmULTgOWTL0S/78cyIni+kwZy0ngl07aLl7hdJIfoHOxGe+9fsndRD
- QEyw==
-X-Gm-Message-State: AOAM5306UdlA9s54WePwLSDgtkpbrZ/7eX8i8GFNgN6PPvrnZpX614F3
- SeWqUksKyAgSwoaW6E6GPVlgSKNqS3O+nQEHPmFEeBEAGBEkEX8kvcVN3cKadqCgdIfu6sL90fs
- pdRc+W96AnVY=
-X-Received: by 2002:a5d:4a45:: with SMTP id v5mr2061636wrs.223.1590649861417; 
- Thu, 28 May 2020 00:11:01 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJxLsvmVyLf0xtwoK/Q2Yqr6igdR3bWl/7GWfwHDsYeJbeJlU/8TiBdtg4sXea4hX7cfw8N5vg==
-X-Received: by 2002:a5d:4a45:: with SMTP id v5mr2061602wrs.223.1590649861189; 
- Thu, 28 May 2020 00:11:01 -0700 (PDT)
+ bh=Jf6XS+lF+OpI9g3yquK+33tYW5HdX2M7VVmaA1n9M2Q=;
+ b=booRCtdfPtrqZuYYHLKA1PvwxIGODU/U4FdeY6IXGPvEmPeoB+J98KX8BaNmK/tD/a
+ Bwk14miA/2G8IIqZXtX7noVxpYeXIr+Tm7KzSPp/jgLB1AfO2yESFnboOOz+wAgUvUQb
+ xvUjSVqglE/+H/nLRKp/iEuVQ/dM9CL0Kt7/wFnaWArw06JgjXadqg1I64LHl3+BdJNP
+ /QVuWptuuUF2SPyCXU9U6CnitnRc56KRJ5fmfGmFFBDujG4zpuWan7QTILuDfuz+bLNo
+ BXlar6+jYiWYJ6ETiNVy2uobkgJQhezojY/XDWd7VYeLlM6AtXab+3dQojYLp50jhBe/
+ lQzw==
+X-Gm-Message-State: AOAM532LKF9A/mspxZEnR9hSGfJpQJi/9bxTAA5Iqr7gkeYaFYUuMWG3
+ zz0o/HryXDyaRv1g77vzSsukX+sIh1Eupvl2PBwRk1phonF+UeViWyHBMf348tk0n5F3IhlYlKf
+ eCfRqZk/Ml7g=
+X-Received: by 2002:a1c:5606:: with SMTP id k6mr2066041wmb.10.1590649923172;
+ Thu, 28 May 2020 00:12:03 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJz/mB7NvYIX9frSsP0/gFeRL8PljbJiZzXZUvQBvuwu6suOVZ9ekMy5Fb8hRP5eY5MUjxzseg==
+X-Received: by 2002:a1c:5606:: with SMTP id k6mr2066017wmb.10.1590649923001;
+ Thu, 28 May 2020 00:12:03 -0700 (PDT)
 Received: from ?IPv6:2a01:c50f:ab80:6700:527f:85b3:5615:ff0b?
  ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
- by smtp.gmail.com with ESMTPSA id t13sm5042607wrn.64.2020.05.28.00.11.00
+ by smtp.gmail.com with ESMTPSA id a10sm5143982wmf.46.2020.05.28.00.12.01
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 28 May 2020 00:11:00 -0700 (PDT)
-Subject: Re: [PATCH 2/6] net/http: Return an error on HTTP error responses
+ Thu, 28 May 2020 00:12:02 -0700 (PDT)
+Subject: Re: [PATCH 3/6] docs: Fix devicetree command description
 To: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org
 Cc: cjwatson@ubuntu.com, higgi1pt@gmail.com, fsf@martin-whitaker.me.uk,
  mailing-lists@martin-whitaker.me.uk, mjg59@srcf.ucam.org, olaf@aepfle.de,
  phcoder@gmail.com
 References: <20200525190215.16390-1-daniel.kiper@oracle.com>
- <20200525190215.16390-3-daniel.kiper@oracle.com>
+ <20200525190215.16390-4-daniel.kiper@oracle.com>
 From: Javier Martinez Canillas <javierm@redhat.com>
-Message-ID: <bcbe6d3b-8723-545c-157a-36a35a5b92e4@redhat.com>
-Date: Thu, 28 May 2020 09:10:59 +0200
+Message-ID: <68cf1cae-2e8b-c1af-9155-ff58d8a6770c@redhat.com>
+Date: Thu, 28 May 2020 09:12:01 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
  Thunderbird/68.7.0
 MIME-Version: 1.0
-In-Reply-To: <20200525190215.16390-3-daniel.kiper@oracle.com>
+In-Reply-To: <20200525190215.16390-4-daniel.kiper@oracle.com>
 Content-Language: en-US
 X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
@@ -95,45 +95,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 28 May 2020 07:11:08 -0000
+X-List-Received-Date: Thu, 28 May 2020 07:12:09 -0000
 
 On 5/25/20 9:02 PM, Daniel Kiper wrote:
-> From: Olaf Hering <olaf@aepfle.de>
+> Specifically fix the subsection and drop bogus reference to the GNU/Linux.
 > 
-> A http transfer will hang if an error is returned. The error branch
-> returns the value GRUB_ERR_NONE which is not expected by the caller.
-> 
-> Signed-off-by: Olaf Hering <olaf@aepfle.de>
+> Reported-by: Patrick Higgins <higgi1pt@gmail.com>
 > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 > ---
->  grub-core/net/http.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-> index b616cf40b..0d3da7501 100644
-> --- a/grub-core/net/http.c
-> +++ b/grub-core/net/http.c
-> @@ -118,14 +118,14 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
->  	case 404:
->  	  data->err = GRUB_ERR_FILE_NOT_FOUND;
->  	  data->errmsg = grub_xasprintf (_("file `%s' not found"), data->filename);
-> -	  return GRUB_ERR_NONE;
-> +	  return GRUB_ERR_FILE_NOT_FOUND;
->  	default:
->  	  data->err = GRUB_ERR_NET_UNKNOWN_ERROR;
->  	  /* TRANSLATORS: GRUB HTTP code is pretty young. So even perfectly
->  	     valid answers like 403 will trigger this very generic message.  */
->  	  data->errmsg = grub_xasprintf (_("unsupported HTTP error %d: %s"),
->  					 code, ptr);
-> -	  return GRUB_ERR_NONE;
-> +	  return GRUB_ERR_FILE_READ_ERROR;
->  	}
->        data->first_line_recv = 1;
->        return GRUB_ERR_NONE;
-> 
 
-There is one case that is still returning GRUB_ERR_NONE even when is taken as
-an error and that is when the HTTP version != 1.1. Maybe fixing that as well?
+Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
 
 Best regards,
 -- 
