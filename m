@@ -1,50 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1je2lY-00020N-9L
-	for mharc-grub-devel@gnu.org; Wed, 27 May 2020 16:35:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34888)
+	id 1je6xZ-000675-Fo
+	for mharc-grub-devel@gnu.org; Wed, 27 May 2020 21:03:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39078)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fabian@greffrath.com>)
- id 1je2lW-0001xx-21
- for grub-devel@gnu.org; Wed, 27 May 2020 16:35:06 -0400
-Received: from nbi-1386.nbiserv.net ([46.182.19.244]:47607)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <fabian@greffrath.com>)
- id 1je2lR-0006cV-Hz
- for grub-devel@gnu.org; Wed, 27 May 2020 16:35:05 -0400
-Received: from brainbug.fritz.box
- (dslb-188-109-156-128.188.109.pools.vodafone-ip.de [188.109.156.128])
- by nbi-1386.nbiserv.net (Postfix) with ESMTPSA id 4731D3C1A07;
- Wed, 27 May 2020 22:34:56 +0200 (CEST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=greffrath.com;
- s=mail; t=1590611696;
- bh=fQNaYgCWzVdqsKy8GzbYubRfo0ZXxtO+7cWTwFM8AvA=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=foFRzo+pkHSPNJMIAmaFaZx5vvRjBk5dRQoHKTdjaqPSJ2liJ710LBP/ETXU/nKph
- SsuINs6pii2L/IccczswN2ONEgSlrmWV0kRsWN55YzVlfNuakXAmAzsBBBDrfdAWjG
- ujhRPGIjIsqQCvlEw+0OJrDymjJAA1qTQqOcA50Q=
-From: Fabian Greffrath <fabian@greffrath.com>
-To: grub-devel@gnu.org
-Cc: Fabian Greffrath <fabian@greffrath.com>
-Subject: [PATCH] add /u/s/fonts/truetype/dejavu to the DejaVu fonts search
- paths
-Date: Wed, 27 May 2020 22:34:34 +0200
-Message-Id: <20200527203434.87199-1-fabian@greffrath.com>
-X-Mailer: git-send-email 2.26.2
-In-Reply-To: <0ab2edcc5fefea86c2db2423b905b2efe234d5fb.camel@debian.org>
-References: <0ab2edcc5fefea86c2db2423b905b2efe234d5fb.camel@debian.org>
+ (Exim 4.90_1) (envelope-from <charles@dyfis.net>) id 1je6xX-00066M-CT
+ for grub-devel@gnu.org; Wed, 27 May 2020 21:03:47 -0400
+Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732]:34100)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <charles@dyfis.net>) id 1je6xW-0005nq-EJ
+ for grub-devel@gnu.org; Wed, 27 May 2020 21:03:47 -0400
+Received: by mail-qk1-x732.google.com with SMTP id f18so1669185qkh.1
+ for <grub-devel@gnu.org>; Wed, 27 May 2020 18:03:45 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dyfis.net; s=google;
+ h=mime-version:from:date:message-id:subject:to:cc;
+ bh=DWsbsh07NuoBDGhm/6Tt8RyJq5CtvqLQXJ9Xom6NCwI=;
+ b=rjYRztVYS2c7knUkWfZq8afB9kCSGUXAyaeLXD1tJquKHsbb59wt0+awdEkJN671Va
+ Omkn7BCgUn7TQSON3bJgMwQKHeHFlVxt0UDjC63wh2XMiRQMzyZQQHw+IRyP+bwlhiSn
+ OHRq9AcMHRtGjFlLH4xKfaj2vVrhudKxxPAhE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:from:date:message-id:subject:to:cc;
+ bh=DWsbsh07NuoBDGhm/6Tt8RyJq5CtvqLQXJ9Xom6NCwI=;
+ b=LDy5TdfChEmAcR3/uxra4fxs5jx2Wsox7P90EfayvIH4vyTqpiSGjRoqigGyb+r0id
+ oQ3EZ6G3uSl04SNFxa9BS2Otgi5K3VJKr6k4W39bxkKAu0S57wKit/LHTHz3H5kKazk+
+ OQa+tTbmXZFLsodoAmmtFlweRFcHHLhlughkFWP3yMBs9lT/VV+L4u/u6Y55T2V04dxj
+ Jnv4Ro+P9MTaermj5F1DRMMa8NLzgYnxq6WlurM3xlvt9nrOh+aRZb6pXJeqkhFe+afA
+ 3mzENI5C+PVxEbQjNU8e2p3Cm3Ggk8E/zOZ6x8Yos5jAEzv2BrDJsAQwS8rWgTBmaLJ2
+ YWLg==
+X-Gm-Message-State: AOAM532jKf9Q/qw9Pk2Avqt+ve6QHSSELslZhvriljAYyYyw4yD1PsKt
+ 5WB27CASN8+SH4fmu0ENXGvJ5VevNEJ4N77ry+2sQYGP/V8=
+X-Google-Smtp-Source: ABdhPJwqh5DatrSHzcrZWxSTwJrZu0iG6YT2g9miiV3lJeQiIg+rajEHht4DmErZVtmWBxmBxocoDk+jDP2MyOwckGM=
+X-Received: by 2002:a37:7884:: with SMTP id t126mr564193qkc.450.1590627824411; 
+ Wed, 27 May 2020 18:03:44 -0700 (PDT)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: clamav-milter 0.102.2 at nbi-1386
-X-Virus-Status: Clean
-Received-SPF: none client-ip=46.182.19.244; envelope-from=fabian@greffrath.com;
- helo=nbi-1386.nbiserv.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/27 16:34:56
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic]
+From: Charles Duffy <charles@dyfis.net>
+Date: Wed, 27 May 2020 20:03:33 -0500
+Message-ID: <CAEHm_sjn_M8xkxPJyWkzAGP9qLZKS2_8s82i6GMNLctYTm5qpw@mail.gmail.com>
+Subject: Tools for testing Grub / Go OpenPGP compatibility
+To: grub-devel@gnu.org
+Cc: ignat@cloudflare.com
+Content-Type: multipart/alternative; boundary="00000000000071bb3a05a6aae68b"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::732;
+ envelope-from=charles@dyfis.net; helo=mail-qk1-x732.google.com
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, SPF_HELO_PASS=-0.001,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_PASS=-0.001,
  URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -58,31 +63,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 27 May 2020 20:35:06 -0000
+X-List-Received-Date: Thu, 28 May 2020 01:03:47 -0000
 
-Add /usr/share/fonts/truetype/dejavu to the DejaVu font search paths
-in configure.ac. This is the directory where the fonts-dejavu-core
-package in Debian installs its font files.
+--00000000000071bb3a05a6aae68b
+Content-Type: text/plain; charset="UTF-8"
 
-Signed-off-by: Fabian Greffrath <fabian@greffrath.com>
----
- configure.ac | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Howdy, y'all --
 
-diff --git a/configure.ac b/configure.ac
-index 7c10a4d..8f0ed16 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -1678,7 +1678,7 @@ fi
- 
- if test x"$starfield_excuse" = x; then
-    for ext in pcf pcf.gz bdf bdf.gz ttf ttf.gz; do
--     for dir in . /usr/src /usr/share/fonts/X11/misc /usr/share/fonts/truetype/ttf-dejavu /usr/share/fonts/dejavu /usr/share/fonts/truetype; do
-+     for dir in . /usr/src /usr/share/fonts/X11/misc /usr/share/fonts/truetype/dejavu /usr/share/fonts/truetype/ttf-dejavu /usr/share/fonts/dejavu /usr/share/fonts/truetype; do
-         if test -f "$dir/DejaVuSans.$ext"; then
-           DJVU_FONT_SOURCE="$dir/DejaVuSans.$ext"
-           break 2
--- 
-2.26.2
+In anticipation of trying to revive the OpenPGP compatibility patch created
+by Ignat Korchagin in 2016, I've assembled a simple test suite that can
+generate multiple builds of GRUB (different versions/patches/etc) and then
+test them with keys and signatures generated by multiple tools:
 
+https://github.com/charles-dyfis-net/grub-openpgp-compat-test
+
+Unfortunately, Ignat's original patch is not remotely trivial to square
+with the changes introduced with the verifier framework core (in
+75a919e334f8514b6adbc024743cfcd9b88fa394), so it looks to me like the
+easiest approach will be starting from scratch, comparing the original code
+against the RFC. Hopefully the test framework will help -- but if anyone
+else has been doing work in this area already, I'd be very glad to hear of
+it before putting in more time!
+
+--00000000000071bb3a05a6aae68b
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Howdy, y&#39;all --</div><div><br></div><div>In antic=
+ipation of trying to revive the OpenPGP compatibility patch created by Igna=
+t Korchagin in 2016, I&#39;ve assembled a simple test suite that can genera=
+te multiple builds of GRUB (different versions/patches/etc) and then test t=
+hem with keys and signatures generated by multiple tools:</div><div><br></d=
+iv><a href=3D"https://github.com/charles-dyfis-net/grub-openpgp-compat-test=
+">https://github.com/charles-dyfis-net/grub-openpgp-compat-test</a><br><div=
+><br></div>Unfortunately, Ignat&#39;s original patch is not remotely trivia=
+l to square with the changes introduced with the verifier framework core (i=
+n 75a919e334f8514b6adbc024743cfcd9b88fa394), so it looks to me like the eas=
+iest approach will be starting from scratch, comparing the original code ag=
+ainst the RFC. Hopefully the test framework will help -- but if anyone else=
+ has been doing work in this area already, I&#39;d be very glad to hear of =
+it before putting in more time!</div>
+
+--00000000000071bb3a05a6aae68b--
 
