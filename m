@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jedID-0003jd-Rt
-	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 07:35:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46190)
+	id 1jedK4-0004De-5i
+	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 07:37:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46462)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jedIB-0003h7-Hn
- for grub-devel@gnu.org; Fri, 29 May 2020 07:35:15 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:51730)
+ id 1jedK3-0004DW-Bc
+ for grub-devel@gnu.org; Fri, 29 May 2020 07:37:11 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:51776)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jedI9-0006v9-EK
- for grub-devel@gnu.org; Fri, 29 May 2020 07:35:15 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45846 "EHLO
+ id 1jedK2-0001RZ-Fl
+ for grub-devel@gnu.org; Fri, 29 May 2020 07:37:11 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45848 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1954258AbgE2LfF (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 29 May 2020 13:35:05 +0200
+ id S1954258AbgE2Lge (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 29 May 2020 13:36:34 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 29 May 2020 13:35:01 +0200
+Date: Fri, 29 May 2020 13:36:32 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Daniel Axtens <dja@axtens.net>
-Cc: Charles Duffy <charles@dyfis.net>, grub-devel@gnu.org,
- Ignat Korchagin <ignat@cloudflare.com>
-Subject: Re: [PATCH REBASED] verify: search keyid in hashed signature
- subpackets
-Message-ID: <20200529113501.3iq72outl5yzgtnx@tomti.i.net-space.pl>
-References: <20200529030558.29851-1-dja@axtens.net>
- <CAEHm_sjeQtOKVwV13Sf1c5f5MCeeAkOdZB3nz-fKYxL1gYF-sQ@mail.gmail.com>
- <875zcf1iux.fsf@dja-thinkpad.axtens.net>
+To: Javier Martinez Canillas <javierm@redhat.com>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
+ cjwatson@ubuntu.com, higgi1pt@gmail.com, fsf@martin-whitaker.me.uk,
+ mailing-lists@martin-whitaker.me.uk, mjg59@srcf.ucam.org,
+ olaf@aepfle.de, phcoder@gmail.com
+Subject: Re: [PATCH 2/6] net/http: Return an error on HTTP error responses
+Message-ID: <20200529113632.v3iffefupgbecony@tomti.i.net-space.pl>
+References: <20200525190215.16390-1-daniel.kiper@oracle.com>
+ <20200525190215.16390-3-daniel.kiper@oracle.com>
+ <bcbe6d3b-8723-545c-157a-36a35a5b92e4@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <875zcf1iux.fsf@dja-thinkpad.axtens.net>
+In-Reply-To: <bcbe6d3b-8723-545c-157a-36a35a5b92e4@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -54,42 +55,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 May 2020 11:35:15 -0000
+X-List-Received-Date: Fri, 29 May 2020 11:37:11 -0000
 
-On Fri, May 29, 2020 at 02:10:46PM +1000, Daniel Axtens wrote:
-> Charles Duffy <charles@dyfis.net> writes:
->
-> > Amended the test repo to apply this patch; it applies and works-as-intended
-> > on both 2.04 and current master.
+On Thu, May 28, 2020 at 09:10:59AM +0200, Javier Martinez Canillas wrote:
+> On 5/25/20 9:02 PM, Daniel Kiper wrote:
+> > From: Olaf Hering <olaf@aepfle.de>
 > >
-> > As for the DCO assertions, my portion of the contribution was implemented
-> > strictly on personal time/equipment, so I'm able to to make the relevant
-> > assertions in my individual capacity; amended below thusly.
+> > A http transfer will hang if an error is returned. The error branch
+> > returns the value GRUB_ERR_NONE which is not expected by the caller.
+> >
+> > Signed-off-by: Olaf Hering <olaf@aepfle.de>
+> > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+> > ---
+> >  grub-core/net/http.c | 4 ++--
+> >  1 file changed, 2 insertions(+), 2 deletions(-)
+> >
+> > diff --git a/grub-core/net/http.c b/grub-core/net/http.c
+> > index b616cf40b..0d3da7501 100644
+> > --- a/grub-core/net/http.c
+> > +++ b/grub-core/net/http.c
+> > @@ -118,14 +118,14 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
+> >  	case 404:
+> >  	  data->err = GRUB_ERR_FILE_NOT_FOUND;
+> >  	  data->errmsg = grub_xasprintf (_("file `%s' not found"), data->filename);
+> > -	  return GRUB_ERR_NONE;
+> > +	  return GRUB_ERR_FILE_NOT_FOUND;
+> >  	default:
+> >  	  data->err = GRUB_ERR_NET_UNKNOWN_ERROR;
+> >  	  /* TRANSLATORS: GRUB HTTP code is pretty young. So even perfectly
+> >  	     valid answers like 403 will trigger this very generic message.  */
+> >  	  data->errmsg = grub_xasprintf (_("unsupported HTTP error %d: %s"),
+> >  					 code, ptr);
+> > -	  return GRUB_ERR_NONE;
+> > +	  return GRUB_ERR_FILE_READ_ERROR;
+> >  	}
+> >        data->first_line_recv = 1;
+> >        return GRUB_ERR_NONE;
+> >
 >
-> Awesome, me too.
+> There is one case that is still returning GRUB_ERR_NONE even when is taken as
+> an error and that is when the HTTP version != 1.1. Maybe fixing that as well?
 
-Oh, nice to see that work revived...
-
-> >> (Add further description per thread at
-> >> https://lists.gnu.org/archive/html/grub-devel/2016-11/msg00073.html)
->
-> I will leave doing further revisions to you - looking through the thread
-> from 2016 it looks like the commit message needs more details and maybe
-> some variable names and constants need to be cleaned up etc. Now that we
-> have all the relevant Signed-off-bys, that should all be just a matter of
-> programming. My understanding is that you should maintain all three
-
-You mean that I have to wait for next version of it...
-
-> S-O-Bs in the commit message for future spins, but I've never been clear
-> on what order they should be in if you make further revisions.
-
-Well, it seems to me that it depends on the project and maintainers
-preference. I prefer the oldest SOB at the top. So, in this case:
-
-  Signed-off-by: Ignat Korchagin <ignat@cloudflare.com>
-  Signed-off-by: Charles Duffy <charles@dyfis.net>
-  Signed-off-by: Daniel Axtens <dja@axtens.net>
+OK, I will take a look at it.
 
 Daniel
 
