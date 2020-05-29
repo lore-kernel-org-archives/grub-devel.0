@@ -1,71 +1,86 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jeg8h-00043D-Qy
-	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 10:37:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35240)
+	id 1jelvI-0005H7-90
+	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 16:48:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40890)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jeg8g-00040r-B4
- for grub-devel@gnu.org; Fri, 29 May 2020 10:37:38 -0400
-Received: from mail-pl1-x643.google.com ([2607:f8b0:4864:20::643]:46373)
+ (Exim 4.90_1) (envelope-from <luto@amacapital.net>)
+ id 1jeiXx-0006WC-6c
+ for grub-devel@gnu.org; Fri, 29 May 2020 13:11:53 -0400
+Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633]:45251)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jeg8f-00031b-6Z
- for grub-devel@gnu.org; Fri, 29 May 2020 10:37:37 -0400
-Received: by mail-pl1-x643.google.com with SMTP id i17so1215669pli.13
- for <grub-devel@gnu.org>; Fri, 29 May 2020 07:37:36 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:in-reply-to:references:date:message-id
- :mime-version; bh=PdmLwUMJjWZvrO1s2siR8zhlV8kFA15XoWhQPDy0ELI=;
- b=JYoHBXOiKWlxEJYtrO6Cuqe7r4nV5Z1998Ux3xRe+tjPcWZwD6+9A2sVat5nFuy5EO
- berxT8EJpLqqphNRQPU8xGpWUP8UvCm/fbdez/QnBSz7Tj1oQ/UOoHauIcD8b97r/RtA
- oU2Yy8Hss+820MnW9nWeJiLSLvo6N4yOtlPnI=
+ (Exim 4.90_1) (envelope-from <luto@amacapital.net>)
+ id 1jeiXw-00078z-5D
+ for grub-devel@gnu.org; Fri, 29 May 2020 13:11:52 -0400
+Received: by mail-pl1-x633.google.com with SMTP id y11so1378114plt.12
+ for <grub-devel@gnu.org>; Fri, 29 May 2020 10:11:51 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amacapital-net.20150623.gappssmtp.com; s=20150623;
+ h=content-transfer-encoding:from:mime-version:subject:date:message-id
+ :references:cc:in-reply-to:to;
+ bh=nGp/+75iqlq3uduDZuD3kTDOrfn+KoznVQbzyWd/W0o=;
+ b=Iz5G/NbYnESBfEH6EWdVjujs8eFUmFP+RhrFVUnFccpnXv4Fa/BMMly6nTeGCYKQNz
+ C8wEVN7Kny21GRz8hF5Q3DYntTnHnUP4Bb6E83XcTorLX6s0lCKByUnCXxHn0Qt87hIL
+ a0Z3Hue9PxXFyB8S7an2uFhZkyhX47Ewf9Ct5tsdtdhtUH/nsbizxhYF19tREa6fIVtT
+ PpeK7rJJcszGtoMaiZGWrzO1cp53RsPAYS3GNy93jxWxzsXT1QDnoq9MV/++bGm12YKg
+ NEwfwlYSkboqITa2pkQa+0WBMg4DtDLrqQhTq2xfBYHBfSCvwkzHMejnXMDnUP6al0IK
+ Eq+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=PdmLwUMJjWZvrO1s2siR8zhlV8kFA15XoWhQPDy0ELI=;
- b=bpwiV1EKjMdCb4D7xmiZJneyztvY52LUsSYwmPYh3+vz/CvcvvoTXNPIFfKIxuCEHW
- nK2ioX/gjW/Vgb/AhMmFvI85grCEMEFPi1KZO+ljXbdJto1x2jJLKufbvrf6WPxFbOht
- 7RQFIyc5upbGjcd3vdMrjpM6Tg5Qdksv7PZK0SkQAnXfD5nF1g/lQ95vz2Ayj4cwqvbR
- NMWai5+HQ54sO3WTquZjW44dKsPumFtC4BeDahBR8y2UvQYvHFxL+B9wSPx9268rYJ+a
- fsJjm8mdlxXWa0VMmye9ro2CU1WxNkppw6YfND5ThoIYwbeB6b3VuYzyKl7kYJvutdx/
- 2ZUw==
-X-Gm-Message-State: AOAM531aVDHfTUdnV4dsd6d60TnNwJOTle3FAngN8X2REvyPY2/iSa84
- jranDGnmE77MwDGzdY9VgdBbLA==
-X-Google-Smtp-Source: ABdhPJzhclmz1yRqWVnbHYGuumMsTcxnw0FZg0sxvvi4CHgvuNxO5QQdnmM0NQYsqA+8Y8XbvCtpYA==
-X-Received: by 2002:a17:90b:1002:: with SMTP id
- gm2mr9904524pjb.197.1590763055386; 
- Fri, 29 May 2020 07:37:35 -0700 (PDT)
-Received: from localhost
- (2001-44b8-111e-5c00-015d-2cb8-7187-5014.static.ipv6.internode.on.net.
- [2001:44b8:111e:5c00:15d:2cb8:7187:5014])
- by smtp.gmail.com with ESMTPSA id s1sm7772636pjp.27.2020.05.29.07.37.34
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 29 May 2020 07:37:34 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
- eschwartz@archlinux.org, floppym@gentoo.org, glaubitz@physik.fu-berlin.de,
- javierm@redhat.com, leif@nuviainc.com, olaf@aepfle.de, phcoder@gmail.com,
- pjones@redhat.com
-Subject: Re: [PATCH] json: Remove invalid typedef redefinition
-In-Reply-To: <8082aa62a53ff1f56c7edefbc8455e8b295bb76c.1590571037.git.ps@pks.im>
-References: <87v9kyq7tj.fsf@dja-thinkpad.axtens.net>
- <8082aa62a53ff1f56c7edefbc8455e8b295bb76c.1590571037.git.ps@pks.im>
-Date: Sat, 30 May 2020 00:37:31 +1000
-Message-ID: <87zh9qzu1g.fsf@dja-thinkpad.axtens.net>
-MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::643;
- envelope-from=dja@axtens.net; helo=mail-pl1-x643.google.com
+ h=x-gm-message-state:content-transfer-encoding:from:mime-version
+ :subject:date:message-id:references:cc:in-reply-to:to;
+ bh=nGp/+75iqlq3uduDZuD3kTDOrfn+KoznVQbzyWd/W0o=;
+ b=hhE6RsMK+EvPLcyVyXMPZnsRSInu0D5aovTTxU2/e5XORPwP2NgweQvx/hjeS9/18m
+ ZunjBc6kIBRRoe/y+P0ybKj+dyKYUlmUJ121/kQd5kXqZ8NgDPd6o5QEW69zbl8xuw/6
+ IzKr38Huh7LI+DkETVAFnO14id47ajwP8DokHjc+B0zW5IDTiJ7qN5sOGX2MLAR9jAYb
+ Tyb6KPx1lumS3WWUntxr3d7dbZ1/PLGB5qofezvu/USWVuRP2tJ7fzfmuB1TbyJe3g1T
+ Uu0Agl4F219ZppbrWIBdlDf3AdT6LucgiTdM70ESck3hetoE4JVxwDDTvMzLGmVE0n6/
+ 1ZcA==
+X-Gm-Message-State: AOAM532HFfsLG+fY5bE58uCavf1akPiARTuJZKt/y9ZA3X9GcZJBX7Bd
+ nFQrEIVrMAH9cQKV4yERukAjhA==
+X-Google-Smtp-Source: ABdhPJxU7IET/hCFPb/sQTpkd+UhssO24dR0raJ+KxqwUUO0QOtBkWnqsfO01aR/A7zGCXOYcrsdlw==
+X-Received: by 2002:a17:90a:9c6:: with SMTP id
+ 64mr10932757pjo.83.1590772309919; 
+ Fri, 29 May 2020 10:11:49 -0700 (PDT)
+Received: from ?IPv6:2601:646:c200:1ef2:2dc1:c1e9:9ff7:54d4?
+ ([2601:646:c200:1ef2:2dc1:c1e9:9ff7:54d4])
+ by smtp.gmail.com with ESMTPSA id n8sm32418pjq.49.2020.05.29.10.11.44
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 29 May 2020 10:11:48 -0700 (PDT)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Andy Lutomirski <luto@amacapital.net>
+Mime-Version: 1.0 (1.0)
+Subject: Re: [BOOTLOADER SPECIFICATION RFC] The bootloader log format for
+ TrenchBoot and others
+Date: Fri, 29 May 2020 10:11:40 -0700
+Message-Id: <7FE0DF48-C221-460E-99D5-00E42128283C@amacapital.net>
+References: <20200529112735.qln44ds6z7djheof@tomti.i.net-space.pl>
+Cc: grub-devel@gnu.org, linux-kernel@vger.kernel.org,
+ trenchboot-devel@googlegroups.com, x86@kernel.org,
+ xen-devel@lists.xenproject.org, alec.brown@oracle.com,
+ alexander.burmashev@oracle.com, andrew.cooper3@citrix.com,
+ ard.biesheuvel@linaro.org, dpsmith@apertussolutions.com,
+ eric.snowberg@oracle.com, hpa@zytor.com, javierm@redhat.com,
+ kanth.ghatraju@oracle.com, konrad.wilk@oracle.com, krystian.hebel@3mdeb.com,
+ leif@nuviainc.com, lukasz.hawrylko@linux.intel.com,
+ michal.zygowski@3mdeb.com, mjg59@google.com, mtottenh@akamai.com,
+ phcoder@gmail.com, piotr.krol@3mdeb.com, pjones@redhat.com,
+ ross.philipson@oracle.com
+In-Reply-To: <20200529112735.qln44ds6z7djheof@tomti.i.net-space.pl>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+X-Mailer: iPhone Mail (17E262)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
+ envelope-from=luto@amacapital.net; helo=mail-pl1-x633.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_PASS=-0.001,
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_PASS=-0.001,
  URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
+X-Mailman-Approved-At: Fri, 29 May 2020 16:48:11 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -77,63 +92,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 May 2020 14:37:38 -0000
+X-List-Received-Date: Fri, 29 May 2020 17:11:53 -0000
 
-Hi Patrick,
 
-> The C standard does not allow for typedef redefinitions, even if they
-> map to the same underlying type. In order to avoid including the
-> "jsmn.h" in "json.h" and thus exposing jsmn's internals, we have exactly
-> such a forward-declaring typedef in "json.h". If enforcing the GNU99 C
-> standard, clang may generate a warning about this non-standard
-> construct.
->
-> Fix the issue by using a simple `struct jsmntok` forward declaration
-> instead of using a typedef.
->
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
 
-Tested-by: Daniel Axtens <dja@axtens.net> # clang build test for emu target only
+> On May 29, 2020, at 4:30 AM, Daniel Kiper <daniel.kiper@oracle.com> wrote:=
 
-With this patch, clang can compile master again. Thanks Patrick!
+>=20
+> =EF=BB=BFHey,
+>=20
+> Below you can find my rough idea of the bootloader log format which is
+> generic thing but initially will be used for TrenchBoot work. I discussed
+> this proposal with Ross and Daniel S. So, the idea went through initial
+> sanitization. Now I would like to take feedback from other folks too.
+> So, please take a look and complain...
 
-Regards,
-Daniel
+> In general we want to pass the messages produced by the bootloader to the O=
+S
+> kernel and finally to the userspace for further processing and analysis. B=
+elow
+> is the description of the structures which will be used for this thing.
 
-> ---
->
-> Sorry for the late response, didn't notice at first that this directly
-> impacts code I wrote. I don't have Clang available on my computer and
-> GCC seems to lack the equivalent option for this, so I wasn't able to
-> reproduce the warning. Below patch should fix the issue, though, as we
-> simply avoid using a typedef for the forward declaration.
->
->  grub-core/lib/json/json.h | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
->
-> diff --git a/grub-core/lib/json/json.h b/grub-core/lib/json/json.h
-> index d9f99454d..2e2b0bd07 100644
-> --- a/grub-core/lib/json/json.h
-> +++ b/grub-core/lib/json/json.h
-> @@ -36,13 +36,14 @@ enum grub_json_type
->  };
->  typedef enum grub_json_type grub_json_type_t;
->  
-> -typedef struct jsmntok jsmntok_t;
-> +/* Forward-declaration to avoid including "jsmn.h" */
-> +struct jsmntok;
->  
->  struct grub_json
->  {
-> -  jsmntok_t   *tokens;
-> -  char	      *string;
-> -  grub_size_t idx;
-> +  struct jsmntok *tokens;
-> +  char		 *string;
-> +  grub_size_t	 idx;
->  };
->  typedef struct grub_json grub_json_t;
->  
-> -- 
-> 2.26.2
+Is the intent for a human to read these, or to get them into the system log f=
+ile, or are they intended to actually change the behavior of the system?
+
+IOW, what is this for?=
 
