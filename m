@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jedK4-0004De-5i
-	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 07:37:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46462)
+	id 1jedRb-0007mu-VA
+	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 07:45:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47914)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jedK3-0004DW-Bc
- for grub-devel@gnu.org; Fri, 29 May 2020 07:37:11 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:51776)
+ id 1jedRa-0007kh-01
+ for grub-devel@gnu.org; Fri, 29 May 2020 07:44:58 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:51828)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1jedK2-0001RZ-Fl
- for grub-devel@gnu.org; Fri, 29 May 2020 07:37:11 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45848 "EHLO
+ id 1jedRZ-0005xA-3l
+ for grub-devel@gnu.org; Fri, 29 May 2020 07:44:57 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45854 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1954258AbgE2Lge (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 29 May 2020 13:36:34 +0200
+ id S356936AbgE2Low (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 29 May 2020 13:44:52 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 29 May 2020 13:36:32 +0200
+Date: Fri, 29 May 2020 13:44:50 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Javier Martinez Canillas <javierm@redhat.com>
 Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
  cjwatson@ubuntu.com, higgi1pt@gmail.com, fsf@martin-whitaker.me.uk,
  mailing-lists@martin-whitaker.me.uk, mjg59@srcf.ucam.org,
  olaf@aepfle.de, phcoder@gmail.com
-Subject: Re: [PATCH 2/6] net/http: Return an error on HTTP error responses
-Message-ID: <20200529113632.v3iffefupgbecony@tomti.i.net-space.pl>
+Subject: Re: [PATCH 4/6] tpm: Drop unneeded code
+Message-ID: <20200529114450.rc2np53lry3hdved@tomti.i.net-space.pl>
 References: <20200525190215.16390-1-daniel.kiper@oracle.com>
- <20200525190215.16390-3-daniel.kiper@oracle.com>
- <bcbe6d3b-8723-545c-157a-36a35a5b92e4@redhat.com>
+ <20200525190215.16390-5-daniel.kiper@oracle.com>
+ <4ed69a2c-8b48-d477-00a2-12424cfd477b@redhat.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <bcbe6d3b-8723-545c-157a-36a35a5b92e4@redhat.com>
+In-Reply-To: <4ed69a2c-8b48-d477-00a2-12424cfd477b@redhat.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -55,48 +55,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 May 2020 11:37:11 -0000
+X-List-Received-Date: Fri, 29 May 2020 11:44:58 -0000
 
-On Thu, May 28, 2020 at 09:10:59AM +0200, Javier Martinez Canillas wrote:
+On Thu, May 28, 2020 at 09:22:34AM +0200, Javier Martinez Canillas wrote:
 > On 5/25/20 9:02 PM, Daniel Kiper wrote:
-> > From: Olaf Hering <olaf@aepfle.de>
+> > Drop unused grub_tpm*_execute() and declaration of nonexistent grub_tpm_init().
 > >
-> > A http transfer will hang if an error is returned. The error branch
-> > returns the value GRUB_ERR_NONE which is not expected by the caller.
-> >
-> > Signed-off-by: Olaf Hering <olaf@aepfle.de>
 > > Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 > > ---
-> >  grub-core/net/http.c | 4 ++--
-> >  1 file changed, 2 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/grub-core/net/http.c b/grub-core/net/http.c
-> > index b616cf40b..0d3da7501 100644
-> > --- a/grub-core/net/http.c
-> > +++ b/grub-core/net/http.c
-> > @@ -118,14 +118,14 @@ parse_line (grub_file_t file, http_data_t data, char *ptr, grub_size_t len)
-> >  	case 404:
-> >  	  data->err = GRUB_ERR_FILE_NOT_FOUND;
-> >  	  data->errmsg = grub_xasprintf (_("file `%s' not found"), data->filename);
-> > -	  return GRUB_ERR_NONE;
-> > +	  return GRUB_ERR_FILE_NOT_FOUND;
-> >  	default:
-> >  	  data->err = GRUB_ERR_NET_UNKNOWN_ERROR;
-> >  	  /* TRANSLATORS: GRUB HTTP code is pretty young. So even perfectly
-> >  	     valid answers like 403 will trigger this very generic message.  */
-> >  	  data->errmsg = grub_xasprintf (_("unsupported HTTP error %d: %s"),
-> >  					 code, ptr);
-> > -	  return GRUB_ERR_NONE;
-> > +	  return GRUB_ERR_FILE_READ_ERROR;
-> >  	}
-> >        data->first_line_recv = 1;
-> >        return GRUB_ERR_NONE;
-> >
 >
-> There is one case that is still returning GRUB_ERR_NONE even when is taken as
-> an error and that is when the HTTP version != 1.1. Maybe fixing that as well?
+> [snip]
+>
+> > -static grub_err_t
+> > -grub_tpm2_execute (grub_efi_handle_t tpm_handle,
+> > -                   PassThroughToTPM_InputParamBlock *inbuf,
+> > -                   PassThroughToTPM_OutputParamBlock *outbuf)
+> > -{
+> > -  grub_efi_status_t status;
+> > -  grub_efi_tpm2_protocol_t *tpm;
+> > -  grub_uint32_t inhdrsize = sizeof (*inbuf) - sizeof (inbuf->TPMOperandIn);
+> > -  grub_uint32_t outhdrsize =
+> > -    sizeof (*outbuf) - sizeof (outbuf->TPMOperandOut);
+> > -
+> > -  tpm = grub_efi_open_protocol (tpm_handle, &tpm2_guid,
+> > -				GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
+> > -
+> > -  if (!grub_tpm2_present (tpm))
+> > -    return 0;
+> > -
+> > -  /* UEFI TPM protocol takes the raw operand block, no param block header. */
+> > -  status = efi_call_5 (tpm->submit_command, tpm,
+> > -		       inbuf->IPBLength - inhdrsize, inbuf->TPMOperandIn,
+> > -		       outbuf->OPBLength - outhdrsize, outbuf->TPMOperandOut);
+> > -
+>
+> I think this would be useful if we ever add support for sending TPM commands.
+> But I agree that should be removed since is unused and can always be brought
+> back from the git history if needed.
 
-OK, I will take a look at it.
+Yeah, I was thinking about mentioning something about this but later
+forgot about it. I will add following clarification to the commit
+message before pushing the patch:
+  If somebody needs the functionality implemented in the dropped code then
+  he/she can readd it later. Now it only increases the GRUB code/image size.
+
+> Reviewed-by: Javier Martinez Canillas <javierm@redhat.com>
+
+Thanks a lot for review!
 
 Daniel
 
