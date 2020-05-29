@@ -1,62 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jeenJ-0002Vz-Rh
-	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 09:11:29 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39206)
+	id 1jeg8h-00043D-Qy
+	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 10:37:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35240)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jeenI-0002UZ-FR
- for grub-devel@gnu.org; Fri, 29 May 2020 09:11:28 -0400
-Received: from mail-pl1-x642.google.com ([2607:f8b0:4864:20::642]:42277)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jeg8g-00040r-B4
+ for grub-devel@gnu.org; Fri, 29 May 2020 10:37:38 -0400
+Received: from mail-pl1-x643.google.com ([2607:f8b0:4864:20::643]:46373)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jeenG-0005n2-PU
- for grub-devel@gnu.org; Fri, 29 May 2020 09:11:28 -0400
-Received: by mail-pl1-x642.google.com with SMTP id x11so1144065plv.9
- for <grub-devel@gnu.org>; Fri, 29 May 2020 06:11:25 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jeg8f-00031b-6Z
+ for grub-devel@gnu.org; Fri, 29 May 2020 10:37:37 -0400
+Received: by mail-pl1-x643.google.com with SMTP id i17so1215669pli.13
+ for <grub-devel@gnu.org>; Fri, 29 May 2020 07:37:36 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:in-reply-to:references:date:message-id
- :mime-version; bh=uUKhSghC7bRuQE6rQ6/WDSuZPsy/uEnNIzClOjws7gg=;
- b=cjZAUGRw3yLZUNbJT3rPYsUgX8jTvMihQT3NFqjALWt2jy7/8ESGhur9AQS4CJvKhX
- jlQ2kqUzx8ewJ5ydSpoVCGdl2ztt0kGdcvNvmC16TOY4Vgwl2DYYX0TTcSyWK6DSwxDd
- l9tW8/2bKsz2RPvvcH3jzUb1iyY3bH+InxjL4=
+ :mime-version; bh=PdmLwUMJjWZvrO1s2siR8zhlV8kFA15XoWhQPDy0ELI=;
+ b=JYoHBXOiKWlxEJYtrO6Cuqe7r4nV5Z1998Ux3xRe+tjPcWZwD6+9A2sVat5nFuy5EO
+ berxT8EJpLqqphNRQPU8xGpWUP8UvCm/fbdez/QnBSz7Tj1oQ/UOoHauIcD8b97r/RtA
+ oU2Yy8Hss+820MnW9nWeJiLSLvo6N4yOtlPnI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
  :message-id:mime-version;
- bh=uUKhSghC7bRuQE6rQ6/WDSuZPsy/uEnNIzClOjws7gg=;
- b=H2KlIZLqlWXFXJBSdYcd8wKQoV/YJtPJT2FD6aOsfsy+74s77G9RzgIYQO8hUljDK0
- y4Bj5BCdnmb0ZWt3g1p0AEDLSAd3rGRdbqpDJ9RcgSSzl7xGmSJy4WoxSk0A5XqiH9HR
- ohH9KMmGmLlTUSDFakAxiafHbbo6xGgS/UsOoo1UWqSUOtoP4Scg6U8kkLZCqB13zZJ4
- TG+2MYw5kw3ZlIGmtPq1mdxDMbnVUJHaY/jGAE/6VQEgNKwvX8kcXG72u7mtJ3L8pRRM
- H13EKjEoro1n2sPFGpN1nGJGo2yFwzKfgGeVVdzAkNLgYlCreCMsEeZ0p5XaBc9Pikr9
- rq/A==
-X-Gm-Message-State: AOAM533fuXYYHBOAFaoqKleEGwifZlED/xFVe5uA71J7nbPTIQ+cvn/K
- X0qz9HuERtadG7k2TRw5sR8TgQ==
-X-Google-Smtp-Source: ABdhPJxoQRvBMaX3jRMM2i1wsTbXrs2ZEm+x+fJ8/kyaKW3k8bqMGd5mADugL6vSltZZQ+8qdGZYKw==
-X-Received: by 2002:a17:902:7d8a:: with SMTP id
- a10mr8433001plm.116.1590757884779; 
- Fri, 29 May 2020 06:11:24 -0700 (PDT)
+ bh=PdmLwUMJjWZvrO1s2siR8zhlV8kFA15XoWhQPDy0ELI=;
+ b=bpwiV1EKjMdCb4D7xmiZJneyztvY52LUsSYwmPYh3+vz/CvcvvoTXNPIFfKIxuCEHW
+ nK2ioX/gjW/Vgb/AhMmFvI85grCEMEFPi1KZO+ljXbdJto1x2jJLKufbvrf6WPxFbOht
+ 7RQFIyc5upbGjcd3vdMrjpM6Tg5Qdksv7PZK0SkQAnXfD5nF1g/lQ95vz2Ayj4cwqvbR
+ NMWai5+HQ54sO3WTquZjW44dKsPumFtC4BeDahBR8y2UvQYvHFxL+B9wSPx9268rYJ+a
+ fsJjm8mdlxXWa0VMmye9ro2CU1WxNkppw6YfND5ThoIYwbeB6b3VuYzyKl7kYJvutdx/
+ 2ZUw==
+X-Gm-Message-State: AOAM531aVDHfTUdnV4dsd6d60TnNwJOTle3FAngN8X2REvyPY2/iSa84
+ jranDGnmE77MwDGzdY9VgdBbLA==
+X-Google-Smtp-Source: ABdhPJzhclmz1yRqWVnbHYGuumMsTcxnw0FZg0sxvvi4CHgvuNxO5QQdnmM0NQYsqA+8Y8XbvCtpYA==
+X-Received: by 2002:a17:90b:1002:: with SMTP id
+ gm2mr9904524pjb.197.1590763055386; 
+ Fri, 29 May 2020 07:37:35 -0700 (PDT)
 Received: from localhost
  (2001-44b8-111e-5c00-015d-2cb8-7187-5014.static.ipv6.internode.on.net.
  [2001:44b8:111e:5c00:15d:2cb8:7187:5014])
- by smtp.gmail.com with ESMTPSA id v1sm8427187pjn.9.2020.05.29.06.11.23
+ by smtp.gmail.com with ESMTPSA id s1sm7772636pjp.27.2020.05.29.07.37.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 29 May 2020 06:11:24 -0700 (PDT)
+ Fri, 29 May 2020 07:37:34 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Charles Duffy <charles@dyfis.net>, grub-devel@gnu.org,
- Ignat Korchagin <ignat@cloudflare.com>
-Subject: Re: [PATCH REBASED] verify: search keyid in hashed signature
- subpackets
-In-Reply-To: <20200529113501.3iq72outl5yzgtnx@tomti.i.net-space.pl>
-References: <20200529030558.29851-1-dja@axtens.net>
- <CAEHm_sjeQtOKVwV13Sf1c5f5MCeeAkOdZB3nz-fKYxL1gYF-sQ@mail.gmail.com>
- <875zcf1iux.fsf@dja-thinkpad.axtens.net>
- <20200529113501.3iq72outl5yzgtnx@tomti.i.net-space.pl>
-Date: Fri, 29 May 2020 23:11:20 +1000
-Message-ID: <87367i28ef.fsf@dja-thinkpad.axtens.net>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, grub-devel@gnu.org,
+ eschwartz@archlinux.org, floppym@gentoo.org, glaubitz@physik.fu-berlin.de,
+ javierm@redhat.com, leif@nuviainc.com, olaf@aepfle.de, phcoder@gmail.com,
+ pjones@redhat.com
+Subject: Re: [PATCH] json: Remove invalid typedef redefinition
+In-Reply-To: <8082aa62a53ff1f56c7edefbc8455e8b295bb76c.1590571037.git.ps@pks.im>
+References: <87v9kyq7tj.fsf@dja-thinkpad.axtens.net>
+ <8082aa62a53ff1f56c7edefbc8455e8b295bb76c.1590571037.git.ps@pks.im>
+Date: Sat, 30 May 2020 00:37:31 +1000
+Message-ID: <87zh9qzu1g.fsf@dja-thinkpad.axtens.net>
 MIME-Version: 1.0
 Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::642;
- envelope-from=dja@axtens.net; helo=mail-pl1-x642.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::643;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x643.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -20
@@ -78,54 +77,63 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 May 2020 13:11:28 -0000
+X-List-Received-Date: Fri, 29 May 2020 14:37:38 -0000
 
-Daniel Kiper <dkiper@net-space.pl> writes:
+Hi Patrick,
 
-> On Fri, May 29, 2020 at 02:10:46PM +1000, Daniel Axtens wrote:
->> Charles Duffy <charles@dyfis.net> writes:
->>
->> > Amended the test repo to apply this patch; it applies and works-as-intended
->> > on both 2.04 and current master.
->> >
->> > As for the DCO assertions, my portion of the contribution was implemented
->> > strictly on personal time/equipment, so I'm able to to make the relevant
->> > assertions in my individual capacity; amended below thusly.
->>
->> Awesome, me too.
+> The C standard does not allow for typedef redefinitions, even if they
+> map to the same underlying type. In order to avoid including the
+> "jsmn.h" in "json.h" and thus exposing jsmn's internals, we have exactly
+> such a forward-declaring typedef in "json.h". If enforcing the GNU99 C
+> standard, clang may generate a warning about this non-standard
+> construct.
 >
-> Oh, nice to see that work revived...
+> Fix the issue by using a simple `struct jsmntok` forward declaration
+> instead of using a typedef.
 >
->> >> (Add further description per thread at
->> >> https://lists.gnu.org/archive/html/grub-devel/2016-11/msg00073.html)
->>
->> I will leave doing further revisions to you - looking through the thread
->> from 2016 it looks like the commit message needs more details and maybe
->> some variable names and constants need to be cleaned up etc. Now that we
->> have all the relevant Signed-off-bys, that should all be just a matter of
->> programming. My understanding is that you should maintain all three
->
-> You mean that I have to wait for next version of it...
+> Signed-off-by: Patrick Steinhardt <ps@pks.im>
 
-I looked back at the 2016 thread and you had some comments there about
-the clarity of the code and the details in the commit message. I imagine
-those comments still stand. I was just trying to be clear to Charles
-that I wasn't going to take on the task of addressing those comments,
-and that he should address those and respin the patch.
+Tested-by: Daniel Axtens <dja@axtens.net> # clang build test for emu target only
 
->
->> S-O-Bs in the commit message for future spins, but I've never been clear
->> on what order they should be in if you make further revisions.
->
-> Well, it seems to me that it depends on the project and maintainers
-> preference. I prefer the oldest SOB at the top. So, in this case:
->
->   Signed-off-by: Ignat Korchagin <ignat@cloudflare.com>
->   Signed-off-by: Charles Duffy <charles@dyfis.net>
->   Signed-off-by: Daniel Axtens <dja@axtens.net>
-
-Noted.
+With this patch, clang can compile master again. Thanks Patrick!
 
 Regards,
 Daniel
+
+> ---
+>
+> Sorry for the late response, didn't notice at first that this directly
+> impacts code I wrote. I don't have Clang available on my computer and
+> GCC seems to lack the equivalent option for this, so I wasn't able to
+> reproduce the warning. Below patch should fix the issue, though, as we
+> simply avoid using a typedef for the forward declaration.
+>
+>  grub-core/lib/json/json.h | 9 +++++----
+>  1 file changed, 5 insertions(+), 4 deletions(-)
+>
+> diff --git a/grub-core/lib/json/json.h b/grub-core/lib/json/json.h
+> index d9f99454d..2e2b0bd07 100644
+> --- a/grub-core/lib/json/json.h
+> +++ b/grub-core/lib/json/json.h
+> @@ -36,13 +36,14 @@ enum grub_json_type
+>  };
+>  typedef enum grub_json_type grub_json_type_t;
+>  
+> -typedef struct jsmntok jsmntok_t;
+> +/* Forward-declaration to avoid including "jsmn.h" */
+> +struct jsmntok;
+>  
+>  struct grub_json
+>  {
+> -  jsmntok_t   *tokens;
+> -  char	      *string;
+> -  grub_size_t idx;
+> +  struct jsmntok *tokens;
+> +  char		 *string;
+> +  grub_size_t	 idx;
+>  };
+>  typedef struct grub_json grub_json_t;
+>  
+> -- 
+> 2.26.2
 
