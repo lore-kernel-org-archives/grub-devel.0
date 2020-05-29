@@ -1,89 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jedcp-0002z7-8s
-	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 07:56:35 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50338)
+	id 1jednd-0003du-Qj
+	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 08:07:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53250)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1jedco-0002z1-5y
- for grub-devel@gnu.org; Fri, 29 May 2020 07:56:34 -0400
-Received: from aserp2120.oracle.com ([141.146.126.78]:40768)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1jedcm-0002kI-7U
- for grub-devel@gnu.org; Fri, 29 May 2020 07:56:33 -0400
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
- by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 04TBqELD142967;
- Fri, 29 May 2020 11:56:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : mime-version : content-type :
- in-reply-to; s=corp-2020-01-29;
- bh=RHlEPN04on5dNwIYxXNCU2n14XHiNocMshRM22usqoU=;
- b=ZgdGcisDmEcijj6GhVAaXuTHf32Bxj3AtCVf1LshpqO5tAUAGKxg5eIU44pH5QzbHJ41
- u8YabvCG620rXouwb6IHsvDbD4hg3UIwzg+5lfhiqoensl+KCuFVPvcRnfj5MYzcVXQY
- +XrpJZvPIHrrhdaSO9A7kFeQkCBHyg4M/P+jge8MqYHPBED/Bnojg4HJNzmOB5t5UL4O
- MjFPLJZ1rwPf3gc4GOKfqISvIuk043UyyQkeZOyDQNZKTmHdEDHzPag4zy5IxNA79Nl6
- d58Ur6cj3q7JetJw+fQ7VuF61Psg3DeRNqzwAJzHD824EIV+sr5GifX2iLgbPOboPKet fQ== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by aserp2120.oracle.com with ESMTP id 318xe1sxu4-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
- Fri, 29 May 2020 11:56:11 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 04TBrgMK052141;
- Fri, 29 May 2020 11:54:11 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
- by aserp3020.oracle.com with ESMTP id 317j5y8rnw-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 29 May 2020 11:54:10 +0000
-Received: from abhmp0003.oracle.com (abhmp0003.oracle.com [141.146.116.9])
- by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 04TBrqDZ017876;
- Fri, 29 May 2020 11:53:53 GMT
-Received: from tomti.i.net-space.pl (/10.175.161.105)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Fri, 29 May 2020 04:53:52 -0700
-Date: Fri, 29 May 2020 13:53:48 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Patrick Steinhardt <ps@pks.im>, Daniel Axtens <dja@axtens.net>
-Cc: grub-devel@gnu.org, eschwartz@archlinux.org, floppym@gentoo.org,
- glaubitz@physik.fu-berlin.de, javierm@redhat.com, leif@nuviainc.com,
- olaf@aepfle.de, phcoder@gmail.com, pjones@redhat.com
-Subject: Re: [PATCH] json: Remove invalid typedef redefinition
-Message-ID: <20200529115348.2b3k4cn5yagk6i4g@tomti.i.net-space.pl>
-References: <87v9kyq7tj.fsf@dja-thinkpad.axtens.net>
- <8082aa62a53ff1f56c7edefbc8455e8b295bb76c.1590571037.git.ps@pks.im>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1jednY-0003dl-H8
+ for grub-devel@gnu.org; Fri, 29 May 2020 08:07:41 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:51897)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1jednX-0000VJ-Ks
+ for grub-devel@gnu.org; Fri, 29 May 2020 08:07:40 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45892 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1954325AbgE2MHg (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 29 May 2020 14:07:36 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Fri, 29 May 2020 14:07:29 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: grub-devel@gnu.org
+Subject: Re: GRUB 2.06 release
+Message-ID: <20200529120729.4qa7bonugkkuannp@tomti.i.net-space.pl>
+References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
+ <20200303172603.2dm67gmy7ga7hj6k@tomti.i.net-space.pl>
+ <20200311104735.3kzh5pqtln5h5dxq@tomti.i.net-space.pl>
+ <20200316164129.vd2ujvqim3bcnzjt@tomti.i.net-space.pl>
+ <20200422102440.jtb2qmvw7zt6t42n@tomti.i.net-space.pl>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <8082aa62a53ff1f56c7edefbc8455e8b295bb76c.1590571037.git.ps@pks.im>
+In-Reply-To: <20200422102440.jtb2qmvw7zt6t42n@tomti.i.net-space.pl>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9635
- signatures=668686
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
- spamscore=0 suspectscore=0
- mlxlogscore=999 mlxscore=0 adultscore=0 phishscore=0 malwarescore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2004280000
- definitions=main-2005290096
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9635
- signatures=668686
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
- mlxlogscore=999
- adultscore=0 cotscore=-2147483648 mlxscore=0 bulkscore=0
- priorityscore=1501 phishscore=0 lowpriorityscore=0 malwarescore=0
- clxscore=1011 impostorscore=0 suspectscore=0 classifier=spam adjust=0
- reason=mlx scancount=1 engine=8.12.0-2004280000
- definitions=main-2005290096
-Received-SPF: pass client-ip=141.146.126.78;
- envelope-from=daniel.kiper@oracle.com; helo=aserp2120.oracle.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/29 07:56:30
-X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001,
- URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/29 07:35:09
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9,
+ SPF_PASS=-0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -96,34 +53,53 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 May 2020 11:56:34 -0000
+X-List-Received-Date: Fri, 29 May 2020 12:07:42 -0000
 
-On Wed, May 27, 2020 at 11:18:24AM +0200, Patrick Steinhardt wrote:
-> The C standard does not allow for typedef redefinitions, even if they
-> map to the same underlying type. In order to avoid including the
-> "jsmn.h" in "json.h" and thus exposing jsmn's internals, we have exactly
-> such a forward-declaring typedef in "json.h". If enforcing the GNU99 C
-> standard, clang may generate a warning about this non-standard
-> construct.
+On Wed, Apr 22, 2020 at 12:24:40PM +0200, Daniel Kiper wrote:
+> On Mon, Mar 16, 2020 at 05:41:29PM +0100, Daniel Kiper wrote:
+> > On Wed, Mar 11, 2020 at 11:47:35AM +0100, Daniel Kiper wrote:
+> > > On Tue, Mar 03, 2020 at 06:26:03PM +0100, Daniel Kiper wrote:
+> > > > On Wed, Feb 19, 2020 at 04:01:38PM +0100, Daniel Kiper wrote:
+> > > > > Hi all,
+> > > > >
+> > > > > As I told during my FOSDEM 2020 presentation we are preparing for
+> > > > > GRUB 2.06 release. Tentative schedule is below:
+> > > > >   - code freeze: 15th of March, 23:59:59 UTC; everything posted after
+> > > > >     that date will not be considered as a release material,
+> > > >
+> > > > Just a kind reminder... Less than two weeks left...
+> > >
+> > > Less than a week left... This is final call...
+> >
+> > Freeze in force! No new features are accepted at this point!
+> >
+> > I will be reviewing all patches posted before the end of Sunday. All of
+> > them will be considered for inclusion in the release. Additionally, all
+> > features under active development and discussed on grub-devel still can
+> > be considered for inclusion. However, if there is a substantial danger
+> > of destabilizing the code or delaying the release I may reject any patch
+> > at any point.
+> >
+> > I am especially interested in fixes and cleanups at this point...
+> >
+> > I am going to cut an RC in 2-4 weeks.
 >
-> Fix the issue by using a simple `struct jsmntok` forward declaration
-> instead of using a typedef.
->
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> Bad news is that we have delays... :-( Good news is that everything is going
+> forward... :-) I merged next portion of patches yesterday. I am working
+> on some fixes for issues which I found. I am also trying to work out
+> the best solution for other bugs which are lingering here and there. So,
+> please be patient... However, if you have any questions or suggestions
+> just drop me a line...
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Unfortunately there are still delays due to some unexpected things
+happening... Though I am still ploughing through backlog. I have
+recently posted a few fixes and cleanups required for rc1. Sadly there
+are still a few issues which have to be fixed. I am working on them. So,
+I hope that in the following weeks we will be able to cut rc1...
 
-Daniel A., could you check this patch?
-
-> ---
->
-> Sorry for the late response, didn't notice at first that this directly
-> impacts code I wrote. I don't have Clang available on my computer and
-> GCC seems to lack the equivalent option for this, so I wasn't able to
-> reproduce the warning. Below patch should fix the issue, though, as we
-> simply avoid using a typedef for the forward declaration.
-
-Not a problem. Thanks a lot for fixing this issue...
+If you are waiting for my review please bear with me. I will get back to
+you as soon as I can. Though I am mostly looking at important fixes in
+first order right now.
 
 Daniel
 
