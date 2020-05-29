@@ -1,67 +1,82 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jeWMB-0003Y3-4p
-	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 00:10:55 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53820)
+	id 1jebwt-0005V2-I8
+	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 06:09:11 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54008)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jeWM9-0003Xw-Lw
- for grub-devel@gnu.org; Fri, 29 May 2020 00:10:53 -0400
-Received: from mail-pf1-x442.google.com ([2607:f8b0:4864:20::442]:45443)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1jeWM8-0000mK-Al
- for grub-devel@gnu.org; Fri, 29 May 2020 00:10:53 -0400
-Received: by mail-pf1-x442.google.com with SMTP id z26so583759pfk.12
- for <grub-devel@gnu.org>; Thu, 28 May 2020 21:10:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:in-reply-to:references:date:message-id
- :mime-version; bh=PnM2mhbmLU6e0ZhvSk9+dWsLH+XZ/vvNITrckEZMrD0=;
- b=RL5Jl7HOWmASVd/HXy3HHSZC1uUcoUkCTkyLWqMdqC0ccn8/z1FrAS+bFnKvYbdhqk
- Fy7ZePpvvJV/QeD0OrPVEsjtMXX/Y0qVp+gE9wdz3AkNBsZexbCqhjSwait9M/GKvKm8
- wR085WOYzZmM3qgFK66FW7yxImwuT1ixwRpK0=
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1jebwr-0005TI-Dg
+ for grub-devel@gnu.org; Fri, 29 May 2020 06:09:09 -0400
+Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:34693
+ helo=us-smtp-1.mimecast.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1jebwp-0001CM-MR
+ for grub-devel@gnu.org; Fri, 29 May 2020 06:09:08 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1590746946;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=Mls0297D9fUE2hlfXSMsiyJVC00nsB7yvWKyRLHan98=;
+ b=PxDEuQmWW3XJf9nEHjv7JXog7Xyeppb8Dn21obUfVlRF6RM5O2xUDTPDsE7aKtGC+ceBJX
+ pknkMW+UDYvM9FOtNcBjBjq1BI9tVXXblnpHq7UyXbo4cGhn+QAlHvHp7itks3/nBLk03T
+ 8FX+6XJRKbhTrP8DiS8ntSlP0veiDXg=
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-235-pUrw4JTWNnyFaNrMtmnYdQ-1; Fri, 29 May 2020 06:09:02 -0400
+X-MC-Unique: pUrw4JTWNnyFaNrMtmnYdQ-1
+Received: by mail-wr1-f72.google.com with SMTP id 3so843953wrs.10
+ for <grub-devel@gnu.org>; Fri, 29 May 2020 03:09:02 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=PnM2mhbmLU6e0ZhvSk9+dWsLH+XZ/vvNITrckEZMrD0=;
- b=jcn9H752Es/U2K9Oosb1aUtAAGbECAdP2OMJNG/bkpe3H3kYPDnSxo0aIvj3LnGaGS
- wQHgg10gTTVZg7LHFJ7sc7vfxt2PZFe4PUrohjt4sBeWlU+/+E/OIY8GPToFkdO0iB0D
- XQno0krjAV1hcdPXw4u2JRmnWBFyLumW6oDzYfeDcXLqVvAAW3QoUiCmI9Kep20Q9DsL
- Jx8+sA/xwhLMqzNeBeOzmBMpyzp9yt2fQAeAWIg3fwTcFWQnaA69Bbma0tr/zyFX6X32
- VtL8TPIspnpT1zeeVq17iver7W2thyj3z+J+DxNvIjzlNKhC5NeIMkdX9dGyV96dN/AY
- W7Xg==
-X-Gm-Message-State: AOAM531p0BET2dDfABQkt/d9hZXQKkv2jUaH8sxIasKUDn4fr8WD6VTu
- GoqWMxDEnieU9QM+1tztghoFHg==
-X-Google-Smtp-Source: ABdhPJwaswuvYNvaGHLuyFQaGx+513n4m8tpGGoUJfm/1LaDoy79duOj5yztVj2DvQ6NoH5QSzGZ2A==
-X-Received: by 2002:a63:e54d:: with SMTP id z13mr4408005pgj.78.1590725450538; 
- Thu, 28 May 2020 21:10:50 -0700 (PDT)
-Received: from localhost
- (2001-44b8-111e-5c00-55e9-59ce-4be0-c805.static.ipv6.internode.on.net.
- [2001:44b8:111e:5c00:55e9:59ce:4be0:c805])
- by smtp.gmail.com with ESMTPSA id w65sm5911412pfb.160.2020.05.28.21.10.49
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=Mls0297D9fUE2hlfXSMsiyJVC00nsB7yvWKyRLHan98=;
+ b=eSFQscFtClk5FHGQsZFb6VU56FBthPxrBZPSL/+yOGvx9vgT6NzQa3N22vnKxpsa0N
+ ORj9Tr8PuCOtDTcmB2eiuSFF/615Da2V8OfQmYHXF46le25Vo6MuMPaQ7yJU6wuBHqW6
+ NY/qKnitezuAx3xK2JJjLT+zzVWwGHZHaS34aJ7ekmCKftrObB4X+zwNTZKp7mYuWfXt
+ 4HNgjH1lRKleVGpqq6QQprLyoOdMDgo3ZiqwSbud2nEgnd4AFz/JxD3kgeKEDftHkzQU
+ GXNU5fifPjN5b+TysgFlV7dB3vPGkbFUCl/mo0plE25jnI+LyEKCjI6gs9FQzlfOaO+t
+ wNiQ==
+X-Gm-Message-State: AOAM532H7Pueq3IvySIA72vcXTHY8cdkKvRx69AE+U2rfoduuIve3lzw
+ FfarMM0OuI0ubCoe77jG6J9yZJfUp5f4omB4fnOAVtvRsjkQKMUOu0yZ/jy/rD2rfRRoNmLI/Nz
+ Di0Xd0xY8ngk=
+X-Received: by 2002:a1c:7f44:: with SMTP id a65mr8257058wmd.53.1590746940872; 
+ Fri, 29 May 2020 03:09:00 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJzaY3cH0pMU5DNoK7PVbWDxsIeWfX0caBC7GeO1NQWzFetyvQhxMWGlRFkFsk23BadpM7gPCg==
+X-Received: by 2002:a1c:7f44:: with SMTP id a65mr8257031wmd.53.1590746940498; 
+ Fri, 29 May 2020 03:09:00 -0700 (PDT)
+Received: from minerva.redhat.com ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
+ by smtp.gmail.com with ESMTPSA id
+ 5sm9982084wmd.19.2020.05.29.03.08.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 28 May 2020 21:10:49 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: Charles Duffy <charles@dyfis.net>
-Cc: grub-devel@gnu.org, Ignat Korchagin <ignat@cloudflare.com>
-Subject: Re: [PATCH REBASED] verify: search keyid in hashed signature
- subpackets
-In-Reply-To: <CAEHm_sjeQtOKVwV13Sf1c5f5MCeeAkOdZB3nz-fKYxL1gYF-sQ@mail.gmail.com>
-References: <20200529030558.29851-1-dja@axtens.net>
- <CAEHm_sjeQtOKVwV13Sf1c5f5MCeeAkOdZB3nz-fKYxL1gYF-sQ@mail.gmail.com>
-Date: Fri, 29 May 2020 14:10:46 +1000
-Message-ID: <875zcf1iux.fsf@dja-thinkpad.axtens.net>
+ Fri, 29 May 2020 03:08:59 -0700 (PDT)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: grub-devel@gnu.org
+Cc: Peter Jones <pjones@redhat.com>,
+ Javier Martinez Canillas <javierm@redhat.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: [PATCH v2] i386: Make pmtimer tsc calibration not take 51 seconds to
+ fail
+Date: Fri, 29 May 2020 12:08:37 +0200
+Message-Id: <20200529100837.1054806-1-javierm@redhat.com>
+X-Mailer: git-send-email 2.26.2
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::442;
- envelope-from=dja@axtens.net; helo=mail-pf1-x442.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=207.211.31.120; envelope-from=javierm@redhat.com;
+ helo=us-smtp-1.mimecast.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/29 01:34:27
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_PASS=-0.001,
- URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -74,219 +89,235 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 May 2020 04:10:53 -0000
+X-List-Received-Date: Fri, 29 May 2020 10:09:09 -0000
 
-Charles Duffy <charles@dyfis.net> writes:
+From: Peter Jones <pjones@redhat.com>
 
-> Amended the test repo to apply this patch; it applies and works-as-intended
-> on both 2.04 and current master.
->
-> As for the DCO assertions, my portion of the contribution was implemented
-> strictly on personal time/equipment, so I'm able to to make the relevant
-> assertions in my individual capacity; amended below thusly.
+On my laptop running at 2.4GHz, if I run a VM where tsc calibration
+using pmtimer will fail presuming a broken pmtimer, it takes ~51 seconds
+to do so (as measured with the stopwatch on my phone), with a tsc delta
+of 0x1cd1c85300, or around 125 billion cycles.
 
-Awesome, me too.
+If instead of trying to wait for 5-200ms to show up on the pmtimer, we try
+to wait for 5-200us, it decides it's broken in ~0x2626aa0 TSCs, aka ~2.4
+million cycles, or more or less instantly.
 
->> (Add further description per thread at
->> https://lists.gnu.org/archive/html/grub-devel/2016-11/msg00073.html)
+Additionally, this reading the pmtimer was returning 0xffffffff anyway,
+and that's obviously an invalid return.  I've added a check for that and
+0 so we don't bother waiting for the test if what we're seeing is dead
+pins with no response at all.
 
-I will leave doing further revisions to you - looking through the thread
-from 2016 it looks like the commit message needs more details and maybe
-some variable names and constants need to be cleaned up etc. Now that we
-have all the relevant Signed-off-bys, that should all be just a matter of
-programming. My understanding is that you should maintain all three
-S-O-Bs in the commit message for future spins, but I've never been clear
-on what order they should be in if you make further revisions.
+If "debug" is includes "pmtimer", you will see one of the following
+three outcomes.  If pmtimer gives all 0 or all 1 bits, you will see:
 
->>
->> Signed-off-by: Ignat Korchagin <ignat@cloudflare.com>
->>
-> Signed-off-by: Charles Duffy <charles@dyfis.net>
-> [ modified by Charles Duffy: rebase from pre-2.02 release to 2.02 final ]
->
->> [ modified by dja: rebase, split out 'readbuf' to both readbuf and
->> subpacket_buf for clarity
->>   signature_test still passes but I have not run any other tests ]
-Signed-off-by: Daniel Axtens <dja@axtens.net>
+pmtimer: 0xffffff bad_reads: 1
+pmtimer: 0xffffff bad_reads: 2
+pmtimer: 0xffffff bad_reads: 3
+pmtimer: 0xffffff bad_reads: 4
+pmtimer: 0xffffff bad_reads: 5
+pmtimer: 0xffffff bad_reads: 6
+pmtimer: 0xffffff bad_reads: 7
+pmtimer: 0xffffff bad_reads: 8
+pmtimer: 0xffffff bad_reads: 9
+pmtimer: 0xffffff bad_reads: 10
+timer is broken; giving up.
 
+This outcome was tested using qemu+kvm with UEFI (OVMF) firmware and
+these options: -machine pc-q35-2.10 -cpu Broadwell-noTSX
 
->> ---
->>  grub-core/commands/pgp.c | 117 ++++++++++++++++++++++++++-------------
->>  1 file changed, 77 insertions(+), 40 deletions(-)
->>
->> diff --git a/grub-core/commands/pgp.c b/grub-core/commands/pgp.c
->> index bbf6871fe71f..ad91f462bb91 100644
->> --- a/grub-core/commands/pgp.c
->> +++ b/grub-core/commands/pgp.c
->> @@ -448,6 +448,38 @@ struct grub_pubkey_context
->>    void *hash_context;
->>  };
->>
->> +static grub_uint64_t
->> +grub_subpacket_keyid_search (const grub_uint8_t * sub, grub_ssize_t
->> sub_len)
->> +{
->> +  const grub_uint8_t *ptr;
->> +  grub_uint32_t l;
->> +  grub_uint64_t keyid = 0;
->> +
->> +  for (ptr = sub; ptr < sub + sub_len; ptr += l)
->> +    {
->> +      if (*ptr < 192)
->> +       l = *ptr++;
->> +      else if (*ptr < 255)
->> +       {
->> +         if (ptr + 1 >= sub + sub_len)
->> +           break;
->> +         l = (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
->> +         ptr += 2;
->> +       }
->> +      else
->> +       {
->> +         if (ptr + 5 >= sub + sub_len)
->> +           break;
->> +         l = grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
->> +         ptr += 5;
->> +       }
->> +      if (*ptr == 0x10 && l >= 8)
->> +       keyid = grub_get_unaligned64 (ptr + 1);
->> +    }
->> +
->> +  return keyid;
->> +}
->> +
->>  static grub_err_t
->>  grub_verify_signature_init (struct grub_pubkey_context *ctxt, grub_file_t
->> sig)
->>  {
->> @@ -520,7 +552,7 @@ grub_verify_signature_real (struct grub_pubkey_context
->> *ctxt,
->>    gcry_mpi_t mpis[10];
->>    grub_uint8_t pk = ctxt->v4.pkeyalgo;
->>    grub_size_t i;
->> -  grub_uint8_t *readbuf = NULL;
->> +  grub_uint8_t *readbuf = NULL, *subpacket_buf = NULL;
->>    unsigned char *hval;
->>    grub_ssize_t rem = grub_be_to_cpu16 (ctxt->v4.hashed_sub);
->>    grub_uint32_t headlen = grub_cpu_to_be32 (rem + 6);
->> @@ -538,17 +570,29 @@ grub_verify_signature_real (struct
->> grub_pubkey_context *ctxt,
->>
->>    ctxt->hash->write (ctxt->hash_context, &ctxt->v, sizeof (ctxt->v));
->>    ctxt->hash->write (ctxt->hash_context, &ctxt->v4, sizeof (ctxt->v4));
->> -  while (rem)
->> +
->> +  subpacket_buf = grub_malloc (rem);
->> +  if (!subpacket_buf)
->> +    goto fail;
->> +
->> +  r = 0;
->> +  while (r < rem)
->>      {
->> -      r = grub_file_read (ctxt->sig, readbuf,
->> -                         rem < READBUF_SIZE ? rem : READBUF_SIZE);
->> -      if (r < 0)
->> -       goto fail;
->> -      if (r == 0)
->> +      grub_ssize_t rr = grub_file_read (ctxt->sig, subpacket_buf + r, rem
->> - r);
->> +      if (rr < 0)
->> +        goto fail;
->> +      if (rr == 0)
->>         break;
->> -      ctxt->hash->write (ctxt->hash_context, readbuf, r);
->> -      rem -= r;
->> +      r += rr;
->>      }
->> +  if (r != rem)
->> +    goto fail;
->> +  ctxt->hash->write (ctxt->hash_context, subpacket_buf, rem);
->> +
->> +  keyid = grub_subpacket_keyid_search (subpacket_buf, rem);
->> +  grub_free (subpacket_buf);
->> +  subpacket_buf = NULL;
->> +
->>    ctxt->hash->write (ctxt->hash_context, &ctxt->v, sizeof (ctxt->v));
->>    s = 0xff;
->>    ctxt->hash->write (ctxt->hash_context, &s, sizeof (s));
->> @@ -556,37 +600,27 @@ grub_verify_signature_real (struct
->> grub_pubkey_context *ctxt,
->>    r = grub_file_read (ctxt->sig, &unhashed_sub, sizeof (unhashed_sub));
->>    if (r != sizeof (unhashed_sub))
->>      goto fail;
->> -  {
->> -    grub_uint8_t *ptr;
->> -    grub_uint32_t l;
->> -    rem = grub_be_to_cpu16 (unhashed_sub);
->> -    if (rem > READBUF_SIZE)
->> -      goto fail;
->> -    r = grub_file_read (ctxt->sig, readbuf, rem);
->> -    if (r != rem)
->> -      goto fail;
->> -    for (ptr = readbuf; ptr < readbuf + rem; ptr += l)
->> -      {
->> -       if (*ptr < 192)
->> -         l = *ptr++;
->> -       else if (*ptr < 255)
->> -         {
->> -           if (ptr + 1 >= readbuf + rem)
->> -             break;
->> -           l = (((ptr[0] & ~192) << GRUB_CHAR_BIT) | ptr[1]) + 192;
->> -           ptr += 2;
->> -         }
->> -       else
->> -         {
->> -           if (ptr + 5 >= readbuf + rem)
->> -             break;
->> -           l = grub_be_to_cpu32 (grub_get_unaligned32 (ptr + 1));
->> -           ptr += 5;
->> -         }
->> -       if (*ptr == 0x10 && l >= 8)
->> -         keyid = grub_get_unaligned64 (ptr + 1);
->> -      }
->> -  }
->> +
->> +  rem = grub_be_to_cpu16 (unhashed_sub);
->> +  subpacket_buf = grub_malloc (rem);
->> +  if (!subpacket_buf)
->> +    goto fail;
->> +
->> +  r = 0;
->> +  while (r < rem)
->> +    {
->> +     grub_ssize_t rr = grub_file_read (ctxt->sig, subpacket_buf + r, rem
->> - r);
->> +     if (rr < 0)
->> +       goto fail;
->> +     if (rr == 0)
->> +       break;
->> +     r += rr;
->> +    }
->> +  if (r != rem)
->> +    goto fail;
->> +
->> +  if (keyid == 0)
->> +    keyid = grub_subpacket_keyid_search (subpacket_buf, rem);
->>
->>    ctxt->hash->final (ctxt->hash_context);
->>
->> @@ -656,10 +690,13 @@ grub_verify_signature_real (struct
->> grub_pubkey_context *ctxt,
->>      goto fail;
->>
->>    grub_free (readbuf);
->> +  grub_free (subpacket_buf);
->>
->>    return GRUB_ERR_NONE;
->>
->>   fail:
->> +  if (subpacket_buf)
->> +    grub_free (subpacket_buf);
->>    grub_free (readbuf);
->>    if (!grub_errno)
->>      return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad signature"));
->> --
->> 2.20.1
->>
->>
+If pmtimer gives any other bit patterns but is not actually marching
+forward fast enough to use for clock calibration, you will see:
+
+pmtimer delta is 0x0 (1904 iterations)
+tsc delta is implausible: 0x2626aa0
+
+This outcome was tested using grub compiled with GRUB_PMTIMER_IGNORE_BAD_READS
+defined (so as not to trip the bad read test) using qemu+kvm with UEFI
+(OVMF) firmware, and these options: -machine pc-q35-2.10 -cpu Broadwell-noTSX
+
+If pmtimer actually works, you'll see something like:
+
+pmtimer delta is 0xdff
+tsc delta is 0x278756
+
+This outcome was tested using qemu+kvm with UEFI (OVMF) firmware, and
+these options: -machine pc-i440fx-2.4 -cpu Broadwell-noTSX
+
+I've also tested this outcome on a real Intel Xeon E3-1275v3 on an Intel
+Server Board S1200V3RPS using the SDV.RP.B8 "Release" build here:
+https://firmware.intel.com/sites/default/files/UEFIDevKit_S1200RP_vB8.zip
+
+Signed-off-by: Peter Jones <pjones@redhat.com>
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+---
+
+Hello Daniel,
+
+I think that addressed all the issues you pointed out to Peter in
+https://lists.gnu.org/archive/html/grub-devel/2018-02/msg00078.html
+
+Please let me know if I missed anything.
+
+Best regards,
+Javier
+
+Changes in v2:
+- Address issues pointed out by Daniel Kiper on previously posted version.
+
+ grub-core/kern/i386/tsc_pmtimer.c | 112 ++++++++++++++++++++++++------
+ 1 file changed, 92 insertions(+), 20 deletions(-)
+
+diff --git a/grub-core/kern/i386/tsc_pmtimer.c b/grub-core/kern/i386/tsc_pmtimer.c
+index c9c36169978..d9b3765b018 100644
+--- a/grub-core/kern/i386/tsc_pmtimer.c
++++ b/grub-core/kern/i386/tsc_pmtimer.c
+@@ -28,40 +28,104 @@
+ #include <grub/acpi.h>
+ #include <grub/cpu/io.h>
+ 
++/*
++ * Define GRUB_PMTIMER_IGNORE_BAD_READS if you're trying to test a timer that's
++ * present but doesn't keep time well.
++ */
++// #define GRUB_PMTIMER_IGNORE_BAD_READS
++
+ grub_uint64_t
+ grub_pmtimer_wait_count_tsc (grub_port_t pmtimer,
+ 			     grub_uint16_t num_pm_ticks)
+ {
+   grub_uint32_t start;
+-  grub_uint32_t last;
+-  grub_uint32_t cur, end;
++  grub_uint64_t cur, end;
+   grub_uint64_t start_tsc;
+   grub_uint64_t end_tsc;
+-  int num_iter = 0;
++  unsigned int num_iter = 0;
++#ifndef GRUB_PMTIMER_IGNORE_BAD_READS
++  int bad_reads = 0;
++#endif
+ 
+-  start = grub_inl (pmtimer) & 0xffffff;
+-  last = start;
++  /*
++   * Some timers are 24-bit and some are 32-bit, but it doesn't make much
++   * difference to us.  Caring which one we have isn't really worth it since
++   * the low-order digits will give us enough data to calibrate TSC.  So just
++   * mask the top-order byte off.
++   */
++  cur = start = grub_inl (pmtimer) & 0x00ffffffUL;
+   end = start + num_pm_ticks;
+   start_tsc = grub_get_tsc ();
+   while (1)
+     {
+-      cur = grub_inl (pmtimer) & 0xffffff;
+-      if (cur < last)
+-	cur |= 0x1000000;
+-      num_iter++;
++      cur &= 0xffffffffff000000ULL;
++      /*
++       * Only take the low-order 24-bit for the reason explained above.
++       */
++      cur |= grub_inl (pmtimer) & 0x00ffffffUL;
++
++      end_tsc = grub_get_tsc();
++
++#ifndef GRUB_PMTIMER_IGNORE_BAD_READS
++      /*
++       * If we get 10 reads in a row that are obviously dead pins, there's no
++       * reason to do this thousands of times.
++       */
++      if (cur == 0xffffffUL || cur == 0)
++	{
++	  bad_reads++;
++	  grub_dprintf ("pmtimer",
++			"pmtimer: 0x%"PRIxGRUB_UINT64_T" bad_reads: %d\n",
++			cur, bad_reads);
++	  grub_dprintf ("pmtimer", "timer is broken; giving up.\n");
++
++	  if (bad_reads == 10)
++	    return 0;
++	}
++#endif
++
++      if (cur < start)
++	cur += 0x1000000;
++
+       if (cur >= end)
+ 	{
+-	  end_tsc = grub_get_tsc ();
++	  grub_dprintf ("pmtimer", "pmtimer delta is 0x%"PRIxGRUB_UINT64_T"\n",
++			cur - start);
++	  grub_dprintf ("pmtimer", "tsc delta is 0x%"PRIxGRUB_UINT64_T"\n",
++			end_tsc - start_tsc);
+ 	  return end_tsc - start_tsc;
+ 	}
+-      /* Check for broken PM timer.
+-	 50000000 TSCs is between 5 ms (10GHz) and 200 ms (250 MHz)
+-	 if after this time we still don't have 1 ms on pmtimer, then
+-	 pmtimer is broken.
++
++      /*
++       * Check for broken PM timer.  1ms at 10GHz should be 1E+7 TSCs; at
++       * 250MHz it should be 2.5E5.  So if after 4E+7 TSCs on a 10GHz machine,
++       * we should have seen pmtimer show 4ms of change (i.e. cur =~
++       * start+14320); on a 250MHz machine that should be 160ms (start+572800).
++       * If after this a time we still don't have 1ms on pmtimer, then pmtimer
++       * is broken.
++       *
++       * Likewise, if our code is perfectly efficient and introduces no delays
++       * whatsoever, on a 10GHz system we should see a TSC delta of 3580 in
++       * ~3580 iterations.  On a 250MHz machine that should be ~900 iterations.
++       *
++       * With those factors in mind, there are two limits here.  There's a hard
++       * limit here at 8x our desired pm timer delta. This limit was picked as
++       * an arbitrarily large value that's still not a lot of time to humans,
++       * because if we get that far this is either an implausibly fast machine
++       * or the pmtimer is not running.  And there is another limit on a 4 ms TSC
++       * delta on a 10 GHz clock, without seeing cur converge on our target value.
+        */
+-      if ((num_iter & 0xffffff) == 0 && grub_get_tsc () - start_tsc > 5000000) {
+-	return 0;
+-      }
++      if ((++num_iter > (grub_uint32_t)num_pm_ticks << 3UL) ||
++	  end_tsc - start_tsc > 40000000)
++	{
++	  grub_dprintf ("pmtimer",
++			"pmtimer delta is 0x%"PRIxGRUB_UINT64_T" (%u iterations)\n",
++			cur - start, num_iter);
++	  grub_dprintf ("pmtimer",
++			"tsc delta is implausible: 0x%"PRIxGRUB_UINT64_T"\n",
++			end_tsc - start_tsc);
++	  return 0;
++	}
+     }
+ }
+ 
+@@ -74,12 +138,20 @@ grub_tsc_calibrate_from_pmtimer (void)
+ 
+   fadt = grub_acpi_find_fadt ();
+   if (!fadt)
+-    return 0;
++    {
++      grub_dprintf ("pmtimer", "No FADT found; not using pmtimer.\n");
++      return 0;
++    }
+   pmtimer = fadt->pmtimer;
+   if (!pmtimer)
+-    return 0;
++    {
++      grub_dprintf ("pmtimer", "FADT does not specify pmtimer; skipping.\n");
++      return 0;
++    }
+ 
+-  /* It's 3.579545 MHz clock. Wait 1 ms.  */
++  /*
++   * It's 3.579545 MHz clock. Wait 1 ms.
++   */
+   tsc_diff = grub_pmtimer_wait_count_tsc (pmtimer, 3580);
+   if (tsc_diff == 0)
+     return 0;
+-- 
+2.26.2
+
 
