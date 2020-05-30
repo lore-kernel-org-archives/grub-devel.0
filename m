@@ -1,86 +1,86 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jelvI-0005H7-90
-	for mharc-grub-devel@gnu.org; Fri, 29 May 2020 16:48:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40890)
+	id 1jeyXS-0005eK-T4
+	for mharc-grub-devel@gnu.org; Sat, 30 May 2020 06:16:26 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56006)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <luto@amacapital.net>)
- id 1jeiXx-0006WC-6c
- for grub-devel@gnu.org; Fri, 29 May 2020 13:11:53 -0400
-Received: from mail-pl1-x633.google.com ([2607:f8b0:4864:20::633]:45251)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <luto@amacapital.net>)
- id 1jeiXw-00078z-5D
- for grub-devel@gnu.org; Fri, 29 May 2020 13:11:52 -0400
-Received: by mail-pl1-x633.google.com with SMTP id y11so1378114plt.12
- for <grub-devel@gnu.org>; Fri, 29 May 2020 10:11:51 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amacapital-net.20150623.gappssmtp.com; s=20150623;
- h=content-transfer-encoding:from:mime-version:subject:date:message-id
- :references:cc:in-reply-to:to;
- bh=nGp/+75iqlq3uduDZuD3kTDOrfn+KoznVQbzyWd/W0o=;
- b=Iz5G/NbYnESBfEH6EWdVjujs8eFUmFP+RhrFVUnFccpnXv4Fa/BMMly6nTeGCYKQNz
- C8wEVN7Kny21GRz8hF5Q3DYntTnHnUP4Bb6E83XcTorLX6s0lCKByUnCXxHn0Qt87hIL
- a0Z3Hue9PxXFyB8S7an2uFhZkyhX47Ewf9Ct5tsdtdhtUH/nsbizxhYF19tREa6fIVtT
- PpeK7rJJcszGtoMaiZGWrzO1cp53RsPAYS3GNy93jxWxzsXT1QDnoq9MV/++bGm12YKg
- NEwfwlYSkboqITa2pkQa+0WBMg4DtDLrqQhTq2xfBYHBfSCvwkzHMejnXMDnUP6al0IK
- Eq+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:content-transfer-encoding:from:mime-version
- :subject:date:message-id:references:cc:in-reply-to:to;
- bh=nGp/+75iqlq3uduDZuD3kTDOrfn+KoznVQbzyWd/W0o=;
- b=hhE6RsMK+EvPLcyVyXMPZnsRSInu0D5aovTTxU2/e5XORPwP2NgweQvx/hjeS9/18m
- ZunjBc6kIBRRoe/y+P0ybKj+dyKYUlmUJ121/kQd5kXqZ8NgDPd6o5QEW69zbl8xuw/6
- IzKr38Huh7LI+DkETVAFnO14id47ajwP8DokHjc+B0zW5IDTiJ7qN5sOGX2MLAR9jAYb
- Tyb6KPx1lumS3WWUntxr3d7dbZ1/PLGB5qofezvu/USWVuRP2tJ7fzfmuB1TbyJe3g1T
- Uu0Agl4F219ZppbrWIBdlDf3AdT6LucgiTdM70ESck3hetoE4JVxwDDTvMzLGmVE0n6/
- 1ZcA==
-X-Gm-Message-State: AOAM532HFfsLG+fY5bE58uCavf1akPiARTuJZKt/y9ZA3X9GcZJBX7Bd
- nFQrEIVrMAH9cQKV4yERukAjhA==
-X-Google-Smtp-Source: ABdhPJxU7IET/hCFPb/sQTpkd+UhssO24dR0raJ+KxqwUUO0QOtBkWnqsfO01aR/A7zGCXOYcrsdlw==
-X-Received: by 2002:a17:90a:9c6:: with SMTP id
- 64mr10932757pjo.83.1590772309919; 
- Fri, 29 May 2020 10:11:49 -0700 (PDT)
-Received: from ?IPv6:2601:646:c200:1ef2:2dc1:c1e9:9ff7:54d4?
- ([2601:646:c200:1ef2:2dc1:c1e9:9ff7:54d4])
- by smtp.gmail.com with ESMTPSA id n8sm32418pjq.49.2020.05.29.10.11.44
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Fri, 29 May 2020 10:11:48 -0700 (PDT)
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-From: Andy Lutomirski <luto@amacapital.net>
-Mime-Version: 1.0 (1.0)
-Subject: Re: [BOOTLOADER SPECIFICATION RFC] The bootloader log format for
- TrenchBoot and others
-Date: Fri, 29 May 2020 10:11:40 -0700
-Message-Id: <7FE0DF48-C221-460E-99D5-00E42128283C@amacapital.net>
-References: <20200529112735.qln44ds6z7djheof@tomti.i.net-space.pl>
-Cc: grub-devel@gnu.org, linux-kernel@vger.kernel.org,
- trenchboot-devel@googlegroups.com, x86@kernel.org,
- xen-devel@lists.xenproject.org, alec.brown@oracle.com,
- alexander.burmashev@oracle.com, andrew.cooper3@citrix.com,
- ard.biesheuvel@linaro.org, dpsmith@apertussolutions.com,
- eric.snowberg@oracle.com, hpa@zytor.com, javierm@redhat.com,
- kanth.ghatraju@oracle.com, konrad.wilk@oracle.com, krystian.hebel@3mdeb.com,
- leif@nuviainc.com, lukasz.hawrylko@linux.intel.com,
- michal.zygowski@3mdeb.com, mjg59@google.com, mtottenh@akamai.com,
- phcoder@gmail.com, piotr.krol@3mdeb.com, pjones@redhat.com,
- ross.philipson@oracle.com
-In-Reply-To: <20200529112735.qln44ds6z7djheof@tomti.i.net-space.pl>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-X-Mailer: iPhone Mail (17E262)
-Received-SPF: pass client-ip=2607:f8b0:4864:20::633;
- envelope-from=luto@amacapital.net; helo=mail-pl1-x633.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_PASS=-0.001,
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jeyXQ-0005e1-Rv
+ for grub-devel@gnu.org; Sat, 30 May 2020 06:16:24 -0400
+Received: from out5-smtp.messagingengine.com ([66.111.4.29]:40797)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jeyXP-0007Zb-5Z
+ for grub-devel@gnu.org; Sat, 30 May 2020 06:16:24 -0400
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailout.nyi.internal (Postfix) with ESMTP id B63025C006B;
+ Sat, 30 May 2020 06:16:20 -0400 (EDT)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute3.internal (MEProxy); Sat, 30 May 2020 06:16:20 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm1; bh=5ngn76dPPO+G3emCFbYJRHl4oce
+ +U5Y1WWpZ2b/jSuM=; b=Z2LL6MTuaeYVnRrA29C4HLZtJ1MPExtXtKGAG137Vm4
+ Fjyrff7hviY/4C2XSr1IwZDiL1VfSdhvykiSRC6d0NGz9P7nz830LVNbOw+RBNvT
+ AQ5BbbFxhGFyIP7CXwJ9BgEPMYQafuQNR5t6I5AYJxFb9dOUJgna4kSmkWOPjd+J
+ WWHye6s/sXZ0eus20cbd18xSU7dRynjx9Z0Wr6o0xyFsBI6vyNm9wHlVMvdQh2q/
+ nuPY3KXIVtkR7SME1utgb1u0vwiDTTW5jkTS6HVQ22kC37PXg7srzhH47JRnH2jO
+ 3W3UF9uDfG4F3jxNAX0w8w7dAJT4qZZaM3HElR63coQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=5ngn76
+ dPPO+G3emCFbYJRHl4oce+U5Y1WWpZ2b/jSuM=; b=WOKs051G6Y2DF5Ax+3aBYV
+ 2KaG1R5L7z04nyokusZTgAfx+3faGTUGR2XS4aLGTPNnikW3DBkAzbIcAp/RLUCS
+ oVoTurwczDwrEej+CRSvU6oo48Cg3U8+nIk4xOMAq5aJu6X1iRK5YKlwyt1gRhva
+ 77Ekvfgt0d2Ps/ZUEzxGgC6zYbv4/AHzLagx12qcT0bMa9FsEoZ09e/E4dipNNZL
+ vEFhnB5a0KYXn1pDZqRh9CkNsYrDPgSEzaawfQkjrJwOyT9FR0AvXBMJqr3wfPCX
+ UQsCLhZmkH96iThw45KYW+dzzidYVJX5jmxNzPqnb8J8EctpMjwjWcxdZ+b9dvdg
+ ==
+X-ME-Sender: <xms:dDLSXk9PGYD6sOWiKE5VsmSxC4n_A1wNe_EbD7sbQQgg63jBxB9Wsg>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrudeftddgvdehucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
+ hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
+ ucfkphepjeejrdduledurdeghedrudegkeenucevlhhushhtvghrufhiiigvpedtnecurf
+ grrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
+X-ME-Proxy: <xmx:dDLSXsva0S5HhQUkWUJjMPyeVUCcO6_vFcysRAIPO6MN6K7C7V-tZA>
+ <xmx:dDLSXqDicC5gOXP4tpe8c_7Gh2oDSFwfstiVfyA5XZkVipcUDOccPA>
+ <xmx:dDLSXkeqDyJSWvDz2R1lIoBlOfbFi5Yte9-cUxgCbhS46FZwSfrNaw>
+ <xmx:dDLSXva0QE_UPuMyvynWUvRj7YvIbuPHSdkY9LT_WB-gMkivPxtQKQ>
+Received: from vm-mail.pks.im (x4dbf2d94.dyn.telefonica.de [77.191.45.148])
+ by mail.messagingengine.com (Postfix) with ESMTPA id EC10E30618B7;
+ Sat, 30 May 2020 06:16:19 -0400 (EDT)
+Received: from localhost (ncase [10.192.0.11])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 7f8a1b60
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Sat, 30 May 2020 10:16:15 +0000 (UTC)
+Date: Sat, 30 May 2020 12:16:41 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v2 0/2] Improve LUKS2 error reporting
+Message-ID: <20200530101641.GA27438@ncase.pks.im>
+References: <af9432230fb85ee7c3b12b6115f860eaa1b16485.1587032245.git.ps@pks.im>
+ <cover.1587057064.git.ps@pks.im>
+ <20200417135404.ipeldmdctdsoyany@tomti.i.net-space.pl>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="UlVJffcvxoiEqYs2"
+Content-Disposition: inline
+In-Reply-To: <20200417135404.ipeldmdctdsoyany@tomti.i.net-space.pl>
+Received-SPF: pass client-ip=66.111.4.29; envelope-from=ps@pks.im;
+ helo=out5-smtp.messagingengine.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/05/30 06:16:20
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
  URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
-X-Mailman-Approved-At: Fri, 29 May 2020 16:48:11 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -92,29 +92,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 29 May 2020 17:11:53 -0000
+X-List-Received-Date: Sat, 30 May 2020 10:16:25 -0000
 
 
+--UlVJffcvxoiEqYs2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> On May 29, 2020, at 4:30 AM, Daniel Kiper <daniel.kiper@oracle.com> wrote:=
-
+On Fri, Apr 17, 2020 at 03:54:04PM +0200, Daniel Kiper wrote:
+> On Thu, Apr 16, 2020 at 07:15:06PM +0200, Patrick Steinhardt wrote:
+> > Hi,
+> >
+> > this is the second version of my patch that has the aim of improving
+> > error reporting for LUKS2 in case decryption of the disk fails. There's
+> > no functional changes, but I've split up the single patch into two as
+> > proposed by Daniel.
+> >
+> > @Daniel: Note that I've added your Reviewed-by to the second patch, but
+> > not to the first one as it's message is completely new.
 >=20
-> =EF=BB=BFHey,
+> LGTM, Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com> for both...
 >=20
-> Below you can find my rough idea of the bootloader log format which is
-> generic thing but initially will be used for TrenchBoot work. I discussed
-> this proposal with Ross and Daniel S. So, the idea went through initial
-> sanitization. Now I would like to take feedback from other folks too.
-> So, please take a look and complain...
+> Thanks,
+>=20
+> Daniel
 
-> In general we want to pass the messages produced by the bootloader to the O=
-S
-> kernel and finally to the userspace for further processing and analysis. B=
-elow
-> is the description of the structures which will be used for this thing.
+I see you pulled in commit c543d6781 (luks2: Propagate error when
+reading area key fails, 2020-04-16), but didn't pull in the second patch
+to improve error reporting when recovering keys fails. Was this by
+accident or intentionally?
 
-Is the intent for a human to read these, or to get them into the system log f=
-ile, or are they intended to actually change the behavior of the system?
+Patrick
 
-IOW, what is this for?=
+--UlVJffcvxoiEqYs2
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl7SMogACgkQVbJhu7ck
+PpTT3xAAopVyACO1/TYefFtWguTtUaF2P9C0CV+zWYZA+Jpn4aovzn+HdLq2JrGM
+qUnTu1QxFesmqBl+ezM+66YS4ll49Zv99/CKggDp63lp+bCZ9AS1TG4fTadjzqYP
+jbTn9gr4FKPAhgqiYShZV7FOxzappM03b2TOQU06Q50lMxxcb5HOhxBjESeitkiS
+tNNz5eYzLAEiY0UUp8c/Xx33OKHX1i1XR3DT9QWxhh850T/8+1BcktIuuVYBSO1R
+DHqIskmnP+kcwI4OhKgxxvmSzsF56zVfGznM+WwITdcjaY2qv2yhyHPPzNa19IoY
+n5FCwWiyfBf9V+VDv+uMVM5t/c3QswkePEavzYq8ngS2yyaV+5F59cZ1htxFHAOi
+F6QBpXxrMqDsCymzywthH+3kClpVaXCoGNC7Y5I7eP6Y/TAHIGsqLjzXlDwzjlQK
+3/4R2yohePqvxrjqrjJ402fQqgyL4v/W4r9vNh5OkT09aCO0hhiLpWsCXYgv4i1T
+WBw4LpnBxw2CBkqBueWq/JVrSY0YqAHfDjR2c3sHyqbIBr30dUbx/A+M2NBzna8J
+QZcCdtDOYq7ZN1aG1MiOXt8ZlMKeA7LfS3CUbgvwLLsp+2CqJDs7p6DwatxWOgjC
+FVpyfLXcYi+BYVqm38sEWhYhYeFv6oYjZXIBcVba6rYc8ULmo5w=
+=0lGG
+-----END PGP SIGNATURE-----
+
+--UlVJffcvxoiEqYs2--
 
