@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jf0Xc-0004a0-G6
-	for mharc-grub-devel@gnu.org; Sat, 30 May 2020 08:24:44 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44652)
+	id 1jf0Xr-0004io-2B
+	for mharc-grub-devel@gnu.org; Sat, 30 May 2020 08:24:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44666)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jf0Xb-0004YL-3k
- for grub-devel@gnu.org; Sat, 30 May 2020 08:24:43 -0400
-Received: from out1-smtp.messagingengine.com ([66.111.4.25]:43831)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jf0Xg-0004gP-CG
+ for grub-devel@gnu.org; Sat, 30 May 2020 08:24:48 -0400
+Received: from out1-smtp.messagingengine.com ([66.111.4.25]:43295)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jf0Xa-0001Ou-1h
- for grub-devel@gnu.org; Sat, 30 May 2020 08:24:42 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jf0Xf-0001PO-HF
+ for grub-devel@gnu.org; Sat, 30 May 2020 08:24:48 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.nyi.internal (Postfix) with ESMTP id A20B95C0097
- for <grub-devel@gnu.org>; Sat, 30 May 2020 08:24:41 -0400 (EDT)
+ by mailout.nyi.internal (Postfix) with ESMTP id 1CD505C007C
+ for <grub-devel@gnu.org>; Sat, 30 May 2020 08:24:47 -0400 (EDT)
 Received: from mailfrontend1 ([10.202.2.162])
- by compute3.internal (MEProxy); Sat, 30 May 2020 08:24:41 -0400
+ by compute3.internal (MEProxy); Sat, 30 May 2020 08:24:47 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:subject:message-id:references:mime-version:content-type
- :in-reply-to; s=fm1; bh=QC7I6sTYAdW8f7NiA+Ny3Nlsaw37ffUPmD1QNxwp
- 91I=; b=lnhWkJ1be7eNE09saoBySs60q5jaJaPQ1LdTQtpb4+cFh9b666p/ylDF
- YrQwHFdPCFXGdclCatBnn0Lyk2hRkxbUycebK5016iZ59czZK1HPbLFTN0QY9lmm
- xjy0eGNfEltMA88v7LMBNwZaG0dV4rrfPx+kqNtUAj4l2x0s6ykICJXs5drjP8E8
- rdDUArYFkxc8GUFTGmOek8nQzpnLrqOpYpx8jWGMavE+dNT4nHqbuK5jl+hcdQj3
- 1NAjEg3HAAbKczSvAwlJJ9bzGvlaCb5Imumyr39i1UcKipTLgTNYNB9MzM7Ektr6
- 3yt2AjryolhHRzQ5g5EGasOn9zSDQg==
+ :in-reply-to; s=fm1; bh=hWlPxlAZhGz490QzwFupll5eSU9Z3Fi5w2qdLwg0
+ 2Rw=; b=B0UQMeN5zQWvE4tUoQWX3+c+sDx9NANsGpCjOmFvNnS1o0+eNsA8WJLI
+ 21NhcOB8tz6c6Twli17mBIVLJfv7ultssZijZ8pITSEC437g+7wyw/085wSnD7Zv
+ T97OXbhtfs7dRa2LsN0wcjt94zv55DuzS3vRO+L5k2n2GvFe751bjAlaGI1Khi2o
+ hCGoyGTnWrBzTqpnaNpp767PYo6DSRRheTX7TlIct/KhwiQ2h6PAWtOlXjX76qh3
+ TNnxx2plOFm4apTRzMxvjAHDPvArfUW1V4PGbIuohlHxEh+HzlAhk0+cwU+/jouA
+ SQA5ioLHZ5Ra6bfoTgdb4e/KFVOA2w==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=QC7I6s
- TYAdW8f7NiA+Ny3Nlsaw37ffUPmD1QNxwp91I=; b=KjYaWLlfyWm/xorurLcyOj
- f3k9mLZutALNS+wXFIVBtG+976DkNyCwJWfMG/cy7cb5jAKmR7qn0QO3ZtzO+vow
- cKPm4MwNyFxQEjsc/ZphTTlsgZw0Icy2IyNgbdpCUK1nmy5GJfaQRKiSAtP4MtFS
- UThO8xPbXz3U+NjyS/hXeWD53IcEFyQvWK1DDhhcI4j76WbWvHW++PgaHtxA/fVE
- KrckiE9bpUbDHrwO8V1vzN//7SvRufVqxWqCvWSCoimtCo1Ophi0dX7firzgiJaf
- KWuXbJsrOcP3Kbs6cKzsMZwskHPyZMA+hyl/EvTeZXp/QFa7wn4nl2r9pi50SadQ
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=hWlPxl
+ AZhGz490QzwFupll5eSU9Z3Fi5w2qdLwg02Rw=; b=cJjt0HYX0I66A1Uxvj+4+2
+ 7P8uEc8+SyWqPMsKEHeRAcHI7MXZoggtyIYQk586sq/eVP/RXQkfiJv8q9lx/wrn
+ iImSYTzpahdIYPTW0JkjpmlYdpGGqucgnsds6ctgCiMI+M5+GwyRtYbnFaIwNUR6
+ rU6hPTMH3hdy5eWHcs2fCYFehAqB3bsMBLIlyktPMICPeyP1DPj1cvjAJEKmJSfl
+ 7tpb5WVGzKE2i7VY558GDgCoN7K92slFR9INh0ObIs4YmmRnTP63qJ9/A7KnRcXu
+ 8cGYGg5S8MlvuO2AlivRUgSYxwly0z1J4fzeWwzgmyncjIdE+4QmxZlx37Hfjwcw
  ==
-X-ME-Sender: <xms:iVDSXs4a7j3BAfSWJb8Ph8Vk1wnAmUoTbjoj1v8iM1DLJluTjXNNxQ>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrudeftddghedtucetufdoteggodetrfdotf
+X-ME-Sender: <xms:jlDSXsMVtum7jpdcgnje0LMyCQtK9yYzLDnYAAYencr5IfatPBYMYw>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrudeftddgheduucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucenucfjughrpeffhffvuffkfhggtggujgesghdtre
  ertddtvdenucfhrhhomheprfgrthhrihgtkhcuufhtvghinhhhrghrughtuceophhssehp
@@ -43,26 +43,26 @@ X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrudeftddghedtucetufdoteggod
  dvjeektdfhhedvlefgtefgvdettdfhnecukfhppeejjedrudeluddrgeehrddugeeknecu
  vehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkh
  hsrdhimh
-X-ME-Proxy: <xmx:iVDSXt6ZVOwm7_id5oPqCZB0lKba4vaXtEVZvYQMxvhhCpod2VJrgw>
- <xmx:iVDSXrdPS_bOagFG2cH4pqkhFM-2NaYY3G3_rpyZrlWeKeF99SzoHQ>
- <xmx:iVDSXhLHRvtChSgqpTt-oU91phnD6jDnx1EHqKl-2JRzzQxkknMGpA>
- <xmx:iVDSXvaQ15NKsakyZEEkNfDiqRVtJJI9dPVGjWbCLILynphKGYwAow>
+X-ME-Proxy: <xmx:j1DSXi-Szov7w1R8GMw4dePo89YuPBsIJUvTYf_eOe53zhTXVuPvtw>
+ <xmx:j1DSXjTQ_ppoTNNzWKVqUwOOh0f3EpfFCRyAdzNDucurJ74LtXh0GQ>
+ <xmx:j1DSXkvKYDpKZKe62jtk2DVeyeJ1z6vqNuSeEyU3MXA3RwcE0C5TRA>
+ <xmx:j1DSXr_uj3juLuATFiUFU1bYWugXU2r_B30JgNhQIN5jl40wzuzRBg>
 Received: from vm-mail.pks.im (x4dbf2d94.dyn.telefonica.de [77.191.45.148])
- by mail.messagingengine.com (Postfix) with ESMTPA id 490F9328005D
- for <grub-devel@gnu.org>; Sat, 30 May 2020 08:24:41 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id B6398328005E
+ for <grub-devel@gnu.org>; Sat, 30 May 2020 08:24:46 -0400 (EDT)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 97c23f3d
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id f571c327
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO) for <grub-devel@gnu.org>;
- Sat, 30 May 2020 12:24:39 +0000 (UTC)
-Date: Sat, 30 May 2020 14:25:06 +0200
+ Sat, 30 May 2020 12:24:44 +0000 (UTC)
+Date: Sat, 30 May 2020 14:25:11 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
-Subject: [PATCH 1/4] luks: fix out-of-bounds copy of UUID
-Message-ID: <f90a0fa3a4d75f0b091d8853de046fab57148d40.1590840835.git.ps@pks.im>
+Subject: [PATCH 2/4] luks2: strip dashes off of the UUID
+Message-ID: <f61cd836d4264e6f4ecb23472ce3e36a4c798dbc.1590840835.git.ps@pks.im>
 References: <cover.1590840835.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="RnlQjJ0d97Da+TV1"
+ protocol="application/pgp-signature"; boundary="YiEDa0DAkWCtVeE4"
 Content-Disposition: inline
 In-Reply-To: <cover.1590840835.git.ps@pks.im>
 Received-SPF: pass client-ip=66.111.4.25; envelope-from=ps@pks.im;
@@ -89,67 +89,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 30 May 2020 12:24:43 -0000
+X-List-Received-Date: Sat, 30 May 2020 12:24:48 -0000
 
 
---RnlQjJ0d97Da+TV1
+--YiEDa0DAkWCtVeE4
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-When configuring a LUKS disk, we copy over the UUID from the LUKS header
-into the new `grub_cryptodisk_t` structure via `grub_memcpy ()`. As size
-we mistakenly use the size of the `grub_cryptodisk_t` UUID field, which
-is guaranteed to be strictly bigger than the LUKS UUID field we're
-copying. As a result, the copy always goes out-of-bounds and copies some
-garbage from other surrounding fields. During runtime, this isn't
-noticed due to the fact that we always NUL-terminate the UUID and thus
-never hit the trailing garbage.
+The UUID header for LUKS2 uses a format with dashes, same as for
+LUKS(1). But while we strip these dashes for the latter, we don't for
+the former. This isn't wrong per se, but it's definitely inconsistent
+for users as they need to use the dashed format for LUKS2 and the
+non-dashed format for LUKS when e.g. calling `cryptomount -u $UUID`.
 
-Fix the issue by using the size of the local stripped UUID field.
+Fix this inconsistency by stripping dashes off of the LUKS2 UUID.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- grub-core/disk/luks.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ grub-core/disk/luks2.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 410cd6f84..2c730d072 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -125,7 +125,7 @@ configure_ciphers (grub_disk_t disk, const char *check_=
-uuid,
-   newdev->source_disk =3D NULL;
-   newdev->log_sector_size =3D 9;
-   newdev->total_length =3D grub_disk_get_size (disk) - newdev->offset;
--  grub_memcpy (newdev->uuid, uuid, sizeof (newdev->uuid));
-+  grub_memcpy (newdev->uuid, uuid, sizeof (uuid));
-   newdev->modname =3D "luks";
+diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+index e3ff7c83d..c847b4ac4 100644
+--- a/grub-core/disk/luks2.c
++++ b/grub-core/disk/luks2.c
+@@ -346,6 +346,8 @@ luks2_scan (grub_disk_t disk, const char *check_uuid, i=
+nt check_boot)
+ {
+   grub_cryptodisk_t cryptodisk;
+   grub_luks2_header_t header;
++  char uuid[sizeof (header.uuid) + 1];
++  grub_size_t i, j;
 =20
-   /* Configure the hash used for the AF splitter and HMAC.  */
+   if (check_boot)
+     return NULL;
+@@ -356,16 +358,21 @@ luks2_scan (grub_disk_t disk, const char *check_uuid,=
+ int check_boot)
+       return NULL;
+     }
+=20
+-  if (check_uuid && grub_strcasecmp (check_uuid, header.uuid) !=3D 0)
++  for (i =3D 0, j =3D 0; i < sizeof (header.uuid); i++)
++    if (header.uuid[i] !=3D '-')
++      uuid[j++] =3D header.uuid[i];
++  uuid[j] =3D '\0';
++
++  if (check_uuid && grub_strcasecmp (check_uuid, uuid) !=3D 0)
+     return NULL;
+=20
+   cryptodisk =3D grub_zalloc (sizeof (*cryptodisk));
+   if (!cryptodisk)
+     return NULL;
+=20
+-  COMPILE_TIME_ASSERT (sizeof (cryptodisk->uuid) >=3D sizeof (header.uuid)=
+);
++  COMPILE_TIME_ASSERT (sizeof (cryptodisk->uuid) >=3D sizeof (uuid));
++  grub_memcpy (cryptodisk->uuid, uuid, sizeof (uuid));
+=20
+-  grub_memcpy (cryptodisk->uuid, header.uuid, sizeof (header.uuid));
+   cryptodisk->modname =3D "luks2";
+   return cryptodisk;
+ }
 --=20
 2.26.2
 
 
---RnlQjJ0d97Da+TV1
+--YiEDa0DAkWCtVeE4
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl7SUKEACgkQVbJhu7ck
-PpSCMg/+KA3xjiBHqFoYNYhHDVeP1dugNfQbK2i8zrJx/q77EIbVBI2vlwKsYoBP
-97PfH7gYWbyqSwbA7q4034MbuJKh5dR+hqipp9vA1fOOC2wNBiBWEumVpvHAfzrB
-VKFfd0KvxgDv7BTiZ7jCeuT6/bsZkjKImTrllXB4kDOtAPBS8NKYypHsGBt/EfwT
-/woqOvyblg8UquJcBQJxTZxFmAvKxyTANEavJlnPqkR/sKd3Vfp68I1YK04hGHqV
-9d7+Ft9sIhSHVUZ2rHQ2IOPKjwfMhWS6+uqlTodx0Uk0O0TzbUbcHJssNKCy5uUv
-mhJFPII4UAKVAXfq0+ffXMOJPnpi4zj28arzSnswKsmFOZakI/82vouTH2WkL/wL
-gV5mH6Kx1JEWFd+IuEH6AOssJrqM69R/y5T4q07tLsgx87fm5Qmxs0q2ROb08mdO
-nmp3etGDUDJ9dpfN6jQXKXX73jj5FCG5UKWjlALQ9HNi4Oo4a0A0P3To3oXcXq1N
-b2xPqCg02PV7bS0SYhbo4zZ998LNCMoyvzzR3RJtOOQDWWEtqn3ZGp26/o3qONJv
-FX2q11S4ACEBhsyIbiUHbMUPt38G+xIHvDCm3MRkoDoaHEUOBo6zyEVydI91ra6I
-lYVT87mTYr7PgAjkDfrZrpXHgXa2QBCesUfrHbyYfk3qZ6NdR/Y=
-=0XHH
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl7SUKYACgkQVbJhu7ck
+PpQxWA/7B7b2gDvqPYj359Y+QMz+B2EFx73dqw3Hq8BWE3NQsNjzL4OiAuI0hGfH
+v7ZNjawwQJ7PXY5bKz1bBPoB4JpKSDBuC34vXSyu9wKd3+gIBwqDhIVQqGCNixYq
+9z//IbBxYkq8zU8B+CSBvT4EUWRBZEbbRwOpdDXcKcpnuOKm4M4/nn/KJ28xIOP4
+QgdkbwdHMXlZdpAUPZ/Quy5+Due0v2+cK7CH2Wa4jviAWx/c6UUeZWZ+aCiPjaiN
+S2idRndJxB+/OGngQIrm8huQZ7/Wtxg4L5YFnFPBCPgYsD5vQRHl14hrhg446Iac
+d/ZA6StOluQLPZo0pgLjJBfRrF6kDk23XOkWnx+a46RTqGLKnYRPvfJc2IY6/Oip
+TPlRxwZWDA/YUHBo62pJ6WbiaqNBbq5qBakwSLm2Qd7/A72/0pd25q9iVozVX9Zr
+bIQv0E/J0nCcjcJjSyWG0C79oEPZY6W5AMLQJbiHv0DuGxia/8BTIAyKumGOsJUe
+JqmKlsvZJ2TBta4LeQUah3VQzZRfq1zvBtKlUh+5WdGjbMAanKS9Kf8BP7HTlVjx
+9PM6gBy+sZtET0m/qq7vCQHwJhW74szBWMbWbJj/iIDzDrymTn6cihjJil08sCKy
+NYuPpB8K6XnjsOkOEZZfkUcWGuiN2Qyu13GsR20LRLQ+Bci8+Qk=
+=pVbd
 -----END PGP SIGNATURE-----
 
---RnlQjJ0d97Da+TV1--
+--YiEDa0DAkWCtVeE4--
 
