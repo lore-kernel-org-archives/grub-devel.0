@@ -1,126 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jfooO-0002Yz-Dl
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 14:05:24 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36990)
+	id 1jfp8p-00009i-6v
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 14:26:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39944)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ross.philipson@oracle.com>)
- id 1jfooN-0002Yq-7U
- for grub-devel@gnu.org; Mon, 01 Jun 2020 14:05:23 -0400
-Received: from aserp2120.oracle.com ([141.146.126.78]:44586)
+ (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
+ id 1jfp8n-000053-SF
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 14:26:29 -0400
+Received: from mailout01.mx.bawue.net ([193.7.176.62]:45303)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ross.philipson@oracle.com>)
- id 1jfooL-00013W-KV
- for grub-devel@gnu.org; Mon, 01 Jun 2020 14:05:22 -0400
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
- by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 051I2uwT109010;
- Mon, 1 Jun 2020 18:05:06 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=subject : to : cc :
- references : from : message-id : date : mime-version : in-reply-to :
- content-type : content-transfer-encoding; s=corp-2020-01-29;
- bh=oXuXgSbylTNkBB9TLIpKF4Z5sJfn3YpH5Bn3XIrCw4k=;
- b=J77mYik0FHXBLepXsAIKycT6y/3UOFDIr5tQbmKJj8CW8wYC9i9GlYI8UFoiT+44+vBU
- Atv66vyJ+d422F/xHv+3HVU5vyxkXqbvgYNoq6StjHzs8bhQbA0sRs/wL2HYBaSuwUhW
- uPtJ2r9Lsu0IuZ9d9oW6wfN77pL9b4pxK9Ih3ZOFBHeCslzq2UVFvaXxiBYz6Eu3Dz2f
- bGa9FW47q6JHagwb2suNO87bLXK/39lhUy9rXXgrXNwgT6T241SCb0n0D5qJlPVZ5wmU
- 1R+tJXJOvRc3i+mCLr5veoAnTKIeb48imVr0iL3EAJg4JHJVJMs+zcKb+BNMC1OhR4LB 6g== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by aserp2120.oracle.com with ESMTP id 31bfem02b2-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
- Mon, 01 Jun 2020 18:05:06 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 051HrrUM135279;
- Mon, 1 Jun 2020 18:03:06 GMT
-Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
- by aserp3020.oracle.com with ESMTP id 31c25kc588-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 01 Jun 2020 18:03:06 +0000
-Received: from abhmp0013.oracle.com (abhmp0013.oracle.com [141.146.116.19])
- by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 051I33aL012865;
- Mon, 1 Jun 2020 18:03:03 GMT
-Received: from [10.39.241.107] (/10.39.241.107)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Mon, 01 Jun 2020 11:03:03 -0700
-Subject: Re: [GRUB PATCH RFC 00/18] i386: Intel TXT secure launcher
-To: "Daniel P. Smith" <dpsmith@apertussolutions.com>,
- Andy Lutomirski <luto@kernel.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- Lukasz Hawrylko <lukasz.hawrylko@linux.intel.com>, grub-devel@gnu.org,
- LKML <linux-kernel@vger.kernel.org>, trenchboot-devel@googlegroups.com,
- X86 ML <x86@kernel.org>, alexander.burmashev@oracle.com,
- Andrew Cooper <andrew.cooper3@citrix.com>,
- Ard Biesheuvel <ard.biesheuvel@linaro.org>, eric.snowberg@oracle.com,
- javierm@redhat.com, kanth.ghatraju@oracle.com,
- Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>,
- krystian.hebel@3mdeb.com, michal.zygowski@3mdeb.com,
- Matthew Garrett <mjg59@google.com>, phcoder@gmail.com,
- piotr.krol@3mdeb.com, Peter Jones <pjones@redhat.com>
-References: <20200504232132.23570-1-daniel.kiper@oracle.com>
- <2dad6366d2fceb0a9e36f284a8ed5a8ed86d8756.camel@linux.intel.com>
- <20200507110634.2yvzirauq5md7d2q@tomti.i.net-space.pl>
- <d1b55f25-e54c-b259-8836-d834a572de3b@apertussolutions.com>
- <CALCETrVPK=m3F84NtiU59SLyDrBNxi1ONyhH1GuOhx4aGU=_fQ@mail.gmail.com>
- <8c82e8e4-d6bb-7cba-dd32-378dd1c30f3e@apertussolutions.com>
-From: Ross Philipson <ross.philipson@oracle.com>
-Autocrypt: addr=ross.philipson@oracle.com; keydata=
- mQENBFtHZ04BCADHhtvMImplKfIEOytU7ZH4haZ9eFAqZpGeIpG9D+pzTCuReM2/49bvgNoI
- e1xuiQFO+UEJ8FjedFjDdqY7fSw3xVdX9gLwD1Rmw0Dadc1w6sGbcoOQLHcglesu+BmcKBtU
- tWQZkzCpEShN4etgZThk8469YnAvO08vNZsrizgrpD90T7mEYiNXxIkX87sPGbnBrL1X7RvZ
- TaRXfE8174W+XVwGEpSiO/GjRgLW8+DFZB5MgXpCR993+U1YT9Lz97/MRzr4hqcOYry6LBYi
- s8dOly4oP7gK15oW8Xap9+ur0Jd8Vy8o99Axq+7yunF+2KE2SwP3/w8H3VDpx7EeDhWDABEB
- AAG0KlJvc3MgUGhpbGlwc29uIDxyb3NzLnBoaWxpcHNvbkBvcmFjbGUuY29tPokBVAQTAQgA
- PgIbAwULCQgHAgYVCgkICwIEFgIDAQIeAQIXgBYhBFsN7r6v0OZTCaJ1wdpHdTZHiMYcBQJb
- R2eBBQkJZgGzAAoJENpHdTZHiMYcPYcH/Rlp3/F3P4/2i/W0F4yQDVD6rAkejCws4KlbgC5D
- Slkdvk6j8jOW/HNeIY3n+a3mW0iyyhZlipgYAqkK1loDiDxJjc2eUaHxiYWNLQ4CwIj2EC27
- AWCp6hgwHNWmZrdeNbM/Z6LTFQILx5xzgX+86KNqzFV7gOcAaS2qBVz1D83dgrFZaGaao918
- nvfe+SnImo0GaEf8nVDKgsD2zfzMBkk4q/E0mrEADFXwBHSvNCnVyrCN6Ve0dHWgI7SszUDt
- 7v01zbGPR5mRfGuyC9gykd2SDCw5/Q27RMWfaPFL/dtiZBljUzb2yW5jicZAz7zNdDcBSUGR
- r//wxtG4k/dBrMW5AQ0EW0dnTwEIAPelEnLDnfJnHdFR+1Thrvv3Udt/1cjqQfHqH4F8zef/
- MsIcPV1skL7qPUYD+CrbasvmqhlPxtJAtN68inPa70fA2g0PtNmLUH1NBb2e6EjOoVZg9ais
- BWfdYUITZouOXs2zCTFsoNWjTJANnXxexbTf1ZEqfzlVtQK+xAnXl3kiL4Y47VMbgDkGedhw
- 3ZMWQ2zMMZqYJkPYhtlTXtedhV91DL1347ULwHsvkUJDZ0gL+WU6tYhsCOOiD61x58PfUiFb
- /WkZEPxb96dSSSWrTlLlBWSSD24RnhfbJjfsXeSu9s4XldmGTDkj7jclMVU1xV0BUfqEwhVn
- xR8FlC+dZvkAEQEAAYkBPAQYAQgAJgIbDBYhBFsN7r6v0OZTCaJ1wdpHdTZHiMYcBQJbR2eB
- BQkJZgGyAAoJENpHdTZHiMYcDIAIAIRJrKjIStRvLsOOCX92s9XJPUjrC/xmtVsqVviyFWIC
- QRPQzDE+bDSvRazudBHmcPW+BOOB5B+p7zKZzOGoZV2peG8oA/Y8oCxOYBtpbBaZ5KJexm/g
- BbnJUwb3uhmKtDShHGUCmtq8MZBJBr6Q6xHprOU8Qnzs9Jea8NVwaz9O226Rrg4XVv/sK1Lh
- ++xZfhi7YqKWdx5vdfdnX1xWe8ma0eXLeCDh3V6Ys+Habw1jEbMuafrcVzAbp1rMt2Lju1ls
- BNAoxeViK7QXWfwGTmGJP++jHmo99gMqEtiohf+37N0oS6uYu6kaE7PxsEcOjWKJxW/DdgwO
- eFq+D6xuiKk=
-Message-ID: <7a19dccd-2a07-f852-e49e-e95f087635a0@oracle.com>
-Date: Mon, 1 Jun 2020 14:03:01 -0400
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.8.0
+ (Exim 4.90_1) (envelope-from <hun@n-dimensional.de>)
+ id 1jfp8j-00046e-Gy
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 14:26:28 -0400
+Received: from n-dimensional.de (p5b17584c.dip0.t-ipconnect.de [91.23.88.76])
+ (Authenticated sender: pdim@bawue.de)
+ by smtp.bawue.net (Postfix) with ESMTPSA id 6B0A320623;
+ Mon,  1 Jun 2020 20:25:37 +0200 (CEST)
+Date: Mon, 1 Jun 2020 20:25:29 +0200
+From: Hans Ulrich Niedermann <hun@n-dimensional.de>
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ linux-kernel@vger.kernel.org, trenchboot-devel@googlegroups.com,
+ x86@kernel.org, xen-devel@lists.xenproject.org, alec.brown@oracle.com,
+ alexander.burmashev@oracle.com, andrew.cooper3@citrix.com,
+ ard.biesheuvel@linaro.org, dpsmith@apertussolutions.com,
+ eric.snowberg@oracle.com, hpa@zytor.com, javierm@redhat.com,
+ kanth.ghatraju@oracle.com, konrad.wilk@oracle.com,
+ krystian.hebel@3mdeb.com, leif@nuviainc.com,
+ lukasz.hawrylko@linux.intel.com, michal.zygowski@3mdeb.com,
+ mjg59@google.com, mtottenh@akamai.com, phcoder@gmail.com,
+ piotr.krol@3mdeb.com, pjones@redhat.com, ross.philipson@oracle.com
+Subject: Re: [BOOTLOADER SPECIFICATION RFC] The bootloader log format for
+ TrenchBoot and others
+Message-ID: <20200601202529.6936930b@n-dimensional.de>
+In-Reply-To: <20200529112735.qln44ds6z7djheof@tomti.i.net-space.pl>
+References: <20200529112735.qln44ds6z7djheof@tomti.i.net-space.pl>
+X-Mailer: Claws Mail 3.17.5 (GTK+ 2.24.32; x86_64-redhat-linux-gnu)
 MIME-Version: 1.0
-In-Reply-To: <8c82e8e4-d6bb-7cba-dd32-378dd1c30f3e@apertussolutions.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9639
- signatures=668686
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- suspectscore=0 spamscore=0
- malwarescore=0 bulkscore=0 mlxscore=0 phishscore=0 mlxlogscore=999
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2004280000
- definitions=main-2006010134
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9639
- signatures=668686
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 malwarescore=0
- suspectscore=0
- mlxlogscore=999 priorityscore=1501 bulkscore=0 phishscore=0 clxscore=1011
- impostorscore=0 adultscore=0 spamscore=0 mlxscore=0 lowpriorityscore=0
- cotscore=-2147483648 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2004280000 definitions=main-2006010135
-Received-SPF: pass client-ip=141.146.126.78;
- envelope-from=ross.philipson@oracle.com; helo=aserp2120.oracle.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/01 14:05:20
-X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
-X-Spam_score_int: -43
-X-Spam_score: -4.4
-X-Spam_bar: ----
-X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanner: SAV Dynamic Interface 2.6.0, Engine: 3.77.1, SAV: 5.75
+ (9763E680) on relay01.mx.bawue.net using milter-sssp 0.1.0
+X-Virus-Scan: Found to be clean.
+Received-SPF: pass client-ip=193.7.176.62; envelope-from=hun@n-dimensional.de;
+ helo=mailout01.mx.bawue.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/01 14:25:48
+X-ACL-Warn: Detected OS   = Linux 3.11 and newer
+X-Spam_score_int: -25
+X-Spam_score: -2.6
+X-Spam_bar: --
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_LOW=-0.7,
  SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -134,139 +62,219 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2020 18:05:23 -0000
+X-List-Received-Date: Mon, 01 Jun 2020 18:26:30 -0000
 
-On 6/1/20 1:56 PM, Daniel P. Smith wrote:
-> On 6/1/20 12:51 PM, Andy Lutomirski wrote:
->> On Mon, Jun 1, 2020 at 8:33 AM Daniel P. Smith
->> <dpsmith@apertussolutions.com> wrote:
->>>
->>> On 5/7/20 7:06 AM, Daniel Kiper wrote:
->>>> Hi Łukasz,
->>>>
->>>> On Tue, May 05, 2020 at 04:38:02PM +0200, Lukasz Hawrylko wrote:
->>>>> On Tue, 2020-05-05 at 01:21 +0200, Daniel Kiper wrote:
->>>
->>> ...
->>>
->>>>> In OS-MLE table there is a buffer for TPM event log, however I see that
->>>>> you are not using it, but instead allocate space somewhere in the
->>>>
->>>> I think that this part requires more discussion. In my opinion we should
->>>> have this region dynamically allocated because it gives us more flexibility.
->>>> Of course there is a question about the size of this buffer too. I am
->>>> not sure about that because I have not checked yet how many log entries
->>>> are created by the SINIT ACM. Though probably it should not be large...
->>>>
->>>>> memory. I am just wondering if, from security perspective, it will be
->>>>> better to use memory from TXT heap for event log, like we do in TBOOT.
->>>>
->>>> Appendix F, TPM Event Log, has following sentence: There are no
->>>> requirements for event log to be in DMA protected memory – SINIT will
->>>> not enforce it.
->>>>
->>>> I was thinking about it and it seems to me that the TPM event log does
->>>> not require any special protections. Any changes in it can be quickly
->>>> detected by comparing hashes with the TPM PCRs. Does not it?
->>>>
->>>
->>> I think it would be beneficial to consider the following in deciding
->>> where the log is placed. There are two areas of attack/manipulation that
->>> need to be considered. The first area is the log contents itself, which
->>> as Daniel has pointed out, the log contents do not really need to be
->>> protected from tampering as that would/should be detected during
->>> verification by the attestor. The second area that we need to consider
->>> is the log descriptors themselves. If these are in an area that can be
->>> manipulated, it is an opportunity for an attacker to attempt to
->>> influence the ACM's execution. For a little perspective, the ACM
->>> executes from CRAM to take the most possible precaution to ensure that
->>> it cannot be tampered with during execution. This is very important
->>> since it runs a CPU mode (ACM Mode) that I would consider to be higher
->>> (or lower depending on how you view it) than SMM. As a result, the txt
->>> heap is also included in what is mapped into CRAM. If the event log is
->>> place in the heap, this ensures that the ACM is not using memory outside
->>> of CRAM during execution. Now as Daniel has pointed out, the down side
->>> to this is that it greatly restricts the log size and can only be
->>> managed by a combination of limiting the number of events and
->>> restricting what content is carried in the event data field.
->>
->> Can you clarify what the actual flow of control is?  If I had to guess, it's:
->>
->> GRUB (or other bootloader) writes log.
->>
->> GRUB transfers control to the ACM.  At this point, GRUB is done
->> running and GRUB code will not run again.
->>
->> ACM validates system configuration and updates TPM state using magic
->> privileged TPM access.
->>
->> ACM transfers control to the shiny new Linux secure launch entry point
->>
->> Maybe this is right, and maybe this is wrong.  But I have some
->> questions about this whole setup.  Is the ACM code going to inspect
->> this log at all?  If so, why?  Who supplies the ACM code?  If the ACM
->> can be attacked by putting its inputs (e.g. this log) in the wrong
->> place in memory, why should this be considered anything other than a
->> bug in the ACM?
-> 
-> There is a lot behind that, so to get a complete detail of the event
-> sequence I would recommend looking at Section Vol. 2D 6.2.3 (pg Vol. 2D
-> 6-5/ pdf pg 2531), 6.3 GETSEC[ENTERACCS](pg 6-10 Vol. 2D/pdf pg 2546),
-> and 6.3 GETSEC[SENTER](pg Vol. 2D 6-21/pdf pg 2557) in the Intel SDM[1].
-> Section 6.2.3 gives a slightly detailed overview. Section
-> GETSEC[ENTERACCS] details the requirements/procedures for entering AC
-> execution mode and ACRAM (Authenticated CRAM) and section GETSEC[SENTER]
-> will detail requirements/procedures for SENTER.
-> 
-> To answer you additional questions I would say if you look at all the
-> work that goes into protecting the ACM execution, why would you want to
-> then turn around and have it use memory outside of the protected region.
-> On the other hand, you are right, if the Developer's Guide says it
-> doesn't need to be protected and someone somehow finds a way to cause a
-> failure in the ACM through the use of a log outside of CRAM, then
-> rightfully that is a bug in the ACM. This is why I asked about making it
-> configurable, paranoid people could set the configuration to use the
-> heap and all others could just use an external location.
+On Fri, 29 May 2020 13:27:35 +0200
+Daniel Kiper <daniel.kiper@oracle.com> wrote:
 
-After thinking about it, it should be easy to make it configurable since
-as stated it is up the the pre-launch code to decide where the buffer
-is. To do this, the static buffer will be removed from the OS-MLE
-structure. In its place there will be two fields:
-
-u64 evt_log_base;
-u64 evt_log_size;
-
-If the entity setting up the buffer wants to place the log in the TXT
-heap, it simply allocates memory after the OS-MLE fixed structure and
-points evt_log_base there. If a buffer outside of the heap is wanted,
-just point evt_log_base there. If the MLE wants to determine if the log
-is in the TXT heap, it just has to compare evt_log_base to the TXT heap
-extents.
-
-Thanks
-Ross
-
+> Below you can find my rough idea of the bootloader log format which is
+> generic thing but initially will be used for TrenchBoot work. I
+> discussed this proposal with Ross and Daniel S. So, the idea went
+> through initial sanitization. Now I would like to take feedback from
+> other folks too. So, please take a look and complain...
 > 
->> If GRUB is indeed done by the time anyone consumes the log, why does
->> GRUB care where the log ends up?
+> In general we want to pass the messages produced by the bootloader to
+> the OS kernel and finally to the userspace for further processing and
+> analysis. Below is the description of the structures which will be
+> used for this thing.
+
+This should mention that this about having one contiguous block of
+memory which contains a struct bootloader_log.
+
+>   struct bootloader_log_msgs
+
+Why the plural with the trailing letter s in the struct name? This looks
+like a single message to me, and should thus be signular without a
+trailing letter s.
+
+>   {
+>     grub_uint32_t level;
+>     grub_uint32_t facility;
+>     char type[];
+>     char msg[];
+>   }
+
+How would this work? How could a compiler know where msg starts? gcc
+just reports "error: flexible array member not at end of struct" here
+as there is no way of knowing.
+
+Where are the sizes of type[] and msg[] defined?
+
+Only implicitly by just having two NUL terminated strings right after
+each other? That would mean you need to change the struct to
+
+    struct bootloader_log_msg
+    {
+      grub_uint32_t level;
+      grub_uint32_t facility;
+      char strings[];
+    }
+
+and have anyone parsing this structure walk through all characters in
+strings[] looking for NULs to eventually find out where the msg string
+actually starts. This looks at least a bit ugly to me, unless you
+absolutely need to save the last bit of code and data memory in the
+bootloader.
+
+To help find where the msg actually starts without needing to look for
+a NUL character, you could add a struct member showing where the msg
+string actually starts within strings[]:
+
+    struct bootloader_log_msg
+    {
+      grub_uint32_t level;
+      grub_uint32_t facility;
+      grub_uint32_t msg_start;
+      char strings[];
+    }
+
+This msg_start value could be defined as an character offset into
+strings[]. Then accessing msg->strings or &msg->strings[0] would access
+the type string, and &msg->strings[msg_ofs] would access the message:
+
+    struct bootloader_log_msg *msg = ...;
+    printf("msg type: %s\n", &msg->strings[0]);
+    printf("msg:      %s\n", &msg->strings[msg->msg_start]);
+
+For quick parsing of the messages, having a "grub_uint32_t size"
+struct member to quickly skip the current struct bootloader_log_msg
+completely and jump directly to the next struct would be helpful,
+regardless of how the strings are actually stored:
+
+    struct bootloader_log_msg
+    {
+      grub_uint32_t level;
+      grub_uint32_t facility;
+      grub_uint32_t size;
+      [ ... string storage ... ]
+    }
+
+>   struct bootloader_log
+>   {
+>     grub_uint32_t version;
+>     grub_uint32_t producer;
+>     grub_uint32_t size;
+>     grub_uint32_t next_off;
+>     bootloader_log_msgs msgs[];
+>   }
 > 
-> This is because the log buffer allocation was made the responsibility of
-> the pre-launch environment, in this case GRUB, and is communicated to
-> the ACM via the os_to_mle structure.
+> The members of struct bootloader_log:
+>   - version: the bootloader log format version number, 1 for now,
+>   - producer: the producer/bootloader type; we can steal some values
+> from linux/Documentation/x86/boot.rst:type_of_loader,
+
+>   - size: total size of the log buffer including the bootloader_log
+> struct,
+
+"size in bytes"?
+
+>   - next_off: offset in bytes, from start of the bootloader_log
+> struct, of the next byte after the last log message in the msgs[];
+>     i.e. the offset of the next available log message slot,
+
+It appears to me that next_off is only interesting for code which
+appends log messages to that structure. For reading such a struct,
+next_off is useless and could thus be a private variable inside that
+bootloader which is not passed on to a next stage bootloader or an OS
+kernel.
+
+So specifying next_off as something other than a "reserved" uint32_t is
+for when you have a chain of bootloaders which all append messages to
+that buffer, and you want to avoid all the bootloaders having to parse
+the messages from the previous bootloader's messages in order to find
+out where to append messages. If that is the intention, this procedure
+should at least be mentioned somewhere.
+
+I am also missing any mention of memory alignment. With the number of
+CPUs in the field which cannot directly read misaligned words
+increasing, specifying a 4 byte or 8 byte alignment for these
+structures could significantly reduce the code complexity for such
+CPUs at the cost of a few bytes of memory.
+
+And while on the topic of memory layout: With all these uint32_t
+values, is this only for a 32bit protocol, or will this remain 32bit
+even for otherwise 64bit code, or what is the plan here?
+
+>   - msgs: the array of log messages.
 > 
->> And finally, the log presumably has nonzero size, and it would be nice
->> not to pin some physical memory forever for the log.  Could the kernel
->> copy it into tmpfs during boot so it's at least swappable and then
->> allow userspace to delete it when userspace is done with it?
->>
+> The members of struct bootloader_log_msgs:
+>   - level: similar to syslog meaning; can be used to differentiate
+>     normal messages from debug messages; exact interpretation depends
+>     on the current producer/bootloader type specified in the
+>     bootloader_log.producer,
+>   - facility: similar to syslog meaning; can be used to differentiate
+>     the sources of the messages, e.g. message produced by networking
+>     module; exact interpretation depends on the current
+> producer/bootloader type specified in the bootloader_log.producer,
+
+>   - type: similar to the facility member but NUL terminated string
+> instead of integer; this will be used by GRUB for messages printed
+> using grub_dprintf(),
+
+Just to get an idea of what type[] is supposed to be for: What part of
+grub_dprintf() is supposed to end up in the type[] string? "file:line"?
+
+>   - msg: the bootloader log message, NUL terminated string.
 > 
-> Actually yes we will want to do that because when we move to enabling
-> relaunching, an implementation may want to preserve the log from the
-> last launch before triggering the new launch which will result in a
-> reset of the DRTM PCRs and an overwriting the log.
+> Note: The bootloaders are free to use/ignore any given set of level,
+>       facility and/or type members. Though the usage of these members
+>       has to be clearly defined. Ignored integer members should be set
+>       to 0. Ignored type member should contain an empty NUL terminated
+>       string. msg member is mandatory but can be an empty NUL
+> terminated string.
+
+Is there any idea of what is supposed to happen when too many messages
+are being generated to fit into the memory area allocated for the log
+messages?
+
+One could copy the data into a bigger memory area and continue
+appending messages, or just stop appending messages, or copy all the
+messages towards the beginning of msgs[] by a few messages such that a
+few older messages are being lost by being overwritten and new space
+for appending messages is created.
+
+In any case, the consumer of the log messages may be interested in
+knowing when some messages have been lost.
+
+> Taking into account [1] and [2] I want to make this functionality
+> generic as much as possible. So, this bootloader log can be used with
+> any bootloader and OS kernel. However, initially the functionality
+> will be implemented for the Linux kernel and its boot protocol.
+> 
+> In case of Linux kernel the pointer to the bootloader_log struct
+> should be passed from the bootloader to the kernel through the
+> boot_params and the bootloader_log struct contents should be exposed
+> via sysfs. E.g. somewhere at /sys/kernel/debug or /sys/kernel/tracing
+> or maybe we should create new /sys/bootloader/log node.
+> 
+> If everybody is OK with this rough proposal then I will start working
+> on making it a part of Multiboot2 specification (the text above is
+> just raw description of the idea; it is not final text which land
+> into the spec). If you see better place for this thing just drop me a
+> line.
+
+Starting purely from a Grub and Multiboot 2 point of view, this
+Bootloader Log Message spec would fit into a @subsection of the "Boot
+Information" @section, even if that @subsection would be a large one.
+
+Eventually, the Linux docs, the Grub docs, the Multiboot2 docs, BSD
+kernel docs etc all need to reference the Bootloader Log Message spec
+(Is "BLM spec" already taken? Or "Bootloader Log Message Block" aka
+"BLMB"?).
+
+If the Bootloader Log Message spec does not need to describe for each
+and every bit how it is supposed to work with Grub, Linux, BSD, etc,
+keeping the Bootloader Log Message inside Multiboot2 would be OK.
+
+Otherwise, I would consider the Bootloader Log Message spec not being
+its own separate spec being a bit weird.
+
+> Daniel
 > 
 > [1]
-> https://urldefense.com/v3/__https://software.intel.com/sites/default/files/managed/39/c5/325462-sdm-vol-1-2abcd-3abcd.pdf__;!!GqivPVa7Brio!MqL6_Gyu6fCO2MyxrvWmvfkCBRXYv1rKJnUrqvQoMNSwQTA9Db9H9BqDI96S13A4HUA$ 
-> 
+> https://lists.gnu.org/archive/html/grub-devel/2019-10/msg00107.html
+> [2]
+> https://lists.gnu.org/archive/html/grub-devel/2019-11/msg00079.html
 
+Uli
 
