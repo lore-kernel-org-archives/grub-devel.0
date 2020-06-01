@@ -1,64 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jfi5k-0002tS-8x
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 06:54:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40052)
+	id 1jfkNo-0003E5-AG
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 09:21:40 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56734)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <roger.pau@citrix.com>)
- id 1jfi5i-0002t7-SN
- for grub-devel@gnu.org; Mon, 01 Jun 2020 06:54:50 -0400
-Received: from esa6.hc3370-68.iphmx.com ([216.71.155.175]:13252)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <roger.pau@citrix.com>)
- id 1jfi5h-0007KU-NI
- for grub-devel@gnu.org; Mon, 01 Jun 2020 06:54:50 -0400
-Authentication-Results: esa6.hc3370-68.iphmx.com;
- dkim=none (message not signed) header.i=none
-IronPort-SDR: dE4OJlvFGeDUUtAzk3Pi5zV28ZQIW5UOP7UQrOT5lcQFU2YWh+Xc0k4Dbio1M5jzIQRGIdcbgX
- T0UA6G1hW8qVM0IXQuYrEA++MNqKuY+BQHzK8tdGNAXiBGrCA+PzIKy+tFZB/X5eMboLe8OBRi
- W/yT9uFgzTE+mD8IurFET4SeUBhqARgj1gOIEfCdjngudjQ7bEGpkuIoJXc0yVJffNpn7AyqoH
- Ac5ZSqvawoklGR18qCojrS7GFT73+YeKkHaDVpPE0iJZTpsNv82xn7a5GQ7gS4FqVLy6QkZWmH
- zDk=
-X-SBRS: 2.7
-X-MesageID: 19251855
-X-Ironport-Server: esa6.hc3370-68.iphmx.com
-X-Remote-IP: 162.221.158.21
-X-Policy: $RELAYED
-X-IronPort-AV: E=Sophos;i="5.73,460,1583211600"; d="scan'208";a="19251855"
-Date: Mon, 1 Jun 2020 12:54:37 +0200
-From: Roger Pau =?utf-8?B?TW9ubsOp?= <roger.pau@citrix.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-CC: <grub-devel@gnu.org>, <linux-kernel@vger.kernel.org>,
- <trenchboot-devel@googlegroups.com>, <x86@kernel.org>,
- <xen-devel@lists.xenproject.org>, <michal.zygowski@3mdeb.com>,
- <eric.snowberg@oracle.com>, <mtottenh@akamai.com>,
- <ard.biesheuvel@linaro.org>, <dpsmith@apertussolutions.com>,
- <andrew.cooper3@citrix.com>, <konrad.wilk@oracle.com>, <phcoder@gmail.com>,
- <javierm@redhat.com>, <mjg59@google.com>, <alexander.burmashev@oracle.com>,
- <krystian.hebel@3mdeb.com>, <kanth.ghatraju@oracle.com>,
- <lukasz.hawrylko@linux.intel.com>, <ross.philipson@oracle.com>,
- <hpa@zytor.com>, <leif@nuviainc.com>, <pjones@redhat.com>,
- <alec.brown@oracle.com>, <piotr.krol@3mdeb.com>
-Subject: Re: [BOOTLOADER SPECIFICATION RFC] The bootloader log format for
- TrenchBoot and others
-Message-ID: <20200601105437.GS1195@Air-de-Roger>
-References: <20200529112735.qln44ds6z7djheof@tomti.i.net-space.pl>
+ (Exim 4.90_1) (envelope-from <chris.coulson@canonical.com>)
+ id 1jfk6y-000592-7v
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 09:04:16 -0400
+Received: from youngberry.canonical.com ([91.189.89.112]:60795)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_CBC_SHA1:128)
+ (Exim 4.90_1) (envelope-from <chris.coulson@canonical.com>)
+ id 1jfk6w-0001Vy-NX
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 09:04:15 -0400
+Received: from 95.172.237.253.ip.static.uno.uk.net ([95.172.237.253]
+ helo=localhost.localdomain) by youngberry.canonical.com with esmtpsa
+ (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.86_2)
+ (envelope-from <chris.coulson@canonical.com>)
+ id 1jfk6s-0005vQ-GO; Mon, 01 Jun 2020 13:04:10 +0000
+From: Chris Coulson <chris.coulson@canonical.com>
+To: grub-devel@gnu.org
+Cc: Chris Coulson <chris.coulson@canonical.com>
+Subject: [PATCH] disk/loopback: Don't verify loopback images
+Date: Mon,  1 Jun 2020 14:03:37 +0100
+Message-Id: <20200601130336.298101-1-chris.coulson@canonical.com>
+X-Mailer: git-send-email 2.25.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-In-Reply-To: <20200529112735.qln44ds6z7djheof@tomti.i.net-space.pl>
-X-ClientProxiedBy: AMSPEX02CAS02.citrite.net (10.69.22.113) To
- AMSPEX02CL02.citrite.net (10.69.22.126)
-Received-SPF: pass client-ip=216.71.155.175; envelope-from=roger.pau@citrix.com;
- helo=esa6.hc3370-68.iphmx.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/01 06:54:45
-X-ACL-Warn: Detected OS   = FreeBSD 9.x or newer [fuzzy]
-X-Spam_score_int: -31
-X-Spam_score: -3.2
-X-Spam_bar: ---
-X-Spam_report: (-3.2 / 5.0 requ) BAYES_00=-1.9, FROM_EXCESS_BASE64=0.979,
- KHOP_DYNAMIC=0.001, RCVD_IN_DNSWL_MED=-2.3,
- SPF_PASS=-0.001 autolearn=_AUTOLEARN
+Content-Transfer-Encoding: 8bit
+Received-SPF: none client-ip=91.189.89.112;
+ envelope-from=chris.coulson@canonical.com; helo=youngberry.canonical.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/01 09:04:10
+X-ACL-Warn: Detected OS   = Linux 3.1-3.10
+X-Spam_score_int: -68
+X-Spam_score: -6.9
+X-Spam_bar: ------
+X-Spam_report: (-6.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_HI=-5,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
+X-Mailman-Approved-At: Mon, 01 Jun 2020 09:21:38 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -70,66 +48,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2020 10:54:51 -0000
+X-List-Received-Date: Mon, 01 Jun 2020 13:04:16 -0000
 
-On Fri, May 29, 2020 at 01:27:35PM +0200, Daniel Kiper wrote:
-> Hey,
-> 
-> Below you can find my rough idea of the bootloader log format which is
-> generic thing but initially will be used for TrenchBoot work. I discussed
-> this proposal with Ross and Daniel S. So, the idea went through initial
-> sanitization. Now I would like to take feedback from other folks too.
-> So, please take a look and complain...
-> 
-> In general we want to pass the messages produced by the bootloader to the OS
-> kernel and finally to the userspace for further processing and analysis. Below
-> is the description of the structures which will be used for this thing.
-> 
->   struct bootloader_log_msgs
->   {
->     grub_uint32_t level;
->     grub_uint32_t facility;
+When a file is verified, the entire contents of the verified file are
+loaded in to memory and retained until the file handle is closed. A
+consequence of this is that opening a loopback image can incur a
+significant memory cost.
 
-Nit: if this is aimed at cross-OS and cross-bootloader compatibility
-uint32_t should be used here instead of a grub specific alias.
+As loopback devices are just another disk implementation, don't treat
+loopback images any differently to physical disk images, and skip
+verification of them. Files opened from the filesystem within a loopback
+image will still be passed to verifier modules where required.
 
->     char type[];
->     char msg[];
+Signed-off-by: Chris Coulson <chris.coulson@canonical.com>
+---
+ grub-core/disk/loopback.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-I think you want char * here instead? Or are the above arrays expected
-to have a fixed size in the final spec?
+diff --git a/grub-core/disk/loopback.c b/grub-core/disk/loopback.c
+index cdf9123fa..01267e577 100644
+--- a/grub-core/disk/loopback.c
++++ b/grub-core/disk/loopback.c
+@@ -93,7 +93,8 @@ grub_cmd_loopback (grub_extcmd_context_t ctxt, int argc, char **args)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+ 
+   file = grub_file_open (args[1], GRUB_FILE_TYPE_LOOPBACK
+-			 | GRUB_FILE_TYPE_NO_DECOMPRESS);
++			 | GRUB_FILE_TYPE_NO_DECOMPRESS |
++			 GRUB_FILE_TYPE_SKIP_SIGNATURE);
+   if (! file)
+     return grub_errno;
+ 
+-- 
+2.25.1
 
->   }
-> 
->   struct bootloader_log
->   {
->     grub_uint32_t version;
->     grub_uint32_t producer;
->     grub_uint32_t size;
->     grub_uint32_t next_off;
->     bootloader_log_msgs msgs[];
-
-As I understand it this is not a pointer to an array of
-bootloader_log_msgs but rather in-place?
-
->   }
-> 
-> The members of struct bootloader_log:
->   - version: the bootloader log format version number, 1 for now,
->   - producer: the producer/bootloader type; we can steal some values from
->     linux/Documentation/x86/boot.rst:type_of_loader,
->   - size: total size of the log buffer including the bootloader_log struct,
->   - next_off: offset in bytes, from start of the bootloader_log struct,
->     of the next byte after the last log message in the msgs[];
->     i.e. the offset of the next available log message slot,
-
-So this will be a memory area that's shared between the OS and the
-bootloader and needs to be updated at runtime?
-
-If this is something that's created by the bootloader during loading
-and passed to the OS for consumption (but it's not further updated), I
-don't see much point in the next_off field. The size field could be
-updated to reflect the actual size of the produced messages?
-
-Roger.
 
