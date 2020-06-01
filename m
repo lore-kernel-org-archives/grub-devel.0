@@ -1,70 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jfqC6-0006V5-FE
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 15:33:58 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48208)
+	id 1jfqC8-0006Yc-Hk
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 15:34:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48220)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jfqC4-0006Tt-JW
- for grub-devel@gnu.org; Mon, 01 Jun 2020 15:33:56 -0400
-Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:58471)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jfqC7-0006Wh-FV
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 15:33:59 -0400
+Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:46471)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jfqC2-00025R-2b
- for grub-devel@gnu.org; Mon, 01 Jun 2020 15:33:56 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jfqC6-00025w-By
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 15:33:59 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id 4E9345D5;
- Mon,  1 Jun 2020 15:33:51 -0400 (EDT)
+ by mailout.west.internal (Postfix) with ESMTP id 0E500A59;
+ Mon,  1 Jun 2020 15:33:56 -0400 (EDT)
 Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Mon, 01 Jun 2020 15:33:51 -0400
+ by compute3.internal (MEProxy); Mon, 01 Jun 2020 15:33:57 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=Czm+gCizNxRAKGscj2pv5e6YLfR
- TwcHK8XdD/NIXoNA=; b=rndqCMZNwE9JocC2dl9pwK+pP1ny3B1Sn6R7CPrqk5n
- NaRZmGMuWgiByjVKgDgkWtUox1ay+m0PsN3Zs4j1cqu1MKNs4FyuVIIx3nJfIxGl
- jAQgMw2TkqtMMHYJGFhrMEY+YGa2VrU2ys7yTUBO8OvYTWmiJ0QZNer/f1OD6C5W
- 1Iv125hBgyf2lS1tUMPBH57q6XzaFBtWDGSSgeDdNcz8+Eo1icj0cfwyaOXKe0Rs
- AvCEpjQNauZvqZSXPbpnIYDQFtWqHHfdJErxA1wO53RF4xUqHHBlKobCgh6Hb9zT
- Rj8UJ2ApdRdKJrTL6KfON+QeXZLKM3eqLCC0yfg9xgQ==
+ :content-type:in-reply-to; s=fm1; bh=ciAEJpAvpJYd2qvIByS5t4x/XKM
+ 9Jcao45SisXAvmlQ=; b=verngqZR0DSE6WkJHQFD82urpAUY+dYwa2N6RgdU2tg
+ W1lQ0DVcHRBAow/t0q7WvmCHGlU2Bxc7CUbJj7C2XGCBzKVfcTJES6hP2VDGf65j
+ AG5GWU8IW0DZZX5dJdRRTIj4mCDdwewDnqwCsVqRwtZHE0IeEb42boPPM2kxRw6t
+ IuXHsxgW1yUBeO9sh5n3d+cotjJysKK7gPy0txXkibfA+7gDCuar3ZRFyXKLpa9U
+ 8tqe7qIBQSgnRTe2iiSOjEKa1oh5htSjEFOnFCLj1QBM+eNWNZiZhg2znovAgTp5
+ Wr3SbDbJ+TnNDPO4AkWdBhLjVLUQwXeClxDwWbXsAAQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=Czm+gC
- izNxRAKGscj2pv5e6YLfRTwcHK8XdD/NIXoNA=; b=1lK3/UjNy3iYnP+oKe+/tF
- IzRsQ62i8AFmtP7njAHIS7dE87MrwlpgbcR/NOWK0De8ilbPJwTu10Xtt++a4U0R
- SWsBCZWiHwvOlrtrnwwUfsTtckUpa38wvgil2cclg2+EbMptIPKdA9gEdvZhljSU
- Sy6OLBRD6y201IODNrynx0selq2yIpWErczkRJOEwWuix7GDbeZLAaBp/7EwfLb7
- pxylW5TcWkI10ez4IyDZaBIRbld8D1PUZSHZQSw0HWv4hDn+zic9puL/pBOCebEc
- Z1esBtOG5mOyyChWd3RK5682zvjMDdpT4fU5RrFRAJdEtL7qWsEmm4AmjHH4D9yA
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=ciAEJp
+ AvpJYd2qvIByS5t4x/XKM9Jcao45SisXAvmlQ=; b=Ti4XB/aYpTFh0EDe3Uhfuu
+ Pcmf9CKq+NFy+u/87X5tya5+vEeaySmYgG5/XT0Lg4XBlwFNGApDh0Soknyw7zE6
+ eRRp5ksI/Wo79H9/rqSjJA1sqf2reeEUdKNql5gYYZBahKOP4J81HX3+1iji2EZP
+ zgCmEGTVV3bMP5BpzHvxJth4MYBcDiW1J5Zfmp+mAXWjMXgAauZYsf2QL43cV0jv
+ xeZvaCrB5E/HurmpArbpDb68nRdhyCdqvHt/+etKmscVcyeQhaO+IOsHxk8ju1Pt
+ MB5g4m8oCDlexp+134WfEPHyRRusEzldloSCi6lR4+Gy+/InSA15glA6JOiz4d8A
  ==
-X-ME-Sender: <xms:HljVXulnszWZmgIZ4YomcoZgC2UU390YYu_ScaqUl5rMSxckPozDXw>
+X-ME-Sender: <xms:JFjVXlWqybJ1G_1KBypCEF3DA1ZbkA2DZYE2op2ABf2hXT2CdhgPpQ>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrudefhedgudeftdcutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
  necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
  enucfjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
  ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
  hrnhepheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfh
- necukfhppeejjedrudefrddvfedurddvtdefnecuvehluhhsthgvrhfuihiivgeptdenuc
+ necukfhppeejjedrudefrddvfedurddvtdefnecuvehluhhsthgvrhfuihiivgepudenuc
  frrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:HljVXl2wgC2K7QNCbFZbzGSXuwkMLUq1JU3HUY3uwSw2o74zEZQLUw>
- <xmx:HljVXsr9WjH-YTsYt8tZt2fdY1BTyKS5_po8mQ6xi89JDQQFsyyhZw>
- <xmx:HljVXin33CooBrympINTGd9YwAtiD3ntmaL4IRw-PfzadgF1vWVBpQ>
- <xmx:HljVXtixVXtmWBxYzPL9RRXpBtw4zsYJEBdAtM2z6f-q_qsgo3LANA>
+X-ME-Proxy: <xmx:JFjVXlkAOFMSa_1EPH5njdlR4FVv4XHyt4gIX-elTuJIVGc6F2h66g>
+ <xmx:JFjVXhZ0lDYXPT105EN25zaUUQZYwLpVk_5Appb80Rms7VqvLOSoNg>
+ <xmx:JFjVXoWdrPprXAnBvMD7VUyzyCJuzNQoRrqhFItDQ_fiMk0hBLnq3A>
+ <xmx:JFjVXlSFEEZDdMDlDw75_falkGsOeO9KOXzgnmPhtwjEPBumbjM32A>
 Received: from vm-mail.pks.im (x4d0de7cb.dyn.telefonica.de [77.13.231.203])
- by mail.messagingengine.com (Postfix) with ESMTPA id 3D9B93062499;
- Mon,  1 Jun 2020 15:33:50 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 028EE3060FE7;
+ Mon,  1 Jun 2020 15:33:55 -0400 (EDT)
 Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 79023e4c
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 7b333ca4
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Mon, 1 Jun 2020 19:33:49 +0000 (UTC)
-Date: Mon, 1 Jun 2020 21:34:38 +0200
+ Mon, 1 Jun 2020 19:33:54 +0000 (UTC)
+Date: Mon, 1 Jun 2020 21:34:43 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Leif Lindholm <leif@nuviainc.com>, Daniel Kiper <dkiper@net-space.pl>
-Subject: [RFC PATCH 1/3] mm: allow dynamically requesting additional memory
- regions
-Message-ID: <8a22ae28960778d1f536dcc01e9b989d1af674aa.1591040037.git.ps@pks.im>
+Subject: [RFC PATCH 2/3] efi: mm: extract function to add memory regions
+Message-ID: <55349f6f2190dbd4d4efce90139dceca202f6cc5.1591040037.git.ps@pks.im>
 References: <cover.1591040037.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="liOOAslEiF7prFVr"
+ protocol="application/pgp-signature"; boundary="2oS5YaxWCcQjTEyO"
 Content-Disposition: inline
 In-Reply-To: <cover.1591040037.git.ps@pks.im>
 Received-SPF: pass client-ip=64.147.123.21; envelope-from=ps@pks.im;
@@ -91,126 +90,193 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2020 19:33:56 -0000
+X-List-Received-Date: Mon, 01 Jun 2020 19:33:59 -0000
 
 
---liOOAslEiF7prFVr
+--2oS5YaxWCcQjTEyO
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Currently, all platforms will set up their heap on initialization of the
-platform code. While this works mostly fine, it poses some limitations
-on memory management on us. Most notably, allocating big chunks of
-memory in the gigabyte range would require us to pre-request this many
-bytes from the firmware and add it to the heap from the beginning on
-some platforms like EFI. As this isn't needed for most configurations,
-it is inefficient and may even negatively impact some usecases when
-chainloading. Nonetheless, allocating big chunks of memory is required
-sometimes, where one example is the upcoming support for the Argon2 key
-derival function in LUKS2.
+In preparation of support for runtime-allocating additional memory
+region, this patch extracts the function to retrieve the EFI memory map
+and add a subset of it to GRUB's own memory regions.
 
-In order to avoid pre-allocating big chunks of memory, this commit
-implements a runtime mechanism to add more pages to the system. When
-a given allocation cannot be currently be satisfied, we'll call a given
-callback set up by the platform's own memory management subsystem,
-asking it to add a memory area with at least `n` bytes. If this
-succeeds, we retry searching for a valid memory region, which should now
-succeed.
+Note that this commit also changes how many bytes we request by default.
+Previously, we would've tried to allocate a quarter of available system
+memory, bounded by a minimum/maximum value. As we're about to implement
+runtime allocation of memory, we now instead always request the minimum
+amount of bytes and let the memory allocator call out to our callback.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
 ---
- grub-core/kern/mm.c | 11 ++++++++++-
- include/grub/mm.h   | 13 +++++++++++++
- 2 files changed, 23 insertions(+), 1 deletion(-)
+ grub-core/kern/efi/mm.c | 57 ++++++++++++++---------------------------
+ 1 file changed, 19 insertions(+), 38 deletions(-)
 
-diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
-index ee88ff611..e4badd104 100644
---- a/grub-core/kern/mm.c
-+++ b/grub-core/kern/mm.c
-@@ -79,6 +79,7 @@
- =0C
+diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
+index 457772d57..76f0f6a0f 100644
+--- a/grub-core/kern/efi/mm.c
++++ b/grub-core/kern/efi/mm.c
+@@ -38,9 +38,8 @@
+    a multiplier of 4KB.  */
+ #define MEMORY_MAP_SIZE	0x3000
 =20
- grub_mm_region_t grub_mm_base;
-+grub_mm_region_func_t grub_mm_region_fn;
+-/* The minimum and maximum heap size for GRUB itself.  */
+-#define MIN_HEAP_SIZE	0x100000
+-#define MAX_HEAP_SIZE	(1600 * 0x100000)
++/* The default heap size for GRUB itself in bytes.  */
++#define DEFAULT_HEAP_SIZE	0x100000
 =20
- /* Get a header from the pointer PTR, and set *P and *R to a pointer
-    to the header and a pointer to its region, respectively. PTR must
-@@ -358,8 +359,16 @@ grub_memalign (grub_size_t align, grub_size_t size)
-       count++;
-       goto again;
+ static void *finish_mmap_buf =3D 0;
+ static grub_efi_uintn_t finish_mmap_size =3D 0;
+@@ -464,23 +463,6 @@ filter_memory_map (grub_efi_memory_descriptor_t *memor=
+y_map,
+   return filtered_desc;
+ }
 =20
--#if 0
-     case 1:
-+      /* Request additional pages.  */
-+      count++;
-+
-+      if (grub_mm_region_fn && grub_mm_region_fn (size, GRUB_MM_REGION_CON=
-SECUTIVE) =3D=3D GRUB_ERR_NONE)
-+	goto again;
-+
-+      /* fallthrough */
-+#if 0
-+    case 2:
-       /* Unload unneeded modules.  */
-       grub_dl_unload_unneeded ();
-       count++;
-diff --git a/include/grub/mm.h b/include/grub/mm.h
-index 28e2e53eb..227e8b54c 100644
---- a/include/grub/mm.h
-+++ b/include/grub/mm.h
-@@ -20,6 +20,7 @@
- #ifndef GRUB_MM_H
- #define GRUB_MM_H	1
+-/* Return the total number of pages.  */
+-static grub_efi_uint64_t
+-get_total_pages (grub_efi_memory_descriptor_t *memory_map,
+-		 grub_efi_uintn_t desc_size,
+-		 grub_efi_memory_descriptor_t *memory_map_end)
+-{
+-  grub_efi_memory_descriptor_t *desc;
+-  grub_efi_uint64_t total =3D 0;
+-
+-  for (desc =3D memory_map;
+-       desc < memory_map_end;
+-       desc =3D NEXT_MEMORY_DESCRIPTOR (desc, desc_size))
+-    total +=3D desc->num_pages;
+-
+-  return total;
+-}
+-
+ /* Add memory regions.  */
+ static void
+ add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
+@@ -508,7 +490,7 @@ add_memory_regions (grub_efi_memory_descriptor_t *memor=
+y_map,
 =20
-+#include <grub/err.h>
- #include <grub/types.h>
- #include <grub/symbol.h>
- #include <config.h>
-@@ -28,6 +29,18 @@
- # define NULL	((void *) 0)
+       addr =3D grub_efi_allocate_pages_real (start, pages,
+ 					   GRUB_EFI_ALLOCATE_ADDRESS,
+-					   GRUB_EFI_LOADER_CODE);     =20
++					   GRUB_EFI_LOADER_CODE);
+       if (! addr)
+ 	grub_fatal ("cannot allocate conventional memory %p with %u pages",
+ 		    (void *) ((grub_addr_t) start),
+@@ -560,8 +542,8 @@ print_memory_map (grub_efi_memory_descriptor_t *memory_=
+map,
+ }
  #endif
 =20
-+enum {
-+  GRUB_MM_REGION_CONSECUTIVE =3D 1 << 0,
-+};
+-void
+-grub_efi_mm_init (void)
++static grub_err_t
++grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes)
+ {
+   grub_efi_memory_descriptor_t *memory_map;
+   grub_efi_memory_descriptor_t *memory_map_end;
+@@ -569,14 +551,12 @@ grub_efi_mm_init (void)
+   grub_efi_memory_descriptor_t *filtered_memory_map_end;
+   grub_efi_uintn_t map_size;
+   grub_efi_uintn_t desc_size;
+-  grub_efi_uint64_t total_pages;
+-  grub_efi_uint64_t required_pages;
+   int mm_status;
+=20
+   /* Prepare a memory region to store two memory maps.  */
+   memory_map =3D grub_efi_allocate_any_pages (2 * BYTES_TO_PAGES (MEMORY_M=
+AP_SIZE));
+   if (! memory_map)
+-    grub_fatal ("cannot allocate memory");
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "cannot allocate memory");
+=20
+   /* Obtain descriptors for available memory.  */
+   map_size =3D MEMORY_MAP_SIZE;
+@@ -594,14 +574,14 @@ grub_efi_mm_init (void)
+=20
+       memory_map =3D grub_efi_allocate_any_pages (2 * BYTES_TO_PAGES (map_=
+size));
+       if (! memory_map)
+-	grub_fatal ("cannot allocate memory");
++	return grub_error (GRUB_ERR_OUT_OF_MEMORY, "cannot allocate memory");
+=20
+       mm_status =3D grub_efi_get_memory_map (&map_size, memory_map, 0,
+ 					   &desc_size, 0);
+     }
+=20
+   if (mm_status < 0)
+-    grub_fatal ("cannot get memory map");
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY, "cannot get memory map");
+=20
+   memory_map_end =3D NEXT_MEMORY_DESCRIPTOR (memory_map, map_size);
+=20
+@@ -610,22 +590,14 @@ grub_efi_mm_init (void)
+   filtered_memory_map_end =3D filter_memory_map (memory_map, filtered_memo=
+ry_map,
+ 					       desc_size, memory_map_end);
+=20
+-  /* By default, request a quarter of the available memory.  */
+-  total_pages =3D get_total_pages (filtered_memory_map, desc_size,
+-				 filtered_memory_map_end);
+-  required_pages =3D (total_pages >> 2);
+-  if (required_pages < BYTES_TO_PAGES (MIN_HEAP_SIZE))
+-    required_pages =3D BYTES_TO_PAGES (MIN_HEAP_SIZE);
+-  else if (required_pages > BYTES_TO_PAGES (MAX_HEAP_SIZE))
+-    required_pages =3D BYTES_TO_PAGES (MAX_HEAP_SIZE);
+-
+   /* Sort the filtered descriptors, so that GRUB can allocate pages
+      from smaller regions.  */
+   sort_memory_map (filtered_memory_map, desc_size, filtered_memory_map_end=
+);
+=20
+   /* Allocate memory regions for GRUB's memory management.  */
+   add_memory_regions (filtered_memory_map, desc_size,
+-		      filtered_memory_map_end, required_pages);
++		      filtered_memory_map_end,
++		      BYTES_TO_PAGES (required_bytes));
+=20
+ #if 0
+   /* For debug.  */
+@@ -643,6 +615,15 @@ grub_efi_mm_init (void)
+   /* Release the memory maps.  */
+   grub_efi_free_pages ((grub_addr_t) memory_map,
+ 		       2 * BYTES_TO_PAGES (MEMORY_MAP_SIZE));
 +
-+/* Function used to request memory regions of `grub_size_t` bytes. The sec=
-ond
-+ * parameter is a bitfield of `GRUB_MM_REGION` flags.  */
-+typedef grub_err_t (*grub_mm_region_func_t) (grub_size_t, unsigned);
++  return GRUB_ERR_NONE;
++}
 +
-+/* Set this function pointer to enable adding memory-regions at runtime in=
- case
-+ * a memory allocation cannot be satisfied with existing regions.  */
-+extern grub_mm_region_func_t EXPORT_VAR(grub_mm_region_fn);
-+
- void grub_mm_init_region (void *addr, grub_size_t size);
- void *EXPORT_FUNC(grub_malloc) (grub_size_t size);
- void *EXPORT_FUNC(grub_zalloc) (grub_size_t size);
++void
++grub_efi_mm_init (void)
++{
++  if (grub_efi_mm_add_regions (DEFAULT_HEAP_SIZE) !=3D GRUB_ERR_NONE)
++    grub_fatal (grub_errmsg);
+ }
+=20
+ #if defined (__aarch64__) || defined (__arm__) || defined (__riscv)
 --=20
 2.26.2
 
 
---liOOAslEiF7prFVr
+--2oS5YaxWCcQjTEyO
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl7VWE0ACgkQVbJhu7ck
-PpQogg//Qf+C2I2akbNVHAvM0GHz2spi44jmKfcj/p5PnPQ6scqIJgOzfRHmOmTL
-Okc6eys2r521jv2nCzvj6aq0u68kWcIf3mZQLi75sndvmkydFrPJw9jNBbfCe6IB
-pjH/txr1f+xyoNuGZ9GaQXNufz/pQhQ3CadiIFPy/7gR9wL6kc2MIIbi3Bv+Ezr4
-zGO5yuBiSaV4hvK6MEIXZFVOrfAY4Ik0/zgzKrCBINVUIHDZ0HvIHlwx67stPQtq
-rpXmy9uDeCd7GBk6MSJeqNsbSVBaVUXUPPTUzkGKBY4gRfr2IbsVP79jD18v+qKs
-0sNNh0PmvR0jEE3sBvkTRtMwp1t25CZRBbDSMDBSiy0Elh2waM3m9h4GvC4praYG
-DHEvscgO57I3cZJ0ieCr5K4RGnfBuxBbltIJKdClva1HS05CzEqj0eE7FpEghTUc
-TJES46SluSRjMwlTXehG2cofD5IN6bsfXoVpiu1eHaR3ZqYYJXiYLs8jG0cCQgvm
-1OqB2c+GJBf7IaG6qD0VsHVN5ngkwwAc4DrwnByOmWtQWa2HJBzyw5Cea3W/AFIT
-BDU7B/TKqMEdmv0/kL6eoj1t1NZdoLboUiMDSYqXhkSBv5XY+oZdTukTkAW1Gbm4
-dna8dBaSfNs4eBEZ9ARIlKV1yhroNwm4S6SkbzxVGf9smpQN8Ho=
-=zMg0
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl7VWFIACgkQVbJhu7ck
+PpTWPxAAgWgclHcnO139jCzEdD4UE0YYG7vb8eIJQy14YEyb4b/y6KrR/9dxwEXf
+FPDaIGVpqzT6cIcBmtUbpTyhKdl5O8HbspmQmicVAHiEZYw6/YVFYifKRfIvWIdP
++xC70/0YNQBEkEhjERg1wsv46CvERMnTx/lg0CqC/ByvLVkvQ8z6al9m+lOTaNaG
+Yw0UP6QKCJE9OENg0sPKLDWhiGCUUsplYCOAmx28+RAFHGTlT6LyjeZJcGr1Rd3g
+irbtQFmGII5teT2H4nNK59HWUfMJ+5fqRMSfHwdVQ5WS9OkiHJOJjIB8Ludyblnm
+7e9cP4YnuxfEiPwZcve/l1TkRfOIIdpC2ZN1QgwpaSiiZnEgbvxC7yH0Vw3Kj/R6
+MGlfC1/xheoiPF0MrtbjZeVlwVsiVVW6nYsCeoFRU2k3KIu7qnlvoVKHEH/9Vz90
+4e6kUTUGwwBTDzW2JLHVQZJxMnZIKky0IE+7O0tP8ZH2B/7LHzeF2fGhh6PkZsib
+AlBT1quPKLk7sK2OLmlD470hSte6MyffXY7M6aKaz3MrOjXqp00EbcucFrUsl0DN
+IYF26ewUrBvbjSAYjr5QY/sswcGPB7Xx7BfZjzX+1ZAHkfcy1ncMji19EJ/HYnVB
+cYpqSiDKNE9zvGJ/6Cny6wHUUkE8t0/VJQveWlQf9fi2I16H82M=
+=bW8b
 -----END PGP SIGNATURE-----
 
---liOOAslEiF7prFVr--
+--2oS5YaxWCcQjTEyO--
 
