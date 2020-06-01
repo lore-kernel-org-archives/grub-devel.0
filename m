@@ -1,55 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jfnZI-0007Ut-Bh
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 12:45:44 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45758)
+	id 1jfofg-0000Ly-Gg
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 13:56:24 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35578)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dpsmith@apertussolutions.com>)
- id 1jfmR1-0004Yf-9i
- for grub-devel@gnu.org; Mon, 01 Jun 2020 11:33:07 -0400
-Received: from sender4-of-o51.zoho.com ([136.143.188.51]:21196)
+ id 1jfoff-0000Ls-4z
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 13:56:23 -0400
+Received: from sender4-of-o51.zoho.com ([136.143.188.51]:21176)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
  (Exim 4.90_1) (envelope-from <dpsmith@apertussolutions.com>)
- id 1jfmQz-0001sT-Cz
- for grub-devel@gnu.org; Mon, 01 Jun 2020 11:33:06 -0400
-ARC-Seal: i=1; a=rsa-sha256; t=1591025580; cv=none; 
+ id 1jfofd-0006yQ-Nf
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 13:56:22 -0400
+ARC-Seal: i=1; a=rsa-sha256; t=1591034177; cv=none; 
  d=zohomail.com; s=zohoarc; 
- b=GHRBeZnlWZnIYPTLg3zRKDx0QSc65rXEjGHJocN6TBfOJ+rIQBOe86hanm+YlncMZCs87BSjJUe/XZWw83OS8Af2Q+c9gQ3yEmZjuuwkrnylQm+Vib3qvaKjVcAWv7uwVYc4VzlQemLbmYQYCMC4I4JsgpN1fPvFLS9F7ZyNIpk=
+ b=fxo7TKOvI37RlJuryi8f4vwwnkj/6xuxeN7D/dFcH5NKZVy1XJ6kVPml77FgjqdHJX+A0xZmDRwpCfjg3WE96iuZXrJWYKAtSqFrcX8Kr9LjKay+H3tT+RvRDaa8gqmMDdYCD0apwtzdVFim4vdrAWA4PXVOM+6BAsw2lEZNEZE=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com;
- s=zohoarc; t=1591025580;
+ s=zohoarc; t=1591034177;
  h=Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:References:Subject:To;
- bh=M9wcsyYgkGeYgK964bpMd3S8333YTO6TNJb+OFD5awM=; 
- b=FkmFQiEUAPl2S3Gi/LoCwVZUpDi+bDhxxjOMDAe9hK8mv085zCoB3FQXPO/M7V487wlECKdTRUZT2251J5CDewOe2srN0xqHSHsTeMkx+wt+mnzvmbcC1cyXyzEu9Do7gdRbVxZa+ph/BXgmLLP8L/YhiNJxgLpVo7PizwE67FE=
+ bh=XHTQ5h5I8tLf+Zn0iCml9uUNPQv68uEXLDQqvmS4FGg=; 
+ b=cVKalnzDaTuVEJ+oNcCjT7d3jAayK/USRGfqkNkpv6LCSQ7YYpij+ItfjO9LxmKXjheGgKe7qWiZ2y/zoh0zYtKpEsCstVbDq6znbpgDbGeQe4T8wRp3mvo5y5YLFXl6KUVF/EAjEQj2q4PiGTTm2bOEOI0H0EN6HHWE1XDCSC4=
 ARC-Authentication-Results: i=1; mx.zohomail.com;
  dkim=pass  header.i=apertussolutions.com;
  spf=pass  smtp.mailfrom=dpsmith@apertussolutions.com;
  dmarc=pass header.from=<dpsmith@apertussolutions.com>
  header.from=<dpsmith@apertussolutions.com>
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1591025580; 
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1591034177; 
  s=zoho; d=apertussolutions.com; i=dpsmith@apertussolutions.com;
  h=Subject:To:Cc:References:From:Message-ID:Date:MIME-Version:In-Reply-To:Content-Type:Content-Transfer-Encoding;
- bh=M9wcsyYgkGeYgK964bpMd3S8333YTO6TNJb+OFD5awM=;
- b=N9a66ndeHfgUcbs6WCRaY63hH6/tahPxAyzJlmxZO/lm0jZmmccu7kDWgDNeGYOS
- Zb1X4G8HucjzOO/C+3/fPxSd0wIExz+b8ucYMLn7ByFZVsSUJaax034XzyyG/+bFrYq
- gR+00Ifb8nXoye7SmFFFH1Wq5pO3/i+TPDC3C1ro=
+ bh=XHTQ5h5I8tLf+Zn0iCml9uUNPQv68uEXLDQqvmS4FGg=;
+ b=jwTpDEnxHWuLBzAkLmxfLqNo0ntL3gsolt/iePcKvC2t7TcmKEettV5rr6NpkVRB
+ C/YEAHOtw/aG+EDLf3Uh3nX+mjSoZFgfw65WARvYIWYs48WTWvN7Vmcx/zIBPlSvM72
+ G9MNJEWsD5LaBkI8RtH643QL4OxEMn2tg6CQIM8k=
 Received: from [10.10.1.24] (c-73-129-47-101.hsd1.md.comcast.net
  [73.129.47.101]) by mx.zohomail.com
- with SMTPS id 1591025577379467.5063829504761;
- Mon, 1 Jun 2020 08:32:57 -0700 (PDT)
+ with SMTPS id 1591034173657543.409932559172;
+ Mon, 1 Jun 2020 10:56:13 -0700 (PDT)
 Subject: Re: [GRUB PATCH RFC 00/18] i386: Intel TXT secure launcher
-To: Daniel Kiper <daniel.kiper@oracle.com>,
- Lukasz Hawrylko <lukasz.hawrylko@linux.intel.com>
-Cc: grub-devel@gnu.org, linux-kernel@vger.kernel.org,
- trenchboot-devel@googlegroups.com, x86@kernel.org,
- alexander.burmashev@oracle.com, andrew.cooper3@citrix.com,
- ard.biesheuvel@linaro.org, eric.snowberg@oracle.com, javierm@redhat.com,
- kanth.ghatraju@oracle.com, konrad.wilk@oracle.com, krystian.hebel@3mdeb.com,
- michal.zygowski@3mdeb.com, mjg59@google.com, phcoder@gmail.com,
- piotr.krol@3mdeb.com, pjones@redhat.com, ross.philipson@oracle.com
+To: Andy Lutomirski <luto@kernel.org>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ Lukasz Hawrylko <lukasz.hawrylko@linux.intel.com>, grub-devel@gnu.org,
+ LKML <linux-kernel@vger.kernel.org>, trenchboot-devel@googlegroups.com,
+ X86 ML <x86@kernel.org>, alexander.burmashev@oracle.com,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Ard Biesheuvel <ard.biesheuvel@linaro.org>, eric.snowberg@oracle.com,
+ javierm@redhat.com, kanth.ghatraju@oracle.com,
+ Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>, krystian.hebel@3mdeb.com,
+ michal.zygowski@3mdeb.com, Matthew Garrett <mjg59@google.com>,
+ phcoder@gmail.com, piotr.krol@3mdeb.com, Peter Jones <pjones@redhat.com>,
+ Ross Philipson <ross.philipson@oracle.com>
 References: <20200504232132.23570-1-daniel.kiper@oracle.com>
  <2dad6366d2fceb0a9e36f284a8ed5a8ed86d8756.camel@linux.intel.com>
  <20200507110634.2yvzirauq5md7d2q@tomti.i.net-space.pl>
+ <d1b55f25-e54c-b259-8836-d834a572de3b@apertussolutions.com>
+ <CALCETrVPK=m3F84NtiU59SLyDrBNxi1ONyhH1GuOhx4aGU=_fQ@mail.gmail.com>
 From: "Daniel P. Smith" <dpsmith@apertussolutions.com>
-Message-ID: <d1b55f25-e54c-b259-8836-d834a572de3b@apertussolutions.com>
+Message-ID: <8c82e8e4-d6bb-7cba-dd32-378dd1c30f3e@apertussolutions.com>
 Autocrypt: addr=dpsmith@apertussolutions.com; prefer-encrypt=mutual; keydata=
  mQMuBFYrueARCACPWL3r2bCSI6TrkIE/aRzj4ksFYPzLkJbWLZGBRlv7HQLvs6i/K4y/b4fs
  JDq5eL4e9BdfdnZm/b+K+Gweyc0Px2poDWwKVTFFRgxKWq9R7McwNnvuZ4nyXJBVn7PTEn/Z
@@ -81,18 +86,18 @@ Autocrypt: addr=dpsmith@apertussolutions.com; prefer-encrypt=mutual; keydata=
  ke943EIUts9CmFAHt8cNPYOPRd20pPu4VFNBuT4fv9Ys0iv0XGCEP+sos7/pgJ3gV3pCOric
  p15jV4OIYQQYEQgACQUCViu54AIbDAAKCRBTc6WbYpR8Khu7AP9NJrBUn94C/3PeNbtQlEGZ
  NV46Mx5HF0P27lH3sFpNrwD/dVdZ5PCnHQYBZ287ZxVfVr4Zuxjo5yJbRjT93Hl0vMY=
-Date: Mon, 1 Jun 2020 11:32:54 -0400
+Date: Mon, 1 Jun 2020 13:56:10 -0400
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
  Thunderbird/68.8.0
 MIME-Version: 1.0
-In-Reply-To: <20200507110634.2yvzirauq5md7d2q@tomti.i.net-space.pl>
+In-Reply-To: <CALCETrVPK=m3F84NtiU59SLyDrBNxi1ONyhH1GuOhx4aGU=_fQ@mail.gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
 Content-Transfer-Encoding: quoted-printable
 X-ZohoMailClient: External
 Received-SPF: pass client-ip=136.143.188.51;
  envelope-from=dpsmith@apertussolutions.com; helo=sender4-of-o51.zoho.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/01 11:33:01
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/01 13:56:19
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -102,7 +107,6 @@ X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 01 Jun 2020 12:45:43 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -114,63 +118,124 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2020 15:33:07 -0000
+X-List-Received-Date: Mon, 01 Jun 2020 17:56:23 -0000
 
-On 5/7/20 7:06 AM, Daniel Kiper wrote:
-> Hi =C5=81ukasz,
+On 6/1/20 12:51 PM, Andy Lutomirski wrote:
+> On Mon, Jun 1, 2020 at 8:33 AM Daniel P. Smith
+> <dpsmith@apertussolutions.com> wrote:
+>>
+>> On 5/7/20 7:06 AM, Daniel Kiper wrote:
+>>> Hi =C5=81ukasz,
+>>>
+>>> On Tue, May 05, 2020 at 04:38:02PM +0200, Lukasz Hawrylko wrote:
+>>>> On Tue, 2020-05-05 at 01:21 +0200, Daniel Kiper wrote:
+>>
+>> ...
+>>
+>>>> In OS-MLE table there is a buffer for TPM event log, however I see tha=
+t
+>>>> you are not using it, but instead allocate space somewhere in the
+>>>
+>>> I think that this part requires more discussion. In my opinion we shoul=
+d
+>>> have this region dynamically allocated because it gives us more flexibi=
+lity.
+>>> Of course there is a question about the size of this buffer too. I am
+>>> not sure about that because I have not checked yet how many log entries
+>>> are created by the SINIT ACM. Though probably it should not be large...
+>>>
+>>>> memory. I am just wondering if, from security perspective, it will be
+>>>> better to use memory from TXT heap for event log, like we do in TBOOT.
+>>>
+>>> Appendix F, TPM Event Log, has following sentence: There are no
+>>> requirements for event log to be in DMA protected memory =E2=80=93 SINI=
+T will
+>>> not enforce it.
+>>>
+>>> I was thinking about it and it seems to me that the TPM event log does
+>>> not require any special protections. Any changes in it can be quickly
+>>> detected by comparing hashes with the TPM PCRs. Does not it?
+>>>
+>>
+>> I think it would be beneficial to consider the following in deciding
+>> where the log is placed. There are two areas of attack/manipulation that
+>> need to be considered. The first area is the log contents itself, which
+>> as Daniel has pointed out, the log contents do not really need to be
+>> protected from tampering as that would/should be detected during
+>> verification by the attestor. The second area that we need to consider
+>> is the log descriptors themselves. If these are in an area that can be
+>> manipulated, it is an opportunity for an attacker to attempt to
+>> influence the ACM's execution. For a little perspective, the ACM
+>> executes from CRAM to take the most possible precaution to ensure that
+>> it cannot be tampered with during execution. This is very important
+>> since it runs a CPU mode (ACM Mode) that I would consider to be higher
+>> (or lower depending on how you view it) than SMM. As a result, the txt
+>> heap is also included in what is mapped into CRAM. If the event log is
+>> place in the heap, this ensures that the ACM is not using memory outside
+>> of CRAM during execution. Now as Daniel has pointed out, the down side
+>> to this is that it greatly restricts the log size and can only be
+>> managed by a combination of limiting the number of events and
+>> restricting what content is carried in the event data field.
 >=20
-> On Tue, May 05, 2020 at 04:38:02PM +0200, Lukasz Hawrylko wrote:
->> On Tue, 2020-05-05 at 01:21 +0200, Daniel Kiper wrote:
+> Can you clarify what the actual flow of control is?  If I had to guess, i=
+t's:
+>=20
+> GRUB (or other bootloader) writes log.
+>=20
+> GRUB transfers control to the ACM.  At this point, GRUB is done
+> running and GRUB code will not run again.
+>=20
+> ACM validates system configuration and updates TPM state using magic
+> privileged TPM access.
+>=20
+> ACM transfers control to the shiny new Linux secure launch entry point
+>=20
+> Maybe this is right, and maybe this is wrong.  But I have some
+> questions about this whole setup.  Is the ACM code going to inspect
+> this log at all?  If so, why?  Who supplies the ACM code?  If the ACM
+> can be attacked by putting its inputs (e.g. this log) in the wrong
+> place in memory, why should this be considered anything other than a
+> bug in the ACM?
 
-...
+There is a lot behind that, so to get a complete detail of the event
+sequence I would recommend looking at Section Vol. 2D 6.2.3 (pg Vol. 2D
+6-5/ pdf pg 2531), 6.3 GETSEC[ENTERACCS](pg 6-10 Vol. 2D/pdf pg 2546),
+and 6.3 GETSEC[SENTER](pg Vol. 2D 6-21/pdf pg 2557) in the Intel SDM[1].
+Section 6.2.3 gives a slightly detailed overview. Section
+GETSEC[ENTERACCS] details the requirements/procedures for entering AC
+execution mode and ACRAM (Authenticated CRAM) and section GETSEC[SENTER]
+will detail requirements/procedures for SENTER.
 
->> In OS-MLE table there is a buffer for TPM event log, however I see that
->> you are not using it, but instead allocate space somewhere in the
->=20
-> I think that this part requires more discussion. In my opinion we should
-> have this region dynamically allocated because it gives us more flexibili=
-ty.
-> Of course there is a question about the size of this buffer too. I am
-> not sure about that because I have not checked yet how many log entries
-> are created by the SINIT ACM. Though probably it should not be large...
->=20
->> memory. I am just wondering if, from security perspective, it will be
->> better to use memory from TXT heap for event log, like we do in TBOOT.
->=20
-> Appendix F, TPM Event Log, has following sentence: There are no
-> requirements for event log to be in DMA protected memory =E2=80=93 SINIT =
-will
-> not enforce it.
->=20
-> I was thinking about it and it seems to me that the TPM event log does
-> not require any special protections. Any changes in it can be quickly
-> detected by comparing hashes with the TPM PCRs. Does not it?
+To answer you additional questions I would say if you look at all the
+work that goes into protecting the ACM execution, why would you want to
+then turn around and have it use memory outside of the protected region.
+On the other hand, you are right, if the Developer's Guide says it
+doesn't need to be protected and someone somehow finds a way to cause a
+failure in the ACM through the use of a log outside of CRAM, then
+rightfully that is a bug in the ACM. This is why I asked about making it
+configurable, paranoid people could set the configuration to use the
+heap and all others could just use an external location.
+
+> If GRUB is indeed done by the time anyone consumes the log, why does
+> GRUB care where the log ends up?
+
+This is because the log buffer allocation was made the responsibility of
+the pre-launch environment, in this case GRUB, and is communicated to
+the ACM via the os_to_mle structure.
+
+> And finally, the log presumably has nonzero size, and it would be nice
+> not to pin some physical memory forever for the log.  Could the kernel
+> copy it into tmpfs during boot so it's at least swappable and then
+> allow userspace to delete it when userspace is done with it?
 >=20
 
-I think it would be beneficial to consider the following in deciding
-where the log is placed. There are two areas of attack/manipulation that
-need to be considered. The first area is the log contents itself, which
-as Daniel has pointed out, the log contents do not really need to be
-protected from tampering as that would/should be detected during
-verification by the attestor. The second area that we need to consider
-is the log descriptors themselves. If these are in an area that can be
-manipulated, it is an opportunity for an attacker to attempt to
-influence the ACM's execution. For a little perspective, the ACM
-executes from CRAM to take the most possible precaution to ensure that
-it cannot be tampered with during execution. This is very important
-since it runs a CPU mode (ACM Mode) that I would consider to be higher
-(or lower depending on how you view it) than SMM. As a result, the txt
-heap is also included in what is mapped into CRAM. If the event log is
-place in the heap, this ensures that the ACM is not using memory outside
-of CRAM during execution. Now as Daniel has pointed out, the down side
-to this is that it greatly restricts the log size and can only be
-managed by a combination of limiting the number of events and
-restricting what content is carried in the event data field.
+Actually yes we will want to do that because when we move to enabling
+relaunching, an implementation may want to preserve the log from the
+last launch before triggering the new launch which will result in a
+reset of the DRTM PCRs and an overwriting the log.
 
-With everything that has been said, I am wondering if it would it be
-possible to make it configurable. Thoughts?
-
-V/r,
-DPS
+[1]
+https://software.intel.com/sites/default/files/managed/39/c5/325462-sdm-vol=
+-1-2abcd-3abcd.pdf
 
 
