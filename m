@@ -1,68 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jfqC5-0006U0-8P
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 15:33:57 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48202)
+	id 1jfqC6-0006V5-FE
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 15:33:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48208)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jfqC3-0006Tj-CF
- for grub-devel@gnu.org; Mon, 01 Jun 2020 15:33:55 -0400
-Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:59487)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jfqC4-0006Tt-JW
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 15:33:56 -0400
+Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:58471)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jfqC2-00025P-0J
- for grub-devel@gnu.org; Mon, 01 Jun 2020 15:33:55 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jfqC2-00025R-2b
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 15:33:56 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id 35A78AF3;
- Mon,  1 Jun 2020 15:33:50 -0400 (EDT)
+ by mailout.west.internal (Postfix) with ESMTP id 4E9345D5;
+ Mon,  1 Jun 2020 15:33:51 -0400 (EDT)
 Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Mon, 01 Jun 2020 15:33:50 -0400
+ by compute3.internal (MEProxy); Mon, 01 Jun 2020 15:33:51 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:mime-version:content-type; s=fm1;
- bh=p2B0ocsHooeeowV/EnPbOXVdH3AsWgey4Gs1eeU0S1I=; b=eq2hD2NFo+Gg
- uzcsEm0ReGiS4GYApGE6l/AwNlhyT1adC3NvMbKLvqHc1c5gZq74K3kK/0SyJ6le
- Sl4FzOIsRe3DvT8ixOI35Z7x8Slk+Tfseng/pfMglTWDj8+ZZGu/yN7oWg09GHN9
- eUuwi7ihfxMrKvvHunkil1meR2+XEepZgJeeJShACEg+XA1AwhYBkdtrVQ2jrqTD
- FEoYo+YjwX822kctJgFcCJiiiwkdRQijvx7pbMgKui/t0I7I+QQdK05Drx/bUhCF
- Yw3+M14eOvQ+t+taPzfZOGz1LkJpHPiUk+gObmQmN5WViLLaSMYgQeWgTEFwU/5g
- EUJZZXx79A==
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm1; bh=Czm+gCizNxRAKGscj2pv5e6YLfR
+ TwcHK8XdD/NIXoNA=; b=rndqCMZNwE9JocC2dl9pwK+pP1ny3B1Sn6R7CPrqk5n
+ NaRZmGMuWgiByjVKgDgkWtUox1ay+m0PsN3Zs4j1cqu1MKNs4FyuVIIx3nJfIxGl
+ jAQgMw2TkqtMMHYJGFhrMEY+YGa2VrU2ys7yTUBO8OvYTWmiJ0QZNer/f1OD6C5W
+ 1Iv125hBgyf2lS1tUMPBH57q6XzaFBtWDGSSgeDdNcz8+Eo1icj0cfwyaOXKe0Rs
+ AvCEpjQNauZvqZSXPbpnIYDQFtWqHHfdJErxA1wO53RF4xUqHHBlKobCgh6Hb9zT
+ Rj8UJ2ApdRdKJrTL6KfON+QeXZLKM3eqLCC0yfg9xgQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:message-id
- :mime-version:subject:to:x-me-proxy:x-me-proxy:x-me-sender
- :x-me-sender:x-sasl-enc; s=fm2; bh=p2B0ocsHooeeowV/EnPbOXVdH3AsW
- gey4Gs1eeU0S1I=; b=s6IFsZXL8ms1G1fvotIeWk60qqkCJc9UVZD4VpJk+Gc1K
- PH+kLlJHFCFLJaEENSbxR8AxXUTOwjZ4KqO9cmRt4hkuyRDwshVrU3mdZkjbodAe
- xEfDRIHHuZQR4O0wpwQLD9fg1ZT4u5onlA4TMEKExqHKW1P/MSVLFg8H6Pbowg65
- AZzvL1WFZJMT/2ADMrrRhjNuNtRFs+JGYaCeNQ1eiyDWtqV0WZyqgx5JvVdi3xkF
- Ye+xKePygDDDq6blgrUDtMqtoeJaPucVnzV2Op+DqiBwQJNzkq4Fnymb5jvoFb2i
- vUisRPNa/jP6XPtwgZn5RrgPZKIGu2dkcBmpF4CCQ==
-X-ME-Sender: <xms:HVjVXt8Uagh0mHLzUBRmGME2BJn6ob4aLwiKfKEC4cKBPnGsL-hqvQ>
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=Czm+gC
+ izNxRAKGscj2pv5e6YLfRTwcHK8XdD/NIXoNA=; b=1lK3/UjNy3iYnP+oKe+/tF
+ IzRsQ62i8AFmtP7njAHIS7dE87MrwlpgbcR/NOWK0De8ilbPJwTu10Xtt++a4U0R
+ SWsBCZWiHwvOlrtrnwwUfsTtckUpa38wvgil2cclg2+EbMptIPKdA9gEdvZhljSU
+ Sy6OLBRD6y201IODNrynx0selq2yIpWErczkRJOEwWuix7GDbeZLAaBp/7EwfLb7
+ pxylW5TcWkI10ez4IyDZaBIRbld8D1PUZSHZQSw0HWv4hDn+zic9puL/pBOCebEc
+ Z1esBtOG5mOyyChWd3RK5682zvjMDdpT4fU5RrFRAJdEtL7qWsEmm4AmjHH4D9yA
+ ==
+X-ME-Sender: <xms:HljVXulnszWZmgIZ4YomcoZgC2UU390YYu_ScaqUl5rMSxckPozDXw>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrudefhedgudeftdcutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
  necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
- enucfjughrpeffhffvuffkgggtugesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
- khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvghrnh
- epjeeifedvueelfffgjeduffdvgefhiefgjefgvddvfeduvefffeevfffhgfekieffnecu
- kfhppeejjedrudefrddvfedurddvtdefnecuvehluhhsthgvrhfuihiivgeptdenucfrrg
- hrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:HVjVXhtZdctp7hbTMXC8o7hYFKk0M1xDJRQrw_0iD0YOy9_CtBt69g>
- <xmx:HVjVXrCKSZUcjH2eLHHFWBMyZFaNGluBEQBK6WiWqoLfUo8R66bq2g>
- <xmx:HVjVXheZDWK4iJ0KHo43JuCN5hMkbeXPwS-zCQOdURXN9AhXXpSPgQ>
- <xmx:HVjVXlZ0IzLQl8bdeBryahGuRKeevIPB5zIGhQLNJjDDd8IcPzEtIw>
+ enucfjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
+ ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
+ hrnhepheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfh
+ necukfhppeejjedrudefrddvfedurddvtdefnecuvehluhhsthgvrhfuihiivgeptdenuc
+ frrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
+X-ME-Proxy: <xmx:HljVXl2wgC2K7QNCbFZbzGSXuwkMLUq1JU3HUY3uwSw2o74zEZQLUw>
+ <xmx:HljVXsr9WjH-YTsYt8tZt2fdY1BTyKS5_po8mQ6xi89JDQQFsyyhZw>
+ <xmx:HljVXin33CooBrympINTGd9YwAtiD3ntmaL4IRw-PfzadgF1vWVBpQ>
+ <xmx:HljVXtixVXtmWBxYzPL9RRXpBtw4zsYJEBdAtM2z6f-q_qsgo3LANA>
 Received: from vm-mail.pks.im (x4d0de7cb.dyn.telefonica.de [77.13.231.203])
- by mail.messagingengine.com (Postfix) with ESMTPA id 9A7DB30624CC;
- Mon,  1 Jun 2020 15:33:48 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 3D9B93062499;
+ Mon,  1 Jun 2020 15:33:50 -0400 (EDT)
 Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 193e5b5b
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 79023e4c
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Mon, 1 Jun 2020 19:33:44 +0000 (UTC)
-Date: Mon, 1 Jun 2020 21:34:33 +0200
+ Mon, 1 Jun 2020 19:33:49 +0000 (UTC)
+Date: Mon, 1 Jun 2020 21:34:38 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Leif Lindholm <leif@nuviainc.com>, Daniel Kiper <dkiper@net-space.pl>
-Subject: [RFC PATCH 0/3] Runtime allocation of memory regions
-Message-ID: <cover.1591040037.git.ps@pks.im>
+Subject: [RFC PATCH 1/3] mm: allow dynamically requesting additional memory
+ regions
+Message-ID: <8a22ae28960778d1f536dcc01e9b989d1af674aa.1591040037.git.ps@pks.im>
+References: <cover.1591040037.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="7JfCtLOvnd9MIVvH"
+ protocol="application/pgp-signature"; boundary="liOOAslEiF7prFVr"
 Content-Disposition: inline
+In-Reply-To: <cover.1591040037.git.ps@pks.im>
 Received-SPF: pass client-ip=64.147.123.21; envelope-from=ps@pks.im;
  helo=wout5-smtp.messagingengine.com
 X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/01 15:33:50
@@ -87,73 +91,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2020 19:33:55 -0000
+X-List-Received-Date: Mon, 01 Jun 2020 19:33:56 -0000
 
 
---7JfCtLOvnd9MIVvH
+--liOOAslEiF7prFVr
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-Hi,
+Currently, all platforms will set up their heap on initialization of the
+platform code. While this works mostly fine, it poses some limitations
+on memory management on us. Most notably, allocating big chunks of
+memory in the gigabyte range would require us to pre-request this many
+bytes from the firmware and add it to the heap from the beginning on
+some platforms like EFI. As this isn't needed for most configurations,
+it is inefficient and may even negatively impact some usecases when
+chainloading. Nonetheless, allocating big chunks of memory is required
+sometimes, where one example is the upcoming support for the Argon2 key
+derival function in LUKS2.
 
-as you may be aware, LUKS2 currently doesn't support the Argon2 key
-derival function (KDF). While the implementation itself isn't much of a
-problem in theory, one issue we currently have is that Argon2 is a
-memory-safe KDF and thus requires huge chunks of memory. The memory
-management subsystem isn't currently up to task to handle huge
-allocations on all platforms. So back in March, we decided to improve
-the MM subsystem first before landing Argon2 support.
+In order to avoid pre-allocating big chunks of memory, this commit
+implements a runtime mechanism to add more pages to the system. When
+a given allocation cannot be currently be satisfied, we'll call a given
+callback set up by the platform's own memory management subsystem,
+asking it to add a memory area with at least `n` bytes. If this
+succeeds, we retry searching for a valid memory region, which should now
+succeed.
 
-This patch series is a first RFC to ask for feedback on my chosen
-approach. It implements a new callback that may be set up by the
-platform-MM-implementation. In case currently allocated memory regions
-don't have sufficient bytes available to satisfy a given memory
-allocation, the callback will be invoked in order to make an additional
-memory region available that can satisfy the request.
+Signed-off-by: Patrick Steinhardt <ps@pks.im>
+---
+ grub-core/kern/mm.c | 11 ++++++++++-
+ include/grub/mm.h   | 13 +++++++++++++
+ 2 files changed, 23 insertions(+), 1 deletion(-)
 
-As such, we avoid all the downsides of pre-allocating a huge heap and
-can just dynamically handle any huge requests.
-
-I only compile-tested the code, meaning it probably won't work
-out-of-the-box. My intention is mainly to first get an agreement on
-whether this seems like a sensible approach to fix the problem.
-
-Patrick
-
-Patrick Steinhardt (3):
-  mm: allow dynamically requesting additional memory regions
-  efi: mm: extract function to add memory regions
-  efi: mm: implement runtime addition of pages
-
- grub-core/kern/efi/mm.c | 66 +++++++++++++++++------------------------
- grub-core/kern/mm.c     | 11 ++++++-
- include/grub/mm.h       | 13 ++++++++
- 3 files changed, 50 insertions(+), 40 deletions(-)
-
+diff --git a/grub-core/kern/mm.c b/grub-core/kern/mm.c
+index ee88ff611..e4badd104 100644
+--- a/grub-core/kern/mm.c
++++ b/grub-core/kern/mm.c
+@@ -79,6 +79,7 @@
+ =0C
+=20
+ grub_mm_region_t grub_mm_base;
++grub_mm_region_func_t grub_mm_region_fn;
+=20
+ /* Get a header from the pointer PTR, and set *P and *R to a pointer
+    to the header and a pointer to its region, respectively. PTR must
+@@ -358,8 +359,16 @@ grub_memalign (grub_size_t align, grub_size_t size)
+       count++;
+       goto again;
+=20
+-#if 0
+     case 1:
++      /* Request additional pages.  */
++      count++;
++
++      if (grub_mm_region_fn && grub_mm_region_fn (size, GRUB_MM_REGION_CON=
+SECUTIVE) =3D=3D GRUB_ERR_NONE)
++	goto again;
++
++      /* fallthrough */
++#if 0
++    case 2:
+       /* Unload unneeded modules.  */
+       grub_dl_unload_unneeded ();
+       count++;
+diff --git a/include/grub/mm.h b/include/grub/mm.h
+index 28e2e53eb..227e8b54c 100644
+--- a/include/grub/mm.h
++++ b/include/grub/mm.h
+@@ -20,6 +20,7 @@
+ #ifndef GRUB_MM_H
+ #define GRUB_MM_H	1
+=20
++#include <grub/err.h>
+ #include <grub/types.h>
+ #include <grub/symbol.h>
+ #include <config.h>
+@@ -28,6 +29,18 @@
+ # define NULL	((void *) 0)
+ #endif
+=20
++enum {
++  GRUB_MM_REGION_CONSECUTIVE =3D 1 << 0,
++};
++
++/* Function used to request memory regions of `grub_size_t` bytes. The sec=
+ond
++ * parameter is a bitfield of `GRUB_MM_REGION` flags.  */
++typedef grub_err_t (*grub_mm_region_func_t) (grub_size_t, unsigned);
++
++/* Set this function pointer to enable adding memory-regions at runtime in=
+ case
++ * a memory allocation cannot be satisfied with existing regions.  */
++extern grub_mm_region_func_t EXPORT_VAR(grub_mm_region_fn);
++
+ void grub_mm_init_region (void *addr, grub_size_t size);
+ void *EXPORT_FUNC(grub_malloc) (grub_size_t size);
+ void *EXPORT_FUNC(grub_zalloc) (grub_size_t size);
 --=20
 2.26.2
 
 
---7JfCtLOvnd9MIVvH
+--liOOAslEiF7prFVr
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl7VWEgACgkQVbJhu7ck
-PpSjIg/+OrSYWPj+RMkhWaspcLqp4/fYjDx1swdPHMH1pCUcJy2X4JXheNFrCCD7
-gfImsIKKgn0L9Q9QBDXH3+7DupDHqh+LYppz+lYzwffDFjxFwSwajaWAlwTfJ1OZ
-RHKsoRWf/mT0FVMLdL9zeZATBJg0Qyjj2qlBndAEK+4xmf3f0PCaA9GpwDXkR32K
-yuNuBRAF3Cfd5ZdsWRokk0naZPfm0tkNq3B53KpDC4mE5gxV97VRfq1hOBSIpoSs
-wEq/DYVoAykkAGNDUo20V9Cc07fhjJSuCO8hakI07LwF/QMkSM3B0KDyHewOGAQe
-PK4s8i5iY5DRrFhPzBr01pibD2s49I9QT1CtKtr7Z2BXqWgiEYUkXrLTo+L0snIV
-arUedT1YbTbaB6E0GGnCEhKlgNiRNVKWLJ2jP34lsMMZ85vjFiZrL3ePiAbg+Z7K
-zZQYwJWMnsRsGzKbV3dLNsTsNr8YoKXnQxqsepxCZJlQye+C5/LeqyN7h+/8TT59
-Xgtj0c0PTeff8kZLAYPXqtohC0NTotURnIZFXXhVIbcKoeDLazd1maf+OKnyAiDc
-336V5GsKOcs+DZFtBt8PLvRqVQGeI2HW+ICLg3DqnY7nAQcf2b02Rih5raFILKoE
-bVi1gib+s4fLr0v4w+mWq/oksWC94fRBqSqeDijnCKG6FpNWVMk=
-=RG9r
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl7VWE0ACgkQVbJhu7ck
+PpQogg//Qf+C2I2akbNVHAvM0GHz2spi44jmKfcj/p5PnPQ6scqIJgOzfRHmOmTL
+Okc6eys2r521jv2nCzvj6aq0u68kWcIf3mZQLi75sndvmkydFrPJw9jNBbfCe6IB
+pjH/txr1f+xyoNuGZ9GaQXNufz/pQhQ3CadiIFPy/7gR9wL6kc2MIIbi3Bv+Ezr4
+zGO5yuBiSaV4hvK6MEIXZFVOrfAY4Ik0/zgzKrCBINVUIHDZ0HvIHlwx67stPQtq
+rpXmy9uDeCd7GBk6MSJeqNsbSVBaVUXUPPTUzkGKBY4gRfr2IbsVP79jD18v+qKs
+0sNNh0PmvR0jEE3sBvkTRtMwp1t25CZRBbDSMDBSiy0Elh2waM3m9h4GvC4praYG
+DHEvscgO57I3cZJ0ieCr5K4RGnfBuxBbltIJKdClva1HS05CzEqj0eE7FpEghTUc
+TJES46SluSRjMwlTXehG2cofD5IN6bsfXoVpiu1eHaR3ZqYYJXiYLs8jG0cCQgvm
+1OqB2c+GJBf7IaG6qD0VsHVN5ngkwwAc4DrwnByOmWtQWa2HJBzyw5Cea3W/AFIT
+BDU7B/TKqMEdmv0/kL6eoj1t1NZdoLboUiMDSYqXhkSBv5XY+oZdTukTkAW1Gbm4
+dna8dBaSfNs4eBEZ9ARIlKV1yhroNwm4S6SkbzxVGf9smpQN8Ho=
+=zMg0
 -----END PGP SIGNATURE-----
 
---7JfCtLOvnd9MIVvH--
+--liOOAslEiF7prFVr--
 
