@@ -1,82 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jfqCD-0006kK-Nx
-	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 15:34:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48230)
+	id 1jfqHv-0001zl-5a
+	for mharc-grub-devel@gnu.org; Mon, 01 Jun 2020 15:39:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48946)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jfqCC-0006gj-34
- for grub-devel@gnu.org; Mon, 01 Jun 2020 15:34:04 -0400
-Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:39135)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jfqCB-00026O-3X
- for grub-devel@gnu.org; Mon, 01 Jun 2020 15:34:03 -0400
-Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id CEDC5A49;
- Mon,  1 Jun 2020 15:34:01 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Mon, 01 Jun 2020 15:34:02 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=0Nb42o/5ImlDQSwxV0HP6Oae4iY
- IQiMWq5tWKMCa0MI=; b=bF0wa8uLWFhQAeoEgW9K+xs+ysr+00SsiD2nUoJqpWt
- 9dOFGMyZy0UYuuLscPLsat4LV4mbkhHXB1SWvcWg+Dch0gEVAEd0W8MdU/r/cKQI
- Wc5cL7VxKuomGK2SCtUAYwqne5+8WsP/2ZZwqMgarQRF+PF2AKsyu70nYapmLOtx
- /52BCkSY3yjElVZuP9IRG7hh3hx5FANkUO88tFjRzcqt3T4M4jrmeVM2u9daZDB+
- g0+rB2Ky7vwiKoXNyEadZx1w5XJViUeO+HUCfbMksgsD1o1RdVc7vWuc80hg5Sn1
- mqOlq7kc3Fd5ydhPrY4ryNiofO6fyAKnRYQEm3+SKoA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm2; bh=0Nb42o
- /5ImlDQSwxV0HP6Oae4iYIQiMWq5tWKMCa0MI=; b=bHa/bhA1j4IBqQBJDmYFYM
- U0sotWBmnJdJr/5XxpaKlCqVHLqnQCQ9pzq5Xr5uSycmEibZ2l20zJ+i8AwvgY4Z
- MSOY0GIZZGnnX/3NdpPkL7KB9SgHWBxMCkXQVdtoZeXYgfIuKjpCqUWMGdt6bf61
- jHbTbmbb8iXw1hPSm8ovb+lpDXCU5Un3QQ4XN/RLN2RlOIjqaHNfIFmzVjUOJZMA
- JbgvW6tDmnr0kVDFo+RXA5W0SvpqxrKlzrJnc1UJ3mD0SlFfT4tzXluM3/f+7bJ6
- WErG73KGGpavBaQMNUiZAkrroEbJcAp0wPJrJ/CxuVbHFmPnUC9Tj28NgloAtRwg
- ==
-X-ME-Sender: <xms:KVjVXitpsWwxGaQBIJGHowAplz6wyTOG_vJWiZuOChO6WZ8r680T8w>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduhedrudefhedgudeftdcutefuodetggdotefrod
- ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
- necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
- enucfjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
- ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
- hrnhepheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfh
- necukfhppeejjedrudefrddvfedurddvtdefnecuvehluhhsthgvrhfuihiivgepvdenuc
- frrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:KVjVXneFoDHH0JFu4wemLPkZjeSjcyOKtJbwgwBVfw1Y6JpmmjzHAg>
- <xmx:KVjVXtwVVowlNiWS-U24HJTp3rxUiod1fCLeScoYEbDpRWTLww83zg>
- <xmx:KVjVXtNi_kt6SdwUN7FqiWj4H5JFLrl8CvZfLcfPzP26wi6-AFTfeQ>
- <xmx:KVjVXjJQjbuVD8jBX1wKKL8lcwjsszaCW24qr4E4VHbm0t-cNLWp8g>
-Received: from vm-mail.pks.im (x4d0de7cb.dyn.telefonica.de [77.13.231.203])
- by mail.messagingengine.com (Postfix) with ESMTPA id BB0A530624CC;
- Mon,  1 Jun 2020 15:34:00 -0400 (EDT)
-Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id eb2f3794
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Mon, 1 Jun 2020 19:33:59 +0000 (UTC)
-Date: Mon, 1 Jun 2020 21:34:48 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Leif Lindholm <leif@nuviainc.com>, Daniel Kiper <dkiper@net-space.pl>
-Subject: [RFC PATCH 3/3] efi: mm: implement runtime addition of pages
-Message-ID: <008b751dbc5555bc14ef05d9f05857a4ae1cf111.1591040037.git.ps@pks.im>
-References: <cover.1591040037.git.ps@pks.im>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="GvXjxJ+pjyke8COw"
-Content-Disposition: inline
-In-Reply-To: <cover.1591040037.git.ps@pks.im>
-Received-SPF: pass client-ip=64.147.123.21; envelope-from=ps@pks.im;
- helo=wout5-smtp.messagingengine.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/01 15:33:50
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ (Exim 4.90_1) (envelope-from <luto@amacapital.net>)
+ id 1jfqHt-0001zH-1i
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 15:39:57 -0400
+Received: from mail-pf1-x441.google.com ([2607:f8b0:4864:20::441]:37099)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <luto@amacapital.net>)
+ id 1jfqHr-00033i-IF
+ for grub-devel@gnu.org; Mon, 01 Jun 2020 15:39:56 -0400
+Received: by mail-pf1-x441.google.com with SMTP id a4so3939354pfo.4
+ for <grub-devel@gnu.org>; Mon, 01 Jun 2020 12:39:54 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amacapital-net.20150623.gappssmtp.com; s=20150623;
+ h=content-transfer-encoding:from:mime-version:subject:date:message-id
+ :references:cc:in-reply-to:to;
+ bh=uhiHHIxjB/bjQ93YSD/lAs3/au9BCMqjzPLjbXnYLRY=;
+ b=si1BWPtnq1T2kQOmc+tCiCLJCHrzl1/xb2TbMtECfkjWeMnAOh1GSlwdlcxOVrpq05
+ ugVzD2y04MXMbLDlqVSr9YqwZmtz3X6aJWw03zLnjgdVpNIGAgbmjhBYTZase73V4HTL
+ Rr3NAIas3jMVjFtAItzvNQdYUN2aYufgQZDFmAvbNogvlBkUblzpqVPcz1PlyHFdvjbX
+ vT5Ip1fSHJodwvw4XT4GFaBWGVRyrdT7+1wMBo8Mo3ca2eo+3m2r/VsOs0ULOr2NHnff
+ OshOLtdcUOys3fibGcC6sm5utjEeB6TNevUAaJWFC8+ReGY22hB3ldSFP7AZPod4y5TZ
+ WhHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:content-transfer-encoding:from:mime-version
+ :subject:date:message-id:references:cc:in-reply-to:to;
+ bh=uhiHHIxjB/bjQ93YSD/lAs3/au9BCMqjzPLjbXnYLRY=;
+ b=K7MnB/H2XAsarf2tsfFhiIAicUpm0+CAjmEPS3k2s1STf6jraCfFOtsqQanB97TNNQ
+ FjL+aah57VdQBINiLZgwdxhZIM0I4NYGbk0yQZgLStgLxxZxZqgaqzbXX55YPJ3rG4eW
+ ffq7TeFSLUCcl3YXtQi6+mm+EjNinuRwZiKoFbpvhDDTDPE6lURqdeIHFyzhfkX5kvkT
+ bID3yWgTPc9DIPtrI6MYLuVHDTjpCiqH8IYy4KPVU1b7pWVbt3XKvOHkMybQCnBSbQHE
+ eGfdP4dnfOu6wf2w177Zqsuk45D5a/ghDl3Te4EH9t/L6UZfiVpaJsjg+6UuAHS7nzzY
+ Xfrg==
+X-Gm-Message-State: AOAM530gvhOG2CgkRiPLUKNOraWveLWWjKciJfdJFBqj+wFW4Sza3ZVs
+ qEcsWF7C8VLoOJJ9k11omBMvTw==
+X-Google-Smtp-Source: ABdhPJz7ntRFBVsI4R4lQUKhrZSwPoyIC3XgZ4XGGZM/gnY0irtlLyngYupTQFBd8yqnMmVfpxL/OQ==
+X-Received: by 2002:aa7:8084:: with SMTP id v4mr22449750pff.211.1591040393283; 
+ Mon, 01 Jun 2020 12:39:53 -0700 (PDT)
+Received: from ?IPv6:2601:646:c200:1ef2:4c36:c319:254d:f36c?
+ ([2601:646:c200:1ef2:4c36:c319:254d:f36c])
+ by smtp.gmail.com with ESMTPSA id z140sm210921pfc.135.2020.06.01.12.39.52
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 01 Jun 2020 12:39:52 -0700 (PDT)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+From: Andy Lutomirski <luto@amacapital.net>
+Mime-Version: 1.0 (1.0)
+Subject: Re: [GRUB PATCH RFC 00/18] i386: Intel TXT secure launcher
+Date: Mon, 1 Jun 2020 12:39:50 -0700
+Message-Id: <120CC5EB-297D-46C4-91FC-E9D6E5B88C18@amacapital.net>
+References: <8c82e8e4-d6bb-7cba-dd32-378dd1c30f3e@apertussolutions.com>
+Cc: Andy Lutomirski <luto@kernel.org>, Daniel Kiper <daniel.kiper@oracle.com>,
+ Lukasz Hawrylko <lukasz.hawrylko@linux.intel.com>, grub-devel@gnu.org,
+ LKML <linux-kernel@vger.kernel.org>, trenchboot-devel@googlegroups.com,
+ X86 ML <x86@kernel.org>, alexander.burmashev@oracle.com,
+ Andrew Cooper <andrew.cooper3@citrix.com>,
+ Ard Biesheuvel <ard.biesheuvel@linaro.org>, eric.snowberg@oracle.com,
+ javierm@redhat.com, kanth.ghatraju@oracle.com,
+ Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>, krystian.hebel@3mdeb.com,
+ michal.zygowski@3mdeb.com, Matthew Garrett <mjg59@google.com>,
+ phcoder@gmail.com, piotr.krol@3mdeb.com, Peter Jones <pjones@redhat.com>,
+ Ross Philipson <ross.philipson@oracle.com>
+In-Reply-To: <8c82e8e4-d6bb-7cba-dd32-378dd1c30f3e@apertussolutions.com>
+To: "Daniel P. Smith" <dpsmith@apertussolutions.com>
+X-Mailer: iPhone Mail (17E262)
+Received-SPF: pass client-ip=2607:f8b0:4864:20::441;
+ envelope-from=luto@amacapital.net; helo=mail-pf1-x441.google.com
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_PASS=-0.001,
  URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -90,107 +89,147 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 01 Jun 2020 19:34:04 -0000
+X-List-Received-Date: Mon, 01 Jun 2020 19:39:57 -0000
 
 
---GvXjxJ+pjyke8COw
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> On Jun 1, 2020, at 10:56 AM, Daniel P. Smith <dpsmith@apertussolutions.com=
+> wrote:
+>=20
+> =EF=BB=BFOn 6/1/20 12:51 PM, Andy Lutomirski wrote:
+>>> On Mon, Jun 1, 2020 at 8:33 AM Daniel P. Smith
+>>> <dpsmith@apertussolutions.com> wrote:
+>>>=20
+>>> On 5/7/20 7:06 AM, Daniel Kiper wrote:
+>>>> Hi =C5=81ukasz,
+>>>>=20
+>>>> On Tue, May 05, 2020 at 04:38:02PM +0200, Lukasz Hawrylko wrote:
+>>>>>> On Tue, 2020-05-05 at 01:21 +0200, Daniel Kiper wrote:
+>>>=20
+>>> ...
+>>>=20
+>>>>> In OS-MLE table there is a buffer for TPM event log, however I see tha=
+t
+>>>>> you are not using it, but instead allocate space somewhere in the
+>>>>=20
+>>>> I think that this part requires more discussion. In my opinion we shoul=
+d
+>>>> have this region dynamically allocated because it gives us more flexibi=
+lity.
+>>>> Of course there is a question about the size of this buffer too. I am
+>>>> not sure about that because I have not checked yet how many log entries=
 
-Adjust the interface of `grub_efi_mm_add_regions ()` to take a set of
-`GRUB_MM_REGION_*` flags, which most notably is currently only the
-`CONSECUTVE` flag. This allows us to set the function up as callback for
-the memory subsystem and have it call out to us in case there's not
-enough pages available in the current heap.
+>>>> are created by the SINIT ACM. Though probably it should not be large...=
 
-Signed-off-by: Patrick Steinhardt <ps@pks.im>
----
- grub-core/kern/efi/mm.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+>>>>=20
+>>>>> memory. I am just wondering if, from security perspective, it will be
+>>>>> better to use memory from TXT heap for event log, like we do in TBOOT.=
 
-diff --git a/grub-core/kern/efi/mm.c b/grub-core/kern/efi/mm.c
-index 76f0f6a0f..092097355 100644
---- a/grub-core/kern/efi/mm.c
-+++ b/grub-core/kern/efi/mm.c
-@@ -468,7 +468,8 @@ static void
- add_memory_regions (grub_efi_memory_descriptor_t *memory_map,
- 		    grub_efi_uintn_t desc_size,
- 		    grub_efi_memory_descriptor_t *memory_map_end,
--		    grub_efi_uint64_t required_pages)
-+		    grub_efi_uint64_t required_pages,
-+		    char consecutive)
- {
-   grub_efi_memory_descriptor_t *desc;
-=20
-@@ -482,6 +483,10 @@ add_memory_regions (grub_efi_memory_descriptor_t *memo=
-ry_map,
-=20
-       start =3D desc->physical_start;
-       pages =3D desc->num_pages;
-+
-+      if (pages < required_pages && consecutive)
-+	continue;
-+
-       if (pages > required_pages)
- 	{
- 	  start +=3D PAGES_TO_BYTES (pages - required_pages);
-@@ -543,7 +548,7 @@ print_memory_map (grub_efi_memory_descriptor_t *memory_=
-map,
- #endif
-=20
- static grub_err_t
--grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes)
-+grub_efi_mm_add_regions (grub_efi_uint64_t required_bytes, unsigned flags)
- {
-   grub_efi_memory_descriptor_t *memory_map;
-   grub_efi_memory_descriptor_t *memory_map_end;
-@@ -597,7 +602,8 @@ grub_efi_mm_add_regions (grub_efi_uint64_t required_byt=
-es)
-   /* Allocate memory regions for GRUB's memory management.  */
-   add_memory_regions (filtered_memory_map, desc_size,
- 		      filtered_memory_map_end,
--		      BYTES_TO_PAGES (required_bytes));
-+		      BYTES_TO_PAGES (required_bytes),
-+		      flags & GRUB_MM_REGION_CONSECUTIVE);
-=20
- #if 0
-   /* For debug.  */
-@@ -622,8 +628,9 @@ grub_efi_mm_add_regions (grub_efi_uint64_t required_byt=
-es)
- void
- grub_efi_mm_init (void)
- {
--  if (grub_efi_mm_add_regions (DEFAULT_HEAP_SIZE) !=3D GRUB_ERR_NONE)
-+  if (grub_efi_mm_add_regions (DEFAULT_HEAP_SIZE, 0) !=3D GRUB_ERR_NONE)
-     grub_fatal (grub_errmsg);
-+  grub_mm_region_fn =3D grub_efi_mm_add_regions;
- }
-=20
- #if defined (__aarch64__) || defined (__arm__) || defined (__riscv)
---=20
-2.26.2
+>>>>=20
+>>>> Appendix F, TPM Event Log, has following sentence: There are no
+>>>> requirements for event log to be in DMA protected memory =E2=80=93 SINI=
+T will
+>>>> not enforce it.
+>>>>=20
+>>>> I was thinking about it and it seems to me that the TPM event log does
+>>>> not require any special protections. Any changes in it can be quickly
+>>>> detected by comparing hashes with the TPM PCRs. Does not it?
+>>>>=20
+>>>=20
+>>> I think it would be beneficial to consider the following in deciding
+>>> where the log is placed. There are two areas of attack/manipulation that=
 
+>>> need to be considered. The first area is the log contents itself, which
+>>> as Daniel has pointed out, the log contents do not really need to be
+>>> protected from tampering as that would/should be detected during
+>>> verification by the attestor. The second area that we need to consider
+>>> is the log descriptors themselves. If these are in an area that can be
+>>> manipulated, it is an opportunity for an attacker to attempt to
+>>> influence the ACM's execution. For a little perspective, the ACM
+>>> executes from CRAM to take the most possible precaution to ensure that
+>>> it cannot be tampered with during execution. This is very important
+>>> since it runs a CPU mode (ACM Mode) that I would consider to be higher
+>>> (or lower depending on how you view it) than SMM. As a result, the txt
+>>> heap is also included in what is mapped into CRAM. If the event log is
+>>> place in the heap, this ensures that the ACM is not using memory outside=
 
---GvXjxJ+pjyke8COw
-Content-Type: application/pgp-signature; name="signature.asc"
+>>> of CRAM during execution. Now as Daniel has pointed out, the down side
+>>> to this is that it greatly restricts the log size and can only be
+>>> managed by a combination of limiting the number of events and
+>>> restricting what content is carried in the event data field.
+>>=20
+>> Can you clarify what the actual flow of control is?  If I had to guess, i=
+t's:
+>>=20
+>> GRUB (or other bootloader) writes log.
+>>=20
+>> GRUB transfers control to the ACM.  At this point, GRUB is done
+>> running and GRUB code will not run again.
+>>=20
+>> ACM validates system configuration and updates TPM state using magic
+>> privileged TPM access.
+>>=20
+>> ACM transfers control to the shiny new Linux secure launch entry point
+>>=20
+>> Maybe this is right, and maybe this is wrong.  But I have some
+>> questions about this whole setup.  Is the ACM code going to inspect
+>> this log at all?  If so, why?  Who supplies the ACM code?  If the ACM
+>> can be attacked by putting its inputs (e.g. this log) in the wrong
+>> place in memory, why should this be considered anything other than a
+>> bug in the ACM?
+>=20
+> There is a lot behind that, so to get a complete detail of the event
+> sequence I would recommend looking at Section Vol. 2D 6.2.3 (pg Vol. 2D
+> 6-5/ pdf pg 2531), 6.3 GETSEC[ENTERACCS](pg 6-10 Vol. 2D/pdf pg 2546),
+> and 6.3 GETSEC[SENTER](pg Vol. 2D 6-21/pdf pg 2557) in the Intel SDM[1].
+> Section 6.2.3 gives a slightly detailed overview. Section
+> GETSEC[ENTERACCS] details the requirements/procedures for entering AC
+> execution mode and ACRAM (Authenticated CRAM) and section GETSEC[SENTER]
+> will detail requirements/procedures for SENTER.
+>=20
+> To answer you additional questions I would say if you look at all the
+> work that goes into protecting the ACM execution, why would you want to
+> then turn around and have it use memory outside of the protected region.
+> On the other hand, you are right, if the Developer's Guide says it
+> doesn't need to be protected and someone somehow finds a way to cause a
+> failure in the ACM through the use of a log outside of CRAM, then
+> rightfully that is a bug in the ACM. This is why I asked about making it
+> configurable, paranoid people could set the configuration to use the
+> heap and all others could just use an external location.
 
------BEGIN PGP SIGNATURE-----
+And this provides no protection whatsoever to paranoid people AFAICS, unless=
+ the location gets hashed before any processing occurs.
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl7VWFcACgkQVbJhu7ck
-PpQq7A/+KxPjbJ+WZRSY/Z73NPZCIkSwSsCOpiheKhV1R0QruJJ9z5VW9krIlQh7
-yAelCu3PTG9Df+lsBlNvyZrKBnpCm9S3KqeYexJk3k553ysIbfnQjXCigCgbFCOH
-bYGTlvyyWiEo4fJ3VVsjCRb/G1kKuiul4OnmmOJyyDXXFew6eoiSkPLaHbzrI8rn
-d+AWuS3NtWlK9VzY8kGnwMAgWLvWBopC8ndYACqIlQ3KzwnALfNcVJ0JD1jHM+Y5
-R/wiFgBMn/qEMibpjlFz6cvasok2VnLDM4/VHw5CXhqXR6hySR/lxMOx2/ZjB3DP
-DTsXXLY6LtaZKJFHZRL5AlPibr1T3ZujKgJn3lnkdhbn+s0XiAQOUDZqfrS5xoUA
-mvp3BGxg3VuJHtGhvaZB20zMFj3NC1Yjbl52EIj8c33lCefFrJQDz/VX+UWjbZ/Y
-lSo+8XzULVOAOXAj8Ptu/MAnLKoAitq70U30eSuaWwrgqNZUCv3YnwMfy/aP1Ivp
-DH7ckF0ktN26SAKhqarTpiHSegiqetaijaRj4gHTU/ELXx1fTR55WHJzO9msFdpq
-iY/tyGPjacmHrTPbkjnqf/vo4OiA2q6HR/sxESTFoDV1dVzHHr0N1QPp53eMkZ8+
-ibhniiZqE+2kL6Mil5BPmo0mXM7O6Z9LwM0QlPhtOMER1N4rTNM=
-=8+LM
------END PGP SIGNATURE-----
+But you haven=E2=80=99t answered the most important question: what is the AC=
+M doing with this log?  I feel like a lot of details are being covered but t=
+he big picture is missing.
 
---GvXjxJ+pjyke8COw--
+>=20
+>> If GRUB is indeed done by the time anyone consumes the log, why does
+>> GRUB care where the log ends up?
+>=20
+> This is because the log buffer allocation was made the responsibility of
+> the pre-launch environment, in this case GRUB, and is communicated to
+> the ACM via the os_to_mle structure.
+>=20
+>> And finally, the log presumably has nonzero size, and it would be nice
+>> not to pin some physical memory forever for the log.  Could the kernel
+>> copy it into tmpfs during boot so it's at least swappable and then
+>> allow userspace to delete it when userspace is done with it?
+>>=20
+>=20
+> Actually yes we will want to do that because when we move to enabling
+> relaunching, an implementation may want to preserve the log from the
+> last launch before triggering the new launch which will result in a
+> reset of the DRTM PCRs and an overwriting the log.
+
+I=E2=80=99m having a bit of trouble understanding how this log is useful for=
+ a relaunch. At the point that you=E2=80=99re relaunching, the log is even l=
+ess trustworthy than on first launch. At least on first launch, if you dial u=
+p your secure and verified boot settings tight enough, you can have some deg=
+ree of confidence in the boot environment. But on a relaunch, I don=E2=80=99=
+t see how the log is useful for anything more than any other piece of kernel=
+ memory.
+
+What am I missing?
+
 
