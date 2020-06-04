@@ -1,22 +1,22 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jggpb-0007K5-FL
+	id 1jggpb-0007KS-VJ
 	for mharc-grub-devel@gnu.org; Wed, 03 Jun 2020 23:46:15 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51642)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51644)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
- id 1jggpZ-0007Fl-K0
+ id 1jggpZ-0007GP-T7
  for grub-devel@gnu.org; Wed, 03 Jun 2020 23:46:13 -0400
-Received: from cyberdimension.org ([2001:910:1314:ffff::1]:51798
+Received: from cyberdimension.org ([2001:910:1314:ffff::1]:51814
  helo=gnutoo.cyberdimension.org)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
  (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
- id 1jggpX-0006Mp-KM
+ id 1jggpY-0006NG-FN
  for grub-devel@gnu.org; Wed, 03 Jun 2020 23:46:13 -0400
 Received: from gnutoo.cyberdimension.org (localhost [127.0.0.1])
- by cyberdimension.org (OpenSMTPD) with ESMTP id 55af26ca;
- Thu, 4 Jun 2020 03:42:38 +0000 (UTC)
+ by cyberdimension.org (OpenSMTPD) with ESMTP id 708db721;
+ Thu, 4 Jun 2020 03:42:39 +0000 (UTC)
 Received: from primarylaptop.localdomain (localhost.localdomain [::1])
- by gnutoo.cyberdimension.org (OpenSMTPD) with ESMTP id 3b94fabe;
+ by gnutoo.cyberdimension.org (OpenSMTPD) with ESMTP id 7b027a8a;
  Thu, 4 Jun 2020 03:42:38 +0000 (UTC)
 From: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
 To: Patrick Steinhardt <ps@pks.im>,
@@ -24,9 +24,10 @@ To: Patrick Steinhardt <ps@pks.im>,
 Cc: The development of GNU GRUB <grub-devel@gnu.org>,
  John Lane <john@lane.uk.net>,
  Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-Subject: [PATCH v4][ 4/6] cryptodisk: add support for LUKS1 detached headers
-Date: Thu,  4 Jun 2020 05:43:22 +0200
-Message-Id: <20200604034324.4565-5-GNUtoo@cyberdimension.org>
+Subject: [PATCH v4][ 5/6] cryptodisk: enable the backends to implement key
+ files
+Date: Thu,  4 Jun 2020 05:43:23 +0200
+Message-Id: <20200604034324.4565-6-GNUtoo@cyberdimension.org>
 X-Mailer: git-send-email 2.26.2
 In-Reply-To: <20200604034324.4565-1-GNUtoo@cyberdimension.org>
 References: <20200604034324.4565-1-GNUtoo@cyberdimension.org>
@@ -53,115 +54,260 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 04 Jun 2020 03:46:13 -0000
+X-List-Received-Date: Thu, 04 Jun 2020 03:46:14 -0000
 
 From: John Lane <john@lane.uk.net>
 
-cryptsetup supports having a detached header through the
---header command line argument for both LUKS1 and LUKS2.
-
-This adds support for LUKS1 detached headers.
-
 Signed-off-by: John Lane <john@lane.uk.net>
-GNUtoo@cyberdimension.org: rebase, small fixes, commit message
+GNUtoo@cyberdimension.org: rebase, patch split, small fixes, commit message
 Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+Reviewed-by: Patrick Steinhardt <ps@pks.im>
 ---
- grub-core/disk/luks.c | 48 ++++++++++++++++++++++++++++++-------------
- 1 file changed, 34 insertions(+), 14 deletions(-)
+Changelog since v3:
+-------------------
+- Fixed the size formating with PRIuGRUB_SIZE
+- Added Reviewed-by
+---
+ grub-core/disk/cryptodisk.c | 89 ++++++++++++++++++++++++++++++++++++-
+ grub-core/disk/geli.c       |  7 +--
+ grub-core/disk/luks.c       |  7 ++-
+ grub-core/disk/luks2.c      |  7 +--
+ include/grub/cryptodisk.h   |  5 ++-
+ include/grub/file.h         |  2 +
+ 6 files changed, 108 insertions(+), 9 deletions(-)
 
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index ffeb679d1..0b20908ac 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -23,6 +23,7 @@
- #include <grub/dl.h>
- #include <grub/err.h>
- #include <grub/disk.h>
-+#include <grub/file.h>
- #include <grub/crypto.h>
- #include <grub/partition.h>
- #include <grub/i18n.h>
-@@ -76,17 +77,23 @@ luks_scan (grub_disk_t disk, const char *check_uuid, int check_boot,
-   char ciphername[sizeof (header.cipherName) + 1];
-   char ciphermode[sizeof (header.cipherMode) + 1];
-   char hashspec[sizeof (header.hashSpec) + 1];
--  grub_err_t err;
--
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index 6ad2e486e..b86309ed3 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -42,6 +42,9 @@ static const struct grub_arg_option options[] =
+     {"all", 'a', 0, N_("Mount all."), 0, 0},
+     {"boot", 'b', 0, N_("Mount all volumes with `boot' flag set."), 0, 0},
+     {"header", 'H', 0, N_("Read header from file"), 0, ARG_TYPE_STRING},
++    {"keyfile", 'k', 0, N_("Key file"), 0, ARG_TYPE_STRING},
++    {"keyfile-offset", 'O', 0, N_("Key file offset (bytes)"), 0, ARG_TYPE_INT},
++    {"keyfile-size", 'S', 0, N_("Key file data size (bytes)"), 0, ARG_TYPE_INT},
+     {0, 0, 0, 0, 0, 0}
+   };
+ 
+@@ -972,6 +975,8 @@ grub_util_cryptodisk_get_uuid (grub_disk_t disk)
+ static int check_boot, have_it;
+ static char *search_uuid;
+ static grub_file_t hdr;
++static grub_uint8_t *key, keyfile_buffer[GRUB_CRYPTODISK_MAX_KEYFILE_SIZE];
++static grub_ssize_t key_size;
+ 
+ static void
+ cryptodisk_close (grub_cryptodisk_t dev)
+@@ -1002,7 +1007,7 @@ grub_cryptodisk_scan_device_real (const char *name, grub_disk_t source)
+     if (!dev)
+       continue;
+     
+-    err = cr->recover_key (source, dev, hdr);
++    err = cr->recover_key (source, dev, hdr, key, key_size);
+     if (err)
+     {
+       cryptodisk_close (dev);
+@@ -1112,6 +1117,88 @@ grub_cmd_cryptomount (grub_extcmd_context_t ctxt, int argc, char **args)
+     hdr = NULL;
+ 
+   have_it = 0;
++  key = NULL;
++
++  if (state[4].set) /* keyfile */
++    {
++      const char *p = NULL;
++      grub_file_t keyfile;
++      int keyfile_offset;
++      grub_size_t requested_keyfile_size = 0;
++
++
++      if (state[5].set) /* keyfile-offset */
++	{
++	  keyfile_offset = grub_strtoul (state[5].arg, &p, 0);
++
++	  if (grub_errno != GRUB_ERR_NONE)
++	    return grub_errno;
++
++	  if (*p != '\0')
++	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++			       N_("unrecognized number"));
++	}
++      else
++	{
++	  keyfile_offset = 0;
++	}
++
++      if (state[6].set) /* keyfile-size */
++	{
++	  requested_keyfile_size = grub_strtoul(state[6].arg, &p, 0);
++
++	  if (*p != '\0')
++	    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++			       N_("unrecognized number"));
++
++	  if (grub_errno != GRUB_ERR_NONE)
++	    return grub_errno;
++
++	  if (requested_keyfile_size > GRUB_CRYPTODISK_MAX_KEYFILE_SIZE)
++	    return grub_error(GRUB_ERR_OUT_OF_RANGE,
++			      N_("Key file size exceeds maximum (%"	\
++				 PRIuGRUB_SIZE ")\n"),
++			      GRUB_CRYPTODISK_MAX_KEYFILE_SIZE);
++
++	  if (requested_keyfile_size == 0)
++	    return grub_error(GRUB_ERR_OUT_OF_RANGE,
++			      N_("Key file size is 0\n"));
++	}
++
++
++      keyfile = grub_file_open (state[4].arg,
++				GRUB_FILE_TYPE_CRYPTODISK_ENCRYPTION_KEY);
++      if (!keyfile)
++	return grub_errno;
++
++      if (grub_file_seek (keyfile, keyfile_offset) == (grub_off_t)-1)
++	return grub_errno;
++
++
++      if (requested_keyfile_size)
++	{
++	  if (requested_keyfile_size > (keyfile->size - keyfile_offset))
++	    return grub_error (GRUB_ERR_FILE_READ_ERROR,
++			       N_("Keyfile is too small: "		  \
++				  "requested %" PRIuGRUB_SIZE " bytes, "  \
++				  "but the file only has %" PRIuGRUB_SIZE \
++				  " bytes.\n"),
++			       requested_keyfile_size,
++			       keyfile->size);
++
++	  key_size = requested_keyfile_size;
++	}
++      else
++	{
++	  key_size = keyfile->size - keyfile_offset;
++	}
++
++      if (grub_file_read (keyfile, keyfile_buffer, key_size) != key_size)
++	return grub_error (GRUB_ERR_FILE_READ_ERROR,
++			   (N_("Error reading key file\n")));
++      key = keyfile_buffer;
++    }
++
+   if (state[0].set)
+     {
+       grub_cryptodisk_t dev;
+diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
+index acd09d874..159ac0f96 100644
+--- a/grub-core/disk/geli.c
++++ b/grub-core/disk/geli.c
+@@ -404,7 +404,8 @@ geli_scan (grub_disk_t disk, const char *check_uuid, int boot_only,
+ }
+ 
+ static grub_err_t
+-geli_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr)
++geli_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr,
++		  grub_uint8_t *key, grub_size_t keyfile_size)
+ {
+   grub_size_t keysize;
+   grub_uint8_t digest[GRUB_CRYPTO_MAX_MDLEN];
+@@ -420,8 +421,8 @@ geli_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr)
+   grub_disk_addr_t sector;
+   grub_err_t err;
+ 
 -  /* Detached headers are not implemented yet */
 -  if (hdr)
--    return NULL;
-+  grub_err_t err = GRUB_ERR_NONE;
++  /* Detached headers and keyfiles are not implemented yet */
++  if (hdr || key || keyfile_size)
+     return GRUB_ERR_NOT_IMPLEMENTED_YET;
  
-   if (check_boot)
-     return NULL;
+   if (dev->cipher->cipher->blocksize > GRUB_CRYPTO_MAX_CIPHER_BLOCKSIZE)
+diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
+index 0b20908ac..8dde70d8d 100644
+--- a/grub-core/disk/luks.c
++++ b/grub-core/disk/luks.c
+@@ -161,7 +161,8 @@ luks_scan (grub_disk_t disk, const char *check_uuid, int check_boot,
+ }
  
-   /* Read the LUKS header.  */
--  err = grub_disk_read (disk, 0, 0, sizeof (header), &header);
-+  if (hdr)
-+    {
-+      if (grub_file_seek (hdr, 0) == (grub_off_t) -1)
-+	return NULL;
-+
-+      if (grub_file_read (hdr, &header, sizeof (header)) != sizeof (header))
-+	return NULL;
-+    }
-+  else
-+    err = grub_disk_read (disk, 0, 0, sizeof (header), &header);
-+
-   if (err)
-     {
-       if (err == GRUB_ERR_OUT_OF_RANGE)
-@@ -163,15 +170,22 @@ luks_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr)
-   grub_uint8_t candidate_digest[sizeof (header.mkDigest)];
-   unsigned i;
-   grub_size_t length;
--  grub_err_t err;
-+  grub_err_t err = GRUB_ERR_NONE;
-   grub_size_t max_stripes = 1;
+ static grub_err_t
+-luks_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr)
++luks_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr,
++		  grub_uint8_t *keyfile_bytes, grub_size_t keyfile_bytes_size)
+ {
+   struct grub_luks_phdr header;
+   grub_size_t keysize;
+@@ -175,6 +176,10 @@ luks_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr)
    char *tmp;
-+  grub_uint32_t sector;
+   grub_uint32_t sector;
+ 
++  /* Keyfiles are not implemented yet */
++  if (keyfile_bytes || keyfile_bytes_size)
++     return GRUB_ERR_NOT_IMPLEMENTED_YET;
++
+   if (hdr)
+     {
+       if (grub_file_seek (hdr, 0) == (grub_off_t) -1)
+diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+index bc00e8bbc..6a38a1f4d 100644
+--- a/grub-core/disk/luks2.c
++++ b/grub-core/disk/luks2.c
+@@ -529,7 +529,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+ 
+ static grub_err_t
+ luks2_recover_key (grub_disk_t disk, grub_cryptodisk_t crypt,
+-		   grub_file_t hdr_file)
++		   grub_file_t hdr_file, grub_uint8_t *key,
++		   grub_size_t keyfile_size)
+ {
+   grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
+   char passphrase[MAX_PASSPHRASE], cipher[32];
+@@ -543,8 +544,8 @@ luks2_recover_key (grub_disk_t disk, grub_cryptodisk_t crypt,
+   grub_json_t *json = NULL, keyslots;
+   grub_err_t ret;
  
 -  /* Detached headers are not implemented yet */
-   if (hdr)
--    return GRUB_ERR_NOT_IMPLEMENTED_YET;
-+    {
-+      if (grub_file_seek (hdr, 0) == (grub_off_t) -1)
-+	return grub_errno;
+-  if (hdr_file)
++  /* Detached headers and keyfiles are not implemented yet */
++  if (hdr_file || key || keyfile_size)
+     return GRUB_ERR_NOT_IMPLEMENTED_YET;
+ 
+   ret = luks2_read_header (disk, &header);
+diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+index e24b1b8cb..6d2610f93 100644
+--- a/include/grub/cryptodisk.h
++++ b/include/grub/cryptodisk.h
+@@ -55,6 +55,8 @@ typedef enum
+ #define GRUB_CRYPTODISK_GF_BYTES (1U << GRUB_CRYPTODISK_GF_LOG_BYTES)
+ #define GRUB_CRYPTODISK_MAX_KEYLEN 128
+ 
++#define GRUB_CRYPTODISK_MAX_KEYFILE_SIZE 8192
 +
-+      if (grub_file_read (hdr, &header, sizeof (header)) != sizeof (header))
-+	return grub_errno;
-+    }
-+  else
-+    err = grub_disk_read (source, 0, 0, sizeof (header), &header);
+ struct grub_cryptodisk;
  
--  err = grub_disk_read (source, 0, 0, sizeof (header), &header);
-   if (err)
-     return err;
+ typedef gcry_err_code_t
+@@ -110,7 +112,8 @@ struct grub_cryptodisk_dev
+   grub_cryptodisk_t (*scan) (grub_disk_t disk, const char *check_uuid,
+ 			     int boot_only, grub_file_t hdr);
+   grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev,
+-			     grub_file_t hdr);
++			     grub_file_t hdr, grub_uint8_t *key,
++			     grub_size_t keyfile_size);
+ };
+ typedef struct grub_cryptodisk_dev *grub_cryptodisk_dev_t;
  
-@@ -240,13 +254,19 @@ luks_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr)
- 	  return grub_crypto_gcry_error (gcry_err);
- 	}
- 
-+      sector = grub_be_to_cpu32 (header.keyblock[i].keyMaterialOffset);
-       length = (keysize * grub_be_to_cpu32 (header.keyblock[i].stripes));
- 
-       /* Read and decrypt the key material from the disk.  */
--      err = grub_disk_read (source,
--			    grub_be_to_cpu32 (header.keyblock
--					      [i].keyMaterialOffset), 0,
--			    length, split_key);
-+      if (hdr)
-+      {
-+        if (grub_file_seek (hdr, sector * 512))
-+          return grub_errno;
-+        if (grub_file_read (hdr, split_key, length) != (grub_ssize_t)length)
-+          return grub_errno;
-+      }
-+      else
-+        err = grub_disk_read (source, sector, 0, length, split_key);
-       if (err)
- 	{
- 	  grub_free (split_key);
+diff --git a/include/grub/file.h b/include/grub/file.h
+index a7d7be853..97678aa45 100644
+--- a/include/grub/file.h
++++ b/include/grub/file.h
+@@ -92,6 +92,8 @@ enum grub_file_type
+     GRUB_FILE_TYPE_ZFS_ENCRYPTION_KEY,
+     /* File holiding the encryption metadata header */
+     GRUB_FILE_TYPE_CRYPTODISK_DETACHED_HEADER,
++    /* File holiding the encryption key */
++    GRUB_FILE_TYPE_CRYPTODISK_ENCRYPTION_KEY,
+     /* File we open n grub-fstest.  */
+     GRUB_FILE_TYPE_FSTEST,
+     /* File we open n grub-mount.  */
 -- 
 2.26.2
 
