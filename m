@@ -1,66 +1,90 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jhAhp-0001cl-By
-	for mharc-grub-devel@gnu.org; Fri, 05 Jun 2020 07:40:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53742)
+	id 1jhB6Z-0005ae-H2
+	for mharc-grub-devel@gnu.org; Fri, 05 Jun 2020 08:05:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57228)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <thomas.frauendorfer@gmail.com>)
- id 1jhAho-0001cd-Ax
- for grub-devel@gnu.org; Fri, 05 Jun 2020 07:40:12 -0400
-Received: from mail-lj1-x244.google.com ([2a00:1450:4864:20::244]:45859)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <thomas.frauendorfer@gmail.com>)
- id 1jhAhn-0005Ns-5Y
- for grub-devel@gnu.org; Fri, 05 Jun 2020 07:40:11 -0400
-Received: by mail-lj1-x244.google.com with SMTP id i27so370406ljb.12
- for <grub-devel@gnu.org>; Fri, 05 Jun 2020 04:40:10 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=hUvLeA6m1oXEqO6bSsb+r1DaU2EWLboN1wdpjfyBgy0=;
- b=gh97QdEdelEjn3KzzNWZhMbbvxlZIESim1vbCx27o90Cnz6Xn+JAW5nH0+v7fCHPvN
- VhM3jjjbktuQ7sKCelNms7iwCTO1FtQP1FkLWugAo0IqrkRzFsb7e+HGJKpNDMqu6CDe
- NbPmUlf8X+2h+m82elRdvPuah/v6FfQ2V+DS6ft1sFq95viripIAhKM41HZ+1pHpYiYm
- 8BDa898Lnn/o80zWdySQMGdzlVIe6k6OpSuNUiy+/XjTw/r5AfxgSG5S8xE5Hh8h2Ma+
- oHeH3EQDsOnM+ePWijJX2h79he33Hi8Rfs62IGog0XWbVIWaPy69XBxgPYNSKTAAttOq
- vO5w==
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1jhB6X-0005Zu-OI
+ for grub-devel@gnu.org; Fri, 05 Jun 2020 08:05:45 -0400
+Received: from us-smtp-delivery-1.mimecast.com ([207.211.31.120]:20208
+ helo=us-smtp-1.mimecast.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1jhB6W-0003EZ-2V
+ for grub-devel@gnu.org; Fri, 05 Jun 2020 08:05:44 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1591358741;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=Al9eKaMMqbaURNK+6lcn64gBUqF2l+AcxPEUzf/dO3s=;
+ b=KHrM6qy5tATKxSCRX6aVd8WudgkGo1avgcPq9Na1c1Z+n7lSBgaf6usv9XhsEaTw9COb5a
+ B5/vhBZEHaOBws7NT2zWQLooH21ZyuSjyBPPxJuPREI/1XwEI2VJuF4E3ESs/3fKglNCh4
+ mKb92DUMie8KsaQuiJ/oxW1xpCyyJEY=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-149-sN1Cy8EINjikCYRerFlBKA-1; Fri, 05 Jun 2020 08:05:27 -0400
+X-MC-Unique: sN1Cy8EINjikCYRerFlBKA-1
+Received: by mail-wm1-f70.google.com with SMTP id x6so2937179wmj.9
+ for <grub-devel@gnu.org>; Fri, 05 Jun 2020 05:05:27 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=hUvLeA6m1oXEqO6bSsb+r1DaU2EWLboN1wdpjfyBgy0=;
- b=W45yeoTllvk0lqVwEYGgk8KlZFQH5lMYL2ad032N+03L0FginMUotuGuItdjYK83c0
- euWRYd5fBDIWV6Ilc6Nq9sgM1QGcYAKp2TB/nZ6W1jX+Dl1M8T9egLD6s/ge3+OJtdgD
- NIKWuYydRzqN+GdXOU4yN9Wf7MZhYwx2RGhdkU7umzUAb52AwOJvaT46a6bYeocCx/dw
- ObxoJRfQnYtRSH3umj7+z5XI5KrRCx34cP5Fd5DobF5vFYwfEpeWcco3Rfq4W3JU91Ml
- UjErZ5hOxKjzNkFNEcarRzQW3Y1OeOvahCkqxayknlzoW2akQf3vGya4y8DiwdRpNSBs
- f8/A==
-X-Gm-Message-State: AOAM533G/3bNAzAfB4BLWnliwVF8nEQHEv+HiQUL7xdb56C0BaeUtnjX
- YEMxyQNgJf/V6AlgPAtS7S34wZfVwEb6iyhjqTHd77xUsXs=
-X-Google-Smtp-Source: ABdhPJyHuiUsT3aCjg/7ieHitR6fnm4t5N88/UoYlSDl9sjCpKG8WIvEqepzracPmvSNQyhgAwfTwpACQHoG3ZjOD0I=
-X-Received: by 2002:a2e:3808:: with SMTP id f8mr4514527lja.165.1591357207827; 
- Fri, 05 Jun 2020 04:40:07 -0700 (PDT)
-MIME-Version: 1.0
+ h=x-gm-message-state:subject:to:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=Al9eKaMMqbaURNK+6lcn64gBUqF2l+AcxPEUzf/dO3s=;
+ b=kf9U9h+BeA26ses4ZubnZcZrQRSWhQWAEaOkWUQWffJ40UlJ0QhRWfSKDarEfCD/W1
+ FxX/rekwoBF4Qli9zjAMnXP0thK4X85S+ZxltLo7nE1hqzYE3xhGdQREW4+dH/Rl7FmD
+ Kixl8ySQcP83HOrCD0+bFXzqamSqsVtxw5eW9bYncM9fGytLogxa0hZBiqWk2gNbJFtr
+ 0LwQ+olnZ+ZG9hwcaej7/NosM2vdqm5LjcyHuEuqrMDf7NXH2KJpdLhkdoFRAe1lM8RZ
+ eAEVrUCM0ZFp/0Cw0W15uf8Exw5zLk0VzY7g8f1Y47Rf+n6jZdcwGcsxOiCKyZuq1+pj
+ qiOQ==
+X-Gm-Message-State: AOAM531BrnnAYK7fHRhysPXPf27JVGhQbZ7sDl2I53jfWsjBLWneqFkF
+ kSF0XNU20sbIJoElxuQFZCJtYObnyfeEGukvdY/vjO6cA3ZObUlC4/MOjoJ4v+AV/XZNkuXc4v4
+ 9hgOiP+r2Nik=
+X-Received: by 2002:a05:6000:1083:: with SMTP id
+ y3mr8939642wrw.425.1591358726345; 
+ Fri, 05 Jun 2020 05:05:26 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJzv8bIAA6c5jsyhIFTE/USj4+KQ8YTkTaB+/neNNv7/5xlLtZogUHLVZhoa/5kj5vvMP7IboQ==
+X-Received: by 2002:a05:6000:1083:: with SMTP id
+ y3mr8939619wrw.425.1591358726103; 
+ Fri, 05 Jun 2020 05:05:26 -0700 (PDT)
+Received: from ?IPv6:2a01:c50f:ab80:6700:527f:85b3:5615:ff0b?
+ ([2a01:c50f:ab80:6700:527f:85b3:5615:ff0b])
+ by smtp.gmail.com with ESMTPSA id s132sm11649250wmf.12.2020.06.05.05.05.25
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Fri, 05 Jun 2020 05:05:25 -0700 (PDT)
+Subject: Re: [PATCH 3/4] efinet: UEFI IPv6 PXE support
+To: The development of GNU GRUB <grub-devel@gnu.org>,
+ Michael Chang <mchang@suse.com>
 References: <20200604073326.3255847-1-javierm@redhat.com>
  <20200604073326.3255847-4-javierm@redhat.com>
  <CAChj19OidHbQnfReG2OF-hbo6gCtXut6fBPaJ4kqKDDp3H6GtQ@mail.gmail.com>
  <20200605021552.GA3688@mercury>
+From: Javier Martinez Canillas <javierm@redhat.com>
+Message-ID: <4aa05008-3204-1b41-f7cb-04b565de3f7b@redhat.com>
+Date: Fri, 5 Jun 2020 14:05:24 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.7.0
+MIME-Version: 1.0
 In-Reply-To: <20200605021552.GA3688@mercury>
-From: Thomas Frauendorfer <thomas.frauendorfer@gmail.com>
-Date: Fri, 5 Jun 2020 13:39:56 +0200
-Message-ID: <CAChj19OD9JD9T22QcTz9xkavjPmB8a6DdEGX8fa_CEy9bKAvMw@mail.gmail.com>
-Subject: Re: [PATCH 3/4] efinet: UEFI IPv6 PXE support
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2a00:1450:4864:20::244;
- envelope-from=thomas.frauendorfer@gmail.com; helo=mail-lj1-x244.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
+Content-Language: en-US
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=207.211.31.120; envelope-from=javierm@redhat.com;
+ helo=us-smtp-1.mimecast.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/05 03:07:04
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_PASS=-0.001,
- URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -73,88 +97,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 05 Jun 2020 11:40:12 -0000
+X-List-Received-Date: Fri, 05 Jun 2020 12:05:46 -0000
 
-On Fri, Jun 5, 2020 at 4:16 AM Michael Chang <mchang@suse.com> wrote:
+[adding Peter Jones as Cc that I forgot when sending the patches]
+
+On 6/5/20 4:15 AM, Michael Chang wrote:
+> On Thu, Jun 04, 2020 at 01:37:52PM +0200, Thomas Frauendorfer wrote:
+>> Hi,
+>>
+>> You replace the 'unused[52]' field before dhcp_discover with 51 bytes.
+>> While the UEFI spec also defines the EFI_PXE_BASE_CODE_MODE struct in
+>> this way it also specifies that an EFI_IP_ADDRESS is 16-byte buffer
+>> aligned on a 4-byte boundary.
+> 
+> True.
+> 
+>> So there should probably be a grub_efi_uint8_t between tos and
+>> station_ip to ensure the correct alignment
 >
 > You're probably right if the data type for `station_ip` is
 > `grub_efi_pxe_ip_address_t`, but here it is `grub_efi_ip_address_t` declared
 > as:
->
+> 
 >   typedef grub_uint8_t grub_efi_ip_address_t[8] __attribute__ ((aligned(4)));
->
+> 
 > So the compiler would have been taking care of the alignment already ...
+>
 
-Oh, right.
-I only ran into an alignment problem wenn I combined your patches to use the
-UEFI Managed Network Protocol together with a patch to handle proxy dhcp.
-Sorry for the noise
+Right, I don't think we need an explicit padding here for that reason.
 
 > By the way, I found the mentioned hunk is different to what was posted on the
 > list[1], which had relevant fields like this:
->
+> 
 >   grub_uint8_t using_ipv6;
 >   grub_uint8_t unused[16];
 >   grub_efi_pxe_ip_address_t station_ip;
 >   grub_efi_pxe_ip_address_t subnet_mask;
->
+> 
 > Maybe Javier could help to shed some light on why the change was made ? Though
 > I'm not against it, I'm still interested to know about it if they have any
 > other concern or in case anything could be missing here. :)
 >
 > [1] https://lists.gnu.org/archive/html/grub-devel/2016-08/msg00003.html
 >
-> Thanks,
-> Michael
->
-> >
-> > On Thu, Jun 4, 2020 at 9:34 AM Javier Martinez Canillas
-> > <javierm@redhat.com> wrote:
-> > >
-> >
-> > >  typedef struct grub_efi_pxe_mode
-> > >  {
-> > > -  grub_uint8_t unused[52];
-> > > +  grub_efi_boolean_t started;
-> > > +  grub_efi_boolean_t ipv6_available;
-> > > +  grub_efi_boolean_t ipv6_supported;
-> > > +  grub_efi_boolean_t using_ipv6;
-> > > +  grub_efi_boolean_t bis_supported;
-> > > +  grub_efi_boolean_t bis_detected;
-> > > +  grub_efi_boolean_t auto_arp;
-> > > +  grub_efi_boolean_t send_guid;
-> > > +  grub_efi_boolean_t dhcp_discover_valid;
-> > > +  grub_efi_boolean_t dhcp_ack_received;
-> > > +  grub_efi_boolean_t proxy_offer_received;
-> > > +  grub_efi_boolean_t pxe_discover_valid;
-> > > +  grub_efi_boolean_t pxe_reply_received;
-> > > +  grub_efi_boolean_t pxe_bis_reply_received;
-> > > +  grub_efi_boolean_t icmp_error_received;
-> > > +  grub_efi_boolean_t tftp_error_received;
-> > > +  grub_efi_boolean_t make_callbacks;
-> > > +  grub_efi_uint8_t ttl;
-> > > +  grub_efi_uint8_t tos;
-> > > +  grub_efi_ip_address_t station_ip;
-> > > +  grub_efi_ip_address_t subnet_mask;
-> > >    grub_efi_pxe_packet_t dhcp_discover;
-> > >    grub_efi_pxe_packet_t dhcp_ack;
-> > >    grub_efi_pxe_packet_t proxy_offer;
-> > >    grub_efi_pxe_packet_t pxe_discover;
-> > >    grub_efi_pxe_packet_t pxe_reply;
-> > > +  grub_efi_pxe_packet_t pxe_bis_reply;
-> > > +  grub_efi_pxe_ip_filter_t ip_filter;
-> > > +  grub_efi_uint32_t arp_cache_entries;
-> > > +  grub_efi_pxe_arp_entry_t arp_cache[GRUB_EFI_PXE_BASE_CODE_MAX_ARP_ENTRIES];
-> > > +  grub_efi_uint32_t route_table_entries;
-> > > +  grub_efi_pxe_route_entry_t route_table[GRUB_EFI_PXE_BASE_CODE_MAX_ROUTE_ENTRIES];
-> > > +  grub_efi_pxe_icmp_error_t icmp_error;
-> > > +  grub_efi_pxe_tftp_error_t tftp_error;
-> > >  } grub_efi_pxe_mode_t;
-> > >
-> > >  typedef struct grub_efi_pxe
 
-Those changes look like the api.h changes in a patch from Joseph
-Mroczek to support proxy dhcp
+Yes, I decided to post the patches that we were carrying in our package, even
+when they diverge a little bit from your original patches. I did that because
+is what we have been testing for years and also contain some fixes for issues
+found by Peter.
 
-https://lists.gnu.org/archive/html/grub-devel/2014-05/msg00002.html
+He was also the one who changed the definitions of these structures. I think
+that was to make them more complete and closer to the spec, but he can
+comment if I got the intention wrong.
+
+I can post your original patches and then the squashed changes separately as
+a follow-up if you prefer it that way.
+
+Best regards,
+-- 
+Javier Martinez Canillas
+Software Engineer - Desktop Hardware Enablement
+Red Hat
+
 
