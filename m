@@ -1,40 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jjPyk-0002Z7-1e
+	id 1jjPyk-0002a6-B3
 	for mharc-grub-devel@gnu.org; Thu, 11 Jun 2020 12:22:58 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54680)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54706)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
- id 1jjPyY-0002LK-Du
- for grub-devel@gnu.org; Thu, 11 Jun 2020 12:22:46 -0400
-Received: from cyberdimension.org ([2001:910:1314:ffff::1]:55444
+ id 1jjPye-0002QR-RP
+ for grub-devel@gnu.org; Thu, 11 Jun 2020 12:22:53 -0400
+Received: from cyberdimension.org ([80.67.179.20]:47242
  helo=gnutoo.cyberdimension.org)
  by eggs.gnu.org with esmtps (TLS1.3:ECDHE_RSA_CHACHA20_POLY1305:256)
  (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
- id 1jjPyW-0005Wl-7n
- for grub-devel@gnu.org; Thu, 11 Jun 2020 12:22:46 -0400
+ id 1jjPyX-0005V9-Ky
+ for grub-devel@gnu.org; Thu, 11 Jun 2020 12:22:50 -0400
 Received: from gnutoo.cyberdimension.org (localhost [127.0.0.1])
- by cyberdimension.org (OpenSMTPD) with ESMTP id fdc4dafb;
+ by cyberdimension.org (OpenSMTPD) with ESMTP id 82ca3a21;
  Thu, 11 Jun 2020 16:17:55 +0000 (UTC)
 Received: from primarylaptop.localdomain (localhost.localdomain [::1])
- by gnutoo.cyberdimension.org (OpenSMTPD) with ESMTP id 881a1e34;
+ by gnutoo.cyberdimension.org (OpenSMTPD) with ESMTP id 535471fb;
  Thu, 11 Jun 2020 16:17:55 +0000 (UTC)
 From: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
 To: Patrick Steinhardt <ps@pks.im>,
 	Daniel Kiper <daniel.kiper@oracle.com>
 Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ John Lane <john@lane.uk.net>,
  Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-Subject: [v5][ 2/6] cryptodisk: geli: unify grub_cryptodisk_dev function names
-Date: Thu, 11 Jun 2020 18:18:03 +0200
-Message-Id: <20200611161807.4802-3-GNUtoo@cyberdimension.org>
+Subject: [v5][ 4/6] cryptodisk: add support for LUKS1 detached headers
+Date: Thu, 11 Jun 2020 18:18:05 +0200
+Message-Id: <20200611161807.4802-5-GNUtoo@cyberdimension.org>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <20200611161807.4802-1-GNUtoo@cyberdimension.org>
 References: <20200611161807.4802-1-GNUtoo@cyberdimension.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2001:910:1314:ffff::1;
+Received-SPF: pass client-ip=80.67.179.20;
  envelope-from=GNUtoo@cyberdimension.org; helo=gnutoo.cyberdimension.org
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/11 11:32:57
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic]
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -52,51 +53,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Jun 2020 16:22:46 -0000
+X-List-Received-Date: Thu, 11 Jun 2020 16:22:55 -0000
 
+From: John Lane <john@lane.uk.net>
+
+cryptsetup supports having a detached header through the
+--header command line argument for both LUKS1 and LUKS2.
+
+This adds support for LUKS1 detached headers.
+
+Signed-off-by: John Lane <john@lane.uk.net>
+GNUtoo@cyberdimension.org: rebase, small fixes, commit message
 Signed-off-by: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
 Reviewed-by: Patrick Steinhardt <ps@pks.im>
 ---
 ChangeLog since v4:
 - Added Reviewed-by tag
 ---
- grub-core/disk/geli.c | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ grub-core/disk/luks.c | 48 ++++++++++++++++++++++++++++++-------------
+ 1 file changed, 34 insertions(+), 14 deletions(-)
 
-diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-index e9d23299a..581631c1d 100644
---- a/grub-core/disk/geli.c
-+++ b/grub-core/disk/geli.c
-@@ -242,8 +242,7 @@ grub_util_get_geli_uuid (const char *dev)
- #endif
+diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
+index ffeb679d1..0b20908ac 100644
+--- a/grub-core/disk/luks.c
++++ b/grub-core/disk/luks.c
+@@ -23,6 +23,7 @@
+ #include <grub/dl.h>
+ #include <grub/err.h>
+ #include <grub/disk.h>
++#include <grub/file.h>
+ #include <grub/crypto.h>
+ #include <grub/partition.h>
+ #include <grub/i18n.h>
+@@ -76,17 +77,23 @@ luks_scan (grub_disk_t disk, const char *check_uuid, int check_boot,
+   char ciphername[sizeof (header.cipherName) + 1];
+   char ciphermode[sizeof (header.cipherMode) + 1];
+   char hashspec[sizeof (header.hashSpec) + 1];
+-  grub_err_t err;
+-
+-  /* Detached headers are not implemented yet */
+-  if (hdr)
+-    return NULL;
++  grub_err_t err = GRUB_ERR_NONE;
  
- static grub_cryptodisk_t
--configure_ciphers (grub_disk_t disk, const char *check_uuid,
--		   int boot_only)
-+geli_scan (grub_disk_t disk, const char *check_uuid, int boot_only)
- {
-   grub_cryptodisk_t newdev;
-   struct grub_geli_phdr header;
-@@ -398,7 +397,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
- }
+   if (check_boot)
+     return NULL;
  
- static grub_err_t
--recover_key (grub_disk_t source, grub_cryptodisk_t dev)
-+geli_recover_key (grub_disk_t source, grub_cryptodisk_t dev)
- {
-   grub_size_t keysize;
-   grub_uint8_t digest[GRUB_CRYPTO_MAX_MDLEN];
-@@ -580,8 +579,8 @@ recover_key (grub_disk_t source, grub_cryptodisk_t dev)
- }
+   /* Read the LUKS header.  */
+-  err = grub_disk_read (disk, 0, 0, sizeof (header), &header);
++  if (hdr)
++    {
++      if (grub_file_seek (hdr, 0) == (grub_off_t) -1)
++	return NULL;
++
++      if (grub_file_read (hdr, &header, sizeof (header)) != sizeof (header))
++	return NULL;
++    }
++  else
++    err = grub_disk_read (disk, 0, 0, sizeof (header), &header);
++
+   if (err)
+     {
+       if (err == GRUB_ERR_OUT_OF_RANGE)
+@@ -163,15 +170,22 @@ luks_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr)
+   grub_uint8_t candidate_digest[sizeof (header.mkDigest)];
+   unsigned i;
+   grub_size_t length;
+-  grub_err_t err;
++  grub_err_t err = GRUB_ERR_NONE;
+   grub_size_t max_stripes = 1;
+   char *tmp;
++  grub_uint32_t sector;
  
- struct grub_cryptodisk_dev geli_crypto = {
--  .scan = configure_ciphers,
--  .recover_key = recover_key
-+  .scan = geli_scan,
-+  .recover_key = geli_recover_key
- };
+-  /* Detached headers are not implemented yet */
+   if (hdr)
+-    return GRUB_ERR_NOT_IMPLEMENTED_YET;
++    {
++      if (grub_file_seek (hdr, 0) == (grub_off_t) -1)
++	return grub_errno;
++
++      if (grub_file_read (hdr, &header, sizeof (header)) != sizeof (header))
++	return grub_errno;
++    }
++  else
++    err = grub_disk_read (source, 0, 0, sizeof (header), &header);
  
- GRUB_MOD_INIT (geli)
+-  err = grub_disk_read (source, 0, 0, sizeof (header), &header);
+   if (err)
+     return err;
+ 
+@@ -240,13 +254,19 @@ luks_recover_key (grub_disk_t source, grub_cryptodisk_t dev, grub_file_t hdr)
+ 	  return grub_crypto_gcry_error (gcry_err);
+ 	}
+ 
++      sector = grub_be_to_cpu32 (header.keyblock[i].keyMaterialOffset);
+       length = (keysize * grub_be_to_cpu32 (header.keyblock[i].stripes));
+ 
+       /* Read and decrypt the key material from the disk.  */
+-      err = grub_disk_read (source,
+-			    grub_be_to_cpu32 (header.keyblock
+-					      [i].keyMaterialOffset), 0,
+-			    length, split_key);
++      if (hdr)
++      {
++        if (grub_file_seek (hdr, sector * 512))
++          return grub_errno;
++        if (grub_file_read (hdr, split_key, length) != (grub_ssize_t)length)
++          return grub_errno;
++      }
++      else
++        err = grub_disk_read (source, sector, 0, length, split_key);
+       if (err)
+ 	{
+ 	  grub_free (split_key);
 -- 
 2.27.0
 
