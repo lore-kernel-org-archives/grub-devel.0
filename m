@@ -1,66 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jjM8F-00073c-4c
-	for mharc-grub-devel@gnu.org; Thu, 11 Jun 2020 08:16:31 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35452)
+	id 1jjPCW-0007OU-Hg
+	for mharc-grub-devel@gnu.org; Thu, 11 Jun 2020 11:33:08 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59962)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1jjM8D-00073O-Ag
- for grub-devel@gnu.org; Thu, 11 Jun 2020 08:16:29 -0400
-Received: from mout.gmx.net ([212.227.17.20]:53525)
- by eggs.gnu.org with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1jjM8C-0000sb-68
- for grub-devel@gnu.org; Thu, 11 Jun 2020 08:16:28 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1591877786;
- bh=TNg1G5CURYq9i6DwPKM/Mi7P8jgGF042nFbEHM2jfFo=;
- h=X-UI-Sender-Class:Date:From:To:Subject;
- b=WMsk6PAh4AwE8LRFEHRq8zamuJ5Yb1I2fSnMlIXvUbA5F0blo0Qt3vce8eo3pMuEt
- VLAfYKgsaxK5GW4JJ7o8RLCMsYrw/anaC9GfAdQ3IKReAwKVg1PGCDMSkM+H4g808U
- TW7sRapDFqsWvfxqjgFmM1/1iUnB4DMIK27X8YMQ=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from scdbackup.webframe.org ([84.179.247.214]) by mail.gmx.com
- (mrgmx104 [212.227.17.168]) with ESMTPSA (Nemesis) id
- 1MRmfi-1jKeY73Zzm-00TGN1 for <grub-devel@gnu.org>; Thu, 11 Jun 2020 14:16:25
- +0200
-Date: Thu, 11 Jun 2020 14:17:02 +0200
-From: "Thomas Schmitt" <scdbackup@gmx.net>
-To: grub-devel@gnu.org
-Subject: grub-mkrescue fails with HFS+ error possibly due to directory size
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <40657092990747773@scdbackup.webframe.org>
-X-Provags-ID: V03:K1:9UlYj4CTtIZoBiPW6GwGCpIs++hBZRJY9EEvOVjkFlZzP4n7oGe
- zUwshNTkW2jfjWtGiNRp5FU4U8iO7qtMcPrRvhOG8tl8UzwXM6l6cWlLQyGBwbSa5Z/TsDU
- kPcRP0HmmHP7rWXfuaK0xPLZrT6yNZ/JG5mMZVbdwa1vXscWOAN2Xfnf4x6LqSw99IAKUBU
- LOTCSsh9EOODsx8fdsgQw==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:BsfFGPAbKCs=:cZB0CPHNgoKr6IWX6OPIBg
- loWWGVt69BD0dyoddEimpHwhSsfFUCCkkDF86Lck1D0K4PgHxJdURQWoAvIOhrfjJJku6X+xs
- vVqTBYEs2wN2s24W1h3TgTcpg4o0amBVASseGa825Bly9B4GmMBcVBLjQEGygfQCl2GFSyxSq
- BFElXBZybqciPa3Lgot3pRKBteJPo0Zjz1enzBaTUGfiyVitnjReVE4NRQ0L3DKekN1L38f4Q
- 0UYpPjer+FnaXvxGhcYQOySJS6rgnaF1QXdQWQlugxYXh0QrPN16xKM/j7PPdmhC4wHYjryP3
- 35++j9/GnKSZoRVum0YvPO2EUHmVL9BWRUsNNfU4MBhz4DxKouP21VclaDtCPM9nZg1IC0FD8
- OzYUibiz5VMvkau8227Kt5hHn7SBFd9AGlXX5C4pIkoDtaYqWtkr7ZK1SFGJM7i0RJ/xpjKgI
- 3iQqM6xnCUChCAM9qgMOef35tcI5MlpMaFAUvF1W/O3/2RqJCt2iD2T3QrhU1mj/DHGULdrCU
- N39LG4aL/d20LHsdDq65MD+a08goB+mH9sZvlVVyGv0oTQzB5PnmCk+GHI8otdjPwHsV3Uhg1
- qBADtkF7YGrYMlnfeJAZus5GWCeNHe7o1tYsma+9+VyALytw6O6xY+K9X189RH9Y6gmweseSw
- Z3owKW43UZW3N/c/h3szioDXZFHoS45RvK0JPtQx99FacleL8KsaLg0MmcJyTDCD1nUHunHmh
- 8x3v8FA4QKR2TZ+xFTA95/Y0bk3cNkP9yKS600+K6gTfz2d0H9SMsj3QBtf1WiIgkgX2AoyoB
- avJB9zct4FA/jnKQNFjF3neiOdyJmfkTUyPVSz+amIwv32PXSKO7NZERTipctJ2w/FDJ6ZPyw
- zfQiUMLS1pgKO0uuoRuITJpeX4bfhn7T5ee5yEz7EJujNnv3hiRyQH/drunkGptzdhXg6MJW5
- rSx8Fn35mxz+II1tSrJjQTBSs3isZlSCXw5afSks7786Gg3aWXv8GSLsW08jjE4y+fgSH2D+u
- wnDk860NE6YIsvuHTFERiQ7p4PDwqpm+G8xsdFsjfiO2oobb49ydFdigSbwgvPpzr3yqRTs5O
- sgoQjMRvYOwLdfoeE8XSXzWQKYHzIciVmJyH24CIalCtCqf6b6jLoAB+fD1l58QQV+6TXKBtj
- IXRVqW6KI2Lmnk9X1jLVoXVXp0ajTOwwbkadGa7pJru/g9rajeifFgSjwRfhwN2S1Xe0Y=
-Received-SPF: pass client-ip=212.227.17.20; envelope-from=scdbackup@gmx.net;
- helo=mout.gmx.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/11 08:16:26
-X-ACL-Warn: Detected OS   = Linux 3.11 and newer
-X-Spam_score_int: -37
-X-Spam_score: -3.8
-X-Spam_bar: ---
-X-Spam_report: (-3.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+ (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
+ id 1jjPCT-0007Mm-AU
+ for grub-devel@gnu.org; Thu, 11 Jun 2020 11:33:05 -0400
+Received: from cyberdimension.org ([80.67.179.20]:47178
+ helo=gnutoo.cyberdimension.org)
+ by eggs.gnu.org with esmtps (TLS1.3:ECDHE_RSA_CHACHA20_POLY1305:256)
+ (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
+ id 1jjPCP-0008RO-BN
+ for grub-devel@gnu.org; Thu, 11 Jun 2020 11:33:04 -0400
+Received: from gnutoo.cyberdimension.org (localhost [127.0.0.1])
+ by cyberdimension.org (OpenSMTPD) with ESMTP id 1012910d;
+ Thu, 11 Jun 2020 15:28:13 +0000 (UTC)
+Received: from primarylaptop.localdomain (localhost.localdomain [::1])
+ by gnutoo.cyberdimension.org (OpenSMTPD) with ESMTP id b71e1c0a;
+ Thu, 11 Jun 2020 15:28:13 +0000 (UTC)
+Date: Thu, 11 Jun 2020 17:28:42 +0200
+From: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, The development of GNU GRUB
+ <grub-devel@gnu.org>, John Lane <john@lane.uk.net>
+Subject: Re: [PATCH v4][ 5/6] cryptodisk: enable the backends to implement
+ key files
+Message-ID: <20200611172842.52a3fbeb@primarylaptop.localdomain>
+In-Reply-To: <20200608184959.GA896@xps.pks.im>
+References: <20200604034324.4565-1-GNUtoo@cyberdimension.org>
+ <20200604034324.4565-6-GNUtoo@cyberdimension.org>
+ <20200608184959.GA896@xps.pks.im>
+X-Mailer: Claws Mail 3.17.5 (GTK+ 2.24.32; i686-pc-linux-gnu)
+MIME-Version: 1.0
+Content-Type: multipart/signed; boundary="Sig_/tR4r89zPZGPyd46s5giK6=H";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+Received-SPF: pass client-ip=80.67.179.20;
+ envelope-from=GNUtoo@cyberdimension.org; helo=gnutoo.cyberdimension.org
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/11 11:32:57
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic]
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -73,65 +55,55 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Jun 2020 12:16:29 -0000
+X-List-Received-Date: Thu, 11 Jun 2020 15:33:05 -0000
 
-Hi,
+--Sig_/tR4r89zPZGPyd46s5giK6=H
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-i just got a bug report about Guix ISO image production failing with
+On Mon, 8 Jun 2020 20:50:15 +0200
+Patrick Steinhardt <ps@pks.im> wrote:
 
-  libisofs: FAILURE : HFS+ map nodes aren't implemented
+> > +      if (requested_keyfile_size)
+> > +	{
+> > +	  if (requested_keyfile_size > (keyfile->size -
+> > keyfile_offset))
+> > +	    return grub_error (GRUB_ERR_FILE_READ_ERROR,
+> > +			       N_("Keyfile is too small: "
+> > 	  \
+> > +				  "requested %" PRIuGRUB_SIZE "
+> > bytes, "  \
+> > +				  "but the file only has %"
+> > PRIuGRUB_SIZE \
+> > +				  " bytes.\n"),
+>=20
+> These trailing backslashes aren't required. C handles strings split
+> over multiple lines without any need for escaping.
+Thanks, I wasn't sure what to do with them and I assumed they were
+there because of the (GNU?) code style, which I'm not familiar with.
 
-The message stems from the HFS+ contribution to libisofs by Vladimir
-Serbinenko in 2012. About the only program which asks libisofs to
-produce HFS+ is grub-mkrescue, which to my knowledge is indeed used
-by Guix.
+Denis.
 
-I need a confirmation of my preliminary diagnosis and, if true, a decision
-how important HFS+ is nowadays for grub-mkrescue.
+--Sig_/tR4r89zPZGPyd46s5giK6=H
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
 
-I believe to see a limitation to 30720 files per directory, which would
-become an official limitation of grub-mkrescue if HFS+ production shall
-be continued for I386, X86_64, and POWERPC_IEEE1275.
+-----BEGIN PGP SIGNATURE-----
 
-=2D-----------------------------------------------------------------------
+iQIzBAEBCAAdFiEEeC+d2+Nrp/PU3kkGX138wUF34mMFAl7iTaoACgkQX138wUF3
+4mNNwQ//Ub9YS4FtxyxBTAimBe2jGvV7YCHt8F5xkcABWs4cGGxxCrLdOpQnGA6z
+D19+EtaxXlj20r7o5PXZXwPTLOZkNIAtAm48XJ0OuHi2llvEnXZLabY93vuSiVcs
+eiEiBTmgE14A5rJ5Rn8LOLlni5gqLGQO7j6Tt1psRJSY5NcgQTf5I2OTqANXnzDH
+tvgXfknzemOA+iRzJP4wmn7eZ3U7oEUjKkUQeV8GecUREmjrOrjwJHlWP4A7vHPQ
+xBLn6/1qUqey9dY/LgLecZMFutETuqs1VNKrH6RMi5QRsDHYx+CDHFVgN625srn+
+FSCvGsPLPF/4vqL0GCats6rMx4X34pfi4/VeEDq4c+PLBbh7lb5EY85pNMrDFtjK
++VlNSjb78trrpdf7R1fbKcQkRj4J3+xT7YKS8/TZNHGGltoOj6qXbcQbL5Dk5vVM
+am6g+cKAxk04g1bMbCcU/aKfAy8a/NcL+YFp3IE5PTpVNJz9Gk8HXlNBUzX/z6hu
+0/f40SBuiUPZsQkm+jrOJh2hjW1tlCUJOZBJEAziMqgr8sGzjjLxe6evg924Yu9e
+2zZ9rU6AuUI2lDsPaHflihWcyxGGTy9NiTY4CfcW733MzuYAz9h71DqYe3yGDLlm
+X3bS6BDCr602ScRquWsNI+zpA1cZrV9jwOQweRNiPGx1oyZTVUc=
+=8wOB
+-----END PGP SIGNATURE-----
 
-The code which issues the error is in
-  https://dev.lovelyhq.com/libburnia/libisofs/raw/master/libisofs/hfsplus.=
-c
-line 1791:
-
-    if (target->hfsp_nnodes > (cat_node_size - 0x100) * 8)
-      {
-        iso_msg_submit(target->image->id, ISO_MANGLE_TOO_MUCH_FILES, 0,
-                        "HFS+ map nodes aren't implemented");
-        ret =3D ISO_MANGLE_TOO_MUCH_FILES;
-        goto ex;
-      }
-
-This looks not like a mangling problem but more like a plain overflow.
-
-target->hfsp_nnodes is a counter which i have difficulties to understand:
-
-      target->hfsp_levels[level].level_size++;
-      target->hfsp_nnodes +=3D target->hfsp_levels[level].level_size;
-
-cat_node_size is set by
-
-    target->hfsp_cat_node_size =3D 2 * target->opts->hfsp_block_size;
-    ...
-    cat_node_size =3D target->hfsp_cat_node_size;
-
-target->opts->hfsp_block_size is most probably HFSPLUS_DEFAULT_BLOCK_SIZE
-=3D 2048.
-
-My rough theory is that a HFS+ directory cannot have more than
-   (4096 - 256) * 8 =3D 30720
-file names. There seems to be a workaround "HFS+ map nodes". But the HFS+
-code in libisofs reports not to have it implemented.
-
-
-Have a nice day :)
-
-Thomas
-
+--Sig_/tR4r89zPZGPyd46s5giK6=H--
 
