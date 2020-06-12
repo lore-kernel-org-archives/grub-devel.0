@@ -1,71 +1,92 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jjWFz-0006a7-81
-	for mharc-grub-devel@gnu.org; Thu, 11 Jun 2020 19:05:11 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58672)
+	id 1jjbMp-0000Ai-KA
+	for mharc-grub-devel@gnu.org; Fri, 12 Jun 2020 00:32:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51496)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eschwartz@archlinux.org>)
- id 1jjWFw-0006Z6-Vb
- for grub-devel@gnu.org; Thu, 11 Jun 2020 19:05:08 -0400
-Received: from orion.archlinux.org ([2a01:4f8:160:6087::1]:43056)
- by eggs.gnu.org with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <eschwartz@archlinux.org>)
- id 1jjWFu-0002XW-8h
- for grub-devel@gnu.org; Thu, 11 Jun 2020 19:05:08 -0400
-Received: from orion.archlinux.org (localhost [127.0.0.1])
- by orion.archlinux.org (Postfix) with ESMTP id E55011CC12FEDF
- for <grub-devel@gnu.org>; Thu, 11 Jun 2020 22:58:56 +0000 (UTC)
-X-Spam-BL-Results: 
-Received: from [IPv6:2600:1700:57f0:ca20:763a:c795:fcf6:91ea] (unknown
- [IPv6:2600:1700:57f0:ca20:763a:c795:fcf6:91ea])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange ECDHE (P-384) server-signature RSA-PSS (4096 bits))
- (No client certificate requested) (Authenticated sender: eschwartz)
- by orion.archlinux.org (Postfix) with ESMTPSA id 945571CC12FEDE
- for <grub-devel@gnu.org>; Thu, 11 Jun 2020 22:58:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=archlinux.org;
- s=orion; t=1591916336;
- bh=+fKjJI9X6yo3Y9HZ9G1+apK/tNo9hVlHEnRHhHh1hTI=;
- h=Subject:To:References:From:Date:In-Reply-To;
- b=SdtNw1pTohbETXYqPk9Pjrl7NGTwxbnLJDGno6pqrPiyqtHBZbJmyHvF9XpWHzU4T
- toPIh9/kLq7k80PAlPIArymJULxgPOO4KFMA6svnAPOweup/4uh3ZRBIl1P58Zhq9L
- 2p4ThGCjAQWn7e9GA2K/F3ukSQwlcstQHnpB7+QgqJMFRkT8XIYCTa/u7rb92MXpe5
- Gw/AJD6lYlEQRqsv4kEulAWGnC0m9snUBYuRWvyJOFRcuJSdWpcVqIYl2P+ypi0Q3e
- erYvChQFcg0Tb9mwFnnq5TOX7xriJ0uNEfs2Fw/8NJDGolh6tBZ+wVslxHLiVO7DLd
- rrL/eVZN9N2/LkgpwgPFnvYB8AyVQAocqVv9EEB3pKKEPpQpBRBwSP5bZrH5MQeGpD
- e1cW3x6m4+h5cemCcRO6IAuOd9YgZ76XvRSZhM+kOjByYziiNcWD8lzcIrfHRdozK5
- l4PTJrfvXBiH0RA3loTIiZUxEFW0LThkV+wWkJAHRrBOA/2AL/gQilpFlCuQzYh1sr
- DxcQwopdqL036/RWittDmjwVRstXjf6996u2W2iOptr2K4q0UY11mAOfQ67heAOwBV
- QNXm7flQXIn+kz2oZ9qawdPA7e1WF8xtXqgazdC2uz45GRuSCf8fN2aNM3hqfhItsj
- CzdEu4kGzqYc/4FLSjg/lXZM=
-Subject: Re: [PATCH] btrfs: disable zstd support for i386-pc
-To: grub-devel@gnu.org
-References: <20191105091949.29559-1-mchang@suse.com>
- <CAEaD8JOP8haYS3_ZatzNNGwfvKbHRq08kM1MmX2h4oSAMO_Wtg@mail.gmail.com>
- <20191107045504.GA4084@mazu>
- <CAEaD8JMMXS34MejD0QotKqUB98fzgODmn+Gs7xP5pc7NP+5EeA@mail.gmail.com>
-From: Eli Schwartz <eschwartz@archlinux.org>
-X-Clacks-Overhead: GNU Terry Pratchett
-Message-ID: <fd0473e6-c0be-d927-10b0-1f1bfa7b1b82@archlinux.org>
-Date: Thu, 11 Jun 2020 18:58:50 -0400
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.9.0
+ (Exim 4.90_1) (envelope-from <bdk@unb.ca>) id 1jjXsS-0005mr-Fl
+ for grub-devel@gnu.org; Thu, 11 Jun 2020 20:49:00 -0400
+Received: from mail-eopbgr660111.outbound.protection.outlook.com
+ ([40.107.66.111]:32419 helo=CAN01-QB1-obe.outbound.protection.outlook.com)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <bdk@unb.ca>) id 1jjXsP-000767-Tr
+ for grub-devel@gnu.org; Thu, 11 Jun 2020 20:49:00 -0400
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=OA5klHXpfIukPwq2KEC4qF6oNEMP33lXKXbbzpz1c6HtFvgcLAV2e/eKf5agWrGz76M8Fft9IvrWuIfUBHbMwT92GoIlRx7RqS6PwCve+VcBJuzpXDWC7J0cIrRTuath6ke3q+jS84TSDvDU9maO4+QgJKuaC0L9asI6BRkEPOAVu8/mazMakY75vQr7M8Clcg2Z0Jv0wp55+rbiblEHZQPF3C4XmIucf2Ei5IA+hhVdsJpyzjHRj+u7ZVPfvWbQLFPmEvQDth8Ndsk/dpdiBAxeT5BvqngN/24xdLJZmyyW2D68L7kEFXtWWquiGX01fCPVgsmZiCOWA10XflnOTQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=p++wLAQP2iZCzhiPZHK9EtdGM/vSyyxTaXjHIM2Edh8=;
+ b=k+5Hv77UTKvLqmyygRFyyebpe36hisaP7wM27jeIk3rq1AEjiJZtyCXe5T3yPkMi9o0gxya49dTm3L6eBm4ONVx4i3lQT44zCy4+ODNE92WitzECG0gLr811r1TbqHTJnuhRnT8yAVOMYETXvakhVYboT9STQo7hKP8wpvIG/buP303DyElvGASN4PpVJ3QuUyRdGap61Qc4Sneag9K1ePBlTMRG2BFKrBnGLSGxUc+Swst/x1+0o5QVZDTTBeLnZmt4Q8CXAqjWKjVakCbDPJ8R47+XVaVvOanFk0mu3EjMiHLGv/087B9R9FWkxpAiCWbXeikeNAmA6Mcxwlz6rw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=unb.ca; dmarc=pass action=none header.from=unb.ca; dkim=pass
+ header.d=unb.ca; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=unbcloud.onmicrosoft.com; s=selector1-unbcloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=p++wLAQP2iZCzhiPZHK9EtdGM/vSyyxTaXjHIM2Edh8=;
+ b=E8N/pG1pxmiHxsbseCJJZtKR6Ew3Sd58gcsxTtphmSQvt5NAlvlRbHD0smwyr7jfAlLyRdyz+9bKsNB8zxggVRD4HsTg+H8WSGNPMfLfapMASyxhGB5dXsVYM06EzyCiQNhptkbwsR9ek9ExZgP8Co6XQx3X9anTol+ZoaKYPpc=
+Received: from YQXPR0101MB2102.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c00:1c::20) by YQXPR0101MB0918.CANPRD01.PROD.OUTLOOK.COM
+ (2603:10b6:c00:21::18) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3088.19; Fri, 12 Jun
+ 2020 00:33:49 +0000
+Received: from YQXPR0101MB2102.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::95ca:1b08:9070:68ff]) by YQXPR0101MB2102.CANPRD01.PROD.OUTLOOK.COM
+ ([fe80::95ca:1b08:9070:68ff%5]) with mapi id 15.20.3066.023; Fri, 12 Jun 2020
+ 00:33:49 +0000
+From: Brian Kaye <bdk@unb.ca>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Subject: Request for a feature
+Thread-Topic: Request for a feature
+Thread-Index: AQHWQE9LOHL5QxNRYkOQVTaAW8GN0A==
+Date: Fri, 12 Jun 2020 00:33:49 +0000
+Message-ID: <YQXPR0101MB2102001383B90D0DF452AEE8C2810@YQXPR0101MB2102.CANPRD01.PROD.OUTLOOK.COM>
+Accept-Language: en-CA, en-US
+Content-Language: en-CA
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: gnu.org; dkim=none (message not signed)
+ header.d=none;gnu.org; dmarc=none action=none header.from=unb.ca;
+x-originating-ip: [142.162.52.226]
+x-ms-publictraffictype: Email
+x-ms-office365-filtering-correlation-id: bff7cd66-7536-45e6-99e9-08d80e684654
+x-ms-traffictypediagnostic: YQXPR0101MB0918:
+x-microsoft-antispam-prvs: <YQXPR0101MB091872DC80DE4165ADC569B9C2810@YQXPR0101MB0918.CANPRD01.PROD.OUTLOOK.COM>
+x-ms-oob-tlc-oobclassifiers: OLM:3826;
+x-forefront-prvs: 0432A04947
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam: BCL:0;
+x-microsoft-antispam-message-info: zL7A7Z973rvPoYTiGt5HF2SgXDkArQS+Fka4jhVSQguRPuns0xN5Y9oVmpaYiSe8bB5NzZT+tcF3DYnse8FLC+uF1m8RV9AlDO8HlDkCOTPBytIrVoOGry7DzO1xmZzylFIm9l1hdasxvp+GY04FGGusY9pQvvlt4rAvSz27u548//PqJR4yYFin7SUDqFjVih6rUP4y4rAaRdMtFb3V7fHHhHv2J06GcTJqhW9+ao4GA89BkeaBcM97KNAdqdvJmvtu+ad9nEdWyBr9T4OsEQIy3v0VLL/ek8W+Yp0MBCWl/dIWQdE7WQ4lDiAY674QMeL1WmpCRqCsx9w05EdrqQ==
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:YQXPR0101MB2102.CANPRD01.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
+ SFTY:;
+ SFS:(376002)(396003)(136003)(366004)(39840400004)(346002)(8936002)(6916009)(71200400001)(83380400001)(66446008)(3480700007)(64756008)(2906002)(33656002)(186003)(478600001)(66556008)(86362001)(26005)(55016002)(52536014)(9686003)(786003)(8676002)(5660300002)(316002)(66476007)(66946007)(4744005)(7696005)(6506007)(76116006);
+ DIR:OUT; SFP:1102; 
+x-ms-exchange-antispam-messagedata: QslTocYw+NANs/5ixIYi/T7H/dnkF58fvvOTTO+sUNyH/JXIcI8CO8SC7DyTuoQ+RllEpdGs9fitlf/2cHrBaSXbb8MXmqlNaCCfjTSCsNqS8n/KD2k+UwEv3EvwODl2qrnQDomavKH2qbyIKIJhyKVHRxtQxc1SjOiN1PpFZu+sfKOXd8VFHcWJnGahBHP735zNjhuJ02dgkEpocCCrlOLrXfs6Z/dxg29+LbnBxvO+Kuw5CtjtRFCBuhGs78AEBTAEHOg0sRaXP0VFVQi7ud5hdGi6RSTUkUzPhn3Mbf2c/OGB++Yz5gHZjTWzhfBtuGPiduhDR1JKOQySfxxnpO146ZF11Vo1U7t7Acx77107EPZzMmEG0XlNUCmE1j3/td/Ssjpj4/sy79v2fBfg1Q2fTf447Uphe9q/MNa5DVhMXgmpS6FxSTJzrubMWIWNpZddpDFzF/IW5vimIq8wTBP1j8t2dqaPzf7htFPcXtI=
+x-ms-exchange-transport-forked: True
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-In-Reply-To: <CAEaD8JMMXS34MejD0QotKqUB98fzgODmn+Gs7xP5pc7NP+5EeA@mail.gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature";
- boundary="LC52fsOt2ggg4IiNW90B9WMmiGQmqJQW2"
-Received-SPF: pass client-ip=2a01:4f8:160:6087::1;
- envelope-from=eschwartz@archlinux.org; helo=orion.archlinux.org
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -53
-X-Spam_score: -5.4
-X-Spam_bar: -----
-X-Spam_report: (-5.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+X-OriginatorOrg: unb.ca
+X-MS-Exchange-CrossTenant-Network-Message-Id: bff7cd66-7536-45e6-99e9-08d80e684654
+X-MS-Exchange-CrossTenant-originalarrivaltime: 12 Jun 2020 00:33:49.1972 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 244e6ed2-339a-47f3-b95c-e45351c198b7
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: hMzlxbi7tN42LsF7AyzeECE0fbkyxFU/7KFN9gBogijA9W9o5T3WyIxnEXPDy4lY
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: YQXPR0101MB0918
+Received-SPF: pass client-ip=40.107.66.111; envelope-from=bdk@unb.ca;
+ helo=CAN01-QB1-obe.outbound.protection.outlook.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/11 20:48:55
+X-ACL-Warn: Detected OS   = Windows NT kernel [generic] [fuzzy]
+X-Spam_score_int: -28
+X-Spam_score: -2.9
+X-Spam_bar: --
+X-Spam_report: (-2.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-1,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
+X-Mailman-Approved-At: Fri, 12 Jun 2020 00:32:34 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -77,86 +98,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 11 Jun 2020 23:05:09 -0000
+X-List-Received-Date: Fri, 12 Jun 2020 00:49:00 -0000
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---LC52fsOt2ggg4IiNW90B9WMmiGQmqJQW2
-Content-Type: multipart/mixed; boundary="llX2J4ttXv2HHFGPJJcctzsVRg3gPEGbm"
-
---llX2J4ttXv2HHFGPJJcctzsVRg3gPEGbm
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US-large
-Content-Transfer-Encoding: quoted-printable
-
-On 11/7/19 12:08 AM, Vladimir 'phcoder' Serbinenko wrote:
-> On Wed, 6 Nov 2019, 20:55 Michael Chang, <MChang@suse.com> wrote:
->=20
->> On Wed, Nov 06, 2019 at 11:15:04AM -0800, Vladimir 'phcoder' Serbinenk=
-o
->> wrote:
->>> Please don't do it this way. The right solution is to move it to sepa=
-rate
->>> module and include zstd module when needed.
->>
->> I fully agree to work out a proper solution, but before that I think i=
-t
->> is necessary to stop it from spread out going forward, as the running
->> system upgrading to new version could be affected and the consequence =
-is
->> fatal - an unbootable system, qualified to be show stopper imho.
->>
-> We don't do a release right now, so I don't think it's justified. Also
-> increase in size can easily come from a compiler. If an increase in siz=
-e
-> can make system unbootable on upgrade, I'd rather be fixing this than j=
-ust
-> pepper over it.
-
-Given grub 2.06 is on the horizon, is it time to re-evaluate this and
-disable something known to be badly broken?
-
-Failing that, is anyone working on making it a separate module? :)
-
---=20
-Eli Schwartz
-Arch Linux Bug Wrangler and Trusted User
-
-
---llX2J4ttXv2HHFGPJJcctzsVRg3gPEGbm--
-
---LC52fsOt2ggg4IiNW90B9WMmiGQmqJQW2
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCgAdFiEEvSewel70XCra9w4EhIGKaBmvSpsFAl7ityoACgkQhIGKaBmv
-SpsG1w//W25aS3x+7gvIzDgFCpa84K7RGsVzmQg0hBoFpz2/9rZeuGxKUnxZ5muJ
-VUZUD0UssPY0Y6/dYBALfEpEMpu5ThfkESZ1YcG0Rf+zjJgq5YTNfTnghtGPgAMw
-3L/E49xR2C7bAr6sPK/tsYDDsIQPwXvUXSaNMD0SmDvN8p71SbKNbbTiQU7v8yBf
-tbQhTrUVKbBq623hXvUQR1UIUEC4Q8/t+mXaBF9R9Ku716c8pukKvmmI2EM2iQB3
-38S55Po+fPe9094FhQDt57VK3cuaO4t6/vrFzWOieQtVYCj42B/AZo6LA0ATPmq2
-JyBnJ3JvWkLs0H3a15zvow8gvywNWffD4iu5Ew9DqwIfe0iRefiZyDzpMjZQRd2o
-DcGgJvpcKyuITBMAfXdjJtZKFGuqd04fmzFoeFP0vQPlBY7eHCi/oHDWZjnyMhAv
-vfaC1BSI2bqxRded6sRsukHrlTYaECJDE4sQqfOhp/Un9Ie976tQqZ9gN7t+mMVs
-JHodPllVMVhmSFnjCobLRDTg4ZpDEPosqlxKAbaL+g/UGsbxiuZ8/yJ3XdDycgU4
-ohbNAZCHm/bmOWL1npxCsLnPgsH94vH+fSfK0DxHh5WjmxpyD8QGuUckde9t7eWe
-EayavlhPVnDj2eTocEjAbDAGAMGSTziBSurxtFUVYZG6JHgiN6mJAjMEAQEKAB0W
-IQRgQRMEwJ02YoNA7v/OsWfvtXIr1gUCXuK3KgAKCRDOsWfvtXIr1mKZEACvsZ/j
-iUulzi9BURHJZHzWv6AavDqlmuCdgXqXopiSVEK4ACBHsySRun6o/UJItl1J4nQ7
-kAgpa3ra+jzaP652uhxvRa77zXfUa+SqY2ZL+4AUvdeFj1QDhh105JJEH4wYDCKP
-LRSuSGxjQ5kGppI799llOlM2ceFz7z7W/Sh0k3iAAugSgndhoxaHHjGCtxKRlzl7
-uyXwJiEUdU+Vk19frgN7la4PyGKcEInVm9c2DSyZ3lgGIir0T2S+L/G6blxZEtW5
-mnuQhsQARkE6px5hL3IbI0/QOlvk4vrUMBgHmal1pBQUVcwyqeHxsrkiJns3U9hF
-zfzmACbpmSGmt5O1P0oEfnAqanW+1h3dGTC+Dh8BJpqpwqiHTJezA+IHGikCety6
-c2Drv4vpCm7oFt79sAtPZbd99rq5ShW/ciqs0nLZSw4GEEg36Hhr2Wmb9gYb+i5f
-UdZo7GAodTtWRGp42U411z/QlyQaqESjMEUeftPuI6qWa6ItqLx7bDeFLyfvoi6R
-yidXmQAIskeeDTCAPRWXkOGbhEDa0jt9EK12sSRJEbyvij9SSiwB9TSGnHZpCtds
-hiuwPFpQkj3vuDKwFYiYByadlLyYH6iy0lonZFcR0kKEX2Id4NYfuKNjeWw2HUqa
-ijfciN/Zv9AYUN2S+2xB5VcMsd2O7eDD3Ja2nQ==
-=W+WI
------END PGP SIGNATURE-----
-
---LC52fsOt2ggg4IiNW90B9WMmiGQmqJQW2--
+I have been able to have grub2 display a background image on my fedora linu=
+x system. It works as long as I don't use secure boot. After I have my sele=
+ction the image remains on the screen until the boot is complete and I see =
+a login screen. Fedora adds a spinner during this process. What I would lik=
+e to see is the framebuffer cleared to black (zeroed??) similar to the code=
+ in gfxterm_background.c=0A=
+  =0A=
+=0A=
+if (grub_gfxterm_background.bitmap)=0A=
+    {=0A=
+      grub_video_bitmap_destroy (grub_gfxterm_background.bitmap);=0A=
+      grub_gfxterm_background.bitmap =3D 0;=0A=
+      grub_gfxterm_background.blend_text_bg =3D 0;=0A=
+=0A=
+      /* Mark whole screen as dirty.  */=0A=
+      grub_gfxterm_schedule_repaint ();=0A=
+    }=0A=
+=0A=
+=0A=
+Just don't know where to put the code and what the real code would be.  =0A=
+=0A=
+Further to this it might be nice to have an image for each of the choices i=
+n the grub menu which gets displayed when the menu item is selected.=0A=
+=0A=
+.....=0A=
+=0A=
+=0A=
+ =
 
