@@ -1,46 +1,55 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jk1Vm-0006QG-9o
-	for mharc-grub-devel@gnu.org; Sat, 13 Jun 2020 04:27:34 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40836)
+	id 1jkopm-0007Z5-So
+	for mharc-grub-devel@gnu.org; Mon, 15 Jun 2020 09:07:30 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42172)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1jk1Vk-0006Q6-B9
- for grub-devel@gnu.org; Sat, 13 Jun 2020 04:27:32 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:57197 helo=mx1.molgen.mpg.de)
+ (Exim 4.90_1) (envelope-from <paravoid@debian.org>)
+ id 1jklmJ-0003xJ-Ac
+ for grub-devel@gnu.org; Mon, 15 Jun 2020 05:51:43 -0400
+Received: from scrooge.tty.gr ([2001:648:2ffc:113:dcdb:eeff:fe5c:182b]:48600
+ helo=mail.tty.gr)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1jk1Vi-0002cD-Aw
- for grub-devel@gnu.org; Sat, 13 Jun 2020 04:27:32 -0400
-Received: from [192.168.0.6] (ip5f5af4f5.dynamic.kabel-deutschland.de
- [95.90.244.245])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (No client certificate requested) (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id ECA452002EE10;
- Sat, 13 Jun 2020 10:27:16 +0200 (CEST)
-Subject: Clear background in GNU/Linux (was: Request for a feature)
-To: Brian Kaye <bdk@unb.ca>
-References: <YQXPR0101MB2102001383B90D0DF452AEE8C2810@YQXPR0101MB2102.CANPRD01.PROD.OUTLOOK.COM>
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Message-ID: <8988ec0c-d27c-9e39-f861-912c03669208@molgen.mpg.de>
-Date: Sat, 13 Jun 2020 10:27:16 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.9.0
+ (Exim 4.90_1) (envelope-from <paravoid@debian.org>)
+ id 1jklmG-00086l-BW
+ for grub-devel@gnu.org; Mon, 15 Jun 2020 05:51:43 -0400
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tty.gr;
+ s=scrooge; h=Content-Type:MIME-Version:Message-ID:Subject:To:From:Date:Sender
+ :Reply-To:Cc:Content-Transfer-Encoding:Content-ID:Content-Description:
+ Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+ In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+ List-Post:List-Owner:List-Archive;
+ bh=HuEkfv9Df5HXs/LIiw7zOQ5XTAX4OVT0mOlgd96MsBQ=; b=arlOoc3gq9JI+E2/Zu8Kyb8AhX
+ Sc9MxVrr2ie7gwq9k5u5Jelvbpvmzc2EtFfvJzehoPGcQYEyPCFmmdc30MkFQfDwNnx7kHAY5haJA
+ NUTKV5yMVRTgNHag+aPbiGUBj9768ST1ksz2DhNxueyktnZsW0CA7dOFrKlC8ONbgpEY=;
+Received: from [62.169.242.245] (helo=donald)
+ by mail.tty.gr (envelope-from <paravoid@debian.org>)
+ with esmtpsa (tls_cipher TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.92 (Debian GNU/Linux)) id 1jklm6-00008w-5S
+ for grub-devel@gnu.org; Mon, 15 Jun 2020 12:51:30 +0300
+Received: from paravoid by donald with local (Exim 4.92)
+ (envelope-from <paravoid@debian.org>) id 1jklm5-0000p9-O0
+ for grub-devel@gnu.org; Mon, 15 Jun 2020 12:51:29 +0300
+Date: Mon, 15 Jun 2020 12:51:29 +0300
+From: Faidon Liambotis <paravoid@debian.org>
+To: grub-devel@gnu.org
+Subject: Network stack status & bugs?
+Message-ID: <20200615095128.GA2796@tty.gr>
 MIME-Version: 1.0
-In-Reply-To: <YQXPR0101MB2102001383B90D0DF452AEE8C2810@YQXPR0101MB2102.CANPRD01.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
- helo=mx1.molgen.mpg.de
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/13 04:27:17
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/1.10.1 (2018-07-13)
+Received-SPF: none client-ip=2001:648:2ffc:113:dcdb:eeff:fe5c:182b;
+ envelope-from=paravoid@debian.org; helo=mail.tty.gr
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/15 05:51:30
+X-ACL-Warn: Detected OS   = ???
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, SPF_HELO_NONE=0.001, SPF_NONE=0.001,
+ URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
+X-Mailman-Approved-At: Mon, 15 Jun 2020 09:07:29 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -52,49 +61,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 13 Jun 2020 08:27:32 -0000
+X-List-Received-Date: Mon, 15 Jun 2020 09:51:44 -0000
 
-Dear Brian,
+Hi all,
 
+Around a year ago, in my attempts to use GRUB for PXE, I ran into quite
+a few bugs with GRUB's TCP, DNS and HTTP stack that prevented me from
+using GRUB for that purpose.
 
-Am 12.06.20 um 02:33 schrieb Brian Kaye:
-> I have been able to have grub2 display a background image on my
-> fedora linux system. It works as long as I don't use secure boot.
-> After I have my selection the image remains on the screen until the
-> boot is complete and I see a login screen. Fedora adds a spinner
-> during this process. What I would like to see is the framebuffer
-> cleared to black (zeroed??) similar to the code in
-> gfxterm_background.c
->    
-> 
-> if (grub_gfxterm_background.bitmap)
->      {
->        grub_video_bitmap_destroy (grub_gfxterm_background.bitmap);
->        grub_gfxterm_background.bitmap = 0;
->        grub_gfxterm_background.blend_text_bg = 0;
-> 
->        /* Mark whole screen as dirty.  */
->        grub_gfxterm_schedule_repaint ();
->      }
-> 
-> 
-> Just don't know where to put the code and what the real code would be.
+I tried my best to troubleshoot them and provide ways to reproduce them.
+I posted my findings in Savannah:
+  - https://savannah.gnu.org/bugs/?56391 TCP FSM bug(s)
+  - https://savannah.gnu.org/bugs/?56390 Non-dual-stack aware DNS
+  - https://savannah.gnu.org/bugs/?49531 HTTP Connection: close
 
-I do not fully understand, what you want to accomplish.
+I haven't seen any activity in these for over a year, but that does not
+seem to be unusual for bugs reported to Savannah in general(?).
 
-But, you can disable ACPI BGRT in the Linux kernel with by adding 
-`bgrt_disable` to the Linux command line.
+However, from what I can tell, this mailing list seems to be getting a
+lot of activity and lots of progress being made (including recent e.g.
+the recent UEFI IPv6 improvements, yay!). So, I'm giving this a go
+instead in the hopes to surface those to the attention of more
+knowledgeable folks :)
 
-Otherwise, you should probably look into Plymouth, on how to configure 
-the background in GNU/Linux [1].
-
-[…]
-
-
-Kind regards,
-
-Paul
-
-
-[1]: https://wiki.archlinux.org/index.php/plymouth
+Thanks!
+Faidon
 
