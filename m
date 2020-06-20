@@ -1,55 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jkopm-0007Z5-So
-	for mharc-grub-devel@gnu.org; Mon, 15 Jun 2020 09:07:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42172)
+	id 1jmhfT-0007ZU-0C
+	for mharc-grub-devel@gnu.org; Sat, 20 Jun 2020 13:52:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41580)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <paravoid@debian.org>)
- id 1jklmJ-0003xJ-Ac
- for grub-devel@gnu.org; Mon, 15 Jun 2020 05:51:43 -0400
-Received: from scrooge.tty.gr ([2001:648:2ffc:113:dcdb:eeff:fe5c:182b]:48600
- helo=mail.tty.gr)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <paravoid@debian.org>)
- id 1jklmG-00086l-BW
- for grub-devel@gnu.org; Mon, 15 Jun 2020 05:51:43 -0400
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tty.gr;
- s=scrooge; h=Content-Type:MIME-Version:Message-ID:Subject:To:From:Date:Sender
- :Reply-To:Cc:Content-Transfer-Encoding:Content-ID:Content-Description:
- Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
- In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
- List-Post:List-Owner:List-Archive;
- bh=HuEkfv9Df5HXs/LIiw7zOQ5XTAX4OVT0mOlgd96MsBQ=; b=arlOoc3gq9JI+E2/Zu8Kyb8AhX
- Sc9MxVrr2ie7gwq9k5u5Jelvbpvmzc2EtFfvJzehoPGcQYEyPCFmmdc30MkFQfDwNnx7kHAY5haJA
- NUTKV5yMVRTgNHag+aPbiGUBj9768ST1ksz2DhNxueyktnZsW0CA7dOFrKlC8ONbgpEY=;
-Received: from [62.169.242.245] (helo=donald)
- by mail.tty.gr (envelope-from <paravoid@debian.org>)
- with esmtpsa (tls_cipher TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.92 (Debian GNU/Linux)) id 1jklm6-00008w-5S
- for grub-devel@gnu.org; Mon, 15 Jun 2020 12:51:30 +0300
-Received: from paravoid by donald with local (Exim 4.92)
- (envelope-from <paravoid@debian.org>) id 1jklm5-0000p9-O0
- for grub-devel@gnu.org; Mon, 15 Jun 2020 12:51:29 +0300
-Date: Mon, 15 Jun 2020 12:51:29 +0300
-From: Faidon Liambotis <paravoid@debian.org>
+ (Exim 4.90_1) (envelope-from <jacob.kroon@gmail.com>)
+ id 1jmd8B-0001Zi-11
+ for grub-devel@gnu.org; Sat, 20 Jun 2020 09:01:59 -0400
+Received: from mail-ed1-x544.google.com ([2a00:1450:4864:20::544]:45101)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <jacob.kroon@gmail.com>)
+ id 1jmd88-0007Kj-W9
+ for grub-devel@gnu.org; Sat, 20 Jun 2020 09:01:58 -0400
+Received: by mail-ed1-x544.google.com with SMTP id t21so9887396edr.12
+ for <grub-devel@gnu.org>; Sat, 20 Jun 2020 06:01:56 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=from:to:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=fKJmoLoWmoT44rbuJs0RqbvsWSwYF16qVj404sCbMYY=;
+ b=oPPQmKcq8eYfIWnKwdBkvWhGClCwiOfavkIEEe3FYwJT7qPDLC4bggDbPLrjJ8xwoV
+ aphB32B+1r9AsSVguKH0a3dSLkTjEP/nnfk39Mek4/2RR3nK6ratuR1JCMLjqCTECbqP
+ CtY2Yzo4G0GgtFnO/gl3ngDQ1WaKQ/vYeErmwaaoBCb/B5F5gh4UiDum2rZnNbpEvNzU
+ RsWcW7BifBX5m5LktCXI8hw0TN5cP155j/FUdiAYCKl1ovQMMitztDS+IlYfM9YFl/w2
+ t42cdxJhOpeAy0BeGL1QWeTQAxQdo7h7Apuk8sfGcwaWEqZp0OYT/p8PUuaBfY6EVjx8
+ WaPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=fKJmoLoWmoT44rbuJs0RqbvsWSwYF16qVj404sCbMYY=;
+ b=HoYGfCYDzVgHk6nIl1sMu5mFndUrcq3pUOqgAondtysmoZKo7QPK05eklkGPRfFVew
+ YgdFHj5ohyYSuh1H8m4B5wo9hMIEXF9eSou3c+c8FKA9b9kf3YViQ9pYbRU0OXQzQwBR
+ 4m599rx4rgPq56Lala544ztKQvDEAOwJ4jWojy7u8ysJhafGSxIGzbgP7q2vbF7sCuUY
+ h7JdTQ93RttunXWFT24WGg+rcoqwb5okfU2b/Ft8eiS2c+sj5vPAgY0fj1EJHt0WJAB8
+ H6SadBvKd44F5QD1hMJLIuQbT+8ExA/Tmb84VSUYQewSrWQrv0QUbL+r0wrXqymvjRcP
+ zjHg==
+X-Gm-Message-State: AOAM533HkekQ+yIspVYr+z64pD2vbyyCik305PQNE+8+yuxCUGfLAz61
+ P6nqA3I66A6kloA38hn4Nirw2O7O
+X-Google-Smtp-Source: ABdhPJzOSH5lHRyF3KHXZw6tukQKrSMzIezfcopNicZiXKzKhUKzlfar3TYlNu/4Q8l4SAoCjryI/Q==
+X-Received: by 2002:a05:6402:229b:: with SMTP id
+ cw27mr7845975edb.346.1592658114653; 
+ Sat, 20 Jun 2020 06:01:54 -0700 (PDT)
+Received: from localhost.localdomain (37-247-29-68.customers.ownit.se.
+ [37.247.29.68])
+ by smtp.gmail.com with ESMTPSA id dd7sm7472172edb.19.2020.06.20.06.01.53
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 20 Jun 2020 06:01:53 -0700 (PDT)
+From: Jacob Kroon <jacob.kroon@gmail.com>
 To: grub-devel@gnu.org
-Subject: Network stack status & bugs?
-Message-ID: <20200615095128.GA2796@tty.gr>
+Subject: [PATCH] Makefile.util.def: Remove unused define GRUB_PKGLIBDIR
+Date: Sat, 20 Jun 2020 15:01:43 +0200
+Message-Id: <20200620130143.3629-1-jacob.kroon@gmail.com>
+X-Mailer: git-send-email 2.26.2
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/1.10.1 (2018-07-13)
-Received-SPF: none client-ip=2001:648:2ffc:113:dcdb:eeff:fe5c:182b;
- envelope-from=paravoid@debian.org; helo=mail.tty.gr
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/15 05:51:30
-X-ACL-Warn: Detected OS   = ???
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, SPF_HELO_NONE=0.001, SPF_NONE=0.001,
- URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::544;
+ envelope-from=jacob.kroon@gmail.com; helo=mail-ed1-x544.google.com
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 15 Jun 2020 09:07:29 -0400
+X-Mailman-Approved-At: Sat, 20 Jun 2020 13:52:38 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -61,29 +78,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 15 Jun 2020 09:51:44 -0000
+X-List-Received-Date: Sat, 20 Jun 2020 13:01:59 -0000
 
-Hi all,
+Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
+---
+ Makefile.util.def | 1 -
+ 1 file changed, 1 deletion(-)
 
-Around a year ago, in my attempts to use GRUB for PXE, I ran into quite
-a few bugs with GRUB's TCP, DNS and HTTP stack that prevented me from
-using GRUB for that purpose.
-
-I tried my best to troubleshoot them and provide ways to reproduce them.
-I posted my findings in Savannah:
-  - https://savannah.gnu.org/bugs/?56391 TCP FSM bug(s)
-  - https://savannah.gnu.org/bugs/?56390 Non-dual-stack aware DNS
-  - https://savannah.gnu.org/bugs/?49531 HTTP Connection: close
-
-I haven't seen any activity in these for over a year, but that does not
-seem to be unusual for bugs reported to Savannah in general(?).
-
-However, from what I can tell, this mailing list seems to be getting a
-lot of activity and lots of progress being made (including recent e.g.
-the recent UEFI IPv6 improvements, yay!). So, I'm giving this a go
-instead in the hopes to surface those to the attention of more
-knowledgeable folks :)
-
-Thanks!
-Faidon
+diff --git a/Makefile.util.def b/Makefile.util.def
+index d9e2bd84d..f8b356cc1 100644
+--- a/Makefile.util.def
++++ b/Makefile.util.def
+@@ -203,7 +203,6 @@ program = {
+   ldadd = grub-core/lib/gnulib/libgnu.a;
+   ldadd = '$(LIBLZMA)';
+   ldadd = '$(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
+-  cppflags = '-DGRUB_PKGLIBDIR=\"$(pkglibdir)\"';
+ };
+ 
+ program = {
 
