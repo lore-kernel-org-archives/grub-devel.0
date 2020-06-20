@@ -1,72 +1,52 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jmhfT-0007ZU-0C
-	for mharc-grub-devel@gnu.org; Sat, 20 Jun 2020 13:52:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41580)
+	id 1jmkMn-0006OR-T8
+	for mharc-grub-devel@gnu.org; Sat, 20 Jun 2020 16:45:33 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50258)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jacob.kroon@gmail.com>)
- id 1jmd8B-0001Zi-11
- for grub-devel@gnu.org; Sat, 20 Jun 2020 09:01:59 -0400
-Received: from mail-ed1-x544.google.com ([2a00:1450:4864:20::544]:45101)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jacob.kroon@gmail.com>)
- id 1jmd88-0007Kj-W9
- for grub-devel@gnu.org; Sat, 20 Jun 2020 09:01:58 -0400
-Received: by mail-ed1-x544.google.com with SMTP id t21so9887396edr.12
- for <grub-devel@gnu.org>; Sat, 20 Jun 2020 06:01:56 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=from:to:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=fKJmoLoWmoT44rbuJs0RqbvsWSwYF16qVj404sCbMYY=;
- b=oPPQmKcq8eYfIWnKwdBkvWhGClCwiOfavkIEEe3FYwJT7qPDLC4bggDbPLrjJ8xwoV
- aphB32B+1r9AsSVguKH0a3dSLkTjEP/nnfk39Mek4/2RR3nK6ratuR1JCMLjqCTECbqP
- CtY2Yzo4G0GgtFnO/gl3ngDQ1WaKQ/vYeErmwaaoBCb/B5F5gh4UiDum2rZnNbpEvNzU
- RsWcW7BifBX5m5LktCXI8hw0TN5cP155j/FUdiAYCKl1ovQMMitztDS+IlYfM9YFl/w2
- t42cdxJhOpeAy0BeGL1QWeTQAxQdo7h7Apuk8sfGcwaWEqZp0OYT/p8PUuaBfY6EVjx8
- WaPw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=fKJmoLoWmoT44rbuJs0RqbvsWSwYF16qVj404sCbMYY=;
- b=HoYGfCYDzVgHk6nIl1sMu5mFndUrcq3pUOqgAondtysmoZKo7QPK05eklkGPRfFVew
- YgdFHj5ohyYSuh1H8m4B5wo9hMIEXF9eSou3c+c8FKA9b9kf3YViQ9pYbRU0OXQzQwBR
- 4m599rx4rgPq56Lala544ztKQvDEAOwJ4jWojy7u8ysJhafGSxIGzbgP7q2vbF7sCuUY
- h7JdTQ93RttunXWFT24WGg+rcoqwb5okfU2b/Ft8eiS2c+sj5vPAgY0fj1EJHt0WJAB8
- H6SadBvKd44F5QD1hMJLIuQbT+8ExA/Tmb84VSUYQewSrWQrv0QUbL+r0wrXqymvjRcP
- zjHg==
-X-Gm-Message-State: AOAM533HkekQ+yIspVYr+z64pD2vbyyCik305PQNE+8+yuxCUGfLAz61
- P6nqA3I66A6kloA38hn4Nirw2O7O
-X-Google-Smtp-Source: ABdhPJzOSH5lHRyF3KHXZw6tukQKrSMzIezfcopNicZiXKzKhUKzlfar3TYlNu/4Q8l4SAoCjryI/Q==
-X-Received: by 2002:a05:6402:229b:: with SMTP id
- cw27mr7845975edb.346.1592658114653; 
- Sat, 20 Jun 2020 06:01:54 -0700 (PDT)
-Received: from localhost.localdomain (37-247-29-68.customers.ownit.se.
- [37.247.29.68])
- by smtp.gmail.com with ESMTPSA id dd7sm7472172edb.19.2020.06.20.06.01.53
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 20 Jun 2020 06:01:53 -0700 (PDT)
-From: Jacob Kroon <jacob.kroon@gmail.com>
+ (Exim 4.90_1) (envelope-from <listsb-grub@bitrate.net>)
+ id 1jmkMm-0006NC-MA
+ for grub-devel@gnu.org; Sat, 20 Jun 2020 16:45:32 -0400
+Received: from [67.199.215.220] (port=48671 helo=mta.dipswitch.net)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <listsb-grub@bitrate.net>)
+ id 1jmkMk-0007Ww-Sn
+ for grub-devel@gnu.org; Sat, 20 Jun 2020 16:45:32 -0400
+Received: from msa.dipswitch.net (xenon.dipswitch.net [198.19.20.50])
+ by mta.dipswitch.net (Postfix) with ESMTPS id 49q6xN16HVz44Px
+ for <grub-devel@gnu.org>; Sat, 20 Jun 2020 20:40:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bitrate.net;
+ s=default; t=1592685608;
+ bh=4e9Hpw0uX0NayVYFt1fnNJUoUA4FKi4bWB07/fnxjQ4=;
+ h=From:Subject:Date:To:From;
+ b=CXinZmmR+TcR2tTCTECko55F7/B5WFAtqQKRxv9rBVRZAx6VPDMXlHyu4DqfnhD2h
+ BOhEzJsB6KgCHeoWozPYs9lmFwLKvz9ykm4Hl6KVI+MDdj/Qle4jLLoS0xgvSHVafd
+ bGcDbvB0nJF0J5kw38OMNAh8jLNbA3GMRBzNXXNA=
+Received: from ufo.dipswitch.net (ufo.dipswitch.net [198.19.30.160])
+ by msa.dipswitch.net (Postfix) with ESMTPSA id 49q6xM4hjTzGpCs
+ for <grub-devel@gnu.org>; Sat, 20 Jun 2020 16:40:07 -0400 (EDT)
+From: listsb <listsb-grub@bitrate.net>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0 (Mac OS X Mail 13.4 \(3608.80.23.2.2\))
+Subject: grub-install fails with nbd device
+Message-Id: <7A009190-44DF-4A26-8F72-F1160AF9F819@bitrate.net>
+Date: Sat, 20 Jun 2020 16:40:07 -0400
 To: grub-devel@gnu.org
-Subject: [PATCH] Makefile.util.def: Remove unused define GRUB_PKGLIBDIR
-Date: Sat, 20 Jun 2020 15:01:43 +0200
-Message-Id: <20200620130143.3629-1-jacob.kroon@gmail.com>
-X-Mailer: git-send-email 2.26.2
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::544;
- envelope-from=jacob.kroon@gmail.com; helo=mail-ed1-x544.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=_AUTOLEARN
+X-Mailer: Apple Mail (2.3608.80.23.2.2)
+X-Host-Lookup-Failed: Reverse DNS lookup failed for 67.199.215.220 (deferred)
+Received-SPF: pass client-ip=67.199.215.220;
+ envelope-from=listsb-grub@bitrate.net; helo=mta.dipswitch.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/06/20 16:40:08
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -12
+X-Spam_score: -1.3
+X-Spam_bar: -
+X-Spam_report: (-1.3 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, RDNS_NONE=0.793,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ URIBL_BLOCKED=0.001 autolearn=_AUTOLEARN
 X-Spam_action: no action
-X-Mailman-Approved-At: Sat, 20 Jun 2020 13:52:38 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -78,23 +58,137 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 20 Jun 2020 13:01:59 -0000
+X-List-Received-Date: Sat, 20 Jun 2020 20:45:32 -0000
 
-Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
----
- Makefile.util.def | 1 -
- 1 file changed, 1 deletion(-)
+hi-
 
-diff --git a/Makefile.util.def b/Makefile.util.def
-index d9e2bd84d..f8b356cc1 100644
---- a/Makefile.util.def
-+++ b/Makefile.util.def
-@@ -203,7 +203,6 @@ program = {
-   ldadd = grub-core/lib/gnulib/libgnu.a;
-   ldadd = '$(LIBLZMA)';
-   ldadd = '$(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
--  cppflags = '-DGRUB_PKGLIBDIR=\"$(pkglibdir)\"';
- };
- 
- program = {
+i'd recently posted this to help-grub, but was asked to post here as =
+well.
+
+i'm attempting to install grub to an esp partition on an nbd device, but =
+it fails, and says "error: cannot find a GRUB drive for /dev/nbd0p1" =
+[see below].  this is a qcow2 image, presented to the system as =
+/dev/nbd0 [e.g. qemu-nbd --connect ...].  i also have another =
+"traditional" disk connected as /dev/vdd, partitioned identically, and =
+this works as expected.
+
+i've tried --removable, --no-nvram, with and without device.map files, =
+all with the same result.  i did find that if i run kpartx against the =
+device, it creates devices in /dev/mapper/, and those work, but i don't =
+understand why.  with or without running kpartx, it seems to me the =
+kernel has awareness of the device partitions, since i can work with =
+them as expected in any other way using the traditional /dev/ nodes.  it =
+seems to just be grub that has an issue.
+
+i've also tested this with just a simple raw image file, and a loop =
+device [below as well].  i get the same result there.  this is just =
+another example of the same problem though, and not what i'm aiming to =
+do.
+
+what makes grub decide it's not a grub drive?
+
+here's some hopefully relevant info - thanks!:
+
+=3D=3D=3D with an nbd device =3D=3D=3D
+>parted /dev/nbd0 print
+Model: Unknown (unknown)
+Disk /dev/nbd0: 1074MB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags:
+
+Number  Start   End     Size   File system  Name  Flags
+1      1049kB  105MB   104MB  fat32        esp   boot, esp
+2      105MB   1073MB  968MB               pv1   lvm
+
+>cat =
+/opt/build/operating_systems/alpine/work/imagetest-c5676f32-412a-4ef4-b617=
+-962b932b8ef2/boot/grub/device.map
+(hd0)			/dev/nbd0
+
+>grub-install \
+--verbose \
+--removable \
+--target=3Dx86_64-efi \
+--bootloader-id=3Dalpine \
+=
+"--efi-directory=3D/opt/build/operating_systems/alpine/work/imagetest-c567=
+6f32-412a-4ef4-b617-962b932b8ef2/boot/efi" \
+=
+"--boot-directory=3D/opt/build/operating_systems/alpine/work/imagetest-c56=
+76f32-412a-4ef4-b617-962b932b8ef2/boot"
+Installing for x86_64-efi platform.
+grub-install: info: cannot open =
+`/opt/build/operating_systems/alpine/work/imagetest-c5676f32-412a-4ef4-b61=
+7-962b932b8ef2/boot/grub/device.map': No such file or directory.
+grub-install: info: /dev/nbd0p1 is not present.
+grub-install: info: Looking for /dev/nbd0p1.
+grub-install: info: /dev/nbd0 is a parent of /dev/nbd0p1.
+grub-install: info: /dev/nbd0p1 is present.
+grub-install: info: Looking for /dev/nbd0p1.
+grub-install: info: /dev/nbd0 is a parent of /dev/nbd0p1.
+grub-install: info: /dev/nbd0p1 is present.
+grub-install: info: Looking for /dev/nbd0p1.
+grub-install: info: /dev/nbd0 is a parent of /dev/nbd0p1.
+grub-install: error: cannot find a GRUB drive for /dev/nbd0p1.  Check =
+your device.map.
+
+=3D=3D=3D with a loop device =3D=3D=3D
+>qemu-img create -f raw grubtest.img '500m'
+>losetup --verbose /dev/loop0 grubtest.img
+
+>parted /dev/loop0 print
+Model: Loopback device (loopback)
+Disk /dev/loop0: 524MB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags:
+
+Number  Start   End    Size   File system  Name  Flags
+ 1      1049kB  105MB  104MB  fat32        esp   boot, esp
+ 2      105MB   523MB  418MB  ext4         root
+
+>grub-install \
+>   --verbose \
+>   --removable \
+>   --target=3Dx86_64-efi \
+>   --bootloader-id=3Dalpine
+Installing for x86_64-efi platform.
+grub-install: info: cannot open `/boot/grub/device.map': No such file or =
+directory.
+grub-install: info: /dev/loop0p1 is not present.
+grub-install: info: Looking for /dev/loop0p1.
+grub-install: info: /dev/loop0 is a parent of /dev/loop0p1.
+grub-install: info: /dev/loop0p1 is present.
+grub-install: info: Looking for /dev/loop0p1.
+grub-install: info: /dev/loop0 is a parent of /dev/loop0p1.
+grub-install: info: /dev/loop0p1 is present.
+grub-install: info: Looking for /dev/loop0p1.
+grub-install: info: /dev/loop0 is a parent of /dev/loop0p1.
+grub-install: error: cannot find a GRUB drive for /dev/loop0p1.  Check =
+your device.map.
+
+=3D=3D=3D with a virtio device =3D=3D=3D
+>grub-install \
+--removable \
+--target=3Dx86_64-efi \
+--bootloader-id=3Dalpine \
+=
+"--efi-directory=3D/opt/build/operating_systems/alpine/work/imagetest-1e90=
+9864-b820-4939-9dff-b4918184c632/boot/efi" \
+=
+"--boot-directory=3D/opt/build/operating_systems/alpine/work/imagetest-1e9=
+09864-b820-4939-9dff-b4918184c632/boot"
+Installing for x86_64-efi platform.
+File descriptor 4 (/dev/vdd1) leaked on vgs invocation. Parent PID =
+10249: grub-install
+You have a memory leak (not released memory pool):
+[0x7fcace1b3f80] dtree
+Internal error: Unreleased memory pool(s) found.
+File descriptor 4 (/dev/vdd1) leaked on vgs invocation. Parent PID =
+10249: grub-install
+You have a memory leak (not released memory pool):
+[0x7fcace1b3f80] dtree
+Internal error: Unreleased memory pool(s) found.
+Installation finished. No error reported.=
 
