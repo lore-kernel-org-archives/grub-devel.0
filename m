@@ -1,88 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1jyyWo-0002E9-Jt
-	for mharc-grub-devel@gnu.org; Fri, 24 Jul 2020 10:18:26 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43930)
+	id 1jzFh7-0004fP-PW
+	for mharc-grub-devel@gnu.org; Sat, 25 Jul 2020 04:38:13 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48630)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jyyWn-0002Bq-3O
- for grub-devel@gnu.org; Fri, 24 Jul 2020 10:18:25 -0400
-Received: from wout3-smtp.messagingengine.com ([64.147.123.19]:49993)
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1jzFh5-0004f7-JM
+ for grub-devel@gnu.org; Sat, 25 Jul 2020 04:38:11 -0400
+Received: from mout.gmx.net ([212.227.15.18]:32905)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1jyyWl-0002PJ-C9
- for grub-devel@gnu.org; Fri, 24 Jul 2020 10:18:24 -0400
-Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id 14354A8C;
- Fri, 24 Jul 2020 10:18:20 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute3.internal (MEProxy); Fri, 24 Jul 2020 10:18:20 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=vIEC3Qd74TTM6g//5wr+RXPjcIG
- S4P1K1FjvqsBCkuA=; b=WvcsNr5noJyC5bpKZI2nuq1U4/8m7SYDmF1dl8eORGN
- eHRIJsqem1o3Vqqs4wPjpibx2aKgMlPpr9qeLhxX1neQzZkRcxcdHOusUVwNfWHX
- Ahb1U5YpD73H/mI4+H8RytbVnkoTFU7y88mekLCRuNhsQ5xEZ1eJM29IwK8K53BR
- V+y7Sx+dBk6PKyLrqGLyQ5bot4wlb4+9XEfqzzScdLAaVuCxNzmQ397ByJSJ9jjO
- u0hq8fkrL+2FuI5VDu3+HR/dxOY7eH9hYZoeIOulQ2bM6S6lN/TPieJQNStEBgco
- M6q7YHojLSt0cjXz2UVuTIz43TeM7Io7ZTCSvbABFyg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=vIEC3Q
- d74TTM6g//5wr+RXPjcIGS4P1K1FjvqsBCkuA=; b=XKhp2NzpkO3piQxq+0apcM
- 0dy1f8RuqZZ6Qo6aqqvz3vzdlZn5uYSknuogukCsCZmgNOO5vSs8rK7JoPBkVL+E
- +O0bCdZ8EJVYN3ikXUzB69Vg+QGtfnOEDu35J8EU2qHCUvLwBaCsidocnVaetHId
- vp3p6/e3p3Mt9vZhWTpwr3z3oUMPAIOJJhNQpwy5lQFnPIHQuSDyJRlNa+dPlObS
- ynw8/EZNvLySDRLPbCdS8+mAT2d5Vhwub/J/uq0Ho8IAgVH4LT8q93pHL8HT38Ny
- dmhjiQVyXn8ahSZ825mYy0IgHSMiAhKpiXEgUU0CIlnAt7M2TRcbcgjqKo1MBiGw
- ==
-X-ME-Sender: <xms:q-0aX37HNWVOpG0SLFkKDZWg3TtdYJokfPoKOBwn4FpLwZwJ5TECFA>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrheefgdejjecutefuodetggdotefrodftvf
- curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
- uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
- fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
- khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvghrnh
- epheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfhnecu
- kfhppeejjedrudeluddrgeehrddukeelnecuvehluhhsthgvrhfuihiivgeptdenucfrrg
- hrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:q-0aX85AP90t-KeHcnm2OLbvDtspST9U_LJtUmMRJXTWckBE8KM9bA>
- <xmx:q-0aX-cDcGEFop4AESakLOhj7vmLiu3VK3B_076IXbG0deiWjrMiNg>
- <xmx:q-0aX4KfClDhXO4KRB1BJEho6uLHBVZ5qCj_-FG4hSjH289EKmojrQ>
- <xmx:q-0aX2l_8Y3xLXnZrdzot2kaxRFKE3hF8mEe7i-PFjN3ARja1vBT3w>
-Received: from vm-mail.pks.im (x4dbf2dbd.dyn.telefonica.de [77.191.45.189])
- by mail.messagingengine.com (Postfix) with ESMTPA id 7E2BA3280065;
- Fri, 24 Jul 2020 10:18:18 -0400 (EDT)
-Received: from localhost (xps [10.192.0.12])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 212b5922
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Fri, 24 Jul 2020 14:18:13 +0000 (UTC)
-Date: Fri, 24 Jul 2020 16:20:02 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] forgotten in Subject, Was:  v5 for detached headers and
- key files
-Message-ID: <20200724142002.GA1032@xps.pks.im>
-References: <20200611161807.4802-1-GNUtoo@cyberdimension.org>
- <20200612073000.77ca1ae5@primarylaptop.localdomain>
- <20200612083345.GA834@ncase.pks.intern>
- <20200722161124.65e98d62@primarylaptop.localdomain>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="k1lZvvs/B4yU6o8G"
-Content-Disposition: inline
-In-Reply-To: <20200722161124.65e98d62@primarylaptop.localdomain>
-Received-SPF: pass client-ip=64.147.123.19; envelope-from=ps@pks.im;
- helo=wout3-smtp.messagingengine.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/24 10:18:20
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- URIBL_BLOCKED=0.001 autolearn=ham autolearn_force=no
+ (Exim 4.90_1) (envelope-from <scdbackup@gmx.net>) id 1jzFh3-0005p3-Hc
+ for grub-devel@gnu.org; Sat, 25 Jul 2020 04:38:11 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1595666286;
+ bh=aBFCxiiSNMiNzUy0rcu04OMUCC5Hy2tfpIxHPfMrTnk=;
+ h=X-UI-Sender-Class:Date:From:To:Subject:References:In-Reply-To;
+ b=J82fsc2KJIyirTRFbCupRbH/y4LIsxeTxC3GwHJQ6kiRkqRDZtzuku4v9gatyR7BP
+ /sy2kO/8UHqwUWbMszZvxh9oJX3Z4wL8j4G7oOnlkaYDZye/KPOQUPVvipc25Crs/O
+ njE12kEvOtkCRWJCAFyrmYcHF0GUZ7bb536Bix1k=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from scdbackup.webframe.org ([79.222.42.126]) by mail.gmx.com
+ (mrgmx004 [212.227.17.190]) with ESMTPSA (Nemesis) id
+ 1Mt79P-1knMGt1BuL-00tRAY for <grub-devel@gnu.org>; Sat, 25 Jul 2020 10:38:06
+ +0200
+Date: Sat, 25 Jul 2020 10:38:34 +0200
+From: "Thomas Schmitt" <scdbackup@gmx.net>
+To: grub-devel@gnu.org
+Subject: Re: grub-mkrescue fails with HFS+ error possibly due to directory size
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+References: <7705709255276733552@scdbackup.webframe.org>
+In-Reply-To: <7705709255276733552@scdbackup.webframe.org>
+Message-Id: <28267733922486821160@scdbackup.webframe.org>
+X-Provags-ID: V03:K1:Eqt9iNOA6nSfmO6GWTs668BaFhZCadfzXp0C+2mudMjNNf+D+Bm
+ KGmvi/dplxu8F5U2/b7xJcOlF6hAhbpZtuFdoyaLTF4BrpfNZsKGvILCohnM8Yvp+ZaKSvU
+ vaW6WuPoSh/MXn21vCXWcFK7d7JeHHoWVjCx7hFsU94KRYjHvl0aSp3xS9zgbt8PSqHIzoA
+ 92grS0MIKzhTldBVGI8Vw==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:XIk1ngT3zsM=:W9ly2ZfeGuyHTzM8TQ7xtD
+ HlknmnrAgP4NEyHmnNwIhYa8QscoWVVHOlQaN2FgV4T1Kjk4U1MIwSTa7AdIs6qs5uxHvY418
+ d9v2fF//k0N1+ja7fn9DPKw/+zHf0dtnxXvKfACLjeXecNbEX2a05H5mGfPMjX+AePCgb3vEV
+ WAyCuvVFKluP3zCrfOhZ2JiJX+1en8gYzttJ9ATrDz2pCEh/bTe+cPPtifnHiZXGQ0oceWCL/
+ 9z7+CEf8Cts9N5TCkZvS4rFxA38nsbENQ86wf/ykBwQCss8Z53HjA2juJXtR81PGiB4zOi+Qb
+ rp+Ly/uYEc02S3S216QQ1VQvNjI32nsAl6Nr72KNDfVn2Gp7xo1sBZPUX7ChEw0O2kHIbzeub
+ nkw7FzCypqcugEIt86v75UAuKANJ9qzvSffMe2IUpLIJRIZQBJpOEtKy3Kr3wGyy4rWlmv3mE
+ 8gHIHrDUlEhdpNehLJozo0F6gkBFbY0esI8H4dDwXaIkhgUy/BE93bFutphnopCLL1Tho1EZz
+ DVG8oNsIb3PL+hnKzlVmV29diOveR7xI3krVpKUuoCTr9PMgGbK5KMBVejz65JHojYzflj1iD
+ FKkbmnYWzFcYXakfQm0cc/Qb1xHAmT/ZkF1nZQqYGN3fp3BFAZdNsXo6Q9+rOjqwu/M2LchPw
+ gk70Ezj5uziDWtcPu9V3FIsAIABXnevcNkqJdRsXvGRTzz8PnSDwIk4d6hNzMPNwrUFrB8T0O
+ PwQ5vhVGrfXXAx7WTyaU0YIjR4T6w+TCpsgSl4tWZnJC9zV75uK1/0YR3JzArQ/mr+sGdnXk0
+ ztebg7XVBb0J1nWejtg6cPDqW9GQh3rEWg1Ssj2FktgIGlACI66TBdQOUvbeGR8k41dQgH+v0
+ +6ozLT0yzxxF8zTeoV6Qz/2LeD3Rbyz2+WNU/NS+tM9d1K2g+ZwtdjHWjxjO9zfDGnhmagYB+
+ znw2lWv16HCuVgIAWUovYtba/DXKDMIaPzpfZy/pGAUJ+LuNh1Lyv272ue/8/ms3b+7hJVId2
+ iSB4knhmh7HHAann0E6y63jqN5s8+Eq7IxF8pQlPbGWrv33tHNcWNWlkh14gSmRqAH2Hwd5RN
+ 99VOb/W+uW78kzT1Bcn1cA8Ho4R1B4BNj8zctsF6THXpzsiYxZEpwqLZ6rHguEWy0QCk550kb
+ L8MvKfxIpX8eiOXIC6oevSQ108fSVCjrbKnFkQk/St8rKG9IbwTKTJRAcA+P7uhpSY5L7BlYE
+ QTM/bekfTl9Nx/t+2bjmsa/CnqkALbkgVFVLetg==
+Received-SPF: pass client-ip=212.227.15.18; envelope-from=scdbackup@gmx.net;
+ helo=mout.gmx.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/25 04:38:06
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic]
+X-Spam_score_int: -37
+X-Spam_score: -3.8
+X-Spam_bar: ---
+X-Spam_report: (-3.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-1, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -95,53 +76,54 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 24 Jul 2020 14:18:25 -0000
-
-
---k1lZvvs/B4yU6o8G
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Wed, Jul 22, 2020 at 04:11:24PM +0200, Denis 'GNUtoo' Carikli wrote:
-> Hi,
->=20
-> Do I need to resend the patches with [PATCH] in the topic?
->=20
-> Or do I need to do something to get the patch merged now that there is
-> a Reviewed-by tag?
->=20
-> Denis.
+X-List-Received-Date: Sat, 25 Jul 2020 08:38:11 -0000
 
 Hi,
 
-Daniel hasn't been active recently. My assumption is that he's
-currently simply lacking the time to get patches in. With all the
-crazyness going on in the world I wouldn't be too surprised.
+what shall be done about the failure of grub-mkrescue for I386_EFI,
+X86_64_EFI, and POWERPC_IEEE1275 with very large input file trees ?
+  https://lists.gnu.org/archive/html/grub-devel/2020-06/msg00062.html
 
-So I guess there's nothing you can do right no but wait :)
+libisofs now emits a better error message
+  Too many files in HFS+ directory tree
+instead of
+  Too much files to mangle, cannot guarantee unique file names
+man xorrisofs now says:
+  WARNING:
+  The  HFS+  implementation in libisofs has a limit of 125,829,120
+  bytes for the size of the overall directory tree. This  suffices
+  for about 300,000 files of normal name length. If the limit gets
+  exceeded, a FAILURE event will be issued and the ISO  production
+  will not happen.
 
-Patrick
 
---k1lZvvs/B4yU6o8G
-Content-Type: application/pgp-signature; name="signature.asc"
+But a solution of the problem itself is out of my reach.
 
------BEGIN PGP SIGNATURE-----
+Possible ways to go:
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl8a7hIACgkQVbJhu7ck
-PpR4ew/+J3ZcmEm95EO9J9VeFDhSJTPJt1iTDsKdLe0YTbwADN5oz/5QlU84CR0S
-yCthF7nJ2WPNA36q5Hb4KSDZf2vFnJ9/2Ktdr3p4TG7CZ5egAM5HIhitkJdC2UOL
-4s7LdR1IMNcqXriiK5JdMZeHGospO3yjcZ8HKLMChPqCkXKMFe/EdEnSNFLx9KLB
-c6/1ytLURQdNYJVGGgxywpMNeuchxcalf3noGQ7nsHzbtb+I1Y3CFsfJJYwfpg/9
-wllEfMk1s1ANHOQHlsewjAnCXwAnHoSrxNSG4zIcsNVo4MDDfjSKKw7xduAJksHg
-4zligZFOqhggd9qqZyiBrWE9gVBcGtLd7Oh6gIsSu+crmpaEvCq6M1ZE/ypX030f
-zcW6fFQzLbC8dJsIlpDI9KLAQTOJAozErwMCHPzCJnsLQ/6+YvlBL4rSPN7fYPev
-WwDwIGCz2u4QG7N39Nsp996GbOJ5/3nMuTg600RjjkksatkHVbAmLyjKzFkSl/MK
-5KhGP4+77qY5ohp5D1hJCSZroEsWgIWJBVqYSS8IGmTXdDYerzexPkyIrroZ0v2E
-4LK6lUOMmHGtEFjyROG5cSmM8duAvb3isJCQTjZjtWG1AFu3lZTXpjptYU7aIxFe
-vH/bJRDYrRUDKx8G46oyhe4yo8h7CLXrEJiXnHnE4XN5kxDT0oI=
-=7m0p
------END PGP SIGNATURE-----
+- Enhance libisofs to create "HFS+ map nodes" for more tree storage.
+  (Would need help from Vladimir Serbinenko and substantial testing.)
 
---k1lZvvs/B4yU6o8G--
+- Disable -hfsplus in grub-mkrescue by default and have a new option to
+  enable it for the antique Macs which need it.
+  (It would be not enough for the user to just add xorrisofs option
+   -hfsplus. Needed are the options pushed at
+     http://git.savannah.gnu.org/cgit/grub.git/tree/util/grub-mkrescue.c#n=
+718
+   up to line 731.)
+
+- Document the problem for grub-mkrescue and add a new option of
+  grub-mkrescue which suppresses xorrisofs option -hfsplus.
+
+- Document for grub-mkrescue the existing workaround of adding as last
+  arguments these three:
+    -- -hfsplus off
+  (Problem is that xorriso -as mkisofs cannot disable -hfsplus once it
+   was given. But xorriso as itself can. "--" ends mkisofs emulation.)
+
+
+Have a nice day :)
+
+Thomas
+
 
