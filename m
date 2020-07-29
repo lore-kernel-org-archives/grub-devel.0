@@ -1,99 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k0thg-00063l-S1
-	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 17:33:36 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46816)
+	id 1k0tz4-0002Pi-WA
+	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 17:51:35 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50596)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1k0the-00063Q-Sp
- for grub-devel@gnu.org; Wed, 29 Jul 2020 17:33:34 -0400
-Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:60597)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1k0thc-0003pb-Gp
- for grub-devel@gnu.org; Wed, 29 Jul 2020 17:33:34 -0400
-Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
- by outpost.zedat.fu-berlin.de (Exim 4.93) with esmtps (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (envelope-from <glaubitz@zedat.fu-berlin.de>)
- id 1k0thY-000qAI-CI; Wed, 29 Jul 2020 23:33:28 +0200
-Received: from x4e374164.dyn.telefonica.de ([78.55.65.100] helo=[192.168.1.10])
- by inpost2.zedat.fu-berlin.de (Exim 4.93) with esmtpsa (TLS1.2)
- tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
- (envelope-from <glaubitz@physik.fu-berlin.de>)
- id 1k0thY-003301-5P; Wed, 29 Jul 2020 23:33:28 +0200
-Subject: Re: [SECURITY PATCH 00/28] Multiple GRUB2 vulnerabilities - BootHole
-To: The development of GNU GRUB <grub-devel@gnu.org>,
- Dimitri John Ledkov <xnox@ubuntu.com>
-Cc: Christian Hesse <list@eworm.de>, Daniel Kiper <daniel.kiper@oracle.com>
-References: <20200729170041.14082-1-daniel.kiper@oracle.com>
- <20200729221217.6c441f97@leda>
- <fdf16dec-ee5e-3f1e-5993-bf765b304589@physik.fu-berlin.de>
- <CANBHLUimFurvaVO7wkHJtME91UsfdC3=p-TmiAej2id3cJDEYQ@mail.gmail.com>
-From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
- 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
- scOkTAZQGVpD/8AaLH4v1w==
-Message-ID: <e19fb16a-1dc5-83cf-d1e7-caae46c128bc@physik.fu-berlin.de>
-Date: Wed, 29 Jul 2020 23:33:27 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.10.0
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1k0tz4-0002Oi-5L
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 17:51:34 -0400
+Received: from mail-qt1-x843.google.com ([2607:f8b0:4864:20::843]:37777)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1k0tyy-0006H6-B2
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 17:51:33 -0400
+Received: by mail-qt1-x843.google.com with SMTP id d27so18854685qtg.4
+ for <grub-devel@gnu.org>; Wed, 29 Jul 2020 14:51:27 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=M5+GnCNfQz+fwXhKJt3OPeHnO9JmEj6tiN8arof5WhE=;
+ b=MCOxEA+X9wY1++9+Ms5LiCDytGg6dImUE5dUeXqmcDG8/6sF3wkTr0/2FUXPWMy07f
+ ilvoaUl51T29XLEiw8Kpb2mrCCh9ByR/UU4GkdQtcnaDZn7OdvLY/q+SnUqrIYjqBzyy
+ ZB6auyfI1I/I7BlXFGcFO3/jtABAvbBI77QBWTOEoKaJyv03um+5GT3LM3ntG5SyQvaJ
+ stl+7OFRBNC49rffMyXtSfcj06lU4nCnz6WAhELgHA/roUKtn5q1xyc0nFpt+LHgX6wg
+ 7WuZlaAKFFRx0CbbwhWY18PRT/CaQlYlMNM+Z4Fb/+yZDEhuBwQ6w9CGKiRx9SN70B02
+ Ce9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=M5+GnCNfQz+fwXhKJt3OPeHnO9JmEj6tiN8arof5WhE=;
+ b=Bzqzb7dSijVgTsXCwYC7sIsl7AwfszHaMQulgV3728VcHc+6Mknr7YIKEQ7C9v7Ub1
+ fVMuyWrwItQPrrqzUZgLFRW9I7EqZiknp1SEAXDajKC2KBRsy5Yt970a5ma9xRopkymQ
+ d8mgjkCh0RPdixmCkhSIUl0BpL2PbHRR2vjUeeVlopnudsGtK3j/PCpPopEZ7Pk+HGlY
+ w86Zo4a7gnbzpmHm6X/uabmaLey2J/OSVhdxQXsIVxNj9ZY7XR2NzdGvS7tmceDchkUn
+ 7ayyW4yG1KcMt83dwS14+MqAsreRrLODrq7AyjfMHTd0wonyiZ5ZuyZd8ml4bTbHI+kZ
+ 8N/A==
+X-Gm-Message-State: AOAM533XVwZQEibv3fFpMk7PKDtsuyMmGf16qeytrER7/XuC4WHX6O1T
+ Ikgg2Y+wrJLPKuP/TTY7XZ7LkobX1ePiWw==
+X-Google-Smtp-Source: ABdhPJyVHdRwYJdNtBEl+OXYi6U/fE0HA2Zxea8oi6glK1w69I6GyP9SMpjgHheeHodJV4POhNYJsw==
+X-Received: by 2002:ac8:5149:: with SMTP id h9mr429454qtn.357.1596059486589;
+ Wed, 29 Jul 2020 14:51:26 -0700 (PDT)
+Received: from localhost.localdomain ([189.216.105.24])
+ by smtp.gmail.com with ESMTPSA id n127sm2804165qke.29.2020.07.29.14.51.25
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 29 Jul 2020 14:51:26 -0700 (PDT)
+From: development@efficientek.com
+To: grub-devel@gnu.org
+Cc: Glenn Washburn <development@efficientek.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>, Patrick Steinhardt <ps@pks.im>
+Subject: [PATCH 00/17] Fixes and improvements for cryptodisks+luks2 and a few
+ other things.
+Date: Wed, 29 Jul 2020 16:50:05 -0500
+Message-Id: <cover.1596056714.git.development@efficientek.com>
+X-Mailer: git-send-email 2.25.1
 MIME-Version: 1.0
-In-Reply-To: <CANBHLUimFurvaVO7wkHJtME91UsfdC3=p-TmiAej2id3cJDEYQ@mail.gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-X-Original-Sender: glaubitz@physik.fu-berlin.de
-X-Originating-IP: 78.55.65.100
-Received-SPF: pass client-ip=130.133.4.66;
- envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/29 16:20:27
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::843;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x843.google.com
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -107,48 +77,66 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jul 2020 21:33:35 -0000
+X-List-Received-Date: Wed, 29 Jul 2020 21:51:34 -0000
 
-Hi Dimitri!
+From: Glenn Washburn <development@efficientek.com>
 
-On 7/29/20 11:20 PM, Dimitri John Ledkov wrote:
-> Disclosures were done to a subset of binary distributions that have a
-> trust path to shims signed with Microsoft UEFI CA 2011 db key. Arch
-> Linux does not provide shim-signed with keys controlled by Arch Linux
-> and it doesn't provide pre-signed secureboot kernels.
-> 
-> Reading Arch Linux documentation it seems that Fedora's shim is used
-> together with self-signed Mok Keys.
-> 
-> Mitigation strategy for Arch Linux will then be quite different to
-> everyone else:
-> 
-> 1) Update to new shim from fedora when available, as previous ones are
-> going to be revoked by the dbxupdate from uefi.org
-> 2) Patch Archlinux grub
-> 3) Patch Archilinux kernel for lockdown bypass
-> 4) Generate new MOK key, enroll it into MOK
-> 5) Sign patched grub/kernel with the new MOK key
-> 6) Provide instructions for users to revoke their old key via MOKX,
-> i.e. use mokutil --mokx --import existing cert; or for example delete
-> the old key from MOK with --delete old-cert.der
-> 
-> This is just a rough guideline, please analyze how signing keys are
-> controlled and used on typical Arch Linux deployment and adjust things
-> to taste.
-> 
-> The key point is to rotate the signing key used for
-> shim/grub/kernel/fwupd, only use the new key to sign fixed things, and
-> ensure that old key is no longer trusted (removed from MOK, or added
-> to MOKX).
+Hi All,
 
-Thanks for describing the detailed procedure, very informative.
+Here's a list of patches that mostly have to do with cryptodisk and luks2 fixes
+or improvements. The odd balls out are the patches adding the ubuntu font path,
+a fix an an improvement to blocklists, and adding a procfs entry for loopbacks.
+I'm hoping that at least the luks2 and cryptodisk sector size fixes can be
+included for the 2.06 release (non-512 byte sectors are definitely broken for
+LUKS2). Let me know if there's anything else I can do to help get these merged
+or messed something up in sending the emails (first time sending patches through
+git).
 
-Adrian
+Thanks for all the hard work,
+Glenn
+
+Glenn Washburn (17):
+  configure: Add Ubuntu dejavu font path.
+  cryptodisk: Fix cipher IV mode 'plain64' always being set as 'plain'.
+  cryptodisk: Incorrect calculation of start sector for grub_disk_read
+    in grub_cryptodisk_read.
+  cryptodisk: Add more verbosity when reading/writing cryptodisks.
+  luks: Add support for LUKS2 in (proc)/luks_script
+  luks2: grub_cryptodisk_t->total_length is the max number of device
+    native sectors.
+  cryptodisk,luks: Allow special processing for comparing UUIDs.
+  cryptodisk: Unregister cryptomount command when removing module.
+  fs: When checking if a block list goes past the end of the disk, make
+    sure the total size of the disk is in grub native sector sizes,
+    otherwise there will be blocks at the end of the disk unaccessible
+    by block lists.
+  cryptodisk: Properly handle non-512 byte sized sectors.
+  cryptodisk: Rename total_length field in grub_cryptodisk_t to
+    total_sectors.
+  fs: Allow number of blocks in block list to be optional, where length
+    will be defaulted to the length of the device.
+  loopback: Add procfs entry 'loopbacks' to output configured loopback
+    devices.
+  cryptodisk: Add header line to procfs entry and crypto and source
+    device names.
+  cryptodisk: Add a couple comments noting the usage of a couple fields
+    in grub_cryptodisk_t as is done for grub_disk_t.
+  luks2: Ensure that bit fields of grub_luks2_digest_t in
+    luks2_parse_digest are initialized before returning.
+  luks2: Fix use of incorrect index and some error messages.
+
+ configure.ac                |   2 +-
+ grub-core/disk/cryptodisk.c | 111 +++++++++++++++++++++++-------------
+ grub-core/disk/geli.c       |   2 +-
+ grub-core/disk/loopback.c   |  56 ++++++++++++++++++
+ grub-core/disk/luks.c       |  27 +++------
+ grub-core/disk/luks2.c      |  31 ++++++----
+ grub-core/kern/fs.c         |  10 +++-
+ include/grub/cryptodisk.h   |  10 +++-
+ include/grub/misc.h         |  21 +++++++
+ 9 files changed, 192 insertions(+), 78 deletions(-)
 
 -- 
- .''`.  John Paul Adrian Glaubitz
-: :' :  Debian Developer - glaubitz@debian.org
-`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
-  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
+2.25.1
+
 
