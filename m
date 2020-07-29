@@ -1,45 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k0pVj-0006s6-7F
-	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 13:05:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42114)
+	id 1k0pVn-0006w8-Hp
+	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 13:05:03 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42130)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1k0pVh-0006mR-Hi
- for grub-devel@gnu.org; Wed, 29 Jul 2020 13:04:57 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:56438)
+ id 1k0pVm-0006u0-6m
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 13:05:02 -0400
+Received: from userp2130.oracle.com ([156.151.31.86]:56540)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1k0pVe-00012e-L4
- for grub-devel@gnu.org; Wed, 29 Jul 2020 13:04:56 -0400
+ id 1k0pVk-000130-9d
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 13:05:01 -0400
 Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
- by userp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TH2qtY116509;
- Wed, 29 Jul 2020 17:04:47 GMT
+ by userp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TH2qrH116501;
+ Wed, 29 Jul 2020 17:04:52 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references; s=corp-2020-01-29;
- bh=NktIqJzG36eQ3ziBEadiTjN+4MTIwsEbj5Bwod6uiw4=;
- b=HSMJok4GsUld/6Pw19bIdA8w91vfbFJJ36Gv01eZq6EHsnr8Hch8rzXvF6jVztQL+Pkj
- epXifjpUvJNofQ51dzI6py7nEE8w20yTociduSRE+P9/YSFrTNDRGfpfOLz6DpiLTN7W
- gzqzVzCXs4juj7wlbyks5tZ3ULm6jes+iS2GIyCJfNEAMhNSek9Ogo6Udvm2sYv9NnSz
- CHFogUwqS759S0q6NCsmrQI4WTCt85QwOyzgS7RaWFZM76Z8NHcWy1PvRp4Ci6xC1Xbz
- +driItzwPib3NdEOtsNOXTRL0IBc643Q20AXJpunn2fdGlnUxXTNVa+BrA0sBYwLutEh jA== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by userp2130.oracle.com with ESMTP id 32hu1jevu0-1
+ bh=yKa/ZPchjBRApEjBMVsBlYmMRzvdra3boLDVT94Zt7Q=;
+ b=lTliBExXUPDr/AcXXa+8GlflM34/kh1spLJ3yJS1/ASFxW1svY6p9rD3CB8DILPRB48E
+ xbqClFvkAB5cIDRf58KvThti9FGBRKhPpNute7ukOVAMYOC46VZtIx/S62pk5Rh5gEfT
+ wTGhHEPKu3ZQbEjFI1XefDZ0pGQ+t8ZJYqVHB+H9nftFyhM08DsOIgY7yx/EB0YVKia8
+ A2qD9c83pAB8lqbxDCc2xKe7qbh71AyhOqtx+j63gNSR9XxAg3dyup+3+av5QiBlnOSS
+ wb3Dvu9jHKtmvWMNcjkLiF6Z2AO2WrPLHeZCCg/NxqEMjGLX0Y6BTf4eRrvixQmPNhbi Iw== 
+Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
+ by userp2130.oracle.com with ESMTP id 32hu1jevuc-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
- Wed, 29 Jul 2020 17:04:47 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TH2VCN047607;
- Wed, 29 Jul 2020 17:02:46 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
- by aserp3020.oracle.com with ESMTP id 32hu5xfb2a-1
+ Wed, 29 Jul 2020 17:04:52 +0000
+Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
+ by userp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TGvPWh035418;
+ Wed, 29 Jul 2020 17:02:52 GMT
+Received: from userv0122.oracle.com (userv0122.oracle.com [156.151.31.75])
+ by userp3030.oracle.com with ESMTP id 32hu5v5j80-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 29 Jul 2020 17:02:46 +0000
+ Wed, 29 Jul 2020 17:02:51 +0000
 Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
- by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 06TH2jPt022283;
- Wed, 29 Jul 2020 17:02:45 GMT
+ by userv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 06TH2ou7016379;
+ Wed, 29 Jul 2020 17:02:50 GMT
 Received: from tomti.i.net-space.pl (/10.175.200.191)
  by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Wed, 29 Jul 2020 10:02:44 -0700
+ with ESMTP ; Wed, 29 Jul 2020 10:02:49 -0700
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
 Cc: 93sam@debian.org, alexander.burmashev@oracle.com, amakhalov@vmware.com,
@@ -52,20 +52,19 @@ Cc: 93sam@debian.org, alexander.burmashev@oracle.com, amakhalov@vmware.com,
  konrad.wilk@oracle.com, mbenatto@redhat.com, mickey@eclypsium.com,
  msrc57813grub@microsoft.com, phcoder@gmail.com, pjones@redhat.com,
  sajacobu@microsoft.com, todd.vierling@oracle.com, xnox@ubuntu.com
-Subject: [SECURITY PATCH 20/28] relocator: Fix
- grub_relocator_alloc_chunk_align() top memory allocation
-Date: Wed, 29 Jul 2020 19:00:33 +0200
-Message-Id: <20200729170041.14082-21-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 21/28] hfsplus: Fix two more overflows
+Date: Wed, 29 Jul 2020 19:00:34 +0200
+Message-Id: <20200729170041.14082-22-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20200729170041.14082-1-daniel.kiper@oracle.com>
 References: <20200729170041.14082-1-daniel.kiper@oracle.com>
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9697
  signatures=668679
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=1
- adultscore=0 bulkscore=0
- malwarescore=0 mlxscore=0 spamscore=0 mlxlogscore=999 phishscore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
+ mlxlogscore=999 mlxscore=0
+ suspectscore=1 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
- definitions=main-2007290116
+ definitions=main-2007290115
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9697
  signatures=668679
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
@@ -97,46 +96,59 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jul 2020 17:04:58 -0000
+X-List-Received-Date: Wed, 29 Jul 2020 17:05:02 -0000
 
-From: Alexey Makhalov <amakhalov@vmware.com>
+From: Peter Jones <pjones@redhat.com>
 
-Current implementation of grub_relocator_alloc_chunk_align()
-does not allow allocation of the top byte.
+Both node->size and node->namelen come from the supplied filesystem,
+which may be user-supplied. We can't trust them for the math unless we
+know they don't overflow. Making sure they go through grub_add() or
+grub_calloc() first will give us that.
 
-Assuming input args are:
-  max_addr = 0xfffff000;
-  size = 0x1000;
-
-And this is valid. But following overflow protection will
-unnecessarily move max_addr one byte down (to 0xffffefff):
-  if (max_addr > ~size)
-    max_addr = ~size;
-
-~size + 1 will fix the situation. In addition, check size
-for non zero to do not zero max_addr.
-
-Signed-off-by: Alexey Makhalov <amakhalov@vmware.com>
+Signed-off-by: Peter Jones <pjones@redhat.com>
+Reviewed-by: Darren Kenny <darren.kenny@oracle.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/lib/relocator.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ grub-core/fs/hfsplus.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/lib/relocator.c b/grub-core/lib/relocator.c
-index 5847aac36..f2c1944c2 100644
---- a/grub-core/lib/relocator.c
-+++ b/grub-core/lib/relocator.c
-@@ -1386,8 +1386,8 @@ grub_relocator_alloc_chunk_align (struct grub_relocator *rel,
-   };
-   grub_addr_t min_addr2 = 0, max_addr2;
+diff --git a/grub-core/fs/hfsplus.c b/grub-core/fs/hfsplus.c
+index dae43becc..9c4e4c88c 100644
+--- a/grub-core/fs/hfsplus.c
++++ b/grub-core/fs/hfsplus.c
+@@ -31,6 +31,7 @@
+ #include <grub/hfs.h>
+ #include <grub/charset.h>
+ #include <grub/hfsplus.h>
++#include <grub/safemath.h>
  
--  if (max_addr > ~size)
--    max_addr = ~size;
-+  if (size && (max_addr > ~size))
-+    max_addr = ~size + 1;
+ GRUB_MOD_LICENSE ("GPLv3+");
  
- #ifdef GRUB_MACHINE_PCBIOS
-   if (min_addr < 0x1000)
+@@ -475,8 +476,12 @@ grub_hfsplus_read_symlink (grub_fshelp_node_t node)
+ {
+   char *symlink;
+   grub_ssize_t numread;
++  grub_size_t sz = node->size;
+ 
+-  symlink = grub_malloc (node->size + 1);
++  if (grub_add (sz, 1, &sz))
++    return NULL;
++
++  symlink = grub_malloc (sz);
+   if (!symlink)
+     return 0;
+ 
+@@ -715,8 +720,8 @@ list_nodes (void *record, void *hook_arg)
+   if (type == GRUB_FSHELP_UNKNOWN)
+     return 0;
+ 
+-  filename = grub_malloc (grub_be_to_cpu16 (catkey->namelen)
+-			  * GRUB_MAX_UTF8_PER_UTF16 + 1);
++  filename = grub_calloc (grub_be_to_cpu16 (catkey->namelen),
++			  GRUB_MAX_UTF8_PER_UTF16 + 1);
+   if (! filename)
+     return 0;
+ 
 -- 
 2.11.0
 
