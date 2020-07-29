@@ -1,42 +1,91 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k0mDD-0008Ke-Q6
-	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 09:33:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44144)
+	id 1k0pSO-0000hO-VC
+	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 13:01:32 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40636)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1k0mDC-0008KR-R7
- for grub-devel@gnu.org; Wed, 29 Jul 2020 09:33:38 -0400
-Received: from out4436.biz.mail.alibaba.com ([47.88.44.36]:38459)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1k0pSN-0000h9-ET
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 13:01:31 -0400
+Received: from userp2120.oracle.com ([156.151.31.85]:42078)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1k0mDB-0001zJ-4G
- for grub-devel@gnu.org; Wed, 29 Jul 2020 09:33:38 -0400
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R191e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=e01e04394;
- MF=tianjia.zhang@linux.alibaba.com; NM=1; PH=DS; RN=2; SR=0;
- TI=SMTPD_---0U49fYdM_1596029607; 
-Received: from localhost(mailfrom:tianjia.zhang@linux.alibaba.com
- fp:SMTPD_---0U49fYdM_1596029607) by smtp.aliyun-inc.com(127.0.0.1);
- Wed, 29 Jul 2020 21:33:27 +0800
-From: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1k0pSL-0000eo-0o
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 13:01:31 -0400
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+ by userp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TGvl1I032060;
+ Wed, 29 Jul 2020 17:01:17 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=from : to : cc :
+ subject : date : message-id : in-reply-to : references; s=corp-2020-01-29;
+ bh=9alx7aboMW/ip21y8QX1+3WZvTsMM/gt8sCLysIdJs8=;
+ b=KpLTZmWH+HR5a+v1fDgO11Cl7nyVow+TXkq5IjLpnxH8msq+TOdMEXYU6gY+ijmEk5fl
+ kMwVcFbz+UHtloTlxns10vcS5UgWrmhtxKiJUUQ5rBUpMRE/Pw+h+9HqLFyiTNAxeSMd
+ 1KGrgPcaPtoF63zd57o2QhQGsaDZyWSprjrrZX84kV/ep/GObfya/Hg+ghM5zaaTKCZp
+ Q6cOfqpel+371pdh3kTZgyiBnS9IRO2uGmhx6FpeAhCUcmss6g7YjXmUMCPEyfrdJsIt
+ jSh+YiqlrUhvk4TUT1irKwPt5ZFgH1el4nopdGEWTh3mO+aLOXibwLdDFpD/Ihl8k4d1 tg== 
+Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
+ by userp2120.oracle.com with ESMTP id 32hu1jpuj1-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+ Wed, 29 Jul 2020 17:01:17 +0000
+Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
+ by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TGwm4S074220;
+ Wed, 29 Jul 2020 17:01:16 GMT
+Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
+ by aserp3030.oracle.com with ESMTP id 32hu5w1wv2-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Wed, 29 Jul 2020 17:01:16 +0000
+Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
+ by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 06TH1E8M026195;
+ Wed, 29 Jul 2020 17:01:14 GMT
+Received: from tomti.i.net-space.pl (/10.175.200.191)
+ by default (Oracle Beehive Gateway v4.0)
+ with ESMTP ; Wed, 29 Jul 2020 10:01:13 -0700
+From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
-Cc: tianjia.zhang@linux.alibaba.com
-Subject: [PATCH] tpm: Add debug information for device protocol and eventlog
-Date: Wed, 29 Jul 2020 21:33:27 +0800
-Message-Id: <20200729133327.53814-1-tianjia.zhang@linux.alibaba.com>
-X-Mailer: git-send-email 2.17.1
-Received-SPF: pass client-ip=47.88.44.36;
- envelope-from=tianjia.zhang@linux.alibaba.com;
- helo=out4436.biz.mail.alibaba.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/29 09:31:36
-X-ACL-Warn: Detected OS   = Linux 3.1-3.10
-X-Spam_score_int: -105
-X-Spam_score: -10.6
-X-Spam_bar: ----------
-X-Spam_report: (-10.6 / 5.0 requ) BAYES_00=-1.9, ENV_AND_HDR_SPF_MATCH=-0.5,
- RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- UNPARSEABLE_RELAY=0.001,
- USER_IN_DEF_SPF_WL=-7.5 autolearn=ham autolearn_force=no
+Cc: 93sam@debian.org, alexander.burmashev@oracle.com, amakhalov@vmware.com,
+ chris.coulson@canonical.com, cjwatson@debian.org, cperry@redhat.com,
+ darren.kenny@oracle.com, darren.moffat@oracle.com,
+ dave.miner@oracle.com, degranit@microsoft.com,
+ eric.snowberg@oracle.com, ilya.okomin@oracle.com,
+ jan.setjeeilers@oracle.com, jerecox@microsoft.com, jesse@eclypsium.com,
+ john.haxby@oracle.com, kanth.ghatraju@oracle.com,
+ konrad.wilk@oracle.com, mbenatto@redhat.com, mickey@eclypsium.com,
+ msrc57813grub@microsoft.com, phcoder@gmail.com, pjones@redhat.com,
+ sajacobu@microsoft.com, todd.vierling@oracle.com, xnox@ubuntu.com
+Subject: [SECURITY PATCH 02/28] safemath: Add some arithmetic primitives that
+ check for overflow
+Date: Wed, 29 Jul 2020 19:00:15 +0200
+Message-Id: <20200729170041.14082-3-daniel.kiper@oracle.com>
+X-Mailer: git-send-email 2.11.0
+In-Reply-To: <20200729170041.14082-1-daniel.kiper@oracle.com>
+References: <20200729170041.14082-1-daniel.kiper@oracle.com>
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9697
+ signatures=668679
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+ malwarescore=0
+ mlxscore=0 adultscore=0 spamscore=0 phishscore=0 mlxlogscore=999
+ bulkscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2006250000 definitions=main-2007290115
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9697
+ signatures=668679
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 clxscore=1015
+ mlxlogscore=999
+ malwarescore=0 impostorscore=0 priorityscore=1501 spamscore=0 phishscore=0
+ suspectscore=0 bulkscore=0 mlxscore=0 lowpriorityscore=0 adultscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
+ definitions=main-2007290115
+Received-SPF: pass client-ip=156.151.31.85;
+ envelope-from=daniel.kiper@oracle.com; helo=userp2120.oracle.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/29 13:01:26
+X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
+X-Spam_score_int: -53
+X-Spam_score: -5.4
+X-Spam_bar: -----
+X-Spam_report: (-5.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001,
+ URIBL_BLOCKED=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -49,90 +98,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jul 2020 13:33:39 -0000
+X-List-Received-Date: Wed, 29 Jul 2020 17:01:31 -0000
 
-Add a number of debug logs to the tpm module. The condition tag
-for opening debugging is `tpm`. On TPM machines, this will bring
-great convenience to diagnosis and debugging.
+From: Peter Jones <pjones@redhat.com>
 
-Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
+This adds a new header, include/grub/safemath.h, that includes easy to
+use wrappers for __builtin_{add,sub,mul}_overflow() declared like:
+
+  bool OP(a, b, res)
+
+where OP is grub_add, grub_sub or grub_mul. OP() returns true in the
+case where the operation would overflow and res is not modified.
+Otherwise, false is returned and the operation is executed.
+
+These arithmetic primitives require newer compiler versions. So, bump
+these requirements in the INSTALL file too.
+
+Signed-off-by: Peter Jones <pjones@redhat.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/commands/efi/tpm.c | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ INSTALL                 | 22 ++--------------------
+ include/grub/compiler.h |  8 ++++++++
+ include/grub/safemath.h | 37 +++++++++++++++++++++++++++++++++++++
+ 3 files changed, 47 insertions(+), 20 deletions(-)
+ create mode 100644 include/grub/safemath.h
 
-diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
-index b03b6b296..9b2cd43f1 100644
---- a/grub-core/commands/efi/tpm.c
-+++ b/grub-core/commands/efi/tpm.c
-@@ -56,9 +56,12 @@ grub_tpm1_present (grub_efi_tpm_protocol_t *tpm)
+diff --git a/INSTALL b/INSTALL
+index dedf236a8..79a0af7d9 100644
+--- a/INSTALL
++++ b/INSTALL
+@@ -11,27 +11,9 @@ GRUB depends on some software packages installed into your system. If
+ you don't have any of them, please obtain and install them before
+ configuring the GRUB.
  
-   if (status != GRUB_EFI_SUCCESS || caps.TPMDeactivatedFlag
-       || !caps.TPMPresentFlag)
--    return tpm1_present = 0;
-+    tpm1_present = 0;
+-* GCC 4.1.3 or later
+-  Note: older versions may work but support is limited
+-
+-  Experimental support for clang 3.3 or later (results in much bigger binaries)
++* GCC 5.1.0 or later
++  Experimental support for clang 3.8.0 or later (results in much bigger binaries)
+   for i386, x86_64, arm (including thumb), arm64, mips(el), powerpc, sparc64
+-  Note: clang 3.2 or later works for i386 and x86_64 targets but results in
+-        much bigger binaries.
+-	earlier versions not tested
+-  Note: clang 3.2 or later works for arm
+-	earlier versions not tested
+-  Note: clang on arm64 is not supported due to
+-	https://llvm.org/bugs/show_bug.cgi?id=26030
+-  Note: clang 3.3 or later works for mips(el)
+-	earlier versions fail to generate .reginfo and hence gprel relocations
+-	fail.
+-  Note: clang 3.2 or later works for powerpc
+-	earlier versions not tested
+-  Note: clang 3.5 or later works for sparc64
+-        earlier versions return "error: unable to interface with target machine"
+-  Note: clang has no support for ia64 and hence you can't compile GRUB
+-	for ia64 with clang
+ * GNU Make
+ * GNU Bison 2.3 or later
+ * GNU gettext 0.17 or later
+diff --git a/include/grub/compiler.h b/include/grub/compiler.h
+index c9e1d7a73..8f3be3ae7 100644
+--- a/include/grub/compiler.h
++++ b/include/grub/compiler.h
+@@ -48,4 +48,12 @@
+ #  define WARN_UNUSED_RESULT
+ #endif
  
--  return tpm1_present = 1;
-+  tpm1_present = 1;
++#if defined(__clang__) && defined(__clang_major__) && defined(__clang_minor__)
++#  define CLANG_PREREQ(maj,min) \
++          ((__clang_major__ > (maj)) || \
++	   (__clang_major__ == (maj) && __clang_minor__ >= (min)))
++#else
++#  define CLANG_PREREQ(maj,min) 0
++#endif
 +
-+  grub_dprintf ("tpm", "tpm1 %s present\n", tpm1_present ? "" : "NOT");
-+  return (grub_efi_boolean_t) tpm1_present;
- }
- 
- static grub_efi_boolean_t
-@@ -75,9 +78,12 @@ grub_tpm2_present (grub_efi_tpm2_protocol_t *tpm)
-   status = efi_call_2 (tpm->get_capability, tpm, &caps);
- 
-   if (status != GRUB_EFI_SUCCESS || !caps.TPMPresentFlag)
--    return tpm2_present = 0;
-+    tpm2_present = 0;
+ #endif /* ! GRUB_COMPILER_HEADER */
+diff --git a/include/grub/safemath.h b/include/grub/safemath.h
+new file mode 100644
+index 000000000..c17b89bba
+--- /dev/null
++++ b/include/grub/safemath.h
+@@ -0,0 +1,37 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ *  Arithmetic operations that protect against overflow.
++ */
 +
-+  tpm2_present = 1;
- 
--  return tpm2_present = 1;
-+  grub_dprintf ("tpm", "tpm2 %s present\n", tpm2_present ? "" : "NOT");
-+  return (grub_efi_boolean_t) tpm2_present;
- }
- 
- static grub_efi_boolean_t
-@@ -102,6 +108,7 @@ grub_tpm_handle_find (grub_efi_handle_t *tpm_handle,
-       *tpm_handle = handles[0];
-       grub_tpm_version = 1;
-       *protocol_version = 1;
-+      grub_dprintf ("tpm", "TPM handle Found, version: 1\n");
-       return 1;
-     }
- 
-@@ -113,9 +120,11 @@ grub_tpm_handle_find (grub_efi_handle_t *tpm_handle,
-       *tpm_handle = handles[0];
-       grub_tpm_version = 2;
-       *protocol_version = 2;
-+      grub_dprintf ("tpm", "TPM handle Found, version: 2\n");
-       return 1;
-     }
- 
-+  grub_dprintf ("tpm", "NO TPM handle Found\n");
-   return 0;
- }
- 
-@@ -147,6 +156,8 @@ grub_tpm1_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
-   event->EventSize = grub_strlen (description) + 1;
-   grub_memcpy (event->Event, description, event->EventSize);
- 
-+  grub_dprintf ("tpm", "tpm1 log_extend_event, pcr = %d, size = %d, %s\n",
-+                pcr, (int)size, description);
-   algorithm = TCG_ALG_SHA;
-   status = efi_call_7 (tpm->log_extend_event, tpm, (grub_addr_t) buf, (grub_uint64_t) size,
- 		       algorithm, event, &eventnum, &lastevent);
-@@ -199,6 +210,8 @@ grub_tpm2_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
-     sizeof (*event) - sizeof (event->Event) + grub_strlen (description) + 1;
-   grub_memcpy (event->Event, description, grub_strlen (description) + 1);
- 
-+  grub_dprintf ("tpm", "tpm2 log_extend_event, pcr = %d, size = %d, %s\n",
-+                pcr, (int)size, description);
-   status = efi_call_5 (tpm->hash_log_extend_event, tpm, 0, (grub_addr_t) buf,
- 		       (grub_uint64_t) size, event);
-   grub_free (event);
++#ifndef GRUB_SAFEMATH_H
++#define GRUB_SAFEMATH_H 1
++
++#include <grub/compiler.h>
++
++/* These appear in gcc 5.1 and clang 3.8. */
++#if GNUC_PREREQ(5, 1) || CLANG_PREREQ(3, 8)
++
++#define grub_add(a, b, res)	__builtin_add_overflow(a, b, res)
++#define grub_sub(a, b, res)	__builtin_sub_overflow(a, b, res)
++#define grub_mul(a, b, res)	__builtin_mul_overflow(a, b, res)
++
++#else
++#error gcc 5.1 or newer or clang 3.8 or newer is required
++#endif
++
++#endif /* GRUB_SAFEMATH_H */
 -- 
-2.17.1
+2.11.0
 
 
