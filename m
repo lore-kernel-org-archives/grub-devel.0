@@ -1,45 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k0pUs-0005VG-Hz
-	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 13:04:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41754)
+	id 1k0pVO-00069z-QE
+	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 13:04:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41968)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1k0pUq-0005Rj-GP
- for grub-devel@gnu.org; Wed, 29 Jul 2020 13:04:04 -0400
-Received: from userp2120.oracle.com ([156.151.31.85]:44370)
+ id 1k0pVN-00065u-1t
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 13:04:37 -0400
+Received: from userp2120.oracle.com ([156.151.31.85]:44918)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1k0pUo-0000wY-Gi
- for grub-devel@gnu.org; Wed, 29 Jul 2020 13:04:04 -0400
+ id 1k0pVK-000106-RZ
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 13:04:36 -0400
 Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
- by userp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TH1gfk037014;
- Wed, 29 Jul 2020 17:03:52 GMT
+ by userp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TH1qOw037137;
+ Wed, 29 Jul 2020 17:04:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references; s=corp-2020-01-29;
- bh=U/XgRzzZs1FxCivYy6Q8weRkL7f+6s9CnT9bDYskJxs=;
- b=QkCxXjxsW4qu+JNAQeOa8Uqz8V1amSnAk+B+StGuq42kUds+9rYDZHwlTIZcLaiBtxMK
- AhVHSa19l+0bU7gy3eaUEA5YAAWCsKHvwuU1WDtr11cw+dqR0nERnWTdaoASI+EDmOaZ
- tKVumHPwsL+yQ5Q6MV453tQnH9OwLuUIhkTcwGtStVDzV1R+QDI+Az/OIqrmaVtr6j7X
- ST+PAlI1BL+i3UPHdbRNfelGWVGJqtFSs77ZOr9aqxgL0jkUta5YKuoo8WiHiv+AifZ0
- MgMnLWYvgqdvwl89Mj8aIPs3H8tBvRJTVzV+oyFQcWpg+l9BQe499vtjW8TmR1C33sXv pA== 
-Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
- by userp2120.oracle.com with ESMTP id 32hu1jpv29-1
+ bh=iXJ41CkxA5jqUXox/E4Q6gLIGGgF6uyBGFLZdxtexWg=;
+ b=x9wSzRqd1SdWp4D0MD9oFQ2rIVEoD/sYRkGP3xoyJZb5PuXnZdmvOSYHxA3lNUKMen3K
+ i+3TNwnPMoVkpWw3D+jqWgWCM1pFpxNmVwRGi8Xu8d6eJ0IsZw9WQ/PwywKN6YRtFcMX
+ t7ID0xulR+b4eHs0a2qdvloi1WWbR1P0DRkVG0Iz/59IScqRVxXPdY5GX7OudgKBjqN3
+ pWeERfJ7p6O+NKJCAQM+OaV+JRsGqgaXCg23raPmgUT2+u5kwWFeHNw+nC6PAzHsV3CE
+ h3VbIbcbcr+rmJDhUl84FZQdtvCaSBUmEN8nuS456tabSsvoZgFAHE4tzZKvMAxvyIv5 Sg== 
+Received: from userp3030.oracle.com (userp3030.oracle.com [156.151.31.80])
+ by userp2120.oracle.com with ESMTP id 32hu1jpv6h-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
- Wed, 29 Jul 2020 17:03:52 +0000
-Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
- by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TGwVku033069;
- Wed, 29 Jul 2020 17:01:51 GMT
+ Wed, 29 Jul 2020 17:04:27 +0000
+Received: from pps.filterd (userp3030.oracle.com [127.0.0.1])
+ by userp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TGvPxw035421;
+ Wed, 29 Jul 2020 17:02:27 GMT
 Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
- by aserp3020.oracle.com with ESMTP id 32hu5xf8wt-1
+ by userp3030.oracle.com with ESMTP id 32hu5v5hqs-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 29 Jul 2020 17:01:51 +0000
+ Wed, 29 Jul 2020 17:02:27 +0000
 Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
- by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 06TH1nGs026403;
- Wed, 29 Jul 2020 17:01:50 GMT
+ by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 06TH2PmA026655;
+ Wed, 29 Jul 2020 17:02:25 GMT
 Received: from tomti.i.net-space.pl (/10.175.200.191)
  by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Wed, 29 Jul 2020 10:01:49 -0700
+ with ESMTP ; Wed, 29 Jul 2020 10:02:25 -0700
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
 Cc: 93sam@debian.org, alexander.burmashev@oracle.com, amakhalov@vmware.com,
@@ -52,18 +52,19 @@ Cc: 93sam@debian.org, alexander.burmashev@oracle.com, amakhalov@vmware.com,
  konrad.wilk@oracle.com, mbenatto@redhat.com, mickey@eclypsium.com,
  msrc57813grub@microsoft.com, phcoder@gmail.com, pjones@redhat.com,
  sajacobu@microsoft.com, todd.vierling@oracle.com, xnox@ubuntu.com
-Subject: [SECURITY PATCH 09/28] xnu: Fix double free in
- grub_xnu_devprop_add_property()
-Date: Wed, 29 Jul 2020 19:00:22 +0200
-Message-Id: <20200729170041.14082-10-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 16/28] relocator: Protect
+ grub_relocator_alloc_chunk_addr() input args against integer
+ underflow/overflow
+Date: Wed, 29 Jul 2020 19:00:29 +0200
+Message-Id: <20200729170041.14082-17-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20200729170041.14082-1-daniel.kiper@oracle.com>
 References: <20200729170041.14082-1-daniel.kiper@oracle.com>
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9697
  signatures=668679
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=3
- adultscore=0 bulkscore=0
- malwarescore=0 mlxscore=0 spamscore=0 mlxlogscore=999 phishscore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
+ mlxlogscore=999 mlxscore=0
+ suspectscore=1 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
  definitions=main-2007290115
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9697
@@ -71,7 +72,7 @@ X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9697
 X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 clxscore=1015
  mlxlogscore=999
  malwarescore=0 impostorscore=0 priorityscore=1501 spamscore=0 phishscore=0
- suspectscore=3 bulkscore=0 mlxscore=0 lowpriorityscore=0 adultscore=0
+ suspectscore=1 bulkscore=0 mlxscore=0 lowpriorityscore=0 adultscore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
  definitions=main-2007290116
 Received-SPF: pass client-ip=156.151.31.85;
@@ -98,56 +99,149 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jul 2020 17:04:04 -0000
+X-List-Received-Date: Wed, 29 Jul 2020 17:04:37 -0000
 
 From: Alexey Makhalov <amakhalov@vmware.com>
 
-grub_xnu_devprop_add_property() should not free utf8 and utf16 as it get
-allocated and freed in the caller.
-
-Minor improvement: do prop fields initialization after memory allocations.
-
-Fixes: CID 292442, CID 292457, CID 292460, CID 292466
+Use arithmetic macros from safemath.h to accomplish it. In this commit,
+I didn't want to be too paranoid to check every possible math equation
+for overflow/underflow. Only obvious places (with non zero chance of
+overflow/underflow) were refactored.
 
 Signed-off-by: Alexey Makhalov <amakhalov@vmware.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 ---
- grub-core/loader/i386/xnu.c | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+ grub-core/loader/i386/linux.c    |  9 +++++++--
+ grub-core/loader/i386/pc/linux.c |  9 +++++++--
+ grub-core/loader/i386/xen.c      | 12 ++++++++++--
+ grub-core/loader/xnu.c           | 11 +++++++----
+ 4 files changed, 31 insertions(+), 10 deletions(-)
 
-diff --git a/grub-core/loader/i386/xnu.c b/grub-core/loader/i386/xnu.c
-index b7d176b5d..e9e119259 100644
---- a/grub-core/loader/i386/xnu.c
-+++ b/grub-core/loader/i386/xnu.c
-@@ -262,20 +262,19 @@ grub_xnu_devprop_add_property (struct grub_xnu_devprop_device_descriptor *dev,
-   if (!prop)
-     return grub_errno;
+diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+index ac1fae72e..938ba536e 100644
+--- a/grub-core/loader/i386/linux.c
++++ b/grub-core/loader/i386/linux.c
+@@ -36,6 +36,7 @@
+ #include <grub/lib/cmdline.h>
+ #include <grub/linux.h>
+ #include <grub/machine/kernel.h>
++#include <grub/safemath.h>
  
-+  prop->data = grub_malloc (datalen);
-+  if (!prop->data)
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+@@ -547,9 +548,13 @@ grub_linux_boot (void)
+ 
+   {
+     grub_relocator_chunk_t ch;
++    grub_size_t sz;
++
++    if (grub_add (ctx.real_size, efi_mmap_size, &sz))
++      return GRUB_ERR_OUT_OF_RANGE;
++
+     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
+-					   ctx.real_mode_target,
+-					   (ctx.real_size + efi_mmap_size));
++					   ctx.real_mode_target, sz);
+     if (err)
+      return err;
+     real_mode_mem = get_virtual_current_address (ch);
+diff --git a/grub-core/loader/i386/pc/linux.c b/grub-core/loader/i386/pc/linux.c
+index f56af7c50..8be763d19 100644
+--- a/grub-core/loader/i386/pc/linux.c
++++ b/grub-core/loader/i386/pc/linux.c
+@@ -35,6 +35,7 @@
+ #include <grub/i386/floppy.h>
+ #include <grub/lib/cmdline.h>
+ #include <grub/linux.h>
++#include <grub/safemath.h>
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+@@ -218,8 +219,12 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+     setup_sects = GRUB_LINUX_DEFAULT_SETUP_SECTS;
+ 
+   real_size = setup_sects << GRUB_DISK_SECTOR_BITS;
+-  grub_linux16_prot_size = grub_file_size (file)
+-    - real_size - GRUB_DISK_SECTOR_SIZE;
++  if (grub_sub (grub_file_size (file), real_size, &grub_linux16_prot_size) ||
++      grub_sub (grub_linux16_prot_size, GRUB_DISK_SECTOR_SIZE, &grub_linux16_prot_size))
 +    {
-+      grub_free (prop);
-+      return grub_errno;
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("overflow is detected"));
++      goto fail;
 +    }
-+  grub_memcpy (prop->data, data, datalen);
+ 
+   if (! grub_linux_is_bzimage
+       && GRUB_LINUX_ZIMAGE_ADDR + grub_linux16_prot_size
+diff --git a/grub-core/loader/i386/xen.c b/grub-core/loader/i386/xen.c
+index 8f662c8ac..cd24874ca 100644
+--- a/grub-core/loader/i386/xen.c
++++ b/grub-core/loader/i386/xen.c
+@@ -41,6 +41,7 @@
+ #include <grub/linux.h>
+ #include <grub/i386/memory.h>
+ #include <grub/verify.h>
++#include <grub/safemath.h>
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+@@ -636,6 +637,7 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
+   grub_relocator_chunk_t ch;
+   grub_addr_t kern_start;
+   grub_addr_t kern_end;
++  grub_size_t sz;
+ 
+   if (argc == 0)
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
+@@ -703,8 +705,14 @@ grub_cmd_xen (grub_command_t cmd __attribute__ ((unused)),
+ 
+   xen_state.max_addr = ALIGN_UP (kern_end, PAGE_SIZE);
+ 
+-  err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch, kern_start,
+-					 kern_end - kern_start);
 +
-   prop->name = utf8;
-   prop->name16 = utf16;
-   prop->name16len = utf16len;
--
-   prop->length = datalen;
--  prop->data = grub_malloc (prop->length);
--  if (!prop->data)
--    {
--      grub_free (prop->name);
--      grub_free (prop->name16);
--      grub_free (prop);
--      return grub_errno;
--    }
--  grub_memcpy (prop->data, data, prop->length);
++  if (grub_sub (kern_end, kern_start, &sz))
++    {
++      err = GRUB_ERR_OUT_OF_RANGE;
++      goto fail;
++    }
 +
-   grub_list_push (GRUB_AS_LIST_P (&dev->properties),
- 		  GRUB_AS_LIST (prop));
++  err = grub_relocator_alloc_chunk_addr (xen_state.relocator, &ch, kern_start, sz);
+   if (err)
+     goto fail;
+   kern_chunk_src = get_virtual_current_address (ch);
+diff --git a/grub-core/loader/xnu.c b/grub-core/loader/xnu.c
+index 77d7060e1..9ae4ceb35 100644
+--- a/grub-core/loader/xnu.c
++++ b/grub-core/loader/xnu.c
+@@ -34,6 +34,7 @@
+ #include <grub/env.h>
+ #include <grub/i18n.h>
+ #include <grub/verify.h>
++#include <grub/safemath.h>
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+@@ -59,15 +60,17 @@ grub_xnu_heap_malloc (int size, void **src, grub_addr_t *target)
+ {
+   grub_err_t err;
+   grub_relocator_chunk_t ch;
++  grub_addr_t tgt;
++
++  if (grub_add (grub_xnu_heap_target_start, grub_xnu_heap_size, &tgt))
++    return GRUB_ERR_OUT_OF_RANGE;
+   
+-  err = grub_relocator_alloc_chunk_addr (grub_xnu_relocator, &ch,
+-					 grub_xnu_heap_target_start
+-					 + grub_xnu_heap_size, size);
++  err = grub_relocator_alloc_chunk_addr (grub_xnu_relocator, &ch, tgt, size);
+   if (err)
+     return err;
+ 
+   *src = get_virtual_current_address (ch);
+-  *target = grub_xnu_heap_target_start + grub_xnu_heap_size;
++  *target = tgt;
+   grub_xnu_heap_size += size;
+   grub_dprintf ("xnu", "val=%p\n", *src);
    return GRUB_ERR_NONE;
 -- 
 2.11.0
