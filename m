@@ -1,29 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k0mBS-0007mC-KA
-	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 09:31:50 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43556)
+	id 1k0mDD-0008Ke-Q6
+	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 09:33:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44144)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1k0mBR-0007lw-4M
- for grub-devel@gnu.org; Wed, 29 Jul 2020 09:31:49 -0400
-Received: from out4436.biz.mail.alibaba.com ([47.88.44.36]:33527)
+ id 1k0mDC-0008KR-R7
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 09:33:38 -0400
+Received: from out4436.biz.mail.alibaba.com ([47.88.44.36]:38459)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1k0mBL-0001py-3V
- for grub-devel@gnu.org; Wed, 29 Jul 2020 09:31:45 -0400
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R521e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=e01e01355;
+ id 1k0mDB-0001zJ-4G
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 09:33:38 -0400
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R191e4; CH=green; DM=||false|;
+ DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=e01e04394;
  MF=tianjia.zhang@linux.alibaba.com; NM=1; PH=DS; RN=2; SR=0;
- TI=SMTPD_---0U49dgaj_1596029474; 
+ TI=SMTPD_---0U49fYdM_1596029607; 
 Received: from localhost(mailfrom:tianjia.zhang@linux.alibaba.com
- fp:SMTPD_---0U49dgaj_1596029474) by smtp.aliyun-inc.com(127.0.0.1);
- Wed, 29 Jul 2020 21:31:15 +0800
+ fp:SMTPD_---0U49fYdM_1596029607) by smtp.aliyun-inc.com(127.0.0.1);
+ Wed, 29 Jul 2020 21:33:27 +0800
 From: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
 To: grub-devel@gnu.org
 Cc: tianjia.zhang@linux.alibaba.com
-Subject: [PATCH] tpm: Remove unused functions and structures
-Date: Wed, 29 Jul 2020 21:31:14 +0800
-Message-Id: <20200729133114.53308-1-tianjia.zhang@linux.alibaba.com>
+Subject: [PATCH] tpm: Add debug information for device protocol and eventlog
+Date: Wed, 29 Jul 2020 21:33:27 +0800
+Message-Id: <20200729133327.53814-1-tianjia.zhang@linux.alibaba.com>
 X-Mailer: git-send-email 2.17.1
 Received-SPF: pass client-ip=47.88.44.36;
  envelope-from=tianjia.zhang@linux.alibaba.com;
@@ -49,178 +49,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jul 2020 13:31:49 -0000
+X-List-Received-Date: Wed, 29 Jul 2020 13:33:39 -0000
 
-Although the tpm_execute() series of functions are defined, they
-are not used anywhere, and several structures in the header file
-`tpm.h` are also not used. Delete them here.
+Add a number of debug logs to the tpm module. The condition tag
+for opening debugging is `tpm`. On TPM machines, this will bring
+great convenience to diagnosis and debugging.
 
 Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
 ---
- grub-core/commands/efi/tpm.c | 97 ------------------------------------
- include/grub/tpm.h           | 41 ---------------
- 2 files changed, 138 deletions(-)
+ grub-core/commands/efi/tpm.c | 21 +++++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
 
 diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
-index 3ea37a15e..b03b6b296 100644
+index b03b6b296..9b2cd43f1 100644
 --- a/grub-core/commands/efi/tpm.c
 +++ b/grub-core/commands/efi/tpm.c
-@@ -119,103 +119,6 @@ grub_tpm_handle_find (grub_efi_handle_t *tpm_handle,
+@@ -56,9 +56,12 @@ grub_tpm1_present (grub_efi_tpm_protocol_t *tpm)
+ 
+   if (status != GRUB_EFI_SUCCESS || caps.TPMDeactivatedFlag
+       || !caps.TPMPresentFlag)
+-    return tpm1_present = 0;
++    tpm1_present = 0;
+ 
+-  return tpm1_present = 1;
++  tpm1_present = 1;
++
++  grub_dprintf ("tpm", "tpm1 %s present\n", tpm1_present ? "" : "NOT");
++  return (grub_efi_boolean_t) tpm1_present;
+ }
+ 
+ static grub_efi_boolean_t
+@@ -75,9 +78,12 @@ grub_tpm2_present (grub_efi_tpm2_protocol_t *tpm)
+   status = efi_call_2 (tpm->get_capability, tpm, &caps);
+ 
+   if (status != GRUB_EFI_SUCCESS || !caps.TPMPresentFlag)
+-    return tpm2_present = 0;
++    tpm2_present = 0;
++
++  tpm2_present = 1;
+ 
+-  return tpm2_present = 1;
++  grub_dprintf ("tpm", "tpm2 %s present\n", tpm2_present ? "" : "NOT");
++  return (grub_efi_boolean_t) tpm2_present;
+ }
+ 
+ static grub_efi_boolean_t
+@@ -102,6 +108,7 @@ grub_tpm_handle_find (grub_efi_handle_t *tpm_handle,
+       *tpm_handle = handles[0];
+       grub_tpm_version = 1;
+       *protocol_version = 1;
++      grub_dprintf ("tpm", "TPM handle Found, version: 1\n");
+       return 1;
+     }
+ 
+@@ -113,9 +120,11 @@ grub_tpm_handle_find (grub_efi_handle_t *tpm_handle,
+       *tpm_handle = handles[0];
+       grub_tpm_version = 2;
+       *protocol_version = 2;
++      grub_dprintf ("tpm", "TPM handle Found, version: 2\n");
+       return 1;
+     }
+ 
++  grub_dprintf ("tpm", "NO TPM handle Found\n");
    return 0;
  }
  
--static grub_err_t
--grub_tpm1_execute (grub_efi_handle_t tpm_handle,
--                   PassThroughToTPM_InputParamBlock *inbuf,
--                   PassThroughToTPM_OutputParamBlock *outbuf)
--{
--  grub_efi_status_t status;
--  grub_efi_tpm_protocol_t *tpm;
--  grub_uint32_t inhdrsize = sizeof (*inbuf) - sizeof (inbuf->TPMOperandIn);
--  grub_uint32_t outhdrsize =
--    sizeof (*outbuf) - sizeof (outbuf->TPMOperandOut);
--
--  tpm = grub_efi_open_protocol (tpm_handle, &tpm_guid,
--				GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
--
--  if (!grub_tpm1_present (tpm))
--    return 0;
--
--  /* UEFI TPM protocol takes the raw operand block, no param block header. */
--  status = efi_call_5 (tpm->pass_through_to_tpm, tpm,
--		       inbuf->IPBLength - inhdrsize, inbuf->TPMOperandIn,
--		       outbuf->OPBLength - outhdrsize, outbuf->TPMOperandOut);
--
--  switch (status)
--    {
--    case GRUB_EFI_SUCCESS:
--      return 0;
--    case GRUB_EFI_DEVICE_ERROR:
--      return grub_error (GRUB_ERR_IO, N_("Command failed"));
--    case GRUB_EFI_INVALID_PARAMETER:
--      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Invalid parameter"));
--    case GRUB_EFI_BUFFER_TOO_SMALL:
--      return grub_error (GRUB_ERR_BAD_ARGUMENT,
--			 N_("Output buffer too small"));
--    case GRUB_EFI_NOT_FOUND:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
--    default:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
--    }
--}
--
--static grub_err_t
--grub_tpm2_execute (grub_efi_handle_t tpm_handle,
--                   PassThroughToTPM_InputParamBlock *inbuf,
--                   PassThroughToTPM_OutputParamBlock *outbuf)
--{
--  grub_efi_status_t status;
--  grub_efi_tpm2_protocol_t *tpm;
--  grub_uint32_t inhdrsize = sizeof (*inbuf) - sizeof (inbuf->TPMOperandIn);
--  grub_uint32_t outhdrsize =
--    sizeof (*outbuf) - sizeof (outbuf->TPMOperandOut);
--
--  tpm = grub_efi_open_protocol (tpm_handle, &tpm2_guid,
--				GRUB_EFI_OPEN_PROTOCOL_GET_PROTOCOL);
--
--  if (!grub_tpm2_present (tpm))
--    return 0;
--
--  /* UEFI TPM protocol takes the raw operand block, no param block header. */
--  status = efi_call_5 (tpm->submit_command, tpm,
--		       inbuf->IPBLength - inhdrsize, inbuf->TPMOperandIn,
--		       outbuf->OPBLength - outhdrsize, outbuf->TPMOperandOut);
--
--  switch (status)
--    {
--    case GRUB_EFI_SUCCESS:
--      return 0;
--    case GRUB_EFI_DEVICE_ERROR:
--      return grub_error (GRUB_ERR_IO, N_("Command failed"));
--    case GRUB_EFI_INVALID_PARAMETER:
--      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Invalid parameter"));
--    case GRUB_EFI_BUFFER_TOO_SMALL:
--      return grub_error (GRUB_ERR_BAD_ARGUMENT,
--			 N_("Output buffer too small"));
--    case GRUB_EFI_NOT_FOUND:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
--    default:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
--    }
--}
--
--grub_err_t
--grub_tpm_execute (PassThroughToTPM_InputParamBlock *inbuf,
--		  PassThroughToTPM_OutputParamBlock *outbuf)
--{
--  grub_efi_handle_t tpm_handle;
--  grub_uint8_t protocol_version;
--
--  /* Absence of a TPM isn't a failure. */
--  if (!grub_tpm_handle_find (&tpm_handle, &protocol_version))
--    return 0;
--
--  if (protocol_version == 1)
--    return grub_tpm1_execute (tpm_handle, inbuf, outbuf);
--  else
--    return grub_tpm2_execute (tpm_handle, inbuf, outbuf);
--}
--
- static grub_err_t
- grub_tpm1_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
- 		     grub_size_t size, grub_uint8_t pcr,
-diff --git a/include/grub/tpm.h b/include/grub/tpm.h
-index 304507957..5c285cbc5 100644
---- a/include/grub/tpm.h
-+++ b/include/grub/tpm.h
-@@ -34,47 +34,6 @@
+@@ -147,6 +156,8 @@ grub_tpm1_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
+   event->EventSize = grub_strlen (description) + 1;
+   grub_memcpy (event->Event, description, event->EventSize);
  
- #define EV_IPL 0x0d
++  grub_dprintf ("tpm", "tpm1 log_extend_event, pcr = %d, size = %d, %s\n",
++                pcr, (int)size, description);
+   algorithm = TCG_ALG_SHA;
+   status = efi_call_7 (tpm->log_extend_event, tpm, (grub_addr_t) buf, (grub_uint64_t) size,
+ 		       algorithm, event, &eventnum, &lastevent);
+@@ -199,6 +210,8 @@ grub_tpm2_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
+     sizeof (*event) - sizeof (event->Event) + grub_strlen (description) + 1;
+   grub_memcpy (event->Event, description, grub_strlen (description) + 1);
  
--/* TCG_PassThroughToTPM Input Parameter Block. */
--typedef struct
--{
--  grub_uint16_t IPBLength;
--  grub_uint16_t Reserved1;
--  grub_uint16_t OPBLength;
--  grub_uint16_t Reserved2;
--  grub_uint8_t  TPMOperandIn[1];
--} GRUB_PACKED PassThroughToTPM_InputParamBlock;
--
--/* TCG_PassThroughToTPM Output Parameter Block. */
--typedef struct
--{
--  grub_uint16_t OPBLength;
--  grub_uint16_t Reserved;
--  grub_uint8_t  TPMOperandOut[1];
--} GRUB_PACKED PassThroughToTPM_OutputParamBlock;
--
--typedef struct
--{
--  grub_uint16_t tag;
--  grub_uint32_t paramSize;
--  grub_uint32_t ordinal;
--  grub_uint32_t pcrNum;
--  /* The 160 bit value representing the event to be recorded. */
--  grub_uint8_t  inDigest[SHA1_DIGEST_SIZE];
--} GRUB_PACKED ExtendIncoming;
--
--/* TPM_Extend Outgoing Operand. */
--typedef struct
--{
--  grub_uint16_t tag;
--  grub_uint32_t paramSize;
--  grub_uint32_t returnCode;
--  /* The PCR value after execution of the command. */
--  grub_uint8_t  outDigest[SHA1_DIGEST_SIZE];
--} GRUB_PACKED ExtendOutgoing;
--
- grub_err_t grub_tpm_measure (unsigned char *buf, grub_size_t size,
- 			     grub_uint8_t pcr, const char *description);
--grub_err_t grub_tpm_init (void);
--grub_err_t grub_tpm_execute (PassThroughToTPM_InputParamBlock *inbuf,
--			     PassThroughToTPM_OutputParamBlock *outbuf);
- #endif
++  grub_dprintf ("tpm", "tpm2 log_extend_event, pcr = %d, size = %d, %s\n",
++                pcr, (int)size, description);
+   status = efi_call_5 (tpm->hash_log_extend_event, tpm, 0, (grub_addr_t) buf,
+ 		       (grub_uint64_t) size, event);
+   grub_free (event);
 -- 
 2.17.1
 
