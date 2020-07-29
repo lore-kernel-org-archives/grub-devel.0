@@ -1,45 +1,45 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k0pT7-0001y9-Jx
-	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 13:02:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40980)
+	id 1k0pTC-00029w-Qw
+	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 13:02:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40998)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1k0pT6-0001vy-AA
- for grub-devel@gnu.org; Wed, 29 Jul 2020 13:02:16 -0400
-Received: from aserp2120.oracle.com ([141.146.126.78]:54876)
+ id 1k0pTB-000277-L0
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 13:02:21 -0400
+Received: from userp2120.oracle.com ([156.151.31.85]:42956)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1k0pT4-0000kr-Dm
- for grub-devel@gnu.org; Wed, 29 Jul 2020 13:02:15 -0400
-Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
- by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TH1hZt040884;
- Wed, 29 Jul 2020 17:02:08 GMT
+ id 1k0pT9-0000lF-OM
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 13:02:21 -0400
+Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
+ by userp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TH1g4O037008;
+ Wed, 29 Jul 2020 17:02:12 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=from : to : cc :
  subject : date : message-id : in-reply-to : references; s=corp-2020-01-29;
- bh=yaySGuDI3uu3l6Ih0f6sZ8PwDhV9mgDPwii4yLYkuRY=;
- b=H9/L6cMQlkufT8+TjDTEHCisypkvIxsgGH7jE/OcGg6K3O+BQGEENrpPqSmrZ2RZqdMW
- x28NSrotqIlw+wuOZ6YZySTK22OBeIDsT/OKowWyWxPpiuQVJfzWmPCr4OS7Fk9czo87
- Udh57iKhaSR9s2mhJmTjax7laXt0TwWEDEFLxCXIhVU2B8HXP8nfu8LurWsrQB7zTDos
- KFqW2CeGOYYcaEXXWMZZUQSsPHV6It/iTowWLDjaCleM51oGUe7H/kakKj0djgPlJ3FP
- Z/d76OOT93gwoVrj4r1CcS03NfyLF+02cudUnOiCUZPLPYRE667pzOSCi5YWt6ZdvQox 0g== 
-Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
- by aserp2120.oracle.com with ESMTP id 32hu1jeutk-1
+ bh=xDopRcaYIWE3d6GWw3DWqQtM9aYaK5tw9G2oMORx02A=;
+ b=fAAKitVyuglP8C1i7hDJySH2Q34siiSp6jGYFJTOt3SUrPZx7oFxRJgmZOXF604HJwi5
+ PQkcOXnrev2VtJ0AjbWTFH68f+8bLdUmkv+uImAe5r11w6LzBnyNezJAje0kO58FqCPm
+ jZl6k3jVdNMacUsGYRL4atKmwS0t/rsu9daxMnfH0tqIS6PSZnBkGaMloJ7ZHCNyif2H
+ /19yCKhuqQov2O0nk0psvQ5XsammngqqRXV//Z4B2G16BxaHW3klwM/wmsaYeMtiOmLx
+ SiKejHeGiw8mvvkyQdF1WM7t/6QNi75HzDCqtIqnY965NYyhPZZz6h/AyJabOoy+sTn8 XQ== 
+Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
+ by userp2120.oracle.com with ESMTP id 32hu1jpur4-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
- Wed, 29 Jul 2020 17:02:07 +0000
-Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
- by userp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TGwcOc078687;
- Wed, 29 Jul 2020 17:02:07 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
- by userp3020.oracle.com with ESMTP id 32hu5v7dtc-1
+ Wed, 29 Jul 2020 17:02:12 +0000
+Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
+ by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 06TGwWV1033287;
+ Wed, 29 Jul 2020 17:02:11 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+ by aserp3020.oracle.com with ESMTP id 32hu5xf9yr-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Wed, 29 Jul 2020 17:02:07 +0000
+ Wed, 29 Jul 2020 17:02:11 +0000
 Received: from abhmp0014.oracle.com (abhmp0014.oracle.com [141.146.116.20])
- by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 06TH25Zk032266;
- Wed, 29 Jul 2020 17:02:05 GMT
+ by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 06TH2ASj021945;
+ Wed, 29 Jul 2020 17:02:10 GMT
 Received: from tomti.i.net-space.pl (/10.175.200.191)
  by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Wed, 29 Jul 2020 10:02:05 -0700
+ with ESMTP ; Wed, 29 Jul 2020 10:02:10 -0700
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: grub-devel@gnu.org
 Cc: 93sam@debian.org, alexander.burmashev@oracle.com, amakhalov@vmware.com,
@@ -52,38 +52,39 @@ Cc: 93sam@debian.org, alexander.burmashev@oracle.com, amakhalov@vmware.com,
  konrad.wilk@oracle.com, mbenatto@redhat.com, mickey@eclypsium.com,
  msrc57813grub@microsoft.com, phcoder@gmail.com, pjones@redhat.com,
  sajacobu@microsoft.com, todd.vierling@oracle.com, xnox@ubuntu.com
-Subject: [SECURITY PATCH 12/28] term: Fix overflow on user inputs
-Date: Wed, 29 Jul 2020 19:00:25 +0200
-Message-Id: <20200729170041.14082-13-daniel.kiper@oracle.com>
+Subject: [SECURITY PATCH 13/28] udf: Fix memory leak
+Date: Wed, 29 Jul 2020 19:00:26 +0200
+Message-Id: <20200729170041.14082-14-daniel.kiper@oracle.com>
 X-Mailer: git-send-email 2.11.0
 In-Reply-To: <20200729170041.14082-1-daniel.kiper@oracle.com>
 References: <20200729170041.14082-1-daniel.kiper@oracle.com>
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9697
  signatures=668679
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
- phishscore=0 bulkscore=0
- malwarescore=0 suspectscore=1 spamscore=0 mlxlogscore=999 mlxscore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=3
+ adultscore=0 bulkscore=0
+ malwarescore=0 mlxscore=0 spamscore=0 mlxlogscore=999 phishscore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
  definitions=main-2007290115
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9697
  signatures=668679
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
- bulkscore=0 mlxlogscore=999
- lowpriorityscore=0 malwarescore=0 clxscore=1015 mlxscore=0 impostorscore=0
- phishscore=0 adultscore=0 suspectscore=1 priorityscore=1501
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 clxscore=1015
+ mlxlogscore=999
+ malwarescore=0 impostorscore=0 priorityscore=1501 spamscore=0 phishscore=0
+ suspectscore=3 bulkscore=0 mlxscore=0 lowpriorityscore=0 adultscore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
  definitions=main-2007290116
-Received-SPF: pass client-ip=141.146.126.78;
- envelope-from=daniel.kiper@oracle.com; helo=aserp2120.oracle.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/29 13:01:43
+Received-SPF: pass client-ip=156.151.31.85;
+ envelope-from=daniel.kiper@oracle.com; helo=userp2120.oracle.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/29 13:01:26
 X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
-X-Spam_score_int: -63
-X-Spam_score: -6.4
-X-Spam_bar: ------
-X-Spam_report: (-6.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1,
+X-Spam_score_int: -53
+X-Spam_score: -5.4
+X-Spam_bar: -----
+X-Spam_report: (-5.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -96,67 +97,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 29 Jul 2020 17:02:16 -0000
+X-List-Received-Date: Wed, 29 Jul 2020 17:02:22 -0000
 
 From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 
-This requires a very weird input from the serial interface but can cause
-an overflow in input_buf (keys) overwriting the next variable (npending)
-with the user choice:
-
-(pahole output)
-
-struct grub_terminfo_input_state {
-        int                        input_buf[6];         /*     0    24 */
-        int                        npending;             /*    24     4 */ <- CORRUPT
-        ...snip...
-
-The magic string requires causing this is "ESC,O,],0,1,2,q" and we overflow
-npending with "q" (aka increase npending to 161). The simplest fix is to
-just to disallow overwrites input_buf, which exactly what this patch does.
-
-Fixes: CID 292449
+Fixes: CID 73796
 
 Signed-off-by: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Reviewed-by: Jan Setje-Eilers <jan.setjeeilers@oracle.com>
 ---
- grub-core/term/terminfo.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ grub-core/fs/udf.c | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/grub-core/term/terminfo.c b/grub-core/term/terminfo.c
-index 0e9de7f8f..cd7200803 100644
---- a/grub-core/term/terminfo.c
-+++ b/grub-core/term/terminfo.c
-@@ -398,7 +398,7 @@ grub_terminfo_getwh (struct grub_term_output *term)
- }
+diff --git a/grub-core/fs/udf.c b/grub-core/fs/udf.c
+index 21ac7f446..2ac5c1d00 100644
+--- a/grub-core/fs/udf.c
++++ b/grub-core/fs/udf.c
+@@ -965,8 +965,10 @@ grub_udf_iterate_dir (grub_fshelp_node_t dir,
+ 	    return 0;
  
- static void
--grub_terminfo_readkey (struct grub_term_input *term, int *keys, int *len,
-+grub_terminfo_readkey (struct grub_term_input *term, int *keys, int *len, int max_len,
- 		       int (*readkey) (struct grub_term_input *term))
- {
-   int c;
-@@ -414,6 +414,9 @@ grub_terminfo_readkey (struct grub_term_input *term, int *keys, int *len,
-     if (c == -1)						\
-       return;							\
- 								\
-+    if (*len >= max_len)                                       \
-+      return;                                                   \
-+                                                                \
-     keys[*len] = c;						\
-     (*len)++;							\
-   }
-@@ -602,8 +605,8 @@ grub_terminfo_getkey (struct grub_term_input *termi)
-       return ret;
-     }
+           if (grub_udf_read_icb (dir->data, &dirent.icb, child))
+-	    return 0;
+-
++	    {
++	      grub_free (child);
++	      return 0;
++	    }
+           if (dirent.characteristics & GRUB_UDF_FID_CHAR_PARENT)
+ 	    {
+ 	      /* This is the parent directory.  */
+@@ -988,11 +990,18 @@ grub_udf_iterate_dir (grub_fshelp_node_t dir,
+ 				       dirent.file_ident_length,
+ 				       (char *) raw))
+ 		  != dirent.file_ident_length)
+-		return 0;
++		{
++		  grub_free (child);
++		  return 0;
++		}
  
--  grub_terminfo_readkey (termi, data->input_buf,
--			 &data->npending, data->readkey);
-+  grub_terminfo_readkey (termi, data->input_buf, &data->npending,
-+			 GRUB_TERMINFO_READKEY_MAX_LEN, data->readkey);
+ 	      filename = read_string (raw, dirent.file_ident_length, 0);
+ 	      if (!filename)
+-		grub_print_error ();
++		{
++		  /* As the hook won't get called. */
++		  grub_free (child);
++		  grub_print_error ();
++		}
  
- #if defined(__powerpc__) && defined(GRUB_MACHINE_IEEE1275)
-   if (data->npending == 1 && data->input_buf[0] == GRUB_TERM_ESC
+ 	      if (filename && hook (filename, type, child, hook_data))
+ 		{
 -- 
 2.11.0
 
