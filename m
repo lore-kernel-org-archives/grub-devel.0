@@ -1,64 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k0tzg-00038w-P9
-	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 17:52:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50848)
+	id 1k0tzh-0003CF-Tv
+	for mharc-grub-devel@gnu.org; Wed, 29 Jul 2020 17:52:13 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50852)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1k0tzd-00030U-LV
- for grub-devel@gnu.org; Wed, 29 Jul 2020 17:52:09 -0400
-Received: from mail-qt1-x844.google.com ([2607:f8b0:4864:20::844]:46843)
+ id 1k0tze-00031h-56
+ for grub-devel@gnu.org; Wed, 29 Jul 2020 17:52:10 -0400
+Received: from mail-qk1-x741.google.com ([2607:f8b0:4864:20::741]:44397)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1k0tzb-0006Lz-VS
+ id 1k0tzZ-0006Lo-Qx
  for grub-devel@gnu.org; Wed, 29 Jul 2020 17:52:09 -0400
-Received: by mail-qt1-x844.google.com with SMTP id o22so18619802qtt.13
- for <grub-devel@gnu.org>; Wed, 29 Jul 2020 14:52:06 -0700 (PDT)
+Received: by mail-qk1-x741.google.com with SMTP id j187so23756588qke.11
+ for <grub-devel@gnu.org>; Wed, 29 Jul 2020 14:52:05 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=f9jf1b8I1XCQPh2UYGBw9xADrqTsciXXvQOWFfhja6c=;
- b=YP45f+hbnuB2lviCbBmM5rstI64DToceZuGKplGWENyTNI02AR+qzLRjCsPBw2DnQl
- E2Jrw18G7C68i5qkBM3CvMuTQTBMzxdjQO1afTgmBj70tCUIpXSPuvgBtAxfDvMobjpm
- XTNx5BOG4D2pRx8mBQJPobtCy2KkxgKtZlJzvxRYcx7G4s3hSJ4I4iUV4Op9xlnPdwfK
- R/z7lZyM5xMJltfvESY39ylxbNvDPvjqjMx9bw5rtxH1DIdcDohJGgAmuO96sA7keWHA
- Sg68E81KRfVNKE+ooyKwO8ubRMbLD4Rgn2/DwubTbf7kCnb0MdeKz2FA3VaVKsmYgpPz
- Km2Q==
+ bh=ea7sjJdfjwr6KCJhIQKSQ4HCN7dKvn5f3ilsO4j1prw=;
+ b=rhn+VMNHe03RMFF3Yln6mR0a/onk0ZMgGt/vmz0PzPkzW37Ys7lsOdYUX5JSuO4gyl
+ 3Ti4rILmn/1b5yGgEpC9ngADjDt78zTpnA/ro0y78Yumx7ogQC+SabXckTnsY15kljkD
+ TcXfatA6vhQgtak0Ts/4Kr5U/b6N3wvO5E/A6t/nB10StjNpXzx5UZONb5/gT6hDIEsR
+ donYYP2YLU9iEH+HRVC6ZcPNBvwdPOzrgJ0UMvVeMswlDMfSI55XqJe8V9JIwVAimpyG
+ GRY7ITw4OG36w9PRkRlKv1F541LwJOVAUeCenag8B95/Y6CDmnC1yRFXWuISC9/UQnBr
+ YPBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=f9jf1b8I1XCQPh2UYGBw9xADrqTsciXXvQOWFfhja6c=;
- b=pmWBtXFTntfRq7VEBM4I6zQQnxSYX5wvaXTxD5dX/ieQIaS8ubSf6kdh8LVng5w761
- h8lIYrsgviXqs4vsdUl5NA0g6G5ToZdJ/aI1idiMsZ+fBIukA9U/ralVlv2tqZKMRYTE
- 8ezev0aOaI/eo7VJ2xQcrsNoqZEwNgzUYQGYZ1Co2G4+WQA0p+edoDGqCxeBSxw0k+CV
- +eKBrOBUrhysogJMfWd/8DFFQrYA0k7tmQFzz66LM4hUA26LOUtGlqgQAzQC4aqJvcuB
- wN86OtdLesGVFYAO/oq+xhtTD4rqKTlHMa14+yv+GuUkKTXlMHdYd7uAuQuDmWYEFfRt
- hQhw==
-X-Gm-Message-State: AOAM532pTe1ueKJnXAG65tJu+hv9NPIRyjfNRamTjK/W2bqis3nD+T95
- MtSCdZiRAtrweFGnHkHasuU8aQMfLVo=
-X-Google-Smtp-Source: ABdhPJz+gkm9s73G8oVysI326EqK98fLmksdTpgnFwJALDbvl4jolNSvbyHheo1Cp4ZWSr13Qaimbg==
-X-Received: by 2002:ac8:b01:: with SMTP id e1mr39193qti.98.1596059525975;
- Wed, 29 Jul 2020 14:52:05 -0700 (PDT)
+ bh=ea7sjJdfjwr6KCJhIQKSQ4HCN7dKvn5f3ilsO4j1prw=;
+ b=UoIZ7VHj5IjBQWSUokwHKa4F+nMrAPZ2SvN3gtFfdH1+Vj8SprXnoQ/FEzYLnMnENi
+ JKiB7mgVjjXsVcHlFP50CQJ9VOpocA/Vvn4h2knE2AS4p7zvxgwLphIeISUTXDTSb4Da
+ jf4YZpgOQyWf48R/14kWToRdty59kNhkcLqS1DGCfkDf77IRgYXSgECd++EAOvWkPAyb
+ q4RuXvlohAmADYRpgRWj+unjcAElrn97JyiQjk/3oiQ5Qy6nIValZvMwfuKq/F443Wmu
+ cMAeE37hRkZ/OUyf/dKQT5wPyO0jXu0nLNImvwof+FSXtWeJ9IbH+WDEj1Bjhg0YV23z
+ N72g==
+X-Gm-Message-State: AOAM53059Mw3EC8dEfwaaZbLHWeowtmGaF7dlektAJOZy91Pl945wUhg
+ 37BLCElkHIBPH9JSUFBNkxufaHnOupvtzA==
+X-Google-Smtp-Source: ABdhPJzFDg/1M0G7O9BpU9Y4Qsvr1jxTGi4bMD10FS0ivFR9WjukSzYt7IPRx8bmYIV7pk/dkRmzzQ==
+X-Received: by 2002:a05:620a:21c1:: with SMTP id
+ h1mr34658518qka.178.1596059524784; 
+ Wed, 29 Jul 2020 14:52:04 -0700 (PDT)
 Received: from localhost.localdomain ([189.216.105.24])
- by smtp.gmail.com with ESMTPSA id n127sm2804165qke.29.2020.07.29.14.52.04
+ by smtp.gmail.com with ESMTPSA id n127sm2804165qke.29.2020.07.29.14.52.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 29 Jul 2020 14:52:05 -0700 (PDT)
+ Wed, 29 Jul 2020 14:52:04 -0700 (PDT)
 From: development@efficientek.com
 To: grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>,
  Daniel Kiper <daniel.kiper@oracle.com>, Patrick Steinhardt <ps@pks.im>
-Subject: [PATCH 16/17] luks2: Ensure that bit fields of grub_luks2_digest_t in
- luks2_parse_digest are initialized before returning.
-Date: Wed, 29 Jul 2020 16:50:21 -0500
-Message-Id: <9510df901bd44ae6353031c8ed3d0a9de904dc41.1596056714.git.development@efficientek.com>
+Subject: [PATCH 15/17] cryptodisk: Add a couple comments noting the usage of a
+ couple fields in grub_cryptodisk_t as is done for grub_disk_t.
+Date: Wed, 29 Jul 2020 16:50:20 -0500
+Message-Id: <495962ee2b4f26f127c1d25ff1f7422b5e99c0f3.1596056714.git.development@efficientek.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <cover.1596056714.git.development@efficientek.com>
 References: <cover.1596056714.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::844;
- envelope-from=development@efficientek.com; helo=mail-qt1-x844.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::741;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x741.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -18
@@ -85,29 +86,29 @@ From: Glenn Washburn <development@efficientek.com>
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/luks2.c | 2 ++
- 1 file changed, 2 insertions(+)
+ include/grub/cryptodisk.h | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 0089d169c..44a73d2b8 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -230,6 +230,7 @@ luks2_parse_digest (grub_luks2_digest_t *out, const grub_json_t *digest)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT,
- 		       "Digest references no segments", type);
+diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
+index f9e42796e..8d3284aad 100644
+--- a/include/grub/cryptodisk.h
++++ b/include/grub/cryptodisk.h
+@@ -66,9 +66,15 @@ struct grub_cryptodisk
+   struct grub_cryptodisk **prev;
  
-+  out->segments = 0;
-   for (i = 0; i < size; i++)
-     {
-       if (grub_json_getchild (&o, &segments, i) ||
-@@ -242,6 +243,7 @@ luks2_parse_digest (grub_luks2_digest_t *out, const grub_json_t *digest)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT,
- 		       "Digest references no keyslots", type);
- 
-+  out->keyslots = 0;
-   for (i = 0; i < size; i++)
-     {
-       if (grub_json_getchild (&o, &keyslots, i) ||
+   char *source;
++
++  /* The offset number of sectors of the encrypt data on the underlying disk
++   * where sectors are the size of this cryptodisk.
++   */
+   grub_disk_addr_t offset;
++  /* Total number of encrypted sectors of size (1<<log_sector_size) */
+   grub_disk_addr_t total_sectors;
+   grub_disk_t source_disk;
++
+   int ref;
+   grub_crypto_cipher_handle_t cipher;
+   grub_crypto_cipher_handle_t secondary_cipher;
 -- 
 2.25.1
 
