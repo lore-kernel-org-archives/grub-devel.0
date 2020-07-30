@@ -1,81 +1,84 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k1F24-0000FR-JI
-	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2020 16:20:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40028)
+	id 1k1F2w-0000XF-3D
+	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2020 16:20:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40220)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1k1F1x-0000Dh-Ix
- for grub-devel@gnu.org; Thu, 30 Jul 2020 16:19:58 -0400
-Received: from mout.gmx.net ([212.227.15.19]:38059)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1F2t-0000Wi-LF
+ for grub-devel@gnu.org; Thu, 30 Jul 2020 16:20:55 -0400
+Received: from out4-smtp.messagingengine.com ([66.111.4.28]:55375)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <xypron.glpk@gmx.de>)
- id 1k1F1u-0002hC-DT
- for grub-devel@gnu.org; Thu, 30 Jul 2020 16:19:57 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1596140370;
- bh=TRdfe3CeOQnVV7gExriVZV6EVWqfakBoBGNUA8m0bCs=;
- h=X-UI-Sender-Class:Date:In-Reply-To:References:Subject:To:CC:From;
- b=kf/pWTNPGpCTziBhOr8gw2gmuzVgQJHtJzNDrv78mLalpHP+OZJs07X7KyUYEfzcm
- IyXzhPhKy8QAMxSy9kGfLTRB0lZ7EOaFcwqxw7K7Zen/s75/Bwbod0SLh10eSp4uSb
- OUcIY5G+iPojsvbduF3/pjFZMip63c2AYfwerJ7w=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from android-b664705e52a26415.fritz.box ([178.202.41.107]) by
- mail.gmx.com (mrgmx004 [212.227.17.190]) with ESMTPSA (Nemesis) id
- 1MwfWa-1kyIgq2KAk-00y7aE; Thu, 30 Jul 2020 22:19:30 +0200
-Date: Thu, 30 Jul 2020 22:19:27 +0200
-User-Agent: K-9 Mail for Android
-In-Reply-To: <2BABE4D2-D37E-497B-8EE1-618D260716BE@gmx.de>
-References: <7f999242-4c12-620d-1198-20a197d4c801@gmx.de>
- <c83bf752-5cc4-81b2-5b4f-59fef4b86e54@gmail.com>
- <941aa434-47fe-0456-54d0-4a2d70c02d08@gmx.de>
- <CAOnJCUJFsfJ0cPpZ0FSsOSX8qBCgT=kBLRZU5AUw7_a1vktmig@mail.gmail.com>
- <2BABE4D2-D37E-497B-8EE1-618D260716BE@gmx.de>
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1F2r-0002vG-Hz
+ for grub-devel@gnu.org; Thu, 30 Jul 2020 16:20:55 -0400
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailout.nyi.internal (Postfix) with ESMTP id 73CF65C018F;
+ Thu, 30 Jul 2020 16:20:51 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute3.internal (MEProxy); Thu, 30 Jul 2020 16:20:51 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm1; bh=2VRlPi7z7O7enXFJZlhlddo3Sb+
+ jrsDbtkuz4zdgieI=; b=SD/dT3C3XEmj37UoNgCTLA1PFp8IMp6ovrbQKCFhmbX
+ U5gzSrSU6XN0OdXuBlJ99821LE5b6KoXV2LhyWfxn40sj+wEEWDwwIboyqXHMedF
+ ChZis/5l807F7ybnHsFQ07CpDrxC9CNngADYKqpEvsL6BKvL8W+yeb8EgN16DBV5
+ g/C3cbW+1Pig+EAd8GRHvrS/cK0g5O6CVZHtbs6MRN0NCqZL/RYbnoQGFkfuGmYG
+ KKbFXi24IzR5JqyapPVLggjIQloV6pbHsN4nD9hr4XfEDIBe9cZVhCH6wOKmusPj
+ 9PaHX5zm7tZO17oaZQlJ3vNjtfnwcYkDdxVKgqQbb3w==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=2VRlPi
+ 7z7O7enXFJZlhlddo3Sb+jrsDbtkuz4zdgieI=; b=GlIxTmvZi9g0EGgts/YVIE
+ QotQiiXd60Ely5tvZNlWJoh5EDJ9W5RX91zab2qcYNfQoYbHiwz0eyu3zU1RRHVO
+ toWm/mjw7B/Y2ubcJwieXurFdvP+1rE6QEdp6kQYbaSN4B/N/ZUwNUST34dfYJot
+ iLX/XaXLr58ej5FjVAOCpu3qq29d1sR7PyV4Jnuu8aDxSXy2gtZUgtk5cgPvPKcp
+ 7UfiTYxJElhYTbWzsaeVXeP1/6OAVHLlmU+E9byh94ZmgJwx2Ki46+mRgsPMNRif
+ QWHed16RSxR+HEaPXyBw5gb3QCCI6JilB/fMET86VQrLapM6SpVILlVwmzxbfwGw
+ ==
+X-ME-Sender: <xms:oysjX4nBzIQUvxmIb9sOglJVo4dB5E84tZeJEu_ZJ9hm9NJS_pT-Og>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrieeigddugeelucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
+ hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
+ ucfkphepkeelrddugedrfeefrddtnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrg
+ hmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
+X-ME-Proxy: <xmx:oysjX32ZUQFRMlLITcXKgL-c0rbUulFa2CXsn_PaJ7-YSgvV-ITABA>
+ <xmx:oysjX2oAQby0Ojn7D8oe8aLs9VJfWCJp2jm1xkHjsCq3OPMmQ9sCVw>
+ <xmx:oysjX0nVpyB0q-ja6PdGFwMoTjcJXlHE_m7hKvSuuryqJejs8xxo6g>
+ <xmx:oysjX_ierhtalSFZSBsyBbUwWMy3ogYoiOzvdeUtWtaS2xPw3d3i1A>
+Received: from vm-mail.pks.im (x590e2100.dyn.telefonica.de [89.14.33.0])
+ by mail.messagingengine.com (Postfix) with ESMTPA id 930E93280063;
+ Thu, 30 Jul 2020 16:20:50 -0400 (EDT)
+Received: from localhost (xps [10.192.0.12])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 0e1d6a00
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Thu, 30 Jul 2020 20:20:44 +0000 (UTC)
+Date: Thu, 30 Jul 2020 22:22:41 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: development@efficientek.com
+Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH 17/17] luks2: Fix use of incorrect index and some error
+ messages.
+Message-ID: <20200730202241.GA1169@xps.pks.im>
+References: <cover.1596056714.git.development@efficientek.com>
+ <ec23ef4b5fd6c17e0ead60cf2496cc5cdeb1b3a2.1596056714.git.development@efficientek.com>
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: efi_loader/RISC-V: misaligned load when running grubriscv64.efi
-To: Atish Patra <atishp@atishpatra.org>
-CC: Sean Anderson <seanga2@gmail.com>, Leif Lindholm <leif@nuviainc.com>,
- Alexander Graf <agraf@csgraf.de>, U-Boot Mailing List <u-boot@lists.denx.de>,
- Rick Chen <rick@andestech.com>, Daniel Kiper <daniel.kiper@oracle.com>,
- GRUB mailing list <grub-devel@gnu.org>,
- Ard Biesheuvel <ard.biesheuvel@linaro.org>
-From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-Message-ID: <9939A597-4AB4-48E1-9F55-090FBB474FA5@gmx.de>
-X-Provags-ID: V03:K1:CaxWKfsoRVkASebkWHVcDy3BqZXSGSEehd/lyu2y5vL/YJe0R0j
- G9XezatauwJZEASVfTw508K9Askcpn6L5QOIol26P7k/yyMXMThZ3J8WCUVwHVVMERBiI02
- vMIUSvcAZhPNGYgog47uOnY4I8a+dKZR8bocYbL7Y8p9FaZXwpcPRRyeou+Xf9VGhf+Ozb2
- 4VvIoWqtcXHe4xJQqPBOg==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:ThTEy4B41rM=:UEsD4I8WFZfoIe7pipCsud
- E75T4LJ+jpVhuaJ4TMmfCkYHTB28y/aQ10/JbK1RiSWe52jx7xIjj+wcV0I3iwPG086vIXs6c
- 9a3v+aFCLJofnvZ+Iy94xR5nX+dkpyU8eyczcrzocMTb7cQ7mHihSacvDDpR2eIWMRz1AA+NU
- f3eDyVqxKgfhJpDZCq2+uhYybWlHADX0kuj8d2PQVrxLfbkfGbqRkPr0RbLLVQqIY5lr4Ar8b
- m96tC7UozWKm5Og7shk7vcHElPJcEYwBbf7IxtUKanX3OMNu3iwe6c98Zp0Nirai3mlH4i6vp
- pYFv0JaFvupJloHLfgEGDQFkONFTledrXBV8ioAoX531MzM7xXnXyJqLUZl1q1/+h8LU5TNBH
- W2xEn24tYBw7/JIoJyS6/OPN2kNguj6kE8ehm1iBsCrFzHK4V0onoalll1qT8DMLMTtEP0GK+
- gDghdZktWzMofl6cv/qDLqUuoubnAAgAd18xK1zAzLlF4rdEESIFBzaZgm4vvL5d+Z6ZW6GHW
- F6IAcI3a1IQ+wepCTZNlj6feP/nUGRpD6/1GNoLXibVeQ7gJoS9qr3SQuOTyWUxkrPy8DesTL
- MBlFGynvGkwtqKF7Qm3ZvSLLBC484JjNLByR3VrltszxFUPL0e4mkEPQESq/CfrAG393MeWTO
- UNYMYKbR5yCbxnl3+fQTDfOrBLlLWsSOOoBxIHgpniEtP+M9J24qvAagaM6HDGJH1FpdfZSuH
- NNgnXETPNQ68bw0dgaBrQhbJpdSyoqIgHh/KqSoaKx+OiRdnUPzvivMHshOCwzfXsDWgB6WwD
- Fm84iuq8eOT1sksIK7JQm3tuIARMfEFxprkMN8yVL9NHLCYfPgMS87A2Yu0yp082x2ZHn5ass
- 9jxGBKd5MQ3DQpru5/0rt2HjgTWRCB6akIr6GP/jgpQd0OKZh5wurXxL90R1MUcyk8teFlrGR
- V/3iwCcXwm7yjQzP0XEE6QqGM1nOxsco6/ggn/H6YT4pspKPX4GLh2TCPC2IZOfuFrEBvAigj
- l6ETHIHIsOMtzRLCT+V0gmLKJWXABEw+LEg3BX+LULWrxRnQzpSWQJBvpouWR6ZVcBihl46fq
- ABVlVc5aBwnM1OAbBMDCEyziVSayrUZ/Pjs5tYkvvHvu8xzvRjrpLfYfR9jz0t+WcOpXC0VkI
- Q9RmnMWg3Xtb7e846I1jL09A+GkSrw438GGleLuBNtsh6oJkoRHNQcHzLNz/VEDWJyyODc23/
- rlsyBonap9VXiU0JjQKJkn22DqC45kvA5udnxTA==
-Received-SPF: pass client-ip=212.227.15.19; envelope-from=xypron.glpk@gmx.de;
- helo=mout.gmx.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/30 16:19:52
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic]
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, RCVD_IN_DNSWL_LOW=-0.7,
- RCVD_IN_MSPIKE_H2=-1, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="y0ulUmNC+osPPQO6"
+Content-Disposition: inline
+In-Reply-To: <ec23ef4b5fd6c17e0ead60cf2496cc5cdeb1b3a2.1596056714.git.development@efficientek.com>
+Received-SPF: pass client-ip=66.111.4.28; envelope-from=ps@pks.im;
+ helo=out4-smtp.messagingengine.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/30 16:20:51
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
  URIBL_BLOCKED=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -89,140 +92,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jul 2020 20:19:58 -0000
+X-List-Received-Date: Thu, 30 Jul 2020 20:20:56 -0000
 
-Am 30=2E Juli 2020 22:11:39 MESZ schrieb Heinrich Schuchardt <xypron=2Eglpk=
-@gmx=2Ede>:
->Am 30=2E Juli 2020 20:31:47 MESZ schrieb Atish Patra
-><atishp@atishpatra=2Eorg>:
->>On Thu, Jul 30, 2020 at 4:04 AM Heinrich Schuchardt
->><xypron=2Eglpk@gmx=2Ede> wrote:
->>>
->>> On 30=2E07=2E20 12:16, Sean Anderson wrote:
->>> > On 7/30/20 6:03 AM, Heinrich Schuchardt wrote:
->>> >> Dear Sean,
->>> >>
->>> >> when trying to run grubriscv64=2Eefi from the
->>> >> trini/u-boot-gitlab-ci-runner:bionic-20200526-18Jun2020 Docker
->>image on
->>> >> a MAIXDUINO the relocations are not naturally aligned:
->>> >>
->>> >> lib/efi_loader/efi_image_loader=2Ec(133) efi_loader_relocate():
->>> >>
->>> >>     efi_reloc 000000008030a000, offset 0x101e, type 10
->>> >>
->>> >> Here we are trying to change an u64 at 0x8030B01E:
->>> >>
->>> >>     uint64_t *x64 =3D efi_reloc + offset;
->>> >>     *x64 +=3D (uint64_t)delta;
->>> >>
->>> >> This leads to an exception in function efi_loader_relocate():
->>> >>
->>> >>     Unhandled exception: Load address misaligned
->>> >>     EPC: 00000000805a95ac RA: 00000000805a953a TVAL:
->>000000008030b01e
->>> >>     EPC: 000000008001c5ac RA: 000000008001c53a reloc
->>> >>
->>> >> The GRUB image is available here:
->>> >>
->>> >>
->>https://gist=2Egithub=2Ecom/xypron/522a91962248e9c3888d8554cb61ad2c/raw/=
-b959661626b38a738673a9efb2f398b2fabd5c77/grubriscv64=2Eefi
->>> >>
->>> >> On QEMU the GRUB image is executed without problems:
->>> >>
->>> >> https://gitlab=2Edenx=2Ede/u-boot/custodians/u-boot-efi/-/jobs/1329=
-19
->>> >>
->>> >> The UEFI specification requires for the ARM platform that
->>unaligned
->>> >> support is enabled=2E This is why we have implemented function
->>> >> allow_unaligned()=2E
->>> >>
->>> >> On RISC-V we have not yet implemented allow_unaligned() yet=2E Is
->>there a
->>> >> way to switch RISCV64 CPUs especially the Kendryte K210 into a
->>mode
->>> >> supporting unaligned access?
->>> >
->>> > AFAIK RISC-V has no requirement that un-aligned loads/stores
->>complete=2E I
->>> > believe the recommended solution is to install a trap handler
->which
->>> > completes the un-aligned load through a series of aligned loads
->and
->>then
->>> > returns back to the application=2E For an example of such an
->>> > implementation, check out arch/riscv/kernel/traps_misaligned=2Ec in
->>Linux=2E
->>> > This may be too complex for U-Boot, so perhaps you can simply
->>disallow
->>> > unaligned accesses?
->>> >
->>> > --Sean
->>> >
->>>
->>> Working around the problem inside U-Boot is easy (just some memcpy()
->>> calls) but the GRUB image itself also makes unaligned accesses:
->>>
->>> Unhandled exception: Load address misaligned
->>> EPC: 000000008030b004 RA: 00000000805a4eca TVAL: 000000008030b02e
->>> EPC: 000000007fd7e004 RA: 0000000080017eca reloc
->>>
->>> UEFI image [0x000000008030a000:0x0000000080433fff] pc=3D0x1004
->>>
->>> This is what I found in "RISC-V Unprivileged ISA V20191213"
->>>
->>> "Loads  and  stores  where  the  effective  address  is  not=20
->>naturally
->>> aligned to the referenced datatype (i=2Ee=2E, on a four-byte boundary
->for
->>> 32-bit accesses, and a two-byte boundary for 16-bit accesses) have
->>> behavior dependent on the EEI=2E An EEI may guarantee that misaligned
->>> loads and stores are fully supported, and so the software running
->>inside
->>> the execution environment will never experience a contained or fatal
->>> address-misaligned trap=2E"
->>>
->>> @Leif
->>> Should GRUB be built with -mstrict-align for RISC-V?
->>>
->>
->>That shouldn't be necessary=2E Any real board with an MMU that can boot
->>Linux needs
->>a SBI provider such as OpenSBI=2E OpenSBI already implements a
->misaligned
->>handler=2E
->>
->>Are we planning to support EFI booting for NoMMU platforms ? As per my
->>understanding
->>runtime services need to be mapped through kernel page tables=2E
->>
->
->My interest is to have an affordable hardware platform where I can test
->U-Boot's UEFI sub-system on RISC-V=2E
->
->With 6 MiB usable RAM=2E (2 MiB reserved for AI) we probably won't get
->further than running GRUB=2E
->
->Can OpenSBI be built for the Kendryte K210 SoC? What is the size of
->OpenSBI?
 
-Yes:=20
-https://github=2Ecom/riscv/opensbi/tree/master/platform/kendryte/k210
+--y0ulUmNC+osPPQO6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-So we should try if we can run U-Boot with OpenSBI on the platform=2E
+On Wed, Jul 29, 2020 at 04:50:22PM -0500, development@efficientek.com wrote:
+> From: Glenn Washburn <development@efficientek.com>
+>=20
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  grub-core/disk/luks2.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
+>=20
+> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> index 44a73d2b8..48600db68 100644
+> --- a/grub-core/disk/luks2.c
+> +++ b/grub-core/disk/luks2.c
+> @@ -277,34 +277,34 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_lu=
+ks2_digest_t *d, grub_luks2_s
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get digests");
+>    for (j =3D 0; j < size; j++)
+>      {
+> -      if (grub_json_getchild (&digest, &digests, i) ||
+> +      if (grub_json_getchild (&digest, &digests, j) ||
+>            grub_json_getchild (&digest, &digest, 0) ||
+>            luks2_parse_digest (d, &digest))
+> -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRI=
+uGRUB_SIZE, i);
+> +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRI=
+uGRUB_SIZE, j);
+> =20
+>        if ((d->keyslots & (1 << idx)))
+>  	break;
+>      }
+>    if (j =3D=3D size)
+> -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot=
+ %"PRIuGRUB_SIZE);
+> +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot=
+ %"PRIuGRUB_SIZE, i);
 
->
->Best regards
->
->Heinrich
->
->>> @Ard
->>> How about the EFI part of the Linux kernel?
->>>
->>> Best regards
->>>
->>> Heinrich
+These look correct to me.
 
+>    /* Get segment that matches the digest. */
+>    if (grub_json_getvalue (&segments, root, "segments") ||
+>        grub_json_getsize (&size, &segments))
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get segments");
+> -  for (j =3D 0; j < size; j++)
+> +  for (i =3D j, j =3D 0; j < size; j++)
+
+Why do we reassign `i =3D j` here? I think it's to fix the "No segment for
+digest" message below which previously referred to the wrong digest,
+right? I think we should just stop using `i` and `j` here. If we renamed
+them `keyslot_index` and `digest_index`, respectively, and only use `i`
+as a loop variable, then the code would be much easier to read.
+
+>      {
+> -      if (grub_json_getchild (&segment, &segments, i) ||
+> +      if (grub_json_getchild (&segment, &segments, j) ||
+>  	  grub_json_getuint64 (&idx, &segment, NULL) ||
+>  	  grub_json_getchild (&segment, &segment, 0) ||
+>            luks2_parse_segment (s, &segment))
+> -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PR=
+IuGRUB_SIZE, i);
+> +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PR=
+IuGRUB_SIZE, j);
+> =20
+>        if ((d->segments & (1 << idx)))
+>  	break;
+>      }
+>    if (j =3D=3D size)
+> -    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %=
+"PRIuGRUB_SIZE);
+> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %=
+"PRIuGRUB_SIZE, i);
+> =20
+>    return GRUB_ERR_NONE;
+>  }
+> --=20
+> 2.25.1
+>=20
+
+--y0ulUmNC+osPPQO6
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl8jLBAACgkQVbJhu7ck
+PpQ6lw/8CcIxjXSrSuapgehR1zD+wv3pScNlRRWy6FYLyTX3xU+59W4JwYZ24PUl
+ZTeJYTWboKnpaT5bimKpSddVO65JVE4h0o98+6FU3MxJRItdEFaGxVTTvTfNHu0Q
+2D1JADbOrgsftT940INRCAIblAVVd/+e8D9sR8wZMgpXHboN75TP8eZRGGAd+uEp
+VlLRR2S7m0A759n9KGPgtCAdwZo6M+JJmL/ovBGv8ewNs9JFi7UT/7bSrAtuR0VI
+MUJ3i7DJDdyHYmLpYpM41lkuMQpQUgrneHIqmu7g0jy8oL+c62kSymK6zkl6GtXA
+cfSKmwyMqmgAMFfPHU9nguqsQlR69AO+KGUotZnVn9uPM/KludIffwKOwbjZAZIS
+PUyjTyhcdVb3wFGAO/0+Z6hcs5rMCsRU4El8kvz58I09gm7vEFnaqn0yMo3Mn3XF
+Zp7x/gyrsQtAZXo39MqCe982FUUwm340GdsVxbK+HaA9gTF1NHDB/w8bx7pbO7X0
+YCUGyb1OVzYM0z9vw2RQ4Flf2AJnea9t4ceMfP3K4dFE2iCubWNbxqxbmgJavtsb
+zSxpjok/Cy8NLpcMPjvTvIl0CGR6gyqiFfa5Lnaqg1Y+C2KnUpT+W6mUPEw5J4cI
+FuXz+euRVBFqJQbVv3T8Chsd/zLCoTkRQ84yBrNWb/LBQ0w9s+I=
+=cfww
+-----END PGP SIGNATURE-----
+
+--y0ulUmNC+osPPQO6--
 
