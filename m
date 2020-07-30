@@ -1,76 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k1Fic-0002Gu-Ej
-	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2020 17:04:02 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52086)
+	id 1k1Fp5-00062v-GJ
+	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2020 17:10:43 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53912)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1k1Fia-0002GB-AA
- for grub-devel@gnu.org; Thu, 30 Jul 2020 17:04:00 -0400
-Received: from mail-pl1-x644.google.com ([2607:f8b0:4864:20::644]:41737)
+ (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
+ id 1k1Fp3-00062j-Nm
+ for grub-devel@gnu.org; Thu, 30 Jul 2020 17:10:41 -0400
+Received: from mail-wm1-x342.google.com ([2a00:1450:4864:20::342]:39019)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1k1FiY-0000hO-5l
- for grub-devel@gnu.org; Thu, 30 Jul 2020 17:03:59 -0400
-Received: by mail-pl1-x644.google.com with SMTP id d1so15304456plr.8
- for <grub-devel@gnu.org>; Thu, 30 Jul 2020 14:03:57 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <atishp@atishpatra.org>)
+ id 1k1Fp1-0001xg-JT
+ for grub-devel@gnu.org; Thu, 30 Jul 2020 17:10:41 -0400
+Received: by mail-wm1-x342.google.com with SMTP id q76so6234710wme.4
+ for <grub-devel@gnu.org>; Thu, 30 Jul 2020 14:10:38 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=Jxp6+cVv3JbHrR/cL7lqGwIpijfpZb5ePTj2LYgSVYk=;
- b=ATl44ArYfNkfNC1NdkYAQaKMfv6ESTQtmqjLRxD3gOkwRUJMY7nsjysT9dFuBQuTK4
- yxG2KT+XPwwJsMB+zywBAhZ3OO9YEHH8aSDItDEhd8F7c1uNPY1WaqmioPk4CJAN17z0
- sVw5YUF+P+1k8taYOSIGlcRZr0wlStCZgGD3PUbtgULwhL4ugE91QEdQfBuVWxDl8hY5
- AT0RvNcPW2n5dGaR1Tga13NjcGkyYCSyiiglwhOUEAS6v8Op72xLjOMdVBXRSAJs0J9k
- khTHA+3f5mSbMiMuyjtwkiWFmlREF2RLgGYHfzA4KzPDdnRy8RTQp0o26buFlpHi8PHY
- 1bqQ==
+ d=atishpatra.org; s=google;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=mhIcnWZNiOWosiId44LVIboHiznl+Hzq8Q2lz4IRvcQ=;
+ b=r8tlOWWStaHi5ggTCEZk0XzcKcqpnlKEEV7F1djFbFNulXdJnPtUEKeGmoB4fSAF9q
+ jsv2HBHREuSM3i+PJlfBxKBRBa7VPgez/fe57XXXaVLvw7XHv29uPEwA1M2hAq8QXDRA
+ chg2em4F4H8JTrJSMOTJYy5Gou8tSqO15xgdc=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=Jxp6+cVv3JbHrR/cL7lqGwIpijfpZb5ePTj2LYgSVYk=;
- b=JELntLY1thkiWJ9PiYnHbAqzy/aGeVAWcIDJ/goiKXJFG06nHz1tjYU1qN55EXtEP/
- 8+5FtPBgIifU3IQtNyAMrEhe1P2g0W+3j7zZSQ8uJnYZ1OZzurmVQ+RhuOsJMK2iVtBk
- DtsqJCdxdoT68rU0xXZlxA/dTaKcQnj2mQbPJJRfVLX+5epVOzwv+IQco4znsAUMKUYs
- FnyY1Um8AniStgSCuTABsXrhx/Ockmo4+M/c+KHuObwlerWENYP0wEt7SwoVlcUUKt4c
- iFpife2Mtm9WrboXAPW5OjQXq75ONiYF8kOyQMEnTRgyKxawxBuXLzCmYvKHsLkdnbnv
- lpVA==
-X-Gm-Message-State: AOAM532uSsc2GND5g5apWqiBNTyxeKlwWen25esdMPh7i5Eov6YhmUSA
- 6USTmQkb8cJfvue+TdrVFD+0cg==
-X-Google-Smtp-Source: ABdhPJzkFVI2RmuXXrYq6brazj0+SMle23NGq1cv2soPZdEouzew9g93wN1ioiD83/rGe+kh0Kqh5A==
-X-Received: by 2002:a17:902:6acc:: with SMTP id
- i12mr850745plt.75.1596143036516; 
- Thu, 30 Jul 2020 14:03:56 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([189.216.105.24])
- by smtp.gmail.com with ESMTPSA id o19sm2347673pjs.8.2020.07.30.14.03.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 30 Jul 2020 14:03:56 -0700 (PDT)
-Date: Thu, 30 Jul 2020 16:03:47 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 06/17] luks2: grub_cryptodisk_t->total_length is the max
- number of device native sectors.
-Message-ID: <20200730160347.0ad4d174@crass-HP-ZBook-15-G2>
-In-Reply-To: <20200730152116.GB39309@tanuki.pks.im>
-References: <cover.1596056714.git.development@efficientek.com>
- <1435ab49fdbac61ad4c189982724f8ef25c533a2.1596056714.git.development@efficientek.com>
- <20200730152116.GB39309@tanuki.pks.im>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=mhIcnWZNiOWosiId44LVIboHiznl+Hzq8Q2lz4IRvcQ=;
+ b=FU4XXZy7GX20fgtLBUSB6GOAcgJLH7UbWX/h70E54XxgwDy6Ro1Tz3fJxw3jt0nAuG
+ kThS3EFLOYvcCV1uJatDCf7DX+ykafPzNFpotvzD3AFwVbDO+IayUW5pqPvIresd+y3b
+ DLYDkAyI49ToitqoTpilj2dqr7QaCpTckYLCo3KCI5LkisWsmOMWD/bdwZRXobxV8CX0
+ qA/r9ntSTly2Vg4bElWxwonyzJ1JRz/21cus4Wfm/VIrHqR/JY9gLKWXhjwbZYNAURYz
+ yDkX8wdBTaiVV8BGkhmGAxJIvbr9O6gW6n+vd+sFzDoF8M3lum4EEFdEKIbHNNQ3WIR/
+ bcng==
+X-Gm-Message-State: AOAM532tcxx8QUQV/hPvqnx8kT2KkgY8lO4RJOpncfexGE/u4sBu821K
+ aydbz/J29ZgvZVTm+0NBoS62JRB+8i+Uv0+Y12YE
+X-Google-Smtp-Source: ABdhPJz54wl8YPFDly92uu6QKG+D+z1VZqPt/4Aei58CD2VMEPBJZg41BGpBeCp1ajBPhPgTQgekVkU7Aexu2924VDM=
+X-Received: by 2002:a1c:3c87:: with SMTP id j129mr909116wma.176.1596143437866; 
+ Thu, 30 Jul 2020 14:10:37 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::644;
- envelope-from=development@efficientek.com; helo=mail-pl1-x644.google.com
+References: <7f999242-4c12-620d-1198-20a197d4c801@gmx.de>
+ <c83bf752-5cc4-81b2-5b4f-59fef4b86e54@gmail.com>
+ <941aa434-47fe-0456-54d0-4a2d70c02d08@gmx.de>
+ <CAOnJCUJFsfJ0cPpZ0FSsOSX8qBCgT=kBLRZU5AUw7_a1vktmig@mail.gmail.com>
+ <2BABE4D2-D37E-497B-8EE1-618D260716BE@gmx.de>
+ <9939A597-4AB4-48E1-9F55-090FBB474FA5@gmx.de>
+In-Reply-To: <9939A597-4AB4-48E1-9F55-090FBB474FA5@gmx.de>
+From: Atish Patra <atishp@atishpatra.org>
+Date: Thu, 30 Jul 2020 14:10:26 -0700
+Message-ID: <CAOnJCULh7FG_6UX3Jg-VT9kxKRp=iRRCyLOUL3fjHz5ZWn03Xg@mail.gmail.com>
+Subject: Re: efi_loader/RISC-V: misaligned load when running grubriscv64.efi
+To: Heinrich Schuchardt <xypron.glpk@gmx.de>
+Cc: Sean Anderson <seanga2@gmail.com>, Leif Lindholm <leif@nuviainc.com>, 
+ Alexander Graf <agraf@csgraf.de>, U-Boot Mailing List <u-boot@lists.denx.de>,
+ Rick Chen <rick@andestech.com>, 
+ Daniel Kiper <daniel.kiper@oracle.com>, GRUB mailing list <grub-devel@gnu.org>,
+ Ard Biesheuvel <ard.biesheuvel@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2a00:1450:4864:20::342;
+ envelope-from=atishp@atishpatra.org; helo=mail-wm1-x342.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
+ URIBL_BLOCKED=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -83,61 +78,151 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jul 2020 21:04:00 -0000
+X-List-Received-Date: Thu, 30 Jul 2020 21:10:41 -0000
 
-On Thu, 30 Jul 2020 17:21:16 +0200
-Patrick Steinhardt <ps@pks.im> wrote:
+On Thu, Jul 30, 2020 at 1:19 PM Heinrich Schuchardt <xypron.glpk@gmx.de> wrote:
+>
+> Am 30. Juli 2020 22:11:39 MESZ schrieb Heinrich Schuchardt <xypron.glpk@gmx.de>:
+> >Am 30. Juli 2020 20:31:47 MESZ schrieb Atish Patra
+> ><atishp@atishpatra.org>:
+> >>On Thu, Jul 30, 2020 at 4:04 AM Heinrich Schuchardt
+> >><xypron.glpk@gmx.de> wrote:
+> >>>
+> >>> On 30.07.20 12:16, Sean Anderson wrote:
+> >>> > On 7/30/20 6:03 AM, Heinrich Schuchardt wrote:
+> >>> >> Dear Sean,
+> >>> >>
+> >>> >> when trying to run grubriscv64.efi from the
+> >>> >> trini/u-boot-gitlab-ci-runner:bionic-20200526-18Jun2020 Docker
+> >>image on
+> >>> >> a MAIXDUINO the relocations are not naturally aligned:
+> >>> >>
+> >>> >> lib/efi_loader/efi_image_loader.c(133) efi_loader_relocate():
+> >>> >>
+> >>> >>     efi_reloc 000000008030a000, offset 0x101e, type 10
+> >>> >>
+> >>> >> Here we are trying to change an u64 at 0x8030B01E:
+> >>> >>
+> >>> >>     uint64_t *x64 = efi_reloc + offset;
+> >>> >>     *x64 += (uint64_t)delta;
+> >>> >>
+> >>> >> This leads to an exception in function efi_loader_relocate():
+> >>> >>
+> >>> >>     Unhandled exception: Load address misaligned
+> >>> >>     EPC: 00000000805a95ac RA: 00000000805a953a TVAL:
+> >>000000008030b01e
+> >>> >>     EPC: 000000008001c5ac RA: 000000008001c53a reloc
+> >>> >>
+> >>> >> The GRUB image is available here:
+> >>> >>
+> >>> >>
+> >>https://gist.github.com/xypron/522a91962248e9c3888d8554cb61ad2c/raw/b959661626b38a738673a9efb2f398b2fabd5c77/grubriscv64.efi
+> >>> >>
+> >>> >> On QEMU the GRUB image is executed without problems:
+> >>> >>
+> >>> >> https://gitlab.denx.de/u-boot/custodians/u-boot-efi/-/jobs/132919
+> >>> >>
+> >>> >> The UEFI specification requires for the ARM platform that
+> >>unaligned
+> >>> >> support is enabled. This is why we have implemented function
+> >>> >> allow_unaligned().
+> >>> >>
+> >>> >> On RISC-V we have not yet implemented allow_unaligned() yet. Is
+> >>there a
+> >>> >> way to switch RISCV64 CPUs especially the Kendryte K210 into a
+> >>mode
+> >>> >> supporting unaligned access?
+> >>> >
+> >>> > AFAIK RISC-V has no requirement that un-aligned loads/stores
+> >>complete. I
+> >>> > believe the recommended solution is to install a trap handler
+> >which
+> >>> > completes the un-aligned load through a series of aligned loads
+> >and
+> >>then
+> >>> > returns back to the application. For an example of such an
+> >>> > implementation, check out arch/riscv/kernel/traps_misaligned.c in
+> >>Linux.
+> >>> > This may be too complex for U-Boot, so perhaps you can simply
+> >>disallow
+> >>> > unaligned accesses?
+> >>> >
+> >>> > --Sean
+> >>> >
+> >>>
+> >>> Working around the problem inside U-Boot is easy (just some memcpy()
+> >>> calls) but the GRUB image itself also makes unaligned accesses:
+> >>>
+> >>> Unhandled exception: Load address misaligned
+> >>> EPC: 000000008030b004 RA: 00000000805a4eca TVAL: 000000008030b02e
+> >>> EPC: 000000007fd7e004 RA: 0000000080017eca reloc
+> >>>
+> >>> UEFI image [0x000000008030a000:0x0000000080433fff] pc=0x1004
+> >>>
+> >>> This is what I found in "RISC-V Unprivileged ISA V20191213"
+> >>>
+> >>> "Loads  and  stores  where  the  effective  address  is  not
+> >>naturally
+> >>> aligned to the referenced datatype (i.e., on a four-byte boundary
+> >for
+> >>> 32-bit accesses, and a two-byte boundary for 16-bit accesses) have
+> >>> behavior dependent on the EEI. An EEI may guarantee that misaligned
+> >>> loads and stores are fully supported, and so the software running
+> >>inside
+> >>> the execution environment will never experience a contained or fatal
+> >>> address-misaligned trap."
+> >>>
+> >>> @Leif
+> >>> Should GRUB be built with -mstrict-align for RISC-V?
+> >>>
+> >>
+> >>That shouldn't be necessary. Any real board with an MMU that can boot
+> >>Linux needs
+> >>a SBI provider such as OpenSBI. OpenSBI already implements a
+> >misaligned
+> >>handler.
+> >>
+> >>Are we planning to support EFI booting for NoMMU platforms ? As per my
+> >>understanding
+> >>runtime services need to be mapped through kernel page tables.
+> >>
+> >
+> >My interest is to have an affordable hardware platform where I can test
+> >U-Boot's UEFI sub-system on RISC-V.
+> >
 
-> On Wed, Jul 29, 2020 at 04:50:11PM -0500, development@efficientek.com
-> wrote:
-> > From: Glenn Washburn <development@efficientek.com>
-> > 
-> > The total_length field is named confusingly because length usually
-> > refers to bytes, whereas in this case its really the total number
-> > of sectors on the device. Also counter-intuitively,
-> > grub_disk_get_size returns the total number of device native
-> > sectors sectors. We need to convert the sectors from the size of
-> > the underlying device to the cryptodisk sector size. And
-> > segment.size is in bytes which need to be converted to cryptodisk
-> > sectors.
-> > 
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/disk/luks2.c | 7 ++++---
-> >  1 file changed, 4 insertions(+), 3 deletions(-)
-> > 
-> > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > index e3ff7c83d..632309e3c 100644
-> > --- a/grub-core/disk/luks2.c
-> > +++ b/grub-core/disk/luks2.c
-> > @@ -416,7 +416,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
-> >    grub_uint8_t salt[GRUB_CRYPTODISK_MAX_KEYLEN];
-> >    grub_uint8_t *split_key = NULL;
-> >    grub_size_t saltlen = sizeof (salt);
-> > -  char cipher[32], *p;;
-> > +  char cipher[32], *p;
-> >    const gcry_md_spec_t *hash;
-> >    gcry_err_code_t gcry_ret;
-> >    grub_err_t ret;
-> > @@ -602,9 +602,10 @@ luks2_recover_key (grub_disk_t disk,
-> >        crypt->log_sector_size = sizeof (unsigned int) * 8
-> >  		- __builtin_clz ((unsigned int)
-> > segment.sector_size) - 1; if (grub_strcmp (segment.size, "dynamic")
-> > == 0)
-> > -	crypt->total_length = grub_disk_get_size (disk) -
-> > crypt->offset;
-> > +	crypt->total_length = (grub_disk_get_size (disk) >>
-> > (crypt->log_sector_size - disk->log_sector_size)) 
-> > +			       - crypt->offset;
-> 
-> Oops, thanks for catching this. Could you maybe add a comment wrt to
-> the magic going on with `(crypt->log_sector_size -
-> disk->log_sector_size)`? I didn't think too hard about it and am in a
-> hurry, but the conversion isn't that obvious to me.
+Yeah. For U-Boot UEFI subsystem verification kendryte is a good choice.
+But we shouldn't try to boot Linux via grub on that platform :)
 
-I'm adding an extra patch to the patch set to change the name of "disk"
-to "source" like it is in luks.c for clarity.  Since we're getting the
-size of the source disk in source disk sector sizes, we need to convert
-it to cryptodisk sector sizes, which is what offset and total_length
-are in.  I'll add a comment.
+> >With 6 MiB usable RAM. (2 MiB reserved for AI) we probably won't get
+> >further than running GRUB.
+> >
+> >Can OpenSBI be built for the Kendryte K210 SoC? What is the size of
+> >OpenSBI?
+>
+
+Usually, OpenSBI firmware size is around ~100 KB.
+
+> Yes:
+> https://github.com/riscv/opensbi/tree/master/platform/kendryte/k210
+>
+> So we should try if we can run U-Boot with OpenSBI on the platform.
+>
+> >
+> >Best regards
+> >
+> >Heinrich
+> >
+> >>> @Ard
+> >>> How about the EFI part of the Linux kernel?
+> >>>
+> >>> Best regards
+> >>>
+> >>> Heinrich
+>
+
+
+-- 
+Regards,
+Atish
 
