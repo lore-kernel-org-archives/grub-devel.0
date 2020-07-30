@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k1AGj-0005sj-HS
-	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2020 11:14:53 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46026)
+	id 1k1AMn-0007jb-Lv
+	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2020 11:21:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48202)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1AGh-0005sF-BU
- for grub-devel@gnu.org; Thu, 30 Jul 2020 11:14:51 -0400
-Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:53697)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1AMm-0007jK-K0
+ for grub-devel@gnu.org; Thu, 30 Jul 2020 11:21:08 -0400
+Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:37019)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1AGf-0006WI-7w
- for grub-devel@gnu.org; Thu, 30 Jul 2020 11:14:51 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1AMk-0007kM-M9
+ for grub-devel@gnu.org; Thu, 30 Jul 2020 11:21:08 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id 206869E6;
- Thu, 30 Jul 2020 11:14:46 -0400 (EDT)
+ by mailout.west.internal (Postfix) with ESMTP id 89B53D60;
+ Thu, 30 Jul 2020 11:21:04 -0400 (EDT)
 Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Thu, 30 Jul 2020 11:14:46 -0400
+ by compute3.internal (MEProxy); Thu, 30 Jul 2020 11:21:04 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=yHmTJsEFVVfSBtgtgVORFsxHizj
- ZnYEh/54bPYopOm4=; b=Roi8zhIuewlH0bHr3kSJwf5yU/vlrYPxZlQJw+ARqhM
- LX4Yet4WSH5+sHxWlEIBk+neJ8r2CgH/lXh9PTToXCGsXBxTmqu+5ZKmznokO+gG
- ubI+AH26c3szhqgD8sUGKQjcPENzUjtP17iTweOhYFJnoFwAC2jBQ5ERccFmbn77
- P4WioJfuF3bm+h8BI0gEjZtWPtWZ55cGZKVW2mzQ+im3dlBi+0HUoKYSEZyIGCJq
- mIjdimEa7dNxaQNWB1sp/SbAT6iEVP+M1KKKbbaEb7KczZOCBQ7USQ51qanBdmgF
- LIkCSbTn2swG2VZ8pm3AOoD3XP+8iKabYKoX/RVWqXw==
+ :content-type:in-reply-to; s=fm1; bh=wxe8yb6C+eSkiLOUwymGPtpGAt+
+ YtDDSngdXpgsU8DE=; b=u8xUxbsIHjgyMD3mbw7Kk/eldI+nM9lcp0e3BQi4uAM
+ 4X/Ec0QAS/oatpErEuQlq/Kig3p4sds0gx2x+l/d401Zuj2piyHHBRzrE0bHjVej
+ Dsmu0dbZZGlv6V9mq9VH8IgUwfrpQSU5GmRROTShKockla4pkA7LSVjHmdSiUWuN
+ uu24vDd7r+ujuURtH5LAY3dB92aT9MFiHSMjn18a+N4EkfF9neNIWtqY59hkkhZ2
+ TLzvVKNmm5lKFXcckWJLJggBuysX8yNuiboNXHKA9HgDjI9/aD35psMvGGwFgRqK
+ gP2xrMJ3zP0oDwyQP6J6VVmoANyf7gnBVfrkmrBpeMg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=yHmTJs
- EFVVfSBtgtgVORFsxHizjZnYEh/54bPYopOm4=; b=eJibUFuJ6p/Aj6cwh72jaV
- beQxsIjNxTWtgJtMQbQvaB9vhvLnO0eHCh1a+qzDg3bb3TKha9hgd4HXrUzVPgbj
- Hn/OaLsktobChpmQWtIKAfeMbWyRwrci0YlkVCYPQ/JPlYNZj+RduW1obaazZbWr
- l38kiVHf8eplRwb7x/YCh6Ybyphuhc7DBIH0r6k+KqCdDoq6KdyuTs0/jTxJ9NjT
- 4p6wCPdDMQcTRY1pVUCB1veHrPhx1vbyG6Q4Xuvb7lfYu3Be/zFZ+jpElI5P88rf
- mgHe/R+JiGxMf1AEwTcwzlqXM/DNTst3GSOysAahMZXug0zjWrWcjgssu/SBTuDg
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=wxe8yb
+ 6C+eSkiLOUwymGPtpGAt+YtDDSngdXpgsU8DE=; b=rHhVZXGazhkNSI4BGg7hn7
+ ZK2D9hc/1Hx3u02jWbue8WvPxbQbPLsIzYWgnAmF/q0eHvmMmw+vsrIIEKofmAaS
+ bAJe19oloKmgRAJndjwuG+E80B7ScfvsgOfM/LD15l3vupXaLbNR+qdSYRQli/Sy
+ XtrBoGB8MK4dkvIZ6hKfnY5m4VEzY5jdcdAqCQNVJ3MTRVyY4NkhNPs8CjOW/dUB
+ hgeH2v4ghJlIN166NvTpYmfg0iicY++XqDtr9xzr1JWFYUxK6eZEOD06mmbMDFYS
+ xC00lWf8CUw+xiCBVz4zOwwcO/qVwRCOnfG0mR+n4xqixiiDLt6Nr0s1KV2ADlhQ
  ==
-X-ME-Sender: <xms:5eMiXwkHdzz-URmVayc-PsINFp5CT8tmBKpn-O25l20TzOmoYgblhg>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrieeigdekjecutefuodetggdotefrodftvf
+X-ME-Sender: <xms:X-UiXzDU98jIfvF9ifCgJjYW8LmUbc-CE2Cryo21J1MBmgkUB0hNuA>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrieeigdeklecutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
  fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
@@ -43,30 +43,31 @@ X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrieeigdekjecutefuodetggdote
  epheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfhnecu
  kfhppeekledrudegrdeffedrtdenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmh
  epmhgrihhlfhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:5eMiX_0wQkE8wK8U_GXOBq4dDAa1UC_4FGxup7gHdWSfRw0hUSR2iA>
- <xmx:5eMiX-qBzsdcz5bbZshu7ihyiu8SWgt67jc6_9heNlpXF9K8cow82w>
- <xmx:5eMiX8n4QJAEhLFtykmP-LmDVrQhDOByrDx3isYKRC6ZGiSJDdG-Tg>
- <xmx:5eMiX3imSi1QYJAcw-MfP1-4IUD5jnhuDisuWLzD5bbd_uxbC6m-Jw>
+X-ME-Proxy: <xmx:X-UiX5iUXr5sBJjF83txsbYYapb8Fw0dWkAFZRpwpe1XFbxeDy-Ggg>
+ <xmx:X-UiX-ksRst9Lu80-Gl2NF5fQtofW65DGp2XpZXkAIV9DYFVZl2g7g>
+ <xmx:X-UiX1zh6VJ7jUJXVfGnDhAXj7aElmV_KpIE-uUrf1QcwCsw21SXTg>
+ <xmx:YOUiX3PCN5r5_MBhjcxzAjSfH-b2DqN6xSyOYBTV6ZVTA_j43p0UQw>
 Received: from vm-mail.pks.im (x590e2100.dyn.telefonica.de [89.14.33.0])
- by mail.messagingengine.com (Postfix) with ESMTPA id E16A730600A6;
- Thu, 30 Jul 2020 11:14:44 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 4A07B30600DC;
+ Thu, 30 Jul 2020 11:21:03 -0400 (EDT)
 Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id cd7aad4e
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id b7c91b66
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Thu, 30 Jul 2020 15:14:38 +0000 (UTC)
-Date: Thu, 30 Jul 2020 17:14:54 +0200
+ Thu, 30 Jul 2020 15:21:00 +0000 (UTC)
+Date: Thu, 30 Jul 2020 17:21:16 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: development@efficientek.com
 Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 05/17] luks: Add support for LUKS2 in (proc)/luks_script
-Message-ID: <20200730151454.GA39309@tanuki.pks.im>
+Subject: Re: [PATCH 06/17] luks2: grub_cryptodisk_t->total_length is the max
+ number of device native sectors.
+Message-ID: <20200730152116.GB39309@tanuki.pks.im>
 References: <cover.1596056714.git.development@efficientek.com>
- <9eab0e91e2287186914c0d187162673565af592d.1596056714.git.development@efficientek.com>
+ <1435ab49fdbac61ad4c189982724f8ef25c533a2.1596056714.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="vtzGhvizbBRQ85DL"
+ protocol="application/pgp-signature"; boundary="EuxKj2iCbKjpUGkD"
 Content-Disposition: inline
-In-Reply-To: <9eab0e91e2287186914c0d187162673565af592d.1596056714.git.development@efficientek.com>
+In-Reply-To: <1435ab49fdbac61ad4c189982724f8ef25c533a2.1596056714.git.development@efficientek.com>
 Received-SPF: pass client-ip=64.147.123.25; envelope-from=ps@pks.im;
  helo=wout2-smtp.messagingengine.com
 X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/30 11:14:46
@@ -91,108 +92,88 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jul 2020 15:14:51 -0000
+X-List-Received-Date: Thu, 30 Jul 2020 15:21:08 -0000
 
 
---vtzGhvizbBRQ85DL
+--EuxKj2iCbKjpUGkD
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Jul 29, 2020 at 04:50:10PM -0500, development@efficientek.com wrote:
+On Wed, Jul 29, 2020 at 04:50:11PM -0500, development@efficientek.com wrote:
 > From: Glenn Washburn <development@efficientek.com>
+>=20
+> The total_length field is named confusingly because length usually refers=
+ to
+> bytes, whereas in this case its really the total number of sectors on the
+> device. Also counter-intuitively, grub_disk_get_size returns the total
+> number of device native sectors sectors. We need to convert the sectors f=
+rom
+> the size of the underlying device to the cryptodisk sector size. And
+> segment.size is in bytes which need to be converted to cryptodisk sectors.
 >=20
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 > ---
->  grub-core/disk/cryptodisk.c | 18 ++++++++++--------
->  1 file changed, 10 insertions(+), 8 deletions(-)
+>  grub-core/disk/luks2.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
 >=20
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index c21be7d52..f6b6302e1 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -1210,12 +1210,14 @@ luks_script_get (grub_size_t *sz)
->    *sz =3D 0;
+> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> index e3ff7c83d..632309e3c 100644
+> --- a/grub-core/disk/luks2.c
+> +++ b/grub-core/disk/luks2.c
+> @@ -416,7 +416,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+>    grub_uint8_t salt[GRUB_CRYPTODISK_MAX_KEYLEN];
+>    grub_uint8_t *split_key =3D NULL;
+>    grub_size_t saltlen =3D sizeof (salt);
+> -  char cipher[32], *p;;
+> +  char cipher[32], *p;
+>    const gcry_md_spec_t *hash;
+>    gcry_err_code_t gcry_ret;
+>    grub_err_t ret;
+> @@ -602,9 +602,10 @@ luks2_recover_key (grub_disk_t disk,
+>        crypt->log_sector_size =3D sizeof (unsigned int) * 8
+>  		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
+>        if (grub_strcmp (segment.size, "dynamic") =3D=3D 0)
+> -	crypt->total_length =3D grub_disk_get_size (disk) - crypt->offset;
+> +	crypt->total_length =3D (grub_disk_get_size (disk) >> (crypt->log_secto=
+r_size - disk->log_sector_size))=20
+> +			       - crypt->offset;
+
+Oops, thanks for catching this. Could you maybe add a comment wrt to the
+magic going on with `(crypt->log_sector_size - disk->log_sector_size)`?
+I didn't think too hard about it and am in a hurry, but the conversion
+isn't that obvious to me.
+
+>        else
+> -	crypt->total_length =3D grub_strtoull (segment.size, NULL, 10);
+> +	crypt->total_length =3D grub_strtoull (segment.size, NULL, 10) >> crypt=
+->log_sector_size;
 > =20
->    for (i =3D cryptodisk_list; i !=3D NULL; i =3D i->next)
-> -    if (grub_strcmp (i->modname, "luks") =3D=3D 0)
-> +    if (grub_strncmp (i->modname, "luks", 4) =3D=3D 0)
-
-While it works, I think it's a bit too magical. I'd personally prefer to
-be a bit more verbose:
-
-    if (grub_strcmp (i->modname, "luks") =3D=3D 0 ||
-        grub_strcmp (i->modname, "luks2") =3D=3D 0)
-      {
-        ...
-      }
-
->        {
-> -	size +=3D sizeof ("luks_mount ");
-> +	size +=3D grub_strlen (i->modname);
-> +	size +=3D sizeof ("_mount");
->  	size +=3D grub_strlen (i->uuid);
->  	size +=3D grub_strlen (i->cipher->cipher->name);
-> -	size +=3D 54;
-> +	/* mode + mode_iv + spaces + offset + sector size + ??? + '\n' + NULL */
-> +	size +=3D 5 + 8 + 5 + 20 + 4 + 16 + 1 + 1;
-
-Is it expected that the `size` is now bigger than before? This adds up
-to `60` now. It's fine as it is more verbose than it previously has
-been, but a comment in the commit message explaining that the different
-size is intentional would've helped.
-
->  	if (i->essiv_hash)
->  	  size +=3D grub_strlen (i->essiv_hash->name);
->  	size +=3D i->keysize * 2;
-> @@ -1228,16 +1230,16 @@ luks_script_get (grub_size_t *sz)
->    ptr =3D ret;
-> =20
->    for (i =3D cryptodisk_list; i !=3D NULL; i =3D i->next)
-> -    if (grub_strcmp (i->modname, "luks") =3D=3D 0)
-> +    if (grub_strncmp (i->modname, "luks", 4) =3D=3D 0)
-
-Same remark as above.
-
->        {
->  	unsigned j;
->  	const char *iptr;
-> -	ptr =3D grub_stpcpy (ptr, "luks_mount ");
-> +	ptr =3D grub_stpcpy (ptr, i->modname);
-> +	ptr =3D grub_stpcpy (ptr, "_mount ");
->  	ptr =3D grub_stpcpy (ptr, i->uuid);
->  	*ptr++ =3D ' ';
-> -	grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ", i->offset);
-> -	while (*ptr)
-> -	  ptr++;
-> +	ptr +=3D grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ", i->offset);
-> +	ptr +=3D grub_snprintf (ptr, 6, "%d ", 1 << i->log_sector_size);
->  	for (iptr =3D i->cipher->cipher->name; *iptr; iptr++)
->  	  *ptr++ =3D grub_tolower (*iptr);
->  	switch (i->mode)
+>        ret =3D luks2_decrypt_key (candidate_key, disk, crypt, &keyslot,
+>  			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
 > --=20
 > 2.25.1
 >=20
 
---vtzGhvizbBRQ85DL
+--EuxKj2iCbKjpUGkD
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl8i4+4ACgkQVbJhu7ck
-PpQE+w/5AW1ztBABuXtg5spCDBKTemrrTADYAvWVCM358nFL6I58FI9Kybz3GqXr
-+jV75P8WnUTUJqarCnzOE432Ohd+g51foJy1SGHD8mM1nzpSMFlO543odsGXsFbe
-A1fmAiM6Vyel9naclbPA9Xu+som7YlQuqfdVX7R6JLnxnUSjLwTAaWz++bYNonaY
-YJLsw5qu+zgEl7zptxkscmNa4Xa7vdeJ3pFZK+64TBIlrZ14Aex7uKsqdOdXygxR
-W0+cZzbJCrSbciqV2Qn0+Wu+j8mhP9UEdrYB94uyhcF8x1Vae3UZg9FmkEmtbCrK
-6wDdfzQE4+g/Y0PXFYLrsTeZtet4EhFGfUveM5mCBS7Zz79WIeF4GYae0qXkokIM
-lWGYa3G7eLQq7x5ACTXc2M1/KqKDXJXzEsX02smGtZc/aLAJ5bRAkM8tqyIclzKj
-55FExSOMQkFYEg19Mih3Vy7Af53JZGyukOakFqjrg/sEUUYLiXMjkBK0q75vB1aw
-RcwYUqBDJecB9d3EAcUjqrwpeSrBl5tPLgzowKOoAxmB8TRZw0WnqU/lv9TpHce/
-bhu/1hHCe030Y4T0O9j5zMLzq4f7gqprdKadgGg0zCCJDgAhJ43GHw0mG1tE/ufH
-34hQCID99GQIiy0RId3orjZRAgDw0FN9NZNxoxm2rwkPlyvfSFM=
-=+UVN
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl8i5WsACgkQVbJhu7ck
+PpS0Ig//bj8E6bXD3CEDqHP1pIKjdwM1YqgD9fy/CDLHZZOse1Zhx6UMrKihY++Q
+TEkuGK8LlLPop8jIyM2pp8TOs/8e6fxvR45MHwJDM630qVbTqqXCQ1Ofmdlzn8tA
+LMEomaZeZydnPthIuU8HhZjy2EsaFP/ssOfoXks7edALKq97Nc4PbYulYj5y1NWR
+j3LIbQQ5g0zYnuiejLDqu8xisUsDvt5AsEyHme9EHM42hVhfBZmzfGF39yFbfcRq
+MCgWpUGJ89t8RPp8oEpA1e4bWVl4rsQCziwKDbC+0ZdGNVnuhWxLAZzIRRTD66iX
+4qbQ7ztX9WDwF9Vj/mo6LZTrGPve2hLwedjRTyZY2AuavfR5G9I0Px63Vy8AYoZR
+Rr51TpeUSgGM9ryqRbdWwkj2LRBW3yq1trk7j3pi37KgVgAyn8Y3pPk47uEVRfaA
+UqyyKsrnpiB86DAbOPnH6h0mJwvGpUG2AG6VEn9WPAJKQ8xoSN0uol7CCM+luSRT
+4H27sQNw8XPCGbbCVDNoYQesTtm4rOqyqb2j28+TLLwWdLythPUttr91KCiqjaZN
+Td8bVVFsB0C/F5jJk6IQzwHke+ojW3IdhPJleKyImqJwRcoINNZPaf9vgbnlfvcU
+QQNaEDnTJBTWdWHCnaBpFJO3+Q2EpS/ICwAuuhPlVIEFMYdc5BQ=
+=s0Zz
 -----END PGP SIGNATURE-----
 
---vtzGhvizbBRQ85DL--
+--EuxKj2iCbKjpUGkD--
 
