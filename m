@@ -1,85 +1,75 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k1F2w-0000XF-3D
-	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2020 16:20:59 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40220)
+	id 1k1FJy-0000Om-PU
+	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2020 16:38:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44996)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1F2t-0000Wi-LF
- for grub-devel@gnu.org; Thu, 30 Jul 2020 16:20:55 -0400
-Received: from out4-smtp.messagingengine.com ([66.111.4.28]:55375)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1F2r-0002vG-Hz
- for grub-devel@gnu.org; Thu, 30 Jul 2020 16:20:55 -0400
-Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.nyi.internal (Postfix) with ESMTP id 73CF65C018F;
- Thu, 30 Jul 2020 16:20:51 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute3.internal (MEProxy); Thu, 30 Jul 2020 16:20:51 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=2VRlPi7z7O7enXFJZlhlddo3Sb+
- jrsDbtkuz4zdgieI=; b=SD/dT3C3XEmj37UoNgCTLA1PFp8IMp6ovrbQKCFhmbX
- U5gzSrSU6XN0OdXuBlJ99821LE5b6KoXV2LhyWfxn40sj+wEEWDwwIboyqXHMedF
- ChZis/5l807F7ybnHsFQ07CpDrxC9CNngADYKqpEvsL6BKvL8W+yeb8EgN16DBV5
- g/C3cbW+1Pig+EAd8GRHvrS/cK0g5O6CVZHtbs6MRN0NCqZL/RYbnoQGFkfuGmYG
- KKbFXi24IzR5JqyapPVLggjIQloV6pbHsN4nD9hr4XfEDIBe9cZVhCH6wOKmusPj
- 9PaHX5zm7tZO17oaZQlJ3vNjtfnwcYkDdxVKgqQbb3w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=2VRlPi
- 7z7O7enXFJZlhlddo3Sb+jrsDbtkuz4zdgieI=; b=GlIxTmvZi9g0EGgts/YVIE
- QotQiiXd60Ely5tvZNlWJoh5EDJ9W5RX91zab2qcYNfQoYbHiwz0eyu3zU1RRHVO
- toWm/mjw7B/Y2ubcJwieXurFdvP+1rE6QEdp6kQYbaSN4B/N/ZUwNUST34dfYJot
- iLX/XaXLr58ej5FjVAOCpu3qq29d1sR7PyV4Jnuu8aDxSXy2gtZUgtk5cgPvPKcp
- 7UfiTYxJElhYTbWzsaeVXeP1/6OAVHLlmU+E9byh94ZmgJwx2Ki46+mRgsPMNRif
- QWHed16RSxR+HEaPXyBw5gb3QCCI6JilB/fMET86VQrLapM6SpVILlVwmzxbfwGw
- ==
-X-ME-Sender: <xms:oysjX4nBzIQUvxmIb9sOglJVo4dB5E84tZeJEu_ZJ9hm9NJS_pT-Og>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrieeigddugeelucetufdoteggodetrfdotf
- fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
- uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
- tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
- hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
- ucfkphepkeelrddugedrfeefrddtnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrg
- hmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:oysjX32ZUQFRMlLITcXKgL-c0rbUulFa2CXsn_PaJ7-YSgvV-ITABA>
- <xmx:oysjX2oAQby0Ojn7D8oe8aLs9VJfWCJp2jm1xkHjsCq3OPMmQ9sCVw>
- <xmx:oysjX0nVpyB0q-ja6PdGFwMoTjcJXlHE_m7hKvSuuryqJejs8xxo6g>
- <xmx:oysjX_ierhtalSFZSBsyBbUwWMy3ogYoiOzvdeUtWtaS2xPw3d3i1A>
-Received: from vm-mail.pks.im (x590e2100.dyn.telefonica.de [89.14.33.0])
- by mail.messagingengine.com (Postfix) with ESMTPA id 930E93280063;
- Thu, 30 Jul 2020 16:20:50 -0400 (EDT)
-Received: from localhost (xps [10.192.0.12])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 0e1d6a00
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Thu, 30 Jul 2020 20:20:44 +0000 (UTC)
-Date: Thu, 30 Jul 2020 22:22:41 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: development@efficientek.com
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1k1FJw-0000OT-L5
+ for grub-devel@gnu.org; Thu, 30 Jul 2020 16:38:32 -0400
+Received: from mail-oi1-x243.google.com ([2607:f8b0:4864:20::243]:44046)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1k1FJu-0005gw-F5
+ for grub-devel@gnu.org; Thu, 30 Jul 2020 16:38:32 -0400
+Received: by mail-oi1-x243.google.com with SMTP id h3so1289516oie.11
+ for <grub-devel@gnu.org>; Thu, 30 Jul 2020 13:38:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=C8IKXqH1keQNKWbW3QI49Fdq5ejKos43Tm9DlBsxbEA=;
+ b=YHeKoTX0kBT5ja2c54xG6NK2psWHbdNhXvyt0qV0lHvmv1roUvM/X1d87zMhWnt7yE
+ Kr2xd+eQ4tPoL+tImoKadG4JOXzUf9ifz72KieXVubCpzUhaWBSs2gVeMPBdqQ3/heA2
+ z7CqelvzTX5wVd+dCCIxWO15zANWP5qKPZkgLjFGZwcRGYJYmFO0/uqap/mGEe0OWIKa
+ jjHGt0W4A1ex2TFltW/eVas9ErA9x/TC4/mZ10mJ5fjdWrVYDbGXs9es/mYp9hSKoiiq
+ TNM1DrQuusAESVren0+2onIREJvDIcKEP9A5E0A1nFJSqm3M0H4XbgRjb5IXFAg1bCod
+ k5SQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=C8IKXqH1keQNKWbW3QI49Fdq5ejKos43Tm9DlBsxbEA=;
+ b=UHkqKjMgGtyqdRxtU9p0DluCmLY9yIjN+VNbcavE7m+quVZqQ5OTtwzHKpuN2q/WET
+ bmSDZN6904Bezr7XOzdOqlnrT/s477tGwHtOUnWHFc+LFmmiedhAMd9C6f/sLXkHzura
+ m3E9nM9E6nViU7jLNptDlMISfj1tJVWcUktRFecN9q+D/wrFU/w/W2YFCnrAo4FuJcuI
+ w827Wbqes0Cd17IW8mEZzbwPHoHuoksO7Wkrwbuoca7JZApZbjA4eP2AcYKrr1eqxAPR
+ FJeiNpRmyA5ofWp1MjkrbCFD33OY74rKS/SERt1me/GqiDlqO9C9COZdSSrCA21KnS2l
+ 8YCg==
+X-Gm-Message-State: AOAM530UaEqQtK+ljpQFfzc8rJgl/E/Li9Jc/piZ9MrZv5fCVHzlfuVQ
+ K+P9fumrmw6Td3X0VrQhRyhFoQ==
+X-Google-Smtp-Source: ABdhPJyoFD+En0XScfkkqfS7Zef9SaXKM2EzYwkCrASXDepgroq6dnsXSnKb22FACRbkOLboHZLb+Q==
+X-Received: by 2002:a05:6808:199:: with SMTP id
+ w25mr592054oic.38.1596141509006; 
+ Thu, 30 Jul 2020 13:38:29 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([189.216.105.24])
+ by smtp.gmail.com with ESMTPSA id p9sm871107oos.39.2020.07.30.13.38.28
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 30 Jul 2020 13:38:28 -0700 (PDT)
+Date: Thu, 30 Jul 2020 15:38:20 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Patrick Steinhardt <ps@pks.im>
 Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 17/17] luks2: Fix use of incorrect index and some error
- messages.
-Message-ID: <20200730202241.GA1169@xps.pks.im>
+Subject: Re: [PATCH 05/17] luks: Add support for LUKS2 in (proc)/luks_script
+Message-ID: <20200730153820.1aa3c72d@crass-HP-ZBook-15-G2>
+In-Reply-To: <20200730151454.GA39309@tanuki.pks.im>
 References: <cover.1596056714.git.development@efficientek.com>
- <ec23ef4b5fd6c17e0ead60cf2496cc5cdeb1b3a2.1596056714.git.development@efficientek.com>
+ <9eab0e91e2287186914c0d187162673565af592d.1596056714.git.development@efficientek.com>
+ <20200730151454.GA39309@tanuki.pks.im>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="y0ulUmNC+osPPQO6"
-Content-Disposition: inline
-In-Reply-To: <ec23ef4b5fd6c17e0ead60cf2496cc5cdeb1b3a2.1596056714.git.development@efficientek.com>
-Received-SPF: pass client-ip=66.111.4.28; envelope-from=ps@pks.im;
- helo=out4-smtp.messagingengine.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/30 16:20:51
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
- URIBL_BLOCKED=0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::243;
+ envelope-from=development@efficientek.com; helo=mail-oi1-x243.google.com
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -92,109 +82,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jul 2020 20:20:56 -0000
+X-List-Received-Date: Thu, 30 Jul 2020 20:38:33 -0000
 
+On Thu, 30 Jul 2020 17:14:54 +0200
+Patrick Steinhardt <ps@pks.im> wrote:
 
---y0ulUmNC+osPPQO6
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+> >        {
+> > -	size += sizeof ("luks_mount ");
+> > +	size += grub_strlen (i->modname);
+> > +	size += sizeof ("_mount");
+> >  	size += grub_strlen (i->uuid);
+> >  	size += grub_strlen (i->cipher->cipher->name);
+> > -	size += 54;
+> > +	/* mode + mode_iv + spaces + offset + sector size + ??? +
+> > '\n' + NULL */
+> > +	size += 5 + 8 + 5 + 20 + 4 + 16 + 1 + 1;
+> 
+> Is it expected that the `size` is now bigger than before? This adds up
+> to `60` now. It's fine as it is more verbose than it previously has
+> been, but a comment in the commit message explaining that the
+> different size is intentional would've helped.
 
-On Wed, Jul 29, 2020 at 04:50:22PM -0500, development@efficientek.com wrote:
-> From: Glenn Washburn <development@efficientek.com>
->=20
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  grub-core/disk/luks2.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
->=20
-> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> index 44a73d2b8..48600db68 100644
-> --- a/grub-core/disk/luks2.c
-> +++ b/grub-core/disk/luks2.c
-> @@ -277,34 +277,34 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_lu=
-ks2_digest_t *d, grub_luks2_s
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get digests");
->    for (j =3D 0; j < size; j++)
->      {
-> -      if (grub_json_getchild (&digest, &digests, i) ||
-> +      if (grub_json_getchild (&digest, &digests, j) ||
->            grub_json_getchild (&digest, &digest, 0) ||
->            luks2_parse_digest (d, &digest))
-> -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRI=
-uGRUB_SIZE, i);
-> +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRI=
-uGRUB_SIZE, j);
-> =20
->        if ((d->keyslots & (1 << idx)))
->  	break;
->      }
->    if (j =3D=3D size)
-> -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot=
- %"PRIuGRUB_SIZE);
-> +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot=
- %"PRIuGRUB_SIZE, i);
+Yes it the size is expected to be bigger, I also added a "sector size"
+field, which is at most 4 digits and a space.  I added an extra byte
+for NULL, but later realized I don't need that and that later commit is
+in patch 14.  That should account for the 6 extra bytes.  I'm still not
+sure why there's an extra 16 bytes unaccounted for, but I've left it
+in.  The requested changes will be in the forth coming patchset.
 
-These look correct to me.
-
->    /* Get segment that matches the digest. */
->    if (grub_json_getvalue (&segments, root, "segments") ||
->        grub_json_getsize (&size, &segments))
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get segments");
-> -  for (j =3D 0; j < size; j++)
-> +  for (i =3D j, j =3D 0; j < size; j++)
-
-Why do we reassign `i =3D j` here? I think it's to fix the "No segment for
-digest" message below which previously referred to the wrong digest,
-right? I think we should just stop using `i` and `j` here. If we renamed
-them `keyslot_index` and `digest_index`, respectively, and only use `i`
-as a loop variable, then the code would be much easier to read.
-
->      {
-> -      if (grub_json_getchild (&segment, &segments, i) ||
-> +      if (grub_json_getchild (&segment, &segments, j) ||
->  	  grub_json_getuint64 (&idx, &segment, NULL) ||
->  	  grub_json_getchild (&segment, &segment, 0) ||
->            luks2_parse_segment (s, &segment))
-> -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PR=
-IuGRUB_SIZE, i);
-> +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PR=
-IuGRUB_SIZE, j);
-> =20
->        if ((d->segments & (1 << idx)))
->  	break;
->      }
->    if (j =3D=3D size)
-> -    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %=
-"PRIuGRUB_SIZE);
-> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %=
-"PRIuGRUB_SIZE, i);
-> =20
->    return GRUB_ERR_NONE;
->  }
-> --=20
-> 2.25.1
->=20
-
---y0ulUmNC+osPPQO6
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl8jLBAACgkQVbJhu7ck
-PpQ6lw/8CcIxjXSrSuapgehR1zD+wv3pScNlRRWy6FYLyTX3xU+59W4JwYZ24PUl
-ZTeJYTWboKnpaT5bimKpSddVO65JVE4h0o98+6FU3MxJRItdEFaGxVTTvTfNHu0Q
-2D1JADbOrgsftT940INRCAIblAVVd/+e8D9sR8wZMgpXHboN75TP8eZRGGAd+uEp
-VlLRR2S7m0A759n9KGPgtCAdwZo6M+JJmL/ovBGv8ewNs9JFi7UT/7bSrAtuR0VI
-MUJ3i7DJDdyHYmLpYpM41lkuMQpQUgrneHIqmu7g0jy8oL+c62kSymK6zkl6GtXA
-cfSKmwyMqmgAMFfPHU9nguqsQlR69AO+KGUotZnVn9uPM/KludIffwKOwbjZAZIS
-PUyjTyhcdVb3wFGAO/0+Z6hcs5rMCsRU4El8kvz58I09gm7vEFnaqn0yMo3Mn3XF
-Zp7x/gyrsQtAZXo39MqCe982FUUwm340GdsVxbK+HaA9gTF1NHDB/w8bx7pbO7X0
-YCUGyb1OVzYM0z9vw2RQ4Flf2AJnea9t4ceMfP3K4dFE2iCubWNbxqxbmgJavtsb
-zSxpjok/Cy8NLpcMPjvTvIl0CGR6gyqiFfa5Lnaqg1Y+C2KnUpT+W6mUPEw5J4cI
-FuXz+euRVBFqJQbVv3T8Chsd/zLCoTkRQ84yBrNWb/LBQ0w9s+I=
-=cfww
------END PGP SIGNATURE-----
-
---y0ulUmNC+osPPQO6--
+> >  	if (i->essiv_hash)
+> >  	  size += grub_strlen (i->essiv_hash->name);
+> >  	size += i->keysize * 2;
 
