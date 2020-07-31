@@ -1,57 +1,56 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k1W6q-0007iY-8U
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2020 10:34:08 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54368)
+	id 1k1W6u-0007t0-GC
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2020 10:34:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54406)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1k1W6o-0007ff-EL
- for grub-devel@gnu.org; Fri, 31 Jul 2020 10:34:06 -0400
-Received: from mail-pj1-x1042.google.com ([2607:f8b0:4864:20::1042]:39055)
+ id 1k1W6s-0007oN-Mk
+ for grub-devel@gnu.org; Fri, 31 Jul 2020 10:34:10 -0400
+Received: from mail-pj1-x1042.google.com ([2607:f8b0:4864:20::1042]:52724)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1k1W6m-0007Yq-Tt
- for grub-devel@gnu.org; Fri, 31 Jul 2020 10:34:06 -0400
-Received: by mail-pj1-x1042.google.com with SMTP id f9so7972436pju.4
- for <grub-devel@gnu.org>; Fri, 31 Jul 2020 07:34:04 -0700 (PDT)
+ id 1k1W6q-0007ZC-3f
+ for grub-devel@gnu.org; Fri, 31 Jul 2020 10:34:10 -0400
+Received: by mail-pj1-x1042.google.com with SMTP id kr4so5614281pjb.2
+ for <grub-devel@gnu.org>; Fri, 31 Jul 2020 07:34:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=shiZRdYkFld6T1rqF70C/Hri6xIZmXDv2nn1hFG2B3s=;
- b=eqLMXUAtuYt4HXIpXD1j2H54CXX0a/HxyJLSK5cuSkVALW2XdIPwCit0xjJDBrSWsw
- UMgBQPGSnsC8XGasJVboyftYRRNjJmesLtpeJC01n14npZ31b8pKYv6a4sMDQP4ixFTs
- TUgFTsYMnFnOhqjIo9YI6qXGyyj2BL4SXugnOud97XP9lnF0Fe7cGfw2GAomjYAFCjdR
- bYOL8JQXuYcLKjGgikG82gNffm5X7K0Gt8L7sr3H+l1l4frThyCi+7S+tCz+BD2o33U5
- GKDeSEjEFt4nXrKlY1VgUGNF2VfeJuzIVuMSJLB01ftH0P/7/R+Ihtk3Uz+LUMmBzX03
- LBjg==
+ bh=RK10A8luQiIp/4ZrbtoXiIy46BY4rNJeNCU7YUIWzCI=;
+ b=inDtC6vHkVYx9jLn7CWPFSDcBVbWLnWTLnqXhrTn7RVk7lObbPT8pffFW1LLE+0pC3
+ SddPw1U3sfChsj+FSV/iQzhZpGdYM8F5hq6vnm45fufd+HWvH73y+Qqa6FC5Kd7AXkm1
+ FM8xEdm4nXzTrrNFbsGs0SE7i2uoWW/UiBlshKN8Urk+tvX4nZXGBeWyQNZ99Ks8iIo3
+ lgElLW9BIiVdrrGuSLOJVZenORbO45tinXZO9cKIyQe74DcZTuwuuSQ8ryBZ3hvXuDr2
+ OrpPGXnlbKuyCMhCwsHKrFEIocOt5VxoctvAWH38+ZkWzhMah0RXjly22wu/90+cTBkR
+ f74g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=shiZRdYkFld6T1rqF70C/Hri6xIZmXDv2nn1hFG2B3s=;
- b=LUsuOzsa0Nx2BugatxAsZIgyBbe1Mmm6LC1ZJgvx+ji3bORIlZ4M2hqwfDmZkxjoc7
- gBGpegRK+pLCQLZrvX2ToRMnEDQhgnQtrJlAaIr5ejJ8KD8O3dSkoCyAKW2sGmkqaOeX
- CC9CjcBOoTyU0ztXKqfri9nEOc38AGey3jkA8et+EDnDeKEXwxBf8Gruo6SeGNOiVHnk
- 6n8teCPw9HJv/J9v7il4Tuds9pJsxY7IrnTKblkjMF5fQGMxobUkWxpazCUPx6rCi/Zl
- D6reLTLwluKk2ifFkauTnWte/TxdZwojIQcecUVuH7PlzIMBLoGD96UdHEl8EkK92NGj
- 1GGQ==
-X-Gm-Message-State: AOAM532SN350dNW8shlMsODULkbZABbvgQ0TNUxEG5j7CFhqszOR94aw
- m33XIPdcQpiIMcxxkzLn8KqvcGbz3l0=
-X-Google-Smtp-Source: ABdhPJwfmaHZOOeNy7tWx7EPmrP7PneuWiqR0TQgjWHg75O6WNwqfIEdQUI1kKFjNsb2YJxOKgzARQ==
-X-Received: by 2002:a17:90a:c917:: with SMTP id
- v23mr734859pjt.38.1596206043062; 
- Fri, 31 Jul 2020 07:34:03 -0700 (PDT)
+ bh=RK10A8luQiIp/4ZrbtoXiIy46BY4rNJeNCU7YUIWzCI=;
+ b=HAaGikCILHxf6lkcflpivw35/xfTqdEbVYcs/Zps5PKZBA2/QLUnneiw19SU9t3O5u
+ hxqRwlfIJ/mISGH435wDLrelGL6qBP9q36MtBxuTeD5s1XPccmukAQncTMVI6itrKF1T
+ /Vo+haK8BlW0mqo34k//RW3ccRc6Q+hxKkI1fS3syE9/Li+By6k/1GYBrinlcjTk33PM
+ 7PPkYLAEyMwCGuHTwIJvguCN1gx0LMXCfx+pDoEaxT4OjROkP423aXDTmk8vRylxmgGO
+ a7txmwO/Y77KXHmSlw0E75T0wd/zR1EQr1DZ4QxqwK5IEzA6760m0m9LwGeiLcEEbF8B
+ tHGQ==
+X-Gm-Message-State: AOAM5306BLhttShZ83B5DVcru/kgvdYZjWKcoP3H/9MZY+C8TygbnMIQ
+ Rj+C3ho9f1y4RTKsnNmxq8Lo3lbMaVI=
+X-Google-Smtp-Source: ABdhPJwti3QnWlUAwSdI0ODaU2OPbbz8Uh6yYkGtVZE40gSP+Cf0SDQe8mqHPoSOvv+vlg2hQvlbBA==
+X-Received: by 2002:a17:902:aa93:: with SMTP id
+ d19mr3797317plr.272.1596206046514; 
+ Fri, 31 Jul 2020 07:34:06 -0700 (PDT)
 Received: from localhost.localdomain ([189.216.105.24])
- by smtp.gmail.com with ESMTPSA id x136sm9856240pfc.28.2020.07.31.07.34.00
+ by smtp.gmail.com with ESMTPSA id x136sm9856240pfc.28.2020.07.31.07.34.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 31 Jul 2020 07:34:02 -0700 (PDT)
+ Fri, 31 Jul 2020 07:34:06 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] cryptodisk: Use cipher name instead of object in error
- message.
-Date: Fri, 31 Jul 2020 09:33:19 -0500
-Message-Id: <20200731143323.1650165-2-development@efficientek.com>
+Subject: [PATCH] lexer: char const * should be const char *.
+Date: Fri, 31 Jul 2020 09:33:20 -0500
+Message-Id: <20200731143323.1650165-3-development@efficientek.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20200731143323.1650165-1-development@efficientek.com>
 References: <20200731143323.1650165-1-development@efficientek.com>
@@ -79,28 +78,40 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2020 14:34:06 -0000
+X-List-Received-Date: Fri, 31 Jul 2020 14:34:11 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/cryptodisk.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ grub-core/script/lexer.c | 2 +-
+ include/grub/script_sh.h | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 9d2f0d635..4a35c0478 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -470,8 +470,8 @@ grub_cryptodisk_setcipher (grub_cryptodisk_t crypt, const char *ciphername, cons
-       secondary_cipher = grub_crypto_cipher_open (ciph);
-       if (!secondary_cipher)
-       {
--	  ret = grub_error (GRUB_ERR_FILE_NOT_FOUND, "Secondary cipher %s isn't available",
--			    secondary_cipher);
-+	  ret = grub_error (GRUB_ERR_FILE_NOT_FOUND,
-+			    "Secondary cipher %s isn't available", ciphername);
- 	  goto err;
-       }
-       if (cipher->cipher->blocksize != GRUB_CRYPTODISK_GF_BYTES)
+diff --git a/grub-core/script/lexer.c b/grub-core/script/lexer.c
+index 27daad791..52004d059 100644
+--- a/grub-core/script/lexer.c
++++ b/grub-core/script/lexer.c
+@@ -346,7 +346,7 @@ grub_script_yylex (union YYSTYPE *value,
+ }
+ 
+ void
+-grub_script_yyerror (struct grub_parser_param *state, char const *err)
++grub_script_yyerror (struct grub_parser_param *state, const char *err)
+ {
+   if (err)
+     grub_error (GRUB_ERR_INVALID_COMMAND, "%s", err);
+diff --git a/include/grub/script_sh.h b/include/grub/script_sh.h
+index 6c48e0751..e5b4d8450 100644
+--- a/include/grub/script_sh.h
++++ b/include/grub/script_sh.h
+@@ -318,7 +318,7 @@ void *grub_script_malloc (struct grub_parser_param *state, grub_size_t size);
+ union YYSTYPE;
+ int grub_script_yylex (union YYSTYPE *, struct grub_parser_param *);
+ int grub_script_yyparse (struct grub_parser_param *);
+-void grub_script_yyerror (struct grub_parser_param *, char const *);
++void grub_script_yyerror (struct grub_parser_param *, const char *);
+ 
+ /* Commands to execute, don't use these directly.  */
+ grub_err_t grub_script_execute_cmdline (struct grub_script_cmd *cmd);
 -- 
 2.25.1
 
