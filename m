@@ -1,60 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k1NpC-0007P0-SU
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2020 01:43:22 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55810)
+	id 1k1Tju-0006E2-Pp
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2020 08:02:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44980)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <flavioalsoares@gmail.com>)
- id 1k1NpB-0007OJ-9f
- for grub-devel@gnu.org; Fri, 31 Jul 2020 01:43:21 -0400
-Received: from mail-lj1-x234.google.com ([2a00:1450:4864:20::234]:38760)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1k1Tjt-0006CK-3Z
+ for grub-devel@gnu.org; Fri, 31 Jul 2020 08:02:17 -0400
+Received: from mail-pl1-x634.google.com ([2607:f8b0:4864:20::634]:40163)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <flavioalsoares@gmail.com>)
- id 1k1Np9-0001pO-Hq
- for grub-devel@gnu.org; Fri, 31 Jul 2020 01:43:21 -0400
-Received: by mail-lj1-x234.google.com with SMTP id x9so31272677ljc.5
- for <grub-devel@gnu.org>; Thu, 30 Jul 2020 22:43:18 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to;
- bh=7LOvf6xIvjegdDJhKu79dWS8kXfWIfrIeFCe6ep8O7I=;
- b=NqZimpiLqFumhkIZgWsFo5XzKoYf+xaOKOsk1lRFwb+9bfO4MfHAOGKGDIhodADnX6
- JD9rKrU+two6IP8MU+gLpw7jXurvLs7ySiZD50AE8sxEuneVPdUVSkliNI+90E8lUSiN
- dGIkaJh5GRt9TxjLoicjo7PQefeHnMUoyxFSLdapo35m111lJIUBKxhqmxiyZiWgBQWe
- 2g0R3Gx/Aab1xn6H09lv95KJQoU8mRHBL5nKXtKlftCSHHnASNNwB+2HOhL6NUfoIEx8
- Cyxs2TNdB3YhAJnokHtkOTHYigf/cTV4FdbMhQbgCWXfJX5I+M6qg5ogZh9Cfur3MGkR
- pJ3A==
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1k1Tjn-0005QN-AO
+ for grub-devel@gnu.org; Fri, 31 Jul 2020 08:02:16 -0400
+Received: by mail-pl1-x634.google.com with SMTP id u10so7689190plr.7
+ for <grub-devel@gnu.org>; Fri, 31 Jul 2020 05:02:10 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=eNq5JAUi7HtxrsehEVEUD5pfQJ95zs0qh2AkS7pds84=;
+ b=JuDmxVtPvoORCLNnRvQqsGtsRKynItGO1jwXtbOi48eHHgpbVW/cXhssM3OewgoBp9
+ 7dZ5YPGMjTOtnFP7poBwEUPVb/fY3CZQ9h8Ha6nBGASn3k4A7V2hSCENop7H0vbjl0Jl
+ /qAqB48hG7EJ+SHXjQQajjiwTm9MhLmmzJD6t/CIZJH4CCuNQp1p0hr0DK9d4KwYKUvS
+ az7UmtB73Zb3fqsqsp2O07hMQPHRfnwrZ23qGtnorD+vjCtZ3NLhD6oQiy2DxovQci1x
+ YoLcyO6QJvDODlvbklngmYeupC6nGgn8xRpPDQxc0xtYAo95vFunUOEtUqhzHqj+2cU3
+ BkIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=7LOvf6xIvjegdDJhKu79dWS8kXfWIfrIeFCe6ep8O7I=;
- b=pEZyya7EZNEsINDRKw1XeFuVNRLmdwlzGXFt1X8b/o7sbNlJnwbUEhSVlpuf+gL+3I
- afeRxHLTlodYsbL+yIbjssuUooU/saCDt7oQeGPFe+ZbxZL4Gvth2YFygYk76xV/eYxu
- NwV6M+M+O68DAkFHCr+hGLYkUw9XECqo2+X6ntbK7DiFTJY/u0PrXdhsBHqlQMp1JwXR
- 6mLasLwt+/nzm0oSXpsB8AYJV8i9pS5Znk3ovs13AuOzUZ9TDs8frFbXE4LJAYC82p8Z
- BZGb3GgmMzIxbqX2tTdOR9pN8U39Y5TYWmu4cUF2wz2krKcAV0QlartACM3FwzYSPTGi
- oZQg==
-X-Gm-Message-State: AOAM531mM4Vow61YtOdbBE3i/iEqACftKcsefFabKD1GIB3L4h9LWLio
- 5ynbZNcqhIYDuRgQfOih2mfbFfuG1fmiQ2+Lu9qqcdouMTc=
-X-Google-Smtp-Source: ABdhPJzs/Iiw4ONeyAvU7SUTeuE98Jxxo+ACvMEKBzBE1LFNIzg2Y9a3/h8XYlhfF1gIP6CtwR/4ndrs8Dq8iFiD59s=
-X-Received: by 2002:a2e:1548:: with SMTP id 8mr964771ljv.279.1596174195423;
- Thu, 30 Jul 2020 22:43:15 -0700 (PDT)
-MIME-Version: 1.0
-From: =?UTF-8?Q?Fl=C3=A1vio_Alberto?= <flavioalsoares@gmail.com>
-Date: Fri, 31 Jul 2020 02:43:04 -0300
-Message-ID: <CAHztHmR+pc3ZyPTtxM07TRewMayKSAFuk5TxaoBGaVOud0Xzaw@mail.gmail.com>
-Subject: Newbie doubts about GRUB memory allocation
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=eNq5JAUi7HtxrsehEVEUD5pfQJ95zs0qh2AkS7pds84=;
+ b=m8UIRLh+8TGVaLBMboSAxaD+ECf957VA0IEVnrE42HJl9cHy2ie+2GI7ZDttUM2Uuq
+ AJcksU464wWlPpVUVuKYQTPpMVUrO6YhnwczvO4yfo8TqI3SzDFuEwG+RVnsW1SgHKwh
+ oIa3Ai4/Iznq2B/+wN00GegDEWEzHAB4kmGS8HjPRImnx19P8wfyzKz5mruiSTgeA8X/
+ 2E6o3weOwUzSodLRA/3fmesKuft5+aoHucID5I6qTPHnRnbypAvmWJ95uhMTyOL6sNpB
+ 0hflks/CZ6D4KKxb2FiTvabH80UH8qIzx8iB94sPZuGZDrcB0JWlHE5R9rOu12ntBB5u
+ gWQQ==
+X-Gm-Message-State: AOAM532YeD67Vvw4Y3JWN5TBeZ3ZvhqFiHIu6WIrvbzzyJPMfQHGTGcI
+ m+vW5E5BhHvoJWyxwKzsIDe5YnZmidw=
+X-Google-Smtp-Source: ABdhPJxuwiIBnq0qHPXTcUm/FiSpNWbcJT/rMFA2go7r1+62RnF+oRZI7KdmEflIvVxFDU+dPxEuUA==
+X-Received: by 2002:a17:90a:d195:: with SMTP id
+ fu21mr3742944pjb.100.1596196929173; 
+ Fri, 31 Jul 2020 05:02:09 -0700 (PDT)
+Received: from localhost.localdomain ([189.216.105.24])
+ by smtp.gmail.com with ESMTPSA id o4sm9781590pfd.25.2020.07.31.05.02.06
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 31 Jul 2020 05:02:07 -0700 (PDT)
+From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
-Content-Type: multipart/alternative; boundary="000000000000eaff5905abb6436d"
-Received-SPF: pass client-ip=2a00:1450:4864:20::234;
- envelope-from=flavioalsoares@gmail.com; helo=mail-lj1-x234.google.com
+Cc: Glenn Washburn <development@efficientek.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>, Patrick Steinhardt <ps@pks.im>
+Subject: [CRYPTO-LUKS v1 00/19] Fixes and improvements for cryptodisks+luks2
+ and a few other things.
+Date: Fri, 31 Jul 2020 07:01:41 -0500
+Message-Id: <cover.1596196383.git.development@efficientek.com>
+X-Mailer: git-send-email 2.25.1
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::634;
+ envelope-from=development@efficientek.com; helo=mail-pl1-x634.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -67,105 +78,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2020 05:43:21 -0000
+X-List-Received-Date: Fri, 31 Jul 2020 12:02:17 -0000
 
---000000000000eaff5905abb6436d
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+I've changed the name of the patch series to make it more self-explanatory, but
+still incremented the version number.  All of Patrick's suggestions have been
+added in.  I've added 2 new patches, one suggested by Patrick for rename
+cryptodisk's offset member to offset_sectors. And another to rename 'disk' to
+'source' where appropriate in luks2.c.
 
-Hello all,
-I`m a newbie in grub code (reasonably experienced as user) and excuse-me if
-this isn=C2=B4t the correct list to ask this question.
-I=C2=B4m studying the GRUB allocation code because I want to write a module=
- that
-finds the greatest (or a list of) free memory chunk on machine memory to
-write data on this/these found memory areas. During this proceeding I=C2=B4=
-m not
-allocating any memory to avoid change and corrupt GRUB memory management
-structures.
+Glenn Washburn (19):
+  configure: Add Ubuntu dejavu font path.
+  cryptodisk: Fix cipher IV mode 'plain64' always being set as 'plain'.
+  cryptodisk: Incorrect calculation of start sector for grub_disk_read
+    in grub_cryptodisk_read.
+  cryptodisk: Add more verbosity when reading/writing cryptodisks.
+  luks2: Add support for LUKS2 in (proc)/luks_script
+  luks2: Rename source disk variabled named 'disk' to 'source' as in
+    luks.c.
+  luks2: grub_cryptodisk_t->total_length is the max number of device
+    native sectors.
+  cryptodisk,luks: Allow special processing for comparing UUIDs.
+  cryptodisk: Unregister cryptomount command when removing module.
+  fs: Fix block lists not being able to address to end of disk
+    sometimes.
+  cryptodisk: Properly handle non-512 byte sized sectors.
+  cryptodisk: Rename total_length field in grub_cryptodisk_t to
+    total_sectors.
+  fs: Allow number of blocks in block list to be optional, where length
+    will be defaulted to the length of the device.
+  loopback: Add procfs entry 'loopbacks' to output configured loopback
+    devices.
+  cryptodisk,luks2: Add header line to procfs entry and crypto and
+    source device names.
+  cryptodisk: Add a couple comments noting the usage of a couple fields
+    in grub_cryptodisk_t as is done for grub_disk_t.
+  luks2: Ensure that bit fields of grub_luks2_digest_t in
+    luks2_parse_digest are initialized before returning.
+  luks2: Fix use of incorrect index and some error messages.
+  cryptodisk: Rename offset in grub_cryptodisk_t to offset_sectors to
+    improve readability.
 
-To do this I'm write a module using grub_machine_mmap_iterate() function to
-send to my callback the memory region and looking at the start of this
-region for a existence of a  grub_mm_region_t structure and iterating in
-first pointer structure field to find these free memory until find the next
-that points to first element.
+ configure.ac                |   2 +-
+ grub-core/disk/cryptodisk.c | 115 +++++++++++++++++++++++-------------
+ grub-core/disk/geli.c       |   4 +-
+ grub-core/disk/loopback.c   |  56 ++++++++++++++++++
+ grub-core/disk/luks.c       |  29 +++------
+ grub-core/disk/luks2.c      |  78 +++++++++++++-----------
+ grub-core/kern/fs.c         |  10 +++-
+ include/grub/cryptodisk.h   |  12 +++-
+ include/grub/misc.h         |  21 +++++++
+ 9 files changed, 224 insertions(+), 103 deletions(-)
 
-My doubts are if the "first" pointer field points to a list of free areas
-or used areas, and if this area is free space can I write on these spaces
-respecting the sizes without destroying any GRUB data ?
+-- 
+2.25.1
 
-For example, doing a manual analysis using gdb + X86 guest QEMU with 768MB
-of RAM I noticed that in 0x100010 there's an area with  0x2fbaceb bytes,
-can I write on this space ?
-If I follow the next pointer of  grub_mm_header_t I'll find the others
-machine free memory area ?
-
-(gdb) p/x *(grub_mm_region_t)0x100000
-$14 =3D {first =3D 0x2fcbcf90, next =3D 0x0, pre_size =3D 0x0, size =3D 0x2=
-fedfff0}
-(gdb) p/x *(grub_mm_header_t)0x2fcbcf90
-$15 =3D {next =3D 0x2fcb4ed0, size =3D 0x4, magic =3D 0x2d3c2808, padding =
-=3D {0x0,
-0x0, 0x0, 0x0}}
-(gdb) p/x *(grub_mm_header_t)0x2fcb4ed0
-$16 =3D {next =3D 0x100010, size =3D 0x801, magic =3D 0x2d3c2808, padding =
-=3D {0x0,
-0x0, 0x0, 0x0}}
-(gdb) p/x *(grub_mm_header_t)0x100010
-$17 =3D {next =3D 0x2ffda8d0, size =3D 0x2fbaceb, magic =3D 0x2d3c2808, pad=
-ding =3D
-{0xf3, 0xa4, 0xbe, 0x25}}
-(gdb) p/x *(grub_mm_header_t)0x2ffda8d0
-$18 =3D {next =3D 0x2ffda750, size =3D 0x1b, magic =3D 0x2d3c2808, padding =
-=3D {0x0,
-0x0, 0x0, 0x0}}
-(gdb)
-
-Thanks in advance
-Flavio Soares
-
---000000000000eaff5905abb6436d
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-<div dir=3D"ltr"><div>Hello all,</div><div>I`m a newbie in grub code (reaso=
-nably experienced as user) and excuse-me if this isn=C2=B4t the correct lis=
-t to ask this=C2=A0question.=C2=A0</div><div>I=C2=B4m studying=C2=A0the GRU=
-B allocation code because I want to write a module that finds the greatest =
-(or a list of) free memory chunk on machine memory to write data on this/th=
-ese found memory areas. During this proceeding I=C2=B4m not allocating any =
-memory to avoid change and corrupt GRUB memory management structures.</div>=
-<div><br></div><div>To do this I&#39;m write a module using grub_machine_mm=
-ap_iterate() function to send to my callback the memory region and looking =
-at the start of this region for a=C2=A0existence=C2=A0of a=C2=A0
-
-grub_mm_region_t structure and iterating in first pointer structure field t=
-o find these free memory until find the next that points to first element.<=
-/div><div><br></div><div>My doubts are if the &quot;first&quot; pointer fie=
-ld points to a list of free areas or used areas, and if this area is free s=
-pace=C2=A0can I write on these spaces respecting the sizes without destroyi=
-ng any GRUB data ?=C2=A0</div><div><br></div><div>For example, doing a manu=
-al analysis=20
-
-using gdb + X86 guest QEMU with 768MB of RAM I noticed that in 0x100010 the=
-re&#39;s an area with=C2=A0
-
-0x2fbaceb bytes, can I write on this space ?=C2=A0</div><div>If I follow th=
-e next pointer of=C2=A0
-
-grub_mm_header_t I&#39;ll find the others machine free memory area ?</div><=
-div><br></div><div>(gdb) p/x *(grub_mm_region_t)0x100000<br>$14 =3D {first =
-=3D 0x2fcbcf90, next =3D 0x0, pre_size =3D 0x0, size =3D 0x2fedfff0}<br>(gd=
-b) p/x *(grub_mm_header_t)0x2fcbcf90<br>$15 =3D {next =3D 0x2fcb4ed0, size =
-=3D 0x4, magic =3D 0x2d3c2808, padding =3D {0x0, 0x0, 0x0, 0x0}}<br>(gdb) p=
-/x *(grub_mm_header_t)0x2fcb4ed0<br>$16 =3D {next =3D 0x100010, size =3D 0x=
-801, magic =3D 0x2d3c2808, padding =3D {0x0, 0x0, 0x0, 0x0}}<br>(gdb) p/x *=
-(grub_mm_header_t)0x100010<br>$17 =3D {next =3D 0x2ffda8d0, size =3D 0x2fba=
-ceb, magic =3D 0x2d3c2808, padding =3D {0xf3, 0xa4, 0xbe, 0x25}}<br>(gdb) p=
-/x *(grub_mm_header_t)0x2ffda8d0<br>$18 =3D {next =3D 0x2ffda750, size =3D =
-0x1b, magic =3D 0x2d3c2808, padding =3D {0x0, 0x0, 0x0, 0x0}}<br>(gdb)=C2=
-=A0<br></div><div><br></div><div>Thanks in advance</div><div>Flavio Soares<=
-/div></div>
-
---000000000000eaff5905abb6436d--
 
