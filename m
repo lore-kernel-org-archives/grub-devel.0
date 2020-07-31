@@ -1,75 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k1Gf4-0006Bf-Ua
-	for mharc-grub-devel@gnu.org; Thu, 30 Jul 2020 18:04:27 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37422)
+	id 1k1NpC-0007P0-SU
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2020 01:43:22 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55810)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1k1Gf0-0006BO-Dg
- for grub-devel@gnu.org; Thu, 30 Jul 2020 18:04:23 -0400
-Received: from mail-pj1-x1041.google.com ([2607:f8b0:4864:20::1041]:39442)
+ (Exim 4.90_1) (envelope-from <flavioalsoares@gmail.com>)
+ id 1k1NpB-0007OJ-9f
+ for grub-devel@gnu.org; Fri, 31 Jul 2020 01:43:21 -0400
+Received: from mail-lj1-x234.google.com ([2a00:1450:4864:20::234]:38760)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1k1Gey-0000CM-Bw
- for grub-devel@gnu.org; Thu, 30 Jul 2020 18:04:22 -0400
-Received: by mail-pj1-x1041.google.com with SMTP id f9so5844754pju.4
- for <grub-devel@gnu.org>; Thu, 30 Jul 2020 15:04:19 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=r2Zew1tOK/UrNM6pZaaLgieC9OWxr8eVk5Zpldz3sUg=;
- b=wr7yxyv8kliUsV8GgPjj9I4JjBrXqRMBZlz6S6f0suXApU8ImeyadhqddcLmfIucbT
- BmDvoG/Biw/xvyY6d/IHUOkH/WDHpXw836aMCebJoKcT4M5ULRxTFujgN3OLJPhEbuaX
- 9RRKjqekPsJ+OIi9YZwcwDgOcnLtnyLpTQQSw6pcEXoZc/EHlDKgQ+8C6SqmEpyWHycP
- UE//dUoFtY7GgHGoev1kurzPn2daoCUiKS0EBWk64Bei577PVYgUv0uK7rast+oJWeW7
- kjN8YWIRdMS9AEi4Rt0VDRdht/Io7DWAib3JM84G09BSGNScwriPUtzKYTfGUjYP713N
- d3VQ==
+ (Exim 4.90_1) (envelope-from <flavioalsoares@gmail.com>)
+ id 1k1Np9-0001pO-Hq
+ for grub-devel@gnu.org; Fri, 31 Jul 2020 01:43:21 -0400
+Received: by mail-lj1-x234.google.com with SMTP id x9so31272677ljc.5
+ for <grub-devel@gnu.org>; Thu, 30 Jul 2020 22:43:18 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:from:date:message-id:subject:to;
+ bh=7LOvf6xIvjegdDJhKu79dWS8kXfWIfrIeFCe6ep8O7I=;
+ b=NqZimpiLqFumhkIZgWsFo5XzKoYf+xaOKOsk1lRFwb+9bfO4MfHAOGKGDIhodADnX6
+ JD9rKrU+two6IP8MU+gLpw7jXurvLs7ySiZD50AE8sxEuneVPdUVSkliNI+90E8lUSiN
+ dGIkaJh5GRt9TxjLoicjo7PQefeHnMUoyxFSLdapo35m111lJIUBKxhqmxiyZiWgBQWe
+ 2g0R3Gx/Aab1xn6H09lv95KJQoU8mRHBL5nKXtKlftCSHHnASNNwB+2HOhL6NUfoIEx8
+ Cyxs2TNdB3YhAJnokHtkOTHYigf/cTV4FdbMhQbgCWXfJX5I+M6qg5ogZh9Cfur3MGkR
+ pJ3A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=r2Zew1tOK/UrNM6pZaaLgieC9OWxr8eVk5Zpldz3sUg=;
- b=S7E45laETGLzrDMMT0R7DnyPD8FGKYJsmL874ZQf7srcax5jfyAuihCGGhaikFR+YD
- 57VCGPWGaBn3688+9oOAHWeJUa2TGSTJIDZagOVpt/XBGOmMGkwaE7bBye3IwWYwWsbU
- 9j4supZOEl/BVHN9seHUcpEHFHv5t31WVN9kmx0b0ODkG0OTLbahNhS5Tj99cg5hzfZe
- znORcW5O5tiYAmNwffiMAh8sFWpOsOmkpD+VSC0274jr3rXnMoYDTYxmL2tbpQB7x3se
- ucPH1qnsSI7JDgPD59X+xUl2o/Np8P8iAECpKsuR/yc9uTx8MwWpFuGT4xhV+DvlCzRE
- 271A==
-X-Gm-Message-State: AOAM533eisV4csD9rM2NHbtRb3teSPvmhqmzNtXF9mZhggEJ5WtVYScY
- XXKGkK/o/a6UNqYT8gjvwUW1cA==
-X-Google-Smtp-Source: ABdhPJy2Jw1hyxIXJxorzkrLPX75l8rjcGYjNSIqi7fC46NiZUgS4TkN2YY1GK+kABcylqofpzM1mQ==
-X-Received: by 2002:a17:90a:3044:: with SMTP id
- q4mr1022298pjl.81.1596146658280; 
- Thu, 30 Jul 2020 15:04:18 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([189.216.105.24])
- by smtp.gmail.com with ESMTPSA id y23sm7248685pfb.66.2020.07.30.15.04.15
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 30 Jul 2020 15:04:18 -0700 (PDT)
-Date: Thu, 30 Jul 2020 17:04:06 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 17/17] luks2: Fix use of incorrect index and some error
- messages.
-Message-ID: <20200730170406.16edd572@crass-HP-ZBook-15-G2>
-In-Reply-To: <20200730202241.GA1169@xps.pks.im>
-References: <cover.1596056714.git.development@efficientek.com>
- <ec23ef4b5fd6c17e0ead60cf2496cc5cdeb1b3a2.1596056714.git.development@efficientek.com>
- <20200730202241.GA1169@xps.pks.im>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+ h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+ bh=7LOvf6xIvjegdDJhKu79dWS8kXfWIfrIeFCe6ep8O7I=;
+ b=pEZyya7EZNEsINDRKw1XeFuVNRLmdwlzGXFt1X8b/o7sbNlJnwbUEhSVlpuf+gL+3I
+ afeRxHLTlodYsbL+yIbjssuUooU/saCDt7oQeGPFe+ZbxZL4Gvth2YFygYk76xV/eYxu
+ NwV6M+M+O68DAkFHCr+hGLYkUw9XECqo2+X6ntbK7DiFTJY/u0PrXdhsBHqlQMp1JwXR
+ 6mLasLwt+/nzm0oSXpsB8AYJV8i9pS5Znk3ovs13AuOzUZ9TDs8frFbXE4LJAYC82p8Z
+ BZGb3GgmMzIxbqX2tTdOR9pN8U39Y5TYWmu4cUF2wz2krKcAV0QlartACM3FwzYSPTGi
+ oZQg==
+X-Gm-Message-State: AOAM531mM4Vow61YtOdbBE3i/iEqACftKcsefFabKD1GIB3L4h9LWLio
+ 5ynbZNcqhIYDuRgQfOih2mfbFfuG1fmiQ2+Lu9qqcdouMTc=
+X-Google-Smtp-Source: ABdhPJzs/Iiw4ONeyAvU7SUTeuE98Jxxo+ACvMEKBzBE1LFNIzg2Y9a3/h8XYlhfF1gIP6CtwR/4ndrs8Dq8iFiD59s=
+X-Received: by 2002:a2e:1548:: with SMTP id 8mr964771ljv.279.1596174195423;
+ Thu, 30 Jul 2020 22:43:15 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::1041;
- envelope-from=development@efficientek.com; helo=mail-pj1-x1041.google.com
+From: =?UTF-8?Q?Fl=C3=A1vio_Alberto?= <flavioalsoares@gmail.com>
+Date: Fri, 31 Jul 2020 02:43:04 -0300
+Message-ID: <CAHztHmR+pc3ZyPTtxM07TRewMayKSAFuk5TxaoBGaVOud0Xzaw@mail.gmail.com>
+Subject: Newbie doubts about GRUB memory allocation
+To: grub-devel@gnu.org
+Content-Type: multipart/alternative; boundary="000000000000eaff5905abb6436d"
+Received-SPF: pass client-ip=2a00:1450:4864:20::234;
+ envelope-from=flavioalsoares@gmail.com; helo=mail-lj1-x234.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -83,88 +67,105 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 30 Jul 2020 22:04:24 -0000
+X-List-Received-Date: Fri, 31 Jul 2020 05:43:21 -0000
 
-On Thu, 30 Jul 2020 22:22:41 +0200
-Patrick Steinhardt <ps@pks.im> wrote:
+--000000000000eaff5905abb6436d
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-> On Wed, Jul 29, 2020 at 04:50:22PM -0500, development@efficientek.com
-> wrote:
-> > From: Glenn Washburn <development@efficientek.com>
-> > 
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/disk/luks2.c | 14 +++++++-------
-> >  1 file changed, 7 insertions(+), 7 deletions(-)
-> > 
-> > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > index 44a73d2b8..48600db68 100644
-> > --- a/grub-core/disk/luks2.c
-> > +++ b/grub-core/disk/luks2.c
-> > @@ -277,34 +277,34 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
-> > grub_luks2_digest_t *d, grub_luks2_s return grub_error
-> > (GRUB_ERR_BAD_ARGUMENT, "Could not get digests"); for (j = 0; j <
-> > size; j++) {
-> > -      if (grub_json_getchild (&digest, &digests, i) ||
-> > +      if (grub_json_getchild (&digest, &digests, j) ||
-> >            grub_json_getchild (&digest, &digest, 0) ||
-> >            luks2_parse_digest (d, &digest))
-> > -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
-> > digest %"PRIuGRUB_SIZE, i);
-> > +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
-> > digest %"PRIuGRUB_SIZE, j); 
-> >        if ((d->keyslots & (1 << idx)))
-> >  	break;
-> >      }
-> >    if (j == size)
-> > -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
-> > keyslot %"PRIuGRUB_SIZE);
-> > +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
-> > keyslot %"PRIuGRUB_SIZE, i);
-> 
-> These look correct to me.
+Hello all,
+I`m a newbie in grub code (reasonably experienced as user) and excuse-me if
+this isn=C2=B4t the correct list to ask this question.
+I=C2=B4m studying the GRUB allocation code because I want to write a module=
+ that
+finds the greatest (or a list of) free memory chunk on machine memory to
+write data on this/these found memory areas. During this proceeding I=C2=B4=
+m not
+allocating any memory to avoid change and corrupt GRUB memory management
+structures.
 
-Are you saying that the original code or my changes look correct here?
+To do this I'm write a module using grub_machine_mmap_iterate() function to
+send to my callback the memory region and looking at the start of this
+region for a existence of a  grub_mm_region_t structure and iterating in
+first pointer structure field to find these free memory until find the next
+that points to first element.
 
-> >    /* Get segment that matches the digest. */
-> >    if (grub_json_getvalue (&segments, root, "segments") ||
-> >        grub_json_getsize (&size, &segments))
-> >      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get
-> > segments");
-> > -  for (j = 0; j < size; j++)
-> > +  for (i = j, j = 0; j < size; j++)
-> 
-> Why do we reassign `i = j` here? I think it's to fix the "No segment
-> for digest" message below which previously referred to the wrong
-> digest, right? I think we should just stop using `i` and `j` here. If
-> we renamed them `keyslot_index` and `digest_index`, respectively, and
-> only use `i` as a loop variable, then the code would be much easier
-> to read.
+My doubts are if the "first" pointer field points to a list of free areas
+or used areas, and if this area is free space can I write on these spaces
+respecting the sizes without destroying any GRUB data ?
 
-Yep, I was just trying to make minimal changes. I'll update the patch
-set with these suggestions.
+For example, doing a manual analysis using gdb + X86 guest QEMU with 768MB
+of RAM I noticed that in 0x100010 there's an area with  0x2fbaceb bytes,
+can I write on this space ?
+If I follow the next pointer of  grub_mm_header_t I'll find the others
+machine free memory area ?
 
-> >      {
-> > -      if (grub_json_getchild (&segment, &segments, i) ||
-> > +      if (grub_json_getchild (&segment, &segments, j) ||
-> >  	  grub_json_getuint64 (&idx, &segment, NULL) ||
-> >  	  grub_json_getchild (&segment, &segment, 0) ||
-> >            luks2_parse_segment (s, &segment))
-> > -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
-> > segment %"PRIuGRUB_SIZE, i);
-> > +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
-> > segment %"PRIuGRUB_SIZE, j); 
-> >        if ((d->segments & (1 << idx)))
-> >  	break;
-> >      }
-> >    if (j == size)
-> > -    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
-> > digest %"PRIuGRUB_SIZE);
-> > +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
-> > digest %"PRIuGRUB_SIZE, i); 
-> >    return GRUB_ERR_NONE;
-> >  }
-> > -- 
-> > 2.25.1
-> > 
+(gdb) p/x *(grub_mm_region_t)0x100000
+$14 =3D {first =3D 0x2fcbcf90, next =3D 0x0, pre_size =3D 0x0, size =3D 0x2=
+fedfff0}
+(gdb) p/x *(grub_mm_header_t)0x2fcbcf90
+$15 =3D {next =3D 0x2fcb4ed0, size =3D 0x4, magic =3D 0x2d3c2808, padding =
+=3D {0x0,
+0x0, 0x0, 0x0}}
+(gdb) p/x *(grub_mm_header_t)0x2fcb4ed0
+$16 =3D {next =3D 0x100010, size =3D 0x801, magic =3D 0x2d3c2808, padding =
+=3D {0x0,
+0x0, 0x0, 0x0}}
+(gdb) p/x *(grub_mm_header_t)0x100010
+$17 =3D {next =3D 0x2ffda8d0, size =3D 0x2fbaceb, magic =3D 0x2d3c2808, pad=
+ding =3D
+{0xf3, 0xa4, 0xbe, 0x25}}
+(gdb) p/x *(grub_mm_header_t)0x2ffda8d0
+$18 =3D {next =3D 0x2ffda750, size =3D 0x1b, magic =3D 0x2d3c2808, padding =
+=3D {0x0,
+0x0, 0x0, 0x0}}
+(gdb)
+
+Thanks in advance
+Flavio Soares
+
+--000000000000eaff5905abb6436d
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div>Hello all,</div><div>I`m a newbie in grub code (reaso=
+nably experienced as user) and excuse-me if this isn=C2=B4t the correct lis=
+t to ask this=C2=A0question.=C2=A0</div><div>I=C2=B4m studying=C2=A0the GRU=
+B allocation code because I want to write a module that finds the greatest =
+(or a list of) free memory chunk on machine memory to write data on this/th=
+ese found memory areas. During this proceeding I=C2=B4m not allocating any =
+memory to avoid change and corrupt GRUB memory management structures.</div>=
+<div><br></div><div>To do this I&#39;m write a module using grub_machine_mm=
+ap_iterate() function to send to my callback the memory region and looking =
+at the start of this region for a=C2=A0existence=C2=A0of a=C2=A0
+
+grub_mm_region_t structure and iterating in first pointer structure field t=
+o find these free memory until find the next that points to first element.<=
+/div><div><br></div><div>My doubts are if the &quot;first&quot; pointer fie=
+ld points to a list of free areas or used areas, and if this area is free s=
+pace=C2=A0can I write on these spaces respecting the sizes without destroyi=
+ng any GRUB data ?=C2=A0</div><div><br></div><div>For example, doing a manu=
+al analysis=20
+
+using gdb + X86 guest QEMU with 768MB of RAM I noticed that in 0x100010 the=
+re&#39;s an area with=C2=A0
+
+0x2fbaceb bytes, can I write on this space ?=C2=A0</div><div>If I follow th=
+e next pointer of=C2=A0
+
+grub_mm_header_t I&#39;ll find the others machine free memory area ?</div><=
+div><br></div><div>(gdb) p/x *(grub_mm_region_t)0x100000<br>$14 =3D {first =
+=3D 0x2fcbcf90, next =3D 0x0, pre_size =3D 0x0, size =3D 0x2fedfff0}<br>(gd=
+b) p/x *(grub_mm_header_t)0x2fcbcf90<br>$15 =3D {next =3D 0x2fcb4ed0, size =
+=3D 0x4, magic =3D 0x2d3c2808, padding =3D {0x0, 0x0, 0x0, 0x0}}<br>(gdb) p=
+/x *(grub_mm_header_t)0x2fcb4ed0<br>$16 =3D {next =3D 0x100010, size =3D 0x=
+801, magic =3D 0x2d3c2808, padding =3D {0x0, 0x0, 0x0, 0x0}}<br>(gdb) p/x *=
+(grub_mm_header_t)0x100010<br>$17 =3D {next =3D 0x2ffda8d0, size =3D 0x2fba=
+ceb, magic =3D 0x2d3c2808, padding =3D {0xf3, 0xa4, 0xbe, 0x25}}<br>(gdb) p=
+/x *(grub_mm_header_t)0x2ffda8d0<br>$18 =3D {next =3D 0x2ffda750, size =3D =
+0x1b, magic =3D 0x2d3c2808, padding =3D {0x0, 0x0, 0x0, 0x0}}<br>(gdb)=C2=
+=A0<br></div><div><br></div><div>Thanks in advance</div><div>Flavio Soares<=
+/div></div>
+
+--000000000000eaff5905abb6436d--
 
