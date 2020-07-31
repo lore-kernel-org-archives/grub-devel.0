@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k1X6K-0000FO-Vt
-	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2020 11:37:40 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45428)
+	id 1k1XRM-0007zN-Ov
+	for mharc-grub-devel@gnu.org; Fri, 31 Jul 2020 11:59:25 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53402)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1X6K-0000FA-1T
- for grub-devel@gnu.org; Fri, 31 Jul 2020 11:37:40 -0400
-Received: from wout4-smtp.messagingengine.com ([64.147.123.20]:56571)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1XRL-0007zC-1i
+ for grub-devel@gnu.org; Fri, 31 Jul 2020 11:59:23 -0400
+Received: from wout4-smtp.messagingengine.com ([64.147.123.20]:43875)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1X6I-0000n2-Am
- for grub-devel@gnu.org; Fri, 31 Jul 2020 11:37:39 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k1XRI-0004LB-RK
+ for grub-devel@gnu.org; Fri, 31 Jul 2020 11:59:22 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id D5629F74;
- Fri, 31 Jul 2020 11:37:36 -0400 (EDT)
+ by mailout.west.internal (Postfix) with ESMTP id 5340CF67;
+ Fri, 31 Jul 2020 11:59:18 -0400 (EDT)
 Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Fri, 31 Jul 2020 11:37:37 -0400
+ by compute3.internal (MEProxy); Fri, 31 Jul 2020 11:59:18 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=8Idb5DuPmFfKX1rsSA91Ri3id2N
- tuWxkfUT7tj23sAI=; b=HfI6MDryiGN9SjnOqnabu1YG9n6Suak8oQE5u8esqq0
- 5nz8M0NTlOgkykSyxL1fV97+C4UNBYzba7JXQ/52NBeWGb3+6Fj25kh5WcaEH33o
- SPhBVwABWQDUMdtaIeScYTrXr0A3hShfliidE225Z2w9PyagXffdQadvfGDajh9H
- Mu2v2IHr2FGW2cNI+RkEaj1UgUW3cA8qM9egNa3hSIwmtIIZ/dm47lQwzyoW0lCZ
- CWwnol5N55Ta/kIKDSFiZZhvimranKTPS8zgQpQYP+gshlNa323L5uCoYV53jtjU
- Eg9pKorEpvWuMGTllusr+6wzLJUqb0BMBumj2qkJ1Ig==
+ :content-type:in-reply-to; s=fm1; bh=rLs2qkyHP+LN9GNxtfmD7wOiaeR
+ mFoy0jQpv1WIvujA=; b=O9EiouwmcbPV6ybz912p7TkFpE9eG/Ena68TnxsJY2O
+ sYiHZKX49lt+lX+ryYdvLaC7a+NdUEoGQ1mnFsC9Wz62atbfGBIVWEWrHTDMEyWU
+ 4Z8rNv3z8B5kGOyticKhF+8fnBdPBix0UVdAEsJYdroVLxhWzmtHWAojwAoT5/Dy
+ ek0QmFrL4JtnPS+cUIbX3G+hxNDEel8w0C5XL1gVuZWG2yBqJws40026tFGoRs0f
+ vXpP/y8gjYgTNWZ6C4/Y/iAfeV9MCQ6VT7PvJz2cIUnQ1kdWN6WVdlcBskSRQyhB
+ ryoltErNh3N/wRtQQ5bk7T0UqwCIE7ovHYMnBPXQC1A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=8Idb5D
- uPmFfKX1rsSA91Ri3id2NtuWxkfUT7tj23sAI=; b=kNlCsjzHEiBT1O/PCL0tPL
- ivF3YNTIEz5uqMXkpMqdSaB1CbaT/iZnfP3gIMbYBPg6VRKeHAk+bo2rYLTrX6rL
- lcmaOAsHDRNeqawG10MBuOvaKOCztkUbrkF4wNxU6j1Yrl5eYoGxavKMxCJc5O8F
- tTuQfve6r6CyvstWVHhu9AHkMJjl0Ota1TGqe19ksUop25PXmP1nb2U3RBk/2rPg
- CtplwGCKUu2WIp2cOiI4H/9jrcQBFrbQc9YoLpnGsZ8oI+Ev7kTF47tG0d3/cn/g
- 0u4eCbcN84wHGW/l8FP9tZCJ/wR1DjpnXcUcHUnn682hVDY46fZammdb6l4qtnww
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=rLs2qk
+ yHP+LN9GNxtfmD7wOiaeRmFoy0jQpv1WIvujA=; b=ouXg0fcedBkl2wmPYUKUfY
+ tdYE07x/GG9f7rldxDAvX4TYBKdZ9CV63C/NrKJXryczZrjmnZlv128xIl9AURwj
+ O3OjcO8KsTpB0RO9XrWXKl/J1xihHO3vcEkilCpw3/ioH57wD4Wt2sG7UUHIexp2
+ Q5ZBJGNeRUDNOAWq81b7aM0Wy+VHJkoJzOgdIEbUGidJ9vl1OiC0tBOSsrLHM8x+
+ 8g7hUwlEIn9oNVwZ/IRMSSeIXLMBSvzgCwc+UspnNnYIKo5rZf+FbIbwRbM4embv
+ OiDv7vj1YOYljDgLRkLO0dTYIzgqp7GwMaE2D0I7mOTYJ04n+vcM3Fcuk+c59PIQ
  ==
-X-ME-Sender: <xms:wDokX0Q2EjFc94rbuq4poBxSSGn6duRgXrf4t5dav0j80j-_QpKFPg>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrieekgdelvdcutefuodetggdotefrodftvf
+X-ME-Sender: <xms:1T8kX6GFXq8o-FrYgPV1MsTHtERtgb6vRaUPnGXyHqL0L7UhTY2Fag>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrieekgdeliecutefuodetggdotefrodftvf
  curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
  uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
  fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
@@ -43,31 +43,30 @@ X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrieekgdelvdcutefuodetggdote
  epheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfhnecu
  kfhppeejjedrudekfedrgedurddtnecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrg
  hmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:wDokXxxPKIhjIhwI5tTg00eRRTcsjp3ku6SqLJiDX0OAjdxmaElWsw>
- <xmx:wDokXx0vbV3w6RgFJo_q6bNd0Y8L3jW73yIhJ17ZcS8dVF_DAMXIVA>
- <xmx:wDokX4CJcLkWgRVvFnavl32zuMHa_ck-Woi02NoRGATJ7eyi8i0rIw>
- <xmx:wDokX3fJJNnueqSKYBK38MPyvmW3ze0RrrzOZnIYX8g2XYmNDqvKUg>
+X-ME-Proxy: <xmx:1T8kX7Wnr62TEk43RFRmI-Ehv-seoaYZj4AqrA4jtca15Ri-9QrsEw>
+ <xmx:1T8kX0Jes0ztIhGKJpkU6EozB71ROAM6Cok-9bAuNtklwQH4e1-11g>
+ <xmx:1T8kX0HayTSfFv9IGr02BhiGhlMyaBQ4LSZbm8QWfPR6gSS1xRRYww>
+ <xmx:1T8kXzA8u5Ts_SrdBQUk_LMRY4HqxJLiIYhXD087EhoVHXsJEvb-Ng>
 Received: from vm-mail.pks.im (x4db72900.dyn.telefonica.de [77.183.41.0])
- by mail.messagingengine.com (Postfix) with ESMTPA id A3A883060840;
- Fri, 31 Jul 2020 11:37:35 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 9670530600B7;
+ Fri, 31 Jul 2020 11:59:16 -0400 (EDT)
 Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 770be77e
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id d06c926a
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Fri, 31 Jul 2020 15:37:34 +0000 (UTC)
-Date: Fri, 31 Jul 2020 17:37:46 +0200
+ Fri, 31 Jul 2020 15:59:15 +0000 (UTC)
+Date: Fri, 31 Jul 2020 17:59:26 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [CRYPTO-LUKS v1 15/19] cryptodisk,luks2: Add header line to
- procfs entry and crypto and source device names.
-Message-ID: <20200731153746.GB11731@tanuki.pks.im>
+Subject: Re: [CRYPTO-LUKS v1 00/19] Fixes and improvements for
+ cryptodisks+luks2 and a few other things.
+Message-ID: <20200731155926.GC11731@tanuki.pks.im>
 References: <cover.1596196383.git.development@efficientek.com>
- <71fcd8e9e2d3b7b3ab3093d9a512a6045a058b30.1596196383.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="qcHopEYAB45HaUaB"
+ protocol="application/pgp-signature"; boundary="i7F3eY7HS/tUJxUd"
 Content-Disposition: inline
-In-Reply-To: <71fcd8e9e2d3b7b3ab3093d9a512a6045a058b30.1596196383.git.development@efficientek.com>
+In-Reply-To: <cover.1596196383.git.development@efficientek.com>
 Received-SPF: pass client-ip=64.147.123.20; envelope-from=ps@pks.im;
  helo=wout4-smtp.messagingengine.com
 X-detected-operating-system: by eggs.gnu.org: First seen = 2020/07/31 11:34:12
@@ -92,71 +91,92 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 31 Jul 2020 15:37:40 -0000
+X-List-Received-Date: Fri, 31 Jul 2020 15:59:23 -0000
 
 
---qcHopEYAB45HaUaB
+--i7F3eY7HS/tUJxUd
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Jul 31, 2020 at 07:01:56AM -0500, Glenn Washburn wrote:
-> A header line is added to luks_script for easier comprehension of fields =
-by
-> user. And the crypto disk name and source device names are added.
->=20
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  grub-core/disk/cryptodisk.c | 28 ++++++++++++++++++++++------
->  1 file changed, 22 insertions(+), 6 deletions(-)
->=20
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index 9399849b6..2c6e73b39 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -1206,35 +1206,48 @@ hex (grub_uint8_t val)
->  }
-> =20
->  /* Open a file named NAME and initialize FILE.  */
-> +#define STR(s) #s
-> +#define MAX_ID_PRINT 10000
->  static char *
->  luks_script_get (grub_size_t *sz)
->  {
->    grub_cryptodisk_t i;
->    grub_size_t size =3D 0;
->    char *ptr, *ret;
-> +  const char header[] =3D N_("<type> <devname> <source disk> <uuid> <sec=
-tor "
-> +			   "offset> <sector size> <cipher> <key> <options>\n");
-> +  static char errmsg[] =3D N_("Can not list more than " STR(MAX_ID_PRINT)
-> +			    " crypto devices.\n");
+On Fri, Jul 31, 2020 at 07:01:41AM -0500, Glenn Washburn wrote:
+> I've changed the name of the patch series to make it more self-explanatory, but
+> still incremented the version number.  All of Patrick's suggestions have been
+> added in.  I've added 2 new patches, one suggested by Patrick for rename
+> cryptodisk's offset member to offset_sectors. And another to rename 'disk' to
+> 'source' where appropriate in luks2.c.
 
-Not sure, but this seems like a backwards-incompatible change to me,
-right? In case anybody has been looping over this list, he'll not know
-to skip the first line.
+Thanks for adressing my feedback! I'm not authoritative in this project
+in any way, but I guess you'll have an easier time to get things merged
+if you split this up into multiple patch series as there's unrelated
+things you're doing here. E.g. something like the following might work
+and make the review load a bit more manageable.
+
+Font fix.
+
+>   configure: Add Ubuntu dejavu font path.
+
+Profcs changes:
+
+>   loopback: Add procfs entry 'loopbacks' to output configured loopback
+>     devices.
+>   cryptodisk,luks2: Add header line to procfs entry and crypto and
+>     source device names.
+
+Cryptodisk related changes independent of LUKS:
+
+>   cryptodisk: Fix cipher IV mode 'plain64' always being set as 'plain'.
+>   cryptodisk: Incorrect calculation of start sector for grub_disk_read
+>     in grub_cryptodisk_read.
+>   cryptodisk: Add more verbosity when reading/writing cryptodisks.
+>   cryptodisk: Rename offset in grub_cryptodisk_t to offset_sectors to
+>     improve readability.
+>   cryptodisk: Add a couple comments noting the usage of a couple fields
+>     in grub_cryptodisk_t as is done for grub_disk_t.
+>   cryptodisk: Unregister cryptomount command when removing module.
+>   cryptodisk: Properly handle non-512 byte sized sectors.
+>   cryptodisk: Rename total_length field in grub_cryptodisk_t to
+>     total_sectors.
+
+LUKS-specfic changes:
+
+>   luks2: Rename source disk variabled named 'disk' to 'source' as in
+>     luks.c.
+>   luks2: Fix use of incorrect index and some error messages.
+>   luks2: Ensure that bit fields of grub_luks2_digest_t in
+>     luks2_parse_digest are initialized before returning.
+>   luks2: Add support for LUKS2 in (proc)/luks_script
+>   luks2: grub_cryptodisk_t->total_length is the max number of device
+>     native sectors.
+>   cryptodisk,luks: Allow special processing for comparing UUIDs.
+
+fs-specific changes:
+
+>   fs: Fix block lists not being able to address to end of disk
+>     sometimes.
+>   fs: Allow number of blocks in block list to be optional, where length
+>     will be defaulted to the length of the device.
 
 Patrick
 
---qcHopEYAB45HaUaB
+--i7F3eY7HS/tUJxUd
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl8kOskACgkQVbJhu7ck
-PpRQvQ/9GktMJwObey9BvO2h33B1a8Ai2bGnnefCac5VfENSD+3NPcdZ8HatzV0l
-X8frVA8+MVKv6WSJLkvZpfBKrO8ObzCM37YZyGXQ/CUbpNDFBYOymy0esyT/88jk
-G4bt8YJus9vCop3mWE4LtvEQGxNuSa15K9w7oYXLU5flI/mmo8MTHeQ98gGA37aO
-2AdVBK9LmBCrbnwe5LJprjcsBUiww8WD7DYXaAah1OWvPlD8/pMTJ06F15iRef1C
-A6RNEMzoaEAQ2lyGKut2KIrdYsv792E4Eju9c445/SO4heEJ+0vgoKSycOy0Py25
-M3HxqY39aHhue67PzkAkSVPbtY38RrCLDpST+YC2qxqFoFVLSu55ft2ANC0aaBYi
-kDU3hQ5aDrpOWrdzH186GFYSSXiOS5Ez5ywNK/H4s6yASW+rf3fS+jvcg6VFut89
-C2iLKuhUgbN8mF4/y4NgbkoLrBR7fE+ENSk94Trudmw0TrgU2j2Wif8o0P8yS93G
-I8yWYZLexaQJ0tYopIYV9NrnEwKwIA7L1UjGIC/ODmeFp//khKd1uPTO61lG8st1
-+QLNQ1wkTd/hbguO9wmRJNSgs8akgcJjh3/m/9TvkrfuTmYCOaCDkquXvHPr4fT/
-jcbauoHQf7dGUvZgdAOEVnOXTITr30F/JNhbiOiuZDuoSs6zF0w=
-=c2N1
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl8kP90ACgkQVbJhu7ck
+PpTy9w//Y7c2eOCBHg0ID6dgMoFqzkf+7ssv98/zUnTKUsFIC6QCA91ryj/v5G3Y
+t9wpOBjzA+bU6o87Ed3bjBogwCq59A+HN2RYFiE8KlRsIbvig/pLvNwKwGgKz8KH
+4upYUgjaFAQkf0H8mt/Xot798srY2NmM96kI+zHx3lEb5JgxwD4QB5v3r0WSZY3a
+P0v/gsEDY2JlkaaNfTYJooxKSHlk+8RW4zRSKhK0AvM9862VHujz9w3lpbmTXFgU
+pbRIqnqtN2bCz7HFMrWchzxfzX+5ywo+FwCPd9Xkd4Fk8H/P2lxYuG4jhrL0pVUH
+np2q3ckIaLCLqkZCNXx4eaAzgk21mO6UZjOwW4kYkysxRngNewkc5Q8ePdaw24fZ
+L3DGpFgseZvc0efK0D68EYK9QvaOLVya4gONsOdYv0fFdZgjMZVg0LUZZS7d5pD9
+u3Jj+4XiuX8s9EzBOvnzfMhtrFFCX66tQ71uD+s10rp+uIncIfr0/A6os8BcCPL1
+8JyyvJF6FBmLkzNBG/EBanqK8091sJ7Z+rjTuBYnGIOOyQFMLlflhpCSDCOnAoQ1
+3BNUWiSO4adhb0z07ciEXhqJCuJKN3X6Py+egIWpqASliM25LXAEGagQu0x3BGd5
+cPicL8OaxDkfaEUu5CksU1nvCuv2xfYeqrR6RBANPrdPsQKLTIE=
+=eSd0
 -----END PGP SIGNATURE-----
 
---qcHopEYAB45HaUaB--
+--i7F3eY7HS/tUJxUd--
 
