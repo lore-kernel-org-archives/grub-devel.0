@@ -1,66 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k6DjZ-0004L9-EA
-	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2020 09:57:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41672)
+	id 1k6Eaw-0007A6-E6
+	for mharc-grub-devel@gnu.org; Thu, 13 Aug 2020 10:52:42 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57578)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jam_roma@yahoo.com>)
- id 1k6DjW-0004JT-Qm
- for grub-devel@gnu.org; Thu, 13 Aug 2020 09:57:30 -0400
-Received: from sonic303-51.consmr.mail.gq1.yahoo.com ([98.137.64.233]:45929)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <jam_roma@yahoo.com>)
- id 1k6DjT-0006eC-7Z
- for grub-devel@gnu.org; Thu, 13 Aug 2020 09:57:30 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1597327044; bh=QzzLJtKZu8u29SzgtXJRxTAMFNesTL0EMQ2CaeIcuXw=;
- h=Date:From:Reply-To:To:Subject:References:From:Subject;
- b=Qck/MBK1zXtTSQ3Xo0/JnKkOw6igi5d2kPgXoG5mkBezmlcVprXf33jEGNP1ZYwBtjg+FArgc0vcNxPgDC+9NvhRfYqqK5bAoPQMZqubrrlpxI+eAb6FTduFa2upXedqnUoyBH9+QsoRqbbvy7EfmpfmEzReY3RhYiq+YN+mOU/mb+9c0OnkkO0NV74HqFlzdEKp734lUcTghxwIrPwQphb00EWUgKbevMxtPGxjJS/VXFoByjv4sX3PgN/Soe6+aIT5JHZaJvDnQeFl69bf7LtvX31avvcJYmtqLM1oNgfB9lksP9yrkIlgE/Dk6xGOpOQ3sD58VeqXicoc/RhZoA==
-X-YMail-OSG: 18Oju2kVM1kBJU1oJgfO62mQ7Z174mhbB8tgcINGJuS0uyNOUujh3bSZi8hiwTl
- 4d37moTbbdP9VYDt4cSCKVEhzXMk4E1LBA2ortR3Qx2hbA015elW7uSDEe2_CHOyKnCjShkKSJOx
- Bu1a9JcVvsga3fAVif7QhunAUUGQ_aBXZvTcLn81K6.OO1as0uGDGWHinJq_Dpm_jdFADBTTLKUG
- stMng6_YlNcTdHXst6FqEvnC_N6fQMegenxHue4sb554z7mdmYMUDOei4o0OD0RgY08DoocCBEyV
- IPKDev8Wytz4eakLCqj9pehgG4Bt.IofJvTZK73Ia9B6T1tWUwSrDP9ZIITdTDxmlcYqHegpObFF
- P02JsKfGQHFpaMyw_3pq6hZL6qWjMlK95myUZMJ0pw1g0drEefXMlaRK1s0qj90Zxd_fuD.kVLZb
- 9sGum6VbjLerviO2tOIO2ovH0dZcMl3GE6cS17ESXzdF7w0hmD8YadCFB2KQR8Ng3BSXsRWU9lH4
- abeLp9GaOH9AwpywNAtE4z5n9DPXyo9VXIpeFj6ZVQOYUTFHWSDYcnex3P83e_3ZgsoT9KEMEE6b
- 1DUoQwmlSWLeTo6hvMPoJEMpT_JIZFXQUdrmsGnKntjI8r0baoGdFdA506CyeRqEb9hLV1Ps4isz
- 2URg2nuaeVAnI6YIsDBg1h4TVryTeBp5hn30O.rPJBHVm8KOymqgLCd_57T4t1rD1zd5ZkmFwRCo
- RbXr51.6RoiAqIPiESaPElGMrdMl_Mje19yOFr_vzdKaybDUmB7.0rC8uW88fuAKkphvttSMEwQU
- 9RMS.ahJ9lPdOgvzNQu2lXfTpMbSuD9UCqp5N7d.38hM4GJspiS6_jfEWKA.vFLf.Q8Dz8ds9OUb
- ByJEzQiPnma4ytZICG6.knKaS_crEqbDiGzgfgcZ6jvSa0vIeFlPHscs6iT.HTo1qelYxOC1rc3b
- exaqUpxwyqJPIPh_mUblHpMLQoi9UN5ACIVzc5fI_iEgH3RpQqN75Ps79xZde6PRmPsmth4B0kAJ
- l1UIjtpB4u1Xp1N2ZefDoqFr.EZwolJnuzJl9Et.uIlMnUw8BBOHS_V89970RauN2CQglvIkYTaC
- CWui0SJdmQ7xvbuIoVwJJV5zyCAGACR09syaWM0ihzpMgjw8DEy37AU1cOG6wDu1Iolbc7v7CVHl
- BVClH_8k2ah6HOW94v.gDzPhY7lV6hmrRXszs.hLuiXz9SY2XVbuvL5q83Y7iL9QP3UNOfLGWE8q
- mlee_j_SsgI6.z4O3SBEQSnp7_F2yxJyXLbR7J1fYvZyz9CNraC7ZP5PAwpK9_I4dvoSOgjYsQi9
- ONoRrUQg1WqSbmu0bQTdCFSFf9VIMMJYe1LqlFUQpZepdMhAam8qw5U_gmujk8QmYaizrhSqwNYC
- h.0wZwQ3hgQP8540icOyrp0B0.mErvhk_AK6g6_sXbFc-
-Received: from sonic.gate.mail.ne1.yahoo.com by
- sonic303.consmr.mail.gq1.yahoo.com with HTTP; Thu, 13 Aug 2020 13:57:24 +0000
-Date: Thu, 13 Aug 2020 13:55:22 +0000 (UTC)
-From: Roma Jam <jam_roma@yahoo.com>
-Reply-To: jam_roma@yahoo.com
+ (Exim 4.90_1) (envelope-from <jan@nitrokey.com>) id 1k6Eau-00079z-Rv
+ for grub-devel@gnu.org; Thu, 13 Aug 2020 10:52:41 -0400
+Received: from mailout.dotplex.com ([185.231.124.8]:41425)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <jan@nitrokey.com>) id 1k6Eas-0005ab-AE
+ for grub-devel@gnu.org; Thu, 13 Aug 2020 10:52:40 -0400
+Received: from remote.ip.hidden (remote.ip.hidden [127.0.0.1])
+ (Authenticated sender: jan@suhr.org)
+ by mailout.dotplex.com (Postfix) with ESMTPA id 960611FD16
+ for <grub-devel@gnu.org>; Thu, 13 Aug 2020 16:52:31 +0200 (CEST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nitrokey.com;
+ s=dotplex-mailout-200425; t=1597330351;
+ bh=Trb/aITNsMoMQ1Np6rwkhfTtrbcQcmDOfPNEPFH7308=;
+ h=From:Subject:To:Date:From;
+ b=m5nHm4Niep4l/lvtgS0mnYW0foTwlaOpph+2qAh94IaODu1IFq6uPTVfy5RmyF01T
+ GO1H2sKaZNvna3uMAElO/6qTcVBR+JE7lBidcuFpTBu1eX24QsMgymUtfBjcMEbexp
+ oXnkR9Z5CwzOY1x82Y6en0vCJRIGnLi6cDrM+24NyPcAWpz5x8pryReFNvNVCFiayi
+ id5yw+boNGgt3JxILX9aO/QGcHl2JSpB/THVozhUOQVVn4TTLLaQz0zcBhNtsQY7cK
+ 5yCcbOK6JT6M6xtbHvv2hpWrA7lTYcv844dJ1U5CeRbsIT3ccgBPEk7PjIJv5aJ3L3
+ Go0taDaO8MJhw==
+From: Jan Suhr | Nitrokey <jan@nitrokey.com>
+Subject: announcing XHCI support (USB 3.0)
+Autocrypt: addr=jan@nitrokey.com; prefer-encrypt=mutual; keydata=
+ mFIEXU2VahMIKoZIzj0DAQcCAwS+USrAcmO5AyEq+BZr0jBeTFuKGRAGz7tiPzI36AP61265
+ FhINOzgEKteLbshI+4da/R+I5lYPucvPU+kAgSJ1tBtKYW4gU3VociA8amFuQG5pdHJva2V5
+ LmNvbT6IkAQTEwgAOBYhBC0Yn2YZAZyk5Y+qPLackTgbO4PHBQJdTZVqAhsDBQsJCAcCBhUK
+ CQgLAgQWAgMBAh4BAheAAAoJELackTgbO4PH6f8A/jztnokCzl2VoHp+N4VM690es+rQpbNb
+ ZFlQIzSN0iuFAQC/a7eFbNIrBD/x1nv3LemRV5uFXdo00SPLn2VBH1InXrhWBF1NlWoSCCqG
+ SM49AwEHAgMEP4Xoe6QjRiTxV/+TEuzeajuJVDEIwvzZPxuiypRkyaF9oDOd76cenaiJrmO3
+ cwrKhq4K1q+vNP4P071HXomICwMBCAeIeAQYEwgAIBYhBC0Yn2YZAZyk5Y+qPLackTgbO4PH
+ BQJdTZVqAhsMAAoJELackTgbO4PHaBsBAI3p+9fzemqREimh2qO7cdEdM2eTMw6RonMOwoBC
+ bm9/AP9rqEVBM7pfuPx8rae+JMi6n9SKUhIqUuohRWbkp+Pl0g==
 To: grub-devel@gnu.org
-Message-ID: <685823670.1163715.1597326922721@mail.yahoo.com>
-Subject: grub2 + xhci
+Message-ID: <bf600c79-7e57-5a57-4e54-8b37751fb81e@nitrokey.com>
+Date: Thu, 13 Aug 2020 16:52:31 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.10.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
 Content-Transfer-Encoding: 7bit
-References: <685823670.1163715.1597326922721.ref@mail.yahoo.com>
-X-Mailer: WebService/1.1.16455 YMailNodin Mozilla/5.0 (Windows NT 6.3; Win64;
- x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/84.0.4147.105
- Safari/537.36
-Received-SPF: pass client-ip=98.137.64.233; envelope-from=jam_roma@yahoo.com;
- helo=sonic303-51.consmr.mail.gq1.yahoo.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/13 09:57:24
-X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
-X-Spam_score_int: -1
-X-Spam_score: -0.2
-X-Spam_bar: /
-X-Spam_report: (-0.2 / 5.0 requ) BAYES_20=-0.001, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=185.231.124.8; envelope-from=jan@nitrokey.com;
+ helo=mailout.dotplex.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/13 10:52:32
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic]
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ URIBL_BLOCKED=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -73,21 +67,19 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 13 Aug 2020 13:57:31 -0000
+X-List-Received-Date: Thu, 13 Aug 2020 14:52:41 -0000
 
-Dear Grub-devel Subscribers,
+Hi!
+We just published our development of XHCI (USB 3.0) support for GRUB
+[1]. It was tested with Supermicro X11SSH-TF. Currently it's a fork of
+GRUB and we would like to get it merged into mainline GRUB. Any
+interest, feedback?
 
-Hi everyone. 
-Does anybody work on grub2 xhci implementation at the moment?
+This fork was developed for us by 9elements. Many thanks to their
+skilled developers!
 
-To speak briefly, we have an idea to use native drivers but we ran into the problem that native drivers does not work properly on hosts with xhci.
+Best regards,
+Jan
 
-I wonder is there any chance to connect with someone who are developing or have developed xhci driver for now?
-Or maybe to get the repositiory url?
-Any information would be usefull.
-
-Anyway, any sugestions are welcome and please feel free to reply me via this emal.
-
-Sincerely,
-Roman.
+[1] https://github.com/Nitrokey/grub
 
