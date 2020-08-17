@@ -1,84 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k7fsF-0006UP-L4
-	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2020 10:12:31 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33890)
+	id 1k7g0O-0002ZI-Ip
+	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2020 10:20:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36230)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1k7fsE-0006U6-7x
- for grub-devel@gnu.org; Mon, 17 Aug 2020 10:12:30 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:41266)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1k7fsC-0002oi-Ea
- for grub-devel@gnu.org; Mon, 17 Aug 2020 10:12:29 -0400
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
- by userp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 07HEBPJU038055;
- Mon, 17 Aug 2020 14:12:19 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : mime-version : content-type :
- in-reply-to; s=corp-2020-01-29;
- bh=gjv6De9VzPlAujSQY97RzdaXcFx1nqefZWjcpcOQyc4=;
- b=NxCN07bCcd53f/HQ9fXoaq4zXyyToCavJUonIto+r6KylJoj1mudRPwRNpnbHH0rHNoT
- 27iwjpGQdHDsaDbdCZpZPgOvn1aHcDJmksXzVS2aDqYlghr+ggguWxIJgOEbRmoxN6SM
- w3Yaki7F/YupnwUIU/zw9lw4qeTKkZy8Q5KWhBowDU2kqP9wvkeVOnKnqypVscgA+sEM
- NAVwKPgipPqqzj3avmUnLPfoJFvaGbhhMPs1TdY7DLAgV2uV6FjPFFJQuqMZtwVnalIt
- ettCEM6BzPYNl3MbA1enrViMq0f4ZsPawz5GlMWBNKSQgW5svdYkFNkKF8K/vTeOEhnQ gw== 
-Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by userp2130.oracle.com with ESMTP id 32x74qy4bm-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
- Mon, 17 Aug 2020 14:12:19 +0000
-Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 07HE86f6119073;
- Mon, 17 Aug 2020 14:12:18 GMT
-Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
- by aserp3030.oracle.com with ESMTP id 32xs9krnmj-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 17 Aug 2020 14:12:18 +0000
-Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
- by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 07HECHAH012419;
- Mon, 17 Aug 2020 14:12:17 GMT
-Received: from tomti.i.net-space.pl (/10.175.210.10)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Mon, 17 Aug 2020 07:12:17 -0700
-Date: Mon, 17 Aug 2020 16:12:13 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Cao jin <caoj.fnst@cn.fujitsu.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] i386/relocator_common.S: drop empty #ifdef
-Message-ID: <20200817141213.fwogj6tkt2d57tnx@tomti.i.net-space.pl>
-References: <20200812092814.18450-1-caoj.fnst@cn.fujitsu.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1k7g0N-0002ZB-DE
+ for grub-devel@gnu.org; Mon, 17 Aug 2020 10:20:55 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:37316)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1k7g0L-00040J-Va
+ for grub-devel@gnu.org; Mon, 17 Aug 2020 10:20:55 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46086 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S1962675AbgHQOUt (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 17 Aug 2020 16:20:49 +0200
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Mon, 17 Aug 2020 16:20:46 +0200
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Ave Milia via Grub-devel <grub-devel@gnu.org>
+Cc: Ave Milia <avemilia@protonmail.com>
+Subject: Re: [PATCH] Fix typo
+Message-ID: <20200817142046.ljf3oxoqfc7kstqb@tomti.i.net-space.pl>
+References: <Gh9YCBRBHY6Lqb-pk_Ktnni2dclrLRqoAYqGtjwXi93F0E8vd380CBZHu0C81DN59WYn4kChKtXleG3uzMa90qXCtR1RIreA88qjmmhWN0k=@protonmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200812092814.18450-1-caoj.fnst@cn.fujitsu.com>
+In-Reply-To: <Gh9YCBRBHY6Lqb-pk_Ktnni2dclrLRqoAYqGtjwXi93F0E8vd380CBZHu0C81DN59WYn4kChKtXleG3uzMa90qXCtR1RIreA88qjmmhWN0k=@protonmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9715
- signatures=668679
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
- adultscore=0 spamscore=0
- mlxscore=0 mlxlogscore=999 suspectscore=0 malwarescore=0 bulkscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
- definitions=main-2008170108
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9715
- signatures=668679
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 impostorscore=0
- mlxlogscore=999
- priorityscore=1501 phishscore=0 spamscore=0 mlxscore=0 adultscore=0
- suspectscore=0 lowpriorityscore=0 bulkscore=0 malwarescore=0 clxscore=1011
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
- definitions=main-2008170109
-Received-SPF: pass client-ip=156.151.31.86;
- envelope-from=daniel.kiper@oracle.com; helo=userp2130.oracle.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/17 10:12:25
-X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
-X-Spam_score_int: -63
-X-Spam_score: -6.4
-X-Spam_bar: ------
-X-Spam_report: (-6.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-1, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/17 10:20:50
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -91,12 +50,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Aug 2020 14:12:30 -0000
+X-List-Received-Date: Mon, 17 Aug 2020 14:20:55 -0000
 
-On Wed, Aug 12, 2020 at 05:28:14PM +0800, Cao jin wrote:
-> Signed-off-by: Cao jin <caoj.fnst@cn.fujitsu.com>
+On Mon, Aug 03, 2020 at 09:22:49PM +0000, Ave Milia via Grub-devel wrote:
+> ---
+>  grub-core/video/bochs.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/grub-core/video/bochs.c b/grub-core/video/bochs.c
+> index 3bcfa53a9..7a249eb21 100644
+> --- a/grub-core/video/bochs.c
+> +++ b/grub-core/video/bochs.c
+> @@ -274,7 +274,7 @@ grub_video_bochs_setup (unsigned int width, unsigned int height,
+>  		       " supported by bochs video");
+>
+>    if (depth == 4)
+> -    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "4-bpp isn't cupported");
+> +    return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET, "4-bpp isn't supported");
+>
+>    bytes_per_pixel = (depth + 7) / 8;
+>    if (depth == 4)
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+May I add "Signed-off-by: Ave Milia <avemilia@protonmail.com>" to this patch?
+
+If yes then: Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
