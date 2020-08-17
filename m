@@ -1,73 +1,84 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k7c3V-00083O-QH
-	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2020 06:07:53 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35160)
+	id 1k7fsF-0006UP-L4
+	for mharc-grub-devel@gnu.org; Mon, 17 Aug 2020 10:12:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33890)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1k7c3T-0007zH-Hf
- for grub-devel@gnu.org; Mon, 17 Aug 2020 06:07:51 -0400
-Received: from mail-qv1-xf41.google.com ([2607:f8b0:4864:20::f41]:36310)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1k7c3R-0006Ba-9u
- for grub-devel@gnu.org; Mon, 17 Aug 2020 06:07:51 -0400
-Received: by mail-qv1-xf41.google.com with SMTP id v1so5631307qvn.3
- for <grub-devel@gnu.org>; Mon, 17 Aug 2020 03:07:48 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=DPjSgYPoTgJgHKmOpSB++cIn5jpC9KPxiMGQYMevyyo=;
- b=glRmMtHW+E6IMpuC/az9XvDdpq5kfnsrN+NKkg/Gh+FAp9cNVOkImSTeMoQqB1mVOh
- qu7YW8VT675HyYtLke1D3UaVadoZJqe6i2Ao4UhdAZ6yXVYE8I3MpBbTCcIKFu/qpmY2
- IJuEIA/sRUIdThohnA03fdIktIwb7UkmmELpNCgr88ZCiFb/DZVRaKq5guZ6FBhbTH6s
- z+sr0dTo1lO9epReUkkutC4EgXQIxDuxQX2Hg31mvVSY81AwNPHy8449a2AGUZJtMYec
- 8TA2LnSh8iys1wJV93KgAfZoi3dDZuCyPb84/4093mMlMAvvxN3QVXptHB4GItCwM7sH
- FlSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=DPjSgYPoTgJgHKmOpSB++cIn5jpC9KPxiMGQYMevyyo=;
- b=EQ3HfjGZ4iTM2yjbG7CW5kwiW9VBx4JRGYFyOsiAWGArB9vc1nw91ckNK4tQqkeHek
- rYtZL6jA2CTuanWmB+7a+qa5z1BfH7VnPEa88lTZokGsCCh2Ux0IEIJAongJ9HmuQkg2
- PwrQOvHNcfUC6W8QD5zHuOh/KOOcc5YnutgWeHu5dqB6FMtlSXuSRs4zZQm5OkshxVdS
- D+IHbTRQUKAnIHphmQdwpcJfcbPb7rqEqf8/vrdRlLTR1etdy2WIuyvhiaNtal8rdSsG
- afxWpZ6tucLY9qnOZbtl5o4kVLnKAYj30jQUXRs8cNptz158UTIejJuP2dVWFUkFiEP0
- jxKQ==
-X-Gm-Message-State: AOAM533ryePZhEfGptVZiVG/xCm8VrQIN/6VygPFuYEpsotJa6fGv30i
- oyY1fYALNN+2EtQQds8IbSanfDYRvrGV4A==
-X-Google-Smtp-Source: ABdhPJwV3P2DZ3WRmCiWS89eZPsPIYLY4NrfgUDbsnQ9GNMO33ly2dW7vG4WIgumT8RmadCaSFBhqQ==
-X-Received: by 2002:ad4:560f:: with SMTP id
- ca15mr13955037qvb.144.1597658867840; 
- Mon, 17 Aug 2020 03:07:47 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([136.49.44.103])
- by smtp.gmail.com with ESMTPSA id f4sm18703798qtp.38.2020.08.17.03.07.47
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 17 Aug 2020 03:07:47 -0700 (PDT)
-Date: Mon, 17 Aug 2020 05:07:45 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org
-Subject: Re: [CRYPTOMOUNT-TEST 0/7] Add LUKS1/2 tests for cryptomount
-Message-ID: <20200817050745.1ad67fc7@crass-HP-ZBook-15-G2>
-In-Reply-To: <20200817000518.4006518-1-development@efficientek.com>
-References: <20200817000518.4006518-1-development@efficientek.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1k7fsE-0006U6-7x
+ for grub-devel@gnu.org; Mon, 17 Aug 2020 10:12:30 -0400
+Received: from userp2130.oracle.com ([156.151.31.86]:41266)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1k7fsC-0002oi-Ea
+ for grub-devel@gnu.org; Mon, 17 Aug 2020 10:12:29 -0400
+Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
+ by userp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 07HEBPJU038055;
+ Mon, 17 Aug 2020 14:12:19 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : mime-version : content-type :
+ in-reply-to; s=corp-2020-01-29;
+ bh=gjv6De9VzPlAujSQY97RzdaXcFx1nqefZWjcpcOQyc4=;
+ b=NxCN07bCcd53f/HQ9fXoaq4zXyyToCavJUonIto+r6KylJoj1mudRPwRNpnbHH0rHNoT
+ 27iwjpGQdHDsaDbdCZpZPgOvn1aHcDJmksXzVS2aDqYlghr+ggguWxIJgOEbRmoxN6SM
+ w3Yaki7F/YupnwUIU/zw9lw4qeTKkZy8Q5KWhBowDU2kqP9wvkeVOnKnqypVscgA+sEM
+ NAVwKPgipPqqzj3avmUnLPfoJFvaGbhhMPs1TdY7DLAgV2uV6FjPFFJQuqMZtwVnalIt
+ ettCEM6BzPYNl3MbA1enrViMq0f4ZsPawz5GlMWBNKSQgW5svdYkFNkKF8K/vTeOEhnQ gw== 
+Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
+ by userp2130.oracle.com with ESMTP id 32x74qy4bm-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+ Mon, 17 Aug 2020 14:12:19 +0000
+Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
+ by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 07HE86f6119073;
+ Mon, 17 Aug 2020 14:12:18 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+ by aserp3030.oracle.com with ESMTP id 32xs9krnmj-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Mon, 17 Aug 2020 14:12:18 +0000
+Received: from abhmp0008.oracle.com (abhmp0008.oracle.com [141.146.116.14])
+ by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 07HECHAH012419;
+ Mon, 17 Aug 2020 14:12:17 GMT
+Received: from tomti.i.net-space.pl (/10.175.210.10)
+ by default (Oracle Beehive Gateway v4.0)
+ with ESMTP ; Mon, 17 Aug 2020 07:12:17 -0700
+Date: Mon, 17 Aug 2020 16:12:13 +0200
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: Cao jin <caoj.fnst@cn.fujitsu.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] i386/relocator_common.S: drop empty #ifdef
+Message-ID: <20200817141213.fwogj6tkt2d57tnx@tomti.i.net-space.pl>
+References: <20200812092814.18450-1-caoj.fnst@cn.fujitsu.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f41;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf41.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, URIBL_BLOCKED=0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20200812092814.18450-1-caoj.fnst@cn.fujitsu.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9715
+ signatures=668679
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ adultscore=0 spamscore=0
+ mlxscore=0 mlxlogscore=999 suspectscore=0 malwarescore=0 bulkscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
+ definitions=main-2008170108
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9715
+ signatures=668679
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 impostorscore=0
+ mlxlogscore=999
+ priorityscore=1501 phishscore=0 spamscore=0 mlxscore=0 adultscore=0
+ suspectscore=0 lowpriorityscore=0 bulkscore=0 malwarescore=0 clxscore=1011
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
+ definitions=main-2008170109
+Received-SPF: pass client-ip=156.151.31.86;
+ envelope-from=daniel.kiper@oracle.com; helo=userp2130.oracle.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/17 10:12:25
+X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
+X-Spam_score_int: -63
+X-Spam_score: -6.4
+X-Spam_bar: ------
+X-Spam_report: (-6.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-1, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -80,74 +91,12 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 17 Aug 2020 10:07:51 -0000
+X-List-Received-Date: Mon, 17 Aug 2020 14:12:30 -0000
 
-Ugh, I accidentally send this patch series unthreaded.  Also, the v2
-patches for patches 6 and 7 supersede the original ones. There is a bug
-fix for grub-shell-luks-tester when using --debug and a the changes in
-grub_cmd_cryptomount are essentially functionally equivalent to the
-original (mostly to mirror the LUKS1 tests).  In the future, is it
-better to send out the full patchset again, even if most of the patches
-are unchanged?  What's the best practice here?
+On Wed, Aug 12, 2020 at 05:28:14PM +0800, Cao jin wrote:
+> Signed-off-by: Cao jin <caoj.fnst@cn.fujitsu.com>
 
-On Sun, 16 Aug 2020 19:05:11 -0500
-Glenn Washburn <development@efficientek.com> wrote:
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-> Grub maintainers,
-> 
-> Here is a patch set that adds functional testing for cryptomount with
-> LUKS1/2 volumes.  Also added is a required patch to add a new -p
-> option to cryptomount for specifying passwords on the command line and
-> importantly by-passing user input from the terminal.  Currently, I
-> rely heavily on the keyfile code added in the v5 patchset by Denis
-> Carikli. It appears as though this code has been accepted for
-> inclusion into master, but has not yet made it there.
-> 
-> As I see it, it makes some sense to have testing code go in before
-> code that it would be testing so that it might catch any issues with
-> that code.  However, because it leverages the keyfile code, it
-> wouldn't be testing that much anyway, though it would for the
-> detached header code. And from a git history perspective, it seems
-> best to have testing come first.
-> 
-> However, my concern is that that is not an option due to the timing of
-> things.  Also, its easier for me to not have to rework history to
-> include my cryptodisk testing patchset and then update the v5
-> patchset. So my question, mainly for those who would ultimately
-> decide on the inclusion of my patchset, is what is the route I should
-> take to most easily get my testing patchset accepted?  Should I base
-> my patchset on current master (e7b8856f8be) (which would entail
-> updating the Carikli's patchset) or base it on Carikli's patchset?
-> 
-> As can be see from the current tests, LUKS1 detached header support
-> from the v5 patchset is expected to fail.  I have a patch for that,
-> which I mentioned in a reply to the offending patch of the v5
-> patchset.  Also, I plan on breaking up my CRYPTO-LUKS patchset into
-> several smaller patchsets and change the current expected failure
-> cases to expecting success as necessary, and basing those future
-> patchsets on this one.
-> 
-> Guidance would be much appreciated,
-> Glenn
-> 
-> Glenn Washburn (7):
->   cryptodisk: Improve cryptomount short help string.
->   cryptodisk: Allow cryptomount password to be specified as argument.
->   grub-shell: Allow specifying non-default trim line contents.
->   grub-shell: Trim line should always be matched from the beginning of
->     the line.
->   grub-shell: Only show grub-mkrescue output if it returns an error.
->   tests: Add grub-shell-luks-tester to facilitate functional LUKS1/2
->     testing.
->   test: Add cryptomount test.
-> 
->  Makefile.util.def                    |  12 +
->  grub-core/disk/cryptodisk.c          |  29 ++-
->  tests/grub_cmd_cryptomount.in        | 156 +++++++++++++
->  tests/util/grub-shell-luks-tester.in | 319
-> +++++++++++++++++++++++++++ tests/util/grub-shell.in             |
-> 33 ++- 5 files changed, 530 insertions(+), 19 deletions(-)
->  create mode 100644 tests/grub_cmd_cryptomount.in
->  create mode 100644 tests/util/grub-shell-luks-tester.in
-> 
+Daniel
 
