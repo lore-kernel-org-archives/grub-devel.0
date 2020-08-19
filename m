@@ -1,90 +1,89 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k8OOH-0008KF-C9
+	id 1k8OOH-0008KI-I2
 	for mharc-grub-devel@gnu.org; Wed, 19 Aug 2020 09:44:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59704)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33034)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <NaveenChaudhary2010@hotmail.com>)
- id 1k8LGK-0002bn-Bw; Wed, 19 Aug 2020 06:24:08 -0400
-Received: from mail-bn8nam12olkn2077.outbound.protection.outlook.com
- ([40.92.21.77]:42080 helo=NAM12-BN8-obe.outbound.protection.outlook.com)
+ (Exim 4.90_1) (envelope-from <naveenchaudhary2010@hotmail.com>)
+ id 1k8LMe-0005RG-Rk; Wed, 19 Aug 2020 06:30:40 -0400
+Received: from mail-bn8nam11olkn2081.outbound.protection.outlook.com
+ ([40.92.20.81]:52649 helo=NAM11-BN8-obe.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <NaveenChaudhary2010@hotmail.com>)
- id 1k8LGG-0008VS-Kl; Wed, 19 Aug 2020 06:24:07 -0400
+ (Exim 4.90_1) (envelope-from <naveenchaudhary2010@hotmail.com>)
+ id 1k8LMa-0001B0-G9; Wed, 19 Aug 2020 06:30:40 -0400
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=lWRlGXzi5VV33EDZW5dfVFWQAuO2lxhL5AJ/97kUykomXyDOw9FuHXvkGIGkNUB8XhnRnKFOvz3EBXug5fL3taH9hd/9/I5G6VBIiL/eBEXrpgqBv6ItUF8a3ExaI/+CfvcNDY22rfjCIeFv1F0lN8xVpuoQarI50FFz6Yjm7crnePbAWlPCas+7qSrGcq8Df7liVz8jOqEYlxgPFmCFH0nzYC7zOCoQTZ73dqbilOCAuT+FbgzwwFFMaQfdL8Ly1Ol4NpjGVOvI88cGBs/2yyzt9BLKFJskrFOwqC0nD5sdRt4xe69s7AguFzkSPG6Cx2jM6HXmap4cDXu7hdvN3A==
+ b=nywhDSOYFqE6fmnE2piKRu76xL6pH5d37E/qSOMNMMJuh0o0b0W5QN1UKGWKpSVxXmCEUj3lNSTh5ydtExUHcLVFfwBIEcw5KTGQQJsELiGbR94PHCk4joOUZ1QXaRtOBRmG5iNwhc0QiLMfyB3zG88isvjA9s3+UMjCWYm0lcmwUjlcJyOb+EQuvbCPNc5Ij3YpcDte2I93Rett1KjriawCWDhOt1rM9c1cqWt/gxGJck3N9JvNIuMKYLdrQMRrk7SXO1mWsQPxOrgsSQJ7Zy3XgP4SU0B20+509nccqtjg4HX+6K5JvtNtyBuh2s8bC6so4ZNp3V43OlpaD1gF+Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=D9GcRVgIkyHr9IRzvkSrqIpdEOlYiDMRSK8uzvhXFvE=;
- b=doHj8OAUhSMX0MfgWybuIALWAnx/LZpByvV7RrcnAvO2ISvfxCZ4ypMX4ktoI75GVDKdq8TzA8mPHl8RwmjQCwGNW1epk9vWMyKTT2qCyPylxwRnMg0R9BsRq//W885k2cnJdWVd3WEQYhWR9eRhJfbpKuYHDsr5CEW7skAlVe2H9IQ+mkA2iBy4lhukPy/DE2mJfNX0objDJMVai/wXo7E3L8na4cRaRylEm85WinzBSsiuxpYnn8DGN0VBxgiZGrLqiTkIK8M46eE2IUOWnCvdzXDAacHtOniR1IaKGMZpLVmHnXpR03KpQeaV6FV/yukwD+Uu+AFKu5nNy5yPEQ==
+ bh=TAoYUcx0S76oD0AU98aAgFU+jGFR2T6UkoxGSpKixig=;
+ b=oO/YYYMUTkS71gp2o8+T9tlyDUm/i87J1iyV0AG6jZHFB2S0bkDMhPRyHcguna2tUNrEEsErjYeYzu05aPJv88dsAjJF61Aem6wTk/w4+lVnY9p3ItjRAFtIj2fYpG6xmsjgBXwW0It+BOSrjdy+rCG9siaNLYIyMXlEEgqFhXdDxUrCTQdyUnr7YQfPSoaVKaXOXs9TagNhZVK4MdXSRWUSMBZknFY7L8J3m9cr6uH4IXLUkcx7khZbKmgKSO0WlI9bj3cqkvl9mFTY+Wl2eJkRy0SrrhvcQr4l5N4ZdoDwnNLWgfMc0L32Ws0U5EXy0hNWvpBTiHruWolCSnsEpQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=D9GcRVgIkyHr9IRzvkSrqIpdEOlYiDMRSK8uzvhXFvE=;
- b=F0yuu0bucuqmwbOPaIg2mmxhgok5gPBydIqcj+a9HaZZOwtCAlOt5sTBcc30IMN6C/9RhcTxEU1pX4DXvTF8MVT7g2rupmvgPHpqhOXA3q2vQWvRYGCFFA1XdfUKwqK4NLCp0Re5EF9+XmzBank3pqC7xhA26lvhZFKWfs0Cmc6gVhN5hi82bsoB4MmGcb1S8rd18iooddzl9tpGUmvAtw21JYXUG4ZhhA5S5KeJZzx2JTZc0FSkJeuMPcUPYZEkRVN97en7UZz8+WJOUbC0EzLTfeJPNE12jYaewga30aBoGaQBs/+lgxPCTlzqqauxMN2Gxi4ovvnpx3cf7nBg3Q==
-Received: from MWHPR17CA0063.namprd17.prod.outlook.com (2603:10b6:300:93::25)
- by SN6PR2101MB1327.namprd21.prod.outlook.com (2603:10b6:805:107::9)
+ bh=TAoYUcx0S76oD0AU98aAgFU+jGFR2T6UkoxGSpKixig=;
+ b=CaArxBBnzZtGiRYLHOPumEW9A3bmvUMyJDvSctDFyoXKpil9xu4ynQ1VsPXjyXzqWMgrRnfyueRnqQVmXMAof5c3bc+qEdYZoR57S8/2enMOFUL+3AOGBMJzPlyKz2QTLZsnU0Qq/wW82SV77I67L5WzirAeFfwN75eOeW+nFw4mo2qDSV3cwQ/ZZ2T2qgyUq50v3Vr2DiVmQRxZAWgOv9dKvdRRJVCFO0at+HYOt7yOFvDhK9KB8XsueJ92ogKJuLiyWTev2hQmSRC455jvs2H3SYzDmxQqtIaTKXnjpmLvTbX7tJNb3nBpQ/FGwcOLFT6qWx/fIr31ezGFVr9mog==
+Received: from BN8NAM11FT052.eop-nam11.prod.protection.outlook.com
+ (2a01:111:e400:fc4b::4a) by
+ BN8NAM11HT082.eop-nam11.prod.protection.outlook.com (2a01:111:e400:fc4b::240)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3305.7; Wed, 19 Aug
- 2020 10:24:01 +0000
-Received: from MW2NAM10FT056.eop-nam10.prod.protection.outlook.com
- (2603:10b6:300:93:cafe::bb) by MWHPR17CA0063.outlook.office365.com
- (2603:10b6:300:93::25) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3305.25 via Frontend
- Transport; Wed, 19 Aug 2020 10:24:01 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3305.24; Wed, 19 Aug
+ 2020 10:30:34 +0000
 Received: from MN2PR14MB2990.namprd14.prod.outlook.com
- (2a01:111:e400:7e87::44) by MW2NAM10FT056.mail.protection.outlook.com
- (2a01:111:e400:7e87::295) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3305.24 via Frontend
- Transport; Wed, 19 Aug 2020 10:24:01 +0000
+ (2a01:111:e400:fc4b::4f) by BN8NAM11FT052.mail.protection.outlook.com
+ (2a01:111:e400:fc4b::466) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3283.16 via Frontend
+ Transport; Wed, 19 Aug 2020 10:30:34 +0000
 Received: from MN2PR14MB2990.namprd14.prod.outlook.com
  ([fe80::6870:8060:2ecd:38ab]) by MN2PR14MB2990.namprd14.prod.outlook.com
  ([fe80::6870:8060:2ecd:38ab%7]) with mapi id 15.20.3305.024; Wed, 19 Aug 2020
- 10:24:01 +0000
-From: Naveen Chaudhary <NaveenChaudhary2010@hotmail.com>
+ 10:30:34 +0000
+From: Naveen Chaudhary <naveenchaudhary2010@hotmail.com>
 To: "bug-grub@gnu.org" <bug-grub@gnu.org>, "grub-devel@gnu.org"
  <grub-devel@gnu.org>
-Subject: GRUB build failure
+Subject: Re: GRUB build failure
 Thread-Topic: GRUB build failure
-Thread-Index: AQHWdhIlKgalaasrKkaFLHw5zKoLtw==
-Date: Wed, 19 Aug 2020 10:24:01 +0000
-Message-ID: <MN2PR14MB29901D4F8C71BE0C5AF6736FA25D0@MN2PR14MB2990.namprd14.prod.outlook.com>
+Thread-Index: AQHWdhIlKgalaasrKkaFLHw5zKoLt6k/OyiZ
+Date: Wed, 19 Aug 2020 10:30:34 +0000
+Message-ID: <MN2PR14MB2990A9AE992CA2B4AF2D9BAFA25D0@MN2PR14MB2990.namprd14.prod.outlook.com>
+References: <MN2PR14MB29901D4F8C71BE0C5AF6736FA25D0@MN2PR14MB2990.namprd14.prod.outlook.com>
+In-Reply-To: <MN2PR14MB29901D4F8C71BE0C5AF6736FA25D0@MN2PR14MB2990.namprd14.prod.outlook.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
-x-incomingtopheadermarker: OriginalChecksum:47B73F759DDCB4F19911A880C022EF03B964BF31E6C32DAD81D3B762C83626B8;
- UpperCasedChecksum:90D31AC0E69F6F5031F929688D1D547255CD2F2BA211F0990C5C58CB7B305743;
- SizeAsReceived:6705; Count:41
-x-tmn: [uDFaUWYGkUndaCysvNZhUMt5WPpsztAxzJxAqWihQf0=]
+x-incomingtopheadermarker: OriginalChecksum:BCEB933BB1CB21EE7522A9716ED091E161EEA216AF4E11B19A8714D4D941F43D;
+ UpperCasedChecksum:14308EFAF9144449E1E03E7F03619CA5D6D0397981E32442C65C7622712A3F13;
+ SizeAsReceived:6964; Count:44
+x-ms-exchange-messagesentrepresentingtype: 1
+x-tmn: [WBMNIFqgyVenbLwnZMP3MM4IX6JX7wH1C61t6AcJng/LNQXSOdnv0Q==]
 x-ms-publictraffictype: Email
-x-incomingheadercount: 41
+x-incomingheadercount: 44
 x-eopattributedmessage: 0
-x-ms-office365-filtering-correlation-id: 28eda1e2-a803-4506-6f41-08d84429fdb0
-x-ms-traffictypediagnostic: SN6PR2101MB1327:
+x-ms-office365-filtering-correlation-id: 9d5e5574-c880-4fba-f643-08d8442ae7e0
+x-ms-traffictypediagnostic: BN8NAM11HT082:
 x-microsoft-antispam: BCL:0;
-x-microsoft-antispam-message-info: CPTzZQAh3jIR++VJvQcJ6aCMmZcT3wKbFiUqcsNzzTqoF9Wpeye+W/KAfNvtrQ1T8u2wLBx+6jDDitbEDDmqzAIxzfa2FQWqmpW2L4PyMi+OB/NqyF+GAcbszMfp0bANt+2yUqFlLkktnQMyAT4zzhxIS1+iDfH7lJQSJVJK+McYZv1CfkDm5xL09xWiIfP1FolM1z4EvPdjqMNT6SJiAB8I5/KWB8GFq2pgeY5KelgfR471Y6tzM0qQM3XmAm6q
-x-ms-exchange-antispam-messagedata: buIQFcLqYga9v4bioH/w4llNsEglzzgNsyn6vf008F3v0rr37LcNkoFk05I/Hr/F24qOKwQvPHfcV7GCevu9+Ag1LWIXdWUnCTEqYnPTwq46ouQlaT9DDxHumou9gg0mjQzNhplSkL6clOnqxxJiS8wyr1UXtbWBeFVCSy/hJhI=
+x-microsoft-antispam-message-info: z+NzoIz4+2gqsUsnzf5LXAC79XNrj3/1/ykE9uuWb+DAPNelcLrox5Wvcae2Q9PTT9eFldinAFnSBH9enJ6Rf7dH0yT5EwMpmp2db+hCdh0vcWu6fJcAXJ0C7Ak3B/vNUR3azGDENukYkdZ8weHFuRXZtVsKxhdDutpZMjGjKsPkrvOEB6DQGqqRPBDMTO4VDFvxBZBGOnlY3Kkz8n0tURxxbuZp3D9YHmjQatanbUXtuuHwy15NXlq3PJuQO3AQ
+x-ms-exchange-antispam-messagedata: VELYfEXawZTvD0lLczhrcG7ndu/X0XdIhj48Zn0OxstniTd1LfG9PNabbfsS0VQ0cawL1EQQifS0ytJCY3SF7P/OsveYB3SjGitXfQkqUML4M9dalRzaNG87O/bOGRkGEQxTMKr0ruMTkiLruwln44y2ApYrwBJdtQxsFWQPs8E=
 x-ms-exchange-transport-forked: True
 Content-Type: multipart/alternative;
- boundary="_000_MN2PR14MB29901D4F8C71BE0C5AF6736FA25D0MN2PR14MB2990namp_"
+ boundary="_000_MN2PR14MB2990A9AE992CA2B4AF2D9BAFA25D0MN2PR14MB2990namp_"
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-3174-0-msonline-outlook-fb0b2.templateTenant
+X-OriginatorOrg: hotmail.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-AuthSource: MW2NAM10FT056.eop-nam10.prod.protection.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: BN8NAM11FT052.eop-nam11.prod.protection.outlook.com
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 28eda1e2-a803-4506-6f41-08d84429fdb0
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9d5e5574-c880-4fba-f643-08d8442ae7e0
 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-originalarrivaltime: 19 Aug 2020 10:24:01.2961 (UTC)
+X-MS-Exchange-CrossTenant-originalarrivaltime: 19 Aug 2020 10:30:34.1920 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Internet
 X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN6PR2101MB1327
-Received-SPF: pass client-ip=40.92.21.77;
- envelope-from=NaveenChaudhary2010@hotmail.com;
- helo=NAM12-BN8-obe.outbound.protection.outlook.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/19 06:24:01
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BN8NAM11HT082
+Received-SPF: pass client-ip=40.92.20.81;
+ envelope-from=naveenchaudhary2010@hotmail.com;
+ helo=NAM11-BN8-obe.outbound.protection.outlook.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/19 06:30:34
 X-ACL-Warn: Detected OS   = Windows NT kernel [generic] [fuzzy]
 X-Spam_score_int: -27
 X-Spam_score: -2.8
@@ -108,11 +107,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 19 Aug 2020 10:24:08 -0000
+X-List-Received-Date: Wed, 19 Aug 2020 10:30:41 -0000
 
---_000_MN2PR14MB29901D4F8C71BE0C5AF6736FA25D0MN2PR14MB2990namp_
-Content-Type: text/plain; charset="iso-8859-1"
+--_000_MN2PR14MB2990A9AE992CA2B4AF2D9BAFA25D0MN2PR14MB2990namp_
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
+
+Hi,
+
+I figured out that I should add "--disable-werror" to the configure.
+
+After this I was able to build successfully.
+
+Thanks,
+Naveen
+________________________________
+From: Naveen Chaudhary
+Sent: Wednesday, August 19, 2020 3:54 PM
+To: bug-grub@gnu.org <bug-grub@gnu.org>; grub-devel@gnu.org <grub-devel@gnu=
+.org>
+Subject: GRUB build failure
 
 Hi,
 
@@ -181,14 +195,14 @@ Regards,
 Naveen
 
 
---_000_MN2PR14MB29901D4F8C71BE0C5AF6736FA25D0MN2PR14MB2990namp_
-Content-Type: text/html; charset="iso-8859-1"
+--_000_MN2PR14MB2990A9AE992CA2B4AF2D9BAFA25D0MN2PR14MB2990namp_
+Content-Type: text/html; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 
 <html>
 <head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
-1">
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dus-ascii"=
+>
 <style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
 ttom:0;} </style>
 </head>
@@ -202,70 +216,115 @@ Hi,</div>
 </div>
 <div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
  color: rgb(0, 0, 0);">
-<b>Host</b> : Ubuntu 18.04.3 LTS</div>
-<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
- color: rgb(0, 0, 0);">
-<b>GCC</b> : gcc (Ubuntu 7.3.0-16ubuntu3) 7.3.0</div>
-<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
- color: rgb(0, 0, 0);">
-<b>uname</b> : Linux vm 5.0.0-27-generic #28~18.04.1-Ubuntu SMP Thu Aug 22 =
-03:00:32 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux<br>
-</div>
+I figured out that I should add &quot;--disable-werror&quot; to the configu=
+re.</div>
 <div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
  color: rgb(0, 0, 0);">
 <br>
 </div>
 <div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
  color: rgb(0, 0, 0);">
+After this I was able to build successfully.</div>
+<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
+ color: rgb(0, 0, 0);">
+<br>
+</div>
+<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
+ color: rgb(0, 0, 0);">
+Thanks,</div>
+<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
+ color: rgb(0, 0, 0);">
+Naveen<br>
+</div>
+<div id=3D"appendonsend"></div>
+<hr style=3D"display:inline-block;width:98%" tabindex=3D"-1">
+<div id=3D"divRplyFwdMsg" dir=3D"ltr"><font face=3D"Calibri, sans-serif" st=
+yle=3D"font-size:11pt" color=3D"#000000"><b>From:</b> Naveen Chaudhary<br>
+<b>Sent:</b> Wednesday, August 19, 2020 3:54 PM<br>
+<b>To:</b> bug-grub@gnu.org &lt;bug-grub@gnu.org&gt;; grub-devel@gnu.org &l=
+t;grub-devel@gnu.org&gt;<br>
+<b>Subject:</b> GRUB build failure</font>
+<div>&nbsp;</div>
+</div>
+<style type=3D"text/css" style=3D"display:none">
+<!--
+p
+	{margin-top:0;
+	margin-bottom:0}
+-->
+</style>
+<div dir=3D"ltr">
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
+Hi,</div>
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
+<br>
+</div>
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
+<b>Host</b> : Ubuntu 18.04.3 LTS</div>
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
+<b>GCC</b> : gcc (Ubuntu 7.3.0-16ubuntu3) 7.3.0</div>
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
+<b>uname</b> : Linux vm 5.0.0-27-generic #28~18.04.1-Ubuntu SMP Thu Aug 22 =
+03:00:32 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux<br>
+</div>
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
+<br>
+</div>
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
 I have clone the GRUB2 from <a href=3D"https://github.com/rhboot/grub2" id=
 =3D"LPlnk215171">
 https://github.com/rhboot/grub2</a> today and the HEAD points to e7b8856f8b=
 e3292afdb38d2e8c70ad8d62a61e10 (linux: Fix integer overflows in initrd size=
  handling).</div>
-<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
- color: rgb(0, 0, 0);">
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
 <br>
 </div>
-<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
- color: rgb(0, 0, 0);">
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
 I followed the below steps to compile after cloning :</div>
-<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
- color: rgb(0, 0, 0);">
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
 $ ./bootstrap</div>
-<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
- color: rgb(0, 0, 0);">
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
 $ ./autogen.sh</div>
-<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
- color: rgb(0, 0, 0);">
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);">$ export EFI_A=
-RCH=3Dx86_64</span></p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);">$ ./configure =
---with-platform=3Defi --target=3D$EFI_ARCH
- --program-prefix=3D&quot;&quot;</span></p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);">$ make</span><=
+<div style=3D"font-family:Calibri,Helvetica,sans-serif; font-size:12pt; col=
+or:rgb(0,0,0)">
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)">$ export EFI_ARCH=3Dx86_=
+64</span></p>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)">$ ./configure --with-pla=
+tform=3Defi --target=3D$EFI_ARCH --program-prefix=3D&quot;&quot;</span></p>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)">$ make</span></p>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)"><br>
+</span></p>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)">I get the below error :<=
+/span></p>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)"><br>
+</span></p>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)">Making all in grub-core<=
 /p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);"><br>
-</span></p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);">I get the belo=
-w error :</span></p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);"><br>
-</span></p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);">Making all in =
-grub-core</p>
 <div>make[2]: Entering directory '/home/naveen/Desktop/workspace/grub2/grub=
 -core'</div>
 <div>make &nbsp;all-am</div>
@@ -299,35 +358,35 @@ v>
 make[3]: *** [disk.module] Error 1<br>
 </span>
 <p></p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);"><br>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)"><br>
 </span></p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);"><br>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)"><br>
 </span></p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);">Can someone pl=
-ease direct me what am I missing and why
- I get this error.</span></p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);"><br>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)">Can someone please direc=
+t me what am I missing and why I get this
+ error.</span></p>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)"><br>
 </span></p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);">Regards,</span=
-></p>
-<p style=3D"margin:0in;font-family:Calibri;font-size:11.0pt" lang=3D"en-US"=
-><span style=3D"font-family: calibri, helvetica, sans-serif; font-size: 12p=
-t; color: rgb(0, 0, 0); background-color: rgba(0, 0, 0, 0);">Naveen<br>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)">Regards,</span></p>
+<p lang=3D"en-US" style=3D"margin:0in; font-family:Calibri; font-size:11.0p=
+t"><span style=3D"font-family:calibri,helvetica,sans-serif; font-size:12pt;=
+ color:rgb(0,0,0); background-color:rgba(0,0,0,0)">Naveen<br>
 </span></p>
 <br>
+</div>
 </div>
 </body>
 </html>
 
---_000_MN2PR14MB29901D4F8C71BE0C5AF6736FA25D0MN2PR14MB2990namp_--
+--_000_MN2PR14MB2990A9AE992CA2B4AF2D9BAFA25D0MN2PR14MB2990namp_--
 
