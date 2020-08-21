@@ -1,68 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k8ww8-0006Nr-OH
-	for mharc-grub-devel@gnu.org; Thu, 20 Aug 2020 22:37:48 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55402)
+	id 1k9Fba-0006hw-Bd
+	for mharc-grub-devel@gnu.org; Fri, 21 Aug 2020 18:33:50 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39802)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1k8ww6-0006KK-I0
- for grub-devel@gnu.org; Thu, 20 Aug 2020 22:37:46 -0400
-Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d]:37416)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1k8ww4-0004H8-OZ
- for grub-devel@gnu.org; Thu, 20 Aug 2020 22:37:46 -0400
-Received: by mail-pf1-x42d.google.com with SMTP id x25so340790pff.4
- for <grub-devel@gnu.org>; Thu, 20 Aug 2020 19:37:44 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=SUdRL7hHCHQ1m1ps2noLW2io4dAW8WKDXIhUTsU5zLw=;
- b=ntLzfcy8MvlFXxbD+C5OcB2xaFy/F4I2x+zb/vZF8RzPytaz4RyJxyzy+kUZkFK07F
- fua5z5A4A1se3sey4vyqqDioTlnoZYuknKeXLnXnhE3iOMf6uAcb9eDSDWV59AQLUWKC
- 1Ds2qpt1Mp4OC8mrx+y/pEiQ48FXXzzuy5KNc=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=SUdRL7hHCHQ1m1ps2noLW2io4dAW8WKDXIhUTsU5zLw=;
- b=n8eV7B3anIucHZhwGs9wMr5IHGNGKpXuHQWUoZhXA50PPRCkDB7dUMWMkw/nYuVWc7
- 2a4QzHk54nJv/WfJjSiHQFRtMQz4oN6fMqi0JTE1liEgHiVoGXpO9cWK6IPkbS8H04kD
- 5t++ImEYfJ6E22rdD9jTPrmRCMzYk2YsbeDiP5phBkj2U1iWltAexK95+CcT/ZJsUxhc
- elMoxY7IBjPo8OCZz2sylLk8qr/Dd2WBk4sCNhlAbN0kcMFwLSG6janYlhprYQ7IkIck
- +TKHgnPhv6DfhiHBv+bpySQtfuedzUg6ZWKd+5/ghxUVtBaPWxLSNXRs73IfwPb/xfel
- XKAQ==
-X-Gm-Message-State: AOAM532h1ynicMX4WimQjxYMLk/8LR8o7Nu90mqIo/VvKlesF0J8sd5y
- TJauUD3aKw/hcIylcoj3VRu+/yWp1sVuZg==
-X-Google-Smtp-Source: ABdhPJwHf3A+eL5zfpT7iGI2UNnl8xEPQyPB1C61+Bkkz7+IIhrHVfu/+HSxqLVUnSyKszhfWIh9qg==
-X-Received: by 2002:a63:c252:: with SMTP id l18mr778595pgg.349.1597977463103; 
- Thu, 20 Aug 2020 19:37:43 -0700 (PDT)
-Received: from localhost
- (2001-44b8-1113-6700-0951-8f5b-1590-b7af.static.ipv6.internode.on.net.
- [2001:44b8:1113:6700:951:8f5b:1590:b7af])
- by smtp.gmail.com with ESMTPSA id z26sm471392pfa.55.2020.08.20.19.37.42
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 20 Aug 2020 19:37:42 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org
-Cc: rashmica.g@gmail.com, alastair@d-silva.org, Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 3/3] docs/grub: Document signing grub with an appended
- signature
-Date: Fri, 21 Aug 2020 12:37:20 +1000
-Message-Id: <20200821023720.13747-4-dja@axtens.net>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20200821023720.13747-1-dja@axtens.net>
-References: <20200821023720.13747-1-dja@axtens.net>
+ (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
+ id 1k9FbY-0006fr-L2
+ for grub-devel@gnu.org; Fri, 21 Aug 2020 18:33:48 -0400
+Received: from cyberdimension.org ([80.67.179.20]:48272
+ helo=gnutoo.cyberdimension.org)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_CHACHA20_POLY1305:256)
+ (Exim 4.90_1) (envelope-from <GNUtoo@cyberdimension.org>)
+ id 1k9FbW-0004Rv-Kl
+ for grub-devel@gnu.org; Fri, 21 Aug 2020 18:33:48 -0400
+Received: from gnutoo.cyberdimension.org (localhost [127.0.0.1])
+ by cyberdimension.org (OpenSMTPD) with ESMTP id f5aacf59;
+ Fri, 21 Aug 2020 22:31:58 +0000 (UTC)
+Received: from primarylaptop.localdomain (localhost.localdomain [::1])
+ by gnutoo.cyberdimension.org (OpenSMTPD) with ESMTP id 8e15d2d0;
+ Fri, 21 Aug 2020 22:31:58 +0000 (UTC)
+Date: Sat, 22 Aug 2020 00:25:18 +0200
+From: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+To: Glenn Washburn <development@efficientek.com>
+Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <daniel.kiper@oracle.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>
+Subject: Re: [PATCH] v6 for detached headers and key files
+Message-ID: <20200822002518.522553fc@primarylaptop.localdomain>
+In-Reply-To: <20200819135957.7d1583cc@crass-HP-ZBook-15-G2>
+References: <20200819150914.13673-1-GNUtoo@cyberdimension.org>
+ <20200819135957.7d1583cc@crass-HP-ZBook-15-G2>
+X-Mailer: Claws Mail 3.17.5 (GTK+ 2.24.32; i686-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::42d;
- envelope-from=dja@axtens.net; helo=mail-pf1-x42d.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- URIBL_BLOCKED=0.001 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; boundary="Sig_/3SKKtpx3e6=tY4Nzngsh3D/";
+ protocol="application/pgp-signature"; micalg=pgp-sha256
+Received-SPF: pass client-ip=80.67.179.20;
+ envelope-from=GNUtoo@cyberdimension.org; helo=gnutoo.cyberdimension.org
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/21 18:33:44
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic]
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -75,71 +53,57 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 21 Aug 2020 02:37:46 -0000
+X-List-Received-Date: Fri, 21 Aug 2020 22:33:48 -0000
 
-Signing grub for firmware that verifies an appended signature is a
-bit fiddly. I don't want people to have to figure it out from scratch
-so document it here.
+--Sig_/3SKKtpx3e6=tY4Nzngsh3D/
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Daniel Axtens <dja@axtens.net>
----
- docs/grub.texi | 42 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
+On Wed, 19 Aug 2020 13:59:57 -0500
+Glenn Washburn <development@efficientek.com> wrote:
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 35da48456d9e..bbbe6c7e07bf 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -5970,6 +5970,48 @@ image works under UEFI secure boot and can maintain the secure-boot chain. It
- will also be necessary to enrol the public key used into a relevant firmware
- key database.
- 
-+@section Signing GRUB with an appended signature
-+
-+The @file{core.img} itself can be signed with a Linux kernel module-style
-+appended signature.
-+
-+To support IEEE1275 platforms where the boot image is often loaded directly
-+from a disk partition rather than from a file system, the @file{core.img}
-+can specify the size and location of the appended signature with an ELF
-+note added by @command{grub-install}.
-+
-+An image can be signed this way using the @command{sign-file} command from
-+the Linux kernel:
-+
-+@example
-+@group
-+# grub.key is your private key and certificate.der is your public key
-+
-+# Determine the size of the appended signature. It depends on the signing
-+# certificate and the hash algorithm
-+touch empty
-+sign-file SHA256 grub.key certificate.der empty empty.sig
-+SIG_SIZE=`stat -c '%s' empty.sig`
-+rm empty empty.sig
-+
-+# Build a grub image with $SIG_SIZE reserved for the signature
-+grub-install --appended-signature-size $SIG_SIZE --modules="..." ...
-+
-+# Replace the reserved size with a signature:
-+# cut off the last $SIG_SIZE bytes with truncate's minus modifier
-+truncate -s -$SIG_SIZE /boot/grub/powerpc-ieee1275/core.elf core.elf.unsigned
-+# sign the trimmed file with an appended signature, restoring the correct size
-+sign-file SHA256 grub.key certificate.der core.elf.unsigned core.elf.signed
-+
-+# Don't forget to install the signed image as required
-+# (e.g. on powerpc-ieee1275, to the PReP partition)
-+@end group
-+@end example
-+
-+As with UEFI secure boot, it is necessary to build in the required modules,
-+or sign them separately.
-+
-+
- @node Platform limitations
- @chapter Platform limitations
- 
--- 
-2.25.1
+> I'm curious, are you using a virtual machine to test grub? If I
+> understand correctly the above, you're using physical machines to
+> test. I'm using qemu and generally testing with x86_64-efi.
 
+I don't have a good vm setup for testing yet. I tried to create a self
+contained test setup with qemu+coreboot+grub as a payload but it ended
+up being too slow (probably due to my key sizes) and messy as I needed
+to specify all the modules and I always missed some.
+
+For the v6 I ended up installed grub in /usr/local and then with
+grub-install + grub-mkconfig on an x86_64 machine running Coreboot and
+SeaBIOS.
+
+I then created two LVM partitions: one encrypted with the key and the
+header inside, and another without a header to be opened, and I tested
+by opening the later and accessing a file inside that I read with cat.
+
+So it was more manual but I could reuse the distribution installation
+and configuration I already had.
+
+Denis.
+
+--Sig_/3SKKtpx3e6=tY4Nzngsh3D/
+Content-Type: application/pgp-signature
+Content-Description: OpenPGP digital signature
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCAAdFiEEeC+d2+Nrp/PU3kkGX138wUF34mMFAl9ASc8ACgkQX138wUF3
+4mPAAg/8CYndR8BpcBTSI0h2kNxwhaCShIGu4ee55ebHB95h9+4fotW+Avwdl9pm
+ct6XmkyUSgsX/fYSTNDhbUAcuzSKjvO+Jm7nnEYdQrNlqTJbMV/LjcKCKI35Q6IP
+e12NPuebOhuvWloPQRq2WOHJoh0A/vaKapc8VsDysKc507MfGK8HGGkn1T3XwGwa
+10yp8ctSImaWgcpvW+8XhFR4xw9f4aCW7xnc2HqcAJmKUtAOLpFqL3cfAuSotRoL
+PI2aivULMRV/ms+L43LF7b5Bo99Hi2Euwb6fCkjiEBDktVDMWl3YPAxlR9eiezBR
+opAR9mN/p4CSkh5h9wDjIhBxlf/LPDqZ45xyJ/Sn8XAOVfYa3popCRLfN0E5ow9l
+H8GOwsjx39kd3D/ioV59d6b+km6U2ZztbK1EY7RE1124AeGdW0+MB7ooguhCj6kD
+6N9zsV4qU8fqNZ6uvgPvL4YR4o509nPSzHbR5SD1Z01CDUN/N/2HXRUuHYbqHgBh
+YPRfzU5wQvZADyG3GUpn9UrWjmN1W6qEHeSlfU3VyCJEqeIV1B5CuDH0Hvx4uBy6
+eir5hd66Xo272cWw0u9ZjkJq29+rd7zjG7Bb4rBzOvRyZZ/3JpqE7fOCaoB7xU6E
+xk+wL6GCyxInoCGHLiFQClO+ydObfSm3JfsNU3hG3bkKoRkUYC8=
+=q8kQ
+-----END PGP SIGNATURE-----
+
+--Sig_/3SKKtpx3e6=tY4Nzngsh3D/--
 
