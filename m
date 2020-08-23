@@ -1,41 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k9n79-0005y8-FB
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2020 06:20:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35668)
+	id 1k9nP4-0003EC-Ag
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2020 06:39:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38882)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k9n76-0005xy-Va
- for grub-devel@gnu.org; Sun, 23 Aug 2020 06:20:36 -0400
-Received: from out1-smtp.messagingengine.com ([66.111.4.25]:46347)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k9nP2-0003DH-Q2
+ for grub-devel@gnu.org; Sun, 23 Aug 2020 06:39:08 -0400
+Received: from out1-smtp.messagingengine.com ([66.111.4.25]:40769)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k9n74-0003pd-TV
- for grub-devel@gnu.org; Sun, 23 Aug 2020 06:20:36 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k9nOz-00061y-IS
+ for grub-devel@gnu.org; Sun, 23 Aug 2020 06:39:08 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.nyi.internal (Postfix) with ESMTP id 298175C00C8;
- Sun, 23 Aug 2020 06:20:32 -0400 (EDT)
+ by mailout.nyi.internal (Postfix) with ESMTP id 3EE8D5C00C0;
+ Sun, 23 Aug 2020 06:39:04 -0400 (EDT)
 Received: from mailfrontend1 ([10.202.2.162])
- by compute3.internal (MEProxy); Sun, 23 Aug 2020 06:20:32 -0400
+ by compute3.internal (MEProxy); Sun, 23 Aug 2020 06:39:04 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=IXID08g1s+yVxGsLFls/iGycTZg
- Diiw1Jq4wTY7sy4E=; b=VXxD07/5cjni6ZzDNY7GoE0KjFk3feyRt0WWVXWPSVD
- K1EJElVKZYjf7dSRsE+rZJsoMrYd9wlqfRVy/U/Myu+p0AS/zShMQGGzVrXEfcDd
- nEpoNrqf9lT1VLjuTza5asCM4wfpWfs8r5V9RuPr1263txp4bGjy0rShnpRE80Ez
- L4IEHrlngimZbb6646pOe72ALP7d5Reu7E/FrEEPIWkyQuzdo5bARU9uxHPKOcr6
- nuMPFk4HE/dfEkw8L5HvQ8VxzrQSGStVKXLoFO1/zvhkED8iszadkH7tVPqXQ/+0
- ipCG2c0hhMJsTaQcDTPXf+gpYYsBzfvAnpk3unMfKhg==
+ :content-type:in-reply-to; s=fm1; bh=gAf/PJITvN9ttNd+bkkzXPu5fP9
+ Xr7lXRN1ZUq+PEKk=; b=VF6sNd7O62jf+VWayg0pypSW7f5GE1kqrBKXInMeuOc
+ 90Ow8Wb5n1beJzkPsoOglqYGlGla7W4L2wx2uKEw6ZB4+obn+p4w4QzGg0hC7l2K
+ zDZw0pqeuAxRQ4MqiCNP5KwimhfVzqS36RoxUJU1yl/S+u1qWOlBpsM+LFebeF7+
+ 4l4T2tZTXALjN2AyGMwbUhhsy5XEuQZ2o86CfXS//nNi9sW0iMS/Il0eoh/dknop
+ yebo9tyIZxAbWbNSic5p1LN5xY6mb2/BZ5eFeIaCbreYL0LnbzhPfQt5llz17p+p
+ ngajL8NrIijgmOqkVcf5bbeYVrCGlc4mawyL2T7YqDA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=IXID08
- g1s+yVxGsLFls/iGycTZgDiiw1Jq4wTY7sy4E=; b=W3qxxNU1AKK/GQro+SJRDs
- zI2CGYXns2XC24IgveeTc4gDeN/ohVEqh0ubEMrxXnfL7coySTSICUrCVQIMR2X4
- 0fHsZ6zAHaCjnwUfiWHtgvdnlizdw7zq9RYAOjvp5sWPKr1u8ItSzaCx0rtZ5VDZ
- Um2MhL8kC44mORHDhgI+OOpGORezbLT2kXs5wAJkJLRgH0x+bD1g9b+mDe2+r30C
- uQPoD6C/O7hXRdaY+h/5fMGaeuUamT0vxjhcf9nHqw0cQ4PuGAyKjbCM/MFg20ad
- J19JtLk8RKjuKAel3A4vU12y5YUsYUyKYpACpzhLLOqV2CkCdd6Gc0FLG5zei+2A
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=gAf/PJ
+ ITvN9ttNd+bkkzXPu5fP9Xr7lXRN1ZUq+PEKk=; b=SNBaVxGrJGZIeLs/5qRDXs
+ iyoq7rjEXpW0fGH2CfXDoOnro0wP+PG+b5+pWVJkfqy258TDJfPbC0w2bT0JlJKo
+ ug1itjWmJ4BNov2Yk9kM5Cyq9MaTFY+hRxAJhnyqPdcfw9wUgjxLpjiM9djrr+He
+ koFFNstLn5tvl6iAAeYJ07I77dp1PosI2/gREUqibSQ8rY2rZC6f171/DYmiu5sV
+ ywz7rfD6fsZKThw31GjFyI3LBAwQplg4hSRMbekrKzVVqz9tCqfC2hDIRCi/NzgM
+ Hs4G0NArkeA3UjOKLzxs6G8G7ettLDUR1H255+DHYciQEK309InGDTtaGOJ0ok6w
  ==
-X-ME-Sender: <xms:70JCX2oxd54E9JC_zi-fmHy5ZwAn3pmJQFXusKRFpu1_1y5OO5a1Mg>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrudduiedgvdekucetufdoteggodetrfdotf
+X-ME-Sender: <xms:R0dCXwdFcusnEKG8VkD81ZrU4QjmbIFjbUJ6zwmR6d2cnjfneNYieQ>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrudduiedgfeduucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
  cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
@@ -43,31 +43,31 @@ X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrudduiedgvdekucetufdoteggod
  hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
  ucfkphepjeejrddukeefrdehkedrudelheenucevlhhushhtvghrufhiiigvpedtnecurf
  grrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:70JCX0pi01ABMullCiCqnxdRf6CXlnkGirxO6ax6W3BXV5-08maOZQ>
- <xmx:70JCX7Ot5xN31ttmXaIc9MbL1xAYlG_57wVxBp23Mo_je5mhS7FPFA>
- <xmx:70JCX14zmz90nrVX37IDHh0zt4NdS0wrtT8_y2rCiOJ7v45trtI6kA>
- <xmx:8EJCX2XUwU8SdmperLqIvAzvh3Aa3ZZ9FtaBU9mFLPZCPZluvc7RCQ>
+X-ME-Proxy: <xmx:R0dCXyPKFebV3b6AWuZ5lZK9VXFba00Wo5zVM1GlBBLsW449vxUJFg>
+ <xmx:R0dCXxjbhjQr_9G2HW37oCxdE7NcVInlsH6d6LoI2_h2TgP9XAt9Hg>
+ <xmx:R0dCX19FRpXSKs209Tt3Ef6v2RwhVaf3RyP4FS1E5_qqk8seXjP4mw>
+ <xmx:SEdCX17-LZVxECm77nlh7efIlRrUKYYxe63km9YrdOnypSPL7Fq85w>
 Received: from vm-mail.pks.im (x4db73ac3.dyn.telefonica.de [77.183.58.195])
- by mail.messagingengine.com (Postfix) with ESMTPA id 179393280059;
- Sun, 23 Aug 2020 06:20:30 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 33E093280059;
+ Sun, 23 Aug 2020 06:39:03 -0400 (EDT)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 7ee33a1d
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id bff9c2ec
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 23 Aug 2020 10:20:26 +0000 (UTC)
-Date: Sun, 23 Aug 2020 12:20:28 +0200
+ Sun, 23 Aug 2020 10:39:01 +0000 (UTC)
+Date: Sun, 23 Aug 2020 12:39:03 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [CRYPTO-LUKS v1 07/19] luks2: grub_cryptodisk_t->total_length is
- the max number of device native sectors.
-Message-ID: <20200823102028.GA100475@ncase.pks.im>
+Subject: Re: [CRYPTO-LUKS v1 03/19] cryptodisk: Incorrect calculation of
+ start sector for grub_disk_read in grub_cryptodisk_read.
+Message-ID: <20200823103903.GB100475@ncase.pks.im>
 References: <cover.1596196383.git.development@efficientek.com>
- <e6a8d0c2d91ac93b25555f0a49ef546dee6cfc13.1596196383.git.development@efficientek.com>
+ <87e472bcc95950cacefcf9ca60b1ae192d65b748.1596196383.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="RnlQjJ0d97Da+TV1"
+ protocol="application/pgp-signature"; boundary="mojUlQ0s9EVzWg2t"
 Content-Disposition: inline
-In-Reply-To: <e6a8d0c2d91ac93b25555f0a49ef546dee6cfc13.1596196383.git.development@efficientek.com>
+In-Reply-To: <87e472bcc95950cacefcf9ca60b1ae192d65b748.1596196383.git.development@efficientek.com>
 Received-SPF: pass client-ip=66.111.4.25; envelope-from=ps@pks.im;
  helo=out1-smtp.messagingengine.com
 X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/23 06:20:32
@@ -91,146 +91,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2020 10:20:37 -0000
+X-List-Received-Date: Sun, 23 Aug 2020 10:39:09 -0000
 
 
---RnlQjJ0d97Da+TV1
+--mojUlQ0s9EVzWg2t
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Jul 31, 2020 at 07:01:48AM -0500, Glenn Washburn wrote:
-> The total_length field is named confusingly because length usually
-> refers to bytes, whereas in this case its really the total number of
-> sectors on the device. Also counter-intuitively, grub_disk_get_size
-> returns the total number of device native sectors sectors. We need to
-> convert the sectors from the size of the underlying device to the
-> cryptodisk sector size.
-
-Is this actually true in all cases?
-
-```
-grub_uint64_t
-grub_disk_get_size (grub_disk_t disk)
-{
-  if (disk->partition)
-    return grub_partition_get_len (disk->partition);
-  else if (disk->total_sectors !=3D GRUB_DISK_SIZE_UNKNOWN)
-    return disk->total_sectors << (disk->log_sector_size - GRUB_DISK_SECTOR=
-_BITS);
-  else
-    return GRUB_DISK_SIZE_UNKNOWN;
-}
-
-static inline grub_uint64_t
-grub_partition_get_len (const grub_partition_t p)
-{
-  return p->len;
-}
-
-/* Partition description.  */
-struct grub_partition
-{
-=2E..
-  /* The length in sector units.  */
-  grub_uint64_t len;
-};
-```
-
-So for partitions, this does seem correct as it'll return the number of
-sectors. But if it's not a partition, we return `disk->total_sectors`
-shifted by the sector size. Which is the length in bytes, right? So to
-me, it does rather feel like `grub_disk_get_size` is actually wrong.
-Naturally, there's no documentation stating what the function is
-supposed to do, but judging by its name it should've returned the number
-of bytes and not the number of sectors.
-
-I think the fix should rather be:
-
-diff --git a/grub-core/kern/disk.c b/grub-core/kern/disk.c
-index ffb09c8ee..f57cf99a1 100644
---- a/grub-core/kern/disk.c
-+++ b/grub-core/kern/disk.c
-@@ -536,7 +536,7 @@ grub_uint64_t
- grub_disk_get_size (grub_disk_t disk)
- {
-   if (disk->partition)
--    return grub_partition_get_len (disk->partition);
-+    return grub_partition_get_len (disk->partition) << (disk->log_sector_s=
-ize - GRUB_DISK_SECTOR_BITS);
-   else if (disk->total_sectors !=3D GRUB_DISK_SIZE_UNKNOWN)
-     return disk->total_sectors << (disk->log_sector_size - GRUB_DISK_SECTO=
-R_BITS);
-   else
-
-I'll send a patch to address this finding.
-
-Patrick
-
-
-> And
-> segment.size is in bytes which need to be converted to cryptodisk sectors.
+On Fri, Jul 31, 2020 at 07:01:44AM -0500, Glenn Washburn wrote:
+> Here dev is a grub_cryptodisk_t and dev->offset is offset in sectors of s=
+ize
+> native to the cryptodisk device. The sector is correctly transformed into
+> native grub sector size, but then added to dev->offset which is not
+> transformed. It would be nice if the type system would help us with this.
 >=20
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 > ---
->  grub-core/disk/luks2.c | 11 ++++++++---
->  1 file changed, 8 insertions(+), 3 deletions(-)
+>  grub-core/disk/cryptodisk.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 >=20
-> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> index 9f58780a2..41329f745 100644
-> --- a/grub-core/disk/luks2.c
-> +++ b/grub-core/disk/luks2.c
-> @@ -416,7 +416,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
->    grub_uint8_t salt[GRUB_CRYPTODISK_MAX_KEYLEN];
->    grub_uint8_t *split_key =3D NULL;
->    grub_size_t saltlen =3D sizeof (salt);
-> -  char cipher[32], *p;;
-> +  char cipher[32], *p;
->    const gcry_md_spec_t *hash;
->    gcry_err_code_t gcry_ret;
->    grub_err_t ret;
-> @@ -602,9 +602,14 @@ luks2_recover_key (grub_disk_t source,
->        crypt->log_sector_size =3D sizeof (unsigned int) * 8
->  		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
->        if (grub_strcmp (segment.size, "dynamic") =3D=3D 0)
-> -	crypt->total_length =3D grub_disk_get_size (source) - crypt->offset;
-> +	/*
-> +	 * Convert to cryptodisk sized sectors from source disk sized sectors
-> +	 * before subtracting the offset, which is in cryptodisk sized sectors.
-> +	 */
-> +	crypt->total_length =3D (grub_disk_get_size (source) >> (crypt->log_sec=
-tor_size - source->log_sector_size))
-> +			       - crypt->offset;
->        else
-> -	crypt->total_length =3D grub_strtoull (segment.size, NULL, 10);
-> +	crypt->total_length =3D grub_strtoull (segment.size, NULL, 10) >> crypt=
-->log_sector_size;
+> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> index d8f66e9ef..2791a4870 100644
+> --- a/grub-core/disk/cryptodisk.c
+> +++ b/grub-core/disk/cryptodisk.c
+> @@ -757,8 +757,8 @@ grub_cryptodisk_read (grub_disk_t disk, grub_disk_add=
+r_t sector,
+>  		size, sector, dev->offset);
 > =20
->        ret =3D luks2_decrypt_key (candidate_key, source, crypt, &keyslot,
->  			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
-> --=20
-> 2.25.1
->=20
+>    err =3D grub_disk_read (dev->source_disk,
+> -			(sector << (disk->log_sector_size
+> -				   - GRUB_DISK_SECTOR_BITS)) + dev->offset, 0,
+> +			((sector + dev->offset) << (disk->log_sector_size
+> +						   - GRUB_DISK_SECTOR_BITS)), 0,
+>  			size << disk->log_sector_size, buf);
+>    if (err)
+>      {
 
---RnlQjJ0d97Da+TV1
+So for LUKS2, we initialize `crypt->offset` with `crypt->offset =3D
+grub_divmod64 (segment.offset, segment.sector_size, NULL)` where
+`segment.offset` is the offset in bytes and `segment.sector_size` is the
+sector size. So yup, it's in sectors.
+
+For LUKS1, we do `newdev->offset =3D grub_be_to_cpu32
+(header.payloadOffset)`, which also is in sectors of 512 bytes.
+
+So the fix does seem correct to me, but I think it's incomplete as we'd
+have to do the same for `grub_cryptodisk_write`.
+
+Out of curiosity: did you test these changes? The offset should always
+be a positive number, except with a detached header. So wouldn't we
+always have hit this bug if this behaviour was indeed wrong?
+
+Patrick
+
+--mojUlQ0s9EVzWg2t
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9CQuwACgkQVbJhu7ck
-PpSc8g//WXTZ8K3a7zCUuWDhCa/uhgGX6bHeD9KCOsxknNUSsARVw/qhE63KNuIu
-u5c6V5kLRneYYmN86QGkPUCaB2CVl8cUTH+JKo3DifhbvRCCkiPHaDkv7dtq/YQ4
-qOMNi1M1aPV4cSfeuTJBMIAZ+GsOdLJcLsYE4dxMH0tMJ0m0qaRr88ZeGxHfTJzM
-CFVZJgHj3YgkcWcxh2LX5r/+Apfbh6ghHlkrcrdNmuRSjDurgHqRsJzqC7npKnVI
-rcafg9AnWSz/miOkGKf65aB13xrDkuL9j9bDPms4EwLnuBJGXiaLlKSnfsy78inn
-cz10coQp7NdaNdpLGEmfOV7B+GU1MuFmuPJDS/kioyMDjrSsS6UFWbolOwx74uof
-m+8e77EcCzIriv/FypCytPbvk1VNWa04EEM927+Z+TmaPJRoHlNuYk0Yp2W3M1HP
-ze3tPcfI1U2S1O9itOXTq9NJCFmUwGk/Tm6SYyp0rHjM+r2xNGX0L60yON1XRV7c
-77+zgyR68O4JCprpjugkRNbxUbIHtn8HyntE0nqTB0D/ItOU0mYpT9MxMIylOFwY
-ze/C2r3MAt33G4xeOApg7jSIBPS2mGWR7cVnLKjnP2s2StXoHLC4Rjt7tsW9uibc
-UkJyP70P6zbPQHKzK61WTiysb1c44Nt4uhkci+ssGI+CQrZhgxg=
-=KJp7
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9CR0YACgkQVbJhu7ck
+PpR8tg//ZwrWM0B/Um+27uP0mfWEYhKp9a1evLFQWt27NSaAOe2usX/nFLmXsrZu
+8MHIzxEMUUfqA0itkJQQf6k1xLSlPeWR4uKudIOfJMCda1FrVQPBdioO6xAdrBxS
+IWWnQXcCqPIbHs++gYlgolZLF9O4HA1Lx4/ikSFRH/SGDv+0aQj1dEMyF+WAtWCq
+8mLEoe9D7AGnCQ/HlAAWcLyefUCz2iEUvmW9WBK1Z1Zvsa2+GyW1WWIgCh6j4Ckn
+KjLXX/nnNVdSsqZ5yS0x4tEJISIrQMqh20H371lnDJeaAnsrd/K7TDOae4UgGrAP
+NNKECYptGDd8k7TkJ73EoMwylyJFS2UbA4FEC0PdWUoWOe7q3/xqVp+U23MP20xJ
+AyevAka01mNiaM694x35SlCFf+yTrwKsMfK3avDFVzv3BwPPkNPiNBLD6rT/XD49
+TXXypCyAAqKxVw8YCJ5Xbkbec2qlLdyhZzU+QJxJI617OhuqBdvOfn2rhZe2IDIl
+/A3R1VNO0RPzJEGUwNjI649Elab7sX2NqVHId/qQ1UfRxYx7D3hgB0XzVZOVEFWd
+fBcSkAh7SF8xyVbHW8ltNYR7THIrhFLqnFue2V2opi4oEjgPWo1rQzFaPh3M2BUg
+5+1h/Hom7r7nSOLl+upxOcmBinEq8d90pY7fXQcxBMj+25f/HP8=
+=COtV
 -----END PGP SIGNATURE-----
 
---RnlQjJ0d97Da+TV1--
+--mojUlQ0s9EVzWg2t--
 
