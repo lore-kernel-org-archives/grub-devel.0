@@ -1,71 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1k9njP-00009s-PW
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2020 07:00:11 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41634)
+	id 1k9nmb-0001gK-7H
+	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2020 07:03:29 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42590)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k9njN-000090-Mn
- for grub-devel@gnu.org; Sun, 23 Aug 2020 07:00:10 -0400
-Received: from new2-smtp.messagingengine.com ([66.111.4.224]:52347)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k9nma-0001g8-4M
+ for grub-devel@gnu.org; Sun, 23 Aug 2020 07:03:28 -0400
+Received: from new2-smtp.messagingengine.com ([66.111.4.224]:55463)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k9njL-000886-FU
- for grub-devel@gnu.org; Sun, 23 Aug 2020 07:00:09 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1k9nmP-0000CW-O6
+ for grub-devel@gnu.org; Sun, 23 Aug 2020 07:03:27 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailnew.nyi.internal (Postfix) with ESMTP id C5A1E580333;
- Sun, 23 Aug 2020 07:00:06 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute3.internal (MEProxy); Sun, 23 Aug 2020 07:00:06 -0400
+ by mailnew.nyi.internal (Postfix) with ESMTP id 471145800D3;
+ Sun, 23 Aug 2020 07:03:17 -0400 (EDT)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute3.internal (MEProxy); Sun, 23 Aug 2020 07:03:17 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=lSnclWQo4PY0uzYuhywl5eUBZza
- XYSylsHo0W1y0rho=; b=VFVTTvhjEUC28Ag0EhG625m/S6boMenUJMzT9LBGudG
- to2k80HjE0rjJfhd+sVi8xi2n4gIFSA1i7aoI1iXiQBx0WgcG7gviXXQ3lXiBXl4
- iD1TPXHmfsFzUazjinZje5QisAeykwbwtabzVkqJ7dMmAMfGARdt6Ac1zVGO2EGb
- 7IEOEZ5D+0WHSMZMTKJLNZsdH3he7NR6rrtS+zQ/BpqKQ4JN64ifn6zGEvviZRtJ
- h2ZxIKTMVkNvRA5GBNyYZJKxR9kOlLzixyPtGqIlPkmvkdVQmm7Mnpz7ffHxhv6M
- ZlD+odS7zIjLx7yadDgmbyjrqUvUKSXgGtbps1wH88w==
+ :content-type:in-reply-to; s=fm1; bh=+TSp4rbbsfLsf+LEjsXLtpRNC/k
+ D3dJqYKkAMyDff48=; b=MIGPHWdZqYvVf+JCSKBpellqcR0Xg0bZduTgRZQZ3Hd
+ Z/FNIaCnVVq0q1rBc5uDNHK6/UCYqYWVEqocGdl81H99ehwvWSExHdH1SAJokjDt
+ ZeGg8xlUuO5/hfnudpCudtkHHUQuJGdIUrKt09iymj0+6ebmVqCNLt8/73AKCLvK
+ tCoksL//8BrWxHmtUGXrwBm69EqjiLVg6OhD0J9Zx1cIOfmKrzPrC7bkKM0neMOm
+ FmzHr/NVNN9TDrX56t//GLi7P0L9NrB9RTB9ON+Q2P9JY//oJ4IQQsdOmBXE+P5m
+ ht2CRlcOOiHu3dqw/m9kU30WEZUz/kDXUhnO2GzKV/g==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=lSnclW
- Qo4PY0uzYuhywl5eUBZzaXYSylsHo0W1y0rho=; b=Ezwmiuf7lWSW40oiif7Auy
- k0PTwoeeA/RT+VkhgXL2HdUcHleKV60F1SfBZ1ejNoVvwvbS6rBiWz21sEX4rdLu
- ZRDEDzZeqm8Q7KHhZx5iipEH6eLe/DHnsqyfa+zzr2GFkm4GRjCoFtdGnoJXI40K
- W4YqyRcZVDdj4QvrKZthpj1bCtk75q4muxiFoz4lJMwGBiyR66iw2ixfDLtr+sSO
- E3GUhrucLmNn6Tyb8gJBsOelq6xeBV4rykcFF3xTtGi1Q2rDdHsTL7+Bl/zbmst2
- zKksN1jchpC5nhRdqV5yNE2zhPezelz31GajkEODpcU9Y5dTWqEIFWX6h+uUdRGw
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=+TSp4r
+ bbsfLsf+LEjsXLtpRNC/kD3dJqYKkAMyDff48=; b=m5+KwUsM/096vyENagAMav
+ 5w90te/DWBljimiTuWP0QIZgRF2sk7V2E0GDPL/ge/lumAZM/e71kHEoGKZ1W/cW
+ IV2nxRQQ6SRyxIAx2QOFmn48XjQvvxtv0qquZHWmvMEmzpy/h42JqWTP1frj+lcA
+ Bfy1+SI1ww3Cqb+trVGALjrcgoXqE76MP7aXuec8a+eIzvN51L3QbKOM6l3UuhNE
+ r1zWm2gq4S12ZMMoL0d1PpOTjyELfvRzqv9moPqayUasTuB/5Gx5v7APf4/5/S0G
+ kB4NPJLH9xCMvjUrRsS9NkORFPJLnzT/xr38HFVcFF0PBSmdxZJ27eK2SYrX+Hjw
  ==
-X-ME-Sender: <xms:LExCXy7xhwbayWxHH7DyG6jcOQsmNedKDBNwUA0bIojFNlT2zpdOtQ>
+X-ME-Sender: <xms:6kxCX3_Nz3qteC9RLEM46jOCcScnn2U_guDvZddZW8g46_hee1G-jg>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrudduiedgfeeiucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
  cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
  tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
  hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
- ucfkphepjeejrddukeefrdehkedrudelheenucevlhhushhtvghrufhiiigvpedunecurf
+ ucfkphepjeejrddukeefrdehkedrudelheenucevlhhushhtvghrufhiiigvpedvnecurf
  grrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:LExCX74g72wLRUEvzl_xs2jcsHRK2olzD1UaQ1DgK5UFEhqH1acxNw>
- <xmx:LExCXxf9wyMhY6Z0upASpnujfY37LacJ_ahk5NzZ2cvW7nBimcMzog>
- <xmx:LExCX_LY7NdQD7z46uTk83AuNJZc_U3Ei2Sig2uQQyX6kv91cO_2UA>
- <xmx:NkxCX9bgAA6cTnkx6bofXdjj2ada0TXjiIyzn-hAdYLsZfioXwZl9A>
+X-ME-Proxy: <xmx:6kxCXzu1JNjEUCpZm_Y1NbfCT5JbMzvNl-_QeWI935S90HBuv81xDw>
+ <xmx:6kxCX1CEODYfj_ehiYEl0LWa4EGdbnHUPDtiN4Xi4Vavq0yWoNxZNQ>
+ <xmx:6kxCXzeik3tKA6gseWKkwih4cVQQxssiMtF6NpD-BPP1CuaOGxLNKA>
+ <xmx:9UxCX2vZoHtobsfyqmxE2MfHo4vX5HqzGqfYBe-OBqPXIkkXbENSuA>
 Received: from vm-mail.pks.im (x4db73ac3.dyn.telefonica.de [77.183.58.195])
- by mail.messagingengine.com (Postfix) with ESMTPA id 09AE5328005E;
- Sun, 23 Aug 2020 06:59:55 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 2AD4430600A6;
+ Sun, 23 Aug 2020 07:03:06 -0400 (EDT)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id bfd4beb1
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 03f14dc0
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 23 Aug 2020 10:59:54 +0000 (UTC)
-Date: Sun, 23 Aug 2020 12:59:57 +0200
+ Sun, 23 Aug 2020 11:03:04 +0000 (UTC)
+Date: Sun, 23 Aug 2020 13:03:07 +0200
 From: Patrick Steinhardt <ps@pks.im>
-To: grub-devel@gnu.org
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  Glenn Washburn <development@efficientek.com>,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH 2/9] luks: Fix out-of-bounds copy of UUID
-Message-ID: <8668b265f6b1f51c04b0528a287abaf2daaf8d79.1598179677.git.ps@pks.im>
+Subject: [PATCH 3/9] luks2: Fix use of incorrect index and some error messages
+Message-ID: <7cf9d9526dbbc1df2ef2fc10062642d3689a1a54.1598179677.git.ps@pks.im>
 References: <cover.1598179677.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="fdj2RfSjLxBAspz7"
+ protocol="application/pgp-signature"; boundary="vKFfOv5t3oGVpiF+"
 Content-Disposition: inline
 In-Reply-To: <cover.1598179677.git.ps@pks.im>
 Received-SPF: pass client-ip=66.111.4.224; envelope-from=ps@pks.im;
@@ -78,7 +78,7 @@ X-Spam_bar: --
 X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
  RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ SPF_PASS=-0.001 autolearn=unavailable autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -91,67 +91,100 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 23 Aug 2020 11:00:10 -0000
+X-List-Received-Date: Sun, 23 Aug 2020 11:03:28 -0000
 
 
---fdj2RfSjLxBAspz7
+--vKFfOv5t3oGVpiF+
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-When configuring a LUKS disk, we copy over the UUID from the LUKS header
-into the new `grub_cryptodisk_t` structure via `grub_memcpy ()`. As size
-we mistakenly use the size of the `grub_cryptodisk_t` UUID field, which
-is guaranteed to be strictly bigger than the LUKS UUID field we're
-copying. As a result, the copy always goes out-of-bounds and copies some
-garbage from other surrounding fields. During runtime, this isn't
-noticed due to the fact that we always NUL-terminate the UUID and thus
-never hit the trailing garbage.
+=46rom: Glenn Washburn <development@efficientek.com>
 
-Fix the issue by using the size of the local stripped UUID field.
-
-Signed-off-by: Patrick Steinhardt <ps@pks.im>
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+Reviewed-by: Patrick Steinhardt <ps@pks.im>
 ---
- grub-core/disk/luks.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ grub-core/disk/luks2.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 6ae162601..76f89dd29 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -125,7 +125,7 @@ configure_ciphers (grub_disk_t disk, const char *check_=
-uuid,
-   newdev->source_disk =3D NULL;
-   newdev->log_sector_size =3D 9;
-   newdev->total_length =3D grub_disk_get_size (disk) - newdev->offset;
--  grub_memcpy (newdev->uuid, uuid, sizeof (newdev->uuid));
-+  grub_memcpy (newdev->uuid, uuid, sizeof (uuid));
-   newdev->modname =3D "luks";
+diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+index e3ff7c83d..200f81d3a 100644
+--- a/grub-core/disk/luks2.c
++++ b/grub-core/disk/luks2.c
+@@ -275,34 +275,34 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks=
+2_digest_t *d, grub_luks2_s
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get digests");
+   for (j =3D 0; j < size; j++)
+     {
+-      if (grub_json_getchild (&digest, &digests, i) ||
++      if (grub_json_getchild (&digest, &digests, j) ||
+           grub_json_getchild (&digest, &digest, 0) ||
+           luks2_parse_digest (d, &digest))
+-	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRIuG=
+RUB_SIZE, i);
++	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRIuG=
+RUB_SIZE, j);
 =20
-   /* Configure the hash used for the AF splitter and HMAC.  */
+       if ((d->keyslots & (1 << idx)))
+ 	break;
+     }
+   if (j =3D=3D size)
+-      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot %=
+"PRIuGRUB_SIZE);
++      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot %=
+"PRIuGRUB_SIZE, i);
+=20
+   /* Get segment that matches the digest. */
+   if (grub_json_getvalue (&segments, root, "segments") ||
+       grub_json_getsize (&size, &segments))
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get segments");
+-  for (j =3D 0; j < size; j++)
++  for (i =3D j, j =3D 0; j < size; j++)
+     {
+-      if (grub_json_getchild (&segment, &segments, i) ||
++      if (grub_json_getchild (&segment, &segments, j) ||
+ 	  grub_json_getuint64 (&idx, &segment, NULL) ||
+ 	  grub_json_getchild (&segment, &segment, 0) ||
+           luks2_parse_segment (s, &segment))
+-	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PRIu=
+GRUB_SIZE, i);
++	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PRIu=
+GRUB_SIZE, j);
+=20
+       if ((d->segments & (1 << idx)))
+ 	break;
+     }
+   if (j =3D=3D size)
+-    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %"P=
+RIuGRUB_SIZE);
++    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %"P=
+RIuGRUB_SIZE, i);
+=20
+   return GRUB_ERR_NONE;
+ }
 --=20
 2.28.0
 
 
---fdj2RfSjLxBAspz7
+--vKFfOv5t3oGVpiF+
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9CTCwACgkQVbJhu7ck
-PpTiXw/8CDbWKDUisBzfepY3BN6y/VqcMPfuf+Sc6IaPxw9GK3QuBFJ4zbNxXv6H
-lz7th90gHHl5KHhJ9swbk6CnCOfBVdyrdAgznru8K10wSidpj+wegJpQpwwYlXui
-s0ud3iQWYxaYmB1T4BXmLBK23bxcwVkpMmjgFu1uH83KD7fmgapk/+73o+0mnK4N
-cIJ+fpaDTkBT1rV1dC5svP39M3FWnD3twyCOgij7bZrl52TCZP2lQdLB9eXBs7li
-ahv0TJrYiFgyv5roa2VqwLf7wEjdNhJfu1RxUJxkUR31+EhEdsG3oXFB6kOhy+sQ
-7KkDHN5Ro4vs/TsoxhZHO2EvVs1Vj13B/QvV75Hfrrf3hQXCM+/5nmsogPYWiJ4s
-IXm9AQZv4venarZPWmxN2YR5OJQ93SgU83buECsZAHLv0x0JgNMGu7EIXRN2T2jA
-j3RD4KiOCBDrVUgCUNd5KlP24F+M+ljPSwj6YoEMZhSi1TW3n0PHfzd4rGDDtsZm
-MJLZwIfR8vx5R+1CgqgVSucXB9dNry6TCzJDRD6yyU6UBddEAIWlEIH5ZGyNbwGL
-dEHa+uV13CUjr3xt4w7q+Cm1nhx+HS3zNwGiB5IMD9/aij513w6aBYssj93Z2SjT
-GL6MFhkG0W88ekjFvL2I+1gIJCVLJImiXzVeX4bI4hQkYeu4xpU=
-=+8HB
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9CTOoACgkQVbJhu7ck
+PpTqiw//VRKVb4U41htFIJWDQ6o6cYpXo0leE9TPm31/cGEFHL1DsVoh5Zfsi+iX
+QJBMgOcpNLN1mIQIAQ/57W8vrF2JU8Ws41mAhyadauApgsk/Zi2QD2uw/81qxnnL
+ZsHts2vhrJZeaDnQFbKbNIsDbRD0D/tr/K96n7G9Z0ECNCZqNvwOUJi4yacvUBM5
+ZhS6xuBv2cxn4hWJBKr7rXCYBb6jkcZegfavDsZUqTN6UTwwlK6VNLxZZSpJWgn+
+MRFwejm7yie29awcHnJI7uqZXFltKq/ocWrXABqTTuMTYeuA5oYh0E+PzJaoMSaA
+ivTvMwRrm4Dlrz4lpmOVrHamjxjnmgd+htinqnHE2V6GZUdc+78/6lI1BWQtVn+E
+usosRowJVDR98A7TTpC87fySmEBid9pMAens94ZnfL2dIGu0OY9RItWGrv5gZJot
+OgAIRoY7V3+g/RrT82Sjlk/yQaZvc0kNOi4jTVqdqhHPSg0GRLh8khj5DskbHkg3
+L62PMzvMUMdlobFv2zcy4A1zIbu+Z2PPSqw1tdSJeL8WvyUahBkAaKJE+BrWp5zm
+pq51sA/VCDz/eovI/Fq3ZO0bnuZ1I7fAE8AHtcI0ePxHg8e1G6wZYkPWDsQovvg2
+YhpbA33D+2XgJSX/LPKA+SCexbY3kG8L2C1EIzbNNP/UVM9Fozo=
+=P9ZE
 -----END PGP SIGNATURE-----
 
---fdj2RfSjLxBAspz7--
+--vKFfOv5t3oGVpiF+--
 
