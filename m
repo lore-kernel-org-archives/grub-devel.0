@@ -1,67 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kA37k-00053Z-DE
-	for mharc-grub-devel@gnu.org; Sun, 23 Aug 2020 23:26:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55042)
+	id 1kA49E-0000Rx-Gv
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2020 00:31:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41968)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kA37i-00053R-L0
- for grub-devel@gnu.org; Sun, 23 Aug 2020 23:26:18 -0400
-Received: from mail-qk1-x742.google.com ([2607:f8b0:4864:20::742]:33297)
+ id 1kA49C-0000RW-PC
+ for grub-devel@gnu.org; Mon, 24 Aug 2020 00:31:54 -0400
+Received: from mail-qv1-xf43.google.com ([2607:f8b0:4864:20::f43]:34449)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kA37g-0003Z4-K9
- for grub-devel@gnu.org; Sun, 23 Aug 2020 23:26:18 -0400
-Received: by mail-qk1-x742.google.com with SMTP id p4so6291466qkf.0
- for <grub-devel@gnu.org>; Sun, 23 Aug 2020 20:26:15 -0700 (PDT)
+ id 1kA49A-000338-Gi
+ for grub-devel@gnu.org; Mon, 24 Aug 2020 00:31:54 -0400
+Received: by mail-qv1-xf43.google.com with SMTP id t6so3213694qvw.1
+ for <grub-devel@gnu.org>; Sun, 23 Aug 2020 21:31:51 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=tZhwIX2e0Ct6arBigX/74ANc2Sx6AelrmZnfxvsOKhc=;
- b=rFF2pdtKD0ZmarWOyo7hWQ6v5b+DiH+nEK73e9C3BVBnlgRZkiKmDEH7VAas2V+gyY
- dqN/6K/q6OnljfPr0WL8/DMs6CIo7KCHULN3suQHEg0K7jBAwp6ENOrtxA6la39hgPYc
- uBbbcx5eCsdMNI8aYHumQYS2Xwf2QStx5tB35ZHxh/DcxnRGZJjCcjHKN/5bL9zoykjC
- wj8zWGqlejtlLY+QPijStFQoxWeyBtXUwtXH2pxNRooaX+a9D0uZQgyFCMYs4k3fYbad
- VEx4RZHdVSsgkRy2cvvEO9VXHXwC5Xl2Z8PmzLO8YNvtDKbstm03mL52S/Pi4pAtiGWl
- D3mg==
+ bh=trkEG6zgSmfxwtZZDbBgwB2rLRqiNjS3Q00oSBE/xxM=;
+ b=pQiBp8fbr8yIitxlg44yZ+EVyj0z4oTFvIZEq5p7WsU95bZmeBiNlJIdF5MG+5dtPn
+ RPrg9Y3ficFXk4dn1sdjuMeH+0ETcwG0aLio0C+epXkNk+XDqA9ww+rIvQIheRtMrwYa
+ yZw+yzcX+iratW6Bkea1N5GHNyzi8Jo45T6CPfrE9P11QA8tmdZhcST4/frY6WUR4pRt
+ ihz+YroTJdaxd83ruNnm9OWU9YD5azS+xamyKHkdHjAkpteYxG6FqX0WD6NENYut6bZj
+ ZlHaUXFQ5gqEgFbooYxo/NhGXULaXEmG8A/LkvCxVsi9JcwhPp3qHe/2AEbGfeewL26U
+ 47HQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=tZhwIX2e0Ct6arBigX/74ANc2Sx6AelrmZnfxvsOKhc=;
- b=CtsqNfL65bPf8cGyaWxrGq3Zk91Qs5+GWNgeZOxem5n6Y5pK+90hgSVE2c8cXbtXVQ
- sOusrnhxwoQqW+Vel2qPJYDbeq7urm91LJ3gZQlOGwYk4kb7jG592TSJhzw7hYgBfwvZ
- uyYvIbxaaqHPtc5YBdayv4bxgWiFKa9+E9vTSVow/Hj6Wjlu3nkXtkRL75RQ5wE2DgpE
- B8vvwT2ccSwWG17oB6v/xrNI79pnayKSHNTT//TmsVeJc/ZFJ+4kb55v1hIbwU8EudUP
- rb/XNSRiMbin4hkZWQQvFhFMLm6ww1S6MVMkL0iIS60ezHOb3+l6C2e/UxmXsxsDdu0k
- hVsA==
-X-Gm-Message-State: AOAM5327Y5sVLvPOjYFIUb1X2mLZ4BSEfmF8hBSJrTa5vWxxwUwTQ47P
- xlo3CUQ+3knUHDWLLfeByDzxgg==
-X-Google-Smtp-Source: ABdhPJyMclzNYdJDpsAzYkbBg6UvG8hwq3sjPmIDFnwo6gqpnwWy19d2t/nTduTIgDeOtp3KV+1CTw==
-X-Received: by 2002:a37:6255:: with SMTP id w82mr3070072qkb.392.1598239575001; 
- Sun, 23 Aug 2020 20:26:15 -0700 (PDT)
+ bh=trkEG6zgSmfxwtZZDbBgwB2rLRqiNjS3Q00oSBE/xxM=;
+ b=bmpF5+j3yg9d78PScr8psqZm73zarihZPYEhcBUovo3VeNujbaGnpjOyl3soBeNcll
+ KRwxmAK84sdfF0cIgRN4h9jurGpsnLnuVYuMsBHzPkLn4u6pPny2DzG4Lyji8FjqtpJY
+ ugdzzXJXAqoq7msKCbVY6rDxm6i2TDQy6U5MphqYroSycEh6ezfvgI5QicwAZUhk8vDr
+ A6Inc0DxeFE/HGabli0m2xNu/0fz3GtM3+PKT5SQMnDDb3yNBcZLzvRSw1dEmlbVm0e0
+ NNUhC4DN8jSS6Fo2bK1qSfHzHqRenR9A5+K1Jlp1SFQ0n4wYSCJAkdL0AcONjAm8uj9K
+ tCQg==
+X-Gm-Message-State: AOAM533fhTjdQMlAEssHfZBFSyDhgqFfNdMzoiXmwsMvXWJDwweYXMaD
+ MLKb76TsRGmJD7O6bAvP76pJXqOwuEherg==
+X-Google-Smtp-Source: ABdhPJysP5mqrjcbR5iPRae5SavdAZkikoFH9QcecHFoOB0JrledJgdzh5vsthqlffat1GHE+ZejOQ==
+X-Received: by 2002:a05:6214:542:: with SMTP id
+ ci2mr3178862qvb.7.1598243511159; 
+ Sun, 23 Aug 2020 21:31:51 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([136.49.44.103])
- by smtp.gmail.com with ESMTPSA id z14sm9743550qtn.92.2020.08.23.20.26.14
+ by smtp.gmail.com with ESMTPSA id x2sm5828036qki.46.2020.08.23.21.31.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 23 Aug 2020 20:26:14 -0700 (PDT)
-Date: Sun, 23 Aug 2020 22:26:09 -0500
+ Sun, 23 Aug 2020 21:31:51 -0700 (PDT)
+Date: Sun, 23 Aug 2020 23:31:46 -0500
 From: Glenn Washburn <development@efficientek.com>
-To: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
-Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <daniel.kiper@oracle.com>,
- The development of GNU GRUB <grub-devel@gnu.org>
-Subject: Re: [PATCH] v6 for detached headers and key files
-Message-ID: <20200823222609.7903f531@crass-HP-ZBook-15-G2>
-In-Reply-To: <20200822002518.522553fc@primarylaptop.localdomain>
-References: <20200819150914.13673-1-GNUtoo@cyberdimension.org>
- <20200819135957.7d1583cc@crass-HP-ZBook-15-G2>
- <20200822002518.522553fc@primarylaptop.localdomain>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [CRYPTO-LUKS v1 03/19] cryptodisk: Incorrect calculation of
+ start sector for grub_disk_read in grub_cryptodisk_read.
+Message-ID: <20200823233146.0ca4278f@crass-HP-ZBook-15-G2>
+In-Reply-To: <20200823103903.GB100475@ncase.pks.im>
+References: <cover.1596196383.git.development@efficientek.com>
+ <87e472bcc95950cacefcf9ca60b1ae192d65b748.1596196383.git.development@efficientek.com>
+ <20200823103903.GB100475@ncase.pks.im>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::742;
- envelope-from=development@efficientek.com; helo=mail-qk1-x742.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f43;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf43.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -18
@@ -82,53 +83,85 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2020 03:26:18 -0000
+X-List-Received-Date: Mon, 24 Aug 2020 04:31:55 -0000
 
-On Sat, 22 Aug 2020 00:25:18 +0200
-Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org> wrote:
+On Sun, 23 Aug 2020 12:39:03 +0200
+Patrick Steinhardt <ps@pks.im> wrote:
 
-> On Wed, 19 Aug 2020 13:59:57 -0500
-> Glenn Washburn <development@efficientek.com> wrote:
+> On Fri, Jul 31, 2020 at 07:01:44AM -0500, Glenn Washburn wrote:
+> > Here dev is a grub_cryptodisk_t and dev->offset is offset in
+> > sectors of size native to the cryptodisk device. The sector is
+> > correctly transformed into native grub sector size, but then added
+> > to dev->offset which is not transformed. It would be nice if the
+> > type system would help us with this.
+> > 
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/disk/cryptodisk.c | 4 ++--
+> >  1 file changed, 2 insertions(+), 2 deletions(-)
+> > 
+> > diff --git a/grub-core/disk/cryptodisk.c
+> > b/grub-core/disk/cryptodisk.c index d8f66e9ef..2791a4870 100644
+> > --- a/grub-core/disk/cryptodisk.c
+> > +++ b/grub-core/disk/cryptodisk.c
+> > @@ -757,8 +757,8 @@ grub_cryptodisk_read (grub_disk_t disk,
+> > grub_disk_addr_t sector, size, sector, dev->offset);
+> >  
+> >    err = grub_disk_read (dev->source_disk,
+> > -			(sector << (disk->log_sector_size
+> > -				   - GRUB_DISK_SECTOR_BITS)) +
+> > dev->offset, 0,
+> > +			((sector + dev->offset) <<
+> > (disk->log_sector_size
+> > +						   -
+> > GRUB_DISK_SECTOR_BITS)), 0, size << disk->log_sector_size, buf);
+> >    if (err)
+> >      {
 > 
-> > I'm curious, are you using a virtual machine to test grub? If I
-> > understand correctly the above, you're using physical machines to
-> > test. I'm using qemu and generally testing with x86_64-efi.
+> So for LUKS2, we initialize `crypt->offset` with `crypt->offset =
+> grub_divmod64 (segment.offset, segment.sector_size, NULL)` where
+> `segment.offset` is the offset in bytes and `segment.sector_size` is
+> the sector size. So yup, it's in sectors.
 > 
-> I don't have a good vm setup for testing yet. I tried to create a self
-> contained test setup with qemu+coreboot+grub as a payload but it ended
-> up being too slow (probably due to my key sizes) and messy as I needed
-> to specify all the modules and I always missed some.
-
-I also had issues with things being too slow, like 15min to unlock a
-luks device.  I realized that it was because when cryptosetup adds a
-key to a luks device it sets the pbkdf iteration count such that it
-takes '--iter-time' (default 2 seconds) to unlock the master key. The
-problem was that I was creating the LUKS device outside the VM, but
-unlocking with the same iteration count inside the VM.  And obviously
-the code running inside the VM is a lot slower.  When I created LUKS
-keys with --pbkdf-force-iterations set to 1000, the minimum, the keys
-unlocked a lot faster in the VM.
-
-> For the v6 I ended up installed grub in /usr/local and then with
-> grub-install + grub-mkconfig on an x86_64 machine running Coreboot and
-> SeaBIOS.
+> For LUKS1, we do `newdev->offset = grub_be_to_cpu32
+> (header.payloadOffset)`, which also is in sectors of 512 bytes.
 > 
-> I then created two LVM partitions: one encrypted with the key and the
-> header inside, and another without a header to be opened, and I tested
-> by opening the later and accessing a file inside that I read with cat.
+> So the fix does seem correct to me, but I think it's incomplete as
+> we'd have to do the same for `grub_cryptodisk_write`.
 
-You may find my grub-shell-luks-tester script in my CRYPTOMOUNT-TEST
-patch set useful in doing tests in a virtual machine as it does a lot
-of the setup work. Its fairly flexible in that you can pass a
-cryptsetup script to control what the luks device looks like and a grub
-script to interact with the luks device.  Unfortunately, I'm not sure
-how to make it interactive yet in the VM (its real intention purpose is
-headless automated testing).
+Yep, good catch. I didn't even think to check for grub_cryptodisk_write
+since I tend to think of grub as read-only.  I'm actually not sure how
+to trigger a disk write in grub.  The only thing that comes to mind is
+I think there's a way to set some partition flags.  
 
-> So it was more manual but I could reuse the distribution installation
-> and configuration I already had.
-> 
-> Denis.
+> Out of curiosity: did you test these changes?
 
+Yes, these changes have definitely been tested.  In fact, I found these
+bugs precisely because I was trying to get grub to decrypt my LUKS2
+device which has a 4096 byte sector size.  Feeling like I wasn't
+getting much traction on my patches, I wrote the CRYPTOMOUNT-TEST patch
+series to allow independent verification of the bugs and my fixes.
+There are a series of tests for block sizes 1024, 2048, and 4096 which
+all are successful for me (all the sector size fixes are needed).
+
+Now that I'm looking at grub_cryptodisk_read again, it looks like the
+GRUB_UTIL part doesn't even take in to account the offset.  So that's
+probably not working either.  I'm not exactly sure how to test that
+code right yet either.
+
+> The offset should always
+> be a positive number, except with a detached header. So wouldn't we
+> always have hit this bug if this behaviour was indeed wrong?
+
+Yes, offset can only be zero in a detached header scenario.  The key
+here to why this issue was never hit is because LUKS1 and grub
+native disks have a hardcoded 512-byte sector size (ie.
+disk->log_sector_size == GRUB_DISK_SECTOR_BITS == 9 ).  So
+(disk->log_sector_size - GRUB_DISK_SECTOR_BITS) == 0 and x << 0 == x.
+Effectively, the bit shift was always a noop and still is for 512-byte
+sector cryptodisks, which is why the LUKS2 support also works in the
+default sector-size case of 512-bytes.
+
+Glenn
 
 
