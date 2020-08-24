@@ -1,66 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kA5sE-00016o-B2
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2020 02:22:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33598)
+	id 1kA5zi-00031V-KD
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2020 02:30:14 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34472)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kA5sC-00015z-Iy
- for grub-devel@gnu.org; Mon, 24 Aug 2020 02:22:28 -0400
-Received: from mail-io1-xd44.google.com ([2607:f8b0:4864:20::d44]:45383)
+ id 1kA5zh-00031N-O1
+ for grub-devel@gnu.org; Mon, 24 Aug 2020 02:30:13 -0400
+Received: from mail-io1-xd42.google.com ([2607:f8b0:4864:20::d42]:38839)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kA5sA-0006Hn-HU
- for grub-devel@gnu.org; Mon, 24 Aug 2020 02:22:28 -0400
-Received: by mail-io1-xd44.google.com with SMTP id u126so7479650iod.12
- for <grub-devel@gnu.org>; Sun, 23 Aug 2020 23:22:25 -0700 (PDT)
+ id 1kA5zf-0006zJ-Ux
+ for grub-devel@gnu.org; Mon, 24 Aug 2020 02:30:13 -0400
+Received: by mail-io1-xd42.google.com with SMTP id h4so7517930ioe.5
+ for <grub-devel@gnu.org>; Sun, 23 Aug 2020 23:30:11 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=BTi+Zy5YIazYOCuk6yxbKFEUZQ+vMIVH9p+LmpaC8Zs=;
- b=lTr4hKQG5zapp7K5ThLDFXQXLcB7s5w924ivjkxt/my9gQUEzBu+Nd/4+QbC7548rG
- RzGWoGvidXgnUyX+vCB8PUAI3A4NFfwpcYKAyInHKazpkjkul+qe+oXnCUfg6I8pEHzM
- 3HAiXoTDjksvJaMcRVT4ACGawM2G7VWMbqbbRm8TjhmUdZ5bqioDO+Gbkp7lmGJFjHuK
- WM6e41p/aaqhlwsv7jl7ag40RWClozRlTdDucY/cm+gqDThktxzmhM1UgcxeaXi6QtQG
- Z4m4wVf5BJqIFcxqIqinMCfZv3mmi5QZ/4m2IepDgco6b62n10KNfO0Afqm3QdDsbZNf
- 45+g==
+ bh=rlSryNnX5YDMGN2T/J3k0ktAzlr/+W5v4QMHjULYrQc=;
+ b=dANQbU2If1PfziufIlHtfBPfey5kSQEflkmPHk1+kxhGOZx++QzKF2zR2jV+IiPDgP
+ fj70/2SLiyw4ethKb6IYnqsw8y4cNOtrFeexaAtR8+9V35xQ5v1nQkW35OA5ts9RF5zG
+ 9T2slJR0iyn/NH7q4YY3iXx5CtTBzd8IC0eAIgiLgKxYB5w1Ma3Lv8DyOzaPike1wdyT
+ /hgQjxP5Bx+lkoL5HN52DpVPp6i7tAypKMFZMVFtVkHEavmcI8Aj5bn/4sYCQ5elRWPj
+ l+S/LMjxYOEFXag6shedgsL6Wf2ycal4z/sCWYsUb42RUdlgERyk98UpzLWRXG/q6AwJ
+ lyxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=BTi+Zy5YIazYOCuk6yxbKFEUZQ+vMIVH9p+LmpaC8Zs=;
- b=bprMAKCRpQlzJ1+idAFYpe0Zc0zz+2fgyC765VPUeBSbVJiJKM6c3mQ3Lozwaho5Wc
- c16gRjwMKSfLkReeOcvubBtWhp6YviN8eVYts4PSPb0AWRYm65tnD48rjoZyjaDE60K/
- teR3nImRSQHqDKQroLdMg4JlhK6tH6m1OStHXzC8nCpMxJwHN39HiG63ZKYNajNHsafu
- 6hHEOg5+IOsQ9E4Rf/dC99/1s4WnP2x/de7DitPDWIpaPCSHeAypX5Rk3bDK1LluoPRz
- 24KqOrush2I4Vg6uqUeR01GBS/yPwQu6hvpKFs9igSJUCvxZ2eFOIe6zmWq3d/E2Gl/I
- seCQ==
-X-Gm-Message-State: AOAM533kUHvWgndJW5VKWO1w2zjpkcrnHco7wpiYnSidARLVWAdAABuR
- vsl9Ox6uW5mqwKHY9fA638wf2g==
-X-Google-Smtp-Source: ABdhPJxZKWkvFNYON5uQHmektF55VX6EnTd1ZmmYV8l92+VAwSL2VJGl76jLQwOHa3HTZQsahb1U7Q==
-X-Received: by 2002:a05:6602:1495:: with SMTP id
- a21mr3664188iow.46.1598250145008; 
- Sun, 23 Aug 2020 23:22:25 -0700 (PDT)
+ bh=rlSryNnX5YDMGN2T/J3k0ktAzlr/+W5v4QMHjULYrQc=;
+ b=GY97veKNhecTAhPBis/hiLyfqYLmBCOvdE6GaE3njFO+0n74ORuvv+dlAoHmlnfbxO
+ /jjlxa9dwu2JXnCeYf1CFwgaqcBmEXjXyZ6IFSPHT1LF5rC7pjCf3G2nNh8xJGI9MOY9
+ mkKc8k/pwAxzyEkXsUY+zTolIMChS5VdjpG5BYrdO3ADhkJHIyHAcs/Eszl9w0XCoCpF
+ MWxat2jDG/QxUDcDr6so571TSjnS8wEtt8mEAozHrq4ig9y/Mf4+8m7WGmVRI9zvRfsq
+ 9r64DTqSinpF9oUOxH5ncZACGee1gE9w/stmQ2sjEWjvWvHGWM23DU+29QFmuY6n8/fR
+ PMVw==
+X-Gm-Message-State: AOAM530g6PNOs0grFumyBFv5lXqc6LUTbjTdW26oMhjFiyj5oT7bS+AP
+ yEC9qdiC1ZFaNqTRwXFeyxNFiw==
+X-Google-Smtp-Source: ABdhPJxP2dmK1Mxd90C5tPxMgSJCX0W++QzPzYS2aENx91h+Hc9o4wqQwKc1n5GBb0jc1Kgkt/XC1g==
+X-Received: by 2002:a02:c502:: with SMTP id s2mr4273689jam.122.1598250610645; 
+ Sun, 23 Aug 2020 23:30:10 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([136.49.44.103])
- by smtp.gmail.com with ESMTPSA id x185sm6256961iof.41.2020.08.23.23.22.24
+ by smtp.gmail.com with ESMTPSA id j10sm6728667ili.86.2020.08.23.23.30.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 23 Aug 2020 23:22:24 -0700 (PDT)
-Date: Mon, 24 Aug 2020 01:22:20 -0500
+ Sun, 23 Aug 2020 23:30:10 -0700 (PDT)
+Date: Mon, 24 Aug 2020 01:30:05 -0500
 From: Glenn Washburn <development@efficientek.com>
 To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 0/9] Cryptodisk fixes for v2.06
-Message-ID: <20200824012220.0fb938b7@crass-HP-ZBook-15-G2>
-In-Reply-To: <cover.1598179677.git.ps@pks.im>
+Cc: The development of GNU GRUB <grub-devel@gnu.org>, Denis 'GNUtoo' Carikli
+ <GNUtoo@cyberdimension.org>, Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH 3/9] luks2: Fix use of incorrect index and some error
+ messages
+Message-ID: <20200824013005.42744105@crass-HP-ZBook-15-G2>
+In-Reply-To: <7cf9d9526dbbc1df2ef2fc10062642d3689a1a54.1598179677.git.ps@pks.im>
 References: <cover.1598179677.git.ps@pks.im>
+ <7cf9d9526dbbc1df2ef2fc10062642d3689a1a54.1598179677.git.ps@pks.im>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d44;
- envelope-from=development@efficientek.com; helo=mail-io1-xd44.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::d42;
+ envelope-from=development@efficientek.com; helo=mail-io1-xd42.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -18
@@ -81,85 +82,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2020 06:22:28 -0000
+X-List-Received-Date: Mon, 24 Aug 2020 06:30:13 -0000
 
-On Sun, 23 Aug 2020 12:59:47 +0200
-Patrick Steinhardt <ps@pks.im> wrote:
-
-> Hi,
-> 
-> I've sifted through the mailing list contents of the last few months
-> to cherry-pick cryptodisk bugfixes which I think should be included
-> in the v2.06 release. I've found the following 9 patches from Glenn
-> and me which should probably be included, separated them out from
-> their respective patch series and made them play nice with each other.
-> 
-> This patch series shouldn't be applied as-is, but my intention is
-> instead to bundle all fixes which apply to v2.06 in a single thread to
-> make discussion easier and help us keep track of what needs to be
-> done. I've got some comments which I've sent to the original threads
-> already and added notes below.
-> 
-> - luks2: grub_cryptodisk_t->total_length is the max number of device
->   native sectors
-> 
->     I'm not sure if this fix is correct, mostly because I think that
->     `grub_disk_get_size` is buggy already: it returns sectors for
->     partitions and the total size for disks. So I do think we need
->     another patch to fix that function, too.
-
-Its not clear to me what "total size" means here.  However,
-`grub_disk_get_size` returns sectors for non-partition disks as well.
-Note, that it returns the total number of grub native sector-sized
-sectors (ie 512 byte sectors).  I do think that the _size suffix is
-misleading and should be named `grub_disk_get_sectors` or something
-similar.
-
-Is there something I can do to clear up the uncertainty around this
-fix?  I suspect part of the confusion lies in the fact that the
-total_length field is actually in cryptodisk sector-sized sectors. We
-know this because in `grub_cryptodisk_open` in cryptodisk.c the
-total_length field is being set unmodified to the total_sectors field of
-a `grub_disk_t` and `grub_disk_get_size` assume that total_sectors
-needs to be converted from disk native to grub native sector-sized
-sectors.
-
-> - cryptodisk: Incorrect calculation of start sector for grub_disk_read
->   in grub_cryptodisk_read
-> 
->     The patch looks correct to me and matches what both LUKS and LUKS2
->     on-disk format say. But I'm surprised our code ever worked
-> correctly without this fix, which does make me feel uncomfortable.
-
-In case its missed, I've explained this in my response to your response
-to my original patch.
-
-> - cryptodisk: Properly handle non-512 byte sized sectors
-> 
->     Should we pick this for v2.06? It definitely fixes things, but
-> also feels a bit like feature-enablement.
-
-I see you fixed the bug in my patch where IV_PLAIN IVs were not being
-calculated, thanks.  Considering grubs slow release cycle, I think its
-better to include this or at least make a note that non-512-byte
-sectors are currently not supported and have cryptomount fail with an
-appropriate error message if it detects trying to open a LUKS2 device
-with sector size not equal to 512.  As it is, I think LUKS2 support
-will have people thinking that non-default sector sizes are supported.
-
-> I've added my Reviewed-by to those patches which look obviously
-> correct to me.
-> 
-> Glenn, please let me know if this somehow interferes with your work or
-> if you'd like to handle upstreaming of those fixes yourself.
-
-I would like to get these patches in a quickly as possible and I
-suspect this patchset is probably that route, so I'm pleased to have
-these patches in here.  
-
-As a reminder, my CRYPTOMOUNT-TESTS patchset can test the full patch
-set (not individual patches because non-512-byte sector support
-requires multiple patches in this patchset).
+Was it intentional to include the old/original version of this patch
+which you requested to be changed to make it more readable?  There is
+an updated patch with subject "[CRYPTO-LUKS v1 18/19] luks2: Fix use of
+incorrect index and some error messages.".
 
 Glenn
+
+On Sun, 23 Aug 2020 13:03:07 +0200
+Patrick Steinhardt <ps@pks.im> wrote:
+
+> From: Glenn Washburn <development@efficientek.com>
+> 
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> Reviewed-by: Patrick Steinhardt <ps@pks.im>
+> ---
+>  grub-core/disk/luks2.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
+> 
+> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> index e3ff7c83d..200f81d3a 100644
+> --- a/grub-core/disk/luks2.c
+> +++ b/grub-core/disk/luks2.c
+> @@ -275,34 +275,34 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
+> grub_luks2_digest_t *d, grub_luks2_s return grub_error
+> (GRUB_ERR_BAD_ARGUMENT, "Could not get digests"); for (j = 0; j <
+> size; j++) {
+> -      if (grub_json_getchild (&digest, &digests, i) ||
+> +      if (grub_json_getchild (&digest, &digests, j) ||
+>            grub_json_getchild (&digest, &digest, 0) ||
+>            luks2_parse_digest (d, &digest))
+> -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
+> digest %"PRIuGRUB_SIZE, i);
+> +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
+> digest %"PRIuGRUB_SIZE, j); 
+>        if ((d->keyslots & (1 << idx)))
+>  	break;
+>      }
+>    if (j == size)
+> -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
+> keyslot %"PRIuGRUB_SIZE);
+> +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
+> keyslot %"PRIuGRUB_SIZE, i); 
+>    /* Get segment that matches the digest. */
+>    if (grub_json_getvalue (&segments, root, "segments") ||
+>        grub_json_getsize (&size, &segments))
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get
+> segments");
+> -  for (j = 0; j < size; j++)
+> +  for (i = j, j = 0; j < size; j++)
+>      {
+> -      if (grub_json_getchild (&segment, &segments, i) ||
+> +      if (grub_json_getchild (&segment, &segments, j) ||
+>  	  grub_json_getuint64 (&idx, &segment, NULL) ||
+>  	  grub_json_getchild (&segment, &segment, 0) ||
+>            luks2_parse_segment (s, &segment))
+> -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
+> segment %"PRIuGRUB_SIZE, i);
+> +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
+> segment %"PRIuGRUB_SIZE, j); 
+>        if ((d->segments & (1 << idx)))
+>  	break;
+>      }
+>    if (j == size)
+> -    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
+> digest %"PRIuGRUB_SIZE);
+> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
+> digest %"PRIuGRUB_SIZE, i); 
+>    return GRUB_ERR_NONE;
+>  }
 
