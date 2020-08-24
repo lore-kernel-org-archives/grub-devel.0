@@ -1,73 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kA61I-0003kj-Hg
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2020 02:31:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34796)
+	id 1kA62X-0004DN-0t
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2020 02:33:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34964)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kA61G-0003kV-6t
- for grub-devel@gnu.org; Mon, 24 Aug 2020 02:31:51 -0400
-Received: from out3-smtp.messagingengine.com ([66.111.4.27]:53715)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kA62V-0004D5-PK
+ for grub-devel@gnu.org; Mon, 24 Aug 2020 02:33:07 -0400
+Received: from out3-smtp.messagingengine.com ([66.111.4.27]:50141)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kA61E-0007Hk-0G
- for grub-devel@gnu.org; Mon, 24 Aug 2020 02:31:49 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kA62U-0007Md-AF
+ for grub-devel@gnu.org; Mon, 24 Aug 2020 02:33:07 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.nyi.internal (Postfix) with ESMTP id D6EB85C00C9;
- Mon, 24 Aug 2020 02:31:46 -0400 (EDT)
+ by mailout.nyi.internal (Postfix) with ESMTP id DD6B75C00DA;
+ Mon, 24 Aug 2020 02:33:05 -0400 (EDT)
 Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Mon, 24 Aug 2020 02:31:46 -0400
+ by compute3.internal (MEProxy); Mon, 24 Aug 2020 02:33:05 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=o8A2gKVTPsYamSVhr8xchfmEwgU
- YO7pXBJPW00VSyno=; b=BvihOxnjxle3SZfQo7+zc9SYT7Lkg74trU6O8h8WlKD
- aLkphg9/izOnyoJVJDhyDB4DukHLOPoraIbbXIn4nPi1QcSmVXbg6eJSyGeRmX+3
- oA7gUFEXxRskUiJhtR+uGn0YiayMK+B62L4V/2lyAy7N1SxGleKp7DLEJVOqPtLt
- 28Rsn/J4wSwA/2Oq1zg4V2gqTqj+49o95vd2qYxy05U6tmcgPCr8SdXxloDXuX8P
- T4SLmPjvXp0bCuH0R7UZLTTU3uv9Wp2oFcYPIoRkMgKC4ClNTPAH2KP5OxSC2PBj
- LRJzdTjCux/5d1QJxzfshTBB6ZHzNzR6V7OFZwg1AEg==
+ :content-type:in-reply-to; s=fm1; bh=q6mlGfRd1ws8qGXANOF5ITr+bRq
+ mjRtTaPQ+bvAUx8U=; b=a/7hlEk/qxPWzImLSke820Fu1FZqC2Uvo2ZQ3LPiKSz
+ 9tpTuawPlalkcJJxzRCdH/ItnKMCLvEI405tCpgk7s/2OcP2Iy1AD2wq/aOBjUKM
+ AohvRJ6ZhApD8wSOPderdaE6MF8TGpYBThg/B08OwEz9dAShHHCIBCFMhHYajZft
+ bnP7W4Jclet5gDBWSlQMQ4PDqkrVRSXrVxOkiYFeFvtgoQ/Uy59KKI6MfB5kqwVV
+ BHORJy+uBIvh9B2E6K1vcEUy2o82SL25gQDmHUbXIH+NV/Qq9mWPx1U0e75DW37y
+ 8C6l/bLe8jMcRvQoYy8oujejxKObiWBnurVJ4fiBmmw==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=o8A2gK
- VTPsYamSVhr8xchfmEwgUYO7pXBJPW00VSyno=; b=oqvie4QKDgtRkFvntvnXaR
- AiD7lUDkHgyZ++b9KG5pPBs/LnHLDtTxDUH7JtU1tM/EAOw4SFwgA4fVXYrMUQa4
- 0MBn1ZxsMyxrvJ1i811jXy3Yc57q3EPA4cWyMoAX81TWeIncogw3nQ0lFnevFee/
- LEHf//Brnn+l35P6Y7wuceyejaBFPqed1+8n7RU+qJOGsOSYwNeRla9Hz/IhBEUl
- 0xqeyq2+2aqvMtnKgw9oVu2+jgNk/lKwuZ2ddIGY3n3ESEhBOrMMg90GQp86b17o
- STp8Ck/NAReSEhFMJmQoaZQG1uaO+I1Mm4ETDkdHTvR+z0pVxwKwDXvojWS3pCVg
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=q6mlGf
+ Rd1ws8qGXANOF5ITr+bRqmjRtTaPQ+bvAUx8U=; b=XZd3pDLmVg6s7YQ+md3SMo
+ Zz0f0MIkpfL0FyY4Ip3S09+UA298zeNObcG8N6XLao1B0vCf5r77UVxEEhGi0REU
+ d/cjdxKOUbo099MR0ZumhLDHYgMdh87o1KyYx/KS7CTQV8j8dFvjtipxoFHInbGR
+ HnK2N6n2cnQ6STC32aM3wX0SDXtRiIn5NYjov/XPw325wF0xGbJufFufikXyOZ65
+ ucVPpXxuA345xToinS23h16AZe99eoMHB5GsQyEL7R0mb0P6ehim04qaX3GQg1jQ
+ kn+yj8SM220aMaoT5iXjuOLvvPS0yVE/dQH+4qchdylQf+7f/hNHovxotP3oi5FQ
  ==
-X-ME-Sender: <xms:0l5DX3AiAxzquR73lUjL_I_m0_DnUU1-ZCzZe1zpYWHWcMMWQx1XQA>
+X-ME-Sender: <xms:IV9DX8duNo9NeiACzeA7MJAC8S1XP-zTreH3_PyCrf407IqG-pR6kw>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedruddujedgkeefucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
  cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
  tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
  hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
- ucfkphepjeejrdduuddrhedvrdejieenucevlhhushhtvghrufhiiigvpedtnecurfgrrh
+ ucfkphepjeejrdduuddrhedvrdejieenucevlhhushhtvghrufhiiigvpedunecurfgrrh
  grmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:0l5DX9hlfOXgylYDmUhXvHuNQ2rF9zUi3pNzuye1yizbfGvtjG6wow>
- <xmx:0l5DXynF96Ny_HNIJgIH_QJe1EwVTIiRDsR2BADJ57OZj7HaqGy2Lw>
- <xmx:0l5DX5w0UQALHpTRNL7HPFJliRZu5cIHzWIiWwOog8r0xbePNB41eg>
- <xmx:0l5DX17-niTAB0ovBj1gBz7-2YIi8m5WnqpXN54m9WAUe1TdJMLtoA>
+X-ME-Proxy: <xmx:IV9DX-MQHtv0sXho2vUSCYqWBf3D60xal23_0Sf01GxvbvRyOTj-kw>
+ <xmx:IV9DX9h6nbFiqClseMW94y_J5aIpH3OuaA26xZlbtqCEfA6C29MjmA>
+ <xmx:IV9DXx_KbvB7aZbexVKc87WNxF8QgU660qf0FEVfbLzrJE4eKTpnrQ>
+ <xmx:IV9DX-0aHsZr-vYjEMGVbszRCdjhs2IruP81tRPoTiyuju2h-lV8hQ>
 Received: from vm-mail.pks.im (x4d0b344c.dyn.telefonica.de [77.11.52.76])
- by mail.messagingengine.com (Postfix) with ESMTPA id A619C30600A9;
- Mon, 24 Aug 2020 02:31:45 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id A687030600A9;
+ Mon, 24 Aug 2020 02:33:04 -0400 (EDT)
 Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 81b064b7
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id e6870680
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Mon, 24 Aug 2020 06:31:41 +0000 (UTC)
-Date: Mon, 24 Aug 2020 08:31:47 +0200
+ Mon, 24 Aug 2020 06:33:03 +0000 (UTC)
+Date: Mon, 24 Aug 2020 08:33:08 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 0/9] Cryptodisk fixes for v2.06
-Message-ID: <20200824063147.GB953@tanuki.pks.im>
+Subject: Re: [PATCH 3/9] luks2: Fix use of incorrect index and some error
+ messages
+Message-ID: <20200824063308.GC953@tanuki.pks.im>
 References: <cover.1598179677.git.ps@pks.im>
- <20200824012220.0fb938b7@crass-HP-ZBook-15-G2>
+ <7cf9d9526dbbc1df2ef2fc10062642d3689a1a54.1598179677.git.ps@pks.im>
+ <20200824013005.42744105@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="Pd0ReVV5GZGQvF3a"
+ protocol="application/pgp-signature"; boundary="H8ygTp4AXg6deix2"
 Content-Disposition: inline
-In-Reply-To: <20200824012220.0fb938b7@crass-HP-ZBook-15-G2>
+In-Reply-To: <20200824013005.42744105@crass-HP-ZBook-15-G2>
 Received-SPF: pass client-ip=66.111.4.27; envelope-from=ps@pks.im;
  helo=out3-smtp.messagingengine.com
 X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/24 02:31:46
@@ -91,119 +94,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2020 06:31:51 -0000
+X-List-Received-Date: Mon, 24 Aug 2020 06:33:08 -0000
 
 
---Pd0ReVV5GZGQvF3a
+--H8ygTp4AXg6deix2
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Aug 24, 2020 at 01:22:20AM -0500, Glenn Washburn wrote:
-> On Sun, 23 Aug 2020 12:59:47 +0200
-> Patrick Steinhardt <ps@pks.im> wrote:
->=20
-> > Hi,
-> >=20
-> > I've sifted through the mailing list contents of the last few months
-> > to cherry-pick cryptodisk bugfixes which I think should be included
-> > in the v2.06 release. I've found the following 9 patches from Glenn
-> > and me which should probably be included, separated them out from
-> > their respective patch series and made them play nice with each other.
-> >=20
-> > This patch series shouldn't be applied as-is, but my intention is
-> > instead to bundle all fixes which apply to v2.06 in a single thread to
-> > make discussion easier and help us keep track of what needs to be
-> > done. I've got some comments which I've sent to the original threads
-> > already and added notes below.
-> >=20
-> > - luks2: grub_cryptodisk_t->total_length is the max number of device
-> >   native sectors
-> >=20
-> >     I'm not sure if this fix is correct, mostly because I think that
-> >     `grub_disk_get_size` is buggy already: it returns sectors for
-> >     partitions and the total size for disks. So I do think we need
-> >     another patch to fix that function, too.
->=20
-> Its not clear to me what "total size" means here.  However,
-> `grub_disk_get_size` returns sectors for non-partition disks as well.
-> Note, that it returns the total number of grub native sector-sized
-> sectors (ie 512 byte sectors).  I do think that the _size suffix is
-> misleading and should be named `grub_disk_get_sectors` or something
-> similar.
+On Mon, Aug 24, 2020 at 01:30:05AM -0500, Glenn Washburn wrote:
+> Was it intentional to include the old/original version of this patch
+> which you requested to be changed to make it more readable?  There is
+> an updated patch with subject "[CRYPTO-LUKS v1 18/19] luks2: Fix use of
+> incorrect index and some error messages.".
 
-Oh, yeah. I've misunderstood the translation from disk sector size to
-GRUB-native sector size.
-
-I heavily agree with you that there should be some code cleanup after
-v2.06 which does s/grub_disk_get_size/grub_disk_get_sectors/ for this
-and other related code. It's just too easy to shoot yourself in the foot
-here if you're not knowing a 100% what you're doing.
-
-> Is there something I can do to clear up the uncertainty around this
-> fix?  I suspect part of the confusion lies in the fact that the
-> total_length field is actually in cryptodisk sector-sized sectors. We
-> know this because in `grub_cryptodisk_open` in cryptodisk.c the
-> total_length field is being set unmodified to the total_sectors field of
-> a `grub_disk_t` and `grub_disk_get_size` assume that total_sectors
-> needs to be converted from disk native to grub native sector-sized
-> sectors.
-
-No, I've read it again and will add my Reviewed-by for this patch.
-
-> > - cryptodisk: Properly handle non-512 byte sized sectors
-> >=20
-> >     Should we pick this for v2.06? It definitely fixes things, but
-> > also feels a bit like feature-enablement.
->=20
-> I see you fixed the bug in my patch where IV_PLAIN IVs were not being
-> calculated, thanks.  Considering grubs slow release cycle, I think its
-> better to include this or at least make a note that non-512-byte
-> sectors are currently not supported and have cryptomount fail with an
-> appropriate error message if it detects trying to open a LUKS2 device
-> with sector size not equal to 512.  As it is, I think LUKS2 support
-> will have people thinking that non-default sector sizes are supported.
-
-I should've added a note in here about my fixup. And let's do
-include it then.
-
-> > I've added my Reviewed-by to those patches which look obviously
-> > correct to me.
-> >=20
-> > Glenn, please let me know if this somehow interferes with your work or
-> > if you'd like to handle upstreaming of those fixes yourself.
->=20
-> I would like to get these patches in a quickly as possible and I
-> suspect this patchset is probably that route, so I'm pleased to have
-> these patches in here. =20
->=20
-> As a reminder, my CRYPTOMOUNT-TESTS patchset can test the full patch
-> set (not individual patches because non-512-byte sector support
-> requires multiple patches in this patchset).
-
-I'll have a look at that patchset soonish.
+Nope, not at all. I've briefly wondered about the `i = j` thing again
+but didn't connect the dots. I'll replace it with the newer version in
+v2 of this patch series.
 
 Patrick
 
---Pd0ReVV5GZGQvF3a
+--H8ygTp4AXg6deix2
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9DXtIACgkQVbJhu7ck
-PpQsQBAAnLXoiWVzTX9ex3aOtegZWadPXrZA/CDKr4/yTbq0QQ2Vao/8RdTtlrvh
-KBd64dLDR6Pw5eQZ3SljgYSFI2+wSPb/4S6He2V9f+J5m/kpBVn2jiAdxOVVz03O
-RdgGTzbZ/rj9+33wbx06OG57f0PZRVmY47KFMMqpp7m/swXt1sNndi3DKm5gZQjL
-MdoRktxC55lfkX3UGjDnS2SGtPQ8vf76CAIkA6rR1MnL4daTtyVEOpVD8cKYenQ+
-2pSpZ+dTdLtWYJ4NG9Jo5uFmprxcAPvA/F5EHibyuTPgV+tzBduSv9//gIh+mERh
-Oriz4241Ckue9nP2FcfaYw0tB7V++K02N3br4jZgQiTM3H3kAgA8DSMpXmQ0i7+f
-0BU8eQUJarI/OlQOgsJJkuo6Iyb315457+18KBbS6cq8exLX1wLkHumsISW6GvJc
-QWTz4kswtSBVFWM3hKC5SfKa/Kp3qbeZBVVK3HtxBgSr0KEtoqWlT6dSRn1kWnF1
-c97kBPEuH0ANdM5AdJkKcNdZAlOOTpuhQdduUHj22VFUqQHsCeKIkRfEHoTn6dsY
-U5N1D3I7S2ycMH/WUrqB4C3QjzcYFXir75IfW8XhD7FsfFegStgYfa/4YBsEeTj5
-662/GfalaUdvZzYK9pQvrBBdCX/c/jrISuvqDev5gDnYs6Rsts0=
-=FTSl
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9DXyQACgkQVbJhu7ck
+PpQ0Mw//S5Ed9i88QkZUhU73Ei+f3E1aICE5LrSsdB9e72jz31oEUDUDY2baYBz9
+CjWymFnQA1mbYhDV1KIUxi4qz5P42p5xGbHRLQPKLHlZ2iZx1NDQTz4uleUgUbhM
+Mz+i3VloQxVEhApYv3pmUQKTBWwVO6vOZesoZdl8NCgXXoqSDLQQjAo33nBPLOaf
+Q8+GT3ZWI+ccgEgCWhUPMvnrZATH/z/UH8fCfqIYB5jMLYlddnW54FC23mk5k8UA
+fxkf3ebPr1WdkWd85eGH1Wr/xwM6zozdhLAyUKJ20Zk+BxORW0pqyyzpLckV72XF
+MI0KZXdGor3Vfb4eWspKDhMUQ4yPUqteslgrHembyqYRQyP5vRHdHPKx7XsFiYqO
+Q9QQkamueIJvMlJSfncNx5KXja/KwMsRrcEQB5voKXtqIKr2vPe4wB71CqIg4QMG
+hWFJqsdVsudnpKSEEQGLruvOvPhbmNiM6lU5hDvRZoxkDy1HOSIe928Ia4RzksyC
+i/y4uohWijlmDgR5QEY3vFk3v0oFDrNQD7Us1pHAkRCs7ymyBGATIvmFjraXAO5G
+8lah32hd/BEWHwZHAAku12phYPvqMQe4xTQUcx69nqgDn6UEZmF1Hh8l8yvnAWhw
+BQynXwn25FR2jQn/k8zotk1ftdsD3hErEu5pMz88DmBT1l72ryk=
+=zZJq
 -----END PGP SIGNATURE-----
 
---Pd0ReVV5GZGQvF3a--
+--H8ygTp4AXg6deix2--
 
