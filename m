@@ -1,75 +1,84 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kA5zi-00031V-KD
-	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2020 02:30:14 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34472)
+	id 1kA61I-0003kj-Hg
+	for mharc-grub-devel@gnu.org; Mon, 24 Aug 2020 02:31:52 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34796)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kA5zh-00031N-O1
- for grub-devel@gnu.org; Mon, 24 Aug 2020 02:30:13 -0400
-Received: from mail-io1-xd42.google.com ([2607:f8b0:4864:20::d42]:38839)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kA5zf-0006zJ-Ux
- for grub-devel@gnu.org; Mon, 24 Aug 2020 02:30:13 -0400
-Received: by mail-io1-xd42.google.com with SMTP id h4so7517930ioe.5
- for <grub-devel@gnu.org>; Sun, 23 Aug 2020 23:30:11 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=rlSryNnX5YDMGN2T/J3k0ktAzlr/+W5v4QMHjULYrQc=;
- b=dANQbU2If1PfziufIlHtfBPfey5kSQEflkmPHk1+kxhGOZx++QzKF2zR2jV+IiPDgP
- fj70/2SLiyw4ethKb6IYnqsw8y4cNOtrFeexaAtR8+9V35xQ5v1nQkW35OA5ts9RF5zG
- 9T2slJR0iyn/NH7q4YY3iXx5CtTBzd8IC0eAIgiLgKxYB5w1Ma3Lv8DyOzaPike1wdyT
- /hgQjxP5Bx+lkoL5HN52DpVPp6i7tAypKMFZMVFtVkHEavmcI8Aj5bn/4sYCQ5elRWPj
- l+S/LMjxYOEFXag6shedgsL6Wf2ycal4z/sCWYsUb42RUdlgERyk98UpzLWRXG/q6AwJ
- lyxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=rlSryNnX5YDMGN2T/J3k0ktAzlr/+W5v4QMHjULYrQc=;
- b=GY97veKNhecTAhPBis/hiLyfqYLmBCOvdE6GaE3njFO+0n74ORuvv+dlAoHmlnfbxO
- /jjlxa9dwu2JXnCeYf1CFwgaqcBmEXjXyZ6IFSPHT1LF5rC7pjCf3G2nNh8xJGI9MOY9
- mkKc8k/pwAxzyEkXsUY+zTolIMChS5VdjpG5BYrdO3ADhkJHIyHAcs/Eszl9w0XCoCpF
- MWxat2jDG/QxUDcDr6so571TSjnS8wEtt8mEAozHrq4ig9y/Mf4+8m7WGmVRI9zvRfsq
- 9r64DTqSinpF9oUOxH5ncZACGee1gE9w/stmQ2sjEWjvWvHGWM23DU+29QFmuY6n8/fR
- PMVw==
-X-Gm-Message-State: AOAM530g6PNOs0grFumyBFv5lXqc6LUTbjTdW26oMhjFiyj5oT7bS+AP
- yEC9qdiC1ZFaNqTRwXFeyxNFiw==
-X-Google-Smtp-Source: ABdhPJxP2dmK1Mxd90C5tPxMgSJCX0W++QzPzYS2aENx91h+Hc9o4wqQwKc1n5GBb0jc1Kgkt/XC1g==
-X-Received: by 2002:a02:c502:: with SMTP id s2mr4273689jam.122.1598250610645; 
- Sun, 23 Aug 2020 23:30:10 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([136.49.44.103])
- by smtp.gmail.com with ESMTPSA id j10sm6728667ili.86.2020.08.23.23.30.10
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 23 Aug 2020 23:30:10 -0700 (PDT)
-Date: Mon, 24 Aug 2020 01:30:05 -0500
-From: Glenn Washburn <development@efficientek.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>, Denis 'GNUtoo' Carikli
- <GNUtoo@cyberdimension.org>, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 3/9] luks2: Fix use of incorrect index and some error
- messages
-Message-ID: <20200824013005.42744105@crass-HP-ZBook-15-G2>
-In-Reply-To: <7cf9d9526dbbc1df2ef2fc10062642d3689a1a54.1598179677.git.ps@pks.im>
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kA61G-0003kV-6t
+ for grub-devel@gnu.org; Mon, 24 Aug 2020 02:31:51 -0400
+Received: from out3-smtp.messagingengine.com ([66.111.4.27]:53715)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kA61E-0007Hk-0G
+ for grub-devel@gnu.org; Mon, 24 Aug 2020 02:31:49 -0400
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailout.nyi.internal (Postfix) with ESMTP id D6EB85C00C9;
+ Mon, 24 Aug 2020 02:31:46 -0400 (EDT)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute3.internal (MEProxy); Mon, 24 Aug 2020 02:31:46 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm1; bh=o8A2gKVTPsYamSVhr8xchfmEwgU
+ YO7pXBJPW00VSyno=; b=BvihOxnjxle3SZfQo7+zc9SYT7Lkg74trU6O8h8WlKD
+ aLkphg9/izOnyoJVJDhyDB4DukHLOPoraIbbXIn4nPi1QcSmVXbg6eJSyGeRmX+3
+ oA7gUFEXxRskUiJhtR+uGn0YiayMK+B62L4V/2lyAy7N1SxGleKp7DLEJVOqPtLt
+ 28Rsn/J4wSwA/2Oq1zg4V2gqTqj+49o95vd2qYxy05U6tmcgPCr8SdXxloDXuX8P
+ T4SLmPjvXp0bCuH0R7UZLTTU3uv9Wp2oFcYPIoRkMgKC4ClNTPAH2KP5OxSC2PBj
+ LRJzdTjCux/5d1QJxzfshTBB6ZHzNzR6V7OFZwg1AEg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=o8A2gK
+ VTPsYamSVhr8xchfmEwgUYO7pXBJPW00VSyno=; b=oqvie4QKDgtRkFvntvnXaR
+ AiD7lUDkHgyZ++b9KG5pPBs/LnHLDtTxDUH7JtU1tM/EAOw4SFwgA4fVXYrMUQa4
+ 0MBn1ZxsMyxrvJ1i811jXy3Yc57q3EPA4cWyMoAX81TWeIncogw3nQ0lFnevFee/
+ LEHf//Brnn+l35P6Y7wuceyejaBFPqed1+8n7RU+qJOGsOSYwNeRla9Hz/IhBEUl
+ 0xqeyq2+2aqvMtnKgw9oVu2+jgNk/lKwuZ2ddIGY3n3ESEhBOrMMg90GQp86b17o
+ STp8Ck/NAReSEhFMJmQoaZQG1uaO+I1Mm4ETDkdHTvR+z0pVxwKwDXvojWS3pCVg
+ ==
+X-ME-Sender: <xms:0l5DX3AiAxzquR73lUjL_I_m0_DnUU1-ZCzZe1zpYWHWcMMWQx1XQA>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedruddujedgkeefucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
+ hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
+ ucfkphepjeejrdduuddrhedvrdejieenucevlhhushhtvghrufhiiigvpedtnecurfgrrh
+ grmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
+X-ME-Proxy: <xmx:0l5DX9hlfOXgylYDmUhXvHuNQ2rF9zUi3pNzuye1yizbfGvtjG6wow>
+ <xmx:0l5DXynF96Ny_HNIJgIH_QJe1EwVTIiRDsR2BADJ57OZj7HaqGy2Lw>
+ <xmx:0l5DX5w0UQALHpTRNL7HPFJliRZu5cIHzWIiWwOog8r0xbePNB41eg>
+ <xmx:0l5DX17-niTAB0ovBj1gBz7-2YIi8m5WnqpXN54m9WAUe1TdJMLtoA>
+Received: from vm-mail.pks.im (x4d0b344c.dyn.telefonica.de [77.11.52.76])
+ by mail.messagingengine.com (Postfix) with ESMTPA id A619C30600A9;
+ Mon, 24 Aug 2020 02:31:45 -0400 (EDT)
+Received: from localhost (tanuki [10.192.0.23])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 81b064b7
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Mon, 24 Aug 2020 06:31:41 +0000 (UTC)
+Date: Mon, 24 Aug 2020 08:31:47 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH 0/9] Cryptodisk fixes for v2.06
+Message-ID: <20200824063147.GB953@tanuki.pks.im>
 References: <cover.1598179677.git.ps@pks.im>
- <7cf9d9526dbbc1df2ef2fc10062642d3689a1a54.1598179677.git.ps@pks.im>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+ <20200824012220.0fb938b7@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d42;
- envelope-from=development@efficientek.com; helo=mail-io1-xd42.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="Pd0ReVV5GZGQvF3a"
+Content-Disposition: inline
+In-Reply-To: <20200824012220.0fb938b7@crass-HP-ZBook-15-G2>
+Received-SPF: pass client-ip=66.111.4.27; envelope-from=ps@pks.im;
+ helo=out3-smtp.messagingengine.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/24 02:31:46
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=-0.01, RCVD_IN_MSPIKE_WL=-0.01,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -82,75 +91,119 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 24 Aug 2020 06:30:13 -0000
+X-List-Received-Date: Mon, 24 Aug 2020 06:31:51 -0000
 
-Was it intentional to include the old/original version of this patch
-which you requested to be changed to make it more readable?  There is
-an updated patch with subject "[CRYPTO-LUKS v1 18/19] luks2: Fix use of
-incorrect index and some error messages.".
 
-Glenn
+--Pd0ReVV5GZGQvF3a
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On Sun, 23 Aug 2020 13:03:07 +0200
-Patrick Steinhardt <ps@pks.im> wrote:
+On Mon, Aug 24, 2020 at 01:22:20AM -0500, Glenn Washburn wrote:
+> On Sun, 23 Aug 2020 12:59:47 +0200
+> Patrick Steinhardt <ps@pks.im> wrote:
+>=20
+> > Hi,
+> >=20
+> > I've sifted through the mailing list contents of the last few months
+> > to cherry-pick cryptodisk bugfixes which I think should be included
+> > in the v2.06 release. I've found the following 9 patches from Glenn
+> > and me which should probably be included, separated them out from
+> > their respective patch series and made them play nice with each other.
+> >=20
+> > This patch series shouldn't be applied as-is, but my intention is
+> > instead to bundle all fixes which apply to v2.06 in a single thread to
+> > make discussion easier and help us keep track of what needs to be
+> > done. I've got some comments which I've sent to the original threads
+> > already and added notes below.
+> >=20
+> > - luks2: grub_cryptodisk_t->total_length is the max number of device
+> >   native sectors
+> >=20
+> >     I'm not sure if this fix is correct, mostly because I think that
+> >     `grub_disk_get_size` is buggy already: it returns sectors for
+> >     partitions and the total size for disks. So I do think we need
+> >     another patch to fix that function, too.
+>=20
+> Its not clear to me what "total size" means here.  However,
+> `grub_disk_get_size` returns sectors for non-partition disks as well.
+> Note, that it returns the total number of grub native sector-sized
+> sectors (ie 512 byte sectors).  I do think that the _size suffix is
+> misleading and should be named `grub_disk_get_sectors` or something
+> similar.
 
-> From: Glenn Washburn <development@efficientek.com>
-> 
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> Reviewed-by: Patrick Steinhardt <ps@pks.im>
-> ---
->  grub-core/disk/luks2.c | 14 +++++++-------
->  1 file changed, 7 insertions(+), 7 deletions(-)
-> 
-> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> index e3ff7c83d..200f81d3a 100644
-> --- a/grub-core/disk/luks2.c
-> +++ b/grub-core/disk/luks2.c
-> @@ -275,34 +275,34 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
-> grub_luks2_digest_t *d, grub_luks2_s return grub_error
-> (GRUB_ERR_BAD_ARGUMENT, "Could not get digests"); for (j = 0; j <
-> size; j++) {
-> -      if (grub_json_getchild (&digest, &digests, i) ||
-> +      if (grub_json_getchild (&digest, &digests, j) ||
->            grub_json_getchild (&digest, &digest, 0) ||
->            luks2_parse_digest (d, &digest))
-> -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
-> digest %"PRIuGRUB_SIZE, i);
-> +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
-> digest %"PRIuGRUB_SIZE, j); 
->        if ((d->keyslots & (1 << idx)))
->  	break;
->      }
->    if (j == size)
-> -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
-> keyslot %"PRIuGRUB_SIZE);
-> +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
-> keyslot %"PRIuGRUB_SIZE, i); 
->    /* Get segment that matches the digest. */
->    if (grub_json_getvalue (&segments, root, "segments") ||
->        grub_json_getsize (&size, &segments))
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get
-> segments");
-> -  for (j = 0; j < size; j++)
-> +  for (i = j, j = 0; j < size; j++)
->      {
-> -      if (grub_json_getchild (&segment, &segments, i) ||
-> +      if (grub_json_getchild (&segment, &segments, j) ||
->  	  grub_json_getuint64 (&idx, &segment, NULL) ||
->  	  grub_json_getchild (&segment, &segment, 0) ||
->            luks2_parse_segment (s, &segment))
-> -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
-> segment %"PRIuGRUB_SIZE, i);
-> +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
-> segment %"PRIuGRUB_SIZE, j); 
->        if ((d->segments & (1 << idx)))
->  	break;
->      }
->    if (j == size)
-> -    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
-> digest %"PRIuGRUB_SIZE);
-> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
-> digest %"PRIuGRUB_SIZE, i); 
->    return GRUB_ERR_NONE;
->  }
+Oh, yeah. I've misunderstood the translation from disk sector size to
+GRUB-native sector size.
+
+I heavily agree with you that there should be some code cleanup after
+v2.06 which does s/grub_disk_get_size/grub_disk_get_sectors/ for this
+and other related code. It's just too easy to shoot yourself in the foot
+here if you're not knowing a 100% what you're doing.
+
+> Is there something I can do to clear up the uncertainty around this
+> fix?  I suspect part of the confusion lies in the fact that the
+> total_length field is actually in cryptodisk sector-sized sectors. We
+> know this because in `grub_cryptodisk_open` in cryptodisk.c the
+> total_length field is being set unmodified to the total_sectors field of
+> a `grub_disk_t` and `grub_disk_get_size` assume that total_sectors
+> needs to be converted from disk native to grub native sector-sized
+> sectors.
+
+No, I've read it again and will add my Reviewed-by for this patch.
+
+> > - cryptodisk: Properly handle non-512 byte sized sectors
+> >=20
+> >     Should we pick this for v2.06? It definitely fixes things, but
+> > also feels a bit like feature-enablement.
+>=20
+> I see you fixed the bug in my patch where IV_PLAIN IVs were not being
+> calculated, thanks.  Considering grubs slow release cycle, I think its
+> better to include this or at least make a note that non-512-byte
+> sectors are currently not supported and have cryptomount fail with an
+> appropriate error message if it detects trying to open a LUKS2 device
+> with sector size not equal to 512.  As it is, I think LUKS2 support
+> will have people thinking that non-default sector sizes are supported.
+
+I should've added a note in here about my fixup. And let's do
+include it then.
+
+> > I've added my Reviewed-by to those patches which look obviously
+> > correct to me.
+> >=20
+> > Glenn, please let me know if this somehow interferes with your work or
+> > if you'd like to handle upstreaming of those fixes yourself.
+>=20
+> I would like to get these patches in a quickly as possible and I
+> suspect this patchset is probably that route, so I'm pleased to have
+> these patches in here. =20
+>=20
+> As a reminder, my CRYPTOMOUNT-TESTS patchset can test the full patch
+> set (not individual patches because non-512-byte sector support
+> requires multiple patches in this patchset).
+
+I'll have a look at that patchset soonish.
+
+Patrick
+
+--Pd0ReVV5GZGQvF3a
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9DXtIACgkQVbJhu7ck
+PpQsQBAAnLXoiWVzTX9ex3aOtegZWadPXrZA/CDKr4/yTbq0QQ2Vao/8RdTtlrvh
+KBd64dLDR6Pw5eQZ3SljgYSFI2+wSPb/4S6He2V9f+J5m/kpBVn2jiAdxOVVz03O
+RdgGTzbZ/rj9+33wbx06OG57f0PZRVmY47KFMMqpp7m/swXt1sNndi3DKm5gZQjL
+MdoRktxC55lfkX3UGjDnS2SGtPQ8vf76CAIkA6rR1MnL4daTtyVEOpVD8cKYenQ+
+2pSpZ+dTdLtWYJ4NG9Jo5uFmprxcAPvA/F5EHibyuTPgV+tzBduSv9//gIh+mERh
+Oriz4241Ckue9nP2FcfaYw0tB7V++K02N3br4jZgQiTM3H3kAgA8DSMpXmQ0i7+f
+0BU8eQUJarI/OlQOgsJJkuo6Iyb315457+18KBbS6cq8exLX1wLkHumsISW6GvJc
+QWTz4kswtSBVFWM3hKC5SfKa/Kp3qbeZBVVK3HtxBgSr0KEtoqWlT6dSRn1kWnF1
+c97kBPEuH0ANdM5AdJkKcNdZAlOOTpuhQdduUHj22VFUqQHsCeKIkRfEHoTn6dsY
+U5N1D3I7S2ycMH/WUrqB4C3QjzcYFXir75IfW8XhD7FsfFegStgYfa/4YBsEeTj5
+662/GfalaUdvZzYK9pQvrBBdCX/c/jrISuvqDev5gDnYs6Rsts0=
+=FTSl
+-----END PGP SIGNATURE-----
+
+--Pd0ReVV5GZGQvF3a--
 
