@@ -1,65 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kAwgF-00047g-Gv
-	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2020 10:45:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48740)
+	id 1kB3j7-0001eB-T3
+	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2020 18:17:05 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45280)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <arindamkhan2003@gmail.com>)
- id 1kAwgD-00045y-MK
- for grub-devel@gnu.org; Wed, 26 Aug 2020 10:45:37 -0400
-Received: from mail-ej1-x629.google.com ([2a00:1450:4864:20::629]:44162)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1kB3j5-0001c2-Uz
+ for grub-devel@gnu.org; Wed, 26 Aug 2020 18:17:04 -0400
+Received: from mail-ot1-x341.google.com ([2607:f8b0:4864:20::341]:44542)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <arindamkhan2003@gmail.com>)
- id 1kAwgB-0007O0-TH
- for grub-devel@gnu.org; Wed, 26 Aug 2020 10:45:37 -0400
-Received: by mail-ej1-x629.google.com with SMTP id bo3so3200772ejb.11
- for <grub-devel@gnu.org>; Wed, 26 Aug 2020 07:45:35 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=8NbBZ0/hPYivC/iLzWMYRkLvzqCbd6dEP+FUhe+nOqc=;
- b=JyK65XRBz6EPIfe8+y+5NJ69N9M4vprdqezmxIuCkihNiSMtI465Cn64TRWUWpNSlh
- Vvsnxyc/97SWIGcWWLF/h1YMfqImRg4IbfJlZ7wOek5zrIGjGJLoBJELZh7OecIUgqZu
- nUqoBjHWt219L8XkNIhxaDA6X0VwfxVYoXK/MTTkE0Glg0ZsKLVFYuVOev+6FZOj5EO2
- i90N0BRNo/F4vKmrUI9UojqVH5FxkKP8rPU6uxI+DDczALd0Bt8Bt3Xd8+1h3pgGPVvJ
- wahlWRtXaYlO8IwoTjVu5Mzh1IV9zSA3qjMbdd2DpjW25u1F+GsH+hLq2j37ikEk2GbC
- ix9w==
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1kB3j4-0000zO-59
+ for grub-devel@gnu.org; Wed, 26 Aug 2020 18:17:03 -0400
+Received: by mail-ot1-x341.google.com with SMTP id n23so2819965otq.11
+ for <grub-devel@gnu.org>; Wed, 26 Aug 2020 15:17:01 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=+nlvXzC/uV3qB9fB8IpxrD/2CWVwtD6A5m6XKMXzWCs=;
+ b=CSbAZCWi4bfFqA8j+bomReA3L7qUxlwK3h73QZhfR7WVqE8JqXqXb2v4gLK3dTELkg
+ 7jyrsiXqpgWflOP3zi8sxzHFJir69Z8P53auOwDPblX7LNfoDmrZNMNON3TYxo1YootS
+ 4AA98iJOZEu5FD+5YOSv9ufCS98SkVSWZUlXVGLKinmGCT91Gcc/bP1FTm5E0D/vbGxj
+ E8kyzqbgqcM+q3XFcrRvWZH2oU3Gu4oxs4hY7gp0wUuDsP6dWI2iUxqlebObbGZV0cpC
+ 4NmrQY2a3fmDK8aaC/Vb4x37ZGahZVTW5PQeeuhSK6lSS6KJ+pv986UkehHKvFXzXRgQ
+ WBbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=8NbBZ0/hPYivC/iLzWMYRkLvzqCbd6dEP+FUhe+nOqc=;
- b=sgnSON8k73HAzPxvGWhuza24IsehL0R8RlRuATSDc5mqlOop0t43ggew+NXeMMoILo
- wm8JRlw8/9OF4SLy44dzCEQJ+LWtBvu5eL31oFcAeokQiLpeglzsKhMayjnPw6jDA/pY
- RrSfX1cwatwHg2JmENCKT1Yhk4Pf+bB/9yDqwq9lY0mzWC66FSdpfwuCj3SHGiGypouW
- JZ9pAjlsUoDJe/5hwGlTw7APBVbK1x++26j/92REbT/GyrLupIHKOMDH92Xdu3X8wvcP
- i6ibs0S2kwBJALE/JPTDYGfzpTjCW/xkbCvTugXDpvFF4Ou0LN8iNmy23L3BEjNsGyqG
- h1dg==
-X-Gm-Message-State: AOAM530Q8X/R+VaUaguGhlfimNMc7ktnyLIy8pobpfl3BXkylamud4PI
- cFNoTwukgR0XSqMfwj4G5Diko5fp9Ub8cUy+1Y5E/gOozMQ=
-X-Google-Smtp-Source: ABdhPJzyaRqGTsMGstaLuK9uGvf7kIzA1KiMg6552VhJVP3hoeOBTZBgVjV4NgBOMrJB4SAsk8KOIayPVuaLZCUKoms=
-X-Received: by 2002:a17:907:728e:: with SMTP id
- dt14mr3466004ejc.4.1598453133724; 
- Wed, 26 Aug 2020 07:45:33 -0700 (PDT)
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=+nlvXzC/uV3qB9fB8IpxrD/2CWVwtD6A5m6XKMXzWCs=;
+ b=NNcu9/c0/vppaCtFpaa0pWovQ5yqzA0TBqIaI+oPl9cpGo2NR2WoQQKsDKmcI+1qbT
+ gxYhT2SPiScTU5fdmEu0kElJzX6Q8ghWoYXStDH49ERjcP5v/VAZVZncOkRmiZjzens3
+ qePsufqbiwY4MonyUm/RTJ4/pmI013luw7tXiFV/uOxb/doGraEokDN+tCusb3xAoblb
+ rx1NwtQgLhFtgUynmMT9bt7hmunn7pxNxHvtB+Yfu0iA9pRbOzfvJ8R/mHkK4bI0vN1e
+ u6xUpPFoOxnQetPArpNWYbw3WdAWs4UMZ+4pKDp/aDwBKCdpHrG1cc2DyRRLOkXjAq7r
+ SDcg==
+X-Gm-Message-State: AOAM5330Yw8IqGXk69R7PQ32EnKtmNm1Xke1/owe0DsnXr4BNYp8JOrG
+ HSLsm5bIUcqToykfzkR9a9HCEg==
+X-Google-Smtp-Source: ABdhPJxO9aEwK4K8kYHhJ1pM0XNBF+8G/IKIqb0hMUrh/5F+75wPa0f5t0PLguM37JFD3AwnhPFy/w==
+X-Received: by 2002:a9d:48d:: with SMTP id 13mr12187264otm.9.1598480220147;
+ Wed, 26 Aug 2020 15:17:00 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([2605:a601:aaec:9b00:fc1f:b488:83ac:101a])
+ by smtp.gmail.com with ESMTPSA id l5sm67053oov.3.2020.08.26.15.16.59
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 26 Aug 2020 15:17:00 -0700 (PDT)
+Date: Wed, 26 Aug 2020 17:16:57 -0500
+From: Glenn Washburn <development@efficientek.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org, Denis GNUtoo Carikli <GNUtoo@cyberdimension.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH v2 0/9] Cryptodisk fixes for v2.06
+Message-ID: <20200826171657.2741b3ac@crass-HP-ZBook-15-G2>
+In-Reply-To: <cover.1598429170.git.ps@pks.im>
+References: <cover.1598179677.git.ps@pks.im> <cover.1598429170.git.ps@pks.im>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-References: <CAH+o_DZOE=-Nbu8hE4b6Yv2-FvQ5LbQ4RkkbwkN4ivK8eGkyXA@mail.gmail.com>
- <CAEaD8JNghwZBRM-_kSOOoJWYwgSuqvzNNqMmZ3ANFxmQFub+Cw@mail.gmail.com>
-In-Reply-To: <CAEaD8JNghwZBRM-_kSOOoJWYwgSuqvzNNqMmZ3ANFxmQFub+Cw@mail.gmail.com>
-From: Arindam Khan <arindamkhan2003@gmail.com>
-Date: Wed, 26 Aug 2020 20:15:23 +0530
-Message-ID: <CAH+o_Dbt8F4ti1U1Gd-tjka8BwB0ySW=SoDdML8ZVTyrT+vUvg@mail.gmail.com>
-Subject: Re: Usb device detection in grub
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="00000000000039d0c305adc8df4c"
-Received-SPF: pass client-ip=2a00:1450:4864:20::629;
- envelope-from=arindamkhan2003@gmail.com; helo=mail-ej1-x629.google.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::341;
+ envelope-from=development@efficientek.com; helo=mail-ot1-x341.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
-X-Spam_score_int: -17
-X-Spam_score: -1.8
+X-Spam_score_int: -18
+X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- FREEMAIL_ENVFROM_END_DIGIT=0.25, FREEMAIL_FROM=0.001, HTML_MESSAGE=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -73,104 +80,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Aug 2020 14:45:37 -0000
+X-List-Received-Date: Wed, 26 Aug 2020 22:17:04 -0000
 
---00000000000039d0c305adc8df4c
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+On Wed, 26 Aug 2020 10:13:18 +0200
+Patrick Steinhardt <ps@pks.im> wrote:
 
-Hi,
+> I didn't yet get your test series to work, Glenn. I'll try again on
+> another day as I'm not on top of things today. Meanwhile, could you
+> please give it a go with this updated patch series?
 
-  Noted. But whenever I am running "insmod ohci" or other host controller
-(ehci or uhci) in grub command line and then "usb", I get always "(hd0,
-mdos1) not found error" even for serial modem device.
+I've tested with this patch series and all tests pass.
 
-  Please help.
-with regards,
-Arindam
-On Wed, Aug 26, 2020 at 1:27 AM Vladimir 'phcoder' Serbinenko <
-phcoder@gmail.com> wrote:
+Which part isn't working for the tests?  The patchset (on the
+mailinglist) has expected failures for all LUKS2 tests because my LUKS2
+keyfile patch is needed. So the tests should be able to verify that
+LUKS1 tests are passing before and after this patchset.
 
-> You need to insmod the usb controller driver
->
-> =D0=B2=D1=82, 25 =D0=B0=D0=B2=D0=B3. 2020 =D0=B3., 18:06 Arindam Khan <ar=
-indamkhan2003@gmail.com>:
->
->> Hi,
->>
->>    I am working on a custom STM32 board and have configured the board's
->> USB OTG as a serial modem device. In Linux, it is getting detected as a
->> "/dev/ttyACM" and all read and write is working fine. However, when I lo=
-ad
->> the "usbtest" module of grub and run it with the "usb" command, it does =
-not
->> show any USB devices. Is it possible to iterate over all usb devices
->> attached in a machine in GRUB?
->>
->> kindly help.
->>
->> --
->> with regards,
->> Arindam
->>
->> _______________________________________________
->> Grub-devel mailing list
->> Grub-devel@gnu.org
->> https://lists.gnu.org/mailman/listinfo/grub-devel
->>
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
->
+Here's the branch I created that has your patch series, the v5 crypto
+keyfile and detached header patch series, my cryptomount test patches,
+my luks2 keyfile patch, and patches turning on tests now expecting to
+pass in that order applied to master.
 
---00000000000039d0c305adc8df4c
-Content-Type: text/html; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+https://github.com/crass/grub/tree/cryptodisk-fixes-for-v2.06.v2+cryptodisk-v5+cryptodisk-tests
 
-<div dir=3D"ltr"><div dir=3D"ltr"></div>Hi,<div><br></div><div>=C2=A0 Noted=
-. But whenever I am running &quot;insmod ohci&quot; or other host controlle=
-r (ehci or uhci) in grub command line and then &quot;usb&quot;, I get alway=
-s &quot;(hd0, mdos1) not found error&quot; even for serial modem device.</d=
-iv><div><br></div><div>=C2=A0 Please help.</div><div>with regards,</div><di=
-v>Arindam=C2=A0<br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gma=
-il_attr">On Wed, Aug 26, 2020 at 1:27 AM Vladimir &#39;phcoder&#39; Serbine=
-nko &lt;<a href=3D"mailto:phcoder@gmail.com">phcoder@gmail.com</a>&gt; wrot=
-e:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0=
-.8ex;border-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"a=
-uto">You need to insmod the usb controller driver</div><br><div class=3D"gm=
-ail_quote"><div dir=3D"ltr" class=3D"gmail_attr">=D0=B2=D1=82, 25 =D0=B0=D0=
-=B2=D0=B3. 2020 =D0=B3., 18:06 Arindam Khan &lt;<a href=3D"mailto:arindamkh=
-an2003@gmail.com" target=3D"_blank">arindamkhan2003@gmail.com</a>&gt;:<br><=
-/div><blockquote class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;bo=
-rder-left:1px solid rgb(204,204,204);padding-left:1ex"><div dir=3D"ltr">Hi,=
-<div><br></div><div>=C2=A0 =C2=A0I am working on a custom STM32 board and h=
-ave configured the board&#39;s USB OTG as a serial modem device. In Linux, =
-it is getting detected as a &quot;/dev/ttyACM&quot; and all read and write =
-is working fine.  However, when I load the &quot;usbtest&quot; module of gr=
-ub and run it with the &quot;usb&quot; command, it does not show any USB de=
-vices. Is it possible to iterate over all usb devices attached in a machine=
- in GRUB?=C2=A0</div><div><br></div><div>kindly help.<br clear=3D"all"><div=
-><br></div>-- <br><div dir=3D"ltr"><div dir=3D"ltr"><div>with regards,</div=
-><div>Arindam<br><br></div></div></div></div></div>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" rel=3D"noreferrer" target=3D"_blank">=
-Grub-devel@gnu.org</a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
-rub-devel</a><br>
-</blockquote></div>
-_______________________________________________<br>
-Grub-devel mailing list<br>
-<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank">Grub-devel@gnu.org<=
-/a><br>
-<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
-rrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/grub-devel</=
-a><br>
-</blockquote></div><br clear=3D"all"><div><br></div><div dir=3D"ltr" class=
-=3D"gmail_signature"><div dir=3D"ltr"><div><br></div></div></div></div></di=
-v>
+Here is a command sequence that should show the cryptomount test as
+passing.  You can look at some more details of the testing in the test
+log file grub_cmd_cryptomount.log.  Once you see the tests passing, you
+can remove some of the commits in the patch series and verify that the
+test fails and that the appropriate subtest fails by checking the log
+file.
 
---00000000000039d0c305adc8df4c--
+-------------------------------------------
+git clone https://github.com/crass/grub.git
+cd grub
+git checkout
+cryptodisk-fixes-for-v2.06.v2+cryptodisk-v5+cryptodisk-tests
+./bootstrap && ./configure && make -j8
+sudo env TESTS=grub_cmd_cryptomount make -e check VERBOSE=yes SUBDIRS=
+-------------------------------------------
+
+Glenn
 
