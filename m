@@ -1,67 +1,85 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kAiWj-0004vB-T2
-	for mharc-grub-devel@gnu.org; Tue, 25 Aug 2020 19:38:54 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44432)
+	id 1kApfO-0001xx-Im
+	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2020 03:16:18 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46544)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dimitri.ledkov@surgut.co.uk>)
- id 1kAiWi-0004v1-Dr
- for grub-devel@gnu.org; Tue, 25 Aug 2020 19:38:52 -0400
-Received: from mail-wr1-x444.google.com ([2a00:1450:4864:20::444]:36747)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dimitri.ledkov@surgut.co.uk>)
- id 1kAiWd-0004mG-Ob
- for grub-devel@gnu.org; Tue, 25 Aug 2020 19:38:52 -0400
-Received: by mail-wr1-x444.google.com with SMTP id x7so517701wro.3
- for <grub-devel@gnu.org>; Tue, 25 Aug 2020 16:38:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=surgut.co.uk; s=google;
- h=sender:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=ZLHAUexTcSiyTS4UbqxKSy4fDyX6Hr6Bue6RjIKpf9Y=;
- b=WklYMP3uoeMdCnSmFi4pRHRfDOWAXerakB/UBqmvZTtkW5cH0HpVZl9wenHnr6My4V
- xJUV2S0INv/j5MYWzHSEUwwz1MyD2XIxVuzkLW3ZtCVPrASoeRVJOj13cCMcVHWYNPv3
- /Yi9dRsty3THjF1NihiVjwFucNmW6ttwk/ZTE=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:sender:from:to:cc:subject:date:message-id
- :mime-version:content-transfer-encoding;
- bh=ZLHAUexTcSiyTS4UbqxKSy4fDyX6Hr6Bue6RjIKpf9Y=;
- b=gG0+QNTTvbdIMWqsfrLF6nM5z6p0DRqZEy+hxSmlQ+Y4Qoi4ZLiORFVDnO9tsdwbHv
- Ldsdgv+QSq4TCpNr58CWojAR6XcNiBxqJykByl0tcD7taE7rntrvf18IOW2t1Z5WXzal
- ssqdpo3l8eIyAdL+885WBurUVaU2oLbQ9eG65ZsgzOmjAxr9jStiCOuvjbXqa/mAvaJw
- SxURzAHb7119RD+tp58SOcBXZNv3Tadn/dGnwx6ZtHo9WhO4D68Hq8oUpopUH/S1H/c4
- 6mEUMsrX0MLUgg5jVXgiSCf8g1ALrYVIMljDd8usBFPu5GoJf3ZTn++dfVEYG42CRVg5
- fTSQ==
-X-Gm-Message-State: AOAM533vuGTBH4rxQSaZdj2263C1J3eeU1sawa8V+KTYGAXalIYHvyyd
- 9DYWQSl/M1HcIzvZXRqQsypdiRG86VP3WQ==
-X-Google-Smtp-Source: ABdhPJwxhyIcE0j6CQPwT23mCDEgwq9JqgH5YRqB/CA5iaifH2N1Q8jawKLfnLndhFBv9tZ5FN/lUg==
-X-Received: by 2002:a5d:4604:: with SMTP id t4mr1352475wrq.250.1598398724469; 
- Tue, 25 Aug 2020 16:38:44 -0700 (PDT)
-Received: from localhost ([2a01:4b00:85fd:d700:296b:b2a:f267:4531])
- by smtp.gmail.com with ESMTPSA id g7sm917918wrv.82.2020.08.25.16.38.43
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 25 Aug 2020 16:38:43 -0700 (PDT)
-Sender: Dimitri John Ledkov <dimitri.ledkov@surgut.co.uk>
-From: Dimitri John Ledkov <xnox@ubuntu.com>
-To: grub-devel@gnu.org
-Cc: juliank@ubuntu.com, cjwatson@debian.org, steve.langasek@ubuntu.com,
- Dimitri John Ledkov <xnox@ubuntu.com>
-Subject: [PATCH] grub-install: Add backup and restore
-Date: Wed, 26 Aug 2020 00:38:20 +0100
-Message-Id: <20200825233820.315098-1-xnox@ubuntu.com>
-X-Mailer: git-send-email 2.27.0
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kApfM-0001xb-Nh
+ for grub-devel@gnu.org; Wed, 26 Aug 2020 03:16:16 -0400
+Received: from wout1-smtp.messagingengine.com ([64.147.123.24]:38607)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kApfK-0006i3-Ec
+ for grub-devel@gnu.org; Wed, 26 Aug 2020 03:16:16 -0400
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailout.west.internal (Postfix) with ESMTP id A2C9CFE9;
+ Wed, 26 Aug 2020 03:16:07 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute3.internal (MEProxy); Wed, 26 Aug 2020 03:16:07 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm1; bh=Hp0O4ASecCQkvvwdm5Dz9D7L8zq
+ 8rmKh/+k4PP3n9HY=; b=v+heB05bsBQuuc6nP9/IcepYMZD+ee1zxBSe75vMIJW
+ e96DhQdTI4MTA44BjCI5lsE+AawK6XU5BMPIw/C7MwVgWM8LtZC0KXuTJbpQU9Oi
+ E27Vv8g14sfUOQ0qABrrZu2/0LZDOI236sk2ujCzT+A0m0dsAedO0EsemAu1Rnbz
+ Rj8NYPTL2/Uw1kkWltE+aviQi2aVl2WSoLs3WKlPaYJXcwwpi+sblQBnGtWNa26T
+ Ez0pYz6dVde4CQ0gxgZUwEDl6E2aXpiCGSQ4Q9GFQN5bOJUuZDb/PiYpd8GYJlJD
+ PrLGGkW3+7YJDASHmB3pS6xnnMr7GgnrBUgVm31skYA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=Hp0O4A
+ SecCQkvvwdm5Dz9D7L8zq8rmKh/+k4PP3n9HY=; b=rKlpEFtytLjW54pSE/+7Cu
+ Qu9AR5F5cMLdvOgAyV1v67pDCgMpFTXvlm0rdKXIrmE79S7aad81VT3QZtbj3kxm
+ Z1V2mr2k0/kM/GWwlL7L0oPKXFv4t8ITWBAF+GG6KimLw6AyzEfau60chaA0WdOV
+ kOPc3QKw7AfDbGm1GED2639ldIPEb4agw5+jalmcoPn0S+g5tdNxJ3KLS6RsZgM3
+ uYTgkmB+83ZSo2RYY47OEQqQFSQhoaLsVu2zvoc2gn7jv+ibe/XIRXJLer+RE/kD
+ CT8l9FY/o295m9qNBERSOUjUlByAihf4DfPufszz1SZ4zS8AQqk8uaj3pdU+clkA
+ ==
+X-ME-Sender: <xms:NgxGXzQBBDl_-50lYwGXBkLIAUSd-U23NUH2KonhkcrQt4Zrtdlxtg>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedruddvuddguddvudcutefuodetggdotefrod
+ ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
+ necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
+ enucfjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
+ ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
+ hrnhepheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfh
+ necukfhppeekledruddvrdefkedrvdefieenucevlhhushhtvghrufhiiigvpedtnecurf
+ grrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
+X-ME-Proxy: <xmx:NgxGX0xXr1vO7gc4Kzl0O2IgAHjfPgA9SmP3w7ZR0qNrAzNwjohpUQ>
+ <xmx:NgxGX43Lhuvgf8yNJ0hief_jIUcFPaXZ_roQF2brD0oAydys-d41mw>
+ <xmx:NgxGXzDFJJQ2J7kUoJDDQlfFyRJ-inm5aKFwoa24HnVDZbBJDwlM9Q>
+ <xmx:NwxGX0LtejtI59N2D0X11SYbHVj-xpNbCY9mLhR9HHi4DleFCsrgiA>
+Received: from vm-mail.pks.im (x590c26ec.dyn.telefonica.de [89.12.38.236])
+ by mail.messagingengine.com (Postfix) with ESMTPA id 7DB293280059;
+ Wed, 26 Aug 2020 03:16:05 -0400 (EDT)
+Received: from localhost (xps [10.192.0.12])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 78fb86c0
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Wed, 26 Aug 2020 07:16:04 +0000 (UTC)
+Date: Wed, 26 Aug 2020 09:18:04 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: Denis 'GNUtoo' Carikli <GNUtoo@cyberdimension.org>
+Cc: grub-devel@gnu.org, Glenn Washburn <development@efficientek.com>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Subject: Re: [PATCH 2/9] luks: Fix out-of-bounds copy of UUID
+Message-ID: <20200826071804.GB757@xps>
+References: <cover.1598179677.git.ps@pks.im>
+ <8668b265f6b1f51c04b0528a287abaf2daaf8d79.1598179677.git.ps@pks.im>
+ <20200823233451.66534185@primarylaptop.localdomain>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::444;
- envelope-from=dimitri.ledkov@surgut.co.uk; helo=mail-wr1-x444.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -17
-X-Spam_score: -1.8
-X-Spam_bar: -
-X-Spam_report: (-1.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, HEADER_FROM_DIFFERENT_DOMAINS=0.248,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="Bn2rw/3z4jIqBvZU"
+Content-Disposition: inline
+In-Reply-To: <20200823233451.66534185@primarylaptop.localdomain>
+Received-SPF: pass client-ip=64.147.123.24; envelope-from=ps@pks.im;
+ helo=wout1-smtp.messagingengine.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/26 03:16:08
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -74,177 +92,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 25 Aug 2020 23:38:52 -0000
+X-List-Received-Date: Wed, 26 Aug 2020 07:16:17 -0000
 
-Refactor clean_grub_dir to create a backup of all the files, instead
-of just irrevocably removing them as the first action. If available,
-register on_exit handle to restore the backup if any errors occur, or
-remove the backup if everything was successful. If on_exit is not
-available, the backup remains on disk for manual recovery.
 
-This allows safer upgrades of MBR & modules, such that
-modules/images/fonts/translations are consistent with MBR in case of
-errors. For example accidental grub-install /dev/non-existent-disk
-currently clobbers and upgrades modules in /boot/grub, despite not
-actually updating any MBR. This increases peak disk-usage slightly, by
-requiring temporarily twice the disk space to complete grub-install.
+--Bn2rw/3z4jIqBvZU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Also add modinfo.sh to the cleanup/backup/restore codepath, to ensure
-it is also cleaned / backed up / restored.
+On Sun, Aug 23, 2020 at 11:34:51PM +0200, Denis 'GNUtoo' Carikli wrote:
+> On Sun, 23 Aug 2020 12:59:57 +0200
+> Patrick Steinhardt <ps@pks.im> wrote:
+>=20
+> > When configuring a LUKS disk, we copy over the UUID from the LUKS
+> > header into the new `grub_cryptodisk_t` structure via `grub_memcpy
+> > ()`. As size we mistakenly use the size of the `grub_cryptodisk_t`
+> > UUID field, which is guaranteed to be strictly bigger than the LUKS
+> > UUID field we're copying. As a result, the copy always goes
+> > out-of-bounds and copies some garbage from other surrounding fields.
+> > During runtime, this isn't noticed due to the fact that we always
+> > NUL-terminate the UUID and thus never hit the trailing garbage.
+> >=20
+> > Fix the issue by using the size of the local stripped UUID field.
+> >=20
+> > Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> > ---
+> >  grub-core/disk/luks.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >=20
+> > diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
+> > index 6ae162601..76f89dd29 100644
+> > --- a/grub-core/disk/luks.c
+> > +++ b/grub-core/disk/luks.c
+> > @@ -125,7 +125,7 @@ configure_ciphers (grub_disk_t disk, const char
+> > *check_uuid, newdev->source_disk =3D NULL;
+> >    newdev->log_sector_size =3D 9;
+> >    newdev->total_length =3D grub_disk_get_size (disk) - newdev->offset;
+> > -  grub_memcpy (newdev->uuid, uuid, sizeof (newdev->uuid));
+> > +  grub_memcpy (newdev->uuid, uuid, sizeof (uuid));
+>=20
+> Is the fact that the real UUID size is 37 (36 + \0) instead of 40 an
+> issue?
 
-Signed-off-by: Dimitri John Ledkov <xnox@ubuntu.com>
----
- configure.ac               |   2 +-
- util/grub-install-common.c | 105 +++++++++++++++++++++++++++++++------
- 2 files changed, 91 insertions(+), 16 deletions(-)
+I think you're right. When copying `header.uuid` into the local
+variable, we strip all dashes and will thus only copy 36 bytes plus the
+trailing NUL byte. Which effectively means that the last 4 bytes of the
+local variable aren't initialized, but we still copy them over into the
+new device.
 
-diff --git a/configure.ac b/configure.ac
-index 7c10a4db7..71cd414c3 100644
---- a/configure.ac
-+++ b/configure.ac
-@@ -419,7 +419,7 @@ else
- fi
- 
- # Check for functions and headers.
--AC_CHECK_FUNCS(posix_memalign memalign getextmntent)
-+AC_CHECK_FUNCS(posix_memalign memalign getextmntent on_exit)
- AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)
- 
- # glibc 2.25 still includes sys/sysmacros.h in sys/types.h but emits deprecation
-diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-index 0295d40f5..e5f069a13 100644
---- a/util/grub-install-common.c
-+++ b/util/grub-install-common.c
-@@ -185,38 +185,113 @@ grub_install_mkdir_p (const char *dst)
-   free (t);
- }
- 
-+static int
-+strcmp_ext (const char *a, const char *b, const char *ext)
-+{
-+  char *bsuffix = grub_util_path_concat_ext (1, b, ext);
-+  int r = strcmp (a, bsuffix);
-+  free (bsuffix);
-+  return r;
-+}
-+
-+enum clean_grub_dir_mode
-+{
-+  CLEAN = 0,
-+  CLEAN_BACKUP = 1,
-+  CREATE_BACKUP = 2,
-+  RESTORE_BACKUP = 3,
-+};
-+
- static void
--clean_grub_dir (const char *di)
-+clean_grub_dir_real (const char *di, enum clean_grub_dir_mode mode)
- {
-   grub_util_fd_dir_t d;
-   grub_util_fd_dirent_t de;
-+  char suffix[2] = "";
-+
-+  if ((mode == CLEAN_BACKUP) || (mode == RESTORE_BACKUP))
-+    {
-+      strcpy (suffix, "-");
-+    }
- 
-   d = grub_util_fd_opendir (di);
-   if (!d)
--    grub_util_error (_("cannot open directory `%s': %s"),
--		     di, grub_util_fd_strerror ());
-+    {
-+      if (mode == CLEAN_BACKUP)
-+	return;
-+      grub_util_error (_("cannot open directory `%s': %s"),
-+		       di, grub_util_fd_strerror ());
-+    }
- 
-   while ((de = grub_util_fd_readdir (d)))
-     {
-       const char *ext = strrchr (de->d_name, '.');
--      if ((ext && (strcmp (ext, ".mod") == 0
--		   || strcmp (ext, ".lst") == 0
--		   || strcmp (ext, ".img") == 0
--		   || strcmp (ext, ".mo") == 0)
--	   && strcmp (de->d_name, "menu.lst") != 0)
--	  || strcmp (de->d_name, "efiemu32.o") == 0
--	  || strcmp (de->d_name, "efiemu64.o") == 0)
-+      if ((ext && (strcmp_ext (ext, ".mod", suffix) == 0
-+		   || strcmp_ext (ext, ".lst", suffix) == 0
-+		   || strcmp_ext (ext, ".img", suffix) == 0
-+		   || strcmp_ext (ext, ".mo", suffix) == 0)
-+	   && strcmp_ext (de->d_name, "menu.lst", suffix) != 0)
-+	  || strcmp_ext (de->d_name, "modinfo.sh", suffix) == 0
-+	  || strcmp_ext (de->d_name, "efiemu32.o", suffix) == 0
-+	  || strcmp_ext (de->d_name, "efiemu64.o", suffix) == 0)
- 	{
--	  char *x = grub_util_path_concat (2, di, de->d_name);
--	  if (grub_util_unlink (x) < 0)
--	    grub_util_error (_("cannot delete `%s': %s"), x,
--			     grub_util_fd_strerror ());
--	  free (x);
-+	  char *srcf = grub_util_path_concat (2, di, de->d_name);
-+
-+	  if (mode == CREATE_BACKUP)
-+	    {
-+	      char *dstf = grub_util_path_concat_ext (2, di, de->d_name, "-");
-+	      if (grub_util_rename (srcf, dstf) < 0)
-+		grub_util_error (_("cannot backup `%s': %s"), srcf,
-+				 grub_util_fd_strerror ());
-+	      free (dstf);
-+	    }
-+	  else if (mode == RESTORE_BACKUP)
-+	    {
-+	      char *dstf = grub_util_path_concat_ext (2, di, de->d_name);
-+	      dstf[strlen (dstf) - 1] = 0;
-+	      if (grub_util_rename (srcf, dstf) < 0)
-+		grub_util_error (_("cannot restore `%s': %s"), dstf,
-+				 grub_util_fd_strerror ());
-+	      free (dstf);
-+	    }
-+	  else
-+	    {
-+	      if (grub_util_unlink (srcf) < 0)
-+		grub_util_error (_("cannot delete `%s': %s"), srcf,
-+				 grub_util_fd_strerror ());
-+	    }
-+	  free (srcf);
- 	}
-     }
-   grub_util_fd_closedir (d);
- }
- 
-+static void
-+restore_backup_on_exit (int status, void *arg)
-+{
-+  if (status == 0)
-+    {
-+      clean_grub_dir_real ((char *) arg, CLEAN_BACKUP);
-+    }
-+  else
-+    {
-+      clean_grub_dir_real ((char *) arg, CLEAN);
-+      clean_grub_dir_real ((char *) arg, RESTORE_BACKUP);
-+    }
-+  free (arg);
-+  arg = NULL;
-+}
-+
-+static void
-+clean_grub_dir (const char *di)
-+{
-+  clean_grub_dir_real (di, CLEAN_BACKUP);
-+  clean_grub_dir_real (di, CREATE_BACKUP);
-+#if defined(HAVE_ON_EXIT)
-+  on_exit (restore_backup_on_exit, strdup (di));
-+#endif
-+}
-+
- struct install_list
- {
-   int is_default;
--- 
-2.27.0
+It's probably not going to cause any problems, but we should still do
+the right thing and just zero-initialize the UUID variable.
 
+Patrick
+
+> In grub-core/disk/luks.c we have:
+> > /* On disk LUKS header */
+> > struct grub_luks_phdr
+> > {
+> >   [...]
+> >   char uuid[40];
+> >   [...]
+> > } GRUB_PACKED;
+> So here we use 40.
+>=20
+> It's then used to define the size of the 'uuid' local variable that is
+> used grub_memcpy:
+> > static grub_cryptodisk_t
+> > luks_scan (grub_disk_t disk, const char *check_uuid, int check_boot,
+> > 	   grub_file_t hdr)
+> > {
+> >   [...]
+> >   char uuid[sizeof (header.uuid) + 1];
+> >   [...]
+> >   grub_memcpy (newdev->uuid, uuid, sizeof (newdev->uuid));
+> >   [...]
+> > }
+>=20
+> However in lib/luks1/luks.h in cryptsetup source code we have:
+> > /* Actually we need only 37, but we don't want struct autoaligning to k=
+ick in */
+> > #define UUID_STRING_L 40
+>=20
+> And still in cryptsetup source code in the LUKS2_luks2_to_luks1=20
+> function in lib/luks2/luks2_luks1_convert.c we have:
+> > strncpy(hdr1->uuid, hdr2->uuid, UUID_STRING_L); /* max 36 chars */
+> > hdr1->uuid[UUID_STRING_L-1] =3D '\0';
+>=20
+> Denis.
+
+
+
+--Bn2rw/3z4jIqBvZU
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9GDKsACgkQVbJhu7ck
+PpSOAQ//XxOTH/hgjTijeg/wDeDKlfr6WXFIDtPwBKrv7hWfyLY4qi84rlU+R/RO
+YreQTBgVL1gqCVEwTmbF3jN7Fadv1JCQ550/pQLyF8m4UWb8i+54lslLUGvPEcMU
+Fqyt4ZBIrHBWRn9M+VkjMF1KMeHJlRkdisH1Olv7xzJOAGvQf4Q2SqsbycZBwOI3
+YPuw134YMstVAyCmdtm6lGUeR8bIo7L029xcKuMOH4o8vmV+b76oNTdyYiVf0cgD
+CQsGacbV61yRr5y9XNRcKgzDwFQtI3HNpdwZzU+GEhQFjvacCb3ssAFg2lyt3DgI
+0pgxxcvfjxxzX6O1eNqURdmSDC4BB1CmRsx/46fv/enCL8VEHyggFHpPQ+7OVF2w
+Ya4LWySDxYuzxlqNcFPoR4EPcnmU4xNhUn+PgQSWspl9pWG8Ozmm3u4Wid9Yae3w
+lqImGgzMcuVctdFYsMpWIZLz48QU+BvRaNgk+XgxiaAo+kf5fgq0IclHFZ74bu7w
+tqPjxgdr1NlNj4sF6Pz3jOmLraBQcjCWygtUnXFL+EHxkKmxGd5rKDVo3xEmufE1
+fOqbatPrVZdcCKd+0Arh0i1z+r4w3JzxIrO5wTxDtTbzvMgf+Y4D4beG3ymNH4my
+Bpk0zVp7yTHmUXiSo7eAyIBbf1zMRLXlWnxb2B7P/C6ZRQvZTfk=
+=boNw
+-----END PGP SIGNATURE-----
+
+--Bn2rw/3z4jIqBvZU--
 
