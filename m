@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kB3j7-0001eB-T3
-	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2020 18:17:05 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45280)
+	id 1kB56C-0002Xs-17
+	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2020 19:45:00 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33578)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kB3j5-0001c2-Uz
- for grub-devel@gnu.org; Wed, 26 Aug 2020 18:17:04 -0400
-Received: from mail-ot1-x341.google.com ([2607:f8b0:4864:20::341]:44542)
+ id 1kB56A-0002Xk-Qs
+ for grub-devel@gnu.org; Wed, 26 Aug 2020 19:44:58 -0400
+Received: from mail-qv1-xf43.google.com ([2607:f8b0:4864:20::f43]:43404)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kB3j4-0000zO-59
- for grub-devel@gnu.org; Wed, 26 Aug 2020 18:17:03 -0400
-Received: by mail-ot1-x341.google.com with SMTP id n23so2819965otq.11
- for <grub-devel@gnu.org>; Wed, 26 Aug 2020 15:17:01 -0700 (PDT)
+ id 1kB568-0002WP-Gg
+ for grub-devel@gnu.org; Wed, 26 Aug 2020 19:44:58 -0400
+Received: by mail-qv1-xf43.google.com with SMTP id l13so1841515qvt.10
+ for <grub-devel@gnu.org>; Wed, 26 Aug 2020 16:44:55 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=+nlvXzC/uV3qB9fB8IpxrD/2CWVwtD6A5m6XKMXzWCs=;
- b=CSbAZCWi4bfFqA8j+bomReA3L7qUxlwK3h73QZhfR7WVqE8JqXqXb2v4gLK3dTELkg
- 7jyrsiXqpgWflOP3zi8sxzHFJir69Z8P53auOwDPblX7LNfoDmrZNMNON3TYxo1YootS
- 4AA98iJOZEu5FD+5YOSv9ufCS98SkVSWZUlXVGLKinmGCT91Gcc/bP1FTm5E0D/vbGxj
- E8kyzqbgqcM+q3XFcrRvWZH2oU3Gu4oxs4hY7gp0wUuDsP6dWI2iUxqlebObbGZV0cpC
- 4NmrQY2a3fmDK8aaC/Vb4x37ZGahZVTW5PQeeuhSK6lSS6KJ+pv986UkehHKvFXzXRgQ
- WBbQ==
+ bh=8YrJ77hD0LLYQd7PCG6bMZk4auCA1jLzdX+ctngX638=;
+ b=zYwdb1Zri23bok38TBpxLMCSqbe2b+QhXduluBy38/MsvvH02wsr5P1aBzfczFV2mO
+ lx1HsOKsV2sRlt3BiG41wA/kMqScXWUHl8hG9mLe//q3umz9/HK/+o8lByal0guZyh4f
+ oV6EkIc+qizBPDmNhopiADU4OUgTvnTsvvKPuLqw5ZqiHUUqj5AVZ6DBpwgUIMT9NI4w
+ /HCuUV+prcrRPDeIZBmoKwQSDIXSiLtwOKZjpFe/w1W9q/4n27KU0Tyn2hNs8Pp5oQF4
+ 8YBjaIzXE3g0L7wqdXStKZO/5ceYOf7bruVxEMqI4a0vadF34e3RSzn4x1V48WhQZBkL
+ /QZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=+nlvXzC/uV3qB9fB8IpxrD/2CWVwtD6A5m6XKMXzWCs=;
- b=NNcu9/c0/vppaCtFpaa0pWovQ5yqzA0TBqIaI+oPl9cpGo2NR2WoQQKsDKmcI+1qbT
- gxYhT2SPiScTU5fdmEu0kElJzX6Q8ghWoYXStDH49ERjcP5v/VAZVZncOkRmiZjzens3
- qePsufqbiwY4MonyUm/RTJ4/pmI013luw7tXiFV/uOxb/doGraEokDN+tCusb3xAoblb
- rx1NwtQgLhFtgUynmMT9bt7hmunn7pxNxHvtB+Yfu0iA9pRbOzfvJ8R/mHkK4bI0vN1e
- u6xUpPFoOxnQetPArpNWYbw3WdAWs4UMZ+4pKDp/aDwBKCdpHrG1cc2DyRRLOkXjAq7r
- SDcg==
-X-Gm-Message-State: AOAM5330Yw8IqGXk69R7PQ32EnKtmNm1Xke1/owe0DsnXr4BNYp8JOrG
- HSLsm5bIUcqToykfzkR9a9HCEg==
-X-Google-Smtp-Source: ABdhPJxO9aEwK4K8kYHhJ1pM0XNBF+8G/IKIqb0hMUrh/5F+75wPa0f5t0PLguM37JFD3AwnhPFy/w==
-X-Received: by 2002:a9d:48d:: with SMTP id 13mr12187264otm.9.1598480220147;
- Wed, 26 Aug 2020 15:17:00 -0700 (PDT)
-Received: from crass-HP-ZBook-15-G2 ([2605:a601:aaec:9b00:fc1f:b488:83ac:101a])
- by smtp.gmail.com with ESMTPSA id l5sm67053oov.3.2020.08.26.15.16.59
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=8YrJ77hD0LLYQd7PCG6bMZk4auCA1jLzdX+ctngX638=;
+ b=P1K5+P6XFEJPRqF2krBN0bKSgkpSd9x2VoSxXdy62UwjMFSRUdJPtnOTDG8mmfi284
+ wYTy3d31hYLqA0D22nbQOaGy1fe+cleE4jYDoclUOIVr0YvZYb8dinQQNjmR6zLWBLI4
+ RFATG8KYHZwnQ2MjlHZhISWIWQB6Ezsv0sZ5gLNmqcS/gyjGWyebzgWIZhuU+5adl1LP
+ bQgHn2lRYx0ymi6UCBnhFBOg2fITbACVYprlDtZY4/I/rq+pb3Zlt04ZOhc7/WNyRIY1
+ 8zC3P+0LCnTpOALQEdV6ZlWiA6CRETJPzTSHPkm9PHCSIAIuN3jsFqLxpWgSU1vcNgq5
+ ngsg==
+X-Gm-Message-State: AOAM530UFsHUnwm8GQoi+343Jc3rYEp0t8XWlwpWsxB60nydQ2q4nJdM
+ RPpYq/RgQhMkGQDnSu+g00TMI2eN2mpcGw==
+X-Google-Smtp-Source: ABdhPJwSaq+XMphnNTaABG8FF8MQypJHkozP0rFT3CP5GzMOkoe8/uTDv/KlgGA2uip6ufVl8OR1YA==
+X-Received: by 2002:ad4:5812:: with SMTP id dd18mr16583004qvb.23.1598485495206; 
+ Wed, 26 Aug 2020 16:44:55 -0700 (PDT)
+Received: from localhost.localdomain
+ ([2605:a601:aaec:9b00:fc1f:b488:83ac:101a])
+ by smtp.gmail.com with ESMTPSA id b84sm510061qkc.99.2020.08.26.16.44.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 26 Aug 2020 15:17:00 -0700 (PDT)
-Date: Wed, 26 Aug 2020 17:16:57 -0500
+ Wed, 26 Aug 2020 16:44:54 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org, Denis GNUtoo Carikli <GNUtoo@cyberdimension.org>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v2 0/9] Cryptodisk fixes for v2.06
-Message-ID: <20200826171657.2741b3ac@crass-HP-ZBook-15-G2>
-In-Reply-To: <cover.1598429170.git.ps@pks.im>
-References: <cover.1598179677.git.ps@pks.im> <cover.1598429170.git.ps@pks.im>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+Cc: grub-devel@gnu.org,
+	Glenn Washburn <development@efficientek.com>
+Subject: [PATCH] cryptodisk: Incorrect calculation of sector in
+ grub_cryptodisk_read/write.
+Date: Wed, 26 Aug 2020 18:44:35 -0500
+Message-Id: <20200826234435.2079207-1-development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
+In-Reply-To: <dbf25a0aeb1207528702f689a9adb61b768810bb.1598429170.git.ps@pks.im>
+References: <dbf25a0aeb1207528702f689a9adb61b768810bb.1598429170.git.ps@pks.im>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::341;
- envelope-from=development@efficientek.com; helo=mail-ot1-x341.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f43;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf43.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -18
@@ -80,44 +80,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Aug 2020 22:17:04 -0000
+X-List-Received-Date: Wed, 26 Aug 2020 23:44:59 -0000
 
-On Wed, 26 Aug 2020 10:13:18 +0200
-Patrick Steinhardt <ps@pks.im> wrote:
+Here dev is a grub_cryptodisk_t and dev->offset is offset in sectors of size
+native to the cryptodisk device. The function grub_disk_read expects that
+the given start sector is in the native grub sector size, so dev->offset
+must be converted as well. Create function grub_disk_from_native_sector to
+convert disk sectors to grub sectors.
 
-> I didn't yet get your test series to work, Glenn. I'll try again on
-> another day as I'm not on top of things today. Meanwhile, could you
-> please give it a go with this updated patch series?
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ grub-core/disk/cryptodisk.c | 11 ++++-------
+ include/grub/disk.h         |  7 +++++++
+ 2 files changed, 11 insertions(+), 7 deletions(-)
 
-I've tested with this patch series and all tests pass.
+diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+index b87925ad3..38bd49835 100644
+--- a/grub-core/disk/cryptodisk.c
++++ b/grub-core/disk/cryptodisk.c
+@@ -762,9 +762,8 @@ grub_cryptodisk_read (grub_disk_t disk, grub_disk_addr_t sector,
+ 		size, sector, dev->offset);
+ 
+   err = grub_disk_read (dev->source_disk,
+-			(sector << (disk->log_sector_size
+-				   - GRUB_DISK_SECTOR_BITS)) + dev->offset, 0,
+-			size << disk->log_sector_size, buf);
++			grub_disk_from_native_sector (disk, sector + dev->offset),
++			0, size << disk->log_sector_size, buf);
+   if (err)
+     {
+       grub_dprintf ("cryptodisk", "grub_disk_read failed with error %d\n", err);
+@@ -821,12 +820,10 @@ grub_cryptodisk_write (grub_disk_t disk, grub_disk_addr_t sector,
+     }
+ 
+   /* Since ->write was called so disk.mod is loaded but be paranoid  */
+-  
++  sector = sector + dev->offset;
+   if (grub_disk_write_weak)
+     err = grub_disk_write_weak (dev->source_disk,
+-				(sector << (disk->log_sector_size
+-					    - GRUB_DISK_SECTOR_BITS))
+-				+ dev->offset,
++				grub_disk_from_native_sector (disk, sector),
+ 				0, size << disk->log_sector_size, tmp);
+   else
+     err = grub_error (GRUB_ERR_BUG, "disk.mod not loaded");
+diff --git a/include/grub/disk.h b/include/grub/disk.h
+index 316659fee..af9f886d3 100644
+--- a/include/grub/disk.h
++++ b/include/grub/disk.h
+@@ -174,6 +174,13 @@ typedef struct grub_disk_memberlist *grub_disk_memberlist_t;
+ /* Return value of grub_disk_get_size() in case disk size is unknown. */
+ #define GRUB_DISK_SIZE_UNKNOWN	 0xffffffffffffffffULL
+ 
++/* Convert to grub native disk sized sector from disk sized sector */
++static inline grub_disk_addr_t
++grub_disk_from_native_sector (grub_disk_t disk, grub_disk_addr_t sector)
++{
++  return sector << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS);
++}
++
+ /* This is called from the memory manager.  */
+ void grub_disk_cache_invalidate_all (void);
+ 
+-- 
+2.27.0
 
-Which part isn't working for the tests?  The patchset (on the
-mailinglist) has expected failures for all LUKS2 tests because my LUKS2
-keyfile patch is needed. So the tests should be able to verify that
-LUKS1 tests are passing before and after this patchset.
-
-Here's the branch I created that has your patch series, the v5 crypto
-keyfile and detached header patch series, my cryptomount test patches,
-my luks2 keyfile patch, and patches turning on tests now expecting to
-pass in that order applied to master.
-
-https://github.com/crass/grub/tree/cryptodisk-fixes-for-v2.06.v2+cryptodisk-v5+cryptodisk-tests
-
-Here is a command sequence that should show the cryptomount test as
-passing.  You can look at some more details of the testing in the test
-log file grub_cmd_cryptomount.log.  Once you see the tests passing, you
-can remove some of the commits in the patch series and verify that the
-test fails and that the appropriate subtest fails by checking the log
-file.
-
--------------------------------------------
-git clone https://github.com/crass/grub.git
-cd grub
-git checkout
-cryptodisk-fixes-for-v2.06.v2+cryptodisk-v5+cryptodisk-tests
-./bootstrap && ./configure && make -j8
-sudo env TESTS=grub_cmd_cryptomount make -e check VERBOSE=yes SUBDIRS=
--------------------------------------------
-
-Glenn
 
