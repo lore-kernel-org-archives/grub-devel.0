@@ -1,65 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kB56C-0002Xs-17
-	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2020 19:45:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33578)
+	id 1kB5Bf-0003ZG-KM
+	for mharc-grub-devel@gnu.org; Wed, 26 Aug 2020 19:50:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34494)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kB56A-0002Xk-Qs
- for grub-devel@gnu.org; Wed, 26 Aug 2020 19:44:58 -0400
-Received: from mail-qv1-xf43.google.com ([2607:f8b0:4864:20::f43]:43404)
+ id 1kB5Be-0003Z4-3I
+ for grub-devel@gnu.org; Wed, 26 Aug 2020 19:50:38 -0400
+Received: from mail-qt1-x843.google.com ([2607:f8b0:4864:20::843]:34631)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kB568-0002WP-Gg
- for grub-devel@gnu.org; Wed, 26 Aug 2020 19:44:58 -0400
-Received: by mail-qv1-xf43.google.com with SMTP id l13so1841515qvt.10
- for <grub-devel@gnu.org>; Wed, 26 Aug 2020 16:44:55 -0700 (PDT)
+ id 1kB5Bc-0003AA-EE
+ for grub-devel@gnu.org; Wed, 26 Aug 2020 19:50:37 -0400
+Received: by mail-qt1-x843.google.com with SMTP id x12so3318254qtp.1
+ for <grub-devel@gnu.org>; Wed, 26 Aug 2020 16:50:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=8YrJ77hD0LLYQd7PCG6bMZk4auCA1jLzdX+ctngX638=;
- b=zYwdb1Zri23bok38TBpxLMCSqbe2b+QhXduluBy38/MsvvH02wsr5P1aBzfczFV2mO
- lx1HsOKsV2sRlt3BiG41wA/kMqScXWUHl8hG9mLe//q3umz9/HK/+o8lByal0guZyh4f
- oV6EkIc+qizBPDmNhopiADU4OUgTvnTsvvKPuLqw5ZqiHUUqj5AVZ6DBpwgUIMT9NI4w
- /HCuUV+prcrRPDeIZBmoKwQSDIXSiLtwOKZjpFe/w1W9q/4n27KU0Tyn2hNs8Pp5oQF4
- 8YBjaIzXE3g0L7wqdXStKZO/5ceYOf7bruVxEMqI4a0vadF34e3RSzn4x1V48WhQZBkL
- /QZg==
+ bh=I5aN4t1Nr6tHBdfFl0sn+pdAD3zGH59jVvfBs2yKCZQ=;
+ b=cu62Wk/M+/ApReqpJL2mzUEtzfC/S+g5h80NhENtPVlsHehyUBxX/avR1IhOBgvlkG
+ c6PG1DuxpgwaCtxBC1M55NQkSm+AgFhEGGe6tdEcXW5nsd2qVtUI5ebch5WKrsXG6OH2
+ JbbxtDX0xMIkXOEvSElct2mOMHPm+8g8JcTamVIdJeSzVOfpLxTUClgH97692mkadIqF
+ VSGP0yVZ3AdxKYOWR7ZH9Jc2y1/pbYZqAnlISxwcXIxaOLjWML0hw7swGwxLbV78bWlP
+ i2D037FWR+6iF0W4SPOLGVzEEvNAr4jC3PhGeG/ABhuICn6dj7mr/bSd4VmROnoRtSmG
+ foTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=8YrJ77hD0LLYQd7PCG6bMZk4auCA1jLzdX+ctngX638=;
- b=P1K5+P6XFEJPRqF2krBN0bKSgkpSd9x2VoSxXdy62UwjMFSRUdJPtnOTDG8mmfi284
- wYTy3d31hYLqA0D22nbQOaGy1fe+cleE4jYDoclUOIVr0YvZYb8dinQQNjmR6zLWBLI4
- RFATG8KYHZwnQ2MjlHZhISWIWQB6Ezsv0sZ5gLNmqcS/gyjGWyebzgWIZhuU+5adl1LP
- bQgHn2lRYx0ymi6UCBnhFBOg2fITbACVYprlDtZY4/I/rq+pb3Zlt04ZOhc7/WNyRIY1
- 8zC3P+0LCnTpOALQEdV6ZlWiA6CRETJPzTSHPkm9PHCSIAIuN3jsFqLxpWgSU1vcNgq5
- ngsg==
-X-Gm-Message-State: AOAM530UFsHUnwm8GQoi+343Jc3rYEp0t8XWlwpWsxB60nydQ2q4nJdM
- RPpYq/RgQhMkGQDnSu+g00TMI2eN2mpcGw==
-X-Google-Smtp-Source: ABdhPJwSaq+XMphnNTaABG8FF8MQypJHkozP0rFT3CP5GzMOkoe8/uTDv/KlgGA2uip6ufVl8OR1YA==
-X-Received: by 2002:ad4:5812:: with SMTP id dd18mr16583004qvb.23.1598485495206; 
- Wed, 26 Aug 2020 16:44:55 -0700 (PDT)
-Received: from localhost.localdomain
- ([2605:a601:aaec:9b00:fc1f:b488:83ac:101a])
- by smtp.gmail.com with ESMTPSA id b84sm510061qkc.99.2020.08.26.16.44.54
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=I5aN4t1Nr6tHBdfFl0sn+pdAD3zGH59jVvfBs2yKCZQ=;
+ b=S+40ubUXLjHt0+/Y4YLjFWUMNRPZTOog4D5aT/RqJhIOeN9WDlZos7I54lvBP40SVk
+ C6iyWnJTmLBai3Q2xJBRnZUDtxTx5OEXyrbxoFsNOXhs3boHZNMSZWF/5LRukuY0RZ8H
+ ECwdILOtQjFuqS+1YyLEx1optOsRNQiuQtnjOEvZkanZfrsPnizsI1PiMtyqxgIcG3x7
+ 5OzaVGPBYaiRJ+2TzEHZWR+O4iThqozrFR4/Q0PhU601opdVHwPag62849uHRhxWYZ3b
+ NS4VBgDuUTYTdBftaMewaVE2nx9RdoHhpWzlKrYJlB8PYHOoNtD43x301Kft02LV8UYb
+ VqfQ==
+X-Gm-Message-State: AOAM530G6xv5kw6N5jeZDvgo7mGs5lBiv7V5ScKUyKEP9Zpveobgw+Th
+ TsDuagpacz/vh/1URjoJTbZcwC3AqgadGg==
+X-Google-Smtp-Source: ABdhPJy2RBLfNCKl5F4/UfJDUKptFyIVlYKzotpPdsVZ0K7UHoqS0O9sbitXTuJjjn0IAaygcQbLyQ==
+X-Received: by 2002:ac8:4747:: with SMTP id k7mr16202702qtp.76.1598485831254; 
+ Wed, 26 Aug 2020 16:50:31 -0700 (PDT)
+Received: from crass-HP-ZBook-15-G2 ([2605:a601:aaec:9b00:fc1f:b488:83ac:101a])
+ by smtp.gmail.com with ESMTPSA id c24sm478533qkk.89.2020.08.26.16.50.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 26 Aug 2020 16:44:54 -0700 (PDT)
+ Wed, 26 Aug 2020 16:50:31 -0700 (PDT)
+Date: Wed, 26 Aug 2020 18:50:29 -0500
 From: Glenn Washburn <development@efficientek.com>
 To: Patrick Steinhardt <ps@pks.im>
-Cc: grub-devel@gnu.org,
-	Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] cryptodisk: Incorrect calculation of sector in
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] cryptodisk: Incorrect calculation of sector in
  grub_cryptodisk_read/write.
-Date: Wed, 26 Aug 2020 18:44:35 -0500
-Message-Id: <20200826234435.2079207-1-development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <dbf25a0aeb1207528702f689a9adb61b768810bb.1598429170.git.ps@pks.im>
+Message-ID: <20200826185029.7cb01a16@crass-HP-ZBook-15-G2>
+In-Reply-To: <20200826234435.2079207-1-development@efficientek.com>
 References: <dbf25a0aeb1207528702f689a9adb61b768810bb.1598429170.git.ps@pks.im>
+ <20200826234435.2079207-1-development@efficientek.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::f43;
- envelope-from=development@efficientek.com; helo=mail-qv1-xf43.google.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::843;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x843.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -18
@@ -80,70 +81,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 26 Aug 2020 23:44:59 -0000
+X-List-Received-Date: Wed, 26 Aug 2020 23:50:38 -0000
 
-Here dev is a grub_cryptodisk_t and dev->offset is offset in sectors of size
-native to the cryptodisk device. The function grub_disk_read expects that
-the given start sector is in the native grub sector size, so dev->offset
-must be converted as well. Create function grub_disk_from_native_sector to
-convert disk sectors to grub sectors.
+On Wed, 26 Aug 2020 18:44:35 -0500
+Glenn Washburn <development@efficientek.com> wrote:
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/disk/cryptodisk.c | 11 ++++-------
- include/grub/disk.h         |  7 +++++++
- 2 files changed, 11 insertions(+), 7 deletions(-)
+> Here dev is a grub_cryptodisk_t and dev->offset is offset in sectors
+> of size native to the cryptodisk device. The function grub_disk_read
+> expects that the given start sector is in the native grub sector
+> size, so dev->offset must be converted as well. Create function
+> grub_disk_from_native_sector to convert disk sectors to grub sectors.
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index b87925ad3..38bd49835 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -762,9 +762,8 @@ grub_cryptodisk_read (grub_disk_t disk, grub_disk_addr_t sector,
- 		size, sector, dev->offset);
- 
-   err = grub_disk_read (dev->source_disk,
--			(sector << (disk->log_sector_size
--				   - GRUB_DISK_SECTOR_BITS)) + dev->offset, 0,
--			size << disk->log_sector_size, buf);
-+			grub_disk_from_native_sector (disk, sector + dev->offset),
-+			0, size << disk->log_sector_size, buf);
-   if (err)
-     {
-       grub_dprintf ("cryptodisk", "grub_disk_read failed with error %d\n", err);
-@@ -821,12 +820,10 @@ grub_cryptodisk_write (grub_disk_t disk, grub_disk_addr_t sector,
-     }
- 
-   /* Since ->write was called so disk.mod is loaded but be paranoid  */
--  
-+  sector = sector + dev->offset;
-   if (grub_disk_write_weak)
-     err = grub_disk_write_weak (dev->source_disk,
--				(sector << (disk->log_sector_size
--					    - GRUB_DISK_SECTOR_BITS))
--				+ dev->offset,
-+				grub_disk_from_native_sector (disk, sector),
- 				0, size << disk->log_sector_size, tmp);
-   else
-     err = grub_error (GRUB_ERR_BUG, "disk.mod not loaded");
-diff --git a/include/grub/disk.h b/include/grub/disk.h
-index 316659fee..af9f886d3 100644
---- a/include/grub/disk.h
-+++ b/include/grub/disk.h
-@@ -174,6 +174,13 @@ typedef struct grub_disk_memberlist *grub_disk_memberlist_t;
- /* Return value of grub_disk_get_size() in case disk size is unknown. */
- #define GRUB_DISK_SIZE_UNKNOWN	 0xffffffffffffffffULL
- 
-+/* Convert to grub native disk sized sector from disk sized sector */
-+static inline grub_disk_addr_t
-+grub_disk_from_native_sector (grub_disk_t disk, grub_disk_addr_t sector)
-+{
-+  return sector << (disk->log_sector_size - GRUB_DISK_SECTOR_BITS);
-+}
-+
- /* This is called from the memory manager.  */
- void grub_disk_cache_invalidate_all (void);
- 
--- 
-2.27.0
+Upon reviewing my previous patch, I realized that the updated commit
+message had gotten lost.  So this only changes the commit message and
+not the diff itself.  I don't think its imperative to have this updated
+commit message, but I do think it more clearly and accurately describes
+the patch.
 
+Glenn
 
