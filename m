@@ -1,61 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kBhpe-0005xf-Ub
-	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2020 13:06:30 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37064)
+	id 1kBhtw-0006ZJ-PF
+	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2020 13:10:56 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37994)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eschwartz@archlinux.org>)
- id 1kBhpc-0005r3-LZ
- for grub-devel@gnu.org; Fri, 28 Aug 2020 13:06:28 -0400
-Received: from orion.archlinux.org ([88.198.91.70]:42462)
+ id 1kBhtv-0006WG-7R
+ for grub-devel@gnu.org; Fri, 28 Aug 2020 13:10:55 -0400
+Received: from orion.archlinux.org ([2a01:4f8:160:6087::1]:40694)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <eschwartz@archlinux.org>)
- id 1kBhpZ-0003D5-Cv
- for grub-devel@gnu.org; Fri, 28 Aug 2020 13:06:27 -0400
+ id 1kBhtt-0003fF-4M
+ for grub-devel@gnu.org; Fri, 28 Aug 2020 13:10:54 -0400
 Received: from orion.archlinux.org (localhost [127.0.0.1])
- by orion.archlinux.org (Postfix) with ESMTP id 9A7C01D384C8F4
- for <grub-devel@gnu.org>; Fri, 28 Aug 2020 17:06:17 +0000 (UTC)
+ by orion.archlinux.org (Postfix) with ESMTP id EF1121D384CA33
+ for <grub-devel@gnu.org>; Fri, 28 Aug 2020 17:10:45 +0000 (UTC)
 X-Spam-BL-Results: 
 Subject: Re: Can grub-git be used to decrypt a LUKS2 encrypted partition?
  Testing Results
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=archlinux.org;
- s=orion; t=1598634377;
- bh=eemc0gl1Qr+WR+PA3KKtmHB6lI/E/Kv6xL3whzA8n+k=;
+ s=orion; t=1598634639;
+ bh=E7NlKlFUs3KbR8aQrL++6vSA4grtGih9LJJoCof+kJM=;
  h=Subject:To:References:From:Date:In-Reply-To;
- b=b6wcSg8/OndUEUrN+U2EEPpiM8M0OqCQ5tpaedEhKVgJhe1Hg/ukDXqG9s/k+wESW
- VaP+O0IxOcsUKIDcSSbUL6/3BGmNQG0bdrB5w/RSOiAHgk4Pe4CnPUX8mOhKjY3WP1
- 9xwh5GmKWDMswjSxM1hbKJP/cFQXVAykaz+smM+WooCnpxutViqvd9AaNOnhB99W26
- J7/112+Mwx/rU1/t8z5lhuetNHbY0gYIjeQG1T/qjJBankyQYPYMoPD3JOJDACQtg/
- 9L5+7pxYhzM32OnDh+jsTUS6cVtyh3VrbQC18Q3YE/R+TB3w7HiT7/ulo6dvXnz5Kj
- huVt4GAGVPeVmx/rkXUaPOza13k/U/kUTzQo6Q4SmH8VGtC1CR0KQofessxxHgnhm/
- Ii6Cd3Sbt0uovrnLevGJJi6L/Adm0dEPEI0/dSeqCElQkaMi2cO5UjwIlqlspUQ6Sm
- QosCeq2M2MQl1oFP0Vl+kC2OElB/6QIuK1TK7KAuoUc7ntnkPXewz8VFxQsPTRR0Vh
- 3wz1p+ZlcN5o3gHcW6VBawvwXuoH69mt+LNsyW9nZBU8ulxrcDveff/kXtGBU527DF
- jrlSEAbk+ZtUqDAT6689lk6UL86D5wbBT0TdANHbX2FyK9mLyhmQ46ZZwSv7ZASwPt
- NS1o/E3Lb4ngfPTovnJVaC4o=
+ b=xtOEDgtMsBVvXJb9PvZJYMn3o0t4BGmITlaRKlSckU8gKaqgVtpNejkgAq5lhnb+J
+ Q2SWBP0GpA8u2om/7b3RNuxRVBk2pGZXwoKhpSsmaIsLvdhxyAbyWfPB8LlEmPVm3v
+ 9uHIWMtd9Lchl8R/BV68Ad8JlAr+wlSns21wfSQsXggKbqdDJ/z5j28zq3su5ZlnW7
+ NIOuamLoBdPv7D0VJPHHC+EAmCkR4nwoC5SnZAvpORgd0jRbWidwwaA+yTDoSqUiIu
+ 7OlK3F07K33NTuSe7V90M0ClZD/2AKK1MI+SXm5SPEZjGSZ2iiPXQ6hVHNl6ETZsX1
+ 6cyTYa+Ino/K2OdPph6Av2QimASCuMWmWP3IlMq6vhixedweRKu/r5qdsBvzBJ2JTL
+ TtUiSOcDqLh04aqWhgNmWvMbrzNOk8HUWISyuMsPK1V5MN0Oq1zCkiDRSIkQhsRAeg
+ /gN1QRZDsS0Lt6OLPNKvcDa5994Q9fyGYadhayTDKe/0quEGyIdcDwCfE2AwQAlC86
+ gIWcdECJDEelJeRlb8phPUVEGVwfUsDvJli1YqlNTeedtg7AWxIunbgTt41Q1C0H69
+ yxUYxf4W4eZAgUffd4H4NZynCZRVUxfjgdAKQLk/KfOZ1miDafMlKySt0XtwqpVpAm
+ ZDDYtTK7ybCx6Rm3Vwqxwqw8=
 To: grub-devel@gnu.org
 References: <zDhDPWg3Xp_EfG4YK6LDAmvP8w3he6hZTafqybfAhPa_l7Wn4HK_EzopkE_dZuk6o0CXLC1-hxtuqO4vZXxGktXWwXiFOm2HgD-YnG2nk-c=@protonmail.com>
  <aebf92a4-97e3-5245-50a4-57107c98ac4b@archlinux.org>
- <UfzIyfWdym-il0wUbf0XZuFttTOtU_3aslcAt5ROdec7lGeWoKa1u-QjK9uvFwdo3xw_uw4UHtlg3ka7G0ZkjcOHnIR5RF2rMVfXrZB5Z7c=@protonmail.com>
+ <20200828165119.GA1192@tanuki.pks.im>
 From: Eli Schwartz <eschwartz@archlinux.org>
 X-Clacks-Overhead: GNU Terry Pratchett
-Message-ID: <5d9cb6be-0f76-cd5e-9553-f714d9f72716@archlinux.org>
-Date: Fri, 28 Aug 2020 13:06:13 -0400
+Message-ID: <09df85f7-7382-73a4-0ca2-1199339e8f45@archlinux.org>
+Date: Fri, 28 Aug 2020 13:10:36 -0400
 MIME-Version: 1.0
-In-Reply-To: <UfzIyfWdym-il0wUbf0XZuFttTOtU_3aslcAt5ROdec7lGeWoKa1u-QjK9uvFwdo3xw_uw4UHtlg3ka7G0ZkjcOHnIR5RF2rMVfXrZB5Z7c=@protonmail.com>
+In-Reply-To: <20200828165119.GA1192@tanuki.pks.im>
 Content-Type: multipart/signed; micalg=pgp-sha512;
  protocol="application/pgp-signature";
- boundary="CzQocIie76Pvp3ucOTs06NADQnn2ATPWg"
-Received-SPF: pass client-ip=88.198.91.70;
+ boundary="W0lqKhVyIy9uDE5YoZcUwHi4isbqKMUjQ"
+Received-SPF: pass client-ip=2a01:4f8:160:6087::1;
  envelope-from=eschwartz@archlinux.org; helo=orion.archlinux.org
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/28 11:37:32
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
 X-Spam_score_int: -53
 X-Spam_score: -5.4
 X-Spam_bar: -----
 X-Spam_report: (-5.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.959,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -68,104 +68,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Aug 2020 17:06:29 -0000
+X-List-Received-Date: Fri, 28 Aug 2020 17:10:55 -0000
 
 This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---CzQocIie76Pvp3ucOTs06NADQnn2ATPWg
-Content-Type: multipart/mixed; boundary="9r8dvgd8n2SRY1hNDeX83y156BA75FyMh"
+--W0lqKhVyIy9uDE5YoZcUwHi4isbqKMUjQ
+Content-Type: multipart/mixed; boundary="iaDApjcEpSfa1oZpy0A8gFIG9AHORtsd1"
 
---9r8dvgd8n2SRY1hNDeX83y156BA75FyMh
+--iaDApjcEpSfa1oZpy0A8gFIG9AHORtsd1
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US-large
 Content-Transfer-Encoding: quoted-printable
 
-On 8/28/20 12:35 PM, HardenedArray via Grub-devel wrote:
-> Hi Eli,
->=20
-> Unless I missed what I said in this very long, convoluted LUKS2 IRC
-> history, I do not recall telling you that I could cryptomount from a
-> --type luks1 partition, simply because I had never had a reason to do
-> so.
+On 8/28/20 12:51 PM, Patrick Steinhardt wrote:
+> If that's the case, then this is entirely expected right now.
+> grub-install doesn't yet include the required modules automatically for=
 
-2020-08-17 03:27:30 PM  eschwartz       what I mean to say is, for
-testing purposes it's useful to narrow down where grub might be failing
-2020-08-17 03:28:16 PM  eschwartz       so instead of re-encrypting /
-and /boot with luks2, try adding a new disk, encrypted with luks2, and
-see if it can be mounted
-2020-08-17 03:28:53 PM  eschwartz       this lets you test, in
-isolation, whether grub can decrypt luks2 in general
+> LUKS2 support. There is ongoing work to enable this, first by
+> recognizing LUKS2 devices at all [1,2]. But we're not there yet, and
+> it's unlikely to happen for release 2.06.
 
-2020-08-17 03:30:42 PM  eschwartz       if that works, then you can
-follow on to the next stage -- seeing if the minimal grubx64.efi (or
-BIOS core.img embedded in the MBR) can handle luks2 when unlocking /boot
-(which is where extended modules are located)
+That is what I'd postulated when discussing things with the OP. But I
+was having trouble providing clear guidance since I wasn't sure what the
+required modules actually are.
 
-2020-08-18 02:11:55 PM  h4rd3n3D        eschwartz:  following up from
-yesterday, if this a sufficient test from your POV?  From a LUKS1 Arch
-encrypted /boot system, I can easily mount a Fedora btrfs LUKS2
-encrypted / partition.  The reverse boot and mount case is also true.
-Both OSes run grub and can be independently booted.
+> Until then, you'll have to manually add required GRUB modules for LUKS2=
+,
+> PBKDF2 and the gcry modules required for your configured cipher/hash
+> combination.
 
-
-My assumption was, here, that you performed the fedora mount using the
-grub command line. In order to test grub.
-
-Did you instead test this using the Linux initramfs command line? That
-would test the linux "cryptsetup" program, a useless test.
-
-> Again, grub boots my luks1 encrypted /boot system without issue,
-> meaning I enter my passphrase at the grub (correct /dev/sda7 UUID)
-> prompt (and NOT the `grub rescue>`) prompt and then boot continues
-> until I reach KDE's SDDM login.
->=20
-> What I think I told you is:  once I'm logged into KDE on my luks1
-> encrypted /boot system, I can easily mount another luks2 encrypted /
-> on another partition, be that Fedora or some other OS.  No
-> cryptomount command or `grub rescue> prompt involved.  Only entering
-> the correct LUKS passphrase is required.
->=20
-> Hope that helps...
+This sounds like useful guidance.
 
 --=20
 Eli Schwartz
 Arch Linux Bug Wrangler and Trusted User
 
 
---9r8dvgd8n2SRY1hNDeX83y156BA75FyMh--
+--iaDApjcEpSfa1oZpy0A8gFIG9AHORtsd1--
 
---CzQocIie76Pvp3ucOTs06NADQnn2ATPWg
+--W0lqKhVyIy9uDE5YoZcUwHi4isbqKMUjQ
 Content-Type: application/pgp-signature; name="signature.asc"
 Content-Description: OpenPGP digital signature
 Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAEBCgAdFiEEvSewel70XCra9w4EhIGKaBmvSpsFAl9JOYUACgkQhIGKaBmv
-SptlghAAwM4g5yNy1bkjzKAAmQb3wBDFfsq49UPII41v7MNMsXDGf/uIfBgI8J0i
-0M2/uyANi/kkLLqPqpBpOE/4SiV9y+mJ+PlzLvzsqdFbSxuugwrNAMvQlqp/xh8l
-mae6wtiiEmXdXN+1gZhbTfKdMOgriT3zn/8fz0lXNWvFQIlw61crH9lJXDkLgTwA
-ne+U9t9vCzy+o1baKGiQJ/yTp9ZNNzvmaoccHvywCbivCm/WfjvIGHGHkzsng1YA
-Us0yrnbKh5LcJBgMMb4alQHhpm6K2GlzFekbubQjiXXLQp+/Emz/115XS4u9GMp4
-EabC5qZafVd3XcquUf1LAH22TD9BtLJZvsUQYoQp099SeuT2IkPTKqsYAnYoLnQE
-PIDLpemu2CLngWJqy0wiUCzbQvINar3eIN8HqzJGRwk7u5tz5ssMqmWng2lkqrTs
-NSP8HHYlRn23vqkJHsN+Njgz/HMKO+0sFcTYB8tPB1wlPTieUiu7QqeY+216721H
-P0znLRA4ATyDuIDd+BjUo7rpg9wkMNtBxVCjIc3Teyxjyq5noOiBLQ5W5XiR0/3z
-HpSKnYausaG+cuCdwKznt6oSwNt6dOR/btJMou0BsvZ2Nly2q+T+qwTSyaHGk0Sc
-4T06bHe3HcBDopvwSQU0Cr7TU04CBcJepR/Oyyhi7BpXWIGzt6+JAjMEAQEKAB0W
-IQRgQRMEwJ02YoNA7v/OsWfvtXIr1gUCX0k5hQAKCRDOsWfvtXIr1s1ND/0SAcB9
-0bxz/iKPoysgdDLlPFdiks7c/A4o1NkD481G6jt1+rzhjPLpS8bCG6LSOy8tHKhZ
-vNoGh4HfcgcQcCDl/BvH3/9pZzKwAaR/mi1Jw+QMS8BhSRZQMu8d28HEtomAe7KW
-8oA1uRjtyPmSz2ysSK09ifi+1y7p2Rlh/+MA+DQhj+/+l2TbUz2V6VNy7L72teXk
-XjFhzoCGkkGta8cQgGfSQUiI4ToGZThMIB4QNA1lxyj9iYDI8QFl+KHTB7mSFpU5
-bBTYe4mOnD9ldU7YGww7rYPVjGyfZ+pnE/05NxBevwjyINmv08lMy7gXZyhcLtUo
-2cATO6WBLPTeAU/qG6G39Q+tSSa8uBk2pveSLQ0/5snMjdHyxNOUgoNm0NHj1Ptt
-4ons2qzvzpBVLKvY7ofT6koJTk0BXB4AyULJXR1U7W0gotKLiHTEno2gWf0gj4Gl
-AzseZTCm0iv6Z0GC8/0X4NfWdR2JkCpRYpBHT7nPibZlv2YNafeUinEUZK4Wfowd
-e0Rn7hZzyq8lCUflJpbyiJHWZhysYcLpZzuMc+nvTA7SyzZnBPmIPGgQjFLYLqSI
-/r/5TJYCrnZbWN0pO6ilk2TsuQDb+aoNvvjU8n0Nu0pOBlbGaOcNa4dJ5Mbp4zR0
-tcPYmTSG9dkffJwP9L2BJny21PUd7NG1b2UD4Q==
-=CL0U
+iQIzBAEBCgAdFiEEvSewel70XCra9w4EhIGKaBmvSpsFAl9JOowACgkQhIGKaBmv
+SpuMxQ/+MwRcKuw5mtTYvshfC/hCyqRU+kI9H+MRaTDQ6Zm8bngWb9kB00TkeKIW
+2HvHb0FHAAWs6yQpCmZpmm12TvicndxoYXPHnlYATmxuE8CNGn9tFla0/T44SUt5
+GkDqXxHPR/n/G+g4SQDORZ7EmZ6YRJdUYaQf1IyYe3CMa3FMdaMalg7XURa7F023
+urFumpb0falwvPlcJGwDFC0NFSNcf0VlKNF5zroaA9r6XyWRwDlv/8hkgzUSNJLp
+qUY/nEfycroKFoFLEL48YA4CbyLsPSfJrjHqCf3Jak6GJjDV1RTa+MNpdGuhC+FM
+8tPI0m6DW6VWj1+4bTC1dObnA9mMiTyIttXHtv5EMF6Stf5IWv1J2PhjWcqGE0+S
+Ds4BvWfE6pQxMOcac689fXrtGfd6ZGustiTdoIRv6iBIrW87kFrKnU7/7kP5J8Vb
+bTrdxMeEztB76Ckep8NXCF3Uf16Tl9xolecd5HD/Pe+tXy7ChR3CQVM3PlSSM2mx
+briYJT9NpsZC9rFkvk5MThMUu8znBcZF2DE1BNoFuFpPbfHMjkKzjvtTfUMrNjOQ
+Xrra2fcYtI6z8hx77avH8aqtoaCoQasLzziW4Y2RSFPH37KpIgWm0p6WE6Z8ReWe
+Kb5TtjTXb6Fo/POUE8Wpu4pqdpfIyWyohUJnORJ/N0myKxMxqFWJAjMEAQEKAB0W
+IQRgQRMEwJ02YoNA7v/OsWfvtXIr1gUCX0k6jAAKCRDOsWfvtXIr1rGjEACx1TSz
+iL/EqvyPLC25LyDYIc6F6n6VWCzQGtQn0kNmsES6zX24n8erLHPzCBabdGiDiE7k
+DJwxLoT0YoievtSiVMvH7Usol8XgIxo6LSAnBA8wS7TDqV9ZnJ9mYqNYoKmhzHLY
+pa9a0RitD4ppFa0rKQ4+Q1PiJltTNU/M7B1+vmGjUsH+6s+qeBIWiex7EesS+vRJ
+jMZX8D1C+bToWQE/2KUAUbPp4SBVSHVG5XLWGKskPm3XUmO4UWTyvIISkbgBgmQD
+lDMEwrbN7zOG8AWd4Po2o0ZJbe+bBYQc9+bd/vqPj+NUx/HGUQi3hNZHIgNaGJGP
+wWW3UH1AsVqvqJ1qP5P+oJSXE7D1//UqKhTVkrRsqLnZbDKp1/C+TGV5zs+GI4HU
+O/iOPdAfXsOQlAc/2R41HECayNqw0XJOCJQpi168M9Ra7E+863uDb3gEa6Url8YQ
+Dmf90FumIT+srC2bNiNqmnsvjy0djbAAd+py5shmR9+4vjh7yyJqXPHGHmbsFqyD
+6yJwgV3LQfugHDfqua3+7DU2hdODUCdpClwWIUnWkWuO5VUDKfql3f92Cn8CA3po
+jeMOjZLQjpQ87IsyNtN+9wKchBHq5jSg4Qh1G4umLCLpOBOItgzyIjTeInY5JggK
+Qncqc1n2l5QaZ8K9YI8F4MhP26htrl5ueV4znA==
+=DbSP
 -----END PGP SIGNATURE-----
 
---CzQocIie76Pvp3ucOTs06NADQnn2ATPWg--
+--W0lqKhVyIy9uDE5YoZcUwHi4isbqKMUjQ--
 
