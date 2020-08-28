@@ -1,44 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kBaXW-0002yA-CB
-	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2020 05:19:18 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44294)
+	id 1kBgJH-0002Qb-9r
+	for mharc-grub-devel@gnu.org; Fri, 28 Aug 2020 11:28:59 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42780)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1kBaXU-0002xx-N6
- for grub-devel@gnu.org; Fri, 28 Aug 2020 05:19:16 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:54357 helo=mx1.molgen.mpg.de)
+ (Exim 4.90_1) (envelope-from <hardenedarray@protonmail.com>)
+ id 1kBgJF-0002O2-Fy
+ for grub-devel@gnu.org; Fri, 28 Aug 2020 11:28:57 -0400
+Received: from mail-40130.protonmail.ch ([185.70.40.130]:31669)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1kBaXS-0003X1-So
- for grub-devel@gnu.org; Fri, 28 Aug 2020 05:19:16 -0400
-Received: from [192.168.0.2] (ip5f5af061.dynamic.kabel-deutschland.de
- [95.90.240.97])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (No client certificate requested) (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id BE09520225BCD;
- Fri, 28 Aug 2020 11:19:00 +0200 (CEST)
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Jaegeuk Kim <jaegeuk@kernel.org>
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-Subject: Quoting issues in Bash script `grub-fs-tester` causes F2FS test
- failure
-Message-ID: <8e758731-64db-ebe7-eb2b-94376ddf11a8@molgen.mpg.de>
-Date: Fri, 28 Aug 2020 11:19:00 +0200
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.11.0
+ (Exim 4.90_1) (envelope-from <hardenedarray@protonmail.com>)
+ id 1kBgJC-0007LL-9b
+ for grub-devel@gnu.org; Fri, 28 Aug 2020 11:28:57 -0400
+Date: Fri, 28 Aug 2020 15:28:41 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+ s=protonmail; t=1598628531;
+ bh=NYoq/IqP4kLChAeJQOibpMgAjVLrk8zQMhcw1uNKjEI=;
+ h=Date:To:From:Reply-To:Subject:From;
+ b=k1I9vG9nDmdEJQzy/iP5ol2FkjSSOC9PS5dk5wU+k3JRyVekDJoQe8dgGuZJ1unrc
+ mzcWODu9erxoKRNeh4oRJfpAkEoo6mhMYV6ftLafFbly81zM7ED6nBkL6qqBIV92k6
+ yV70HP9uOXWCEJWbwXWjZ4PQj418tyknwtDt1q5g=
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+From: HardenedArray <hardenedarray@protonmail.com>
+Reply-To: HardenedArray <hardenedarray@protonmail.com>
+Subject: Can grub-git be used to decrypt a LUKS2 encrypted partition? Testing
+ Results
+Message-ID: <zDhDPWg3Xp_EfG4YK6LDAmvP8w3he6hZTafqybfAhPa_l7Wn4HK_EzopkE_dZuk6o0CXLC1-hxtuqO4vZXxGktXWwXiFOm2HgD-YnG2nk-c=@protonmail.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
- helo=mx1.molgen.mpg.de
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/28 05:19:01
+Content-Type: multipart/alternative;
+ boundary="b1_aaU1ENnOsfveja3wS7ZmfIGomWHou6VTCx2RPOY"
+Received-SPF: pass client-ip=185.70.40.130;
+ envelope-from=hardenedarray@protonmail.com; helo=mail-40130.protonmail.ch
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/28 11:28:52
 X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -51,45 +51,144 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 28 Aug 2020 09:19:16 -0000
+X-List-Received-Date: Fri, 28 Aug 2020 15:28:58 -0000
 
-Dear GRUB folks,
+This is a multi-part message in MIME format.
+
+--b1_aaU1ENnOsfveja3wS7ZmfIGomWHou6VTCx2RPOY
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+SSBydW4gQXJjaCBMaW51eCBhcyBhbiBlbmNyeXB0ZWQgLywgL2Jvb3QgYW5kIHN3YXAgc3lzdGVt
+LiBUaGF0IGVuY3J5cHRlZCAvYm9vdCBpcyBub3RoaW5nIG1vcmUgdGhhbiBhIGZvbGRlciB1bmRl
+ciAvLCBob3dldmVyIHR3byBLZXlzbG90cyBhcmUgcmVxdWlyZWQgdG8gYm9vdC4KCklmIEkgdW5k
+ZXJzdGFuZCB0aGUgYm9vdCBwcm9jZXNzIGNvcnJlY3RseSwgTFVLUyBLZXlzbG90IDEgaXMgdXNl
+ZCBieSBncnViIHRvIHVubG9jayAvYm9vdCwgdGhlbiBjb250cm9sIGlzIGhhbmRlZCBvZmYgdG8g
+dGhlIGtlcm5lbCB3aGljaCB1c2VzIEtleXNsb3QgMCB0byB1bmxvY2sgLy4gTXkgcGFzc3BocmFz
+ZSwgZW50ZXJlZCBvbmNlLCB1bmxvY2tzIGJvdGguCgpHcnViIGNhbiBlYXNpbHkgdW5sb2NrIC9i
+b290LCBhc3N1bWluZyAvIGlzIG9yaWdpbmFsbHkgZW5jcnlwdGVkIGFzIGEgYHR5cGU9IGx1a3Mx
+YCBwYXJ0aXRpb24uIEl0IHNlZW1zLCBob3dldmVyLCBpdCBpcyBub3QgcG9zc2libGUgZm9yIGdy
+dWIgdG8gdW5sb2NrIHRoaXMgc2FtZSAvYm9vdCBpZiAvIGlzIGNvbnZlcnRlZCB0byBgLS10eXBl
+PSBsdWtzMmAuCgpJcyBteSBhc3N1bXB0aW9uIGNvcnJlY3QsIGFuZCBpZiBzbywgd2hhdCBpcyBw
+cmV2ZW50aW5nIGdydWIgZnJvbSB0aGlzIGB0eXBlPSBsdWtzMmAgL2Jvb3QgdW5sb2NraW5nPwoK
+SSBhbSBydW5uaW5nOiBncnViLWdpdCAyLjA0LnJjMS5yMTkuZzRlN2I1YmIzYi0xIGZyb20gdGhl
+IEFyY2ggKEFVUikuIFRoaXMgcGFja2FnZSB3YXMgbGFzdCB1cGRhdGVkIG9uIDcgRmViIDIwMjAu
+IFNlZTogaHR0cHM6Ly9hdXIuYXJjaGxpbnV4Lm9yZy9wYWNrYWdlcy9ncnViLWdpdC8KCkkgb3Jp
+Z2luYWxseSBlbmNyeXB0ZWQgdGhlIHBhcnRpdGlvbiB3aXRoOiBgY3J5cHRzZXR1cCAtYyBhZXMt
+eHRzLXBsYWluNjQgLWggc2hhNTEyIC1zIDUxMiAtLXVzZS1yYW5kb20gLS10eXBlIGx1a3MxIGx1
+a3NGb3JtYXQgL2Rldi9zZFhaYAoKVGhlbiBJIHNldCB1cCB0d28gTFZzOiBzd2FwICg1MTJNKSBh
+bmQgLyAocmVtYWluaW5nIHBhcnRpdGlvbiBzcGFjZSkuIFRoYXQgc3dhcCBMViBpcyBhc3NpZ25l
+ZCBhcyBgZG0tMWAgYW5kIC8gaXMgYXNzaWduZWQgYXMgYGRtLTJgLiBkbS0yIHJ1bnMgQlRSRlMs
+IGlmIHRoYXQgbWF0dGVycy4gR3J1YiBib290cyB0aGF0IHN5c3RlbSB3aXRob3V0IGlzc3VlLgoK
+VGhlIHByb2Nlc3MgSSB1c2VkIHRvIHRlc3QgTFVLUzIgZW5jcnlwdGVkIC9ib290IHN1cHBvcnQ6
+CgoxLiBVRUZJIGJvb3QgZnJvbSBhbnkgcmVhc29uYWJseSByZWNlbnQgYXJjaCBpc28sIGFuZCBy
+dW46IGBjcnlwdHNldHVwIGNvbnZlcnQgLS10eXBlIGx1a3MyIC9kZXYvc2RYWmAuIFRoYXQgY29t
+bWFuZCB3aWxsIHN1Y2NlZWQsIGFuZCBsdWtzRHVtcCB3aWxsIHNob3cgUEJLREY6IHBia2RmMiBm
+b3IgYm90aCBLZXlzbG90IDAgYW5kIDEuCgoyLiBSdW4gY3J5cHRzZXR1cCBvcGVuIC9kZXYvc2RY
+WSA8c29tZXRoaW5nPgoKMy4gTW91bnQgZXZlcnl0aGluZyBhbmQgYXJjaC1jaHJvb3QgaW50byAv
+Cgo0LiBSdW4gYG1raW5pdGNwaW8gLVAgbGludXhgCgo1LiBSdW4gYGdydWItaW5zdGFsbCAtLXRh
+cmdldD14ODZfNjQtZWZpIC0tZWZpLWRpcmVjdG9yeT0vZWZpIC0tbW9kdWxlcz0ibHVrczIgcGFy
+dF9ncHQgY3J5cHRvZGlzayIgLS1ib290bG9hZGVyLWlkPTxzb21lLWlkPmAuCgpOb3RlOiBJZiBg
+LS1tb2R1bGVzPSJsdWtzMiBwYXJ0X2dwdCBjcnlwdG9kaXNrIiBgIGlzIG5vdCBhcHBlbmRlZCB0
+byBncnViLWluc3RhbGwsIHRoZW4gdGhlIGBsc2AgcmVzdWx0cyBpbiBzdGVwIDkgKGJlbG93KSBv
+bmx5IGxpc3RzIChwcm9jKSBhbmQgKGhkMCkgLSBhbmQvb3IgY3J5cHRvZGlzazogY29tbWFuZCBu
+b3QgZm91bmQuCgo2LiBSdW4gZ3J1Yi1ta2NvbmZpZyAtbyAvYm9vdC9ncnViL2dydWIuY2ZnCgo3
+LiBFeGl0LCB1bW91bnQgYW5kIHJlYm9vdC4KCjguIEltbWVkaWF0ZWx5IGZvbGxvd2luZyBwb3dl
+ciBvbjogeW91IGFyZSBncmVldGVkIGJ5IHRoZSBkcmVhZGVkOiBlcnJvcjogZGlzayAnbHZtaWQv
+c29tZS1sZW5ndGh5LVVVSUQnIG5vdCBmb3VuZC4gRW50ZXJpbmcgcmVzY3VlIG1vZGUuIFRoYXQg
+bGVuZ3RoeSBVVUlEIGlzIGV4YWN0IFVVSUQgb2YgbXkgYGRtLTJgIHdoaWNoIGlzIG15IGVuY3J5
+cHRlZCAvIExWLgoKOS4gQXQgdGhlIGBncnViIHJlc2N1ZT5gIHByb21wdDogdHlwZSBgbHNgLiBU
+aGVyZSBJIHNlZSAocHJvYykgKGhkMCkgYW5kIChoZDAsZ3B0MSkuLi4oaGQwLGdwdDcpIHdoZXJl
+IGdwdDcgaXMgbXkgbGFzdCBwYXJ0aXRpb24gYW5kIHdoZXJlIG15IGVuY3J5cHRlZCAvIHJlc2lk
+ZXMuCgoxMC4gU3RpbGwgYXQgYGdydWIgcmVzY3VlPmAgdHlwZTogYGNyeXB0b21vdW50IChoZDAs
+Z3B0NylgIHdoaWNoIHRoZW4gcmVxdWlyZXMgbXkgcGFzc3BocmFzZS4gQWZ0ZXIgY29ycmVjdCBw
+YXNzcGhyYXNlIGVudHJ5LCBhbmQgaGl0dGluZyBFbnRlciBvbmx5IHJldHVybnM6CgpgZXJyb3I6
+IENvdWxkIG5vdCBwYXJzZSBkaWdlc3QgMS5gCgpJbmNyZWRpYmx5LCBpZiB5b3UgcmVwZWF0IHN0
+ZXAgMTAgYW5kIGludGVudGlvbmFsbHkgZW50ZXIgYW4gaW5jb3JyZWN0IHBhc3NwaHJhc2UsIHlv
+dSBnZXQgdGhlIHNhbWU6CgpgZXJyb3I6IENvdWxkIG5vdCBwYXJzZSBkaWdlc3QgMS5gCgpJbiBm
+YWN0LCBpZiB5b3UgZW50ZXIgTk8gcGFzc3BocmFzZSBhbmQgaGl0IEVudGVyLCB5b3UgYWxzbyBn
+ZXQ6CgpgZXJyb3I6IENvdWxkIG5vdCBwYXJzZSBkaWdlc3QgMS5gCgpWZXJ5IGZydXN0cmF0aW5n
+IGluZGVlZCEKCkRvZXMgYW55b25lIGtub3cgd2h5IGdydWIgaXMgZmFpbGluZyB0aGlzIHdheSwg
+YW5kIGRvZXMgYSB3b3JrYXJvdW5kIGV4aXN0PwoKVGhhbmsgeW91IGZvciB5b3VyIHRpbWUuLi5z
+dWdnZXN0aW9ucyB3ZWxjb21lLg==
+
+--b1_aaU1ENnOsfveja3wS7ZmfIGomWHou6VTCx2RPOY
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGRpdj48YnI+PC9kaXY+PGRpdj5JIHJ1biBBcmNoIExpbnV4IGFzIGFuIGVuY3J5cHRlZCAvLCAv
+Ym9vdCBhbmQgc3dhcCBzeXN0ZW0uJm5ic3A7IFRoYXQgZW5jcnlwdGVkIC9ib290IGlzIG5vdGhp
+bmcgbW9yZSB0aGFuIGEgZm9sZGVyIHVuZGVyIC8sIGhvd2V2ZXIgdHdvIEtleXNsb3RzIGFyZSBy
+ZXF1aXJlZCB0byBib290Ljxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PklmIEkgdW5kZXJz
+dGFuZCB0aGUgYm9vdCBwcm9jZXNzIGNvcnJlY3RseSwgTFVLUyBLZXlzbG90IDEgaXMgdXNlZCBi
+eSBncnViIHRvIHVubG9jayAvYm9vdCwgdGhlbiBjb250cm9sIGlzIGhhbmRlZCBvZmYgdG8gdGhl
+IGtlcm5lbCB3aGljaCB1c2VzIEtleXNsb3QgMCB0byB1bmxvY2sgLy4mbmJzcDsgTXkgcGFzc3Bo
+cmFzZSwgZW50ZXJlZCBvbmNlLCB1bmxvY2tzIGJvdGguPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2
+PjxkaXY+R3J1YiBjYW4gZWFzaWx5IHVubG9jayAvYm9vdCwgYXNzdW1pbmcgLyBpcyBvcmlnaW5h
+bGx5IGVuY3J5cHRlZCBhcyBhIGB0eXBlPSBsdWtzMWAgcGFydGl0aW9uLiZuYnNwOyBJdCBzZWVt
+cywgaG93ZXZlciwgaXQgaXMgbm90IHBvc3NpYmxlIGZvciBncnViIHRvIHVubG9jayB0aGlzIHNh
+bWUgL2Jvb3QgaWYgLyBpcyBjb252ZXJ0ZWQgdG8gYC0tdHlwZT0gbHVrczJgLjxicj48L2Rpdj48
+ZGl2Pjxicj48L2Rpdj48ZGl2PklzIG15IGFzc3VtcHRpb24gY29ycmVjdCwgYW5kIGlmIHNvLCB3
+aGF0IGlzIHByZXZlbnRpbmcgZ3J1YiBmcm9tIHRoaXMgYHR5cGU9IGx1a3MyYCAvYm9vdCB1bmxv
+Y2tpbmc/PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+SSBhbSBydW5uaW5nOiZuYnNwOyBn
+cnViLWdpdCAyLjA0LnJjMS5yMTkuZzRlN2I1YmIzYi0xIGZyb20gdGhlIEFyY2ggKEFVUikuJm5i
+c3A7IFRoaXMgcGFja2FnZSB3YXMgbGFzdCB1cGRhdGVkIG9uIDcgRmViIDIwMjAuJm5ic3A7IFNl
+ZTombmJzcDsgPGEgaHJlZj0iaHR0cHM6Ly9hdXIuYXJjaGxpbnV4Lm9yZy9wYWNrYWdlcy9ncnVi
+LWdpdC8iPmh0dHBzOi8vYXVyLmFyY2hsaW51eC5vcmcvcGFja2FnZXMvZ3J1Yi1naXQvPC9hPjxi
+cj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2Pkkgb3JpZ2luYWxseSBlbmNyeXB0ZWQgdGhlIHBh
+cnRpdGlvbiB3aXRoOiZuYnNwOyBgY3J5cHRzZXR1cCAtYyBhZXMteHRzLXBsYWluNjQgLWggc2hh
+NTEyIC1zIDUxMiAtLXVzZS1yYW5kb20gLS10eXBlIGx1a3MxIGx1a3NGb3JtYXQgL2Rldi9zZFha
+YDxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PlRoZW4gSSBzZXQgdXAgdHdvIExWczombmJz
+cDsgc3dhcCAoNTEyTSkgYW5kIC8gKHJlbWFpbmluZyBwYXJ0aXRpb24gc3BhY2UpLiZuYnNwOyBU
+aGF0IHN3YXAgTFYgaXMgYXNzaWduZWQgYXMgYGRtLTFgIGFuZCAvIGlzIGFzc2lnbmVkIGFzIGBk
+bS0yYC4mbmJzcDsgZG0tMiBydW5zIEJUUkZTLCBpZiB0aGF0IG1hdHRlcnMuJm5ic3A7IEdydWIg
+Ym9vdHMgdGhhdCBzeXN0ZW0gd2l0aG91dCBpc3N1ZS4mbmJzcDs8YnI+PC9kaXY+PGRpdj48YnI+
+PC9kaXY+PGRpdj5UaGUgcHJvY2VzcyBJIHVzZWQgdG8gdGVzdCBMVUtTMiBlbmNyeXB0ZWQgL2Jv
+b3Qgc3VwcG9ydDo8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj4xLiZuYnNwOyBVRUZJIGJv
+b3QgZnJvbSBhbnkgcmVhc29uYWJseSByZWNlbnQgYXJjaCBpc28sIGFuZCBydW46IGBjcnlwdHNl
+dHVwIGNvbnZlcnQgLS10eXBlIGx1a3MyIC9kZXYvc2RYWmAuJm5ic3A7IFRoYXQgY29tbWFuZCB3
+aWxsIHN1Y2NlZWQsIGFuZCBsdWtzRHVtcCB3aWxsIHNob3cgUEJLREY6IHBia2RmMiBmb3IgYm90
+aCBLZXlzbG90IDAgYW5kIDEuPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+Mi4mbmJzcDsg
+UnVuIGNyeXB0c2V0dXAgb3BlbiAvZGV2L3NkWFkgJmx0O3NvbWV0aGluZyZndDs8YnI+PC9kaXY+
+PGRpdj48YnI+PC9kaXY+PGRpdj4zLiZuYnNwOyBNb3VudCBldmVyeXRoaW5nIGFuZCBhcmNoLWNo
+cm9vdCBpbnRvIC88YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj40LiZuYnNwOyBSdW4gYG1r
+aW5pdGNwaW8gLVAgbGludXhgPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+NS4mbmJzcDsg
+UnVuIGBncnViLWluc3RhbGwgLS10YXJnZXQ9eDg2XzY0LWVmaSAtLWVmaS1kaXJlY3Rvcnk9L2Vm
+aSAtLW1vZHVsZXM9Imx1a3MyIHBhcnRfZ3B0IGNyeXB0b2Rpc2siIC0tYm9vdGxvYWRlci1pZD0m
+bHQ7c29tZS1pZCZndDtgLiZuYnNwOzxicj48L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2Pk5vdGU6
+Jm5ic3A7IElmIGAtLW1vZHVsZXM9Imx1a3MyIHBhcnRfZ3B0IGNyeXB0b2Rpc2siIGAgaXMgbm90
+IGFwcGVuZGVkIHRvIGdydWItaW5zdGFsbCwgdGhlbiB0aGUgYGxzYCByZXN1bHRzIGluIHN0ZXAg
+OSAoYmVsb3cpIG9ubHkgbGlzdHMgKHByb2MpIGFuZCAoaGQwKSAtIGFuZC9vciBjcnlwdG9kaXNr
+OiZuYnNwOyBjb21tYW5kIG5vdCBmb3VuZC48YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj42
+LiZuYnNwOyBSdW4gZ3J1Yi1ta2NvbmZpZyAtbyAvYm9vdC9ncnViL2dydWIuY2ZnPGJyPjwvZGl2
+PjxkaXY+PGJyPjwvZGl2PjxkaXY+Ny4mbmJzcDsgRXhpdCwgdW1vdW50IGFuZCByZWJvb3QuPGJy
+PjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+OC4mbmJzcDsgSW1tZWRpYXRlbHkgZm9sbG93aW5n
+IHBvd2VyIG9uOiZuYnNwOyB5b3UgYXJlIGdyZWV0ZWQgYnkgdGhlIGRyZWFkZWQ6IGVycm9yOiBk
+aXNrICdsdm1pZC9zb21lLWxlbmd0aHktVVVJRCcgbm90IGZvdW5kLiBFbnRlcmluZyByZXNjdWUg
+bW9kZS4mbmJzcDsgVGhhdCBsZW5ndGh5IFVVSUQgaXMgZXhhY3QgVVVJRCBvZiBteSBgZG0tMmAg
+d2hpY2ggaXMgbXkgZW5jcnlwdGVkIC8gTFYuPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+
+OS4mbmJzcDsgQXQgdGhlIGBncnViIHJlc2N1ZSZndDtgIHByb21wdDombmJzcDsgdHlwZSBgbHNg
+LiZuYnNwOyBUaGVyZSBJIHNlZSAocHJvYykgKGhkMCkgYW5kIChoZDAsZ3B0MSkuLi4oaGQwLGdw
+dDcpIHdoZXJlIGdwdDcgaXMgbXkgbGFzdCBwYXJ0aXRpb24gYW5kIHdoZXJlIG15IGVuY3J5cHRl
+ZCAvIHJlc2lkZXMuPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+MTAuJm5ic3A7IFN0aWxs
+IGF0IGBncnViIHJlc2N1ZSZndDtgIHR5cGU6Jm5ic3A7IGBjcnlwdG9tb3VudCAoaGQwLGdwdDcp
+YCB3aGljaCB0aGVuIHJlcXVpcmVzIG15IHBhc3NwaHJhc2UuJm5ic3A7IEFmdGVyIGNvcnJlY3Qg
+cGFzc3BocmFzZSBlbnRyeSwgYW5kIGhpdHRpbmcgRW50ZXIgb25seSByZXR1cm5zOjxicj48L2Rp
+dj48ZGl2Pjxicj48L2Rpdj48ZGl2PmBlcnJvcjombmJzcDsgQ291bGQgbm90IHBhcnNlIGRpZ2Vz
+dCAxLmA8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5JbmNyZWRpYmx5LCBpZiB5b3UgcmVw
+ZWF0IHN0ZXAgMTAgYW5kIGludGVudGlvbmFsbHkgZW50ZXIgYW4gaW5jb3JyZWN0IHBhc3NwaHJh
+c2UsIHlvdSBnZXQgdGhlIHNhbWU6PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+YGVycm9y
+OiZuYnNwOyBDb3VsZCBub3QgcGFyc2UgZGlnZXN0IDEuYDxicj48L2Rpdj48ZGl2Pjxicj48L2Rp
+dj48ZGl2PkluIGZhY3QsIGlmIHlvdSBlbnRlciBOTyBwYXNzcGhyYXNlIGFuZCBoaXQgRW50ZXIs
+IHlvdSBhbHNvIGdldDo8YnI+PC9kaXY+PGRpdj48YnI+PC9kaXY+PGRpdj5gZXJyb3I6Jm5ic3A7
+IENvdWxkIG5vdCBwYXJzZSBkaWdlc3QgMS5gPGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+
+VmVyeSBmcnVzdHJhdGluZyBpbmRlZWQhJm5ic3A7PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2Pjxk
+aXY+RG9lcyBhbnlvbmUga25vdyB3aHkgZ3J1YiBpcyBmYWlsaW5nIHRoaXMgd2F5LCBhbmQgZG9l
+cyBhIHdvcmthcm91bmQgZXhpc3Q/PGJyPjwvZGl2PjxkaXY+PGJyPjwvZGl2PjxkaXY+VGhhbmsg
+eW91IGZvciB5b3VyIHRpbWUuLi5zdWdnZXN0aW9ucyB3ZWxjb21lLjxicj48L2Rpdj48ZGl2Pjxi
+cj48L2Rpdj4=
 
 
-Running `sudo env make -e check VERBOSE=yes SUBDIRS=` the F2FS is one of 
-the two tests failing. It returns 255.
+--b1_aaU1ENnOsfveja3wS7ZmfIGomWHou6VTCx2RPOY--
 
-Running only the specific test
-
-     sudo env TESTS=f2fs_test make -e check VERBOSE=yes SUBDIRS=
-
-which runs
-
-     sudo ./grub-fs-tester f2fs
-
-and using `set -ex` in `grub-fs-tester` the call below has quoting issues.
-
-                 xf2fs)
-                     "mkfs.f2fs" -l "$FSLABEL" -q "${LODEVICES[0]}"
-
-fails due to the loop device being passed in single quotes, which does 
-not exist with the leading space.
-
-      + LODEVICE=/dev/loop11
-      + LODEVICES=' /dev/loop11'
-
-      + mkfs.f2fs -l 
-'grub_;/testé䏌䐓䏕киритiurewfceniuewruewnuuireurevueurnievrewfnerfcnevirivinrewvnirewnivrewiuvcrewvnuewvrrrewniuerwreiuviurewiuviurewnuvewnvrenurnunuvrevuurerejiremvreijnvvcreivire 
-nverivnreivrevnureiorfnfrvoeoiroireoireoifrefoieroifoirvcreivire 
-nverivnreivrevnureiorfnfrvoeoiroireoireoifrefoieroifoircreivire 
-nverivnreivrevnureiorfnfrvoeoiroireoireoifrefoieroifoireoifoiq' -q ' 
-/dev/loop11'
-      FAIL f2fs_test (exit status: 255)
-
-Is there a Bash expert in here, able to fix it?
-
-
-Kind regards,
-
-Paul
 
