@@ -1,86 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kC4x7-0000V2-8X
-	for mharc-grub-devel@gnu.org; Sat, 29 Aug 2020 13:47:45 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41476)
+	id 1kCCJU-0001qv-EW
+	for mharc-grub-devel@gnu.org; Sat, 29 Aug 2020 21:39:20 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47160)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kC4x5-0000Uv-9X
- for grub-devel@gnu.org; Sat, 29 Aug 2020 13:47:43 -0400
-Received: from wout4-smtp.messagingengine.com ([64.147.123.20]:34555)
+ (Exim 4.90_1) (envelope-from <eschwartz@archlinux.org>)
+ id 1kCCJS-0001qg-D8
+ for grub-devel@gnu.org; Sat, 29 Aug 2020 21:39:18 -0400
+Received: from orion.archlinux.org ([2a01:4f8:160:6087::1]:38000)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kC4x3-0007R5-3G
- for grub-devel@gnu.org; Sat, 29 Aug 2020 13:47:42 -0400
-Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id E9F069F3;
- Sat, 29 Aug 2020 13:47:38 -0400 (EDT)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute3.internal (MEProxy); Sat, 29 Aug 2020 13:47:39 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=HjN9418g9JbiicgeVavm9GBWKqD
- fU5yENSfiP3symy4=; b=nmALz77cm+gkcDIaWeiGvJ7ezi4xqw6W/QTw1S47WK8
- nDyINzK6sszsGXkro1ql1mdiwdVQ1LWukdWBzv8XwsrEd9qtLQn8zFHhSCR8IizT
- o5FcYwh2QEmxZXeqsysRWkSDoUhtKPyzpzOmS6HvCanFHpNv9gxkD1HBwP7kGAZ+
- s04UfD2Kp5FwryO6KXpXn+xnwtbD4yg6oekIJUdzofWgnmx+dW9LtrAnJgjLA3bU
- ynOn2mSxL1vw4MU8P29ZbqPE/H2NDITMoMEZucXUVlKnL4dwf4Y1o5YApUA9Yt5L
- bOYEe/cqpgxPyMp18n9VazQF8ap0ztULuAvutzJ4AQw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=HjN941
- 8g9JbiicgeVavm9GBWKqDfU5yENSfiP3symy4=; b=dE2O2gAJj7eH7GjT9UXmfr
- M8Esbnxt03fMdRXDCMzr4hE9Q0knJIvQPec99eFDU3LI8kjOlRWgB8kV3cOvRoSv
- F1tvacwoZEOf5r8O+dAMq+y34NX6enRsJWHOzI8ZX4JTFvcM7MTU+I3/WPJABeIw
- eeX22wBVFdzhfsBk513sK73cavLxyoVv9WatOcPuTrHvp+/aiBJ7mvCAPW/Ipp49
- zENHHzbllaQxNutsMfTzxh9aWy5LUJ1l51UAxj/C+WNsDm7AFGq7G1ncmsroRDK0
- IuHc8hgJCVVbCGrg727TRS/M9exsyxnS9oy0j+/KaLi8ikfAbcHxuXe5n1pA5kIw
- ==
-X-ME-Sender: <xms:upRKXxtkeP08od33X6Bt8JIybbwbQwYWy2F_KMaAgOVohKuKv-4gJg>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrudefuddguddujecutefuodetggdotefrod
- ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
- necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
- enucfjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
- ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
- hrnhepheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfh
- necukfhppeejkedrheehrdeffedruddufeenucevlhhushhtvghrufhiiigvpedtnecurf
- grrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:upRKX6f9DBEncLNZGRQ1Um_o54Ey2xBm3qP9NkRv1UC6cloRvNWbtA>
- <xmx:upRKX0xiwI0yVthl1Yg6kYAjH7IuZHJQXhfd5r0908vGJjzNge6mCA>
- <xmx:upRKX4OOLf7Gsj5pK-RRIxtkojM9cJHOhE3OQ7bAlSwmo7C_vLzgRQ>
- <xmx:upRKX0IX6TsRoHpxfsriHM7Hp1sorVESxWy8_aIjkTPfKjaYmezt0A>
-Received: from vm-mail.pks.im (x4e372171.dyn.telefonica.de [78.55.33.113])
- by mail.messagingengine.com (Postfix) with ESMTPA id 8C2A0328005D;
- Sat, 29 Aug 2020 13:47:37 -0400 (EDT)
-Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 7fdb6480
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sat, 29 Aug 2020 17:47:36 +0000 (UTC)
-Date: Sat, 29 Aug 2020 19:47:41 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: HardenedArray <hardenedarray@protonmail.com>
+ (Exim 4.90_1) (envelope-from <eschwartz@archlinux.org>)
+ id 1kCCJP-0005rf-Sz
+ for grub-devel@gnu.org; Sat, 29 Aug 2020 21:39:17 -0400
+Received: from orion.archlinux.org (localhost [127.0.0.1])
+ by orion.archlinux.org (Postfix) with ESMTP id AED3D1D3858801
+ for <grub-devel@gnu.org>; Sun, 30 Aug 2020 01:38:58 +0000 (UTC)
+X-Spam-BL-Results: 
 Subject: Re: Can grub-git be used to decrypt a LUKS2 encrypted partition?
  Testing Results
-Message-ID: <20200829174741.GA1010@tanuki.pks.im>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=archlinux.org;
+ s=orion; t=1598751538;
+ bh=A6kqC2HgMpCWq8JmJlr/GdZHmaHrysIdZ2iO791I3JA=;
+ h=Subject:To:References:From:Date:In-Reply-To;
+ b=HHSKd7AQXRZyUwPIFSQiTAjTiDXYK86QwRQP/aXtgcTgQVxp48XjrLTmoMgiODfKX
+ Z+6Nt8P/BJJHklkKUTMWYaPP5Mu/jsRYfZ2WDBROrqHtmZuRB43YbejfTj3fYDZsbD
+ KE+z07FMCjMnue7nIw0JrNo/ybAm+2xAtHTskRAmZGLb6mua3nXh09+dGJbvGUw0qU
+ HW4WVb3Oh8emfBIO+xHTLpDNnRV47aTzEQcIzxh8WZy16QpgXgj+RgEqpTsKeJhtTP
+ 3ZcFRhokjtoxSHZQq+hej/5l3ZAt1NsthrKiqVauqJkJWHbb1oxWgr/EKItWuALiMD
+ 5vB8+4djQ40rBS505KV7zR6TzWygr4W8sgullpX0cxUrUzMWFqPD8ySXlLKuJ/JxmJ
+ NPRxE7f9vhQWQHjKlLG22Tcv/IyC4iMB21KpwT2tKS3L0r/618KOYYRSxeL5lJmDIo
+ 3VLlJcDrwc/0kXiSCk+5Z6/I8Z6H3G8BzQwpyD+76v6arAdEDEW7ysdfzjCsbDARF2
+ bch1LjJYLKwPCSHiLLqKmn/FnS0S7pXx/ET5qM0yTvIjTUpnxBjzK4/o8sP2w77+SH
+ xgO66LxYkSqSR4xRTO78G3+diu31eY7porsjPupGGjtgTnN8k82wIM07Q2QBx0A4r5
+ 9vK6cqfhDRtx2j1zobhDIErk=
+To: grub-devel@gnu.org
 References: <20200828165258.GA2097@tanuki.pks.im>
  <eUqTjqZwGIAyBtQbvNQU8oV7K2udoTycRCVryVDcEninFOu5hq4VNI6pm4APu4E4usaOKiSOdYzZ0zmMD-U48xkOufWhLgM2J6LRdrYSdwY=@protonmail.com>
  <20200829111924.GA863@ncase.pks.intern>
  <vbddZdrifPz0oHjsfUGNCnQxSj416HpSZTFyyrEXp80-bSDuHI5haK8yGUWqINpqUCQIZXLOlp0CGedm422NXmZaSYxKLmAnfu3j0YQZ_hA=@protonmail.com>
+ <20200829174741.GA1010@tanuki.pks.im>
+From: Eli Schwartz <eschwartz@archlinux.org>
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <0d7df8e8-ceff-2ef7-9924-b2968180f7df@archlinux.org>
+Date: Sat, 29 Aug 2020 21:38:53 -0400
 MIME-Version: 1.0
+In-Reply-To: <20200829174741.GA1010@tanuki.pks.im>
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="lrZ03NoBR/3+SXJZ"
-Content-Disposition: inline
-In-Reply-To: <vbddZdrifPz0oHjsfUGNCnQxSj416HpSZTFyyrEXp80-bSDuHI5haK8yGUWqINpqUCQIZXLOlp0CGedm422NXmZaSYxKLmAnfu3j0YQZ_hA=@protonmail.com>
-Received-SPF: pass client-ip=64.147.123.20; envelope-from=ps@pks.im;
- helo=wout4-smtp.messagingengine.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/29 13:47:39
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ protocol="application/pgp-signature";
+ boundary="KXi0VIklmsSeGqxvvVY3QpR33ZxQEhrg5"
+Received-SPF: pass client-ip=2a01:4f8:160:6087::1;
+ envelope-from=eschwartz@archlinux.org; helo=orion.archlinux.org
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
+X-Spam_score_int: -53
+X-Spam_score: -5.4
+X-Spam_bar: -----
+X-Spam_report: (-5.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.959,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -93,69 +70,86 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 29 Aug 2020 17:47:43 -0000
+X-List-Received-Date: Sun, 30 Aug 2020 01:39:18 -0000
 
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--KXi0VIklmsSeGqxvvVY3QpR33ZxQEhrg5
+Content-Type: multipart/mixed; boundary="xvkKC608ldNsvMXWsnpfWBgiWrkL5SH5X"
 
---lrZ03NoBR/3+SXJZ
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+--xvkKC608ldNsvMXWsnpfWBgiWrkL5SH5X
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US-large
 Content-Transfer-Encoding: quoted-printable
 
-On Sat, Aug 29, 2020 at 04:27:11PM +0000, HardenedArray via Grub-devel wrot=
-e:
-> Patrick,
+On 8/29/20 1:47 PM, Patrick Steinhardt wrote:
+> This is usually done automatically by GRUB when starting. But as it'll
+> not know to first decrypt the volume, it fails executing both of those
+> commands just to show you the rescue prompt afterwards. So they are lef=
+t
+> to you now after manually decrypting. I could've added a note up-front
+> to spare you the hours-long research, but it got so natural to me that =
+I
+> completely forgot.
 >=20
-> I truly appreciate your deep knowledge of grub, and I am happy to report =
-I think we have a working LUKS2 encrypted /boot solution based on your inpu=
-t!
+> You should be able to manually create a bootable image with GRUB with
+> `grub-mkimage`. The upside of this is that you can add your own early
+> configuration to automatically decrypt and do the `normal` dance. I
+> didn't care enought to do that myself yet, though, so I can't provide a=
 
-Glad it worked!
+> working invocation of that.
 
-[snip]
-> From this still sad NON-BOOTED state of affairs, it merely took me hours =
-of research to undig myself from this self-inflicted grave!
->=20
-> from `grub rescue>` type:  'insmod normal'
->=20
-> from `grub rescue>` type:  'normal'
->=20
-> That should launch your typical/welcome Arch Linux and Advanced options f=
-or Arch Linux screen as controlled by /etc/default/grub and by X.
+Is grub-install failing to add the relevant cryptomount invocation in
+the embedded stub, due to not realizing luks2 can be decrypted like that?=
 
-This is usually done automatically by GRUB when starting. But as it'll
-not know to first decrypt the volume, it fails executing both of those
-commands just to show you the rescue prompt afterwards. So they are left
-to you now after manually decrypting. I could've added a note up-front
-to spare you the hours-long research, but it got so natural to me that I
-completely forgot.
 
-You should be able to manually create a bootable image with GRUB with
-`grub-mkimage`. The upside of this is that you can add your own early
-configuration to automatically decrypt and do the `normal` dance. I
-didn't care enought to do that myself yet, though, so I can't provide a
-working invocation of that.
+I wonder if you could hack this to work by relying on autodetection with
+grub-install --modules=3D"..." to force luks2 modules to be included, but=
 
-Patrick
+with a luks1 "/" root partition. Then *after*, convert the partition
+from luks1 to luks2. The grubx64.efi image should both support luks2 due
+to manually added modules, AND automatically Do The Right Thing with the
+generic cryptomount command.
 
---lrZ03NoBR/3+SXJZ
+--=20
+Eli Schwartz
+Arch Linux Bug Wrangler and Trusted User
+
+
+--xvkKC608ldNsvMXWsnpfWBgiWrkL5SH5X--
+
+--KXi0VIklmsSeGqxvvVY3QpR33ZxQEhrg5
 Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9KlLwACgkQVbJhu7ck
-PpQ1CBAAhCPn5geoFdAaOS8tRavVdWiBGLVNyRWV4Mi+LW0yj6BmcjwCn5JmIF1t
-YrvCsbkO/T060j4COIwzDRXNab0kbDQVW/5jL4KcCmDYGqZxT89n0ULBEEJIOW3M
-kKThPBGMpy5OFt1AwS1XQmziG+/XCtZs89gewFE76ge/AXK3JEtdfAlE35MJoZIv
-M8jEu0qvKUevElIkqeicgrnZ3lXAZtAvfnlQuB+zfM+BpFfW04jKvWjYtpSuQ+Df
-PII5D3uXN9s0XsG7HeBWTXW2+kAMXlC0ROR4sxoVTI6LZQPgNBDIv3+JTJ61vsZn
-fRkQBLqPJzNsFqdnnw9/1EljDxMLw0Jg37JiP9Kuq54rgMXYVjQwnt+BFSPKqGuH
-tKTDO16HlT0ECWQZmFMUn/KcGY5fzUQBBTUpiqnG+LImTE+7yIoEwODS0mk8LQBI
-vw1MZ332Bq7wDetVAhLaLPX9WxvUttJN1ftgilWbQVLusTi7v19rYG3FneMbx69k
-CGt8KqsJl1SofYhdezYZHAFaEo6Oqx2qsA2x7DK5HugvyshLqJgqlDn/lFFrVQWd
-fCoblB5h0Ai8KNku+T+cEBct7OfzYMSZmeqUjbklmqtxzSQkxnT30VZIGJhrl1O5
-/XKFnpIpu2zvODyycZWfkRuo50Pyap4arGlr+blxDjiaD2yLIfs=
-=p186
+iQIzBAEBCgAdFiEEvSewel70XCra9w4EhIGKaBmvSpsFAl9LAy4ACgkQhIGKaBmv
+Sps4fBAAzQGC5wwFN65CBW6R/+OFbNAX1njS1nb6CwsuGINbNgAeKB+jJw2ijnnX
+3m7Isf+TZWUbwoJrSGZIs6+sxui9s2uOIHFDuc7TfFPs92DLMm07pxpnpdJvA5C0
+NeW3BjTffuBhhTrBas/uFO8QVYh+s7XEqgSotehV1yAEMTKmKFGEJmHv7sbtnnIj
+fGfiBuzGC6XX0zjmp0DIm3PHjqvuwZkG6z8Wp5B19zyky4lO7W6O817C0Mpb05KA
+IONN/TkM9ylB1ca8ymnt6mmH/eIzGPFpY9/uigt0EVIvUZEI/gRDRCVkAnUXFcfT
+syaiv0VndEqHB4r92OS0EVNI57St0cmCLDuxCULfBJe1IA8DUZ/pCAAiZWn+4Xw6
+j8vT6ivitodippgvbAM3Zcl/f4nNH5kta+jt4FvD9VaAHTKu4+GxzKNY10CypLWw
+odUdptUJmUAWgxBG4sd1gq+AUz3ZsHMzxP54iHYoFNTZ516wr3nz9k03LqseYLxt
+ahKrB+BenDnZvdUAhALtgkP7bb+UTbFNByxKPW+FatnUt7nde1CLU22BsjQ9MQtR
+nIjbDeruVuDX6h4DtuLPt+RfRZTRqBMDNnKq18uZMlfEc6QFc/ReQhwC5HjLlU2p
+rlCyGUzEEHGRDFBhfeDeLp2W/rpLTRtKnRqkIOvsAxYaAS2seX2JAjMEAQEKAB0W
+IQRgQRMEwJ02YoNA7v/OsWfvtXIr1gUCX0sDLwAKCRDOsWfvtXIr1iK2EACejWsS
+aaculTx9LiE7mei64sBd8Z1PaVMCqWpTfNiXyY4nWlb7wVSKALGHyFfV+1eapRaQ
+cs8TdgZXUU+aqmszSfa1OCnIhPAQqFB5q39sFJHtvouEoCT4XEe/yv9zdAUNphNG
+vbyTLr1Z/87pBe57RQzq4G4lQRDzXAHrSQ/HUa85jlGt7lHNg1F12YkSFODqdkkI
+w07PMW2Dry6mLhmYZVICNKErRbofNF8Bd0gVlh55TnWblzyhi7M41lVz+E/nJRJO
+nyMyYvnJPZ9vSIu1j7IruMj0cSR6jp55Yjt0ddxAYWMIgxXKNX3qMS4StY9LZgig
+TAExPGolG/Vn+sHQwqPYOFex22k0KqL7MYw2Ty8+DB2n/kwdGH7f/tXAMoSJck7f
+ci78q+QB9R7xvRKVMcCJD7QKd1++ayFL33HOA0oiJ95KwaPnu4PMHpkUhFC3JF9P
+mlCx6rSk6kZqQBQ6I2f9oTfC/8mKs+soGMJ+QuGUeUx5Jo3SrghqAYIB0OVBj3A5
+h58l127VUi8JDJI11QVHCJLu3euA0ReylJCv3yQ7WYRTOJvoEw7Jy/jcyK6QDF97
+zyiXf9TEur94/Q6swtOKKWZXoOJuDSQBeKq6uAlfxLJtBWxWtRMS3cN+agMb//DM
+KhWh/7oLrlwfZ/TL87v4SHJYUlmWSa8lJJh+KQ==
+=qv2T
 -----END PGP SIGNATURE-----
 
---lrZ03NoBR/3+SXJZ--
+--KXi0VIklmsSeGqxvvVY3QpR33ZxQEhrg5--
 
