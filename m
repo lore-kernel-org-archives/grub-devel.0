@@ -1,67 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kCRvB-0004MJ-4k
-	for mharc-grub-devel@gnu.org; Sun, 30 Aug 2020 14:19:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54782)
+	id 1kCSc7-0000Rv-LK
+	for mharc-grub-devel@gnu.org; Sun, 30 Aug 2020 15:03:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60320)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kCRv9-0004Lt-AZ
- for grub-devel@gnu.org; Sun, 30 Aug 2020 14:19:15 -0400
-Received: from out4-smtp.messagingengine.com ([66.111.4.28]:44721)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kCSc5-0000Rm-Js
+ for grub-devel@gnu.org; Sun, 30 Aug 2020 15:03:37 -0400
+Received: from out4-smtp.messagingengine.com ([66.111.4.28]:35685)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kCRv7-0006Se-7M
- for grub-devel@gnu.org; Sun, 30 Aug 2020 14:19:15 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kCSc3-0002IM-Ld
+ for grub-devel@gnu.org; Sun, 30 Aug 2020 15:03:37 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.nyi.internal (Postfix) with ESMTP id 0CD4F5C011B;
- Sun, 30 Aug 2020 14:19:12 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Sun, 30 Aug 2020 14:19:12 -0400
+ by mailout.nyi.internal (Postfix) with ESMTP id 6BD175C00E6;
+ Sun, 30 Aug 2020 15:03:34 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute3.internal (MEProxy); Sun, 30 Aug 2020 15:03:34 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm1; bh=k38wRqJC/BOSSMjmapXS0FguwH/
- 4SzSqAIEK98GykqE=; b=iOjN+SNiz+f3YZ5ZgaL6dyxgDnU9/3N75mWf2qyxMzl
- JtSlZpbcDeWcfrrBz1GMvviYa6VPykruOd1CaVmxM+hyCZhiXzCSxU77vQ7vJeUb
- bQ+oNGYhdTFf/hTa9cAKVvtagiPJ05UDzu6TgUxc548tdieTFY48KbpEHBqbOsAs
- zTgc8bVkZnpfbqFon95sAW7RmLiZYUsbLNSbt+F6DaEwghzr0xOvT99R/8V2HfVW
- sgjRO67ubTkrKjIA0USuIZQl5DaJgK+4BvakYIGSmBdvz/iCh7g6MCFTzU8oCfpi
- h9CwObGsBWFo91zJ4z/ICPVRaarpRbz67otpDXjXTJg==
+ :content-type:in-reply-to; s=fm1; bh=k4fLDnEGVSSyUVs7J4/8849Df/v
+ WLLu03KHYUwjrz2I=; b=HWL8TSLzfzqH6ak4q8ewX989dzCeRM1Pv4Ej4lUY10s
+ XCXHG0V4eIEVYx3i8qu6UPkt/YrgQWuztNbxXGcQMveg1lG7+zQkK+aTkgsl7S1l
+ 547eGBm1EjlM3dCxB1PC7ginr7S0OhrU4Y9/KGBfS5fGB70DaLQcM+PFmv79WEEy
+ nVcls5dlc14cYp6v3rXrVUhXaZ0IpFTlaGbZVAlxtYpDucWxfP40ODbj7lSJk3Vr
+ OCA2ZGpZEbwdYHxhqU3SWDke5dS/cMsy7PU6HVHhOqj6TneCE4NZ5vIgDKUS9r/G
+ 6BhvhubUaeRLhQXNCAlPc4MA3riDmpptUpeCRYGJCtg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=k38wRq
- JC/BOSSMjmapXS0FguwH/4SzSqAIEK98GykqE=; b=nQPGLpdJ+lLzwd1sg6I1q0
- +EkVlO5dqU8IWYbUfVpSAW3MaQH6hpgkL0u/PcL79YXiGt0QhtD10NU4bzDPYp8m
- c0F69rbYCIgz91eJPXuEsJpo02LgtHRoCC9UdXKRBBACXKyxINfRYqfvkth/wo0O
- sQBm40F2cOhaulyN3QlHGlAHxoP3wHpZsA2lGOyzdjk4PjPh2EiUn+YIZQx+6fCT
- kaZxeK45t8Lv7R7HT7Lw28UFcdVRTWiMT1iKRpeuhJEHWprgck5fjQUYfU0y0D0M
- AsfD2g0NX7wLIcqPAXrqeJttzw1H9/PLHOyTE7IJ+ESHRxHGNxO+wRGk/c4Q2ieA
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=k4fLDn
+ EGVSSyUVs7J4/8849Df/vWLLu03KHYUwjrz2I=; b=C18RBpKj+HrQHgUcaiYY7N
+ QEx8RGGPdC+77TmQ4pSEa9Y+5JGBbGl42OWVw/+9zXAZXomSXGfbtNgwfpeZPJbh
+ AmBAr3XwPKs9Jwx6CW9f/l1ZjtpEoazWS7vH9haX0lZ/fGG7QFL23SMi8eWfTwkH
+ zjYj54RUk1fiGoDLhnbnEWrsx3YNa4IPYoKKgv3j9+jdPBAWwRDqKBuS/EzoIhAH
+ SGH1KmDjhRupY+sQ/pu34skOmQjKTZXWqlvkqw6YKLnu1As9UfE3A5hQkq+Tij44
+ Z4bokqbyuNrn8EL7mK2RqoTQpqSff+GuSDD/XX5IXKgDXZPpXtGtgTLHlNPF1bSg
  ==
-X-ME-Sender: <xms:n-1LX38KtGqzAXSmTDY4QzBjD_5aI5eSQn4tDQnr27JqElJZ3rXS2Q>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrudeffedguddvfecutefuodetggdotefrod
+X-ME-Sender: <xms:BfhLX-MAjZPkdTTEzxh3l_R8J4J0exOLBbZfGF7LMUZD3ulYbkZeAQ>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrudeffedgudeffecutefuodetggdotefrod
  ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
  necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
  enucfjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
  ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
- hrnheptedtkeeuffefjedukeekleejveeuuedtkefgudejjeegiefgudeigfevgeehgeff
- necuffhomhgrihhnpegrrhgthhhlihhnuhigrdhorhhgnecukfhppeejjedrudeluddrie
- dvrddukedunecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhho
- mhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:n-1LXzuuIEctYxMGXt4F56yLh9zkPUaHVfuJMEVfAe84Z_CyoJOi7g>
- <xmx:n-1LX1CJN2UvdpQeNflFJKIPo3tnblm8C4nF7VZeH80gmmaYDgN3nw>
- <xmx:n-1LXzfDpjgq-jgbXTWDXM3Ac6eSF4N78MAWRfZ5nr-JYdSTZIxWzA>
- <xmx:oO1LXyamZYWXx-E5_HJcwy5Lkw-T-NgAOG1k3N6wt42469nHCdlEtw>
+ hrnhepheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfh
+ necukfhppeejjedrudeluddriedvrddukedunecuvehluhhsthgvrhfuihiivgeptdenuc
+ frrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
+X-ME-Proxy: <xmx:BfhLX89uD3Vp_SF7hJx_ZHeKj_me3BO58PrBGEqTCt4wRSyo8yPF2w>
+ <xmx:BfhLX1SAVFVKDFPpa0a8jEBm6aM3SvKSlBq8vW2r0TXKdLGUDFsFWA>
+ <xmx:BfhLX-uHmaqRI-wHCRLaP-CqLEkuEElk_-5xsVOoZ3tDmDijHeVL7Q>
+ <xmx:BvhLXwqF2UKi7Bc5HbHl1EWmTH3PpF0aDcklIZqq4gnHZu-EMiVTUA>
 Received: from vm-mail.pks.im (x4dbf3eb5.dyn.telefonica.de [77.191.62.181])
- by mail.messagingengine.com (Postfix) with ESMTPA id F34A330600B4;
- Sun, 30 Aug 2020 14:19:10 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id C8D2D3280059;
+ Sun, 30 Aug 2020 15:03:32 -0400 (EDT)
 Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id ad41541a
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 075c22ed
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 30 Aug 2020 18:19:09 +0000 (UTC)
-Date: Sun, 30 Aug 2020 20:19:08 +0200
+ Sun, 30 Aug 2020 19:03:31 +0000 (UTC)
+Date: Sun, 30 Aug 2020 21:03:30 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: HardenedArray <hardenedarray@protonmail.com>
 Subject: Re: Can grub-git be used to decrypt a LUKS2 encrypted partition?
  Testing Results
-Message-ID: <20200830181908.GB62141@tanuki.pks.im>
+Message-ID: <20200830190330.GA801@tanuki>
 References: <20200828165258.GA2097@tanuki.pks.im>
  <eUqTjqZwGIAyBtQbvNQU8oV7K2udoTycRCVryVDcEninFOu5hq4VNI6pm4APu4E4usaOKiSOdYzZ0zmMD-U48xkOufWhLgM2J6LRdrYSdwY=@protonmail.com>
  <20200829111924.GA863@ncase.pks.intern>
@@ -69,11 +68,12 @@ References: <20200828165258.GA2097@tanuki.pks.im>
  <20200829174741.GA1010@tanuki.pks.im>
  <0d7df8e8-ceff-2ef7-9924-b2968180f7df@archlinux.org>
  <lpQpRKEtxO2etQ7J0AHouSry5Yvo6gShqXPs7bKq0LSXUVZXL9K0I7gVBC6sfFdDc7jRjdkJZK0nD8ucIFH2hmOkJkAs2Itu3pK7kIJMqik=@protonmail.com>
+ <20200830181908.GB62141@tanuki.pks.im>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="yNb1oOkm5a9FJOVX"
+ protocol="application/pgp-signature"; boundary="Kj7319i9nmIyA2yE"
 Content-Disposition: inline
-In-Reply-To: <lpQpRKEtxO2etQ7J0AHouSry5Yvo6gShqXPs7bKq0LSXUVZXL9K0I7gVBC6sfFdDc7jRjdkJZK0nD8ucIFH2hmOkJkAs2Itu3pK7kIJMqik=@protonmail.com>
+In-Reply-To: <20200830181908.GB62141@tanuki.pks.im>
 Received-SPF: pass client-ip=66.111.4.28; envelope-from=ps@pks.im;
  helo=out4-smtp.messagingengine.com
 X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/30 14:08:29
@@ -97,80 +97,96 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 30 Aug 2020 18:19:15 -0000
+X-List-Received-Date: Sun, 30 Aug 2020 19:03:37 -0000
 
 
---yNb1oOkm5a9FJOVX
+--Kj7319i9nmIyA2yE
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Sun, Aug 30, 2020 at 03:30:39PM +0000, HardenedArray via Grub-devel wrot=
-e:
-> As a direct consequence of your valuable `--modules=3D` input, I have
-> taken the time and attempted to carefully document my entire LUKS2
-> unlocking encrypted /boot process for the benefit of others, similarly
-> situated.
-
-Great to have some documentation of the process, thanks!
-
-> My procedure and comments are posted at:
-> https://aur.archlinux.org/packages/grub-git/ under an intentionally
-> Five Eyes 'unlinked' nick.  I know you understand.
+On Sun, Aug 30, 2020 at 08:19:08PM +0200, Patrick Steinhardt wrote:
+> On Sun, Aug 30, 2020 at 03:30:39PM +0000, HardenedArray via Grub-devel wr=
+ote:
+> > Patrick, I've also noted Eli's further input, immediately below.
+> >=20
+> > Given that you now know exactly how I've encrypted / and how I unlock
+> > my encrypted:  /boot, swap and /, if you can indeed 'hack' a suitable
+> > `grub-mkimage` command for me to test, I would be happy to test it.
 >=20
-> Please take a moment to review my boot sequence comments within Step
-> 11 and following Step 13, both of which are in concordance with my
-> understanding of the GRUB encrypted /boot unlocking sequence.
->=20
-> If either statement needs modification, please let me know, as I do
-> not want others to adopt an incorrect understanding of how both GRUB
-> and the kernel go about unlocking Keyslot 1, then Keyslot 0.
+> I currently don't have any available, sorry. I never did the custom
+> config thing yet, even though it shouldn't be too hard. I hope to find
+> some time in the next few days to give it a test and will report back.
 
-I did a quick read and things look mostly fine. Partitions may obviously
-change between installation, but I guess people can figure that out on
-their own.
+Well, you nerd-sniped me, so here you go:
 
-> Patrick, I've also noted Eli's further input, immediately below.
->=20
-> Given that you now know exactly how I've encrypted / and how I unlock
-> my encrypted:  /boot, swap and /, if you can indeed 'hack' a suitable
-> `grub-mkimage` command for me to test, I would be happy to test it.
+```
+#!/bin/bash
 
-I currently don't have any available, sorry. I never did the custom
-config thing yet, even though it shouldn't be too hard. I hope to find
-some time in the next few days to give it a test and will report back.
+CONFIG=3D$(mktemp /tmp/grub-config.XXXXX)
+cat >"$CONFIG" <<EOF
+cryptomount -a
 
-> However, please be sure to tell me whether you intend any such
-> `grub-mkimage` directive to be a REPLACEMENT for `grub-mkconfig` or as
-> a supplemental command.
+set prefix=3D(lvm/system-gentoo)/boot/grub
+set root=3Dlvm/system-gentoo
 
-It's not a replacement of `grub-mkconfig`, but is part of what
-`grub-install` does. `grub-mkimage` will create the executable loaded by
-your bootloader, which includes any pre-loaded modules as well as the
-early boot config. `grub-mkconfig` will create the configuration that's
-used after this early boot step and is loaded when you execute `normal`.
+insmod normal
+normal
+EOF
+
+grub-mkimage \
+    -p '(lvm/system-gentoo)/boot/grub' \
+    -O x86_64-efi \
+    -c "$CONFIG" \
+    -o /tmp/image \
+    luks2 lvm gcry_rijndael gcry_sha256 gcry_sha512 part_gpt ext2 pbkdf2
+
+rm "$CONFIG"
+```
+
+So what does this do? It creates a simple config that just directly
+calls `cryptomount -a`, which would try to decrypt _all_ partitions. If
+you have multiple encrypted disks, you can also use `cryptomount -u
+$DISKUUID` instead. Afterwards, it sets up both prefix and root, which
+in my case is the LVM volume "system/gentoo". Last, it does the
+normal-dance.
+
+We then use this configuration to build the EFI executable via
+grub-mkimage. It again takes the prefix (it shouldn't be necessary here,
+but it's a mandatory argument). It builds a 64 bit EFI executable with
+our config and the set of modules we want it to include. These may again
+need to be adjusted based on your system, e.g. if you use MSDOS instead
+of GPT you'd need part_msdos instead of part_gpt. Same with filesystem
+(ext2, which also handles ext3/ext4) and gcry modules.
+
+Anyway, the resulting EFI executable is created at "/tmp/image". This is
+the image you need to put into the typical "/boot/EFI/gentoo/grubx64.efi"
+(paths obviously differ based on your system again).
+
+Reboot and have fun. And thanks for finally fixing my own boot process
+via your queries ;)
 
 Patrick
 
---yNb1oOkm5a9FJOVX
+--Kj7319i9nmIyA2yE
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9L7ZsACgkQVbJhu7ck
-PpQ20RAArZu4F94XIXt5W065PhuAAuBVRMWk9DwS3KDeRi/beg+ruTPB9KH9ukn4
-SZmatH7VIyqH5FicNN1uRggtAVWX6VCkVSJEwDiImMO/jqP3tFFPQYmmjm6vyhyg
-ZOlTIgNdIeUBv9saDj/zXXOa/m/LJiraP2jh/lQuCF2URMAsJfVCOgGSAbXkCRGi
-dZ9VcKouEUfBa4Vl+PXxe2iG86L5tbXvdQUZM02ANAO8PBVQtMV/NvuMYaNb15Kn
-s6Hr/sahB7zbODVJcSL8HFqlcKJ4GmiPtc64E/9A/J2COvDnmpZS4R3OPrmY5W1C
-2wJQiqT1/OyyuWO0ejxwBW8+FbKI7CkGHMGTo+fAPFPAmER8k+2ibYjVuvsa873H
-kpM+Kit1QAZE02VoyWwG1Tk/8UjvXT7FEcJhrm4fOR0kC56I6mDCbyzJMVAkf1Yk
-SkAsgc/RT5EQ5FS4V7OoWlia9c+HUR/BMNLB1yTfBRbp5pFUuUhqbDdM5u5O5zz3
-u6Xr/huyT4mseiTtFSvh0TRaOaCtutET4iHUd3DFSH1pFwpYvO+drkWPMFhX5wFU
-gI/Lst0CUwIF+WXIw646ZfTuGL/yw8hOqJY5MuiWO/xudulN11dnNbscuQpsRigN
-j0RV1PMrQHpHJV4zRwsxcD3wrsHxkdJ1mMmqjS3gaq/RUzgAjpM=
-=CDKH
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9L+AEACgkQVbJhu7ck
+PpRW+w/+NSxcMmc/pmk55gcisNHmIpNL6PzGQMYj352FcUPkkEwHOcFVuVoBimHS
+8IVfFB3eeWreyxUt/fFXOYtmwAQt13O4DpxIvCf77OiRKkOjP2py+OyQLk3QufjB
+ik1JB1uXBo29/LbUOUrmX0Qh51a+NupmFhe30FeKEhsml7n0Yywkeh75YUsPzwFr
+Twk8f3vjCdTV+TmYZIyzO11zB8aDWRo2dUhLfhX0kGWewA+jwnzV3M72DakWLF3D
+035hNRMhenFfKu1tgY+e83EuPGvLtvOkSnthhesuHlzBaSnE34V3G5kutlXAPk6G
+sdGrTEqneb5Bk2GEHlO+3vzeWUBj8EjyMDwlQ5O1OnpYFK24HhY5RpYzwt1Qjsz1
+vviZAZgWVkHx89LLUq1XrbiCS236Cldnk8dop0USdl3Y1bjpUbcxb5Mtdz73dNbX
+Tj/cEJpG4vp5UV2LrxDX87m/UDIaFinv4KNXnayPblyxQJSFjoj/jepv/gRP5RNR
+TfG8ngBN7AGQifJK57IEk5gu/uQsFaRi0WDHrbyYjs2tRSUBHZm4GJILvuK4kFsy
+oQq7fwMUkVkqSSt6IoOn4bBub5H71ORQuIqFDjw86n5W8YQLwCmiaCTYN9Z9c771
+PRlnXMK5D8T/HBtahzq1RuH1F0RqMHZU313uE/Ij4bP8rJ7PiyI=
+=Ylw1
 -----END PGP SIGNATURE-----
 
---yNb1oOkm5a9FJOVX--
+--Kj7319i9nmIyA2yE--
 
