@@ -1,63 +1,97 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kCjyv-0000RQ-U1
-	for mharc-grub-devel@gnu.org; Mon, 31 Aug 2020 09:36:21 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44698)
+	id 1kCl8P-0008FI-99
+	for mharc-grub-devel@gnu.org; Mon, 31 Aug 2020 10:50:13 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41370)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <florian.laroche@googlemail.com>)
- id 1kCfNg-0008JH-KK
- for grub-devel@gnu.org; Mon, 31 Aug 2020 04:41:36 -0400
-Received: from mail-pf1-x433.google.com ([2607:f8b0:4864:20::433]:33373)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <florian.laroche@googlemail.com>)
- id 1kCfNe-0007ml-OW
- for grub-devel@gnu.org; Mon, 31 Aug 2020 04:41:36 -0400
-Received: by mail-pf1-x433.google.com with SMTP id u20so225246pfn.0
- for <grub-devel@gnu.org>; Mon, 31 Aug 2020 01:41:34 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=googlemail.com; s=20161025;
- h=mime-version:from:date:message-id:subject:to;
- bh=j2Rqj8SllvOS+nEKIDTtr+x4sJScYsFYLbYYMKvYb5w=;
- b=fVHZVky5VGH7eYjYk7brqZYC1XTRHRJi0bFusSm4NjhpJ3xkr+yu+7lBER1q8/oknQ
- 4fxH+i95YxIP1vqb9idMLsHOP0RFLbv1Ku2DigTp1hy+//SFUoEzPxpbmRxAYydPHnDi
- nUMho2+icAWOdtnL9QFW8lF8e3tmVt6ur9dduH8XnmRsbmbjL67EPcmaLPbH3GV2WCxA
- pt6ddEROJSx9BToj5AEtvXb5c02mP2UCtNSkvIa6kNgflcSn2QnDvAx1eeBCAOMaECzk
- xY55GUpcLPsUhpJwUwEIkrcLhuBWb3clBH7Tp9BX+RxXiYVF+GrVyfvbDks5f+0BYUw1
- B6Tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=j2Rqj8SllvOS+nEKIDTtr+x4sJScYsFYLbYYMKvYb5w=;
- b=MW8jVzPUECUUtsWWc7yw/ryeuffknj55HDx3BKLGOg3BIKt+kuHsT6Io1cuEt+7p+z
- smA5XeDKOvt92wT8XoazSPKG81aPtE5bdVXxVmXjaoE3EYzn+PJpOEcYYEGRdIrhbAfL
- pc7fZpM7A/L3WCv/4sPzRfoQLttfThhORX8pLPcInVUJIIdNHHF6DtcHRd/wNrSyXv/+
- VCF11tHtKOM3gO+ewQN+g83/tRZxJbKKcixsWKk3VBKWqgmBno94JOamZvjHfaawAe/z
- AtwY+qBGofUNLudDsflz/hKgzrl9SV/f5nFp0tPz1HrNZ5ZyBvDZmjY0NvpEzgHw4PGg
- rV/Q==
-X-Gm-Message-State: AOAM532gCRf0WtjHZ7fIsreLBbuCyD2KuiToYPCE5ot5yDS4DdnVWzNB
- QmzeVGOAof98yOJBsPG9RRFs64R8byVoFh5Hc5JfPWys5f0=
-X-Google-Smtp-Source: ABdhPJz+G1Fo0AlgIBqcp3lCvh4gMIsXZ3azl/EvWWYd18ETeYevy7OHBjWLfBAdbFq4yeGX5psL6GojJ61YbZmIDQ8=
-X-Received: by 2002:a63:4a17:: with SMTP id x23mr462106pga.380.1598863293130; 
- Mon, 31 Aug 2020 01:41:33 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1kCl8N-0008F1-2V
+ for grub-devel@gnu.org; Mon, 31 Aug 2020 10:50:11 -0400
+Received: from outpost1.zedat.fu-berlin.de ([130.133.4.66]:55825)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1kCl8K-0002gu-SI
+ for grub-devel@gnu.org; Mon, 31 Aug 2020 10:50:10 -0400
+Received: from inpost2.zedat.fu-berlin.de ([130.133.4.69])
+ by outpost.zedat.fu-berlin.de (Exim 4.93) with esmtps (TLS1.2)
+ tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+ (envelope-from <glaubitz@zedat.fu-berlin.de>)
+ id 1kCl8F-000fXi-Nh; Mon, 31 Aug 2020 16:50:03 +0200
+Received: from p57ae5336.dip0.t-ipconnect.de ([87.174.83.54]
+ helo=[192.168.178.23]) by inpost2.zedat.fu-berlin.de (Exim 4.93)
+ with esmtpsa (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (envelope-from <glaubitz@physik.fu-berlin.de>)
+ id 1kCl8F-000FtN-Dd; Mon, 31 Aug 2020 16:50:03 +0200
+Subject: Re: remove trailing semicolon mini-patch
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Florian La Roche <florian.laroche@googlemail.com>
+References: <CANZrA2Y6JzO6zEakvk5qjv87W2iijKcX6TFPXD42snLCKp7aag@mail.gmail.com>
+From: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Autocrypt: addr=glaubitz@physik.fu-berlin.de; keydata=
+ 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
+ scOkTAZQGVpD/8AaLH4v1w==
+Message-ID: <351a447c-c1f1-951c-c65c-03bb9dc5df20@physik.fu-berlin.de>
+Date: Mon, 31 Aug 2020 16:50:02 +0200
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.11.0
 MIME-Version: 1.0
-From: Florian La Roche <florian.laroche@googlemail.com>
-Date: Mon, 31 Aug 2020 10:40:57 +0200
-Message-ID: <CANZrA2Y6JzO6zEakvk5qjv87W2iijKcX6TFPXD42snLCKp7aag@mail.gmail.com>
-Subject: remove trailing semicolon mini-patch
-To: grub-devel@gnu.org
-Content-Type: multipart/mixed; boundary="000000000000a1cd2705ae285e12"
-Received-SPF: pass client-ip=2607:f8b0:4864:20::433;
- envelope-from=florian.laroche@googlemail.com; helo=mail-pf1-x433.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+In-Reply-To: <CANZrA2Y6JzO6zEakvk5qjv87W2iijKcX6TFPXD42snLCKp7aag@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+X-Original-Sender: glaubitz@physik.fu-berlin.de
+X-Originating-IP: 87.174.83.54
+Received-SPF: pass client-ip=130.133.4.66;
+ envelope-from=glaubitz@zedat.fu-berlin.de; helo=outpost1.zedat.fu-berlin.de
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/08/31 10:50:04
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -62
+X-Spam_score: -6.3
+X-Spam_bar: ------
+X-Spam_report: (-6.3 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-2.13,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Mon, 31 Aug 2020 09:36:20 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -69,41 +103,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 31 Aug 2020 08:41:36 -0000
+X-List-Received-Date: Mon, 31 Aug 2020 14:50:11 -0000
 
---000000000000a1cd2705ae285e12
-Content-Type: text/plain; charset="UTF-8"
+Hi Florian!
 
-Hello grub-devel,
+On 8/31/20 10:40 AM, Florian La Roche via Grub-devel wrote:
+> this change removes a trailing semicolon as it is not needed
+> and adjusts the code to look like the "source" line above.
 
-this change removes a trailing semicolon as it is not needed
-and adjusts the code to look like the "source" line above.
+Thanks for your patches.
 
-best regards and thanks for grub,
+Any chance you could send them in-line with git send-email?
 
-Florian La Roche
+This makes them easier to review.
 
---000000000000a1cd2705ae285e12
-Content-Type: text/x-patch; charset="US-ASCII"; 
-	name="0001-remove-unneccessary-trailing-semicolon.patch"
-Content-Disposition: attachment; 
-	filename="0001-remove-unneccessary-trailing-semicolon.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <f_kei9wam20>
-X-Attachment-Id: f_kei9wam20
+Adrian
 
-RnJvbSBlMTkyNTcxMzdmNzA1NDJkOThhZDVjOGEzMTVhMDE5Nzk4MzMxMzg4IE1vbiBTZXAgMTcg
-MDA6MDA6MDAgMjAwMQpGcm9tOiBGbG9yaWFuIExhIFJvY2hlIDxGbG9yaWFuLkxhUm9jaGVAZ21h
-aWwuY29tPgpEYXRlOiBNb24sIDMxIEF1ZyAyMDIwIDEwOjM2OjUzICswMjAwClN1YmplY3Q6IFtQ
-QVRDSF0gcmVtb3ZlIHVubmVjY2Vzc2FyeSB0cmFpbGluZyBzZW1pY29sb24KCi0tLQogdXRpbC9n
-cnViLmQvNDFfY3VzdG9tLmluIHwgMiArLQogMSBmaWxlIGNoYW5nZWQsIDEgaW5zZXJ0aW9uKCsp
-LCAxIGRlbGV0aW9uKC0pCgpkaWZmIC0tZ2l0IGEvdXRpbC9ncnViLmQvNDFfY3VzdG9tLmluIGIv
-dXRpbC9ncnViLmQvNDFfY3VzdG9tLmluCmluZGV4IGZjYzIxYTk4Ny4uYTA4MzYzZGExIDEwMDY0
-NAotLS0gYS91dGlsL2dydWIuZC80MV9jdXN0b20uaW4KKysrIGIvdXRpbC9ncnViLmQvNDFfY3Vz
-dG9tLmluCkBAIC0zLDcgKzMsNyBAQCBjYXQgPDxFT0YKIGlmIFsgLWYgIFwke2NvbmZpZ19kaXJl
-Y3Rvcnl9L2N1c3RvbS5jZmcgXTsgdGhlbgogICBzb3VyY2UgXCR7Y29uZmlnX2RpcmVjdG9yeX0v
-Y3VzdG9tLmNmZwogZWxpZiBbIC16ICJcJHtjb25maWdfZGlyZWN0b3J5fSIgLWEgLWYgIFwkcHJl
-Zml4L2N1c3RvbS5jZmcgXTsgdGhlbgotICBzb3VyY2UgXCRwcmVmaXgvY3VzdG9tLmNmZzsKKyAg
-c291cmNlIFwkcHJlZml4L2N1c3RvbS5jZmcKIGZpCiBFT0YKIAotLSAKMi4yOC4wCgo=
---000000000000a1cd2705ae285e12--
+-- 
+ .''`.  John Paul Adrian Glaubitz
+: :' :  Debian Developer - glaubitz@debian.org
+`. `'   Freie Universitaet Berlin - glaubitz@physik.fu-berlin.de
+  `-    GPG: 62FF 8A75 84E0 2956 9546  0006 7426 3B37 F5B5 F913
 
