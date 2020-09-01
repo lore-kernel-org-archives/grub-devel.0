@@ -1,82 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kD5SO-0001rB-TD
-	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2020 08:32:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58676)
+	id 1kD8DR-0003GP-TV
+	for mharc-grub-devel@gnu.org; Tue, 01 Sep 2020 11:28:57 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50924)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1kD5SN-0001pG-UU
- for grub-devel@gnu.org; Tue, 01 Sep 2020 08:32:12 -0400
-Received: from us-smtp-1.mimecast.com ([207.211.31.81]:51315
- helo=us-smtp-delivery-1.mimecast.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1kD5SL-0008Dm-3Z
- for grub-devel@gnu.org; Tue, 01 Sep 2020 08:32:11 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1598963527;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding;
- bh=RPkou/evpDdTSruwS/U6y0ONVcEuPmI8Ja3vjqrQiPg=;
- b=Yh02aPEo046+h55JWk2fNVED7VVHS4JFx2uePbhwycj4BUKpBuIS2eLKFikDMjQSWN7SxW
- XD8ICVIPy0f1st23z3y/CFaOBsp+mLuki6tpjUjI2ixypd4Dt9c9178jpeycL/d/WyA9mF
- 28t19sxZo/WaxAMSlUCEdKVpqQsLL5U=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-243-2Y89GApnOQyMI_N1rwoa0A-1; Tue, 01 Sep 2020 08:30:55 -0400
-X-MC-Unique: 2Y89GApnOQyMI_N1rwoa0A-1
-Received: by mail-wr1-f72.google.com with SMTP id n15so510203wrv.23
- for <grub-devel@gnu.org>; Tue, 01 Sep 2020 05:30:55 -0700 (PDT)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=RPkou/evpDdTSruwS/U6y0ONVcEuPmI8Ja3vjqrQiPg=;
- b=Z54wah6dE7Ev5x126KC24BtxRJB0Faa2ZrdWVu4DdKjBKGWGQ1fbgWQmAvosCDD+B7
- oWJHNXbD2mBWvFwxEY9J66Gf0EbUvVSZ9H5V3mhvoCORtCgW7VVFIudgGNagI3C/VEre
- L+5mPa8BARpAipnP6qfMgGqVi29VzKmQeR3pfW4Up0Gl0yEM7mH3SLxva3WFAM6hpZkl
- p8hdcbQb2Hj4WekDzJTqRZVbpSvURVvbd9tPVGz2TipKexi1R7CVP49OJTvC+hkMmQOr
- z/GfA6OC8QzmvHtef0pX5lg4nPI4KdjOSSUVsibUERk114bFPUXlPdqVykszxrDBbGlR
- +heg==
-X-Gm-Message-State: AOAM531XqWitSjaNjnKM6gfJIa0T7ARbqlHhAgTedrdlYD2LbnLizWig
- ZqS7ItapVAwzxccpOnPipHdXfoILyID7z8ohJdWdjmRzw6dYzYJJmzOEQcuIR0lrtsY2DX/3UmJ
- QRW9Jb9Bm/0k=
-X-Received: by 2002:a1c:f60e:: with SMTP id w14mr1497275wmc.19.1598963453288; 
- Tue, 01 Sep 2020 05:30:53 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJyAdngoMtTCQRGOzB+NdqAlK17Hl85s8JWsgLckfzP6NeiWq4Yr6cwHJHmevFVbU734vd19Hg==
-X-Received: by 2002:a1c:f60e:: with SMTP id w14mr1497254wmc.19.1598963452959; 
- Tue, 01 Sep 2020 05:30:52 -0700 (PDT)
-Received: from fedora.redhat.com ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id h8sm2091801wrw.68.2020.09.01.05.30.51
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Sep 2020 05:30:52 -0700 (PDT)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: grub-devel@gnu.org
-Cc: Javier Martinez Canillas <javierm@redhat.com>,
- Peter Jones <pjones@redhat.com>, Alexey Makhalov <amakhalov@vmware.com>,
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kD8DQ-0003CR-HT
+ for grub-devel@gnu.org; Tue, 01 Sep 2020 11:28:56 -0400
+Received: from out3-smtp.messagingengine.com ([66.111.4.27]:42137)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kD8DO-0007fz-H7
+ for grub-devel@gnu.org; Tue, 01 Sep 2020 11:28:56 -0400
+Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
+ by mailout.nyi.internal (Postfix) with ESMTP id F3FE95C02B4;
+ Tue,  1 Sep 2020 11:28:50 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute3.internal (MEProxy); Tue, 01 Sep 2020 11:28:50 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm1; bh=GZZJLqRdH58Y+zTHG2PIxLr/h/c
+ 4g7lOh/V9C0F8C1g=; b=CS2szPl6md7ryKxur0Vct4bb7Kw4tfqgFIPt7r4xHNx
+ UR6JnwHo8zwg58IgGBon57b+VhsYphfVBm72uOlgBWFdItbCbisKhu2cJRQflwgo
+ eLXxYWw3A+zPxf2L6694O6arBV4SqUqlDCnBcWhkj2XAS4MuqfcOPXA26q9/AyW1
+ qkBbrLC1YIPKUiTGCTKe1HKnfW355sov1qq1wUuzl9/W3uJqUewxs+HfLTxITkyd
+ DKMjHJJTJtAwb3fsAgBhiiImL6v88NXvW0I0+W3lPxnETlIxoSvab53dcFu8PUO8
+ UrYT/GMqWL/IhUnpwnKum0/F0BqvunKXy3IMA93y8cA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=GZZJLq
+ RdH58Y+zTHG2PIxLr/h/c4g7lOh/V9C0F8C1g=; b=Wf14h3v00LI4VD9caeb8gE
+ +6jXsxxFkSVwgtAtFVanyQv6+N1fxybzk0xWBfzyZnzToWQqJEJpY04mmKGP3yPq
+ 6Qee6kprusaua+bX7BR2lBKRoZgm8QuVd00FNzUZ99EV9/RmUN9vDOYfllUOrzVd
+ 1fYvGOFpldgxWGObKTrebKVSxgihDAX12MUKMK/3H/F/2Du2+wDt+Y/LQ4TUOVHE
+ sR0Ju7P1nFbL3QBtLWuYKob3c0ENCi88Ki0VT1G5BueCw2YQVdGQ58gQYM3HXXJc
+ 4n2otj7TSF7ywP6VMEEohbp9jVO2p3Dkr4xHo63aUEUhI04ANJoh7P+EowOLvK/Q
+ ==
+X-ME-Sender: <xms:smhOX4JzZ_7CE9Am3y1pO06n4w58CoA4-gsr7UecLde3KEZYtLwkMg>
+ <xme:smhOX4IWocP4dHU33Uy2qxEOeIdkY5pvOUHjI4JDEk0xTReY0ABqlmMYUFUkkyfFK
+ 8xE2jOhP58hPQr80w>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrudefjedgledtucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
+ hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
+ ucfkphepkeelrdduvddrgedurdeikeenucevlhhushhtvghrufhiiigvpedtnecurfgrrh
+ grmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
+X-ME-Proxy: <xmx:smhOX4u5B3kRkeHIPMj3ief5FrLDe-T8EeTx48allywcGcRiZ8rxtg>
+ <xmx:smhOX1ZOBFRXc3izG0fFmpz-jGYF-MAklAddNGW22X--wlaPt5iXsw>
+ <xmx:smhOX_ZiwquSQnOcp2HMFSS2lSylB6yDtx6lUQ2vVGJPde7wwov4qA>
+ <xmx:smhOX2yO-lgZzx8pEE_ZBah_q7uug_YBWCEHq05vsoYQaYl4B6XuHQ>
+Received: from vm-mail.pks.im (x590c2944.dyn.telefonica.de [89.12.41.68])
+ by mail.messagingengine.com (Postfix) with ESMTPA id 92A383280065;
+ Tue,  1 Sep 2020 11:28:49 -0400 (EDT)
+Received: from localhost (tanuki [10.192.0.23])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 2220ba67
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Tue, 1 Sep 2020 15:28:45 +0000 (UTC)
+Date: Tue, 1 Sep 2020 17:28:44 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Denis GNUtoo Carikli <GNUtoo@cyberdimension.org>,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH] tftp: roll-over block counter to prevent data packets timeouts
-Date: Tue,  1 Sep 2020 14:30:35 +0200
-Message-Id: <20200901123035.1048013-1-javierm@redhat.com>
-X-Mailer: git-send-email 2.28.0
+Subject: Re: [PATCH v2 9/9] cryptodisk: Properly handle non-512 byte sized
+ sectors
+Message-ID: <20200901152844.GA184277@tanuki.pks.im>
+References: <cover.1598179677.git.ps@pks.im> <cover.1598429170.git.ps@pks.im>
+ <f520aecfa28d2a91be7ee42ef24da6ff5ec38914.1598429170.git.ps@pks.im>
+ <20200831134336.2dfaa2fc@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
-X-Mimecast-Spam-Score: 0.001
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=207.211.31.81; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-1.mimecast.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/01 02:08:15
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="AhhlLboLdkugWU4S"
+Content-Disposition: inline
+In-Reply-To: <20200831134336.2dfaa2fc@crass-HP-ZBook-15-G2>
+Received-SPF: pass client-ip=66.111.4.27; envelope-from=ps@pks.im;
+ helo=out3-smtp.messagingengine.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/01 11:28:51
 X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -89,84 +95,45 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Sep 2020 12:32:12 -0000
+X-List-Received-Date: Tue, 01 Sep 2020 15:28:57 -0000
 
-Commit 781b3e5efc3 ("tftp: Do not use priority queue") caused a regression
-when fetching files over TFTP whose size is bigger than 65535 * block size.
 
-  grub> linux /images/pxeboot/vmlinuz
-  grub> echo $?
-  0
-  grub> initrd /images/pxeboot/initrd.img
-  error: timeout reading '/images/pxeboot/initrd.img'.
-  grub> echo $?
-  28
+--AhhlLboLdkugWU4S
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-It is caused by the block number counter being a 16-bit field, which leads
-to a maximum file size of ((1 << 16) - 1) * block size. Because GRUB sets
-the block size to 1024 octets (by using the TFTP Blocksize Option from RFC
-2348 [0]), the maximum file size that can be transferred is 67107840 bytes.
+On Mon, Aug 31, 2020 at 01:43:36PM -0500, Glenn Washburn wrote:
+> I just noticed that I have a couple minor non-functional changes that I
+> think will make this patch a little better.  I had been planning on
+> updating my original patch, but since you're picking this up, this is a
+> better place to update.  Let me know if you'd like the updated version
+> of the patch instead of my inline comments below.
 
-The TFTP PROTOCOL (REVISION 2) RFC 1350 [1] does not mention what a client
-should do when a file size is bigger than the maximum, but most TFTP hosts
-support the block number counter to be rolled over. That is, acking a data
-packet with a block number of 0 is taken as if the 65356th block was acked.
+Yeah, I guess it's easier if you just send the updated patch in response
+to my patch series. I'll make sure to pick it up then. Thanks in
+advance!
 
-It was working before because the block counter roll-over was happening due
-an overflow. But that got fixed by the mentioned commit, which led to the
-regression when attempting to fetch files larger than the maximum size.
+Patrick
 
-To allow TFTP file transfers of unlimited size again, re-introduce a block
-counter roll-over so the data packets are acked preventing the timeouts.
+--AhhlLboLdkugWU4S
+Content-Type: application/pgp-signature; name="signature.asc"
 
-[0]: https://tools.ietf.org/html/rfc2348
-[1]: https://tools.ietf.org/html/rfc1350
+-----BEGIN PGP SIGNATURE-----
 
-Fixes: 781b3e5efc3 ("tftp: Do not use priority queue")
-Suggested-by: Peter Jones <pjones@redhat.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9OaKsACgkQVbJhu7ck
+PpSrBRAAkD3WYDoVuHqH6YB+T/riedajfy04I8rdz+jQlBiNOn+Z+WD6nHe7C2VY
+8PKxIn7fFICAV266F+5YJzHYCtrd1ooZbPgU8DMwN4MhqltgNfTnnKSOx4oLWF6c
+PG4tdTqsy3ONMMNli7irlHCflwS6ZN7ssfqgRmsFbLqA7qzLuhym/gShlwwZrr0u
+2XrZhpw+XjUOVANhcu/YMtp/IJqAtZwsJO0mFy14MCPEtIPf4ti4JnzCyri9PJAk
+W5deIZUJrB2MI/8Llga1NPcgBiaFUt5pDdUFjz10/aOA5d9frD4GrrUYSEr6yG2T
+VJ+rANsVIAiC4sKiBFYmb+tkIfJJhZxK8xAzqYbq5daaSwzR5q1uYaXuinH+4BJu
+nWaj2gw0YgbKnvBSxhqtxBomg6GyPdELvnjd1Zpj/bUju5bkZx/tq6WW4+Z3mKOJ
+jHFRO0jFE4DdOXYeZYGmPce0SZCt+fV4R/B3X9RaT/HKdunaKL7IuW1D1RbfUFsd
+n2KQaYWbDG8LKCL98FNjQRF7VyFRAOKw2GmX9YsCtsuphI/u0/qNo86bNo3UHIhL
+wm4tYffx1Kp/KR27Y8F2bfZACzRmIE1pI90S6dwOQhT4/Dr0ivGks1TCuL0cbfTX
+/RCykCtxTU/KisF47JaaSLgisIf6NwhG77JyPKBCxg7vR3O1ocY=
+=3C87
+-----END PGP SIGNATURE-----
 
----
-
- grub-core/net/tftp.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
-
-diff --git a/grub-core/net/tftp.c b/grub-core/net/tftp.c
-index 644135caf46..ba90c2bc45a 100644
---- a/grub-core/net/tftp.c
-+++ b/grub-core/net/tftp.c
-@@ -29,6 +29,8 @@
- 
- GRUB_MOD_LICENSE ("GPLv3+");
- 
-+#define BLK_MASK ((1 << 16) - 1)
-+
- /* IP port for the MTFTP server used for Intel's PXE */
- enum
-   {
-@@ -183,8 +185,19 @@ tftp_receive (grub_net_udp_socket_t sock __attribute__ ((unused)),
- 	  return GRUB_ERR_NONE;
- 	}
- 
--      /* Ack old/retransmitted block. */
--      if (grub_be_to_cpu16 (tftph->u.data.block) < data->block + 1)
-+      /*
-+       * Ack old/retransmitted block.
-+       *
-+       * The block number is a 16-bit counter, thus the maximum file size that
-+       * could be transfered is 65535 * block size. Most TFTP hosts support to
-+       * roll-over the block counter to allow unlimited transfer file size.
-+       *
-+       * This behavior is not defined in the RFC 1350 [0] but is implemented by
-+       * most TFTP clients and hosts.
-+       *
-+       * [0]: https://tools.ietf.org/html/rfc1350
-+       */
-+      if (grub_be_to_cpu16 (tftph->u.data.block) < ((data->block + 1) & BLK_MASK))
- 	ack (data, grub_be_to_cpu16 (tftph->u.data.block));
-       /* Ignore unexpected block. */
-       else if (grub_be_to_cpu16 (tftph->u.data.block) > data->block + 1)
--- 
-2.28.0
-
+--AhhlLboLdkugWU4S--
 
