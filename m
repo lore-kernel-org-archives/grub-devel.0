@@ -1,73 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kFJ3Y-0003Ec-3p
-	for mharc-grub-devel@gnu.org; Mon, 07 Sep 2020 11:27:44 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60036)
+	id 1kFJ3a-0003GE-1d
+	for mharc-grub-devel@gnu.org; Mon, 07 Sep 2020 11:27:46 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60050)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kFJ3U-0003Bs-Aw
- for grub-devel@gnu.org; Mon, 07 Sep 2020 11:27:40 -0400
-Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:51695)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kFJ3X-0003E4-Ck
+ for grub-devel@gnu.org; Mon, 07 Sep 2020 11:27:43 -0400
+Received: from wout2-smtp.messagingengine.com ([64.147.123.25]:47795)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kFJ3Q-0007CG-00
- for grub-devel@gnu.org; Mon, 07 Sep 2020 11:27:39 -0400
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kFJ3U-0007CX-S9
+ for grub-devel@gnu.org; Mon, 07 Sep 2020 11:27:42 -0400
 Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.west.internal (Postfix) with ESMTP id A771A4ED;
- Mon,  7 Sep 2020 11:27:34 -0400 (EDT)
+ by mailout.west.internal (Postfix) with ESMTP id 86559B40;
+ Mon,  7 Sep 2020 11:27:39 -0400 (EDT)
 Received: from mailfrontend1 ([10.202.2.162])
- by compute3.internal (MEProxy); Mon, 07 Sep 2020 11:27:34 -0400
+ by compute3.internal (MEProxy); Mon, 07 Sep 2020 11:27:39 -0400
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=QKQjlUIQnusek4uVeDCb73cTuPZ
- JfCg+Q1/i6Vy3tKs=; b=DCCE1vX27Ju54MEZfPWn0Dyow2blK8wHXHWPPRlfnUR
- 4cZf8bGnFK5lWQWh+yMoJG/iTf/gdhy2CYPIHxLkU3aGEHlE1hDJ/wZwFEThgjA+
- O3WHumLh8riNQ0Tl/O9mGYKg7Z3OD6CtJkM2LnhKVsSR6D6pf/3P79dCeadsgUWL
- 4r92C08Yxy68NrRVAgDU9IuscJpkJ469cE/xfVZNnYkfUxzkwzCPkHkv0WFNH5/B
- Uk+JELZ9tQ88nrFUxwsKMbAxKAhF/B4Z2qTbB8Scsl05krgaNA87DBGII8tRNdjK
- OeEQEXpSsT2XAL/Syj6coVq4rCFubIB2QeH1t5Jv9zA==
+ :content-type:in-reply-to; s=fm2; bh=HJ+cxVCC93Ih1P4nfnnkBsL/VTe
+ rwpRDVKwY0cWoX0c=; b=oITOYHQlXR9VlYWCunGFY2hnOwxnPhBdrDmhW5zYEqM
+ +7Cwr6chsta1348DDyCB3LNomvOFBPHoIQmCo/9Yygn2MVoV7+RwlzfEBIbszPXb
+ vo6BTZXc459MByRmqXq0En3rJ7jgYjX+ei+Zrj6LkeEJTwU69l+nYIlfXE+33QCU
+ nMr9W92vDmQia4tdE/06ashv7wUjBpL0Pn0l6xSTf0Wk/mZ6ZsNQIaT6ht3z8RYe
+ P43qfZ5c8XmBvQXCn8pKx2beIr1IH880SYZPgEon1Q63tQo+k2YYZXjERSMSSnev
+ 4dMudc5DFllKrWIpGNL1SLcBfe3r6REU86xIqv+D2dg==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=QKQjlU
- IQnusek4uVeDCb73cTuPZJfCg+Q1/i6Vy3tKs=; b=CdMdwqn1Obln9QlmtfraI8
- +q+ucCnEIWUecuGTSfbHg12H/cWmRJRYirpCc2cxk7JbyhLnX254UY40Bdnog3PK
- hCBZsd9YiJOY5wJXKXl9UOl1RTPSxAEOiQOBQAkL5Zxt8eHtm0JpjEGXEakXuMTp
- R/dHdFSiXWuKqtmhGnsCyQduTdkCWsqFgpQ9HfNUVNVFPdKdk71u2t13NzvbX57y
- MC0G8rOH1LiEc0BdjHo0Q+7FRqUgsZb7dFBZkNpEkOYhJZjuyZKJGUW8/racyov1
- lTHAvBg64tO/713jB0AcebgthPixSoeMcM4Zp/B/1ykBszoTr3TXn54BtZJwvjuA
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=HJ+cxV
+ CC93Ih1P4nfnnkBsL/VTerwpRDVKwY0cWoX0c=; b=Daa1DjzWaBK5LFvp3e17bE
+ uNTMdsQQWxMtN+9wTuIDZ3x2qtsraOxuPiGsIsXmgyAej41u8gjtDjjgLyR+VVWw
+ TzacyfAd7YrpEaDbaBJsxk307ts1J0iIA3Ur9VnApTmWTMvhqIj3tIVj5M/beDn/
+ vI1dYPqFH1+tOxisk0SZ80GdA3okd6UXPNuu/vTdSiY23HDgaeeSjTyS6dLXXKjw
+ LzDbs12zwpOK/G4LavxHRisfVsv4W3VlVjOaxSkemXfDNNRBVLtLJYYHD4uHyv4G
+ RADvH8vkXtEj0+KW4XFV9YUghUe5evWEfvkLxMEuaQbhce4PmH+FPMpl10PBvOkA
  ==
-X-ME-Sender: <xms:ZlFWX44jIEHz1XBvmM1xQn3J2p9_1bBAoPe8myIR49FHw_KEA3yTOg>
- <xme:ZlFWX57Tfs3NL8TeybAa8BpJLOrm330xxeLp8mCYnsAJTmXGeDLM9BtyosHm4j1b7
- zBJ9kQ-aV1bfFgoWw>
+X-ME-Sender: <xms:a1FWX9RH34RAmMxq8rksGOFJsuUoRKNjK35qGGYt37EG2QVen9mhAQ>
+ <xme:a1FWX2wpAIU0KU9nBBgfZt60moxCktaT6r8cXUMqdKRosNMcq2VAECTQK_KKYn02g
+ r6o2aSnV0JEGVwDkQ>
 X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgeduiedrudehtddgledtucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
  cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
  tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
  hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
- ucfkphepkeelrddugedrfeekrddufeegnecuvehluhhsthgvrhfuihiivgepudenucfrrg
+ ucfkphepkeelrddugedrfeekrddufeegnecuvehluhhsthgvrhfuihiivgepvdenucfrrg
  hrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:ZlFWX3dmKIKz2a6qh6I89zY4l7-9eGc9dgtU2Kc7UAsVBqzDH2e8bA>
- <xmx:ZlFWX9L22aNCNyJ5wmrUjk0iuP128yfXxp5wV70fI5PQxV8A3hxf0w>
- <xmx:ZlFWX8KHanmfl_m8B2IJu7qElbmQtlMpiYE-XCGH0dFsXzkmfuFmGg>
- <xmx:ZlFWX2hKFrXk3NbAOJtaUe67ahEykw-F2DIRZCzsGTgGzOqiagmXWw>
+X-ME-Proxy: <xmx:a1FWXy0DOZWO2YaJFLtyOT-DI-CCWNNjAxTX-RkTEVh2cGfXudqp1w>
+ <xmx:a1FWX1A0gPqeU6kt5EJ6ukpr4pCi91sSBD6nRizJ-F33TAh69Q_I0Q>
+ <xmx:a1FWX2jqma2FAsxXGP0-mmoqLyGSS2OYpf6rIKrPKY9_lzYPuChemQ>
+ <xmx:a1FWX6Z560XVFio2Nj0jnFJ85KOdF2DzlyxkT-OvH7e58VlNpORqTw>
 Received: from vm-mail.pks.im (x590e2686.dyn.telefonica.de [89.14.38.134])
- by mail.messagingengine.com (Postfix) with ESMTPA id 842303280069;
- Mon,  7 Sep 2020 11:27:33 -0400 (EDT)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 5D9E5328005D;
+ Mon,  7 Sep 2020 11:27:38 -0400 (EDT)
 Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id db3d9238
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 3e951b27
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Mon, 7 Sep 2020 15:27:33 +0000 (UTC)
-Date: Mon, 7 Sep 2020 17:27:32 +0200
+ Mon, 7 Sep 2020 15:27:38 +0000 (UTC)
+Date: Mon, 7 Sep 2020 17:27:36 +0200
 From: Patrick Steinhardt <ps@pks.im>
 To: grub-devel@gnu.org
 Cc: Denis GNUtoo Carikli <GNUtoo@cyberdimension.org>,
  Glenn Washburn <development@efficientek.com>,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v3 1/9] json: Remove invalid typedef redefinition
-Message-ID: <ee402de4d72f98205fc7b3a948870f04c4dc33da.1599492346.git.ps@pks.im>
+Subject: [PATCH v3 2/9] luks: Fix out-of-bounds copy of UUID
+Message-ID: <5ecb9a4eb54870516fc9087785ace3af13357825.1599492346.git.ps@pks.im>
 References: <cover.1598179677.git.ps@pks.im> <cover.1599492346.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="UlVJffcvxoiEqYs2"
+ protocol="application/pgp-signature"; boundary="lrZ03NoBR/3+SXJZ"
 Content-Disposition: inline
 In-Reply-To: <cover.1599492346.git.ps@pks.im>
 Received-SPF: pass client-ip=64.147.123.25; envelope-from=ps@pks.im;
@@ -93,76 +93,76 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Sep 2020 15:27:41 -0000
+X-List-Received-Date: Mon, 07 Sep 2020 15:27:43 -0000
 
 
---UlVJffcvxoiEqYs2
+--lrZ03NoBR/3+SXJZ
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-The C standard does not allow for typedef redefinitions, even if they
-map to the same underlying type. In order to avoid including the
-"jsmn.h" in "json.h" and thus exposing jsmn's internals, we have exactly
-such a forward-declaring typedef in "json.h". If enforcing the GNU99 C
-standard, clang may generate a warning about this non-standard
-construct.
+When configuring a LUKS disk, we copy over the UUID from the LUKS header
+into the new `grub_cryptodisk_t` structure via `grub_memcpy ()`. As size
+we mistakenly use the size of the `grub_cryptodisk_t` UUID field, which
+is guaranteed to be strictly bigger than the LUKS UUID field we're
+copying. As a result, the copy always goes out-of-bounds and copies some
+garbage from other surrounding fields. During runtime, this isn't
+noticed due to the fact that we always NUL-terminate the UUID and thus
+never hit the trailing garbage.
 
-Fix the issue by using a simple `struct jsmntok` forward declaration
-instead of using a typedef.
+Fix the issue by using the size of the local stripped UUID field.
 
 Signed-off-by: Patrick Steinhardt <ps@pks.im>
-Tested-by: Chuck Tuffli <chuck@freebsd.org>
 ---
- grub-core/lib/json/json.h | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ grub-core/disk/luks.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/lib/json/json.h b/grub-core/lib/json/json.h
-index 01614f6df..657902cfc 100644
---- a/grub-core/lib/json/json.h
-+++ b/grub-core/lib/json/json.h
-@@ -36,13 +36,14 @@ enum grub_json_type
- };
- typedef enum grub_json_type grub_json_type_t;
+diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
+index 6ae162601..59702067a 100644
+--- a/grub-core/disk/luks.c
++++ b/grub-core/disk/luks.c
+@@ -95,6 +95,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uu=
+id,
+       || grub_be_to_cpu16 (header.version) !=3D 1)
+     return NULL;
 =20
--typedef struct jsmntok jsmntok_t;
-+/* Forward-declaration to avoid including "jsmn.h" */
-+struct jsmntok;
++  grub_memset (uuid, 0, sizeof (uuid));
+   optr =3D uuid;
+   for (iptr =3D header.uuid; iptr < &header.uuid[ARRAY_SIZE (header.uuid)];
+        iptr++)
+@@ -125,7 +126,7 @@ configure_ciphers (grub_disk_t disk, const char *check_=
+uuid,
+   newdev->source_disk =3D NULL;
+   newdev->log_sector_size =3D 9;
+   newdev->total_length =3D grub_disk_get_size (disk) - newdev->offset;
+-  grub_memcpy (newdev->uuid, uuid, sizeof (newdev->uuid));
++  grub_memcpy (newdev->uuid, uuid, sizeof (uuid));
+   newdev->modname =3D "luks";
 =20
- struct grub_json
- {
--  jsmntok_t   *tokens;
--  char	      *string;
--  grub_size_t idx;
-+  struct jsmntok *tokens;
-+  char		 *string;
-+  grub_size_t	 idx;
- };
- typedef struct grub_json grub_json_t;
-=20
+   /* Configure the hash used for the AF splitter and HMAC.  */
 --=20
 2.28.0
 
 
---UlVJffcvxoiEqYs2
+--lrZ03NoBR/3+SXJZ
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9WUWMACgkQVbJhu7ck
-PpRBRQ//V/Hy/srPDXXmc/CY6eI4jyJoLqOqbd7r8RQk+c5cJRTd0EqGzd8bjKgi
-wtZJGlSUeEbbNZnLCYt2NlDV+OMFF0rwxwsiFP9U+AN1QJHSTescbGnu0qs6AEvp
-SaTbDzhR4edqwGpEvFyFwJdIUFPWBRjaxU3G3SiQAwlUKXZ3/5REAfGFUT2U7Wf1
-6DwmkGzIKduPpx6bbChaEBS3ql0GA5LcGnezC9FVr7xt5j+9olC5Ww0vy09JdNt3
-Sa9ZctkfzjJIYzhdkGg6EWVcDVOhvou6bSO6x4tceldm/hAgyq9snlBuGAzHlYRk
-JbceKrHUTMVR77UOnNnKOmgl7R2YgBFubA63dLi0BdwHr8j2oUQw3XK/Ypu3u9Th
-y0nkais7dojf5AbDmNvF2q+AKHcOwetzvRbOqpxQ5KbxD/Nj1di1G5VOc7Z18Umf
-awzCU0E7PE2hZn0jYaLig3cb7RVTFlgRldUWU1AZ5Sg0IMHUuFZn9LcrY9u1I4vB
-9CrMDPNhQwQG5Eh5MyvyiSAocPeyUfuvXwWGDqC2VYM2HKW+ebP85ss/bYukFNW7
-LGHHLHqnviUMjcy0uCQAsESos/vZ0oTzvXmhb4rzX2hpf+bzgZo+p+7XEHZr9Gcv
-WhUUFFVsEngXF1V0CAdhWZRqoqIK2KOZNpotTKgQOr+IpwpcOiY=
-=6j5P
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9WUWgACgkQVbJhu7ck
+PpRX9A/7Byk08f47Zz+yq2+JXQY2BvhcN3MsdGLLo26WEGx5RsjjE1BzGgUyv8+e
+Rp6QiDlKsrstW5n3PEVyKNW5iu5Xg7j7s+XzYCiLM9o3C6GMwgKc6iCIi8wcEmzh
+OT5phgAWubT8LRTcWwOMZkXsxhmE7ZF250IJ7XmviTienB+6ml9zIh1j5lwsUY5G
+8j1KJekvuzqisJqPioURn1rWl5Jq8DfIYzujle2EpagMGjqWdxUSUVIIprdB7qH3
+Y32+G/omFk5R8pUzSKnIIj4Z9nNGhwQpRAOCYmSsawBJ3RqUJbMix7xNAABsuChn
+l0+p9rlpuoxpc5+wysd5InbnzrXYKnwCOXhi5ljcIeUazfAmz+0dCoZP4u1R7HEW
+xNZjkqqOLu1ozX8CC/CUlPlgtE1xnrX/li25TnSD8eahHdfKf0+njnuRDvxJKDWv
+NrrZ9oZYpa27FsjSZls0o9NN82UH2Xf4/xoW9Zvdiy3lMUq7/BCJgughqJt86+7+
+xfmySeJEPFWaj4wQQ/PUteh0PuEngYddokyr5g98TRLiRnPr7EFIJWH47d7h165J
+HBLhX4oFQ7ukzf8J6Wy/+m2EKKmVuEjTaOqiea1yrhhExf7WjdZTnMUihXEJkg+W
+qAHqZyu0nTnAAvV0J35EFpAJcEQeaC4qMUNWcdr980pqKR+Q4eI=
+=K4fd
 -----END PGP SIGNATURE-----
 
---UlVJffcvxoiEqYs2--
+--lrZ03NoBR/3+SXJZ--
 
