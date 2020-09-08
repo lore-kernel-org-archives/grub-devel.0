@@ -1,79 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kFdD9-0003Zh-Ey
-	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2020 08:58:59 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42766)
+	id 1kFdZ7-0006OX-KU
+	for mharc-grub-devel@gnu.org; Tue, 08 Sep 2020 09:21:41 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49692)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1kFdD7-0003XO-Hz
- for grub-devel@gnu.org; Tue, 08 Sep 2020 08:58:57 -0400
-Received: from userp2120.oracle.com ([156.151.31.85]:43318)
+ id 1kFdZ1-0006NX-LA
+ for grub-devel@gnu.org; Tue, 08 Sep 2020 09:21:35 -0400
+Received: from aserp2120.oracle.com ([141.146.126.78]:35934)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1kFdD5-0003Zk-Ba
- for grub-devel@gnu.org; Tue, 08 Sep 2020 08:58:57 -0400
-Received: from pps.filterd (userp2120.oracle.com [127.0.0.1])
- by userp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 088Crufl105558;
- Tue, 8 Sep 2020 12:58:41 GMT
+ id 1kFdYz-0006ZO-GT
+ for grub-devel@gnu.org; Tue, 08 Sep 2020 09:21:35 -0400
+Received: from pps.filterd (aserp2120.oracle.com [127.0.0.1])
+ by aserp2120.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 088DKcGS064858;
+ Tue, 8 Sep 2020 13:21:27 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
  h=date : from : to : cc
  : subject : message-id : references : mime-version : content-type :
  in-reply-to; s=corp-2020-01-29;
- bh=67BA1NrA4bstlA31bMm5D33qblpk5W+mzOIAoRBOEzg=;
- b=GZ9q8HJED8HZ6Ark8DPHeswWIm26ufhemmE4p1g3vjEof5kbFS9alq3fE+tIggLtl0H+
- Zgr/YgTvVAnridnXgAMAAfCshRGynvj/7TpwycDjEOlFz78Me3eRpMUJPM7AqyLxTAsV
- 5QoRIjgP7BJ4P5l/b5SdNNowEuG0dx/a0jpFgpu36vkxhZ/4nAZcpfE1GLxl5GzMsRZP
- gU/UlQvQBC6Q4bW0//H5beF7B5qv5vkKMJoZEKJfcW3P6ik5kYQfNvw8Q5AWYb5W7nak
- UEHWoWRKYc3YO7FfrWqe5lI+QPO8FgZxsjmi/NHP/rT00b/kHZWvvUrUIDRXbtPKgPv5 AQ== 
-Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by userp2120.oracle.com with ESMTP id 33c3amu78e-1
+ bh=32TLN8btqcj1T77VYHhqiTMO2ELDS6Oevzh2xIW272Y=;
+ b=dU5ybPfhMojpykbh1LfXDj0+Dfz1/eUyTjaVPB822FOlth5M37249bdLDhzmJ5hOksuR
+ eA/s1oL7/SBl8lLIfys8prERHtZYujFVCw6EpzO3tbSpL5ewT6pAE9IegkDCfDwXRiCM
+ 6xWDLsY8cC32xZfYhP0iik1GsXrsgwMr31OqMYBGsy8CyRjJ3rg9Dg3osM0nQpTw19bg
+ vpfSucTlWjxSCBxck/9oKk6vxxT6kVgD4Ddjm9MPLJmUOcmzkMvFwPA2iwE/gnkAj6V9
+ CN3mj08zOfP9oUXFCpqaLWKwRHr+EB8XLuak38MUehbKeaQ0KdzYktV4xLvX47W0LFhg CA== 
+Received: from aserp3020.oracle.com (aserp3020.oracle.com [141.146.126.70])
+ by aserp2120.oracle.com with ESMTP id 33c2mkue0x-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
- Tue, 08 Sep 2020 12:58:41 +0000
-Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 088CtX9S063764;
- Tue, 8 Sep 2020 12:58:40 GMT
-Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
- by aserp3030.oracle.com with ESMTP id 33dachtfpq-1
+ Tue, 08 Sep 2020 13:21:27 +0000
+Received: from pps.filterd (aserp3020.oracle.com [127.0.0.1])
+ by aserp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 088DF1W0172079;
+ Tue, 8 Sep 2020 13:21:27 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+ by aserp3020.oracle.com with ESMTP id 33cmk3dmen-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Tue, 08 Sep 2020 12:58:40 +0000
-Received: from abhmp0006.oracle.com (abhmp0006.oracle.com [141.146.116.12])
- by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 088CwcMO030933;
- Tue, 8 Sep 2020 12:58:38 GMT
+ Tue, 08 Sep 2020 13:21:27 +0000
+Received: from abhmp0018.oracle.com (abhmp0018.oracle.com [141.146.116.24])
+ by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 088DLO1n009308;
+ Tue, 8 Sep 2020 13:21:25 GMT
 Received: from tomti.i.net-space.pl (/10.175.199.180)
  by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Tue, 08 Sep 2020 05:58:37 -0700
-Date: Tue, 8 Sep 2020 14:58:33 +0200
+ with ESMTP ; Tue, 08 Sep 2020 06:21:23 -0700
+Date: Tue, 8 Sep 2020 15:21:19 +0200
 From: Daniel Kiper <daniel.kiper@oracle.com>
 To: Patrick Steinhardt <ps@pks.im>
 Cc: grub-devel@gnu.org, Denis GNUtoo Carikli <GNUtoo@cyberdimension.org>,
  Glenn Washburn <development@efficientek.com>
-Subject: Re: [PATCH v3 3/9] luks2: Fix use of incorrect index and some error
- messages
-Message-ID: <20200908125833.veiqznw47a23dxc5@tomti.i.net-space.pl>
+Subject: Re: [PATCH v3 4/9] luks2: grub_cryptodisk_t->total_length is the max
+ number of device native sectors
+Message-ID: <20200908132119.6o4xaaubq6oe2vxh@tomti.i.net-space.pl>
 References: <cover.1598179677.git.ps@pks.im> <cover.1599492346.git.ps@pks.im>
- <f8da5b4b47c34a1aff9c827511f53d5ac27732a9.1599492346.git.ps@pks.im>
+ <efbf789e245e8e9759e0253ca55744291acf2ac6.1599492346.git.ps@pks.im>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <f8da5b4b47c34a1aff9c827511f53d5ac27732a9.1599492346.git.ps@pks.im>
+In-Reply-To: <efbf789e245e8e9759e0253ca55744291acf2ac6.1599492346.git.ps@pks.im>
 User-Agent: NeoMutt/20170113 (1.7.2)
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9737
  signatures=668679
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxlogscore=999
- malwarescore=0
- bulkscore=0 phishscore=0 adultscore=0 suspectscore=0 spamscore=0
- mlxscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2006250000 definitions=main-2009080122
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ malwarescore=0 phishscore=0
+ mlxlogscore=999 bulkscore=0 adultscore=0 mlxscore=0 suspectscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
+ definitions=main-2009080126
 X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9737
  signatures=668679
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 mlxscore=0
  priorityscore=1501
- clxscore=1011 bulkscore=0 malwarescore=0 lowpriorityscore=0
- mlxlogscore=999 suspectscore=0 adultscore=0 mlxscore=0 impostorscore=0
- spamscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2006250000 definitions=main-2009080122
-Received-SPF: pass client-ip=156.151.31.85;
- envelope-from=daniel.kiper@oracle.com; helo=userp2120.oracle.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/08 08:58:51
+ phishscore=0 adultscore=0 bulkscore=0 clxscore=1015 mlxlogscore=999
+ malwarescore=0 suspectscore=0 lowpriorityscore=0 spamscore=0
+ impostorscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2006250000 definitions=main-2009080126
+Received-SPF: pass client-ip=141.146.126.78;
+ envelope-from=daniel.kiper@oracle.com; helo=aserp2120.oracle.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/08 09:21:32
 X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
 X-Spam_score_int: -43
 X-Spam_score: -4.4
@@ -94,14 +94,60 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Sep 2020 12:58:57 -0000
+X-List-Received-Date: Tue, 08 Sep 2020 13:21:36 -0000
 
-On Mon, Sep 07, 2020 at 05:27:41PM +0200, Patrick Steinhardt wrote:
+On Mon, Sep 07, 2020 at 05:27:46PM +0200, Patrick Steinhardt wrote:
 > From: Glenn Washburn <development@efficientek.com>
+>
+> The total_length field is named confusingly because length usually refers to
+> bytes, whereas in this case its really the total number of sectors on the
+> device. Also counter-intuitively, grub_disk_get_size returns the total
 
-It seems to me this patch should be split into two and and begs for
-commit message improvement. In general it would be nice to know why
-we need these fixes.
+Could we change total_length name? Or should it stay as is because this
+name is used in other implementations too?
+
+> number of device native sectors sectors. We need to convert the sectors from
+> the size of the underlying device to the cryptodisk sector size. And
+> segment.size is in bytes which need to be converted to cryptodisk sectors.
+>
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> Reviewed-by: Patrick Steinhardt <ps@pks.im>
+> ---
+>  grub-core/disk/luks2.c | 7 ++++---
+>  1 file changed, 4 insertions(+), 3 deletions(-)
+>
+> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> index c4c6ac90c..5f15a4d2c 100644
+> --- a/grub-core/disk/luks2.c
+> +++ b/grub-core/disk/luks2.c
+> @@ -417,7 +417,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+>    grub_uint8_t salt[GRUB_CRYPTODISK_MAX_KEYLEN];
+>    grub_uint8_t *split_key = NULL;
+>    grub_size_t saltlen = sizeof (salt);
+> -  char cipher[32], *p;;
+> +  char cipher[32], *p;
+
+I am OK with changes like that but they should be mentioned shortly in
+the commit message.
+
+>    const gcry_md_spec_t *hash;
+>    gcry_err_code_t gcry_ret;
+>    grub_err_t ret;
+> @@ -603,9 +603,10 @@ luks2_recover_key (grub_disk_t disk,
+>        crypt->log_sector_size = sizeof (unsigned int) * 8
+>  		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
+>        if (grub_strcmp (segment.size, "dynamic") == 0)
+> -	crypt->total_length = grub_disk_get_size (disk) - crypt->offset;
+> +	crypt->total_length = (grub_disk_get_size (disk) >> (crypt->log_sector_size - disk->log_sector_size))
+> +			       - crypt->offset;
+>        else
+> -	crypt->total_length = grub_strtoull (segment.size, NULL, 10);
+> +	crypt->total_length = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
+
+I do not like that you ignore grub_strtoull() errors. Additionally, what
+will happen if segment.size is smaller than LUKS2 sector size? Should
+not you round segment.size up to the nearest multiple of LUKS2 sector
+size first? I think the same applies to the earlier change too.
 
 Daniel
 
