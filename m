@@ -1,24 +1,24 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kG6Io-0006wx-3O
+	id 1kG6Io-0006x6-P7
 	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:46 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47540)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47552)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6If-0006sc-P2
- for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:37 -0400
-Received: from mx2.suse.de ([195.135.220.15]:45560)
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6Ih-0006sy-9J
+ for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:39 -0400
+Received: from mx2.suse.de ([195.135.220.15]:45554)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6Ib-0001eO-NZ
- for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:37 -0400
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6Ib-0001eM-NV
+ for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:39 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.221.27])
- by mx2.suse.de (Postfix) with ESMTP id BE673B271
+ by mx2.suse.de (Postfix) with ESMTP id 94AD4B270
  for <grub-devel@gnu.org>; Wed,  9 Sep 2020 20:02:46 +0000 (UTC)
 From: Petr Vorel <pvorel@suse.cz>
 To: grub-devel@gnu.org
 Cc: Petr Vorel <pvorel@suse.cz>
-Subject: [PATCH 4/4] travis: Remove riscv32 build
-Date: Wed,  9 Sep 2020 22:02:21 +0200
-Message-Id: <20200909200221.410705-5-pvorel@suse.cz>
+Subject: [PATCH 3/4] travis: Remove mips builds
+Date: Wed,  9 Sep 2020 22:02:20 +0200
+Message-Id: <20200909200221.410705-4-pvorel@suse.cz>
 X-Mailer: git-send-email 2.27.0.rc0
 In-Reply-To: <20200909200221.410705-1-pvorel@suse.cz>
 References: <20200909200221.410705-1-pvorel@suse.cz>
@@ -46,10 +46,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Sep 2020 20:02:38 -0000
+X-List-Received-Date: Wed, 09 Sep 2020 20:02:39 -0000
 
-To fix travis error:
-grub-mkimage: error: target 1036 not reachable from pc=ba.
+Remove mips builds fix configure error:
+configure: error: could not force big-endian)
 
 Signed-off-by: Petr Vorel <pvorel@suse.cz>
 ---
@@ -57,20 +57,20 @@ Signed-off-by: Petr Vorel <pvorel@suse.cz>
  1 file changed, 4 deletions(-)
 
 diff --git a/.travis.yml b/.travis.yml
-index ca2a1fa5a..8628c526f 100644
+index d019a0172..ca2a1fa5a 100644
 --- a/.travis.yml
 +++ b/.travis.yml
-@@ -95,10 +95,6 @@ matrix:
+@@ -87,10 +87,6 @@ matrix:
        env:
-         - GRUB_TARGETS="arm64-efi"
-         - CROSS_TARGETS="aarch64-linux"
--    - name: "riscv32"
+         - GRUB_TARGETS="ia64-efi"
+         - CROSS_TARGETS="ia64-linux"
+-    - name: "mips"
 -      env:
--        - GRUB_TARGETS="riscv32-efi"
--        - CROSS_TARGETS="riscv32-linux"
-     - name: "riscv64"
+-        - GRUB_TARGETS="mips-arc mipsel-arc mipsel-qemu_mips mips-qemu_mips"
+-        - CROSS_TARGETS="mips64-linux"
+     - name: "arm"
        env:
-         - GRUB_TARGETS="riscv64-efi"
+         - GRUB_TARGETS="arm-coreboot arm-efi arm-uboot"
 -- 
 2.27.0.rc0
 
