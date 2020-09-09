@@ -1,25 +1,27 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kG6Io-0006xl-VK
-	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:46 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47538)
+	id 1kG6Ip-0006yR-56
+	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47556)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6If-0006sb-TH
- for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:37 -0400
-Received: from mx2.suse.de ([195.135.220.15]:45540)
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6Ij-0006u2-AA
+ for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:41 -0400
+Received: from mx2.suse.de ([195.135.220.15]:45542)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6Ib-0001eG-NW
- for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:36 -0400
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6Ib-0001eH-NW
+ for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:41 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.221.27])
- by mx2.suse.de (Postfix) with ESMTP id 25E20B17B
+ by mx2.suse.de (Postfix) with ESMTP id 44CB1B25C
  for <grub-devel@gnu.org>; Wed,  9 Sep 2020 20:02:46 +0000 (UTC)
 From: Petr Vorel <pvorel@suse.cz>
 To: grub-devel@gnu.org
 Cc: Petr Vorel <pvorel@suse.cz>
-Subject: [PATCH 0/4] Fix Travis CI
-Date: Wed,  9 Sep 2020 22:02:17 +0200
-Message-Id: <20200909200221.410705-1-pvorel@suse.cz>
+Subject: [PATCH 1/4] travis: Run bootstrap to fix build
+Date: Wed,  9 Sep 2020 22:02:18 +0200
+Message-Id: <20200909200221.410705-2-pvorel@suse.cz>
 X-Mailer: git-send-email 2.27.0.rc0
+In-Reply-To: <20200909200221.410705-1-pvorel@suse.cz>
+References: <20200909200221.410705-1-pvorel@suse.cz>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Received-SPF: pass client-ip=195.135.220.15; envelope-from=pvorel@suse.cz;
@@ -44,27 +46,41 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Sep 2020 20:02:39 -0000
+X-List-Received-Date: Wed, 09 Sep 2020 20:02:42 -0000
 
-Hi,
+autogen.sh isn't enough:
+$ ./autogen.sh
+Gnulib not yet bootstrapped; run ./bootstrap instead.
+The command "./autogen.sh" exited with 1.
 
-although grub does not use Travis CI (or at least not publicly) some
-developers might welcome fixed .travis.yml for testing their patches.
+Using bootstrap requires to install autopoint package.
 
-I haven't figured out how to fix riscv32 and mips.
+Signed-off-by: Petr Vorel <pvorel@suse.cz>
+---
+ .travis.yml | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Kind regards,
-Petr
-
-Petr Vorel (4):
-  travis: Run bootstrap to fix build
-  travis: Fix sparc64 build
-  travis: Remove mips builds
-  travis: Remove riscv32 build
-
- .travis.yml | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
-
+diff --git a/.travis.yml b/.travis.yml
+index 81de20fa3..4bd05a30a 100644
+--- a/.travis.yml
++++ b/.travis.yml
+@@ -12,6 +12,7 @@ language: c
+ addons:
+   apt:
+     packages:
++    - autopoint
+     - libsdl1.2-dev
+     - lzop
+     - ovmf
+@@ -35,7 +36,7 @@ before_script:
+ script:
+   # Comments must be outside the command strings below, or the Travis parser
+   # will get confused.
+-  - ./autogen.sh
++  - ./bootstrap
+ 
+   # Build all selected GRUB targets.
+   - for target in $GRUB_TARGETS; do
 -- 
 2.27.0.rc0
 
