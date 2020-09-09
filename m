@@ -1,24 +1,24 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kG6Ik-0006uE-E7
-	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:42 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:47554)
+	id 1kG6Io-0006wx-3O
+	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:46 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47540)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6Ih-0006tQ-PJ
- for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:39 -0400
-Received: from mx2.suse.de ([195.135.220.15]:45548)
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6If-0006sc-P2
+ for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:37 -0400
+Received: from mx2.suse.de ([195.135.220.15]:45560)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6Ib-0001eI-NV
- for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:39 -0400
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kG6Ib-0001eO-NZ
+ for grub-devel@gnu.org; Wed, 09 Sep 2020 16:02:37 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.221.27])
- by mx2.suse.de (Postfix) with ESMTP id 69B16B26F
+ by mx2.suse.de (Postfix) with ESMTP id BE673B271
  for <grub-devel@gnu.org>; Wed,  9 Sep 2020 20:02:46 +0000 (UTC)
 From: Petr Vorel <pvorel@suse.cz>
 To: grub-devel@gnu.org
 Cc: Petr Vorel <pvorel@suse.cz>
-Subject: [PATCH 2/4] travis: Fix sparc64 build
-Date: Wed,  9 Sep 2020 22:02:19 +0200
-Message-Id: <20200909200221.410705-3-pvorel@suse.cz>
+Subject: [PATCH 4/4] travis: Remove riscv32 build
+Date: Wed,  9 Sep 2020 22:02:21 +0200
+Message-Id: <20200909200221.410705-5-pvorel@suse.cz>
 X-Mailer: git-send-email 2.27.0.rc0
 In-Reply-To: <20200909200221.410705-1-pvorel@suse.cz>
 References: <20200909200221.410705-1-pvorel@suse.cz>
@@ -46,40 +46,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Sep 2020 20:02:40 -0000
+X-List-Received-Date: Wed, 09 Sep 2020 20:02:38 -0000
 
-Instead non-existing sparc64-ieee1275 format use all 3 sparc64 formats:
-sparc64-ieee1275-{aout,cdcore,raw}.
+To fix travis error:
+grub-mkimage: error: target 1036 not reachable from pc=ba.
 
 Signed-off-by: Petr Vorel <pvorel@suse.cz>
 ---
- .travis.yml | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .travis.yml | 4 ----
+ 1 file changed, 4 deletions(-)
 
 diff --git a/.travis.yml b/.travis.yml
-index 4bd05a30a..d019a0172 100644
+index ca2a1fa5a..8628c526f 100644
 --- a/.travis.yml
 +++ b/.travis.yml
-@@ -40,8 +40,8 @@ script:
- 
-   # Build all selected GRUB targets.
-   - for target in $GRUB_TARGETS; do
--      plat=${target#*-};
--      arch=${target%-*};
-+      arch=$(echo $target | cut -d- -f1);
-+      plat=$(echo $target | cut -d- -f2);
-       [ "$arch" = "arm64" ] && arch=aarch64-linux;
-       [ "$arch" = "arm" ] && arch=arm-linux-gnueabi;
-       [ "$arch" = "ia64" ] && arch=ia64-linux;
-@@ -81,7 +81,7 @@ matrix:
-         - CROSS_TARGETS="powerpc64-linux"
-     - name: "sparc64"
+@@ -95,10 +95,6 @@ matrix:
        env:
--        - GRUB_TARGETS="sparc64-ieee1275"
-+        - GRUB_TARGETS="sparc64-ieee1275-aout sparc64-ieee1275-cdcore sparc64-ieee1275-raw"
-         - CROSS_TARGETS="sparc64-linux"
-     - name: "ia64"
+         - GRUB_TARGETS="arm64-efi"
+         - CROSS_TARGETS="aarch64-linux"
+-    - name: "riscv32"
+-      env:
+-        - GRUB_TARGETS="riscv32-efi"
+-        - CROSS_TARGETS="riscv32-linux"
+     - name: "riscv64"
        env:
+         - GRUB_TARGETS="riscv64-efi"
 -- 
 2.27.0.rc0
 
