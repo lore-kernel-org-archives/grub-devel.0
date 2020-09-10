@@ -1,109 +1,106 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kG8h5-0002lQ-0r
-	for mharc-grub-devel@gnu.org; Wed, 09 Sep 2020 18:35:59 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51606)
+	id 1kGHWb-00005T-56
+	for mharc-grub-devel@gnu.org; Thu, 10 Sep 2020 04:01:45 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45914)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <amakhalov@vmware.com>)
- id 1kG8N2-0007Mo-Jn
- for grub-devel@gnu.org; Wed, 09 Sep 2020 18:15:16 -0400
-Received: from mail-eopbgr680085.outbound.protection.outlook.com
- ([40.107.68.85]:25438 helo=NAM04-BN3-obe.outbound.protection.outlook.com)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <amakhalov@vmware.com>)
- id 1kG8Mz-0001Jh-Al
- for grub-devel@gnu.org; Wed, 09 Sep 2020 18:15:15 -0400
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1kGHWa-00005A-4U
+ for grub-devel@gnu.org; Thu, 10 Sep 2020 04:01:44 -0400
+Received: from de-smtp-delivery-102.mimecast.com ([62.140.7.102]:27362)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1kGHWY-0001Sy-42
+ for grub-devel@gnu.org; Thu, 10 Sep 2020 04:01:43 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
+ s=mimecast20200619; t=1599724898;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=rUvTCzkyUhKFSGm8uUGEhmrBWhFePTbPw13L44w2exc=;
+ b=ZLZkWTVfFYVivVhQy1AGvKjyjhdQbCsFhUeY/CY+WsSb/V/Rf8k8W5oTFcCTEpVHOT5QX3
+ Nq6IPuWNqOtcGZHzHDoCz43wJJutLqJp5O9g2fn9wpjOeaZQrd2G9afy/8gyOuFR5xTWqL
+ PQ/wjN1FMeIQ5TIPzNCEqJE2sqmZRxI=
+Received: from EUR04-DB3-obe.outbound.protection.outlook.com
+ (mail-db3eur04lp2055.outbound.protection.outlook.com [104.47.12.55]) (Using
+ TLS) by relay.mimecast.com with ESMTP id
+ de-mta-22-co4dTCbqNRqEy1VVBVVAYg-1; Thu, 10 Sep 2020 10:01:36 +0200
+X-MC-Unique: co4dTCbqNRqEy1VVBVVAYg-1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=Vr/h5+pVe5+U+qDQqTCM8DiRL8ALmN/r2hb3zFOkMOdag8LzCbe/GB8b5KVCH8Z1Er2zoGlJuwjLJZwaMEI+h3xFYAAgacbVvvXwXJGYeK42olkIAeCtQrGQpmjs4e1s3TWwJWjmY/SdteXSKXa4WYqvimUPiKLj1lPKnzvQ1+k1ByhECmZ8mg+3/DUTDazaBQRuc3XfzdHUMcQ3F4XOm7cODFrrHdzNm8jDd+bn8E5aRViR9eco/y0Z9qoZi8HlYyzylLK8uFcMxHwkDruL4bTQ0kF18qkrSJvZNSZ9nICYUXEV0z4mbz5353V1VLNvFac16vvZ65aCxeLOpbQxZw==
+ b=IvjYmXB3pUqFkch7KCMS4K77LbT4EqfSw/VYpdqDsW3LVfmtygBZ+xtjgfQ7oseFT+Vw+H6hqh2Xv06Lc5H/CKibZnOfJCfRVm6ZWGfr6EBaSCFBB2MPFlbKNhDbiA7xDleKidkkDirZ8DOXXarJBkh7xnmUBh94+S0cgB60n2GqWwtywT/48txh4AKBsr2zM4hsGL1XcWsp8OSsIUQ3NUL7oKlwK4zeCkwZf5n0zHW8p9WryfLsNiQccbhHBFokW/emEvD7abN/tJ64twLv20TcstE7VlEn2Onq7OVozBcQhnEOpmVs/vDwNzcarW6ZkJPoBNvaOjHQImqNwdnosQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XA5x3F3NK1g8Q5qmS+HDE9ULr973ghoql4pYDY4CS1A=;
- b=PDR9aYLLF3xFnpgsoNm1PjquumcHj2PdGLTYJ7Y+V8GZmyROL9+iKmyTNk0mHlh6Uux0FNf8kVh7qwhZKTQ6jijHqKWS23YfSYLLPg86JCKuShnvGMa7wCXE8Utr08D/1TebOJU8BWpqwUwvYyUhX3+RMOviFprmDHPS8y7IPRlLhlNcKrcswx6Yc3Bsp3Wl9a3/CTuGWQr5prr9ojJQChNGEO4a904CU2VPaEW5Pl7ZDUSDfpufAjYxGo5XSu/d0oiPqMCp/fS0MBcQkfSs5TNnoL3h3uB02Ny3JAkz81cy3DStIfaVP2JVZ5IUItSEe3zK2mANdphmvzxz1PszCw==
+ bh=Mw0JMpR/0V/3AWl63Hux6Yjhjw5eDYvGlJI3P5ovfuE=;
+ b=IR65WXMT5dBBuBss/kjkXugfR2dNpAtOuLTMAUrPloNKKDOpzCXp9vAO6Nx6DcFYm1435/aVMe1S5FDMXuSKE0HSO1xbtHjJdrAzpAtmlvfMSS/cKmmd9vxIzivK7IpmLRmG76pV2A4aK86cqRy+2y6HA0MgT0Bgsh45B1dvhL5x79a+pelFUMt7hApjDAMJMQHKDI40xSR2H63uItBGRiN6JdQpc2GTTi3vsVLeEnFOjOWfGcBijI5IF/s1bEZl6y6nAlV+lTQN1KoqZGkI0dtGoh1g4iDIjB6BV0wsfST2IjSN7sH4QbtLMun5q5WNi0burJ/QHZ/inA5VlKrtgw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=vmware.com; dmarc=pass action=none header.from=vmware.com;
- dkim=pass header.d=vmware.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vmware.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XA5x3F3NK1g8Q5qmS+HDE9ULr973ghoql4pYDY4CS1A=;
- b=2Qrig93fM/TE3uUDSc1WvxWbaqtRBxrqaBLmHX9FNBUMM7GI22s9smkSTvotwLJ3qB/N4V/aIqS1RMKBwP4+eyZws0HOQ1NzS62uc1iWzHQT0C5Y3J5I6P9JfUHhNMz9ZV/pncwJ47apveEZjkVbwkx3cE0ztZo/2y9AZ27YjHw=
-Authentication-Results: oracle.com; dkim=none (message not signed)
- header.d=none;oracle.com; dmarc=none action=none header.from=vmware.com;
-Received: from BYAPR05MB5975.namprd05.prod.outlook.com (2603:10b6:a03:da::10)
- by BYAPR05MB4918.namprd05.prod.outlook.com (2603:10b6:a03:41::33)
+ smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
+ dkim=pass header.d=suse.com; arc=none
+Authentication-Results: gnu.org; dkim=none (message not signed)
+ header.d=none;gnu.org; dmarc=none action=none header.from=suse.com;
+Received: from VI1PR04MB4991.eurprd04.prod.outlook.com (2603:10a6:803:57::28)
+ by VI1PR04MB7072.eurprd04.prod.outlook.com (2603:10a6:800:12c::15)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3370.7; Wed, 9 Sep
- 2020 22:00:07 +0000
-Received: from BYAPR05MB5975.namprd05.prod.outlook.com
- ([fe80::10e3:ec17:f7f5:236a]) by BYAPR05MB5975.namprd05.prod.outlook.com
- ([fe80::10e3:ec17:f7f5:236a%7]) with mapi id 15.20.3370.016; Wed, 9 Sep 2020
- 22:00:07 +0000
-From: Alexey Makhalov <amakhalov@vmware.com>
-Message-Id: <CD1C24C4-3C51-45D0-90AC-4466F6774723@vmware.com>
-Content-Type: multipart/signed;
- boundary="Apple-Mail=_B50BD581-6507-4068-A2B7-0E0CE53B44DC";
- protocol="application/pgp-signature"; micalg=pgp-sha256
-Subject: Re: [PATCH] tftp: roll-over block counter to prevent data packets
- timeouts
-Date: Wed, 9 Sep 2020 15:00:06 -0700
-In-Reply-To: <20200909111213.tkrcstuyg42dq3k2@tomti.i.net-space.pl>
-Cc: Javier Martinez Canillas <javierm@redhat.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <dkiper@net-space.pl>, Peter Jones <pjones@redhat.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>
-References: <20200901123035.1048013-1-javierm@redhat.com>
- <20200907193609.vc7otpx73kztropt@tomti.i.net-space.pl>
- <0d1ae251-dc6b-11b8-d82f-0104663a9acc@redhat.com>
- <20200909111213.tkrcstuyg42dq3k2@tomti.i.net-space.pl>
-X-Mailer: Apple Mail (2.3608.120.23.2.1)
-X-ClientProxiedBy: BYAPR07CA0090.namprd07.prod.outlook.com
- (2603:10b6:a03:12b::31) To BYAPR05MB5975.namprd05.prod.outlook.com
- (2603:10b6:a03:da::10)
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3370.16; Thu, 10 Sep
+ 2020 08:01:36 +0000
+Received: from VI1PR04MB4991.eurprd04.prod.outlook.com
+ ([fe80::c979:8c82:11b9:b4be]) by VI1PR04MB4991.eurprd04.prod.outlook.com
+ ([fe80::c979:8c82:11b9:b4be%7]) with mapi id 15.20.3348.019; Thu, 10 Sep 2020
+ 08:01:36 +0000
+From: Michael Chang <mchang@suse.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Subject: [PATCH] shim_lock: Disable GRUB_VERIFY_FLAGS_DEFER_AUTH if secure
+ boot off
+Date: Thu, 10 Sep 2020 16:01:23 +0800
+Message-ID: <20200910080123.30917-1-mchang@suse.com>
+X-Mailer: git-send-email 2.26.2
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-ClientProxiedBy: HK0PR03CA0104.apcprd03.prod.outlook.com
+ (2603:1096:203:b0::20) To VI1PR04MB4991.eurprd04.prod.outlook.com
+ (2603:10a6:803:57::28)
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from [192.168.1.8] (50.47.113.249) by
- BYAPR07CA0090.namprd07.prod.outlook.com (2603:10b6:a03:12b::31) with
+Received: from mercury.nue.suse.com (2001:b011:30d0:325a:a9ad:fbaf:aacc:59d2)
+ by HK0PR03CA0104.apcprd03.prod.outlook.com (2603:1096:203:b0::20) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3370.16 via Frontend
- Transport; Wed, 9 Sep 2020 22:00:07 +0000
-X-Mailer: Apple Mail (2.3608.120.23.2.1)
-X-Originating-IP: [50.47.113.249]
+ Transport; Thu, 10 Sep 2020 08:01:35 +0000
+X-Mailer: git-send-email 2.26.2
+X-Originating-IP: [2001:b011:30d0:325a:a9ad:fbaf:aacc:59d2]
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: ce06fef5-6685-413e-ad97-08d8550bb6bf
-X-MS-TrafficTypeDiagnostic: BYAPR05MB4918:
-X-Microsoft-Antispam-PRVS: <BYAPR05MB49185585714162AAEE3C7972D5260@BYAPR05MB4918.namprd05.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:1468;
+X-MS-Office365-Filtering-Correlation-Id: 32aa4bbb-fd04-4ddd-812a-08d8555fbd3b
+X-MS-TrafficTypeDiagnostic: VI1PR04MB7072:
+X-Microsoft-Antispam-PRVS: <VI1PR04MB70722BE2DDB54BF4CD26CA16AB270@VI1PR04MB7072.eurprd04.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:8273;
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: ffuRmvgq9WgxTXVjXpTqeISic9QititGRkQ7m1hG4zFoGRKdG6c+O8a5zj4ODmU0KdECGtaknp6RV3csFB0Hz0G3N+iHpPZymWctWR90RYJcZ3YfvLTx0L0uNAFLR9H9Y5RI3dVQxELayb8Ql+YMGQoQmj68l5gKLvdofbNHZwhEB1r3LqcD04t8TdXuVsvLSS2Zu2AHVaRMttAHjFrRCfFNHFXL+DYPgDi45e8jnZiEP3FumChBMzBi7PD9pYoTpu1nJvXQyAee8IQwwFj2iZl3t8NRde+w9hGIxCvS6P0dCCoiv/5afn4xnPkRj8z6oLIJHRXRQdPYBLyj/baeQw==
+X-Microsoft-Antispam-Message-Info: 5bmve6rqT2A461l2nioqH5xoVmZTzm9O4ohtaW4ObIrBZiLAdHtvbaLbc5QyFp65HmVe3E2rv+rvgm7734uDOfO2aDuMzxo9/89ag4BLquuYsACzY+yOOnT5o5Vrnr3RQgMDK8kOqSuGSam5HCbusem7rGvLSfAwKKMbQo6kPPTZlPUYfCXFh7pi1JM5wGFuN+LDFbbVCW2e1Fwt0EWvxFg6CntW7IhrJPGidhW2RZuPgdNq5xbUyfwqrMifrjCLRuXhN7GBoRcHxHWjJT4UdykkduKL/i5kHzjKsAkRyPybJC55+mG19kdDyCHg35Wa8hVmXmR6xI52zL5HEDyudQ==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BYAPR05MB5975.namprd05.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(4636009)(366004)(136003)(39860400002)(396003)(376002)(346002)(83380400001)(6916009)(2616005)(86362001)(16576012)(316002)(956004)(8936002)(6486002)(54906003)(2906002)(8676002)(36756003)(26005)(53546011)(16526019)(186003)(478600001)(52116002)(33964004)(33656002)(235185007)(5660300002)(66476007)(4326008)(66556008)(66946007);
+ IPV:NLI; SFV:NSPM; H:VI1PR04MB4991.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(346002)(376002)(136003)(39860400002)(396003)(366004)(8936002)(6916009)(66946007)(186003)(36756003)(66476007)(6666004)(1076003)(16526019)(66556008)(52116002)(6486002)(478600001)(2616005)(7696005)(316002)(86362001)(2906002)(83380400001)(5660300002)(8676002);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: ndc1PR/DHlDcLa6imck966YiNM8QqxsFt9fjzTJIMHHJDHIkSqzNABXTU9v+cMoudifzPKO2qBCYM2jroBoxdAHX8j/fsCp2XKmzYfzOjy9J7K/rl39Gf1pWxBx4f7GN2a78pRwZwtqVJoyrNTSKIQh1EnftLk9iYSfI1VyF7EuVQ+9DimdBatBOmEhh8cT6q122K8XTqfVDUo1CgKZ9PJbqi13+T+xOSsob3a939eBMXd24mgjxrGhOLjaR2SZg4odd8Umt06FAnwbT0otHuqh+4a9Ze29p1DVzUm2gVI2ED8DdL+QOdoBUGoa3FsB3AvPtH7nmVO3PTa6iGXdalsrDuWstg1L0f2CocVY/U0gVfDHiCz+Wh3/a2vgLqmSce2BF0lsCf6los2aHngTk314eyEDxYkOoHPXadc2ZPTI68v1IM8MjF8xqKQcBFthXtYNd068RpLsJuMBo19osi9slAGAlCcivE2j6Xdx7wl6VkDie12qPZ1pJa2EyEBGCF7TQ5uc329qxtsK9pUBoTrF81Z6lQ4tmNluzRvMRlTknA0PLs7eEcba/gdbcHoNb5+P5UyT3yeHsFbNybFbnFRZy3PqZFulFUlcdrP59+8uswtgdbq4NkVvEbuUidNiTJWYNaZhYV2cWd9Kl4bq3sA==
-X-OriginatorOrg: vmware.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ce06fef5-6685-413e-ad97-08d8550bb6bf
-X-MS-Exchange-CrossTenant-AuthSource: BYAPR05MB5975.namprd05.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData: 5m4auJ1jufYHqFDX4OvAgpk1kfUETWWYNKK6TEEhm7wWSfGT5dnUkeasv6SpKsak9oJ2pxPS6kkWps8DRaOAT7LW828Z6DZVwSaI7+lovu7yvB4Ntc+JxfxUddThuJjcQIEKKdbO0vUWDgqFHprHbLFQO692/BZOE7xKM4lqRjKXFV9adpN+ZQWZTab0FKmsCCKfxKUj7romgP1TJFC0TMb+71HGJUNvvA578XTRlpf0/Rwyz/Rrtq66U82/BCllkxWkvOBFXsvPoUN5Cx4ayaoaBZnbusSkNJhpb3HZqwtL3pdmu5luDMyaW38qyFiwe0r1sfgo2OjPjBR7jTKOAjc0n1Arha/nlM5+CRuJEUp90HLguq6O1pojiiu9vfmQSG380Mr6lb++EhJ9ETMNs5jf4Cah4WinJ0VFMdxUtnQoClg8G+0gYNhH2fUxLJa/5zWQw6hPPmMqdVARxEQg618U0ptJMcaAeU/cn+v6ZNFDil9hAmmwbsxinoNvy0k741UkvR+7iGmUfXUyObHWdtGUrLRSN3rw5JMNFX652lRJOnsBrPxDraxzHYhdJCcocBUOWyBMW5hZ33GwQCLz5/Xc75lwR/BVdGLuG5IwA6Knz9h4DWStGWj/7qYBNEPUOWBCgyGj5hIzXDIcR1XNkKT1rRFCr8M1fQha6sakybMiLQW0BNSuiRQFOFA7D8S9WWD2FXzzAOURvRZQBHkhPw==
+X-OriginatorOrg: suse.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 32aa4bbb-fd04-4ddd-812a-08d8555fbd3b
+X-MS-Exchange-CrossTenant-AuthSource: VI1PR04MB4991.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Sep 2020 22:00:07.4749 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Sep 2020 08:01:35.9801 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: b39138ca-3cee-4b4a-a4d6-cd83d9dd62f0
+X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +klrVN3N9dCa+EjvApwzLjjzjw4Y5q57dC29uoahXGr8YO6w35ns555SLrY+wS6gyMhFjfeQ/NSmy4Nv/dBpMg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BYAPR05MB4918
-Received-SPF: pass client-ip=40.107.68.85; envelope-from=amakhalov@vmware.com;
- helo=NAM04-BN3-obe.outbound.protection.outlook.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/09 18:15:11
-X-ACL-Warn: Detected OS   = Windows NT kernel [generic] [fuzzy]
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+X-MS-Exchange-CrossTenant-UserPrincipalName: lJzX7O1+/PyKBPm+dekDIeWLmJxy2oQD3PfQ6zRI54Xe/pF9F4Q83Qp3Qbya2oIT
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB7072
+Received-SPF: pass client-ip=62.140.7.102; envelope-from=mchang@suse.com;
+ helo=de-smtp-delivery-102.mimecast.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/10 04:01:38
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Wed, 09 Sep 2020 18:35:58 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -115,87 +112,82 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Sep 2020 22:15:17 -0000
+X-List-Received-Date: Thu, 10 Sep 2020 08:01:44 -0000
 
---Apple-Mail=_B50BD581-6507-4068-A2B7-0E0CE53B44DC
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain;
-	charset=utf-8
+The GRUB_VERIFY_FLAGS_DEFER_AUTH is enabled regardless secure boot
+status that will cause error [1] on loading external grub modules if
+secure boot turned off in which shim protocol itself did not verify
+images so should not request verification for external modules either.
 
+This patch fixed the problem by adding the secure boot status check
+before requesting other verifiers to verify external module, therefore
+external module loading can work after shim_lock module loaded and
+secure boot turned off.
 
-> On Sep 9, 2020, at 4:12 AM, Daniel Kiper <daniel.kiper@oracle.com> =
-wrote:
->=20
-> Hey Javier,
->=20
-> On Wed, Sep 09, 2020 at 12:47:20PM +0200, Javier Martinez Canillas =
-wrote:
->> Hello Daniel,
->>=20
->> Thanks for the review.
->>=20
->> On 9/7/20 9:36 PM, Daniel Kiper wrote:
->>> On Tue, Sep 01, 2020 at 02:30:35PM +0200, Javier Martinez Canillas =
-wrote:
->>>> Commit 781b3e5efc3 ("tftp: Do not use priority queue") caused a =
-regression
->>>=20
->>> Please drop the quotes.
->>>=20
->>=20
->> Sure, I can do that but I wonder why you don't want the quotes.
->> That's the convention used in many other projects.
->=20
-> I think quotes are superfluous if you have parentheses.
->=20
->> [snip]
->>=20
->>>>=20
->>>> Fixes: 781b3e5efc3 ("tftp: Do not use priority queue")
->>>=20
->>> Please drop this line.
->>>=20
->>=20
->> Same question here. I think is important information, specially for
->> downstream since they could allow people to decide whether they need
->> to backport this patch or not.
->=20
-> You duplicate the information which is above. Additionally, IMO =
-"Fixes:"
-> should contain bug number, CVE number, link to the bug, etc. not the
-> commit id.
+[1] error: verification requested but nobody cares:
+(hd0,gpt10)/boot/grub2/x86_64-efi/linux.mod.
 
-I think =E2=80=9CFixes: commit id=E2=80=9D should remain in place. It =
-provides direct information
-from what commit the bug existed in case of regression.
+Signed-off-by: Michael Chang <mchang@suse.com>
+---
+ grub-core/commands/efi/shim_lock.c | 31 +++++++++++++++++++++++++++++-
+ 1 file changed, 30 insertions(+), 1 deletion(-)
 
-=E2=80=94Alexey
+diff --git a/grub-core/commands/efi/shim_lock.c b/grub-core/commands/efi/sh=
+im_lock.c
+index 764098cfc..e0da81ce5 100644
+--- a/grub-core/commands/efi/shim_lock.c
++++ b/grub-core/commands/efi/shim_lock.c
+@@ -45,6 +45,34 @@ static grub_efi_shim_lock_protocol_t *sl;
+ /* List of modules which cannot be loaded if UEFI secure boot mode is enab=
+led. */
+ static const char * const disabled_mods[] =3D {"iorw", "memrw", "wrmsr", N=
+ULL};
+=20
++static grub_efi_boolean_t
++grub_efi_secure_boot (void)
++{
++  grub_efi_guid_t efi_var_guid =3D GRUB_EFI_GLOBAL_VARIABLE_GUID;
++  grub_size_t datasize;
++  char *secure_boot =3D NULL;
++  char *setup_mode =3D NULL;
++  grub_efi_boolean_t ret =3D 0;
++
++  secure_boot =3D grub_efi_get_variable("SecureBoot", &efi_var_guid, &data=
+size);
++
++  if (datasize !=3D 1 || !secure_boot)
++    goto out;
++
++  setup_mode =3D grub_efi_get_variable("SetupMode", &efi_var_guid, &datasi=
+ze);
++
++  if (datasize !=3D 1 || !setup_mode)
++    goto out;
++
++  if (*secure_boot && !*setup_mode)
++    ret =3D 1;
++
++ out:
++  grub_free (secure_boot);
++  grub_free (setup_mode);
++  return ret;
++}
++
+ static grub_err_t
+ shim_lock_init (grub_file_t io, enum grub_file_type type,
+ 		void **context __attribute__ ((unused)),
+@@ -82,7 +110,8 @@ shim_lock_init (grub_file_t io, enum grub_file_type type=
+,
+=20
+     case GRUB_FILE_TYPE_ACPI_TABLE:
+     case GRUB_FILE_TYPE_DEVICE_TREE_IMAGE:
+-      *flags =3D GRUB_VERIFY_FLAGS_DEFER_AUTH;
++      if (grub_efi_secure_boot())
++	*flags =3D GRUB_VERIFY_FLAGS_DEFER_AUTH;
+=20
+       return GRUB_ERR_NONE;
+=20
+--=20
+2.26.2
 
-
---Apple-Mail=_B50BD581-6507-4068-A2B7-0E0CE53B44DC
-Content-Transfer-Encoding: 7bit
-Content-Disposition: attachment;
-	filename=signature.asc
-Content-Type: application/pgp-signature;
-	name=signature.asc
-Content-Description: Message signed with OpenPGP
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAEBCAAdFiEEQe6bu7hIFElmsM7CGW4w8WwwaSUFAl9ZUGYACgkQGW4w8Www
-aSVy1Q//RglmKbujBkuw+SpE4Ef2FAiQGiNUxwAQ+j8FL0okCRHS0gahdWyu1K9K
-fgWLgJOrkzqzGe5jTQxOepdazwb558NvBu2BO8/OFFsOtNF2Ze853LEVQklWte2i
-E3FXuzS83/0GWBTdKO9ytU0/iaXWSihagUBDCX7kTLXK326kryr7T9TUZqXemK0k
-8rJmAAGc7ONXq1rR9/dpStCMddCM9ejV3j7qaC7ZenWeOFFhYKOaQdSuuLLYN07/
-QoA8NJ86z0SZOPyTw6z9bIhr6KpXc7mT3TENuH7JJ16j0eDuvfrKrmSkuadOVAPp
-u+Rse/DBdKtho5BOpc8opUJuNCtYRqSFxpBcf5gPq/d2OMKN0Hl2oaGV9ZzQCHUB
-K/9uW4sJiah/G56uiN+UchYuPAJqI1kq1xMeyXTm/5Hr++FneDYHATsjTsx/T3q7
-4CSRl2WEtk/mWYtZtFOUn7/oK+giGrThVNe9mPpV7KsNZOReZ8IXAeAQczwQMJaL
-SqC3muzqso5QrKhx90SSvhmMK8rRiddUSkA+paUOXaWuyLSoJXVpGgELRFEXswOx
-6yrBJZp1y5HsQSs1IxGyjvCUQEIKfYRrNmfMhCMWSFyrtFBXIQb9pKP4aA3O3bKQ
-LSBl/8vW2aWMkjZmMOkGdcUPvS4bW06Zdnwj6iXmeLrtSIYxtic=
-=1sz6
------END PGP SIGNATURE-----
-
---Apple-Mail=_B50BD581-6507-4068-A2B7-0E0CE53B44DC--
 
