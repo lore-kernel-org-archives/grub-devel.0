@@ -1,86 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kIugR-0002YC-5T
-	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2020 10:14:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40634)
+	id 1kIuj9-00068z-09
+	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2020 10:17:36 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41594)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kIugO-0002WR-Gm
- for grub-devel@gnu.org; Thu, 17 Sep 2020 10:14:45 -0400
-Received: from out5-smtp.messagingengine.com ([66.111.4.29]:40655)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kIugM-0002Af-Bg
- for grub-devel@gnu.org; Thu, 17 Sep 2020 10:14:44 -0400
-Received: from compute3.internal (compute3.nyi.internal [10.202.2.43])
- by mailout.nyi.internal (Postfix) with ESMTP id 1AE635C018B;
- Thu, 17 Sep 2020 10:14:39 -0400 (EDT)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute3.internal (MEProxy); Thu, 17 Sep 2020 10:14:39 -0400
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=LoFAsGCPIXhgnEqw/8y+ALm1TvZ
- xI2JV0JlEFk5W1yo=; b=CFe6e9iBlabvYlX/+BDeNLRCv0EB5ZttG/oT80agSfo
- BPDPwbZIBaK70MZ47cCHxJLFsISM0GeBmL/ihUaiggEMfL/4NK7QWsDcjD85UWyj
- HIzoC31oGezhFYcf2FmO47j9ZDkykuN1sANYrjHQn7AFIm1KHsoTiugLHhoCx56c
- bYq0w62yaJtJNiooXzxJYfCYkoh/+X3oT2f/OyMqFVnJRSKgAVlTlXNa4APHlQJV
- LacbciuAkKmoFdGNKDBpf0g+i6mI6jZL6SVXwDFp00fxX6yGI40X4HczHzFdKzEI
- Tl5YS20GEyuziizmMBRsAl9ibQPkkpm6QOZ/SRrmlKw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; bh=LoFAsG
- CPIXhgnEqw/8y+ALm1TvZxI2JV0JlEFk5W1yo=; b=d4TDRSRn7qo7N9j55WER+N
- jdsjqrU13DpPVKTdEk/0Sjhs7en5p4WoA6QeXlsSnUZRgrd27FeowWCR011vkQrn
- 6qWYlCUJ7dLmJXX6Vbcz0v20yaJjOpVAu2Lix5qSiELyDB4jUrJJ8UyfGXSW7zUW
- +GPU8zwYNQPQBL83ysK/8tMdch4f7aU496z/UM0ZIFAC/n909innui/f5TwusK1a
- C/VDmElqxOfQWHNZID+HpmwTRWeohhve34SNskjEpGvKydzYjXkIBZNjMStqWXxp
- QHluafcLE3o14ZI19JSBfg2HMMuLKCHnKjzA/HLD2L7Py+eUyQZPKwif4dG0mAqA
- ==
-X-ME-Sender: <xms:Tm9jXxyYBVTOdXMtDVt80CTGEu6WJVf7BBtK0fdZNWb3qcy54R0BKg>
- <xme:Tm9jXxQI0ZaybK3FFjIjmwwkg_PkFkTSwR-3GcROga7tBMREWLKi66r219wPjyxyt
- uvTD6BKCSf064sJoQ>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedujedrtdeggdejhecutefuodetggdotefrodftvf
- curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
- uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
- fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
- khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvghrnh
- epheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfhnecu
- kfhppeejjedrudeluddrfeejrddvtdelnecuvehluhhsthgvrhfuihiivgeptdenucfrrg
- hrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:Tm9jX7XAEsatfJsAJh9eN7fTPMS_0tDqTxFlK7s0wCIXv2xdfdYiog>
- <xmx:Tm9jXzgX3hBlZefI3Y8YbrlgaJD9TQkoIoMkqHpCFVQfFchJIFlgmA>
- <xmx:Tm9jXzD3T-tgJhEUBcAPCn4UhRcol0MkjP6rjbaS79DHFLwu6OpRZw>
- <xmx:T29jX47Re1t9WEzJMHna0LUGryF3t5pgAnAGq3n20zZrMQ7S8Axp6g>
-Received: from vm-mail.pks.im (x4dbf25d1.dyn.telefonica.de [77.191.37.209])
- by mail.messagingengine.com (Postfix) with ESMTPA id 5B6CB306467D;
- Thu, 17 Sep 2020 10:14:37 -0400 (EDT)
-Received: from localhost (tanuki [10.192.0.23])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 6031c0ae
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Thu, 17 Sep 2020 14:14:33 +0000 (UTC)
-Date: Thu, 17 Sep 2020 16:14:32 +0200
-From: Patrick Steinhardt <ps@pks.im>
-To: grub-devel@gnu.org
-Cc: Denis GNUtoo Carikli <GNUtoo@cyberdimension.org>,
- Glenn Washburn <development@efficientek.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v3 0/9] Cryptodisk fixes for v2.06
-Message-ID: <20200917141432.GA33367@tanuki.pks.im>
-References: <cover.1598179677.git.ps@pks.im> <cover.1599492346.git.ps@pks.im>
+ (Exim 4.90_1) (envelope-from <florian.laroche@googlemail.com>)
+ id 1kIuj1-000679-DV
+ for grub-devel@gnu.org; Thu, 17 Sep 2020 10:17:27 -0400
+Received: from mail-pf1-x42d.google.com ([2607:f8b0:4864:20::42d]:40007)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <florian.laroche@googlemail.com>)
+ id 1kIuiz-0002fG-7W
+ for grub-devel@gnu.org; Thu, 17 Sep 2020 10:17:27 -0400
+Received: by mail-pf1-x42d.google.com with SMTP id x123so1296762pfc.7
+ for <grub-devel@gnu.org>; Thu, 17 Sep 2020 07:17:24 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=googlemail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=rM4J3yOLHx0XyxvEMy2smfaHe0KbO4ovqU1cc4/6Sjg=;
+ b=LsZXNg34WOggmYEE+cF0Aw6kwlXa8cJjHg77d75cu+iLTgIuQpPNWG5WLnJ9q947VD
+ yILDKQ3pH2CoKTyQtmhzdjpAO3n62g0jOl5AmSBY7Oc/g9OHudDIWpIGHuXrtcVPIxRZ
+ CCvIpT4uyhWq4Euit334D+vfuObGU9/CZHU+5VxwyxcS8+cIYMVztJhlFRyEzVqSvVXy
+ QuamMEiXzvt4Iw0+4KTTBEcuNuyuz0XmoHsW+ElGm74kzXB4S3kKzBDu1DKl6qn6Qfzu
+ q2VtVLE5+kvXun3sSGjcFDX4u2orlOafVvbospNqX/pGO0Qz0gReqVZhSVMVvHdXTOuF
+ LiWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=rM4J3yOLHx0XyxvEMy2smfaHe0KbO4ovqU1cc4/6Sjg=;
+ b=qeuyOMhkPMT12rDQg0lZDZ7zW/uYXhIpzozZL4FxIQWzRHMu3ZY6/OgF+iyKRbSUel
+ UiGmadndfBi80hnuvrQesJ4GBr/cy7KVNpHskHnfjrhE+g3encvQjL4PxlMw+jG4PvUA
+ B+eylWqcFKepiiL4w1Oc78LA829L3yQccDjWvDP8nv3JwEFY4JR9Xelwbwdw5k+ao/Jj
+ ZewwV5Q+DCu6QvXSnRXzUIx8wq/vte5e2hUdJc8wt9+UoRSqutuFrETWKTYma3ddHdES
+ MaAenZyY9siqiU+9ykIbldBxND1j+PmpqUJ+ylTwiNQN8Yggnwyf/J3Nh+DaiF5g6zhQ
+ ko8w==
+X-Gm-Message-State: AOAM5314oUmMEOTzjG3pqs0l8GNZkDLcmZuErtwfY9awUxjOLxjFAwzB
+ /i4TnUihHovY//eaAcIonhXXKX548OqUjdU76aNRmAJz6/w=
+X-Google-Smtp-Source: ABdhPJxL/m/k6XxMkyE7L19JEA201BWY3sE8Um7nqEQFKcLTodYW+Sk7xyXm3GvgQ8OfvFzDIn4Y+G4NyFjRH2LJFBU=
+X-Received: by 2002:a05:6a00:1695:b029:142:2501:34e4 with SMTP id
+ k21-20020a056a001695b0290142250134e4mr10899386pfc.61.1600352242908; Thu, 17
+ Sep 2020 07:17:22 -0700 (PDT)
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="9jxsPFA5p3P2qPhR"
-Content-Disposition: inline
-In-Reply-To: <cover.1599492346.git.ps@pks.im>
-Received-SPF: pass client-ip=66.111.4.29; envelope-from=ps@pks.im;
- helo=out5-smtp.messagingengine.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/17 10:05:48
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -27
-X-Spam_score: -2.8
+References: <CANZrA2ZnJZ-ZbAXT6+1TPzEg1QyzjKKWUaKakLkUHKNJkg0NLg@mail.gmail.com>
+ <20200901051320.3591001-1-Florian.LaRoche@gmail.com>
+ <20200917140403.docm3m7ilkcaanha@tomti.i.net-space.pl>
+In-Reply-To: <20200917140403.docm3m7ilkcaanha@tomti.i.net-space.pl>
+From: Florian La Roche <florian.laroche@googlemail.com>
+Date: Thu, 17 Sep 2020 16:16:46 +0200
+Message-ID: <CANZrA2aZzSdXKpa-DK0NZ1qm7_CvapFCBA+W7X1z8T1zTvXAaQ@mail.gmail.com>
+Subject: Re: [PATCH] If $hints is not set, we can reduce the output into
+ grub.cfg from 5 lines to just 1 line.
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: Florian La Roche via Grub-devel <grub-devel@gnu.org>
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::42d;
+ envelope-from=florian.laroche@googlemail.com; helo=mail-pf1-x42d.google.com
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -93,77 +76,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Sep 2020 14:14:46 -0000
+X-List-Received-Date: Thu, 17 Sep 2020 14:17:31 -0000
 
+Hello grub-devel people and Daniel Kiper,
 
---9jxsPFA5p3P2qPhR
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Am Do., 17. Sept. 2020 um 16:04 Uhr schrieb Daniel Kiper <dkiper@net-space.pl>:
+>
+> On Tue, Sep 01, 2020 at 07:13:20AM +0200, Florian La Roche via Grub-devel wrote:
+>
+> Missing SOB as previously... I can add it on your behalf if you are OK
+> with it. Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
-On Mon, Sep 07, 2020 at 05:27:27PM +0200, Patrick Steinhardt wrote:
-> this is the third version of this patchset, collecting various fixes for
-> LUKS2/cryptodisk for the upcoming release of GRUB v2.06.
->=20
-> Besides my Reviewed-by tag, the only thing that changed is the final
-> patch by Glenn. Quoting him:
->=20
->     > The main difference with this patch is that sector_size is renamed =
-to
->     > log_sector_size, grub has enough inaccurate or misleading names.
->     > Additionally, rename LOG_SECTOR_SIZE to LUKS_LOG_SECTOR_SIZE and
->     > CRYPT_LOG_SECTOR_SIZE to GRUB_CRYPTODISK_IV_LOG_SIZE and moved to
->     > cryptodisk.h.  Also a comment was reworded for clarity.
+Yes, please add. (Next time I'll make sure to send this in complete form.)
 
-A subset of these patches has been applied by Daniel, leaving us at
-(rearranged for better readability):
+best regards,
 
-> Glenn Washburn (6):
->   cryptodisk: Fix incorrect calculation of start sector
->   cryptodisk: Unregister cryptomount command when removing module
-
-Both were picked.
-
->   luks2: Fix use of incorrect index and some error messages
->   luks2: grub_cryptodisk_t->total_length is the max number of device
->     native sectors
->   cryptodisk: Fix cipher IV mode 'plain64' always being set as 'plain'
->   cryptodisk: Properly handle non-512 byte sized sectors
-
-These weren't yet and got some feedback.
-
-> Patrick Steinhardt (3):
->   json: Remove invalid typedef redefinition
->   luks: Fix out-of-bounds copy of UUID
->   luks2: Improve error reporting when decrypting/verifying key
-
-All three of these have been applied.
-
-@Glenn: seeing that all of my patches have been applied, do you want to
-take over your remaining four patches again? That'd probably make the
-process easier for both of us.
-
-Patrick
-
---9jxsPFA5p3P2qPhR
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl9jb0cACgkQVbJhu7ck
-PpSfvA/+JbdmlCyPng79MovjGrFCqWF42h0BoXZu3DHynncZtRqjWK7Yypek3vOq
-Ycwm2ihRAiHvBmimsnaoLByu0aFNINV58zddScBW/tNXvc1RV1FLa8IvToYQB/Yp
-7G+Hjv5mciWuElqXKeeg1Oc75eU0BpAoktSktk+GLORfSAsoww1bKD62dwU4HZ6Z
-TDA3yZacncSe/TPKkpldlmjBZQ6JqCE5NlB/EiltQCs0BR27dSzxt+ekG3wZqZML
-i455rhLkwvJhcnqGf4gZqaA33pCWr+VHhprsGQlymxnw32OUVKSWgGrM5VtpivIa
-Ptr6z8WrC97IDp6Zs6QLHUz5DHQhyq8j1F+Wp1eIB/gZLr30rn9tunO4OgauORv8
-Chjlww+X64xNlbIyWn8LZBw9QQYE9b4GLMHzbsBKpDzxRyk296trH6+Kyz/PNLGk
-QnBQe+SMwJRW/22kl6XdKV4/6OrvTMh98ZdL6Dj32zyWHDgefFA4DgxiJE5nVS+4
-8wwptKskjz5torG3KLnDJWbFUrWFMKRCi4L+EzRtF7on0CaDrAZaFp9osJhJBpN/
-s3Ime/85hbN6Icam/qo4Il7kSs/d4ctUz0C1DcrmLsSkewi8H70rSkX/7rE7UAjC
-Jd027BX17/jVtRirTe3aLNnuUMBDRzT4kBvFWDwWdcRjN9PbAl8=
-=XE/j
------END PGP SIGNATURE-----
-
---9jxsPFA5p3P2qPhR--
+Florian La Roche
 
