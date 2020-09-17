@@ -1,35 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kIuvu-0000kG-EF
-	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2020 10:30:46 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45610)
+	id 1kIuyR-0003vJ-GC
+	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2020 10:33:23 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46400)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kIuvs-0000iM-N6
- for grub-devel@gnu.org; Thu, 17 Sep 2020 10:30:44 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58458)
+ id 1kIuyO-0003mv-Ai
+ for grub-devel@gnu.org; Thu, 17 Sep 2020 10:33:20 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58469)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kIuvq-0004zA-8Z
- for grub-devel@gnu.org; Thu, 17 Sep 2020 10:30:44 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:47080 "EHLO
+ id 1kIuyM-0005HM-Oc
+ for grub-devel@gnu.org; Thu, 17 Sep 2020 10:33:19 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:47092 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S931400AbgIQOaj (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 17 Sep 2020 16:30:39 +0200
+ id S1895490AbgIQOdP (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 17 Sep 2020 16:33:15 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 17 Sep 2020 16:30:37 +0200
+Date: Thu, 17 Sep 2020 16:33:13 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] cryptodisk: Use cipher name instead of object in error
- message.
-Message-ID: <20200917143037.zbb3hp7ish4y65g5@tomti.i.net-space.pl>
+Subject: Re: [PATCH] lexer: char const * should be const char *.
+Message-ID: <20200917143313.xa4vynjn6dcjoq72@tomti.i.net-space.pl>
 References: <20200731143323.1650165-1-development@efficientek.com>
- <20200731143323.1650165-2-development@efficientek.com>
+ <20200731143323.1650165-3-development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200731143323.1650165-2-development@efficientek.com>
+In-Reply-To: <20200731143323.1650165-3-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,9 +51,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Sep 2020 14:30:45 -0000
+X-List-Received-Date: Thu, 17 Sep 2020 14:33:20 -0000
 
-On Fri, Jul 31, 2020 at 09:33:19AM -0500, Glenn Washburn wrote:
+On Fri, Jul 31, 2020 at 09:33:20AM -0500, Glenn Washburn wrote:
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
