@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kIByK-0004bL-HK
-	for mharc-grub-devel@gnu.org; Tue, 15 Sep 2020 10:30:16 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57750)
+	id 1kIuAR-0007Bb-QO
+	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2020 09:41:44 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58988)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kIByJ-0004a9-3N
- for grub-devel@gnu.org; Tue, 15 Sep 2020 10:30:15 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:51114)
+ id 1kIuAP-0007Af-B3
+ for grub-devel@gnu.org; Thu, 17 Sep 2020 09:41:41 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58334)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kIByD-000234-Np
- for grub-devel@gnu.org; Tue, 15 Sep 2020 10:30:14 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:36402 "EHLO
+ id 1kIuAM-0006Qz-Fw
+ for grub-devel@gnu.org; Thu, 17 Sep 2020 09:41:41 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:46934 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1966283AbgIOOaD (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 15 Sep 2020 16:30:03 +0200
+ id S1950821AbgIQNlc (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 17 Sep 2020 15:41:32 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 15 Sep 2020 16:30:00 +0200
+Date: Thu, 17 Sep 2020 15:41:30 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
+To: Petr Vorel <pvorel@suse.cz>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 2/4] luks2: strip dashes off of the UUID
-Message-ID: <20200915143000.7zqktjp3iussjr2z@tomti.i.net-space.pl>
-References: <cover.1590840835.git.ps@pks.im>
- <f61cd836d4264e6f4ecb23472ce3e36a4c798dbc.1590840835.git.ps@pks.im>
+Subject: Re: [PATCH 1/4] travis: Run bootstrap to fix build
+Message-ID: <20200917134130.4rjs522tho57c7ic@tomti.i.net-space.pl>
+References: <20200909200221.410705-1-pvorel@suse.cz>
+ <20200909200221.410705-2-pvorel@suse.cz>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <f61cd836d4264e6f4ecb23472ce3e36a4c798dbc.1590840835.git.ps@pks.im>
+In-Reply-To: <20200909200221.410705-2-pvorel@suse.cz>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/15 10:30:05
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/17 09:41:33
 X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
 X-Spam_score_int: -18
 X-Spam_score: -1.9
@@ -51,18 +51,17 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 15 Sep 2020 14:30:15 -0000
+X-List-Received-Date: Thu, 17 Sep 2020 13:41:41 -0000
 
-On Sat, May 30, 2020 at 02:25:11PM +0200, Patrick Steinhardt wrote:
-> The UUID header for LUKS2 uses a format with dashes, same as for
-> LUKS(1). But while we strip these dashes for the latter, we don't for
-> the former. This isn't wrong per se, but it's definitely inconsistent
-> for users as they need to use the dashed format for LUKS2 and the
-> non-dashed format for LUKS when e.g. calling `cryptomount -u $UUID`.
+On Wed, Sep 09, 2020 at 10:02:18PM +0200, Petr Vorel wrote:
+> autogen.sh isn't enough:
+> $ ./autogen.sh
+> Gnulib not yet bootstrapped; run ./bootstrap instead.
+> The command "./autogen.sh" exited with 1.
 >
-> Fix this inconsistency by stripping dashes off of the LUKS2 UUID.
+> Using bootstrap requires to install autopoint package.
 >
-> Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> Signed-off-by: Petr Vorel <pvorel@suse.cz>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
