@@ -1,35 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kIv5P-0004k1-Lj
-	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2020 10:40:39 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48630)
+	id 1kIv7t-000769-8g
+	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2020 10:43:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49248)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kIv5N-0004j3-2y
- for grub-devel@gnu.org; Thu, 17 Sep 2020 10:40:33 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58497)
+ id 1kIv7n-00073w-Hh
+ for grub-devel@gnu.org; Thu, 17 Sep 2020 10:43:03 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58508)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kIv5K-0006HM-SU
- for grub-devel@gnu.org; Thu, 17 Sep 2020 10:40:32 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:47114 "EHLO
+ id 1kIv7l-0006k0-Q2
+ for grub-devel@gnu.org; Thu, 17 Sep 2020 10:43:03 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:47124 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1895490AbgIQOk1 (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 17 Sep 2020 16:40:27 +0200
+ id S1937556AbgIQOm7 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 17 Sep 2020 16:42:59 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 17 Sep 2020 16:40:25 +0200
+Date: Thu, 17 Sep 2020 16:42:57 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] script: Do not allow a delimiter between function name
- and block start.
-Message-ID: <20200917144025.ihqpsi73zz6swb45@tomti.i.net-space.pl>
+Subject: Re: [PATCH] crypto: Remove GPG_ERROR_CFLAGS from gpg_err_code_t enum.
+Message-ID: <20200917144257.4ieitgettdtspmnb@tomti.i.net-space.pl>
 References: <20200731143323.1650165-1-development@efficientek.com>
- <20200731143323.1650165-5-development@efficientek.com>
+ <20200731143323.1650165-6-development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200731143323.1650165-5-development@efficientek.com>
+In-Reply-To: <20200731143323.1650165-6-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,19 +51,10 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Sep 2020 14:40:33 -0000
+X-List-Received-Date: Thu, 17 Sep 2020 14:43:04 -0000
 
-On Fri, Jul 31, 2020 at 09:33:22AM -0500, Glenn Washburn wrote:
-> Currently the following is valid syntax, but should be a syntax error:
->
-> grub> function f; { echo HERE; }
-> grub> f
-> HERE
->
-> This fix is not backward compatible, but current syntax is not documented
-> either and has no functional value. So any scripts with this unintended
-> syntax are technically syntactically incorrect and should not be relying
-> on this behavior.
+On Fri, Jul 31, 2020 at 09:33:23AM -0500, Glenn Washburn wrote:
+> This was probably added by accident when originally creating the file.
 >
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 
