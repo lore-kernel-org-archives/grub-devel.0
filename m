@@ -1,34 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kIv7t-000769-8g
-	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2020 10:43:09 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49248)
+	id 1kIvNL-0008Hf-27
+	for mharc-grub-devel@gnu.org; Thu, 17 Sep 2020 10:59:07 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53672)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kIv7n-00073w-Hh
- for grub-devel@gnu.org; Thu, 17 Sep 2020 10:43:03 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58508)
+ id 1kIvNJ-0008Db-HK
+ for grub-devel@gnu.org; Thu, 17 Sep 2020 10:59:05 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58543)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kIv7l-0006k0-Q2
- for grub-devel@gnu.org; Thu, 17 Sep 2020 10:43:03 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:47124 "EHLO
+ id 1kIvNH-0000Rb-Is
+ for grub-devel@gnu.org; Thu, 17 Sep 2020 10:59:05 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:47156 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1937556AbgIQOm7 (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 17 Sep 2020 16:42:59 +0200
+ id S1949617AbgIQO7A (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 17 Sep 2020 16:59:00 +0200
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 17 Sep 2020 16:42:57 +0200
+Date: Thu, 17 Sep 2020 16:58:57 +0200
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
+To: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] crypto: Remove GPG_ERROR_CFLAGS from gpg_err_code_t enum.
-Message-ID: <20200917144257.4ieitgettdtspmnb@tomti.i.net-space.pl>
-References: <20200731143323.1650165-1-development@efficientek.com>
- <20200731143323.1650165-6-development@efficientek.com>
+Subject: Re: [PATCH] shim_lock: Enable module for all EFI platforms
+Message-ID: <20200917145857.u5zo5h74qyraimvn@tomti.i.net-space.pl>
+References: <20200729071109.48906-1-tianjia.zhang@linux.alibaba.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200731143323.1650165-6-development@efficientek.com>
+In-Reply-To: <20200729071109.48906-1-tianjia.zhang@linux.alibaba.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,14 +50,30 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 17 Sep 2020 14:43:04 -0000
+X-List-Received-Date: Thu, 17 Sep 2020 14:59:05 -0000
 
-On Fri, Jul 31, 2020 at 09:33:23AM -0500, Glenn Washburn wrote:
-> This was probably added by accident when originally creating the file.
+On Wed, Jul 29, 2020 at 03:11:09PM +0800, Tianjia Zhang wrote:
+> Like tpm, the module is only enabled for x86_64, but there's nothing
+> specific to x86_64 in the implementation and can be enabled for all
+> EFI platforms.
 >
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
+> ---
+>  grub-core/Makefile.core.def | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+> index 166b444c7..b5f47fc41 100644
+> --- a/grub-core/Makefile.core.def
+> +++ b/grub-core/Makefile.core.def
+> @@ -950,7 +950,7 @@ module = {
+>  module = {
+>    name = shim_lock;
+>    common = commands/efi/shim_lock.c;
+> -  enable = x86_64_efi;
+> +  enable = efi;
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Did you test this with x86 32-bit EFI builds and e.g. ARM64 EFI builds?
 
 Daniel
 
