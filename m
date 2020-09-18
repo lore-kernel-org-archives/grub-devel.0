@@ -1,38 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kJA9k-00009A-Oa
-	for mharc-grub-devel@gnu.org; Fri, 18 Sep 2020 02:46:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54058)
+	id 1kJATY-0007Zj-CH
+	for mharc-grub-devel@gnu.org; Fri, 18 Sep 2020 03:06:34 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59014)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1kJA9a-00007B-SZ
- for grub-devel@gnu.org; Fri, 18 Sep 2020 02:45:58 -0400
-Received: from mx3.molgen.mpg.de ([141.14.17.11]:32923 helo=mx1.molgen.mpg.de)
+ id 1kJATV-0007Yq-S3
+ for grub-devel@gnu.org; Fri, 18 Sep 2020 03:06:29 -0400
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:42093 helo=mx1.molgen.mpg.de)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
- id 1kJA9X-0006w4-7d
- for grub-devel@gnu.org; Fri, 18 Sep 2020 02:45:52 -0400
+ id 1kJATT-0001DI-Dy
+ for grub-devel@gnu.org; Fri, 18 Sep 2020 03:06:29 -0400
 Received: from [192.168.0.2] (ip5f5af6ba.dynamic.kabel-deutschland.de
  [95.90.246.186])
  (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
  (No client certificate requested) (Authenticated sender: pmenzel)
- by mx.molgen.mpg.de (Postfix) with ESMTPSA id 6316920225BF6;
- Fri, 18 Sep 2020 08:45:38 +0200 (CEST)
-Subject: Re: [PATCH] shim_lock: Enable module for all EFI platforms
-To: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
-References: <20200729071109.48906-1-tianjia.zhang@linux.alibaba.com>
- <20200917145857.u5zo5h74qyraimvn@tomti.i.net-space.pl>
- <feaa72ad-f2cd-61df-ee46-1dd3fc3c6a8f@linux.alibaba.com>
-Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id 60A8D20225BF6;
+ Fri, 18 Sep 2020 09:06:22 +0200 (CEST)
+Subject: Re: [PATCH] tests: F2FS test should use MOUNTDEVICE like other tests.
+To: Glenn Washburn <development@efficientek.com>
+References: <8e758731-64db-ebe7-eb2b-94376ddf11a8@molgen.mpg.de>
+ <20200828233025.2269002-1-development@efficientek.com>
+Cc: grub-devel@gnu.org
 From: Paul Menzel <pmenzel@molgen.mpg.de>
-Message-ID: <7d90bbae-688d-672e-e1af-04d3604cd987@molgen.mpg.de>
-Date: Fri, 18 Sep 2020 08:45:37 +0200
+Message-ID: <de91e905-51a0-822a-8d2c-3f15bbc4577d@molgen.mpg.de>
+Date: Fri, 18 Sep 2020 09:06:21 +0200
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
  Thunderbird/68.12.0
 MIME-Version: 1.0
-In-Reply-To: <feaa72ad-f2cd-61df-ee46-1dd3fc3c6a8f@linux.alibaba.com>
+In-Reply-To: <20200828233025.2269002-1-development@efficientek.com>
 Content-Type: text/plain; charset=utf-8; format=flowed
 Content-Language: en-US
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
  helo=mx1.molgen.mpg.de
 X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/18 02:45:39
@@ -55,48 +54,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 18 Sep 2020 06:46:00 -0000
+X-List-Received-Date: Fri, 18 Sep 2020 07:06:30 -0000
 
-Dear Tianjia,
-
-
-Thank you for your patch and your reply.
+Dear Glenn,
 
 
-Am 18.09.20 um 07:08 schrieb Tianjia Zhang:
+Am 29.08.20 um 01:30 schrieb Glenn Washburn:
+> LODEVICES is not an array variable and should not be accessed as such. This
+> allows the f2fs test to pass as it was failing because a device name had a
+> space prepended to the path.
+> 
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>   tests/util/grub-fs-tester.in | 2 +-
+>   1 file changed, 1 insertion(+), 1 deletion(-)
+> 
+> diff --git a/tests/util/grub-fs-tester.in b/tests/util/grub-fs-tester.in
+> index bc14a05ca..bfc425e1f 100644
+> --- a/tests/util/grub-fs-tester.in
+> +++ b/tests/util/grub-fs-tester.in
+> @@ -796,7 +796,7 @@ for LOGSECSIZE in $(range "$MINLOGSECSIZE" "$MAXLOGSECSIZE" 1); do
+>   		    MOUNTFS=ext2
+>   		    "mkfs.ext2" -L "$FSLABEL" -q "${MOUNTDEVICE}"  ;;
+>   		xf2fs)
+> -		    "mkfs.f2fs" -l "$FSLABEL" -q "${LODEVICES[0]}" ;;
+> +		    "mkfs.f2fs" -l "$FSLABEL" -q "${MOUNTDEVICE}" ;;
+>   		xnilfs2)
+>   		    "mkfs.nilfs2" -L "$FSLABEL" -b $BLKSIZE  -q "${MOUNTDEVICE}" ;;
+>   		xext2_old)
 
-> On 9/17/20 10:58 PM, Daniel Kiper wrote:
->> On Wed, Jul 29, 2020 at 03:11:09PM +0800, Tianjia Zhang wrote:
->>> Like tpm, the module is only enabled for x86_64, but there's nothing
->>> specific to x86_64 in the implementation and can be enabled for all
->>> EFI platforms.
->>>
->>> Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
->>> ---
->>>   grub-core/Makefile.core.def | 2 +-
->>>   1 file changed, 1 insertion(+), 1 deletion(-)
->>>
->>> diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
->>> index 166b444c7..b5f47fc41 100644
->>> --- a/grub-core/Makefile.core.def
->>> +++ b/grub-core/Makefile.core.def
->>> @@ -950,7 +950,7 @@ module = {
->>>   module = {
->>>     name = shim_lock;
->>>     common = commands/efi/shim_lock.c;
->>> -  enable = x86_64_efi;
->>> +  enable = efi;
->>
->> Did you test this with x86 32-bit EFI builds and e.g. ARM64 EFI builds?
-
-> It is tested on x86_64-efi and arm64-efi platforms. I don’t have an 
-> environment for x86 32-bit EFI, and I haven’t tested on this platform.
-
-Please always mention that in the commit message. Please also be 
-specific about the device you used (mainboard name, firmware 
-name/version and TPM used) and the command you run for the test.
-
-It’d be great if you could test 32-bit EFI with QEMU.
+Tested-by: Paul Menzel <pmenzel@molgen.mpg.de>
 
 
 Kind regards,
