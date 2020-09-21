@@ -1,90 +1,95 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kKJzF-0001dB-P6
-	for mharc-grub-devel@gnu.org; Mon, 21 Sep 2020 07:28:01 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42048)
+	id 1kKMTP-0004TM-M6
+	for mharc-grub-devel@gnu.org; Mon, 21 Sep 2020 10:07:19 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58814)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1kKJzD-0001cu-Jx
- for grub-devel@gnu.org; Mon, 21 Sep 2020 07:27:59 -0400
-Received: from userp2130.oracle.com ([156.151.31.86]:51180)
+ (Exim 4.90_1) (envelope-from <wasim.khan@nxp.com>)
+ id 1kKHZf-0002ac-2V; Mon, 21 Sep 2020 04:53:27 -0400
+Received: from mail-db8eur05on2051.outbound.protection.outlook.com
+ ([40.107.20.51]:20252 helo=EUR05-DB8-obe.outbound.protection.outlook.com)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
- id 1kKJzB-0000UU-S2
- for grub-devel@gnu.org; Mon, 21 Sep 2020 07:27:59 -0400
-Received: from pps.filterd (userp2130.oracle.com [127.0.0.1])
- by userp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 08LBO0Bd145770;
- Mon, 21 Sep 2020 11:27:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
- h=date : from : to : cc
- : subject : message-id : references : mime-version : content-type :
- in-reply-to; s=corp-2020-01-29;
- bh=soGwKtbX3JDsE0By1q6HkoJo40MiZx8IXLgCP+MLmRI=;
- b=JDBNGts/Zq+jggnKtnValw+8oS7kwwwd71E+DHLt9fwXPBGRK1augHyAIdNP22UQkSXi
- f73wSQlLZguc6tWGBR3lOwW3njaVuojOeKdhlogAz3lZvOW9fqzJexpMCnoIPLhDp64B
- Ljx1FqWNw3IudkuKGd1Clg+2WqzV9AxRlzvTQ2WP34qARde4mTb5UP8iTtq6a610WpA5
- rplq6JKwrX39MKaucByb0bJJHiqJCH4QoEIaP7lpxxNGM1OiMG9cibiaLf75T4c+APcm
- 2zBv+9O9LINOV6uNJgvPShS3KC3AzS5pSf7QHWnU4lKhdOXkO3y5Eehip3eWwtZfnegb UQ== 
-Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
- by userp2130.oracle.com with ESMTP id 33n9dqw3c8-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
- Mon, 21 Sep 2020 11:27:53 +0000
-Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
- by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 08LBKHVY025769;
- Mon, 21 Sep 2020 11:25:52 GMT
-Received: from userv0121.oracle.com (userv0121.oracle.com [156.151.31.72])
- by aserp3030.oracle.com with ESMTP id 33nujkj2cw-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Mon, 21 Sep 2020 11:25:52 +0000
-Received: from abhmp0020.oracle.com (abhmp0020.oracle.com [141.146.116.26])
- by userv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 08LBPpdd007429;
- Mon, 21 Sep 2020 11:25:51 GMT
-Received: from tomti.i.net-space.pl (/10.175.223.167)
- by default (Oracle Beehive Gateway v4.0)
- with ESMTP ; Mon, 21 Sep 2020 04:25:50 -0700
-Date: Mon, 21 Sep 2020 13:25:46 +0200
-From: Daniel Kiper <daniel.kiper@oracle.com>
-To: Glenn Washburn <development@efficientek.com>
-Cc: Patrick Steinhardt <ps@pks.im>, grub-devel@gnu.org,
- Denis GNUtoo Carikli <GNUtoo@cyberdimension.org>
-Subject: Re: [PATCH v3 6/9] cryptodisk: Unregister cryptomount command when
- removing module
-Message-ID: <20200921112546.44jlhc36sumywqum@tomti.i.net-space.pl>
-References: <cover.1598179677.git.ps@pks.im> <cover.1599492346.git.ps@pks.im>
- <7ef38470b44756db74928b0ade215b566503ef0f.1599492346.git.ps@pks.im>
- <20200908132803.47zheuofojcvpc6u@tomti.i.net-space.pl>
- <8cd30ba6-53d2-43f9-afff-90caa0f1c690@efficientek.com>
+ (Exim 4.90_1) (envelope-from <wasim.khan@nxp.com>)
+ id 1kKHZc-0005EL-VR; Mon, 21 Sep 2020 04:53:26 -0400
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
+ b=N87T0hn6UPnPACb7cUA5j6wRbBGrrIFZDz3CdC52orqXCFwdFK8XXT5b0kvPjYfjzJLvJOq3B61JoMF25lrDPZ3cSN7u7vYwuZkggAA0GwFYdtFD4+V0ZFFNDKfuJj5rKOk3JfBoWxfunUFLA0NdEu2ae41KQW17hvtLsHydP2bWZy+qDLvSs4byTbD/rhPj23LGMws1MG6EluLd2olRqdeiKg5foFT8c5ziLuHzVrNO7BdM+dlL0zPkLymGchgc0SskGmC3z/xOoiadnyzqB6s1o4HDvhzVRJnQbfxuTFVTkfDzJ8KfW9KvwGFedBvjEi3hFTFpvmjRwVMgAx5yzw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
+ s=arcselector9901;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Chaa3au/DuGE3KbWot6FrZp6Uw0X4zYzH8gKc47ypvs=;
+ b=hsv36V/f+9gG/YhC5VAYMiQe5CHDwMQZZTkVX95ZTJOrF+tzOD9557+oe/hXerQ9fVcYdN+oujJ9Hkfftk7BYCH596nfwcCgo0yeT66DC6PnchSobejPhGOwO5JE1o7PE9HAQrYr1AFXeq1FgQUdE59+LcmRHzan16Er//cL0FTNEMfjDnddzFSuuXyS518eZ4r0xHcezIFj3XiAEowwbYqt47z3SarHTByBhzKm1PT4Nkyu0ee7lGfjTX57fw46SP1m1z5Wn7GqksgtXuNA9HgeAxmchngzcTqrjMrxZ8xe3Hf3przsndxzK99iV9NMFvMJQ49zCzsJCimrHhmGJA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector2; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Chaa3au/DuGE3KbWot6FrZp6Uw0X4zYzH8gKc47ypvs=;
+ b=Gb+SVS0x9PYiCS7EkfQ/A+ETY0A/RGi/HNbU+KQeHD2ulUnhBQycBIdl0gCSroEWOdBoTu34IWP5HJ1kdFKSnMr0DxP86G2jJLxmGWZLaVl8c+982Xtk3ACqWsczZL27xwg59rkATylBmylzauev/R+LuqKJnsil4JqZ0rNcS/I=
+Received: from VE1PR04MB6702.eurprd04.prod.outlook.com (2603:10a6:803:123::13)
+ by VI1PR04MB5294.eurprd04.prod.outlook.com (2603:10a6:803:5a::22)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3391.19; Mon, 21 Sep
+ 2020 08:53:20 +0000
+Received: from VE1PR04MB6702.eurprd04.prod.outlook.com
+ ([fe80::1dce:f6ac:a750:5ed0]) by VE1PR04MB6702.eurprd04.prod.outlook.com
+ ([fe80::1dce:f6ac:a750:5ed0%6]) with mapi id 15.20.3391.017; Mon, 21 Sep 2020
+ 08:53:19 +0000
+From: Wasim Khan <wasim.khan@nxp.com>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>, "bug-grub@gnu.org"
+ <bug-grub@gnu.org>, "help-grub@gnu.org" <help-grub@gnu.org>,
+ "commit-grub@gnu.org" <commit-grub@gnu.org>
+Subject: grub-mkstandalone Error
+Thread-Topic: grub-mkstandalone Error
+Thread-Index: AdaP9CzISvV9o4jXQ2yT7oRkUkFYnw==
+Date: Mon, 21 Sep 2020 08:53:19 +0000
+Message-ID: <VE1PR04MB67027E976A4DC0DF84F0E337903A0@VE1PR04MB6702.eurprd04.prod.outlook.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: gnu.org; dkim=none (message not signed)
+ header.d=none;gnu.org; dmarc=none action=none header.from=nxp.com;
+x-originating-ip: [157.37.155.72]
+x-ms-publictraffictype: Email
+x-ms-office365-filtering-ht: Tenant
+x-ms-office365-filtering-correlation-id: 9ff00cc6-693a-4b09-513a-08d85e0bc9fd
+x-ms-traffictypediagnostic: VI1PR04MB5294:
+x-microsoft-antispam-prvs: <VI1PR04MB52944FA1A39F497EC63EFC42903A0@VI1PR04MB5294.eurprd04.prod.outlook.com>
+x-ms-oob-tlc-oobclassifiers: OLM:7219;
+x-ms-exchange-senderadcheck: 1
+x-microsoft-antispam: BCL:0;
+x-microsoft-antispam-message-info: BQasJ8YCaoNHFGOlTsGzac26cOQ6u0TyijdRIfZdIpInhPh6js08l5jxnuG6y+ADGNHU+0cXDdHVlnBmk7HfZWdYEjq+xcpnx2Avk89O6tTqDyE8UKfOTnxSG+MwVGQyYpjYsz/sQzydTY0mg6rQUt8vI3ACxCZU5a6NFwqzzUcYEQxuHNjtBGQwJmjHk0rLQd9Dj65e8un/Vjh87/HphFOvOta/bX8Qh+f5L/TJ/GaNLE5qZzH8xRJBbQIbeM3x6xb4owymeZYG+j8dZfVufKTEoVfqrMeMzg2J3madZk5DK+UHCfym1SFS16sKe4saba2EdxQmCtJ4JSsXFdoO2A==
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:VE1PR04MB6702.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(4636009)(136003)(396003)(39860400002)(376002)(346002)(366004)(33656002)(478600001)(6506007)(7696005)(8936002)(55016002)(9686003)(2906002)(450100002)(8676002)(26005)(3480700007)(64756008)(66556008)(66446008)(52536014)(76116006)(186003)(5660300002)(66476007)(71200400001)(66946007)(110136005)(316002)(44832011)(4744005)(86362001);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata: ayXpTZcHfKR2ZlHMrWUNoq9fU9jSfbgAetnZ4oqPZo8xsI0OVQv6dCi56KiPgmbVwiNrgtV8MgQUPuQWUwY0qYBjYirJIJIjjaxWEFN6dD8OoRN5k1Hq9bYS7qDQeAzVZyDdySpsc8vkSrePk7Y4HT0DiH/Kcike0YLOv2Uq8btUraysyP3XQyTCh+ZFyuJXxW7q3q2NbLqxHFNwBk9e8FAeNRIU9oK5CWonMxHpf25zGIUdyRO6NIi+cZTfI72+4Fbip+1u1YS7saMlkAA/GAXDT5/gnQgLZqLM4k8gZ16C6j+v0xXTllk2YjtZEug6HWZ1dQUyRDaLzbT3fRXS6s6+TMJh36GPrLFZ1SC6bnIWNwPNZI4NCgrZoId4mm/epWUDmXSQscm+7qf6slVRy6lD1GtxzUaXHiX+xCX0/BFWp1J5jq0XtouHNMhQ1QePOWZjTAM9UQ/F4zVMEmb2cR9Q1QreBO+mfpG9urb6URWmzAtQDFR7ivM8l8l2ZcTMq/ZnF1mhQZbbZ3LZpKhgmd0IuEWjL870A9bmjJVistgFJPyASc5sD0O/vIJlqLwqpveotJbuzmA676LbF/WuX2lcJq8ux2P+cPO35pS27bcnuWS0Zqxj6zhltGTVzXUhaUe5CFZkq99YrlRazJ7bDA==
+x-ms-exchange-transport-forked: True
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <8cd30ba6-53d2-43f9-afff-90caa0f1c690@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9750
- signatures=668679
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
- malwarescore=0
- mlxlogscore=999 phishscore=0 adultscore=0 spamscore=0 suspectscore=0
- mlxscore=0 classifier=spam adjust=0 reason=mlx scancount=1
- engine=8.12.0-2006250000 definitions=main-2009210084
-X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9750
- signatures=668679
-X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
- mlxlogscore=999
- phishscore=0 priorityscore=1501 malwarescore=0 mlxscore=0 impostorscore=0
- clxscore=1015 lowpriorityscore=0 suspectscore=0 spamscore=0 adultscore=0
- classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
- definitions=main-2009210085
-Received-SPF: pass client-ip=156.151.31.86;
- envelope-from=daniel.kiper@oracle.com; helo=userp2130.oracle.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/21 07:23:16
-X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
-X-Spam_score_int: -58
-X-Spam_score: -5.9
-X-Spam_bar: -----
-X-Spam_report: (-5.9 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.455,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
- SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB6702.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9ff00cc6-693a-4b09-513a-08d85e0bc9fd
+X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Sep 2020 08:53:19.7959 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: YtRv9/KY80WL/QXIQergVNf+KMa5oBHV6oofHoValrruxjo/XyHCG5nQR8GyvYpuNkzBNjdonTG1sHwTsI+Zng==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB5294
+Received-SPF: pass client-ip=40.107.20.51; envelope-from=wasim.khan@nxp.com;
+ helo=EUR05-DB8-obe.outbound.protection.outlook.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/21 04:53:21
+X-ACL-Warn: Detected OS   = Windows NT kernel [generic] [fuzzy]
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Mon, 21 Sep 2020 10:07:18 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -96,39 +101,23 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 21 Sep 2020 11:27:59 -0000
+X-List-Received-Date: Mon, 21 Sep 2020 08:53:27 -0000
 
-On Mon, Sep 21, 2020 at 06:45:57AM +0000, Glenn Washburn wrote:
-> Sep 8, 2020 7:28:13 AM Daniel Kiper <daniel.kiper@oracle.com>:
-> > On Mon, Sep 07, 2020 at 05:27:55PM +0200, Patrick Steinhardt wrote:
-> >> From: Glenn Washburn <development@efficientek.com>
-> >>
-> >> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> >> Reviewed-by: Patrick Steinhardt <ps@pks.im>
-> >> ---
-> >> grub-core/disk/cryptodisk.c | 1 +
-> >> 1 file changed, 1 insertion(+)
-> >>
-> >> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> >> index 1897acc4b..b2c6e9a7d 100644
-> >> --- a/grub-core/disk/cryptodisk.c
-> >> +++ b/grub-core/disk/cryptodisk.c
-> >> @@ -1311,5 +1311,6 @@ GRUB_MOD_FINI (cryptodisk)
-> >> {
-> >> grub_disk_dev_unregister (&grub_cryptodisk_dev);
-> >> cryptodisk_cleanup ();
-> >
-> > I am OK with this patch but I realized that cryptodisk_cleanup() body is
-> > commented out, So, could you add another patch which drops
-> > cryptodisk_cleanup() entirely from the GRUB code? Or make it work as it
-> > supposed to work. Maybe the latter is better...
-> >
-> > Daniel
-> >
->
-> I can look in to this when I get to the other changes.
+Hi,
 
-OK...
+I am facing below error while generating standalone image if I use Linaro G=
+CC 7.4-2019.02 toolchain.
 
-Daniel
+$ grub-mkstandalone --directory=3D./grub-core -O arm64-efi -o grub.efi --mo=
+dules "tftp net efinet gzio linux efifwsetup part_gpt part_msdos font gfxte=
+rm all_video" /boot/grub/grub.cfg=3D./grub.cfg
+grub-mkstandalone: error: relocation 0x113 is not implemented yet.
+
+Above command works fine if I use linaro-5.4.1 toolchain.
+Can somebody please help to know why the issues is coming with newer toolch=
+ain (like GCC 7.4-2019.02) and any fix for that ?
+
+
+Regards,
+Wasim
 
