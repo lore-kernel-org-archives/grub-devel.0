@@ -1,32 +1,31 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kKeO2-0001uu-Tz
-	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2020 05:15:00 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34958)
+	id 1kKeTP-0007Hi-3r
+	for mharc-grub-devel@gnu.org; Tue, 22 Sep 2020 05:20:31 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36446)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kKeNz-0001u1-3m
- for grub-devel@gnu.org; Tue, 22 Sep 2020 05:14:55 -0400
-Received: from mx2.suse.de ([195.135.220.15]:58840)
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kKeTF-0007Bc-5U
+ for grub-devel@gnu.org; Tue, 22 Sep 2020 05:20:28 -0400
+Received: from mx2.suse.de ([195.135.220.15]:36790)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kKeNv-0004My-Bh
- for grub-devel@gnu.org; Tue, 22 Sep 2020 05:14:54 -0400
+ (Exim 4.90_1) (envelope-from <pvorel@suse.cz>) id 1kKeTA-0005CC-J1
+ for grub-devel@gnu.org; Tue, 22 Sep 2020 05:20:20 -0400
 X-Virus-Scanned: by amavisd-new at test-mx.suse.de
 Received: from relay2.suse.de (unknown [195.135.221.27])
- by mx2.suse.de (Postfix) with ESMTP id 903E6ACDF;
- Tue, 22 Sep 2020 09:15:26 +0000 (UTC)
-Date: Tue, 22 Sep 2020 11:14:48 +0200
+ by mx2.suse.de (Postfix) with ESMTP id C8D5FAC4F;
+ Tue, 22 Sep 2020 09:20:50 +0000 (UTC)
+Date: Tue, 22 Sep 2020 11:20:12 +0200
 From: Petr Vorel <pvorel@suse.cz>
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 3/4] travis: Remove mips builds
-Message-ID: <20200922091448.GA45420@x230>
+Subject: Re: [PATCH 4/4] travis: Remove riscv32 build
+Message-ID: <20200922092012.GA47995@x230>
 Reply-To: Petr Vorel <pvorel@suse.cz>
 References: <20200909200221.410705-1-pvorel@suse.cz>
- <20200909200221.410705-4-pvorel@suse.cz>
- <20200917135032.nwkgzcnkechb5eja@tomti.i.net-space.pl>
+ <20200909200221.410705-5-pvorel@suse.cz>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200917135032.nwkgzcnkechb5eja@tomti.i.net-space.pl>
+In-Reply-To: <20200909200221.410705-5-pvorel@suse.cz>
 Received-SPF: pass client-ip=195.135.220.15; envelope-from=pvorel@suse.cz;
  helo=mx2.suse.de
 X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/21 01:21:24
@@ -49,24 +48,21 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 22 Sep 2020 09:14:56 -0000
+X-List-Received-Date: Tue, 22 Sep 2020 09:20:30 -0000
 
-> On Wed, Sep 09, 2020 at 10:02:20PM +0200, Petr Vorel wrote:
-> > Remove mips builds fix configure error:
-> > configure: error: could not force big-endian)
+Hi Daniel,
 
-> Could you try to fix mips and risc5 builds instead of removing them?
-mips fails due using compiler [1] which lacks lacks big-endian support:
-"configure: error: could not force big-endian"
+> To fix travis error:
+> grub-mkimage: error: target 1036 not reachable from pc=ba.
 
-Maybe later versions (9.3.0, 10.1.0) will have the support.
-The other way (probably slower) would be to add foreign architecture and install
-the compiler with apt.
+https://travis-ci.org/github/pevik/grub/jobs/729143844
+$ for target in $GRUB_TARGETS; do grub-mkimage -c grub.cfg -p / -O $target -o grub-$target echo reboot normal; done
+grub-mkimage: error: target 1036 not reachable from pc=ba.
 
-And also IMHO job should stop on configure fail, not continue after that.
-I'll probably send a patch fixing this.
+I found error messages in util/grub-mkimagexx.c, but I have no idea what is
+missing in the test which causes grub-mkimage to fail. Any idea?
+I doubt it's a real bug.
 
-> Daniel
-
-[1] https://mirrors.kernel.org/pub/tools/crosstool/files/bin/x86_64/8.1.0/x86_64-gcc-8.1.0-nolibc-riscv32-linux.tar.gz
+Kind regards,
+Petr
 
