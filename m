@@ -1,68 +1,90 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kL6Qg-0004iY-GR
-	for mharc-grub-devel@gnu.org; Wed, 23 Sep 2020 11:11:34 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33230)
+	id 1kLVh3-0002Cu-Um
+	for mharc-grub-devel@gnu.org; Thu, 24 Sep 2020 14:10:09 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47094)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kL6Qd-0004fC-HD
- for grub-devel@gnu.org; Wed, 23 Sep 2020 11:11:31 -0400
-Received: from mail-pl1-x641.google.com ([2607:f8b0:4864:20::641]:37534)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kL6QZ-0002eP-AA
- for grub-devel@gnu.org; Wed, 23 Sep 2020 11:11:31 -0400
-Received: by mail-pl1-x641.google.com with SMTP id u4so1287188plr.4
- for <grub-devel@gnu.org>; Wed, 23 Sep 2020 08:11:23 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:in-reply-to:references:date:message-id
- :mime-version; bh=rNevsmDdCsJvsc48rTmFb1ul9sToPipw79J9/+Qllts=;
- b=OLMemlw9Ryq3wxWnvJu1LuNLyM95gDkTStFHgGXuSVRGE9sUeXknuRAPpYJu2XTzzt
- p7AkzzpJYB5Ym0xeBRNLxuAadVW47U+/vAce5AFtIrrDmCrqdpnj5BDU4rpjY1Bv/Jwx
- ddOhOxyUkDg3TlD1bVbG5wVxaJTVZCakiP2/Y=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=rNevsmDdCsJvsc48rTmFb1ul9sToPipw79J9/+Qllts=;
- b=IuehxJaOHOI1QW1e9+Afm3idtuYAgWsOggHnBdIgXBAYFEzLkI4sZWbMtI1VA786A0
- VhvAvE+1BBBQFHTLxIm+1Gs7hJ2VgQ/VB8F5tMBTwt5qDWQyeOg06G8uk2s9NsI1iPxm
- +NV0dwCl3fnp5MlGmjLJLQrZkPd0iyNVB++nQIBqs7Iq6AMgYLtFWz0DapByEcvwqBDV
- oVsTAQ6GFyQhs0VBtUEnrX02RYWykWXe1XE88aPjdhBClSu4opiRQGoemBsrWv3/P1/5
- wSU0Tzs0/T04Nnj6cKZQU1VjzvBzoGD6ZWIRxKFEAyrNuFgVCRtbyy7Vog/2hS7xzWCW
- jxnw==
-X-Gm-Message-State: AOAM5320XptrxVMnXjABkKEI/ovZ2GNviPyn0qByAe9hXlI65Bzpwi7d
- +s292s0LcGi9AMxDz15DqJwbLEDcwF+/Rg==
-X-Google-Smtp-Source: ABdhPJzM9K7aJqK7yP9hf/msF8DAHsGih+cO6zKC8G0w6Aow4soekmFWeMLUaCxoh39bNmIYYFX0Og==
-X-Received: by 2002:a17:902:a60f:b029:d1:cbfc:7cec with SMTP id
- u15-20020a170902a60fb02900d1cbfc7cecmr272604plq.31.1600873881522; 
- Wed, 23 Sep 2020 08:11:21 -0700 (PDT)
-Received: from localhost
- (2001-44b8-111e-5c00-b45d-1a4b-2a15-d1fa.static.ipv6.internode.on.net.
- [2001:44b8:111e:5c00:b45d:1a4b:2a15:d1fa])
- by smtp.gmail.com with ESMTPSA id 84sm89908pfw.14.2020.09.23.08.11.20
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Sep 2020 08:11:20 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org, pjones@redhat.com, xnox@ubuntu.com
-Cc: rashmica.g@gmail.com, alastair@d-silva.org
-Subject: Re: [PATCH 0/3] Add support for signing grub with an appended
- signature
-In-Reply-To: <20200821023720.13747-1-dja@axtens.net>
-References: <20200821023720.13747-1-dja@axtens.net>
-Date: Thu, 24 Sep 2020 01:11:17 +1000
-Message-ID: <87zh5go7e2.fsf@dja-thinkpad.axtens.net>
+ (Exim 4.90_1) (envelope-from <diegodo@linux.vnet.ibm.com>)
+ id 1kLUmY-0001j9-AK
+ for grub-devel@gnu.org; Thu, 24 Sep 2020 13:11:46 -0400
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:36294)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <diegodo@linux.vnet.ibm.com>)
+ id 1kLUmT-0005iK-Ud
+ for grub-devel@gnu.org; Thu, 24 Sep 2020 13:11:46 -0400
+Received: from pps.filterd (m0098393.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
+ 08OH6T8T053786
+ for <grub-devel@gnu.org>; Thu, 24 Sep 2020 13:11:38 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
+ h=mime-version :
+ content-type : content-transfer-encoding : date : from : to : subject :
+ message-id; s=pp1; bh=GeK3Ir+tPnIdey1OZ+6rveTMlW4RP2E30Oa7MZlsjMs=;
+ b=MluXYAo0mjQDZKVC1KQy5oCdat/D/+zKxkIWClLP9C9sYZJpmzHBTqsaUpWyxiRQsHoC
+ Yz570TMlasTERBspATpIvAiok0ZxBZgPFi0D+nVs9miqUrcwCnpvhJ412gmEfAfBvnaQ
+ BcmhioVmywJb/xfJ6chwFMvtQ9OOeTpMYNPvPKpA0kzSSgJU8PnmtzkphA28qVpcEFRm
+ fAnX/MvWcSDUMwC93H18G/hH1LVM5bEHLO1p8fdWyUdc1LjXSLT5xybCWhLi6iIks+xm
+ etxOA2T/TV+LM7gD/wOp7twQ/jLDtwyuh3m4aRnWSk8XtCVk3qdEWB2Rp8/aoeWa0jIY hw== 
+Received: from ppma02wdc.us.ibm.com (aa.5b.37a9.ip4.static.sl-reverse.com
+ [169.55.91.170])
+ by mx0a-001b2d01.pphosted.com with ESMTP id 33rwyvu770-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+ for <grub-devel@gnu.org>; Thu, 24 Sep 2020 13:11:38 -0400
+Received: from pps.filterd (ppma02wdc.us.ibm.com [127.0.0.1])
+ by ppma02wdc.us.ibm.com (8.16.0.42/8.16.0.42) with SMTP id 08OH2sMU002872
+ for <grub-devel@gnu.org>; Thu, 24 Sep 2020 17:11:37 GMT
+Received: from b01cxnp23033.gho.pok.ibm.com (b01cxnp23033.gho.pok.ibm.com
+ [9.57.198.28]) by ppma02wdc.us.ibm.com with ESMTP id 33n9m9j6a4-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+ for <grub-devel@gnu.org>; Thu, 24 Sep 2020 17:11:37 +0000
+Received: from b01ledav001.gho.pok.ibm.com (b01ledav001.gho.pok.ibm.com
+ [9.57.199.106])
+ by b01cxnp23033.gho.pok.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 08OHBa2G25493888
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK)
+ for <grub-devel@gnu.org>; Thu, 24 Sep 2020 17:11:36 GMT
+Received: from b01ledav001.gho.pok.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id B618428059
+ for <grub-devel@gnu.org>; Thu, 24 Sep 2020 17:11:36 +0000 (GMT)
+Received: from b01ledav001.gho.pok.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 6735928058
+ for <grub-devel@gnu.org>; Thu, 24 Sep 2020 17:11:36 +0000 (GMT)
+Received: from ltc.linux.ibm.com (unknown [9.16.170.189])
+ by b01ledav001.gho.pok.ibm.com (Postfix) with ESMTP
+ for <grub-devel@gnu.org>; Thu, 24 Sep 2020 17:11:36 +0000 (GMT)
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::641;
- envelope-from=dja@axtens.net; helo=mail-pl1-x641.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+Date: Thu, 24 Sep 2020 14:11:35 -0300
+From: diegodo <diegodo@linux.vnet.ibm.com>
+To: grub-devel@gnu.org
+Subject: [RFC] ieee1275: Avoiding many unnecessary open/close
+Message-ID: <d96a9f91e68155c2510d29c5efa944b5@linux.vnet.ibm.com>
+X-Sender: diegodo@linux.vnet.ibm.com
+User-Agent: Roundcube Webmail/1.0.1
+X-TM-AS-GCONF: 00
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.235, 18.0.687
+ definitions=2020-09-24_09:2020-09-24,
+ 2020-09-24 signatures=0
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 clxscore=1011
+ mlxlogscore=999 lowpriorityscore=0 suspectscore=3 spamscore=0 phishscore=0
+ malwarescore=0 impostorscore=0 adultscore=0 priorityscore=1501 mlxscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
+ definitions=main-2009240123
+Received-SPF: none client-ip=148.163.156.1;
+ envelope-from=diegodo@linux.vnet.ibm.com; helo=mx0a-001b2d01.pphosted.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/09/24 13:11:38
+X-ACL-Warn: Detected OS   = Linux 3.x [generic] [fuzzy]
+X-Spam_score_int: -26
+X-Spam_score: -2.7
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.7 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_LOW=-0.7,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Thu, 24 Sep 2020 14:10:08 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -74,159 +96,185 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 23 Sep 2020 15:11:32 -0000
+X-List-Received-Date: Thu, 24 Sep 2020 17:11:46 -0000
 
 Hi,
 
-> Part of a secure boot chain is allowing boot firmware to verify the
-> grub core.img. For UEFI platforms, this is done by signing the PE
-> binary with a tool like pesign or sb-sign. However, for platforms that
-> don't implement UEFI, an alternative scheme is required.
->
-> These patches provide some infrastructure and documentation for
-> signing grub's core.img with a Linux-kernel-module style appended
-> signature.
->
-> Because some platforms, such as powerpc-ieee1275, load grub from a raw
-> disk partition rather than a filesystem, we extend grub-install to add
-> an ELF note that allows us to specify the size and location of the
-> signature.
+we are facing some performance issues with ieee1275 platform (ppc64le 
+architecture to be more specific) and I would like to suggest a couple 
+of changes to try to avoid them.
 
-This is following up on the discussion out of Linux Plumbers [1].
-Hopefully I've got the main question-askers, apologies if I've missed
-anyone or sent emails to the wrong people. I'm also emailing grub-devel@
-in hopes of catching anyone else who is interested.
+Sometimes the system can take more than 10 minutes to boot (in fact, it 
+can takes more than 30 and 40 minutes in some cases). From my 
+investigations, I noticied the following points:
 
-One of the big requirements I heard was a desire to support key
-rotation, for example by being able to embed multiple signatures in a
-single signed grub.
+1. Some types of storage devices (NVMe, Fibre Channel, ...) can have a 
+long time for shutdown notification. Our investigation here showed us 
+this shutdown increase with the size of the storage. For example, 6.4TB 
+NVMe can takes something like 7 seconds just to issue a shutdown 
+notification.
 
-I checked, and this is possible with appended signatures as I have
-proposed them, because the size of the full signature block is known
-when grub-mkimage is called.
+2. The grub calls a lot for OPEN/READ/CLOSE for each device. I ran some 
+tests with just one disk (NVMe 6.4TB) and found that, even with one 
+disk, grub call the OPEN/CLOSE functions more than 60 times. Considering 
+the opening time of the device something like 1.5 seconds, we have 
+almost 9 minutes just opening and closing the disk.
 
-You do have to do a bit of magic with openssl and sign-file, but it's
-not particuarly bad. This demonstrates the openssl side and it's easy
-to integrate with grub-mkimage:
+I did some changes in the code and the time during the boot dropped 
+drastically - from 492s to only 15s.
 
-# sign data/hello-world with both signing1 and signing2, placing just the
-# PKCS#7 message in out/double-sig.p7s
-openssl cms -sign -binary -in data/hello-world \
-    -signer signing1.pem -inkey signing1.key \
-    -signer signing2.pem -inkey signing2.key \
-    -out out/double-sig.p7s -outform DER -noattr -md sha512
+The idea is to handle the _actual close_ while _opening_ the disk. So, 
+during the _grub_ofdisk_open_ function, we check if the requested disk 
+is the same as the already opened and close the previous one if we are 
+dealing with a different disk. Yet, I removed the OPEN/CLOSE calls 
+inside the _grub_ofdisk_get_block_size_ function and let it just 
+checking for the block size.
 
-# append it to data/hello-world using sign-file's -s option, creating
-# out/hello-world-sha512-2keys
-../tools/sign-file -s out/double-sig.p7s sha512 /dev/null data/hello-world out/hello-world-sha512-2keys
+What are your suggestions? Is there a better way to handle this? I 
+really appreciate your help here.
 
-# to verify, extract the cryptographic message with
-# extract-module-sig.pl from the kernel source
-
-./extract-module-sig.pl -s out/hello-world-sha512-2keys > out/hello-world-sha512-2keys.sig 2> /dev/null
-if ! cmp out/double-sig.p7s out/hello-world-sha512-2keys.sig ; then
-	echo "Input signature and data from extract-module-sig.pl -s do not agree!"
-	exit 1;
-fi
-
-# openssl's verify requires that _both_ signatures are made with
-# embedded certs which validate against a trusted CA
-openssl cms -verify -binary -in out/hello-world-sha512-2keys.sig -inform der \
-            -content hello-world -CAfile ca.pem -out /dev/null
-if [ $? -ne 0 ]; then
-	echo "OpenSSL failed to verify with both keys"
-	exit 1
-fi
-
-For our application, firmware will allow a grub binary to boot if any
-of the signatures in the PKCS#7 message match a key that is trusted by
-firmware. This should allow keys to be rotated with firmware releases
-without breaking backwards compatibility.
-
-I've updated https://github.com/daxtens/SLOF to demonstrate this: if
-any signature can be validated by a built-in key, it will pass
-verification.
+Thanks
 
 
+---
+  grub-core/disk/ieee1275/ofdisk.c | 63 +++++++++++++++++---------------
+  1 file changed, 34 insertions(+), 29 deletions(-)
 
-Another thing that was raised was the ability to make multiple
-signatures separated in time, where the second signer didn't have
-access to the private keys for the first signer. The example given was
-for someone to sign a distro binary with a second set of keys
-(e.g. specific keys for a data center) - then the binary would be
-bootable on machines with distro keys, and also on machines that have
-only the second set of keys.
+diff --git a/grub-core/disk/ieee1275/ofdisk.c 
+b/grub-core/disk/ieee1275/ofdisk.c
+index d887d4b..d0ee4ae 100644
+--- a/grub-core/disk/ieee1275/ofdisk.c
++++ b/grub-core/disk/ieee1275/ofdisk.c
+@@ -44,7 +44,7 @@ struct ofdisk_hash_ent
+  };
 
-This is not so easy. For grub, with the elf note, the data over which
-the signature is made contains the size of the signature. To add a
-signature would be to change the size of the signature stored in the
-signed data. That would either break the old signature, or we would need
-to make it not a true appended signature any more: rather than being a
-'dumb' signature over everything before the start of the appended
-signature data, it'd be more complex. We'd need to teach the signer and
-verifier how to deal with that, and then we've thrown away the
-advantages of appended signatures and reinvented many of the
-complexities of Authenticode.
+  static grub_err_t
+-grub_ofdisk_get_block_size (const char *device, grub_uint32_t 
+*block_size,
++grub_ofdisk_get_block_size (grub_uint32_t *block_size,
+  			    struct ofdisk_hash_ent *op);
 
-One thing we could potentially do without going down that route is to
-include a quantity of 'blank space' for signatures - we could for
-example always allocate a few kilobytes for signatures. The distro
-signatures would take up the first part of the buffer, leaving space
-for some for 'user' signatures.
+  #define OFDISK_HASH_SZ	8
+@@ -461,6 +461,7 @@ grub_ofdisk_open (const char *name, grub_disk_t 
+disk)
+    grub_ssize_t actual;
+    grub_uint32_t block_size = 0;
+    grub_err_t err;
++  struct ofdisk_hash_ent *op;
 
-We can get this to work with the appended-signature format "as is": we
-specify how big the PKCS#7 message is, and if the message happens to be
-smaller than the size we give, both openssl and mbedtls will just ignore
-any trailing data.
+    if (grub_strncmp (name, "ieee1275/", sizeof ("ieee1275/") - 1) != 0)
+        return grub_error (GRUB_ERR_UNKNOWN_DEVICE,
+@@ -471,6 +472,34 @@ grub_ofdisk_open (const char *name, grub_disk_t 
+disk)
 
-This does at least kinda-sorta work, but OpenSSL's 'cms -resign' command
-only works if we include signed attributes and at the moment our mbedtls
-implementation cannot handle that. I don't think the PKCS#7 standard
-mandates that behaviour, so maybe we can hack around it with the OpenSSL
-C API. Or maybe we can extend mbedtls to handle signed
-attributes. (eek!)
+    grub_dprintf ("disk", "Opening `%s'.\n", devpath);
 
-The concern I have is that this approach creates a big block of
-arbitrary unsigned data in the grub binary. An attacker under our threat
-model (root on the host) could put any data they like into that space. I
-worry that in combination with some other vulernability, this could be
-used to more easily pass useful data in to grub. However, maybe that's
-not that much of a win for the attacker: if they are root they also have
-complete control of grub.cfg and can instruct grub to do quite a bit as
-it is.
++  op = ofdisk_hash_find (devpath);
++  if (!op)
++    op = ofdisk_hash_add (devpath, NULL);
++  if (!op)
++    {
++      grub_free (devpath);
++      return grub_errno;
++    }
++
++  /* Check if the call to open is the same to the last disk already 
+opened */
++  if (last_devpath && !grub_strcmp(op->open_path,last_devpath))
++  {
++      goto finish;
++  }
++
++ /* If not, we need to close the previous disk and open the new one */
++  else {
++    if (last_ihandle){
++        grub_ieee1275_close (last_ihandle);
++    }
++    last_ihandle = 0;
++    last_devpath = NULL;
++
++    grub_ieee1275_open (op->open_path, &last_ihandle);
++    if (! last_ihandle)
++      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "can't open device");
++  }
++
+    if (grub_ieee1275_finddevice (devpath, &dev))
+      {
+        grub_free (devpath);
+@@ -491,25 +520,18 @@ grub_ofdisk_open (const char *name, grub_disk_t 
+disk)
+        return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "not a block 
+device");
+      }
 
-I'm also not sure that the use-case is quite as likely with Power
-systems vs x86 systems. But if I'm overthinking the security
-implications of a blank space in the binary, it seems like we could get
-it to work and I'd be happy to chase it up further.
++
++  finish:
+    /* XXX: There is no property to read the number of blocks.  There
+       should be a property `#blocks', but it is not there.  Perhaps it
+       is possible to use seek for this.  */
+    disk->total_sectors = GRUB_DISK_SIZE_UNKNOWN;
 
-Thoughts? (on or off-list is fine.)
+    {
+-    struct ofdisk_hash_ent *op;
+-    op = ofdisk_hash_find (devpath);
+-    if (!op)
+-      op = ofdisk_hash_add (devpath, NULL);
+-    if (!op)
+-      {
+-        grub_free (devpath);
+-        return grub_errno;
+-      }
+      disk->id = (unsigned long) op;
+      disk->data = op->open_path;
 
-Kind regards,
-Daniel
+-    err = grub_ofdisk_get_block_size (devpath, &block_size, op);
++    err = grub_ofdisk_get_block_size (&block_size, op);
+      if (err)
+        {
+          grub_free (devpath);
+@@ -532,13 +554,6 @@ grub_ofdisk_open (const char *name, grub_disk_t 
+disk)
+  static void
+  grub_ofdisk_close (grub_disk_t disk)
+  {
+-  if (disk->data == last_devpath)
+-    {
+-      if (last_ihandle)
+-	grub_ieee1275_close (last_ihandle);
+-      last_ihandle = 0;
+-      last_devpath = NULL;
+-    }
+    disk->data = 0;
+  }
 
-[1] https://linuxplumbersconf.org/event/7/contributions/738/
-    https://youtu.be/IJUNxHnopH4?t=537
+@@ -685,7 +700,7 @@ grub_ofdisk_init (void)
+  }
 
-> More details are in patch 1, including a link to an open-source firmware
-> capable of verifying a grub image signed this way.
->
-> Daniel Axtens (2):
->   docs/grub: Document signing grub under UEFI
->   docs/grub: Document signing grub with an appended signature
->
-> Rashmica Gupta (1):
->   Add suport for signing grub with an appended signature
->
->  docs/grub.texi              | 64 ++++++++++++++++++++++++++++++++++++-
->  include/grub/util/install.h |  8 +++--
->  include/grub/util/mkimage.h |  4 +--
->  util/grub-install-common.c  | 16 ++++++++--
->  util/grub-mkimage.c         | 11 +++++++
->  util/grub-mkimagexx.c       | 39 +++++++++++++++++++++-
->  util/mkimage.c              | 10 +++---
->  7 files changed, 138 insertions(+), 14 deletions(-)
->
-> -- 
-> 2.25.1
+  static grub_err_t
+-grub_ofdisk_get_block_size (const char *device, grub_uint32_t 
+*block_size,
++grub_ofdisk_get_block_size (grub_uint32_t *block_size,
+  			    struct ofdisk_hash_ent *op)
+  {
+    struct size_args_ieee1275
+@@ -698,16 +713,6 @@ grub_ofdisk_get_block_size (const char *device, 
+grub_uint32_t *block_size,
+        grub_ieee1275_cell_t size2;
+      } args_ieee1275;
+
+-  if (last_ihandle)
+-    grub_ieee1275_close (last_ihandle);
+-
+-  last_ihandle = 0;
+-  last_devpath = NULL;
+-
+-  grub_ieee1275_open (device, &last_ihandle);
+-  if (! last_ihandle)
+-    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, "can't open device");
+-
+    *block_size = 0;
+
+    if (op->block_size_fails >= 2)
+-- 
+2.21.3
 
