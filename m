@@ -1,67 +1,88 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kODP9-0004L4-FJ
-	for mharc-grub-devel@gnu.org; Fri, 02 Oct 2020 01:14:51 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33260)
+	id 1kOPJN-0006Lc-P0
+	for mharc-grub-devel@gnu.org; Fri, 02 Oct 2020 13:57:41 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48952)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kODP7-0004FY-PX
- for grub-devel@gnu.org; Fri, 02 Oct 2020 01:14:49 -0400
-Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e]:41561)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kODP5-0005BX-9K
- for grub-devel@gnu.org; Fri, 02 Oct 2020 01:14:49 -0400
-Received: by mail-pg1-x52e.google.com with SMTP id 197so81313pge.8
- for <grub-devel@gnu.org>; Thu, 01 Oct 2020 22:14:46 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=nbSOz97f0/oxZuKQ6Rh5howl5wDVMMksTmbG9DeQAWA=;
- b=QOC7olNG9Vx6tiBhpoqyrcPuZFr73967Gzfg62OLv+EMW3G/eBPDwEUfPebYsXcGEw
- IE130eNRF9mW7jyplgyakpE0UC5pejWisJ5lUT+RuArWwo8TE1jbpiIV46AtWyfVqZfO
- FXCvWGc3MmF1505C6DzGTMQN7Y7M3ffPF2EwA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=nbSOz97f0/oxZuKQ6Rh5howl5wDVMMksTmbG9DeQAWA=;
- b=ZE7qQ39L2XJ/B7dQUVDiNnOH9r1v4nEfzeDVmBIos0BuNBPI4cn6Bw16YhYW5IXTkH
- /IbRlqblasmNyGnnQaDNd67rOz5g+YRrkEE/vPcIjUP8zKnUBeA0z/RA6SS42E58bvyT
- eKeqfTinJKgXRYaIo1GEmOSe4qNAxmhnJNP0CKW41Io3591QQxmZyyHTtw46/30/tx/w
- UJ+2MeuaEazhbAuPHKh4xmJNvKZfW6Bp3zhbT/FHfXXntOCucVspC2BtBMV02U+xpYfU
- KQO8xtYjgy//TxptnfKQ3SVyD6QQcU5byUDrAaXTmdlAjcJW+pZrsO5BuYV8Uej0jdrX
- IkDg==
-X-Gm-Message-State: AOAM533DN2vQ/5Sk3qO9QCHDcxrmRVCXrgqz0GRDHc5AVWAI6suU7GMH
- nnq7Ph7T0T4+W2yZkH4HVcdsvgG1g0bwlg==
-X-Google-Smtp-Source: ABdhPJwvM91DWRu7LZX2Hv6J0eZQwjUhvBXQzSDD+PpWet6sg63Icm6AtqCaoihl3Kbl37tgcWA2Aw==
-X-Received: by 2002:a63:c441:: with SMTP id m1mr437138pgg.2.1601615685329;
- Thu, 01 Oct 2020 22:14:45 -0700 (PDT)
-Received: from localhost
- (2001-44b8-111e-5c00-804e-30c2-4157-6268.static.ipv6.internode.on.net.
- [2001:44b8:111e:5c00:804e:30c2:4157:6268])
- by smtp.gmail.com with ESMTPSA id y25sm339267pfn.71.2020.10.01.22.14.44
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 01 Oct 2020 22:14:44 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org
+ (Exim 4.90_1) (envelope-from <konrad.wilk@oracle.com>)
+ id 1kOPJM-0006Hv-5e
+ for grub-devel@gnu.org; Fri, 02 Oct 2020 13:57:40 -0400
+Received: from aserp2130.oracle.com ([141.146.126.79]:40112)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <konrad.wilk@oracle.com>)
+ id 1kOPJJ-0005ee-1N
+ for grub-devel@gnu.org; Fri, 02 Oct 2020 13:57:39 -0400
+Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
+ by aserp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 092HrviC001811;
+ Fri, 2 Oct 2020 17:57:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : references : mime-version : content-type :
+ in-reply-to; s=corp-2020-01-29;
+ bh=1kZgTf+tnIMPETUtpnGtP1o2c/m9BWnf47W0ZzKqL4w=;
+ b=MQgaZnrC4YIPALeBq9nmbJvrsle2zwB1EB0WbcqrD3KpIljQYvuUSXQquwy2eC6oIE3r
+ 6W0w25vpt9JwRappYhk/VwuWbw4g8buLAh4pf6Ob6TcHSNkoZW6FZvMzmtFsbgIVvBd4
+ jpwKAanx4hmFX8tGVsBl2GdKkuLYJZCLFpiFAIT0uhCf9JdLDLyll2TqmI//RJo26dol
+ oPpzLKlp803Ynx6Cbx68xVMuCxBUgHXuLg2da+ZkWzkOFjLRdvFKe4dXyOnYEh6lDBUB
+ 0GRRov59jEMsHqn6LWdqaoFIgtj4zzHyI8cr48IjnXraJXA9nz9BD0/sg47ngbdRhiGI uw== 
+Received: from aserp3030.oracle.com (aserp3030.oracle.com [141.146.126.71])
+ by aserp2130.oracle.com with ESMTP id 33wupg339h-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+ Fri, 02 Oct 2020 17:57:29 +0000
+Received: from pps.filterd (aserp3030.oracle.com [127.0.0.1])
+ by aserp3030.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 092Hp2hA144010;
+ Fri, 2 Oct 2020 17:57:29 GMT
+Received: from aserv0122.oracle.com (aserv0122.oracle.com [141.146.126.236])
+ by aserp3030.oracle.com with ESMTP id 33uv2jmv09-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Fri, 02 Oct 2020 17:57:29 +0000
+Received: from abhmp0002.oracle.com (abhmp0002.oracle.com [141.146.116.8])
+ by aserv0122.oracle.com (8.14.4/8.14.4) with ESMTP id 092HvSNT002449;
+ Fri, 2 Oct 2020 17:57:28 GMT
+Received: from char.us.oracle.com (/10.152.32.25)
+ by default (Oracle Beehive Gateway v4.0)
+ with ESMTP ; Fri, 02 Oct 2020 10:57:28 -0700
+Received: by char.us.oracle.com (Postfix, from userid 1000)
+ id 71FB56A012C; Fri,  2 Oct 2020 13:58:58 -0400 (EDT)
+Date: Fri, 2 Oct 2020 13:58:58 -0400
+From: Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 18/18] appended signatures: documentation
-Date: Fri,  2 Oct 2020 15:13:21 +1000
-Message-Id: <20201002051321.1538488-19-dja@axtens.net>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20201002051321.1538488-1-dja@axtens.net>
+Subject: Re: [PATCH 08/18] libtasn1: import libtasn1-4.16.0
+Message-ID: <20201002175858.GA14414@char.us.oracle.com>
 References: <20201002051321.1538488-1-dja@axtens.net>
+ <20201002051321.1538488-9-dja@axtens.net>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::52e;
- envelope-from=dja@axtens.net; helo=mail-pg1-x52e.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20201002051321.1538488-9-dja@axtens.net>
+User-Agent: Mutt/1.9.1 (2017-09-22)
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9762
+ signatures=668680
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 phishscore=0
+ spamscore=0 adultscore=0
+ suspectscore=0 malwarescore=0 bulkscore=0 mlxlogscore=999 mlxscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2006250000
+ definitions=main-2010020131
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9762
+ signatures=668680
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 adultscore=0
+ malwarescore=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 clxscore=1011
+ phishscore=0 mlxscore=0 bulkscore=0 spamscore=0 mlxlogscore=999
+ suspectscore=0 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2006250000 definitions=main-2010020131
+Received-SPF: pass client-ip=141.146.126.79;
+ envelope-from=konrad.wilk@oracle.com; helo=aserp2130.oracle.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/02 12:00:34
+X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001,
+ UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -74,335 +95,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 02 Oct 2020 05:14:50 -0000
+X-List-Received-Date: Fri, 02 Oct 2020 17:57:40 -0000
 
-This explains how appended signatures can be used to form part of
-a secure boot chain, and documents the commands and variables
-introduced.
+On Fri, Oct 02, 2020 at 03:13:11PM +1000, Daniel Axtens wrote:
+> Import a very trimmed-down set of libtasn1 files:
+> 
+> pushd /tmp
+> wget https://ftp.gnu.org/gnu/libtasn1/libtasn1-4.16.0.tar.gz
+> popd
+> pushd grub-core/lib
+> mkdir libtasn1
+> cp /tmp/libtasn1-4.16.0/{README.md,LICENSE} libtasn1/
+> mkdir libtasn1/lib
+> cp /tmp/libtasn1-4.16.0/lib/{coding.c,decoding.c,element.c,element.h,errors.c,gstr.c,gstr.h,int.h,parser_aux.c,parser_aux.h,structure.c,structure.h}  libtasn1/lib
+> cp /tmp/libtasn1-4.16.0/lib/includes/libtasn1.h ../../include/grub/
+> git add libtasn1/ ../../include/grub/libtasn1.h
+> popd
+> 
+> Signed-off-by: Daniel Axtens <dja@axtens.net>
+> ---
+>  grub-core/lib/libtasn1/LICENSE          |   16 +
+>  grub-core/lib/libtasn1/README.md        |   91 +
+>  grub-core/lib/libtasn1/lib/coding.c     | 1415 +++++++++++++
+>  grub-core/lib/libtasn1/lib/decoding.c   | 2478 +++++++++++++++++++++++
+>  grub-core/lib/libtasn1/lib/element.c    | 1111 ++++++++++
+>  grub-core/lib/libtasn1/lib/element.h    |   40 +
+>  grub-core/lib/libtasn1/lib/errors.c     |  100 +
+>  grub-core/lib/libtasn1/lib/gstr.c       |   74 +
+>  grub-core/lib/libtasn1/lib/gstr.h       |   47 +
+>  grub-core/lib/libtasn1/lib/int.h        |  221 ++
+>  grub-core/lib/libtasn1/lib/parser_aux.c | 1173 +++++++++++
+>  grub-core/lib/libtasn1/lib/parser_aux.h |  172 ++
+>  grub-core/lib/libtasn1/lib/structure.c  | 1220 +++++++++++
+>  grub-core/lib/libtasn1/lib/structure.h  |   45 +
+>  include/grub/libtasn1.h                 |  588 ++++++
+>  15 files changed, 8791 insertions(+)
+>  create mode 100644 grub-core/lib/libtasn1/LICENSE
+>  create mode 100644 grub-core/lib/libtasn1/README.md
+>  create mode 100644 grub-core/lib/libtasn1/lib/coding.c
+>  create mode 100644 grub-core/lib/libtasn1/lib/decoding.c
+>  create mode 100644 grub-core/lib/libtasn1/lib/element.c
+>  create mode 100644 grub-core/lib/libtasn1/lib/element.h
+>  create mode 100644 grub-core/lib/libtasn1/lib/errors.c
+>  create mode 100644 grub-core/lib/libtasn1/lib/gstr.c
+>  create mode 100644 grub-core/lib/libtasn1/lib/gstr.h
+>  create mode 100644 grub-core/lib/libtasn1/lib/int.h
+>  create mode 100644 grub-core/lib/libtasn1/lib/parser_aux.c
+>  create mode 100644 grub-core/lib/libtasn1/lib/parser_aux.h
+>  create mode 100644 grub-core/lib/libtasn1/lib/structure.c
+>  create mode 100644 grub-core/lib/libtasn1/lib/structure.h
+>  create mode 100644 include/grub/libtasn1.h
+> 
+> diff --git a/grub-core/lib/libtasn1/LICENSE b/grub-core/lib/libtasn1/LICENSE
+> new file mode 100644
+> index 000000000000..e8b3628db9b8
+> --- /dev/null
+> +++ b/grub-core/lib/libtasn1/LICENSE
+> @@ -0,0 +1,16 @@
+> +LICENSING
+> +=========
+> +
+> +The libtasn1 library is released under the GNU Lesser General Public
+> +License (LGPL) version 2.1 or later; see [COPYING.LESSER](doc/COPYING.LESSER)
+> +for the license terms.
+> +
+> +The GNU LGPL applies to the main libtasn1 library, while the
+> +included applications library are under the GNU GPL version 3.
+> +The libtasn1 library is located in the lib directory, while the applications
+> +in src/.
 
-Signed-off-by: Daniel Axtens <dja@axtens.net>
----
- docs/grub.texi | 189 +++++++++++++++++++++++++++++++++++++++++++++----
- 1 file changed, 174 insertions(+), 15 deletions(-)
+GRUB is GPL-v3. This is not.
 
-diff --git a/docs/grub.texi b/docs/grub.texi
-index 327c1bd0f412..9c4c206a52cf 100644
---- a/docs/grub.texi
-+++ b/docs/grub.texi
-@@ -3186,6 +3186,7 @@ These variables have special meaning to GRUB.
- 
- @menu
- * biosnum::
-+* check_appended_signatures::
- * check_signatures::
- * chosen::
- * cmdpath::
-@@ -3245,11 +3246,18 @@ For an alternative approach which also changes BIOS drive mappings for the
- chain-loaded system, @pxref{drivemap}.
- 
- 
-+@node check_appended_signatures
-+@subsection check_appended_signatures
-+
-+This variable controls whether GRUB enforces appended signature validation on
-+certain loaded files. @xref{Using appended signatures}.
-+
-+
- @node check_signatures
- @subsection check_signatures
- 
--This variable controls whether GRUB enforces digital signature
--validation on loaded files. @xref{Using digital signatures}.
-+This variable controls whether GRUB enforces GPG-style digital signature
-+validation on loaded files. @xref{Using GPG-style digital signatures}.
- 
- @node chosen
- @subsection chosen
-@@ -3963,6 +3971,7 @@ you forget a command, you can run the command @command{help}
- * date::                        Display or set current date and time
- * devicetree::                  Load a device tree blob
- * distrust::                    Remove a pubkey from trusted keys
-+* distrust_certificate::        Remove a certificate from the list of trusted certificates
- * drivemap::                    Map a drive to another
- * echo::                        Display a line of text
- * eval::                        Evaluate agruments as GRUB commands
-@@ -3979,6 +3988,7 @@ you forget a command, you can run the command @command{help}
- * keystatus::                   Check key modifier status
- * linux::                       Load a Linux kernel
- * linux16::                     Load a Linux kernel (16-bit mode)
-+* list_certificates::           List trusted certificates
- * list_env::                    List variables in environment block
- * list_trusted::                List trusted public keys
- * load_env::                    Load variables from environment block
-@@ -4016,8 +4026,10 @@ you forget a command, you can run the command @command{help}
- * test::                        Check file types and compare values
- * true::                        Do nothing, successfully
- * trust::                       Add public key to list of trusted keys
-+* trust_certificate::           Add an x509 certificate to the list of trusted certificates
- * unset::                       Unset an environment variable
- @comment * vbeinfo::                     List available video modes
-+* verify_appended::             Verify appended digital signature
- * verify_detached::             Verify detached digital signature
- * videoinfo::                   List available video modes
- @comment * xen_*::              Xen boot commands for AArch64
-@@ -4310,9 +4322,28 @@ These keys are used to validate signatures when environment variable
- @code{check_signatures} is set to @code{enforce}
- (@pxref{check_signatures}), and by some invocations of
- @command{verify_detached} (@pxref{verify_detached}).  @xref{Using
--digital signatures}, for more information.
-+GPG-style digital signatures}, for more information.
-+@end deffn
-+
-+
-+@node distrust_certificate
-+@subsection distrust_certificate
-+
-+@deffn Command distrust_certificate cert_number
-+Remove the x509 certificate numbered @var{cert_number} from GRUB's keyring of
-+trusted x509 certificates for verifying appended signatures.
-+
-+@var{cert_number} is the certificate number as listed by
-+@command{list_certificates} (@pxref{list_certificates}).
-+
-+These certificates are used to validate appended signatures when environment
-+variable @code{check_appended_signatures} is set to @code{enforce}
-+(@pxref{check_appended_signatures}), and by @command{verify_appended}
-+(@pxref{verify_appended}). See @xref{Using appended signatures} for more
-+information.
- @end deffn
- 
-+
- @node drivemap
- @subsection drivemap
- 
-@@ -4570,6 +4601,21 @@ This command is only available on x86 systems.
- @end deffn
- 
- 
-+@node list_certificates
-+@subsection list_certificates
-+
-+@deffn Command list_certificates
-+List all x509 certificates trusted by GRUB for validating appended signatures.
-+The output is a numbered list of certificates, showing the certificate's serial
-+number and Common Name.
-+
-+The certificate number can be used as an argument to
-+@command{distrust_certificate} (@pxref{distrust_certificate}).
-+
-+See @xref{Using appended signatures} for more information.
-+@end deffn
-+
-+
- @node list_env
- @subsection list_env
- 
-@@ -4589,7 +4635,7 @@ The output is in GPG's v4 key fingerprint format (i.e., the output of
- @code{gpg --fingerprint}).  The least significant four bytes (last
- eight hexadecimal digits) can be used as an argument to
- @command{distrust} (@pxref{distrust}).
--@xref{Using digital signatures}, for more information about uses for
-+@xref{Using GPG-style digital signatures}, for more information about uses for
- these keys.
- @end deffn
- 
-@@ -4624,8 +4670,12 @@ When used with care, @option{--skip-sig} and the whitelist enable an
- administrator to configure a system to boot only signed
- configurations, but to allow the user to select from among multiple
- configurations, and to enable ``one-shot'' boot attempts and
--``savedefault'' behavior.  @xref{Using digital signatures}, for more
-+``savedefault'' behavior.  @xref{Using GPG-style digital signatures}, for more
- information.
-+
-+Extra care should be taken when combining this command with appended signatures
-+(@pxref{Using appended signatures}), as this file is not validated by an
-+appended signature and could set @code{check_appended_signatures=no}.
- @end deffn
- 
- 
-@@ -4921,7 +4971,7 @@ read.  It is possible to modify a digitally signed environment block
- file from within GRUB using this command, such that its signature will
- no longer be valid on subsequent boots.  Care should be taken in such
- advanced configurations to avoid rendering the system
--unbootable. @xref{Using digital signatures}, for more information.
-+unbootable. @xref{Using GPG-style digital signatures}, for more information.
- @end deffn
- 
- 
-@@ -5321,11 +5371,31 @@ signatures when environment variable @code{check_signatures} is set to
- must itself be properly signed.  The @option{--skip-sig} option can be
- used to disable signature-checking when reading @var{pubkey_file}
- itself. It is expected that @option{--skip-sig} is useful for testing
--and manual booting. @xref{Using digital signatures}, for more
-+and manual booting. @xref{Using GPG-style digital signatures}, for more
- information.
- @end deffn
- 
- 
-+@node trust_certificate
-+@subsection trust_certificate
-+
-+@deffn Command trust_certificate x509_certificate
-+Read an DER-formatted x509 certificate from the file @var{x509_certificate}
-+and add it to GRUB's internal list of trusted x509 certificates. These
-+certificates are used to validate appended signatures when the environment
-+variable @code{check_appended_signatures} is set to @code{enforce}.
-+
-+Note that if @code{check_appended_signatures} is set to @code{enforce}
-+when @command{trust_certificate} is executed, then @var{x509_certificate}
-+must itself bear an appended signature. (It is not sufficient that
-+@var{x509_certificate} be signed by a trusted certificate according to the
-+x509 rules: grub does not include support for validating signatures within x509
-+certificates themselves.)
-+
-+See @xref{Using appended signatures} for more information.
-+@end deffn
-+
-+
- @node unset
- @subsection unset
- 
-@@ -5344,6 +5414,18 @@ only on PC BIOS platforms.
- @end deffn
- @end ignore
- 
-+@node verify_appended
-+@subsection verify_appended
-+
-+@deffn Command verify_appended file
-+Verifies an appended signature on @var{file} against the trusted certificates
-+known to GRUB (See @pxref{list_certificates}, @pxref{trust_certificate}, and
-+@pxref{distrust_certificate}).
-+
-+Exit code @code{$?} is set to 0 if the signature validates
-+successfully.  If validation fails, it is set to a non-zero value.
-+See @xref{Using appended signatures}, for more information.
-+@end deffn
- 
- @node verify_detached
- @subsection verify_detached
-@@ -5362,7 +5444,7 @@ tried.
- 
- Exit code @code{$?} is set to 0 if the signature validates
- successfully.  If validation fails, it is set to a non-zero value.
--@xref{Using digital signatures}, for more information.
-+@xref{Using GPG-style digital signatures}, for more information.
- @end deffn
- 
- @node videoinfo
-@@ -5725,11 +5807,12 @@ environment variables and commands are listed in the same order.
- @chapter Security
- 
- @menu
--* Authentication and authorisation:: Users and access control
--* Using digital signatures::         Booting digitally signed code
--* UEFI secure boot and shim::        Booting digitally signed PE files
--* Measured Boot::                    Measuring boot components
--* Signing GRUB itself::              Ensuring the integrity of the GRUB core image
-+* Authentication and authorisation::   Users and access control
-+* Using GPG-style digital signatures:: Booting digitally signed code
-+* Using appended signatures::          An alternative approach to booting digitally signed code
-+* UEFI secure boot and shim::          Booting digitally signed PE files
-+* Measured Boot::                      Measuring boot components
-+* Signing GRUB itself::                Ensuring the integrity of the GRUB core image
- @end menu
- 
- @node Authentication and authorisation
-@@ -5803,8 +5886,8 @@ generating configuration files with authentication.  You can use
- adding @kbd{set superusers=} and @kbd{password} or @kbd{password_pbkdf2}
- commands.
- 
--@node Using digital signatures
--@section Using digital signatures in GRUB
-+@node Using GPG-style digital signatures
-+@section Using GPG-style digital signatures in GRUB
- 
- GRUB's @file{core.img} can optionally provide enforcement that all files
- subsequently read from disk are covered by a valid digital signature.
-@@ -5887,6 +5970,82 @@ or BIOS) configuration to cause the machine to boot from a different
- (attacker-controlled) device.  GRUB is at best only one link in a
- secure boot chain.
- 
-+@node Using appended signatures
-+@section Using appended signatures in GRUB
-+
-+GRUB supports verifying Linux-style 'appended signatures' for secure boot.
-+Appended signatures are PKCS#7 messages containing a signature over the
-+contents of a file, plus some metadata, appended to the end of a file. A file
-+with an appended signature ends with the magic string:
-+
-+@example
-+~Module signature appended~\n
-+@end example
-+
-+where @code{\n} represents the carriage-return character, @code{0x0a}.
-+
-+To enable appended signature verification, load the appendedsig module and an
-+x509 certificate for verification. Building the appendedsig module into the
-+core grub image is recommended.
-+
-+Certificates can be managed at boot time using the @pxref{trust_certificate},
-+@pxref{distrust_certificate} and @pxref{list_certificates} commands.
-+Certificates can also be built in to the core image using the @code{--x509}
-+parameter to @command{grub-install} or @command{grub-mkimage}.
-+
-+A file can be explictly verified using the @pxref{verify_appended} command.
-+
-+Only signatures made with the SHA-256 or SHA-512 hash algorithm are supported,
-+and only RSA signatures are supported.
-+
-+A file can be signed with the @command{sign-file} utility supplied with the
-+Linux kernel source. For example, if you have @code{signing.key} as the private
-+key and @code{certificate.der} as the x509 certificate containing the public key:
-+
-+@example
-+sign-file SHA256 signing.key certificate.der vmlinux vmlinux.signed
-+@end example
-+
-+Enforcement of signature verification is controlled by the
-+@code{check_appended_signatures} variable. Verification will only take place
-+when files are loaded if the variable is set to @code{enforce}. If a
-+certificate is built into the grub core image with the @code{--x509} parameter,
-+the variable will be automatically set to @code{enforce} when the appendedsig
-+module is loaded.
-+
-+Unlike GPG-style signatures, not all files loaded by GRUB are required to be
-+signed. Once verification is turned on, the following file types must carry
-+appended signatures:
-+
-+@enumerate
-+@item Linux, Multiboot, BSD, XNU and Plan9 kernels
-+@item Grub modules, except those built in to the core image
-+@item Any new certificate files to be trusted
-+@end enumerate
-+
-+ACPI tables and Device Tree images will not be checked for appended signatures
-+but must be verified by another mechanism such as GPG-style signatures before
-+they will be loaded.
-+
-+No attempt is made to validate any other file type. In particular,
-+chain-loaded binaries are not verified - if your platform supports
-+chain-loading and this cannot be disabled, consider an alternative secure
-+boot mechanism.
-+
-+As with GPG-style appended signatures, signature checking does @strong{not}
-+stop an attacker with console access from dropping manually to the GRUB
-+console and executing:
-+
-+@example
-+set check_appended_signatures=no
-+@end example
-+
-+Refer to the section on password-protecting GRUB (@pxref{Authentication
-+and authorisation}) for more information on preventing this.
-+
-+Additionally, special care must be taken around the @command{loadenv} command,
-+which can be used to turn off @code{check_appended_signature}.
-+
- @node UEFI secure boot and shim
- @section UEFI secure boot and shim support
- 
--- 
-2.25.1
+Can you re-license it to be GPL-v3?
 
 
