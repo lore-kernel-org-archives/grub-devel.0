@@ -1,64 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kOpMt-0003Rn-LM
-	for mharc-grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:03 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48452)
+	id 1kOpMu-0003T5-R1
+	for mharc-grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:04 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48480)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kOpMs-0003RF-CF
- for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:02 -0400
-Received: from mail-oo1-xc41.google.com ([2607:f8b0:4864:20::c41]:36444)
+ id 1kOpMt-0003RR-9b
+ for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:03 -0400
+Received: from mail-ot1-x32b.google.com ([2607:f8b0:4864:20::32b]:38591)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kOpMp-0002Jh-8x
- for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:01 -0400
-Received: by mail-oo1-xc41.google.com with SMTP id z1so1301884ooj.3
- for <grub-devel@gnu.org>; Sat, 03 Oct 2020 14:46:58 -0700 (PDT)
+ id 1kOpMo-0002JZ-LH
+ for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:02 -0400
+Received: by mail-ot1-x32b.google.com with SMTP id y5so4995828otg.5
+ for <grub-devel@gnu.org>; Sat, 03 Oct 2020 14:46:57 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=Cj+AmP+LFKIWzNN6bgn9WM/cImIWYs2jAZqOmVlRrVs=;
- b=sl6EW52xCFPFEBXTmQRSX8Gw3jhMVJSWCE3OQCcJKbw4gQSYjtohdXu8r3bnkWfdSr
- rBIXY1PBTAgQYEEB6I3MIiLci66/cSRlEvAuryYe6lbgmriNTuIyPMt+O2tkluy1Bu62
- XL0/pksCO0FsSSrxn20GRzgQz5ioMrD7vQcMRg17gQd5QK+ZcUFCZQ8t3TMdfvGGtp7N
- sYlZD+7G+5q0a0jlo/q5iw8Z64fcSWlDLXfWvwAJe0AVU4JwBvhs6HP4j1AUPL5ayGsB
- 1OX4IIy+4oJNaAs5c5t6UU3a+4Wg/F0kam1grWUvwPxpEVjEi6q5k5xR2XNIcWmCHp3k
- znZg==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=BYrRhOFCPrkI2QGKVa1JQEfqgZAC5qYx1cmWocu0d7Y=;
+ b=fQAOKZ7kz+nBC6cDmeYd6G/1GB2ViNdyI9nI7LuFu2Ofbj6A99w3ZyO92f4u5vEymK
+ aI9TtA/D+dZNHJhhwriqbnDJPgt6m2pk9EKkivk0UjKxaevjdY402LE7Q75gtkumXAjA
+ KNcla8u+VgoqVs6higAuAJHi5WlLtLz6K7RgxlddVdNOFkd462fu2sn8zHue0mG7aviG
+ vrSUdvN0EZtvdotiWz6PWnsebTxYBWj5Q00Zb0mJxGzTTpipkFdc3QraAdNXDv/9NeSN
+ EKUUCYej6qSUqwtR3qXqA7dIHzOBOYrGbO8L/X8Vtm52CVEkqVILgvGF6Q23hsXuSRmG
+ TXkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=Cj+AmP+LFKIWzNN6bgn9WM/cImIWYs2jAZqOmVlRrVs=;
- b=sVWoqX3sB+PpBiBXS/ZSSlBuyfuylq1bxqsNqgt1r9aC9oYzovo4L3o6glYVWqEsxg
- ceq5SWbW9GFWV7Q+kENR4lrVaSTVEQXs1Cs4IQO2zvh9EZH7tgzYUB9aXd8ZInACKoIu
- VZ3em3iib3v+Z7nQG/P+0e++nEdx8g448Z9uwqpyJ/ssCwmRGfwqT/QARGzI9iH4LFqz
- YCuVbkpLJ5B2CvU941Lt15+p/Zc15ggXKLzUFCkrLMfoXFtAVC4gUtJwyadPI/4QMrXj
- CPelJBlE1OcHMjqRFd1QXZKPWV1GMk+JIXwmjblyV03TYpicKl3ntIBEP+GoykbT0xlf
- eWPg==
-X-Gm-Message-State: AOAM53177ybyivb5KNTnJwkxUq4fsbYj/eBr+J7UVEPYtWb6eumtUHhT
- 9nypm/6FEUzFnvYZLHdMC73LNyVFMOaQlQ==
-X-Google-Smtp-Source: ABdhPJzG5yRcuvHkr3lHiiRvfUA+E9awES8t3P20dDIoo5GNmPKgMmA7wsxSaIiyBE9MgDwlnT7DBg==
-X-Received: by 2002:a4a:1dc3:: with SMTP id 186mr6794445oog.88.1601761617802; 
- Sat, 03 Oct 2020 14:46:57 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=BYrRhOFCPrkI2QGKVa1JQEfqgZAC5qYx1cmWocu0d7Y=;
+ b=mLIEh1+T/7Tlvs0Rwc+zSNXc8/FHPS5CFfPfJc9XjjMLO68ZLP/+zQz7HQ/DPN7940
+ BR7frUEAsSqmiZKTWRt9gOV2k2qJM4HovtvrX1qejTGfYfjaS0bMvHFi7Wqr0LYs4j6q
+ 6zbWv3gJUxt8gc80XC7+mvKxlEcsAt+PPkMo0Cjr6/2JanV20s7FFpIt6FqsIynAJTwM
+ Rt1Hw/ooaE2d+22L4eETCO6Rv3e1TpoJYcCZZ59lovQqMXbJYD2apuFdGg/xcmPCXX2P
+ YD5CGMk6oBqXc71gNNqEGD0UHPFBvP4Dtl/WgGh0hISL0jngX7aff4S08m7rBIsBv8rk
+ 8/kg==
+X-Gm-Message-State: AOAM531l8C207vg90fhuFXcnfHklJ1H91e91EC5NT+lO2eBoSkSG4GF1
+ Tm7Dw9wldrpRCxIicKPeKj3Ka+IRbx/jjw==
+X-Google-Smtp-Source: ABdhPJy9v16oWTFcNyqtem+PKxuhlomvEwJcTNcpOodwLWhMy0ubdX5ty7zBG/9cTHradypILemWLQ==
+X-Received: by 2002:a9d:8d2:: with SMTP id 76mr6143991otf.270.1601761616775;
+ Sat, 03 Oct 2020 14:46:56 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2.lan ([136.49.44.103])
- by smtp.gmail.com with ESMTPSA id f26sm1495415otq.50.2020.10.03.14.46.57
+ by smtp.gmail.com with ESMTPSA id f26sm1495415otq.50.2020.10.03.14.46.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 03 Oct 2020 14:46:57 -0700 (PDT)
+ Sat, 03 Oct 2020 14:46:56 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, Patrick Steinhardt <ps@pks.im>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 01/10] luks2: Fix use of incorrect index and some grub_error()
- messages.
-Date: Sat,  3 Oct 2020 16:45:54 -0500
-Message-Id: <80dd653c989818e86f219cbfc83be9115c06ccd2.1601760922.git.development@efficientek.com>
+Subject: [PATCH 00/10] Cryptodisk fixes for v2.06 redux
+Date: Sat,  3 Oct 2020 16:45:53 -0500
+Message-Id: <cover.1601760922.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1601760922.git.development@efficientek.com>
-References: <cover.1601760922.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::c41;
- envelope-from=development@efficientek.com; helo=mail-oo1-xc41.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::32b;
+ envelope-from=development@efficientek.com; helo=mail-ot1-x32b.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -18
@@ -79,64 +76,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Oct 2020 21:47:02 -0000
+X-List-Received-Date: Sat, 03 Oct 2020 21:47:03 -0000
 
-When looping over the digests and segments, the loop variable is j, but the
-variable i is used to index in the the digests and segments json array. The
-variable i is the keyslot index. Similarly, there are several grub_error()
-statements using the wrong index in constructing the error string.
+This series is meant to address concerns Daniel had for patches 3, 4, 8, and 9
+of Daniel's series with subject "[PATCH 0/9] Cryptodisk fixes for v2.06". These
+were patches authored by me and which Daniel handed back for me to take the lead
+in getting accepted. This series warrants a new thread because several patches
+were split and new patches have been added to addresses suggestions from Daniel.
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/disk/luks2.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+The comments from Daniel can be seen in the following ML messages:
+  3: https://lists.gnu.org/archive/html/grub-devel/2020-09/msg00071.html
+  4: https://lists.gnu.org/archive/html/grub-devel/2020-09/msg00070.html
+  8: https://lists.gnu.org/archive/html/grub-devel/2020-09/msg00021.html
+  9: https://lists.gnu.org/archive/html/grub-devel/2020-09/msg00069.html
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 31d7166fc..2241e0312 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -275,34 +275,34 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get digests");
-   for (j = 0; j < size; j++)
-     {
--      if (grub_json_getchild (&digest, &digests, i) ||
-+      if (grub_json_getchild (&digest, &digests, j) ||
-           grub_json_getchild (&digest, &digest, 0) ||
-           luks2_parse_digest (d, &digest))
--	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRIuGRUB_SIZE, i);
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRIuGRUB_SIZE, j);
- 
-       if ((d->keyslots & (1 << idx)))
- 	break;
-     }
-   if (j == size)
--      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot %"PRIuGRUB_SIZE);
-+      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot %"PRIuGRUB_SIZE, i);
- 
-   /* Get segment that matches the digest. */
-   if (grub_json_getvalue (&segments, root, "segments") ||
-       grub_json_getsize (&size, &segments))
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get segments");
--  for (j = 0; j < size; j++)
-+  for (i = j, j = 0; j < size; j++)
-     {
--      if (grub_json_getchild (&segment, &segments, i) ||
-+      if (grub_json_getchild (&segment, &segments, j) ||
- 	  grub_json_getuint64 (&idx, &segment, NULL) ||
- 	  grub_json_getchild (&segment, &segment, 0) ||
-           luks2_parse_segment (s, &segment))
--	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PRIuGRUB_SIZE, i);
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PRIuGRUB_SIZE, j);
- 
-       if ((d->segments & (1 << idx)))
- 	break;
-     }
-   if (j == size)
--    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %"PRIuGRUB_SIZE);
-+    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %"PRIuGRUB_SIZE, i);
- 
-   return GRUB_ERR_NONE;
- }
+Patches 1 and 2 are equivalent to patch 3 of the previous series, which was
+split into patch 1 which fixed the indexing and error message bugs and patch 2
+which improves readability of the code. Patch 3 is new and related to patches
+1 and 2. It uses the keyslot number that cryptsetup understand when displaying
+the keyslot to the user.
+
+Patch 4 has not changed from patch 4 of the previous series, except the adding
+of a line in the commit mesage mentioning the removal of the empty statement.
+Daniel's suggestion to rename total_length to total_sectors is implemented in
+patch 8. The other two suggestions, handling partial LUKS2 sectors and
+grub_strtoull() errors, I don't believe warrant action as I argued in more
+detail here:
+  https://lists.gnu.org/archive/html/grub-devel/2020-10/msg00020.html
+
+Patch 5 has also not changed from the equivalent patch 8 of the previous series,
+but a more detailed commit message has been added per Daniel's suggestion.
+
+Patch 6, previously patch 9, has been updated to change how the IV is updated
+for plain and plain64 modes. This change is functionally equivalent to the
+previous patch, but more easy to understand. A comment has been added to aid
+that end. Also, the commit message was changed to be less confusing.
+
+Patch 7 comes out of a suggestion by Daniel in the previous patch 9. Some
+numerical literals are replaced with macros to compute those values. The
+appropriately named macros aid in understanding the code. Note: I have not
+functionally tested this as it affects mostly geli encrypted volumes which are
+on *BSD, which I do not use. The code compiles, and I expect it to work, but I
+would appreciate any *BSD geli users to verify that this still works for them.
+
+Patches 8, 9, and 10 make no functional changes to the code. They solely rename
+some identifiers. Patch 8 as mentioned above, was suggested by Daniel. Patches
+9 and 10 are in the same vein in that they aid in the understanding of the code
+by more accurately describing what the identifiers represent.
+
+Glenn Washburn (10):
+  luks2: Fix use of incorrect index and some grub_error() messages.
+  luks2: Improve readability in luks2_get_keyslot.
+  luks2: Use more intuitive keyslot key instead of index when naming
+    keyslot.
+  luks2: grub_cryptodisk_t->total_length is the max number of device
+    native sectors
+  cryptodisk: Fix cipher IV mode 'plain64' always being set as 'plain'.
+  cryptodisk: Properly handle non-512 byte sized sectors.
+  cryptodisk: Replace some literals with constants in
+    grub_cryptodisk_endecrypt.
+  cryptodisk: Rename total_length field in grub_cryptodisk_t to
+    total_sectors.
+  cryptodisk: Rename offset in grub_cryptodisk_t to offset_sectors.
+  luks2: Rename source disk variabled named 'disk' to 'source' as in
+    luks.c.
+
+ grub-core/disk/cryptodisk.c | 78 +++++++++++++++++++---------------
+ grub-core/disk/geli.c       |  4 +-
+ grub-core/disk/luks.c       |  9 ++--
+ grub-core/disk/luks2.c      | 84 ++++++++++++++++++++-----------------
+ include/grub/cryptodisk.h   | 18 ++++++--
+ include/grub/types.h        |  3 ++
+ 6 files changed, 116 insertions(+), 80 deletions(-)
+
 -- 
 2.27.0
 
