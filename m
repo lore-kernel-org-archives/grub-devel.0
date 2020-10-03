@@ -1,64 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kOpN3-0003eP-UN
-	for mharc-grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48550)
+	id 1kOpN6-0003hb-Mt
+	for mharc-grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:16 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48556)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kOpN1-0003Yl-HV
- for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:11 -0400
-Received: from mail-oo1-xc43.google.com ([2607:f8b0:4864:20::c43]:38951)
+ id 1kOpN2-0003b0-GN
+ for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:12 -0400
+Received: from mail-oo1-xc41.google.com ([2607:f8b0:4864:20::c41]:34131)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kOpMw-0002Ks-KQ
- for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:11 -0400
-Received: by mail-oo1-xc43.google.com with SMTP id c4so1304047oou.6
- for <grub-devel@gnu.org>; Sat, 03 Oct 2020 14:47:06 -0700 (PDT)
+ id 1kOpMy-0002L5-2b
+ for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:12 -0400
+Received: by mail-oo1-xc41.google.com with SMTP id o20so1318039ook.1
+ for <grub-devel@gnu.org>; Sat, 03 Oct 2020 14:47:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=PXVm6gYYOse4j4SZ9haZ2PSpsSv4X3+WknW7ld+E6BQ=;
- b=Drbz/oud6A8f96EjFGkirlSc/Dh9ALgt+jdXbPAXRW1rmVkyXLT2sCvXZCv9IQA/dz
- awF+odo24Ar60kig23qWUwW5f9FUcFi6QPs8GawEIOC09rIaJQZvKiJXUVeishnGcnwe
- ysRz304W6tfn/5fRRIRGjD4hpjQTfgSFbnaow/76Osm0eBeyKXLG0q5CizVO8xWgV64Y
- jAA6WPyK9bpkqai6TC6WWIFri/cffXXbddQap7/1ll8CHnqF12xY4TgakfxPdulJ+PwI
- BHTsNVvoqIrb7FN0+CW9MTBwURV1tVSAHh2kaR6w/oSdR3zZBOVvclmLr+bCtEPy13l1
- 6lwA==
+ bh=xMmML5t8EdXtaK1LYOUkhYxZrtOumJFu0E37wgSyr9s=;
+ b=oitEyQQJGDkxVnSbF5f39bnEYHWIFiV4t8X3+5X33d/kWoNqN1NLamf3h1a8GzS8Ph
+ vIMnb7bkYZk314wLvRt9RrVKfmcQVD2H64NtDyEynRzOUjZR3QAsc9eRRJQBKZQr6Sy5
+ LYu5ONoQ0kWw3bvGmd7+mRphO9u3x0AjUkkd89YWn98aPYykn6Zewx2qNnCO6a2zxqKD
+ RCCjyrnSpzomBVgaq9jIvJdhNV5ocjv1z5wPVxboDzQxgIUWmSVtvNs6G1b5BX8VPDxB
+ 22LwZF03iilZJGL8LAdjAE+DdnRmTnEXPwoL+BHIvxddAhWIIYO8R2E7NTM2uBv2AUSL
+ g06A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=PXVm6gYYOse4j4SZ9haZ2PSpsSv4X3+WknW7ld+E6BQ=;
- b=Yay8KRq3jAQ2oySS0S0EzbWF3SdOODpuIWRq+Og5xoIAiKgdDfXO9zXnqPB0C0Dqi+
- HffYis+5X/P31yFQv6H0gTeYcuVUCpadpqf0zoW/HRCTcc9I/nt17ji7w4v8ziGbmE0g
- ByITK3+5UX9ZYzf3xcdsyJ3tVRxrnIhb8yoACM1Eydmoy7+ZxosbYlop4XZWOew9bJ3P
- 5ALFdGSjbNyLfLCLhC5iLa8+COFvvkCxBGlqWXEXZnk8AVEXT7Pl8WxyOvSKiNfeEXfP
- SY5tquCxl9W7duXzE+mnZ2Lj+SDf6rIAKl9rrTcRjwDPXhs+eT1h75NLByYslF5DjqCO
- 88Kg==
-X-Gm-Message-State: AOAM530jkhjjFzVxZQPkbX8DwVEWKlG0oQobCP+ue4tO/cP4He9dfQ/G
- lgn931O8le4tstIeiZQX5iWdTPL58eQ4Ng==
-X-Google-Smtp-Source: ABdhPJx7uTn7Bp/n3vsQ7hyoBBhPkqebsamtfRnuDA9Ui1oyk0vSv49CzwvZwUBl5GKHIHw+NLfVHQ==
-X-Received: by 2002:a4a:dc99:: with SMTP id g25mr6770552oou.64.1601761625379; 
- Sat, 03 Oct 2020 14:47:05 -0700 (PDT)
+ bh=xMmML5t8EdXtaK1LYOUkhYxZrtOumJFu0E37wgSyr9s=;
+ b=lHL+xTZy11o8KjNWTbXVVtdP4iRtlMORcgziSi+Adb+K3IEme4PD1GHhR1EfsvELL0
+ L95jn3ZXaPKk3WWAd+AgyNLoVJgKbHTcXD004YcVbOemXrsGE7s5ach1oj++RfE6NHSQ
+ Y+uEJCsVR8ai4SiO9EX/hbYyjj4+WQBmihpDFst1/n04YMtjJn4hgsWWEAgfcwwSeMwJ
+ jlOsLMAG3QWm6GwX8/GsiaZHxfY+Oy/f951kefpBWiyabtCBOgsV/LmezNeYJGmO4Ks6
+ zoIUqKT3b1AsVjw/uZMzghiwxu3Klr1pNHufxJt7dPprUdiC5rFOkG3gi0sk0SX7JdMc
+ SdsQ==
+X-Gm-Message-State: AOAM533Zuj8/t4UK6LsR10+CFSo0YXtZHcuZAvh4EBQ8oSoDfHMQx6wZ
+ pBNy5MYdjY20T/wRLiemAiEvWjhcMy6ymg==
+X-Google-Smtp-Source: ABdhPJyXwyj7Qvagm5t3Jg1t0TEYewp5r0SLNl2D8hIEmo3DOa8JPVYRrfd3gm2tVoheCz/6VUFiCQ==
+X-Received: by 2002:a4a:d485:: with SMTP id o5mr6828909oos.60.1601761626242;
+ Sat, 03 Oct 2020 14:47:06 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2.lan ([136.49.44.103])
- by smtp.gmail.com with ESMTPSA id f26sm1495415otq.50.2020.10.03.14.47.04
+ by smtp.gmail.com with ESMTPSA id f26sm1495415otq.50.2020.10.03.14.47.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Sat, 03 Oct 2020 14:47:05 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, Patrick Steinhardt <ps@pks.im>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 09/10] cryptodisk: Rename offset in grub_cryptodisk_t to
- offset_sectors.
-Date: Sat,  3 Oct 2020 16:46:02 -0500
-Message-Id: <e26aed2ee07294ecd48078e427fcc0ed32da6d72.1601760922.git.development@efficientek.com>
+Subject: [PATCH 10/10] luks2: Rename source disk variabled named 'disk' to
+ 'source' as in luks.c.
+Date: Sat,  3 Oct 2020 16:46:03 -0500
+Message-Id: <e083b25e2095ee72a77bfe7b6ba058d96e29fdf1.1601760922.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1601760922.git.development@efficientek.com>
 References: <cover.1601760922.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::c43;
- envelope-from=development@efficientek.com; helo=mail-oo1-xc43.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::c41;
+ envelope-from=development@efficientek.com; helo=mail-oo1-xc41.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -18
@@ -79,131 +79,95 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Oct 2020 21:47:11 -0000
+X-List-Received-Date: Sat, 03 Oct 2020 21:47:12 -0000
 
-This makes it clear that the offset represents sectors, not bytes, in order
-to improve readability.
+This makes it more obvious to the reader that the disk referred to is the
+source disk, as opposed to say the disk holding the cryptodisk.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/cryptodisk.c | 10 +++++-----
- grub-core/disk/geli.c       |  2 +-
- grub-core/disk/luks.c       |  4 ++--
- grub-core/disk/luks2.c      |  4 ++--
- include/grub/cryptodisk.h   |  7 ++++++-
- 5 files changed, 16 insertions(+), 11 deletions(-)
+ grub-core/disk/luks2.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index f5d098f65..64a51165c 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -766,10 +766,10 @@ grub_cryptodisk_read (grub_disk_t disk, grub_disk_addr_t sector,
-   grub_dprintf ("cryptodisk",
- 		"Reading %" PRIuGRUB_SIZE " sectors from sector 0x%"
- 		PRIxGRUB_UINT64_T " with offset of %" PRIuGRUB_UINT64_T "\n",
--		size, sector, dev->offset);
-+		size, sector, dev->offset_sectors);
- 
-   err = grub_disk_read (dev->source_disk,
--			grub_disk_from_native_sector (disk, sector + dev->offset),
-+			grub_disk_from_native_sector (disk, sector + dev->offset_sectors),
- 			0, size << disk->log_sector_size, buf);
-   if (err)
-     {
-@@ -815,7 +815,7 @@ grub_cryptodisk_write (grub_disk_t disk, grub_disk_addr_t sector,
-   grub_dprintf ("cryptodisk",
- 		"Writing %" PRIuGRUB_SIZE " sectors to sector 0x%"
- 		PRIxGRUB_UINT64_T " with offset of %" PRIuGRUB_UINT64_T "\n",
--		size, sector, dev->offset);
-+		size, sector, dev->offset_sectors);
- 
-   gcry_err = grub_cryptodisk_endecrypt (dev, (grub_uint8_t *) tmp,
- 					size << disk->log_sector_size,
-@@ -827,7 +827,7 @@ grub_cryptodisk_write (grub_disk_t disk, grub_disk_addr_t sector,
-     }
- 
-   /* Since ->write was called so disk.mod is loaded but be paranoid  */
--  sector = sector + dev->offset;
-+  sector = sector + dev->offset_sectors;
-   if (grub_disk_write_weak)
-     err = grub_disk_write_weak (dev->source_disk,
- 				grub_disk_from_native_sector (disk, sector),
-@@ -1240,7 +1240,7 @@ luks_script_get (grub_size_t *sz)
- 	ptr = grub_stpcpy (ptr, "luks_mount ");
- 	ptr = grub_stpcpy (ptr, i->uuid);
- 	*ptr++ = ' ';
--	grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ", i->offset);
-+	grub_snprintf (ptr, 21, "%" PRIuGRUB_UINT64_T " ", i->offset_sectors);
- 	while (*ptr)
- 	  ptr++;
- 	for (iptr = i->cipher->cipher->name; *iptr; iptr++)
-diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-index 4ec875821..0175ce4c4 100644
---- a/grub-core/disk/geli.c
-+++ b/grub-core/disk/geli.c
-@@ -361,7 +361,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-     }
-   newdev->cipher = cipher;
-   newdev->secondary_cipher = secondary_cipher;
--  newdev->offset = 0;
-+  newdev->offset_sectors = 0;
-   newdev->source_disk = NULL;
-   newdev->benbi_log = 0;
-   if (grub_le_to_cpu16 (header.alg) == 0x16)
-diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-index 545734342..88f2da493 100644
---- a/grub-core/disk/luks.c
-+++ b/grub-core/disk/luks.c
-@@ -122,10 +122,10 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
-   newdev = grub_zalloc (sizeof (struct grub_cryptodisk));
-   if (!newdev)
-       return NULL;
--  newdev->offset = grub_be_to_cpu32 (header.payloadOffset);
-+  newdev->offset_sectors = grub_be_to_cpu32 (header.payloadOffset);
-   newdev->source_disk = NULL;
-   newdev->log_sector_size = LUKS1_LOG_SECTOR_SIZE;
--  newdev->total_sectors = grub_disk_get_size (disk) - newdev->offset;
-+  newdev->total_sectors = grub_disk_get_size (disk) - newdev->offset_sectors;
-   grub_memcpy (newdev->uuid, uuid, sizeof (uuid));
-   newdev->modname = "luks";
- 
 diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 995b413cd..01474d60c 100644
+index 01474d60c..c7f2f3405 100644
 --- a/grub-core/disk/luks2.c
 +++ b/grub-core/disk/luks2.c
-@@ -612,12 +612,12 @@ luks2_recover_key (grub_disk_t disk,
-       grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_SIZE"\n", keyslot_key);
+@@ -416,7 +416,7 @@ luks2_verify_key (grub_luks2_digest_t *d, grub_uint8_t *candidate_key,
  
-       /* Set up disk according to keyslot's segment. */
--      crypt->offset = grub_divmod64 (segment.offset, segment.sector_size, NULL);
-+      crypt->offset_sectors = grub_divmod64 (segment.offset, segment.sector_size, NULL);
+ static grub_err_t
+ luks2_decrypt_key (grub_uint8_t *out_key,
+-		   grub_disk_t disk, grub_cryptodisk_t crypt,
++		   grub_disk_t source, grub_cryptodisk_t crypt,
+ 		   grub_luks2_keyslot_t *k,
+ 		   const grub_uint8_t *passphrase, grub_size_t passphraselen)
+ {
+@@ -492,7 +492,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+     }
+ 
+   grub_errno = GRUB_ERR_NONE;
+-  ret = grub_disk_read (disk, 0, k->area.offset, k->area.size, split_key);
++  ret = grub_disk_read (source, 0, k->area.offset, k->area.size, split_key);
+   if (ret)
+     {
+       grub_error (GRUB_ERR_IO, "Read error: %s\n", grub_errmsg);
+@@ -536,7 +536,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+ }
+ 
+ static grub_err_t
+-luks2_recover_key (grub_disk_t disk,
++luks2_recover_key (grub_disk_t source,
+ 		   grub_cryptodisk_t crypt)
+ {
+   grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
+@@ -551,7 +551,7 @@ luks2_recover_key (grub_disk_t disk,
+   grub_json_t *json = NULL, keyslots;
+   grub_err_t ret;
+ 
+-  ret = luks2_read_header (disk, &header);
++  ret = luks2_read_header (source, &header);
+   if (ret)
+     return ret;
+ 
+@@ -560,7 +560,7 @@ luks2_recover_key (grub_disk_t disk,
+       return GRUB_ERR_OUT_OF_MEMORY;
+ 
+   /* Read the JSON area. */
+-  ret = grub_disk_read (disk, 0, grub_be_to_cpu64 (header.hdr_offset) + sizeof (header),
++  ret = grub_disk_read (source, 0, grub_be_to_cpu64 (header.hdr_offset) + sizeof (header),
+ 			grub_be_to_cpu64 (header.hdr_size) - sizeof (header), json_header);
+   if (ret)
+       goto err;
+@@ -577,10 +577,10 @@ luks2_recover_key (grub_disk_t disk,
+     }
+ 
+   /* Get the passphrase from the user. */
+-  if (disk->partition)
+-    part = grub_partition_get_name (disk->partition);
+-  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), disk->name,
+-		disk->partition ? "," : "", part ? : "",
++  if (source->partition)
++    part = grub_partition_get_name (source->partition);
++  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
++		source->partition ? "," : "", part ? : "",
+ 		crypt->uuid);
+   if (!grub_password_get (passphrase, MAX_PASSPHRASE))
+     {
+@@ -616,12 +616,12 @@ luks2_recover_key (grub_disk_t disk,
        crypt->log_sector_size = sizeof (unsigned int) * 8
  		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
        if (grub_strcmp (segment.size, "dynamic") == 0)
- 	crypt->total_sectors = (grub_disk_get_size (disk) >> (crypt->log_sector_size - disk->log_sector_size))
--			       - crypt->offset;
-+			       - crypt->offset_sectors;
+-	crypt->total_sectors = (grub_disk_get_size (disk) >> (crypt->log_sector_size - disk->log_sector_size))
++	crypt->total_sectors = (grub_disk_get_size (source) >> (crypt->log_sector_size - source->log_sector_size))
+ 			       - crypt->offset_sectors;
        else
  	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
  
-diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-index 9e10ae927..c8eef2204 100644
---- a/include/grub/cryptodisk.h
-+++ b/include/grub/cryptodisk.h
-@@ -72,7 +72,12 @@ struct grub_cryptodisk
-   struct grub_cryptodisk **prev;
- 
-   char *source;
--  grub_disk_addr_t offset;
-+
-+  /*
-+   * The number of sectors the start of the encrypted data is offset into the
-+   * underlying disk, where sectors are the size noted by log_sector_size.
-+   */
-+  grub_disk_addr_t offset_sectors;
-   /* Total number of encrypted sectors of size (1<<log_sector_size) */
-   grub_disk_addr_t total_sectors;
-   grub_disk_t source_disk;
+-      ret = luks2_decrypt_key (candidate_key, disk, crypt, &keyslot,
++      ret = luks2_decrypt_key (candidate_key, source, crypt, &keyslot,
+ 			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
+       if (ret)
+ 	{
 -- 
 2.27.0
 
