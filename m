@@ -1,64 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kOpMw-0003VK-Ks
-	for mharc-grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:06 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48498)
+	id 1kOpMz-0003XM-6z
+	for mharc-grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:10 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:48492)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kOpMu-0003Ss-KS
- for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:04 -0400
-Received: from mail-ot1-x344.google.com ([2607:f8b0:4864:20::344]:32818)
+ id 1kOpMt-0003S1-Rl
+ for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:03 -0400
+Received: from mail-oo1-xc42.google.com ([2607:f8b0:4864:20::c42]:36445)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kOpMs-0002KD-Oy
- for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:04 -0400
-Received: by mail-ot1-x344.google.com with SMTP id m12so5018130otr.0
- for <grub-devel@gnu.org>; Sat, 03 Oct 2020 14:47:02 -0700 (PDT)
+ id 1kOpMr-0002K0-Ug
+ for grub-devel@gnu.org; Sat, 03 Oct 2020 17:47:03 -0400
+Received: by mail-oo1-xc42.google.com with SMTP id z1so1301917ooj.3
+ for <grub-devel@gnu.org>; Sat, 03 Oct 2020 14:47:01 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=MurjfgJq8Xj5T7uAyFe6s+Zd7OT3EhlvJq6MrL2KYyA=;
- b=xueeSfqUHyOxUKwg+1HNL/BYZ6g/XRMdyEQg90OX50ziga9hJko0nuQuvHWNCX2DuP
- w1R06Mesj66kcZI4bmidXsWx6S7VCTBawbg+fhoRTa7GwHwknMlaL7ApPs9L0W2TeU4Z
- 8teOZwZxVHrk4ayyQqPnE7jRgA8Lfjc5YOyyQi+pjOLJO+4wkm4jdBt/km4SbgdVzR0w
- z73sWq72UJhklunJfTPUiAWn4XdWDwU3EotUnV538UuJvdfyFZu3SM2g+0BZZn2/ZzWh
- rzXEAoU2O/xwD7iy8go8Zx4rGBGy3wWnQwI2qvvaILLN4hK74ImOS120DDvsEqUib7d9
- sPwQ==
+ bh=+rBFdPdMc8pe8IYjGU+MEenTkNlYBGCGJ8+1y1xGWyQ=;
+ b=qsv6bKGEu+NcbWgtB+GgzRauWOmz9l7pjb0E0Bfbx48g/5hNFDaQN4q8OIy7mPXbhZ
+ AElwH4eYFTRbrtwcFc+10JozqtS7HVt7nm1wjWNWGeEA0Y8yoo0QuifcQEFxZzZ0xuqa
+ JMDeKOiaGu0xRBdp8lbYcoWh5XjXUyNK6QctY3dIF8IPtM8JYxnQb6DNG0vcswR50f2w
+ HX/PLYaxXHBzgq8fHva6nD9GBPgKM5/9BaOX7FFi+kFKpEg4HT+qyidQfzONy/3o0n/e
+ 4eP8ss9QzEgdtekfP/LfN/U9mBebsfCMrC2877pFXMhZR5Cx+7KMhV3r3G9PWEhOAILC
+ pUXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=MurjfgJq8Xj5T7uAyFe6s+Zd7OT3EhlvJq6MrL2KYyA=;
- b=obS94xLKx9aUJHi2EMyfCZ2F3VCA8WHiXYfjDog1udsBy/luNSRJvVU41IFQrhc375
- wmBhsmRSpEMwrqr4GCCR6dk/i+h54NX5pBa3CoD0yX3Y7Y8bvLB8G9B6+81AXDJCTKrQ
- FwMnXWZ0lTxFrwdgfK6pifuAG3aRrUJY7jb25wkqBQPTgs1n0ZHRjHgx/BhbxrUo/dSz
- XJMWdUIGB0YLlJFctpP9JYCI9nXg1MKhfwciW7uMwA/riwdSs5qPCzZLqu8HqlJXB9AP
- FU7HL6t3ttX6hspNqRpU4b7tC3Ur63HYqyYrv+fl5oI8g53Mn1FE0Xl0s/NEcqwJJ48F
- +XfQ==
-X-Gm-Message-State: AOAM530RbF/ZZ5gclNiNvQ4fxs8J2TrWE+88UvC4Xxton397hbB5tIgT
- J5Q5AS8A5NOocGped9c5MiANz8UEnMK3kQ==
-X-Google-Smtp-Source: ABdhPJzn8EgJFvwD86W6ublEX2x5SbG7PmNWCtv+3SP8nwNRqyg4aVSL/uoifIoTvS8Xbby2CZiQkQ==
-X-Received: by 2002:a9d:600a:: with SMTP id h10mr6672842otj.170.1601761621509; 
- Sat, 03 Oct 2020 14:47:01 -0700 (PDT)
+ bh=+rBFdPdMc8pe8IYjGU+MEenTkNlYBGCGJ8+1y1xGWyQ=;
+ b=R0iK06duSq4TPoXGbHhVPBrGbE4l9xW0ZQl53kitV5PBit0fLP2QhkpYYK0Kf+sIN6
+ /MDETpk4Mz5goVo395/i7hzxa8UdtFxrZK3Dd4Hbi/6xRdrf+Fv+mVGaU5YuF1XjxHe7
+ UkzcUWYNiIXbsDhS94LnMJbXf2fsk7B9xOm69lW9Ym4WBahX/uZHQfO58Uoh3Deccwux
+ IJq65HM6upu2F3CcTsIJKjYPN4Exmkcv30fakfxkXc98m4agnTe9jRaauN3C/gE1ScHB
+ 0+pVoKF1UbVAB/JKj52XaTLtxgQningk2K/zYxSS9PDElwJvp2MjVq2mECR3OY5HB9eq
+ 5w2w==
+X-Gm-Message-State: AOAM530U5kWAKLV2OntjzadE0qCl3g2zCn23Q+zzLam29Q9HV6nunxSB
+ IF/TKEkhUU4dar2WRHLkAGR/PDqx7r/vcA==
+X-Google-Smtp-Source: ABdhPJwUch8Qe9OdOQKp9GjYEEowrhW1rNCtEPNHX8pTPXt2q9Ir7VUQAzJkk6YWWicglqelQyS2ag==
+X-Received: by 2002:a4a:d38c:: with SMTP id i12mr6809641oos.81.1601761620652; 
+ Sat, 03 Oct 2020 14:47:00 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2.lan ([136.49.44.103])
  by smtp.gmail.com with ESMTPSA id f26sm1495415otq.50.2020.10.03.14.47.00
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 03 Oct 2020 14:47:01 -0700 (PDT)
+ Sat, 03 Oct 2020 14:47:00 -0700 (PDT)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>, Patrick Steinhardt <ps@pks.im>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH 05/10] cryptodisk: Fix cipher IV mode 'plain64' always being
- set as 'plain'.
-Date: Sat,  3 Oct 2020 16:45:58 -0500
-Message-Id: <9cfbb3373b02ab0d6de89fae3669bf3158cc6e69.1601760922.git.development@efficientek.com>
+Subject: [PATCH 04/10] luks2: grub_cryptodisk_t->total_length is the max
+ number of device native sectors
+Date: Sat,  3 Oct 2020 16:45:57 -0500
+Message-Id: <137909929a3d158f11dc8441762bfe2cf9641fa7.1601760922.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1601760922.git.development@efficientek.com>
 References: <cover.1601760922.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::344;
- envelope-from=development@efficientek.com; helo=mail-ot1-x344.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::c42;
+ envelope-from=development@efficientek.com; helo=mail-oo1-xc42.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -18
@@ -79,36 +79,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 03 Oct 2020 21:47:05 -0000
+X-List-Received-Date: Sat, 03 Oct 2020 21:47:04 -0000
 
-When setting cipher IV mode, detection is done by prefix matching the
-cipher IV mode part of the cipher mode string.  Since "plain" matches
-"plain64", we must check for "plain64" first.  Otherwise, "plain64" will
-be detected as "plain".
+The total_length field is named confusingly because length usually refers to
+bytes, whereas in this case its really the total number of sectors on the
+device. Also counter-intuitively, grub_disk_get_size returns the total
+number of device native sectors sectors. We need to convert the sectors from
+the size of the underlying device to the cryptodisk sector size. And
+segment.size is in bytes which need to be converted to cryptodisk sectors.
+
+Also, removed an empty statement.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
-Reviewed-by: Patrick Steinhardt <ps@pks.im>
 ---
- grub-core/disk/cryptodisk.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ grub-core/disk/luks2.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 13af84dd1..a3d672f68 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -501,10 +501,10 @@ grub_cryptodisk_setcipher (grub_cryptodisk_t crypt, const char *ciphername, cons
+diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+index 7917e02cd..8e99a1820 100644
+--- a/grub-core/disk/luks2.c
++++ b/grub-core/disk/luks2.c
+@@ -424,7 +424,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+   grub_uint8_t salt[GRUB_CRYPTODISK_MAX_KEYLEN];
+   grub_uint8_t *split_key = NULL;
+   grub_size_t saltlen = sizeof (salt);
+-  char cipher[32], *p;;
++  char cipher[32], *p;
+   const gcry_md_spec_t *hash;
+   gcry_err_code_t gcry_ret;
+   grub_err_t ret;
+@@ -611,9 +611,10 @@ luks2_recover_key (grub_disk_t disk,
+       crypt->log_sector_size = sizeof (unsigned int) * 8
+ 		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
+       if (grub_strcmp (segment.size, "dynamic") == 0)
+-	crypt->total_length = grub_disk_get_size (disk) - crypt->offset;
++	crypt->total_length = (grub_disk_get_size (disk) >> (crypt->log_sector_size - disk->log_sector_size))
++			       - crypt->offset;
+       else
+-	crypt->total_length = grub_strtoull (segment.size, NULL, 10);
++	crypt->total_length = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
  
-   if (cipheriv == NULL)
-       ;
--  else if (grub_memcmp (cipheriv, "plain", sizeof ("plain") - 1) == 0)
--      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
-   else if (grub_memcmp (cipheriv, "plain64", sizeof ("plain64") - 1) == 0)
-       mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN64;
-+  else if (grub_memcmp (cipheriv, "plain", sizeof ("plain") - 1) == 0)
-+      mode_iv = GRUB_CRYPTODISK_MODE_IV_PLAIN;
-   else if (grub_memcmp (cipheriv, "benbi", sizeof ("benbi") - 1) == 0)
-     {
-       if (cipher->cipher->blocksize & (cipher->cipher->blocksize - 1)
+       ret = luks2_decrypt_key (candidate_key, disk, crypt, &keyslot,
+ 			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
 -- 
 2.27.0
 
