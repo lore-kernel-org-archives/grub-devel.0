@@ -1,58 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kQAJq-0006YE-So
-	for mharc-grub-devel@gnu.org; Wed, 07 Oct 2020 10:21:26 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40156)
+	id 1kQAJv-0006Zp-Qe
+	for mharc-grub-devel@gnu.org; Wed, 07 Oct 2020 10:21:33 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40168)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kQAJp-0006Y5-Gn
- for grub-devel@gnu.org; Wed, 07 Oct 2020 10:21:25 -0400
-Received: from mail-pl1-x642.google.com ([2607:f8b0:4864:20::642]:34035)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kQAJt-0006Yn-6b
+ for grub-devel@gnu.org; Wed, 07 Oct 2020 10:21:29 -0400
+Received: from mail-pf1-x443.google.com ([2607:f8b0:4864:20::443]:42601)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kQAJn-0002pY-BH
- for grub-devel@gnu.org; Wed, 07 Oct 2020 10:21:25 -0400
-Received: by mail-pl1-x642.google.com with SMTP id t18so1091230plo.1
- for <grub-devel@gnu.org>; Wed, 07 Oct 2020 07:21:22 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kQAJr-0002pg-3c
+ for grub-devel@gnu.org; Wed, 07 Oct 2020 10:21:28 -0400
+Received: by mail-pf1-x443.google.com with SMTP id d6so1408826pfn.9
+ for <grub-devel@gnu.org>; Wed, 07 Oct 2020 07:21:26 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=Mqz3ht/a1BKfFRvvvy7niE7+x5USSSgghc5u0kJMB9w=;
- b=NLtronOOORVnXntqzkfTqEtWY1wyilfziOyhJcfJbyRFjBTr7J77sHPhOsWzs9T/gP
- McNLHeJ16+VvveYk6d6gZk0BCLMZlNf1d9SPLysPGpA8qVaMEq1A5vSMfJwxS0nTygsW
- ZgEJ+khDW67ROUsCYWH0C0Hl7OWORxoT/YO0Y=
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=DDnNegpms78t7R6M17M7RefIDgk04VlEiT1pMx94JrQ=;
+ b=jRFdN9U0KpQe4wB1NqkHzLlbKs+d8uV6ZkauP12O2jXoIHHL/XQiLv7jcpU8s6493i
+ eYK9oihYvJlSrOW7ykiVeg4Cmze/G4Fr0lkqxIpPZ/en4RcP4g86asCxmbflDoI+yHVz
+ ugVTW/0yhu4tEdZHo3PtydovypXYRMGh8f+iU=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=Mqz3ht/a1BKfFRvvvy7niE7+x5USSSgghc5u0kJMB9w=;
- b=ptA/vFkwp7jEOlABykBeHr3MRHgRSqr+8E7N8Fg7M0z5qgumVAbBhjLs18N7CrLCuH
- eYgItHquT87aUrjT5vvkaMJHjiQFIWayDaGj4+SS29zbdxZghJKfRa7MDMa1Vy3iIdcp
- ZjVCd6DOaL91gd5ljY4rbam3W90ZdLTQADHYAuPCjadYBett6N8gzYzK1D2nw5pU44aT
- mjtIuSbD9VtkOyHi6xkiD3bSwMV1Wm7/wOgMGrwDJO3O+iHRu9b5Wrgkv4C5msZYOD1y
- pbZnThxqIg5j15sVD/AajJQa49ajyoYCwo6ATYoX3oXDHf9KqjHLPBWrtQcbJ5ALWBFo
- wMSw==
-X-Gm-Message-State: AOAM531kPTVnVZnchpFBzsxK0g8nFMuXgpxwhiZY2pgOb2puFcXQS1Ea
- yCH4w4EtrVMKB7NplOHFp/8XNtxfOr0Qqw==
-X-Google-Smtp-Source: ABdhPJyrzkcQEZPsCeRMDR5d72whPrjOf/PYwNSJ+xS7mNgQ8RdMY/QW7R/lqNegK1nXb5aNrdGsyQ==
-X-Received: by 2002:a17:90a:f184:: with SMTP id
- bv4mr2960900pjb.1.1602080481311; 
- Wed, 07 Oct 2020 07:21:21 -0700 (PDT)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=DDnNegpms78t7R6M17M7RefIDgk04VlEiT1pMx94JrQ=;
+ b=ngRV/7hBClXASWXMSfQ33JoYJkOFYFT+/nVIZHw3+YV5j59n39FG1MazLdu6Q9JplK
+ 6J4pVS2MOmDl8cV86rkqb8qxU9poeR/N2FkxFN+ngRNit52Xz5s9LSbEgKB/qa04E6+y
+ nF14VK4VzDH4dzVywNuoSz3kOxuIfiOBL4UAtEl2sVulchyWK9IL0q8HiErBkpWqKELy
+ q1rGutVtwQ/mjOLU+tcyOit4rsiWBPa28GsN4zQqnFe+mFz3ci9lT+2cyEVVqyw+BXcv
+ HMOq8BiPr6Vq3SctKg1OtZQPA9I+5QOvO2IzNbvxe0aLSoKPhlI7AeIvetnCrvXMv7BK
+ 4SQw==
+X-Gm-Message-State: AOAM531BH1kjKCStbZd/NHSgzyixDUtfcR+JrH0/QsngYX/WYPnBeMN5
+ Y8etXPrylxZrJE6UiUhAaEBJ2dgiHmRF1A==
+X-Google-Smtp-Source: ABdhPJzXdc06jED9lozP5/O7c+u6EYWSFA3PO9FD4sCW08BQxTrL/3PKS5FUeyS6b6N13b/G/YyEBA==
+X-Received: by 2002:aa7:9695:0:b029:154:5bc1:6cf8 with SMTP id
+ f21-20020aa796950000b02901545bc16cf8mr3244420pfk.14.1602080485021; 
+ Wed, 07 Oct 2020 07:21:25 -0700 (PDT)
 Received: from localhost
  (2001-44b8-111e-5c00-d027-2f4c-df69-d3d5.static.ipv6.internode.on.net.
  [2001:44b8:111e:5c00:d027:2f4c:df69:d3d5])
- by smtp.gmail.com with ESMTPSA id q6sm3317792pfn.10.2020.10.07.07.21.20
+ by smtp.gmail.com with ESMTPSA id m11sm3382987pfa.69.2020.10.07.07.21.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 07 Oct 2020 07:21:20 -0700 (PDT)
+ Wed, 07 Oct 2020 07:21:24 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, Daniel Axtens <dja@axtens.net>
-Subject: [PATCH 0/1] RFC: ieee1275: link appended-signature enforcement to
- secure boot
-Date: Thu,  8 Oct 2020 01:21:15 +1100
-Message-Id: <20201007142116.43454-1-dja@axtens.net>
+Subject: [PATCH] ieee1275: link appended-signature enforcement to /ibm,
+ secure-boot
+Date: Thu,  8 Oct 2020 01:21:16 +1100
+Message-Id: <20201007142116.43454-2-dja@axtens.net>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20201007142116.43454-1-dja@axtens.net>
+References: <20201007142116.43454-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::642;
- envelope-from=dja@axtens.net; helo=mail-pl1-x642.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::443;
+ envelope-from=dja@axtens.net; helo=mail-pf1-x443.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -20
@@ -74,101 +76,139 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Oct 2020 14:21:25 -0000
+X-List-Received-Date: Wed, 07 Oct 2020 14:21:29 -0000
 
-This patch demonstrates how secure boot on pseries machines could be
-linked to the appended signature verification I sent earlier.
+If the 'ibm,secure-boot' property of the root node is 2 or greater,
+require that the kernel pass appended-signature verification.
 
-It's a pretty big hammer at the moment - I am posting it so we can
-discuss whether this is something that would be acceptable in upstream
-grub. If it acceptable in theory I'm happy to rework it to be less
-invasive.
+Do not consider the presence of a certificate to enforce verification.
 
-(The rest of this cover letter concerns testing the entire end-to-end
-setup - signing grub, verifying signatures in grub and enforcing
-secure boot.)
-
-You can experiement with this using entirely free software.
-
-You need the following trees:
-
-https://github.com/daxtens/qemu branch pseries-secboot
-https://github.com/daxtens/SLOF branch ibm,secure-boot
-https://github.com/daxtens/grub branch ibm,secure-boot
-
-You also need:
- - a key to sign grub, and accompanying DER certificate
- - a key to sign linux, and accompanying DER certificate
-Both should have keyUsage=digitalSignature and not be CAs.
-
-Lastly you will need a working a ppc64(le) vm.
-
-Then:
-
- - build qemu. You need qemu-system-ppc64.
-
- - use xxd to convert the certificate for verifying grub into a header
-   file, and copy it in to SLOF/lib/libcrypto/certificate.h. It must
-   create variables certificate_der and certificate_der_len.
-
- - build SLOF for qemu (make qemu)
-
- - verify that you can boot your VM with new SLOF and stock grub.
-
-   To boot with new SLOF, pass -bios ./SLOF/boot_rom.bin . It should
-   boot with new slof in non-secure (default) mode.
-
-   To enable secure boot, add ",secure-boot" to your machine
-   parameter, e.g. "-M pseries,secure-boot". This should now refuse to
-   boot with an error in SLOF.
-
-   (Note that the SLOF verfication is a bit lackadaisical, it doesn't
-    stop you dropping to the all-powerful OF prompt, and it only
-    requires signatures on 32-bit binaries. -kernel vmlinux should
-    still work even in SB mode, for example. I haven't tested
-    netbooting.)
-
- - Build grub in your VM.
-
- - Build the signing key into grub, along with the appendedsig
-   module. The following incantation should give you a working but
-   non-portable grub, assuming you have grub installed on /dev/sda1:
-
-touch empty
-sign-file SHA256 grub-signing.key grub-signing-certificate.der \
-		 empty empty.signed
-SIG_SIZE=`stat -c '%s' empty.signed`
-echo "Detected signature size: $SIG_SIZE bytes"
-rm empty empty.signed
-
-GRUB_MODULES="appendedsig gcry_sha256 all_video boot btrfs cat configfile echo ext2 fat font gfxmenu gfxterm gzio halt hfsplus http iso9660 jpeg loadenv loopback linux lvm mdraid09 mdraid1x minicmd net normal part_apple part_msdos part_gpt password_pbkdf2 png reboot regexp search search_fs_uuid search_fs_file search_label serial sleep syslinuxcfg test tftp video xfs"
-
-
-./grub-install --appended-signature-size $SIG_SIZE --modules="$GRUB_MODULES" \
-	       -d ./grub-core/ /dev/sda1 -x linux-signing-certificate.der
-
-cp /boot/grub/powerpc-ieee1275/core.elf core.elf
-truncate -s -$SIG_SIZE core.elf
-sign-file SHA256 grub-signing.key grub-signing-certificate.der \
-		 core.elf core.elf.signed
-
-dd if=core.elf.signed of=/dev/sda1 
-
- - Sign your kernel, e.g.:
-
-   sign-file SHA256 linux-signing.key linux-signing-certificate.der \
-		    /boot/vmlinux /boot/vmlinux.signed
-
- - You should now be able to boot with new SLOF and qemu in
-   secure-boot mode.
-
-Daniel Axtens (1):
-  ieee1275: link appended-signature enforcement to /ibm,secure-boot
-
+Signed-off-by: Daniel Axtens <dja@axtens.net>
+---
  grub-core/commands/appendedsig/appendedsig.c | 44 +++++++++++++++-----
  grub-core/kern/ieee1275/init.c               | 26 ++++++++++++
  2 files changed, 60 insertions(+), 10 deletions(-)
 
+diff --git a/grub-core/commands/appendedsig/appendedsig.c b/grub-core/commands/appendedsig/appendedsig.c
+index 1fbc942254a7..6efe58ce8b2c 100644
+--- a/grub-core/commands/appendedsig/appendedsig.c
++++ b/grub-core/commands/appendedsig/appendedsig.c
+@@ -95,10 +95,24 @@ static char *
+ grub_env_write_sec (struct grub_env_var *var __attribute__((unused)),
+ 		    const char *val)
+ {
++  if (check_sigs == 2)
++    return grub_strdup ("forced");
+   check_sigs = (*val == '1') || (*val == 'e');
+   return grub_strdup (check_sigs ? "enforce" : "no");
+ }
+ 
++static const char *
++grub_env_read_sec (struct grub_env_var *var __attribute__ ((unused)),
++                         const char *val __attribute__ ((unused)))
++{
++  if (check_sigs == 2)
++    return "forced";
++  else if (check_sigs == 1)
++    return "enforce";
++  else
++    return "no";
++}
++
+ static grub_err_t
+ read_cert_from_file (grub_file_t f, struct x509_certificate *certificate)
+ {
+@@ -552,14 +566,20 @@ GRUB_MOD_INIT (appendedsig)
+   val = grub_env_get ("check_appended_signatures");
+   grub_dprintf ("appendedsig", "check_appended_signatures='%s'\n", val);
+ 
+-  if (val && (val[0] == '1' || val[0] == 'e'))
+-    check_sigs = 1;
+-  else
+-    check_sigs = 0;
++  if (val)
++  {
++    if (val[0] == '2' || val[0] == 'f')
++      check_sigs = 2;
++    else if (val[0] == '1' || val[0] == 'e')
++      check_sigs = 1;
++    else
++      check_sigs = 0;
++  }
+ 
+   grub_trusted_key = NULL;
+ 
+-  grub_register_variable_hook ("check_appended_signatures", 0,
++  grub_register_variable_hook ("check_appended_signatures",
++  			       grub_env_read_sec,
+ 			       grub_env_write_sec);
+   grub_env_export ("check_appended_signatures");
+ 
+@@ -603,11 +623,15 @@ GRUB_MOD_INIT (appendedsig)
+     grub_trusted_key = pk;
+   }
+ 
+-  if (!val || val[0] == '\0')
+-    {
+-      grub_env_set ("check_appended_signatures",
+-		    grub_trusted_key ? "enforce" : "no");
+-    }
++  /*
++   * When controlled by ibm,secure-boot, we don't want the presence of
++   * a certificate to enforce secure boot.
++   * if (!val || val[0] == '\0')
++   * {
++   *    grub_env_set ("check_appended_signatures",
++   *		      grub_trusted_key ? "enforce" : "no");
++   * }
++   */
+ 
+   cmd_trust =
+     grub_register_command ("trust_certificate", grub_cmd_trust,
+diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
+index fd80eed1a4fa..9c2e2aa0f5a1 100644
+--- a/grub-core/kern/ieee1275/init.c
++++ b/grub-core/kern/ieee1275/init.c
+@@ -371,6 +371,30 @@ grub_parse_cmdline (void)
+     }
+ }
+ 
++static void
++grub_get_ieee1275_secure_boot (void)
++{
++  grub_ieee1275_phandle_t root;
++  int rc;
++  grub_uint32_t is_sb;
++
++  grub_ieee1275_finddevice ("/", &root);
++
++  rc = grub_ieee1275_get_integer_property (root, "ibm,secure-boot", &is_sb,
++                                           sizeof (is_sb), 0);
++
++  /* ibm,secure-boot:
++   * 0 - disabled
++   * 1 - audit
++   * 2 - enforce
++   * 3 - enforce + OS-specific behaviour
++   *
++   * We only support enforce.
++   */
++  if (rc >= 0 && is_sb >= 2)
++    grub_env_set("check_appended_signatures", "forced");
++}
++
+ grub_addr_t grub_modbase;
+ 
+ void
+@@ -396,6 +420,8 @@ grub_machine_init (void)
+ #else
+   grub_install_get_time_ms (grub_rtc_get_time_ms);
+ #endif
++
++  grub_get_ieee1275_secure_boot ();
+ }
+ 
+ void
 -- 
 2.25.1
 
