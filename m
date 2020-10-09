@@ -1,69 +1,87 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kQAJv-0006Zp-Qe
-	for mharc-grub-devel@gnu.org; Wed, 07 Oct 2020 10:21:33 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40168)
+	id 1kQorR-00011Z-88
+	for mharc-grub-devel@gnu.org; Fri, 09 Oct 2020 05:38:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34418)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kQAJt-0006Yn-6b
- for grub-devel@gnu.org; Wed, 07 Oct 2020 10:21:29 -0400
-Received: from mail-pf1-x443.google.com ([2607:f8b0:4864:20::443]:42601)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kQAJr-0002pg-3c
- for grub-devel@gnu.org; Wed, 07 Oct 2020 10:21:28 -0400
-Received: by mail-pf1-x443.google.com with SMTP id d6so1408826pfn.9
- for <grub-devel@gnu.org>; Wed, 07 Oct 2020 07:21:26 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=DDnNegpms78t7R6M17M7RefIDgk04VlEiT1pMx94JrQ=;
- b=jRFdN9U0KpQe4wB1NqkHzLlbKs+d8uV6ZkauP12O2jXoIHHL/XQiLv7jcpU8s6493i
- eYK9oihYvJlSrOW7ykiVeg4Cmze/G4Fr0lkqxIpPZ/en4RcP4g86asCxmbflDoI+yHVz
- ugVTW/0yhu4tEdZHo3PtydovypXYRMGh8f+iU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=DDnNegpms78t7R6M17M7RefIDgk04VlEiT1pMx94JrQ=;
- b=ngRV/7hBClXASWXMSfQ33JoYJkOFYFT+/nVIZHw3+YV5j59n39FG1MazLdu6Q9JplK
- 6J4pVS2MOmDl8cV86rkqb8qxU9poeR/N2FkxFN+ngRNit52Xz5s9LSbEgKB/qa04E6+y
- nF14VK4VzDH4dzVywNuoSz3kOxuIfiOBL4UAtEl2sVulchyWK9IL0q8HiErBkpWqKELy
- q1rGutVtwQ/mjOLU+tcyOit4rsiWBPa28GsN4zQqnFe+mFz3ci9lT+2cyEVVqyw+BXcv
- HMOq8BiPr6Vq3SctKg1OtZQPA9I+5QOvO2IzNbvxe0aLSoKPhlI7AeIvetnCrvXMv7BK
- 4SQw==
-X-Gm-Message-State: AOAM531BH1kjKCStbZd/NHSgzyixDUtfcR+JrH0/QsngYX/WYPnBeMN5
- Y8etXPrylxZrJE6UiUhAaEBJ2dgiHmRF1A==
-X-Google-Smtp-Source: ABdhPJzXdc06jED9lozP5/O7c+u6EYWSFA3PO9FD4sCW08BQxTrL/3PKS5FUeyS6b6N13b/G/YyEBA==
-X-Received: by 2002:aa7:9695:0:b029:154:5bc1:6cf8 with SMTP id
- f21-20020aa796950000b02901545bc16cf8mr3244420pfk.14.1602080485021; 
- Wed, 07 Oct 2020 07:21:25 -0700 (PDT)
-Received: from localhost
- (2001-44b8-111e-5c00-d027-2f4c-df69-d3d5.static.ipv6.internode.on.net.
- [2001:44b8:111e:5c00:d027:2f4c:df69:d3d5])
- by smtp.gmail.com with ESMTPSA id m11sm3382987pfa.69.2020.10.07.07.21.23
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 07 Oct 2020 07:21:24 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: grub-devel@gnu.org
-Cc: rashmica.g@gmail.com, alastair@d-silva.org, Daniel Axtens <dja@axtens.net>
-Subject: [PATCH] ieee1275: link appended-signature enforcement to /ibm,
- secure-boot
-Date: Thu,  8 Oct 2020 01:21:16 +1100
-Message-Id: <20201007142116.43454-2-dja@axtens.net>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20201007142116.43454-1-dja@axtens.net>
-References: <20201007142116.43454-1-dja@axtens.net>
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kQorP-00011S-CD
+ for grub-devel@gnu.org; Fri, 09 Oct 2020 05:38:47 -0400
+Received: from out2-smtp.messagingengine.com ([66.111.4.26]:38291)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kQorN-00053R-GF
+ for grub-devel@gnu.org; Fri, 09 Oct 2020 05:38:47 -0400
+Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
+ by mailout.nyi.internal (Postfix) with ESMTP id 535B35C00ED;
+ Fri,  9 Oct 2020 05:38:43 -0400 (EDT)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute1.internal (MEProxy); Fri, 09 Oct 2020 05:38:43 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm2; bh=AQcMA7hAD5+5rRYQoSqaxo2O0+5
+ kXl6Gydw1dZfZazw=; b=K4asHv+fqXwJWuahHN3HEXF0QXiVY6RtYUuhuO0aUPi
+ cOdCKGLmSQaz18AWCekw5M3rR3xWMh13LP505Sn3XTGRDLBU/Xsh9vPHwjs75daX
+ HJKepk3G1M7MFixmj/ju89qXFdUVE0lUhWrImdjeJ7UkpAy7KKPENRY5bDoijGkN
+ 3opAMavpjIzW/oUXCSK0xD1rRoTfDGKDXEofMvbWax60Omy9zj1j4lEMSsWmAO13
+ 8eSsuM4Nau/KYgWiFHGLrWGQ25M1wFS1H7MVZ8ld/zH28+EwhA5yAbfLKMg0XJir
+ zBtU2Ajt0p89INPbCOWw7izz5v6FGfOMMSx6lLealAw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=AQcMA7
+ hAD5+5rRYQoSqaxo2O0+5kXl6Gydw1dZfZazw=; b=pP38g/c6Xi4zQi80/5tTb9
+ zAcqEuN5OrNS5OkTxfSYwgbP58/7A4l/N6kkEweYyCy2Y4LCYqbjsUsHl9cNNgz5
+ 5VARlZ8oZsPH+5Curv3Ruk/NGW/ZWv8EjmiqXbXio4qlOmy8tRRyvPsbrm1uro/z
+ oMZ0WnarHI8AmvIh9Lvn0TK3t4dlXxkWAmq+Io0Pge+4QJg7YI46l31ObiI2w294
+ 5+4QNFGHrOo2q9pemeS1WqBgdf+LxkmtilSw8o+1RvWOjmcoiVTakaVQ8qtUI3jr
+ kKTnMLI8NqFZiIJbLQ4r0ghHN4TSY+7OKGtva0hDmF7KsJJz2QBbeUxxKltZDI4Q
+ ==
+X-ME-Sender: <xms:oi-AXz0NqfeMVOySaCXwpGqKUrxh39uYH4B3BxoNXJAuNSwDIUkhrA>
+ <xme:oi-AXyGNEbdnWrdvYERbLESKpSKURCETBKFghCA2QeJd5b2sE9oAktFxELnexPjz9
+ 0Y46z2SRfC_RhS2BQ>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedujedrhedugddulecutefuodetggdotefrodftvf
+ curfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfghnecu
+ uegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmdenuc
+ fjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhrihgt
+ khcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvghrnh
+ epheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfhnecu
+ kfhppeejkedrheegrdefvddrudefgeenucevlhhushhtvghrufhiiigvpedtnecurfgrrh
+ grmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
+X-ME-Proxy: <xmx:oi-AXz4VEWcEgMCNFPCiN7OigGdcYhl_1bBqNEq554eFHttu4HW_oQ>
+ <xmx:oi-AX40rZ9m5NvTOdQNpxqKQBe4pqHX73g8gmvTc1FXwHniA7Rhn8w>
+ <xmx:oi-AX2H9TepplQ2Lh9bgCtfhZc5jq-jQ6xxYq3Q__eY9aPq7Ew2RAw>
+ <xmx:oy-AXxNcqKGCF_dZxWkIV0vpgmmkPdJeariIQCYmAgiOGGdyzR7I1A>
+Received: from vm-mail.pks.im
+ (dynamic-078-054-032-134.78.54.pool.telefonica.de [78.54.32.134])
+ by mail.messagingengine.com (Postfix) with ESMTPA id 3AC1B3064610;
+ Fri,  9 Oct 2020 05:38:42 -0400 (EDT)
+Received: from localhost (tanuki [10.192.0.23])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 20f451e9
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Fri, 9 Oct 2020 09:38:38 +0000 (UTC)
+Date: Fri, 9 Oct 2020 11:38:42 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v2 01/10] luks2: Fix use of incorrect index and some
+ grub_error() messages.
+Message-ID: <20201009093842.GA2088@tanuki>
+References: <cover.1601765266.git.development@efficientek.com>
+ <80dd653c989818e86f219cbfc83be9115c06ccd2.1601765266.git.development@efficientek.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::443;
- envelope-from=dja@axtens.net; helo=mail-pf1-x443.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -20
-X-Spam_score: -2.1
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="mYCpIKhGyMATD0i+"
+Content-Disposition: inline
+In-Reply-To: <80dd653c989818e86f219cbfc83be9115c06ccd2.1601765266.git.development@efficientek.com>
+Received-SPF: pass client-ip=66.111.4.26; envelope-from=ps@pks.im;
+ helo=out2-smtp.messagingengine.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/09 05:22:33
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -27
+X-Spam_score: -2.8
 X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -76,140 +94,108 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 07 Oct 2020 14:21:29 -0000
+X-List-Received-Date: Fri, 09 Oct 2020 09:38:47 -0000
 
-If the 'ibm,secure-boot' property of the root node is 2 or greater,
-require that the kernel pass appended-signature verification.
 
-Do not consider the presence of a certificate to enforce verification.
+--mYCpIKhGyMATD0i+
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Daniel Axtens <dja@axtens.net>
----
- grub-core/commands/appendedsig/appendedsig.c | 44 +++++++++++++++-----
- grub-core/kern/ieee1275/init.c               | 26 ++++++++++++
- 2 files changed, 60 insertions(+), 10 deletions(-)
+On Sat, Oct 03, 2020 at 05:55:25PM -0500, Glenn Washburn wrote:
+> When looping over the digests and segments, the loop variable is j, but t=
+he
+> variable i is used to index in the the digests and segments json array. T=
+he
+> variable i is the keyslot index. Similarly, there are several grub_error()
+> statements using the wrong index in constructing the error string.
+>=20
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
 
-diff --git a/grub-core/commands/appendedsig/appendedsig.c b/grub-core/commands/appendedsig/appendedsig.c
-index 1fbc942254a7..6efe58ce8b2c 100644
---- a/grub-core/commands/appendedsig/appendedsig.c
-+++ b/grub-core/commands/appendedsig/appendedsig.c
-@@ -95,10 +95,24 @@ static char *
- grub_env_write_sec (struct grub_env_var *var __attribute__((unused)),
- 		    const char *val)
- {
-+  if (check_sigs == 2)
-+    return grub_strdup ("forced");
-   check_sigs = (*val == '1') || (*val == 'e');
-   return grub_strdup (check_sigs ? "enforce" : "no");
- }
- 
-+static const char *
-+grub_env_read_sec (struct grub_env_var *var __attribute__ ((unused)),
-+                         const char *val __attribute__ ((unused)))
-+{
-+  if (check_sigs == 2)
-+    return "forced";
-+  else if (check_sigs == 1)
-+    return "enforce";
-+  else
-+    return "no";
-+}
-+
- static grub_err_t
- read_cert_from_file (grub_file_t f, struct x509_certificate *certificate)
- {
-@@ -552,14 +566,20 @@ GRUB_MOD_INIT (appendedsig)
-   val = grub_env_get ("check_appended_signatures");
-   grub_dprintf ("appendedsig", "check_appended_signatures='%s'\n", val);
- 
--  if (val && (val[0] == '1' || val[0] == 'e'))
--    check_sigs = 1;
--  else
--    check_sigs = 0;
-+  if (val)
-+  {
-+    if (val[0] == '2' || val[0] == 'f')
-+      check_sigs = 2;
-+    else if (val[0] == '1' || val[0] == 'e')
-+      check_sigs = 1;
-+    else
-+      check_sigs = 0;
-+  }
- 
-   grub_trusted_key = NULL;
- 
--  grub_register_variable_hook ("check_appended_signatures", 0,
-+  grub_register_variable_hook ("check_appended_signatures",
-+  			       grub_env_read_sec,
- 			       grub_env_write_sec);
-   grub_env_export ("check_appended_signatures");
- 
-@@ -603,11 +623,15 @@ GRUB_MOD_INIT (appendedsig)
-     grub_trusted_key = pk;
-   }
- 
--  if (!val || val[0] == '\0')
--    {
--      grub_env_set ("check_appended_signatures",
--		    grub_trusted_key ? "enforce" : "no");
--    }
-+  /*
-+   * When controlled by ibm,secure-boot, we don't want the presence of
-+   * a certificate to enforce secure boot.
-+   * if (!val || val[0] == '\0')
-+   * {
-+   *    grub_env_set ("check_appended_signatures",
-+   *		      grub_trusted_key ? "enforce" : "no");
-+   * }
-+   */
- 
-   cmd_trust =
-     grub_register_command ("trust_certificate", grub_cmd_trust,
-diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
-index fd80eed1a4fa..9c2e2aa0f5a1 100644
---- a/grub-core/kern/ieee1275/init.c
-+++ b/grub-core/kern/ieee1275/init.c
-@@ -371,6 +371,30 @@ grub_parse_cmdline (void)
-     }
- }
- 
-+static void
-+grub_get_ieee1275_secure_boot (void)
-+{
-+  grub_ieee1275_phandle_t root;
-+  int rc;
-+  grub_uint32_t is_sb;
-+
-+  grub_ieee1275_finddevice ("/", &root);
-+
-+  rc = grub_ieee1275_get_integer_property (root, "ibm,secure-boot", &is_sb,
-+                                           sizeof (is_sb), 0);
-+
-+  /* ibm,secure-boot:
-+   * 0 - disabled
-+   * 1 - audit
-+   * 2 - enforce
-+   * 3 - enforce + OS-specific behaviour
-+   *
-+   * We only support enforce.
-+   */
-+  if (rc >= 0 && is_sb >= 2)
-+    grub_env_set("check_appended_signatures", "forced");
-+}
-+
- grub_addr_t grub_modbase;
- 
- void
-@@ -396,6 +420,8 @@ grub_machine_init (void)
- #else
-   grub_install_get_time_ms (grub_rtc_get_time_ms);
- #endif
-+
-+  grub_get_ieee1275_secure_boot ();
- }
- 
- void
--- 
-2.25.1
+Reviewed-by: Patrick Steinhardt <ps@pks.im>
 
+> ---
+>  grub-core/disk/luks2.c | 14 +++++++-------
+>  1 file changed, 7 insertions(+), 7 deletions(-)
+>=20
+> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> index 31d7166fc..2241e0312 100644
+> --- a/grub-core/disk/luks2.c
+> +++ b/grub-core/disk/luks2.c
+> @@ -275,34 +275,34 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_lu=
+ks2_digest_t *d, grub_luks2_s
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get digests");
+>    for (j =3D 0; j < size; j++)
+>      {
+> -      if (grub_json_getchild (&digest, &digests, i) ||
+> +      if (grub_json_getchild (&digest, &digests, j) ||
+>            grub_json_getchild (&digest, &digest, 0) ||
+>            luks2_parse_digest (d, &digest))
+> -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRI=
+uGRUB_SIZE, i);
+> +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRI=
+uGRUB_SIZE, j);
+> =20
+>        if ((d->keyslots & (1 << idx)))
+>  	break;
+>      }
+>    if (j =3D=3D size)
+> -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot=
+ %"PRIuGRUB_SIZE);
+> +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot=
+ %"PRIuGRUB_SIZE, i);
+> =20
+>    /* Get segment that matches the digest. */
+>    if (grub_json_getvalue (&segments, root, "segments") ||
+>        grub_json_getsize (&size, &segments))
+>      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get segments");
+> -  for (j =3D 0; j < size; j++)
+> +  for (i =3D j, j =3D 0; j < size; j++)
+>      {
+> -      if (grub_json_getchild (&segment, &segments, i) ||
+> +      if (grub_json_getchild (&segment, &segments, j) ||
+>  	  grub_json_getuint64 (&idx, &segment, NULL) ||
+>  	  grub_json_getchild (&segment, &segment, 0) ||
+>            luks2_parse_segment (s, &segment))
+> -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PR=
+IuGRUB_SIZE, i);
+> +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PR=
+IuGRUB_SIZE, j);
+> =20
+>        if ((d->segments & (1 << idx)))
+>  	break;
+>      }
+>    if (j =3D=3D size)
+> -    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %=
+"PRIuGRUB_SIZE);
+> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %=
+"PRIuGRUB_SIZE, i);
+> =20
+>    return GRUB_ERR_NONE;
+>  }
+> --=20
+> 2.27.0
+>=20
+
+--mYCpIKhGyMATD0i+
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl+AL6EACgkQVbJhu7ck
+PpTZLw/8ClWcY8GPE4BdUm1JTt1xcXCTaRfI0a84N/wRaV6GmCMx91HiEP2jL/0c
+PN0aztHcaF6HXj348EvbYde5OOcA8ZPu8ZVlJCAbsYNyYy6QTK4kSy46xR5cMXpm
+LnctKmfHdloltbiG7LR5PCtsy3enftZpsqzgknPRu85TlFmOKahQ8nbZPDU4oqYO
+7aK15VzB6sITPJyZ7Frn58vf3XwGM+1Z46Phpz6noJaG+i/ApiIhzy1nN9dkhUTU
+u3Y/aj3pQZMUyGPlvghmau7q/K+MSHZJeR3Ujj3Nv3lWYjoWmYowuaqoX7vUK/CB
+3K8Iv2XejOJ0PX27LF4KvV+XJgF0WzRwaYZBJwuY7X7AVT03luPqyMcb7dE7UYgh
+lL05DvK+Sdh+uZlstjBUnRcR6I1GZfLi6R8Aq9OE/DpNJZTrEiZAh8RI1t8L6dkT
+ejc5bhttDwRiQW0Xx5fty3jxRb98uY0BR/t0hGdiRajOqfsBwrlCkR8hE47uB0uU
+RPBYtIwghe/aANOxCOn3h2pCYUa+v5lc216nErNUjxo3cw7bpN8kw5w82iAmvP6i
+jzWY0uFixA1oGSF/vsDkIfvY3zjX9+Y6RON9jTWpgCrl0gBOC0Au+Vratsl4oOhh
+RO0fJFAQz7lktRF2yDWLDXfz/CQrymGuMqjAjBoe+x0pf3SJa2I=
+=cxi4
+-----END PGP SIGNATURE-----
+
+--mYCpIKhGyMATD0i+--
 
