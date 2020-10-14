@@ -1,53 +1,54 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kShR0-0001IR-M0
-	for mharc-grub-devel@gnu.org; Wed, 14 Oct 2020 10:07:18 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58922)
+	id 1kShWZ-0004Sb-Jk
+	for mharc-grub-devel@gnu.org; Wed, 14 Oct 2020 10:13:03 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60548)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1kShQz-0001IH-94
- for grub-devel@gnu.org; Wed, 14 Oct 2020 10:07:17 -0400
-Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636]:34915)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1kShWY-0004RQ-Lf
+ for grub-devel@gnu.org; Wed, 14 Oct 2020 10:13:02 -0400
+Received: from mail-ed1-x532.google.com ([2a00:1450:4864:20::532]:35514)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1kShQw-0002U1-Io
- for grub-devel@gnu.org; Wed, 14 Oct 2020 10:07:16 -0400
-Received: by mail-ej1-x636.google.com with SMTP id p5so2220994ejj.2
- for <grub-devel@gnu.org>; Wed, 14 Oct 2020 07:07:12 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1kShWW-0003FJ-KU
+ for grub-devel@gnu.org; Wed, 14 Oct 2020 10:13:02 -0400
+Received: by mail-ed1-x532.google.com with SMTP id cq12so3310113edb.2
+ for <grub-devel@gnu.org>; Wed, 14 Oct 2020 07:13:00 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
- bh=LZQ2QrNG2lA8GnzkdXpOoitJYPbqfASogcZmX7hxZ7g=;
- b=eQ2yFeIOw8Y9gDpC+83M8ubJrFNgBtvsM1efsr4r94z1WNMsJVGHsC9H4RSimLtSYL
- 45Hjp6WwniAFP+P/vl1PgVx/JFQ6iCEdnOIbY/Jx3MQgkv/QJoQfOydiPTHtEBFA/0To
- RDCZf28dnsYEBpUZabZ/W2sYvCxb6Yv8ZvTAGN/PyZuPXqrP39jLNqoR4/ZRGL9a/lQH
- w3fevsnnsDor7FoyPUl7hcQboGg+UpqXs16+Zp2fSeTxK3kl2blHTFBaNCyRTE7sdPVu
- JntrYZn8U95WDMHDa1q4BRJTbhImN2xM28o8ImcXZbN2zKctQSYV0SwN7ZkR1LG9bPPR
- EF8g==
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=CCb88cHqmr0zaullS0t7VWp7yttfr/9abfINSUiKzu0=;
+ b=tsw4rDZKBKsK3shlwHeQ2EIlzRggb/Tl6hnShqY8itXSg1LYFl4s4Uj1/N1loTzbsv
+ BAfWF+jJ1CdDddk+glVc6EYEVb3E8Y9I1WYL5DTXnx153iPSSad9tp1pDKcjPSKktTL2
+ iU1FoCV7+bGgIvVc80BPKuMUsx0mGQoveS1SNQHmHZgwtsXHcsj5IRM9JUkUJSMTX9J/
+ y7gEtRKsK90K0lB+WXVFH4KikxhKIL2vR+MtTOwPFJQ2YgBENJbNxh7EA/4RsuQfmc/P
+ XpGBTdvqLeyQruoRVYqr8CSGoiBWdatHrgpOHYjuKokeqZiN21ajyJMBWSesWpUqnWi7
+ Y5eQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to;
- bh=LZQ2QrNG2lA8GnzkdXpOoitJYPbqfASogcZmX7hxZ7g=;
- b=OMBN6tzxMv5q/r2R5AlsV6+hNN3SeKp5/93xjwle+8aqOGhnXH4OjKdy2cVSVTJFk5
- tJMnDjzLCDzXhhB1vUyE6wruEtKL02s5cBF7FjPtE9e0pRLr5fj668NG51AyzY6cGoRx
- m9InVGCxhvHo35MVCTGYr48tzTuZwyPabZiS7UPSi9dMheaZytNClM3x8JfvDOAEZvmR
- VmIGTe0GbP6yNgykJllUWWrJCdhyFeWzNI7bdfQBOjztRJV2rjnVmVY1ZAzkmqJ3MPfb
- EBFOlqK+gIyzp6uUrR8uSDjT3XbKriFJJbfQCr2ZtkPnT81beS+aKJqAMrU3VnuLLqEU
- nx6Q==
-X-Gm-Message-State: AOAM531wvEovO7lWEc1wsM/zqu59aAzKY6Rk+nhab2O9ag3Rj441MC6j
- /rprpN/lPCk6v9+bmxyulDIFnua6cNsXc1BDOq+JTLYv
-X-Google-Smtp-Source: ABdhPJzaKHoHa6oqB3SZPo+VUUa4ywWigoaiWT9DnerQQeIm+24GQP3YAk5z2+rlvpo3HFPAtLPZSRvZsFHqjmAx3Nk=
-X-Received: by 2002:a17:906:8c6:: with SMTP id
- o6mr5441038eje.304.1602684430981; 
- Wed, 14 Oct 2020 07:07:10 -0700 (PDT)
+ :message-id:subject:to:cc;
+ bh=CCb88cHqmr0zaullS0t7VWp7yttfr/9abfINSUiKzu0=;
+ b=Z5heS6WLt58kHH80h1GOTTYT90NYMcncUWr4Dk8L7IabzjbvBI9z2Rh+SiE3I5Yx5L
+ gp7VM45hdXv40f0NUgbwUIxIjFSY3I+l3DgALEU7AUKxQI+fAAlw+px1symK7Ak5uyj2
+ TuqecvCzOCQcLAHF43qASy5/pDSxdJMrV8zdq4d+/dGssYKrvhbswaCf9WDNY0UROg7i
+ UYPMGKfhtrdqMRsT+7I1IDoMRPYs4lUkbA2FIX//VMpo8t3p15lnh1brO5SeXa29Sl2V
+ 97E39r6zhV1ibXMcClsaCOZDV2yxUzUHGB7RpLhURfUfqdaW/7OKuwexH+WS75rrijvR
+ MyRw==
+X-Gm-Message-State: AOAM5335qBG5GrIxWu8KF5Zy3OCsd7mVdQh8qMrqke6l8hRFd+EkpM+A
+ 6IpeKHWBg0KKyoRv8GdbRK64xwsIdFz7hhqfTl+xZ5U/
+X-Google-Smtp-Source: ABdhPJzYOdj1vsWiaFa/Ru/AqvetgPFvhD9d83w5tkxAw8YLfQteGp3tNulJ9raLbN7XQ3MIuYDzYqS7oeQ5lsBIwG0=
+X-Received: by 2002:a50:e8cc:: with SMTP id l12mr5440532edn.29.1602684778297; 
+ Wed, 14 Oct 2020 07:12:58 -0700 (PDT)
 MIME-Version: 1.0
 References: <a4360f95-49df-03cd-6878-82ff97244fed@linux.alibaba.com>
 In-Reply-To: <a4360f95-49df-03cd-6878-82ff97244fed@linux.alibaba.com>
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Wed, 14 Oct 2020 16:06:57 +0200
-Message-ID: <CAEaD8JOpwaW=mbV--iE496X9hnR0uqnTFiUCKhFXvuTwBZcnAg@mail.gmail.com>
+Date: Wed, 14 Oct 2020 16:12:45 +0200
+Message-ID: <CAEaD8JOoZ-AyJ-7nLP6WxU2rO9gtT+Em6g-u_bpxfU3aN_=X0A@mail.gmail.com>
 Subject: Re: Why Lua support was removed
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: multipart/alternative; boundary="0000000000003221df05b1a20cd6"
-Received-SPF: pass client-ip=2a00:1450:4864:20::636;
- envelope-from=phcoder@gmail.com; helo=mail-ej1-x636.google.com
+Cc: Daniel Kiper <daniel.kiper@oracle.com>, 
+ Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
+Content-Type: multipart/alternative; boundary="000000000000e5bc6b05b1a220a7"
+Received-SPF: pass client-ip=2a00:1450:4864:20::532;
+ envelope-from=phcoder@gmail.com; helo=mail-ed1-x532.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -20
@@ -69,14 +70,20 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 14 Oct 2020 14:07:17 -0000
+X-List-Received-Date: Wed, 14 Oct 2020 14:13:02 -0000
 
---0000000000003221df05b1a20cd6
+--000000000000e5bc6b05b1a220a7
 Content-Type: text/plain; charset="UTF-8"
 
-Lua is not part of official grub. You need to add grub-contrib for it to
-work. If you still have problem even with grub-contrib enabled please let
-me know
+Here is the repo: https://savannah.nongnu.org/git/?group=grub-extras
+As to why is not in main repo:
+1) it's a different license
+2) it's a large codebase compared to grub itself
+3) it's useful only in edge cases
+
+So it was kept in separate repo
+If you have any trouble please let me know
+
 
 On Wed, 14 Oct 2020, 10:34 Tianjia Zhang, <tianjia.zhang@linux.alibaba.com>
 wrote:
@@ -103,18 +110,23 @@ wrote:
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 >
 
---0000000000003221df05b1a20cd6
+--000000000000e5bc6b05b1a220a7
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<div dir=3D"auto">Lua is not part of official grub. You need to add grub-co=
-ntrib for it to work. If you still have problem even with grub-contrib enab=
-led please=C2=A0let me know</div><br><div class=3D"gmail_quote"><div dir=3D=
-"ltr" class=3D"gmail_attr">On Wed, 14 Oct 2020, 10:34 Tianjia Zhang, &lt;<a=
- href=3D"mailto:tianjia.zhang@linux.alibaba.com">tianjia.zhang@linux.alibab=
-a.com</a>&gt; wrote:<br></div><blockquote class=3D"gmail_quote" style=3D"ma=
-rgin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex">Hi everyone,<b=
-r>
+<div dir=3D"auto">Here is the repo:=C2=A0<a href=3D"https://savannah.nongnu=
+.org/git/?group=3Dgrub-extras">https://savannah.nongnu.org/git/?group=3Dgru=
+b-extras</a><div dir=3D"auto">As to why is not in main repo:</div><div dir=
+=3D"auto">1) it&#39;s a different license</div><div dir=3D"auto">2) it&#39;=
+s a large codebase compared to grub itself</div><div dir=3D"auto">3) it&#39=
+;s useful only in edge cases</div><div dir=3D"auto"><br></div><div dir=3D"a=
+uto">So it was kept in separate repo</div><div dir=3D"auto">If you have any=
+ trouble please let me know</div><div dir=3D"auto"><br></div></div><br><div=
+ class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr">On Wed, 14 Oct=
+ 2020, 10:34 Tianjia Zhang, &lt;<a href=3D"mailto:tianjia.zhang@linux.aliba=
+ba.com">tianjia.zhang@linux.alibaba.com</a>&gt; wrote:<br></div><blockquote=
+ class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #ccc soli=
+d;padding-left:1ex">Hi everyone,<br>
 <br>
 I want to use lua to do some logic on grub, which needs to be embedded <br>
 in the lua interpreter. I found that grub supports lua as early as 2009, <b=
@@ -142,5 +154,5 @@ rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
 rub-devel</a><br>
 </blockquote></div>
 
---0000000000003221df05b1a20cd6--
+--000000000000e5bc6b05b1a220a7--
 
