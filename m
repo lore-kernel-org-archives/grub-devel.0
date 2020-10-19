@@ -1,78 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kUY3g-0006AU-P1
-	for mharc-grub-devel@gnu.org; Mon, 19 Oct 2020 12:30:52 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:32838)
+	id 1kUeKU-0000UV-1M
+	for mharc-grub-devel@gnu.org; Mon, 19 Oct 2020 19:12:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40608)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1kUY3d-000681-JD
- for grub-devel@gnu.org; Mon, 19 Oct 2020 12:30:50 -0400
-Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434]:33688)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1kUeKR-0000UK-JZ
+ for grub-devel@gnu.org; Mon, 19 Oct 2020 19:12:35 -0400
+Received: from mail-oi1-x22f.google.com ([2607:f8b0:4864:20::22f]:35668)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1kUY3Z-0005Ni-QT
- for grub-devel@gnu.org; Mon, 19 Oct 2020 12:30:49 -0400
-Received: by mail-wr1-x434.google.com with SMTP id b8so478364wrn.0
- for <grub-devel@gnu.org>; Mon, 19 Oct 2020 09:30:44 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1kUeKO-0007Tk-6B
+ for grub-devel@gnu.org; Mon, 19 Oct 2020 19:12:35 -0400
+Received: by mail-oi1-x22f.google.com with SMTP id w141so5113oia.2
+ for <grub-devel@gnu.org>; Mon, 19 Oct 2020 16:12:31 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=akeo-ie.20150623.gappssmtp.com; s=20150623;
- h=subject:to:references:from:message-id:date:user-agent:mime-version
- :in-reply-to:content-language:content-transfer-encoding;
- bh=OvDGCoP47qFGQ7AY+gagPCT0SBI/4tf/MELgSASdZNA=;
- b=XyfiJKv+G73BKTAPFNNBhnlsNqrtHzXcY8L9cEt+W4kFO/mR9UPWYqeXqJYf+eObP2
- eelt+HQDL40qF5f5ouAbpo9NgvOd7YGKsNAVSOkIxwsvOvbfAlC0Cpl6AxJ6J5oS9njF
- H85W2B6oejtRlBLppjM/8Zh7LxsnQfAWQzGdEkczxqUnw7OCjDAF/A4K8tRzHsT+91Pn
- orC42CcRYNci7Ge23oMfgKkdrTHvHXn3rHvli4SUKPFHCLxNHbmnmomcF2GWKBYqMgui
- UtcG4iQNjzbW9hYy4cUO9xaofeOLXH/33nZ7sc4i4ATlzAtOGL6Bjk3NUZiu4PsFS+Fp
- 3z3w==
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=7eXnO0NLD1fiSViSY42fUbH+mNCck74lXKHGXFvp0Dw=;
+ b=H3d6lewI1DW6s/bVfvLVwcwO16JqqJZhpqPInCEzqAvIJQuzKkWHbND7ISr0YczwNS
+ CTW0Mz0gp9PNxtEniOjZt3OnjUtQODIHlHOLZ+DEP7VA8297ELTkhC5Va0TUDJQnbbGS
+ jMUcaK0dhrLDBMTtdfclNhUlDxXRQyXC6mAO00B3xeVzI4CQUdcCN9Mp1XYQQklDJpKC
+ wTN/Lp64x9ubwnUAzPF0hPZO2/epWQXbgIePmlfJHTQ6CD6gPBKGJD/ap4g3mXii4vpj
+ xI+lAtvJs0qBdjge+dfqL9NjSXsu59KODfLX+GTZRBNARpcvi2VPTDfVxIsDRLFU8hkN
+ qusw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=OvDGCoP47qFGQ7AY+gagPCT0SBI/4tf/MELgSASdZNA=;
- b=dQGoVg7InRDbj4P88wGYI6XgXsd630OZWU2CjxG+yGpjtLzzSwsAx0TeCI4gPwqUM6
- 8bhpNt0uYuFCjA91SBfKS0qqxsgWEggQX/+OHp/WMQsMStz7Go+iooR6q2RWsAIP9U+g
- AHpFA7YP6CybndcI9IhpHBHlJD/qPAnZa/F8UIYWmss0yQd9NCNxJZ6m9rOosXzRJJbE
- hMQ7YzX7HN++0Z6bODZhsE/SL2GzOp8kgmEdfdjXIJVvze1CRT5rOJuLaE8AUSuKUe35
- 1hAdpHley5/KEwKlvJMHF7s1laAexRi4t3cxkUeYdnwgK4JVFWvYw08x0mW2pzMoEcX0
- 0gew==
-X-Gm-Message-State: AOAM530oACjn2QFl+dpCDCt/27w6fdkjOtkgs5DQgy2E9Sg3Vzi21HIv
- cksciZacWgPmvlMUQXNyELQmtJaMWYDhIfKQ
-X-Google-Smtp-Source: ABdhPJyCnkocXCHnTcKG7t0qjWsS5NTL4f73Ni9bxWGr7YdIBbiDgY1uxYvihn5wEAg4U7oP/EQVQA==
-X-Received: by 2002:adf:dd89:: with SMTP id x9mr58399wrl.284.1603125042787;
- Mon, 19 Oct 2020 09:30:42 -0700 (PDT)
-Received: from [10.0.0.122] ([84.203.73.134])
- by smtp.googlemail.com with ESMTPSA id j13sm262088wru.86.2020.10.19.09.30.41
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 19 Oct 2020 09:30:41 -0700 (PDT)
-Subject: Re: GRUB 2.06 release
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=7eXnO0NLD1fiSViSY42fUbH+mNCck74lXKHGXFvp0Dw=;
+ b=Bd//0wwVxq/xCH0as5f4Hw+hD+5B5rxeL+Keo4hR+S1oklf+8E85Bers6jVZKOW/wI
+ fLHvojIpG4+/JJlIncDlr8bDDjW7GYvVJ+L198m9x0A07gdUVViDQiiBMgO82eWbANqO
+ acdD3jdTfgMn9VMTeKRyOgjVJ0Vs5VEWEx3ZHYKch15go5o4de23MCKhNgFi/GvvVsS7
+ 9FXwEqLqcVX+nLnvdWRxwMEYR5GhF724PbdtKgVWUz0Wj9zt8ghPo6dOdU2Z5dY7rsRE
+ dY96aqRRIedQPv1riOkmMuFmcz+j80tMGdOrbUbmO2RKuMIEnrClzeU6P5bISW152l8X
+ CuDQ==
+X-Gm-Message-State: AOAM533B959k+gqjAwwCBAlCohLaLNwY8UYCuqc+JnbC3FVn7CxZUJh0
+ x8pv86+42T2vpOidQL+s/8OTFZ4BVwzjdw==
+X-Google-Smtp-Source: ABdhPJzLFzpjZFBrmy3GhxOLdgwFoOGeCmpjtandoSDztb6VARGK+Zx29/jnqs8lsaZYXvVP32pusA==
+X-Received: by 2002:aca:5347:: with SMTP id h68mr91251oib.161.1603149149606;
+ Mon, 19 Oct 2020 16:12:29 -0700 (PDT)
+Received: from localhost.localdomain
+ (47-218-232-180.bcstcmtk03.res.dyn.suddenlink.net. [47.218.232.180])
+ by smtp.gmail.com with ESMTPSA id d27sm310848otc.6.2020.10.19.16.12.28
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 19 Oct 2020 16:12:28 -0700 (PDT)
+From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
-References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
- <20200303172603.2dm67gmy7ga7hj6k@tomti.i.net-space.pl>
- <20200311104735.3kzh5pqtln5h5dxq@tomti.i.net-space.pl>
- <20200316164129.vd2ujvqim3bcnzjt@tomti.i.net-space.pl>
- <20200422102440.jtb2qmvw7zt6t42n@tomti.i.net-space.pl>
- <20200529120729.4qa7bonugkkuannp@tomti.i.net-space.pl>
- <20200729174643.mlv6ip6jcf4bpcde@tomti.i.net-space.pl>
-From: Pete Batard <pete@akeo.ie>
-Message-ID: <1b09ca4d-af2a-ffc3-21e5-cf5ea21d8138@akeo.ie>
-Date: Mon, 19 Oct 2020 17:30:41 +0100
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:68.0) Gecko/20100101
- Thunderbird/68.12.1
+Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v3 00/10] Cryptodisk fixes for v2.06 redux
+Date: Mon, 19 Oct 2020 18:09:48 -0500
+Message-Id: <cover.1603148098.git.development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
+In-Reply-To: <20201009100122.GH2088@tanuki>
+References: <20201009100122.GH2088@tanuki>
 MIME-Version: 1.0
-In-Reply-To: <20200729174643.mlv6ip6jcf4bpcde@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-GB
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::434; envelope-from=pete@akeo.ie;
- helo=mail-wr1-x434.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22f;
+ envelope-from=development@efficientek.com; helo=mail-oi1-x22f.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -85,59 +79,174 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 19 Oct 2020 16:30:51 -0000
+X-List-Received-Date: Mon, 19 Oct 2020 23:12:35 -0000
 
-Hi Daniel,
+Heres an updated patch series which addresses comment from Patrick. The only
+code change is adding a slot_key member to grub_luks2_keyslot and using that
+instead of an extra out parameter to luks2_get_keyslot.
 
-On 2020.07.29 18:46, Daniel Kiper wrote:
-> I think this link [1] will explain my long absence... Sorry about that.
-> 
-> I am going to go back to GRUB work next week. I will triage all the patches
-> and take all (obvious) fixes. Then I will release rc1 ASAP... All new features
-> will be taken after 2.06 release.
-> 
-> Daniel
-> 
-> [1] https://lists.gnu.org/archive/html/grub-devel/2020-07/msg00034.html
+Glenn Washburn (10):
+  luks2: Fix use of incorrect index and some grub_error() messages.
+  luks2: Improve readability in luks2_get_keyslot.
+  luks2: Use more intuitive keyslot key instead of index when naming
+    keyslot.
+  luks2: grub_cryptodisk_t->total_length is the max number of device
+    native sectors
+  cryptodisk: Fix cipher IV mode 'plain64' always being set as 'plain'.
+  cryptodisk: Properly handle non-512 byte sized sectors.
+  cryptodisk: Replace some literals with constants in
+    grub_cryptodisk_endecrypt.
+  cryptodisk: Rename total_length field in grub_cryptodisk_t to
+    total_sectors.
+  cryptodisk: Rename offset in grub_cryptodisk_t to offset_sectors.
+  luks2: Rename source disk variabled named 'disk' to 'source' as in
+    luks.c.
 
-Just wanted to mention that the 2.06 release (btw, is GRUB jumping 
-straight from 2.04 [1] to 2.06 then?) delay with the BootHole fixes is 
-starting to create some issues as folks (e.g. Rescuezilla) have started 
-to take upon themselves to cherry pick from the BootHole patches and 
-apply them to things like GRUB 2.02, instead of simply upgrading to a 
-new official release, that would include these fixes.
+ grub-core/disk/cryptodisk.c | 78 +++++++++++++++++++--------------
+ grub-core/disk/geli.c       |  4 +-
+ grub-core/disk/luks.c       |  9 ++--
+ grub-core/disk/luks2.c      | 86 ++++++++++++++++++++-----------------
+ include/grub/cryptodisk.h   | 18 ++++++--
+ include/grub/types.h        |  3 ++
+ 6 files changed, 117 insertions(+), 81 deletions(-)
 
-This has the consequence of actually breaking BIOS boot for ISO -> USB 
-conversion utilities like Rufus (disclaimer: I am the author of Rufus), 
-since we need to provide a matching core.img during conversion, that 
-doesn't exist on the ISO, and obvioulsy the one we provide which was 
-compiled around the time of release does not include the BootHole fixes, 
-and will therefore typically fail with "symbol 'grub_calloc' not found".
+Range-diff against v2:
+1:  e2433b8ab ! 1:  1f65a04e0 luks2: Use more intuitive keyslot key instead of index when naming keyslot.
+    @@ Commit message
+         cryptsetup.
+     
+      ## grub-core/disk/luks2.c ##
+    -@@ grub-core/disk/luks2.c: luks2_parse_digest (grub_luks2_digest_t *out, const grub_json_t *digest)
+    +@@ grub-core/disk/luks2.c: typedef struct grub_luks2_header grub_luks2_header_t;
+      
+    - static grub_err_t
+    - luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_segment_t *s,
+    --		   const grub_json_t *root, grub_size_t keyslot_idx)
+    -+		   grub_uint64_t *keyslot_key, const grub_json_t *root, grub_size_t keyslot_idx)
+    + struct grub_luks2_keyslot
+    + {
+    ++  grub_uint64_t slot_key;
+    +   grub_int64_t key_size;
+    +   grub_int64_t priority;
+    +   struct
+    +@@ grub-core/disk/luks2.c: luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
+      {
+        grub_json_t keyslots, keyslot, digests, digest, segments, segment;
+        grub_size_t i, size;
+    @@ grub-core/disk/luks2.c: luks2_parse_digest (grub_luks2_digest_t *out, const grub
+        if (grub_json_getvalue (&keyslots, root, "keyslots") ||
+            grub_json_getchild (&keyslot, &keyslots, keyslot_idx) ||
+     -      grub_json_getuint64 (&keyslot_key, &keyslot, NULL) ||
+    -+      grub_json_getuint64 (keyslot_key, &keyslot, NULL) ||
+    ++      grub_json_getuint64 (&k->slot_key, &keyslot, NULL) ||
+            grub_json_getchild (&keyslot, &keyslot, 0) ||
+            luks2_parse_keyslot (k, &keyslot))
+          return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse keyslot index %"PRIuGRUB_SIZE, keyslot_idx);
+    @@ grub-core/disk/luks2.c: luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_d
+      	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest index %"PRIuGRUB_SIZE, i);
+      
+     -      if ((d->keyslots & (1 << keyslot_key)))
+    -+      if ((d->keyslots & (1 << *keyslot_key)))
+    ++      if ((d->keyslots & (1 << k->slot_key)))
+      	break;
+          }
+        if (i == size)
+     -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot \"%"PRIuGRUB_UINT64_T"\"", keyslot_key);
+    -+      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot \"%"PRIuGRUB_UINT64_T"\"", *keyslot_key);
+    ++      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot \"%"PRIuGRUB_UINT64_T"\"", k->slot_key);
+      
+        /* Get segment that matches the digest. */
+        if (grub_json_getvalue (&segments, root, "segments") ||
+     @@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+    -   /* Try all keyslot */
+    -   for (i = 0; i < size; i++)
+    -     {
+    --      ret = luks2_get_keyslot (&keyslot, &digest, &segment, json, i);
+    -+      grub_uint64_t keyslot_key;
+    -+      ret = luks2_get_keyslot (&keyslot, &digest, &segment, &keyslot_key, json, i);
+    -       if (ret)
+    - 	goto err;
+      
+            if (keyslot.priority == 0)
+      	{
+     -	  grub_dprintf ("luks2", "Ignoring keyslot %"PRIuGRUB_SIZE" due to priority\n", i);
+    -+	  grub_dprintf ("luks2", "Ignoring keyslot %"PRIuGRUB_UINT64_T" due to priority\n", keyslot_key);
+    ++	  grub_dprintf ("luks2", "Ignoring keyslot %"PRIuGRUB_UINT64_T" due to priority\n", keyslot.slot_key);
+      	  continue;
+              }
+      
+     -      grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_SIZE"\n", i);
+    -+      grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot_key);
+    ++      grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot.slot_key);
+      
+            /* Set up disk according to keyslot's segment. */
+            crypt->offset = grub_divmod64 (segment.offset, segment.sector_size, NULL);
+    @@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+     -	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" failed: %s\n",
+     -			i, grub_errmsg);
+     +	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_UINT64_T" failed: %s\n",
+    -+			keyslot_key, grub_errmsg);
+    ++			keyslot.slot_key, grub_errmsg);
+      	  continue;
+      	}
+      
+    @@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+     -	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE": %s\n",
+     -			i, grub_errmsg);
+     +	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_UINT64_T": %s\n",
+    -+			keyslot_key, grub_errmsg);
+    ++			keyslot.slot_key, grub_errmsg);
+      	  continue;
+      	}
+      
+    @@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+             * where each element is either empty or holds a key.
+             */
+     -      grub_printf_ (N_("Slot %"PRIuGRUB_SIZE" opened\n"), i);
+    -+      grub_printf_ (N_("Slot %"PRIuGRUB_UINT64_T" opened\n"), keyslot_key);
+    ++      grub_printf_ (N_("Slot %"PRIuGRUB_UINT64_T" opened\n"), keyslot.slot_key);
+      
+            candidate_key_len = keyslot.key_size;
+            break;
+2:  3baffdd4f ! 2:  fcb72f70d luks2: grub_cryptodisk_t->total_length is the max number of device native sectors
+    @@ Commit message
+         The total_length field is named confusingly because length usually refers to
+         bytes, whereas in this case its really the total number of sectors on the
+         device. Also counter-intuitively, grub_disk_get_size returns the total
+    -    number of device native sectors sectors. We need to convert the sectors from
+    -    the size of the underlying device to the cryptodisk sector size. And
+    +    number of device native sectors. We need to convert the sectors from the
+    +    size of the underlying device to the cryptodisk sector size. And
+         segment.size is in bytes which need to be converted to cryptodisk sectors.
+     
+         Also, removed an empty statement.
+3:  6da3d8598 = 3:  e8e069cae cryptodisk: Fix cipher IV mode 'plain64' always being set as 'plain'.
+4:  fd7cb6b16 = 4:  6fe26ba56 cryptodisk: Properly handle non-512 byte sized sectors.
+5:  b33733199 = 5:  3918a9013 cryptodisk: Replace some literals with constants in grub_cryptodisk_endecrypt.
+6:  de4f6b2e5 ! 6:  28e0cac66 cryptodisk: Rename total_length field in grub_cryptodisk_t to total_sectors.
+    @@ Metadata
+      ## Commit message ##
+         cryptodisk: Rename total_length field in grub_cryptodisk_t to total_sectors.
+     
+    -    This makes the creates an alignment with grub_disk_t naming of the same
+    -    field and is more intuitive as to how it should be used.
+    +    This creates an alignment with grub_disk_t naming of the same field and is
+    +    more intuitive as to how it should be used.
+     
+      ## grub-core/disk/cryptodisk.c ##
+     @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_open (const char *name, grub_disk_t disk)
+7:  a165791de ! 7:  74c6232c9 cryptodisk: Rename offset in grub_cryptodisk_t to offset_sectors.
+    @@ grub-core/disk/luks.c: configure_ciphers (grub_disk_t disk, const char *check_uu
+     
+      ## grub-core/disk/luks2.c ##
+     @@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+    -       grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot_key);
+    +       grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot.slot_key);
+      
+            /* Set up disk according to keyslot's segment. */
+     -      crypt->offset = grub_divmod64 (segment.offset, segment.sector_size, NULL);
+8:  86beb5be8 = 8:  738fe0139 luks2: Rename source disk variabled named 'disk' to 'source' as in luks.c.
+-- 
+2.27.0
 
-The end result is that, unless we go through a costly rebuild of all our 
-core.img's, with custom patches applied, which will of course break the 
-ability for users to validate that these binaries match the official 
-GRUB source, we're going to see more and more breakage as downstream 
-GRUB users are taking it upon themselves to craft their own custom 
-version in the absence of an official release with the BootHole fixes.
-
-I would therefore like to raise the URGENCY of having a 2.06 release 
-sooner rather than later, that includes the BootHole fixes. As a matter 
-of fact, I would suggest that, as soon as a set of vulnerability like 
-BootHole has been uncovered, all other work should be put on hold until 
-a formal release has been issued that addresses it, as it becomes more 
-and more damaging to let too much time pass, by trying to fold it into 
-the next planned release.
-
-Of course, I am also well aware that workload is the main delaying 
-constraint, but I would urge you to consider issuing an out-of-band 
-release as soon as a vulnerability like BootHole has been discovered, 
-even if it's just to address that specific vulnerability, as not doing 
-so in a timely manner effectively creates compounded issues.
-
-Thank you,
-
-/Pete
-
-[1] https://ftp.gnu.org/gnu/grub/
 
