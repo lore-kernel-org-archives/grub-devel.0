@@ -1,50 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kUxu2-0007J4-Nj
-	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2020 16:06:38 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49294)
+	id 1kUyKO-00034B-6s
+	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2020 16:33:52 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55170)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1kUxtx-0007GG-Oy
- for grub-devel@gnu.org; Tue, 20 Oct 2020 16:06:34 -0400
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d]:46250)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1kUxtt-0004kk-J2
- for grub-devel@gnu.org; Tue, 20 Oct 2020 16:06:33 -0400
-Received: by mail-wr1-x42d.google.com with SMTP id n6so3958722wrm.13
- for <grub-devel@gnu.org>; Tue, 20 Oct 2020 13:06:29 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=akeo-ie.20150623.gappssmtp.com; s=20150623;
- h=subject:to:references:from:message-id:date:user-agent:mime-version
- :in-reply-to:content-language:content-transfer-encoding;
- bh=jQORH6cL6vzsOP11cCkJAS27PdWmwqTOvim4FrZWEFU=;
- b=mMJDddFW55tfA60bt45dxI2ALtakIHalhKRzwAkvP2QHCk/5qEHigCQ//6pB+SIk79
- ozs7qbYI46Hj7NZmdgrvAha2sXrsPjrr8jA7IulSfcdMSozTzxHKT5liAzIx5OuUcFwH
- VT08rnzRW2PE2HX0M33sVAUMylfBAPar0kl3gtE8timY8LUps2wn47dULEAHgT83wUSk
- qzBPJUADd1WSjn0ueApMzmFSuLUyUA3WCV8nUuh91sX37fdMDrjcW+HfaCL9FBmT45wl
- Dei+buAdBFrYdi8bjgW0YjCTMHufUfjZrYgiCf27Ft9Spa4V+mch59qpt9Yngr8eP70t
- mZ3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=jQORH6cL6vzsOP11cCkJAS27PdWmwqTOvim4FrZWEFU=;
- b=QwosXN08loxaIj9h2taDsdJZibfaf2W1o50n0f/gQnY1P7I/Di086Cz25jR2RnOlzD
- gk/yzmbBnSWZ64G1IzfWbLQgQ/dTaxmPEtdzC7nTnRH9DIBRBm43BSzNLx/e2+Fp45nA
- Zo3c/e8MMuVOuebHyS5JQnSAd7Jx/lCo1HGQBepzGOwYcPN76NacfweOZKm6FHRcfqUu
- sUsG5df1rNpUWscNT6H2qfR/CertN5CXhG1IsBWmIHVrktuE7ekhuubzm1VjLPeZq+bf
- fGY3mc3DukgCCraHGiVABqNAHGyf/K/giwPF3pnk3hqYiSWz14TjenXWIjcz1tlbp9CW
- CPhw==
-X-Gm-Message-State: AOAM532di/VC54qioDYYFbXF3dKL/AFPSqwZaK16fXO1d0oqgyhASCUg
- FBrOM9NsROGsdfgZB2NfbMtlNEbljUnEL5Lx
-X-Google-Smtp-Source: ABdhPJwoJfGjcVPnwik1LVWQMkYwrIkW8HFObbBrLI7Im2k4lv2aLqp4axaozCoEMjV+KR0Tbq4rAA==
-X-Received: by 2002:adf:fe81:: with SMTP id l1mr101904wrr.11.1603224387677;
- Tue, 20 Oct 2020 13:06:27 -0700 (PDT)
-Received: from [10.0.0.122] ([84.203.73.134])
- by smtp.googlemail.com with ESMTPSA id d4sm4406467wrp.47.2020.10.20.13.06.26
- for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 20 Oct 2020 13:06:26 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <eschwartz@archlinux.org>)
+ id 1kUyKL-0002zk-LE
+ for grub-devel@gnu.org; Tue, 20 Oct 2020 16:33:49 -0400
+Received: from orion.archlinux.org ([2a01:4f8:160:6087::1]:57430)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <eschwartz@archlinux.org>)
+ id 1kUyKI-0007zK-QH
+ for grub-devel@gnu.org; Tue, 20 Oct 2020 16:33:48 -0400
+Received: from orion.archlinux.org (localhost [127.0.0.1])
+ by orion.archlinux.org (Postfix) with ESMTP id 040D11D3ADDE36
+ for <grub-devel@gnu.org>; Tue, 20 Oct 2020 20:33:33 +0000 (UTC)
+X-Spam-BL-Results: 
 Subject: Re: GRUB 2.06 release
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=archlinux.org;
+ s=orion; t=1603226012;
+ bh=ERlljEsWo97A2Mp27N2vXNGjOsL3EFykWIVEPYvjthg=;
+ h=Subject:To:References:From:Date:In-Reply-To;
+ b=HA+jYJRnpv9Fwj+I88HgzzQq/rHxiq/B3eu1T9V4wWgAgemg9dl9Qew0FzCC0ue52
+ pmfs1vCHDBeMtUSPhJo9iKCpPdoWBdzjfAq3tJqgPCVVCOlNdBZjbYfPLNDjBppW5f
+ 8MDug7PZ/3X3xgeUX+6FiFiZAQEpXQ+W7QlTQMXo2cES05Yz0a/B/oK6ddOkTgFfoV
+ Yh72ylTdVGkEH9PA3ObziXXO+J2kHX2sWLCD0ePycleDt2q7mq36RAfVThbU+/vl/x
+ CV8OfshT5zFsyzQ19gpfyOXyFSiKuQh4fsRkag1PL9d+Em2oWgGk5ElOYHjkxZ4dWb
+ dSSYyHaSH1PHe3AbswWON69bOsfM8zQROBKAEYaE2nZERkCfEgaYWBTxXi88ZlFJ5M
+ lLreFFo3aEpPZMKPfUrTXX8YLfW37rNrxU81phT9SbhEI2iirlMUhna9kYqjvAFfmg
+ L4HxlJTdeeURtdMO4Pr0mSng/KpfOIGXWa7572EJKEXRl/S52nERuPvBy0pN5tUlPo
+ gE3EmqSLRBITqe4UJ9YISc3fvILon5UZcEL1TrUbst4oWjOmjX2qN1d1aD9CjOSpfl
+ XXzv8Zr9GKvegzOMQbbGd1qkn0qhvJhvZgBcoRROBaOPgqupJQufotPBRirwW9hbyp
+ ZKtGyDyTjxGt7sSW0JER+fFw=
 To: grub-devel@gnu.org
 References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
  <20200303172603.2dm67gmy7ga7hj6k@tomti.i.net-space.pl>
@@ -56,26 +42,27 @@ References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
  <1b09ca4d-af2a-ffc3-21e5-cf5ea21d8138@akeo.ie>
  <20201020190002.24mlo6bt5fiu5q5b@jak-t480s>
  <d9b199e3-e2ae-3e32-935c-61749f869900@archlinux.org>
-From: Pete Batard <pete@akeo.ie>
-Message-ID: <173f5440-e3f4-91df-0ddc-41c883bff41d@akeo.ie>
-Date: Tue, 20 Oct 2020 21:06:26 +0100
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:68.0) Gecko/20100101
- Thunderbird/68.12.1
+ <20201020200550.wv272nck4u3m4kmi@jak-t480s>
+From: Eli Schwartz <eschwartz@archlinux.org>
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <9a0ac939-03c8-cf1f-723c-0e3d92553fbb@archlinux.org>
+Date: Tue, 20 Oct 2020 16:33:17 -0400
 MIME-Version: 1.0
-In-Reply-To: <d9b199e3-e2ae-3e32-935c-61749f869900@archlinux.org>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-GB
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42d; envelope-from=pete@akeo.ie;
- helo=mail-wr1-x42d.google.com
+In-Reply-To: <20201020200550.wv272nck4u3m4kmi@jak-t480s>
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature";
+ boundary="Esevg8WRG29i1bXu8r8rX7dybw4WNxwna"
+Received-SPF: pass client-ip=2a01:4f8:160:6087::1;
+ envelope-from=eschwartz@archlinux.org; helo=orion.archlinux.org
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -88,31 +75,74 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Oct 2020 20:06:34 -0000
+X-List-Received-Date: Tue, 20 Oct 2020 20:33:49 -0000
 
-Hi Eli,
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--Esevg8WRG29i1bXu8r8rX7dybw4WNxwna
+Content-Type: multipart/mixed; boundary="cKGItenLYNYA4jxj4PsFZBoCV254HsEdV"
 
-On 2020.10.20 20:12, Eli Schwartz wrote:
-> I'd like to instead propose a third option though. grub could benefit
-> from a policy to fork off maintenance branches for CVE fixes, and all
-> distros would upgrade to 2.04.1 (or 2.02.1), then later on a couple of
-> rolling release distros would upgrade to 2.06 once it is released.
+--cKGItenLYNYA4jxj4PsFZBoCV254HsEdV
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US-large
+Content-Transfer-Encoding: quoted-printable
 
-That sounds like a good alternative too.
+On 10/20/20 4:05 PM, Julian Andres Klode wrote:
+> I don't know. It would have made the effort significantly harder to
+> rebase to 2.04.1 instead of just appending the patches to the ton
+> of patches we already have.
 
-Major vulnerabilities such as BootHole need to see some kind of 
-"emergency" release(s) that focuses solely on addressing them. Whether 
-it's a 2.04.1 or a fast tracking of 2.06 (and then moving the non 
-vulnerability related work into a new 2.07) is up to the maintainers, as 
-it's really the delay of seeing any kind of official release with the 
-vulnerability fixed that is a problem.
+Why is this a grub development concern? It might be work for Debian, but
+other distros might not have nearly as many patches...
 
-Of course, this is easier said than done, but, to be honest, I don't 
-think the apparent decision (at least that's how it looks from an 
-outside perspective) of trying to fold BootHole fixes into the 2.06 
-release has been for the best...
+If these patches are so important, *and* they are backported from
+official grub commits, then they could be nominated for inclusion into
+some prospective 2.04.1 maintenance release too.
 
-Regards,
+Either way, having fewer patches to track on top of more up to date
+official sources should always be considered a good thing. Having a
+delta between upstream sources and built sources is never *good*, even
+if it is often a *necessary evil*.
 
-/Pete
+--=20
+Eli Schwartz
+Arch Linux Bug Wrangler and Trusted User
+
+
+--cKGItenLYNYA4jxj4PsFZBoCV254HsEdV--
+
+--Esevg8WRG29i1bXu8r8rX7dybw4WNxwna
+Content-Type: application/pgp-signature; name="signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEvSewel70XCra9w4EhIGKaBmvSpsFAl+PSY0ACgkQhIGKaBmv
+Sps9MRAAmUGnH3jUAviCBGq230f6XVVQERfbnuPMtPYFHAsvTiflqnquj1tx9DQL
+w4yOrXFPlVx0ruTBtc4y1uk6qdWrXcF026ZxBYeQ4PyTymc9qphxTg0wxp1OMSPd
+2eNTNfprVOgg+WyfK0v7B8Z1JOY2OhX1PgzKTL9TLFR53sutXingbmALWiTtmh75
+BKE9o32SFc0UB97Mb6e05/5PfcLQuKIIp8HdneY6wxLQr9WSMlmuKs6GMyv2ayDY
+lLaFviq3Th+EZ+ZdrGcs7H4JkKqMumcc6XfFws+Gh5MQ86l36mpJW6vgGoqT3wrF
++SXzXq8RiEEnEGzwO6Y8QcDVhLKJJfJb5eeMkDaPtxuzZgCLuCufhN6tpjmxtP8K
+/PL9+TpHD9uisApNq3a/BRKlH1HYAjp5XpjiBuQDqc/MjLkhD2wWoOPdjIZpOHZ8
+IZhce42MPKJypOkLLtpoRfZv+kmsjrcov47j9dupFIIAtAX8E51jN4DCx7n5oM1f
+UITsrOFXlOvrqq2etnwyIE2ExAeKlNDokbDiHFdidbOODhENdIyKeSr7WgN4syXD
+CrkxgA2vpCh+bcUypVYubr55nXOx7sDb3eBiSedeSnafWA8rXFTIkfBI8R0tfdIX
+fOvMLDhFwkS+S1x0QexTOhBMbsGnJX8hdVepASHWUsMGH8z4CGWJAjMEAQEKAB0W
+IQRgQRMEwJ02YoNA7v/OsWfvtXIr1gUCX49JjQAKCRDOsWfvtXIr1lTzEACiabLK
+7YT74TeOnjxAAEtWbRGvfPdsZrEMg6erq2AEqmUuZLE0GwtBV3ltH6W/YO+ANO4D
+hVRqeeV2fHvHKbLIvaqK6P+/btzQt2NNy0rPn3I+q+yJCksdUTRADYv+AqIPKbsA
+ai7ZKvzOjyVzkdAvJoJtfudCU2mq6Vs0oQh506ZM5BFQlzyE/e4vPTwZaeoP4CCf
+KWpoqsq6xVlhKv/XcN4B+ACViHDw08j9xKIXIF5e5dySKCAKgFkuqhUND8xtT2j5
+0CWSNJ85kqSnYGZ3hiFu1KHH7TvVWhe7dlCNgLMlo+bpS7yezSCHXS+q8VeBBD9d
+kEZ2tgSdtdLRtlVAsLQctPi2noJ7S2wEYY6PvNkG4AA+Lo9Q8lR2WM7P0/+l7LzW
+EI/9gZH5jdKkN4EVU7nVW6hPxNjhELMgPf86QCDu7zTcJ9dOoeeceN3wx3vUHNbP
+2dBdmISyElWK+dQOShbsvN8GEGcbjLRqWYCFc1hqUdgN+Q6w93TJI0RkONitatSH
+AEJmC6OIYh9IEpTxeOItAvpKG9DsFQjWbZ9nf4v43fgN7njCJBQmD8kPOa9lSbI9
+a/JwPnSNY1hRJ14iafoma+thsqfLl+upksba7uWgJNVZBxmPgm1n6owBe832CiIa
+igtLJ0Ftqkhi4iR4z6Ibv3KlZs4ys4rKuM1M4Q==
+=lImJ
+-----END PGP SIGNATURE-----
+
+--Esevg8WRG29i1bXu8r8rX7dybw4WNxwna--
 
