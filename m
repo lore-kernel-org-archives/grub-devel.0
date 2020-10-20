@@ -1,53 +1,51 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kUxtS-0006zY-6Q
-	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2020 16:06:03 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49154)
+	id 1kUxu2-0007J4-Nj
+	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2020 16:06:38 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49294)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
- id 1kUxtP-0006yU-8r
- for grub-devel@gnu.org; Tue, 20 Oct 2020 16:05:59 -0400
-Received: from youngberry.canonical.com ([91.189.89.112]:44172)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_CBC_SHA1:128)
- (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
- id 1kUxtM-0004i2-BX
- for grub-devel@gnu.org; Tue, 20 Oct 2020 16:05:58 -0400
-Received: from mail-wr1-f70.google.com ([209.85.221.70])
- by youngberry.canonical.com with esmtps
- (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.86_2)
- (envelope-from <julian.klode@canonical.com>) id 1kUxtJ-0007JV-IF
- for grub-devel@gnu.org; Tue, 20 Oct 2020 20:05:53 +0000
-Received: by mail-wr1-f70.google.com with SMTP id b11so1283028wrm.3
- for <grub-devel@gnu.org>; Tue, 20 Oct 2020 13:05:53 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1kUxtx-0007GG-Oy
+ for grub-devel@gnu.org; Tue, 20 Oct 2020 16:06:34 -0400
+Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d]:46250)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1kUxtt-0004kk-J2
+ for grub-devel@gnu.org; Tue, 20 Oct 2020 16:06:33 -0400
+Received: by mail-wr1-x42d.google.com with SMTP id n6so3958722wrm.13
+ for <grub-devel@gnu.org>; Tue, 20 Oct 2020 13:06:29 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=akeo-ie.20150623.gappssmtp.com; s=20150623;
+ h=subject:to:references:from:message-id:date:user-agent:mime-version
+ :in-reply-to:content-language:content-transfer-encoding;
+ bh=jQORH6cL6vzsOP11cCkJAS27PdWmwqTOvim4FrZWEFU=;
+ b=mMJDddFW55tfA60bt45dxI2ALtakIHalhKRzwAkvP2QHCk/5qEHigCQ//6pB+SIk79
+ ozs7qbYI46Hj7NZmdgrvAha2sXrsPjrr8jA7IulSfcdMSozTzxHKT5liAzIx5OuUcFwH
+ VT08rnzRW2PE2HX0M33sVAUMylfBAPar0kl3gtE8timY8LUps2wn47dULEAHgT83wUSk
+ qzBPJUADd1WSjn0ueApMzmFSuLUyUA3WCV8nUuh91sX37fdMDrjcW+HfaCL9FBmT45wl
+ Dei+buAdBFrYdi8bjgW0YjCTMHufUfjZrYgiCf27Ft9Spa4V+mch59qpt9Yngr8eP70t
+ mZ3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:subject:message-id:accept-language
- :references:mime-version:content-disposition:in-reply-to;
- bh=QyAIizgYet3Rp07FOctsveTTsGJ+1rILTG6+gvgxNPI=;
- b=BgW9eqLot6t8anCbn7vsLhyn/TC1EeefloVj9JLGQv+vU2CI85FgB9HG3BjpyclPDT
- 2p46U2f5XQmuyiikkQuI5IPzQAnodz9MsMPM42mi0hSAEvwiwF6nfsMWNj6StJquMkqD
- 3Vu3D61vXLfajF+Kay1TPNlfM5x94LknJxduXF3j2nvOhCM9l+UrloG9Z258SH75JL0i
- fXrau7JImUuaGBUCloBKnujbStkI3QNbNAmInTYfAk0ODwBjessROUTozt5F4Tvbohpc
- LzH+uF3qU0PV8i8S6FPVPgqpEf+5HKbBH8JZCD8/+vdxvjcMKG3y8JNOewoaA+4XWlYH
- HgXw==
-X-Gm-Message-State: AOAM530TRLD1krTsnWZf7kcvxcW953lp8uqL3lNrfTH+HXyo9QW+qp1T
- 7gJhoVmtu/Vuu6N/XISYNv4boKVl+lckigmRfLHCi4u4OYSDMDeGB/WA0lunPxrwyvHrMfOWiY/
- PgUqnrDwpZNFPAuXoAEFccUATO+pQ
-X-Received: by 2002:a5d:5224:: with SMTP id i4mr115437wra.146.1603224352950;
- Tue, 20 Oct 2020 13:05:52 -0700 (PDT)
-X-Google-Smtp-Source: ABdhPJz4Mg/Bi46nPjEUWuZESLk+axAEHSJuPWZNs84dvNOXXuA0vXguNOdAoa6HV4Sggbt2kZG3hg==
-X-Received: by 2002:a5d:5224:: with SMTP id i4mr115422wra.146.1603224352701;
- Tue, 20 Oct 2020 13:05:52 -0700 (PDT)
-Received: from jak-t480s ([2a02:908:2814:7e40:c7:11fb:cbbe:68cf])
- by smtp.gmail.com with ESMTPSA id w7sm5231505wre.9.2020.10.20.13.05.51
+ h=x-gm-message-state:subject:to:references:from:message-id:date
+ :user-agent:mime-version:in-reply-to:content-language
+ :content-transfer-encoding;
+ bh=jQORH6cL6vzsOP11cCkJAS27PdWmwqTOvim4FrZWEFU=;
+ b=QwosXN08loxaIj9h2taDsdJZibfaf2W1o50n0f/gQnY1P7I/Di086Cz25jR2RnOlzD
+ gk/yzmbBnSWZ64G1IzfWbLQgQ/dTaxmPEtdzC7nTnRH9DIBRBm43BSzNLx/e2+Fp45nA
+ Zo3c/e8MMuVOuebHyS5JQnSAd7Jx/lCo1HGQBepzGOwYcPN76NacfweOZKm6FHRcfqUu
+ sUsG5df1rNpUWscNT6H2qfR/CertN5CXhG1IsBWmIHVrktuE7ekhuubzm1VjLPeZq+bf
+ fGY3mc3DukgCCraHGiVABqNAHGyf/K/giwPF3pnk3hqYiSWz14TjenXWIjcz1tlbp9CW
+ CPhw==
+X-Gm-Message-State: AOAM532di/VC54qioDYYFbXF3dKL/AFPSqwZaK16fXO1d0oqgyhASCUg
+ FBrOM9NsROGsdfgZB2NfbMtlNEbljUnEL5Lx
+X-Google-Smtp-Source: ABdhPJwoJfGjcVPnwik1LVWQMkYwrIkW8HFObbBrLI7Im2k4lv2aLqp4axaozCoEMjV+KR0Tbq4rAA==
+X-Received: by 2002:adf:fe81:: with SMTP id l1mr101904wrr.11.1603224387677;
+ Tue, 20 Oct 2020 13:06:27 -0700 (PDT)
+Received: from [10.0.0.122] ([84.203.73.134])
+ by smtp.googlemail.com with ESMTPSA id d4sm4406467wrp.47.2020.10.20.13.06.26
  for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 20 Oct 2020 13:05:51 -0700 (PDT)
-Date: Tue, 20 Oct 2020 22:05:50 +0200
-From: Julian Andres Klode <julian.klode@canonical.com>
-To: grub-devel@gnu.org
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 20 Oct 2020 13:06:26 -0700 (PDT)
 Subject: Re: GRUB 2.06 release
-Message-ID: <20201020200550.wv272nck4u3m4kmi@jak-t480s>
-Accept-Language: de-DE, de, en-GB, en-US, en
+To: grub-devel@gnu.org
 References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
  <20200303172603.2dm67gmy7ga7hj6k@tomti.i.net-space.pl>
  <20200311104735.3kzh5pqtln5h5dxq@tomti.i.net-space.pl>
@@ -58,21 +56,26 @@ References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
  <1b09ca4d-af2a-ffc3-21e5-cf5ea21d8138@akeo.ie>
  <20201020190002.24mlo6bt5fiu5q5b@jak-t480s>
  <d9b199e3-e2ae-3e32-935c-61749f869900@archlinux.org>
+From: Pete Batard <pete@akeo.ie>
+Message-ID: <173f5440-e3f4-91df-0ddc-41c883bff41d@akeo.ie>
+Date: Tue, 20 Oct 2020 21:06:26 +0100
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:68.0) Gecko/20100101
+ Thunderbird/68.12.1
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="dcdrghee6gwrqib2"
-Content-Disposition: inline
 In-Reply-To: <d9b199e3-e2ae-3e32-935c-61749f869900@archlinux.org>
-Received-SPF: none client-ip=91.189.89.112;
- envelope-from=julian.klode@canonical.com; helo=youngberry.canonical.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/20 15:00:05
-X-ACL-Warn: Detected OS   = Linux 3.1-3.10
-X-Spam_score_int: -68
-X-Spam_score: -6.9
-X-Spam_bar: ------
-X-Spam_report: (-6.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_HI=-5,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_NONE=0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-GB
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::42d; envelope-from=pete@akeo.ie;
+ helo=mail-wr1-x42d.google.com
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -85,69 +88,31 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Oct 2020 20:05:59 -0000
+X-List-Received-Date: Tue, 20 Oct 2020 20:06:34 -0000
 
+Hi Eli,
 
---dcdrghee6gwrqib2
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Tue, Oct 20, 2020 at 03:12:49PM -0400, Eli Schwartz wrote:
-> On 10/20/20 3:00 PM, Julian Andres Klode wrote:
-> > On Mon, Oct 19, 2020 at 05:30:41PM +0100, Pete Batard wrote:
-> >> Just wanted to mention that the 2.06 release (btw, is GRUB jumping str=
-aight
-> >> from 2.04 [1] to 2.06 then?) delay with the BootHole fixes is starting=
- to
-> >> create some issues as folks (e.g. Rescuezilla) have started to take up=
-on
-> >> themselves to cherry pick from the BootHole patches and apply them to =
-things
-> >> like GRUB 2.02, instead of simply upgrading to a new official release,=
- that
-> >> would include these fixes.
-> >=20
-> > That's a misunderstanding, nobody would upgrade existing OS to 2.06, you
-> > can't just upgrade the entire bootloader in a stable OS. You'd only
-> > upgrade the latest in-development version and cherry-pick fixes to old
-> > releases.
->=20
-> Well, only rolling release distros would.
-Sure
->=20
+On 2020.10.20 20:12, Eli Schwartz wrote:
 > I'd like to instead propose a third option though. grub could benefit
 > from a policy to fork off maintenance branches for CVE fixes, and all
 > distros would upgrade to 2.04.1 (or 2.02.1), then later on a couple of
 > rolling release distros would upgrade to 2.06 once it is released.
 
-I don't know. It would have made the effort significantly harder to
-rebase to 2.04.1 instead of just appending the patches to the ton
-of patches we already have.
+That sounds like a good alternative too.
 
---=20
-debian developer - deb.li/jak | jak-linux.org - free software dev
-ubuntu core developer                              i speak de, en
+Major vulnerabilities such as BootHole need to see some kind of 
+"emergency" release(s) that focuses solely on addressing them. Whether 
+it's a 2.04.1 or a fast tracking of 2.06 (and then moving the non 
+vulnerability related work into a new 2.07) is up to the maintainers, as 
+it's really the delay of seeing any kind of official release with the 
+vulnerability fixed that is a problem.
 
---dcdrghee6gwrqib2
-Content-Type: application/pgp-signature; name="signature.asc"
+Of course, this is easier said than done, but, to be honest, I don't 
+think the apparent decision (at least that's how it looks from an 
+outside perspective) of trying to fold BootHole fixes into the 2.06 
+release has been for the best...
 
------BEGIN PGP SIGNATURE-----
+Regards,
 
-iQIzBAABCgAdFiEET7WIqEwt3nmnTHeHb6RY3R2wP3EFAl+PQxsACgkQb6RY3R2w
-P3HJpA/+MzdHuQPBfO/65w55kehwUtx5b710+MAPzUYhWPfYxYlY8oInJ5UwtUQN
-AcOkV+SBF9LLg4PzdIOU0Fa7VSp87hw9PDcTTaphzqitH+o9YnJHX5So8Jp6xiEO
-cO95GnetCtxvkG7wH173RsKRwmMzRrJWBJeso+Q6RqkneDT+nAEgvrx4EZSi6nw9
-9gYtwtyrCXHRUkieFFlYysDFvofx0YdrAlRT8rfFhGefCOOwfa3KJBgbysYOyjOb
-ivWAc0lHM1uClngQokPad/4+ePwIUVXwnVSnvdUkKtbSd2204ae4mwZfQsfv1Y6R
-qBkcJzkR+efZcxoQ/1SsjjFejJtTcXTJGIo1cZVR9MfXU/oJpN6qizDqjrLoxq7p
-4hu4G06o+F1bOP/kMk/FqyeYTFkhDIaN+vHUXid0BK3/xMdiYqDd8sN6lkByPwCq
-qDgBTrj5E92Ku3nYFjUWfkXf2xJI9fw4IsApPYpubHNt+Cwh8UOgy6F40WkfO6c0
-K5b1Qz5ji+wvo1iuozQIdwcubp9e31cwg3ADqJU+6fHxbwziXihVQOkKvGS5SsCa
-Q5syuD/Sy1T6NF8is39QYRV2ugyo1SxULmxTZEJYRq6cD5/2CQqAbHkAYb9aMbnE
-xZySG8PbUqzrpNqXJ1XW1VBabIXqN24pTfJ1gGvZ/Oech3f59nI=
-=M4a8
------END PGP SIGNATURE-----
-
---dcdrghee6gwrqib2--
+/Pete
 
