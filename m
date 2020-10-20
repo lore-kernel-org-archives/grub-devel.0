@@ -1,52 +1,53 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kUxrJ-0004dV-SZ
-	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2020 16:03:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:48734)
+	id 1kUxtS-0006zY-6Q
+	for mharc-grub-devel@gnu.org; Tue, 20 Oct 2020 16:06:03 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49154)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1kUxrG-0004bg-Af
- for grub-devel@gnu.org; Tue, 20 Oct 2020 16:03:47 -0400
-Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e]:43836)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <pete@akeo.ie>) id 1kUxrD-0004O1-QY
- for grub-devel@gnu.org; Tue, 20 Oct 2020 16:03:45 -0400
-Received: by mail-wr1-x42e.google.com with SMTP id g12so3952984wrp.10
- for <grub-devel@gnu.org>; Tue, 20 Oct 2020 13:03:42 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=akeo-ie.20150623.gappssmtp.com; s=20150623;
- h=from:subject:to:references:message-id:date:user-agent:mime-version
- :in-reply-to:content-language:content-transfer-encoding;
- bh=y+ooPf1a30a+gFw/1XyN7/a1CY0yJ3PV63XJs/mz2iE=;
- b=OirMG8zhOTXRH5arzwdQZkcI3878PyXl2j3UJUWK/7MPf0V7174VvoCHMQkgljxrHu
- w5K7V4akVeuveicTHPF4shVeiwBOEYfE2zey5TGMROzOCOkxI7V2b4WYm21Hr3Qxd/NQ
- DXbEEYfFS4q1lSQvzAz7ENyusfYBQMq2HvbuJ6aIUgb/hs6R1unmURefccC/yyhdh/Y6
- 4YgivxGSlieTxeJr7YlLJLuFFF+dfKYEe4aA8KngjtoaOV5fHpDo14DdCS9H3Pbja036
- R2TLFvnk3ln5IhmtsgSB2NHNsgbxOwqw6PJ2Lnro3nvDmyDage01jKeIoTQig55I36Y9
- U2gQ==
+ (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
+ id 1kUxtP-0006yU-8r
+ for grub-devel@gnu.org; Tue, 20 Oct 2020 16:05:59 -0400
+Received: from youngberry.canonical.com ([91.189.89.112]:44172)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_CBC_SHA1:128)
+ (Exim 4.90_1) (envelope-from <julian.klode@canonical.com>)
+ id 1kUxtM-0004i2-BX
+ for grub-devel@gnu.org; Tue, 20 Oct 2020 16:05:58 -0400
+Received: from mail-wr1-f70.google.com ([209.85.221.70])
+ by youngberry.canonical.com with esmtps
+ (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128) (Exim 4.86_2)
+ (envelope-from <julian.klode@canonical.com>) id 1kUxtJ-0007JV-IF
+ for grub-devel@gnu.org; Tue, 20 Oct 2020 20:05:53 +0000
+Received: by mail-wr1-f70.google.com with SMTP id b11so1283028wrm.3
+ for <grub-devel@gnu.org>; Tue, 20 Oct 2020 13:05:53 -0700 (PDT)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:subject:to:references:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=y+ooPf1a30a+gFw/1XyN7/a1CY0yJ3PV63XJs/mz2iE=;
- b=MHIjmT4lqeQNLVQzAYApWXXt70/AO+Wsng9FgQuXXlETLRl4HEpnAMZPAiTeZnRunl
- VvURRkexc/id+GeBYhJuPCtLwrH6gN1NKP5ZWmZSGVyxKupgzUTllnx/ghfSVBCm5v/H
- WGsODtE/bkS4rIWm7R8Bvvrf6H080OWsCPAcebxh2F5AYq/IMbeShRo2NqWh6sZNkEor
- u+e2HNvawCpGUyQJkTBOpvctzSmC0WLjU60bGXvji4LZnmoIlTchz0ikRNNoZLdCW/cQ
- UMaTnqG0Jj9JmtQiwZzkZwZKkq56aOMdMAFACoE8d5zZXfMalnusR6xj9fvP9eVqk/Ox
- dT7w==
-X-Gm-Message-State: AOAM530ZySzXiuUfDsFwcNh6yakLYXzqjLNCScL707Db0BIru6nbK84U
- Uavs8/uGQqnyabpR4N3HaDyTt2OTRqliYcci
-X-Google-Smtp-Source: ABdhPJy1pWkyqKXG8vnfj091DBoDar+fiUt/LtBdTtYYE/eBgZptFx7O9yH0sCcUKXIwyPkjiTfWgg==
-X-Received: by 2002:a7b:c20e:: with SMTP id x14mr4422320wmi.76.1603224220738; 
- Tue, 20 Oct 2020 13:03:40 -0700 (PDT)
-Received: from [10.0.0.122] ([84.203.73.134])
- by smtp.googlemail.com with ESMTPSA id s125sm4133145wms.42.2020.10.20.13.03.39
+ h=x-gm-message-state:date:from:to:subject:message-id:accept-language
+ :references:mime-version:content-disposition:in-reply-to;
+ bh=QyAIizgYet3Rp07FOctsveTTsGJ+1rILTG6+gvgxNPI=;
+ b=BgW9eqLot6t8anCbn7vsLhyn/TC1EeefloVj9JLGQv+vU2CI85FgB9HG3BjpyclPDT
+ 2p46U2f5XQmuyiikkQuI5IPzQAnodz9MsMPM42mi0hSAEvwiwF6nfsMWNj6StJquMkqD
+ 3Vu3D61vXLfajF+Kay1TPNlfM5x94LknJxduXF3j2nvOhCM9l+UrloG9Z258SH75JL0i
+ fXrau7JImUuaGBUCloBKnujbStkI3QNbNAmInTYfAk0ODwBjessROUTozt5F4Tvbohpc
+ LzH+uF3qU0PV8i8S6FPVPgqpEf+5HKbBH8JZCD8/+vdxvjcMKG3y8JNOewoaA+4XWlYH
+ HgXw==
+X-Gm-Message-State: AOAM530TRLD1krTsnWZf7kcvxcW953lp8uqL3lNrfTH+HXyo9QW+qp1T
+ 7gJhoVmtu/Vuu6N/XISYNv4boKVl+lckigmRfLHCi4u4OYSDMDeGB/WA0lunPxrwyvHrMfOWiY/
+ PgUqnrDwpZNFPAuXoAEFccUATO+pQ
+X-Received: by 2002:a5d:5224:: with SMTP id i4mr115437wra.146.1603224352950;
+ Tue, 20 Oct 2020 13:05:52 -0700 (PDT)
+X-Google-Smtp-Source: ABdhPJz4Mg/Bi46nPjEUWuZESLk+axAEHSJuPWZNs84dvNOXXuA0vXguNOdAoa6HV4Sggbt2kZG3hg==
+X-Received: by 2002:a5d:5224:: with SMTP id i4mr115422wra.146.1603224352701;
+ Tue, 20 Oct 2020 13:05:52 -0700 (PDT)
+Received: from jak-t480s ([2a02:908:2814:7e40:c7:11fb:cbbe:68cf])
+ by smtp.gmail.com with ESMTPSA id w7sm5231505wre.9.2020.10.20.13.05.51
  for <grub-devel@gnu.org>
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 20 Oct 2020 13:03:40 -0700 (PDT)
-From: Pete Batard <pete@akeo.ie>
-Subject: Re: GRUB 2.06 release
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 20 Oct 2020 13:05:51 -0700 (PDT)
+Date: Tue, 20 Oct 2020 22:05:50 +0200
+From: Julian Andres Klode <julian.klode@canonical.com>
 To: grub-devel@gnu.org
+Subject: Re: GRUB 2.06 release
+Message-ID: <20201020200550.wv272nck4u3m4kmi@jak-t480s>
+Accept-Language: de-DE, de, en-GB, en-US, en
 References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
  <20200303172603.2dm67gmy7ga7hj6k@tomti.i.net-space.pl>
  <20200311104735.3kzh5pqtln5h5dxq@tomti.i.net-space.pl>
@@ -56,25 +57,22 @@ References: <20200219150138.sq76t2oyed6xa62y@tomti.i.net-space.pl>
  <20200729174643.mlv6ip6jcf4bpcde@tomti.i.net-space.pl>
  <1b09ca4d-af2a-ffc3-21e5-cf5ea21d8138@akeo.ie>
  <20201020190002.24mlo6bt5fiu5q5b@jak-t480s>
-Message-ID: <fc1a1cbb-fd99-745a-7a7f-1bb28a94baec@akeo.ie>
-Date: Tue, 20 Oct 2020 21:03:39 +0100
-User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:68.0) Gecko/20100101
- Thunderbird/68.12.1
+ <d9b199e3-e2ae-3e32-935c-61749f869900@archlinux.org>
 MIME-Version: 1.0
-In-Reply-To: <20201020190002.24mlo6bt5fiu5q5b@jak-t480s>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-GB
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::42e; envelope-from=pete@akeo.ie;
- helo=mail-wr1-x42e.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="dcdrghee6gwrqib2"
+Content-Disposition: inline
+In-Reply-To: <d9b199e3-e2ae-3e32-935c-61749f869900@archlinux.org>
+Received-SPF: none client-ip=91.189.89.112;
+ envelope-from=julian.klode@canonical.com; helo=youngberry.canonical.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/20 15:00:05
+X-ACL-Warn: Detected OS   = Linux 3.1-3.10
+X-Spam_score_int: -68
+X-Spam_score: -6.9
+X-Spam_bar: ------
+X-Spam_report: (-6.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_HI=-5,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -87,99 +85,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 20 Oct 2020 20:03:47 -0000
+X-List-Received-Date: Tue, 20 Oct 2020 20:05:59 -0000
 
-Hi Julian,
 
-On 2020.10.20 20:00, Julian Andres Klode wrote:
-> That's a misunderstanding, nobody would upgrade existing OS to 2.06, you
-> can't just upgrade the entire bootloader in a stable OS.
+--dcdrghee6gwrqib2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-We're talking about distro maintainers adding a GRUB bootloader for 
-ISO/image boot. We're not talking about the case of GRUB usage with an 
-installed OS.
+On Tue, Oct 20, 2020 at 03:12:49PM -0400, Eli Schwartz wrote:
+> On 10/20/20 3:00 PM, Julian Andres Klode wrote:
+> > On Mon, Oct 19, 2020 at 05:30:41PM +0100, Pete Batard wrote:
+> >> Just wanted to mention that the 2.06 release (btw, is GRUB jumping str=
+aight
+> >> from 2.04 [1] to 2.06 then?) delay with the BootHole fixes is starting=
+ to
+> >> create some issues as folks (e.g. Rescuezilla) have started to take up=
+on
+> >> themselves to cherry pick from the BootHole patches and apply them to =
+things
+> >> like GRUB 2.02, instead of simply upgrading to a new official release,=
+ that
+> >> would include these fixes.
+> >=20
+> > That's a misunderstanding, nobody would upgrade existing OS to 2.06, you
+> > can't just upgrade the entire bootloader in a stable OS. You'd only
+> > upgrade the latest in-development version and cherry-pick fixes to old
+> > releases.
+>=20
+> Well, only rolling release distros would.
+Sure
+>=20
+> I'd like to instead propose a third option though. grub could benefit
+> from a policy to fork off maintenance branches for CVE fixes, and all
+> distros would upgrade to 2.04.1 (or 2.02.1), then later on a couple of
+> rolling release distros would upgrade to 2.06 once it is released.
 
-In this case there's no upgrade to speak of. Which means that distro 
-maintainers may tend to prefer a stable official dot release as their 
-starting point.
+I don't know. It would have made the effort significantly harder to
+rebase to 2.04.1 instead of just appending the patches to the ton
+of patches we already have.
 
-> You'd only
-> upgrade the latest in-development version and cherry-pick fixes to old
-> releases.
+--=20
+debian developer - deb.li/jak | jak-linux.org - free software dev
+ubuntu core developer                              i speak de, en
 
-Well, I'm not sure what you are trying to dispute here, but the fact is, 
-ditros (right now I know of Unbuntu 20.10 and Rescuezilla, and I haven't 
-really tried to look for them) are cherry picking the BootHole fixes and 
-applying them to older dot releases, because there is no official dot 
-release that integrates these fixes. And that *is* creating issues, no 
-matter how you look at it.
+--dcdrghee6gwrqib2
+Content-Type: application/pgp-signature; name="signature.asc"
 
->> This has the consequence of actually breaking BIOS boot for ISO -> USB
->> conversion utilities like Rufus (disclaimer: I am the author of Rufus),
->> since we need to provide a matching core.img during conversion, that doesn't
->> exist on the ISO, and obvioulsy the one we provide which was compiled around
->> the time of release does not include the BootHole fixes, and will therefore
->> typically fail with "symbol 'grub_calloc' not found".
-> 
-> I don't understand. Just compile a new one with the cherry-picks?
+-----BEGIN PGP SIGNATURE-----
 
-But that's the issue: Now I have to *guess* the cherry picks that these 
-maintainers might have chosen, because, in the absence of an official 
-release, it's a free for all with regards to what patches maintainers 
-decide they want to apply on top of their base (which can generally be 
-assumed to be a dot release). So it becomes a complete lottery. I can't 
-go around hunting every distro to see what patches they cherry picked by 
-their maintainers. And that's where having an official dot release 
-helps, because distro maintainers will naturally migrate to the full 
-patchset and there's no guessing involved.
+iQIzBAABCgAdFiEET7WIqEwt3nmnTHeHb6RY3R2wP3EFAl+PQxsACgkQb6RY3R2w
+P3HJpA/+MzdHuQPBfO/65w55kehwUtx5b710+MAPzUYhWPfYxYlY8oInJ5UwtUQN
+AcOkV+SBF9LLg4PzdIOU0Fa7VSp87hw9PDcTTaphzqitH+o9YnJHX5So8Jp6xiEO
+cO95GnetCtxvkG7wH173RsKRwmMzRrJWBJeso+Q6RqkneDT+nAEgvrx4EZSi6nw9
+9gYtwtyrCXHRUkieFFlYysDFvofx0YdrAlRT8rfFhGefCOOwfa3KJBgbysYOyjOb
+ivWAc0lHM1uClngQokPad/4+ePwIUVXwnVSnvdUkKtbSd2204ae4mwZfQsfv1Y6R
+qBkcJzkR+efZcxoQ/1SsjjFejJtTcXTJGIo1cZVR9MfXU/oJpN6qizDqjrLoxq7p
+4hu4G06o+F1bOP/kMk/FqyeYTFkhDIaN+vHUXid0BK3/xMdiYqDd8sN6lkByPwCq
+qDgBTrj5E92Ku3nYFjUWfkXf2xJI9fw4IsApPYpubHNt+Cwh8UOgy6F40WkfO6c0
+K5b1Qz5ji+wvo1iuozQIdwcubp9e31cwg3ADqJU+6fHxbwziXihVQOkKvGS5SsCa
+Q5syuD/Sy1T6NF8is39QYRV2ugyo1SxULmxTZEJYRq6cD5/2CQqAbHkAYb9aMbnE
+xZySG8PbUqzrpNqXJ1XW1VBabIXqN24pTfJ1gGvZ/Oech3f59nI=
+=M4a8
+-----END PGP SIGNATURE-----
 
-? Sounds
-> weird though, you need to keep core.img around for every possible ISO
-> you want to build against?
-
-Pretty much [1]. For the ISO -> USB conversion process, in non DD mode 
-(and for BIOS mode), I need to provide a core.img, since that's not 
-something that can be derived from the bootloader that's being used for 
-optical boot, since, for one thing, it'd tend not to include the modules 
-for MBR/GPT partition or FAT/NTFS file systems, which we need. So, to 
-keep the application small as well as address the occasional distro 
-maintainers having applied a custom patch on top of a dot release to do 
-something specific for their distro, I have to go through a "detect GRUB 
-version and locate a matching core.img on our server" in the Rufus 
-application, so that BIOS mode can work.
-
-And before someone states "Well, most of these ISOs should be ISOHybrid, 
-so why don't you just write them in DD mode and avoid this whole mess?", 
-you may want to spend some time looking on social media sites to find 
-out how a non insignificant amount of Windows users are utterly 
-bewildered with seeing either their USB drive "disappear" (on account of 
-being converted to a file system that Windows cannot natively mount) or 
-reduced to a couple MB (on account of only the ESP being reported by 
-Windows) after writing it in DD mode, and ending up not running 
-GNU/Linux as a result, because they believe that their media was not 
-created properly. This is why Rufus, while giving the choice of writing 
-in ISO or DD mode for ISOHybrid, recommends ISO mode as a default of 
-people who don't know which one they should pick, as, notwithstanding of 
-the BootHole issue, it usually just takes a small core.img download to 
-get it working. But that means we needs a whole slew of core.img's to 
-work with the various versions of GRUB that various ISOs may use, and 
-the new BootHole vulnerability is throwing this whole matter into 
-further disarray, as, with the lack of an official dot release that 
-includes the BootHole fixes, maintainers have taken upon themselves to 
-cherry pick some of these fixes and update "older" GRUB versions in a 
-manner that makes then incompatible with the core.img we provide.
-
-All in all, an official dot release with the BootHole fixes, *soon*, 
-would avoid this whole mess as maintainers, a lot of which don't appear 
-to be keen on working with an in-development source that they consider 
-as "potentially unstable", would naturally upgrade to a dot release with 
-the BootHole fixes if there was one. Hence my request to see if this can 
-be sped up somewhat.
-
-Regards,
-
-/Pete
-
-[1] https://github.com/pbatard/rufus-web/tree/gh-pages/files
-
+--dcdrghee6gwrqib2--
 
