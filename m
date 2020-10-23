@@ -1,61 +1,89 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kW0Sl-0004c1-Gl
-	for mharc-grub-devel@gnu.org; Fri, 23 Oct 2020 13:02:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:57042)
+	id 1kW19M-0000G1-EC
+	for mharc-grub-devel@gnu.org; Fri, 23 Oct 2020 13:46:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38400)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1kW0Sf-0004Xm-Pp
- for grub-devel@gnu.org; Fri, 23 Oct 2020 13:02:41 -0400
-Received: from mail.kernel.org ([198.145.29.99]:35524)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kW19K-0000EU-2M
+ for grub-devel@gnu.org; Fri, 23 Oct 2020 13:46:46 -0400
+Received: from wout4-smtp.messagingengine.com ([64.147.123.20]:57427)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ardb@kernel.org>) id 1kW0Sd-0005jd-BD
- for grub-devel@gnu.org; Fri, 23 Oct 2020 13:02:41 -0400
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com
- [209.85.210.42])
- (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
- (No client certificate requested)
- by mail.kernel.org (Postfix) with ESMTPSA id 5B09220797
- for <grub-devel@gnu.org>; Fri, 23 Oct 2020 17:02:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=kernel.org;
- s=default; t=1603472557;
- bh=2xuIQDh7qQdMkDMHNq16R463rYJIabbp8+dRBnBCSyw=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc:From;
- b=bOOD8whbFYQAepRXCVMN4M6NDQoU7b5i5vr9VHPsAKz1oRmvcWlA+cAWrwYt3ji+d
- Bg9srgd6U6mRX9trLNLg6R01zf8Q/WIrL4waCXEjoSPeWmU0zq3VUJfeth4hQxl2jd
- p7DMzJMhDjr24MC/WsOVwY2jgFyiaQ3Gp6z5zdUw=
-Received: by mail-ot1-f42.google.com with SMTP id m11so1963168otk.13
- for <grub-devel@gnu.org>; Fri, 23 Oct 2020 10:02:37 -0700 (PDT)
-X-Gm-Message-State: AOAM532Lsl2HscEABMtXB94LqLCjeAoBxmrc2Lm2wXijtco2DPciAxJn
- p2akipLFdRtN2g12PgujwdHXEcTTxIHGWfGhFSE=
-X-Google-Smtp-Source: ABdhPJwGSg1TYPfVnRArCHDaimXKG47og3NyR79HVf3l8+tYw44jpSjMee0wr452D95vZQTYtSqkxVOQfZqAHB68sks=
-X-Received: by 2002:a05:6830:4028:: with SMTP id
- i8mr2252002ots.90.1603472556468; 
- Fri, 23 Oct 2020 10:02:36 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kW19G-00034B-Ox
+ for grub-devel@gnu.org; Fri, 23 Oct 2020 13:46:45 -0400
+Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
+ by mailout.west.internal (Postfix) with ESMTP id 2C8059BB;
+ Fri, 23 Oct 2020 13:46:38 -0400 (EDT)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute1.internal (MEProxy); Fri, 23 Oct 2020 13:46:38 -0400
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
+ :from:to:cc:subject:message-id:references:mime-version
+ :content-type:in-reply-to; s=fm2; bh=meIagTXveHjvVj74SE1KtHbwGFy
+ Lz0IHatVi2Btwa8o=; b=IinS5mwiq+acTp1L1nTdlh9EG02dekJrnbkUek+Vdxd
+ 4WLkvu4fa1k0keMw8zazAMK8pYjyagWVmLHYpLNBfKYOpcMO5tPzmLrCHDJqcnKx
+ R+wUhoVpCDebHZpTGly0uzyf6gpGHBBVvfhVCEtfZFi8zuq/at7BbpIaoA7/IMxd
+ lKLdDh2Dtl779zpBoG5il2eyYX0CgBnhBCU0ezDZb+svhpFL9v9fL3fofn8otyku
+ +jjmL0DjYblU5H/RIJIExXc0AVNA80Sckc2n+tLp/0z7mznNubqdKeiAq76EzVmi
+ KH09M6RWnVaIimYYneZjSeJgZUsyKaSpNo4q2AyJBpg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+ messagingengine.com; h=cc:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to:x-me-proxy
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=meIagT
+ XveHjvVj74SE1KtHbwGFyLz0IHatVi2Btwa8o=; b=iAvA9NynyOxpESh+2ZNPAr
+ aSXXqBSrfswyJWgwn7EZs6pB/an9ls+RgzV0ekiCDNaoLQzmlnQMbe8z9oLIPMUf
+ 0lh5/qcizOXpsGKMiequ4qY4QKYsSnoW4ecm2wYnwVbJJUHwr19aB7+z4zmhcjSv
+ JSMqcuqjQTASxY3d08Jckq/zdI7cyp2XT+tt/3+spl/PSZCRJx8KU0V/P4iQIqdO
+ LuBcsoqqc6QQQJgnekN2j5uRGkC3Ta6fub5XS1/SB2nPWnmBaH+GzKIV6eXerHGd
+ hGOP8eyrnQhC53cijEmUOKjsoIV654VEUMYHlwWzOfCQEbKz7Hqdd4sHCjgiZilw
+ ==
+X-ME-Sender: <xms:_RaTX2_NGNnBjOg4KQs5uEhe2THlIOPFLHWgJgasSZnS10gMnSLrFw>
+ <xme:_RaTX2tOa6Rk5rmt5CxhN8NMzykTsohZqG1FPfX7pur8es24BRtZEpuP99Euxtpzx
+ UzK4lubvgHnrl-fwg>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedujedrkedtgdduudekucetufdoteggodetrfdotf
+ fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
+ uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
+ cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
+ tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
+ hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
+ ucfkphepkeelrddugedrgeeirddvtddtnecuvehluhhsthgvrhfuihiivgeptdenucfrrg
+ hrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
+X-ME-Proxy: <xmx:_RaTX8DdKHaQvq3z8x8XRqKkRypVr_1LMYIj8rYJJus-wrO7TfsiNA>
+ <xmx:_RaTX-dWhDj0VcZtiIXSRjWLLnezGhc5KJQ_hEC1b5MmwA0PEcLGyw>
+ <xmx:_RaTX7NOpKHLehedQff7JQokyHUwTzOofW_K4AalZbVNOMpIhB_XSQ>
+ <xmx:_RaTX9XyCxKD2YqLHKUdoLRqQ-PyyZrN6A2W7XaPqseP8uePO_1ycw>
+Received: from vm-mail.pks.im
+ (dynamic-089-014-046-200.89.14.pool.telefonica.de [89.14.46.200])
+ by mail.messagingengine.com (Postfix) with ESMTPA id 7118C3280066;
+ Fri, 23 Oct 2020 13:46:36 -0400 (EDT)
+Received: from localhost (tanuki [10.192.0.23])
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id 34b4d2b1
+ (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
+ Fri, 23 Oct 2020 17:46:32 +0000 (UTC)
+Date: Fri, 23 Oct 2020 19:46:38 +0200
+From: Patrick Steinhardt <ps@pks.im>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v2 10/10] luks2: Rename source disk variabled named
+ 'disk' to 'source' as in luks.c.
+Message-ID: <20201023174638.GA810@tanuki>
+References: <cover.1601765266.git.development@efficientek.com>
+ <86beb5be81a77d201f1b4151f2c0ec26b2c63fd5.1601765266.git.development@efficientek.com>
+ <20201009100047.GG2088@tanuki>
+ <20201019112712.480076e5@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
-References: <20201023120825.30466-1-ard.biesheuvel@arm.com>
- <20201023120825.30466-4-ard.biesheuvel@arm.com> <20201023123246.GC1664@vanye>
-In-Reply-To: <20201023123246.GC1664@vanye>
-From: Ard Biesheuvel <ardb@kernel.org>
-Date: Fri, 23 Oct 2020 19:02:25 +0200
-X-Gmail-Original-Message-ID: <CAMj1kXH-YvaVpbCcvYR9xvykTmgRQ57cO14r72bJ7JHqZTTFxg@mail.gmail.com>
-Message-ID: <CAMj1kXH-YvaVpbCcvYR9xvykTmgRQ57cO14r72bJ7JHqZTTFxg@mail.gmail.com>
-Subject: Re: [PATCH 3/4] efi: implemented LoadFile2 initr loading protocol for
- Linux
-To: Leif Lindholm <leif@nuviainc.com>
-Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>,
- linux-efi <linux-efi@vger.kernel.org>, 
- grub-devel@gnu.org, Daniel Kiper <daniel.kiper@oracle.com>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=198.145.29.99; envelope-from=ardb@kernel.org;
- helo=mail.kernel.org
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/23 13:02:37
-X-ACL-Warn: Detected OS   = Linux 3.11 and newer
-X-Spam_score_int: -70
-X-Spam_score: -7.1
-X-Spam_bar: -------
-X-Spam_report: (-7.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_HI=-5, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="bg08WKrSYDhXBjb5"
+Content-Disposition: inline
+In-Reply-To: <20201019112712.480076e5@crass-HP-ZBook-15-G2>
+Received-SPF: pass client-ip=64.147.123.20; envelope-from=ps@pks.im;
+ helo=wout4-smtp.messagingengine.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/23 13:46:38
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -27
+X-Spam_score: -2.8
+X-Spam_bar: --
+X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_PASS=-0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -68,201 +96,89 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Oct 2020 17:02:42 -0000
+X-List-Received-Date: Fri, 23 Oct 2020 17:46:46 -0000
 
-On Fri, 23 Oct 2020 at 14:32, Leif Lindholm <leif@nuviainc.com> wrote:
->
-> initrd typo in subject
->
-> minor style comments below
->
-> On Fri, Oct 23, 2020 at 14:08:24 +0200, Ard Biesheuvel wrote:
-> > Recent Linux kernels will invoke the LoadFile2 protocol installed on
-> > a well-known vendor media path to load the initrd if it is exposed by
-> > the firmware. Using this method is preferred for two reasons:
-> > - the Linux kernel is in charge of allocating the memory, and so it can
-> >   implement any placement policy it wants (given that these tend to
-> >   change between kernel versions),
-> > - it is no longer necessary to modify the device tree provided by the
-> >   firmware.
-> >
-> > So let's install this protocol when handling the 'initrd' command if
-> > such a recent kernel was detected (based on the PE/COFF image version),
-> > and defer loading the initrd contents until the point where the kernel
-> > invokes the LoadFile2 protocol.
-> >
-> > Signed-off-by: Ard Biesheuvel <ard.biesheuvel@arm.com>
-> > ---
-> >  grub-core/loader/arm64/linux.c | 117 +++++++++++++++++++-
-> >  1 file changed, 116 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-> > index ef3e9f9444ca..285422c7bd43 100644
-> > --- a/grub-core/loader/arm64/linux.c
-> > +++ b/grub-core/loader/arm64/linux.c
-> > @@ -48,9 +48,16 @@ static grub_uint32_t cmdline_size;
-> >  static grub_addr_t initrd_start;
-> >  static grub_addr_t initrd_end;
-> >
-> > +static struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
-> > +static grub_efi_handle_t initrd_lf2_handle;
-> > +static int initrd_use_loadfile2;
-> > +
-> >  grub_err_t
-> >  grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
-> >  {
-> > +  struct grub_pe32_coff_header *coff_header;
-> > +  struct grub_pe32_optional_header *optional_header;
-> > +
-> >    if (lh->magic != GRUB_LINUX_ARMXX_MAGIC_SIGNATURE)
-> >      return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
-> >
-> > @@ -61,6 +68,21 @@ grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
-> >    grub_dprintf ("linux", "UEFI stub kernel:\n");
-> >    grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
-> >
-> > +  coff_header = (struct grub_pe32_coff_header *)((unsigned long)lh + lh->hdr_offset);
-> > +  optional_header = (struct grub_pe32_optional_header *)(coff_header + 1);
-> > +
-> > +  /*
-> > +   * Linux kernels built for any architecture are guaranteed to support the
-> > +   * LoadFile2 based initrd loading protocol if the image version is >= 1.
-> > +   */
-> > +  if (optional_header->major_image_version >= 1)
-> > +    initrd_use_loadfile2 = 1;
-> > +   else
->
-> funky indentation
->
-> > +    initrd_use_loadfile2 = 0;
-> > +
-> > +  grub_dprintf ("linux", "LoadFile2 initrd loading %sabled\n",
-> > +             initrd_use_loadfile2 ? "en" : "dis");
-> > +
-> >    return GRUB_ERR_NONE;
-> >  }
-> >
-> > @@ -230,13 +252,88 @@ allocate_initrd_mem (int initrd_pages)
-> >                                      GRUB_EFI_LOADER_DATA);
-> >  }
-> >
-> > +struct initrd_media_device_path {
-> > +  grub_efi_vendor_media_device_path_t        vendor;
-> > +  grub_efi_device_path_t             end;
-> > +} GRUB_PACKED;
-> > +
-> > +#define LINUX_EFI_INITRD_MEDIA_GUID  \
-> > +  { 0x5568e427, 0x68fc, 0x4f3d, \
-> > +    { 0xac, 0x74, 0xca, 0x55, 0x52, 0x31, 0xcc, 0x68 } \
-> > +  }
-> > +
-> > +static struct initrd_media_device_path initrd_lf2_device_path = {
-> > +  {
-> > +    {
-> > +      GRUB_EFI_MEDIA_DEVICE_PATH_TYPE,
-> > +      GRUB_EFI_VENDOR_MEDIA_DEVICE_PATH_SUBTYPE,
-> > +      sizeof(grub_efi_vendor_media_device_path_t),
-> > +    },
-> > +    LINUX_EFI_INITRD_MEDIA_GUID
-> > +  }, {
-> > +    GRUB_EFI_END_DEVICE_PATH_TYPE,
-> > +    GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE,
-> > +    sizeof(grub_efi_device_path_t)
-> > +  }
-> > +};
-> > +
-> > +static grub_efi_status_t
-> > +grub_efi_initrd_load_file2(grub_efi_load_file2_t *this,
->
-> Static functions don't need global prefixes (i.e., initrd_load_file2
-> would be sufficient).
->
-> > +                           grub_efi_device_path_t *device_path,
-> > +                           grub_efi_boolean_t boot_policy,
-> > +                           grub_efi_uintn_t *buffer_size,
-> > +                           void *buffer);
-> > +
-> > +static grub_efi_load_file2_t initrd_lf2 = {
-> > +  grub_efi_initrd_load_file2
-> > +};
-> > +
-> > +static grub_efi_status_t
-> > +grub_efi_initrd_load_file2(grub_efi_load_file2_t *this,
-> > +                        grub_efi_device_path_t *device_path,
-> > +                        grub_efi_boolean_t boot_policy,
-> > +                        grub_efi_uintn_t *buffer_size,
-> > +                        void *buffer)
-> > +{
-> > +  grub_efi_status_t status = GRUB_EFI_SUCCESS;
-> > +  grub_efi_uintn_t initrd_size;
-> > +
-> > +  if (!this || this != &initrd_lf2 || !buffer_size)
-> > +    return GRUB_EFI_INVALID_PARAMETER;
-> > +
-> > +  if (device_path->type != GRUB_EFI_END_DEVICE_PATH_TYPE ||
-> > +      device_path->subtype != GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE)
-> > +    return GRUB_EFI_NOT_FOUND;
-> > +
-> > +  if (boot_policy)
-> > +    return GRUB_EFI_UNSUPPORTED;
-> > +
-> > +  initrd_size = grub_get_initrd_size (&initrd_ctx);
-> > +  if (!buffer || *buffer_size < initrd_size)
-> > +    {
-> > +      *buffer_size = initrd_size;
-> > +      return GRUB_EFI_BUFFER_TOO_SMALL;
-> > +    }
-> > +
-> > +  grub_dprintf ("linux", "Loading initrd via LOAD_FILE2_PROTOCOL\n");
-> > +
-> > +  if (grub_initrd_load (&initrd_ctx, NULL, buffer))
-> > +    status = GRUB_EFI_LOAD_ERROR;
-> > +
-> > +  grub_initrd_close (&initrd_ctx);
-> > +  return status;
-> > +}
-> > +
-> >  static grub_err_t
-> >  grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-> >                int argc, char *argv[])
-> >  {
-> > -  struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
-> >    int initrd_size, initrd_pages;
-> >    void *initrd_mem = NULL;
-> > +  grub_efi_guid_t load_file2_guid = GRUB_EFI_LOAD_FILE2_PROTOCOL_GUID;
-> > +  grub_efi_guid_t device_path_guid = GRUB_EFI_DEVICE_PATH_GUID;
-> > +  grub_efi_boot_services_t *b;
-> > +  grub_efi_status_t status;
-> >
-> >    if (argc == 0)
-> >      {
-> > @@ -254,6 +351,24 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
-> >    if (grub_initrd_init (argc, argv, &initrd_ctx))
-> >      goto fail;
-> >
-> > +  if (initrd_use_loadfile2 && !initrd_lf2_handle)
-> > +    {
-> > +      b = grub_efi_system_table->boot_services;
-> > +      status = b->install_multiple_protocol_interfaces (&initrd_lf2_handle,
-> > +                                                     &load_file2_guid,
-> > +                                                     &initrd_lf2,
-> > +                                                     &device_path_guid,
-> > +                                                     &initrd_lf2_device_path,
-> > +                                                     NULL);
-> > +      if (status == GRUB_EFI_OUT_OF_RESOURCES)
-> > +        {
->
-> indented by spaces
->
-> > +       grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
-> > +       return grub_errno;
-> > +     }
->
-> indented with tab
->
 
-Thanks. I'll fix that up for the next revision. There's actually a bug
-in this patch which I need to fix too: the code that checks the
-PE/COFF header for the image version doesn't actually load the entire
-header :-(
+--bg08WKrSYDhXBjb5
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+
+On Mon, Oct 19, 2020 at 11:27:12AM -0500, Glenn Washburn wrote:
+> On Fri, 9 Oct 2020 12:00:47 +0200
+> Patrick Steinhardt <ps@pks.im> wrote:
+>=20
+> > On Sat, Oct 03, 2020 at 05:55:34PM -0500, Glenn Washburn wrote:
+> > > This makes it more obvious to the reader that the disk referred to
+> > > is the source disk, as opposed to say the disk holding the
+> > > cryptodisk.
+> >=20
+> > Hum. I'm not sure this actually helps readability, mostly because I
+> > think that the distinction here is not that helpful in the context of
+> > encryption or decryption of the device. In the end we are trying to
+> > encrypt or decrypt the disk in order to create the new cryptodisk.
+> >=20
+> > Anyway, I don't particularly care, so take this just as my two cents.
+> > The patch itself looks good to me.
+> >=20
+> > Patrick
+>=20
+> If I'm following you, you're saying that because encryption is
+> reversible, `source` is not helpful because either plaintext or
+> encrypted data can be the source depending on if you're encrypting or
+> decrypting.
+
+> In our case here, I think its intuitive to call the disk `source`
+> because it is where the data is coming from and to distinguish it from
+> the cryptodisk grub_disk_t. So its not called source because of the
+> (encrypted) contents of the disk, as I think you're suggesting. I think
+> this patch makes more sense in the context of some cryptodisk.c and
+> luks.c code.
+>=20
+> Note that in grub_cryptodisk_scan_device_real in cryptodisk.c
+> which calls luks2_recover_key the grub_disk_t passed is named `source`.
+> And in in grub_cryptodisk_open, the parameter `disk` refers to a
+> grub_disk_t that can be read to decrypt an associated encrypted
+> grub_disk_t (ie. the cryptodisk grub_disk_t). The grub_cryptodisk_t
+> associated in disk->data has a member named "source_disk" which points
+> to the associated grub_disk_t and member "source" which is the name of
+> the associated disk. In both luks2_decrypt_key and luks2_recover_key the
+> grub_disk_t argument refers to the encrypted grub_disk_t which can be
+> accessed as (unencrypted disk)->data->source_disk on the opened crypto
+> disk. So I think its consistent with cryptodisk.c naming conventions to
+> call the grub_disk_t argument "source". Also as the subject line says,
+> this creates consistency with luks.c in its luks2_decrypt_key, which I
+> suspect is named "source" for the reasons I outlined above.=20
+>=20
+> I'm a little confused by "In the end we are trying to encrypt or
+> decrypt the disk in order to create the new cryptodisk." Where does
+> "encrypt" fit in to creating the new cryptodisk?
+
+Let's just keep your patch if others think it helps readability. As I
+said, I don't particularly care as to me the old naming was already
+quite clear.
+
+Patrick
+
+--bg08WKrSYDhXBjb5
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl+TFv0ACgkQVbJhu7ck
+PpRlGg/9HQgpGZERV/18IiacrzuS6Cg9wX60YEbqEUoU0qLYSQX/ExAuGwvfqjSd
+6dcGtwpvo6IrsQOMCJj5+V0gIp90zYEJSKdChTzcHx2r+55Yd6mHRsVkXHTxzc6V
+iZVgS+NHJOHNzaVWwuDE2rEq2fM2PIXFk98bbQ2NCHlz4GQ/g1KHGzwoDym1cJ/Z
+uJzKqi+jfOFFSNTdKqKhgi5ypXvrGMopFkV311tpUOVSDZrqn65lIQKE4R/C9+3k
+TK9c1kcIwD2eLDYoAivFzU+8hCQJ1my+eDQLaY3TxYGcabMjpsOzCPLppw+p4U+X
+rOZKTMtDTvPVln51eiCihZ2NiLdbsMNPXUGfh0N0oFwTf59QtdwUycBWomi707aM
+Y/u8XjuMmjKEwpqSzYikkM/SOAod1DNQu6nfhk0OecktjvO99X7tbFbIpoKsbudc
+kAMGAFD7eyN4QAEUA/DEyCGx+ghiiDBJW5iW5sylUOPx7uMh1xa2unH8hGvFtJak
+qMtmSKKRD5x73LWNJe3AhCzyhH88h5Omb7CRVuUtKOknepY+BBL7zCx7W5pTUAQ0
+aqZx9If9hDDkUXI+4UdpvCF3u6vpK3OcnC9id1+Z8bV/Jqa07mxynogF86hG6Ed8
+5gzPS8UVm+4DQAbJbuer+zTybGyM7imrg0ysrKC9NQ+/Kc4MahA=
+=NQm1
+-----END PGP SIGNATURE-----
+
+--bg08WKrSYDhXBjb5--
 
