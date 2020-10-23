@@ -1,69 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kVpiO-0000YE-2t
-	for mharc-grub-devel@gnu.org; Fri, 23 Oct 2020 01:34:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41302)
+	id 1kVwFe-0005dZ-8u
+	for mharc-grub-devel@gnu.org; Fri, 23 Oct 2020 08:32:58 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41198)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kVpiN-0000Y5-19
- for grub-devel@gnu.org; Fri, 23 Oct 2020 01:34:11 -0400
-Received: from mail-pg1-x542.google.com ([2607:f8b0:4864:20::542]:34982)
+ (Exim 4.90_1) (envelope-from <leif@nuviainc.com>) id 1kVwFb-0005bQ-U6
+ for grub-devel@gnu.org; Fri, 23 Oct 2020 08:32:56 -0400
+Received: from mail-wm1-x344.google.com ([2a00:1450:4864:20::344]:55887)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kVpiH-0004Y9-Oa
- for grub-devel@gnu.org; Fri, 23 Oct 2020 01:34:10 -0400
-Received: by mail-pg1-x542.google.com with SMTP id f38so341201pgm.2
- for <grub-devel@gnu.org>; Thu, 22 Oct 2020 22:34:04 -0700 (PDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
- h=from:to:cc:subject:in-reply-to:references:date:message-id
- :mime-version; bh=PggidVwpDru5dxM6my9zwpYpPtJ5wCJLgOXfPWV6pMQ=;
- b=C+UwHG4oHiVOSM3+g5RP459NCC1rU19Vo1IPbQWzjVQAtZ2asvJH3FQxXa74H/tqU6
- 6r30BIaelUcPdHvwvrdFjN9KYMpnv5/opMiRGd0ubtRw2BcOUZFCzaCHACBSMf2zTHSo
- pFNoGS7/mMfgBfWvLLwY2IriHNQDXdi3gjVYc=
+ (Exim 4.90_1) (envelope-from <leif@nuviainc.com>) id 1kVwFY-00034O-37
+ for grub-devel@gnu.org; Fri, 23 Oct 2020 08:32:55 -0400
+Received: by mail-wm1-x344.google.com with SMTP id a72so1259167wme.5
+ for <grub-devel@gnu.org>; Fri, 23 Oct 2020 05:32:50 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=nuviainc-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:references:mime-version
+ :content-disposition:in-reply-to:user-agent;
+ bh=z+gHMLIk2JyV3uP4QvUMf3M6m4SouLS+NEvWao+GVVc=;
+ b=LUAs1NoUDGYgAjKfPZbAJRWykUjKwTQuEwLpKgOwRQ8e6jZ0Mb6DdyuO0iN50WzasZ
+ TYQi90Nc+1AsZVHqyRTYoSpWtBroi/NcU8CtID8xPZZdLZzByMOnfrvhZpZWOUI1ImE/
+ dVRmIgLGGWF+lG2sqrVELL26IDrlSpcL/1jmK4U052lEhKFnfBXQ1R8XJoLHjrykL7pQ
+ wR1E8cbUOOUV0P5gszJsvSUJ0A40CzKEukCSsfMjRgm6u90RaQ8uoCFY5evRwdEHh6yl
+ T0KXr+lQMjsYLdoaZ05yz6p+ChU1r/nknnY1FTO0eej/tvXY1w8hpf0fJeS0QdUMJGjT
+ JcAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:in-reply-to:references:date
- :message-id:mime-version;
- bh=PggidVwpDru5dxM6my9zwpYpPtJ5wCJLgOXfPWV6pMQ=;
- b=MxJGRhrXnCmZFS2KzMhvYBFtrsrKgmIQB6T/7cCRTUhnJi1pL38ZkI/Lji4bYQtpYZ
- 7l4v+uFsf9nptrSyKcdnGrtPYQoa5JUAU8XVSNbqp+SFZ2l7C6NbVQLe3Qpb6mjYiXa7
- FMy7jTs4JEn+M4+l04L6tgbmEMwS1OLrlZ+VlUO6s9aesmPIeIVgzCVcJCGkTTS7DpDp
- 0rxRf+N5FiFMn4h8xjeFSa8j9rfZxXrRCICRy5BhID9VnVjZuMYsQbl+Hl9MsNjjffAS
- aXfk0hCAthQ1KSL5mnDiRjWEUX59WZpVcw6yYzA3kTAGljPqsFD+acL2EW5eAWMgRNLg
- m+nQ==
-X-Gm-Message-State: AOAM531KvqhX6blrf0sCy9eGrchiTRCqixUQ/X7LN+aGmBnZBm657USK
- IPRw7oZrr0FdLuMqdelA2cbFGA==
-X-Google-Smtp-Source: ABdhPJwxXldQHQFNocddyoi/JUNpwx2sbU+DWF17I/h69A7owiwmg7wg6lJQ0BXoIFxSZrggiD2suQ==
-X-Received: by 2002:aa7:9e4a:0:b029:152:54d1:bffa with SMTP id
- z10-20020aa79e4a0000b029015254d1bffamr749873pfq.6.1603431242974; 
- Thu, 22 Oct 2020 22:34:02 -0700 (PDT)
-Received: from localhost
- (2001-44b8-1113-6700-f5f7-0180-09a8-a649.static.ipv6.internode.on.net.
- [2001:44b8:1113:6700:f5f7:180:9a8:a649])
- by smtp.gmail.com with ESMTPSA id e2sm443904pgd.27.2020.10.22.22.34.01
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:references
+ :mime-version:content-disposition:in-reply-to:user-agent;
+ bh=z+gHMLIk2JyV3uP4QvUMf3M6m4SouLS+NEvWao+GVVc=;
+ b=m2XqK8j6pAUg1/gbuqmEYlq4uwLCfKAoikwbmP4eSQZEdT63AQxQZjUAGftrmhngcG
+ MzQN+1g/m9IBPx77Q8CGU+ZUQsogqwB8XXwEKI2pOA96AKWR7AutkN+g2A8PbAU86tfR
+ 9gV2QpCAHwWLfW2EUtBzKBePoqGIFc7kOgMCBQ0BaQQ7Yh2jlXMRbTfI+xgUcJZJruRN
+ 0K4lXusrXspo/W9i4HK6WhYWi7ap1dRp8Y7rQFzUK0X9I8jY9qlow6+y6EADJagaIJXN
+ 4xrHOGX28lP5x4Rb3nKScnSUHf2/mt3oTM5HqvvUtMG7NeYYGjwTkWvrt71Ozl46brDk
+ FUTw==
+X-Gm-Message-State: AOAM530I7tuecRK5N6lqZf55VhMz4m7xj8YV+AfU1qyxc4pBphfKnSHw
+ 4EaM+aYG4n8eKIb5o5dm1dU6Hw==
+X-Google-Smtp-Source: ABdhPJy20QnLwrpXn7vdPTMw3PnkKaBpL7DDkUHrtMUHh80cC++74MVm/hTAUfPD5/mq5pZG1IYRLg==
+X-Received: by 2002:a1c:1946:: with SMTP id 67mr2056817wmz.15.1603456369233;
+ Fri, 23 Oct 2020 05:32:49 -0700 (PDT)
+Received: from vanye (cpc92880-cmbg19-2-0-cust79.5-4.cable.virginm.net.
+ [82.27.104.80])
+ by smtp.gmail.com with ESMTPSA id v189sm2829264wmg.14.2020.10.23.05.32.48
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 22 Oct 2020 22:34:02 -0700 (PDT)
-From: Daniel Axtens <dja@axtens.net>
-To: Michal =?utf-8?Q?Such=C3=A1nek?= <msuchanek@suse.de>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/3] Add support for signing grub with an appended
- signature
-In-Reply-To: <20201022111457.GQ29778@kitsune.suse.cz>
-References: <20201016132038.4f48eea9@naga.suse.cz>
- <871rhuwi80.fsf@dja-thinkpad.axtens.net>
- <87lffyvqde.fsf@dja-thinkpad.axtens.net>
- <20201022111457.GQ29778@kitsune.suse.cz>
-Date: Fri, 23 Oct 2020 16:33:58 +1100
-Message-ID: <87ft65v73t.fsf@dja-thinkpad.axtens.net>
+ Fri, 23 Oct 2020 05:32:48 -0700 (PDT)
+Date: Fri, 23 Oct 2020 13:32:46 +0100
+From: Leif Lindholm <leif@nuviainc.com>
+To: Ard Biesheuvel <ard.biesheuvel@arm.com>
+Cc: linux-efi@vger.kernel.org, grub-devel@gnu.org, daniel.kiper@oracle.com
+Subject: Re: [PATCH 3/4] efi: implemented LoadFile2 initr loading protocol
+ for Linux
+Message-ID: <20201023123246.GC1664@vanye>
+References: <20201023120825.30466-1-ard.biesheuvel@arm.com>
+ <20201023120825.30466-4-ard.biesheuvel@arm.com>
 MIME-Version: 1.0
-Content-Type: text/plain
-Received-SPF: pass client-ip=2607:f8b0:4864:20::542;
- envelope-from=dja@axtens.net; helo=mail-pg1-x542.google.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20201023120825.30466-4-ard.biesheuvel@arm.com>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+Received-SPF: pass client-ip=2a00:1450:4864:20::344;
+ envelope-from=leif@nuviainc.com; helo=mail-wm1-x344.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -77,155 +79,207 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 23 Oct 2020 05:34:11 -0000
+X-List-Received-Date: Fri, 23 Oct 2020 12:32:56 -0000
 
-Hi Michal,
+initrd typo in subject
 
->> So grub is usually loaded from the PReP partition if you are booting
->> from disk. But, if you are booting from a CD/USB/etc, we first parse
->> /ppc/boot-info.txt and then load whatever file it identifies. If you're
->> netbooting we load the file we get from the network.
->> 
->> One strength of the ELF-note based scheme is that verification of the
->> appended signature is exactly the same in all these scenarios, and in
->> each case it can live entirely in the ELF parsing and loading code.
->> 
->> In contrast, if we don't have an elf note, we have to handle PReP
->> partitions, CHRP boot-info.txt and netboot separately. At least in the
->> PReP case we also have to do parse enough of the ELF header to determine
->> how much data we need to be hashing for signature verification, and this
->> crosses a couple of previously separate steps of the process.
->> 
->> To illustrate from SLOF, currently the ELF note stuff lives almost
->> entirely in elf32.c, but for the scheme you describe we need to patch
->> load-from-dos-boot-partition, load-from-gpt-prep-partition, whatever
->> code we use for where we boot a file directly from disk for CHRP
->> boot-info.txt loading, and something somewhere in the netboot code.
->
-> Why do you have to handle different boot media separately, though?
->
-> There is this bug, supposedly in 'old firmware' that when the PReP
-> partition is large (gigabytes in size) the firmware crashes trying to
-> load the whole thing to memory and hand it over to the elf parser. If
-> this is fixed today you need to parse the header anyway to know how much
-> to load, or you need to just hand over some handle to the partition and
-> let the elf parser do the reading.
+minor style comments below
 
-Hmm, I will pass this on to the enterprise/proprietary Partiton Firmware
-(PFW) team to confirm that it's been fixed.
+On Fri, Oct 23, 2020 at 14:08:24 +0200, Ard Biesheuvel wrote:
+> Recent Linux kernels will invoke the LoadFile2 protocol installed on
+> a well-known vendor media path to load the initrd if it is exposed by
+> the firmware. Using this method is preferred for two reasons:
+> - the Linux kernel is in charge of allocating the memory, and so it can
+>   implement any placement policy it wants (given that these tend to
+>   change between kernel versions),
+> - it is no longer necessary to modify the device tree provided by the
+>   firmware.
+> 
+> So let's install this protocol when handling the 'initrd' command if
+> such a recent kernel was detected (based on the PE/COFF image version),
+> and defer loading the initrd contents until the point where the kernel
+> invokes the LoadFile2 protocol.
+> 
+> Signed-off-by: Ard Biesheuvel <ard.biesheuvel@arm.com>
+> ---
+>  grub-core/loader/arm64/linux.c | 117 +++++++++++++++++++-
+>  1 file changed, 116 insertions(+), 1 deletion(-)
+> 
+> diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
+> index ef3e9f9444ca..285422c7bd43 100644
+> --- a/grub-core/loader/arm64/linux.c
+> +++ b/grub-core/loader/arm64/linux.c
+> @@ -48,9 +48,16 @@ static grub_uint32_t cmdline_size;
+>  static grub_addr_t initrd_start;
+>  static grub_addr_t initrd_end;
+>  
+> +static struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
+> +static grub_efi_handle_t initrd_lf2_handle;
+> +static int initrd_use_loadfile2;
+> +
+>  grub_err_t
+>  grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
+>  {
+> +  struct grub_pe32_coff_header *coff_header;
+> +  struct grub_pe32_optional_header *optional_header;
+> +
+>    if (lh->magic != GRUB_LINUX_ARMXX_MAGIC_SIGNATURE)
+>      return grub_error(GRUB_ERR_BAD_OS, "invalid magic number");
+>  
+> @@ -61,6 +68,21 @@ grub_arch_efi_linux_check_image (struct linux_arch_kernel_header * lh)
+>    grub_dprintf ("linux", "UEFI stub kernel:\n");
+>    grub_dprintf ("linux", "PE/COFF header @ %08x\n", lh->hdr_offset);
+>  
+> +  coff_header = (struct grub_pe32_coff_header *)((unsigned long)lh + lh->hdr_offset);
+> +  optional_header = (struct grub_pe32_optional_header *)(coff_header + 1);
+> +
+> +  /*
+> +   * Linux kernels built for any architecture are guaranteed to support the
+> +   * LoadFile2 based initrd loading protocol if the image version is >= 1.
+> +   */
+> +  if (optional_header->major_image_version >= 1)
+> +    initrd_use_loadfile2 = 1;
+> +   else
 
-It won't affect (at least modern versions of) SLOF, as SLOF caps the
-amount of PReP partition that it reads at 32MB. It reads min(partition
-size, 32MB) and passes that to the ELF loader. (I suppose that will
-break if a bootloader ever grows to be > 32MB, but most distros only
-allocate something like 8MB to PReP today, so you'd hit partition size
-limits first anyway.)
+funky indentation
 
-> The appended signature format is exactly the same in each case: there is
-> a container such as a partition, a file, or a block of memory that has
-> an elf binary at the start, optional padding, and optinal signature at
-> the end. There is nothing stopping the elf parser from parsing both
-> the elf header and the signature footer when it gets the data.
+> +    initrd_use_loadfile2 = 0;
+> +
+> +  grub_dprintf ("linux", "LoadFile2 initrd loading %sabled\n",
+> +		initrd_use_loadfile2 ? "en" : "dis");
+> +
+>    return GRUB_ERR_NONE;
+>  }
+>  
+> @@ -230,13 +252,88 @@ allocate_initrd_mem (int initrd_pages)
+>  				       GRUB_EFI_LOADER_DATA);
+>  }
+>  
+> +struct initrd_media_device_path {
+> +  grub_efi_vendor_media_device_path_t	vendor;
+> +  grub_efi_device_path_t		end;
+> +} GRUB_PACKED;
+> +
+> +#define LINUX_EFI_INITRD_MEDIA_GUID  \
+> +  { 0x5568e427, 0x68fc, 0x4f3d, \
+> +    { 0xac, 0x74, 0xca, 0x55, 0x52, 0x31, 0xcc, 0x68 } \
+> +  }
+> +
+> +static struct initrd_media_device_path initrd_lf2_device_path = {
+> +  {
+> +    {
+> +      GRUB_EFI_MEDIA_DEVICE_PATH_TYPE,
+> +      GRUB_EFI_VENDOR_MEDIA_DEVICE_PATH_SUBTYPE,
+> +      sizeof(grub_efi_vendor_media_device_path_t),
+> +    },
+> +    LINUX_EFI_INITRD_MEDIA_GUID
+> +  }, {
+> +    GRUB_EFI_END_DEVICE_PATH_TYPE,
+> +    GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE,
+> +    sizeof(grub_efi_device_path_t)
+> +  }
+> +};
+> +
+> +static grub_efi_status_t
+> +grub_efi_initrd_load_file2(grub_efi_load_file2_t *this,
 
-Reflecting on it, the proposed new design is also pretty quirky.
+Static functions don't need global prefixes (i.e., initrd_load_file2
+would be sufficient).
 
-The existing appended signature format is:
+> +                           grub_efi_device_path_t *device_path,
+> +                           grub_efi_boolean_t boot_policy,
+> +                           grub_efi_uintn_t *buffer_size,
+> +                           void *buffer);
+> +
+> +static grub_efi_load_file2_t initrd_lf2 = {
+> +  grub_efi_initrd_load_file2
+> +};
+> +
+> +static grub_efi_status_t
+> +grub_efi_initrd_load_file2(grub_efi_load_file2_t *this,
+> +			   grub_efi_device_path_t *device_path,
+> +			   grub_efi_boolean_t boot_policy,
+> +			   grub_efi_uintn_t *buffer_size,
+> +			   void *buffer)
+> +{
+> +  grub_efi_status_t status = GRUB_EFI_SUCCESS;
+> +  grub_efi_uintn_t initrd_size;
+> +
+> +  if (!this || this != &initrd_lf2 || !buffer_size)
+> +    return GRUB_EFI_INVALID_PARAMETER;
+> +
+> +  if (device_path->type != GRUB_EFI_END_DEVICE_PATH_TYPE ||
+> +      device_path->subtype != GRUB_EFI_END_ENTIRE_DEVICE_PATH_SUBTYPE)
+> +    return GRUB_EFI_NOT_FOUND;
+> +
+> +  if (boot_policy)
+> +    return GRUB_EFI_UNSUPPORTED;
+> +
+> +  initrd_size = grub_get_initrd_size (&initrd_ctx);
+> +  if (!buffer || *buffer_size < initrd_size)
+> +    {
+> +      *buffer_size = initrd_size;
+> +      return GRUB_EFI_BUFFER_TOO_SMALL;
+> +    }
+> +
+> +  grub_dprintf ("linux", "Loading initrd via LOAD_FILE2_PROTOCOL\n");
+> +
+> +  if (grub_initrd_load (&initrd_ctx, NULL, buffer))
+> +    status = GRUB_EFI_LOAD_ERROR;
+> +
+> +  grub_initrd_close (&initrd_ctx);
+> +  return status;
+> +}
+> +
+>  static grub_err_t
+>  grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+>  		 int argc, char *argv[])
+>  {
+> -  struct grub_linux_initrd_context initrd_ctx = { 0, 0, 0 };
+>    int initrd_size, initrd_pages;
+>    void *initrd_mem = NULL;
+> +  grub_efi_guid_t load_file2_guid = GRUB_EFI_LOAD_FILE2_PROTOCOL_GUID;
+> +  grub_efi_guid_t device_path_guid = GRUB_EFI_DEVICE_PATH_GUID;
+> +  grub_efi_boot_services_t *b;
+> +  grub_efi_status_t status;
+>  
+>    if (argc == 0)
+>      {
+> @@ -254,6 +351,24 @@ grub_cmd_initrd (grub_command_t cmd __attribute__ ((unused)),
+>    if (grub_initrd_init (argc, argv, &initrd_ctx))
+>      goto fail;
+>  
+> +  if (initrd_use_loadfile2 && !initrd_lf2_handle)
+> +    {
+> +      b = grub_efi_system_table->boot_services;
+> +      status = b->install_multiple_protocol_interfaces (&initrd_lf2_handle,
+> +							&load_file2_guid,
+> +							&initrd_lf2,
+> +							&device_path_guid,
+> +							&initrd_lf2_device_path,
+> +							NULL);
+> +      if (status == GRUB_EFI_OUT_OF_RESOURCES)
+> +        {
 
- data || pkcs7 || metadata || magic
+indented by spaces
 
-If you strip off the signature, only the data remains, which you can
-immediately calculate the hash on and verify the signature. The ELF note
-format perserves this property.
+> +	  grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("out of memory"));
+> +	  return grub_errno;
+> +	}
 
-Moving the signature to the end of the PReP partition gives you:
+indented with tab
 
-  data || [padding] || pkcs7 || metadata || magic
+/
+    Leif
 
-Once you've stripped off the signature, you now need an extra processing
-step to strip off the padding. And - unusually for appended signatures -
-you need to know about the format of the data to distinguish data from
-padding.
-
-> In the case of the partition containing the elf binary it is expected
-> that the padding is non-zero, in the other cases having padding is
-> suspicious.
->
-> In the case of a partition you have to read the data in some
-> device-specific sectors while files can be read at arbitrary sized
-> chunks.
->
-> If you choose to write separate code to fetch the elf binary from
-> different media due to these differences then these separate code paths
-> must be adjusted. However, that is inherent to lack of suitable
-> abstraction in the code, and not the appended signature format.
->
-> I think it is more productive to clean up the code to handle all media
-> the same way rather than inventing new unique quirky and deficient
-> signature format.
-
-You would need to handle the new padding at some stage in the pipeline,
-and that pipeline stage needs to know how to read an ELF header. So I
-agree that it would be logical to put signature verification in the ELF
-parsing stage.
-
-However, if you want to flag the existence of padding in non-PReP cases
-- either to reject it or warn about it - then the signature verifier
-needs to know if it's parsing a PReP partition. If the signature
-validation lives in the ELF parser, you now need to tell the ELF parser
-that you are parsing a PReP partion. This seems like an abstraction or
-layering problem - the ELF parser shouldn't need to know or care where
-the ELF binary comes from.
-
-So I think that merely cleaning up the code wouldn't be sufficient.
-
-Kind regards,
-Daniel
-
->
-> Thanks
->
-> Michal
->
->> 
->> We can still support multiple signers disjoint in time with the scheme I
->> suggest at
->> https://lists.gnu.org/archive/html/grub-devel/2020-09/msg00081.html
->> although I do agree it's ugly in its own separate way.
->> 
->> Kind regards,
->> Daniel
->> 
->> >> The disadvantage is that for signed grub dd is no longer an alternative
->> >> to grub-install.
->> >>
->> >> There was also concern about distinguishing signed and un-signed grub.
->> >> That is that writing an un-signed grub might lease a stale signature
->> >> leading to an error.
->> >>
->> >> However, secure boot is something that should be enabled or disabled in
->> >> firmware settings, and not triggered by the PPeP partition containing a
->> >> signature. 
->> >>
->> >> When secure boot is enabled checking the grub signature is required and
->> >> un-signed grub is invalid. When secure boot is disabled the signature
->> >> is irrelevant and stale signature should not cause any error.
->> >
->> > What I'm concerned about here - and it's possible I explained it poorly
->> > at Plumbers - is how a systems administrator would distinguish between
->> > having accidentally installed an unsigned grub, and having installed a
->> > grub with a broken or untrusted signature.
->> >
->> > Having said that, ...
->> >
->> >> grub-install can also remove the signature magic when installing
->> >> un-signed grub for consistency. Users using dd to install un-signed
->> >> grub might still have an old signature at the end of the partition.
->> >
->> > if we make grub-install do the right thing, I think that sufficiently
->> > mitigates my concern.
->> >
->> > Thanks again, and I'll let you know how I get on shortly.
->> >
->> > Kind regards,
->> > Daniel
+> +      grub_dprintf ("linux", "LoadFile2 initrd loading protocol installed\n");
+> +      return GRUB_ERR_NONE;
+> +    }
+> +
+>    initrd_size = grub_get_initrd_size (&initrd_ctx);
+>    grub_dprintf ("linux", "Loading initrd\n");
+>  
+> -- 
+> 2.17.1
+> 
 
