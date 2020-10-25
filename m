@@ -1,40 +1,72 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kWgPS-0000Wv-CB
-	for mharc-grub-devel@gnu.org; Sun, 25 Oct 2020 09:50:10 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45846)
+	id 1kWjMW-00054H-JZ
+	for mharc-grub-devel@gnu.org; Sun, 25 Oct 2020 12:59:21 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34862)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ard.biesheuvel@arm.com>)
- id 1kWgPQ-0000TL-9b
- for grub-devel@gnu.org; Sun, 25 Oct 2020 09:50:08 -0400
-Received: from foss.arm.com ([217.140.110.172]:38966)
- by eggs.gnu.org with esmtp (Exim 4.90_1)
- (envelope-from <ard.biesheuvel@arm.com>) id 1kWgPO-0005wc-7M
- for grub-devel@gnu.org; Sun, 25 Oct 2020 09:50:07 -0400
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B428B12FC;
- Sun, 25 Oct 2020 06:50:05 -0700 (PDT)
-Received: from e123331-lin.nice.arm.com (unknown [172.31.20.19])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9A0023F68F;
- Sun, 25 Oct 2020 06:50:04 -0700 (PDT)
-From: Ard Biesheuvel <ard.biesheuvel@arm.com>
-To: linux-efi@vger.kernel.org
-Cc: Ard Biesheuvel <ard.biesheuvel@arm.com>, grub-devel@gnu.org,
- daniel.kiper@oracle.com, leif@nuviainc.com
-Subject: [PATCH v2 8/8] linux: ignore FDT unless we need to modify it
-Date: Sun, 25 Oct 2020 14:49:41 +0100
-Message-Id: <20201025134941.4805-9-ard.biesheuvel@arm.com>
-X-Mailer: git-send-email 2.17.1
-In-Reply-To: <20201025134941.4805-1-ard.biesheuvel@arm.com>
-References: <20201025134941.4805-1-ard.biesheuvel@arm.com>
-Received-SPF: pass client-ip=217.140.110.172;
- envelope-from=ard.biesheuvel@arm.com; helo=foss.arm.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/25 09:49:53
-X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ (Exim 4.90_1) (envelope-from <bruce.dubbs@gmail.com>)
+ id 1kWjMQ-00052b-Uf
+ for grub-devel@gnu.org; Sun, 25 Oct 2020 12:59:14 -0400
+Received: from mail-ot1-x32f.google.com ([2607:f8b0:4864:20::32f]:41550)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <bruce.dubbs@gmail.com>)
+ id 1kWjMP-0005fj-9g
+ for grub-devel@gnu.org; Sun, 25 Oct 2020 12:59:14 -0400
+Received: by mail-ot1-x32f.google.com with SMTP id n15so5978563otl.8
+ for <grub-devel@gnu.org>; Sun, 25 Oct 2020 09:59:12 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=to:from:subject:message-id:date:user-agent:mime-version
+ :content-language:content-transfer-encoding;
+ bh=OAK63lys+3FShnHzl+eUkKpmeXAZBUct5eeXyI4Qcp8=;
+ b=AO/Bf513zcp694BLVdvL+yjH4Gm+rslsqsp+R1NY4qI3BDUOB0BGOX1xfiFMAd9afw
+ O7ArTqKWP89cRdJ1Kp4hSR2efpUABMQzQJR3WfumWH/TIxBeZdhw6sNGgWbPy5FWQxKg
+ Y9G1j9LID/LkuKmhYGAnv1/NfpcDHrlTNaRE0FyskILvOywIxQrRKhXOVaGCFGI8Py30
+ SV9YkmxxswwF4lZ2yVMNjWxeiUYbTDt6/5gsf+I/TC/IXR0Xa/ZKv527DN8tnDG8Jh6g
+ fJintfAl0h3aH1p4MxJGiiDULoc5CJqUiZQPy/iyHb+e5ZIb0yPLg6IkME2999LjHFF8
+ y19A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:to:from:subject:message-id:date:user-agent
+ :mime-version:content-language:content-transfer-encoding;
+ bh=OAK63lys+3FShnHzl+eUkKpmeXAZBUct5eeXyI4Qcp8=;
+ b=oiCsc8rveyg+pT83FyfLdT3rLuhZve4S6OvBcFUVls7TYzM9HQfNEurTjk81BHioBX
+ PY00ik186JgMnKeNhwfZCo8VypvZtv9n3ChRwVoN9PTYSXnwyr/PAdBIorBvzhf63HAM
+ RIH8i/K9X3w3wFbQkOgfdHhz3dptbnc1gSmOn5W65EnWWubS9UC1xvkwb9bp9kd5pMyk
+ Vqyoj8y7sBLAS1F8mNt27SMF7QVtJEDy2H2vt0AjyFEXDw6dbhOTAJEQvRyGFYaocR4K
+ VoAMhr54PkmDocWXElLcHYgoBo6kZnTrzXKcdCY3iVFSxkoLN3dLAxwsIrjwS10v18kr
+ ti2A==
+X-Gm-Message-State: AOAM533VPJ6kYXd2zyX81tD6KuV+8pVD0grb0/afoSUiePAausjxnBG/
+ q6Ia1ii/bW02sjLQ45HWSsSBqDPIHzk=
+X-Google-Smtp-Source: ABdhPJw9gR+2C8rXI7vGsJslIzcNootBzOSHW1WkjL3mH+E/Xyl1DPIytkmVl+r8+IXGWSV1wziuSg==
+X-Received: by 2002:a9d:3b84:: with SMTP id k4mr11398574otc.4.1603645151606;
+ Sun, 25 Oct 2020 09:59:11 -0700 (PDT)
+Received: from [192.168.0.91] (cpe-70-123-227-116.satx.res.rr.com.
+ [70.123.227.116])
+ by smtp.gmail.com with ESMTPSA id 33sm2043542otr.25.2020.10.25.09.59.10
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sun, 25 Oct 2020 09:59:10 -0700 (PDT)
+To: grub-devel@gnu.org
+From: Bruce Dubbs <bruce.dubbs@gmail.com>
+Subject: GRUB release schedule?
+Message-ID: <dbd63b0f-5440-f81c-1f99-b470e5e2947c@gmail.com>
+Date: Sun, 25 Oct 2020 11:59:07 -0500
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.5.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::32f;
+ envelope-from=bruce.dubbs@gmail.com; helo=mail-ot1-x32f.google.com
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -47,85 +79,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 25 Oct 2020 13:50:08 -0000
+X-List-Received-Date: Sun, 25 Oct 2020 16:59:16 -0000
 
-Now that we implemented support for the LoadFile2 protocol for initrd
-loading, there is no longer a need to pass the initrd parameters via
-the device tree. This means there is no longer a reason to update the
-device tree in the first place, and so we can ignore it entirely.
+Is there a release schedule for the next stable version of GRUB?  It 
+would help for planning purposes.
 
-The only remaining reason to deal with the devicetree is if we are
-using the 'devicetree' command to load one from disk, so tweak the
-logic in grub_fdt_install() to take that into account.
-
-Signed-off-by: Ard Biesheuvel <ard.biesheuvel@arm.com>
-Reviewed-by: Leif Lindholm <leif@nuviainc.com>
----
- grub-core/loader/arm64/linux.c | 22 ++++++++++----------
- grub-core/loader/efi/fdt.c     |  7 +++++--
- 2 files changed, 16 insertions(+), 13 deletions(-)
-
-diff --git a/grub-core/loader/arm64/linux.c b/grub-core/loader/arm64/linux.c
-index c6a95e1f0c43..248277c753b6 100644
---- a/grub-core/loader/arm64/linux.c
-+++ b/grub-core/loader/arm64/linux.c
-@@ -107,21 +107,21 @@ finalize_params_linux (void)
- 
-   void *fdt;
- 
--  fdt = grub_fdt_load (GRUB_EFI_LINUX_FDT_EXTRA_SPACE);
-+  /* Set initrd info */
-+  if (initrd_start && initrd_end > initrd_start)
-+    {
-+      fdt = grub_fdt_load (GRUB_EFI_LINUX_FDT_EXTRA_SPACE);
- 
--  if (!fdt)
--    goto failure;
-+      if (!fdt)
-+	goto failure;
- 
--  node = grub_fdt_find_subnode (fdt, 0, "chosen");
--  if (node < 0)
--    node = grub_fdt_add_subnode (fdt, 0, "chosen");
-+      node = grub_fdt_find_subnode (fdt, 0, "chosen");
-+      if (node < 0)
-+	node = grub_fdt_add_subnode (fdt, 0, "chosen");
- 
--  if (node < 1)
--    goto failure;
-+      if (node < 1)
-+	goto failure;
- 
--  /* Set initrd info */
--  if (initrd_start && initrd_end > initrd_start)
--    {
-       grub_dprintf ("linux", "Initrd @ %p-%p\n",
- 		    (void *) initrd_start, (void *) initrd_end);
- 
-diff --git a/grub-core/loader/efi/fdt.c b/grub-core/loader/efi/fdt.c
-index ee9c5592c700..ab900b27d927 100644
---- a/grub-core/loader/efi/fdt.c
-+++ b/grub-core/loader/efi/fdt.c
-@@ -85,13 +85,16 @@ grub_fdt_install (void)
-   grub_efi_guid_t fdt_guid = GRUB_EFI_DEVICE_TREE_GUID;
-   grub_efi_status_t status;
- 
-+  if (!fdt && !loaded_fdt)
-+    return GRUB_ERR_NONE;
-+
-   b = grub_efi_system_table->boot_services;
--  status = b->install_configuration_table (&fdt_guid, fdt);
-+  status = b->install_configuration_table (&fdt_guid, fdt ?: loaded_fdt);
-   if (status != GRUB_EFI_SUCCESS)
-     return grub_error (GRUB_ERR_IO, "failed to install FDT");
- 
-   grub_dprintf ("fdt", "Installed/updated FDT configuration table @ %p\n",
--		fdt);
-+		fdt ?: loaded_fdt);
-   return GRUB_ERR_NONE;
- }
- 
--- 
-2.17.1
-
+   -- Bruce
+      LFS
 
