@@ -1,33 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kXW7D-0008LQ-06
-	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 17:02:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41730)
+	id 1kXWEO-0005A1-D7
+	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 17:10:12 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43600)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kXW7A-0008Ki-Dc
- for grub-devel@gnu.org; Tue, 27 Oct 2020 17:02:44 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58172)
+ id 1kXWEL-00058G-Ie
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 17:10:09 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58186)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kXW77-0001AW-IE
- for grub-devel@gnu.org; Tue, 27 Oct 2020 17:02:44 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57930 "EHLO
+ id 1kXWEI-0002GG-Iv
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 17:10:09 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:57944 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1967105AbgJ0VCi (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 27 Oct 2020 22:02:38 +0100
+ id S1967105AbgJ0VKB (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 27 Oct 2020 22:10:01 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 27 Oct 2020 22:02:36 +0100
+Date: Tue, 27 Oct 2020 22:09:59 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Daniel Axtens <dja@axtens.net>
+To: Jacob Kroon <jacob.kroon@gmail.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] lzma: fix compilation error under clang-10
-Message-ID: <20201027210236.4yflhpez6bajrexg@tomti.i.net-space.pl>
-References: <20200720070749.1871045-1-dja@axtens.net>
+Subject: Re: [PATCH] Makefile.util.def: Remove unused define GRUB_PKGLIBDIR
+Message-ID: <20201027210959.tawykp3c6ihzk352@tomti.i.net-space.pl>
+References: <20200620130143.3629-1-jacob.kroon@gmail.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200720070749.1871045-1-dja@axtens.net>
+In-Reply-To: <20200620130143.3629-1-jacob.kroon@gmail.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,23 +50,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Oct 2020 21:02:44 -0000
+X-List-Received-Date: Tue, 27 Oct 2020 21:10:10 -0000
 
-On Mon, Jul 20, 2020 at 05:07:49PM +1000, Daniel Axtens wrote:
-> Compiling under clang-10 gives:
+On Sat, Jun 20, 2020 at 03:01:43PM +0200, Jacob Kroon wrote:
+> Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
+> ---
+>  Makefile.util.def | 1 -
+>  1 file changed, 1 deletion(-)
 >
-> grub-core/lib/LzmaEnc.c:1362:9: error: misleading indentation; statement is not part of the previous 'if' [-Werror,-Wmisleading-indentation]
->         {
->         ^
-> grub-core/lib/LzmaEnc.c:1358:7: note: previous statement is here
->       if (repIndex == 0)
->       ^
-> 1 error generated.
+> diff --git a/Makefile.util.def b/Makefile.util.def
+> index d9e2bd84d..f8b356cc1 100644
+> --- a/Makefile.util.def
+> +++ b/Makefile.util.def
+> @@ -203,7 +203,6 @@ program = {
+>    ldadd = grub-core/lib/gnulib/libgnu.a;
+>    ldadd = '$(LIBLZMA)';
+>    ldadd = '$(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
+> -  cppflags = '-DGRUB_PKGLIBDIR=\"$(pkglibdir)\"';
+>  };
 >
-> It's not really that unclear in context: there's a commented-out
-> if-statement. But tweak the alignment anyway so that clang is happy.
->
-> Signed-off-by: Daniel Axtens <dja@axtens.net>
+>  program = {
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
