@@ -1,33 +1,33 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kXWEO-0005A1-D7
-	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 17:10:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43600)
+	id 1kXWmj-00029q-Av
+	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 17:45:41 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51924)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kXWEL-00058G-Ie
- for grub-devel@gnu.org; Tue, 27 Oct 2020 17:10:09 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58186)
+ id 1kXWmh-00028q-2J
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 17:45:39 -0400
+Received: from dibed.net-space.pl ([84.10.22.86]:58285)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kXWEI-0002GG-Iv
- for grub-devel@gnu.org; Tue, 27 Oct 2020 17:10:09 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57944 "EHLO
+ id 1kXWma-0007JL-IO
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 17:45:38 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:57964 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1967105AbgJ0VKB (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 27 Oct 2020 22:10:01 +0100
+ id S2051868AbgJ0VRJ (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 27 Oct 2020 22:17:09 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 27 Oct 2020 22:09:59 +0100
+Date: Tue, 27 Oct 2020 22:17:06 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Jacob Kroon <jacob.kroon@gmail.com>
+To: Faidon Liambotis <paravoid@debian.org>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] Makefile.util.def: Remove unused define GRUB_PKGLIBDIR
-Message-ID: <20201027210959.tawykp3c6ihzk352@tomti.i.net-space.pl>
-References: <20200620130143.3629-1-jacob.kroon@gmail.com>
+Subject: Re: Network stack status & bugs?
+Message-ID: <20201027211706.ojmfsa4rfhjl2x24@tomti.i.net-space.pl>
+References: <20200615095128.GA2796@tty.gr>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20200620130143.3629-1-jacob.kroon@gmail.com>
+In-Reply-To: <20200615095128.GA2796@tty.gr>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,28 +50,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Oct 2020 21:10:10 -0000
+X-List-Received-Date: Tue, 27 Oct 2020 21:45:39 -0000
 
-On Sat, Jun 20, 2020 at 03:01:43PM +0200, Jacob Kroon wrote:
-> Signed-off-by: Jacob Kroon <jacob.kroon@gmail.com>
-> ---
->  Makefile.util.def | 1 -
->  1 file changed, 1 deletion(-)
->
-> diff --git a/Makefile.util.def b/Makefile.util.def
-> index d9e2bd84d..f8b356cc1 100644
-> --- a/Makefile.util.def
-> +++ b/Makefile.util.def
-> @@ -203,7 +203,6 @@ program = {
->    ldadd = grub-core/lib/gnulib/libgnu.a;
->    ldadd = '$(LIBLZMA)';
->    ldadd = '$(LIBINTL) $(LIBDEVMAPPER) $(LIBZFS) $(LIBNVPAIR) $(LIBGEOM)';
-> -  cppflags = '-DGRUB_PKGLIBDIR=\"$(pkglibdir)\"';
->  };
->
->  program = {
+Hi Faidon,
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+First of all, sorry for late reply...
+
+On Mon, Jun 15, 2020 at 12:51:29PM +0300, Faidon Liambotis wrote:
+> Hi all,
+>
+> Around a year ago, in my attempts to use GRUB for PXE, I ran into quite
+> a few bugs with GRUB's TCP, DNS and HTTP stack that prevented me from
+> using GRUB for that purpose.
+>
+> I tried my best to troubleshoot them and provide ways to reproduce them.
+> I posted my findings in Savannah:
+>   - https://savannah.gnu.org/bugs/?56391 TCP FSM bug(s)
+>   - https://savannah.gnu.org/bugs/?56390 Non-dual-stack aware DNS
+>   - https://savannah.gnu.org/bugs/?49531 HTTP Connection: close
+>
+> I haven't seen any activity in these for over a year, but that does not
+> seem to be unusual for bugs reported to Savannah in general(?).
+>
+> However, from what I can tell, this mailing list seems to be getting a
+> lot of activity and lots of progress being made (including recent e.g.
+> the recent UEFI IPv6 improvements, yay!). So, I'm giving this a go
+> instead in the hopes to surface those to the attention of more
+> knowledgeable folks :)
+
+May I ask you to retest the latest upstream version from git master? I think
+we should fix at least some of theses issues for upcoming 2.06 release.
 
 Daniel
 
