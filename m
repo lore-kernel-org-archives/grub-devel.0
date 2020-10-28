@@ -1,52 +1,57 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kXfNZ-0001Y9-D9
-	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2020 02:56:17 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49056)
+	id 1kXoCw-0005il-OP
+	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2020 12:21:54 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59936)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1kXfNX-0001Xk-Fu
- for grub-devel@gnu.org; Wed, 28 Oct 2020 02:56:15 -0400
-Received: from out30-54.freemail.mail.aliyun.com ([115.124.30.54]:45092)
+ (Exim 4.90_1) (envelope-from <pvvondaake@t-online.de>)
+ id 1kXo9q-0004gm-Dn
+ for grub-devel@gnu.org; Wed, 28 Oct 2020 12:18:42 -0400
+Received: from mailout08.t-online.de ([194.25.134.20]:57182)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1kXfNP-0005ZS-Bu
- for grub-devel@gnu.org; Wed, 28 Oct 2020 02:56:10 -0400
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R131e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=e01e04357;
- MF=tianjia.zhang@linux.alibaba.com; NM=1; PH=DS; RN=2; SR=0;
- TI=SMTPD_---0UDQzS2D_1603868152; 
-Received: from B-455UMD6M-2027.local(mailfrom:tianjia.zhang@linux.alibaba.com
- fp:SMTPD_---0UDQzS2D_1603868152) by smtp.aliyun-inc.com(127.0.0.1);
- Wed, 28 Oct 2020 14:55:53 +0800
-Subject: Re: [PATCH] tpm: Add debug information for device protocol and
- eventlog
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org
-References: <20200729133327.53814-1-tianjia.zhang@linux.alibaba.com>
- <20201027205825.hvporq7q7rkew4jz@tomti.i.net-space.pl>
-From: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
-Message-ID: <26f73d12-8a31-8092-534a-8eaf89e540b8@linux.alibaba.com>
-Date: Wed, 28 Oct 2020 14:55:52 +0800
-User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:78.0)
- Gecko/20100101 Thunderbird/78.3.2
+ (Exim 4.90_1) (envelope-from <pvvondaake@t-online.de>)
+ id 1kXo9o-00066R-6q
+ for grub-devel@gnu.org; Wed, 28 Oct 2020 12:18:42 -0400
+Received: from fwd38.aul.t-online.de (fwd38.aul.t-online.de [172.20.26.138])
+ by mailout08.t-online.de (Postfix) with SMTP id 04B1A41F4174
+ for <grub-devel@gnu.org>; Wed, 28 Oct 2020 17:18:37 +0100 (CET)
+Received: from spica39.aul.t-online.de
+ (STDX7mZloha-L8U2tss9LJZ6PYjBcnrMilSjfpHkaVw+InYwF83bxMvoZnb94z3gD6@[172.20.102.133])
+ by fwd38.aul.t-online.de
+ with esmtp id 1kXo9b-1K3Amm0; Wed, 28 Oct 2020 17:18:27 +0100
+Received: from 2.200.159.116:52750 by cmpweb20.aul.t-online.de with HTTP/1.1
+ (Lisa V6-2-2-1.0 on API V5-30-0-1); Wed, 28 Oct 20 17:18:27 +0100
+Received: from 172.20.102.131:45314 by spica39.aul.t-online.de:8080;
+ Wed, 28 Oct 2020 17:18:27 +0100 (CET)
+Date: Wed, 28 Oct 2020 17:18:27 +0100 (CET)
+From: "pvvondaake@t-online.de" <pvvondaake@t-online.de>
+Sender: "pvvondaake@t-online.de" <pvvondaake@t-online.de>
+Reply-To: "pvvondaake@t-online.de" <pvvondaake@t-online.de>
+To: "grub-devel@gnu.org" <grub-devel@gnu.org>
+Message-ID: <1603901907634.86979.2282633aedf335813f02f39acb55ef3b587574c3@spica.telekom.de>
+Subject: auth - Fix
 MIME-Version: 1.0
-In-Reply-To: <20201027205825.hvporq7q7rkew4jz@tomti.i.net-space.pl>
-Content-Type: text/plain; charset=utf-8; format=flowed
-Content-Language: en-US
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=115.124.30.54;
- envelope-from=tianjia.zhang@linux.alibaba.com;
- helo=out30-54.freemail.mail.aliyun.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/28 02:55:54
-X-ACL-Warn: Detected OS   = Linux 3.x [generic] [fuzzy]
-X-Spam_score_int: -120
-X-Spam_score: -12.1
-X-Spam_bar: ------------
-X-Spam_report: (-12.1 / 5.0 requ) BAYES_00=-1.9, ENV_AND_HDR_SPF_MATCH=-0.5,
- NICE_REPLY_A=-2.167, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001,
- USER_IN_DEF_SPF_WL=-7.5 autolearn=ham autolearn_force=no
+Content-Type: multipart/mixed; 
+ boundary="----=_Part_107988_230974142.1603901907728"
+Importance: normal
+X-MSMail-Priority: normal
+X-Priority: 3
+X-UMS: email
+X-ID: STDX7mZloha-L8U2tss9LJZ6PYjBcnrMilSjfpHkaVw+InYwF83bxMvoZnb94z3gD6@t-dialin.net
+X-TOI-EXPURGATEID: 150726::1603901907-00000BB4-406FC595/0/0 CLEAN NORMAL
+X-TOI-MSGID: 57bdbea0-2d03-4225-9ea3-c4ef9fcbd7e4
+Received-SPF: none client-ip=194.25.134.20;
+ envelope-from=pvvondaake@t-online.de; helo=mailout08.t-online.de
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/28 12:18:37
+X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
+X-Spam_score_int: 17
+X-Spam_score: 1.7
+X-Spam_bar: +
+X-Spam_report: (1.7 / 5.0 requ) BAYES_00=-1.9, FREEMAIL_FROM=0.001,
+ HTML_MESSAGE=0.001, MISSING_MIMEOLE=1.899, RCVD_IN_DNSWL_NONE=-0.0001,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001, SPOOFED_FREEMAIL=1.664 autolearn=no autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Wed, 28 Oct 2020 12:21:52 -0400
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -58,113 +63,75 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2020 06:56:15 -0000
+X-List-Received-Date: Wed, 28 Oct 2020 16:18:42 -0000
 
+------=_Part_107988_230974142.1603901907728
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_107989_133960226.1603901907728"
 
-Thanks for pointing it out, this patch is too careless, very sorry, I 
-will revise another version.
+------=_Part_107989_133960226.1603901907728
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Best regards,
-Tianjia
+Hi,
+=20
+I found a very annoying bug in the authentication feature of grub=20
+(grub-core/normal/auth.c). The feature uses the function grub_printf to=20
+print backspaces to the screen, but the function fails to remove/override=
+=20
+the last printed character and setting the cursor one step back (printing=
+=20
+backspace). It simply moves the cursor one step forward, when it reveives a=
+=20
+backspace character. Therfore the username entered by user is not displayed=
+=20
+correctly, if the user used the backspace key (this problem has no effect=
+=20
+on the input buffer; it only affects the display of the user input).
+The patch I attached this mail should fix this bug. It manipulates the=20
+cursor directly, if the user pressed the backspace key.
+=EF=BB=BF
+------=_Part_107989_133960226.1603901907728
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 10/28/20 4:58 AM, Daniel Kiper wrote:
-> Hi,
-> 
-> First of all, sorry for late reply...
-> 
-> On Wed, Jul 29, 2020 at 09:33:27PM +0800, Tianjia Zhang wrote:
->> Add a number of debug logs to the tpm module. The condition tag
->> for opening debugging is `tpm`. On TPM machines, this will bring
->> great convenience to diagnosis and debugging.
->>
->> Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
->> ---
->>   grub-core/commands/efi/tpm.c | 21 +++++++++++++++++----
->>   1 file changed, 17 insertions(+), 4 deletions(-)
->>
->> diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
->> index b03b6b296..9b2cd43f1 100644
->> --- a/grub-core/commands/efi/tpm.c
->> +++ b/grub-core/commands/efi/tpm.c
->> @@ -56,9 +56,12 @@ grub_tpm1_present (grub_efi_tpm_protocol_t *tpm)
->>
->>     if (status != GRUB_EFI_SUCCESS || caps.TPMDeactivatedFlag
->>         || !caps.TPMPresentFlag)
->> -    return tpm1_present = 0;
->> +    tpm1_present = 0;
->>
->> -  return tpm1_present = 1;
->> +  tpm1_present = 1;
->> +
->> +  grub_dprintf ("tpm", "tpm1 %s present\n", tpm1_present ? "" : "NOT");
->> +  return (grub_efi_boolean_t) tpm1_present;
-> 
-> This does not work as you expect. tpm1 will be always reported as present.
-> 
->>   }
->>
->>   static grub_efi_boolean_t
->> @@ -75,9 +78,12 @@ grub_tpm2_present (grub_efi_tpm2_protocol_t *tpm)
->>     status = efi_call_2 (tpm->get_capability, tpm, &caps);
->>
->>     if (status != GRUB_EFI_SUCCESS || !caps.TPMPresentFlag)
->> -    return tpm2_present = 0;
->> +    tpm2_present = 0;
->> +
->> +  tpm2_present = 1;
->>
->> -  return tpm2_present = 1;
->> +  grub_dprintf ("tpm", "tpm2 %s present\n", tpm2_present ? "" : "NOT");
->> +  return (grub_efi_boolean_t) tpm2_present;
->>   }
-> 
-> Ditto except WRT tpm2.
-> 
->>   static grub_efi_boolean_t
->> @@ -102,6 +108,7 @@ grub_tpm_handle_find (grub_efi_handle_t *tpm_handle,
->>         *tpm_handle = handles[0];
->>         grub_tpm_version = 1;
->>         *protocol_version = 1;
->> +      grub_dprintf ("tpm", "TPM handle Found, version: 1\n");
->>         return 1;
->>       }
->>
->> @@ -113,9 +120,11 @@ grub_tpm_handle_find (grub_efi_handle_t *tpm_handle,
->>         *tpm_handle = handles[0];
->>         grub_tpm_version = 2;
->>         *protocol_version = 2;
->> +      grub_dprintf ("tpm", "TPM handle Found, version: 2\n");
->>         return 1;
->>       }
->>
->> +  grub_dprintf ("tpm", "NO TPM handle Found\n");
->>     return 0;
->>   }
->>
->> @@ -147,6 +156,8 @@ grub_tpm1_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
->>     event->EventSize = grub_strlen (description) + 1;
->>     grub_memcpy (event->Event, description, event->EventSize);
->>
->> +  grub_dprintf ("tpm", "tpm1 log_extend_event, pcr = %d, size = %d, %s\n",
->> +                pcr, (int)size, description);
-> 
-> Could you use PRIxGRUB_* macro from include/grub/types.h instead of "%d" for size here?
-> 
->>     algorithm = TCG_ALG_SHA;
->>     status = efi_call_7 (tpm->log_extend_event, tpm, (grub_addr_t) buf, (grub_uint64_t) size,
->>   		       algorithm, event, &eventnum, &lastevent);
->> @@ -199,6 +210,8 @@ grub_tpm2_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
->>       sizeof (*event) - sizeof (event->Event) + grub_strlen (description) + 1;
->>     grub_memcpy (event->Event, description, grub_strlen (description) + 1);
->>
->> +  grub_dprintf ("tpm", "tpm2 log_extend_event, pcr = %d, size = %d, %s\n",
->> +                pcr, (int)size, description);
-> 
-> Ditto.
-> 
-> However, I would prefer if you print this only from grub_tpm_measure()
-> function without tpm1/tpm2 prefix.
-> 
-> Daniel
-> 
+<html><head><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=
+=3DUTF-8"/><title></title></head><body><p style=3D"margin: 0px 5px 0px 0px;=
+">Hi,</p>
+<p style=3D"margin: 0px 5px 0px 0px;">&nbsp;</p>
+<p style=3D"margin: 0px 5px 0px 0px;">I found a very annoying bug in the au=
+thentication feature of grub (grub-core/normal/auth.c). The feature uses th=
+e function grub_printf to print backspaces to the screen, but the function =
+fails to remove/override the last printed character and setting the cursor =
+one step back (printing backspace). It simply moves the cursor one step for=
+ward, when it reveives a backspace character. Therfore the username entered=
+ by user is not displayed correctly, if the user used the backspace key (th=
+is problem has no effect on the input buffer; it only affects the display o=
+f the user input).<span style=3D"font-family:arial,helvetica,sans-serif;fon=
+t-size:10pt;color:#000000;text-decoration:none"><br /></span>The patch I at=
+tached this mail should fix this bug. It manipulates the cursor directly, i=
+f the user pressed the backspace key.</p>=EF=BB=BF</body></html>
+------=_Part_107989_133960226.1603901907728--
+
+------=_Part_107988_230974142.1603901907728
+Content-Type: text/x-patch; charset=UTF-8; name=auth.patch
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=auth.patch
+
+LS0tIGEvZ3J1Yi1jb3JlL25vcm1hbC9hdXRoLmMKKysrIGIvZ3J1Yi1jb3JlL25vcm1hbC9hdXRo
+LmMKQEAgLTE1OSwxMCArMTU5LDEzIEBAIGdydWJfdXNlcm5hbWVfZ2V0IChjaGFyIGJ1ZltdLCB1
+bnNpZ25lZCBidWZfc2l6ZSkKIHsKICAgdW5zaWduZWQgY3VyX2xlbiA9IDA7CiAgIGludCBrZXk7
+CisgIHN0cnVjdCBncnViX3Rlcm1fb3V0cHV0ICp0ZXJtOworICBzdHJ1Y3QgZ3J1Yl90ZXJtX2Nv
+b3JkaW5hdGUgY29vcmRzOwogCiAgIHdoaWxlICgxKQogICAgIHsKLSAgICAgIGtleSA9IGdydWJf
+Z2V0a2V5ICgpOyAKKyAgICAgIGtleSA9IGdydWJfZ2V0a2V5ICgpOworCiAgICAgICBpZiAoa2V5
+ID09ICdcbicgfHwga2V5ID09ICdccicpCiAJYnJlYWs7CiAKQEAgLTE3Nyw3ICsxODAsMTkgQEAg
+Z3J1Yl91c2VybmFtZV9nZXQgKGNoYXIgYnVmW10sIHVuc2lnbmVkIGJ1Zl9zaXplKQogCSAgaWYg
+KGN1cl9sZW4pCiAJICAgIHsKIAkgICAgICBjdXJfbGVuLS07Ci0JICAgICAgZ3J1Yl9wcmludGYg
+KCJcYiBcYiIpOworCSAgICAgIEZPUl9BQ1RJVkVfVEVSTV9PVVRQVVRTKHRlcm0pCisJICAgICAg
+eworCQljb29yZHM9Z3J1Yl90ZXJtX2dldHh5ICh0ZXJtKTsKKwkJaWYgKGNvb3Jkcy54KSBjb29y
+ZHMueC0tOworCQllbHNlCisJCXsKKwkJCWNvb3Jkcy54ID0gZ3J1Yl90ZXJtX3dpZHRoICh0ZXJt
+KTsKKwkJCWNvb3Jkcy55LS07CisJCX0KKwkJZ3J1Yl90ZXJtX2dvdG94eSAodGVybSwgY29vcmRz
+KTsKKwkJZ3J1Yl9wdXRzX3Rlcm1pbmFsICgiICIsIHRlcm0pOworCQlncnViX3Rlcm1fZ290b3h5
+ICh0ZXJtLCBjb29yZHMpOworCSAgICAgIH0KIAkgICAgfQogCSAgY29udGludWU7CiAJfQo=
+------=_Part_107988_230974142.1603901907728--
 
