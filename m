@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kXaik-0000TQ-Hr
-	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 21:57:51 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46362)
+	id 1kXaiq-0000W6-DN
+	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 21:57:57 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46392)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXaih-0000SJ-IH
- for grub-devel@gnu.org; Tue, 27 Oct 2020 21:57:47 -0400
-Received: from mail-pj1-x102f.google.com ([2607:f8b0:4864:20::102f]:52468)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXail-0000UX-V6
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 21:57:51 -0400
+Received: from mail-pl1-x643.google.com ([2607:f8b0:4864:20::643]:46043)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXaif-0007m5-KB
- for grub-devel@gnu.org; Tue, 27 Oct 2020 21:57:47 -0400
-Received: by mail-pj1-x102f.google.com with SMTP id h10so170885pju.2
- for <grub-devel@gnu.org>; Tue, 27 Oct 2020 18:57:45 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXaij-0007mb-NL
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 21:57:51 -0400
+Received: by mail-pl1-x643.google.com with SMTP id z1so278863plo.12
+ for <grub-devel@gnu.org>; Tue, 27 Oct 2020 18:57:48 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=OHM72IWt2/fELGspJYvOjf2A0PJl99uMOYUqQvuNYcU=;
- b=aeSqsUsU/5rUNeaHtvsK1FJ009GgfecGIc1Ak1g6f6uPIQVjVPEYCkhsckt9GJttiB
- RvVRp+XUzABIJRLfS73jtRnt5n2EAtEtDR0qHc7FAKG98FX1eqoNssMnhh9Ea9RMsMB1
- B99bZ+X7fhZsuWmjZowcQ6PFCDrBH1LgoufH8=
+ bh=vAwV6zvX2PV+a6cVWQcnHynyDOjaFhxjTrpyb0N9nuo=;
+ b=LZNUlFHZSL4a4NCLjxb53XGiBc565JRTFIc5eBsCdk82Lmq5+gakM0UHZmEygDFBVY
+ Oscp4sm9nHwTXkS3bPsaQszfX2hHwSFnhCmGMXUktlMidPlj9rt/qc3ZpTS9HX7upIyS
+ xbFYKqBSBAXaLkBDMBpa7R+ifNFExx6TnKQZI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=OHM72IWt2/fELGspJYvOjf2A0PJl99uMOYUqQvuNYcU=;
- b=GM+CFrSutFbMSw6pOWu0xwJ+nMo8SJcZbqx4pz9/6NIDTX+/9l6hx+RACclusHqR1h
- 7sSKbVV9/F4oqcbFMU73nIKZ1j44vo/F59O+jSomGpPFYRFyJnkP1S8wUZ4++DvPbygo
- SoLGRZQzCCpSaymAPw5AHt5AaImpQIGtJKOgP9x7RBTr+TNlLF+KQoL7SDxPEEgHQWAi
- 0TP++r97qpS1HK02bjcQWYqxV5UmGb8QQWKeR8ZAFLQtyqq8hbDBfBuWZcBddMMdKBtt
- PP54G8T/tcalyMjFtEFyf6mCTl5Zhv+0kzNLihDO90dxxBhjr1kdggG+i/4PU2sgUwcL
- HvkA==
-X-Gm-Message-State: AOAM533r7cvJhzrBJYhW+wftfQ2mlEGRuFvz8Q/YRb0cwnLdQqs3XllZ
- HhCYqCy6FzWntxT0nukXM78uQSlwmtXhSQ==
-X-Google-Smtp-Source: ABdhPJyY2CEC2eAyJwnu/bQubg5iy5CEd3zrmt8l33ZUbQ3U69mAVeXwUe3aPKgk3Yd+he+K88a5IA==
-X-Received: by 2002:a17:90a:a4c9:: with SMTP id
- l9mr4352958pjw.203.1603850264125; 
- Tue, 27 Oct 2020 18:57:44 -0700 (PDT)
+ bh=vAwV6zvX2PV+a6cVWQcnHynyDOjaFhxjTrpyb0N9nuo=;
+ b=dNX4MpwlwFqTYoRPDkt9cNSBfeBVIexCBoQSEHbT0yF6D/cJrL09oTLEdg7VKlXz1F
+ Swaf+1V5mSzB9t0n5klgsUW6ilvLfT9jdNV18ikam8T8rBGxKWvZAX3AAItlCutODHwT
+ l4Btiu7f3coGk5V5Ij+jfVQ5jF2rs2XAcey8myuemg+Q1zfKrEVgvACDQE7uF8Jj+954
+ g03ueSqMvihgJExtVwSRtOtnyMwKtR4gB7R5W4DsaYOz1n2MUNEX0IjYAchuwvtHu7vR
+ Ywsp80njkURJtrm4aMMCvnAEEoBCSHIKIJWXiJNo/PQYAEK4xzVFwb7lNcza0ARY97e9
+ j7EQ==
+X-Gm-Message-State: AOAM531hPXErsV3qOApI83Fjx5TjxS0EJjyqzxP/riHfF2mMQ9dsz5Vj
+ +e6k6XJ25UoDDCDb1XGmR8+olv7qxBdOPQ==
+X-Google-Smtp-Source: ABdhPJydd4gaLqjf4nuQfANe6C5NwZ8X7JNsrNMNHhNI4fQn0HnGyzuakX56e/17rXkD5ddPCi7uQQ==
+X-Received: by 2002:a17:90a:d584:: with SMTP id
+ v4mr4824704pju.194.1603850267746; 
+ Tue, 27 Oct 2020 18:57:47 -0700 (PDT)
 Received: from localhost
  (2001-44b8-1113-6700-b4f7-e8d4-abaa-2197.static.ipv6.internode.on.net.
  [2001:44b8:1113:6700:b4f7:e8d4:abaa:2197])
- by smtp.gmail.com with ESMTPSA id b185sm3284335pgc.68.2020.10.27.18.57.42
+ by smtp.gmail.com with ESMTPSA id e2sm3543291pgd.27.2020.10.27.18.57.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 27 Oct 2020 18:57:43 -0700 (PDT)
+ Tue, 27 Oct 2020 18:57:47 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v2 01/18] docs/grub: grub-install is no longer a shell script
-Date: Wed, 28 Oct 2020 12:57:18 +1100
-Message-Id: <20201028015735.1131291-2-dja@axtens.net>
+Subject: [PATCH v2 02/18] docs/grub: --pubkey has been supported for some time
+Date: Wed, 28 Oct 2020 12:57:19 +1100
+Message-Id: <20201028015735.1131291-3-dja@axtens.net>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20201028015735.1131291-1-dja@axtens.net>
 References: <20201028015735.1131291-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::102f;
- envelope-from=dja@axtens.net; helo=mail-pj1-x102f.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::643;
+ envelope-from=dja@axtens.net; helo=mail-pl1-x643.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -20
@@ -75,35 +75,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2020 01:57:47 -0000
+X-List-Received-Date: Wed, 28 Oct 2020 01:57:52 -0000
 
-Since commit cd46aa6cefab in 2013, grub-install hasn't been a shell
-script. The para doesn't really add that much, especially since it's
-the user manual, so just drop it.
+--pubkey is supported, so we can now document it.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- docs/grub.texi | 7 -------
- 1 file changed, 7 deletions(-)
+ docs/grub.texi | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
 diff --git a/docs/grub.texi b/docs/grub.texi
-index 325738803ca9..6cbd753d12fd 100644
+index 6cbd753d12fd..6bac37728042 100644
 --- a/docs/grub.texi
 +++ b/docs/grub.texi
-@@ -695,13 +695,6 @@ floppy instead of exposing the USB drive as a hard disk (they call it
- This install doesn't conflict with standard install as long as they are in
- separate directories.
+@@ -5821,15 +5821,9 @@ verified with a public key currently trusted by GRUB
+ validation fails, then file @file{foo} cannot be opened.  This failure
+ may halt or otherwise impact the boot process.
  
--Note that @command{grub-install} is actually just a shell script and the
--real task is done by other tools such as @command{grub-mkimage}. Therefore,
--you may run those commands directly to install GRUB, without using
--@command{grub-install}. Don't do that, however, unless you are very familiar
--with the internals of GRUB. Installing a boot loader on a running OS may be
--extremely dangerous.
+-@comment Unfortunately --pubkey is not yet supported by grub-install,
+-@comment but we should not bring up internal detail grub-mkimage here
+-@comment in the user guide (as opposed to developer's manual).
 -
- On EFI systems for fixed disk install you have to mount EFI System Partition.
- If you mount it at @file{/boot/efi} then you don't need any special arguments:
+-@comment An initial trusted public key can be embedded within the GRUB
+-@comment @file{core.img} using the @code{--pubkey} option to
+-@comment @command{grub-mkimage} (@pxref{Invoking grub-install}).  Presently it
+-@comment is necessary to write a custom wrapper around @command{grub-mkimage}
+-@comment using the @code{--grub-mkimage} flag to @command{grub-install}.
++An initial trusted public key can be embedded within the GRUB
++@file{core.img} using the @code{--pubkey} option to
++@command{grub-install} (@pxref{Invoking grub-install}).
  
+ GRUB uses GPG-style detached signatures (meaning that a file
+ @file{foo.sig} will be produced when file @file{foo} is signed), and
 -- 
 2.25.1
 
