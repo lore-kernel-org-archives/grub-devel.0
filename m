@@ -1,42 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kXWmj-00029q-Av
-	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 17:45:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51924)
+	id 1kXaQa-0005QY-C2
+	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 21:39:04 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41964)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kXWmh-00028q-2J
- for grub-devel@gnu.org; Tue, 27 Oct 2020 17:45:39 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:58285)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kXWma-0007JL-IO
- for grub-devel@gnu.org; Tue, 27 Oct 2020 17:45:38 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:57964 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2051868AbgJ0VRJ (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 27 Oct 2020 22:17:09 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Tue, 27 Oct 2020 22:17:06 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Faidon Liambotis <paravoid@debian.org>
-Cc: grub-devel@gnu.org
-Subject: Re: Network stack status & bugs?
-Message-ID: <20201027211706.ojmfsa4rfhjl2x24@tomti.i.net-space.pl>
-References: <20200615095128.GA2796@tty.gr>
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXaQY-0005QM-PU
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 21:39:03 -0400
+Received: from mail-pf1-x442.google.com ([2607:f8b0:4864:20::442]:32884)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXaQX-00056U-2F
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 21:39:02 -0400
+Received: by mail-pf1-x442.google.com with SMTP id j18so2002800pfa.0
+ for <grub-devel@gnu.org>; Tue, 27 Oct 2020 18:39:00 -0700 (PDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=0dVXXHljKFAwVWcWMnoeNqTXTzFQp2QvXX8ta4IJ65Q=;
+ b=GkjxYmdYpzUy6uhHRZtzmQhWFkd5vJIUpTaiRcQ1sIOuq7lL8xUeIOn9M0U5Rs8Jxk
+ lCPZr2wkYEld0ISNcK0towzIBhLAKnPrO2Pz2KAULsC31TwFXDvEfLlU+VWbgsnX6XEQ
+ Ep5/NaipBj3Ar7c+Bt0G4pjF/Fd34fQrcSpHs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=0dVXXHljKFAwVWcWMnoeNqTXTzFQp2QvXX8ta4IJ65Q=;
+ b=VtLlEFsf7gp+sU79i9jxI4+wbB8328UAqddnbmLPfH6NKMqnM88Nhv5zX1xOUrPXZn
+ gI0LBuLcBqNojOO2dGYcuvg/1BGkZkXzjKTgD113HjWMiYRfJy2HLYSh0Bp8Nz7uSsap
+ H4Otrn+i68fso+nZtvYyq7HSuxVv8d+9w+cZ3b146ADUKsfGTP5CyhfxecODRn9whw5J
+ taWSylX8+HA+h5Lg7r2OWbaUAKidlFaoXV4O1Pi5+EvuYs2dja5p7dKDXvQPxFfH07rs
+ uCEj5L+sML2dhy1DhOBN1iM3tNBvuMNwmhhD31zTR2rQSW8NW+m3Y4sCoQwpgKJ2T1k5
+ iEzA==
+X-Gm-Message-State: AOAM5319viPw683HJZRmututeqaDSJmL/Ly3QzPlxtZaLgezujn5gh2g
+ knOAEyqWk5rVCR3Q40KuzVm8h0YdZW3qwg==
+X-Google-Smtp-Source: ABdhPJxuqsadK61AGzex6lYxxxD2QT+BwjJoVXXq5kdIO4J9gqxbkXETjtPiPGTr76OH26eejTSldA==
+X-Received: by 2002:a05:6a00:1492:b029:163:f204:808a with SMTP id
+ v18-20020a056a001492b0290163f204808amr4958647pfu.62.1603849138890; 
+ Tue, 27 Oct 2020 18:38:58 -0700 (PDT)
+Received: from localhost
+ (2001-44b8-1113-6700-b4f7-e8d4-abaa-2197.static.ipv6.internode.on.net.
+ [2001:44b8:1113:6700:b4f7:e8d4:abaa:2197])
+ by smtp.gmail.com with ESMTPSA id n15sm3611820pgt.75.2020.10.27.18.38.57
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 27 Oct 2020 18:38:58 -0700 (PDT)
+From: Daniel Axtens <dja@axtens.net>
+To: grub-devel@gnu.org
+Cc: rashmica.g@gmail.com, alastair@d-silva.org, Daniel Axtens <dja@axtens.net>
+Subject: [PATCH] ieee1275: claim up to 512MB memory
+Date: Wed, 28 Oct 2020 12:38:51 +1100
+Message-Id: <20201028013851.1128388-1-dja@axtens.net>
+X-Mailer: git-send-email 2.25.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20200615095128.GA2796@tty.gr>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/27 14:03:44
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::442;
+ envelope-from=dja@axtens.net; helo=mail-pf1-x442.google.com
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -50,36 +73,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 27 Oct 2020 21:45:39 -0000
+X-List-Received-Date: Wed, 28 Oct 2020 01:39:03 -0000
 
-Hi Faidon,
+If we are verifying large kernels, we need more that 32MB. (Many distro
+kernels are quite large, and debug kernels can be even bigger!)
 
-First of all, sorry for late reply...
+This is possibly not the way we want to go with for upstream as it breaks
+booting on systems with <= 512MB. We're working on a more upstream-friendly
+solution and will post it shortly. However, for an end-user or packager with
+a higher minimum memory requirement, this will work fine.
 
-On Mon, Jun 15, 2020 at 12:51:29PM +0300, Faidon Liambotis wrote:
-> Hi all,
->
-> Around a year ago, in my attempts to use GRUB for PXE, I ran into quite
-> a few bugs with GRUB's TCP, DNS and HTTP stack that prevented me from
-> using GRUB for that purpose.
->
-> I tried my best to troubleshoot them and provide ways to reproduce them.
-> I posted my findings in Savannah:
->   - https://savannah.gnu.org/bugs/?56391 TCP FSM bug(s)
->   - https://savannah.gnu.org/bugs/?56390 Non-dual-stack aware DNS
->   - https://savannah.gnu.org/bugs/?49531 HTTP Connection: close
->
-> I haven't seen any activity in these for over a year, but that does not
-> seem to be unusual for bugs reported to Savannah in general(?).
->
-> However, from what I can tell, this mailing list seems to be getting a
-> lot of activity and lots of progress being made (including recent e.g.
-> the recent UEFI IPv6 improvements, yay!). So, I'm giving this a go
-> instead in the hopes to surface those to the attention of more
-> knowledgeable folks :)
+Signed-off-by: Daniel Axtens <dja@axtens.net>
+---
+ grub-core/kern/ieee1275/init.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-May I ask you to retest the latest upstream version from git master? I think
-we should fix at least some of theses issues for upcoming 2.06 release.
+diff --git a/grub-core/kern/ieee1275/init.c b/grub-core/kern/ieee1275/init.c
+index 1d9a2b33483e..04fcb5a4ae2e 100644
+--- a/grub-core/kern/ieee1275/init.c
++++ b/grub-core/kern/ieee1275/init.c
+@@ -52,15 +52,13 @@
+ #ifdef __i386__
+ #define HEAP_MAX_SIZE		(unsigned long) (64 * 1024 * 1024)
+ #else
+-#define HEAP_MAX_SIZE		(unsigned long) (32 * 1024 * 1024)
++#define HEAP_MAX_SIZE		(unsigned long) (512 * 1024 * 1024)
+ #endif
+ 
+-/* If possible, we will avoid claiming heap above this address, because it
+-   seems to cause relocation problems with OSes that link at 4 MiB */
+ #ifdef __i386__
+ #define HEAP_MAX_ADDR		(unsigned long) (64 * 1024 * 1024)
+ #else
+-#define HEAP_MAX_ADDR		(unsigned long) (32 * 1024 * 1024)
++#define HEAP_MAX_ADDR		(unsigned long) (512 * 1024 * 1024)
+ #endif
+ 
+ extern char _start[];
+-- 
+2.25.1
 
-Daniel
 
