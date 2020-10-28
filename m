@@ -1,60 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kXajZ-0001PI-NP
-	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46682)
+	id 1kXajf-0001dn-Kp
+	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:47 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46700)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXajY-0001Kv-1c
- for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:40 -0400
-Received: from mail-pg1-x543.google.com ([2607:f8b0:4864:20::543]:42391)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXajd-0001ZQ-OK
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:45 -0400
+Received: from mail-pg1-x532.google.com ([2607:f8b0:4864:20::532]:34332)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXajU-0007s9-Up
- for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:39 -0400
-Received: by mail-pg1-x543.google.com with SMTP id s22so1843718pga.9
- for <grub-devel@gnu.org>; Tue, 27 Oct 2020 18:58:36 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXajZ-0007sZ-Fd
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:45 -0400
+Received: by mail-pg1-x532.google.com with SMTP id t14so1866707pgg.1
+ for <grub-devel@gnu.org>; Tue, 27 Oct 2020 18:58:41 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=fQoJvC9H+u/tP1MmE0bO7eNmKdxQ4Xt7tvo11y0VZaU=;
- b=QTGguPjL8mgA0NFSjJEhKycQSMlRH0bHgsqZXpHwQLil46h/7wHuGKp15shjjgwQGA
- i8YaBB2HWY/lIsn441NnQVwakTJRMZVfcCsyRC4HxsJ6pcjW++g0VNYI0OcZLgdrrx1w
- 6ANtDVeZgYqIB9arpJ8CT/XL6f8WhVR1sSlRM=
+ bh=+lsy5SZ5aKgAKP7lylKwOZjflMKoL8ZYnDuPDcTkgiQ=;
+ b=Gxhff5GfNaMXF3DcntGT1Lrr402owS4onwzxk1FAaXQbYk0QkPnOQierXsex0g0Vaz
+ u008BJVZn8QlWCxTH1X8i1RZyK1Dt7Ruv7gON8cqkyH5L/hBEE4t3se2bXWzsS2/qMsj
+ 8FMKedsfRow0wkQEyD+P458xxhQNOZr6J7lx4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=fQoJvC9H+u/tP1MmE0bO7eNmKdxQ4Xt7tvo11y0VZaU=;
- b=LkTqfJzvmf24IH38sC6Y/zWhV+GXHNHLJtsCNNA8IRuNrAWHwL0r1Frov/zXb6x1+7
- DHqMNF1ZPBK25aLM0nNvzCnUmENnq5+xiXWYFFiJh4FqNpnL5/Cfp4+3WO+n3UzDTckg
- OUjK4H0fLk6xw0g3ETj0M1gZrkDotyDfPlyeyk0f/8zPCTRg0b4VqwBhrjcMBSllXPqT
- O2NWHkQouejk6rKe9/2SBwNtGttemMAt5bHKYrlEVCVrSWA7z+h2m89AqjVXmFW0ZbS0
- kDnTI33JjyrZnUcGc5HulgmoVKUWYl/qRT2SbNEat/mH6eyPaiTKhaBliaZtoy40JkoH
- kY8w==
-X-Gm-Message-State: AOAM530rDBidofSS5GPybLoyHTa9gNt6x2M/L/IgmpOc1YVDXMo/5KGr
- sfQ4vVr/gcKfFF1vgmKCAgUNYGg9FGsAEA==
-X-Google-Smtp-Source: ABdhPJxoWRfiYLmCd9tUNhih1htHkCEZmbrf4rWPvJ9+PCPTNtWoNy0TlCbjhLIJmsnaxemDMejTuQ==
-X-Received: by 2002:aa7:8498:0:b029:160:190:327b with SMTP id
- u24-20020aa784980000b02901600190327bmr4894067pfn.61.1603850315125; 
- Tue, 27 Oct 2020 18:58:35 -0700 (PDT)
+ bh=+lsy5SZ5aKgAKP7lylKwOZjflMKoL8ZYnDuPDcTkgiQ=;
+ b=mzGuhVUOZQKhtZZ/197FVL5ziag5lMO6GRl7owc9htr++J4ev/NFfdWnIvdxU2NIDN
+ z8bBr9lRF6Plz7si55gz9jK7ghOroUuYM+2AuBhvCA1VKrDG5kDJDEWl8qwVxpDKvQ/s
+ 7bK4FxWq6/8x9F9xRb1r9yEcYBA5c5+vjNmRCvVZ6IN8uWg6wuX2xnCKevWzXLpc7cQG
+ YXkkgNcW5j++pARP6MGrN/NlG9cgvncwG2kQ3qoK3VLVE7nyF/5FvA+ohbfOO+PHDhMb
+ THiXCo6PeRUFvvW8HQoRkSujJm5sFgoxe00IJ+yiW/VQgweokp82iEoZHDtWhaaBdX4+
+ sZow==
+X-Gm-Message-State: AOAM532riON5fcsJL71FV5fy2qJtDcOfpiQiG30C+E9eWZO7jBY5/3Ck
+ dwGKjf4TSoXNXlM6ExT4zt04j+shN1JyFw==
+X-Google-Smtp-Source: ABdhPJy4epytgLM4afRfmJOJI0+BXJMwjj69HwkUBRukkf+H2T7G1fMa0AKv5j1h86Dz8O6AB/IKxA==
+X-Received: by 2002:a05:6a00:2282:b029:156:1a7b:3cf9 with SMTP id
+ f2-20020a056a002282b02901561a7b3cf9mr4758186pfe.5.1603850319116; 
+ Tue, 27 Oct 2020 18:58:39 -0700 (PDT)
 Received: from localhost
  (2001-44b8-1113-6700-b4f7-e8d4-abaa-2197.static.ipv6.internode.on.net.
  [2001:44b8:1113:6700:b4f7:e8d4:abaa:2197])
- by smtp.gmail.com with ESMTPSA id i5sm3343950pjt.54.2020.10.27.18.58.33
+ by smtp.gmail.com with ESMTPSA id s22sm3095273pfu.119.2020.10.27.18.58.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 27 Oct 2020 18:58:34 -0700 (PDT)
+ Tue, 27 Oct 2020 18:58:38 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v2 14/18] appended signatures: import GNUTLS's ASN.1
- description files
-Date: Wed, 28 Oct 2020 12:57:31 +1100
-Message-Id: <20201028015735.1131291-15-dja@axtens.net>
+Subject: [PATCH v2 15/18] appended signatures: parse PKCS#7 signedData and
+ X.509 certificates
+Date: Wed, 28 Oct 2020 12:57:32 +1100
+Message-Id: <20201028015735.1131291-16-dja@axtens.net>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20201028015735.1131291-1-dja@axtens.net>
 References: <20201028015735.1131291-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::543;
- envelope-from=dja@axtens.net; helo=mail-pg1-x543.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::532;
+ envelope-from=dja@axtens.net; helo=mail-pg1-x532.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -20
@@ -76,642 +76,1530 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2020 01:58:40 -0000
+X-List-Received-Date: Wed, 28 Oct 2020 01:58:46 -0000
 
-In order to parse PKCS#7 messages and X.509 certificates with libtasn1,
-we need some information about how they are encoded.
+This code allows us to parse:
 
-We get these from GNUTLS, which has the benefit that they support the
-features we need and are well tested.
+ - PKCS#7 signedData messages. Only a single signerInfo is supported,
+   which is all that the Linux sign-file utility supports creating
+   out-of-the-box. Only RSA, SHA-256 and SHA-512 are supported.
+   Any certificate embedded in the PKCS#7 message will be ignored.
 
-The GNUTLS license is LGPLv2.1+, which is GPLv3 compatible, allowing
-us to import it without issue.
+ - X.509 certificates: at least enough to verify the signatures on the
+   PKCS#7 messages. We expect that the certificates embedded in grub will
+   be leaf certificates, not CA certificates. The parser enforces this.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- .../commands/appendedsig/gnutls_asn1_tab.c    | 121 +++++
- .../commands/appendedsig/pkix_asn1_tab.c      | 484 ++++++++++++++++++
- 2 files changed, 605 insertions(+)
- create mode 100644 grub-core/commands/appendedsig/gnutls_asn1_tab.c
- create mode 100644 grub-core/commands/appendedsig/pkix_asn1_tab.c
+ grub-core/commands/appendedsig/appendedsig.h | 110 +++
+ grub-core/commands/appendedsig/asn1util.c    | 102 ++
+ grub-core/commands/appendedsig/pkcs7.c       | 305 ++++++
+ grub-core/commands/appendedsig/x509.c        | 958 +++++++++++++++++++
+ 4 files changed, 1475 insertions(+)
+ create mode 100644 grub-core/commands/appendedsig/appendedsig.h
+ create mode 100644 grub-core/commands/appendedsig/asn1util.c
+ create mode 100644 grub-core/commands/appendedsig/pkcs7.c
+ create mode 100644 grub-core/commands/appendedsig/x509.c
 
-diff --git a/grub-core/commands/appendedsig/gnutls_asn1_tab.c b/grub-core/commands/appendedsig/gnutls_asn1_tab.c
+diff --git a/grub-core/commands/appendedsig/appendedsig.h b/grub-core/commands/appendedsig/appendedsig.h
 new file mode 100644
-index 000000000000..ddd1314e63b6
+index 000000000000..9792ef3901e8
 --- /dev/null
-+++ b/grub-core/commands/appendedsig/gnutls_asn1_tab.c
-@@ -0,0 +1,121 @@
-+#include <grub/mm.h>
++++ b/grub-core/commands/appendedsig/appendedsig.h
+@@ -0,0 +1,110 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020  IBM Corporation.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/crypto.h>
 +#include <grub/libtasn1.h>
 +
-+const asn1_static_node gnutls_asn1_tab[] = {
-+  { "GNUTLS", 536872976, NULL },
-+  { NULL, 1073741836, NULL },
-+  { "RSAPublicKey", 1610612741, NULL },
-+  { "modulus", 1073741827, NULL },
-+  { "publicExponent", 3, NULL },
-+  { "RSAPrivateKey", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "modulus", 1073741827, NULL },
-+  { "publicExponent", 1073741827, NULL },
-+  { "privateExponent", 1073741827, NULL },
-+  { "prime1", 1073741827, NULL },
-+  { "prime2", 1073741827, NULL },
-+  { "exponent1", 1073741827, NULL },
-+  { "exponent2", 1073741827, NULL },
-+  { "coefficient", 1073741827, NULL },
-+  { "otherPrimeInfos", 16386, "OtherPrimeInfos"},
-+  { "ProvableSeed", 1610612741, NULL },
-+  { "algorithm", 1073741836, NULL },
-+  { "seed", 7, NULL },
-+  { "OtherPrimeInfos", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "OtherPrimeInfo"},
-+  { "OtherPrimeInfo", 1610612741, NULL },
-+  { "prime", 1073741827, NULL },
-+  { "exponent", 1073741827, NULL },
-+  { "coefficient", 3, NULL },
-+  { "AlgorithmIdentifier", 1610612741, NULL },
-+  { "algorithm", 1073741836, NULL },
-+  { "parameters", 541081613, NULL },
-+  { "algorithm", 1, NULL },
-+  { "DigestInfo", 1610612741, NULL },
-+  { "digestAlgorithm", 1073741826, "DigestAlgorithmIdentifier"},
-+  { "digest", 7, NULL },
-+  { "DigestAlgorithmIdentifier", 1073741826, "AlgorithmIdentifier"},
-+  { "DSAPublicKey", 1073741827, NULL },
-+  { "DSAParameters", 1610612741, NULL },
-+  { "p", 1073741827, NULL },
-+  { "q", 1073741827, NULL },
-+  { "g", 3, NULL },
-+  { "DSASignatureValue", 1610612741, NULL },
-+  { "r", 1073741827, NULL },
-+  { "s", 3, NULL },
-+  { "DSAPrivateKey", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "p", 1073741827, NULL },
-+  { "q", 1073741827, NULL },
-+  { "g", 1073741827, NULL },
-+  { "Y", 1073741827, NULL },
-+  { "priv", 3, NULL },
-+  { "DHParameter", 1610612741, NULL },
-+  { "prime", 1073741827, NULL },
-+  { "base", 1073741827, NULL },
-+  { "privateValueLength", 16387, NULL },
-+  { "ECParameters", 1610612754, NULL },
-+  { "namedCurve", 12, NULL },
-+  { "ECPrivateKey", 1610612741, NULL },
-+  { "Version", 1073741827, NULL },
-+  { "privateKey", 1073741831, NULL },
-+  { "parameters", 1610637314, "ECParameters"},
-+  { NULL, 2056, "0"},
-+  { "publicKey", 536895494, NULL },
-+  { NULL, 2056, "1"},
-+  { "PrincipalName", 1610612741, NULL },
-+  { "name-type", 1610620931, NULL },
-+  { NULL, 2056, "0"},
-+  { "name-string", 536879115, NULL },
-+  { NULL, 1073743880, "1"},
-+  { NULL, 27, NULL },
-+  { "KRB5PrincipalName", 1610612741, NULL },
-+  { "realm", 1610620955, NULL },
-+  { NULL, 2056, "0"},
-+  { "principalName", 536879106, "PrincipalName"},
-+  { NULL, 2056, "1"},
-+  { "RSAPSSParameters", 1610612741, NULL },
-+  { "hashAlgorithm", 1610637314, "AlgorithmIdentifier"},
-+  { NULL, 2056, "0"},
-+  { "maskGenAlgorithm", 1610637314, "AlgorithmIdentifier"},
-+  { NULL, 2056, "1"},
-+  { "saltLength", 1610653699, NULL },
-+  { NULL, 1073741833, "20"},
-+  { NULL, 2056, "2"},
-+  { "trailerField", 536911875, NULL },
-+  { NULL, 1073741833, "1"},
-+  { NULL, 2056, "3"},
-+  { "GOSTParameters", 1610612741, NULL },
-+  { "publicKeyParamSet", 1073741836, NULL },
-+  { "digestParamSet", 16396, NULL },
-+  { "GOSTParametersOld", 1610612741, NULL },
-+  { "publicKeyParamSet", 1073741836, NULL },
-+  { "digestParamSet", 1073741836, NULL },
-+  { "encryptionParamSet", 16396, NULL },
-+  { "GOSTPrivateKey", 1073741831, NULL },
-+  { "GOSTPrivateKeyOld", 1073741827, NULL },
-+  { "IssuerSignTool", 1610612741, NULL },
-+  { "signTool", 1073741858, NULL },
-+  { "cATool", 1073741858, NULL },
-+  { "signToolCert", 1073741858, NULL },
-+  { "cAToolCert", 34, NULL },
-+  { "Gost28147-89-EncryptedKey", 1610612741, NULL },
-+  { "encryptedKey", 1073741831, NULL },
-+  { "maskKey", 1610637319, NULL },
-+  { NULL, 4104, "0"},
-+  { "macKey", 7, NULL },
-+  { "SubjectPublicKeyInfo", 1610612741, NULL },
-+  { "algorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "subjectPublicKey", 6, NULL },
-+  { "GostR3410-TransportParameters", 1610612741, NULL },
-+  { "encryptionParamSet", 1073741836, NULL },
-+  { "ephemeralPublicKey", 1610637314, "SubjectPublicKeyInfo"},
-+  { NULL, 4104, "0"},
-+  { "ukm", 7, NULL },
-+  { "GostR3410-KeyTransport", 536870917, NULL },
-+  { "sessionEncryptedKey", 1073741826, "Gost28147-89-EncryptedKey"},
-+  { "transportParameters", 536895490, "GostR3410-TransportParameters"},
-+  { NULL, 4104, "0"},
-+  { NULL, 0, NULL }
-+};
-diff --git a/grub-core/commands/appendedsig/pkix_asn1_tab.c b/grub-core/commands/appendedsig/pkix_asn1_tab.c
-new file mode 100644
-index 000000000000..adef69d95ced
---- /dev/null
-+++ b/grub-core/commands/appendedsig/pkix_asn1_tab.c
-@@ -0,0 +1,484 @@
-+#include <grub/mm.h>
-+#include <grub/libtasn1.h>
++extern asn1_node _gnutls_gnutls_asn;
++extern asn1_node _gnutls_pkix_asn;
 +
-+const asn1_static_node pkix_asn1_tab[] = {
-+  { "PKIX1", 536875024, NULL },
-+  { NULL, 1073741836, NULL },
-+  { "PrivateKeyUsagePeriod", 1610612741, NULL },
-+  { "notBefore", 1610637349, NULL },
-+  { NULL, 4104, "0"},
-+  { "notAfter", 536895525, NULL },
-+  { NULL, 4104, "1"},
-+  { "AuthorityKeyIdentifier", 1610612741, NULL },
-+  { "keyIdentifier", 1610637319, NULL },
-+  { NULL, 4104, "0"},
-+  { "authorityCertIssuer", 1610637314, "GeneralNames"},
-+  { NULL, 4104, "1"},
-+  { "authorityCertSerialNumber", 536895490, "CertificateSerialNumber"},
-+  { NULL, 4104, "2"},
-+  { "SubjectKeyIdentifier", 1073741831, NULL },
-+  { "KeyUsage", 1073741830, NULL },
-+  { "DirectoryString", 1610612754, NULL },
-+  { "teletexString", 1612709918, NULL },
-+  { "MAX", 524298, "1"},
-+  { "printableString", 1612709919, NULL },
-+  { "MAX", 524298, "1"},
-+  { "universalString", 1612709920, NULL },
-+  { "MAX", 524298, "1"},
-+  { "utf8String", 1612709922, NULL },
-+  { "MAX", 524298, "1"},
-+  { "bmpString", 1612709921, NULL },
-+  { "MAX", 524298, "1"},
-+  { "ia5String", 538968093, NULL },
-+  { "MAX", 524298, "1"},
-+  { "SubjectAltName", 1073741826, "GeneralNames"},
-+  { "GeneralNames", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "GeneralName"},
-+  { "GeneralName", 1610612754, NULL },
-+  { "otherName", 1610620930, "AnotherName"},
-+  { NULL, 4104, "0"},
-+  { "rfc822Name", 1610620957, NULL },
-+  { NULL, 4104, "1"},
-+  { "dNSName", 1610620957, NULL },
-+  { NULL, 4104, "2"},
-+  { "x400Address", 1610620941, NULL },
-+  { NULL, 4104, "3"},
-+  { "directoryName", 1610620939, NULL },
-+  { NULL, 1073743880, "4"},
-+  { NULL, 2, "RelativeDistinguishedName"},
-+  { "ediPartyName", 1610620941, NULL },
-+  { NULL, 4104, "5"},
-+  { "uniformResourceIdentifier", 1610620957, NULL },
-+  { NULL, 4104, "6"},
-+  { "iPAddress", 1610620935, NULL },
-+  { NULL, 4104, "7"},
-+  { "registeredID", 536879116, NULL },
-+  { NULL, 4104, "8"},
-+  { "AnotherName", 1610612741, NULL },
-+  { "type-id", 1073741836, NULL },
-+  { "value", 541073421, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "type-id", 1, NULL },
-+  { "IssuerAltName", 1073741826, "GeneralNames"},
-+  { "BasicConstraints", 1610612741, NULL },
-+  { "cA", 1610645508, NULL },
-+  { NULL, 131081, NULL },
-+  { "pathLenConstraint", 537411587, NULL },
-+  { "0", 10, "MAX"},
-+  { "CRLDistributionPoints", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "DistributionPoint"},
-+  { "DistributionPoint", 1610612741, NULL },
-+  { "distributionPoint", 1610637314, "DistributionPointName"},
-+  { NULL, 2056, "0"},
-+  { "reasons", 1610637314, "ReasonFlags"},
-+  { NULL, 4104, "1"},
-+  { "cRLIssuer", 536895490, "GeneralNames"},
-+  { NULL, 4104, "2"},
-+  { "DistributionPointName", 1610612754, NULL },
-+  { "fullName", 1610620930, "GeneralNames"},
-+  { NULL, 4104, "0"},
-+  { "nameRelativeToCRLIssuer", 536879106, "RelativeDistinguishedName"},
-+  { NULL, 4104, "1"},
-+  { "ReasonFlags", 1073741830, NULL },
-+  { "ExtKeyUsageSyntax", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 12, NULL },
-+  { "AuthorityInfoAccessSyntax", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "AccessDescription"},
-+  { "AccessDescription", 1610612741, NULL },
-+  { "accessMethod", 1073741836, NULL },
-+  { "accessLocation", 2, "GeneralName"},
-+  { "Attribute", 1610612741, NULL },
-+  { "type", 1073741836, NULL },
-+  { "values", 536870927, NULL },
-+  { NULL, 13, NULL },
-+  { "AttributeTypeAndValue", 1610612741, NULL },
-+  { "type", 1073741836, NULL },
-+  { "value", 13, NULL },
-+  { "Name", 1610612754, NULL },
-+  { "rdnSequence", 536870923, NULL },
-+  { NULL, 2, "RelativeDistinguishedName"},
-+  { "DistinguishedName", 1610612747, NULL },
-+  { NULL, 2, "RelativeDistinguishedName"},
-+  { "RelativeDistinguishedName", 1612709903, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "AttributeTypeAndValue"},
-+  { "Certificate", 1610612741, NULL },
-+  { "tbsCertificate", 1073741826, "TBSCertificate"},
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 6, NULL },
-+  { "TBSCertificate", 1610612741, NULL },
-+  { "version", 1610653699, NULL },
-+  { NULL, 1073741833, "0"},
-+  { NULL, 2056, "0"},
-+  { "serialNumber", 1073741826, "CertificateSerialNumber"},
-+  { "signature", 1073741826, "AlgorithmIdentifier"},
-+  { "issuer", 1073741826, "Name"},
-+  { "validity", 1073741826, "Validity"},
-+  { "subject", 1073741826, "Name"},
-+  { "subjectPublicKeyInfo", 1073741826, "SubjectPublicKeyInfo"},
-+  { "issuerUniqueID", 1610637314, "UniqueIdentifier"},
-+  { NULL, 4104, "1"},
-+  { "subjectUniqueID", 1610637314, "UniqueIdentifier"},
-+  { NULL, 4104, "2"},
-+  { "extensions", 536895490, "Extensions"},
-+  { NULL, 2056, "3"},
-+  { "CertificateSerialNumber", 1073741827, NULL },
-+  { "Validity", 1610612741, NULL },
-+  { "notBefore", 1073741826, "Time"},
-+  { "notAfter", 2, "Time"},
-+  { "Time", 1610612754, NULL },
-+  { "utcTime", 1073741860, NULL },
-+  { "generalTime", 37, NULL },
-+  { "UniqueIdentifier", 1073741830, NULL },
-+  { "SubjectPublicKeyInfo", 1610612741, NULL },
-+  { "algorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "subjectPublicKey", 6, NULL },
-+  { "Extensions", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "Extension"},
-+  { "Extension", 1610612741, NULL },
-+  { "extnID", 1073741836, NULL },
-+  { "critical", 1610645508, NULL },
-+  { NULL, 131081, NULL },
-+  { "extnValue", 7, NULL },
-+  { "CertificateList", 1610612741, NULL },
-+  { "tbsCertList", 1073741826, "TBSCertList"},
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 6, NULL },
-+  { "TBSCertList", 1610612741, NULL },
-+  { "version", 1073758211, NULL },
-+  { "signature", 1073741826, "AlgorithmIdentifier"},
-+  { "issuer", 1073741826, "Name"},
-+  { "thisUpdate", 1073741826, "Time"},
-+  { "nextUpdate", 1073758210, "Time"},
-+  { "revokedCertificates", 1610629131, NULL },
-+  { NULL, 536870917, NULL },
-+  { "userCertificate", 1073741826, "CertificateSerialNumber"},
-+  { "revocationDate", 1073741826, "Time"},
-+  { "crlEntryExtensions", 16386, "Extensions"},
-+  { "crlExtensions", 536895490, "Extensions"},
-+  { NULL, 2056, "0"},
-+  { "AlgorithmIdentifier", 1610612741, NULL },
-+  { "algorithm", 1073741836, NULL },
-+  { "parameters", 541081613, NULL },
-+  { "algorithm", 1, NULL },
-+  { "Dss-Sig-Value", 1610612741, NULL },
-+  { "r", 1073741827, NULL },
-+  { "s", 3, NULL },
-+  { "Dss-Parms", 1610612741, NULL },
-+  { "p", 1073741827, NULL },
-+  { "q", 1073741827, NULL },
-+  { "g", 3, NULL },
-+  { "pkcs-7-ContentInfo", 1610612741, NULL },
-+  { "contentType", 1073741836, NULL },
-+  { "content", 541073421, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "contentType", 1, NULL },
-+  { "pkcs-7-DigestInfo", 1610612741, NULL },
-+  { "digestAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "digest", 7, NULL },
-+  { "pkcs-7-SignedData", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "digestAlgorithms", 1073741826, "pkcs-7-DigestAlgorithmIdentifiers"},
-+  { "encapContentInfo", 1073741826, "pkcs-7-EncapsulatedContentInfo"},
-+  { "certificates", 1610637314, "pkcs-7-CertificateSet"},
-+  { NULL, 4104, "0"},
-+  { "crls", 1610637314, "pkcs-7-CertificateRevocationLists"},
-+  { NULL, 4104, "1"},
-+  { "signerInfos", 2, "pkcs-7-SignerInfos"},
-+  { "pkcs-7-DigestAlgorithmIdentifiers", 1610612751, NULL },
-+  { NULL, 2, "AlgorithmIdentifier"},
-+  { "pkcs-7-EncapsulatedContentInfo", 1610612741, NULL },
-+  { "eContentType", 1073741836, NULL },
-+  { "eContent", 536895501, NULL },
-+  { NULL, 2056, "0"},
-+  { "pkcs-7-CertificateRevocationLists", 1610612751, NULL },
-+  { NULL, 13, NULL },
-+  { "pkcs-7-CertificateChoices", 1610612754, NULL },
-+  { "certificate", 13, NULL },
-+  { "pkcs-7-CertificateSet", 1610612751, NULL },
-+  { NULL, 2, "pkcs-7-CertificateChoices"},
-+  { "IssuerAndSerialNumber", 1610612741, NULL },
-+  { "issuer", 1073741826, "Name"},
-+  { "serialNumber", 2, "CertificateSerialNumber"},
-+  { "pkcs-7-SignerInfo", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "sid", 1073741826, "SignerIdentifier"},
-+  { "digestAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signedAttrs", 1610637314, "SignedAttributes"},
-+  { NULL, 4104, "0"},
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 1073741831, NULL },
-+  { "unsignedAttrs", 536895490, "SignedAttributes"},
-+  { NULL, 4104, "1"},
-+  { "SignedAttributes", 1612709903, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "Attribute"},
-+  { "SignerIdentifier", 1610612754, NULL },
-+  { "issuerAndSerialNumber", 1073741826, "IssuerAndSerialNumber"},
-+  { "subjectKeyIdentifier", 536879111, NULL },
-+  { NULL, 4104, "0"},
-+  { "pkcs-7-SignerInfos", 1610612751, NULL },
-+  { NULL, 2, "pkcs-7-SignerInfo"},
-+  { "pkcs-10-CertificationRequestInfo", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "subject", 1073741826, "Name"},
-+  { "subjectPKInfo", 1073741826, "SubjectPublicKeyInfo"},
-+  { "attributes", 536879106, "Attributes"},
-+  { NULL, 4104, "0"},
-+  { "Attributes", 1610612751, NULL },
-+  { NULL, 2, "Attribute"},
-+  { "pkcs-10-CertificationRequest", 1610612741, NULL },
-+  { "certificationRequestInfo", 1073741826, "pkcs-10-CertificationRequestInfo"},
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 6, NULL },
-+  { "pkcs-9-at-challengePassword", 1879048204, NULL },
-+  { "iso", 1073741825, "1"},
-+  { "member-body", 1073741825, "2"},
-+  { "us", 1073741825, "840"},
-+  { "rsadsi", 1073741825, "113549"},
-+  { "pkcs", 1073741825, "1"},
-+  { NULL, 1073741825, "9"},
-+  { NULL, 1, "7"},
-+  { "pkcs-9-challengePassword", 1610612754, NULL },
-+  { "printableString", 1073741855, NULL },
-+  { "utf8String", 34, NULL },
-+  { "pkcs-9-localKeyId", 1073741831, NULL },
-+  { "pkcs-8-PrivateKeyInfo", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "privateKeyAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "privateKey", 1073741831, NULL },
-+  { "attributes", 536895490, "Attributes"},
-+  { NULL, 4104, "0"},
-+  { "pkcs-8-EncryptedPrivateKeyInfo", 1610612741, NULL },
-+  { "encryptionAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "encryptedData", 2, "pkcs-8-EncryptedData"},
-+  { "pkcs-8-EncryptedData", 1073741831, NULL },
-+  { "pkcs-5-des-CBC-params", 1612709895, NULL },
-+  { NULL, 1048586, "8"},
-+  { "pkcs-5-des-EDE3-CBC-params", 1612709895, NULL },
-+  { NULL, 1048586, "8"},
-+  { "pkcs-5-aes128-CBC-params", 1612709895, NULL },
-+  { NULL, 1048586, "16"},
-+  { "pkcs-5-aes192-CBC-params", 1612709895, NULL },
-+  { NULL, 1048586, "16"},
-+  { "pkcs-5-aes256-CBC-params", 1612709895, NULL },
-+  { NULL, 1048586, "16"},
-+  { "Gost28147-89-Parameters", 1610612741, NULL },
-+  { "iv", 1073741831, NULL },
-+  { "encryptionParamSet", 12, NULL },
-+  { "pkcs-5-PBE-params", 1610612741, NULL },
-+  { "salt", 1073741831, NULL },
-+  { "iterationCount", 3, NULL },
-+  { "pkcs-5-PBES2-params", 1610612741, NULL },
-+  { "keyDerivationFunc", 1073741826, "AlgorithmIdentifier"},
-+  { "encryptionScheme", 2, "AlgorithmIdentifier"},
-+  { "pkcs-5-PBKDF2-params", 1610612741, NULL },
-+  { "salt", 1610612754, NULL },
-+  { "specified", 1073741831, NULL },
-+  { "otherSource", 2, "AlgorithmIdentifier"},
-+  { "iterationCount", 1611137027, NULL },
-+  { "1", 10, "MAX"},
-+  { "keyLength", 1611153411, NULL },
-+  { "1", 10, "MAX"},
-+  { "prf", 16386, "AlgorithmIdentifier"},
-+  { "pkcs-12-PFX", 1610612741, NULL },
-+  { "version", 1610874883, NULL },
-+  { "v3", 1, "3"},
-+  { "authSafe", 1073741826, "pkcs-7-ContentInfo"},
-+  { "macData", 16386, "pkcs-12-MacData"},
-+  { "pkcs-12-PbeParams", 1610612741, NULL },
-+  { "salt", 1073741831, NULL },
-+  { "iterations", 3, NULL },
-+  { "pkcs-12-MacData", 1610612741, NULL },
-+  { "mac", 1073741826, "pkcs-7-DigestInfo"},
-+  { "macSalt", 1073741831, NULL },
-+  { "iterations", 536903683, NULL },
-+  { NULL, 9, "1"},
-+  { "pkcs-12-AuthenticatedSafe", 1610612747, NULL },
-+  { NULL, 2, "pkcs-7-ContentInfo"},
-+  { "pkcs-12-SafeContents", 1610612747, NULL },
-+  { NULL, 2, "pkcs-12-SafeBag"},
-+  { "pkcs-12-SafeBag", 1610612741, NULL },
-+  { "bagId", 1073741836, NULL },
-+  { "bagValue", 1614815245, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "badId", 1, NULL },
-+  { "bagAttributes", 536887311, NULL },
-+  { NULL, 2, "Attribute"},
-+  { "pkcs-12-CertBag", 1610612741, NULL },
-+  { "certId", 1073741836, NULL },
-+  { "certValue", 541073421, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "certId", 1, NULL },
-+  { "pkcs-12-CRLBag", 1610612741, NULL },
-+  { "crlId", 1073741836, NULL },
-+  { "crlValue", 541073421, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "crlId", 1, NULL },
-+  { "pkcs-12-SecretBag", 1610612741, NULL },
-+  { "secretTypeId", 1073741836, NULL },
-+  { "secretValue", 541073421, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "secretTypeId", 1, NULL },
-+  { "pkcs-7-Data", 1073741831, NULL },
-+  { "pkcs-7-EncryptedData", 1610612741, NULL },
-+  { "version", 1073741827, NULL },
-+  { "encryptedContentInfo", 1073741826, "pkcs-7-EncryptedContentInfo"},
-+  { "unprotectedAttrs", 536895490, "pkcs-7-UnprotectedAttributes"},
-+  { NULL, 4104, "1"},
-+  { "pkcs-7-EncryptedContentInfo", 1610612741, NULL },
-+  { "contentType", 1073741836, NULL },
-+  { "contentEncryptionAlgorithm", 1073741826, "pkcs-7-ContentEncryptionAlgorithmIdentifier"},
-+  { "encryptedContent", 536895495, NULL },
-+  { NULL, 4104, "0"},
-+  { "pkcs-7-ContentEncryptionAlgorithmIdentifier", 1073741826, "AlgorithmIdentifier"},
-+  { "pkcs-7-UnprotectedAttributes", 1612709903, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "Attribute"},
-+  { "ProxyCertInfo", 1610612741, NULL },
-+  { "pCPathLenConstraint", 1611153411, NULL },
-+  { "0", 10, "MAX"},
-+  { "proxyPolicy", 2, "ProxyPolicy"},
-+  { "ProxyPolicy", 1610612741, NULL },
-+  { "policyLanguage", 1073741836, NULL },
-+  { "policy", 16391, NULL },
-+  { "certificatePolicies", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "PolicyInformation"},
-+  { "PolicyInformation", 1610612741, NULL },
-+  { "policyIdentifier", 1073741836, NULL },
-+  { "policyQualifiers", 538984459, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "PolicyQualifierInfo"},
-+  { "PolicyQualifierInfo", 1610612741, NULL },
-+  { "policyQualifierId", 1073741836, NULL },
-+  { "qualifier", 541065229, NULL },
-+  { "policyQualifierId", 1, NULL },
-+  { "CPSuri", 1073741853, NULL },
-+  { "UserNotice", 1610612741, NULL },
-+  { "noticeRef", 1073758210, "NoticeReference"},
-+  { "explicitText", 16386, "DisplayText"},
-+  { "NoticeReference", 1610612741, NULL },
-+  { "organization", 1073741826, "DisplayText"},
-+  { "noticeNumbers", 536870923, NULL },
-+  { NULL, 3, NULL },
-+  { "DisplayText", 1610612754, NULL },
-+  { "ia5String", 1612709917, NULL },
-+  { "200", 524298, "1"},
-+  { "visibleString", 1612709923, NULL },
-+  { "200", 524298, "1"},
-+  { "bmpString", 1612709921, NULL },
-+  { "200", 524298, "1"},
-+  { "utf8String", 538968098, NULL },
-+  { "200", 524298, "1"},
-+  { "OCSPRequest", 1610612741, NULL },
-+  { "tbsRequest", 1073741826, "TBSRequest"},
-+  { "optionalSignature", 536895490, "Signature"},
-+  { NULL, 2056, "0"},
-+  { "TBSRequest", 1610612741, NULL },
-+  { "version", 1610653699, NULL },
-+  { NULL, 1073741833, "0"},
-+  { NULL, 2056, "0"},
-+  { "requestorName", 1610637314, "GeneralName"},
-+  { NULL, 2056, "1"},
-+  { "requestList", 1610612747, NULL },
-+  { NULL, 2, "Request"},
-+  { "requestExtensions", 536895490, "Extensions"},
-+  { NULL, 2056, "2"},
-+  { "Signature", 1610612741, NULL },
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 1073741830, NULL },
-+  { "certs", 536895499, NULL },
-+  { NULL, 1073743880, "0"},
-+  { NULL, 2, "Certificate"},
-+  { "Request", 1610612741, NULL },
-+  { "reqCert", 1073741826, "CertID"},
-+  { "singleRequestExtensions", 536895490, "Extensions"},
-+  { NULL, 2056, "0"},
-+  { "CertID", 1610612741, NULL },
-+  { "hashAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "issuerNameHash", 1073741831, NULL },
-+  { "issuerKeyHash", 1073741831, NULL },
-+  { "serialNumber", 2, "CertificateSerialNumber"},
-+  { "OCSPResponse", 1610612741, NULL },
-+  { "responseStatus", 1073741826, "OCSPResponseStatus"},
-+  { "responseBytes", 536895490, "ResponseBytes"},
-+  { NULL, 2056, "0"},
-+  { "OCSPResponseStatus", 1610874901, NULL },
-+  { "successful", 1073741825, "0"},
-+  { "malformedRequest", 1073741825, "1"},
-+  { "internalError", 1073741825, "2"},
-+  { "tryLater", 1073741825, "3"},
-+  { "sigRequired", 1073741825, "5"},
-+  { "unauthorized", 1, "6"},
-+  { "ResponseBytes", 1610612741, NULL },
-+  { "responseType", 1073741836, NULL },
-+  { "response", 7, NULL },
-+  { "BasicOCSPResponse", 1610612741, NULL },
-+  { "tbsResponseData", 1073741826, "ResponseData"},
-+  { "signatureAlgorithm", 1073741826, "AlgorithmIdentifier"},
-+  { "signature", 1073741830, NULL },
-+  { "certs", 536895499, NULL },
-+  { NULL, 1073743880, "0"},
-+  { NULL, 2, "Certificate"},
-+  { "ResponseData", 1610612741, NULL },
-+  { "version", 1610653699, NULL },
-+  { NULL, 1073741833, "0"},
-+  { NULL, 2056, "0"},
-+  { "responderID", 1073741826, "ResponderID"},
-+  { "producedAt", 1073741861, NULL },
-+  { "responses", 1610612747, NULL },
-+  { NULL, 2, "SingleResponse"},
-+  { "responseExtensions", 536895490, "Extensions"},
-+  { NULL, 2056, "1"},
-+  { "ResponderID", 1610612754, NULL },
-+  { "byName", 1610620939, NULL },
-+  { NULL, 1073743880, "1"},
-+  { NULL, 2, "RelativeDistinguishedName"},
-+  { "byKey", 536879111, NULL },
-+  { NULL, 2056, "2"},
-+  { "SingleResponse", 1610612741, NULL },
-+  { "certID", 1073741826, "CertID"},
-+  { "certStatus", 1073741826, "CertStatus"},
-+  { "thisUpdate", 1073741861, NULL },
-+  { "nextUpdate", 1610637349, NULL },
-+  { NULL, 2056, "0"},
-+  { "singleExtensions", 536895490, "Extensions"},
-+  { NULL, 2056, "1"},
-+  { "CertStatus", 1610612754, NULL },
-+  { "good", 1610620948, NULL },
-+  { NULL, 4104, "0"},
-+  { "revoked", 1610620930, "RevokedInfo"},
-+  { NULL, 4104, "1"},
-+  { "unknown", 536879106, "UnknownInfo"},
-+  { NULL, 4104, "2"},
-+  { "RevokedInfo", 1610612741, NULL },
-+  { "revocationTime", 1073741861, NULL },
-+  { "revocationReason", 537157653, NULL },
-+  { NULL, 1073743880, "0"},
-+  { "unspecified", 1, "0"},
-+  { "UnknownInfo", 1073741844, NULL },
-+  { "NameConstraints", 1610612741, NULL },
-+  { "permittedSubtrees", 1610637314, "GeneralSubtrees"},
-+  { NULL, 4104, "0"},
-+  { "excludedSubtrees", 536895490, "GeneralSubtrees"},
-+  { NULL, 4104, "1"},
-+  { "GeneralSubtrees", 1612709899, NULL },
-+  { "MAX", 1074266122, "1"},
-+  { NULL, 2, "GeneralSubtree"},
-+  { "GeneralSubtree", 1610612741, NULL },
-+  { "base", 1073741826, "GeneralName"},
-+  { "minimum", 1610653699, NULL },
-+  { NULL, 1073741833, "0"},
-+  { NULL, 4104, "0"},
-+  { "maximum", 536895491, NULL },
-+  { NULL, 4104, "1"},
-+  { "TlsFeatures", 536870923, NULL },
-+  { NULL, 3, NULL },
-+  { NULL, 0, NULL }
++#define MAX_OID_LEN 32
++
++/*
++ * One or more x509 certificates.
++ *
++ * We do limited parsing: extracting only the serial, CN and RSA public key.
++ */
++struct x509_certificate
++{
++  struct x509_certificate *next;
++
++  grub_uint8_t *serial;
++  grub_size_t serial_len;
++
++  char *subject;
++  grub_size_t subject_len;
++
++  /* We only support RSA public keys. This encodes [modulus, publicExponent] */
++  gcry_mpi_t mpis[2];
 +};
++
++/*
++ * A PKCS#7 signedData message.
++ *
++ * We make no attempt to match intelligently, so we don't save any info about
++ * the signer. We also support only 1 signerInfo, so we only store a single
++ * MPI for the signature.
++ */
++struct pkcs7_signedData
++{
++  const gcry_md_spec_t *hash;
++  gcry_mpi_t sig_mpi;
++};
++
++
++/* Do libtasn1 init */
++int asn1_init (void);
++
++/*
++ * Import a DER-encoded certificate at 'data', of size 'size'.
++ *
++ * Place the results into 'results', which must be already allocated.
++ */
++grub_err_t
++certificate_import (void *data, grub_size_t size,
++		    struct x509_certificate *results);
++
++/*
++ * Release all the storage associated with the x509 certificate.
++ * If the caller dynamically allocated the certificate, it must free it.
++ * The caller is also responsible for maintenance of the linked list.
++ */
++void certificate_release (struct x509_certificate *cert);
++
++/*
++ * Parse a PKCS#7 message, which must be a signedData message.
++ *
++ * The message must be in 'sigbuf' and of size 'data_size'. The result is
++ * placed in 'msg', which must already be allocated.
++ */
++grub_err_t
++parse_pkcs7_signedData (void *sigbuf, grub_size_t data_size,
++			struct pkcs7_signedData *msg);
++
++/*
++ * Release all the storage associated with the PKCS#7 message.
++ * If the caller dynamically allocated the message, it must free it.
++ */
++void pkcs7_signedData_release (struct pkcs7_signedData *msg);
++
++/*
++ * Read a value from an ASN1 node, allocating memory to store it.
++ *
++ * It will work for anything where the size libtasn1 returns is right:
++ *  - Integers
++ *  - Octet strings
++ *  - DER encoding of other structures
++ * It will _not_ work for things where libtasn1 size requires adjustment:
++ *  - Strings that require an extra NULL byte at the end
++ *  - Bit strings because libtasn1 returns the length in bits, not bytes.
++ *
++ * If the function returns a non-NULL value, the caller must free it.
++ */
++void *grub_asn1_allocate_and_read (asn1_node node, const char *name,
++				   const char *friendly_name,
++				   int *content_size);
+diff --git a/grub-core/commands/appendedsig/asn1util.c b/grub-core/commands/appendedsig/asn1util.c
+new file mode 100644
+index 000000000000..eff095a9df23
+--- /dev/null
++++ b/grub-core/commands/appendedsig/asn1util.c
+@@ -0,0 +1,102 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020  IBM Corporation.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/libtasn1.h>
++#include <grub/types.h>
++#include <grub/err.h>
++#include <grub/mm.h>
++#include <grub/crypto.h>
++#include <grub/gcrypt/gcrypt.h>
++
++#include "appendedsig.h"
++
++asn1_node _gnutls_gnutls_asn = ASN1_TYPE_EMPTY;
++asn1_node _gnutls_pkix_asn = ASN1_TYPE_EMPTY;
++
++extern const ASN1_ARRAY_TYPE gnutls_asn1_tab[];
++extern const ASN1_ARRAY_TYPE pkix_asn1_tab[];
++
++/*
++ * Read a value from an ASN1 node, allocating memory to store it.
++ *
++ * It will work for anything where the size libtasn1 returns is right:
++ *  - Integers
++ *  - Octet strings
++ *  - DER encoding of other structures
++ * It will _not_ work for things where libtasn1 size requires adjustment:
++ *  - Strings that require an extra NULL byte at the end
++ *  - Bit strings because libtasn1 returns the length in bits, not bytes.
++ *
++ * If the function returns a non-NULL value, the caller must free it.
++ */
++void *
++grub_asn1_allocate_and_read (asn1_node node, const char *name,
++			     const char *friendly_name, int *content_size)
++{
++  int result;
++  grub_uint8_t *tmpstr = NULL;
++  int tmpstr_size = 0;
++
++  result = asn1_read_value (node, name, NULL, &tmpstr_size);
++  if (result != ASN1_MEM_ERROR)
++    {
++      grub_snprintf (grub_errmsg, sizeof (grub_errmsg),
++		     _
++		     ("Reading size of %s did not return expected status: %s"),
++		     friendly_name, asn1_strerror (result));
++      grub_errno = GRUB_ERR_BAD_FILE_TYPE;
++      return NULL;
++    }
++
++  tmpstr = grub_malloc (tmpstr_size);
++  if (tmpstr == NULL)
++    {
++      grub_snprintf (grub_errmsg, sizeof (grub_errmsg),
++		     "Could not allocate memory to store %s", friendly_name);
++      grub_errno = GRUB_ERR_OUT_OF_MEMORY;
++      return NULL;
++    }
++
++  result = asn1_read_value (node, name, tmpstr, &tmpstr_size);
++  if (result != ASN1_SUCCESS)
++    {
++      grub_free (tmpstr);
++      grub_snprintf (grub_errmsg, sizeof (grub_errmsg),
++		     "Error reading %s: %s",
++		     friendly_name, asn1_strerror (result));
++      grub_errno = GRUB_ERR_BAD_FILE_TYPE;
++      return NULL;
++    }
++
++  *content_size = tmpstr_size;
++
++  return tmpstr;
++}
++
++int
++asn1_init (void)
++{
++  int res;
++  res = asn1_array2tree (gnutls_asn1_tab, &_gnutls_gnutls_asn, NULL);
++  if (res != ASN1_SUCCESS)
++    {
++      return res;
++    }
++  res = asn1_array2tree (pkix_asn1_tab, &_gnutls_pkix_asn, NULL);
++  return res;
++}
+diff --git a/grub-core/commands/appendedsig/pkcs7.c b/grub-core/commands/appendedsig/pkcs7.c
+new file mode 100644
+index 000000000000..dc6afe203f73
+--- /dev/null
++++ b/grub-core/commands/appendedsig/pkcs7.c
+@@ -0,0 +1,305 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020  IBM Corporation.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include "appendedsig.h"
++#include <grub/misc.h>
++#include <grub/crypto.h>
++#include <grub/gcrypt/gcrypt.h>
++
++
++static char asn1_error[ASN1_MAX_ERROR_DESCRIPTION_SIZE];
++
++/*
++ * RFC 5652 s 5.1
++ */
++const char *signedData_oid = "1.2.840.113549.1.7.2";
++
++/*
++ * RFC 4055 s 2.1
++ */
++const char *sha256_oid = "2.16.840.1.101.3.4.2.1";
++const char *sha512_oid = "2.16.840.1.101.3.4.2.3";
++
++static grub_err_t
++process_content (grub_uint8_t * content, int size,
++		 struct pkcs7_signedData *msg)
++{
++  int res;
++  asn1_node signed_part;
++  grub_err_t err = GRUB_ERR_NONE;
++  char algo_oid[MAX_OID_LEN];
++  int algo_oid_size = sizeof (algo_oid);
++  int algo_count;
++  char version;
++  int version_size = sizeof (version);
++  grub_uint8_t *result_buf;
++  int result_size = 0;
++  int crls_size = 0;
++  gcry_error_t gcry_err;
++
++  res = asn1_create_element (_gnutls_pkix_asn, "PKIX1.pkcs-7-SignedData",
++			     &signed_part);
++  if (res != ASN1_SUCCESS)
++    {
++      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			 "Could not create ASN.1 structure for PKCS#7 signed part.");
++    }
++
++  res = asn1_der_decoding2 (&signed_part, content, &size,
++			    ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
++  if (res != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_SIGNATURE,
++		    "Error reading PKCS#7 signed data: %s", asn1_error);
++      goto cleanup_signed_part;
++    }
++
++  /* SignedData ::= SEQUENCE {
++   *     version CMSVersion,
++   *     digestAlgorithms DigestAlgorithmIdentifiers,
++   *     encapContentInfo EncapsulatedContentInfo,
++   *     certificates [0] IMPLICIT CertificateSet OPTIONAL,
++   *     crls [1] IMPLICIT RevocationInfoChoices OPTIONAL,
++   *     signerInfos SignerInfos }
++   */
++
++  /* version per the algo in 5.1, must be 1 */
++  res = asn1_read_value (signed_part, "version", &version, &version_size);
++  if (res != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_SIGNATURE,
++		    "Error reading signedData version: %s",
++		    asn1_strerror (res));
++      goto cleanup_signed_part;
++    }
++
++  if (version != 1)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_SIGNATURE,
++		    "Unexpected signature version v%d, only v1 supported",
++		    version);
++      goto cleanup_signed_part;
++    }
++
++  /*
++   * digestAlgorithms DigestAlgorithmIdentifiers
++   *
++   * DigestAlgorithmIdentifiers ::= SET OF DigestAlgorithmIdentifier
++   * DigestAlgorithmIdentifer is an X.509 AlgorithmIdentifier (10.1.1)
++   * 
++   * RFC 4055 s 2.1:
++   * sha256Identifier  AlgorithmIdentifier  ::=  { id-sha256, NULL }
++   * sha512Identifier  AlgorithmIdentifier  ::=  { id-sha512, NULL }
++   *
++   * We only support 1 element in the set, and we do not check parameters atm.
++   */
++  res =
++    asn1_number_of_elements (signed_part, "digestAlgorithms", &algo_count);
++  if (res != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_SIGNATURE,
++		    "Error counting number of digest algorithms: %s",
++		    asn1_strerror (res));
++      goto cleanup_signed_part;
++    }
++
++  if (algo_count != 1)
++    {
++      err =
++	grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++		    "Only 1 digest algorithm is supported");
++      goto cleanup_signed_part;
++    }
++
++  res =
++    asn1_read_value (signed_part, "digestAlgorithms.?1.algorithm", algo_oid,
++		     &algo_oid_size);
++  if (res != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_SIGNATURE,
++		    "Error reading digest algorithm: %s",
++		    asn1_strerror (res));
++      goto cleanup_signed_part;
++    }
++
++  if (grub_strncmp (sha512_oid, algo_oid, algo_oid_size) == 0)
++    {
++      msg->hash = grub_crypto_lookup_md_by_name ("sha512");
++    }
++  else if (grub_strncmp (sha256_oid, algo_oid, algo_oid_size) == 0)
++    {
++      msg->hash = grub_crypto_lookup_md_by_name ("sha256");
++    }
++  else
++    {
++      err =
++	grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++		    "Only SHA-256 and SHA-512 hashes are supported, found OID %s",
++		    algo_oid);
++      goto cleanup_signed_part;
++    }
++
++  if (!msg->hash)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_SIGNATURE,
++		    "Hash algorithm for OID %s not loaded", algo_oid);
++      goto cleanup_signed_part;
++    }
++
++  /*
++   * We ignore the certificates, but we don't permit CRLs.
++   * A CRL entry might be revoking the certificate we're using, and we have
++   * no way of dealing with that at the moment.
++   */
++  res = asn1_read_value (signed_part, "crls", NULL, &crls_size);
++  if (res != ASN1_ELEMENT_NOT_FOUND)
++    {
++      err =
++	grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++		    "PKCS#7 messages with embedded CRLs are not supported");
++      goto cleanup_signed_part;
++    }
++
++  /* read the signature */
++  result_buf =
++    grub_asn1_allocate_and_read (signed_part, "signerInfos.?1.signature",
++				 "signature data", &result_size);
++  if (!result_buf)
++    {
++      err = grub_errno;
++      goto cleanup_signed_part;
++    }
++
++  gcry_err =
++    gcry_mpi_scan (&(msg->sig_mpi), GCRYMPI_FMT_USG, result_buf, result_size,
++		   NULL);
++  if (gcry_err != GPG_ERR_NO_ERROR)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_SIGNATURE,
++		    "Error loading signature into MPI structure: %d",
++		    gcry_err);
++      goto cleanup_result;
++    }
++
++cleanup_result:
++  grub_free (result_buf);
++cleanup_signed_part:
++  asn1_delete_structure (&signed_part);
++
++  return err;
++}
++
++grub_err_t
++parse_pkcs7_signedData (void *sigbuf, grub_size_t data_size,
++			struct pkcs7_signedData *msg)
++{
++  int res;
++  asn1_node content_info;
++  grub_err_t err = GRUB_ERR_NONE;
++  char content_oid[MAX_OID_LEN];
++  grub_uint8_t *content;
++  int content_size;
++  int content_oid_size = sizeof (content_oid);
++  int size;
++
++  if (data_size > GRUB_INT_MAX)
++    return grub_error (GRUB_ERR_OUT_OF_RANGE,
++		       "Cannot parse a PKCS#7 message where data size > INT_MAX");
++  size = (int) data_size;
++
++  res = asn1_create_element (_gnutls_pkix_asn,
++			     "PKIX1.pkcs-7-ContentInfo", &content_info);
++  if (res != ASN1_SUCCESS)
++    {
++      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			 "Could not create ASN.1 structure for PKCS#7 data: %s",
++			 asn1_strerror (res));
++    }
++
++  res = asn1_der_decoding2 (&content_info, sigbuf, &size,
++			    ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
++  if (res != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_SIGNATURE,
++		    "Error decoding PKCS#7 message DER: %s", asn1_error);
++      goto cleanup;
++    }
++
++  /*
++   * ContentInfo ::= SEQUENCE {
++   *     contentType ContentType,
++   *     content [0] EXPLICIT ANY DEFINED BY contentType }
++   *
++   * ContentType ::= OBJECT IDENTIFIER
++   */
++  res =
++    asn1_read_value (content_info, "contentType", content_oid,
++		     &content_oid_size);
++  if (res != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_SIGNATURE,
++		    "Error reading PKCS#7 content type: %s",
++		    asn1_strerror (res));
++      goto cleanup;
++    }
++
++  /* OID for SignedData defined in 5.1 */
++  if (grub_strncmp (signedData_oid, content_oid, content_oid_size) != 0)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_SIGNATURE,
++		    "Unexpected content type in PKCS#7 message: OID %s",
++		    content_oid);
++      goto cleanup;
++    }
++
++  content =
++    grub_asn1_allocate_and_read (content_info, "content",
++				 "PKCS#7 message content", &content_size);
++  if (!content)
++    {
++      err = grub_errno;
++      goto cleanup;
++    }
++
++  err = process_content (content, content_size, msg);
++  grub_free (content);
++
++cleanup:
++  asn1_delete_structure (&content_info);
++  return err;
++}
++
++/*
++ * Release all the storage associated with the PKCS#7 message.
++ * If the caller dynamically allocated the message, it must free it.
++ */
++void
++pkcs7_signedData_release (struct pkcs7_signedData *msg)
++{
++  gcry_mpi_release (msg->sig_mpi);
++}
+diff --git a/grub-core/commands/appendedsig/x509.c b/grub-core/commands/appendedsig/x509.c
+new file mode 100644
+index 000000000000..2b38b3670a2b
+--- /dev/null
++++ b/grub-core/commands/appendedsig/x509.c
+@@ -0,0 +1,958 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020  IBM Corporation.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#include <grub/libtasn1.h>
++#include <grub/types.h>
++#include <grub/err.h>
++#include <grub/mm.h>
++#include <grub/crypto.h>
++#include <grub/gcrypt/gcrypt.h>
++
++#include "appendedsig.h"
++
++static char asn1_error[ASN1_MAX_ERROR_DESCRIPTION_SIZE];
++
++/*
++ * RFC 3279 2.3.1  RSA Keys
++ */
++const char *rsaEncryption_oid = "1.2.840.113549.1.1.1";
++
++/*
++ * RFC 5280 Appendix A
++ */
++const char *commonName_oid = "2.5.4.3";
++
++/*
++ * RFC 5280 4.2.1.3 Key Usage
++ */
++const char *keyUsage_oid = "2.5.29.15";
++
++/*
++ * RFC 5280 4.2.1.9 Basic Constraints
++ */
++const char *basicConstraints_oid = "2.5.29.19";
++
++/*
++ * RFC 3279 2.3.1
++ *
++ *  The RSA public key MUST be encoded using the ASN.1 type RSAPublicKey:
++ *
++ *     RSAPublicKey ::= SEQUENCE {
++ *        modulus            INTEGER,    -- n
++ *        publicExponent     INTEGER  }  -- e
++ *
++ *  where modulus is the modulus n, and publicExponent is the public
++ *  exponent e.
++ */
++static grub_err_t
++grub_parse_rsa_pubkey (grub_uint8_t * der, int dersize,
++		       struct x509_certificate *certificate)
++{
++  int result;
++  asn1_node spk = ASN1_TYPE_EMPTY;
++  grub_uint8_t *m_data, *e_data;
++  int m_size, e_size;
++  grub_err_t err = GRUB_ERR_NONE;
++  gcry_error_t gcry_err;
++
++  result =
++    asn1_create_element (_gnutls_gnutls_asn, "GNUTLS.RSAPublicKey", &spk);
++  if (result != ASN1_SUCCESS)
++    {
++      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			 "Cannot create storage for public key ASN.1 data");
++    }
++
++  result = asn1_der_decoding2 (&spk, der, &dersize,
++			       ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
++  if (result != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Cannot decode certificate public key DER: %s",
++		    asn1_error);
++      goto cleanup;
++    }
++
++  m_data =
++    grub_asn1_allocate_and_read (spk, "modulus", "RSA modulus", &m_size);
++  if (!m_data)
++    {
++      err = grub_errno;
++      goto cleanup;
++    }
++
++  e_data =
++    grub_asn1_allocate_and_read (spk, "publicExponent", "RSA public exponent",
++				 &e_size);
++  if (!e_data)
++    {
++      err = grub_errno;
++      goto cleanup_m_data;
++    }
++
++  /*
++   * convert m, e to mpi
++   *
++   * nscanned is not set for FMT_USG, it's only set for FMT_PGP, 
++   * so we can't verify it
++   */
++  gcry_err =
++    gcry_mpi_scan (&certificate->mpis[0], GCRYMPI_FMT_USG, m_data, m_size,
++		   NULL);
++  if (gcry_err != GPG_ERR_NO_ERROR)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Error loading RSA modulus into MPI structure: %d",
++		    gcry_err);
++      goto cleanup_e_data;
++    }
++
++  gcry_err =
++    gcry_mpi_scan (&certificate->mpis[1], GCRYMPI_FMT_USG, e_data, e_size,
++		   NULL);
++  if (gcry_err != GPG_ERR_NO_ERROR)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Error loading RSA exponent into MPI structure: %d",
++		    gcry_err);
++      goto cleanup_m_mpi;
++    }
++
++  grub_free (e_data);
++  grub_free (m_data);
++  asn1_delete_structure (&spk);
++  return GRUB_ERR_NONE;
++
++cleanup_m_mpi:
++  gcry_mpi_release (certificate->mpis[0]);
++cleanup_e_data:
++  grub_free (e_data);
++cleanup_m_data:
++  grub_free (m_data);
++cleanup:
++  asn1_delete_structure (&spk);
++  return err;
++}
++
++
++/*
++ * RFC 5280:
++ *   SubjectPublicKeyInfo  ::=  SEQUENCE  {
++ *       algorithm            AlgorithmIdentifier,
++ *       subjectPublicKey     BIT STRING  }
++ *
++ * AlgorithmIdentifiers come from RFC 3279, we are not strictly compilant as we
++ * only support RSA Encryption.
++ */
++
++static grub_err_t
++grub_x509_read_subject_public_key (asn1_node asn,
++				   struct x509_certificate *results)
++{
++  int result;
++  grub_err_t err;
++  const char *algo_name =
++    "tbsCertificate.subjectPublicKeyInfo.algorithm.algorithm";
++  const char *params_name =
++    "tbsCertificate.subjectPublicKeyInfo.algorithm.parameters";
++  const char *pk_name =
++    "tbsCertificate.subjectPublicKeyInfo.subjectPublicKey";
++  char algo_oid[MAX_OID_LEN];
++  int algo_size = sizeof (algo_oid);
++  char params_value[2];
++  int params_size = sizeof (params_value);
++  grub_uint8_t *key_data = NULL;
++  int key_size = 0;
++  unsigned int key_type;
++
++  /* algorithm: see notes for rsaEncryption_oid */
++  result = asn1_read_value (asn, algo_name, algo_oid, &algo_size);
++  if (result != ASN1_SUCCESS)
++    {
++      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			 "Error reading x509 public key algorithm: %s",
++			 asn1_strerror (result));
++    }
++
++  if (grub_strncmp (algo_oid, rsaEncryption_oid, sizeof (rsaEncryption_oid))
++      != 0)
++    {
++      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++			 "Unsupported x509 public key algorithm: %s",
++			 algo_oid);
++    }
++
++  /* 
++   * RFC 3279 2.3.1
++   * The rsaEncryption OID is intended to be used in the algorithm field
++   * of a value of type AlgorithmIdentifier.  The parameters field MUST
++   * have ASN.1 type NULL for this algorithm identifier.
++   */
++  result = asn1_read_value (asn, params_name, params_value, &params_size);
++  if (result != ASN1_SUCCESS)
++    {
++      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			 "Error reading x509 public key parameters: %s",
++			 asn1_strerror (result));
++    }
++
++  if (params_value[0] != ASN1_TAG_NULL)
++    {
++      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			 "Invalid x509 public key parameters: expected NULL");
++    }
++
++  /*
++   * RFC 3279 2.3.1:  The DER encoded RSAPublicKey is the value of the BIT
++   * STRING subjectPublicKey.
++   */
++  result = asn1_read_value_type (asn, pk_name, NULL, &key_size, &key_type);
++  if (result != ASN1_MEM_ERROR)
++    {
++      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			 "Error reading size of x509 public key: %s",
++			 asn1_strerror (result));
++    }
++  if (key_type != ASN1_ETYPE_BIT_STRING)
++    {
++      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			 "Unexpected ASN.1 type when reading x509 public key: %x",
++			 key_type);
++    }
++
++  /* length is in bits */
++  key_size = (key_size + 7) / 8;
++
++  key_data = grub_malloc (key_size);
++  if (!key_data)
++    {
++      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			 "Out of memory for x509 public key");
++    }
++
++  result = asn1_read_value (asn, pk_name, key_data, &key_size);
++  if (result != ASN1_SUCCESS)
++    {
++      grub_free (key_data);
++      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			 "Error reading public key data");
++    }
++  key_size = (key_size + 7) / 8;
++
++  err = grub_parse_rsa_pubkey (key_data, key_size, results);
++  grub_free (key_data);
++
++  return err;
++}
++
++/* Decode a string as defined in Appendix A */
++static grub_err_t
++decode_string (char *der, int der_size, char **string,
++	       grub_size_t * string_size)
++{
++  asn1_node strasn;
++  int result;
++  char *choice;
++  int choice_size = 0;
++  int tmp_size = 0;
++  grub_err_t err = GRUB_ERR_NONE;
++
++  result =
++    asn1_create_element (_gnutls_pkix_asn, "PKIX1.DirectoryString", &strasn);
++  if (result != ASN1_SUCCESS)
++    {
++      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			 "Could not create ASN.1 structure for certificate: %s",
++			 asn1_strerror (result));
++    }
++
++  result = asn1_der_decoding2 (&strasn, der, &der_size,
++			       ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
++  if (result != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Could not parse DER for DirectoryString: %s",
++		    asn1_error);
++      goto cleanup;
++    }
++
++  choice =
++    grub_asn1_allocate_and_read (strasn, "", "DirectoryString choice",
++				 &choice_size);
++  if (!choice)
++    {
++      err = grub_errno;
++      goto cleanup;
++    }
++
++  if (grub_strncmp ("utf8String", choice, choice_size))
++    {
++      err =
++	grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
++		    "Only UTF-8 DirectoryStrings are supported, got %s",
++		    choice);
++      goto cleanup_choice;
++    }
++
++  result = asn1_read_value (strasn, "utf8String", NULL, &tmp_size);
++  if (result != ASN1_MEM_ERROR)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Error reading size of UTF-8 string: %s",
++		    asn1_strerror (result));
++      goto cleanup_choice;
++    }
++
++  /* read size does not include trailing null */
++  tmp_size++;
++
++  *string = grub_malloc (tmp_size);
++  if (!*string)
++    {
++      err =
++	grub_error (GRUB_ERR_OUT_OF_MEMORY,
++		    "Cannot allocate memory for DirectoryString contents");
++      goto cleanup_choice;
++    }
++
++  result = asn1_read_value (strasn, "utf8String", *string, &tmp_size);
++  if (result != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Error reading out UTF-8 string in DirectoryString: %s",
++		    asn1_strerror (result));
++      grub_free (*string);
++      goto cleanup_choice;
++    }
++  *string_size = tmp_size + 1;
++  (*string)[tmp_size] = '\0';
++
++cleanup_choice:
++  grub_free (choice);
++cleanup:
++  asn1_delete_structure (&strasn);
++  return err;
++}
++
++/*
++ * TBSCertificate  ::=  SEQUENCE  {
++ *       version         [0]  EXPLICIT Version DEFAULT v1,
++ * ...
++ * 
++ * Version  ::=  INTEGER  {  v1(0), v2(1), v3(2)  }
++ */
++static grub_err_t
++check_version (asn1_node certificate)
++{
++  int rc;
++  const char *name = "tbsCertificate.version";
++  grub_uint8_t version;
++  int len = 1;
++
++  rc = asn1_read_value (certificate, name, &version, &len);
++
++  /* require version 3 */
++  if (rc != ASN1_SUCCESS || len != 1)
++    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		       "Error reading certificate version");
++
++  if (version != 0x02)
++    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		       "Invalid x509 certificate version, expected v3 (0x02), got 0x%02x",
++		       version);
++
++  return GRUB_ERR_NONE;
++}
++
++/*
++ * This is an X.501 Name, which is complex.
++ *
++ * For simplicity, we extract only the CN.
++ */
++static grub_err_t
++read_name (asn1_node asn, const char *name_path, char **name,
++	   grub_size_t * name_size)
++{
++  int seq_components, set_components;
++  int result;
++  int i, j;
++  char *top_path, *set_path, *type_path, *val_path;
++  char type[MAX_OID_LEN];
++  int type_len = sizeof (type);
++  int string_size = 0;
++  char *string_der;
++  grub_err_t err;
++
++  *name = NULL;
++
++  top_path = grub_xasprintf ("%s.rdnSequence", name_path);
++  if (!top_path)
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++		       "Could not allocate memory for %s name parsing path",
++		       name_path);
++
++  result = asn1_number_of_elements (asn, top_path, &seq_components);
++  if (result != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Error counting name components: %s",
++		    asn1_strerror (result));
++      goto cleanup;
++    }
++
++  for (i = 1; i <= seq_components; i++)
++    {
++      set_path = grub_xasprintf ("%s.?%d", top_path, i);
++      if (!set_path)
++	{
++	  err =
++	    grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			"Could not allocate memory for %s name set parsing path",
++			name_path);
++	  goto cleanup_set;
++	}
++      /* this brings us, hopefully, to a set */
++      result = asn1_number_of_elements (asn, set_path, &set_components);
++      if (result != ASN1_SUCCESS)
++	{
++	  err =
++	    grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			"Error counting name sub-components components (element %d): %s",
++			i, asn1_strerror (result));
++	  goto cleanup_set;
++	}
++      for (j = 1; j <= set_components; j++)
++	{
++	  type_path = grub_xasprintf ("%s.?%d.?%d.type", top_path, i, j);
++	  if (!type_path)
++	    {
++	      err =
++		grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			    "Could not allocate memory for %s name component type path",
++			    name_path);
++	      goto cleanup_set;
++	    }
++	  type_len = sizeof (type);
++	  result = asn1_read_value (asn, type_path, type, &type_len);
++	  if (result != ASN1_SUCCESS)
++	    {
++	      err =
++		grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			    "Error reading %s name component type: %s",
++			    name_path, asn1_strerror (result));
++	      goto cleanup_type;
++	    }
++
++	  if (grub_strncmp (type, commonName_oid, type_len) != 0)
++	    {
++	      grub_free (type_path);
++	      continue;
++	    }
++
++	  val_path = grub_xasprintf ("%s.?%d.?%d.value", top_path, i, j);
++	  if (!val_path)
++	    {
++	      err =
++		grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			    "Could not allocate memory for %s name component value path",
++			    name_path);
++	      goto cleanup_set;
++	    }
++
++	  string_der =
++	    grub_asn1_allocate_and_read (asn, val_path, name_path,
++					 &string_size);
++	  if (!string_der)
++	    {
++	      err = grub_errno;
++	      goto cleanup_val_path;
++	    }
++
++	  err = decode_string (string_der, string_size, name, name_size);
++	  if (err)
++	    goto cleanup_string;
++
++	  grub_free (string_der);
++	  grub_free (type_path);
++	  grub_free (val_path);
++	  break;
++	}
++      grub_free (set_path);
++
++      if (*name)
++	break;
++    }
++
++  return GRUB_ERR_NONE;
++
++cleanup_string:
++  grub_free (string_der);
++cleanup_val_path:
++  grub_free (val_path);
++cleanup_type:
++  grub_free (type_path);
++cleanup_set:
++  grub_free (set_path);
++cleanup:
++  grub_free (top_path);
++  return err;
++}
++
++/*
++ * details here
++ */
++static grub_err_t
++verify_key_usage (grub_uint8_t * value, int value_size)
++{
++  asn1_node usageasn;
++  int result;
++  grub_err_t err = GRUB_ERR_NONE;
++  grub_uint8_t usage = 0xff;
++  int usage_size = 1;
++
++  result =
++    asn1_create_element (_gnutls_pkix_asn, "PKIX1.KeyUsage", &usageasn);
++  if (result != ASN1_SUCCESS)
++    {
++      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			 "Could not create ASN.1 structure for key usage");
++    }
++
++  result = asn1_der_decoding2 (&usageasn, value, &value_size,
++			       ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
++  if (result != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Error parsing DER for Key Usage: %s", asn1_error);
++      goto cleanup;
++    }
++
++  result = asn1_read_value (usageasn, "", &usage, &usage_size);
++  if (result != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Error reading Key Usage value: %s",
++		    asn1_strerror (result));
++      goto cleanup;
++    }
++
++  /* Only the first bit is permitted to be set */
++  if (usage != 0x80)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE, "Unexpected Key Usage value: %x",
++		    usage);
++      goto cleanup;
++    }
++
++cleanup:
++  asn1_delete_structure (&usageasn);
++  return err;
++}
++
++/*
++ * BasicConstraints ::= SEQUENCE {
++ *       cA                      BOOLEAN DEFAULT FALSE,
++ *       pathLenConstraint       INTEGER (0..MAX) OPTIONAL }
++ */
++static grub_err_t
++verify_basic_constraints (grub_uint8_t * value, int value_size)
++{
++  asn1_node basicasn;
++  int result;
++  grub_err_t err = GRUB_ERR_NONE;
++  char cA[6];			/* FALSE or TRUE */
++  int cA_size = sizeof (cA);
++
++  result =
++    asn1_create_element (_gnutls_pkix_asn, "PKIX1.BasicConstraints",
++			 &basicasn);
++  if (result != ASN1_SUCCESS)
++    {
++      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			 "Could not create ASN.1 structure for Basic Constraints");
++    }
++
++  result = asn1_der_decoding2 (&basicasn, value, &value_size,
++			       ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
++  if (result != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Error parsing DER for Basic Constraints: %s",
++		    asn1_error);
++      goto cleanup;
++    }
++
++  result = asn1_read_value (basicasn, "cA", cA, &cA_size);
++  if (result == ASN1_ELEMENT_NOT_FOUND)
++    {
++      /* Not present, default is False, so this is OK */
++      err = GRUB_ERR_NONE;
++      goto cleanup;
++    }
++  else if (result != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Error reading Basic Constraints cA value: %s",
++		    asn1_strerror (result));
++      goto cleanup;
++    }
++
++  /* The certificate must not be a CA certificate */
++  if (grub_strncmp ("FALSE", cA, cA_size) != 0)
++    {
++      err = grub_error (GRUB_ERR_BAD_FILE_TYPE, "Unexpected CA value: %s",
++			cA);
++      goto cleanup;
++    }
++
++cleanup:
++  asn1_delete_structure (&basicasn);
++  return err;
++}
++
++
++/*
++ * Extensions  ::=  SEQUENCE SIZE (1..MAX) OF Extension
++ *
++ * Extension  ::=  SEQUENCE  {
++ *      extnID      OBJECT IDENTIFIER,
++ *      critical    BOOLEAN DEFAULT FALSE,
++ *      extnValue   OCTET STRING
++ *                  -- contains the DER encoding of an ASN.1 value
++ *                  -- corresponding to the extension type identified
++ *                  -- by extnID
++ * }
++ *
++ * We require that a certificate:
++ *  - contain the Digital Signature usage only
++ *  - not be a CA
++ *  - MUST not contain any other critical extensions (RFC 5280 s 4.2)
++ */
++static grub_err_t
++verify_extensions (asn1_node cert)
++{
++  int result;
++  int ext, num_extensions = 0;
++  int usage_present = 0, constraints_present = 0;
++  char *oid_path, *critical_path, *value_path;
++  char extnID[MAX_OID_LEN];
++  int extnID_size;
++  grub_err_t err;
++  char critical[6];		/* we get either "TRUE" or "FALSE" */
++  int critical_size;
++  grub_uint8_t *value;
++  int value_size;
++
++  result =
++    asn1_number_of_elements (cert, "tbsCertificate.extensions",
++			     &num_extensions);
++  if (result != ASN1_SUCCESS)
++    {
++      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			 "Error counting number of extensions: %s",
++			 asn1_strerror (result));
++    }
++
++  if (num_extensions < 2)
++    {
++      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			 "Insufficient number of extensions for certificate, need at least 2, got %d",
++			 num_extensions);
++    }
++
++  for (ext = 1; ext <= num_extensions; ext++)
++    {
++      oid_path = grub_xasprintf ("tbsCertificate.extensions.?%d.extnID", ext);
++
++      extnID_size = sizeof (extnID);
++      result = asn1_read_value (cert, oid_path, extnID, &extnID_size);
++      if (result != GRUB_ERR_NONE)
++	{
++	  err =
++	    grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			"Error reading extension OID: %s",
++			asn1_strerror (result));
++	  goto cleanup_oid_path;
++	}
++
++      critical_path =
++	grub_xasprintf ("tbsCertificate.extensions.?%d.critical", ext);
++      critical_size = sizeof (critical);
++      result =
++	asn1_read_value (cert, critical_path, critical, &critical_size);
++      if (result == ASN1_ELEMENT_NOT_FOUND)
++	{
++	  critical[0] = '\0';
++	}
++      else if (result != ASN1_SUCCESS)
++	{
++	  err =
++	    grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			"Error reading extension criticality: %s",
++			asn1_strerror (result));
++	  goto cleanup_critical_path;
++	}
++
++      value_path =
++	grub_xasprintf ("tbsCertificate.extensions.?%d.extnValue", ext);
++      value =
++	grub_asn1_allocate_and_read (cert, value_path,
++				     "certificate extension value",
++				     &value_size);
++      if (!value)
++	{
++	  err = grub_errno;
++	  goto cleanup_value_path;
++	}
++
++      /*
++       * Now we must see if we recognise the OID.
++       * If we have an unrecognised critical extension we MUST bail.
++       */
++      if (grub_strncmp (keyUsage_oid, extnID, extnID_size) == 0)
++	{
++	  err = verify_key_usage (value, value_size);
++	  if (err != GRUB_ERR_NONE)
++	    {
++	      goto cleanup_value;
++	    }
++	  usage_present++;
++	}
++      else if (grub_strncmp (basicConstraints_oid, extnID, extnID_size) == 0)
++	{
++	  err = verify_basic_constraints (value, value_size);
++	  if (err != GRUB_ERR_NONE)
++	    {
++	      goto cleanup_value;
++	    }
++	  constraints_present++;
++	}
++      else if (grub_strncmp ("TRUE", critical, critical_size) == 0)
++	{
++	  /*
++	   * per the RFC, we must not process a certificate with
++	   * a critical extension we do not understand.
++	   */
++	  err =
++	    grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			"Unhandled critical x509 extension with OID %s",
++			extnID);
++	  goto cleanup_value;
++	}
++
++      grub_free (value);
++      grub_free (value_path);
++      grub_free (critical_path);
++      grub_free (oid_path);
++    }
++
++  if (usage_present != 1)
++    {
++      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			 "Unexpected number of Key Usage extensions - expected 1, got %d",
++			 usage_present);
++    }
++  if (constraints_present != 1)
++    {
++      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
++			 "Unexpected number of basic constraints extensions - expected 1, got %d",
++			 constraints_present);
++    }
++  return GRUB_ERR_NONE;
++
++cleanup_value:
++  grub_free (value);
++cleanup_value_path:
++  grub_free (value_path);
++cleanup_critical_path:
++  grub_free (critical_path);
++cleanup_oid_path:
++  grub_free (oid_path);
++  return err;
++}
++
++/*
++ * Parse a certificate whose DER-encoded form is in @data, of size @data_size.
++ * Return the results in @results, which must point to an allocated x509 certificate.
++ */
++grub_err_t
++certificate_import (void *data, grub_size_t data_size,
++		    struct x509_certificate *results)
++{
++  int result = 0;
++  asn1_node cert;
++  grub_err_t err;
++  int size;
++  int tmp_size;
++
++  if (data_size > GRUB_INT_MAX)
++    return grub_error (GRUB_ERR_OUT_OF_RANGE,
++		       "Cannot parse a certificate where data size > INT_MAX");
++  size = (int) data_size;
++
++  result = asn1_create_element (_gnutls_pkix_asn, "PKIX1.Certificate", &cert);
++  if (result != ASN1_SUCCESS)
++    {
++      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++			 "Could not create ASN.1 structure for certificate: %s",
++			 asn1_strerror (result));
++    }
++
++  result = asn1_der_decoding2 (&cert, data, &size,
++			       ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
++  if (result != ASN1_SUCCESS)
++    {
++      err =
++	grub_error (GRUB_ERR_BAD_FILE_TYPE,
++		    "Could not parse DER for certificate: %s", asn1_error);
++      goto cleanup;
++    }
++
++  /* 
++   * TBSCertificate  ::=  SEQUENCE {
++   *     version         [0]  EXPLICIT Version DEFAULT v1
++   */
++  err = check_version (cert);
++  if (err != GRUB_ERR_NONE)
++    {
++      goto cleanup;
++    }
++
++  /*
++   * serialNumber         CertificateSerialNumber,
++   *
++   * CertificateSerialNumber  ::=  INTEGER
++   */
++  results->serial =
++    grub_asn1_allocate_and_read (cert, "tbsCertificate.serialNumber",
++				 "certificate serial number", &tmp_size);
++  if (!results->serial)
++    {
++      err = grub_errno;
++      goto cleanup;
++    }
++  /*
++   * It's safe to cast the signed int to an unsigned here, we know
++   * length is non-negative
++   */
++  results->serial_len = tmp_size;
++
++  /* 
++   * signature            AlgorithmIdentifier,
++   *
++   * We don't load the signature or issuer at the moment,
++   * as we don't attempt x509 verification.
++   */
++
++  /*
++   * issuer               Name,
++   *
++   * The RFC only requires the serial number to be unique within
++   * issuers, so to avoid ambiguity we _technically_ ought to make
++   * this available.
++   */
++
++  /*
++   * validity             Validity,
++   *
++   * Validity ::= SEQUENCE {
++   *     notBefore      Time,
++   *     notAfter       Time }
++   *
++   * We can't validate this reasonably, we have no true time source on several
++   * platforms. For now we do not parse them.
++   */
++
++  /*
++   * subject              Name,
++   * 
++   * This is an X501 name, we parse out just the CN.
++   */
++  err =
++    read_name (cert, "tbsCertificate.subject", &results->subject,
++	       &results->subject_len);
++  if (err != GRUB_ERR_NONE)
++    goto cleanup_serial;
++
++  /*
++   * TBSCertificate  ::=  SEQUENCE  {
++   *    ...
++   *    subjectPublicKeyInfo SubjectPublicKeyInfo,
++   *    ...
++   */
++  err = grub_x509_read_subject_public_key (cert, results);
++  if (err != GRUB_ERR_NONE)
++    goto cleanup_name;
++
++  /*
++   * TBSCertificate  ::=  SEQUENCE  {
++   *    ...
++   *    extensions      [3]  EXPLICIT Extensions OPTIONAL
++   *                         -- If present, version MUST be v3
++   * }
++   */
++
++  err = verify_extensions (cert);
++  if (err != GRUB_ERR_NONE)
++    goto cleanup_name;
++
++
++  /*
++   * We do not read or check the signature on the certificate:
++   * as discussed we do not try to validate the certificate but trust
++   * it implictly.
++   */
++
++  asn1_delete_structure (&cert);
++  return GRUB_ERR_NONE;
++
++
++cleanup_name:
++  grub_free (results->subject);
++cleanup_serial:
++  grub_free (results->serial);
++cleanup:
++  asn1_delete_structure (&cert);
++  return err;
++}
++
++/*
++ * Release all the storage associated with the x509 certificate.
++ * If the caller dynamically allocated the certificate, it must free it.
++ * The caller is also responsible for maintenance of the linked list.
++ */
++void
++certificate_release (struct x509_certificate *cert)
++{
++  grub_free (cert->subject);
++  grub_free (cert->serial);
++  gcry_mpi_release (cert->mpis[0]);
++  gcry_mpi_release (cert->mpis[1]);
++}
 -- 
 2.25.1
 
