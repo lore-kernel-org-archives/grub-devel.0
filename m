@@ -1,59 +1,59 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kXaj6-0000k1-7B
-	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:12 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46496)
+	id 1kXaj7-0000nL-HT
+	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:13 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46508)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXaj3-0000bw-6I
- for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:09 -0400
-Received: from mail-pl1-x644.google.com ([2607:f8b0:4864:20::644]:40997)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXaj4-0000fm-KM
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:10 -0400
+Received: from mail-pj1-x1043.google.com ([2607:f8b0:4864:20::1043]:35936)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXaiy-0007oC-Fn
- for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:08 -0400
-Received: by mail-pl1-x644.google.com with SMTP id w11so1716287pll.8
- for <grub-devel@gnu.org>; Tue, 27 Oct 2020 18:58:03 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXaj2-0007oW-TP
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:10 -0400
+Received: by mail-pj1-x1043.google.com with SMTP id t24so40618pji.1
+ for <grub-devel@gnu.org>; Tue, 27 Oct 2020 18:58:07 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=iKB4K8MCv9bisW0Ms9CoxeWDyO86uoY0CzeUJpiXipk=;
- b=CbMyfnvtQA9PY/H01AIWdQ5CP6uPHWRWuQjMVr9/kBIVSlFIbv1AjzztpXz5+ZhhSh
- y8qADJpJTXJTpQQrgMstG4F84vFTSnPr94J3n7Ew3UO0w/At5AiAb4gdbxb1akcZ6I7B
- 1QONUSzkiFD9fm2y4WTZKNijjP0yuw2BMbCEQ=
+ bh=HYqciTn63xMcL2wsDT9OcV7Xbqu47eQcrsAI/gNnkqE=;
+ b=qvqI27KPNddSMDaSdwSV3Gg5imCAYAqlzccu3kGdw6e6s/dV3ynrJInlgJjmygK3YP
+ HwUYgrKIyEYY7Jsq37pz0kswH6pL3pSKu8E/RWIz0dOoJGcBYl3vQdgZXoSdffgZKdzF
+ lS7ux1SkEi4ScC7qVXZGm9zVX401vBNCFnqhA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=iKB4K8MCv9bisW0Ms9CoxeWDyO86uoY0CzeUJpiXipk=;
- b=Bz3Vzy+StlqLG0fcFg8o29/V75AMdncbQ6XCUcK9PtIGNUjCr/8h9Rd6A91M0JZLvb
- dDr7kWtP1QAzgWvoBPYqXahgVv9IowBkv5EHg2m39Nm7Yi8oDI9UDhMTvdTNs25ctxcr
- 4LlBQjvXfbHPjr5jPdTRW0Ge2UhzW0JGU3gHrIlm4gv01GmIOlS48FNlweVqf8HpcGfe
- pfA2n2veLvNgguKthD03pQFWeYIB4rKvPWmWO2WEyDBCYBoMUFrYZ1R3Jug/K5jw6wnQ
- aVxOLA8rnGL0tcxcQHMxAEIWZomvCiYmWYVjaD6LX8UF2XmidNpOgVgju6d0Xp0GU4rk
- cIpA==
-X-Gm-Message-State: AOAM530RoUSBmNG0aSvd2p3mVJeCzTnDFvuU18LmlXcYpOHzBN98en1H
- tRtpD1JFUEVdXSTrHOx8SFUqNVN0FLE96Q==
-X-Google-Smtp-Source: ABdhPJxj7Zdn9JHLWgiuixfbHGXg9f+yLTCNS/hu8x2NIorYP6b21wkLp92AlmNP2Vm6ih8C+Xkz8g==
-X-Received: by 2002:a17:90a:db43:: with SMTP id
- u3mr4695291pjx.225.1603850283049; 
- Tue, 27 Oct 2020 18:58:03 -0700 (PDT)
+ bh=HYqciTn63xMcL2wsDT9OcV7Xbqu47eQcrsAI/gNnkqE=;
+ b=l/MmiD+fUSp61DnL2tOgW6GKw50g0tOCfWAeF8z+AZfNQ0BZ+1gQkeSFhykILt6Mkf
+ ubxWP8PveQulBVJJXDp/SUeFiIy3JJpseP5bllu98AjnrdMHtJPj9dblx/Xv8i2CjRE9
+ J7SEDp3AEKAJyXWhuc5Z5UDXPAlbvmf0pFYcqV9uePONDGznZxNKV6Wt8/3EhafwUHpY
+ Qyu32BoMmZvr/sCbhndDoMbGAQ5kFjNI0g6dY7jjhf8KDO6F1m1Id4F1BzavEPlGlSQ4
+ LYNrnvVj2OP/duk+PQ2K6z0hyIIcueV/gJ2nG/gCGrV8Bdw9ZIf/Z04gfXD8/aeI1jN/
+ pbbQ==
+X-Gm-Message-State: AOAM5319wR+m7WuQm9NQoO0dHbrY3aGOE6m7rEpJRgk7gVWT7GUMkk+Y
+ acihfb2V4/I0sqizK4f1X5abB/Hy2Pfthg==
+X-Google-Smtp-Source: ABdhPJwwDHpInwHWN4hRql356lw2Y63DLjqFXofzMGHo63gDpBuJxWMk42W4pkL/9mZIA6vg89Us/g==
+X-Received: by 2002:a17:902:b696:b029:d2:1ebe:d80c with SMTP id
+ c22-20020a170902b696b02900d21ebed80cmr5079924pls.18.1603850286791; 
+ Tue, 27 Oct 2020 18:58:06 -0700 (PDT)
 Received: from localhost
  (2001-44b8-1113-6700-b4f7-e8d4-abaa-2197.static.ipv6.internode.on.net.
  [2001:44b8:1113:6700:b4f7:e8d4:abaa:2197])
- by smtp.gmail.com with ESMTPSA id m13sm3055455pjr.30.2020.10.27.18.58.01
+ by smtp.gmail.com with ESMTPSA id v66sm3580375pfb.139.2020.10.27.18.58.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 27 Oct 2020 18:58:02 -0700 (PDT)
+ Tue, 27 Oct 2020 18:58:06 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v2 06/18] crypto: move storage for grub_crypto_pk_* to crypto.c
-Date: Wed, 28 Oct 2020 12:57:23 +1100
-Message-Id: <20201028015735.1131291-7-dja@axtens.net>
+Subject: [PATCH v2 07/18] posix_wrap: tweaks in preparation for libtasn1
+Date: Wed, 28 Oct 2020 12:57:24 +1100
+Message-Id: <20201028015735.1131291-8-dja@axtens.net>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20201028015735.1131291-1-dja@axtens.net>
 References: <20201028015735.1131291-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::644;
- envelope-from=dja@axtens.net; helo=mail-pl1-x644.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::1043;
+ envelope-from=dja@axtens.net; helo=mail-pj1-x1043.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -20
@@ -75,74 +75,67 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2020 01:58:09 -0000
+X-List-Received-Date: Wed, 28 Oct 2020 01:58:10 -0000
 
-The way gcry_rsa and friends (the asymmetric ciphers) are loaded for the
-pgp module is a bit quirky.
+ - Define SIZEOF_UNSIGNED_LONG_INT, it's the same as
+   SIZEOF_UNSIGNED_LONG.
 
-include/grub/crypto.h contains:
-  extern struct gcry_pk_spec *grub_crypto_pk_rsa;
+ - Define WORD_BIT, the size in bits of an int. This is a defined
+   in the Single Unix Specification and in gnulib's limits.h. gnulib
+   assumes it's 32 bits on all our platforms, including 64 bit
+   platforms, so we also use that value.
 
-commands/pgp.c contains the actual storage:
-  struct gcry_pk_spec *grub_crypto_pk_rsa;
-
-And the module itself saves to the storage in pgp.c:
-  GRUB_MOD_INIT(gcry_rsa)
-  {
-    grub_crypto_pk_rsa = &_gcry_pubkey_spec_rsa;
-  }
-
-This is annoying: gcry_rsa now has a dependency on pgp!
-
-We want to be able to bring in gcry_rsa without bringing in PGP,
-so move the storage to crypto.c.
-
-Previously, gcry_rsa depended on pgp and mpi. Now it depends on
-crypto and mpi. As pgp depends on crypto, this doesn't add any new
-module dependencies using the PGP verfier.
-
-[FWIW, the story is different for the symmetric ciphers. cryptodisk
-and friends (zfs encryption etc) use grub_crypto_lookup_cipher_by_name()
-to get a cipher handle. That depends on grub_ciphers being populated
-by people calling grub_cipher_register. import_gcry.py ensures that the
-symmetric ciphers call it.]
+ - Provide strto[u]l[l] preprocessor macros that resolve to
+   grub_strto[u]l[l]. To avoid gcrypt redefining strtoul, we
+   also define HAVE_STRTOUL here.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- grub-core/commands/pgp.c | 4 ----
- grub-core/lib/crypto.c   | 4 ++++
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ grub-core/lib/posix_wrap/limits.h    | 1 +
+ grub-core/lib/posix_wrap/stdlib.h    | 8 ++++++++
+ grub-core/lib/posix_wrap/sys/types.h | 1 +
+ 3 files changed, 10 insertions(+)
 
-diff --git a/grub-core/commands/pgp.c b/grub-core/commands/pgp.c
-index 2032afa4ec69..4e0667c1cd0f 100644
---- a/grub-core/commands/pgp.c
-+++ b/grub-core/commands/pgp.c
-@@ -147,10 +147,6 @@ const char *hashes[] = {
-   [0x0b] = "sha224"
- };
+diff --git a/grub-core/lib/posix_wrap/limits.h b/grub-core/lib/posix_wrap/limits.h
+index 7217138ffd6b..591dbf3289d8 100644
+--- a/grub-core/lib/posix_wrap/limits.h
++++ b/grub-core/lib/posix_wrap/limits.h
+@@ -37,5 +37,6 @@
+ #define LONG_MAX GRUB_LONG_MAX
  
--struct gcry_pk_spec *grub_crypto_pk_dsa;
--struct gcry_pk_spec *grub_crypto_pk_ecdsa;
--struct gcry_pk_spec *grub_crypto_pk_rsa;
--
- static int
- dsa_pad (gcry_mpi_t *hmpi, grub_uint8_t *hval,
- 	 const gcry_md_spec_t *hash, struct grub_public_subkey *sk);
-diff --git a/grub-core/lib/crypto.c b/grub-core/lib/crypto.c
-index ca334d5a40e0..c578128a59db 100644
---- a/grub-core/lib/crypto.c
-+++ b/grub-core/lib/crypto.c
-@@ -121,6 +121,10 @@ grub_md_unregister (gcry_md_spec_t *cipher)
-       }
+ #define CHAR_BIT 8
++#define WORD_BIT 32
+ 
+ #endif
+diff --git a/grub-core/lib/posix_wrap/stdlib.h b/grub-core/lib/posix_wrap/stdlib.h
+index 7a8d385e973a..4634db09f294 100644
+--- a/grub-core/lib/posix_wrap/stdlib.h
++++ b/grub-core/lib/posix_wrap/stdlib.h
+@@ -58,4 +58,12 @@ abs (int c)
+   return (c >= 0) ? c : -c;
  }
  
-+struct gcry_pk_spec *grub_crypto_pk_dsa;
-+struct gcry_pk_spec *grub_crypto_pk_ecdsa;
-+struct gcry_pk_spec *grub_crypto_pk_rsa;
++#define strtol grub_strtol
 +
- void
- grub_crypto_hash (const gcry_md_spec_t *hash, void *out, const void *in,
- 		  grub_size_t inlen)
++/* for libgcrypt */
++#define HAVE_STRTOUL
++#define strtoul grub_strtoul
++
++#define strtoull grub_strtoull
++
+ #endif
+diff --git a/grub-core/lib/posix_wrap/sys/types.h b/grub-core/lib/posix_wrap/sys/types.h
+index 854eb0122efa..f63412c8da06 100644
+--- a/grub-core/lib/posix_wrap/sys/types.h
++++ b/grub-core/lib/posix_wrap/sys/types.h
+@@ -51,6 +51,7 @@ typedef grub_uint8_t byte;
+ typedef grub_addr_t uintptr_t;
+ 
+ #define SIZEOF_UNSIGNED_LONG GRUB_CPU_SIZEOF_LONG
++#define SIZEOF_UNSIGNED_LONG_INT GRUB_CPU_SIZEOF_LONG
+ #define SIZEOF_UNSIGNED_INT 4
+ #define SIZEOF_UNSIGNED_LONG_LONG 8
+ #define SIZEOF_UNSIGNED_SHORT 2
 -- 
 2.25.1
 
