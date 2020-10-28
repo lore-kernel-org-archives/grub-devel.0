@@ -1,60 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kXajf-0001dn-Kp
-	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:47 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46700)
+	id 1kXajh-0001jZ-Rh
+	for mharc-grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:46710)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXajd-0001ZQ-OK
- for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:45 -0400
-Received: from mail-pg1-x532.google.com ([2607:f8b0:4864:20::532]:34332)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXajf-0001eR-RV
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:47 -0400
+Received: from mail-pg1-x544.google.com ([2607:f8b0:4864:20::544]:40083)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXajZ-0007sZ-Fd
- for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:45 -0400
-Received: by mail-pg1-x532.google.com with SMTP id t14so1866707pgg.1
- for <grub-devel@gnu.org>; Tue, 27 Oct 2020 18:58:41 -0700 (PDT)
+ (Exim 4.90_1) (envelope-from <dja@axtens.net>) id 1kXajc-0007sm-OI
+ for grub-devel@gnu.org; Tue, 27 Oct 2020 21:58:47 -0400
+Received: by mail-pg1-x544.google.com with SMTP id x13so1847394pgp.7
+ for <grub-devel@gnu.org>; Tue, 27 Oct 2020 18:58:44 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=axtens.net; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=+lsy5SZ5aKgAKP7lylKwOZjflMKoL8ZYnDuPDcTkgiQ=;
- b=Gxhff5GfNaMXF3DcntGT1Lrr402owS4onwzxk1FAaXQbYk0QkPnOQierXsex0g0Vaz
- u008BJVZn8QlWCxTH1X8i1RZyK1Dt7Ruv7gON8cqkyH5L/hBEE4t3se2bXWzsS2/qMsj
- 8FMKedsfRow0wkQEyD+P458xxhQNOZr6J7lx4=
+ bh=vFUsJCb6iQN+sMgqaNfMsq0HNdlNv+i6SnCPX7i3UWU=;
+ b=fnn3sCL3R3rffTWrBielTzPPcw/fOMU7lPUl42FySU7PNMn+0jMiI8M5Mz0VSG0XV+
+ p+TPwjrWsYdgpTDLwMN7SvLaalCCEAXA0yAo4il3nbRV56vfihEXWfCy8jkoukdqJYwN
+ TEX2TFF+2qGi9C8i3hKZyf0E7DQXbhlt7BRME=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=+lsy5SZ5aKgAKP7lylKwOZjflMKoL8ZYnDuPDcTkgiQ=;
- b=mzGuhVUOZQKhtZZ/197FVL5ziag5lMO6GRl7owc9htr++J4ev/NFfdWnIvdxU2NIDN
- z8bBr9lRF6Plz7si55gz9jK7ghOroUuYM+2AuBhvCA1VKrDG5kDJDEWl8qwVxpDKvQ/s
- 7bK4FxWq6/8x9F9xRb1r9yEcYBA5c5+vjNmRCvVZ6IN8uWg6wuX2xnCKevWzXLpc7cQG
- YXkkgNcW5j++pARP6MGrN/NlG9cgvncwG2kQ3qoK3VLVE7nyF/5FvA+ohbfOO+PHDhMb
- THiXCo6PeRUFvvW8HQoRkSujJm5sFgoxe00IJ+yiW/VQgweokp82iEoZHDtWhaaBdX4+
- sZow==
-X-Gm-Message-State: AOAM532riON5fcsJL71FV5fy2qJtDcOfpiQiG30C+E9eWZO7jBY5/3Ck
- dwGKjf4TSoXNXlM6ExT4zt04j+shN1JyFw==
-X-Google-Smtp-Source: ABdhPJy4epytgLM4afRfmJOJI0+BXJMwjj69HwkUBRukkf+H2T7G1fMa0AKv5j1h86Dz8O6AB/IKxA==
-X-Received: by 2002:a05:6a00:2282:b029:156:1a7b:3cf9 with SMTP id
- f2-20020a056a002282b02901561a7b3cf9mr4758186pfe.5.1603850319116; 
- Tue, 27 Oct 2020 18:58:39 -0700 (PDT)
+ bh=vFUsJCb6iQN+sMgqaNfMsq0HNdlNv+i6SnCPX7i3UWU=;
+ b=Zc1IGtR9AfW6nFTCfPWIIUSL1OrisWj+6nQ82J4L8uXbbGuiv/OrUBtXc+R24RlEOl
+ S4qOKJaaglbt3rXKmbHpIX8Aq6qTNO5sl2Jet0zmBHpn9TQRBaTIettC1UVrhDU7RXyA
+ 7+nLDBS6BDOL96Mh2H9FYq9ttnWVtUNQqVYgx3dwCKsH8MmR+wLWE8UD6DF/Gri2vTOG
+ Ac0zCCPfaBcKTS4yu0TSSnDXBXMf+TpOnvnJmEuBGmKUQJYjiRiodT91lHYVX52vTvXV
+ 2SwLMXGDHRRIXh6HsQndPwgx38axkpmwDxDZ+Gmsdg2G9FhLpA7eElTeI8Zacw2MTeDw
+ PwzA==
+X-Gm-Message-State: AOAM531xo7omMZ/HJRDBcn99dixGlVVJ0ugioHb9gpzmidwSC1XHDsY+
+ mtjN2x9lhQ6yjx1eUUvDoTPlUTpbu6h0Rg==
+X-Google-Smtp-Source: ABdhPJz9wqit/DlzqMwKBpYn48Tw/VWMn518NjgU/YX+1JWX2/VlyYxXtX/ykMWF7QvLxGOUbqIXZQ==
+X-Received: by 2002:aa7:97ba:0:b029:152:879f:4789 with SMTP id
+ d26-20020aa797ba0000b0290152879f4789mr5010925pfq.81.1603850322838; 
+ Tue, 27 Oct 2020 18:58:42 -0700 (PDT)
 Received: from localhost
  (2001-44b8-1113-6700-b4f7-e8d4-abaa-2197.static.ipv6.internode.on.net.
  [2001:44b8:1113:6700:b4f7:e8d4:abaa:2197])
- by smtp.gmail.com with ESMTPSA id s22sm3095273pfu.119.2020.10.27.18.58.37
+ by smtp.gmail.com with ESMTPSA id 14sm3111972pjn.48.2020.10.27.18.58.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 27 Oct 2020 18:58:38 -0700 (PDT)
+ Tue, 27 Oct 2020 18:58:42 -0700 (PDT)
 From: Daniel Axtens <dja@axtens.net>
 To: grub-devel@gnu.org
 Cc: rashmica.g@gmail.com, alastair@d-silva.org, Daniel Axtens <dja@axtens.net>
-Subject: [PATCH v2 15/18] appended signatures: parse PKCS#7 signedData and
- X.509 certificates
-Date: Wed, 28 Oct 2020 12:57:32 +1100
-Message-Id: <20201028015735.1131291-16-dja@axtens.net>
+Subject: [PATCH v2 16/18] appended signatures: support verifying appended
+ signatures
+Date: Wed, 28 Oct 2020 12:57:33 +1100
+Message-Id: <20201028015735.1131291-17-dja@axtens.net>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20201028015735.1131291-1-dja@axtens.net>
 References: <20201028015735.1131291-1-dja@axtens.net>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::532;
- envelope-from=dja@axtens.net; helo=mail-pg1-x532.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::544;
+ envelope-from=dja@axtens.net; helo=mail-pg1-x544.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -20
@@ -76,37 +76,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2020 01:58:46 -0000
+X-List-Received-Date: Wed, 28 Oct 2020 01:58:48 -0000
 
-This code allows us to parse:
+Building on the parsers and the ability to embed x509 certificates, as
+well as the existing gcrypt functionality, add a module for verifying
+appended signatures.
 
- - PKCS#7 signedData messages. Only a single signerInfo is supported,
-   which is all that the Linux sign-file utility supports creating
-   out-of-the-box. Only RSA, SHA-256 and SHA-512 are supported.
-   Any certificate embedded in the PKCS#7 message will be ignored.
+This includes:
 
- - X.509 certificates: at least enough to verify the signatures on the
-   PKCS#7 messages. We expect that the certificates embedded in grub will
-   be leaf certificates, not CA certificates. The parser enforces this.
+ - a verifier that requires that kernels and grub modules have appended
+   signatures. It shares lots of logic with shim-lock verifier about what
+   files need to be verified and what modules are unsafe to have loaded.
+
+ - commands to manage the list of trusted certificates for verification.
+
+Similar to the PGP verifier, if a certificate is embedded in the core
+image, verification will be enforced unless disabled on the the grub
+command line or by load_env.
+
+Thus, as with the PGP verifier, it is not a complete secure-boot solution:
+other mechanisms must be used to ensure that a user cannot drop to the
+grub shell and disable verification.
 
 Signed-off-by: Daniel Axtens <dja@axtens.net>
 ---
- grub-core/commands/appendedsig/appendedsig.h | 110 +++
- grub-core/commands/appendedsig/asn1util.c    | 102 ++
- grub-core/commands/appendedsig/pkcs7.c       | 305 ++++++
- grub-core/commands/appendedsig/x509.c        | 958 +++++++++++++++++++
- 4 files changed, 1475 insertions(+)
- create mode 100644 grub-core/commands/appendedsig/appendedsig.h
- create mode 100644 grub-core/commands/appendedsig/asn1util.c
- create mode 100644 grub-core/commands/appendedsig/pkcs7.c
- create mode 100644 grub-core/commands/appendedsig/x509.c
+ grub-core/Makefile.core.def                  |  12 +
+ grub-core/commands/appendedsig/appendedsig.c | 644 +++++++++++++++++++
+ include/grub/file.h                          |   2 +
+ 3 files changed, 658 insertions(+)
+ create mode 100644 grub-core/commands/appendedsig/appendedsig.c
 
-diff --git a/grub-core/commands/appendedsig/appendedsig.h b/grub-core/commands/appendedsig/appendedsig.h
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 1920be6df9e4..8068259af2e6 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -942,6 +942,18 @@ module = {
+   cppflags = '-I$(srcdir)/lib/posix_wrap';
+ };
+ 
++module = {
++  name = appendedsig;
++  common = commands/appendedsig/appendedsig.c;
++  common = commands/appendedsig/x509.c;
++  common = commands/appendedsig/pkcs7.c;
++  common = commands/appendedsig/asn1util.c;
++  common = commands/appendedsig/gnutls_asn1_tab.c;
++  common = commands/appendedsig/pkix_asn1_tab.c;
++  cflags = '$(CFLAGS_POSIX)';
++  cppflags = '-I$(srcdir)/lib/posix_wrap';
++};
++
+ module = {
+   name = verifiers;
+   common = commands/verifiers.c;
+diff --git a/grub-core/commands/appendedsig/appendedsig.c b/grub-core/commands/appendedsig/appendedsig.c
 new file mode 100644
-index 000000000000..9792ef3901e8
+index 000000000000..1fbc942254a7
 --- /dev/null
-+++ b/grub-core/commands/appendedsig/appendedsig.h
-@@ -0,0 +1,110 @@
++++ b/grub-core/commands/appendedsig/appendedsig.c
+@@ -0,0 +1,644 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2020  IBM Corporation.
@@ -125,1481 +153,645 @@ index 000000000000..9792ef3901e8
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#include <grub/crypto.h>
-+#include <grub/libtasn1.h>
-+
-+extern asn1_node _gnutls_gnutls_asn;
-+extern asn1_node _gnutls_pkix_asn;
-+
-+#define MAX_OID_LEN 32
-+
-+/*
-+ * One or more x509 certificates.
-+ *
-+ * We do limited parsing: extracting only the serial, CN and RSA public key.
-+ */
-+struct x509_certificate
-+{
-+  struct x509_certificate *next;
-+
-+  grub_uint8_t *serial;
-+  grub_size_t serial_len;
-+
-+  char *subject;
-+  grub_size_t subject_len;
-+
-+  /* We only support RSA public keys. This encodes [modulus, publicExponent] */
-+  gcry_mpi_t mpis[2];
-+};
-+
-+/*
-+ * A PKCS#7 signedData message.
-+ *
-+ * We make no attempt to match intelligently, so we don't save any info about
-+ * the signer. We also support only 1 signerInfo, so we only store a single
-+ * MPI for the signature.
-+ */
-+struct pkcs7_signedData
-+{
-+  const gcry_md_spec_t *hash;
-+  gcry_mpi_t sig_mpi;
-+};
-+
-+
-+/* Do libtasn1 init */
-+int asn1_init (void);
-+
-+/*
-+ * Import a DER-encoded certificate at 'data', of size 'size'.
-+ *
-+ * Place the results into 'results', which must be already allocated.
-+ */
-+grub_err_t
-+certificate_import (void *data, grub_size_t size,
-+		    struct x509_certificate *results);
-+
-+/*
-+ * Release all the storage associated with the x509 certificate.
-+ * If the caller dynamically allocated the certificate, it must free it.
-+ * The caller is also responsible for maintenance of the linked list.
-+ */
-+void certificate_release (struct x509_certificate *cert);
-+
-+/*
-+ * Parse a PKCS#7 message, which must be a signedData message.
-+ *
-+ * The message must be in 'sigbuf' and of size 'data_size'. The result is
-+ * placed in 'msg', which must already be allocated.
-+ */
-+grub_err_t
-+parse_pkcs7_signedData (void *sigbuf, grub_size_t data_size,
-+			struct pkcs7_signedData *msg);
-+
-+/*
-+ * Release all the storage associated with the PKCS#7 message.
-+ * If the caller dynamically allocated the message, it must free it.
-+ */
-+void pkcs7_signedData_release (struct pkcs7_signedData *msg);
-+
-+/*
-+ * Read a value from an ASN1 node, allocating memory to store it.
-+ *
-+ * It will work for anything where the size libtasn1 returns is right:
-+ *  - Integers
-+ *  - Octet strings
-+ *  - DER encoding of other structures
-+ * It will _not_ work for things where libtasn1 size requires adjustment:
-+ *  - Strings that require an extra NULL byte at the end
-+ *  - Bit strings because libtasn1 returns the length in bits, not bytes.
-+ *
-+ * If the function returns a non-NULL value, the caller must free it.
-+ */
-+void *grub_asn1_allocate_and_read (asn1_node node, const char *name,
-+				   const char *friendly_name,
-+				   int *content_size);
-diff --git a/grub-core/commands/appendedsig/asn1util.c b/grub-core/commands/appendedsig/asn1util.c
-new file mode 100644
-index 000000000000..eff095a9df23
---- /dev/null
-+++ b/grub-core/commands/appendedsig/asn1util.c
-@@ -0,0 +1,102 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2020  IBM Corporation.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/libtasn1.h>
 +#include <grub/types.h>
-+#include <grub/err.h>
-+#include <grub/mm.h>
-+#include <grub/crypto.h>
-+#include <grub/gcrypt/gcrypt.h>
-+
-+#include "appendedsig.h"
-+
-+asn1_node _gnutls_gnutls_asn = ASN1_TYPE_EMPTY;
-+asn1_node _gnutls_pkix_asn = ASN1_TYPE_EMPTY;
-+
-+extern const ASN1_ARRAY_TYPE gnutls_asn1_tab[];
-+extern const ASN1_ARRAY_TYPE pkix_asn1_tab[];
-+
-+/*
-+ * Read a value from an ASN1 node, allocating memory to store it.
-+ *
-+ * It will work for anything where the size libtasn1 returns is right:
-+ *  - Integers
-+ *  - Octet strings
-+ *  - DER encoding of other structures
-+ * It will _not_ work for things where libtasn1 size requires adjustment:
-+ *  - Strings that require an extra NULL byte at the end
-+ *  - Bit strings because libtasn1 returns the length in bits, not bytes.
-+ *
-+ * If the function returns a non-NULL value, the caller must free it.
-+ */
-+void *
-+grub_asn1_allocate_and_read (asn1_node node, const char *name,
-+			     const char *friendly_name, int *content_size)
-+{
-+  int result;
-+  grub_uint8_t *tmpstr = NULL;
-+  int tmpstr_size = 0;
-+
-+  result = asn1_read_value (node, name, NULL, &tmpstr_size);
-+  if (result != ASN1_MEM_ERROR)
-+    {
-+      grub_snprintf (grub_errmsg, sizeof (grub_errmsg),
-+		     _
-+		     ("Reading size of %s did not return expected status: %s"),
-+		     friendly_name, asn1_strerror (result));
-+      grub_errno = GRUB_ERR_BAD_FILE_TYPE;
-+      return NULL;
-+    }
-+
-+  tmpstr = grub_malloc (tmpstr_size);
-+  if (tmpstr == NULL)
-+    {
-+      grub_snprintf (grub_errmsg, sizeof (grub_errmsg),
-+		     "Could not allocate memory to store %s", friendly_name);
-+      grub_errno = GRUB_ERR_OUT_OF_MEMORY;
-+      return NULL;
-+    }
-+
-+  result = asn1_read_value (node, name, tmpstr, &tmpstr_size);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      grub_free (tmpstr);
-+      grub_snprintf (grub_errmsg, sizeof (grub_errmsg),
-+		     "Error reading %s: %s",
-+		     friendly_name, asn1_strerror (result));
-+      grub_errno = GRUB_ERR_BAD_FILE_TYPE;
-+      return NULL;
-+    }
-+
-+  *content_size = tmpstr_size;
-+
-+  return tmpstr;
-+}
-+
-+int
-+asn1_init (void)
-+{
-+  int res;
-+  res = asn1_array2tree (gnutls_asn1_tab, &_gnutls_gnutls_asn, NULL);
-+  if (res != ASN1_SUCCESS)
-+    {
-+      return res;
-+    }
-+  res = asn1_array2tree (pkix_asn1_tab, &_gnutls_pkix_asn, NULL);
-+  return res;
-+}
-diff --git a/grub-core/commands/appendedsig/pkcs7.c b/grub-core/commands/appendedsig/pkcs7.c
-new file mode 100644
-index 000000000000..dc6afe203f73
---- /dev/null
-+++ b/grub-core/commands/appendedsig/pkcs7.c
-@@ -0,0 +1,305 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2020  IBM Corporation.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include "appendedsig.h"
 +#include <grub/misc.h>
-+#include <grub/crypto.h>
-+#include <grub/gcrypt/gcrypt.h>
-+
-+
-+static char asn1_error[ASN1_MAX_ERROR_DESCRIPTION_SIZE];
-+
-+/*
-+ * RFC 5652 s 5.1
-+ */
-+const char *signedData_oid = "1.2.840.113549.1.7.2";
-+
-+/*
-+ * RFC 4055 s 2.1
-+ */
-+const char *sha256_oid = "2.16.840.1.101.3.4.2.1";
-+const char *sha512_oid = "2.16.840.1.101.3.4.2.3";
-+
-+static grub_err_t
-+process_content (grub_uint8_t * content, int size,
-+		 struct pkcs7_signedData *msg)
-+{
-+  int res;
-+  asn1_node signed_part;
-+  grub_err_t err = GRUB_ERR_NONE;
-+  char algo_oid[MAX_OID_LEN];
-+  int algo_oid_size = sizeof (algo_oid);
-+  int algo_count;
-+  char version;
-+  int version_size = sizeof (version);
-+  grub_uint8_t *result_buf;
-+  int result_size = 0;
-+  int crls_size = 0;
-+  gcry_error_t gcry_err;
-+
-+  res = asn1_create_element (_gnutls_pkix_asn, "PKIX1.pkcs-7-SignedData",
-+			     &signed_part);
-+  if (res != ASN1_SUCCESS)
-+    {
-+      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			 "Could not create ASN.1 structure for PKCS#7 signed part.");
-+    }
-+
-+  res = asn1_der_decoding2 (&signed_part, content, &size,
-+			    ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
-+  if (res != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		    "Error reading PKCS#7 signed data: %s", asn1_error);
-+      goto cleanup_signed_part;
-+    }
-+
-+  /* SignedData ::= SEQUENCE {
-+   *     version CMSVersion,
-+   *     digestAlgorithms DigestAlgorithmIdentifiers,
-+   *     encapContentInfo EncapsulatedContentInfo,
-+   *     certificates [0] IMPLICIT CertificateSet OPTIONAL,
-+   *     crls [1] IMPLICIT RevocationInfoChoices OPTIONAL,
-+   *     signerInfos SignerInfos }
-+   */
-+
-+  /* version per the algo in 5.1, must be 1 */
-+  res = asn1_read_value (signed_part, "version", &version, &version_size);
-+  if (res != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		    "Error reading signedData version: %s",
-+		    asn1_strerror (res));
-+      goto cleanup_signed_part;
-+    }
-+
-+  if (version != 1)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		    "Unexpected signature version v%d, only v1 supported",
-+		    version);
-+      goto cleanup_signed_part;
-+    }
-+
-+  /*
-+   * digestAlgorithms DigestAlgorithmIdentifiers
-+   *
-+   * DigestAlgorithmIdentifiers ::= SET OF DigestAlgorithmIdentifier
-+   * DigestAlgorithmIdentifer is an X.509 AlgorithmIdentifier (10.1.1)
-+   * 
-+   * RFC 4055 s 2.1:
-+   * sha256Identifier  AlgorithmIdentifier  ::=  { id-sha256, NULL }
-+   * sha512Identifier  AlgorithmIdentifier  ::=  { id-sha512, NULL }
-+   *
-+   * We only support 1 element in the set, and we do not check parameters atm.
-+   */
-+  res =
-+    asn1_number_of_elements (signed_part, "digestAlgorithms", &algo_count);
-+  if (res != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		    "Error counting number of digest algorithms: %s",
-+		    asn1_strerror (res));
-+      goto cleanup_signed_part;
-+    }
-+
-+  if (algo_count != 1)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+		    "Only 1 digest algorithm is supported");
-+      goto cleanup_signed_part;
-+    }
-+
-+  res =
-+    asn1_read_value (signed_part, "digestAlgorithms.?1.algorithm", algo_oid,
-+		     &algo_oid_size);
-+  if (res != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		    "Error reading digest algorithm: %s",
-+		    asn1_strerror (res));
-+      goto cleanup_signed_part;
-+    }
-+
-+  if (grub_strncmp (sha512_oid, algo_oid, algo_oid_size) == 0)
-+    {
-+      msg->hash = grub_crypto_lookup_md_by_name ("sha512");
-+    }
-+  else if (grub_strncmp (sha256_oid, algo_oid, algo_oid_size) == 0)
-+    {
-+      msg->hash = grub_crypto_lookup_md_by_name ("sha256");
-+    }
-+  else
-+    {
-+      err =
-+	grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+		    "Only SHA-256 and SHA-512 hashes are supported, found OID %s",
-+		    algo_oid);
-+      goto cleanup_signed_part;
-+    }
-+
-+  if (!msg->hash)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		    "Hash algorithm for OID %s not loaded", algo_oid);
-+      goto cleanup_signed_part;
-+    }
-+
-+  /*
-+   * We ignore the certificates, but we don't permit CRLs.
-+   * A CRL entry might be revoking the certificate we're using, and we have
-+   * no way of dealing with that at the moment.
-+   */
-+  res = asn1_read_value (signed_part, "crls", NULL, &crls_size);
-+  if (res != ASN1_ELEMENT_NOT_FOUND)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+		    "PKCS#7 messages with embedded CRLs are not supported");
-+      goto cleanup_signed_part;
-+    }
-+
-+  /* read the signature */
-+  result_buf =
-+    grub_asn1_allocate_and_read (signed_part, "signerInfos.?1.signature",
-+				 "signature data", &result_size);
-+  if (!result_buf)
-+    {
-+      err = grub_errno;
-+      goto cleanup_signed_part;
-+    }
-+
-+  gcry_err =
-+    gcry_mpi_scan (&(msg->sig_mpi), GCRYMPI_FMT_USG, result_buf, result_size,
-+		   NULL);
-+  if (gcry_err != GPG_ERR_NO_ERROR)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		    "Error loading signature into MPI structure: %d",
-+		    gcry_err);
-+      goto cleanup_result;
-+    }
-+
-+cleanup_result:
-+  grub_free (result_buf);
-+cleanup_signed_part:
-+  asn1_delete_structure (&signed_part);
-+
-+  return err;
-+}
-+
-+grub_err_t
-+parse_pkcs7_signedData (void *sigbuf, grub_size_t data_size,
-+			struct pkcs7_signedData *msg)
-+{
-+  int res;
-+  asn1_node content_info;
-+  grub_err_t err = GRUB_ERR_NONE;
-+  char content_oid[MAX_OID_LEN];
-+  grub_uint8_t *content;
-+  int content_size;
-+  int content_oid_size = sizeof (content_oid);
-+  int size;
-+
-+  if (data_size > GRUB_INT_MAX)
-+    return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+		       "Cannot parse a PKCS#7 message where data size > INT_MAX");
-+  size = (int) data_size;
-+
-+  res = asn1_create_element (_gnutls_pkix_asn,
-+			     "PKIX1.pkcs-7-ContentInfo", &content_info);
-+  if (res != ASN1_SUCCESS)
-+    {
-+      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			 "Could not create ASN.1 structure for PKCS#7 data: %s",
-+			 asn1_strerror (res));
-+    }
-+
-+  res = asn1_der_decoding2 (&content_info, sigbuf, &size,
-+			    ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
-+  if (res != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		    "Error decoding PKCS#7 message DER: %s", asn1_error);
-+      goto cleanup;
-+    }
-+
-+  /*
-+   * ContentInfo ::= SEQUENCE {
-+   *     contentType ContentType,
-+   *     content [0] EXPLICIT ANY DEFINED BY contentType }
-+   *
-+   * ContentType ::= OBJECT IDENTIFIER
-+   */
-+  res =
-+    asn1_read_value (content_info, "contentType", content_oid,
-+		     &content_oid_size);
-+  if (res != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		    "Error reading PKCS#7 content type: %s",
-+		    asn1_strerror (res));
-+      goto cleanup;
-+    }
-+
-+  /* OID for SignedData defined in 5.1 */
-+  if (grub_strncmp (signedData_oid, content_oid, content_oid_size) != 0)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_SIGNATURE,
-+		    "Unexpected content type in PKCS#7 message: OID %s",
-+		    content_oid);
-+      goto cleanup;
-+    }
-+
-+  content =
-+    grub_asn1_allocate_and_read (content_info, "content",
-+				 "PKCS#7 message content", &content_size);
-+  if (!content)
-+    {
-+      err = grub_errno;
-+      goto cleanup;
-+    }
-+
-+  err = process_content (content, content_size, msg);
-+  grub_free (content);
-+
-+cleanup:
-+  asn1_delete_structure (&content_info);
-+  return err;
-+}
-+
-+/*
-+ * Release all the storage associated with the PKCS#7 message.
-+ * If the caller dynamically allocated the message, it must free it.
-+ */
-+void
-+pkcs7_signedData_release (struct pkcs7_signedData *msg)
-+{
-+  gcry_mpi_release (msg->sig_mpi);
-+}
-diff --git a/grub-core/commands/appendedsig/x509.c b/grub-core/commands/appendedsig/x509.c
-new file mode 100644
-index 000000000000..2b38b3670a2b
---- /dev/null
-+++ b/grub-core/commands/appendedsig/x509.c
-@@ -0,0 +1,958 @@
-+/*
-+ *  GRUB  --  GRand Unified Bootloader
-+ *  Copyright (C) 2020  IBM Corporation.
-+ *
-+ *  GRUB is free software: you can redistribute it and/or modify
-+ *  it under the terms of the GNU General Public License as published by
-+ *  the Free Software Foundation, either version 3 of the License, or
-+ *  (at your option) any later version.
-+ *
-+ *  GRUB is distributed in the hope that it will be useful,
-+ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ *  GNU General Public License for more details.
-+ *
-+ *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <grub/libtasn1.h>
-+#include <grub/types.h>
-+#include <grub/err.h>
 +#include <grub/mm.h>
++#include <grub/err.h>
++#include <grub/dl.h>
++#include <grub/file.h>
++#include <grub/command.h>
 +#include <grub/crypto.h>
++#include <grub/pkcs1_v15.h>
++#include <grub/i18n.h>
 +#include <grub/gcrypt/gcrypt.h>
++#include <grub/kernel.h>
++#include <grub/extcmd.h>
++#include <grub/verify.h>
++#include <grub/libtasn1.h>
++#include <grub/env.h>
 +
 +#include "appendedsig.h"
 +
-+static char asn1_error[ASN1_MAX_ERROR_DESCRIPTION_SIZE];
++GRUB_MOD_LICENSE ("GPLv3+");
++
++const char magic[] = "~Module signature appended~\n";
 +
 +/*
-+ * RFC 3279 2.3.1  RSA Keys
++ * This structure is extracted from scripts/sign-file.c in the linux kernel
++ * source. It was licensed as LGPLv2.1+, which is GPLv3+ compatible.
 + */
-+const char *rsaEncryption_oid = "1.2.840.113549.1.1.1";
-+
-+/*
-+ * RFC 5280 Appendix A
-+ */
-+const char *commonName_oid = "2.5.4.3";
-+
-+/*
-+ * RFC 5280 4.2.1.3 Key Usage
-+ */
-+const char *keyUsage_oid = "2.5.29.15";
-+
-+/*
-+ * RFC 5280 4.2.1.9 Basic Constraints
-+ */
-+const char *basicConstraints_oid = "2.5.29.19";
-+
-+/*
-+ * RFC 3279 2.3.1
-+ *
-+ *  The RSA public key MUST be encoded using the ASN.1 type RSAPublicKey:
-+ *
-+ *     RSAPublicKey ::= SEQUENCE {
-+ *        modulus            INTEGER,    -- n
-+ *        publicExponent     INTEGER  }  -- e
-+ *
-+ *  where modulus is the modulus n, and publicExponent is the public
-+ *  exponent e.
-+ */
-+static grub_err_t
-+grub_parse_rsa_pubkey (grub_uint8_t * der, int dersize,
-+		       struct x509_certificate *certificate)
++struct module_signature
 +{
-+  int result;
-+  asn1_node spk = ASN1_TYPE_EMPTY;
-+  grub_uint8_t *m_data, *e_data;
-+  int m_size, e_size;
-+  grub_err_t err = GRUB_ERR_NONE;
-+  gcry_error_t gcry_err;
++  grub_uint8_t algo;		/* Public-key crypto algorithm [0] */
++  grub_uint8_t hash;		/* Digest algorithm [0] */
++  grub_uint8_t id_type;		/* Key identifier type [PKEY_ID_PKCS7] */
++  grub_uint8_t signer_len;	/* Length of signer's name [0] */
++  grub_uint8_t key_id_len;	/* Length of key identifier [0] */
++  grub_uint8_t __pad[3];
++  grub_uint32_t sig_len;	/* Length of signature data */
++} GRUB_PACKED;
 +
-+  result =
-+    asn1_create_element (_gnutls_gnutls_asn, "GNUTLS.RSAPublicKey", &spk);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			 "Cannot create storage for public key ASN.1 data");
-+    }
 +
-+  result = asn1_der_decoding2 (&spk, der, &dersize,
-+			       ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Cannot decode certificate public key DER: %s",
-+		    asn1_error);
-+      goto cleanup;
-+    }
++/* This represents an entire, parsed, appended signature */
++struct grub_appended_signature
++{
++  grub_size_t signature_len;		/* Length of PKCS#7 data +
++                                         * metadata + magic */
 +
-+  m_data =
-+    grub_asn1_allocate_and_read (spk, "modulus", "RSA modulus", &m_size);
-+  if (!m_data)
-+    {
-+      err = grub_errno;
-+      goto cleanup;
-+    }
++  struct module_signature sig_metadata;	/* Module signature metadata */
++  struct pkcs7_signedData pkcs7;	/* Parsed PKCS#7 data */
++};
 +
-+  e_data =
-+    grub_asn1_allocate_and_read (spk, "publicExponent", "RSA public exponent",
-+				 &e_size);
-+  if (!e_data)
-+    {
-+      err = grub_errno;
-+      goto cleanup_m_data;
-+    }
++/* Trusted certificates for verifying appended signatures */
++struct x509_certificate *grub_trusted_key;
 +
-+  /*
-+   * convert m, e to mpi
-+   *
-+   * nscanned is not set for FMT_USG, it's only set for FMT_PGP, 
-+   * so we can't verify it
-+   */
-+  gcry_err =
-+    gcry_mpi_scan (&certificate->mpis[0], GCRYMPI_FMT_USG, m_data, m_size,
-+		   NULL);
-+  if (gcry_err != GPG_ERR_NO_ERROR)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Error loading RSA modulus into MPI structure: %d",
-+		    gcry_err);
-+      goto cleanup_e_data;
-+    }
++/*
++ * Force gcry_rsa to be a module dependency.
++ *
++ * If we use grub_crypto_pk_rsa, then then the gcry_rsa module won't be built
++ * in if you add 'appendedsig' to grub-install --modules. You would need to
++ * add 'gcry_rsa' too. That's confusing and seems suboptimal, especially when
++ * we only support RSA.
++ *
++ * Dynamic loading also causes some concerns. We can't load gcry_rsa from the
++ * the filesystem after we install the verifier - we won't be able to verify
++ * it without having it already present. We also shouldn't load it before we
++ * install the verifier, because that would mean it wouldn't be verified - an
++ * attacker could insert any code they wanted into the module.
++ *
++ * So instead, reference the internal symbol from gcry_rsa. That creates a
++ * direct dependency on gcry_rsa, so it will be built in when this module
++ * is built in. Being built in (assuming the core image is itself signed!)
++ * also resolves our concerns about loading from the filesystem.
++ */
++extern gcry_pk_spec_t _gcry_pubkey_spec_rsa;
 +
-+  gcry_err =
-+    gcry_mpi_scan (&certificate->mpis[1], GCRYMPI_FMT_USG, e_data, e_size,
-+		   NULL);
-+  if (gcry_err != GPG_ERR_NO_ERROR)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Error loading RSA exponent into MPI structure: %d",
-+		    gcry_err);
-+      goto cleanup_m_mpi;
-+    }
++static int check_sigs = 0;
 +
-+  grub_free (e_data);
-+  grub_free (m_data);
-+  asn1_delete_structure (&spk);
-+  return GRUB_ERR_NONE;
-+
-+cleanup_m_mpi:
-+  gcry_mpi_release (certificate->mpis[0]);
-+cleanup_e_data:
-+  grub_free (e_data);
-+cleanup_m_data:
-+  grub_free (m_data);
-+cleanup:
-+  asn1_delete_structure (&spk);
-+  return err;
++static char *
++grub_env_write_sec (struct grub_env_var *var __attribute__((unused)),
++		    const char *val)
++{
++  check_sigs = (*val == '1') || (*val == 'e');
++  return grub_strdup (check_sigs ? "enforce" : "no");
 +}
 +
-+
-+/*
-+ * RFC 5280:
-+ *   SubjectPublicKeyInfo  ::=  SEQUENCE  {
-+ *       algorithm            AlgorithmIdentifier,
-+ *       subjectPublicKey     BIT STRING  }
-+ *
-+ * AlgorithmIdentifiers come from RFC 3279, we are not strictly compilant as we
-+ * only support RSA Encryption.
-+ */
-+
 +static grub_err_t
-+grub_x509_read_subject_public_key (asn1_node asn,
-+				   struct x509_certificate *results)
++read_cert_from_file (grub_file_t f, struct x509_certificate *certificate)
 +{
-+  int result;
 +  grub_err_t err;
-+  const char *algo_name =
-+    "tbsCertificate.subjectPublicKeyInfo.algorithm.algorithm";
-+  const char *params_name =
-+    "tbsCertificate.subjectPublicKeyInfo.algorithm.parameters";
-+  const char *pk_name =
-+    "tbsCertificate.subjectPublicKeyInfo.subjectPublicKey";
-+  char algo_oid[MAX_OID_LEN];
-+  int algo_size = sizeof (algo_oid);
-+  char params_value[2];
-+  int params_size = sizeof (params_value);
-+  grub_uint8_t *key_data = NULL;
-+  int key_size = 0;
-+  unsigned int key_type;
++  grub_uint8_t *buf = NULL;
++  grub_ssize_t read_size;
++  grub_off_t total_read_size = 0;
++  grub_off_t file_size = grub_file_size (f);
 +
-+  /* algorithm: see notes for rsaEncryption_oid */
-+  result = asn1_read_value (asn, algo_name, algo_oid, &algo_size);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			 "Error reading x509 public key algorithm: %s",
-+			 asn1_strerror (result));
-+    }
 +
-+  if (grub_strncmp (algo_oid, rsaEncryption_oid, sizeof (rsaEncryption_oid))
-+      != 0)
-+    {
-+      return grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+			 "Unsupported x509 public key algorithm: %s",
-+			 algo_oid);
-+    }
++  if (file_size == GRUB_FILE_SIZE_UNKNOWN)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++		       N_("Cannot parse a certificate file of unknown size"));
 +
-+  /* 
-+   * RFC 3279 2.3.1
-+   * The rsaEncryption OID is intended to be used in the algorithm field
-+   * of a value of type AlgorithmIdentifier.  The parameters field MUST
-+   * have ASN.1 type NULL for this algorithm identifier.
-+   */
-+  result = asn1_read_value (asn, params_name, params_value, &params_size);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			 "Error reading x509 public key parameters: %s",
-+			 asn1_strerror (result));
-+    }
-+
-+  if (params_value[0] != ASN1_TAG_NULL)
-+    {
-+      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			 "Invalid x509 public key parameters: expected NULL");
-+    }
-+
-+  /*
-+   * RFC 3279 2.3.1:  The DER encoded RSAPublicKey is the value of the BIT
-+   * STRING subjectPublicKey.
-+   */
-+  result = asn1_read_value_type (asn, pk_name, NULL, &key_size, &key_type);
-+  if (result != ASN1_MEM_ERROR)
-+    {
-+      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			 "Error reading size of x509 public key: %s",
-+			 asn1_strerror (result));
-+    }
-+  if (key_type != ASN1_ETYPE_BIT_STRING)
-+    {
-+      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			 "Unexpected ASN.1 type when reading x509 public key: %x",
-+			 key_type);
-+    }
-+
-+  /* length is in bits */
-+  key_size = (key_size + 7) / 8;
-+
-+  key_data = grub_malloc (key_size);
-+  if (!key_data)
-+    {
-+      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			 "Out of memory for x509 public key");
-+    }
-+
-+  result = asn1_read_value (asn, pk_name, key_data, &key_size);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      grub_free (key_data);
-+      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			 "Error reading public key data");
-+    }
-+  key_size = (key_size + 7) / 8;
-+
-+  err = grub_parse_rsa_pubkey (key_data, key_size, results);
-+  grub_free (key_data);
-+
-+  return err;
-+}
-+
-+/* Decode a string as defined in Appendix A */
-+static grub_err_t
-+decode_string (char *der, int der_size, char **string,
-+	       grub_size_t * string_size)
-+{
-+  asn1_node strasn;
-+  int result;
-+  char *choice;
-+  int choice_size = 0;
-+  int tmp_size = 0;
-+  grub_err_t err = GRUB_ERR_NONE;
-+
-+  result =
-+    asn1_create_element (_gnutls_pkix_asn, "PKIX1.DirectoryString", &strasn);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			 "Could not create ASN.1 structure for certificate: %s",
-+			 asn1_strerror (result));
-+    }
-+
-+  result = asn1_der_decoding2 (&strasn, der, &der_size,
-+			       ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Could not parse DER for DirectoryString: %s",
-+		    asn1_error);
-+      goto cleanup;
-+    }
-+
-+  choice =
-+    grub_asn1_allocate_and_read (strasn, "", "DirectoryString choice",
-+				 &choice_size);
-+  if (!choice)
-+    {
-+      err = grub_errno;
-+      goto cleanup;
-+    }
-+
-+  if (grub_strncmp ("utf8String", choice, choice_size))
-+    {
-+      err =
-+	grub_error (GRUB_ERR_NOT_IMPLEMENTED_YET,
-+		    "Only UTF-8 DirectoryStrings are supported, got %s",
-+		    choice);
-+      goto cleanup_choice;
-+    }
-+
-+  result = asn1_read_value (strasn, "utf8String", NULL, &tmp_size);
-+  if (result != ASN1_MEM_ERROR)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Error reading size of UTF-8 string: %s",
-+		    asn1_strerror (result));
-+      goto cleanup_choice;
-+    }
-+
-+  /* read size does not include trailing null */
-+  tmp_size++;
-+
-+  *string = grub_malloc (tmp_size);
-+  if (!*string)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+		    "Cannot allocate memory for DirectoryString contents");
-+      goto cleanup_choice;
-+    }
-+
-+  result = asn1_read_value (strasn, "utf8String", *string, &tmp_size);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Error reading out UTF-8 string in DirectoryString: %s",
-+		    asn1_strerror (result));
-+      grub_free (*string);
-+      goto cleanup_choice;
-+    }
-+  *string_size = tmp_size + 1;
-+  (*string)[tmp_size] = '\0';
-+
-+cleanup_choice:
-+  grub_free (choice);
-+cleanup:
-+  asn1_delete_structure (&strasn);
-+  return err;
-+}
-+
-+/*
-+ * TBSCertificate  ::=  SEQUENCE  {
-+ *       version         [0]  EXPLICIT Version DEFAULT v1,
-+ * ...
-+ * 
-+ * Version  ::=  INTEGER  {  v1(0), v2(1), v3(2)  }
-+ */
-+static grub_err_t
-+check_version (asn1_node certificate)
-+{
-+  int rc;
-+  const char *name = "tbsCertificate.version";
-+  grub_uint8_t version;
-+  int len = 1;
-+
-+  rc = asn1_read_value (certificate, name, &version, &len);
-+
-+  /* require version 3 */
-+  if (rc != ASN1_SUCCESS || len != 1)
-+    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		       "Error reading certificate version");
-+
-+  if (version != 0x02)
-+    return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		       "Invalid x509 certificate version, expected v3 (0x02), got 0x%02x",
-+		       version);
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+/*
-+ * This is an X.501 Name, which is complex.
-+ *
-+ * For simplicity, we extract only the CN.
-+ */
-+static grub_err_t
-+read_name (asn1_node asn, const char *name_path, char **name,
-+	   grub_size_t * name_size)
-+{
-+  int seq_components, set_components;
-+  int result;
-+  int i, j;
-+  char *top_path, *set_path, *type_path, *val_path;
-+  char type[MAX_OID_LEN];
-+  int type_len = sizeof (type);
-+  int string_size = 0;
-+  char *string_der;
-+  grub_err_t err;
-+
-+  *name = NULL;
-+
-+  top_path = grub_xasprintf ("%s.rdnSequence", name_path);
-+  if (!top_path)
++  buf = grub_zalloc (file_size);
++  if (!buf)
 +    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+		       "Could not allocate memory for %s name parsing path",
-+		       name_path);
++		       N_("Could not allocate buffer for certificate file contents"));
 +
-+  result = asn1_number_of_elements (asn, top_path, &seq_components);
-+  if (result != ASN1_SUCCESS)
++  while (total_read_size < file_size)
 +    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Error counting name components: %s",
-+		    asn1_strerror (result));
-+      goto cleanup;
++      read_size =
++	grub_file_read (f, &buf[total_read_size],
++			file_size - total_read_size);
++      if (read_size < 0)
++	{
++	  err = grub_error (GRUB_ERR_READ_ERROR,
++			    N_("Error reading certificate file"));
++	  goto cleanup_buf;
++	}
++      total_read_size += read_size;
 +    }
 +
-+  for (i = 1; i <= seq_components; i++)
++  err = certificate_import (buf, total_read_size, certificate);
++  if (err != GRUB_ERR_NONE)
++    goto cleanup_buf;
++
++  return GRUB_ERR_NONE;
++
++cleanup_buf:
++  grub_free (buf);
++  return err;
++}
++
++static grub_err_t
++extract_appended_signature (grub_uint8_t * buf, grub_size_t bufsize,
++			    struct grub_appended_signature *sig)
++{
++  grub_err_t err;
++  grub_size_t pkcs7_size;
++  grub_size_t remaining_len;
++  grub_uint8_t *appsigdata = buf + bufsize - grub_strlen (magic);
++
++  if (bufsize < grub_strlen (magic))
++    return grub_error (GRUB_ERR_BAD_SIGNATURE,
++		       N_("File too short for signature magic"));
++
++  if (grub_memcmp (appsigdata, (grub_uint8_t *) magic, grub_strlen (magic)))
++    return grub_error (GRUB_ERR_BAD_SIGNATURE,
++		       N_("Missing or invalid signature magic"));
++
++  remaining_len = bufsize - grub_strlen (magic);
++
++  if (remaining_len < sizeof (struct module_signature))
++    return grub_error (GRUB_ERR_BAD_SIGNATURE,
++		       N_("File too short for signature metadata"));
++
++  appsigdata -= sizeof (struct module_signature);
++
++  /* extract the metadata */
++  grub_memcpy (&(sig->sig_metadata), appsigdata,
++	       sizeof (struct module_signature));
++
++  remaining_len -= sizeof (struct module_signature);
++
++  if (sig->sig_metadata.id_type != 2)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("Wrong signature type"));
++
++#ifdef GRUB_TARGET_WORDS_BIGENDIAN
++  pkcs7_size = sig->sig_metadata.sig_len;
++#else
++  pkcs7_size = __builtin_bswap32 (sig->sig_metadata.sig_len);
++#endif
++
++  if (pkcs7_size > remaining_len)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE,
++		       N_("File too short for PKCS#7 message"));
++
++  grub_dprintf ("appendedsig", "sig len %" PRIuGRUB_SIZE "\n", pkcs7_size);
++
++  sig->signature_len =
++    grub_strlen (magic) + sizeof (struct module_signature) + pkcs7_size;
++
++  /* rewind pointer and parse pkcs7 data */
++  appsigdata -= pkcs7_size;
++
++  err = parse_pkcs7_signedData (appsigdata, pkcs7_size, &sig->pkcs7);
++  if (err != GRUB_ERR_NONE)
++    return err;
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_verify_appended_signature (grub_uint8_t * buf, grub_size_t bufsize)
++{
++  grub_err_t err = GRUB_ERR_NONE;
++  grub_size_t datasize;
++  void *context;
++  unsigned char *hash;
++  gcry_mpi_t hashmpi;
++  gcry_err_code_t rc;
++  struct x509_certificate *pk;
++  struct grub_appended_signature sig;
++
++  if (!grub_trusted_key)
++    return grub_error (GRUB_ERR_BAD_SIGNATURE,
++		       N_("No trusted keys to verify against"));
++
++  err = extract_appended_signature (buf, bufsize, &sig);
++  if (err != GRUB_ERR_NONE)
++    return err;
++
++  datasize = bufsize - sig.signature_len;
++
++  context = grub_zalloc (sig.pkcs7.hash->contextsize);
++  if (!context)
++    return grub_errno;
++
++  sig.pkcs7.hash->init (context);
++  sig.pkcs7.hash->write (context, buf, datasize);
++  sig.pkcs7.hash->final (context);
++  hash = sig.pkcs7.hash->read (context);
++  grub_dprintf ("appendedsig",
++		"data size %" PRIxGRUB_SIZE ", hash %02x%02x%02x%02x...\n",
++		datasize, hash[0], hash[1], hash[2], hash[3]);
++
++  err = GRUB_ERR_BAD_SIGNATURE;
++  for (pk = grub_trusted_key; pk; pk = pk->next)
 +    {
-+      set_path = grub_xasprintf ("%s.?%d", top_path, i);
-+      if (!set_path)
++      rc = grub_crypto_rsa_pad (&hashmpi, hash, sig.pkcs7.hash, pk->mpis[0]);
++      if (rc)
 +	{
-+	  err =
-+	    grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			"Could not allocate memory for %s name set parsing path",
-+			name_path);
-+	  goto cleanup_set;
++	  err = grub_error (GRUB_ERR_BAD_SIGNATURE,
++			    N_("Error padding hash for RSA verification: %d"),
++			    rc);
++	  goto cleanup;
 +	}
-+      /* this brings us, hopefully, to a set */
-+      result = asn1_number_of_elements (asn, set_path, &set_components);
-+      if (result != ASN1_SUCCESS)
++
++      rc = _gcry_pubkey_spec_rsa.verify (0, hashmpi, &sig.pkcs7.sig_mpi,
++					 pk->mpis, NULL, NULL);
++      gcry_mpi_release (hashmpi);
++
++      if (rc == 0)
 +	{
-+	  err =
-+	    grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			"Error counting name sub-components components (element %d): %s",
-+			i, asn1_strerror (result));
-+	  goto cleanup_set;
-+	}
-+      for (j = 1; j <= set_components; j++)
-+	{
-+	  type_path = grub_xasprintf ("%s.?%d.?%d.type", top_path, i, j);
-+	  if (!type_path)
-+	    {
-+	      err =
-+		grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			    "Could not allocate memory for %s name component type path",
-+			    name_path);
-+	      goto cleanup_set;
-+	    }
-+	  type_len = sizeof (type);
-+	  result = asn1_read_value (asn, type_path, type, &type_len);
-+	  if (result != ASN1_SUCCESS)
-+	    {
-+	      err =
-+		grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			    "Error reading %s name component type: %s",
-+			    name_path, asn1_strerror (result));
-+	      goto cleanup_type;
-+	    }
-+
-+	  if (grub_strncmp (type, commonName_oid, type_len) != 0)
-+	    {
-+	      grub_free (type_path);
-+	      continue;
-+	    }
-+
-+	  val_path = grub_xasprintf ("%s.?%d.?%d.value", top_path, i, j);
-+	  if (!val_path)
-+	    {
-+	      err =
-+		grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			    "Could not allocate memory for %s name component value path",
-+			    name_path);
-+	      goto cleanup_set;
-+	    }
-+
-+	  string_der =
-+	    grub_asn1_allocate_and_read (asn, val_path, name_path,
-+					 &string_size);
-+	  if (!string_der)
-+	    {
-+	      err = grub_errno;
-+	      goto cleanup_val_path;
-+	    }
-+
-+	  err = decode_string (string_der, string_size, name, name_size);
-+	  if (err)
-+	    goto cleanup_string;
-+
-+	  grub_free (string_der);
-+	  grub_free (type_path);
-+	  grub_free (val_path);
++	  grub_dprintf ("appendedsig", "verify with key '%s' succeeded\n",
++			pk->subject);
++	  err = GRUB_ERR_NONE;
 +	  break;
 +	}
-+      grub_free (set_path);
 +
-+      if (*name)
-+	break;
++      grub_dprintf ("appendedsig", "verify with key '%s' failed with %d\n",
++		    pk->subject, rc);
 +    }
 +
-+  return GRUB_ERR_NONE;
-+
-+cleanup_string:
-+  grub_free (string_der);
-+cleanup_val_path:
-+  grub_free (val_path);
-+cleanup_type:
-+  grub_free (type_path);
-+cleanup_set:
-+  grub_free (set_path);
-+cleanup:
-+  grub_free (top_path);
-+  return err;
-+}
-+
-+/*
-+ * details here
-+ */
-+static grub_err_t
-+verify_key_usage (grub_uint8_t * value, int value_size)
-+{
-+  asn1_node usageasn;
-+  int result;
-+  grub_err_t err = GRUB_ERR_NONE;
-+  grub_uint8_t usage = 0xff;
-+  int usage_size = 1;
-+
-+  result =
-+    asn1_create_element (_gnutls_pkix_asn, "PKIX1.KeyUsage", &usageasn);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			 "Could not create ASN.1 structure for key usage");
-+    }
-+
-+  result = asn1_der_decoding2 (&usageasn, value, &value_size,
-+			       ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Error parsing DER for Key Usage: %s", asn1_error);
-+      goto cleanup;
-+    }
-+
-+  result = asn1_read_value (usageasn, "", &usage, &usage_size);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Error reading Key Usage value: %s",
-+		    asn1_strerror (result));
-+      goto cleanup;
-+    }
-+
-+  /* Only the first bit is permitted to be set */
-+  if (usage != 0x80)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE, "Unexpected Key Usage value: %x",
-+		    usage);
-+      goto cleanup;
-+    }
-+
-+cleanup:
-+  asn1_delete_structure (&usageasn);
-+  return err;
-+}
-+
-+/*
-+ * BasicConstraints ::= SEQUENCE {
-+ *       cA                      BOOLEAN DEFAULT FALSE,
-+ *       pathLenConstraint       INTEGER (0..MAX) OPTIONAL }
-+ */
-+static grub_err_t
-+verify_basic_constraints (grub_uint8_t * value, int value_size)
-+{
-+  asn1_node basicasn;
-+  int result;
-+  grub_err_t err = GRUB_ERR_NONE;
-+  char cA[6];			/* FALSE or TRUE */
-+  int cA_size = sizeof (cA);
-+
-+  result =
-+    asn1_create_element (_gnutls_pkix_asn, "PKIX1.BasicConstraints",
-+			 &basicasn);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			 "Could not create ASN.1 structure for Basic Constraints");
-+    }
-+
-+  result = asn1_der_decoding2 (&basicasn, value, &value_size,
-+			       ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Error parsing DER for Basic Constraints: %s",
-+		    asn1_error);
-+      goto cleanup;
-+    }
-+
-+  result = asn1_read_value (basicasn, "cA", cA, &cA_size);
-+  if (result == ASN1_ELEMENT_NOT_FOUND)
-+    {
-+      /* Not present, default is False, so this is OK */
-+      err = GRUB_ERR_NONE;
-+      goto cleanup;
-+    }
-+  else if (result != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Error reading Basic Constraints cA value: %s",
-+		    asn1_strerror (result));
-+      goto cleanup;
-+    }
-+
-+  /* The certificate must not be a CA certificate */
-+  if (grub_strncmp ("FALSE", cA, cA_size) != 0)
-+    {
-+      err = grub_error (GRUB_ERR_BAD_FILE_TYPE, "Unexpected CA value: %s",
-+			cA);
-+      goto cleanup;
-+    }
-+
-+cleanup:
-+  asn1_delete_structure (&basicasn);
-+  return err;
-+}
-+
-+
-+/*
-+ * Extensions  ::=  SEQUENCE SIZE (1..MAX) OF Extension
-+ *
-+ * Extension  ::=  SEQUENCE  {
-+ *      extnID      OBJECT IDENTIFIER,
-+ *      critical    BOOLEAN DEFAULT FALSE,
-+ *      extnValue   OCTET STRING
-+ *                  -- contains the DER encoding of an ASN.1 value
-+ *                  -- corresponding to the extension type identified
-+ *                  -- by extnID
-+ * }
-+ *
-+ * We require that a certificate:
-+ *  - contain the Digital Signature usage only
-+ *  - not be a CA
-+ *  - MUST not contain any other critical extensions (RFC 5280 s 4.2)
-+ */
-+static grub_err_t
-+verify_extensions (asn1_node cert)
-+{
-+  int result;
-+  int ext, num_extensions = 0;
-+  int usage_present = 0, constraints_present = 0;
-+  char *oid_path, *critical_path, *value_path;
-+  char extnID[MAX_OID_LEN];
-+  int extnID_size;
-+  grub_err_t err;
-+  char critical[6];		/* we get either "TRUE" or "FALSE" */
-+  int critical_size;
-+  grub_uint8_t *value;
-+  int value_size;
-+
-+  result =
-+    asn1_number_of_elements (cert, "tbsCertificate.extensions",
-+			     &num_extensions);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			 "Error counting number of extensions: %s",
-+			 asn1_strerror (result));
-+    }
-+
-+  if (num_extensions < 2)
-+    {
-+      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			 "Insufficient number of extensions for certificate, need at least 2, got %d",
-+			 num_extensions);
-+    }
-+
-+  for (ext = 1; ext <= num_extensions; ext++)
-+    {
-+      oid_path = grub_xasprintf ("tbsCertificate.extensions.?%d.extnID", ext);
-+
-+      extnID_size = sizeof (extnID);
-+      result = asn1_read_value (cert, oid_path, extnID, &extnID_size);
-+      if (result != GRUB_ERR_NONE)
-+	{
-+	  err =
-+	    grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			"Error reading extension OID: %s",
-+			asn1_strerror (result));
-+	  goto cleanup_oid_path;
-+	}
-+
-+      critical_path =
-+	grub_xasprintf ("tbsCertificate.extensions.?%d.critical", ext);
-+      critical_size = sizeof (critical);
-+      result =
-+	asn1_read_value (cert, critical_path, critical, &critical_size);
-+      if (result == ASN1_ELEMENT_NOT_FOUND)
-+	{
-+	  critical[0] = '\0';
-+	}
-+      else if (result != ASN1_SUCCESS)
-+	{
-+	  err =
-+	    grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			"Error reading extension criticality: %s",
-+			asn1_strerror (result));
-+	  goto cleanup_critical_path;
-+	}
-+
-+      value_path =
-+	grub_xasprintf ("tbsCertificate.extensions.?%d.extnValue", ext);
-+      value =
-+	grub_asn1_allocate_and_read (cert, value_path,
-+				     "certificate extension value",
-+				     &value_size);
-+      if (!value)
-+	{
-+	  err = grub_errno;
-+	  goto cleanup_value_path;
-+	}
-+
-+      /*
-+       * Now we must see if we recognise the OID.
-+       * If we have an unrecognised critical extension we MUST bail.
-+       */
-+      if (grub_strncmp (keyUsage_oid, extnID, extnID_size) == 0)
-+	{
-+	  err = verify_key_usage (value, value_size);
-+	  if (err != GRUB_ERR_NONE)
-+	    {
-+	      goto cleanup_value;
-+	    }
-+	  usage_present++;
-+	}
-+      else if (grub_strncmp (basicConstraints_oid, extnID, extnID_size) == 0)
-+	{
-+	  err = verify_basic_constraints (value, value_size);
-+	  if (err != GRUB_ERR_NONE)
-+	    {
-+	      goto cleanup_value;
-+	    }
-+	  constraints_present++;
-+	}
-+      else if (grub_strncmp ("TRUE", critical, critical_size) == 0)
-+	{
-+	  /*
-+	   * per the RFC, we must not process a certificate with
-+	   * a critical extension we do not understand.
-+	   */
-+	  err =
-+	    grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			"Unhandled critical x509 extension with OID %s",
-+			extnID);
-+	  goto cleanup_value;
-+	}
-+
-+      grub_free (value);
-+      grub_free (value_path);
-+      grub_free (critical_path);
-+      grub_free (oid_path);
-+    }
-+
-+  if (usage_present != 1)
-+    {
-+      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			 "Unexpected number of Key Usage extensions - expected 1, got %d",
-+			 usage_present);
-+    }
-+  if (constraints_present != 1)
-+    {
-+      return grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+			 "Unexpected number of basic constraints extensions - expected 1, got %d",
-+			 constraints_present);
-+    }
-+  return GRUB_ERR_NONE;
-+
-+cleanup_value:
-+  grub_free (value);
-+cleanup_value_path:
-+  grub_free (value_path);
-+cleanup_critical_path:
-+  grub_free (critical_path);
-+cleanup_oid_path:
-+  grub_free (oid_path);
-+  return err;
-+}
-+
-+/*
-+ * Parse a certificate whose DER-encoded form is in @data, of size @data_size.
-+ * Return the results in @results, which must point to an allocated x509 certificate.
-+ */
-+grub_err_t
-+certificate_import (void *data, grub_size_t data_size,
-+		    struct x509_certificate *results)
-+{
-+  int result = 0;
-+  asn1_node cert;
-+  grub_err_t err;
-+  int size;
-+  int tmp_size;
-+
-+  if (data_size > GRUB_INT_MAX)
-+    return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+		       "Cannot parse a certificate where data size > INT_MAX");
-+  size = (int) data_size;
-+
-+  result = asn1_create_element (_gnutls_pkix_asn, "PKIX1.Certificate", &cert);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      return grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+			 "Could not create ASN.1 structure for certificate: %s",
-+			 asn1_strerror (result));
-+    }
-+
-+  result = asn1_der_decoding2 (&cert, data, &size,
-+			       ASN1_DECODE_FLAG_STRICT_DER, asn1_error);
-+  if (result != ASN1_SUCCESS)
-+    {
-+      err =
-+	grub_error (GRUB_ERR_BAD_FILE_TYPE,
-+		    "Could not parse DER for certificate: %s", asn1_error);
-+      goto cleanup;
-+    }
-+
-+  /* 
-+   * TBSCertificate  ::=  SEQUENCE {
-+   *     version         [0]  EXPLICIT Version DEFAULT v1
-+   */
-+  err = check_version (cert);
++  /* If we didn't verify, provide a neat message */
 +  if (err != GRUB_ERR_NONE)
-+    {
-+      goto cleanup;
-+    }
++      err = grub_error (GRUB_ERR_BAD_SIGNATURE,
++			N_("Failed to verify signature against a trusted key"));
 +
-+  /*
-+   * serialNumber         CertificateSerialNumber,
-+   *
-+   * CertificateSerialNumber  ::=  INTEGER
-+   */
-+  results->serial =
-+    grub_asn1_allocate_and_read (cert, "tbsCertificate.serialNumber",
-+				 "certificate serial number", &tmp_size);
-+  if (!results->serial)
++cleanup:
++  grub_free (context);
++  pkcs7_signedData_release (&sig.pkcs7);
++
++  return err;
++}
++
++static grub_err_t
++grub_cmd_verify_signature (grub_command_t cmd __attribute__((unused)),
++			   int argc, char **args)
++{
++  grub_file_t f;
++  grub_err_t err = GRUB_ERR_NONE;
++  grub_uint8_t *data;
++  grub_ssize_t read_size;
++  grub_off_t file_size, total_read_size = 0;
++
++  if (argc < 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
++
++  grub_dprintf ("appendedsig", "verifying %s\n", args[0]);
++
++  f = grub_file_open (args[0], GRUB_FILE_TYPE_VERIFY_SIGNATURE);
++  if (!f)
 +    {
 +      err = grub_errno;
 +      goto cleanup;
 +    }
-+  /*
-+   * It's safe to cast the signed int to an unsigned here, we know
-+   * length is non-negative
-+   */
-+  results->serial_len = tmp_size;
 +
-+  /* 
-+   * signature            AlgorithmIdentifier,
-+   *
-+   * We don't load the signature or issuer at the moment,
-+   * as we don't attempt x509 verification.
-+   */
++  file_size = grub_file_size (f);
++  if (file_size == GRUB_FILE_SIZE_UNKNOWN)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++		       N_("Cannot verify the signature of a file of unknown size"));
 +
-+  /*
-+   * issuer               Name,
-+   *
-+   * The RFC only requires the serial number to be unique within
-+   * issuers, so to avoid ambiguity we _technically_ ought to make
-+   * this available.
-+   */
++  data = grub_malloc (file_size);
++  if (!data)
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++		       N_("Could not allocate data buffer size "
++		       PRIuGRUB_UINT64_T " for verification"), file_size);
 +
-+  /*
-+   * validity             Validity,
-+   *
-+   * Validity ::= SEQUENCE {
-+   *     notBefore      Time,
-+   *     notAfter       Time }
-+   *
-+   * We can't validate this reasonably, we have no true time source on several
-+   * platforms. For now we do not parse them.
-+   */
++  while (total_read_size < file_size)
++    {
++      read_size =
++	grub_file_read (f, &data[total_read_size],
++			file_size - total_read_size);
++      if (read_size < 0)
++	{
++	  err = grub_error (GRUB_ERR_READ_ERROR,
++			    N_("Error reading file to verify"));
++	  goto cleanup_data;
++	}
++      total_read_size += read_size;
++    }
 +
-+  /*
-+   * subject              Name,
-+   * 
-+   * This is an X501 name, we parse out just the CN.
-+   */
-+  err =
-+    read_name (cert, "tbsCertificate.subject", &results->subject,
-+	       &results->subject_len);
-+  if (err != GRUB_ERR_NONE)
-+    goto cleanup_serial;
++  err = grub_verify_appended_signature (data, file_size);
 +
-+  /*
-+   * TBSCertificate  ::=  SEQUENCE  {
-+   *    ...
-+   *    subjectPublicKeyInfo SubjectPublicKeyInfo,
-+   *    ...
-+   */
-+  err = grub_x509_read_subject_public_key (cert, results);
-+  if (err != GRUB_ERR_NONE)
-+    goto cleanup_name;
-+
-+  /*
-+   * TBSCertificate  ::=  SEQUENCE  {
-+   *    ...
-+   *    extensions      [3]  EXPLICIT Extensions OPTIONAL
-+   *                         -- If present, version MUST be v3
-+   * }
-+   */
-+
-+  err = verify_extensions (cert);
-+  if (err != GRUB_ERR_NONE)
-+    goto cleanup_name;
-+
-+
-+  /*
-+   * We do not read or check the signature on the certificate:
-+   * as discussed we do not try to validate the certificate but trust
-+   * it implictly.
-+   */
-+
-+  asn1_delete_structure (&cert);
-+  return GRUB_ERR_NONE;
-+
-+
-+cleanup_name:
-+  grub_free (results->subject);
-+cleanup_serial:
-+  grub_free (results->serial);
++cleanup_data:
++  grub_free (data);
 +cleanup:
-+  asn1_delete_structure (&cert);
++  if (f)
++    grub_file_close (f);
 +  return err;
 +}
 +
-+/*
-+ * Release all the storage associated with the x509 certificate.
-+ * If the caller dynamically allocated the certificate, it must free it.
-+ * The caller is also responsible for maintenance of the linked list.
-+ */
-+void
-+certificate_release (struct x509_certificate *cert)
++static grub_err_t
++grub_cmd_distrust (grub_command_t cmd __attribute__((unused)),
++		   int argc, char **args)
 +{
-+  grub_free (cert->subject);
-+  grub_free (cert->serial);
-+  gcry_mpi_release (cert->mpis[0]);
-+  gcry_mpi_release (cert->mpis[1]);
++  unsigned long cert_num, i;
++  struct x509_certificate *cert, *prev;
++
++  if (argc != 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("One argument expected"));
++
++  grub_errno = GRUB_ERR_NONE;
++  cert_num = grub_strtoul (args[0], NULL, 10);
++  if (grub_errno != GRUB_ERR_NONE)
++    return grub_errno;
++
++  if (cert_num < 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT,
++		       N_("Certificate number too small - numbers start at 1"));
++
++  if (cert_num == 1)
++    {
++      cert = grub_trusted_key;
++      grub_trusted_key = cert->next;
++
++      certificate_release (cert);
++      grub_free (cert);
++      return GRUB_ERR_NONE;
++    }
++  i = 2;
++  prev = grub_trusted_key;
++  cert = grub_trusted_key->next;
++  while (cert)
++    {
++      if (i == cert_num)
++	{
++	  prev->next = cert->next;
++	  certificate_release (cert);
++	  grub_free (cert);
++	  return GRUB_ERR_NONE;
++	}
++      i++;
++      prev = cert;
++      cert = cert->next;
++    }
++
++  return grub_error (GRUB_ERR_BAD_ARGUMENT,
++		     N_("No certificate number %d found - only %d certificates in the store"),
++		     cert_num, i - 1);
 +}
++
++static grub_err_t
++grub_cmd_trust (grub_command_t cmd __attribute__((unused)),
++		int argc, char **args)
++{
++  grub_file_t certf;
++  struct x509_certificate *cert = NULL;
++  grub_err_t err;
++
++  if (argc != 1)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
++
++  certf = grub_file_open (args[0],
++			  GRUB_FILE_TYPE_CERTIFICATE_TRUST
++			  | GRUB_FILE_TYPE_NO_DECOMPRESS);
++  if (!certf)
++    return grub_errno;
++
++
++  cert = grub_zalloc (sizeof (struct x509_certificate));
++  if (!cert)
++    return grub_error (GRUB_ERR_OUT_OF_MEMORY,
++		       N_("Could not allocate memory for certificate"));
++
++  err = read_cert_from_file (certf, cert);
++  grub_file_close (certf);
++  if (err != GRUB_ERR_NONE)
++    {
++      grub_free (cert);
++      return err;
++    }
++  grub_dprintf ("appendedsig", "Loaded certificate with CN: %s\n",
++		cert->subject);
++
++  cert->next = grub_trusted_key;
++  grub_trusted_key = cert;
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_cmd_list (grub_command_t cmd __attribute__((unused)),
++	       int argc __attribute__((unused)),
++	       char **args __attribute__((unused)))
++{
++  struct x509_certificate *cert;
++  int cert_num = 1;
++  grub_size_t i;
++
++  for (cert = grub_trusted_key; cert; cert = cert->next)
++    {
++      grub_printf (N_("Certificate %d:\n"), cert_num);
++
++      grub_printf (N_("\tSerial: "));
++      for (i = 0; i < cert->serial_len - 1; i++)
++	{
++	  grub_printf ("%02x:", cert->serial[i]);
++	}
++      grub_printf ("%02x\n", cert->serial[cert->serial_len - 1]);
++
++      grub_printf ("\tCN: %s\n\n", cert->subject);
++      cert_num++;
++
++    }
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++appendedsig_init (grub_file_t io, enum grub_file_type type,
++		  void **context __attribute__((unused)),
++		  enum grub_verify_flags *flags)
++{
++  const char *dangerous_mod;
++
++  if (!check_sigs)
++    {
++      *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
++      return GRUB_ERR_NONE;
++    }
++
++  switch (type & GRUB_FILE_TYPE_MASK)
++    {
++    case GRUB_FILE_TYPE_GRUB_MODULE:
++      if (grub_is_dangerous_module (io))
++	return grub_error (GRUB_ERR_ACCESS_DENIED,
++			   N_("module cannot be loaded in appended signature mode: %s"),
++			   io->name);
++
++      *flags = GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
++      return GRUB_ERR_NONE;
++
++    case GRUB_FILE_TYPE_ACPI_TABLE:
++    case GRUB_FILE_TYPE_DEVICE_TREE_IMAGE:
++      *flags = GRUB_VERIFY_FLAGS_DEFER_AUTH;
++      return GRUB_ERR_NONE;
++
++    case GRUB_FILE_TYPE_CERTIFICATE_TRUST:
++      /*
++       * This is a certificate to add to trusted keychain.
++       *
++       * This needs to be verified or blocked. Ideally we'd write an x509
++       * verifier, but we lack the hubris required to take this on. Instead,
++       * require that it have an appended signature.
++       */
++
++      /* Fall through */
++
++    case GRUB_FILE_TYPE_LINUX_KERNEL:
++    case GRUB_FILE_TYPE_MULTIBOOT_KERNEL:
++    case GRUB_FILE_TYPE_BSD_KERNEL:
++    case GRUB_FILE_TYPE_XNU_KERNEL:
++    case GRUB_FILE_TYPE_PLAN9_KERNEL:
++
++      dangerous_mod = grub_dangerous_module_loaded ();
++      if (dangerous_mod)
++	return grub_error (GRUB_ERR_ACCESS_DENIED,
++			   N_("cannot proceed due to dangerous module in memory: %s"),
++			   dangerous_mod);
++
++      *flags = GRUB_VERIFY_FLAGS_SINGLE_CHUNK;
++      return GRUB_ERR_NONE;
++
++    default:
++      /*
++       * powerpc only supports the linux loader. If you support more,
++       * (especially chain loaded binaries) make sure they're checked!
++       */
++      *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
++      return GRUB_ERR_NONE;
++    }
++}
++
++static grub_err_t
++appendedsig_write (void *ctxt __attribute__((unused)),
++		   void *buf, grub_size_t size)
++{
++  return grub_verify_appended_signature (buf, size);
++}
++
++struct grub_file_verifier grub_appendedsig_verifier = {
++  .name = "appendedsig",
++  .init = appendedsig_init,
++  .write = appendedsig_write,
++};
++
++static grub_ssize_t
++pseudo_read (struct grub_file *file, char *buf, grub_size_t len)
++{
++  grub_memcpy (buf, (grub_uint8_t *) file->data + file->offset, len);
++  return len;
++}
++
++/* Filesystem descriptor.  */
++static struct grub_fs pseudo_fs = {
++  .name = "pseudo",
++  .fs_read = pseudo_read
++};
++
++static grub_command_t cmd_verify, cmd_list, cmd_distrust, cmd_trust;
++
++GRUB_MOD_INIT (appendedsig)
++{
++  int rc;
++  struct grub_module_header *header;
++  const char *val;
++
++  val = grub_env_get ("check_appended_signatures");
++  grub_dprintf ("appendedsig", "check_appended_signatures='%s'\n", val);
++
++  if (val && (val[0] == '1' || val[0] == 'e'))
++    check_sigs = 1;
++  else
++    check_sigs = 0;
++
++  grub_trusted_key = NULL;
++
++  grub_register_variable_hook ("check_appended_signatures", 0,
++			       grub_env_write_sec);
++  grub_env_export ("check_appended_signatures");
++
++  rc = asn1_init ();
++  if (rc)
++    grub_fatal ("Error initing ASN.1 data structures: %d: %s\n", rc,
++		asn1_strerror (rc));
++
++  FOR_MODULES (header)
++  {
++    struct grub_file pseudo_file;
++    struct x509_certificate *pk = NULL;
++    grub_err_t err;
++
++    /* Not an ELF module, skip.  */
++    if (header->type != OBJ_TYPE_X509_PUBKEY)
++      continue;
++
++    grub_memset (&pseudo_file, 0, sizeof (pseudo_file));
++    pseudo_file.fs = &pseudo_fs;
++    pseudo_file.size = header->size - sizeof (struct grub_module_header);
++    pseudo_file.data = (char *) header + sizeof (struct grub_module_header);
++
++    grub_dprintf ("appendedsig",
++		  "Found an x509 key, size=%" PRIuGRUB_UINT64_T "\n",
++		  pseudo_file.size);
++
++    pk = grub_zalloc (sizeof (struct x509_certificate));
++    if (!pk)
++      {
++	grub_fatal ("Out of memory loading initial certificates");
++      }
++
++    err = read_cert_from_file (&pseudo_file, pk);
++    if (err != GRUB_ERR_NONE)
++      grub_fatal ("Error loading initial key: %s", grub_errmsg);
++
++    grub_dprintf ("appendedsig", "loaded certificate CN='%s'\n", pk->subject);
++
++    pk->next = grub_trusted_key;
++    grub_trusted_key = pk;
++  }
++
++  if (!val || val[0] == '\0')
++    {
++      grub_env_set ("check_appended_signatures",
++		    grub_trusted_key ? "enforce" : "no");
++    }
++
++  cmd_trust =
++    grub_register_command ("trust_certificate", grub_cmd_trust,
++			   N_("X509_CERTIFICATE"),
++			   N_("Add X509_CERTIFICATE to trusted certificates."));
++  cmd_list =
++    grub_register_command ("list_certificates", grub_cmd_list, 0,
++			   N_("Show the list of trusted x509 certificates."));
++  cmd_verify =
++    grub_register_command ("verify_appended", grub_cmd_verify_signature,
++			   N_("FILE"),
++			   N_("Verify FILE against the trusted x509 certificates."));
++  cmd_distrust =
++    grub_register_command ("distrust_certificate", grub_cmd_distrust,
++			   N_("CERT_NUMBER"),
++			   N_("Remove CERT_NUMBER (as listed by list_certificates) from trusted certificates."));
++
++  grub_verifier_register (&grub_appendedsig_verifier);
++  grub_dl_set_persistent (mod);
++}
++
++GRUB_MOD_FINI (appendedsig)
++{
++  /*
++   * grub_dl_set_persistent should prevent this from actually running, but
++   * it does still run under emu.
++   */
++
++  grub_verifier_unregister (&grub_appendedsig_verifier);
++  grub_unregister_command (cmd_verify);
++  grub_unregister_command (cmd_list);
++  grub_unregister_command (cmd_trust);
++  grub_unregister_command (cmd_distrust);
++}
+diff --git a/include/grub/file.h b/include/grub/file.h
+index 31567483ccfc..96827a4f8961 100644
+--- a/include/grub/file.h
++++ b/include/grub/file.h
+@@ -80,6 +80,8 @@ enum grub_file_type
+     GRUB_FILE_TYPE_PUBLIC_KEY,
+     /* File holding public key to add to trused keys.  */
+     GRUB_FILE_TYPE_PUBLIC_KEY_TRUST,
++    /* File holding x509 certificiate to add to trusted keys.  */
++    GRUB_FILE_TYPE_CERTIFICATE_TRUST,
+     /* File of which we intend to print a blocklist to the user.  */
+     GRUB_FILE_TYPE_PRINT_BLOCKLIST,
+     /* File we intend to use for test loading or testing speed.  */
 -- 
 2.25.1
 
