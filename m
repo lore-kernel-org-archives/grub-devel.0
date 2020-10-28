@@ -1,40 +1,40 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kXrQD-00035q-0F
-	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2020 15:47:49 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43990)
+	id 1kXrSD-0004LJ-7n
+	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2020 15:49:53 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44538)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chris@monkeyircd.org>)
- id 1kXrQA-00033s-Uj
- for Grub-devel@gnu.org; Wed, 28 Oct 2020 15:47:46 -0400
-Received: from shcp25.hosting.zen.net.uk ([82.71.204.30]:60382)
+ id 1kXrSC-0004KE-8N
+ for Grub-devel@gnu.org; Wed, 28 Oct 2020 15:49:52 -0400
+Received: from shcp25.hosting.zen.net.uk ([82.71.204.30]:60678)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chris@monkeyircd.org>)
- id 1kXrQ9-0003Z6-5U
- for Grub-devel@gnu.org; Wed, 28 Oct 2020 15:47:46 -0400
+ id 1kXrSA-0003jz-9q
+ for Grub-devel@gnu.org; Wed, 28 Oct 2020 15:49:51 -0400
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=monkeyircd.org; s=default; h=Content-Transfer-Encoding:MIME-Version:
  Content-Type:References:In-Reply-To:Date:Cc:To:Reply-To:From:Subject:
  Message-ID:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
  Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
  List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=YTuGS40TbnFTKoeG6oIi1PRAyfUcU/x3MYWqy+Hdd7w=; b=i4d2ieWb49wMmwSjnFHKpr4c+y
- 4ZJV/tzy2h65TFb76ymKK41KXPgKs1jbjpu4XnjGGmSELA0cbEVtjOcDVyrkHV1yu1zDDE48L2llI
- DXFOfkNsyaMeSm4ybTFi0ufmKKziQw9tEUF5hZAjRMUAtmjznvCKYF84Dlti9+OsRCC0JlX7KzLhT
- kDtO04EA6ma53QjT9pLMIP3KvjIRDkNjgUrJcGsFiwMKMLs7FAWZHYamWQKAAADnhJYco9Uw1b5H/
- N+q7wWT1GJtfFyDDs5ZLYdE5wEj1plN+RyELfD6checYpCJcEyoc0R+0sUjood4dahSBrAslg1bL7
- cutv47YQ==;
-Received: from [82.69.123.44] (port=45066 helo=zoidberg.local.monkeyircd.org)
+ bh=bNAEDmWFkIlVlzVnKLUlCun1sHwvrVR+Q9DwoP2CzMs=; b=uoJ0EfBik2ZNB1HJAklOcZM8bl
+ w0Py1E3qhJPjVwvh2dDqKKttt+Cdv/b1bWD7GbchvDUDgOba0c8vFLAFCwR+4RrJpkUkBEbG+OaZP
+ oYz+4QeYgUi4T7SiCVgY/uEfhVl87ZOj2JulKEpdpBG6qMu1JkMmwA9gKFL9eITIKoTe2049oPJkB
+ mZSP0x3QSDWSQT1z6VDVABsH/pFYtpkl5r36UooD4dNDjptcpCVLCSCdNXQyMotw0hrjYK15lzggA
+ k641aTMm6gjOGMR16QYA2HCkfjpWg9ijyQFbFsTillV3/BktRf5ymtgC5b+h26m1EMesE+EWua1YS
+ KW3tb/CA==;
+Received: from [82.69.123.44] (port=45068 helo=zoidberg.local.monkeyircd.org)
  by shcp25.hosting.zen.net.uk with esmtpsa (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.93)
  (envelope-from <chris@monkeyircd.org>)
- id 1kXrQ7-002i9C-S3; Wed, 28 Oct 2020 19:47:44 +0000
-Message-ID: <213d168501884ef51d2ec5dbbe0075e2bb4982cc.camel@monkeyircd.org>
-Subject: [PATCH 01/05] Enable multiboot2 support on arm64-efi target
+ id 1kXrS8-002iOB-50; Wed, 28 Oct 2020 19:49:48 +0000
+Message-ID: <478b5219935dfb9efe06f004b729b59e4567660e.camel@monkeyircd.org>
+Subject: [PATCH 03/05] Enable multiboot2 support on arm64-efi target
 From: Chris Plant <chris@monkeyircd.org>
 Reply-To: chris@monkeyircd.org
 To: Grub-devel@gnu.org
 Cc: chris@monkeyircd.org
-Date: Wed, 28 Oct 2020 19:47:43 +0000
+Date: Wed, 28 Oct 2020 19:49:47 +0000
 In-Reply-To: <4b23bf36d0a833ff038709ae7c443647976dcd8c.camel@monkeyircd.org>
 References: <4b23bf36d0a833ff038709ae7c443647976dcd8c.camel@monkeyircd.org>
 Content-Type: text/plain; charset="UTF-8"
@@ -73,57 +73,170 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2020 19:47:47 -0000
+X-List-Received-Date: Wed, 28 Oct 2020 19:49:52 -0000
 
-Define MULTIBOOT2_ARCHITECTURE_AARCH64 to support AARCH64 architecture
-+ Define MULTIBOOT2_TAG_TYPE_ELF64_SECTIONS and struct
-multiboot_tag_elf64_sections   as a version of elf_sections which
-correctly aligns the elf section headers   to a 64 bit boundary
+Add ARM64 versions of the mmap functions to generate memory map for
+multiboot2
 
 Signed-off-by: Chris Plant <chris@monkeyircd.org>
----
- include/multiboot2.h | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
 
-diff --git a/include/multiboot2.h b/include/multiboot2.h
-index 5693923c0..e5071f6f6 100644
---- a/include/multiboot2.h
-+++ b/include/multiboot2.h
-@@ -63,6 +63,7 @@
- #define MULTIBOOT_TAG_TYPE_EFI32_IH          19
- #define MULTIBOOT_TAG_TYPE_EFI64_IH          20
- #define MULTIBOOT_TAG_TYPE_LOAD_BASE_ADDR    21
-+#define MULTIBOOT_TAG_TYPE_ELF64_SECTIONS 	 22
- 
- #define MULTIBOOT_HEADER_TAG_END  0
- #define MULTIBOOT_HEADER_TAG_INFORMATION_REQUEST  1
-@@ -77,6 +78,7 @@
- 
- #define MULTIBOOT2_ARCHITECTURE_I386  0
- #define MULTIBOOT2_ARCHITECTURE_MIPS32  4
-+#define MULTIBOOT2_ARCHITECTURE_AARCH64 8
- #define MULTIBOOT_HEADER_TAG_OPTIONAL 1
- 
- #define MULTIBOOT_LOAD_PREFERENCE_NONE 0
-@@ -321,6 +323,18 @@ struct multiboot_tag_elf_sections
-   char sections[0];
- };
- 
-+struct multiboot_tag_elf64_sections
+---
+ grub-core/mmap/arm64/uppermem.c | 72 +++++++++++++++++++++++++++++++++
+ include/grub/arm64/memory.h     | 60 +++++++++++++++++++++++++++
+ 2 files changed, 132 insertions(+)
+ create mode 100644 grub-core/mmap/arm64/uppermem.c
+ create mode 100644 include/grub/arm64/memory.h
+
+diff --git a/grub-core/mmap/arm64/uppermem.c b/grub-
+core/mmap/arm64/uppermem.c
+new file mode 100644
+index 000000000..a980e0719
+--- /dev/null
++++ b/grub-core/mmap/arm64/uppermem.c
+@@ -0,0 +1,72 @@
++/* Compute amount of lower and upper memory till the first hole. */
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2009  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published
+by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>;.
++ */
++
++#include <grub/memory.h>
++#include <grub/mm.h>
++#include <grub/misc.h>
++#include <grub/cpu/memory.h>
++
++/* Helper for grub_mmap_get_lower.  */
++static int
++lower_hook (grub_uint64_t addr, grub_uint64_t size, grub_memory_type_t
+type,
++	    void *data)
 +{
-+  multiboot_uint32_t type;
-+  multiboot_uint32_t size;
-+  multiboot_uint32_t num;
-+  multiboot_uint32_t entsize;
-+  multiboot_uint32_t shndx;
-+	multiboot_uint32_t reserved;
-+  char sections[0];
-+};
++  grub_uint64_t *lower = data;
 +
++  if (type != GRUB_MEMORY_AVAILABLE)
++    return 0;
++  if (addr == 0)
++    *lower = size;
++  return 0;
++}
 +
- struct multiboot_tag_apm
- {
-   multiboot_uint32_t type;
++grub_uint64_t
++grub_mmap_get_lower (void)
++{
++  grub_uint64_t lower = 0;
++
++  grub_mmap_iterate (lower_hook, &lower);
++  if (lower > GRUB_ARCH_LOWMEMMAXSIZE)
++    lower = GRUB_ARCH_LOWMEMMAXSIZE;
++  return lower;
++}
++
++/* Helper for grub_mmap_get_upper.  */
++static int
++upper_hook (grub_uint64_t addr, grub_uint64_t size, grub_memory_type_t
+type,
++	    void *data)
++{
++  grub_uint64_t *upper = data;
++
++  if (type != GRUB_MEMORY_AVAILABLE)
++    return 0;
++  if (addr <= GRUB_ARCH_HIGHMEMPSTART && addr + size
++      > GRUB_ARCH_HIGHMEMPSTART)
++    *upper = addr + size - GRUB_ARCH_HIGHMEMPSTART;
++  return 0;
++}
++
++grub_uint64_t
++grub_mmap_get_upper (void)
++{
++  grub_uint64_t upper = 0;
++
++  grub_mmap_iterate (upper_hook, &upper);
++  return upper;
++}
+diff --git a/include/grub/arm64/memory.h b/include/grub/arm64/memory.h
+new file mode 100644
+index 000000000..7811f3449
+--- /dev/null
++++ b/include/grub/arm64/memory.h
+@@ -0,0 +1,60 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2009 Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published
+by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>;.
++ */
++
++#ifndef GRUB_MEMORY_CPU_HEADER
++#define GRUB_MEMORY_CPU_HEADER	1
++
++#ifndef ASM_FILE
++#include <grub/symbol.h>
++#include <grub/err.h>
++#include <grub/types.h>
++#endif
++
++#define GRUB_ARCH_LOWMEMVSTART 0x80000000
++#define GRUB_ARCH_LOWMEMPSTART 0x00000000
++#define GRUB_ARCH_LOWMEMMAXSIZE 0x10000000
++#define GRUB_ARCH_HIGHMEMPSTART 0x10000000
++
++#ifndef ASM_FILE
++
++typedef grub_addr_t grub_phys_addr_t;
++
++static inline grub_phys_addr_t
++grub_vtop (void *a)
++{
++  return (grub_phys_addr_t) a;
++}
++
++static inline void *
++grub_map_memory (grub_phys_addr_t a, grub_size_t size __attribute__
+((unused)))
++{
++  return (void *) a;
++}
++
++static inline void
++grub_unmap_memory (void *a __attribute__ ((unused)),
++		   grub_size_t size __attribute__ ((unused)))
++{
++}
++
++grub_uint64_t grub_mmap_get_lower (void);
++grub_uint64_t grub_mmap_get_upper (void);
++
++#endif
++
++#endif
 -- 
 2.28.0
 
