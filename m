@@ -1,40 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kXrP7-0001f3-Gq
-	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2020 15:46:41 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43784)
+	id 1kXrQD-00035q-0F
+	for mharc-grub-devel@gnu.org; Wed, 28 Oct 2020 15:47:49 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43990)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chris@monkeyircd.org>)
- id 1kXrP4-0001de-DP
- for Grub-devel@gnu.org; Wed, 28 Oct 2020 15:46:38 -0400
-Received: from shcp25.hosting.zen.net.uk ([82.71.204.30]:59826)
+ id 1kXrQA-00033s-Uj
+ for Grub-devel@gnu.org; Wed, 28 Oct 2020 15:47:46 -0400
+Received: from shcp25.hosting.zen.net.uk ([82.71.204.30]:60382)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <chris@monkeyircd.org>)
- id 1kXrP1-0003EA-9o
- for Grub-devel@gnu.org; Wed, 28 Oct 2020 15:46:37 -0400
+ id 1kXrQ9-0003Z6-5U
+ for Grub-devel@gnu.org; Wed, 28 Oct 2020 15:47:46 -0400
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=monkeyircd.org; s=default; h=Content-Transfer-Encoding:MIME-Version:
- Content-Type:Date:Cc:To:Reply-To:From:Subject:Message-ID:Sender:Content-ID:
- Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
- :Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
- List-Subscribe:List-Post:List-Owner:List-Archive;
- bh=KuE51FeW/rftuknfagEbzg+xlbWXKVz+V5GG3ng30zc=; b=jeO0lnAPwPAZ8pp3yIO9W6A+f8
- 359iL9sAb4itQbe64oR6Sy1MUm2yIZPTaIFeUKIXen9Nt8/bjslLDoS7CpVd6ZSFgzjvP3o1+489d
- GRY1o0XqQm/IUcj3hF3fnmr596eYVrt+TiITHbkBCpYN2y+wChOtXeMmbTzYZ1b2zkIb4OMIfrQ83
- aanQyFbahOq3LrHIsaE92HvTYEyKnC+Km4dyAgK2rwF/1OQiBt9RfAL9z0rf3ss23Whnw5SsQ62DP
- SMlvdWGKniujgBv+UAHeX3PtU6WRqsobqYhgxzat1T0eTd3yw1E9woPaQtQqno95w+iGSp47VX0X6
- ZXMLDQQA==;
-Received: from [82.69.123.44] (port=45062 helo=zoidberg.local.monkeyircd.org)
+ Content-Type:References:In-Reply-To:Date:Cc:To:Reply-To:From:Subject:
+ Message-ID:Sender:Content-ID:Content-Description:Resent-Date:Resent-From:
+ Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+ List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=YTuGS40TbnFTKoeG6oIi1PRAyfUcU/x3MYWqy+Hdd7w=; b=i4d2ieWb49wMmwSjnFHKpr4c+y
+ 4ZJV/tzy2h65TFb76ymKK41KXPgKs1jbjpu4XnjGGmSELA0cbEVtjOcDVyrkHV1yu1zDDE48L2llI
+ DXFOfkNsyaMeSm4ybTFi0ufmKKziQw9tEUF5hZAjRMUAtmjznvCKYF84Dlti9+OsRCC0JlX7KzLhT
+ kDtO04EA6ma53QjT9pLMIP3KvjIRDkNjgUrJcGsFiwMKMLs7FAWZHYamWQKAAADnhJYco9Uw1b5H/
+ N+q7wWT1GJtfFyDDs5ZLYdE5wEj1plN+RyELfD6checYpCJcEyoc0R+0sUjood4dahSBrAslg1bL7
+ cutv47YQ==;
+Received: from [82.69.123.44] (port=45066 helo=zoidberg.local.monkeyircd.org)
  by shcp25.hosting.zen.net.uk with esmtpsa (TLS1.2) tls
  TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384 (Exim 4.93)
  (envelope-from <chris@monkeyircd.org>)
- id 1kXrNn-002huq-Ep; Wed, 28 Oct 2020 19:45:20 +0000
-Message-ID: <4b23bf36d0a833ff038709ae7c443647976dcd8c.camel@monkeyircd.org>
-Subject: [PATCH] Enable multiboot2 support on arm64-efi target
+ id 1kXrQ7-002i9C-S3; Wed, 28 Oct 2020 19:47:44 +0000
+Message-ID: <213d168501884ef51d2ec5dbbe0075e2bb4982cc.camel@monkeyircd.org>
+Subject: [PATCH 01/05] Enable multiboot2 support on arm64-efi target
 From: Chris Plant <chris@monkeyircd.org>
 Reply-To: chris@monkeyircd.org
 To: Grub-devel@gnu.org
 Cc: chris@monkeyircd.org
-Date: Wed, 28 Oct 2020 19:45:18 +0000
+Date: Wed, 28 Oct 2020 19:47:43 +0000
+In-Reply-To: <4b23bf36d0a833ff038709ae7c443647976dcd8c.camel@monkeyircd.org>
+References: <4b23bf36d0a833ff038709ae7c443647976dcd8c.camel@monkeyircd.org>
 Content-Type: text/plain; charset="UTF-8"
 User-Agent: Evolution 3.36.4-2 
 MIME-Version: 1.0
@@ -71,48 +73,58 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 28 Oct 2020 19:46:39 -0000
+X-List-Received-Date: Wed, 28 Oct 2020 19:47:47 -0000
 
-Hello,
-
-As you may have guessed from my musings on the mailing list to date,
-I've been creating a patch to enable the multiboot2 loader on
-ARM64/aarch64.
-
-Why?  I am playing with GNU Mach (not sure why - blame COVID-19) on
-Raspberry PI.  I guess the key driver for why it's interesting to a
-wider audience came from Krystian Hebel - "MB2 is one of the most
-commonly used (if not the most common) boot protocols for hobby OSes.",
-so I propose we should support it on a platform which in it's various
-guises is very easily available to hobby programmers.
-
-As part of this effort, I've also found that definition of "struct
-multiboot_tag_elf_sections" does not match the multiboot2 specification
-documentation and does not align the elf sections to a 8 byte boundary.
- This causes issues on aarch64 as the 64 bit numbers within the elf
-sections are then misaligned throughout.  Although the version of the
-structure document in the multiboot2 documentation would align it
-correctly, the grub and reference implemntations do not match the
-documentation.
-
-Hence, I have created a new struct multiboot_tag_elf64_sections which
-is correctly aligned, and also given the next available tag number.  I
-have prepared an update to the multiboot2 specification to document
-this, which will follow seperately.
-
-This sequence of patches:
-01 - Updates multiboot2 definitions to include the new elf64 tag, adds
-awareness of the ARCHITECTURE_AARCH64 to multiboot2.
-02 - Add relocator code for ARM64, based on MIPS code
-03 - Adds mmap_ functions on ARM64 to support multiboot loader 
-04 - Adds aarch64 target to the ifdefs in multiboot loader code
-05 - Updates Makefile.core.def to compile the multiboot2 loader on the
-arm-efi target.
-
-I apologise for any inadvertant breach of ettique in the way these
-patches are presented - I'm a bit new to this text patch process but
-I've tried my best.
+Define MULTIBOOT2_ARCHITECTURE_AARCH64 to support AARCH64 architecture
++ Define MULTIBOOT2_TAG_TYPE_ELF64_SECTIONS and struct
+multiboot_tag_elf64_sections   as a version of elf_sections which
+correctly aligns the elf section headers   to a 64 bit boundary
 
 Signed-off-by: Chris Plant <chris@monkeyircd.org>
+---
+ include/multiboot2.h | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/include/multiboot2.h b/include/multiboot2.h
+index 5693923c0..e5071f6f6 100644
+--- a/include/multiboot2.h
++++ b/include/multiboot2.h
+@@ -63,6 +63,7 @@
+ #define MULTIBOOT_TAG_TYPE_EFI32_IH          19
+ #define MULTIBOOT_TAG_TYPE_EFI64_IH          20
+ #define MULTIBOOT_TAG_TYPE_LOAD_BASE_ADDR    21
++#define MULTIBOOT_TAG_TYPE_ELF64_SECTIONS 	 22
+ 
+ #define MULTIBOOT_HEADER_TAG_END  0
+ #define MULTIBOOT_HEADER_TAG_INFORMATION_REQUEST  1
+@@ -77,6 +78,7 @@
+ 
+ #define MULTIBOOT2_ARCHITECTURE_I386  0
+ #define MULTIBOOT2_ARCHITECTURE_MIPS32  4
++#define MULTIBOOT2_ARCHITECTURE_AARCH64 8
+ #define MULTIBOOT_HEADER_TAG_OPTIONAL 1
+ 
+ #define MULTIBOOT_LOAD_PREFERENCE_NONE 0
+@@ -321,6 +323,18 @@ struct multiboot_tag_elf_sections
+   char sections[0];
+ };
+ 
++struct multiboot_tag_elf64_sections
++{
++  multiboot_uint32_t type;
++  multiboot_uint32_t size;
++  multiboot_uint32_t num;
++  multiboot_uint32_t entsize;
++  multiboot_uint32_t shndx;
++	multiboot_uint32_t reserved;
++  char sections[0];
++};
++
++
+ struct multiboot_tag_apm
+ {
+   multiboot_uint32_t type;
+-- 
+2.28.0
 
 
