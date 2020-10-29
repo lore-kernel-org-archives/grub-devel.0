@@ -1,72 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kYDzh-0005RA-1X
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2020 15:53:57 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:45224)
+	id 1kYFpp-0000lv-Ar
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2020 17:51:53 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40472)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kYDzf-0005R0-Az
- for grub-devel@gnu.org; Thu, 29 Oct 2020 15:53:55 -0400
-Received: from mail-ot1-x342.google.com ([2607:f8b0:4864:20::342]:35549)
+ id 1kYFpm-0000lY-8h
+ for grub-devel@gnu.org; Thu, 29 Oct 2020 17:51:51 -0400
+Received: from mail-pf1-x442.google.com ([2607:f8b0:4864:20::442]:40669)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kYDzb-0007Le-7o
- for grub-devel@gnu.org; Thu, 29 Oct 2020 15:53:54 -0400
-Received: by mail-ot1-x342.google.com with SMTP id n11so3484267ota.2
- for <grub-devel@gnu.org>; Thu, 29 Oct 2020 12:53:50 -0700 (PDT)
+ id 1kYFpj-00057u-Ej
+ for grub-devel@gnu.org; Thu, 29 Oct 2020 17:51:49 -0400
+Received: by mail-pf1-x442.google.com with SMTP id w21so3498303pfc.7
+ for <grub-devel@gnu.org>; Thu, 29 Oct 2020 14:51:46 -0700 (PDT)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=M4i+Pxro6PhL2B7nshPamVymnf7tSQ4/gOuXaxjp7E4=;
- b=k5oFcOzYv4fn6cla03+nS6XSCgHux8wJT9SjOB/JL1q2AVQqIqSScKdugMN4cMblFC
- 5N6NBHVJPRfeMAry2mi8YqJR89XglF8ohB9+JCWRHtxM5LKQKUkxe2a74Cmcs1jj2MB/
- prkpD6D3LQzKTzEVTdZjB4m0DQcCGhOa9babciYsavdrkYjOoGlqIC8g540kr1hCDeH/
- gU7vhLVx8jm7VS+177HH+7Y3zbh0WU5zJumPAiZ63YnrT+4MmABviyX7G42ZuSQk74fx
- 4UHtctp2xPEbnRT7lVBvNYoInoTnl3Ua7GmJu/ANpQ8bpoPc8pfEWyozg0gsQJYXd6kD
- nRsA==
+ bh=K0rfo5kwTd4zeONCTPOJDjqIG7rHX1x4Fj2Yp5NmSI8=;
+ b=eO053kHF8nXdenD7ig2jAQBfzhjIrOfRDgnPMNAZylvfvAgO8rHSiRftH1ebIHeG04
+ Zij/lfm3Xgle8p1HoMzPhF6HIYjWXvXlxKqonLZw+oumkv7F6dGerEAyEzmP6VPmALoT
+ FlOOg0baFmElnH6kqM2JrdDHzlpe/CdlttLC0X57P6CWovesBVplCZtCifIVbzWOMSAm
+ KuLVT3ZpR052rJSbYT/n+p9YiZAQMZ6MRv6n9uy77+rUO0DDu/hzI6ZX1hmZHaPmlMQA
+ nsSU0UDshEnnRPbaVWBjpc2xldV8+gxeRvVHV1s9CQpnmChgsfxD/VasgGmTBe9K3uuM
+ 9g4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=M4i+Pxro6PhL2B7nshPamVymnf7tSQ4/gOuXaxjp7E4=;
- b=L+gU3kc2yyDmBBnVPbc8J9MuY9EJPwIB/3yUWXPnn0uBj/qPefXKW7fH/vn9fRZI6X
- ixoPwYe+dU1tto8SQ9dICtDBOtyyo9HIiAZh9XbqIIRdbyBJujj6ndHtE8v8DoRG7a7S
- lRX+UdgWbEZqtlZy13XJ05syCLJ7mYkxPEXnYCoNem96+djXCUk29N94EcnqOQvH05Mu
- jkyE6LQ78G8wNeylKNIrBpyjCpkn+a17YxcG4vqbovjLfdaX4Ctx5pZxaKRRYsOMEuUC
- oVFWH5mw+mwbtgyqSo2a2NH7L8EUWaTWda3A2hYsIeoWMG1Udlw5gEJIh3kBKCty7HUH
- PcRA==
-X-Gm-Message-State: AOAM532ZW1GkNP+z9eaSJFoV2K5/g+0GLg5faUU73kfyRE/kMdIqozpw
- hzRJpG6gru4OPygNGMhSHDQoHQ==
-X-Google-Smtp-Source: ABdhPJwqiEbiqt/rMu8EdKw2ThwppAxQP9WWwrrW21b9TPlCIisx2CoyyTVWRLq4Ie69/s/i8SdzYA==
-X-Received: by 2002:a9d:3e4:: with SMTP id f91mr4777001otf.244.1604001229208; 
- Thu, 29 Oct 2020 12:53:49 -0700 (PDT)
+ bh=K0rfo5kwTd4zeONCTPOJDjqIG7rHX1x4Fj2Yp5NmSI8=;
+ b=gquBsUOtoqI3e9McmoiZMbh3+YQfwsKyNAmBiD1BOrN6fpmpVkXyXoqdgm4j9NU6X1
+ Vk0nkSyQW04JipmHcZ3DPqK4uvqMjTNPUhQ+6V5uNqqzE+5iHdZfRgRgtYM1kBSbwEk8
+ V8xVzFwOD9et/gEGeqGzO2m1hkO6YttQ0jK+/1Hj5aY4S34lX0OQQkOZ0GzyD5HqTPUn
+ psXeMMQUSBcrfEaaSM7c/HcCQO03KMdTu+oClAmWfmalg2t+Gt3H+GT82QhZR0AA9W+w
+ YmQZJxL8o3zp4cWzoANXi2rQIMYsK8Uuro7ZkD3qUcy6BwqQiTnxCtp+VJI7EUlgE0QR
+ qMYg==
+X-Gm-Message-State: AOAM532VWJEvo7A6QMVXU1wZRikfUdUlpKL5iDV9hIqblkikgiHEwUIu
+ LDKLvCyEGLWnWoPgrHJvPHsfZg==
+X-Google-Smtp-Source: ABdhPJxUskWiCCiiucgTk1KAGGcwNf5fEQeiil07pLdSfYjuFik4EiKYo0OkBkRAQ9LE06dTGxMZOQ==
+X-Received: by 2002:a63:3041:: with SMTP id w62mr5781462pgw.166.1604008305752; 
+ Thu, 29 Oct 2020 14:51:45 -0700 (PDT)
 Received: from crass-HP-ZBook-15-G2 ([2605:a601:aaec:9b00:a660:23be:a82a:dcf2])
- by smtp.gmail.com with ESMTPSA id y22sm850639ooa.2.2020.10.29.12.53.48
+ by smtp.gmail.com with ESMTPSA id z7sm4233907pfz.5.2020.10.29.14.51.43
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 29 Oct 2020 12:53:49 -0700 (PDT)
-Date: Thu, 29 Oct 2020 14:53:34 -0500
+ Thu, 29 Oct 2020 14:51:45 -0700 (PDT)
+Date: Thu, 29 Oct 2020 16:51:37 -0500
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>, Patrick Steinhardt <ps@pks.im>,
- grub-devel@gnu.org, Denis GNUtoo Carikli <GNUtoo@cyberdimension.org>
-Subject: Re: [PATCH v3 4/9] luks2: grub_cryptodisk_t->total_length is the
- max number of device native sectors
-Message-ID: <20201029145334.2aa22c50@crass-HP-ZBook-15-G2>
-In-Reply-To: <20201027191156.yfizbvbzjmkhjedd@tomti.i.net-space.pl>
-References: <cover.1598179677.git.ps@pks.im> <cover.1599492346.git.ps@pks.im>
- <efbf789e245e8e9759e0253ca55744291acf2ac6.1599492346.git.ps@pks.im>
- <20200908132119.6o4xaaubq6oe2vxh@tomti.i.net-space.pl>
- <94e72828-212b-49ed-8a59-e33a85f7afce@efficientek.com>
- <20200921112304.4wz3gbz5j3lfqhux@tomti.i.net-space.pl>
- <20201003004224.2e057dd4@crass-HP-ZBook-15-G2>
- <20201027191156.yfizbvbzjmkhjedd@tomti.i.net-space.pl>
+Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
+Subject: Re: [PATCH v3 07/10] cryptodisk: Replace some literals with
+ constants in grub_cryptodisk_endecrypt.
+Message-ID: <20201029165137.49831dc7@crass-HP-ZBook-15-G2>
+In-Reply-To: <20201027180336.55dwapi3sdxoe2lg@tomti.i.net-space.pl>
+References: <20201009100122.GH2088@tanuki>
+ <cover.1603148098.git.development@efficientek.com>
+ <3918a9013156f71e01de05971b5441c0d9d09102.1603148099.git.development@efficientek.com>
+ <20201027180336.55dwapi3sdxoe2lg@tomti.i.net-space.pl>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::342;
- envelope-from=development@efficientek.com; helo=mail-ot1-x342.google.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::442;
+ envelope-from=development@efficientek.com; helo=mail-pf1-x442.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -18
@@ -87,201 +83,109 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2020 19:53:55 -0000
+X-List-Received-Date: Thu, 29 Oct 2020 21:51:51 -0000
 
-On Tue, 27 Oct 2020 20:11:56 +0100
+On Tue, 27 Oct 2020 19:03:36 +0100
 Daniel Kiper <dkiper@net-space.pl> wrote:
 
-> On Sat, Oct 03, 2020 at 12:42:55AM -0500, Glenn Washburn wrote:
-> > On Mon, 21 Sep 2020 13:23:04 +0200
-> > Daniel Kiper <daniel.kiper@oracle.com> wrote:
+> On Mon, Oct 19, 2020 at 06:09:55PM -0500, Glenn Washburn wrote:
+> > This should improve readability of code by providing clues as to
+> > what the value represents.
 > >
-> > > On Mon, Sep 21, 2020 at 06:28:28AM +0000, Glenn Washburn wrote:
-> > > > Sep 8, 2020 7:21:31 AM Daniel Kiper <daniel.kiper@oracle.com>:
-> > > > > On Mon, Sep 07, 2020 at 05:27:46PM +0200, Patrick Steinhardt
-> > > > > wrote:
-> > > > >> From: Glenn Washburn <development@efficientek.com>
-> > > > >>
-> > > > >> The total_length field is named confusingly because length
-> > > > >> usually refers to bytes, whereas in this case its really the
-> > > > >> total number of sectors on the device. Also
-> > > > >> counter-intuitively, grub_disk_get_size returns the total
-> > > > >
-> > > > > Could we change total_length name? Or should it stay as is
-> > > > > because this name is used in other implementations too?
-> > > >
-> > > > I sent a patch which renamed total_length to total_sectors. I
-> > > > believe Patrick chose not to include it because I did not fix a
-> > > > bug in the code and this patch series was only patches he
-> > > > thought essential to be included in the next release. I'll
-> > > > include that patch again in a follow up patch series.
-> > >
-> > > Please do. I want to have this fixed before 2.06 release...
-> > >
-> > > > >> number of device native sectors sectors. We need to convert
-> > > > >> the sectors from the size of the underlying device to the
-> > > > >> cryptodisk sector size. And segment.size is in bytes which
-> > > > >> need to be converted to cryptodisk sectors.
-> > > > >>
-> > > > >> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > > > >> Reviewed-by: Patrick Steinhardt <ps@pks.im>
-> > > > >> ---
-> > > > >> grub-core/disk/luks2.c | 7 ++++---
-> > > > >> 1 file changed, 4 insertions(+), 3 deletions(-)
-> > > > >>
-> > > > >> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > > > >> index c4c6ac90c..5f15a4d2c 100644
-> > > > >> --- a/grub-core/disk/luks2.c
-> > > > >> +++ b/grub-core/disk/luks2.c
-> > > > >> @@ -417,7 +417,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
-> > > > >> grub_uint8_t salt[GRUB_CRYPTODISK_MAX_KEYLEN];
-> > > > >> grub_uint8_t *split_key =3D NULL;
-> > > > >> grub_size_t saltlen =3D sizeof (salt);
-> > > > >> -=C2=A0 char cipher[32], *p;;
-> > > > >> +=C2=A0 char cipher[32], *p;
-> > > > >
-> > > > > I am OK with changes like that but they should be mentioned
-> > > > > shortly in the commit message.
-> > > >
-> > > > Noted, I'll put update the commit message.
-> > > >
-> > > > >> const gcry_md_spec_t *hash;
-> > > > >> gcry_err_code_t gcry_ret;
-> > > > >> grub_err_t ret;
-> > > > >> @@ -603,9 +603,10 @@ luks2_recover_key (grub_disk_t disk,
-> > > > >> crypt->log_sector_size =3D sizeof (unsigned int) * 8
-> > > > >> - __builtin_clz ((unsigned int) segment.sector_size) - 1;
-> > > > >> if (grub_strcmp (segment.size, "dynamic") =3D=3D 0)
-> > > > >> - crypt->total_length =3D grub_disk_get_size (disk) -
-> > > > >> crypt->offset;
-> > > > >> + crypt->total_length =3D (grub_disk_get_size (disk) >>
-> > > > >> (crypt->log_sector_size - disk->log_sector_size))
-> > > > >> +=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
-=A0 - crypt->offset;
-> > > > >> else
-> > > > >> - crypt->total_length =3D grub_strtoull (segment.size, NULL,
-> > > > >> 10);
-> > > > >> + crypt->total_length =3D grub_strtoull (segment.size, NULL,
-> > > > >> 10)
-> > > > >> >> crypt->log_sector_size;
-> > > > >
-> > > > > I do not like that you ignore grub_strtoull() errors.
-> > > > > Additionally, what will happen if segment.size is smaller than
-> > > > > LUKS2 sector size? Should not you round segment.size up to the
-> > > > > nearest multiple of LUKS2 sector size first? I think the same
-> > > > > applies to the earlier change too.
-> > > >
-> > > > Again, I was making a minimal set of changes for this fix. Your
-> > > > comments about grub_strtoull, while valid, don't apply to this
-> > > > patch and should be addressed in a new patch.
-> > >
-> > > OK, please fix it then in separate patch.
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/disk/cryptodisk.c | 12 +++++++-----
+> >  include/grub/types.h        |  3 +++
+> >  2 files changed, 10 insertions(+), 5 deletions(-)
 > >
-> > I've now looked in this more and feel that ignoring grub_strtoull()
-> > errors is not a bad idea.  There are two error states where the
-> > return value is either 0 if the first character is not a valid
-> > digit or (1<<64)-1 in the case of overflow (actually could be more
-> > depending on size of long long type). If grub_strtoull() returns 0
-> > as an error, then the segment size string is not compliant with the
-> > specification.  If grub_strtoull() returns an error because of
-> > overflow, then the segment size is greater than 16 exbibytes or
-> > 16777216 tebibytes.  If someone has that size storage capacity,
-> > I'll wager they are not booting grub off that storage.  And even if
-> > I'm wrong, its an even more astronomically improbable that they
-> > would need to read past the 16th exbibyte.  As is, this error case
-> > would still allow decrypting LUKS sectors up to the 16th exbibyte.
+> > diff --git a/grub-core/disk/cryptodisk.c
+> > b/grub-core/disk/cryptodisk.c index 623f0f396..1a91c2d55 100644
+> > --- a/grub-core/disk/cryptodisk.c
+> > +++ b/grub-core/disk/cryptodisk.c
+> > @@ -297,19 +297,21 @@ grub_cryptodisk_endecrypt (struct
+> > grub_cryptodisk *dev, }
+> >  	  break;
+> >  	case GRUB_CRYPTODISK_MODE_IV_BYTECOUNT64:
+> > -	  iv[1] = grub_cpu_to_le32 (sector >> (32 -
+> > log_sector_size));
+> > +	  /* The IV is the 64 bit byte offset of the sector. */
+> > +	  iv[1] = grub_cpu_to_le32 (sector >> (GRUB_TYPE_BIT(iv[0])
+> 
+> Missing space between macro name and "(".
+> 
+> > +					       - log_sector_size));
+> >  	  iv[0] = grub_cpu_to_le32 ((sector << log_sector_size)
+> > -				    & 0xFFFFFFFF);
+> > +				    & GRUB_TYPE_MAX(iv[0]));
+> >  	  break;
+> >  	case GRUB_CRYPTODISK_MODE_IV_BENBI:
+> >  	  {
+> >  	    grub_uint64_t num = (sector << dev->benbi_log) + 1;
+> > -	    iv[sz - 2] = grub_cpu_to_be32 (num >> 32);
+> > -	    iv[sz - 1] = grub_cpu_to_be32 (num & 0xFFFFFFFF);
+> > +	    iv[sz - 2] = grub_cpu_to_be32 (num >>
+> > GRUB_TYPE_BIT(iv[0]));
+> 
+> Ditto.
+> 
+> > +	    iv[sz - 1] = grub_cpu_to_be32 (num &
+> > GRUB_TYPE_MAX(iv[0]));
+> 
+> Ditto.
+> 
+> >  	  }
+> >  	  break;
+> >  	case GRUB_CRYPTODISK_MODE_IV_ESSIV:
+> > -	  iv[0] = grub_cpu_to_le32 (sector & 0xFFFFFFFF);
+> > +	  iv[0] = grub_cpu_to_le32 (sector & GRUB_TYPE_MAX(iv[0]));
+> 
+> Ditto.
+> 
+> >  	  err = grub_crypto_ecb_encrypt (dev->essiv_cipher, iv, iv,
+> >  					 dev->cipher->cipher->blocksize);
+> >  	  if (err)
+> > diff --git a/include/grub/types.h b/include/grub/types.h
+> > index 035a4b528..8b4267ebd 100644
+> > --- a/include/grub/types.h
+> > +++ b/include/grub/types.h
+> > @@ -319,4 +319,7 @@ static inline void grub_set_unaligned64 (void
+> > *ptr, grub_uint64_t val)
 > >
-> > Also, I looked at grub_strtoull() in hdparm.c, acpi.c, xnu_uuid.c,
-> > and iorw.c and none of those do any error checking of
-> > grub_strtoull() errors.  In fact, this could have serious
-> > implications for a typo in iorw.
->=20
-> I know about these issues and I think they should be fixed at some
-> point. Or at least there should be a comment added why it is safe here
-> and there to ignore grub_strtoull() errors. Anyway, it is not an
-> excuse to do things in wrong way if we are touching this code here.
+> >  #define GRUB_CHAR_BIT 8
+> 
+> I think we should not change the name of this constant. It seems to
+> me that it was named in similar way to C/gcc/clang CHAR_BIT and/or
+> __CHAR_BIT__. However, I think we should change its definition. It
+> should be
+> 
+>   #define GRUB_CHAR_BIT __CHAR_BIT__
 
-Actually, I do think this is a good excuse to do things wrong _IF_ what
-is wrong is also wrong in the original code.  Are you going to reject a
-patch that _fixes_ a bug, because it does not fix a different bug around
-it? So after rejecting the patch, then _both_ bugs will continue to
-exist? This seems quite ridiculous to me.
+I can add that into this commit.
 
-> > My professional conclusion is that I see no reason to do any error
-> > checking.  Do you have a suggestion on how you would like the
-> > grub_strtoull() errors handled?
->=20
-> What is the worst scenario if somebody plays bad games with
-> segment.size string? If nothing dangerous happens I am OK with the
-> comment explaining why it is safe to ignore grub_strtoull() errors
-> here.
+> Additionally, the build should stop if __CHAR_BIT__ is not defined nor
+> GRUB_CHAR_BIT is not equal 8.
 
-I think part of my pushback on this is I don't see a good solution. How
-do you know when grub_strtoull() errors here?  And even if it doesn't
-error, how do you know that a segment.size of 3 or 128 won't cause a
-crash? I don't have good answers to these questions.  If grub does
-crash, then a bug has been exposed in grub which should be fixed.
-Perhaps if we had functional testing (see my previous patch series
-implementing functional testing), we could test this.  But even then
-there's a problem, how do we know some grub file system or disk doesn't
-have a crashing bug on too small of disks?
+I'm not sure exactly how you want that done.
 
-> > > > Your concern about rounding segment.size up, is also valid and
-> > > > pertinent to this patch, I'll update that in a following patch
-> > > > series. This may get more complicated if the last partial
-> > > > sector is at the end of the disk.
-> > >
-> > > Yeah, but please try to fix it somehow...
-> >
-> > On second thought, this is an edge case for a nonexistent problem.
-> > If segment.size is smaller than the LUKS2 sector size, then you
-> > have a segment size of less than 4K, the current max supported
-> > sector size. And having a filesystem smaller than 4K is
-> > pathological and I dare say not supported by any filesystem
-> > supported by linux.
-> >
-> > There's a more general problem of a segment size that is not a
-> > multiple of the sector size.  In this case, there could be
-> > unreadable (by grub) data at the end of the device.  But again,
-> > this is not something we should worry about.  The cryptsetup
-> > program will refuse to create LUKS2 devices where the disk size is
-> > not a multiple of the sector size. It will give the error: "Device
-> > size is not aligned to requested sector size." The only ways I can
-> > think of where the segment size is not a multiple of sector size is
-> > if the segment size string is corrupted or set incorrectly.  In
-> > either case, reading the last partial sector isn't going to matter.
-> >  The same logic holds for the case where sector size is "dynamic".
-> >
-> > So currently, I do not think we should support reading partial LUKS2
-> > sectors at the end of a LUKS2 device.  And regardless, whether or
-> > not we support reading partial sectors should not be something that
-> > prevents this patch, which fixes a bug, from being merged.  Do you
-> > disagree?
->=20
-> I am not saying we should care about such crazy scenarios. However,
-> I care a lot if GRUB fails safely in cases where somebody feeds it
-> with invalid data. So, please add code which protects against crashes
-> or explain in the comments why such protections are not needed.
->=20
+> Last but not least, the GRUB_CHAR_BIT definition should be right
+> behind includes in the include/grub/types.h.
+> 
+> > +#define GRUB_TYPE_BIT(type) (sizeof(type) * GRUB_CHAR_BIT)
+> 
+> I agree with Patrick, it should be named GRUB_TYPE_BITS.
+
+Patrick says my logic makes sense for him.  I can still change it, yes?
+
+> > +#define GRUB_TYPE_MAX(type) ((2 * ((1ULL << (GRUB_TYPE_BIT(type) -
+> > 1)) - 1)) + 1)
+> 
+> This only works for unsigned types. So, I think we should have three
+> (four?) macros here: (GRUB_TYPE_U_MIN? (which is obviously 0)),
+> GRUB_TYPE_U_MAX, GRUB_TYPE_S_MIN and GRUB_TYPE_S_MAX.
+
+How about I just rename GRUB_TYPE_MAX to GRUB_TYPE_U_MAX and someone
+(you?) can add in the rest?  I'm not sure how I'd do the signed
+variants that works across all architectures.
+
 > Daniel
-
-Since you seem to have a clear idea of what should be done here,
-perhaps you insert a patch to your liking?  Or just tell me exactly
-what you think should be done to protect against crashes.  I can just
-add a zero check if that's what you want.  But that just adding a
-"check" to check a box and make people feel safe and comfortable that
-something is being done, when in fact it may do little to fix a
-potential crash.  When you say "somebody feeds it with invalid data", I
-take you to be concerned about someone maliciously crafting data to
-exploit grub, in which case a more in-depth audit of the use of
-total_length and offset should be done.  Perhaps a compromise would be
-a comment saying "FIXME: Verify that grub does not crash for any value
-of total_length, offset, and sector_size combination."
-
-Honestly, I'm frustrated at how much time this whole patch series is
-requiring of me and dragging on. I feel like this patch is being held
-hostage in order to strong-arm me in to fixing something unrelated to
-my patch.
-
-Glenn
 
