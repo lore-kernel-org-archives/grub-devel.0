@@ -1,37 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kY8Jh-0001fV-Tk
-	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2020 09:50:13 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:43126)
+	id 1kY8Kn-0002bv-67
+	for mharc-grub-devel@gnu.org; Thu, 29 Oct 2020 09:51:21 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43426)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1kY8Je-0001YF-Pl
- for grub-devel@gnu.org; Thu, 29 Oct 2020 09:50:10 -0400
-Received: from out30-42.freemail.mail.aliyun.com ([115.124.30.42]:46086)
+ id 1kY8Kh-0002YR-PP
+ for grub-devel@gnu.org; Thu, 29 Oct 2020 09:51:15 -0400
+Received: from out30-54.freemail.mail.aliyun.com ([115.124.30.54]:46794)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1kY8JW-00011L-WB
- for grub-devel@gnu.org; Thu, 29 Oct 2020 09:50:07 -0400
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R271e4; CH=green; DM=||false|;
+ id 1kY8Kf-0000ye-GQ
+ for grub-devel@gnu.org; Thu, 29 Oct 2020 09:51:15 -0400
+X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R181e4; CH=green; DM=||false|;
  DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=alimailimapcm10staff010182156082;
  MF=tianjia.zhang@linux.alibaba.com; NM=1; PH=DS; RN=3; SR=0;
- TI=SMTPD_---0UDYfyiS_1603979389; 
+ TI=SMTPD_---0UDYiDa4_1603979369; 
 Received: from localhost(mailfrom:tianjia.zhang@linux.alibaba.com
- fp:SMTPD_---0UDYfyiS_1603979389) by smtp.aliyun-inc.com(127.0.0.1);
- Thu, 29 Oct 2020 21:49:49 +0800
+ fp:SMTPD_---0UDYiDa4_1603979369) by smtp.aliyun-inc.com(127.0.0.1);
+ Thu, 29 Oct 2020 21:49:29 +0800
 From: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
 To: Daniel Kiper <daniel.kiper@oracle.com>,
 	grub-devel@gnu.org
 Cc: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
-Subject: [PATCH] efi/tpm: Extract duplicate code into independent functions
-Date: Thu, 29 Oct 2020 21:49:49 +0800
-Message-Id: <20201029134949.95226-1-tianjia.zhang@linux.alibaba.com>
+Subject: [PATCH] efi/tpm: Add debug information for device protocol and
+ eventlog
+Date: Thu, 29 Oct 2020 21:49:29 +0800
+Message-Id: <20201029134929.94933-1-tianjia.zhang@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.3.ge56e4f7
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=115.124.30.42;
+Received-SPF: pass client-ip=115.124.30.54;
  envelope-from=tianjia.zhang@linux.alibaba.com;
- helo=out30-42.freemail.mail.aliyun.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/29 09:49:51
+ helo=out30-54.freemail.mail.aliyun.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/29 09:49:30
 X-ACL-Warn: Detected OS   = Linux 3.x [generic] [fuzzy]
 X-Spam_score_int: -98
 X-Spam_score: -9.9
@@ -52,97 +53,77 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 29 Oct 2020 13:50:11 -0000
+X-List-Received-Date: Thu, 29 Oct 2020 13:51:16 -0000
 
-Part of the code logic for processing the return value of efi
-log_extend_event is repetitive and complicated. Extract the
-repetitive code into an independent function.
+Add a number of debug logs to the tpm module. The condition tag
+for opening debugging is `tpm`. On TPM machines, this will bring
+great convenience to diagnosis and debugging.
 
 Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
 ---
- grub-core/commands/efi/tpm.c | 55 +++++++++++++++---------------------
- 1 file changed, 23 insertions(+), 32 deletions(-)
+ grub-core/commands/efi/tpm.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
 diff --git a/grub-core/commands/efi/tpm.c b/grub-core/commands/efi/tpm.c
-index 49964feb9..5cc9ca2d1 100644
+index b03b6b296..49964feb9 100644
 --- a/grub-core/commands/efi/tpm.c
 +++ b/grub-core/commands/efi/tpm.c
-@@ -127,6 +127,27 @@ grub_tpm_handle_find (grub_efi_handle_t *tpm_handle,
-   return 0;
+@@ -56,9 +56,12 @@ grub_tpm1_present (grub_efi_tpm_protocol_t *tpm)
+ 
+   if (status != GRUB_EFI_SUCCESS || caps.TPMDeactivatedFlag
+       || !caps.TPMPresentFlag)
+-    return tpm1_present = 0;
++    tpm1_present = 0;
++  else
++    tpm1_present = 1;
+ 
+-  return tpm1_present = 1;
++  grub_dprintf ("tpm", "tpm1%s present\n", tpm1_present ? "" : " NOT");
++  return (grub_efi_boolean_t) tpm1_present;
  }
  
-+static grub_err_t
-+grub_efi_log_event_status(grub_efi_status_t status)
-+{
-+  switch (status)
-+    {
-+    case GRUB_EFI_SUCCESS:
-+      return 0;
-+    case GRUB_EFI_DEVICE_ERROR:
-+      return grub_error (GRUB_ERR_IO, N_("Command failed"));
-+    case GRUB_EFI_INVALID_PARAMETER:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Invalid parameter"));
-+    case GRUB_EFI_BUFFER_TOO_SMALL:
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT,
-+			 N_("Output buffer too small"));
-+    case GRUB_EFI_NOT_FOUND:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
-+    default:
-+      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
-+    }
-+}
+ static grub_efi_boolean_t
+@@ -75,9 +78,12 @@ grub_tpm2_present (grub_efi_tpm2_protocol_t *tpm)
+   status = efi_call_2 (tpm->get_capability, tpm, &caps);
+ 
+   if (status != GRUB_EFI_SUCCESS || !caps.TPMPresentFlag)
+-    return tpm2_present = 0;
++    tpm2_present = 0;
++  else
++    tpm2_present = 1;
+ 
+-  return tpm2_present = 1;
++  grub_dprintf ("tpm", "tpm2%s present\n", tpm2_present ? "" : " NOT");
++  return (grub_efi_boolean_t) tpm2_present;
+ }
+ 
+ static grub_efi_boolean_t
+@@ -102,6 +108,7 @@ grub_tpm_handle_find (grub_efi_handle_t *tpm_handle,
+       *tpm_handle = handles[0];
+       grub_tpm_version = 1;
+       *protocol_version = 1;
++      grub_dprintf ("tpm", "TPM handle Found, version: 1\n");
+       return 1;
+     }
+ 
+@@ -113,6 +120,7 @@ grub_tpm_handle_find (grub_efi_handle_t *tpm_handle,
+       *tpm_handle = handles[0];
+       grub_tpm_version = 2;
+       *protocol_version = 2;
++      grub_dprintf ("tpm", "TPM handle Found, version: 2\n");
+       return 1;
+     }
+ 
+@@ -231,6 +239,9 @@ grub_tpm_measure (unsigned char *buf, grub_size_t size, grub_uint8_t pcr,
+   if (!grub_tpm_handle_find (&tpm_handle, &protocol_version))
+     return 0;
+ 
++  grub_dprintf ("tpm", "log_event, pcr = %d, size = 0x%" PRIxGRUB_SIZE ", %s\n",
++                pcr, size, description);
 +
- static grub_err_t
- grub_tpm1_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
- 		     grub_size_t size, grub_uint8_t pcr,
-@@ -160,22 +181,7 @@ grub_tpm1_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
- 		       algorithm, event, &eventnum, &lastevent);
-   grub_free (event);
- 
--  switch (status)
--    {
--    case GRUB_EFI_SUCCESS:
--      return 0;
--    case GRUB_EFI_DEVICE_ERROR:
--      return grub_error (GRUB_ERR_IO, N_("Command failed"));
--    case GRUB_EFI_INVALID_PARAMETER:
--      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Invalid parameter"));
--    case GRUB_EFI_BUFFER_TOO_SMALL:
--      return grub_error (GRUB_ERR_BAD_ARGUMENT,
--			 N_("Output buffer too small"));
--    case GRUB_EFI_NOT_FOUND:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
--    default:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
--    }
-+  return grub_efi_log_event_status(status);
- }
- 
- static grub_err_t
-@@ -211,22 +217,7 @@ grub_tpm2_log_event (grub_efi_handle_t tpm_handle, unsigned char *buf,
- 		       (grub_uint64_t) size, event);
-   grub_free (event);
- 
--  switch (status)
--    {
--    case GRUB_EFI_SUCCESS:
--      return 0;
--    case GRUB_EFI_DEVICE_ERROR:
--      return grub_error (GRUB_ERR_IO, N_("Command failed"));
--    case GRUB_EFI_INVALID_PARAMETER:
--      return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("Invalid parameter"));
--    case GRUB_EFI_BUFFER_TOO_SMALL:
--      return grub_error (GRUB_ERR_BAD_ARGUMENT,
--			 N_("Output buffer too small"));
--    case GRUB_EFI_NOT_FOUND:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("TPM unavailable"));
--    default:
--      return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("Unknown TPM error"));
--    }
-+  return grub_efi_log_event_status(status);
- }
- 
- grub_err_t
+   if (protocol_version == 1)
+     return grub_tpm1_log_event (tpm_handle, buf, size, pcr, description);
+   else
 -- 
 2.19.1.3.ge56e4f7
 
