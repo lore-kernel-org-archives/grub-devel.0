@@ -1,38 +1,37 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kYURN-0005lZ-KU
-	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2020 09:27:37 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35686)
+	id 1kYURO-0005nY-RG
+	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2020 09:27:39 -0400
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35726)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kYURL-0005hW-BH
- for grub-devel@gnu.org; Fri, 30 Oct 2020 09:27:35 -0400
+ id 1kYURN-0005kz-9w
+ for grub-devel@gnu.org; Fri, 30 Oct 2020 09:27:37 -0400
 Received: from dibed.net-space.pl ([84.10.22.86]:36302)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kYURH-0006eH-No
- for grub-devel@gnu.org; Fri, 30 Oct 2020 09:27:34 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45220 "EHLO
+ id 1kYURL-0006eH-GW
+ for grub-devel@gnu.org; Fri, 30 Oct 2020 09:27:36 -0400
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45228 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S144119AbgJ3NLd (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 30 Oct 2020 14:11:33 +0100
+ id S2085549AbgJ3NPO (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 30 Oct 2020 14:15:14 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 30 Oct 2020 14:11:31 +0100
+Date: Fri, 30 Oct 2020 14:15:12 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v3 07/10] cryptodisk: Replace some literals with
- constants in grub_cryptodisk_endecrypt.
-Message-ID: <20201030131131.crnx27wthy7qkjbb@tomti.i.net-space.pl>
+Subject: Re: [PATCH v3 02/10] luks2: Improve readability in luks2_get_keyslot.
+Message-ID: <20201030131512.vgtsuqc6uzgwa6x3@tomti.i.net-space.pl>
 References: <20201009100122.GH2088@tanuki>
  <cover.1603148098.git.development@efficientek.com>
- <3918a9013156f71e01de05971b5441c0d9d09102.1603148099.git.development@efficientek.com>
- <20201027180336.55dwapi3sdxoe2lg@tomti.i.net-space.pl>
- <20201029165137.49831dc7@crass-HP-ZBook-15-G2>
+ <e4cf8ab409420e9612fa434dabf848958d74a46b.1603148099.git.development@efficientek.com>
+ <20201023121452.pncn6i7i3yjkjnw2@tomti.i.net-space.pl>
+ <20201029165255.0165073d@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20201029165137.49831dc7@crass-HP-ZBook-15-G2>
+In-Reply-To: <20201029165255.0165073d@crass-HP-ZBook-15-G2>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -55,75 +54,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Oct 2020 13:27:35 -0000
+X-List-Received-Date: Fri, 30 Oct 2020 13:27:37 -0000
 
-On Thu, Oct 29, 2020 at 04:51:37PM -0500, Glenn Washburn wrote:
-> On Tue, 27 Oct 2020 19:03:36 +0100
+On Thu, Oct 29, 2020 at 04:52:55PM -0500, Glenn Washburn wrote:
+> On Fri, 23 Oct 2020 14:14:52 +0200
 > Daniel Kiper <dkiper@net-space.pl> wrote:
-> > On Mon, Oct 19, 2020 at 06:09:55PM -0500, Glenn Washburn wrote:
-
-[...]
-
-> > > diff --git a/include/grub/types.h b/include/grub/types.h
-> > > index 035a4b528..8b4267ebd 100644
-> > > --- a/include/grub/types.h
-> > > +++ b/include/grub/types.h
-> > > @@ -319,4 +319,7 @@ static inline void grub_set_unaligned64 (void
-> > > *ptr, grub_uint64_t val)
-> > >
-> > >  #define GRUB_CHAR_BIT 8
+> > On Mon, Oct 19, 2020 at 06:09:50PM -0500, Glenn Washburn wrote:
+> > > Introduce new variables keyslot_key, digest_key, and segment_key
+> > > which represent the integer key of the item in the respective
+> > > associative array when looping over the array items. This replaces
+> > > using a generically named variable named "idx" used for all three
+> > > values. The parameter "i" is renamed to "keyslot_idx" and the loop
+> > > variable "j" is renamed to "i". Error messages now distinguish
+> > > between indexes and keys.  The former include "index" in the error
+> > > string, and the later are surrounded in quotes.
 > >
-> > I think we should not change the name of this constant. It seems to
-> > me that it was named in similar way to C/gcc/clang CHAR_BIT and/or
-> > __CHAR_BIT__. However, I think we should change its definition. It
-> > should be
+> > I think this patch does too many things in one step. Please do one
+> > rename per patch if possible. Additionally, I think this patch, or
+> > series of the patches, should be before current patch #1.
 > >
-> >   #define GRUB_CHAR_BIT __CHAR_BIT__
+> > Daniel
 >
-> I can add that into this commit.
+> Okay, I've split these two patches into 5 patches:
+> 5: luks2: Improve error messages in luks2_get_keyslot.
+> 4: luks2: Split idx into three variables: keyslot_key, digest_key,
+>    segment_key.
+> 3: luks2: Rename index variable j to i.
+> 2: luks2: Rename variable i to keyslot_idx in luks2_get_keyslot.
+> 1: luks2: Use correct index variable when looping in luks2_get_keyslot.
 
-It has to be separate commit because it is logically different change.
+LGTM...
 
-> > Additionally, the build should stop if __CHAR_BIT__ is not defined nor
-> > GRUB_CHAR_BIT is not equal 8.
->
-> I'm not sure exactly how you want that done.
+> I'm traveling the next few days and thinking that it would be best to
+> send these with the next iteration of the patch series which includes
+> some of the changes suggested for other patches.
 
-#ifndef __CHAR_BIT__
-#error __CHAR_BIT__ is not defined
-#else __CHAR_BIT__ != 8
-#error __CHAR_BIT__ is not equal 8
-#else
-#define GRUB_CHAR_BIT __CHAR_BIT__
-#endif
+Yeah, that would be perfect.
 
-> > Last but not least, the GRUB_CHAR_BIT definition should be right
-> > behind includes in the include/grub/types.h.
-> >
-> > > +#define GRUB_TYPE_BIT(type) (sizeof(type) * GRUB_CHAR_BIT)
-> >
-> > I agree with Patrick, it should be named GRUB_TYPE_BITS.
->
-> Patrick says my logic makes sense for him.  I can still change it, yes?
+Thank you for doing the work.
 
-Ugh... I missed his last email somehow. Sorry about that. I still think
-it should be GRUB_TYPE_BITS(). So, please rename GRUB_TYPE_BIT() to
-GRUB_TYPE_BITS(). GRUB_CHAR_BIT name should stay as is.
-
-> > > +#define GRUB_TYPE_MAX(type) ((2 * ((1ULL << (GRUB_TYPE_BIT(type) -
-> > > 1)) - 1)) + 1)
-> >
-> > This only works for unsigned types. So, I think we should have three
-> > (four?) macros here: (GRUB_TYPE_U_MIN? (which is obviously 0)),
-> > GRUB_TYPE_U_MAX, GRUB_TYPE_S_MIN and GRUB_TYPE_S_MAX.
->
-> How about I just rename GRUB_TYPE_MAX to GRUB_TYPE_U_MAX and someone
-> (you?) can add in the rest?  I'm not sure how I'd do the signed
-> variants that works across all architectures.
-
-I am not going to insist on adding GRUB_TYPE_S_MIN/GRUB_TYPE_S_MAX if
-you think it is complicated. Though please rename GRUB_TYPE_MAX to
-GRUB_TYPE_U_MAX.
+Have a nice weekend,
 
 Daniel
 
