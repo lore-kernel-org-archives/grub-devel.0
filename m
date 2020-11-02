@@ -1,47 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kYbRc-0002fX-GN
-	for mharc-grub-devel@gnu.org; Fri, 30 Oct 2020 16:56:20 -0400
-Received: from eggs.gnu.org ([2001:470:142:3::10]:58852)
+	id 1kZTFH-0002k6-Ot
+	for mharc-grub-devel@gnu.org; Mon, 02 Nov 2020 01:23:11 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57196)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kYbRX-0002fB-Fd
- for grub-devel@gnu.org; Fri, 30 Oct 2020 16:56:15 -0400
-Received: from dibed.net-space.pl ([84.10.22.86]:37670)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kYbRV-0003if-Kv
- for grub-devel@gnu.org; Fri, 30 Oct 2020 16:56:15 -0400
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:47326 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1445725AbgJ3UrQ (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 30 Oct 2020 21:47:16 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 30 Oct 2020 21:47:14 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v3 06/10] cryptodisk: Properly handle non-512 byte sized
- sectors.
-Message-ID: <20201030204714.dslalmta4ayavnk7@tomti.i.net-space.pl>
-References: <20201009100122.GH2088@tanuki>
- <cover.1603148098.git.development@efficientek.com>
- <6fe26ba56862040d53b03d3d83f393e89156505b.1603148099.git.development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <andy@strugglers.net>)
+ id 1kZTFG-0002ju-0j
+ for grub-devel@gnu.org; Mon, 02 Nov 2020 01:23:10 -0500
+Received: from mail.bitfolk.com ([2001:ba8:1f1:f019::25]:46539)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <andy@strugglers.net>)
+ id 1kZTFD-0006dk-R6
+ for grub-devel@gnu.org; Mon, 02 Nov 2020 01:23:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=bitfolk.com;
+ s=alpha; 
+ h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Subject:Cc:To:From:Date;
+ bh=Vn+4N1weYpD9DjA9J0tYdlt2jqBNJkVW2hK2yzWfPlo=; 
+ b=zqAB2uw5SKPWf2MCjV9xjXwJGKF5rd7wMJaJpkXL1ZI1C1xD8kd7efcWpy6/mWg7ERBa+NpdRzUo/z2lbHxZZ8d4rhauKSoF96gIkd3A+fHneApKvvpEhAWzKhd9WDyzqakNoONi+viKaY324LT0fLLA5jlY4OUlcVFJ7NLkayFGIFu3RJgBxscMlHoeaMRLtkejks/vaZ5ywu7+XXDT6sREzSK81iW/sbCSaFZh8/gaCHGsMWqeAkz7bdpMGuJ9iFg2MWgu6RICCRz5RjjXvhfPzj8nrDFZv1SPu90maEbNfQXvpCGck8fbw04oNkrUeR5+9QqLxqEHAHxRIlzm9w==;
+Received: from andy by mail.bitfolk.com with local (Exim 4.84_2)
+ (envelope-from <andy@strugglers.net>)
+ id 1kZTF4-00025H-FF; Mon, 02 Nov 2020 06:22:58 +0000
+Date: Mon, 2 Nov 2020 06:22:58 +0000
+From: Andy Smith <andy@strugglers.net>
+To: grub-devel@gnu.org
+Cc: xen-users <xen-users@lists.xenproject.org>
+Subject: Grub xen_pvh platform does not seem to support uncompressed kernels
+Message-ID: <20201102062258.GN16003@bitfolk.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <6fe26ba56862040d53b03d3d83f393e89156505b.1603148099.git.development@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/10/30 16:56:10
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+OpenPGP: id=BF15490B; url=http://strugglers.net/~andy/pubkey.asc
+X-URL: http://strugglers.net/wiki/User:Andy
+User-Agent: Mutt/1.5.23 (2014-03-12)
+X-SA-Exim-Connect-IP: <locally generated>
+X-SA-Exim-Mail-From: andy@strugglers.net
+X-SA-Exim-Scanned: No (on mail.bitfolk.com); SAEximRunCond expanded to false
+Received-SPF: none client-ip=2001:ba8:1f1:f019::25;
+ envelope-from=andy@strugglers.net; helo=mail.bitfolk.com
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
+X-Spam_score_int: -25
+X-Spam_score: -2.6
+X-Spam_bar: --
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_LOW=-0.7, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -54,104 +57,65 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 30 Oct 2020 20:56:15 -0000
+X-List-Received-Date: Mon, 02 Nov 2020 06:23:10 -0000
 
-On Mon, Oct 19, 2020 at 06:09:54PM -0500, Glenn Washburn wrote:
-> By default, dm-crypt internally uses an IV that corresponds to 512-byte
-> sectors, even when a larger sector size is specified. What this means is
-> that when using a larger sector size, the IV is incremented every sector.
-> However, the amount the IV is incremented is the number of 512 byte blocks
-> in a sector (ie 8 for 4K sectors). Confusingly the IV does not corespond to
-> the number of, for example, 4K sectors. So each 512 byte cipher block in a
-> sector will be encrypted with the same IV and the IV will be incremented
-> afterwards by the number of 512 byte cipher blocks in the sector.
->
-> There are some encryption utilities which do it the intuitive way and have
-> the IV equal to the sector number regardless of sector size (ie. the fifth
-> sector would have an IV of 4 for each cipher block). And this is supported
-> by dm-crypt with the iv_large_sectors option and also cryptsetup as of 2.3.3
-> with the --iv-large-sectors, though not with LUKS headers (only with --type
-> plain). However, support for this has not been included as grub does not
-> support plain devices right now.
->
-> One gotcha here is that the encrypted split keys are encrypted with a hard-
-> coded 512-byte sector size. So even if your data is encrypted with 4K sector
-> sizes, the split key encrypted area must be decrypted with a block size of
-> 512 (ie the IV increments every 512 bytes). This made these changes less
-> aestetically pleasing than desired.
->
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  grub-core/disk/cryptodisk.c | 52 ++++++++++++++++++++++---------------
->  grub-core/disk/luks.c       |  5 ++--
->  grub-core/disk/luks2.c      |  7 ++++-
->  include/grub/cryptodisk.h   |  8 +++++-
->  4 files changed, 47 insertions(+), 25 deletions(-)
->
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index a3d672f68..623f0f396 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -224,7 +224,8 @@ lrw_xor (const struct lrw_sector *sec,
->  static gcry_err_code_t
->  grub_cryptodisk_endecrypt (struct grub_cryptodisk *dev,
->  			   grub_uint8_t * data, grub_size_t len,
-> -			   grub_disk_addr_t sector, int do_encrypt)
-> +			   grub_disk_addr_t sector, grub_size_t log_sector_size,
-> +			   int do_encrypt)
->  {
->    grub_size_t i;
->    gcry_err_code_t err;
-> @@ -237,7 +238,7 @@ grub_cryptodisk_endecrypt (struct grub_cryptodisk *dev,
->      return (do_encrypt ? grub_crypto_ecb_encrypt (dev->cipher, data, data, len)
->  	    : grub_crypto_ecb_decrypt (dev->cipher, data, data, len));
->
-> -  for (i = 0; i < len; i += (1U << dev->log_sector_size))
-> +  for (i = 0; i < len; i += (1U << log_sector_size))
->      {
->        grub_size_t sz = ((dev->cipher->cipher->blocksize
->  			 + sizeof (grub_uint32_t) - 1)
-> @@ -270,7 +271,7 @@ grub_cryptodisk_endecrypt (struct grub_cryptodisk *dev,
->  	    if (!ctx)
->  	      return GPG_ERR_OUT_OF_MEMORY;
->
-> -	    tmp = grub_cpu_to_le64 (sector << dev->log_sector_size);
-> +	    tmp = grub_cpu_to_le64 (sector << log_sector_size);
->  	    dev->iv_hash->init (ctx);
->  	    dev->iv_hash->write (ctx, dev->iv_prefix, dev->iv_prefix_len);
->  	    dev->iv_hash->write (ctx, &tmp, sizeof (tmp));
-> @@ -281,14 +282,23 @@ grub_cryptodisk_endecrypt (struct grub_cryptodisk *dev,
->  	  }
->  	  break;
->  	case GRUB_CRYPTODISK_MODE_IV_PLAIN64:
-> -	  iv[1] = grub_cpu_to_le32 (sector >> 32);
-> -	  /* FALLTHROUGH */
->  	case GRUB_CRYPTODISK_MODE_IV_PLAIN:
-> -	  iv[0] = grub_cpu_to_le32 (sector & 0xFFFFFFFF);
-> +	  /*
-> +	   * The IV is a 32 or 64 bit value of the dm-crypt native sector
-> +	   * number. If using 32 bit IV mode, zero out the most significant
-> +	   * 32 bits.
-> +	   */
-> +	  {
-> +	    grub_uint64_t *iv64 = (grub_uint64_t *)iv;
+Hi,
 
-./configure --target=arm-linux-gnueabihf --with-platform=coreboot ...
-make
+[ xen-users in CC as I know a few there are using a decompressed
+  kernel workaround for LZ4 and might be hit by this too ]
 
-...and you get this:
+I'm currently evaluating switching from booting Xen guests with grub
+Xen PV (grub-mkimage -O x86_64-xen) to Xen PVH (grub-mkimage -O
+i386-xen_pvh). I've noticed that a decompressed guest kernel refuses
+to boot under PVH with the following error:
 
-  disk/cryptodisk.c: In function â€˜grub_cryptodisk_endecryptâ€™:
-  disk/cryptodisk.c:292:28: error: cast increases required alignment of target type [-Werror=cast-align]
-        grub_uint64_t *iv64 = (grub_uint64_t *)iv;
-                              ^
-  cc1: all warnings being treated as errors
+Loading Linux 5.4.0-52-generic ...
+error: invalid magic number.
 
-I think every 32-bit build will/may fail. It seems to me that
-  (grub_uint64_t *)(void *) iv;
-or
-  (grub_uint64_t *)(grub_addr_t) iv;
-should help.
+That same kernel boots with PV.
 
-Daniel
+If I use the LZ4-compressed version of that kernel as supplied by
+the distribution (Ubuntu 20.04), it works PVH. I therefore can only
+conclude that PVH grub doesn't like kernels with no compression. Is
+that expected?
+
+I suppose it is possible that the method I use to decompress the
+kernel could be wrong, though as I say, it does work with PV grub. I
+basically use the extract-vmlinux script from the upstream kernel
+source¹.
+
+When decompressed:
+
+$ sudo file /boot/vmlinuz-5.4.0-52-generic
+/boot/vmlinuz-5.4.0-52-generic: ELF 64-bit LSB executable, x86-64, version 1 (SYSV), statically linked, BuildID[sha1]=d435b2b7b13b7e1904dddeee22bff30225d2bd04, stripped
+$ ls -lah /boot/vmlinuz-5.4.0-52-generic
+-rw------- 1 root root 43M Nov  1 20:00 /boot/vmlinuz-5.4.0-52-generic
+
+When leaving it LZ4 compressed as it comes from the distributor:
+
+$ sudo file /boot/vmlinuz-5.4.0-52-generic
+/boot/vmlinuz-5.4.0-52-generic: Linux kernel x86 boot executable bzImage, version 5.4.0-52-generic (buildd@lgw01-amd64-060) #57-Ubuntu SMP Thu Oct 15 10:57:00 UTC 2020, RO-rootFS, swap_dev 0xB, Normal VGA
+$ ls -lah /boot/vmlinuz-5.4.0-52-generic
+-rw------- 1 root root 12M Oct 15 11:33 /boot/vmlinuz-5.4.0-52-generic
+
+The reason why I am decompressing these guest kernels is because
+PV grub does not understand LZ4 compression and as I currently do
+boot guests this way, they would be unbootable otherwise.
+
+For new installs I can skip installing my hack that decompresses the
+kernel image, but if PVH grub won't support uncompressed kernel
+images then this is inconvenient for the installed base who will
+need to make extra changes.
+
+Is not supporting decompressed kernel images a bug in PVH grub?
+
+This was tested with a git clone just now, following these
+instructions:
+
+    https://wiki.xenproject.org/wiki/Xen_4.12_RC_test_instructions#PVH_domU_boot_via_grub2
+
+Thanks,
+Andy
+
+¹ https://raw.githubusercontent.com/torvalds/linux/master/scripts/extract-vmlinux
 
