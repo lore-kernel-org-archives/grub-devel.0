@@ -1,55 +1,44 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kaIdU-0000sU-SF
-	for mharc-grub-devel@gnu.org; Wed, 04 Nov 2020 08:15:36 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52576)
+	id 1kaN91-0000rc-W5
+	for mharc-grub-devel@gnu.org; Wed, 04 Nov 2020 13:04:28 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42858)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kaIdT-0000rm-UM
- for grub-devel@gnu.org; Wed, 04 Nov 2020 08:15:35 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:60490)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kaIdS-00080x-2a
- for grub-devel@gnu.org; Wed, 04 Nov 2020 08:15:35 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:59622 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S152313AbgKDNPZ (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 4 Nov 2020 14:15:25 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Wed, 4 Nov 2020 14:15:21 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: Daniel Kiper <daniel.kiper@oracle.com>,
- Patrick Steinhardt <ps@pks.im>, grub-devel@gnu.org,
- Denis GNUtoo Carikli <GNUtoo@cyberdimension.org>
-Subject: Re: [PATCH v3 4/9] luks2: grub_cryptodisk_t->total_length is the max
- number of device native sectors
-Message-ID: <20201104131521.2wttovsxfygbregz@tomti.i.net-space.pl>
-References: <cover.1599492346.git.ps@pks.im>
- <efbf789e245e8e9759e0253ca55744291acf2ac6.1599492346.git.ps@pks.im>
- <20200908132119.6o4xaaubq6oe2vxh@tomti.i.net-space.pl>
- <94e72828-212b-49ed-8a59-e33a85f7afce@efficientek.com>
- <20200921112304.4wz3gbz5j3lfqhux@tomti.i.net-space.pl>
- <20201003004224.2e057dd4@crass-HP-ZBook-15-G2>
- <20201027191156.yfizbvbzjmkhjedd@tomti.i.net-space.pl>
- <20201029145334.2aa22c50@crass-HP-ZBook-15-G2>
- <20201030124926.svq2l4y7s7zdzfpj@tomti.i.net-space.pl>
- <25abba49-2f02-4f17-924a-64a96efdd2da@efficientek.com>
+ (Exim 4.90_1) (envelope-from <msuchanek@suse.de>) id 1kaN8u-0000qd-KZ
+ for grub-devel@gnu.org; Wed, 04 Nov 2020 13:04:21 -0500
+Received: from mx2.suse.de ([195.135.220.15]:43250)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <msuchanek@suse.de>) id 1kaN8q-0004gs-AU
+ for grub-devel@gnu.org; Wed, 04 Nov 2020 13:04:20 -0500
+X-Virus-Scanned: by amavisd-new at test-mx.suse.de
+Received: from relay2.suse.de (unknown [195.135.221.27])
+ by mx2.suse.de (Postfix) with ESMTP id 55C47AF3D;
+ Wed,  4 Nov 2020 18:04:13 +0000 (UTC)
+Date: Wed, 4 Nov 2020 19:04:11 +0100
+From: Michal =?iso-8859-1?Q?Such=E1nek?= <msuchanek@suse.de>
+To: Daniel Axtens <dja@axtens.net>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH 0/3] Add support for signing grub with an appended
+ signature
+Message-ID: <20201104180411.GP29778@kitsune.suse.cz>
+References: <20201016132038.4f48eea9@naga.suse.cz>
+ <871rhuwi80.fsf@dja-thinkpad.axtens.net>
+ <87lffyvqde.fsf@dja-thinkpad.axtens.net>
+ <20201022111457.GQ29778@kitsune.suse.cz>
+ <87ft65v73t.fsf@dja-thinkpad.axtens.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <25abba49-2f02-4f17-924a-64a96efdd2da@efficientek.com>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/04 07:44:31
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+In-Reply-To: <87ft65v73t.fsf@dja-thinkpad.axtens.net>
+User-Agent: Mutt/1.10.1 (2018-07-13)
+Received-SPF: pass client-ip=195.135.220.15; envelope-from=msuchanek@suse.de;
+ helo=mx2.suse.de
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/03 22:34:35
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x (no timestamps) [generic]
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -63,121 +52,175 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Nov 2020 13:15:36 -0000
+X-List-Received-Date: Wed, 04 Nov 2020 18:04:22 -0000
 
-On Tue, Nov 03, 2020 at 08:21:15PM +0000, Glenn Washburn wrote:
-> Oct 30, 2020 7:50:08 AM Daniel Kiper <dkiper@net-space.pl>:
-> > On Thu, Oct 29, 2020 at 02:53:34PM -0500, Glenn Washburn wrote:
-> >> On Tue, 27 Oct 2020 20:11:56 +0100
-> >> Daniel Kiper <dkiper@net-space.pl> wrote:
-> >>> On Sat, Oct 03, 2020 at 12:42:55AM -0500, Glenn Washburn wrote:
-> >>>> On Mon, 21 Sep 2020 13:23:04 +0200
-> >>>> Daniel Kiper <daniel.kiper@oracle.com> wrote:
-> >>>>> On Mon, Sep 21, 2020 at 06:28:28AM +0000, Glenn Washburn wrote:
-> >>>>>> Sep 8, 2020 7:21:31 AM Daniel Kiper <daniel.kiper@oracle.com>:
-> >>>>>>> On Mon, Sep 07, 2020 at 05:27:46PM +0200, Patrick Steinhardt
-> >>>>>>> wrote:
+On Fri, Oct 23, 2020 at 04:33:58PM +1100, Daniel Axtens wrote:
+> Hi Michal,
+> 
+> >> So grub is usually loaded from the PReP partition if you are booting
+> >> from disk. But, if you are booting from a CD/USB/etc, we first parse
+> >> /ppc/boot-info.txt and then load whatever file it identifies. If you're
+> >> netbooting we load the file we get from the network.
+> >> 
+> >> One strength of the ELF-note based scheme is that verification of the
+> >> appended signature is exactly the same in all these scenarios, and in
+> >> each case it can live entirely in the ELF parsing and loading code.
+> >> 
+> >> In contrast, if we don't have an elf note, we have to handle PReP
+> >> partitions, CHRP boot-info.txt and netboot separately. At least in the
+> >> PReP case we also have to do parse enough of the ELF header to determine
+> >> how much data we need to be hashing for signature verification, and this
+> >> crosses a couple of previously separate steps of the process.
+> >> 
+> >> To illustrate from SLOF, currently the ELF note stuff lives almost
+> >> entirely in elf32.c, but for the scheme you describe we need to patch
+> >> load-from-dos-boot-partition, load-from-gpt-prep-partition, whatever
+> >> code we use for where we boot a file directly from disk for CHRP
+> >> boot-info.txt loading, and something somewhere in the netboot code.
+> >
+> > Why do you have to handle different boot media separately, though?
+> >
+> > There is this bug, supposedly in 'old firmware' that when the PReP
+> > partition is large (gigabytes in size) the firmware crashes trying to
+> > load the whole thing to memory and hand it over to the elf parser. If
+> > this is fixed today you need to parse the header anyway to know how much
+> > to load, or you need to just hand over some handle to the partition and
+> > let the elf parser do the reading.
+> 
+> Hmm, I will pass this on to the enterprise/proprietary Partiton Firmware
+> (PFW) team to confirm that it's been fixed.
+> 
+> It won't affect (at least modern versions of) SLOF, as SLOF caps the
+> amount of PReP partition that it reads at 32MB. It reads min(partition
+> size, 32MB) and passes that to the ELF loader. (I suppose that will
+> break if a bootloader ever grows to be > 32MB, but most distros only
+> allocate something like 8MB to PReP today, so you'd hit partition size
+> limits first anyway.)
+> 
+> > The appended signature format is exactly the same in each case: there is
+> > a container such as a partition, a file, or a block of memory that has
+> > an elf binary at the start, optional padding, and optinal signature at
+> > the end. There is nothing stopping the elf parser from parsing both
+> > the elf header and the signature footer when it gets the data.
+> 
+> Reflecting on it, the proposed new design is also pretty quirky.
+> 
+> The existing appended signature format is:
+> 
+>  data || pkcs7 || metadata || magic
+> 
+> If you strip off the signature, only the data remains, which you can
+> immediately calculate the hash on and verify the signature. The ELF note
+> format perserves this property.
+> 
+> Moving the signature to the end of the PReP partition gives you:
+> 
+>   data || [padding] || pkcs7 || metadata || magic
+> 
+> Once you've stripped off the signature, you now need an extra processing
+> step to strip off the padding. And - unusually for appended signatures -
+> you need to know about the format of the data to distinguish data from
+> padding.
 
-[...]
+And you need to know about the format of the data to make use of it -
+specifically to execute it as an ELF binary, anyway.
 
-> >>> What is the worst scenario if somebody plays bad games with
-> >>> segment.size string? If nothing dangerous happens I am OK with the
-> >>> comment explaining why it is safe to ignore grub_strtoull() errors
-> >>> here.
-> >>
-> >> I think part of my pushback on this is I don't see a good solution. How
+> 
+> > In the case of the partition containing the elf binary it is expected
+> > that the padding is non-zero, in the other cases having padding is
+> > suspicious.
 > >
-> > OK...
+> > In the case of a partition you have to read the data in some
+> > device-specific sectors while files can be read at arbitrary sized
+> > chunks.
 > >
-> >> do you know when grub_strtoull() errors here?  And even if it doesn't
+> > If you choose to write separate code to fetch the elf binary from
+> > different media due to these differences then these separate code paths
+> > must be adjusted. However, that is inherent to lack of suitable
+> > abstraction in the code, and not the appended signature format.
 > >
-> > Just check values/errors returned by it?
->
-> There are two error values returned by grub_strtoull(), 0 and ~0ULL
-> for unrecognized number and overflow. However, these are _both_ valid
-> non-error return values. So was it an overflow condition or a valid
-> return when ~0ULL is returned? Same for 0. In the case of 0 while it
-> may be valid, it wouldn't reflect a usable segment, so we can filter
-> out those.
+> > I think it is more productive to clean up the code to handle all media
+> > the same way rather than inventing new unique quirky and deficient
+> > signature format.
+> 
+> You would need to handle the new padding at some stage in the pipeline,
+> and that pipeline stage needs to know how to read an ELF header. So I
+> agree that it would be logical to put signature verification in the ELF
+> parsing stage.
+> 
+> However, if you want to flag the existence of padding in non-PReP cases
+> - either to reject it or warn about it - then the signature verifier
+> needs to know if it's parsing a PReP partition. If the signature
+> validation lives in the ELF parser, you now need to tell the ELF parser
+> that you are parsing a PReP partion. This seems like an abstraction or
+> layering problem - the ELF parser shouldn't need to know or care where
+> the ELF binary comes from.
+> 
+> So I think that merely cleaning up the code wouldn't be sufficient.
 
-That is why you should check grub_errno too. In general "man strtoull"
-is your friend. However, I agree that this does not prevent against
-overflows later. So, I think we should have error checks for
-grub_strtoull() to detect incorrect input and further some other checks
-for overflows in math if needed. Potentially we can use only the latter
-if we put these protection properly.
+Adding the flag is something optional, and otherwise the data passed is
+the same.
 
-> >> error, how do you know that a segment.size of 3 or 128 won't cause a
-> >> crash? I don't have good answers to these questions.  If grub does
-> >
-> > This question is more difficult and I am afraid that you are right.
-> >
-> >> crash, then a bug has been exposed in grub which should be fixed.
-> >
-> > If possible we should prevent against the crashes but I am also aware
-> > that it is not always feasible to predict when the GRUB will crash.
->
-> It would be good to detect where grub is crashing because there might
-> be other ways to trigger such a crash (perhaps through loopback?)
+If you read PReP either pass the whole thing if it is smaller than 32MB
+or you pass the first 32MB and append the signature (if it exists), and
+there is quirky case when the signature crosses the boundary of your
+'maximum binary size'. This quirky case is caused by another layering
+violation - the code is reading something it does not understand from
+the partition.
 
-Yeah, but I think we get back to tests here...
+Thanks
 
-[...]
+Michal
 
-> >> Since you seem to have a clear idea of what should be done here,
-> >> perhaps you insert a patch to your liking?  Or just tell me exactly
-> >> what you think should be done to protect against crashes.  I can just
-> >> add a zero check if that's what you want.  But that just adding a
-> >> "check" to check a box and make people feel safe and comfortable that
+> 
+> Kind regards,
+> Daniel
+> 
 > >
-> > I am not interested in adding `"check" to check a box`...
+> > Thanks
 > >
-> >> something is being done, when in fact it may do little to fix a
-> >> potential crash.  When you say "somebody feeds it with invalid data", I
-> >> take you to be concerned about someone maliciously crafting data to
-> >> exploit grub, in which case a more in-depth audit of the use of
+> > Michal
 > >
-> > Yep...
-> >
-> >> total_length and offset should be done.  Perhaps a compromise would be
-> >
-> > That would be perfect.
-> >
-> >> a comment saying "FIXME: Verify that grub does not crash for any value
-> >> of total_length, offset, and sector_size combination."
-> >
-> > OK but I would be more happy if you add to the compromise a promise that
-> > you will continue the work on the functional testing mentioned above... :-)
->
-> Hmm, let me look into it before making a promise. The part with the
-> most work will be adding the ability to create LUKS2 devices that
-> cryptsetup does not currently allow (eg. One with a zero length
-> segment or something grub_strtoull() will error on).
-
-Could not you create correct image and break it later by overwriting
-some parts of it?
-
-> >> Honestly, I'm frustrated at how much time this whole patch series is
-> >> requiring of me and dragging on. I feel like this patch is being held
-> >
-> > This is partially by my lack of time. However, I hope it will be
-> > changing. Anyway, sorry about the delays on my side.
-> >
-> >> hostage in order to strong-arm me in to fixing something unrelated to
-> >> my patch.
-> >
-> > I think it is related to some extend. Anyway, I am open to discuss any
-> > solution to this issue except ignoring it. Though I think we are close
-> > to the compromise... :-)
->
-> I think a good compromise would be to error on segments where offset >
-> segment.size and crypt->total_length == 0. And to add a  fixme comment
-> to handle the overflow case for grub_strtoull() better. Overflow won't
-> cause a crash, just the area larger than the overflow amount to be
-> inaccessible. And I don't think we need the previously mentioned
-> fixme, but I'm not opposed to adding it.
-
-Make sense for me.
-
-Daniel
+> >> 
+> >> We can still support multiple signers disjoint in time with the scheme I
+> >> suggest at
+> >> https://lists.gnu.org/archive/html/grub-devel/2020-09/msg00081.html
+> >> although I do agree it's ugly in its own separate way.
+> >> 
+> >> Kind regards,
+> >> Daniel
+> >> 
+> >> >> The disadvantage is that for signed grub dd is no longer an alternative
+> >> >> to grub-install.
+> >> >>
+> >> >> There was also concern about distinguishing signed and un-signed grub.
+> >> >> That is that writing an un-signed grub might lease a stale signature
+> >> >> leading to an error.
+> >> >>
+> >> >> However, secure boot is something that should be enabled or disabled in
+> >> >> firmware settings, and not triggered by the PPeP partition containing a
+> >> >> signature. 
+> >> >>
+> >> >> When secure boot is enabled checking the grub signature is required and
+> >> >> un-signed grub is invalid. When secure boot is disabled the signature
+> >> >> is irrelevant and stale signature should not cause any error.
+> >> >
+> >> > What I'm concerned about here - and it's possible I explained it poorly
+> >> > at Plumbers - is how a systems administrator would distinguish between
+> >> > having accidentally installed an unsigned grub, and having installed a
+> >> > grub with a broken or untrusted signature.
+> >> >
+> >> > Having said that, ...
+> >> >
+> >> >> grub-install can also remove the signature magic when installing
+> >> >> un-signed grub for consistency. Users using dd to install un-signed
+> >> >> grub might still have an old signature at the end of the partition.
+> >> >
+> >> > if we make grub-install do the right thing, I think that sufficiently
+> >> > mitigates my concern.
+> >> >
+> >> > Thanks again, and I'll let you know how I get on shortly.
+> >> >
+> >> > Kind regards,
+> >> > Daniel
 
