@@ -1,45 +1,83 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kaN91-0000rc-W5
-	for mharc-grub-devel@gnu.org; Wed, 04 Nov 2020 13:04:28 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42858)
+	id 1kagjS-00005b-GF
+	for mharc-grub-devel@gnu.org; Thu, 05 Nov 2020 09:59:22 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50922)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <msuchanek@suse.de>) id 1kaN8u-0000qd-KZ
- for grub-devel@gnu.org; Wed, 04 Nov 2020 13:04:21 -0500
-Received: from mx2.suse.de ([195.135.220.15]:43250)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <msuchanek@suse.de>) id 1kaN8q-0004gs-AU
- for grub-devel@gnu.org; Wed, 04 Nov 2020 13:04:20 -0500
-X-Virus-Scanned: by amavisd-new at test-mx.suse.de
-Received: from relay2.suse.de (unknown [195.135.221.27])
- by mx2.suse.de (Postfix) with ESMTP id 55C47AF3D;
- Wed,  4 Nov 2020 18:04:13 +0000 (UTC)
-Date: Wed, 4 Nov 2020 19:04:11 +0100
-From: Michal =?iso-8859-1?Q?Such=E1nek?= <msuchanek@suse.de>
-To: Daniel Axtens <dja@axtens.net>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 0/3] Add support for signing grub with an appended
- signature
-Message-ID: <20201104180411.GP29778@kitsune.suse.cz>
-References: <20201016132038.4f48eea9@naga.suse.cz>
- <871rhuwi80.fsf@dja-thinkpad.axtens.net>
- <87lffyvqde.fsf@dja-thinkpad.axtens.net>
- <20201022111457.GQ29778@kitsune.suse.cz>
- <87ft65v73t.fsf@dja-thinkpad.axtens.net>
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1kagjR-00005G-V9
+ for grub-devel@gnu.org; Thu, 05 Nov 2020 09:59:21 -0500
+Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:50940)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
+ (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
+ id 1kagjN-00074g-Va
+ for grub-devel@gnu.org; Thu, 05 Nov 2020 09:59:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+ s=mimecast20190719; t=1604588354;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=D1pTn5GWw248VVEX07QoyHKqxYSwuVZyOvMTH2nHIvk=;
+ b=Vi8gWHOqcUo0sLuAIlzIFlGBXEMhIYV4/fNeCnOjAkUmhxn/XSsomOvSLYEoSUGeQN+ofX
+ hoLPoMnOwCyjvtfcgNvYUZBTqA8pP2N+VKTBVwiPVqgFm5wmyt8z4zT1arozaawIAYnKvM
+ /4GCJt5wQYOX1fXiXirk4t3lDrxLHi8=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-585-mk2qhUbLPnyw2MUkl6G5_Q-1; Thu, 05 Nov 2020 09:59:13 -0500
+X-MC-Unique: mk2qhUbLPnyw2MUkl6G5_Q-1
+Received: by mail-wr1-f70.google.com with SMTP id t11so822159wrv.10
+ for <grub-devel@gnu.org>; Thu, 05 Nov 2020 06:59:12 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=D1pTn5GWw248VVEX07QoyHKqxYSwuVZyOvMTH2nHIvk=;
+ b=IagQBeZdydhWqlVewN+V9xlMRRQrnhxoulS6bWyxQt38l+tbAkKs0NFMQLrS9dzbWR
+ d38XSdU1X2uT2uMhZecvFlkeXglKJHNjXiNSIdzHap8aqvTMku8k3UJYn+2CgF7LleWF
+ T8Xjs/Yd2ktqlIV5u7WzqPEMW3MmazRCvu/yDbTKRTsssRk/ei4eQ6iRY4P4bOroSmoF
+ uAm1AdFqYafdVQ7pmU03w6/BxfzJAo/oUhTDkZnHFS+/BNsG4mxE8yqtS/0Wb14BuehU
+ PUuS5qBDhOz3hSbcZetrUCQgT0uie2wGbY84QtT1wDKRgqBORfkl5ouKGjJjpKNA6qlX
+ 89Dw==
+X-Gm-Message-State: AOAM53216bvc7OkXemoqM8vDuCYfO03N5+A2VN9Z8ryUvmhLGjzFBfsr
+ /4ymFME+Cd4DFF2hrbLC4AItV/AWEmTInIzhYXNwp5PVnbh5GpcOjuB4EPRN4U31BENaKH47xzk
+ gsG7Dr9h7xr4=
+X-Received: by 2002:a5d:54c1:: with SMTP id x1mr3694134wrv.172.1604588351634; 
+ Thu, 05 Nov 2020 06:59:11 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJwpx1StceMjDJ8pqBXiWie7Z2eBfCLKKZ8ROV/Rw9cHcmZmbYox0+Ad9Q3BppKfLOwZvihOUQ==
+X-Received: by 2002:a5d:54c1:: with SMTP id x1mr3694121wrv.172.1604588351478; 
+ Thu, 05 Nov 2020 06:59:11 -0800 (PST)
+Received: from minerva.redhat.com ([92.176.231.106])
+ by smtp.gmail.com with ESMTPSA id e5sm2671597wrw.93.2020.11.05.06.59.09
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 05 Nov 2020 06:59:10 -0800 (PST)
+From: Javier Martinez Canillas <javierm@redhat.com>
+To: grub-devel@gnu.org
+Cc: Daniel Kiper <daniel.kiper@oracle.com>,
+ Javier Martinez Canillas <javierm@redhat.com>
+Subject: [PATCH 2/2] arm: Include missing <grub/symbol.h> header
+Date: Thu,  5 Nov 2020 15:58:57 +0100
+Message-Id: <20201105145857.1136767-2-javierm@redhat.com>
+X-Mailer: git-send-email 2.28.0
+In-Reply-To: <20201105145857.1136767-1-javierm@redhat.com>
+References: <20201105145857.1136767-1-javierm@redhat.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <87ft65v73t.fsf@dja-thinkpad.axtens.net>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-Received-SPF: pass client-ip=195.135.220.15; envelope-from=msuchanek@suse.de;
- helo=mx2.suse.de
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/03 22:34:35
-X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x (no timestamps) [generic]
-X-Spam_score_int: -41
-X-Spam_score: -4.2
-X-Spam_bar: ----
-X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_MED=-2.3,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Authentication-Results: relay.mimecast.com;
+ auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
+X-Mimecast-Spam-Score: 0
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=216.205.24.124; envelope-from=javierm@redhat.com;
+ helo=us-smtp-delivery-124.mimecast.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/05 01:14:53
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -52,175 +90,38 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 04 Nov 2020 18:04:22 -0000
+X-List-Received-Date: Thu, 05 Nov 2020 14:59:22 -0000
 
-On Fri, Oct 23, 2020 at 04:33:58PM +1100, Daniel Axtens wrote:
-> Hi Michal,
-> 
-> >> So grub is usually loaded from the PReP partition if you are booting
-> >> from disk. But, if you are booting from a CD/USB/etc, we first parse
-> >> /ppc/boot-info.txt and then load whatever file it identifies. If you're
-> >> netbooting we load the file we get from the network.
-> >> 
-> >> One strength of the ELF-note based scheme is that verification of the
-> >> appended signature is exactly the same in all these scenarios, and in
-> >> each case it can live entirely in the ELF parsing and loading code.
-> >> 
-> >> In contrast, if we don't have an elf note, we have to handle PReP
-> >> partitions, CHRP boot-info.txt and netboot separately. At least in the
-> >> PReP case we also have to do parse enough of the ELF header to determine
-> >> how much data we need to be hashing for signature verification, and this
-> >> crosses a couple of previously separate steps of the process.
-> >> 
-> >> To illustrate from SLOF, currently the ELF note stuff lives almost
-> >> entirely in elf32.c, but for the scheme you describe we need to patch
-> >> load-from-dos-boot-partition, load-from-gpt-prep-partition, whatever
-> >> code we use for where we boot a file directly from disk for CHRP
-> >> boot-info.txt loading, and something somewhere in the netboot code.
-> >
-> > Why do you have to handle different boot media separately, though?
-> >
-> > There is this bug, supposedly in 'old firmware' that when the PReP
-> > partition is large (gigabytes in size) the firmware crashes trying to
-> > load the whole thing to memory and hand it over to the elf parser. If
-> > this is fixed today you need to parse the header anyway to know how much
-> > to load, or you need to just hand over some handle to the partition and
-> > let the elf parser do the reading.
-> 
-> Hmm, I will pass this on to the enterprise/proprietary Partiton Firmware
-> (PFW) team to confirm that it's been fixed.
-> 
-> It won't affect (at least modern versions of) SLOF, as SLOF caps the
-> amount of PReP partition that it reads at 32MB. It reads min(partition
-> size, 32MB) and passes that to the ELF loader. (I suppose that will
-> break if a bootloader ever grows to be > 32MB, but most distros only
-> allocate something like 8MB to PReP today, so you'd hit partition size
-> limits first anyway.)
-> 
-> > The appended signature format is exactly the same in each case: there is
-> > a container such as a partition, a file, or a block of memory that has
-> > an elf binary at the start, optional padding, and optinal signature at
-> > the end. There is nothing stopping the elf parser from parsing both
-> > the elf header and the signature footer when it gets the data.
-> 
-> Reflecting on it, the proposed new design is also pretty quirky.
-> 
-> The existing appended signature format is:
-> 
->  data || pkcs7 || metadata || magic
-> 
-> If you strip off the signature, only the data remains, which you can
-> immediately calculate the hash on and verify the signature. The ELF note
-> format perserves this property.
-> 
-> Moving the signature to the end of the PReP partition gives you:
-> 
->   data || [padding] || pkcs7 || metadata || magic
-> 
-> Once you've stripped off the signature, you now need an extra processing
-> step to strip off the padding. And - unusually for appended signatures -
-> you need to know about the format of the data to distinguish data from
-> padding.
+The header uses the EXPORT_FUNC() macro defined in <grub/types.h> but
+doens't include it, which leads to the following compile error on arm:
 
-And you need to know about the format of the data to make use of it -
-specifically to execute it as an ELF binary, anyway.
+../include/grub/cpu/system.h:12:13: error: ‘EXPORT_FUNC’ declared as function returning a function
+   12 | extern void EXPORT_FUNC(grub_arm_disable_caches_mmu) (void);
+      |             ^~~~~~~~~~~
+../include/grub/cpu/system.h:12:1: warning: parameter names (without types) in function declaration
+   12 | extern void EXPORT_FUNC(grub_arm_disable_caches_mmu) (void);
+      | ^~~~~~
+make[3]: *** [Makefile:36581: kern/efi/kernel_exec-sb.o] Error 1
 
-> 
-> > In the case of the partition containing the elf binary it is expected
-> > that the padding is non-zero, in the other cases having padding is
-> > suspicious.
-> >
-> > In the case of a partition you have to read the data in some
-> > device-specific sectors while files can be read at arbitrary sized
-> > chunks.
-> >
-> > If you choose to write separate code to fetch the elf binary from
-> > different media due to these differences then these separate code paths
-> > must be adjusted. However, that is inherent to lack of suitable
-> > abstraction in the code, and not the appended signature format.
-> >
-> > I think it is more productive to clean up the code to handle all media
-> > the same way rather than inventing new unique quirky and deficient
-> > signature format.
-> 
-> You would need to handle the new padding at some stage in the pipeline,
-> and that pipeline stage needs to know how to read an ELF header. So I
-> agree that it would be logical to put signature verification in the ELF
-> parsing stage.
-> 
-> However, if you want to flag the existence of padding in non-PReP cases
-> - either to reject it or warn about it - then the signature verifier
-> needs to know if it's parsing a PReP partition. If the signature
-> validation lives in the ELF parser, you now need to tell the ELF parser
-> that you are parsing a PReP partion. This seems like an abstraction or
-> layering problem - the ELF parser shouldn't need to know or care where
-> the ELF binary comes from.
-> 
-> So I think that merely cleaning up the code wouldn't be sufficient.
+Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+---
 
-Adding the flag is something optional, and otherwise the data passed is
-the same.
+ include/grub/arm/system.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-If you read PReP either pass the whole thing if it is smaller than 32MB
-or you pass the first 32MB and append the signature (if it exists), and
-there is quirky case when the signature crosses the boundary of your
-'maximum binary size'. This quirky case is caused by another layering
-violation - the code is reading something it does not understand from
-the partition.
+diff --git a/include/grub/arm/system.h b/include/grub/arm/system.h
+index f62c18c13a8..f15ce9751a5 100644
+--- a/include/grub/arm/system.h
++++ b/include/grub/arm/system.h
+@@ -1,6 +1,7 @@
+ #ifndef GRUB_SYSTEM_CPU_HEADER
+ #define GRUB_SYSTEM_CPU_HEADER
+ 
++#include <grub/symbol.h>
+ #include <grub/types.h>
+ 
+ enum
+-- 
+2.28.0
 
-Thanks
-
-Michal
-
-> 
-> Kind regards,
-> Daniel
-> 
-> >
-> > Thanks
-> >
-> > Michal
-> >
-> >> 
-> >> We can still support multiple signers disjoint in time with the scheme I
-> >> suggest at
-> >> https://lists.gnu.org/archive/html/grub-devel/2020-09/msg00081.html
-> >> although I do agree it's ugly in its own separate way.
-> >> 
-> >> Kind regards,
-> >> Daniel
-> >> 
-> >> >> The disadvantage is that for signed grub dd is no longer an alternative
-> >> >> to grub-install.
-> >> >>
-> >> >> There was also concern about distinguishing signed and un-signed grub.
-> >> >> That is that writing an un-signed grub might lease a stale signature
-> >> >> leading to an error.
-> >> >>
-> >> >> However, secure boot is something that should be enabled or disabled in
-> >> >> firmware settings, and not triggered by the PPeP partition containing a
-> >> >> signature. 
-> >> >>
-> >> >> When secure boot is enabled checking the grub signature is required and
-> >> >> un-signed grub is invalid. When secure boot is disabled the signature
-> >> >> is irrelevant and stale signature should not cause any error.
-> >> >
-> >> > What I'm concerned about here - and it's possible I explained it poorly
-> >> > at Plumbers - is how a systems administrator would distinguish between
-> >> > having accidentally installed an unsigned grub, and having installed a
-> >> > grub with a broken or untrusted signature.
-> >> >
-> >> > Having said that, ...
-> >> >
-> >> >> grub-install can also remove the signature magic when installing
-> >> >> un-signed grub for consistency. Users using dd to install un-signed
-> >> >> grub might still have an old signature at the end of the partition.
-> >> >
-> >> > if we make grub-install do the right thing, I think that sufficiently
-> >> > mitigates my concern.
-> >> >
-> >> > Thanks again, and I'll let you know how I get on shortly.
-> >> >
-> >> > Kind regards,
-> >> > Daniel
 
