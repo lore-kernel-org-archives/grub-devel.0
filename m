@@ -1,69 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kb76Q-0002DW-Gi
-	for mharc-grub-devel@gnu.org; Fri, 06 Nov 2020 14:08:50 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34934)
+	id 1kbG8f-0008MN-G3
+	for mharc-grub-devel@gnu.org; Fri, 06 Nov 2020 23:47:45 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45326)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kb76P-0002CR-56
- for grub-devel@gnu.org; Fri, 06 Nov 2020 14:08:49 -0500
-Received: from mail-pf1-x441.google.com ([2607:f8b0:4864:20::441]:40545)
+ id 1kbG8Y-0008KL-0a
+ for grub-devel@gnu.org; Fri, 06 Nov 2020 23:47:39 -0500
+Received: from mail-oi1-x22f.google.com ([2607:f8b0:4864:20::22f]:42333)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kb76M-00029g-Ms
- for grub-devel@gnu.org; Fri, 06 Nov 2020 14:08:48 -0500
-Received: by mail-pf1-x441.google.com with SMTP id 72so2219245pfv.7
- for <grub-devel@gnu.org>; Fri, 06 Nov 2020 11:08:46 -0800 (PST)
+ id 1kbG8T-0002nj-Li
+ for grub-devel@gnu.org; Fri, 06 Nov 2020 23:47:36 -0500
+Received: by mail-oi1-x22f.google.com with SMTP id w145so3775514oie.9
+ for <grub-devel@gnu.org>; Fri, 06 Nov 2020 20:47:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=Wgwwth3Zt7YNUxxgOOXN6nbqUZDOBkcW2VGxCgIIfQ4=;
- b=EBmsdNn1kh7g/CMIbiGkNe13rjXOHnkyiOd8Dun2rw0xR45uIB77qNKRl2oeIB9Lp9
- sTB5VPBMlb1ovlRyGgjztjPtUsjnRUTnt8YaksXmgffg7RxBWoQXwkwf6R+6NekrWcky
- ybkv9hV9M2j7BILEusGGRvCrewl29VwEzWcMVrYWO4ZgaQ9TB4LYlbnUymqGZs+Ly9SY
- e9UnWT66QsMHkB3gJQf2ZmHcR/kZE/RYfsRPgsWtRRefhwtwTqBZ59V1VrfAl5AdeuAZ
- lCQ1/iD6Qi2L649V1WS+OH16CTRvi1lLCGKKKRexorQPUje6+8LyPOoqHPAqvSqhv0fn
- 3wgA==
+ bh=VUt5zsBMEBAGLUBQt/ycSQ1EgSuX7K0ZDTBifIGetuU=;
+ b=uR1Vbf/9aXXIdX7kHfQd/V1wW/fnKuA9U7WlpCbjDAN8moBaMGZy4fEZAxA1U53S0H
+ ssDb2uov/qb3VL/XZDYc33nIgMsnX3YibGGrTUY8t7/Kh6vUR1bnNwO9l/PIo26TjLbx
+ IRyaUUk8rwTxGUQysEzubHws1ZrpibPbAW9Ywiffx+ewnhOjDeL/0uKKWd43codGbvxB
+ sxlH7Pg+ULxMa7VPFkcjeZ1O0Xnz8p4LhG9ZatZ0AoZJTKhGsTEhIXv4vX3HT8BHKTdk
+ oViSF/Vb4KC0epOjNMoUSsnfKu3WiQ7xMvN/EIXg0c80kbtP+/HaHx5VUx9ZOC2cciMt
+ fCeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=Wgwwth3Zt7YNUxxgOOXN6nbqUZDOBkcW2VGxCgIIfQ4=;
- b=SmpFxTofr1wtFCb86/qYx0aDvWxg4n0yY5teyWMXQXHrEF5t/w9i+S3hNgyXf1Zdtx
- TmJutcLTEp9kTARi9rol95eeCEaIMGfFLrXyrsz6PV0MWV+cdYijdoL8uY/zLdJcVcMG
- fH7pYW6Jnr0dTOg5YJRLjOwo+nXIYRwjfzwmaiD4UIX7/px6o5szSt8Me4j70cWAXJjJ
- Zwl6kx71Q/HFHEIQU1ZvjhVqyGq3kvJ6yCTaRdg3hMJHg2bis3HpOhLHPiT4XuGW76PN
- OcQ3C/Uz6M2o2slx17kMA2/MzDZd5vUFd3VL6DqtM39/U8dA2wKWRKIs3cD38jUBEWnZ
- kuMg==
-X-Gm-Message-State: AOAM530//vg3+to+F6QZxrIQc4a1vTTQlR5K3pGdr6kG6XYXiKzdHZNZ
- ZFqhrFO4zVsFzJh58xin9bzb7LU2Taqa/kOl
-X-Google-Smtp-Source: ABdhPJzkHnnzrbZBY+AIY5YtlIYNARIy39xq+airurKamcs3JPgMugYzWIDGw7VEAbdGd8QDYfkFPA==
-X-Received: by 2002:a17:90b:1098:: with SMTP id
- gj24mr1083370pjb.140.1604689724897; 
- Fri, 06 Nov 2020 11:08:44 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([136.49.44.103])
- by smtp.gmail.com with ESMTPSA id 5sm3018337pfx.63.2020.11.06.11.08.40
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=VUt5zsBMEBAGLUBQt/ycSQ1EgSuX7K0ZDTBifIGetuU=;
+ b=Od+ceOMNwEBaZoo0QyhPYAI2okMyxam8jZCTeS8WbHY9C5+9QEaKryTL2fP02FmA+x
+ 5Man+hqq8esiX9CM/dhy7kDKc7YZaqIwiy5TWn3NHgd0S24bQbpMUagoHzMn4hIqFKOg
+ QbbbFIBOCTxaE50BY59jyCKWaVuU5DACkd81u4hGhjf0i/7R9Y41qh69gdbfotrZmeoC
+ /zs4lLlMTCfBrjoEbOHe2GQ5Ah8z3LzJgf0Oksz17db3GZ24+EPwRHKdiObxLRSxQzzA
+ Rmj6fD3IcxCh8dnuz32xILZTC0sl+gKsyp/wYN/e1yMnIAraIKN1VaRMaTwDB49T+7oQ
+ LGzA==
+X-Gm-Message-State: AOAM533RqZRpqzWVYoyJ/uXE9Lnl5Q+LVRtN8Py8PKqoDHN1I8wvcxjB
+ NdaKv85P+q/hUFahHFRQeYwxWy94a+F2CGWs
+X-Google-Smtp-Source: ABdhPJzO/1Rv3NX4oi/rgfmHazyOZEfXUSvz3U8pnLwSrNTSi1qw0RRm8DwdLYRKQ6EfK/apf7jZCQ==
+X-Received: by 2002:aca:486:: with SMTP id 128mr3188693oie.19.1604724451327;
+ Fri, 06 Nov 2020 20:47:31 -0800 (PST)
+Received: from localhost.localdomain ([136.49.44.103])
+ by smtp.gmail.com with ESMTPSA id x25sm836888oie.17.2020.11.06.20.47.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 06 Nov 2020 11:08:44 -0800 (PST)
-Date: Fri, 6 Nov 2020 13:08:28 -0600
+ Fri, 06 Nov 2020 20:47:30 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v3 06/10] cryptodisk: Properly handle non-512 byte sized
- sectors.
-Message-ID: <20201106130810.54c48e31@crass-HP-ZBook-15-G2>
-In-Reply-To: <20201030204714.dslalmta4ayavnk7@tomti.i.net-space.pl>
-References: <20201009100122.GH2088@tanuki>
- <cover.1603148098.git.development@efficientek.com>
- <6fe26ba56862040d53b03d3d83f393e89156505b.1603148099.git.development@efficientek.com>
- <20201030204714.dslalmta4ayavnk7@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+To: grub-devel@gnu.org
+Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH v4 00/15] Cryptodisk fixes for v2.06 redux
+Date: Fri,  6 Nov 2020 22:44:20 -0600
+Message-Id: <cover.1604723348.git.development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
+In-Reply-To: <cover.1603148098.git.development@efficientek.com>
+References: <cover.1603148098.git.development@efficientek.com>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::441;
- envelope-from=development@efficientek.com; helo=mail-pf1-x441.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::22f;
+ envelope-from=development@efficientek.com; helo=mail-oi1-x22f.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -18
@@ -84,133 +78,383 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 06 Nov 2020 19:08:49 -0000
+X-List-Received-Date: Sat, 07 Nov 2020 04:47:39 -0000
 
-On Fri, 30 Oct 2020 21:47:14 +0100
-Daniel Kiper <dkiper@net-space.pl> wrote:
-
-> On Mon, Oct 19, 2020 at 06:09:54PM -0500, Glenn Washburn wrote:
-> > By default, dm-crypt internally uses an IV that corresponds to
-> > 512-byte sectors, even when a larger sector size is specified. What
-> > this means is that when using a larger sector size, the IV is
-> > incremented every sector. However, the amount the IV is incremented
-> > is the number of 512 byte blocks in a sector (ie 8 for 4K sectors).
-> > Confusingly the IV does not corespond to the number of, for
-> > example, 4K sectors. So each 512 byte cipher block in a sector will
-> > be encrypted with the same IV and the IV will be incremented
-> > afterwards by the number of 512 byte cipher blocks in the sector.
-> >
-> > There are some encryption utilities which do it the intuitive way
-> > and have the IV equal to the sector number regardless of sector
-> > size (ie. the fifth sector would have an IV of 4 for each cipher
-> > block). And this is supported by dm-crypt with the iv_large_sectors
-> > option and also cryptsetup as of 2.3.3 with the --iv-large-sectors,
-> > though not with LUKS headers (only with --type plain). However,
-> > support for this has not been included as grub does not support
-> > plain devices right now.
-> >
-> > One gotcha here is that the encrypted split keys are encrypted with
-> > a hard- coded 512-byte sector size. So even if your data is
-> > encrypted with 4K sector sizes, the split key encrypted area must
-> > be decrypted with a block size of 512 (ie the IV increments every
-> > 512 bytes). This made these changes less aestetically pleasing than
-> > desired.
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/disk/cryptodisk.c | 52
-> > ++++++++++++++++++++++--------------- grub-core/disk/luks.c       |
-> >  5 ++-- grub-core/disk/luks2.c      |  7 ++++-
-> >  include/grub/cryptodisk.h   |  8 +++++-
-> >  4 files changed, 47 insertions(+), 25 deletions(-)
-> >
-> > diff --git a/grub-core/disk/cryptodisk.c
-> > b/grub-core/disk/cryptodisk.c index a3d672f68..623f0f396 100644
-> > --- a/grub-core/disk/cryptodisk.c
-> > +++ b/grub-core/disk/cryptodisk.c
-> > @@ -224,7 +224,8 @@ lrw_xor (const struct lrw_sector *sec,
-> >  static gcry_err_code_t
-> >  grub_cryptodisk_endecrypt (struct grub_cryptodisk *dev,
-> >  			   grub_uint8_t * data, grub_size_t len,
-> > -			   grub_disk_addr_t sector, int do_encrypt)
-> > +			   grub_disk_addr_t sector, grub_size_t
-> > log_sector_size,
-> > +			   int do_encrypt)
-> >  {
-> >    grub_size_t i;
-> >    gcry_err_code_t err;
-> > @@ -237,7 +238,7 @@ grub_cryptodisk_endecrypt (struct
-> > grub_cryptodisk *dev, return (do_encrypt ? grub_crypto_ecb_encrypt
-> > (dev->cipher, data, data, len) : grub_crypto_ecb_decrypt
-> > (dev->cipher, data, data, len));
-> >
-> > -  for (i =3D 0; i < len; i +=3D (1U << dev->log_sector_size))
-> > +  for (i =3D 0; i < len; i +=3D (1U << log_sector_size))
-> >      {
-> >        grub_size_t sz =3D ((dev->cipher->cipher->blocksize
-> >  			 + sizeof (grub_uint32_t) - 1)
-> > @@ -270,7 +271,7 @@ grub_cryptodisk_endecrypt (struct
-> > grub_cryptodisk *dev, if (!ctx)
-> >  	      return GPG_ERR_OUT_OF_MEMORY;
-> >
-> > -	    tmp =3D grub_cpu_to_le64 (sector <<
-> > dev->log_sector_size);
-> > +	    tmp =3D grub_cpu_to_le64 (sector << log_sector_size);
-> >  	    dev->iv_hash->init (ctx);
-> >  	    dev->iv_hash->write (ctx, dev->iv_prefix,
-> > dev->iv_prefix_len); dev->iv_hash->write (ctx, &tmp, sizeof (tmp));
-> > @@ -281,14 +282,23 @@ grub_cryptodisk_endecrypt (struct
-> > grub_cryptodisk *dev, }
-> >  	  break;
-> >  	case GRUB_CRYPTODISK_MODE_IV_PLAIN64:
-> > -	  iv[1] =3D grub_cpu_to_le32 (sector >> 32);
-> > -	  /* FALLTHROUGH */
-> >  	case GRUB_CRYPTODISK_MODE_IV_PLAIN:
-> > -	  iv[0] =3D grub_cpu_to_le32 (sector & 0xFFFFFFFF);
-> > +	  /*
-> > +	   * The IV is a 32 or 64 bit value of the dm-crypt native
-> > sector
-> > +	   * number. If using 32 bit IV mode, zero out the most
-> > significant
-> > +	   * 32 bits.
-> > +	   */
-> > +	  {
-> > +	    grub_uint64_t *iv64 =3D (grub_uint64_t *)iv;
->=20
-> ./configure --target=3Darm-linux-gnueabihf --with-platform=3Dcoreboot ...
-> make
->=20
-> ...and you get this:
->=20
->   disk/cryptodisk.c: In function =E2=80=98grub_cryptodisk_endecrypt=E2=80=
-=99:
->   disk/cryptodisk.c:292:28: error: cast increases required alignment
-> of target type [-Werror=3Dcast-align] grub_uint64_t *iv64 =3D
-> (grub_uint64_t *)iv; ^
->   cc1: all warnings being treated as errors
->=20
-> I think every 32-bit build will/may fail. It seems to me that
->   (grub_uint64_t *)(void *) iv;
-> or
->   (grub_uint64_t *)(grub_addr_t) iv;
-> should help.
-
-I'm having issues building for arm-linux-gnueabihf, so I can't
-effectively test this.  This code does compile for
---target=3Di386 --with-platform=3Dpc, which I believe is 32-bit.
-
-Since I can't test your suggestion, I can't verify that it works.
-However, I suspect it may get rid of the compiler problem, but not
-solve the underlying issue, which is that iv may not be 8-byte aligned.
-My guess is that if the compiler message goes away you could get a
-crash at the next line if iv is not 8-byte aligned.  Can you see if the
-warning disappears if you define iv like this:
-
-  grub_uint32_t iv[(GRUB_CRYPTO_MAX_CIPHER_BLOCKSIZE + 3) / 4]
-  __attribute__((aligned(sizeof(grub_uint64_t))));
-
-I'm not sure the best way to handle this the "grub way". Do you see a
-better way to do this?
+Here we go again. I have not added RB sigs to any patches since I've had to
+modify them in moving them earlier in the patch set.  This would be the first
+three rename patches. The first two patches of v3 have been reworked into 5
+patches (05-09) which combine to be equivalent. Most of the changes since v3 are
+added error handling around luks2 cryptodisk setup. Also, I addressed an IV
+alignment issue in grub_cryptodisk_endecrypt for the
+GRUB_CRYPTODISK_MODE_IV_PLAIN* case, found by Daniel. I'm not sure it works
+(I can't reproduce the build error) or that its the desired way of doing it.
 
 Glenn
+
+Glenn Washburn (15):
+  cryptodisk: Rename total_length field in grub_cryptodisk_t to
+    total_sectors.
+  cryptodisk: Rename offset in grub_cryptodisk_t to offset_sectors.
+  luks2: Rename source disk variabled named 'disk' to 'source' as in
+    luks.c.
+  types: Define GRUB_CHAR_BIT based on compiler macro instead of using
+    literal.
+  luks2: Use correct index variable when looping in luks2_get_keyslot.
+  luks2: Rename variable i to keyslot_idx in luks2_get_keyslot.
+  luks2: Rename index variable j to i.
+  luks2: Split idx into three variables: keyslot_key, digest_key,
+    segment_key.
+  luks2: Improve error messages in luks2_get_keyslot.
+  luks2: Use more intuitive keyslot key instead of index when naming
+    keyslot.
+  cryptodisk: Replace some literals with constants in
+    grub_cryptodisk_endecrypt.
+  luks2: grub_cryptodisk_t->total_length is the max number of device
+    native sectors
+  cryptodisk: Properly handle non-512 byte sized sectors.
+  luks2: Better error handling when setting up the cryptodisk.
+  luks2: Error check segment.sector_size.
+
+ grub-core/disk/cryptodisk.c |  76 ++++++++++-------
+ grub-core/disk/geli.c       |   4 +-
+ grub-core/disk/luks.c       |   9 +-
+ grub-core/disk/luks2.c      | 165 +++++++++++++++++++++++++++---------
+ include/grub/cryptodisk.h   |  18 +++-
+ include/grub/misc.h         |   2 +
+ include/grub/types.h        |  15 +++-
+ 7 files changed, 205 insertions(+), 84 deletions(-)
+
+Range-diff against v3:
+ 5:  e8e069cae =  1:  90fedb50c cryptodisk: Fix cipher IV mode 'plain64' always being set as 'plain'.
+ 8:  28e0cac66 !  2:  d72632f3f cryptodisk: Rename total_length field in grub_cryptodisk_t to total_sectors.
+    @@ grub-core/disk/luks.c
+     @@ grub-core/disk/luks.c: configure_ciphers (grub_disk_t disk, const char *check_uuid,
+        newdev->offset = grub_be_to_cpu32 (header.payloadOffset);
+        newdev->source_disk = NULL;
+    -   newdev->log_sector_size = LUKS1_LOG_SECTOR_SIZE;
+    +   newdev->log_sector_size = 9;
+     -  newdev->total_length = grub_disk_get_size (disk) - newdev->offset;
+     +  newdev->total_sectors = grub_disk_get_size (disk) - newdev->offset;
+        grub_memcpy (newdev->uuid, uuid, sizeof (uuid));
+    @@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+            crypt->log_sector_size = sizeof (unsigned int) * 8
+      		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
+            if (grub_strcmp (segment.size, "dynamic") == 0)
+    --	crypt->total_length = (grub_disk_get_size (disk) >> (crypt->log_sector_size - disk->log_sector_size))
+    -+	crypt->total_sectors = (grub_disk_get_size (disk) >> (crypt->log_sector_size - disk->log_sector_size))
+    - 			       - crypt->offset;
+    +-	crypt->total_length = grub_disk_get_size (disk) - crypt->offset;
+    ++	crypt->total_sectors = grub_disk_get_size (disk) - crypt->offset;
+            else
+    --	crypt->total_length = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
+    -+	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
+    +-	crypt->total_length = grub_strtoull (segment.size, NULL, 10);
+    ++	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10);
+      
+            ret = luks2_decrypt_key (candidate_key, disk, crypt, &keyslot,
+      			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
+ 9:  74c6232c9 !  3:  d79204f6c cryptodisk: Rename offset in grub_cryptodisk_t to offset_sectors.
+    @@ grub-core/disk/luks.c: configure_ciphers (grub_disk_t disk, const char *check_uu
+     -  newdev->offset = grub_be_to_cpu32 (header.payloadOffset);
+     +  newdev->offset_sectors = grub_be_to_cpu32 (header.payloadOffset);
+        newdev->source_disk = NULL;
+    -   newdev->log_sector_size = LUKS1_LOG_SECTOR_SIZE;
+    +   newdev->log_sector_size = 9;
+     -  newdev->total_sectors = grub_disk_get_size (disk) - newdev->offset;
+     +  newdev->total_sectors = grub_disk_get_size (disk) - newdev->offset_sectors;
+        grub_memcpy (newdev->uuid, uuid, sizeof (uuid));
+    @@ grub-core/disk/luks.c: configure_ciphers (grub_disk_t disk, const char *check_uu
+     
+      ## grub-core/disk/luks2.c ##
+     @@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+    -       grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot.slot_key);
+    +       grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_SIZE"\n", i);
+      
+            /* Set up disk according to keyslot's segment. */
+     -      crypt->offset = grub_divmod64 (segment.offset, segment.sector_size, NULL);
+    @@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+            crypt->log_sector_size = sizeof (unsigned int) * 8
+      		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
+            if (grub_strcmp (segment.size, "dynamic") == 0)
+    - 	crypt->total_sectors = (grub_disk_get_size (disk) >> (crypt->log_sector_size - disk->log_sector_size))
+    --			       - crypt->offset;
+    -+			       - crypt->offset_sectors;
+    +-	crypt->total_sectors = grub_disk_get_size (disk) - crypt->offset;
+    ++	crypt->total_sectors = grub_disk_get_size (disk) - crypt->offset_sectors;
+            else
+    - 	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
+    + 	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10);
+      
+     
+      ## include/grub/cryptodisk.h ##
+10:  738fe0139 !  4:  cceded198 luks2: Rename source disk variabled named 'disk' to 'source' as in luks.c.
+    @@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+            crypt->log_sector_size = sizeof (unsigned int) * 8
+      		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
+            if (grub_strcmp (segment.size, "dynamic") == 0)
+    --	crypt->total_sectors = (grub_disk_get_size (disk) >> (crypt->log_sector_size - disk->log_sector_size))
+    -+	crypt->total_sectors = (grub_disk_get_size (source) >> (crypt->log_sector_size - source->log_sector_size))
+    - 			       - crypt->offset_sectors;
+    +-	crypt->total_sectors = grub_disk_get_size (disk) - crypt->offset_sectors;
+    ++	crypt->total_sectors = grub_disk_get_size (source) - crypt->offset_sectors;
+            else
+    - 	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
+    + 	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10);
+      
+     -      ret = luks2_decrypt_key (candidate_key, disk, crypt, &keyslot,
+     +      ret = luks2_decrypt_key (candidate_key, source, crypt, &keyslot,
+ -:  --------- >  5:  badbd93f8 types: Define GRUB_CHAR_BIT based on compiler macro instead of using literal.
+ 1:  80dd653c9 !  6:  4839ead9b luks2: Fix use of incorrect index and some grub_error() messages.
+    @@ Metadata
+     Author: Glenn Washburn <development@efficientek.com>
+     
+      ## Commit message ##
+    -    luks2: Fix use of incorrect index and some grub_error() messages.
+    +    luks2: Use correct index variable when looping in luks2_get_keyslot.
+     
+    -    When looping over the digests and segments, the loop variable is j, but the
+    -    variable i is used to index in the the digests and segments json array. The
+    -    variable i is the keyslot index. Similarly, there are several grub_error()
+    -    statements using the wrong index in constructing the error string.
+    +    The loop variable j should be used to index the digests and segments json
+    +    array, instead of the variable i, which is the keyslot index.
+     
+      ## grub-core/disk/luks2.c ##
+     @@ grub-core/disk/luks2.c: luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
+    @@ grub-core/disk/luks2.c: luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_d
+      
+            if ((d->keyslots & (1 << idx)))
+      	break;
+    -     }
+    -   if (j == size)
+    --      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot %"PRIuGRUB_SIZE);
+    -+      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot %"PRIuGRUB_SIZE, i);
+    - 
+    -   /* Get segment that matches the digest. */
+    -   if (grub_json_getvalue (&segments, root, "segments") ||
+    -       grub_json_getsize (&size, &segments))
+    +@@ grub-core/disk/luks2.c: luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
+          return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not get segments");
+    --  for (j = 0; j < size; j++)
+    -+  for (i = j, j = 0; j < size; j++)
+    +   for (j = 0; j < size; j++)
+          {
+     -      if (grub_json_getchild (&segment, &segments, i) ||
+     +      if (grub_json_getchild (&segment, &segments, j) ||
+    @@ grub-core/disk/luks2.c: luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_d
+      
+            if ((d->segments & (1 << idx)))
+      	break;
+    -     }
+    -   if (j == size)
+    --    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %"PRIuGRUB_SIZE);
+    -+    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %"PRIuGRUB_SIZE, i);
+    - 
+    -   return GRUB_ERR_NONE;
+    - }
+ 2:  e4cf8ab40 <  -:  --------- luks2: Improve readability in luks2_get_keyslot.
+ -:  --------- >  7:  21b745c11 luks2: Rename variable i to keyslot_idx in luks2_get_keyslot.
+ -:  --------- >  8:  21a3962b9 luks2: Rename index variable j to i.
+ -:  --------- >  9:  b3b361c49 luks2: Split idx into three variables: keyslot_key, digest_key, segment_key.
+ -:  --------- > 10:  8ac7af919 luks2: Improve error messages in luks2_get_keyslot.
+ 3:  1f65a04e0 ! 11:  31b9f0b83 luks2: Use more intuitive keyslot key instead of index when naming keyslot.
+    @@ Commit message
+         example, say you have a LUKS2 device with a key in slot 1 and slot 4. When
+         using the password for slot 4 to unlock the device, the messages using the
+         index of the keyslot will mention keyslot 1 (its a zero-based index).
+    -    Furthermore,with this change the keyslot number will align with the number
+    +    Furthermore, with this change the keyslot number will align with the number
+         used to reference the keyslot when using the --key-slot argument to
+         cryptsetup.
+     
+    @@ grub-core/disk/luks2.c: typedef struct grub_luks2_header grub_luks2_header_t;
+        grub_int64_t key_size;
+        grub_int64_t priority;
+        struct
+    +@@ grub-core/disk/luks2.c: typedef struct grub_luks2_keyslot grub_luks2_keyslot_t;
+    + 
+    + struct grub_luks2_segment
+    + {
+    ++  grub_uint64_t slot_key;
+    +   grub_uint64_t offset;
+    +   const char	*size;
+    +   const char	*encryption;
+    +@@ grub-core/disk/luks2.c: typedef struct grub_luks2_segment grub_luks2_segment_t;
+    + 
+    + struct grub_luks2_digest
+    + {
+    ++  grub_uint64_t slot_key;
+    +   /* Both keyslots and segments are interpreted as bitfields here */
+    +   grub_uint64_t	keyslots;
+    +   grub_uint64_t	segments;
+     @@ grub-core/disk/luks2.c: luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
+      {
+        grub_json_t keyslots, keyslot, digests, digest, segments, segment;
+    @@ grub-core/disk/luks2.c: luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_d
+      	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest index %"PRIuGRUB_SIZE, i);
+      
+     -      if ((d->keyslots & (1 << keyslot_key)))
+    ++      d->slot_key = digest_key;
+     +      if ((d->keyslots & (1 << k->slot_key)))
+      	break;
+          }
+    @@ grub-core/disk/luks2.c: luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_d
+      
+        /* Get segment that matches the digest. */
+        if (grub_json_getvalue (&segments, root, "segments") ||
+    -@@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+    +@@ grub-core/disk/luks2.c: luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
+    +           luks2_parse_segment (s, &segment))
+    + 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment index %"PRIuGRUB_SIZE, i);
+    + 
+    ++      s->slot_key = segment_key;
+    +       if ((d->segments & (1 << segment_key)))
+    + 	break;
+    +     }
+    +@@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t source,
+      
+            if (keyslot.priority == 0)
+      	{
+    @@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+     +      grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot.slot_key);
+      
+            /* Set up disk according to keyslot's segment. */
+    -       crypt->offset = grub_divmod64 (segment.offset, segment.sector_size, NULL);
+    -@@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+    +       crypt->offset_sectors = grub_divmod64 (segment.offset, segment.sector_size, NULL);
+    +@@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t source,
+      			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
+            if (ret)
+      	{
+    @@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+      	  continue;
+      	}
+      
+    -@@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+    +@@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t source,
+             * TRANSLATORS: It's a cryptographic key slot: one element of an array
+             * where each element is either empty or holds a key.
+             */
+ -:  --------- > 12:  87bafa5d9 cryptodisk: Replace some literals with constants in grub_cryptodisk_endecrypt.
+ 4:  fcb72f70d ! 13:  1bc8c867c luks2: grub_cryptodisk_t->total_length is the max number of device native sectors
+    @@ grub-core/disk/luks2.c: luks2_decrypt_key (grub_uint8_t *out_key,
+        const gcry_md_spec_t *hash;
+        gcry_err_code_t gcry_ret;
+        grub_err_t ret;
+    -@@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t disk,
+    +@@ grub-core/disk/luks2.c: luks2_recover_key (grub_disk_t source,
+            crypt->log_sector_size = sizeof (unsigned int) * 8
+      		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
+            if (grub_strcmp (segment.size, "dynamic") == 0)
+    --	crypt->total_length = grub_disk_get_size (disk) - crypt->offset;
+    -+	crypt->total_length = (grub_disk_get_size (disk) >> (crypt->log_sector_size - disk->log_sector_size))
+    -+			       - crypt->offset;
+    +-	crypt->total_sectors = grub_disk_get_size (source) - crypt->offset_sectors;
+    ++	crypt->total_sectors = (grub_disk_get_size (source) >> (crypt->log_sector_size - source->log_sector_size))
+    ++			       - crypt->offset_sectors;
+            else
+    --	crypt->total_length = grub_strtoull (segment.size, NULL, 10);
+    -+	crypt->total_length = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
+    +-	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10);
+    ++	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
+      
+    -       ret = luks2_decrypt_key (candidate_key, disk, crypt, &keyslot,
+    +       ret = luks2_decrypt_key (candidate_key, source, crypt, &keyslot,
+      			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
+ 6:  6fe26ba56 ! 14:  c3b6adaeb cryptodisk: Properly handle non-512 byte sized sectors.
+    @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_endecrypt (struct grub_cryptodisk *
+          {
+            grub_size_t sz = ((dev->cipher->cipher->blocksize
+      			 + sizeof (grub_uint32_t) - 1)
+    + 			/ sizeof (grub_uint32_t));
+    +-      grub_uint32_t iv[(GRUB_CRYPTO_MAX_CIPHER_BLOCKSIZE + 3) / 4];
+    ++      grub_uint32_t iv[(GRUB_CRYPTO_MAX_CIPHER_BLOCKSIZE + 3) / 4] __attribute__((aligned (sizeof (grub_uint64_t))));
+    + 
+    +       if (dev->rekey)
+    + 	{
+     @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_endecrypt (struct grub_cryptodisk *dev,
+      	    if (!ctx)
+      	      return GPG_ERR_OUT_OF_MEMORY;
+    @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_endecrypt (struct grub_cryptodisk *
+     -	  iv[1] = grub_cpu_to_le32 (sector >> 32);
+     -	  /* FALLTHROUGH */
+      	case GRUB_CRYPTODISK_MODE_IV_PLAIN:
+    --	  iv[0] = grub_cpu_to_le32 (sector & 0xFFFFFFFF);
+    +-	  iv[0] = grub_cpu_to_le32 (sector & GRUB_TYPE_U_MAX (iv[0]));
+     +	  /*
+     +	   * The IV is a 32 or 64 bit value of the dm-crypt native sector
+     +	   * number. If using 32 bit IV mode, zero out the most significant
+     +	   * 32 bits.
+     +	   */
+     +	  {
+    -+	    grub_uint64_t *iv64 = (grub_uint64_t *)iv;
+    ++	    grub_uint64_t *iv64 = (grub_uint64_t *) iv;
+     +	    *iv64 = grub_cpu_to_le64 (sector << (log_sector_size
+     +						 - GRUB_CRYPTODISK_IV_LOG_SIZE));
+     +	    if (dev->mode_iv == GRUB_CRYPTODISK_MODE_IV_PLAIN)
+    @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_endecrypt (struct grub_cryptodisk *
+     +	  }
+      	  break;
+      	case GRUB_CRYPTODISK_MODE_IV_BYTECOUNT64:
+    --	  iv[1] = grub_cpu_to_le32 (sector >> (32 - dev->log_sector_size));
+    ++	  /* The IV is the 64 bit byte offset of the sector. */
+    + 	  iv[1] = grub_cpu_to_le32 (sector >> (GRUB_TYPE_BITS (iv[1])
+    +-					       - dev->log_sector_size));
+     -	  iv[0] = grub_cpu_to_le32 ((sector << dev->log_sector_size)
+    -+	  iv[1] = grub_cpu_to_le32 (sector >> (32 - log_sector_size));
+    ++					       - log_sector_size));
+     +	  iv[0] = grub_cpu_to_le32 ((sector << log_sector_size)
+    - 				    & 0xFFFFFFFF);
+    + 				    & GRUB_TYPE_U_MAX (iv[0]));
+      	  break;
+      	case GRUB_CRYPTODISK_MODE_IV_BENBI:
+     @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_endecrypt (struct grub_cryptodisk *dev,
+    @@ grub-core/disk/cryptodisk.c: grub_cryptodisk_write (grub_disk_t disk, grub_disk_
+      ## grub-core/disk/luks.c ##
+     @@ grub-core/disk/luks.c: configure_ciphers (grub_disk_t disk, const char *check_uuid,
+            return NULL;
+    -   newdev->offset = grub_be_to_cpu32 (header.payloadOffset);
+    +   newdev->offset_sectors = grub_be_to_cpu32 (header.payloadOffset);
+        newdev->source_disk = NULL;
+     -  newdev->log_sector_size = 9;
+    -+  newdev->log_sector_size = LUKS1_LOG_SECTOR_SIZE;
+    -   newdev->total_length = grub_disk_get_size (disk) - newdev->offset;
+    ++  newdev->log_sector_size = GRUB_LUKS1_LOG_SECTOR_SIZE;
+    +   newdev->total_sectors = grub_disk_get_size (disk) - newdev->offset_sectors;
+        grub_memcpy (newdev->uuid, uuid, sizeof (uuid));
+        newdev->modname = "luks";
+     @@ grub-core/disk/luks.c: luks_recover_key (grub_disk_t source,
+    @@ grub-core/disk/luks.c: luks_recover_key (grub_disk_t source,
+      
+     -      gcry_err = grub_cryptodisk_decrypt (dev, split_key, length, 0);
+     +      gcry_err = grub_cryptodisk_decrypt (dev, split_key, length, 0,
+    -+					  LUKS1_LOG_SECTOR_SIZE);
+    ++					  GRUB_LUKS1_LOG_SECTOR_SIZE);
+            if (gcry_err)
+      	{
+      	  grub_free (split_key);
+    @@ grub-core/disk/luks2.c: luks2_decrypt_key (grub_uint8_t *out_key,
+     +   * regardless of encrypted data sector size.
+     +   */
+     +  gcry_ret = grub_cryptodisk_decrypt (crypt, split_key, k->area.size, 0,
+    -+				      LUKS1_LOG_SECTOR_SIZE);
+    ++				      GRUB_LUKS1_LOG_SECTOR_SIZE);
+        if (gcry_ret)
+          {
+            ret = grub_crypto_gcry_error (gcry_ret);
+    @@ include/grub/cryptodisk.h: typedef enum
+      #define GRUB_CRYPTODISK_MAX_UUID_LENGTH 71
+      
+     +/* LUKS1 specification defines the block size to always be 512 bytes. */
+    -+#define LUKS1_LOG_SECTOR_SIZE 9
+    ++#define GRUB_LUKS1_LOG_SECTOR_SIZE 9
+     +
+     +/* By default dm-crypt increments the IV every 512 bytes. */
+     +#define GRUB_CRYPTODISK_IV_LOG_SIZE 9
+ 7:  3918a9013 <  -:  --------- cryptodisk: Replace some literals with constants in grub_cryptodisk_endecrypt.
+ -:  --------- > 15:  f0758a06f luks2: Better error handling when setting up the cryptodisk.
+ -:  --------- > 16:  6ef5c9965 luks2: Error check segment.sector_size.
+-- 
+2.27.0
+
 
