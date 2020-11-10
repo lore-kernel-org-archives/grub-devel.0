@@ -1,49 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kcUvV-0005VL-6o
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:17 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40008)
+	id 1kcUvW-0005Z0-PB
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:18 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40038)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUvP-0005IG-QU
- for grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:11 -0500
-Received: from 1.mo69.mail-out.ovh.net ([178.33.251.173]:33406)
+ id 1kcUvT-0005Qw-Ax
+ for grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:15 -0500
+Received: from 1.mo178.mail-out.ovh.net ([178.33.251.53]:58534)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUvF-00031i-C0
- for grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:11 -0500
-Received: from player770.ha.ovh.net (unknown [10.109.146.132])
- by mo69.mail-out.ovh.net (Postfix) with ESMTP id 6ACC4A2A0F
- for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:46:57 +0100 (CET)
+ id 1kcUvP-00034G-Ex
+ for grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:14 -0500
+Received: from player770.ha.ovh.net (unknown [10.109.138.131])
+ by mo178.mail-out.ovh.net (Postfix) with ESMTP id 76012B5A5E
+ for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:47:09 +0100 (CET)
 Received: from 3mdeb.com (231.85-237-190.tkchopin.pl [85.237.190.231])
  (Authenticated sender: krystian.hebel@3mdeb.com)
- by player770.ha.ovh.net (Postfix) with ESMTPSA id 2900F181EAA1F;
- Tue, 10 Nov 2020 14:46:51 +0000 (UTC)
+ by player770.ha.ovh.net (Postfix) with ESMTPSA id 838BF181EABE7;
+ Tue, 10 Nov 2020 14:47:05 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-97G0023fd1e15c-c9d2-41b5-9608-359ca25696cd,
+ (GARM-97G002cef70a47-64b0-4745-aa00-45788157a406,
  5ACF1FF395264E632C6C78FAA4B0D4185B0C945F) smtp.auth=krystian.hebel@3mdeb.com
 From: Krystian Hebel <krystian.hebel@3mdeb.com>
 To: grub-devel@gnu.org
-Cc: Norbert Kaminski <norbert.kaminski@3mdeb.com>
-Subject: [GRUB PATCH RFC 13/22] i386/slaunch: Add basic platform support for
- secure launch
-Date: Tue, 10 Nov 2020 15:44:51 +0100
-Message-Id: <20201110144500.31606-14-krystian.hebel@3mdeb.com>
+Cc: Norbert Kaminski <norbert.kaminski@3mdeb.com>,
+ Krystian Hebel <krystian.hebel@3mdeb.com>
+Subject: [GRUB PATCH RFC 18/22] i386/slaunch: Add secure launch framework and
+ commands
+Date: Tue, 10 Nov 2020 15:44:56 +0100
+Message-Id: <20201110144500.31606-19-krystian.hebel@3mdeb.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
 References: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
-X-Ovh-Tracer-Id: 12095824174255037325
+X-Ovh-Tracer-Id: 12100327774149991309
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgedujedruddujedgieelucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecuqfggjfdpvefjgfevmfevgfenuceurghilhhouhhtmecuhedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmnecujfgurhephffvufffkffojghfsedttdertdertddtnecuhfhrohhmpefmrhihshhtihgrnhcujfgvsggvlhcuoehkrhihshhtihgrnhdrhhgvsggvlhesfehmuggvsgdrtghomheqnecuggftrfgrthhtvghrnhepfeejgeefjeelfeduiedtjefhkeelgfelkefgjeffhedtudfhueehhfduudetleelnecuffhomhgrihhnpehgnhhurdhorhhgnecukfhppedtrddtrddtrddtpdekhedrvdefjedrudeltddrvdefudenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhhouggvpehsmhhtphdqohhuthdphhgvlhhopehplhgrhigvrhejjedtrdhhrgdrohhvhhdrnhgvthdpihhnvghtpedtrddtrddtrddtpdhmrghilhhfrhhomhepkhhrhihsthhirghnrdhhvggsvghlseefmhguvggsrdgtohhmpdhrtghpthhtohepghhruhgsqdguvghvvghlsehgnhhurdhorhhg
-Received-SPF: pass client-ip=178.33.251.173;
- envelope-from=krystian.hebel@3mdeb.com; helo=1.mo69.mail-out.ovh.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:46:57
+X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgedujedruddujedgieelucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecuqfggjfdpvefjgfevmfevgfenuceurghilhhouhhtmecuhedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmnecujfgurhephffvufffkffojghfsedttdertdertddtnecuhfhrohhmpefmrhihshhtihgrnhcujfgvsggvlhcuoehkrhihshhtihgrnhdrhhgvsggvlhesfehmuggvsgdrtghomheqnecuggftrfgrthhtvghrnhepvdehtdeiveegtedtheethfdtkeeigefgheevteevudfhueeugfeigfekkeelhfelnecuffhomhgrihhnpehrvghlohgtrghtohhrfedvrdhssgdpghhnuhdrohhrghenucfkpheptddrtddrtddrtddpkeehrddvfeejrdduledtrddvfedunecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmohguvgepshhmthhpqdhouhhtpdhhvghlohepphhlrgihvghrjeejtddrhhgrrdhovhhhrdhnvghtpdhinhgvtheptddrtddrtddrtddpmhgrihhlfhhrohhmpehkrhihshhtihgrnhdrhhgvsggvlhesfehmuggvsgdrtghomhdprhgtphhtthhopehgrhhusgdquggvvhgvlhesghhnuhdrohhrgh
+Received-SPF: pass client-ip=178.33.251.53;
+ envelope-from=krystian.hebel@3mdeb.com; helo=1.mo178.mail-out.ovh.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:47:09
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -57,52 +58,504 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2020 14:47:12 -0000
+X-List-Received-Date: Tue, 10 Nov 2020 14:47:15 -0000
 
 From: Norbert Kaminski <norbert.kaminski@3mdeb.com>
 
 Signed-off-by: Ross Philipson <ross.philipson@oracle.com>
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 Signed-off-by: Norbert Kaminski <norbert.kaminski@3mdeb.com>
+Signed-off-by: Krystian Hebel <krystian.hebel@3mdeb.com>
 ---
- include/grub/i386/cpuid.h |  13 +++
- include/grub/i386/crfr.h  | 186 ++++++++++++++++++++++++++++++++++++++
- include/grub/i386/mmio.h  |  90 ++++++++++++++++++
- include/grub/i386/msr.h   |  61 +++++++++++++
- 4 files changed, 350 insertions(+)
- create mode 100644 include/grub/i386/crfr.h
- create mode 100644 include/grub/i386/mmio.h
+ grub-core/Makefile.am            |   3 +
+ grub-core/Makefile.core.def      |  15 +++
+ grub-core/lib/i386/relocator32.S |   8 ++
+ grub-core/loader/i386/bsd.c      |   7 ++
+ grub-core/loader/i386/linux.c    | 202 +++++++++++++++++++++++++++++--
+ grub-core/loader/i386/slaunch.c  | 194 +++++++++++++++++++++++++++++
+ grub-core/loader/i386/xnu.c      |   3 +
+ grub-core/loader/multiboot.c     |   5 +
+ include/grub/file.h              |   3 +
+ include/grub/i386/linux.h        |  14 ++-
+ include/grub/i386/slaunch.h      |  56 +++++++++
+ 11 files changed, 497 insertions(+), 13 deletions(-)
+ create mode 100644 grub-core/loader/i386/slaunch.c
+ create mode 100644 include/grub/i386/slaunch.h
 
-diff --git a/include/grub/i386/cpuid.h b/include/grub/i386/cpuid.h
-index f7ae4b0a4641..8176e5d113d8 100644
---- a/include/grub/i386/cpuid.h
-+++ b/include/grub/i386/cpuid.h
-@@ -19,6 +19,19 @@
- #ifndef GRUB_CPU_CPUID_HEADER
- #define GRUB_CPU_CPUID_HEADER 1
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index 3ea8e7ff45f1..ae6676e6fda2 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -99,6 +99,7 @@ KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/kernel.h
+ KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/pxe.h
+ KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/int.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/slaunch.h
+ endif
  
-+/* General  */
-+#define GRUB_X86_CPUID_VENDOR	0x00000000
-+#define GRUB_X86_CPUID_FEATURES	0x00000001
-+
-+/* Intel  */
-+#define GRUB_VMX_CPUID_FEATURE	(1<<5)
-+#define GRUB_SMX_CPUID_FEATURE	(1<<6)
-+
-+/* AMD  */
-+#define GRUB_AMD_CPUID_FEATURES	0x80000001
-+#define GRUB_SVM_CPUID_FEATURE	(1<<2)
-+#define GRUB_AMD_CPUID_FUNC	0x8000000a
-+
- extern unsigned char grub_cpuid_has_longmode;
- extern unsigned char grub_cpuid_has_pae;
+ if COND_i386_xen_pvh
+@@ -118,6 +119,7 @@ KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/kernel.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/slaunch.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/pci.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/pmtimer.h
+@@ -179,6 +181,7 @@ KERNEL_HEADER_FILES += $(top_builddir)/include/grub/machine/kernel.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/efi.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/disk.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/tsc.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/slaunch.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/pci.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/acpi.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/i386/pmtimer.h
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index 5485c87f3b16..204f9794dbce 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -1823,6 +1823,15 @@ module = {
+   enable = noemu;
+ };
  
-diff --git a/include/grub/i386/crfr.h b/include/grub/i386/crfr.h
++module = {
++  name = slaunch;
++  x86 = loader/i386/slaunch.c;
++  x86 = loader/i386/txt/txt.c;
++  x86 = loader/i386/txt/acmod.c;
++  x86 = loader/i386/txt/verify.c;
++  enable = x86;
++};
++
+ module = {
+   name = fdt;
+   efi = loader/efi/fdt.c;
+@@ -2496,6 +2505,12 @@ module = {
+   common = commands/testspeed.c;
+ };
+ 
++module = {
++  name = tpm;
++  x86 = commands/i386/tpm.c;
++  enable = x86;
++};
++
+ module = {
+   name = tpm_verifier;
+   common = commands/tpm_verifier.c;
+diff --git a/grub-core/lib/i386/relocator32.S b/grub-core/lib/i386/relocator32.S
+index 09ce56ad0ae6..a2b377197b16 100644
+--- a/grub-core/lib/i386/relocator32.S
++++ b/grub-core/lib/i386/relocator32.S
+@@ -24,6 +24,8 @@
+ 
+ #include "relocator_common.S"
+ 
++#include <grub/i386/slaunch.h>
++
+ 	.p2align	4	/* force 16-byte alignment */
+ 
+ VARIABLE(grub_relocator32_start)
+@@ -110,11 +112,17 @@ VARIABLE(grub_relocator32_edx)
+ 	   payload and makes this implementation easier.  */
+ 	cld
+ 
++	cmpl	$SLP_INTEL_TXT, %edi
++	je	LOCAL(intel_txt)
++
+ 	.byte	0xea
+ VARIABLE(grub_relocator32_eip)
+ 	.long	0
+ 	.word	CODE_SEGMENT
+ 
++LOCAL(intel_txt):
++	getsec
++
+ 	/* GDT. Copied from loader/i386/linux.c. */
+ 	.p2align	4
+ LOCAL(gdt):
+diff --git a/grub-core/loader/i386/bsd.c b/grub-core/loader/i386/bsd.c
+index f5bf7f89eec7..2266f1794458 100644
+--- a/grub-core/loader/i386/bsd.c
++++ b/grub-core/loader/i386/bsd.c
+@@ -21,6 +21,10 @@
+ #include <grub/i386/cpuid.h>
+ #include <grub/memory.h>
+ #include <grub/i386/memory.h>
++#if 0
++#include <grub/i386/slaunch.h>
++#endif
++#define SLP_NONE 0
+ #include <grub/file.h>
+ #include <grub/err.h>
+ #include <grub/dl.h>
+@@ -792,6 +796,7 @@ grub_freebsd_boot (void)
+ #endif
+ 
+       grub_memcpy (&stack[9], &bi, sizeof (bi));
++      state.edi = SLP_NONE;
+       state.eip = entry;
+       state.esp = stack_target;
+       state.ebp = stack_target;
+@@ -907,6 +912,7 @@ grub_openbsd_boot (void)
+     return err;
+ #endif
+ 
++  state.edi = SLP_NONE;
+   state.eip = entry;
+   state.ebp = state.esp
+     = ((grub_uint8_t *) stack - (grub_uint8_t *) buf0) + buf_target;
+@@ -1229,6 +1235,7 @@ grub_netbsd_boot (void)
+     return err;
+ #endif
+ 
++  state.edi = SLP_NONE;
+   state.eip = entry;
+   state.esp = stack_target;
+   state.ebp = stack_target;
+diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+index 940ce0f98bca..1b4d40b82843 100644
+--- a/grub-core/loader/i386/linux.c
++++ b/grub-core/loader/i386/linux.c
+@@ -34,6 +34,8 @@
+ #include <grub/i386/relocator.h>
+ #include <grub/i18n.h>
+ #include <grub/lib/cmdline.h>
++#include <grub/i386/slaunch.h>
++#include <grub/i386/txt.h>
+ #include <grub/linux.h>
+ #include <grub/machine/kernel.h>
+ #include <grub/safemath.h>
+@@ -62,18 +64,23 @@ GRUB_MOD_LICENSE ("GPLv3+");
+ #define ACCEPTS_PURE_TEXT 1
+ #endif
+ 
++#define KERNEL_INFO_HEADER		"LToP"
++#define KERNEL_INFO_MIN_SIZE_TOTAL	12
++
+ static grub_dl_t my_mod;
+ 
+ static grub_size_t linux_mem_size;
+ static int loaded;
+ static void *prot_mode_mem;
+ static grub_addr_t prot_mode_target;
++static grub_size_t prot_file_size;
+ static void *initrd_mem;
+ static grub_addr_t initrd_mem_target;
+ static grub_size_t prot_init_space;
+ static struct grub_relocator *relocator = NULL;
+ static void *efi_mmap_buf;
+ static grub_size_t maximal_cmdline_size;
++static struct linux_kernel_info *linux_info;
+ static struct linux_kernel_params linux_params;
+ static char *linux_cmdline;
+ #ifdef GRUB_MACHINE_EFI
+@@ -81,6 +88,7 @@ static grub_efi_uintn_t efi_mmap_size;
+ #else
+ static const grub_size_t efi_mmap_size = 0;
+ #endif
++static struct grub_slaunch_params slparams;
+ 
+ /* FIXME */
+ #if 0
+@@ -97,6 +105,8 @@ static struct idt_descriptor idt_desc =
+   };
+ #endif
+ 
++#define OFFSET_OF(x, y) ((grub_size_t)((grub_uint8_t *)(&(y)->x) - (grub_uint8_t *)(y)))
++
+ static inline grub_size_t
+ page_align (grub_size_t size)
+ {
+@@ -149,11 +159,35 @@ allocate_pages (grub_size_t prot_size, grub_size_t *align,
+ 		grub_uint64_t preferred_address)
+ {
+   grub_err_t err;
++  grub_size_t total_size;
+ 
+   if (prot_size == 0)
+     prot_size = 1;
+ 
+-  prot_size = page_align (prot_size);
++  if (grub_slaunch_platform_type () == SLP_INTEL_TXT)
++    {
++      prot_size = ALIGN_UP (prot_size, GRUB_TXT_PMR_ALIGN);
++
++      if (prot_size > GRUB_TXT_MLE_MAX_SIZE)
++	{
++	  err = GRUB_ERR_OUT_OF_RANGE;
++	  goto fail;
++	}
++
++      slparams.mle_ptab_size = grub_txt_get_mle_ptab_size (prot_size);
++      slparams.mle_ptab_size = ALIGN_UP (slparams.mle_ptab_size, GRUB_TXT_PMR_ALIGN);
++      /* Do not go below GRUB_TXT_PMR_ALIGN. */
++      preferred_address = (preferred_address > slparams.mle_ptab_size) ?
++			    (preferred_address - slparams.mle_ptab_size) : GRUB_TXT_PMR_ALIGN;
++      preferred_address = ALIGN_UP (preferred_address, GRUB_TXT_PMR_ALIGN);
++    }
++  else
++    {
++      prot_size = page_align (prot_size);
++      slparams.mle_ptab_size = 0;
++    }
++
++  total_size = prot_size + slparams.mle_ptab_size;
+ 
+   /* Initialize the memory pointers with NULL for convenience.  */
+   free_pages ();
+@@ -175,15 +209,15 @@ allocate_pages (grub_size_t prot_size, grub_size_t *align,
+ 	err = grub_relocator_alloc_chunk_align (relocator, &ch,
+ 						preferred_address,
+ 						preferred_address,
+-						prot_size, 1,
++						total_size, 1,
+ 						GRUB_RELOCATOR_PREFERENCE_LOW,
+ 						1);
+ 	for (; err && *align + 1 > min_align; (*align)--)
+ 	  {
+ 	    grub_errno = GRUB_ERR_NONE;
+ 	    err = grub_relocator_alloc_chunk_align (relocator, &ch, 0x1000000,
+-						    UP_TO_TOP32 (prot_size),
+-						    prot_size, 1 << *align,
++						    0xffffffff & ~total_size,
++						    total_size, 1 << *align,
+ 						    GRUB_RELOCATOR_PREFERENCE_LOW,
+ 						    1);
+ 	  }
+@@ -193,11 +227,42 @@ allocate_pages (grub_size_t prot_size, grub_size_t *align,
+     else
+       err = grub_relocator_alloc_chunk_addr (relocator, &ch,
+ 					     preferred_address,
+-					     prot_size);
++					     total_size);
+     if (err)
+       goto fail;
+     prot_mode_mem = get_virtual_current_address (ch);
+     prot_mode_target = get_physical_target_address (ch);
++
++    if (grub_slaunch_platform_type () == SLP_INTEL_TXT)
++      {
++	slparams.mle_ptab_mem = prot_mode_mem;
++	slparams.mle_ptab_target = prot_mode_target;
++
++	prot_mode_mem = (char *)prot_mode_mem + slparams.mle_ptab_size;
++	prot_mode_target += slparams.mle_ptab_size;
++
++	slparams.mle_start = prot_mode_target;
++	slparams.mle_size = prot_size;
++
++	grub_dprintf ("linux", "mle_ptab_mem = %p, mle_ptab_target = %lx, mle_ptab_size = %x\n",
++		      slparams.mle_ptab_mem, (unsigned long) slparams.mle_ptab_target,
++		      (unsigned) slparams.mle_ptab_size);
++
++	if (grub_relocator_alloc_chunk_align (relocator, &ch, 0x1000000,
++					      0xffffffff - GRUB_SLAUNCH_TPM_EVT_LOG_SIZE,
++					      GRUB_SLAUNCH_TPM_EVT_LOG_SIZE, GRUB_PAGE_SIZE,
++					      GRUB_RELOCATOR_PREFERENCE_NONE, 1))
++	  goto fail;
++
++	slparams.tpm_evt_log_base = get_physical_target_address (ch);
++	slparams.tpm_evt_log_size = GRUB_SLAUNCH_TPM_EVT_LOG_SIZE;
++
++	grub_memset (get_virtual_current_address (ch), 0, slparams.tpm_evt_log_size);
++
++	grub_dprintf ("linux", "tpm_evt_log_base = %lx, tpm_evt_log_size = %x\n",
++		      (unsigned long) slparams.tpm_evt_log_base,
++		      (unsigned) slparams.tpm_evt_log_size);
++      }
+   }
+ 
+   grub_dprintf ("linux", "prot_mode_mem = %p, prot_mode_target = %lx, prot_size = %x\n",
+@@ -491,6 +556,7 @@ grub_linux_boot (void)
+   };
+   grub_size_t mmap_size;
+   grub_size_t cl_offset;
++  grub_size_t ap_wake_block_size = 0;
+ 
+ #ifdef GRUB_MACHINE_IEEE1275
+   {
+@@ -632,6 +698,8 @@ grub_linux_boot (void)
+ 
+     if (grub_add (ctx.real_size, efi_mmap_size, &sz))
+       return GRUB_ERR_OUT_OF_RANGE;
++    if (grub_add (sz, ap_wake_block_size, &sz))
++      return GRUB_ERR_OUT_OF_RANGE;
+ 
+     err = grub_relocator_alloc_chunk_addr (relocator, &ch,
+ 					   ctx.real_mode_target, sz);
+@@ -641,6 +709,16 @@ grub_linux_boot (void)
+   }
+   efi_mmap_buf = (grub_uint8_t *) real_mode_mem + ctx.real_size;
+ 
++  if (grub_slaunch_platform_type () == SLP_INTEL_TXT)
++    {
++      slparams.ap_wake_block = ctx.real_mode_target + ctx.real_size + efi_mmap_size;
++      grub_memset ((void *) ((grub_addr_t) real_mode_mem + ctx.real_size +
++					   efi_mmap_size), 0, ap_wake_block_size);
++      grub_dprintf ("linux", "ap_wake_block = %lx, ap_wake_block_size = %lx\n",
++		    (unsigned long) slparams.ap_wake_block,
++		    (unsigned long) ap_wake_block_size);
++    }
++
+   grub_dprintf ("linux", "real_mode_mem = %p\n",
+                 real_mode_mem);
+ 
+@@ -704,12 +782,33 @@ grub_linux_boot (void)
+   }
+ #endif
+ 
+-  /* FIXME.  */
+-  /*  asm volatile ("lidt %0" : : "m" (idt_desc)); */
+-  state.ebp = state.edi = state.ebx = 0;
+-  state.esi = ctx.real_mode_target;
+-  state.esp = ctx.real_mode_target;
+-  state.eip = ctx.params->code32_start;
++  state.edi = grub_slaunch_platform_type ();
++
++  if (state.edi == SLP_INTEL_TXT)
++    {
++      slparams.params = ctx.real_mode_target;
++
++      err = grub_txt_boot_prepare (&slparams);
++
++      if (err != GRUB_ERR_NONE)
++	return err;
++
++      /* Configure relocator GETSEC[SENTER] call. */
++      state.eax = GRUB_SMX_LEAF_SENTER;
++      state.ebx = slparams.sinit_acm_base;
++      state.ecx = slparams.sinit_acm_size;
++      state.edx = 0;
++    }
++  else
++    {
++      /* FIXME.  */
++      /*  asm volatile ("lidt %0" : : "m" (idt_desc)); */
++      state.ebp = state.edi = state.ebx = 0;
++      state.esi = ctx.real_mode_target;
++      state.esp = ctx.real_mode_target;
++      state.eip = ctx.params->code32_start;
++    }
++
+   return grub_relocator32_boot (relocator, state, 0);
+ }
+ 
+@@ -730,7 +829,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+   grub_file_t file = 0;
+   struct linux_i386_kernel_header lh;
+   grub_uint8_t setup_sects;
+-  grub_size_t real_size, prot_size, prot_file_size;
++  grub_size_t real_size, prot_size;
+   grub_ssize_t len;
+   int i;
+   grub_size_t align, min_align;
+@@ -843,6 +942,13 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+       prot_init_space = page_align (prot_size) * 3;
+     }
+ 
++  if (grub_slaunch_platform_type () == SLP_INTEL_TXT)
++    {
++      /* PMRs require GRUB_TXT_PMR_ALIGN_SHIFT aligments. */
++      min_align = grub_max (min_align, GRUB_TXT_PMR_ALIGN_SHIFT);
++      align = grub_max (align, GRUB_TXT_PMR_ALIGN_SHIFT);
++    }
++
+   if (allocate_pages (prot_size, &align,
+ 		      min_align, relocatable,
+ 		      preferred_address))
+@@ -850,6 +956,9 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+ 
+   grub_memset (&linux_params, 0, sizeof (linux_params));
+ 
++  if (grub_slaunch_platform_type () == SLP_INTEL_TXT)
++    grub_txt_setup_mle_ptab (&slparams);
++
+   /*
+    * The Linux 32-bit boot protocol defines the setup header end
+    * to be at 0x202 + the byte value at 0x201.
+@@ -876,6 +985,75 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+       goto fail;
+     }
+ 
++  /* Read the kernel_info struct. */
++  if (grub_le_to_cpu16 (lh.version) >= 0x020f)
++    {
++      if (grub_file_seek (file, grub_le_to_cpu32 (lh.kernel_info_offset) +
++				real_size + GRUB_DISK_SECTOR_SIZE) == ((grub_off_t) -1))
++	goto fail;
++
++      linux_info = grub_malloc (KERNEL_INFO_MIN_SIZE_TOTAL);
++
++      if (!linux_info)
++	{
++	  grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("cannot allocate memory for kernel_info"));
++	  goto fail;
++	}
++
++      /* Load minimal kernel_info struct. */
++      if (grub_file_read (file, linux_info,
++			  KERNEL_INFO_MIN_SIZE_TOTAL) != KERNEL_INFO_MIN_SIZE_TOTAL)
++	{
++	  if (!grub_errno)
++	    grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"), argv[0]);
++	  goto fail;
++	}
++
++      if (grub_memcmp (&linux_info->header, KERNEL_INFO_HEADER, sizeof (linux_info->header)))
++	{
++	  grub_error (GRUB_ERR_BAD_OS, N_("incorrect kernel_info header"));
++	  goto fail;
++	}
++
++      linux_info->size_total = grub_le_to_cpu32 (linux_info->size_total);
++
++      linux_info = grub_realloc (linux_info, linux_info->size_total);
++
++      if (!linux_info)
++	{
++	  grub_error (GRUB_ERR_OUT_OF_MEMORY, N_("cannot reallocate memory for kernel_info"));
++	  goto fail;
++	}
++
++      /* Load the rest of kernel_info struct. */
++      if (grub_file_read (file, &linux_info->setup_type_max,
++			  linux_info->size_total - KERNEL_INFO_MIN_SIZE_TOTAL) !=
++				(grub_ssize_t)(linux_info->size_total - KERNEL_INFO_MIN_SIZE_TOTAL))
++	{
++	  if (!grub_errno)
++	    grub_error (GRUB_ERR_BAD_OS, N_("premature end of file %s"), argv[0]);
++	  goto fail;
++	}
++
++      if (grub_slaunch_platform_type () != SLP_NONE)
++	{
++	  if (OFFSET_OF (mle_header_offset, linux_info) >=
++	      grub_le_to_cpu32 (linux_info->size))
++	    {
++	      if (!grub_errno)
++		grub_error (GRUB_ERR_BAD_OS, N_("not slaunch kernel: lack of mle_header_offset"));
++	      goto fail;
++	    }
++
++	  slparams.mle_header_offset = grub_le_to_cpu32 (linux_info->mle_header_offset);
++	}
++    }
++  else if (grub_slaunch_platform_type () != SLP_NONE)
++    {
++      grub_error (GRUB_ERR_BAD_OS, N_("not slaunch kernel: boot protocol too old"));
++      goto fail;
++    }
++
+   linux_params.code32_start = prot_mode_target + lh.code32_start - GRUB_LINUX_BZIMAGE_ADDR;
+   linux_params.kernel_alignment = (1 << align);
+   linux_params.ps_mouse = linux_params.padding11 = 0;
+diff --git a/grub-core/loader/i386/slaunch.c b/grub-core/loader/i386/slaunch.c
 new file mode 100644
-index 000000000000..284d6967be4b
+index 000000000000..72d09236b2ae
 --- /dev/null
-+++ b/include/grub/i386/crfr.h
-@@ -0,0 +1,186 @@
++++ b/grub-core/loader/i386/slaunch.c
+@@ -0,0 +1,194 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2020  Oracle and/or its affiliates.
@@ -118,183 +571,290 @@ index 000000000000..284d6967be4b
 + *  GNU General Public License for more details.
 + *
 + *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <https://www.gnu.org/licenses/>.
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
 + */
 +
-+#ifndef GRUB_CRFR_H
-+#define GRUB_CRFR_H 1
-+
++#include <grub/loader.h>
++#include <grub/memory.h>
++#include <grub/normal.h>
++#include <grub/err.h>
++#include <grub/misc.h>
 +#include <grub/types.h>
++#include <grub/dl.h>
++#include <grub/cpu/relocator.h>
++#include <grub/i386/cpuid.h>
++#include <grub/i386/msr.h>
++#include <grub/i386/mmio.h>
++#include <grub/i386/slaunch.h>
++#include <grub/i386/txt.h>
 +
-+/* Routines for R/W of control and flags registers */
++GRUB_MOD_LICENSE ("GPLv3+");
 +
-+#define GRUB_CR0_X86_PE		0x00000001 /* Enable Protected Mode */
-+#define GRUB_CR0_X86_MP		0x00000002 /* "Math" (FPU) Present */
-+#define GRUB_CR0_X86_EM		0x00000004 /* EMulate FPU */
-+#define GRUB_CR0_X86_TS		0x00000008 /* Task Switched */
-+#define GRUB_CR0_X86_PG		0x80000000 /* Enable PaGing */
++static grub_uint32_t slp = SLP_NONE;
 +
-+#define GRUB_CR0_X86_NE		0x00000020 /* Numeric Error enable (EX16 vs IRQ13) */
-+#define GRUB_CR0_X86_WP		0x00010000 /* Write Protect */
-+#define GRUB_CR0_X86_AM		0x00040000 /* Alignment Mask */
-+#define GRUB_CR0_X86_NW		0x20000000 /* Not Write-through */
-+#define GRUB_CR0_X86_CD		0x40000000 /* Cache Disable */
++static void *slaunch_module = NULL;
 +
-+#define GRUB_CR4_X86_VME	0x00000001 /* Virtual 8086 mode extensions */
-+#define GRUB_CR4_X86_PVI	0x00000002 /* Protected-mode virtual interrupts */
-+#define GRUB_CR4_X86_TSD	0x00000004 /* Time stamp disable */
-+#define GRUB_CR4_X86_DE		0x00000008 /* Debugging extensions */
-+#define GRUB_CR4_X86_PSE	0x00000010 /* Page size extensions */
-+#define GRUB_CR4_X86_PAE	0x00000020 /* Physical address extension */
-+#define GRUB_CR4_X86_MCE	0x00000040 /* Enable Machine check enable */
-+#define GRUB_CR4_X86_PGE	0x00000080 /* Enable Page global */
-+#define GRUB_CR4_X86_PCE	0x00000100 /* Enable Performance monitoring counter */
-+#define GRUB_CR4_X86_FXSR	0x00000200 /* Fast FPU save/restore */
-+#define GRUB_CR4_X86_XMM	0x00000400 /* Enable SIMD/MMX2 to use except 16 */
-+#define GRUB_CR4_X86_VMXE	0x00002000 /* Enable VMX */
-+#define GRUB_CR4_X86_SMXE	0x00004000 /* Enable SMX */
-+#define GRUB_CR4_X86_PCIDE	0x00020000 /* Enable PCID */
-+
-+static inline unsigned long
-+grub_read_cr4 (void)
++grub_uint32_t
++grub_slaunch_platform_type (void)
 +{
-+  unsigned long val;
-+
-+  asm volatile ("mov %%cr4, %0" : "=r" (val) : : "memory");
-+
-+  return val;
++  return slp;
 +}
 +
-+static inline void
-+grub_write_cr4 (unsigned long val)
++void *
++grub_slaunch_module (void)
 +{
-+  asm volatile ("mov %0, %%cr4" : : "r" (val) : "memory");
++  return slaunch_module;
 +}
 +
-+#define GRUB_CR0	0
-+#define GRUB_CR1	1
-+#define GRUB_CR2	2
-+#define GRUB_CR3	3
-+#define GRUB_CR4	4
++static grub_err_t
++grub_cmd_slaunch (grub_command_t cmd __attribute__ ((unused)),
++		  int argc __attribute__ ((unused)),
++		  char *argv[] __attribute__ ((unused)))
++{
++  grub_uint32_t manufacturer[3];
++  grub_uint32_t eax;
++  grub_err_t err;
 +
-+#ifdef __x86_64__
-+#define read_cr(r, d) asm volatile ("movq %%cr" r ", %0" : "=r" (d))
-+#else
-+#define read_cr(r, d) asm volatile ("movl %%cr" r ", %0" : "=r" (d))
++  if (!grub_cpu_is_cpuid_supported ())
++    return grub_error (GRUB_ERR_BAD_DEVICE, N_("CPUID is unsupported"));
++
++  err = grub_cpu_is_msr_supported ();
++
++  if (err != GRUB_ERR_NONE)
++    return grub_error (err, N_("MSRs are unsupported"));
++
++  grub_cpuid (0, eax, manufacturer[0], manufacturer[2], manufacturer[1]);
++
++  if (!grub_memcmp (manufacturer, "GenuineIntel", 12))
++    {
++      err = grub_txt_init ();
++
++      if (err != GRUB_ERR_NONE)
++	return err;
++
++      slp = SLP_INTEL_TXT;
++    }
++  else
++    return grub_error (GRUB_ERR_UNKNOWN_DEVICE, N_("CPU is unsupported"));
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_err_t
++grub_cmd_slaunch_module (grub_command_t cmd __attribute__ ((unused)),
++			 int argc, char *argv[])
++{
++  grub_file_t file;
++  grub_ssize_t size;
++
++  if (!argc)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("filename expected"));
++
++  if (slp == SLP_NONE)
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("secure launch not enabled"));
++
++  grub_errno = GRUB_ERR_NONE;
++
++  file = grub_file_open (argv[0], GRUB_FILE_TYPE_SLAUNCH_MODULE);
++
++  if (file == NULL)
++    return grub_errno;
++
++  size = grub_file_size (file);
++
++  if (!size)
++    {
++      grub_error (GRUB_ERR_BAD_ARGUMENT, N_("file size is zero"));
++      goto fail;
++    }
++
++  slaunch_module = grub_malloc (size);
++
++  if (slaunch_module == NULL)
++    goto fail;
++
++  if (grub_file_read (file, slaunch_module, size) != size)
++    {
++      if (grub_errno == GRUB_ERR_NONE)
++	grub_error (GRUB_ERR_FILE_READ_ERROR, N_("premature end of file: %s"),
++		    argv[0]);
++      goto fail;
++    }
++
++  if (slp == SLP_INTEL_TXT)
++    {
++      if (!grub_txt_is_sinit_acmod (slaunch_module, size))
++	{
++	  grub_error (GRUB_ERR_BAD_FILE_TYPE, N_("it does not look like SINIT ACM"));
++	  goto fail;
++	}
++
++      if (!grub_txt_acmod_match_platform (slaunch_module))
++	{
++	  grub_error (GRUB_ERR_BAD_FILE_TYPE, N_("SINIT ACM does not match platform"));
++	  goto fail;
++	}
++    }
++
++  grub_file_close (file);
++
++  return GRUB_ERR_NONE;
++
++ fail:
++  grub_error_push ();
++
++  grub_free (slaunch_module);
++  grub_file_close (file);
++
++  slaunch_module = NULL;
++
++  grub_error_pop ();
++
++  return grub_errno;
++}
++
++static grub_err_t
++grub_cmd_slaunch_state (grub_command_t cmd __attribute__ ((unused)),
++			int argc __attribute__ ((unused)),
++			char *argv[] __attribute__ ((unused)))
++{
++  if (slp == SLP_NONE)
++    grub_printf ("Secure launcher: Disabled\n");
++  else if (slp == SLP_INTEL_TXT)
++    {
++      grub_printf ("Secure launcher: Intel TXT\n");
++      grub_txt_state_show ();
++    }
++
++  return GRUB_ERR_NONE;
++}
++
++static grub_command_t cmd_slaunch, cmd_slaunch_module, cmd_slaunch_state;
++
++GRUB_MOD_INIT (slaunch)
++{
++  cmd_slaunch = grub_register_command ("slaunch", grub_cmd_slaunch,
++				       NULL, N_("Enable secure launcher"));
++  cmd_slaunch_module = grub_register_command ("slaunch_module", grub_cmd_slaunch_module,
++					      NULL, N_("Secure launcher module command"));
++  cmd_slaunch_state = grub_register_command ("slaunch_state", grub_cmd_slaunch_state,
++					     NULL, N_("Display secure launcher state"));
++}
++
++GRUB_MOD_FINI (slaunch)
++{
++  grub_unregister_command (cmd_slaunch_state);
++  grub_unregister_command (cmd_slaunch_module);
++  grub_unregister_command (cmd_slaunch);
++
++  if (slp == SLP_INTEL_TXT)
++    grub_txt_shutdown ();
++}
+diff --git a/grub-core/loader/i386/xnu.c b/grub-core/loader/i386/xnu.c
+index a7009360732a..4989227bdbf5 100644
+--- a/grub-core/loader/i386/xnu.c
++++ b/grub-core/loader/i386/xnu.c
+@@ -28,6 +28,7 @@
+ #include <grub/i386/cpuid.h>
+ #include <grub/efi/api.h>
+ #include <grub/i386/pit.h>
++#include <grub/i386/slaunch.h>
+ #include <grub/misc.h>
+ #include <grub/charset.h>
+ #include <grub/term.h>
+@@ -807,6 +808,7 @@ grub_xnu_boot_resume (void)
+ {
+   struct grub_relocator32_state state;
+ 
++  state.edi = SLP_NONE;
+   state.esp = grub_xnu_stack;
+   state.ebp = grub_xnu_stack;
+   state.eip = grub_xnu_entry_point;
+@@ -1134,6 +1136,7 @@ grub_xnu_boot (void)
+   grub_autoefi_set_virtual_address_map (memory_map_size, descriptor_size,
+ 					descriptor_version, memory_map);
+ 
++  state.edi = SLP_NONE;
+   state.eip = grub_xnu_entry_point;
+   state.eax = grub_xnu_arg1;
+   state.esp = grub_xnu_stack;
+diff --git a/grub-core/loader/multiboot.c b/grub-core/loader/multiboot.c
+index facb13f3d36e..3ab0c828c3ae 100644
+--- a/grub-core/loader/multiboot.c
++++ b/grub-core/loader/multiboot.c
+@@ -50,6 +50,9 @@
+ #include <grub/video.h>
+ #include <grub/memory.h>
+ #include <grub/i18n.h>
++#if defined (__i386__) || defined (__x86_64__)
++#include <grub/i386/slaunch.h>
 +#endif
+ 
+ GRUB_MOD_LICENSE ("GPLv3+");
+ 
+@@ -161,6 +164,8 @@ efi_boot (struct grub_relocator *rel __attribute__ ((unused)),
+ static void
+ normal_boot (struct grub_relocator *rel, struct grub_relocator32_state state)
+ {
++  state.edi = SLP_NONE;
 +
-+static inline unsigned long
-+grub_read_control_register(grub_uint8_t reg)
+   grub_relocator32_boot (rel, state, 0);
+ }
+ #else
+diff --git a/include/grub/file.h b/include/grub/file.h
+index 31567483ccfc..f08fcda74115 100644
+--- a/include/grub/file.h
++++ b/include/grub/file.h
+@@ -128,6 +128,9 @@ enum grub_file_type
+ 
+     GRUB_FILE_TYPE_VERIFY_SIGNATURE,
+ 
++    /* Secure Launch module.  */
++    GRUB_FILE_TYPE_SLAUNCH_MODULE,
++
+     GRUB_FILE_TYPE_MASK = 0xffff,
+ 
+     /* --skip-sig is specified.  */
+diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
+index 6aea73ddb145..fade29fabb1d 100644
+--- a/include/grub/i386/linux.h
++++ b/include/grub/i386/linux.h
+@@ -152,6 +152,17 @@ struct linux_i386_kernel_header
+   grub_uint64_t pref_address;
+   grub_uint32_t init_size;
+   grub_uint32_t handover_offset;
++  grub_uint32_t kernel_info_offset;
++} GRUB_PACKED;
++
++struct linux_kernel_info
 +{
-+  unsigned long data;
-+
-+  switch (reg)
-+  {
-+  case GRUB_CR0:
-+    read_cr("0", data);
-+    break;
-+  case GRUB_CR1:
-+    read_cr("1", data);
-+    break;
-+  case GRUB_CR2:
-+    read_cr("2", data);
-+    break;
-+  case GRUB_CR3:
-+    read_cr("3", data);
-+    break;
-+  case GRUB_CR4:
-+    read_cr("4", data);
-+    break;
-+  default:
-+    /* TODO: Loudly complain if this is called. Even some kind of BUG() */
-+    data = ~0UL;
-+    break;
-+  }
-+
-+  return data;
-+}
-+
-+#ifdef __x86_64__
-+#define write_cr(r, d) asm volatile ("movq %0, %%cr" r : : "r" (d))
-+#else
-+#define write_cr(r, d) asm volatile ("movl %0, %%cr" r : : "r" (d))
-+#endif
-+
-+static inline void
-+grub_write_control_register(grub_uint8_t reg, unsigned long data)
-+{
-+  switch (reg)
-+  {
-+  case GRUB_CR0:
-+    write_cr("0", data);
-+    break;
-+  case GRUB_CR1:
-+    write_cr("1", data);
-+    break;
-+  case GRUB_CR2:
-+    write_cr("2", data);
-+    break;
-+  case GRUB_CR3:
-+    write_cr("3", data);
-+    break;
-+  case GRUB_CR4:
-+    write_cr("4", data);
-+    break;
-+  default:
-+    /* TODO: Loudly complain if this is called. Even some kind of BUG() */
-+    ;
-+  }
-+}
-+
-+#define GRUB_EFLAGS_X86_CF	0x00000001 /* Carry Flag */
-+#define GRUB_EFLAGS_X86_PF	0x00000004 /* Parity Flag */
-+#define GRUB_EFLAGS_X86_AF	0x00000010 /* Auxillary carry Flag */
-+#define GRUB_EFLAGS_X86_ZF	0x00000040 /* Zero Flag */
-+#define GRUB_EFLAGS_X86_SF	0x00000080 /* Sign Flag */
-+#define GRUB_EFLAGS_X86_TF	0x00000100 /* Trap Flag */
-+#define GRUB_EFLAGS_X86_IF	0x00000200 /* Interrupt Flag */
-+#define GRUB_EFLAGS_X86_DF	0x00000400 /* Direction Flag */
-+#define GRUB_EFLAGS_X86_OF	0x00000800 /* Overflow Flag */
-+#define GRUB_EFLAGS_X86_IOPL	0x00003000 /* IOPL mask */
-+#define GRUB_EFLAGS_X86_NT	0x00004000 /* Nested Task */
-+#define GRUB_EFLAGS_X86_RF	0x00010000 /* Resume Flag */
-+#define GRUB_EFLAGS_X86_VM	0x00020000 /* Virtual Mode */
-+#define GRUB_EFLAGS_X86_AC	0x00040000 /* Alignment Check */
-+#define GRUB_EFLAGS_X86_VIF	0x00080000 /* Virtual Interrupt Flag */
-+#define GRUB_EFLAGS_X86_VIP	0x00100000 /* Virtual Interrupt Pending */
-+#define GRUB_EFLAGS_X86_ID	0x00200000 /* CPUID detection flag */
-+
-+static inline unsigned long
-+grub_read_flags_register(void)
-+{
-+  unsigned long flags;
-+
-+#ifdef __x86_64__
-+  asm volatile ("pushfq; popq %0" : "=r" (flags));
-+#else
-+  asm volatile ("pushfl; popl %0" : "=r" (flags));
-+#endif
-+
-+  return flags;
-+}
-+
-+static inline void
-+grub_write_flags_register(unsigned long flags)
-+{
-+#ifdef __x86_64__
-+  asm volatile ("pushq %0; popfq" : : "r" (flags));
-+#else
-+  asm volatile ("pushl %0; popfl" : : "r" (flags));
-+#endif
-+}
-+
-+#endif
-diff --git a/include/grub/i386/mmio.h b/include/grub/i386/mmio.h
++  grub_uint32_t header;
++  grub_uint32_t size;
++  grub_uint32_t size_total;
++  grub_uint32_t setup_type_max;
++  grub_uint32_t mle_header_offset;
++  grub_uint8_t  var_len_data[0];
+ } GRUB_PACKED;
+ 
+ /* Boot parameters for Linux based on 2.6.12. This is used by the setup
+@@ -329,9 +340,10 @@ struct linux_kernel_params
+   grub_uint64_t pref_address;
+   grub_uint32_t init_size;
+   grub_uint32_t handover_offset;
++  grub_uint32_t kernel_info_offset;
+   /* Linux setup header copy - END. */
+ 
+-  grub_uint8_t _pad7[40];
++  grub_uint8_t _pad7[36];
+   grub_uint32_t edd_mbr_sig_buffer[EDD_MBR_SIG_MAX];	/* 290 */
+   struct grub_e820_mmap e820_map[(0x400 - 0x2d0) / 20];	/* 2d0 */
+ } GRUB_PACKED;
+diff --git a/include/grub/i386/slaunch.h b/include/grub/i386/slaunch.h
 new file mode 100644
-index 000000000000..6f5bf18ce3ac
+index 000000000000..151236d5ff7a
 --- /dev/null
-+++ b/include/grub/i386/mmio.h
-@@ -0,0 +1,90 @@
++++ b/include/grub/i386/slaunch.h
+@@ -0,0 +1,56 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2020  Oracle and/or its affiliates.
@@ -310,165 +870,47 @@ index 000000000000..6f5bf18ce3ac
 + *  GNU General Public License for more details.
 + *
 + *  You should have received a copy of the GNU General Public License
-+ *  along with GRUB.  If not, see <https://www.gnu.org/licenses/>.
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ *  Main secure launch definitions header file.
 + */
 +
-+#ifndef GRUB_I386_MMIO_H
-+#define GRUB_I386_MMIO_H 1
++#ifndef GRUB_I386_SLAUNCH_H
++#define GRUB_I386_SLAUNCH_H 1
 +
-+#include <grub/types.h>
++/* Secure launch platform types. */
++#define SLP_NONE	0
++#define SLP_INTEL_TXT	1
 +
-+/* TODO: Are these barirers really needed??? */
-+#define grub_mb()	asm volatile ("mfence" : : : "memory")
-+#define grub_rmb()	asm volatile ("lfence" : : : "memory")
-+#define grub_wmb()	asm volatile ("sfence" : : : "memory")
-+#define grub_barrier()	asm volatile ("" : : : "memory")
-+
-+static inline grub_uint8_t
-+grub_readb (const volatile void *addr)
-+{
-+  grub_uint8_t val;
-+
-+  grub_barrier ();
-+  val = (*(volatile grub_uint8_t *) (addr));
-+  grub_rmb ();
-+
-+  return val;
-+}
-+
-+static inline grub_uint32_t
-+grub_readl (const volatile void *addr)
-+{
-+  grub_uint32_t val;
-+
-+  grub_barrier ();
-+  val = (*(volatile grub_uint32_t *) (addr));
-+  grub_rmb ();
-+
-+  return val;
-+}
-+
-+static inline grub_uint64_t
-+grub_readq (const volatile void *addr)
-+{
-+  grub_uint64_t val;
-+
-+  grub_barrier ();
-+  val = (*(volatile grub_uint64_t *) (addr));
-+  grub_rmb ();
-+
-+  return val;
-+}
-+
-+static inline void
-+grub_writeb (grub_uint8_t val, volatile void *addr)
-+{
-+  grub_wmb ();
-+  (*(volatile grub_uint8_t *) (addr)) = val;
-+  grub_barrier ();
-+}
-+
-+static inline void
-+grub_writel (grub_uint32_t val, volatile void *addr)
-+{
-+  grub_wmb ();
-+  (*(volatile grub_uint32_t *) (addr)) = val;
-+  grub_barrier ();
-+}
-+
-+static inline void
-+grub_writeq (grub_uint64_t val, volatile void *addr)
-+{
-+  grub_wmb ();
-+  (*(volatile grub_uint64_t *) (addr)) = val;
-+  grub_barrier ();
-+}
-+
-+#endif /* GRUB_I386_MMIO_H */
-diff --git a/include/grub/i386/msr.h b/include/grub/i386/msr.h
-index 1e838c022f41..f2552ecbc6d4 100644
---- a/include/grub/i386/msr.h
-+++ b/include/grub/i386/msr.h
-@@ -2,6 +2,9 @@
-  *  GRUB  --  GRand Unified Bootloader
-  *  Copyright (C) 2019  Free Software Foundation, Inc.
-  *
-+ *  Some definitions in this header are extracted from the Trusted Computing
-+ *  Group's "TPM Main Specification", Parts 1-3.
-+ *
-  *  GRUB is free software: you can redistribute it and/or modify
-  *  it under the terms of the GNU General Public License as published by
-  *  the Free Software Foundation, either version 3 of the License, or
-@@ -19,6 +22,62 @@
- #ifndef GRUB_I386_MSR_H
- #define GRUB_I386_MSR_H 1
- 
-+/* General */
-+#define GRUB_MSR_X86_PLATFORM_ID	0x00000017
-+
-+#define GRUB_MSR_X86_APICBASE		0x0000001b
-+#define GRUB_MSR_X86_APICBASE_BSP	(1<<8)
-+#define GRUB_MSR_X86_APICBASE_ENABLE	(1<<11)
-+#define GRUB_MSR_X86_APICBASE_BASE	(0xfffff<<12)
-+
-+#define GRUB_MSR_X86_FEATURE_CONTROL	0x0000003a
-+#define GRUB_MSR_X86_ENABLE_VMX_IN_SMX	(1<<1)
-+#define GRUB_MSR_X86_SENTER_FUNCTIONS	(0x7f<<8)
-+#define GRUB_MSR_X86_SENTER_ENABLE	(1<<15)
-+
-+#define GRUB_MSR_X86_MTRRCAP		0x000000fe
-+#define GRUB_MSR_X86_VCNT_MASK		0xff
-+
-+#define GRUB_MSR_X86_MCG_CAP		0x00000179
-+#define GRUB_MSR_MCG_BANKCNT_MASK	0xff      /* Number of banks  */
-+#define GRUB_MSR_X86_MCG_STATUS		0x0000017a
-+#define GRUB_MSR_MCG_STATUS_MCIP	(1ULL<<2) /* MC in progress  */
-+
-+#define GRUB_MSR_X86_MISC_ENABLE	0x000001a0
-+#define GRUB_MSR_X86_ENABLE_MONITOR_FSM	(1<<18)
-+
-+#define GRUB_MSR_X86_MTRR_PHYSBASE0	0x00000200
-+#define GRUB_MSR_X86_MTRR_PHYSMASK0	0x00000201
-+#define GRUB_MSR_X86_BASE_DEF_TYPE_MASK	0xff
-+#define GRUB_MSR_X86_MASK_VALID		(1<<11)
-+
-+#define GRUB_MSR_X86_MTRR_DEF_TYPE	0x000002ff
-+#define GRUB_MSR_X86_DEF_TYPE_MASK	0xff
-+#define GRUB_MSR_X86_MTRR_ENABLE_FIXED	(1<<10)
-+#define GRUB_MSR_X86_MTRR_ENABLE	(1<<11)
-+
-+#define GRUB_MSR_X86_MC0_STATUS		0x00000401
-+
-+#define GRUB_MSR_X86_EFER		0xc0000080 /* Extended features  */
-+#define GRUB_MSR_EFER_LME		(1<<8)     /* Enable Long Mode/IA-32e  */
-+#define GRUB_MSR_EFER_LMA		(1<<10)    /* Long Mode/IA-32e Actuve  */
-+#define GRUB_MSR_EFER_SVME		(1<<12)    /* Enable virtualization  */
-+
-+/* AMD Specific */
-+#define GRUB_MSR_AMD64_PATCH_LEVEL	0x0000008b
-+#define GRUB_MSR_AMD64_PATCH_CLEAR	0xc0010021 /* AMD-specific microcode patch clear  */
-+#define GRUB_MSR_AMD64_VM_CR		0xc0010114
-+#define GRUB_MSR_SVM_VM_CR_SVM_DISABLE	4
-+
-+/* MTRR Specific */
-+#define GRUB_MTRR_MEMORY_TYPE_UC	0
-+#define GRUB_MTRR_MEMORY_TYPE_WC	1
-+#define GRUB_MTRR_MEMORY_TYPE_WT	4
-+#define GRUB_MTRR_MEMORY_TYPE_WP	5
-+#define GRUB_MTRR_MEMORY_TYPE_WB	6
++#define GRUB_SLAUNCH_TPM_EVT_LOG_SIZE	(8 * GRUB_PAGE_SIZE)
 +
 +#ifndef ASM_FILE
 +
- #include <grub/err.h>
- #include <grub/i386/cpuid.h>
- #include <grub/types.h>
-@@ -71,4 +130,6 @@ grub_wrmsr (grub_uint32_t msr_id, grub_uint64_t msr_value)
-   asm volatile ("wrmsr" : : "c" (msr_id), "a" (low), "d" (high));
- }
- 
++#include <grub/i386/linux.h>
++#include <grub/types.h>
++
++struct grub_slaunch_params
++{
++  grub_addr_t params;
++  grub_uint32_t mle_start;
++  grub_uint32_t mle_size;
++  void *mle_ptab_mem;
++  grub_uint64_t mle_ptab_target;
++  grub_uint32_t mle_ptab_size;
++  grub_uint32_t mle_header_offset;
++  grub_uint64_t ap_wake_block;
++  grub_uint32_t sinit_acm_base;
++  grub_uint32_t sinit_acm_size;
++  grub_uint64_t tpm_evt_log_base;
++  grub_uint32_t tpm_evt_log_size;
++};
++
++extern grub_uint32_t grub_slaunch_platform_type (void);
++extern void *grub_slaunch_module (void);
++
 +#endif /* ASM_FILE */
 +
- #endif /* GRUB_I386_MSR_H */
++#endif /* GRUB_I386_SLAUNCH_H */
 -- 
 2.17.1
 
