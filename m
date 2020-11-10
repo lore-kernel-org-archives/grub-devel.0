@@ -1,43 +1,43 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kcUvH-0005B4-A7
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:03 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39836)
+	id 1kcUvN-0005Ca-EL
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:09 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39888)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUv5-00055z-NJ
- for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:51 -0500
-Received: from 7.mo4.mail-out.ovh.net ([178.33.253.54]:36498)
+ id 1kcUvC-00059L-IT
+ for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:58 -0500
+Received: from 2.mo177.mail-out.ovh.net ([178.33.109.80]:42593)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUv0-0002wm-4b
- for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:51 -0500
-Received: from player770.ha.ovh.net (unknown [10.108.54.133])
- by mo4.mail-out.ovh.net (Postfix) with ESMTP id 0AFAA253680
- for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:46:43 +0100 (CET)
+ id 1kcUv8-0002zZ-0Y
+ for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:57 -0500
+Received: from player770.ha.ovh.net (unknown [10.108.16.55])
+ by mo177.mail-out.ovh.net (Postfix) with ESMTP id 1E09C146687
+ for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:46:51 +0100 (CET)
 Received: from 3mdeb.com (231.85-237-190.tkchopin.pl [85.237.190.231])
  (Authenticated sender: krystian.hebel@3mdeb.com)
- by player770.ha.ovh.net (Postfix) with ESMTPSA id 99B17181EA8D6;
- Tue, 10 Nov 2020 14:46:40 +0000 (UTC)
+ by player770.ha.ovh.net (Postfix) with ESMTPSA id 7A12B181EA9D3;
+ Tue, 10 Nov 2020 14:46:48 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-97G0026ecf8bd7-d800-43fd-a185-273d25746919,
+ (GARM-97G00278b85d8a-b089-4562-bd64-c2491f8bdf9d,
  5ACF1FF395264E632C6C78FAA4B0D4185B0C945F) smtp.auth=krystian.hebel@3mdeb.com
 From: Krystian Hebel <krystian.hebel@3mdeb.com>
 To: grub-devel@gnu.org
 Cc: Norbert Kaminski <norbert.kaminski@3mdeb.com>
-Subject: [GRUB PATCH RFC 09/22] efi: Make shim_lock GUID and protocol type
- public
-Date: Tue, 10 Nov 2020 15:44:47 +0100
-Message-Id: <20201110144500.31606-10-krystian.hebel@3mdeb.com>
+Subject: [GRUB PATCH RFC 12/22] i386/efi: Report UEFI Secure Boot status to
+ the Linux kernel
+Date: Tue, 10 Nov 2020 15:44:50 +0100
+Message-Id: <20201110144500.31606-13-krystian.hebel@3mdeb.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
 References: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
-X-Ovh-Tracer-Id: 12092727950586469261
+X-Ovh-Tracer-Id: 12095261224851397517
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
 X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgedujedruddujedgieelucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecuqfggjfdpvefjgfevmfevgfenuceurghilhhouhhtmecuhedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmnecujfgurhephffvufffkffojghfsedttdertdertddtnecuhfhrohhmpefmrhihshhtihgrnhcujfgvsggvlhcuoehkrhihshhtihgrnhdrhhgvsggvlhesfehmuggvsgdrtghomheqnecuggftrfgrthhtvghrnhepuddvleehjeegieeijeeitddvjeeffedukeehueekveegfeffgfekteeutdeutdeknecukfhppedtrddtrddtrddtpdekhedrvdefjedrudeltddrvdefudenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhhouggvpehsmhhtphdqohhuthdphhgvlhhopehplhgrhigvrhejjedtrdhhrgdrohhvhhdrnhgvthdpihhnvghtpedtrddtrddtrddtpdhmrghilhhfrhhomhepkhhrhihsthhirghnrdhhvggsvghlseefmhguvggsrdgtohhmpdhrtghpthhtohepghhruhgsqdguvghvvghlsehgnhhurdhorhhg
-Received-SPF: pass client-ip=178.33.253.54;
- envelope-from=krystian.hebel@3mdeb.com; helo=7.mo4.mail-out.ovh.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:46:43
+Received-SPF: pass client-ip=178.33.109.80;
+ envelope-from=krystian.hebel@3mdeb.com; helo=2.mo177.mail-out.ovh.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:46:51
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer
 X-Spam_score_int: -18
 X-Spam_score: -1.9
@@ -57,96 +57,171 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2020 14:46:52 -0000
+X-List-Received-Date: Tue, 10 Nov 2020 14:46:58 -0000
 
 From: Norbert Kaminski <norbert.kaminski@3mdeb.com>
 
-The GUID will be used to properly detect and report UEFI Secure Boot
-status to the x86 Linux kernel. The functionality will be added by
-subsequent patches. The shim_lock protocol type is made public for
-completeness.
+Otherwise the kernel does not know its state and cannot enable various
+security features depending on UEFI Secure Boot.
 
-Additionally, fix formatting of four preceding GUIDs.
-
+Signed-off-by: Ignat Korchagin <ignat@cloudflare.com>
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 Signed-off-by: Norbert Kaminski <norbert.kaminski@3mdeb.com>
 ---
- grub-core/commands/efi/shim_lock.c | 12 ------------
- include/grub/efi/api.h             | 19 +++++++++++++++----
- 2 files changed, 15 insertions(+), 16 deletions(-)
+ grub-core/loader/i386/linux.c | 86 ++++++++++++++++++++++++++++++++++-
+ include/grub/i386/linux.h     | 14 +++++-
+ 2 files changed, 97 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/commands/efi/shim_lock.c b/grub-core/commands/efi/shim_lock.c
-index 764098cfc83e..d8f52d721c30 100644
---- a/grub-core/commands/efi/shim_lock.c
-+++ b/grub-core/commands/efi/shim_lock.c
-@@ -27,18 +27,6 @@
+diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
+index 976af3fae873..940ce0f98bca 100644
+--- a/grub-core/loader/i386/linux.c
++++ b/grub-core/loader/i386/linux.c
+@@ -397,6 +397,87 @@ grub_linux_boot_mmap_fill (grub_uint64_t addr, grub_uint64_t size,
+   return 0;
+ }
  
- GRUB_MOD_LICENSE ("GPLv3+");
- 
--#define GRUB_EFI_SHIM_LOCK_GUID \
--  { 0x605dab50, 0xe046, 0x4300, \
--    { 0xab, 0xb6, 0x3d, 0xd8, 0x10, 0xdd, 0x8b, 0x23 } \
--  }
--
--struct grub_efi_shim_lock_protocol
--{
--  grub_efi_status_t
--  (*verify) (void *buffer, grub_uint32_t size);
--};
--typedef struct grub_efi_shim_lock_protocol grub_efi_shim_lock_protocol_t;
--
- static grub_efi_guid_t shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
- static grub_efi_shim_lock_protocol_t *sl;
- 
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index 1dcaa12f59e8..39733585b580 100644
---- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -321,22 +321,27 @@
- 
- #define GRUB_EFI_SAL_TABLE_GUID \
-   { 0xeb9d2d32, 0x2d88, 0x11d3, \
--      { 0x9a, 0x16, 0x0, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
-+    { 0x9a, 0x16, 0x0, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
-   }
- 
- #define GRUB_EFI_HCDP_TABLE_GUID \
-   { 0xf951938d, 0x620b, 0x42ef, \
--      { 0x82, 0x79, 0xa8, 0x4b, 0x79, 0x61, 0x78, 0x98 } \
-+    { 0x82, 0x79, 0xa8, 0x4b, 0x79, 0x61, 0x78, 0x98 } \
-   }
- 
- #define GRUB_EFI_DEVICE_TREE_GUID \
-   { 0xb1b621d5, 0xf19c, 0x41a5, \
--      { 0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0 } \
-+    { 0x83, 0x0b, 0xd9, 0x15, 0x2c, 0x69, 0xaa, 0xe0 } \
-   }
- 
- #define GRUB_EFI_VENDOR_APPLE_GUID \
-   { 0x2B0585EB, 0xD8B8, 0x49A9,	\
--      { 0x8B, 0x8C, 0xE2, 0x1B, 0x01, 0xAE, 0xF2, 0xB7 } \
-+    { 0x8B, 0x8C, 0xE2, 0x1B, 0x01, 0xAE, 0xF2, 0xB7 } \
-+  }
-+
-+#define GRUB_EFI_SHIM_LOCK_GUID \
-+  { 0x605dab50, 0xe046, 0x4300, \
-+    { 0xab, 0xb6, 0x3d, 0xd8, 0x10, 0xdd, 0x8b, 0x23 } \
-   }
- 
- struct grub_efi_sal_system_table
-@@ -1694,6 +1699,12 @@ struct grub_efi_block_io
- };
- typedef struct grub_efi_block_io grub_efi_block_io_t;
- 
-+struct grub_efi_shim_lock_protocol
++#ifdef GRUB_MACHINE_EFI
++/*
++ * Determine whether we're in secure boot mode.
++ *
++ * Please keep the logic in sync with the Linux kernel,
++ * drivers/firmware/efi/libstub/secureboot.c:efi_get_secureboot().
++ */
++static grub_uint8_t
++grub_efi_get_secureboot (void)
 +{
-+  grub_efi_status_t (*verify) (void *buffer, grub_uint32_t size);
-+};
-+typedef struct grub_efi_shim_lock_protocol grub_efi_shim_lock_protocol_t;
++  grub_efi_guid_t efi_variable_guid = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++  grub_efi_guid_t efi_shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
++  grub_efi_status_t status;
++  grub_efi_uint32_t attr = 0;
++  grub_size_t size = 0;
++  grub_uint8_t *secboot = NULL;
++  grub_uint8_t *setupmode = NULL;
++  grub_uint8_t *moksbstate = NULL;
++  grub_uint8_t secureboot = GRUB_LINUX_EFI_SECUREBOOT_MODE_UNKNOWN;
++  const char *secureboot_str = "UNKNOWN";
 +
- #if (GRUB_TARGET_SIZEOF_VOID_P == 4) || defined (__ia64__) \
-   || defined (__aarch64__) || defined (__MINGW64__) || defined (__CYGWIN__) \
-   || defined(__riscv)
++  status = grub_efi_get_variable ("SecureBoot", &efi_variable_guid,
++				  &size, (void **) &secboot);
++
++  if (status == GRUB_EFI_NOT_FOUND)
++    {
++      secureboot = GRUB_LINUX_EFI_SECUREBOOT_MODE_DISABLED;
++      goto out;
++    }
++
++  if (status != GRUB_EFI_SUCCESS)
++    goto out;
++
++  status = grub_efi_get_variable ("SetupMode", &efi_variable_guid,
++				  &size, (void **) &setupmode);
++
++  if (status != GRUB_EFI_SUCCESS)
++    goto out;
++
++  if ((*secboot == 0) || (*setupmode == 1))
++    {
++      secureboot = GRUB_LINUX_EFI_SECUREBOOT_MODE_DISABLED;
++      goto out;
++    }
++
++  /*
++   * See if a user has put the shim into insecure mode. If so, and if the
++   * variable doesn't have the runtime attribute set, we might as well
++   * honor that.
++   */
++  status = grub_efi_get_variable_with_attributes ("MokSBState", &efi_shim_lock_guid,
++						  &size, (void **) &moksbstate, &attr);
++
++  /* If it fails, we don't care why. Default to secure. */
++  if (status != GRUB_EFI_SUCCESS)
++    {
++      secureboot = GRUB_LINUX_EFI_SECUREBOOT_MODE_ENABLED;
++      goto out;
++    }
++
++  if (!(attr & GRUB_EFI_VARIABLE_RUNTIME_ACCESS) && *moksbstate == 1)
++    secureboot = GRUB_LINUX_EFI_SECUREBOOT_MODE_DISABLED;
++
++  secureboot = GRUB_LINUX_EFI_SECUREBOOT_MODE_ENABLED;
++
++ out:
++  grub_free (moksbstate);
++  grub_free (setupmode);
++  grub_free (secboot);
++
++  if (secureboot == GRUB_LINUX_EFI_SECUREBOOT_MODE_DISABLED)
++    secureboot_str = "Disabled";
++  else if (secureboot == GRUB_LINUX_EFI_SECUREBOOT_MODE_ENABLED)
++    secureboot_str = "Enabled";
++
++  grub_dprintf ("linux", "UEFI Secure Boot state: %s\n", secureboot_str);
++
++  return secureboot;
++}
++#endif
++
+ static grub_err_t
+ grub_linux_boot (void)
+ {
+@@ -583,6 +664,9 @@ grub_linux_boot (void)
+     grub_efi_uintn_t efi_desc_size;
+     grub_size_t efi_mmap_target;
+     grub_efi_uint32_t efi_desc_version;
++
++    ctx.params->secure_boot = grub_efi_get_secureboot ();
++
+     err = grub_efi_finish_boot_services (&efi_mmap_size, efi_mmap_buf, NULL,
+ 					 &efi_desc_size, &efi_desc_version);
+     if (err)
+@@ -794,7 +878,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
+ 
+   linux_params.code32_start = prot_mode_target + lh.code32_start - GRUB_LINUX_BZIMAGE_ADDR;
+   linux_params.kernel_alignment = (1 << align);
+-  linux_params.ps_mouse = linux_params.padding10 = 0;
++  linux_params.ps_mouse = linux_params.padding11 = 0;
+   linux_params.type_of_loader = GRUB_LINUX_BOOT_LOADER_TYPE;
+ 
+   /* These two are used (instead of cmd_line_ptr) by older versions of Linux,
+diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
+index ce30e7fb01b9..6aea73ddb145 100644
+--- a/include/grub/i386/linux.h
++++ b/include/grub/i386/linux.h
+@@ -49,6 +49,12 @@
+ /* Maximum number of MBR signatures to store. */
+ #define EDD_MBR_SIG_MAX			16
+ 
++/* Possible values for Linux secure_boot kernel parameter. */
++#define GRUB_LINUX_EFI_SECUREBOOT_MODE_UNSET	0
++#define GRUB_LINUX_EFI_SECUREBOOT_MODE_UNKNOWN	1
++#define GRUB_LINUX_EFI_SECUREBOOT_MODE_DISABLED	2
++#define GRUB_LINUX_EFI_SECUREBOOT_MODE_ENABLED	3
++
+ #ifdef __x86_64__
+ 
+ #define GRUB_LINUX_EFI_SIGNATURE	\
+@@ -275,7 +281,11 @@ struct linux_kernel_params
+ 
+   grub_uint8_t mmap_size;		/* 1e8 */
+ 
+-  grub_uint8_t padding9[0x1f1 - 0x1e9];
++  grub_uint8_t padding9[0x1ec - 0x1e9];
++
++  grub_uint8_t secure_boot;             /* 1ec */
++
++  grub_uint8_t padding10[0x1f1 - 0x1ed];
+ 
+   /* Linux setup header copy - BEGIN. */
+   grub_uint8_t setup_sects;		/* The size of the setup in sectors */
+@@ -286,7 +296,7 @@ struct linux_kernel_params
+   grub_uint16_t vid_mode;		/* Video mode control */
+   grub_uint16_t root_dev;		/* Default root device number */
+ 
+-  grub_uint8_t padding10;		/* 1fe */
++  grub_uint8_t padding11;		/* 1fe */
+   grub_uint8_t ps_mouse;		/* 1ff */
+ 
+   grub_uint16_t jump;			/* Jump instruction */
 -- 
 2.17.1
 
