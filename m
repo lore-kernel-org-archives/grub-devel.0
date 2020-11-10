@@ -1,48 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kcUvS-0005PG-JN
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:14 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40020)
+	id 1kcUvU-0005Un-Vr
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:17 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39992)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUvQ-0005KS-JD
- for grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:12 -0500
-Received: from 8.mo179.mail-out.ovh.net ([46.105.75.26]:41360)
+ id 1kcUvP-0005GJ-1f
+ for grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:11 -0500
+Received: from 2.mo69.mail-out.ovh.net ([178.33.251.80]:58183)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUvN-000330-1B
- for grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:12 -0500
-Received: from player770.ha.ovh.net (unknown [10.108.42.23])
- by mo179.mail-out.ovh.net (Postfix) with ESMTP id 67CF417D142
- for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:47:02 +0100 (CET)
+ id 1kcUvH-00031n-ON
+ for grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:10 -0500
+Received: from player770.ha.ovh.net (unknown [10.109.146.132])
+ by mo69.mail-out.ovh.net (Postfix) with ESMTP id 1443DA2ADB
+ for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:46:58 +0100 (CET)
 Received: from 3mdeb.com (231.85-237-190.tkchopin.pl [85.237.190.231])
  (Authenticated sender: krystian.hebel@3mdeb.com)
- by player770.ha.ovh.net (Postfix) with ESMTPSA id A13D9181EAB2E;
- Tue, 10 Nov 2020 14:46:59 +0000 (UTC)
+ by player770.ha.ovh.net (Postfix) with ESMTPSA id E4E48181EAA88;
+ Tue, 10 Nov 2020 14:46:53 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-97G0022c6671c5-dac2-4182-9541-8b90c6d92935,
+ (GARM-97G002ed68cf05-eaa0-40de-b21f-b385a3b05d42,
  5ACF1FF395264E632C6C78FAA4B0D4185B0C945F) smtp.auth=krystian.hebel@3mdeb.com
 From: Krystian Hebel <krystian.hebel@3mdeb.com>
 To: grub-devel@gnu.org
 Cc: Norbert Kaminski <norbert.kaminski@3mdeb.com>
-Subject: [GRUB PATCH RFC 16/22] i386/txt: Add Intel TXT ACM module support
-Date: Tue, 10 Nov 2020 15:44:54 +0100
-Message-Id: <20201110144500.31606-17-krystian.hebel@3mdeb.com>
+Subject: [GRUB PATCH RFC 14/22] i386/txt: Add Intel TXT definitions header file
+Date: Tue, 10 Nov 2020 15:44:52 +0100
+Message-Id: <20201110144500.31606-15-krystian.hebel@3mdeb.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
 References: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
-X-Ovh-Tracer-Id: 12098357451858369421
+X-Ovh-Tracer-Id: 12096668601272621965
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
 X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgedujedruddujedgieelucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecuqfggjfdpvefjgfevmfevgfenuceurghilhhouhhtmecuhedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmnecujfgurhephffvufffkffojghfsedttdertdertddtnecuhfhrohhmpefmrhihshhtihgrnhcujfgvsggvlhcuoehkrhihshhtihgrnhdrhhgvsggvlhesfehmuggvsgdrtghomheqnecuggftrfgrthhtvghrnhepfeejgeefjeelfeduiedtjefhkeelgfelkefgjeffhedtudfhueehhfduudetleelnecuffhomhgrihhnpehgnhhurdhorhhgnecukfhppedtrddtrddtrddtpdekhedrvdefjedrudeltddrvdefudenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhhouggvpehsmhhtphdqohhuthdphhgvlhhopehplhgrhigvrhejjedtrdhhrgdrohhvhhdrnhgvthdpihhnvghtpedtrddtrddtrddtpdhmrghilhhfrhhomhepkhhrhihsthhirghnrdhhvggsvghlseefmhguvggsrdgtohhmpdhrtghpthhtohepghhruhgsqdguvghvvghlsehgnhhurdhorhhg
-Received-SPF: pass client-ip=46.105.75.26;
- envelope-from=krystian.hebel@3mdeb.com; helo=8.mo179.mail-out.ovh.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:47:02
+Received-SPF: pass client-ip=178.33.251.80;
+ envelope-from=krystian.hebel@3mdeb.com; helo=2.mo69.mail-out.ovh.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:46:58
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -56,60 +56,24 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2020 14:47:12 -0000
+X-List-Received-Date: Tue, 10 Nov 2020 14:47:11 -0000
 
 From: Norbert Kaminski <norbert.kaminski@3mdeb.com>
 
 Signed-off-by: Ross Philipson <ross.philipson@oracle.com>
-Daniel Kiper <daniel.kiper@oracle.com>
+Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 Signed-off-by: Norbert Kaminski <norbert.kaminski@3mdeb.com>
 ---
- grub-core/loader/i386/txt/acmod.c | 575 ++++++++++++++++++++++++++++++
- 1 file changed, 575 insertions(+)
- create mode 100644 grub-core/loader/i386/txt/acmod.c
+ include/grub/i386/txt.h | 690 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 690 insertions(+)
+ create mode 100644 include/grub/i386/txt.h
 
-diff --git a/grub-core/loader/i386/txt/acmod.c b/grub-core/loader/i386/txt/acmod.c
+diff --git a/include/grub/i386/txt.h b/include/grub/i386/txt.h
 new file mode 100644
-index 000000000000..ed2fbab7b0da
+index 000000000000..4ec801db5900
 --- /dev/null
-+++ b/grub-core/loader/i386/txt/acmod.c
-@@ -0,0 +1,575 @@
-+/*
-+ * acmod.c: support functions for use of Intel(r) TXT Authenticated
-+ *          Code (AC) Modules
-+ *
-+ * Copyright (c) 2003-2011, Intel Corporation
-+ * All rights reserved.
-+ *
-+ * Redistribution and use in source and binary forms, with or without
-+ * modification, are permitted provided that the following conditions
-+ * are met:
-+ *
-+ *   * Redistributions of source code must retain the above copyright
-+ *     notice, this list of conditions and the following disclaimer.
-+ *   * Redistributions in binary form must reproduce the above
-+ *     copyright notice, this list of conditions and the following
-+ *     disclaimer in the documentation and/or other materials provided
-+ *     with the distribution.
-+ *   * Neither the name of the Intel Corporation nor the names of its
-+ *     contributors may be used to endorse or promote products derived
-+ *     from this software without specific prior written permission.
-+ *
-+ * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
-+ * "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-+ * LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS
-+ * FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE
-+ * COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT,
-+ * INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-+ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
-+ * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
-+ * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT,
-+ * STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
-+ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED
-+ * OF THE POSSIBILITY OF SUCH DAMAGE.
-+ *
-+ */
-+
++++ b/include/grub/i386/txt.h
+@@ -0,0 +1,690 @@
 +/*
 + *  GRUB  --  GRand Unified Bootloader
 + *  Copyright (C) 2020  Oracle and/or its affiliates.
@@ -126,529 +90,680 @@ index 000000000000..ed2fbab7b0da
 + *
 + *  You should have received a copy of the GNU General Public License
 + *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ *  Intel TXT definitions header file.
 + */
 +
-+#include <grub/loader.h>
-+#include <grub/memory.h>
-+#include <grub/normal.h>
++#ifndef GRUB_TXT_H
++#define GRUB_TXT_H 1
++
 +#include <grub/err.h>
-+#include <grub/misc.h>
 +#include <grub/types.h>
-+#include <grub/dl.h>
-+#include <grub/cpu/relocator.h>
-+#include <grub/i386/cpuid.h>
-+#include <grub/i386/msr.h>
-+#include <grub/i386/txt.h>
++#include <grub/i386/memory.h>
++#include <grub/i386/mmio.h>
++#include <grub/i386/slaunch.h>
 +
-+/*
-+ * This checks to see if two numbers multiplied together are larger
-+ *   than the type that they are.  Returns TRUE if OVERFLOWING.
-+ *   If the first parameter "x" is greater than zero and
-+ *   if that is true, that the largest possible value 0xFFFFFFFF / "x"
-+ *   is less than the second parameter "y".  If "y" is zero then
-+ *   it will also fail because no unsigned number is less than zero.
-+ */
-+static inline int
-+multiply_overflow_u32 (grub_uint32_t x, grub_uint32_t y)
++/* Intel TXT Software Developers Guide */
++
++/* Chapter 2, Table 2 MLE/SINIT Capabilities Field Bit Definitions */
++
++#define GRUB_TXT_PCR_EXT_MAX_AGILITY_POLICY	0
++#define GRUB_TXT_PCR_EXT_MAX_PERF_POLICY	1
++
++#define GRUB_TXT_PLATFORM_TYPE_LEGACY		0
++#define GRUB_TXT_PLATFORM_TYPE_CLIENT		1
++#define GRUB_TXT_PLATFORM_TYPE_SERVER		2
++#define GRUB_TXT_PLATFORM_TYPE_RESERVED		3
++
++#define GRUB_TXT_CAPS_GETSEC_WAKE_SUPPORT	(1<<0)
++#define GRUB_TXT_CAPS_MONITOR_SUPPORT		(1<<1)
++#define GRUB_TXT_CAPS_ECX_PT_SUPPORT		(1<<2)
++#define GRUB_TXT_CAPS_STM_SUPPORT		(1<<3)
++#define GRUB_TXT_CAPS_TPM_12_NO_LEGACY_PCR_USAGE	(1<<4)
++#define GRUB_TXT_CAPS_TPM_12_AUTH_PCR_USAGE	(1<<5)
++#define GRUB_TXT_CAPS_PLATFORM_TYPE		(3<<6)
++#define GRUB_TXT_CAPS_MAXPHYSADDR_SUPPORT	(1<<8)
++#define GRUB_TXT_CAPS_TPM_20_EVTLOG_SUPPORT	(1<<9)
++#define GRUB_TXT_CAPS_CBNT_SUPPORT		(1<<10)
++/* Rest is reserved */
++
++/* Appendix A TXT Execution Technology Authenticated Code Modules */
++/* A.1 Authenticated Code Module Format */
++
++#define GRUB_TXT_ACM_MODULE_TYPE		2
++
++#define GRUB_TXT_ACM_MODULE_SUB_TYPE_TXT_ACM	0
++#define GRUB_TXT_ACM_MODULE_SUB_TYPE_S_ACM	1
++
++#define GRUB_TXT_ACM_HEADER_LEN_0_0		161
++#define GRUB_TXT_ACM_HEADER_LEN_3_0		224
++
++#define GRUB_TXT_ACM_HEADER_VERSION_0_0		0x0000
++#define GRUB_TXT_ACM_HEADER_VERSION_3_0		0x0300
++
++#define GRUB_TXT_ACM_FLAG_PREPRODUCTION		(1<<14)
++#define GRUB_TXT_ACM_FLAG_DEBUG_SIGNED		(1<<15)
++
++#define GRUB_TXT_ACM_MODULE_VENDOR_INTEL	0x00008086
++
++#define GRUB_TXT_MLE_MAX_SIZE			0x40000000
++
++#define GRUB_MLE_AP_WAKE_BLOCK_SIZE		GRUB_PAGE_SIZE
++
++struct grub_txt_acm_header
 +{
-+  /* Use x instead of (x > 0)? */
-+  return (x > 0) ? ((((grub_uint32_t)(~0))/x) < y) : 0;
-+}
++  grub_uint16_t module_type;
++  grub_uint16_t module_sub_type;
++  grub_uint32_t header_len;
++  grub_uint32_t header_version;
++  grub_uint16_t chipset_id;
++  grub_uint16_t flags;
++  grub_uint32_t module_vendor;
++  grub_uint32_t date; /* e.g 20131231H == December 31, 2013 */
++  grub_uint32_t size; /* multiples of 4 bytes */
++  grub_uint16_t txt_svn;
++  grub_uint16_t se_svn;
++  grub_uint32_t code_control;
++  grub_uint32_t error_entry_point;
++  grub_uint32_t gdt_limit;
++  grub_uint32_t gdt_base;
++  grub_uint32_t seg_sel;
++  grub_uint32_t entry_point;
++  grub_uint8_t reserved2[64];
++  grub_uint32_t key_size;
++  grub_uint32_t scratch_size;
++  /* RSA Pub Key and Signature */
++} GRUB_PACKED;
 +
-+/*
-+ *  These three "plus overflow" functions take a "x" value
-+ *    and add the "y" value to it and if the two values are
-+ *    greater than the size of the variable type, they will
-+ *    overflow the type and end up with a smaller value and
-+ *    return TRUE - that they did overflow.  i.e.
-+ */
-+static inline int plus_overflow_u32 (grub_uint32_t x, grub_uint32_t y)
++#define GRUB_TXT_ACM_UUID "\xaa\x3a\xc0\x7f\xa7\x46\xdb\x18\x2e\xac\x69\x8f\x8d\x41\x7f\x5a"
++
++#define GRUB_TXT_ACM_CHIPSET_TYPE_BIOS		0
++#define GRUB_TXT_ACM_CHIPSET_TYPE_SINIT		1
++#define GRUB_TXT_ACM_CHIPSET_TYPE_BIOS_RACM	8
++#define GRUB_TXT_ACM_CHIPSET_TYPE_SINIT_RACM	9
++
++struct grub_txt_acm_info_table
 +{
-+  return ((((grub_uint32_t)(~0)) - x) < y);
-+}
++  grub_uint8_t uuid[16];
++  grub_uint8_t chipset_acm_type;
++  grub_uint8_t version;
++  grub_uint16_t length;
++  grub_uint32_t chipset_id_list;
++  grub_uint32_t os_sinit_data_ver;
++  grub_uint32_t min_mle_header_ver;
++  grub_uint32_t capabilities;
++  grub_uint32_t acm_version_revision;
++  grub_uint32_t processor_id_list;
++  /* Version >= 5 */
++  grub_uint32_t tpm_info_list;
++} GRUB_PACKED;
 +
-+static struct grub_txt_acm_info_table*
-+get_acmod_info_table (struct grub_txt_acm_header* hdr)
++struct grub_txt_acm_chipset_id_list
 +{
-+  grub_uint32_t user_area_off;
++  grub_uint32_t count;
++        /* Array of chipset ID structs */
++} GRUB_PACKED;
 +
-+  /* Overflow? */
-+  if ( plus_overflow_u32 (hdr->header_len, hdr->scratch_size) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM header length plus scratch size overflows"));
-+      return NULL;
-+    }
++#define GRUB_TXT_ACM_REVISION_ID_MASK	(1<<0)
 +
-+  if ( multiply_overflow_u32 ((hdr->header_len + hdr->scratch_size), 4) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM header length and scratch size in bytes overflows"));
-+      return NULL;
-+    }
-+
-+  /*
-+   * This fn assumes that the ACM has already passed at least the initial
-+   * is_acmod() checks.
-+   */
-+
-+  user_area_off = (hdr->header_len + hdr->scratch_size) * 4;
-+
-+  /* Overflow? */
-+  if ( plus_overflow_u32 (user_area_off, sizeof(struct grub_txt_acm_info_table)) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("user_area_off plus acm_info_table_t size overflows"));
-+      return NULL;
-+    }
-+
-+  /* Check that table is within module. */
-+  if ( user_area_off + sizeof(struct grub_txt_acm_info_table) > hdr->size * 4 )
-+    {
-+      /* TODO: Is (grub_uint32_t) correct??? */
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM info table size too large: %x > %x"),
-+		  user_area_off + (grub_uint32_t)sizeof(struct grub_txt_acm_info_table), hdr->size * 4);
-+      return NULL;
-+    }
-+
-+  /* Overflow? */
-+  if ( plus_overflow_u32 ((grub_uint32_t)(unsigned long)hdr, user_area_off) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("hdr plus user_area_off overflows"));
-+      return NULL;
-+    }
-+
-+    return (struct grub_txt_acm_info_table *)((unsigned long)hdr + user_area_off);
-+}
-+
-+static struct grub_txt_acm_chipset_id_list*
-+get_acmod_chipset_list (struct grub_txt_acm_header *hdr)
++struct grub_txt_acm_chipset_id
 +{
-+  struct grub_txt_acm_info_table *info_table;
-+  grub_uint32_t size, id_list_off;
-+  struct grub_txt_acm_chipset_id_list *chipset_id_list;
++  grub_uint32_t flags;
++  grub_uint16_t vendor_id;
++  grub_uint16_t device_id;
++  grub_uint16_t revision_id;
++  grub_uint16_t reserved;
++  grub_uint32_t extended_id;
++} GRUB_PACKED;
 +
-+  /* This fn assumes that the ACM has already passed the is_acmod() checks */
-+
-+  info_table = get_acmod_info_table (hdr);
-+  if ( !info_table )
-+    return NULL;
-+  id_list_off = info_table->chipset_id_list;
-+
-+  size = hdr->size * 4;
-+
-+  /* Overflow? */
-+  if ( plus_overflow_u32 (id_list_off, sizeof(struct grub_txt_acm_chipset_id)) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("id_list_off plus acm_chipset_id_t size overflows"));
-+      return NULL;
-+    }
-+
-+  /* Check that chipset id table is w/in ACM */
-+  if ( id_list_off + sizeof(struct grub_txt_acm_chipset_id) > size )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("chipset id list is too big: %x"), id_list_off);
-+      return NULL;
-+    }
-+
-+  /* Overflow? */
-+  if ( plus_overflow_u32 ((grub_uint32_t)(unsigned long)hdr, id_list_off) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("hdr plus id_list_off overflows"));
-+      return NULL;
-+    }
-+
-+  chipset_id_list = (struct grub_txt_acm_chipset_id_list*)
-+                    ((unsigned long)hdr + id_list_off);
-+
-+  /* Overflows? */
-+  if ( multiply_overflow_u32 (chipset_id_list->count,
-+                              sizeof(struct grub_txt_acm_chipset_id)) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("size of acm_chipset_id_list overflows"));
-+      return NULL;
-+    }
-+
-+  if ( plus_overflow_u32 (id_list_off + sizeof(struct grub_txt_acm_chipset_id),
-+        chipset_id_list->count * sizeof(struct grub_txt_acm_chipset_id)) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("size of all entries overflows"));
-+      return NULL;
-+    }
-+
-+  /* Check that all entries are w/in ACM */
-+  if ( id_list_off + sizeof(struct grub_txt_acm_chipset_id) +
-+       chipset_id_list->count * sizeof(struct grub_txt_acm_chipset_id) > size )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM chipset id entries are too big: %x"),
-+		  chipset_id_list->count);
-+      return NULL;
-+    }
-+
-+  return chipset_id_list;
-+}
-+
-+static struct grub_txt_acm_processor_id_list*
-+get_acmod_processor_list (struct grub_txt_acm_header* hdr)
++struct grub_txt_acm_processor_id_list
 +{
-+  struct grub_txt_acm_info_table *info_table;
-+  grub_uint32_t size, id_list_off;
-+  struct grub_txt_acm_processor_id_list *proc_id_list;
++  grub_uint32_t count;
++        /* Array of processor ID structs */
++} GRUB_PACKED;
 +
-+  /* This fn assumes that the ACM has already passed the is_acmod() checks */
-+
-+  info_table = get_acmod_info_table(hdr);
-+  if ( info_table == NULL )
-+    return NULL;
-+  id_list_off = info_table->processor_id_list;
-+
-+  size = hdr->size * 4;
-+
-+  /* Overflow? */
-+  if ( plus_overflow_u32 (id_list_off, sizeof(struct grub_txt_acm_processor_id)) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("id_list_off plus acm_processor_id_t size overflows"));
-+      return NULL;
-+    }
-+
-+  /* Check that processor id table is w/in ACM */
-+  if ( id_list_off + sizeof(struct grub_txt_acm_processor_id) > size )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM processor id list is too big: %x"), id_list_off);
-+      return NULL;
-+    }
-+
-+  /* Overflow? */
-+  if ( plus_overflow_u32 ((unsigned long)hdr, id_list_off) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("hdr plus id_list_off overflows"));
-+      return NULL;
-+    }
-+
-+  proc_id_list = (struct grub_txt_acm_processor_id_list *)
-+                             ((unsigned long)hdr + id_list_off);
-+
-+  /* Overflows? */
-+  if ( multiply_overflow_u32 (proc_id_list->count,
-+             sizeof(struct grub_txt_acm_processor_id)) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("size of acm_processor_id_list overflows"));
-+      return NULL;
-+    }
-+
-+  if ( plus_overflow_u32 (id_list_off + sizeof(struct grub_txt_acm_processor_id),
-+        proc_id_list->count * sizeof(struct grub_txt_acm_processor_id)) )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("size of all entries overflows"));
-+      return NULL;
-+    }
-+
-+  /* Check that all entries are w/in ACM */
-+  if ( id_list_off + sizeof(struct grub_txt_acm_processor_id) +
-+         proc_id_list->count * sizeof(struct grub_txt_acm_processor_id) > size )
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM processor id entries are too big: %x"),
-+		  proc_id_list->count);
-+      return NULL;
-+    }
-+
-+  return proc_id_list;
-+}
-+
-+static int
-+is_acmod (const void *acmod_base, grub_uint32_t acmod_size,
-+         grub_uint8_t *type_out)
++struct grub_txt_acm_processor_id
 +{
-+  struct grub_txt_acm_header *acm_hdr = (struct grub_txt_acm_header *)acmod_base;
-+  struct grub_txt_acm_info_table *info_table;
-+
-+  /* First check size */
-+  if ( acmod_size < sizeof (struct grub_txt_acm_header) )
-+    return 0;
-+
-+  /* Then check overflow */
-+  if ( multiply_overflow_u32 (acm_hdr->size, 4) )
-+    return 0;
-+
-+  /* Then check size equivalency */
-+  if ( acmod_size != acm_hdr->size * 4 )
-+    return 0;
-+
-+  /* Then check type and vendor */
-+  if ( (acm_hdr->module_type != GRUB_TXT_ACM_MODULE_TYPE) ||
-+       (acm_hdr->module_vendor != GRUB_TXT_ACM_MODULE_VENDOR_INTEL) )
-+    return 0;
-+
-+  info_table = get_acmod_info_table (acm_hdr);
-+  if ( !info_table )
-+    return 0;
-+
-+  /* Check if ACM UUID is present */
-+  if ( grub_memcmp (&(info_table->uuid), GRUB_TXT_ACM_UUID, 16) )
-+    return 0;
-+
-+  if ( type_out )
-+    *type_out = info_table->chipset_acm_type;
-+
-+  return 1;
-+}
-+
-+static struct grub_txt_acm_header*
-+get_bios_sinit (void *sinit_region_base)
-+{
-+  grub_uint8_t *txt_heap = grub_txt_get_heap ();
-+  struct grub_txt_bios_data *bios_data = grub_txt_bios_data_start (txt_heap);
-+  struct grub_txt_acm_header *bios_sinit;
-+
-+  if ( !sinit_region_base )
-+     return NULL;
-+
-+  if ( bios_data->bios_sinit_size == 0 )
-+    return NULL;
-+
-+  /* BIOS has loaded an SINIT module, so verify that it is valid */
-+  grub_dprintf ("slaunch", "BIOS has already loaded an SINIT module\n");
-+
-+  bios_sinit = (struct grub_txt_acm_header *)sinit_region_base;
-+
-+  /* Is it a valid SINIT module? */
-+  if ( !grub_txt_is_sinit_acmod (sinit_region_base, bios_data->bios_sinit_size) ||
-+       !grub_txt_acmod_match_platform (bios_sinit) )
-+    return NULL;
-+
-+  return bios_sinit;
-+}
-+
-+grub_uint32_t
-+grub_txt_supported_os_sinit_data_ver (struct grub_txt_acm_header* hdr)
-+{
-+  static struct grub_txt_acm_info_table *info_table;
-+
-+  /* Assumes that it passed is_sinit_acmod() */
-+  info_table = get_acmod_info_table (hdr);
-+
-+  if ( info_table == NULL )
-+    return 0;
-+
-+  return info_table->os_sinit_data_ver;
-+}
-+
-+grub_uint32_t
-+grub_txt_get_sinit_capabilities (struct grub_txt_acm_header* hdr)
-+{
-+  static struct grub_txt_acm_info_table *info_table;
-+
-+  /* Assumes that it passed is_sinit_acmod() */
-+  info_table = get_acmod_info_table (hdr);
-+
-+  if ( info_table == NULL || info_table->version < 3 )
-+    return 0;
-+
-+  return info_table->capabilities;
-+}
-+
-+int
-+grub_txt_is_sinit_acmod (const void *acmod_base, grub_uint32_t acmod_size)
-+{
-+  grub_uint8_t type;
-+
-+  if ( !is_acmod (acmod_base, acmod_size, &type) )
-+    return 0;
-+
-+  if ( type != GRUB_TXT_ACM_CHIPSET_TYPE_SINIT )
-+    return 0;
-+
-+  return 1;
-+}
-+
-+/* Format of VER.FSBIF and VER.QPIIF registers. */
-+typedef union {
-+  grub_uint64_t _raw;
-+  struct {
-+     grub_uint64_t reserved   : 31;
-+     grub_uint64_t prod_fused : 1;
-+  };
-+} grub_txt_ver_fsbif_qpiif_t;
-+
-+int
-+grub_txt_acmod_match_platform (struct grub_txt_acm_header *hdr)
-+{
-+  union grub_txt_didvid didvid;
-+  grub_uint32_t fms, ign, i;
++  grub_uint32_t fms;
++  grub_uint32_t fms_mask;
 +  grub_uint64_t platform_id;
-+  grub_txt_ver_fsbif_qpiif_t ver;
-+  struct grub_txt_acm_chipset_id_list *chipset_id_list;
-+  struct grub_txt_acm_chipset_id *chipset_id;
-+  struct grub_txt_acm_processor_id_list *proc_id_list;
-+  struct grub_txt_acm_processor_id *proc_id;
-+  struct grub_txt_acm_info_table *info_table;
++  grub_uint64_t platform_mask;
++} GRUB_PACKED;
 +
-+  /* This fn assumes that the ACM has already passed the is_acmod() checks */
++#define GRUB_TXT_TPM_CAPS_EXTPOL_NONE		0 /* TPM 1.2 */
++#define GRUB_TXT_TPM_CAPS_EXTPOL_MA		1
++#define GRUB_TXT_TPM_CAPS_EXTPOL_MP		2
++#define GRUB_TXT_TPM_CAPS_EXTPOL_BOTH		3
 +
-+  /* Get chipset fusing, device, and vendor id info */
-+  didvid.value = grub_txt_reg_pub_readq (GRUB_TXT_DIDVID);
++#define GRUB_TXT_TPM_CAPS_FAMILY_DISCRETE_12	1
++#define GRUB_TXT_TPM_CAPS_FAMILY_DISCRETE_20	2
++#define GRUB_TXT_TPM_CAPS_FAMILY_FIRMWARE_20	8
 +
-+  ver._raw = grub_txt_reg_pub_readq (GRUB_TXT_VER_FSBIF);
-+  if ( (ver._raw & 0xffffffff) == 0xffffffff ||
-+       (ver._raw & 0xffffffff) == 0x00 ) /* Need to use VER.QPIIF */
-+    ver._raw = grub_txt_reg_pub_readq (GRUB_TXT_VER_QPIIF);
++#define GRUB_TXT_TPM_CAPS_INITIAL_NV_INDICES	0
++#define GRUB_TXT_TPM_CAPS_TCP_NV_INDICES	1
 +
-+  grub_dprintf ("slaunch", "chipset production fused: %x, "
-+		"chipset vendor: 0x%x, device: 0x%x, revision: 0x%x\n",
-+		ver.prod_fused, didvid.vid, didvid.did, didvid.rid);
-+
-+  grub_cpuid (1, fms, ign, ign, ign);
-+  platform_id = grub_rdmsr (GRUB_MSR_X86_PLATFORM_ID);
-+
-+  grub_dprintf ("slaunch", "processor family/model/stepping: 0x%x, "
-+		"platform id: 0x%" PRIxGRUB_UINT64_T "\n", fms, platform_id);
-+
-+  /*
-+   * Check if chipset fusing is same. Note the DEBUG.FUSE bit in the version
-+   * is 0 when debug fused so the logic below checking a mismatch is valid.
-+   */
-+  if ( (ver._raw & GRUB_TXT_VERSION_DEBUG_FUSED) &&
-+       (hdr->flags & GRUB_TXT_ACM_FLAG_DEBUG_SIGNED) )
-+    {
-+      grub_error (GRUB_ERR_BAD_DEVICE, N_("production/debug mismatch between chipset and ACM"));
-+      return 0;
-+    }
-+
-+  /* Check if chipset vendor/device/revision IDs match */
-+  chipset_id_list = get_acmod_chipset_list (hdr);
-+  if ( !chipset_id_list )
-+    return 0;
-+
-+  grub_dprintf ("slaunch", "%d SINIT ACM chipset id entries:\n", chipset_id_list->count);
-+
-+  chipset_id = (struct grub_txt_acm_chipset_id *) ((grub_addr_t)chipset_id_list + sizeof (chipset_id_list->count));
-+  for (i = 0; i < chipset_id_list->count; i++, chipset_id++)
-+    {
-+      grub_dprintf ("slaunch", "  vendor: 0x%x, device: 0x%x, flags: 0x%x, "
-+		    "revision: 0x%x, extended: 0x%x\n", chipset_id->vendor_id,
-+		    chipset_id->device_id, chipset_id->flags,
-+		    chipset_id->revision_id, chipset_id->extended_id);
-+
-+      if ( (didvid.vid == chipset_id->vendor_id ) &&
-+           (didvid.did == chipset_id->device_id ) &&
-+           ( ( ( (chipset_id->flags & GRUB_TXT_ACM_REVISION_ID_MASK) == 0) &&
-+                 (didvid.rid == chipset_id->revision_id) ) ||
-+               ( ( (chipset_id->flags & GRUB_TXT_ACM_REVISION_ID_MASK) == 1) &&
-+                 ( (didvid.rid & chipset_id->revision_id) != 0 ) ) ) )
-+            break;
-+    }
-+
-+  if ( i >= chipset_id_list->count )
-+    {
-+      grub_error (GRUB_ERR_BAD_DEVICE, N_("chipset id mismatch"));
-+      return 0;
-+    }
-+
-+  /* Check if processor family/model/stepping and platform IDs match */
-+  info_table = get_acmod_info_table (hdr);
-+  if ( !info_table )
-+    return 0;
-+
-+  /*
-+   * Logic inverted from oringal to avoid the if block. Not sure what drives
-+   * the logic of not checking processor infrmation for version 4 or less.
-+   */
-+  if ( info_table->version < 4 )
-+    return 1;
-+
-+  proc_id_list = get_acmod_processor_list(hdr);
-+  if ( !proc_id_list )
-+    return 1;
-+
-+  grub_dprintf ("slaunch", "%d SINIT ACM processor id entries:\n", proc_id_list->count);
-+
-+  proc_id = (struct grub_txt_acm_processor_id *) ((grub_addr_t)proc_id_list + sizeof (proc_id_list->count));
-+  for (i = 0; i < proc_id_list->count; i++, proc_id++)
-+    {
-+      grub_dprintf ("slaunch", "  fms: 0x%x, fms_mask: 0x%x, platform_id: 0x%" PRIxGRUB_UINT64_T
-+		    ", platform_mask: 0x%" PRIxGRUB_UINT64_T "\n", proc_id->fms, proc_id->fms_mask,
-+		    proc_id->platform_id, proc_id->platform_mask);
-+
-+      if ( (proc_id->fms == (fms & proc_id->fms_mask)) &&
-+           (proc_id->platform_id == (platform_id & proc_id->platform_mask)) )
-+        break;
-+    }
-+
-+  if ( i >= proc_id_list->count )
-+    {
-+      grub_error (GRUB_ERR_BAD_DEVICE, N_("chipset id mismatch"));
-+      return 0;
-+    }
-+
-+  return 1;
-+}
-+
-+struct grub_txt_acm_header *
-+grub_txt_sinit_select (struct grub_txt_acm_header *sinit)
++struct grub_txt_acm_tpm_info
 +{
-+  struct grub_txt_acm_header *bios_sinit;
-+  void *sinit_region_base;
-+  grub_uint32_t sinit_region_size;
++  grub_uint32_t capabilities;
++  grub_uint16_t count;
++  /* List of supported hash algorithm per TPM2 spec */
++} GRUB_PACKED;
 +
-+  sinit_region_base = (void *)(grub_addr_t) grub_txt_reg_pub_readq (GRUB_TXT_SINIT_BASE);
-+  sinit_region_size = (grub_uint32_t) grub_txt_reg_pub_readq (GRUB_TXT_SINIT_SIZE);
++/* Appendix B SMX Interaction with Platform */
++/* B.1 Intel Trusted Execution Technology Configuration Registers */
 +
-+  grub_dprintf ("slaunch", "TXT.SINIT.BASE: %p\nTXT.SINIT.SIZE: 0x%"
-+		PRIxGRUB_UINT32_T "\n", sinit_region_base, sinit_region_size);
++#ifdef __x86_64__
++#define GRUB_TXT_CFG_REGS_PUB	0xfed30000ULL
++#else
++#define GRUB_TXT_CFG_REGS_PUB	0xfed30000
++#endif
 +
-+  if (sinit_region_base == NULL)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("no SINIT ACM final resting place"));
-+      return NULL;
-+    }
++#define GRUB_TXT_STS			0x0000
++#define GRUB_TXT_ESTS			0x0008
++#define GRUB_TXT_ERRORCODE		0x0030
++#define GRUB_TXT_CMD_RESET		0x0038
++#define GRUB_TXT_CMD_CLOSE_PRIVATE	0x0048
++#define GRUB_TXT_VER_FSBIF		0x0100
++#define GRUB_TXT_DIDVID			0x0110
++#define GRUB_TXT_VER_QPIIF		0x0200
++#define GRUB_TXT_CMD_UNLOCK_MEM_CONFIG	0x0218
++#define GRUB_TXT_SINIT_BASE		0x0270
++#define GRUB_TXT_SINIT_SIZE		0x0278
++#define GRUB_TXT_MLE_JOIN		0x0290
++#define GRUB_TXT_HEAP_BASE		0x0300
++#define GRUB_TXT_HEAP_SIZE		0x0308
++#define GRUB_TXT_MSEG_BASE		0x0310
++#define GRUB_TXT_MSEG_SIZE		0x0318
++#define GRUB_TXT_DPR			0x0330
++#define GRUB_TXT_CMD_OPEN_LOCALITY1	0x0380
++#define GRUB_TXT_CMD_CLOSE_LOCALITY1	0x0388
++#define GRUB_TXT_CMD_OPEN_LOCALITY2	0x0390
++#define GRUB_TXT_CMD_CLOSE_LOCALITY2	0x0398
++#define GRUB_TXT_PUBLIC_KEY		0x0400
++#define GRUB_TXT_CMD_SECRETS		0x08e0
++#define GRUB_TXT_CMD_NO_SECRETS		0x08e8
++#define GRUB_TXT_E2STS			0x08f0
 +
-+  if (sinit != NULL)
-+    grub_dprintf ("slaunch", "SINIT ACM date: %" PRIxGRUB_UINT32_T "\n", sinit->date);
++#define GRUB_TXT_STS_SENTER_DONE	(1 << 0)
++#define GRUB_TXT_STS_SEXIT_DONE		(1 << 1)
++#define GRUB_TXT_STS_MEM_CONFIG_LOCK	(1 << 6)
++#define GRUB_TXT_STS_PRIVATE_OPEN	(1 << 7)
++#define GRUB_TXT_STS_LOCALITY1_OPEN	(1 << 15)
++#define GRUB_TXT_STS_LOCALITY2_OPEN	(1 << 16)
 +
-+  bios_sinit = get_bios_sinit (sinit_region_base);
++#define GRUB_TXT_ESTS_TXT_RESET		(1 << 0)
 +
-+  /* Does BIOS provide SINIT ACM? */
-+  if (bios_sinit != NULL)
-+    {
-+      grub_dprintf ("slaunch", "BIOS SINIT ACM date: %" PRIxGRUB_UINT32_T "\n",
-+		    bios_sinit->date);
++#define GRUB_TXT_VER_FSBIF_DEBUG_FUSE	(1 << 31)
 +
-+      if (sinit == NULL)
-+        {
-+	  grub_dprintf ("slaunch", "no SINIT ACM provided. Using BIOS SINIT ACM\n");
-+          return bios_sinit;
-+        }
++#define GRUB_TXT_VER_QPIIF_DEBUG_FUSE	(1 << 31)
 +
-+      if (bios_sinit->date >= sinit->date)
-+        {
-+          grub_dprintf ("slaunch", "BIOS provides newer or same SINIT ACM, so, using BIOS one\n");
-+          return bios_sinit;
-+        }
++#define GRUB_TXT_E2STS_SECRETS		(1 << 1)
 +
-+      grub_dprintf ("slaunch", "BIOS provides older SINIT ACM, so, ignoring BIOS one\n");
-+    }
++union grub_txt_didvid
++{
++  grub_uint64_t value;
++  struct
++  {
++    grub_uint16_t vid;
++    grub_uint16_t did;
++    grub_uint16_t rid;
++    grub_uint16_t id_ext;
++  };
++} GRUB_PACKED;
 +
-+  /* Fail if there is no SINIT ACM. */
-+  if (sinit == NULL)
-+    return NULL;
++#define GRUB_TXT_VERSION_DEBUG_FUSED	(1<<31)
 +
-+  /* Our SINIT ACM is newer than BIOS one or BIOS does not have one. */
++/* Appendix C Intel TXT Heap Memory */
 +
-+  if (multiply_overflow_u32 (sinit->size, 4))
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("SINIT ACM size in bytes overflows"));
-+      return NULL;
-+    }
++/* Ext Data Structs */
 +
-+  if ((sinit->size * 4) > sinit_region_size)
-+    {
-+      grub_error (GRUB_ERR_OUT_OF_MEMORY,
-+		  N_("SINIT ACM does not fit into final resting place: 0x%"
-+		  PRIxGRUB_UINT32_T "\n"), sinit->size * 4);
-+      return NULL;
-+    }
++struct grub_txt_heap_uuid
++{
++  grub_uint32_t data1;
++  grub_uint16_t data2;
++  grub_uint16_t data3;
++  grub_uint16_t data4;
++  grub_uint8_t data5[6];
++} GRUB_PACKED;
 +
-+  grub_memcpy (sinit_region_base, sinit, sinit->size * 4);
++struct grub_txt_heap_ext_data_element
++{
++  grub_uint32_t type;
++  grub_uint32_t size;
++  grub_uint8_t data[];
++} GRUB_PACKED;
 +
-+  return sinit_region_base;
++#define GRUB_TXT_HEAP_EXTDATA_TYPE_END			0
++
++struct grub_txt_heap_end_element
++{
++  grub_uint32_t type;
++  grub_uint32_t size;
++} GRUB_PACKED;
++
++#define GRUB_TXT_HEAP_EXTDATA_TYPE_BIOS_SPEC_VER	1
++
++struct grub_txt_heap_bios_spec_ver_element
++{
++  grub_uint16_t spec_ver_major;
++  grub_uint16_t spec_ver_minor;
++  grub_uint16_t spec_ver_revision;
++} GRUB_PACKED;
++
++#define GRUB_TXT_HEAP_EXTDATA_TYPE_ACM			2
++
++struct grub_txt_heap_acm_element
++{
++  grub_uint32_t num_acms;
++  /* Array of num_acms grub_uint64_t addresses */
++} GRUB_PACKED;
++
++#define GRUB_TXT_HEAP_EXTDATA_TYPE_STM			3
++
++struct grub_txt_heap_stm_element
++{
++  /* STM specific BIOS properties */
++} GRUB_PACKED;
++
++#define GRUB_TXT_HEAP_EXTDATA_TYPE_CUSTOM		4
++
++struct grub_txt_heap_custom_element
++{
++  struct grub_txt_heap_uuid uuid;
++  /* Vendor Data */
++} GRUB_PACKED;
++
++#define GRUB_TXT_HEAP_EXTDATA_TYPE_TPM_EVENT_LOG_PTR	5
++
++struct grub_txt_heap_tpm_event_log_element
++{
++  grub_uint32_t type;
++  grub_uint32_t size;
++  grub_uint64_t event_log_phys_addr;
++} GRUB_PACKED;
++
++#define GRUB_TXT_HEAP_EXTDATA_TYPE_MADT			6
++
++struct grub_txt_heap_madt_element
++{
++  /* Copy of ACPI MADT table */
++} GRUB_PACKED;
++
++#define GRUB_TXT_HEAP_EXTDATA_TYPE_EVENT_LOG_POINTER2_1	8
++
++struct grub_txt_heap_event_log_pointer2_1_element
++{
++  grub_uint32_t type;
++  grub_uint32_t size;
++  grub_uint64_t phys_addr;
++  grub_uint32_t allocated_event_container_size;
++  grub_uint32_t first_record_offset;
++  grub_uint32_t next_record_offset;
++} GRUB_PACKED;
++
++#define GRUB_TXT_HEAP_EXTDATA_TYPE_MCFG			9
++
++struct grub_txt_heap_mcfg_element
++{
++  /* Copy of ACPI MCFG table */
++} GRUB_PACKED;
++
++/* TXT Heap Tables */
++
++struct grub_txt_bios_data
++{
++  grub_uint32_t version; /* Currently 5 for TPM 1.2 and 6 for TPM 2.0 */
++  grub_uint32_t bios_sinit_size;
++  grub_uint64_t reserved1;
++  grub_uint64_t reserved22;
++  grub_uint32_t num_logical_procs;
++  /* Versions >= 5 with updates in version 6 */
++  grub_uint32_t sinit_flags;
++  grub_uint32_t mle_flags;
++  /* Versions >= 4 */
++  /* Ext Data Elements */
++} GRUB_PACKED;
++
++/* GRUB SLAUNCH specific definitions OS-MLE data */
++#define GRUB_SL_BOOTPARAMS_OFFSET	0x12c
++#define GRUB_SL_MAX_EVENT_LOG_SIZE	(5*4*1024)   /* 4k*5 */
++#define GRUB_SL_MAX_VARIABLE_MTRRS	32
++#define GRUB_SL_OS_MLE_STRUCT_VERSION	1
++
++struct grub_slaunch_mtrr_pair
++{
++  grub_uint64_t mtrr_physbase;
++  grub_uint64_t mtrr_physmask;
++} GRUB_PACKED;
++
++struct grub_slaunch_mtrr_state
++{
++  grub_uint64_t default_mem_type;
++  grub_uint64_t mtrr_vcnt;
++  struct grub_slaunch_mtrr_pair mtrr_pair[GRUB_SL_MAX_VARIABLE_MTRRS];
++} GRUB_PACKED;
++
++struct grub_txt_os_mle_data
++{
++  grub_uint32_t version;
++  grub_uint32_t zero_page_addr;
++  grub_uint8_t msb_key_hash[20];
++  grub_uint64_t saved_misc_enable_msr;
++  struct grub_slaunch_mtrr_state saved_bsp_mtrrs;
++  grub_uint64_t ap_wake_ebp;
++  grub_uint64_t ap_wake_block;
++  grub_uint8_t event_log_buffer[GRUB_SL_MAX_EVENT_LOG_SIZE];
++} GRUB_PACKED;
++
++struct grub_txt_os_sinit_data
++{
++  grub_uint32_t version; /* Currently 6 for TPM 1.2 and 7 for TPM 2.0 */
++  grub_uint32_t flags;
++  grub_uint64_t mle_ptab;
++  grub_uint64_t mle_size;
++  grub_uint64_t mle_hdr_base;
++  grub_uint64_t vtd_pmr_lo_base;
++  grub_uint64_t vtd_pmr_lo_size;
++  grub_uint64_t vtd_pmr_hi_base;
++  grub_uint64_t vtd_pmr_hi_size;
++  grub_uint64_t lcp_po_base;
++  grub_uint64_t lcp_po_size;
++  grub_uint32_t capabilities;
++  /* Version = 5 */
++  grub_uint64_t    efi_rsdt_ptr;
++  /* Versions >= 6 */
++  /* Ext Data Elements */
++  grub_uint8_t ext_data_elts[];
++} GRUB_PACKED;
++
++struct grub_txt_sinit_mle_data
++{
++  grub_uint32_t version;             /* Current values are 6 through 9 */
++  /* Versions <= 8 */
++  grub_uint8_t bios_acm_id[20];
++  grub_uint32_t edx_senter_flags;
++  grub_uint64_t mseg_valid;
++  grub_uint8_t sinit_hash[20];
++  grub_uint8_t mle_hash[20];
++  grub_uint8_t stm_hash[20];
++  grub_uint8_t lcp_policy_hash[20];
++  grub_uint32_t lcp_policy_control;
++  /* Versions >= 7 */
++  grub_uint32_t rlp_wakeup_addr;
++  grub_uint32_t reserved;
++  grub_uint32_t num_of_sinit_mdrs;
++  grub_uint32_t sinit_mdrs_table_offset;
++  grub_uint32_t sinit_vtd_dmar_table_size;
++  grub_uint32_t sinit_vtd_dmar_table_offset;
++  /* Versions >= 8 */
++  grub_uint32_t processor_scrtm_status;
++  /* Versions >= 9 */
++  /* Ext Data Elements */
++} GRUB_PACKED;
++
++struct grub_txt_sinit_memory_descriptor_records
++{
++  grub_uint64_t address;
++  grub_uint64_t length;
++  grub_uint8_t type;
++  grub_uint8_t reserved[7];
++} GRUB_PACKED;
++
++/* Section 2 Measured Launch Environment */
++/* 2.1 MLE Architecture Overview */
++/* Table 1. MLE Header structure */
++
++struct grub_txt_mle_header
++{
++  grub_uint8_t uuid[16];
++  grub_uint32_t header_len;
++  grub_uint32_t version;
++  grub_uint32_t entry_point;
++  grub_uint32_t first_valid_page;
++  grub_uint32_t mle_start;
++  grub_uint32_t mle_end;
++  grub_uint32_t capabilities;
++  grub_uint32_t cmdline_start;
++  grub_uint32_t cmdline_end;
++} GRUB_PACKED;
++
++struct grub_txt_heap_event_log_ptr_elt
++{
++  grub_uint64_t event_log_phys_addr;
++} GRUB_PACKED;
++
++struct grub_txt_heap_event_log_ptr_elt2_1
++{
++  grub_uint64_t phys_addr;
++  grub_uint32_t allcoated_event_container_size;
++  grub_uint32_t first_record_offset;
++  grub_uint32_t next_record_offset;
++} GRUB_PACKED;
++
++/* TXT register and heap access */
++
++static inline grub_uint64_t
++grub_txt_reg_pub_readq (grub_uint32_t reg)
++{
++  return grub_readq ((void *) (GRUB_TXT_CFG_REGS_PUB + reg));
 +}
++
++static inline grub_uint8_t *
++grub_txt_get_heap (void)
++{
++  return (grub_uint8_t *)(grub_addr_t) grub_txt_reg_pub_readq (GRUB_TXT_HEAP_BASE);
++}
++
++static inline grub_uint64_t
++grub_txt_bios_data_size (grub_uint8_t *heap)
++{
++  return *(grub_uint64_t *)heap;
++}
++
++static inline struct grub_txt_bios_data*
++grub_txt_bios_data_start (grub_uint8_t *heap)
++{
++  return (struct grub_txt_bios_data*)(heap + sizeof (grub_uint64_t));
++}
++
++static inline grub_uint64_t
++grub_txt_os_mle_data_size (grub_uint8_t *heap)
++{
++  return *(grub_uint64_t *)(heap + grub_txt_bios_data_size (heap));
++}
++
++static inline struct grub_txt_os_mle_data*
++grub_txt_os_mle_data_start (grub_uint8_t *heap)
++{
++  return (struct grub_txt_os_mle_data*)(heap + grub_txt_bios_data_size (heap) +
++                                        sizeof (grub_uint64_t));
++}
++
++static inline grub_uint64_t
++grub_txt_os_sinit_data_size (grub_uint8_t *heap)
++{
++  return *(grub_uint64_t *)(heap + grub_txt_bios_data_size (heap) +
++                            grub_txt_os_mle_data_size (heap));
++}
++
++static inline struct grub_txt_os_sinit_data *
++grub_txt_os_sinit_data_start (grub_uint8_t *heap)
++{
++  return (struct grub_txt_os_sinit_data*)(heap +
++                 grub_txt_bios_data_size (heap) +
++                 grub_txt_os_mle_data_size (heap) + sizeof (grub_uint64_t));
++}
++
++static inline grub_uint64_t
++grub_txt_sinit_mle_data_size (grub_uint8_t *heap)
++{
++  return *(grub_uint64_t *)(heap + grub_txt_bios_data_size (heap) +
++                            grub_txt_os_mle_data_size (heap) +
++                            grub_txt_os_sinit_data_size (heap));
++}
++
++static inline struct grub_txt_sinit_mle_data*
++grub_txt_sinit_mle_data_start (grub_uint8_t *heap)
++{
++  return (struct grub_txt_sinit_mle_data*)(heap +
++                 grub_txt_bios_data_size (heap) +
++                 grub_txt_os_mle_data_size (heap) +
++                 grub_txt_os_sinit_data_size (heap) +
++                 sizeof (grub_uint64_t));
++}
++
++/* Intel 64 and IA-32 Architectures Software Developer's Manual */
++/* Volume 2 (2A, 2B, 2C & 2D): Instruction Set Reference, A-Z */
++
++/* CHAPTER 6 SAFER MODE EXTENSIONS REFERENCE */
++
++#define GRUB_SMX_LEAF_CAPABILITIES	0
++#define GRUB_SMX_LEAF_UNDEFINED		1
++#define GRUB_SMX_LEAF_ENTERACCS		2
++#define GRUB_SMX_LEAF_EXITAC 		3
++#define GRUB_SMX_LEAF_SENTER		4
++#define GRUB_SMX_LEAF_SEXIT		5
++#define GRUB_SMX_LEAF_PARAMETERS	6
++#define GRUB_SMX_LEAF_SMCTRL		7
++#define GRUB_SMX_LEAF_WAKEUP		8
++
++#define GRUB_SMX_CAPABILITY_CHIPSET_PRESENT	(1<<0)
++#define GRUB_SMX_CAPABILITY_UNDEFINED		(1<<1)
++#define GRUB_SMX_CAPABILITY_ENTERACCS		(1<<2)
++#define GRUB_SMX_CAPABILITY_EXITAC		(1<<3)
++#define GRUB_SMX_CAPABILITY_SENTER		(1<<4)
++#define GRUB_SMX_CAPABILITY_SEXIT		(1<<5)
++#define GRUB_SMX_CAPABILITY_PARAMETERS		(1<<6)
++#define GRUB_SMX_CAPABILITY_SMCTRL		(1<<7)
++#define GRUB_SMX_CAPABILITY_WAKEUP		(1<<8)
++#define GRUB_SMX_CAPABILITY_EXTENDED_LEAFS	(1<<31)
++
++static inline grub_uint32_t
++grub_txt_getsec_capabilities (grub_uint32_t index)
++{
++  grub_uint32_t caps;
++
++  asm volatile (".byte 0x0f,0x37\n"
++                        : "=a" (caps)
++                        : "a" (GRUB_SMX_LEAF_CAPABILITIES), "b" (index));
++  return caps;
++}
++
++static inline void
++grub_txt_getsec_enteraccs (grub_uint32_t acm_phys_addr, grub_uint32_t acm_size)
++{
++  asm volatile (".byte 0x0f,0x37\n" :
++                        : "a" (GRUB_SMX_LEAF_ENTERACCS),
++                          "b" (acm_phys_addr), "c" (acm_size));
++}
++
++static inline void
++grub_txt_getsec_exitac (grub_uint32_t near_jump)
++{
++  asm volatile (".byte 0x0f,0x37\n" :
++                        : "a" (GRUB_SMX_LEAF_EXITAC), "b" (near_jump));
++}
++
++static inline void
++grub_txt_getsec_senter (grub_uint32_t acm_phys_addr, grub_uint32_t acm_size)
++{
++  asm volatile (".byte 0x0f,0x37\n" :
++                        : "a" (GRUB_SMX_LEAF_SENTER),
++                          "b" (acm_phys_addr), "c" (acm_size));
++}
++
++static inline void
++grub_txt_getsec_sexit (void)
++{
++  asm volatile (".byte 0x0f,0x37\n" : : "a" (GRUB_SMX_LEAF_SEXIT));
++}
++
++#define GRUB_SMX_PARAMETER_TYPE_MASK		0x1f
++#define GRUB_SMX_PARAMETER_NULL			0
++#define GRUB_SMX_PARAMETER_ACM_VERSIONS		1
++#define GRUB_SMX_PARAMETER_MAX_ACM_SIZE		2
++#define GRUB_SMX_PARAMETER_ACM_MEMORY_TYPES	3
++#define GRUB_SMX_PARAMETER_SENTER_CONTROLS	4
++#define GRUB_SMX_PARAMETER_TXT_EXTENSIONS	5
++
++
++#define GRUB_SMX_PARAMETER_MAX_VERSIONS	0x20
++
++#define GRUB_SMX_GET_MAX_ACM_SIZE(v)	((v & ~GRUB_SMX_PARAMETER_TYPE_MASK)*0x20)
++
++#define GRUB_SMX_ACM_MEMORY_TYPE_UC	0x00000100
++#define GRUB_SMX_ACM_MEMORY_TYPE_WC	0x00000200
++#define GRUB_SMX_ACM_MEMORY_TYPE_WT	0x00001000
++#define GRUB_SMX_ACM_MEMORY_TYPE_WP	0x00002000
++#define GRUB_SMX_ACM_MEMORY_TYPE_WB	0x00004000
++
++#define GRUB_SMX_GET_ACM_MEMORY_TYPES(v) (v & ~GRUB_SMX_PARAMETER_TYPE_MASK)
++
++#define GRUB_SMX_GET_SENTER_CONTROLS(v)	((v & 0x7f00) >> 8)
++
++#define GRUB_SMX_PROCESSOR_BASE_SCRTM	0x00000020
++#define GRUB_SMX_MACHINE_CHECK_HANLDING	0x00000040
++#define GRUB_SMX_GET_TXT_EXT_FEATURES(v) (v & (GRUB_SMX_PROCESSOR_BASE_SCRTM|GRUB_SMX_MACHINE_CHECK_HANLDING))
++
++#define GRUB_SMX_DEFAULT_VERSION	0x0
++#define GRUB_SMX_DEFAULT_VERSION_MASK	0xffffffff
++#define GRUB_SMX_DEFAULT_MAX_ACM_SIZE	0x8000 /* 32K */
++#define GRUB_SMX_DEFAULT_ACM_MEMORY_TYPE GRUB_SMX_ACM_MEMORY_TYPE_UC
++#define GRUB_SMX_DEFAULT_SENTER_CONTROLS 0x0
++
++#define GRUB_TXT_PMR_ALIGN_SHIFT	21
++#define GRUB_TXT_PMR_ALIGN		(1 << GRUB_TXT_PMR_ALIGN_SHIFT)
++
++struct grub_smx_supported_versions
++{
++  grub_uint32_t mask;
++  grub_uint32_t version;
++} GRUB_PACKED;
++
++struct grub_smx_parameters
++{
++  struct grub_smx_supported_versions versions[GRUB_SMX_PARAMETER_MAX_VERSIONS];
++  grub_uint32_t version_count;
++  grub_uint32_t max_acm_size;
++  grub_uint32_t acm_memory_types;
++  grub_uint32_t senter_controls;
++  grub_uint32_t txt_feature_ext_flags;
++} GRUB_PACKED;
++
++static inline void
++grub_txt_getsec_parameters (grub_uint32_t index, grub_uint32_t *eax_out,
++                            grub_uint32_t *ebx_out, grub_uint32_t *ecx_out)
++{
++  if (!eax_out || !ebx_out || !ecx_out)
++    return;
++
++  asm volatile (".byte 0x0f,0x37\n"
++                        : "=a" (*eax_out), "=b" (*ebx_out), "=c" (*ecx_out)
++                        : "0" (GRUB_SMX_LEAF_PARAMETERS), "1" (index));
++}
++
++extern grub_uint32_t grub_txt_supported_os_sinit_data_ver (struct grub_txt_acm_header* hdr);
++
++extern grub_uint32_t grub_txt_get_sinit_capabilities (struct grub_txt_acm_header* hdr);
++
++extern int grub_txt_is_sinit_acmod (const void *acmod_base, grub_uint32_t acmod_size);
++
++extern int grub_txt_acmod_match_platform (struct grub_txt_acm_header *hdr);
++
++extern struct grub_txt_acm_header* grub_txt_sinit_select (struct grub_txt_acm_header *sinit);
++
++extern grub_err_t grub_txt_verify_platform (void);
++extern grub_err_t grub_txt_prepare_cpu (void);
++
++extern grub_uint32_t grub_txt_get_mle_ptab_size (grub_uint32_t mle_size);
++extern void grub_txt_setup_mle_ptab (struct grub_slaunch_params *slparams);
++
++extern grub_err_t grub_txt_init (void);
++extern void grub_txt_shutdown (void);
++extern void grub_txt_state_show (void);
++extern grub_err_t grub_txt_boot_prepare (struct grub_slaunch_params *slparams);
++
++#endif
 -- 
 2.17.1
 
