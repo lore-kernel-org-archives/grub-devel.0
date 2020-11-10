@@ -1,48 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kcUvR-0005MA-Bs
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:13 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40016)
+	id 1kcUvS-0005PG-JN
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:14 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40020)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUvQ-0005J2-2F
+ id 1kcUvQ-0005KS-JD
  for grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:12 -0500
-Received: from 1.mo69.mail-out.ovh.net ([178.33.251.173]:57254)
+Received: from 8.mo179.mail-out.ovh.net ([46.105.75.26]:41360)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUvN-00033E-2b
- for grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:11 -0500
-Received: from player770.ha.ovh.net (unknown [10.108.42.66])
- by mo69.mail-out.ovh.net (Postfix) with ESMTP id 3CD23A1059
- for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:47:05 +0100 (CET)
+ id 1kcUvN-000330-1B
+ for grub-devel@gnu.org; Tue, 10 Nov 2020 09:47:12 -0500
+Received: from player770.ha.ovh.net (unknown [10.108.42.23])
+ by mo179.mail-out.ovh.net (Postfix) with ESMTP id 67CF417D142
+ for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:47:02 +0100 (CET)
 Received: from 3mdeb.com (231.85-237-190.tkchopin.pl [85.237.190.231])
  (Authenticated sender: krystian.hebel@3mdeb.com)
- by player770.ha.ovh.net (Postfix) with ESMTPSA id 56852181EAB7D;
- Tue, 10 Nov 2020 14:47:02 +0000 (UTC)
+ by player770.ha.ovh.net (Postfix) with ESMTPSA id A13D9181EAB2E;
+ Tue, 10 Nov 2020 14:46:59 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-97G0023d9dc401-2c28-4f61-929f-bb7a6a42b71f,
+ (GARM-97G0022c6671c5-dac2-4182-9541-8b90c6d92935,
  5ACF1FF395264E632C6C78FAA4B0D4185B0C945F) smtp.auth=krystian.hebel@3mdeb.com
 From: Krystian Hebel <krystian.hebel@3mdeb.com>
 To: grub-devel@gnu.org
 Cc: Norbert Kaminski <norbert.kaminski@3mdeb.com>
-Subject: [GRUB PATCH RFC 17/22] i386/txt: Add Intel TXT verification routines
-Date: Tue, 10 Nov 2020 15:44:55 +0100
-Message-Id: <20201110144500.31606-18-krystian.hebel@3mdeb.com>
+Subject: [GRUB PATCH RFC 16/22] i386/txt: Add Intel TXT ACM module support
+Date: Tue, 10 Nov 2020 15:44:54 +0100
+Message-Id: <20201110144500.31606-17-krystian.hebel@3mdeb.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
 References: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
-X-Ovh-Tracer-Id: 12099201877687786381
+X-Ovh-Tracer-Id: 12098357451858369421
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
-X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgedujedruddujedgieelucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecuqfggjfdpvefjgfevmfevgfenuceurghilhhouhhtmecuhedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmnecujfgurhephffvufffkffojghfsedttdertdertddtnecuhfhrohhmpefmrhihshhtihgrnhcujfgvsggvlhcuoehkrhihshhtihgrnhdrhhgvsggvlhesfehmuggvsgdrtghomheqnecuggftrfgrthhtvghrnhepfeejgeefjeelfeduiedtjefhkeelgfelkefgjeffhedtudfhueehhfduudetleelnecuffhomhgrihhnpehgnhhurdhorhhgnecukfhppedtrddtrddtrddtpdekhedrvdefjedrudeltddrvdefudenucevlhhushhtvghrufhiiigvpedvnecurfgrrhgrmhepmhhouggvpehsmhhtphdqohhuthdphhgvlhhopehplhgrhigvrhejjedtrdhhrgdrohhvhhdrnhgvthdpihhnvghtpedtrddtrddtrddtpdhmrghilhhfrhhomhepkhhrhihsthhirghnrdhhvggsvghlseefmhguvggsrdgtohhmpdhrtghpthhtohepghhruhgsqdguvghvvghlsehgnhhurdhorhhg
-Received-SPF: pass client-ip=178.33.251.173;
- envelope-from=krystian.hebel@3mdeb.com; helo=1.mo69.mail-out.ovh.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:46:57
+X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgedujedruddujedgieelucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecuqfggjfdpvefjgfevmfevgfenuceurghilhhouhhtmecuhedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmnecujfgurhephffvufffkffojghfsedttdertdertddtnecuhfhrohhmpefmrhihshhtihgrnhcujfgvsggvlhcuoehkrhihshhtihgrnhdrhhgvsggvlhesfehmuggvsgdrtghomheqnecuggftrfgrthhtvghrnhepfeejgeefjeelfeduiedtjefhkeelgfelkefgjeffhedtudfhueehhfduudetleelnecuffhomhgrihhnpehgnhhurdhorhhgnecukfhppedtrddtrddtrddtpdekhedrvdefjedrudeltddrvdefudenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhhouggvpehsmhhtphdqohhuthdphhgvlhhopehplhgrhigvrhejjedtrdhhrgdrohhvhhdrnhgvthdpihhnvghtpedtrddtrddtrddtpdhmrghilhhfrhhomhepkhhrhihsthhirghnrdhhvggsvghlseefmhguvggsrdgtohhmpdhrtghpthhtohepghhruhgsqdguvghvvghlsehgnhhurdhorhhg
+Received-SPF: pass client-ip=46.105.75.26;
+ envelope-from=krystian.hebel@3mdeb.com; helo=8.mo179.mail-out.ovh.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:47:02
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -61,23 +61,24 @@ X-List-Received-Date: Tue, 10 Nov 2020 14:47:12 -0000
 From: Norbert Kaminski <norbert.kaminski@3mdeb.com>
 
 Signed-off-by: Ross Philipson <ross.philipson@oracle.com>
-Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+Daniel Kiper <daniel.kiper@oracle.com>
 Signed-off-by: Norbert Kaminski <norbert.kaminski@3mdeb.com>
 ---
- grub-core/loader/i386/txt/verify.c | 297 +++++++++++++++++++++++++++++
- 1 file changed, 297 insertions(+)
- create mode 100644 grub-core/loader/i386/txt/verify.c
+ grub-core/loader/i386/txt/acmod.c | 575 ++++++++++++++++++++++++++++++
+ 1 file changed, 575 insertions(+)
+ create mode 100644 grub-core/loader/i386/txt/acmod.c
 
-diff --git a/grub-core/loader/i386/txt/verify.c b/grub-core/loader/i386/txt/verify.c
+diff --git a/grub-core/loader/i386/txt/acmod.c b/grub-core/loader/i386/txt/acmod.c
 new file mode 100644
-index 000000000000..97f3b325de03
+index 000000000000..ed2fbab7b0da
 --- /dev/null
-+++ b/grub-core/loader/i386/txt/verify.c
-@@ -0,0 +1,297 @@
++++ b/grub-core/loader/i386/txt/acmod.c
+@@ -0,0 +1,575 @@
 +/*
-+ * verify.c: verify that platform and processor supports Intel(r) TXT
++ * acmod.c: support functions for use of Intel(r) TXT Authenticated
++ *          Code (AC) Modules
 + *
-+ * Copyright (c) 2003-2010, Intel Corporation
++ * Copyright (c) 2003-2011, Intel Corporation
 + * All rights reserved.
 + *
 + * Redistribution and use in source and binary forms, with or without
@@ -139,237 +140,514 @@ index 000000000000..97f3b325de03
 +#include <grub/i386/msr.h>
 +#include <grub/i386/txt.h>
 +
-+/* Current max that the secure launch can handle */
-+#define TXT_MAX_CPUS	512
-+
-+static grub_err_t
-+verify_bios_spec_ver_elt (struct grub_txt_heap_ext_data_element *elt)
++/*
++ * This checks to see if two numbers multiplied together are larger
++ *   than the type that they are.  Returns TRUE if OVERFLOWING.
++ *   If the first parameter "x" is greater than zero and
++ *   if that is true, that the largest possible value 0xFFFFFFFF / "x"
++ *   is less than the second parameter "y".  If "y" is zero then
++ *   it will also fail because no unsigned number is less than zero.
++ */
++static inline int
++multiply_overflow_u32 (grub_uint32_t x, grub_uint32_t y)
 +{
-+  grub_uint8_t *ptr = (grub_uint8_t *)elt;
-+  struct grub_txt_heap_bios_spec_ver_element *bios_spec_ver_elt =
-+         (struct grub_txt_heap_bios_spec_ver_element *)ptr;
-+
-+  if ( elt->size != sizeof(*elt) + sizeof(*bios_spec_ver_elt) )
-+    return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                N_("HEAP_BIOS_SPEC_VER element has wrong size (%d)"),
-+                elt->size);
-+
-+  /* Any values are allowed */
-+  return GRUB_ERR_NONE;
++  /* Use x instead of (x > 0)? */
++  return (x > 0) ? ((((grub_uint32_t)(~0))/x) < y) : 0;
 +}
 +
-+static grub_err_t
-+verify_acm_elt (struct grub_txt_heap_ext_data_element *elt)
++/*
++ *  These three "plus overflow" functions take a "x" value
++ *    and add the "y" value to it and if the two values are
++ *    greater than the size of the variable type, they will
++ *    overflow the type and end up with a smaller value and
++ *    return TRUE - that they did overflow.  i.e.
++ */
++static inline int plus_overflow_u32 (grub_uint32_t x, grub_uint32_t y)
 +{
-+  grub_uint8_t *ptr = ((grub_uint8_t *)elt + sizeof(*elt));
-+  struct grub_txt_heap_acm_element *acm_elt =
-+         (struct grub_txt_heap_acm_element *)ptr;
-+  grub_uint64_t *acm_addrs;
-+  grub_uint32_t i;
++  return ((((grub_uint32_t)(~0)) - x) < y);
++}
 +
-+  if ( elt->size != sizeof(*elt) + sizeof(*acm_elt) +
-+       acm_elt->num_acms*sizeof(grub_uint64_t) )
-+    return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                N_("HEAP_ACM element has wrong size (%d)"),
-+                elt->size);
++static struct grub_txt_acm_info_table*
++get_acmod_info_table (struct grub_txt_acm_header* hdr)
++{
++  grub_uint32_t user_area_off;
 +
-+  /* No addrs is not error, but print warning. */
-+  if ( acm_elt->num_acms == 0 )
-+    grub_printf ("WARNING: HEAP_ACM element has no ACM addrs\n");
-+
-+  acm_addrs = (grub_uint64_t *)(ptr + sizeof(*acm_elt));
-+  for ( i = 0; i < acm_elt->num_acms; i++ )
++  /* Overflow? */
++  if ( plus_overflow_u32 (hdr->header_len, hdr->scratch_size) )
 +    {
-+      if ( acm_addrs[i] == 0 )
-+        return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                    N_("HEAP_ACM element ACM addr (%d) is NULL"), i);
-+
-+      if ( acm_addrs[i] >= 0x100000000UL )
-+        return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                    N_("HEAP_ACM element ACM addr (%d) is >4GB"), i);
-+
-+      /* Not going to check if ACM addrs are valid ACMs */
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM header length plus scratch size overflows"));
++      return NULL;
 +    }
 +
-+  return GRUB_ERR_NONE;
-+}
++  if ( multiply_overflow_u32 ((hdr->header_len + hdr->scratch_size), 4) )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM header length and scratch size in bytes overflows"));
++      return NULL;
++    }
 +
-+static grub_err_t
-+verify_custom_elt (struct grub_txt_heap_ext_data_element *elt)
-+{
-+  grub_uint8_t *ptr = (grub_uint8_t *)elt;
-+  struct grub_txt_heap_custom_element *custom_elt =
-+         (struct grub_txt_heap_custom_element *)ptr;
-+
-+  if ( elt->size < sizeof(*elt) + sizeof(*custom_elt) )
-+     return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                 N_("HEAP_CUSTOM element has wrong size (%d)"),
-+                 elt->size);
-+
-+  /* Any values are allowed */
-+
-+  return GRUB_ERR_NONE;
-+}
-+
-+static grub_err_t
-+verify_evt_log_ptr_elt (struct grub_txt_heap_ext_data_element *elt)
-+{
-+  grub_uint8_t *ptr = (grub_uint8_t *)elt;
-+  struct grub_txt_heap_tpm_event_log_element *elog_elt =
-+         (struct grub_txt_heap_tpm_event_log_element *)ptr;
-+
-+  if ( elt->size != sizeof(*elt) + sizeof(*elog_elt) )
-+     return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                 N_("HEAP_EVENT_LOG_POINTER element has wrong size (%d)"),
-+                 elt->size);
-+
-+  /* TODO: Sort out how to do this verifier once the event log handling is in place
-+   *
-+   * return verify_evt_log((event_log_container_t *)(unsigned long)
-+   *                       elog_elt->event_log_phys_addr);
++  /*
++   * This fn assumes that the ACM has already passed at least the initial
++   * is_acmod() checks.
 +   */
 +
-+  return GRUB_ERR_NONE;
++  user_area_off = (hdr->header_len + hdr->scratch_size) * 4;
++
++  /* Overflow? */
++  if ( plus_overflow_u32 (user_area_off, sizeof(struct grub_txt_acm_info_table)) )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("user_area_off plus acm_info_table_t size overflows"));
++      return NULL;
++    }
++
++  /* Check that table is within module. */
++  if ( user_area_off + sizeof(struct grub_txt_acm_info_table) > hdr->size * 4 )
++    {
++      /* TODO: Is (grub_uint32_t) correct??? */
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM info table size too large: %x > %x"),
++		  user_area_off + (grub_uint32_t)sizeof(struct grub_txt_acm_info_table), hdr->size * 4);
++      return NULL;
++    }
++
++  /* Overflow? */
++  if ( plus_overflow_u32 ((grub_uint32_t)(unsigned long)hdr, user_area_off) )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("hdr plus user_area_off overflows"));
++      return NULL;
++    }
++
++    return (struct grub_txt_acm_info_table *)((unsigned long)hdr + user_area_off);
 +}
 +
-+static grub_err_t
-+verify_ext_data_elts(struct grub_txt_heap_ext_data_element *elts,
-+                     grub_uint64_t elts_size)
++static struct grub_txt_acm_chipset_id_list*
++get_acmod_chipset_list (struct grub_txt_acm_header *hdr)
 +{
-+  struct grub_txt_heap_ext_data_element *elt = elts;
-+  grub_err_t err;
++  struct grub_txt_acm_info_table *info_table;
++  grub_uint32_t size, id_list_off;
++  struct grub_txt_acm_chipset_id_list *chipset_id_list;
 +
-+  if ( elts_size < sizeof(*elt) )
-+     return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                 N_("TXT heap ext data elements too small"));
++  /* This fn assumes that the ACM has already passed the is_acmod() checks */
 +
-+  for ( ; ; )
++  info_table = get_acmod_info_table (hdr);
++  if ( !info_table )
++    return NULL;
++  id_list_off = info_table->chipset_id_list;
++
++  size = hdr->size * 4;
++
++  /* Overflow? */
++  if ( plus_overflow_u32 (id_list_off, sizeof(struct grub_txt_acm_chipset_id)) )
 +    {
-+      if ( elts_size < elt->size || elt->size == 0 )
-+        return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                    N_("TXT heap invalid element size: type: %d, size: %d"),
-+                    elt->type, elt->size);
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("id_list_off plus acm_chipset_id_t size overflows"));
++      return NULL;
++    }
 +
-+      switch ( elt->type )
++  /* Check that chipset id table is w/in ACM */
++  if ( id_list_off + sizeof(struct grub_txt_acm_chipset_id) > size )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("chipset id list is too big: %x"), id_list_off);
++      return NULL;
++    }
++
++  /* Overflow? */
++  if ( plus_overflow_u32 ((grub_uint32_t)(unsigned long)hdr, id_list_off) )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("hdr plus id_list_off overflows"));
++      return NULL;
++    }
++
++  chipset_id_list = (struct grub_txt_acm_chipset_id_list*)
++                    ((unsigned long)hdr + id_list_off);
++
++  /* Overflows? */
++  if ( multiply_overflow_u32 (chipset_id_list->count,
++                              sizeof(struct grub_txt_acm_chipset_id)) )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("size of acm_chipset_id_list overflows"));
++      return NULL;
++    }
++
++  if ( plus_overflow_u32 (id_list_off + sizeof(struct grub_txt_acm_chipset_id),
++        chipset_id_list->count * sizeof(struct grub_txt_acm_chipset_id)) )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("size of all entries overflows"));
++      return NULL;
++    }
++
++  /* Check that all entries are w/in ACM */
++  if ( id_list_off + sizeof(struct grub_txt_acm_chipset_id) +
++       chipset_id_list->count * sizeof(struct grub_txt_acm_chipset_id) > size )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM chipset id entries are too big: %x"),
++		  chipset_id_list->count);
++      return NULL;
++    }
++
++  return chipset_id_list;
++}
++
++static struct grub_txt_acm_processor_id_list*
++get_acmod_processor_list (struct grub_txt_acm_header* hdr)
++{
++  struct grub_txt_acm_info_table *info_table;
++  grub_uint32_t size, id_list_off;
++  struct grub_txt_acm_processor_id_list *proc_id_list;
++
++  /* This fn assumes that the ACM has already passed the is_acmod() checks */
++
++  info_table = get_acmod_info_table(hdr);
++  if ( info_table == NULL )
++    return NULL;
++  id_list_off = info_table->processor_id_list;
++
++  size = hdr->size * 4;
++
++  /* Overflow? */
++  if ( plus_overflow_u32 (id_list_off, sizeof(struct grub_txt_acm_processor_id)) )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("id_list_off plus acm_processor_id_t size overflows"));
++      return NULL;
++    }
++
++  /* Check that processor id table is w/in ACM */
++  if ( id_list_off + sizeof(struct grub_txt_acm_processor_id) > size )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM processor id list is too big: %x"), id_list_off);
++      return NULL;
++    }
++
++  /* Overflow? */
++  if ( plus_overflow_u32 ((unsigned long)hdr, id_list_off) )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("hdr plus id_list_off overflows"));
++      return NULL;
++    }
++
++  proc_id_list = (struct grub_txt_acm_processor_id_list *)
++                             ((unsigned long)hdr + id_list_off);
++
++  /* Overflows? */
++  if ( multiply_overflow_u32 (proc_id_list->count,
++             sizeof(struct grub_txt_acm_processor_id)) )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("size of acm_processor_id_list overflows"));
++      return NULL;
++    }
++
++  if ( plus_overflow_u32 (id_list_off + sizeof(struct grub_txt_acm_processor_id),
++        proc_id_list->count * sizeof(struct grub_txt_acm_processor_id)) )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("size of all entries overflows"));
++      return NULL;
++    }
++
++  /* Check that all entries are w/in ACM */
++  if ( id_list_off + sizeof(struct grub_txt_acm_processor_id) +
++         proc_id_list->count * sizeof(struct grub_txt_acm_processor_id) > size )
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("ACM processor id entries are too big: %x"),
++		  proc_id_list->count);
++      return NULL;
++    }
++
++  return proc_id_list;
++}
++
++static int
++is_acmod (const void *acmod_base, grub_uint32_t acmod_size,
++         grub_uint8_t *type_out)
++{
++  struct grub_txt_acm_header *acm_hdr = (struct grub_txt_acm_header *)acmod_base;
++  struct grub_txt_acm_info_table *info_table;
++
++  /* First check size */
++  if ( acmod_size < sizeof (struct grub_txt_acm_header) )
++    return 0;
++
++  /* Then check overflow */
++  if ( multiply_overflow_u32 (acm_hdr->size, 4) )
++    return 0;
++
++  /* Then check size equivalency */
++  if ( acmod_size != acm_hdr->size * 4 )
++    return 0;
++
++  /* Then check type and vendor */
++  if ( (acm_hdr->module_type != GRUB_TXT_ACM_MODULE_TYPE) ||
++       (acm_hdr->module_vendor != GRUB_TXT_ACM_MODULE_VENDOR_INTEL) )
++    return 0;
++
++  info_table = get_acmod_info_table (acm_hdr);
++  if ( !info_table )
++    return 0;
++
++  /* Check if ACM UUID is present */
++  if ( grub_memcmp (&(info_table->uuid), GRUB_TXT_ACM_UUID, 16) )
++    return 0;
++
++  if ( type_out )
++    *type_out = info_table->chipset_acm_type;
++
++  return 1;
++}
++
++static struct grub_txt_acm_header*
++get_bios_sinit (void *sinit_region_base)
++{
++  grub_uint8_t *txt_heap = grub_txt_get_heap ();
++  struct grub_txt_bios_data *bios_data = grub_txt_bios_data_start (txt_heap);
++  struct grub_txt_acm_header *bios_sinit;
++
++  if ( !sinit_region_base )
++     return NULL;
++
++  if ( bios_data->bios_sinit_size == 0 )
++    return NULL;
++
++  /* BIOS has loaded an SINIT module, so verify that it is valid */
++  grub_dprintf ("slaunch", "BIOS has already loaded an SINIT module\n");
++
++  bios_sinit = (struct grub_txt_acm_header *)sinit_region_base;
++
++  /* Is it a valid SINIT module? */
++  if ( !grub_txt_is_sinit_acmod (sinit_region_base, bios_data->bios_sinit_size) ||
++       !grub_txt_acmod_match_platform (bios_sinit) )
++    return NULL;
++
++  return bios_sinit;
++}
++
++grub_uint32_t
++grub_txt_supported_os_sinit_data_ver (struct grub_txt_acm_header* hdr)
++{
++  static struct grub_txt_acm_info_table *info_table;
++
++  /* Assumes that it passed is_sinit_acmod() */
++  info_table = get_acmod_info_table (hdr);
++
++  if ( info_table == NULL )
++    return 0;
++
++  return info_table->os_sinit_data_ver;
++}
++
++grub_uint32_t
++grub_txt_get_sinit_capabilities (struct grub_txt_acm_header* hdr)
++{
++  static struct grub_txt_acm_info_table *info_table;
++
++  /* Assumes that it passed is_sinit_acmod() */
++  info_table = get_acmod_info_table (hdr);
++
++  if ( info_table == NULL || info_table->version < 3 )
++    return 0;
++
++  return info_table->capabilities;
++}
++
++int
++grub_txt_is_sinit_acmod (const void *acmod_base, grub_uint32_t acmod_size)
++{
++  grub_uint8_t type;
++
++  if ( !is_acmod (acmod_base, acmod_size, &type) )
++    return 0;
++
++  if ( type != GRUB_TXT_ACM_CHIPSET_TYPE_SINIT )
++    return 0;
++
++  return 1;
++}
++
++/* Format of VER.FSBIF and VER.QPIIF registers. */
++typedef union {
++  grub_uint64_t _raw;
++  struct {
++     grub_uint64_t reserved   : 31;
++     grub_uint64_t prod_fused : 1;
++  };
++} grub_txt_ver_fsbif_qpiif_t;
++
++int
++grub_txt_acmod_match_platform (struct grub_txt_acm_header *hdr)
++{
++  union grub_txt_didvid didvid;
++  grub_uint32_t fms, ign, i;
++  grub_uint64_t platform_id;
++  grub_txt_ver_fsbif_qpiif_t ver;
++  struct grub_txt_acm_chipset_id_list *chipset_id_list;
++  struct grub_txt_acm_chipset_id *chipset_id;
++  struct grub_txt_acm_processor_id_list *proc_id_list;
++  struct grub_txt_acm_processor_id *proc_id;
++  struct grub_txt_acm_info_table *info_table;
++
++  /* This fn assumes that the ACM has already passed the is_acmod() checks */
++
++  /* Get chipset fusing, device, and vendor id info */
++  didvid.value = grub_txt_reg_pub_readq (GRUB_TXT_DIDVID);
++
++  ver._raw = grub_txt_reg_pub_readq (GRUB_TXT_VER_FSBIF);
++  if ( (ver._raw & 0xffffffff) == 0xffffffff ||
++       (ver._raw & 0xffffffff) == 0x00 ) /* Need to use VER.QPIIF */
++    ver._raw = grub_txt_reg_pub_readq (GRUB_TXT_VER_QPIIF);
++
++  grub_dprintf ("slaunch", "chipset production fused: %x, "
++		"chipset vendor: 0x%x, device: 0x%x, revision: 0x%x\n",
++		ver.prod_fused, didvid.vid, didvid.did, didvid.rid);
++
++  grub_cpuid (1, fms, ign, ign, ign);
++  platform_id = grub_rdmsr (GRUB_MSR_X86_PLATFORM_ID);
++
++  grub_dprintf ("slaunch", "processor family/model/stepping: 0x%x, "
++		"platform id: 0x%" PRIxGRUB_UINT64_T "\n", fms, platform_id);
++
++  /*
++   * Check if chipset fusing is same. Note the DEBUG.FUSE bit in the version
++   * is 0 when debug fused so the logic below checking a mismatch is valid.
++   */
++  if ( (ver._raw & GRUB_TXT_VERSION_DEBUG_FUSED) &&
++       (hdr->flags & GRUB_TXT_ACM_FLAG_DEBUG_SIGNED) )
++    {
++      grub_error (GRUB_ERR_BAD_DEVICE, N_("production/debug mismatch between chipset and ACM"));
++      return 0;
++    }
++
++  /* Check if chipset vendor/device/revision IDs match */
++  chipset_id_list = get_acmod_chipset_list (hdr);
++  if ( !chipset_id_list )
++    return 0;
++
++  grub_dprintf ("slaunch", "%d SINIT ACM chipset id entries:\n", chipset_id_list->count);
++
++  chipset_id = (struct grub_txt_acm_chipset_id *) ((grub_addr_t)chipset_id_list + sizeof (chipset_id_list->count));
++  for (i = 0; i < chipset_id_list->count; i++, chipset_id++)
++    {
++      grub_dprintf ("slaunch", "  vendor: 0x%x, device: 0x%x, flags: 0x%x, "
++		    "revision: 0x%x, extended: 0x%x\n", chipset_id->vendor_id,
++		    chipset_id->device_id, chipset_id->flags,
++		    chipset_id->revision_id, chipset_id->extended_id);
++
++      if ( (didvid.vid == chipset_id->vendor_id ) &&
++           (didvid.did == chipset_id->device_id ) &&
++           ( ( ( (chipset_id->flags & GRUB_TXT_ACM_REVISION_ID_MASK) == 0) &&
++                 (didvid.rid == chipset_id->revision_id) ) ||
++               ( ( (chipset_id->flags & GRUB_TXT_ACM_REVISION_ID_MASK) == 1) &&
++                 ( (didvid.rid & chipset_id->revision_id) != 0 ) ) ) )
++            break;
++    }
++
++  if ( i >= chipset_id_list->count )
++    {
++      grub_error (GRUB_ERR_BAD_DEVICE, N_("chipset id mismatch"));
++      return 0;
++    }
++
++  /* Check if processor family/model/stepping and platform IDs match */
++  info_table = get_acmod_info_table (hdr);
++  if ( !info_table )
++    return 0;
++
++  /*
++   * Logic inverted from oringal to avoid the if block. Not sure what drives
++   * the logic of not checking processor infrmation for version 4 or less.
++   */
++  if ( info_table->version < 4 )
++    return 1;
++
++  proc_id_list = get_acmod_processor_list(hdr);
++  if ( !proc_id_list )
++    return 1;
++
++  grub_dprintf ("slaunch", "%d SINIT ACM processor id entries:\n", proc_id_list->count);
++
++  proc_id = (struct grub_txt_acm_processor_id *) ((grub_addr_t)proc_id_list + sizeof (proc_id_list->count));
++  for (i = 0; i < proc_id_list->count; i++, proc_id++)
++    {
++      grub_dprintf ("slaunch", "  fms: 0x%x, fms_mask: 0x%x, platform_id: 0x%" PRIxGRUB_UINT64_T
++		    ", platform_mask: 0x%" PRIxGRUB_UINT64_T "\n", proc_id->fms, proc_id->fms_mask,
++		    proc_id->platform_id, proc_id->platform_mask);
++
++      if ( (proc_id->fms == (fms & proc_id->fms_mask)) &&
++           (proc_id->platform_id == (platform_id & proc_id->platform_mask)) )
++        break;
++    }
++
++  if ( i >= proc_id_list->count )
++    {
++      grub_error (GRUB_ERR_BAD_DEVICE, N_("chipset id mismatch"));
++      return 0;
++    }
++
++  return 1;
++}
++
++struct grub_txt_acm_header *
++grub_txt_sinit_select (struct grub_txt_acm_header *sinit)
++{
++  struct grub_txt_acm_header *bios_sinit;
++  void *sinit_region_base;
++  grub_uint32_t sinit_region_size;
++
++  sinit_region_base = (void *)(grub_addr_t) grub_txt_reg_pub_readq (GRUB_TXT_SINIT_BASE);
++  sinit_region_size = (grub_uint32_t) grub_txt_reg_pub_readq (GRUB_TXT_SINIT_SIZE);
++
++  grub_dprintf ("slaunch", "TXT.SINIT.BASE: %p\nTXT.SINIT.SIZE: 0x%"
++		PRIxGRUB_UINT32_T "\n", sinit_region_base, sinit_region_size);
++
++  if (sinit_region_base == NULL)
++    {
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("no SINIT ACM final resting place"));
++      return NULL;
++    }
++
++  if (sinit != NULL)
++    grub_dprintf ("slaunch", "SINIT ACM date: %" PRIxGRUB_UINT32_T "\n", sinit->date);
++
++  bios_sinit = get_bios_sinit (sinit_region_base);
++
++  /* Does BIOS provide SINIT ACM? */
++  if (bios_sinit != NULL)
++    {
++      grub_dprintf ("slaunch", "BIOS SINIT ACM date: %" PRIxGRUB_UINT32_T "\n",
++		    bios_sinit->date);
++
++      if (sinit == NULL)
 +        {
-+          case GRUB_TXT_HEAP_EXTDATA_TYPE_END:
-+            return GRUB_ERR_NONE;
-+          case GRUB_TXT_HEAP_EXTDATA_TYPE_BIOS_SPEC_VER:
-+            err = verify_bios_spec_ver_elt (elt);
-+            if ( err )
-+              return err;
-+            break;
-+          case GRUB_TXT_HEAP_EXTDATA_TYPE_ACM:
-+            err = verify_acm_elt (elt);
-+            if ( err )
-+              return err;
-+            break;
-+          case GRUB_TXT_HEAP_EXTDATA_TYPE_STM:
-+            /* Nothing to check, platform specific */
-+            break;
-+          case GRUB_TXT_HEAP_EXTDATA_TYPE_CUSTOM:
-+            err = verify_custom_elt (elt);
-+            if ( err )
-+              return err;
-+            break;
-+          case GRUB_TXT_HEAP_EXTDATA_TYPE_TPM_EVENT_LOG_PTR:
-+            err = verify_evt_log_ptr_elt (elt);
-+            if ( err )
-+              return err;
-+            break;
-+          case GRUB_TXT_HEAP_EXTDATA_TYPE_MADT:
-+            /* Copy of ACPI MADT, not validating */
-+            break;
-+          case GRUB_TXT_HEAP_EXTDATA_TYPE_EVENT_LOG_POINTER2_1:
-+            /* TODO TBOOT did not verify this, not sure why or how to do it */
-+            break;
-+          case GRUB_TXT_HEAP_EXTDATA_TYPE_MCFG:
-+            /* Copy of ACPI MCFG, not validating */
-+            break;
-+          default:
-+	    /* TODO: What kind of element??? Improve the message. */
-+	    grub_printf ("WARNING: unknown element: type: %u, size: %u\n", elt->type, elt->size);
-+            break;
++	  grub_dprintf ("slaunch", "no SINIT ACM provided. Using BIOS SINIT ACM\n");
++          return bios_sinit;
 +        }
 +
-+      elts_size -= elt->size;
-+      elt = (struct grub_txt_heap_ext_data_element *)((grub_uint8_t *)elt + elt->size);
++      if (bios_sinit->date >= sinit->date)
++        {
++          grub_dprintf ("slaunch", "BIOS provides newer or same SINIT ACM, so, using BIOS one\n");
++          return bios_sinit;
++        }
++
++      grub_dprintf ("slaunch", "BIOS provides older SINIT ACM, so, ignoring BIOS one\n");
 +    }
 +
-+  return GRUB_ERR_NONE;
-+}
++  /* Fail if there is no SINIT ACM. */
++  if (sinit == NULL)
++    return NULL;
 +
-+grub_err_t
-+grub_txt_verify_platform (void)
-+{
-+  grub_uint8_t *txt_heap;
-+  grub_uint32_t eax, ebx, ecx, edx;
-+  grub_uint64_t bios_size, heap_base, heap_size, msr;
-+  grub_err_t err = GRUB_ERR_NONE;
-+  struct grub_txt_bios_data *bios_data;
-+  struct grub_txt_heap_ext_data_element *elts;
++  /* Our SINIT ACM is newer than BIOS one or BIOS does not have one. */
 +
-+  grub_cpuid (GRUB_X86_CPUID_FEATURES, eax, ebx, ecx, edx);
-+
-+  if (!(ecx & GRUB_SMX_CPUID_FEATURE))
-+    return grub_error (GRUB_ERR_BAD_DEVICE, N_("CPU does not support SMX"));
-+
-+  msr = grub_rdmsr (GRUB_MSR_X86_FEATURE_CONTROL);
-+
-+  if ((msr & (GRUB_MSR_X86_SENTER_FUNCTIONS | GRUB_MSR_X86_SENTER_ENABLE)) !=
-+      (GRUB_MSR_X86_SENTER_FUNCTIONS | GRUB_MSR_X86_SENTER_ENABLE))
-+    return grub_error (GRUB_ERR_BAD_DEVICE, N_("GETSEC[SENTER] is not enabled"));
-+
-+  /*
-+   * TODO
-+   * TXT Specification
-+   * 4.5 SGX Requirement for TXT Platform
-+   * Secure Launch currently does not support interop with SGX since it does
-+   * not have TPM support to write the SE NVRAM index.
-+   * Eventually need the verify_IA32_se_svn_status routine to be called here.
-+   */
-+
-+  if (grub_txt_reg_pub_readq (GRUB_TXT_ESTS) & GRUB_TXT_ESTS_TXT_RESET)
-+     return grub_error (GRUB_ERR_BAD_DEVICE,
-+			N_("TXT_RESET.STS is set and GETSEC[SENTER] is disabled"));
-+
-+  /*
-+   * Verify that the BIOS information in the TXT heap that was setup by the
-+   * BIOS ACM is sane.
-+   */
-+
-+  txt_heap = grub_txt_get_heap ();
-+  heap_base = grub_txt_reg_pub_readq (GRUB_TXT_HEAP_BASE);
-+  heap_size = grub_txt_reg_pub_readq (GRUB_TXT_HEAP_SIZE);
-+
-+  if ( txt_heap == NULL || heap_base == 0 || heap_size == 0 )
-+     return grub_error (GRUB_ERR_BAD_DEVICE,
-+                 N_("TXT heap is not configured correctly"));
-+
-+  bios_size = grub_txt_bios_data_size (txt_heap);
-+  if ( bios_size == 0 || bios_size > heap_size )
-+     return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                 N_("invalid size of the TXT heap BIOS data table"));
-+
-+  bios_data = grub_txt_bios_data_start (txt_heap);
-+
-+  /* Check version */
-+  if ( bios_data->version < 5 )
-+     return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                 N_("unsupported BIOS data version (%d)"), bios_data->version);
-+
-+  if ( bios_data->num_logical_procs > TXT_MAX_CPUS )
-+     return grub_error (GRUB_ERR_OUT_OF_RANGE,
-+                 N_("BIOS reports too many CPUs for secure launch (%d)"),
-+                 bios_data->num_logical_procs);
-+
-+  if ( bios_data->version >= 4 && bios_size > sizeof(*bios_data) + sizeof(bios_size) )
++  if (multiply_overflow_u32 (sinit->size, 4))
 +    {
-+      elts = (struct grub_txt_heap_ext_data_element *) ((grub_uint8_t *)bios_data + sizeof(*bios_data));
-+      err = verify_ext_data_elts(elts, bios_size - sizeof(*bios_data));
++      grub_error (GRUB_ERR_OUT_OF_RANGE, N_("SINIT ACM size in bytes overflows"));
++      return NULL;
 +    }
 +
-+  return err;
++  if ((sinit->size * 4) > sinit_region_size)
++    {
++      grub_error (GRUB_ERR_OUT_OF_MEMORY,
++		  N_("SINIT ACM does not fit into final resting place: 0x%"
++		  PRIxGRUB_UINT32_T "\n"), sinit->size * 4);
++      return NULL;
++    }
++
++  grub_memcpy (sinit_region_base, sinit, sinit->size * 4);
++
++  return sinit_region_base;
 +}
 -- 
 2.17.1
