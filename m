@@ -1,49 +1,49 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kcUuq-0004qv-D5
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:37 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39664)
+	id 1kcUus-0004rr-P9
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:39 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39650)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUum-0004pQ-8D
- for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:32 -0500
-Received: from 10.mo69.mail-out.ovh.net ([46.105.73.241]:57666)
+ id 1kcUui-0004mh-K7
+ for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:30 -0500
+Received: from 7.mo173.mail-out.ovh.net ([46.105.44.159]:33207)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUuj-0002rk-Mt
- for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:31 -0500
-Received: from player770.ha.ovh.net (unknown [10.108.20.214])
- by mo69.mail-out.ovh.net (Postfix) with ESMTP id CBDC9A1FC0
- for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:46:27 +0100 (CET)
+ id 1kcUug-0002qU-Ap
+ for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:28 -0500
+Received: from player770.ha.ovh.net (unknown [10.108.42.167])
+ by mo173.mail-out.ovh.net (Postfix) with ESMTP id 331E914EEE5
+ for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:46:23 +0100 (CET)
 Received: from 3mdeb.com (231.85-237-190.tkchopin.pl [85.237.190.231])
  (Authenticated sender: krystian.hebel@3mdeb.com)
- by player770.ha.ovh.net (Postfix) with ESMTPSA id 07901181EA787;
- Tue, 10 Nov 2020 14:46:24 +0000 (UTC)
+ by player770.ha.ovh.net (Postfix) with ESMTPSA id 82B68181EA736;
+ Tue, 10 Nov 2020 14:46:20 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-97G002d2ab0955-46ab-4d5f-a94d-d703bf70d7ac,
+ (GARM-97G002729b542b-a837-4993-872b-e2ab91473f32,
  5ACF1FF395264E632C6C78FAA4B0D4185B0C945F) smtp.auth=krystian.hebel@3mdeb.com
 From: Krystian Hebel <krystian.hebel@3mdeb.com>
 To: grub-devel@gnu.org
 Cc: Norbert Kaminski <norbert.kaminski@3mdeb.com>
-Subject: [GRUB PATCH RFC 03/22] i386/msr: Extract and improve MSR support
- detection code
-Date: Tue, 10 Nov 2020 15:44:41 +0100
-Message-Id: <20201110144500.31606-4-krystian.hebel@3mdeb.com>
+Subject: [GRUB PATCH RFC 02/22] i386/msr: Rename grub_msr_read() and
+ grub_msr_write()
+Date: Tue, 10 Nov 2020 15:44:40 +0100
+Message-Id: <20201110144500.31606-3-krystian.hebel@3mdeb.com>
 X-Mailer: git-send-email 2.17.1
 In-Reply-To: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
 References: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
-X-Ovh-Tracer-Id: 12088505824826678157
+X-Ovh-Tracer-Id: 12087098451516185485
 X-VR-SPAMSTATE: OK
 X-VR-SPAMSCORE: -100
 X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgedujedruddujedgieelucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecuqfggjfdpvefjgfevmfevgfenuceurghilhhouhhtmecuhedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmnecujfgurhephffvufffkffojghfsedttdertdertddtnecuhfhrohhmpefmrhihshhtihgrnhcujfgvsggvlhcuoehkrhihshhtihgrnhdrhhgvsggvlhesfehmuggvsgdrtghomheqnecuggftrfgrthhtvghrnhepuddvleehjeegieeijeeitddvjeeffedukeehueekveegfeffgfekteeutdeutdeknecukfhppedtrddtrddtrddtpdekhedrvdefjedrudeltddrvdefudenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhhouggvpehsmhhtphdqohhuthdphhgvlhhopehplhgrhigvrhejjedtrdhhrgdrohhvhhdrnhgvthdpihhnvghtpedtrddtrddtrddtpdhmrghilhhfrhhomhepkhhrhihsthhirghnrdhhvggsvghlseefmhguvggsrdgtohhmpdhrtghpthhtohepghhruhgsqdguvghvvghlsehgnhhurdhorhhg
-Received-SPF: pass client-ip=46.105.73.241;
- envelope-from=krystian.hebel@3mdeb.com; helo=10.mo69.mail-out.ovh.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:46:28
+Received-SPF: pass client-ip=46.105.44.159;
+ envelope-from=krystian.hebel@3mdeb.com; helo=7.mo173.mail-out.ovh.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:46:23
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -57,139 +57,69 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2020 14:46:32 -0000
+X-List-Received-Date: Tue, 10 Nov 2020 14:46:31 -0000
 
 From: Norbert Kaminski <norbert.kaminski@3mdeb.com>
 
-Currently rdmsr and wrmsr commands have own MSR support detection code.
-This code is the same. So, it is duplicated. Additionally, this code
-cannot be reused by others. Hence, extract this code to a function and
-make it public. By the way, improve a code a bit.
-
-Additionally, use GRUB_ERR_BAD_DEVICE instead of GRUB_ERR_BUG to signal
-an error because errors encountered by this new routine are not bugs.
+to grub_rdmsr() and grub_wrmsr() respectively. New names are more
+obvious than older ones.
 
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
 Signed-off-by: Norbert Kaminski <norbert.kaminski@3mdeb.com>
 ---
- grub-core/commands/i386/rdmsr.c | 21 +++++----------------
- grub-core/commands/i386/wrmsr.c | 21 +++++----------------
- include/grub/i386/msr.h         | 29 +++++++++++++++++++++++++++++
- 3 files changed, 39 insertions(+), 32 deletions(-)
+ grub-core/commands/i386/rdmsr.c | 2 +-
+ grub-core/commands/i386/wrmsr.c | 2 +-
+ include/grub/i386/msr.h         | 4 ++--
+ 3 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/grub-core/commands/i386/rdmsr.c b/grub-core/commands/i386/rdmsr.c
-index 89ece7657f27..2e42f6197648 100644
+index fa4622f9e8a1..89ece7657f27 100644
 --- a/grub-core/commands/i386/rdmsr.c
 +++ b/grub-core/commands/i386/rdmsr.c
-@@ -42,27 +42,16 @@ static const struct grub_arg_option options[] =
- static grub_err_t
- grub_cmd_msr_read (grub_extcmd_context_t ctxt, int argc, char **argv)
- {
--  grub_uint32_t manufacturer[3], max_cpuid, a, b, c, features, addr;
-+  grub_err_t err;
-+  grub_uint32_t addr;
-   grub_uint64_t value;
-   const char *ptr;
-   char buf[sizeof("1122334455667788")];
+@@ -76,7 +76,7 @@ grub_cmd_msr_read (grub_extcmd_context_t ctxt, int argc, char **argv)
+   if (*ptr != '\0')
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid argument"));
  
--  /*
--   * The CPUID instruction should be used to determine whether MSRs
--   * are supported. (CPUID.01H:EDX[5] = 1)
--   */
--  if (! grub_cpu_is_cpuid_supported ())
--    return grub_error (GRUB_ERR_BUG, N_("unsupported instruction"));
-+  err = grub_cpu_is_msr_supported ();
+-  value = grub_msr_read (addr);
++  value = grub_rdmsr (addr);
  
--  grub_cpuid (0, max_cpuid, manufacturer[0], manufacturer[2], manufacturer[1]);
--
--  if (max_cpuid < 1)
--    return grub_error (GRUB_ERR_BUG, N_("unsupported instruction"));
--
--  grub_cpuid (1, a, b, c, features);
--
--  if (!(features & (1 << 5)))
--    return grub_error (GRUB_ERR_BUG, N_("unsupported instruction"));
-+  if (err != GRUB_ERR_NONE)
-+    return grub_error (err, N_("RDMSR is unsupported"));
- 
-   if (argc != 1)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("one argument expected"));
+   if (ctxt->state[0].set)
+     {
 diff --git a/grub-core/commands/i386/wrmsr.c b/grub-core/commands/i386/wrmsr.c
-index e3e9f2ee3244..d14bb3176ef2 100644
+index 9b7abba7cf27..e3e9f2ee3244 100644
 --- a/grub-core/commands/i386/wrmsr.c
 +++ b/grub-core/commands/i386/wrmsr.c
-@@ -35,26 +35,15 @@ static grub_command_t cmd_write;
- static grub_err_t
- grub_cmd_msr_write (grub_command_t cmd __attribute__ ((unused)), int argc, char **argv)
- {
--  grub_uint32_t manufacturer[3], max_cpuid, a, b, c, features, addr;
-+  grub_err_t err;
-+  grub_uint32_t addr;
-   grub_uint64_t value;
-   const char *ptr;
+@@ -76,7 +76,7 @@ grub_cmd_msr_write (grub_command_t cmd __attribute__ ((unused)), int argc, char
+   if (*ptr != '\0')
+     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("invalid argument"));
  
--  /*
--   * The CPUID instruction should be used to determine whether MSRs
--   * are supported. (CPUID.01H:EDX[5] = 1)
--   */
--  if (!grub_cpu_is_cpuid_supported ())
--    return grub_error (GRUB_ERR_BUG, N_("unsupported instruction"));
-+  err = grub_cpu_is_msr_supported ();
+-  grub_msr_write (addr, value);
++  grub_wrmsr (addr, value);
  
--  grub_cpuid (0, max_cpuid, manufacturer[0], manufacturer[2], manufacturer[1]);
--
--  if (max_cpuid < 1)
--    return grub_error (GRUB_ERR_BUG, N_("unsupported instruction"));
--
--  grub_cpuid (1, a, b, c, features);
--
--  if (!(features & (1 << 5)))
--    return grub_error (GRUB_ERR_BUG, N_("unsupported instruction"));
-+  if (err != GRUB_ERR_NONE)
-+    return grub_error (err, N_("WRMSR is unsupported"));
- 
-   if (argc != 2)
-     return grub_error (GRUB_ERR_BAD_ARGUMENT, N_("two arguments expected"));
+   return GRUB_ERR_NONE;
+ }
 diff --git a/include/grub/i386/msr.h b/include/grub/i386/msr.h
-index 4fba1b8e0d04..1e838c022f41 100644
+index 7b52b5d61229..4fba1b8e0d04 100644
 --- a/include/grub/i386/msr.h
 +++ b/include/grub/i386/msr.h
-@@ -19,6 +19,35 @@
- #ifndef GRUB_I386_MSR_H
- #define GRUB_I386_MSR_H 1
+@@ -25,7 +25,7 @@
+  */
  
-+#include <grub/err.h>
-+#include <grub/i386/cpuid.h>
-+#include <grub/types.h>
-+
-+static inline grub_err_t
-+grub_cpu_is_msr_supported (void)
-+{
-+  grub_uint32_t eax, ebx, ecx, edx;
-+
-+  /*
-+   * The CPUID instruction should be used to determine whether MSRs
-+   * are supported, CPUID.01H:EDX[5] = 1.
-+   */
-+  if (!grub_cpu_is_cpuid_supported ())
-+    return GRUB_ERR_BAD_DEVICE;
-+
-+  grub_cpuid (0, eax, ebx, ecx, edx);
-+
-+  if (eax < 1)
-+    return GRUB_ERR_BAD_DEVICE;
-+
-+  grub_cpuid (1, eax, ebx, ecx, edx);
-+
-+  if (!(edx & (1 << 5)))
-+    return GRUB_ERR_BAD_DEVICE;
-+
-+  return GRUB_ERR_NONE;
-+}
-+
- /*
-  * TODO: Add a general protection exception handler.
-  *       Accessing a reserved or unimplemented MSR address results in a GP#.
+ static inline grub_uint64_t
+-grub_msr_read (grub_uint32_t msr_id)
++grub_rdmsr (grub_uint32_t msr_id)
+ {
+   grub_uint32_t low, high;
+ 
+@@ -35,7 +35,7 @@ grub_msr_read (grub_uint32_t msr_id)
+ }
+ 
+ static inline void
+-grub_msr_write(grub_uint32_t msr_id, grub_uint64_t msr_value)
++grub_wrmsr (grub_uint32_t msr_id, grub_uint64_t msr_value)
+ {
+   grub_uint32_t low = msr_value, high = msr_value >> 32;
+ 
 -- 
 2.17.1
 
