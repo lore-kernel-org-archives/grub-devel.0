@@ -1,46 +1,48 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kcUuW-0004cN-SB
-	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:16 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39608)
+	id 1kcUuZ-0004dV-2K
+	for mharc-grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:19 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39622)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUuU-0004c7-Uh
- for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:15 -0500
-Received: from 6.mo177.mail-out.ovh.net ([46.105.51.249]:42225)
+ id 1kcUuX-0004cr-Ug
+ for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:18 -0500
+Received: from 5.mo7.mail-out.ovh.net ([178.32.120.239]:51957)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <krystian.hebel@3mdeb.com>)
- id 1kcUuS-0002jp-Fq
- for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:14 -0500
-Received: from player770.ha.ovh.net (unknown [10.108.20.46])
- by mo177.mail-out.ovh.net (Postfix) with ESMTP id 879FC1461EE
- for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:46:02 +0100 (CET)
+ id 1kcUuV-0002n3-Ob
+ for grub-devel@gnu.org; Tue, 10 Nov 2020 09:46:17 -0500
+Received: from player770.ha.ovh.net (unknown [10.108.54.87])
+ by mo7.mail-out.ovh.net (Postfix) with ESMTP id 121E9182EE5
+ for <grub-devel@gnu.org>; Tue, 10 Nov 2020 15:46:12 +0100 (CET)
 Received: from 3mdeb.com (231.85-237-190.tkchopin.pl [85.237.190.231])
  (Authenticated sender: krystian.hebel@3mdeb.com)
- by player770.ha.ovh.net (Postfix) with ESMTPSA id C5D15181EA557;
- Tue, 10 Nov 2020 14:46:00 +0000 (UTC)
+ by player770.ha.ovh.net (Postfix) with ESMTPSA id 2D93B181EA673;
+ Tue, 10 Nov 2020 14:46:10 +0000 (UTC)
 Authentication-Results: garm.ovh; auth=pass
- (GARM-97G002f7267cbf-d543-4a48-8dd1-2c66fdf56a81,
+ (GARM-97G002781552fa-5666-4dc6-8697-dc0ab8079087,
  5ACF1FF395264E632C6C78FAA4B0D4185B0C945F) smtp.auth=krystian.hebel@3mdeb.com
 From: Krystian Hebel <krystian.hebel@3mdeb.com>
 To: grub-devel@gnu.org
-Cc: Krystian Hebel <krystian.hebel@3mdeb.com>
-Subject: [GRUB RFC PATCH 00/22] i386: Intel TXT and AMD SKINIT secure launcher
-Date: Tue, 10 Nov 2020 15:44:38 +0100
-Message-Id: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
+Cc: Norbert Kaminski <norbert.kaminski@3mdeb.com>
+Subject: [GRUB PATCH RFC 01/22] i386/msr: Merge rdmsr.h and wrmsr.h into msr.h
+Date: Tue, 10 Nov 2020 15:44:39 +0100
+Message-Id: <20201110144500.31606-2-krystian.hebel@3mdeb.com>
 X-Mailer: git-send-email 2.17.1
-X-Ovh-Tracer-Id: 12081468951241087885
+In-Reply-To: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
+References: <20201110144500.31606-1-krystian.hebel@3mdeb.com>
+X-Ovh-Tracer-Id: 12084283703612726157
 X-VR-SPAMSTATE: OK
-X-VR-SPAMSCORE: 0
-X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgedujedruddujedgieelucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecuqfggjfdpvefjgfevmfevgfenuceurghilhhouhhtmecuhedttdenucenucfjughrpefhvffufffkofestddtredtredttdenucfhrhhomhepmfhrhihsthhirghnucfjvggsvghluceokhhrhihsthhirghnrdhhvggsvghlseefmhguvggsrdgtohhmqeenucggtffrrghtthgvrhhnpefhhfevleeufeelgfeugffhleetheeludduhfekveejfeefkeelteeftdfhhfegudenucfkpheptddrtddrtddrtddpkeehrddvfeejrdduledtrddvfedunecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmohguvgepshhmthhpqdhouhhtpdhhvghlohepphhlrgihvghrjeejtddrhhgrrdhovhhhrdhnvghtpdhinhgvtheptddrtddrtddrtddpmhgrihhlfhhrohhmpehkrhihshhtihgrnhdrhhgvsggvlhesfehmuggvsgdrtghomhdprhgtphhtthhopehgrhhusgdquggvvhgvlhesghhnuhdrohhrgh
-Received-SPF: pass client-ip=46.105.51.249;
- envelope-from=krystian.hebel@3mdeb.com; helo=6.mo177.mail-out.ovh.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:46:02
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: gggruggvucftvghtrhhoucdtuddrgedujedruddujedgieelucetufdoteggodetrfdotffvucfrrhhofhhilhgvmecuqfggjfdpvefjgfevmfevgfenuceurghilhhouhhtmecuhedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmnecujfgurhephffvufffkffojghfsedttdertdertddtnecuhfhrohhmpefmrhihshhtihgrnhcujfgvsggvlhcuoehkrhihshhtihgrnhdrhhgvsggvlhesfehmuggvsgdrtghomheqnecuggftrfgrthhtvghrnhepfeejgeefjeelfeduiedtjefhkeelgfelkefgjeffhedtudfhueehhfduudetleelnecuffhomhgrihhnpehgnhhurdhorhhgnecukfhppedtrddtrddtrddtpdekhedrvdefjedrudeltddrvdefudenucevlhhushhtvghrufhiiigvpedtnecurfgrrhgrmhepmhhouggvpehsmhhtphdqohhuthdphhgvlhhopehplhgrhigvrhejjedtrdhhrgdrohhvhhdrnhgvthdpihhnvghtpedtrddtrddtrddtpdhmrghilhhfrhhomhepkhhrhihsthhirghnrdhhvggsvghlseefmhguvggsrdgtohhmpdhrtghpthhtohepghhruhgsqdguvghvvghlsehgnhhurdhorhhg
+Received-SPF: pass client-ip=178.32.120.239;
+ envelope-from=krystian.hebel@3mdeb.com; helo=5.mo7.mail-out.ovh.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/10 09:46:13
 X-ACL-Warn: Detected OS   = Linux 3.11 and newer
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -54,128 +56,134 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 10 Nov 2020 14:46:15 -0000
+X-List-Received-Date: Tue, 10 Nov 2020 14:46:18 -0000
 
-Hi,
+From: Norbert Kaminski <norbert.kaminski@3mdeb.com>
 
-This is an addition to the RFC patchset which introduced TrenchBoot support for
-Intel TXT.
+It does not make sense to have separate headers for separate static
+functions. Additionally, we have to add some constants with MSR addresses
+in subsequent patches. So, make one common place to store them.
 
-It includes all original patches sent by Daniel Kiper back in May, rebased on
-the top of current master so the AMD-specific changes can be applied cleanly.
-Additionally, a small bug fix to patch 18 was added - original patch erroneously
-passed pre-relocated address of Linux's zero_page instead of the target one. No
-other changes were made to the TXT code.
+Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
+Signed-off-by: Norbert Kaminski <norbert.kaminski@3mdeb.com>
+---
+ grub-core/commands/i386/rdmsr.c      |  2 +-
+ grub-core/commands/i386/wrmsr.c      |  2 +-
+ include/grub/i386/{wrmsr.h => msr.h} | 16 +++++++++---
+ include/grub/i386/rdmsr.h            | 37 ----------------------------
+ 4 files changed, 15 insertions(+), 42 deletions(-)
+ rename include/grub/i386/{wrmsr.h => msr.h} (78%)
+ delete mode 100644 include/grub/i386/rdmsr.h
 
-Support for AMD SKINIT was added on top of those patches. Apart from SKINIT
-preparations it includes small modification to the relocator and Linux boot
-command, in similar matter as was done for TXT.
-
-Original cover letter by Daniel:
-
-  Hi,
-
-  This is an RFC patchset for the GRUB introducing the Intel TXT secure launcher.
-  This is a part of larger work known as the TrenchBoot. Patchset can be split
-  into two distinct parts:
-    - 01-12: preparatory patches,
-    - 13-18: the Intel TXT secure launcher itself.
-
-  The initial implementation of the Intel TXT secure launcher works. However,
-  there are still some missing bits and pieces, e.g.:
-    - SINIT ACM auto loader,
-    - lack of RMRR support,
-    - lack of support for MLEs larger than 1 GiB,
-    - lack of TPM 1.2 support.
-    - various fixes and cleanups.
-
-  Commands introduced by this patchset: tpm_type, slaunch, slaunch_module (not
-  required on server platforms) and slaunch_state (useful for checking platform
-  configuration and state; based on tboot's txt-stat).
-
-  Daniel
-
-Krystian Hebel (4):
-  i386/slaunch: Add code for searching for DRTM event log in ACPI
-  i386/skinit: Add AMD SKINIT definitions header file
-  i386/skinit: Add AMD SKINIT core implementation
-  i386/slaunch: Add support for AMD SKINIT
-
-Norbert Kaminski (18):
-  i386/msr: Merge rdmsr.h and wrmsr.h into msr.h
-  i386/msr: Rename grub_msr_read() and grub_msr_write()
-  i386/msr: Extract and improve MSR support detection code
-  i386/memory: Rename PAGE_SHIFT to GRUB_PAGE_SHIFT
-  i386/memory: Rename PAGE_SIZE to GRUB_PAGE_SIZE and make it global
-  mmap: Add grub_mmap_get_lowest() and grub_mmap_get_highest()
-  i386/tpm: Rename tpm module to tpm_verifier
-  i386/tpm: Add TPM TIS and CRB driver
-  efi: Make shim_lock GUID and protocol type public
-  efi: Return grub_efi_status_t from grub_efi_get_variable()
-  efi: Add a function to read EFI variables with attributes
-  i386/efi: Report UEFI Secure Boot status to the Linux kernel
-  i386/slaunch: Add basic platform support for secure launch
-  i386/txt: Add Intel TXT definitions header file
-  i386/txt: Add Intel TXT core implementation
-  i386/txt: Add Intel TXT ACM module support
-  i386/txt: Add Intel TXT verification routines
-  i386/slaunch: Add secure launch framework and commands
-
- docs/grub.texi                               |  15 +-
- grub-core/Makefile.am                        |   3 +
- grub-core/Makefile.core.def                  |  18 +-
- grub-core/commands/efi/efifwsetup.c          |   8 +-
- grub-core/commands/efi/shim_lock.c           |  12 -
- grub-core/commands/i386/rdmsr.c              |  25 +-
- grub-core/commands/i386/tpm.c                | 182 ++++
- grub-core/commands/i386/wrmsr.c              |  25 +-
- grub-core/commands/{tpm.c => tpm_verifier.c} |   6 +-
- grub-core/kern/efi/efi.c                     |  30 +-
- grub-core/lib/i386/relocator32.S             |  14 +
- grub-core/lib/i386/xen/relocator.S           |   6 +-
- grub-core/lib/x86_64/xen/relocator.S         |   4 +-
- grub-core/loader/i386/bsd.c                  |   7 +
- grub-core/loader/i386/linux.c                | 320 ++++++-
- grub-core/loader/i386/skinit.c               | 162 ++++
- grub-core/loader/i386/slaunch.c              | 326 +++++++
- grub-core/loader/i386/txt/acmod.c            | 575 ++++++++++++
- grub-core/loader/i386/txt/txt.c              | 886 +++++++++++++++++++
- grub-core/loader/i386/txt/verify.c           | 297 +++++++
- grub-core/loader/i386/xen.c                  |  61 +-
- grub-core/loader/i386/xnu.c                  |   3 +
- grub-core/loader/multiboot.c                 |   5 +
- grub-core/mmap/mmap.c                        |  64 ++
- grub-core/video/efi_gop.c                    |   2 +-
- include/grub/efi/api.h                       |  19 +-
- include/grub/efi/efi.h                       |  12 +-
- include/grub/file.h                          |   3 +
- include/grub/i386/cpuid.h                    |  13 +
- include/grub/i386/crfr.h                     | 186 ++++
- include/grub/i386/linux.h                    |  28 +-
- include/grub/i386/memory.h                   |   8 +-
- include/grub/i386/mmio.h                     |  90 ++
- include/grub/i386/msr.h                      | 135 +++
- include/grub/i386/{wrmsr.h => skinit.h}      |  35 +-
- include/grub/i386/slaunch.h                  |  64 ++
- include/grub/i386/{rdmsr.h => tpm.h}         |  31 +-
- include/grub/i386/txt.h                      | 690 +++++++++++++++
- include/grub/memory.h                        |   3 +
- 39 files changed, 4212 insertions(+), 161 deletions(-)
- create mode 100644 grub-core/commands/i386/tpm.c
- rename grub-core/commands/{tpm.c => tpm_verifier.c} (96%)
- create mode 100644 grub-core/loader/i386/skinit.c
- create mode 100644 grub-core/loader/i386/slaunch.c
- create mode 100644 grub-core/loader/i386/txt/acmod.c
- create mode 100644 grub-core/loader/i386/txt/txt.c
- create mode 100644 grub-core/loader/i386/txt/verify.c
- create mode 100644 include/grub/i386/crfr.h
- create mode 100644 include/grub/i386/mmio.h
- create mode 100644 include/grub/i386/msr.h
- rename include/grub/i386/{wrmsr.h => skinit.h} (52%)
- create mode 100644 include/grub/i386/slaunch.h
- rename include/grub/i386/{rdmsr.h => tpm.h} (59%)
- create mode 100644 include/grub/i386/txt.h
-
+diff --git a/grub-core/commands/i386/rdmsr.c b/grub-core/commands/i386/rdmsr.c
+index 46c4346da1b6..fa4622f9e8a1 100644
+--- a/grub-core/commands/i386/rdmsr.c
++++ b/grub-core/commands/i386/rdmsr.c
+@@ -26,7 +26,7 @@
+ #include <grub/extcmd.h>
+ #include <grub/i18n.h>
+ #include <grub/i386/cpuid.h>
+-#include <grub/i386/rdmsr.h>
++#include <grub/i386/msr.h>
+ 
+ GRUB_MOD_LICENSE("GPLv3+");
+ 
+diff --git a/grub-core/commands/i386/wrmsr.c b/grub-core/commands/i386/wrmsr.c
+index fa76f5aed117..9b7abba7cf27 100644
+--- a/grub-core/commands/i386/wrmsr.c
++++ b/grub-core/commands/i386/wrmsr.c
+@@ -26,7 +26,7 @@
+ #include <grub/extcmd.h>
+ #include <grub/i18n.h>
+ #include <grub/i386/cpuid.h>
+-#include <grub/i386/wrmsr.h>
++#include <grub/i386/msr.h>
+ 
+ GRUB_MOD_LICENSE("GPLv3+");
+ 
+diff --git a/include/grub/i386/wrmsr.h b/include/grub/i386/msr.h
+similarity index 78%
+rename from include/grub/i386/wrmsr.h
+rename to include/grub/i386/msr.h
+index dea60aed1fc0..7b52b5d61229 100644
+--- a/include/grub/i386/wrmsr.h
++++ b/include/grub/i386/msr.h
+@@ -16,14 +16,24 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+ 
+-#ifndef GRUB_WRMSR_H
+-#define GRUB_WRMSR_H 1
++#ifndef GRUB_I386_MSR_H
++#define GRUB_I386_MSR_H 1
+ 
+ /*
+  * TODO: Add a general protection exception handler.
+  *       Accessing a reserved or unimplemented MSR address results in a GP#.
+  */
+ 
++static inline grub_uint64_t
++grub_msr_read (grub_uint32_t msr_id)
++{
++  grub_uint32_t low, high;
++
++  asm volatile ("rdmsr" : "=a" (low), "=d" (high) : "c" (msr_id));
++
++  return ((grub_uint64_t) high << 32) | low;
++}
++
+ static inline void
+ grub_msr_write(grub_uint32_t msr_id, grub_uint64_t msr_value)
+ {
+@@ -32,4 +42,4 @@ grub_msr_write(grub_uint32_t msr_id, grub_uint64_t msr_value)
+   asm volatile ("wrmsr" : : "c" (msr_id), "a" (low), "d" (high));
+ }
+ 
+-#endif /* GRUB_WRMSR_H */
++#endif /* GRUB_I386_MSR_H */
+diff --git a/include/grub/i386/rdmsr.h b/include/grub/i386/rdmsr.h
+deleted file mode 100644
+index c0a0c717a0e9..000000000000
+--- a/include/grub/i386/rdmsr.h
++++ /dev/null
+@@ -1,37 +0,0 @@
+-/*
+- *  GRUB  --  GRand Unified Bootloader
+- *  Copyright (C) 2019  Free Software Foundation, Inc.
+- *
+- *  GRUB is free software: you can redistribute it and/or modify
+- *  it under the terms of the GNU General Public License as published by
+- *  the Free Software Foundation, either version 3 of the License, or
+- *  (at your option) any later version.
+- *
+- *  GRUB is distributed in the hope that it will be useful,
+- *  but WITHOUT ANY WARRANTY; without even the implied warranty of
+- *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+- *  GNU General Public License for more details.
+- *
+- *  You should have received a copy of the GNU General Public License
+- *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+- */
+-
+-#ifndef GRUB_RDMSR_H
+-#define GRUB_RDMSR_H 1
+-
+-/*
+- * TODO: Add a general protection exception handler.
+- *       Accessing a reserved or unimplemented MSR address results in a GP#.
+- */
+-
+-static inline grub_uint64_t
+-grub_msr_read (grub_uint32_t msr_id)
+-{
+-  grub_uint32_t low, high;
+-
+-  asm volatile ("rdmsr" : "=a" (low), "=d" (high) : "c" (msr_id));
+-
+-  return ((grub_uint64_t)high << 32) | low;
+-}
+-
+-#endif /* GRUB_RDMSR_H */
 -- 
 2.17.1
 
