@@ -1,50 +1,50 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kdfV6-0005PF-Jn
-	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2020 15:16:52 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39824)
+	id 1kdfVh-0005iE-RG
+	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2020 15:17:29 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39992)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1kdfV5-0005P7-DL
- for grub-devel@gnu.org; Fri, 13 Nov 2020 15:16:51 -0500
-Received: from mail-ej1-x644.google.com ([2a00:1450:4864:20::644]:41703)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1kdfVd-0005hU-Qx
+ for grub-devel@gnu.org; Fri, 13 Nov 2020 15:17:27 -0500
+Received: from mail-ej1-x630.google.com ([2a00:1450:4864:20::630]:40179)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1kdfV3-0005lB-Dl
- for grub-devel@gnu.org; Fri, 13 Nov 2020 15:16:51 -0500
-Received: by mail-ej1-x644.google.com with SMTP id cw8so15401645ejb.8
- for <grub-devel@gnu.org>; Fri, 13 Nov 2020 12:16:49 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1kdfVb-0005ur-HB
+ for grub-devel@gnu.org; Fri, 13 Nov 2020 15:17:25 -0500
+Received: by mail-ej1-x630.google.com with SMTP id oq3so15419166ejb.7
+ for <grub-devel@gnu.org>; Fri, 13 Nov 2020 12:17:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
  h=mime-version:from:date:message-id:subject:to;
- bh=Ih8B14CfThj6vYiAS0X2X6fvK11JlKTOdfijmLob6HM=;
- b=KOd6p6ArKJ3lJmtdr9UFltCLg19P9cR2Vae7OC6mVzCfGJN3aJdMw0g30INfd/VUpB
- k4AyBzCrEn8ECY0HwiXZrxIvLfj5UbeK1R7qHF+kYj0M9kl49jIysgiszua7YDUYQK2a
- SinLxSo6Y5Oam3Kt84nO1e8eSfy9EWWUCNgWE/UQJNIftYs5cVqDXqlB8beK7exUB0ps
- nq23i3y35rz6rZpJDbQwe/u/DgLuezTE10ZrEn+KdLHZF1cb3wUUVO6K2tDzIhrwwRYq
- viLfBcm0xYGtb0/QfAZ++1liHexMLmA2aFTW2r3tTT544hFVqQiqN/ty4LKYpgiHq7hm
- sL3A==
+ bh=PY2JRXQDEqKpbBEPpFf3iYwm1su157M7TbtimgBpgmU=;
+ b=Iw4D3bj3z9vKLVYqE1adwgMgUPrJYAovmN61lgZW1xJuAlWlE0U0xCZg7Mq28YUNN8
+ 2Pf5/c5bmQy5VIO0/ugluNidyZHMNvUJpn8LyTdKzl/yLMSiAxBChpjxK7857Fyc5elW
+ j8es19cbeUyfePTdBItFXFcY+p5qYDz/ZCKRXmtshzQYBbjmX4MqcOZy6hLe2OOgPgfz
+ Q1yzZWk7Cfh86jWg4lyW3w1H/jnKzePo3NdOoFrhsEnVr7Lbx3BrCbVgk91NLCuO+DLi
+ KuYQOxdQTuxDS/dftudvDAaROSkD+QsvQ0JSh5oz9IcBeV8LQvcoCyqt+6mwqAt9LDAR
+ BRkQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
- bh=Ih8B14CfThj6vYiAS0X2X6fvK11JlKTOdfijmLob6HM=;
- b=Lv00L38B9rfyuRI1ZmTVfKrTz1ZePDrn8450M24RulidJSTETtznoa8NdMau32kdBA
- AmSH7egiwATsVJFVGszmryOMk1e0K5RXjJ4Eq/s8gIh7Elm1yOQVbUM+1nxkLeOQ3nhN
- 1zKc4sO9DKVmgSmIYIvJzdJe6FoU9LvTmG3d9hygd33CMUki5GOWHIPkNMIwE6rFYgwz
- 2JH2OGL8dH9PdbpJNV8SbP1CEmFv09xCB6EpjxN/uvIe4stXpIfJf5venV9P60v80lqm
- yXUR45LuztpGwMlTxFNF9pCwWp6TJT0rvMn/SzBnlTTXfTG95PY5o24z/5sxVWgQSKll
- J/2Q==
-X-Gm-Message-State: AOAM5312fY3rl9HDcIJj6xESjPIYnei6zRzrvBppXz+yC4L+4Kdz1Oer
- 1EHF1AFV9YjOzNjk94F3+bwRT+YzI2/j7ZJdksTW40aMj4A=
-X-Google-Smtp-Source: ABdhPJzYIkxhlj0mlmHqp6vDV3MZ4rdD9ErVLtNNPY11UruWrACHBbdjNZ/BEDe3x/M6ojK3vnvC0E5LSUhCqcE37GU=
-X-Received: by 2002:a17:906:14d:: with SMTP id
- 13mr3662849ejh.516.1605298607074; 
- Fri, 13 Nov 2020 12:16:47 -0800 (PST)
+ bh=PY2JRXQDEqKpbBEPpFf3iYwm1su157M7TbtimgBpgmU=;
+ b=Eag2drPD6Lsdu8gwdJRiRAZH2uJfdTnJNHhj5l8YuP/uzly+bkU7g+TTjSi1q6k4XA
+ eHOIkj7yt1V6RHLLueQq2gkgF2wWEFXUqXr4Mq92PTanKa19NtL+fgc2lwFrAf9n74yw
+ urF8GcxPTOFz4X+ZXMOcscYKmCa+VbMNRmb31RR+jHCUZ/UsJ04lGb9spR0WR132v+g5
+ S4G+Weh/fmVusMQXd4MLPUBpjm34hObDxk1tCNH8/UTwrEvCbdXsrrUYw8J0AY2SZ5I1
+ eAM8aYv+yYCEPyWi5pBKrNmjla6aosqmW6rjqpEPHewddBWmDWN5FAMgIN1mEvUAZjsv
+ +PVg==
+X-Gm-Message-State: AOAM531Uip9R8fv0xCpgkcZ0MO3RK9huYs1khQz7ST0ExIY/MXDOHA4k
+ zQ0S6+4mXnWnwzC7URAXPLYPmL42XBCH+Fue7/WqAXm1lMU=
+X-Google-Smtp-Source: ABdhPJzhqi6SwGib7inzrdZRQ3sfF1OvYwzgMCTa3MjKl4srtWeuuHzi6Uhbm3ZHG7E4fyt643sRxsM9peIF27WJRlE=
+X-Received: by 2002:a17:906:374b:: with SMTP id
+ e11mr3593596ejc.339.1605298641272; 
+ Fri, 13 Nov 2020 12:17:21 -0800 (PST)
 MIME-Version: 1.0
 From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
-Date: Fri, 13 Nov 2020 21:16:36 +0100
-Message-ID: <CAEaD8JMysqFjNXrRuW75D5197U2ai43J29CWwcdZ5TFhNXPNcQ@mail.gmail.com>
-Subject: [PATCH v4 1/2] Warn if MBR gap is small and user uses advanced modules
+Date: Fri, 13 Nov 2020 21:17:10 +0100
+Message-ID: <CAEaD8JNPiTjNHWquD34Eh4Oj=xROt30-BaQ5whydwPaWAU3wdg@mail.gmail.com>
+Subject: [PATCH v4 2/2] Document new limitations on MBR gap support
 To: The development of GRUB 2 <grub-devel@gnu.org>
 Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=2a00:1450:4864:20::644;
- envelope-from=phcoder@gmail.com; helo=mail-ej1-x644.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::630;
+ envelope-from=phcoder@gmail.com; helo=mail-ej1-x630.google.com
 X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
  That's all we know.
 X-Spam_score_int: -20
@@ -66,242 +66,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Nov 2020 20:16:51 -0000
+X-List-Received-Date: Fri, 13 Nov 2020 20:17:27 -0000
 
-From 1dc9b5b9ac60047f9cb890f1f2a312bfb83b681c Mon Sep 17 00:00:00 2001
-From: Vladimir Serbinenko <phcoder@google.com>
-Date: Mon, 27 Apr 2020 17:50:04 +0200
-Subject: [PATCH v4 1/2] Warn if MBR gap is small and user uses advanced modules
+From 9adf27de26242ad662989e279729d3148e3ecab2 Mon Sep 17 00:00:00 2001
+From: Vladimir Serbinenko <phcoder@gmail.com>
+Date: Tue, 10 Nov 2020 20:23:56 +0100
+Subject: [PATCH 2/2] Document new limitations on MBR gap support
 
-We don't want to support small MBR gap in pair with anything but
-the simplest config of biosdisk+part_msdos+simple filesystem. In this
-path "simple filesystems" are all current filesystems except zfs and
-btrfs.
+Signed-off-by: Vladimir Serbinenko <phcoder@gmail.com>
 ---
- grub-core/partmap/gpt.c     |  9 ++++++++-
- grub-core/partmap/msdos.c   |  7 ++++++-
- include/grub/partition.h    |  4 +++-
- include/grub/util/install.h |  7 +++++--
- util/grub-install-common.c  | 24 ++++++++++++++++++++++++
- util/grub-install.c         | 10 +++++++---
- util/grub-setup.c           |  2 +-
- util/setup.c                |  5 +++--
- 8 files changed, 57 insertions(+), 11 deletions(-)
+ docs/grub.texi | 43 ++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 32 insertions(+), 11 deletions(-)
 
-diff --git a/grub-core/partmap/gpt.c b/grub-core/partmap/gpt.c
-index 72a2e37cd..20cbcc7ff 100644
---- a/grub-core/partmap/gpt.c
-+++ b/grub-core/partmap/gpt.c
-@@ -25,6 +25,9 @@
- #include <grub/msdos_partition.h>
- #include <grub/gpt_partition.h>
- #include <grub/i18n.h>
-+#ifdef GRUB_UTIL
-+#include <grub/emu/misc.h>
-+#endif
+diff --git a/docs/grub.texi b/docs/grub.texi
+index 37f7ce7da..d6ce0999f 100644
+--- a/docs/grub.texi
++++ b/docs/grub.texi
+@@ -829,25 +829,46 @@ four primary partitions and additional logical
+partitions.  With this
+ partition table format, there are two ways to install GRUB: it can be
+ embedded in the area between the MBR and the first partition (called by
+ various names, such as the "boot track", "MBR gap", or "embedding area", and
+-which is usually at least 31 KiB), or the core image can be installed in a
++which is usually at least 1000 KiB), or the core image can be installed in a
+ file system and a list of the blocks that make it up can be stored in the
+ first sector of that partition.
 
- GRUB_MOD_LICENSE ("GPLv3+");
-
-@@ -169,7 +172,8 @@ static grub_err_t
- gpt_partition_map_embed (struct grub_disk *disk, unsigned int *nsectors,
-  unsigned int max_nsectors,
-  grub_embed_type_t embed_type,
-- grub_disk_addr_t **sectors)
-+ grub_disk_addr_t **sectors,
-+ int warn_short)
- {
-   struct gpt_partition_map_embed_ctx ctx = {
-     .start = 0,
-@@ -191,6 +195,9 @@ gpt_partition_map_embed (struct grub_disk *disk,
-unsigned int *nsectors,
-         N_("this GPT partition label contains no BIOS Boot Partition;"
-    " embedding won't be possible"));
-
-+  if (ctx.len < GRUB_MIN_RECOMMENDED_MBRGAP) {
-+    grub_util_warn("Your BIOS Boot Partition is under 1 MiB, please
-increase its size.");
-+  }
-   if (ctx.len < *nsectors)
-     return grub_error (GRUB_ERR_OUT_OF_RANGE,
-         N_("your BIOS Boot Partition is too small;"
-diff --git a/grub-core/partmap/msdos.c b/grub-core/partmap/msdos.c
-index ee3f24982..1483413b2 100644
---- a/grub-core/partmap/msdos.c
-+++ b/grub-core/partmap/msdos.c
-@@ -236,7 +236,8 @@ static grub_err_t
- pc_partition_map_embed (struct grub_disk *disk, unsigned int *nsectors,
-  unsigned int max_nsectors,
-  grub_embed_type_t embed_type,
-- grub_disk_addr_t **sectors)
-+ grub_disk_addr_t **sectors,
-+ int warn_short)
- {
-   grub_disk_addr_t end = ~0ULL;
-   struct grub_msdos_partition_mbr mbr;
-@@ -390,6 +391,10 @@ pc_partition_map_embed (struct grub_disk *disk,
-unsigned int *nsectors,
-       return GRUB_ERR_NONE;
-     }
-
-+  if (end < GRUB_MIN_RECOMMENDED_MBRGAP && warn_short) {
-+    grub_util_warn("You have a short MBR gap and use advanced config.
-Please increase post-MBR gap");
-+  }
+-Each of these has different problems.  There is no way to reserve space in
++Modern tools usually leave MBR gap of at least 1023 KiB. This amount is
++sufficient to cover most configurations. Hence this value is recommended
++by the GRUB team.
 +
-   if (end <= 1)
-     return grub_error (GRUB_ERR_FILE_NOT_FOUND,
-         N_("this msdos-style partition label has no "
-diff --git a/include/grub/partition.h b/include/grub/partition.h
-index 7adb7ec6e..adc50d680 100644
---- a/include/grub/partition.h
-+++ b/include/grub/partition.h
-@@ -52,10 +52,12 @@ struct grub_partition_map
-  grub_partition_iterate_hook_t hook, void *hook_data);
- #ifdef GRUB_UTIL
-   /* Determine sectors available for embedding.  */
-+#define GRUB_MIN_RECOMMENDED_MBRGAP 1900
-   grub_err_t (*embed) (struct grub_disk *disk, unsigned int *nsectors,
-         unsigned int max_nsectors,
-         grub_embed_type_t embed_type,
--        grub_disk_addr_t **sectors);
-+        grub_disk_addr_t **sectors,
-+        int warn_short);
- #endif
- };
- typedef struct grub_partition_map *grub_partition_map_t;
-diff --git a/include/grub/util/install.h b/include/grub/util/install.h
-index 2631b1074..640c71d28 100644
---- a/include/grub/util/install.h
-+++ b/include/grub/util/install.h
-@@ -193,13 +193,13 @@ grub_util_bios_setup (const char *dir,
-        const char *boot_file, const char *core_file,
-        const char *dest, int force,
-        int fs_probe, int allow_floppy,
--       int add_rs_codes);
-+       int add_rs_codes, int warn_short_mbr_gap);
- void
- grub_util_sparc_setup (const char *dir,
-         const char *boot_file, const char *core_file,
-         const char *dest, int force,
-         int fs_probe, int allow_floppy,
--        int add_rs_codes);
-+        int add_rs_codes, int warn_short_mbr_gap);
-
- char *
- grub_install_get_image_targets_string (void);
-@@ -265,4 +265,7 @@ grub_util_get_target_name (const struct
-grub_install_image_target_desc *t);
- extern char *grub_install_copy_buffer;
- #define GRUB_INSTALL_COPY_BUFFER_SIZE 1048576
-
-+int
-+grub_install_is_short_mbrgap_supported(void);
++Historically many tools left only 31 KiB of space. This is not enough to
++parse reliably difficult structures like btrfs, zfs, raid or lvm, or to
++use difficult disk access methods like ahci. Hence GRUB will warn if attempted
++to install into small MBR gap except in a small number of configurations
++that were grandfathered. The grandfathered config must:
 +
- #endif
-diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-index 277eaf4e2..06cb74646 100644
---- a/util/grub-install-common.c
-+++ b/util/grub-install-common.c
-@@ -234,6 +234,30 @@ char *grub_install_source_directory = NULL;
- char *grub_install_locale_directory = NULL;
- char *grub_install_themes_directory = NULL;
-
-+int
-+grub_install_is_short_mbrgap_supported()
-+{
-+  int i, j;
-+  static const char *whitelist[] =
-+    {
-+     "part_msdos", "biosdisk", "affs", "afs", "bfs", "archelp",
-+     "cpio", "cpio_be", "newc", "odc", "ext2", "fat", "exfat",
-+     "f2fs", "fshelp", "hfs", "hfsplus",
-+     "iso9660", "jfs", "minix", "minix2", "minix3", "minix_be",
-+     "minix2_be", "minix2_be", "nilfs2", "ntfs", "ntfscomp",
-+     "reiserfs", "romfs", "sfs", "tar", "udf",
-+     "ufs1", "ufs1_be", "ufs2", "xfs"
-+    };
-+  for (i = 0; i < modules.n_entries; i++) {
-+    for (j = 0; j < ARRAY_SIZE (whitelist); j++)
-+      if (strcmp(modules.entries[i], whitelist[j]) == 0)
-+ break;
-+    if (j == ARRAY_SIZE (whitelist))
-+      return 0;
-+  }
-+  return 1;
-+}
++* use biosdisk as disk access module for @file{/boot}
++* not use any additional partition maps to access @file{/boot}
++* @file{/boot} must be on one of following filesystems:
++   * AFFS, AFS, BFS, cpio, newc, odc, ext2/3/4, FAT, exFAT,
++   F2FS, HFS, uncompressed HFS+, ISO9660, JFS, Minix, Minix2, Minix3, NILFS2,
++   NTFS, REISERFS, ROMFS, SFS, tar, UDF, UFS1, UFS2, XFS
 +
- void
- grub_install_push_module (const char *val)
- {
-diff --git a/util/grub-install.c b/util/grub-install.c
-index a35a2e2e8..88cf0f818 100644
---- a/util/grub-install.c
-+++ b/util/grub-install.c
-@@ -1718,10 +1718,14 @@ main (int argc, char *argv[])
-  install_device);
-
-  /*  Now perform the installation.  */
-- if (install_bootsector)
-+ if (install_bootsector) {
-+   int warn_short_mbr_gap = grub_install_is_short_mbrgap_supported();
++MBR gap has few technical problems.  There is no way to reserve space in
+ the embedding area with complete safety, and some proprietary software is
+ known to use it to make it difficult for users to work around licensing
+-restrictions; and systems are sometimes partitioned without leaving enough
+-space before the first partition.  On the other hand, installing to a
+-filesystem means that GRUB is vulnerable to its blocks being moved around by
+-filesystem features such as tail packing, or even by aggressive fsck
+-implementations, so this approach is quite fragile; and this approach can
+-only be used if the @file{/boot} filesystem is on the same disk that the
+-BIOS boots from, so that GRUB does not have to rely on guessing BIOS drive
+-numbers.
++restrictions. GRUB works it around by detecting sectors by other software and
++avoiding them and protecting its own sectors using Reed-Solomon encoding.
 +
-    grub_util_bios_setup (platdir, "boot.img", "core.img",
-  install_drive, force,
-- fs_probe, allow_floppy, add_rs_codes);
-+ fs_probe, allow_floppy, add_rs_codes,
-+ warn_short_mbr_gap);
-+ }
-  break;
-       }
-     case GRUB_INSTALL_PLATFORM_SPARC64_IEEE1275:
-@@ -1748,7 +1752,7 @@ main (int argc, char *argv[])
-    grub_util_sparc_setup (platdir, "boot.img", "core.img",
-  install_drive, force,
-  fs_probe, allow_floppy,
-- 0 /* unused */ );
-+ 0 /* unused */, 0 /* unused */ );
-  break;
-       }
++GRUB team recommends having MBR gap of at least 1000 KiB
++
++Should it be not possible GRUB has support for a fallback solution which is
++heavily recommended against. Installing to a filesystem means that GRUB is
++vulnerable to its blocks being moved around by filesystem features such as
++tail packing, or even by aggressive fsck implementations, so this approach
++is quite fragile; and this approach can only be used if the @file{/boot}
++filesystem is on the same disk that the BIOS boots from, so that GRUB does
++not have to rely on guessing BIOS drive numbers.
 
-diff --git a/util/grub-setup.c b/util/grub-setup.c
-index 42b98ad3c..1783224dd 100644
---- a/util/grub-setup.c
-+++ b/util/grub-setup.c
-@@ -315,7 +315,7 @@ main (int argc, char *argv[])
-     arguments.core_file ? : DEFAULT_CORE_FILE,
-     dest_dev, arguments.force,
-     arguments.fs_probe, arguments.allow_floppy,
--    arguments.add_rs_codes);
-+    arguments.add_rs_codes, 0);
-
-   /* Free resources.  */
-   grub_fini_all ();
-diff --git a/util/setup.c b/util/setup.c
-index 3be88aae1..da5f2c07f 100644
---- a/util/setup.c
-+++ b/util/setup.c
-@@ -254,7 +254,8 @@ SETUP (const char *dir,
-        const char *boot_file, const char *core_file,
-        const char *dest, int force,
-        int fs_probe, int allow_floppy,
--       int add_rs_codes __attribute__ ((unused))) /* unused on sparc64 */
-+       int add_rs_codes __attribute__ ((unused)), /* unused on sparc64 */
-+       int warn_small)
- {
-   char *core_path;
-   char *boot_img, *core_img, *boot_path;
-@@ -530,7 +531,7 @@ SETUP (const char *dir,
-  GRUB_EMBED_PCBIOS, &sectors);
-     else if (ctx.dest_partmap)
-       err = ctx.dest_partmap->embed (dest_dev->disk, &nsec, maxsec,
--      GRUB_EMBED_PCBIOS, &sectors);
-+      GRUB_EMBED_PCBIOS, &sectors, warn_small);
-     else
-       err = fs->fs_embed (dest_dev, &nsec, maxsec,
-    GRUB_EMBED_PCBIOS, &sectors);
+ The GRUB development team generally recommends embedding GRUB before the
+ first partition, unless you have special requirements.  You must ensure that
+-the first partition starts at least 31 KiB (63 sectors) from the start of
++the first partition starts at least 1000 KiB (2000 sectors) from the start of
+ the disk; on modern disks, it is often a performance advantage to align
+ partitions on larger boundaries anyway, so the first partition might start 1
+ MiB from the start of the disk.
 -- 
 2.20.1
-
 
 -- 
 Regards
