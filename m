@@ -1,100 +1,93 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kdhZZ-0002ri-1v
-	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2020 17:29:37 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42820)
+	id 1kdiup-0000Q7-73
+	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2020 18:55:39 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33748)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
- id 1kdhZX-0002rC-7L
- for grub-devel@gnu.org; Fri, 13 Nov 2020 17:29:35 -0500
-Received: from mx0b-001b2d01.pphosted.com ([148.163.158.5]:27704)
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1kdium-0000Pb-4K
+ for grub-devel@gnu.org; Fri, 13 Nov 2020 18:55:36 -0500
+Received: from aserp2130.oracle.com ([141.146.126.79]:39018)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
- id 1kdhZV-0005aa-9E
- for grub-devel@gnu.org; Fri, 13 Nov 2020 17:29:34 -0500
-Received: from pps.filterd (m0098417.ppops.net [127.0.0.1])
- by mx0a-001b2d01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
- 0ADM3rjE184953; Fri, 13 Nov 2020 17:29:30 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
- h=from : to : cc : subject
- : date : message-id : in-reply-to : references : mime-version :
- content-transfer-encoding; s=pp1;
- bh=0t5HOzYoYBvYm7BJ1CA4iky2uUSs4G3VyuZBZb/b0y8=;
- b=K39rMUdSnzcSSgNAmhgjzjzgTl5KtzCfgW3U0Rbxl9GDRNyfh5o8yGFkGRtJrBQIU0q7
- 9fdzPSL9KSqVglu5rMAQvkx/eIISNwr7AMbk/zSy+88GSY5JF0yvpB7uWchn+yj5zd1T
- 98fmttBtl2KFZUo+VlsxC3hkGS/voingc2mIJnyboSktt95L55qNDrktDPznMnEp7KMI
- hljulug4quYtd3b2uE8w5pvDqIG3yxPEfzG4SZcXiyqGRRFGMW5RpC2J51GiWTrJuCXV
- RenxXZmViEWq5h9ObfDQFp+K1DzXQpdAyHHT7iaQrELtr58qs1eMyUXQfIXb+88Sz0PB Cg== 
-Received: from pps.reinject (localhost [127.0.0.1])
- by mx0a-001b2d01.pphosted.com with ESMTP id 34sxt4yfe7-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 13 Nov 2020 17:29:30 -0500
-Received: from m0098417.ppops.net (m0098417.ppops.net [127.0.0.1])
- by pps.reinject (8.16.0.36/8.16.0.36) with SMTP id 0ADMJCS6037426;
- Fri, 13 Nov 2020 17:29:30 -0500
-Received: from ppma03dal.us.ibm.com (b.bd.3ea9.ip4.static.sl-reverse.com
- [169.62.189.11])
- by mx0a-001b2d01.pphosted.com with ESMTP id 34sxt4yfdv-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 13 Nov 2020 17:29:30 -0500
-Received: from pps.filterd (ppma03dal.us.ibm.com [127.0.0.1])
- by ppma03dal.us.ibm.com (8.16.0.42/8.16.0.42) with SMTP id 0ADMRavL025248;
- Fri, 13 Nov 2020 22:29:29 GMT
-Received: from b03cxnp08025.gho.boulder.ibm.com
- (b03cxnp08025.gho.boulder.ibm.com [9.17.130.17])
- by ppma03dal.us.ibm.com with ESMTP id 34nk7aksqw-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Fri, 13 Nov 2020 22:29:29 +0000
-Received: from b03ledav004.gho.boulder.ibm.com
- (b03ledav004.gho.boulder.ibm.com [9.17.130.235])
- by b03cxnp08025.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
- 0ADMTJMg4391558
- (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
- Fri, 13 Nov 2020 22:29:19 GMT
-Received: from b03ledav004.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id A83247805F;
- Fri, 13 Nov 2020 22:29:25 +0000 (GMT)
-Received: from b03ledav004.gho.boulder.ibm.com (unknown [127.0.0.1])
- by IMSVA (Postfix) with ESMTP id 644C17805E;
- Fri, 13 Nov 2020 22:29:23 +0000 (GMT)
-Received: from jarvis.int.hansenpartnership.com (unknown [9.85.145.64])
- by b03ledav004.gho.boulder.ibm.com (Postfix) with ESMTP;
- Fri, 13 Nov 2020 22:29:23 +0000 (GMT)
-From: James Bottomley <jejb@linux.ibm.com>
-To: grub-devel@gnu.org
-Cc: dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com, ashish.kalra@amd.com, 
- brijesh.singh@amd.com, tobin@ibm.com, david.kaplan@amd.com,
- jon.grimm@amd.com, thomas.lendacky@amd.com, jejb@linux.ibm.com,
- frankeh@us.ibm.com, "Dr . David Alan Gilbert" <dgilbert@redhat.com>
-Subject: [PATCH v2 3/3] efi: Add API for retrieving the AMD SEV injected
- secret for cryptodisk
-Date: Fri, 13 Nov 2020 14:25:10 -0800
-Message-Id: <20201113222510.16958-4-jejb@linux.ibm.com>
-X-Mailer: git-send-email 2.26.2
-In-Reply-To: <20201113222510.16958-1-jejb@linux.ibm.com>
-References: <20201113222510.16958-1-jejb@linux.ibm.com>
+ (Exim 4.90_1) (envelope-from <daniel.kiper@oracle.com>)
+ id 1kdiuj-0007MT-G3
+ for grub-devel@gnu.org; Fri, 13 Nov 2020 18:55:35 -0500
+Received: from pps.filterd (aserp2130.oracle.com [127.0.0.1])
+ by aserp2130.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 0ADNpCIi132206;
+ Fri, 13 Nov 2020 23:55:10 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=oracle.com;
+ h=date : from : to : cc
+ : subject : message-id : mime-version : content-type; s=corp-2020-01-29;
+ bh=flCTDbb+FvykrJGMFxj/7GupN5n5PIJFx8mRlgaUwxw=;
+ b=UbbR67q6JD+oUzxTtsXjZSqU4hofW+yhSERzgRYrDmt1vP26stuVzfJ3elePn8I9EGk7
+ uTYBkCy+em0VXFy5ySI73d/vtG+9g8amfwakDfrM/Nt05hEjrkxxmMCNR4k2LwfQUaCn
+ BHIhnBC6MdrAFVo9QKm5uzvGxhaUGRFXoPGsxA3oAME9skxGjZWxjZpJZobLwP8R+a3w
+ Vq6j84Vmht/kwlYYtohC28hwV5Ug1oQkZAPOBfZa0pMZuBQBZkyPPfAxkgXnQ0bYSRbA
+ je895e77dV9kENe+RP+w+DHyX1+t/XJOzpnfIp0BlKzkE+3jvQ7udpWBbHIG9yFijWPH ug== 
+Received: from userp3020.oracle.com (userp3020.oracle.com [156.151.31.79])
+ by aserp2130.oracle.com with ESMTP id 34nh3bcx5x-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+ Fri, 13 Nov 2020 23:55:10 +0000
+Received: from pps.filterd (userp3020.oracle.com [127.0.0.1])
+ by userp3020.oracle.com (8.16.0.42/8.16.0.42) with SMTP id 0ADNpFw3096479;
+ Fri, 13 Nov 2020 23:53:10 GMT
+Received: from aserv0121.oracle.com (aserv0121.oracle.com [141.146.126.235])
+ by userp3020.oracle.com with ESMTP id 34rt58rarc-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Fri, 13 Nov 2020 23:53:09 +0000
+Received: from abhmp0017.oracle.com (abhmp0017.oracle.com [141.146.116.23])
+ by aserv0121.oracle.com (8.14.4/8.13.8) with ESMTP id 0ADNqphm028281;
+ Fri, 13 Nov 2020 23:52:51 GMT
+Received: from tomti.i.net-space.pl (/10.175.204.43)
+ by default (Oracle Beehive Gateway v4.0)
+ with ESMTP ; Fri, 13 Nov 2020 15:52:51 -0800
+Date: Sat, 14 Nov 2020 00:52:42 +0100
+From: Daniel Kiper <daniel.kiper@oracle.com>
+To: coreboot@coreboot.org, grub-devel@gnu.org, linux-kernel@vger.kernel.org,
+ systemd-devel@lists.freedesktop.org, trenchboot-devel@googlegroups.com,
+ u-boot@lists.denx.de, x86@kernel.org, xen-devel@lists.xenproject.org
+Cc: alecb@umass.edu, alexander.burmashev@oracle.com, allen.cryptic@gmail.com, 
+ andrew.cooper3@citrix.com, ard.biesheuvel@linaro.org,
+ btrotter@gmail.com, dpsmith@apertussolutions.com,
+ eric.devolder@oracle.com, eric.snowberg@oracle.com, hpa@zytor.com,
+ hun@n-dimensional.de, javierm@redhat.com, joao.m.martins@oracle.com,
+ kanth.ghatraju@oracle.com, konrad.wilk@oracle.com,
+ krystian.hebel@3mdeb.com, leif@nuviainc.com, lukasz.hawrylko@intel.com,
+ luto@amacapital.net, michal.zygowski@3mdeb.com, mjg59@google.com,
+ mtottenh@akamai.com, phcoder@gmail.com, piotr.krol@3mdeb.com,
+ pjones@redhat.com, pmenzel@molgen.mpg.de, roger.pau@citrix.com,
+ ross.philipson@oracle.com, tyhicks@linux.microsoft.com
+Subject: [SPECIFICATION RFC] The firmware and bootloader log specification
+Message-ID: <20201113235242.k6fzlwmwm2xqhqsi@tomti.i.net-space.pl>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.312, 18.0.737
- definitions=2020-11-13_19:2020-11-13,
- 2020-11-13 signatures=0
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0
- spamscore=0 malwarescore=0 priorityscore=1501 adultscore=0 impostorscore=0
- mlxlogscore=999 clxscore=1015 suspectscore=1 mlxscore=0 lowpriorityscore=0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: NeoMutt/20170113 (1.7.2)
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9804
+ signatures=668682
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 spamscore=0
+ bulkscore=0 mlxscore=0
+ mlxlogscore=999 suspectscore=0 adultscore=0 phishscore=0 malwarescore=0
  classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2009150000
- definitions=main-2011130141
-Received-SPF: pass client-ip=148.163.158.5; envelope-from=jejb@linux.ibm.com;
- helo=mx0b-001b2d01.pphosted.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/13 16:04:08
-X-ACL-Warn: Detected OS   = Linux 3.x [generic]
-X-Spam_score_int: -19
-X-Spam_score: -2.0
-X-Spam_bar: --
-X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ definitions=main-2011130153
+X-Proofpoint-Virus-Version: vendor=nai engine=6000 definitions=9804
+ signatures=668682
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0
+ lowpriorityscore=0 priorityscore=1501
+ clxscore=1011 malwarescore=0 mlxscore=0 spamscore=0 suspectscore=0
+ mlxlogscore=999 impostorscore=0 phishscore=0 adultscore=0 bulkscore=0
+ classifier=spam adjust=0 reason=mlx scancount=1 engine=8.12.0-2009150000
+ definitions=main-2011130153
+Received-SPF: pass client-ip=141.146.126.79;
+ envelope-from=daniel.kiper@oracle.com; helo=aserp2130.oracle.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/13 18:55:29
+X-ACL-Warn: Detected OS   = Linux 3.1-3.10 [fuzzy]
+X-Spam_score_int: -43
+X-Spam_score: -4.4
+X-Spam_bar: ----
+X-Spam_report: (-4.4 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-0.001,
+ DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
+ RCVD_IN_DNSWL_MED=-2.3, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+ SPF_PASS=-0.001, UNPARSEABLE_RELAY=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -107,222 +100,112 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Nov 2020 22:29:35 -0000
+X-List-Received-Date: Fri, 13 Nov 2020 23:55:37 -0000
 
-This module is designed to provide a sevsecret command which
-interrogates the EFI configuration table to find the location of the
-sev secret injection and tries to register the secret with the
-cryptodisk.
+Hey,
 
-The secret is stored in an injection area, usually a page in size.  The layout of the secret injection area is a header
+This is next attempt to create firmware and bootloader log specification.
+Due to high interest among industry it is an extension to the initial
+bootloader log only specification. It takes into the account most of the
+comments which I got up until now.
 
-|GRUB_EFI_SEVSECRET_TABLE_HEADER_GUID|len|
+The goal is to pass all logs produced by various boot components to the
+running OS. The OS kernel should expose these logs to the user space
+and/or process them internally if needed. The content of these logs
+should be human readable. However, they should also contain the
+information which allows admins to do e.g. boot time analysis.
 
-with entries of the form
+The log specification should be as much as possible platform agnostic
+and self contained. The final version of this spec should be merged into
+existing specifications, e.g. UEFI, ACPI, Multiboot2, or be a standalone
+spec, e.g. as a part of OASIS Standards. The former seems better but is
+not perfect too...
 
-|guid|len|data|
+Here is the description (pseudocode) of the structures which will be
+used to store the log data.
 
-the guid corresponding to the disk encryption passphrase is
-GRUB_EFI_DISKPASSWD_GUID and data must be a zero terminated string.
-To get a high entropy string that doesn't need large numbers of
-iterations, use a base64 encoding of 33 bytes of random data.
+  struct bf_log
+  {
+    uint32_t   version;
+    char       producer[64];
+    uint64_t   flags;
+    uint64_t   next_bf_log_addr;
+    uint32_t   next_msg_off;
+    bf_log_msg msgs[];
+  }
 
-Signed-off-by: James Bottomley <jejb@linux.ibm.com>
+  struct bf_log_msg
+  {
+    uint32_t size;
+    uint64_t ts_nsec;
+    uint32_t level;
+    uint32_t facility;
+    uint32_t msg_off;
+    char     strings[];
+  }
 
----
+The members of struct bf_log:
+  - version: the firmware and bootloader log format version number, 1 for now,
+  - producer: the producer/firmware/bootloader/... type; the length
+    allows ASCII UUID storage if somebody needs that functionality,
+  - flags: it can be used to store information about log state, e.g.
+    it was truncated or not (does it make sense to have an information
+    about the number of lost messages?),
+  - next_bf_log_addr: address of next bf_log struct; none if zero (I think
+    newer spec versions should not change anything in first 5 bf_log members;
+    this way older log parsers will be able to traverse/copy all logs regardless
+    of version used in one log or another),
+  - next_msg_off: the offset, in bytes, from the beginning of the bf_log struct,
+    of the next byte after the last log message in the msgs[]; i.e. the offset
+    of the next available log message slot; it is equal to the total size of
+    the log buffer including the bf_log struct,
+  - msgs: the array of log messages,
+  - should we add CRC or hash or signatures here?
 
-v2: use callback to print failure message and destroy secret
----
- grub-core/Makefile.core.def    |   8 ++
- grub-core/disk/efi/sevsecret.c | 132 +++++++++++++++++++++++++++++++++
- include/grub/efi/api.h         |  15 ++++
- 3 files changed, 155 insertions(+)
- create mode 100644 grub-core/disk/efi/sevsecret.c
+The members of struct bf_log_msg:
+  - size: total size of bf_log_msg struct,
+  - ts_nsec: timestamp expressed in nanoseconds starting from 0,
+  - level: similar to syslog meaning; can be used to differentiate normal messages
+    from debug messages; the exact interpretation depends on the current producer
+    type specified in the bf_log.producer,
+  - facility: similar to syslog meaning; can be used to differentiate the sources of
+    the messages, e.g. message produced by networking module; the exact interpretation
+    depends on the current producer type specified in the bf_log.producer,
+  - msg_off: the log message offset in strings[],
+  - strings[0]: the beginning of log message type, similar to the facility member but
+    NUL terminated string instead of integer; this will be used by, e.g., the GRUB2
+    for messages printed using grub_dprintf(),
+  - strings[msg_off]: the beginning of log message, NUL terminated string.
 
-diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
-index b5f47fc41..76ae5d8fc 100644
---- a/grub-core/Makefile.core.def
-+++ b/grub-core/Makefile.core.def
-@@ -784,6 +784,14 @@ module = {
-   enable = efi;
- };
- 
-+module = {
-+  name = sevsecret;
-+
-+  common = disk/efi/sevsecret.c;
-+
-+  enable = efi;
-+};
-+
- module = {
-   name = lsefimmap;
- 
-diff --git a/grub-core/disk/efi/sevsecret.c b/grub-core/disk/efi/sevsecret.c
-new file mode 100644
-index 000000000..da59dd1ad
---- /dev/null
-+++ b/grub-core/disk/efi/sevsecret.c
-@@ -0,0 +1,132 @@
-+#include <grub/err.h>
-+#include <grub/command.h>
-+#include <grub/misc.h>
-+#include <grub/cryptodisk.h>
-+#include <grub/efi/efi.h>
-+#include <grub/efi/api.h>
-+#include <grub/dl.h>
-+
-+GRUB_MOD_LICENSE ("GPLv3+");
-+
-+static grub_efi_packed_guid_t sevsecret_guid = GRUB_EFI_SEVSECRET_TABLE_GUID;
-+static grub_efi_packed_guid_t tableheader_guid = GRUB_EFI_SEVSECRET_TABLE_HEADER_GUID;
-+static grub_efi_packed_guid_t diskpasswd_guid = GRUB_EFI_DISKPASSWD_GUID;
-+
-+/*
-+ * EFI places the secret in the lower 4GB, so it uses a UINT32
-+ * for the pointer which we have to transform to the correct type
-+ */
-+struct sev_secret {
-+  grub_uint32_t base;
-+  grub_uint32_t size;
-+};
-+
-+struct secret_header {
-+  grub_efi_packed_guid_t guid;
-+  grub_uint32_t len;
-+};
-+
-+struct secret_entry {
-+  grub_efi_packed_guid_t guid;
-+  grub_uint32_t len;
-+  char data[0];
-+};
-+
-+static grub_err_t
-+grub_efi_sevsecret_cb (int have_it, void *arg)
-+{
-+  struct secret_entry *e = arg;
-+
-+  /* destroy the secret */
-+  grub_memset (e, 0, e->len);
-+
-+  if (have_it)
-+    return GRUB_ERR_NONE;
-+
-+  return  grub_error (GRUB_ERR_ACCESS_DENIED, "SEV password failed to unlock any volumes");
-+}
-+
-+static grub_err_t
-+grub_efi_sevsecret_find (struct sev_secret *s)
-+{
-+  int len;
-+  struct secret_header *h;
-+  struct secret_entry *e;
-+  unsigned char *ptr = (unsigned char *)(unsigned long)s->base;
-+
-+  /* the area must be big enough for a guid and a u32 length */
-+  if (s->size < sizeof (*h))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "SEV secret area is too small");
-+
-+  h = (struct secret_header *)ptr;
-+  if (grub_memcmp(&h->guid, &tableheader_guid, sizeof (h->guid)))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "SEV secret area does not start with correct guid\n");
-+  if (h->len < sizeof (*h))
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "SEV secret area is too small\n");
-+
-+  len = h->len - sizeof (*h);
-+  ptr += sizeof (*h);
-+
-+  while (len >= (int)sizeof (*e)) {
-+    e = (struct secret_entry *)ptr;
-+    if (e->len < sizeof(*e) || e->len > (unsigned int)len)
-+      return grub_error (GRUB_ERR_BAD_ARGUMENT, "SEV secret area is corrupt\n");
-+
-+    if (! grub_memcmp (&e->guid, &diskpasswd_guid, sizeof (e->guid))) {
-+      int end = e->len - sizeof(*e);
-+
-+      /*
-+       * the passphrase must be a zero terminated string because the
-+       * password routines call grub_strlen () to find its size
-+       */
-+      if (e->data[end - 1] != '\0')
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "SEV secret area disk encryption password is not zero terminated\n");
-+
-+      return grub_cryptodisk_set_secret (e->data, grub_efi_sevsecret_cb, e);
-+    }
-+    ptr += e->len;
-+    len -= e->len;
-+  }
-+  return grub_error (GRUB_ERR_BAD_ARGUMENT, "SEV secret aread does not contain disk decryption password\n");
-+}
-+
-+static grub_err_t
-+grub_efi_sevsecret_init (void)
-+{
-+  unsigned int i;
-+
-+  for (i = 0; i < grub_efi_system_table->num_table_entries; i++)
-+    {
-+      grub_efi_packed_guid_t *guid =
-+	&grub_efi_system_table->configuration_table[i].vendor_guid;
-+
-+      if (! grub_memcmp (guid, &sevsecret_guid, sizeof (grub_efi_packed_guid_t))) {
-+	struct sev_secret *s =
-+	  grub_efi_system_table->configuration_table[i].vendor_table;
-+
-+	return grub_efi_sevsecret_find(s);
-+      }
-+    }
-+  return grub_error (GRUB_ERR_BAD_ARGUMENT, "No SEV secret found in the EFI configuration table");
-+}
-+
-+static grub_err_t
-+grub_cmd_sevsecret (grub_command_t cmd __attribute__ ((unused)),
-+		    int argc __attribute__ ((unused)),
-+		    char **args __attribute__ ((unused)))
-+{
-+  return grub_efi_sevsecret_init();
-+}
-+
-+static grub_command_t cmd;
-+
-+GRUB_MOD_INIT(sevsecret)
-+{
-+  cmd = grub_register_command ("sevsecret", grub_cmd_sevsecret, 0,
-+			       N_("Register a SEV secret with cryptomount if one exists"));
-+}
-+
-+GRUB_MOD_FINI(sevsecret)
-+{
-+  grub_unregister_command (cmd);
-+}
-diff --git a/include/grub/efi/api.h b/include/grub/efi/api.h
-index 1dcaa12f5..80eb880f8 100644
---- a/include/grub/efi/api.h
-+++ b/include/grub/efi/api.h
-@@ -299,6 +299,21 @@
-     { 0x9a, 0x16, 0x00, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
-   }
- 
-+#define GRUB_EFI_SEVSECRET_TABLE_GUID \
-+  { 0xadf956ad, 0xe98c, 0x484c, \
-+    { 0xae, 0x11, 0xb5, 0x1c, 0x7d, 0x33, 0x64, 0x47} \
-+  }
-+
-+#define GRUB_EFI_SEVSECRET_TABLE_HEADER_GUID \
-+  { 0x1e74f542, 0x71dd, 0x4d66, \
-+    { 0x96, 0x3e, 0xef, 0x42, 0x87, 0xff, 0x17, 0x3b } \
-+  }
-+
-+#define GRUB_EFI_DISKPASSWD_GUID \
-+  { 0x736869e5, 0x84f0, 0x4973, \
-+    { 0x92, 0xec, 0x06, 0x87, 0x9c, 0xe3, 0xda, 0x0b } \
-+  }
-+
- #define GRUB_EFI_ACPI_TABLE_GUID	\
-   { 0xeb9d2d30, 0x2d88, 0x11d3, \
-     { 0x9a, 0x16, 0x0, 0x90, 0x27, 0x3f, 0xc1, 0x4d } \
--- 
-2.26.2
+Note: The producers are free to use/ignore any given set of level, facility and/or
+      log type members. Though the usage of these members has to be clearly defined.
+      Ignored integer members should be set to 0. Ignored log message type should
+      contain an empty NUL terminated string. The log message is mandatory but can
+      be an empty NUL terminated string.
 
+There is still not fully solved problem how the logs should be presented to the OS.
+On the UEFI platforms we can use config tables to do that. Then probably
+bf_log.next_bf_log_addr should not be used. On the ACPI and Device Tree platforms
+we can use these mechanisms to present the logs to the OSes. The situation gets more
+difficult if neither of these mechanisms are present. However, maybe we should not
+bother too much about that because probably these platforms getting less and less
+common.
+
+Anyway, I am aware that this is not specification per se. The goal of this email is
+to continue the discussion about the idea of the firmware and booloader log and to
+find out where the final specification should land. Of course taking into the account
+assumptions made above.
+
+You can find previous discussions about related topics at [1], [2] and [3].
+
+Additionally, I am going to present this during GRUB mini-summit session on Tuesday,
+17th of November at 15:45 UTC. So, if you want to discuss the log design please join
+us. You can find more details here [4].
+
+Daniel
+
+[1] https://lists.gnu.org/archive/html/grub-devel/2019-10/msg00107.html
+[2] https://lists.gnu.org/archive/html/grub-devel/2019-11/msg00079.html
+[3] https://lists.gnu.org/archive/html/grub-devel/2020-05/msg00223.html
+[4] https://twitter.com/3mdeb_com/status/1327278804100931587
 
