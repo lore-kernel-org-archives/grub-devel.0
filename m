@@ -1,77 +1,104 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kdSB8-0002eE-BF
-	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2020 01:03:22 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:38214)
+	id 1kdbG4-0000uF-5F
+	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2020 10:45:04 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:34148)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kdSB5-0002db-Jf
- for grub-devel@gnu.org; Fri, 13 Nov 2020 01:03:21 -0500
-Received: from mail-oi1-x241.google.com ([2607:f8b0:4864:20::241]:43291)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kdSB2-00066L-8H
- for grub-devel@gnu.org; Fri, 13 Nov 2020 01:03:19 -0500
-Received: by mail-oi1-x241.google.com with SMTP id t143so9239401oif.10
- for <grub-devel@gnu.org>; Thu, 12 Nov 2020 22:03:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=RUNMQCxfL5KaUtVoKCkv3yKihtVBsVhDsKIPM5lTATE=;
- b=RGY2N/afLFHn55iCa5cpLj9weVxVpeJq/+YZ2NhwpcPSgI7ROqXTHCveMKWaw6Pauu
- FxWx1p1D9Ms2fDm/bO/3wnFSm/oNVfxYBnqvqYHLzAam8IeuhV7DthKXJgAldq5/IogW
- Oh8Tt+xS1zvaF61PIeXPCHDK5Kz4GsAPH9+2iENaBTWyw9Yhvr2gQskGmHAw3asxyf6r
- e2Z56pbdtz03vLFXaLJKC/vGUdmRCJOh2bHqtnYinwSCcnYE9+3tzpGxkLiXvKf4TcEh
- ns2+otzfB7L3UHOf0PCEvj2WMTClFQI02Td13xRG0Zo96g5PLRGAjLp5Uw3FXcv3sPLF
- pI5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=RUNMQCxfL5KaUtVoKCkv3yKihtVBsVhDsKIPM5lTATE=;
- b=Dx2Zad/laGVG5fnoxgbNi1HXtHUfb/lmYo1gh172i0PMuza1b9o3oJeZtpkpenAOco
- 9iRa+8Rf2vYd3dB7rUBPli4KsJ2a6bHyRji0nHDu4dgc4PK1nBofxv3RYIGDVP8VmQbN
- U8SMRtnxdprGaouzxIO7L0sR+nmzzoyKm3dVPHmShln334rYYNlmZ0OTF0sPlOsmPzOR
- ztoCp++zwjlNueXZeWUirCpKf4T7WNHuy4XnboOD0AOjxM/h/Jd2xgjXJAFxiiufHi30
- IsPGaEzfMMnDBE8ysKuO0aZL1LyjVrhVFFJFYFtCZRG9wk+cNdxjCLBJ/TvLI6AU4LPq
- bJOQ==
-X-Gm-Message-State: AOAM5337yzdfDMT0DMo6MHYQHf+TgbLd6aDIXR4XNzOFRs3ea/x+OTpN
- iti1NUn0Fk8BPnO3jBNJbq9b5g==
-X-Google-Smtp-Source: ABdhPJyrTp0aMqZZbhlam6GS6bUaH2Pa1W8ol0TnHWxZPSiERrGeQAoy/3dbUEzuptACpX7PKk7/7g==
-X-Received: by 2002:aca:bd06:: with SMTP id n6mr402640oif.116.1605247393204;
- Thu, 12 Nov 2020 22:03:13 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([136.49.44.103])
- by smtp.gmail.com with ESMTPSA id 33sm1768918otr.25.2020.11.12.22.03.10
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 12 Nov 2020 22:03:13 -0800 (PST)
-Date: Fri, 13 Nov 2020 00:02:56 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: James Bottomley <jejb@linux.ibm.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com, ashish.kalra@amd.com,
- brijesh.singh@amd.com, tobin@ibm.com, david.kaplan@amd.com,
- jon.grimm@amd.com, thomas.lendacky@amd.com, frankeh@us.ibm.com, "Dr . David
- Alan Gilbert" <dgilbert@redhat.com>
+ (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
+ id 1kdbG2-0000tv-Hn
+ for grub-devel@gnu.org; Fri, 13 Nov 2020 10:45:02 -0500
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1]:29362)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <jejb@linux.ibm.com>)
+ id 1kdbFz-0004l4-GY
+ for grub-devel@gnu.org; Fri, 13 Nov 2020 10:45:02 -0500
+Received: from pps.filterd (m0098393.ppops.net [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com (8.16.0.42/8.16.0.42) with SMTP id
+ 0ADFXWAE013004; Fri, 13 Nov 2020 10:44:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com;
+ h=message-id : subject :
+ from : reply-to : to : cc : date : in-reply-to : references : content-type
+ : mime-version : content-transfer-encoding; s=pp1;
+ bh=jh7u5UGnP+U8h+te0KQjSy7hRWR9qZ+SgZoWBZrp+rc=;
+ b=d2CFeIwMlAIBc7TbtaAg58bHxBRcWuX295WJsRJODzOlVtchLjUP0VYPZZm5OYR64Go7
+ ZFCGZN45wGMSiBU4VfeK0aZ37EjcPjCUM85aZ4lZ3pDvKE6+Eu//YXqdXLmqoN/pIBV/
+ ghneu8dXnO/RlYe5P/NtTJILdBJBLUsdBFTsyGR81CVssZgOdbTKRG9za0AR5srk/ip2
+ DWYY7OSBIdPU3GKr8rUKf84ccp0PuDBz4YAwwvOKTTkTc/e0Vhfkp9gP8kUrTX1En0os
+ oAIJnSKxem+4LRonTk1d38s/M0PKLVXh5JeDgwZ0lFSarKdue/q5Wm0MXab2+FAjZ749 4A== 
+Received: from pps.reinject (localhost [127.0.0.1])
+ by mx0a-001b2d01.pphosted.com with ESMTP id 34sve5sfdp-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Fri, 13 Nov 2020 10:44:54 -0500
+Received: from m0098393.ppops.net (m0098393.ppops.net [127.0.0.1])
+ by pps.reinject (8.16.0.36/8.16.0.36) with SMTP id 0ADFXsdo015306;
+ Fri, 13 Nov 2020 10:44:54 -0500
+Received: from ppma03dal.us.ibm.com (b.bd.3ea9.ip4.static.sl-reverse.com
+ [169.62.189.11])
+ by mx0a-001b2d01.pphosted.com with ESMTP id 34sve5sfd1-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Fri, 13 Nov 2020 10:44:54 -0500
+Received: from pps.filterd (ppma03dal.us.ibm.com [127.0.0.1])
+ by ppma03dal.us.ibm.com (8.16.0.42/8.16.0.42) with SMTP id 0ADFbZlb005800;
+ Fri, 13 Nov 2020 15:44:53 GMT
+Received: from b03cxnp08025.gho.boulder.ibm.com
+ (b03cxnp08025.gho.boulder.ibm.com [9.17.130.17])
+ by ppma03dal.us.ibm.com with ESMTP id 34nk7aghck-1
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+ Fri, 13 Nov 2020 15:44:52 +0000
+Received: from b03ledav004.gho.boulder.ibm.com
+ (b03ledav004.gho.boulder.ibm.com [9.17.130.235])
+ by b03cxnp08025.gho.boulder.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id
+ 0ADFihYB64881026
+ (version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+ Fri, 13 Nov 2020 15:44:43 GMT
+Received: from b03ledav004.gho.boulder.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 3B8EA7805E;
+ Fri, 13 Nov 2020 15:44:49 +0000 (GMT)
+Received: from b03ledav004.gho.boulder.ibm.com (unknown [127.0.0.1])
+ by IMSVA (Postfix) with ESMTP id 0D8F278067;
+ Fri, 13 Nov 2020 15:44:45 +0000 (GMT)
+Received: from jarvis.int.hansenpartnership.com (unknown [9.85.145.64])
+ by b03ledav004.gho.boulder.ibm.com (Postfix) with ESMTP;
+ Fri, 13 Nov 2020 15:44:45 +0000 (GMT)
+Message-ID: <ba23999887d74f6ecd7773ba281d1a3537b65893.camel@linux.ibm.com>
 Subject: Re: [PATCH 1/3] cryptodisk: make the password getter and additional
  argument to recover_key
-Message-ID: <20201113000256.47578926@crass-HP-ZBook-15-G2>
-In-Reply-To: <20201113012206.24246-2-jejb@linux.ibm.com>
+From: James Bottomley <jejb@linux.ibm.com>
+Reply-To: jejb@linux.ibm.com
+To: development@efficientek.com
+Cc: The development of GNU GRUB <grub-devel@gnu.org>,
+ dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com,
+ ashish.kalra@amd.com, brijesh.singh@amd.com, tobin@ibm.com,
+ david.kaplan@amd.com, jon.grimm@amd.com, thomas.lendacky@amd.com,
+ frankeh@us.ibm.com, "Dr . David Alan Gilbert" <dgilbert@redhat.com>
+Date: Fri, 13 Nov 2020 07:44:44 -0800
+In-Reply-To: <20201113000256.47578926@crass-HP-ZBook-15-G2>
 References: <20201113012206.24246-1-jejb@linux.ibm.com>
  <20201113012206.24246-2-jejb@linux.ibm.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+ <20201113000256.47578926@crass-HP-ZBook-15-G2>
+Content-Type: text/plain; charset="UTF-8"
+User-Agent: Evolution 3.34.4 
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::241;
- envelope-from=development@efficientek.com; helo=mail-oi1-x241.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-TM-AS-GCONF: 00
+X-Proofpoint-Virus-Version: vendor=fsecure engine=2.50.10434:6.0.312, 18.0.737
+ definitions=2020-11-13_10:2020-11-13,
+ 2020-11-13 signatures=0
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501
+ adultscore=0 impostorscore=0 clxscore=1011 spamscore=0 bulkscore=0
+ lowpriorityscore=0 malwarescore=0 phishscore=0 mlxscore=0 mlxlogscore=999
+ suspectscore=3 classifier=spam adjust=0 reason=mlx scancount=1
+ engine=8.12.0-2009150000 definitions=main-2011130099
+Received-SPF: pass client-ip=148.163.156.1; envelope-from=jejb@linux.ibm.com;
+ helo=mx0a-001b2d01.pphosted.com
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/13 09:01:54
+X-ACL-Warn: Detected OS   = Linux 3.x [generic] [fuzzy]
+X-Spam_score_int: -19
+X-Spam_score: -2.0
+X-Spam_bar: --
+X-Spam_report: (-2.0 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_EF=-0.1, RCVD_IN_DNSWL_NONE=-0.0001,
+ RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -85,154 +112,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 13 Nov 2020 06:03:21 -0000
+X-List-Received-Date: Fri, 13 Nov 2020 15:45:02 -0000
 
-On Thu, 12 Nov 2020 17:22:04 -0800
-James Bottomley <jejb@linux.ibm.com> wrote:
-
-> For AMD SEV environments, the grub boot password has to be retrieved
-> from a given memory location rather than prompted for.  This means
-> that the standard password getter needs to be replaced with one that
-> gets the passphrase from the SEV area and uses that instead.  Adding
-> the password getter as a passed in argument to recover_key() makes
-> this possible.
-> 
-> Signed-off-by: James Bottomley <jejb@linux.ibm.com>
-> ---
->  grub-core/disk/cryptodisk.c |  2 +-
->  grub-core/disk/geli.c       |  5 +++--
->  grub-core/disk/luks.c       | 12 +++++++-----
->  grub-core/disk/luks2.c      | 12 +++++++-----
->  include/grub/cryptodisk.h   |  6 +++++-
->  5 files changed, 23 insertions(+), 14 deletions(-)
-> 
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index a3d672f68..682f5a55d 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -997,7 +997,7 @@ grub_cryptodisk_scan_device_real (const char
-> *name, grub_disk_t source) if (!dev)
->        continue;
->      
-> -    err = cr->recover_key (source, dev);
-> +    err = cr->recover_key (source, dev, grub_password_get);
->      if (err)
->      {
->        cryptodisk_close (dev);
+On Fri, 2020-11-13 at 00:02 -0600, Glenn Washburn wrote:
+[...]
 > diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-> index e9d23299a..5514c16a3 100644
-> --- a/grub-core/disk/geli.c
-> +++ b/grub-core/disk/geli.c
-> @@ -398,7 +398,8 @@ configure_ciphers (grub_disk_t disk, const char
-> *check_uuid, }
->  
->  static grub_err_t
-> -recover_key (grub_disk_t source, grub_cryptodisk_t dev)
-> +recover_key (grub_disk_t source, grub_cryptodisk_t dev,
-> +	     grub_passwd_cb *password_get)
->  {
->    grub_size_t keysize;
->    grub_uint8_t digest[GRUB_CRYPTO_MAX_MDLEN];
-> @@ -442,7 +443,7 @@ recover_key (grub_disk_t source,
-> grub_cryptodisk_t dev) source->partition ? "," : "", tmp ? : "",
->  		dev->uuid);
->    grub_free (tmp);
+> > index e9d23299a..5514c16a3 100644
+> > --- a/grub-core/disk/geli.c
+> > +++ b/grub-core/disk/geli.c
+> > @@ -398,7 +398,8 @@ configure_ciphers (grub_disk_t disk, const char
+> > *check_uuid, }
+> >  
+> >  static grub_err_t
+> > -recover_key (grub_disk_t source, grub_cryptodisk_t dev)
+> > +recover_key (grub_disk_t source, grub_cryptodisk_t dev,
+> > +	     grub_passwd_cb *password_get)
+> >  {
+> >    grub_size_t keysize;
+> >    grub_uint8_t digest[GRUB_CRYPTO_MAX_MDLEN];
+> > @@ -442,7 +443,7 @@ recover_key (grub_disk_t source,
+> > grub_cryptodisk_t dev) source->partition ? "," : "", tmp ? : "",
+> >  		dev->uuid);
+> >    grub_free (tmp);
+> 
+> In luks.c and luks2.c below, grub_printf_ is made conditional, but
+> not here. It probably should be.
 
-In luks.c and luks2.c below, grub_printf_ is made conditional, but not
-here. It probably should be.
+Yes, I can add that.
 
-> -  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-> +  if (!password_get (passphrase, MAX_PASSPHRASE))
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not
-> supplied"); 
->    /* Calculate the PBKDF2 of the user supplied passphrase.  */
-> diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-> index 59702067a..165f4a6bd 100644
-> --- a/grub-core/disk/luks.c
-> +++ b/grub-core/disk/luks.c
-> @@ -152,7 +152,8 @@ configure_ciphers (grub_disk_t disk, const char
-> *check_uuid, 
->  static grub_err_t
->  luks_recover_key (grub_disk_t source,
-> -		  grub_cryptodisk_t dev)
-> +		  grub_cryptodisk_t dev,
-> +		  grub_passwd_cb *password_get)
->  {
->    struct grub_luks_phdr header;
->    grub_size_t keysize;
-> @@ -187,11 +188,12 @@ luks_recover_key (grub_disk_t source,
->    tmp = NULL;
->    if (source->partition)
->      tmp = grub_partition_get_name (source->partition);
-> -  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "),
-> source->name,
-> -	       source->partition ? "," : "", tmp ? : "",
-> -	       dev->uuid);
-> +  if (password_get == grub_password_get)
-> +	  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "),
-> source->name,
-> +			source->partition ? "," : "", tmp ? : "",
-> +			dev->uuid);
->    grub_free (tmp);
-> -  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-> +  if (!password_get (passphrase, MAX_PASSPHRASE))
->      {
->        grub_free (split_key);
->        return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not
-> supplied"); diff --git a/grub-core/disk/luks2.c
-> b/grub-core/disk/luks2.c index 31d7166fc..984182aa9 100644
-> --- a/grub-core/disk/luks2.c
-> +++ b/grub-core/disk/luks2.c
-> @@ -531,7 +531,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
->  
->  static grub_err_t
->  luks2_recover_key (grub_disk_t disk,
-> -		   grub_cryptodisk_t crypt)
-> +		   grub_cryptodisk_t crypt,
-> +		   grub_passwd_cb *password_get)
->  {
->    grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
->    char passphrase[MAX_PASSPHRASE], cipher[32];
-> @@ -573,10 +574,11 @@ luks2_recover_key (grub_disk_t disk,
->    /* Get the passphrase from the user. */
->    if (disk->partition)
->      part = grub_partition_get_name (disk->partition);
-> -  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), disk->name,
-> -		disk->partition ? "," : "", part ? : "",
-> -		crypt->uuid);
-> -  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-> +  if (password_get == grub_password_get)
-> +    grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "),
-> disk->name,
-> +		  disk->partition ? "," : "", part ? : "",
-> +		  crypt->uuid);
-> +  if (!password_get (passphrase, MAX_PASSPHRASE))
->      {
->        ret = grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not
-> supplied"); goto err;
-> diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-> index e1b21e785..45dae5483 100644
-> --- a/include/grub/cryptodisk.h
-> +++ b/include/grub/cryptodisk.h
-> @@ -101,6 +101,9 @@ struct grub_cryptodisk
->  };
->  typedef struct grub_cryptodisk *grub_cryptodisk_t;
->  
-> +/* must match prototype for grub_password_get */
-> +typedef int (grub_passwd_cb)(char buf[], unsigned buf_size);
-> +
->  struct grub_cryptodisk_dev
->  {
->    struct grub_cryptodisk_dev *next;
-> @@ -108,7 +111,8 @@ struct grub_cryptodisk_dev
->  
->    grub_cryptodisk_t (*scan) (grub_disk_t disk, const char
-> *check_uuid, int boot_only);
-> -  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t
-> dev);
-> +  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev,
-> +			     grub_passwd_cb *get_password);
->  };
->  typedef struct grub_cryptodisk_dev *grub_cryptodisk_dev_t;
->  
+James
+
+
 
