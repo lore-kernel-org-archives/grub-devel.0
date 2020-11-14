@@ -1,78 +1,79 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kdn5x-0003gq-4O
-	for mharc-grub-devel@gnu.org; Fri, 13 Nov 2020 23:23:25 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39346)
+	id 1kdulV-0006rp-No
+	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2020 07:34:49 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:49406)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kdn5v-0003gh-93
- for grub-devel@gnu.org; Fri, 13 Nov 2020 23:23:24 -0500
-Received: from mail-oo1-xc42.google.com ([2607:f8b0:4864:20::c42]:39516)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kdn5p-0004pR-O5
- for grub-devel@gnu.org; Fri, 13 Nov 2020 23:23:21 -0500
-Received: by mail-oo1-xc42.google.com with SMTP id l10so2663529oom.6
- for <grub-devel@gnu.org>; Fri, 13 Nov 2020 20:23:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=tTfNjaQ/AFKEYZXuUadu/SPQaOa9apq4TkRlVncUQJQ=;
- b=va6TmDB6mj9WVYjmjlFNXQVA0cIMLqSCPUycVGUVe13+GykXyGRmVNBIFdgP0EBEbb
- R8tjjoBeDSBUz2mupaF61YGW29nvkzH7D9C1uOr/kb5lHf7WfHQcsJk9QwV4InfzjxEL
- HFSlVHnLCVA6OeTmwAhIf9+RkZ5Y8iP03g1xQz418WTaTLJ1IGJpmJ8fi+Nq3UrwKkzR
- YXoaUrgZk+RZT5XBkfoUnrIY8JV8h6rxwopRgd3blbM9VqMGt1+JKpDOtonF+uxwwF8U
- 7KWJTgKx0qSF+FeziCT2pXTgKali5hjdhA1DUhtKY5u8fZcpi4Gya+7RlyaSd7pVdSSn
- 3bxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=tTfNjaQ/AFKEYZXuUadu/SPQaOa9apq4TkRlVncUQJQ=;
- b=ORa8uNPmRK3GprH3ycUAsMutAweBLMjRr5rFKqNaWRrYPEP/l/g0m9Wt0NdO0Z8QPt
- 2BtuNhffc/Fqh2Lr1cxbL0RHMj+ol4IB9JiICVRItBFGD3Ao/S5jN6SM+zGwabeMStuN
- ctspC/eFDJXZ0E+1IBfx1M2G0/EbWppcyIbX3jnfGup6EN6rE2VROYJan+4qfzSOxusU
- zfOk1lZL/4XFxtPgVUYGqxwF1D3nPDWsYp/XVVwpLFB81ClOE71Q+LV58DyZci9pWbFU
- sZuHdCYtUIMo0mHtnuqcPDKoTo4f2u2Qbr/Nz3da5VjBm0y6HhCsuPyLrAztz/ZV0kfN
- lIUA==
-X-Gm-Message-State: AOAM531OwL0sIOkHaFZ4yqtNZ8YO5/es0JR65obTF76QBipAtH+qeb+S
- Ai0J9fsJPuFMhjf20yY+ktujXw==
-X-Google-Smtp-Source: ABdhPJzPEyDzWFStbVxQ47tVHDLPVTAZk34LLPNKO5dtL3tQAAE4N1o+B/w3sLV4Ke0YE0xqoOuTQg==
-X-Received: by 2002:a4a:e80b:: with SMTP id b11mr3941142oob.1.1605327796021;
- Fri, 13 Nov 2020 20:23:16 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([136.49.182.175])
- by smtp.gmail.com with ESMTPSA id o7sm2419337otk.44.2020.11.13.20.23.13
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 13 Nov 2020 20:23:15 -0800 (PST)
-Date: Fri, 13 Nov 2020 22:23:06 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: James Bottomley <jejb@linux.ibm.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>,
- dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com, ashish.kalra@amd.com,
- brijesh.singh@amd.com, tobin@ibm.com, david.kaplan@amd.com,
- jon.grimm@amd.com, thomas.lendacky@amd.com, frankeh@us.ibm.com, "Dr . David
- Alan Gilbert" <dgilbert@redhat.com>
-Subject: Re: [PATCH v2 0/3] Add ability to use SEV provisioned secrets for
- disk decryption
-Message-ID: <20201113222306.19be1b0f@crass-HP-ZBook-15-G2>
-In-Reply-To: <09df2068181c996d4417b6fe3e4fa14df17f2997.camel@linux.ibm.com>
-References: <20201113222510.16958-1-jejb@linux.ibm.com>
- <20201113195038.5d9dafa3@crass-HP-ZBook-15-G2>
- <09df2068181c996d4417b6fe3e4fa14df17f2997.camel@linux.ibm.com>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <nico.h@gmx.de>) id 1kdulT-0006oi-Dr
+ for grub-devel@gnu.org; Sat, 14 Nov 2020 07:34:47 -0500
+Received: from mout.gmx.net ([212.227.17.20]:33129)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <nico.h@gmx.de>) id 1kdulQ-0000So-Iz
+ for grub-devel@gnu.org; Sat, 14 Nov 2020 07:34:46 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
+ s=badeba3b8450; t=1605357176;
+ bh=kZIeI3cpWWIfjsUKcxtJgaN82zmB/B3WIlGIEgdXIKQ=;
+ h=X-UI-Sender-Class:Subject:To:Cc:References:From:Date:In-Reply-To;
+ b=Q1ASGBoxbqMRdBVj05eYjnz/UVQB7H1MRC2mOZqpxv92v7VLlbibkFbqlBMpSYIGk
+ ADbKph8uyQDRq1dzlj9j25CqirTA50oVjp+IR6Trxf+jEv/Ncdy8hp1mSV0mbvtvkL
+ sqHRkKbdTryxRI+2zhkY/p062TfzgTQn/3dSiT/0=
+X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
+Received: from [192.168.4.129] ([130.180.109.134]) by mail.gmx.com (mrgmx105
+ [212.227.17.168]) with ESMTPSA (Nemesis) id 1MulmF-1kLHca4AiJ-00rsVQ; Sat, 14
+ Nov 2020 13:32:56 +0100
+Subject: Re: [SPECIFICATION RFC] The firmware and bootloader log specification
+To: Daniel Kiper <daniel.kiper@oracle.com>, coreboot@coreboot.org,
+ grub-devel@gnu.org, linux-kernel@vger.kernel.org,
+ systemd-devel@lists.freedesktop.org, trenchboot-devel@googlegroups.com,
+ u-boot@lists.denx.de, x86@kernel.org, xen-devel@lists.xenproject.org
+Cc: alecb@umass.edu, alexander.burmashev@oracle.com, allen.cryptic@gmail.com, 
+ andrew.cooper3@citrix.com, ard.biesheuvel@linaro.org, btrotter@gmail.com, 
+ dpsmith@apertussolutions.com, eric.devolder@oracle.com,
+ eric.snowberg@oracle.com, hpa@zytor.com, hun@n-dimensional.de,
+ javierm@redhat.com, joao.m.martins@oracle.com, kanth.ghatraju@oracle.com,
+ konrad.wilk@oracle.com, krystian.hebel@3mdeb.com, leif@nuviainc.com,
+ lukasz.hawrylko@intel.com, luto@amacapital.net, michal.zygowski@3mdeb.com,
+ mjg59@google.com, mtottenh@akamai.com, phcoder@gmail.com,
+ piotr.krol@3mdeb.com, pjones@redhat.com, pmenzel@molgen.mpg.de,
+ roger.pau@citrix.com, ross.philipson@oracle.com, tyhicks@linux.microsoft.com
+References: <20201113235242.k6fzlwmwm2xqhqsi@tomti.i.net-space.pl>
+From: Nico Huber <nico.h@gmx.de>
+Message-ID: <f0845d6b-deab-957f-0807-1e989a6648ac@gmx.de>
+Date: Sat, 14 Nov 2020 13:32:50 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
+ Thunderbird/68.12.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::c42;
- envelope-from=development@efficientek.com; helo=mail-oo1-xc42.google.com
-X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
- That's all we know.
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+In-Reply-To: <20201113235242.k6fzlwmwm2xqhqsi@tomti.i.net-space.pl>
+Content-Type: text/plain; charset=utf-8
+Content-Language: en-US
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:jCHuGTunOyoefZN86kbCZvbJrL+v2T9SdYi01NqLn7tdJqgUEu1
+ DFR2J86cR49a3jMkBqz6fJ74dEjADhWUImgCOeWycwDKktYUsufN+Rvu89QpE2TrC2PdDDL
+ El8Bf5V/LXbDchcdPkayJv5bd6wnGbAf5jRyc3+TMNWR0UVo+LjTCB5s4JB8xr6TquVqfVd
+ QJ95OUo9pDF1ed3hB6ESA==
+X-UI-Out-Filterresults: notjunk:1;V03:K0:upNVi++e/6c=:NYJXVDYgJk53X9Z/xlMWCq
+ NZjo31Tp7fFfuLKOCZxb5OTh2AWdt3GF21SabTPAh92Uv/A+FzlNmFDetqN6IKBEn4A0ObI1Q
+ f7oxYX6gf3yzKQQM+izSfe34iBMqzEqkk5iAV8KDAsB/qvDbyE2JSH4oOlRu13L7YK3mMwPR/
+ ulH+blVZm4jGGFQhmevjFrn9lM1ScbOfuZO4MJUpOe7PJzlTzwj7rOrZ5r5PMuEGn3A/AL3Ax
+ We8dIc2QUPYgfirHbelGTAZ8asaImyRiRuzpI4cTW7umucQWbHkMoUsdb/10IbD+lzATNpgmR
+ iU4zkcKswHGEZKKXgcQowUAg/ez14uC+jz6ZiSvA140rK+CP4//LBoznrBBxxgcAtE9c+6N6c
+ XimfcnRxtwYNlq49zf+wnd1+tUZBcyESTQNp+x+RPDuUN4q8Qp0ble5L4lpbQlxAf8hrXXYrC
+ DwOi/xR5m8HRp3jZTFRWBHHYNqKYqESo4eTXwna+SEfP28WxMP8YYVHQgYPSz95wGAzvUKmfj
+ hrbOpLR0EzZJQyoficzEI/Fp5mwpGK5MvztSK8yWW4DMzHv1u2vhS/mpch7KoVdfy617Ul7Mt
+ /WMsppAa6fbfCBZ1EKXOH/hpVv7Use4tXfjmkdwsat/p2dVG1dYIgJPiALAjM+TMuKYc52qWG
+ 2lQPJKDPdGphjBZPvHGHq6xSAFXaJiNWhQsi11pDqOiJQ/Eo5xLFnsnCVXX3Y3hD/5sAx0fQW
+ BG7mqchi5geOJ7Uqp28RTSceQBTLepLe6jhZPhckXLt/Ho/3psavg540qSRKdbMQM9RBnS60Q
+ GKIHatEe+2YtCGUwaQnWU2HsGUGcyU+DVcAOt4FpzpYo0qSE0K9m//RYGCz10EiF4FQECXTbV
+ hevYxVDKAQTl983bxSbg==
+Received-SPF: pass client-ip=212.227.17.20; envelope-from=nico.h@gmx.de;
+ helo=mout.gmx.net
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/14 07:34:41
+X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
+X-Spam_score_int: -25
+X-Spam_score: -2.6
+X-Spam_bar: --
+X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -86,126 +87,150 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Nov 2020 04:23:24 -0000
+X-List-Received-Date: Sat, 14 Nov 2020 12:34:47 -0000
 
-On Fri, 13 Nov 2020 18:48:30 -0800
-James Bottomley <jejb@linux.ibm.com> wrote:
+Hi Daniel,
 
-> On Fri, 2020-11-13 at 19:50 -0600, Glenn Washburn wrote:
-> > On Fri, 13 Nov 2020 14:25:07 -0800
-> > James Bottomley <jejb@linux.ibm.com> wrote:
-> > 
-> > > v2: update geli.c to use conditional prompt and add callback for
-> > >     variable message printing and secret destruction
-> > > 
-> > > To achieve encrypted disk images in the AMD SEV encrypted virtual
-> > > machine, we need to add the ability for grub to retrieve the disk
-> > > passphrase from the SEV launch secret.  To do this, we've modified
-> > > OVMF to set aside an area for the injected secret and pass up a
-> > > configuration table for it:
-> > > 
-> > > https://edk2.groups.io/g/devel/topic/78198617#67339
-> > > 
-> > > The patches in this series modify grub to look for the disk
-> > > passphrase
-> > > in the secret configuration table and use it to decrypt any disks
-> > > in
-> > > the system if they are found.  This is so an encrypted image with
-> > > a properly injected password will boot without any user
-> > > intervention.
-> > > 
-> > > The three patches firstly modify the cryptodisk consumers to allow
-> > > arbitrary password getters instead of the current console based
-> > > one.
-> > 
-> > I like this idea in general.
-> > 
-> > > The next patch adds a '-s' option to cryptodisk to allow it to use
-> > > a
-> > > saved password and the final one adds a sevsecret command to check
-> > > for
-> > > the secrets configuration table and provision the disk passphrase
-> > > from
-> > > it if an entry is found.
-> > 
-> > I'm not in favor of this approach.  This feels like a special case
-> > of providing a key file to cryptomount.  We have working (and I
-> > believe merge worthy) patches for adding key file support.
-> > Unfortunately, due to the current position in the grub development
-> > cycle, they have not been merged.  As a side note, it might be
-> > interesting to re-work the key file patch series to use the
-> > arbitrary password getter mechanism you've created.
-> > 
-> > What I would prefer, because it feels more generic, is to have the
-> > sevsecret module create a procfs entry (perhaps (proc)/sevsecret),
-> > which outputs the secret data when read (or NULL string if some
-> > error in finding the secret).  Then to cryptomount all devices that
-> > accept the sev secret do:
-> > 
-> >   cryptomount -a -k (proc)/sevsecret
-> > 
-> > In this case you could re-use most of the code in
-> > grub_efi_sevsecret_find and creating the procfs entry would be
-> > trivial (see bottom of cryptodisk.c for an example on how to do
-> > this).
-> 
-> A file interface feels slightly wrong for this.  What we need is a
-> use/release envelope ... effectively a way of enforcing the lifetime
-> on the secret use.  This allows a wider variety of threat models than
-> the simply file model because the latter assumes an infinite lifetime
-> (even though that can be hacked around using temporary filesystems).
+I think this is a good idea. Alas, as I hear for the first time about
+it, I lack any context of prior discussions / context. So bear with me,
+if I ask things that have already been answered.
 
-Yep, that's exactly what I'm proposing. I don't think the file model as
-it exists as a concept in *NIX has any such assumption about data
-lifetimes. Sockets, pipes, and character devices are accessed as files
-in *NIX, and none of those have that assumption.  I think it makes a
-lot of sense to expose the data through a file-like interface that is
-read once.  After a read its wiped, which feels like a socket or pipe.
+On 14.11.20 00:52, Daniel Kiper wrote:
+> The goal is to pass all logs produced by various boot components to the
+> running OS. The OS kernel should expose these logs to the user space
+> and/or process them internally if needed. The content of these logs
+> should be human readable. However, they should also contain the
+> information which allows admins to do e.g. boot time analysis.
+>
+> The log specification should be as much as possible platform agnostic
+> and self contained. The final version of this spec should be merged into
+> existing specifications, e.g. UEFI, ACPI, Multiboot2, or be a standalone
+> spec, e.g. as a part of OASIS Standards. The former seems better but is
+> not perfect too...
+>
+> Here is the description (pseudocode) of the structures which will be
+> used to store the log data.
 
-> From a generality point of view it feels better to implement a file
-> interface as a special case of a use/release model because it simply
-> has an empty release function.
-> 
-> If you follow this model, a file use case would have a special
-> filesecret command and the use would go like:
-> 
-> filesecret <file>
-> cryptomount -s
+I guess using C syntax for your "pseudocode" isn't a good choice as it
+can confuse people and might lead to (unportable) implementations that
+try to copy this definition to C. IMHO, it's much better for a specifi-
+cation to provide exact bit/byte offsets. The protocol tool [P], for
+instance, can be used to draw things in ASCII. A portable C implemen-
+tation could then use these offsets for proper (de)serialization with-
+out structs that try to mimic the representation in memory.
 
-This feels like a clumsy way of passing data to the cryptodisk mounting
-system.  Your approach might be akin to the kernel keyring in linux,
-where you have a program to manage keys and other programs that can
-access the kernel key ring.  This is done so that user space doesn't
-have direct access to keys because its untrusted.  I don't think we
-have that concern here.
+> The members of struct bf_log:
+>   - version: the firmware and bootloader log format version number, 1 fo=
+r now,
+>   - producer: the producer/firmware/bootloader/... type; the length
+>     allows ASCII UUID storage if somebody needs that functionality,
 
-If we were to go your route, I think there should be one secret
-management command that manages a database of secrets.  Perhaps
-something like:
+So, is this always supposed to be a string?
 
-# Actually don't need this, just have the module init for
-# sevsecret do this.
-# keys --load sev --name sevkey
-cryptomount -a -k key:sevkey
+>   - flags: it can be used to store information about log state, e.g.
+>     it was truncated or not (does it make sense to have an information
+>     about the number of lost messages?),
 
-Here the secrets command could take a list of arguments to send to a
-registered loader (in this case named sev) and associate the loaded key
-with a name (in this case sevkey).  The -k parameter to cryptomount
-would take an argument that can be "key:" followed by the name of the
-associated key and use that as key material.  For the file case,
-something like:
+Truncation is an interesting point as I see no length for the available
+space specified. I assume most implementations would want a field for
+this. Otherwise they would have to track it separately.
 
-cryptomount -a -k file:(dev1)/path/to/key
+In coreboot, we use a ring-buffer for messages as it seems more useful
+to keep the most recent messages, it's also extended across reboots and
+suspend/resume cycles. For this, it would need an additional pointer
+where the oldest message resides, iow. where to start reading messages.
 
-or
+>   - next_bf_log_addr: address of next bf_log struct; none if zero
 
-keys --load file --name mykey1 (dev1)/path/to/key
-cryptomount -a -k key:mykey1
+Do I understand this correctly that a later-stage boot component would
+use this to add its own `bf_log` to the chain? e.g. if I start initia-
+lizing hardware with coreboot and then use GRUB2 to boot, each of them
+would set up its own ` bf_log` and GRUB2 would set this pointer if
+possible?
 
-I know next to nothing about TPM, but my understanding is that it can
-have key material.  Perhaps there could there be something like:
+> (I think
+>     newer spec versions should not change anything in first 5 bf_log mem=
+bers;
+>     this way older log parsers will be able to traverse/copy all logs re=
+gardless
+>     of version used in one log or another),
 
-cryptomount -a -k tpm:key1
+Good point, which brings me to another good practice regarding such
+data formats: A length field for the header. In this case the length
+from the start of `bf_log` to the start of `msgs`. This would give
+us backwards compatibility in case additional fields are added in
+the future. And would also allow the various implementation to add
+custom fields (not for communication with log parser but for their
+own use).
 
-Glenn
+>   - next_msg_off: the offset, in bytes, from the beginning of the bf_log=
+ struct,
+>     of the next byte after the last log message in the msgs[]; i.e. the =
+offset
+>     of the next available log message slot; it is equal to the total siz=
+e of
+>     the log buffer including the bf_log struct,
+>   - msgs: the array of log messages,
+>   - should we add CRC or hash or signatures here?
+>
+> The members of struct bf_log_msg:
+>   - size: total size of bf_log_msg struct,
+
+Does this include the actual message string?
+
+>   - ts_nsec: timestamp expressed in nanoseconds starting from 0,
+
+But what is 0? In coreboot, we log timestamps relative to the last
+reset. Which, if applied to our log ring-buffer, might make things
+confusing because it can contain messages from multiple boots.
+
+>   - level: similar to syslog meaning; can be used to differentiate norma=
+l messages
+>     from debug messages; the exact interpretation depends on the current=
+ producer
+>     type specified in the bf_log.producer,
+>   - facility: similar to syslog meaning; can be used to differentiate th=
+e sources of
+>     the messages, e.g. message produced by networking module; the exact =
+interpretation
+>     depends on the current producer type specified in the bf_log.produce=
+r,
+>   - msg_off: the log message offset in strings[],
+>   - strings[0]: the beginning of log message type, similar to the facili=
+ty member but
+>     NUL terminated string instead of integer; this will be used by, e.g.=
+, the GRUB2
+>     for messages printed using grub_dprintf(),
+
+I don't think this is a good idea. It seems you want to start a new spec
+that already supports two competing formats (the `facility` field and
+this string). I know it's sometimes hard to make everybody happy, but
+think we should decide for a single format. I'll try to find some time
+to read about this GRUB string and prior discussions.
+
+>   - strings[msg_off]: the beginning of log message, NUL terminated strin=
+g.
+
+> There is still not fully solved problem how the logs should be presented=
+ to the OS.
+> On the UEFI platforms we can use config tables to do that. Then probably
+> bf_log.next_bf_log_addr should not be used. On the ACPI and Device Tree =
+platforms
+> we can use these mechanisms to present the logs to the OSes. The situati=
+on gets more
+> difficult if neither of these mechanisms are present. However, maybe we =
+should not
+> bother too much about that because probably these platforms getting less=
+ and less
+> common.
+
+There is also the question how a later-stage boot component would do
+this. It might not be easy for them to adapt ACPI, for instance (and
+if no `bf_log` chain is set up yet, it can't extend that either). Maybe
+just leave this open. Beside references to the big ones of course, which
+may need some assigned number (UEFI? ACPI?).
+
+Nico
+
+[P] http://www.luismg.com/protocol/
 
