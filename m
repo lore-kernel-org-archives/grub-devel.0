@@ -1,25 +1,29 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kdulV-0006rp-No
-	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2020 07:34:49 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:49406)
+	id 1kdw0H-0007BP-Rq
+	for mharc-grub-devel@gnu.org; Sat, 14 Nov 2020 08:54:09 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:58926)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nico.h@gmx.de>) id 1kdulT-0006oi-Dr
- for grub-devel@gnu.org; Sat, 14 Nov 2020 07:34:47 -0500
-Received: from mout.gmx.net ([212.227.17.20]:33129)
+ (Exim 4.90_1) (envelope-from <rdunlap@infradead.org>)
+ id 1kdm31-0008A1-Pk
+ for grub-devel@gnu.org; Fri, 13 Nov 2020 22:16:20 -0500
+Received: from merlin.infradead.org ([2001:8b0:10b:1231::1]:60580)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <nico.h@gmx.de>) id 1kdulQ-0000So-Iz
- for grub-devel@gnu.org; Sat, 14 Nov 2020 07:34:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=gmx.net;
- s=badeba3b8450; t=1605357176;
- bh=kZIeI3cpWWIfjsUKcxtJgaN82zmB/B3WIlGIEgdXIKQ=;
- h=X-UI-Sender-Class:Subject:To:Cc:References:From:Date:In-Reply-To;
- b=Q1ASGBoxbqMRdBVj05eYjnz/UVQB7H1MRC2mOZqpxv92v7VLlbibkFbqlBMpSYIGk
- ADbKph8uyQDRq1dzlj9j25CqirTA50oVjp+IR6Trxf+jEv/Ncdy8hp1mSV0mbvtvkL
- sqHRkKbdTryxRI+2zhkY/p062TfzgTQn/3dSiT/0=
-X-UI-Sender-Class: 01bb95c1-4bf8-414a-932a-4f6e2808ef9c
-Received: from [192.168.4.129] ([130.180.109.134]) by mail.gmx.com (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MulmF-1kLHca4AiJ-00rsVQ; Sat, 14
- Nov 2020 13:32:56 +0100
+ (Exim 4.90_1) (envelope-from <rdunlap@infradead.org>)
+ id 1kdm2z-0003bx-1Y
+ for grub-devel@gnu.org; Fri, 13 Nov 2020 22:16:18 -0500
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ d=infradead.org; s=merlin.20170209; h=Content-Transfer-Encoding:Content-Type:
+ In-Reply-To:MIME-Version:Date:Message-ID:From:References:Cc:To:Subject:Sender
+ :Reply-To:Content-ID:Content-Description;
+ bh=0/KJqz8hu47WbA5FdnejOOtD0NK3mSmNVO2zFIHMmuo=; b=3RyB6zdxnCz7gFnT7+CeKWOF6/
+ 4XRkDMsYza0TaLF6KTCBT6PLdxfXgbGF3rtmSxCJhjMEXIepF/CxIq7aD21gAnnyclsJiOYzo0H1u
+ tbf+fFyALRXtnCeM/q/1V+Ay65sREalvZQ6b6BeDcyzb8n4QBWm/5ZKKn+ZHj1v4TRrQ8iPw+JEDW
+ fQ8BrzPTsv3wkyO9ztrawNXFwJHlfx8b1NP+Gn7eI8vwmFo+0H9m0ojFCrqjxbdUGxiEeB9kTIHX/
+ qNpWjxmU7rnIX+Pe9sA1E9gjoydPfFDYhqP4rzG6OJZJ9smRn1ri4/2zjATj7xFCXNfa45Tyd7VIS
+ avF1iseA==;
+Received: from [2601:1c0:6280:3f0::f32]
+ by merlin.infradead.org with esmtpsa (Exim 4.92.3 #3 (Red Hat Linux))
+ id 1kdm1g-0005d4-3a; Sat, 14 Nov 2020 03:14:56 +0000
 Subject: Re: [SPECIFICATION RFC] The firmware and bootloader log specification
 To: Daniel Kiper <daniel.kiper@oracle.com>, coreboot@coreboot.org,
  grub-devel@gnu.org, linux-kernel@vger.kernel.org,
@@ -36,46 +40,28 @@ Cc: alecb@umass.edu, alexander.burmashev@oracle.com, allen.cryptic@gmail.com,
  piotr.krol@3mdeb.com, pjones@redhat.com, pmenzel@molgen.mpg.de,
  roger.pau@citrix.com, ross.philipson@oracle.com, tyhicks@linux.microsoft.com
 References: <20201113235242.k6fzlwmwm2xqhqsi@tomti.i.net-space.pl>
-From: Nico Huber <nico.h@gmx.de>
-Message-ID: <f0845d6b-deab-957f-0807-1e989a6648ac@gmx.de>
-Date: Sat, 14 Nov 2020 13:32:50 +0100
+From: Randy Dunlap <rdunlap@infradead.org>
+Message-ID: <ef83facc-b08d-a43d-aff1-e0492ab38064@infradead.org>
+Date: Fri, 13 Nov 2020 19:14:44 -0800
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
  Thunderbird/68.12.0
 MIME-Version: 1.0
 In-Reply-To: <20201113235242.k6fzlwmwm2xqhqsi@tomti.i.net-space.pl>
 Content-Type: text/plain; charset=utf-8
 Content-Language: en-US
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:jCHuGTunOyoefZN86kbCZvbJrL+v2T9SdYi01NqLn7tdJqgUEu1
- DFR2J86cR49a3jMkBqz6fJ74dEjADhWUImgCOeWycwDKktYUsufN+Rvu89QpE2TrC2PdDDL
- El8Bf5V/LXbDchcdPkayJv5bd6wnGbAf5jRyc3+TMNWR0UVo+LjTCB5s4JB8xr6TquVqfVd
- QJ95OUo9pDF1ed3hB6ESA==
-X-UI-Out-Filterresults: notjunk:1;V03:K0:upNVi++e/6c=:NYJXVDYgJk53X9Z/xlMWCq
- NZjo31Tp7fFfuLKOCZxb5OTh2AWdt3GF21SabTPAh92Uv/A+FzlNmFDetqN6IKBEn4A0ObI1Q
- f7oxYX6gf3yzKQQM+izSfe34iBMqzEqkk5iAV8KDAsB/qvDbyE2JSH4oOlRu13L7YK3mMwPR/
- ulH+blVZm4jGGFQhmevjFrn9lM1ScbOfuZO4MJUpOe7PJzlTzwj7rOrZ5r5PMuEGn3A/AL3Ax
- We8dIc2QUPYgfirHbelGTAZ8asaImyRiRuzpI4cTW7umucQWbHkMoUsdb/10IbD+lzATNpgmR
- iU4zkcKswHGEZKKXgcQowUAg/ez14uC+jz6ZiSvA140rK+CP4//LBoznrBBxxgcAtE9c+6N6c
- XimfcnRxtwYNlq49zf+wnd1+tUZBcyESTQNp+x+RPDuUN4q8Qp0ble5L4lpbQlxAf8hrXXYrC
- DwOi/xR5m8HRp3jZTFRWBHHYNqKYqESo4eTXwna+SEfP28WxMP8YYVHQgYPSz95wGAzvUKmfj
- hrbOpLR0EzZJQyoficzEI/Fp5mwpGK5MvztSK8yWW4DMzHv1u2vhS/mpch7KoVdfy617Ul7Mt
- /WMsppAa6fbfCBZ1EKXOH/hpVv7Use4tXfjmkdwsat/p2dVG1dYIgJPiALAjM+TMuKYc52qWG
- 2lQPJKDPdGphjBZPvHGHq6xSAFXaJiNWhQsi11pDqOiJQ/Eo5xLFnsnCVXX3Y3hD/5sAx0fQW
- BG7mqchi5geOJ7Uqp28RTSceQBTLepLe6jhZPhckXLt/Ho/3psavg540qSRKdbMQM9RBnS60Q
- GKIHatEe+2YtCGUwaQnWU2HsGUGcyU+DVcAOt4FpzpYo0qSE0K9m//RYGCz10EiF4FQECXTbV
- hevYxVDKAQTl983bxSbg==
-Received-SPF: pass client-ip=212.227.17.20; envelope-from=nico.h@gmx.de;
- helo=mout.gmx.net
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/14 07:34:41
-X-ACL-Warn: Detected OS   = Linux 3.11 and newer [fuzzy]
-X-Spam_score_int: -25
-X-Spam_score: -2.6
+Content-Transfer-Encoding: 7bit
+Received-SPF: none client-ip=2001:8b0:10b:1231::1;
+ envelope-from=rdunlap@infradead.org; helo=merlin.infradead.org
+X-detected-operating-system: by eggs.gnu.org: No matching host in p0f cache.
+ That's all we know.
+X-Spam_score_int: -20
+X-Spam_score: -2.1
 X-Spam_bar: --
-X-Spam_report: (-2.6 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, FREEMAIL_FROM=0.001, NICE_REPLY_A=-0.001,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, NICE_REPLY_A=-0.001,
+ SPF_HELO_NONE=0.001, SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Sat, 14 Nov 2020 08:54:09 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -87,150 +73,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sat, 14 Nov 2020 12:34:47 -0000
+X-List-Received-Date: Sat, 14 Nov 2020 03:16:20 -0000
 
-Hi Daniel,
-
-I think this is a good idea. Alas, as I hear for the first time about
-it, I lack any context of prior discussions / context. So bear with me,
-if I ask things that have already been answered.
-
-On 14.11.20 00:52, Daniel Kiper wrote:
-> The goal is to pass all logs produced by various boot components to the
-> running OS. The OS kernel should expose these logs to the user space
-> and/or process them internally if needed. The content of these logs
-> should be human readable. However, they should also contain the
-> information which allows admins to do e.g. boot time analysis.
->
-> The log specification should be as much as possible platform agnostic
-> and self contained. The final version of this spec should be merged into
-> existing specifications, e.g. UEFI, ACPI, Multiboot2, or be a standalone
-> spec, e.g. as a part of OASIS Standards. The former seems better but is
-> not perfect too...
->
+On 11/13/20 3:52 PM, Daniel Kiper wrote:
+> Hey,
+> 
+> 
 > Here is the description (pseudocode) of the structures which will be
 > used to store the log data.
+> 
+> Anyway, I am aware that this is not specification per se.
 
-I guess using C syntax for your "pseudocode" isn't a good choice as it
-can confuse people and might lead to (unportable) implementations that
-try to copy this definition to C. IMHO, it's much better for a specifi-
-cation to provide exact bit/byte offsets. The protocol tool [P], for
-instance, can be used to draw things in ASCII. A portable C implemen-
-tation could then use these offsets for proper (de)serialization with-
-out structs that try to mimic the representation in memory.
 
-> The members of struct bf_log:
->   - version: the firmware and bootloader log format version number, 1 fo=
-r now,
->   - producer: the producer/firmware/bootloader/... type; the length
->     allows ASCII UUID storage if somebody needs that functionality,
+Yes, you have caveats here. I'm sure that you either already know
+or would learn soon enough that struct struct bf_log has some
+padding added to it (for alignment) unless it is packed.
+Or you could rearrange the order of some of its fields
+and save 8 bytes per struct on x86_64.
 
-So, is this always supposed to be a string?
 
->   - flags: it can be used to store information about log state, e.g.
->     it was truncated or not (does it make sense to have an information
->     about the number of lost messages?),
+>   struct bf_log
+>   {
+>     uint32_t   version;
+>     char       producer[64];
+>     uint64_t   flags;
+>     uint64_t   next_bf_log_addr;
+>     uint32_t   next_msg_off;
+>     bf_log_msg msgs[];
+>   }
+> 
+>   struct bf_log_msg
+>   {
+>     uint32_t size;
+>     uint64_t ts_nsec;
+>     uint32_t level;
+>     uint32_t facility;
+>     uint32_t msg_off;
+>     char     strings[];
+>   }
 
-Truncation is an interesting point as I see no length for the available
-space specified. I assume most implementations would want a field for
-this. Otherwise they would have to track it separately.
 
-In coreboot, we use a ring-buffer for messages as it seems more useful
-to keep the most recent messages, it's also extended across reboots and
-suspend/resume cycles. For this, it would need an additional pointer
-where the oldest message resides, iow. where to start reading messages.
+cheers.
+-- 
+~Randy
 
->   - next_bf_log_addr: address of next bf_log struct; none if zero
-
-Do I understand this correctly that a later-stage boot component would
-use this to add its own `bf_log` to the chain? e.g. if I start initia-
-lizing hardware with coreboot and then use GRUB2 to boot, each of them
-would set up its own ` bf_log` and GRUB2 would set this pointer if
-possible?
-
-> (I think
->     newer spec versions should not change anything in first 5 bf_log mem=
-bers;
->     this way older log parsers will be able to traverse/copy all logs re=
-gardless
->     of version used in one log or another),
-
-Good point, which brings me to another good practice regarding such
-data formats: A length field for the header. In this case the length
-from the start of `bf_log` to the start of `msgs`. This would give
-us backwards compatibility in case additional fields are added in
-the future. And would also allow the various implementation to add
-custom fields (not for communication with log parser but for their
-own use).
-
->   - next_msg_off: the offset, in bytes, from the beginning of the bf_log=
- struct,
->     of the next byte after the last log message in the msgs[]; i.e. the =
-offset
->     of the next available log message slot; it is equal to the total siz=
-e of
->     the log buffer including the bf_log struct,
->   - msgs: the array of log messages,
->   - should we add CRC or hash or signatures here?
->
-> The members of struct bf_log_msg:
->   - size: total size of bf_log_msg struct,
-
-Does this include the actual message string?
-
->   - ts_nsec: timestamp expressed in nanoseconds starting from 0,
-
-But what is 0? In coreboot, we log timestamps relative to the last
-reset. Which, if applied to our log ring-buffer, might make things
-confusing because it can contain messages from multiple boots.
-
->   - level: similar to syslog meaning; can be used to differentiate norma=
-l messages
->     from debug messages; the exact interpretation depends on the current=
- producer
->     type specified in the bf_log.producer,
->   - facility: similar to syslog meaning; can be used to differentiate th=
-e sources of
->     the messages, e.g. message produced by networking module; the exact =
-interpretation
->     depends on the current producer type specified in the bf_log.produce=
-r,
->   - msg_off: the log message offset in strings[],
->   - strings[0]: the beginning of log message type, similar to the facili=
-ty member but
->     NUL terminated string instead of integer; this will be used by, e.g.=
-, the GRUB2
->     for messages printed using grub_dprintf(),
-
-I don't think this is a good idea. It seems you want to start a new spec
-that already supports two competing formats (the `facility` field and
-this string). I know it's sometimes hard to make everybody happy, but
-think we should decide for a single format. I'll try to find some time
-to read about this GRUB string and prior discussions.
-
->   - strings[msg_off]: the beginning of log message, NUL terminated strin=
-g.
-
-> There is still not fully solved problem how the logs should be presented=
- to the OS.
-> On the UEFI platforms we can use config tables to do that. Then probably
-> bf_log.next_bf_log_addr should not be used. On the ACPI and Device Tree =
-platforms
-> we can use these mechanisms to present the logs to the OSes. The situati=
-on gets more
-> difficult if neither of these mechanisms are present. However, maybe we =
-should not
-> bother too much about that because probably these platforms getting less=
- and less
-> common.
-
-There is also the question how a later-stage boot component would do
-this. It might not be easy for them to adapt ACPI, for instance (and
-if no `bf_log` chain is set up yet, it can't extend that either). Maybe
-just leave this open. Beside references to the big ones of course, which
-may need some assigned number (UEFI? ACPI?).
-
-Nico
-
-[P] http://www.luismg.com/protocol/
 
