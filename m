@@ -1,81 +1,81 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1keFsH-0003wQ-1k
-	for mharc-grub-devel@gnu.org; Sun, 15 Nov 2020 06:07:13 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52890)
+	id 1keFwA-0005K8-Kw
+	for mharc-grub-devel@gnu.org; Sun, 15 Nov 2020 06:11:14 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53548)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1keFsF-0003wB-Dz
- for grub-devel@gnu.org; Sun, 15 Nov 2020 06:07:11 -0500
-Received: from new3-smtp.messagingengine.com ([66.111.4.229]:57993)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1keFw6-0005Js-Bx
+ for grub-devel@gnu.org; Sun, 15 Nov 2020 06:11:10 -0500
+Received: from new3-smtp.messagingengine.com ([66.111.4.229]:40023)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1keFsC-0006P7-T8
- for grub-devel@gnu.org; Sun, 15 Nov 2020 06:07:11 -0500
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1keFw4-0007z4-CX
+ for grub-devel@gnu.org; Sun, 15 Nov 2020 06:11:10 -0500
 Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailnew.nyi.internal (Postfix) with ESMTP id B64B958028D;
- Sun, 15 Nov 2020 06:07:07 -0500 (EST)
-Received: from mailfrontend1 ([10.202.2.162])
- by compute1.internal (MEProxy); Sun, 15 Nov 2020 06:07:07 -0500
+ by mailnew.nyi.internal (Postfix) with ESMTP id DFBF758009E;
+ Sun, 15 Nov 2020 06:11:07 -0500 (EST)
+Received: from mailfrontend2 ([10.202.2.163])
+ by compute1.internal (MEProxy); Sun, 15 Nov 2020 06:11:07 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=b88vYoRa/eDOu4hcFSxe2d25Kpo
- rmq5zBJoYh3CTkbY=; b=SM+iAKljJrCZqJ76skpLUPm+cMmK6orJhpTQnhn5Fsg
- 6CekjMxkCImFTE08VOXXI8cP7NBvtYYThIk80sFNSUUhuWsAz0WyGmLhp1u/LOH+
- ifsMxaF/I+BMQpb5ccGm5/B4trcvbPXX9tXwSh3hDodV7wtmznbIlDVTurjtuvtp
- wL6CuoAF0XIvkIgZdkQRAka0GX38Nb1ni9nDBszgf7H8JffES3d9+GE3BLPJoz86
- /SYDHYXc1zUqG2hwlWAUE5IZE3qfp6ZEQJYUmUQAhBewG6vRkocjx1omPEMjRIlP
- mZ5EtsN0h2f4UrZaiPs15XgV1jAJ7DThRds1WWA3p8Q==
+ :content-type:in-reply-to; s=fm2; bh=iU0KflrQLtKLdOGikiYsKB9NUJZ
+ uYHxLEpoFXxkU8ag=; b=QODUBqPW+X+AORWxi4OvGfD9YHGq9feRM0QheSpO5an
+ neiZ238asGD3Rft3t4THQgGx8UWlrdYRh/FF9rzok5ihIgmlwOBIwZg95MIX/21o
+ 39WOPWUVyd0aWECd6Sk77e7w8m+vIbHvEdNFPy8U5YNOtfaSEXBVfZoaukYGeyDq
+ cNe335wEe634zGkOuTa4s+ZKWhG2e3TT8AcrIDRLrE0033knp7caLGao6Ymxo4Qj
+ AkSn+SVOaQzTiECChNYhdzRVpIf0nLZ93sx3VLzuUd/G0mN+dIkHnIBH3kO/TDXa
+ MMADB9KNNctWni62PYct7v45yTMvIJL6kPygQp0jRxA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=b88vYo
- Ra/eDOu4hcFSxe2d25Kpormq5zBJoYh3CTkbY=; b=QUINzJb4wZ9XKCfqtHi8By
- 9GH8qZ4Q7wprOwyQhx9MJ9/6fGnFkPhAPR+LgY4Ie9uwI1qWiXGc1Phw2uaSvPtF
- 0gTjoqsV8NQ4Oj0P/JQgQFv3krAsIWlXfZ2f2X4EGnKMvE3oIASkjXhGqglySfTG
- H1n0mc5arIIYQGe3Z3JOWcDFnjzIB9qV7ufDdqngWuiAKsDgJkn+0DG7p7PthmXV
- vPss5CPXaBrgKkLcSWQtB7HGWFV5iAfE0/CWa5aMoVKZD2SFpN/X5dYXgcP9Om/m
- gj9cKp4s5yJsnuoW1Z0UpPTO4DOMIcSaTwP3BO48ATsPkTJH2bejwy/hfRQcJ7bw
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=iU0Kfl
+ rQLtKLdOGikiYsKB9NUJZuYHxLEpoFXxkU8ag=; b=mhkUiSan7PPt4ZdaOjMpyM
+ D7b8lguraAGtq5GlqSuzCXPAriKrC9+dRNeVrA/EAgnzoyz552Y0WuRvBLL4+ULE
+ 1GmP0Un3z8htbT1tIQPYH5uZaYyuYZ7mlkwZyi5XQeNeDsQYn23hn3YN2tQaDRjJ
+ rE/K761u2J/oPE6QRuWaW6f6HKdpKcdRvdurquYjuylWYAIIzkI0woM3rY0Qx/Q1
+ xgtZMhUVWdYGXiRsfyeUORhgt14bshhRQrtsY0GXJgMs71fe4niiKakJfT8ezRDf
+ E5OSVw8f4BQinNfv30RM79AG2U/cAZ0GGDYlTW2O001Z2zhyWDK2zvmLhxWvbutA
  ==
-X-ME-Sender: <xms:2guxX01XpCmE2H2VprEBp9ymz_Ir3FdCop2o96qh4hXsfT8WmKtqTA>
- <xme:2guxX_F1WurwaU2qVxtcTVmtOulS3r8ZLtmYmogJhz0thP2qBDZmRAJHRbbVOMUot
- ohjaK8vlQ9EYks62g>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedujedruddvledgvdeiucetufdoteggodetrfdotf
+X-ME-Sender: <xms:ygyxX8YllNlacuqx6LUflFmgGJSFyuk_Gj5beo0HUmUrgsbnaWmzXg>
+ <xme:ygyxX3YVgoz-KDd9rGZDFbkTFRtFPzbS_VjA_m8QA8Kog4zn-gMPeZ3u-5bsrGhGH
+ hpFm6HVzY0gKLsZ6A>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedujedruddvledgvdejucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
  cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
  tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
- hnpedugeeiuefffefggeduieeuudfhvdffledvhfekvdelteefffdugeevkeeijeeiieen
- ucffohhmrghinhepghhnuhdrohhrghenucfkphepjeekrdehgedrvddurddvtdeinecuve
- hluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhfrhhomhepphhssehpkhhs
- rdhimh
-X-ME-Proxy: <xmx:2guxX84VB75twH7r_4qovIEIMSE1vV4rEiUjWiyiMz4XidVQPgXRXg>
- <xmx:2guxX93IZklkUeSYaW1M9QCQ4W3il3s3_HSMcyEM2FsdZADXHfzlGw>
- <xmx:2guxX3HYOafvzbSz9nXrOD8Do-GzRWPLYA4FhEUacC7t6u1KSFNIfw>
- <xmx:2wuxX_9o--yzZ5LO_u_NLWgTZZFr09Q0Dcrn3L8XgfBcDjK_2yUKnQ>
+ hnpeetudffueetveekgffgtdekvefggedvtdegfefgffffgfeuffefveelheefgedvffen
+ ucffohhmrghinhepghhrohhuphhsrdhiohdpghhnuhdrohhrghenucfkphepjeekrdehge
+ drvddurddvtdeinecuvehluhhsthgvrhfuihiivgeptdenucfrrghrrghmpehmrghilhhf
+ rhhomhepphhssehpkhhsrdhimh
+X-ME-Proxy: <xmx:ygyxX29_08Y4FLGU-oW4bJ2Lm9itFdIaqNzGwR-7Feb_LDwJmmJbnQ>
+ <xmx:ygyxX2powq1kgzvsLw6whNCSshNOq1S8iBCUXzayT-Y5LcIVvzzh0w>
+ <xmx:ygyxX3p1kQ-PgAue65Z31ubvu1vqruFbqPoKDadOrNzmdgECBcYKoA>
+ <xmx:ywyxX613StAaKaqEhOkEwsL55fXdvHlh9Q8DtrMurkS5ITw7_cvRQw>
 Received: from vm-mail.pks.im
  (dynamic-078-054-021-206.78.54.pool.telefonica.de [78.54.21.206])
- by mail.messagingengine.com (Postfix) with ESMTPA id 872783280059;
- Sun, 15 Nov 2020 06:07:04 -0500 (EST)
+ by mail.messagingengine.com (Postfix) with ESMTPA id E8ABB3064AB2;
+ Sun, 15 Nov 2020 06:11:04 -0500 (EST)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id d875a774
+ by vm-mail.pks.im (OpenSMTPD) with ESMTPSA id a6eada35
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 15 Nov 2020 11:07:02 +0000 (UTC)
-Date: Sun, 15 Nov 2020 12:07:01 +0100
+ Sun, 15 Nov 2020 11:11:03 +0000 (UTC)
+Date: Sun, 15 Nov 2020 12:11:02 +0100
 From: Patrick Steinhardt <ps@pks.im>
 To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: dovmurik@linux.vnet.ibm.com, Dov.Murik1@il.ibm.com,
- ashish.kalra@amd.com, brijesh.singh@amd.com, tobin@ibm.com,
- david.kaplan@amd.com, jon.grimm@amd.com, thomas.lendacky@amd.com,
- jejb@linux.ibm.com, frankeh@us.ibm.com,
- "Dr . David Alan Gilbert" <dgilbert@redhat.com>, GNUtoo@cyberdimension.org
-Subject: Re: [PATCH v2 1/3] cryptodisk: make the password getter and
- additional argument to recover_key
-Message-ID: <X7EL1XC9aHkv9RB1@ncase>
+Cc: James Bottomley <jejb@linux.ibm.com>, dovmurik@linux.vnet.ibm.com,
+ Dov.Murik1@il.ibm.com, ashish.kalra@amd.com, brijesh.singh@amd.com,
+ tobin@ibm.com, david.kaplan@amd.com, jon.grimm@amd.com,
+ thomas.lendacky@amd.com, frankeh@us.ibm.com,
+ "Dr . David Alan Gilbert" <dgilbert@redhat.com>
+Subject: Re: [PATCH v2 0/3] Add ability to use SEV provisioned secrets for
+ disk decryption
+Message-ID: <X7EMxqhavL+63zUY@ncase>
 References: <20201113222510.16958-1-jejb@linux.ibm.com>
- <20201113222510.16958-2-jejb@linux.ibm.com>
+ <20201113195038.5d9dafa3@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="JaMHE56qv7YLbGYC"
+ protocol="application/pgp-signature"; boundary="y3pfgS4HgLcWRmGl"
 Content-Disposition: inline
-In-Reply-To: <20201113222510.16958-2-jejb@linux.ibm.com>
+In-Reply-To: <20201113195038.5d9dafa3@crass-HP-ZBook-15-G2>
 Received-SPF: pass client-ip=66.111.4.229; envelope-from=ps@pks.im;
  helo=new3-smtp.messagingengine.com
 X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/15 06:07:07
@@ -99,241 +99,126 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 15 Nov 2020 11:07:11 -0000
+X-List-Received-Date: Sun, 15 Nov 2020 11:11:10 -0000
 
 
---JaMHE56qv7YLbGYC
+--y3pfgS4HgLcWRmGl
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Nov 13, 2020 at 02:25:08PM -0800, James Bottomley wrote:
-> For AMD SEV environments, the grub boot password has to be retrieved
-> from a given memory location rather than prompted for.  This means
-> that the standard password getter needs to be replaced with one that
-> gets the passphrase from the SEV area and uses that instead.  Adding
-> the password getter as a passed in argument to recover_key() makes
-> this possible.
+On Fri, Nov 13, 2020 at 07:50:38PM -0600, Glenn Washburn wrote:
+> On Fri, 13 Nov 2020 14:25:07 -0800
+> James Bottomley <jejb@linux.ibm.com> wrote:
 >=20
-> Signed-off-by: James Bottomley <jejb@linux.ibm.com>
+> > v2: update geli.c to use conditional prompt and add callback for
+> >     variable message printing and secret destruction
+> >=20
+> > To achieve encrypted disk images in the AMD SEV encrypted virtual
+> > machine, we need to add the ability for grub to retrieve the disk
+> > passphrase from the SEV launch secret.  To do this, we've modified
+> > OVMF to set aside an area for the injected secret and pass up a
+> > configuration table for it:
+> >=20
+> > https://edk2.groups.io/g/devel/topic/78198617#67339
+> >=20
+> > The patches in this series modify grub to look for the disk passphrase
+> > in the secret configuration table and use it to decrypt any disks in
+> > the system if they are found.  This is so an encrypted image with a
+> > properly injected password will boot without any user intervention.
+> >=20
+> > The three patches firstly modify the cryptodisk consumers to allow
+> > arbitrary password getters instead of the current console based one.
+>=20
+> I like this idea in general.
+>=20
+> > The next patch adds a '-s' option to cryptodisk to allow it to use a
+> > saved password and the final one adds a sevsecret command to check for
+> > the secrets configuration table and provision the disk passphrase from
+> > it if an entry is found.
+>=20
+> I'm not in favor of this approach.  This feels like a special case of
+> providing a key file to cryptomount.  We have working (and I believe
+> merge worthy) patches for adding key file support. Unfortunately, due
+> to the current position in the grub development cycle, they have not
+> been merged.  As a side note, it might be interesting to re-work the
+> key file patch series to use the arbitrary password getter mechanism
+> you've created.
 
-I actually like this approach of having a callback to retrieve
-passwords. Note though that this conflicts with the in-flight support
-for detached headers and key files [1]. It's been a while since the last
-revision has been posted, but this can mostly be attributed to the fact
-that GRUB has been in a code freeze for some months in order to get
-v2.06 out of the door.
+Ah, should've read all messages first. I'm now repeating kind of the
+same thing as a reply to patch 1/3.
 
-In hindsight I'd have preferred your approach to the one in the
-mentioned patch series. I'm not quite sure about a proper way forward
-though -- depending on which series lands first, the other one'll have
-to adjust code to make both play nicely with each other. Anyway, I'm
-adding Denis to Cc.
+> What I would prefer, because it feels more generic, is to have the
+> sevsecret module create a procfs entry (perhaps (proc)/sevsecret),
+> which outputs the secret data when read (or NULL string if some error
+> in finding the secret).  Then to cryptomount all devices that accept
+> the sev secret do:
+>=20
+>   cryptomount -a -k (proc)/sevsecret
+
+Interesting approach. I think I tend to agree, but I'm not too sure
+about potential security implications. Anyway, I still like the password
+callback function per-se as it nicely deduplicates existing code
+already. So regardless of where we end up here, I think that would be
+nice to have anyway.
 
 Patrick
 
-[1]: https://lists.gnu.org/archive/html/grub-devel/2020-08/msg00028.html
-
-> ---
+> In this case you could re-use most of the code in
+> grub_efi_sevsecret_find and creating the procfs entry would be trivial
+> (see bottom of cryptodisk.c for an example on how to do this).
 >=20
-> v2: add conditional prompting to geli.c
-> ---
->  grub-core/disk/cryptodisk.c |  2 +-
->  grub-core/disk/geli.c       | 12 +++++++-----
->  grub-core/disk/luks.c       | 12 +++++++-----
->  grub-core/disk/luks2.c      | 12 +++++++-----
->  include/grub/cryptodisk.h   |  6 +++++-
->  5 files changed, 27 insertions(+), 17 deletions(-)
+> One potential issue could be getting error messages from
+> grub_efi_sevsecret_find back to the user and a solution could be to
+> replace the grub_error with grub_dprintf("sev", ...) statements and set
+> debug=3Dsev unconditionally.  In most cases no output would be
+> generated, but some debug log messages should be generated on error.
 >=20
-> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-> index a3d672f68..682f5a55d 100644
-> --- a/grub-core/disk/cryptodisk.c
-> +++ b/grub-core/disk/cryptodisk.c
-> @@ -997,7 +997,7 @@ grub_cryptodisk_scan_device_real (const char *name, g=
-rub_disk_t source)
->      if (!dev)
->        continue;
->     =20
-> -    err =3D cr->recover_key (source, dev);
-> +    err =3D cr->recover_key (source, dev, grub_password_get);
->      if (err)
->      {
->        cryptodisk_close (dev);
-> diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
-> index e9d23299a..3fece3f4a 100644
-> --- a/grub-core/disk/geli.c
-> +++ b/grub-core/disk/geli.c
-> @@ -398,7 +398,8 @@ configure_ciphers (grub_disk_t disk, const char *chec=
-k_uuid,
->  }
-> =20
->  static grub_err_t
-> -recover_key (grub_disk_t source, grub_cryptodisk_t dev)
-> +recover_key (grub_disk_t source, grub_cryptodisk_t dev,
-> +	     grub_passwd_cb *password_get)
->  {
->    grub_size_t keysize;
->    grub_uint8_t digest[GRUB_CRYPTO_MAX_MDLEN];
-> @@ -438,11 +439,12 @@ recover_key (grub_disk_t source, grub_cryptodisk_t =
-dev)
->    tmp =3D NULL;
->    if (source->partition)
->      tmp =3D grub_partition_get_name (source->partition);
-> -  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
-> -		source->partition ? "," : "", tmp ? : "",
-> -		dev->uuid);
-> +  if (password_get =3D=3D grub_password_get)
-> +    grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
-> +		  source->partition ? "," : "", tmp ? : "",
-> +		  dev->uuid);
-
-Ideally we'd be moving this print into `grub_password_get`, but it's not
-that easy. First, it gets called by others, so an unconditional print
-would change output for those. Second, the interface would get a bit
-weird if we just pass the message to any `grub_passwd_cb`.
-
-One thing that does sound generic enough though would be to pass
-something like a "subject" to the callback, where subject is the thing
-which we want to retrieve the secret for. If it's set, the callback will
-print above message, otherwise it'll stay silent. This'd also allow
-other callbacks to print nice messages if they require user input.
-Furthermore, it would nicely deduplicate those messages across all
-cryptodisk backends.
-
->    grub_free (tmp);
-> -  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-> +  if (!password_get (passphrase, MAX_PASSPHRASE))
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied");
-> =20
->    /* Calculate the PBKDF2 of the user supplied passphrase.  */
-> diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
-> index 59702067a..165f4a6bd 100644
-> --- a/grub-core/disk/luks.c
-> +++ b/grub-core/disk/luks.c
-> @@ -152,7 +152,8 @@ configure_ciphers (grub_disk_t disk, const char *chec=
-k_uuid,
-> =20
->  static grub_err_t
->  luks_recover_key (grub_disk_t source,
-> -		  grub_cryptodisk_t dev)
-> +		  grub_cryptodisk_t dev,
-> +		  grub_passwd_cb *password_get)
->  {
->    struct grub_luks_phdr header;
->    grub_size_t keysize;
-> @@ -187,11 +188,12 @@ luks_recover_key (grub_disk_t source,
->    tmp =3D NULL;
->    if (source->partition)
->      tmp =3D grub_partition_get_name (source->partition);
-> -  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
-> -	       source->partition ? "," : "", tmp ? : "",
-> -	       dev->uuid);
-> +  if (password_get =3D=3D grub_password_get)
-> +	  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), source->name,
-> +			source->partition ? "," : "", tmp ? : "",
-> +			dev->uuid);
->    grub_free (tmp);
-> -  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-> +  if (!password_get (passphrase, MAX_PASSPHRASE))
->      {
->        grub_free (split_key);
->        return grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplied=
-");
-> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> index 31d7166fc..984182aa9 100644
-> --- a/grub-core/disk/luks2.c
-> +++ b/grub-core/disk/luks2.c
-> @@ -531,7 +531,8 @@ luks2_decrypt_key (grub_uint8_t *out_key,
-> =20
->  static grub_err_t
->  luks2_recover_key (grub_disk_t disk,
-> -		   grub_cryptodisk_t crypt)
-> +		   grub_cryptodisk_t crypt,
-> +		   grub_passwd_cb *password_get)
->  {
->    grub_uint8_t candidate_key[GRUB_CRYPTODISK_MAX_KEYLEN];
->    char passphrase[MAX_PASSPHRASE], cipher[32];
-> @@ -573,10 +574,11 @@ luks2_recover_key (grub_disk_t disk,
->    /* Get the passphrase from the user. */
->    if (disk->partition)
->      part =3D grub_partition_get_name (disk->partition);
-> -  grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), disk->name,
-> -		disk->partition ? "," : "", part ? : "",
-> -		crypt->uuid);
-> -  if (!grub_password_get (passphrase, MAX_PASSPHRASE))
-> +  if (password_get =3D=3D grub_password_get)
-> +    grub_printf_ (N_("Enter passphrase for %s%s%s (%s): "), disk->name,
-> +		  disk->partition ? "," : "", part ? : "",
-> +		  crypt->uuid);
-> +  if (!password_get (passphrase, MAX_PASSPHRASE))
->      {
->        ret =3D grub_error (GRUB_ERR_BAD_ARGUMENT, "Passphrase not supplie=
-d");
->        goto err;
-> diff --git a/include/grub/cryptodisk.h b/include/grub/cryptodisk.h
-> index e1b21e785..45dae5483 100644
-> --- a/include/grub/cryptodisk.h
-> +++ b/include/grub/cryptodisk.h
-> @@ -101,6 +101,9 @@ struct grub_cryptodisk
->  };
->  typedef struct grub_cryptodisk *grub_cryptodisk_t;
-> =20
-> +/* must match prototype for grub_password_get */
-> +typedef int (grub_passwd_cb)(char buf[], unsigned buf_size);
-> +
-
-Considering we have the keyfiles patch series in flight, we might want
-to try make this function work for both. While `grub_password_get`
-wouldn't require any additional input, the keyfile callback would need
-to know where the file is located. So we might want to add an optional
-payload here which is specific to the function.
-
-Also, I'd maybe rename this to something like `grub_credentials_cb` or
-`grub_secret_cb` to make it generic.
-
-Patrick
-
->  struct grub_cryptodisk_dev
->  {
->    struct grub_cryptodisk_dev *next;
-> @@ -108,7 +111,8 @@ struct grub_cryptodisk_dev
-> =20
->    grub_cryptodisk_t (*scan) (grub_disk_t disk, const char *check_uuid,
->  			     int boot_only);
-> -  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev);
-> +  grub_err_t (*recover_key) (grub_disk_t disk, grub_cryptodisk_t dev,
-> +			     grub_passwd_cb *get_password);
->  };
->  typedef struct grub_cryptodisk_dev *grub_cryptodisk_dev_t;
-> =20
-> --=20
-> 2.26.2
+> Also, if this series does end up adding an option to cryptomount, a
+> documentation patch should be added.  I think we should start
+> documenting procfs paths as well.
 >=20
+> Also, out of curiosity, is it possible that there are multiple
+> GRUB_EFI_DISKPASSWD_GUID entries defined?  You only get the first one,
+> but I'm wondering if the spec allows for more.
+>=20
+> > With all this in place, the sequence to boot
+> > an encrypted volume without user intervention is:
+> >=20
+> > sevsecret
+> > cryptomount -s
+> > source (crypto0)/boot/grub.cfg
+> >=20
+> > Assuming there's a standard Linux root partition.
+> >=20
+> > James
+>=20
+> Glenn
 >=20
 > _______________________________________________
 > Grub-devel mailing list
 > Grub-devel@gnu.org
 > https://lists.gnu.org/mailman/listinfo/grub-devel
 
---JaMHE56qv7YLbGYC
+--y3pfgS4HgLcWRmGl
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl+xC9QACgkQVbJhu7ck
-PpTQzg/+OnVYQdfCeFIJMZ94zyxAx0XeuTDmavrv249mfdVmRiKrXjAIGnQsOpOv
-FeEG8p/gKIXx/EqBTQwGXx0uGjmw187hSHM42iZtUrNZoBGlHZeTzbYr0oqNSnxp
-Kc3U9WycLdcUlzh6iiyJH/t44B2wo76PCieixwyTx3vtGd0MTlX/wpUPaCE3OxpQ
-R9pmvZyknnkYVDEVRvwsVJNgHdf+rMMMVHRtY14fNNnABZLA6GNtGUo0cfmsjUv7
-Krt21/8MO8t8UC0YmxjWEpYOhJzpjj11/j7ML+5Wlrizv6mmRbbiHIO5AnG8zKhK
-fkzjKpbeG4f+YUYKWJJ4hJ/Q9diGIvVDA8tINI2eTu8oviEDaXhIQfX9jkXuZt8c
-9LSoT/YWHMVvz9RWdcPEda3mH4UeQjM3k3aXhBgcYf8+Au1hqtXl+vhRQUcmVcdW
-csW6t3RH0s6pavUQ6IDmaVa6kLourrfWzPGni4V53Mx5MC9XEAMUczXILOv+0KB5
-PpbN11S/xLMoEyExy4r1wJFekGOMYucp9rA+qes4PgaKRwRZlyjjd/VlJMkFmaBb
-gdtBehR8u7Ao5slXej1y2gM764Cn9je8F+rBxFjEMmnY2xKcLzDkcoyIyr1pU9UI
-hsUqV483aOqaGJcu6k9be//txHW2WEs53C4s5aVrJJnqD367f3U=
-=QmTP
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl+xDMUACgkQVbJhu7ck
+PpT3sw/+Naokjw0zF0JpAkeTOktrmTekYGMnuau/03Q5TXXSaY0lH5NJWEJR1sgP
+jsKSQb93LbBEssdPQkgz6SM1mEQuwu1McSAvc8NMko+AHgpcfCrYavm7zu3rz6DQ
+GgLCercbPtOsqCPm7kGFnHY5Q1JY3LOP8MpN2xmSDXCd4WPCoRFvgcu79yu+stu3
+yXKBC1tMv9w6PeuBpbf60woFzeJT/hg4lxSFPz//31tQEFc2CjbQfQaAvvGmhnEg
+9ukx0QPGj2GOHLuhR1xWtY/XGMKR8+8eOKRwNBo1PgtyR6EY7UePUvbfwciABbog
+8rDRPoIMfh5VWxjbPOk1E2K5gNOmtssBIDNNtvIQ4f4e4EU4bCYtR83mHTScYNCR
+RbFbq6L0hU20XBYIWy/a5kkXh+5Wj427h81O1jBNFq+tQwWModKRs1nnXLCtWTVb
+wasS5JesBGNrpd/g6X1W79Rd/g+0yAM+jFxA2jEDBq7+ly4oez+Es32D7j/UNN5s
+2mRb2VRaHEXIw7Piy7uuMrxvOKg85LO3/WrHsch5X4DUVJURz2znLwJPPNIY5fHu
+Gcc8V2uxSqi2gqvOxAbCW00NmVaOf1IyT/khRJ+hTvslktD6BvLyOIOZQgt5B5Nj
+OEEerVZyhbOEUZcIv28vnkAIfuDPpVSHjZ/9Eu3Rxa0CXXxyANI=
+=5+P5
 -----END PGP SIGNATURE-----
 
---JaMHE56qv7YLbGYC--
+--y3pfgS4HgLcWRmGl--
 
