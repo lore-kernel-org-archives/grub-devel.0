@@ -1,37 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kf1Oq-0007wT-8j
-	for mharc-grub-devel@gnu.org; Tue, 17 Nov 2020 08:52:00 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53856)
+	id 1kf1cj-0002Bi-0Y
+	for mharc-grub-devel@gnu.org; Tue, 17 Nov 2020 09:06:21 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:57746)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kf1Oo-0007so-NR
- for grub-devel@gnu.org; Tue, 17 Nov 2020 08:51:58 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:59953)
+ id 1kf1cg-00028M-BP
+ for grub-devel@gnu.org; Tue, 17 Nov 2020 09:06:18 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:59989)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kf1On-00030n-3h
- for grub-devel@gnu.org; Tue, 17 Nov 2020 08:51:58 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:49566 "EHLO
+ id 1kf1cd-00088x-LP
+ for grub-devel@gnu.org; Tue, 17 Nov 2020 09:06:17 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:49610 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1114390AbgKQNvy (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 17 Nov 2020 14:51:54 +0100
+ id S174822AbgKQOGK (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 17 Nov 2020 15:06:10 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 17 Nov 2020 14:51:51 +0100
+Date: Tue, 17 Nov 2020 15:06:08 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Glenn Washburn <development@efficientek.com>, grub-devel@gnu.org
-Subject: Re: [PATCH v4 09/15] luks2: Improve error messages in
- luks2_get_keyslot.
-Message-ID: <20201117135151.vrocjb35z2kedj4j@tomti.i.net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
+Subject: Re: [PATCH v4 12/15] luks2: grub_cryptodisk_t->total_length is the
+ max number of device native sectors
+Message-ID: <20201117140608.dezhfm7jiggt4wml@tomti.i.net-space.pl>
 References: <cover.1603148098.git.development@efficientek.com>
  <cover.1604723348.git.development@efficientek.com>
- <8ac7af9194177c3d5bd6d3c4c6d483bc9735ea24.1604723348.git.development@efficientek.com>
- <X7D6Q/q5trrMz2wx@ncase>
+ <1bc8c867c40610ac6e7c33622cc89396941da4b6.1604723348.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <X7D6Q/q5trrMz2wx@ncase>
+In-Reply-To: <1bc8c867c40610ac6e7c33622cc89396941da4b6.1604723348.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -54,18 +53,25 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Nov 2020 13:51:59 -0000
+X-List-Received-Date: Tue, 17 Nov 2020 14:06:18 -0000
 
-On Sun, Nov 15, 2020 at 10:52:03AM +0100, Patrick Steinhardt wrote:
-> On Fri, Nov 06, 2020 at 10:44:29PM -0600, Glenn Washburn wrote:
-> > Error messages now distinguish between indexes and keys.  The former
-> > include "index" in the error string, and the later are surrounded in quotes.
-> >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+On Fri, Nov 06, 2020 at 10:44:32PM -0600, Glenn Washburn wrote:
+> The total_length field is named confusingly because length usually refers to
+
+total_length? I think by mistake you left original commit message here.
+It is confusing right now.
+
+> bytes, whereas in this case its really the total number of sectors on the
+> device. Also counter-intuitively, grub_disk_get_size returns the total
+> number of device native sectors. We need to convert the sectors from the
+> size of the underlying device to the cryptodisk sector size. And
+> segment.size is in bytes which need to be converted to cryptodisk sectors.
 >
-> Reviewed-by: Patrick Steinhardt <ps@pks.im>
+> Also, removed an empty statement.
+>
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Otherwise patch LGTM.
 
 Daniel
 
