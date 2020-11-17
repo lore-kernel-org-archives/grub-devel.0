@@ -1,36 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kf1xn-0002cg-NU
-	for mharc-grub-devel@gnu.org; Tue, 17 Nov 2020 09:28:07 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35368)
+	id 1kf24L-0007OI-48
+	for mharc-grub-devel@gnu.org; Tue, 17 Nov 2020 09:34:53 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37044)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kf1xm-0002cW-7e
- for grub-devel@gnu.org; Tue, 17 Nov 2020 09:28:06 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:60044)
+ id 1kf24J-0007MF-8P
+ for grub-devel@gnu.org; Tue, 17 Nov 2020 09:34:51 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:60058)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kf1xk-0007OB-Oe
- for grub-devel@gnu.org; Tue, 17 Nov 2020 09:28:05 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:49668 "EHLO
+ id 1kf24H-00019E-E0
+ for grub-devel@gnu.org; Tue, 17 Nov 2020 09:34:50 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:49682 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S1115521AbgKQO2C (ORCPT <rfc822;grub-devel@gnu.org>);
- Tue, 17 Nov 2020 15:28:02 +0100
+ id S1115836AbgKQOep (ORCPT <rfc822;grub-devel@gnu.org>);
+ Tue, 17 Nov 2020 15:34:45 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Tue, 17 Nov 2020 15:28:00 +0100
+Date: Tue, 17 Nov 2020 15:34:43 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Glenn Washburn <development@efficientek.com>, grub-devel@gnu.org
-Subject: Re: [PATCH v4 15/15] luks2: Error check segment.sector_size.
-Message-ID: <20201117142800.3mbd3ttjjkcpjd67@tomti.i.net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
+Subject: Re: [PATCH v4 00/15] Cryptodisk fixes for v2.06 redux
+Message-ID: <20201117143443.zdvfxlm7rwtyltav@tomti.i.net-space.pl>
 References: <cover.1603148098.git.development@efficientek.com>
  <cover.1604723348.git.development@efficientek.com>
- <6ef5c99654c98c6f127b3af3e74d807c49b2e4d6.1604723348.git.development@efficientek.com>
- <X7EGEItnXoiILAeO@ncase>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <X7EGEItnXoiILAeO@ncase>
+In-Reply-To: <cover.1604723348.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -53,38 +51,27 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 17 Nov 2020 14:28:06 -0000
+X-List-Received-Date: Tue, 17 Nov 2020 14:34:51 -0000
 
-On Sun, Nov 15, 2020 at 11:42:24AM +0100, Patrick Steinhardt wrote:
-> On Fri, Nov 06, 2020 at 10:44:35PM -0600, Glenn Washburn wrote:
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
->
-> Reviewed-by: Patrick Steinhardt <ps@pks.im>
->
-> > ---
-> >  grub-core/disk/luks2.c | 11 +++++++++++
-> >  1 file changed, 11 insertions(+)
-> >
-> > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > index 751b48d6a..b628043e0 100644
-> > --- a/grub-core/disk/luks2.c
-> > +++ b/grub-core/disk/luks2.c
-> > @@ -622,6 +622,17 @@ luks2_recover_key (grub_disk_t source,
-> >
-> >        grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot.slot_key);
-> >
-> > +      /* Sector size should be one of 512, 1024, 2048, or 4096. */
-> > +      if (!(segment.sector_size == 512 || segment.sector_size == 1024 ||
-> > +            segment.sector_size == 2048 || segment.sector_size == 4096))
-> > +	{
-> > +	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" sector"
-> > +				 " size %"PRIuGRUB_UINT64_T" is not one of"
-> > +				 " 512, 1024, 2048, or 4096.",
-> > +				 segment.slot_key, segment.sector_size);
+Hey,
 
-s/\.$/\n/
+On Fri, Nov 06, 2020 at 10:44:20PM -0600, Glenn Washburn wrote:
+> Here we go again. I have not added RB sigs to any patches since I've had to
+> modify them in moving them earlier in the patch set.  This would be the first
+> three rename patches. The first two patches of v3 have been reworked into 5
+> patches (05-09) which combine to be equivalent. Most of the changes since v3 are
+> added error handling around luks2 cryptodisk setup. Also, I addressed an IV
+> alignment issue in grub_cryptodisk_endecrypt for the
+> GRUB_CRYPTODISK_MODE_IV_PLAIN* case, found by Daniel. I'm not sure it works
+> (I can't reproduce the build error) or that its the desired way of doing it.
 
-Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+I will take all the patches which got Patrick's and my RB (probably by
+the end of this week). Additionally, I will do test build of this whole
+patch series and get back to you when I have results in hand. The other
+patches still require some rework but it is going in good direction
+right now.
+
+Thanks,
 
 Daniel
 
