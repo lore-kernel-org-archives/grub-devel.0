@@ -1,46 +1,46 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kfHRh-00019S-K8
-	for mharc-grub-devel@gnu.org; Wed, 18 Nov 2020 02:00:01 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:60280)
+	id 1kfOqP-0001BC-Vh
+	for mharc-grub-devel@gnu.org; Wed, 18 Nov 2020 09:54:01 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55504)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1kfHRc-00018P-HQ
- for grub-devel@gnu.org; Wed, 18 Nov 2020 01:59:57 -0500
-Received: from out30-45.freemail.mail.aliyun.com ([115.124.30.45]:32963)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <tianjia.zhang@linux.alibaba.com>)
- id 1kfHRY-0000kd-4U
- for grub-devel@gnu.org; Wed, 18 Nov 2020 01:59:54 -0500
-X-Alimail-AntiSpam: AC=PASS; BC=-1|-1; BR=01201311R141e4; CH=green; DM=||false|;
- DS=||; FP=0|-1|-1|-1|0|-1|-1|-1; HT=e01e04426;
- MF=tianjia.zhang@linux.alibaba.com; NM=1; PH=DS; RN=3; SR=0;
- TI=SMTPD_---0UFmVRlp_1605682722; 
-Received: from localhost(mailfrom:tianjia.zhang@linux.alibaba.com
- fp:SMTPD_---0UFmVRlp_1605682722) by smtp.aliyun-inc.com(127.0.0.1);
- Wed, 18 Nov 2020 14:58:43 +0800
-From: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
-To: Daniel Kiper <daniel.kiper@oracle.com>,
-	grub-devel@gnu.org
-Cc: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
-Subject: [PATCH] grub-mkpasswd-pbkdf2: Simplify the main function
- implementation
-Date: Wed, 18 Nov 2020 14:58:42 +0800
-Message-Id: <20201118065842.32049-1-tianjia.zhang@linux.alibaba.com>
-X-Mailer: git-send-email 2.24.3 (Apple Git-128)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1kfOqO-0001Ap-9Y
+ for grub-devel@gnu.org; Wed, 18 Nov 2020 09:54:00 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:33929)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1kfOqM-0005dx-7j
+ for grub-devel@gnu.org; Wed, 18 Nov 2020 09:53:59 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:53620 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S174516AbgKROxo (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 18 Nov 2020 15:53:44 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 18 Nov 2020 15:53:41 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Faidon Liambotis <paravoid@debian.org>
+Cc: grub-devel@gnu.org
+Subject: Re: Network stack status & bugs?
+Message-ID: <20201118145341.oo4j4lb4a7wfonjb@tomti.i.net-space.pl>
+References: <20200615095128.GA2796@tty.gr>
+ <20201027211706.ojmfsa4rfhjl2x24@tomti.i.net-space.pl>
+ <20201029013420.GA1689@tty.gr> <20201116210437.GA19779@tty.gr>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=115.124.30.45;
- envelope-from=tianjia.zhang@linux.alibaba.com;
- helo=out30-45.freemail.mail.aliyun.com
-X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/18 01:58:45
-X-ACL-Warn: Detected OS   = Linux 3.x [generic] [fuzzy]
-X-Spam_score_int: -98
-X-Spam_score: -9.9
-X-Spam_bar: ---------
-X-Spam_report: (-9.9 / 5.0 requ) BAYES_00=-1.9, ENV_AND_HDR_SPF_MATCH=-0.5,
- RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001, SPF_PASS=-0.001,
- UNPARSEABLE_RELAY=0.001,
- USER_IN_DEF_SPF_WL=-7.5 autolearn=ham autolearn_force=no
+In-Reply-To: <20201116210437.GA19779@tty.gr>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-detected-operating-system: by eggs.gnu.org: First seen = 2020/11/18 09:53:51
+X-ACL-Warn: Detected OS   = Linux 2.2.x-3.x [generic] [fuzzy]
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -53,62 +53,52 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Nov 2020 06:59:57 -0000
+X-List-Received-Date: Wed, 18 Nov 2020 14:54:00 -0000
 
-Allocate memory if needed, while saving the corresponding release
-operation, reducing the amount of code and code complexity.
+Hey Faidon,
 
-Signed-off-by: Tianjia Zhang <tianjia.zhang@linux.alibaba.com>
----
- util/grub-mkpasswd-pbkdf2.c | 20 +++++---------------
- 1 file changed, 5 insertions(+), 15 deletions(-)
+On Mon, Nov 16, 2020 at 11:04:37PM +0200, Faidon Liambotis wrote:
+> Hey Daniel & team,
+>
+> On Thu, Oct 29, 2020 at 03:34:20AM +0200, Faidon Liambotis wrote:
+> > On Tue, Oct 27, 2020 at 10:17:06PM +0100, Daniel Kiper wrote:
+> > > On Mon, Jun 15, 2020 at 12:51:29PM +0300, Faidon Liambotis wrote:
+> > > > Around a year ago, in my attempts to use GRUB for PXE, I ran into quite
+> > > > a few bugs with GRUB's TCP, DNS and HTTP stack that prevented me from
+> > > > using GRUB for that purpose.
+> > > >
+> > > > I tried my best to troubleshoot them and provide ways to reproduce them.
+> > > > I posted my findings in Savannah:
+> > > >   - https://savannah.gnu.org/bugs/?56391 TCP FSM bug(s)
+> > > >   - https://savannah.gnu.org/bugs/?56390 Non-dual-stack aware DNS
+> > > >   - https://savannah.gnu.org/bugs/?49531 HTTP Connection: close
+> > > >
+> > > > I haven't seen any activity in these for over a year, but that does not
+> > > > seem to be unusual for bugs reported to Savannah in general(?).
+> > > >
+> > > > However, from what I can tell, this mailing list seems to be getting a
+> > > > lot of activity and lots of progress being made (including recent e.g.
+> > > > the recent UEFI IPv6 improvements, yay!). So, I'm giving this a go
+> > > > instead in the hopes to surface those to the attention of more
+> > > > knowledgeable folks :)
+> > >
+> > > May I ask you to retest the latest upstream version from git master? I think
+> > > we should fix at least some of theses issues for upcoming 2.06 release.
+> >
+> > I can confirm that all three of those bugs are still present in current
+> > tip (2df291226). Happy to help test any patches!
+>
+> Bumping this wondering if there are any news or plans at this point :) I
+> watched Michał Żygowski's presentation last week at the GRUB mini-summit
+> with interest, and noticed your comments there as well -- possibly
+> referring to some of these bugs above?
 
-diff --git a/util/grub-mkpasswd-pbkdf2.c b/util/grub-mkpasswd-pbkdf2.c
-index 5805f3c10..cd7943df6 100644
---- a/util/grub-mkpasswd-pbkdf2.c
-+++ b/util/grub-mkpasswd-pbkdf2.c
-@@ -132,35 +132,25 @@ main (int argc, char *argv[])
-       fprintf (stderr, "%s", _("Error in parsing command line arguments\n"));
-       exit(1);
-     }
--
--  buf = xmalloc (arguments.buflen);
--  salt = xmalloc (arguments.saltlen);
-   
-   printf ("%s", _("Enter password: "));
-   if (!grub_password_get (pass1, GRUB_AUTH_MAX_PASSLEN))
--    {
--      free (buf);
--      free (salt);
--      grub_util_error ("%s", _("failure to read password"));
--    }
-+    grub_util_error ("%s", _("failure to read password"));
-   printf ("%s", _("Reenter password: "));
-   if (!grub_password_get (pass2, GRUB_AUTH_MAX_PASSLEN))
--    {
--      free (buf);
--      free (salt);
--      grub_util_error ("%s", _("failure to read password"));
--    }
-+    grub_util_error ("%s", _("failure to read password"));
- 
-   if (strcmp (pass1, pass2) != 0)
-     {
-       memset (pass1, 0, sizeof (pass1));
-       memset (pass2, 0, sizeof (pass2));
--      free (buf);
--      free (salt);
-       grub_util_error ("%s", _("passwords don't match"));
-     }
-   memset (pass2, 0, sizeof (pass2));
- 
-+  buf = xmalloc (arguments.buflen);
-+  salt = xmalloc (arguments.saltlen);
-+
-   if (grub_get_random (salt, arguments.saltlen))
-     {
-       memset (pass1, 0, sizeof (pass1));
--- 
-2.24.3 (Apple Git-128)
+Yeah, I was going to reply to your email a few days ago but simply
+forgot about it. Sorry about that. Anyway, we glanced through the bugs
+and all of them require too much changes to be done before 2.06 release
+(we are at freeze right now). However, I hope that we will be able to
+fix at least some of them after the release. If you know somebody who
+may help with this work that would be perfect.
 
+Daniel
 
