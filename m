@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kfRrI-0005q0-2F
-	for mharc-grub-devel@gnu.org; Wed, 18 Nov 2020 13:07:08 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52522)
+	id 1kfRuw-000087-Ev
+	for mharc-grub-devel@gnu.org; Wed, 18 Nov 2020 13:10:54 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53382)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kfRrF-0005oQ-BJ
- for grub-devel@gnu.org; Wed, 18 Nov 2020 13:07:05 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:34256)
+ id 1kfRuk-0008VD-K5
+ for grub-devel@gnu.org; Wed, 18 Nov 2020 13:10:47 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:34265)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kfRrC-0000Od-Di
- for grub-devel@gnu.org; Wed, 18 Nov 2020 13:07:05 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:54094 "EHLO
+ id 1kfRuf-000144-Tu
+ for grub-devel@gnu.org; Wed, 18 Nov 2020 13:10:42 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:54098 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S174516AbgKRSGz (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 18 Nov 2020 19:06:55 +0100
+ id S1115671AbgKRSKW (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 18 Nov 2020 19:10:22 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 18 Nov 2020 19:06:50 +0100
+Date: Wed, 18 Nov 2020 19:10:19 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: grub-devel@gnu.org
-Subject: Re: [PATCH 1/2] loader/i386/linux: Include missing <grub/types.h>
- header
-Message-ID: <20201118180650.suxb7kszpsgeplgx@tomti.i.net-space.pl>
-References: <20201105145857.1136767-1-javierm@redhat.com>
+To: Daniel Axtens <dja@axtens.net>
+Cc: grub-devel@gnu.org, rashmica.g@gmail.com, alastair@d-silva.org
+Subject: Re: [PATCH v2 01/18] docs/grub: grub-install is no longer a shell
+ script
+Message-ID: <20201118181019.ak5vrpf5sy24vmp4@tomti.i.net-space.pl>
+References: <20201028015735.1131291-1-dja@axtens.net>
+ <20201028015735.1131291-2-dja@axtens.net>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20201105145857.1136767-1-javierm@redhat.com>
+In-Reply-To: <20201028015735.1131291-2-dja@axtens.net>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,21 +52,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 18 Nov 2020 18:07:05 -0000
+X-List-Received-Date: Wed, 18 Nov 2020 18:10:53 -0000
 
-On Thu, Nov 05, 2020 at 03:58:56PM +0100, Javier Martinez Canillas wrote:
-> This header uses types defined in <grub/types.h> but does not include it,
-> which leads to lead compile errors like the following:
+On Wed, Oct 28, 2020 at 12:57:18PM +1100, Daniel Axtens wrote:
+> Since commit cd46aa6cefab in 2013, grub-install hasn't been a shell
+> script. The para doesn't really add that much, especially since it's
+> the user manual, so just drop it.
 >
-> In file included from ../include/grub/cpu/linux.h:19,
->                  from kern/efi/sb.c:21:
-> ../include/grub/i386/linux.h:80:3: error: unknown type name ‘grub_uint64_t’
->    80 |   grub_uint64_t addr;
->
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
-> Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> Signed-off-by: Daniel Axtens <dja@axtens.net>
 
-Confirming this one and giving same for the second patch in this patch set.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
