@@ -1,68 +1,68 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kg1y1-0007u2-OE
-	for mharc-grub-devel@gnu.org; Fri, 20 Nov 2020 03:40:29 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50808)
+	id 1kg1yv-0000Me-W4
+	for mharc-grub-devel@gnu.org; Fri, 20 Nov 2020 03:41:26 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:51380)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kg1y0-0007sf-Gv
- for grub-devel@gnu.org; Fri, 20 Nov 2020 03:40:28 -0500
-Received: from mail-lf1-x142.google.com ([2a00:1450:4864:20::142]:38411)
+ id 1kg1yu-0000MU-Dd
+ for grub-devel@gnu.org; Fri, 20 Nov 2020 03:41:24 -0500
+Received: from mail-lf1-x141.google.com ([2a00:1450:4864:20::141]:40140)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kg1xy-0004vM-Ht
- for grub-devel@gnu.org; Fri, 20 Nov 2020 03:40:28 -0500
-Received: by mail-lf1-x142.google.com with SMTP id 74so12309940lfo.5
- for <grub-devel@gnu.org>; Fri, 20 Nov 2020 00:40:26 -0800 (PST)
+ id 1kg1yr-0005JA-Od
+ for grub-devel@gnu.org; Fri, 20 Nov 2020 03:41:23 -0500
+Received: by mail-lf1-x141.google.com with SMTP id u19so12315968lfr.7
+ for <grub-devel@gnu.org>; Fri, 20 Nov 2020 00:41:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=J5LLwSuI2VBSu1xmSqNGavItXLOxddwLtTRo4SDQCis=;
- b=OE3L9dRPgWEybxuL4cXAyF3nemnQYx1/0WhQ/6UjZ6qnst34nH5vdVIH6xPojGNars
- ClpAS7v0rG1+QyiQdmsKERmL0PhJx2O8ZYeoz72PkttISUp39i+nYltADKQIN2TwDSjR
- JFE1gox1juxIXimCnUIwcMeH8bSdewhuCwDVkfH9unJsS0M6XEFTnrV0TGqxSu09BjoJ
- yfoU4LoAIuqnErmUWicgWTFOb0ZD/dIQahWRVanbu7uWn6KKd0uquAFrsfbLkN/IQD2P
- TVS0EY6qvhtNV4lYjgvPkbjXufpOVZCmLM3vr95+GKLTE5CV9giUMYpSoNiW4vMQS58K
- InEg==
+ bh=pzRVh0bwkyiORq9fHnWP3lHo2XmTEF2dgsNBuuaGAkU=;
+ b=vVEVbL4WzNaQgr1Y01hKyHYLZZJP4c4BVY2YCfZImEu5SiJsSfqO5seRLnYrtCBXZC
+ XhR7+/HIuxjOhNYZSDXKtpNJkllM5+QWlylANj63ffkB5NkACpJcikQcy+zRA7PxYsko
+ 6fFQaRAbAmGdqvT6bdeN9d8Gr+DBdZF7d2MI8DhYgKvzvEbFgOMqozvWnIGXkM69QS5i
+ im3/+Xi+rnqmFZDwSombeQgFamy0bFrt1LiU6ze1iCByR4dQIbUrzVsUs6EfhxyjFvIp
+ U4g4zdFt76LIvmW3us4EBBLUObiVNB2DASHbTKVwAZLH094O8F+L9i8S5JaqRrYlgWMK
+ +1fg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=J5LLwSuI2VBSu1xmSqNGavItXLOxddwLtTRo4SDQCis=;
- b=ffvLtdvgPQqWjGuYvkK8Eg8uiymgLKuujo7GEYywwLCcT8fTV5LWcJEXfS1Lw2dOjM
- iYetMSthQp9IFzlENn9eO5PWo/D9OFu3fhas+UYZQIUA1Bm7ukyxdu5w7oyzsSyApFZP
- UXPcwFvJVjpV/C5xJ+PpimrpJiuMk49EeAIpVxLB6nmWh2fAMl7qSBWMnynpaEaCckwv
- F6k+0aPI1kGgxgHUVhuH97H7X14ZM5wF6F2VDQVy5oeGqjzhzW37Sg+Cp2ewZpaWCqKx
- TzgNvFDUecSnWNEqMbT0oUGXBHePvC3+a42O2/pAM673yEEnpHiLasE2wtuwbLdpNkD4
- VZ9Q==
-X-Gm-Message-State: AOAM531fFIOLKaujcG+Ln3uISMP0nXjD9KhwNpXpxqRnHiariILfsg8X
- 6B1+B0ArMQp+ZwgD5AuKbcWVhw==
-X-Google-Smtp-Source: ABdhPJxuLMq+QRPd9E1clLsntgOXi16gwYiTwg3StLH6TrhljHFzAjHQbqHRRCnz0nzEKADMGZHFsA==
-X-Received: by 2002:ac2:490f:: with SMTP id n15mr7925286lfi.158.1605861624809; 
- Fri, 20 Nov 2020 00:40:24 -0800 (PST)
+ bh=pzRVh0bwkyiORq9fHnWP3lHo2XmTEF2dgsNBuuaGAkU=;
+ b=f5CMxERlvMqUkcymQ0SCSdvcuBiRk1zFaFpiC3BYhwmIxuOsKgxgBdfAQiy2FsdwOV
+ 6f1HTcq/SbzJ7rmWN5ItfQSe/kc+nQMhiMt54Zso8gQhYtH/xLiBWN7ZgavKz72dFskE
+ 8G+QT8MluuwPZIS+x4ZSD2CclLYb+F2SszlE/cD7JYm/mmIgtS5dOVmlu3uXf73SHg5/
+ YAArtd5JfovvIDcsK5VuyQhFBFvVTt1iMBGTPVuK8ReJiQSU9QTlsIDUr4qGAJok8rid
+ 3fUx/KQqiNY6xbXNtiyJMORVtK1gPtMW1bktUx8Uw6lJ3FZ2R3RBNlnKhma/iXKeWept
+ GePA==
+X-Gm-Message-State: AOAM530TIlTD+d3J8ClrQJ0SJbx6ZsiWvEiwZ3ezuqrfRlT6ziRb5wy7
+ CnS4TSINwCjO/G7TDqCw0tiSOg==
+X-Google-Smtp-Source: ABdhPJwERi+mna3s9vbIXw1cfXOsTxaT0oQw5dkI6oud1ADxDU67b71OwKxSy/NQM01Cfn8vfAbSfQ==
+X-Received: by 2002:a19:6a0c:: with SMTP id u12mr7334734lfu.492.1605861679790; 
+ Fri, 20 Nov 2020 00:41:19 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id c19sm266717lfr.182.2020.11.20.00.40.21
+ by smtp.gmail.com with ESMTPSA id s5sm267335lfd.58.2020.11.20.00.41.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 20 Nov 2020 00:40:24 -0800 (PST)
-Date: Fri, 20 Nov 2020 02:40:14 -0600
+ Fri, 20 Nov 2020 00:41:19 -0800 (PST)
+Date: Fri, 20 Nov 2020 02:41:11 -0600
 From: Glenn Washburn <development@efficientek.com>
 To: Patrick Steinhardt <ps@pks.im>
 Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH v4 10/15] luks2: Use more intuitive keyslot key instead
- of index when naming keyslot.
-Message-ID: <20201120024014.65c3254d@crass-HP-ZBook-15-G2>
-In-Reply-To: <X7D7CdbG+cIrdvi8@ncase>
+Subject: Re: [PATCH v4 11/15] cryptodisk: Replace some literals with
+ constants in grub_cryptodisk_endecrypt.
+Message-ID: <20201120024111.52f2bd69@crass-HP-ZBook-15-G2>
+In-Reply-To: <X7D8BaHmurOltAlI@ncase>
 References: <cover.1603148098.git.development@efficientek.com>
  <cover.1604723348.git.development@efficientek.com>
- <31b9f0b832994d1128fffc4614d332fc34c44d8a.1604723348.git.development@efficientek.com>
- <X7D7CdbG+cIrdvi8@ncase>
+ <87bafa5d9ef66472506a7a92b6e0a1cd1421c19e.1604723348.git.development@efficientek.com>
+ <X7D8BaHmurOltAlI@ncase>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::142;
- envelope-from=development@efficientek.com; helo=mail-lf1-x142.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::141;
+ envelope-from=development@efficientek.com; helo=mail-lf1-x141.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -81,158 +81,115 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 20 Nov 2020 08:40:28 -0000
+X-List-Received-Date: Fri, 20 Nov 2020 08:41:24 -0000
 
-On Sun, 15 Nov 2020 10:55:21 +0100
+On Sun, 15 Nov 2020 10:59:33 +0100
 Patrick Steinhardt <ps@pks.im> wrote:
 
-> On Fri, Nov 06, 2020 at 10:44:30PM -0600, Glenn Washburn wrote:
-> > Use the keyslot key value in the keyslot json array rather than the
-> > index of the keyslot in the json array. This is less confusing for
-> > the end user. For example, say you have a LUKS2 device with a key
-> > in slot 1 and slot 4. When using the password for slot 4 to unlock
-> > the device, the messages using the index of the keyslot will
-> > mention keyslot 1 (its a zero-based index). Furthermore, with this
-> > change the keyslot number will align with the number used to
-> > reference the keyslot when using the --key-slot argument to
-> > cryptsetup.
+> On Fri, Nov 06, 2020 at 10:44:31PM -0600, Glenn Washburn wrote:
+> > This should improve readability of code by providing clues as to
+> > what the value represents. The new macro GRUB_TYPE_BITS(type)
+> > returns the number of bits allocated for type. Also add
+> > GRUB_TYPE_U_MAX/MIN(type) macros to get the max/min values for an
+> > unsigned number with size of type.
 > > 
 > > Signed-off-by: Glenn Washburn <development@efficientek.com>
 > > ---
-> >  grub-core/disk/luks2.c | 27 ++++++++++++++++-----------
-> >  1 file changed, 16 insertions(+), 11 deletions(-)
+> >  grub-core/disk/cryptodisk.c | 13 +++++++------
+> >  include/grub/types.h        |  5 +++++
+> >  2 files changed, 12 insertions(+), 6 deletions(-)
 > > 
-> > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > index 9b171bf9d..ca830d73b 100644
-> > --- a/grub-core/disk/luks2.c
-> > +++ b/grub-core/disk/luks2.c
-> > @@ -65,6 +65,7 @@ typedef struct grub_luks2_header
-> > grub_luks2_header_t; 
-> >  struct grub_luks2_keyslot
-> >  {
-> > +  grub_uint64_t slot_key;
-> >    grub_int64_t key_size;
-> >    grub_int64_t priority;
-> >    struct
-> > @@ -103,6 +104,7 @@ typedef struct grub_luks2_keyslot
-> > grub_luks2_keyslot_t; 
-> >  struct grub_luks2_segment
-> >  {
-> > +  grub_uint64_t slot_key;
-> >    grub_uint64_t offset;
-> >    const char	*size;
-> >    const char	*encryption;
-> > @@ -112,6 +114,7 @@ typedef struct grub_luks2_segment
-> > grub_luks2_segment_t; 
-> >  struct grub_luks2_digest
-> >  {
-> > +  grub_uint64_t slot_key;
-> >    /* Both keyslots and segments are interpreted as bitfields here
-> > */ grub_uint64_t	keyslots;
-> >    grub_uint64_t	segments;
-> > @@ -259,12 +262,12 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
-> > grub_luks2_digest_t *d, grub_luks2_s {
-> >    grub_json_t keyslots, keyslot, digests, digest, segments,
-> > segment; grub_size_t i, size;
-> > -  grub_uint64_t keyslot_key, digest_key, segment_key;
-> > +  grub_uint64_t digest_key, segment_key;
+> > diff --git a/grub-core/disk/cryptodisk.c
+> > b/grub-core/disk/cryptodisk.c index 473c93976..31b73c535 100644
+> > --- a/grub-core/disk/cryptodisk.c
+> > +++ b/grub-core/disk/cryptodisk.c
+> > @@ -284,22 +284,23 @@ grub_cryptodisk_endecrypt (struct
+> > grub_cryptodisk *dev, iv[1] = grub_cpu_to_le32 (sector >> 32);
+> >  	  /* FALLTHROUGH */
+> >  	case GRUB_CRYPTODISK_MODE_IV_PLAIN:
+> > -	  iv[0] = grub_cpu_to_le32 (sector & 0xFFFFFFFF);
+> > +	  iv[0] = grub_cpu_to_le32 (sector & GRUB_TYPE_U_MAX
+> > (iv[0])); break;
+> >  	case GRUB_CRYPTODISK_MODE_IV_BYTECOUNT64:
+> > -	  iv[1] = grub_cpu_to_le32 (sector >> (32 -
+> > dev->log_sector_size));
+> > +	  iv[1] = grub_cpu_to_le32 (sector >> (GRUB_TYPE_BITS
+> > (iv[1])
+> > +					       -
+> > dev->log_sector_size)); iv[0] = grub_cpu_to_le32 ((sector <<
+> > dev->log_sector_size)
+> > -				    & 0xFFFFFFFF);
+> > +				    & GRUB_TYPE_U_MAX (iv[0]));
+> >  	  break;
+> >  	case GRUB_CRYPTODISK_MODE_IV_BENBI:
+> >  	  {
+> >  	    grub_uint64_t num = (sector << dev->benbi_log) + 1;
+> > -	    iv[sz - 2] = grub_cpu_to_be32 (num >> 32);
+> > -	    iv[sz - 1] = grub_cpu_to_be32 (num & 0xFFFFFFFF);
+> > +	    iv[sz - 2] = grub_cpu_to_be32 (num >> GRUB_TYPE_BITS
+> > (iv[0]));
+> > +	    iv[sz - 1] = grub_cpu_to_be32 (num & GRUB_TYPE_U_MAX
+> > (iv[0])); }
+> >  	  break;
+> >  	case GRUB_CRYPTODISK_MODE_IV_ESSIV:
+> > -	  iv[0] = grub_cpu_to_le32 (sector & 0xFFFFFFFF);
+> > +	  iv[0] = grub_cpu_to_le32 (sector & GRUB_TYPE_U_MAX
+> > (iv[0])); err = grub_crypto_ecb_encrypt (dev->essiv_cipher, iv, iv,
+> >  					 dev->cipher->cipher->blocksize);
+> >  	  if (err)
+> > diff --git a/include/grub/types.h b/include/grub/types.h
+> > index 495c86bb1..b57acc3b1 100644
+> > --- a/include/grub/types.h
+> > +++ b/include/grub/types.h
+> > @@ -72,6 +72,8 @@
+> >  # endif
+> >  #endif
 > >  
-> >    /* Get nth keyslot */
-> >    if (grub_json_getvalue (&keyslots, root, "keyslots") ||
-> >        grub_json_getchild (&keyslot, &keyslots, keyslot_idx) ||
-> > -      grub_json_getuint64 (&keyslot_key, &keyslot, NULL) ||
-> > +      grub_json_getuint64 (&k->slot_key, &keyslot, NULL) ||
-> >        grub_json_getchild (&keyslot, &keyslot, 0) ||
-> >        luks2_parse_keyslot (k, &keyslot))
-> >      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
-> > keyslot index %"PRIuGRUB_SIZE, keyslot_idx); @@ -281,11 +284,12 @@
-> > luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d,
-> > grub_luks2_s luks2_parse_digest (d, &digest)) return grub_error
-> > (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest index
-> > %"PRIuGRUB_SIZE, i); 
-> > -      if ((d->keyslots & (1 << keyslot_key)))
-> > +      d->slot_key = digest_key;
-> > +      if ((d->keyslots & (1 << k->slot_key)))
+> > +#define GRUB_TYPE_BITS(type) (sizeof(type) * GRUB_CHAR_BIT)
+> > +
+> >  #ifndef __CHAR_BIT__
+> >  #error __CHAR_BIT__ is not defined
+> >  #elif __CHAR_BIT__ != 8
+> > @@ -159,6 +161,9 @@ typedef grub_int32_t	grub_ssize_t;
+> >  #endif
+> >  # define GRUB_LONG_MIN (-GRUB_LONG_MAX - 1)
+> >  
+> > +#define GRUB_TYPE_U_MAX(type) ((2 * ((1ULL << (GRUB_TYPE_BITS
+> > (type) - 1)) - 1)) + 1)
 > 
-> For my own understanding: why don't you directly parse the digest key
-> into the structure as you do for the keyslot? That'd also allow us to
-> get rid of the `digest_key` and `segment_key` variables.
+> This macro is quite complicated. Considering this is specific to
+> unsigned types now, couldn't we just use the following?
+> 
+> #define GRUB_TYPE_U_MAX(type) (~((type)0))
 > 
 > Patrick
 
-Thanks for pointing that out.  I was only thinking about the keyslot
-key because that's what was needed in luks2_recover_key.  I'll fix that.
+The way its currently defined works for arbitrary bit lengths.  I
+suppose its safe to assume that it would only be needed for bit lengths
+of actual types.
+
+And your suggestion won't quite work because the bit-complement
+operator promotes its argument to an int (or an unsigned int if it
+won't fit in an int). So if type is unsigned short, then ~((unsigned
+short)0) -> ~((int)0x0) -> 0xffffffff.
+
+However, I think you've hit on a reasonable idea.  This looks like
+it'll do what you were intending:
+
+#define GRUB_TYPE_U_MAX(type) ((typeof (1ULL))((typeof (type))(~0)))
+
+I'll update with this.
+
+Glenn
 
 > 
-> >  	break;
-> >      }
-> >    if (i == size)
-> > -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
-> > keyslot \"%"PRIuGRUB_UINT64_T"\"", keyslot_key);
-> > +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
-> > keyslot \"%"PRIuGRUB_UINT64_T"\"", k->slot_key); 
-> >    /* Get segment that matches the digest. */
-> >    if (grub_json_getvalue (&segments, root, "segments") ||
-> > @@ -299,6 +303,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
-> > grub_luks2_digest_t *d, grub_luks2_s luks2_parse_segment (s,
-> > &segment)) return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not
-> > parse segment index %"PRIuGRUB_SIZE, i); 
-> > +      s->slot_key = segment_key;
-> >        if ((d->segments & (1 << segment_key)))
-> >  	break;
-> >      }
-> > @@ -599,11 +604,11 @@ luks2_recover_key (grub_disk_t source,
+> > +#define GRUB_TYPE_U_MIN(type) 0ULL
+> > +
+> >  typedef grub_uint64_t grub_properly_aligned_t;
 > >  
-> >        if (keyslot.priority == 0)
-> >  	{
-> > -	  grub_dprintf ("luks2", "Ignoring keyslot
-> > %"PRIuGRUB_SIZE" due to priority\n", i);
-> > +	  grub_dprintf ("luks2", "Ignoring keyslot
-> > %"PRIuGRUB_UINT64_T" due to priority\n", keyslot.slot_key);
-> > continue; }
-> >  
-> > -      grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_SIZE"\n",
-> > i);
-> > +      grub_dprintf ("luks2", "Trying keyslot
-> > %"PRIuGRUB_UINT64_T"\n", keyslot.slot_key); 
-> >        /* Set up disk according to keyslot's segment. */
-> >        crypt->offset_sectors = grub_divmod64 (segment.offset,
-> > segment.sector_size, NULL); @@ -618,16 +623,16 @@ luks2_recover_key
-> > (grub_disk_t source, (const grub_uint8_t *) passphrase, grub_strlen
-> > (passphrase)); if (ret)
-> >  	{
-> > -	  grub_dprintf ("luks2", "Decryption with keyslot
-> > %"PRIuGRUB_SIZE" failed: %s\n",
-> > -			i, grub_errmsg);
-> > +	  grub_dprintf ("luks2", "Decryption with keyslot
-> > %"PRIuGRUB_UINT64_T" failed: %s\n",
-> > +			keyslot.slot_key, grub_errmsg);
-> >  	  continue;
-> >  	}
-> >  
-> >        ret = luks2_verify_key (&digest, candidate_key,
-> > keyslot.key_size); if (ret)
-> >  	{
-> > -	  grub_dprintf ("luks2", "Could not open keyslot
-> > %"PRIuGRUB_SIZE": %s\n",
-> > -			i, grub_errmsg);
-> > +	  grub_dprintf ("luks2", "Could not open keyslot
-> > %"PRIuGRUB_UINT64_T": %s\n",
-> > +			keyslot.slot_key, grub_errmsg);
-> >  	  continue;
-> >  	}
-> >  
-> > @@ -635,7 +640,7 @@ luks2_recover_key (grub_disk_t source,
-> >         * TRANSLATORS: It's a cryptographic key slot: one element
-> > of an array
-> >         * where each element is either empty or holds a key.
-> >         */
-> > -      grub_printf_ (N_("Slot %"PRIuGRUB_SIZE" opened\n"), i);
-> > +      grub_printf_ (N_("Slot %"PRIuGRUB_UINT64_T" opened\n"),
-> > keyslot.slot_key); 
-> >        candidate_key_len = keyslot.key_size;
-> >        break;
-> > -- 
-> > 2.27.0
+> >  #define GRUB_PROPERLY_ALIGNED_ARRAY(name, size)
+> > grub_properly_aligned_t name[((size) + sizeof
+> > (grub_properly_aligned_t) - 1) / sizeof (grub_properly_aligned_t)]
+> > -- 2.27.0
 > > 
 
