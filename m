@@ -1,66 +1,63 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kh4L0-0000BF-Bb
-	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2020 00:24:30 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40734)
+	id 1kh88t-00004u-8e
+	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2020 04:28:15 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53646)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kh4Kz-00007V-0v
- for grub-devel@gnu.org; Mon, 23 Nov 2020 00:24:29 -0500
-Received: from mail-wm1-x341.google.com ([2a00:1450:4864:20::341]:37222)
+ id 1kh88s-0008Ux-2c
+ for grub-devel@gnu.org; Mon, 23 Nov 2020 04:28:14 -0500
+Received: from mail-wr1-x444.google.com ([2a00:1450:4864:20::444]:42470)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kh4Kx-0006cx-Cn
- for grub-devel@gnu.org; Mon, 23 Nov 2020 00:24:28 -0500
-Received: by mail-wm1-x341.google.com with SMTP id h21so16083228wmb.2
- for <grub-devel@gnu.org>; Sun, 22 Nov 2020 21:24:26 -0800 (PST)
+ id 1kh88q-0002Uq-7t
+ for grub-devel@gnu.org; Mon, 23 Nov 2020 04:28:13 -0500
+Received: by mail-wr1-x444.google.com with SMTP id l1so17831303wrb.9
+ for <grub-devel@gnu.org>; Mon, 23 Nov 2020 01:28:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=S/UXyX+ZltLkcb73159hY3DUsfVjDevnilLsLRANhEQ=;
- b=QlQkn7jBtfZl9kVD0gnBDv/aGwQWy20CsdkvaSWp+yMJLMKL2y5nDr+FzxzdJWQkLb
- dEsBbQabSUoBs9XaPXkka/xKlwuBBp2D7PFtZ8LMnmLBSLMgOORWRZ/E//235o8BUDe6
- 4VNWjm5e8BYYkogmnieliVsR/at9DpM/PdQdn3F335Nd9iTmpMrogvaWQhja4eiBMKUV
- CbvOAKC1CVL9Qtqklg4aSrrdfHAF4uRT+dVBX+K5XuMc2U8EqZr2qAxeKKBMFunJOLPo
- CRnaoMIOq6DKsgtJGsQq/zGvPt0rWjsgYmjmZpenYnPaZ4yVKxAxjQsX4fZnX20COPnr
- adfg==
+ h=from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=qRq76TrQfy4O4ee3c6ErtO1p6XX5QLxk/8V64kJE5lo=;
+ b=d+UPJ9u/QIdYGujtMiZkntoUje4IeV05RY1FiW13cEHMxpIip+AagG5jM6uFRLHbjk
+ +4dEUBDKXLtMtezQZQm8+qkKCMnSzxPhR5thXQN5QNuUAVyuOuSYl+1hBBrmk7uRSzZt
+ rUHbj+mnMXuqC6e/osbrT25kNLwg5YJI52v0bqGnbqq6AAHMng9BOfk+cyrM7bqgurj0
+ dIcit7gXmoCIBlGxqpyv5EOm3XVP5THOScGIStm96VAzMkxi/xXa4E0nt9UgZMPoPYT1
+ mLfcwCSDENLcKdo3rhzBBZcLR01ciz8s2WhYYqLgr6gsLZuqkjQ9kVwInxlABM0FTLqa
+ PZ2Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=S/UXyX+ZltLkcb73159hY3DUsfVjDevnilLsLRANhEQ=;
- b=RY2KcAZBdtYnUM4vAqL6vJnXvkEgVi+SHtO13mFxJ4wUvYtw8foPcowTbFNo6ln/P9
- rSlg9jeOueW9q/Osv8OYM25iN20AqxSeDmSZGBJkorWaF0EkHAR3Mq6nbQTVlMJGQLp7
- C+evi0fYW4UM/TIOwjAG45f86VABrsgk4bN2MKmz0nb2tN6U1SIdcOfDAB6oaWQcONEG
- xJVi4bUzqYyTTfRUrcTr3b6nec3KdLhsFPx+IcjYtjqMzB17Fdfjl1MtUzY1Izp+ZpaJ
- BDc+7dOzfXQ9/uxPSNEVYQKR3EjbX8rnklH24UxjRarNl0+vEbLYQQm8eCDf6n0/+vni
- 0c/A==
-X-Gm-Message-State: AOAM532RLpptO7SgH9H43AD/X7lQNGqByhv72i5NT3LtXGIIpiHpykn8
- XWK9K94kzQyuc5abkBRJwsxcmyMTc2E9yg==
-X-Google-Smtp-Source: ABdhPJxZ7rvSpRkDb9aBNcdfsFHfvh4nkm5WIj4bSeaYwexLOA9YNkZdzB7BUS/Eb4vtCgxKjd6M7w==
-X-Received: by 2002:a1c:df89:: with SMTP id
- w131mr12265419wmg.164.1606109065990; 
- Sun, 22 Nov 2020 21:24:25 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=qRq76TrQfy4O4ee3c6ErtO1p6XX5QLxk/8V64kJE5lo=;
+ b=S9cf+8fPIkbsbBdG68m+SggYsTjCDljSyQFLZWAzeN4ETBbqnXcCLuXZg5TT73zbBI
+ YQcrC8kf2dE24FsoGNaBsGt+IEd72M5iM5G4VIXhLeJGjsgbmqpIS1MUqRywN9kH3E0u
+ 0lUM08M+19bHI7I867Z89lsWwJKwFlnmh5/FYt2aOhw2aYppe4S5snWJ0EXBpygWW4mt
+ RjszDG6CrUaoUFAOC6B0fU9IBtsc08Y7QID1pON260SHXX0GCg/Siik5aL3Hhkxdqh3P
+ 3QkKzTOnUOvArNdU7S0RxvZRVKVtPip4djUd5Do6nTfvRJQcr8iaJE4q8q3i2GEhKW5D
+ QzpA==
+X-Gm-Message-State: AOAM530b6MpJXqLWQ1bzchL8q2Rk0yI5dm8Otb6lCf873J/tVDpGhcxN
+ FHLNhimomD65ac09VLDtyUAMW0oMCqAJrg==
+X-Google-Smtp-Source: ABdhPJyn+PeNZP5OH/iRtxjxFVu9GJsDUuKJCqQiZW+C+O3URYox/fXsAjvv6RCpq8DU2pKPG9Wcew==
+X-Received: by 2002:a05:6000:151:: with SMTP id
+ r17mr6246154wrx.157.1606123690235; 
+ Mon, 23 Nov 2020 01:28:10 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id f16sm11631780wmh.7.2020.11.22.21.24.23
+ by smtp.gmail.com with ESMTPSA id b73sm46674420wmb.0.2020.11.23.01.28.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 22 Nov 2020 21:24:25 -0800 (PST)
+ Mon, 23 Nov 2020 01:28:09 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
-Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
+Cc: Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v5 11/11] luks2: Use grub_log2ull to calculate log_sector_size
- and improve readability
-Date: Sun, 22 Nov 2020 23:23:24 -0600
-Message-Id: <8dd088cad6783749b7c999183abe14208218cd16.1606108123.git.development@efficientek.com>
+Subject: [PATCH] fs: Fix block lists not being able to address to end of disk
+ sometimes
+Date: Mon, 23 Nov 2020 03:27:42 -0600
+Message-Id: <20201123092742.2599149-1-development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1606108123.git.development@efficientek.com>
-References: <cover.1604723348.git.development@efficientek.com>
- <cover.1606108123.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::341;
- envelope-from=development@efficientek.com; helo=mail-wm1-x341.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::444;
+ envelope-from=development@efficientek.com; helo=mail-wr1-x444.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,27 +76,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Nov 2020 05:24:29 -0000
+X-List-Received-Date: Mon, 23 Nov 2020 09:28:14 -0000
+
+When checking if a block list goes past the end of the disk, make sure
+the total size of the disk is in grub native sector sizes, otherwise there
+will be blocks at the end of the disk unaccessible by block lists.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/luks2.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ grub-core/kern/fs.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 7e7b79d17..de3933be8 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -639,8 +639,7 @@ luks2_recover_key (grub_disk_t source,
+diff --git a/grub-core/kern/fs.c b/grub-core/kern/fs.c
+index fb30da9f4..c698295bc 100644
+--- a/grub-core/kern/fs.c
++++ b/grub-core/kern/fs.c
+@@ -139,6 +139,7 @@ grub_fs_blocklist_open (grub_file_t file, const char *name)
+   unsigned i;
+   grub_disk_t disk = file->device->disk;
+   struct grub_fs_block *blocks;
++  grub_size_t max_sectors;
  
-       /* Set up disk according to keyslot's segment. */
-       crypt->offset_sectors = grub_divmod64 (segment.offset, segment.sector_size, NULL);
--      crypt->log_sector_size = sizeof (unsigned int) * 8
--		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
-+      crypt->log_sector_size = grub_log2ull (segment.sector_size);
-       /* Set to the source disk size, which is the maximum we allow. */
-       max_crypt_sectors = grub_disk_convert_sector(source,
- 						   source->total_sectors,
+   /* First, count the number of blocks.  */
+   do
+@@ -156,6 +157,7 @@ grub_fs_blocklist_open (grub_file_t file, const char *name)
+     return 0;
+ 
+   file->size = 0;
++  max_sectors = grub_disk_from_native_sector (disk, disk->total_sectors);
+   p = (char *) name;
+   for (i = 0; i < num; i++)
+     {
+@@ -181,7 +183,7 @@ grub_fs_blocklist_open (grub_file_t file, const char *name)
+ 	  goto fail;
+ 	}
+ 
+-      if (disk->total_sectors < blocks[i].offset + blocks[i].length)
++      if (max_sectors < blocks[i].offset + blocks[i].length)
+ 	{
+ 	  grub_error (GRUB_ERR_BAD_FILENAME, "beyond the total sectors");
+ 	  goto fail;
 -- 
 2.27.0
 
