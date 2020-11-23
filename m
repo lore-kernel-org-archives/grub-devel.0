@@ -1,63 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kh88t-00004u-8e
-	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2020 04:28:15 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53646)
+	id 1kh8CA-00028v-2h
+	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2020 04:31:38 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54434)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kh88s-0008Ux-2c
- for grub-devel@gnu.org; Mon, 23 Nov 2020 04:28:14 -0500
-Received: from mail-wr1-x444.google.com ([2a00:1450:4864:20::444]:42470)
+ id 1kh8C7-00028k-T2
+ for grub-devel@gnu.org; Mon, 23 Nov 2020 04:31:37 -0500
+Received: from mail-wr1-x441.google.com ([2a00:1450:4864:20::441]:39091)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kh88q-0002Uq-7t
- for grub-devel@gnu.org; Mon, 23 Nov 2020 04:28:13 -0500
-Received: by mail-wr1-x444.google.com with SMTP id l1so17831303wrb.9
- for <grub-devel@gnu.org>; Mon, 23 Nov 2020 01:28:11 -0800 (PST)
+ id 1kh8C6-0003u8-6c
+ for grub-devel@gnu.org; Mon, 23 Nov 2020 04:31:35 -0500
+Received: by mail-wr1-x441.google.com with SMTP id e7so345438wrv.6
+ for <grub-devel@gnu.org>; Mon, 23 Nov 2020 01:31:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=qRq76TrQfy4O4ee3c6ErtO1p6XX5QLxk/8V64kJE5lo=;
- b=d+UPJ9u/QIdYGujtMiZkntoUje4IeV05RY1FiW13cEHMxpIip+AagG5jM6uFRLHbjk
- +4dEUBDKXLtMtezQZQm8+qkKCMnSzxPhR5thXQN5QNuUAVyuOuSYl+1hBBrmk7uRSzZt
- rUHbj+mnMXuqC6e/osbrT25kNLwg5YJI52v0bqGnbqq6AAHMng9BOfk+cyrM7bqgurj0
- dIcit7gXmoCIBlGxqpyv5EOm3XVP5THOScGIStm96VAzMkxi/xXa4E0nt9UgZMPoPYT1
- mLfcwCSDENLcKdo3rhzBBZcLR01ciz8s2WhYYqLgr6gsLZuqkjQ9kVwInxlABM0FTLqa
- PZ2Q==
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=akZiayiDyQKrXXJdR1Eu1UX3sicQMlEl1cMtnw7GrPk=;
+ b=UqsUZ0e4KQ8y4ksJGmT+oLZ7yoEn6XjMhoTqSIW+DsmBGO4GPwE244zJy0ouizUD21
+ 5SBZWHYtFJed/NRhKTyzpBJITTLe3mLAMnJbxslioIW5H07UgjGa3p3PsEyNwU5o/HC9
+ D2nJfg9KM87lFt8EKRKRmpHawyXlxV1kAiAo9Y6zUpbkblEwjUXBEl442WDFVos1roGy
+ iVXYG+yEHGCaiQ50G2TjRlby2bnzGbBUToGkAFtPsagFITU66QTdq42+C7qybA1a1+FV
+ Rt1MEye09U+TjDeKRRRn4lJgK519iZUEXTsuuj1nwSSqPd6T6DZGpYKsTZI2mSZRKGBa
+ dZnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=qRq76TrQfy4O4ee3c6ErtO1p6XX5QLxk/8V64kJE5lo=;
- b=S9cf+8fPIkbsbBdG68m+SggYsTjCDljSyQFLZWAzeN4ETBbqnXcCLuXZg5TT73zbBI
- YQcrC8kf2dE24FsoGNaBsGt+IEd72M5iM5G4VIXhLeJGjsgbmqpIS1MUqRywN9kH3E0u
- 0lUM08M+19bHI7I867Z89lsWwJKwFlnmh5/FYt2aOhw2aYppe4S5snWJ0EXBpygWW4mt
- RjszDG6CrUaoUFAOC6B0fU9IBtsc08Y7QID1pON260SHXX0GCg/Siik5aL3Hhkxdqh3P
- 3QkKzTOnUOvArNdU7S0RxvZRVKVtPip4djUd5Do6nTfvRJQcr8iaJE4q8q3i2GEhKW5D
- QzpA==
-X-Gm-Message-State: AOAM530b6MpJXqLWQ1bzchL8q2Rk0yI5dm8Otb6lCf873J/tVDpGhcxN
- FHLNhimomD65ac09VLDtyUAMW0oMCqAJrg==
-X-Google-Smtp-Source: ABdhPJyn+PeNZP5OH/iRtxjxFVu9GJsDUuKJCqQiZW+C+O3URYox/fXsAjvv6RCpq8DU2pKPG9Wcew==
-X-Received: by 2002:a05:6000:151:: with SMTP id
- r17mr6246154wrx.157.1606123690235; 
- Mon, 23 Nov 2020 01:28:10 -0800 (PST)
-Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id b73sm46674420wmb.0.2020.11.23.01.28.07
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=akZiayiDyQKrXXJdR1Eu1UX3sicQMlEl1cMtnw7GrPk=;
+ b=EwOPz50J1j84XGmIzbhYI2tGPV3ZWu5WQ4/JquMQ9l77cu80tRM+Gl3YKyVVlLOu2v
+ SBVNzkJmXaLFN9j9A4TtNy6sVHq2c8bJ87/W+ClW75kYdiMHmMvaKFb4gsIyYoKdurQ9
+ 8mhNbojCb0k26F9zWIVMo4EwoCk1rHdlAHxAgfCjbs6D6SnZX72t1Udppw4S2A93ge9l
+ Z4PtEHIs1OHoR8EDx6g/LyLkvuql4FtbQm56Y67FXFe7UzntC47dkDuzsOe5dHOdvkrO
+ xrT/A9BUj/R9rtmqLhsb0lBYxDa01RltlMsXs7bL78FuESUDGDYtunVraOo7oTB2OeV4
+ yDVA==
+X-Gm-Message-State: AOAM532w2IwzYR83g0MXRg8Q9vdJ3MWBCcpvYobcmWKHwuferLGSI4TP
+ wo76/FIyVNilfFfPwhgTR4ISW5ym2MiLxQ==
+X-Google-Smtp-Source: ABdhPJx4l8x4whF0MXvLW9vnunKS4cGTOfNDol6cnOGMKmw/a+oMZg2xHMWfHfQ6l/CBSF6pBIV8qA==
+X-Received: by 2002:adf:c3c8:: with SMTP id d8mr29661967wrg.366.1606123892165; 
+ Mon, 23 Nov 2020 01:31:32 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
+ by smtp.gmail.com with ESMTPSA id q5sm19530320wrf.41.2020.11.23.01.31.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 23 Nov 2020 01:28:09 -0800 (PST)
+ Mon, 23 Nov 2020 01:31:31 -0800 (PST)
+Date: Mon, 23 Nov 2020 03:31:23 -0600
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] fs: Fix block lists not being able to address to end of disk
- sometimes
-Date: Mon, 23 Nov 2020 03:27:42 -0600
-Message-Id: <20201123092742.2599149-1-development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
+Cc: Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v2 0/2] error: Do compile-time format string checking on
+ grub_error.
+Message-ID: <20201123033123.06a69b1e@crass-HP-ZBook-15-G2>
+In-Reply-To: <cover.1604812408.git.development@efficientek.com>
+References: <20201005061739.640766-1-development@efficientek.com>
+ <cover.1604812408.git.development@efficientek.com>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::444;
- envelope-from=development@efficientek.com; helo=mail-wr1-x444.google.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::441;
+ envelope-from=development@efficientek.com; helo=mail-wr1-x441.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -76,47 +79,51 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 23 Nov 2020 09:28:14 -0000
+X-List-Received-Date: Mon, 23 Nov 2020 09:31:37 -0000
 
-When checking if a block list goes past the end of the disk, make sure
-the total size of the disk is in grub native sector sizes, otherwise there
-will be blocks at the end of the disk unaccessible by block lists.
+On Sat,  7 Nov 2020 23:26:17 -0600
+Glenn Washburn <development@efficientek.com> wrote:
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/kern/fs.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> I've separated this into two patches from the previous one, but
+> nothing else has changed (except the commit message). I think at
+> least the first patch should be applied. Since I don't have a setup
+> to test every architecture+platform build of grub, I can't gaurantee
+> that the second patch won't cause a build error on some other
+> architecture+platform combo. However, if it does, I'll bet it'll get
+> fixed quickly.  However, for that reason, I suggest the second patch
+> be applied after the 2.06 release (might be moot at this point). This
+> series has successfully built for me for i386-pc and x86_64-efi.
+> 
 
-diff --git a/grub-core/kern/fs.c b/grub-core/kern/fs.c
-index fb30da9f4..c698295bc 100644
---- a/grub-core/kern/fs.c
-+++ b/grub-core/kern/fs.c
-@@ -139,6 +139,7 @@ grub_fs_blocklist_open (grub_file_t file, const char *name)
-   unsigned i;
-   grub_disk_t disk = file->device->disk;
-   struct grub_fs_block *blocks;
-+  grub_size_t max_sectors;
- 
-   /* First, count the number of blocks.  */
-   do
-@@ -156,6 +157,7 @@ grub_fs_blocklist_open (grub_file_t file, const char *name)
-     return 0;
- 
-   file->size = 0;
-+  max_sectors = grub_disk_from_native_sector (disk, disk->total_sectors);
-   p = (char *) name;
-   for (i = 0; i < num; i++)
-     {
-@@ -181,7 +183,7 @@ grub_fs_blocklist_open (grub_file_t file, const char *name)
- 	  goto fail;
- 	}
- 
--      if (disk->total_sectors < blocks[i].offset + blocks[i].length)
-+      if (max_sectors < blocks[i].offset + blocks[i].length)
- 	{
- 	  grub_error (GRUB_ERR_BAD_FILENAME, "beyond the total sectors");
- 	  goto fail;
--- 
-2.27.0
+Daniel, have you had a chance to take a look at these?  If so, is there
+anything I can do to help get these merged?
 
+Glenn
+
+> Glenn Washburn (2):
+>   error: Fix issues mostly related to incorrect length modifiers in
+>     calls to grub_error().
+>   error: Do compile-time format string checking on grub_error.
+> 
+>  grub-core/commands/pgp.c           |  2 +-
+>  grub-core/disk/ata.c               |  4 ++--
+>  grub-core/disk/cryptodisk.c        | 14 ++++++++------
+>  grub-core/disk/dmraid_nvidia.c     |  2 +-
+>  grub-core/disk/luks2.c             |  6 +++---
+>  grub-core/efiemu/i386/loadcore64.c |  3 ++-
+>  grub-core/fs/hfsplus.c             |  3 ++-
+>  grub-core/fs/zfs/zfs.c             |  2 +-
+>  grub-core/kern/efi/efi.c           |  2 +-
+>  grub-core/kern/efi/mm.c            |  2 +-
+>  grub-core/kern/x86_64/dl.c         |  2 +-
+>  grub-core/loader/efi/chainloader.c |  4 ++--
+>  grub-core/loader/i386/bsd.c        |  3 ++-
+>  grub-core/loader/i386/pc/linux.c   |  4 ++--
+>  grub-core/net/tftp.c               |  2 +-
+>  grub-core/parttool/msdospart.c     |  4 ++--
+>  grub-core/script/lexer.c           |  2 +-
+>  grub-core/video/bochs.c            |  4 ++--
+>  include/grub/err.h                 |  3 ++-
+>  19 files changed, 37 insertions(+), 31 deletions(-)
+> 
 
