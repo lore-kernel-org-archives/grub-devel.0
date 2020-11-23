@@ -1,64 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kh4Kv-0008Nw-5D
+	id 1kh4Kv-0008Od-Cg
 	for mharc-grub-devel@gnu.org; Mon, 23 Nov 2020 00:24:25 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40684)
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40660)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kh4Kr-0008KJ-O0
+ id 1kh4Kq-0008K7-Do
  for grub-devel@gnu.org; Mon, 23 Nov 2020 00:24:22 -0500
-Received: from mail-wm1-x341.google.com ([2a00:1450:4864:20::341]:40039)
+Received: from mail-wr1-x441.google.com ([2a00:1450:4864:20::441]:34022)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kh4Kp-0006aG-LP
- for grub-devel@gnu.org; Mon, 23 Nov 2020 00:24:21 -0500
-Received: by mail-wm1-x341.google.com with SMTP id a3so16081898wmb.5
- for <grub-devel@gnu.org>; Sun, 22 Nov 2020 21:24:19 -0800 (PST)
+ id 1kh4Kn-0006ZM-GX
+ for grub-devel@gnu.org; Mon, 23 Nov 2020 00:24:20 -0500
+Received: by mail-wr1-x441.google.com with SMTP id r17so17380863wrw.1
+ for <grub-devel@gnu.org>; Sun, 22 Nov 2020 21:24:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=jFSFd9sRCyy/OvEXL31WsJS6HzgkZbhLpQ6mjPdO4XA=;
- b=dnflsDMHaVuImDQAgb/7jc6wDy2tnO6Of4ha8Z98bz9CXpFsZRY0xgYr3mFF2D8LH8
- XN38ikAlSHb4seF3i80PQMykvBmyVyftew3Twsl5qmDHdKVLQuJNhy56oNy1AugDUQdy
- MoXN4ukol8TckBQt7PCfiWVH+O7fWKlhnDMH1+CgjG8qet7Rx67Gdqpa8gciFinNPHWk
- IWMQdpJZFaMl78VrFxpqyHK55dUhrJOi2MJIuVET7JNlxWfZvmsU7u2j6o7WIJr8rI7A
- 73nJrrgD5FlyPLtf+ursHoDRoUoyDiYZvHXq45STsQnhoPN0mDBRMVuXugSgICGyMzaY
- vkBQ==
+ bh=baoCpJ1JLOU0fQTWR1+85T520OTwhcqFBWVyqBqxDF8=;
+ b=zQMrmovsczx72qiJKLAusUtH4Puml/PGnLOi9KGUTJ9qI4AQn7WjFFZoVlNps0KJ35
+ x9gw5CzInAuRhE9KiSYjBH/dIpSkG7H0fH6ll1zmU15I6tcBV82bMlq8BYGITzyqqMik
+ YBi2NnbziTgzqvcNhrohBKUm0j7OZYKTIDK1I7436+ZDbrbXEeIJAnS55dU5JMc4jIXq
+ axgH7VRUG21uEE9atBKJ/589vQ68nhS5pvCxZ1JufWqBfQBKX8gXBvmnPlLIbL10Ar03
+ 0oDlir1E+pFum1VII4UiQN0bQDm7fo3JcFuWVO7QrxirUFXJ4MIL++liZDgJC6pb0nDe
+ iOyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=jFSFd9sRCyy/OvEXL31WsJS6HzgkZbhLpQ6mjPdO4XA=;
- b=epUXq3DBduwuz3uuPy9gTwRCF4+UeKZEt91XeqCCD5fZLUAQc87iTFn80xYP4RMLR9
- /Av92fnEko6xiaCsN7OiNQqyAAlMwabqFJ9WU/fvVnfMuc0ZTvrlIR80OmnZ+hdO1bEg
- D+MPHgDwoByxbNVnGnpifHRepczN4WjauOgQ3rZJKkIiJzDeFDw2AGb+wBE+/kG/b9NH
- l953lPJHC9kIY3WAtN5bE/YCoHP20Iew9+dq39wt0GbHgpZKDbqQJnr8DLJ1+fQXOHg7
- Pv1u15A/vRZDpvJoylWhX3CbTNHJY8Y2WehzqL5PEh0uCiFJd1CcyotAQ54xfs9rc1ri
- QxiQ==
-X-Gm-Message-State: AOAM530ygUTBiTcVUNm9VU/aQJucIPxgEepouX8mqBPeZ2AAROacKuLP
- s6IctpcvV3o3mfSOjg4EEK24WtTI/aXkjQ==
-X-Google-Smtp-Source: ABdhPJwYiJg2w9OqCpi8Oiy/0Vb9T/b/39j279tiNkH1Ihdh69n+OPTZc4PB8lIkCJ1wVeXenHkSYQ==
-X-Received: by 2002:a7b:c841:: with SMTP id c1mr21245671wml.31.1606109058189; 
- Sun, 22 Nov 2020 21:24:18 -0800 (PST)
+ bh=baoCpJ1JLOU0fQTWR1+85T520OTwhcqFBWVyqBqxDF8=;
+ b=jMOVe3QQuvSaTQ4/aZDkgLVjIEhMmwcd9aWmbAB76Jpqsd7+/nazIsINNBbiAT7neD
+ Oet4zFJ4EeuqejRY/QGl0R8Hgclc8c14LYGNJoNQirsHsKE0UQMkYF4M5pr6u7xY4c8A
+ mny3X2KCr4NDpzjQYvjCwKUiKnObrQZbx8QcgcoMGOInzLLh1Y9egtmO2EhtR+RiNSh1
+ uJG/NzMuaEMx5zTiWkthDrmy5ESqFDqFQQLKRhqR9x2lH6wEAj0yTM+KBi9/mndSZvE9
+ 9L09uWhX1CSGvgjsreWFfaqp6DBV1wyMT966arKehslSQ29aI0LaX5l7j9L3Kvyzj/Cg
+ +W8g==
+X-Gm-Message-State: AOAM531DmTESnUH7GZfzw7Q6nX9MgxaQQPOTqt+DqM1vuYoy7LsTeb+B
+ h53gKwDMmeu2eBxVykhjxPJGwGIfl8hy9Q==
+X-Google-Smtp-Source: ABdhPJxD5Yov0M2mi6uTqbN07fIejhqItlbYcw408NRxOSwPxY+jkkuQ1izAeuX4diuRSUUOC8yyvQ==
+X-Received: by 2002:adf:ea03:: with SMTP id q3mr27602048wrm.141.1606109056088; 
+ Sun, 22 Nov 2020 21:24:16 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id f16sm11631780wmh.7.2020.11.22.21.24.16
+ by smtp.gmail.com with ESMTPSA id f16sm11631780wmh.7.2020.11.22.21.24.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 22 Nov 2020 21:24:17 -0800 (PST)
+ Sun, 22 Nov 2020 21:24:15 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v5 08/11] whitespace: convert 8 spaces to tabs.
-Date: Sun, 22 Nov 2020 23:23:21 -0600
-Message-Id: <c503ecbb8a1796345d4e5fa47c3a6b2075576eb8.1606108123.git.development@efficientek.com>
+Subject: [PATCH v5 07/11] luks2: Error check segment.sector_size
+Date: Sun, 22 Nov 2020 23:23:20 -0600
+Message-Id: <b167b014de1841ad6ecff957746aa3e6ede3dec8.1606108123.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1606108123.git.development@efficientek.com>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1606108123.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::341;
- envelope-from=development@efficientek.com; helo=mail-wm1-x341.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::441;
+ envelope-from=development@efficientek.com; helo=mail-wr1-x441.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -81,42 +81,31 @@ X-List-Received-Date: Mon, 23 Nov 2020 05:24:22 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/luks2.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ grub-core/disk/luks2.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 0d838f2e0..7e7b79d17 100644
+index 2f2515fb6..0d838f2e0 100644
 --- a/grub-core/disk/luks2.c
 +++ b/grub-core/disk/luks2.c
-@@ -279,8 +279,8 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
-     {
-       if (grub_json_getchild (&digest, &digests, i) ||
- 	  grub_json_getuint64 (&d->slot_key, &digest, NULL) ||
--          grub_json_getchild (&digest, &digest, 0) ||
--          luks2_parse_digest (d, &digest))
-+	  grub_json_getchild (&digest, &digest, 0) ||
-+	  luks2_parse_digest (d, &digest))
- 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest index %"PRIuGRUB_SIZE, i);
- 
-       if ((d->keyslots & (1 << k->slot_key)))
-@@ -298,7 +298,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
-       if (grub_json_getchild (&segment, &segments, i) ||
- 	  grub_json_getuint64 (&s->slot_key, &segment, NULL) ||
- 	  grub_json_getchild (&segment, &segment, 0) ||
--          luks2_parse_segment (s, &segment))
-+	  luks2_parse_segment (s, &segment))
- 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment index %"PRIuGRUB_SIZE, i);
- 
-       if ((d->segments & (1 << s->slot_key)))
-@@ -622,7 +622,7 @@ luks2_recover_key (grub_disk_t source,
- 	{
- 	  grub_dprintf ("luks2", "Ignoring keyslot %"PRIuGRUB_UINT64_T" due to priority\n", keyslot.slot_key);
- 	  continue;
--        }
-+	}
+@@ -626,6 +626,17 @@ luks2_recover_key (grub_disk_t source,
  
        grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot.slot_key);
  
++      /* Sector size should be one of 512, 1024, 2048, or 4096. */
++      if (!(segment.sector_size == 512 || segment.sector_size == 1024 ||
++	    segment.sector_size == 2048 || segment.sector_size == 4096))
++	{
++	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" sector"
++				 " size %"PRIuGRUB_UINT64_T" is not one of"
++				 " 512, 1024, 2048, or 4096\n",
++				 segment.slot_key, segment.sector_size);
++	  continue;
++	}
++
+       /* Set up disk according to keyslot's segment. */
+       crypt->offset_sectors = grub_divmod64 (segment.offset, segment.sector_size, NULL);
+       crypt->log_sector_size = sizeof (unsigned int) * 8
 -- 
 2.27.0
 
