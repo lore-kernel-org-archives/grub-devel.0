@@ -1,65 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kiZg7-0004a6-B7
-	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:31 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:32846)
+	id 1kiZg9-0004eG-IS
+	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:33 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:32884)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZg5-0004XK-DP
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:29 -0500
-Received: from mail-lf1-x143.google.com ([2a00:1450:4864:20::143]:42215)
+ id 1kiZg8-0004c0-Ez
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:32 -0500
+Received: from mail-lf1-x144.google.com ([2a00:1450:4864:20::144]:37726)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZg3-0005QN-HQ
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:29 -0500
-Received: by mail-lf1-x143.google.com with SMTP id u18so6012905lfd.9
- for <grub-devel@gnu.org>; Fri, 27 Nov 2020 01:04:27 -0800 (PST)
+ id 1kiZg6-0005RM-NM
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:32 -0500
+Received: by mail-lf1-x144.google.com with SMTP id s30so6047394lfc.4
+ for <grub-devel@gnu.org>; Fri, 27 Nov 2020 01:04:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=Wm88kbPQI3EU9NiqR5pp4HGqansju4B5XryHeuhm/Bs=;
- b=WP0ickRzzITxHq8XjixzwrTqBcw82pnUDX/dac7leTBm5Z2VsrvobO7zi9Q87Pms2U
- tGGrYq6M7FSGFvXNtMHdbcc/PRqEgtxzPLFK6MY/Y5qftEo9hiXtydj7eOAa+f/Q31o8
- hOO0x/3DRj1g1WMh5FCUr2nWouoa6d+hdzTrjQ7BgG2ntt9knaRWNRr6Vwk1UDTwVaOd
- Zz1em34EoHc4fvI/pbSI2Svf7yzyEjiki6RvrxHV/Um3XNr9XPekxFKQBlN/VOFXpjgp
- WDmVFEntcL+gmNEU6SmnnzsKJO2E+PcToKW4VXzE83/MwgNMk7AUTvJ/b1AggWyY38as
- WJtQ==
+ bh=v3yaceqryIZxpTvcvBa4zxuEM4Fe6oR6DhPpou5H0LM=;
+ b=uqhUr8fTHxRtZSc8LtaYd+aHZ6zSjRfv66cTcvfjNTJdKIrQO/fr+YkEzDr8vV5FB+
+ 1716HGp3bId4K0meiL227Yxh5TO9RaJpJKqT3oKQffpTpDVvmgQHkHY0Fg4zVZni4BEt
+ xsXs/qRkjHARGnIDb5T5Zf2jM/6NCki/JUkOsz9XXoYXVEcyCz6KKGXUf/bNrK6cnpmB
+ 8eXReh7KHNb4y+Monv+7M0OptSb1uwnStlXrdRxhqvDxkcp072yDQ0uEo6B7VkXlRiaC
+ v/YlaeUCCfv+ZTqrI6IpT/bR9EJtc1ruySnBbjAlCrqamvvBk3os2iu1EtRn736n/vCW
+ dQuw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=Wm88kbPQI3EU9NiqR5pp4HGqansju4B5XryHeuhm/Bs=;
- b=fJut+rLrRC3swxqk+oEV1bLLcSiZ7ke23s8IoqCe1W15ocvyz9Bk7yZuIAuHwzokmB
- HWP+PAQXV/oj9PTt+y0BaLpamQAtCjAN7mQW6Q9MyAKeQH7QEUgpvRP4fp/JOW4S6bLr
- j/8GgoXpVhsVYobFn0iLnowEARjHtuQsKXoPRPpMr7wUZ4ja2ln/qWeyH1SDEvhYVfQz
- OGwCGmZeyNKj5NtlHJfsydh2LkpKWpfpr3zAW0oS36HSyM5jnoU0rzXsf6TApTPhcL2m
- 58kT5RiYCTgwvKMvQ0EaDdJSNOyqt3+ZK3nvPAfVyhykyHH7bjFI/2hZIrBWsDxCb88H
- 4CMA==
-X-Gm-Message-State: AOAM530fNnaaYKZM/45JyIpgRMWeD/SRWE4CfH+ZE7CJdfJbUowlvhgQ
- IEW1EhBjJ1VIXlxkljm1wFp2D8V3Fhv0qQ==
-X-Google-Smtp-Source: ABdhPJwTRjADP1DdW+6C7NpeK7tR89yqUfIeQ3mcXBXNV6H+No+YZk3itvKf9Um9lveuCK7ddHrFmA==
-X-Received: by 2002:a19:4a08:: with SMTP id x8mr3015973lfa.322.1606467865240; 
- Fri, 27 Nov 2020 01:04:25 -0800 (PST)
+ bh=v3yaceqryIZxpTvcvBa4zxuEM4Fe6oR6DhPpou5H0LM=;
+ b=TSBZmWLw9TheT3Jr+xY19yjYysCEuOu4s45jE3lmMRLMA5bb0r/JBQR0ox7hj/sg5t
+ lLYo7TvUZ8ZQ1Lw6+aUppwhQOcY39RNmRzJti3qm4yG/ZWzMZj7vvrgz/duC4akM5Guf
+ wjiNcZ3QvpWtsdztnZCfyBhpvSdCy3/ZnzXtZNtVzaoYIxS8oBLUk7+MwnPd12TP7kH4
+ HTEspD1qqRjZUstfMq0w4nHVy4w9qceojt+Dr/R5KEE0/HlXAiawCenXFjT6leO6VNso
+ ndW8EsbFLBMM1e4Ppz1R9/+f30bnaCn4wcWMt5ryagHH2b0ky85fCeQrD2epXFUn6PmD
+ 3w0w==
+X-Gm-Message-State: AOAM531i9qhfGli4vVkrjiIlZwv24CG4YfnnSaur5ZDcyg07/uXuQ6Zn
+ 9RkR5OKSqbCmu0XNgKqnkb8fgavJJWsEYA==
+X-Google-Smtp-Source: ABdhPJxBXuP6r31Stn62Sr4C1qseXhBP9gi+GSEMdkZmsHO1V5y2+m/AvwXpXWFT27iEU5XUvUe4tA==
+X-Received: by 2002:a19:4f0e:: with SMTP id d14mr2969666lfb.530.1606467868769; 
+ Fri, 27 Nov 2020 01:04:28 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id g2sm880675lja.87.2020.11.27.01.04.22
+ by smtp.gmail.com with ESMTPSA id g2sm880675lja.87.2020.11.27.01.04.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 27 Nov 2020 01:04:24 -0800 (PST)
+ Fri, 27 Nov 2020 01:04:28 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v6 02/12] luks2: Use more intuitive slot key instead of index
- in user messages.
-Date: Fri, 27 Nov 2020 03:03:34 -0600
-Message-Id: <3cd52834b9d76ed50720d64a0f05455e70dac0fb.1606467382.git.development@efficientek.com>
+Subject: [PATCH v6 03/12] luks2: Remove unused argument in grub_error
+Date: Fri, 27 Nov 2020 03:03:35 -0600
+Message-Id: <8527be145fcccf8b8acd155102cd66248141c794.1606467382.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1606467382.git.development@efficientek.com>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1606467382.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::143;
- envelope-from=development@efficientek.com; helo=mail-lf1-x143.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::144;
+ envelope-from=development@efficientek.com; helo=mail-lf1-x144.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,113 +77,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Nov 2020 09:04:29 -0000
-
-Use the slot key name in the json array rather than the 0 based index in the
-json array for keyslots, segments, and digests. This is less confusing for
-the end user. For example, say you have a LUKS2 device with a key in slot 1
-and slot 4. When using the password for slot 4 to unlock the device, the
-messages using the index of the keyslot will mention keyslot 1 (its a
-zero-based index). Furthermore, with this change the keyslot number will
-align with the number used to reference the keyslot when using the
---key-slot argument to cryptsetup. Error messages now distinguish between
-indexes and slot keys. The former include the string "index" in the error
-string, and the later are surrounded in quotes.
+X-List-Received-Date: Fri, 27 Nov 2020 09:04:32 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/luks2.c | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ grub-core/disk/luks2.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index ab2c31dcd..c390ea3e6 100644
+index c390ea3e6..619e57aad 100644
 --- a/grub-core/disk/luks2.c
 +++ b/grub-core/disk/luks2.c
-@@ -269,7 +269,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
-       grub_json_getuint64 (&k->slot_key, &keyslot, NULL) ||
-       grub_json_getchild (&keyslot, &keyslot, 0) ||
-       luks2_parse_keyslot (k, &keyslot))
--    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse keyslot %"PRIuGRUB_SIZE, keyslot_idx);
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse keyslot index %"PRIuGRUB_SIZE, keyslot_idx);
- 
-   /* Get digest that matches the keyslot. */
-   if (grub_json_getvalue (&digests, root, "digests") ||
-@@ -281,13 +281,13 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
- 	  grub_json_getuint64 (&d->slot_key, &digest, NULL) ||
-           grub_json_getchild (&digest, &digest, 0) ||
-           luks2_parse_digest (d, &digest))
--	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRIuGRUB_SIZE, i);
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest index %"PRIuGRUB_SIZE, i);
- 
-       if ((d->keyslots & (1 << k->slot_key)))
- 	break;
-     }
-   if (i == size)
--      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot %"PRIuGRUB_SIZE, keyslot_idx);
-+      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot \"%"PRIuGRUB_UINT64_T"\"", k->slot_key);
- 
-   /* Get segment that matches the digest. */
-   if (grub_json_getvalue (&segments, root, "segments") ||
-@@ -299,13 +299,13 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
- 	  grub_json_getuint64 (&s->slot_key, &segment, NULL) ||
- 	  grub_json_getchild (&segment, &segment, 0) ||
-           luks2_parse_segment (s, &segment))
--	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PRIuGRUB_SIZE, i);
-+	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment index %"PRIuGRUB_SIZE, i);
- 
-       if ((d->segments & (1 << s->slot_key)))
- 	break;
-     }
-   if (i == size)
--    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %"PRIuGRUB_SIZE);
-+    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest \"%"PRIuGRUB_UINT64_T"\"", d->slot_key);
+@@ -203,7 +203,7 @@ luks2_parse_segment (grub_luks2_segment_t *out, const grub_json_t *segment)
+       grub_json_getstring (&out->size, segment, "size") ||
+       grub_json_getstring (&out->encryption, segment, "encryption") ||
+       grub_json_getint64 (&out->sector_size, segment, "sector_size"))
+-    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing segment parameters", type);
++    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing segment parameters");
  
    return GRUB_ERR_NONE;
  }
-@@ -601,11 +601,11 @@ luks2_recover_key (grub_disk_t source,
+@@ -231,7 +231,7 @@ luks2_parse_digest (grub_luks2_digest_t *out, const grub_json_t *digest)
  
-       if (keyslot.priority == 0)
- 	{
--	  grub_dprintf ("luks2", "Ignoring keyslot %"PRIuGRUB_SIZE" due to priority\n", i);
-+	  grub_dprintf ("luks2", "Ignoring keyslot %"PRIuGRUB_UINT64_T" due to priority\n", keyslot.slot_key);
- 	  continue;
-         }
+   if (grub_json_getsize (&size, &segments))
+     return grub_error (GRUB_ERR_BAD_ARGUMENT,
+-		       "Digest references no segments", type);
++		       "Digest references no segments");
  
--      grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_SIZE"\n", i);
-+      grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot.slot_key);
+   for (i = 0; i < size; i++)
+     {
+@@ -243,7 +243,7 @@ luks2_parse_digest (grub_luks2_digest_t *out, const grub_json_t *digest)
  
-       /* Set up disk according to keyslot's segment. */
-       crypt->offset_sectors = grub_divmod64 (segment.offset, segment.sector_size, NULL);
-@@ -620,16 +620,16 @@ luks2_recover_key (grub_disk_t source,
- 			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
-       if (ret)
- 	{
--	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" failed: %s\n",
--			i, grub_errmsg);
-+	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_UINT64_T" failed: %s\n",
-+			keyslot.slot_key, grub_errmsg);
- 	  continue;
- 	}
+   if (grub_json_getsize (&size, &keyslots))
+     return grub_error (GRUB_ERR_BAD_ARGUMENT,
+-		       "Digest references no keyslots", type);
++		       "Digest references no keyslots");
  
-       ret = luks2_verify_key (&digest, candidate_key, keyslot.key_size);
-       if (ret)
- 	{
--	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE": %s\n",
--			i, grub_errmsg);
-+	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_UINT64_T": %s\n",
-+			keyslot.slot_key, grub_errmsg);
- 	  continue;
- 	}
- 
-@@ -637,7 +637,7 @@ luks2_recover_key (grub_disk_t source,
-        * TRANSLATORS: It's a cryptographic key slot: one element of an array
-        * where each element is either empty or holds a key.
-        */
--      grub_printf_ (N_("Slot %"PRIuGRUB_SIZE" opened\n"), i);
-+      grub_printf_ (N_("Slot %"PRIuGRUB_UINT64_T" opened\n"), keyslot.slot_key);
- 
-       candidate_key_len = keyslot.key_size;
-       break;
+   for (i = 0; i < size; i++)
+     {
 -- 
 2.27.0
 
