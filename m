@@ -1,65 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kiZgC-0004kX-PQ
-	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:36 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:32924)
+	id 1kiZgG-0004qv-Oe
+	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:40 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:32938)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZgB-0004iJ-JT
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:35 -0500
-Received: from mail-lf1-x134.google.com ([2a00:1450:4864:20::134]:33377)
+ id 1kiZgE-0004nh-6M
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:38 -0500
+Received: from mail-lj1-x244.google.com ([2a00:1450:4864:20::244]:40372)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZg9-0005SU-Nk
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:35 -0500
-Received: by mail-lf1-x134.google.com with SMTP id l11so6061365lfg.0
- for <grub-devel@gnu.org>; Fri, 27 Nov 2020 01:04:33 -0800 (PST)
+ id 1kiZgC-0005Tf-IH
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:37 -0500
+Received: by mail-lj1-x244.google.com with SMTP id y10so5129307ljc.7
+ for <grub-devel@gnu.org>; Fri, 27 Nov 2020 01:04:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=BhqtmAOiHnUVg6mhwmNBbccwxVzOc7f1rhYzbONyKuU=;
- b=Qyr+wxGVb/1WSVT9NWMp44eX39n6NfS/YhyP+6n3vY/BDcd6H/E4URGNMJ5yFQ1ME2
- W4E2oKh2h448JW/UDv5+TKEPql6V1KZkNINFJYJGqd0EmTrcFqD/SHd8d5lxQjnjKPLN
- LIbv6xYvJZjw1lgyHEyjOzFokUzEXd6s3t7aJgX0R1QYEDhDjCNKpEcBbET2FgpaNM5S
- aJF+NeGB6xdPqXL1fMgJHcMCJ6sEmsAdLQymtng6KOvHCdopLhm40vXoIXpPfhR/+Q6A
- y/OWoVoyU2cCdIwLUYSWbAOp6sCc+p1H7tah0cKDXkHLBHtCBAZIvZxBYSkWASYJcVxl
- gBSA==
+ bh=JHcYEuZnOouBaVyUYiocsaf4O/jlMaPAyrnwDerUWvg=;
+ b=o6fzbSO6j7a+EeQIf+4FhEGP9bICnH1ArIr1ownxRrAe0/WXWesZckBFoaAx3eSkC2
+ Q5AkTIdYYbD+PVXPZeU3+cNMsgyt8vSBuuoslTBMt4LF/AXIKYJ4Z4EVQUzmqxCjCYgW
+ bWronNL4YKW8D4THFeqoYQlwXO5vGx5MsIqwnASwNaqrWG7y5XiudOWAI8tayvAgXRJ/
+ NuX9NAydin1/cTHjLnDmayCUTgzPsoTNXtouW5RLARb9LtnUYKLI0cLPUqN26I79FkdI
+ UtPpcP9z/4XyTvah99FZNZE0eRJXgi395Qc2M/+nxNhEVLYMMUW/sPaHWjT7wSEFg8L6
+ EUNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=BhqtmAOiHnUVg6mhwmNBbccwxVzOc7f1rhYzbONyKuU=;
- b=Jj0OSqQ2BExgVYit8x/i1ysSpKjASzb54UTQ1XJdslesOuwa/3F9YTNap4nt+TnEZM
- 23w8N2SCicKB5vRl8QsPlplRWsoqijCMe8xbhq6xPiOlycjXMReeg8CaqPAQIJBuH83Z
- Y4ZDbkesp/AXggOsio37LCOlr0pfDnsSgSrCu9fF0RwXvSLxycEcq2TlHY2lBjH3rD1I
- UGhAY2wZrSFefZde7XzrLEpen5aiOKdVBM8dQRXOnYOsjXq53PPGftRU8LVE4JWXyBCl
- vog6QhN+kehlurEXOQ4VNt3ERI5Lhkt00rXWPLGk4agmi5rKh+gIS0lNuKh7aKHa2d7/
- c/Ew==
-X-Gm-Message-State: AOAM532stimtMvwf++8Fr/SQ1uO2l2juvFw/MSK71yX3Fvvi14+nzl03
- Le7Da15gD9eeN8Q8t9LnxcweGd5jFnDrlA==
-X-Google-Smtp-Source: ABdhPJyVianLHfx++wQsPoC882Ax2zX6hqn3eRcoZ/nX5OoLLFTuOFup+G/nqYBa/LcCje6Wwjbpmw==
-X-Received: by 2002:a19:ed1:: with SMTP id 200mr3164429lfo.191.1606467871633; 
- Fri, 27 Nov 2020 01:04:31 -0800 (PST)
+ bh=JHcYEuZnOouBaVyUYiocsaf4O/jlMaPAyrnwDerUWvg=;
+ b=aGlsPa7IJjn23B8YwEcE4xqF8nMhgeyGe+bSPY/mzKBB+wVSqis4ZfFiDKJ8vYCDs5
+ 3xA/gWPiGlwIsy6XccANFRbpl69nf1tf6LKANf3sR+8EevEqruKxCRcSqda/0qFpz82M
+ 8lke431TMk/ppGHKbJ4IoM4KnIsLWOGKxHz5/cfjFo9boVtCZn+bGII8yn7KiAp7TF7T
+ tSa2+d5nOHJ6KIyKWOKVBEUt0NFWpeUK5ATAv7leZjQ6ULgkgRgTgYchZdIn/v6dJO0Y
+ CMBbdcQku5NQnENzV9kg5oUkqyBWMk+BCeqIH3ScEpW2qiTfPM6N1IexbdruJXm+4oLn
+ iDsw==
+X-Gm-Message-State: AOAM530Hla/Ds6My0zrM+aGFCf0iIjH7T6PCxBGyQ+oAcWTyLTVDOxIi
+ X6ibbB4vUTBnvAJdKpN7EUEHEckunwhEBg==
+X-Google-Smtp-Source: ABdhPJzqP3qrfiNjHi2nqT7XaEd1aK43XuBIu5pxVPvDfRSiw6dUOKoYlc4Zwry6mJyRQuk+QwQ18g==
+X-Received: by 2002:a2e:7407:: with SMTP id p7mr2837436ljc.430.1606467874719; 
+ Fri, 27 Nov 2020 01:04:34 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id g2sm880675lja.87.2020.11.27.01.04.29
+ by smtp.gmail.com with ESMTPSA id g2sm880675lja.87.2020.11.27.01.04.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 27 Nov 2020 01:04:31 -0800 (PST)
+ Fri, 27 Nov 2020 01:04:34 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v6 04/12] cryptodisk: Replace some literals with constants in
- grub_cryptodisk_endecrypt
-Date: Fri, 27 Nov 2020 03:03:36 -0600
-Message-Id: <1a248b679bdc8244284f0bc4b6d926860f7e7865.1606467382.git.development@efficientek.com>
+Subject: [PATCH v6 05/12] luks2: grub_cryptodisk_t->total_sectors is the max
+ number of device native sectors
+Date: Fri, 27 Nov 2020 03:03:37 -0600
+Message-Id: <45f5d644f4ba7ce635c49528aac7282acbe74081.1606467382.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1606467382.git.development@efficientek.com>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1606467382.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::134;
- envelope-from=development@efficientek.com; helo=mail-lf1-x134.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::244;
+ envelope-from=development@efficientek.com; helo=mail-lj1-x244.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,76 +78,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Nov 2020 09:04:35 -0000
+X-List-Received-Date: Fri, 27 Nov 2020 09:04:38 -0000
 
-This should improve readability of code by providing clues as to what the
-value represents. The new macro GRUB_TYPE_BITS(type) returns the number of
-bits allocated for type. Also add GRUB_TYPE_U_MAX/MIN(type) macros to get
-the max/min values for an unsigned number with size of type.
+We need to convert the sectors from the size of the underlying device to the
+cryptodisk sector size; segment.size is in bytes which need to be converted
+to cryptodisk sectors as well. And counter-intuitively, grub_disk_get_size
+returns the total number of device native sectors.
+
+Also, removed an empty statement.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/cryptodisk.c | 13 +++++++------
- include/grub/types.h        |  5 +++++
- 2 files changed, 12 insertions(+), 6 deletions(-)
+ grub-core/disk/luks2.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
-index 473c93976..31b73c535 100644
---- a/grub-core/disk/cryptodisk.c
-+++ b/grub-core/disk/cryptodisk.c
-@@ -284,22 +284,23 @@ grub_cryptodisk_endecrypt (struct grub_cryptodisk *dev,
- 	  iv[1] = grub_cpu_to_le32 (sector >> 32);
- 	  /* FALLTHROUGH */
- 	case GRUB_CRYPTODISK_MODE_IV_PLAIN:
--	  iv[0] = grub_cpu_to_le32 (sector & 0xFFFFFFFF);
-+	  iv[0] = grub_cpu_to_le32 (sector & GRUB_TYPE_U_MAX (iv[0]));
- 	  break;
- 	case GRUB_CRYPTODISK_MODE_IV_BYTECOUNT64:
--	  iv[1] = grub_cpu_to_le32 (sector >> (32 - dev->log_sector_size));
-+	  iv[1] = grub_cpu_to_le32 (sector >> (GRUB_TYPE_BITS (iv[1])
-+					       - dev->log_sector_size));
- 	  iv[0] = grub_cpu_to_le32 ((sector << dev->log_sector_size)
--				    & 0xFFFFFFFF);
-+				    & GRUB_TYPE_U_MAX (iv[0]));
- 	  break;
- 	case GRUB_CRYPTODISK_MODE_IV_BENBI:
- 	  {
- 	    grub_uint64_t num = (sector << dev->benbi_log) + 1;
--	    iv[sz - 2] = grub_cpu_to_be32 (num >> 32);
--	    iv[sz - 1] = grub_cpu_to_be32 (num & 0xFFFFFFFF);
-+	    iv[sz - 2] = grub_cpu_to_be32 (num >> GRUB_TYPE_BITS (iv[0]));
-+	    iv[sz - 1] = grub_cpu_to_be32 (num & GRUB_TYPE_U_MAX (iv[0]));
- 	  }
- 	  break;
- 	case GRUB_CRYPTODISK_MODE_IV_ESSIV:
--	  iv[0] = grub_cpu_to_le32 (sector & 0xFFFFFFFF);
-+	  iv[0] = grub_cpu_to_le32 (sector & GRUB_TYPE_U_MAX (iv[0]));
- 	  err = grub_crypto_ecb_encrypt (dev->essiv_cipher, iv, iv,
- 					 dev->cipher->cipher->blocksize);
- 	  if (err)
-diff --git a/include/grub/types.h b/include/grub/types.h
-index f22055f98..29d807f71 100644
---- a/include/grub/types.h
-+++ b/include/grub/types.h
-@@ -72,6 +72,8 @@
- # endif
- #endif
+diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+index 619e57aad..0c814bd7c 100644
+--- a/grub-core/disk/luks2.c
++++ b/grub-core/disk/luks2.c
+@@ -426,7 +426,7 @@ luks2_decrypt_key (grub_uint8_t *out_key,
+   grub_uint8_t salt[GRUB_CRYPTODISK_MAX_KEYLEN];
+   grub_uint8_t *split_key = NULL;
+   grub_size_t saltlen = sizeof (salt);
+-  char cipher[32], *p;;
++  char cipher[32], *p;
+   const gcry_md_spec_t *hash;
+   gcry_err_code_t gcry_ret;
+   grub_err_t ret;
+@@ -612,9 +612,10 @@ luks2_recover_key (grub_disk_t source,
+       crypt->log_sector_size = sizeof (unsigned int) * 8
+ 		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
+       if (grub_strcmp (segment.size, "dynamic") == 0)
+-	crypt->total_sectors = grub_disk_get_size (source) - crypt->offset_sectors;
++	crypt->total_sectors = (grub_disk_get_size (source) >> (crypt->log_sector_size - source->log_sector_size))
++			       - crypt->offset_sectors;
+       else
+-	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10);
++	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
  
-+#define GRUB_TYPE_BITS(type) (sizeof(type) * GRUB_CHAR_BIT)
-+
- #ifndef __CHAR_BIT__
- # error __CHAR_BIT__ is not defined
- #elif __CHAR_BIT__ != 8
-@@ -159,6 +161,9 @@ typedef grub_int32_t	grub_ssize_t;
- #endif
- # define GRUB_LONG_MIN (-GRUB_LONG_MAX - 1)
- 
-+#define GRUB_TYPE_U_MAX(type) ((typeof (1ULL))((typeof (type))(~0)))
-+#define GRUB_TYPE_U_MIN(type) 0ULL
-+
- typedef grub_uint64_t grub_properly_aligned_t;
- 
- #define GRUB_PROPERLY_ALIGNED_ARRAY(name, size) grub_properly_aligned_t name[((size) + sizeof (grub_properly_aligned_t) - 1) / sizeof (grub_properly_aligned_t)]
+       ret = luks2_decrypt_key (candidate_key, source, crypt, &keyslot,
+ 			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
 -- 
 2.27.0
 
