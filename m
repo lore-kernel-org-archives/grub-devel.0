@@ -1,64 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kiZgU-000516-Fu
-	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:54 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33068)
+	id 1kiZgW-00055z-Ly
+	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:56 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33090)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZgS-0004zK-K6
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:52 -0500
-Received: from mail-lj1-x22b.google.com ([2a00:1450:4864:20::22b]:42093)
+ id 1kiZgV-00053b-HG
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:55 -0500
+Received: from mail-lf1-x141.google.com ([2a00:1450:4864:20::141]:45536)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZgQ-0005YA-HR
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:52 -0500
-Received: by mail-lj1-x22b.google.com with SMTP id f18so5117059ljg.9
- for <grub-devel@gnu.org>; Fri, 27 Nov 2020 01:04:50 -0800 (PST)
+ id 1kiZgT-0005Yg-MD
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:55 -0500
+Received: by mail-lf1-x141.google.com with SMTP id z21so6002788lfe.12
+ for <grub-devel@gnu.org>; Fri, 27 Nov 2020 01:04:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=/pN8Zpq+xp6fYsxNJ1wioiMi+1/5nZF/z5sXhE34oDo=;
- b=o/qgqnKkZR+uSJ91OXkDA7I3Ik7zvcGP09XUUtbwa48fnE1+hbIn79eavgTp/9hUfe
- b2ojQqSPovnxahmCHy8yLHIG3/qe7Syr3GPzDcusFiAMelmqdf65RBPdXJHIEsBNwoHA
- VRHeF7oGqzJMppimC2OxqXxxKRoDUfVZ6kyLRbpHdwDrA9JbrZUfVsj0lNbYFiro/Vxl
- OsMGR1Hvj707JkxDaXui4/NRpW93MPS8tK774a6xEyoAxBCVBaHk90tqkwteg2a3xhuB
- D/dj3gpRLyceoK3i8JsG5omgBhuOKPSfYu3a5SuOVIdfszOYo2CxWTIwFAIqVPKt9Cpl
- XsVA==
+ bh=dWcteTAQ7hXmrQ/Yt/89trOBQ4opQVJyI+I3aO5onBk=;
+ b=Lk2JSIPCUyL7gUWwr5IxIcnyTZeHwmYvPkT0/+r3BcRs5nncXDSMMZuVnOhJegD+wQ
+ Zqb+gA0mo/MFqRlNPQbkcN6foEfKU62oc9tYaqgSM2SvMY9/lrY/LTSHy9w6uGbEsP2n
+ 1u7mdjyx/ExmoNn3mI9oxDApmSIx8xm0OH4VVR6vIFAuwFZCwKz+SRfECxZEt9yZLpFO
+ UVnKCZeIv/SaQGKaaSpPg37Qa3ZsrAA5hTKoC4C6zkn4aPcLfBkwMFLHUclqs5zfUKof
+ WBWOFT8xkriFhrYDWV7rJLjv9boOWuBa2pIHUvJeqXVMMzT2WrxSZAD+ToZqKGk4+giY
+ u6Jg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=/pN8Zpq+xp6fYsxNJ1wioiMi+1/5nZF/z5sXhE34oDo=;
- b=suOP8Ktn+Qm1qhKsu1rRZTESlRNy15vPBcLLZzRlCvo+a4UUb/wizuaW4s3Jln8Rik
- dbiSK8f+4vjbd6XvlXlJYylGcAbcqbXoOj0RxQxS9PWQBZqtKtx3D9lJUfO9eUhzMnlD
- c9985EUaFvgT64guH42lnXq05ZnmMSLWduQ016R0G/CDGWge1kNrx1NwB8+kyQ3ej5Yz
- rT9sQGiqd6/N+l6t1wbx/GH3teIMS9QrFXySb+zbkLB19xeALZeEpXPlzL9oTr84aW+8
- VjMet3KAiIHP++vN482751sEQJX7pP1mdB21jNcznIDTVuDpM8OsaybbpiXxA8gmmDVu
- 49fw==
-X-Gm-Message-State: AOAM531UyNjjeEM9FPO1XAsMkRhZejB/MQk1QTBBrLxdjBDI4fqMmAYu
- dWX3OFgqMNGM2wdwroq6QaZJf7/HxBAfuA==
-X-Google-Smtp-Source: ABdhPJznJGESq8tLbSmVCNQcApH8EWd9Xy3WNTigjqHIijIyPW9pqb08xpR7vXEDiUmD4Vce0k3K/w==
-X-Received: by 2002:a2e:5815:: with SMTP id m21mr2683559ljb.361.1606467888594; 
- Fri, 27 Nov 2020 01:04:48 -0800 (PST)
+ bh=dWcteTAQ7hXmrQ/Yt/89trOBQ4opQVJyI+I3aO5onBk=;
+ b=BudwbJtBTB7r2Di7g6WoxjGyQJbq5x2TAzqSzKyGy1rZJCWxuRqJsAZrFCeww43Zk0
+ /jx7ri3XWtC7B7V4GgzLmb5Yo2sBVvoyvmb2M+0e26ga6EvPUZzr4Lo6P4gmTn7SR4Zm
+ 6fzC/iiLMEMqndXK+44EEwjduRCth8FsRtIK4BmYYNDqbjzIbQpadqhPl6Kz9vbbyVyG
+ g2z/9z0950bG1xWHXSFYIdg7ENeXgHuk8c/gkagJBHtxioQYnOu/yp/O1pZiT1n2UGOM
+ Zs7tgFVl5i0fmnA3op5BAqcSAf9ntrz1Xx7M8GXWlr/96Xy70g1KppNNRRe7Lk1C6NGz
+ 0Yfw==
+X-Gm-Message-State: AOAM5339fxHvqQoDcMNbUkZJAZVeAnek3VS8tc+H3Kr5jS4D6hDVsQiz
+ 6mPxBPrWXbw75FQYjuOc/MryZjn84G7XTA==
+X-Google-Smtp-Source: ABdhPJysnALgzaMikmliQCLm/WiqJcBTEhwID0jVQv4Bc6KB2yT5FgY6uCpazNmLTPAHzslXJCYeZw==
+X-Received: by 2002:a19:b46:: with SMTP id 67mr2671577lfl.488.1606467891808;
+ Fri, 27 Nov 2020 01:04:51 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id g2sm880675lja.87.2020.11.27.01.04.45
+ by smtp.gmail.com with ESMTPSA id g2sm880675lja.87.2020.11.27.01.04.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 27 Nov 2020 01:04:48 -0800 (PST)
+ Fri, 27 Nov 2020 01:04:51 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v6 09/12] whitespace: convert 8 spaces to tabs.
-Date: Fri, 27 Nov 2020 03:03:41 -0600
-Message-Id: <61f77a1a85a7e6367b6665b750de983b27d490ae.1606467382.git.development@efficientek.com>
+Subject: [PATCH v6 10/12] mips: Enable __clzdi2()
+Date: Fri, 27 Nov 2020 03:03:42 -0600
+Message-Id: <d71d26701edbceb522c53042a34cccbdabec5113.1606467382.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1606467382.git.development@efficientek.com>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1606467382.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::22b;
- envelope-from=development@efficientek.com; helo=mail-lj1-x22b.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::141;
+ envelope-from=development@efficientek.com; helo=mail-lf1-x141.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -77,46 +77,44 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Nov 2020 09:04:52 -0000
+X-List-Received-Date: Fri, 27 Nov 2020 09:04:55 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
+This patch is similiar to commit 9dab2f51e (sparc: Enable __clzsi2() and
+__clzdi2()) but for MIPS target and __clzdi2 only, __clzsi2 was already
+enabled.
+
+Signed-off-by: Daniel Kiper <dkiper@net-space.pl>
 ---
- grub-core/disk/luks2.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ grub-core/kern/compiler-rt.c | 2 +-
+ include/grub/compiler-rt.h   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index f2313cb0f..c2129f929 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -279,8 +279,8 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
-     {
-       if (grub_json_getchild (&digest, &digests, i) ||
- 	  grub_json_getuint64 (&d->slot_key, &digest, NULL) ||
--          grub_json_getchild (&digest, &digest, 0) ||
--          luks2_parse_digest (d, &digest))
-+	  grub_json_getchild (&digest, &digest, 0) ||
-+	  luks2_parse_digest (d, &digest))
- 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest index %"PRIuGRUB_SIZE, i);
+diff --git a/grub-core/kern/compiler-rt.c b/grub-core/kern/compiler-rt.c
+index a464200c6..2057c2e0c 100644
+--- a/grub-core/kern/compiler-rt.c
++++ b/grub-core/kern/compiler-rt.c
+@@ -448,7 +448,7 @@ __clzsi2 (grub_uint32_t val)
+ }
+ #endif
  
-       if ((d->keyslots & (1 << k->slot_key)))
-@@ -298,7 +298,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
-       if (grub_json_getchild (&segment, &segments, i) ||
- 	  grub_json_getuint64 (&s->slot_key, &segment, NULL) ||
- 	  grub_json_getchild (&segment, &segment, 0) ||
--          luks2_parse_segment (s, &segment))
-+	  luks2_parse_segment (s, &segment))
- 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment index %"PRIuGRUB_SIZE, i);
+-#if defined(__riscv) || defined(__sparc__)
++#if defined(__mips__) || defined(__riscv) || defined(__sparc__)
+ int
+ __clzdi2 (grub_uint64_t val)
+ {
+diff --git a/include/grub/compiler-rt.h b/include/grub/compiler-rt.h
+index 7591980b4..17828b322 100644
+--- a/include/grub/compiler-rt.h
++++ b/include/grub/compiler-rt.h
+@@ -115,7 +115,7 @@ int
+ EXPORT_FUNC (__clzsi2) (grub_uint32_t val);
+ #endif
  
-       if ((d->segments & (1 << s->slot_key)))
-@@ -622,7 +622,7 @@ luks2_recover_key (grub_disk_t source,
- 	{
- 	  grub_dprintf ("luks2", "Ignoring keyslot %"PRIuGRUB_UINT64_T" due to priority\n", keyslot.slot_key);
- 	  continue;
--        }
-+	}
- 
-       grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot.slot_key);
- 
+-#if defined(__riscv) || defined(__sparc__)
++#if defined(__mips__) || defined(__riscv) || defined(__sparc__)
+ int
+ EXPORT_FUNC (__clzdi2) (grub_uint64_t val);
+ #endif
 -- 
 2.27.0
 
