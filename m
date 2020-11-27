@@ -1,62 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kiZFP-0006q2-G4
-	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 03:36:55 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52594)
+	id 1kiZFS-0006rT-1V
+	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 03:36:58 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52608)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZFO-0006pi-36
- for grub-devel@gnu.org; Fri, 27 Nov 2020 03:36:54 -0500
-Received: from mail-lf1-x144.google.com ([2a00:1450:4864:20::144]:35683)
+ id 1kiZFQ-0006qQ-A3
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 03:36:56 -0500
+Received: from mail-lf1-x141.google.com ([2a00:1450:4864:20::141]:42050)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZFL-0003SK-Sw
- for grub-devel@gnu.org; Fri, 27 Nov 2020 03:36:53 -0500
-Received: by mail-lf1-x144.google.com with SMTP id a9so5956788lfh.2
- for <grub-devel@gnu.org>; Fri, 27 Nov 2020 00:36:50 -0800 (PST)
+ id 1kiZFN-0003Sr-9d
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 03:36:56 -0500
+Received: by mail-lf1-x141.google.com with SMTP id u18so5910907lfd.9
+ for <grub-devel@gnu.org>; Fri, 27 Nov 2020 00:36:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=veTBLkQSCNsjElL94pxvReo6KJXwMzVHd3G1OJ4GzLw=;
- b=di/i3KqYMuwAVzpzu7QzEMi+NlfXBIZmojOONLM0jKIsUMY5YYDG2e9rOx/pfghrRS
- 8CXLg2+7v4YySaU2yQiWml6J5y1YRH4vcc8puK+5HD1K3GC2i0XsP5R5F/WcXrsotPjg
- vveLw+AMpPipE1f9xDNB5cfXSjvjsbNTCEuPQeEmkfbnzFJwBqQmOQMZj23+DDWd7JZ2
- z3nDg8wUQARogIQO2of9LurPZvb8PCY//WaNHAOKH0Ixtdb9fFctGAzPeXlK2GOmVYFj
- FFiZQ6+OOSLMtskH8dRbwqe05J6YkIGbzJ3cvEScWu7lrglge7q4bzWmnm/OzG3BUm1a
- XzAg==
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=20TNVYe80d4KyrlyP1I3BvPhHS5sg9avdr9bru+8OlM=;
+ b=AuNCCsGIw8Nkq8VjqMAYmc+GyqNcFh0c6Ue8NcmU6JBEZnuz9ZDRajS568CPqX/UtT
+ 11XOhXNu1y2bDxZzDpDOXHoUMdbOLoe5CcEGsW18FJDVyUsZDLWGBrzG8qEmmujB29lr
+ 5pwm2jTa7MrYBAKrrgnEyN0uXT1YL+/F3p1ZTb4W3VInhMiUnw3ceHXcpn6372F6W6tp
+ BXo56V4nkhuXGBKFEYlEyhWzLiNFxn1K1BgdlaeRqzBzcgyiozMPu2vBOmVLNBy9cnQv
+ ZjYCYw9luawdfFYo1bZ33kz+BWxfFyav1PICNdumdJ6FRKRQo81wv8z2urIadVqWXF3x
+ e7/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=veTBLkQSCNsjElL94pxvReo6KJXwMzVHd3G1OJ4GzLw=;
- b=OBHdmZ6ZfzI3E8e6xRuC8elC3+7HF7HDmlt009s2hjxM+uQbwQVfVZG03YJtEZrC7W
- ghmi5ANf1NHu3/NgwVZGMhrPxkmvXKIWlyayV9klp31gbged8TDrZKbb/N8fW9JqeObU
- /KW2lk5eVc0IixD9rzR+qsbh6pWqmcyRINByTpBa+xVBHKTw1jug7qrnNLjOYWYBwLOz
- 3A0ckBpN7DSutGFnTN/6hKRKi9mWF/bWvHWXMqAy5ocjX/TvvUHZk5VZ560h+dwgrtZn
- VAA27Z0dvGF4RJHQnr2Tr1zWQcAiStIP+WAvWglwgcDS5r23zccwjZKYgd2eN+qKpq3K
- Gz9A==
-X-Gm-Message-State: AOAM532VrqRJVqC5BGYkuYbxmSumAoyO8mGd7HJcnERMw5q+YsM1+UP1
- jW8k8yjCt5oO/FkB50ZrO6anCApJLQkKvg==
-X-Google-Smtp-Source: ABdhPJwXEjiCJqaJ/YR64ltXKveHxQWwP4Nm8DVzB9dc++G23h4d+jtSl4ZZ9/dv2hYcR7KQ+HFF1g==
-X-Received: by 2002:a19:fc0f:: with SMTP id a15mr2822219lfi.248.1606466208991; 
- Fri, 27 Nov 2020 00:36:48 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=20TNVYe80d4KyrlyP1I3BvPhHS5sg9avdr9bru+8OlM=;
+ b=cvEfa/QXDOAYGdexdyOMI7aRCqZw0SpYb0G9E1glFPQx4+i9T9N/sQfsFt0JYBWaIS
+ wE0xvS4INDMbM5nQ2Y+pUwAkAzE9SPjrlerQoPq5idedLASpsKfIzuPY9148XurBPilb
+ vcs+/ENT0MBGh7JXfTtNlAGG3AZinCCrwTkXUkiQik+IXSo4etpB1tNq9Xu+mSXapEWn
+ sVRau5RJe8qS/n05vOA/Vxk1OJSVU9zZV/ZVJMgMMY/kE2O0JjmW7rAQnWPqQhnWRAje
+ cPwilVjpKQ7NwLbnUHr/Vj2FmDQWiuLO43U7/wgqN76DLVlCW8SaBcEKXSZ3IDDSRWmh
+ DqPA==
+X-Gm-Message-State: AOAM531AiUttWZ7QZT8wQLvPDhE4nJu3T1Bg3BkJPuT7TiryH3lIjl3A
+ 2JqFTMcPXg8PGKupjlJrkChHUVDueblB5g==
+X-Google-Smtp-Source: ABdhPJzH9sKD50//mZSxdvbhAjie4/VT0YF39l3YmXgarGm1kRv74C913+eNEL07/7kcrDdDZ8gJDg==
+X-Received: by 2002:a19:655c:: with SMTP id c28mr3055173lfj.549.1606466211320; 
+ Fri, 27 Nov 2020 00:36:51 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id v17sm607372lfp.169.2020.11.27.00.36.46
+ by smtp.gmail.com with ESMTPSA id v17sm607372lfp.169.2020.11.27.00.36.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 27 Nov 2020 00:36:48 -0800 (PST)
+ Fri, 27 Nov 2020 00:36:50 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH] disk: Move hardcoded max disk size literal to a
- GRUB_DISK_MAX_SECTORS in disk.h
-Date: Fri, 27 Nov 2020 02:36:23 -0600
-Message-Id: <20201127083624.3482953-1-development@efficientek.com>
+Subject: [PATCH] loopback: Do not automaticaly replace existing loopback dev,
+ error instead
+Date: Fri, 27 Nov 2020 02:36:24 -0600
+Message-Id: <20201127083624.3482953-2-development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
+In-Reply-To: <20201127083624.3482953-1-development@efficientek.com>
+References: <20201127083624.3482953-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::144;
- envelope-from=development@efficientek.com; helo=mail-lf1-x144.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::141;
+ envelope-from=development@efficientek.com; helo=mail-lf1-x141.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -75,63 +77,48 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Nov 2020 08:36:54 -0000
+X-List-Received-Date: Fri, 27 Nov 2020 08:36:56 -0000
 
-There is a hardcoded maximum disk size that can be read or written from,
-currently set at 1EiB in grub_disk_adjust_range. Move the literal into a
-macro in disk.h, so our assumptions are more visible. This hard coded limit
-does not prevent using larger disks, just grub won't read/write past the
-limit. The comment accompanying this restriction didn't quite make sense to
-me, so its been modified.
+If there is a loopback device with the same name as the one to be created,
+instead of closing the old one and replacing it with the new one, return an
+error instead. If the loopback device was created, its probably being used
+by something and just replacing it may cause grub to loop forever. This
+fixes obvious problems like `loopback d (d)/somefile'. Its not too onerous
+to force the user to delete the loopback first with the `-d' switch.
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/kern/disk_common.c | 13 +++++++------
- include/grub/disk.h          |  6 ++++++
- 2 files changed, 13 insertions(+), 6 deletions(-)
+ grub-core/disk/loopback.c | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-diff --git a/grub-core/kern/disk_common.c b/grub-core/kern/disk_common.c
-index 5b92f670b..d20ed20d2 100644
---- a/grub-core/kern/disk_common.c
-+++ b/grub-core/kern/disk_common.c
-@@ -32,13 +32,14 @@ grub_disk_adjust_range (grub_disk_t disk, grub_disk_addr_t *sector,
-   /* Transform total_sectors to number of 512B blocks.  */
-   total_sectors = grub_disk_from_native_sector (disk, disk->total_sectors);
+diff --git a/grub-core/disk/loopback.c b/grub-core/disk/loopback.c
+index 0f58d8622..d77584855 100644
+--- a/grub-core/disk/loopback.c
++++ b/grub-core/disk/loopback.c
+@@ -98,18 +98,13 @@ grub_cmd_loopback (grub_extcmd_context_t ctxt, int argc, char **args)
+   if (! file)
+     return grub_errno;
  
--  /* Some drivers have problems with disks above reasonable.
--     Treat unknown as 1EiB disk. While on it, clamp the size to 1EiB.
--     Just one condition is enough since GRUB_DISK_UNKNOWN_SIZE << ls is always
--     above 9EiB.
-+  /*
-+     Some drivers have problems with disks above reasonable sizes.
-+     Clamp the size to GRUB_DISK_MAX_SECTORS. Just one condition is enough
-+     since GRUB_DISK_UNKNOWN_SIZE is always above GRUB_DISK_MAX_SECTORS,
-+     assuming a maximum 4KiB sector size.
-   */
--  if (total_sectors > (1ULL << 51))
--    total_sectors = (1ULL << 51);
-+  if (total_sectors > GRUB_DISK_MAX_SECTORS)
-+    total_sectors = GRUB_DISK_MAX_SECTORS;
+-  /* First try to replace the old device.  */
++  /* Check that a device with requested name does not already exist.  */
+   for (newdev = loopback_list; newdev; newdev = newdev->next)
+     if (grub_strcmp (newdev->devname, args[0]) == 0)
+-      break;
+-
+-  if (newdev)
+-    {
+-      grub_file_close (newdev->file);
+-      newdev->file = file;
+-
+-      return 0;
+-    }
++      {
++	ret = grub_error(GRUB_ERR_BAD_ARGUMENT, "device name already exists");
++	goto fail;
++      }
  
-   if ((total_sectors <= *sector
-        || ((*offset + size + GRUB_DISK_SECTOR_SIZE - 1)
-diff --git a/include/grub/disk.h b/include/grub/disk.h
-index 1a9e8fcf4..0bf08091f 100644
---- a/include/grub/disk.h
-+++ b/include/grub/disk.h
-@@ -157,6 +157,12 @@ struct grub_disk_memberlist
- typedef struct grub_disk_memberlist *grub_disk_memberlist_t;
- #endif
- 
-+/*
-+   Some drivers have problems with disks above reasonable sizes.
-+   Set max disk size at 1EiB.
-+*/
-+#define GRUB_DISK_MAX_SECTORS	(1ULL << (60 - 9))
-+
- /* The sector size.  */
- #define GRUB_DISK_SECTOR_SIZE	0x200
- #define GRUB_DISK_SECTOR_BITS	9
+   /* Unable to replace it, make a new entry.  */
+   newdev = grub_malloc (sizeof (struct grub_loopback));
 -- 
 2.27.0
 
