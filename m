@@ -1,64 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kiZgS-0004zO-JW
-	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:52 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33040)
+	id 1kiZgU-000516-Fu
+	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:54 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33068)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZgQ-0004wb-M3
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:50 -0500
-Received: from mail-lj1-x244.google.com ([2a00:1450:4864:20::244]:36102)
+ id 1kiZgS-0004zK-K6
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:52 -0500
+Received: from mail-lj1-x22b.google.com ([2a00:1450:4864:20::22b]:42093)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZgN-0005X3-L2
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:49 -0500
-Received: by mail-lj1-x244.google.com with SMTP id i17so5144125ljd.3
- for <grub-devel@gnu.org>; Fri, 27 Nov 2020 01:04:46 -0800 (PST)
+ id 1kiZgQ-0005YA-HR
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:52 -0500
+Received: by mail-lj1-x22b.google.com with SMTP id f18so5117059ljg.9
+ for <grub-devel@gnu.org>; Fri, 27 Nov 2020 01:04:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=qx7iOvh0aRGZwd25nXi8/wekvnJHBQJRyQ/bXv5hPOU=;
- b=N8a2kYA4eSMgiDibvnm7z5HbIrzz/Bw0pIPVXFaTv6jx3YkAad8AvCEAhBIe2ACl1D
- KQ+j8odDw3lLq7naYm5/pXaklTTJOgHLkWVuYcxeVXxX2zt47SbLFzbPyzf8iWPLoEF6
- n55451dhX4Vzj0MUQ1atv2L4/5j8NVmXx6pxJL1n1LbyoWCPA7uIPuoF07brB/hGBzS/
- UtgWf0jYzFbVszqJ07UoM3NpLR8tYyMSvY1ELstenwa3Gq9F8dfby62SwIFp3XzZLSzS
- 8jsFYASxEzeHyxJufdzVKpBn5ULgqp4cGVAThB18kbIuMFZsybxahMr5QZX5XA2ZUiUW
- xMxg==
+ bh=/pN8Zpq+xp6fYsxNJ1wioiMi+1/5nZF/z5sXhE34oDo=;
+ b=o/qgqnKkZR+uSJ91OXkDA7I3Ik7zvcGP09XUUtbwa48fnE1+hbIn79eavgTp/9hUfe
+ b2ojQqSPovnxahmCHy8yLHIG3/qe7Syr3GPzDcusFiAMelmqdf65RBPdXJHIEsBNwoHA
+ VRHeF7oGqzJMppimC2OxqXxxKRoDUfVZ6kyLRbpHdwDrA9JbrZUfVsj0lNbYFiro/Vxl
+ OsMGR1Hvj707JkxDaXui4/NRpW93MPS8tK774a6xEyoAxBCVBaHk90tqkwteg2a3xhuB
+ D/dj3gpRLyceoK3i8JsG5omgBhuOKPSfYu3a5SuOVIdfszOYo2CxWTIwFAIqVPKt9Cpl
+ XsVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=qx7iOvh0aRGZwd25nXi8/wekvnJHBQJRyQ/bXv5hPOU=;
- b=pVpsCbvlq/Xst/LrGbJ+9Rt3MzGhxkTLhZTfgX9mfjVywvozRkrdzZoPJ5ToJFR4S5
- tU+9hBtfcnag+xDsImpo/6JvvKXkL/29uakiX2Gk0ya9xJvAHNkFd1Hk7YWIfSew/q7l
- TGsTMoyLdc78fb9tOvkeqyotjPf4naKJTZxJb/7PDMYZvE6oKlbcAQgWRDeqVrUsXGnD
- 42dYaQj8IsT29du/gP3cvYIA30pstqdj4ZAwqI+RLHXGRrvAGH4TDcNXD6RWU/efwhAo
- NBM/9pYTqCjAVztZowAVqRz6sZfWwvH7vHFOaxUgaMGG4CF0YHb0rHcLg6ZxPcx38BZ4
- WdNA==
-X-Gm-Message-State: AOAM530/eFyOKXGsy14+sMwQm5wyfUgbceM11SPve6iDX8x+Jq5Nwwb+
- j7ScMF2G1NOZe0R7YQQLQu4P8JaIjchQmA==
-X-Google-Smtp-Source: ABdhPJxciBappxQ5pEVMgruVD+DUt7f5LEdIq7js7RfMyDStSM+Ui1c79UHbMH9+Qaj7x30gUXjwZA==
-X-Received: by 2002:a2e:964b:: with SMTP id z11mr2976039ljh.236.1606467885462; 
- Fri, 27 Nov 2020 01:04:45 -0800 (PST)
+ bh=/pN8Zpq+xp6fYsxNJ1wioiMi+1/5nZF/z5sXhE34oDo=;
+ b=suOP8Ktn+Qm1qhKsu1rRZTESlRNy15vPBcLLZzRlCvo+a4UUb/wizuaW4s3Jln8Rik
+ dbiSK8f+4vjbd6XvlXlJYylGcAbcqbXoOj0RxQxS9PWQBZqtKtx3D9lJUfO9eUhzMnlD
+ c9985EUaFvgT64guH42lnXq05ZnmMSLWduQ016R0G/CDGWge1kNrx1NwB8+kyQ3ej5Yz
+ rT9sQGiqd6/N+l6t1wbx/GH3teIMS9QrFXySb+zbkLB19xeALZeEpXPlzL9oTr84aW+8
+ VjMet3KAiIHP++vN482751sEQJX7pP1mdB21jNcznIDTVuDpM8OsaybbpiXxA8gmmDVu
+ 49fw==
+X-Gm-Message-State: AOAM531UyNjjeEM9FPO1XAsMkRhZejB/MQk1QTBBrLxdjBDI4fqMmAYu
+ dWX3OFgqMNGM2wdwroq6QaZJf7/HxBAfuA==
+X-Google-Smtp-Source: ABdhPJznJGESq8tLbSmVCNQcApH8EWd9Xy3WNTigjqHIijIyPW9pqb08xpR7vXEDiUmD4Vce0k3K/w==
+X-Received: by 2002:a2e:5815:: with SMTP id m21mr2683559ljb.361.1606467888594; 
+ Fri, 27 Nov 2020 01:04:48 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id g2sm880675lja.87.2020.11.27.01.04.42
+ by smtp.gmail.com with ESMTPSA id g2sm880675lja.87.2020.11.27.01.04.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 27 Nov 2020 01:04:45 -0800 (PST)
+ Fri, 27 Nov 2020 01:04:48 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v6 08/12] luks2: Error check segment.sector_size
-Date: Fri, 27 Nov 2020 03:03:40 -0600
-Message-Id: <fcd7aadb77d01a0cee804fa4eae02e88466edfb8.1606467382.git.development@efficientek.com>
+Subject: [PATCH v6 09/12] whitespace: convert 8 spaces to tabs.
+Date: Fri, 27 Nov 2020 03:03:41 -0600
+Message-Id: <61f77a1a85a7e6367b6665b750de983b27d490ae.1606467382.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1606467382.git.development@efficientek.com>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1606467382.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::244;
- envelope-from=development@efficientek.com; helo=mail-lj1-x244.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::22b;
+ envelope-from=development@efficientek.com; helo=mail-lj1-x22b.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -77,35 +77,46 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Nov 2020 09:04:51 -0000
+X-List-Received-Date: Fri, 27 Nov 2020 09:04:52 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/luks2.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ grub-core/disk/luks2.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 01f9608e5..f2313cb0f 100644
+index f2313cb0f..c2129f929 100644
 --- a/grub-core/disk/luks2.c
 +++ b/grub-core/disk/luks2.c
-@@ -626,6 +626,17 @@ luks2_recover_key (grub_disk_t source,
+@@ -279,8 +279,8 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
+     {
+       if (grub_json_getchild (&digest, &digests, i) ||
+ 	  grub_json_getuint64 (&d->slot_key, &digest, NULL) ||
+-          grub_json_getchild (&digest, &digest, 0) ||
+-          luks2_parse_digest (d, &digest))
++	  grub_json_getchild (&digest, &digest, 0) ||
++	  luks2_parse_digest (d, &digest))
+ 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest index %"PRIuGRUB_SIZE, i);
+ 
+       if ((d->keyslots & (1 << k->slot_key)))
+@@ -298,7 +298,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
+       if (grub_json_getchild (&segment, &segments, i) ||
+ 	  grub_json_getuint64 (&s->slot_key, &segment, NULL) ||
+ 	  grub_json_getchild (&segment, &segment, 0) ||
+-          luks2_parse_segment (s, &segment))
++	  luks2_parse_segment (s, &segment))
+ 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment index %"PRIuGRUB_SIZE, i);
+ 
+       if ((d->segments & (1 << s->slot_key)))
+@@ -622,7 +622,7 @@ luks2_recover_key (grub_disk_t source,
+ 	{
+ 	  grub_dprintf ("luks2", "Ignoring keyslot %"PRIuGRUB_UINT64_T" due to priority\n", keyslot.slot_key);
+ 	  continue;
+-        }
++	}
  
        grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot.slot_key);
  
-+      /* Sector size should be one of 512, 1024, 2048, or 4096. */
-+      if (!(segment.sector_size == 512 || segment.sector_size == 1024 ||
-+	    segment.sector_size == 2048 || segment.sector_size == 4096))
-+	{
-+	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" sector"
-+				 " size %"PRIuGRUB_UINT64_T" is not one of"
-+				 " 512, 1024, 2048, or 4096\n",
-+				 segment.slot_key, segment.sector_size);
-+	  continue;
-+	}
-+
-       /* Set up disk according to keyslot's segment. */
-       crypt->offset_sectors = grub_divmod64 (segment.offset, segment.sector_size, NULL);
-       crypt->log_sector_size = sizeof (unsigned int) * 8
 -- 
 2.27.0
 
