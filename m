@@ -1,62 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1khfY9-0003oK-5z
-	for mharc-grub-devel@gnu.org; Tue, 24 Nov 2020 16:08:34 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46498)
+	id 1kiZFP-0006q2-G4
+	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 03:36:55 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:52594)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1khfY4-0003ms-JU
- for grub-devel@gnu.org; Tue, 24 Nov 2020 16:08:30 -0500
-Received: from mail-lj1-x22c.google.com ([2a00:1450:4864:20::22c]:37794)
+ id 1kiZFO-0006pi-36
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 03:36:54 -0500
+Received: from mail-lf1-x144.google.com ([2a00:1450:4864:20::144]:35683)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1khfXy-0002Zp-Lk
- for grub-devel@gnu.org; Tue, 24 Nov 2020 16:08:28 -0500
-Received: by mail-lj1-x22c.google.com with SMTP id z1so5310890ljn.4
- for <grub-devel@gnu.org>; Tue, 24 Nov 2020 13:08:20 -0800 (PST)
+ id 1kiZFL-0003SK-Sw
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 03:36:53 -0500
+Received: by mail-lf1-x144.google.com with SMTP id a9so5956788lfh.2
+ for <grub-devel@gnu.org>; Fri, 27 Nov 2020 00:36:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:subject:message-id:reply-to:mime-version
+ h=from:to:cc:subject:date:message-id:mime-version
  :content-transfer-encoding;
- bh=5G8A7bW9+3EJYusEo0cU6lZawJc0vETQQiNd8TNeYfM=;
- b=FFCs3fgtOEBxC4tLpItj6OHCM0voMRrK7ABbtfXmYmtvxqiy7mP5mE0SI+1t5ZDVph
- zIahUYKy3lkL0ADb3LFL+m8T+0d2uToXzwUdzNJUwtrfiT98Sf4lKGERNdqh2omOcn1S
- RKi+kDZnItt54CwgHLYc0vA+mG+TY9wkZlkaJa/6z2D7lpUjM2lbqqlOW956J3XLRgCA
- lN19fbOqyQOgtVHDHgXw4d+jKxkTTmWkNk1zYArfWgj7dx0yb3sFAV2gu9Qzjkx3Ph/4
- mJJqBMHw0icu4033luzsPkV3BzzE1F9sQVyOqUqUL9apKVpfaGplp0nWEImyLpBg/c3R
- sgJg==
+ bh=veTBLkQSCNsjElL94pxvReo6KJXwMzVHd3G1OJ4GzLw=;
+ b=di/i3KqYMuwAVzpzu7QzEMi+NlfXBIZmojOONLM0jKIsUMY5YYDG2e9rOx/pfghrRS
+ 8CXLg2+7v4YySaU2yQiWml6J5y1YRH4vcc8puK+5HD1K3GC2i0XsP5R5F/WcXrsotPjg
+ vveLw+AMpPipE1f9xDNB5cfXSjvjsbNTCEuPQeEmkfbnzFJwBqQmOQMZj23+DDWd7JZ2
+ z3nDg8wUQARogIQO2of9LurPZvb8PCY//WaNHAOKH0Ixtdb9fFctGAzPeXlK2GOmVYFj
+ FFiZQ6+OOSLMtskH8dRbwqe05J6YkIGbzJ3cvEScWu7lrglge7q4bzWmnm/OzG3BUm1a
+ XzAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:subject:message-id:reply-to
- :mime-version:content-transfer-encoding;
- bh=5G8A7bW9+3EJYusEo0cU6lZawJc0vETQQiNd8TNeYfM=;
- b=AL+8PnoH6ykXGY9QooS5fXSS6Yw1bzVxjc/n2ncWVSoBCq+bpGnDXEhAvOeXpjkejZ
- Xg9wREf6ipZUALugZ5G3HjrLDTeXFBzdJsrsu8dMAh71PkPQ/BQwt0SZprW7L9KRAdiF
- vNMfo53kluZyllp6Zs72z9wAADqZnYdQ/sViiI9FrxcN/xkpdNPqSW7SG3XfAAwr7rUJ
- fiXq3+8i2Jin5BL/4137TleqtPfl5z1GpdsO1nvHkOAjzqEnPmmv6LDwzCmUCOeaPWDK
- qpahl5AfpS5omRO5uSE/2pRcG2Pcbgtanp76q788CPMJGPBYig4i37bph222f3U3Hk4s
- 7huw==
-X-Gm-Message-State: AOAM5304is8Onnev7CD0rTi17EUr/ibn6qW15WfqWVsezvWDH68Ahb95
- 1Bb1I3ZYO8O0KR4q00toQkeWzRqSCNThQw==
-X-Google-Smtp-Source: ABdhPJw6IvcCqV155wwS7GJDayPm7yUXFZNJQ2tuYvm+KTIY0GdzN2c2Fq5TFoUcB7c/U7PxvXnvBQ==
-X-Received: by 2002:a2e:3a04:: with SMTP id h4mr63647lja.435.1606252099092;
- Tue, 24 Nov 2020 13:08:19 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id w18sm15509lfc.5.2020.11.24.13.08.17
- for <grub-devel@gnu.org>
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
+ :content-transfer-encoding;
+ bh=veTBLkQSCNsjElL94pxvReo6KJXwMzVHd3G1OJ4GzLw=;
+ b=OBHdmZ6ZfzI3E8e6xRuC8elC3+7HF7HDmlt009s2hjxM+uQbwQVfVZG03YJtEZrC7W
+ ghmi5ANf1NHu3/NgwVZGMhrPxkmvXKIWlyayV9klp31gbged8TDrZKbb/N8fW9JqeObU
+ /KW2lk5eVc0IixD9rzR+qsbh6pWqmcyRINByTpBa+xVBHKTw1jug7qrnNLjOYWYBwLOz
+ 3A0ckBpN7DSutGFnTN/6hKRKi9mWF/bWvHWXMqAy5ocjX/TvvUHZk5VZ560h+dwgrtZn
+ VAA27Z0dvGF4RJHQnr2Tr1zWQcAiStIP+WAvWglwgcDS5r23zccwjZKYgd2eN+qKpq3K
+ Gz9A==
+X-Gm-Message-State: AOAM532VrqRJVqC5BGYkuYbxmSumAoyO8mGd7HJcnERMw5q+YsM1+UP1
+ jW8k8yjCt5oO/FkB50ZrO6anCApJLQkKvg==
+X-Google-Smtp-Source: ABdhPJwXEjiCJqaJ/YR64ltXKveHxQWwP4Nm8DVzB9dc++G23h4d+jtSl4ZZ9/dv2hYcR7KQ+HFF1g==
+X-Received: by 2002:a19:fc0f:: with SMTP id a15mr2822219lfi.248.1606466208991; 
+ Fri, 27 Nov 2020 00:36:48 -0800 (PST)
+Received: from localhost.localdomain ([136.49.211.192])
+ by smtp.gmail.com with ESMTPSA id v17sm607372lfp.169.2020.11.27.00.36.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 24 Nov 2020 13:08:18 -0800 (PST)
-Date: Tue, 24 Nov 2020 15:08:06 -0600
+ Fri, 27 Nov 2020 00:36:48 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
-Subject: Policy on which strings should be translated?
-Message-ID: <20201124150806.20c995da@crass-HP-ZBook-15-G2>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+Cc: Daniel Kiper <dkiper@net-space.pl>,
+ Glenn Washburn <development@efficientek.com>
+Subject: [PATCH] disk: Move hardcoded max disk size literal to a
+ GRUB_DISK_MAX_SECTORS in disk.h
+Date: Fri, 27 Nov 2020 02:36:23 -0600
+Message-Id: <20201127083624.3482953-1-development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::22c;
- envelope-from=development@efficientek.com; helo=mail-lj1-x22c.google.com
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::144;
+ envelope-from=development@efficientek.com; helo=mail-lf1-x144.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -75,23 +75,64 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 24 Nov 2020 21:08:30 -0000
+X-List-Received-Date: Fri, 27 Nov 2020 08:36:54 -0000
 
-Hi,
+There is a hardcoded maximum disk size that can be read or written from,
+currently set at 1EiB in grub_disk_adjust_range. Move the literal into a
+macro in disk.h, so our assumptions are more visible. This hard coded limit
+does not prevent using larger disks, just grub won't read/write past the
+limit. The comment accompanying this restriction didn't quite make sense to
+me, so its been modified.
 
-Is there a policy or unwritten rules about which strings should be
-translated? (That is wrapped with the N_() macro)  I've done a basic
-search, but haven't found anything.
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+---
+ grub-core/kern/disk_common.c | 13 +++++++------
+ include/grub/disk.h          |  6 ++++++
+ 2 files changed, 13 insertions(+), 6 deletions(-)
 
-Looking in cryptodisk.c, it looks like grub_error() strings are not
-wrapped, unless they fall in a GRUB_UTIL ifdef.  But in diskfilter.c,
-they are both wrapped and not outside of such an ifdef block.  Also, it
-looks like grub_dprintf strings are never wrapped.
+diff --git a/grub-core/kern/disk_common.c b/grub-core/kern/disk_common.c
+index 5b92f670b..d20ed20d2 100644
+--- a/grub-core/kern/disk_common.c
++++ b/grub-core/kern/disk_common.c
+@@ -32,13 +32,14 @@ grub_disk_adjust_range (grub_disk_t disk, grub_disk_addr_t *sector,
+   /* Transform total_sectors to number of 512B blocks.  */
+   total_sectors = grub_disk_from_native_sector (disk, disk->total_sectors);
+ 
+-  /* Some drivers have problems with disks above reasonable.
+-     Treat unknown as 1EiB disk. While on it, clamp the size to 1EiB.
+-     Just one condition is enough since GRUB_DISK_UNKNOWN_SIZE << ls is always
+-     above 9EiB.
++  /*
++     Some drivers have problems with disks above reasonable sizes.
++     Clamp the size to GRUB_DISK_MAX_SECTORS. Just one condition is enough
++     since GRUB_DISK_UNKNOWN_SIZE is always above GRUB_DISK_MAX_SECTORS,
++     assuming a maximum 4KiB sector size.
+   */
+-  if (total_sectors > (1ULL << 51))
+-    total_sectors = (1ULL << 51);
++  if (total_sectors > GRUB_DISK_MAX_SECTORS)
++    total_sectors = GRUB_DISK_MAX_SECTORS;
+ 
+   if ((total_sectors <= *sector
+        || ((*offset + size + GRUB_DISK_SECTOR_SIZE - 1)
+diff --git a/include/grub/disk.h b/include/grub/disk.h
+index 1a9e8fcf4..0bf08091f 100644
+--- a/include/grub/disk.h
++++ b/include/grub/disk.h
+@@ -157,6 +157,12 @@ struct grub_disk_memberlist
+ typedef struct grub_disk_memberlist *grub_disk_memberlist_t;
+ #endif
+ 
++/*
++   Some drivers have problems with disks above reasonable sizes.
++   Set max disk size at 1EiB.
++*/
++#define GRUB_DISK_MAX_SECTORS	(1ULL << (60 - 9))
++
+ /* The sector size.  */
+ #define GRUB_DISK_SECTOR_SIZE	0x200
+ #define GRUB_DISK_SECTOR_BITS	9
+-- 
+2.27.0
 
-If the current state is that there is no consistency, what *should* the
-policy be?  Should every grub_error() and grub_dprintf() string be
-wrapped?  It seems right that every string shown to the user during
-normal operation should be wrapped.
-
-Glenn
 
