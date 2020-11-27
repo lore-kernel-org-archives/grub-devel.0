@@ -1,66 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kiZgR-0004xf-5K
-	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:51 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33008)
+	id 1kiZgS-0004zO-JW
+	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:52 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33040)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZgN-0004vR-Ry
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:48 -0500
-Received: from mail-lj1-x241.google.com ([2a00:1450:4864:20::241]:34448)
+ id 1kiZgQ-0004wb-M3
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:50 -0500
+Received: from mail-lj1-x244.google.com ([2a00:1450:4864:20::244]:36102)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZgJ-0005Vr-Su
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:46 -0500
-Received: by mail-lj1-x241.google.com with SMTP id y16so5163611ljk.1
- for <grub-devel@gnu.org>; Fri, 27 Nov 2020 01:04:43 -0800 (PST)
+ id 1kiZgN-0005X3-L2
+ for grub-devel@gnu.org; Fri, 27 Nov 2020 04:04:49 -0500
+Received: by mail-lj1-x244.google.com with SMTP id i17so5144125ljd.3
+ for <grub-devel@gnu.org>; Fri, 27 Nov 2020 01:04:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=t2nVZmHYbPlO+4VrmA7T8m2q8eNsxF3NAO+aw/L3rz0=;
- b=oTN/BY46qZ1mLst/3hh1Ire1eIqxDm9jiVKjQgmM7QLvhWsJIu/P67mByb0hO4s4w5
- zgZToGfNu8C55tXUx7zEOYRP5MWJFtPI5LLJYg3IAL5RTotXbG6PElcXi777W8Az74LV
- V/BL7fzIiGbPp59Ajl6Kzzdl/EZ0dzo+kHV0McrZEUXuNzOcqrBcOHOAyj4ufeX2Yjiv
- YBLZVQrcXgNI5X+1WhuFLvmnaAnv9whPwoonXh5ilk79M+ueMd2T3eGUs8grtYHncjSL
- 0Wiqe6zdtd2RJeunh9Ykma6hgsYwRfoCFr9FsOd4YPfpQgdZk1WA6fhc/5X1/tYieww/
- ejIA==
+ bh=qx7iOvh0aRGZwd25nXi8/wekvnJHBQJRyQ/bXv5hPOU=;
+ b=N8a2kYA4eSMgiDibvnm7z5HbIrzz/Bw0pIPVXFaTv6jx3YkAad8AvCEAhBIe2ACl1D
+ KQ+j8odDw3lLq7naYm5/pXaklTTJOgHLkWVuYcxeVXxX2zt47SbLFzbPyzf8iWPLoEF6
+ n55451dhX4Vzj0MUQ1atv2L4/5j8NVmXx6pxJL1n1LbyoWCPA7uIPuoF07brB/hGBzS/
+ UtgWf0jYzFbVszqJ07UoM3NpLR8tYyMSvY1ELstenwa3Gq9F8dfby62SwIFp3XzZLSzS
+ 8jsFYASxEzeHyxJufdzVKpBn5ULgqp4cGVAThB18kbIuMFZsybxahMr5QZX5XA2ZUiUW
+ xMxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=t2nVZmHYbPlO+4VrmA7T8m2q8eNsxF3NAO+aw/L3rz0=;
- b=sU3NWQvG688pphS3ZQ4tcMN7w2ff+YWRNa/mh+ebariexmeGOyDYClnyCLGbjIowAD
- XWHj8Vj1R/rB1ay1bUU3blUSGMczmTDDWs8gvCE3t0u2XnePYuD/HGb1k4FhFApcvW+P
- HoioRN4aifi6hxmCIjOT1Lx5gsOX6Q4XZdqT84TjRrwaVRGd49StC6r79bQBrnP5omEm
- 3CO0W7xSGM6oqc0yCtbObUkH/FKIdKfTzEe7bj1IiZ+OFqogOAXKiKjnT87J9b8a6wcI
- kt4HQgXq7ZIVzCncDwllcN7VpTT8GmVacUsxOzvJSuNMg6+uOrFEpQLfoVys69Zt4L1r
- /gEA==
-X-Gm-Message-State: AOAM530/iGLA75IPpYb7VCu+X3V5IXEdkzvfaBElpewnDNwFr4B9+ghL
- 5rg045N3384n5VhKtZyKg3TZzsJyLGFWwA==
-X-Google-Smtp-Source: ABdhPJxhIf7L4xlo7KbMsWY2MgxJ7nxIEw6erhGnLvGMvTliELyeDAEUnp2xlSU1YehoITaY6i+B2w==
-X-Received: by 2002:a05:651c:1246:: with SMTP id
- h6mr3049653ljh.187.1606467881719; 
- Fri, 27 Nov 2020 01:04:41 -0800 (PST)
+ bh=qx7iOvh0aRGZwd25nXi8/wekvnJHBQJRyQ/bXv5hPOU=;
+ b=pVpsCbvlq/Xst/LrGbJ+9Rt3MzGhxkTLhZTfgX9mfjVywvozRkrdzZoPJ5ToJFR4S5
+ tU+9hBtfcnag+xDsImpo/6JvvKXkL/29uakiX2Gk0ya9xJvAHNkFd1Hk7YWIfSew/q7l
+ TGsTMoyLdc78fb9tOvkeqyotjPf4naKJTZxJb/7PDMYZvE6oKlbcAQgWRDeqVrUsXGnD
+ 42dYaQj8IsT29du/gP3cvYIA30pstqdj4ZAwqI+RLHXGRrvAGH4TDcNXD6RWU/efwhAo
+ NBM/9pYTqCjAVztZowAVqRz6sZfWwvH7vHFOaxUgaMGG4CF0YHb0rHcLg6ZxPcx38BZ4
+ WdNA==
+X-Gm-Message-State: AOAM530/eFyOKXGsy14+sMwQm5wyfUgbceM11SPve6iDX8x+Jq5Nwwb+
+ j7ScMF2G1NOZe0R7YQQLQu4P8JaIjchQmA==
+X-Google-Smtp-Source: ABdhPJxciBappxQ5pEVMgruVD+DUt7f5LEdIq7js7RfMyDStSM+Ui1c79UHbMH9+Qaj7x30gUXjwZA==
+X-Received: by 2002:a2e:964b:: with SMTP id z11mr2976039ljh.236.1606467885462; 
+ Fri, 27 Nov 2020 01:04:45 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id g2sm880675lja.87.2020.11.27.01.04.38
+ by smtp.gmail.com with ESMTPSA id g2sm880675lja.87.2020.11.27.01.04.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 27 Nov 2020 01:04:41 -0800 (PST)
+ Fri, 27 Nov 2020 01:04:45 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v6 07/12] luks2: Better error handling when setting up the
- cryptodisk
-Date: Fri, 27 Nov 2020 03:03:39 -0600
-Message-Id: <d8927c6bc4117c8316306c3c8a709d79ff5592e2.1606467382.git.development@efficientek.com>
+Subject: [PATCH v6 08/12] luks2: Error check segment.sector_size
+Date: Fri, 27 Nov 2020 03:03:40 -0600
+Message-Id: <fcd7aadb77d01a0cee804fa4eae02e88466edfb8.1606467382.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1606467382.git.development@efficientek.com>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1606467382.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::241;
- envelope-from=development@efficientek.com; helo=mail-lj1-x241.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::244;
+ envelope-from=development@efficientek.com; helo=mail-lj1-x244.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -79,167 +77,35 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Nov 2020 09:04:48 -0000
-
-First, check to make sure that source disk has a known size. If not, print
-debug message and return error. There are 4 cases where
-GRUB_DISK_SIZE_UNKNOWN is set (biosdisk, obdisk, ofdisk, and uboot), and in
-all those cases processing continues. So this is probably a bit
-conservative. However, 3 of the cases seem pathological, and the other,
-biosdisk, happens when booting from a cd. Since I doubt booting from a LUKS2
-volume on a cd is a big use case, we'll error until someone complains.
-
-Do some sanity checking on data coming from the luks header. If segment.size
-is "dynamic",
-
-Check for errors from grub_strtoull when converting segment size from
-string. If a GRUB_ERR_BAD_NUMBER error was returned, then the string was
-not a valid parsable number, so skip the key. If GRUB_ERR_OUT_OF_RANGE was
-returned, then there was an overflow in converting to a 64-bit unsigned
-integer. So this could be a very large disk (perhaps large raid array).
-In this case, we want to continue to try to use this key so long as the
-source disk's size is greater than this segment size. Otherwise, this is
-an invalid segment, and continue on to the next key.
+X-List-Received-Date: Fri, 27 Nov 2020 09:04:51 -0000
 
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/luks2.c | 80 ++++++++++++++++++++++++++++++++++++++++--
- include/grub/disk.h    | 16 +++++++++
- 2 files changed, 93 insertions(+), 3 deletions(-)
+ grub-core/disk/luks2.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
 diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index b7ed0642e..01f9608e5 100644
+index 01f9608e5..f2313cb0f 100644
 --- a/grub-core/disk/luks2.c
 +++ b/grub-core/disk/luks2.c
-@@ -597,12 +597,26 @@ luks2_recover_key (grub_disk_t source,
-       goto err;
-     }
+@@ -626,6 +626,17 @@ luks2_recover_key (grub_disk_t source,
  
-+  if (source->total_sectors == GRUB_DISK_SIZE_UNKNOWN)
-+    {
-+      /* FIXME: Allow use of source disk, and maybe cause errors in read. */
-+      grub_dprintf ("luks2", "Source disk %s has an unknown size, "
-+			     "conservatively returning error\n", source->name);
-+      ret = grub_error (GRUB_ERR_BUG, "Unknown size of luks2 source device");
-+      goto err;
-+    }
-+
-   /* Try all keyslot */
-   for (i = 0; i < size; i++)
-     {
-+      typeof(source->total_sectors) max_crypt_sectors = 0;
-+
-+      grub_errno = GRUB_ERR_NONE;
-       ret = luks2_get_keyslot (&keyslot, &digest, &segment, json, i);
-       if (ret)
- 	goto err;
-+      if (grub_errno != GRUB_ERR_NONE)
-+	  grub_dprintf ("luks2", "Ignoring unhandled error %d from luks2_get_keyslot\n", grub_errno);
+       grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_UINT64_T"\n", keyslot.slot_key);
  
-       if (keyslot.priority == 0)
- 	{
-@@ -616,11 +630,71 @@ luks2_recover_key (grub_disk_t source,
++      /* Sector size should be one of 512, 1024, 2048, or 4096. */
++      if (!(segment.sector_size == 512 || segment.sector_size == 1024 ||
++	    segment.sector_size == 2048 || segment.sector_size == 4096))
++	{
++	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" sector"
++				 " size %"PRIuGRUB_UINT64_T" is not one of"
++				 " 512, 1024, 2048, or 4096\n",
++				 segment.slot_key, segment.sector_size);
++	  continue;
++	}
++
+       /* Set up disk according to keyslot's segment. */
        crypt->offset_sectors = grub_divmod64 (segment.offset, segment.sector_size, NULL);
        crypt->log_sector_size = sizeof (unsigned int) * 8
- 		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
-+      /* Set to the source disk size, which is the maximum we allow. */
-+      max_crypt_sectors = grub_disk_convert_sector(source,
-+						   source->total_sectors,
-+						   crypt->log_sector_size);
-+
-+      if (max_crypt_sectors < crypt->offset_sectors)
-+	{
-+	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" has offset"
-+				 " %"PRIuGRUB_UINT64_T" which is greater than"
-+				 " source disk size %"PRIuGRUB_UINT64_T","
-+				 " skipping\n",
-+				 segment.slot_key, crypt->offset_sectors,
-+				 max_crypt_sectors);
-+	  continue;
-+	}
-+
-       if (grub_strcmp (segment.size, "dynamic") == 0)
--	crypt->total_sectors = (grub_disk_get_size (source) >> (crypt->log_sector_size - source->log_sector_size))
--			       - crypt->offset_sectors;
-+	crypt->total_sectors = max_crypt_sectors - crypt->offset_sectors;
-       else
--	crypt->total_sectors = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
-+	{
-+	  grub_errno = GRUB_ERR_NONE;
-+	  crypt->total_sectors = grub_strtoull (segment.size, NULL, 10) >> crypt->log_sector_size;
-+	  if (grub_errno == GRUB_ERR_NONE)
-+	    ;
-+	  else if(grub_errno == GRUB_ERR_BAD_NUMBER)
-+	    {
-+	      /* TODO: Unparsable number-string, try to use the whole disk */
-+	      grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" size"
-+				     " \"%s\" is not a parsable number\n",
-+				     segment.slot_key, segment.size);
-+	      continue;
-+	    }
-+	  else if(grub_errno == GRUB_ERR_OUT_OF_RANGE)
-+	    {
-+	      /*
-+	       * There was an overflow in parsing segment.size, so disk must
-+	       * be very large or the string is incorrect.
-+	       */
-+	      grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" size"
-+				     " %s overflowed 64-bit unsigned integer,"
-+				     " the end of the crypto device will be"
-+				     " inaccessible\n",
-+				     segment.slot_key, segment.size);
-+	      if (crypt->total_sectors > max_crypt_sectors)
-+		crypt->total_sectors = max_crypt_sectors;
-+	    }
-+	}
-+
-+      if (crypt->total_sectors == 0)
-+	{
-+	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" has zero"
-+				 " sectors, skipping\n",
-+				 segment.slot_key);
-+	  continue;
-+	}
-+      else if (max_crypt_sectors < (crypt->offset_sectors + crypt->total_sectors))
-+	{
-+	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\" has last"
-+				 " data position greater than source disk size,"
-+				 " the end of the crypto device will be"
-+				 " inaccessible\n",
-+				 segment.slot_key);
-+	  /* Allow decryption up to the end of the source disk. */
-+	  crypt->total_sectors = max_crypt_sectors - crypt->offset_sectors;
-+	}
- 
-       ret = luks2_decrypt_key (candidate_key, source, crypt, &keyslot,
- 			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
-diff --git a/include/grub/disk.h b/include/grub/disk.h
-index 132a1bb75..1a9e8fcf4 100644
---- a/include/grub/disk.h
-+++ b/include/grub/disk.h
-@@ -174,6 +174,22 @@ typedef struct grub_disk_memberlist *grub_disk_memberlist_t;
- /* Return value of grub_disk_get_size() in case disk size is unknown. */
- #define GRUB_DISK_SIZE_UNKNOWN	 0xffffffffffffffffULL
- 
-+/* Convert sector number from disk sized sectors to a log-size sized sector. */
-+static inline grub_disk_addr_t
-+grub_disk_convert_sector (grub_disk_t disk,
-+			  grub_disk_addr_t sector,
-+			  grub_size_t log_sector_size)
-+{
-+  if (disk->log_sector_size < log_sector_size)
-+    {
-+      /* Round up to the nearest log_sector_size sized sector. */
-+      sector += 1ULL << ((log_sector_size / disk->log_sector_size) - 1);
-+      return sector >> (log_sector_size - disk->log_sector_size);
-+    }
-+  else
-+    return sector << (disk->log_sector_size - log_sector_size);
-+}
-+
- /* Convert to GRUB native disk sized sector from disk sized sector. */
- static inline grub_disk_addr_t
- grub_disk_from_native_sector (grub_disk_t disk, grub_disk_addr_t sector)
 -- 
 2.27.0
 
