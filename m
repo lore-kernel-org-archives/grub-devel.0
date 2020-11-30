@@ -1,70 +1,41 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kiZgd-0005Mh-Qo
-	for mharc-grub-devel@gnu.org; Fri, 27 Nov 2020 04:05:03 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33118)
+	id 1kjkNv-0006Re-5Z
+	for mharc-grub-devel@gnu.org; Mon, 30 Nov 2020 09:42:42 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55606)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZgc-0005JH-D2
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:05:02 -0500
-Received: from mail-lj1-x242.google.com ([2a00:1450:4864:20::242]:37814)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kiZga-0005b0-NU
- for grub-devel@gnu.org; Fri, 27 Nov 2020 04:05:02 -0500
-Received: by mail-lj1-x242.google.com with SMTP id z1so5136980ljn.4
- for <grub-devel@gnu.org>; Fri, 27 Nov 2020 01:05:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=8eIy/X8FEHV1cOrB7HFLt1XCPU34z2sGj4uDbTYgxmQ=;
- b=zkhOR7FCBDLizV25j3i511opxBt9wmnNPHplPhJ6QcDzQz04rE5sitxJXLE3z7T4kK
- 4DlXEv+YFLnVz3QvVL1cHJWY3kO+pVUP4VQWLB/Q9ODJL9V6YpIncitRC84EeiB0IxcS
- 44ZT4I88FWV7qkOjs9aA3xOww/Ov1KqnSFdyeLCcGngD5/vfqCjfkzeUcWMxch2k+Uqf
- rfMM5UfTPIADnJQv0R7GOXeVJ3EOrb681Cmqxy133798WS7jVMwQc5uG/wx8y4vd1fOK
- LyjUXcMEE9SpJlJYeXpo3KZ2L0Md3rvdel0ZBisBH+Di8X5yiENAtcCgyfnnnm7F9FTk
- R0sg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=8eIy/X8FEHV1cOrB7HFLt1XCPU34z2sGj4uDbTYgxmQ=;
- b=mDoujoavYeF1gJJCJtg9IvotGdJ7F3cFIEKdAAXNyzbMEcyVa2hQ4wSkuB/qn/p6m4
- TC8JlzT+Vt0Hj2kg+rGs3wBP2v2b1ziA27w3bQ+CHjbviNlE8UNDUoSdwzybk4W6URuv
- VCL5hsqbx/Yg+Zm8OCL0ziqeV3BenuZ5o1G26gqZyEai04QbX6tCZdtVRZRJsrPboPHn
- HBARcwT98r8iEysNX9WYDq5dyFihPomfXoOD+naYMlbq1tx5mW8nv5rYYqOtqOSjPlQg
- P/qRpI4EkXag1tmz56FQicv/LYqaE+RjCk8+hDYsCbSUIaqOOAd1rCVwYaOtH09nfduk
- knHQ==
-X-Gm-Message-State: AOAM53164KSsgYZ0f2CYveVnjCdzzc2Y/bekc3cWNjkeUWzAP3Sl4d/Z
- +NTd8aT+iq2N8O7aiT1frFF0MTqGtwLkYw==
-X-Google-Smtp-Source: ABdhPJzSgJkPXZTnCUsx0DI0xd0ZRwEeCHkNB62AvWJ2/d3NuXYDGLN0rOQonzryQO36qhhMOpWQUA==
-X-Received: by 2002:a2e:2a01:: with SMTP id q1mr3018803ljq.167.1606467898767; 
- Fri, 27 Nov 2020 01:04:58 -0800 (PST)
-Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id g2sm880675lja.87.2020.11.27.01.04.55
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 27 Nov 2020 01:04:58 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org
-Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
- Glenn Washburn <development@efficientek.com>
-Subject: [PATCH v6 12/12] luks2: Use grub_log2ull to calculate log_sector_size
- and improve readability
-Date: Fri, 27 Nov 2020 03:03:44 -0600
-Message-Id: <7050a4ace69fdfd72e762233b4ec717c9cb28ff9.1606467382.git.development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1606467382.git.development@efficientek.com>
-References: <cover.1604723348.git.development@efficientek.com>
- <cover.1606467382.git.development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1kjkNt-0006Px-32
+ for grub-devel@gnu.org; Mon, 30 Nov 2020 09:42:33 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:59010)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1kjkNq-0004v8-VN
+ for grub-devel@gnu.org; Mon, 30 Nov 2020 09:42:32 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:33628 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2085723AbgK3OmS (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 30 Nov 2020 15:42:18 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Mon, 30 Nov 2020 15:42:14 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: Glenn Washburn <development@efficientek.com>
+Cc: grub-devel@gnu.org
+Subject: Re: [PATCH] disk: Move hardcoded max disk size literal to a
+ GRUB_DISK_MAX_SECTORS in disk.h
+Message-ID: <20201130144214.tamzdgvu5q5dzbhd@tomti.i.net-space.pl>
+References: <20201127083624.3482953-1-development@efficientek.com>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::242;
- envelope-from=development@efficientek.com; helo=mail-lj1-x242.google.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20201127083624.3482953-1-development@efficientek.com>
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -78,28 +49,70 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 27 Nov 2020 09:05:02 -0000
+X-List-Received-Date: Mon, 30 Nov 2020 14:42:33 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
----
- grub-core/disk/luks2.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+On Fri, Nov 27, 2020 at 02:36:23AM -0600, Glenn Washburn wrote:
+> There is a hardcoded maximum disk size that can be read or written from,
+> currently set at 1EiB in grub_disk_adjust_range. Move the literal into a
+> macro in disk.h, so our assumptions are more visible. This hard coded limit
+> does not prevent using larger disks, just grub won't read/write past the
+> limit. The comment accompanying this restriction didn't quite make sense to
+> me, so its been modified.
+>
+> Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  grub-core/kern/disk_common.c | 13 +++++++------
+>  include/grub/disk.h          |  6 ++++++
+>  2 files changed, 13 insertions(+), 6 deletions(-)
+>
+> diff --git a/grub-core/kern/disk_common.c b/grub-core/kern/disk_common.c
+> index 5b92f670b..d20ed20d2 100644
+> --- a/grub-core/kern/disk_common.c
+> +++ b/grub-core/kern/disk_common.c
+> @@ -32,13 +32,14 @@ grub_disk_adjust_range (grub_disk_t disk, grub_disk_addr_t *sector,
+>    /* Transform total_sectors to number of 512B blocks.  */
+>    total_sectors = grub_disk_from_native_sector (disk, disk->total_sectors);
+>
+> -  /* Some drivers have problems with disks above reasonable.
+> -     Treat unknown as 1EiB disk. While on it, clamp the size to 1EiB.
+> -     Just one condition is enough since GRUB_DISK_UNKNOWN_SIZE << ls is always
+> -     above 9EiB.
+> +  /*
+> +     Some drivers have problems with disks above reasonable sizes.
+> +     Clamp the size to GRUB_DISK_MAX_SECTORS. Just one condition is enough
+> +     since GRUB_DISK_UNKNOWN_SIZE is always above GRUB_DISK_MAX_SECTORS,
+> +     assuming a maximum 4KiB sector size.
+>    */
+> -  if (total_sectors > (1ULL << 51))
+> -    total_sectors = (1ULL << 51);
+> +  if (total_sectors > GRUB_DISK_MAX_SECTORS)
+> +    total_sectors = GRUB_DISK_MAX_SECTORS;
+>
+>    if ((total_sectors <= *sector
+>         || ((*offset + size + GRUB_DISK_SECTOR_SIZE - 1)
+> diff --git a/include/grub/disk.h b/include/grub/disk.h
+> index 1a9e8fcf4..0bf08091f 100644
+> --- a/include/grub/disk.h
+> +++ b/include/grub/disk.h
+> @@ -157,6 +157,12 @@ struct grub_disk_memberlist
+>  typedef struct grub_disk_memberlist *grub_disk_memberlist_t;
+>  #endif
+>
+> +/*
+> +   Some drivers have problems with disks above reasonable sizes.
+> +   Set max disk size at 1EiB.
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index c2129f929..173a14197 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -639,8 +639,7 @@ luks2_recover_key (grub_disk_t source,
- 
-       /* Set up disk according to keyslot's segment. */
-       crypt->offset_sectors = grub_divmod64 (segment.offset, segment.sector_size, NULL);
--      crypt->log_sector_size = sizeof (unsigned int) * 8
--		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
-+      crypt->log_sector_size = grub_log2ull (segment.sector_size);
-       /* Set to the source disk size, which is the maximum we allow. */
-       max_crypt_sectors = grub_disk_convert_sector(source,
- 						   source->total_sectors,
--- 
-2.27.0
+The comment is formatted incorrectly [1].
 
+> +*/
+> +#define GRUB_DISK_MAX_SECTORS	(1ULL << (60 - 9))
+> +
+>  /* The sector size.  */
+>  #define GRUB_DISK_SECTOR_SIZE	0x200
+>  #define GRUB_DISK_SECTOR_BITS	9
+
+Please move the constant below these definitions and do this:
+  #define GRUB_DISK_MAX_SECTORS		(1ULL << (60 - GRUB_DISK_SECTOR_BITS))
+
+[1] https://www.gnu.org/software/grub/manual/grub-dev/grub-dev.html#Comments
 
