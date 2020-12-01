@@ -1,72 +1,42 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kjyhW-00031Z-Cf
-	for mharc-grub-devel@gnu.org; Tue, 01 Dec 2020 00:59:46 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:41714)
+	id 1kk11y-0003BT-LV
+	for mharc-grub-devel@gnu.org; Tue, 01 Dec 2020 03:29:02 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38736)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kjyhS-000305-P1
- for grub-devel@gnu.org; Tue, 01 Dec 2020 00:59:43 -0500
-Received: from mail-lj1-x241.google.com ([2a00:1450:4864:20::241]:35946)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kjyhO-0000kD-RO
- for grub-devel@gnu.org; Tue, 01 Dec 2020 00:59:42 -0500
-Received: by mail-lj1-x241.google.com with SMTP id i17so922264ljd.3
- for <grub-devel@gnu.org>; Mon, 30 Nov 2020 21:59:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=Zhh5qrzhHslecboTWBEK320hwwNVq4lMzR4o8LEcE2A=;
- b=w9Z9X9Y5JCWh8PgFG7lrWBGlb/Aj57jxSwF4BM1BpXXK92VCbUzC7UvwPj8Z/qjNi7
- tfDpEaxIBQZpfBc1Iw/N52gpcRYSS1vMqVOjja34UL0z8rE3/R/xtr66zB4+JHmHsIfq
- iJTd9OI2odY0kyqwqfxTpriIvBR1ZAYShkBJjddMTxcYyIgFx5hlYeMFZOzf+Tf+7M7W
- gk/zbr8VWqFK+0Hh60mLmqOswqza95R5znRPts1XwwIj9uuOpAMVNN2Ydvf8mqV31YYa
- W0uxMtFg4Xej84/G3P6aKKLVVB+Mx0PhfIr6tnQjDWHtGIz+4FI9hil3nc7pox123d57
- M+Fg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=Zhh5qrzhHslecboTWBEK320hwwNVq4lMzR4o8LEcE2A=;
- b=OhC61V60hdb2YpBYCF/eZ++2Odgm/F2NYZwGGrZwSytLzzuMVYpigZHQ1wbaEka9nT
- 5zpl5tXh2MBJdw7H5ohQs70dcVto0vFOOM/Cqj4b8RVsuP7nKH1+xRSU52RqR9PSGBFH
- XgFkMaCYbBV0mgnTJ+T0ke/2Y0L3Qh+bev/EPsAgV15EWk10sUwTmp6l2V6EOza7Hy0V
- /I9pnUpihvRWzhekxsGCxokAX4beRGtWqsZ8lUyuKz2MQZkOUarksyasAOUxBOvjzKAo
- GlUlaHkSD7qIRBdmykhKp4oXEihmMEgnT0xlslTFLf7DKVEE8s13KGNqqqjBnl7uNs1F
- 5afg==
-X-Gm-Message-State: AOAM531KOxY3WikE6eG+8liJ1JwRDFCm8R4KW65Ma8FphdR9D2h4V2ZJ
- MyrqwTf/Ud7L7ZSS6Alcrk46gcf5wV3/lA==
-X-Google-Smtp-Source: ABdhPJxOuWz6qTrQjNmpiGpLzvnqlfnXz1GsttnL+gnNLr9bq9kOdbQ5LI/fMHdNARt6Chd/SBXm+w==
-X-Received: by 2002:a2e:6e14:: with SMTP id j20mr523766ljc.372.1606802375731; 
- Mon, 30 Nov 2020 21:59:35 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id m8sm85081lfg.134.2020.11.30.21.59.34
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2020 21:59:35 -0800 (PST)
-Date: Mon, 30 Nov 2020 23:59:24 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org
-Cc: development@efficientek.com, Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH v2 0/2] error: Do compile-time format string checking on
- grub_error.
-Message-ID: <20201130235924.2ac12454@crass-HP-ZBook-15-G2>
-In-Reply-To: <20201123033123.06a69b1e@crass-HP-ZBook-15-G2>
-References: <20201005061739.640766-1-development@efficientek.com>
- <cover.1604812408.git.development@efficientek.com>
- <20201123033123.06a69b1e@crass-HP-ZBook-15-G2>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1kk11x-0003BL-5M
+ for grub-devel@gnu.org; Tue, 01 Dec 2020 03:29:01 -0500
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:39265 helo=mx1.molgen.mpg.de)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1kk11u-0001OH-Uo
+ for grub-devel@gnu.org; Tue, 01 Dec 2020 03:29:00 -0500
+Received: from [192.168.0.4] (ip5f5af43d.dynamic.kabel-deutschland.de
+ [95.90.244.61])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+ (No client certificate requested) (Authenticated sender: pmenzel)
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id 7A812206462BD
+ for <grub-devel@gnu.org>; Tue,  1 Dec 2020 09:28:46 +0100 (CET)
+References: <7EE9AFFB-E060-4A95-A5E7-1FD561B2EB45@getmailspring.com>
+Subject: Fwd: [coreboot] Upcoming virtual OSFC 2020
+To: The development of GNU GRUB <grub-devel@gnu.org>
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+X-Forwarded-Message-Id: <7EE9AFFB-E060-4A95-A5E7-1FD561B2EB45@getmailspring.com>
+Message-ID: <7c09d87c-65d0-c66e-2675-d6d05f28484f@molgen.mpg.de>
+Date: Tue, 1 Dec 2020 09:28:45 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.5.0
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::241;
- envelope-from=development@efficientek.com; helo=mail-lj1-x241.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+In-Reply-To: <7EE9AFFB-E060-4A95-A5E7-1FD561B2EB45@getmailspring.com>
+Content-Type: multipart/mixed; boundary="------------021E212A89B4825F3A2AABBD"
+Content-Language: en-US
+Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
+ helo=mx1.molgen.mpg.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, HTML_MESSAGE=0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -80,60 +50,160 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 01 Dec 2020 05:59:44 -0000
+X-List-Received-Date: Tue, 01 Dec 2020 08:29:01 -0000
 
-On Mon, 23 Nov 2020 03:31:23 -0600
-Glenn Washburn <development@efficientek.com> wrote:
+This is a multi-part message in MIME format.
+--------------021E212A89B4825F3A2AABBD
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-> On Sat,  7 Nov 2020 23:26:17 -0600
-> Glenn Washburn <development@efficientek.com> wrote:
-> 
-> > I've separated this into two patches from the previous one, but
-> > nothing else has changed (except the commit message). I think at
-> > least the first patch should be applied. Since I don't have a setup
-> > to test every architecture+platform build of grub, I can't gaurantee
-> > that the second patch won't cause a build error on some other
-> > architecture+platform combo. However, if it does, I'll bet it'll get
-> > fixed quickly.  However, for that reason, I suggest the second patch
-> > be applied after the 2.06 release (might be moot at this point).
-> > This series has successfully built for me for i386-pc and
-> > x86_64-efi.
-> > 
-> 
-> Daniel, have you had a chance to take a look at these?  If so, is
-> there anything I can do to help get these merged?
+Dear GRUB folks,
 
-Disregard this patch series. There are some issues with it. I've
-re-done the series as many patches that can stand on their own, so they
-can get merged in piece meal.  I'll start a new thread for them.
 
-Glenn
+Maybe some of you are interested in Open Source Firmware Conference.
 
-> 
-> > Glenn Washburn (2):
-> >   error: Fix issues mostly related to incorrect length modifiers in
-> >     calls to grub_error().
-> >   error: Do compile-time format string checking on grub_error.
-> > 
-> >  grub-core/commands/pgp.c           |  2 +-
-> >  grub-core/disk/ata.c               |  4 ++--
-> >  grub-core/disk/cryptodisk.c        | 14 ++++++++------
-> >  grub-core/disk/dmraid_nvidia.c     |  2 +-
-> >  grub-core/disk/luks2.c             |  6 +++---
-> >  grub-core/efiemu/i386/loadcore64.c |  3 ++-
-> >  grub-core/fs/hfsplus.c             |  3 ++-
-> >  grub-core/fs/zfs/zfs.c             |  2 +-
-> >  grub-core/kern/efi/efi.c           |  2 +-
-> >  grub-core/kern/efi/mm.c            |  2 +-
-> >  grub-core/kern/x86_64/dl.c         |  2 +-
-> >  grub-core/loader/efi/chainloader.c |  4 ++--
-> >  grub-core/loader/i386/bsd.c        |  3 ++-
-> >  grub-core/loader/i386/pc/linux.c   |  4 ++--
-> >  grub-core/net/tftp.c               |  2 +-
-> >  grub-core/parttool/msdospart.c     |  4 ++--
-> >  grub-core/script/lexer.c           |  2 +-
-> >  grub-core/video/bochs.c            |  4 ++--
-> >  include/grub/err.h                 |  3 ++-
-> >  19 files changed, 37 insertions(+), 31 deletions(-)
-> > 
+
+Kind regards,
+
+Paul
+
+--------------021E212A89B4825F3A2AABBD
+Content-Type: message/rfc822;
+ name="[coreboot] Upcoming virtual OSFC 2020.eml"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: attachment;
+ filename="[coreboot] Upcoming virtual OSFC 2020.eml"
+
+Return-Path: <coreboot-bounces@coreboot.org>
+Received: from mx.molgen.mpg.de (mx.molgen.mpg.de [141.14.17.8])
+	 by tldr.molgen.mpg.de (Cyrus 2.5.3) with LMTPA;
+	 Mon, 30 Nov 2020 19:53:04 +0100
+X-Sieve: CMU Sieve 2.4
+Received: from b1241.mx.srv.dfn.de (b1241.mx.srv.dfn.de [194.95.234.62])
+	(using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by mx2.molgen.mpg.de (Postfix) with ESMTPS id 90D4B20646226
+	for <pmenzel@molgen.mpg.de>; Mon, 30 Nov 2020 19:53:04 +0100 (CET)
+Received: from localhost (localhost [127.0.0.1])
+	by b1241.mx.srv.dfn.de (Postfix) with ESMTP id 8A3255FF
+	for <pmenzel@molgen.mpg.de>; Mon, 30 Nov 2020 19:53:04 +0100 (CET)
+X-Virus-Scanned: Debian amavisd-new at mgw1-tub.srv.dfn.de
+Authentication-Results: mgw1-tub.srv.dfn.de (amavisd-new);
+	dkim=fail (2048-bit key) reason="fail (message has been altered)"
+	header.d=9elements.com
+Received: from b1241.mx.srv.dfn.de ([127.0.0.1])
+	by localhost (mgw1-tub.srv.dfn.de [127.0.0.1]) (amavisd-new, port 20030)
+	with ESMTP id t9hn8Pd20VO9 for <pmenzel@molgen.mpg.de>;
+	Mon, 30 Nov 2020 19:53:02 +0100 (CET)
+Received: from coreboot.org (coreboot.org [78.46.105.101])
+	by b1241.mx.srv.dfn.de (Postfix) with ESMTPS
+	for <pmenzel@molgen.mpg.de>; Mon, 30 Nov 2020 19:53:02 +0100 (CET)
+Received: from authenticated-user (PRIMARY_HOSTNAME [PUBLIC_IP])
+	by coreboot.org (Postfix) with ESMTPA id CE32710C0C09;
+	Mon, 30 Nov 2020 18:52:48 +0000 (UTC)
+Received: from authenticated-user (PRIMARY_HOSTNAME [PUBLIC_IP])
+	by coreboot.org (Postfix) with ESMTP id CF79E10C0C01
+	for <seabios@seabios.org>; Mon, 30 Nov 2020 18:33:25 +0000 (UTC)
+Received: from authenticated-user (PRIMARY_HOSTNAME [PUBLIC_IP])
+        for <seabios@seabios.org>; Mon, 30 Nov 2020 10:33:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=9elements.com; s=google;
+        h=date:from:to:message-id:subject:mime-version;
+        bh=VBZap1G0nxsDxswNTzDxcqeAv2SDALuMiB8zIA9V6vo=;
+        b=gQQ9MHuSVhWPrmGyjwEtlWRHyeXAxs1+3qnkicdmiutlSlunnVVenpgM0l+l7b3SAw
+         L/kCPFCrz1xwDsTjar4Q3XS1ZDJOIfnnx47t1ZG1cbkaJBjJxm8FNVrtLr/ktg32eqRr
+         IkijaWGh05RBJGcHhj6DG2h3NvJEu9UVNw1ywB88qnIdn9p5QDQSfz60ckvRxtLYUL6u
+         +ja44jcVvRtx/WIG5L52ZemE/JE3T7kfCUP54Vx4ucjSqxQztFQB8YRpWFNsSfjV6f9U
+         JrWbyttvBnXI+L8SjnVS3wr6XXwbEX/AjQ0uV7x/cfHJS7j8H+t/UKa3M2iniKvzCn4s
+         RlJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:date:from:to:message-id:subject:mime-version;
+        bh=VBZap1G0nxsDxswNTzDxcqeAv2SDALuMiB8zIA9V6vo=;
+        b=FVDY5PNcx1eLRpfRa6pHE7rPRT7ng8N6WI+JHaso2ZH9N2c0j8LEr+zpfmuWP+xFCA
+         sPTIAJ4+tUwWJICQVSi3Gbl8CyjCmvCM9u8h3A3CZrMmgiH+13Bh2SbtqPR2pe+ORZuC
+         GShCOHg98gmXIBJg8QvE0d7pRzQO18QJcx0PSTHvIPbB7cbbwhC2nqUC85xnOyUOztxC
+         86csy4yt0hPQK8bENn41RstTIhzqSE/Xosk1tNoiMKNVRcc7Hbz68DKecBrePZo9mo/N
+         OXZUTnuFm4pKBrDILzstTEWAXSweaBzjqCtUmEwL96qFIbtTho8rl9SrcFQK8sIFfAQj
+         Q1aA==
+X-Gm-Message-State: AOAM533xcv8lwnDSzmFVpvN+Uq5muntJU2B3mSlVjAN77bGZeTBmHUvq
+	9V5nGPlj3hCIuwb0nXoZJ/VrEg==
+X-Google-Smtp-Source: ABdhPJwQZUYrgvWrmQeoFvdcDstYYkwSPNnPtblvILBBRZKrIrn/cnjvbji7K061xnR0+hDbS21APg==
+X-Received: by 2002:adf:e541:: with SMTP id z1mr30849063wrm.389.1606761205383;
+        Mon, 30 Nov 2020 10:33:25 -0800 (PST)
+Received: from authenticated-user (PRIMARY_HOSTNAME [PUBLIC_IP])
+        by smtp.gmail.com with ESMTPSA id a65sm185750wmc.35.2020.11.30.10.33.23
+        (version=TLS1_2 cipher=ECDHE-ECDSA-CHACHA20-POLY1305 bits=256/256);
+        Mon, 30 Nov 2020 10:33:24 -0800 (PST)
+Date: Mon, 30 Nov 2020 19:33:23 +0100
+From: Philipp Deppenwiese <philipp.deppenwiese@9elements.com>
+To: "=?utf-8?Q?coreboot=40coreboot.org?=" <coreboot@coreboot.org>,
+ "=?utf-8?Q?flashrom=40flashrom.org?=" <flashrom@flashrom.org>,
+ "=?utf-8?Q?seabios=40seabios.org?=" <seabios@seabios.org>,
+ "=?utf-8?Q?openbmc=40lists.ozlabs.org?=" <openbmc@lists.ozlabs.org>
+Message-ID: <7EE9AFFB-E060-4A95-A5E7-1FD561B2EB45@getmailspring.com>
+MIME-Version: 1.0
+X-MailFrom: philipp.deppenwiese@9elements.com
+X-Mailman-Rule-Hits: nonmember-moderation
+X-Mailman-Rule-Misses: dmarc-mitigation; no-senders; approved; emergency; loop; banned-address; member-moderation; header-match-seabios.seabios.org-0; header-match-seabios.seabios.org-1
+Message-ID-Hash: YPLRCP2NS2NKPDRPGVJ4FL3YNWQHNZH2
+X-Message-ID-Hash: YPLRCP2NS2NKPDRPGVJ4FL3YNWQHNZH2
+X-Mailman-Approved-At: Mon, 30 Nov 2020 18:52:28 +0000
+X-Mailman-Version: 3.3.2b1
+Precedence: list
+Subject: [coreboot] Upcoming virtual OSFC 2020
+List-Id: coreboot project mailing list <coreboot.coreboot.org>
+Archived-At: <https://mail.coreboot.org/hyperkitty/list/coreboot@coreboot.org/message/YPLRCP2NS2NKPDRPGVJ4FL3YNWQHNZH2/>
+List-Archive: <https://mail.coreboot.org/hyperkitty/list/coreboot@coreboot.org/>
+List-Help: <mailto:coreboot-request@coreboot.org?subject=help>
+List-Post: <mailto:coreboot@coreboot.org>
+List-Subscribe: <mailto:coreboot-join@coreboot.org>
+List-Unsubscribe: <mailto:coreboot-leave@coreboot.org>
+Content-Type: multipart/mixed; boundary="===============0449355524442325210=="
+X-Spamd-Bar: +
+Authentication-Results: coreboot.org;
+	auth=pass smtp.auth=mailman@coreboot.org smtp.mailfrom=coreboot-bounces@coreboot.org
+
+--===============0449355524442325210==
+Content-Type: multipart/alternative; boundary="5fc53af3_716e4fa6_59a10"
+
+--5fc53af3_716e4fa6_59a10
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+Hello people,
+
+This is a last reminder on the upcoming OSFC 2020 (www.osfc.io) which will start tomorrow noon CET.
+If you are interested in attending the conference, please get your tickets via https://hopin.com/events/osfc-2020
+
+Best regards,
+Philipp
+
+--5fc53af3_716e4fa6_59a10
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+<div>Hello people,</div><br><div>This is a last reminder on the upcoming =
+OS=46C 2020 (www.osfc.io) which will start tomorrow noon CET.</div><div><=
+div>If you are interested in attending the conference, please get your ti=
+ckets via <a href=3D=22https://hopin.com/events/osfc-2020=22 title=3D=22h=
+ttps://hopin.com/events/osfc-2020=22>https://hopin.com/events/osfc-2020</=
+a></div></div><br><div>Best regards,</div><div>Philipp</div>
+--5fc53af3_716e4fa6_59a10--
+
+--===============0449355524442325210==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+_______________________________________________
+coreboot mailing list -- coreboot@coreboot.org
+To unsubscribe send an email to coreboot-leave@coreboot.org
+
+--===============0449355524442325210==--
+
+--------------021E212A89B4825F3A2AABBD--
 
