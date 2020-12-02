@@ -1,35 +1,34 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kkTEu-0000Jy-9P
-	for mharc-grub-devel@gnu.org; Wed, 02 Dec 2020 09:36:16 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36284)
+	id 1kkTTg-0006wZ-AM
+	for mharc-grub-devel@gnu.org; Wed, 02 Dec 2020 09:51:32 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40750)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kkTEs-0000Gg-ME
- for grub-devel@gnu.org; Wed, 02 Dec 2020 09:36:14 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:34658)
+ id 1kkTTe-0006wB-SA
+ for grub-devel@gnu.org; Wed, 02 Dec 2020 09:51:30 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:34686)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kkTEq-0004zb-TW
- for grub-devel@gnu.org; Wed, 02 Dec 2020 09:36:14 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39254 "EHLO
+ id 1kkTTc-0007Ay-Mh
+ for grub-devel@gnu.org; Wed, 02 Dec 2020 09:51:30 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:39280 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S151513AbgLBOgI (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 2 Dec 2020 15:36:08 +0100
+ id S151513AbgLBOvX (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 2 Dec 2020 15:51:23 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 2 Dec 2020 15:36:06 +0100
+Date: Wed, 2 Dec 2020 15:51:21 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] loopback: Do not automaticaly replace existing loopback
- dev, error instead
-Message-ID: <20201202143606.iqbzfxk3ug6bvf23@tomti.i.net-space.pl>
-References: <20201127083624.3482953-1-development@efficientek.com>
- <20201127083624.3482953-2-development@efficientek.com>
+Subject: Re: [PATCH] fs: Fix block lists not being able to address to end of
+ disk sometimes
+Message-ID: <20201202145121.uxepmuvb6gxnn26q@tomti.i.net-space.pl>
+References: <20201123092742.2599149-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20201127083624.3482953-2-development@efficientek.com>
+In-Reply-To: <20201123092742.2599149-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,53 +49,16 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Dec 2020 14:36:15 -0000
+X-List-Received-Date: Wed, 02 Dec 2020 14:51:31 -0000
 
-On Fri, Nov 27, 2020 at 02:36:24AM -0600, Glenn Washburn wrote:
-> If there is a loopback device with the same name as the one to be created,
-> instead of closing the old one and replacing it with the new one, return an
-> error instead. If the loopback device was created, its probably being used
-> by something and just replacing it may cause grub to loop forever. This
-> fixes obvious problems like `loopback d (d)/somefile'. Its not too onerous
-> to force the user to delete the loopback first with the `-d' switch.
+On Mon, Nov 23, 2020 at 03:27:42AM -0600, Glenn Washburn wrote:
+> When checking if a block list goes past the end of the disk, make sure
+> the total size of the disk is in grub native sector sizes, otherwise there
+> will be blocks at the end of the disk unaccessible by block lists.
 >
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  grub-core/disk/loopback.c | 15 +++++----------
->  1 file changed, 5 insertions(+), 10 deletions(-)
->
-> diff --git a/grub-core/disk/loopback.c b/grub-core/disk/loopback.c
-> index 0f58d8622..d77584855 100644
-> --- a/grub-core/disk/loopback.c
-> +++ b/grub-core/disk/loopback.c
-> @@ -98,18 +98,13 @@ grub_cmd_loopback (grub_extcmd_context_t ctxt, int argc, char **args)
->    if (! file)
->      return grub_errno;
->
-> -  /* First try to replace the old device.  */
-> +  /* Check that a device with requested name does not already exist.  */
->    for (newdev = loopback_list; newdev; newdev = newdev->next)
->      if (grub_strcmp (newdev->devname, args[0]) == 0)
 
-Could you move this check before grub_file_open() call? Then you do not
-need to open and close file for nothing.
-
-> -      break;
-> -
-> -  if (newdev)
-> -    {
-> -      grub_file_close (newdev->file);
-> -      newdev->file = file;
-> -
-> -      return 0;
-> -    }
-> +      {
-> +	ret = grub_error(GRUB_ERR_BAD_ARGUMENT, "device name already exists");
-> +	goto fail;
-> +      }
->
->    /* Unable to replace it, make a new entry.  */
->    newdev = grub_malloc (sizeof (struct grub_loopback));
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
