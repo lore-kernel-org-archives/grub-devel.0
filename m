@@ -1,35 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kkVsF-0006D2-Ib
-	for mharc-grub-devel@gnu.org; Wed, 02 Dec 2020 12:25:03 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59954)
+	id 1kkW4e-00040h-67
+	for mharc-grub-devel@gnu.org; Wed, 02 Dec 2020 12:37:52 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:35844)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kkVsA-0006A8-LB
- for grub-devel@gnu.org; Wed, 02 Dec 2020 12:24:59 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:34997)
+ id 1kkW4c-00040Z-MA
+ for grub-devel@gnu.org; Wed, 02 Dec 2020 12:37:50 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:35030)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kkVs8-000823-Qs
- for grub-devel@gnu.org; Wed, 02 Dec 2020 12:24:58 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:39540 "EHLO
+ id 1kkW4b-00022a-0Q
+ for grub-devel@gnu.org; Wed, 02 Dec 2020 12:37:50 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:39560 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S151489AbgLBRYy (ORCPT <rfc822;grub-devel@gnu.org>);
- Wed, 2 Dec 2020 18:24:54 +0100
+ id S151489AbgLBRho (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 2 Dec 2020 18:37:44 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Wed, 2 Dec 2020 18:24:51 +0100
+Date: Wed, 2 Dec 2020 18:37:42 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v6 03/12] luks2: Remove unused argument in grub_error
-Message-ID: <20201202172451.2qeckep75fxliy2w@tomti.i.net-space.pl>
+Subject: Re: [PATCH v6 04/12] cryptodisk: Replace some literals with
+ constants in grub_cryptodisk_endecrypt
+Message-ID: <20201202173742.jg2a2xkazzqvqzck@tomti.i.net-space.pl>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1606467382.git.development@efficientek.com>
- <8527be145fcccf8b8acd155102cd66248141c794.1606467382.git.development@efficientek.com>
+ <1a248b679bdc8244284f0bc4b6d926860f7e7865.1606467382.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <8527be145fcccf8b8acd155102cd66248141c794.1606467382.git.development@efficientek.com>
+In-Reply-To: <1a248b679bdc8244284f0bc4b6d926860f7e7865.1606467382.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,12 +51,83 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Dec 2020 17:25:00 -0000
+X-List-Received-Date: Wed, 02 Dec 2020 17:37:50 -0000
 
-On Fri, Nov 27, 2020 at 03:03:35AM -0600, Glenn Washburn wrote:
+On Fri, Nov 27, 2020 at 03:03:36AM -0600, Glenn Washburn wrote:
+> This should improve readability of code by providing clues as to what the
+> value represents. The new macro GRUB_TYPE_BITS(type) returns the number of
+> bits allocated for type. Also add GRUB_TYPE_U_MAX/MIN(type) macros to get
+> the max/min values for an unsigned number with size of type.
+
+Two separate patches please...
+
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> ---
+>  grub-core/disk/cryptodisk.c | 13 +++++++------
+>  include/grub/types.h        |  5 +++++
+>  2 files changed, 12 insertions(+), 6 deletions(-)
+>
+> diff --git a/grub-core/disk/cryptodisk.c b/grub-core/disk/cryptodisk.c
+> index 473c93976..31b73c535 100644
+> --- a/grub-core/disk/cryptodisk.c
+> +++ b/grub-core/disk/cryptodisk.c
+> @@ -284,22 +284,23 @@ grub_cryptodisk_endecrypt (struct grub_cryptodisk *dev,
+>  	  iv[1] = grub_cpu_to_le32 (sector >> 32);
+>  	  /* FALLTHROUGH */
+>  	case GRUB_CRYPTODISK_MODE_IV_PLAIN:
+> -	  iv[0] = grub_cpu_to_le32 (sector & 0xFFFFFFFF);
+> +	  iv[0] = grub_cpu_to_le32 (sector & GRUB_TYPE_U_MAX (iv[0]));
+>  	  break;
+>  	case GRUB_CRYPTODISK_MODE_IV_BYTECOUNT64:
+> -	  iv[1] = grub_cpu_to_le32 (sector >> (32 - dev->log_sector_size));
+> +	  iv[1] = grub_cpu_to_le32 (sector >> (GRUB_TYPE_BITS (iv[1])
+> +					       - dev->log_sector_size));
+>  	  iv[0] = grub_cpu_to_le32 ((sector << dev->log_sector_size)
+> -				    & 0xFFFFFFFF);
+> +				    & GRUB_TYPE_U_MAX (iv[0]));
+>  	  break;
+>  	case GRUB_CRYPTODISK_MODE_IV_BENBI:
+>  	  {
+>  	    grub_uint64_t num = (sector << dev->benbi_log) + 1;
+> -	    iv[sz - 2] = grub_cpu_to_be32 (num >> 32);
+> -	    iv[sz - 1] = grub_cpu_to_be32 (num & 0xFFFFFFFF);
+> +	    iv[sz - 2] = grub_cpu_to_be32 (num >> GRUB_TYPE_BITS (iv[0]));
+> +	    iv[sz - 1] = grub_cpu_to_be32 (num & GRUB_TYPE_U_MAX (iv[0]));
+>  	  }
+>  	  break;
+>  	case GRUB_CRYPTODISK_MODE_IV_ESSIV:
+> -	  iv[0] = grub_cpu_to_le32 (sector & 0xFFFFFFFF);
+> +	  iv[0] = grub_cpu_to_le32 (sector & GRUB_TYPE_U_MAX (iv[0]));
+>  	  err = grub_crypto_ecb_encrypt (dev->essiv_cipher, iv, iv,
+>  					 dev->cipher->cipher->blocksize);
+>  	  if (err)
+> diff --git a/include/grub/types.h b/include/grub/types.h
+> index f22055f98..29d807f71 100644
+> --- a/include/grub/types.h
+> +++ b/include/grub/types.h
+> @@ -72,6 +72,8 @@
+>  # endif
+>  #endif
+>
+> +#define GRUB_TYPE_BITS(type) (sizeof(type) * GRUB_CHAR_BIT)
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+This macro should go below "#ifndef __CHAR_BIT__ ...".
+
+>  #ifndef __CHAR_BIT__
+>  # error __CHAR_BIT__ is not defined
+>  #elif __CHAR_BIT__ != 8
+> @@ -159,6 +161,9 @@ typedef grub_int32_t	grub_ssize_t;
+>  #endif
+>  # define GRUB_LONG_MIN (-GRUB_LONG_MAX - 1)
+>
+> +#define GRUB_TYPE_U_MAX(type) ((typeof (1ULL))((typeof (type))(~0)))
+
+(typeof (1ULL)) == (unsigned long long)?
+
+> +#define GRUB_TYPE_U_MIN(type) 0ULL
+
+I am not sure why you cast everything to ULL/unsigned long long. Should
+not the final cast be to (typeof (type))?
 
 Daniel
 
