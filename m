@@ -1,61 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kkT8p-0001N7-27
-	for mharc-grub-devel@gnu.org; Wed, 02 Dec 2020 09:29:59 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53820)
+	id 1kkT8q-0001Px-8P
+	for mharc-grub-devel@gnu.org; Wed, 02 Dec 2020 09:30:00 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54136)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <patrick.rudolph@9elements.com>)
- id 1kkPOe-000523-KD
- for grub-devel@gnu.org; Wed, 02 Dec 2020 05:30:09 -0500
-Received: from mail-wm1-x344.google.com ([2a00:1450:4864:20::344]:38594)
+ id 1kkPPB-0005GQ-Sg
+ for grub-devel@gnu.org; Wed, 02 Dec 2020 05:30:37 -0500
+Received: from mail-wr1-x443.google.com ([2a00:1450:4864:20::443]:42340)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <patrick.rudolph@9elements.com>)
- id 1kkPOb-0007aU-S3
- for grub-devel@gnu.org; Wed, 02 Dec 2020 05:30:04 -0500
-Received: by mail-wm1-x344.google.com with SMTP id g185so6427373wmf.3
- for <grub-devel@gnu.org>; Wed, 02 Dec 2020 02:30:01 -0800 (PST)
+ id 1kkPP3-0007iC-52
+ for grub-devel@gnu.org; Wed, 02 Dec 2020 05:30:37 -0500
+Received: by mail-wr1-x443.google.com with SMTP id l1so3109212wrb.9
+ for <grub-devel@gnu.org>; Wed, 02 Dec 2020 02:30:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=9elements.com; s=google;
- h=from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=bU0iNxgUT7O4r4NwJyL9XsjmQKlwTY37gKyU6/MX7bQ=;
- b=VgiSKJbWEbo/1yzYyDUECzV2Zc8trWxyA6vjUe3768iUWxj8XUQKol3qIpsztBm9g/
- LjfH0BIG1YIGhAI4CV/6lbvOuuAOwmM8dHtyHZdWuCThwVcyXIzpt20uv36pZRWsbFzt
- e8aSUzylFjh1GBm5gcnhlKBCPEy/lcPRFzDF/htvjuKc7niMR+H1fnpUT8PDOLxITHzQ
- tM1w2bcA28YCcaffxojxF4mjMIZdBc5cIVGrvppZgnTEyCVrwqK9CSNPCisxHARxQ0kn
- dPasEyI4v/+cgkW4fEJDKXtpso7Jy6cjp6iRgSZGDQ/F0JAakAdeIuou9yebdatAvmqe
- zgjw==
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=R7ZsrHA/VokvtxARbS4w6ak/k6t/iEHANArvWytKLw4=;
+ b=Qma6f3OFD09rovuhAqFV/Vtp4PmBnAD6ji+LMy6n+dpS5rf1WmKoEwtVwLcijFuN10
+ W8opkaR9PEHi9u+GU4vP4JNhlR8OAbEoP/IIZwjmOtUCcpdBDlkDzJUzAwQMUXOIxakt
+ grBHgi3V91CXQewjdSn4oX9IGZV7SNRYosReGGFr+M2b4BpPy1z0WeJxq+VA8YWBQ7LQ
+ tMx5ZWm1FZOTvCVjn+AcCHBer9Bs0oclrnntCwMgpORmbhcjpmapsIxmdVykq14t51/Z
+ V+Ll+cv2UqBS59Gp++PMkA0CgG7DtbBaIRp4WJeM9CkqmVoJzChY0xa9Auavlc813cKI
+ aXAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:mime-version
- :content-transfer-encoding;
- bh=bU0iNxgUT7O4r4NwJyL9XsjmQKlwTY37gKyU6/MX7bQ=;
- b=DFSGI05kKra0odrqY+b+zaiXjv94WJJxXadI62iY1rIl7U+vQQllpMAl/40qi6lQ6j
- N9121W0DTXY9pLPM+s2e+FB6MRfwCJvbouYCBxbjrW9Hx4DXI6rPQTgfwg7+C3r8D0Oj
- G9LeSvrXXPHkkRNq3cE7BnFcmwNrumBIeORLNMvYBKk5Tzo79hTbQqKWFrd9rq/HwK4j
- xmuUrSxasjoYU7RC+MUE88AZd4264n96tWfLkLk/iJQ3QioSR7DVUT9AnsE5DtANzyx9
- +UgJ7KybgS3k754l7iBxvzPATpFhpwA9UHZzbcs5Q0TXkKIb0B9vvLz2S8mPjXa2m6Lr
- SO7g==
-X-Gm-Message-State: AOAM532iOjPmjNPT7h9oWU4O1ektjXpk7KKxLcqCR9BnhdVcUgQrNHFY
- 75tEPQIUgfJvleKKqL5ih7LG0FwkHcuH93fe
-X-Google-Smtp-Source: ABdhPJzNDC/vqUA/FyDVHSqjQxYwvKXzjlyE+QxP+24Zh70yTBIdjfgcgeiw/zslMfemlj+ZivK7qQ==
-X-Received: by 2002:a1c:43c6:: with SMTP id q189mr2406529wma.7.1606904999335; 
- Wed, 02 Dec 2020 02:29:59 -0800 (PST)
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=R7ZsrHA/VokvtxARbS4w6ak/k6t/iEHANArvWytKLw4=;
+ b=ZsRwCP2bqZUk5DkvKW34M6UC3dit5FXWpePLcctnYFbpUGfaCY4/4TEkOeZKF4grW0
+ HtFTrbLObcLnCHWiq9pofV4X1qMWwHSUnEpT2t9VuETCuQPrbjlIJEd3ftIfvce4ao1M
+ SnZB5kORFZouOYL1VvL47HrHeP9P4Gc7N6M86OES4uTVrqtfVeR/VNA/oh9pXodziy+M
+ Q9KgSuVonR4N5KMduo6G1FsRD6kCi9pYgPu0aEvhOITiPFBXu4Dg/NxdARYtiloGw5Zi
+ 3jrwcVbDfT/DL+wELpskPd3m2MG+0vPJlNuwT/VKYokPYQWWzQtdMxNCQiBFmhdwAAko
+ nOMw==
+X-Gm-Message-State: AOAM530iXMlK/qGewDn2NPpj4HTF/47GIrXNApxVcH0xjWA4BydzM9+j
+ IhokFIPS2YJb5DmKYAfXxU5aG7j/7qHDtWKS
+X-Google-Smtp-Source: ABdhPJxvl6Pdl5ZE5BUJAh7uo3V8xhQyQWgecpbrhfSwBCMANUojJwhWvKsgqeETw1X2hhZeFTNwVg==
+X-Received: by 2002:adf:fe51:: with SMTP id m17mr2645662wrs.98.1606905024538; 
+ Wed, 02 Dec 2020 02:30:24 -0800 (PST)
 Received: from rudolphp-notebook.9e.network (b2b-78-94-0-50.unitymedia.biz.
  [78.94.0.50])
- by smtp.gmail.com with ESMTPSA id f17sm1493859wmh.10.2020.12.02.02.29.58
+ by smtp.gmail.com with ESMTPSA id f17sm1493859wmh.10.2020.12.02.02.30.23
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2020 02:29:58 -0800 (PST)
+ Wed, 02 Dec 2020 02:30:23 -0800 (PST)
 From: Patrick Rudolph <patrick.rudolph@9elements.com>
 To: grub-devel@gnu.org
 Cc: Patrick Rudolph <patrick.rudolph@9elements.com>
-Subject: [PATCH 0/6] Add xHCI USB support
-Date: Wed,  2 Dec 2020 11:29:21 +0100
-Message-Id: <20201202102927.643312-1-patrick.rudolph@9elements.com>
+Subject: [PATCH 4/6] grub-core/bus/usb: Add function pointer for attach/detach
+ events
+Date: Wed,  2 Dec 2020 11:29:25 +0100
+Message-Id: <20201202102927.643312-5-patrick.rudolph@9elements.com>
 X-Mailer: git-send-email 2.26.2
+In-Reply-To: <20201202102927.643312-1-patrick.rudolph@9elements.com>
+References: <20201202102927.643312-1-patrick.rudolph@9elements.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::344;
- envelope-from=patrick.rudolph@9elements.com; helo=mail-wm1-x344.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::443;
+ envelope-from=patrick.rudolph@9elements.com; helo=mail-wr1-x443.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -76,67 +79,120 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 02 Dec 2020 10:30:09 -0000
+X-List-Received-Date: Wed, 02 Dec 2020 10:30:38 -0000
 
-Add basic support for xHCI USB controllers.
-The code is based on seabios implementation, but has been heavily
-modified to match grubs internals.
+The xHCI code needs to be called for attaching or detaching a device.
+Introduce two functions pointers and call it from the USB hub code.
 
-Changes done in version 2:
- * Code cleanup
- * Code style fixes
- * Don't leak memory buffers
- * Compile without warnings
- * Add more defines
- * Add more helper functions
- * Don't assume a 1:1 virtual to physical mapping
- * Flush cachelines after writing buffers
- * Don't use hardcoded page size
- * Proper scratchpad register setup
- * xHCI bios ownership handoff
+Will be used in future commits, currently this doesn't change any functionality.
 
- Tested:
- * Qemu system x86_64
-   * virtual USB HID keyboard (usb-kbd)
-   * virtual USB HID mass storage (usb-storage)
- * Intel C246 integrated xHCI (Supermicro X11SSH-F)
-   * iKVM HID keyboard
-   * USB3 HID mass storage (controller root port)
-   * External USB HID keyboard
+Signed-off-by: Patrick Rudolph <patrick.rudolph@9elements.com>
+---
+ grub-core/bus/usb/ehci.c   |  2 ++
+ grub-core/bus/usb/ohci.c   |  2 ++
+ grub-core/bus/usb/uhci.c   |  2 ++
+ grub-core/bus/usb/usbhub.c | 19 +++++++++++++++++++
+ include/grub/usb.h         |  4 ++++
+ 5 files changed, 29 insertions(+)
 
- TODO:
-   * Test on more hardware
-   * Test on USB3 hubs
-   * Support for USB 3.1 and USB 3.2 controllers
-
-Patrick Rudolph (6):
-  grub-core/bus/usb: Parse SuperSpeed companion descriptors
-  usb: Add enum for xHCI
-  usbtrans: Set default maximum packet size
-  grub-core/bus/usb: Add function pointer for attach/detach events
-  grub-core/bus/usb/usbhub: Add new private fields for xHCI controller
-  grub-core/bus/usb: Add xhci support
-
- Makefile.am                       |    2 +-
- grub-core/Makefile.core.def       |    7 +
- grub-core/bus/usb/ehci.c          |    2 +
- grub-core/bus/usb/ohci.c          |    2 +
- grub-core/bus/usb/serial/common.c |    2 +-
- grub-core/bus/usb/uhci.c          |    2 +
- grub-core/bus/usb/usb.c           |   44 +-
- grub-core/bus/usb/usbhub.c        |   55 +-
- grub-core/bus/usb/usbtrans.c      |    2 +
- grub-core/bus/usb/xhci-pci.c      |  195 +++
- grub-core/bus/usb/xhci.c          | 2383 +++++++++++++++++++++++++++++
- grub-core/commands/usbtest.c      |    2 +-
- grub-core/disk/usbms.c            |    2 +-
- grub-core/term/usb_keyboard.c     |    2 +-
- include/grub/usb.h                |   18 +-
- include/grub/usbdesc.h            |   11 +-
- 16 files changed, 2697 insertions(+), 34 deletions(-)
- create mode 100644 grub-core/bus/usb/xhci-pci.c
- create mode 100644 grub-core/bus/usb/xhci.c
-
+diff --git a/grub-core/bus/usb/ehci.c b/grub-core/bus/usb/ehci.c
+index d966fc210..6b3f2f87a 100644
+--- a/grub-core/bus/usb/ehci.c
++++ b/grub-core/bus/usb/ehci.c
+@@ -1812,6 +1812,8 @@ static struct grub_usb_controller_dev usb_controller = {
+   .hubports = grub_ehci_hubports,
+   .portstatus = grub_ehci_portstatus,
+   .detect_dev = grub_ehci_detect_dev,
++  .attach_dev = NULL,
++  .detach_dev = NULL,
+   /* estimated max. count of TDs for one bulk transfer */
+   .max_bulk_tds = GRUB_EHCI_N_TD * 3 / 4 
+ };
+diff --git a/grub-core/bus/usb/ohci.c b/grub-core/bus/usb/ohci.c
+index f0be533d4..44c7e94a9 100644
+--- a/grub-core/bus/usb/ohci.c
++++ b/grub-core/bus/usb/ohci.c
+@@ -1440,6 +1440,8 @@ static struct grub_usb_controller_dev usb_controller =
+   .hubports = grub_ohci_hubports,
+   .portstatus = grub_ohci_portstatus,
+   .detect_dev = grub_ohci_detect_dev,
++  .attach_dev = NULL,
++  .detach_dev = NULL,
+   /* estimated max. count of TDs for one bulk transfer */
+   .max_bulk_tds = GRUB_OHCI_TDS * 3 / 4
+ };
+diff --git a/grub-core/bus/usb/uhci.c b/grub-core/bus/usb/uhci.c
+index 7c5811fd6..4143d24fe 100644
+--- a/grub-core/bus/usb/uhci.c
++++ b/grub-core/bus/usb/uhci.c
+@@ -845,6 +845,8 @@ static struct grub_usb_controller_dev usb_controller =
+   .hubports = grub_uhci_hubports,
+   .portstatus = grub_uhci_portstatus,
+   .detect_dev = grub_uhci_detect_dev,
++  .attach_dev = NULL,
++  .detach_dev = NULL,
+   /* estimated max. count of TDs for one bulk transfer */
+   .max_bulk_tds = N_TD * 3 / 4
+ };
+diff --git a/grub-core/bus/usb/usbhub.c b/grub-core/bus/usb/usbhub.c
+index 136bf6ee4..df1913aee 100644
+--- a/grub-core/bus/usb/usbhub.c
++++ b/grub-core/bus/usb/usbhub.c
+@@ -66,6 +66,15 @@ grub_usb_hub_add_dev (grub_usb_controller_t controller,
+   dev->split_hubport = split_hubport;
+   dev->split_hubaddr = split_hubaddr;
+ 
++  if (controller->dev->attach_dev) {
++    err = controller->dev->attach_dev (controller, dev);
++    if (err)
++      {
++	grub_free (dev);
++	return NULL;
++      }
++  }
++
+   err = grub_usb_device_initialize (dev);
+   if (err)
+     {
+@@ -405,6 +414,8 @@ static void
+ detach_device (grub_usb_device_t dev)
+ {
+   unsigned i;
++  grub_usb_err_t err;
++
+   int k;
+   if (!dev)
+     return;
+@@ -425,6 +436,14 @@ detach_device (grub_usb_device_t dev)
+ 	  if (inter && inter->detach_hook)
+ 	    inter->detach_hook (dev, i, k);
+ 	}
++  if (dev->controller.dev->detach_dev) {
++    err = dev->controller.dev->detach_dev (&dev->controller, dev);
++    if (err)
++      {
++	// XXX
++      }
++  }
++
+   grub_usb_devs[dev->addr] = 0;
+ }
+ 
+diff --git a/include/grub/usb.h b/include/grub/usb.h
+index f65ac4f5d..5c5fb5ec4 100644
+--- a/include/grub/usb.h
++++ b/include/grub/usb.h
+@@ -122,6 +122,10 @@ struct grub_usb_controller_dev
+ 
+   grub_usb_speed_t (*detect_dev) (grub_usb_controller_t dev, int port, int *changed);
+ 
++  grub_usb_err_t (*attach_dev) (grub_usb_controller_t ctrl, grub_usb_device_t dev);
++
++  grub_usb_err_t (*detach_dev) (grub_usb_controller_t ctrl, grub_usb_device_t dev);
++
+   /* Per controller flag - port reset pending, don't do another reset */
+   grub_uint64_t pending_reset;
+ 
 -- 
 2.26.2
 
