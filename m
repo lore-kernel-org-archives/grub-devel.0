@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kkp2M-0001S3-H0
-	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 08:52:46 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:59492)
+	id 1kkp3Z-0001sF-QZ
+	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 08:54:01 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59678)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kkp2K-0001Rt-LP
- for grub-devel@gnu.org; Thu, 03 Dec 2020 08:52:44 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:37401)
+ id 1kkp3W-0001r3-BG
+ for grub-devel@gnu.org; Thu, 03 Dec 2020 08:53:58 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:37415)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kkp2J-0003Nr-3L
- for grub-devel@gnu.org; Thu, 03 Dec 2020 08:52:44 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42368 "EHLO
+ id 1kkp3R-0003iV-54
+ for grub-devel@gnu.org; Thu, 03 Dec 2020 08:53:58 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:42376 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S143839AbgLCNwj (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 3 Dec 2020 14:52:39 +0100
+ id S2086459AbgLCNxl (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 3 Dec 2020 14:53:41 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 3 Dec 2020 14:52:37 +0100
+Date: Thu, 3 Dec 2020 14:53:38 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v6 08/12] luks2: Error check segment.sector_size
-Message-ID: <20201203135237.tfbajiulwmqwilsa@tomti.i.net-space.pl>
+Subject: Re: [PATCH v6 09/12] whitespace: convert 8 spaces to tabs.
+Message-ID: <20201203135338.o2kw5ypsydegsbr4@tomti.i.net-space.pl>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1606467382.git.development@efficientek.com>
- <fcd7aadb77d01a0cee804fa4eae02e88466edfb8.1606467382.git.development@efficientek.com>
+ <61f77a1a85a7e6367b6665b750de983b27d490ae.1606467382.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <fcd7aadb77d01a0cee804fa4eae02e88466edfb8.1606467382.git.development@efficientek.com>
+In-Reply-To: <61f77a1a85a7e6367b6665b750de983b27d490ae.1606467382.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,9 +50,9 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Dec 2020 13:52:44 -0000
+X-List-Received-Date: Thu, 03 Dec 2020 13:54:00 -0000
 
-On Fri, Nov 27, 2020 at 03:03:40AM -0600, Glenn Washburn wrote:
+On Fri, Nov 27, 2020 at 03:03:41AM -0600, Glenn Washburn wrote:
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
