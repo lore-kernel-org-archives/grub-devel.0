@@ -1,84 +1,73 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kkq86-0004bV-CU
-	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 10:02:46 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46024)
+	id 1kkr0c-0002Mv-Vs
+	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 10:59:07 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:32828)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1kkq82-0004Zz-Lm
- for grub-devel@gnu.org; Thu, 03 Dec 2020 10:02:42 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([63.128.21.124]:44086)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1kkq7u-00024V-QL
- for grub-devel@gnu.org; Thu, 03 Dec 2020 10:02:42 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1607007754;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=fbh177JQhEglkwUHUI9zfIKbCCilUtz2YTVTNqAvYtk=;
- b=NKnoF4+gc90Fz3mlw1aiCua/fbTELZ+bvIHZ+MS6AzeXpy/EQ/L59tiEfSjoSJUQ2xAAAo
- Vx8e8ldYN5pzLVDKvK5vXtFUnDignOGPE+YuW9fj+32dHZFohs8jTm8mO900oCF25/5ayX
- 9hON7CpxlgYIJ3gpLu9wNzggS8ShEqk=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-170-Y-DUosSKPB2q3-4DKTgx9Q-1; Thu, 03 Dec 2020 10:02:31 -0500
-X-MC-Unique: Y-DUosSKPB2q3-4DKTgx9Q-1
-Received: by mail-wm1-f70.google.com with SMTP id q1so1469788wmq.2
- for <grub-devel@gnu.org>; Thu, 03 Dec 2020 07:02:31 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1kkr0Y-0002Lx-QA
+ for grub-devel@gnu.org; Thu, 03 Dec 2020 10:59:02 -0500
+Received: from mail-lj1-x242.google.com ([2a00:1450:4864:20::242]:38619)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1kkr0W-0004wZ-CY
+ for grub-devel@gnu.org; Thu, 03 Dec 2020 10:59:02 -0500
+Received: by mail-lj1-x242.google.com with SMTP id j10so3075238lja.5
+ for <grub-devel@gnu.org>; Thu, 03 Dec 2020 07:58:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=PUfwvaQVwBoWpEmPmkL0z2msix0dossz1dg8BxwLV9k=;
+ b=jTFydDHsoZZD2wdYIwvnNGbxzpgDHZIjJkm0jcOut6f01WIRUcpPlc96dNQFeo/jIk
+ s6g+yuK+WieSkC97+LVQvPqwwCzEm+q1MoPfd52HvezVQ10QUI0q2crRdkGVx8JUBUod
+ NCcCFyHLgDezo669F/XA1WzvD5zSuNicl0BSbRCk4cxYKLrDgVRSlnvFg2sUqEWlu/Qz
+ MUf4SLYM/RhQi9jTnLVGPZUW7LtzGu0hf9jIMhnc26MPTJUwdijMQehbK7WG6iFFg6IA
+ T1P7F3aVmuWyDdNhlZRBVeMzsX6AUe4gqC+MlqiM0EysmqkVS3oFIxd79coP2U/aWf1Y
+ U/Zg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=fbh177JQhEglkwUHUI9zfIKbCCilUtz2YTVTNqAvYtk=;
- b=tzXKi+WLrZdLOzoXfdAWI8HPOd7ZDinvDBH48rx0Zyq6I4gAX8JR49wXpVgSab3f0J
- p6Ebcsy9Xbm/xJ6rlxZLue5wympzB2f51s3hdmSvFMKx4EmsClnmd4//fgE+eLfSvVGn
- +r1zfmnIcGADeExltQRkyqpeSi1OXs5gq0/HOIuAo7WspoNSuIVOJ5RhsGvnVD3FiHtf
- rSQ/oF3NMeT2hRfziIrje2MW2ekoS3UI+SCw3K6ZE4bsdTdUcie33HslV0JkIkqxuBPe
- SkwavK51YYVqp+anfUVA5RR6mzh3FqnRXpCv0J2wl3qNn/TpOM3FyLy+W1Dew+9RfNnL
- 6T0g==
-X-Gm-Message-State: AOAM5328swEcj0brPzy3fOvabPJgJoA+A/o19/rQgT/HbUNmobIb2ZRR
- F82Zo3U0o72EEG0lUhhNMEgMgqwUZUVd5/ALsxeY9kyyTnURiecQXQXZ7aZdAMKIcrVOvFN+NUk
- yQNYxnuUxzvQ4Bb4aPy52cczjdIJSwWyiDnKtAKkmveTup8jt03WBAeOS+UPU5w==
-X-Received: by 2002:adf:f3d1:: with SMTP id g17mr4148219wrp.201.1607007749538; 
- Thu, 03 Dec 2020 07:02:29 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJz2l7w8OiRbjw5dCuxUgwWdoS9lgNk7Fucfixv7hToEmJi5e8rPeLBjAt2rTg/FHXPyiDrUeA==
-X-Received: by 2002:adf:f3d1:: with SMTP id g17mr4148180wrp.201.1607007749264; 
- Thu, 03 Dec 2020 07:02:29 -0800 (PST)
-Received: from minerva.redhat.com ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id n128sm1896759wmb.46.2020.12.03.07.02.27
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=PUfwvaQVwBoWpEmPmkL0z2msix0dossz1dg8BxwLV9k=;
+ b=NFYtP3ebI+RwvKAm95vxP85I2oObvSDFaJRLY+owO+hV/ZPzwG9CsBL9g+8UPNot/l
+ 60OGoiStFJRdokyjYBKNZTx9QPfNdI7f8RvD6EjdHuWR1ocdOgV6hXXFliSOGKntoTdD
+ jSS1jFwZM9iFSp9E2mOwhpe1vetaiIQ2rtv7XHeSaYFk/qRoleiHPGxblVI1gtCs2z9z
+ vE0QPyh6Ox6Tx/SRjc8NnA6qlpWfxg5TmmUJApxMp5vx95iA3Bjz5+HaJmRpXs9tmWqV
+ PlAd2mA1E+QzKdCFwfdhmC9d/9jZcrrTZ02BGYpXn/mveT179HwY5/o++mUlEeyh42Xc
+ GmqQ==
+X-Gm-Message-State: AOAM530Qbe8/d47S4BlBgRl3tHaN+2+S0zF7N9rNcIDC205E2N0sHw4C
+ thfR9gl4fY5edvNyAFf5euoa4Q==
+X-Google-Smtp-Source: ABdhPJyDwRxtKqMAhI5dCtyAnHyYvvyqOBeaheFoVm+M+jAWAYgvrhrg321DyRDbi5DW4nI6pFTJOQ==
+X-Received: by 2002:a2e:9615:: with SMTP id v21mr1441221ljh.211.1607011137283; 
+ Thu, 03 Dec 2020 07:58:57 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
+ by smtp.gmail.com with ESMTPSA id f27sm644959lfq.188.2020.12.03.07.58.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2020 07:02:28 -0800 (PST)
-From: Javier Martinez Canillas <javierm@redhat.com>
-To: grub-devel@gnu.org
-Cc: Ignat Korchagin <ignat@cloudflare.com>, Michael Chang <mchang@suse.com>,
- Peter Jones <pjones@redhat.com>, Marco A Benatto <mbenatto@redhat.com>,
- Leif Lindholm <leif@nuviainc.com>, Daniel Kiper <daniel.kiper@oracle.com>,
- Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH 8/9] efi: Only register shim_lock verifier if shim_lock
- protocol is found and SB enabled
-Date: Thu,  3 Dec 2020 16:01:49 +0100
-Message-Id: <20201203150151.848077-9-javierm@redhat.com>
-X-Mailer: git-send-email 2.28.0
-In-Reply-To: <20201203150151.848077-1-javierm@redhat.com>
-References: <20201203150151.848077-1-javierm@redhat.com>
+ Thu, 03 Dec 2020 07:58:57 -0800 (PST)
+Date: Thu, 3 Dec 2020 09:58:40 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
+Subject: Re: [PATCH v6 10/12] mips: Enable __clzdi2()
+Message-ID: <20201203095840.36b18e17@crass-HP-ZBook-15-G2>
+In-Reply-To: <20201203140014.2grzydt2ml22fk45@tomti.i.net-space.pl>
+References: <cover.1604723348.git.development@efficientek.com>
+ <cover.1606467382.git.development@efficientek.com>
+ <d71d26701edbceb522c53042a34cccbdabec5113.1606467382.git.development@efficientek.com>
+ <20201203140014.2grzydt2ml22fk45@tomti.i.net-space.pl>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Authentication-Results: relay.mimecast.com;
- auth=pass smtp.auth=CUSA124A263 smtp.mailfrom=javierm@redhat.com
-X-Mimecast-Spam-Score: 0
-X-Mimecast-Originator: redhat.com
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=63.128.21.124; envelope-from=javierm@redhat.com;
- helo=us-smtp-delivery-124.mimecast.com
-X-Spam_score_int: -35
-X-Spam_score: -3.6
-X-Spam_bar: ---
-X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.495,
- DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
- SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2a00:1450:4864:20::242;
+ envelope-from=development@efficientek.com; helo=mail-lj1-x242.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -91,82 +80,34 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Dec 2020 15:02:43 -0000
+X-List-Received-Date: Thu, 03 Dec 2020 15:59:03 -0000
 
-The shim_lock module registers a verifier to call shim's verify, but the
-handler is registered even when the shim_lock protocol was not installed.
+On Thu, 3 Dec 2020 15:00:14 +0100
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-This doesn't cause a NULL pointer dereference in shim_lock_write() because
-the shim_lock_init() function just returns GRUB_ERR_NONE if sl isn't set.
+> On Fri, Nov 27, 2020 at 03:03:42AM -0600, Glenn Washburn wrote:
+> > This patch is similiar to commit 9dab2f51e (sparc: Enable
+> > __clzsi2() and __clzdi2()) but for MIPS target and __clzdi2 only,
+> > __clzsi2 was already enabled.
+> >
+> > Signed-off-by: Daniel Kiper <dkiper@net-space.pl>
+> 
+> This should be replaced with:
+> 
+>   Suggested-by: Daniel Kiper <daniel.kiper@oracle.com>
+>   Signed-off-by: Glenn Washburn <development@efficientek.com>
+> 
+> In general if somebody suggests you something and you use they idea
+> then you should use Suggested-by instead of SOB.
+> 
+> Anyway, I can fix it before committing the patch if you are OK with me
+> adding your SOB.
 
-But in that case there's no point to even register the shim_lock verifier
-since won't do anything. Additionally, it is only useful when Secure Boot
-is enabled.
+Sure, I'm fine with you adding my SOB. I don't know if you're not
+taking finished patches that come after unfinished patches, so I was
+just going to fix and include in my next iteration.  If you're ready to
+take these patches, then go ahead and I'll have less patches in the v7
+series.
 
-Finally, don't assume that the shim_lock protocol will always be present
-when the shim_lock_write() function is called, and check for it on every
-call to this function.
-
-Reported-by: Michael Chang <mchang@suse.com>
-Reported-by: Peter Jones <pjones@redhat.com>
-Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
----
-
- grub-core/commands/efi/shim_lock.c | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
-
-diff --git a/grub-core/commands/efi/shim_lock.c b/grub-core/commands/efi/shim_lock.c
-index d8f52d721c3..5259b27e8fc 100644
---- a/grub-core/commands/efi/shim_lock.c
-+++ b/grub-core/commands/efi/shim_lock.c
-@@ -28,7 +28,6 @@
- GRUB_MOD_LICENSE ("GPLv3+");
- 
- static grub_efi_guid_t shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
--static grub_efi_shim_lock_protocol_t *sl;
- 
- /* List of modules which cannot be loaded if UEFI secure boot mode is enabled. */
- static const char * const disabled_mods[] = {"iorw", "memrw", "wrmsr", NULL};
-@@ -43,9 +42,6 @@ shim_lock_init (grub_file_t io, enum grub_file_type type,
- 
-   *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
- 
--  if (!sl)
--    return GRUB_ERR_NONE;
--
-   switch (type & GRUB_FILE_TYPE_MASK)
-     {
-     case GRUB_FILE_TYPE_GRUB_MODULE:
-@@ -100,6 +96,11 @@ shim_lock_init (grub_file_t io, enum grub_file_type type,
- static grub_err_t
- shim_lock_write (void *context __attribute__ ((unused)), void *buf, grub_size_t size)
- {
-+  grub_efi_shim_lock_protocol_t *sl = grub_efi_locate_protocol (&shim_lock_guid, 0);
-+
-+  if (sl == NULL)
-+    return grub_error (GRUB_ERR_ACCESS_DENIED, N_("shim_lock protocol not found"));
-+
-   if (sl->verify (buf, size) != GRUB_EFI_SUCCESS)
-     return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad shim signature"));
- 
-@@ -115,12 +116,13 @@ struct grub_file_verifier shim_lock =
- 
- GRUB_MOD_INIT(shim_lock)
- {
--  sl = grub_efi_locate_protocol (&shim_lock_guid, 0);
--  grub_verifier_register (&shim_lock);
-+  grub_efi_shim_lock_protocol_t *sl = grub_efi_locate_protocol (&shim_lock_guid, 0);
- 
--  if (!sl)
-+  if (sl == NULL || grub_efi_get_secureboot () != GRUB_EFI_SECUREBOOT_MODE_ENABLED)
-     return;
- 
-+  grub_verifier_register (&shim_lock);
-+
-   grub_dl_set_persistent (mod);
- }
- 
--- 
-2.28.0
-
+Glenn
 
