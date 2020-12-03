@@ -1,38 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kknpp-0007c9-7y
-	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 07:35:45 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42348)
+	id 1kkntb-0000CX-E9
+	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 07:39:39 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:43118)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kknpn-0007c0-LP
- for grub-devel@gnu.org; Thu, 03 Dec 2020 07:35:43 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:37202)
+ id 1kkntX-000091-Tn
+ for grub-devel@gnu.org; Thu, 03 Dec 2020 07:39:37 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:37217)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kknpk-00030N-W7
- for grub-devel@gnu.org; Thu, 03 Dec 2020 07:35:43 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:42164 "EHLO
+ id 1kkntV-0004L6-3G
+ for grub-devel@gnu.org; Thu, 03 Dec 2020 07:39:35 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:42174 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S143915AbgLCMfb (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 3 Dec 2020 13:35:31 +0100
+ id S143915AbgLCMj3 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 3 Dec 2020 13:39:29 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 3 Dec 2020 13:35:28 +0100
+Date: Thu, 3 Dec 2020 13:39:26 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v6 01/12] luks2: Add slot_key member to struct
- grub_luks2_keyslot/segment/digest
-Message-ID: <20201203123528.dwvwzhypdoxfk42n@tomti.i.net-space.pl>
+Subject: Re: [PATCH v6 02/12] luks2: Use more intuitive slot key instead of
+ index in user messages.
+Message-ID: <20201203123926.fssu4c455wtzhqqr@tomti.i.net-space.pl>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1606467382.git.development@efficientek.com>
- <6262aefe9f1fe7e21d1c34518a70cbd3cc15573b.1606467382.git.development@efficientek.com>
- <20201202170147.sedm2ndxujtqrf2e@tomti.i.net-space.pl>
- <20201203012317.01e21775@crass-HP-ZBook-15-G2>
+ <3cd52834b9d76ed50720d64a0f05455e70dac0fb.1606467382.git.development@efficientek.com>
+ <20201202172308.lqiigjxcf4wu4tnc@tomti.i.net-space.pl>
+ <20201203012418.0aa8278f@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20201203012317.01e21775@crass-HP-ZBook-15-G2>
+In-Reply-To: <20201203012418.0aa8278f@crass-HP-ZBook-15-G2>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -53,94 +53,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Dec 2020 12:35:43 -0000
+X-List-Received-Date: Thu, 03 Dec 2020 12:39:37 -0000
 
-On Thu, Dec 03, 2020 at 01:23:17AM -0600, Glenn Washburn wrote:
-> On Wed, 2 Dec 2020 18:01:47 +0100
+On Thu, Dec 03, 2020 at 01:24:18AM -0600, Glenn Washburn wrote:
+> On Wed, 2 Dec 2020 18:23:08 +0100
 > Daniel Kiper <dkiper@net-space.pl> wrote:
 >
-> > On Fri, Nov 27, 2020 at 03:03:33AM -0600, Glenn Washburn wrote:
-> > > This allows code using these structs to know the named key
-> > > associated with these json data structures. In the future we can
-> > > use these to provide better error messages to the user.
-> > >
-> > > Get rid of idx variable in luks2_get_keyslot which was overloaded
-> > > to be used
+> > On Fri, Nov 27, 2020 at 03:03:34AM -0600, Glenn Washburn wrote:
+> > > Use the slot key name in the json array rather than the 0 based
+> > > index in the json array for keyslots, segments, and digests. This
+> > > is less confusing for the end user. For example, say you have a
+> > > LUKS2 device with a key in slot 1 and slot 4. When using the
+> > > password for slot 4 to unlock the device, the messages using the
+> > > index of the keyslot will mention keyslot 1 (its a zero-based
+> > > index). Furthermore, with this change the keyslot number will align
+> > > with the number used to reference the keyslot when using the
+> > > --key-slot argument to cryptsetup. Error messages now distinguish
+> > > between indexes and slot keys. The former include the string
+> > > "index" in the error string, and the later are surrounded in quotes.
 > >
-> > I prefer if you add "()" to the function names, i.e.
-> > luks2_get_keyslot(), in the comments and commit messages. This way it
-> > is easier to understand what you mean.
+> > This should be split into two separate patches. One should add "index"
+> > to the messages another should add quotes. Well, I am not convinced
+> > that quotes are good differentiators... I would drop them or rephrase
+> > messages to really differentiate indexes and slot keys.
 >
-> Ok.
->
-> > > for both keyslot and segment slot keys.
-> > >
-> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > > ---
-> > >  grub-core/disk/luks2.c | 13 ++++++++-----
-> > >  1 file changed, 8 insertions(+), 5 deletions(-)
-> > >
-> > > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > > index d96764a02..ab2c31dcd 100644
-> > > --- a/grub-core/disk/luks2.c
-> > > +++ b/grub-core/disk/luks2.c
-> > > @@ -65,6 +65,7 @@ typedef struct grub_luks2_header
-> > > grub_luks2_header_t;
-> > >
-> > >  struct grub_luks2_keyslot
-> > >  {
-> > > +  grub_uint64_t slot_key;
-> >
-> > Could you be more consistent and use keyslot instead of slot_key here?
->
-> I intentionally chose not to use keyslot because I thought it was
-> confusing.  slot_key is not a keyslot in the sense of a slot for a
-> cryptographic key or key material as in the usage keyslot in the struct
-> named "grub_luks2_keyslot".  Its the key value of a "slot" in a json
-> associative array which is modeling a sparse array.  Perhaps just "key"
-> might be more to your liking?
+> I thought the quotes would make more intuitive sense to a user because
+> the value would also be quoted in the json which would be output when
+> using cryptosetup with --debug-json.  I can split it in to two patches,
+> but just tell me how you want me to rephrase and I will.  No need for
+> another round of reviews.
 
-IMO "key" is more confusing in this context and it would require at
-least a comment to clarify what it means. Is not json_slot_key better
-then? Probably with some comment what is it too...
-
-> > >    grub_int64_t key_size;
-> > >    grub_int64_t priority;
-> > >    struct
-> > > @@ -103,6 +104,7 @@ typedef struct grub_luks2_keyslot
-> > > grub_luks2_keyslot_t;
-> > >
-> > >  struct grub_luks2_segment
-> > >  {
-> > > +  grub_uint64_t slot_key;
-> >
-> > Ditto. The code below uses keyslot instead...
-> >
-> > >    grub_uint64_t offset;
-> > >    const char	*size;
-> > >    const char	*encryption;
-> > > @@ -112,6 +114,7 @@ typedef struct grub_luks2_segment
-> > > grub_luks2_segment_t;
-> > >
-> > >  struct grub_luks2_digest
-> > >  {
-> > > +  grub_uint64_t slot_key;
-> > >    /* Both keyslots and segments are interpreted as bitfields here
-> > > */ grub_uint64_t	keyslots;
-> > >    grub_uint64_t	segments;
-> > > @@ -259,12 +262,11 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
-> > > grub_luks2_digest_t *d, grub_luks2_s {
-> > >    grub_json_t keyslots, keyslot, digests, digest, segments,
-> > > segment; grub_size_t i, size;
-> > > -  grub_uint64_t idx;
-> > >
-> > >    /* Get nth keyslot */
-> > >    if (grub_json_getvalue (&keyslots, root, "keyslots") ||
-> > >        grub_json_getchild (&keyslot, &keyslots, keyslot_idx) ||
-> > > -      grub_json_getuint64 (&idx, &keyslot, NULL) ||
-> > > +      grub_json_getuint64 (&k->slot_key, &keyslot, NULL) ||
-
-Should not keyslot be renamed to json_slot_key too?
+OK, let's stick with the quotes then.
 
 Daniel
 
