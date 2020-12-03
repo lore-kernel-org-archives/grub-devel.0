@@ -1,65 +1,64 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kkq82-0004Zp-CM
-	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 10:02:42 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:46012)
+	id 1kkq85-0004b0-DU
+	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 10:02:45 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:45984)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1kkq7z-0004YP-JK
+ id 1kkq7x-0004YA-Vm
  for grub-devel@gnu.org; Thu, 03 Dec 2020 10:02:39 -0500
-Received: from us-smtp-delivery-124.mimecast.com ([216.205.24.124]:28870)
+Received: from us-smtp-delivery-124.mimecast.com ([63.128.21.124]:33895)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
  (Exim 4.90_1) (envelope-from <javierm@redhat.com>)
- id 1kkq7x-00025j-RV
- for grub-devel@gnu.org; Thu, 03 Dec 2020 10:02:39 -0500
+ id 1kkq7t-00023g-Ee
+ for grub-devel@gnu.org; Thu, 03 Dec 2020 10:02:37 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
- s=mimecast20190719; t=1607007757;
+ s=mimecast20190719; t=1607007752;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  content-transfer-encoding:content-transfer-encoding:
  in-reply-to:in-reply-to:references:references;
- bh=lM+R+lvhDZHmhameOzzFyPpunHOqEqH9thzdsq+c92M=;
- b=Qtr//Bee/qLelm7nnran+4Y/p+090ZAuGDkyh/wwLNA+Yplq1S9oCFlsHHnwlc7UijTyKh
- uUq+C2ysLzSo0gWVuIfjsAbxet2GvG6cfDUWUgSZXgeqs0baZex205HDPdwvaz/3MZUqFR
- nO6Vpxu5XQ9pQTKYKAJmPoF5Uf+iHcM=
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
- [209.85.221.72]) (Using TLS) by relay.mimecast.com with ESMTP id
- us-mta-131-aLiVBVzpM5mt-n06XwEFFg-1; Thu, 03 Dec 2020 10:02:35 -0500
-X-MC-Unique: aLiVBVzpM5mt-n06XwEFFg-1
-Received: by mail-wr1-f72.google.com with SMTP id x10so1367111wrs.2
- for <grub-devel@gnu.org>; Thu, 03 Dec 2020 07:02:34 -0800 (PST)
+ bh=jCxL03Rfl2daeYcdqDk+vZXrJYCR0DXFwkjvPqRIv2A=;
+ b=CFjgyUnRNsPAKAWmcqaKFW4jxOksvcKooKl3bQJkKx4j7cFppTlOwM3CXRPXVEy8hgMNo+
+ S+2WsQt+y2KKmIdTZsesL8SoEL1Ilsg/yz1bgQ9LPkKB8NpL9VGm+HPEcKxTyLTOb7c3Ab
+ DtYmu6woXn5QJxgvUpRPrX0bVie2gqU=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) (Using TLS) by relay.mimecast.com with ESMTP id
+ us-mta-398-QaHvIZjNO9iDEnoCClTnrg-1; Thu, 03 Dec 2020 10:02:29 -0500
+X-MC-Unique: QaHvIZjNO9iDEnoCClTnrg-1
+Received: by mail-wm1-f69.google.com with SMTP id r5so1626362wma.2
+ for <grub-devel@gnu.org>; Thu, 03 Dec 2020 07:02:29 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=lM+R+lvhDZHmhameOzzFyPpunHOqEqH9thzdsq+c92M=;
- b=dB4vJCLI8FSM4jK7XvHd0wAI7hoLrNFgoKBOv7gnLUG7JflwoWiH6luhIm+86Gt4EP
- W1S2wvdLq1thLgqF/WJ6TdELtFObCYPUrkKlq8VQRhlPnmb1KEBquaIM4fhtD1Nqhl04
- yo2YjZZDK3NBq4y/6WtVhYTI0/YxVgn/WJNjwuNGESlk6qb2DxPahijWGDCQdmV3ORiq
- 3s6lIJ+pp1zPi3d+Ud0ay2tyfiGYajnmrD6T6Kggg4zkH5BGbGxDtiNOJnxiCthCLi0t
- hU3rRdNo/+k1Qdcw3Hl7iLzV8MBWQ75fw/s6rNEv3XeL6t3Ta2WZRkdP6R8zD8iBiLsp
- BP0g==
-X-Gm-Message-State: AOAM533aez61ZunkGflwf9LCfcY4g0G9RtQnFNvGu0dTWQ/2ckZhZIhv
- anc0vvYItQ7l8uRLtAWh9EEw/6XIXnOFGAvJF/dM59l8q2Yh4V3sDEvmu0SEoFYX6dCfA68iLpi
- S6Chu+OUo7WJiUxhsEHUL+jSBqizU72dF9yHcZKLpXfppf9HWWyysibRVaEKrJw==
-X-Received: by 2002:a5d:528a:: with SMTP id c10mr4086584wrv.270.1607007752903; 
- Thu, 03 Dec 2020 07:02:32 -0800 (PST)
-X-Google-Smtp-Source: ABdhPJyicYjdiEtSZu5OCcekxlsk9I2n5WUFLJZpsppdbeHGy0KkS7zPNmriMVlKKA5swhDfAcpU9Q==
-X-Received: by 2002:a5d:528a:: with SMTP id c10mr4086551wrv.270.1607007752603; 
- Thu, 03 Dec 2020 07:02:32 -0800 (PST)
+ bh=jCxL03Rfl2daeYcdqDk+vZXrJYCR0DXFwkjvPqRIv2A=;
+ b=FH3E4Nz+L/prNTMsGYejHtMTzpIzaCbqz78SqgE5zAhGNjLPP5iByRsPm9wxkf1OuR
+ Y4FfnzkDIOtfhcB9B5shS5s2XhnLIpBNXPt08UGYEDJCYUEsZ+xnhrE0tKGBhwbRl5jq
+ vTTV93QBfxr2joqjp1jDD3lOkpagB5qHWzuR0A98rZCmsdz4zp6+BL6BFeKSy6EEVYgJ
+ Mq4iT7lu8ZWi843H55wl/rajhz31rzK+NHM6Qfpo6R//tbraFeZLGtOg5Sj6E6pLPrAp
+ TvX1JVTjBWXFyRf7DEsbKo6A+VuMT0Ju2jzaVfppFCPtAYbPGWpdeZUPZQOIm4lFmpED
+ vhsA==
+X-Gm-Message-State: AOAM532FKaO/EUZHZAKihJLRzBdJl7lkshjYZvBrj0GucDNzl7ZKg/cD
+ UADzuA+z/jjph3bvjdC38GRgcX+AbqA3lUi9meaKHbUgmI6SO+dp3YAvHwVi4/WBz8Xo1uMEui0
+ SUdDyirSZKZxAAhf7QpE3newm5uqHaqcXVr0BCoOo1/MEVEI9DjHe394wSFoVNw==
+X-Received: by 2002:a1c:6002:: with SMTP id u2mr3890711wmb.29.1607007747793;
+ Thu, 03 Dec 2020 07:02:27 -0800 (PST)
+X-Google-Smtp-Source: ABdhPJyOrTOUDGMqDv9jpvzD8nEfons3RUVKUVk7BmVe1QeNqmoIBONdhZtkCPczP4ZMOZnFcnfrQQ==
+X-Received: by 2002:a1c:6002:: with SMTP id u2mr3890674wmb.29.1607007747496;
+ Thu, 03 Dec 2020 07:02:27 -0800 (PST)
 Received: from minerva.redhat.com ([92.176.231.106])
- by smtp.gmail.com with ESMTPSA id n128sm1896759wmb.46.2020.12.03.07.02.29
+ by smtp.gmail.com with ESMTPSA id n128sm1896759wmb.46.2020.12.03.07.02.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2020 07:02:30 -0800 (PST)
+ Thu, 03 Dec 2020 07:02:26 -0800 (PST)
 From: Javier Martinez Canillas <javierm@redhat.com>
 To: grub-devel@gnu.org
 Cc: Ignat Korchagin <ignat@cloudflare.com>, Michael Chang <mchang@suse.com>,
  Peter Jones <pjones@redhat.com>, Marco A Benatto <mbenatto@redhat.com>,
  Leif Lindholm <leif@nuviainc.com>, Daniel Kiper <daniel.kiper@oracle.com>,
  Javier Martinez Canillas <javierm@redhat.com>
-Subject: [PATCH 9/9] loader/linux: Report the UEFI Secure Boot status to the
- Linux kernel
-Date: Thu,  3 Dec 2020 16:01:50 +0100
-Message-Id: <20201203150151.848077-10-javierm@redhat.com>
+Subject: [PATCH 7/9] efi: Add secure boot detection
+Date: Thu,  3 Dec 2020 16:01:48 +0100
+Message-Id: <20201203150151.848077-8-javierm@redhat.com>
 X-Mailer: git-send-email 2.28.0
 In-Reply-To: <20201203150151.848077-1-javierm@redhat.com>
 References: <20201203150151.848077-1-javierm@redhat.com>
@@ -70,14 +69,14 @@ X-Mimecast-Spam-Score: 0
 X-Mimecast-Originator: redhat.com
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain; charset="US-ASCII"
-Received-SPF: pass client-ip=216.205.24.124; envelope-from=javierm@redhat.com;
+Received-SPF: pass client-ip=63.128.21.124; envelope-from=javierm@redhat.com;
  helo=us-smtp-delivery-124.mimecast.com
 X-Spam_score_int: -35
 X-Spam_score: -3.6
 X-Spam_bar: ---
 X-Spam_report: (-3.6 / 5.0 requ) BAYES_00=-1.9, DKIMWL_WL_HIGH=-1.495,
  DKIM_SIGNED=0.1, DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, RCVD_IN_MSPIKE_H4=0.001, RCVD_IN_MSPIKE_WL=0.001,
  SPF_HELO_NONE=0.001, SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -95,8 +94,8 @@ X-List-Received-Date: Thu, 03 Dec 2020 15:02:39 -0000
 
 From: Daniel Kiper <daniel.kiper@oracle.com>
 
-Now that the GRUB has a grub_efi_get_secureboot() function to check the
-UEFI Secure Boot status, use it to report that to the Linux kernel.
+Introduce grub_efi_get_secureboot() function which returns whether
+UEFI Secure Boot is enabled or not on UEFI systems.
 
 Signed-off-by: Ignat Korchagin <ignat@cloudflare.com>
 Signed-off-by: Daniel Kiper <daniel.kiper@oracle.com>
@@ -104,67 +103,199 @@ Signed-off-by: Marco A Benatto <mbenatto@redhat.com>
 Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
 ---
 
- grub-core/loader/i386/linux.c | 6 +++++-
- include/grub/i386/linux.h     | 8 ++++++--
- 2 files changed, 11 insertions(+), 3 deletions(-)
+ grub-core/Makefile.am       |   1 +
+ grub-core/Makefile.core.def |   1 +
+ grub-core/kern/efi/sb.c     | 109 ++++++++++++++++++++++++++++++++++++
+ include/grub/efi/sb.h       |  40 +++++++++++++
+ 4 files changed, 151 insertions(+)
+ create mode 100644 grub-core/kern/efi/sb.c
+ create mode 100644 include/grub/efi/sb.h
 
-diff --git a/grub-core/loader/i386/linux.c b/grub-core/loader/i386/linux.c
-index 976af3fae87..d7e68658f43 100644
---- a/grub-core/loader/i386/linux.c
-+++ b/grub-core/loader/i386/linux.c
-@@ -46,6 +46,7 @@ GRUB_MOD_LICENSE ("GPLv3+");
- 
- #ifdef GRUB_MACHINE_EFI
- #include <grub/efi/efi.h>
+diff --git a/grub-core/Makefile.am b/grub-core/Makefile.am
+index 3ea8e7ff45f..c6ba5b2d763 100644
+--- a/grub-core/Makefile.am
++++ b/grub-core/Makefile.am
+@@ -71,6 +71,7 @@ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/command.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/device.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/disk.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/dl.h
++KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/efi/sb.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/env.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/env_private.h
+ KERNEL_HEADER_FILES += $(top_srcdir)/include/grub/err.h
+diff --git a/grub-core/Makefile.core.def b/grub-core/Makefile.core.def
+index b5f47fc41b5..68b9e9f68dc 100644
+--- a/grub-core/Makefile.core.def
++++ b/grub-core/Makefile.core.def
+@@ -203,6 +203,7 @@ kernel = {
+   efi = term/efi/console.c;
+   efi = kern/acpi.c;
+   efi = kern/efi/acpi.c;
++  efi = kern/efi/sb.c;
+   i386_coreboot = kern/i386/pc/acpi.c;
+   i386_multiboot = kern/i386/pc/acpi.c;
+   i386_coreboot = kern/acpi.c;
+diff --git a/grub-core/kern/efi/sb.c b/grub-core/kern/efi/sb.c
+new file mode 100644
+index 00000000000..19658d9626d
+--- /dev/null
++++ b/grub-core/kern/efi/sb.c
+@@ -0,0 +1,109 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ *
++ *  UEFI Secure Boot related checkings.
++ */
++
++#include <grub/efi/efi.h>
++#include <grub/efi/pe32.h>
 +#include <grub/efi/sb.h>
- #define HAS_VGA_TEXT 0
- #define DEFAULT_VIDEO_MODE "auto"
- #define ACCEPTS_PURE_TEXT 0
-@@ -583,6 +584,9 @@ grub_linux_boot (void)
-     grub_efi_uintn_t efi_desc_size;
-     grub_size_t efi_mmap_target;
-     grub_efi_uint32_t efi_desc_version;
++#include <grub/err.h>
++#include <grub/i386/linux.h>
++#include <grub/mm.h>
++#include <grub/types.h>
 +
-+    ctx.params->secure_boot = grub_efi_get_secureboot ();
++/*
++ * Determine whether we're in secure boot mode.
++ *
++ * Please keep the logic in sync with the Linux kernel,
++ * drivers/firmware/efi/libstub/secureboot.c:efi_get_secureboot().
++ */
++grub_uint8_t
++grub_efi_get_secureboot (void)
++{
++  static grub_efi_guid_t efi_variable_guid = GRUB_EFI_GLOBAL_VARIABLE_GUID;
++  static grub_efi_guid_t efi_shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
++  grub_efi_status_t status;
++  grub_efi_uint32_t attr = 0;
++  grub_size_t size = 0;
++  grub_uint8_t *secboot = NULL;
++  grub_uint8_t *setupmode = NULL;
++  grub_uint8_t *moksbstate = NULL;
++  grub_uint8_t secureboot = GRUB_EFI_SECUREBOOT_MODE_UNKNOWN;
++  const char *secureboot_str = "UNKNOWN";
 +
-     err = grub_efi_finish_boot_services (&efi_mmap_size, efi_mmap_buf, NULL,
- 					 &efi_desc_size, &efi_desc_version);
-     if (err)
-@@ -794,7 +798,7 @@ grub_cmd_linux (grub_command_t cmd __attribute__ ((unused)),
- 
-   linux_params.code32_start = prot_mode_target + lh.code32_start - GRUB_LINUX_BZIMAGE_ADDR;
-   linux_params.kernel_alignment = (1 << align);
--  linux_params.ps_mouse = linux_params.padding10 = 0;
-+  linux_params.ps_mouse = linux_params.padding11 = 0;
-   linux_params.type_of_loader = GRUB_LINUX_BOOT_LOADER_TYPE;
- 
-   /* These two are used (instead of cmd_line_ptr) by older versions of Linux,
-diff --git a/include/grub/i386/linux.h b/include/grub/i386/linux.h
-index 6da5f030fd1..eddf9251d9a 100644
---- a/include/grub/i386/linux.h
-+++ b/include/grub/i386/linux.h
-@@ -277,7 +277,11 @@ struct linux_kernel_params
- 
-   grub_uint8_t mmap_size;		/* 1e8 */
- 
--  grub_uint8_t padding9[0x1f1 - 0x1e9];
-+  grub_uint8_t padding9[0x1ec - 0x1e9];
++  status = grub_efi_get_variable ("SecureBoot", &efi_variable_guid,
++				  &size, (void **) &secboot);
 +
-+  grub_uint8_t secure_boot;             /* 1ec */
++  if (status == GRUB_EFI_NOT_FOUND)
++    {
++      secureboot = GRUB_EFI_SECUREBOOT_MODE_DISABLED;
++      goto out;
++    }
 +
-+  grub_uint8_t padding10[0x1f1 - 0x1ed];
- 
-   /* Linux setup header copy - BEGIN. */
-   grub_uint8_t setup_sects;		/* The size of the setup in sectors */
-@@ -288,7 +292,7 @@ struct linux_kernel_params
-   grub_uint16_t vid_mode;		/* Video mode control */
-   grub_uint16_t root_dev;		/* Default root device number */
- 
--  grub_uint8_t padding10;		/* 1fe */
-+  grub_uint8_t padding11;		/* 1fe */
-   grub_uint8_t ps_mouse;		/* 1ff */
- 
-   grub_uint16_t jump;			/* Jump instruction */
++  if (status != GRUB_EFI_SUCCESS)
++    goto out;
++
++  status = grub_efi_get_variable ("SetupMode", &efi_variable_guid,
++				  &size, (void **) &setupmode);
++
++  if (status != GRUB_EFI_SUCCESS)
++    goto out;
++
++  if ((*secboot == 0) || (*setupmode == 1))
++    {
++      secureboot = GRUB_EFI_SECUREBOOT_MODE_DISABLED;
++      goto out;
++    }
++
++  /*
++   * See if a user has put the shim into insecure mode. If so, and if the
++   * variable doesn't have the runtime attribute set, we might as well
++   * honor that.
++   */
++  status = grub_efi_get_variable_with_attributes ("MokSBState", &efi_shim_lock_guid,
++						  &size, (void **) &moksbstate, &attr);
++
++  /* If it fails, we don't care why. Default to secure. */
++  if (status != GRUB_EFI_SUCCESS)
++    {
++      secureboot = GRUB_EFI_SECUREBOOT_MODE_ENABLED;
++      goto out;
++    }
++
++  if (!(attr & GRUB_EFI_VARIABLE_RUNTIME_ACCESS) && *moksbstate == 1)
++    {
++      secureboot = GRUB_EFI_SECUREBOOT_MODE_DISABLED;
++      goto out;
++    }
++
++  secureboot = GRUB_EFI_SECUREBOOT_MODE_ENABLED;
++
++ out:
++  grub_free (moksbstate);
++  grub_free (setupmode);
++  grub_free (secboot);
++
++  if (secureboot == GRUB_EFI_SECUREBOOT_MODE_DISABLED)
++    secureboot_str = "Disabled";
++  else if (secureboot == GRUB_EFI_SECUREBOOT_MODE_ENABLED)
++    secureboot_str = "Enabled";
++
++  grub_dprintf ("efi", "UEFI Secure Boot state: %s\n", secureboot_str);
++
++  return secureboot;
++}
+diff --git a/include/grub/efi/sb.h b/include/grub/efi/sb.h
+new file mode 100644
+index 00000000000..a33d985e3c4
+--- /dev/null
++++ b/include/grub/efi/sb.h
+@@ -0,0 +1,40 @@
++/*
++ *  GRUB  --  GRand Unified Bootloader
++ *  Copyright (C) 2020  Free Software Foundation, Inc.
++ *
++ *  GRUB is free software: you can redistribute it and/or modify
++ *  it under the terms of the GNU General Public License as published by
++ *  the Free Software Foundation, either version 3 of the License, or
++ *  (at your option) any later version.
++ *
++ *  GRUB is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ *  GNU General Public License for more details.
++ *
++ *  You should have received a copy of the GNU General Public License
++ *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
++ */
++
++#ifndef GRUB_EFI_SB_H
++#define GRUB_EFI_SB_H     1
++
++#include <grub/types.h>
++#include <grub/dl.h>
++
++#define GRUB_EFI_SECUREBOOT_MODE_UNSET	0
++#define GRUB_EFI_SECUREBOOT_MODE_UNKNOWN	1
++#define GRUB_EFI_SECUREBOOT_MODE_DISABLED	2
++#define GRUB_EFI_SECUREBOOT_MODE_ENABLED	3
++
++#ifdef GRUB_MACHINE_EFI
++extern grub_uint8_t
++EXPORT_FUNC (grub_efi_get_secureboot) (void);
++#else
++static inline grub_uint8_t
++grub_efi_get_secureboot (void)
++{
++  return GRUB_EFI_SECUREBOOT_MODE_UNSET;
++}
++#endif
++#endif /* GRUB_EFI_SB_H */
 -- 
 2.28.0
 
