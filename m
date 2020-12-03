@@ -1,77 +1,85 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kkrkU-0007Ou-EO
-	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 11:46:30 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44990)
+	id 1kkt6b-00023C-6X
+	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 13:13:26 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:41266)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kkrkS-0007OF-JK
- for grub-devel@gnu.org; Thu, 03 Dec 2020 11:46:28 -0500
-Received: from mail-qt1-x842.google.com ([2607:f8b0:4864:20::842]:44689)
+ (Exim 4.90_1) (envelope-from <andy.shevchenko@gmail.com>)
+ id 1kkrVb-0002YL-CO
+ for grub-devel@gnu.org; Thu, 03 Dec 2020 11:31:07 -0500
+Received: from mail-pl1-x632.google.com ([2607:f8b0:4864:20::632]:39003)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kkrkP-0006em-7q
- for grub-devel@gnu.org; Thu, 03 Dec 2020 11:46:28 -0500
-Received: by mail-qt1-x842.google.com with SMTP id u21so1774518qtw.11
- for <grub-devel@gnu.org>; Thu, 03 Dec 2020 08:46:24 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
- :mime-version:content-transfer-encoding;
- bh=LwkJgkwMEWZegtXuGe7NjnHJrILaX1ijqvx4loBusOc=;
- b=y1baVzDBH9C9KlV/GSpcJ+AFI6WFVYvHS6LtnnlWQzLobv2K4+A2n/ZZoQ5Z48s8Nj
- ptof/4uHj5u4sHE3lxcbnl3f+abOZ9ukpP5KQ7N/oeEi7jXdFolMOko/SKSNIGYjooQQ
- 7pKq8NAD8g1ebl0cfrUyA5WfVEkprkWpp6rtGVKCwD4jJpJ+c7aWiA0rTGApoNcWOMsD
- +5vSgezc4a0AC9MQi9JLJ7QvvXMQkzmbZkrg+fd4LPdwD4JhcwQBP7u2+5nk1/o9Vr5a
- 7g1Li3//Qy0r7jsfM4qeopyVNNcaf/2yh/UjueN2jgQfIuvE22oCOo7gG7RYdpT0Wflu
- n65A==
+ (Exim 4.90_1) (envelope-from <andy.shevchenko@gmail.com>)
+ id 1kkrVW-0000pX-SY
+ for grub-devel@gnu.org; Thu, 03 Dec 2020 11:31:07 -0500
+Received: by mail-pl1-x632.google.com with SMTP id p6so1428182plo.6
+ for <grub-devel@gnu.org>; Thu, 03 Dec 2020 08:31:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to
+ :cc; bh=UUlsCpyemxPUGQpIBc3drhb3sc/Fkh4PtlzYbjVQNa8=;
+ b=HZ6E/ni9UlGIxxR2BMbpyFFrvxiyLLK/RkdhroUMEVqnOWKmVXyd9TZmPMSfFUiNe2
+ BCXQhAC+V52TJMomN/Y3bN74/vuS4dIRpmRLM5l0NrZmyhQFlUL6tpnRHXqGCeh5Htwu
+ FSPGqArFMdbtiIMrB/2MxotpFJWUIfEFnsm6rtlkL2RisaEVCIMrwl6eeV8ex4CmavCb
+ E1UbVC3eRxmq/0VcQHcrxfMnvmO8mitkiqwbiSmNwcT7BYmgzBWFyyA4AzvULuotN+XY
+ W2JdAPYMGXHpnY6QS+75KG+QsnepLi8V6AUYw2qCGQ0lfVrI2G/MfrlyFcPfOWC1b6XY
+ ceLQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
- :references:reply-to:mime-version:content-transfer-encoding;
- bh=LwkJgkwMEWZegtXuGe7NjnHJrILaX1ijqvx4loBusOc=;
- b=S+l5L8lQgT5UcIjxnumh65+I/p13xNw0IBCuiZ5wAUN97NlVAlTwJmPd1ZFXWiCNdP
- 5t+KXI/88x2kjE1+syExX9mANOwqiVPWzSptu7C1ptyf/s+B+FPBLAfxk97N/YvhB3S0
- 8yL/GlG1LzWZwCZj1DSshu7c+MuRIxuqlr9d7nzXzVzJgYKs+CS8DQZHPXxPTgpFwLJJ
- XgoY+FfKt1C8ebTiaER/lv5Sz1CRar6UskpDFpHzcWMWS62STJMmz0EFtzubiqt8zJE2
- ao4ndomIcSDXRBnPkLsBxxi2JA3UcicFNoQmOEk33+xFjQNWhPv1YEj2pegk35trEFM6
- ojeQ==
-X-Gm-Message-State: AOAM533b0KaWnlKqy+zToDg5G9buqai6jYz0ctrgqqmHsF2LKhf4DHZd
- WcoiWN8tRVJPkwBDXCeZvf8g4kIiLcwBig==
-X-Google-Smtp-Source: ABdhPJyPtvKijnFi/7kFwd61mz6H/NPak33qQ5rHoTrlfvPgV2pMEIo6rN/sPShyrBGG+J2T2W6oVA==
-X-Received: by 2002:ac8:6c2d:: with SMTP id k13mr3156445qtu.197.1607013983728; 
- Thu, 03 Dec 2020 08:46:23 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id t133sm1904989qke.82.2020.12.03.08.46.22
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2020 08:46:23 -0800 (PST)
-Date: Thu, 3 Dec 2020 10:46:12 -0600
-From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v6 01/12] luks2: Add slot_key member to struct
- grub_luks2_keyslot/segment/digest
-Message-ID: <20201203104612.32d58252@crass-HP-ZBook-15-G2>
-In-Reply-To: <20201203123528.dwvwzhypdoxfk42n@tomti.i.net-space.pl>
-References: <cover.1604723348.git.development@efficientek.com>
- <cover.1606467382.git.development@efficientek.com>
- <6262aefe9f1fe7e21d1c34518a70cbd3cc15573b.1606467382.git.development@efficientek.com>
- <20201202170147.sedm2ndxujtqrf2e@tomti.i.net-space.pl>
- <20201203012317.01e21775@crass-HP-ZBook-15-G2>
- <20201203123528.dwvwzhypdoxfk42n@tomti.i.net-space.pl>
-Reply-To: development@efficientek.com
-X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to:cc;
+ bh=UUlsCpyemxPUGQpIBc3drhb3sc/Fkh4PtlzYbjVQNa8=;
+ b=SCr4/0nTVELPtf4CuFfYN4Ody2urHI3tB/MD1oRM+bgwn1ahmErbKv77OnLfvd4jrZ
+ SGq2jEvCRrCL/QkJaGSyYoxbD5cLny2jl1YYH9Nnf7ifPprad/5j3WQ3cwnsG5N8fK5f
+ T2F5jPOpqik+7FMTjkn4C23M4l2zZJ/sd1WoShDzSNCLdZhupqU9NXFeDICnSrp+2BHX
+ tw3Yrq1/6Cz5jn9czEdrdJ/SggTK0BURsspa1zrnqM3YCoMrAwm3wLuD3qCK+hUQwMV+
+ BlsnjDEoB8pHD66Drl0G+0tvagnR9UFUW9XQ+K4O72W9U1Zj9jyfMzRgY4er5c7wPhHX
+ yqkQ==
+X-Gm-Message-State: AOAM533ZumT+xJLLA7V9urlxFitif/0DLxexmuOoEcLsSePAvFvh32+n
+ w2OaCUalzBHxvrzU7n3DZxraBcOSFM58JiviCa8=
+X-Google-Smtp-Source: ABdhPJyGpaBbPYigJz61z6dE/n5rsekW4wIydbSaYp/wf1bKc73V+I0B8uhEJRMvQA5TE3/pm31rBwrkVMh+3O6XPns=
+X-Received: by 2002:a17:90a:34cb:: with SMTP id
+ m11mr3783185pjf.181.1607013060896; 
+ Thu, 03 Dec 2020 08:31:00 -0800 (PST)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::842;
- envelope-from=development@efficientek.com; helo=mail-qt1-x842.google.com
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+References: <20201113235242.k6fzlwmwm2xqhqsi@tomti.i.net-space.pl>
+In-Reply-To: <20201113235242.k6fzlwmwm2xqhqsi@tomti.i.net-space.pl>
+From: Andy Shevchenko <andy.shevchenko@gmail.com>
+Date: Thu, 3 Dec 2020 18:31:49 +0200
+Message-ID: <CAHp75Ve4jSBXfeyMQHn1=T21Dkf4q4DF7DWPTc2U_QO79Pn_TQ@mail.gmail.com>
+Subject: Re: [SPECIFICATION RFC] The firmware and bootloader log specification
+To: Daniel Kiper <daniel.kiper@oracle.com>
+Cc: coreboot@coreboot.org, grub-devel@gnu.org, 
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+ systemd-devel@lists.freedesktop.org, 
+ trenchboot-devel@googlegroups.com, U-Boot Mailing List <u-boot@lists.denx.de>, 
+ "maintainer:X86 ARCHITECTURE (32-BIT AND 64-BIT)" <x86@kernel.org>,
+ xen-devel@lists.xenproject.org, alecb@umass.edu, 
+ alexander.burmashev@oracle.com, allen.cryptic@gmail.com, 
+ andrew.cooper3@citrix.com, Ard Biesheuvel <ard.biesheuvel@linaro.org>,
+ btrotter@gmail.com, 
+ dpsmith@apertussolutions.com, eric.devolder@oracle.com, 
+ eric.snowberg@oracle.com, "H. Peter Anvin" <hpa@zytor.com>,
+ hun@n-dimensional.de, 
+ Javier Martinez Canillas <javierm@redhat.com>, joao.m.martins@oracle.com,
+ kanth.ghatraju@oracle.com, 
+ Konrad Rzeszutek Wilk <konrad.wilk@oracle.com>, krystian.hebel@3mdeb.com, 
+ Leif Lindholm <leif@nuviainc.com>, lukasz.hawrylko@intel.com, 
+ Andy Lutomirski <luto@amacapital.net>, michal.zygowski@3mdeb.com, 
+ Matthew Garrett <mjg59@google.com>, mtottenh@akamai.com, phcoder@gmail.com, 
+ piotr.krol@3mdeb.com, Peter Jones <pjones@redhat.com>, 
+ Paul Menzel <pmenzel@molgen.mpg.de>, roger.pau@citrix.com,
+ ross.philipson@oracle.com, tyhicks@linux.microsoft.com
+Content-Type: text/plain; charset="UTF-8"
+Received-SPF: pass client-ip=2607:f8b0:4864:20::632;
+ envelope-from=andy.shevchenko@gmail.com; helo=mail-pl1-x632.google.com
+X-Spam_score_int: -20
+X-Spam_score: -2.1
+X-Spam_bar: --
+X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
+ RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
+X-Mailman-Approved-At: Thu, 03 Dec 2020 13:13:21 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -83,110 +91,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Dec 2020 16:46:28 -0000
+X-List-Received-Date: Thu, 03 Dec 2020 16:31:07 -0000
 
-On Thu, 3 Dec 2020 13:35:28 +0100
-Daniel Kiper <dkiper@net-space.pl> wrote:
+On Sat, Nov 14, 2020 at 2:01 AM Daniel Kiper <daniel.kiper@oracle.com> wrote:
 
-> On Thu, Dec 03, 2020 at 01:23:17AM -0600, Glenn Washburn wrote:
-> > On Wed, 2 Dec 2020 18:01:47 +0100
-> > Daniel Kiper <dkiper@net-space.pl> wrote:
-> >
-> > > On Fri, Nov 27, 2020 at 03:03:33AM -0600, Glenn Washburn wrote:
-> > > > This allows code using these structs to know the named key
-> > > > associated with these json data structures. In the future we can
-> > > > use these to provide better error messages to the user.
-> > > >
-> > > > Get rid of idx variable in luks2_get_keyslot which was
-> > > > overloaded to be used
-> > >
-> > > I prefer if you add "()" to the function names, i.e.
-> > > luks2_get_keyslot(), in the comments and commit messages. This
-> > > way it is easier to understand what you mean.
-> >
-> > Ok.
-> >
-> > > > for both keyslot and segment slot keys.
-> > > >
-> > > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > > > ---
-> > > >  grub-core/disk/luks2.c | 13 ++++++++-----
-> > > >  1 file changed, 8 insertions(+), 5 deletions(-)
-> > > >
-> > > > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > > > index d96764a02..ab2c31dcd 100644
-> > > > --- a/grub-core/disk/luks2.c
-> > > > +++ b/grub-core/disk/luks2.c
-> > > > @@ -65,6 +65,7 @@ typedef struct grub_luks2_header
-> > > > grub_luks2_header_t;
-> > > >
-> > > >  struct grub_luks2_keyslot
-> > > >  {
-> > > > +  grub_uint64_t slot_key;
-> > >
-> > > Could you be more consistent and use keyslot instead of slot_key
-> > > here?
-> >
-> > I intentionally chose not to use keyslot because I thought it was
-> > confusing.  slot_key is not a keyslot in the sense of a slot for a
-> > cryptographic key or key material as in the usage keyslot in the
-> > struct named "grub_luks2_keyslot".  Its the key value of a "slot"
-> > in a json associative array which is modeling a sparse array.
-> > Perhaps just "key" might be more to your liking?
-> 
-> IMO "key" is more confusing in this context and it would require at
-> least a comment to clarify what it means. Is not json_slot_key better
-> then? Probably with some comment what is it too...
+...
 
-Yeah, that's a better name in terms of its descriptive power, but feels
-kinda long.  I'm fine with using that though, and will use that for the
-next patch series, unless I hear otherwise.
+> The log specification should be as much as possible platform agnostic
+> and self contained. The final version of this spec should be merged into
+> existing specifications, e.g. UEFI, ACPI, Multiboot2, or be a standalone
+> spec, e.g. as a part of OASIS Standards. The former seems better but is
+> not perfect too...
 
-> > > >    grub_int64_t key_size;
-> > > >    grub_int64_t priority;
-> > > >    struct
-> > > > @@ -103,6 +104,7 @@ typedef struct grub_luks2_keyslot
-> > > > grub_luks2_keyslot_t;
-> > > >
-> > > >  struct grub_luks2_segment
-> > > >  {
-> > > > +  grub_uint64_t slot_key;
-> > >
-> > > Ditto. The code below uses keyslot instead...
-> > >
-> > > >    grub_uint64_t offset;
-> > > >    const char	*size;
-> > > >    const char	*encryption;
-> > > > @@ -112,6 +114,7 @@ typedef struct grub_luks2_segment
-> > > > grub_luks2_segment_t;
-> > > >
-> > > >  struct grub_luks2_digest
-> > > >  {
-> > > > +  grub_uint64_t slot_key;
-> > > >    /* Both keyslots and segments are interpreted as bitfields
-> > > > here */ grub_uint64_t	keyslots;
-> > > >    grub_uint64_t	segments;
-> > > > @@ -259,12 +262,11 @@ luks2_get_keyslot (grub_luks2_keyslot_t
-> > > > *k, grub_luks2_digest_t *d, grub_luks2_s {
-> > > >    grub_json_t keyslots, keyslot, digests, digest, segments,
-> > > > segment; grub_size_t i, size;
-> > > > -  grub_uint64_t idx;
-> > > >
-> > > >    /* Get nth keyslot */
-> > > >    if (grub_json_getvalue (&keyslots, root, "keyslots") ||
-> > > >        grub_json_getchild (&keyslot, &keyslots, keyslot_idx) ||
-> > > > -      grub_json_getuint64 (&idx, &keyslot, NULL) ||
-> > > > +      grub_json_getuint64 (&k->slot_key, &keyslot, NULL) ||
-> 
-> Should not keyslot be renamed to json_slot_key too?
+With all respect... https://xkcd.com/927/
 
-If I understand you correctly, you're asking about the variable keyslot
-of type grub_json_t.  Here keyslot is a json object representing a
-keyslot (ie collection of parameters used to decrypt an encrypted key).
-It is not what I call a "slot key", which is the value of a key in a
-json associative array.  So keyslot is a json object, where as a slot
-key is always a json string (afaik).  I believe that it is currently
-appropriately named.
 
-Glenn
+-- 
+With Best Regards,
+Andy Shevchenko
 
