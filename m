@@ -1,68 +1,70 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kkrPo-00061j-8G
-	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 11:25:08 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39676)
+	id 1kkrkU-0007Ou-EO
+	for mharc-grub-devel@gnu.org; Thu, 03 Dec 2020 11:46:30 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:44990)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kkrPm-000601-Hk
- for grub-devel@gnu.org; Thu, 03 Dec 2020 11:25:06 -0500
-Received: from mail-lf1-x143.google.com ([2a00:1450:4864:20::143]:40991)
+ id 1kkrkS-0007OF-JK
+ for grub-devel@gnu.org; Thu, 03 Dec 2020 11:46:28 -0500
+Received: from mail-qt1-x842.google.com ([2607:f8b0:4864:20::842]:44689)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kkrPk-0006xl-6N
- for grub-devel@gnu.org; Thu, 03 Dec 2020 11:25:06 -0500
-Received: by mail-lf1-x143.google.com with SMTP id r24so3562435lfm.8
- for <grub-devel@gnu.org>; Thu, 03 Dec 2020 08:25:03 -0800 (PST)
+ id 1kkrkP-0006em-7q
+ for grub-devel@gnu.org; Thu, 03 Dec 2020 11:46:28 -0500
+Received: by mail-qt1-x842.google.com with SMTP id u21so1774518qtw.11
+ for <grub-devel@gnu.org>; Thu, 03 Dec 2020 08:46:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=NC73Z+aFEJYFrWs1X2La89WMLj8ZdOGLeb1c61VxgC0=;
- b=WNdwl425D09btki7Z/fQJefWenmabYB4GoRuuFrECcFLfzvPvLWH2+iD+yyIXplrAU
- YYJ8MQmKdgZckNeaJirbiFJ5O0sFqPbltkPOwsG7O1L4pp0A9Rm7GClBzFZntorqRo8J
- Z9n6R8k1dYJ9rmepR2VplPFgOiPXI8X4E37g3DcS/hpy6gnmikqOLKQH7+CbRu8pM5+U
- OyFzpd9S2IK4gb4m6+kzPjehYUMP8oziT2wCRsLA9L+9wvrFNYqzIMCqgghSfeyGpbP5
- T7Uw47Ig12OB1qblDK1hT8eaJHldvAwnPi4UmZIV/pIRuWJn2MJqooMHm8TVo/6WvVTr
- Itxg==
+ bh=LwkJgkwMEWZegtXuGe7NjnHJrILaX1ijqvx4loBusOc=;
+ b=y1baVzDBH9C9KlV/GSpcJ+AFI6WFVYvHS6LtnnlWQzLobv2K4+A2n/ZZoQ5Z48s8Nj
+ ptof/4uHj5u4sHE3lxcbnl3f+abOZ9ukpP5KQ7N/oeEi7jXdFolMOko/SKSNIGYjooQQ
+ 7pKq8NAD8g1ebl0cfrUyA5WfVEkprkWpp6rtGVKCwD4jJpJ+c7aWiA0rTGApoNcWOMsD
+ +5vSgezc4a0AC9MQi9JLJ7QvvXMQkzmbZkrg+fd4LPdwD4JhcwQBP7u2+5nk1/o9Vr5a
+ 7g1Li3//Qy0r7jsfM4qeopyVNNcaf/2yh/UjueN2jgQfIuvE22oCOo7gG7RYdpT0Wflu
+ n65A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=NC73Z+aFEJYFrWs1X2La89WMLj8ZdOGLeb1c61VxgC0=;
- b=fzufj6e7qHecPRKDBd7DBPsGZPv9PQNhW0oKVQap803y7QlmL/y9Z1V/S50VC/Ktwn
- uGTe7xgUe3lk6uv0+9IHXIT/ktIlCNVE+JNAMYvZj66l8I/wz6LIKT4rjtXiC1L4gNv1
- KlB6Hd9pFWX3LryH6q8WBTsYDzOtBXN19UIJPt+q37GON5uIfrTu/8px5HVybpotK3kU
- zTz6demkVt2y6NE4Vt2jbRXOacVa5teYUDqnJR+HH2JiKUz54ulIvUWlE97aV7JKEqMJ
- fBGkNiMSHD2rGB4R8ZQKPYMXj3WAwg6MtDeMkEsSNHdKSEPkkYhUI0ZHOhDa4IzSW5i7
- A/VA==
-X-Gm-Message-State: AOAM530akEfhXBbeRicv3gUn6e6tPg9qx9HXmsx2hmZ+Sc/kTF19ivRn
- s5kxB6nfcVC2epECarS+tNc1K/YYU1765w==
-X-Google-Smtp-Source: ABdhPJwoiy+7sTwAAsIZZSMX1iEKlBwOF6oQCqGyQfR2UzpBrM27Jtu0Ms6jOBR97yiltEuXVKAiWA==
-X-Received: by 2002:a19:b46:: with SMTP id 67mr1523355lfl.488.1607012702106;
- Thu, 03 Dec 2020 08:25:02 -0800 (PST)
+ bh=LwkJgkwMEWZegtXuGe7NjnHJrILaX1ijqvx4loBusOc=;
+ b=S+l5L8lQgT5UcIjxnumh65+I/p13xNw0IBCuiZ5wAUN97NlVAlTwJmPd1ZFXWiCNdP
+ 5t+KXI/88x2kjE1+syExX9mANOwqiVPWzSptu7C1ptyf/s+B+FPBLAfxk97N/YvhB3S0
+ 8yL/GlG1LzWZwCZj1DSshu7c+MuRIxuqlr9d7nzXzVzJgYKs+CS8DQZHPXxPTgpFwLJJ
+ XgoY+FfKt1C8ebTiaER/lv5Sz1CRar6UskpDFpHzcWMWS62STJMmz0EFtzubiqt8zJE2
+ ao4ndomIcSDXRBnPkLsBxxi2JA3UcicFNoQmOEk33+xFjQNWhPv1YEj2pegk35trEFM6
+ ojeQ==
+X-Gm-Message-State: AOAM533b0KaWnlKqy+zToDg5G9buqai6jYz0ctrgqqmHsF2LKhf4DHZd
+ WcoiWN8tRVJPkwBDXCeZvf8g4kIiLcwBig==
+X-Google-Smtp-Source: ABdhPJyPtvKijnFi/7kFwd61mz6H/NPak33qQ5rHoTrlfvPgV2pMEIo6rN/sPShyrBGG+J2T2W6oVA==
+X-Received: by 2002:ac8:6c2d:: with SMTP id k13mr3156445qtu.197.1607013983728; 
+ Thu, 03 Dec 2020 08:46:23 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id v11sm670254lfb.185.2020.12.03.08.24.59
+ by smtp.gmail.com with ESMTPSA id t133sm1904989qke.82.2020.12.03.08.46.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2020 08:25:01 -0800 (PST)
-Date: Thu, 3 Dec 2020 10:24:46 -0600
+ Thu, 03 Dec 2020 08:46:23 -0800 (PST)
+Date: Thu, 3 Dec 2020 10:46:12 -0600
 From: Glenn Washburn <development@efficientek.com>
 To: Daniel Kiper <dkiper@net-space.pl>
 Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v6 07/12] luks2: Better error handling when setting up
- the cryptodisk
-Message-ID: <20201203102446.3b7270e9@crass-HP-ZBook-15-G2>
-In-Reply-To: <20201203133149.2y75rrzc5yw4fqhj@tomti.i.net-space.pl>
+Subject: Re: [PATCH v6 01/12] luks2: Add slot_key member to struct
+ grub_luks2_keyslot/segment/digest
+Message-ID: <20201203104612.32d58252@crass-HP-ZBook-15-G2>
+In-Reply-To: <20201203123528.dwvwzhypdoxfk42n@tomti.i.net-space.pl>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1606467382.git.development@efficientek.com>
- <d8927c6bc4117c8316306c3c8a709d79ff5592e2.1606467382.git.development@efficientek.com>
- <20201203133149.2y75rrzc5yw4fqhj@tomti.i.net-space.pl>
+ <6262aefe9f1fe7e21d1c34518a70cbd3cc15573b.1606467382.git.development@efficientek.com>
+ <20201202170147.sedm2ndxujtqrf2e@tomti.i.net-space.pl>
+ <20201203012317.01e21775@crass-HP-ZBook-15-G2>
+ <20201203123528.dwvwzhypdoxfk42n@tomti.i.net-space.pl>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::143;
- envelope-from=development@efficientek.com; helo=mail-lf1-x143.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::842;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x842.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -81,255 +83,110 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 03 Dec 2020 16:25:06 -0000
+X-List-Received-Date: Thu, 03 Dec 2020 16:46:28 -0000
 
-On Thu, 3 Dec 2020 14:31:49 +0100
+On Thu, 3 Dec 2020 13:35:28 +0100
 Daniel Kiper <dkiper@net-space.pl> wrote:
 
-> On Fri, Nov 27, 2020 at 03:03:39AM -0600, Glenn Washburn wrote:
-> > First, check to make sure that source disk has a known size. If
-> > not, print debug message and return error. There are 4 cases where
-> > GRUB_DISK_SIZE_UNKNOWN is set (biosdisk, obdisk, ofdisk, and
-> > uboot), and in all those cases processing continues. So this is
-> > probably a bit conservative. However, 3 of the cases seem
-> > pathological, and the other, biosdisk, happens when booting from a
-> > cd. Since I doubt booting from a LUKS2 volume on a cd is a big use
-> > case, we'll error until someone complains.
+> On Thu, Dec 03, 2020 at 01:23:17AM -0600, Glenn Washburn wrote:
+> > On Wed, 2 Dec 2020 18:01:47 +0100
+> > Daniel Kiper <dkiper@net-space.pl> wrote:
 > >
-> > Do some sanity checking on data coming from the luks header. If
-> > segment.size is "dynamic",
+> > > On Fri, Nov 27, 2020 at 03:03:33AM -0600, Glenn Washburn wrote:
+> > > > This allows code using these structs to know the named key
+> > > > associated with these json data structures. In the future we can
+> > > > use these to provide better error messages to the user.
+> > > >
+> > > > Get rid of idx variable in luks2_get_keyslot which was
+> > > > overloaded to be used
+> > >
+> > > I prefer if you add "()" to the function names, i.e.
+> > > luks2_get_keyslot(), in the comments and commit messages. This
+> > > way it is easier to understand what you mean.
 > >
-> > Check for errors from grub_strtoull when converting segment size
-> > from string. If a GRUB_ERR_BAD_NUMBER error was returned, then the
-> > string was not a valid parsable number, so skip the key. If
-> > GRUB_ERR_OUT_OF_RANGE was returned, then there was an overflow in
-> > converting to a 64-bit unsigned integer. So this could be a very
-> > large disk (perhaps large raid array). In this case, we want to
-> > continue to try to use this key so long as the source disk's size
-> > is greater than this segment size. Otherwise, this is an invalid
-> > segment, and continue on to the next key.
+> > Ok.
 > >
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > ---
-> >  grub-core/disk/luks2.c | 80
-> > ++++++++++++++++++++++++++++++++++++++++-- include/grub/disk.h    |
-> > 16 +++++++++ 2 files changed, 93 insertions(+), 3 deletions(-)
+> > > > for both keyslot and segment slot keys.
+> > > >
+> > > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > > ---
+> > > >  grub-core/disk/luks2.c | 13 ++++++++-----
+> > > >  1 file changed, 8 insertions(+), 5 deletions(-)
+> > > >
+> > > > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> > > > index d96764a02..ab2c31dcd 100644
+> > > > --- a/grub-core/disk/luks2.c
+> > > > +++ b/grub-core/disk/luks2.c
+> > > > @@ -65,6 +65,7 @@ typedef struct grub_luks2_header
+> > > > grub_luks2_header_t;
+> > > >
+> > > >  struct grub_luks2_keyslot
+> > > >  {
+> > > > +  grub_uint64_t slot_key;
+> > >
+> > > Could you be more consistent and use keyslot instead of slot_key
+> > > here?
 > >
-> > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > index b7ed0642e..01f9608e5 100644
-> > --- a/grub-core/disk/luks2.c
-> > +++ b/grub-core/disk/luks2.c
-> > @@ -597,12 +597,26 @@ luks2_recover_key (grub_disk_t source,
-> >        goto err;
-> >      }
-> >
-> > +  if (source->total_sectors == GRUB_DISK_SIZE_UNKNOWN)
-> > +    {
-> > +      /* FIXME: Allow use of source disk, and maybe cause errors
-> > in read. */
-> > +      grub_dprintf ("luks2", "Source disk %s has an unknown size, "
-> > +			     "conservatively returning error\n",
-> > source->name);
-> > +      ret = grub_error (GRUB_ERR_BUG, "Unknown size of luks2
-> > source device");
-> > +      goto err;
-> > +    }
-> > +
-> >    /* Try all keyslot */
-> >    for (i = 0; i < size; i++)
-> >      {
-> > +      typeof(source->total_sectors) max_crypt_sectors = 0;
-> > +
-> > +      grub_errno = GRUB_ERR_NONE;
-> >        ret = luks2_get_keyslot (&keyslot, &digest, &segment, json,
-> > i); if (ret)
-> >  	goto err;
-> > +      if (grub_errno != GRUB_ERR_NONE)
-> > +	  grub_dprintf ("luks2", "Ignoring unhandled error %d from
-> > luks2_get_keyslot\n", grub_errno);
-> >
-> >        if (keyslot.priority == 0)
-> >  	{
-> > @@ -616,11 +630,71 @@ luks2_recover_key (grub_disk_t source,
-> >        crypt->offset_sectors = grub_divmod64 (segment.offset,
-> > segment.sector_size, NULL); crypt->log_sector_size = sizeof
-> > (unsigned int) * 8
-> >  		- __builtin_clz ((unsigned int)
-> > segment.sector_size) - 1;
-> > +      /* Set to the source disk size, which is the maximum we
-> > allow. */
-> > +      max_crypt_sectors = grub_disk_convert_sector(source,
-> > +
-> > source->total_sectors,
-> > +
-> > crypt->log_sector_size); +
-> > +      if (max_crypt_sectors < crypt->offset_sectors)
-> > +	{
-> > +	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\"
-> > has offset"
-> > +				 " %"PRIuGRUB_UINT64_T" which is
-> > greater than"
-> > +				 " source disk size
-> > %"PRIuGRUB_UINT64_T","
-> > +				 " skipping\n",
-> > +				 segment.slot_key,
-> > crypt->offset_sectors,
-> > +				 max_crypt_sectors);
-> > +	  continue;
-> > +	}
-> > +
-> >        if (grub_strcmp (segment.size, "dynamic") == 0)
-> > -	crypt->total_sectors = (grub_disk_get_size (source) >>
-> > (crypt->log_sector_size - source->log_sector_size))
-> > -			       - crypt->offset_sectors;
-> > +	crypt->total_sectors = max_crypt_sectors -
-> > crypt->offset_sectors; else
-> > -	crypt->total_sectors = grub_strtoull (segment.size, NULL,
-> > 10) >> crypt->log_sector_size;
-> > +	{
-> > +	  grub_errno = GRUB_ERR_NONE;
-> > +	  crypt->total_sectors = grub_strtoull (segment.size,
-> > NULL, 10) >> crypt->log_sector_size;
+> > I intentionally chose not to use keyslot because I thought it was
+> > confusing.  slot_key is not a keyslot in the sense of a slot for a
+> > cryptographic key or key material as in the usage keyslot in the
+> > struct named "grub_luks2_keyslot".  Its the key value of a "slot"
+> > in a json associative array which is modeling a sparse array.
+> > Perhaps just "key" might be more to your liking?
 > 
-> I think ">>" should not happen here...
+> IMO "key" is more confusing in this context and it would require at
+> least a comment to clarify what it means. Is not json_slot_key better
+> then? Probably with some comment what is it too...
 
-Do you think this because ">>" should not operate on a value returned
-by a call to grub_strtoull that has errored?  I don't think there's any
-problem because the return value is a number, so there's no harm in
-using ">>" on a garbage number to get another garbage number, as long
-as we don't use the value. (Its also not technically a garbage number,
-just one of two values in the error case)
+Yeah, that's a better name in terms of its descriptive power, but feels
+kinda long.  I'm fine with using that though, and will use that for the
+next patch series, unless I hear otherwise.
 
-Also I didn't want to set total_sectors to grub_strtoull because it
-could be a little confusing since the return value of grub_strtoull is
-bytes not sectors.  And yet storing in total_sectors.  I could use a
-local variable, but was wanting to avoid that.  But I'm fine with this
-suggestion.
-
-> > +	  if (grub_errno == GRUB_ERR_NONE)
-> > +	    ;
+> > > >    grub_int64_t key_size;
+> > > >    grub_int64_t priority;
+> > > >    struct
+> > > > @@ -103,6 +104,7 @@ typedef struct grub_luks2_keyslot
+> > > > grub_luks2_keyslot_t;
+> > > >
+> > > >  struct grub_luks2_segment
+> > > >  {
+> > > > +  grub_uint64_t slot_key;
+> > >
+> > > Ditto. The code below uses keyslot instead...
+> > >
+> > > >    grub_uint64_t offset;
+> > > >    const char	*size;
+> > > >    const char	*encryption;
+> > > > @@ -112,6 +114,7 @@ typedef struct grub_luks2_segment
+> > > > grub_luks2_segment_t;
+> > > >
+> > > >  struct grub_luks2_digest
+> > > >  {
+> > > > +  grub_uint64_t slot_key;
+> > > >    /* Both keyslots and segments are interpreted as bitfields
+> > > > here */ grub_uint64_t	keyslots;
+> > > >    grub_uint64_t	segments;
+> > > > @@ -259,12 +262,11 @@ luks2_get_keyslot (grub_luks2_keyslot_t
+> > > > *k, grub_luks2_digest_t *d, grub_luks2_s {
+> > > >    grub_json_t keyslots, keyslot, digests, digest, segments,
+> > > > segment; grub_size_t i, size;
+> > > > -  grub_uint64_t idx;
+> > > >
+> > > >    /* Get nth keyslot */
+> > > >    if (grub_json_getvalue (&keyslots, root, "keyslots") ||
+> > > >        grub_json_getchild (&keyslot, &keyslots, keyslot_idx) ||
+> > > > -      grub_json_getuint64 (&idx, &keyslot, NULL) ||
+> > > > +      grub_json_getuint64 (&k->slot_key, &keyslot, NULL) ||
 > 
-> It should happen here... Or to be exact...
->   crypt->total_sectors = ALIGN_UP (crypt->total_sectors, 1 <<
-> crypt->log_sector_size); // Am I right? crypt->total_sectors >>=
-> crypt->log_sector_size;
+> Should not keyslot be renamed to json_slot_key too?
 
-I don't think we need to decrypt partial blocks at the end.
-Cryptsetup/dm-crypt enforces disk sizes that are multiples of the
-sector size.  So if the size is not a multiple of blocksize, there's a
-bug somewhere in cryptsetup/dm-crypt, and we don't need to deal with
-the partial block.  At worse the use loses access to a partial block at
-the end that they should never have had access to in the first place.
+If I understand you correctly, you're asking about the variable keyslot
+of type grub_json_t.  Here keyslot is a json object representing a
+keyslot (ie collection of parameters used to decrypt an encrypted key).
+It is not what I call a "slot key", which is the value of a key in a
+json associative array.  So keyslot is a json object, where as a slot
+key is always a json string (afaik).  I believe that it is currently
+appropriately named.
 
-> > +	  else if(grub_errno == GRUB_ERR_BAD_NUMBER)
-> 
-> Missing space before "("...
-
-Ack.
-
-> > +	    {
-> > +	      /* TODO: Unparsable number-string, try to use the
-> > whole disk */
-> > +	      grub_dprintf ("luks2", "Segment
-> > \"%"PRIuGRUB_UINT64_T"\" size"
-> > +				     " \"%s\" is not a parsable
-> > number\n",
-> > +				     segment.slot_key,
-> > segment.size);
-> 
->   crypt->total_sectors = max_crypt_sectors; ?
-
-Sure, I didn't think you'd want this since it potentially entails
-trying to read past the end of the luks data, and thus getting
-random data, which might crash (buggy) filesystem read code.
- 
-> > +	      continue;
-> 
-> ...and then drop continue?
->
-> > +	    }
-> > +	  else if(grub_errno == GRUB_ERR_OUT_OF_RANGE)
-> > +	    {
-> > +	      /*
-> > +	       * There was an overflow in parsing segment.size, so
-> > disk must
-> > +	       * be very large or the string is incorrect.
-> > +	       */
-> > +	      grub_dprintf ("luks2", "Segment
-> > \"%"PRIuGRUB_UINT64_T"\" size"
-> > +				     " %s overflowed 64-bit
-> > unsigned integer,"
-> > +				     " the end of the crypto
-> > device will be"
-> > +				     " inaccessible\n",
-> > +				     segment.slot_key,
-> > segment.size);
-> > +	      if (crypt->total_sectors > max_crypt_sectors)
-> > +		crypt->total_sectors = max_crypt_sectors;
-> > +	    }
-> > +	}
-> > +
-> > +      if (crypt->total_sectors == 0)
-> > +	{
-> > +	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\"
-> > has zero"
-> > +				 " sectors, skipping\n",
-> > +				 segment.slot_key);
-> > +	  continue;
-> > +	}
-> > +      else if (max_crypt_sectors < (crypt->offset_sectors +
-> > crypt->total_sectors))
-> > +	{
-> > +	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\"
-> > has last"
-> > +				 " data position greater than
-> > source disk size,"
-> > +				 " the end of the crypto device
-> > will be"
-> > +				 " inaccessible\n",
-> > +				 segment.slot_key);
-> > +	  /* Allow decryption up to the end of the source disk. */
-> > +	  crypt->total_sectors = max_crypt_sectors -
-> > crypt->offset_sectors;
-> > +	}
-> >
-> >        ret = luks2_decrypt_key (candidate_key, source, crypt,
-> > &keyslot, (const grub_uint8_t *) passphrase, grub_strlen
-> > (passphrase)); diff --git a/include/grub/disk.h
-> > b/include/grub/disk.h index 132a1bb75..1a9e8fcf4 100644
-> > --- a/include/grub/disk.h
-> > +++ b/include/grub/disk.h
-> > @@ -174,6 +174,22 @@ typedef struct grub_disk_memberlist
-> > *grub_disk_memberlist_t; /* Return value of grub_disk_get_size() in
-> > case disk size is unknown. */ #define GRUB_DISK_SIZE_UNKNOWN
-> >  0xffffffffffffffffULL
-> >
-> > +/* Convert sector number from disk sized sectors to a log-size
-> > sized sector. */ +static inline grub_disk_addr_t
-> > +grub_disk_convert_sector (grub_disk_t disk,
-> > +			  grub_disk_addr_t sector,
-> > +			  grub_size_t log_sector_size)
-> > +{
-> > +  if (disk->log_sector_size < log_sector_size)
-> > +    {
-> > +      /* Round up to the nearest log_sector_size sized sector. */
-> > +      sector += 1ULL << ((log_sector_size / disk->log_sector_size)
-> > - 1);
-> 
-> ALIGN_UP()?
-
-Sure, I can do that and then remove the comment.
-
-> > +      return sector >> (log_sector_size - disk->log_sector_size);
-> > +    }
-> > +  else
-> > +    return sector << (disk->log_sector_size - log_sector_size);
-> > +}
-> > +
-> >  /* Convert to GRUB native disk sized sector from disk sized
-> > sector. */ static inline grub_disk_addr_t
-> >  grub_disk_from_native_sector (grub_disk_t disk, grub_disk_addr_t
-> > sector)
-> 
-> Daniel
+Glenn
 
