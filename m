@@ -1,71 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1klEop-0000py-Ca
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2020 12:24:36 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40378)
+	id 1klJRw-0007Ym-Pj
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2020 17:21:12 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42542)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1klEir-0008Rp-K4
- for grub-devel@gnu.org; Fri, 04 Dec 2020 12:18:39 -0500
-Received: from mail-qk1-x72e.google.com ([2607:f8b0:4864:20::72e]:35062)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1klEh9-0000jA-W1
- for grub-devel@gnu.org; Fri, 04 Dec 2020 12:17:53 -0500
-Received: by mail-qk1-x72e.google.com with SMTP id v143so6106819qkb.2
- for <grub-devel@gnu.org>; Fri, 04 Dec 2020 09:15:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=yuBNkTawn+Y+mJnC6he6KZuXL+3ieQWhLXvUSH+7f/8=;
- b=YPfx1IXhR9B+ME+TckSZrNVJcIc9nZNzHoElxLpAMqtE4hnckqmNAWX5+7NLWI5KI2
- BZlSmngGOZA08ZMD+0J+lE41DOkbTThCtkgFARBzWu01V5gQsRkGTCDwU2BEur81dPKt
- Bx3ZSkos4qUJbvPF/EwA9Mb6bJWiqXw3VcJNwoUUfipxzO2gYPNMhpzgOZm5V//E64uo
- n31rd15fFK68vk4AqVkD/wX1jua/7ySQ3reRONbQDxSDmIq6ubD1WIGBRK0nMhoa1pYL
- wPRK486qZe2iMop7jHN0vWZ473F85LLl8EGq80BEn60busa4xeVl69gZwbD6+wlo1g/B
- 1FdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=yuBNkTawn+Y+mJnC6he6KZuXL+3ieQWhLXvUSH+7f/8=;
- b=oYVWemp/r1OITnUHhocRKgrCP78CUhK3+kSPtJFsK8jkhVVMEvR/aRu89jj4yUwo5Q
- FHc1Z78TdQwwcs83DtUqZFfgZBGzNydnv81i0MGqBcLBvTKE7iM+PTDF8kSZzX/vb7ER
- f5GsaZl0nJlj8zy+PVg0ZtrZH8J+5PJMxhkzUOcEqMp65rj0JiGMDzQImwVhOeTl7RP5
- a1r+6W6nwDcbXjq8lwc1IMFB8CWf5Qsuzt5gYZrK2+e6t3M4xiqCivfeNe/Xy4RB5wh0
- Uz1PIYasNdYCgwtmtXM2Phj2pgVvxog+PmiLbwagUJdaW4pzBzbaRFeseAHHbaIOA/DO
- f/wA==
-X-Gm-Message-State: AOAM53296vWETStzgpveD+/F9nnA7xiIhR9bFGwVqZGFRh6vmVexxQHT
- sFwhdYfecr4Xl4BYeGWQIrwb2DEvWoeieA==
-X-Google-Smtp-Source: ABdhPJxOJfkyOmbdusS0cTn2zBsEuaN6UvTnMoWQQn0zjCKOqM3JGOd4Os5YRx6BVMN7U6EN3jsdDQ==
-X-Received: by 2002:a05:6638:d4e:: with SMTP id
- d14mr7612691jak.26.1607100269732; 
- Fri, 04 Dec 2020 08:44:29 -0800 (PST)
-Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id w3sm1754909iol.9.2020.12.04.08.44.28
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2020 08:44:29 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
+ (Exim 4.90_1) (envelope-from <srb@cuci.nl>) id 1klJRu-0007VP-TI
+ for grub-devel@gnu.org; Fri, 04 Dec 2020 17:21:10 -0500
+Received: from aeneas.cuci.nl ([46.19.37.152]:33680)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <srb@cuci.nl>) id 1klJRp-00067O-Tm
+ for grub-devel@gnu.org; Fri, 04 Dec 2020 17:21:10 -0500
+Received: from splitter.allekabels.nl (splitter.allekabels.nl
+ [212.125.129.182])
+ by aeneas.cuci.nl (Postfix) with ESMTP id 99F3C1BE4D;
+ Fri,  4 Dec 2020 23:20:47 +0100 (CET)
+Received: from aristoteles.cuci.nl (aristoteles.cuci.nl [212.125.128.18])
+ by splitter.allekabels.nl (Postfix) with ESMTP id 4CnnGR3XMBz37LCH;
+ Fri,  4 Dec 2020 23:20:47 +0100 (CET)
+Received: by aristoteles.cuci.nl (Postfix, from userid 500)
+ id 7394E545C; Fri,  4 Dec 2020 23:20:47 +0100 (CET)
+From: "Stephen R. van den Berg" <srb@cuci.nl>
 To: grub-devel@gnu.org
-Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
- Glenn Washburn <development@efficientek.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v7 14/17] whitespace: convert 8 spaces to tabs
-Date: Fri,  4 Dec 2020 10:43:43 -0600
-Message-Id: <74eed4a62dd2acb631ce90efb0f3847ce12ff238.1607098915.git.development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1607098915.git.development@efficientek.com>
-References: <cover.1604723348.git.development@efficientek.com>
- <cover.1607098915.git.development@efficientek.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::72e;
- envelope-from=development@efficientek.com; helo=mail-qk1-x72e.google.com
+Cc: Daniel Kiper <dkiper@net-space.pl>
+References: <20181128234030.GA29251@cuci.nl>
+ <20181205114325.j4zofobzpl52nfzk@tomti.i.net-space.pl>
+ <20200504172925.GA27968@cuci.nl>
+In-Reply-To: <20200504172925.GA27968@cuci.nl>
+Date: Fri, 4 Dec 2020 23:11:29 +0100
+Subject: [PATCH 1/1] GRUB_SESAME support.  (Take 3)
+Message-Id: <20201204222047.7394E545C@aristoteles.cuci.nl>
+Received-SPF: pass client-ip=46.19.37.152; envelope-from=srb@cuci.nl;
+ helo=aeneas.cuci.nl
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -79,49 +47,131 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2020 17:19:11 -0000
-X-List-Received-Date: Fri, 04 Dec 2020 17:19:11 -0000
+X-List-Received-Date: Fri, 04 Dec 2020 22:21:11 -0000
 
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-Signed-off-by: Glenn Washburn <development@efficientek.com>
+If set, it will keep the menu from appearing until the sesame-phrase
+has been typed.  The intended usage is so that you can have two devices
+both running grub/Linux, each device with a single serial port.
+Connect both serial ports against each other, and the two devices will
+not accidentally trigger grub to do anything, unless the sesame-phrase
+will have been entered.
 ---
- grub-core/disk/luks2.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index 499c9330b..2335ded77 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -282,8 +282,8 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
-     {
-       if (grub_json_getchild (&digest, &digests, i) ||
- 	  grub_json_getuint64 (&d->json_slot_key, &digest, NULL) ||
--          grub_json_getchild (&digest, &digest, 0) ||
--          luks2_parse_digest (d, &digest))
-+	  grub_json_getchild (&digest, &digest, 0) ||
-+	  luks2_parse_digest (d, &digest))
- 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest index %"PRIuGRUB_SIZE, i);
+diff -ru grub2-2.04/docs/grub.texi grub2s/docs/grub.texi
+--- grub2-2.04/docs/grub.texi	2020-12-04 23:02:29.000000000 +0100
++++ grub2s/docs/grub.texi	2020-12-04 23:05:35.073775016 +0100
+@@ -1317,6 +1317,13 @@
+ default entry.  In the @samp{countdown} case, it will show a one-line
+ indication of the remaining time.
  
-       if ((d->keyslots & (1 << k->json_slot_key)))
-@@ -301,7 +301,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks2_digest_t *d, grub_luks2_s
-       if (grub_json_getchild (&segment, &segments, i) ||
- 	  grub_json_getuint64 (&s->json_slot_key, &segment, NULL) ||
- 	  grub_json_getchild (&segment, &segment, 0) ||
--          luks2_parse_segment (s, &segment))
-+	  luks2_parse_segment (s, &segment))
- 	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment index %"PRIuGRUB_SIZE, i);
++@item GRUB_SESAME
++Assigning a phrase to this option will only have effect if
++@samp{GRUB_TIMEOUT_STYLE} is set to either @samp{countdown} or @samp{hidden}.
++If set, it will keep the menu from appearing until the sesame-phrase
++has been typed.  Entering the phrase needs to have been completed before
++@samp{GRUB_TIMEOUT} expires.
++
+ @item GRUB_DEFAULT_BUTTON
+ @itemx GRUB_TIMEOUT_BUTTON
+ @itemx GRUB_TIMEOUT_STYLE_BUTTON
+diff -ru grub2-2.04/grub-core/normal/menu.c grub2s/grub-core/normal/menu.c
+--- grub2-2.04/grub-core/normal/menu.c	2020-12-04 23:02:29.000000000 +0100
++++ grub2s/grub-core/normal/menu.c	2020-12-04 23:05:35.073775016 +0100
+@@ -580,6 +580,9 @@
+   int default_entry, current_entry;
+   int timeout;
+   enum timeout_style timeout_style;
++  const char *sesameword;
++  char *sesamebuf = 0;
++  unsigned sesamelen;
  
-       if ((d->segments & (1 << s->json_slot_key)))
-@@ -625,7 +625,7 @@ luks2_recover_key (grub_disk_t source,
+   default_entry = get_entry_number (menu, "default");
+ 
+@@ -597,6 +600,17 @@
+     grub_env_unset ("timeout_style");
+ 
+   timeout_style = get_timeout_style ();
++  sesameword = grub_env_get ("sesame");
++
++  if (sesameword) {
++    if (!*sesameword)
++      sesameword = 0;
++    else
++      {
++        sesamelen = grub_strlen (sesameword);
++        sesamebuf = grub_zalloc (sesamelen-- + 1);
++      }
++  }
+ 
+   if (timeout_style == TIMEOUT_STYLE_COUNTDOWN
+       || timeout_style == TIMEOUT_STYLE_HIDDEN)
+@@ -652,7 +666,7 @@
+ 	      mods |= term->getkeystatus (term);
+ 	  }
+ 
+-	  if (mods >= 0 &&
++	  if (mods >= 0 && !sesameword &&
+ 	      (mods & (GRUB_TERM_STATUS_LSHIFT
+ 		       | GRUB_TERM_STATUS_RSHIFT)) != 0)
+ 	    {
+@@ -663,9 +677,19 @@
+ 	  key = grub_getkey_noblock ();
+ 	  if (key != GRUB_TERM_NO_KEY)
+ 	    {
+-	      entry = get_entry_index_by_hotkey (menu, key);
+-	      if (entry >= 0)
+-		break;
++	      if (sesameword)
++	        {
++	          grub_memmove (sesamebuf, sesamebuf+1, sesamelen);
++	          sesamebuf[sesamelen] = key;
++	          key = grub_strcmp (sesamebuf, sesameword)
++	              ? GRUB_TERM_NO_KEY : GRUB_TERM_ESC;
++	        }
++	      else
++	        {
++		  entry = get_entry_index_by_hotkey (menu, key);
++		  if (entry >= 0)
++		    break;
++	        }
+ 	    }
+ 	  if (key == GRUB_TERM_ESC)
+ 	    {
+@@ -685,8 +709,11 @@
+ 	    break;
+ 	}
+ 
++      if (sesamebuf)
++        grub_free (sesamebuf);
+       grub_env_unset ("timeout");
+       grub_env_unset ("timeout_style");
++      grub_env_unset ("sesame");
+       if (entry >= 0)
  	{
- 	  grub_dprintf ("luks2", "Ignoring keyslot \"%"PRIuGRUB_UINT64_T"\" due to priority\n", keyslot.json_slot_key);
- 	  continue;
--        }
-+	}
+ 	  *auto_boot = 0;
+diff -ru grub2-2.04/util/grub-mkconfig.in grub2s/util/grub-mkconfig.in
+--- grub2-2.04/util/grub-mkconfig.in	2020-12-04 23:02:29.000000000 +0100
++++ grub2s/util/grub-mkconfig.in	2020-12-04 23:05:35.073775016 +0100
+@@ -212,6 +212,7 @@
+   GRUB_HIDDEN_TIMEOUT_QUIET \
+   GRUB_TIMEOUT \
+   GRUB_TIMEOUT_STYLE \
++  GRUB_SESAME \
+   GRUB_DEFAULT_BUTTON \
+   GRUB_HIDDEN_TIMEOUT_BUTTON \
+   GRUB_TIMEOUT_BUTTON \
+diff -ru grub2-2.04/util/grub.d/00_header.in grub2s/util/grub.d/00_header.in
+--- grub2-2.04/util/grub.d/00_header.in	2020-12-04 23:02:29.000000000 +0100
++++ grub2s/util/grub.d/00_header.in	2020-12-04 23:05:35.073775016 +0100
+@@ -330,6 +330,11 @@
  
-       grub_dprintf ("luks2", "Trying keyslot \"%"PRIuGRUB_UINT64_T"\"\n", keyslot.json_slot_key);
- 
--- 
-2.27.0
-
+ make_timeout ()
+ {
++    if [ "x${GRUB_SESAME}" != "x" ] ; then
++    cat << EOF
++set sesame="${GRUB_SESAME}"
++EOF
++    fi
+     cat << EOF
+ if [ "\${recordfail}" = 1 ] ; then
+   set timeout=${GRUB_RECORDFAIL_TIMEOUT:-30}
 
