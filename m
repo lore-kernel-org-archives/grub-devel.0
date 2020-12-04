@@ -1,65 +1,66 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1klEmW-0000Y8-A9
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2020 12:22:14 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:40116)
+	id 1klEmp-0000Zu-5M
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2020 12:22:28 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40010)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1klEi5-0008Nz-6f
- for grub-devel@gnu.org; Fri, 04 Dec 2020 12:17:45 -0500
-Received: from mail-io1-xd42.google.com ([2607:f8b0:4864:20::d42]:36895)
+ id 1klEhm-0008NK-8E
+ for grub-devel@gnu.org; Fri, 04 Dec 2020 12:17:33 -0500
+Received: from mail-qt1-x843.google.com ([2607:f8b0:4864:20::843]:46876)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1klEgQ-0008LE-4E
- for grub-devel@gnu.org; Fri, 04 Dec 2020 12:17:09 -0500
-Received: by mail-io1-xd42.google.com with SMTP id p187so6489314iod.4
- for <grub-devel@gnu.org>; Fri, 04 Dec 2020 09:14:08 -0800 (PST)
+ id 1klEfO-0008GL-M4
+ for grub-devel@gnu.org; Fri, 04 Dec 2020 12:16:47 -0500
+Received: by mail-qt1-x843.google.com with SMTP id h19so2194045qtq.13
+ for <grub-devel@gnu.org>; Fri, 04 Dec 2020 09:13:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=ru6bfKnE8Kdam8YZrnfTUvpFXT5pM4sXor+no8O3oXY=;
- b=IWaSUYrptxktn+JJ29Mx+L0tM3V336SU2X5fvcqYP7+YVSs/aieyEmrZ4wnEJN3yVw
- IENh2mZUO9zfifgYsC4a3Ghs18QGwOkyGFa3m2mWPSDblWditlMp5MG7WmASdLvEe+t6
- 8bC+FbZrjJZgsNaJ9GPHmDutkU7lCxlfs32YymSpJyQWUV/Q2k/hnRMQuCvt3bWOSnzy
- ufeiFbTaxqTFbRBtiRRI/QV7P6xVdbsN3dBQlGb3x6eaRHypCagqnwUeTTo/0KGUQqJO
- 97XEvPKyEwFZAwjXWgZDQ5CHdLUm3TY99QdQ2W0oqWPysd75GD1SIsdcdUg91MuAYxXN
- c8yQ==
+ bh=iwwZMVk2Vi2otYaYX1S0mPSD1xWAAceBWCZKs9gKd5Q=;
+ b=NXF1iuesr/J9gSbpQSMtZ8onLOy9W55WvFxpT4SkGJDnAX4ovBd60LnK124S5FoiTj
+ 1O3/Y4ptbSN+yjIVsYZMleBspzoDC8swOJjDrXsUBYtf/vg/zgHosSdkJIy1pBdlBiGH
+ BhOkVLkCsbIEgdWgBKLmNRLyuhroUBePyD0Xvl/ENi6msoB0qV4n36twfIZkUX8qmem8
+ DdNNjAzovp6aQhatoUemW+u6eXn4qOHr/Ih1fq9xrZywv96THkfYIoSiblJSLzTUx1wi
+ 1e0N43F56aObFponIgc/HXtq6QWvO5Mrdzd0i3Oq8EXMvpfDe7C2B7LcRCsrJzrB2NO9
+ mKew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=ru6bfKnE8Kdam8YZrnfTUvpFXT5pM4sXor+no8O3oXY=;
- b=ZwykhFu84aWRQM5YyP4eqzDoxNLxFJE/7PvP8QRdl0RL5EYiNbSDQWzPokp2/Xlh1k
- h76JkdAERctaCmsODAeJnvnGOquurIq1zEc++SMlxFW+5N33ZIhqqmja8CCumsBvisxW
- 09z/tdTjmibJ+9zXbO5fJG35+NhOMeLL8J2Y4fVFPO4pyLGl2VIGfsSETKoeI/8zsSz6
- oiZTGIj17tvkLXAvroc873ZM1pVMT68BK6wEgb/P6VKEuLmGWb0HAD7KkHJ04xgVVQB6
- ahollwAMeJ32xFhNrthrgTSGgP4z3/q9qORVzqZpnu982uEWC6d/z4JQbePLxOSmz1rc
- AqRA==
-X-Gm-Message-State: AOAM530z6kSOj7q9i5w+VRPfrUunhhE+UhiMHQXp9JSiLRjKCRxNW8pz
- HSJbV9U9tecvR+7d2kxV1t+MJXDW0Gowaw==
-X-Google-Smtp-Source: ABdhPJzUrh/yejsETbDv9zgr5P5YoDtlgLVvGYHvx4apcIiCQ96uvh0uofR7M5KeTjsI5F5W9BpaEw==
-X-Received: by 2002:a02:5e81:: with SMTP id h123mr7719661jab.36.1607100254749; 
- Fri, 04 Dec 2020 08:44:14 -0800 (PST)
+ bh=iwwZMVk2Vi2otYaYX1S0mPSD1xWAAceBWCZKs9gKd5Q=;
+ b=a9NKheANrTpn8RsdfMCmbi79Q536+ZZNerIGzYGVgDxvynJzXUqWXvorXhDCtSdxGK
+ UGR0vpseGy8blC5/wbVBF5kaNIbjpYUYB5qYFRKkjs7S3phEYX9M+hrZ3Mhc2GmIeMYE
+ 1PFaE6Rc213l40AcVmTX2FYGJByo+b1PecPI1mtvQ1AbOFXlDC6d+8O7DNf9j2/QXv2e
+ KqecZ754t/ytxhIVbDoyMLLc42LIa2ofRNX+/+oloWx3uNHpt9wVsZYtWLQq5GkJRxTi
+ DQmZ9Z9MCrxXw9UXsgmuX/fiZyWsZyYVL4ZyreAgX1IqX50pqLfRDXXuTmc2b9/uxfCq
+ zk1g==
+X-Gm-Message-State: AOAM53317OIJvYexuUhCGWy28crpX8cQWi+K10YtHg/1je0c4trxGMrY
+ XRynsmtqyXnimKaxPOrntFepe76tVEdqlQ==
+X-Google-Smtp-Source: ABdhPJwriwAwKmAwCoo9/E2N+wnFhJWVaDCvwK5hSkLmDioiE2Yo/jSjJXByPqgICgBtF+oVXXBWCw==
+X-Received: by 2002:a02:caac:: with SMTP id e12mr7448948jap.45.1607100273521; 
+ Fri, 04 Dec 2020 08:44:33 -0800 (PST)
 Received: from localhost.localdomain ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id w3sm1754909iol.9.2020.12.04.08.44.13
+ by smtp.gmail.com with ESMTPSA id w3sm1754909iol.9.2020.12.04.08.44.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2020 08:44:14 -0800 (PST)
+ Fri, 04 Dec 2020 08:44:33 -0800 (PST)
 From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
 Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
  Glenn Washburn <development@efficientek.com>,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v7 03/17] luks2: Remove unused argument in grub_error
-Date: Fri,  4 Dec 2020 10:43:32 -0600
-Message-Id: <d1a36aa790e3c67b885564c84defb696774e6ea2.1607098915.git.development@efficientek.com>
+Subject: [PATCH v7 17/17] luks2: Use grub_log2ull to calculate log_sector_size
+ and improve readability
+Date: Fri,  4 Dec 2020 10:43:46 -0600
+Message-Id: <8b97e688757dd244a6f199bb0cf258ac196375a0.1607098915.git.development@efficientek.com>
 X-Mailer: git-send-email 2.27.0
 In-Reply-To: <cover.1607098915.git.development@efficientek.com>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1607098915.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::d42;
- envelope-from=development@efficientek.com; helo=mail-io1-xd42.google.com
+Received-SPF: pass client-ip=2607:f8b0:4864:20::843;
+ envelope-from=development@efficientek.com; helo=mail-qt1-x843.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -78,45 +79,29 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2020 17:18:21 -0000
+X-List-Received-Date: Fri, 04 Dec 2020 17:18:00 -0000
+X-List-Received-Date: Fri, 04 Dec 2020 17:18:00 -0000
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 Signed-off-by: Glenn Washburn <development@efficientek.com>
 ---
- grub-core/disk/luks2.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ grub-core/disk/luks2.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index d96764a02..bdb90e4b6 100644
+index 2335ded77..4fa5a0dbc 100644
 --- a/grub-core/disk/luks2.c
 +++ b/grub-core/disk/luks2.c
-@@ -200,7 +200,7 @@ luks2_parse_segment (grub_luks2_segment_t *out, const grub_json_t *segment)
-       grub_json_getstring (&out->size, segment, "size") ||
-       grub_json_getstring (&out->encryption, segment, "encryption") ||
-       grub_json_getint64 (&out->sector_size, segment, "sector_size"))
--    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing segment parameters", type);
-+    return grub_error (GRUB_ERR_BAD_ARGUMENT, "Missing segment parameters");
+@@ -642,8 +642,7 @@ luks2_recover_key (grub_disk_t source,
  
-   return GRUB_ERR_NONE;
- }
-@@ -228,7 +228,7 @@ luks2_parse_digest (grub_luks2_digest_t *out, const grub_json_t *digest)
- 
-   if (grub_json_getsize (&size, &segments))
-     return grub_error (GRUB_ERR_BAD_ARGUMENT,
--		       "Digest references no segments", type);
-+		       "Digest references no segments");
- 
-   for (i = 0; i < size; i++)
-     {
-@@ -240,7 +240,7 @@ luks2_parse_digest (grub_luks2_digest_t *out, const grub_json_t *digest)
- 
-   if (grub_json_getsize (&size, &keyslots))
-     return grub_error (GRUB_ERR_BAD_ARGUMENT,
--		       "Digest references no keyslots", type);
-+		       "Digest references no keyslots");
- 
-   for (i = 0; i < size; i++)
-     {
+       /* Set up disk according to keyslot's segment. */
+       crypt->offset_sectors = grub_divmod64 (segment.offset, segment.sector_size, NULL);
+-      crypt->log_sector_size = sizeof (unsigned int) * 8
+-		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
++      crypt->log_sector_size = grub_log2ull (segment.sector_size);
+       /* Set to the source disk size, which is the maximum we allow. */
+       max_crypt_sectors = grub_disk_convert_sector(source,
+ 						   source->total_sectors,
 -- 
 2.27.0
 
