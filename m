@@ -1,34 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1klAEm-0007di-BV
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2020 07:31:00 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55658)
+	id 1klAId-0000YL-3s
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2020 07:34:59 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56388)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1klAEk-0007cv-B0
- for grub-devel@gnu.org; Fri, 04 Dec 2020 07:30:58 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:39924)
+ id 1klAIb-0000Xz-AU
+ for grub-devel@gnu.org; Fri, 04 Dec 2020 07:34:57 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:39948)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1klAEg-0007Lu-Rb
- for grub-devel@gnu.org; Fri, 04 Dec 2020 07:30:58 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45566 "EHLO
+ id 1klAIS-0008Qz-Ui
+ for grub-devel@gnu.org; Fri, 04 Dec 2020 07:34:56 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:45586 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2086545AbgLDMar (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 4 Dec 2020 13:30:47 +0100
+ id S2086545AbgLDMeq (ORCPT <rfc822;grub-devel@gnu.org>);
+ Fri, 4 Dec 2020 13:34:46 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Fri, 4 Dec 2020 13:30:45 +0100
+Date: Fri, 4 Dec 2020 13:34:44 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org
-Subject: Re: [PATCH] arm-coreboot: Declare global struct ps2_state as static
- so symbols don't cause link failure
-Message-ID: <20201204123045.wn5xmru37lkqjgto@tomti.i.net-space.pl>
-References: <20201203061026.3976080-1-development@efficientek.com>
+Subject: Re: [PATCH v2] loopback: Do not automaticaly replace existing
+ loopback dev, error instead
+Message-ID: <20201204123444.2oclma3xxycg4tue@tomti.i.net-space.pl>
+References: <20201127083624.3482953-1-development@efficientek.com>
+ <20201204015711.4102520-1-development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20201203061026.3976080-1-development@efficientek.com>
+In-Reply-To: <20201204015711.4102520-1-development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,26 +50,22 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2020 12:30:58 -0000
+X-List-Received-Date: Fri, 04 Dec 2020 12:34:57 -0000
 
-On Thu, Dec 03, 2020 at 12:10:26AM -0600, Glenn Washburn wrote:
-> This appears to be a new issue surfaced by switching from gcc 9.3.0 to
-> 10.1.0 cross compiling toolchain. When linking these two object files
-> together, there is an error generated: "multiple definition of `ps2_state'".
-> This only appears to be an issue when --target=arm-linux-gnueabi and
-> --with-platform=coreboot. There's no need for these structs to have global
-> as opposed to file scope, so declaring them as static fixes this issue.
+On Thu, Dec 03, 2020 at 07:57:11PM -0600, Glenn Washburn wrote:
+> If there is a loopback device with the same name as the one to be created,
+> instead of closing the old one and replacing it with the new one, return an
+> error instead. If the loopback device was created, its probably being used
+> by something and just replacing it may cause grub to crash unexpectedly.
+> This fixes obvious problems like `loopback d (d)/somefile'. Its not too
+> onerous to force the user to delete the loopback first with the `-d' switch.
 >
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  grub-core/term/arm/cros.c  | 2 +-
->  grub-core/term/arm/pl050.c | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
 
-The same patch is in this [1] patch series. I will add your SOB there
-and merge the patches into master next week.
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
-[1] https://lists.gnu.org/archive/html/grub-devel/2020-12/msg00044.html
+PS May I ask you to create new thread for new version of the patches
+   instead of attaching them to previous threads?
 
