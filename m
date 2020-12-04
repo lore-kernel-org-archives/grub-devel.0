@@ -1,45 +1,62 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1klAzs-00073B-Jk
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2020 08:19:40 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:37644)
+	id 1klB3p-0007u1-RF
+	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2020 08:23:47 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:38370)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1klAzq-00072u-To
- for grub-devel@gnu.org; Fri, 04 Dec 2020 08:19:38 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:40042)
- by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
- (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1klAzo-0006tt-R5
- for grub-devel@gnu.org; Fri, 04 Dec 2020 08:19:38 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:45700 "EHLO
- tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2086445AbgLDNTc (ORCPT <rfc822;grub-devel@gnu.org>);
- Fri, 4 Dec 2020 14:19:32 +0100
-X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
- as: dkiper
-Date: Fri, 4 Dec 2020 14:19:29 +0100
-From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v6 07/12] luks2: Better error handling when setting up
- the cryptodisk
-Message-ID: <20201204131929.mrh25wggvtnjbpka@tomti.i.net-space.pl>
-References: <cover.1604723348.git.development@efficientek.com>
- <cover.1606467382.git.development@efficientek.com>
- <d8927c6bc4117c8316306c3c8a709d79ff5592e2.1606467382.git.development@efficientek.com>
- <20201203133149.2y75rrzc5yw4fqhj@tomti.i.net-space.pl>
- <20201203102446.3b7270e9@crass-HP-ZBook-15-G2>
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1klB3m-0007sX-3G
+ for grub-devel@gnu.org; Fri, 04 Dec 2020 08:23:43 -0500
+Received: from mx3.molgen.mpg.de ([141.14.17.11]:48965 helo=mx1.molgen.mpg.de)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
+ (Exim 4.90_1) (envelope-from <pmenzel@molgen.mpg.de>)
+ id 1klB3g-0008FZ-SB
+ for grub-devel@gnu.org; Fri, 04 Dec 2020 08:23:41 -0500
+Received: from [192.168.0.2] (ip5f5af1d8.dynamic.kabel-deutschland.de
+ [95.90.241.216])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES128-GCM-SHA256 (128/128 bits))
+ (No client certificate requested) (Authenticated sender: pmenzel)
+ by mx.molgen.mpg.de (Postfix) with ESMTPSA id 1065B2064784C;
+ Fri,  4 Dec 2020 14:23:24 +0100 (CET)
+Subject: Re: [SPECIFICATION RFC] The firmware and bootloader log specification
+To: Wim Vervoorn <wvervoorn@eltan.com>,
+ The development of GNU GRUB <grub-devel@gnu.org>,
+ Daniel Kiper <daniel.kiper@oracle.com>
+Cc: coreboot@coreboot.org, LKML <linux-kernel@vger.kernel.org>,
+ systemd-devel@lists.freedesktop.org, trenchboot-devel@googlegroups.com,
+ U-Boot Mailing List <u-boot@lists.denx.de>, x86@kernel.org,
+ xen-devel@lists.xenproject.org, alecb@umass.edu,
+ alexander.burmashev@oracle.com, allen.cryptic@gmail.com,
+ andrew.cooper3@citrix.com, ard.biesheuvel@linaro.org,
+ "btrotter@gmail.com" <btrotter@gmail.com>, dpsmith@apertussolutions.com,
+ eric.devolder@oracle.com, eric.snowberg@oracle.com, hpa@zytor.com,
+ hun@n-dimensional.de, javierm@redhat.com, joao.m.martins@oracle.com,
+ kanth.ghatraju@oracle.com, konrad.wilk@oracle.com, krystian.hebel@3mdeb.com,
+ leif@nuviainc.com, lukasz.hawrylko@intel.com, luto@amacapital.net,
+ michal.zygowski@3mdeb.com, Matthew Garrett <mjg59@google.com>,
+ mtottenh@akamai.com, Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
+ piotr.krol@3mdeb.com, pjones@redhat.com, roger.pau@citrix.com,
+ ross.philipson@oracle.com, tyhicks@linux.microsoft.com,
+ Heinrich Schuchardt <xypron.glpk@gmx.de>
+References: <20201113235242.k6fzlwmwm2xqhqsi@tomti.i.net-space.pl>
+ <CAODwPW9dxvMfXY=92pJNGazgYqcynAk72EkzOcmF7JZXhHTwSQ@mail.gmail.com>
+ <6c1e79be210549949c30253a6cfcafc1@Eltsrv03.Eltan.local>
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+Message-ID: <9b614471-0395-88a5-1347-66417797e39d@molgen.mpg.de>
+Date: Fri, 4 Dec 2020 14:23:23 +0100
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:78.0) Gecko/20100101
+ Thunderbird/78.5.1
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20201203102446.3b7270e9@crass-HP-ZBook-15-G2>
-User-Agent: NeoMutt/20170113 (1.7.2)
-Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
- helo=dibed.net-space.pl
-X-Spam_score_int: -18
-X-Spam_score: -1.9
-X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+In-Reply-To: <6c1e79be210549949c30253a6cfcafc1@Eltsrv03.Eltan.local>
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Language: en-US
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=141.14.17.11; envelope-from=pmenzel@molgen.mpg.de;
+ helo=mx1.molgen.mpg.de
+X-Spam_score_int: -41
+X-Spam_score: -4.2
+X-Spam_bar: ----
+X-Spam_report: (-4.2 / 5.0 requ) BAYES_00=-1.9, NICE_REPLY_A=-0.001,
+ RCVD_IN_DNSWL_MED=-2.3, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -53,175 +70,37 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2020 13:19:39 -0000
+X-List-Received-Date: Fri, 04 Dec 2020 13:23:43 -0000
 
-On Thu, Dec 03, 2020 at 10:24:46AM -0600, Glenn Washburn wrote:
-> On Thu, 3 Dec 2020 14:31:49 +0100
-> Daniel Kiper <dkiper@net-space.pl> wrote:
->
-> > On Fri, Nov 27, 2020 at 03:03:39AM -0600, Glenn Washburn wrote:
-> > > First, check to make sure that source disk has a known size. If
-> > > not, print debug message and return error. There are 4 cases where
-> > > GRUB_DISK_SIZE_UNKNOWN is set (biosdisk, obdisk, ofdisk, and
-> > > uboot), and in all those cases processing continues. So this is
-> > > probably a bit conservative. However, 3 of the cases seem
-> > > pathological, and the other, biosdisk, happens when booting from a
-> > > cd. Since I doubt booting from a LUKS2 volume on a cd is a big use
-> > > case, we'll error until someone complains.
-> > >
-> > > Do some sanity checking on data coming from the luks header. If
-> > > segment.size is "dynamic",
-> > >
-> > > Check for errors from grub_strtoull when converting segment size
-> > > from string. If a GRUB_ERR_BAD_NUMBER error was returned, then the
-> > > string was not a valid parsable number, so skip the key. If
-> > > GRUB_ERR_OUT_OF_RANGE was returned, then there was an overflow in
-> > > converting to a 64-bit unsigned integer. So this could be a very
-> > > large disk (perhaps large raid array). In this case, we want to
-> > > continue to try to use this key so long as the source disk's size
-> > > is greater than this segment size. Otherwise, this is an invalid
-> > > segment, and continue on to the next key.
-> > >
-> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > > ---
-> > >  grub-core/disk/luks2.c | 80
-> > > ++++++++++++++++++++++++++++++++++++++++-- include/grub/disk.h    |
-> > > 16 +++++++++ 2 files changed, 93 insertions(+), 3 deletions(-)
-> > >
-> > > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> > > index b7ed0642e..01f9608e5 100644
-> > > --- a/grub-core/disk/luks2.c
-> > > +++ b/grub-core/disk/luks2.c
-> > > @@ -597,12 +597,26 @@ luks2_recover_key (grub_disk_t source,
-> > >        goto err;
-> > >      }
-> > >
-> > > +  if (source->total_sectors == GRUB_DISK_SIZE_UNKNOWN)
-> > > +    {
-> > > +      /* FIXME: Allow use of source disk, and maybe cause errors
-> > > in read. */
-> > > +      grub_dprintf ("luks2", "Source disk %s has an unknown size, "
-> > > +			     "conservatively returning error\n",
-> > > source->name);
-> > > +      ret = grub_error (GRUB_ERR_BUG, "Unknown size of luks2
-> > > source device");
-> > > +      goto err;
-> > > +    }
-> > > +
-> > >    /* Try all keyslot */
-> > >    for (i = 0; i < size; i++)
-> > >      {
-> > > +      typeof(source->total_sectors) max_crypt_sectors = 0;
-> > > +
-> > > +      grub_errno = GRUB_ERR_NONE;
-> > >        ret = luks2_get_keyslot (&keyslot, &digest, &segment, json,
-> > > i); if (ret)
-> > >  	goto err;
-> > > +      if (grub_errno != GRUB_ERR_NONE)
-> > > +	  grub_dprintf ("luks2", "Ignoring unhandled error %d from
-> > > luks2_get_keyslot\n", grub_errno);
-> > >
-> > >        if (keyslot.priority == 0)
-> > >  	{
-> > > @@ -616,11 +630,71 @@ luks2_recover_key (grub_disk_t source,
-> > >        crypt->offset_sectors = grub_divmod64 (segment.offset,
-> > > segment.sector_size, NULL); crypt->log_sector_size = sizeof
-> > > (unsigned int) * 8
-> > >  		- __builtin_clz ((unsigned int)
-> > > segment.sector_size) - 1;
-> > > +      /* Set to the source disk size, which is the maximum we
-> > > allow. */
-> > > +      max_crypt_sectors = grub_disk_convert_sector(source,
-> > > +
-> > > source->total_sectors,
-> > > +
-> > > crypt->log_sector_size); +
-> > > +      if (max_crypt_sectors < crypt->offset_sectors)
-> > > +	{
-> > > +	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\"
-> > > has offset"
-> > > +				 " %"PRIuGRUB_UINT64_T" which is
-> > > greater than"
-> > > +				 " source disk size
-> > > %"PRIuGRUB_UINT64_T","
-> > > +				 " skipping\n",
-> > > +				 segment.slot_key,
-> > > crypt->offset_sectors,
-> > > +				 max_crypt_sectors);
-> > > +	  continue;
-> > > +	}
-> > > +
-> > >        if (grub_strcmp (segment.size, "dynamic") == 0)
-> > > -	crypt->total_sectors = (grub_disk_get_size (source) >>
-> > > (crypt->log_sector_size - source->log_sector_size))
-> > > -			       - crypt->offset_sectors;
-> > > +	crypt->total_sectors = max_crypt_sectors -
-> > > crypt->offset_sectors; else
-> > > -	crypt->total_sectors = grub_strtoull (segment.size, NULL,
-> > > 10) >> crypt->log_sector_size;
-> > > +	{
-> > > +	  grub_errno = GRUB_ERR_NONE;
-> > > +	  crypt->total_sectors = grub_strtoull (segment.size,
-> > > NULL, 10) >> crypt->log_sector_size;
-> >
-> > I think ">>" should not happen here...
->
-> Do you think this because ">>" should not operate on a value returned
-> by a call to grub_strtoull that has errored?  I don't think there's any
-> problem because the return value is a number, so there's no harm in
-> using ">>" on a garbage number to get another garbage number, as long
-> as we don't use the value. (Its also not technically a garbage number,
-> just one of two values in the error case)
->
-> Also I didn't want to set total_sectors to grub_strtoull because it
-> could be a little confusing since the return value of grub_strtoull is
-> bytes not sectors.  And yet storing in total_sectors.  I could use a
-> local variable, but was wanting to avoid that.  But I'm fine with this
-> suggestion.
+Dear Wim, dear Daniel,
 
-OK, let's leave it as it is...
 
-> > > +	  if (grub_errno == GRUB_ERR_NONE)
-> > > +	    ;
-> >
-> > It should happen here... Or to be exact...
-> >   crypt->total_sectors = ALIGN_UP (crypt->total_sectors, 1 <<
-> > crypt->log_sector_size); // Am I right? crypt->total_sectors >>=
-> > crypt->log_sector_size;
->
-> I don't think we need to decrypt partial blocks at the end.
-> Cryptsetup/dm-crypt enforces disk sizes that are multiples of the
-> sector size.  So if the size is not a multiple of blocksize, there's a
-> bug somewhere in cryptsetup/dm-crypt, and we don't need to deal with
-> the partial block.  At worse the use loses access to a partial block at
-> the end that they should never have had access to in the first place.
+First, thank you for including all parties in the discussion.
+Am 04.12.20 um 13:52 schrieb Wim Vervoorn:
 
-Does GRUB fail safely in such cases?
+> I agree with you. Using an existing standard is better than inventing
+> a new one in this case. I think using the coreboot logging is a good
+> idea as there is indeed a lot of support already available and it is
+> lightweight and simple.
+In my opinion coreboot’s format is lacking, that it does not record the 
+timestamp, and the log level is not stored as metadata, but (in 
+coreboot) only used to decide if to print the message or not.
 
-> > > +	  else if(grub_errno == GRUB_ERR_BAD_NUMBER)
-> >
-> > Missing space before "("...
->
-> Ack.
->
-> > > +	    {
-> > > +	      /* TODO: Unparsable number-string, try to use the
-> > > whole disk */
-> > > +	      grub_dprintf ("luks2", "Segment
-> > > \"%"PRIuGRUB_UINT64_T"\" size"
-> > > +				     " \"%s\" is not a parsable
-> > > number\n",
-> > > +				     segment.slot_key,
-> > > segment.size);
-> >
-> >   crypt->total_sectors = max_crypt_sectors; ?
->
-> Sure, I didn't think you'd want this since it potentially entails
-> trying to read past the end of the luks data, and thus getting
-> random data, which might crash (buggy) filesystem read code.
+I agree with you, that an existing standard should be used, and in my 
+opinion it’s Linux message format. That is most widely supported, and 
+existing tools could then also work with pre-Linux messages.
 
-OK but then I would drop "TODO" comment because we do not want to
-make this case work...
+Sean Hudson from Mentor Graphics presented that idea at Embedded Linux 
+Conference Europe 2016 [1]. No idea, if anything came out of that 
+effort. (Unfortunately, I couldn’t find an email. Does somebody have 
+contacts at Mentor to find out, how to reach him?)
 
-Daniel
+
+Kind regards,
+
+Paul
+
+
+[1]: 
+http://events17.linuxfoundation.org/sites/events/files/slides/2016-10-12%20-%20ELCE%20-%20Shared%20Logging%20-%20Part%20Deux.pdf
 
