@@ -1,39 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1klJRw-0007Ym-Pj
-	for mharc-grub-devel@gnu.org; Fri, 04 Dec 2020 17:21:12 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:42542)
+	id 1klWlQ-0003f2-Gs
+	for mharc-grub-devel@gnu.org; Sat, 05 Dec 2020 07:34:12 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:59890)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <srb@cuci.nl>) id 1klJRu-0007VP-TI
- for grub-devel@gnu.org; Fri, 04 Dec 2020 17:21:10 -0500
-Received: from aeneas.cuci.nl ([46.19.37.152]:33680)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <srb@cuci.nl>) id 1klJRp-00067O-Tm
- for grub-devel@gnu.org; Fri, 04 Dec 2020 17:21:10 -0500
-Received: from splitter.allekabels.nl (splitter.allekabels.nl
- [212.125.129.182])
- by aeneas.cuci.nl (Postfix) with ESMTP id 99F3C1BE4D;
- Fri,  4 Dec 2020 23:20:47 +0100 (CET)
-Received: from aristoteles.cuci.nl (aristoteles.cuci.nl [212.125.128.18])
- by splitter.allekabels.nl (Postfix) with ESMTP id 4CnnGR3XMBz37LCH;
- Fri,  4 Dec 2020 23:20:47 +0100 (CET)
-Received: by aristoteles.cuci.nl (Postfix, from userid 500)
- id 7394E545C; Fri,  4 Dec 2020 23:20:47 +0100 (CET)
-From: "Stephen R. van den Berg" <srb@cuci.nl>
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1klWlP-0003er-3w
+ for grub-devel@gnu.org; Sat, 05 Dec 2020 07:34:11 -0500
+Received: from mail-qv1-xf2c.google.com ([2607:f8b0:4864:20::f2c]:46436)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1klWlM-0001Ub-Um
+ for grub-devel@gnu.org; Sat, 05 Dec 2020 07:34:10 -0500
+Received: by mail-qv1-xf2c.google.com with SMTP id p12so4163790qvj.13
+ for <grub-devel@gnu.org>; Sat, 05 Dec 2020 04:34:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:subject:message-id:reply-to:mime-version
+ :content-transfer-encoding;
+ bh=3s9mq4It1uepAdx2IR/i9DXvCNqM0zjfkbURkLcPNyY=;
+ b=RJDBiwUNFpBwSw1jSPgkzeVVp+IfdAfBKv9jFny5JJN2mIbZ4pR6WLg7e1ZcDN4OI9
+ DsS3WFZ0R7kqrtiDBwjF+SDnj6wAicdeqTRlvn7RlhNehOHkCmRLvha784S8vQxBcbbQ
+ qLKguuR3cvinPVp/VQakjm9jJaZIqWxmSz2rfbEPG9U8nLCM7uN4dN4d1od/onc5HLA2
+ H8T+B/BqrjXCOFCYUFQQzgaoAoIcsb4EthAT+bJpy0qiMRsX3CLw/vzf8ynmqefoFDhN
+ KgsNuiwnUM4h9fIoqAb2K/Dd5I8AN6EQ3+pr9wH2/nueSqjKOEWmsSDLnSCtsDpyjSFf
+ 8jLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:subject:message-id:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=3s9mq4It1uepAdx2IR/i9DXvCNqM0zjfkbURkLcPNyY=;
+ b=rjebWHcOdgXF78EbN5uifdmfpyY02hpY+uCH7jpcQjLNaQ2naIhzCxYy0t+mUHKeQk
+ OOWsE+Jm93VhERNo9aGXvK0LxrtPyo+tJ/glAgzAUYoKjyLJeh4FnZbIRfDTqb/f/1BJ
+ KanAhL5K2RQ9LtNjuuMfjcFwSIoIXR8aC7B/5jGF+f6dKaSqnqGxS3Cmf6vckLFzUJQm
+ 0uKnxG/8oG1ZZobk4ZQJKitPOGVphynLkH/IrmU/LAGjEYOwN5Q4UhcMFlcF7zgDNfs3
+ mnHNBuEuxDFKAFDFReG5irjRYvX8HuVGSMQaU9lc5dUb+k0xjbueDwnxp/dHNV1cpOmT
+ +QJw==
+X-Gm-Message-State: AOAM533pTT+uj864nhUvs2/+/lVJPk5Q8DrpQJZuXWCYYpMZe9+szbMm
+ CrPPAJh1gVBfiiIOYlyX/nAs4u1/h65SEg==
+X-Google-Smtp-Source: ABdhPJyKy7ye3itQgQM+tTXNkVslwHYUweMlt9JTI9VoFHPi6yurOjRZJClTkVY3RHobPzfW++tkWw==
+X-Received: by 2002:a0c:e6c6:: with SMTP id l6mr6452302qvn.2.1607171647135;
+ Sat, 05 Dec 2020 04:34:07 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
+ by smtp.gmail.com with ESMTPSA id a35sm3291534qtk.82.2020.12.05.04.34.06
+ for <grub-devel@gnu.org>
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 05 Dec 2020 04:34:07 -0800 (PST)
+Date: Sat, 5 Dec 2020 06:33:55 -0600
+From: Glenn Washburn <development@efficientek.com>
 To: grub-devel@gnu.org
-Cc: Daniel Kiper <dkiper@net-space.pl>
-References: <20181128234030.GA29251@cuci.nl>
- <20181205114325.j4zofobzpl52nfzk@tomti.i.net-space.pl>
- <20200504172925.GA27968@cuci.nl>
-In-Reply-To: <20200504172925.GA27968@cuci.nl>
-Date: Fri, 4 Dec 2020 23:11:29 +0100
-Subject: [PATCH 1/1] GRUB_SESAME support.  (Take 3)
-Message-Id: <20201204222047.7394E545C@aristoteles.cuci.nl>
-Received-SPF: pass client-ip=46.19.37.152; envelope-from=srb@cuci.nl;
- helo=aeneas.cuci.nl
+Subject: Mips-arc tests ever work?
+Message-ID: <20201205063355.3e8b9ce5@crass-HP-ZBook-15-G2>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::f2c;
+ envelope-from=development@efficientek.com; helo=mail-qv1-xf2c.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -47,131 +75,26 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Fri, 04 Dec 2020 22:21:11 -0000
+X-List-Received-Date: Sat, 05 Dec 2020 12:34:11 -0000
 
-If set, it will keep the menu from appearing until the sesame-phrase
-has been typed.  The intended usage is so that you can have two devices
-both running grub/Linux, each device with a single serial port.
-Connect both serial ports against each other, and the two devices will
-not accidentally trigger grub to do anything, unless the sesame-phrase
-will have been entered.
----
-diff -ru grub2-2.04/docs/grub.texi grub2s/docs/grub.texi
---- grub2-2.04/docs/grub.texi	2020-12-04 23:02:29.000000000 +0100
-+++ grub2s/docs/grub.texi	2020-12-04 23:05:35.073775016 +0100
-@@ -1317,6 +1317,13 @@
- default entry.  In the @samp{countdown} case, it will show a one-line
- indication of the remaining time.
- 
-+@item GRUB_SESAME
-+Assigning a phrase to this option will only have effect if
-+@samp{GRUB_TIMEOUT_STYLE} is set to either @samp{countdown} or @samp{hidden}.
-+If set, it will keep the menu from appearing until the sesame-phrase
-+has been typed.  Entering the phrase needs to have been completed before
-+@samp{GRUB_TIMEOUT} expires.
-+
- @item GRUB_DEFAULT_BUTTON
- @itemx GRUB_TIMEOUT_BUTTON
- @itemx GRUB_TIMEOUT_STYLE_BUTTON
-diff -ru grub2-2.04/grub-core/normal/menu.c grub2s/grub-core/normal/menu.c
---- grub2-2.04/grub-core/normal/menu.c	2020-12-04 23:02:29.000000000 +0100
-+++ grub2s/grub-core/normal/menu.c	2020-12-04 23:05:35.073775016 +0100
-@@ -580,6 +580,9 @@
-   int default_entry, current_entry;
-   int timeout;
-   enum timeout_style timeout_style;
-+  const char *sesameword;
-+  char *sesamebuf = 0;
-+  unsigned sesamelen;
- 
-   default_entry = get_entry_number (menu, "default");
- 
-@@ -597,6 +600,17 @@
-     grub_env_unset ("timeout_style");
- 
-   timeout_style = get_timeout_style ();
-+  sesameword = grub_env_get ("sesame");
-+
-+  if (sesameword) {
-+    if (!*sesameword)
-+      sesameword = 0;
-+    else
-+      {
-+        sesamelen = grub_strlen (sesameword);
-+        sesamebuf = grub_zalloc (sesamelen-- + 1);
-+      }
-+  }
- 
-   if (timeout_style == TIMEOUT_STYLE_COUNTDOWN
-       || timeout_style == TIMEOUT_STYLE_HIDDEN)
-@@ -652,7 +666,7 @@
- 	      mods |= term->getkeystatus (term);
- 	  }
- 
--	  if (mods >= 0 &&
-+	  if (mods >= 0 && !sesameword &&
- 	      (mods & (GRUB_TERM_STATUS_LSHIFT
- 		       | GRUB_TERM_STATUS_RSHIFT)) != 0)
- 	    {
-@@ -663,9 +677,19 @@
- 	  key = grub_getkey_noblock ();
- 	  if (key != GRUB_TERM_NO_KEY)
- 	    {
--	      entry = get_entry_index_by_hotkey (menu, key);
--	      if (entry >= 0)
--		break;
-+	      if (sesameword)
-+	        {
-+	          grub_memmove (sesamebuf, sesamebuf+1, sesamelen);
-+	          sesamebuf[sesamelen] = key;
-+	          key = grub_strcmp (sesamebuf, sesameword)
-+	              ? GRUB_TERM_NO_KEY : GRUB_TERM_ESC;
-+	        }
-+	      else
-+	        {
-+		  entry = get_entry_index_by_hotkey (menu, key);
-+		  if (entry >= 0)
-+		    break;
-+	        }
- 	    }
- 	  if (key == GRUB_TERM_ESC)
- 	    {
-@@ -685,8 +709,11 @@
- 	    break;
- 	}
- 
-+      if (sesamebuf)
-+        grub_free (sesamebuf);
-       grub_env_unset ("timeout");
-       grub_env_unset ("timeout_style");
-+      grub_env_unset ("sesame");
-       if (entry >= 0)
- 	{
- 	  *auto_boot = 0;
-diff -ru grub2-2.04/util/grub-mkconfig.in grub2s/util/grub-mkconfig.in
---- grub2-2.04/util/grub-mkconfig.in	2020-12-04 23:02:29.000000000 +0100
-+++ grub2s/util/grub-mkconfig.in	2020-12-04 23:05:35.073775016 +0100
-@@ -212,6 +212,7 @@
-   GRUB_HIDDEN_TIMEOUT_QUIET \
-   GRUB_TIMEOUT \
-   GRUB_TIMEOUT_STYLE \
-+  GRUB_SESAME \
-   GRUB_DEFAULT_BUTTON \
-   GRUB_HIDDEN_TIMEOUT_BUTTON \
-   GRUB_TIMEOUT_BUTTON \
-diff -ru grub2-2.04/util/grub.d/00_header.in grub2s/util/grub.d/00_header.in
---- grub2-2.04/util/grub.d/00_header.in	2020-12-04 23:02:29.000000000 +0100
-+++ grub2s/util/grub.d/00_header.in	2020-12-04 23:05:35.073775016 +0100
-@@ -330,6 +330,11 @@
- 
- make_timeout ()
- {
-+    if [ "x${GRUB_SESAME}" != "x" ] ; then
-+    cat << EOF
-+set sesame="${GRUB_SESAME}"
-+EOF
-+    fi
-     cat << EOF
- if [ "\${recordfail}" = 1 ] ; then
-   set timeout=${GRUB_RECORDFAIL_TIMEOUT:-30}
+Hi,
+
+I'm looking into getting grub qemu testing working for the "mis-arc"
+target. Is anyone running these tests successfully?  In grub-shell that
+target passed the -M indy arguments to qemu.  qemu-system-mips64 is
+saying that that is an invalid machine type.  The available machine
+types are magnum, malta, mips, mipssim, none, and pica61.  The indy
+machine type appears to not be available since at least qemu 2.5,
+perhaps it was dropped some time ago?  According to wikipedia the SGI
+Indy originally used R4k processors.  So would machine type mips be the
+one to use since its description says "mips r4k platform"?  But then
+why wouldn't it already use that machine type like the target
+"mips-qemu_mips"?
+
+So can anyone familiar with this tell me an appropriate machine type of
+the above listed to use instead of indy?  Perhaps Vladimir who
+committed that code can chime in?
+
+Thanks,
+Glenn
 
