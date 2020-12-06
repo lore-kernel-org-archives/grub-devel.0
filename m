@@ -1,76 +1,76 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1klu6E-0006EB-Qv
-	for mharc-grub-devel@gnu.org; Sun, 06 Dec 2020 08:29:14 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50114)
+	id 1klu8R-0006y3-KZ
+	for mharc-grub-devel@gnu.org; Sun, 06 Dec 2020 08:31:31 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:50580)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1klu6D-0006Dw-Bd
- for grub-devel@gnu.org; Sun, 06 Dec 2020 08:29:13 -0500
-Received: from wout1-smtp.messagingengine.com ([64.147.123.24]:51315)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1klu8L-0006wj-Uu
+ for grub-devel@gnu.org; Sun, 06 Dec 2020 08:31:30 -0500
+Received: from wout1-smtp.messagingengine.com ([64.147.123.24]:40409)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1klu6B-00032w-GE
- for grub-devel@gnu.org; Sun, 06 Dec 2020 08:29:13 -0500
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1klu8H-0003oo-C3
+ for grub-devel@gnu.org; Sun, 06 Dec 2020 08:31:25 -0500
 Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.west.internal (Postfix) with ESMTP id 08F539FE;
- Sun,  6 Dec 2020 08:29:09 -0500 (EST)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute1.internal (MEProxy); Sun, 06 Dec 2020 08:29:10 -0500
+ by mailout.west.internal (Postfix) with ESMTP id CE117333;
+ Sun,  6 Dec 2020 08:31:19 -0500 (EST)
+Received: from mailfrontend1 ([10.202.2.162])
+ by compute1.internal (MEProxy); Sun, 06 Dec 2020 08:31:20 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=Dj3VuscUKrw68YyJDOPKcZUyIPd
- e1J7yltPhrxbJ+P0=; b=PNvZSQsZeizpuYzlEmk2Fpc1tndX29MB47T9ZFAocFE
- FVNSoVlARtQ8E2KJLPz2fh8dM4dUowSQWUZ8ehj8896RS9D56XOPqJeRrLts74Zf
- dBN96IvaEudv9TZYKSLtd4441f0RRrYsPqATEEe6EntAOID2FCx551NKlB9xDmDw
- 4sPNhGAx5nDH9OpE00C0vyRK8opi5/3yGkb+HG+YS89UeGuHQsFYT5Wem05NZHqe
- QFHbLulUmRd9R83AElw0mShc5ASVWkkA7y+iRJW9bppmRxoujAprji4lKnN9DuVX
- widCcfGjtHElfR7lK+FjthhIgOWnD6F85hovUHNAC7Q==
+ :content-type:in-reply-to; s=fm2; bh=DH0+rzqc4+xxYuNvDvxRROoUTiU
+ /PlDrhKnPWg63gGQ=; b=vZzUCgfUfGctlKEvFM0OBlWYPiC+ClXVOC487KH88te
+ cqHrSfzYI7OjtbTLLrrAhGZcRsA/GxhowoVdN2H9Xoo6iuD+dSEnilfJEBtnIkbA
+ eycdRE8KyWDdy2kHWlfcSGHcNzR9jd2py+yxLR2ulmx2tSLTmjliafSNNkcXrkit
+ M6Lm2mhI2qlhJypYHGNg++P8W9G2p4LS5G9h2oPa63BEuPfp+PSuU0TizFyK+LUy
+ nHixXTLIn6hfI4lBLHfFSF66J9EOVxCZr8ZxmKk47NA7eCGvVw2QS7tBnSnwOKM7
+ PUioOSjh2+3YUv1Fcfalt9N8Ol+vpGSNDrxOULOwZfQ==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=Dj3Vus
- cUKrw68YyJDOPKcZUyIPde1J7yltPhrxbJ+P0=; b=XiuBgbmCyHMYtFg0j3/rLl
- WrOY4en3rEyHhCuq49wv3y4ailN+LcX1nTD+K6ky6FaU9g8RMqAdVkktyRn5WpMS
- zp/YdpYncDuxcjhPqEn43K3ss6w9/RLnwuANc5IyTv43twaDVjw6v3056XB9YZtz
- FJEVYRgwOfSd3hoXvczhTriPvmhAH6Mge7B03gbAYF6QTzbASnFv8Pwlzf9EcHyq
- 3Xgs+KHLGNik4FRdTiJRdSzg+W9wQ5koRpCqvGH+pWCWcn0pDth+s/2SV8nPA4nX
- AzHu+XXSyvYZVLI19dCpExQkqMhNrTe5l1Sgxv/oJzvSM8y9EpP6IcVMGUy433mQ
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=DH0+rz
+ qc4+xxYuNvDvxRROoUTiU/PlDrhKnPWg63gGQ=; b=pHwcX0LXRsoBiqGxMlW64f
+ klI/vJELHy0ThigQUWdlMZ3TVSi0Lfa9gLhypP9dGn175gR8r/zTYgV7WabEBOZM
+ eqcA3JJ1AgZJfj4DTKn7dFJ+IpFFIwq2IFFF5ktaL9epyn9boxnGOVyxATY7G2bt
+ 3yYhVP2JM93ah+m+wSAcnRCQc1GRwr844FVlCqyb+NJqhvLdS58/pV08GjY4pvXB
+ PyqoYCpMXEFjnT2DCPG8ju/ruswkcVYsFc7OnknY4cEYMfvUT06JXCJ1ypM9mz1c
+ vHM8PWzQ1o3kIHLzQ3JD2fir6JfiJ/Jye7CLaO1giCHIdvtKZZ/kTC66wHgm6a0w
  ==
-X-ME-Sender: <xms:pdzMX31_ybSZLp54tjWApUjsa89F45LFmuo9MSzDqJW6aIKd9QNFTQ>
- <xme:pdzMX2GyhzdG16Ealmm5Tevr1O84i1MdoqHt1k660Zwr6FG-NPc2yJtMzKyqHnQ8_
- vUY0johIK2ueTZphQ>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedujedrudejvddgheefucetufdoteggodetrfdotf
+X-ME-Sender: <xms:Jt3MXwPlSRXLE5iDYBgvv_OgehbNIq2ruYRTQe7YpB4h3mNZy6mHjg>
+ <xme:Jt3MX29Q8XTz2pVeNZcY5g4qyhsmk85TRBLLApPILqYLAjUkIIVu3sCXGgUfD5mHX
+ LvgFN3HyUxx0xLx9g>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedujedrudejvddgheegucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
  cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
  tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
  hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
- ucfkphepjeejrddukeefrddujedruddutdenucevlhhushhtvghrufhiiigvpedunecurf
+ ucfkphepjeejrddukeefrddujedruddutdenucevlhhushhtvghrufhiiigvpedtnecurf
  grrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:pdzMX35x1hWSNHA-4O5o8dI4V3ERQcbJ3WJjmlQD9fnx0pNG6S9D3g>
- <xmx:pdzMX83yUB8h8yjgt1csOLjDlqcXv5fOmWr6hp8uL6_6g-ATv0MkaA>
- <xmx:pdzMX6FT2-bFTshpLcqcQ0ugRQevSNBZjNwdkLJ_nZCuD_lzTbLhlA>
- <xmx:pdzMX1MApdLr-uRAsHhFe6BSJlOJIFbdv0Jck9LCYbdMAe_VOJ7yZw>
+X-ME-Proxy: <xmx:Jt3MX3RRt_jv_-gvez0B9PSuscccEE3U0KcZZeH4ovXNYE6g0V6HWg>
+ <xmx:Jt3MX4tSD40TgyNdsmwGfcOBGnQrp_ectFoc9zAC0lThsu0N04O72Q>
+ <xmx:Jt3MX4fLFrIFAFJZZBWljM3QBRnTN3HJ_cqUMdDqbfAQdFt-T-sJXg>
+ <xmx:J93MXwmpSeWMzVZ-bocgcJ0Ms3x7cZM7bJ4duvhaeHdVQWeAAaa9uA>
 Received: from vm-mail (x4db7116e.dyn.telefonica.de [77.183.17.110])
- by mail.messagingengine.com (Postfix) with ESMTPA id 81532108005C;
- Sun,  6 Dec 2020 08:29:08 -0500 (EST)
+ by mail.messagingengine.com (Postfix) with ESMTPA id 064AF24005A;
+ Sun,  6 Dec 2020 08:31:17 -0500 (EST)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail (OpenSMTPD) with ESMTPSA id 4b9344d8
+ by vm-mail (OpenSMTPD) with ESMTPSA id f9a7f786
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Sun, 6 Dec 2020 13:29:06 +0000 (UTC)
-Date: Sun, 6 Dec 2020 14:29:06 +0100
+ Sun, 6 Dec 2020 13:31:16 +0000 (UTC)
+Date: Sun, 6 Dec 2020 14:31:15 +0100
 From: Patrick Steinhardt <ps@pks.im>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH v7 05/17] luks2: Add json_slot_key member to struct
- grub_luks2_keyslot/segment/digest
-Message-ID: <X8zcopHTv7CIzLGU@ncase>
+Subject: Re: [PATCH v7 06/17] luks2: Use more intuitive slot key instead of
+ index in user messages
+Message-ID: <X8zdI/lQnY+mHKBz@ncase>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1607098915.git.development@efficientek.com>
- <35f47644cdc76e65a5d51a625c4a790fc10b437c.1607098915.git.development@efficientek.com>
+ <e52887944edce19be9f6b042aba7a208ac3a0458.1607098915.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="hJDGufke98npyRMp"
+ protocol="application/pgp-signature"; boundary="PSZ4TRPmYiL6DTCs"
 Content-Disposition: inline
-In-Reply-To: <35f47644cdc76e65a5d51a625c4a790fc10b437c.1607098915.git.development@efficientek.com>
+In-Reply-To: <e52887944edce19be9f6b042aba7a208ac3a0458.1607098915.git.development@efficientek.com>
 Received-SPF: pass client-ip=64.147.123.24; envelope-from=ps@pks.im;
  helo=wout1-smtp.messagingengine.com
 X-Spam_score_int: -27
@@ -92,139 +92,152 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Sun, 06 Dec 2020 13:29:13 -0000
+X-List-Received-Date: Sun, 06 Dec 2020 13:31:30 -0000
 
 
---hJDGufke98npyRMp
+--PSZ4TRPmYiL6DTCs
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2020 at 10:43:34AM -0600, Glenn Washburn wrote:
-> This allows code using these structs to know the named key associated with
-> these json data structures. In the future we can use these to provide bet=
-ter
-> error messages to the user.
->=20
-> Get rid of idx variable in luks2_get_keyslot() which was overloaded to be
-> used for both keyslot and segment slot keys.
+On Fri, Dec 04, 2020 at 10:43:35AM -0600, Glenn Washburn wrote:
+> Use the slot key name in the json array rather than the 0 based index in =
+the
+> json array for keyslots, segments, and digests. This is less confusing for
+> the end user. For example, say you have a LUKS2 device with a key in slot=
+ 1
+> and slot 4. When using the password for slot 4 to unlock the device, the
+> messages using the index of the keyslot will mention keyslot 1 (its a
+> zero-based index). Furthermore, with this change the keyslot number will
+> align with the number used to reference the keyslot when using the
+> --key-slot argument to cryptsetup.
 >=20
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 
-Personally, I'd have named them `json_slot_idx`. But you've already done
-so much work on improving the code that I don't want this to be the
-reason to not give an SOB, especially considering that it's a strict
-improvement anyway. So:
+Reviewed-by: Patrick Steinhardt <ps@pks.im>
 
-Signed-off-by: Patrick Steinhardt <ps@pks.im>
+Oops. I just realized I gave SOBs on the previous patches. Naturally,
+these should've been Reviewed-by's :(
 
 > ---
->  grub-core/disk/luks2.c | 14 +++++++++-----
->  1 file changed, 9 insertions(+), 5 deletions(-)
+>  grub-core/disk/luks2.c | 20 ++++++++++----------
+>  1 file changed, 10 insertions(+), 10 deletions(-)
 >=20
 > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> index eadd529e9..437c1da07 100644
+> index 437c1da07..ea1065bcf 100644
 > --- a/grub-core/disk/luks2.c
 > +++ b/grub-core/disk/luks2.c
-> @@ -65,6 +65,8 @@ typedef struct grub_luks2_header grub_luks2_header_t;
-> =20
->  struct grub_luks2_keyslot
->  {
-> +  /* The integer key to the associative array of keyslots */
-> +  grub_uint64_t json_slot_key;
->    grub_int64_t key_size;
->    grub_int64_t priority;
->    struct
-> @@ -103,6 +105,7 @@ typedef struct grub_luks2_keyslot grub_luks2_keyslot_=
-t;
-> =20
->  struct grub_luks2_segment
->  {
-> +  grub_uint64_t json_slot_key;
->    grub_uint64_t offset;
->    const char	*size;
->    const char	*encryption;
-> @@ -112,6 +115,7 @@ typedef struct grub_luks2_segment grub_luks2_segment_=
-t;
-> =20
->  struct grub_luks2_digest
->  {
-> +  grub_uint64_t json_slot_key;
->    /* Both keyslots and segments are interpreted as bitfields here */
->    grub_uint64_t	keyslots;
->    grub_uint64_t	segments;
-> @@ -261,12 +265,11 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_lu=
+> @@ -284,13 +284,13 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_lu=
 ks2_digest_t *d, grub_luks2_s
->  {
->    grub_json_t keyslots, keyslot, digests, digest, segments, segment;
->    grub_size_t i, size;
-> -  grub_uint64_t idx;
-> =20
->    /* Get nth keyslot */
->    if (grub_json_getvalue (&keyslots, root, "keyslots") ||
->        grub_json_getchild (&keyslot, &keyslots, keyslot_idx) ||
-> -      grub_json_getuint64 (&idx, &keyslot, NULL) ||
-> +      grub_json_getuint64 (&k->json_slot_key, &keyslot, NULL) ||
->        grub_json_getchild (&keyslot, &keyslot, 0) ||
->        luks2_parse_keyslot (k, &keyslot))
->      return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse keyslot %=
-"PRIuGRUB_SIZE, keyslot_idx);
-> @@ -278,11 +281,12 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_lu=
-ks2_digest_t *d, grub_luks2_s
->    for (i =3D 0; i < size; i++)
->      {
->        if (grub_json_getchild (&digest, &digests, i) ||
-> +	  grub_json_getuint64 (&d->json_slot_key, &digest, NULL) ||
+>  	  grub_json_getuint64 (&d->json_slot_key, &digest, NULL) ||
 >            grub_json_getchild (&digest, &digest, 0) ||
 >            luks2_parse_digest (d, &digest))
->  	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRI=
+> -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest %"PRI=
 uGRUB_SIZE, i);
+> +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse digest index=
+ %"PRIuGRUB_SIZE, i);
 > =20
-> -      if ((d->keyslots & (1 << idx)))
-> +      if ((d->keyslots & (1 << k->json_slot_key)))
+>        if ((d->keyslots & (1 << k->json_slot_key)))
 >  	break;
 >      }
 >    if (i =3D=3D size)
-> @@ -295,12 +299,12 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_lu=
-ks2_digest_t *d, grub_luks2_s
->    for (i =3D 0; i < size; i++)
->      {
->        if (grub_json_getchild (&segment, &segments, i) ||
-> -	  grub_json_getuint64 (&idx, &segment, NULL) ||
-> +	  grub_json_getuint64 (&s->json_slot_key, &segment, NULL) ||
->  	  grub_json_getchild (&segment, &segment, 0) ||
->            luks2_parse_segment (s, &segment))
->  	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse segment %"PR=
-IuGRUB_SIZE, i);
+> -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot=
+ %"PRIuGRUB_SIZE, keyslot_idx);
+> +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for keyslot=
+ \"%"PRIuGRUB_UINT64_T"\"", k->slot_key);
 > =20
-> -      if ((d->segments & (1 << idx)))
-> +      if ((d->segments & (1 << s->json_slot_key)))
+>    /* Get segment that matches the digest. */
+>    if (grub_json_getvalue (&segments, root, "segments") ||
+> @@ -308,7 +308,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k, grub_luks=
+2_digest_t *d, grub_luks2_s
 >  	break;
 >      }
 >    if (i =3D=3D size)
+> -    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest %=
+"PRIuGRUB_SIZE);
+> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for digest \=
+"%"PRIuGRUB_UINT64_T"\"", d->slot_key);
+> =20
+>    return GRUB_ERR_NONE;
+>  }
+> @@ -604,11 +604,11 @@ luks2_recover_key (grub_disk_t source,
+> =20
+>        if (keyslot.priority =3D=3D 0)
+>  	{
+> -	  grub_dprintf ("luks2", "Ignoring keyslot %"PRIuGRUB_SIZE" due to prio=
+rity\n", i);
+> +	  grub_dprintf ("luks2", "Ignoring keyslot \"%"PRIuGRUB_UINT64_T"\" due=
+ to priority\n", keyslot.slot_key);
+>  	  continue;
+>          }
+> =20
+> -      grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_SIZE"\n", i);
+> +      grub_dprintf ("luks2", "Trying keyslot \"%"PRIuGRUB_UINT64_T"\"\n"=
+, keyslot.slot_key);
+> =20
+>        /* Set up disk according to keyslot's segment. */
+>        crypt->offset_sectors =3D grub_divmod64 (segment.offset, segment.s=
+ector_size, NULL);
+> @@ -623,16 +623,16 @@ luks2_recover_key (grub_disk_t source,
+>  			       (const grub_uint8_t *) passphrase, grub_strlen (passphrase));
+>        if (ret)
+>  	{
+> -	  grub_dprintf ("luks2", "Decryption with keyslot %"PRIuGRUB_SIZE" fail=
+ed: %s\n",
+> -			i, grub_errmsg);
+> +	  grub_dprintf ("luks2", "Decryption with keyslot \"%"PRIuGRUB_UINT64_T=
+"\" failed: %s\n",
+> +			keyslot.slot_key, grub_errmsg);
+>  	  continue;
+>  	}
+> =20
+>        ret =3D luks2_verify_key (&digest, candidate_key, keyslot.key_size=
+);
+>        if (ret)
+>  	{
+> -	  grub_dprintf ("luks2", "Could not open keyslot %"PRIuGRUB_SIZE": %s\n=
+",
+> -			i, grub_errmsg);
+> +	  grub_dprintf ("luks2", "Could not open keyslot \"%"PRIuGRUB_UINT64_T"=
+\": %s\n",
+> +			keyslot.slot_key, grub_errmsg);
+>  	  continue;
+>  	}
+> =20
+> @@ -640,7 +640,7 @@ luks2_recover_key (grub_disk_t source,
+>         * TRANSLATORS: It's a cryptographic key slot: one element of an a=
+rray
+>         * where each element is either empty or holds a key.
+>         */
+> -      grub_printf_ (N_("Slot %"PRIuGRUB_SIZE" opened\n"), i);
+> +      grub_printf_ (N_("Slot \"%"PRIuGRUB_UINT64_T"\" opened\n"), keyslo=
+t.slot_key);
+> =20
+>        candidate_key_len =3D keyslot.key_size;
+>        break;
 > --=20
 > 2.27.0
 >=20
 
---hJDGufke98npyRMp
+--PSZ4TRPmYiL6DTCs
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl/M3KEACgkQVbJhu7ck
-PpQQPw/6AqcIvgyAig5hYf06PD6hjAsHzF7cBySIsZx3wLbysUjw1IqDeebYfw77
-+Uv8YtlkwMRht16Teni8rFqmK+eg/7GcxzMby0veXmDW1JNc5xTKIJf/1QZkrxyh
-w2nLOPlJeHZazFAKD3Da7iZf5EfgLTpsfY7Cosy1naW+TltjF/iDjIVz57oQfWV4
-TAH7jOREAirqEq1IHBPTMCCuCvuVy7S6WMkwmglbx/Y7QNIwEd3oPWtk6woYabjE
-RqFCgpu7MVJyKwMj9TTYUQUpQKfrF7u93nCXviTQbo+RtRoPSd/fllSgRHoWzzw9
-OquGUQ+WYWBEMcUFFKUN20ZM5673M1fC15MGwWzWYs4kfDTDPTRGqHUNfqZiugDF
-B4orBxKbV/xbgcAz7K98wIX1Mk+lXV+7E61h0sMM5gvMy16qGc+WLiyBWiWvnHid
-9ZHBKpZ0Hbk0MFhdqEkYusb84yOAuMgi5tZ6G1iZ4gfx9e/d3cf/64ajKO3nZLSu
-/2Nc9ajuJzg1xZZ4idXiSPXEYieRYcN9pO5CJ8m4EQffzEqjb1atfEOIu0LbMjiO
-QyNSywaJctroC5rU96PLF27e6jSXRnKGwBqtI9R3dNAgjN62DfJPojLd8fcdIH5s
-NUe2c5bMyvxs7h0tT9uYqHe2bIRzC/WxNZcusA1s0GfQ5Uoj78U=
-=t+Vd
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl/M3SIACgkQVbJhu7ck
+PpQzuA/6Aw6cV5m9bg0qmb9iO0ODrPfkf813R5pmLMgeHMbG1iDJjMljM+DjihFf
+3Bhtt2rKLJd6H92z+vfYeblOHNWvCYxNUlSrTkpGvKZsFbRdQwMW9xkUql+epaVw
+BHORMcQEOx6nS8m6sVHoGPf5rigxLCJuRrwjKT5sXlVCJCtGabcMEruMxanZXQrw
+vwNGOuhkSlgCgBR6SZYAOKg7Twq3baWZLBCNrpkMxMb2NLBFhln0YwF73+EnSTHw
+SOqaqFcNAH/NjDptlY6QuWYpj91dX14iXzb0zEM+uvPkZSLa0xq3eRG3S5qp8S/4
+aoV0QBV6Hge52T1EjZmuhXSoQnCPZ5Wr2oSa9lKsSLMkqPOpPUtDPejybfXUtQKn
+72aXdbh/Rl6bJoH7jhMGRCkFqkKA1feECjRW/jQD9MVAPzdgqpmh2PIcxXNNFu6I
+ZRsC8jsQFiFozRZvuyNe2JbCuIQyu4vCi4VM2WdTSKuSh2IWy1DfBjalnJj/dczV
+KGDDtfOW12gndzOsDIPgAuQOGtUtIZZ+r+4txY5hCz4Nsv6RZtgIToGnsyCYL/Wz
+rEcPH7tJe4J2BA/TqKatTu4RbjZhZ77OIvfQvJG1cKMkSUFLF5oL2ziLsw6F8gOK
+yFaK8bAIbntcE6WxZJUF8JUhSNucPt8wDV/X2mQCdIvQnwI8UQE=
+=ftbI
 -----END PGP SIGNATURE-----
 
---hJDGufke98npyRMp--
+--PSZ4TRPmYiL6DTCs--
 
