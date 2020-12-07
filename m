@@ -1,36 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmMxB-0005kV-5R
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 15:17:49 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36448)
+	id 1kmMyo-00070X-16
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 15:19:30 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:37314)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kmMx1-0005gc-Ha
- for grub-devel@gnu.org; Mon, 07 Dec 2020 15:17:42 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:44758)
+ id 1kmMyj-0006uM-NF
+ for grub-devel@gnu.org; Mon, 07 Dec 2020 15:19:25 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:44771)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kmMwz-0004QQ-DJ
- for grub-devel@gnu.org; Mon, 07 Dec 2020 15:17:39 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:56354 "EHLO
+ id 1kmMyh-0005HV-5p
+ for grub-devel@gnu.org; Mon, 07 Dec 2020 15:19:25 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:56356 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S152274AbgLGURb (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 7 Dec 2020 21:17:31 +0100
+ id S2087165AbgLGUSn (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 7 Dec 2020 21:18:43 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 7 Dec 2020 21:17:29 +0100
+Date: Mon, 7 Dec 2020 21:18:41 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v7 07/17] luks2: Add string "index" to user strings using
- a json index.
-Message-ID: <20201207201729.xlscemfz55g2ug62@tomti.i.net-space.pl>
+Subject: Re: [PATCH v7 08/17] cryptodisk: Add macro GRUB_TYPE_BITS() to
+ replace some literals
+Message-ID: <20201207201841.jd5cgo6tgksi5ca7@tomti.i.net-space.pl>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1607098915.git.development@efficientek.com>
- <43e3b6cceb7890128f77526d96ff2808c1e6a2d5.1607098915.git.development@efficientek.com>
+ <4aa9757e1dcdebbdf503e6fe56c0b2b7e55334ea.1607098915.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <43e3b6cceb7890128f77526d96ff2808c1e6a2d5.1607098915.git.development@efficientek.com>
+In-Reply-To: <4aa9757e1dcdebbdf503e6fe56c0b2b7e55334ea.1607098915.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -51,12 +51,11 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2020 20:17:42 -0000
+X-List-Received-Date: Mon, 07 Dec 2020 20:19:25 -0000
 
-On Fri, Dec 04, 2020 at 10:43:36AM -0600, Glenn Washburn wrote:
-> This allows error messages to be more easily distinguishable between indexes
-> and slot keys. The former include the string "index" in the error/debug
-> string, and the later are surrounded in quotes.
+On Fri, Dec 04, 2020 at 10:43:37AM -0600, Glenn Washburn wrote:
+> The new macro GRUB_TYPE_BITS(type) returns the number of bits allocated for
+> type.
 >
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 
