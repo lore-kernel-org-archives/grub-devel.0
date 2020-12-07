@@ -1,63 +1,65 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmB9x-0004dN-Jl
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 02:42:13 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:54162)
+	id 1kmB9y-0004gB-Pu
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 02:42:14 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:54160)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <patrick.rudolph@9elements.com>)
- id 1kmB9u-0004Yx-Nc
+ id 1kmB9u-0004Ys-Ls
  for grub-devel@gnu.org; Mon, 07 Dec 2020 02:42:10 -0500
-Received: from mail-wm1-x343.google.com ([2a00:1450:4864:20::343]:55975)
+Received: from mail-wm1-x333.google.com ([2a00:1450:4864:20::333]:55731)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <patrick.rudolph@9elements.com>)
- id 1kmB9r-0007n7-0q
+ id 1kmB9o-0007lx-7m
  for grub-devel@gnu.org; Mon, 07 Dec 2020 02:42:10 -0500
-Received: by mail-wm1-x343.google.com with SMTP id x22so10566960wmc.5
- for <grub-devel@gnu.org>; Sun, 06 Dec 2020 23:42:06 -0800 (PST)
+Received: by mail-wm1-x333.google.com with SMTP id x22so10566845wmc.5
+ for <grub-devel@gnu.org>; Sun, 06 Dec 2020 23:42:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=9elements.com; s=google;
  h=from:to:cc:subject:date:message-id:in-reply-to:references
  :mime-version:content-transfer-encoding;
- bh=3YFVxkk3bRYVBkjxgMAKspzOWcGA1XKStAYuTHbX8o8=;
- b=KdY0zZNIi3A3YHjqweEfomsYozVyFZfN9P4HEX8QSIbrE4NMv7Y3PaiRJZe3ZW4dpf
- aIOTB+5ehY/TajYvKvO4zBDqrqnJAUFztc/qPR2PtGGwiPE9vV7pObrev5u/F1KeoHO1
- Vns8ymfLotNfkEGU7m1kqfGBRHM0yH4dqlOPYg0QhME9nX4pv14+gqjUkVVHYuPs/DAm
- ClvVMIeDUtsRFFlai38A+lizcu9x9IvFPXSH0ZVvjGIfd4eL84AYAnENysYq7yQoTGpm
- OvekLLTiLxURqadhkqobFJ8dJY8r/nDo0es9YoQpwUev5EGgvCrmPysO6ZhxnJ3blFUU
- LQHg==
+ bh=R7ZsrHA/VokvtxARbS4w6ak/k6t/iEHANArvWytKLw4=;
+ b=VQk5vMPMEeM4BYvnH4nn3A9Lb3a0nRNl7fWVT5G5etRKtyF4FgpZt5DOOzGx76stKv
+ RXkogIi3F0nhevTr4hI4KP94pFhAXglh++2hWlRH896E+78qL8DArXsjEGEFaYPyAgCa
+ 3aEj4ORrhiWv42409U3Ii182Fod1dbl4OfOlMpc7o+6neEPJ8BsRXphnWLlm8rlAy3qN
+ YpjlCUYktnkeKXiLdCEPsz33o9do/KsCyozmpeQ1818pzdZ1+7zoCVBmb1tS24m7UBRl
+ ALPC+P1NkDqWihQ1UsMQi5GT6fD+xbSjDQpm1dBjty+XIgXAmVQQDzoyK4woEmAEiic5
+ mpxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
  :references:mime-version:content-transfer-encoding;
- bh=3YFVxkk3bRYVBkjxgMAKspzOWcGA1XKStAYuTHbX8o8=;
- b=W3CHD19AfAz6L9LybaydRaiXKkroC6hgGHfcl1erYq0RHaeNeN46aFkJBvun59ZqCs
- B1Yeatx4Zsw5QwbJXzlPv9I3imgDVnTotw10fG1qSOYJ0tq4EgyJ1a0n4aSkI7fVx5Iv
- Bwj9gJoa1maq6WNFOVmwSdYVqRSfjJ6ZvTxsFQmGHYDg2ZCbfjAVjlDrQ25rDBsQNkUb
- oh5pgULJmdVbuR2C907ctVpht7WpjA49YNKsD2yih3wu7YxvoQ/4drJdsYb5fvvFWPFu
- SmvsWAPStN9gzEbHVY+3U5e6Emkq37vjyxiYAZYcftlfz04W83riUsFt+ra5lWphidH7
- xA8Q==
-X-Gm-Message-State: AOAM532HWFg/5s1p4X6FXU8PIPNtMdltEPENxbIpTKPow4pDW/ZFGfVs
- gUZ5SSHGKEO0+81+EcPdmk4DmLEPFJSqnel8
-X-Google-Smtp-Source: ABdhPJysnudTUHJzu70kVSTizgnuvCjfo1U6wUwTk1wB0uaS4uDBJA6Li9RXnog6vNBdK2xrMiRw8Q==
-X-Received: by 2002:a1c:220a:: with SMTP id i10mr16738515wmi.93.1607326925347; 
- Sun, 06 Dec 2020 23:42:05 -0800 (PST)
+ bh=R7ZsrHA/VokvtxARbS4w6ak/k6t/iEHANArvWytKLw4=;
+ b=G41q7gMlZT26ZxwLt5zyvF5DD/drfKx0E+qs3nMvMdROnO5i3Cf/D0c7olnDDFeSFP
+ no1ALiDja1+sN4R2Y+sq5fgo8OREtk6Js6b0clJhDl3GbXtYp0P+TogGil3Ws+ZQDb0A
+ LDvgDkCTIHnuV7NkyV8snlO+XqHWjic/4iUJaNpTUDa0Gl/DS5b1Fewr+dmPOvmLkcvJ
+ alYd/khZjVqPt+UXkPale/x3bT8jQSVkJX/nEtuucHLRbxO34m4HkpGDZeF0MKsqo4Bv
+ +zyyrGxmqJpbtiDPAKwfh+CchIPr3enE+xJXf7yay5JOMFlpXHUU7u5R4Cg9vAXRU3Fg
+ +rOQ==
+X-Gm-Message-State: AOAM532gkglm99ybl3PxQ/9uKbjnO3QEDLu4iMHlccK7cWjo1j9GALT2
+ XqHP6+Q5ytEYGimMpMDjTTRKGrQMAArnuenS
+X-Google-Smtp-Source: ABdhPJzUe8h3ujsRKMq25ZwCkdZSh+Y1Lczf3JgseiFhvstQQIOMSooDqPaG1r0NWOMZdwLVcbdf0A==
+X-Received: by 2002:a05:600c:210e:: with SMTP id
+ u14mr17156491wml.48.1607326922513; 
+ Sun, 06 Dec 2020 23:42:02 -0800 (PST)
 Received: from rudolphp-notebook.9e.network (b2b-78-94-0-50.unitymedia.biz.
  [78.94.0.50])
- by smtp.gmail.com with ESMTPSA id h83sm13979687wmf.9.2020.12.06.23.42.04
+ by smtp.gmail.com with ESMTPSA id h83sm13979687wmf.9.2020.12.06.23.42.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2020 23:42:04 -0800 (PST)
+ Sun, 06 Dec 2020 23:42:01 -0800 (PST)
 From: Patrick Rudolph <patrick.rudolph@9elements.com>
 To: grub-devel@gnu.org
 Cc: Patrick Rudolph <patrick.rudolph@9elements.com>
-Subject: [PATCH v2 7/7] grub-core/bus/usb/usbhub: Add xHCI non root hub support
-Date: Mon,  7 Dec 2020 08:41:27 +0100
-Message-Id: <20201207074127.59286-8-patrick.rudolph@9elements.com>
+Subject: [PATCH v2 4/7] grub-core/bus/usb: Add function pointer for
+ attach/detach events
+Date: Mon,  7 Dec 2020 08:41:24 +0100
+Message-Id: <20201207074127.59286-5-patrick.rudolph@9elements.com>
 X-Mailer: git-send-email 2.26.2
 In-Reply-To: <20201207074127.59286-1-patrick.rudolph@9elements.com>
 References: <20201207074127.59286-1-patrick.rudolph@9elements.com>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2a00:1450:4864:20::343;
- envelope-from=patrick.rudolph@9elements.com; helo=mail-wm1-x343.google.com
+Received-SPF: pass client-ip=2a00:1450:4864:20::333;
+ envelope-from=patrick.rudolph@9elements.com; helo=mail-wm1-x333.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
@@ -79,126 +81,118 @@ List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
 X-List-Received-Date: Mon, 07 Dec 2020 07:42:11 -0000
 
-Tested on Intel PCH C246, the USB3 hub can be configured by grub.
+The xHCI code needs to be called for attaching or detaching a device.
+Introduce two functions pointers and call it from the USB hub code.
 
-Issues:
-* USB3 devices connected behind that hub are sometimes not detected.
+Will be used in future commits, currently this doesn't change any functionality.
 
 Signed-off-by: Patrick Rudolph <patrick.rudolph@9elements.com>
 ---
- grub-core/bus/usb/usbhub.c | 40 ++++++++++++++++++++++++++++++++------
- include/grub/usbdesc.h     |  1 +
- include/grub/usbtrans.h    |  4 ++++
- 3 files changed, 39 insertions(+), 6 deletions(-)
+ grub-core/bus/usb/ehci.c   |  2 ++
+ grub-core/bus/usb/ohci.c   |  2 ++
+ grub-core/bus/usb/uhci.c   |  2 ++
+ grub-core/bus/usb/usbhub.c | 19 +++++++++++++++++++
+ include/grub/usb.h         |  4 ++++
+ 5 files changed, 29 insertions(+)
 
+diff --git a/grub-core/bus/usb/ehci.c b/grub-core/bus/usb/ehci.c
+index d966fc210..6b3f2f87a 100644
+--- a/grub-core/bus/usb/ehci.c
++++ b/grub-core/bus/usb/ehci.c
+@@ -1812,6 +1812,8 @@ static struct grub_usb_controller_dev usb_controller = {
+   .hubports = grub_ehci_hubports,
+   .portstatus = grub_ehci_portstatus,
+   .detect_dev = grub_ehci_detect_dev,
++  .attach_dev = NULL,
++  .detach_dev = NULL,
+   /* estimated max. count of TDs for one bulk transfer */
+   .max_bulk_tds = GRUB_EHCI_N_TD * 3 / 4 
+ };
+diff --git a/grub-core/bus/usb/ohci.c b/grub-core/bus/usb/ohci.c
+index f0be533d4..44c7e94a9 100644
+--- a/grub-core/bus/usb/ohci.c
++++ b/grub-core/bus/usb/ohci.c
+@@ -1440,6 +1440,8 @@ static struct grub_usb_controller_dev usb_controller =
+   .hubports = grub_ohci_hubports,
+   .portstatus = grub_ohci_portstatus,
+   .detect_dev = grub_ohci_detect_dev,
++  .attach_dev = NULL,
++  .detach_dev = NULL,
+   /* estimated max. count of TDs for one bulk transfer */
+   .max_bulk_tds = GRUB_OHCI_TDS * 3 / 4
+ };
+diff --git a/grub-core/bus/usb/uhci.c b/grub-core/bus/usb/uhci.c
+index 7c5811fd6..4143d24fe 100644
+--- a/grub-core/bus/usb/uhci.c
++++ b/grub-core/bus/usb/uhci.c
+@@ -845,6 +845,8 @@ static struct grub_usb_controller_dev usb_controller =
+   .hubports = grub_uhci_hubports,
+   .portstatus = grub_uhci_portstatus,
+   .detect_dev = grub_uhci_detect_dev,
++  .attach_dev = NULL,
++  .detach_dev = NULL,
+   /* estimated max. count of TDs for one bulk transfer */
+   .max_bulk_tds = N_TD * 3 / 4
+ };
 diff --git a/grub-core/bus/usb/usbhub.c b/grub-core/bus/usb/usbhub.c
-index 63bee1d1a..841796f2f 100644
+index 136bf6ee4..df1913aee 100644
 --- a/grub-core/bus/usb/usbhub.c
 +++ b/grub-core/bus/usb/usbhub.c
-@@ -148,19 +148,32 @@ grub_usb_hub_add_dev (grub_usb_controller_t controller,
-   return dev;
+@@ -66,6 +66,15 @@ grub_usb_hub_add_dev (grub_usb_controller_t controller,
+   dev->split_hubport = split_hubport;
+   dev->split_hubaddr = split_hubaddr;
+ 
++  if (controller->dev->attach_dev) {
++    err = controller->dev->attach_dev (controller, dev);
++    if (err)
++      {
++	grub_free (dev);
++	return NULL;
++      }
++  }
++
+   err = grub_usb_device_initialize (dev);
+   if (err)
+     {
+@@ -405,6 +414,8 @@ static void
+ detach_device (grub_usb_device_t dev)
+ {
+   unsigned i;
++  grub_usb_err_t err;
++
+   int k;
+   if (!dev)
+     return;
+@@ -425,6 +436,14 @@ detach_device (grub_usb_device_t dev)
+ 	  if (inter && inter->detach_hook)
+ 	    inter->detach_hook (dev, i, k);
+ 	}
++  if (dev->controller.dev->detach_dev) {
++    err = dev->controller.dev->detach_dev (&dev->controller, dev);
++    if (err)
++      {
++	// XXX
++      }
++  }
++
+   grub_usb_devs[dev->addr] = 0;
  }
  
--
-+static grub_usb_err_t
-+grub_usb_set_hub_depth(grub_usb_device_t dev, grub_uint8_t depth)
-+{
-+  return grub_usb_control_msg (dev, (GRUB_USB_REQTYPE_OUT
-+			            | GRUB_USB_REQTYPE_CLASS
-+			            | GRUB_USB_REQTYPE_TARGET_DEV),
-+			      GRUB_USB_HUB_REQ_SET_HUB_DEPTH, depth,
-+			      0, 0, NULL);
-+}
-+
- static grub_usb_err_t
- grub_usb_add_hub (grub_usb_device_t dev)
- {
-   struct grub_usb_usb_hubdesc hubdesc;
-   grub_usb_err_t err;
-+  grub_uint16_t req;
-   int i;
--  
-+
-+  req = (dev->speed == GRUB_USB_SPEED_SUPER) ? GRUB_USB_DESCRIPTOR_SS_HUB :
-+    GRUB_USB_DESCRIPTOR_HUB;
-+
-   err = grub_usb_control_msg (dev, (GRUB_USB_REQTYPE_IN
- 	  		            | GRUB_USB_REQTYPE_CLASS
- 			            | GRUB_USB_REQTYPE_TARGET_DEV),
--                              GRUB_USB_REQ_GET_DESCRIPTOR,
--			      (GRUB_USB_DESCRIPTOR_HUB << 8) | 0,
-+			      GRUB_USB_REQ_GET_DESCRIPTOR,
-+			      (req << 8) | 0,
- 			      0, sizeof (hubdesc), (char *) &hubdesc);
-   if (err)
-     return err;
-@@ -183,6 +196,19 @@ grub_usb_add_hub (grub_usb_device_t dev)
-       return GRUB_USB_ERR_INTERNAL;
-     }
+diff --git a/include/grub/usb.h b/include/grub/usb.h
+index f65ac4f5d..5c5fb5ec4 100644
+--- a/include/grub/usb.h
++++ b/include/grub/usb.h
+@@ -122,6 +122,10 @@ struct grub_usb_controller_dev
  
-+  if (dev->speed == GRUB_USB_SPEED_SUPER)
-+    {
-+      grub_uint8_t depth;
-+      grub_uint32_t route;
-+      /* Depth maximum value is 5, but root hubs doesn't count */
-+      for (depth = 0, route = dev->route; (route & 0xf) > 0; route >>= 4)
-+	depth++;
+   grub_usb_speed_t (*detect_dev) (grub_usb_controller_t dev, int port, int *changed);
+ 
++  grub_usb_err_t (*attach_dev) (grub_usb_controller_t ctrl, grub_usb_device_t dev);
 +
-+      err = grub_usb_set_hub_depth(dev, depth);
-+      if (err)
-+        return err;
-+    }
++  grub_usb_err_t (*detach_dev) (grub_usb_controller_t ctrl, grub_usb_device_t dev);
 +
-   /* Power on all Hub ports.  */
-   for (i = 1; i <= hubdesc.portcnt; i++)
-     {
-@@ -637,7 +663,9 @@ poll_nonroot_hub (grub_usb_device_t dev)
- 	      int split_hubaddr = 0;
+   /* Per controller flag - port reset pending, don't do another reset */
+   grub_uint64_t pending_reset;
  
- 	      /* Determine the device speed.  */
--	      if (status & GRUB_USB_HUB_STATUS_PORT_LOWSPEED)
-+	      if (dev->speed == GRUB_USB_SPEED_SUPER)
-+	        speed = GRUB_USB_SPEED_SUPER;
-+	      else if (status & GRUB_USB_HUB_STATUS_PORT_LOWSPEED)
- 		speed = GRUB_USB_SPEED_LOW;
- 	      else
- 		{
-@@ -651,7 +679,7 @@ poll_nonroot_hub (grub_usb_device_t dev)
- 	      grub_millisleep (10);
- 
-               /* Find correct values for SPLIT hubport and hubaddr */
--	      if (speed == GRUB_USB_SPEED_HIGH)
-+	      if (speed == GRUB_USB_SPEED_HIGH || speed == GRUB_USB_SPEED_SUPER)
- 	        {
- 		  /* HIGH speed device needs not transaction translation */
- 		  split_hubport = 0;
-diff --git a/include/grub/usbdesc.h b/include/grub/usbdesc.h
-index bb2ab2e27..1697aa465 100644
---- a/include/grub/usbdesc.h
-+++ b/include/grub/usbdesc.h
-@@ -30,6 +30,7 @@ typedef enum {
-   GRUB_USB_DESCRIPTOR_ENDPOINT,
-   GRUB_USB_DESCRIPTOR_DEBUG = 10,
-   GRUB_USB_DESCRIPTOR_HUB = 0x29,
-+  GRUB_USB_DESCRIPTOR_SS_HUB = 0x2a,
-   GRUB_USB_DESCRIPTOR_SS_ENDPOINT_COMPANION = 0x30
- } grub_usb_descriptor_t;
- 
-diff --git a/include/grub/usbtrans.h b/include/grub/usbtrans.h
-index aef482cb9..a5891e663 100644
---- a/include/grub/usbtrans.h
-+++ b/include/grub/usbtrans.h
-@@ -110,6 +110,10 @@ enum
-     GRUB_USB_REQ_SET_INTERFACE = 0x0B,
-     GRUB_USB_REQ_SYNC_FRAME = 0x0C
-   };
-+enum
-+  {
-+    GRUB_USB_HUB_REQ_SET_HUB_DEPTH = 0x0C,
-+  };
- 
- #define GRUB_USB_FEATURE_ENDP_HALT	0x00
- #define GRUB_USB_FEATURE_DEV_REMOTE_WU	0x01
 -- 
 2.26.2
 
