@@ -1,37 +1,36 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmMLO-0003US-Fj
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 14:38:46 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:52298)
+	id 1kmMWr-0006BF-Pv
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 14:50:37 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:56174)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kmMLM-0003UJ-U2
- for grub-devel@gnu.org; Mon, 07 Dec 2020 14:38:44 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:44615)
+ id 1kmMWq-0006B6-PE
+ for grub-devel@gnu.org; Mon, 07 Dec 2020 14:50:36 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:44661)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1kmMLI-0007Ah-QL
- for grub-devel@gnu.org; Mon, 07 Dec 2020 14:38:44 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:56274 "EHLO
+ id 1kmMWo-0002VK-Uj
+ for grub-devel@gnu.org; Mon, 07 Dec 2020 14:50:36 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:56294 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S152511AbgLGTig (ORCPT <rfc822;grub-devel@gnu.org>);
- Mon, 7 Dec 2020 20:38:36 +0100
+ id S152274AbgLGTua (ORCPT <rfc822;grub-devel@gnu.org>);
+ Mon, 7 Dec 2020 20:50:30 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Mon, 7 Dec 2020 20:38:34 +0100
+Date: Mon, 7 Dec 2020 20:50:17 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v7 01/17] disk: Rename grub_disk_get_size to
- grub_disk_native_sectors
-Message-ID: <20201207193834.qbkk4oriw3vhlncn@tomti.i.net-space.pl>
+Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
+Subject: Re: [PATCH v7 02/17] misc: Add parentheses around ALIGN_UP and
+ ALIGN_DOWN arguments
+Message-ID: <20201207195017.evqwbdjhxpna332r@tomti.i.net-space.pl>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1607098915.git.development@efficientek.com>
- <7e79d6fb16f363cbf94807997cee6ee0cb2e8543.1607098915.git.development@efficientek.com>
+ <77f9671d5ddaffd454e2d7272f21b434fd2212fb.1607098915.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <7e79d6fb16f363cbf94807997cee6ee0cb2e8543.1607098915.git.development@efficientek.com>
+In-Reply-To: <77f9671d5ddaffd454e2d7272f21b434fd2212fb.1607098915.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -52,22 +51,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Mon, 07 Dec 2020 19:38:45 -0000
+X-List-Received-Date: Mon, 07 Dec 2020 19:50:37 -0000
 
-On Fri, Dec 04, 2020 at 10:43:30AM -0600, Glenn Washburn wrote:
-> The function grub_disk_get_size is confusingly named because it actually
-> returns a sector count where the sectors are sized in the grub native sector
-> size. Rename to something more appropriate.
+On Fri, Dec 04, 2020 at 10:43:31AM -0600, Glenn Washburn wrote:
+> This ensures that expected order of operations is preserved when arguments
+> are expressions.
 >
-> Suggested-by: Daniel Kiper <daniel.kiper@oracle.com>
->
-
-Nit, please do not leave empty lines between the tags.
-I will fix it before committing.
-
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
 
-Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Good catch! Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
 Daniel
 
