@@ -1,79 +1,78 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmWeB-0002zj-5e
-	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2020 01:38:52 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39776)
+	id 1kmWgt-0003pW-TQ
+	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2020 01:41:39 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:40404)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kmWe8-0002yN-QG
- for grub-devel@gnu.org; Tue, 08 Dec 2020 01:38:49 -0500
-Received: from wout3-smtp.messagingengine.com ([64.147.123.19]:54085)
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kmWgp-0003p7-Ae
+ for grub-devel@gnu.org; Tue, 08 Dec 2020 01:41:37 -0500
+Received: from wout3-smtp.messagingengine.com ([64.147.123.19]:40303)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kmWe0-00079p-7H
- for grub-devel@gnu.org; Tue, 08 Dec 2020 01:38:48 -0500
+ (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kmWgn-00008H-8G
+ for grub-devel@gnu.org; Tue, 08 Dec 2020 01:41:34 -0500
 Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.west.internal (Postfix) with ESMTP id C54F0E08;
- Tue,  8 Dec 2020 01:38:36 -0500 (EST)
+ by mailout.west.internal (Postfix) with ESMTP id 929BFCC9;
+ Tue,  8 Dec 2020 01:41:31 -0500 (EST)
 Received: from mailfrontend1 ([10.202.2.162])
- by compute1.internal (MEProxy); Tue, 08 Dec 2020 01:38:37 -0500
+ by compute1.internal (MEProxy); Tue, 08 Dec 2020 01:41:31 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
  :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=POo4xGQuSIeeKiHIcwOtb8AR59s
- QURr9EiRWCgMi6Kg=; b=j8AoydD+YTqpA7z3q3g82/Lti5K0YFX0y2Zc8tLqZ3Z
- Wl7nMYSA8hjcrwcL1uFqKceDs+kF9miD9QYz805Y1dkNMwIfhziSVRSn1fCKm4YI
- V+JDvMUBUbIHTO6BXn4Le37u14VrNiY22e1k1+uj1ZxvFlSo/kjkX0O+5XTXNoXp
- UxkLrfEiRhNnJCotn+xmuMMmgdGgzmXxV27gB8Q/z4RBeer3p3Y6RtV4tGwurUki
- BboGkreq/hn9MZ7/aQV5ZP+Ardr32sKr/Xzc3R25eWzLUlZpJQUE5qU3PX/32wZe
- 0/ejlTXdISbpaPC+tVGPlr5OeXIgTnqVlb52o82Bo+A==
+ :content-type:in-reply-to; s=fm2; bh=oCPq6JBw+V75gxVyPAe3Krv8Kp1
+ chQkfFLGxy8D7/s4=; b=LSMvdzs381eemIyqvOsN0Q3eitK64DDR0a/qa83LnUm
+ CbRcHWQ1ahxgllGB6M4GPnGZZ6EPyeogVqMaCdDk7imrNLv5FHLB2bH1ru9395p4
+ GspCcBh6amZMaOz7993MBn8WvxAIK9QTn9dRQAa2c+E5zc33+XBls1yGleCwBRLT
+ kCopaj0/nOUhVgNbIvKRKY26uZKGDOkbl0h5zVQ5PNxApNwMAyniFDhx2yZtGQk3
+ iBTk+oMQ6+W3BwSz7HIoo0s2HKnHSkIgZRCEDX9Hzh+y+wXWyf14/7jLiyKSiAf6
+ ObxNQRqYDuqb8vLi/36GZe1wVq1K9jENS2PJOMo1e/A==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
  messagingengine.com; h=cc:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=POo4xG
- QuSIeeKiHIcwOtb8AR59sQURr9EiRWCgMi6Kg=; b=Nq9STxaDbzGJ2akJYb0Uxb
- 0ftiMmq8BG6aES5M8Zc3U0uzXFc5vfVy2f000atwcMN1haBGkW2obMkvLuJBuMjt
- jQTvhtQsmpflJsyU0OT/J6+jYKJcT0VW3rknTpHvDMHLTA36a3hS+6Pkf4C5zrRz
- MaomcpxYIAovCCpdM/I/EvG0R1rT0fjGaJDqOuCT2vmwMK1/roZxOJiH8zxRm88F
- 24CbBoWN795XIpz4s7d7ej1ZkjElomcxPgG4a8KMVLFSva9Evmd4z/2nFDZy1eYS
- 6NFUez9YUEE+30Odi5o1JQXICMcSVmHfHfu/ujky4D9OOhd4dSVKxBVoNws0N+jg
+ :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=oCPq6J
+ Bw+V75gxVyPAe3Krv8Kp1chQkfFLGxy8D7/s4=; b=WhK1B0a3r7P5Av/e6qEa02
+ T5kQLRED7CXjOxZ1EVOZQ4qCm96vqNslg8Yj3xBrRIXAEh5ohe4mZba4YaW5e2Uh
+ Txf207mSxwq/noDiVHuRZQ9wqNjbGUW5GxQGTIcAZ42KNCSB1vAGln7lEOL4y86C
+ gmcgPubiP0a5lLfkBBevotWPcffikSUUQjqZdMppzxZbBMcHwAv33AwPXGGXgHRK
+ hH5hyg33mJHr6oNvFrlU/AWBgJLpgfwo6k111MPGkruM7nTF94fvpWMS7/FYkM5n
+ gZ/Vf3QwsWvQd4KYzV1V3p2RTLIjuh6OcPpcHFQwMk01Kr45hGua8SOr1MWXoEzw
  ==
-X-ME-Sender: <xms:ax_PXyE4s0voZp7oi1ijTNvkvPk3Y-QLw7wrpWIWPLICGzyzZ7H9zw>
- <xme:ax_PXzWoHuQZeVGLOohAkccsMFYejbMB7TIKZmKUUdbiyDYcKqeYmQi-uZPVyQtFI
- cKFyKRlpCaqUJL0wg>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedujedrudejhedgleekucetufdoteggodetrfdotf
+X-ME-Sender: <xms:GiDPX0Ukfv0O7npuEaU2cw7PVUhGYrLCGsijKx-iRbTySQDwrrflbw>
+ <xme:GiDPX4mL3dArHYAWVWMUNoumrQQmWNPy4LC0qsU7FMjhA0PXHL8wdsXHei6M25tPe
+ YF3S8HOC9rhCSUgwg>
+X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedujedrudejhedgleelucetufdoteggodetrfdotf
  fvucfrrhhofhhilhgvmecuhfgrshhtofgrihhlpdfqfgfvpdfurfetoffkrfgpnffqhgen
  uceurghilhhouhhtmecufedttdenucesvcftvggtihhpihgvnhhtshculddquddttddmne
- cujfgurhepfffhvffukfhfgggtuggjsehgtderredttdejnecuhfhrohhmpefrrghtrhhi
+ cujfgurhepfffhvffukfhfgggtuggjsehgtderredttddvnecuhfhrohhmpefrrghtrhhi
  tghkucfuthgvihhnhhgrrhguthcuoehpshesphhkshdrihhmqeenucggtffrrghtthgvrh
- hnpeehgfejueevjeetudehgffffeffvdejfeejiedvkeffgfekuefgheevteeufeelkeen
+ hnpeehgefhtdefueffheekgfffudelffejtdfhvdejkedthfehvdelgfetgfdvtedthfen
  ucfkphepjeejrdduledurdeguddrudehieenucevlhhushhtvghrufhiiigvpedtnecurf
  grrhgrmhepmhgrihhlfhhrohhmpehpshesphhkshdrihhm
-X-ME-Proxy: <xmx:ax_PX8KUaarzmpdnUOesUuASd6Qz2nvBIFaDRa8obI_sih5x--4JUw>
- <xmx:ax_PX8EOVg65Gu1Ooastt7abrY6-XM50BwUgqDYdlL0Sr1L_IIjhew>
- <xmx:ax_PX4VyFaDaaOFOUkQnmvjJpb4G3luls9ONOQabF3GAr3IE_sHiPA>
- <xmx:bB_PXxfIV7GgodUAZP-r5UkbKMl2k4FxYRRyqP9KumP9ArOo2_THQQ>
+X-ME-Proxy: <xmx:GiDPX4bXXWHWa3IIlev8oNe3dPFeNsWB2dwWBxgCT78AWw9URk3g_Q>
+ <xmx:GiDPXzWUAu34afKbbUXcJwrQ0L-7Zb2j-tHQlB6Fu9U7IHQWARpMbA>
+ <xmx:GiDPX-l8YA4x1VBU2iRXGzIgRHsrkiv7csZkvRD-S3WjcnsGu-oElQ>
+ <xmx:GyDPX1sfoF4FFpTFB2_4DsET0tC0uFa-HaD5n1Bh2ndL1atB-CO1lg>
 Received: from vm-mail (x4dbf299c.dyn.telefonica.de [77.191.41.156])
- by mail.messagingengine.com (Postfix) with ESMTPA id F396F24005A;
- Tue,  8 Dec 2020 01:38:34 -0500 (EST)
+ by mail.messagingengine.com (Postfix) with ESMTPA id B2D6A24005D;
+ Tue,  8 Dec 2020 01:41:29 -0500 (EST)
 Received: from localhost (ncase [10.192.0.11])
- by vm-mail (OpenSMTPD) with ESMTPSA id 368573f1
+ by vm-mail (OpenSMTPD) with ESMTPSA id 5645f9df
  (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Tue, 8 Dec 2020 06:38:33 +0000 (UTC)
-Date: Tue, 8 Dec 2020 07:38:31 +0100
+ Tue, 8 Dec 2020 06:41:26 +0000 (UTC)
+Date: Tue, 8 Dec 2020 07:41:25 +0100
 From: Patrick Steinhardt <ps@pks.im>
 To: Glenn Washburn <development@efficientek.com>
-Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
-Subject: Re: [PATCH v7 05/17] luks2: Add json_slot_key member to struct
- grub_luks2_keyslot/segment/digest
-Message-ID: <X88fZ7GEEhHd6s/j@ncase>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v7 12/17] luks2: Better error handling when setting up
+ the cryptodisk
+Message-ID: <X88gFf/HDBfZc6iW@ncase>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1607098915.git.development@efficientek.com>
- <35f47644cdc76e65a5d51a625c4a790fc10b437c.1607098915.git.development@efficientek.com>
- <X8zcopHTv7CIzLGU@ncase>
- <20201207200239.dbxxfgaed74tiguc@tomti.i.net-space.pl>
- <20201207220644.49eebe57@crass-HP-ZBook-15-G2>
+ <c9db343e83a8b8d3f0f86959881246be1687b931.1607098915.git.development@efficientek.com>
+ <X80ycf3C08/Hr0pM@ncase>
+ <20201207220401.78adad64@crass-HP-ZBook-15-G2>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="Gim+8/RNS4Z6jjG+"
+ protocol="application/pgp-signature"; boundary="Din0jlarDx3XYfSq"
 Content-Disposition: inline
-In-Reply-To: <20201207220644.49eebe57@crass-HP-ZBook-15-G2>
+In-Reply-To: <20201207220401.78adad64@crass-HP-ZBook-15-G2>
 Received-SPF: pass client-ip=64.147.123.19; envelope-from=ps@pks.im;
  helo=wout3-smtp.messagingengine.com
 X-Spam_score_int: -27
@@ -95,101 +94,145 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Dec 2020 06:38:49 -0000
+X-List-Received-Date: Tue, 08 Dec 2020 06:41:37 -0000
 
 
---Gim+8/RNS4Z6jjG+
-Content-Type: text/plain; charset=utf-8
+--Din0jlarDx3XYfSq
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 07, 2020 at 10:06:44PM -0600, Glenn Washburn wrote:
-> On Mon, 7 Dec 2020 21:02:39 +0100
-> Daniel Kiper <dkiper@net-space.pl> wrote:
+On Mon, Dec 07, 2020 at 10:04:01PM -0600, Glenn Washburn wrote:
+> On Sun, 6 Dec 2020 20:35:13 +0100
+> Patrick Steinhardt <ps@pks.im> wrote:
 >=20
-> > On Sun, Dec 06, 2020 at 02:29:06PM +0100, Patrick Steinhardt wrote:
-> > > On Fri, Dec 04, 2020 at 10:43:34AM -0600, Glenn Washburn wrote:
-> > > > This allows code using these structs to know the named key
-> > > > associated with these json data structures. In the future we can
-> > > > use these to provide better error messages to the user.
-> > > >
-> > > > Get rid of idx variable in luks2_get_keyslot() which was
-> > > > overloaded to be used for both keyslot and segment slot keys.
-> > > >
-> > > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > >
-> > > Personally, I'd have named them `json_slot_idx`. But you've already
-> > > done so much work on improving the code that I don't want this to
-> > > be the reason to not give an SOB, especially considering that it's
-> > > a strict improvement anyway. So:
-> > >
-> > > Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> > On Fri, Dec 04, 2020 at 10:43:41AM -0600, Glenn Washburn wrote:
+> > > First, check to make sure that source disk has a known size. If
+> > > not, print debug message and return error. There are 4 cases where
+> > > GRUB_DISK_SIZE_UNKNOWN is set (biosdisk, obdisk, ofdisk, and
+> > > uboot), and in all those cases processing continues. So this is
+> > > probably a bit conservative. However, 3 of the cases seem
+> > > pathological, and the other, biosdisk, happens when booting from a
+> > > cd. Since I doubt booting from a LUKS2 volume on a cd is a big use
+> > > case, we'll error until someone complains.
+> > >=20
+> > > Do some sanity checking on data coming from the luks header. If
+> > > segment.size is "dynamic",
 > >=20
-> > I can change this to json_slot_idx before committing if Glenn does not
-> > object. Otherwise Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+> > Nit: there's something missing here.
 >=20
-> Thanks Patrick for the sentiment.  Looking at the luks2 spec, it says:
+> Yep, thanks for catching that. I was going to complete this and forgot
+> in my rush to get the series out before some travel.  I'll rework that.
 >=20
-> "JSON  objects  must  have  their names  formatted  as  a  string  that
-> represents  a  number  in  the  decimal  notation (unsigned integer) =E2=
-=80=93
-> for example =E2=80=9D0=E2=80=9D, =E2=80=9D1=E2=80=9D and must contain att=
-ribute _type_. According  to
-> the _type_,  the  implementation  decides  how  to  handle  (or
-> ignore) such an object.  This notation allows mapping to LUKS1 API
-> functions that use an integer as a reference to keyslots objects."
+> > > Check for errors from grub_strtoull when converting segment size
+> > > from string. If a GRUB_ERR_BAD_NUMBER error was returned, then the
+> > > string was not a valid parsable number, so skip the key. If
+> > > GRUB_ERR_OUT_OF_RANGE was returned, then there was an overflow in
+> > > converting to a 64-bit unsigned integer. So this could be a very
+> > > large disk (perhaps large raid array). In this case, we want to
+> > > continue to try to use this key so long as the source disk's size
+> > > is greater than this segment size. Otherwise, this is an invalid
+> > > segment, and continue on to the next key.
+> > >=20
+> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > ---
+> > >  grub-core/disk/luks2.c | 98
+> > > +++++++++++++++++++++++++++++++++++++----- include/grub/disk.h    |
+> > > 17 ++++++++ 2 files changed, 105 insertions(+), 10 deletions(-)
+> > >=20
+> > > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> > > index de2e70796..1bb3a333d 100644
+> > > --- a/grub-core/disk/luks2.c
+> > > +++ b/grub-core/disk/luks2.c
+> > > @@ -290,7 +290,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
+> > > grub_luks2_digest_t *d, grub_luks2_s break;
+> > >      }
+> > >    if (i =3D=3D size)
+> > > -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
+> > > keyslot \"%"PRIuGRUB_UINT64_T"\"", k->slot_key);
+> > > +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
+> > > keyslot \"%"PRIuGRUB_UINT64_T"\"", k->json_slot_key);=20
+> > >    /* Get segment that matches the digest. */
+> > >    if (grub_json_getvalue (&segments, root, "segments") ||
+> > > @@ -308,7 +308,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
+> > > grub_luks2_digest_t *d, grub_luks2_s break;
+> > >      }
+> > >    if (i =3D=3D size)
+> > > -    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
+> > > digest \"%"PRIuGRUB_UINT64_T"\"", d->slot_key);
+> > > +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
+> > > digest \"%"PRIuGRUB_UINT64_T"\"", d->json_slot_key);=20
+> > >    return GRUB_ERR_NONE;
+> > >  }
+> > > @@ -600,37 +600,115 @@ luks2_recover_key (grub_disk_t source,
+> > >        goto err;
+> > >      }
+> > > =20
+> > > +  if (source->total_sectors =3D=3D GRUB_DISK_SIZE_UNKNOWN)
+> > > +    {
+> > > +      /* FIXME: Allow use of source disk, and maybe cause errors
+> > > in read. */
+> > > +      grub_dprintf ("luks2", "Source disk %s has an unknown size, "
+> > > +			     "conservatively returning error\n",
+> > > source->name);
+> > > +      ret =3D grub_error (GRUB_ERR_BUG, "Unknown size of luks2
+> > > source device");
+> > > +      goto err;
+> > > +    }
+> > > +
+> > >    /* Try all keyslot */
+> > >    for (i =3D 0; i < size; i++)
+> > >      {
+> > > +      typeof(source->total_sectors) max_crypt_sectors =3D 0;
+> >=20
+> > Please bear with me if this has been discussed in a previous round,
+> > but why exactly do we cast `max_crypt_sectors` to the type of
+> > `source->total_sectors`?
 >=20
-> So here, the spec is calling that value a "name", and saying that it
-> must be a string of decimal digits.  Looking at the spec, the "name" of
-> the keyslot object does not need to correspond to the index into the
-> array of keyslot areas on disk.  However it does in the canonical
-> implementation for use with LUKS1 API functions which require and
-> integer, as suggested in the quote above.
+> Technically, this isn't a cast.  Its a variable declaration.  But I'm
+> using the typeof(source->total_sectors) because max_crypt_sectors can
+> be no more or less than the total sectors, ie its of the same type.
+
+Oh, of course. I somehow didn't realize this at all, probably because
+this is not something one sees that often.
+
+> > And isn't the variable always set anyway in
+> > case the keyslot has a non-zero priority?
 >=20
-> I'd say that these numbers are actually an id for the object of its
-> respective class.  In the cryptsetup implementation, the "id" happens
-> to correspond to the index into the binary key area array, but that's
-> needn't be the case. My preference would be to name it "id" and second
-> choice would be just "idx" (since its usually an index into a physical
-> array of key areas or virtual array of segments and digests).
->=20
-> I don't think the "json" part of the name is warranted, because it
-> really has nothing to do with json.  The "slot" part is really only
-> applicable to keyslots because digests and segments don't have an
-> equivalent slot aspect.  So I suggest we name the struct member names
-> to just "id" instead.  And where we just the index of the name-value
-> pair in the json associative array we use "json_idx" as a suffix.  So
-> this would mean changing the argument keyslot_idx in
-> luks2_get_keyslot() to keyslot_json_idx. Optionally the local variable
-> "i" in luks2_get_keyslot() and luks2_parse_segment() could be renamed
-> to "json_idx" as well (I don't care either way about this though).
+> Yep. Are you suggesting that it need not be initialized?  This is true,
+> but I don't think that's a problem.  I think generally initializing
+> things is a good practice.  It might be problematic if this was in an
+> oft used function (or it might not, would need to see if the compiler
+> was smart enough to ignore the initialization).  But that
+> initialization is going to happen very rarely in the lifetime of a grub
+> execution instance.  I also don't really care either way.
 >=20
 > Glenn
 
-Sounds sensible to me. Based on your reasoning, I'm happy with either
-"id" or "key". So we may just as well just keep it as-is, as you prefer.
+I just didn't realize it's a declaration, so keeping the initialization
+is fine.
 
 Patrick
 
---Gim+8/RNS4Z6jjG+
+--Din0jlarDx3XYfSq
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl/PH2YACgkQVbJhu7ck
-PpTmqQ/9FbsaS5qo0Zx2jGUYNSlDrUnLRs1HZfkH0wWj/ejavV3ynTaQTm7yFg0w
-y6ckzVyjw/h1otcIi/DlcwKPozrx7qDYo2yFazvVYyh0fHJ/HrOeGgShjk+k9k+A
-0gwZEXuiW81rH08as06etLBwA1z/rw+UMwlmWCNxGLLuI/9sUZPp289lr4rIOAAv
-XGlbOq4wcdqmZmPF5rJ3Y0hUZMzoiwX432f3bfceczmSEfQiZBTOHuget9MR4zIj
-PzvRHxa6QtgxjElxoOXw9MmLlxggT87A6Xv9hBxXGp6GJ223nf3vo50i7Z09REiw
-07WXyhlpMJMWqaDWmzf6zdvyX6SEfKbI21Y5XtI2Y+wQFgh/WoyFMw2q+g+vJM5W
-0J3K2xUgJh0WQ0GaXq+9iTRXFKKW3vETSjtfSYFWTExuDHqg6RU/QYY01m99hbIN
-6w2Wrwj16GYdAmdsxMTqoaokvk+bBLMs05bPQkzq1J3JIuoNEUyhz7B9tbXALKD3
-ZWx0UwIcTpgbJdhSkNcvJ3lUo6mKIzc8hTjFiidMJ+sbb3txGvJlNoMyxU0k+xu4
-iaH/WdifRFZMXN8SBALGsPXu0JvAtZC5UH0Ypx+LSMH6mz1W9+Gheb0LkQ46nbRW
-/gnKCS7E0wjv8WccxKt5wrTFc4Y/g3vKTc5AMEX48Rzt+ElVMec=
-=2RE5
+iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl/PIBQACgkQVbJhu7ck
+PpRxnA/9EZ6E9lnn5fIwgO9/mpcwWYC2d4qkVGEeIqFWUKtOPtAMEY9i8Ce/hYA2
+qco976XNVD5F/nB3A0S/UuxEXr4gmwla3sNJOnc3ehcVYkQfOSusirogdirKUXfo
+hRb+cRqTWVaU7d+Sq+6DbDLzC0PzULUMu9Cxj9NwB0l5ZcrnJUFX7xOQ4soMADPx
+h6Kv60J6nF8ESCeLqq2+dhueV/C+qxlI1jHMbhlSM0OgXfLqShllvGC50/M9PDX7
+v/vr49gHTx4MVKY6+1mKs+cQ2AQaj5wpK/u7OVSgcD+gi2yeFwEE04ARjUEJJLxH
+hIQBeleOUdN9jTfcrNJMUZxHkja71LPMPiZtLESZnAConS0ET5Bs0ESzdCslvUXS
+tmNAR4JlGx4Nw5S/vsxqZ1qFmM9g+MHjUEKqVCsg41/e33co7YVU5RgbL9H09sOb
+MGb829hViKJo6Mp0R1zCztYWr7ivPOjWL+Jj5uAJv3z2H1mBMmK7OdiLQzakBEO9
+0tquFux8nWpATYTRt97NwgmT8rbpYht7DiaLUxibFhMdBAmjLCixkZSOz6/XJw5v
+29LBdmmnr8Zg1FSoel3zKggyZxfCianoV7701Y0WcydWXxydEDUdFzg7+R722IFI
+uPPeccm46eKgprD2+zA9l/WU6Ij8WimFjtxEYOex5fsx1IyPEoQ=
+=oYkq
 -----END PGP SIGNATURE-----
 
---Gim+8/RNS4Z6jjG+--
+--Din0jlarDx3XYfSq--
 
