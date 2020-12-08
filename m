@@ -1,121 +1,74 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmTVH-0005Fu-OK
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 22:17:27 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:39664)
+	id 1kmUEU-0001aL-Nx
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 23:04:10 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:47366)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1kmTVG-0005FX-7W
- for grub-devel@gnu.org; Mon, 07 Dec 2020 22:17:26 -0500
-Received: from de-smtp-delivery-102.mimecast.com ([62.140.7.102]:40317)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1kmTVC-0002LB-9L
- for grub-devel@gnu.org; Mon, 07 Dec 2020 22:17:25 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
- s=mimecast20200619; t=1607397439;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- in-reply-to:in-reply-to:references:references;
- bh=IRkMomn+POg3tdFq+wOcPbdStx2tNvzm+pqa3XFnXEs=;
- b=DL8RcWDzEjLvE2tGkZFRIuTF+8rZyRtqgHI6YKY0US4BKcYrvz3M/MN0hfuTsCpkoWza7I
- RqYoE/XukdTd5aN04MpK/eQh1d3NRkACH/spwdLBowD+M+li4WqfNLHLFSGexTSIeLTPG4
- jHmpA8G5vqT0KXplj9uvfipeiZMzTzA=
-Received: from EUR01-HE1-obe.outbound.protection.outlook.com
- (mail-he1eur01lp2055.outbound.protection.outlook.com [104.47.0.55]) (Using
- TLS) by relay.mimecast.com with ESMTP id
- de-mta-10-ilpSXyRdM56lFjumc3uzOQ-1; Tue, 08 Dec 2020 04:17:13 +0100
-X-MC-Unique: ilpSXyRdM56lFjumc3uzOQ-1
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=kr3G9Gc6bFdUHH1TjRWptjETD4heJygYUnxLVhZ4Fxhfty6bHnt3nKsZWgq5Uco2VQUYnDRXq/htmX3Wvjtea2ECruQlsp2OtQN8YefL48MkYpxludCrsNVEmQIWl+Ovs96hG2sUKYbdzAGMZoTmx+EXtsowOefaAyOAonZoRadLw+YwA2gt/P9289mfAHbiN0CjfIwUas2NZsfCW76d07MkWr/+OokLJAkSnXLLDRgmDnQUs+E+v8t5MyFYSWc2yBMrkEN+lgOUc5QWm2Bv83z+XGCQvfVQ+Lo4AcxOP0fPZb/xPCfxGG1i8lzgBsbqcnVmT91sNs4XPKK8lt6BiQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IRkMomn+POg3tdFq+wOcPbdStx2tNvzm+pqa3XFnXEs=;
- b=ROlImlSlyxod42dY9Ig8liMGGx9ZuD4n6qnI84BTNvYjl+uebQrd/mWMnb5dpLhFLvkxjWiEHM5irDbcbILoI1C652m9N0UVgzU/8Bid4uZtC+A8SvtO2qKD9LuNTZJNLKI64QiVIjloaqoBSsTR6syKxmjPfbz6jE48mi8GEgDMjkSEttOHzZpXzRh1SRUprqIIdaJ78GiAtht9h/+UM1vH0ORf44IgTwmpbtoSluejOk8lQWGV1SMuulYgcHPs/ztdVw1ZxKPkOsVw0QfLMmBcuQhYRbmr8Yzi9+dfTmZPrz35EmMurcbNsKAXb71NOiNqVyZGUMteNA2a5BDeOA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
- dkim=pass header.d=suse.com; arc=none
-Authentication-Results: gnu.org; dkim=none (message not signed)
- header.d=none;gnu.org; dmarc=none action=none header.from=suse.com;
-Received: from VI1PR04MB4991.eurprd04.prod.outlook.com (2603:10a6:803:57::28)
- by VI1PR04MB5789.eurprd04.prod.outlook.com (2603:10a6:803:e2::30)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3632.23; Tue, 8 Dec
- 2020 03:17:10 +0000
-Received: from VI1PR04MB4991.eurprd04.prod.outlook.com
- ([fe80::3103:76b1:ed7f:8994]) by VI1PR04MB4991.eurprd04.prod.outlook.com
- ([fe80::3103:76b1:ed7f:8994%7]) with mapi id 15.20.3632.023; Tue, 8 Dec 2020
- 03:17:10 +0000
-Date: Tue, 8 Dec 2020 11:17:00 +0800
-From: Michael Chang <mchang@suse.com>
-To: The development of GNU GRUB <grub-devel@gnu.org>
-Cc: Dimitri John Ledkov <xnox@ubuntu.com>
-Subject: Re: [PATCHv2] grub-install: Add backup and restore
-Message-ID: <20201208031700.GA10094@mercury>
-References: <20200825233820.315098-1-xnox@ubuntu.com>
- <20201207123728.100393-1-xnox@ubuntu.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20201207123728.100393-1-xnox@ubuntu.com>
-User-Agent: Mutt/1.10.1 (2018-07-13)
-X-Originating-IP: [2001:b011:30d0:3a16:e73d:ae23:13d6:2215]
-X-ClientProxiedBy: HK2PR04CA0090.apcprd04.prod.outlook.com
- (2603:1096:202:15::34) To VI1PR04MB4991.eurprd04.prod.outlook.com
- (2603:10a6:803:57::28)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1kmUET-0001aE-1c
+ for grub-devel@gnu.org; Mon, 07 Dec 2020 23:04:09 -0500
+Received: from mail-ot1-x343.google.com ([2607:f8b0:4864:20::343]:35783)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1kmUEQ-0004XI-EE
+ for grub-devel@gnu.org; Mon, 07 Dec 2020 23:04:08 -0500
+Received: by mail-ot1-x343.google.com with SMTP id i6so8634464otr.2
+ for <grub-devel@gnu.org>; Mon, 07 Dec 2020 20:04:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
+ :mime-version:content-transfer-encoding;
+ bh=0yIG44TAUQZ6DDTDjc3gX1T00ZnVCVzojExIq2/e+DM=;
+ b=SalKNpVFK6XiVV8lsiEc/8HmvpgUednlLmNWzQ6yGX5lJh9oaNEEQI38kJTujFsTVj
+ lA1Ej7Xl0z8oNJMfLZrkcrzuC2jF4qsytyxfqs06MvXsLWVIRNtb6o4Z8Mg+p+y0yCJJ
+ ei76q01cpHtjKp5BbrPfK8E7zu2ApfnTlRgr0uO4oSLyJCt9SCpaR7+oo66XkPwmjK3d
+ nI55WOW+h8O2t/y+XhpEbDd7CHBnNshzo8UCU2f9mXvsTW6tgP1+pAzfvTVD93BwaH1y
+ +/cY+FFJZzyuN9sIWBADDwUhrb45L5HLhcKplsC1EHEeLmDCRluoN/Mgs2HAP3EPKdK/
+ E/GQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
+ :references:reply-to:mime-version:content-transfer-encoding;
+ bh=0yIG44TAUQZ6DDTDjc3gX1T00ZnVCVzojExIq2/e+DM=;
+ b=WJxzflOxjGCgWmPMIqFLxj12wJI7i/j7YQD2lhCeCvbn7leNnHF2i2645A6lpLurL6
+ obcW5hSrqBy09eK6cVFdmzZtk6UbQJDN6hmg44+bWmi/GqK9pteE0ITCJs2gWZMktKyC
+ ZcINDRHMtJYozHcwAp4uOTdfvnMK6RrMcldZhmFuyojDFogOlz67SC4ig6Q+g2PV6zHg
+ 2690mPw4fpSey2Hs9uxC41k5Zo4beSByOsKH18pvXYt2CkpCg3zyHFzAE0BwUHsmC5ms
+ j5Y0vNWYiRhjThQ5rqwoof7ByyuVZHBL8esIQjjTIS+Gp2ZbQ1qak1w+es3s18UJ8o1x
+ TJgA==
+X-Gm-Message-State: AOAM533CJZ11Cf3F0RclGXjcwfxy8xn5j+ZvCh74bHAhIMcmHXaL8Cmg
+ GefOz0q0Vg/QfnrC5dwGUhWu8ttVTfTAqQ==
+X-Google-Smtp-Source: ABdhPJxcrlBK6a1eBsrw74Zh13pWRtF6ItJuGgo3yVO2u9q6CcpgRMikXHhLS6ZOQr4KrDkl2hLqVA==
+X-Received: by 2002:a05:6830:1d3:: with SMTP id
+ r19mr14896035ota.333.1607400244076; 
+ Mon, 07 Dec 2020 20:04:04 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
+ by smtp.gmail.com with ESMTPSA id t13sm3451350oic.4.2020.12.07.20.04.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 07 Dec 2020 20:04:03 -0800 (PST)
+Date: Mon, 7 Dec 2020 22:04:01 -0600
+From: Glenn Washburn <development@efficientek.com>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: grub-devel@gnu.org, Daniel Kiper <dkiper@net-space.pl>
+Subject: Re: [PATCH v7 12/17] luks2: Better error handling when setting up
+ the cryptodisk
+Message-ID: <20201207220401.78adad64@crass-HP-ZBook-15-G2>
+In-Reply-To: <X80ycf3C08/Hr0pM@ncase>
+References: <cover.1604723348.git.development@efficientek.com>
+ <cover.1607098915.git.development@efficientek.com>
+ <c9db343e83a8b8d3f0f86959881246be1687b931.1607098915.git.development@efficientek.com>
+ <X80ycf3C08/Hr0pM@ncase>
+Reply-To: development@efficientek.com
+X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-Received: from mercury (2001:b011:30d0:3a16:e73d:ae23:13d6:2215) by
- HK2PR04CA0090.apcprd04.prod.outlook.com (2603:1096:202:15::34) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.3632.17 via Frontend Transport; Tue, 8 Dec 2020 03:17:09 +0000
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 1d5e58d6-f646-4f59-bf25-08d89b27c035
-X-MS-TrafficTypeDiagnostic: VI1PR04MB5789:
-X-Microsoft-Antispam-PRVS: <VI1PR04MB578995657573E42A642C226CABCD0@VI1PR04MB5789.eurprd04.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:9508;
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: gNr16UJC7MWrDGZBi/iCrGll9Vicx7ey+IOwH7T4kwjJiix6gtwA8HmyeJNVMtW8zzFa8bJxgeWvAojssbiEa4ZoRLR4GovrjurR5bx/eOpWPvHPCuJ3tDQ69WDqupwPE1FvYptDGqA9qQpVxf92D0Y897C/Qho7Kn8N1BdvhPauTFZ5UCZ8Q/m/Ky6O7jM42tSdV9f5Xrnq2mFjHExrx6BEJs78wJBF1F68JybuV+9Mh8s74EilzMgkoQPaZ9lQkzols0cw1m57fFfZ4iPq+ax3s4Xfb94eJ7JLS3I0iThc3CPwiT4W8NzYl8i9QxrdkTIJcO91dBeoGY3Ti3/pNqT7zFRd81uhEoN1j+FBrU/c2UfvMa6M90g3f1pdHyJz2J/njhArDqQSpLlnWULVYA==
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:VI1PR04MB4991.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(346002)(376002)(136003)(6916009)(8676002)(186003)(33716001)(4326008)(66556008)(9576002)(66946007)(6666004)(966005)(1076003)(33656002)(55016002)(66476007)(52116002)(5660300002)(8936002)(83380400001)(16526019)(86362001)(508600001)(2906002)(6496006)(9686003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?Ypg7OPf16nLjueSX6ohzg+tGX5eh5a83q0NbsY191dgw6Z0cIZ5oLod1OrIn?=
- =?us-ascii?Q?vK3JJYoe+lYrZbNfagRby1c4RzU4bj5y0Ylk2exyNKWcLDotMGpw9iHA/R81?=
- =?us-ascii?Q?T8W8z2gXPuROnjK9HJcEnkQUoSLWXG6awE6DDh+3ZraUVFiRXtAw+1Y3g33w?=
- =?us-ascii?Q?0zVNyFYI0WkZl/Pt2R0vAU20kolaF2w2Pw8K5uaCo+d4qVYeVqBj1HNDAw7R?=
- =?us-ascii?Q?va1cdCVUpSlDJs+pzRWISgSars2Eh4/yB/kaXelLF7w8ZFLdqNQWLPeLpspy?=
- =?us-ascii?Q?x4YrjHRo0JoGEKy8UrRpbwWZLuLQHJQ7bmgYSw7jUK/zCJzhYaLPz5oR1vcd?=
- =?us-ascii?Q?w6Pq63EG4jOdArXfcnk7Na0EzJadU7ESl3tDu+tmiM7P9j7rVimrIYWIuIi1?=
- =?us-ascii?Q?YpiGDFSz5pvOr/4v86oA0j3APL2tnucfidTmGdF1Lm2UdcMLpTDp+ZEZgI1Z?=
- =?us-ascii?Q?X4TzUXycJdlYzHBNPOCW8srpVu7fLUK8rapKQCU0ORA6ZDL40YpMLPhdwsZi?=
- =?us-ascii?Q?Ngcu7JhDcXoSzL0AtDzdL42GJhdGjJEk1zOxjMkCXKP3Okjl+mjRQu8mCxQd?=
- =?us-ascii?Q?E3RaNreZjPYCNuBRh9dsOHZ0ZUfOWTSynmbQ3Dhv1vQrJkcIOQ+BPmWBb1N6?=
- =?us-ascii?Q?RzTum7LDFX3X/7LvFK5uZmmS5jhkRZndDXjP07ZsL3pmjLh+J5Fs/M8llL/z?=
- =?us-ascii?Q?tUDt0SRmIAW/UN3WEXXIrOkYaW7h/cD8FIER138xCXHYRzwMedMpFa3hic9k?=
- =?us-ascii?Q?avZhEbd0haKRiApZYF7iktb/jreXu8gfFHFVKJbNapevbgfPmI7n32hXsG/j?=
- =?us-ascii?Q?Jj5jeq1Q1GBkMMlSNFVHBxiz+HdhAMxaV6tH4pBPh+GmRK3BMVj1EKs77S/V?=
- =?us-ascii?Q?ad/ii7QbgDtLrmNDK4xhWcESKTTO10KKuWe7bePh5p4o3r+ULNzenOG+IOfw?=
- =?us-ascii?Q?2I5UF/EkU/dSh2A6Qw6ilprKlaAI5Nz+0bIVwj1qxGm4MtZZFCTpPHiwURWC?=
- =?us-ascii?Q?/+wqLk6oqycKe0qiYDftKqsnNHPm0gq1fS4flaaFe1T+lImnZVCoTYP7IuF4?=
- =?us-ascii?Q?PB9e1gch?=
-X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1d5e58d6-f646-4f59-bf25-08d89b27c035
-X-MS-Exchange-CrossTenant-AuthSource: VI1PR04MB4991.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2020 03:17:10.5921 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: YVpwu9dJcXTF9mfr7o5Sa8LQENi3za/UynXPL3KWgxeG/x2imfLOU3p943gg+44V
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB5789
-Received-SPF: pass client-ip=62.140.7.102; envelope-from=mchang@suse.com;
- helo=de-smtp-delivery-102.mimecast.com
-X-Spam_score_int: -20
-X-Spam_score: -2.1
-X-Spam_bar: --
-X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- MSGID_FROM_MTA_HEADER=0.001, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_NONE=0.001,
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::343;
+ envelope-from=development@efficientek.com; helo=mail-ot1-x343.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -129,212 +82,306 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Dec 2020 03:17:26 -0000
+X-List-Received-Date: Tue, 08 Dec 2020 04:04:09 -0000
 
-On Mon, Dec 07, 2020 at 12:37:28PM +0000, Dimitri John Ledkov wrote:
-> Refactor clean_grub_dir to create a backup of all the files, instead
-> of just irrevocably removing them as the first action. If available,
-> register on_exit handle to restore the backup if any errors occur, or
-> remove the backup if everything was successful. If on_exit is not
-> available, the backup remains on disk for manual recovery.
-> 
-> This allows safer upgrades of MBR & modules, such that
-> modules/images/fonts/translations are consistent with MBR in case of
-> errors. For example accidental grub-install /dev/non-existent-disk
-> currently clobbers and upgrades modules in /boot/grub, despite not
-> actually updating any MBR. This increases peak disk-usage slightly, by
-> requiring temporarily twice the disk space to complete grub-install.
+On Sun, 6 Dec 2020 20:35:13 +0100
+Patrick Steinhardt <ps@pks.im> wrote:
 
-I'd love to have the described problem fixed too, as it helps a lot in
-the update path to survive grub-install error which can be contributed
-by many different reasons, even though grub has to stay with old version
-but still much better than unbootable system.
+> On Fri, Dec 04, 2020 at 10:43:41AM -0600, Glenn Washburn wrote:
+> > First, check to make sure that source disk has a known size. If
+> > not, print debug message and return error. There are 4 cases where
+> > GRUB_DISK_SIZE_UNKNOWN is set (biosdisk, obdisk, ofdisk, and
+> > uboot), and in all those cases processing continues. So this is
+> > probably a bit conservative. However, 3 of the cases seem
+> > pathological, and the other, biosdisk, happens when booting from a
+> > cd. Since I doubt booting from a LUKS2 volume on a cd is a big use
+> > case, we'll error until someone complains.
+> > 
+> > Do some sanity checking on data coming from the luks header. If
+> > segment.size is "dynamic",
+> 
+> Nit: there's something missing here.
 
-But here I have a concern, as to what will happen if the error comes
-after image installation ? For example, the efibootmgr may fail to
-register boot entry after copying the images to efi partition. It looks
-to me that the restoring backup would be triggerd incorrectly for the
-new image to load restored old backups.
+Yep, thanks for catching that. I was going to complete this and forgot
+in my rush to get the series out before some travel.  I'll rework that.
 
-Would you please help to clarify that ?
+> > Check for errors from grub_strtoull when converting segment size
+> > from string. If a GRUB_ERR_BAD_NUMBER error was returned, then the
+> > string was not a valid parsable number, so skip the key. If
+> > GRUB_ERR_OUT_OF_RANGE was returned, then there was an overflow in
+> > converting to a 64-bit unsigned integer. So this could be a very
+> > large disk (perhaps large raid array). In this case, we want to
+> > continue to try to use this key so long as the source disk's size
+> > is greater than this segment size. Otherwise, this is an invalid
+> > segment, and continue on to the next key.
+> > 
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/disk/luks2.c | 98
+> > +++++++++++++++++++++++++++++++++++++----- include/grub/disk.h    |
+> > 17 ++++++++ 2 files changed, 105 insertions(+), 10 deletions(-)
+> > 
+> > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> > index de2e70796..1bb3a333d 100644
+> > --- a/grub-core/disk/luks2.c
+> > +++ b/grub-core/disk/luks2.c
+> > @@ -290,7 +290,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
+> > grub_luks2_digest_t *d, grub_luks2_s break;
+> >      }
+> >    if (i == size)
+> > -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
+> > keyslot \"%"PRIuGRUB_UINT64_T"\"", k->slot_key);
+> > +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
+> > keyslot \"%"PRIuGRUB_UINT64_T"\"", k->json_slot_key); 
+> >    /* Get segment that matches the digest. */
+> >    if (grub_json_getvalue (&segments, root, "segments") ||
+> > @@ -308,7 +308,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
+> > grub_luks2_digest_t *d, grub_luks2_s break;
+> >      }
+> >    if (i == size)
+> > -    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
+> > digest \"%"PRIuGRUB_UINT64_T"\"", d->slot_key);
+> > +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
+> > digest \"%"PRIuGRUB_UINT64_T"\"", d->json_slot_key); 
+> >    return GRUB_ERR_NONE;
+> >  }
+> > @@ -600,37 +600,115 @@ luks2_recover_key (grub_disk_t source,
+> >        goto err;
+> >      }
+> >  
+> > +  if (source->total_sectors == GRUB_DISK_SIZE_UNKNOWN)
+> > +    {
+> > +      /* FIXME: Allow use of source disk, and maybe cause errors
+> > in read. */
+> > +      grub_dprintf ("luks2", "Source disk %s has an unknown size, "
+> > +			     "conservatively returning error\n",
+> > source->name);
+> > +      ret = grub_error (GRUB_ERR_BUG, "Unknown size of luks2
+> > source device");
+> > +      goto err;
+> > +    }
+> > +
+> >    /* Try all keyslot */
+> >    for (i = 0; i < size; i++)
+> >      {
+> > +      typeof(source->total_sectors) max_crypt_sectors = 0;
+> 
+> Please bear with me if this has been discussed in a previous round,
+> but why exactly do we cast `max_crypt_sectors` to the type of
+> `source->total_sectors`?
 
-Thanks,
-Michael
+Technically, this isn't a cast.  Its a variable declaration.  But I'm
+using the typeof(source->total_sectors) because max_crypt_sectors can
+be no more or less than the total sectors, ie its of the same type.
 
+> And isn't the variable always set anyway in
+> case the keyslot has a non-zero priority?
 
-> 
-> Also add modinfo.sh to the cleanup/backup/restore codepath, to ensure
-> it is also cleaned / backed up / restored.
-> 
-> Signed-off-by: Dimitri John Ledkov <xnox@ubuntu.com>
-> ---
-> 
->  Changes since v1: as reported on linux-ext4 mailing list and debugged
->  by Colin Watson, the grub_util_path_concat_ext call was incorrect in
->  the restore backup case as there was no extention needed. Instead the
->  call is corrected to just grub_util_path_concat.
-> 
->  This patch is now shipped in Ubuntu & Debian in multiple series. It
->  would be nice to have this merged upstream, as it greatly improves
->  grub upgrades and prevents missmatches of MBR & modules.
-> 
->  configure.ac               |   2 +-
->  util/grub-install-common.c | 105 +++++++++++++++++++++++++++++++------
->  2 files changed, 91 insertions(+), 16 deletions(-)
-> 
-> diff --git a/configure.ac b/configure.ac
-> index 7c10a4db7..71cd414c3 100644
-> --- a/configure.ac
-> +++ b/configure.ac
-> @@ -419,7 +419,7 @@ else
->  fi
->  
->  # Check for functions and headers.
-> -AC_CHECK_FUNCS(posix_memalign memalign getextmntent)
-> +AC_CHECK_FUNCS(posix_memalign memalign getextmntent on_exit)
->  AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)
->  
->  # glibc 2.25 still includes sys/sysmacros.h in sys/types.h but emits deprecation
-> diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-> index 277eaf4e2..74584b92b 100644
-> --- a/util/grub-install-common.c
-> +++ b/util/grub-install-common.c
-> @@ -185,38 +185,113 @@ grub_install_mkdir_p (const char *dst)
->    free (t);
->  }
->  
-> +static int
-> +strcmp_ext (const char *a, const char *b, const char *ext)
-> +{
-> +  char *bsuffix = grub_util_path_concat_ext (1, b, ext);
-> +  int r = strcmp (a, bsuffix);
-> +  free (bsuffix);
-> +  return r;
-> +}
-> +
-> +enum clean_grub_dir_mode
-> +{
-> +  CLEAN = 0,
-> +  CLEAN_BACKUP = 1,
-> +  CREATE_BACKUP = 2,
-> +  RESTORE_BACKUP = 3,
-> +};
-> +
->  static void
-> -clean_grub_dir (const char *di)
-> +clean_grub_dir_real (const char *di, enum clean_grub_dir_mode mode)
->  {
->    grub_util_fd_dir_t d;
->    grub_util_fd_dirent_t de;
-> +  char suffix[2] = "";
-> +
-> +  if ((mode == CLEAN_BACKUP) || (mode == RESTORE_BACKUP))
-> +    {
-> +      strcpy (suffix, "-");
-> +    }
->  
->    d = grub_util_fd_opendir (di);
->    if (!d)
-> -    grub_util_error (_("cannot open directory `%s': %s"),
-> -		     di, grub_util_fd_strerror ());
-> +    {
-> +      if (mode == CLEAN_BACKUP)
-> +	return;
-> +      grub_util_error (_("cannot open directory `%s': %s"),
-> +		       di, grub_util_fd_strerror ());
-> +    }
->  
->    while ((de = grub_util_fd_readdir (d)))
->      {
->        const char *ext = strrchr (de->d_name, '.');
-> -      if ((ext && (strcmp (ext, ".mod") == 0
-> -		   || strcmp (ext, ".lst") == 0
-> -		   || strcmp (ext, ".img") == 0
-> -		   || strcmp (ext, ".mo") == 0)
-> -	   && strcmp (de->d_name, "menu.lst") != 0)
-> -	  || strcmp (de->d_name, "efiemu32.o") == 0
-> -	  || strcmp (de->d_name, "efiemu64.o") == 0)
-> +      if ((ext && (strcmp_ext (ext, ".mod", suffix) == 0
-> +		   || strcmp_ext (ext, ".lst", suffix) == 0
-> +		   || strcmp_ext (ext, ".img", suffix) == 0
-> +		   || strcmp_ext (ext, ".mo", suffix) == 0)
-> +	   && strcmp_ext (de->d_name, "menu.lst", suffix) != 0)
-> +	  || strcmp_ext (de->d_name, "modinfo.sh", suffix) == 0
-> +	  || strcmp_ext (de->d_name, "efiemu32.o", suffix) == 0
-> +	  || strcmp_ext (de->d_name, "efiemu64.o", suffix) == 0)
->  	{
-> -	  char *x = grub_util_path_concat (2, di, de->d_name);
-> -	  if (grub_util_unlink (x) < 0)
-> -	    grub_util_error (_("cannot delete `%s': %s"), x,
-> -			     grub_util_fd_strerror ());
-> -	  free (x);
-> +	  char *srcf = grub_util_path_concat (2, di, de->d_name);
-> +
-> +	  if (mode == CREATE_BACKUP)
-> +	    {
-> +	      char *dstf = grub_util_path_concat_ext (2, di, de->d_name, "-");
-> +	      if (grub_util_rename (srcf, dstf) < 0)
-> +		grub_util_error (_("cannot backup `%s': %s"), srcf,
-> +				 grub_util_fd_strerror ());
-> +	      free (dstf);
-> +	    }
-> +	  else if (mode == RESTORE_BACKUP)
-> +	    {
-> +	      char *dstf = grub_util_path_concat (2, di, de->d_name);
-> +	      dstf[strlen (dstf) - 1] = 0;
-> +	      if (grub_util_rename (srcf, dstf) < 0)
-> +		grub_util_error (_("cannot restore `%s': %s"), dstf,
-> +				 grub_util_fd_strerror ());
-> +	      free (dstf);
-> +	    }
-> +	  else
-> +	    {
-> +	      if (grub_util_unlink (srcf) < 0)
-> +		grub_util_error (_("cannot delete `%s': %s"), srcf,
-> +				 grub_util_fd_strerror ());
-> +	    }
-> +	  free (srcf);
->  	}
->      }
->    grub_util_fd_closedir (d);
->  }
->  
-> +static void
-> +restore_backup_on_exit (int status, void *arg)
-> +{
-> +  if (status == 0)
-> +    {
-> +      clean_grub_dir_real ((char *) arg, CLEAN_BACKUP);
-> +    }
-> +  else
-> +    {
-> +      clean_grub_dir_real ((char *) arg, CLEAN);
-> +      clean_grub_dir_real ((char *) arg, RESTORE_BACKUP);
-> +    }
-> +  free (arg);
-> +  arg = NULL;
-> +}
-> +
-> +static void
-> +clean_grub_dir (const char *di)
-> +{
-> +  clean_grub_dir_real (di, CLEAN_BACKUP);
-> +  clean_grub_dir_real (di, CREATE_BACKUP);
-> +#if defined(HAVE_ON_EXIT)
-> +  on_exit (restore_backup_on_exit, strdup (di));
-> +#endif
-> +}
-> +
->  struct install_list
->  {
->    int is_default;
-> -- 
-> 2.27.0
-> 
-> 
-> _______________________________________________
-> Grub-devel mailing list
-> Grub-devel@gnu.org
-> https://lists.gnu.org/mailman/listinfo/grub-devel
+Yep. Are you suggesting that it need not be initialized?  This is true,
+but I don't think that's a problem.  I think generally initializing
+things is a good practice.  It might be problematic if this was in an
+oft used function (or it might not, would need to see if the compiler
+was smart enough to ignore the initialization).  But that
+initialization is going to happen very rarely in the lifetime of a grub
+execution instance.  I also don't really care either way.
 
+Glenn
+
+> Patrick
+>
+> > +
+> > +      grub_errno = GRUB_ERR_NONE;
+> >        ret = luks2_get_keyslot (&keyslot, &digest, &segment, json,
+> > i); if (ret)
+> >  	goto err;
+> > +      if (grub_errno != GRUB_ERR_NONE)
+> > +	  grub_dprintf ("luks2", "Ignoring unhandled error %d from
+> > luks2_get_keyslot\n", grub_errno); 
+> >        if (keyslot.priority == 0)
+> >  	{
+> > -	  grub_dprintf ("luks2", "Ignoring keyslot
+> > \"%"PRIuGRUB_UINT64_T"\" due to priority\n", keyslot.slot_key);
+> > +	  grub_dprintf ("luks2", "Ignoring keyslot
+> > \"%"PRIuGRUB_UINT64_T"\" due to priority\n",
+> > keyslot.json_slot_key); continue; }
+> >  
+> > -      grub_dprintf ("luks2", "Trying keyslot
+> > \"%"PRIuGRUB_UINT64_T"\"\n", keyslot.slot_key);
+> > +      grub_dprintf ("luks2", "Trying keyslot
+> > \"%"PRIuGRUB_UINT64_T"\"\n", keyslot.json_slot_key); 
+> >        /* Set up disk according to keyslot's segment. */
+> >        crypt->offset_sectors = grub_divmod64 (segment.offset,
+> > segment.sector_size, NULL); crypt->log_sector_size = sizeof
+> > (unsigned int) * 8
+> >  		- __builtin_clz ((unsigned int)
+> > segment.sector_size) - 1;
+> > +      /* Set to the source disk size, which is the maximum we
+> > allow. */
+> > +      max_crypt_sectors = grub_disk_convert_sector(source,
+> > +
+> > source->total_sectors,
+> > +
+> > crypt->log_sector_size); +
+> > +      if (max_crypt_sectors < crypt->offset_sectors)
+> > +	{
+> > +	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\"
+> > has offset"
+> > +				 " %"PRIuGRUB_UINT64_T" which is
+> > greater than"
+> > +				 " source disk size
+> > %"PRIuGRUB_UINT64_T","
+> > +				 " skipping\n",
+> > +				 segment.json_slot_key,
+> > crypt->offset_sectors,
+> > +				 max_crypt_sectors);
+> > +	  continue;
+> > +	}
+> > +
+> >        if (grub_strcmp (segment.size, "dynamic") == 0)
+> > -	crypt->total_sectors = (grub_disk_get_size (source) >>
+> > (crypt->log_sector_size - source->log_sector_size))
+> > -			       - crypt->offset_sectors;
+> > +	crypt->total_sectors = max_crypt_sectors -
+> > crypt->offset_sectors; else
+> > -	crypt->total_sectors = grub_strtoull (segment.size, NULL,
+> > 10) >> crypt->log_sector_size;
+> > +	{
+> > +	  grub_errno = GRUB_ERR_NONE;
+> > +	  /* Convert segment.size to sectors, rounding up to
+> > nearest sector */
+> > +	  crypt->total_sectors = grub_strtoull (segment.size,
+> > NULL, 10);
+> > +	  crypt->total_sectors = ALIGN_UP (crypt->total_sectors,
+> > +					   1 <<
+> > crypt->log_sector_size);
+> > +	  crypt->total_sectors >>= crypt->log_sector_size;
+> > +
+> > +	  if (grub_errno == GRUB_ERR_NONE)
+> > +	    ;
+> > +	  else if (grub_errno == GRUB_ERR_BAD_NUMBER)
+> > +	    {
+> > +	      grub_dprintf ("luks2", "Segment
+> > \"%"PRIuGRUB_UINT64_T"\" size"
+> > +				     " \"%s\" is not a parsable
+> > number\n",
+> > +				     segment.json_slot_key,
+> > segment.size);
+> > +	      continue;
+> > +	    }
+> > +	  else if (grub_errno == GRUB_ERR_OUT_OF_RANGE)
+> > +	    {
+> > +	      /*
+> > +	       * There was an overflow in parsing segment.size, so
+> > disk must
+> > +	       * be very large or the string is incorrect.
+> > +	       */
+> > +	      grub_dprintf ("luks2", "Segment
+> > \"%"PRIuGRUB_UINT64_T"\" size"
+> > +				     " %s overflowed 64-bit
+> > unsigned integer,"
+> > +				     " the end of the crypto
+> > device will be"
+> > +				     " inaccessible\n",
+> > +				     segment.json_slot_key,
+> > segment.size);
+> > +	      if (crypt->total_sectors > max_crypt_sectors)
+> > +		crypt->total_sectors = max_crypt_sectors;
+> > +	    }
+> > +	}
+> > +
+> > +      if (crypt->total_sectors == 0)
+> > +	{
+> > +	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\"
+> > has zero"
+> > +				 " sectors, skipping\n",
+> > +				 segment.json_slot_key);
+> > +	  continue;
+> > +	}
+> > +      else if (max_crypt_sectors < (crypt->offset_sectors +
+> > crypt->total_sectors))
+> > +	{
+> > +	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\"
+> > has last"
+> > +				 " data position greater than
+> > source disk size,"
+> > +				 " the end of the crypto device
+> > will be"
+> > +				 " inaccessible\n",
+> > +				 segment.json_slot_key);
+> > +	  /* Allow decryption up to the end of the source disk. */
+> > +	  crypt->total_sectors = max_crypt_sectors -
+> > crypt->offset_sectors;
+> > +	}
+> >  
+> >        ret = luks2_decrypt_key (candidate_key, source, crypt,
+> > &keyslot, (const grub_uint8_t *) passphrase, grub_strlen
+> > (passphrase)); if (ret)
+> >  	{
+> >  	  grub_dprintf ("luks2", "Decryption with keyslot
+> > \"%"PRIuGRUB_UINT64_T"\" failed: %s\n",
+> > -			keyslot.slot_key, grub_errmsg);
+> > +			keyslot.json_slot_key, grub_errmsg);
+> >  	  continue;
+> >  	}
+> >  
+> > @@ -638,7 +716,7 @@ luks2_recover_key (grub_disk_t source,
+> >        if (ret)
+> >  	{
+> >  	  grub_dprintf ("luks2", "Could not open keyslot
+> > \"%"PRIuGRUB_UINT64_T"\": %s\n",
+> > -			keyslot.slot_key, grub_errmsg);
+> > +			keyslot.json_slot_key, grub_errmsg);
+> >  	  continue;
+> >  	}
+> >  
+> > @@ -646,7 +724,7 @@ luks2_recover_key (grub_disk_t source,
+> >         * TRANSLATORS: It's a cryptographic key slot: one element
+> > of an array
+> >         * where each element is either empty or holds a key.
+> >         */
+> > -      grub_printf_ (N_("Slot \"%"PRIuGRUB_UINT64_T"\" opened\n"),
+> > keyslot.slot_key);
+> > +      grub_printf_ (N_("Slot \"%"PRIuGRUB_UINT64_T"\" opened\n"),
+> > keyslot.json_slot_key); 
+> >        candidate_key_len = keyslot.key_size;
+> >        break;
+> > diff --git a/include/grub/disk.h b/include/grub/disk.h
+> > index 0fb727d3d..f9227f285 100644
+> > --- a/include/grub/disk.h
+> > +++ b/include/grub/disk.h
+> > @@ -27,6 +27,8 @@
+> >  #include <grub/device.h>
+> >  /* For NULL.  */
+> >  #include <grub/mm.h>
+> > +/* For ALIGN_UP.  */
+> > +#include <grub/misc.h>
+> >  
+> >  /* These are used to set a device id. When you add a new disk
+> > device, you must define a new id for it here.  */
+> > @@ -174,6 +176,21 @@ typedef struct grub_disk_memberlist
+> > *grub_disk_memberlist_t; /* Return value of
+> > grub_disk_native_sectors() in case disk size is unknown. */ #define
+> > GRUB_DISK_SIZE_UNKNOWN	 0xffffffffffffffffULL 
+> > +/* Convert sector number from disk sized sectors to a log-size
+> > sized sector. */ +static inline grub_disk_addr_t
+> > +grub_disk_convert_sector (grub_disk_t disk,
+> > +			  grub_disk_addr_t sector,
+> > +			  grub_size_t log_sector_size)
+> > +{
+> > +  if (disk->log_sector_size < log_sector_size)
+> > +    {
+> > +      sector = ALIGN_UP (sector, 1 << (log_sector_size /
+> > disk->log_sector_size));
+> > +      return sector >> (log_sector_size - disk->log_sector_size);
+> > +    }
+> > +  else
+> > +    return sector << (disk->log_sector_size - log_sector_size);
+> > +}
+> > +
+> >  /* Convert to GRUB native disk sized sector from disk sized
+> > sector. */ static inline grub_disk_addr_t
+> >  grub_disk_from_native_sector (grub_disk_t disk, grub_disk_addr_t
+> > sector) -- 
+> > 2.27.0
+> > 
 
