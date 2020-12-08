@@ -1,116 +1,113 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmScG-0003T1-La
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 21:20:39 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:51444)
+	id 1kmTVH-0005Fu-OK
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 22:17:27 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:39664)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1kmScE-0003St-QH
- for grub-devel@gnu.org; Mon, 07 Dec 2020 21:20:34 -0500
-Received: from de-smtp-delivery-102.mimecast.com ([51.163.158.102]:56317)
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1kmTVG-0005FX-7W
+ for grub-devel@gnu.org; Mon, 07 Dec 2020 22:17:26 -0500
+Received: from de-smtp-delivery-102.mimecast.com ([62.140.7.102]:40317)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_CBC_SHA1:256)
- (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1kmSc5-0000ww-52
- for grub-devel@gnu.org; Mon, 07 Dec 2020 21:20:29 -0500
+ (Exim 4.90_1) (envelope-from <mchang@suse.com>) id 1kmTVC-0002LB-9L
+ for grub-devel@gnu.org; Mon, 07 Dec 2020 22:17:25 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com;
- s=mimecast20200619; t=1607394017;
+ s=mimecast20200619; t=1607397439;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:content-type:content-type:
  in-reply-to:in-reply-to:references:references;
- bh=+dH3AUV+Fi4W2tX5OCnCldhf75Tp67fPs9D4RdUeFHw=;
- b=GUYGDoZhWRnnKvc/wcEXJ14r+0oBc5mUABYxIwNLdG8LhORaFtMQ2hYAzFpbgED0+m+DsL
- v+S1TW5/6qWbN0aR/epP2hLgIxIzVzC/WWwOdEB3NJIeCmToZygB1lCXr15jElSpngNOwh
- c+Fgo4Fc7567Gsto7HTrtNMtqqUcy9M=
-Received: from EUR05-AM6-obe.outbound.protection.outlook.com
- (mail-am6eur05lp2104.outbound.protection.outlook.com [104.47.18.104])
- (Using TLS) by relay.mimecast.com with ESMTP id
- de-mta-29-AOmybvg1Mw6dsUccyZhOnA-1; Tue, 08 Dec 2020 03:20:16 +0100
-X-MC-Unique: AOmybvg1Mw6dsUccyZhOnA-1
+ bh=IRkMomn+POg3tdFq+wOcPbdStx2tNvzm+pqa3XFnXEs=;
+ b=DL8RcWDzEjLvE2tGkZFRIuTF+8rZyRtqgHI6YKY0US4BKcYrvz3M/MN0hfuTsCpkoWza7I
+ RqYoE/XukdTd5aN04MpK/eQh1d3NRkACH/spwdLBowD+M+li4WqfNLHLFSGexTSIeLTPG4
+ jHmpA8G5vqT0KXplj9uvfipeiZMzTzA=
+Received: from EUR01-HE1-obe.outbound.protection.outlook.com
+ (mail-he1eur01lp2055.outbound.protection.outlook.com [104.47.0.55]) (Using
+ TLS) by relay.mimecast.com with ESMTP id
+ de-mta-10-ilpSXyRdM56lFjumc3uzOQ-1; Tue, 08 Dec 2020 04:17:13 +0100
+X-MC-Unique: ilpSXyRdM56lFjumc3uzOQ-1
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=aiaK5HP8kTI8HsaNdRzNIr8usDkfdIE70bANiquRmUemz0i8sudT0GNz+sgYCqfpzohePzxk8npir8TMhx+tz5rkezyRVL34X7idWrC/jju6CZYv+H5cNqyQbEOY8J1iktib72UhHeypN0zzrw81708+sfX75eOYuzNIdnVwZZJoL3FEI6UdS8B0PFySw/ci1I3QGVLLI6N7L4PAo8J95fQv6DTH6aYztgZYOjes1M/EifJgQRD2VcR0B48RKwotWU/w6HMCMGWii1AyKw3IahnqaaIxdI49LebSpZbnyHcGrpY8PyWCkEzbzhDa/kWLMlN3tHEHDmuVBOy+bML2hw==
+ b=kr3G9Gc6bFdUHH1TjRWptjETD4heJygYUnxLVhZ4Fxhfty6bHnt3nKsZWgq5Uco2VQUYnDRXq/htmX3Wvjtea2ECruQlsp2OtQN8YefL48MkYpxludCrsNVEmQIWl+Ovs96hG2sUKYbdzAGMZoTmx+EXtsowOefaAyOAonZoRadLw+YwA2gt/P9289mfAHbiN0CjfIwUas2NZsfCW76d07MkWr/+OokLJAkSnXLLDRgmDnQUs+E+v8t5MyFYSWc2yBMrkEN+lgOUc5QWm2Bv83z+XGCQvfVQ+Lo4AcxOP0fPZb/xPCfxGG1i8lzgBsbqcnVmT91sNs4XPKK8lt6BiQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com; 
  s=arcselector9901;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+dH3AUV+Fi4W2tX5OCnCldhf75Tp67fPs9D4RdUeFHw=;
- b=naM/4crm6/xioxfN6L15l4T6X+5q/9KoP9jeHXaE4xNXMOGk8O+AKW6lwMD2mGvbPb+5zn0jfo5iiKmA8Wf4+fxC4SfH3ePgn7lVZUiUvurFSBh1PIlhTog6cGJrrzNM4MZSydnE8hHQ6avsQHdRL+fJBuxmDsJ53s7wJuJ7sNFrDPMfzQAR4VLNf3KZJqzq2ejKi4Yj85RPXgYKOlXrm5f8pAmSwMETLKjBl4A4TWhzhpA260UZjEyIhwc83dh4fSWiGGRaFSvtLAo4acVQO67xNv+RvoGA9KMJW4Xv0/Uov44c4fnnn1UlZRIzd+C/MfWrotCyJQKZ+UE4jJ31mA==
+ bh=IRkMomn+POg3tdFq+wOcPbdStx2tNvzm+pqa3XFnXEs=;
+ b=ROlImlSlyxod42dY9Ig8liMGGx9ZuD4n6qnI84BTNvYjl+uebQrd/mWMnb5dpLhFLvkxjWiEHM5irDbcbILoI1C652m9N0UVgzU/8Bid4uZtC+A8SvtO2qKD9LuNTZJNLKI64QiVIjloaqoBSsTR6syKxmjPfbz6jE48mi8GEgDMjkSEttOHzZpXzRh1SRUprqIIdaJ78GiAtht9h/+UM1vH0ORf44IgTwmpbtoSluejOk8lQWGV1SMuulYgcHPs/ztdVw1ZxKPkOsVw0QfLMmBcuQhYRbmr8Yzi9+dfTmZPrz35EmMurcbNsKAXb71NOiNqVyZGUMteNA2a5BDeOA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=suse.com; dmarc=pass action=none header.from=suse.com;
  dkim=pass header.d=suse.com; arc=none
-Authentication-Results: redhat.com; dkim=none (message not signed)
- header.d=none;redhat.com; dmarc=none action=none header.from=suse.com;
+Authentication-Results: gnu.org; dkim=none (message not signed)
+ header.d=none;gnu.org; dmarc=none action=none header.from=suse.com;
 Received: from VI1PR04MB4991.eurprd04.prod.outlook.com (2603:10a6:803:57::28)
- by VI1PR0402MB3440.eurprd04.prod.outlook.com (2603:10a6:803:6::32)
+ by VI1PR04MB5789.eurprd04.prod.outlook.com (2603:10a6:803:e2::30)
  with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3632.21; Tue, 8 Dec
- 2020 02:20:15 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.3632.23; Tue, 8 Dec
+ 2020 03:17:10 +0000
 Received: from VI1PR04MB4991.eurprd04.prod.outlook.com
  ([fe80::3103:76b1:ed7f:8994]) by VI1PR04MB4991.eurprd04.prod.outlook.com
  ([fe80::3103:76b1:ed7f:8994%7]) with mapi id 15.20.3632.023; Tue, 8 Dec 2020
- 02:20:15 +0000
-Date: Tue, 8 Dec 2020 10:20:03 +0800
+ 03:17:10 +0000
+Date: Tue, 8 Dec 2020 11:17:00 +0800
 From: Michael Chang <mchang@suse.com>
-To: Javier Martinez Canillas <javierm@redhat.com>
-Cc: grub-devel@gnu.org, Ignat Korchagin <ignat@cloudflare.com>,
- Peter Jones <pjones@redhat.com>, Marco A Benatto <mbenatto@redhat.com>,
- Leif Lindholm <leif@nuviainc.com>, Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH 8/9] efi: Only register shim_lock verifier if shim_lock
- protocol is found and SB enabled
-Message-ID: <20201208022003.GA5427@mercury>
-References: <20201203150151.848077-1-javierm@redhat.com>
- <20201203150151.848077-9-javierm@redhat.com>
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Cc: Dimitri John Ledkov <xnox@ubuntu.com>
+Subject: Re: [PATCHv2] grub-install: Add backup and restore
+Message-ID: <20201208031700.GA10094@mercury>
+References: <20200825233820.315098-1-xnox@ubuntu.com>
+ <20201207123728.100393-1-xnox@ubuntu.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20201203150151.848077-9-javierm@redhat.com>
+In-Reply-To: <20201207123728.100393-1-xnox@ubuntu.com>
 User-Agent: Mutt/1.10.1 (2018-07-13)
 X-Originating-IP: [2001:b011:30d0:3a16:e73d:ae23:13d6:2215]
-X-ClientProxiedBy: HK0PR03CA0120.apcprd03.prod.outlook.com
- (2603:1096:203:b0::36) To VI1PR04MB4991.eurprd04.prod.outlook.com
+X-ClientProxiedBy: HK2PR04CA0090.apcprd04.prod.outlook.com
+ (2603:1096:202:15::34) To VI1PR04MB4991.eurprd04.prod.outlook.com
  (2603:10a6:803:57::28)
 MIME-Version: 1.0
 X-MS-Exchange-MessageSentRepresentingType: 1
 Received: from mercury (2001:b011:30d0:3a16:e73d:ae23:13d6:2215) by
- HK0PR03CA0120.apcprd03.prod.outlook.com (2603:1096:203:b0::36) with Microsoft
+ HK2PR04CA0090.apcprd04.prod.outlook.com (2603:1096:202:15::34) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.20.3632.17 via Frontend Transport; Tue, 8 Dec 2020 02:20:12 +0000
+ 15.20.3632.17 via Frontend Transport; Tue, 8 Dec 2020 03:17:09 +0000
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id: 82d34589-e83d-447f-7976-08d89b1fcc4e
-X-MS-TrafficTypeDiagnostic: VI1PR0402MB3440:
-X-Microsoft-Antispam-PRVS: <VI1PR0402MB34408126660592ABAA99FE5DABCD0@VI1PR0402MB3440.eurprd04.prod.outlook.com>
-X-MS-Oob-TLC-OOBClassifiers: OLM:10000;
+X-MS-Office365-Filtering-Correlation-Id: 1d5e58d6-f646-4f59-bf25-08d89b27c035
+X-MS-TrafficTypeDiagnostic: VI1PR04MB5789:
+X-Microsoft-Antispam-PRVS: <VI1PR04MB578995657573E42A642C226CABCD0@VI1PR04MB5789.eurprd04.prod.outlook.com>
+X-MS-Oob-TLC-OOBClassifiers: OLM:9508;
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
-X-Microsoft-Antispam-Message-Info: uziWnsyoI4Wd+dDDL4fbRD6KwT6D0PLEPicRz/Ub3Ie/n7L4umRRb/gIdpW/iEPOul/Q7CP9UwmeJo4NTpaOWisPl34EpWqkLbLc5lvMkfgNBjM400TTNaxKIy2e4cQcNV9RAKmd+26Sf1WURQrTkaTeH7uF4LSyDIIWIt7fTm665+KObWBUgMFvwiFgh1f9BAUowFXU61CS6CgtkeAdvJ/+nQX3Y/Yn8Wv9vWOY4OGMck9+m304vG3lbCtOQiS/OBIFvigfEWNCWKvo8d9plUJxd6aHGiBg0F/i8LQUfNZ0PrsVfM+98rDv4cWO5gqAva+UHwYVeUSC06cp4p5crgQGuoUQrTo+ElbtbnL+aHleEI8MDLPZ5ZejoEimLr22yVnJCloQrpVQCSw3NbKdxQ==
+X-Microsoft-Antispam-Message-Info: gNr16UJC7MWrDGZBi/iCrGll9Vicx7ey+IOwH7T4kwjJiix6gtwA8HmyeJNVMtW8zzFa8bJxgeWvAojssbiEa4ZoRLR4GovrjurR5bx/eOpWPvHPCuJ3tDQ69WDqupwPE1FvYptDGqA9qQpVxf92D0Y897C/Qho7Kn8N1BdvhPauTFZ5UCZ8Q/m/Ky6O7jM42tSdV9f5Xrnq2mFjHExrx6BEJs78wJBF1F68JybuV+9Mh8s74EilzMgkoQPaZ9lQkzols0cw1m57fFfZ4iPq+ax3s4Xfb94eJ7JLS3I0iThc3CPwiT4W8NzYl8i9QxrdkTIJcO91dBeoGY3Ti3/pNqT7zFRd81uhEoN1j+FBrU/c2UfvMa6M90g3f1pdHyJz2J/njhArDqQSpLlnWULVYA==
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:VI1PR04MB4991.eurprd04.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(366004)(136003)(376002)(346002)(9686003)(5660300002)(6496006)(83380400001)(86362001)(33716001)(66946007)(8936002)(66556008)(508600001)(6666004)(66476007)(1076003)(55016002)(33656002)(4326008)(9576002)(16526019)(54906003)(6916009)(8676002)(52116002)(186003)(966005)(2906002);
+ SFS:(366004)(346002)(376002)(136003)(6916009)(8676002)(186003)(33716001)(4326008)(66556008)(9576002)(66946007)(6666004)(966005)(1076003)(33656002)(55016002)(66476007)(52116002)(5660300002)(8936002)(83380400001)(16526019)(86362001)(508600001)(2906002)(6496006)(9686003);
  DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?+Ht22Jw1ujebE2HnFOg/pplGklGfQHqMIMkkXmwFLMnixH6gKhBOjp9Bo8+b?=
- =?us-ascii?Q?q5qfpZow3QMdWVac4cDYT+zkr8cKV4wyz/DzQZbQyi/0GsvMM889b5SH65C/?=
- =?us-ascii?Q?UCy+SSyCPrXz6EK/I0lonJPzPvG5X8XPjILRb+qMXhyV6/HLZz8xDRdSDIkJ?=
- =?us-ascii?Q?HI3rzynWUk3IGzJ5HUldPSo0vh58Ld345qRfi4efEuGckEdBAQl7TFmWrdDL?=
- =?us-ascii?Q?nfgKB88uTim/xTpsctARbfWg2MqbKsZiVWmZIG/xCnnULQiTf+bGvZRRnu8R?=
- =?us-ascii?Q?M/YSFvzbLGXhS/sbzVQDCXuYA0Sbiw78SN9Z2ep1gkCRW4nIHAcuTwUGuSGA?=
- =?us-ascii?Q?ZVKCIJ9X7FL3njll7DfU5MIpHmRMdetvpOAOFOIixiZIOrU/05G7CUHK1mH0?=
- =?us-ascii?Q?zIRY3DkANyr3X31NNwZdFtn2bCDwkrR8OwLp2CBXAmJPV+t898dVM3CqYUdx?=
- =?us-ascii?Q?Sz9qReb9v5kcCvfmfATzVkgqf4AEBxlRKvwDJ8ryavzKRP1a4dGr9eorhcKO?=
- =?us-ascii?Q?HU7Biu64azpFlkWUk9xJEnKQwrcYWgnBPaChXWZHdLTv0df5IMdWUVvYOERS?=
- =?us-ascii?Q?5iPZa+nSicelt4xD+ca1WoHUf9xOjlRP6QS2HSZNOWq2EQDTCnCpMEmadY9j?=
- =?us-ascii?Q?QooMdVPwbkLvj+M1bf53fCbrm5Gzn8PDo6YIWB66VoL18cObfsqDi3jVgmuA?=
- =?us-ascii?Q?qafuy8pKenRgh+jMd0LeMKIX9ZyeQMztCvjtgU7nKlkk6Kk5RLQsGQUsPcOL?=
- =?us-ascii?Q?xAMw06T4tBst1zOyNXx+3uWiLWqrxNkbGMlmvtzt+H2HSVOWKYqzsLTBDzNP?=
- =?us-ascii?Q?BZ6XBuOJKhBYnNJfjpY8FfKjOlIGk4PEM6G5tRhrRIdc5xpAZj953JT7b3yA?=
- =?us-ascii?Q?p36zOVQWeLgBISU9WFasWXkcpSqJiDvesW4Ue6eMSbS7TJzQrZppinbllhuD?=
- =?us-ascii?Q?rSGUwCyAU1P9fxf84PA7z1Y1sDPtlCVwnbENUMUDjYwEGjYm7/OlyybPnDab?=
- =?us-ascii?Q?droRSAAX2N0BPJw9MAqYeHDWkLUFLwN7boGosUik0LwmNXPHiIJq3UYbTrI0?=
- =?us-ascii?Q?M7BZn5+0?=
+X-MS-Exchange-AntiSpam-MessageData: =?us-ascii?Q?Ypg7OPf16nLjueSX6ohzg+tGX5eh5a83q0NbsY191dgw6Z0cIZ5oLod1OrIn?=
+ =?us-ascii?Q?vK3JJYoe+lYrZbNfagRby1c4RzU4bj5y0Ylk2exyNKWcLDotMGpw9iHA/R81?=
+ =?us-ascii?Q?T8W8z2gXPuROnjK9HJcEnkQUoSLWXG6awE6DDh+3ZraUVFiRXtAw+1Y3g33w?=
+ =?us-ascii?Q?0zVNyFYI0WkZl/Pt2R0vAU20kolaF2w2Pw8K5uaCo+d4qVYeVqBj1HNDAw7R?=
+ =?us-ascii?Q?va1cdCVUpSlDJs+pzRWISgSars2Eh4/yB/kaXelLF7w8ZFLdqNQWLPeLpspy?=
+ =?us-ascii?Q?x4YrjHRo0JoGEKy8UrRpbwWZLuLQHJQ7bmgYSw7jUK/zCJzhYaLPz5oR1vcd?=
+ =?us-ascii?Q?w6Pq63EG4jOdArXfcnk7Na0EzJadU7ESl3tDu+tmiM7P9j7rVimrIYWIuIi1?=
+ =?us-ascii?Q?YpiGDFSz5pvOr/4v86oA0j3APL2tnucfidTmGdF1Lm2UdcMLpTDp+ZEZgI1Z?=
+ =?us-ascii?Q?X4TzUXycJdlYzHBNPOCW8srpVu7fLUK8rapKQCU0ORA6ZDL40YpMLPhdwsZi?=
+ =?us-ascii?Q?Ngcu7JhDcXoSzL0AtDzdL42GJhdGjJEk1zOxjMkCXKP3Okjl+mjRQu8mCxQd?=
+ =?us-ascii?Q?E3RaNreZjPYCNuBRh9dsOHZ0ZUfOWTSynmbQ3Dhv1vQrJkcIOQ+BPmWBb1N6?=
+ =?us-ascii?Q?RzTum7LDFX3X/7LvFK5uZmmS5jhkRZndDXjP07ZsL3pmjLh+J5Fs/M8llL/z?=
+ =?us-ascii?Q?tUDt0SRmIAW/UN3WEXXIrOkYaW7h/cD8FIER138xCXHYRzwMedMpFa3hic9k?=
+ =?us-ascii?Q?avZhEbd0haKRiApZYF7iktb/jreXu8gfFHFVKJbNapevbgfPmI7n32hXsG/j?=
+ =?us-ascii?Q?Jj5jeq1Q1GBkMMlSNFVHBxiz+HdhAMxaV6tH4pBPh+GmRK3BMVj1EKs77S/V?=
+ =?us-ascii?Q?ad/ii7QbgDtLrmNDK4xhWcESKTTO10KKuWe7bePh5p4o3r+ULNzenOG+IOfw?=
+ =?us-ascii?Q?2I5UF/EkU/dSh2A6Qw6ilprKlaAI5Nz+0bIVwj1qxGm4MtZZFCTpPHiwURWC?=
+ =?us-ascii?Q?/+wqLk6oqycKe0qiYDftKqsnNHPm0gq1fS4flaaFe1T+lImnZVCoTYP7IuF4?=
+ =?us-ascii?Q?PB9e1gch?=
 X-OriginatorOrg: suse.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 82d34589-e83d-447f-7976-08d89b1fcc4e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1d5e58d6-f646-4f59-bf25-08d89b27c035
 X-MS-Exchange-CrossTenant-AuthSource: VI1PR04MB4991.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2020 02:20:15.1968 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2020 03:17:10.5921 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: f7a17af6-1c5c-4a36-aa8b-f5be247aa4ba
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: b8yu5tVDOE7xYCL14RQub5C854ARiB/DQSinVYfmoGwka/vQ/c4WD9qOWKfYF1Qm
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR0402MB3440
-Received-SPF: pass client-ip=51.163.158.102; envelope-from=mchang@suse.com;
+X-MS-Exchange-CrossTenant-UserPrincipalName: YVpwu9dJcXTF9mfr7o5Sa8LQENi3za/UynXPL3KWgxeG/x2imfLOU3p943gg+44V
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB5789
+Received-SPF: pass client-ip=62.140.7.102; envelope-from=mchang@suse.com;
  helo=de-smtp-delivery-102.mimecast.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
@@ -132,95 +129,212 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Dec 2020 02:20:35 -0000
+X-List-Received-Date: Tue, 08 Dec 2020 03:17:26 -0000
 
-On Thu, Dec 03, 2020 at 04:01:49PM +0100, Javier Martinez Canillas wrote:
-> The shim_lock module registers a verifier to call shim's verify, but the
-> handler is registered even when the shim_lock protocol was not installed.
+On Mon, Dec 07, 2020 at 12:37:28PM +0000, Dimitri John Ledkov wrote:
+> Refactor clean_grub_dir to create a backup of all the files, instead
+> of just irrevocably removing them as the first action. If available,
+> register on_exit handle to restore the backup if any errors occur, or
+> remove the backup if everything was successful. If on_exit is not
+> available, the backup remains on disk for manual recovery.
 > 
-> This doesn't cause a NULL pointer dereference in shim_lock_write() because
-> the shim_lock_init() function just returns GRUB_ERR_NONE if sl isn't set.
-> 
-> But in that case there's no point to even register the shim_lock verifier
-> since won't do anything. Additionally, it is only useful when Secure Boot
-> is enabled.
-> 
-> Finally, don't assume that the shim_lock protocol will always be present
-> when the shim_lock_write() function is called, and check for it on every
-> call to this function.
-> 
-> Reported-by: Michael Chang <mchang@suse.com>
+> This allows safer upgrades of MBR & modules, such that
+> modules/images/fonts/translations are consistent with MBR in case of
+> errors. For example accidental grub-install /dev/non-existent-disk
+> currently clobbers and upgrades modules in /boot/grub, despite not
+> actually updating any MBR. This increases peak disk-usage slightly, by
+> requiring temporarily twice the disk space to complete grub-install.
 
-To complete the information here, this fixed the problem I tried to
-solve before, but in a more elegant way. :)
+I'd love to have the described problem fixed too, as it helps a lot in
+the update path to survive grub-install error which can be contributed
+by many different reasons, even though grub has to stay with old version
+but still much better than unbootable system.
 
-https://www.mail-archive.com/grub-devel@gnu.org/msg30738.html
+But here I have a concern, as to what will happen if the error comes
+after image installation ? For example, the efibootmgr may fail to
+register boot entry after copying the images to efi partition. It looks
+to me that the restoring backup would be triggerd incorrectly for the
+new image to load restored old backups.
 
-Thank you to work on the patch.
+Would you please help to clarify that ?
 
-Regards,
+Thanks,
 Michael
 
-> Reported-by: Peter Jones <pjones@redhat.com>
-> Signed-off-by: Javier Martinez Canillas <javierm@redhat.com>
+
+> 
+> Also add modinfo.sh to the cleanup/backup/restore codepath, to ensure
+> it is also cleaned / backed up / restored.
+> 
+> Signed-off-by: Dimitri John Ledkov <xnox@ubuntu.com>
 > ---
 > 
->  grub-core/commands/efi/shim_lock.c | 16 +++++++++-------
->  1 file changed, 9 insertions(+), 7 deletions(-)
+>  Changes since v1: as reported on linux-ext4 mailing list and debugged
+>  by Colin Watson, the grub_util_path_concat_ext call was incorrect in
+>  the restore backup case as there was no extention needed. Instead the
+>  call is corrected to just grub_util_path_concat.
 > 
-> diff --git a/grub-core/commands/efi/shim_lock.c b/grub-core/commands/efi/shim_lock.c
-> index d8f52d721c3..5259b27e8fc 100644
-> --- a/grub-core/commands/efi/shim_lock.c
-> +++ b/grub-core/commands/efi/shim_lock.c
-> @@ -28,7 +28,6 @@
->  GRUB_MOD_LICENSE ("GPLv3+");
+>  This patch is now shipped in Ubuntu & Debian in multiple series. It
+>  would be nice to have this merged upstream, as it greatly improves
+>  grub upgrades and prevents missmatches of MBR & modules.
+> 
+>  configure.ac               |   2 +-
+>  util/grub-install-common.c | 105 +++++++++++++++++++++++++++++++------
+>  2 files changed, 91 insertions(+), 16 deletions(-)
+> 
+> diff --git a/configure.ac b/configure.ac
+> index 7c10a4db7..71cd414c3 100644
+> --- a/configure.ac
+> +++ b/configure.ac
+> @@ -419,7 +419,7 @@ else
+>  fi
 >  
->  static grub_efi_guid_t shim_lock_guid = GRUB_EFI_SHIM_LOCK_GUID;
-> -static grub_efi_shim_lock_protocol_t *sl;
+>  # Check for functions and headers.
+> -AC_CHECK_FUNCS(posix_memalign memalign getextmntent)
+> +AC_CHECK_FUNCS(posix_memalign memalign getextmntent on_exit)
+>  AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)
 >  
->  /* List of modules which cannot be loaded if UEFI secure boot mode is enabled. */
->  static const char * const disabled_mods[] = {"iorw", "memrw", "wrmsr", NULL};
-> @@ -43,9 +42,6 @@ shim_lock_init (grub_file_t io, enum grub_file_type type,
->  
->    *flags = GRUB_VERIFY_FLAGS_SKIP_VERIFICATION;
->  
-> -  if (!sl)
-> -    return GRUB_ERR_NONE;
-> -
->    switch (type & GRUB_FILE_TYPE_MASK)
->      {
->      case GRUB_FILE_TYPE_GRUB_MODULE:
-> @@ -100,6 +96,11 @@ shim_lock_init (grub_file_t io, enum grub_file_type type,
->  static grub_err_t
->  shim_lock_write (void *context __attribute__ ((unused)), void *buf, grub_size_t size)
->  {
-> +  grub_efi_shim_lock_protocol_t *sl = grub_efi_locate_protocol (&shim_lock_guid, 0);
-> +
-> +  if (sl == NULL)
-> +    return grub_error (GRUB_ERR_ACCESS_DENIED, N_("shim_lock protocol not found"));
-> +
->    if (sl->verify (buf, size) != GRUB_EFI_SUCCESS)
->      return grub_error (GRUB_ERR_BAD_SIGNATURE, N_("bad shim signature"));
->  
-> @@ -115,12 +116,13 @@ struct grub_file_verifier shim_lock =
->  
->  GRUB_MOD_INIT(shim_lock)
->  {
-> -  sl = grub_efi_locate_protocol (&shim_lock_guid, 0);
-> -  grub_verifier_register (&shim_lock);
-> +  grub_efi_shim_lock_protocol_t *sl = grub_efi_locate_protocol (&shim_lock_guid, 0);
->  
-> -  if (!sl)
-> +  if (sl == NULL || grub_efi_get_secureboot () != GRUB_EFI_SECUREBOOT_MODE_ENABLED)
->      return;
->  
-> +  grub_verifier_register (&shim_lock);
-> +
->    grub_dl_set_persistent (mod);
+>  # glibc 2.25 still includes sys/sysmacros.h in sys/types.h but emits deprecation
+> diff --git a/util/grub-install-common.c b/util/grub-install-common.c
+> index 277eaf4e2..74584b92b 100644
+> --- a/util/grub-install-common.c
+> +++ b/util/grub-install-common.c
+> @@ -185,38 +185,113 @@ grub_install_mkdir_p (const char *dst)
+>    free (t);
 >  }
 >  
+> +static int
+> +strcmp_ext (const char *a, const char *b, const char *ext)
+> +{
+> +  char *bsuffix = grub_util_path_concat_ext (1, b, ext);
+> +  int r = strcmp (a, bsuffix);
+> +  free (bsuffix);
+> +  return r;
+> +}
+> +
+> +enum clean_grub_dir_mode
+> +{
+> +  CLEAN = 0,
+> +  CLEAN_BACKUP = 1,
+> +  CREATE_BACKUP = 2,
+> +  RESTORE_BACKUP = 3,
+> +};
+> +
+>  static void
+> -clean_grub_dir (const char *di)
+> +clean_grub_dir_real (const char *di, enum clean_grub_dir_mode mode)
+>  {
+>    grub_util_fd_dir_t d;
+>    grub_util_fd_dirent_t de;
+> +  char suffix[2] = "";
+> +
+> +  if ((mode == CLEAN_BACKUP) || (mode == RESTORE_BACKUP))
+> +    {
+> +      strcpy (suffix, "-");
+> +    }
+>  
+>    d = grub_util_fd_opendir (di);
+>    if (!d)
+> -    grub_util_error (_("cannot open directory `%s': %s"),
+> -		     di, grub_util_fd_strerror ());
+> +    {
+> +      if (mode == CLEAN_BACKUP)
+> +	return;
+> +      grub_util_error (_("cannot open directory `%s': %s"),
+> +		       di, grub_util_fd_strerror ());
+> +    }
+>  
+>    while ((de = grub_util_fd_readdir (d)))
+>      {
+>        const char *ext = strrchr (de->d_name, '.');
+> -      if ((ext && (strcmp (ext, ".mod") == 0
+> -		   || strcmp (ext, ".lst") == 0
+> -		   || strcmp (ext, ".img") == 0
+> -		   || strcmp (ext, ".mo") == 0)
+> -	   && strcmp (de->d_name, "menu.lst") != 0)
+> -	  || strcmp (de->d_name, "efiemu32.o") == 0
+> -	  || strcmp (de->d_name, "efiemu64.o") == 0)
+> +      if ((ext && (strcmp_ext (ext, ".mod", suffix) == 0
+> +		   || strcmp_ext (ext, ".lst", suffix) == 0
+> +		   || strcmp_ext (ext, ".img", suffix) == 0
+> +		   || strcmp_ext (ext, ".mo", suffix) == 0)
+> +	   && strcmp_ext (de->d_name, "menu.lst", suffix) != 0)
+> +	  || strcmp_ext (de->d_name, "modinfo.sh", suffix) == 0
+> +	  || strcmp_ext (de->d_name, "efiemu32.o", suffix) == 0
+> +	  || strcmp_ext (de->d_name, "efiemu64.o", suffix) == 0)
+>  	{
+> -	  char *x = grub_util_path_concat (2, di, de->d_name);
+> -	  if (grub_util_unlink (x) < 0)
+> -	    grub_util_error (_("cannot delete `%s': %s"), x,
+> -			     grub_util_fd_strerror ());
+> -	  free (x);
+> +	  char *srcf = grub_util_path_concat (2, di, de->d_name);
+> +
+> +	  if (mode == CREATE_BACKUP)
+> +	    {
+> +	      char *dstf = grub_util_path_concat_ext (2, di, de->d_name, "-");
+> +	      if (grub_util_rename (srcf, dstf) < 0)
+> +		grub_util_error (_("cannot backup `%s': %s"), srcf,
+> +				 grub_util_fd_strerror ());
+> +	      free (dstf);
+> +	    }
+> +	  else if (mode == RESTORE_BACKUP)
+> +	    {
+> +	      char *dstf = grub_util_path_concat (2, di, de->d_name);
+> +	      dstf[strlen (dstf) - 1] = 0;
+> +	      if (grub_util_rename (srcf, dstf) < 0)
+> +		grub_util_error (_("cannot restore `%s': %s"), dstf,
+> +				 grub_util_fd_strerror ());
+> +	      free (dstf);
+> +	    }
+> +	  else
+> +	    {
+> +	      if (grub_util_unlink (srcf) < 0)
+> +		grub_util_error (_("cannot delete `%s': %s"), srcf,
+> +				 grub_util_fd_strerror ());
+> +	    }
+> +	  free (srcf);
+>  	}
+>      }
+>    grub_util_fd_closedir (d);
+>  }
+>  
+> +static void
+> +restore_backup_on_exit (int status, void *arg)
+> +{
+> +  if (status == 0)
+> +    {
+> +      clean_grub_dir_real ((char *) arg, CLEAN_BACKUP);
+> +    }
+> +  else
+> +    {
+> +      clean_grub_dir_real ((char *) arg, CLEAN);
+> +      clean_grub_dir_real ((char *) arg, RESTORE_BACKUP);
+> +    }
+> +  free (arg);
+> +  arg = NULL;
+> +}
+> +
+> +static void
+> +clean_grub_dir (const char *di)
+> +{
+> +  clean_grub_dir_real (di, CLEAN_BACKUP);
+> +  clean_grub_dir_real (di, CREATE_BACKUP);
+> +#if defined(HAVE_ON_EXIT)
+> +  on_exit (restore_backup_on_exit, strdup (di));
+> +#endif
+> +}
+> +
+>  struct install_list
+>  {
+>    int is_default;
 > -- 
-> 2.28.0
+> 2.27.0
 > 
+> 
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
 
 
