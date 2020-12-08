@@ -1,60 +1,61 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmUcZ-0005LU-F1
-	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 23:29:03 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:50370)
+	id 1kmUwI-00019e-2e
+	for mharc-grub-devel@gnu.org; Mon, 07 Dec 2020 23:49:26 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:53356)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kmUcW-0005Hq-Oi
- for grub-devel@gnu.org; Mon, 07 Dec 2020 23:29:01 -0500
-Received: from mail-ot1-x343.google.com ([2607:f8b0:4864:20::343]:41003)
+ id 1kmUwG-00019H-NI
+ for grub-devel@gnu.org; Mon, 07 Dec 2020 23:49:25 -0500
+Received: from mail-ot1-x343.google.com ([2607:f8b0:4864:20::343]:39819)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kmUcT-00076r-Kn
- for grub-devel@gnu.org; Mon, 07 Dec 2020 23:29:00 -0500
-Received: by mail-ot1-x343.google.com with SMTP id x13so7244501oto.8
- for <grub-devel@gnu.org>; Mon, 07 Dec 2020 20:28:56 -0800 (PST)
+ id 1kmUwE-0007lm-No
+ for grub-devel@gnu.org; Mon, 07 Dec 2020 23:49:24 -0500
+Received: by mail-ot1-x343.google.com with SMTP id d8so6868953otq.6
+ for <grub-devel@gnu.org>; Mon, 07 Dec 2020 20:49:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=GfRMEsqw313L4WYiUz7PUy8YFRafeStqWGr+KEsszn0=;
- b=YoQqMCHObZ8PWx5zqOcTAAMbOgqGRwG+BnGcPoq8OtZ0DQbiXY2HqJM8tJoVOeybLQ
- pnnzBQfvmftMAmVX8nUQLEttTRyfbxeftfG9SbS+1C/q+Am1JzrJ+VDgnHlvgP5gLVJq
- 7qEe/rmE28ChqjAx5fXL0qe5QkQT9eXcwCWpqHUwhPUI+wbmyJqwECNsvEl/BYiWaWBo
- Bavpnrdpg82gdSpBFsVQvi5AwNZp7war5+IfASDnshaopPutEgKysyROo8hIMZjgjWuc
- MCvJ6BPDHYMywcWzOgIJZiuOGS6nVRaVsH3sIYV24OQTQ61fqAVQnDKbAvmC6xBT+lST
- RFgw==
+ bh=mSO+s2j0w0XocpsCqYuf00rDJwUl4T/RQ0TdNbAT8Nk=;
+ b=GIIsulUa9su9FVAOJZ3EvBvmDbHrwxicCVQiwWQtZGaAOue8KV9/5jfgis/UMGs6yC
+ N5XWFMpk5lZS8whck8rh8O3luaKuE/U0Vafqie9SEVnh6XILxwn+l0i3WOX0d+EXSO1D
+ 015a9/Ubm+HlS2AgqnfQNx9faXSwkgtMCZeOOHTTogG9siVpJlaAHqJChTJB6lMyzsuv
+ Zoh0LejNBtIfRNhaD+e6WrTbBv7WoL17dQZIAT4jN4smXxvwcpKQi3dWI2/eNIGun1c1
+ NaWRD7tmccBpy1tKIPGPwezJYgk476LEl8cnGdDnE6jm2v5n66h/lH6ZMsqHXl0N8nQC
+ Fu6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=GfRMEsqw313L4WYiUz7PUy8YFRafeStqWGr+KEsszn0=;
- b=EjO7Td6WAGVB6XzGAGwMs6eX6t/N6GAztc+OGQ2W14ftvlToCfxg9zTV34UGX9n0sd
- xHSjVzlPYWAhF7QA6bil0S14M3NIH5Yy8+fc4qT/qHidpS6M18VQsQoSj11jmWIUg9Mq
- h7O8FN5Hzdk3LcOLwSXcIYzx9u8eQQeDnBkqdTVuh1k8Rp+28vlUZMPfhCaAIBKJyEna
- Xo8g+rfZ28CJYTVTvg+F/MZuW8xR2mlU1PjfE6BE7VRnJMf9bnNpdhf3ow4mTbDRwPiq
- npraBqa8OIbRK+mQYtYZKLk0RzGTN8vB8OM3foiSORVx0vb/EDZ+zSTy+tIXqB7vHO2Y
- DRNg==
-X-Gm-Message-State: AOAM532PLmu2VLUCGp86lRgWfKUloM3550c83csS+Aw4a0p6P0UNmcLj
- MRf86NthQBAEwaVN6DhfcYPWCWRqHQWmYA==
-X-Google-Smtp-Source: ABdhPJxg2xyjo+wE3s/4XkRmj8IoAwrEJffRFE8J+wv4Z5p6y2PjJImduOCjZ9CBz3tVYyqYS5Badg==
-X-Received: by 2002:a9d:6414:: with SMTP id h20mr15141550otl.28.1607401735951; 
- Mon, 07 Dec 2020 20:28:55 -0800 (PST)
+ bh=mSO+s2j0w0XocpsCqYuf00rDJwUl4T/RQ0TdNbAT8Nk=;
+ b=JpYp4yooLlL18YZEOWpMBb42RFRXH/1mJBZMy1UIVgufzhYWWuPF7pDmzqNRZiRuXe
+ d+9Fey7rJ4NTQtYtqCoQZOIvZW6IDQ3dLV9iCW39y6CXg6FrTSC7U8YZ1tkWYT6Y+FVl
+ T+5X3O1RYijUWaeXTpxiCP0r+zTkiu3C47oS12JOuMJVrFYF/czyxmZyKc7LWMYdGjjZ
+ X7O5J7ubMdQEmS4uYfeDzqmS0ht/P08I65KZBEOd0hVGYzX8+rbQFrT7koWBtlKb5eFI
+ UEyV2mDy+xnooI8b4yJigzM0hA0hRaJXuR7EwSKNiVzncXlvVrZRjzdbyOMn+LezLEjP
+ 64sQ==
+X-Gm-Message-State: AOAM532lz4ZrUGj3C8N9OpFynIYLryBweBudnjzhNZGlBuCnFT7Mxw8j
+ 73+60k5FSTXRPnQ76PDFSbr/HA==
+X-Google-Smtp-Source: ABdhPJzQf7htSwteBuLB1GHJ+Kg+5oWhue8+VBtm820Mt2FV/+8h6KXr+KpXITZcxdFB0lWPXLzCZw==
+X-Received: by 2002:a9d:2664:: with SMTP id a91mr14629600otb.291.1607402960678; 
+ Mon, 07 Dec 2020 20:49:20 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id q18sm2846346ood.35.2020.12.07.20.28.55
+ by smtp.gmail.com with ESMTPSA id q129sm3449931oif.43.2020.12.07.20.49.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2020 20:28:55 -0800 (PST)
-Date: Mon, 7 Dec 2020 22:28:53 -0600
+ Mon, 07 Dec 2020 20:49:20 -0800 (PST)
+Date: Mon, 7 Dec 2020 22:49:18 -0600
 From: Glenn Washburn <development@efficientek.com>
-To: grub-devel@gnu.org
-Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>
-Subject: Re: [PATCH v7 12/17] luks2: Better error handling when setting up
- the cryptodisk
-Message-ID: <20201207222853.4853d3fa@crass-HP-ZBook-15-G2>
-In-Reply-To: <c9db343e83a8b8d3f0f86959881246be1687b931.1607098915.git.development@efficientek.com>
-References: <cover.1604723348.git.development@efficientek.com>
- <cover.1607098915.git.development@efficientek.com>
- <c9db343e83a8b8d3f0f86959881246be1687b931.1607098915.git.development@efficientek.com>
+To: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
+Cc: Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>, The development of
+ GNU GRUB <grub-devel@gnu.org>
+Subject: Re: Mips-arc tests ever work?
+Message-ID: <20201207224918.0bd39fb1@crass-HP-ZBook-15-G2>
+In-Reply-To: <061902ac-b834-a3d0-d9c7-5355cb942cf4@physik.fu-berlin.de>
+References: <20201205063355.3e8b9ce5@crass-HP-ZBook-15-G2>
+ <86030c7e-ab2e-a26b-da80-b51222ee6a98@physik.fu-berlin.de>
+ <20201205131007.59a76b65@crass-HP-ZBook-15-G2>
+ <061902ac-b834-a3d0-d9c7-5355cb942cf4@physik.fu-berlin.de>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
@@ -80,279 +81,79 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Dec 2020 04:29:01 -0000
+X-List-Received-Date: Tue, 08 Dec 2020 04:49:25 -0000
 
-This patch got mangled accidentally with patch 5.  I'll update them
-both.
+On Sat, 5 Dec 2020 21:28:05 +0100
+John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de> wrote:
 
-Glenn
+> On 12/5/20 8:10 PM, Glenn Washburn wrote:
+> >> I'm running manual tests for all architectures before each release.
+> > 
+> > What exactly are manual tests?  Is that running manually the tests
+> > for that target? (ie "make check" for that target)
+> 
+> Yes. I'm test-compiling GRUB natively, run "make check" and also
+> perform test installations in some cases.
 
-On Fri,  4 Dec 2020 10:43:41 -0600
-Glenn Washburn <development@efficientek.com> wrote:
+Ok so I'm clear, since you're running "make check", your qemu tests for
+mips-arc are failing due to indy not being a machine type, correct?
 
-> First, check to make sure that source disk has a known size. If not,
-> print debug message and return error. There are 4 cases where
-> GRUB_DISK_SIZE_UNKNOWN is set (biosdisk, obdisk, ofdisk, and uboot),
-> and in all those cases processing continues. So this is probably a bit
-> conservative. However, 3 of the cases seem pathological, and the
-> other, biosdisk, happens when booting from a cd. Since I doubt
-> booting from a LUKS2 volume on a cd is a big use case, we'll error
-> until someone complains.
+> > Also what version of qemu are you running to do the tests?
 > 
-> Do some sanity checking on data coming from the luks header. If
-> segment.size is "dynamic",
+> I'm performing all tests on real hardware. I have access to all
+> architectures supported by GRUB either through my personal hardware
+> zoo, the Debian project of which I am member of or the GCC compile
+> farm for which I am also providing hardware.
 > 
-> Check for errors from grub_strtoull when converting segment size from
-> string. If a GRUB_ERR_BAD_NUMBER error was returned, then the string
-> was not a valid parsable number, so skip the key. If
-> GRUB_ERR_OUT_OF_RANGE was returned, then there was an overflow in
-> converting to a 64-bit unsigned integer. So this could be a very
-> large disk (perhaps large raid array). In this case, we want to
-> continue to try to use this key so long as the source disk's size is
-> greater than this segment size. Otherwise, this is an invalid
-> segment, and continue on to the next key.
+> You are free to register for the GCC compile farm and use it yourself
+> [1].
+
+Cool project, thanks for the tip.
+
+> >> I could not find any reference to "indy" in the qemu git log. Are
+> >> you sure it was ever officially supported? I assume the tests here
+> >> were run on real hardware.
+> > 
+> > Take a look in "tests/util/grub-shell.in" and you'll find the
+> > offending test code in grub.  I have no clue either way whether it
+> > was ever supported, but someone obviously did because its in the
+> > test code.  And that someone might be Vladimir (phcoder) who
+> > committed the code.  This is why I'm wondering if it ever worked.
 > 
-> Signed-off-by: Glenn Washburn <development@efficientek.com>
-> ---
->  grub-core/disk/luks2.c | 98
-> +++++++++++++++++++++++++++++++++++++----- include/grub/disk.h    |
-> 17 ++++++++ 2 files changed, 105 insertions(+), 10 deletions(-)
+> Maybe he used a fork of qemu for these tests.
 > 
-> diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-> index de2e70796..1bb3a333d 100644
-> --- a/grub-core/disk/luks2.c
-> +++ b/grub-core/disk/luks2.c
-> @@ -290,7 +290,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
-> grub_luks2_digest_t *d, grub_luks2_s break;
->      }
->    if (i == size)
-> -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
-> keyslot \"%"PRIuGRUB_UINT64_T"\"", k->slot_key);
-> +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
-> keyslot \"%"PRIuGRUB_UINT64_T"\"", k->json_slot_key); 
->    /* Get segment that matches the digest. */
->    if (grub_json_getvalue (&segments, root, "segments") ||
-> @@ -308,7 +308,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
-> grub_luks2_digest_t *d, grub_luks2_s break;
->      }
->    if (i == size)
-> -    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
-> digest \"%"PRIuGRUB_UINT64_T"\"", d->slot_key);
-> +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
-> digest \"%"PRIuGRUB_UINT64_T"\"", d->json_slot_key); 
->    return GRUB_ERR_NONE;
->  }
-> @@ -600,37 +600,115 @@ luks2_recover_key (grub_disk_t source,
->        goto err;
->      }
->  
-> +  if (source->total_sectors == GRUB_DISK_SIZE_UNKNOWN)
-> +    {
-> +      /* FIXME: Allow use of source disk, and maybe cause errors in
-> read. */
-> +      grub_dprintf ("luks2", "Source disk %s has an unknown size, "
-> +			     "conservatively returning error\n",
-> source->name);
-> +      ret = grub_error (GRUB_ERR_BUG, "Unknown size of luks2 source
-> device");
-> +      goto err;
-> +    }
-> +
->    /* Try all keyslot */
->    for (i = 0; i < size; i++)
->      {
-> +      typeof(source->total_sectors) max_crypt_sectors = 0;
-> +
-> +      grub_errno = GRUB_ERR_NONE;
->        ret = luks2_get_keyslot (&keyslot, &digest, &segment, json, i);
->        if (ret)
->  	goto err;
-> +      if (grub_errno != GRUB_ERR_NONE)
-> +	  grub_dprintf ("luks2", "Ignoring unhandled error %d from
-> luks2_get_keyslot\n", grub_errno); 
->        if (keyslot.priority == 0)
->  	{
-> -	  grub_dprintf ("luks2", "Ignoring keyslot
-> \"%"PRIuGRUB_UINT64_T"\" due to priority\n", keyslot.slot_key);
-> +	  grub_dprintf ("luks2", "Ignoring keyslot
-> \"%"PRIuGRUB_UINT64_T"\" due to priority\n", keyslot.json_slot_key);
-> continue; }
->  
-> -      grub_dprintf ("luks2", "Trying keyslot
-> \"%"PRIuGRUB_UINT64_T"\"\n", keyslot.slot_key);
-> +      grub_dprintf ("luks2", "Trying keyslot
-> \"%"PRIuGRUB_UINT64_T"\"\n", keyslot.json_slot_key); 
->        /* Set up disk according to keyslot's segment. */
->        crypt->offset_sectors = grub_divmod64 (segment.offset,
-> segment.sector_size, NULL); crypt->log_sector_size = sizeof (unsigned
-> int) * 8
->  		- __builtin_clz ((unsigned int) segment.sector_size)
-> - 1;
-> +      /* Set to the source disk size, which is the maximum we allow.
-> */
-> +      max_crypt_sectors = grub_disk_convert_sector(source,
-> +
-> source->total_sectors,
-> +
-> crypt->log_sector_size); +
-> +      if (max_crypt_sectors < crypt->offset_sectors)
-> +	{
-> +	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\"
-> has offset"
-> +				 " %"PRIuGRUB_UINT64_T" which is
-> greater than"
-> +				 " source disk size
-> %"PRIuGRUB_UINT64_T","
-> +				 " skipping\n",
-> +				 segment.json_slot_key,
-> crypt->offset_sectors,
-> +				 max_crypt_sectors);
-> +	  continue;
-> +	}
-> +
->        if (grub_strcmp (segment.size, "dynamic") == 0)
-> -	crypt->total_sectors = (grub_disk_get_size (source) >>
-> (crypt->log_sector_size - source->log_sector_size))
-> -			       - crypt->offset_sectors;
-> +	crypt->total_sectors = max_crypt_sectors -
-> crypt->offset_sectors; else
-> -	crypt->total_sectors = grub_strtoull (segment.size, NULL,
-> 10) >> crypt->log_sector_size;
-> +	{
-> +	  grub_errno = GRUB_ERR_NONE;
-> +	  /* Convert segment.size to sectors, rounding up to nearest
-> sector */
-> +	  crypt->total_sectors = grub_strtoull (segment.size, NULL,
-> 10);
-> +	  crypt->total_sectors = ALIGN_UP (crypt->total_sectors,
-> +					   1 <<
-> crypt->log_sector_size);
-> +	  crypt->total_sectors >>= crypt->log_sector_size;
-> +
-> +	  if (grub_errno == GRUB_ERR_NONE)
-> +	    ;
-> +	  else if (grub_errno == GRUB_ERR_BAD_NUMBER)
-> +	    {
-> +	      grub_dprintf ("luks2", "Segment
-> \"%"PRIuGRUB_UINT64_T"\" size"
-> +				     " \"%s\" is not a parsable
-> number\n",
-> +				     segment.json_slot_key,
-> segment.size);
-> +	      continue;
-> +	    }
-> +	  else if (grub_errno == GRUB_ERR_OUT_OF_RANGE)
-> +	    {
-> +	      /*
-> +	       * There was an overflow in parsing segment.size, so
-> disk must
-> +	       * be very large or the string is incorrect.
-> +	       */
-> +	      grub_dprintf ("luks2", "Segment
-> \"%"PRIuGRUB_UINT64_T"\" size"
-> +				     " %s overflowed 64-bit unsigned
-> integer,"
-> +				     " the end of the crypto device
-> will be"
-> +				     " inaccessible\n",
-> +				     segment.json_slot_key,
-> segment.size);
-> +	      if (crypt->total_sectors > max_crypt_sectors)
-> +		crypt->total_sectors = max_crypt_sectors;
-> +	    }
-> +	}
-> +
-> +      if (crypt->total_sectors == 0)
-> +	{
-> +	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\"
-> has zero"
-> +				 " sectors, skipping\n",
-> +				 segment.json_slot_key);
-> +	  continue;
-> +	}
-> +      else if (max_crypt_sectors < (crypt->offset_sectors +
-> crypt->total_sectors))
-> +	{
-> +	  grub_dprintf ("luks2", "Segment \"%"PRIuGRUB_UINT64_T"\"
-> has last"
-> +				 " data position greater than source
-> disk size,"
-> +				 " the end of the crypto device will
-> be"
-> +				 " inaccessible\n",
-> +				 segment.json_slot_key);
-> +	  /* Allow decryption up to the end of the source disk. */
-> +	  crypt->total_sectors = max_crypt_sectors -
-> crypt->offset_sectors;
-> +	}
->  
->        ret = luks2_decrypt_key (candidate_key, source, crypt,
-> &keyslot, (const grub_uint8_t *) passphrase, grub_strlen
-> (passphrase)); if (ret)
->  	{
->  	  grub_dprintf ("luks2", "Decryption with keyslot
-> \"%"PRIuGRUB_UINT64_T"\" failed: %s\n",
-> -			keyslot.slot_key, grub_errmsg);
-> +			keyslot.json_slot_key, grub_errmsg);
->  	  continue;
->  	}
->  
-> @@ -638,7 +716,7 @@ luks2_recover_key (grub_disk_t source,
->        if (ret)
->  	{
->  	  grub_dprintf ("luks2", "Could not open keyslot
-> \"%"PRIuGRUB_UINT64_T"\": %s\n",
-> -			keyslot.slot_key, grub_errmsg);
-> +			keyslot.json_slot_key, grub_errmsg);
->  	  continue;
->  	}
->  
-> @@ -646,7 +724,7 @@ luks2_recover_key (grub_disk_t source,
->         * TRANSLATORS: It's a cryptographic key slot: one element of
-> an array
->         * where each element is either empty or holds a key.
->         */
-> -      grub_printf_ (N_("Slot \"%"PRIuGRUB_UINT64_T"\" opened\n"),
-> keyslot.slot_key);
-> +      grub_printf_ (N_("Slot \"%"PRIuGRUB_UINT64_T"\" opened\n"),
-> keyslot.json_slot_key); 
->        candidate_key_len = keyslot.key_size;
->        break;
-> diff --git a/include/grub/disk.h b/include/grub/disk.h
-> index 0fb727d3d..f9227f285 100644
-> --- a/include/grub/disk.h
-> +++ b/include/grub/disk.h
-> @@ -27,6 +27,8 @@
->  #include <grub/device.h>
->  /* For NULL.  */
->  #include <grub/mm.h>
-> +/* For ALIGN_UP.  */
-> +#include <grub/misc.h>
->  
->  /* These are used to set a device id. When you add a new disk device,
->     you must define a new id for it here.  */
-> @@ -174,6 +176,21 @@ typedef struct grub_disk_memberlist
-> *grub_disk_memberlist_t; /* Return value of
-> grub_disk_native_sectors() in case disk size is unknown. */ #define
-> GRUB_DISK_SIZE_UNKNOWN	 0xffffffffffffffffULL 
-> +/* Convert sector number from disk sized sectors to a log-size sized
-> sector. */ +static inline grub_disk_addr_t
-> +grub_disk_convert_sector (grub_disk_t disk,
-> +			  grub_disk_addr_t sector,
-> +			  grub_size_t log_sector_size)
-> +{
-> +  if (disk->log_sector_size < log_sector_size)
-> +    {
-> +      sector = ALIGN_UP (sector, 1 << (log_sector_size /
-> disk->log_sector_size));
-> +      return sector >> (log_sector_size - disk->log_sector_size);
-> +    }
-> +  else
-> +    return sector << (disk->log_sector_size - log_sector_size);
-> +}
-> +
->  /* Convert to GRUB native disk sized sector from disk sized sector.
-> */ static inline grub_disk_addr_t
->  grub_disk_from_native_sector (grub_disk_t disk, grub_disk_addr_t
-> sector)
+> >>> According to wikipedia the SGI Indy originally used R4k
+> >>> processors. So would machine type mips be the one to use since
+> >>> its description says "mips r4k platform"?
+> >>
+> >> No, that was a different, generic machine type, see [1].
+> > 
+> > I'm confused by this response.  My qemu doesn't list a "r4k" machine
+> > type and its version 4.2.1.  The machine type "mips" says its the
+> > r4k platform, but that doesn't look like what's being removed in
+> > that commit.  Reviewing the hw/mips/Kconfig, it looks like the
+> > machine types have changed a lot since 4.2.1, so maybe it was
+> > renamed to "r4k" (haven't checked yet).  However if it was renamed
+> > and is being removed, that's going to cause further problems
+> > (when/if we use qemu 5.2 for testing) because grub-shell is using
+> > the "mips" machine type for "mips-qemu_mips" and "mipsel-qemu_mips".
+> 
+> Well, either way, the r4k machine no longer exists in QEMU 5.2.
+> 
+> >>> So can anyone familiar with this tell me an appropriate machine
+> >>> type of the above listed to use instead of indy?  Perhaps Vladimir
+> >>> who committed that code can chime in?
+> > 
+> > Ultimately, I just want to know what machine should I use if not
+> > indy for the "mips-arc" target?  I know very little about mips and
+> > what an appropriate machine type would be for emulating this target.
+> 
+> I guess "malta" would work, too.
+
+Ok, see if that works.
+
+> Adrian
+> 
+> > [1] https://gcc.gnu.org/wiki/CompileFarm
+> 
 
