@@ -1,68 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmh3b-0001AR-03
-	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2020 12:45:47 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:53176)
+	id 1kmhDN-0004V8-FW
+	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2020 12:55:54 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55474)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kmh3Y-0001A6-V7
- for grub-devel@gnu.org; Tue, 08 Dec 2020 12:45:45 -0500
-Received: from mail-oi1-x243.google.com ([2607:f8b0:4864:20::243]:41754)
+ id 1kmhDK-0004TT-Pw
+ for grub-devel@gnu.org; Tue, 08 Dec 2020 12:55:51 -0500
+Received: from mail-oi1-x241.google.com ([2607:f8b0:4864:20::241]:41855)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kmh3W-0004BV-1S
- for grub-devel@gnu.org; Tue, 08 Dec 2020 12:45:44 -0500
-Received: by mail-oi1-x243.google.com with SMTP id 15so9070438oix.8
- for <grub-devel@gnu.org>; Tue, 08 Dec 2020 09:45:41 -0800 (PST)
+ id 1kmhDH-0005bv-Qv
+ for grub-devel@gnu.org; Tue, 08 Dec 2020 12:55:50 -0500
+Received: by mail-oi1-x241.google.com with SMTP id 15so9106270oix.8
+ for <grub-devel@gnu.org>; Tue, 08 Dec 2020 09:55:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=3WvxxsVN1NgkH149um5LPgho3BvLcG/IEg5cZ1AqILM=;
- b=C+68CI+j2AKuIfKIk5w/BT52/2iH/6B27h2R6P8yLGcZSs+pPEH345gbGUIohDtltS
- 4wyP0l/kQBa++o1iZP8Xbvp4kVFW6Wjxuot1nnNqHqLj664f7jBdE4Ans6niL1XGpYr1
- UH6w1Fo10VAwMS+UAA2HMAtyQMr3+Uaa9KiqaIwAa0k1cPm1ld17OvKElx0AY+xySiFa
- B/ZFuWnG6V0yAxvxUKKeP/6Zv3UiRJUBmXeyp6u2/nYe18fDg707RjkYdVT6nNLbwAZg
- 0N6CuMt+51sD9+ZGqGuk0aDAC0fQpNbXplzenYw1ySP2m2KQmyvH6CNNdffg3Vnu/sNg
- +w1w==
+ bh=ZMphs43/YuiQFe+7doIQiVDKB16Tz26fBmjsScO4d6I=;
+ b=G/C+U3RpGcA4wHDCHNCTkCVg0c9IPa1bef2zTpMbGnJIAtn80QofOmAruHOXfi7+R9
+ JUOD3jzMVKFKhFyEDl7nhXR7otig4KjcWnygkrvZTJzSVqgtDsQuGINEvoyEwezLLL/+
+ 4cpypWUq1aCitO+Hrh909h6ViQIgYZW0xJ27fV/PYo84Pw+galoSyGxqtiBu4pV7Pj5S
+ s0yeGaS6APq0Jhhkg7eA25v6LgmPJqHRlgKUGJnbC6I5iBZF9ry48wFzB/iMQ4z/yPQ0
+ 3aWLZcF86aS66q2GvL5LwwHYujb3r8XCFTsu9omwQ5cio6Vfg/ELnwKus5TPe1d8SXub
+ PE+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=3WvxxsVN1NgkH149um5LPgho3BvLcG/IEg5cZ1AqILM=;
- b=YtgunNDtmUnalwviIM3kmnX8U9v+S8CLtcRjVcPgNmf1WnCdGBMcLN6mnIR1jY8Obm
- hzVBZc+IbqLlv+V7tbOK4209/n1AMk/Po8uimC9gnaZn/pgH9BOML0YodX1vdDqoVdy5
- lwbYMhlKzGQkahZuYUYHIkme1E9vgxpknXJwoM6/qDPE8rvBEoua8BR61WwsbTiSGqW9
- baJJREg0ncJIPKX6nxvSXXEC1Owmeob34CmztssNSPaW7g/6I6/6+wpz14FN6+X9mW7P
- ge45iIOVuNPBKzfVOWf5aUGTPKCX9xXI9uhMB8sF48A8ukoU/0GYjjwOL0/pts8hzkfR
- 4TrQ==
-X-Gm-Message-State: AOAM533RRX+E6b6879bdLkAYU/bjxL9CbGQvpsDmxut78y6zSwFvySvx
- 8/T2R14e9dnp601Q3i8z4JGKOw==
-X-Google-Smtp-Source: ABdhPJyZvg4i2C8ydknGR+v7hV8a7e4mnRbrW4Il3sm1ZeGyRhlgHTlXoxtS4wT3/IlJykB+/EubnQ==
-X-Received: by 2002:aca:38c2:: with SMTP id f185mr3573189oia.28.1607449540475; 
- Tue, 08 Dec 2020 09:45:40 -0800 (PST)
+ bh=ZMphs43/YuiQFe+7doIQiVDKB16Tz26fBmjsScO4d6I=;
+ b=JfuQ0HAhrs3wsMopOW99Daxb/uoXwTetSpH7Zts54Umgrm1ApNXcArPR6QX+IJD+0l
+ QX89kJ8je3qF7jHbBjBjbaghWatkG4ylK/wzRSU9lcOfTaC96irzVrc4WG0WCkv57/Y0
+ 0L5gIRmd2S7HBy9YHSzVFNHZK0AU06JRiYqu8WEFpQT7FLPzk5HxB4UYVSWfLTnyajgy
+ CQrdNgFyajUviHUHYprJZm/yec9RQC4T1bzRAy1mKEVm3OxnAgx3aIYoe5extttDT01o
+ 3HXgeWwV57Du7toT9ocOIaktK66i2xiV3k2Ahf0xq12Qslb3g9H08sizN3j14qN+4/VX
+ ycVA==
+X-Gm-Message-State: AOAM530Ia/Bq6Oxu5k3HOZx9T9sftKjgezVy5Oc4V7cRsoK/0I7oS9ax
+ FF18qsoZ8XKa2Wy6g3BcXzk9jg==
+X-Google-Smtp-Source: ABdhPJxYrngCu57kkXlkqVci73ZhNAav/frZpyGfhc7KN5ewWD7AP5ZKBufL3HCL9LVBcnJCuPI33A==
+X-Received: by 2002:aca:b256:: with SMTP id b83mr3693323oif.77.1607450146328; 
+ Tue, 08 Dec 2020 09:55:46 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id n22sm337143oig.32.2020.12.08.09.45.39
+ by smtp.gmail.com with ESMTPSA id n3sm3558719otj.46.2020.12.08.09.55.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2020 09:45:40 -0800 (PST)
-Date: Tue, 8 Dec 2020 11:45:37 -0600
+ Tue, 08 Dec 2020 09:55:46 -0800 (PST)
+Date: Tue, 8 Dec 2020 11:55:44 -0600
 From: Glenn Washburn <development@efficientek.com>
-To: Daniel Kiper <dkiper@net-space.pl>
-Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>, Daniel Kiper
- <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v7 03/17] luks2: Remove unused argument in grub_error
-Message-ID: <20201208114537.661d692b@crass-HP-ZBook-15-G2>
-In-Reply-To: <20201207195244.ewtype67spf7bw4l@tomti.i.net-space.pl>
+To: Patrick Steinhardt <ps@pks.im>
+Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
+Subject: Re: [PATCH v7 05/17] luks2: Add json_slot_key member to struct
+ grub_luks2_keyslot/segment/digest
+Message-ID: <20201208115544.7c730002@crass-HP-ZBook-15-G2>
+In-Reply-To: <X88fZ7GEEhHd6s/j@ncase>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1607098915.git.development@efficientek.com>
- <d1a36aa790e3c67b885564c84defb696774e6ea2.1607098915.git.development@efficientek.com>
- <20201207195244.ewtype67spf7bw4l@tomti.i.net-space.pl>
+ <35f47644cdc76e65a5d51a625c4a790fc10b437c.1607098915.git.development@efficientek.com>
+ <X8zcopHTv7CIzLGU@ncase>
+ <20201207200239.dbxxfgaed74tiguc@tomti.i.net-space.pl>
+ <20201207220644.49eebe57@crass-HP-ZBook-15-G2>
+ <X88fZ7GEEhHd6s/j@ncase>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::243;
- envelope-from=development@efficientek.com; helo=mail-oi1-x243.google.com
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Received-SPF: pass client-ip=2607:f8b0:4864:20::241;
+ envelope-from=development@efficientek.com; helo=mail-oi1-x241.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -81,22 +84,91 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Dec 2020 17:45:45 -0000
+X-List-Received-Date: Tue, 08 Dec 2020 17:55:51 -0000
 
-On Mon, 7 Dec 2020 20:52:44 +0100
-Daniel Kiper <dkiper@net-space.pl> wrote:
+On Tue, 8 Dec 2020 07:38:31 +0100
+Patrick Steinhardt <ps@pks.im> wrote:
 
-> On Fri, Dec 04, 2020 at 10:43:32AM -0600, Glenn Washburn wrote:
-> > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-> > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> 
-> Nit, my RB should be after your SOB. I will fix it.
-> 
-> Daniel
+> On Mon, Dec 07, 2020 at 10:06:44PM -0600, Glenn Washburn wrote:
+> > On Mon, 7 Dec 2020 21:02:39 +0100
+> > Daniel Kiper <dkiper@net-space.pl> wrote:
+> >=20
+> > > On Sun, Dec 06, 2020 at 02:29:06PM +0100, Patrick Steinhardt
+> > > wrote:
+> > > > On Fri, Dec 04, 2020 at 10:43:34AM -0600, Glenn Washburn wrote:
+> > > > > This allows code using these structs to know the named key
+> > > > > associated with these json data structures. In the future we
+> > > > > can use these to provide better error messages to the user.
+> > > > >
+> > > > > Get rid of idx variable in luks2_get_keyslot() which was
+> > > > > overloaded to be used for both keyslot and segment slot keys.
+> > > > >
+> > > > > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > > >
+> > > > Personally, I'd have named them `json_slot_idx`. But you've
+> > > > already done so much work on improving the code that I don't
+> > > > want this to be the reason to not give an SOB, especially
+> > > > considering that it's a strict improvement anyway. So:
+> > > >
+> > > > Signed-off-by: Patrick Steinhardt <ps@pks.im>
+> > >=20
+> > > I can change this to json_slot_idx before committing if Glenn
+> > > does not object. Otherwise Reviewed-by: Daniel Kiper
+> > > <daniel.kiper@oracle.com>
+> >=20
+> > Thanks Patrick for the sentiment.  Looking at the luks2 spec, it
+> > says:
+> >=20
+> > "JSON  objects  must  have  their names  formatted  as  a  string
+> > that represents  a  number  in  the  decimal  notation (unsigned
+> > integer) =E2=80=93 for example =E2=80=9D0=E2=80=9D, =E2=80=9D1=E2=80=9D=
+ and must contain attribute _type_.
+> > According  to the _type_,  the  implementation  decides  how  to
+> > handle  (or ignore) such an object.  This notation allows mapping
+> > to LUKS1 API functions that use an integer as a reference to
+> > keyslots objects."
+> >=20
+> > So here, the spec is calling that value a "name", and saying that it
+> > must be a string of decimal digits.  Looking at the spec, the
+> > "name" of the keyslot object does not need to correspond to the
+> > index into the array of keyslot areas on disk.  However it does in
+> > the canonical implementation for use with LUKS1 API functions which
+> > require and integer, as suggested in the quote above.
+> >=20
+> > I'd say that these numbers are actually an id for the object of its
+> > respective class.  In the cryptsetup implementation, the "id"
+> > happens to correspond to the index into the binary key area array,
+> > but that's needn't be the case. My preference would be to name it
+> > "id" and second choice would be just "idx" (since its usually an
+> > index into a physical array of key areas or virtual array of
+> > segments and digests).
+> >=20
+> > I don't think the "json" part of the name is warranted, because it
+> > really has nothing to do with json.  The "slot" part is really only
+> > applicable to keyslots because digests and segments don't have an
+> > equivalent slot aspect.  So I suggest we name the struct member
+> > names to just "id" instead.  And where we just the index of the
+> > name-value pair in the json associative array we use "json_idx" as
+> > a suffix.  So this would mean changing the argument keyslot_idx in
+> > luks2_get_keyslot() to keyslot_json_idx. Optionally the local
+> > variable "i" in luks2_get_keyslot() and luks2_parse_segment() could
+> > be renamed to "json_idx" as well (I don't care either way about
+> > this though).
+> >=20
+> > Glenn
+>=20
+> Sounds sensible to me. Based on your reasoning, I'm happy with either
+> "id" or "key". So we may just as well just keep it as-is, as you
+> prefer.
+>=20
+> Patrick
 
-This is annoying to do with how my git is setup, which is to
-automatically append my SOB when doing format-patch.  Do you just do
-SOBs and RBs by hand, or have a way to do this more automatically?
+On third thought, while I like "id" better because its really a generic
+id, we use it as an index into the segments and keyslots bitfield of
+the grub_luks2_digest_t struct. So I'm going to I'm going to choose idx
+instead of id.  If the implementation changes and we choose to support
+arbitrary object names we can change the member name to something more
+generic.
 
 Glenn
 
