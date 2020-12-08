@@ -1,71 +1,69 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmhDN-0004V8-FW
-	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2020 12:55:54 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:55474)
+	id 1kmhDy-0004s9-1Z
+	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2020 12:56:30 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:55634)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kmhDK-0004TT-Pw
- for grub-devel@gnu.org; Tue, 08 Dec 2020 12:55:51 -0500
-Received: from mail-oi1-x241.google.com ([2607:f8b0:4864:20::241]:41855)
+ id 1kmhDw-0004qE-Mt
+ for grub-devel@gnu.org; Tue, 08 Dec 2020 12:56:28 -0500
+Received: from mail-qk1-x744.google.com ([2607:f8b0:4864:20::744]:46289)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
  (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kmhDH-0005bv-Qv
- for grub-devel@gnu.org; Tue, 08 Dec 2020 12:55:50 -0500
-Received: by mail-oi1-x241.google.com with SMTP id 15so9106270oix.8
- for <grub-devel@gnu.org>; Tue, 08 Dec 2020 09:55:47 -0800 (PST)
+ id 1kmhDu-0005kE-OS
+ for grub-devel@gnu.org; Tue, 08 Dec 2020 12:56:28 -0500
+Received: by mail-qk1-x744.google.com with SMTP id b144so16678983qkc.13
+ for <grub-devel@gnu.org>; Tue, 08 Dec 2020 09:56:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=efficientek-com.20150623.gappssmtp.com; s=20150623;
  h=date:from:to:cc:subject:message-id:in-reply-to:references:reply-to
  :mime-version:content-transfer-encoding;
- bh=ZMphs43/YuiQFe+7doIQiVDKB16Tz26fBmjsScO4d6I=;
- b=G/C+U3RpGcA4wHDCHNCTkCVg0c9IPa1bef2zTpMbGnJIAtn80QofOmAruHOXfi7+R9
- JUOD3jzMVKFKhFyEDl7nhXR7otig4KjcWnygkrvZTJzSVqgtDsQuGINEvoyEwezLLL/+
- 4cpypWUq1aCitO+Hrh909h6ViQIgYZW0xJ27fV/PYo84Pw+galoSyGxqtiBu4pV7Pj5S
- s0yeGaS6APq0Jhhkg7eA25v6LgmPJqHRlgKUGJnbC6I5iBZF9ry48wFzB/iMQ4z/yPQ0
- 3aWLZcF86aS66q2GvL5LwwHYujb3r8XCFTsu9omwQ5cio6Vfg/ELnwKus5TPe1d8SXub
- PE+w==
+ bh=QfjWY0W+PADBI4ylBcg8VjjWo6w1nL/Plc6uHVHEtxo=;
+ b=xOt2XYtHLsUi/u1LfsbEmVDUm0jg2ZR+SBiCzOseD1Hd//TP4CjfX81iFbUaj5XP7P
+ Qw+arXW7lSgZxukh0ab+1Nzho4Sxb03kEJpP1cQffUn7C30saWXXkuc6okV046st+HVG
+ JLOSRaLukbFaH4lI2xdyQrPvdGiv41q1oeooll94IJrMYZj72F3Oh5Qigq2CATC+Jgvf
+ 7/eL+11dutSDwut2SLg9HKiJ1wtP9FFVXz3IQ3lsVcr7rNBMHnAxOwkCE5nnRNEQw1rc
+ K4dgSFq9qahqJzdZxLoFyfdc9vSZxxrdB2CI/gwmPRvK/Ul80Aq/OxMZtA2ldcXXksDU
+ V1VA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
  h=x-gm-message-state:date:from:to:cc:subject:message-id:in-reply-to
  :references:reply-to:mime-version:content-transfer-encoding;
- bh=ZMphs43/YuiQFe+7doIQiVDKB16Tz26fBmjsScO4d6I=;
- b=JfuQ0HAhrs3wsMopOW99Daxb/uoXwTetSpH7Zts54Umgrm1ApNXcArPR6QX+IJD+0l
- QX89kJ8je3qF7jHbBjBjbaghWatkG4ylK/wzRSU9lcOfTaC96irzVrc4WG0WCkv57/Y0
- 0L5gIRmd2S7HBy9YHSzVFNHZK0AU06JRiYqu8WEFpQT7FLPzk5HxB4UYVSWfLTnyajgy
- CQrdNgFyajUviHUHYprJZm/yec9RQC4T1bzRAy1mKEVm3OxnAgx3aIYoe5extttDT01o
- 3HXgeWwV57Du7toT9ocOIaktK66i2xiV3k2Ahf0xq12Qslb3g9H08sizN3j14qN+4/VX
- ycVA==
-X-Gm-Message-State: AOAM530Ia/Bq6Oxu5k3HOZx9T9sftKjgezVy5Oc4V7cRsoK/0I7oS9ax
- FF18qsoZ8XKa2Wy6g3BcXzk9jg==
-X-Google-Smtp-Source: ABdhPJxYrngCu57kkXlkqVci73ZhNAav/frZpyGfhc7KN5ewWD7AP5ZKBufL3HCL9LVBcnJCuPI33A==
-X-Received: by 2002:aca:b256:: with SMTP id b83mr3693323oif.77.1607450146328; 
- Tue, 08 Dec 2020 09:55:46 -0800 (PST)
+ bh=QfjWY0W+PADBI4ylBcg8VjjWo6w1nL/Plc6uHVHEtxo=;
+ b=ARfdm1DvvzXOUvudJAYbPD0o1e3Ba2a5kNWSSUi6Q7Mm0gji6dc/aqKQ+v19Ockhlq
+ EUb6jF0Jp4eBQXtjsQgT2zb69TYP61x3ftLz9+5Hr3M0oGA+ShzLN0I29G8YFE6GCZSy
+ Nu3/5yE85Q5id9y3zOCJ68UkmJ8M6/+3yOWEM2kjvPOOE8Vwim0TzxO5+i6uA13/lXX+
+ K84Dn9nxmDekYFAITxQBCpJE6LLSfj3diQ73JjEiWuiSO6UpPtpBkUxlOOsbpow0ds5D
+ sMA7u7iCl28UQqchuDv337IHqDTwbQU985Lg+kZQIV87LYaCUeV0ISX2BJbgLrwDpKTM
+ RcDg==
+X-Gm-Message-State: AOAM532SkgvJlPXHuiMsjaR/Far496TDYNVcocBVA26xGMY/yX2tjVcs
+ 18BBWk09TGrApWFiHwTT41UN54PNak0jAw==
+X-Google-Smtp-Source: ABdhPJw2eeX7lwyExVK5xINuw8ID6ujf4TTiZ8AH9tpONgblPM9HeMy5jx3D0S9sKEhbuobQ9mBfsA==
+X-Received: by 2002:a05:620a:1441:: with SMTP id
+ i1mr30913033qkl.454.1607450185449; 
+ Tue, 08 Dec 2020 09:56:25 -0800 (PST)
 Received: from crass-HP-ZBook-15-G2 ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id n3sm3558719otj.46.2020.12.08.09.55.45
+ by smtp.gmail.com with ESMTPSA id a20sm9938905qko.2.2020.12.08.09.56.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2020 09:55:46 -0800 (PST)
-Date: Tue, 8 Dec 2020 11:55:44 -0600
+ Tue, 08 Dec 2020 09:56:25 -0800 (PST)
+Date: Tue, 8 Dec 2020 11:56:23 -0600
 From: Glenn Washburn <development@efficientek.com>
-To: Patrick Steinhardt <ps@pks.im>
-Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org
-Subject: Re: [PATCH v7 05/17] luks2: Add json_slot_key member to struct
- grub_luks2_keyslot/segment/digest
-Message-ID: <20201208115544.7c730002@crass-HP-ZBook-15-G2>
-In-Reply-To: <X88fZ7GEEhHd6s/j@ncase>
+To: Daniel Kiper <dkiper@net-space.pl>
+Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
+Subject: Re: [PATCH v7 06/17] luks2: Use more intuitive slot key instead of
+ index in user messages
+Message-ID: <20201208115623.41102f6a@crass-HP-ZBook-15-G2>
+In-Reply-To: <20201207201533.rfufh7czho7nq6yb@tomti.i.net-space.pl>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1607098915.git.development@efficientek.com>
- <35f47644cdc76e65a5d51a625c4a790fc10b437c.1607098915.git.development@efficientek.com>
- <X8zcopHTv7CIzLGU@ncase>
- <20201207200239.dbxxfgaed74tiguc@tomti.i.net-space.pl>
- <20201207220644.49eebe57@crass-HP-ZBook-15-G2>
- <X88fZ7GEEhHd6s/j@ncase>
+ <e52887944edce19be9f6b042aba7a208ac3a0458.1607098915.git.development@efficientek.com>
+ <20201207201533.rfufh7czho7nq6yb@tomti.i.net-space.pl>
 Reply-To: development@efficientek.com
 X-Mailer: Claws Mail 3.17.4 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-Received-SPF: pass client-ip=2607:f8b0:4864:20::241;
- envelope-from=development@efficientek.com; helo=mail-oi1-x241.google.com
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::744;
+ envelope-from=development@efficientek.com; helo=mail-qk1-x744.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
@@ -84,91 +82,129 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Dec 2020 17:55:51 -0000
+X-List-Received-Date: Tue, 08 Dec 2020 17:56:29 -0000
 
-On Tue, 8 Dec 2020 07:38:31 +0100
-Patrick Steinhardt <ps@pks.im> wrote:
+On Mon, 7 Dec 2020 21:15:33 +0100
+Daniel Kiper <dkiper@net-space.pl> wrote:
 
-> On Mon, Dec 07, 2020 at 10:06:44PM -0600, Glenn Washburn wrote:
-> > On Mon, 7 Dec 2020 21:02:39 +0100
-> > Daniel Kiper <dkiper@net-space.pl> wrote:
-> >=20
-> > > On Sun, Dec 06, 2020 at 02:29:06PM +0100, Patrick Steinhardt
-> > > wrote:
-> > > > On Fri, Dec 04, 2020 at 10:43:34AM -0600, Glenn Washburn wrote:
-> > > > > This allows code using these structs to know the named key
-> > > > > associated with these json data structures. In the future we
-> > > > > can use these to provide better error messages to the user.
-> > > > >
-> > > > > Get rid of idx variable in luks2_get_keyslot() which was
-> > > > > overloaded to be used for both keyslot and segment slot keys.
-> > > > >
-> > > > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> > > >
-> > > > Personally, I'd have named them `json_slot_idx`. But you've
-> > > > already done so much work on improving the code that I don't
-> > > > want this to be the reason to not give an SOB, especially
-> > > > considering that it's a strict improvement anyway. So:
-> > > >
-> > > > Signed-off-by: Patrick Steinhardt <ps@pks.im>
-> > >=20
-> > > I can change this to json_slot_idx before committing if Glenn
-> > > does not object. Otherwise Reviewed-by: Daniel Kiper
-> > > <daniel.kiper@oracle.com>
-> >=20
-> > Thanks Patrick for the sentiment.  Looking at the luks2 spec, it
-> > says:
-> >=20
-> > "JSON  objects  must  have  their names  formatted  as  a  string
-> > that represents  a  number  in  the  decimal  notation (unsigned
-> > integer) =E2=80=93 for example =E2=80=9D0=E2=80=9D, =E2=80=9D1=E2=80=9D=
- and must contain attribute _type_.
-> > According  to the _type_,  the  implementation  decides  how  to
-> > handle  (or ignore) such an object.  This notation allows mapping
-> > to LUKS1 API functions that use an integer as a reference to
-> > keyslots objects."
-> >=20
-> > So here, the spec is calling that value a "name", and saying that it
-> > must be a string of decimal digits.  Looking at the spec, the
-> > "name" of the keyslot object does not need to correspond to the
-> > index into the array of keyslot areas on disk.  However it does in
-> > the canonical implementation for use with LUKS1 API functions which
-> > require and integer, as suggested in the quote above.
-> >=20
-> > I'd say that these numbers are actually an id for the object of its
-> > respective class.  In the cryptsetup implementation, the "id"
-> > happens to correspond to the index into the binary key area array,
-> > but that's needn't be the case. My preference would be to name it
-> > "id" and second choice would be just "idx" (since its usually an
-> > index into a physical array of key areas or virtual array of
-> > segments and digests).
-> >=20
-> > I don't think the "json" part of the name is warranted, because it
-> > really has nothing to do with json.  The "slot" part is really only
-> > applicable to keyslots because digests and segments don't have an
-> > equivalent slot aspect.  So I suggest we name the struct member
-> > names to just "id" instead.  And where we just the index of the
-> > name-value pair in the json associative array we use "json_idx" as
-> > a suffix.  So this would mean changing the argument keyslot_idx in
-> > luks2_get_keyslot() to keyslot_json_idx. Optionally the local
-> > variable "i" in luks2_get_keyslot() and luks2_parse_segment() could
-> > be renamed to "json_idx" as well (I don't care either way about
-> > this though).
-> >=20
-> > Glenn
->=20
-> Sounds sensible to me. Based on your reasoning, I'm happy with either
-> "id" or "key". So we may just as well just keep it as-is, as you
-> prefer.
->=20
-> Patrick
+> On Fri, Dec 04, 2020 at 10:43:35AM -0600, Glenn Washburn wrote:
+> > Use the slot key name in the json array rather than the 0 based
+> > index in the json array for keyslots, segments, and digests. This
+> > is less confusing for the end user. For example, say you have a
+> > LUKS2 device with a key in slot 1 and slot 4. When using the
+> > password for slot 4 to unlock the device, the messages using the
+> > index of the keyslot will mention keyslot 1 (its a zero-based
+> > index). Furthermore, with this change the keyslot number will align
+> > with the number used to reference the keyslot when using the
+> > --key-slot argument to cryptsetup.
+> >
+> > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> > ---
+> >  grub-core/disk/luks2.c | 20 ++++++++++----------
+> >  1 file changed, 10 insertions(+), 10 deletions(-)
+> >
+> > diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
+> > index 437c1da07..ea1065bcf 100644
+> > --- a/grub-core/disk/luks2.c
+> > +++ b/grub-core/disk/luks2.c
+> > @@ -284,13 +284,13 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
+> > grub_luks2_digest_t *d, grub_luks2_s grub_json_getuint64
+> > (&d->json_slot_key, &digest, NULL) || grub_json_getchild (&digest,
+> > &digest, 0) || luks2_parse_digest (d, &digest))
+> > -	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
+> > digest %"PRIuGRUB_SIZE, i);
+> > +	return grub_error (GRUB_ERR_BAD_ARGUMENT, "Could not parse
+> > digest index %"PRIuGRUB_SIZE, i);
+> 
+> Does not this change belong to next patch?
 
-On third thought, while I like "id" better because its really a generic
-id, we use it as an index into the segments and keyslots bitfield of
-the grub_luks2_digest_t struct. So I'm going to I'm going to choose idx
-instead of id.  If the implementation changes and we choose to support
-arbitrary object names we can change the member name to something more
-generic.
+Ugh, yes.
+
+> >        if ((d->keyslots & (1 << k->json_slot_key)))
+> >  	break;
+> >      }
+> >    if (i == size)
+> > -      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
+> > keyslot %"PRIuGRUB_SIZE, keyslot_idx);
+> > +      return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No digest for
+> > keyslot \"%"PRIuGRUB_UINT64_T"\"", k->slot_key);
+> 
+> I am afraid this does not build. The slot_key seems a remnant from v6.
+
+Hmm, yes, I'm fairly certain the whole patch series builds, which is
+why I didn't catch this.  Some changes got applied to the wrong
+patches, which is why this happened, I think.
+
+> >    /* Get segment that matches the digest. */
+> >    if (grub_json_getvalue (&segments, root, "segments") ||
+> > @@ -308,7 +308,7 @@ luks2_get_keyslot (grub_luks2_keyslot_t *k,
+> > grub_luks2_digest_t *d, grub_luks2_s break;
+> >      }
+> >    if (i == size)
+> > -    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
+> > digest %"PRIuGRUB_SIZE);
+> > +    return grub_error (GRUB_ERR_FILE_NOT_FOUND, "No segment for
+> > digest \"%"PRIuGRUB_UINT64_T"\"", d->slot_key);
+> 
+> Ditto and below...
+>
+> >    return GRUB_ERR_NONE;
+> >  }
+> > @@ -604,11 +604,11 @@ luks2_recover_key (grub_disk_t source,
+> >
+> >        if (keyslot.priority == 0)
+> >  	{
+> > -	  grub_dprintf ("luks2", "Ignoring keyslot
+> > %"PRIuGRUB_SIZE" due to priority\n", i);
+> > +	  grub_dprintf ("luks2", "Ignoring keyslot
+> > \"%"PRIuGRUB_UINT64_T"\" due to priority\n", keyslot.slot_key);
+> > continue; }
+> >
+> > -      grub_dprintf ("luks2", "Trying keyslot %"PRIuGRUB_SIZE"\n",
+> > i);
+> > +      grub_dprintf ("luks2", "Trying keyslot
+> > \"%"PRIuGRUB_UINT64_T"\"\n", keyslot.slot_key);
+> >
+> >        /* Set up disk according to keyslot's segment. */
+> >        crypt->offset_sectors = grub_divmod64 (segment.offset,
+> > segment.sector_size, NULL); @@ -623,16 +623,16 @@ luks2_recover_key
+> > (grub_disk_t source, (const grub_uint8_t *) passphrase, grub_strlen
+> > (passphrase)); if (ret)
+> >  	{
+> > -	  grub_dprintf ("luks2", "Decryption with keyslot
+> > %"PRIuGRUB_SIZE" failed: %s\n",
+> > -			i, grub_errmsg);
+> > +	  grub_dprintf ("luks2", "Decryption with keyslot
+> > \"%"PRIuGRUB_UINT64_T"\" failed: %s\n",
+> > +			keyslot.slot_key, grub_errmsg);
+> >  	  continue;
+> >  	}
+> >
+> >        ret = luks2_verify_key (&digest, candidate_key,
+> > keyslot.key_size); if (ret)
+> >  	{
+> > -	  grub_dprintf ("luks2", "Could not open keyslot
+> > %"PRIuGRUB_SIZE": %s\n",
+> > -			i, grub_errmsg);
+> > +	  grub_dprintf ("luks2", "Could not open keyslot
+> > \"%"PRIuGRUB_UINT64_T"\": %s\n",
+> > +			keyslot.slot_key, grub_errmsg);
+> >  	  continue;
+> >  	}
+> >
+> > @@ -640,7 +640,7 @@ luks2_recover_key (grub_disk_t source,
+> >         * TRANSLATORS: It's a cryptographic key slot: one element
+> > of an array
+> >         * where each element is either empty or holds a key.
+> >         */
+> > -      grub_printf_ (N_("Slot %"PRIuGRUB_SIZE" opened\n"), i);
+> > +      grub_printf_ (N_("Slot \"%"PRIuGRUB_UINT64_T"\" opened\n"),
+> > keyslot.slot_key);
+> >
+> >        candidate_key_len = keyslot.key_size;
+> >        break;
+> 
+> Daniel
 
 Glenn
 
