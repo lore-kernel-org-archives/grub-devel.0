@@ -1,86 +1,71 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmhm2-0000ai-K5
-	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2020 13:31:42 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:34744)
+	id 1kmlkf-0004iZ-Ob
+	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2020 17:46:33 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:36734)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kmhm0-0000Xj-F6
- for grub-devel@gnu.org; Tue, 08 Dec 2020 13:31:40 -0500
-Received: from wout5-smtp.messagingengine.com ([64.147.123.21]:46515)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <ps@pks.im>) id 1kmhly-0001H5-71
- for grub-devel@gnu.org; Tue, 08 Dec 2020 13:31:40 -0500
-Received: from compute1.internal (compute1.nyi.internal [10.202.2.41])
- by mailout.west.internal (Postfix) with ESMTP id 32DCDAEA;
- Tue,  8 Dec 2020 13:31:36 -0500 (EST)
-Received: from mailfrontend2 ([10.202.2.163])
- by compute1.internal (MEProxy); Tue, 08 Dec 2020 13:31:36 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pks.im; h=date
- :from:to:cc:subject:message-id:references:mime-version
- :content-type:in-reply-to; s=fm2; bh=VKiRYd4fwm2r3o78eEyAWhW9xh0
- +k9Z3/33jglt90M0=; b=J6XcQuhSh0n1I7q2h9wX59Kd8ytJSBQSxA5ZWEgDmY2
- Fkwl7zgLfhDJnGp+4cloGSwCHlzd1b4GGO1+m+SQKLtF/l+mIidS0p8zvcabFkqH
- lHVjq4lDOSX6yzptLPaikG1YYuyHmAK8Du6KxYCdlLAIgROLB0F2kns50asDqDn4
- OegKGw48aXNew9Y0ggx0lLZrYxQ28vS5ia0wOgzEmHE53yifeLHvYrS1TxBf1TJs
- XN+qnef2YGmJZC7ZzJEJi3YyT7Ebhv5DlJImfqyV/CD7wwgYVpXnblS0PPLHmehQ
- vHUwcWGaIGr9eGlYz4SMYdYAndBqB2QvwMXnL5Sy7Xw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
- messagingengine.com; h=cc:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to:x-me-proxy
- :x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; bh=VKiRYd
- 4fwm2r3o78eEyAWhW9xh0+k9Z3/33jglt90M0=; b=TZZqZ/72+WIhZ2Qh7Ip/z8
- iTuTxfZHrw786bbp6dMFVrFkwuzDCdVJ/mTEPat3WgwwlU17zDbTI0mhdhMo1Ktz
- IVoKe+je+2P1aRqVy9DZwzzXpHtObkq1wWJ6yciW5DzBfcKLz3oF3++vIhOf95hu
- t2xA6at2S6ykqrjIQh3otBVw6k+tFuHbEfF6/fQcqxhWwLGjFUi8Xcl1pxgPYp9K
- qsLVsi6XA10N1WJ+5BrT6dva2cWVOrUKpiiLZOvbwgbxfPz48f0sUneMSkMJrChc
- r6ScCLV0O8yGgcQIFxhWaJEuHeJd4C+NHPSfuq7b8cT9A1hoCg61Ppt93ZaSF/GA
- ==
-X-ME-Sender: <xms:hsbPX6Z0gikOrZQillxiKCNR_pTrI0Cy28RuBGZyPBpHlGrqdABFWQ>
- <xme:hsbPX9bqVqZTcnloGY94_sRKTHxcqXrONG_yVMDC1pWbjpWNCue-kyuEDMYbrxae6
- LpyLukafdL1B7juog>
-X-ME-Proxy-Cause: gggruggvucftvghtrhhoucdtuddrgedujedrudejiedgudduhecutefuodetggdotefrod
- ftvfcurfhrohhfihhlvgemucfhrghsthforghilhdpqfgfvfdpuffrtefokffrpgfnqfgh
- necuuegrihhlohhuthemuceftddtnecusecvtfgvtghiphhivghnthhsucdlqddutddtmd
- enucfjughrpeffhffvuffkfhggtggujgesghdtreertddtvdenucfhrhhomheprfgrthhr
- ihgtkhcuufhtvghinhhhrghrughtuceophhssehpkhhsrdhimheqnecuggftrfgrthhtvg
- hrnhepheeghfdtfeeuffehkefgffduleffjedthfdvjeektdfhhedvlefgtefgvdettdfh
- necukfhppeejjedrudeluddrgedurdduheeinecuvehluhhsthgvrhfuihiivgeptdenuc
- frrghrrghmpehmrghilhhfrhhomhepphhssehpkhhsrdhimh
-X-ME-Proxy: <xmx:hsbPX0-ZpvIWBugxk1jwsaIKDh6aDZb1WffSm7nxkf3X972d7JoE1A>
- <xmx:hsbPX8qsYxo0oUFtEjCrgLDUO5c67sJM4PiC6rpm8chb2T7UoWfSrA>
- <xmx:hsbPX1rSKXwquEkJr7fOEo_bXqFtq_JIsnTGZ9IQwEkch7Hr6E7VBQ>
- <xmx:h8bPX2DHs9k75ePeRl-z_RgpImI92FuzH7KBOQUpPzZqtJW7kqA-vQ>
-Received: from vm-mail (x4dbf299c.dyn.telefonica.de [77.191.41.156])
- by mail.messagingengine.com (Postfix) with ESMTPA id C78161080057;
- Tue,  8 Dec 2020 13:31:33 -0500 (EST)
-Received: from localhost (tanuki [10.192.0.23])
- by vm-mail (OpenSMTPD) with ESMTPSA id 1d076b84
- (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO); 
- Tue, 8 Dec 2020 18:31:29 +0000 (UTC)
-Date: Tue, 8 Dec 2020 19:32:21 +0100
-From: Patrick Steinhardt <ps@pks.im>
-To: Glenn Washburn <development@efficientek.com>
-Cc: Daniel Kiper <dkiper@net-space.pl>, grub-devel@gnu.org,
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1kmlkZ-0004dd-TF
+ for grub-devel@gnu.org; Tue, 08 Dec 2020 17:46:29 -0500
+Received: from mail-oo1-xc33.google.com ([2607:f8b0:4864:20::c33]:40251)
+ by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
+ (Exim 4.90_1) (envelope-from <development@efficientek.com>)
+ id 1kmlkM-0000iG-AB
+ for grub-devel@gnu.org; Tue, 08 Dec 2020 17:46:25 -0500
+Received: by mail-oo1-xc33.google.com with SMTP id 9so1743886ooy.7
+ for <grub-devel@gnu.org>; Tue, 08 Dec 2020 14:46:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=efficientek-com.20150623.gappssmtp.com; s=20150623;
+ h=from:to:cc:subject:date:message-id:in-reply-to:references
+ :mime-version:content-transfer-encoding;
+ bh=TL6VVk45vhQ3YKS5POHnXz6XhpW2ZAEF0Zc56ukkbhA=;
+ b=miRHlGAOj4cofV6C08TZXZEd/o0wuccywFCm1YD6QtgztgGjUVpsJn51GFr4H6JMpq
+ EhUu9PjUW9PaR72bfBMq9HhZW1BcgjDOqHeI69oaSCkbOomsgQ93A54Te9iewzAExp4F
+ 3KVd80ClzeBiS1JQxBqsAz6JCPbqUAFNeniuZxVM6oc5pL4nVuTXZKrr4TseBc3oU1GJ
+ aYN/pRO9Tte0NEyOiTh51pCpDa8Pt3CTaqaAyRQBf4082x0d/RyMWMVPqmmJIPGtYe5K
+ S2uBOFQ2wyJyHpT8Vkd6ctMA1tnRAriwPNjsLfjK1YPtKuMwbwdYXx6YtfDDpjqohnPV
+ ZScg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20161025;
+ h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
+ :references:mime-version:content-transfer-encoding;
+ bh=TL6VVk45vhQ3YKS5POHnXz6XhpW2ZAEF0Zc56ukkbhA=;
+ b=GyTKDMydD+zQcy6vc/j+NpTUK63cEKChpaNpcQNNd15imf2HKxsPm9bfSdHV4UbYPl
+ zrGzsYC5wmCXoQHdCSwUEgOnSzFaOC6Tb8QCSZTzShx5VYlmzuhK3+yx1UJ0q/RvR3RP
+ /scRzsyEgWz1wQZCaeYg2YoUKHQ79RPVHPC0PP/B59mtdUU+f4wYp4bJ1XFgsMk0i+S5
+ 7cw+EzTaZ1+orgUOUeGSgtMgubdRwjmdWoxywXlWv3dRJMRWrXdge4UONiLJYQXXsj1n
+ OLZ+Sasg0diEf0FFuGm/A8a1Y10/ozZbpXlXNbjGESQL1YJv0F0/eAhCCIKH8wVRYgR1
+ Bh1g==
+X-Gm-Message-State: AOAM533tot6FVnVLs14Sbp3OB4CsjUyNOyUSqJLWKkaMsogk4S3O8nRq
+ QYeBCU3NGie4JjhUC0SAjNIjkw0vvj6MdQ==
+X-Google-Smtp-Source: ABdhPJx5NtIDAVIlDRuqt9Ar5gtE8q0IFaDhHM84YhmYKp6WtCYFYGZlwkz4ZDtyEjaOEDRZ5AIikg==
+X-Received: by 2002:a4a:2f91:: with SMTP id p139mr231035oop.0.1607467571934;
+ Tue, 08 Dec 2020 14:46:11 -0800 (PST)
+Received: from crass-HP-ZBook-15-G2.attlocal.net ([136.49.211.192])
+ by smtp.gmail.com with ESMTPSA id v8sm45538otp.10.2020.12.08.14.46.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 08 Dec 2020 14:46:11 -0800 (PST)
+From: Glenn Washburn <development@efficientek.com>
+To: grub-devel@gnu.org
+Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
+ Glenn Washburn <development@efficientek.com>,
  Daniel Kiper <daniel.kiper@oracle.com>
-Subject: Re: [PATCH v7 03/17] luks2: Remove unused argument in grub_error
-Message-ID: <X8/Gtarmp5g6b1Je@tanuki>
+Subject: [PATCH v8 01/18] disk: Rename grub_disk_get_size to
+ grub_disk_native_sectors
+Date: Tue,  8 Dec 2020 16:45:32 -0600
+Message-Id: <f4062e4f6cd05c2cae84257a0ebd34fa2c413ce3.1607466704.git.development@efficientek.com>
+X-Mailer: git-send-email 2.27.0
+In-Reply-To: <cover.1607466704.git.development@efficientek.com>
 References: <cover.1604723348.git.development@efficientek.com>
- <cover.1607098915.git.development@efficientek.com>
- <d1a36aa790e3c67b885564c84defb696774e6ea2.1607098915.git.development@efficientek.com>
- <20201207195244.ewtype67spf7bw4l@tomti.i.net-space.pl>
- <20201208114537.661d692b@crass-HP-ZBook-15-G2>
+ <cover.1607466704.git.development@efficientek.com>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="aFFgj6KNWtUaCt6r"
-Content-Disposition: inline
-In-Reply-To: <20201208114537.661d692b@crass-HP-ZBook-15-G2>
-Received-SPF: pass client-ip=64.147.123.21; envelope-from=ps@pks.im;
- helo=wout5-smtp.messagingengine.com
-X-Spam_score_int: -27
-X-Spam_score: -2.8
-X-Spam_bar: --
-X-Spam_report: (-2.8 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1,
- RCVD_IN_DNSWL_LOW=-0.7, RCVD_IN_MSPIKE_H2=-0.001, SPF_HELO_PASS=-0.001,
+Content-Transfer-Encoding: 8bit
+Received-SPF: pass client-ip=2607:f8b0:4864:20::c33;
+ envelope-from=development@efficientek.com; helo=mail-oo1-xc33.google.com
+X-Spam_score_int: -18
+X-Spam_score: -1.9
+X-Spam_bar: -
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
@@ -94,59 +79,402 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Dec 2020 18:31:40 -0000
+X-List-Received-Date: Tue, 08 Dec 2020 22:46:31 -0000
 
+The function grub_disk_get_size is confusingly named because it actually
+returns a sector count where the sectors are sized in the grub native sector
+size. Rename to something more appropriate.
 
---aFFgj6KNWtUaCt6r
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Signed-off-by: Glenn Washburn <development@efficientek.com>
+Suggested-by: Daniel Kiper <daniel.kiper@oracle.com>
+Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+Reviewed-by: Patrick Steinhardt <ps@pks.im>
+---
+ grub-core/disk/diskfilter.c        | 12 ++++++------
+ grub-core/disk/dmraid_nvidia.c     |  2 +-
+ grub-core/disk/efi/efidisk.c       |  2 +-
+ grub-core/disk/geli.c              |  6 +++---
+ grub-core/disk/ldm.c               |  4 ++--
+ grub-core/disk/luks.c              |  2 +-
+ grub-core/disk/mdraid1x_linux.c    |  2 +-
+ grub-core/disk/mdraid_linux.c      |  2 +-
+ grub-core/fs/cbfs.c                | 16 ++++++++--------
+ grub-core/fs/nilfs2.c              |  2 +-
+ grub-core/fs/zfs/zfs.c             |  4 ++--
+ grub-core/kern/disk.c              |  2 +-
+ grub-core/kern/mips/arc/init.c     |  2 +-
+ grub-core/normal/misc.c            |  6 +++---
+ grub-core/osdep/windows/platform.c |  2 +-
+ include/grub/disk.h                |  4 ++--
+ util/grub-install.c                |  2 +-
+ util/grub-probe.c                  |  2 +-
+ 18 files changed, 37 insertions(+), 37 deletions(-)
 
-On Tue, Dec 08, 2020 at 11:45:37AM -0600, Glenn Washburn wrote:
-> On Mon, 7 Dec 2020 20:52:44 +0100
-> Daniel Kiper <dkiper@net-space.pl> wrote:
->=20
-> > On Fri, Dec 04, 2020 at 10:43:32AM -0600, Glenn Washburn wrote:
-> > > Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
-> > > Signed-off-by: Glenn Washburn <development@efficientek.com>
-> >=20
-> > Nit, my RB should be after your SOB. I will fix it.
-> >=20
-> > Daniel
->=20
-> This is annoying to do with how my git is setup, which is to
-> automatically append my SOB when doing format-patch.  Do you just do
-> SOBs and RBs by hand, or have a way to do this more automatically?
->=20
-> Glenn
+diff --git a/grub-core/disk/diskfilter.c b/grub-core/disk/diskfilter.c
+index 86557f923..032011566 100644
+--- a/grub-core/disk/diskfilter.c
++++ b/grub-core/disk/diskfilter.c
+@@ -148,7 +148,7 @@ scan_disk_partition_iter (grub_disk_t disk, grub_partition_t p, void *data)
+ 	if (m->disk && m->disk->id == disk->id
+ 	    && m->disk->dev->id == disk->dev->id
+ 	    && m->part_start == grub_partition_get_start (disk->partition)
+-	    && m->part_size == grub_disk_get_size (disk))
++	    && m->part_size == grub_disk_native_sectors (disk))
+ 	  return 0;
+     }
+ 
+@@ -1190,13 +1190,13 @@ insert_array (grub_disk_t disk, const struct grub_diskfilter_pv_id *id,
+ 
+   grub_dprintf ("diskfilter", "Inserting %s (+%lld,%lld) into %s (%s)\n", disk->name,
+ 		(unsigned long long) grub_partition_get_start (disk->partition),
+-		(unsigned long long) grub_disk_get_size (disk),
++		(unsigned long long) grub_disk_native_sectors (disk),
+ 		array->name, diskfilter->name);
+ #ifdef GRUB_UTIL
+   grub_util_info ("Inserting %s (+%" GRUB_HOST_PRIuLONG_LONG ",%"
+ 		  GRUB_HOST_PRIuLONG_LONG ") into %s (%s)\n", disk->name,
+ 		  (unsigned long long) grub_partition_get_start (disk->partition),
+-		  (unsigned long long) grub_disk_get_size (disk),
++		  (unsigned long long) grub_disk_native_sectors (disk),
+ 		  array->name, diskfilter->name);
+   array->driver = diskfilter;
+ #endif
+@@ -1210,7 +1210,7 @@ insert_array (grub_disk_t disk, const struct grub_diskfilter_pv_id *id,
+ 	struct grub_diskfilter_lv *lv;
+ 	/* FIXME: Check whether the update time of the superblocks are
+ 	   the same.  */
+-	if (pv->disk && grub_disk_get_size (disk) >= pv->part_size)
++	if (pv->disk && grub_disk_native_sectors (disk) >= pv->part_size)
+ 	  return GRUB_ERR_NONE;
+ 	pv->disk = grub_disk_open (disk->name);
+ 	if (!pv->disk)
+@@ -1219,7 +1219,7 @@ insert_array (grub_disk_t disk, const struct grub_diskfilter_pv_id *id,
+ 	   raid device, we shouldn't change it.  */
+ 	pv->start_sector -= pv->part_start;
+ 	pv->part_start = grub_partition_get_start (disk->partition);
+-	pv->part_size = grub_disk_get_size (disk);
++	pv->part_size = grub_disk_native_sectors (disk);
+ 
+ #ifdef GRUB_UTIL
+ 	{
+@@ -1311,7 +1311,7 @@ grub_diskfilter_get_pv_from_disk (grub_disk_t disk,
+ 	if (pv->disk && pv->disk->id == disk->id
+ 	    && pv->disk->dev->id == disk->dev->id
+ 	    && pv->part_start == grub_partition_get_start (disk->partition)
+-	    && pv->part_size == grub_disk_get_size (disk))
++	    && pv->part_size == grub_disk_native_sectors (disk))
+ 	  {
+ 	    if (vg_out)
+ 	      *vg_out = vg;
+diff --git a/grub-core/disk/dmraid_nvidia.c b/grub-core/disk/dmraid_nvidia.c
+index 060279124..4d2fb04d1 100644
+--- a/grub-core/disk/dmraid_nvidia.c
++++ b/grub-core/disk/dmraid_nvidia.c
+@@ -107,7 +107,7 @@ grub_dmraid_nv_detect (grub_disk_t disk,
+     /* Skip partition.  */
+     return NULL;
+ 
+-  sector = grub_disk_get_size (disk);
++  sector = grub_disk_native_sectors (disk);
+   if (sector == GRUB_DISK_SIZE_UNKNOWN)
+     /* Not raid.  */
+     return NULL;
+diff --git a/grub-core/disk/efi/efidisk.c b/grub-core/disk/efi/efidisk.c
+index 9e20af70e..f077b5f55 100644
+--- a/grub-core/disk/efi/efidisk.c
++++ b/grub-core/disk/efi/efidisk.c
+@@ -867,7 +867,7 @@ grub_efidisk_get_device_name (grub_efi_handle_t *handle)
+       if (ctx.hd->partition_start == 0
+ 	  && (ctx.hd->partition_size << (parent->log_sector_size
+ 					 - GRUB_DISK_SECTOR_BITS))
+-	  == grub_disk_get_size (parent))
++	  == grub_disk_native_sectors (parent))
+ 	{
+ 	  dev_name = grub_strdup (parent->name);
+ 	}
+diff --git a/grub-core/disk/geli.c b/grub-core/disk/geli.c
+index 0175ce4c4..2f34a35e6 100644
+--- a/grub-core/disk/geli.c
++++ b/grub-core/disk/geli.c
+@@ -258,7 +258,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+   if (2 * GRUB_MD_SHA256->mdlen + 1 > GRUB_CRYPTODISK_MAX_UUID_LENGTH)
+     return NULL;
+ 
+-  sector = grub_disk_get_size (disk);
++  sector = grub_disk_native_sectors (disk);
+   if (sector == GRUB_DISK_SIZE_UNKNOWN || sector == 0)
+     return NULL;
+ 
+@@ -391,7 +391,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+ 
+   newdev->modname = "geli";
+ 
+-  newdev->total_sectors = grub_disk_get_size (disk) - 1;
++  newdev->total_sectors = grub_disk_native_sectors (disk) - 1;
+   grub_memcpy (newdev->uuid, uuid, sizeof (newdev->uuid));
+   COMPILE_TIME_ASSERT (sizeof (newdev->uuid) >= 32 * 2 + 1);
+   return newdev;
+@@ -420,7 +420,7 @@ recover_key (grub_disk_t source, grub_cryptodisk_t dev)
+   if (dev->hash->mdlen > GRUB_CRYPTO_MAX_MDLEN)
+     return grub_error (GRUB_ERR_BUG, "mdlen is too long");
+ 
+-  sector = grub_disk_get_size (source);
++  sector = grub_disk_native_sectors (source);
+   if (sector == GRUB_DISK_SIZE_UNKNOWN || sector == 0)
+     return grub_error (GRUB_ERR_BUG, "not a geli");
+ 
+diff --git a/grub-core/disk/ldm.c b/grub-core/disk/ldm.c
+index 58f8a53e1..912e88255 100644
+--- a/grub-core/disk/ldm.c
++++ b/grub-core/disk/ldm.c
+@@ -821,7 +821,7 @@ grub_ldm_detect (grub_disk_t disk,
+ 	    /* LDM is never inside a partition.  */
+ 	    if (!has_ldm || disk->partition)
+ 	      continue;
+-	    sector = grub_disk_get_size (disk);
++	    sector = grub_disk_native_sectors (disk);
+ 	    if (sector == GRUB_DISK_SIZE_UNKNOWN)
+ 	      continue;
+ 	    sector--;
+@@ -938,7 +938,7 @@ grub_util_is_ldm (grub_disk_t disk)
+ 	  /* LDM is never inside a partition.  */
+ 	  if (!has_ldm || disk->partition)
+ 	    continue;
+-	  sector = grub_disk_get_size (disk);
++	  sector = grub_disk_native_sectors (disk);
+ 	  if (sector == GRUB_DISK_SIZE_UNKNOWN)
+ 	    continue;
+ 	  sector--;
+diff --git a/grub-core/disk/luks.c b/grub-core/disk/luks.c
+index aa9877b68..5fc79d880 100644
+--- a/grub-core/disk/luks.c
++++ b/grub-core/disk/luks.c
+@@ -125,7 +125,7 @@ configure_ciphers (grub_disk_t disk, const char *check_uuid,
+   newdev->offset_sectors = grub_be_to_cpu32 (header.payloadOffset);
+   newdev->source_disk = NULL;
+   newdev->log_sector_size = 9;
+-  newdev->total_sectors = grub_disk_get_size (disk) - newdev->offset_sectors;
++  newdev->total_sectors = grub_disk_native_sectors (disk) - newdev->offset_sectors;
+   grub_memcpy (newdev->uuid, uuid, sizeof (uuid));
+   newdev->modname = "luks";
+ 
+diff --git a/grub-core/disk/mdraid1x_linux.c b/grub-core/disk/mdraid1x_linux.c
+index c980feba4..38444b02c 100644
+--- a/grub-core/disk/mdraid1x_linux.c
++++ b/grub-core/disk/mdraid1x_linux.c
+@@ -111,7 +111,7 @@ grub_mdraid_detect (grub_disk_t disk,
+   grub_uint64_t size;
+   grub_uint8_t minor_version;
+ 
+-  size = grub_disk_get_size (disk);
++  size = grub_disk_native_sectors (disk);
+ 
+   /* Check for an 1.x superblock.
+    * It's always aligned to a 4K boundary
+diff --git a/grub-core/disk/mdraid_linux.c b/grub-core/disk/mdraid_linux.c
+index 11024ae31..e40216f51 100644
+--- a/grub-core/disk/mdraid_linux.c
++++ b/grub-core/disk/mdraid_linux.c
+@@ -190,7 +190,7 @@ grub_mdraid_detect (grub_disk_t disk,
+   struct grub_diskfilter_vg *ret;
+ 
+   /* The sector where the mdraid 0.90 superblock is stored, if available.  */
+-  size = grub_disk_get_size (disk);
++  size = grub_disk_native_sectors (disk);
+   if (size == GRUB_DISK_SIZE_UNKNOWN)
+     /* not 0.9x raid.  */
+     return NULL;
+diff --git a/grub-core/fs/cbfs.c b/grub-core/fs/cbfs.c
+index 857bea991..581215ef1 100644
+--- a/grub-core/fs/cbfs.c
++++ b/grub-core/fs/cbfs.c
+@@ -148,16 +148,16 @@ grub_cbfs_mount (grub_disk_t disk)
+   grub_off_t header_off;
+   struct cbfs_header head;
+ 
+-  if (grub_disk_get_size (disk) == GRUB_DISK_SIZE_UNKNOWN)
++  if (grub_disk_native_sectors (disk) == GRUB_DISK_SIZE_UNKNOWN)
+     goto fail;
+ 
+-  if (grub_disk_read (disk, grub_disk_get_size (disk) - 1,
++  if (grub_disk_read (disk, grub_disk_native_sectors (disk) - 1,
+ 		      GRUB_DISK_SECTOR_SIZE - sizeof (ptr),
+ 		      sizeof (ptr), &ptr))
+     goto fail;
+ 
+   ptr = grub_cpu_to_le32 (ptr);
+-  header_off = (grub_disk_get_size (disk) << GRUB_DISK_SECTOR_BITS)
++  header_off = (grub_disk_native_sectors (disk) << GRUB_DISK_SECTOR_BITS)
+     + (grub_int32_t) ptr;
+ 
+   if (grub_disk_read (disk, 0, header_off,
+@@ -171,16 +171,16 @@ grub_cbfs_mount (grub_disk_t disk)
+   if (!data)
+     goto fail;
+ 
+-  data->cbfs_start = (grub_disk_get_size (disk) << GRUB_DISK_SECTOR_BITS)
++  data->cbfs_start = (grub_disk_native_sectors (disk) << GRUB_DISK_SECTOR_BITS)
+     - (grub_be_to_cpu32 (head.romsize) - grub_be_to_cpu32 (head.offset));
+-  data->cbfs_end = (grub_disk_get_size (disk) << GRUB_DISK_SECTOR_BITS)
++  data->cbfs_end = (grub_disk_native_sectors (disk) << GRUB_DISK_SECTOR_BITS)
+     - grub_be_to_cpu32 (head.bootblocksize);
+   data->cbfs_align = grub_be_to_cpu32 (head.align);
+ 
+-  if (data->cbfs_start >= (grub_disk_get_size (disk) << GRUB_DISK_SECTOR_BITS))
++  if (data->cbfs_start >= (grub_disk_native_sectors (disk) << GRUB_DISK_SECTOR_BITS))
+     goto fail;
+-  if (data->cbfs_end > (grub_disk_get_size (disk) << GRUB_DISK_SECTOR_BITS))
+-    data->cbfs_end = (grub_disk_get_size (disk) << GRUB_DISK_SECTOR_BITS);
++  if (data->cbfs_end > (grub_disk_native_sectors (disk) << GRUB_DISK_SECTOR_BITS))
++    data->cbfs_end = (grub_disk_native_sectors (disk) << GRUB_DISK_SECTOR_BITS);
+ 
+   data->next_hofs = data->cbfs_start;
+ 
+diff --git a/grub-core/fs/nilfs2.c b/grub-core/fs/nilfs2.c
+index 7ed148d3b..082326f38 100644
+--- a/grub-core/fs/nilfs2.c
++++ b/grub-core/fs/nilfs2.c
+@@ -753,7 +753,7 @@ grub_nilfs2_load_sb (struct grub_nilfs2_data *data)
+     partition_size = (grub_le_to_cpu64 (data->sblock.s_dev_size)
+ 		      >> GRUB_DISK_SECTOR_BITS);
+   else
+-    partition_size = grub_disk_get_size (disk);
++    partition_size = grub_disk_native_sectors (disk);
+   if (partition_size != GRUB_DISK_SIZE_UNKNOWN)
+     {
+       /* Read second super block. */
+diff --git a/grub-core/fs/zfs/zfs.c b/grub-core/fs/zfs/zfs.c
+index 41ef0ff57..b6e1e178d 100644
+--- a/grub-core/fs/zfs/zfs.c
++++ b/grub-core/fs/zfs/zfs.c
+@@ -1175,7 +1175,7 @@ scan_disk (grub_device_t dev, struct grub_zfs_data *data,
+   desc.original = original;
+ 
+   /* Don't check back labels on CDROM.  */
+-  if (grub_disk_get_size (dev->disk) == GRUB_DISK_SIZE_UNKNOWN)
++  if (grub_disk_native_sectors (dev->disk) == GRUB_DISK_SIZE_UNKNOWN)
+     vdevnum = VDEV_LABELS / 2;
+ 
+   for (label = 0; ubbest == NULL && label < vdevnum; label++)
+@@ -1184,7 +1184,7 @@ scan_disk (grub_device_t dev, struct grub_zfs_data *data,
+ 	= label * (sizeof (vdev_label_t) >> SPA_MINBLOCKSHIFT)
+ 	+ ((VDEV_SKIP_SIZE + VDEV_BOOT_HEADER_SIZE) >> SPA_MINBLOCKSHIFT)
+ 	+ (label < VDEV_LABELS / 2 ? 0 : 
+-	   ALIGN_DOWN (grub_disk_get_size (dev->disk), sizeof (vdev_label_t))
++	   ALIGN_DOWN (grub_disk_native_sectors (dev->disk), sizeof (vdev_label_t))
+ 	   - VDEV_LABELS * (sizeof (vdev_label_t) >> SPA_MINBLOCKSHIFT));
+ 
+       /* Read in the uberblock ring (128K). */
+diff --git a/grub-core/kern/disk.c b/grub-core/kern/disk.c
+index ffb09c8ee..e1b0e073e 100644
+--- a/grub-core/kern/disk.c
++++ b/grub-core/kern/disk.c
+@@ -533,7 +533,7 @@ grub_disk_read (grub_disk_t disk, grub_disk_addr_t sector,
+ }
+ 
+ grub_uint64_t
+-grub_disk_get_size (grub_disk_t disk)
++grub_disk_native_sectors (grub_disk_t disk)
+ {
+   if (disk->partition)
+     return grub_partition_get_len (disk->partition);
+diff --git a/grub-core/kern/mips/arc/init.c b/grub-core/kern/mips/arc/init.c
+index 3834a1490..2ed3ff319 100644
+--- a/grub-core/kern/mips/arc/init.c
++++ b/grub-core/kern/mips/arc/init.c
+@@ -430,7 +430,7 @@ grub_machine_get_bootlocation (char **device, char **path)
+     }
+ 
+   if (poff == 0
+-      && pend == grub_disk_get_size (parent))
++      && pend == grub_disk_native_sectors (parent))
+     {
+       grub_disk_close (parent);
+       *device = dname;
+diff --git a/grub-core/normal/misc.c b/grub-core/normal/misc.c
+index 435cd9234..8bb6da31f 100644
+--- a/grub-core/normal/misc.c
++++ b/grub-core/normal/misc.c
+@@ -176,14 +176,14 @@ grub_normal_print_device_info (const char *name)
+ 		     (grub_partition_get_start (dev->disk->partition) & 1) ? ".5" : "" );
+       else
+ 	grub_printf_ (N_(" - Sector size %uB"), 1 << dev->disk->log_sector_size);
+-      if (grub_disk_get_size (dev->disk) == GRUB_DISK_SIZE_UNKNOWN)
++      if (grub_disk_native_sectors (dev->disk) == GRUB_DISK_SIZE_UNKNOWN)
+ 	grub_puts_ (N_(" - Total size unknown"));
+       else
+ 	grub_printf (_(" - Total size %llu%sKiB"),
+-		     (unsigned long long) (grub_disk_get_size (dev->disk) >> 1),
++		     (unsigned long long) (grub_disk_native_sectors (dev->disk) >> 1),
+ 		     /* TRANSLATORS: Replace dot with appropriate decimal separator for
+ 			your language.  */
+-		     (grub_disk_get_size (dev->disk) & 1) ? _(".5") : "");
++		     (grub_disk_native_sectors (dev->disk) & 1) ? _(".5") : "");
+     }
+ 
+   if (dev)
+diff --git a/grub-core/osdep/windows/platform.c b/grub-core/osdep/windows/platform.c
+index 1ef86bf58..253f8d101 100644
+--- a/grub-core/osdep/windows/platform.c
++++ b/grub-core/osdep/windows/platform.c
+@@ -371,7 +371,7 @@ grub_install_register_efi (grub_device_t efidir_grub_dev,
+ 
+   hddp->partition_start = grub_partition_get_start (efidir_grub_dev->disk->partition)
+     >> (efidir_grub_dev->disk->log_sector_size - GRUB_DISK_SECTOR_BITS);
+-  hddp->partition_size = grub_disk_get_size (efidir_grub_dev->disk)
++  hddp->partition_size = grub_disk_native_sectors (efidir_grub_dev->disk)
+     >> (efidir_grub_dev->disk->log_sector_size - GRUB_DISK_SECTOR_BITS);
+ 
+   pathptr = hddp + 1;
+diff --git a/include/grub/disk.h b/include/grub/disk.h
+index 132a1bb75..0fb727d3d 100644
+--- a/include/grub/disk.h
++++ b/include/grub/disk.h
+@@ -171,7 +171,7 @@ typedef struct grub_disk_memberlist *grub_disk_memberlist_t;
+ 
+ #define GRUB_DISK_MAX_MAX_AGGLOMERATE ((1 << (30 - GRUB_DISK_CACHE_BITS - GRUB_DISK_SECTOR_BITS)) - 1)
+ 
+-/* Return value of grub_disk_get_size() in case disk size is unknown. */
++/* Return value of grub_disk_native_sectors() in case disk size is unknown. */
+ #define GRUB_DISK_SIZE_UNKNOWN	 0xffffffffffffffffULL
+ 
+ /* Convert to GRUB native disk sized sector from disk sized sector. */
+@@ -219,7 +219,7 @@ extern grub_err_t (*EXPORT_VAR(grub_disk_write_weak)) (grub_disk_t disk,
+ 						       const void *buf);
+ 
+ 
+-grub_uint64_t EXPORT_FUNC(grub_disk_get_size) (grub_disk_t disk);
++grub_uint64_t EXPORT_FUNC(grub_disk_native_sectors) (grub_disk_t disk);
+ 
+ #if DISK_CACHE_STATS
+ void
+diff --git a/util/grub-install.c b/util/grub-install.c
+index a35a2e2e8..f9f8ee7b2 100644
+--- a/util/grub-install.c
++++ b/util/grub-install.c
+@@ -748,7 +748,7 @@ is_prep_empty (grub_device_t dev)
+   grub_disk_addr_t dsize, addr;
+   grub_uint32_t buffer[32768];
+ 
+-  dsize = grub_disk_get_size (dev->disk);
++  dsize = grub_disk_native_sectors (dev->disk);
+   for (addr = 0; addr < dsize;
+        addr += sizeof (buffer) / GRUB_DISK_SECTOR_SIZE)
+     {
+diff --git a/util/grub-probe.c b/util/grub-probe.c
+index cbe6ed94c..c08e46bbb 100644
+--- a/util/grub-probe.c
++++ b/util/grub-probe.c
+@@ -398,7 +398,7 @@ probe (const char *path, char **device_names, char delim)
+ 	  if (! dev || !dev->disk)
+ 	    grub_util_error ("%s", grub_errmsg);
+ 
+-	  dsize = grub_disk_get_size (dev->disk);
++	  dsize = grub_disk_native_sectors (dev->disk);
+ 	  for (addr = 0; addr < dsize;
+ 	       addr += sizeof (buffer) / GRUB_DISK_SECTOR_SIZE)
+ 	    {
+-- 
+2.27.0
 
-You can for example just use `git commit --signoff` when creating the
-commit. There's also `git rebase --signoff` to add SOBs for rebased
-patches if they don't have one yet. If RBs come in during review, I
-typically just `git rebase --interactive` and `r` commits to add the
-trailing RBs.
-
-Patrick
-
---aFFgj6KNWtUaCt6r
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEF9hrgiFbCdvenl/rVbJhu7ckPpQFAl/PxrQACgkQVbJhu7ck
-PpS/5RAAiZGi/ow2EBdKsw5Cn6WbuJmdS339O4NYHg5rKkpkyMq9/CI/yXZOGJSg
-M9Ln6c8gbaggoLZyY8YnLF63BoAnnAFlj+ZBBBWYv8rL4Oh3EldqS5dsckvRMjTP
-oU/e1lZAoM1qqwyZFKFU1BcUTiQsW39l83r646+uwOIUP3cIuvU4xx5bXvOGRBS7
-FPjxgdwSP3nJAbY7DsNfBODyf0hu4zSYaVUt2VKpZVXW5P3Q6BZqPhOICcnNhCIs
-/kV7wGnHRkUq9lpnQqYuLl6UY7j2BTmJqYYH5GSEa7Gr1bmUnhKWaq9AasKAOEOc
-H7xnBDQTuIXNLqcOsVFT7Igb1TG7qXLRIMFxCy8UILLZlvLZ1VjXDkMwnWSForSd
-Nj9S2qIUeA1y0vnGFUEoiwNbXcqUdhQtk+Ael3Vevn1j6vUWtBBCm+2K+ecjkCbT
-mOFzeobp6aKvTNMCT3NkYibfEpjDlzxg+lqDr/RI6eaODv22rmJJVdyQ5cCXKOkK
-fMHi/OfI2CHHnjXC0ewdrMnypb7iRy8I4QP6X8trBxkl0haWROPQURzQax3fL9UB
-iFrak38ru1epu9YXJi4QIPY0K/WA9bV+6rBbPskBSPMgggCbmtHChZnmPM5MbalB
-Rcaugv881/kXDg1iEXiBcvRD6DuHsCX2TOUb7CyBwuDeSDEQsGU=
-=4VDR
------END PGP SIGNATURE-----
-
---aFFgj6KNWtUaCt6r--
 
