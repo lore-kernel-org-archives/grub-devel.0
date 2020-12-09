@@ -1,72 +1,67 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmll0-0005A7-2G
-	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2020 17:46:54 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:36956)
+	id 1kmpOY-00050C-K3
+	for mharc-grub-devel@gnu.org; Tue, 08 Dec 2020 21:39:58 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33486)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kmlkv-000563-V7
- for grub-devel@gnu.org; Tue, 08 Dec 2020 17:46:49 -0500
-Received: from mail-oi1-x244.google.com ([2607:f8b0:4864:20::244]:40266)
+ (Exim 4.90_1) (envelope-from <jordan@getseam.com>)
+ id 1kmpOX-0004zr-6T
+ for grub-devel@gnu.org; Tue, 08 Dec 2020 21:39:57 -0500
+Received: from mail-il1-x144.google.com ([2607:f8b0:4864:20::144]:39954)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <development@efficientek.com>)
- id 1kmlke-0000m5-EK
- for grub-devel@gnu.org; Tue, 08 Dec 2020 17:46:49 -0500
-Received: by mail-oi1-x244.google.com with SMTP id p126so310450oif.7
- for <grub-devel@gnu.org>; Tue, 08 Dec 2020 14:46:31 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <jordan@getseam.com>)
+ id 1kmpOV-0004ml-5a
+ for grub-devel@gnu.org; Tue, 08 Dec 2020 21:39:56 -0500
+Received: by mail-il1-x144.google.com with SMTP id g1so179271ilk.7
+ for <grub-devel@gnu.org>; Tue, 08 Dec 2020 18:39:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=efficientek-com.20150623.gappssmtp.com; s=20150623;
- h=from:to:cc:subject:date:message-id:in-reply-to:references
- :mime-version:content-transfer-encoding;
- bh=TSPEMsV7gUBu6NWI9TRjJyLZgdA73FYANQ4T9oQkJ3k=;
- b=bdt2032nbJBQ/VBz/ioeoc+MBa+97ekMJgYxG5e+4IkUgUGWdixeu2NMzHDV8PAM9s
- dq/6nv9T8/iawBOUcdSGip96OVj+ui/15VpiWOROY0fmTodnAiDDGNUpKWDkqSFdsgyi
- XbMXRzH0mwCRnf9csDQ1ElKKPYPL1iLzW0yis5aAf4ju4C+xRWGFlzyM7Q3aJ9WqKtGK
- Imqjt/ccX+Wuhu0UhBrWXeonj8kkKFq/Q1xPMUOOfYt+qL0oqO7P2mx3HzVkkrV35A7m
- /riDVgPanHcSiPk0uGlokY/3us593vqUBRFuqTC8cZugfdSqs8400/d3JCAtvv6+Shbb
- KU0w==
+ d=getseam-com.20150623.gappssmtp.com; s=20150623;
+ h=from:content-transfer-encoding:mime-version:subject:message-id:date
+ :to; bh=Wn1klDB2tIBS+JUtI0GTAYzyUziV0Xt24HOe4TyLUCA=;
+ b=VU9sEnzofGaHy7QRnP4YxSeMTu/44XArFpxW0b+i8gp+PJW5TAaix8WlXrxk2Idd2I
+ 19L+q27+xg7ivy2jx1Qe4ZvN5KA0RXGT5IfS6E9JP7odnJIjyQN9FOXKQtbPZOrZWbnX
+ dIld+3gP7JnfYh2JyL0z8iHJtnte2c5ZzQetI1c1jGm/oZ9Ph75bhEzm1hKGrZJwYTh3
+ gmVXYj40Z8h5ws1CT8ORt7xLYJBTkXMJHSmWyh+6bObFDsxoVqnfJuewcaytLs23QaBG
+ 6rxUqPZL/ecOwqtvm9yZG9Loj2Wi4oWbRG1Bjip/kWTeI/ys3Zzp0SuwvsLX2Pxza2bU
+ EsFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:from:to:cc:subject:date:message-id:in-reply-to
- :references:mime-version:content-transfer-encoding;
- bh=TSPEMsV7gUBu6NWI9TRjJyLZgdA73FYANQ4T9oQkJ3k=;
- b=Pr4gJuq4WiKx/TozzWD2zVdQ4n50lJRKQTLozdAh8dRYV1mLzmYTRUXTKbcm/RD1E4
- OcgI8ImOPF0c2cnG77ya8mOibcfaEBkuTJpOL1ysgBz7uK+Ndd9bTYTCd/fCu+FiF5c4
- GTE0h7gXK8GB93nn0ZxRrOL041hn7WpWf5AqiGZemWKvlPo8HaukKkQCijXeH1EeYf3a
- /af0v7KqtGZnqWQJHsWbuzfyIKvcV0mjJ2GfVa9BY5U+YsKWLlgy/Xqk7f8zMYVQbfqX
- BzRi8ZQudnyNQrXnaODzebMWI/jXvE2uW1b0jn7/EdeoOvzo3+uy5ABUVEaoU3JcvhMH
- KkUQ==
-X-Gm-Message-State: AOAM5331jSIJJCWo/j4qrLkc0CRos0eFbQGSO+pnGJWUQTvntZM8Em8p
- JX5McJsEFQcEaXpaDmuLlO5rAkYmUWJRjA==
-X-Google-Smtp-Source: ABdhPJxE7kfepYUl6xVRzisjNv4YjZCYmX+kkGQChzN+281beB3cLXD2w4/mCt1m7oh/zJSB1/9EqA==
-X-Received: by 2002:aca:d06:: with SMTP id 6mr111347oin.13.1607467591132;
- Tue, 08 Dec 2020 14:46:31 -0800 (PST)
-Received: from crass-HP-ZBook-15-G2.attlocal.net ([136.49.211.192])
- by smtp.gmail.com with ESMTPSA id v8sm45538otp.10.2020.12.08.14.46.30
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2020 14:46:30 -0800 (PST)
-From: Glenn Washburn <development@efficientek.com>
+ h=x-gm-message-state:from:content-transfer-encoding:mime-version
+ :subject:message-id:date:to;
+ bh=Wn1klDB2tIBS+JUtI0GTAYzyUziV0Xt24HOe4TyLUCA=;
+ b=tmIKK0urD8AtmVM2CuxFM4MnW8MLmYNoiuO2RXTdw4mMF0zOMUI65Q2kVUNBW6gaha
+ dH1V8WRxuMGi9eruLzjiMVTc/Q8oQhVZgKrgc7FynK45w7I1hvevZCXQbvy0379zZMIT
+ LRWo737KNK9k2dj4/k97zD7z6jM40NXyiNnDk2VQ4rNt3gOjvR2SEKkxwC8Y2fg0iBEt
+ DG9uTH/HVY8oW3DrlD5dTlhGJ0cRIf98Ai8Fh3T18mpSOMDS9Sll6YUemg6S5Bv9GtJH
+ xNccEZE0n0TEEiGgsuf9cBPS31qzo7FFZG/LWl+poVJLzfM62Ns2qMkxeUimz4vMxfH6
+ tTLg==
+X-Gm-Message-State: AOAM530p7oHJDWBMY+foodSG8pSbg7oeeBHalLbpfIkCuVkZgRJRM4lG
+ buHQuhqJNtJJ1Iev2+0+qa3vwv4GrgIYHNsL
+X-Google-Smtp-Source: ABdhPJy/rIhNOuRsXMfRhtiVA2Ish4fQlaQAhTu/aTGe5tXpXXWWGOYT1ww9JFACSSmyEIg1oe5Uvw==
+X-Received: by 2002:a92:cccd:: with SMTP id u13mr200490ilq.273.1607481593275; 
+ Tue, 08 Dec 2020 18:39:53 -0800 (PST)
+Received: from dorothy.webb.haus ([24.148.31.157])
+ by smtp.gmail.com with ESMTPSA id l23sm24837iob.42.2020.12.08.18.39.51
+ for <grub-devel@gnu.org>
+ (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+ Tue, 08 Dec 2020 18:39:52 -0800 (PST)
+From: Jordan Webb <jordan@getseam.com>
+Content-Type: text/plain;
+	charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0 (Mac OS X Mail 14.0 \(3654.20.0.2.21\))
+Subject: [PATCH] efi: Copy load_options into environment
+Message-Id: <DA2FCCD2-34F3-4D61-91F7-CB8093253ECB@getseam.com>
+Date: Tue, 8 Dec 2020 20:39:50 -0600
 To: grub-devel@gnu.org
-Cc: Patrick Steinhardt <ps@pks.im>, Daniel Kiper <dkiper@net-space.pl>,
- Glenn Washburn <development@efficientek.com>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Subject: [PATCH v8 18/18] luks2: Use grub_log2ull to calculate log_sector_size
- and improve readability
-Date: Tue,  8 Dec 2020 16:45:49 -0600
-Message-Id: <baa1de1272a5612778d8e0a8498899f100780f61.1607466704.git.development@efficientek.com>
-X-Mailer: git-send-email 2.27.0
-In-Reply-To: <cover.1607466704.git.development@efficientek.com>
-References: <cover.1604723348.git.development@efficientek.com>
- <cover.1607466704.git.development@efficientek.com>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::244;
- envelope-from=development@efficientek.com; helo=mail-oi1-x244.google.com
+X-Mailer: Apple Mail (2.3654.20.0.2.21)
+Received-SPF: none client-ip=2607:f8b0:4864:20::144;
+ envelope-from=jordan@getseam.com; helo=mail-il1-x144.google.com
 X-Spam_score_int: -18
 X-Spam_score: -1.9
 X-Spam_bar: -
 X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
- DKIM_VALID=-0.1, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=ham autolearn_force=no
+ DKIM_VALID=-0.1, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ SPF_NONE=0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -79,29 +74,61 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Tue, 08 Dec 2020 22:46:50 -0000
+X-List-Received-Date: Wed, 09 Dec 2020 02:39:57 -0000
 
-Signed-off-by: Glenn Washburn <development@efficientek.com>
-Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
+When GRUB is loaded as an EFI application, it will copy the EFI
+LoadOptions into an environment variable called "efi_load_options" and
+export it.
+
+My use case for this is to pass along arguments generated by the
+Raspberry Pi's internal bootloader from U-Boot to GRUB to a Linux
+kernel, but I think it's something that could be generally useful to
+other people doing interesting things in EFI environments.
 ---
- grub-core/disk/luks2.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ grub-core/kern/efi/init.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/grub-core/disk/luks2.c b/grub-core/disk/luks2.c
-index c737797b9..31b51f1d4 100644
---- a/grub-core/disk/luks2.c
-+++ b/grub-core/disk/luks2.c
-@@ -642,8 +642,7 @@ luks2_recover_key (grub_disk_t source,
- 
-       /* Set up disk according to keyslot's segment. */
-       crypt->offset_sectors = grub_divmod64 (segment.offset, segment.sector_size, NULL);
--      crypt->log_sector_size = sizeof (unsigned int) * 8
--		- __builtin_clz ((unsigned int) segment.sector_size) - 1;
-+      crypt->log_sector_size = grub_log2ull (segment.sector_size);
-       /* Set to the source disk size, which is the maximum we allow. */
-       max_crypt_sectors = grub_disk_convert_sector(source,
- 						   source->total_sectors,
--- 
-2.27.0
+diff --git a/grub-core/kern/efi/init.c b/grub-core/kern/efi/init.c
+index 2c31847bf..29281c3c5 100644
+--- a/grub-core/kern/efi/init.c
++++ b/grub-core/kern/efi/init.c
+@@ -17,6 +17,7 @@
+  *  along with GRUB.  If not, see <http://www.gnu.org/licenses/>.
+  */
+=20
++#include <grub/charset.h>
+ #include <grub/efi/efi.h>
+ #include <grub/efi/console.h>
+ #include <grub/efi/disk.h>
+@@ -31,6 +32,10 @@ grub_addr_t grub_modbase;
+ void
+ grub_efi_init (void)
+ {
++  grub_efi_loaded_image_t *image =3D NULL;
++  int len;
++  char *load_options;
++
+   grub_modbase =3D grub_efi_modules_addr ();
+   /* First of all, initialize the console so that GRUB can display
+      messages.  */
+@@ -43,6 +48,14 @@ grub_efi_init (void)
+ 	      0, 0, 0, NULL);
+=20
+   grub_efidisk_init ();
++
++  /* Copy EFI load options into environment */
++  image =3D grub_efi_get_loaded_image (grub_efi_image_handle);
++  len =3D image->load_options_size / sizeof (grub_efi_char16_t);
++  load_options =3D grub_malloc (len * sizeof (char));
++  *grub_utf16_to_utf8 ((grub_uint8_t *) load_options, =
+image->load_options, len) =3D '\0';
++  grub_env_set("efi_load_options", load_options);
++  grub_env_export("efi_load_options");
+ }
+=20
+ void (*grub_efi_net_config) (grub_efi_handle_t hnd,
+--=20
+2.24.3 (Apple Git-128)
+
 
 
