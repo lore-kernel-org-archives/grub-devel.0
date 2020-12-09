@@ -1,57 +1,38 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmwsq-0004eR-43
-	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2020 05:39:44 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44978)
+	id 1kmziT-0002dH-VA
+	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2020 08:41:13 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:60098)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <dimitri.ledkov@surgut.co.uk>)
- id 1kmwso-0004dN-SL
- for grub-devel@gnu.org; Wed, 09 Dec 2020 05:39:42 -0500
-Received: from mail-oo1-f65.google.com ([209.85.161.65]:36276)
- by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <dimitri.ledkov@surgut.co.uk>)
- id 1kmwsl-0007vF-L2
- for grub-devel@gnu.org; Wed, 09 Dec 2020 05:39:41 -0500
-Received: by mail-oo1-f65.google.com with SMTP id j8so263925oon.3
- for <grub-devel@gnu.org>; Wed, 09 Dec 2020 02:39:37 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20161025;
- h=x-gm-message-state:mime-version:references:in-reply-to:from:date
- :message-id:subject:to:cc;
- bh=t2aQiVMKHH/hedl1JawR4LqFwXNmdJYyCSNWKxg1lmU=;
- b=a99Y75za9xibNqcef+NERO4vkkHlrA//41et/Ema8sFFjcQPYMoelYmuwewQ/2DmSZ
- rntAbRqlh6L6TNXByQiaNxvGu097xTq+3245mZi4+dW0q5nrxrI6rwrLo95mpZtPmJd3
- m9cL7IrRcIefDrFX0o2ssoaT7QKb5BMG5Is5Y2GQDDl3/r6w7qil6wXMPQpBfwktRIqJ
- C7orY3bj/wxdIPN+VVFnrV0in4K11FgbHaB54I/yL3pi8RuGxLPfXpoBa8QhJ3tqPwft
- oWIrF3cOM+RALBPkBdJ8GypNHn+JXbR1KUa0iqw7Z4sowHfo8kUZiF9eDhTB2DfW/9KL
- 39iQ==
-X-Gm-Message-State: AOAM5319MnNhELvnPPhK4+psc1Ki+gJMjjyt9EKaD3cEPGsQKwE5b0zU
- BTyvrkopEHBUvs/3ynWKxsstBHVxYeHpucuLCHDCBQ==
-X-Google-Smtp-Source: ABdhPJw9Z9jubmQNvBGX2KrOuOWZvhtp5L1UqYTNHFX22sJXca1VkSSRGKRuk4r2KRygAZgE+joaLTLNQvcHYPhT9OI=
-X-Received: by 2002:a4a:4046:: with SMTP id n67mr1219091ooa.91.1607510376213; 
- Wed, 09 Dec 2020 02:39:36 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1kmziR-0002b7-Nb
+ for grub-devel@gnu.org; Wed, 09 Dec 2020 08:41:11 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:47084)
+ by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
+ (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
+ id 1kmziO-00042K-Hj
+ for grub-devel@gnu.org; Wed, 09 Dec 2020 08:41:11 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:58986 "EHLO
+ tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
+ id S2087545AbgLINlA (ORCPT <rfc822;grub-devel@gnu.org>);
+ Wed, 9 Dec 2020 14:41:00 +0100
+X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
+ as: dkiper
+Date: Wed, 9 Dec 2020 14:40:56 +0100
+From: Daniel Kiper <dkiper@net-space.pl>
+To: grub-devel@gnu.org
+Subject: [ANNOUNCEMENT] Together We Sink or Swim: Plugging the BootHole
+Message-ID: <20201209134056.tovrux3cda5mmh7p@tomti.i.net-space.pl>
 MIME-Version: 1.0
-References: <20200825233820.315098-1-xnox@ubuntu.com>
- <20201207123728.100393-1-xnox@ubuntu.com>
- <20201208031700.GA10094@mercury>
- <CANBHLUgV2h5JoXyx7LhDNm2WmD89o=0N-xotOpMSZFzm6L9X6Q@mail.gmail.com>
- <20201209051516.GA6273@mercury>
-In-Reply-To: <20201209051516.GA6273@mercury>
-From: Dimitri John Ledkov <xnox@ubuntu.com>
-Date: Wed, 9 Dec 2020 10:39:24 +0000
-Message-ID: <CANBHLUigo1Be_xAvp9bndm-OaX7ePc6hmVOoGz-046r8RUHtPg@mail.gmail.com>
-Subject: Re: [PATCHv2] grub-install: Add backup and restore
-To: Michael Chang <mchang@suse.com>
-Cc: The development of GNU GRUB <grub-devel@gnu.org>
-Content-Type: text/plain; charset="UTF-8"
-Received-SPF: pass client-ip=209.85.161.65;
- envelope-from=dimitri.ledkov@surgut.co.uk; helo=mail-oo1-f65.google.com
-X-Spam_score_int: -15
-X-Spam_score: -1.6
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: NeoMutt/20170113 (1.7.2)
+Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
+ helo=dibed.net-space.pl
+X-Spam_score_int: -18
+X-Spam_score: -1.9
 X-Spam_bar: -
-X-Spam_report: (-1.6 / 5.0 requ) BAYES_00=-1.9,
- HEADER_FROM_DIFFERENT_DOMAINS=0.25, RCVD_IN_DNSWL_NONE=-0.0001,
- RCVD_IN_MSPIKE_H3=0.001, RCVD_IN_MSPIKE_WL=0.001, SPF_HELO_NONE=0.001,
- SPF_PASS=-0.001 autolearn=no autolearn_force=no
+X-Spam_report: (-1.9 / 5.0 requ) BAYES_00=-1.9, SPF_HELO_NONE=0.001,
+ SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
@@ -64,335 +45,14 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Dec 2020 10:39:43 -0000
+X-List-Received-Date: Wed, 09 Dec 2020 13:41:11 -0000
 
 Hi,
 
-On Wed, 9 Dec 2020 at 05:15, Michael Chang <mchang@suse.com> wrote:
->
-> On Tue, Dec 08, 2020 at 05:58:40AM +0000, Dimitri John Ledkov wrote:
-> > On Tue, 8 Dec 2020, 03:17 Michael Chang, <mchang@suse.com> wrote:
-> >
-> > > On Mon, Dec 07, 2020 at 12:37:28PM +0000, Dimitri John Ledkov wrote:
-> > > > Refactor clean_grub_dir to create a backup of all the files, instead
-> > > > of just irrevocably removing them as the first action. If available,
-> > > > register on_exit handle to restore the backup if any errors occur, or
-> > > > remove the backup if everything was successful. If on_exit is not
-> > > > available, the backup remains on disk for manual recovery.
-> > > >
-> > > > This allows safer upgrades of MBR & modules, such that
-> > > > modules/images/fonts/translations are consistent with MBR in case of
-> > > > errors. For example accidental grub-install /dev/non-existent-disk
-> > > > currently clobbers and upgrades modules in /boot/grub, despite not
-> > > > actually updating any MBR. This increases peak disk-usage slightly, by
-> > > > requiring temporarily twice the disk space to complete grub-install.
-> > >
-> > > I'd love to have the described problem fixed too, as it helps a lot in
-> > > the update path to survive grub-install error which can be contributed
-> > > by many different reasons, even though grub has to stay with old version
-> > > but still much better than unbootable system.
-> > >
-> > > But here I have a concern, as to what will happen if the error comes
-> > > after image installation ? For example, the efibootmgr may fail to
-> > > register boot entry after copying the images to efi partition. It looks
-> > > to me that the restoring backup would be triggerd incorrectly for the
-> > > new image to load restored old backups.
-> > >
-> > > Would you please help to clarify that ?
-> > >
-> >
-> >
-> > On Ubuntu we install secureboot signed prebuilt EFI images only which
-> > prohibit module loading. Hence usually it is irrelevant if the EFI grub
-> > modules are old or new.
-> >
-> > And we do not call efibootmgr at all, as it does excessive writes to
-> > efivars. Instead we don't even try to update efivars if there is no need.
-> > It was submitted to this mailing list but I am not sure on the acceptance
-> > status https://lists.gnu.org/archive/html/grub-devel/2019-03/msg00123.html
-> >
-> > Above two things make EFI updates less fatal, as it is harder for a
-> > prebuilt signed grub, which does not use modules, to fail booting. Unlike
-> > i386-pc case.
->
-> My concern is exactly that these are not upstreamed yet so accepting the
-> patch would be premature. Either it has to be adapted to satisfy the
-> expected behavior of existing codebase or wait until those dependent
-> patches gets merged.
->
+I would like to invite you to the "Together We Sink or Swim: Plugging the
+BootHole" presentation which will be done under Ubuntu Masters umbrella,
+this Thursday, 10th of December, at 18:00 UTC. More information you can
+find here: https://www.brighttalk.com/webcast/6793/453235
 
-this patch does not depend on efivars patch behaviour, and is useful
-with either efibootmgr or efivars codepath. If either way to update
-EFI vars fails, rollback is performed.
-
-> Besides, other architecture like openfirmware would update nvram in a
-> similar fashion to uefi but cannot be covered by the aforementioned
-> efivars enhacement patch.
->
-
-If nvram update of openfirmware fails, modules which are copied over
-first must too be rolled backed. In case of failures there is no way
-to know for sure which state to take, but it is safer to revert.
-
-> >
-> > And to answer your immediate question - the new EFI image will be used for
-> > boot without rolling back.
-> >
-> > Also, I am not sure how everyone installs signed grubs. Thus adding support
-> > for ESP backup and restore might be futile upstream. As far as I can tell
-> > it is safe to call grub-install on Ubuntu, whereas it might not be on other
-> > distros. As Ubuntu preserves / reinstalls signed grub EFI images, instead
-> > of generating a new random one and putting it on ESP thus causing failure
-> > to boot with secureboot due to effectively replacing signed grub with an
-> > unsigned one. And for resilient boot we have support for maintaining and
-> > synchronising multiple ESP for Linux raid.
->
-> Installing signed grub can happen in parallel with any unsigned one
-> installed by grub-install as long as they didn't overlap in the position
-> on EFI System partition. For that matters the efibootmgr is used to
-> manage them.
->
-> The signed grub is so far not controlled by grub-install, so should be
-> disregared at this moment. The entire backup/recovery should be done
-> only for those made aware by grub-install.
->
-
-This patch so far only manages things that are done grub-install,
-precisely as you desire.
-
-> >
-> > I kind of wish we'd prebuilt more core images at package build time and
-> > simply copy them around. Not just the ones that have signing. Instead of
-> > invoking mkimage on every installed system.
-> >
-> > Nonetheless, it should be possible to hook up more files and directories to
-> > perform backup, cleanup and restore on. Is there is a desire. The function
-> > calls simply need to be added in the appropriate places.
->
-> IMHO the hook should be unregistered right after the state is considered
-> complete for new image and modules, or it would be triggered
-> inadvertently if any error comes after that and hence render the system
-> incompete again by restoring old backup.
->
-
-At the moment grub-install roughly updates /boot/grub things first,
-then writes out things to MBR, nvram, then completes things like
-efibootmgr.
-
-It is explicit that any failure of any step is treated as an overall failure.
-
-Even things like removing, and re-adding identical efibootmgr variable
-entry. Which was explicitly changed to ensure that efibootmgr are
-treated as failure of grub-install.
-
-We must never ignore failures.
-
-And at every stage that it fails it leaves things as they are. For
-fresh installs it doesn't quite matter, but for upgrades it leaves
-things in an arbitrary inconsistent state. Typically with modules
-updated first and aborting upon failure to update MBR/nvram and the
-like.
-
-If everything is successful, this patch does not change the end state
-after grub-install completes.
-
-In case of errors, with this patch, an attempt is made to ensure that
-state is reverted back to what it was before the unsuccessful attempt
-was started. As much as possible. In the same way one would rollback
-an SQL transaction.
-
-Overall this is an improvement, and whilst not perfect/complete it is
-already useful at preventing unbootable machines especially when APIs
-between core & modules have changed.
-
-> Thanks,
-> Michael
->
-> >
-> >
-> > > >
-> > > > Also add modinfo.sh to the cleanup/backup/restore codepath, to ensure
-> > > > it is also cleaned / backed up / restored.
-> > > >
-> > > > Signed-off-by: Dimitri John Ledkov <xnox@ubuntu.com>
-> > > > ---
-> > > >
-> > > >  Changes since v1: as reported on linux-ext4 mailing list and debugged
-> > > >  by Colin Watson, the grub_util_path_concat_ext call was incorrect in
-> > > >  the restore backup case as there was no extention needed. Instead the
-> > > >  call is corrected to just grub_util_path_concat.
-> > > >
-> > > >  This patch is now shipped in Ubuntu & Debian in multiple series. It
-> > > >  would be nice to have this merged upstream, as it greatly improves
-> > > >  grub upgrades and prevents missmatches of MBR & modules.
-> > > >
-> > > >  configure.ac               |   2 +-
-> > > >  util/grub-install-common.c | 105 +++++++++++++++++++++++++++++++------
-> > > >  2 files changed, 91 insertions(+), 16 deletions(-)
-> > > >
-> > > > diff --git a/configure.ac b/configure.ac
-> > > > index 7c10a4db7..71cd414c3 100644
-> > > > --- a/configure.ac
-> > > > +++ b/configure.ac
-> > > > @@ -419,7 +419,7 @@ else
-> > > >  fi
-> > > >
-> > > >  # Check for functions and headers.
-> > > > -AC_CHECK_FUNCS(posix_memalign memalign getextmntent)
-> > > > +AC_CHECK_FUNCS(posix_memalign memalign getextmntent on_exit)
-> > > >  AC_CHECK_HEADERS(sys/param.h sys/mount.h sys/mnttab.h limits.h)
-> > > >
-> > > >  # glibc 2.25 still includes sys/sysmacros.h in sys/types.h but emits
-> > > deprecation
-> > > > diff --git a/util/grub-install-common.c b/util/grub-install-common.c
-> > > > index 277eaf4e2..74584b92b 100644
-> > > > --- a/util/grub-install-common.c
-> > > > +++ b/util/grub-install-common.c
-> > > > @@ -185,38 +185,113 @@ grub_install_mkdir_p (const char *dst)
-> > > >    free (t);
-> > > >  }
-> > > >
-> > > > +static int
-> > > > +strcmp_ext (const char *a, const char *b, const char *ext)
-> > > > +{
-> > > > +  char *bsuffix = grub_util_path_concat_ext (1, b, ext);
-> > > > +  int r = strcmp (a, bsuffix);
-> > > > +  free (bsuffix);
-> > > > +  return r;
-> > > > +}
-> > > > +
-> > > > +enum clean_grub_dir_mode
-> > > > +{
-> > > > +  CLEAN = 0,
-> > > > +  CLEAN_BACKUP = 1,
-> > > > +  CREATE_BACKUP = 2,
-> > > > +  RESTORE_BACKUP = 3,
-> > > > +};
-> > > > +
-> > > >  static void
-> > > > -clean_grub_dir (const char *di)
-> > > > +clean_grub_dir_real (const char *di, enum clean_grub_dir_mode mode)
-> > > >  {
-> > > >    grub_util_fd_dir_t d;
-> > > >    grub_util_fd_dirent_t de;
-> > > > +  char suffix[2] = "";
-> > > > +
-> > > > +  if ((mode == CLEAN_BACKUP) || (mode == RESTORE_BACKUP))
-> > > > +    {
-> > > > +      strcpy (suffix, "-");
-> > > > +    }
-> > > >
-> > > >    d = grub_util_fd_opendir (di);
-> > > >    if (!d)
-> > > > -    grub_util_error (_("cannot open directory `%s': %s"),
-> > > > -                  di, grub_util_fd_strerror ());
-> > > > +    {
-> > > > +      if (mode == CLEAN_BACKUP)
-> > > > +     return;
-> > > > +      grub_util_error (_("cannot open directory `%s': %s"),
-> > > > +                    di, grub_util_fd_strerror ());
-> > > > +    }
-> > > >
-> > > >    while ((de = grub_util_fd_readdir (d)))
-> > > >      {
-> > > >        const char *ext = strrchr (de->d_name, '.');
-> > > > -      if ((ext && (strcmp (ext, ".mod") == 0
-> > > > -                || strcmp (ext, ".lst") == 0
-> > > > -                || strcmp (ext, ".img") == 0
-> > > > -                || strcmp (ext, ".mo") == 0)
-> > > > -        && strcmp (de->d_name, "menu.lst") != 0)
-> > > > -       || strcmp (de->d_name, "efiemu32.o") == 0
-> > > > -       || strcmp (de->d_name, "efiemu64.o") == 0)
-> > > > +      if ((ext && (strcmp_ext (ext, ".mod", suffix) == 0
-> > > > +                || strcmp_ext (ext, ".lst", suffix) == 0
-> > > > +                || strcmp_ext (ext, ".img", suffix) == 0
-> > > > +                || strcmp_ext (ext, ".mo", suffix) == 0)
-> > > > +        && strcmp_ext (de->d_name, "menu.lst", suffix) != 0)
-> > > > +       || strcmp_ext (de->d_name, "modinfo.sh", suffix) == 0
-> > > > +       || strcmp_ext (de->d_name, "efiemu32.o", suffix) == 0
-> > > > +       || strcmp_ext (de->d_name, "efiemu64.o", suffix) == 0)
-> > > >       {
-> > > > -       char *x = grub_util_path_concat (2, di, de->d_name);
-> > > > -       if (grub_util_unlink (x) < 0)
-> > > > -         grub_util_error (_("cannot delete `%s': %s"), x,
-> > > > -                          grub_util_fd_strerror ());
-> > > > -       free (x);
-> > > > +       char *srcf = grub_util_path_concat (2, di, de->d_name);
-> > > > +
-> > > > +       if (mode == CREATE_BACKUP)
-> > > > +         {
-> > > > +           char *dstf = grub_util_path_concat_ext (2, di, de->d_name,
-> > > "-");
-> > > > +           if (grub_util_rename (srcf, dstf) < 0)
-> > > > +             grub_util_error (_("cannot backup `%s': %s"), srcf,
-> > > > +                              grub_util_fd_strerror ());
-> > > > +           free (dstf);
-> > > > +         }
-> > > > +       else if (mode == RESTORE_BACKUP)
-> > > > +         {
-> > > > +           char *dstf = grub_util_path_concat (2, di, de->d_name);
-> > > > +           dstf[strlen (dstf) - 1] = 0;
-> > > > +           if (grub_util_rename (srcf, dstf) < 0)
-> > > > +             grub_util_error (_("cannot restore `%s': %s"), dstf,
-> > > > +                              grub_util_fd_strerror ());
-> > > > +           free (dstf);
-> > > > +         }
-> > > > +       else
-> > > > +         {
-> > > > +           if (grub_util_unlink (srcf) < 0)
-> > > > +             grub_util_error (_("cannot delete `%s': %s"), srcf,
-> > > > +                              grub_util_fd_strerror ());
-> > > > +         }
-> > > > +       free (srcf);
-> > > >       }
-> > > >      }
-> > > >    grub_util_fd_closedir (d);
-> > > >  }
-> > > >
-> > > > +static void
-> > > > +restore_backup_on_exit (int status, void *arg)
-> > > > +{
-> > > > +  if (status == 0)
-> > > > +    {
-> > > > +      clean_grub_dir_real ((char *) arg, CLEAN_BACKUP);
-> > > > +    }
-> > > > +  else
-> > > > +    {
-> > > > +      clean_grub_dir_real ((char *) arg, CLEAN);
-> > > > +      clean_grub_dir_real ((char *) arg, RESTORE_BACKUP);
-> > > > +    }
-> > > > +  free (arg);
-> > > > +  arg = NULL;
-> > > > +}
-> > > > +
-> > > > +static void
-> > > > +clean_grub_dir (const char *di)
-> > > > +{
-> > > > +  clean_grub_dir_real (di, CLEAN_BACKUP);
-> > > > +  clean_grub_dir_real (di, CREATE_BACKUP);
-> > > > +#if defined(HAVE_ON_EXIT)
-> > > > +  on_exit (restore_backup_on_exit, strdup (di));
-> > > > +#endif
-> > > > +}
-> > > > +
-> > > >  struct install_list
-> > > >  {
-> > > >    int is_default;
-> > > > --
-> > > > 2.27.0
-> > > >
-> > > >
-> > > > _______________________________________________
-> > > > Grub-devel mailing list
-> > > > Grub-devel@gnu.org
-> > > > https://lists.gnu.org/mailman/listinfo/grub-devel
-> > >
-> > >
->
-
-
--- 
-Regards,
-
-Dimitri.
+Daniel
 
