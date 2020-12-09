@@ -1,95 +1,60 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1kmtxu-0002R2-Qt
-	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2020 02:32:47 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:44630)
+	id 1kmw3r-0004dG-O4
+	for mharc-grub-devel@gnu.org; Wed, 09 Dec 2020 04:47:03 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33708)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
- (Exim 4.90_1) (envelope-from <frowand.list@gmail.com>)
- id 1kmsEg-0004d9-GM
- for grub-devel@gnu.org; Wed, 09 Dec 2020 00:41:58 -0500
-Received: from mail-qt1-x832.google.com ([2607:f8b0:4864:20::832]:39389)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1kmw3q-0004d7-6c
+ for grub-devel@gnu.org; Wed, 09 Dec 2020 04:47:02 -0500
+Received: from mail-ed1-x52a.google.com ([2a00:1450:4864:20::52a]:41583)
  by eggs.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_128_GCM_SHA256:128)
- (Exim 4.90_1) (envelope-from <frowand.list@gmail.com>)
- id 1kmsEc-0008Sw-H4
- for grub-devel@gnu.org; Wed, 09 Dec 2020 00:41:57 -0500
-Received: by mail-qt1-x832.google.com with SMTP id a6so210558qtw.6
- for <grub-devel@gnu.org>; Tue, 08 Dec 2020 21:41:53 -0800 (PST)
+ (Exim 4.90_1) (envelope-from <phcoder@gmail.com>) id 1kmw3o-0006gQ-E2
+ for grub-devel@gnu.org; Wed, 09 Dec 2020 04:47:01 -0500
+Received: by mail-ed1-x52a.google.com with SMTP id i24so829533edj.8
+ for <grub-devel@gnu.org>; Wed, 09 Dec 2020 01:46:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmail.com; s=20161025;
- h=subject:to:cc:references:from:message-id:date:user-agent
- :mime-version:in-reply-to:content-language:content-transfer-encoding;
- bh=i8ZJuoDJybHp2tzVONMGuofWcZ7p2pBjclZqoID/hEc=;
- b=UOXSCoJxmnpVjuMvUpp9guycLEE9pkjcVxY9md2+onQ1/ecp1Hi+vcYRfU3bgQSiTH
- FziOD9AYxPqW2NiWirjt0PlziMyMbmRpP+pbqFB99E5rYU777pTYACGKI0RpCF2c9BRo
- NIJYT6J1DaJD+i1uxYNzqd5IK4o7lp3SjuAu41rH0pEihjr5k4oVSIyeZmSuI48S6a/4
- lf7Eg9l27J5ARK9y0vhVPx5QvCOtxV4iNf6PO4ClZ10PXsQFpszITQcubScGmUNUUZZl
- IlGCHvHktRn31X5o8iDr8mhWI0yZv9RpHMLkiGWr0vh8QMQ7JO5k+mYqw7z4f14+oXW7
- vGUw==
+ h=mime-version:references:in-reply-to:from:date:message-id:subject:to;
+ bh=cIu+zUw4Op+6scEFPIkTmksZF+CdvIUSZxex8sVFqes=;
+ b=iF3yN5+MpPiOTYq5y309lUkfzeN4t5iyq+LKQAZ3Rd28IcAMZFxiKFQiDSDghvARj7
+ 16nCCadDmZndHUtIzPELnERYQSI2MzShU1irw3gYBb7tuqTaO98IDJDgqP08SjpgbspL
+ LlncDpdmr3u2Inuim0cg9by5n/k1JaEreqhWwYeyqUYajAKtVdp6fLEZmRnrTPVEEbQ4
+ hfnxzgeZk6eIYYyqbYKkhl2kHPcTFg20tbcE0LpZGVCXrA9ZUyf9OVP1dbStdhOEJhT8
+ 1rIbX++eFiHyxuR6rqkw+Oh2Hs56uPStH7DHcKtvEFJXCgitlpFmONtFjUYN9kDEQkGU
+ /qXw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20161025;
- h=x-gm-message-state:subject:to:cc:references:from:message-id:date
- :user-agent:mime-version:in-reply-to:content-language
- :content-transfer-encoding;
- bh=i8ZJuoDJybHp2tzVONMGuofWcZ7p2pBjclZqoID/hEc=;
- b=lNVm2GeCKn/vmmNsTHKKZsdFK48CNH5OCqjb1jy9P5NkIPRzfz9zCCMvtygj9FHenZ
- RjKSd12xLdUe9kuQ7aE4MzU8LELUd6WFEJS/+SLug54Ik1LLuWZQSqlxHfKKyFLhuald
- +GzzgQgm6pHKVpbLXg5V7M6wRFtbozEcB7OeEs8F1VJLmN2HLEbIhdt1JiFFQS4dNPB+
- jnippL0XkmvQjmWLrV5pXOmS8DKPcgufWnCJbNy6/2cBjyXdpW1XKyZ7CNIz8ICQE/p5
- Phtl+q1dLRkoxnhfPLB+pHoGzIp2pLvcVIJvHmVFTBgUEv35lwnACMGm0Di/wYGHuI0s
- 1shQ==
-X-Gm-Message-State: AOAM531z0GVpnvC+GTOqXEJmnkZnQwLp8VH50PeE5Pgv+7mnGdkL37Wg
- YVdzVIfIhR9b5pIC49MSPJA=
-X-Google-Smtp-Source: ABdhPJzZUuf2XsInUB3Fx8zqDdvZHWKQUIW5Gw5sT1OV3zktLeXI8yB9W4KtQpq/Gp48DlAV7nptBw==
-X-Received: by 2002:ac8:4648:: with SMTP id f8mr1305258qto.5.1607492512637;
- Tue, 08 Dec 2020 21:41:52 -0800 (PST)
-Received: from [192.168.1.49] (c-67-187-90-124.hsd1.ky.comcast.net.
- [67.187.90.124])
- by smtp.gmail.com with ESMTPSA id h9sm522190qkk.33.2020.12.08.21.41.51
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Tue, 08 Dec 2020 21:41:52 -0800 (PST)
-Subject: Re: [SPECIFICATION RFC] The firmware and bootloader log specification
-To: Paul Menzel <pmenzel@molgen.mpg.de>, Wim Vervoorn <wvervoorn@eltan.com>,
- The development of GNU GRUB <grub-devel@gnu.org>,
- Daniel Kiper <daniel.kiper@oracle.com>
-Cc: coreboot@coreboot.org, LKML <linux-kernel@vger.kernel.org>,
- systemd-devel@lists.freedesktop.org, trenchboot-devel@googlegroups.com,
- U-Boot Mailing List <u-boot@lists.denx.de>, x86@kernel.org,
- xen-devel@lists.xenproject.org, alecb@umass.edu,
- alexander.burmashev@oracle.com, allen.cryptic@gmail.com,
- andrew.cooper3@citrix.com, ard.biesheuvel@linaro.org,
- "btrotter@gmail.com" <btrotter@gmail.com>, dpsmith@apertussolutions.com,
- eric.devolder@oracle.com, eric.snowberg@oracle.com, hpa@zytor.com,
- hun@n-dimensional.de, javierm@redhat.com, joao.m.martins@oracle.com,
- kanth.ghatraju@oracle.com, konrad.wilk@oracle.com, krystian.hebel@3mdeb.com,
- leif@nuviainc.com, lukasz.hawrylko@intel.com, luto@amacapital.net,
- michal.zygowski@3mdeb.com, Matthew Garrett <mjg59@google.com>,
- mtottenh@akamai.com, Vladimir 'phcoder' Serbinenko <phcoder@gmail.com>,
- piotr.krol@3mdeb.com, pjones@redhat.com, roger.pau@citrix.com,
- ross.philipson@oracle.com, tyhicks@linux.microsoft.com,
- Heinrich Schuchardt <xypron.glpk@gmx.de>
-References: <20201113235242.k6fzlwmwm2xqhqsi@tomti.i.net-space.pl>
- <CAODwPW9dxvMfXY=92pJNGazgYqcynAk72EkzOcmF7JZXhHTwSQ@mail.gmail.com>
- <6c1e79be210549949c30253a6cfcafc1@Eltsrv03.Eltan.local>
- <9b614471-0395-88a5-1347-66417797e39d@molgen.mpg.de>
-From: Frank Rowand <frowand.list@gmail.com>
-Message-ID: <a173867b-49db-8147-de55-8d601f033036@gmail.com>
-Date: Tue, 8 Dec 2020 23:41:50 -0600
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:68.0) Gecko/20100101
- Thunderbird/68.10.0
+ h=x-gm-message-state:mime-version:references:in-reply-to:from:date
+ :message-id:subject:to;
+ bh=cIu+zUw4Op+6scEFPIkTmksZF+CdvIUSZxex8sVFqes=;
+ b=tHHuSFIfNodrlC3SnUmmCClLZoyIa8GOtnG0KQ2LKEwNQDv4eDiXLvqVf8n2+8TQGB
+ xc7k05X1v2GouVQOCHnkgn8CXrLdFrzFGxbi3DHnY+vJHvcxGD/8g9C4qI/A7i+6gV25
+ GchG8rhlItsF/ON//vCq0/F/wUtuMWxM9+NNLHHkYZUye/H0ZJDSVJ8tVvkIWkPSdix8
+ 1+uLnL4p4nbKWxT1P4LCDlhnWKPUvdRK9F73IgWX1i/rVtLTo2encNb1LxO3ffmI8FVc
+ ukOzz92wpVyl/qYNIXwtmcz2o//7Oyt+snCuufaAjoNoXGVLADsYP6LMG6BU+m58HbjG
+ 4Rrg==
+X-Gm-Message-State: AOAM531y8kuwMblGdk7lSibGLyiIBt/AkrT6tpW9/NHfdD0HdDzYr8ab
+ jPyLCTs7HSQbLk/0pMknviPC08BM7olsCoKt3sUDi84V0ZZiXw==
+X-Google-Smtp-Source: ABdhPJwTaRI4QchwBz2v9OKgOvQ9ytNJtjYZQBLJ1j6VcS5ygG3FmC+k4c2ag9gGxER+3MNBlSFMvMfTTHArsFURgu4=
+X-Received: by 2002:a50:f9cc:: with SMTP id a12mr1158614edq.335.1607507218009; 
+ Wed, 09 Dec 2020 01:46:58 -0800 (PST)
 MIME-Version: 1.0
-In-Reply-To: <9b614471-0395-88a5-1347-66417797e39d@molgen.mpg.de>
-Content-Type: text/plain; charset=utf-8
-Content-Language: en-US
-Content-Transfer-Encoding: 8bit
-Received-SPF: pass client-ip=2607:f8b0:4864:20::832;
- envelope-from=frowand.list@gmail.com; helo=mail-qt1-x832.google.com
+References: <20201205063355.3e8b9ce5@crass-HP-ZBook-15-G2>
+In-Reply-To: <20201205063355.3e8b9ce5@crass-HP-ZBook-15-G2>
+From: "Vladimir 'phcoder' Serbinenko" <phcoder@gmail.com>
+Date: Wed, 9 Dec 2020 10:46:45 +0100
+Message-ID: <CAEaD8JOgcYOSJ07eATG+xHyHvCQyvm0WCxphepe-0AhccB3eyA@mail.gmail.com>
+Subject: Re: Mips-arc tests ever work?
+To: The development of GNU GRUB <grub-devel@gnu.org>
+Content-Type: multipart/alternative; boundary="000000000000b4136c05b604f089"
+Received-SPF: pass client-ip=2a00:1450:4864:20::52a;
+ envelope-from=phcoder@gmail.com; helo=mail-ed1-x52a.google.com
 X-Spam_score_int: -20
 X-Spam_score: -2.1
 X-Spam_bar: --
 X-Spam_report: (-2.1 / 5.0 requ) BAYES_00=-1.9, DKIM_SIGNED=0.1,
  DKIM_VALID=-0.1, DKIM_VALID_AU=-0.1, DKIM_VALID_EF=-0.1, FREEMAIL_FROM=0.001,
- NICE_REPLY_A=-0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
+ HTML_MESSAGE=0.001, RCVD_IN_DNSWL_NONE=-0.0001, SPF_HELO_NONE=0.001,
  SPF_PASS=-0.001 autolearn=ham autolearn_force=no
 X-Spam_action: no action
-X-Mailman-Approved-At: Wed, 09 Dec 2020 02:32:44 -0500
 X-BeenThere: grub-devel@gnu.org
 X-Mailman-Version: 2.1.23
 Precedence: list
@@ -101,36 +66,90 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Wed, 09 Dec 2020 05:41:58 -0000
+X-List-Received-Date: Wed, 09 Dec 2020 09:47:02 -0000
 
-On 12/4/20 7:23 AM, Paul Menzel wrote:
-> Dear Wim, dear Daniel,
-> 
-> 
-> First, thank you for including all parties in the discussion.
-> Am 04.12.20 um 13:52 schrieb Wim Vervoorn:
-> 
->> I agree with you. Using an existing standard is better than inventing
->> a new one in this case. I think using the coreboot logging is a good
->> idea as there is indeed a lot of support already available and it is
->> lightweight and simple.
-> In my opinion coreboot’s format is lacking, that it does not record the timestamp, and the log level is not stored as metadata, but (in coreboot) only used to decide if to print the message or not.
-> 
-> I agree with you, that an existing standard should be used, and in my opinion it’s Linux message format. That is most widely supported, and existing tools could then also work with pre-Linux messages.
-> 
-> Sean Hudson from Mentor Graphics presented that idea at Embedded Linux Conference Europe 2016 [1]. No idea, if anything came out of that effort. (Unfortunately, I couldn’t find an email. Does somebody have contacts at Mentor to find out, how to reach him?)
+--000000000000b4136c05b604f089
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-I forwarded this to Sean.
+I have added -M indy in my own branch but never released it
 
--Frank
+=D1=81=D0=B1, 5 =D0=B4=D0=B5=D0=BA. 2020 =D0=B3., 13:34 Glenn Washburn <dev=
+elopment@efficientek.com>:
 
-> 
-> 
-> Kind regards,
-> 
-> Paul
-> 
-> 
-> [1]: http://events17.linuxfoundation.org/sites/events/files/slides/2016-10-12%20-%20ELCE%20-%20Shared%20Logging%20-%20Part%20Deux.pdf
+> Hi,
+>
+> I'm looking into getting grub qemu testing working for the "mis-arc"
+> target. Is anyone running these tests successfully?  In grub-shell that
+> target passed the -M indy arguments to qemu.  qemu-system-mips64 is
+> saying that that is an invalid machine type.  The available machine
+> types are magnum, malta, mips, mipssim, none, and pica61.  The indy
+> machine type appears to not be available since at least qemu 2.5,
+> perhaps it was dropped some time ago?  According to wikipedia the SGI
+> Indy originally used R4k processors.  So would machine type mips be the
+> one to use since its description says "mips r4k platform"?  But then
+> why wouldn't it already use that machine type like the target
+> "mips-qemu_mips"?
+>
+> So can anyone familiar with this tell me an appropriate machine type of
+> the above listed to use instead of indy?  Perhaps Vladimir who
+> committed that code can chime in?
+>
+> Thanks,
+> Glenn
+>
+> _______________________________________________
+> Grub-devel mailing list
+> Grub-devel@gnu.org
+> https://lists.gnu.org/mailman/listinfo/grub-devel
+>
 
+--000000000000b4136c05b604f089
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">I have added -M indy in my own branch but never released =
+it</div><br><div class=3D"gmail_quote"><div dir=3D"ltr" class=3D"gmail_attr=
+">=D1=81=D0=B1, 5 =D0=B4=D0=B5=D0=BA. 2020 =D0=B3., 13:34 Glenn Washburn &l=
+t;<a href=3D"mailto:development@efficientek.com">development@efficientek.co=
+m</a>&gt;:<br></div><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0=
+ .8ex;border-left:1px #ccc solid;padding-left:1ex">Hi,<br>
+<br>
+I&#39;m looking into getting grub qemu testing working for the &quot;mis-ar=
+c&quot;<br>
+target. Is anyone running these tests successfully?=C2=A0 In grub-shell tha=
+t<br>
+target passed the -M indy arguments to qemu.=C2=A0 qemu-system-mips64 is<br=
+>
+saying that that is an invalid machine type.=C2=A0 The available machine<br=
+>
+types are magnum, malta, mips, mipssim, none, and pica61.=C2=A0 The indy<br=
+>
+machine type appears to not be available since at least qemu 2.5,<br>
+perhaps it was dropped some time ago?=C2=A0 According to wikipedia the SGI<=
+br>
+Indy originally used R4k processors.=C2=A0 So would machine type mips be th=
+e<br>
+one to use since its description says &quot;mips r4k platform&quot;?=C2=A0 =
+But then<br>
+why wouldn&#39;t it already use that machine type like the target<br>
+&quot;mips-qemu_mips&quot;?<br>
+<br>
+So can anyone familiar with this tell me an appropriate machine type of<br>
+the above listed to use instead of indy?=C2=A0 Perhaps Vladimir who<br>
+committed that code can chime in?<br>
+<br>
+Thanks,<br>
+Glenn<br>
+<br>
+_______________________________________________<br>
+Grub-devel mailing list<br>
+<a href=3D"mailto:Grub-devel@gnu.org" target=3D"_blank" rel=3D"noreferrer">=
+Grub-devel@gnu.org</a><br>
+<a href=3D"https://lists.gnu.org/mailman/listinfo/grub-devel" rel=3D"norefe=
+rrer noreferrer" target=3D"_blank">https://lists.gnu.org/mailman/listinfo/g=
+rub-devel</a><br>
+</blockquote></div>
+
+--000000000000b4136c05b604f089--
 
