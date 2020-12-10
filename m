@@ -1,35 +1,35 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1knOV8-0007U3-6c
-	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2020 11:09:06 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:33088)
+	id 1knOW0-0008Ui-CC
+	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2020 11:10:00 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:33366)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1knOV6-0007Rs-PT
- for grub-devel@gnu.org; Thu, 10 Dec 2020 11:09:04 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:48675)
+ id 1knOVv-0008SR-1s
+ for grub-devel@gnu.org; Thu, 10 Dec 2020 11:09:55 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:48684)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1knOV5-000068-Fz
- for grub-devel@gnu.org; Thu, 10 Dec 2020 11:09:04 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60798 "EHLO
+ id 1knOVs-0000C8-Qc
+ for grub-devel@gnu.org; Thu, 10 Dec 2020 11:09:53 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60800 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S2086695AbgLJQIx (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 10 Dec 2020 17:08:53 +0100
+ id S2087679AbgLJQJp (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 10 Dec 2020 17:09:45 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 10 Dec 2020 17:08:51 +0100
+Date: Thu, 10 Dec 2020 17:09:44 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
 To: Glenn Washburn <development@efficientek.com>
 Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v8 15/18] luks2: Error check segment.sector_size
-Message-ID: <20201210160851.g6yxp6hfic6pucys@tomti.i.net-space.pl>
+Subject: Re: [PATCH v8 16/18] mips: Enable __clzdi2()
+Message-ID: <20201210160944.dyzjoteuewl3x74w@tomti.i.net-space.pl>
 References: <cover.1604723348.git.development@efficientek.com>
  <cover.1607466704.git.development@efficientek.com>
- <09c5b15f3c4b694cd89fcd59d0e909eadc4b3f7f.1607466704.git.development@efficientek.com>
+ <60e37ca9fffb22c31e5d7085345db8e31c8d9967.1607466704.git.development@efficientek.com>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <09c5b15f3c4b694cd89fcd59d0e909eadc4b3f7f.1607466704.git.development@efficientek.com>
+In-Reply-To: <60e37ca9fffb22c31e5d7085345db8e31c8d9967.1607466704.git.development@efficientek.com>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -50,10 +50,15 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Dec 2020 16:09:05 -0000
+X-List-Received-Date: Thu, 10 Dec 2020 16:09:56 -0000
 
-On Tue, Dec 08, 2020 at 04:45:46PM -0600, Glenn Washburn wrote:
+On Tue, Dec 08, 2020 at 04:45:47PM -0600, Glenn Washburn wrote:
+> This patch is similiar to commit 9dab2f51e (sparc: Enable __clzsi2() and
+> __clzdi2()) but for MIPS target and __clzdi2 only, __clzsi2 was already
+> enabled.
+>
 > Signed-off-by: Glenn Washburn <development@efficientek.com>
+> Suggested-by: Daniel Kiper <dkiper@net-space.pl>
 
 Reviewed-by: Daniel Kiper <daniel.kiper@oracle.com>
 
