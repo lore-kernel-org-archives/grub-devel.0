@@ -1,34 +1,39 @@
 Received: from list by lists.gnu.org with archive (Exim 4.90_1)
-	id 1knOgv-000130-HY
-	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2020 11:21:19 -0500
-Received: from eggs.gnu.org ([2001:470:142:3::10]:35952)
+	id 1knP9o-00051i-CW
+	for mharc-grub-devel@gnu.org; Thu, 10 Dec 2020 11:51:08 -0500
+Received: from eggs.gnu.org ([2001:470:142:3::10]:42238)
  by lists.gnu.org with esmtps (TLS1.2:ECDHE_RSA_AES_256_GCM_SHA384:256)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1knOgp-00011y-6c
- for grub-devel@gnu.org; Thu, 10 Dec 2020 11:21:13 -0500
-Received: from dibed.net-space.pl ([84.10.22.86]:48717)
+ id 1knP9m-0004y4-Pk
+ for grub-devel@gnu.org; Thu, 10 Dec 2020 11:51:06 -0500
+Received: from dibed.net-space.pl ([84.10.22.86]:48763)
  by eggs.gnu.org with esmtps (TLS1.0:DHE_RSA_3DES_EDE_CBC_SHA1:192)
  (Exim 4.90_1) (envelope-from <dkiper@net-space.pl>)
- id 1knOgj-00028B-OC
- for grub-devel@gnu.org; Thu, 10 Dec 2020 11:21:10 -0500
-Received: from router-fw.i.net-space.pl ([192.168.52.1]:60832 "EHLO
+ id 1knP9k-00065g-Kp
+ for grub-devel@gnu.org; Thu, 10 Dec 2020 11:51:06 -0500
+Received: from router-fw.i.net-space.pl ([192.168.52.1]:60868 "EHLO
  tomti.i.net-space.pl") by router-fw-old.i.net-space.pl with ESMTP
- id S170607AbgLJQVB (ORCPT <rfc822;grub-devel@gnu.org>);
- Thu, 10 Dec 2020 17:21:01 +0100
+ id S2086542AbgLJQu5 (ORCPT <rfc822;grub-devel@gnu.org>);
+ Thu, 10 Dec 2020 17:50:57 +0100
 X-Comment: RFC 2476 MSA function at dibed.net-space.pl logged sender identity
  as: dkiper
-Date: Thu, 10 Dec 2020 17:20:59 +0100
+Date: Thu, 10 Dec 2020 17:50:53 +0100
 From: Daniel Kiper <dkiper@net-space.pl>
-To: Glenn Washburn <development@efficientek.com>
-Cc: grub-devel@gnu.org, Patrick Steinhardt <ps@pks.im>
-Subject: Re: [PATCH v8 00/18] Cryptodisk fixes for v2.06 redux
-Message-ID: <20201210162059.g67tnm2rv3wdj7gz@tomti.i.net-space.pl>
-References: <cover.1604723348.git.development@efficientek.com>
- <cover.1607466704.git.development@efficientek.com>
+To: mchang@suse.com
+Cc: grub-devel@gnu.org, Javier Martinez Canillas <javierm@redhat.com>,
+ Michael Chang <mchang@suse.com>, Ignat Korchagin <ignat@cloudflare.com>,
+ Peter Jones <pjones@redhat.com>, Marco A Benatto <mbenatto@redhat.com>,
+ Leif Lindholm <leif@nuviainc.com>
+Subject: Re: [PATCH 8/9] efi: Only register shim_lock verifier if shim_lock
+ protocol is found and SB enabled
+Message-ID: <20201210165053.mj3bop5uu6pbcjlo@tomti.i.net-space.pl>
+References: <20201203150151.848077-1-javierm@redhat.com>
+ <20201203150151.848077-9-javierm@redhat.com>
+ <20201208022003.GA5427@mercury>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1607466704.git.development@efficientek.com>
+In-Reply-To: <20201208022003.GA5427@mercury>
 User-Agent: NeoMutt/20170113 (1.7.2)
 Received-SPF: pass client-ip=84.10.22.86; envelope-from=dkiper@net-space.pl;
  helo=dibed.net-space.pl
@@ -49,46 +54,36 @@ List-Post: <mailto:grub-devel@gnu.org>
 List-Help: <mailto:grub-devel-request@gnu.org?subject=help>
 List-Subscribe: <https://lists.gnu.org/mailman/listinfo/grub-devel>,
  <mailto:grub-devel-request@gnu.org?subject=subscribe>
-X-List-Received-Date: Thu, 10 Dec 2020 16:21:14 -0000
+X-List-Received-Date: Thu, 10 Dec 2020 16:51:07 -0000
 
-On Tue, Dec 08, 2020 at 04:45:31PM -0600, Glenn Washburn wrote:
-> This patch series, fixes issues with v7 series. Some of those patches had
-> changes applied to the wrong patch. The added structure member was renamed
-> again, this time to idx. And there is an added patch that renames some json
-> index variables to note that they are such.
+On Tue, Dec 08, 2020 at 10:20:03AM +0800, Michael Chang via Grub-devel wrote:
+> On Thu, Dec 03, 2020 at 04:01:49PM +0100, Javier Martinez Canillas wrote:
+> > The shim_lock module registers a verifier to call shim's verify, but the
+> > handler is registered even when the shim_lock protocol was not installed.
+> >
+> > This doesn't cause a NULL pointer dereference in shim_lock_write() because
+> > the shim_lock_init() function just returns GRUB_ERR_NONE if sl isn't set.
+> >
+> > But in that case there's no point to even register the shim_lock verifier
+> > since won't do anything. Additionally, it is only useful when Secure Boot
+> > is enabled.
+> >
+> > Finally, don't assume that the shim_lock protocol will always be present
+> > when the shim_lock_write() function is called, and check for it on every
+> > call to this function.
+> >
+> > Reported-by: Michael Chang <mchang@suse.com>
 >
-> Glenn
+> To complete the information here, this fixed the problem I tried to
+> solve before, but in a more elegant way. :)
 >
-> Glenn Washburn (18):
->   disk: Rename grub_disk_get_size to grub_disk_native_sectors
->   misc: Add parentheses around ALIGN_UP and ALIGN_DOWN arguments
->   whitespace: convert 8 spaces to tabs
->   luks2: Remove unused argument in grub_error
->   luks2: Make sure all fields of output argument in luks2_parse_digest()
->     are written to
->   luks2: Add idx member to struct grub_luks2_keyslot/segment/digest
->   luks2: Use more intuitive object name instead of json index in user
->     messages
->   luks2: Rename json index variables to names that they are obviously
->     json indexes
->   luks2: Add string "index" to user strings using a json index.
->   cryptodisk: Add macro GRUB_TYPE_BITS() to replace some literals
->   cryptodisk: Add macros GRUB_TYPE_U_MAX/MIN(type) to replace literals
->   luks2: grub_cryptodisk_t->total_sectors is the max number of device
->     native sectors
->   cryptodisk: Properly handle non-512 byte sized sectors
->   luks2: Better error handling when setting up the cryptodisk
->   luks2: Error check segment.sector_size
->   mips: Enable __clzdi2()
->   misc: Add grub_log2ull macro for calculating log base 2 of 64-bit
->     integers
->   luks2: Use grub_log2ull to calculate log_sector_size and improve
->     readability
+> https://www.mail-archive.com/grub-devel@gnu.org/msg30738.html
+>
+> Thank you to work on the patch.
 
-I will get all the patches except #14 and maybe some changes after that
-one which does not apply due to lack of it.
+You are welcome!
 
-Thank you for doing the work!
+May I add your Tested-by do this patch?
 
 Daniel
 
